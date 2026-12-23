@@ -24,7 +24,7 @@ func after_each() -> void:
 
 func _steps() -> Array:
 	var route: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/planets/tidewell/route.json"))
-	return (route["objectives"] as Array).filter(func(d: Dictionary) -> bool: return d.get("trail", "") == "mail")
+	return (route["objectives"] as Array).filter(func(d: Dictionary) -> bool: return d.get("trail", "") == "mail" and d.get("part") in ["boat", "leg"])
 
 
 ## A small globe that is all sea but for a wall of land with one gap.
@@ -132,7 +132,7 @@ func test_the_round_is_looked_for_before_the_card_asks_for_the_boat() -> void:
 	run._world = world
 	for at: Array in [[0, 9, false], [4, 5, false], [9, 0, true], [11, -2, true]]:
 		world.objectives.step = at[0]
-		assert_eq(run._steps_to_go(), at[1])
+		assert_eq(run.steps_to(Run.BOAT_STEP), at[1])
 		assert_eq(run.open(), at[2], "nothing of it is seen before its step")
 	assert_gte(run.AHEAD_STEPS, 2, "the lanes are ready when the boat is asked for")
 
@@ -166,3 +166,24 @@ func test_each_story_line_comes_at_its_moment() -> void:
 	Homeward.mark_beat(Lines.SAID + "letter")
 	assert_eq(Lines.due(true, 0.2, false), [] as Array[String], "only once")
 	beats.assign(had)
+
+
+class Boat extends Node3D:
+	var aboard: bool = false
+
+
+func test_he_is_only_put_ashore_when_he_is_at_the_wheel() -> void:
+	var run: Node3D = autofree(Run.new())
+	run.boat = autofree(Boat.new())
+	run.go_ashore()
+	assert_false(run._ashore, "the hat hung up on foot: the next ride is his own")
+	run.boat.aboard = true
+	run.go_ashore()
+	assert_true(run._ashore)
+
+
+func test_he_does_not_hop_with_the_boat_under_him() -> void:
+	var lumi: Patch = autofree(Patch.new())
+	lumi.sphere_motor = SphereMotor.new()
+	lumi.set_meta("aboard", true)
+	assert_false(lumi.can_hop())

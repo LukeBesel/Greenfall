@@ -511,7 +511,7 @@ func test_shift_drag_still_paints_and_a_plain_pan_keeps_existing_work() -> void:
 	_mouse_edge(cmd, motion.position, MOUSE_BUTTON_LEFT, false)
 	assert_eq(crew.zone_for("clean", 100).size(), 1)
 	assert_true(crew.zone_for("clean", 100).has(fixture[2]))
-	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Shift-click")
+	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Right-click")
 	cmd._unhandled_input(mouse)
 	assert_eq(cmd._paint, -1)
 	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
@@ -716,7 +716,7 @@ func test_command_dispatch_uses_the_reticle_without_painting(device: String = us
 	assert_string_contains(cmd.dispatch_hint, "Already assigned")
 	assert_eq(CommandOverlay.hint_lines(cmd)[2], lines[2])
 	cmd._dispatch(-1)
-	assert_string_contains(cmd.dispatch_hint, "Pick a block")
+	assert_string_contains(cmd.dispatch_hint, "Pick a hex")
 	cmd._process(2.1)
 	assert_eq(cmd.dispatch_hint, "")
 
@@ -749,7 +749,8 @@ func test_command_hints_follow_pad_family_and_live_dispatch_binding() -> void:
 	cmd.using_pad = false
 	var key := Settings._key(KEY_I)
 	Settings.set_binding("lens_view", key)
-	assert_string_contains(CommandOverlay.hint_lines(cmd)[2], Settings.event_label(key) + " / ")
+	assert_eq(Settings.event_label(SphereCommand.dispatch_binding(false)), Settings.event_label(key))
+	assert_false(" ".join(CommandOverlay.hint_lines(cmd)).contains(Settings.event_label(key) + " "), "only the few shown keys are ever named")
 	Settings.set_binding("lens_view", Settings._key(KEY_MINUS))
 	assert_null(SphereCommand.dispatch_binding(false), "the robot count still owns minus")
 	Settings._set_events("lens_view", original)
@@ -779,7 +780,7 @@ func test_count_keys_explain_when_they_cannot_change_anything() -> void:
 	cmd.change_count(-1)
 	assert_eq(cmd.count_now(), [1, 3])
 	cmd.change_count(-1)
-	assert_string_contains(cmd.dispatch_hint, "At least one", "- below one says so")
+	assert_string_contains(cmd.dispatch_hint, "at least one", "- below one says so")
 	assert_eq(cmd.count_now(), [1, 3])
 
 

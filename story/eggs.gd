@@ -880,7 +880,7 @@ func _use(e: Dictionary) -> void:
 	match str(d.get("trigger", "")):
 		"night":
 			if _night_amount() < 0.5:
-				EventBus.toast.emit(tr("The radio hisses quietly. Nothing up there is awake yet. Come back after dark.") if kind == "radio" \
+				EventBus.toast.emit(tr("The radio only hisses. Nobody up there is awake yet. Come back after dark.") if kind == "radio" \
 					else tr("Through the telescope: just a bright, dusty sky. Come back after dark."), "info")
 				Audio.play("click", 0.8, -8.0)
 				return
@@ -1333,6 +1333,7 @@ func found(id: String) -> void:
 	if is_found(id) or not defs.has(id):
 		return
 	var d: Dictionary = defs[id]
+	var first: bool = not Codex.kept_curiosity(id)  # not yet found on another planet either
 	GameState.flags["egg_" + id] = true
 	var list: Array = GameState.flags.get("eggs_found", [])
 	if not (id in list):
@@ -1361,7 +1362,7 @@ func found(id: String) -> void:
 	var nearby: bool = d.get("trigger", "") == "near"
 	if not nearby:
 		EventBus.toast.emit(tr(str(d.get("toast", ""))), "story")
-	var receipt := tr("Curiosity found: %s  (%d / %d)   %s") % [tr(str(d.get("name", id))), Codex.curiosities_found(), Codex.curiosities_total(), "  ".join(bits)]
+	var receipt := tr("Curiosity found: %s  (%d / %d)   %s") % [tr(str(d.get("name", id))), Codex.curiosities_found(), Codex.curiosities_total(), "  ".join(bits)]  # the Codex page's numbers: all planets together
 	EventBus.toast.emit(receipt, "goal" if nearby else "hint")
 	EventBus.easter_egg_found.emit(id)
 	if not nearby and world and world.get("wren") != null:
@@ -1371,6 +1372,6 @@ func found(id: String) -> void:
 				w.say("egg_" + id, 1.0, true)
 			else:
 				w.say("egg_found", 1.0, true))
-	if Codex.curiosities_found() >= Codex.curiosities_total():  # on every planet, not this one's list
+	if first and Codex.curiosities_found() == Codex.curiosities_total():
 		get_tree().create_timer(6.0, false).timeout.connect(func() -> void:
 			EventBus.toast.emit(tr("Every curiosity on the list is found."), "story"))

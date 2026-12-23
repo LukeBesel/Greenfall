@@ -209,6 +209,8 @@ func setup() -> void:
 	for d: Dictionary in all(planet) + cds(planet):
 		if int(d.get("site", -1)) == hub_index:
 			here.append(d)
+	if world and set_done(planet):
+		_open_set_letter.call_deferred()  # still owed: Lumi flew off, or the game closed, before it opened
 	if here.is_empty() or world == null or not (world.field is SphereField):
 		return
 	var f: SphereField = world.field
@@ -529,17 +531,30 @@ func _open_set_letter() -> void:
 	var key: String = "treasures_set_%s" % planet
 	if bool(GameState.flags.get(key, false)):
 		return
-	GameState.flags[key] = true
 	await get_tree().create_timer(2.5, false).timeout
+	if not is_inside_tree():
+		return
+	# Never over a flight, a story film or a screen that leaves the game running (the map, the
+	# rocket's list).
+	while not _letter_turn():
+		await get_tree().create_timer(0.5, false).timeout
+		if not is_inside_tree():  # this base has left the world: the next one's setup() brings the letter
+			return
 	var doc: Dictionary = set_doc(planet)
 	var dv: Variant = world.get("doc_view") if is_instance_valid(world) else null
-	if doc.is_empty() or dv == null:
+	if doc.is_empty() or dv == null or bool(GameState.flags.get(key, false)):
 		return
+	GameState.flags[key] = true
 	var so: Node = world.get("orbit")
 	if so and so.has_method("set_input"):
 		so.call("set_input", false)
 	_sfx("find_rare", 1.0, -6.0, "", 1.0, 0.0)  # [sound] the whole set: the Greenfall motif, once
 	(dv as DocumentView).show_doc(doc)
+
+
+func _letter_turn() -> bool:
+	var home: HomewardDirector = HomewardDirector.of(world)
+	return home == null or home._quiet()
 
 
 func _dev_frame(patch: Node3D, at: Vector3) -> void:

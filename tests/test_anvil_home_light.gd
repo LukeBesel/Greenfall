@@ -1,0 +1,189 @@
+extends GutTest
+## The home light (planet/planets/anvil/home_light.gd): the ground its yard takes, the order of the work,
+## what a save keeps, its numbers and its words. The whole chapter is played by
+## tools/anvil_chapters_preview.gd (--anvil-chapter=cast).
+
+const HomeLight := preload("res://planet/planets/anvil/home_light.gd")
+const Words := preload("res://planet/planets/anvil/light_words.gd")
+const Trail := preload("res://planet/planets/anvil/foundry_trail.gd")
+const Seat := preload("res://planet/planets/anvil/machine_seat.gd")
+
+
+## The card stands where the test puts it.
+class OnStep extends Trail:
+	var def: Dictionary = {}
+
+	func _process(_delta: float) -> void:
+		pass
+
+	func step_of(_trail: String) -> Dictionary:
+		return def
+
+
+var _old: Array
+var cfg: Dictionary
+
+
+func before_each() -> void:
+	_old = [GameState.flags, GameState.stats]
+	GameState.flags = {}
+	GameState.stats = {}
+	cfg = JSON.parse_string(FileAccess.get_file_as_string(HomeLight.CONFIG))
+
+
+func after_each() -> void:
+	GameState.flags = _old[0]
+	GameState.stats = _old[1]
+
+
+func _steps() -> Array:
+	var route: Array = PlanetFiles.read("anvil", "route.json")["objectives"]
+	return route.filter(func(d: Dictionary) -> bool: return str(d.get("trail")) == "cast")
+
+
+func _light() -> HomeLight:
+	var trail := OnStep.new()
+	add_child_autofree(trail)
+	trail.seat = Seat.new()
+	trail.add_child(trail.seat)
+	var home := HomeLight.new()
+	home.set_process(false)
+	trail.add_child(home)
+	home.setup(trail)
+	return home
+
+
+func _on(home: HomeLight, part: String) -> void:
+	(home.trail as OnStep).def = _steps().filter(func(d: Dictionary) -> bool: return str(d["part"]) == part)[0]
+
+
+# --- The ground ----------------------------------------------------------------------------------
+
+func _globe() -> Dictionary:
+	var grid := SphereGrid.for_freq(64, 10.0)
+	var terrain := SphereTerrain.new(grid)
+	var cells := SphereCells.new(grid.cell_count())
+	var site: Dictionary = terrain.reserve_site(100, OrbitPlanet.HUB_SITE_M, OrbitPlanet.SITE_BLEND_M)
+	return {"grid": grid, "terrain": terrain, "cells": cells, "pad": site["transform"]}
+
+
+func _pick(g: Dictionary, taken := PackedVector3Array(), lumi := Vector3.INF) -> Dictionary:
+	return HomeLight.pick_ground(g["pad"], g["terrain"], g["grid"], g["cells"], taken, cfg["place"], lumi)
+
+
+func test_the_yard_stands_level_outside_the_base() -> void:
+	var g: Dictionary = _globe()
+	var spot: Dictionary = _pick(g)
+	assert_false(spot.is_empty(), "there is room round a base")
+	assert_lt(float(spot["uneven"]), 0.5)
+	var xf: Transform3D = spot["xf"]
+	var pad: Transform3D = g["pad"]
+	for x: float in [-22.0, 0.0, 22.0]:
+		for z: float in [-15.0, 15.0]:
+			var q: Vector3 = pad.affine_inverse() * (xf * Vector3(x, 0, z))
+			assert_gt(Vector2(q.x, q.z).length(), 47.0, "clear of the base's own 46 m")
+	assert_gt((pad.origin - xf.origin).normalized().dot(xf.basis.z), 0.95, "its open side looks at the base")
+	assert_almost_eq(xf.basis.determinant(), 1.0, 0.001)
+
+
+func test_the_yard_keeps_off_gates_water_and_lumi() -> void:
+	var g: Dictionary = _globe()
+	var first: Transform3D = _pick(g)["xf"]
+	var next: Transform3D = _pick(g, PackedVector3Array([first.origin]))["xf"]
+	var q: Vector3 = next.affine_inverse() * first.origin
+	assert_true(absf(q.x) > HomeLight.HALF.x or absf(q.z) > HomeLight.HALF.y, "a gate stays free")
+	var away: Transform3D = _pick(g, PackedVector3Array(), first.origin)["xf"]
+	assert_gt(away.origin.distance_to(first.origin), float(cfg["place"]["apart_m"]) - 0.1, "not on top of Lumi")
+	(g["cells"] as SphereCells).state.fill(OrbitPlanet.WATER)
+	assert_true(_pick(g).is_empty(), "never on water")
+
+
+func test_the_place_survives_a_save() -> void:
+	var g: Dictionary = _globe()
+	var xf: Transform3D = _pick(g)["xf"]
+	var home: HomeLight = _light()
+	home._state["at"] = JSON.parse_string(JSON.stringify([xf.origin.x, xf.origin.y, xf.origin.z,
+			xf.basis.z.x, xf.basis.z.y, xf.basis.z.z, xf.basis.y.x, xf.basis.y.y, xf.basis.y.z]))
+	assert_lt(home.place().origin.distance_to(xf.origin), 0.01)
+	assert_gt(home.place().basis.x.dot(xf.basis.x), 0.9999)
+
+
+# --- The order of the work ----------------------------------------------------------------------------
+
+func test_a_ring_goes_round_the_machines() -> void:
+	var home: HomeLight = _light()
+	home.yard = Node3D.new()
+	add_child_autofree(home.yard)
+	for part: String in HomeLight.PARTS:
+		_on(home, part)
+		var key: String = str(home._step()["key"])
+		var seen: Array[String] = []
+		for n: int in 3:
+			GameState.stats[key] = n
+			seen.append(home._thing())
+		assert_eq(seen, ["crane", "furnace", "ladle"] as Array[String], part)
+		if (cfg["rings"][part] as Dictionary).has("cool"):
+			home._state["poured"] = true
+			assert_eq(home._thing(), "vents", "Rime's ring is cooled before it is lifted")
+			home._state["poured"] = false
+		GameState.stats[key] = 3
+		assert_eq(home._thing(), "mould", "the mould is opened by hand")
+		assert_eq(home._job_kind(), "")
+		home._state["open"] = true
+		assert_eq(home._thing(), "crane")
+		assert_eq(home._job_kind(), "lift")
+		home._state["open"] = false
+
+
+func test_the_lamp_comes_before_the_switch() -> void:
+	var home: HomeLight = _light()
+	home.yard = Node3D.new()
+	add_child_autofree(home.yard)
+	_on(home, "on")
+	assert_eq(home._thing(), "crane")
+	home._state["lamp"] = true
+	assert_eq(home._thing(), "switch")
+
+
+func test_covers_of_a_save_that_is_past_them() -> void:
+	assert_eq(_light()._state["covers"], "000")
+	GameState.stats["anvil_light_open"] = 3.0
+	assert_eq(_light()._state["covers"], "111")
+
+
+# --- Numbers and words ----------------------------------------------------------------------------------
+
+func test_the_steps_count_what_the_yard_counts() -> void:
+	var parts: Array = _steps().map(func(d: Dictionary) -> String: return str(d["part"]))
+	assert_eq(parts, ["yard"] + Array(HomeLight.PARTS) + ["on"])
+	for d: Dictionary in _steps():
+		var i: int = HomeLight.PARTS.find(str(d["part"]))
+		if i >= 0:
+			assert_eq(str(d["key"]), "anvil_light_r%d" % (i + 1))
+			assert_eq(int(d["target"]), 4)
+	assert_eq(int(_steps()[0]["target"]), HomeLight.COVERS.size())
+
+
+func test_every_ring_can_be_made() -> void:
+	for part: String in HomeLight.PARTS:
+		var ring: Dictionary = cfg["rings"][part]
+		for sign_: String in ring["load"]["need"]:
+			var there: int = (ring["load"]["crates"] as Array).filter(func(c: Dictionary) -> bool: return c["sign"] == sign_ and c["good"]).size()
+			assert_gte(there, int(ring["load"]["need"][sign_]), "%s: enough %s" % [part, sign_])
+		assert_lt(float(ring["heat"]["low"]), float(ring["heat"]["high"]))
+		assert_true(Words.ANSWERS.has(part), "%s answers" % part)
+	for key: String in cfg["stand"]:
+		var at: Array = cfg["stand"][key]
+		assert_true(absf(float(at[0])) < HomeLight.HALF.x and absf(float(at[1])) < HomeLight.HALF.y, key + " is in the yard")
+
+
+func test_wren_says_nothing_twice() -> void:
+	var said: String = ""
+	for file: String in ["res://data/wren_lines.json", "res://data/planets/anvil/story.json", "res://data/planets/anvil/route.json"]:
+		said += FileAccess.get_file_as_string(file).replace("’", "'")
+	var lines: Array = Words.FILM.values() + [Words.OPENED]
+	for metal: String in Words.ANSWERS:
+		lines.append_array(Words.ANSWERS[metal])
+	for line: String in lines:
+		assert_false(said.contains(line), line)
+		assert_false(line.contains("!") or line.contains("—") or line.contains("–"), line)

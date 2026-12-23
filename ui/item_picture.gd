@@ -43,7 +43,7 @@ static func texture(id: String) -> Texture2D:
 
 
 ## The picture id of a row: its own `picture`, else its id without the list's prefix
-## (build_scoopie, tier_scoopie, hb_locker), else Lumi for her own upgrades.
+## (build_scoopie, tier_scoopie, hb_locker), else Lumi or Juno (glim) for their own upgrades.
 static func id_for(row: Dictionary) -> String:
 	if row.has("picture"):
 		return str(row["picture"])
@@ -56,7 +56,7 @@ static func id_for(row: Dictionary) -> String:
 			break
 	if texture(id) != null:
 		return id
-	return "lumi" if str(row.get("cat", "")) == "lumi" else ""
+	return {"lumi": "lumi", "glim": "glim"}.get(str(row.get("cat", "")), "")
 
 
 static func for_row(row: Dictionary) -> Texture2D:

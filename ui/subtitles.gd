@@ -75,11 +75,11 @@ const TOAST_KINDS: Dictionary = {
 ## (_still_true). They arrive as info, hint or story like any other line, and used to wait behind the
 ## rest of a burst until they were dropped. A sender may also use the kind "warn" itself.
 const WARNINGS: Dictionary = {
-	"%s is stuck in sand! Open Juno’s map and walk to Help.": "stuck",
-	"%s is stuck in mud! Open Juno’s map and walk to Help.": "stuck",
+	"%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help.": "stuck",
+	"%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help.": "stuck",
 	"%s has the hiccups. Walk over and press {interact}.": "hiccup",
-	"Hot casing. Ease off boost or cross clean ground. Fit an Air Conditioner at the workbench.": "climate",
-	"Frost building. Boost to warm up or cross clean ground. Fit a Heater at the workbench.": "climate",
+	"Too hot. Ease off boost or cross clean ground. Fit an Air Conditioner at the workbench.": "climate",
+	"Too cold. Boost to warm up or cross clean ground. Fit a Heater at the workbench.": "climate",
 }
 ## A warning without a check of its own is dropped after this long.
 const WARN_STALE_S: float = 45.0
@@ -650,9 +650,16 @@ func _live_radio() -> bool:
 	return picker != null and picker.is_open
 
 
+## The Codex hides the layers under it itself, but not one that a page before it (Juno's music) had
+## hidden already: that one came back over the open page.
+func _codex_up() -> bool:
+	var book := world.get("codex") as CodexScreen if world else null
+	return book != null and book.is_open
+
+
 func _check_under_screen(open: bool) -> void:
 	var was: bool = _under_screen
-	_under_screen = is_inside_tree() and ((open and get_tree().paused) or _live_radio())
+	_under_screen = is_inside_tree() and ((open and get_tree().paused) or _live_radio() or _codex_up())
 	if _under_screen:
 		visible = false
 	elif was:
