@@ -468,11 +468,13 @@ static func many(mesh: Mesh, material: Material, xfs: Array[Transform3D], custom
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = not custom.is_empty()
+	mm.use_colors = mm.use_custom_data  # Compatibility reads the vertex colours as black with custom data alone
 	mm.mesh = mesh
 	mm.instance_count = xfs.size()
 	for i: int in xfs.size():
 		mm.set_instance_transform(i, xfs[i])
 		if not custom.is_empty():
+			mm.set_instance_color(i, Color.WHITE)
 			mm.set_instance_custom_data(i, custom[i])
 	var mi := MultiMeshInstance3D.new()
 	mi.multimesh = mm
