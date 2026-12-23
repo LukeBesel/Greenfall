@@ -42,6 +42,9 @@ func _run() -> void:
 	var os_: OrbitSites = OrbitSites.of(w)
 	if os_ and os_.sm:
 		site = os_.sm.nearest
+	if DevHooks.has("tw-finish-real"):
+		await _reach_100(w)
+		return
 	var ctx: Dictionary = {"planet": "tidewell", "index": Homeward.planet_index("tidewell"), "lumi": patch, "site": site}
 	var film: Node = null
 	var how: String = "the film itself"
@@ -83,6 +86,34 @@ func _run() -> void:
 		tree.quit(0 if checks.values().all(func(v: bool) -> bool: return v) else 1)
 
 
+## --tw-finish-real: the planet's own 100% (HomewardDirector), with every letter closed as a player
+## would, instead of calling the hook: the film, then the toast, relic and letter follow it.
+func _reach_100(w: Node) -> void:
+	var home: HomewardDirector = HomewardDirector.of(w)
+	var pid: String = "tidewell"
+	(Homeward.state()["pct"] as Dictionary)[pid] = 0.999
+	home._on_restored(Homeward.store_current(1.0))
+	var film_seen := false
+	for i: int in 240:
+		var film: Node = w.find_child("TidewellFinish*", true, false)
+		film_seen = film_seen or film != null or home._finishing > 0
+		if film_seen and home._finishing <= 0:
+			break
+		if home._finishing <= 0 and w.has_method("any_modal_open") and bool(w.call("any_modal_open")):
+			for down: bool in [true, false]:
+				var ev := InputEventAction.new()
+				ev.action = "ui_cancel"
+				ev.pressed = down
+				Input.parse_input_event(ev)
+				await get_tree().process_frame
+		await get_tree().create_timer(0.5, true, false, true).timeout
+	if not film_seen:
+		print("[tw-finish] real 100%%: waiting: queue %s busy %s quiet %s loader %s saving %s modal %s launching %s story %s" % [home._queue, home._busy, home._quiet(), Loader.active, SaveManager.in_flight(), w.call("any_modal_open"), w.get("launching"), StoryScene.busy(w)])
+	print("[tw-finish] real 100%%: film %s, planet restored beat %s, relics %s" % ["played" if film_seen else "FAIL never started",
+		"given" if Homeward.beat_done("%s_restored" % pid) else "FAIL missing", Homeward.relics()])
+	get_tree().quit(0 if film_seen else 1)
+
+
 ## The base as it stands on a clean planet: its site restored, the cells round it clean, no haze.
 func _dress(w: Node, patch: Node3D) -> void:
 	var so: Node = w.get("orbit")
@@ -91,9 +122,10 @@ func _dress(w: Node, patch: Node3D) -> void:
 		var centre: int = globe.cell_at(patch.global_position)
 		var list: PackedInt32Array = globe.grid.cells_around(centre, CLEAN_RINGS)
 		var n: int = LifeDev.clean_cells(so, list, 3)
-		for c: int in list:  # water cells too (LifeDev leaves them)
+		for c: int in globe.grid.cells_within(globe.grid.centers[centre].normalized(), 900.0):  # the sea too, out to the skyline (LifeDev leaves it)
 			if globe.cells.state[c] == 5:
 				globe.cells.set_junk(c, 0.0)
+		globe.cells.flush()
 		print("[tw-finish] preview: cleaned %d cells round Lumi" % n)
 	var sites: int = 0
 	for s: Node in w.find_children("TideSite*", "Node3D", true, false):

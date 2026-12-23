@@ -67,11 +67,11 @@ vec4 heads(vec2 p) {
 			vec2 g = vec2(float(x), float(y));
 			vec2 c = i + g;
 			float r1 = h21(c + 3.1);
-			if (r1 < 0.3) { continue; }  // bare sand
+			if (r1 < 0.14) { continue; }  // bare sand
 			vec2 o = vec2(h21(c + 11.7), h21(c + 29.3)) * 0.7 + 0.15;
 			vec2 v = g + o - f;
 			float ang = atan(v.y, v.x);
-			float rad = mix(0.18, 0.44, r1 * r1) * (1.0 + 0.16 * sin(ang * 5.0 + r1 * 20.0) + 0.08 * sin(ang * 11.0 + r1 * 50.0));
+			float rad = mix(0.24, 0.5, r1 * r1) * (1.0 + 0.16 * sin(ang * 5.0 + r1 * 20.0) + 0.08 * sin(ang * 11.0 + r1 * 50.0));
 			float k = 1.0 - smoothstep(0.35, 1.0, length(v) / rad);
 			if (k > best) { best = k; id = h21(c + 47.9); }
 		}
@@ -156,9 +156,9 @@ void fragment() {
 		if (detail > 0.5) {  // branching texture, brighter at the head's crown
 			fine = 0.55 + 0.45 * smoothstep(0.3, 0.7, vnoise(q * 5.5) * 0.6 + vnoise(q * 11.0 + 2.0) * 0.4);
 		}
-		float spill = smoothstep(0.35, 0.75, fbm3(q * 0.16 + 3.0)) * 0.2;  // one lagoon colour between them
+		float spill = smoothstep(0.35, 0.75, fbm3(q * 0.16 + 3.0)) * 0.3;  // one lagoon colour between them
 		float habitat = clamp(reefm * 0.8 + (1.0 - smoothstep(0.7, 5.0, depth)) * 0.4 + 0.5, 0.0, 1.0) * smoothstep(0.03, 0.3, depth);
-		float zk = mix(0.12, 1.0, zone) * habitat;
+		float zk = mix(0.4, 1.0, zone) * habitat;
 		float colony = (hs * fine + spill * (1.0 - hs)) * zk;
 		// Mostly sea green and lagoon blue; about one head in four is warm, one in eight violet.
 		vec3 hc = mix(reef_a, reef_c, step(0.36, id));
@@ -174,7 +174,7 @@ void fragment() {
 		float g = reef * (lit * breathe + crest * 0.8) * colony * clean * through;
 		// The wave's own soft front: a faint lift of the whole water as the light passes.
 		float wash = reef * crest * 0.2 * habitat * clean;
-		glow = pal * g * 0.32 * reef_gain + mix(reef_c, fresh_col, 0.5) * wash;
+		glow = pal * g * 0.5 * reef_gain + mix(reef_c, fresh_col, 0.5) * wash;
 		col = mix(col, pal * 0.62, clamp(g * 1.6, 0.0, 1.0));
 		a = max(a, clamp(g * 1.1 + wash * 0.5, 0.0, 0.86));
 	}

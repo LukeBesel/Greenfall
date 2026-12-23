@@ -307,7 +307,7 @@ func _frame_of_film() -> void:
 			for k: int in 16:
 				runs.append(int(_open_m(Vector2(cos(TAU * k / 16.0), sin(TAU * k / 16.0)))))
 			print("[tw-finish] open water by heading %s, Lumi at %s facing %s, picked %s" % [runs, Vector2(at3.x, at3.z), Vector2(f3.x, f3.z), u])
-		_reach = clampf(float(pick[1]) - _out, 14.0, 90.0)
+		_reach = clampf(float(pick[1]) + (_shore(u) if _yard else 0.0) - _out, 14.0, 90.0)
 		sea_dir = (_sea.global_basis * Vector3(u.x, 0.0, u.y)).slide(up).normalized()
 	_fb = Basis.looking_at(sea_dir, up)
 	print("[tw-finish] water %s, %d m of it, the shore %d m from Lumi" % ["found (r %d m)" % int(_sea_r) if _sea else "not found", int(_reach), int(_out)])
@@ -361,7 +361,8 @@ func _open_m(u: Vector2) -> float:
 		elif clear < 2 and d > first + 8.0:
 			break
 		d += 4.0
-	return open
+	# From a yard only the water counts, so the film turns from a pier or pad that runs far out.
+	return minf(open, maxf(0.0, _sea_r - _shore(u))) if _yard else open
 
 
 ## True where nothing solid stands over the water at a point of the sea's plane.
