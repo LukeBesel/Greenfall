@@ -124,3 +124,22 @@ func test_the_first_cd_hint_waits_until_hints_are_shown() -> void:
 	assert_eq(_shown, [tr("A scratched CD lay under the trash.")] as Array[String], "the first one that can be shown")
 	finds._show("s:sunbaked", 6, true)
 	assert_eq(_shown.size(), 1, "and only once")
+
+
+func test_the_find_receipt_counts_as_the_codex_does_on_a_later_world() -> void:
+	var eggs: EasterEggs = autofree(EasterEggs.new())
+	var before: Array[String] = []
+	for e: Dictionary in Economy.read_json("res://data/eggs.json")["eggs"]:
+		var id := str(e["id"])
+		eggs.defs[id] = e
+		if before.size() < 3 and id != "hopscotch" and str(e.get("where", "")) == "":
+			before.append(id)
+	GameState.flags["museum_eggs"] = before  # what travels along (systems/locker_items.gd)
+	eggs.found("hopscotch")
+	assert_eq(Codex.curiosities_found(), 4)
+	assert_eq(EasterEggs.found_count(), 4)
+	assert_eq(_shown.size(), 1)
+	if not _shown.is_empty():
+		assert_string_contains(_shown[0], "(4 / %d)" % eggs.defs.size())
+	GameState.flags["museum_eggs"] = before + ["hopscotch"]
+	assert_eq(EasterEggs.found_count(), 4, "a find counts once")

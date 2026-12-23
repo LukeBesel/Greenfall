@@ -463,8 +463,14 @@ static func is_found(id: String) -> bool:
 	return bool(GameState.flags.get("egg_" + id, false))
 
 
+## The finds of the worlds before this one count too, as in the Codex (LockerItems keeps them in
+## "museum_eggs"): on a new world the receipt began again at 1.
 static func found_count() -> int:
-	return (GameState.flags.get("eggs_found", []) as Array).size()
+	var ids: Array = (GameState.flags.get("eggs_found", []) as Array).duplicate()
+	for id: Variant in GameState.flags.get("museum_eggs", []):
+		if id not in ids:
+			ids.append(id)
+	return ids.size()
 
 
 func _parts_seen(id: String) -> Array:
