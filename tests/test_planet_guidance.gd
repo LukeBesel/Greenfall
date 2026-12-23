@@ -167,10 +167,10 @@ func test_chapters_follow_the_planets_own_route(planet: String = use_parameters(
 
 
 func test_a_chapter_can_start_at_the_planets_own_goal() -> void:
-	Chapters._cfg = {"tidewell": [{"id": "a", "title": "A", "starts_at": "tw_pad"}, {"id": "b", "title": "B", "starts_at": "tw_dredger_3"}]}
+	Chapters._cfg = {"tidewell": [{"id": "a", "title": "A", "starts_at": "tw_pad"}, {"id": "b", "title": "B", "starts_at": "tw_sea20"}]}
 	assert_eq(Chapters.of_step(_ids("tidewell").size() - 1, [], "tidewell"), 0)
 	assert_eq(Chapters.of_goal("tw_drive_6", [], "tidewell"), 0)
-	assert_eq(Chapters.of_goal("tw_dredger_3", [], "tidewell"), 1)
+	assert_eq(Chapters.of_goal("tw_sea20", [], "tidewell"), 1)
 	assert_eq(Chapters.of_goal("tw_pct30", [], "tidewell"), 1)
 	assert_eq(Chapters.start_pos({"starts_at": "home_drive_5"}, [], "tidewell"), -1, "Verdance's goals are not on this list")
 

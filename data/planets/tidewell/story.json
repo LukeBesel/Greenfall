@@ -48,6 +48,15 @@
     },
     "hub_wake_6": {
       "why": "Ring the Bell Buoy. Every island on Tidewell will hear it."
+    },
+    "hub_wake_7": {
+      "why": "Wake the Hill Pump. From the top you can see the whole harbour."
+    },
+    "hub_wake_8": {
+      "why": "Wake the Ferry Crane so the raft can carry bales between islands."
+    },
+    "hub_wake_9": {
+      "why": "Wake the Kelp Mast so the crews can find the old kelp beds."
     }
   },
   "juno": {

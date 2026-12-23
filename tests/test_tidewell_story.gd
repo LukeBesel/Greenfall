@@ -130,16 +130,16 @@ func test_optional_bases_each_have_a_step() -> void:
 			assert_eq(str(g["key"]), "hub_woken_%d" % int(g["site"]), g["id"])
 			by_site[int(g["site"])] = g
 	for h: Dictionary in _hubs():
-		if int(h["order"]) > 6:
+		if int(h["order"]) > HubPlan.main_total("tidewell"):
 			assert_true(by_site.has(int(h["site"])), "%s has a goal" % h["name"])
 			assert_string_contains(str(by_site[int(h["site"])]["desc"]), str(h["name"]))
 			assert_string_contains(str(by_site[int(h["site"])]["desc"]), str(h["landmark"]["name"]))
-	assert_eq(by_site.size(), 6)
+	assert_eq(by_site.size(), 12 - HubPlan.main_total("tidewell"), "a base on the main path has the generated steps, not one of its own")
 
 
 func test_chapters_start_at_real_steps_in_route_order() -> void:
 	var chapters: Array = _read(DIR + "chapters.json").get("chapters", [])
-	assert_between(chapters.size(), 5, 7)
+	assert_between(chapters.size(), 5, 8)
 	var timeline: Array = PlanetSteps.objectives([], "tidewell").map(func(d: Dictionary) -> String: return str(d["id"]))
 	timeline.append_array(_steps(_route()["goals"]).map(func(d: Dictionary) -> String: return str(d["id"])))
 	var own: Array = _all_steps().map(func(d: Dictionary) -> String: return str(d["id"]))
@@ -152,7 +152,7 @@ func test_chapters_start_at_real_steps_in_route_order() -> void:
 		ids[c["id"]] = true
 		var s: String = str(c["starts_at"])
 		var hub_step: bool = false
-		for n: int in range(2, 7):
+		for n: int in range(2, HubPlan.main_total("tidewell") + 1):
 			hub_step = hub_step or s == "hub_fly_%d" % n or s == "hub_wake_%d" % n
 		assert_true(own.has(s) or hub_step, "%s starts at a real step (%s)" % [c["id"], s])
 		assert_gt(timeline.find(s), at, "%s comes after the chapter before" % c["id"])
