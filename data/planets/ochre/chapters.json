@@ -41,7 +41,14 @@
       "title": "Load 42",
       "starts_at": "rocket_tier_3",
       "line": "One haul truck never left. Its tank is still full.",
-      "done": "OH-7's fuel is aboard, and WREN has a fix on the call."
+      "done": "OH-7's fuel is aboard, and the depot runs on the suns."
+    },
+    {
+      "id": "slag_and_glass",
+      "title": "Slag and glass",
+      "starts_at": "hub_fly_7",
+      "line": "Two bases left, Lumi. The smelter, and the glass past it.",
+      "done": "All eight bases are awake, and WREN has a fix on the call."
     },
     {
       "id": "whole_pit",

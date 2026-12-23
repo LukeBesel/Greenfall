@@ -64,6 +64,8 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 	_palms = variant != "glass"
 	_gv = PackedVector3Array()
 	ground_look(tmat, id, variant, st, r)
+	if start:
+		site.set_meta("keep_clear", Museum.ground("ochre"))  # built later: no boulder or crate on its floor
 	var lm: Dictionary = {}
 	match id:
 		"hub_base":
@@ -618,6 +620,7 @@ static func _plants(site: Node3D, radius: float, clear_r: float, restore: float,
 
 
 static func _mm(site: Node3D, mesh: Mesh, xfs: Array, vis: float, shadows: bool, tint: Color = Color(-1, 0, 0)) -> void:
+	xfs = Museum.off_ground(xfs, site.get_meta("keep_clear", Rect2()))
 	if xfs.is_empty():
 		return
 	var mm := MultiMesh.new()

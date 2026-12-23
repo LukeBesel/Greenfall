@@ -85,7 +85,7 @@ static func wear_lot(gp: Node3D, cells: SphereCells, owners: PackedInt32Array, s
 		m.set_shader_parameter("court_cells", owners)
 		# Same concrete, at the original scale and tone of the kit plates.
 		m.set_shader_parameter("tex_scale", 0.45)
-		m.set_shader_parameter("tint", Color(0.30, 0.29, 0.295))
+		m.set_shader_parameter("tint", Color(0.70, 0.67, 0.64))
 		m.set_shader_parameter("wetness", 0.54)
 		plates.set_surface_override_material(i, m)
 		return m

@@ -41,26 +41,27 @@ func _make(id: String) -> Node3D:
 				c.add_child(part)
 			return c
 		"radio":
-			var st: MeshInstance3D = YardArt.radio_stand().mi(0.15)
-			YardArt.set_powered(st, true)
-			return st
+			var rs := Node3D.new()
+			YardArt.set_powered(RadioStandModel.mount(rs), true)
+			return rs
 		"generator":
-			return YardArt.generator().mi(0.15)
+			var gen := MeshInstance3D.new()
+			GeneratorModel.mount(gen)
+			YardArt.set_powered(gen, true)
+			return gen
 		"lamps":
-			var lamp: MeshInstance3D = YardArt.street_lamp().mi(0.15)
+			var lamp := MeshInstance3D.new()
+			YardLampModel.dress(lamp)
 			YardArt.set_powered(lamp, true)
 			return lamp
 		"nursery":
 			var n := Node3D.new()
-			var g: MeshInstance3D = YardArt.nursery(Vector2(5.0, 3.4)).mi(0.15)
-			n.add_child(g)
+			var g: MeshInstance3D = NurseryModel.garden(n, Vector2(5.0, 3.4))
 			YardArt.set_powered(g, true)
-			n.add_child(YardArt.nursery_grass(Vector2(5.0, 3.4)))
+			n.add_child(NurseryModel.grass(Vector2(5.0, 3.4)))
 			return n
 		"air_scrubber":
-			var su: MeshInstance3D = YardArt.scrubber().mi(0.15)
-			YardArt.set_powered(su, true)
-			return su
+			return ScrubberModel.standalone()
 		"bot_fabricator":
 			return FabricatorModel.new()
 		"conveyor":

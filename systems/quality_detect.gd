@@ -9,6 +9,9 @@ const LOW := 0
 const MEDIUM := 1
 const HIGH := 2
 
+## Built-in PC graphics draw 3D at this share of a screen larger than 1600x900 (pick()).
+const BUILT_IN_SCALE: float = 0.75
+const BUILT_IN_FULL_PIXELS: float = 1600.0 * 900.0
 ## Software rasterisers and VMs: always Low.
 const SOFTWARE_HINTS: Array[String] = ["llvmpipe", "lavapipe", "swiftshader", "softpipe", "microsoft basic", "virtio", "vmware", "virgl"]
 ## Steam Deck APU names (LCD "Custom GPU 0405", OLED "Custom GPU 0932", "VanGogh"/"Sephiroth").
@@ -75,6 +78,7 @@ static func pick(info: Dictionary) -> Dictionary:
 	var why: String = ""
 	var handheld: bool = is_handheld(info)
 	var weak: bool = false  # [v10ui] hardware that cannot run the High default at all
+	var built_in: bool = false  # a PC's built-in graphics, on the Standard renderer
 	if str(info.get("method", "forward_plus")) not in ["forward_plus", ""]:
 		q = LOW
 		why = "%s renderer" % str(info.get("method", "")).capitalize()
@@ -107,6 +111,7 @@ static func pick(info: Dictionary) -> Dictionary:
 			weak = true
 			why = "Intel Mac (%s)" % _short(str(info.get("adapter", "")))
 	elif type == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
+		built_in = true
 		# Played on an Intel Core 7 150U (22 Dec 2026): High gave 8 to 13 FPS and took 8 GB.
 		q = LOW
 		weak = true
@@ -124,6 +129,10 @@ static func pick(info: Dictionary) -> Dictionary:
 	# Big screens on weak GPUs: render 3D a little smaller (the interface stays sharp).
 	if q == LOW and scale >= 1.0 and pixels > 1920.0 * 1200.0:
 		scale = 0.75 if pixels <= 2560.0 * 1600.0 else 0.67
+	elif q == LOW and scale >= 1.0 and built_in and pixels > BUILT_IN_FULL_PIXELS:
+		# Built-in PC graphics pay most per pixel: Low at 1080p and full size gave 18 FPS and 31 to
+		# 55 ms of graphics time a frame (docs/PLAYTEST_REPORT.md, session 4). FSR sharpens it back up.
+		scale = BUILT_IN_SCALE
 	elif q == MEDIUM and scale >= 1.0 and pixels > 2560.0 * 1600.0:
 		scale = 0.85
 	if float(info.get("ram_gb", 16.0)) > 0.0 and float(info.get("ram_gb", 16.0)) < 6.0 and q > LOW:

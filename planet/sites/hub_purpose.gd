@@ -34,7 +34,7 @@ var card_text: String = ""  # what the card shows now (tests, the clarity log)
 var title_reason: String = ""  # the arrival title's "why we came" line (tests, the walkthrough)
 var _t: float = 0.0
 var _lvl_t: float = 0.0
-var _clean_yards := Vector2i.ZERO  # Finished / total once all Verdance yards are awake.
+var _clean_yards := Vector2i.ZERO  # Finished / total once all the planet's yards are awake.
 var _spot: Node3D           # the landmark's interact anchor
 var _beacon: Node3D
 var _way: Waypoint
@@ -289,6 +289,8 @@ func step_text(i: int, d: Dictionary) -> String:
 		"outposts":
 			return tr("Repair an outpost here: %d / %d") % [int(d["have"]), int(d["need"])]
 		"build":
+			if str(d.get("id", "")) == FarYard.BIN:
+				return tr("Build the trash bin on the marked spot.")
 			return tr("Build on the marked spot: %s (%s)") % [FarYard.title(str(d.get("id", "bench"))), Currencies.cost_text(FarYard.cost(planet, str(d.get("id", "bench"))))]
 		"robot":
 			if int(d.get("need", 1)) <= 1:
@@ -440,7 +442,7 @@ func _update_levels() -> void:
 	# Reuse the level survey, including side towns. Empty regions have zero
 	# share. Only the home region needs an extra count on this three-second tick.
 	_clean_yards = Vector2i.ZERO
-	if planet == "verdance" and awake == entries.size():
+	if awake == entries.size() and PlanetSteps.guided(planet):
 		if sm.region_clean(0) >= 1.0:
 			clean += 1
 		_clean_yards = Vector2i(clean, awake)
@@ -645,8 +647,7 @@ func _refresh() -> void:
 	# the landmark's mark and the woken landmark's glow step back while any beam draws.
 	# A title hides the mission marker. Do not briefly direct Lumi to
 	# the landmark while the first local job is still taking its place.
-	var hud := so.w.get("hud") as HUD
-	var beam_up := (hud and hud.all_held()) or not Waypoint.showing(0.05).is_empty()
+	var beam_up := beacon_waits()
 	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site) and not beam_up, lm)
 	# Reaching a block, lifting a bale or opening the Bay briefly hides
 	# the trail. Keep that pause quiet until the landmark is the next job.
@@ -689,7 +690,7 @@ func _refresh() -> void:
 
 
 func _landmark_due(guided: bool, ready: bool) -> bool:
-	if not guided or planet != "verdance":
+	if not guided or not PlanetSteps.guided(planet):
 		return true
 	return ready and not needs_supply_upgrade(site) and GameState.can_afford_all(HubPlan.wake_cost(planet))
 
@@ -724,6 +725,12 @@ func _card_says_it() -> bool:
 	# departure requirement (15%) during the 10% and 13% missions.
 	# Keep the main goal in charge through hints and price changes.
 	return not def.is_empty() and HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet)
+
+
+## A title or the card's beam is guiding: the woken landmark's glow stays off.
+func beacon_waits() -> bool:
+	var hud := so.w.get("hud") as HUD
+	return (hud and hud.all_held()) or not Waypoint.showing(0.05).is_empty()
 
 
 func _show_beacon(on: bool, lm: Dictionary) -> void:

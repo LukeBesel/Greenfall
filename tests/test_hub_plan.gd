@@ -23,6 +23,8 @@ func before_each() -> void:
 	_research = Research.state().duplicate(true)
 	_active = HubPlan.active_planet
 	GameState.orbit = {"schema": 1}
+	for site: int in range(1, 16):  # these are about the steps after the base's bin (test_far_yard.gd has that one)
+		FarYard.mark_built(site, FarYard.BIN)
 	HubPlan.active_planet = "verdance"
 
 
@@ -616,18 +618,18 @@ func test_gantry_wake_points_to_an_optional_purchase_at_the_local_workbench() ->
 	assert_eq(captions.size(), 2, "keep the repair and the plans together in the existing reward caption")
 	assert_string_contains(captions[-1], "Frame repaired")
 	assert_string_contains(captions[-1], "Bot Fabricator")
-	assert_string_contains(captions[-1], "Build → Machines")
+	assert_string_contains(captions[-1], "under Base")
 	assert_false(BotFabricator.built(w), "the wake leaves the purchase to the player")
 	assert_false(Homeward.at_home_site(w))
-	assert_true(UpgradesScreen.tab_visible("build", w))
+	assert_true(UpgradesScreen.tab_visible("patch", w))
 	var price := BotFabricator.cost("verdance")
 	for currency: String in price:
 		GameState.currencies[currency] = BigNum.from_float(price[currency])
-	var rows := BenchLists.builds(w).filter(func(row: Dictionary) -> bool: return row.id == "bot_fabricator")
+	var rows := BenchLists.upgrades(w).filter(func(row: Dictionary) -> bool: return row.id == "bot_fabricator")
 	assert_eq(rows.size(), 1)
 	if rows.is_empty():
 		return
-	assert_eq(rows[0].cat, "machines")
+	assert_eq(rows[0].cat, "base")
 	assert_eq(rows[0].state, "ready")
 	assert_string_contains(rows[0].desc, "Bot Bay → Fabricator")
 	BotFabricator.state("verdance")["mix"] = {"scoopie": 3, "haulbug": 1}  # older visit, no purchase
@@ -698,6 +700,14 @@ func test_woken_main_yards_leave_the_next_milestone_to_the_objective_card() -> v
 	assert_false(yard._card_says_it(), "an unfinished base keeps its own instructions")
 
 
+## A planet's 10% survey with bases still to come after it: flights may be taken ahead during it.
+## The tests below use this chain of their own, so a planet may lay out its story as it likes.
+const SURVEY_ROUTE: Array = [{"hub": 2}, {"hub": 3},
+	{"id": "ochre_power", "text": "Clean 10% of Ochre", "type": "planet_pct", "target": 0.1, "radio": true,
+		"desc": "Fly to new bases. Each one you wake cleans while you’re away."},
+	{"hubs": "rest"}]
+
+
 func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_jobs() -> void:
 	var planet := PlanetCfg.current
 	PlanetCfg.current = "ochre"
@@ -722,7 +732,7 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	yard.site = 2
 	for i: int in [1, 2]:
 		HubPlan.state(i).merge({"seen": true, "woken": true}, true)
-	o.chain = PlanetSteps.objectives([], "ochre")
+	o.chain = PlanetSteps.expand_own(SURVEY_ROUTE, "ochre")
 	while o.chain[o.step].id != "ochre_power":
 		o.step += 1
 	var survey := o.step
@@ -899,7 +909,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	yard.site = 5
 	o._refresh_route()
 	assert_eq(o.current().id, "ochre_exit")
-	assert_eq(card.chapter_text(), "Chapter 6 · Load 42", "Ochre has chapters now: the last one titles the survey")
+	assert_eq(card.chapter_text(), "Chapter 7 · Slag and glass", "Ochre has chapters now: the last one titles the survey")
 	assert_true(o.step_price().is_empty())
 	yard.site = 6
 	o._refresh_route()
@@ -1963,7 +1973,8 @@ func test_offworld_flight_matches_card_and_return(planet: String = use_parameter
 	OrbitSites._return_offers(rows, town, planet)
 	assert_eq(rows[1].name, town)
 	assert_true(rows[1].get("preferred", false))
-	assert_false(rows[2].has("gift"))
+	assert_false(rows[1].has("gift"), "the main path names its own reward")
+	assert_eq(rows[2].get("gift", {}), HubPlan.entry(planet, 8).get("gift", {}), "a side base shows what it pays")
 	HubPlan.state(site).seen = true
 	assert_eq(card.flight_destination(trip), "")
 	assert_eq(card.flight_destination(repair), town)

@@ -175,8 +175,12 @@ func test_the_order_other_parts_of_the_game_lean_on() -> void:
 	assert_eq(ids.back(), "ochre_exit", "the story ends where the way onward opens")
 	assert_eq(float(_chain().back()["target"]), Homeward.leave_pct(Homeward.planet_index("ochre")), "at the planet's leave share")
 	assert_true(Objectives.offers_survey_flight(_chain()[ids.find("ochre_power")]))
-	assert_eq(ids.slice(ids.find("ochre_power") + 1, ids.find("hub_wake_5") + 1), ["rocket_tier_2", "hub_fly_4", "hub_wake_4", "hub_fly_5", "hub_wake_5"],
-		"flights taken ahead during the 10% step are skipped in one go")
+	# Something new to do between the marks: a cleaning share is never followed by another one.
+	var pct_before: bool = false
+	for d: Dictionary in _chain():
+		var pct: bool = str(d.get("type", "")) == "planet_pct"
+		assert_false(pct and pct_before, "%s: a base or a build before the next mark" % str(d["id"]))
+		pct_before = pct
 	assert_string_contains(Objectives.step_why(_chain()[ids.find("ochre_power")]), "Fly")
 
 
@@ -330,7 +334,7 @@ func test_merged_chapters_put_every_step_in_the_right_one() -> void:
 	assert_eq(Chapters.list("ochre"), Economy.read_json(OWN + "chapters.json")["chapters"], "the merged block is the one written here")
 	var steps: Array = _ids(_chain())
 	var want: Dictionary = {"ochre_depot": 0, "tower": 0, "hub_wake_2": 1, "ochre_sifter": 2, "ochre_hex20": 2, "hub_wake_3": 3,
-		"ochre_green": 3, "ochre_power": 3, "hub_fly_4": 4, "ochre_charge": 4, "hub_wake_6": 5, "ochre_exit": 5}
+		"ochre_green": 3, "hub_fly_4": 4, "ochre_power": 4, "hub_wake_6": 5, "ochre_charge": 5, "hub_wake_8": 6, "ochre_exit": 6}
 	for id: String in want:
 		assert_eq(Chapters.of_step(steps.find(id), steps, "ochre"), int(want[id]), "%s is in chapter %d" % [id, int(want[id]) + 1])
 	assert_eq(Chapters.label(1, "ochre"), "Chapter 2 · The Fallen Wheel")

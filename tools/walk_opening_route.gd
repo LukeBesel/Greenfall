@@ -196,11 +196,9 @@ static func _start_builder(site: int) -> void:
 				return
 		await WalkOpening._open_bench()
 		var bench := w.get("upgrades") as UpgradesScreen
-		for i: int in UpgradesScreen.TABS.size():
-			if UpgradesScreen.TABS[i].id == "build":
-				await WalkOpening._click(bench._tab_buttons[i])
-				await WalkOpening._frames(4)
-				break
+		if bench._tab != "patch":
+			await WalkOpening._click(bench._tab_buttons[0])
+			await WalkOpening._frames(4)
 		await Towns._pay(BotFabricator.cost("verdance"), "bot_fabricator", WalkOpening._click_tag.bind("bot_fabricator"))
 		await WalkOpening._close_bench()
 		var starter := BotFabricator.of(w)

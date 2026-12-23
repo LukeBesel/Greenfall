@@ -238,6 +238,8 @@ func _workers_idle() -> void:
 
 ## Everything the set reads, off the main thread (the TV has most of it already; the Codex has not).
 func _ask_shaders() -> void:
+	if not BuildBudget.threads_ok():
+		return
 	var left := PackedStringArray()
 	for p: String in VisionScenes.files(str(_def.get("scene", ""))):
 		if ResourceLoader.exists(p) and ResourceLoader.load_threaded_request(p) == OK:

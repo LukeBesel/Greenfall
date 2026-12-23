@@ -340,7 +340,14 @@ static func dump_allowed() -> bool:
 
 ## The restart checklist sends Lumi straight to the bench after his first unload.
 ## Count the sale before paying any shortfall so a saved profile cannot repeat it.
-static func _finish_dump(paid: float) -> float:
+## [slowspots] After the first unload only a load of COUNTS_FROM of the chest is a "fill the bin" trip:
+## a visit with a piece or two pays as before but does not tick the goal.
+const COUNTS_FROM: float = 0.75
+
+
+static func _finish_dump(paid: float, full: float = 1.0) -> float:
+	if full < COUNTS_FROM and float(GameState.stats.get("junk_dumps", 0)) > 0.0:
+		return paid
 	GameState.inc_stat("junk_dumps")
 	if GameState.stats["junk_dumps"] != 1.0 or Homeward.current_planet() != 0:
 		return paid
@@ -375,8 +382,8 @@ static func dump_compartment(patch: Node3D, at: Vector3, into: Object = null) ->
 	else:
 		paid = dump_value(contents)
 		GameState.add_currency("cubes", BigNum.from_float(paid))
-	paid = _finish_dump(paid)
 	var cap: float = float(patch.call("capacity"))
+	paid = _finish_dump(paid, vol / maxf(cap, 0.001))
 	EventBus.compartment_changed.emit(0.0, cap)
 	var model: Node = patch.get("model")
 	if model and model.has_method("set_fill"):

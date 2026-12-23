@@ -261,7 +261,7 @@ func test_auto_bale_flies_home_but_paid_projects_and_notes_stay_with_their_plane
 	GameState.add_currency("cubes", BigNum.from_float(50000.0))
 	assert_eq(Economy.buy_upgrade("baler"), 1)
 	assert_eq(Economy.buy_upgrade("compartment_size", 6), 6)
-	GameState.world.hub_level = 2
+	GameState.world.hub_level = 3
 	Research.grant("salvage_logic")
 	Research.grant("scoop_beam")
 	for id: String in ["wide_beam", "field_notebook", "conveyor", "auto_baler"]:
@@ -972,22 +972,29 @@ func test_first_flight_and_round_trip_share_parts_only_and_never_repeat_a_kit() 
 	_check(0.0, 0.25)
 
 
-func test_ochre_landing_bench_survives_globe_setup_and_return_without_another_kit() -> void:
+func test_ochre_lands_on_an_empty_yard_and_old_saves_keep_their_bench() -> void:
 	GameState.use_orbit_world({})
 	Camp.migrate()
 	assert_false(Camp.bench_ok(), "Verdance still begins with a broken bench")
 	assert_true(SaveManager.save_game(false))
 	assert_true(Homeward.travel_to_planet(1, null))
-	assert_true(Camp.bench_ok(), "Ochre's arrival kit includes a working bench")
+	assert_false(Camp.bench_ok(), "nothing stands on landing: Lumi builds the workbench")
+	assert_false(Camp.bin_ok(), "nor the trash bin")
+	assert_true(Camp.bench_missing(), "a marked spot, not a broken bench")
 	var kit := float(Homeward.arrival_kit(1)["parts"])
 	var glass := float(Homeward.arrival_kit(1)["cubes"])
 	GameState.use_orbit_world({})
 	Camp.migrate()
-	assert_true(Camp.bench_ok(), "the live globe yard gets the repair")
+	assert_true(Camp.bench_missing(), "the live globe yard is empty too")
+	assert_false(Camp.bin_ok())
+	Camp.set_bench_ok(true)
+	Camp.migrate()
+	assert_true(Camp.bench_ok(), "a built bench stays built")
 	assert_eq(GameState.stats.get("bench_repaired", 0), 0)
 	assert_eq(BenchTiers.tier(), 1)
 	assert_true(GameState.spend("parts", BigNum.from_float(1.0)))
-	# A pre-fix touchdown had already run both migrations with the wrong bench.
+	# A save from when the arrival kit held a working bench: its landing yard keeps it.
+	(GameState.flat_world["camp"] as Dictionary)["bench"] = true
 	var old := {"bench": false, "migrated": true, "migrated2": true, "built": {"lamps": true}}
 	GameState.orbit = {"hub_worlds": {"0": {"camp": old}, "1": {"camp": {"bench": false}}}}
 	GameState.flags.erase("late_start_robots")
