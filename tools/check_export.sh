@@ -4,11 +4,14 @@
 # before handing out any build. usage: tools/check_export.sh GODOT [OUT_FOLDER]
 set -eu
 godot="$1"; repo="$(cd "$(dirname "$0")/.." && pwd)"; out="${2:-$(mktemp -d)}"
-mkdir -p "$out/home"; log="$out/start.log"; rm -rf "$out/Greenfall.app" "$out/Greenfall.zip"
+mkdir -p "$out/home"; log="$out/start.log"; rm -rf "$out/Greenfall.app" "$out/Greenfall.zip" "$out/started"
 "$godot" --headless --path "$repo" --export-release "macOS" "$out/Greenfall.zip" > "$out/export.log" 2>&1 || true
 [ -f "$out/Greenfall.zip" ] || { echo "FAIL: no export"; grep -a ERROR "$out/export.log" | head -5; exit 1; }
 ditto -xk "$out/Greenfall.zip" "$out"
-HOME="$out/home" "$out/Greenfall.app/Contents/MacOS/Greenfall" --headless --log-file "$log" -- --fresh --orbit --no-intro --quit-after=20 > "$out/out.log" 2>&1 &
+# Started from a plain folder, not as an app: a crash should then not put a system window on the screen.
+mkdir "$out/started"; mv "$out/Greenfall.app/Contents" "$out/started/Game"; rm -rf "$out/Greenfall.app" "$out/started/Game/Info.plist"
+mv "$out/started/Game/Resources/Greenfall.pck" "$out/started/Game/MacOS/"
+HOME="$out/home" "$out/started/Game/MacOS/Greenfall" --headless --log-file "$log" -- --fresh --orbit --no-intro --quit-after=20 > "$out/out.log" 2>&1 &
 pid=$!; n=0
 while kill -0 $pid 2>/dev/null; do
 	n=$((n + 1))

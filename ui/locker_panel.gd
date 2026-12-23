@@ -145,7 +145,17 @@ func _ready() -> void:
 		add_child(_rail)
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_rail.alignment = BoxContainer.ALIGNMENT_CENTER
+	# The strip sits in a plain Control, so the tabs take the room the header has and never widen it:
+	# sized from the page, they kept a page that was once too wide too wide for good.
+	var slot := Control.new()
+	slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slot.mouse_filter = Control.MOUSE_FILTER_PASS
+	_rail.add_child(slot)
+	var strip := HBoxContainer.new()
+	strip.alignment = BoxContainer.ALIGNMENT_CENTER
+	strip.set_anchors_preset(Control.PRESET_FULL_RECT)
+	slot.add_child(strip)
+	_rail = strip
 	sc.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	sc.custom_minimum_size.y = 42
 	sc.follow_focus = true
@@ -158,17 +168,27 @@ func _ready() -> void:
 		arrow.custom_minimum_size = Vector2(42,34)
 		arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		arrow.pressed.connect(_cycle_category.bind(dir,sc))
-		_rail.add_child(arrow)
+		strip.add_child(arrow)
 		if dir < 0:
-			_rail.add_child(sc)
+			strip.add_child(sc)
 	_list = HBoxContainer.new()
 	_list.alignment = BoxContainer.ALIGNMENT_CENTER
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 5)
 	sc.add_child(_list)
 	var fit_tabs := func() -> void:
-		sc.custom_minimum_size.x = minf(_list.get_combined_minimum_size().x, maxf(92,size.x-224))
-	resized.connect(fit_tabs)
+		var arrows := 2.0 * (42.0 + strip.get_theme_constant("separation"))
+		var room := maxf(92.0, slot.size.x - arrows)
+		# Tabs give up their spare width before one of them is cut (they scroll if that is not enough).
+		var gaps := float(_list.get_theme_constant("separation") * maxi(0, _who_btns.size() - 1))
+		var each := LockerTab.WIDTH
+		while each > 0.0 and _who_btns.reduce(func(sum: float, b: Button) -> float: return sum + maxf(each, b.get_minimum_size().x), gaps) > room:
+			each -= 1.0
+		for b: Button in _who_btns:
+			b.custom_minimum_size.x = each
+		sc.custom_minimum_size.x = minf(_list.get_combined_minimum_size().x, room)
+		slot.custom_minimum_size = Vector2(92.0 + arrows, strip.get_combined_minimum_size().y)
+	slot.resized.connect(fit_tabs)
 	_list.minimum_size_changed.connect(fit_tabs)
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -339,7 +359,7 @@ func _show_editor() -> void:
 		_fit.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		_host.add_child(_fit)
 		_fit.add_child(ed)
-		_fit.custom_minimum_size = ed.get_combined_minimum_size() * 0.8
+		ed.minimum_size_changed.connect(_fit_builder)
 		_fit.resized.connect(_fit_builder)
 		_fit_builder()
 	else:
@@ -354,6 +374,7 @@ func _show_editor() -> void:
 func _fit_builder() -> void:
 	if not _fit or not is_instance_valid(_editor):
 		return
+	_fit.custom_minimum_size = _editor.get_combined_minimum_size() * 0.8
 	var ratio := _fit.size / _editor.get_combined_minimum_size().max(Vector2.ONE)
 	var k := clampf(minf(ratio.x, ratio.y), 0.8, 1.0)
 	_editor.scale = Vector2.ONE * k

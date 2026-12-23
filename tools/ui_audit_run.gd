@@ -12,6 +12,7 @@ extends Node
 ##   --ui-audit-screens=pause,settings     (default: all; names in SCREENS / TITLE_SCREENS)
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
 ##   --ui-audit-rows                       select all workbench and Bot Bay list items, including other categories
+##   --ui-audit-locker-all                 the Locker: every list of Lumi's builder and every other tab
 ##   --ui-audit-shots=/abs/dir             rendered run: a PNG of every screen at every size and scale
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
@@ -361,6 +362,8 @@ func _screens_pass() -> void:
 		var cl: CanvasLayer = LockerPanel.open_overlay(w)
 		await _wait_s(0.6)
 		await _each_size("locker", func(cfg: String) -> void: _audit(cfg, "locker", [cl]))
+		if DevHooks.has("ui-audit-locker-all"):
+			await _locker_pass(cl)
 		for b: Node in cl.find_children("*", "Button", true, false):
 			if (b as Button).text == TranslationServer.translate("Close"):
 				(b as Button).pressed.emit()
@@ -620,6 +623,22 @@ func _check_arrival(cfg: String, hp: HubPurpose, hud: HUD, subs: Subtitles) -> v
 		var x: Rect2 = tr_.intersection(others[k])
 		if minf(x.size.x, x.size.y) >= UIAudit.OVERLAP_MIN:
 			_report(cfg, "overlap", "arrival title with " + k, "title %s other %s" % [_r(tr_), _r(others[k])])
+
+
+## Every page of the Locker: each list of Lumi's builder (rows, swatches, saved looks), then the
+## other tabs on the rail.
+func _locker_pass(cl: CanvasLayer) -> void:
+	var lp := cl.find_children("*", "LockerPanel", true, false)[0] as LockerPanel
+	for slot: String in (lp._editor as LumiBuilder)._order:
+		(lp._editor as LumiBuilder)._select(slot)
+		await _each_size("locker/" + slot, func(cfg: String) -> void: _audit(cfg, "locker", [cl]))
+	for b: Button in lp._who_btns.duplicate():
+		var who := str(b.get_meta("who"))
+		if b.disabled or who == lp.editing():
+			continue
+		lp.set_editing(who)
+		await _wait_s(0.3)
+		await _each_size("locker/" + who.trim_prefix("target:"), func(cfg: String) -> void: _audit(cfg, "locker", [cl]))
 
 
 ## Q13. Bot Bay is a stand-alone workbench. Open each machine once per

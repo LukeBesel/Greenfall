@@ -1009,7 +1009,7 @@ func _effect(e: Dictionary) -> void:
 				twv.tween_property(anim, "rotation:y", anim.rotation.y + PI * 0.66, 0.25)
 			Audio.play("servo", 1.2, -6.0)
 			var fc: Array[String] = [tr("CONFETTI"), tr("LIGHT JAZZ"), tr("99% DUCKS"), tr("SUNNY (INDOORS)"), tr("FOG OF NOODLES")]
-			Vfx.float_text(top + OrbitUp.up(top) * 1.4, "FORECAST: " + fc[randi() % fc.size()], Color(0.7, 0.9, 1.0), 1.1, 1.4)
+			Vfx.float_text(top + OrbitUp.up(top) * 1.4, tr("FORECAST: %s") % fc[randi() % fc.size()], Color(0.7, 0.9, 1.0), 1.1, 1.4)
 		"potato":
 			_squash(anim)
 			Audio.play("dig", 1.4, -6.0)

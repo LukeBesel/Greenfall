@@ -381,7 +381,7 @@ func _build_ui() -> void:
 	_panel.slider(s, tr("Grain"), "grain", 0.0, 1.0, 0.01, func(v: float) -> String: return "%d%%" % int(v * 100.0))
 	s = _panel.section(tr("World"), false)
 	_panel.toggle(s, tr("Set time of day"), "time_override")
-	_panel.slider(s, tr("Time"), "time", 0.0, 1.0, 0.005, func(v: float) -> String:
+	_panel.slider(s, tr("Time", "time of day"), "time", 0.0, 1.0, 0.005, func(v: float) -> String:
 		var mins: int = int(round(v * 1440.0)) % 1440
 		@warning_ignore("integer_division")
 		return "%02d:%02d" % [mins / 60, mins % 60])
