@@ -39,3 +39,17 @@ func test_a_bin_upgrade_leaves_an_unbuilt_bin_as_its_marked_spot() -> void:
 	dep.set_standing(true)
 	assert_eq(dep._body_level, 2, "built later, it wears the new level")
 	assert_true(dep._chute.find_children("*", "CollisionShape3D", true, false).all(func(c: CollisionShape3D) -> bool: return not c.disabled), "and it is solid")
+
+
+## A flat save from before the yard's camp record had a bin in its yard, like every base then.
+func test_a_flat_save_without_a_camp_record_keeps_its_bin() -> void:
+	GameState.world = {"field": {}, "hub_level": 1}
+	GameState.stats["upgrades_bought"] = 3
+	GameState.use_orbit_world(OrbitMigrate.hub_world())
+	Camp.migrate()
+	assert_true(Camp.bench_ok())
+	assert_true(Camp.bin_ok(), "the bin that stood there still stands")
+	GameState.flat_world = null
+	GameState.world = {}
+	GameState.use_orbit_world(OrbitMigrate.hub_world())
+	assert_false(Camp.bin_ok(), "a yard nobody played starts empty")
