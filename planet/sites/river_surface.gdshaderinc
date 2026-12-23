@@ -344,9 +344,13 @@ void fragment() {
 	float gloss = mix(185.0, 550.0, c);
 	float visibility = 1.0 / (1.0 + variance * gloss);
 	float glint = pow(nh, gloss * visibility) * visibility * mix(0.65, 4.0, c * c) + pow(nh, 60.0) * mix(0.08, 0.12, c);
-	em += sun_col * glint * sun_vis * (1.0 - foam) * (1.0 - scum);
+	float lit = glint * sun_vis * (1.0 - foam) * (1.0 - scum);
 	// [first-hour] The low sun's glitter path: broad and soft, calm (no sparkle), on any water.
-	em += sun_col * pow(nh, 26.0) * 0.55 * sky_low * sun_vis * (1.0 - foam) * (1.0 - scum * 0.5) * mix(0.75, 1.0, c);
+	lit += pow(nh, 26.0) * 0.55 * sky_low * sun_vis * (1.0 - foam) * (1.0 - scum * 0.5) * mix(0.75, 1.0, c);
+	// Both at once on murky water burned a white hole beside Tidewell's landing. The part over a
+	// half is held down there; clean water keeps nearly all of its sparkle.
+	float over = max(lit - 0.5, 0.0);
+	em += sun_col * (min(lit, 0.5) + over / (1.0 + over * mix(3.0, 0.2, c)));
 	em += mix(sky_hor, sky_zen, 0.5) * 0.3 * (1.0 - sky_day) * (1.0 - foam);  // [art1] skylight scattered in the water: no black holes at night
 	if (moon_vis > 0.001) {
 		float nm = clamp(dot(nw, normalize(moon_dir + vw)), 0.0, 1.0);
