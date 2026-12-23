@@ -273,6 +273,12 @@ func _render() -> Image:
 		ph.fill(Color(0.4, 0.5, 0.42) if GameState.current_hub % 2 == 0 else Color(0.5, 0.45, 0.4))
 		await get_tree().process_frame
 		return ph
+	# Not behind the loading screen: this view draws the whole new world, so its one picture stood
+	# still for every shader of the game at once, while the main view waited its turn.
+	while Loader.active:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return null
 	var vp := SubViewport.new()
 	vp.size = SHOT_SIZE
 	vp.world_3d = world.get_viewport().find_world_3d()
