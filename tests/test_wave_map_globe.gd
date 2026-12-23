@@ -1,0 +1,59 @@
+extends GutTest
+## The globe map on its own: opening it leaves Lumi where he stands, a base's picture follows its
+## state, and the names keep clear of each other with their second line.
+
+const R: float = 1840.0
+const DECK: float = 4.0  # m over the ground, more than a floor he could step on to
+
+
+func _solid(size: Vector3, at: Vector3) -> void:
+	var b := StaticBody3D.new()
+	b.collision_layer = PhysLayers.WORLD
+	b.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	cs.shape = box
+	b.add_child(cs)
+	add_child_autofree(b)
+	b.global_position = at
+
+
+## Lumi on the round ground, with a raised floor over it and a wall close in front of him up there,
+## so that the map has to float on another side of him.
+func _lumi_before_a_wall() -> Patch:
+	var lumi := Patch.new()
+	var inp := FeelProbe.FeelInput.new()
+	inp.world_space = true
+	lumi.input = inp
+	lumi.enable_sphere(SphereSurface.new(R), null)
+	add_child_autofree(lumi)
+	lumi.place_on_sphere(Vector3.UP * R, Vector3.FORWARD)
+	_solid(Vector3(14, 1, 14), Vector3.UP * (R + DECK - 0.5))
+	_solid(Vector3(6, 5, 0.4), Vector3(0, R + DECK + 2.5, -1.25))
+	for k: int in 4:
+		await get_tree().physics_frame
+	lumi.place_on_sphere(Vector3.UP * (R + DECK), Vector3.FORWARD, true)
+	assert_almost_eq(lumi.sphere.altitude(lumi.global_position), DECK, 0.1, "he stands on the raised floor")
+	return lumi
+
+
+func _pick_side(lumi: Patch) -> void:
+	var g: GlobeView = autofree(GlobeView.new())
+	g.holder = lumi
+	g._pick_hand_side()
+	assert_ne(g._hand_turn_deg, 0.0, "the wall is in the way of the map in front of him")
+	assert_lt(lumi.forward().angle_to(g._hand_fwd), 0.05, "he faces the side the map is on")
+
+
+func test_opening_the_map_on_a_raised_floor_leaves_lumi_on_it() -> void:
+	var lumi: Patch = await _lumi_before_a_wall()
+	_pick_side(lumi)
+	assert_almost_eq(lumi.sphere.altitude(lumi.global_position), DECK, 0.1, "and still does with the map up")
+
+
+func test_opening_the_map_in_a_jump_does_not_put_lumi_on_the_ground() -> void:
+	var lumi: Patch = await _lumi_before_a_wall()
+	lumi.global_position += Vector3.UP * 0.8
+	_pick_side(lumi)
+	assert_almost_eq(lumi.sphere.altitude(lumi.global_position), DECK + 0.8, 0.1, "the jump goes on")
