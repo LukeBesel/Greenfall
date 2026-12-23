@@ -24888,8 +24888,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr "ドリルの刃、ケーブル、ストーブの半分。リサイクラーなら全部パーツにできる。"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 3% of Rime"
-msgstr "Rimeの3%をきれいにする"
+msgid "Clean 2% of Rime"
+msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
@@ -25830,6 +25830,9 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "Clean 3% of Rime"
+#~ msgstr "Rimeの3%をきれいにする"
 
 #~ msgid "Where: Wherever trash is still piled up."
 #~ msgstr "場所：ゴミがまだ積もっているところ。"

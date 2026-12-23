@@ -24917,8 +24917,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr "Bohrköpfe, Kabel, ein halber Ofen. Der Recycler macht aus allem Teile."
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 3% of Rime"
-msgstr "Säubere 3 % von Rime"
+msgid "Clean 2% of Rime"
+msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
@@ -25859,6 +25859,9 @@ msgstr "Säubere auch das letzte Hexfeld. Dann sieh zu, wie die Flut kommt."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Fast geschafft. Ich will sehen, wie dieses Meer aussieht, wenn nichts mehr darin liegt."
+
+#~ msgid "Clean 3% of Rime"
+#~ msgstr "Säubere 3 % von Rime"
 
 #~ msgid "Where: Wherever trash is still piled up."
 #~ msgstr "Wo: überall, wo noch Müll gestapelt liegt."

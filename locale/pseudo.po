@@ -24914,8 +24914,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr "[Ðŕîļļ bîţš, çàbļé, ĥàļƒ à šţôvé. Ţĥé Ŕéçýçļéŕ çàñ màķé Þàŕţš ôƒ àļļ ôƒ îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 3% of Rime"
-msgstr "[Çļéàñ 3% oƒ Ŕîmé ~~~]"
+msgid "Clean 2% of Rime"
+msgstr "[Çļéàñ 2% oƒ Ŕîmé ~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."

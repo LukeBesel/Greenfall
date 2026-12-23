@@ -24572,7 +24572,7 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 3% of Rime"
+msgid "Clean 2% of Rime"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
