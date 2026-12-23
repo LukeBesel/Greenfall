@@ -125,7 +125,17 @@ static func _play(fleet: SphereFleet) -> void:
 		await _station(fleet)
 
 
+static var _crossing: bool = false
+
+
 static func _walk(at: Vector3, label: String, radius: float = 1.5) -> void:
+	# The other bank of the Wend: over the bridge first, as the guide leads a player. Straight at it
+	# he stands pushing into the river (east shore, 23 December).
+	var here: Vector3 = WalkOpening._p.global_position
+	if not _crossing and Bellford.active() and Bellford.bridge_fixed() and here.distance_to(at) < 500.0 and Bellford.on_east(here) != Bellford.on_east(at):
+		_crossing = true
+		await _cross("east" if Bellford.on_east(at) else "west")
+		_crossing = false
 	await WalkOpening._walk_to(func() -> Vector3: return at,
 		func() -> bool: return WalkOpening._flat(at - WalkOpening._p.global_position).length() < radius,
 		label, radius * 0.8, 150.0)

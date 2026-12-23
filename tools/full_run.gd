@@ -43,6 +43,10 @@ static func run_dev(so: SliceOrbit) -> void:
 		WalkOpening._tree.quit(1)
 		return
 	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 60.0)
+	if DevHooks.has("shore-escape") or DevHooks.has("shore-sweep") or DevHooks.has("shore-walk-home"):
+		await ShoreEscape.run()
+		WalkOpening._tree.quit(0)
+		return
 	await _play()
 	WalkOpening._release_all()
 	WalkOpening._check(VerdanceEnding.onward_done() or DevHooks.has("full-run-stop") or DevHooks.has("full-run-towns"), "the run reached free play after the ending")
@@ -167,6 +171,7 @@ static func _towns() -> bool:
 			for scr: Array in [["upgrades", "bench"]]:  # a list left open by the step that gave up
 				if (WalkOpening._w.get(scr[0]) as UpgradesScreen).is_open:
 					await WalkOpening._close_bench()
+			await WalkOpening._close_bay(site)
 			WalkOpening._fails.clear()
 		if not HubPlan.woken(site):
 			WalkOpening._check(false, "base %d did not wake in 4 tries" % order)
