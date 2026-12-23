@@ -254,6 +254,15 @@ func test_loose_snow_blows_aside_and_stays_away_after_a_load() -> void:
 	_run(1.5)
 	assert_eq(int(y["blown"][Plan.cell_at(y["plan"], at)]), 1)
 	assert_lt(tracks._snow_at(y, at), 0.01)
+	# He hurries on: behind him the picture still clears.
+	for k: int in 12:
+		_stand(1, at + Vector2(k * 0.9, 0))
+		tracks._live(0.05)
+	_run(1.0)
+	assert_eq((y["spots"] as Array).size(), 0)
+	for k: int in 11:
+		var l: Vector2 = (y["field"].q(at + Vector2(k * 0.9, 0)) + Vector2(19, 19)) * 2.0
+		assert_lt((y["img"] as Image).get_pixel(int(l.x), int(l.y)).r, 0.05)
 	var had: PackedByteArray = y["blown"].duplicate()
 	tracks._choose(1, 1)
 	_run(0.5)

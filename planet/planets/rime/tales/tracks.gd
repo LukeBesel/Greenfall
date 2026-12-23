@@ -25,6 +25,10 @@ const HINT_PRINTS: int = 6
 const PX: int = 2                 # pixels of the snow's mask a metre
 const RACK := Vector2(1.6, 10.6)
 const HUT := Vector2(-3.0, 10.6)
+# The last scene's camera, [from, to] and what it looks at, [from, to], in the plan: in at the door, and
+# along the two lines that go back.
+const INTO: Array = [[Vector3(0.5, 1.45, 1.6), Vector3(0.05, 1.0, -3.3)], [Vector3(0, 0.5, -5.0), Vector3(0, 0.14, -5.5)]]
+const BACK: Array = [[Vector3(3.2, 2.2, 5.8), Vector3(6.6, 3.3, 8.6)], [Vector3(6.0, 0.0, 2.6), Vector3(13.0, 0.0, 4.6)]]
 
 var fields: Array = []
 
@@ -136,7 +140,7 @@ func _dress(ice_: Ice, id: String) -> void:
 	var lines: Array = Plan.lines(plan)
 	var y: Dictionary = {"n": n, "field": f, "plan": plan, "lines": lines, "nodes": [], "flags": [], "finds": {}, "round": [], "way": Plan.her_way(plan, lines) if plan.has("way") else []}
 	_yards[id] = y
-	_put(y, Props.dress(float(plan["r"]), 20 + n), Vector2.ZERO)
+	_put(y, _clear_ends(f, plan, Props.dress(float(plan["r"]), 20 + n)), Vector2.ZERO)
 	for i: int in lines.size():
 		var prints: Node3D = _put(y, Props.prints(_turned(f, lines[i])), Vector2.ZERO)
 		(y["nodes"] as Array).append(prints)
@@ -175,6 +179,23 @@ func _dress(ice_: Ice, id: String) -> void:
 			Props.set_tag(rack, k, str(Plan.data()["boots"][k]["who"]).to_upper())
 			usable(pair, 1.9, tr("look at the soles"), _look_at_boots.bind(k), func() -> bool: return now() <= 0)
 			(y["finds"] as Dictionary)["boots%d" % k] = pair
+
+
+## The posts and shards round a field, without those where a line comes in or a flag stands: a bare post
+## there would pass for a flag.
+static func _clear_ends(f: Field, plan: Dictionary, edge: Node3D) -> Node3D:
+	var ends: Array = (plan["flags"] if plan.has("flags") else []).map(func(d: Dictionary) -> Vector2: return f.q(Plan.v2(d["at"])))
+	for l: Dictionary in plan["lines"]:
+		for p: Array in [l["path"][0], l["path"][-1]]:
+			ends.append(f.q(Plan.v2(p)))
+	var solid: Array = edge.get_meta("solid", [])
+	for c: Node in edge.get_children():
+		var at := Vector2((c as Node3D).position.x, (c as Node3D).position.z)
+		if at.length() > 1.0 and ends.any(func(e: Vector2) -> bool: return e.distance_to(at) < 3.6):
+			solid = solid.filter(func(b: Array) -> bool: return Vector2(b[0].origin.x, b[0].origin.z).distance_to(at) > 0.1)
+			c.free()
+	edge.set_meta("solid", solid)
+	return edge
 
 
 func _undress(id: String) -> void:
@@ -332,6 +353,7 @@ func _lay_powder(y: Dictionary) -> void:
 	var start: PackedByteArray = Plan.powder(plan)
 	y["blown"] = Plan.unpack(str((state["blown"] as Dictionary).get(str(y["n"]), "")), n * n)
 	y["start"] = start
+	y["spots"] = []
 	var px: int = n * PX
 	var img := Image.create(px, px, false, Image.FORMAT_L8)
 	for j: int in px:
@@ -363,7 +385,7 @@ static func _snow_at(y: Dictionary, q: Vector2) -> float:
 
 
 ## Lumi's hover blows the loose snow aside where he goes. What is blown counts at once.
-func _blow(y: Dictionary, at: Vector2, r: float, delta: float) -> bool:
+func _blow(y: Dictionary, at: Vector2, r: float) -> bool:
 	var fresh: bool = false
 	var plan: Dictionary = y["plan"]
 	var reach: int = ceili(r)
@@ -375,28 +397,32 @@ func _blow(y: Dictionary, at: Vector2, r: float, delta: float) -> bool:
 				fresh = true
 	if fresh:
 		(state["blown"] as Dictionary)[str(y["n"])] = Plan.pack(y["blown"])
-		y["moving"] = 1.2
+		(y["spots"] as Array).append(at)
 	return fresh
 
 
-## The picture follows: near him the snow goes soft and thin, then it is gone.
+## The picture follows: near each of y["spots"] the snow goes soft and thin, then it is gone. A spot is
+## done when nothing changes round it any more; Lumi may be far off by then.
 func _drift(y: Dictionary, delta: float) -> void:
-	y["moving"] = float(y["moving"]) - delta
 	var img: Image = y["img"]
 	var f: Field = y["field"]
-	var spots: Array = y.get("gusts", []) + [f.to_plan(lumi().global_position)]
 	var half: float = Plan.side(y["plan"]) * 0.5
-	for at: Vector2 in spots:
+	var left: Array = []
+	for at: Vector2 in y["spots"]:
 		var l: Vector2 = (f.q(at) + Vector2(half, half)) * PX
-		for j: int in range(maxi(0, int(l.y) - 9), mini(img.get_height(), int(l.y) + 10)):
-			for i: int in range(maxi(0, int(l.x) - 9), mini(img.get_width(), int(l.x) + 10)):
+		var moved: bool = false
+		for j: int in range(maxi(0, int(l.y) - 6), mini(img.get_height(), int(l.y) + 7)):
+			for i: int in range(maxi(0, int(l.x) - 6), mini(img.get_width(), int(l.x) + 7)):
 				var had: float = img.get_pixel(i, j).r
 				if had > 0.0:
 					var v: float = move_toward(had, minf(had, _snow_at(y, _px_mid(y, i, j))), delta * 2.6)
-					img.set_pixel(i, j, Color(v, v, v))
+					if had - v > 0.004:
+						img.set_pixel(i, j, Color(v, v, v))
+						moved = true
+		if moved:
+			left.append(at)
+	y["spots"] = left
 	(y["mask"] as ImageTexture).update(img)
-	if float(y["moving"]) <= 0.0:
-		y.erase("gusts")
 
 
 func _puff(f: Field, at: Vector2) -> void:
@@ -421,12 +447,12 @@ func _live(delta: float) -> void:
 			var f: Field = y["field"]
 			if f.holds(lumi().global_position, -1.0):
 				var at: Vector2 = f.to_plan(lumi().global_position)
-				if _blow(y, at, BLOW_M, delta):
+				if _blow(y, at, BLOW_M):
 					if _puff_wait <= 0.0:
 						_puff_wait = 0.45
 						_puff(f, at)
 					_found(y)
-			if float(y.get("moving", 0.0)) > 0.0:
+			if not (y["spots"] as Array).is_empty():
 				_drift(y, delta)
 	var n: int = now()
 	if n < 0 or n >= fields.size() or not _yards.has(name_of(n)):
@@ -480,10 +506,9 @@ func _start_hint(y: Dictionary) -> void:
 	if y.has("img"):
 		var gusts: Array = []
 		for k: int in range(from, to + 1):
-			if _blow(y, way[k][0], 1.3, 0.0):
+			if _blow(y, way[k][0], 1.3):
 				gusts.append(way[k][0])
 		if not gusts.is_empty():
-			y["gusts"] = gusts
 			_puff(y["field"], gusts[0])
 			_found(y)
 
@@ -543,16 +568,9 @@ func _look_inside() -> void:
 	film.begin()
 	film.fade_to(1.0, 0.6)
 	await film.hold(0.7)
-	var parent: Node = _shelter.get_parent()
-	var place: Transform3D = _shelter.transform
-	var open: Node3D = Props.shelter(true)
-	parent.add_child(open)
-	open.transform = place
-	_shelter.visible = false
-	_case.reparent(open, false)
-	_case.visible = true
+	_open_shelter()
 	_set_lumi(f, Vector2(-1.9, 1.4), Vector2(1.6, -3.4))
-	_shot(film.cam, f, [Vector3(0.9, 1.5, 2.6), Vector3(0.35, 1.05, -0.2)], [Vector3(0, 0.6, -3.4), Vector3(0, 0.35, -4.6)], 8.5, 52.0)
+	_shot(film.cam, f, INTO[0], INTO[1], 9.0, 52.0)
 	film.fade_to(0.0, 1.0)
 	await film.hold(1.6)
 	if lines.size() > 0:
@@ -560,7 +578,7 @@ func _look_inside() -> void:
 	if not await film.hold(6.2):
 		film.fade_to(1.0, 0.5)
 		await film.hold(0.6)
-		_shot(film.cam, f, [Vector3(2.6, 1.9, 5.4), Vector3(8.6, 2.8, 9.6)], [Vector3(4.4, 0.0, 1.8), Vector3(14.0, 0.0, 3.4)], 15.0, 56.0)
+		_shot(film.cam, f, BACK[0], BACK[1], 15.0, 56.0)
 		film.fade_to(0.0, 0.8)
 		await film.hold(0.8)
 		for i: int in range(1, lines.size()):
@@ -574,6 +592,17 @@ func _look_inside() -> void:
 	await film.end()
 	_busy = false
 	_note()
+
+
+## The blocks that close it are taken out, and the case in it stands open.
+func _open_shelter() -> void:
+	var open: Node3D = Props.shelter(true)
+	_shelter.get_parent().add_child(open)
+	open.transform = _shelter.transform
+	_shelter.visible = false
+	_case.reparent(open, false)
+	_case.visible = true
+	Props.set_case(_case, 1.0)
 
 
 func _set_lumi(f: Field, at: Vector2, look: Vector2) -> void:
@@ -662,6 +691,12 @@ func _stage_at(shot: Dictionary, n: int, blow: bool = false) -> void:
 	for part: String in ["eye", "look"]:
 		var p: Vector3 = shot["plan_" + part]
 		shot[part] = into * f.from_plan(Vector2(p.x, p.z), p.y)
+	if shot.has("open") and _shelter.visible:
+		_open_shelter()
+	if shot.has("finds"):
+		for i: int in 3:
+			if i != Plan.right_flag(y["plan"]) and not (y["finds"] as Dictionary).has(i):
+				_show_find(y, i, false)
 	if shot.has("glow"):
 		_start_hint(y)
 	if shot.has("plan_lumi"):
@@ -682,7 +717,7 @@ func stage_shots() -> Array:
 		var r: float = plan_of(n)["r"]
 		out.append(_take("over_%d" % (n + 1), n, Vector3(0, r * 1.25, r * 1.2), Vector3(0, 0, 1.5), {"blow": true, "plan_lumi": Vector2(0, r - 1.5)}))
 	# as the player's camera sees it: 8.6 m behind Lumi, 3 m up
-	for v: Array in [["boots", 0, Vector2(1.6, 7.6), 180.0], ["soles", 0, Vector2(-2.6, 3.2), 0.0], ["crowd", 2, Vector2(0, 6.5), 0.0], ["crowd_exit", 2, Vector2(7, -9), 40.0], ["load", 3, Vector2(1.5, 7.5), 0.0],
+	for v: Array in [["boots", 0, Vector2(-0.6, 7.2), 160.0], ["soles", 0, Vector2(-2.6, 3.2), 0.0], ["crowd", 2, Vector2(0, 6.5), 0.0], ["crowd_exit", 2, Vector2(7, -9), 40.0], ["load", 3, Vector2(1.5, 7.5), 0.0],
 			["crossing", 5, Vector2(3, 4.5), 0.0], ["box", 3, Vector2(1.6, 1.2), 0.0], ["sledge", 4, Vector2(-1, 14.5), -20.0], ["sledge_off", 4, Vector2(6.5, -1.6), 20.0], ["cross", 5, Vector2(6.8, 10.5), -40.0], ["cross_2", 5, Vector2(-6, -2.5), -50.0], ["looked_back", 1, Vector2(1.5, 2.5), 0.0]]:
 		for hour: String in ["", "_day"]:
 			out.append(_play_shot(v[0] + hour, v[1], v[2], deg_to_rad(v[3]), {"blow": true, "day": hour != ""}))
@@ -690,6 +725,11 @@ func stage_shots() -> Array:
 	out.append(_play_shot("glow", 2, Vector2(-1, 17), 0.0, {"glow": true, "wait": 2.5}))
 	out.append(_play_shot("shelter", fields.size(), Vector2(1.5, 3.5), deg_to_rad(-15.0), {}))
 	out.append(_play_shot("two_lines", fields.size(), Vector2(3.5, 1), deg_to_rad(110.0), {}))
+	for k: int in 2:
+		out.append(_take("film_in_%d" % k, fields.size(), INTO[0][k], INTO[1][k], {"open": true, "plan_lumi": Vector2(-1.9, 1.4)}))
+		out.append(_take("film_back_%d" % k, fields.size(), BACK[0][k], BACK[1][k], {"open": true, "plan_lumi": Vector2(-1.9, 1.4)}))
+	out.append(_take("film_day", fields.size(), INTO[0][1], INTO[1][1], {"open": true, "day": true, "plan_lumi": Vector2(-1.9, 1.4)}))
+	out.append(_take("finds", 1, Vector3(-7.5, 2.0, -10.5), Vector3(-11.5, 0.2, -15.0), {"finds": true}))
 	return out
 
 
