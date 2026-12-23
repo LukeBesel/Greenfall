@@ -594,6 +594,11 @@ func _wall(body: CharacterBody3D, cs: CollisionShape3D, u: Vector3, motion: Vect
 		var k: int = 1
 		while k < pts.size():  # pairs: the point on his shape, then the point on the other
 			var n: Vector3 = SphereMath.tangent(body.global_position + motion - pts[k], u)
+			# Right over the edge of what he hangs on, that points nowhere or inwards, and every way was
+			# shut, also the one off it. The way out of the overlap then says where outside is.
+			var out: Vector3 = SphereMath.tangent(pts[k] - pts[k - 1], u)
+			if out.length() > 0.02 and (n.length() < 0.1 or n.dot(out) < 0.0):
+				n = out
 			k += 2
 			if n.length() < 0.02:
 				n = -SphereMath.tangent(motion, u)

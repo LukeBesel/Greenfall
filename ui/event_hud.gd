@@ -295,7 +295,13 @@ func _process(delta: float) -> void:
 	_update_streak(delta)
 	if _banner_box.visible:
 		_place_banner()
-	_marker.queue_redraw()
+	var marked: bool = _banner_box.visible and events.marker_pos() is Vector3
+	if marked or _marked:  # once more to wipe it
+		_marker.queue_redraw()
+	_marked = marked
+
+
+var _marked: bool = false
 
 
 func _update_banner(delta: float) -> void:
@@ -344,7 +350,13 @@ func _update_banner(delta: float) -> void:
 	var left: float = maxf(float(a.get("left", 0.0)), 0.0)
 	@warning_ignore("integer_division")
 	_b_time.text = "%d:%02d" % [int(left) / 60, int(left) % 60]
-	_b_time.add_theme_color_override("font_color", UITheme.MUTED if left > 20.0 else Color(1.0, 0.55, 0.35))
+	_ink(_b_time, UITheme.MUTED if left > 20.0 else Color(1.0, 0.55, 0.35))
+
+
+## A label's colour, set only when it changes: each setting measures, places and draws the label again.
+static func _ink(label: Label, color: Color) -> void:
+	if not label.has_theme_color_override("font_color") or label.get_theme_color("font_color") != color:
+		label.add_theme_color_override("font_color", color)
 
 
 func _update_streak(delta: float) -> void:
@@ -362,7 +374,7 @@ func _update_streak(delta: float) -> void:
 	_s_caption.text = tr("BALE") if held else (tr("NEXT") if upcoming else tr("STREAK"))
 	_s_tier.visible = not held and not upcoming
 	_s_tier.text = "%d/%d" % [tier, s.max_tier] if tier > 0 else ""
-	_s_tier.add_theme_color_override("font_color", col.lerp(Color.WHITE, 0.6 * _pulse) if tier > 0 else UITheme.MUTED)
+	_ink(_s_tier, col.lerp(Color.WHITE, 0.6 * _pulse) if tier > 0 else UITheme.MUTED)
 	for i: int in _s_pips.size():
 		_s_pips[i].color = Color(col, 0.9) if i < tier else Color(1, 1, 1, 0.14)
 	_s_chain.visible = not held or tier > 0
@@ -371,7 +383,7 @@ func _update_streak(delta: float) -> void:
 	_s_bar.modulate = Color(col, 0.8)
 	var bonus := s.bonus() if upcoming else s.bale_bonus()
 	_s_bonus.text = ("+%d%%" % int(round(bonus * 100.0))) if baling else ""
-	_s_bonus.add_theme_color_override("font_color", UITheme.GOLD if held else UITheme.CREAM)
+	_ink(_s_bonus, UITheme.GOLD if held else UITheme.CREAM)
 
 
 ## Diamond over the event, or an arrow at the screen edge pointing to it.

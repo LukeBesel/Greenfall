@@ -41,6 +41,7 @@ var big_ship: bool = false          # one old ship run aground in the lake (the 
 var _rng := RandomNumberGenerator.new()
 var _b: Dictionary = {}       # cell -> KitMesh.Builder (street furniture)
 const Parked := preload("res://planet/street_vehicles.gd")
+const GroundShade := preload("res://planet/ground_shade.gd")
 var _parking := Parked.new()
 var _parking_gaps: Array[Rect2] = []
 var _stop_gaps: Array[Rect2] = []
@@ -1045,5 +1046,9 @@ func _flush() -> void:
 		pm.visibility_range_end_margin = StreetDressing.VIS_MARGIN  # [v8bld]
 		pm.set_meta("no_collide", true)
 		add_child(pm)
+	if GroundShade.wanted():
+		var shade: MultiMeshInstance3D = GroundShade.under([_body], 0.042)  # over the flush paving and its kerb
+		if shade:
+			add_child(shade)
 	_b.clear()
 	_boats.clear()

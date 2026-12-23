@@ -35,6 +35,7 @@ var _refresh_in := 0.0
 var _focus_in := 0.0
 var _focus: Node3D           # stands at the exhibit nearest to Lumi: E reads its plaque
 var _focus_id := ""
+var _watched: Array[String] = []  # the visions played on this visit to the hall
 var _depth := 0.0
 var _rest := 0.0
 var _jobs: Array[Callable] = []
@@ -94,8 +95,8 @@ static func exhibits() -> Array:
 	return all.filter(func(x: Dictionary) -> bool: return not OnePlanet.planet_closed(str(x.get("planet", ""))))
 
 
-## What one planet's Museum shows: its own finds, or everything on the last planet. The CDs come from
-## the planet they lie on. A curiosity that turns up on every planet counts as the first planet's,
+## What one planet's Museum shows: its own finds, or everything on the last planet. The CDs and the
+## old TVs' visions come from the planet they lie on. A curiosity that turns up on every planet counts as the first planet's,
 ## where Lumi can find it first; one that lies on a single planet has a plinth there.
 static func shown(planet_: String = here()) -> Array:
 	if whole(planet_):
@@ -107,6 +108,8 @@ static func shown(planet_: String = here()) -> Array:
 		var own: Dictionary = x.duplicate()
 		own["scope"] = planet_
 		if str(x["kind"]) == "cds" and not cd_ids(planet_).is_empty():
+			out.append(own)
+		elif str(x["kind"]) == "visions" and VisionTvs.total(planet_) > 0:
 			out.append(own)
 		elif str(x["kind"]) == "eggs":
 			if Homeward.planet_index(planet_) == 0:
@@ -141,6 +144,17 @@ static func cd_ids(planet_: String = "") -> Array[String]:
 	if planet_ == "":
 		return Tunes.listed()
 	return Tunes.listed().filter(func(id: String) -> bool: return Tunes.where_found(id) == planet_)
+
+
+## The visions of a planet's old TVs ("" for all of them), the planets in the order Lumi reaches them
+## and each one's oldest first. [one planet] Without the planets this release has not opened.
+static func vision_ids(planet_: String = "") -> Array[String]:
+	var out: Array[String] = []
+	for pid: String in VisionTvs.planets():
+		if pid == planet_ or (planet_ == "" and not OnePlanet.planet_closed(pid)):
+			for v: Dictionary in VisionTvs.visions(pid):
+				out.append(str(v["id"]))
+	return out
 
 
 static func exhibit(id: String) -> Dictionary:
@@ -185,7 +199,9 @@ static func progress(x: Dictionary) -> Vector2i:
 			var cds: Array[String] = cd_ids(str(x.get("scope", "")))
 			return Vector2i(cds.filter(func(id: String) -> bool: return Tunes.is_found(id)).size(), maxi(cds.size(), 1))
 		"visions":
-			return Vector2i(VisionTvs.found_ids().size(), maxi(VisionTvs.total(), 1))
+			var seen: Array[String] = vision_ids(str(x.get("scope", "")))
+			var found: Array[String] = VisionTvs.found_ids()
+			return Vector2i(seen.filter(func(id: String) -> bool: return id in found).size(), maxi(seen.size(), 1))
 		"ferry":
 			return Vector2i(ferry_found().size(), FieldRelics.catalog().size())
 		"flag":
@@ -257,7 +273,7 @@ static func blocker() -> String:
 	if not unlocked():
 		return TranslationServer.translate("Reach the next planet first.")
 	if not GameState.can_afford_all(cost()):
-		return TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit()
+		return TranslationServer.translate("Not enough %s or Parts.") % Currencies.local_unit()
 	return ""
 
 
@@ -334,7 +350,7 @@ static func dev_sample() -> void:
 	GameState.flags["museum_eggs"] = two_in_three.call(ids_of.call(Codex.egg_defs()))
 	GameState.flags["trinkets"] = two_in_three.call(ids_of.call(Collection.defs()))
 	GameState.flags["shards_found"] = two_in_three.call(ids_of.call(Economy.read_json("res://data/shards.json").get("shards", [])))
-	GameState.flags["visions_found"] = two_in_three.call(ids_of.call(VisionTvs.visions()))
+	GameState.flags["visions_found"] = two_in_three.call(vision_ids())
 	for id: String in two_in_three.call(Tunes.listed()):
 		if not Tunes.is_found(id):
 			(Tunes.st()["found"] as Array).append(id)
@@ -419,7 +435,7 @@ func build_from_hub() -> bool:
 	GameState.inc_stat("museum_built")
 	_build_hall(true)
 	Audio.play("buy", 0.85, -2.0)
-	EventBus.toast.emit(tr("The Museum is built. Everything Lumi found has a place now, for whoever comes next."), "story")
+	EventBus.toast.emit(tr("The Museum is built. Everything Lumi found has a place now."), "story")
 	return true
 
 
@@ -606,27 +622,51 @@ func _keep_floor_clear(w: float, d: float) -> void:
 				f.after_lay.call(c)
 
 
-## One E for the whole hall: it moves to the exhibit in front of Lumi. A complete Gnome Patrol salutes;
+## One E for the whole hall: it moves to the exhibit in front of Lumi. A complete Gnome Patrol salutes
+## and the old TV plays a vision Lumi has found;
 ## everything else opens its page in the Codex, with the note Lumi kept or the hint to go and find it.
 func _register_focus() -> void:
 	_focus = Node3D.new()
 	_focus.name = "Focus"
 	add_child(_focus)
 	if world and world.get("interactables") != null:
-		world.interactables.register(_focus, FOCUS_M + 0.4, _focus_prompt, _use_focus, func() -> bool: return _focus_id != "")
+		world.interactables.register(_focus, FOCUS_M + 0.4, _focus_prompt, _use_focus, func() -> bool: return _focus_id != "" and not (_next_vision() != "" and StoryScene.busy(world)))
 
 
 func _focus_prompt() -> String:
-	return tr("E   salute the Gnome Patrol") if _gnomes_ready() else tr("E   read the plaque")
+	if _gnomes_ready():
+		return tr("E   salute the Gnome Patrol")
+	return tr("E   Watch a vision") if _next_vision() != "" else tr("E   read the plaque")
 
 
 func _gnomes_ready() -> bool:
 	return _focus_id == "gnomes" and gnome_bed != null and Codex.kept_parts("gnomes").size() >= gnome_bed.total
 
 
+## The vision the old TV plays next, with Lumi before it ("" when he has found none for this hall): the
+## oldest he has not watched on this visit, and once he has seen them all, the oldest again.
+func _next_vision() -> String:
+	var x: Dictionary = _x(_focus_id) if _focus_id != "" else {}
+	if str(x.get("kind", "")) != "visions":
+		return ""
+	var found: Array[String] = VisionTvs.found_ids()
+	var have: Array[String] = vision_ids(str(x.get("scope", ""))).filter(func(id: String) -> bool: return id in found)
+	for id: String in have:
+		if not id in _watched:
+			return id
+	return have[0] if not have.is_empty() else ""
+
+
 func _use_focus() -> void:
 	if _gnomes_ready():
 		gnome_bed.salute(world.patch.global_position if world.patch else gnome_bed.global_position + Vector3(0, 0, 2))
+		return
+	var vision: String = _next_vision()
+	if vision != "":
+		if VisionPlayer.open(world, vision):
+			if vision in _watched:
+				_watched.clear()  # round again
+			_watched.append(vision)
 		return
 	var orbit := world.get("orbit") as SliceOrbit
 	if orbit and orbit.has_method("open_codex"):
@@ -675,6 +715,8 @@ func _process(delta: float) -> void:
 	if player:
 		at = to_local(player.global_position)
 		_roof.visible = not _interior.has_point(at)
+		if _roof.visible and not _watched.is_empty():
+			_watched.clear()  # the next visit starts from the oldest
 		_focus_in -= delta
 		if _focus_in <= 0.0:
 			_focus_in = 0.15
@@ -729,7 +771,7 @@ func _celebrate() -> void:
 	if check_complete():
 		_complete_moment.call_deferred()
 	elif check_planet(planet):
-		EventBus.toast.emit(tr("Every find of %s has its place in the Museum.") % Homeward.planet_name(Homeward.planet_index(planet)), "story")
+		EventBus.toast.emit(tr("Every find from %s is in the Museum.") % Homeward.planet_name(Homeward.planet_index(planet)), "story")
 		Audio.play("chime", 1.0, -6.0)
 
 
@@ -780,6 +822,18 @@ static func _strip_colliders(n: Node) -> void:
 			_strip_colliders(c)
 
 
+static var _still: StandardMaterial3D
+
+
+## The old TV's glass in the hall: still, softly lit static. It has a texture, so bake() leaves it a
+## surface of its own.
+static func _still_glass() -> StandardMaterial3D:
+	if _still == null:
+		_still = VisionTvs.snow_glass((load(VisionTvs.MODEL) as Mesh).surface_get_material(VisionTvs.PICTURE))
+		_still.emission_energy_multiplier = 0.6
+	return _still
+
+
 ## A find as it was in the world, before it is baked and fitted to its plinth.
 func _piece(x: Dictionary, prog: Vector2i) -> Node3D:
 	var prop: String = str(x.get("prop", ""))
@@ -793,7 +847,7 @@ func _piece(x: Dictionary, prog: Vector2i) -> Node3D:
 		"visions":
 			var set_ := EggProps.mesh(load(VisionTvs.MODEL), null)
 			set_.set_surface_override_material(0, load(VisionTvs.CABINET))
-			set_.set_surface_override_material(VisionTvs.PICTURE, DecorProps.paint(Color(0.12, 0.15, 0.16), 0.15))
+			set_.set_surface_override_material(VisionTvs.PICTURE, _still_glass())
 			n.add_child(set_)
 		"ferry":
 			var have: Array[String] = ferry_found()
@@ -988,7 +1042,7 @@ static func _empty_mark() -> MuseumHall.Baked:
 
 func _complete_moment() -> void:
 	Achievements.check_all()
-	EventBus.toast.emit(tr("Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."), "story")
+	EventBus.toast.emit(tr("Every plinth is full. The Museum is complete."), "story")
 	Vfx.burst("sparkle", to_global(Vector3(0, 2.4, -4.0)), Color(1.0, 0.85, 0.6))
 	Audio.play("chime", 1.0, -4.0)
 	if gnome_bed:
