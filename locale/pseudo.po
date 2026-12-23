@@ -314,23 +314,23 @@ msgstr "[Bàšé ûþĝŕàðéð: %s. Ñéŵ ţô bûîļð: %s. ~~~~~~~~~~]"
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "[Àîŕ Šçŕûbbéŕ bûîļţ. Ţĥé šķý çļéàŕš ƒàšţéŕ ñôŵ. ~~~~~~~~~~~~~]"
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "[ŠÇÀĻÉ ~]"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "[ÔÛŢÞÔŠŢ %d%s ~]"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  [·  BÎĜ ŠĶÎÞ ~~]"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "[ÔÛŢÞÔŠŢ %d  ·  ÔÑĻÎÑÉ ~~~~]"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "[ŔÉÇĤÀŔĜÉ ~]"
 
@@ -852,23 +852,23 @@ msgstr "[%s   ļôàð ţĥé çŕàţé ~~~~]"
 msgid "%s   load the plant"
 msgstr "[%s   ļôàð ţĥé þļàñţ ~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "[%s   ŕôļļ ţĥé šţôñé àšîðé ~~~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "[%s   ôþéñ ţĥé ĝàţé ~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "[%s   þûţ ţĥé çŕàţé bàçķ ~~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "[%s   þļàñţ îţ ĥéŕé ~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "[Ļôàð 42: ðéļîvéŕéð. ~~~~]"
 
@@ -1058,70 +1058,74 @@ msgstr "[Ŵàķîñĝ ţĥé %s ñééðš %s. ~~~~~]"
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "[%s îš àŵàķé. %s ķééþš çļéàñîñĝ ŵĥéñ ýôû ƒļý ôñ. ~~~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:450
+#: planet/sites/hub_purpose.gd:452
 msgid "%s grows: level %d."
 msgstr "[%s ĝŕôŵš: ļévéļ %d. ~~~~]"
 
-#: planet/sites/hub_purpose.gd:490
+#: planet/sites/hub_purpose.gd:494
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "[Çļéàñš bý îţšéļƒ · %.1f ĥéxéš/mîñ ~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:493
+#: planet/sites/hub_purpose.gd:497
 msgid "%s · about %.1f hexes/min total"
 msgstr "[%s · àbôûţ %.1f ĥéxéš/mîñ ţôţàļ ~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:498
+#: planet/sites/hub_purpose.gd:502
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "[%d ŕôbôţ ŵôŕķîñĝ ~~~]"
 msgstr[1] "[%d ŕôbôţš ŵôŕķîñĝ ~~~]"
 
-#: planet/sites/hub_purpose.gd:520
+#: planet/sites/hub_purpose.gd:524
+msgid "All clean. The crew is waiting for you."
+msgstr "[Àļļ çļéàñ. Ţĥé çŕéŵ îš ŵàîţîñĝ ƒôŕ ýôû. ~~~~~~~~~~~]"
+
+#: planet/sites/hub_purpose.gd:526
 msgid "Home: %s%% clean"
 msgstr "[Ĥômé: %s%% çļéàñ ~~~]"
 
-#: planet/sites/hub_purpose.gd:522
+#: planet/sites/hub_purpose.gd:528
 msgid "Awake: %s%% clean"
 msgstr "[Àŵàķé: %s%% çļéàñ ~~~]"
 
-#: planet/sites/hub_purpose.gd:524
+#: planet/sites/hub_purpose.gd:530
 msgid "New"
 msgstr "[Ñéŵ ~]"
 
-#: planet/sites/hub_purpose.gd:527
+#: planet/sites/hub_purpose.gd:533
 msgid "Asleep: %d of %d hexes clean"
 msgstr "[Àšļééþ: %d ôƒ %d ĥéxéš çļéàñ ~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:548 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:698
+#: planet/sites/hub_purpose.gd:554 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:698
 #: ui/globe_view.gd:828 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
 
-#: planet/sites/hub_purpose.gd:551
+#: planet/sites/hub_purpose.gd:557
 msgid "%s   BASES %d/%d"
 msgstr "[%s   BÀŠÉŠ %d/%d ~~~]"
 
-#: planet/sites/hub_purpose.gd:553 ui/hud.gd:499
+#: planet/sites/hub_purpose.gd:559 ui/hud.gd:499
 msgid "%s   %s%% CLEAN"
 msgstr "[%s   %s%% ÇĻÉÀÑ ~~]"
 
-#: planet/sites/hub_purpose.gd:687
+#: planet/sites/hub_purpose.gd:693
 msgid "This base is awake. Next: fly to %s."
 msgstr "[Ţĥîš bàšé îš àŵàķé. Ñéxţ: ƒļý ţô %s. ~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:694
+#: planet/sites/hub_purpose.gd:700
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "[Àļļ %d bàšéš šţàñð. Bûîļð ţĥé ðŕîvé àţ ţĥé ŕôçķéţ. ~~~~~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:1043
+#: planet/sites/hub_purpose.gd:1049
 msgid "100% restored"
 msgstr "[100% ŕéšţôŕéð ~~]"
 
-#: planet/sites/hub_purpose.gd:1050
+#: planet/sites/hub_purpose.gd:1056
 msgid "%s · Base areas · %s%% clean"
 msgstr "[%s · Bàšé àŕéàš · %s%% çļéàñ ~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:1060
+#: planet/sites/hub_purpose.gd:1066
 msgid "%s  ·  the %s"
 msgstr "[%s  ·  ţĥé %s ~~]"
 
@@ -1255,75 +1259,75 @@ msgstr "[+1 ŠÉÉÐ ~]"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "[À ðŕý ôļð šééð, šţîļļ šéàļéð îñ îţš ĥûšķ. Ĵûñķ ĥîðéš à ƒéŵ ôƒ ţĥéšé. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "[Ļûmî îš bàçķ îñ ţĥé ýàŕð. ~~~~~~]"
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "[Ļûmî çàñ'ţ šŵîm. Ĥôvéŕ Ĵéţš àţ ţĥé ŵôŕķbéñçĥ ļéţ ĥîm ƒļôàţ ôvéŕ ļàķéš. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "[Ĝéţ ţĥé šééð ţîñ ƒîŕšţ: ƒôļļôŵ ţĥé béàm ţô ţĥé ĝŕééñĥôûšé. ~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "[Ñô šééðš ýéţ. Ķééþ çļéàñîñĝ. ~~~~~~~]"
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "[Ôûţ ôƒ šééðš. Bļôômîñĝ þļàñţš ðŕôþ môŕé. ~~~~~~~~~~~]"
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "[Þļàñţ ƒîŕšţ: þŕéšš  {tool_plant}  ƒôŕ ţĥé šééð ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "[Ŵàţéŕîñĝ çàñ îš émþţý. Ŕéƒîļļ àţ ţĥé bàšé. ~~~~~~~~~~~~]"
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "[Çļéàñ ţĥîš ĥéx ƒîŕšţ. Šééðš ñééð çļéàñ ĝŕôûñð. ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "[Šôméţĥîñĝ îš ĝŕôŵîñĝ ĥéŕé àļŕéàðý. Ţŕý à ƒŕéé šþôţ. ~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "[Šééðš ñééð šôîļ, ñôţ ŕôàð ôŕ ţĥé þàð. Ţŕý ţĥé ĝŕééñĥôûšé béðš. ~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "[Šééðš ñééð šôîļ, ñôţ ŕôàð ôŕ ţĥé þàð. ~~~~~~~~~~]"
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "[Ýôûŕ çĥéšţ îš émþţý. Þîçķ ûþ šômé ţŕàšĥ ƒîŕšţ. ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "[ÞÉŔFÉÇŢ BÀĻÉ  %s ~~~]"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "[ÔVÉŔŠŢÛFFÉÐ  %s ~~]"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "[ÞÛŔÉ  %s ~]"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "[ŠŢŔÉÀĶ ~]"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "[BÀĻÉ ŔÉÀÐÝ ~]"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "[Fôûñð: %s ~]"
 
@@ -2260,11 +2264,11 @@ msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 msgid "E   Fix the workbench"
 msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1279
+#: scenes/slice_orbit.gd:1287
 msgid "The radio is by the workbench now, out of the way."
 msgstr "[Ţĥé ŕàðîô îš bý ţĥé ŵôŕķbéñçĥ ñôŵ, ôûţ ôƒ ţĥé ŵàý. ~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1428 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1436 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -3303,6 +3307,19 @@ msgstr "[Šþàçé  þàûšé   ·   Éšç  šķîþ ~~~~~~~]"
 msgid "Fly to %s for scrap to sell."
 msgstr "[Fļý ţô %s ƒôŕ šçŕàþ ţô šéļļ. ~~~~~~~]"
 
+#. a hand-painted banner, hung upside down by robots. Short.
+#: story/town_evening_props.gd:285
+msgid "WELCOME HOME"
+msgstr "[ŴÉĻÇÔMÉ ĤÔMÉ ~]"
+
+#: story/town_evenings.gd:173
+msgid "%s is finished. The crew is waiting by the %s."
+msgstr "[%s îš ƒîñîšĥéð. Ţĥé çŕéŵ îš ŵàîţîñĝ bý ţĥé %s. ~~~~~~~~~~~~~]"
+
+#: story/town_evenings.gd:174
+msgid "%s is finished. The crew is waiting near the pad."
+msgstr "[%s îš ƒîñîšĥéð. Ţĥé çŕéŵ îš ŵàîţîñĝ ñéàŕ ţĥé þàð. ~~~~~~~~~~~~~~]"
+
 #: story/treasures.gd:314 tools/walk_treasures.gd:182
 msgid "E   Pick up the CD"
 msgstr "E   [Þîçķ ûþ ţĥé ÇÐ ~~]"
@@ -4309,27 +4326,27 @@ msgstr "[šţéþþéð ðôŵñ àƒţéŕ à ƒŕàmé-ŕàţé çĥéçķ ~~~
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "[Ĝŕàþĥîçš šéţ ţô %s ţô ķééþ ţĥîñĝš šmôôţĥ. Ýôû çàñ çĥàñĝé îţ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "[Ýôûŕ ŕôbôţš ķéþţ ŵôŕķîñĝ ôñ %s ŵĥîļé ŵé ŵéŕé àŵàý. %s. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "[Ýôûŕ ŕôbôţš çļéàñéð %s%% ôƒ %s ŵĥîļé ŵé ŵéŕé àŵàý. %s. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "[Ñô ŵôŕļð îñ vîéŵ. ~~~]"
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "[À çàŕé þàçķàĝé îš àļŕéàðý ôñ îţš ŵàý. ~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "[À çàŕé þàçķàĝé ŵôñ’ţ ĥéļþ ţĥîš çŕéŵ çļéàñ àñý ƒàšţéŕ. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "[Ñééðš %s. ~]"
 
@@ -20936,6 +20953,144 @@ msgstr "[Féŕŕý bļûé ~]"
 #: data/style_parts.json:swatches[rosegold].name
 msgid "Rose gold"
 msgstr "[Ŕôšé ĝôļð ~]"
+
+#: data/town_evenings.json:towns.landing_yard.prompt data/town_evenings.json:towns.garden_row.prompt data/town_evenings.json:towns.gantry_works.prompt
+#: data/town_evenings.json:towns.fairground.prompt data/town_evenings.json:towns.stack_works.prompt data/town_evenings.json:towns.crane_court.prompt
+#: data/town_evenings.json:towns.lake_light.prompt
+msgid "E   Join the party"
+msgstr "E   [Ĵôîñ ţĥé þàŕţý ~~]"
+
+#: data/town_evenings.json:towns.landing_yard.juno
+msgid "They hung the welcome sign themselves. Nobody tell them."
+msgstr "[Ţĥéý ĥûñĝ ţĥé ŵéļçômé šîĝñ ţĥémšéļvéš. Ñôbôðý ţéļļ ţĥém. ~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.landing_yard.half
+msgid "Half of Landing Yard is clean, and somebody did the washing. It's one sock."
+msgstr "[Ĥàļƒ ôƒ Ļàñðîñĝ Ýàŕð îš çļéàñ, àñð šômébôðý ðîð ţĥé ŵàšĥîñĝ. Îţ'š ôñé šôçķ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.landing_yard.caption
+msgid "Landing Yard. The sign is fine."
+msgstr "[Ļàñðîñĝ Ýàŕð. Ţĥé šîĝñ îš ƒîñé. ~~~~~~~~]"
+
+#: data/town_evenings.json:towns.garden_row.juno
+msgid "The turnip won first prize. It was the only one that entered."
+msgstr "[Ţĥé ţûŕñîþ ŵôñ ƒîŕšţ þŕîžé. Îţ ŵàš ţĥé ôñļý ôñé ţĥàţ éñţéŕéð. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.garden_row.half
+msgid "Half of Garden Row is clean. The gardening gloves are out to dry."
+msgstr "[Ĥàļƒ ôƒ Ĝàŕðéñ Ŕôŵ îš çļéàñ. Ţĥé ĝàŕðéñîñĝ ĝļôvéš àŕé ôûţ ţô ðŕý. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.garden_row.caption
+msgid "Garden Row. First prize, turnip."
+msgstr "[Ĝàŕðéñ Ŕôŵ. Fîŕšţ þŕîžé, ţûŕñîþ. ~~~~~~~~]"
+
+#: data/town_evenings.json:towns.gantry_works.juno
+msgid "One cupcake, one crane, six safety checks."
+msgstr "[Ôñé çûþçàķé, ôñé çŕàñé, šîx šàƒéţý çĥéçķš. ~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.gantry_works.half
+msgid "Overalls on the line at Gantry Works. Nobody here has legs."
+msgstr "[Ôvéŕàļļš ôñ ţĥé ļîñé àţ Ĝàñţŕý Ŵôŕķš. Ñôbôðý ĥéŕé ĥàš ļéĝš. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.gantry_works.caption
+msgid "Gantry Works. The cupcake landed safely."
+msgstr "[Ĝàñţŕý Ŵôŕķš. Ţĥé çûþçàķé ļàñðéð šàƒéļý. ~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.signal_heights.prompt
+msgid "E   Listen in"
+msgstr "E   [Ļîšţéñ îñ ~]"
+
+#: data/town_evenings.json:towns.signal_heights.juno
+msgid "One radio for everybody. They like the bit between the songs."
+msgstr "[Ôñé ŕàðîô ƒôŕ évéŕýbôðý. Ţĥéý ļîķé ţĥé bîţ béţŵééñ ţĥé šôñĝš. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.signal_heights.half
+msgid "That scarf is a signal. It says half done. Or it says soup."
+msgstr "[Ţĥàţ šçàŕƒ îš à šîĝñàļ. Îţ šàýš ĥàļƒ ðôñé. Ôŕ îţ šàýš šôûþ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.signal_heights.caption
+msgid "Signal Heights. Shh."
+msgstr "[Šîĝñàļ Ĥéîĝĥţš. Šĥĥ. ~~~~]"
+
+#: data/town_evenings.json:towns.fairground.juno
+msgid "Everybody won a duck. The ducks won too."
+msgstr "[Évéŕýbôðý ŵôñ à ðûçķ. Ţĥé ðûçķš ŵôñ ţôô. ~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.fairground.half
+msgid "Half the Fairground is clean. The striped towel is half of a tent."
+msgstr "[Ĥàļƒ ţĥé Fàîŕĝŕôûñð îš çļéàñ. Ţĥé šţŕîþéð ţôŵéļ îš ĥàļƒ ôƒ à ţéñţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.fairground.caption
+msgid "Fairground. Everyone's a winner."
+msgstr "[Fàîŕĝŕôûñð. Évéŕýôñé'š à ŵîññéŕ. ~~~~~~~~]"
+
+#: data/town_evenings.json:towns.stack_works.juno
+msgid "The cake is a bale with a candle. They saved you the corner."
+msgstr "[Ţĥé çàķé îš à bàļé ŵîţĥ à çàñðļé. Ţĥéý šàvéð ýôû ţĥé çôŕñéŕ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.stack_works.half
+msgid "White washing at Stack Works, and it stayed white. That's new."
+msgstr "[Ŵĥîţé ŵàšĥîñĝ àţ Šţàçķ Ŵôŕķš, àñð îţ šţàýéð ŵĥîţé. Ţĥàţ'š ñéŵ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.stack_works.caption
+msgid "Stack Works. Nobody finished their slice."
+msgstr "[Šţàçķ Ŵôŕķš. Ñôbôðý ƒîñîšĥéð ţĥéîŕ šļîçé. ~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.bus_depot.prompt
+msgid "E   Join the queue"
+msgstr "E   [Ĵôîñ ţĥé qûéûé ~~]"
+
+#: data/town_evenings.json:towns.bus_depot.juno
+msgid "There is no bus. Please don't tell them, they're having a lovely time."
+msgstr "[Ţĥéŕé îš ñô bûš. Þļéàšé ðôñ'ţ ţéļļ ţĥém, ţĥéý'ŕé ĥàvîñĝ à ļôvéļý ţîmé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.bus_depot.half
+msgid "Half the depot is clean. They washed the timetable. It's still wrong."
+msgstr "[Ĥàļƒ ţĥé ðéþôţ îš çļéàñ. Ţĥéý ŵàšĥéð ţĥé ţîméţàbļé. Îţ'š šţîļļ ŵŕôñĝ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.bus_depot.caption
+msgid "Bus Depot. Next one's ours."
+msgstr "[Bûš Ðéþôţ. Ñéxţ ôñé'š ôûŕš. ~~~~~~]"
+
+#: data/town_evenings.json:towns.crane_court.juno
+msgid "They kept adding floors to the cake. Stand on this side of it."
+msgstr "[Ţĥéý ķéþţ àððîñĝ ƒļôôŕš ţô ţĥé çàķé. Šţàñð ôñ ţĥîš šîðé ôƒ îţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.crane_court.half
+msgid "Crane Court is half clean. The other sock is still up the crane."
+msgstr "[Çŕàñé Çôûŕţ îš ĥàļƒ çļéàñ. Ţĥé ôţĥéŕ šôçķ îš šţîļļ ûþ ţĥé çŕàñé. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.crane_court.caption
+msgid "Crane Court. Cake, nine floors."
+msgstr "[Çŕàñé Çôûŕţ. Çàķé, ñîñé ƒļôôŕš. ~~~~~~~~]"
+
+#: data/town_evenings.json:towns.tank_hill.prompt
+msgid "E   Taste the water"
+msgstr "E   [Ţàšţé ţĥé ŵàţéŕ ~~]"
+
+#: data/town_evenings.json:towns.tank_hill.juno
+msgid "It's a tasting. All five are water. The third one is their favourite."
+msgstr "[Îţ'š à ţàšţîñĝ. Àļļ ƒîvé àŕé ŵàţéŕ. Ţĥé ţĥîŕð ôñé îš ţĥéîŕ ƒàvôûŕîţé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.tank_hill.half
+msgid "Tank Hill is half clean and very well rinsed."
+msgstr "[Ţàñķ Ĥîļļ îš ĥàļƒ çļéàñ àñð véŕý ŵéļļ ŕîñšéð. ~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.tank_hill.caption
+msgid "Tank Hill. A good year for water."
+msgstr "[Ţàñķ Ĥîļļ. À ĝôôð ýéàŕ ƒôŕ ŵàţéŕ. ~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.lake_light.juno
+msgid "Nobody here can swim, so everybody came prepared."
+msgstr "[Ñôbôðý ĥéŕé çàñ šŵîm, šô évéŕýbôðý çàmé þŕéþàŕéð. ~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.lake_light.half
+msgid "Swimming trunks on the line at Lake Light. I haven't asked whose."
+msgstr "[Šŵîmmîñĝ ţŕûñķš ôñ ţĥé ļîñé àţ Ļàķé Ļîĝĥţ. Î ĥàvéñ'ţ àšķéð ŵĥôšé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/town_evenings.json:towns.lake_light.caption
+msgid "Lake Light. No one got wet."
+msgstr "[Ļàķé Ļîĝĥţ. Ñô ôñé ĝôţ ŵéţ. ~~~~~~]"
 
 #: data/trash_bin.json:levels[0].name
 msgid "Core Incinerator"

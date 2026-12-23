@@ -50,6 +50,7 @@ JSON_RULES: dict[str, dict] = {
                                 "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42"}, "maps": {"juno"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
+    "town_evenings.json": {"keys": {"juno", "half", "caption", "prompt"}},  # the finished towns' parties
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
     "solar_system.json": {"keys": COMMON_KEYS, "skip_fields": {"star_a", "star_b"}},  # the suns' names are never shown
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs

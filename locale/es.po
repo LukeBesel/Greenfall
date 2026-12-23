@@ -317,23 +317,23 @@ msgstr "Base mejorada: %s. Nuevo para construir: %s."
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Depurador de aire construido. Ahora el cielo se despeja más rápido."
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "BÁSCULA"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "PUESTO %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  GRAN CONTENEDOR"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "PUESTO %d  ·  EN LÍNEA"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "RECARGA"
 
@@ -855,23 +855,23 @@ msgstr "%s   cargar la caja"
 msgid "%s   load the plant"
 msgstr "%s   cargar la planta"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   apartar la piedra"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   abrir la verja"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   volver a subir la caja"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   plantarla aquí"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "Carga 42: entregada."
 
@@ -1061,70 +1061,74 @@ msgstr "Despertar: %s. Hacen falta %s."
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s ha despertado. %s seguirá limpiando cuando te vayas."
 
-#: planet/sites/hub_purpose.gd:450
+#: planet/sites/hub_purpose.gd:452
 msgid "%s grows: level %d."
 msgstr "%s crece: nivel %d."
 
-#: planet/sites/hub_purpose.gd:490
+#: planet/sites/hub_purpose.gd:494
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "Se limpia sola · %.1f hexágonos/min"
 
-#: planet/sites/hub_purpose.gd:493
+#: planet/sites/hub_purpose.gd:497
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · unos %.1f hexágonos/min en total"
 
-#: planet/sites/hub_purpose.gd:498
+#: planet/sites/hub_purpose.gd:502
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d robot trabajando"
 msgstr[1] "%d robots trabajando"
 
-#: planet/sites/hub_purpose.gd:520
+#: planet/sites/hub_purpose.gd:524
+msgid "All clean. The crew is waiting for you."
+msgstr "Todo limpio. Los robots te esperan."
+
+#: planet/sites/hub_purpose.gd:526
 msgid "Home: %s%% clean"
 msgstr "Casa: %s%% limpia"
 
-#: planet/sites/hub_purpose.gd:522
+#: planet/sites/hub_purpose.gd:528
 msgid "Awake: %s%% clean"
 msgstr "Despierta: %s%% limpia"
 
-#: planet/sites/hub_purpose.gd:524
+#: planet/sites/hub_purpose.gd:530
 msgid "New"
 msgstr "Nuevo"
 
-#: planet/sites/hub_purpose.gd:527
+#: planet/sites/hub_purpose.gd:533
 msgid "Asleep: %d of %d hexes clean"
 msgstr "Dormida: %d de %d hexágonos limpios"
 
-#: planet/sites/hub_purpose.gd:548 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:698
+#: planet/sites/hub_purpose.gd:554 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:698
 #: ui/globe_view.gd:828 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d de %d bases limpias"
 
-#: planet/sites/hub_purpose.gd:551
+#: planet/sites/hub_purpose.gd:557
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:553 ui/hud.gd:499
+#: planet/sites/hub_purpose.gd:559 ui/hud.gd:499
 msgid "%s   %s%% CLEAN"
 msgstr "%s   %s%% LIMPIO"
 
-#: planet/sites/hub_purpose.gd:687
+#: planet/sites/hub_purpose.gd:693
 msgid "This base is awake. Next: fly to %s."
 msgstr "Esta base ha despertado. Siguiente: vuela a %s."
 
-#: planet/sites/hub_purpose.gd:694
+#: planet/sites/hub_purpose.gd:700
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "Las %d bases están en pie. Construye el motor en el cohete."
 
-#: planet/sites/hub_purpose.gd:1043
+#: planet/sites/hub_purpose.gd:1049
 msgid "100% restored"
 msgstr "100% restaurado"
 
-#: planet/sites/hub_purpose.gd:1050
+#: planet/sites/hub_purpose.gd:1056
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · Zonas de bases · %s%% limpio"
 
-#: planet/sites/hub_purpose.gd:1060
+#: planet/sites/hub_purpose.gd:1066
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -1258,75 +1262,75 @@ msgstr "+1 SEMILLA"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "Una semilla vieja y seca, aún sellada en su cáscara. La basura esconde algunas."
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumi está de vuelta en el patio."
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi no sabe nadar. Con los Jets flotantes del banco de trabajo flota sobre los lagos."
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Primero recoge la lata de semillas: sigue el rayo hasta el invernadero."
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "Aún no hay semillas. Sigue limpiando."
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Sin semillas. Las plantas en flor dan más."
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Primero planta: pulsa  {tool_plant}  para la semilla"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "Regadera vacía. Rellénala en la base."
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Limpia primero este hexágono. Las semillas necesitan suelo limpio."
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "Aquí ya está creciendo algo. Prueba en un sitio libre."
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Las semillas necesitan tierra, no carretera ni plataforma. Prueba en los bancales del invernadero."
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "Las semillas necesitan tierra, no carretera ni plataforma."
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Tu cofre está vacío. Recoge antes algo de basura."
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "PACA PERFECTA  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "REPLETA  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "PURA  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "RACHA"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "PACA LISTA"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -2263,11 +2267,11 @@ msgstr "E   Abrir el banco de trabajo"
 msgid "E   Fix the workbench"
 msgstr "E   Arreglar el banco de trabajo"
 
-#: scenes/slice_orbit.gd:1279
+#: scenes/slice_orbit.gd:1287
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio está ahora junto al banco de trabajo, donde no estorba."
 
-#: scenes/slice_orbit.gd:1428 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1436 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
 
@@ -3306,6 +3310,19 @@ msgstr "Espacio  pausa   ·   Esc  saltar"
 msgid "Fly to %s for scrap to sell."
 msgstr "Vuela a %s para recoger basura y venderla."
 
+#. a hand-painted banner, hung upside down by robots. Short.
+#: story/town_evening_props.gd:285
+msgid "WELCOME HOME"
+msgstr "BIENVENIDO A CASA"
+
+#: story/town_evenings.gd:173
+msgid "%s is finished. The crew is waiting by the %s."
+msgstr "%s: terminado. Los robots te esperan aquí: %s."
+
+#: story/town_evenings.gd:174
+msgid "%s is finished. The crew is waiting near the pad."
+msgstr "%s: terminado. Los robots te esperan junto a la plataforma."
+
 #: story/treasures.gd:314 tools/walk_treasures.gd:182
 msgid "E   Pick up the CD"
 msgstr "E   Recoger el CD"
@@ -4312,27 +4329,27 @@ msgstr "reducido tras comprobar la tasa de imágenes"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos en %s para que todo vaya fluido. Puedes cambiarlo en Ajustes."
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Tus robots siguieron trabajando en %s mientras estábamos fuera. %s."
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Tus robots limpiaron el %s%% de %s mientras estábamos fuera. %s."
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "Ningún mundo a la vista."
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "Ya hay un paquete de ayuda en camino."
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Un paquete de ayuda no hará que este equipo limpie más rápido."
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "Necesita %s."
 
@@ -20939,6 +20956,144 @@ msgstr "Azul transbordador"
 #: data/style_parts.json:swatches[rosegold].name
 msgid "Rose gold"
 msgstr "Oro rosa"
+
+#: data/town_evenings.json:towns.landing_yard.prompt data/town_evenings.json:towns.garden_row.prompt data/town_evenings.json:towns.gantry_works.prompt
+#: data/town_evenings.json:towns.fairground.prompt data/town_evenings.json:towns.stack_works.prompt data/town_evenings.json:towns.crane_court.prompt
+#: data/town_evenings.json:towns.lake_light.prompt
+msgid "E   Join the party"
+msgstr "E   Unirte a la fiesta"
+
+#: data/town_evenings.json:towns.landing_yard.juno
+msgid "They hung the welcome sign themselves. Nobody tell them."
+msgstr "Colgaron el cartel ellos solos. Que nadie les diga nada."
+
+#: data/town_evenings.json:towns.landing_yard.half
+msgid "Half of Landing Yard is clean, and somebody did the washing. It's one sock."
+msgstr "Medio Patio de aterrizaje está limpio, y alguien ha hecho la colada. Un calcetín."
+
+#: data/town_evenings.json:towns.landing_yard.caption
+msgid "Landing Yard. The sign is fine."
+msgstr "Patio de aterrizaje. El cartel está bien."
+
+#: data/town_evenings.json:towns.garden_row.juno
+msgid "The turnip won first prize. It was the only one that entered."
+msgstr "El nabo ganó el primer premio. Era el único que se presentó."
+
+#: data/town_evenings.json:towns.garden_row.half
+msgid "Half of Garden Row is clean. The gardening gloves are out to dry."
+msgstr "Media Calle de los Jardines está limpia. Los guantes de jardín se están secando."
+
+#: data/town_evenings.json:towns.garden_row.caption
+msgid "Garden Row. First prize, turnip."
+msgstr "Calle de los Jardines. Primer premio: nabo."
+
+#: data/town_evenings.json:towns.gantry_works.juno
+msgid "One cupcake, one crane, six safety checks."
+msgstr "Una magdalena, una grúa, seis controles de seguridad."
+
+#: data/town_evenings.json:towns.gantry_works.half
+msgid "Overalls on the line at Gantry Works. Nobody here has legs."
+msgstr "Hay un mono tendido en el Astillero del Pórtico. Aquí nadie tiene piernas."
+
+#: data/town_evenings.json:towns.gantry_works.caption
+msgid "Gantry Works. The cupcake landed safely."
+msgstr "Astillero del Pórtico. La magdalena aterrizó bien."
+
+#: data/town_evenings.json:towns.signal_heights.prompt
+msgid "E   Listen in"
+msgstr "E   Escuchar con ellos"
+
+#: data/town_evenings.json:towns.signal_heights.juno
+msgid "One radio for everybody. They like the bit between the songs."
+msgstr "Una radio para todos. Lo que más les gusta es lo que suena entre canciones."
+
+#: data/town_evenings.json:towns.signal_heights.half
+msgid "That scarf is a signal. It says half done. Or it says soup."
+msgstr "Esa bufanda es una señal. Dice: a medias. O dice: sopa."
+
+#: data/town_evenings.json:towns.signal_heights.caption
+msgid "Signal Heights. Shh."
+msgstr "Altos de la Señal. Chis."
+
+#: data/town_evenings.json:towns.fairground.juno
+msgid "Everybody won a duck. The ducks won too."
+msgstr "Todos ganaron un pato. Los patos también."
+
+#: data/town_evenings.json:towns.fairground.half
+msgid "Half the Fairground is clean. The striped towel is half of a tent."
+msgstr "Media Feria está limpia. La toalla de rayas es media carpa."
+
+#: data/town_evenings.json:towns.fairground.caption
+msgid "Fairground. Everyone's a winner."
+msgstr "Feria. Aquí ganan todos."
+
+#: data/town_evenings.json:towns.stack_works.juno
+msgid "The cake is a bale with a candle. They saved you the corner."
+msgstr "El pastel es una bala con una vela. Te han guardado la esquina."
+
+#: data/town_evenings.json:towns.stack_works.half
+msgid "White washing at Stack Works, and it stayed white. That's new."
+msgstr "Ropa blanca en la Fábrica de la Chimenea, y sigue blanca. Eso es nuevo."
+
+#: data/town_evenings.json:towns.stack_works.caption
+msgid "Stack Works. Nobody finished their slice."
+msgstr "Fábrica de la Chimenea. Nadie se terminó su trozo."
+
+#: data/town_evenings.json:towns.bus_depot.prompt
+msgid "E   Join the queue"
+msgstr "E   Ponerte a la cola"
+
+#: data/town_evenings.json:towns.bus_depot.juno
+msgid "There is no bus. Please don't tell them, they're having a lovely time."
+msgstr "No hay autobús. No se lo digas, lo están pasando muy bien."
+
+#: data/town_evenings.json:towns.bus_depot.half
+msgid "Half the depot is clean. They washed the timetable. It's still wrong."
+msgstr "Media cochera está limpia. Han lavado el horario. Sigue estando mal."
+
+#: data/town_evenings.json:towns.bus_depot.caption
+msgid "Bus Depot. Next one's ours."
+msgstr "Cochera de autobuses. El próximo es el nuestro."
+
+#: data/town_evenings.json:towns.crane_court.juno
+msgid "They kept adding floors to the cake. Stand on this side of it."
+msgstr "No paraban de añadirle pisos al pastel. Ponte de este lado."
+
+#: data/town_evenings.json:towns.crane_court.half
+msgid "Crane Court is half clean. The other sock is still up the crane."
+msgstr "El Patio de la Grúa está medio limpio. El otro calcetín sigue en lo alto de la grúa."
+
+#: data/town_evenings.json:towns.crane_court.caption
+msgid "Crane Court. Cake, nine floors."
+msgstr "Patio de la Grúa. Pastel, nueve pisos."
+
+#: data/town_evenings.json:towns.tank_hill.prompt
+msgid "E   Taste the water"
+msgstr "E   Probar el agua"
+
+#: data/town_evenings.json:towns.tank_hill.juno
+msgid "It's a tasting. All five are water. The third one is their favourite."
+msgstr "Es una cata. Los cinco vasos son de agua. El tercero es su favorito."
+
+#: data/town_evenings.json:towns.tank_hill.half
+msgid "Tank Hill is half clean and very well rinsed."
+msgstr "La Colina del Tanque está medio limpia y muy bien aclarada."
+
+#: data/town_evenings.json:towns.tank_hill.caption
+msgid "Tank Hill. A good year for water."
+msgstr "Colina del Tanque. Buena cosecha de agua."
+
+#: data/town_evenings.json:towns.lake_light.juno
+msgid "Nobody here can swim, so everybody came prepared."
+msgstr "Aquí nadie sabe nadar, así que todos han venido preparados."
+
+#: data/town_evenings.json:towns.lake_light.half
+msgid "Swimming trunks on the line at Lake Light. I haven't asked whose."
+msgstr "Hay un bañador tendido en Luz del Lago. No he preguntado de quién es."
+
+#: data/town_evenings.json:towns.lake_light.caption
+msgid "Lake Light. No one got wet."
+msgstr "Luz del Lago. Nadie se mojó."
 
 #: data/trash_bin.json:levels[0].name
 msgid "Core Incinerator"

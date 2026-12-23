@@ -716,3 +716,12 @@ res://tools/treasure_preview.tscn -- --out=/abs/prefix --found=2 [--planets=rime
 In the game, `--treasure-at=ID --treasure-use=S` puts Lumi by a find and presses E at S s. ID is like `tin_rocket` or
 `cd:clean_sweep`. Add `--orbit-hop=SITE` or `--orbit-planet=ochre` for finds elsewhere. Checks: `tests/test_treasures.gd`
 and the real-input walk `--walk-treasures` (in tools/check_exit.sh).
+
+## Town evenings (the parties of finished towns)
+
+`data/town_evenings.json`: when all the land of a Verdance base is clean its crew waits by the landmark with a small party (once
+per town, for as long as it takes), and at `half_at` (0.5) a washing line goes up by the pad. `cubes` is what a party pays (keep it
+at a curiosity's level), `robots` how many stand there at each quality preset, `dance_s` the length, `use_m` the E range, `music_db`
+the music box, `flags` the bunting's colours. Each town in `towns` (by hub id) has its `layout` (`arc`, `queue`, `ring`), its food
+(`table`), own prop (`extra`), what the robots wear (`hats`), the washing (`line`) and its words; the models are in
+`story/town_evening_props.gd`. The spots are chosen once and saved in `flags.town_evenings`. Checks: `tests/test_fun_parties.gd`.
