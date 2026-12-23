@@ -47,7 +47,7 @@ var _confirm: PromptLabel
 var _close: Button
 var _tabs: Dictionary[String, Button] = {}
 var _axis_down: Dictionary[int, bool] = {}
-var _shade: CanvasLayer
+var _goals_page: GoalsPage
 ## A tab that starts something (a scan, the lens, Call vehicle), reached with a trigger: A starts it.
 var _pick: String = ""
 
@@ -114,12 +114,8 @@ func _ready() -> void:
 	_close.draw.connect(cross.bind(_close))
 	_style(_close, false)
 	row.add_child(_close)
-	# The goals page is the goal card itself, unfolded: a light shade under the HUD sets it off.
-	_shade = CanvasLayer.new()
-	_shade.layer = 0
-	_shade.visible = false
-	_shade.add_child(HoloFrame.vignette())
-	add_child(_shade)
+	_goals_page = GoalsPage.new(self)
+	add_child(_goals_page)
 	get_viewport().size_changed.connect(_refresh)
 	Settings.changed.connect(_refresh)
 	Settings.input_device_changed.connect(func(_pad: bool) -> void: _refresh())
@@ -250,6 +246,7 @@ func open(id: String = "") -> bool:
 		return false
 	_set_bar(true)
 	if go(id if id != "" else _first_page()):
+		Audio.play("ui_open")
 		return true
 	_set_bar(false)
 	return false
@@ -289,6 +286,7 @@ func close() -> void:
 	_asked = ""
 	_set_bar(false)
 	_close_page(last)
+	Audio.play("ui_close")
 
 
 func _set_bar(on: bool) -> void:
@@ -316,8 +314,7 @@ func _open_page(id: String) -> void:
 			so.set_input(false)
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			_goals().set_expanded(true)
-			(world.get("hud") as HUD).lower_goals(inset)
-			_shade.visible = true
+			_goals_page.open()
 		"music":
 			_music().open()
 		"codex":
@@ -341,8 +338,7 @@ func _close_page(id: String) -> void:
 				command.overlay.hide()
 		"goals":
 			_goals().set_expanded(false)
-			(world.get("hud") as HUD).lower_goals(0.0)
-			_shade.visible = false
+			_goals_page.close()
 			so.on_modal_closed()
 		"music":
 			_music().close()
@@ -387,7 +383,7 @@ func _start_mode(id: String) -> void:
 			LateDirector.of(world).open_garden()
 
 
-## The goals page has no screen of its own, so the world asks here whether it is up.
+## The goals page is this script's own, so the world asks here whether it is up.
 func holds_play() -> bool:
 	return is_open and page == "goals"
 
@@ -506,8 +502,7 @@ func _process(_delta: float) -> void:
 		var gone := page
 		_set_bar(false)
 		if gone == "goals":
-			_shade.visible = false
-			(world.get("hud") as HUD).lower_goals(0.0)
+			_goals_page.close()
 
 
 # --- The bar ------------------------------------------------------------------------------------------

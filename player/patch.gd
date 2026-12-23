@@ -412,6 +412,14 @@ const STATS_S: float = 0.1
 var _stats_left: float = 0.0
 var _in_tick: bool = false
 
+## The boost: a breath as it catches, then a low rush for as long as it runs.
+func _boost_sound(on: bool, delta: float) -> void:
+	if on and _boost_k <= 0.0:
+		Audio.play("boost_on")
+	_boost_k = move_toward(_boost_k, 1.0 if on else 0.0, delta * 3.0)
+	Audio.loop("boost_loop", _boost_k)
+
+
 func stat(id: String) -> float:
 	if not _in_tick:
 		return Economy.stat(id)
@@ -444,6 +452,9 @@ func _show_chest(cap: float) -> void:
 
 func carry_cap() -> int:
 	return int(round(stat("carry_stack")))
+
+
+var _boost_k: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -792,6 +803,7 @@ func _move(delta: float) -> void:
 		jump = jump and sphere_motor.can_jump and not _use_takes_press()
 		sphere_motor.jump_hold = input.has_method("jump_held") and bool(input.call("jump_held"))
 		sphere_motor.step(self, wish, delta, boost, jump)
+		_boost_sound(boost and wish.length_squared() > 0.01, delta)
 		_aim_scoop(delta, wish)
 		_pocket_watch(delta, maxf(wish.length(), raw.length()) > 0.3 or sphere_motor.jump_hold, raw)
 	else:

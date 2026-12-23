@@ -93,7 +93,7 @@ func read(title: String, body: String) -> void:
 	var orbit: Node = world.get("orbit") as Node
 	if orbit != null and orbit.has_method("set_input"):
 		orbit.call("set_input", false)
-	Audio.play("sweep", 1.3, -4.0)
+	Audio.play("tw_mail_page")
 	viewer.show_doc({"kind": "letter", "header": "A   N O T I C E", "title": title, "body": body})
 
 

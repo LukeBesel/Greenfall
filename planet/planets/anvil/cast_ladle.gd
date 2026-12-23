@@ -381,7 +381,7 @@ func _sim_pour(h: float, ax: Vector2) -> void:
 	# The stream's head falls, and at the end its tail.
 	if flow > 0.02:
 		if _front <= 0.0:
-			_sound("anvil_pour", 1.0)
+			_sound("an_light_pour", 1.0)
 		_front = minf(1.0, _front + h / FALL_S) if _tail <= 0.0 else 0.0
 		_tail = 0.0
 		_last_flow = flow
@@ -397,7 +397,7 @@ func _sim_pour(h: float, ax: Vector2) -> void:
 			level = [1.0, 1.0]
 			bed.fill(1.0)
 			active = false
-			_sound("anvil_quench", 1.0)
+			_sound("an_light_mould_hiss", 1.0)
 			finished.emit()
 	# The mould on its turntable: heavy, and it rolls on for a while.
 	if kind == "turning":
@@ -475,7 +475,7 @@ func _sim_cool(h: float, ax: Vector2, blow: bool) -> void:
 		var had: float = open[k]
 		open[k] = move_toward(open[k], want, h / 0.35)
 		if had <= 0.0 and open[k] > 0.0:
-			_sound("steam_breath", 1.0)
+			_sound("an_light_mould_hiss", 1.0)
 	if not active:
 		for k: int in 4:
 			heat[k] = move_toward(heat[k], 0.0, h * 0.03)
@@ -486,7 +486,7 @@ func _sim_cool(h: float, ax: Vector2, blow: bool) -> void:
 		heat[k] = maxf(0.02, heat[k] - open[k] * bite * COOL_RATE * h)
 	if heat.max() <= COLD:
 		active = false
-		_sound("anvil_ring", 1.0)
+		_sound("an_light_ring_set", 1.0)
 		finished.emit()
 
 

@@ -146,6 +146,8 @@ func tick(delta: float) -> void:
 func _process(delta: float) -> void:
 	_idle += 1
 	_rest_s += delta
+	if _idle == 12:
+		Audio.loop("an_light_furnace", 0.0)
 	if _idle > 12 and _model != null and _rest_s < REST_S:
 		_run(delta, -0.5, false)
 
@@ -157,6 +159,12 @@ func _run(delta: float, turn: float, manned: bool) -> void:
 		left -= h
 		_sim(h, turn, manned)
 	_show(delta)
+	if manned:  # the fire roars with the air it is given
+		Audio.loop("an_light_furnace", 0.3 + 0.7 * valve)
+
+
+func _exit_tree() -> void:
+	Audio.loop("an_light_furnace", 0.0)
 
 
 func _sim(h: float, turn: float, manned: bool) -> void:
@@ -193,7 +201,7 @@ func _sim(h: float, turn: float, manned: bool) -> void:
 	melted = 0.0
 	stage += 1
 	stage_done.emit(stage - 1)
-	_sound("anvil_ring", 1.0)
+	_sound("an_light_furnace_open", 1.0)
 	if stage >= _stages.size():
 		active = false
 		_in = false

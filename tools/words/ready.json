@@ -3735,6 +3735,14 @@
   "pt_BR": "E   Ver uma visão",
   "zh_CN": "E   看一段影像"
  },
+ "Each caretaker makes plants grow %d%% faster, up to %d%%.": {
+  "de": "Mit jedem Gärtner wachsen Pflanzen %d %% schneller, bis zu %d %%.",
+  "es": "Con cada cuidador, las plantas crecen un %d%% más rápido, hasta un %d%%.",
+  "fr": "Avec chaque jardinier, les plantes poussent %d %% plus vite, jusqu'à %d %%.",
+  "ja": "世話係1体につき植物の成長が%d%%速くなる（最大%d%%）。",
+  "pt_BR": "Com cada cuidador, as plantas crescem %d%% mais rápido, até %d%%.",
+  "zh_CN": "每位园丁让植物生长加快 %d%%，最多 %d%%。"
+ },
  "Each dim shape is something still out there. Choose one for a hint.": {
   "de": "Jede dunkle Form ist etwas, das noch da draußen ist. Wähle eine für einen Tipp.",
   "es": "Cada silueta tenue es algo que aún está ahí fuera. Elige una para ver una pista.",
@@ -3862,6 +3870,14 @@
   "ja": "リストの庭が、ぜんぶ見つかった。",
   "pt_BR": "Todos os jardins da lista foram encontrados.",
   "zh_CN": "清单上的花园全都找到了。"
+ },
+ "Every goal here is done.": {
+  "de": "Alle Ziele hier sind geschafft.",
+  "es": "Aquí ya has cumplido todos los objetivos.",
+  "fr": "Tous les objectifs ici sont atteints.",
+  "ja": "ここの目標はすべて達成した。",
+  "pt_BR": "Todos os objetivos daqui foram concluídos.",
+  "zh_CN": "这里的目标都完成了。"
  },
  "Every key and button is back to normal.": {
   "de": "Alle Tasten und Knöpfe sind wieder normal.",
@@ -6879,6 +6895,14 @@
   "pt_BR": "Lubrifique as rodas das locomotivas: %d / %d",
   "zh_CN": "给机车的车轮上油：%d / %d"
  },
+ "Old or Mk I-II robots can retire here and look after the nursery garden.": {
+  "de": "Alte Roboter und solche mit Mk I-II können hier in Rente gehen und sich um die Gärtnerei kümmern.",
+  "es": "Los robots viejos o Mk I-II pueden jubilarse aquí y cuidar el jardín del vivero.",
+  "fr": "Les vieux robots et les Mk I-II peuvent prendre leur retraite ici et s'occuper du jardin de la pépinière.",
+  "ja": "古いロボットやMk I-IIのロボットはここで引退して、苗床ガーデンの世話をしてくれる。",
+  "pt_BR": "Robôs velhos ou Mk I-II podem se aposentar aqui e cuidar do jardim do viveiro.",
+  "zh_CN": "老机器人或 Mk I-II 机器人可以在这里退休，照料苗圃花园。"
+ },
  "On a warm night the whole reef lit itself. Everything that lived there came out to see.": {
   "de": "In einer warmen Nacht leuchtete das ganze Riff von selbst. Alles, was dort lebte, kam heraus, um es zu sehen.",
   "es": "Una noche cálida, todo el arrecife se iluminó solo. Todo lo que vivía allí salió a verlo.",
@@ -7126,6 +7150,14 @@
   "ja": "泉のドームを開けよう。Ochreの最初の緑は水辺から始まる。",
   "pt_BR": "Abra a Cúpula da nascente. O primeiro verde de Ochre começa na água.",
   "zh_CN": "打开泉水穹顶。Ochre 的第一片绿色从水边开始。"
+ },
+ "Open the map": {
+  "de": "Karte öffnen",
+  "es": "Abrir el mapa",
+  "fr": "Ouvrir la carte",
+  "ja": "地図を開く",
+  "pt_BR": "Abrir o mapa",
+  "zh_CN": "打开地图"
  },
  "Or clean on. It counts once you have %s from %s.": {
   "de": "Oder putz weiter. Es zählt, sobald du %s von %s hast.",
@@ -9943,6 +9975,14 @@
   "pt_BR": "A garagem dos tratores de neve do acampamento. Um deles nunca saiu da sua vaga.",
   "zh_CN": "营地雪地车的车库。有一辆始终没有离开车位。"
  },
+ "The garden is waiting for its first caretaker": {
+  "de": "Der Garten wartet auf seinen ersten Gärtner",
+  "es": "El jardín espera a su primer cuidador",
+  "fr": "Le jardin attend son premier jardinier",
+  "ja": "ガーデンは最初の世話係を待っている",
+  "pt_BR": "O jardim espera seu primeiro cuidador",
+  "zh_CN": "花园正等待第一位园丁"
+ },
  "The gardeners": {
   "de": "Die Gärtner",
   "es": "Los jardineros",
@@ -11574,6 +11614,14 @@
   "ja": "ヘックス30個。線路のあたりから始めるといいよ。",
   "pt_BR": "Trinta hexágonos. Os trilhos são um bom lugar para começar.",
   "zh_CN": "三十个六角格。从铁轨那边开始比较好。"
+ },
+ "This chapter": {
+  "de": "Dieses Kapitel",
+  "es": "Este capítulo",
+  "fr": "Ce chapitre",
+  "ja": "この章",
+  "pt_BR": "Este capítulo",
+  "zh_CN": "本章"
  },
  "This frost holds on to its trash. We need a plow.": {
   "de": "Dieser Frost hält seinen Müll fest. Wir brauchen einen Frost Plow.",

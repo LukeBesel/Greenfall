@@ -466,12 +466,11 @@ func _open_mould() -> void:
 	_state["open"] = true
 	_keep()
 	_prepare()  # the ring lies in the sand, under the lid
-	Audio.play("clunk", 0.8, -3.0)
-	Audio.play("steam", 1.0, -10.0)
+	Audio.play("an_light_mould_hiss")
 	var tw: Tween = create_tween()
 	tw.tween_method(_lid, 0.0, 1.0, 1.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	await tw.finished
-	Audio.play("clunk", 0.6, -4.0)
+	Audio.play("an_light_ring_set")
 	busy = false
 
 
@@ -498,7 +497,7 @@ func _lid(k: float) -> void:
 
 func _throw_switch() -> void:
 	busy = true
-	Audio.play("clunk", 0.7, 0.0)
+	Audio.play("an_train_lever")
 	mast.create_tween().tween_method(func(k: float) -> void: props.call("set_switch", mast, k), 0.0, 1.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await get_tree().create_timer(0.9).timeout
 	var film: Node = (load(FILM) as GDScript).new()
@@ -554,7 +553,7 @@ func _sit() -> void:
 	var machine: Node3D = _machine()
 	if _job_kind() == "load":  # out of sight: the next ring's own mould
 		_set_mould(str(_step()["part"]))
-	Audio.play("clunk", 1.1, -8.0)
+	Audio.play("an_train_sit")
 	trail.seat.sit(machine, machine.call("view"))
 	_state["sat"] = true
 	for cover: Node3D in _covers:  # the cloths are folded away while he climbs up
@@ -641,17 +640,13 @@ func _answer(metal: String) -> void:
 func _answer_sound(metal: String) -> void:
 	match metal:
 		"copper":  # lamp after lamp, along the bridge
-			for i: int in 5:
-				Audio.play("ding", 0.9 + 0.06 * i, -12.0)
-				await get_tree().create_timer(0.35).timeout
+			Audio.play("an_light_answer_ochre")
 		"glass":
-			Audio.play("beep", 0.55, -3.0)
-			await get_tree().create_timer(1.1).timeout
-			Audio.play("beep", 0.55, -3.0)
+			Audio.play("an_light_answer_verdance")
 		"bronze":
-			Audio.play("tidewell_bell", 1.0, -4.0)
+			Audio.play("an_light_answer_tidewell")
 		"cold":
-			Audio.play("aurora_shimmer", 0.9, -7.0)
+			Audio.play("an_light_answer_rime")
 		"steel":  # nothing at all, for once
 			Audio.hush_music(STATE)
 			await get_tree().create_timer(9.0).timeout

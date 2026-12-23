@@ -167,6 +167,7 @@ func _read() -> void:
 		else:
 			text += " " + tr("Your map pin stays put.")
 		EventBus.toast.emit(text, "reward")
+		Audio.play("find", 1.1, -8.0)
 	_drop()
 
 

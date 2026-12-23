@@ -296,7 +296,7 @@ func _on_body_entered(_body: Node) -> void:
 	var speed: float = linear_velocity.length()
 	if speed > 1.2:
 		_land_cooldown = 0.15
-		Audio.play("clunk", clampf(1.3 - size, 0.7, 1.2), linear_to_db(clampf(speed / 5.0, 0.15, 1.0)))
+		Audio.play("clunk", clampf(1.3 - size, 0.7, 1.2), linear_to_db(clampf(speed / 5.0, 0.15, 1.0)) - 8.0)
 		Vfx.burst("dust", global_position - Vector3(0, size * 0.45, 0), Color(0.6, 0.55, 0.5, 0.5), 0.6)
 
 
