@@ -11,6 +11,7 @@ extends Node
 ##   --ui-audit-locales=en,de,pseudo       (default LOCALES: the six languages, English, pseudo)
 ##   --ui-audit-screens=pause,settings     (default: all; names in SCREENS / TITLE_SCREENS)
 ##   --ui-audit-pad-only=NAME,...         the screen "pad": only these of the one-by-one visits (tools/pad_pass.gd)
+##   --ui-audit-tabs=goals,music           only these pages of a screen that has pages (juno, codex, keepsakes)
 ##   --ui-audit-verbose                    every issue in every configuration, not one per place
 ##   --ui-audit-bench=TAB:ROW[:CUBES[:PARTS[:LEVEL]]],...  chosen workbench rows in chosen states (_bench_picks)
 ##   --ui-audit-rows                       select all workbench and Bot Bay list items, including other categories
@@ -241,11 +242,40 @@ func _audit(cfg: String, screen: String, roots: Array, gamepad: bool = true, oth
 	if not _counted.has(sname):  # what was looked at, once per screen (a screen with 0 is not open)
 		_counted[sname] = true
 		print("[ui-audit] screen %s: %d texts/buttons, %d focusable" % [sname, UIAudit.content_of(roots).size(), UIAudit.focusables(roots).size()])
+	if screen not in ON_THE_HUD and not sname in ["juno/robots", "juno/goals"]:
+		for n: String in _hud_under():
+			_report(cfg, "covers", "%s with %s still up" % [screen, n], "a full screen has the picture to itself")
 	for d: Dictionary in UIAudit.layout(roots, view, _ok_overlap):
 		_add(cfg, "%s %s %s %s" % [d["kind"], screen, d["node"], _note_kind(str(d["note"]))], UIAudit.line(screen, cfg, d))
 	if gamepad:
 		for d: Dictionary in UIAudit.focus(roots, get_viewport(), other_ways):
 			_add(cfg, "%s %s %s" % [d["kind"], screen, d["node"]], UIAudit.line(screen, cfg, d))
+
+
+## Audited while the game shows: they are the HUD, or lie on it.
+const ON_THE_HUD: Array[String] = ["hud", "card", "prompts", "toasts", "cards", "arrival", "loading", "command", "lens", "playing", "garden"]
+
+
+## What of the play HUD still draws: the HUD, the compass and markers, the message bar, the event card.
+func _hud_under() -> PackedStringArray:
+	var out := PackedStringArray()
+	var w: Node = so.get("w") if so else null
+	var hud: HUD = w.get("hud") as HUD if w else null
+	if hud == null:
+		return out
+	if hud.visible and not hud.covered():
+		out.append("the HUD")
+	for g: Node in get_tree().get_nodes_in_group("guide_3d"):
+		for c: Node in g.get_children():
+			if c is CanvasLayer and (c as CanvasLayer).visible and hud.visible and "the compass" not in out:
+				out.append("the compass")
+	var bar := Subtitles.current
+	if is_instance_valid(bar) and bar.pill().is_visible_in_tree() and not bar.hushed() and bar.pill().modulate.a > 0.05:
+		out.append("the message bar")
+	var ev: WorldEvents = w.get("events") as WorldEvents
+	if ev and ev.hud and ev.hud.visible and ev.hud._root.visible:
+		out.append("the event card")
+	return out
 
 
 ## The part of a note that names the problem, without its numbers (for grouping).
@@ -458,6 +488,9 @@ func _screens_pass() -> void:
 		await (e["open"] as Callable).call()
 		await _wait_s(maxf(0.6, DevHooks.get_f("ui-audit-settle", 0.0)))
 		var tabs: Array = (e["tabs"] as Callable).call() if e.has("tabs") else [""]
+		if DevHooks.has("ui-audit-tabs"):
+			var picked: Array = tabs.filter(func(t: Variant) -> bool: return str(t) in DevHooks.get_s("ui-audit-tabs", "").split(","))
+			tabs = picked if not picked.is_empty() else tabs
 		for t: Variant in tabs:
 			if e.has("set_tab"):
 				await (e["set_tab"] as Callable).call(t)
@@ -570,7 +603,7 @@ func _extra_screens() -> Array[Dictionary]:
 			"other": func() -> Array: return _buttons_named(cx, "Tab")})
 	var jh := JunoHub.of(w)  # Juno's pages with his bar of tabs over them
 	if jh:
-		out.append({"name": "juno", "root": func() -> Node: return {"music": w.get_node_or_null("TunesPicker"), "upgrades": w.get_node_or_null("GlimPanel")}.get(jh.page, w),
+		out.append({"name": "juno", "root": func() -> Node: return {"music": w.get_node_or_null("TunesPicker"), "upgrades": w.get_node_or_null("GlimPanel"), "goals": jh._goals_page}.get(jh.page, w),
 			"open": func() -> void: jh.open("robots"), "close": func() -> void: jh.close(), "is_open": func() -> bool: return jh.is_open,
 			"tabs": func() -> Array: return ["robots", "goals", "music", "codex", "upgrades", "map"],
 			"set_tab": func(t: Variant) -> void: jh.go(str(t)),
@@ -697,7 +730,6 @@ func _extra_screens() -> Array[Dictionary]:
 				row.song = "sunbaked"
 				row._cover.texture = preload("res://ui/album_art.gd").sleeve(row.song)
 				row._name.text = tr(Tunes.title(row.song))
-				row._fraction = 0.4
 				for b: Button in row.remote.buttons:  # as remote.sync() has them on the HUD
 					b.focus_mode = Control.FOCUS_NONE
 				var refit := func() -> void: row._fit((row.get_parent() as Control).size)
@@ -905,6 +937,13 @@ func _arrival_pass() -> void:
 		subs.show_now(tr(LONG_LINE), "wren")
 		hp.show_title(best)
 		await _wait_s(0.9)  # faded in, and the HUD faded out
+		# A slow picture (software rendering) is only a few frames in by now, with the HUD still fading:
+		# that read as "the hotbar still up". Both fades run on the game's clock, so wait for the title.
+		for i: int in 120:
+			var title_: Control = hp.title_node()
+			if title_ == null or title_.modulate.a >= 0.99:
+				break
+			await _frames(1)
 		_check_arrival(cfg, hp, hud, subs))
 	var t: Control = hp.title_node()
 	if t:

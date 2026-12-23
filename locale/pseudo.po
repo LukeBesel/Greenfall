@@ -50,7 +50,7 @@ msgstr "[Ļàñð ôñ Ôçĥŕé ~~]"
 msgid "Needs %s Lv %d"
 msgstr "[Ñééðš %s Ļv %d ~~]"
 
-#: autoload/Economy.gd:282 ui/list_detail.gd:700
+#: autoload/Economy.gd:282 ui/list_detail.gd:730
 msgid "Needs research: %s"
 msgstr "[Ñééðš ŕéšéàŕçĥ: %s ~~~]"
 
@@ -139,7 +139,8 @@ msgstr "[Ţôôļ: ŵàţéŕ ~]"
 msgid "Open Juno"
 msgstr "[Ôþéñ Ĵûñô ~]"
 
-#: autoload/Settings.gd:21 ui/juno_hub.gd:18
+#: autoload/Settings.gd:21 ui/goals_page.gd:253 ui/goals_page.gd:439
+#: ui/juno_hub.gd:18
 msgid "Goals"
 msgstr "[Ĝôàļš ~]"
 
@@ -151,7 +152,7 @@ msgstr "[Màþ ~]"
 msgid "Lens view"
 msgstr "[Ļéñš vîéŵ ~]"
 
-#: autoload/Settings.gd:22 ui/extras_panel.gd:323 ui/fabricator_panel.gd:327
+#: autoload/Settings.gd:22 ui/extras_panel.gd:327 ui/fabricator_panel.gd:327
 msgid "Pause"
 msgstr "[Þàûšé ~]"
 
@@ -447,7 +448,7 @@ msgstr "[Šþàçé / Éšç  šķîþ ~~~]"
 msgid "Top tier"
 msgstr "[Ţôþ ţîéŕ ~]"
 
-#: automation/rocket_tiers.gd:62 systems/homeward.gd:365 ui/locker_panel.gd:314
+#: automation/rocket_tiers.gd:62 systems/homeward.gd:365 ui/locker_panel.gd:311
 #: data/objectives.json:objectives[shuttle].text
 msgid "Build the rocket"
 msgstr "[Bûîļð ţĥé ŕôçķéţ ~~~]"
@@ -576,7 +577,7 @@ msgstr "[Ţĥé bîŕðš ĥàvé ðéçîðéð ýôû'ŕé àļļ ŕîĝĥţ. 
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "[Ţĥé çàţ ĥàš ðéçîðéð ýôû'ŕé ĥéŕš. Mééţ %s. Šĥé ļîvéš àţ ţĥîš bàšé ñôŵ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:3100 ui/subtitles.gd:865
+#: fauna/fauna.gd:3100 ui/subtitles.gd:871
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "[Ñéŵ šîĝĥţîñĝ: %s. Îţ'š îñ ţĥé Çôðéx ñôŵ. ~~~~~~~~~~~]"
 
@@ -826,7 +827,7 @@ msgstr "E   [Ţàķé ţĥé ļîƒţ àñð ŕîðé ţĥé bôbšļéð ~~~~~~
 msgid "E   Take the lift and fly the glider"
 msgstr "E   [Ţàķé ţĥé ļîƒţ àñð ƒļý ţĥé ĝļîðéŕ ~~~~~~~~]"
 
-#: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:477
+#: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:510
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
 msgstr "[%s îš çļéàñ, šô îţš ŕôbôţš ŕîðé ţô %s. Fŕôm ñôŵ ôñ, ƒîñîšĥéð çŕéŵš ĝô ŵĥéŕé ţŕàšĥ îš ļéƒţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -3101,7 +3102,7 @@ msgstr "E   [Bûîļð ţĥé ŕôçķéţ ĥéŕé  (%s) ~~~~~~]"
 msgid "The rocket needs %s."
 msgstr "[Ţĥé ŕôçķéţ ñééðš %s. ~~~~]"
 
-#: planet/sites/far_yard.gd:739 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:281
+#: planet/sites/far_yard.gd:739 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:311
 msgid "E   open locker"
 msgstr "E   [ôþéñ ļôçķéŕ ~]"
 
@@ -3208,7 +3209,8 @@ msgstr "[Bûîļð ôñ ţĥé màŕķéð šþôţ: %s (%s) ~~~~~~~~~]"
 msgid "Build a %s at the Bot Bay"
 msgstr "[Bûîļð à %s àţ ţĥé Bôţ Bàý ~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/locker_panel.gd:313
+#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:413
+#: ui/extras_panel.gd:440 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "[Bûîļð à ŕôbôţ àţ ţĥé Bôţ Bàý ~~~~~~~]"
 
@@ -3224,7 +3226,7 @@ msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ, ţĥéñ ŵàķé ţĥé %s ~~~~~~~
 msgid "Wake the %s (%s)"
 msgstr "[Ŵàķé ţĥé %s (%s) ~~~]"
 
-#: planet/sites/hub_purpose.gd:369 tools/ui_audit_run.gd:1115
+#: planet/sites/hub_purpose.gd:369 tools/ui_audit_run.gd:1154
 msgid "E   Wake the %s  (%s)"
 msgstr "E   [Ŵàķé ţĥé %s  (%s) ~~~]"
 
@@ -3279,7 +3281,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "[Àšļééþ: %d ôƒ %d ĥéxéš çļéàñ ~~~~~~~]"
 
 #: planet/sites/hub_purpose.gd:580 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
-#: ui/globe_view.gd:887 ui/system_map.gd:942
+#: ui/globe_view.gd:887 ui/goals_page.gd:485 ui/system_map.gd:942
 msgid "%d of %d bases clean"
 msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
 
@@ -3287,7 +3289,7 @@ msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
 msgid "%s   BASES %d/%d"
 msgstr "[%s   BÀŠÉŠ %d/%d ~~~]"
 
-#: planet/sites/hub_purpose.gd:585 ui/hud.gd:510
+#: planet/sites/hub_purpose.gd:585 ui/hud.gd:550
 msgid "%s   %s%% CLEAN"
 msgstr "[%s   %s%% ÇĻÉÀÑ ~~]"
 
@@ -3866,7 +3868,7 @@ msgid "Crew shuttle"
 msgstr "[Çŕéŵ šĥûţţļé ~]"
 
 #: robots/fabricator/bot_fabricator.gd:582 robots/sphere/crew_talk.gd:123 robots/sphere/sphere_command.gd:797
-#: tools/ui_audit_run.gd:802
+#: tools/ui_audit_run.gd:834
 msgid "On my way to work."
 msgstr "[Ôñ mý ŵàý ţô ŵôŕķ. ~~~]"
 
@@ -3905,13 +3907,13 @@ msgid "PAUSED"
 msgstr "[ÞÀÛŠÉÐ ~]"
 
 #: robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115 robots/sphere/crew_talk.gd:73
-#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:347
+#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:349
 #: ui/bench_bots.gd:436 ui/bench_bots.gd:733 ui/bench_bots.gd:767
 msgid "Full"
 msgstr "[Fûļļ ~]"
 
 #: robots/fabricator/bot_fabricator.gd:1107 robots/fabricator/bot_fabricator.gd:1113 robots/fabricator/bot_fabricator.gd:1130
-#: ui/list_detail.gd:636 ui/profile_picker.gd:146
+#: ui/list_detail.gd:640 ui/profile_picker.gd:146
 msgid "ACTIVE"
 msgstr "[ÀÇŢÎVÉ ~]"
 
@@ -3929,8 +3931,8 @@ msgstr "[ŠÀVÎÑĜ ~]"
 
 #: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:506
 #: ui/bench_bots.gd:694 ui/bench_bots.gd:735 ui/bench_lists.gd:78
-#: ui/bench_lists.gd:244 ui/holo_frame.gd:299 ui/list_detail.gd:1058
-#: ui/rockets_panel.gd:157 ui/stations_panel.gd:139 ui/tunes_picker.gd:215
+#: ui/bench_lists.gd:244 ui/holo_frame.gd:299 ui/list_detail.gd:1094
+#: ui/rockets_panel.gd:157 ui/stations_panel.gd:139 ui/tunes_picker.gd:219
 msgid "Next"
 msgstr "[Ñéxţ ~]"
 
@@ -4095,7 +4097,7 @@ msgid "%s · Next job"
 msgstr "[%s · Ñéxţ ĵôb ~~]"
 
 #: robots/sphere/command_overlay.gd:509 ui/globe_view.gd:859 ui/globe_view.gd:870
-#: ui/globe_view.gd:880 ui/system_map.gd:733
+#: ui/globe_view.gd:880 ui/goals_page.gd:509 ui/system_map.gd:733
 msgid "%s%% clean"
 msgstr "[%s%% çļéàñ ~]"
 
@@ -4111,7 +4113,7 @@ msgstr "[%s · Ĝôàļ %d%% çļéàñ ~~~~]"
 msgid "Goal area"
 msgstr "[Ĝôàļ àŕéà ~]"
 
-#: robots/sphere/command_overlay.gd:695 ui/globe_view.gd:886
+#: robots/sphere/command_overlay.gd:695 ui/globe_view.gd:886 ui/goals_page.gd:256
 msgid "Base areas"
 msgstr "[Bàšé àŕéàš ~]"
 
@@ -4119,7 +4121,7 @@ msgstr "[Bàšé àŕéàš ~]"
 msgid "Dirty"
 msgstr "[Ðîŕţý ~]"
 
-#: robots/sphere/command_overlay.gd:722 ui/globe_view.gd:281 ui/hud.gd:677
+#: robots/sphere/command_overlay.gd:722 ui/globe_view.gd:281 ui/hud.gd:721
 #: ui/settings_panel.gd:1179 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "[Çļéàñ ~]"
@@ -4442,7 +4444,7 @@ msgid "Milestone: %d hexes clean!"
 msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
 
 #: scenes/slice_orbit.gd:677 scenes/slice_orbit.gd:683 systems/camp/camp.gd:258
-#: ui/hud.gd:838
+#: ui/hud.gd:882
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
@@ -4482,7 +4484,7 @@ msgstr "[Ýôûŕ bàšé ĥàš ĝŕôŵñ àš ƒàŕ àš ţĥé ðémô ĝô
 msgid "In the full game Lumi builds the base up to level 5, turns whole districts green, and flies rockets to the other bases across the planet. Your demo progress carries over."
 msgstr "[Îñ ţĥé ƒûļļ ĝàmé Ļûmî bûîļðš ţĥé bàšé ûþ ţô ļévéļ 5, ţûŕñš ŵĥôļé ðîšţŕîçţš ĝŕééñ, àñð ƒļîéš ŕôçķéţš ţô ţĥé ôţĥéŕ bàšéš àçŕôšš ţĥé þļàñéţ. Ýôûŕ ðémô þŕôĝŕéšš çàŕŕîéš ôvéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1147
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1141
 msgid "Hexes cleaned"
 msgstr "[Ĥéxéš çļéàñéð ~~]"
 
@@ -4491,11 +4493,11 @@ msgid "Bales made"
 msgstr "[Bàļéš màðé ~]"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:501 ui/codex_screen.gd:1163 ui/ending_stats.gd:42
+#: ui/bench_bots.gd:501 ui/codex_screen.gd:1157 ui/ending_stats.gd:46
 msgid "Robots built"
 msgstr "[Ŕôbôţš bûîļţ ~]"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1172 ui/ending_stats.gd:37
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1166 ui/ending_stats.gd:41
 msgid "Time played"
 msgstr "[Ţîmé þļàýéð ~]"
 
@@ -4511,7 +4513,7 @@ msgstr "[Ţîţļé šçŕééñ ~]"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "[Ķééþ þļàýîñĝ: ţĥé ƒîŕšţ ðîšţŕîçţ šţàýš ôþéñ, àţ bàšé ļévéļ %d. ~~~~~~~~~~~~~~~~~~~]"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1251 ui/main_menu.gd:725
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1245 ui/main_menu.gd:725
 msgid "%dh %02dm"
 msgstr "[%dĥ %02dm ~]"
 
@@ -4894,7 +4896,7 @@ msgstr "[Ôŕ ķééþ çļéàñîñĝ. Ţĥé màþ màŕķš ŵĥàţ îš š
 msgid "Or keep cleaning. Your crews go where trash is left."
 msgstr "[Ôŕ ķééþ çļéàñîñĝ. Ýôûŕ çŕéŵš ĝô ŵĥéŕé ţŕàšĥ îš ļéƒţ. ~~~~~~~~~~~~~~~]"
 
-#: story/free_play.gd:62 tools/ui_audit_run.gd:478
+#: story/free_play.gd:62 tools/ui_audit_run.gd:511
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr "[%s çôûñţš àš %d%% çļéàñ ƒôŕ ñôŵ. Ţĥé ŕéšţ ñééðš %s ƒŕôm %s. Ţŕàšĥ ýôû çļéàŕ šţîļļ çôûñţš ļàţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -5046,7 +5048,7 @@ msgstr "[Ţŕý %s àţ ţĥé Bôţ Bàý. Îţ šþééðš ûþ évéŕý Š�
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:717
-#: ui/bench_lists.gd:370 ui/codex_screen.gd:1255 ui/fabricator_panel.gd:143
+#: ui/bench_lists.gd:370 ui/codex_screen.gd:1249 ui/fabricator_panel.gd:143
 msgid "%ds"
 msgstr "[%dš ~]"
 
@@ -5069,7 +5071,7 @@ msgstr "[Fļý ţô %s ~]"
 
 #: story/objectives.gd:417 story/objectives.gd:746 story/objectives.gd:1657
 #: ui/bench_lists.gd:19 ui/globe_view.gd:327 ui/locker_editors.gd:333
-#: ui/locker_panel.gd:314 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
+#: ui/locker_panel.gd:311 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "[Ŕôçķéţ ~]"
 
@@ -5079,7 +5081,7 @@ msgid "Other planets"
 msgstr "[Ôţĥéŕ þļàñéţš ~~]"
 
 #: story/objectives.gd:560 story/objectives.gd:825 story/objectives.gd:1755
-#: story/objectives.gd:4256 ui/ark_bridge.gd:184 ui/ark_bridge.gd:297
+#: story/objectives.gd:4256 ui/ark_bridge.gd:186 ui/ark_bridge.gd:299
 msgid "Back to %s"
 msgstr "[Bàçķ ţô %s ~]"
 
@@ -5404,7 +5406,7 @@ msgstr "[Çĥéšţ ƒûļļ. Fôļļôŵ ţĥé àmbéŕ màŕķéŕ ţô ţĥ�
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Ĥéàð ĥômé: ţĥé bîñ îš ûñðéŕ ţĥé ţàļļ šmôķé. ~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4245 ui/list_detail.gd:1139 ui/objective_card.gd:554
+#: story/objectives.gd:4245 ui/list_detail.gd:1175 ui/objective_card.gd:554
 #: ui/objective_card.gd:958
 msgid "Scoop electronics and metal to find Parts."
 msgstr "[Šçôôþ éļéçţŕôñîçš àñð méţàļ ţô ƒîñð Þàŕţš. ~~~~~~~~~~~~]"
@@ -5453,7 +5455,7 @@ msgstr "[Ŵàķé bàšé %d ôƒ %d ~~~]"
 msgid "A memory shard lay under the trash."
 msgstr "[À mémôŕý šĥàŕð ļàý ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~~~~]"
 
-#: story/signal_tower.gd:36 ui/hud.gd:570
+#: story/signal_tower.gd:36 ui/hud.gd:611
 msgid "WREN SIGNAL   %d%%"
 msgstr "[ŴŔÉÑ ŠÎĜÑÀĻ   %d%% ~~~]"
 
@@ -5477,7 +5479,7 @@ msgstr "[Šîĝñàļ %d%%. ŴŔÉÑ çàñ ŕéàçĥ ýôû. ~~~~~~~~]"
 msgid "Signal %d%%. WREN is clearer now."
 msgstr "[Šîĝñàļ %d%%. ŴŔÉÑ îš çļéàŕéŕ ñôŵ. ~~~~~~~~~]"
 
-#: story/story_pause.gd:30 ui/tunes_picker.gd:606
+#: story/story_pause.gd:30 ui/tunes_picker.gd:627
 msgid "Paused"
 msgstr "[Þàûšéð ~]"
 
@@ -5709,7 +5711,7 @@ msgstr "[Ŕémémbéŕ ţĥàţ ƒîŕšţ bļàðé ôƒ ĝŕàšš, Ļûmî? �
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "[%d àçĥîévéméñţš ûñļôçķéð. Šéé ţĥém îñ ţĥé Çôðéx ({open_juno}). ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/achievements.gd:282 ui/subtitles.gd:863
+#: systems/achievements.gd:282 ui/subtitles.gd:869
 msgid "Achievement: %s. %s"
 msgstr "[Àçĥîévéméñţ: %s. %s ~~~~]"
 
@@ -5758,11 +5760,11 @@ msgstr "[Fôûñð ôñ ţĥé þļàñéţ îţ béļôñĝš ţô. ~~~~~~~~~]"
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "[Ýôû ƒôûñð %s! Ţĥé Çôðéx ķééþš ýôûŕ ðîšçôvéŕîéš. Ôþéñ îţ ŵîţĥ %s. ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/codex.gd:249 ui/codex_screen.gd:817
+#: systems/codex.gd:249 ui/codex_screen.gd:811
 msgid "Old Town"
 msgstr "[Ôļð Ţôŵñ ~]"
 
-#: systems/codex.gd:253 ui/codex_screen.gd:817
+#: systems/codex.gd:253 ui/codex_screen.gd:811
 msgid "Wilderness bases"
 msgstr "[Ŵîļðéŕñéšš bàšéš ~~~]"
 
@@ -5771,7 +5773,7 @@ msgid " · often %s"
 msgstr " [· ôƒţéñ %s ~]"
 
 #: systems/codex.gd:261 systems/codex.gd:262 systems/codex.gd:263
-#: ui/codex_screen.gd:817 data/codex.json:categories[frontiers].name
+#: ui/codex_screen.gd:811 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "[Fŕôñţîéŕš ~]"
 
@@ -5779,11 +5781,11 @@ msgstr "[Fŕôñţîéŕš ~]"
 msgid " · %s"
 msgstr " [· %s]"
 
-#: systems/codex.gd:265 ui/codex_screen.gd:817
+#: systems/codex.gd:265 ui/codex_screen.gd:811
 msgid "Other worlds"
 msgstr "[Ôţĥéŕ ŵôŕļðš ~]"
 
-#: systems/codex.gd:266 ui/codex_screen.gd:817
+#: systems/codex.gd:266 ui/codex_artists.gd:56 ui/codex_screen.gd:811
 msgid "Anywhere"
 msgstr "[Àñýŵĥéŕé ~]"
 
@@ -5896,8 +5898,8 @@ msgid "Unlocks after %d requests"
 msgstr "[Ûñļôçķš àƒţéŕ %d ŕéqûéšţš ~~~~~~]"
 
 #: systems/contracts.gd:631 ui/glim_panel.gd:510 ui/glim_panel.gd:802
-#: ui/holo_frame.gd:145 ui/list_detail.gd:932 ui/locker_tab.gd:17
-#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:891
+#: ui/holo_frame.gd:145 ui/list_detail.gd:968 ui/locker_tab.gd:17
+#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:912
 msgid "Locked"
 msgstr "[Ļôçķéð ~]"
 
@@ -6490,7 +6492,7 @@ msgstr "[évéŕýţĥîñĝ Ļûmî ƒôûñð, ķéþţ ƒôŕ ŵĥôévéŕ �
 msgid "what Lumi found here, kept for whoever comes next"
 msgstr "[ŵĥàţ Ļûmî ƒôûñð ĥéŕé, ķéþţ ƒôŕ ŵĥôévéŕ çôméš ñéxţ ~~~~~~~~~~~~~~]"
 
-#: systems/museum.gd:537 ui/codex_screen.gd:282
+#: systems/museum.gd:537 ui/codex_screen.gd:276
 msgid "%d / %d complete"
 msgstr "[%d / %d çômþļéţé ~~~]"
 
@@ -6498,7 +6500,7 @@ msgstr "[%d / %d çômþļéţé ~~~]"
 msgid "Keepsakes"
 msgstr "[Ķééþšàķéš ~]"
 
-#: systems/museum.gd:564 ui/codex_screen.gd:961
+#: systems/museum.gd:564 ui/codex_screen.gd:955
 msgid "EVERY PLANET"
 msgstr "[ÉVÉŔÝ ÞĻÀÑÉŢ ~]"
 
@@ -6566,7 +6568,7 @@ msgstr "[Þŕôƒîļé %d ~]"
 msgid "%d:%02d h"
 msgstr "[%d:%02d ĥ ~]"
 
-#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1389 tools/ui_audit_run.gd:1390
+#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1428 tools/ui_audit_run.gd:1429
 #: ui/settings_panel.gd:376 ui/settings_panel.gd:495
 msgid "Low"
 msgstr "[Ļôŵ ~]"
@@ -6576,7 +6578,7 @@ msgstr "[Ļôŵ ~]"
 msgid "Medium"
 msgstr "[Méðîûm ~]"
 
-#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1389 tools/ui_audit_run.gd:1390
+#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1428 tools/ui_audit_run.gd:1429
 #: ui/settings_panel.gd:376 ui/settings_panel.gd:495
 msgid "High"
 msgstr "[Ĥîĝĥ ~]"
@@ -6939,7 +6941,7 @@ msgstr "[Ñéŵ ÇÐ: %s bý %s ~~~]"
 msgid "New CD: %s by %s, from %s"
 msgstr "[Ñéŵ ÇÐ: %s bý %s, ƒŕôm %s ~~~~~~]"
 
-#: systems/tunes.gd:475 ui/extras_cd_list.gd:103 ui/extras_cd_list.gd:125
+#: systems/tunes.gd:475 ui/extras_cd_list.gd:102 ui/extras_cd_list.gd:124
 msgid "by %s"
 msgstr "[bý %s ~]"
 
@@ -6983,7 +6985,7 @@ msgstr "[Fôļļôŵ Ĵûñô’š þîñ àñð çļéàñ ţĥé ĥéx. ~~~~~~
 msgid "Your map pin stays put."
 msgstr "[Ýôûŕ màþ þîñ šţàýš þûţ. ~~~~~]"
 
-#: systems/camp/bot_bay.gd:129 ui/hud.gd:828
+#: systems/camp/bot_bay.gd:129 ui/hud.gd:872
 msgid "E   open the Bot Bay"
 msgstr "E   [ôþéñ ţĥé Bôţ Bàý ~~~]"
 
@@ -7164,8 +7166,8 @@ msgid "Scan %d times with Juno"
 msgstr "[Šçàñ %d ţîméš ŵîţĥ Ĵûñô ~~~~~]"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:19 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:521 ui/key_hints.gd:18 ui/key_hints.gd:21
-#: ui/key_hints.gd:29 ui/locker_panel.gd:308 data/glim.json:name
+#: ui/juno_hub.gd:514 ui/key_hints.gd:18 ui/key_hints.gd:21
+#: ui/key_hints.gd:29 ui/locker_panel.gd:305 data/glim.json:name
 msgid "Juno"
 msgstr "[Ĵûñô ~]"
 
@@ -7281,7 +7283,7 @@ msgstr "[Ţĥîš ŵàý ţô %s. Ĥôļð [%s] ţô bôôšţ. ~~~~~~~~~]"
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "[Môŕé ţôŵñš ñééð šûþþļîéš. Ļéţ'š ûþĝŕàðé ţĥé ŕôçķéţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:519 ui/list_detail.gd:981
+#: systems/glim/glim_guide.gd:519 ui/list_detail.gd:1017
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "[Šçôôþ Šîžé ÎÎ ĝŕàbš ûþ ţô ţĥŕéé þîéçéš àţ ôñçé. ~~~~~~~~~~~~~]"
 
@@ -7473,7 +7475,7 @@ msgstr "[Šţàĝé ~]"
 #: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
-#: ui/bench_lists.gd:470 ui/list_detail.gd:1059 ui/objective_card.gd:564
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1095 ui/objective_card.gd:564
 #: ui/objective_card.gd:594 ui/objective_card.gd:600
 msgid "Cost"
 msgstr "[Çôšţ ~]"
@@ -7581,7 +7583,7 @@ msgid "Watch the opening again"
 msgstr "[Ŵàţçĥ ţĥé ôþéñîñĝ àĝàîñ ~~~~~]"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:104 ui/main_menu.gd:455 ui/profile_picker.gd:160
+#: ui/ending_stats.gd:117 ui/main_menu.gd:455 ui/profile_picker.gd:160
 msgid "Continue"
 msgstr "[Çôñţîñûé ~]"
 
@@ -7620,34 +7622,34 @@ msgstr "[Šéţţîñĝš ~]"
 msgid "Back"
 msgstr "[Bàçķ ~]"
 
-#: tools/ui_audit_run.gd:435 ui/document_view.gd:54 ui/document_view.gd:95
-#: ui/juno_hub.gd:526 ui/juno_hub.gd:527 ui/locker_panel.gd:87
+#: tools/ui_audit_run.gd:465 ui/close_button.gd:40 ui/document_view.gd:54
+#: ui/document_view.gd:95 ui/juno_hub.gd:519 ui/juno_hub.gd:520
 #: ui/photo_panel.gd:101 ui/profile_picker.gd:413 ui/telescope_view.gd:391
-#: ui/tunes_picker.gd:348
+#: ui/tunes_picker.gd:352
 msgid "Close"
 msgstr "[Çļôšé ~]"
 
-#: tools/ui_audit_run.gd:478 data/signal_tower.json:tiers[0].name
+#: tools/ui_audit_run.gd:511 data/signal_tower.json:tiers[0].name
 msgid "Signal Tower"
 msgstr "[Šîĝñàļ Ţôŵéŕ ~]"
 
-#: tools/ui_audit_run.gd:866
+#: tools/ui_audit_run.gd:898
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "[Àļļ %d bàšéš šţàñð. Bûîļð ţĥé ðŕîvé àţ ţĥé ŕôçķéţ. ~~~~~~~~~~~~~~~]"
 
-#: tools/ui_audit_run.gd:1388 ui/main_menu.gd:82 ui/settings_panel.gd:14
+#: tools/ui_audit_run.gd:1427 ui/main_menu.gd:82 ui/settings_panel.gd:14
 msgid "Graphics"
 msgstr "[Ĝŕàþĥîçš ~]"
 
-#: tools/ui_audit_run.gd:1389 ui/main_menu.gd:83
+#: tools/ui_audit_run.gd:1428 ui/main_menu.gd:83
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "[Ĝŕàþĥîçš àŕé šéţ ţô {now}, ŵĥîçĥ îš ĥéàvý ƒôŕ ţĥîš çômþûţéŕ. {low} ŕûñš šmôôţĥéŕ. Ýôû çàñ çĥàñĝé ţĥîš îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: tools/ui_audit_run.gd:1390 ui/main_menu.gd:84
+#: tools/ui_audit_run.gd:1429 ui/main_menu.gd:84
 msgid "Keep {preset}"
 msgstr "[Ķééþ {preset} ~~]"
 
-#: tools/ui_audit_run.gd:1390 ui/main_menu.gd:84
+#: tools/ui_audit_run.gd:1429 ui/main_menu.gd:84
 msgid "Use {preset}"
 msgstr "[Ûšé {preset} ~]"
 
@@ -7655,13 +7657,13 @@ msgstr "[Ûšé {preset} ~]"
 msgid "Build the drive"
 msgstr "[Bûîļð ţĥé ðŕîvé ~~]"
 
-#: tools/walk_map.gd:81 ui/hud.gd:648
+#: tools/walk_map.gd:81 ui/hud.gd:692
 msgid "%s  BASE"
 msgstr "[%s  BÀŠÉ ~]"
 
-#: tools/walk_museum.gd:91 ui/codex_screen.gd:790 ui/codex_screen.gd:845
-#: ui/codex_screen.gd:962 ui/codex_screen.gd:984 ui/treasure_shelf.gd:132
-#: ui/treasure_shelf.gd:232
+#: tools/walk_museum.gd:91 ui/codex_screen.gd:784 ui/codex_screen.gd:839
+#: ui/codex_screen.gd:956 ui/codex_screen.gd:978 ui/treasure_shelf.gd:133
+#: ui/treasure_shelf.gd:233
 msgid "Not found yet"
 msgstr "[Ñôţ ƒôûñð ýéţ ~~]"
 
@@ -7678,7 +7680,7 @@ msgid "Fly"
 msgstr "[Fļý ~]"
 
 #: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:459
-#: ui/profile_picker.gd:350 ui/tunes_picker.gd:602
+#: ui/profile_picker.gd:350 ui/tunes_picker.gd:623
 msgid "Play"
 msgstr "[Þļàý ~]"
 
@@ -7743,82 +7745,82 @@ msgstr "[Éàŕñ môŕé ƒŕôm Šééð Àŕķ ŵàvéš àñð ŕéšţôŕ�
 msgid "WORLDS"
 msgstr "[ŴÔŔĻÐŠ ~]"
 
-#: ui/ark_bridge.gd:157
+#: ui/ark_bridge.gd:158
 msgid "HEIRLOOMS  ·  KEPT ON EVERY WORLD"
 msgstr "[ĤÉÎŔĻÔÔMŠ  ·  ĶÉÞŢ ÔÑ ÉVÉŔÝ ŴÔŔĻÐ ~~~~~~~~~]"
 
-#: ui/ark_bridge.gd:180 ui/glim_panel.gd:81 ui/photo_panel.gd:145
+#: ui/ark_bridge.gd:182 ui/glim_panel.gd:81 ui/photo_panel.gd:145
 #: ui/rocket_picker.gd:99 ui/rocket_picker.gd:283
 msgid "{ui_cancel}  close"
 msgstr "[{ui_cancel}  çļôšé ~~~]"
 
-#: ui/ark_bridge.gd:220
+#: ui/ark_bridge.gd:222
 msgid "WORLD %d"
 msgstr "[ŴÔŔĻÐ %d ~]"
 
-#: ui/ark_bridge.gd:226 ui/rocket_picker.gd:214 ui/world_picker.gd:115
+#: ui/ark_bridge.gd:228 ui/rocket_picker.gd:214 ui/world_picker.gd:115
 msgid "Not visited yet"
 msgstr "[Ñôţ vîšîţéð ýéţ ~~]"
 
-#: ui/ark_bridge.gd:228
+#: ui/ark_bridge.gd:230
 msgid "%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities"
 msgstr "[%s  ·  %d ĥéxéš  ·  %d àŕķ ŵàvéš  ·  %d çûŕîôšîţîéš ~~~~~~~~~~~~~~~]"
 
-#: ui/ark_bridge.gd:230 ui/world_picker.gd:119
+#: ui/ark_bridge.gd:232 ui/world_picker.gd:119
 msgid "restored"
 msgstr "[ŕéšţôŕéð ~]"
 
-#: ui/ark_bridge.gd:236 ui/frontier_rockets.gd:40 ui/system_map.gd:1063
+#: ui/ark_bridge.gd:238 ui/frontier_rockets.gd:40 ui/system_map.gd:1063
 msgid "You are here"
 msgstr "[Ýôû àŕé ĥéŕé ~]"
 
-#: ui/ark_bridge.gd:236
+#: ui/ark_bridge.gd:238
 msgid "By rocket"
 msgstr "[Bý ŕôçķéţ ~]"
 
-#: ui/ark_bridge.gd:245
+#: ui/ark_bridge.gd:247
 msgid "Travel"
 msgstr "[Ţŕàvéļ ~]"
 
-#: ui/ark_bridge.gd:270 data/goals.json:goals[late_world_1].text
+#: ui/ark_bridge.gd:272 data/goals.json:goals[late_world_1].text
 msgid "Seed a new world"
 msgstr "[Šééð à ñéŵ ŵôŕļð ~~~]"
 
-#: ui/ark_bridge.gd:272
+#: ui/ark_bridge.gd:274
 msgid "The Cradle has to come home first."
 msgstr "[Ţĥé Çŕàðļé ĥàš ţô çômé ĥômé ƒîŕšţ. ~~~~~~~~~]"
 
-#: ui/ark_bridge.gd:288 ui/frontier_rockets.gd:42 ui/globe_view.gd:617
+#: ui/ark_bridge.gd:290 ui/frontier_rockets.gd:42 ui/globe_view.gd:617
 #: ui/rockets_panel.gd:132 ui/system_map.gd:880
 msgid "Launch"
 msgstr "[Ļàûñçĥ ~]"
 
-#: ui/ark_bridge.gd:308
+#: ui/ark_bridge.gd:310
 msgid "%d seeds"
 msgstr "[%d šééðš ~]"
 
-#: ui/ark_bridge.gd:310 ui/world_banner.gd:124
+#: ui/ark_bridge.gd:312 ui/world_banner.gd:124
 msgid "robots waiting: %d"
 msgstr "[ŕôbôţš ŵàîţîñĝ: %d ~~~]"
 
-#: ui/ark_bridge.gd:312 ui/world_banner.gd:128
+#: ui/ark_bridge.gd:314 ui/world_banner.gd:128
 msgid "research tier %d known"
 msgstr "[ŕéšéàŕçĥ ţîéŕ %d ķñôŵñ ~~~~~]"
 
-#: ui/ark_bridge.gd:314 ui/world_banner.gd:130
+#: ui/ark_bridge.gd:316 ui/world_banner.gd:130
 msgid "Starting kit: just Lumi. Heirlooms add to it."
 msgstr "[Šţàŕţîñĝ ķîţ: ĵûšţ Ļûmî. Ĥéîŕļôômš àðð ţô îţ. ~~~~~~~~~~~~~]"
 
-#: ui/ark_bridge.gd:315 ui/world_banner.gd:131
+#: ui/ark_bridge.gd:317 ui/world_banner.gd:131
 msgid "Starting kit: %s"
 msgstr "[Šţàŕţîñĝ ķîţ: %s ~~~]"
 
-#: ui/ark_bridge.gd:356
+#: ui/ark_bridge.gd:358
 msgid "Take  (%d picks)"
 msgstr "[Ţàķé  (%d þîçķš) ~~~]"
 
-#: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:462
-#: ui/list_detail.gd:1046 ui/upgrade_card.gd:83
+#: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:466
+#: ui/list_detail.gd:1082 ui/upgrade_card.gd:83
 msgid "Buy"
 msgstr "[Bûý ~]"
 
@@ -7938,8 +7940,8 @@ msgid_plural "Upgrades %d robots on this planet"
 msgstr[0] "[Ûþĝŕàðéš %d ŕôbôţ ôñ ţĥîš þļàñéţ ~~~~~~~~]"
 msgstr[1] "[Ûþĝŕàðéš %d ŕôbôţš ôñ ţĥîš þļàñéţ ~~~~~~~~~]"
 
-#: ui/bench_bots.gd:455 ui/bench_bots.gd:732 ui/codex_screen.gd:1162
-#: ui/juno_hub.gd:18 ui/locker_panel.gd:313 ui/upgrades_screen.gd:14
+#: ui/bench_bots.gd:455 ui/bench_bots.gd:732 ui/codex_screen.gd:1156
+#: ui/juno_hub.gd:18 ui/locker_panel.gd:310 ui/upgrades_screen.gd:14
 #: data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "[Ŕôbôţš ~]"
@@ -7959,8 +7961,8 @@ msgstr "[Ļévéļš ƒŕôm éàŕļîéŕ çŕéŵš ~~~~~~]"
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
 #: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
-#: ui/bench_lists.gd:398 ui/hotbar.gd:408 ui/list_detail.gd:925
-#: ui/list_detail.gd:1056
+#: ui/bench_lists.gd:398 ui/hotbar.gd:408 ui/list_detail.gd:961
+#: ui/list_detail.gd:1092
 msgid "Level"
 msgstr "[Ļévéļ ~]"
 
@@ -7991,7 +7993,7 @@ msgid "Off"
 msgstr "[Ôƒƒ ~]"
 
 #: ui/bench_bots.gd:724 ui/bench_lists.gd:77 ui/bench_lists.gd:243
-#: ui/crew_board.gd:63 ui/list_detail.gd:1057 ui/list_detail.gd:1082
+#: ui/crew_board.gd:63 ui/list_detail.gd:1093 ui/list_detail.gd:1118
 msgid "Now"
 msgstr "[Ñôŵ ~]"
 
@@ -8011,11 +8013,11 @@ msgstr "[Ţîmé ļéƒţ ôñ %s ~~]"
 msgid "You’ll need %s to refill the reserve."
 msgstr "[Ýôû’ļļ ñééð %s ţô ŕéƒîļļ ţĥé ŕéšéŕvé. ~~~~~~~~~~]"
 
-#: ui/bench_bots.gd:778 ui/globe_view.gd:876
+#: ui/bench_bots.gd:778 ui/globe_view.gd:876 ui/goals_page.gd:255
 msgid "This base"
 msgstr "[Ţĥîš bàšé ~]"
 
-#: ui/bench_lists.gd:19 ui/juno_hub.gd:521 ui/key_hints.gd:124
+#: ui/bench_lists.gd:19 ui/juno_hub.gd:514 ui/key_hints.gd:124
 #: ui/photo_mode.gd:370 ui/photo_mode.gd:416 ui/settings_panel.gd:1179
 #: ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -8089,7 +8091,7 @@ msgstr "[Ôþéñš ~]"
 msgid "Research"
 msgstr "[Ŕéšéàŕçĥ ~]"
 
-#: ui/bench_lists.gd:257 ui/frontier_rockets.gd:40
+#: ui/bench_lists.gd:257 ui/frontier_rockets.gd:40 ui/goals_page.gd:523
 msgid "Base level %d"
 msgstr "[Bàšé ļévéļ %d ~~]"
 
@@ -8373,19 +8375,19 @@ msgstr "[ÑÉXŢ ŠŢÉÞ ~]"
 msgid "FIRST STEPS  ·  DONE"
 msgstr "[FÎŔŠŢ ŠŢÉÞŠ  ·  ÐÔÑÉ ~~~~]"
 
-#: ui/codex_artists.gd:36
+#: ui/codex_artists.gd:40
 msgid "From %s"
 msgstr "[Fŕôm %s ~]"
 
-#: ui/codex_artists.gd:38
+#: ui/codex_artists.gd:42
 msgid "Not met yet"
 msgstr "[Ñôţ méţ ýéţ ~]"
 
-#: ui/codex_artists.gd:39
+#: ui/codex_artists.gd:43
 msgid "Find one of their CDs under the trash on %s."
 msgstr "[Fîñð ôñé ôƒ ţĥéîŕ ÇÐš ûñðéŕ ţĥé ţŕàšĥ ôñ %s. ~~~~~~~~~~~~]"
 
-#: ui/codex_artists.gd:47
+#: ui/codex_artists.gd:51
 msgid "Your CDs (%d / %d): %s"
 msgstr "[Ýôûŕ ÇÐš (%d / %d): %s ~~~~~]"
 
@@ -8393,7 +8395,7 @@ msgstr "[Ýôûŕ ÇÐš (%d / %d): %s ~~~~~]"
 msgid "Codex"
 msgstr "[Çôðéx ~]"
 
-#: ui/codex_screen.gd:20 ui/codex_screen.gd:1180
+#: ui/codex_screen.gd:20 ui/codex_screen.gd:1174
 msgid "Achievements"
 msgstr "[Àçĥîévéméñţš ~]"
 
@@ -8405,8 +8407,8 @@ msgstr "[Šţàţš ~]"
 msgid "Curiosities"
 msgstr "[Çûŕîôšîţîéš ~]"
 
-#: ui/codex_screen.gd:23 ui/tunes_picker.gd:437 ui/tunes_picker.gd:503
-#: ui/tunes_picker.gd:608
+#: ui/codex_screen.gd:23 ui/tunes_picker.gd:441 ui/tunes_picker.gd:507
+#: ui/tunes_picker.gd:629
 msgid "Collection"
 msgstr "[Çôļļéçţîôñ ~]"
 
@@ -8418,43 +8420,39 @@ msgstr "[Àŕţîšţš ~]"
 msgid "CODEX"
 msgstr "[ÇÔÐÉX ~]"
 
-#: ui/codex_screen.gd:190 ui/extras_panel.gd:112 ui/upgrades_screen.gd:547
-msgid "Close  [%s]"
-msgstr "[Çļôšé  [%s] ~]"
-
-#: ui/codex_screen.gd:280
+#: ui/codex_screen.gd:274
 msgid "%d / %d curiosities"
 msgstr "[%d / %d çûŕîôšîţîéš ~~~~]"
 
-#: ui/codex_screen.gd:284
+#: ui/codex_screen.gd:278
 msgid "%d / %d achievements"
 msgstr "[%d / %d àçĥîévéméñţš ~~~~]"
 
-#: ui/codex_screen.gd:287
+#: ui/codex_screen.gd:281
 msgid "%d / %d entries"
 msgstr "[%d / %d éñţŕîéš ~~]"
 
-#: ui/codex_screen.gd:289
+#: ui/codex_screen.gd:283
 msgid "%d / %d known"
 msgstr "[%d / %d ķñôŵñ ~~]"
 
-#: ui/codex_screen.gd:419
+#: ui/codex_screen.gd:413
 msgid "Each dim shape is something still out there. Choose one for a hint."
 msgstr "[Éàçĥ ðîm šĥàþé îš šôméţĥîñĝ šţîļļ ôûţ ţĥéŕé. Çĥôôšé ôñé ƒôŕ à ĥîñţ. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:639
+#: ui/codex_screen.gd:633
 msgid "Watch it again"
 msgstr "[Ŵàţçĥ îţ àĝàîñ ~~]"
 
-#: ui/codex_screen.gd:658
+#: ui/codex_screen.gd:652
 msgid "Somewhere in the trash, an old TV flickers."
 msgstr "[Šôméŵĥéŕé îñ ţĥé ţŕàšĥ, àñ ôļð ŢV ƒļîçķéŕš. ~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:684 ui/codex_screen.gd:786
+#: ui/codex_screen.gd:678 ui/codex_screen.gd:780
 msgid "Visions on old TVs"
 msgstr "[Vîšîôñš ôñ ôļð ŢVš ~~~]"
 
-#: ui/codex_screen.gd:794
+#: ui/codex_screen.gd:788
 msgid ""
 "\n"
 "\n"
@@ -8464,209 +8462,209 @@ msgstr ""
 "\n"
 "[Çļéàŕéð šô ƒàŕ: %s ~~~~]"
 
-#: ui/codex_screen.gd:801 ui/codex_screen.gd:851 ui/codex_screen.gd:966
+#: ui/codex_screen.gd:795 ui/codex_screen.gd:845 ui/codex_screen.gd:960
 msgid "Hint: %s"
 msgstr "[Ĥîñţ: %s ~]"
 
-#: ui/codex_screen.gd:849
+#: ui/codex_screen.gd:843
 msgid "Found  ·  %s"
 msgstr "[Fôûñð  ·  %s ~]"
 
-#: ui/codex_screen.gd:852
+#: ui/codex_screen.gd:846
 msgid "Parts found: %d / %d"
 msgstr "[Þàŕţš ƒôûñð: %d / %d ~~~~]"
 
-#: ui/codex_screen.gd:853
+#: ui/codex_screen.gd:847
 msgid "Reward: a small surprise"
 msgstr "[Ŕéŵàŕð: à šmàļļ šûŕþŕîšé ~~~~~]"
 
-#: ui/codex_screen.gd:912 ui/extras_panel.gd:9
+#: ui/codex_screen.gd:906 ui/extras_panel.gd:9
 msgid "Treasures"
 msgstr "[Ţŕéàšûŕéš ~]"
 
-#: ui/codex_screen.gd:912
+#: ui/codex_screen.gd:906
 msgid "LUMI'S COLLECTION"
 msgstr "[ĻÛMÎ'Š ÇÔĻĻÉÇŢÎÔÑ ~~~]"
 
-#: ui/codex_screen.gd:964
+#: ui/codex_screen.gd:958
 msgid "In Lumi's collection."
 msgstr "[Îñ Ļûmî'š çôļļéçţîôñ. ~~~~]"
 
-#: ui/codex_screen.gd:969
+#: ui/codex_screen.gd:963
 msgid "Keep exploring."
 msgstr "[Ķééþ éxþļôŕîñĝ. ~~]"
 
-#: ui/codex_screen.gd:974
+#: ui/codex_screen.gd:968
 msgid "The Museum: built"
 msgstr "[Ţĥé Mûšéûm: bûîļţ ~~~]"
 
-#: ui/codex_screen.gd:976
+#: ui/codex_screen.gd:970
 msgid "There is room for a Museum at this planet's home base."
 msgstr "[Ţĥéŕé îš ŕôôm ƒôŕ à Mûšéûm àţ ţĥîš þļàñéţ'š ĥômé bàšé. ~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:987
+#: ui/codex_screen.gd:981
 msgid "In your collection"
 msgstr "[Îñ ýôûŕ çôļļéçţîôñ ~~~]"
 
-#: ui/codex_screen.gd:992
+#: ui/codex_screen.gd:986
 msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
 msgstr "[Ĥîñţ: à šĥý vîšîţôŕ çôméš ţô Ļûšĥ àñð Ţĥŕîvîñĝ ĥéxéš. Bŕîñĝ à çàméŕà. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:993
+#: ui/codex_screen.gd:987
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({open_juno})."
 msgstr "[Ĥîñţ: àñîmàļš çômé bàçķ àš ţĥé ĝŕôûñð ĥéàļš. Þĥôţôĝŕàþĥ ţĥém îñ þĥôţô môðé ({open_juno}). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:994
+#: ui/codex_screen.gd:988
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr "[Ĥîñţ: ƒîñîšĥ %d ŕéqûéšţš (Ŕéqûéšţš ţàb àţ ţĥé ŵôŕķbéñçĥ). ~~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:995
+#: ui/codex_screen.gd:989
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr "[Ĥîñţ: Çûŕîô Çàþšûļéš, ôñ ţĥé Ŕéqûéšţš ŕéŵàŕð ţŕàçķ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:996
+#: ui/codex_screen.gd:990
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr "[Ĥîñţ: ķééþ šçôôþîñĝ ŵîţĥôûţ šţôþþîñĝ ûñţîļ ţĥé šţŕéàķ méţéŕ îš ƒûļļ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/codex_screen.gd:997
+#: ui/codex_screen.gd:991
 msgid "Hint: turns up during %s."
 msgstr "[Ĥîñţ: ţûŕñš ûþ ðûŕîñĝ %s. ~~~~~~]"
 
-#: ui/codex_screen.gd:1021 ui/codex_screen.gd:1075 ui/cosmetics_panel.gd:145
+#: ui/codex_screen.gd:1015 ui/codex_screen.gd:1069 ui/cosmetics_panel.gd:145
 msgid "Unlocked"
 msgstr "[Ûñļôçķéð ~]"
 
-#: ui/codex_screen.gd:1021
+#: ui/codex_screen.gd:1015
 msgid "Still to do"
 msgstr "[Šţîļļ ţô ðô ~]"
 
-#: ui/codex_screen.gd:1075
+#: ui/codex_screen.gd:1069
 msgid "Unlocked  ·  %s"
 msgstr "[Ûñļôçķéð  ·  %s ~~]"
 
-#: ui/codex_screen.gd:1144
+#: ui/codex_screen.gd:1138
 msgid "Total"
 msgstr "[Ţôţàļ ~]"
 
-#: ui/codex_screen.gd:1145
+#: ui/codex_screen.gd:1139
 msgid "Trash removed"
 msgstr "[Ţŕàšĥ ŕémôvéð ~~]"
 
-#: ui/codex_screen.gd:1146 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:1140 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "[Çļéàñîñĝ ~]"
 
-#: ui/codex_screen.gd:1148 ui/ending_stats.gd:39
+#: ui/codex_screen.gd:1142 ui/ending_stats.gd:43
 msgid "Hexes restored"
 msgstr "[Ĥéxéš ŕéšţôŕéð ~~]"
 
-#: ui/codex_screen.gd:1149
+#: ui/codex_screen.gd:1143
 msgid "Bales pressed"
 msgstr "[Bàļéš þŕéššéð ~~]"
 
-#: ui/codex_screen.gd:1150
+#: ui/codex_screen.gd:1144
 msgid "Pure bales"
 msgstr "[Þûŕé bàļéš ~]"
 
-#: ui/codex_screen.gd:1151
+#: ui/codex_screen.gd:1145
 msgid "Perfect bales"
 msgstr "[Þéŕƒéçţ bàļéš ~~]"
 
-#: ui/codex_screen.gd:1152
+#: ui/codex_screen.gd:1146
 msgid "Lumpy bales"
 msgstr "[Ļûmþý bàļéš ~]"
 
-#: ui/codex_screen.gd:1153
+#: ui/codex_screen.gd:1147
 msgid "Bales burned"
 msgstr "[Bàļéš bûŕñéð ~]"
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:1155
+#: ui/codex_screen.gd:1149
 msgid "{money} earned"
 msgstr "[{money} éàŕñéð ~~]"
 
-#: ui/codex_screen.gd:1157
+#: ui/codex_screen.gd:1151
 msgctxt "stats heading"
 msgid "Growing"
 msgstr "[Ĝŕôŵîñĝ ~]"
 
-#: ui/codex_screen.gd:1158 ui/ending_stats.gd:43
+#: ui/codex_screen.gd:1152 ui/ending_stats.gd:47
 msgid "Plants grown"
 msgstr "[Þļàñţš ĝŕôŵñ ~]"
 
-#: ui/codex_screen.gd:1158
+#: ui/codex_screen.gd:1152
 msgid "Seeds planted"
 msgstr "[Šééðš þļàñţéð ~~]"
 
-#: ui/codex_screen.gd:1159
+#: ui/codex_screen.gd:1153
 msgid "Plants bloomed"
 msgstr "[Þļàñţš bļôôméð ~~]"
 
-#: ui/codex_screen.gd:1160
+#: ui/codex_screen.gd:1154
 msgid "Air filtered"
 msgstr "[Àîŕ ƒîļţéŕéð ~]"
 
-#: ui/codex_screen.gd:1164
+#: ui/codex_screen.gd:1158
 msgid "Bales by robots"
 msgstr "[Bàļéš bý ŕôbôţš ~~]"
 
-#: ui/codex_screen.gd:1165
+#: ui/codex_screen.gd:1159
 msgid "Parts found"
 msgstr "[Þàŕţš ƒôûñð ~]"
 
-#: ui/codex_screen.gd:1168
+#: ui/codex_screen.gd:1162
 msgid "Exploring"
 msgstr "[Éxþļôŕîñĝ ~]"
 
-#: ui/codex_screen.gd:1169
+#: ui/codex_screen.gd:1163
 msgid "Distance covered"
 msgstr "[Ðîšţàñçé çôvéŕéð ~~~]"
 
-#: ui/codex_screen.gd:1170
+#: ui/codex_screen.gd:1164
 msgid "Memory shards read"
 msgstr "[Mémôŕý šĥàŕðš ŕéàð ~~~]"
 
-#: ui/codex_screen.gd:1171
+#: ui/codex_screen.gd:1165
 msgid "Codex entries"
 msgstr "[Çôðéx éñţŕîéš ~~]"
 
-#: ui/codex_screen.gd:1175
+#: ui/codex_screen.gd:1169
 msgid "Progress"
 msgstr "[Þŕôĝŕéšš ~]"
 
-#: ui/codex_screen.gd:1176
+#: ui/codex_screen.gd:1170
 msgid "Upgrades bought"
 msgstr "[Ûþĝŕàðéš bôûĝĥţ ~~]"
 
-#: ui/codex_screen.gd:1177
+#: ui/codex_screen.gd:1171
 msgid "Field notes logged"
 msgstr "[Fîéļð ñôţéš ļôĝĝéð ~~~]"
 
-#: ui/codex_screen.gd:1178
+#: ui/codex_screen.gd:1172
 msgid "Projects known"
 msgstr "[Þŕôĵéçţš ķñôŵñ ~~]"
 
-#: ui/codex_screen.gd:1179
+#: ui/codex_screen.gd:1173
 msgid "Paid projects finished"
 msgstr "[Þàîð þŕôĵéçţš ƒîñîšĥéð ~~~~~]"
 
-#: ui/codex_screen.gd:1181
+#: ui/codex_screen.gd:1175
 msgid "Best base level"
 msgstr "[Béšţ bàšé ļévéļ ~~]"
 
-#: ui/codex_screen.gd:1239
+#: ui/codex_screen.gd:1233
 msgid "%s kg"
 msgstr "[%s ķĝ ~]"
 
-#: ui/codex_screen.gd:1240
+#: ui/codex_screen.gd:1234
 msgid "%.1f kg"
 msgstr "[%.1f ķĝ ~]"
 
-#: ui/codex_screen.gd:1244
+#: ui/codex_screen.gd:1238
 msgid "%.2f km"
 msgstr "[%.2f ķm ~]"
 
-#: ui/codex_screen.gd:1254
+#: ui/codex_screen.gd:1248
 msgid "%dm %02ds"
 msgstr "[%dm %02dš ~]"
 
@@ -8827,11 +8825,11 @@ msgstr "[Bàļé bôñûš ~]"
 msgid "NEW DESIGN UNLOCKED"
 msgstr "[ÑÉŴ ÐÉŠÎĜÑ ÛÑĻÔÇĶÉÐ ~~~~]"
 
-#: ui/design_toast.gd:75 ui/tunes_picker.gd:938
+#: ui/design_toast.gd:75 ui/tunes_picker.gd:959
 msgid "Wear it at the Locker"
 msgstr "[Ŵéàŕ îţ àţ ţĥé Ļôçķéŕ ~~~~]"
 
-#: ui/disc_row.gd:32 ui/scratched_cd_ui.gd:100 ui/tunes_picker.gd:602
+#: ui/disc_row.gd:32 ui/scratched_cd_ui.gd:100 ui/tunes_picker.gd:623
 msgid "1 PLAY"
 msgstr "[1 ÞĻÀÝ ~]"
 
@@ -8839,24 +8837,24 @@ msgstr "[1 ÞĻÀÝ ~]"
 msgid "MEMORY SHARD  ·  %s"
 msgstr "[MÉMÔŔÝ ŠĤÀŔÐ  ·  %s ~~~~]"
 
-#: ui/ending_stats.gd:40
+#: ui/ending_stats.gd:44
 msgid "Trash cleaned"
 msgstr "[Ţŕàšĥ çļéàñéð ~~]"
 
-#: ui/ending_stats.gd:41
+#: ui/ending_stats.gd:45
 msgid "Cubes earned"
 msgstr "[Çûbéš éàŕñéð ~]"
 
-#: ui/ending_stats.gd:44
+#: ui/ending_stats.gd:48
 msgid "Things found"
 msgstr "[Ţĥîñĝš ƒôûñð ~]"
 
-#: ui/ending_stats.gd:45
+#: ui/ending_stats.gd:49
 msgid "Songs collected"
 msgstr "[Šôñĝš çôļļéçţéð ~~]"
 
 #. {pct} is a whole number, {planet} a planet's name.
-#: ui/ending_stats.gd:171
+#: ui/ending_stats.gd:208
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "[{pct}% oƒ {planet} îš çļéàñ. Ýôûŕ ŕôbôţš ķééþ ĝôîñĝ. ~~~~~~~~~~~~~~~]"
 
@@ -8884,83 +8882,83 @@ msgstr "[BÀĻÉ ~]"
 msgid "NEXT"
 msgstr "[ÑÉXŢ ~]"
 
-#: ui/extras_cd_list.gd:33
+#: ui/extras_cd_list.gd:32
 msgid "Use the CD player at base or fit Juno’s Music upgrade."
 msgstr "[Ûšé ţĥé ÇÐ þļàýéŕ àţ bàšé ôŕ ƒîţ Ĵûñô’š Mûšîç ûþĝŕàðé. ~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:43
+#: ui/extras_cd_list.gd:42
 msgid "Hidden under the trash in %s"
 msgstr "[Ĥîððéñ ûñðéŕ ţĥé ţŕàšĥ îñ %s ~~~~~~~]"
 
-#: ui/extras_cd_list.gd:44 ui/tunes_picker.gd:587
+#: ui/extras_cd_list.gd:43 ui/tunes_picker.gd:599
 msgid "Found on %s"
 msgstr "[Fôûñð ôñ %s ~]"
 
-#: ui/extras_cd_list.gd:84
+#: ui/extras_cd_list.gd:83
 msgid "CDS  ·  %d / %d"
 msgstr "[ÇÐŠ  ·  %d / %d ~~]"
 
-#: ui/extras_cd_list.gd:85 ui/extras_cd_list.gd:136 ui/tunes_picker.gd:352
+#: ui/extras_cd_list.gd:84 ui/extras_cd_list.gd:138 ui/tunes_picker.gd:356
 msgid "Shuffle"
 msgstr "[Šĥûƒƒļé ~]"
 
-#: ui/extras_cd_list.gd:85
+#: ui/extras_cd_list.gd:84
 msgid "All your CDs, at random"
 msgstr "[Àļļ ýôûŕ ÇÐš, àţ ŕàñðôm ~~~~~]"
 
-#: ui/extras_cd_list.gd:91
+#: ui/extras_cd_list.gd:90
 msgid "CD player: shuffle"
 msgstr "[ÇÐ þļàýéŕ: šĥûƒƒļé ~~~]"
 
-#: ui/extras_cd_list.gd:108
+#: ui/extras_cd_list.gd:107
 msgid "Not found yet: %s."
 msgstr "[Ñôţ ƒôûñð ýéţ: %s. ~~~]"
 
-#: ui/extras_cd_list.gd:114
+#: ui/extras_cd_list.gd:113
 msgid "Now playing: %s by %s"
 msgstr "[Ñôŵ þļàýîñĝ: %s bý %s ~~~~]"
 
-#: ui/extras_cd_list.gd:123
+#: ui/extras_cd_list.gd:122
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "[ÇÐ ÇÀŠÉ  ·  ŠÇŔÀŢÇĤÉÐ, ÔÑÉ ÞĻÀÝ ÉÀÇĤ  ·  %d / %d ~~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:715
+#: ui/extras_cd_list.gd:124 ui/tunes_picker.gd:736
 msgid "Play once: %s"
 msgstr "[Þļàý ôñçé: %s ~~]"
 
-#: ui/extras_cd_list.gd:132 ui/tunes_picker.gd:606
+#: ui/extras_cd_list.gd:131 ui/tunes_picker.gd:627
 msgid "NOW PLAYING"
 msgstr "[ÑÔŴ ÞĻÀÝÎÑĜ ~]"
 
-#: ui/extras_cd_list.gd:144
+#: ui/extras_cd_list.gd:146
 msgid "Turn off (back to the day's music)"
 msgstr "[Ţûŕñ ôƒƒ (bàçķ ţô ţĥé ðàý'š mûšîç) ~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:146
+#: ui/extras_cd_list.gd:148
 msgid "The CD player goes quiet. The day's music comes back."
 msgstr "[Ţĥé ÇÐ þļàýéŕ ĝôéš qûîéţ. Ţĥé ðàý'š mûšîç çôméš bàçķ. ~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:150
+#: ui/extras_cd_list.gd:152
 msgid "The day's music"
 msgstr "[Ţĥé ðàý'š mûšîç ~~]"
 
-#: ui/extras_cd_list.gd:151
+#: ui/extras_cd_list.gd:153
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
 msgstr "[Ýôûŕ ÇÐš çômé ôñ ñôŵ àñð ţĥéñ ŵĥîļé ýôû ŵôŕķ, ŵîţĥ qûîéţ îñ béţŵééñ. Þîçķ ôñé ĥéŕé, ôŕ Šĥûƒƒļé, ţô þļàý ţĥém bàçķ ţô bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:155
+#: ui/extras_cd_list.gd:157
 msgid "Press %s anywhere for the radio."
 msgstr "[Þŕéšš %s àñýŵĥéŕé ƒôŕ ţĥé ŕàðîô. ~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:157
+#: ui/extras_cd_list.gd:159
 msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "[Ţĥé mûšîç çôméš ƒŕôm ţĥé ÇÐ þļàýéŕ, šô îţ'š šôƒţéŕ ƒàŕ àŵàý ƒŕôm îţ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:158
+#: ui/extras_cd_list.gd:160
 msgid "You find new CDs under the trash as you clean."
 msgstr "[Ýôû ƒîñð ñéŵ ÇÐš ûñðéŕ ţĥé ţŕàšĥ àš ýôû çļéàñ. ~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:158
+#: ui/extras_cd_list.gd:160
 msgid "You find new CDs under the trash as you clean. Each planet hides its own."
 msgstr "[Ýôû ƒîñð ñéŵ ÇÐš ûñðéŕ ţĥé ţŕàšĥ àš ýôû çļéàñ. Éàçĥ þļàñéţ ĥîðéš îţš ôŵñ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -8980,91 +8978,99 @@ msgstr "[Ñûŕšéŕý ~]"
 msgid "KEEPSAKES"
 msgstr "[ĶÉÉÞŠÀĶÉŠ ~]"
 
-#: ui/extras_panel.gd:285 ui/globe_view.gd:297
+#: ui/extras_panel.gd:289 ui/globe_view.gd:297
 msgid "Bases"
 msgstr "[Bàšéš ~]"
 
-#: ui/extras_panel.gd:287
+#: ui/extras_panel.gd:291
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr "[Ļûmî ţàķéš à þîçţûŕé ôƒ éàçĥ bàšé ôñ àŕŕîvàļ, àñð \"àƒţéŕ\" þîçţûŕéš àš îţ ĝéţš çļéàñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:291
+#: ui/extras_panel.gd:295
 msgid "Before only"
 msgstr "[Béƒôŕé ôñļý ~]"
 
-#: ui/extras_panel.gd:299
+#: ui/extras_panel.gd:303
 msgid "PHOTOS  ·  %d"
 msgstr "[ÞĤÔŢÔŠ  ·  %d ~~]"
 
-#: ui/extras_panel.gd:312 ui/juno_hub.gd:20
+#: ui/extras_panel.gd:316 ui/juno_hub.gd:20
 msgid "Photo"
 msgstr "[Þĥôţô ~]"
 
-#: ui/extras_panel.gd:322
+#: ui/extras_panel.gd:326
 msgid "Photos you take in photo mode show up here."
 msgstr "[Þĥôţôš ýôû ţàķé îñ þĥôţô môðé šĥôŵ ûþ ĥéŕé. ~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:323 ui/pause_menu.gd:112 ui/photo_panel.gd:56
+#: ui/extras_panel.gd:327 ui/pause_menu.gd:112 ui/photo_panel.gd:56
 msgid "Photo mode"
 msgstr "[Þĥôţô môðé ~]"
 
-#: ui/extras_panel.gd:327
+#: ui/extras_panel.gd:331
 msgid "PHOTO MODE"
 msgstr "[ÞĤÔŢÔ MÔÐÉ ~]"
 
-#: ui/extras_panel.gd:337 ui/extras_panel.gd:471
+#: ui/extras_panel.gd:341 ui/extras_panel.gd:525
 msgid "No picture yet"
 msgstr "[Ñô þîçţûŕé ýéţ ~~]"
 
-#: ui/extras_panel.gd:341
+#: ui/extras_panel.gd:345
 msgid "No pictures yet."
 msgstr "[Ñô þîçţûŕéš ýéţ. ~~~]"
 
-#: ui/extras_panel.gd:352
+#: ui/extras_panel.gd:356
 msgid "BEFORE"
 msgstr "[BÉFÔŔÉ ~]"
 
-#: ui/extras_panel.gd:367
+#: ui/extras_panel.gd:371
 msgid "This picture is missing. You can still take your own in photo mode."
 msgstr "[Ţĥîš þîçţûŕé îš mîššîñĝ. Ýôû çàñ šţîļļ ţàķé ýôûŕ ôŵñ îñ þĥôţô môðé. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:374
+#: ui/extras_panel.gd:378
 msgid "not yet"
 msgstr "[ñôţ ýéţ ~]"
 
-#: ui/extras_panel.gd:386
+#: ui/extras_panel.gd:390
 msgid "The \"after\" picture comes when the land round the base is half clean."
 msgstr "[Ţĥé \"àƒţéŕ\" þîçţûŕé çôméš ŵĥéñ ţĥé ļàñð ŕôûñð ţĥé bàšé îš ĥàļƒ çļéàñ. ~~~~~~~~~~~~~~~~~~~~~]"
-
-#: ui/extras_panel.gd:392
-msgid "CARETAKERS  ·  %d"
-msgstr "[ÇÀŔÉŢÀĶÉŔŠ  ·  %d ~~~]"
-
-#: ui/extras_panel.gd:393
-msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
-msgstr "[Ĝàŕðéñ bôñûš: þļàñţš ĝŕôŵ %d%% ƒàšţéŕ (ûþ ţô %d%%). ~~~~~~~~~~~~~~~]"
-
-#: ui/extras_panel.gd:396
-msgid "No one has retired yet. Old or Mk I-II robots can retire here and look after the nursery garden."
-msgstr "[Ñô ôñé ĥàš ŕéţîŕéð ýéţ. Ôļð ôŕ Mķ Î-ÎÎ ŕôbôţš çàñ ŕéţîŕé ĥéŕé àñð ļôôķ àƒţéŕ ţĥé ñûŕšéŕý ĝàŕðéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/extras_panel.gd:407
 msgid "RETIRE A ROBOT"
 msgstr "[ŔÉŢÎŔÉ À ŔÔBÔŢ ~~]"
 
-#: ui/extras_panel.gd:409
+#: ui/extras_panel.gd:409 ui/extras_panel.gd:437
 msgid "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."
 msgstr "[Ŕéţîŕîñĝ ĝîvéš à ƒéŵ Þàŕţš bàçķ, àñð ţĥé ŕôbôţ ķééþš îţš ñàmé àñð þéŕšôñàļîţý îñ ţĥé ñûŕšéŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:411
+#: ui/extras_panel.gd:412 ui/extras_panel.gd:440
 msgid "No robots at this base."
 msgstr "[Ñô ŕôbôţš àţ ţĥîš bàšé. ~~~~~]"
 
-#: ui/extras_panel.gd:418
+#: ui/extras_panel.gd:432
+msgid "The garden is waiting for its first caretaker"
+msgstr "[Ţĥé ĝàŕðéñ îš ŵàîţîñĝ ƒôŕ îţš ƒîŕšţ çàŕéţàķéŕ ~~~~~~~~~~~~~]"
+
+#: ui/extras_panel.gd:436
+msgid "Old or Mk I-II robots can retire here and look after the nursery garden."
+msgstr "[Ôļð ôŕ Mķ Î-ÎÎ ŕôbôţš çàñ ŕéţîŕé ĥéŕé àñð ļôôķ àƒţéŕ ţĥé ñûŕšéŕý ĝàŕðéñ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: ui/extras_panel.gd:438
+msgid "Each caretaker makes plants grow %d%% faster, up to %d%%."
+msgstr "[Éàçĥ çàŕéţàķéŕ màķéš þļàñţš ĝŕôŵ %d%% ƒàšţéŕ, ûþ ţô %d%%. ~~~~~~~~~~~~~~~~~]"
+
+#: ui/extras_panel.gd:452
+msgid "CARETAKERS  ·  %d"
+msgstr "[ÇÀŔÉŢÀĶÉŔŠ  ·  %d ~~~]"
+
+#: ui/extras_panel.gd:453
+msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
+msgstr "[Ĝàŕðéñ bôñûš: þļàñţš ĝŕôŵ %d%% ƒàšţéŕ (ûþ ţô %d%%). ~~~~~~~~~~~~~~~]"
+
+#: ui/extras_panel.gd:472
 msgid "Press again to retire (+%d Parts)"
 msgstr "[Þŕéšš àĝàîñ ţô ŕéţîŕé (+%d Þàŕţš) ~~~~~~~~~]"
 
-#: ui/extras_panel.gd:418
+#: ui/extras_panel.gd:472
 msgid "Retire  (+%d Parts)"
 msgstr "[Ŕéţîŕé  (+%d Þàŕţš) ~~~~]"
 
@@ -9181,7 +9187,7 @@ msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "[Þîçķéð ûþ: %s. Þûţ îţ ðôŵñ šôméŵĥéŕé éļšé, ôŕ ļéàvé îţ îñ šţôŕàĝé. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/glim_panel.gd:74 ui/juno_hub.gd:18 ui/pause_menu.gd:122
-#: ui/tunes_picker.gd:344 data/glim.json:tracks[music].name
+#: ui/tunes_picker.gd:348 data/glim.json:tracks[music].name
 msgid "Music"
 msgstr "[Mûšîç ~]"
 
@@ -9205,7 +9211,7 @@ msgstr "[Àþþļý ~]"
 msgid "Design %d / %d"
 msgstr "[Ðéšîĝñ %d / %d ~~]"
 
-#: ui/glim_panel.gd:510 ui/glim_panel.gd:679 ui/tunes_picker.gd:938
+#: ui/glim_panel.gd:510 ui/glim_panel.gd:679 ui/tunes_picker.gd:959
 msgid "Equipped"
 msgstr "[Éqûîþþéð ~]"
 
@@ -9217,7 +9223,7 @@ msgstr "[Éqûîþ ~]"
 msgid "Wear hat"
 msgstr "[Ŵéàŕ ĥàţ ~]"
 
-#: ui/glim_panel.gd:549 ui/glim_panel.gd:789 ui/tunes_picker.gd:901
+#: ui/glim_panel.gd:549 ui/glim_panel.gd:789 ui/tunes_picker.gd:922
 msgid "Remove hat"
 msgstr "[Ŕémôvé ĥàţ ~]"
 
@@ -9229,15 +9235,15 @@ msgstr "[Þŕévîôûš ĥàţ ~]"
 msgid "Next hat"
 msgstr "[Ñéxţ ĥàţ ~]"
 
-#: ui/glim_panel.gd:598 ui/locker_cats.gd:182 ui/tunes_picker.gd:756
+#: ui/glim_panel.gd:598 ui/locker_cats.gd:182 ui/tunes_picker.gd:777
 msgid "Forward"
 msgstr "[Fôŕŵàŕð ~]"
 
-#: ui/glim_panel.gd:598 ui/locker_cats.gd:182 ui/tunes_picker.gd:756
+#: ui/glim_panel.gd:598 ui/locker_cats.gd:182 ui/tunes_picker.gd:777
 msgid "Backward"
 msgstr "[Bàçķŵàŕð ~]"
 
-#: ui/glim_panel.gd:610 ui/tunes_picker.gd:889
+#: ui/glim_panel.gd:610 ui/tunes_picker.gd:910
 msgid "Find hats in the trash."
 msgstr "[Fîñð ĥàţš îñ ţĥé ţŕàšĥ. ~~~~~]"
 
@@ -9253,7 +9259,7 @@ msgstr "[Þôm-Þôm Béàñîé ~~]"
 msgid "Bucket Hat"
 msgstr "[Bûçķéţ Ĥàţ ~]"
 
-#: ui/glim_panel.gd:681 ui/tunes_picker.gd:369
+#: ui/glim_panel.gd:681 ui/tunes_picker.gd:373
 msgid "Hats"
 msgstr "[Ĥàţš ~]"
 
@@ -9266,7 +9272,7 @@ msgid "Shell"
 msgstr "[Šĥéļļ ~]"
 
 #: ui/glim_panel.gd:742 ui/locker_editors.gd:14 ui/locker_editors.gd:15
-#: ui/tunes_picker.gd:370 ui/tunes_picker.gd:912 ui/tunes_picker.gd:918
+#: ui/tunes_picker.gd:374 ui/tunes_picker.gd:933 ui/tunes_picker.gd:939
 msgid "Glow"
 msgstr "[Ĝļôŵ ~]"
 
@@ -9397,7 +9403,7 @@ msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "[Ðŕàĝ ţô ţûŕñ ţĥé þļàñéţ. Šçŕôļļ ţô žôôm. ~~~~~~~~~~~]"
 
 #: ui/globe_view.gd:1438 ui/lens_overlay.gd:35 ui/lens_overlay.gd:65
-#: ui/tunes_picker.gd:389
+#: ui/tunes_picker.gd:393
 msgid "%s  close"
 msgstr "[%s  çļôšé ~]"
 
@@ -9405,7 +9411,25 @@ msgstr "[%s  çļôšé ~]"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[[k]Ðŕàĝ ţô šþîñ   ·   Šçŕôļļ ţô žôôm   ·   [/k][p]{@look}  šþîñ     {zoom_out}{zoom_in}  žôôm     [/p]{open_globe}  çļôšé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/goals_panel.gd:254 ui/list_detail.gd:634 ui/objective_card.gd:865
+#: ui/goals_page.gd:254
+msgid "Open the map"
+msgstr "[Ôþéñ ţĥé màþ ~]"
+
+#: ui/goals_page.gd:337
+msgid "Every goal here is done."
+msgstr "[Évéŕý ĝôàļ ĥéŕé îš ðôñé. ~~~~~]"
+
+#: ui/goals_page.gd:437
+msgid "%d more step in this chapter"
+msgid_plural "%d more steps in this chapter"
+msgstr[0] "[%d môŕé šţéþ îñ ţĥîš çĥàþţéŕ ~~~~~~~]"
+msgstr[1] "[%d môŕé šţéþš îñ ţĥîš çĥàþţéŕ ~~~~~~~]"
+
+#: ui/goals_page.gd:439
+msgid "This chapter"
+msgstr "[Ţĥîš çĥàþţéŕ ~]"
+
+#: ui/goals_panel.gd:254 ui/list_detail.gd:638 ui/objective_card.gd:865
 msgid "DONE"
 msgstr "[ÐÔÑÉ ~]"
 
@@ -9417,7 +9441,7 @@ msgstr "[Ĝôàļ çômþļéţé  ·  %s%s ~~~~~]"
 msgid "+%s seeds"
 msgstr "[+%s šééðš ~]"
 
-#: ui/holo_frame.gd:299 ui/tunes_picker.gd:214
+#: ui/holo_frame.gd:299 ui/tunes_picker.gd:218
 msgid "Previous"
 msgstr "[Þŕévîôûš ~]"
 
@@ -9533,52 +9557,52 @@ msgstr "[Àļļ bûîļţ ~]"
 msgid "Lumi reached level %d%s"
 msgstr "[Ļûmî ŕéàçĥéð ļévéļ %d%s ~~~~~]"
 
-#: ui/hud.gd:232
+#: ui/hud.gd:272
 msgid "OLD TOWN   0%"
 msgstr "[ÔĻÐ ŢÔŴÑ   0% ~~]"
 
-#: ui/hud.gd:641
+#: ui/hud.gd:685
 msgid "HEX  %d%% CLEAN"
 msgstr "[ĤÉX  %d%% ÇĻÉÀÑ ~~]"
 
-#: ui/hud.gd:668
+#: ui/hud.gd:712
 msgid "CARRYING %d/%d"
 msgstr "[ÇÀŔŔÝÎÑĜ %d/%d ~~]"
 
-#: ui/hud.gd:775
+#: ui/hud.gd:819
 msgid "HEX  CLEAN"
 msgstr "[ĤÉX  ÇĻÉÀÑ ~]"
 
-#: ui/hud.gd:779
+#: ui/hud.gd:823
 msgid "HEX  %s"
 msgstr "[ĤÉX  %s ~]"
 
-#: ui/hud.gd:782
+#: ui/hud.gd:826
 msgid "  SUSTAIN %d%%"
 msgstr "  [ŠÛŠŢÀÎÑ %d%% ~~]"
 
-#: ui/hud.gd:784
+#: ui/hud.gd:828
 msgid "  THIRSTY"
 msgstr "  [ŢĤÎŔŠŢÝ ~]"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:872
+#: ui/hud.gd:916
 msgid "%s   pick up bale"
 msgstr "[%s   þîçķ ûþ bàļé ~~~]"
 
-#: ui/hud.gd:873
+#: ui/hud.gd:917
 msgid "%s   read memory shard"
 msgstr "[%s   ŕéàð mémôŕý šĥàŕð ~~~~~]"
 
-#: ui/hud.gd:874
+#: ui/hud.gd:918
 msgid "%s   pick up the seed tin"
 msgstr "[%s   þîçķ ûþ ţĥé šééð ţîñ ~~~~~~]"
 
-#: ui/hud.gd:875
+#: ui/hud.gd:919
 msgid "%s   set bale down"
 msgstr "[%s   šéţ bàļé ðôŵñ ~~~]"
 
-#: ui/hud.gd:876
+#: ui/hud.gd:920
 msgid "%s   workbench"
 msgstr "[%s   ŵôŕķbéñçĥ ~~]"
 
@@ -9594,12 +9618,12 @@ msgstr "[Ļéñš ~]"
 msgid "Garden"
 msgstr "[Ĝàŕðéñ ~]"
 
-#: ui/juno_hub.gd:105 ui/juno_hub.gd:525 ui/rocket_picker.gd:282
+#: ui/juno_hub.gd:105 ui/juno_hub.gd:518 ui/rocket_picker.gd:282
 #: ui/system_map.gd:927
 msgid "{ui_accept}  confirm"
 msgstr "[{ui_accept}  çôñƒîŕm ~~~~]"
 
-#: ui/juno_hub.gd:381
+#: ui/juno_hub.gd:375
 msgid "Juno called the hover-sled."
 msgstr "[Ĵûñô çàļļéð ţĥé ĥôvéŕ-šļéð. ~~~~~~]"
 
@@ -9843,35 +9867,35 @@ msgstr "[Fŕéé ƒôŕ évéŕýôñé ţô ûšé (ÇÇ0). Ţĥàñķ ýôû. 
 msgid "Nothing here yet. Keep playing."
 msgstr "[Ñôţĥîñĝ ĥéŕé ýéţ. Ķééþ þļàýîñĝ. ~~~~~~~~]"
 
-#: ui/list_detail.gd:653
+#: ui/list_detail.gd:657
 msgid "FREE"
 msgstr "[FŔÉÉ ~]"
 
-#: ui/list_detail.gd:976 ui/list_detail.gd:1023
+#: ui/list_detail.gd:1012 ui/list_detail.gd:1059
 msgid "To unlock: %s"
 msgstr "[Ţô ûñļôçķ: %s ~~]"
 
-#: ui/list_detail.gd:976 ui/list_detail.gd:1023
+#: ui/list_detail.gd:1012 ui/list_detail.gd:1059
 msgid "Locked. Keep playing to unlock it."
 msgstr "[Ļôçķéð. Ķééþ þļàýîñĝ ţô ûñļôçķ îţ. ~~~~~~~~~]"
 
-#: ui/list_detail.gd:984
+#: ui/list_detail.gd:1020
 msgid "REQUIRES   %s"
 msgstr "[ŔÉQÛÎŔÉŠ   %s ~~]"
 
-#: ui/list_detail.gd:995 ui/list_detail.gd:998
+#: ui/list_detail.gd:1031 ui/list_detail.gd:1034
 msgid "You can buy this now."
 msgstr "[Ýôû çàñ bûý ţĥîš ñôŵ. ~~~~]"
 
-#: ui/list_detail.gd:1098
+#: ui/list_detail.gd:1134
 msgid "After buying"
 msgstr "[Àƒţéŕ bûýîñĝ ~]"
 
-#: ui/list_detail.gd:1139
+#: ui/list_detail.gd:1175
 msgid "Pick up trash to earn more."
 msgstr "[Þîçķ ûþ ţŕàšĥ ţô éàŕñ môŕé. ~~~~~~]"
 
-#: ui/list_detail.gd:1142
+#: ui/list_detail.gd:1178
 msgid "You still need %s. %s"
 msgstr "[Ýôû šţîļļ ñééð %s. %s ~~~~]"
 
@@ -9911,7 +9935,7 @@ msgstr "[Þŕévîôûš þéţ ~]"
 msgid "Next pet"
 msgstr "[Ñéxţ þéţ ~]"
 
-#: ui/locker_cats.gd:152 ui/locker_panel.gd:315
+#: ui/locker_cats.gd:152 ui/locker_panel.gd:312
 msgid "Pets"
 msgstr "[Þéţš ~]"
 
@@ -9984,7 +10008,7 @@ msgstr "[Ţôô ŕûšţý ţô þàîñţ ûñţîļ %s ~~~~~~]"
 msgid "Every %s wears this"
 msgstr "[Évéŕý %s ŵéàŕš ţĥîš ~~~~]"
 
-#: ui/locker_editors.gd:138 ui/locker_panel.gd:265
+#: ui/locker_editors.gd:138 ui/locker_panel.gd:262
 msgid "Build the Locker at the workbench, then open it in the yard."
 msgstr "[Bûîļð ţĥé Ļôçķéŕ àţ ţĥé ŵôŕķbéñçĥ, ţĥéñ ôþéñ îţ îñ ţĥé ýàŕð. ~~~~~~~~~~~~~~~~~~]"
 
@@ -10017,19 +10041,19 @@ msgstr "[Þļàîñ ~]"
 msgid "A better rocket brings more looks."
 msgstr "[À béţţéŕ ŕôçķéţ bŕîñĝš môŕé ļôôķš. ~~~~~~~~~]"
 
-#: ui/locker_panel.gd:192
+#: ui/locker_panel.gd:189
 msgid "Previous category"
 msgstr "[Þŕévîôûš çàţéĝôŕý ~~~]"
 
-#: ui/locker_panel.gd:192
+#: ui/locker_panel.gd:189
 msgid "Next category"
 msgstr "[Ñéxţ çàţéĝôŕý ~~]"
 
-#: ui/locker_panel.gd:264
+#: ui/locker_panel.gd:261
 msgid "The Locker"
 msgstr "[Ţĥé Ļôçķéŕ ~]"
 
-#: ui/locker_panel.gd:266
+#: ui/locker_panel.gd:263
 msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
 msgstr "[Šţýļé Ļûmî àñð évéŕý ŕôbôţ: çôļôûŕš, éýéš, ĥéàð þîéçéš, ţôþþéŕš, ŕôbôţ þàîñţ. Ñéŵ þîéçéš ûñļôçķ àš ýôû þļàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -10853,7 +10877,7 @@ msgstr "[Ýôûŕ ÇÐ çàšé îš ƒûļļ (%d). ~~~~~~]"
 msgid "Juno: I can play this just once. Listen now?"
 msgstr "[Ĵûñô: Î çàñ þļàý ţĥîš ĵûšţ ôñçé. Ļîšţéñ ñôŵ? ~~~~~~~~~~~~]"
 
-#: ui/scratched_cd_ui.gd:207 ui/tunes_picker.gd:501 ui/tunes_picker.gd:577
+#: ui/scratched_cd_ui.gd:207 ui/tunes_picker.gd:505 ui/tunes_picker.gd:589
 msgid "A scratched CD breaks after one play."
 msgstr "[À šçŕàţçĥéð ÇÐ bŕéàķš àƒţéŕ ôñé þļàý. ~~~~~~~~~~]"
 
@@ -10861,11 +10885,11 @@ msgstr "[À šçŕàţçĥéð ÇÐ bŕéàķš àƒţéŕ ôñé þļàý. ~~~~
 msgid "Leave it here and come back later."
 msgstr "[Ļéàvé îţ ĥéŕé àñð çômé bàçķ ļàţéŕ. ~~~~~~~~~]"
 
-#: ui/scratched_cd_ui.gd:212 ui/tunes_picker.gd:698
+#: ui/scratched_cd_ui.gd:212 ui/tunes_picker.gd:719
 msgid "Turn up the volume to play this CD."
 msgstr "[Ţûŕñ ûþ ţĥé vôļûmé ţô þļàý ţĥîš ÇÐ. ~~~~~~~~~]"
 
-#: ui/scratched_cd_ui.gd:214 ui/tunes_picker.gd:698 ui/tunes_picker.gd:707
+#: ui/scratched_cd_ui.gd:214 ui/tunes_picker.gd:719 ui/tunes_picker.gd:728
 msgid "Wait for the current CD to finish."
 msgstr "[Ŵàîţ ƒôŕ ţĥé çûŕŕéñţ ÇÐ ţô ƒîñîšĥ. ~~~~~~~~~]"
 
@@ -11657,81 +11681,81 @@ msgstr "[Véŕðàñçé ŵîļļ šţîļļ bé ĥéŕé. Šţàý àš ļôñ�
 msgid "Look at the star map"
 msgstr "[Ļôôķ àţ ţĥé šţàŕ màþ ~~~~]"
 
-#: ui/treasure_shelf.gd:101
+#: ui/treasure_shelf.gd:102
 msgid "%s's things"
 msgstr "[%s'š ţĥîñĝš ~]"
 
-#: ui/treasure_shelf.gd:101
+#: ui/treasure_shelf.gd:102
 msgid "TREASURES"
 msgstr "[ŢŔÉÀŠÛŔÉŠ ~]"
 
-#: ui/treasure_shelf.gd:104
+#: ui/treasure_shelf.gd:105
 msgid "%d of %d found"
 msgstr "[%d ôƒ %d ƒôûñð ~~]"
 
-#: ui/treasure_shelf.gd:128
+#: ui/treasure_shelf.gd:129
 msgid "Nothing to show yet."
 msgstr "[Ñôţĥîñĝ ţô šĥôŵ ýéţ. ~~~~]"
 
-#: ui/treasure_shelf.gd:135
+#: ui/treasure_shelf.gd:136
 msgid "Found in %s"
 msgstr "[Fôûñð îñ %s ~]"
 
-#: ui/treasure_shelf.gd:154
+#: ui/treasure_shelf.gd:155
 msgid "Read the letter"
 msgstr "[Ŕéàð ţĥé ļéţţéŕ ~~]"
 
-#: ui/treasure_shelf.gd:193
+#: ui/treasure_shelf.gd:194
 msgid "%s, base %d"
 msgstr "[%s, bàšé %d ~]"
 
-#: ui/tunes_picker.gd:236
+#: ui/tunes_picker.gd:240
 msgid "Music volume"
 msgstr "[Mûšîç vôļûmé ~]"
 
-#: ui/tunes_picker.gd:352
+#: ui/tunes_picker.gd:356
 msgid "Random songs"
 msgstr "[Ŕàñðôm šôñĝš ~]"
 
-#: ui/tunes_picker.gd:352
+#: ui/tunes_picker.gd:356
 msgid "Stop the music"
 msgstr "[Šţôþ ţĥé mûšîç ~~]"
 
-#: ui/tunes_picker.gd:367
+#: ui/tunes_picker.gd:371
 msgid "Skins"
 msgstr "[Šķîñš ~]"
 
-#: ui/tunes_picker.gd:368
+#: ui/tunes_picker.gd:372
 msgid "Wings"
 msgstr "[Ŵîñĝš ~]"
 
-#: ui/tunes_picker.gd:389
+#: ui/tunes_picker.gd:393
 msgid "%s / Esc  close"
 msgstr "[%s / Éšç  çļôšé ~~]"
 
-#: ui/tunes_picker.gd:438 ui/tunes_picker.gd:503 ui/tunes_picker.gd:608
-#: ui/tunes_picker.gd:635
+#: ui/tunes_picker.gd:442 ui/tunes_picker.gd:507 ui/tunes_picker.gd:629
+#: ui/tunes_picker.gd:656
 msgid "Scratched"
 msgstr "[Šçŕàţçĥéð ~]"
 
-#: ui/tunes_picker.gd:494 ui/tunes_picker.gd:500
+#: ui/tunes_picker.gd:498 ui/tunes_picker.gd:504
 msgid "Find scratched CDs in the trash. Each has one play left."
 msgstr "[Fîñð šçŕàţçĥéð ÇÐš îñ ţĥé ţŕàšĥ. Éàçĥ ĥàš ôñé þļàý ļéƒţ. ~~~~~~~~~~~~~~~~~]"
 
-#: ui/tunes_picker.gd:500 ui/tunes_picker.gd:772 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: ui/tunes_picker.gd:504 ui/tunes_picker.gd:793 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr "[Fîñð à ÇÐ ~]"
 
-#: ui/tunes_picker.gd:581
+#: ui/tunes_picker.gd:593
 msgid "Somebody left this CD in the radio."
 msgstr "[Šômébôðý ļéƒţ ţĥîš ÇÐ îñ ţĥé ŕàðîô. ~~~~~~~~~]"
 
-#: ui/tunes_picker.gd:585
+#: ui/tunes_picker.gd:597
 msgid "Juno can play your collection anywhere."
 msgstr "[Ĵûñô çàñ þļàý ýôûŕ çôļļéçţîôñ àñýŵĥéŕé. ~~~~~~~~~~~]"
 
-#: ui/tunes_picker.gd:887
+#: ui/tunes_picker.gd:908
 msgid "Build the Locker at the workbench."
 msgstr "[Bûîļð ţĥé Ļôçķéŕ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~]"
 
@@ -11799,7 +11823,7 @@ msgstr "[BÔŢ BÀÝ ~]"
 msgid "WORKBENCH"
 msgstr "[ŴÔŔĶBÉÑÇĤ ~]"
 
-#: ui/upgrades_screen.gd:331
+#: ui/upgrades_screen.gd:328
 msgid "Not open yet. Keep playing."
 msgstr "[Ñôţ ôþéñ ýéţ. Ķééþ þļàýîñĝ. ~~~~~~]"
 
