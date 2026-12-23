@@ -5661,7 +5661,7 @@ msgstr "Verdanceに緑が戻る"
 msgid "E   Watch it again"
 msgstr "E   もう一度見る"
 
-#: story/vision_tvs.gd:574
+#: story/vision_tvs.gd:576
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "幻を記録しました：%s（%d / %d）。図鑑（{open_juno}）でもう一度見られます。"
 

@@ -284,3 +284,25 @@ func test_wrens_line_waits_for_the_signal_tower() -> void:
 	VisionTvs.told(_world, "rime_lake", false)
 	assert_eq(GameState.flags.get("visions_unsaid", []), [], "said when it is watched again")
 	GameState.flags = had
+
+
+func test_wrens_line_outlives_a_quit_during_the_picture() -> void:
+	await _start()
+	var wren: Wren = _world.get("wren")
+	var t: VisionTvs = _tv()
+	GameState.flags.erase("visions_unsaid")
+	GameState.flags.erase("visions_found")
+	GameState.flags["signal_tower"] = 1
+	t.use()
+	assert_true(VisionPlayer.playing())
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags))  # the game is left here
+	assert_eq(saved["visions_found"], [t.vision_id], "found")
+	await _close_vision()
+	assert_eq(GameState.flags.get("visions_unsaid", ["never kept"]), [], "said after it")
+	GameState.flags = saved
+	wren._queue.clear()
+	t.use()
+	await _close_vision()
+	assert_eq(GameState.flags.get("visions_unsaid", ["never kept"]), [], "said when it is watched after Continue")
+	assert_eq(VisionTvs.found_ids(), [t.vision_id] as Array[String], "and counted once")
+	GameState.flags["visions_unsaid"] = []

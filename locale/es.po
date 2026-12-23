@@ -5670,7 +5670,7 @@ msgstr "Verdance vuelve a crecer"
 msgid "E   Watch it again"
 msgstr "E   Verla otra vez"
 
-#: story/vision_tvs.gd:574
+#: story/vision_tvs.gd:576
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "Visión guardada: %s (%d de %d). Vuelve a verla en el Códice ({open_juno})."
 

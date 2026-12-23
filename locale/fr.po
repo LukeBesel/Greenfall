@@ -5670,7 +5670,7 @@ msgstr "Verdance reverdit"
 msgid "E   Watch it again"
 msgstr "E   Revoir"
 
-#: story/vision_tvs.gd:574
+#: story/vision_tvs.gd:576
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "Vision conservée : %s (%d sur %d). Revois-la dans le Codex ({open_juno})."
 

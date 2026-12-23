@@ -5471,7 +5471,7 @@ msgstr ""
 msgid "E   Watch it again"
 msgstr ""
 
-#: story/vision_tvs.gd:574
+#: story/vision_tvs.gd:576
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr ""
 
