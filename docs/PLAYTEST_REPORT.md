@@ -57,6 +57,34 @@ Found by reading 77efd212. **None of them has been tried in the game yet**; that
 
 The job list says beetles take cubes' worth of junk. In the code a bump shakes at most 0.9 units out of the chest, and they can be scooped back.
 
+### For job 9: the four other planets, read before landing
+
+Found by reading 77efd212. **Nobody has landed there on this laptop yet.**
+
+- **The start options in the job list do not show what players see.** `--orbit-planet=NAME` changes the globe, but the campaign stays on Verdance: no cubes, no Parts, a broken workbench. I will land with them as asked, then again with `--planet-start=NAME --rocket`, which starts that planet's own campaign and kit.
+
+Likely problems, to check by hand:
+
+1. **"Clean 3 hexes" may not be possible with the starting Lift.** Light trash around the start is set for the town planets only (`planet/orbit/orbit_planet.gd:125`). `docs/qa/ochre_kit.md` measured this on Ochre: 0 of 70 hexes at Lift 0 or I, all 70 at Lift II, and there the workbench offers Lift. For Tidewell, Rime and Anvil it is a guess.
+2. **No rocket for "fly to base 2"** in a start by option (`planet/sites/orbit_sites.gd:301`). A real flight brings the rocket along, so players should not meet this.
+3. **Tidewell:** with `--orbit-planet`, Lumi probably cannot cross water, because floating is set up only when globe and campaign match (`homeward_director.gd:195`).
+4. **A Verdance line on other planets:** "Verdance has a spare at Garden Row" can be spoken after the tower (`data/objectives.json:7`). `--planet-start` skips it.
+5. **Ochre's own mining trash never appears:** its planet file picks `dust_dunes`, so `ochre/junk_biome.json` is not used. Maybe on purpose.
+6. **Rime:** "Wake it for parts." has a small p in Parts.
+
+Every file named in the four planets' data exists.
+
+### For job 10: the robot test script on Windows
+
+From reading `tools/big_crews/run.sh`, not from a run:
+
+- It runs without a window at a fixed 60 steps a second, so it gives no real frame rate, and it cannot open the map.
+- On Windows and Mac its test saves land in the player's own folder and stay there. Godot ignores the `XDG_` folders it sets.
+- Memory is read from `/proc`, so outside Linux it reads -1 and its memory limit never works.
+- It always ends with exit code 0, even after "reload FAIL".
+
+A version for this laptop is written, with its own save folder, but has not run yet.
+
 ## Session 5, 22 December 2026 (late night): the real Windows build
 
 **Tested:** `team/lead` at 3876a68a, merged into `team/playtest` as 98017bfb. Exported "Windows Desktop", release, Godot 4.7.2: `Greenfall.exe` 104 MB and `Greenfall.pck` 823 MB. 1280x720 window. Charger read as connected each time I checked.
