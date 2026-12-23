@@ -61,7 +61,7 @@ static func lump(k: int, amp: float, segs: int = 14, rings: int = 9) -> ArrayMes
 	for i: int in rings:
 		for j: int in segs:
 			var q: int = i * (segs + 1) + j
-			idx.append_array([q, q + 1, q + segs + 1, q + 1, q + segs + 2, q + segs + 1])
+			idx.append_array([q, q + segs + 1, q + 1, q + 1, q + segs + 1, q + segs + 2])
 	var arr: Array = []
 	arr.resize(Mesh.ARRAY_MAX)
 	arr[Mesh.ARRAY_VERTEX] = v
@@ -147,7 +147,7 @@ static func yard(stand: Dictionary, k: int, snow: Snow, done: bool, parent: Node
 	# Its number on a small board, on the side away from the balls.
 	var side: Vector3 = foot.lerp(top, 0.52) + Vector3(0.36, 0, 0.02)
 	b.rod(m("steel"), foot.lerp(top, 0.52), side + Vector3(0.24, 0, 0), 0.025, 6)
-	b.box(m("cream"), Vector3(0.62, 0.62, 0.045), Transform3D(Basis(), side + Vector3(0.03, -0.02, 0.03)), 0.015)
+	b.box("paint:#2f4a61", Vector3(0.62, 0.62, 0.045), Transform3D(Basis(), side + Vector3(0.03, -0.02, 0.03)), 0.015)
 	b.box(m("orange"), Vector3(0.62, 0.09, 0.05), Transform3D(Basis(), side + Vector3(0.03, -0.27, 0.031)), 0.01)
 	b.decal("num_0%d" % (k + 1), Vector2(0.42, 0.42), Transform3D(Basis(), side + Vector3(0.03, 0.04, 0.056)))
 	# The old poles, blown over by the road and half drifted in.

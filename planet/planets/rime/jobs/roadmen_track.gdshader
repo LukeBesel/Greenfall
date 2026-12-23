@@ -6,7 +6,7 @@ render_mode blend_mix, depth_draw_never, cull_disabled, shadows_disabled, specul
 
 uniform sampler2D cleared : filter_linear, repeat_disable;
 uniform float road = 0.0;
-uniform vec3 bare : source_color = vec3(0.40, 0.49, 0.62);
+uniform vec3 bare : source_color = vec3(0.27, 0.35, 0.47);
 uniform float strength = 0.62;
 
 float h21(vec2 p) {
@@ -37,7 +37,7 @@ void fragment() {
 		float side = min(UV.x, 1.0 - UV.x);
 		a = smoothstep(0.02, 0.2, side - wear * 0.13) * (0.34 + 0.2 * wear);
 		float rut = min(abs(UV.x - 0.33), abs(UV.x - 0.67));
-		a += (1.0 - smoothstep(0.035, 0.075, rut)) * (0.3 + 0.25 * wear) * smoothstep(0.02, 0.12, side);
+		a += (1.0 - smoothstep(0.02, 0.085, rut)) * (0.12 + 0.4 * wear) * smoothstep(0.02, 0.12, side);
 		a *= COLOR.a;
 	} else {
 		float g = texture(cleared, UV).r;
@@ -50,6 +50,7 @@ void fragment() {
 		col *= 1.0 - 0.28 * rim;
 		a = max(a, rim * 0.45);
 	}
+	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
 	ALBEDO = col;
 	ROUGHNESS = 0.9;
 	ALPHA = a * strength;

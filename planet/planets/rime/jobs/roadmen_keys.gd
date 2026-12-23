@@ -13,6 +13,8 @@ var _last := Vector3.ZERO
 var _way := Vector2.RIGHT
 var _e: float = 0.0
 var _over: bool = false
+var _side: float = 0.0  # which way round the heap, and round the ball: kept till he is past
+var _turn: float = 0.0
 var _said: String = ""
 
 
@@ -38,6 +40,10 @@ func _physics_process(delta: float) -> void:
 	if job.call("done", k):
 		_end(true)
 		return
+	if _stuck > 3.0 and _stuck - delta <= 3.0:
+		for hit: KinematicCollision3D in (lumi.get("sphere_motor") as SphereMotor).hits:
+			var c: Node = hit.get_collider() as Node
+			print("[roadmen-keys]    against %s, layer %d" % [c.get_path(), (c as CollisionObject3D).collision_layer])
 	if _t > 240.0 or _stuck > 12.0:
 		_end(false)
 		return
@@ -60,20 +66,32 @@ func _physics_process(delta: float) -> void:
 			_way = job.call("aim_for", s, b, _way, float(next["need"]), next["ring"])
 		var to: Vector2 = b.p - me
 		if to.normalized().dot(_way) > 0.8 and to.length() < b.r + 1.3:
-			var aside: Vector2 = to - _way * to.dot(_way)
-			walk = (_way + aside * 1.2).normalized()
+			walk = _way  # the ball goes where he goes
+			_turn = 0.0
 		else:
-			var behind: Vector2 = b.p - _way * (b.r + 0.95)
+			var behind: Vector2 = b.p - _way * (b.r + 1.0)
 			walk = (behind - me).normalized()
-			if to.length() < b.r + 1.0 and walk.dot(to.normalized()) > 0.2:  # round it, not through it
+			if to.length() < b.r + 1.25 and walk.dot(to.normalized()) > 0.2:  # round it, not through it
 				var round_ := Vector2(-to.y, to.x).normalized()
-				walk = round_ if round_.dot(behind - me) > 0.0 else -round_
+				if _turn == 0.0:
+					_turn = 1.0 if round_.dot(behind - me) > 0.0 else -1.0
+				walk = (round_ * _turn - to.normalized() * 0.2).normalized()
 	elif me.distance_to(goal) > (2.6 if job.call("_ready_ball", s) != null or int(job.get("_carries")) >= 0 else 1.9):
 		walk = (goal - me).normalized()
 	elif _e <= 0.0 and not job.get("_busy"):
 		_e = 0.6
 		Input.action_press("interact")
+	var heap: Vector2 = Vector2(-5.4, 0.6) - me
+	if walk != Vector2.ZERO and heap.length() < 1.9 and walk.dot(heap.normalized()) > 0.3:
+		var by := Vector2(-heap.y, heap.x).normalized()
+		if _side == 0.0:
+			_side = 1.0 if by.dot(walk) > 0.0 else -1.0
+		walk = (by * _side - heap.normalized() * 0.15).normalized()
+	elif heap.length() > 2.1:
+		_side = 0.0
 	_keys(root.global_basis * Vector3(walk.x, 0.0, walk.y), lumi)
+	if DevHooks.has("roadmen-trace") and Engine.get_physics_frames() % 120 == 0:
+		print("[roadmen-keys]    me %.1v goal %.1v ball %s walk %.2v speed %.1f keys %s" % [me, goal, "%.1v r %.2f" % [b.p, b.r] if b != null else "none", walk, (lumi.get("sphere_motor") as SphereMotor).hv.length(), (lumi.get("input") as Object).get("enabled")])
 
 
 func _keys(way: Vector3, lumi: Node3D) -> void:

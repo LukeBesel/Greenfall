@@ -7,7 +7,7 @@ extends RefCounted
 const HALF_M: float = 12.6  # the square of known heights and snow
 const N: int = 29  # heights a side
 const CELLS: int = 100  # snow a side, a quarter metre each: also the picture the ground shows
-const PLAY_M: float = 11.0  # a ball stays this near the ring
+const PLAY_M: float = 10.6  # a ball, all of it, stays this near the ring: there is room to get behind it
 const LUMI_R: float = 0.62  # his body and a hand's breadth: he never quite touches the solid ball
 const ROLL_GRIP: float = 1.1  # m/s2 a rolling ball loses at once, and more the longer nobody pushes it
 const GRIP_MORE: float = 1.6
@@ -31,7 +31,7 @@ var heights := PackedFloat32Array()
 var cleared := PackedByteArray()  # 0 fresh .. 255 rolled bare
 var solids: Array[Vector3] = []  # things a ball stops at: x, z, radius
 var grow: float = 0.024  # metres of radius for a metre of fresh snow
-var most: float = 1.0
+var most: float = 0.92
 var changed: bool = false
 
 
@@ -106,9 +106,9 @@ func _move(b: Ball, dt: float) -> void:
 			out = out.normalized()
 			to = Vector2(s.x, s.y) + out * (s.z + b.r)
 			b.v -= out * minf(b.v.dot(out), 0.0)
-	if to.length() > PLAY_M:
+	if to.length() > PLAY_M - b.r:
 		var out: Vector2 = to.normalized()
-		to = out * PLAY_M
+		to = out * (PLAY_M - b.r)
 		b.v -= out * maxf(b.v.dot(out), 0.0)
 	b.p = to
 	var way: Vector2 = to - from
@@ -176,7 +176,7 @@ static func trimmed(r: float, need: float) -> float:
 
 ## Whether a ball lies in the ring, or against what already stands there.
 static func in_ring(b: Ball, ring: Vector2, foot_r: float) -> bool:
-	return b.p.distance_to(ring) < (1.05 if foot_r <= 0.0 else foot_r + b.r + 0.4)
+	return b.p.distance_to(ring) < (1.2 if foot_r <= 0.0 else foot_r + b.r + 0.4)
 
 
 ## Where the balls of one column sit: heights of their middles over the ground, from the bottom.

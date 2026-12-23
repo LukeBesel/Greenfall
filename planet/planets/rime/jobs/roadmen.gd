@@ -12,6 +12,7 @@ const Props := preload("res://planet/planets/rime/jobs/roadmen_props.gd")
 const ROAD_Z: float = 6.6  # the road's middle from a stand's ring
 const ROAD_W: float = 4.6
 const HERE_M: float = 17.0
+const CLEAR_M: float = 12.2  # no loose trash this near the ring
 const NEAR_M: float = 60.0
 const POLL_S: float = 0.25
 const FLY_S: float = 0.75
@@ -31,6 +32,7 @@ class Stand extends RefCounted:
 	var finds: Array[Node3D] = []
 	var picture: ImageTexture
 	var solid_due: bool = false
+	var untidy: Array[int] = []  # hexes whose loose trash still lies on the cleared place
 	var wait: float = 0.0
 
 
@@ -66,22 +68,30 @@ func _open_place(ideal: Vector3, taken: Array) -> Array:
 	var field: SphereField = world.get("field") as SphereField
 	var reach: TargetReach = TargetReach.for_field(field)
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
-	var found: Array = []  # [cost, cell]
+	# Where three hexes meet: each keeps ground of its own outside the cleared place for its trash.
+	var free: Dictionary = {}
 	for c: int in jobs.call("_candidates_all", 46.0, 140.0) as Array:
-		var at: Vector3 = field.hex_center(c)
-		var cost: float = at.distance_to(ideal) * 0.12
-		if at.distance_to(ideal) > 40.0 or at.distance_to(base().global_position) < 56.0:
+		free[c] = true
+	var found: Array = []  # [cost, cell, corner]
+	for c: int in free:
+		if field.hex_center(c).distance_to(ideal) > 45.0:
 			continue
-		if taken.any(func(s: Array) -> bool: return Vector3(s[0], s[1], s[2]).distance_to(at) < 25.0):
-			continue
-		found.append([cost, c])
+		var round_: PackedInt32Array = field.grid.neighbors(c)
+		for n: int in round_:
+			for m: int in field.grid.neighbors(n):
+				if n < c or m < n or not m in round_ or not free.has(n) or not free.has(m):
+					continue
+				var at: Vector3 = field.terrain.ground((field.hex_center(c) + field.hex_center(n) + field.hex_center(m)).normalized())
+				if at.distance_to(base().global_position) < 57.0 or taken.any(func(s: Array) -> bool: return Vector3(s[0], s[1], s[2]).distance_to(at) < 25.0):
+					continue
+				found.append([at.distance_to(ideal) * 0.12, c, at])
 	var best: Array = []
 	var least: float = INF
 	for pair: Array in found:
 		var cost: float = pair[0]
 		if cost >= least:
 			continue
-		var at: Vector3 = field.terrain.ground(field.hex_center(pair[1]).normalized())
+		var at: Vector3 = pair[2]
 		var f: Basis = stand(at, at + base().global_basis.z * 10.0).basis
 		var low: float = INF
 		var high: float = -INF
@@ -117,6 +127,7 @@ func lay_out() -> void:
 		var at: Vector3 = spot_at(k)
 		s.root.global_transform = stand(at, at + base().global_basis.z * 10.0)
 		s.back = s.root.global_transform.affine_inverse()
+		s.untidy.append(-1)
 		make_room(at, 13.0)
 		await _read_ground(s)
 		if not is_inside_tree():
@@ -361,13 +372,16 @@ func _start_ball(s: Stand) -> void:
 		var at: Vector2 = Props.HEAP + Vector2(cos(a), sin(a)) * (Props.HEAP_R + r + 0.25)
 		if at.length() > Snow.PLAY_M - 1.0:
 			continue
-		var free: float = minf(at.distance_to(me), 1.5) + at.length() * 0.02
+		var free: float = minf(at.distance_to(me), 1.5) - at.length() * 0.05  # on the open side
 		for b: Snow.Ball in s.balls:
 			free = minf(free, at.distance_to(b.p) - b.r)
 		if free > room:
 			room = free
 			best = at
 	_add_ball(s, best, r)
+	var fresh: Snow.Ball = s.balls[-1]  # it rolls a step away from the heap
+	fresh.v = (best - Props.HEAP).normalized() * 2.4
+	fresh.left_s = 0.0
 	sound("ri_roadmen_pat", "thud", 1.5, -10.0)
 	_puff(s, _on(s, best), 0.7)
 	_keep(s)
@@ -653,6 +667,7 @@ func _process(delta: float) -> void:
 			nearest = s
 		if done(s.k) and (lit == null or m < lit.root.global_position.distance_to(me)):
 			lit = s
+		_tidy(s, m)
 		if s.solid_due and m < NEAR_M and not _busy:
 			_make_solid(s)
 		if s.snow.changed and m < NEAR_M:
@@ -673,6 +688,33 @@ func _process(delta: float) -> void:
 			_light.global_position = glow.global_position + lit.root.global_basis * Vector3(0, 0.1, 0.5)
 		else:
 			_light.visible = false
+
+
+## Loose trash on the place where balls are rolled goes to the rest of its own hex (a machine lying there
+## is solid). One hex at a time, once its trash is out.
+func _tidy(s: Stand, away: float) -> void:
+	if on_stage():
+		return
+	var field: SphereField = world.get("field") as SphereField
+	if away > 95.0:
+		s.untidy.clear()  # it may be laid out anew by the time he is back
+		s.untidy.append(-1)
+		return
+	if s.untidy == [-1]:
+		s.untidy.assign(field.grid.cells_within(s.root.global_position.normalized(), CLEAR_M + field.hex_size))
+	for c: int in s.untidy:
+		if field.materialized[c] == 0 or c == field._mz_cell:
+			continue
+		var middle: Vector3 = s.root.global_position
+		var r: Array = field.relocate_blocked(c, func(p: Vector3) -> bool: return p.distance_squared_to(middle) < CLEAR_M * CLEAR_M)
+		var view: Object = world.get("view")
+		if view != null and view.has_method("move_piece"):
+			for pid: int in r[0]:
+				view.call("move_piece", pid, field.piece_pos[pid])
+			for pid: int in r[1]:
+				view.call("hide_piece", pid)
+		s.untidy.erase(c)
+		return
 
 
 func _physics_process(delta: float) -> void:
@@ -857,12 +899,13 @@ func stage_shots() -> Array:
 		_here = a
 		_start_ball(a)
 		var b: Snow.Ball = a.balls[0]
-		b.p = Vector2(-7.0, 3.0)
-		for k: int in 60 * 5:
+		b.p = Vector2(-7.0, 3.4)
+		b.r = 0.42
+		for k: int in 60 * 3:
 			var aim := Vector2.RIGHT.rotated(sin(k / 60.0 * 1.3) * 1.2 - 0.1)
 			var behind: Vector2 = b.p - aim * (Snow.LUMI_R + b.r)
 			roll(a, 1.0 / 60.0, Vector3(behind.x, a.snow.height(behind), behind.y), aim * 4.6)
-			if k == 299:
+			if k == 179:
 				lumi().global_transform = Transform3D(a.root.global_basis * Basis(Vector3.UP, atan2(aim.x, aim.y)), a.root.to_global(_on(a, behind) + Vector3(0, 0.25, 0)))
 	var all: Callable = func() -> void:
 		for s: Stand in _stands:
@@ -874,8 +917,8 @@ func stage_shots() -> Array:
 		lumi().global_transform = Transform3D(a.root.global_basis, a.root.to_global(_on(a, Vector2(2.2, 4.0)) + Vector3(0, 0.25, 0)))
 	var shots: Array = [
 		{"name": "stand", "eye": Vector3(0.5, 4.2, 11.5), "look": Vector3(0, 0.6, 0)},
-		{"name": "roll", "set": rolling, "eye": Vector3(0.5, 4.2, 11.5), "look": Vector3(0, 0.6, 0)},
-		{"name": "close", "eye": Vector3(4.0, 1.6, 6.5), "look": Vector3(1.5, 0.5, 2.5)},
+		{"name": "roll", "set": rolling, "eye": Vector3(0.0, 4.0, 11.5), "look": Vector3(2.0, 0.4, 0)},
+		{"name": "close", "eye": Vector3(5.2, 1.7, 5.6), "look": Vector3(3.5, 0.5, 0.0)},
 	]
 	var out: Array = []
 	for q: Dictionary in shots:
