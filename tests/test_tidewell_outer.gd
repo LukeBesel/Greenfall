@@ -140,3 +140,17 @@ func test_only_things_in_reach_are_asked_whether_they_are_open() -> void:
 			return true)
 	assert_false(use.nearest(Vector3.ZERO).is_empty())
 	assert_eq(asked, [1.0])
+
+
+func test_a_play_left_behind_stops_in_the_same_frame() -> void:
+	var jobs: Node = Jobs.new()
+	jobs.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(jobs)
+	var play := Node3D.new()
+	play.process_mode = Node.PROCESS_MODE_ALWAYS
+	jobs.add_child(play)
+	jobs.set("_play", play)
+	assert_true(play.can_process())
+	jobs.call("_leave")
+	assert_false(play.can_process(), "flying off empties the step it would ask for")
+	assert_null(jobs.get("_play"))
