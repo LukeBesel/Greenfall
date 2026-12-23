@@ -437,7 +437,8 @@ func do_scan(manual: bool = true) -> int:
 	var n: int = scan.pulse(patch.global_position, hexes, metal)
 	scan.asked = manual
 	bot.scanning = 1.0
-	_cooldown = Glim.value("scan", "cooldown", 8.0)
+	if manual:  # Auto-Scan has a timer of its own: his ping must not refuse the player's press
+		_cooldown = Glim.value("scan", "cooldown", 8.0)
 	Audio.play("whoosh", 1.9, -14.0 if manual else -20.0)
 	if DevHooks.has("glim-scan"):
 		print("[glim] scan: %d hexes, %d pieces marked (%d too big), ring %d" % [hexes.size(), n, scan.last_big, ring])
