@@ -56,6 +56,13 @@ func unregister(anchor: Node3D) -> void:
 			_items.remove_at(i)
 
 
+## Whether something to use with E stands within `metres` of a place, usable at the moment or not.
+func crowds(pos: Vector3, metres: float) -> bool:
+	return _items.any(func(e: Dictionary) -> bool:
+		var n: Variant = e["node"]
+		return is_instance_valid(n) and (n as Node3D).is_inside_tree() and (n as Node3D).global_position.distance_to(pos) < metres)
+
+
 func count() -> int:
 	return _items.size()
 

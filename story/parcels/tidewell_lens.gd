@@ -622,7 +622,8 @@ func _glimmer(delta: float) -> void:
 		return
 	var all: bool = lit(def) >= _marks.size()
 	var night: float = 1.0 - _day()
-	var on: float = _shine * (night if all else maxf(night, 0.35))
+	var watch: Node = world.get_node_or_null("WindRun/WindWatch")  # that night Lumi turns a beam of its own up there
+	var on: float = 0.0 if watch != null and bool(watch.get("running")) else _shine * (night if all else maxf(night, 0.35))
 	var soft: float = cloudy(def)
 	_tilt = lerp_angle(_tilt, deg_to_rad(FAR_DEG) if all else _down_angle(), minf(1.0, delta * 1.6))
 	var drop: float = _light.data.spin_at.y + RING_AT.y - WATER_Y

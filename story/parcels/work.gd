@@ -13,6 +13,7 @@ const NEAR_M: float = 38.0          # the pieces to choose from: this far from t
 const FAR_M: float = 105.0
 const APART_M: float = 16.0
 const BOX_M: float = 8.5            # the boxes stand this far from the rocket
+const CLEAR_M: float = 5.0          # and this far from anything else that uses E
 const PACKERS: Array[String] = ["scoopie", "haulbug", "scoopie", "scoopie", "haulbug", "scoopie"]
 const PACK_SPEED: float = 1.9
 
@@ -118,6 +119,11 @@ func say(lines: Array) -> void:
 	StoryArc.speak(world, said)
 
 
+## Something else that uses E is so near that it could take the key from the boxes.
+func _is_crowded(p: Vector3) -> bool:
+	return (world.get("interactables") as Interactables).crowds(p, CLEAR_M)
+
+
 func is_open(p: Vector3) -> bool:
 	var ball := SphereShape3D.new()
 	ball.radius = 1.8
@@ -180,7 +186,7 @@ func set_out() -> void:
 	_box = Node3D.new()
 	_box.name = "Boxes"
 	add_child(_box)
-	_box.global_transform = upright(reach.open_spot(mid + side * BOX_M), mid)
+	_box.global_transform = upright(reach.open_spot(mid + side * BOX_M, _is_crowded), mid)
 	own_thing(_box, 3.4, func() -> String: return "E   " + tr(str(def["stow_prompt"])), _stow, func() -> bool: return _held >= 0)
 	_dress_box()
 	for i: int in (def["offers"] as Array).size():

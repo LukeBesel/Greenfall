@@ -218,6 +218,9 @@ func tick(dt: float) -> void:
 	if def.is_empty():
 		offer = false
 		return
+	if _story_night():
+		offer = false
+		return
 	if at(def) == "":
 		offer = false
 		_calm = _calm + dt if _quiet() else 0.0
@@ -227,6 +230,12 @@ func tick(dt: float) -> void:
 	_shown += dt
 	var doing: ParcelWork = work(def)
 	offer = _shown < CARD_S and not (doing != null and doing.busy)
+
+
+## Tidewell's big wind (steps tw_wind_*) is one piece from the warning to the morning: the card is its own.
+func _story_night() -> bool:
+	var ob: Objectives = world.get("objectives") as Objectives
+	return ob != null and ob.step < ob.chain.size() and str(ob.chain[ob.step].get("id", "")).begins_with("tw_wind_")
 
 
 ## Every parcel with a half at this base: what is there for good, and what there is to do now.
