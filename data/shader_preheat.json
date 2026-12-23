@@ -33,10 +33,6 @@
 	],
 	"later_materials": [
 		{
-			"backlight_enabled": true,
-			"vertex_color_use_as_albedo": true
-		},
-		{
 			"billboard_keep_scale": true,
 			"billboard_mode": 1.0,
 			"depth_draw_mode": 2.0,
@@ -80,14 +76,6 @@
 		},
 		{
 			"cull_mode": 2.0,
-			"shading_mode": 0.0
-		},
-		{
-			"cull_mode": 2.0,
-			"transparency": 1.0
-		},
-		{
-			"emission_enabled": true,
 			"transparency": 1.0
 		},
 		{
@@ -103,8 +91,6 @@
 		"res://art/shaders/ark_dome.gdshader",
 		"res://art/shaders/ark_hull.gdshader",
 		"res://art/shaders/fauna.gdshader",
-		"res://art/shaders/fauna_eye.gdshader",
-		"res://art/shaders/fauna_fur.gdshader",
 		"res://art/shaders/hologram.gdshader",
 		"res://art/shaders/space_atmosphere.gdshader",
 		"res://art/shaders/space_planet.gdshader",
@@ -169,6 +155,10 @@
 			"backlight_enabled": true,
 			"cull_mode": 2.0,
 			"rim_enabled": true
+		},
+		{
+			"backlight_enabled": true,
+			"vertex_color_use_as_albedo": true
 		},
 		{
 			"billboard_keep_scale": true,
@@ -376,6 +366,10 @@
 		},
 		{
 			"cull_mode": 2.0,
+			"shading_mode": 0.0
+		},
+		{
+			"cull_mode": 2.0,
 			"transparency": 1.0,
 			"vertex_color_is_srgb": true,
 			"vertex_color_use_as_albedo": true
@@ -404,6 +398,10 @@
 			"emission_operator": 1.0,
 			"metallic_texture_channel": 2.0,
 			"roughness_texture_channel": 1.0
+		},
+		{
+			"emission_enabled": true,
+			"transparency": 1.0
 		},
 		{
 			"emission_enabled": true
@@ -468,6 +466,8 @@
 		"res://art/shaders/building_ivy.gdshader",
 		"res://art/shaders/deco.gdshader",
 		"res://art/shaders/fabric.gdshader",
+		"res://art/shaders/fauna_eye.gdshader",
+		"res://art/shaders/fauna_fur.gdshader",
 		"res://art/shaders/hero_paint.gdshader",
 		"res://art/shaders/junk_far.gdshader",
 		"res://art/shaders/junk_piece.gdshader",
@@ -494,6 +494,7 @@
 		"res://art/shaders/vault_panel.gdshader",
 		"res://art/shaders/worn_metal.gdshader",
 		"res://planet/sites/mirror_water.gdshader",
+		"res://planet/sites/sphere_water.gdshader",
 		"res://planet/sphere/sphere_ground.gdshader",
 		"res://planet/sphere/sphere_shell.gdshader",
 		"res://plants/flora.gdshader",
@@ -646,5 +647,29 @@
 		"res://systems/glim/glim_display.gdshader",
 		"res://systems/glim/glim_enamel.gdshader",
 		"res://systems/glim/glim_lift.gdshader"
-	]
+	],
+	"layouts": {
+		"res://art/shaders/fauna_fur.gdshader": [
+			"1c0f"
+		],
+		"res://art/shaders/fauna_eye.gdshader": [
+			"1c1f"
+		],
+		"{\"backlight_enabled\":true,\"vertex_color_use_as_albedo\":true}": [
+			"1c0f"
+		],
+		"{\"cull_mode\":2,\"shading_mode\":0}": [
+			"1001"
+		],
+		"res://art/shaders/junk_piece.gdshader": [
+			"1037",
+			"20001017"
+		],
+		"res://art/shaders/salvage_models.gdshader": [
+			"103f"
+		],
+		"res://planet/sites/sphere_water.gdshader": [
+			"f"
+		]
+	}
 }

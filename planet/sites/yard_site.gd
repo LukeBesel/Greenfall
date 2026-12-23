@@ -158,7 +158,7 @@ func _build(bench: Node3D) -> void:
 			bits["street_lamp"] = sl
 			bits["street_light"] = light
 		else:
-			YardArt.street_lamp().into(sl, 0.15)
+			YardLampModel.dress(sl)
 			light.position.y = YardArt.LAMP_HEAD_Y - 0.3
 			_extra_lamps.append(holder)
 	await BuildBudget.check("yard lamps")  # [v5load]
@@ -195,12 +195,13 @@ func _build(bench: Node3D) -> void:
 	YardArt.solid(_composter, Vector3(1.6, 1.4, 1.2), Vector3(0.5, 0.7, 0), "ComposterBody")
 	await BuildBudget.check("yard composter")  # [v5load]
 	_radio = _slot("radio")
-	_radio.add_child(YardArt.radio_stand().mi(0.15, "Stand"))
+	RadioStandModel.mount(_radio)  # "Stand"
 	YardArt.solid(_radio, Vector3(1.2, 1.3, 0.8), Vector3(0, 0.65, 0), "RadioBody")
 	await BuildBudget.check("yard radio")  # [v5load]
 	_nursery = _slot("nursery")
-	_nursery.add_child(YardArt.nursery(Vector2(5.0, 3.4)).mi(0.15, "Garden"))
-	_nursery.add_child(YardArt.nursery_grass(Vector2(5.0, 3.4)))
+	await YardModels.fetch(NurseryModel.GLB)
+	NurseryModel.garden(_nursery, Vector2(5.0, 3.4))
+	_nursery.add_child(NurseryModel.grass(Vector2(5.0, 3.4)))
 	# The telescope's own model (automation/telescope.gd), without its view or remote progress.
 	await BuildBudget.check("yard nursery")  # [v5load]
 	_telescope = _slot("telescope")
@@ -240,6 +241,7 @@ func _build(bench: Node3D) -> void:
 		BotFabricator.state(BotFabricator.planet_of(world))["built"] = true
 	_apply()
 	YardBuilds.events.built.connect(func(_id: String) -> void: _apply())
+	TrashBin.events.built.connect(_apply)
 	EventBus.upgrade_bought.connect(func(_a: Variant = null, _b: Variant = null) -> void: _apply())
 	if DevHooks.has("yard-report"):  # dev: what stands in the yard (after Camp has applied the builds)
 		get_tree().create_timer(2.0).timeout.connect(func() -> void: print(report()))
@@ -281,6 +283,7 @@ func _apply() -> void:
 		_roof_sign.visible = roofed
 		_bench_sign.visible = not roofed
 	OutpostPad.set_powered(get_tree() if is_inside_tree() else null, YardBuilds.built("generator"))  # [art4] deck-edge lights
+	_show(_bay, Camp.bin_ok())
 	if _bay_fix_t <= 0.0:  # [art-bases] the bin bay's lamp is lit from the moment the workbench is fixed
 		YardSite.bay_power(_bay, Camp.bench_ok())
 	var lamps: bool = YardBuilds.built("lamps")
@@ -389,7 +392,7 @@ static func bin_bay(dep: Vector3, bin: Vector3) -> Node3D:
 	post.name = "BayLamp"
 	post.position = Vector3(-sz.x * 0.5 + 0.35, -0.07, -sz.y * 0.5 + 0.35)
 	bay.add_child(post)
-	var lamp_kit: YardArt.Kit = YardArt.street_lamp()
+	var lamp_kit: YardArt.Kit = YardLampModel.kit()
 	# [v6yard] The bin's picture sign (an arrow into a bin) on the bay's lamp post, facing the yard
 	# and the far side. Look: data/machine_art.json.
 	var sign_y: float = float(MachineArt.sign_def("trash_bin").get("post_height", 2.7))
@@ -397,6 +400,7 @@ static func bin_bay(dep: Vector3, bin: Vector3) -> Node3D:
 		MachineArt.put_sign(lamp_kit, "trash_bin", Basis(Vector3.UP, deg_to_rad(45.0 + side)) * Vector3(0, 0, 0.14) + Vector3(0, sign_y, 0), Vector3(0, 45.0 + side, 0))
 	var post_mi: MeshInstance3D = lamp_kit.mi(0.15, "Post")
 	post.add_child(post_mi)
+	YardLampModel.mount(post_mi)
 	var light := SpotLight3D.new()
 	light.name = "BayLight"
 	light.light_color = Color(1.0, 0.86, 0.62)

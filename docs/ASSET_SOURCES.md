@@ -130,3 +130,41 @@ The files in [audio/planets](../audio/planets/) are the wind, water, machinery, 
 | Ravens calling in rural Estonia (Kurgja) | inspire153 | https://freesound.org/people/inspire153/sounds/849152/ |
 | 03 - Birds_stereo | Nordliecht | https://freesound.org/people/Nordliecht/sounds/855953/ |
 | Splashing Footsteps Shallow Water | ChristopherJngs | https://freesound.org/people/ChristopherJngs/sounds/861369/ |
+
+## December 23 · Finish moment sounds
+
+Rime's moment at 100% (the ice opens, the northern lights wake) plays five recorded sounds from [audio/sfx](../audio/sfx/): ice_groan, ice_crack, steam_breath, aurora_shimmer and the loop lake_lap. They are mixes made by [tools/build_sounds.py](../tools/build_sounds.py) ("A planet's finish moment"), which names the recordings in each. Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), read on each page on 23 December 2026; Freesound's high-quality previews. Some are also in the lists above. Measured, not heard.
+
+| Recording | Author | Source |
+|---|---|---|
+| Frozen boing in Alaska | angel4audio | https://freesound.org/people/angel4audio/sounds/497048/ |
+| Creaking Metal - Slow | EagleStealthTeam | https://freesound.org/people/EagleStealthTeam/sounds/172411/ |
+| Cracking | IJerry2595I | https://freesound.org/people/IJerry2595I/sounds/316603/ |
+| Ice cracking | timbreknight | https://freesound.org/people/timbreknight/sounds/342546/ |
+| ice grinding cracking freezing designed.wav | kyles | https://freesound.org/people/kyles/sounds/452645/ |
+| Ice break | humanoide9000 | https://freesound.org/people/humanoide9000/sounds/329744/ |
+| steam sfx.wav | adr1911 | https://freesound.org/people/adr1911/sounds/542585/ |
+| Air release | davidlay1 | https://freesound.org/people/davidlay1/sounds/416080/ |
+| Wine Glass Ringing/Singing | BJCurlee | https://freesound.org/people/BJCurlee/sounds/396293/ |
+| Singing Bowl - Soft Stick Meditative Hit | Rimych | https://freesound.org/people/Rimych/sounds/616335/ |
+| Polar Wind | Fission9 | https://freesound.org/people/Fission9/sounds/521820/ |
+| Tiny waves lapping #3.m4a | guyburns | https://freesound.org/people/guyburns/sounds/464801/ |
+
+Ochre's finish film (water comes back to the pit) plays eight more from the same tool: ochre_seep, ochre_well, ochre_fall, ochre_stream, ochre_pond, ochre_pump, ochre_glint and ochre_swell. CC0, read on each page on 23 December 2026. Measured, not heard.
+
+| Recording | Author | Source |
+|---|---|---|
+| water trickle small dripping among rocks.flac | kyles | https://freesound.org/people/kyles/sounds/454336/ |
+| Snow Dripping | LilMati | https://freesound.org/people/LilMati/sounds/514967/ |
+| G54-06-Bubbles and Splashes.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/438841/ |
+| Bubble, murmur of small stream in Sweden, Spring (01) | dankri2 | https://freesound.org/people/dankri2/sounds/394304/ |
+| Small waterfall, creek running over rocks - Waiheke Island, Aotearoa / New Zealand | brentsimpson | https://freesound.org/people/brentsimpson/sounds/727804/ |
+| Gentle Stream Natural Stream Sound | BurghRecords | https://freesound.org/people/BurghRecords/sounds/446019/ |
+| small stream | thebrendanbrown | https://freesound.org/people/thebrendanbrown/sounds/242184/ |
+| Tiny waves lapping #3.m4a | guyburns | https://freesound.org/people/guyburns/sounds/464801/ |
+| Small Waves Lapping on Lake Ontario Close Perspective | robotjay | https://freesound.org/people/robotjay/sounds/518467/ |
+| Windmill Start And Stop.wav | LiftPizzas | https://freesound.org/people/LiftPizzas/sounds/611148/ |
+| Chergui wind in Agadir | clement.bernardeau | https://freesound.org/people/clement.bernardeau/sounds/718973/ |
+| Singing Bowl - Soft Stick Meditative Hit | Rimych | https://freesound.org/people/Rimych/sounds/616335/ |
+| Wine Glass Ringing/Singing | BJCurlee | https://freesound.org/people/BJCurlee/sounds/396293/ |
+| Desert sand - Dune atmosphere | Vrymaa | https://freesound.org/people/Vrymaa/sounds/825860/ |

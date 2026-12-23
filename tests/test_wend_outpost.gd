@@ -182,6 +182,20 @@ func test_prior_work_and_the_first_crossing_are_never_replaced() -> void:
 	assert_eq(ob._pick_hex(), nearby)
 
 
+func test_continue_outlines_the_saved_hex_again() -> void:
+	ob._river_id = "wend_approach"
+	ob._set_hex(site)
+	assert_eq(int(GameState.flags["outlined_hex"]), site, "the save knows the outlined hex")
+	ob.target_hex = -1  # a fresh load
+	ob._saved_hex = int(GameState.flags["outlined_hex"])
+	assert_eq(ob._pick_hex(), site, "not the neighbour a fresh pick finds")
+	ob.target_hex = -1
+	assert_eq(ob._pick_hex(), nearby, "only once: after that the usual pick")
+	yard.field.locked[site] = true
+	ob._saved_hex = site
+	assert_eq(ob._pick_hex(), nearby, "a hex that can't be cleaned any more is not brought back")
+
+
 func test_the_shortcut_needs_a_reachable_station_a_real_backlog_and_an_affordable_repair() -> void:
 	var parts := GameState.get_currency("parts")
 	GameState.currencies.parts = parts.sub(BigNum.from_float(1))

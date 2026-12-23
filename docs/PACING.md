@@ -664,7 +664,7 @@ The automated check passed (`active32/07_departure.log`). Its final leg scored 4
 
 ### Optional Bot Fabricator at Gantry Works
 
-Waking the crane unlocks the [Bot Fabricator](../data/fabricator.json) under **Workbench → Build → Machines**. It starts paused. Use **Bot Bay → Fabricator** to change the default mix of two Scoopies per Haul Bug, start production or buy faster arms.
+Waking the crane unlocks the [Bot Fabricator](../data/fabricator.json) under **Workbench → Upgrades → Base**. It starts paused. Use **Bot Bay → Fabricator** to change the default mix of two Scoopies per Haul Bug, start production or buy faster arms.
 
 | Purchase | Cubes | Parts | Seconds per robot |
 |---|---:|---:|---:|
@@ -1048,7 +1048,7 @@ In a paired run on the 8,680-hex test globe, the last wake came at roughly 685 c
 
 ## When the first robot arrives
 
-Buying the table and paying for the first robot are separate decisions. The Build tab now shows the 5,000 cubes and 200 Parts for the table, a sample 120-second Scoopie order and the protected balance. If the table is affordable, the Build button now shows how much more the example Scoopie will need after purchase. The line can choose a Haul Bug instead if no cleaning jobs are available. At Gantry, a green confirmation replaces the shortfall at 17,650 cubes and 580 Parts. It confirms enough for construction, one Scoopie and the reserve. The same amount check runs in the tooltip. The 720p workbench check covered the shortfall, confirmation and return to a shortfall across seven languages and three interface sizes. The table alone is still available at its usual price. Start the line at the Bay. Before the Depot upgrade, a protected Scoopie can start at 12,650 cubes and 380 Parts. It spends 150 and 30, leaving 12,500 and 350. After the Depot the Parts reserve drops to 300. The thrusters raise the cube reserve to 1,200,000 until the drive is fitted.
+Buying the table and paying for the first robot are separate decisions. The workbench now shows the 5,000 cubes and 200 Parts for the table, a sample 120-second Scoopie order and the protected balance. If the table is affordable, the Build button now shows how much more the example Scoopie will need after purchase. The line can choose a Haul Bug instead if no cleaning jobs are available. At Gantry, a green confirmation replaces the shortfall at 17,650 cubes and 580 Parts. It confirms enough for construction, one Scoopie and the reserve. The same amount check runs in the tooltip. The 720p workbench check covered the shortfall, confirmation and return to a shortfall across seven languages and three interface sizes. The table alone is still available at its usual price. Start the line at the Bay. Before the Depot upgrade, a protected Scoopie can start at 12,650 cubes and 380 Parts. It spends 150 and 30, leaving 12,500 and 350. After the Depot the Parts reserve drops to 300. The thrusters raise the cube reserve to 1,200,000 until the drive is fitted.
 
 Run `python3 tools/verdance_pace.py --cells 8727 --trace`. These are **projected active minutes**. The table starts with one arm and two Scoopies per Haul Bug. The model checks the wallet every 15 seconds or sooner at purchases and deliveries. It approximates dispatch from yard workloads and missing partners. It does not trace individual bales, walking paths or upgraded arms.
 

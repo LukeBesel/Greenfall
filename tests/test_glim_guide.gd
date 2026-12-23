@@ -327,7 +327,7 @@ func test_live_juno_wren_and_toasts_leave_only_one_short_task_and_cost() -> void
 	hud.goals._head.visible = false
 	hud.goals.expanded = true
 	var panel := hud.goals.objective
-	card.chain[0].merge({"text": "Build the Bay at the workbench", "short": "Build the Bot Bay", "desc": "Choose the Build tab."})
+	card.chain[0].merge({"text": "Build the Bay at the workbench", "short": "Build the Bot Bay", "desc": "Look under Base."})
 	card.price = {"cubes": 180}
 	GameState.currencies["cubes"] = BigNum.zero()
 	card.situation = "Sell a bale."
@@ -394,7 +394,7 @@ func test_short_card_restores_the_current_action_and_saves_the_explanation() -> 
 	var goals := GoalsPanel.new()
 	add_child_autofree(goals)
 	goals.visible = true
-	card.chain[0].merge({"id": "tower", "text": "Build the signal tower", "desc": "Choose the Build tab."}, true)
+	card.chain[0].merge({"id": "tower", "text": "Build the signal tower", "desc": "Look under Base."}, true)
 	var panel := goals.objective
 	panel.bind(card)
 	card.situation = "Empty your chest."
@@ -425,7 +425,7 @@ func test_short_card_restores_the_current_action_and_saves_the_explanation() -> 
 	panel._process(0.1)
 	assert_false(panel._hint_row.is_visible_in_tree())
 	assert_true(panel._why.is_visible_in_tree())
-	assert_eq(panel._why.text, "Choose the Build tab.")
+	assert_eq(panel._why.text, "Look under Base.")
 
 
 func test_continue_after_an_interrupted_repair_never_leaves_juno_on_the_pod() -> void:
@@ -616,9 +616,9 @@ func test_first_bot_bay_card_moves_from_prerequisite_to_earnings_to_the_build_ta
 	GameState.currencies["parts"] = BigNum.zero()
 	assert_string_contains(ob.current().desc, "new hexes")
 	GameState.currencies["parts"] = BigNum.from_float(bill.parts)
-	assert_string_contains(ob.current().desc, "Build tab")
+	assert_string_contains(ob.current().desc, "under Base")
 	assert_eq(ob.step_target(ob.current()).to, "bench")
-	assert_eq(ob.bench_row(), ["build", "bot_bay"])
+	assert_eq(ob.bench_row(), ["patch", "bot_bay"])
 
 
 func test_the_workshop_has_a_reason_while_saving_and_a_destination_when_ready() -> void:
@@ -1445,7 +1445,7 @@ func test_mirror_sales_help_fund_the_truck_without_spending_the_repair_parts() -
 	depot.bare = true
 	yard.add_child(depot)
 	yard._depots[4] = depot
-	card.chain = [{"id": "ochre_power", "text": "Clean 10% of Ochre", "target": 1, "key": "survey"}]
+	card.chain = [{"id": "ochre_power", "text": "Clean 10% of Ochre", "target": 1, "key": "survey", "_flights": true}]
 	card.target = {"to": "hex"}
 	card.target_hex = 13
 	GameState.currencies["cubes"] = BigNum.from_float(4261)
@@ -1510,7 +1510,7 @@ func test_wind_pump_prices_help_fund_the_next_repair_without_replacing_the_marke
 	world.fleet = autofree(LocalFleet.new())
 	world.fleet.crew = autofree(SphereCrew.new())
 	world.fleet.crew.units.append({"type": "haulbug", "hub": 8, "role": "haul"})
-	card.chain = [{"id": "ochre_power", "text": "Clean 10% of Ochre", "target": 1, "key": "survey"}]
+	card.chain = [{"id": "ochre_power", "text": "Clean 10% of Ochre", "target": 1, "key": "survey", "_flights": true}]
 	card.target = {"to": "hex"}
 	card.target_hex = 17
 	var guide := GlimDirector.GuideVoice.new()
@@ -2507,7 +2507,7 @@ func test_builder_plans_wait_for_a_funded_workbench_across_continue() -> void:
 	assert_true(_spoken.is_empty(), "protect the active job as well as the first order and reserve")
 	card.price = world.hub.level_def(3).cost
 	_settle()
-	assert_eq(_spoken, ["Want a bot that builds bots? Look in Build → Machines."] as Array[String])
+	assert_eq(_spoken, ["Want a bot that builds bots? Look under Base."] as Array[String])
 	assert_eq(card.step_target(card.current()), target)
 	assert_false(BotFabricator.built(world))
 	bar.clear()

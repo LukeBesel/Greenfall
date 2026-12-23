@@ -331,6 +331,26 @@ static func _key_strip() -> void:
 		_check(not bool((sv as Object).get("is_open")) and _input_on(), "key strip: map closes and Lumi moves again")
 
 
+## The start yard has no trash bin: the full chest leads to its marked spot, and E builds it for free.
+static func _build_bin(tut: Tutorial) -> void:
+	var dep: Depot = _w.get("depot") as Depot
+	_check(not Camp.bin_ok() and not dep.standing and "trash_bin" not in Camp.of(_w).standing(), "checklist 3: no trash bin stands after the crash landing")
+	_check(not LockerCabinet.is_built(), "checklist 3: no Locker stands either (base level 2 opens it)")
+	_check(Settings.glyph("interact") in tut.current_text(), "checklist 3: the card says build the bin with %s (%s)" % [Settings.glyph("interact"), tut.current_text()])
+	_check(_beam_at(Objectives.bin_point(_w)), "checklist 3: the beam stands on the bin's marked spot")
+	var dumps: int = int(GameState.stats.get("junk_dumps", 0))
+	var cubes: float = GameState.get_currency("cubes").to_float()
+	await _walk_to(func() -> Vector3: return dep.global_position, func() -> bool: return _p.global_position.distance_to(dep.global_position) < Depot.SPOT_REACH - 0.4, "the bin's spot")
+	await _frames(3)
+	_check(int(GameState.stats.get("junk_dumps", 0)) == dumps, "checklist 3: the empty spot takes no trash")
+	var pr: String = _shown_prompt()
+	_check(pr.begins_with(Settings.glyph("interact") + " "), "checklist 3: the prompt offers the bin (%s)" % pr)
+	await _tap("interact")
+	await _wait(func() -> bool: return dep.standing, 5.0)
+	_check(dep.standing and Camp.bin_ok() and GameState.get_currency("cubes").to_float() >= cubes, "checklist 3: E built the trash bin, for free")
+	await _secs(0.8)
+
+
 ## The restart checklist: fix the bench (E), pick up 8 pieces (hold LMB), the bin, buy an upgrade.
 static func _checklist() -> void:
 	var tut: Tutorial = _w.get("tutorial") as Tutorial
@@ -360,10 +380,12 @@ static func _checklist() -> void:
 	await _reload("checklist 3, a full chest")
 	tut = _w.get("tutorial") as Tutorial
 	await _secs(0.6)
-	_check(_beam_at(Objectives.bin_point(_w)), "checklist 3: the beam stands on the bin (beam %s, card '%s')" % [_yard(_beam()) if _beam() is Vector3 else "none", tut.current_text()])
 	var d0: int = int(GameState.stats.get("junk_dumps", 0))
-	await _to_bin()
-	_check(int(GameState.stats.get("junk_dumps", 0)) > d0 and tut.step_id() == "upgrade", "checklist 3: walking into the bin emptied the chest")
+	await _build_bin(tut)
+	_check(int(GameState.stats.get("junk_dumps", 0)) > d0 or _beam_at(Objectives.bin_point(_w)), "checklist 3: the new bin took the chest at once, or the beam stands on the bin (beam %s, card '%s')" % [_yard(_beam()) if _beam() is Vector3 else "none", tut.current_text()])
+	if int(GameState.stats.get("junk_dumps", 0)) == d0:
+		await _to_bin()
+	_check(int(GameState.stats.get("junk_dumps", 0)) > d0 and tut.step_id() == "upgrade", "checklist 3: the bin emptied the chest")
 	if d0 == 0 and GameState.level_of("compartment_size") == 0:
 		var price := Economy.upgrade_cost("compartment_size")
 		_check(GameState.get_currency("cubes").gte(price), "checklist 4: the first load covers Chest Size")
@@ -567,7 +589,7 @@ static func _tower() -> void:
 	await _reload("tower, price in hand")
 	await _open_bench()
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
-	_check(str(scr.get("_tab")) == "build" and _sel(_ld()) == "signal_tower", "tower: the bench opens on Build, Signal Tower (%s %s)" % [str(scr.get("_tab")), _sel(_ld())])
+	_check(str(scr.get("_tab")) == "patch" and _sel(_ld()) == "signal_tower", "tower: the bench opens on Upgrades, Signal Tower (%s %s)" % [str(scr.get("_tab")), _sel(_ld())])
 	await _click_tag("signal_tower")
 	_check(SignalTower.tier() >= 1, "tower: confirming builds the signal tower")
 	await _close_bench()
@@ -647,14 +669,14 @@ static func _bench2() -> void:
 		return
 	await _earn_parts(BenchTiers.next_cost())
 	await _reload("bench2, price in hand")
-	# [v10pace] The Bot Bay is its own machine: a build (Build tab) that then stands in the yard.
+	# [v10pace] The Bot Bay is its own machine: a build that then stands in the yard.
 	var bay: BotBay = BotBay.of(_w)
 	_check(bay != null and not bay.visible, "bench2: no Bot Bay stands before it is built")
 	var spot: Node3D = _w.get_node_or_null("BuildSpot_bot_bay") as Node3D
 	_check(spot != null and spot.visible, "bench2: its spot in the yard is marked")
 	await _open_bench()
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
-	_check(str(scr.get("_tab")) == "build" and _sel(_ld()) == "bot_bay", "bench2: the bench opens on the Bot Bay in the Build tab (%s / %s)" % [str(scr.get("_tab")), _sel(_ld())])
+	_check(str(scr.get("_tab")) == "patch" and _sel(_ld()) == "bot_bay", "bench2: the bench opens on the Bot Bay under Base (%s / %s)" % [str(scr.get("_tab")), _sel(_ld())])
 	var balances := {"parts": GameState.get_currency("parts").to_float(), "cubes": GameState.get_currency("cubes").to_float()}
 	await _click_tag("bot_bay")
 	_check(BenchTiers.tier() >= 2 and BotBay.built(), "bench2: confirming builds the Bot Bay")

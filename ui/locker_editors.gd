@@ -135,7 +135,7 @@ static func _bot_preview(type_id: String, parts: Dictionary, tier: int, change: 
 
 
 static func _locked_look(cat: String, id: String, goal: String, type_id: String, tier: int) -> Dictionary:
-	var hint := _tr("Build the Locker in the Build tab, then open it in the yard.")
+	var hint := _tr("Build the Locker at the workbench, then open it in the yard.")
 	var label := ""
 	var progress := 0.0
 	if LockerCabinet.owned():

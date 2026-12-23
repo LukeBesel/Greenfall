@@ -206,7 +206,7 @@ static func _row_height(row: Dictionary) -> float:
 ## A requested worker may be sent to a yard outside the top five. Keep that
 ## assignment visible here after automatic hires rotate the delivery history.
 static func _dispatch(crew: SphereCrew) -> Array:
-	if crew.planet_id != "verdance" or not is_instance_valid(crew.world):
+	if not BotFabricator.local_orders(crew.planet_id) or not is_instance_valid(crew.world):
 		return []
 	var fab := BotFabricator.of(crew.world)
 	if not fab:

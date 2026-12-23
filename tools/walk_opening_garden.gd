@@ -460,7 +460,7 @@ static func staff_woken_yard(order: int) -> void:
 	_local_sales = 0
 	_last_t = _now()
 	var yard := FarYard.of(WalkOpening._w)
-	await WalkOpening._wait(func() -> bool: return yard.depot(_site) != null and fleet.here_hub() == _local_cell, 180.0)
+	await WalkOpening._wait(func() -> bool: return yard.spot_point(_site, FarYard.BIN) is Vector3 and fleet.here_hub() == _local_cell, 180.0)
 	var report := func(hub: int, value: float) -> void:
 		if hub == _local_cell and value > 0.0:
 			_local_sales += 1
@@ -472,6 +472,16 @@ static func staff_woken_yard(order: int) -> void:
 static func _station(fleet: SphereFleet, optional := false) -> void:
 	var hp := WalkOpening._so.sites.purpose
 	var yard := FarYard.of(WalkOpening._w)
+	if not FarYard.is_built(_site, FarYard.BIN):
+		if not optional:
+			WalkOpening._check(hp.current_step(_site).get("id") == FarYard.BIN, "the trash bin is the first job at " + _town)
+		await _walk(yard.spot_point(_site, FarYard.BIN), "bin spot")
+		await WalkOpening._tap("interact")
+		await WalkOpening._secs(1.0)
+		WalkOpening._check(FarYard.is_built(_site, FarYard.BIN) and yard.depot(_site) != null, "E builds the trash bin at %s, for free" % _town)
+		_mark(FarYard.BIN)
+	if not WalkOpening._fails.is_empty():
+		return
 	var next := hp.current_step(_site)
 	if str(next.get("do")) == "clean" and int(next.get("need")) == 1:
 		await _clean_until(func() -> bool: return hp.cleaned_here(_site) >= 1, _town + " first block")

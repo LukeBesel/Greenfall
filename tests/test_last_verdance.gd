@@ -84,7 +84,7 @@ func after_each() -> void:
 	GameState.from_dict(_prev[0])
 
 
-func _prepare(dirty: Array[int]) -> void:
+func _prepare(dirty: Array[int], planet: String = "verdance") -> void:
 	var g: OrbitPlanet = autofree(OrbitPlanet.new())
 	_world.orbit.globe = g
 	g.grid = _grid
@@ -101,7 +101,7 @@ func _prepare(dirty: Array[int]) -> void:
 	_field = g.field
 	_world.field = _field
 	g.site_manager = autofree(SiteManager.new())
-	g.site_manager.setup(g, "verdance", g.sites)
+	g.site_manager.setup(g, planet, g.sites)
 	g.site_manager.built.fill(1)
 	_site = autofree(OrbitSites.new())
 	_world.orbit.sites = _site
@@ -115,6 +115,9 @@ func _prepare(dirty: Array[int]) -> void:
 	_world.add_child(_site.rocket_spot)
 	_park(0)
 	Homeward.hud_override = _site.planet_fraction()
+	if planet != "verdance":
+		_site.purpose.planet = planet
+		return
 	_ob._refresh_route()
 	assert_eq(_ob.current().get("id"), "home_restore")
 	_ob._set_survey(_ob.current())
@@ -870,3 +873,27 @@ func test_a_buried_keepsake_breaks_up_the_survey_from_ten_to_thirteen_percent() 
 	assert_eq(int(clue._survey_cell), int(finds.placed[0].hex))
 	_ob._tip_tick(Objectives.BREAK_S + 1.0, clue)
 	assert_ne(_ob.current()._launch_work.get("cue"), "keepsake")
+
+
+## [planet-guide] Another planet's own percent step gets the same planet-wide marker.
+func test_a_percent_step_on_another_planet_leads_to_the_next_base_with_work() -> void:
+	var edge := _grid.cells_around(HOME, 12)[-1]
+	PlanetCfg.current = "ochre"
+	HubPlan.active_planet = "ochre"
+	_prepare([edge, _grid.cells_around(_far, 12)[-1]], "ochre")
+	HubPlan.state(1).merge({"seen": true, "woken": true}, true)
+	_ob.chain = [{"id": "ochre_exit", "type": "planet_pct", "target": 0.9999999, "text": "Clean 15% of Ochre", "desc": "Help the crews.", "_planet": "ochre"}]
+	var counts := _site.sm.live_counts()
+	_ob.chain[0].target = float(counts.x + 1) / counts.y
+	_ob._set_survey(_ob.current())
+	assert_eq(_ob.current().get("_survey_cell"), edge, "the last block here, past the beam's own search")
+	assert_eq(_ob.current().desc, "Help the crews.", "the step keeps its own words")
+	assert_eq(_ob.guide_target(), _field.hex_center(edge))
+	_field.cells.set_junk(edge, 0.0)
+	_ob.chain[0].target = float(_site.sm.live_counts().x + 1) / counts.y
+	var flight := _ob.current()
+	assert_eq(flight.get("_survey_stop"), HubPlan.hub_name("ochre", 1))
+	assert_eq(_ob.guide_target(), _site.rocket_spot.global_position)
+	assert_false(str(flight.text).contains("Verdance"))
+	_park(1)
+	assert_false(_ob.current().has("_survey_stop"), "there is work at this base")

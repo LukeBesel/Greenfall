@@ -220,10 +220,51 @@
   ],
   "hull_scrape": [
    "hull_scrape_1.ogg"
+  ],
+  "ice_groan": [
+   "ice_groan_1.ogg",
+   "ice_groan_2.ogg"
+  ],
+  "ice_crack": [
+   "ice_crack_1.ogg"
+  ],
+  "steam_breath": [
+   "steam_breath_1.ogg"
+  ],
+  "aurora_shimmer": [
+   "aurora_shimmer_1.ogg"
+  ],
+  "lake_lap": [
+   "lake_lap_1.wav"
+  ],
+  "ochre_seep": [
+   "ochre_seep_1.ogg"
+  ],
+  "ochre_well": [
+   "ochre_well_1.ogg"
+  ],
+  "ochre_fall": [
+   "ochre_fall_1.ogg"
+  ],
+  "ochre_stream": [
+   "ochre_stream_1.ogg"
+  ],
+  "ochre_pond": [
+   "ochre_pond_1.ogg"
+  ],
+  "ochre_pump": [
+   "ochre_pump_1.ogg"
+  ],
+  "ochre_glint": [
+   "ochre_glint_1.ogg"
+  ],
+  "ochre_swell": [
+   "ochre_swell_1.ogg"
   ]
  },
  "loops": [
-  "cradle_drive"
+  "cradle_drive",
+  "lake_lap"
  ],
  "keep_for": {
   "scoop": [

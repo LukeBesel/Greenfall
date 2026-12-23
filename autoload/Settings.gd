@@ -557,6 +557,7 @@ func _load_translation(locale: String) -> void:
 ## text built in code refreshes when its screen is rebuilt.
 func apply_language() -> void:
 	_load_translation(resolved_locale())
+	PlanetWords.apply()
 	TranslationServer.set_locale(resolved_locale())
 	CJKFallback.apply(resolved_locale())  # [i18n] CJK glyph fallback on the UI fonts
 
@@ -879,18 +880,11 @@ static func event_label(ev: InputEvent) -> String:
 	return ""
 
 
-## On a Mac trackpad, teach the keys for scooping and timing a press
-## without requiring a held click or secondary click. Keep custom bindings
-## and the primary inputs shown in the rebinding screen intact.
-func prompt_binding(action: String, pad: bool, mac: bool = OS.get_name() == "macOS") -> InputEvent:
+## The input a prompt names: the first one bound, so left and right click for the trash and the bale on
+## every computer (Lucas, 23 Dec). X and C stay as spares for a trackpad.
+func prompt_binding(action: String, pad: bool) -> InputEvent:
 	var ev := binding(action, pad)
-	if ev == null:
-		ev = binding(action, not pad)
-	if mac and action in ["scoop", "cube"] and ev is InputEventMouseButton and same_event(ev, _defaults[action][0]):
-		for alt: InputEvent in InputMap.action_get_events(action):
-			if alt is InputEventKey:
-				return alt
-	return ev
+	return ev if ev != null else binding(action, not pad)
 
 
 ## A rebind replaces the first desktop control and may leave a second one.
@@ -997,8 +991,8 @@ func _exit_tree() -> void:
 func apply_display() -> void:
 	if is_inside_tree():
 		get_tree().root.scaling_3d_scale = render_scale
-		# [deck] FSR 1 upscaling when rendering below native (Forward+ / Mobile only).
-		var fsr_ok: bool = RenderingServer.get_current_rendering_method() != "gl_compatibility"
+		# [deck] FSR 1 upscaling when rendering below native (Forward+ only).
+		var fsr_ok: bool = RenderingServer.get_current_rendering_method() == "forward_plus"
 		get_tree().root.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if (render_scale < 0.99 and fsr_ok) else Viewport.SCALING_3D_MODE_BILINEAR
 	if DisplayServer.get_name() == "headless":
 		return
