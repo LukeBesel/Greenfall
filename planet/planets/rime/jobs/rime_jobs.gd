@@ -18,6 +18,7 @@ func _init() -> void:
 func _leave() -> void:
 	super()
 	if is_instance_valid(game):
+		game.process_mode = Node.PROCESS_MODE_DISABLED  # its base's step is gone this very frame
 		game.queue_free()
 	game = null
 
