@@ -88,6 +88,8 @@ func play() -> void:
 		await _space()
 	if not _c.skipped and not await _c.stage_built("vault"):
 		await _vault()
+	if credits_due and not Homeward.beat_done(CREDITS_DUE):
+		(Homeward.state()["beats"] as Array).append(CREDITS_DUE)  # with "done": the way back to the yard takes a second
 	Homeward.state()["done"] = true
 	CradleMode.profile["unlocked"] = true
 	Homeward.mirror_stats()  # sets stats.homecoming to 1 now that done is set (no inc_stat on top)
@@ -106,8 +108,6 @@ func play() -> void:
 	# only then the profile's "done": a quit between the two writes must
 	# leave the ending to replay, never "done" with no finale or credits.
 	SaveManager.save_game()
-	if credits_due and not Homeward.beat_done(CREDITS_DUE):
-		(Homeward.state()["beats"] as Array).append(CREDITS_DUE)
 	Homeward.save()
 	Audio.music_sting("level_up")
 	if credits_due:
