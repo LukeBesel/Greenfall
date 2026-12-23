@@ -27,6 +27,9 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	song.set("mail", mail)
 	(mail.get("parts") as Dictionary)["song"] = song
 	host.add_child(song)
+	var sea: Node3D = (load("res://planet/planets/tidewell/sea_life.gd") as GDScript).new()
+	sea.set("grove", grove)
+	host.add_child(sea)
 	if DevHooks.has("tw-finish"):  # dev: plays the 100% film (tools/tw_finish_preview.gd)
 		host.add_child((load("res://tools/tw_finish_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-answer"):  # dev: the end of the story (tools/tw_answer_preview.gd)
@@ -41,6 +44,8 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 		host.add_child((load("res://tools/tw_outer_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-song"):  # dev: plays the song under the water (tools/tw_song_preview.gd)
 		host.add_child((load("res://tools/tw_song_preview.gd") as GDScript).new())
+	if DevHooks.has("tw-fauna"):  # dev: the animals at several bases (tools/tw_fauna_look.gd)
+		host.add_child((load("res://tools/tw_fauna_look.gd") as GDScript).new())
 	return node
 
 

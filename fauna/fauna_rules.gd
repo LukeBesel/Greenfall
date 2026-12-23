@@ -163,8 +163,8 @@ static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> b
 	if not in_region(d, regs) or not time_ok(d, night) or planet_clean < float(d.get("min_planet", 0.0)):
 		return false
 	var where: String = str(d.get("where", "land"))
-	if where == "district":
-		return false  # handled per district
+	if where in ["district", "own"]:
+		return false  # handled per district; "own": the planet's own code puts it somewhere (Tidewell's sea)
 	if on_clean_night(d, ctx, regs, night):
 		return true
 	var lv: Array = d.get("levels", [0, 5])

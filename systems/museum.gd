@@ -890,11 +890,16 @@ static func case_slots(kind: String, w: float, d: float, scope: String = "") -> 
 			_shelve(out, ids.filter(func(id: String) -> bool: return not MuseumSmall.is_photo(id)), w, d, 1.0)
 			# The photos hang on the back wall, either side of the records.
 			var photos: Array = ids.filter(MuseumSmall.is_photo)
+			# Four to a row while there is room; the more there are, the smaller they hang.
+			var small: float = 1.0
+			while int(2.33 / (0.58 * small)) * int((MuseumHall.WALL_H - 1.2) / (0.46 * small)) * 2 < photos.size():
+				small -= 0.02
+			var cols: int = int(2.33 / (0.58 * small))
 			for i: int in photos.size():
 				var side: float = -1.0 if i % 2 == 0 else 1.0
 				var k: int = int(i / 2.0)
-				var at := Vector3(side * (5.05 + (k % 4) * 0.58), 1.32 + int(k / 4.0) * 0.46, -d + MuseumHall.WALL_T + 0.02)
-				out.append({"id": photos[i], "at": Transform3D(Basis(), at), "room": Vector3.ZERO})
+				var at := Vector3(side * (4.76 + (k % cols + 0.5) * 0.58 * small), 1.09 + (int(k / float(cols)) + 0.5) * 0.46 * small, -d + MuseumHall.WALL_T + 0.02)
+				out.append({"id": photos[i], "at": Transform3D(Basis.from_scale(Vector3.ONE * small), at), "room": Vector3.ZERO})
 		"cds":
 			var ids: Array[String] = cd_ids(scope)
 			var lines: int = clampi(ceili(ids.size() / 16.0), 1 if ids.size() <= 6 else 2, 4)

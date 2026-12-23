@@ -136,7 +136,7 @@ static func build(id: String) -> Mesh:
 ## into one rigged ArrayMesh for the MultiMesh path, so they animate like the procedural ones.
 const PARTS: String = "res://art/models/fauna/%s_parts.glb"
 const PART_IDS: Dictionary = {"BODY": 0, "LEG_FL": 1, "LEG_FR": 2, "LEG_BL": 3, "LEG_BR": 4, "HEAD": 5, "TAIL": 6,
-	"WING_L": 7, "WING_R": 8, "FLEX": 9, "WINGTIP_L": 10, "WINGTIP_R": 11, "HIND": 12, "FRONT": 13}
+	"WING_L": 7, "WING_R": 8, "FLEX": 9, "WINGTIP_L": 10, "WINGTIP_R": 11, "HIND": 12, "FRONT": 13, "HEAVE": 14}
 
 
 static func sculpted(id: String) -> Mesh:

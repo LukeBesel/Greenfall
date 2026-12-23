@@ -31,10 +31,11 @@ extends Node3D
 
 enum St { IDLE, WALK, GRAZE, SIT, GROOM, SLEEP, FOLLOW, FLEE, FLY, PECK, PET, BASK, SWIM, SOAR, LEAVE, PERCH, TUCK }  # [wildlife] TUCK: a mossback in its shell
 ## [fauna2] Share of each species that likes a perch (lamp posts, roof crowns, trees) over the ground.
-const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25}
+const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25, "cormorant": 0.95, "pelican": 0.3}
 
 const CAT_NAMES: Array[String] = ["Biscuit", "Pixel", "Mochi", "Rivet", "Clover", "Sprocket", "Juniper", "Nimbus", "Pepper", "Tofu"]
 const UPDATE_FAR: float = 32.0
+const TIDE := preload("res://fauna/planets/tidewell_life.gd")
 const IN_VIEW_M: float = 30.0  # _in_view looks no further than this
 ## An animal in view but this far from the camera takes every 2nd frame while it stands, sits, eats
 ## or walks slowly: a sparrow's step there is about a pixel. Anything quick keeps every frame.
@@ -490,7 +491,7 @@ func _hex_c(h: int) -> Vector3:
 
 ## The lake surface (flat: HexField.WATER_Y).
 func _water_y(p: Vector3) -> float:
-	return _ground_y(p) + (HexField.WATER_Y - 0.06) if _globe else HexField.WATER_Y
+	return _ground_y(p) - SphereWater.BELOW_LAND if _globe else HexField.WATER_Y  # (it was 0.33 m over the globe's water: swimmers hung in the air)
 
 
 func _w(p: Vector3) -> Vector3:
@@ -1545,6 +1546,8 @@ func _update(a: Animal, dt: float) -> void:
 	# Dev: hold a posed animal still for screenshots.
 	if a.hold:
 		_hold_pose(a, dt)
+		return
+	if a.sp in TIDE.OWN and TIDE.update(self, a, dt):  # Tidewell's cormorants, flamingos, pelicans, crabs
 		return
 	if a.state == St.LEAVE:
 		_update_leave(a, dt)
@@ -2777,6 +2780,8 @@ func _hold_pose(a: Animal, dt: float) -> void:
 # --- Drawing -----------------------------------------------------------------------------------
 
 func _model_for(a: Animal) -> String:
+	if a.sp in TIDE.OWN and TIDE.model(a) != "":
+		return TIDE.model(a)
 	match a.kind:
 		"cat":
 			match a.state:
