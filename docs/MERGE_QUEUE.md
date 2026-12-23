@@ -1,6 +1,6 @@
 # Merge queue: which pull request waits on what
 
-Kept by the thread "Get finished work into the game". Last changed 23 Dec 2026, 20:15 UTC. GitHub is right where the two differ.
+Kept by the thread "Get finished work into the game". Last changed 23 Dec 2026, 20:25 UTC. GitHub is right where the two differ.
 
 Only the lead pushes `team/lead` and builds the apps. Batches are put together and tested before that. Each batch holds the one before it.
 
@@ -30,8 +30,8 @@ Clashes were tried against twenty-four on 23 Dec, 19:50 UTC. "Texts" means the f
 2. **PR 329, `team/words-late`** (the newest texts read once more), no clash. **PR 328, `team/faster-tests`** (a walk that is cut off now fails, the longest walk takes half the time): clash in `tools/check_exit.sh`, keep the new groups of both sides; not tested as a whole set.
 3. **Chapters with a pull request, no clash with twenty-four:** PR 333 `team/ochre` (six side moments, contains every `team/ochre-m-*` branch, 14 test files pass; goals and translations still to come), PRs 326 and 327 `team/anvil-chapters`, `-2` (327 needs 326), PRs 330, 331, 332 `team/rime-night`, `-lake`, `-hall`. They may clash with each other in the planet's route and texts. Check the JSON of Anvil and Rime after each one.
 4. **No clash, small, one shared base each:** `team/base-wake`, `team/planet-weather`, `team/anvil-fun`, `team/clean-marks`, `team/new-sounds`, `team/looks-ways`, `team/looks-ways-tidewell`, `team/looks-ways-rime`, `team/looks-ways-anvil`, `team/looks-ways-ochre`. Wait for their threads to call them finished.
-5. **PR 296, `team/late-goals`** (big things to buy late). No clash. Its prices are placeholders until its thread has set them.
-6. **`team/tidewell-review`** (fixes to the later chapters). Clashes in grove_run, island_jobs and song_run under `planet/planets/tidewell/`: the batch made song_run and grove_run step aside when no boat can sail, and that must survive.
+5. **PR 296, `team/late-goals`** (big things to buy late). No clash. Its prices are placeholders until its thread has set them. PR 334 `team/late-models` has models for it that the game doesn't use yet.
+6. **PR 336, `team/tidewell-fixes`** (longer whale song, old saves, faults of the later chapters; contains `team/tidewell-review`) and **PR 335, `team/flashback-ochre`** (two small fixes to Ochre's old TVs). No clash: 336 is built on twenty-four. Both can go in before everything else.
 7. **`team/planet-animals`, then `-verdance` and `-tidewell`.** Clashes: `core/planet_files.gd` and its test (keep the entries of both sides), and Tidewell's `hooks.gd`.
 8. **`team/planet-finishes`.** Clash: texts only.
 9. **More for Ochre and Rime without a pull request:** `team/ochre-fun`, `team/rime-long`, `team/rime-jobs`. Clashes: texts, `tools/words/ready.json` (keep both sides by key), Rime's `planet.json` and `route.json`. Twenty-four has the new leave rule (share plus `rime_exit`): keep that step last before the way on.
