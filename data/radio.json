@@ -3,8 +3,8 @@
   "songs": [
     {"id": "verdance_sprout", "name": "Sprout Step", "desc": "Kalimba and bells, the first green on Verdance."},
     {"id": "verdance_sweep", "name": "Clean Sweep", "desc": "Marimba and a four-on-the-floor kick: cleaning music.", "hint": "Clean 10 hexes", "cond": {"type": "stat", "key": "hexes_cleaned", "target": 10}},
-    {"id": "ochre_sunbaked", "name": "Sunbaked", "desc": "A sunny marimba hook over a lute ostinato.", "hint": "Land on Ochre", "cond": {"type": "planet_seen", "key": "ochre", "target": 1}},
-    {"id": "ochre_caravan", "name": "Dune Caravan", "desc": "A winding pluck line over a loping frame drum.", "hint": "A base on Ochre at level 3", "cond": {"type": "planet_level", "key": "ochre", "target": 3}},
+    {"id": "ochre_sunbaked", "name": "Sunbaked", "desc": "A sunny marimba tune over a looping lute.", "hint": "Land on Ochre", "cond": {"type": "planet_seen", "key": "ochre", "target": 1}},
+    {"id": "ochre_caravan", "name": "Dune Caravan", "desc": "A winding plucked tune over a loping frame drum.", "hint": "A base on Ochre at level 3", "cond": {"type": "planet_level", "key": "ochre", "target": 3}},
     {"id": "ochre_mirage", "name": "Mirage", "desc": "Kalimba and bells shimmering in the heat.", "hint": "A base on Ochre at level 5", "cond": {"type": "planet_level", "key": "ochre", "target": 5}},
     {"id": "tidewell_tradewinds", "name": "Tradewinds", "desc": "Steel pans skipping over the waves.", "hint": "Land on Tidewell", "cond": {"type": "planet_seen", "key": "tidewell", "target": 1}},
     {"id": "tidewell_tidepools", "name": "Tidepools", "desc": "A harp melody over rolling arpeggios.", "hint": "A base on Tidewell at level 3", "cond": {"type": "planet_level", "key": "tidewell", "target": 3}},

@@ -40,7 +40,7 @@
     {"id": "heat_core", "name": "Heat Core", "planet": "anvil", "at": 0.25, "desc": "Verdance needs Anvil's forge heat for its final 3%."}
   ],
   "relics": {
-    "ochre_glass": {"name": "Ochre Sun-Glass", "desc": "Slag fused clear by the dune winds. It holds a little of Ochre's light."},
+    "ochre_glass": {"name": "Ochre Sun-Glass", "desc": "Slag fused clear by the two suns. It holds a little of Ochre's light."},
     "tidewell_pearl": {"name": "Tidewell Pearl", "desc": "The first pearl grown in Tidewell's sea in two hundred years."},
     "rime_core": {"name": "Rime Heart-Ice", "desc": "A core sample from the thawed lakes, still faintly warm."},
     "anvil_ingot": {"name": "Anvil Ingot", "desc": "The foundry's last ingot, recast as a plain ring with a seed stamped in it."}
@@ -56,7 +56,7 @@
     "verdance_lights": {"kind": "log", "title": "Lights on the Wend", "body": "Lumi,\n\nI checked the old recording of your landing. The only light on the Wend was the little blue one under your pod. This morning the river was full of lights. They were every window on both banks, upside down in the water.\n\nI’m keeping mine on until you get here.\n\n— WREN"},
     "ochre_arrive": {"kind": "memo", "header": "M I N E   O F F I C E   ·   I N T E R N A L", "title": "Site closure notice, Ochre Open Pit 1", "body": "OCHRE OPEN PIT 1: CLOSED\n\nOre grade below threshold. All extraction ends at shift change.\nRemaining equipment: abandon in place (removal not cost-effective).\nWaste rock, slag and packaging: leave on site.\nResidents: none of our concern; contracts expired.\n\nThank you for your years of service.\n— Mine Office"},
     "ochre_half": {"kind": "log", "title": "Haul truck log, unit OH-7", "body": "DAY 1,904\nLoad 41 to the slag dunes.\nDAY 1,905\nNo orders.\nDAY 1,906\nNo orders.\nDAY 3,000\nStill parked. The wind keeps burying my wheels. A lizard lives under my bumper now. I have named it Load 42."},
-    "ochre_restored": {"kind": "note", "title": "Chalk on a pit wall", "body": "[In big careful letters, on the old benches of the pit:]\n\nTHE GREEN CAME BACK.\n\n[Underneath, smaller, in WREN's handwriting font:] One down, Lumi. Four to go."},
+    "ochre_restored": {"kind": "note", "title": "Chalk on a pit wall", "body": "[In big careful letters, on the old benches of the pit:]\n\nTHE GREEN CAME BACK.\n\n[Underneath, smaller, in WREN's handwriting font:] I saw it from here, Lumi."},
     "tidewell_arrive": {"kind": "memo", "header": "M I N E   O F F I C E   ·   I N T E R N A L", "title": "Dredging schedule, final revision", "body": "TIDEWELL SEABED OPERATIONS\n\nNodules recovered: 100%.\nReef and kelp beds: 'overburden', removed.\nSilt plumes: within acceptable limits (limits revised).\nIsland towns: notified by post.\n\nNext quarter: none. Tidewell is closed for business."},
     "tidewell_half": {"kind": "voicemail", "title": "Harbour radio, on a loop", "body": "...this is Tidewell harbour, still broadcasting. The water's gone grey and the fish have gone quiet. If anyone hears this, we planted mangroves along the north quay before we left. Check on them for us? They were only little..."},
     "tidewell_restored": {"kind": "letter", "title": "A message in a bottle", "body": "To whoever finds this,\n\nThe sea used to be so green you could see it from the hill. Grandad said it would come back if someone gave it a reason.\n\nThank you for being the reason.\n\n— Pim, age 9, Tidewell"},

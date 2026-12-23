@@ -12,7 +12,7 @@
       "id": "fallen_wheel",
       "title": "The Fallen Wheel",
       "starts_at": "hub_fly_2",
-      "line": "The big wheel fell the day the mine closed. It can still turn.",
+      "line": "The big wheel fell the day the mine closed. Let's set it grinding.",
       "done": "The Bucket Wheel is turning again."
     },
     {
@@ -40,7 +40,7 @@
       "id": "load_42",
       "title": "Load 42",
       "starts_at": "rocket_tier_3",
-      "line": "One haul truck never left. Its tank is still full.",
+      "line": "One haul truck never left. He is still on the clock.",
       "done": "OH-7's fuel is aboard, and the depot runs on the suns."
     },
     {
@@ -54,7 +54,7 @@
       "id": "lamp_line",
       "title": "The lamp line",
       "starts_at": "ochre_lamp_1",
-      "line": "One job left on Sam's list, Lumi. The lamps along the haul roads.",
+      "line": "Sam left one job unfinished, Lumi. The lamps along the haul roads.",
       "done": "The high roads are lit, from the depot to Bench Cut."
     },
     {
@@ -75,7 +75,7 @@
       "id": "whole_pit",
       "title": "The whole pit",
       "starts_at": "ochre_pct_20",
-      "line": "The crews can hold Ochre now. Every hex from here is a gift.",
+      "line": "The crews can hold Ochre now. I would still like to see it green.",
       "done": "Ochre is clean. The spring runs across the pit."
     }
   ]

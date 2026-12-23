@@ -90,7 +90,7 @@
       "set": {
         "title": "Last shift",
         "body": "We dug the first pit here. Then the second, then the ninth. They told us the mirrors would make enough glass for a city. Mostly they made money.\n\nIf anyone comes after us, the shift board is by the north ramp. Every tag on it went home. I checked.\n\nSam, B shift",
-        "done": "Sam's things are safe on the shelf."
+        "done": "Sam's things are on the shelf. His tag came home too."
       },
       "treasures": [
         {
@@ -101,7 +101,7 @@
           "reveal": "clean",
           "name": "Sam's Lunch Tin",
           "note": "Sam Okafor, B shift. If you eat my sandwich I will know.",
-          "hint": "Under the trash near Ochre's first base."
+          "hint": "Under the trash near Old Haul Depot."
         },
         {
           "id": "shift_tally",
@@ -111,7 +111,7 @@
           "reveal": "clean",
           "name": "Shift Tally",
           "note": "Hang it on the board going down, take it off coming up. That's how they know you're out.",
-          "hint": "Under the trash at Ochre's second base."
+          "hint": "Under the trash at the Fallen Wheel."
         },
         {
           "id": "dust_goggles",
@@ -121,7 +121,7 @@
           "reveal": "clean",
           "name": "Dust Goggles",
           "note": "Second sun's up at ten. Don't look at either of them.",
-          "hint": "Under the trash at Ochre's third base."
+          "hint": "Under the trash at Spring Terraces."
         }
       ]
     },
