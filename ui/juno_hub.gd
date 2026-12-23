@@ -7,19 +7,19 @@ extends CanvasLayer
 ## Each page is its own screen, in its own file. This only opens, swaps and closes them, and keeps
 ## the bar over them. A screen opened at its machine (the radio, the Locker) comes without the bar.
 ## A scan, the lens, photo mode and Garden Mode need the whole screen: their tabs start them and
-## the bar goes. The button also ends the lens view.
+## the bar goes. The button also ends the lens view. "Call vehicle" brings the hover-sled to Lumi.
 
 const ACTION: String = "open_juno"
 const GOALS: String = "open_goals"
 # l10n:begin
 const PAGES: Array[Array] = [
 	["robots", "Robots"], ["goals", "Goals"], ["music", "Music"], ["codex", "Codex"],
-	["upgrades", "Upgrades"], ["map", "Map"], ["scan", "Scan"], ["lens", "Lens"],
+	["upgrades", "Upgrades"], ["map", "Map"], ["vehicle", "Call vehicle"], ["scan", "Scan"], ["lens", "Lens"],
 	["photo", "Photo"], ["garden", "Garden"],
 ]
 # l10n:end
 ## Tabs that hand the screen over; never the page the button comes back to.
-const MODES: Array[String] = ["scan", "lens", "photo", "garden"]
+const MODES: Array[String] = ["vehicle", "scan", "lens", "photo", "garden"]
 const BAR_TOP: float = 12.0
 const BAR_H: float = 44.0
 const TRIGGER_ON: float = 0.5
@@ -153,6 +153,8 @@ func _has(id: String) -> bool:
 			return Glim.is_found() and _upgrades() != null
 		"scan":
 			return Glim.is_found() and GlimDirector.of(world) != null
+		"vehicle":  # only while a hover-sled is owned and was left behind (player/sled_call.gd)
+			return SledCall.usable(world)
 		"photo":
 			return CameraBot.available() and not StoryScene.busy(world)
 		"garden":
@@ -312,6 +314,9 @@ func _showing(id: String) -> bool:
 
 func _start_mode(id: String) -> void:
 	match id:
+		"vehicle":
+			if SledCall.call_here(world):
+				EventBus.toast.emit(tr("Juno called the hover-sled."), "info")
 		"scan":
 			GlimDirector.of(world).ask_scan()
 		"lens":

@@ -53,7 +53,7 @@ Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside t
 | Action | Keyboard / mouse | Controller |
 |---|---|---|
 | Move | WASD | Left stick |
-| Hover boost | Hold Shift while moving | Hold left stick click while moving |
+| Hover boost | Double-tap W and keep it down, or hold Shift | Hold left stick click while moving |
 | Look | Mouse | Right stick |
 | Scoop junk (tractor beam) | Hold Left mouse / X | Right trigger |
 | Jump (hold for the full hop, tap for a small one) | Space | A (when there is nothing to use) |

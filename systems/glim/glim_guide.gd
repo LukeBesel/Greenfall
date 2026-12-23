@@ -489,6 +489,8 @@ func _walk_line(ob: Objectives, d: Dictionary, town: String, touch: bool) -> Str
 			or p.sphere_motor.boost_mult <= 1.0 or p.thermal.reset_left > 0.0 or p._cubing > 0.0 \
 			or ob.walk_left_m(d) <= float(JourneyGround.cfg().get("sea_seen_m", 420.0)):
 		return usual
+	if not pad and PromptGlyph.double_tap() != "":
+		return tr("This way to %s. Double-tap [%s] to boost.") % [town, Settings.glyph("move_forward")]
 	var key := Settings.glyph("boost")
 	if action is InputEventJoypadButton and action.button_index in [JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK]:
 		return tr("This way to %s. Click and hold [%s] to boost.") % [town, key]

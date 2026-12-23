@@ -313,7 +313,7 @@ func test_the_tabs_fit_every_window_and_language() -> void:
 	var hub_level: Variant = GameState.world.get("hub_level", 1)
 	GameState.world["hub_level"] = 5
 	var hub := _hub()
-	assert_eq(hub.pages().size(), JunoHub.PAGES.size(), "every tab at once")
+	assert_eq(hub.pages().size(), JunoHub.PAGES.size() - 1, "every tab but the sled's")
 	var pad := Settings.last_input_pad
 	var language := TranslationServer.get_locale()
 	hub.open("map")
@@ -322,6 +322,7 @@ func test_the_tabs_fit_every_window_and_language() -> void:
 		for on_pad: bool in [false, true]:
 			Settings.last_input_pad = on_pad
 			hub._refresh()
+			hub._tabs["vehicle"].visible = true
 			hub._fit(853.0 - 24.0)
 			await get_tree().process_frame
 			assert_lte(hub._bar.get_combined_minimum_size().x, 853.0 - 24.0, "%s, UI scale 1.5" % code)

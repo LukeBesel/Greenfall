@@ -31,8 +31,8 @@ func _ready() -> void:
 	_readout.theme = HudReadable.theme()
 	_readout.position = Vector2(60, 50)
 	_root.add_child(_readout)
-	var leave := PromptLabel.new(tr("%s  close") % "{open_juno}", 13)
-	leave.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 50)
+	var leave := PromptLabel.new(tr("%s  close") % "{open_juno}", 14, UITheme.CREAM)
+	leave.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 96)  # under the compass
 	leave.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_root.add_child(leave)
 	_root.visible = false

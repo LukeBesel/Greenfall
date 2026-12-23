@@ -708,7 +708,7 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:473 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:484 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -786,7 +786,7 @@ msgstr ""
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr ""
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2470 systems/glim/glim_guide.gd:506
+#: planet/bellford/bellford.gd:360 story/objectives.gd:2470 systems/glim/glim_guide.gd:508
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr ""
 
@@ -1031,39 +1031,39 @@ msgstr ""
 msgid "%s  ·  the %s"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:213
+#: planet/sites/orbit_sites.gd:224
 msgid "The rocket is in flight."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:245 tools/walk_opening_garden.gd:740
+#: planet/sites/orbit_sites.gd:256 tools/walk_opening_garden.gd:740
 msgid "Bases awake: %d of %d"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:248
+#: planet/sites/orbit_sites.gd:259
 msgid "You can fly with what you have."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:304
+#: planet/sites/orbit_sites.gd:315
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:309
+#: planet/sites/orbit_sites.gd:320
 msgid "E   Rocket: choose where to fly"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:397
+#: planet/sites/orbit_sites.gd:408
 msgid "HOME"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:397 planet/sites/orbit_sites.gd:452 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:408 planet/sites/orbit_sites.gd:463 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:399 story/objectives.gd:1601
+#: planet/sites/orbit_sites.gd:410 story/objectives.gd:1601
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:472 ui/globe_view.gd:546 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:483 ui/globe_view.gd:546 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr ""
 
@@ -1153,75 +1153,75 @@ msgstr ""
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr ""
 
-#: player/patch.gd:436
+#: player/patch.gd:438
 msgid "Lumi is back in the yard."
 msgstr ""
 
-#: player/patch.gd:659
+#: player/patch.gd:661
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr ""
 
-#: player/patch.gd:874
+#: player/patch.gd:882
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr ""
 
-#: player/patch.gd:875
+#: player/patch.gd:883
 msgid "No seeds yet. Keep cleaning."
 msgstr ""
 
-#: player/patch.gd:922 player/patch.gd:950
+#: player/patch.gd:930 player/patch.gd:958
 msgid "Out of seeds. Blooming plants drop more."
 msgstr ""
 
-#: player/patch.gd:929
+#: player/patch.gd:937
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr ""
 
-#: player/patch.gd:933
+#: player/patch.gd:941
 msgid "Watering can is empty. Refill at the base."
 msgstr ""
 
-#: player/patch.gd:952
+#: player/patch.gd:960
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr ""
 
-#: player/patch.gd:954
+#: player/patch.gd:962
 msgid "Something is growing here already. Try a free spot."
 msgstr ""
 
-#: player/patch.gd:955
+#: player/patch.gd:963
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr ""
 
-#: player/patch.gd:956
+#: player/patch.gd:964
 msgid "Seeds need soil, not road or the pad."
 msgstr ""
 
-#: player/patch.gd:1327
+#: player/patch.gd:1335
 msgid "Your chest is empty. Pick up some trash first."
 msgstr ""
 
-#: player/patch.gd:1389 ui/objective_card.gd:835
+#: player/patch.gd:1397 ui/objective_card.gd:835
 msgid "PERFECT BALE  %s"
 msgstr ""
 
-#: player/patch.gd:1391
+#: player/patch.gd:1399
 msgid "OVERSTUFFED  %s"
 msgstr ""
 
-#: player/patch.gd:1393
+#: player/patch.gd:1401
 msgid "PURE  %s"
 msgstr ""
 
-#: player/patch.gd:1397 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1405 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr ""
 
-#: player/patch.gd:1398 ui/lens_overlay.gd:68
+#: player/patch.gd:1406 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr ""
 
-#: player/patch.gd:1605
+#: player/patch.gd:1613
 msgid "Found: %s"
 msgstr ""
 
@@ -1337,7 +1337,27 @@ msgstr ""
 msgid "Look up"
 msgstr ""
 
-#: player/vehicle.gd:176
+#: player/sled_call.gd:56
+msgid "No hover-sled yet. Buy one at the workbench."
+msgstr ""
+
+#: player/sled_call.gd:58
+msgid "You are riding it."
+msgstr ""
+
+#: player/sled_call.gd:60
+msgid "The hover-sled is on its way."
+msgstr ""
+
+#: player/sled_call.gd:62
+msgid "Not now."
+msgstr ""
+
+#: player/sled_call.gd:65
+msgid "The hover-sled is right here."
+msgstr ""
+
+#: player/vehicle.gd:188
 msgid "Ride the hover-sled"
 msgstr ""
 
@@ -2681,11 +2701,11 @@ msgstr ""
 msgid "Bales carried"
 msgstr ""
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:922 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:924 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr ""
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:939
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:941
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr ""
 
@@ -2781,8 +2801,8 @@ msgstr ""
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr ""
 
-#: story/objectives.gd:731 systems/glim/glim_guide.gd:419 systems/glim/glim_guide.gd:719
-#: systems/glim/glim_guide.gd:911
+#: story/objectives.gd:731 systems/glim/glim_guide.gd:419 systems/glim/glim_guide.gd:721
+#: systems/glim/glim_guide.gd:913
 msgid "Add a Haul Bug here to sell the crew’s bales."
 msgstr ""
 
@@ -2905,7 +2925,7 @@ msgstr ""
 msgid "Build the Request Board to earn cubes."
 msgstr ""
 
-#: story/objectives.gd:1138 systems/glim/glim_guide.gd:751
+#: story/objectives.gd:1138 systems/glim/glim_guide.gd:753
 msgid "I'll watch the crew. You can upgrade %s at the bench."
 msgstr ""
 
@@ -2930,7 +2950,7 @@ msgid "Release %s"
 msgstr ""
 
 #: story/objectives.gd:1633 story/survey_route.gd:203 story/survey_route.gd:210
-#: systems/glim/glim_guide.gd:694 ui/system_map.gd:919
+#: systems/glim/glim_guide.gd:696 ui/system_map.gd:919
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr ""
 
@@ -4540,6 +4560,10 @@ msgstr ""
 msgid "LOCKER"
 msgstr ""
 
+#: systems/camp/sled_post.gd:81
+msgid "E   call the hover-sled"
+msgstr ""
+
 #: systems/camp/yard_builds.gd:98
 msgid "Repair the workbench first."
 msgstr ""
@@ -4653,8 +4677,8 @@ msgid "Scan %d times with Juno"
 msgstr ""
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:441 ui/key_hints.gd:17 ui/key_hints.gd:20
-#: ui/key_hints.gd:28 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
+#: ui/juno_hub.gd:446 ui/key_hints.gd:18 ui/key_hints.gd:21
+#: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr ""
 
@@ -4750,179 +4774,183 @@ msgstr ""
 msgid "This way to %s. I'll stay close."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:494
+#: systems/glim/glim_guide.gd:493
+msgid "This way to %s. Double-tap [%s] to boost."
+msgstr ""
+
+#: systems/glim/glim_guide.gd:496
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:495
+#: systems/glim/glim_guide.gd:497
 msgid "This way to %s. Hold [%s] to boost."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:503
+#: systems/glim/glim_guide.gd:505
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:508 ui/list_detail.gd:916
+#: systems/glim/glim_guide.gd:510 ui/list_detail.gd:916
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:515
+#: systems/glim/glim_guide.gd:517
 msgid "Follow my light to the east bank."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:517
+#: systems/glim/glim_guide.gd:519
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:519
+#: systems/glim/glim_guide.gd:521
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:521
+#: systems/glim/glim_guide.gd:523
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:534
+#: systems/glim/glim_guide.gd:536
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:554
+#: systems/glim/glim_guide.gd:556
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:568
+#: systems/glim/glim_guide.gd:570
 msgid "I checked twice, Lumi. We cleared the streets in all ten towns!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:570
+#: systems/glim/glim_guide.gd:572
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:610
+#: systems/glim/glim_guide.gd:612
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:612
+#: systems/glim/glim_guide.gd:614
 msgid "The Bot Bay is ready. Let's make our first helper!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:614
+#: systems/glim/glim_guide.gd:616
 msgid "Look at it go! Let's clear three hexes together."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:614
+#: systems/glim/glim_guide.gd:616
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:619
+#: systems/glim/glim_guide.gd:621
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:621 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:623 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear five hexes. I'll count the crew's, too."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:631
+#: systems/glim/glim_guide.gd:633
 msgid "Your tools came along. Sell bales at the scale for %d%% more %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:633
+#: systems/glim/glim_guide.gd:635
 msgid "Your tools came along, Lumi. Sell bales at the scale for %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:635
+#: systems/glim/glim_guide.gd:637
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:638
+#: systems/glim/glim_guide.gd:640
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:640
+#: systems/glim/glim_guide.gd:642
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:676
+#: systems/glim/glim_guide.gd:678
 msgid "Press bales for our Haul Bug. Its sales will help fund %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:680 systems/glim/glim_guide.gd:746
+#: systems/glim/glim_guide.gd:682 systems/glim/glim_guide.gd:748
 msgid "For %s, a Bot Bay and Haul Bug can sell our bales here."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:681
+#: systems/glim/glim_guide.gd:683
 msgid "Bales pay more now! Scoop the marked hex and sell at the scale to fund %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:689
+#: systems/glim/glim_guide.gd:691
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:691
+#: systems/glim/glim_guide.gd:693
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:693
+#: systems/glim/glim_guide.gd:695
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:731
+#: systems/glim/glim_guide.gd:733
 msgid "Help the crew clear the yard for the crane."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:733
+#: systems/glim/glim_guide.gd:735
 msgid "Help the crew clear the streets below the mast."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:735
+#: systems/glim/glim_guide.gd:737
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:737
+#: systems/glim/glim_guide.gd:739
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:747
+#: systems/glim/glim_guide.gd:749
 msgid "Clear the hexes around the %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:749
+#: systems/glim/glim_guide.gd:751
 msgid "The crew can help us clear the rest of this patch."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:753
+#: systems/glim/glim_guide.gd:755
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:755
+#: systems/glim/glim_guide.gd:757
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:757
+#: systems/glim/glim_guide.gd:759
 msgid "Let's clear a spot for our crew at %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:763
+#: systems/glim/glim_guide.gd:765
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:765
+#: systems/glim/glim_guide.gd:767
 msgid "This outpost needs repairs. Follow me!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:767
+#: systems/glim/glim_guide.gd:769
 msgid "I've marked a spot for the %s."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:771
+#: systems/glim/glim_guide.gd:773
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr ""
 
-#: systems/glim/glim_guide.gd:776
+#: systems/glim/glim_guide.gd:778
 msgid "Wake the Windpump and every bale sells for %s× as much!"
 msgstr ""
 
-#: systems/glim/glim_guide.gd:778
+#: systems/glim/glim_guide.gd:780
 msgid "Time to wake the %s. Right this way!"
 msgstr ""
 
@@ -5444,7 +5472,7 @@ msgstr ""
 msgid "This base"
 msgstr ""
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:441 ui/key_hints.gd:123
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:446 ui/key_hints.gd:124
 #: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:989
 #: ui/tunes_picker.gd:327 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -6650,7 +6678,7 @@ msgstr ""
 msgid "Music"
 msgstr ""
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:444
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:449
 #: ui/lens_overlay.gd:34
 msgid "%s  close"
 msgstr ""
@@ -6906,7 +6934,11 @@ msgstr ""
 msgid "+%d XP"
 msgstr ""
 
-#: ui/hotbar.gd:396
+#: ui/hotbar.gd:399
+msgid "BOOST %d%%"
+msgstr ""
+
+#: ui/hotbar.gd:402
 msgid "CORE %d%%"
 msgstr ""
 
@@ -7054,6 +7086,10 @@ msgstr ""
 msgid "Upgrades"
 msgstr ""
 
+#: ui/juno_hub.gd:17
+msgid "Call vehicle"
+msgstr ""
+
 #: ui/juno_hub.gd:17 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 msgid "Lens"
 msgstr ""
@@ -7062,35 +7098,39 @@ msgstr ""
 msgid "Garden"
 msgstr ""
 
-#: ui/key_hints.gd:19
+#: ui/juno_hub.gd:319
+msgid "Juno called the hover-sled."
+msgstr ""
+
+#: ui/key_hints.gd:20
 msgid "press bale"
 msgstr ""
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "map"
 msgstr ""
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "goals"
 msgstr ""
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "scoop"
 msgstr ""
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "use"
 msgstr ""
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "move"
 msgstr ""
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "boost"
 msgstr ""
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:30
 msgid "jump"
 msgstr ""
 
@@ -8109,9 +8149,14 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: ui/prompt_glyph.gd:74
+#: ui/prompt_glyph.gd:78
 msgctxt "key"
 msgid "Arrows"
+msgstr ""
+
+#: ui/prompt_glyph.gd:91
+msgctxt "key"
+msgid "double-tap %s"
 msgstr ""
 
 #: ui/record_controls.gd:38
@@ -10141,6 +10186,14 @@ msgstr ""
 
 #: data/camp.json:builds.nursery.desc
 msgid "A walled lawn with flower beds where retired robots tend the garden and lend your crew a hand."
+msgstr ""
+
+#: data/camp.json:builds.sled_post.name
+msgid "Sled Post"
+msgstr ""
+
+#: data/camp.json:builds.sled_post.desc
+msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
 msgstr ""
 
 #: data/camp.json:builds.bot_bay.desc data/workbench.json:tiers[1].desc
@@ -18955,6 +19008,18 @@ msgstr ""
 
 #: data/upgrades.json:upgrades[tread_speed].desc
 msgid "Lumi rolls faster."
+msgstr ""
+
+#: data/upgrades.json:upgrades[boost_cell].name
+msgid "Boost Cell"
+msgstr ""
+
+#: data/upgrades.json:upgrades[boost_cell].desc
+msgid "A bigger boost charge. Lumi boosts for longer before it runs out."
+msgstr ""
+
+#: data/upgrades.json:upgrades[boost_cell].unit
+msgid " s"
 msgstr ""
 
 #: data/upgrades.json:upgrades[carry_stack].name

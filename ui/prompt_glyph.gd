@@ -9,8 +9,8 @@ extends Control
 ## text it sits in (`px`), centred on that text's cap middle (so it reads on the baseline of a
 ## Label of the same size beside it) and snapped to whole pixels. `dim` greys it (the action can't
 ## be done right now).
-## Pseudo-actions: "@move" (WASD / left stick), "@look" (mouse / right stick), "@dpad";
-## "#N" is raw controller button N (for screens that read buttons directly).
+## Pseudo-actions: "@move" (WASD / left stick), "@look" (mouse / right stick), "@dpad",
+## "@boost" (double-tap W / the boost button); "#N" is raw controller button N (for screens that read buttons directly).
 
 ## Cap height / em of the UI font (Open Sans SemiBold, measured: 0.714).
 const CAP: float = 0.714
@@ -66,6 +66,10 @@ static func spec_for(p_action: String, use_pad: bool) -> Dictionary:
 		"@move":
 			return {"shape": "stick", "text": "L", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
 				else {"shape": "key", "text": move_keys(), "color": UITheme.CREAM, "dir": Vector2.ZERO}
+		"@boost":
+			if not use_pad and double_tap() != "":
+				return {"shape": "key", "text": double_tap(), "color": UITheme.CREAM, "dir": Vector2.ZERO}
+			return spec_for("boost", use_pad)
 		"@look":
 			return {"shape": "stick", "text": "R", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
 				else {"shape": "mouse", "button": "", "text": "", "color": UITheme.CREAM, "dir": Vector2.ZERO}
@@ -80,6 +84,11 @@ static func spec_for(p_action: String, use_pad: bool) -> Dictionary:
 	if ev == null:
 		return {"shape": "key", "text": "—", "color": UITheme.CREAM, "dir": Vector2.ZERO}
 	return PadGlyphs.badge(ev)
+
+
+## The boost on a keyboard: the forward key twice (SphereInput). "" when forward is not on a key.
+static func double_tap() -> String:
+	return TranslationServer.translate("double-tap %s", "key") % Settings.event_label(Settings.binding("move_forward", false)) if Settings.binding("move_forward", false) is InputEventKey else ""
 
 
 ## The four move keys as one cap ("WASD", "ZQSD" on AZERTY, a rebinding's own keys).

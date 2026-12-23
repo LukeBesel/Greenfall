@@ -709,7 +709,7 @@ msgstr "JUNTOS FLORECEMOS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUZ  AGUA  VIDA"
 
-#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:473 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:484 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -787,7 +787,7 @@ msgstr "Hay piezas del cohete en ambas orillas. Empieza en este lado del Wend."
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "Cruza el puente, Lumi. Tu equipo puede traer las pacas de vuelta."
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2470 systems/glim/glim_guide.gd:506
+#: planet/bellford/bellford.gd:360 story/objectives.gd:2470 systems/glim/glim_guide.gd:508
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "Deja la basura pesada al equipo o compra Fuerza de elevación II en el banco de trabajo."
 
@@ -1032,39 +1032,39 @@ msgstr "%s · Zonas de bases · %s%% limpio"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:213
+#: planet/sites/orbit_sites.gd:224
 msgid "The rocket is in flight."
 msgstr "El cohete está en vuelo."
 
-#: planet/sites/orbit_sites.gd:245 tools/walk_opening_garden.gd:740
+#: planet/sites/orbit_sites.gd:256 tools/walk_opening_garden.gd:740
 msgid "Bases awake: %d of %d"
 msgstr "Bases despiertas: %d de %d"
 
-#: planet/sites/orbit_sites.gd:248
+#: planet/sites/orbit_sites.gd:259
 msgid "You can fly with what you have."
 msgstr "Puedes volar con lo que tienes."
 
-#: planet/sites/orbit_sites.gd:304
+#: planet/sites/orbit_sites.gd:315
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "Cohete: averiado. Para repararlo, despierta: %s"
 
-#: planet/sites/orbit_sites.gd:309
+#: planet/sites/orbit_sites.gd:320
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Cohete: elige adónde volar"
 
-#: planet/sites/orbit_sites.gd:397
+#: planet/sites/orbit_sites.gd:408
 msgid "HOME"
 msgstr "CASA"
 
-#: planet/sites/orbit_sites.gd:397 planet/sites/orbit_sites.gd:452 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:408 planet/sites/orbit_sites.gd:463 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr "PRÓXIMA PARADA"
 
-#: planet/sites/orbit_sites.gd:399 story/objectives.gd:1601
+#: planet/sites/orbit_sites.gd:410 story/objectives.gd:1601
 msgid "Upgrade the rocket first"
 msgstr "Primero mejora el cohete"
 
-#: planet/sites/orbit_sites.gd:472 ui/globe_view.gd:546 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:483 ui/globe_view.gd:546 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr "Lugar: %s"
 
@@ -1158,75 +1158,75 @@ msgstr "+1 SEMILLA"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "Una semilla vieja y seca, aún sellada en su cáscara. La basura esconde algunas."
 
-#: player/patch.gd:436
+#: player/patch.gd:438
 msgid "Lumi is back in the yard."
 msgstr "Lumi está de vuelta en el patio."
 
-#: player/patch.gd:659
+#: player/patch.gd:661
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi no sabe nadar. Con los Jets flotantes del banco de trabajo flota sobre los lagos."
 
-#: player/patch.gd:874
+#: player/patch.gd:882
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Primero recoge la lata de semillas: sigue el rayo hasta el invernadero."
 
-#: player/patch.gd:875
+#: player/patch.gd:883
 msgid "No seeds yet. Keep cleaning."
 msgstr "Aún no hay semillas. Sigue limpiando."
 
-#: player/patch.gd:922 player/patch.gd:950
+#: player/patch.gd:930 player/patch.gd:958
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Sin semillas. Las plantas en flor dan más."
 
-#: player/patch.gd:929
+#: player/patch.gd:937
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Primero planta: pulsa  {tool_plant}  para la semilla"
 
-#: player/patch.gd:933
+#: player/patch.gd:941
 msgid "Watering can is empty. Refill at the base."
 msgstr "Regadera vacía. Rellénala en la base."
 
-#: player/patch.gd:952
+#: player/patch.gd:960
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Limpia primero este hexágono. Las semillas necesitan suelo limpio."
 
-#: player/patch.gd:954
+#: player/patch.gd:962
 msgid "Something is growing here already. Try a free spot."
 msgstr "Aquí ya está creciendo algo. Prueba en un sitio libre."
 
-#: player/patch.gd:955
+#: player/patch.gd:963
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Las semillas necesitan tierra, no carretera ni plataforma. Prueba en los bancales del invernadero."
 
-#: player/patch.gd:956
+#: player/patch.gd:964
 msgid "Seeds need soil, not road or the pad."
 msgstr "Las semillas necesitan tierra, no carretera ni plataforma."
 
-#: player/patch.gd:1327
+#: player/patch.gd:1335
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Tu cofre está vacío. Recoge antes algo de basura."
 
-#: player/patch.gd:1389 ui/objective_card.gd:835
+#: player/patch.gd:1397 ui/objective_card.gd:835
 msgid "PERFECT BALE  %s"
 msgstr "PACA PERFECTA  %s"
 
-#: player/patch.gd:1391
+#: player/patch.gd:1399
 msgid "OVERSTUFFED  %s"
 msgstr "REPLETA  %s"
 
-#: player/patch.gd:1393
+#: player/patch.gd:1401
 msgid "PURE  %s"
 msgstr "PURA  %s"
 
-#: player/patch.gd:1397 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1405 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "RACHA"
 
-#: player/patch.gd:1398 ui/lens_overlay.gd:68
+#: player/patch.gd:1406 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "PACA LISTA"
 
-#: player/patch.gd:1605
+#: player/patch.gd:1613
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -1342,7 +1342,27 @@ msgstr "Mirar a la derecha"
 msgid "Look up"
 msgstr "Mirar arriba"
 
-#: player/vehicle.gd:176
+#: player/sled_call.gd:56
+msgid "No hover-sled yet. Buy one at the workbench."
+msgstr "Aún no hay trineo flotante. Compra uno en el banco de trabajo."
+
+#: player/sled_call.gd:58
+msgid "You are riding it."
+msgstr "Ya vas montado en él."
+
+#: player/sled_call.gd:60
+msgid "The hover-sled is on its way."
+msgstr "El trineo flotante está en camino."
+
+#: player/sled_call.gd:62
+msgid "Not now."
+msgstr "Ahora no."
+
+#: player/sled_call.gd:65
+msgid "The hover-sled is right here."
+msgstr "El trineo flotante está aquí mismo."
+
+#: player/vehicle.gd:188
 msgid "Ride the hover-sled"
 msgstr "Sube al trineo flotante"
 
@@ -2695,11 +2715,11 @@ msgstr " m/s"
 msgid "Bales carried"
 msgstr "Pacas por viaje"
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:922 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:924 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "Velocidad de recogida"
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:939
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:941
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "Prueba «%s» en la Bahía de robots. Acelera a todos los Scoopie."
 
@@ -2795,8 +2815,8 @@ msgstr "Vende pacas en la báscula para ganar %s."
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "Vuela a %s. Abre Mejoras en el banco de trabajo."
 
-#: story/objectives.gd:731 systems/glim/glim_guide.gd:419 systems/glim/glim_guide.gd:719
-#: systems/glim/glim_guide.gd:911
+#: story/objectives.gd:731 systems/glim/glim_guide.gd:419 systems/glim/glim_guide.gd:721
+#: systems/glim/glim_guide.gd:913
 msgid "Add a Haul Bug here to sell the crew’s bales."
 msgstr "Construye aquí un Haul Bug para vender las pacas del equipo."
 
@@ -2919,7 +2939,7 @@ msgstr "Vende pacas llenas para pagar el motor Orbital."
 msgid "Build the Request Board to earn cubes."
 msgstr "Construye el tablón de encargos para ganar cubos."
 
-#: story/objectives.gd:1138 systems/glim/glim_guide.gd:751
+#: story/objectives.gd:1138 systems/glim/glim_guide.gd:753
 msgid "I'll watch the crew. You can upgrade %s at the bench."
 msgstr "Yo vigilo al equipo. Puedes mejorar «%s» en el banco de trabajo."
 
@@ -2944,7 +2964,7 @@ msgid "Release %s"
 msgstr "Activar %s"
 
 #: story/objectives.gd:1633 story/survey_route.gd:203 story/survey_route.gd:210
-#: systems/glim/glim_guide.gd:694 ui/system_map.gd:919
+#: systems/glim/glim_guide.gd:696 ui/system_map.gd:919
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "Próxima parada, %s. Elige el destino en el cohete."
 
@@ -4554,6 +4574,10 @@ msgstr "Una sala con un pedestal para todo lo que Lumi encontró, para quien ven
 msgid "LOCKER"
 msgstr "TAQUILLA"
 
+#: systems/camp/sled_post.gd:81
+msgid "E   call the hover-sled"
+msgstr "E   llamar al trineo flotante"
+
 #: systems/camp/yard_builds.gd:98
 msgid "Repair the workbench first."
 msgstr "Primero repara el banco de trabajo."
@@ -4667,8 +4691,8 @@ msgid "Scan %d times with Juno"
 msgstr "Escanea %d veces con Juno"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:441 ui/key_hints.gd:17 ui/key_hints.gd:20
-#: ui/key_hints.gd:28 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
+#: ui/juno_hub.gd:446 ui/key_hints.gd:18 ui/key_hints.gd:21
+#: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
 
@@ -4764,179 +4788,183 @@ msgstr "¡Scoopie hizo una paca! Pulsa [%s] a su lado y llévala a la báscula."
 msgid "This way to %s. I'll stay close."
 msgstr "Por aquí se va a %s. Me quedo a tu lado."
 
-#: systems/glim/glim_guide.gd:494
+#: systems/glim/glim_guide.gd:493
+msgid "This way to %s. Double-tap [%s] to boost."
+msgstr "%s, por aquí. Pulsa [%s] dos veces seguidas para acelerar."
+
+#: systems/glim/glim_guide.gd:496
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr "%s, por aquí. Mantén pulsado el stick [%s] para acelerar."
 
-#: systems/glim/glim_guide.gd:495
+#: systems/glim/glim_guide.gd:497
 msgid "This way to %s. Hold [%s] to boost."
 msgstr "%s, por aquí. Mantén [%s] para acelerar."
 
-#: systems/glim/glim_guide.gd:503
+#: systems/glim/glim_guide.gd:505
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "Más pueblos necesitan suministros. Mejoremos el cohete en el banco de trabajo."
 
-#: systems/glim/glim_guide.gd:508 ui/list_detail.gd:916
+#: systems/glim/glim_guide.gd:510 ui/list_detail.gd:916
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "Con Tamaño de pala II recoges hasta tres objetos a la vez."
 
-#: systems/glim/glim_guide.gd:515
+#: systems/glim/glim_guide.gd:517
 msgid "Follow my light to the east bank."
 msgstr "Sigue mi luz hasta la orilla este."
 
-#: systems/glim/glim_guide.gd:517
+#: systems/glim/glim_guide.gd:519
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr "Ayuda al equipo a limpiar la orilla este para conseguir piezas del cohete."
 
-#: systems/glim/glim_guide.gd:519
+#: systems/glim/glim_guide.gd:521
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr "Repara este puesto por %s para acortar el viaje."
 
-#: systems/glim/glim_guide.gd:521
+#: systems/glim/glim_guide.gd:523
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr "Limpia esta orilla para conseguir piezas del cohete. Te alumbraré el camino."
 
-#: systems/glim/glim_guide.gd:534
+#: systems/glim/glim_guide.gd:536
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr "Elige %s en el cohete. ¡Esta vez viajo dentro!"
 
-#: systems/glim/glim_guide.gd:554
+#: systems/glim/glim_guide.gd:556
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
 msgstr "Sigue limpiando o vuela a {base}. Despierta la base para ganar {reward}."
 
-#: systems/glim/glim_guide.gd:568
+#: systems/glim/glim_guide.gd:570
 msgid "I checked twice, Lumi. We cleared the streets in all ten towns!"
 msgstr "Lo comprobé dos veces, Lumi. ¡Limpiamos las calles de las diez ciudades!"
 
-#: systems/glim/glim_guide.gd:570
+#: systems/glim/glim_guide.gd:572
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr "¡Las diez ciudades están limpias, Lumi! Con el taladro de Ochre superaremos el 68%."
 
-#: systems/glim/glim_guide.gd:610
+#: systems/glim/glim_guide.gd:612
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr "Construyamos una bahía de robots en el banco de trabajo. Me vendría bien ayuda."
 
-#: systems/glim/glim_guide.gd:612
+#: systems/glim/glim_guide.gd:614
 msgid "The Bot Bay is ready. Let's make our first helper!"
 msgstr "Ya está lista la bahía de robots. ¡Hagamos nuestro primer ayudante!"
 
-#: systems/glim/glim_guide.gd:614
+#: systems/glim/glim_guide.gd:616
 msgid "Look at it go! Let's clear three hexes together."
 msgstr "¡Mira cómo trabaja! Vamos a limpiar tres hexágonos juntos."
 
-#: systems/glim/glim_guide.gd:614
+#: systems/glim/glim_guide.gd:616
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr "Vamos a limpiar tres hexágonos. Lo que limpie Scoopie también cuenta."
 
-#: systems/glim/glim_guide.gd:619
+#: systems/glim/glim_guide.gd:621
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr "Lleva las pacas del equipo mientras limpia el siguiente hexágono."
 
-#: systems/glim/glim_guide.gd:621 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:623 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear five hexes. I'll count the crew's, too."
 msgstr "Vamos a limpiar cinco hexágonos. También contaré los del equipo."
 
-#: systems/glim/glim_guide.gd:631
+#: systems/glim/glim_guide.gd:633
 msgid "Your tools came along. Sell bales at the scale for %d%% more %s."
 msgstr "Trajimos tus herramientas. Vende pacas en la báscula para ganar un %d%% más de %s."
 
-#: systems/glim/glim_guide.gd:633
+#: systems/glim/glim_guide.gd:635
 msgid "Your tools came along, Lumi. Sell bales at the scale for %s."
 msgstr "Trajimos tus herramientas, Lumi. Vende pacas en la báscula para ganar %s."
 
-#: systems/glim/glim_guide.gd:635
+#: systems/glim/glim_guide.gd:637
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr "Tres hexágonos, Lumi. Veamos adónde llevan esas huellas."
 
-#: systems/glim/glim_guide.gd:638
+#: systems/glim/glim_guide.gd:640
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr "¡Encontramos la bobina! Construye el cohete en la plataforma de la Calle de los Jardines."
 
-#: systems/glim/glim_guide.gd:640
+#: systems/glim/glim_guide.gd:642
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr "Construye nuestro cohete en la plataforma marcada de la Calle de los Jardines."
 
-#: systems/glim/glim_guide.gd:676
+#: systems/glim/glim_guide.gd:678
 msgid "Press bales for our Haul Bug. Its sales will help fund %s."
 msgstr "Prensa pacas para nuestro Haul Bug. Con las ventas ahorraremos para %s."
 
-#: systems/glim/glim_guide.gd:680 systems/glim/glim_guide.gd:746
+#: systems/glim/glim_guide.gd:682 systems/glim/glim_guide.gd:748
 msgid "For %s, a Bot Bay and Haul Bug can sell our bales here."
 msgstr "Por %s podemos montar una Bahía de robots y un Haul Bug para vender las pacas aquí."
 
-#: systems/glim/glim_guide.gd:681
+#: systems/glim/glim_guide.gd:683
 msgid "Bales pay more now! Scoop the marked hex and sell at the scale to fund %s."
 msgstr "¡Ahora pagan más por las pacas! Limpia el hexágono marcado y véndelas en la báscula para ahorrar para %s."
 
-#: systems/glim/glim_guide.gd:689
+#: systems/glim/glim_guide.gd:691
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr "Elige %s en el cohete. Necesitamos esa carta estelar."
 
-#: systems/glim/glim_guide.gd:691
+#: systems/glim/glim_guide.gd:693
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr "Vuela a %s. La Noria tiene una pila de combustible."
 
-#: systems/glim/glim_guide.gd:693
+#: systems/glim/glim_guide.gd:695
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "Vuela a %s por los propulsores. ¡Venzamos a la gravedad!"
 
-#: systems/glim/glim_guide.gd:731
+#: systems/glim/glim_guide.gd:733
 msgid "Help the crew clear the yard for the crane."
 msgstr "Ayuda al equipo a despejar el patio para la grúa."
 
-#: systems/glim/glim_guide.gd:733
+#: systems/glim/glim_guide.gd:735
 msgid "Help the crew clear the streets below the mast."
 msgstr "Ayuda al equipo a limpiar las calles al pie del mástil."
 
-#: systems/glim/glim_guide.gd:735
+#: systems/glim/glim_guide.gd:737
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "Ayudemos al equipo. ¡Quiero ver girar esa noria!"
 
-#: systems/glim/glim_guide.gd:737
+#: systems/glim/glim_guide.gd:739
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "¡Seis equipos! Limpiemos los últimos hexágonos para conseguir los propulsores."
 
-#: systems/glim/glim_guide.gd:747
+#: systems/glim/glim_guide.gd:749
 msgid "Clear the hexes around the %s."
 msgstr "Limpia los hexágonos de alrededor: %s."
 
-#: systems/glim/glim_guide.gd:749
+#: systems/glim/glim_guide.gd:751
 msgid "The crew can help us clear the rest of this patch."
 msgstr "El equipo puede ayudarnos a limpiar el resto de esta zona."
 
-#: systems/glim/glim_guide.gd:753
+#: systems/glim/glim_guide.gd:755
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "¡Veo la bomba de viento de la Calle de los Jardines! Limpia un hexágono para el equipo."
 
-#: systems/glim/glim_guide.gd:755
+#: systems/glim/glim_guide.gd:757
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "Sigo contigo, Lumi. Limpia un hexágono para el equipo de reparación."
 
-#: systems/glim/glim_guide.gd:757
+#: systems/glim/glim_guide.gd:759
 msgid "Let's clear a spot for our crew at %s."
 msgstr "Hagamos sitio para el equipo en %s."
 
-#: systems/glim/glim_guide.gd:763
+#: systems/glim/glim_guide.gd:765
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "Limpiemos el hexágono marcado para poder reparar el puesto."
 
-#: systems/glim/glim_guide.gd:765
+#: systems/glim/glim_guide.gd:767
 msgid "This outpost needs repairs. Follow me!"
 msgstr "Hay que reparar este puesto. ¡Sígueme!"
 
-#: systems/glim/glim_guide.gd:767
+#: systems/glim/glim_guide.gd:769
 msgid "I've marked a spot for the %s."
 msgstr "Aquí hay sitio para construir %s. Ya lo marqué."
 
-#: systems/glim/glim_guide.gd:771
+#: systems/glim/glim_guide.gd:773
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "Despierta la grúa. Vamos a poner esas placas en el cohete."
 
-#: systems/glim/glim_guide.gd:776
+#: systems/glim/glim_guide.gd:778
 msgid "Wake the Windpump and every bale sells for %s× as much!"
 msgstr "¡Despierta la Bomba de viento y cada paca valdrá %s veces lo de ahora!"
 
-#: systems/glim/glim_guide.gd:778
+#: systems/glim/glim_guide.gd:780
 msgid "Time to wake the %s. Right this way!"
 msgstr "Es hora de despertar: %s. ¡Por aquí!"
 
@@ -5458,7 +5486,7 @@ msgstr "Tras la mejora, faltarán %s para cubrir la reserva."
 msgid "This base"
 msgstr "Esta base"
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:441 ui/key_hints.gd:123
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:446 ui/key_hints.gd:124
 #: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:989
 #: ui/tunes_picker.gd:327 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -6667,7 +6695,7 @@ msgstr "robot farolillo"
 msgid "Music"
 msgstr "Música"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:444
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:449
 #: ui/lens_overlay.gd:34
 msgid "%s  close"
 msgstr "%s  cerrar"
@@ -6923,7 +6951,11 @@ msgstr "PLANTAR"
 msgid "+%d XP"
 msgstr "+%d PX"
 
-#: ui/hotbar.gd:396
+#: ui/hotbar.gd:399
+msgid "BOOST %d%%"
+msgstr "TURBO %d%%"
+
+#: ui/hotbar.gd:402
 msgid "CORE %d%%"
 msgstr "NÚCLEO %d%%"
 
@@ -7073,6 +7105,10 @@ msgstr "%s   banco de trabajo"
 msgid "Upgrades"
 msgstr "Mejoras"
 
+#: ui/juno_hub.gd:17
+msgid "Call vehicle"
+msgstr "Llamar vehículo"
+
 #: ui/juno_hub.gd:17 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 msgid "Lens"
 msgstr "Lente"
@@ -7081,35 +7117,39 @@ msgstr "Lente"
 msgid "Garden"
 msgstr "Jardín"
 
-#: ui/key_hints.gd:19
+#: ui/juno_hub.gd:319
+msgid "Juno called the hover-sled."
+msgstr "Juno ha llamado al trineo flotante."
+
+#: ui/key_hints.gd:20
 msgid "press bale"
 msgstr "prensar paca"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "map"
 msgstr "mapa"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "goals"
 msgstr "objetivos"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "scoop"
 msgstr "recoger"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "use"
 msgstr "usar"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "move"
 msgstr "mover"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "boost"
 msgstr "turbo"
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:30
 msgid "jump"
 msgstr "saltar"
 
@@ -8134,10 +8174,15 @@ msgstr "RENOMBRAR PERFIL"
 msgid "Save"
 msgstr "Guardar"
 
-#: ui/prompt_glyph.gd:74
+#: ui/prompt_glyph.gd:78
 msgctxt "key"
 msgid "Arrows"
 msgstr "Flechas"
+
+#: ui/prompt_glyph.gd:91
+msgctxt "key"
+msgid "double-tap %s"
+msgstr "2x %s"
 
 #: ui/record_controls.gd:38
 msgid "Previous track"
@@ -10185,6 +10230,14 @@ msgstr "Vivero de robots"
 #: data/camp.json:builds.nursery.desc
 msgid "A walled lawn with flower beds where retired robots tend the garden and lend your crew a hand."
 msgstr "Un césped con muros y parterres donde los robots jubilados cuidan el jardín y echan una mano a tu equipo."
+
+#: data/camp.json:builds.sled_post.name
+msgid "Sled Post"
+msgstr "Poste del trineo"
+
+#: data/camp.json:builds.sled_post.desc
+msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+msgstr "Un poste de llamada junto a la plataforma del cohete. Pulsa su botón y el trineo flotante que dejaste en algún sitio vuelve volando al patio."
 
 #: data/camp.json:builds.bot_bay.desc data/workbench.json:tiers[1].desc
 msgid "A robot workshop in the yard. Walk up to it to build robots."
@@ -19241,6 +19294,18 @@ msgstr "Velocidad de orugas"
 msgid "Lumi rolls faster."
 msgstr "Lumi rueda más rápido."
 
+#: data/upgrades.json:upgrades[boost_cell].name
+msgid "Boost Cell"
+msgstr "Celda de turbo"
+
+#: data/upgrades.json:upgrades[boost_cell].desc
+msgid "A bigger boost charge. Lumi boosts for longer before it runs out."
+msgstr "Una carga de turbo mayor. Lumi mantiene el turbo más tiempo antes de agotarla."
+
+#: data/upgrades.json:upgrades[boost_cell].unit
+msgid " s"
+msgstr " s"
+
 #: data/upgrades.json:upgrades[carry_stack].name
 msgid "Carry Stack"
 msgstr "Pila de carga"
@@ -20886,6 +20951,555 @@ msgstr "Tidewell al 30%"
 
 #~ msgid "tools"
 #~ msgstr "herramientas"
+
+#~ msgid "Lumi and Juno's chats"
+#~ msgstr "Charlas de Lumi y Juno"
+
+#~ msgid "Now and then they share a thought. Just for fun."
+#~ msgstr "De vez en cuando comparten una idea. Solo por diversión."
+
+#~ msgid "Nine boots so far. All left."
+#~ msgstr "Van nueve botas. Todas izquierdas."
+
+#~ msgid "So the right ones got away."
+#~ msgstr "Entonces las derechas escaparon."
+
+#~ msgid "Good for them."
+#~ msgstr "Bien por ellas."
+
+#~ msgid "Someone threw away eleven bottles of cleaner."
+#~ msgstr "Alguien tiró once botellas de limpiador."
+
+#~ msgid "Empty?"
+#~ msgstr "¿Vacías?"
+
+#~ msgid "Full."
+#~ msgstr "Llenas."
+
+#~ msgid "That explains a lot."
+#~ msgstr "Eso explica muchas cosas."
+
+#~ msgid "I don't have feet. Why do I keep finding shoes?"
+#~ msgstr "No tengo pies. ¿Por qué no paro de encontrar zapatos?"
+
+#~ msgid "I was built to water seedlings. Nobody mentioned sofas."
+#~ msgstr "Me construyeron para regar plantitas. Nadie habló de sofás."
+
+#~ msgid "A fridge. Don't open it. Don't open it."
+#~ msgstr "Una nevera. No la abras. No la abras."
+
+#~ msgid "I opened it."
+#~ msgstr "La abrí."
+
+#~ msgid "I've mapped everything within ten metres."
+#~ msgstr "Tengo en el mapa todo lo que hay a diez metros."
+
+#~ msgid "What's at eleven?"
+#~ msgstr "¿Y a once?"
+
+#~ msgid "Trash. But that's a guess."
+#~ msgstr "Basura. Pero lo digo a ojo."
+
+#~ msgid "You know you rode inside the pod?"
+#~ msgstr "¿Sabes que tú viajaste dentro de la cápsula?"
+
+#~ msgid "Yes."
+#~ msgstr "Sí."
+
+#~ msgid "I rode on the outside."
+#~ msgstr "Yo viajé por fuera."
+
+#~ msgid "You never mentioned it."
+#~ msgstr "Nunca lo mencionaste."
+
+#~ msgid "I'm mentioning it."
+#~ msgstr "Lo estoy mencionando."
+
+#~ msgid "I counted all the trash we have left."
+#~ msgstr "Conté toda la basura que nos queda."
+
+#~ msgid "And?"
+#~ msgstr "¿Y?"
+
+#~ msgid "Let's talk about something else."
+#~ msgstr "Hablemos de otra cosa."
+
+#~ msgid "What's the plan for today?"
+#~ msgstr "¿Qué toca hoy?"
+
+#~ msgid "Pick it up."
+#~ msgstr "Recogerla."
+
+#~ msgid "And tomorrow?"
+#~ msgstr "¿Y mañana?"
+
+#~ msgid "Pick up the rest."
+#~ msgstr "Recoger el resto."
+
+#~ msgid "You're humming again."
+#~ msgstr "Estás tarareando otra vez."
+
+#~ msgid "I'm not."
+#~ msgstr "Qué va."
+
+#~ msgid "It's the chorus now."
+#~ msgstr "Ahora viene el estribillo."
+
+#~ msgid "There's a crumb in my chest. I can feel it rolling."
+#~ msgstr "Tengo una miga en el cofre. La noto rodar."
+
+#~ msgid "Do you ever just think about bins?"
+#~ msgstr "¿A veces piensas en contenedores, sin más?"
+
+#~ msgid "Every day."
+#~ msgstr "Todos los días."
+
+#~ msgid "Good. I thought it was only me."
+#~ msgstr "Menos mal. Creía que era el único."
+
+#~ msgid "What will you do when it's all clean?"
+#~ msgstr "¿Qué harás cuando todo esté limpio?"
+
+#~ msgid "Sit down."
+#~ msgstr "Sentarme."
+
+#~ msgid "You can't sit down."
+#~ msgstr "No puedes sentarte."
+
+#~ msgid "I'll have time to learn."
+#~ msgstr "Tendré tiempo para aprender."
+
+#~ msgid "I carry things too, you know."
+#~ msgstr "Yo también llevo algo, ¿sabes?"
+
+#~ msgid "What do you carry?"
+#~ msgstr "¿Qué llevas?"
+
+#~ msgid "Morale."
+#~ msgstr "La alegría."
+
+#~ msgid "I know a short cut."
+#~ msgstr "Conozco un atajo."
+
+#~ msgid "You said that last time."
+#~ msgstr "Eso dijiste la última vez."
+
+#~ msgid "It was short. It just went somewhere else."
+#~ msgstr "Corto era. Solo que iba a otro sitio."
+
+#~ msgid "There was a street under here."
+#~ msgstr "Aquí debajo había una calle."
+
+#~ msgid "There's a street under all of it."
+#~ msgstr "Hay una calle debajo de todo esto."
+
+#~ msgid "I'm starting to suspect a city."
+#~ msgstr "Empiezo a sospechar que es una ciudad."
+
+#~ msgid "A pigeon looked at our clean street and moved in."
+#~ msgstr "Una paloma vio nuestra calle limpia y se mudó aquí."
+
+#~ msgid "Did it say thank you?"
+#~ msgstr "¿Dio las gracias?"
+
+#~ msgid "Yes. On your head."
+#~ msgstr "Sí. En tu cabeza."
+
+#~ msgid "What does a full chest feel like?"
+#~ msgstr "¿Qué se siente con el cofre lleno?"
+
+#~ msgid "Heavy. And a bit fizzy."
+#~ msgstr "Pesa. Y burbujea un poco."
+
+#~ msgid "That's the batteries."
+#~ msgstr "Son las pilas."
+
+#~ msgid "That microwave still has someone's soup in it."
+#~ msgstr "En ese microondas todavía hay sopa."
+
+#~ msgid "Is it still good?"
+#~ msgstr "¿Sigue buena?"
+
+#~ msgid "It waved at me."
+#~ msgstr "Me saludó con la mano."
+
+#~ msgid "This laptop wants to install some updates."
+#~ msgstr "Este portátil quiere instalar actualizaciones."
+
+#~ msgid "How many?"
+#~ msgstr "¿Cuántas?"
+
+#~ msgid "All of them."
+#~ msgstr "Todas."
+
+#~ msgid "I have to stop giving the tyres names."
+#~ msgstr "Tengo que dejar de ponerles nombre a los neumáticos."
+
+#~ msgid "Goodbye, Gerald."
+#~ msgstr "Adiós, Gerardo."
+
+#~ msgid "Someone kicked this and went home for dinner."
+#~ msgstr "Alguien chutó esto y se fue a cenar a casa."
+
+#~ msgid "It must be my turn by now."
+#~ msgstr "Ya me debe de tocar a mí."
+
+#~ msgid "This says 'best before', and then it's rubbed off."
+#~ msgstr "Pone «consumir antes de», y el resto está borrado."
+
+#~ msgid "Before what?"
+#~ msgstr "¿Antes de qué?"
+
+#~ msgid "Before us, I think."
+#~ msgstr "De nosotros, creo."
+
+#~ msgid "All these bottles, and not one message."
+#~ msgstr "Tantas botellas y ni un mensaje."
+
+#~ msgid "This one has a spider in it."
+#~ msgstr "En esta hay una araña."
+
+#~ msgid "Did it write anything?"
+#~ msgstr "¿Escribió algo?"
+
+#~ msgid "The box says 'this way up'."
+#~ msgstr "La caja dice «este lado arriba»."
+
+#~ msgid "It's upside down."
+#~ msgstr "Está al revés."
+
+#~ msgid "Or we are. The box sounds very sure."
+#~ msgstr "O lo estamos nosotros. La caja suena muy segura."
+
+#~ msgid "Gardening gloves! Now I only need a garden. And hands."
+#~ msgstr "¡Guantes de jardín! Ya solo me falta un jardín. Y manos."
+
+#~ msgid "I found a nice spoon."
+#~ msgstr "Encontré una cuchara bonita."
+
+#~ msgid "That's trash."
+#~ msgstr "Eso es basura."
+
+#~ msgid "It's a nice spoon."
+#~ msgstr "Es una cuchara bonita."
+
+#~ msgid "Keep the spoon."
+#~ msgstr "Quédate la cuchara."
+
+#~ msgid "Don't be afraid of the dark. I'm a lantern."
+#~ msgstr "No tengas miedo de la oscuridad. Soy un farol."
+
+#~ msgid "I'm not afraid."
+#~ msgstr "No tengo miedo."
+
+#~ msgid "I'll stay close anyway. For you."
+#~ msgstr "Me quedo cerca de todos modos. Por ti."
+
+#~ msgid "Something moved over there."
+#~ msgstr "Algo se movió por ahí."
+
+#~ msgid "It's a bag."
+#~ msgstr "Es una bolsa."
+
+#~ msgid "It looked at me."
+#~ msgstr "Me miró."
+
+#~ msgid "Then say good evening."
+#~ msgstr "Pues dale las buenas noches."
+
+#~ msgid "Do you think WREN can see us from up there?"
+#~ msgstr "¿Crees que WREN nos ve desde ahí arriba?"
+
+#~ msgid "He sees everything."
+#~ msgstr "Lo ve todo."
+
+#~ msgid "Then you should know there's jam on your face."
+#~ msgstr "Entonces te aviso: tienes mermelada en la cara."
+
+#~ msgid "Are we resting or thinking?"
+#~ msgstr "¿Estamos descansando o pensando?"
+
+#~ msgid "Which one looks better?"
+#~ msgstr "¿Qué queda mejor?"
+
+#~ msgid "Thinking."
+#~ msgstr "Pensar."
+
+#~ msgid "Then we're thinking."
+#~ msgstr "Entonces estamos pensando."
+
+#~ msgid "Take your time. The trash isn't going anywhere."
+#~ msgstr "Tómate tu tiempo. La basura no se va a ir."
+
+#~ msgid "That's the whole problem."
+#~ msgstr "Ese es justo el problema."
+
+#~ msgid "If I stand still long enough, something might grow on me."
+#~ msgstr "Si me quedo quieto mucho rato, a lo mejor me crece algo encima."
+
+#~ msgid "Don't mind me. I'm supervising."
+#~ msgstr "Sigan, sigan. Estoy supervisando."
+
+#~ msgid "The crew works faster when you look busy."
+#~ msgstr "El equipo va más rápido cuando pareces ocupado."
+
+#~ msgid "I am busy."
+#~ msgstr "Estoy ocupado."
+
+#~ msgid "I said look."
+#~ msgstr "Dije «pareces»."
+
+#~ msgid "This song makes me want to sweep."
+#~ msgstr "Esta canción me da ganas de barrer."
+
+#~ msgid "You don't have a broom."
+#~ msgstr "No tienes escoba."
+
+#~ msgid "Don't ruin it."
+#~ msgstr "No lo estropees."
+
+#~ msgid "My fin is moving by itself."
+#~ msgstr "La aleta se me mueve sola."
+
+#~ msgid "That's called dancing."
+#~ msgstr "Eso se llama bailar."
+
+#~ msgid "Should I get it fixed?"
+#~ msgstr "¿Hay que arreglarlo?"
+
+#~ msgid "Never."
+#~ msgstr "Nunca."
+
+#~ msgid "Scoopie made a bale, then just stood there looking at it."
+#~ msgstr "Scoopie hizo una paca y se quedó ahí mirándola."
+
+#~ msgid "I do that."
+#~ msgstr "Yo también hago eso."
+
+#~ msgid "The Haul Bug beeps when it backs up."
+#~ msgstr "El Haul Bug pita cuando da marcha atrás."
+
+#~ msgid "That's for safety."
+#~ msgstr "Es por seguridad."
+
+#~ msgid "It was going forwards."
+#~ msgstr "Iba hacia delante."
+
+#~ msgid "The new robot hasn't stopped since we switched it on."
+#~ msgstr "El robot nuevo no ha parado desde que lo encendimos."
+
+#~ msgid "Should we tell it about evenings?"
+#~ msgstr "¿Le contamos que existen las tardes libres?"
+
+#~ msgid "This one's clean!"
+#~ msgstr "¡Este ya está limpio!"
+
+#~ msgid "Don't touch it."
+#~ msgstr "No lo toques."
+
+#~ msgid "I'm floating."
+#~ msgstr "Estoy flotando."
+
+#~ msgid "Float higher."
+#~ msgstr "Flota más alto."
+
+#~ msgid "Look at those corners."
+#~ msgstr "Mira qué esquinas."
+
+#~ msgid "A minute ago that was a toaster."
+#~ msgstr "Hace un minuto eso era una tostadora."
+
+#~ msgid "Now it's a toaster with corners."
+#~ msgstr "Ahora es una tostadora con esquinas."
+
+#~ msgid "New upgrade! Do you feel different?"
+#~ msgstr "¡Una mejora nueva! ¿Te notas distinto?"
+
+#~ msgid "Taller."
+#~ msgstr "Más alto."
+
+#~ msgid "You're not taller."
+#~ msgstr "No eres más alto."
+
+#~ msgid "I feel taller."
+#~ msgstr "Me siento más alto."
+
+#~ msgid "What are you jumping for?"
+#~ msgstr "¿Para qué saltas?"
+
+#~ msgid "Practice."
+#~ msgstr "Para practicar."
+
+#~ msgid "Practice for what?"
+#~ msgstr "¿Para practicar qué?"
+
+#~ msgid "Jumping."
+#~ msgstr "Saltos."
+
+#~ msgid "You had your eyes shut the whole flight."
+#~ msgstr "Llevaste los ojos cerrados todo el vuelo."
+
+#~ msgid "I was checking the insides."
+#~ msgstr "Me estaba revisando por dentro."
+
+#~ msgid "To be fair, the rocket did go up."
+#~ msgstr "Seamos justos: el cohete subió."
+
+#~ msgid "And then?"
+#~ msgstr "¿Y luego?"
+
+#~ msgid "I only said up."
+#~ msgstr "Yo solo dije que subió."
+
+#~ msgid "Good landing."
+#~ msgstr "Buen aterrizaje."
+
+#~ msgid "We crashed."
+#~ msgstr "Nos estrellamos."
+
+#~ msgid "And look how well we stopped."
+#~ msgstr "Y mira qué bien frenamos."
+
+#~ msgid "The rain washed me. I'm clean!"
+#~ msgstr "La lluvia me lavó. ¡Estoy limpio!"
+
+#~ msgid "Give it a minute."
+#~ msgstr "Espera un minuto."
+
+#~ msgid "Does wet trash count double?"
+#~ msgstr "¿La basura mojada cuenta doble?"
+
+#~ msgid "Only when you lift it."
+#~ msgstr "Solo al levantarla."
+
+#~ msgid "Do robots get hiccups from eating too fast?"
+#~ msgstr "¿A los robots les da hipo por comer muy rápido?"
+
+#~ msgid "Robots don't eat."
+#~ msgstr "Los robots no comen."
+
+#~ msgid "You eat all day."
+#~ msgstr "Tú comes todo el día."
+
+#~ msgid "That duck has been on guard for three hundred years."
+#~ msgstr "Ese pato lleva trescientos años de guardia."
+
+#~ msgid "Has it reported anything?"
+#~ msgstr "¿Ha informado de algo?"
+
+#~ msgid "Only us."
+#~ msgstr "Solo de nosotros."
+
+#~ msgid "They saluted. Do I outrank a gnome?"
+#~ msgstr "Me saludaron. ¿Tengo más rango que un gnomo?"
+
+#~ msgid "You outrank four of them."
+#~ msgstr "Que cuatro de ellos."
+
+#~ msgid "I'm racing Gus to the corner."
+#~ msgstr "Echo una carrera con Gus hasta la esquina."
+
+#~ msgid "Who's winning?"
+#~ msgstr "¿Quién gana?"
+
+#~ msgid "It's early."
+#~ msgstr "Es pronto para saberlo."
+
+#~ msgid "'Wet floor.' It's been dry for three hundred years."
+#~ msgstr "«Suelo mojado». Lleva trescientos años seco."
+
+#~ msgid "So the sign works."
+#~ msgstr "Pues el cartel funciona."
+
+#~ msgid "The forecast says confetti."
+#~ msgstr "El pronóstico dice confeti."
+
+#~ msgid "Should I bring something?"
+#~ msgstr "¿Llevo algo?"
+
+#~ msgid "A broom."
+#~ msgstr "Una escoba."
+
+#~ msgid "First place. It was the only one in the contest."
+#~ msgstr "Primer premio. Era la única del concurso."
+
+#~ msgid "It still looked nervous."
+#~ msgstr "Igual se la veía nerviosa."
+
+#~ msgid "One sock found."
+#~ msgstr "Un calcetín encontrado."
+
+#~ msgid "One to go."
+#~ msgstr "Falta uno."
+
+#~ msgid "It's a big planet, Lumi."
+#~ msgstr "El planeta es grande, Lumi."
+
+#~ msgid "Employee of the month. What does it do that I don't?"
+#~ msgstr "Empleado del mes. ¿Qué hace que yo no haga?"
+
+#~ msgid "Nothing. But it does it all day."
+#~ msgstr "Nada. Pero todo el día."
+
+#~ msgid "Four hundred and twelve years on hold."
+#~ msgstr "Cuatrocientos doce años en espera."
+
+#~ msgid "We could wait."
+#~ msgstr "Podríamos esperar."
+
+#~ msgid "We could not."
+#~ msgstr "No podríamos."
+
+#~ msgid "Three hundred year old popcorn."
+#~ msgstr "Palomitas de hace trescientos años."
+
+#~ msgid "Don't."
+#~ msgstr "No."
+
+#~ msgid "I wasn't going to."
+#~ msgstr "No iba a hacer nada."
+
+#~ msgid "Your chest is open."
+#~ msgstr "Tienes el cofre abierto."
+
+#~ msgid "That camera is counting us."
+#~ msgstr "Esa cámara nos está contando."
+
+#~ msgid "How many are we?"
+#~ msgstr "¿Cuántos somos?"
+
+#~ msgid "Two. It checked twice."
+#~ msgstr "Dos. Lo comprobó dos veces."
+
+#~ msgid "The last can of FIZZ in the world. Don't shake it."
+#~ msgstr "La última lata de FIZZ del mundo. No la agites."
+
+#~ msgid "I hover. Everything gets shaken."
+#~ msgstr "Voy flotando. Se agita todo."
+
+#~ msgid "It's a game about a little robot who cleans up a city."
+#~ msgstr "Es un juego de un robotito que limpia una ciudad."
+
+#~ msgid "Who would play that?"
+#~ msgstr "¿Quién jugaría a eso?"
+
+#~ msgid "Biscuit likes you more than me."
+#~ msgstr "Galleta te quiere más a ti que a mí."
+
+#~ msgid "You shone a light in his face."
+#~ msgstr "Le pusiste la luz en la cara."
+
+#~ msgid "I was saying hello."
+#~ msgstr "Le estaba diciendo hola."
+
+#~ msgid "When you poked that tower, I stopped breathing."
+#~ msgstr "Cuando empujaste esa torre, dejé de respirar."
+
+#~ msgid "You don't breathe."
+#~ msgstr "Tú no respiras."
+
+#~ msgid "Well, not now."
+#~ msgstr "Pues ahora ya no."
 
 #~ msgid "Move closer to the workbench."
 #~ msgstr "Acércate más al banco de trabajo."

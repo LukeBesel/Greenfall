@@ -335,12 +335,14 @@ func test_key_strip_per_device() -> void:
 	add_child_autofree(k)
 	await wait_process_frames(1)
 	var glyphs: Array = _glyph_actions(k)
-	assert_eq(glyphs, ["@move", "scoop"] + (["cube"] if Pace.baler_unlocked() else []) + ["interact", "jump", "boost", "open_globe", "open_juno", "open_goals"], "the whole list")
+	assert_eq(glyphs, ["@move", "scoop"] + (["cube"] if Pace.baler_unlocked() else []) + ["interact", "jump", "@boost", "open_globe", "open_juno", "open_goals"], "the whole list")
 	Settings.last_input_pad = true
 	Settings.input_device_changed.emit(true)
 	glyphs = _glyph_actions(k)
 	assert_true("open_juno" in glyphs, "pad: Juno's button")
 	assert_false("open_goals" in glyphs, "pad: the goals are a tab of Juno's")
+	assert_eq(PromptGlyph.spec_for("@boost", true), PromptGlyph.spec_for("boost", true), "pad: its button")
+	assert_eq(PromptGlyph.spec_for("@boost", false).text, "double-tap W")
 	for row: Array in KeyHints.SHORT + KeyHints.FULL:
 		assert_false(row[0] in Settings.QUIET, str(row[0]))
 	Settings.last_input_pad = false

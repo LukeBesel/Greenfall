@@ -13,10 +13,11 @@ const NAME_PX: int = 14
 const KEY_PX: int = 13
 
 const MOVE: String = "@move"  # the four move keys as one cap
+const BOOST: String = "@boost"  # double-tap W; its button on a controller
 # l10n:begin
 const SHORT: Array = [["open_globe", "map"], ["open_juno", "Juno"], ["open_goals", "goals"]]
 const FULL: Array = [
-	[MOVE, "move"], ["scoop", "scoop"], ["cube", "press bale"], ["interact", "use"], ["jump", "jump"], ["boost", "boost"],
+	[MOVE, "move"], ["scoop", "scoop"], ["cube", "press bale"], ["interact", "use"], ["jump", "jump"], [BOOST, "boost"],
 	["open_globe", "map"], ["open_juno", "Juno"], ["open_goals", "goals"],
 ]
 # l10n:end

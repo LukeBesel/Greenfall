@@ -709,7 +709,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:473 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:484 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -787,7 +787,7 @@ msgstr "川の両岸にロケットの部品があるよ。まずはWend川の�
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "橋を渡って、Lumi。ベールは仲間が運んでくれるよ。"
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2470 systems/glim/glim_guide.gd:506
+#: planet/bellford/bellford.gd:360 story/objectives.gd:2470 systems/glim/glim_guide.gd:508
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "重いゴミはクルーに任せるか、作業台でリフト力IIを買おう。"
 
@@ -1030,39 +1030,39 @@ msgstr "%s · 基地周辺 · %s%%清掃済み"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:213
+#: planet/sites/orbit_sites.gd:224
 msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
-#: planet/sites/orbit_sites.gd:245 tools/walk_opening_garden.gd:740
+#: planet/sites/orbit_sites.gd:256 tools/walk_opening_garden.gd:740
 msgid "Bases awake: %d of %d"
 msgstr "目を覚ました基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:248
+#: planet/sites/orbit_sites.gd:259
 msgid "You can fly with what you have."
 msgstr "今あるぶんだけで飛べる。"
 
-#: planet/sites/orbit_sites.gd:304
+#: planet/sites/orbit_sites.gd:315
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "ロケット：大破。%sを起こして直そう。"
 
-#: planet/sites/orbit_sites.gd:309
+#: planet/sites/orbit_sites.gd:320
 msgid "E   Rocket: choose where to fly"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:397
+#: planet/sites/orbit_sites.gd:408
 msgid "HOME"
 msgstr "ホーム"
 
-#: planet/sites/orbit_sites.gd:397 planet/sites/orbit_sites.gd:452 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:408 planet/sites/orbit_sites.gd:463 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:399 story/objectives.gd:1601
+#: planet/sites/orbit_sites.gd:410 story/objectives.gd:1601
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:472 ui/globe_view.gd:546 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:483 ui/globe_view.gd:546 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -1156,75 +1156,75 @@ msgstr "種 +1"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "殻に包まれたままの、古くて乾いた種。ゴミの中にいくつか隠れている。"
 
-#: player/patch.gd:436
+#: player/patch.gd:438
 msgid "Lumi is back in the yard."
 msgstr "Lumiは庭に戻った。"
 
-#: player/patch.gd:659
+#: player/patch.gd:661
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumiは泳げない。作業台のホバージェットがあれば湖の上を浮いて進める。"
 
-#: player/patch.gd:874
+#: player/patch.gd:882
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "まずは種の缶を取ろう：光の柱をたどって温室へ。"
 
-#: player/patch.gd:875
+#: player/patch.gd:883
 msgid "No seeds yet. Keep cleaning."
 msgstr "まだ種がない。片づけを続けよう。"
 
-#: player/patch.gd:922 player/patch.gd:950
+#: player/patch.gd:930 player/patch.gd:958
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "種がなくなった。咲いた植物がまた落としてくれる。"
 
-#: player/patch.gd:929
+#: player/patch.gd:937
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "まず植えよう：{tool_plant}  で種を持つ"
 
-#: player/patch.gd:933
+#: player/patch.gd:941
 msgid "Watering can is empty. Refill at the base."
 msgstr "じょうろが空っぽ。基地で補給しよう。"
 
-#: player/patch.gd:952
+#: player/patch.gd:960
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "まずこのヘックスをきれいにしよう。種にはきれいな地面が必要だよ。"
 
-#: player/patch.gd:954
+#: player/patch.gd:962
 msgid "Something is growing here already. Try a free spot."
 msgstr "ここにはもう何か育っているよ。空いている場所を探そう。"
 
-#: player/patch.gd:955
+#: player/patch.gd:963
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "種は土に植えよう。道路や発着場はだめ。温室の苗床で試してみて。"
 
-#: player/patch.gd:956
+#: player/patch.gd:964
 msgid "Seeds need soil, not road or the pad."
 msgstr "種は土に植えよう。道路や発着場はだめ。"
 
-#: player/patch.gd:1327
+#: player/patch.gd:1335
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1389 ui/objective_card.gd:835
+#: player/patch.gd:1397 ui/objective_card.gd:835
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
-#: player/patch.gd:1391
+#: player/patch.gd:1399
 msgid "OVERSTUFFED  %s"
 msgstr "詰め込みすぎ  %s"
 
-#: player/patch.gd:1393
+#: player/patch.gd:1401
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:1397 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1405 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "コンボ"
 
-#: player/patch.gd:1398 ui/lens_overlay.gd:68
+#: player/patch.gd:1406 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1605
+#: player/patch.gd:1613
 msgid "Found: %s"
 msgstr "見つけた：%s"
 
@@ -1340,7 +1340,27 @@ msgstr "右を見る"
 msgid "Look up"
 msgstr "上を見る"
 
-#: player/vehicle.gd:176
+#: player/sled_call.gd:56
+msgid "No hover-sled yet. Buy one at the workbench."
+msgstr "ホバーそりはまだありません。作業台で買えます。"
+
+#: player/sled_call.gd:58
+msgid "You are riding it."
+msgstr "いま乗っています。"
+
+#: player/sled_call.gd:60
+msgid "The hover-sled is on its way."
+msgstr "ホバーそりが向かっています。"
+
+#: player/sled_call.gd:62
+msgid "Not now."
+msgstr "いまはできません。"
+
+#: player/sled_call.gd:65
+msgid "The hover-sled is right here."
+msgstr "ホバーそりはすぐそこにあります。"
+
+#: player/vehicle.gd:188
 msgid "Ride the hover-sled"
 msgstr "ホバーそりに乗る"
 
@@ -2686,11 +2706,11 @@ msgstr " m/s"
 msgid "Bales carried"
 msgstr "ベール積載数"
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:922 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:924 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "拾う速度"
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:939
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:941
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "ボットベイで「%s」を試そう。Scoopieがみんな速くなるよ。"
 
@@ -2786,8 +2806,8 @@ msgstr "はかりでベールを売って%sを稼ごう。"
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "%sに飛んで、作業台で「アップグレード」を開こう。"
 
-#: story/objectives.gd:731 systems/glim/glim_guide.gd:419 systems/glim/glim_guide.gd:719
-#: systems/glim/glim_guide.gd:911
+#: story/objectives.gd:731 systems/glim/glim_guide.gd:419 systems/glim/glim_guide.gd:721
+#: systems/glim/glim_guide.gd:913
 msgid "Add a Haul Bug here to sell the crew’s bales."
 msgstr "ここでHaul Bugを作って仲間のベールを売ろう。"
 
@@ -2910,7 +2930,7 @@ msgstr "満杯のベールを売ってオービタルドライブの資金を貯
 msgid "Build the Request Board to earn cubes."
 msgstr "依頼ボードを作ってキューブを稼ごう。"
 
-#: story/objectives.gd:1138 systems/glim/glim_guide.gd:751
+#: story/objectives.gd:1138 systems/glim/glim_guide.gd:753
 msgid "I'll watch the crew. You can upgrade %s at the bench."
 msgstr "クルーは見ておくよ。作業台で「%s」を強化できるよ。"
 
@@ -2935,7 +2955,7 @@ msgid "Release %s"
 msgstr "%sを出発させる"
 
 #: story/objectives.gd:1633 story/survey_route.gd:203 story/survey_route.gd:210
-#: systems/glim/glim_guide.gd:694 ui/system_map.gd:919
+#: systems/glim/glim_guide.gd:696 ui/system_map.gd:919
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "次は%sだよ。ロケットで行き先を選んでね。"
 
@@ -4531,6 +4551,10 @@ msgstr "Lumiが見つけたすべてを台座に飾るホール。次に来る�
 msgid "LOCKER"
 msgstr "ロッカー"
 
+#: systems/camp/sled_post.gd:81
+msgid "E   call the hover-sled"
+msgstr "E   ホバーそりを呼ぶ"
+
 #: systems/camp/yard_builds.gd:98
 msgid "Repair the workbench first."
 msgstr "まず作業台を修理しよう。"
@@ -4644,8 +4668,8 @@ msgid "Scan %d times with Juno"
 msgstr "Junoで %d 回スキャンする"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:441 ui/key_hints.gd:17 ui/key_hints.gd:20
-#: ui/key_hints.gd:28 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
+#: ui/juno_hub.gd:446 ui/key_hints.gd:18 ui/key_hints.gd:21
+#: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
 
@@ -4741,179 +4765,183 @@ msgstr "Scoopieがベールを作ったよ！ そばで[%s]を押して、はか
 msgid "This way to %s. I'll stay close."
 msgstr "%sはこっちだよ。そばにいるからね。"
 
-#: systems/glim/glim_guide.gd:494
+#: systems/glim/glim_guide.gd:493
+msgid "This way to %s. Double-tap [%s] to boost."
+msgstr "%sはこっちだよ。[%s]をすばやく2回押すと加速！"
+
+#: systems/glim/glim_guide.gd:496
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr "%sはこっちだよ。[%s]を押し込んだままで加速！"
 
-#: systems/glim/glim_guide.gd:495
+#: systems/glim/glim_guide.gd:497
 msgid "This way to %s. Hold [%s] to boost."
 msgstr "%sはこっちだよ。[%s]を長押しで加速！"
 
-#: systems/glim/glim_guide.gd:503
+#: systems/glim/glim_guide.gd:505
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "ほかの街にも物資が必要だね。作業台でロケットを強化しよう。"
 
-#: systems/glim/glim_guide.gd:508 ui/list_detail.gd:916
+#: systems/glim/glim_guide.gd:510 ui/list_detail.gd:916
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "スコップサイズIIなら一度に最大3個拾えるよ。"
 
-#: systems/glim/glim_guide.gd:515
+#: systems/glim/glim_guide.gd:517
 msgid "Follow my light to the east bank."
 msgstr "僕の光について東岸へ行こう。"
 
-#: systems/glim/glim_guide.gd:517
+#: systems/glim/glim_guide.gd:519
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr "クルーと東岸を片付けてロケットの部品を探そう。"
 
-#: systems/glim/glim_guide.gd:519
+#: systems/glim/glim_guide.gd:521
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr "%s でこの前哨基地を修理すると、運搬距離が短くなるよ。"
 
-#: systems/glim/glim_guide.gd:521
+#: systems/glim/glim_guide.gd:523
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr "この岸を片付けてロケットの部品を探そう。僕が道を照らすよ。"
 
-#: systems/glim/glim_guide.gd:534
+#: systems/glim/glim_guide.gd:536
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr "ロケットで%sを選んでね。今度は僕も中に乗るよ！"
 
-#: systems/glim/glim_guide.gd:554
+#: systems/glim/glim_guide.gd:556
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
 msgstr "ここで掃除を続ける？ {base}へ飛んで基地を起こすと{reward}がもらえるよ。"
 
-#: systems/glim/glim_guide.gd:568
+#: systems/glim/glim_guide.gd:570
 msgid "I checked twice, Lumi. We cleared the streets in all ten towns!"
 msgstr "二度も確かめたよ、Lumi。10の町の通りが全部きれいになった！"
 
-#: systems/glim/glim_guide.gd:570
+#: systems/glim/glim_guide.gd:572
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr "10の町が全部きれいになったよ、Lumi！ Ochreのドリルがあれば68%を超えられるよ。"
 
-#: systems/glim/glim_guide.gd:610
+#: systems/glim/glim_guide.gd:612
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr "作業台でボットベイを作ろう。僕も仲間がほしいな。"
 
-#: systems/glim/glim_guide.gd:612
+#: systems/glim/glim_guide.gd:614
 msgid "The Bot Bay is ready. Let's make our first helper!"
 msgstr "ボットベイができたね。最初の仲間を作ろう！"
 
-#: systems/glim/glim_guide.gd:614
+#: systems/glim/glim_guide.gd:616
 msgid "Look at it go! Let's clear three hexes together."
 msgstr "見て、もう働いてる！ 一緒にヘックスを3個片付けよう。"
 
-#: systems/glim/glim_guide.gd:614
+#: systems/glim/glim_guide.gd:616
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr "ヘックスを3個片付けよう。Scoopieが片付けた分も数に入るよ。"
 
-#: systems/glim/glim_guide.gd:619
+#: systems/glim/glim_guide.gd:621
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr "仲間が次のヘックスを片付ける間に、ベールを運ぼう。"
 
-#: systems/glim/glim_guide.gd:621 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:623 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear five hexes. I'll count the crew's, too."
 msgstr "ヘックスを5個片付けよう。仲間の分も僕が数えるよ。"
 
-#: systems/glim/glim_guide.gd:631
+#: systems/glim/glim_guide.gd:633
 msgid "Your tools came along. Sell bales at the scale for %d%% more %s."
 msgstr "道具も持ってきたよ。はかりでベールを売ると%d%%多く%sがもらえるよ。"
 
-#: systems/glim/glim_guide.gd:633
+#: systems/glim/glim_guide.gd:635
 msgid "Your tools came along, Lumi. Sell bales at the scale for %s."
 msgstr "Lumi、道具も持ってきたよ。はかりでベールを売って%sを手に入れよう。"
 
-#: systems/glim/glim_guide.gd:635
+#: systems/glim/glim_guide.gd:637
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr "ヘックスは3個だよ、Lumi。あの跡をたどろう。"
 
-#: systems/glim/glim_guide.gd:638
+#: systems/glim/glim_guide.gd:640
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr "コイルが見つかったよ！ ガーデン通りの発射台でロケットを作ろう。"
 
-#: systems/glim/glim_guide.gd:640
+#: systems/glim/glim_guide.gd:642
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr "ガーデン通りの印のある発射台で僕らのロケットを作ろう。"
 
-#: systems/glim/glim_guide.gd:676
+#: systems/glim/glim_guide.gd:678
 msgid "Press bales for our Haul Bug. Its sales will help fund %s."
 msgstr "Haul Bugにベールを作ってあげよう。売上が%sの資金になるよ。"
 
-#: systems/glim/glim_guide.gd:680 systems/glim/glim_guide.gd:746
+#: systems/glim/glim_guide.gd:682 systems/glim/glim_guide.gd:748
 msgid "For %s, a Bot Bay and Haul Bug can sell our bales here."
 msgstr "%sでボットベイとHaul Bugを作れば、ここでベールを売ってくれるよ。"
 
-#: systems/glim/glim_guide.gd:681
+#: systems/glim/glim_guide.gd:683
 msgid "Bales pay more now! Scoop the marked hex and sell at the scale to fund %s."
 msgstr "ベールが高く売れるよ！ 印の付いたヘックスを片付けて、はかりで売ろう。%sの資金になるよ。"
 
-#: systems/glim/glim_guide.gd:689
+#: systems/glim/glim_guide.gd:691
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr "ロケットで%sを選んで。あの星図が必要だよ。"
 
-#: systems/glim/glim_guide.gd:691
+#: systems/glim/glim_guide.gd:693
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr "%sに飛ぼう。観覧車に燃料電池があるよ。"
 
-#: systems/glim/glim_guide.gd:693
+#: systems/glim/glim_guide.gd:695
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "%sにスラスターを取りに行こう。重力に勝つぞ！"
 
-#: systems/glim/glim_guide.gd:731
+#: systems/glim/glim_guide.gd:733
 msgid "Help the crew clear the yard for the crane."
 msgstr "クルーと一緒にクレーン用の広場を片付けよう。"
 
-#: systems/glim/glim_guide.gd:733
+#: systems/glim/glim_guide.gd:735
 msgid "Help the crew clear the streets below the mast."
 msgstr "クルーと一緒にマストの下の通りを片付けよう。"
 
-#: systems/glim/glim_guide.gd:735
+#: systems/glim/glim_guide.gd:737
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "仲間を手伝おう。あの観覧車が回るところを見たいな！"
 
-#: systems/glim/glim_guide.gd:737
+#: systems/glim/glim_guide.gd:739
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "これで6クルー！残りのヘックスを片付けてスラスターを手に入れよう。"
 
-#: systems/glim/glim_guide.gd:747
+#: systems/glim/glim_guide.gd:749
 msgid "Clear the hexes around the %s."
 msgstr "%sの周りのヘックスを片付けよう。"
 
-#: systems/glim/glim_guide.gd:749
+#: systems/glim/glim_guide.gd:751
 msgid "The crew can help us clear the rest of this patch."
 msgstr "残りは仲間と一緒に片付けよう。"
 
-#: systems/glim/glim_guide.gd:753
+#: systems/glim/glim_guide.gd:755
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "ガーデン通りの風力ポンプが見えた！ 仲間のためにヘックスを1個片付けよう。"
 
-#: systems/glim/glim_guide.gd:755
+#: systems/glim/glim_guide.gd:757
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "僕はここにいるよ、Lumi。修理クルーのためにヘックスを1個片付けよう。"
 
-#: systems/glim/glim_guide.gd:757
+#: systems/glim/glim_guide.gd:759
 msgid "Let's clear a spot for our crew at %s."
 msgstr "%sに仲間のための場所を作ろう。"
 
-#: systems/glim/glim_guide.gd:763
+#: systems/glim/glim_guide.gd:765
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "印をつけたヘックスを片付ければ、前哨基地を修理できるよ。"
 
-#: systems/glim/glim_guide.gd:765
+#: systems/glim/glim_guide.gd:767
 msgid "This outpost needs repairs. Follow me!"
 msgstr "この前哨基地は修理が必要だよ。ついてきて！"
 
-#: systems/glim/glim_guide.gd:767
+#: systems/glim/glim_guide.gd:769
 msgid "I've marked a spot for the %s."
 msgstr "%sを建てる場所に印をつけたよ。"
 
-#: systems/glim/glim_guide.gd:771
+#: systems/glim/glim_guide.gd:773
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "クレーンを動かそう。あの船体プレートをロケットに取り付けるよ。"
 
-#: systems/glim/glim_guide.gd:776
+#: systems/glim/glim_guide.gd:778
 msgid "Wake the Windpump and every bale sells for %s× as much!"
 msgstr "風力ポンプを動かすと、どのベールも今の%s倍で売れるよ！"
 
-#: systems/glim/glim_guide.gd:778
+#: systems/glim/glim_guide.gd:780
 msgid "Time to wake the %s. Right this way!"
 msgstr "%sを目覚めさせよう。こっちだよ！"
 
@@ -5434,7 +5462,7 @@ msgstr "強化後は備蓄が%s不足します。"
 msgid "This base"
 msgstr "この基地"
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:441 ui/key_hints.gd:123
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:446 ui/key_hints.gd:124
 #: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:989
 #: ui/tunes_picker.gd:327 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -6640,7 +6668,7 @@ msgstr "ランタンのロボット"
 msgid "Music"
 msgstr "ミュージック"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:444
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:449
 #: ui/lens_overlay.gd:34
 msgid "%s  close"
 msgstr "%s  閉じる"
@@ -6895,7 +6923,11 @@ msgstr "植える"
 msgid "+%d XP"
 msgstr "+%d XP"
 
-#: ui/hotbar.gd:396
+#: ui/hotbar.gd:399
+msgid "BOOST %d%%"
+msgstr "加速 %d%%"
+
+#: ui/hotbar.gd:402
 msgid "CORE %d%%"
 msgstr "コア %d%%"
 
@@ -7045,6 +7077,10 @@ msgstr "%s   作業台"
 msgid "Upgrades"
 msgstr "アップグレード"
 
+#: ui/juno_hub.gd:17
+msgid "Call vehicle"
+msgstr "乗り物を呼ぶ"
+
 #: ui/juno_hub.gd:17 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 msgid "Lens"
 msgstr "レンズ"
@@ -7053,35 +7089,39 @@ msgstr "レンズ"
 msgid "Garden"
 msgstr "ガーデン"
 
-#: ui/key_hints.gd:19
+#: ui/juno_hub.gd:319
+msgid "Juno called the hover-sled."
+msgstr "Junoがホバーそりを呼びました。"
+
+#: ui/key_hints.gd:20
 msgid "press bale"
 msgstr "ベールを圧縮"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "map"
 msgstr "マップ"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "goals"
 msgstr "目標"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "scoop"
 msgstr "すくう"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "use"
 msgstr "使う"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "move"
 msgstr "移動"
 
-#: ui/key_hints.gd:28
-msgid "boost"
-msgstr "ブースト"
-
 #: ui/key_hints.gd:29
+msgid "boost"
+msgstr "加速"
+
+#: ui/key_hints.gd:30
 msgid "jump"
 msgstr "ジャンプ"
 
@@ -8105,10 +8145,15 @@ msgstr "プロフィール名を変更"
 msgid "Save"
 msgstr "保存"
 
-#: ui/prompt_glyph.gd:74
+#: ui/prompt_glyph.gd:78
 msgctxt "key"
 msgid "Arrows"
 msgstr "矢印キー"
+
+#: ui/prompt_glyph.gd:91
+msgctxt "key"
+msgid "double-tap %s"
+msgstr "%s2回"
 
 #: ui/record_controls.gd:38
 msgid "Previous track"
@@ -10156,6 +10201,14 @@ msgstr "ロボットの苗床"
 #: data/camp.json:builds.nursery.desc
 msgid "A walled lawn with flower beds where retired robots tend the garden and lend your crew a hand."
 msgstr "花壇のある塀に囲まれた芝生。引退したロボットたちが庭の世話をして、クルーを手伝ってくれる。"
+
+#: data/camp.json:builds.sled_post.name
+msgid "Sled Post"
+msgstr "そり呼び出しポスト"
+
+#: data/camp.json:builds.sled_post.desc
+msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+msgstr "ロケット発射台のそばの呼び出しポスト。ボタンを押すと、どこかに置いてきたホバーそりがヤードに戻ってきます。"
 
 #: data/camp.json:builds.bot_bay.desc data/workbench.json:tiers[1].desc
 msgid "A robot workshop in the yard. Walk up to it to build robots."
@@ -19212,6 +19265,18 @@ msgstr "キャタピラの速さ"
 msgid "Lumi rolls faster."
 msgstr "Lumiが速く走る。"
 
+#: data/upgrades.json:upgrades[boost_cell].name
+msgid "Boost Cell"
+msgstr "加速セル"
+
+#: data/upgrades.json:upgrades[boost_cell].desc
+msgid "A bigger boost charge. Lumi boosts for longer before it runs out."
+msgstr "加速チャージが大きくなります。Lumiはより長く加速できます。"
+
+#: data/upgrades.json:upgrades[boost_cell].unit
+msgid " s"
+msgstr " 秒"
+
 #: data/upgrades.json:upgrades[carry_stack].name
 msgid "Carry Stack"
 msgstr "積み上げ運搬"
@@ -20857,6 +20922,555 @@ msgstr "Tidewellを30%に"
 
 #~ msgid "tools"
 #~ msgstr "ツール"
+
+#~ msgid "Lumi and Juno's chats"
+#~ msgstr "LumiとJunoのおしゃべり"
+
+#~ msgid "Now and then they share a thought. Just for fun."
+#~ msgstr "ときどき、ふと思ったことを話します。ただのお楽しみです。"
+
+#~ msgid "Nine boots so far. All left."
+#~ msgstr "長ぐつ、これで9つ目。ぜんぶ左。"
+
+#~ msgid "So the right ones got away."
+#~ msgstr "じゃあ、右は逃げきったんだね。"
+
+#~ msgid "Good for them."
+#~ msgstr "よかった。"
+
+#~ msgid "Someone threw away eleven bottles of cleaner."
+#~ msgstr "だれかが洗剤を11本もすててるよ。"
+
+#~ msgid "Empty?"
+#~ msgstr "空っぽ？"
+
+#~ msgid "Full."
+#~ msgstr "満タン。"
+
+#~ msgid "That explains a lot."
+#~ msgstr "いろいろ納得した。"
+
+#~ msgid "I don't have feet. Why do I keep finding shoes?"
+#~ msgstr "ぼくには足がない。なのに、どうしてくつばかり見つかるんだろう。"
+
+#~ msgid "I was built to water seedlings. Nobody mentioned sofas."
+#~ msgstr "ぼくは苗に水をやるために作られた。ソファの話は聞いてない。"
+
+#~ msgid "A fridge. Don't open it. Don't open it."
+#~ msgstr "冷蔵庫だ。開けちゃだめ。開けちゃだめ。"
+
+#~ msgid "I opened it."
+#~ msgstr "開けちゃった。"
+
+#~ msgid "I've mapped everything within ten metres."
+#~ msgstr "10メートル以内は、ぜんぶ地図にしたよ。"
+
+#~ msgid "What's at eleven?"
+#~ msgstr "11メートルには何がある？"
+
+#~ msgid "Trash. But that's a guess."
+#~ msgstr "ゴミ。たぶんだけど。"
+
+#~ msgid "You know you rode inside the pod?"
+#~ msgstr "きみはポッドの中に乗ってきたよね？"
+
+#~ msgid "Yes."
+#~ msgstr "うん。"
+
+#~ msgid "I rode on the outside."
+#~ msgstr "ぼくは外側だったんだ。"
+
+#~ msgid "You never mentioned it."
+#~ msgstr "そんな話、はじめて聞いた。"
+
+#~ msgid "I'm mentioning it."
+#~ msgstr "今してるところ。"
+
+#~ msgid "I counted all the trash we have left."
+#~ msgstr "残りのゴミ、ぜんぶ数えてみたよ。"
+
+#~ msgid "And?"
+#~ msgstr "それで？"
+
+#~ msgid "Let's talk about something else."
+#~ msgstr "べつの話をしようか。"
+
+#~ msgid "What's the plan for today?"
+#~ msgstr "今日の予定は？"
+
+#~ msgid "Pick it up."
+#~ msgstr "ひろう。"
+
+#~ msgid "And tomorrow?"
+#~ msgstr "明日は？"
+
+#~ msgid "Pick up the rest."
+#~ msgstr "残りをひろう。"
+
+#~ msgid "You're humming again."
+#~ msgstr "また歌ってるね。"
+
+#~ msgid "I'm not."
+#~ msgstr "歌ってない。"
+
+#~ msgid "It's the chorus now."
+#~ msgstr "今、サビだよ。"
+
+#~ msgid "There's a crumb in my chest. I can feel it rolling."
+#~ msgstr "胸の収納にかけらが1つ。ころがってるのがわかる。"
+
+#~ msgid "Do you ever just think about bins?"
+#~ msgstr "なんとなくゴミ箱のことを考えるとき、ない？"
+
+#~ msgid "Every day."
+#~ msgstr "毎日ある。"
+
+#~ msgid "Good. I thought it was only me."
+#~ msgstr "よかった。ぼくだけかと思ってた。"
+
+#~ msgid "What will you do when it's all clean?"
+#~ msgstr "ぜんぶきれいになったら、何をするの？"
+
+#~ msgid "Sit down."
+#~ msgstr "すわる。"
+
+#~ msgid "You can't sit down."
+#~ msgstr "きみ、すわれないよ。"
+
+#~ msgid "I'll have time to learn."
+#~ msgstr "練習する時間ができる。"
+
+#~ msgid "I carry things too, you know."
+#~ msgstr "ぼくだって、ちゃんと支えてるんだよ。"
+
+#~ msgid "What do you carry?"
+#~ msgstr "何を？"
+
+#~ msgid "Morale."
+#~ msgstr "みんなのやる気。"
+
+#~ msgid "I know a short cut."
+#~ msgstr "近道を知ってるよ。"
+
+#~ msgid "You said that last time."
+#~ msgstr "前もそう言ってた。"
+
+#~ msgid "It was short. It just went somewhere else."
+#~ msgstr "近かったよ。べつの場所に着いただけ。"
+
+#~ msgid "There was a street under here."
+#~ msgstr "この下、道だったんだ。"
+
+#~ msgid "There's a street under all of it."
+#~ msgstr "このへんの下は、ぜんぶ道だよ。"
+
+#~ msgid "I'm starting to suspect a city."
+#~ msgstr "どうもこれは街じゃないかって気がしてきた。"
+
+#~ msgid "A pigeon looked at our clean street and moved in."
+#~ msgstr "ハトがね、きれいになった道を見て、ひっこしてきたよ。"
+
+#~ msgid "Did it say thank you?"
+#~ msgstr "お礼は言ってた？"
+
+#~ msgid "Yes. On your head."
+#~ msgstr "うん。きみの頭の上に。"
+
+#~ msgid "What does a full chest feel like?"
+#~ msgstr "収納がいっぱいって、どんな感じ？"
+
+#~ msgid "Heavy. And a bit fizzy."
+#~ msgstr "重い。あと、ちょっとシュワシュワする。"
+
+#~ msgid "That's the batteries."
+#~ msgstr "それ、電池だよ。"
+
+#~ msgid "That microwave still has someone's soup in it."
+#~ msgstr "あの電子レンジ、まだスープが入ってる。"
+
+#~ msgid "Is it still good?"
+#~ msgstr "まだ飲める？"
+
+#~ msgid "It waved at me."
+#~ msgstr "手をふってきたよ。"
+
+#~ msgid "This laptop wants to install some updates."
+#~ msgstr "このノートパソコン、更新をインストールしたいって。"
+
+#~ msgid "How many?"
+#~ msgstr "いくつ？"
+
+#~ msgid "All of them."
+#~ msgstr "ぜんぶ。"
+
+#~ msgid "I have to stop giving the tyres names."
+#~ msgstr "タイヤに名前をつけるの、もうやめないと。"
+
+#~ msgid "Goodbye, Gerald."
+#~ msgstr "さよなら、ジェラルド。"
+
+#~ msgid "Someone kicked this and went home for dinner."
+#~ msgstr "だれかがけって、そのまま夕ごはんに帰ったんだ。"
+
+#~ msgid "It must be my turn by now."
+#~ msgstr "そろそろぼくの番だと思う。"
+
+#~ msgid "This says 'best before', and then it's rubbed off."
+#~ msgstr "「お早めに」って書いてある。その先は消えてるよ。"
+
+#~ msgid "Before what?"
+#~ msgstr "いつまでに？"
+
+#~ msgid "Before us, I think."
+#~ msgstr "ぼくらが来るまでに、かな。"
+
+#~ msgid "All these bottles, and not one message."
+#~ msgstr "こんなにびんがあるのに、手紙は1通もなし。"
+
+#~ msgid "This one has a spider in it."
+#~ msgstr "これ、クモが入ってる。"
+
+#~ msgid "Did it write anything?"
+#~ msgstr "何か書いてた？"
+
+#~ msgid "The box says 'this way up'."
+#~ msgstr "箱に「この面を上に」って書いてあるよ。"
+
+#~ msgid "It's upside down."
+#~ msgstr "さかさまだ。"
+
+#~ msgid "Or we are. The box sounds very sure."
+#~ msgstr "ぼくらがさかさまなのかも。箱は自信満々だし。"
+
+#~ msgid "Gardening gloves! Now I only need a garden. And hands."
+#~ msgstr "園芸用の手ぶくろだ！ あとは庭があればいい。それと、手。"
+
+#~ msgid "I found a nice spoon."
+#~ msgstr "いいスプーンを見つけた。"
+
+#~ msgid "That's trash."
+#~ msgstr "それ、ゴミだよ。"
+
+#~ msgid "It's a nice spoon."
+#~ msgstr "いいスプーンだ。"
+
+#~ msgid "Keep the spoon."
+#~ msgstr "取っておきなよ。"
+
+#~ msgid "Don't be afraid of the dark. I'm a lantern."
+#~ msgstr "暗くてもこわくないよ。ぼくはランタンだからね。"
+
+#~ msgid "I'm not afraid."
+#~ msgstr "こわくない。"
+
+#~ msgid "I'll stay close anyway. For you."
+#~ msgstr "でも、そばにいるよ。きみのために。"
+
+#~ msgid "Something moved over there."
+#~ msgstr "あっちで何か動いた。"
+
+#~ msgid "It's a bag."
+#~ msgstr "ふくろだよ。"
+
+#~ msgid "It looked at me."
+#~ msgstr "こっちを見た。"
+
+#~ msgid "Then say good evening."
+#~ msgstr "じゃあ「こんばんは」って言わなきゃ。"
+
+#~ msgid "Do you think WREN can see us from up there?"
+#~ msgstr "WRENって、上からぼくらが見えるのかな？"
+
+#~ msgid "He sees everything."
+#~ msgstr "何でも見えてる。"
+
+#~ msgid "Then you should know there's jam on your face."
+#~ msgstr "じゃあ言うけど、顔にジャムがついてるよ。"
+
+#~ msgid "Are we resting or thinking?"
+#~ msgstr "今って休んでるの？ 考えてるの？"
+
+#~ msgid "Which one looks better?"
+#~ msgstr "どっちがかっこいい？"
+
+#~ msgid "Thinking."
+#~ msgstr "考えてるほう。"
+
+#~ msgid "Then we're thinking."
+#~ msgstr "じゃあ考えてる。"
+
+#~ msgid "Take your time. The trash isn't going anywhere."
+#~ msgstr "ゆっくりでいいよ。ゴミは逃げないから。"
+
+#~ msgid "That's the whole problem."
+#~ msgstr "そこがこまるんだ。"
+
+#~ msgid "If I stand still long enough, something might grow on me."
+#~ msgstr "ずっとじっとしてたら、ぼくにも何か生えてくるかも。"
+
+#~ msgid "Don't mind me. I'm supervising."
+#~ msgstr "おかまいなく。監督中です。"
+
+#~ msgid "The crew works faster when you look busy."
+#~ msgstr "きみがいそがしそうだと、クルーの仕事が早いんだ。"
+
+#~ msgid "I am busy."
+#~ msgstr "いそがしいよ。"
+
+#~ msgid "I said look."
+#~ msgstr "「そう」が大事なんだよ。"
+
+#~ msgid "This song makes me want to sweep."
+#~ msgstr "この曲、ほうきで掃きたくなるね。"
+
+#~ msgid "You don't have a broom."
+#~ msgstr "ほうき、持ってないよ。"
+
+#~ msgid "Don't ruin it."
+#~ msgstr "いいところなのに。"
+
+#~ msgid "My fin is moving by itself."
+#~ msgstr "ひれが勝手に動いてる。"
+
+#~ msgid "That's called dancing."
+#~ msgstr "それ、ダンスっていうんだよ。"
+
+#~ msgid "Should I get it fixed?"
+#~ msgstr "直したほうがいい？"
+
+#~ msgid "Never."
+#~ msgstr "ぜったいだめ。"
+
+#~ msgid "Scoopie made a bale, then just stood there looking at it."
+#~ msgstr "Scoopieがね、ベールを作ったあと、じっとながめてたよ。"
+
+#~ msgid "I do that."
+#~ msgstr "ぼくもやる。"
+
+#~ msgid "The Haul Bug beeps when it backs up."
+#~ msgstr "Haul Bugって、バックするとピーピー鳴るよね。"
+
+#~ msgid "That's for safety."
+#~ msgstr "安全のためだ。"
+
+#~ msgid "It was going forwards."
+#~ msgstr "前に進んでたよ。"
+
+#~ msgid "The new robot hasn't stopped since we switched it on."
+#~ msgstr "新しいロボット、動きだしてから一度も止まってないよ。"
+
+#~ msgid "Should we tell it about evenings?"
+#~ msgstr "「夜は休み」って教えてあげる？"
+
+#~ msgid "This one's clean!"
+#~ msgstr "ここ、きれいになったよ！"
+
+#~ msgid "Don't touch it."
+#~ msgstr "さわらないで。"
+
+#~ msgid "I'm floating."
+#~ msgstr "ういてるよ。"
+
+#~ msgid "Float higher."
+#~ msgstr "もっと高く。"
+
+#~ msgid "Look at those corners."
+#~ msgstr "見て、この角。"
+
+#~ msgid "A minute ago that was a toaster."
+#~ msgstr "1分前はトースターだったのにね。"
+
+#~ msgid "Now it's a toaster with corners."
+#~ msgstr "今は角のあるトースターだ。"
+
+#~ msgid "New upgrade! Do you feel different?"
+#~ msgstr "アップグレードだ！ 何か変わった？"
+
+#~ msgid "Taller."
+#~ msgstr "背がのびた。"
+
+#~ msgid "You're not taller."
+#~ msgstr "のびてないよ。"
+
+#~ msgid "I feel taller."
+#~ msgstr "のびた気がする。"
+
+#~ msgid "What are you jumping for?"
+#~ msgstr "なんでジャンプしてるの？"
+
+#~ msgid "Practice."
+#~ msgstr "練習。"
+
+#~ msgid "Practice for what?"
+#~ msgstr "何の？"
+
+#~ msgid "Jumping."
+#~ msgstr "ジャンプの。"
+
+#~ msgid "You had your eyes shut the whole flight."
+#~ msgstr "飛んでるあいだ、ずっと目をつぶってたね。"
+
+#~ msgid "I was checking the insides."
+#~ msgstr "内側を点検してた。"
+
+#~ msgid "To be fair, the rocket did go up."
+#~ msgstr "言っておくけど、ロケットはちゃんと上がったよ。"
+
+#~ msgid "And then?"
+#~ msgstr "そのあとは？"
+
+#~ msgid "I only said up."
+#~ msgstr "「上がった」としか言ってないよ。"
+
+#~ msgid "Good landing."
+#~ msgstr "いい着陸だったね。"
+
+#~ msgid "We crashed."
+#~ msgstr "墜落だよ。"
+
+#~ msgid "And look how well we stopped."
+#~ msgstr "でも、しっかり止まったでしょ。"
+
+#~ msgid "The rain washed me. I'm clean!"
+#~ msgstr "雨で洗えた。ぴかぴかだ！"
+
+#~ msgid "Give it a minute."
+#~ msgstr "1分待ってみて。"
+
+#~ msgid "Does wet trash count double?"
+#~ msgstr "ぬれたゴミって、2倍になる？"
+
+#~ msgid "Only when you lift it."
+#~ msgstr "持ちあげるときだけね。"
+
+#~ msgid "Do robots get hiccups from eating too fast?"
+#~ msgstr "ロボットも、早食いするとしゃっくりが出るの？"
+
+#~ msgid "Robots don't eat."
+#~ msgstr "ロボットは食べない。"
+
+#~ msgid "You eat all day."
+#~ msgstr "きみ、一日中食べてるよ。"
+
+#~ msgid "That duck has been on guard for three hundred years."
+#~ msgstr "あのアヒル、300年も見はりをしてるんだって。"
+
+#~ msgid "Has it reported anything?"
+#~ msgstr "何か報告はあった？"
+
+#~ msgid "Only us."
+#~ msgstr "ぼくらのことだけ。"
+
+#~ msgid "They saluted. Do I outrank a gnome?"
+#~ msgstr "敬礼された。ぼくはノームよりえらいの？"
+
+#~ msgid "You outrank four of them."
+#~ msgstr "そのうち4人よりはね。"
+
+#~ msgid "I'm racing Gus to the corner."
+#~ msgstr "ガスとあの角まで競走してるんだ。"
+
+#~ msgid "Who's winning?"
+#~ msgstr "どっちが勝ってる？"
+
+#~ msgid "It's early."
+#~ msgstr "まだ始まったばかりだよ。"
+
+#~ msgid "'Wet floor.' It's been dry for three hundred years."
+#~ msgstr "「床がぬれています」。300年かわいたままなのに。"
+
+#~ msgid "So the sign works."
+#~ msgstr "じゃあ、効いてるんだね。"
+
+#~ msgid "The forecast says confetti."
+#~ msgstr "予報は紙ふぶきだって。"
+
+#~ msgid "Should I bring something?"
+#~ msgstr "何か持っていく？"
+
+#~ msgid "A broom."
+#~ msgstr "ほうき。"
+
+#~ msgid "First place. It was the only one in the contest."
+#~ msgstr "1等賞。出場したのはこれだけ。"
+
+#~ msgid "It still looked nervous."
+#~ msgstr "それでも緊張してたみたいだよ。"
+
+#~ msgid "One sock found."
+#~ msgstr "くつした、片方発見。"
+
+#~ msgid "One to go."
+#~ msgstr "あと片方。"
+
+#~ msgid "It's a big planet, Lumi."
+#~ msgstr "この星は広いよ、Lumi。"
+
+#~ msgid "Employee of the month. What does it do that I don't?"
+#~ msgstr "今月の優秀社員。ぼくがしてない何をしてるんだろう。"
+
+#~ msgid "Nothing. But it does it all day."
+#~ msgstr "何もしてないよ。一日中ね。"
+
+#~ msgid "Four hundred and twelve years on hold."
+#~ msgstr "保留のまま412年だって。"
+
+#~ msgid "We could wait."
+#~ msgstr "待ってみる？"
+
+#~ msgid "We could not."
+#~ msgstr "待たない。"
+
+#~ msgid "Three hundred year old popcorn."
+#~ msgstr "300年前のポップコーン。"
+
+#~ msgid "Don't."
+#~ msgstr "だめ。"
+
+#~ msgid "I wasn't going to."
+#~ msgstr "何もしてない。"
+
+#~ msgid "Your chest is open."
+#~ msgstr "収納、開いてるよ。"
+
+#~ msgid "That camera is counting us."
+#~ msgstr "あのカメラ、ぼくらを数えてるよ。"
+
+#~ msgid "How many are we?"
+#~ msgstr "何人いるって？"
+
+#~ msgid "Two. It checked twice."
+#~ msgstr "2人。2回たしかめてた。"
+
+#~ msgid "The last can of FIZZ in the world. Don't shake it."
+#~ msgstr "世界で最後のFIZZだよ。ふっちゃだめ。"
+
+#~ msgid "I hover. Everything gets shaken."
+#~ msgstr "ぼくはういてる。何でもゆれる。"
+
+#~ msgid "It's a game about a little robot who cleans up a city."
+#~ msgstr "小さなロボットが街をそうじするゲームだって。"
+
+#~ msgid "Who would play that?"
+#~ msgstr "そんなの、だれが遊ぶの？"
+
+#~ msgid "Biscuit likes you more than me."
+#~ msgstr "ビスケット、ぼくよりきみが好きみたい。"
+
+#~ msgid "You shone a light in his face."
+#~ msgstr "顔にライトを当てたからだよ。"
+
+#~ msgid "I was saying hello."
+#~ msgstr "あいさつしただけなのに。"
+
+#~ msgid "When you poked that tower, I stopped breathing."
+#~ msgstr "きみがあの塔をつついたとき、息が止まったよ。"
+
+#~ msgid "You don't breathe."
+#~ msgstr "きみは息をしてない。"
+
+#~ msgid "Well, not now."
+#~ msgstr "うん、今はね。"
 
 #~ msgid "Move closer to the workbench."
 #~ msgstr "作業台にもっと近づこう。"
