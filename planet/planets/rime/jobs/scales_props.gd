@@ -14,7 +14,7 @@ const RAMP := Vector2(-0.68, -1.6)  # the ramp behind the crate's pan: z of its 
 const RAMP_Y: float = 0.52
 const IRON := "paint:#39434d"
 const BRASS := "paint:#b98d3e"
-const ENAMEL := "paint:#e9e4d4"
+const ENAMEL := "paint:#d3cdbb"
 const INK := "paint:#20262c"
 const CHALK := "paint:#f2f1ea"
 const CRATES: Array = [
@@ -280,7 +280,9 @@ static func sledge(k: int) -> MeshInstance3D:
 	var s: Vector3 = CRATES[k]["size"]
 	var mid := Vector3(0, 0.18, 0.08 if k < 3 else 0.12)
 	var body: Transform3D = _at(mid.x, mid.y + s.y * 0.5, mid.z)
-	b.box("paint:" + str(CRATES[k]["paint"]), s, body, 0.018)
+	b.box("wood:" + str(CRATES[k]["paint"]), s, body, 0.018)
+	for n: int in 2:  # the joints between its boards
+		b.box(INK, Vector3(s.x + 0.004, 0.008, s.z + 0.004), body * _at(0, (n - 0.5) * s.y * 0.36, 0), 0.001)
 	for sx: float in [-1.0, 1.0]:
 		for sz: float in [-1.0, 1.0]:
 			b.box(IRON, Vector3(0.05, s.y + 0.015, 0.05), body * _at(sx * (s.x * 0.5 - 0.015), 0, sz * (s.z * 0.5 - 0.015)), 0.008)
@@ -320,11 +322,13 @@ static func tick_on_crate(k: int) -> Vector3:
 const BOARD := Vector2(2.2, 1.75)
 
 
-## The slate on the hall's wall, its middle at the origin, facing +z. Rows and boxes for four ticks.
-static func board() -> MeshInstance3D:
+## The slate on a post of the dock's canopy (post_x: from its middle), facing +z. Rows and boxes for four ticks.
+static func board(post_x: float) -> MeshInstance3D:
 	var b := builder(90)
+	for sd: float in [-1.0, 1.0]:
+		b.box(IRON, Vector3(0.3, 0.09, 0.26), _at(post_x, sd * 0.55, -0.13), 0.012)
 	b.box(TideProps.m(null, "timber2"), Vector3(BOARD.x + 0.16, BOARD.y + 0.16, 0.06), _at(0, 0, 0), 0.02)
-	b.box("paint:#27343b", Vector3(BOARD.x, BOARD.y, 0.03), _at(0, 0, 0.03), 0.004)
+	b.box("wood:#27343b", Vector3(BOARD.x, BOARD.y, 0.03), _at(0, 0, 0.03), 0.004)
 	b.box(CHALK, Vector3(BOARD.x - 0.3, 0.02, 0.006), _at(0, BOARD.y * 0.5 - 0.4, 0.047), 0.001)
 	for k: int in 4:
 		for sd: float in [-1.0, 1.0]:

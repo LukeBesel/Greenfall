@@ -17,8 +17,9 @@ const RACK_AT := Vector2(-10.3, -12.0)  # the yard's post and a kerb timber stan
 const DOORS: Array[float] = [-10.0, -4.0, 2.0, 8.0]
 const DOOR_Z: float = -14.95
 const LANE_Z: float = -14.0
-const WALL_Z: float = -18.6
-const LIST_AT := Vector3(-1.0, 4.0, WALL_Z)
+const LIST_AT := Vector3(-0.6, 2.98, -15.58)  # on the front of the canopy's middle post, under its icicles
+const POST_X: float = -1.0
+const HALL_LAMP := Vector3(-1.0, 4.6, -15.0)
 
 const LEAN_MAX: float = 0.27        # radians, never quite reached
 const LEAN_HALF: float = 6.0        # this many steps of weight lean it half as far
@@ -250,7 +251,7 @@ func _park(k: int) -> void:
 
 
 func _make_list() -> void:
-	var list: Node3D = _put(Props.board(), LIST_AT + Vector3(0, base().ground_y(-1.0, -22.5), 0))
+	var list: Node3D = _put(Props.board(POST_X - LIST_AT.x), LIST_AT + Vector3(0, base().ground_y(-1.0, -22.5), 0))
 	list.add_child(Props.words(tr(str(step["title"])), -1))
 	for k: int in (step["orders"] as Array).size():
 		list.add_child(Props.words(tr(str(step["orders"][k]["name"])), k))
@@ -569,7 +570,7 @@ func _light_hall(slowly: bool) -> void:
 	lamp.distance_fade_enabled = true
 	lamp.distance_fade_begin = 45.0
 	_root.add_child(lamp)
-	lamp.position = LIST_AT + Vector3(0, 0.6, 3.6)
+	lamp.position = HALL_LAMP
 	lamp.light_energy = 0.0 if slowly else 1.6
 	if slowly:
 		sound("ri_scales_light", "bench_on", 0.9, -6.0)
@@ -697,11 +698,22 @@ func stage_shots() -> Array:
 		{"name": "play", "set": _for_picture.bind({"tins": LEFT}, k, "cheese"), "eye": _view(x - 1.4, 4.6, -2.9), "look": _view(x - 1.4, 1.2, -12.0), "wait": 0.3},
 		{"name": "close", "set": _for_picture.bind({"cheese": LEFT, "jars": LEFT, "herring": LEFT, "tins": RIGHT}, k), "eye": _view(x + 1.0, 2.6, -6.4), "look": _view(x, 1.7, -12.0), "wait": 0.3},
 		{"name": "rack", "set": _for_picture.bind({}, k), "eye": _view(-10.6, 1.9, -9.0), "look": _view(-10.3, 0.5, -12.0)},
-		{"name": "ride", "set": _for_picture.bind(_goals[maxi(k, 0)], k), "eye": _view(x + 5.2, 3.0, -9.2), "look": _view(x + 0.6, 0.8, -13.0), "wait": 3.0},
+		{"name": "ramp", "set": _ride_for_picture.bind(1, 1.15), "eye": _view(x + 5.2, 2.4, -11.4), "look": _view(x + 1.4, 0.7, -13.0), "wait": 0.3},
+		{"name": "ride", "set": _ride_for_picture.bind(2, 2.7), "eye": _view(x + 5.2, 3.0, -9.2), "look": _view(x + 1.6, 0.6, -13.4), "wait": 0.3},
 		{"name": "hall", "set": _all_for_picture, "eye": _view(-3.0, 5.0, -1.5), "look": _view(-1.5, 2.6, -16.0), "wait": 0.4},
-		{"name": "list", "eye": _view(-2.4, 3.2, -9.6), "look": _view(-1.0, 3.2, -18.0)},
+		{"name": "list", "eye": _view(-2.4, 3.2, -9.6), "look": _view(-1.2, 2.6, -15.6)},
 		{"name": "night", "eye": _view(-3.5, 4.6, -2.4), "look": _view(-1.5, 1.8, -13.0), "night": true},
 	]
+
+
+## Sledge k held still s metres from the pan.
+func _ride_for_picture(k: int, s: float) -> void:
+	_for_picture({}, -1)
+	if _sledges[k].get_parent() != _root:
+		_sledges[k].reparent(_root, false)
+	_on = -1
+	_ride = {"k": k, "s": s, "v": 0.0, "out": true, "held": 0.0, "wait": 9999.0}
+	_stand_on_way(k, s)
 
 
 func _all_for_picture() -> void:
