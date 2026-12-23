@@ -20,6 +20,7 @@ const FLOOR := Vector3(-4.56, 0.087, 5.96)
 const FLOOR_YAW: float = 2.0
 const LENGTH: float = 1.06
 const EARSHOT_M: float = 20.0
+const BENCH_OWN_M: float = 2.2  # this near the workbench, E is always the bench's
 
 static var _cfg: Dictionary = {}
 
@@ -259,10 +260,17 @@ func _open_player() -> void:
 		ExtrasPanel.open_for(world, "radio")
 
 
-## On the deck the radio lies on the way to the workbench: E there belongs to the bench (its repair,
-## then its upgrades), however near the radio is.
+## The workbench is close by, and E there belongs to it (its repair, then its upgrades). On the deck the
+## radio lies on the way to it, so the bench has its whole reach; once the radio stands beside it, the
+## bench has the ground near it and the radio answers in front of itself.
 func _bench_first() -> bool:
-	return on_floor() and world.has_method("near_bench") and bool(world.call("near_bench"))
+	if not starter or not world.has_method("near_bench") or not bool(world.call("near_bench")):
+		return false
+	if on_floor():
+		return true
+	var at: Vector3 = (world.get("patch") as Node3D).global_position
+	var to_bench := OrbitUp.ground_dist(world.call("bench_pos"), at)
+	return to_bench < BENCH_OWN_M or to_bench < OrbitUp.ground_dist(_anchor.global_position, at)
 
 
 ## The one CD is still waiting to be played: no song on, and no CD of Lumi's own yet.
