@@ -8573,6 +8573,10 @@ msgstr "Les changements sont enregistrés automatiquement."
 msgid "Reset to defaults"
 msgstr "Valeurs par défaut"
 
+#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+msgid "Master"
+msgstr "Volume général"
+
 #: ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Quality preset"
 msgstr "Préréglage"
