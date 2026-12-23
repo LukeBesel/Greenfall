@@ -10,6 +10,8 @@ static var _cache: Dictionary = {}
 ## Collects primitive pieces per material into one mesh each (one draw call per material).
 class Batch:
 	var sts: Dictionary = {}
+	## Modelled pieces that go under the same parent: each is called with it by flush().
+	var mounts: Array[Callable] = []
 
 	func st_for(mat: Material) -> SurfaceTool:
 		var key: int = mat.get_instance_id()
@@ -44,6 +46,9 @@ class Batch:
 			parent.add_child(mi)
 			out.append(mi)
 		sts.clear()
+		for mount: Callable in mounts:
+			mount.call(parent)
+		mounts.clear()
 		return out
 
 

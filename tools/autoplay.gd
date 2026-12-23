@@ -193,7 +193,47 @@ func interact_pressed() -> bool:
 	return i
 
 
+func jump_pressed() -> bool:
+	var j: bool = _jump
+	_jump = false
+	return j
+
+
+func jump_held() -> bool:
+	return true
+
+
 # --- Movement --------------------------------------------------------------------------
+
+## Trash is solid (Lucas, 23 Dec 2026): where a heap or a big piece stops him he hops onto it, as a
+## player does. After HOPS hops that got him nowhere the sidesteps below take over for a while.
+const HOPS: int = 4
+const HOP_WAIT_S: float = 0.5
+const SCOOP_WAIT_S: float = 2.5
+var _jump: bool = false
+var _leaps: int = 0
+var _leap_t: float = 0.0
+var _leap_from := Vector3.ZERO
+
+
+func _leap_trash(p: Patch, delta: float) -> void:
+	if _move.length() < 0.2 or p.global_position.distance_to(_leap_from) > 0.6:
+		_leap_from = p.global_position
+		_leap_t = 0.0
+		_leaps = 0
+		return
+	_leap_t += delta
+	if _leaps >= HOPS:
+		if _leap_t > 6.0:
+			_leaps = 0
+		return
+	# With the scoop at a piece he waits longer: it may just be a big one.
+	if _leap_t >= (SCOOP_WAIT_S if _scoop else HOP_WAIT_S) and JunkSolids.ahead(p, _move):
+		_leap_t = 0.0
+		_leaps += 1
+		_jump = true
+
+
 
 var _detour_t: float = 0.0
 var _detour := Vector3.ZERO
@@ -323,8 +363,15 @@ func update(delta: float) -> void:
 		_mgmt_t = 0.0
 		_manage(p)
 		Hitch.mark("autoplay manage", ht)
-	if _arc(p):
-		return  # [v6pace] rocket in flight / the planet's exit
+	if _arc(p):  # [v6pace] rocket in flight / the planet's exit
+		# The walks to a far base's marks and outposts are made in there: past trash like any other walk.
+		if _escape_t > 0.0 and _move.length() >= 0.2:
+			_escape_t -= delta
+			_move = _escape_dir
+		else:
+			_leap_trash(p, delta)
+			_watch_stuck(p, delta)
+		return
 	if world.first_seed and world.first_seed.get("_active"):
 		return  # the seed-tin cinematic
 	if p._cubing > 0.0:
@@ -335,6 +382,7 @@ func update(delta: float) -> void:
 		return
 	if not (_do_find(p) or _do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_pet(p) or _do_garden(p)):
 		_do_clean(p)
+	_leap_trash(p, delta)
 	_watch_stuck(p, delta)
 
 
@@ -552,17 +600,40 @@ func _do_bench(p: Patch) -> bool:
 ## shows is fetched when it is near or when the card asks; one under the trash gets its hex cleaned
 ## first, when the card asks or at a far base (the bot does not fly back for a CD).
 func _do_find(p: Patch) -> bool:
-	if PlanetSteps.finds_here("treasures_found") < 0 or not p.carried.is_empty():
+	if PlanetSteps.finds_here("treasures_found") < 0:
 		return false
 	var asked: String = _card_key()
+	# The find the card asks for lies at another base: fly there with the rocket, and home again after it.
+	var os2: OrbitSites = OrbitSites.of(world)
+	if os2 != null and os2.purpose != null and _hop_state == 0 and os2.rocket_unlocked() and _now() > _find_fly_t:
+		var to: int = PlanetSteps.find_site(asked) if asked in ["treasures_found", "cds_found"] else (0 if _find_trip else -1)
+		if to >= 0 and to != os2.purpose.site:
+			_find_fly_t = _now() + 15.0
+			_find_trip = to != 0
+			_focus_hex = -1
+			_target_piece = -1
+			print("[arc] %.1f min  flying to site %d for a find (card %s)" % [_now() / 60.0, to, asked])
+			os2.hop_to(to)
+			return true
+	if not p.carried.is_empty():
+		return false
 	for key: String in ["treasures_found", "cds_found"]:
 		var spot: Variant = PlanetSteps.find_spot(world, key)
 		if not (spot is Vector3) or float(_find_t.get(spot, 0.0)) > 90.0:
 			continue
 		var h: int = world.field.hex_at(spot)
 		if h >= 0 and not world.field.is_clean(h):
-			if (key == asked or _at_far()) and not _skip_hex.has(h) and not _far_given_up.has(h):
+			var off: float = world.field.hex_center(h).distance_to(p.global_position)
+			if key == asked and off > 14.0:
+				_skip_hex.erase(h)  # skipped from afar (its pieces only load near Lumi): worth a look up close
+			if (key == asked or (_at_far() and off < 14.0)) and not _skip_hex.has(h) and not _far_given_up.has(h):
 				_focus_hex = h
+				if key == asked and off > 12.0 and float(_find_t.get(h, 0.0)) < 150.0:  # walk over first
+					_find_t[h] = float(_find_t.get(h, 0.0)) + _dt
+					_far_cells[h] = true
+					_set_task("find")
+					_go(p, world.field.hex_center(h), 3.0)
+					return true
 				_far_cells[h] = true  # kept by _far_focus too
 			continue
 		if key != asked and p.global_position.distance_to(spot) > 40.0:
@@ -577,6 +648,8 @@ func _do_find(p: Patch) -> bool:
 
 
 var _find_t: Dictionary = {}
+var _find_fly_t: float = 0.0
+var _find_trip: bool = false
 
 
 func _do_shard(p: Patch) -> bool:

@@ -1,5 +1,34 @@
 # QA log (second Claude owns this file)
 
+## The last tenth, the way to towns 7 to 10, and the real trip to Ochre, 23 December 2026 (branch `team/last-tenth`)
+
+**From 90% of a planet on, finished crews go where trash is left.** Before, robots only worked round their own base, and a clean base's cleaners swept streets that do not count. Now its cleaners, and its haulers once no bale waits there, ride to the base with the most ground left per cleaner (`move_on` in `data/robots.json`, `CrewRide.move_on`). Water robots, planters, waterers, finders, robots Lumi can see and robots called to painted ground stay. Nothing changes before 90%, so the 15% ending cannot move.
+
+| Clean | Before (minute) | Now (minute) |
+|---|---:|---:|
+| 50% | 172.2 | 170.5 |
+| 75% | 213.1 | 205.2 |
+| 90% | 262.8 | 246.0 |
+| 95% | 295.8 | 253.1 |
+| 100% | 363.4 | 275.8 |
+| **90 to 100%** | **100.6** | **29.8** |
+
+Same normal player from the same save after the ending, one run each, game minutes. The 17 minutes up to 90% are chance between two runs, because the rule is off until then: the fair number is the last tenth. Times 1.5, 100% comes at about 6.9 hours for a person (target 7). Both runs start after the ending, so they do not measure the 15%; nothing in this change acts before 90% or before the ending.
+
+**The game says why the number stops.** Once for each limit: "Verdance counts as 68% clean for now. The rest needs Deep Drill from Ochre. Trash you clear still counts later." Any planet with a limit gets it.
+
+**The card says what to do meanwhile.** Under "Build the Mk V drive": the next town without a crew, one at a time (Lake Light first), and once Lumi is there, the card leads that town's wake-up. With all towns awake: clean on, or which tool is next.
+
+**The map shows the last ground.** From 90% each base's name says how many hexes it has left, with a dot on every dirty patch.
+
+**The real trip for the Deep Drill, nothing handed over: PASS.** From the finished save: the Mk V drive bought with earned cubes and Parts, the flight to Ochre, 133 minutes of the pacing bot there to 25% (59 robots at the end), the flight home. Verdance went from 68 to 80% at once, all 61 robots were still there, and the 80% line and the card named Tidewell's Tide Pump. The flights are clicks on the real buttons, standing at the rocket is set by the script, and Ochre is played by `tools/autoplay.gd`, which is not a person.
+
+**Bug found on that trip and fixed:** with the hover-sled parked beside the rocket, the screen offered the flight list but E rode the sled. Prompt and key now ask the same question: the nearer one has E, and after a ride the rocket or machine has it.
+
+**UNTESTED:** the trips for the other three tools, crews moving on in a long run on planets 2 to 5 (checked STAGED on each real globe: 40 blocks left at the last base, clean 3 to 4 minutes later), screen sizes, a real person.
+
+Commands: `--full-run --full-clean` as below, `--walk-planets --walk-planets-tool` on a save after the ending.
+
 ## Can anyone get stuck, how long for a person, and 15% to 100%, 23 December 2026 (branch `team/stuck-players`)
 
 **Nobody got stuck for good.** Scripted players with real keys and clicks, planet seed 4471, game minutes, no graphics card, one run each, builds `08c1b02b` and later. No script errors in the game in any of them.

@@ -305,6 +305,7 @@ func _beat_memory() -> bool:
 	Audio.film_cue("chime", 1.2, -8.0)
 	c.caption(tr("Bloom Core  25%"))
 	c.wren(tr("There. The signal holds now. I can hear you clearly, Lumi."), 1)
+	c.prepare_stage("garden")  # stands by the time the screen is black
 	if await c.hold(4.6):
 		await c.end()
 		return true
@@ -312,16 +313,20 @@ func _beat_memory() -> bool:
 	if await c.hold(0.7):
 		await c.end()
 		return true
+	if await c.stage_built("garden"):
+		await c.end()
+		return true
 	var st: SpaceStage = c.open_stage()
 	st.show_set("garden")
 	c.memory_tint(true)
 	var g: Vector3 = SpaceStage.GARDEN_AT
 	var lumi: PatchModel = st.lumi
-	lumi.reparent(st.root_of("garden"), false)
 	lumi.position = Vector3(0.6, 0.15, 1.2)
 	lumi.rotation.y = 0.6
 	lumi.set_happy(1.0)
 	st.env.adjustment_saturation = 0.8
+	st.aim(g + Vector3(5.5, 2.4, 7.5), g + Vector3(0.3, 1.0, 1.0), 44.0)
+	await c.settle()
 	st.shot(g + Vector3(5.5, 2.4, 7.5), g + Vector3(0.3, 1.0, 1.0), g + Vector3(3.2, 1.6, 4.6), g + Vector3(0.4, 0.9, 1.0), 11.0, 44.0, 40.0)
 	c.fade_to(0.0, 1.2)
 	c.caption(tr("A memory  ·  the garden deck of the Cradle"))
