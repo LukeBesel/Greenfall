@@ -106,6 +106,8 @@ func _setup() -> void:
 		DevHooks.tool("walk_journey").run_dev(so)
 	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)
 		DevHooks.tool("base_shots").run_dev(so)
+	if DevHooks.has("yard-spots"):  # dev: every machine of the start yard on its own ground (tools/yard_spots.gd)
+		(load("res://tools/yard_spots.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-planets"):  # [planets] dev: Verdance to Ochre and back with real input (tools/walk_planets.gd)
 		DevHooks.tool("walk_planets").run_dev(so)
 	if DevHooks.has("walk-landing"):  # dev: a new planet landed on with nothing standing (tools/walk_landing.gd)
@@ -749,7 +751,7 @@ func _on_anchors_fixed(i: int, p: SitePrefab) -> void:
 		if d is Depot:
 			(d as Depot).seat_bin(p)  # [v3clear]
 		if stations:
-			stations.transform = (d as Node3D).transform * Transform3D(Basis(), Vector3(0, 0, 1.8))
+			_seat_stations(d as Node3D)
 
 
 ## Ground litter on junk cells near Lumi (planet/sites/sphere_litter.gd, the flat LitterView's
@@ -957,10 +959,22 @@ func _build_stations() -> void:
 	stations.world = so.w
 	# _ready restores belt cargo into the world's Cubes node at the hopper.
 	# Set the feeder frame first or the bales stay behind at the site origin.
-	stations.transform = dep.transform * Transform3D(Basis(), Vector3(0, 0, 1.8))
+	_seat_stations(dep)
 	dep.get_parent().add_child(stations)
 	if "stations" in so.w:
 		so.w.set("stations", stations)
+
+
+## The stations' frame puts their scale spot on the site's depot; the hopper and the recycler stand
+## on the site's "stations" and "recycler" anchors.
+func _seat_stations(dep: Node3D) -> void:
+	stations.transform = dep.transform * Transform3D(Basis(), -Stations.SCALE_POS)
+	var p: SitePrefab = sm.prefab(0) if sm else null
+	if p and p.anchor("stations") and p.anchor("recycler"):
+		var inv: Transform3D = (p.anchor_local("depot") * Transform3D(Basis(), -Stations.SCALE_POS)).affine_inverse()
+		stations.seat(inv * p.anchor_local("stations").origin, inv * p.anchor_local("recycler").origin)
+	else:
+		stations.seat(Stations.CAMP_HOPPER_POS, Stations.CAMP_RECYCLER_POS)
 
 
 func interact_prompt() -> String:

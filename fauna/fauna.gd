@@ -35,6 +35,11 @@ const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, 
 
 const CAT_NAMES: Array[String] = ["Biscuit", "Pixel", "Mochi", "Rivet", "Clover", "Sprocket", "Juniper", "Nimbus", "Pepper", "Tofu"]
 const UPDATE_FAR: float = 32.0
+const IN_VIEW_M: float = 30.0  # _in_view looks no further than this
+## An animal in view but this far from the camera takes every 2nd frame while it stands, sits, eats
+## or walks slowly: a sparrow's step there is about a pixel. Anything quick keeps every frame.
+const CALM_M: float = 14.0
+const CALM: Array[int] = [St.IDLE, St.GRAZE, St.SIT, St.GROOM, St.SLEEP, St.PECK, St.BASK, St.PERCH, St.TUCK]
 
 class Animal:
 	extends RefCounted
@@ -79,6 +84,18 @@ class Animal:
 	var fed_t: float = 0.0  # [fauna2] coming to / pecking at crumbs: not shy of Lumi meanwhile
 	var base: float = 0.0  # [wildlife] per kind: a glasswing pair's shared start angle, a longback's clock up top, a driftbell group's current, a skipper's scuttles left, a mossback's tuck length
 	var pitch: float = 0.0  # [wildlife] nose down (+) / up, drawn about the body's side axis (longbacks)
+	var fresh: bool = true  # moved since it was last drawn: _draw_all poses it again
+	var drawn_as: String = ""  # the MultiMesh its instances are in ("" none)
+	var slot: int = -1  # ... from this instance on
+	var drawn: int = 0  # ... and how many
+	var rig_dt: float = 0.0  # seconds its skeleton is behind
+	var close_until: float = -1.0  # the age its _close list is good for
+	var still_at := Vector3.INF  # where it stood free of the others when _separate last looked
+	var still_n: int = 0  # updates left before it looks again there
+	var girth: float = -1.0  # FaunaSpace.radius_of, at size 1
+	var floor_y: float = 0.0  # _family_floor where it stood (floor_at) until floor_until
+	var floor_at := Vector3.INF
+	var floor_until: float = -1.0
 
 var world: Node
 var animals: Array[Animal] = []
@@ -116,7 +133,6 @@ var space := FaunaSpace.new()  # [fauna2] prop occupancy grid (rebuilt now and t
 var _space_t: float = 0.0
 var _cyl := CylinderShape3D.new()
 var ambience: FaunaAmbience
-var _frame_dt: float = 0.016
 var _town: TownLife
 var _just_repaired := Vector2i.MAX
 
@@ -220,6 +236,7 @@ func clarity() -> float:
 
 ## Re-make the plan and start/stop animals to match it.
 func replan() -> void:
+	_rp_scan = null
 	_rp_contexts()
 	_rp_make_plan()
 	_rp_apply()
@@ -236,9 +253,22 @@ var _rp_keys: Array = []
 var _rp_spawned: int = 0
 
 
-func _rp_contexts() -> void:
+var _rp_scan: FaunaRules.CellScan  # the contexts being read
+
+
+## Reads the ground near Lumi, at most budget_us this call (0: all). True when it is all read.
+func _rp_contexts(budget_us: int = 0) -> bool:
 	var f: HexField = world.field
-	var ctxs: Array = FaunaRules.contexts(f, _level_of, _near_cells())  # [orbB] the hub region near Lumi on the globe
+	var ctxs: Array
+	if f is SphereField:  # [orbB] the hub region near Lumi on the globe
+		if _rp_scan == null or _rp_scan.field != f:
+			_rp_scan = FaunaRules.CellScan.new(f as SphereField, _level_of, _near_cells())
+		if not _rp_scan.run(budget_us):
+			return false
+		ctxs = _rp_scan.out
+		_rp_scan = null
+	else:
+		ctxs = FaunaRules.contexts(f, _level_of, _near_cells())
 	var fd: Dictionary = {}
 	var green: int = 0
 	var land: int = 0
@@ -254,6 +284,7 @@ func _rp_contexts() -> void:
 	_green_share = float(green) / maxf(1.0, float(land))
 	_rp_ctxs = ctxs
 	_rp_fd = fd
+	return true
 
 
 func _rp_make_plan() -> void:
@@ -372,13 +403,16 @@ func _rp_spawn(budget_us: int) -> bool:
 	return true
 
 
+const REPLAN_US: int = 1000  # a frame's share of a replan (one part of it may run over)
+
+
 func _replan_step() -> void:
 	var h: int = Hitch.t()
 	var ran: int = _rp_phase  # [v6qa] the mark names the part that ran (it named the next one)
 	match _rp_phase:
 		1:
-			_rp_contexts()
-			_rp_phase = 2
+			if _rp_contexts(REPLAN_US):
+				_rp_phase = 2
 		2:
 			_rp_make_plan()
 			_rp_phase = 3
@@ -386,7 +420,7 @@ func _replan_step() -> void:
 			if _rp_apply_split():  # [v6qa] a slice a frame
 				_rp_phase = 4
 		4:
-			if _rp_spawn(3000):
+			if _rp_spawn(REPLAN_US):
 				_rp_phase = 0
 	Hitch.mark("fauna replan %d" % ran, h)
 
@@ -491,11 +525,9 @@ var _frame_set: Dictionary = {}  # [v6qa]
 
 ## [orbB] The globe: rotates the hub frame's +Y onto the ground's own up at p (the frame is a
 ## tangent plane at the hub, about 5 degrees off at 100 m). Identity on the flat game.
-func _tilt(p: Vector3) -> Basis:
-	if not _globe:
-		return Basis.IDENTITY
-	var up: Vector3 = (global_basis.inverse() * to_global(p).normalized()).normalized()
-	return Basis(Quaternion(Vector3.UP, up))
+## centre: the globe's middle in this frame.
+func _tilt(p: Vector3, centre: Vector3) -> Basis:
+	return Basis(Quaternion(Vector3.UP, (p - centre).normalized())) if _globe else Basis.IDENTITY
 
 
 func _hexes() -> Variant:
@@ -525,7 +557,7 @@ func open_water(p: Vector3) -> bool:
 
 
 func _in_view(p: Vector3) -> bool:
-	return _cam != null and _cam.is_position_in_frustum(_w(p)) and _l(_cam.global_position).distance_to(p) < 30.0
+	return _cam != null and _l(_cam.global_position).distance_to(p) < IN_VIEW_M and _cam.is_position_in_frustum(_w(p))
 
 
 ## TownLife and this hub's Fauna share the same tangent frame. A streamed
@@ -900,19 +932,64 @@ func _grounded(o: Animal) -> bool:
 	return true
 
 
-## Nudges a grounded animal out of any other it walked into (cheap: a few dozen animals).
-func _separate(a: Animal) -> void:
-	if not _grounded(a):
-		return
-	var ra: float = FaunaSpace.radius_of(a.sp, a.kind) * a.size
+## Who is near enough to a to bump into it before the list is made again. Every animal against
+## every other one was the largest part of a late world's frame (docs/qa/late_world.md).
+const CLOSE_S: float = 0.5
+const CLOSE_M: float = 3.0  # further than two animals close in on each other in CLOSE_S
+var _close: Dictionary = {}  # Animal -> Array[Animal] (kept here: animals that hold each other are never freed)
+
+
+func _close_to(a: Animal) -> Array[Animal]:
+	if age < a.close_until and _close.has(a):
+		return _close[a]
+	var out: Array[Animal] = []
+	var p: Vector3 = a.pos
+	var m: float = 0.55 * a.size + CLOSE_M
 	for o: Animal in animals:
+		var dx: float = o.pos.x - p.x
+		var dz: float = o.pos.z - p.z
+		var r: float = m + 0.55 * o.size
+		if dx * dx + dz * dz < r * r and o != a:
+			out.append(o)
+	_close[a] = out
+	a.close_until = age + CLOSE_S * (0.7 + 0.3 * fposmod(a.phase, 1.0))  # not all in one frame
+	return out
+
+
+## _separate for an animal in play. One that stands still looks only every STILL_LOOKS updates:
+## whoever walks into it steps back by itself every frame.
+const STILL_LOOKS: int = 4
+
+
+func _keep_apart(a: Animal) -> void:
+	if a.pos == a.still_at and a.still_n > 0:
+		a.still_n -= 1
+		return
+	var from: Vector3 = a.pos
+	_separate(a, _close_to(a))  # [fauna2]
+	a.still_at = from if a.pos == from else Vector3.INF
+	a.still_n = STILL_LOOKS - 1
+
+
+func _girth(a: Animal) -> float:
+	if a.girth < 0.0:
+		a.girth = FaunaSpace.radius_of(a.sp, a.kind)
+	return a.girth * a.size
+
+
+## Nudges a grounded animal out of any of `others` it walked into.
+func _separate(a: Animal, others: Array[Animal] = animals) -> void:
+	if others.is_empty() or not _grounded(a):
+		return
+	var ra: float = _girth(a)
+	for o: Animal in others:
 		var d := Vector2(a.pos.x - o.pos.x, a.pos.z - o.pos.z)
 		var mx: float = ra + 0.55 * o.size  # [orbB] cheap reject first (0.55: the largest radius_of)
 		if d.x * d.x + d.y * d.y >= mx * mx:
 			continue
 		if o == a or not _grounded(o) or (o.kind == "swim") != (a.kind == "swim"):
 			continue
-		var m: float = ra + FaunaSpace.radius_of(o.sp, o.kind) * o.size
+		var m: float = ra + _girth(o)
 		var l: float = d.length()
 		if l < m:
 			var push: Vector2 = (d / l if l > 0.001 else Vector2(1, 0)) * (m - l) * 0.5
@@ -1192,6 +1269,7 @@ func _remove(a: Animal) -> void:
 			ints.call("unregister", a.anchor)
 		a.anchor.queue_free()
 		a.anchor = null
+	_close.erase(a)
 	animals.erase(a)
 
 
@@ -1268,7 +1346,6 @@ func _process(delta: float) -> void:
 	if world == null or world.get("patch") == null:
 		return
 	_frame += 1
-	_frame_dt = delta
 	age += delta
 	var patch: Node3D = world.patch
 	var pv: Vector3 = patch.get("velocity") if patch.get("velocity") != null else Vector3.ZERO
@@ -1299,18 +1376,27 @@ func _process(delta: float) -> void:
 	var cam_p: Vector3 = _l(_cam.global_position) if _cam else _lumi_pos
 	for i: int in range(animals.size() - 1, -1, -1):
 		var a: Animal = animals[i]
-		if a.hex >= 0 and (a.home if a.kind in ["soarer", "surfacer"] else a.pos).distance_to(_lumi_pos) > despawn_r:  # [wildlife] circlers and longbacks by the spot they keep to
+		a.acc += delta
+		var turn: int = (_frame + i) % 6
+		var third: bool = turn % 3 == 0
+		if third and a.hex >= 0 and (a.home if a.kind in ["soarer", "surfacer"] else a.pos).distance_to(_lumi_pos) > despawn_r:  # [wildlife] circlers and longbacks by the spot they keep to
 			_remove(a)
 			continue
-		var far: bool = a.pos.distance_to(cam_p) > UPDATE_FAR and not FaunaClip.smooth  # [wildlife] a clip (dev) updates every frame
-		a.acc += delta
-		if far and (_frame + i) % 3 != 0:
-			continue
-		if _globe and not FaunaClip.smooth and (_frame + i) % (6 if far else 3) != 0 and a.pos.distance_to(_lumi_pos) > 10.0 and not _in_view(a.pos):
-			continue  # [orbB] offscreen and not by Lumi: every 3rd frame (far: every 6th)
+		if not FaunaClip.smooth and turn != 0:  # [wildlife] a clip (dev) updates every frame
+			var cam_d: float = a.pos.distance_to(cam_p)
+			var far: bool = cam_d > UPDATE_FAR
+			if far and not third:
+				continue
+			if _globe and (far or not third) and a.pos.distance_to(_lumi_pos) > 10.0 \
+					and not (cam_d < IN_VIEW_M and _cam != null and _cam.is_position_in_frustum(_w(a.pos))):
+				continue  # [orbB] offscreen and not by Lumi: every 3rd frame (far: every 6th)
+			if turn % 2 == 1 and cam_d > CALM_M and (a.state in CALM or (a.state == St.WALK and (a.kind == "bird" or a.sp == "mossback"))):
+				continue
 		var dt: float = minf(a.acc, 0.25)
 		a.acc = 0.0
 		a.fade = minf(a.fade + dt * 1.6, 1.0)
+		a.fresh = true
+		a.rig_dt += dt
 		_update(a, dt)
 		if a.anchor:
 			a.anchor.position = a.pos  # [orbB] (identical on the flat game)
@@ -1451,7 +1537,7 @@ func _update(a: Animal, dt: float) -> void:
 				a.target = _wander_target(a, 4.0)
 				a.state = St.WALK
 	if a.kind != "school" and a.kind != "swarm":
-		_separate(a)  # [fauna2]
+		_keep_apart(a)
 	match a.kind:
 		"cat": _update_cat(a, dt)
 		"bird", "heron": _update_bird(a, dt)
@@ -2697,6 +2783,8 @@ func _batch(model: String) -> MultiMeshInstance3D:
 	mm.use_colors = true
 	mm.mesh = FaunaModels.mesh(model)
 	mm.instance_count = 8
+	for i: int in 8:
+		mm.set_instance_color(i, Color.WHITE)
 	mm.visible_instance_count = 0
 	var mi := MultiMeshInstance3D.new()
 	mi.name = "Fauna_" + model
@@ -2724,30 +2812,23 @@ func _batch(model: String) -> MultiMeshInstance3D:
 	return mi
 
 
-var _pend: Dictionary = {}  # model -> [PackedFloat32Array-free list of [xf, custom]] for this frame
+var _grown: bool = false  # a MultiMesh grew (which clears it) while this frame was being drawn
+const GLOW: String = "(glow)"  # Animal.drawn_as of a firefly swarm
 
 
+## Writes a model's next instance. Nothing is ever read back from the GPU.
 func _put(model: String, xf: Transform3D, custom: Color) -> void:
-	if not _pend.has(model):
-		_pend[model] = []
-	(_pend[model] as Array).append([xf, custom])
-	_counts[model] = int(_counts.get(model, 0)) + 1
-
-
-## Writes this frame's instances. Capacity grows first (which clears the buffer), then every
-## instance is written, so nothing is ever read back from the GPU.
-func _flush_batches() -> void:
-	for model: String in _pend:
-		var list: Array = _pend[model]
-		var mm: MultiMesh = _batch(model).multimesh
-		if list.size() > mm.instance_count:
-			mm.visible_instance_count = -1
-			mm.instance_count = nearest_po2(list.size())
-		for k: int in list.size():
-			mm.set_instance_transform(k, list[k][0])
-			mm.set_instance_color(k, Color.WHITE)
-			mm.set_instance_custom_data(k, list[k][1])
-		list.clear()
+	var k: int = int(_counts.get(model, 0))
+	var mm: MultiMesh = _batch(model).multimesh
+	if k >= mm.instance_count:
+		mm.visible_instance_count = -1
+		mm.instance_count = nearest_po2(k + 1)
+		for i: int in mm.instance_count:
+			mm.set_instance_color(i, Color.WHITE)
+		_grown = true
+	mm.set_instance_transform(k, xf)
+	mm.set_instance_custom_data(k, custom)
+	_counts[model] = k + 1
 
 
 ## Procedural meshes carry the rig (CUSTOM0); the vendor rat keeps its own materials.
@@ -2765,22 +2846,64 @@ const NEAR_CAM_M: float = 3.0
 const NEAR_CAM_KINDS: Array[String] = ["bird", "soarer"]
 
 
+## Draws the animals. One that has not moved since the last frame (far off, or out of view: _process
+## moves those every 3rd or 6th frame) keeps the instances it has, as long as they are still in place.
 func _draw_all() -> void:
+	_grown = false
+	_draw_pass()
+	if _grown:  # the instances written before it grew are gone
+		for a: Animal in animals:
+			a.fresh = a.rig == null
+		_draw_pass()
+	for model: String in _batches:
+		var mm: MultiMesh = (_batches[model] as MultiMeshInstance3D).multimesh
+		var n: int = int(_counts.get(model, 0))
+		if mm.visible_instance_count != n:
+			mm.visible_instance_count = n
+	if _glow and _glow.multimesh.visible_instance_count != _glow_n:
+		_glow.multimesh.visible_instance_count = _glow_n
+	if DevHooks.has("fauna-debug") and (_frame % 60 == 1 or _frame == 5):
+		_dev_drawn()
+
+
+## Whether a's instances from the last frame still stand where this frame's would go.
+func _still_drawn(a: Animal) -> bool:
+	if a.rig or a.drawn == 0:
+		return true
+	if a.drawn_as == GLOW:
+		if _glow_n != a.slot:
+			return false
+		_glow_n += a.drawn
+		return true
+	if int(_counts.get(a.drawn_as, 0)) != a.slot:
+		return false
+	_counts[a.drawn_as] = a.slot + a.drawn
+	return true
+
+
+func _draw_pass() -> void:
 	_counts.clear()
 	_glow_n = 0
+	var centre: Vector3 = to_local(Vector3.ZERO) if _globe else Vector3.ZERO
 	var now: float = Time.get_ticks_msec() * 0.001
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
 	var cam_at: Vector3 = cam.global_position if cam else Vector3.INF
 	for a: Animal in animals:
+		if not a.fresh and _still_drawn(a):
+			continue
+		a.fresh = false
+		a.drawn = 0
 		var s: float = a.size * clampf(a.fade, 0.0, 1.0)
 		if a.kind in NEAR_CAM_KINDS and cam_at != Vector3.INF:  # [v9d] a bird crossing the lens: shrink away, never a black blot over the screen
 			s *= clampf((_w(a.pos).distance_to(cam_at) - NEAR_CAM_M) / 3.0, 0.0, 1.0)
 		if s <= 0.001:
 			if a.rig:
 				a.rig.visible = false
+				a.rig_dt = 0.0
 			continue
 		match a.kind:
 			"school":
+				_slot(a, "fish")
 				var b := Basis(Vector3.UP, a.yaw)
 				for m: Array in a.members:
 					var off: Vector3 = m[0]
@@ -2792,7 +2915,8 @@ func _draw_all() -> void:
 						continue
 					_put("fish", Transform3D(Basis(Vector3.UP, fy).scaled(Vector3.ONE * s * (0.8 + 0.25 * fmod(ph, 1.0))), p), pack_custom(a.phase + ph, a.gait, 0.0, 0.0, a.coat, 0.0))
 			"drift":  # [wildlife] driftbells, each a little out of step with the others
-				var tbd: Basis = _tilt(a.pos)
+				_slot(a, "driftbell")
+				var tbd: Basis = _tilt(a.pos, centre)
 				var bd: Basis = tbd * Basis(Vector3.UP, a.yaw)
 				for m: Array in a.members:
 					var off3: Vector3 = m[0]
@@ -2803,6 +2927,7 @@ func _draw_all() -> void:
 						continue
 					_put("driftbell", Transform3D(tbd * Basis(Vector3.UP, ph3).scaled(Vector3.ONE * s * (0.8 + 0.3 * fmod(ph3, 1.0))), p3), pack_custom(a.phase + ph3, a.gait, 0.0, 0.0, a.coat, 0.0))
 			"swarm":
+				_slot(a, "bee" if a.sp == "bee" else GLOW)
 				for m: Array in a.members:
 					var off2: Vector3 = m[0]
 					var ph2: float = float(m[1])
@@ -2816,8 +2941,13 @@ func _draw_all() -> void:
 			_:
 				if a.kind == "surfacer" and a.state != St.SWIM and a.state != St.LEAVE:
 					continue  # [wildlife] the longback is down below
-				var tb: Basis = _tilt(a.pos)  # [orbB] the ground's own up (identity on the flat game)
+				var tb: Basis = _tilt(a.pos, centre)  # [orbB] the ground's own up (identity on the flat game)
 				var b2 := tb * Basis(Vector3.UP, a.yaw)
+				if a.rig:
+					a.rig.visible = true
+					_drive_rig(a, Transform3D(b2.scaled(Vector3.ONE * s), a.pos + tb * Vector3(0, a.bob, 0)), a.rig_dt)
+					a.rig_dt = 0.0
+					continue
 				if a.roll != 0.0:
 					b2 = b2 * Basis(Vector3.BACK, a.roll)
 				if a.pitch != 0.0:
@@ -2829,31 +2959,38 @@ func _draw_all() -> void:
 					breathe = 1.0 + sin(now * 1.6 + a.phase) * 0.025
 				var xf := Transform3D((b2 * Basis.from_scale(Vector3(s, s * breathe, s))) if _globe else b2.scaled(Vector3(s, s * breathe, s)), a.pos + tb * Vector3(0, a.bob, 0))
 				if a.block != Vector2i.MAX and is_instance_valid(_town):
-					xf.origin.y = maxf(xf.origin.y, _family_floor(a.block, a.pos, true))
-				if a.rig:
-					a.rig.visible = true
-					_drive_rig(a, Transform3D(tb * Basis(Vector3.UP, a.yaw).scaled(Vector3.ONE * s), a.pos + tb * Vector3(0, a.bob, 0)), _frame_dt)
-					continue
+					if a.pos != a.floor_at or age > a.floor_until:
+						a.floor_at = a.pos
+						a.floor_until = age + 1.0  # the lawn under it may grow
+						a.floor_y = _family_floor(a.block, a.pos, true)
+					xf.origin.y = maxf(xf.origin.y, a.floor_y)
 				var model: String = _model_for(a)
 				if model == "rat" and not is_rigged(FaunaModels.mesh("rat")):
 					xf = Transform3D(xf.basis * _rat_fix(), xf.origin)
+				_slot(a, model)
 				_put(model, xf, pack_custom(a.phase, a.gait, a.head_yaw, a.head_pitch, a.coat, a.tail))
-	_flush_batches()
-	for model: String in _batches:
-		var mm: MultiMesh = (_batches[model] as MultiMeshInstance3D).multimesh
-		mm.visible_instance_count = int(_counts.get(model, 0))
-	if _glow:
-		_glow.multimesh.visible_instance_count = _glow_n
-	if DevHooks.has("fauna-debug") and (_frame % 60 == 1 or _frame == 5):
-		print("[fauna] drawn ", _counts)
-		var vc: Camera3D = get_viewport().get_camera_3d()
-		if vc and _batches.has("fish"):
-			var mmf: MultiMesh = (_batches["fish"] as MultiMeshInstance3D).multimesh
-			var inview: int = 0
-			for k: int in mmf.visible_instance_count:
-				if vc.is_position_in_frustum(mmf.get_instance_transform(k).origin):
-					inview += 1
-			print("[fauna] cam ", vc.name, " at ", vc.global_position, " fish in view ", inview, " first ", mmf.get_instance_transform(0).origin)
+		if a.drawn_as == GLOW:
+			a.drawn = _glow_n - a.slot
+		else:
+			a.drawn = int(_counts.get(a.drawn_as, 0)) - a.slot
+
+
+## a's instances start here in this model's MultiMesh.
+func _slot(a: Animal, model: String) -> void:
+	a.drawn_as = model
+	a.slot = _glow_n if model == GLOW else int(_counts.get(model, 0))
+
+
+func _dev_drawn() -> void:
+	print("[fauna] drawn ", _counts)
+	var vc: Camera3D = get_viewport().get_camera_3d()
+	if vc and _batches.has("fish"):
+		var mmf: MultiMesh = (_batches["fish"] as MultiMeshInstance3D).multimesh
+		var inview: int = 0
+		for k: int in mmf.visible_instance_count:
+			if vc.is_position_in_frustum(mmf.get_instance_transform(k).origin):
+				inview += 1
+		print("[fauna] cam ", vc.name, " at ", vc.global_position, " fish in view ", inview, " first ", mmf.get_instance_transform(0).origin)
 
 
 var _rat_basis: Basis = Basis.IDENTITY

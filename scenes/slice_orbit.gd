@@ -324,6 +324,8 @@ func build(p_world: Node3D) -> void:
 	OrbitPreload.done()  # [v5load] the surface copies the worker mesh tasks read
 	FirstPicture.let_go()
 	globe.stats["junk_fill_ms"] = Time.get_ticks_msec() - t3
+	if loaded and not migrate:
+		_step_out_of_machines()
 	BuildBudget.lap("orbit junk fill")
 	BuildBudget.step("junk")
 	await BuildBudget.check("orbit junk")  # [orbE]
@@ -1613,6 +1615,50 @@ func restore_world() -> void:
 		HomewardDirector.of(w).check_soon()
 	if DevHooks.has("clock-check") or DevHooks.has("work-watch"):
 		DevHooks.tool("clock_check").after_restore(self)
+
+
+## A save from before the start yard was laid out again can have Lumi standing where a machine is now:
+## he steps to the nearest open ground instead of waking up inside it.
+func _step_out_of_machines() -> void:
+	var patch: Patch = w.get("patch")
+	var yard: SitePrefab = globe.site_manager.prefab(0) if globe.site_manager else null
+	if patch == null or yard == null or patch.global_position.distance_to(yard.global_position) > YARD_R:
+		return
+	# Behind the loader the machines' colliders are not in the space yet.
+	while is_instance_valid(patch) and not patch.can_process():
+		await get_tree().process_frame
+	for k: int in 2:
+		await get_tree().physics_frame
+	if not is_instance_valid(patch) or not in_machine(patch, patch.global_transform):
+		return
+	var home: Vector3 = yard.to_local(patch.global_position)
+	for ring: int in range(1, 13):
+		for k: int in 8 + ring * 4:
+			var at: Vector3 = home + Vector3(ring * 0.5, 0, 0).rotated(Vector3.UP, TAU * k / (8 + ring * 4))
+			var ground: Vector3 = yard.to_global(at)
+			if SiteReach.free_at(yard, globe.terrain, at) and not in_machine(patch, Transform3D(patch.global_basis, ground), 1.1):
+				patch.place_on_sphere(ground, patch.forward(), true)
+				cam.reset_frame(patch.forward())
+				cam.snap()
+				return
+
+
+const YARD_R: float = 16.0
+
+
+## True when a solid thing fills the middle of Lumi's box with him standing at `xf`.
+func in_machine(patch: Patch, xf: Transform3D, grow: float = 0.7) -> bool:
+	var box := BoxShape3D.new()
+	box.size = Vector3(SiteReach.BOX.x * grow, SiteReach.BOX.y * 0.8, SiteReach.BOX.z * grow)
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = box
+	q.collision_mask = PhysLayers.SOLID  # the box starts above the ground
+	q.exclude = [patch.get_rid()]
+	q.transform = xf.translated_local(Vector3(0, SiteReach.BOX_Y, 0))
+	for hit: Dictionary in patch.get_world_3d().direct_space_state.intersect_shape(q, 8):
+		if hit["collider"] is StaticBody3D:
+			return true
+	return false
 
 
 ## A save made at a far base: its town (pad, rocket, bin, bench) is built behind the loading screen.
