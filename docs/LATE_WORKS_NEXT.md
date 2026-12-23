@@ -45,7 +45,7 @@ Several models build on Ochre's files (`night_sun_geo.gd`, `palm_house_geo.gd`, 
   sea (`mail_run.gd` `dock_xf(8)`, `mail_lane.gd`) and the bund of the home yard. Shallow water beside the pad, away from the boat,
   suits the Reef Hall. The glider must not start while Lumi has the meta "aboard". Newest branch: `team/tidewell-more`.
 - **Anvil, Cinder Gate:** the new chapters use no ground there.
-- **Rime, Drill Camp:** no answer yet from the thread that builds the new chapters.
+- **Rime, Drill Camp:** the new chapters use no ground near it (their ice sheets lie 72 to 250 m from bases 6, 13 and 3).
 
 ### Prices
 Aim: first stage about 5 minutes of late income, last ones 20 to 35, 2 to 3 hours a planet, no Parts (late players lack them).
