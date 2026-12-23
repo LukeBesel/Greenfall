@@ -434,12 +434,14 @@ func survey_cost() -> BigNum:
 
 ## Takes a fresh snapshot of the planet state (free on first use).
 func survey() -> void:
+	var ht: int = Hitch.t()
 	if cells and shell:  # [orbE]
 		shell.update(1000.0)  # flush pending big-hex aggregates first
 		_shell_snap = SphereMapMesh.snapshot(shell)
 	_snapshot = cells.state.duplicate() if cells else planet.state.duplicate()
 	_snapshot_time = float(GameState.stats.get("time_played", 0.0))
 	_build_mesh()
+	Hitch.mark("map globe", ht)
 
 
 func open_view() -> void:
@@ -461,10 +463,14 @@ func open_view() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
 	Audio.play("whoosh", 0.7, -8.0)
+	var ht: int = Hitch.t()
 	_set_handheld(holder != null and world_root != null)
+	Hitch.mark("map place", ht)
 	_root.modulate.a = 0.0
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.25)
+	ht = Hitch.t()
 	_refresh_text()
+	Hitch.mark("map text", ht)
 	if sphere_grid and int(patch_cell_provider.call()) >= 0:  # [v2map] open on Lumi's side of the globe
 		focus_on(int(patch_cell_provider.call()))
 	_rocket_card.visible = travel_in_map  # [v2map]
@@ -1399,7 +1405,7 @@ func _seg_blocker(space: PhysicsDirectSpaceState3D, a: Vector3, b: Vector3) -> S
 	return str(_mesh_hit(a, b).get("name", ""))
 
 
-## The solid-looking meshes round Lumi, collected when the map opens: [[TriangleMesh, to-local
+## The solid-looking meshes round Lumi, collected when the map opens: [[Mesh, later its TriangleMesh, to-local
 ## transform, to-world transform, name]]. Colliders do not cover everything that is drawn (the
 ## lean-to's roof has none, so the camera stood over it and the roof filled the view).
 var _view_meshes: Array = []
@@ -1413,22 +1419,19 @@ func _collect_view_meshes() -> void:
 		return
 	var up: Vector3 = (holder.call("up") as Vector3) if holder.has_method("up") else Vector3.UP
 	var head: Vector3 = holder.global_position + up * 1.7
-	var stack: Array[Node] = [world_root]
-	while not stack.is_empty():
-		var n: Node = stack.pop_back()
-		if n == holder or n == _anchor or n == _beam or n == _world_cam or n == _shade:
+	# The renderer knows what stands near Lumi. Asking every node of the world held the picture
+	# for a moment each time the map opened.
+	var near := AABB(head, Vector3.ZERO).grow(VIEW_MESH_REACH)
+	for id: int in RenderingServer.instances_cull_aabb(near, holder.get_world_3d().scenario):
+		var mi := instance_from_id(id) as MeshInstance3D
+		if mi == null or mi.mesh == null or not mi.is_visible_in_tree() or not world_root.is_ancestor_of(mi):
 			continue
-		if n is Node3D and not (n as Node3D).visible:
+		if mi == _beam or mi == _shade or holder.is_ancestor_of(mi) or _anchor.is_ancestor_of(mi):
 			continue
-		if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
-			var mi: MeshInstance3D = n
-			var ab: AABB = mi.global_transform * mi.get_aabb()
-			if ab.get_longest_axis_size() <= VIEW_MESH_MAX and ab.grow(VIEW_MESH_REACH).has_point(head) and _looks_solid(mi):
-				var tm: TriangleMesh = mi.mesh.generate_triangle_mesh()
-				if tm != null:
-					_view_meshes.append([tm, mi.global_transform.affine_inverse(), mi.global_transform, _solid_name(mi)])
-		for c: Node in n.get_children():
-			stack.append(c)
+		var ab: AABB = mi.global_transform * mi.get_aabb()
+		if ab.get_longest_axis_size() > VIEW_MESH_MAX or not ab.grow(VIEW_MESH_REACH).has_point(head) or not _looks_solid(mi):
+			continue
+		_view_meshes.append([mi.mesh, mi.global_transform.affine_inverse(), mi.global_transform, _solid_name(mi)])
 
 
 ## Not see-through: glass, glows, beams, decals and holograms do not hide the map.
@@ -1451,7 +1454,15 @@ func _mesh_hit(a: Vector3, b: Vector3) -> Dictionary:
 	var best_d: float = INF
 	for e: Array in _view_meshes:
 		var inv: Transform3D = e[1]
-		var hit: Dictionary = (e[0] as TriangleMesh).intersect_segment(inv * a, inv * b)
+		var from: Vector3 = inv * a
+		var to: Vector3 = inv * b
+		if e[0] is Mesh:  # its triangles are read back from the graphics card only if the line meets its box
+			if (e[0] as Mesh).get_aabb().grow(0.01).intersects_segment(from, to) == null:
+				continue
+			e[0] = (e[0] as Mesh).generate_triangle_mesh()
+		if e[0] == null:
+			continue
+		var hit: Dictionary = (e[0] as TriangleMesh).intersect_segment(from, to)
 		if hit.is_empty():
 			continue
 		var pos: Vector3 = (e[2] as Transform3D) * (hit["position"] as Vector3)

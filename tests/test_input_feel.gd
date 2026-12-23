@@ -10,6 +10,11 @@ extends GutTest
 var lumi: Patch
 
 
+## The sweeps are written for 120 ticks a second: the same times at the rate in use.
+static func _ticks(at_120: Array) -> Array:
+	return at_120.map(func(n: int) -> int: return roundi(n * Engine.physics_ticks_per_second / 120.0))
+
+
 func before_all() -> void:
 	lumi = await InputProbe.make_lumi(get_tree())
 
@@ -64,16 +69,16 @@ func test_trigger_counts_from_a_depth_and_does_not_flicker() -> void:
 
 
 func test_hop_pressed_before_landing_and_after_an_edge() -> void:
-	var b: Dictionary = await InputProbe.jump_buffer_sweep(get_tree(), lumi, [8, 14, 16, 20])
+	var b: Dictionary = await InputProbe.jump_buffer_sweep(get_tree(), lumi, _ticks([8, 14, 16, 20]))
 	assert_gte(float(b["max_ms"]), 120.0, "a press %.0f ms before landing hops on landing" % float(b["max_ms"]))
 	assert_lt(float(b["miss_ms"]), 200.0, "a press long before is forgotten (%.0f ms)" % float(b["miss_ms"]))
-	var c: Dictionary = await InputProbe.coyote_sweep(get_tree(), lumi, [6, 12, 18])
+	var c: Dictionary = await InputProbe.coyote_sweep(get_tree(), lumi, _ticks([6, 12, 18]))
 	assert_gte(float(c["max_ms"]), 100.0, "a press %.0f ms after the edge still hops" % float(c["max_ms"]))
 	assert_between(float(c["miss_ms"]), float(c["max_ms"]), 160.0, "not in mid fall (%.0f ms)" % float(c["miss_ms"]))
 
 
 func test_use_pressed_just_before_there_is_something_to_use() -> void:
-	var r: Dictionary = await InputProbe.use_buffer_sweep(get_tree(), lumi, [0, 6, 16, 24])
+	var r: Dictionary = await InputProbe.use_buffer_sweep(get_tree(), lumi, _ticks([0, 6, 16, 24]))
 	assert_gte(float(r["max_ms"]), 120.0, "E %.0f ms before the bale is in reach picks it up %s" % [float(r["max_ms"]), str(r["table"])])
 	assert_lt(float(r["miss_ms"]), 250.0, "a press long before is forgotten")
 	assert_true(bool(r["once"]), "the kept press acts once (the bale stays in hand)")

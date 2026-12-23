@@ -133,10 +133,7 @@ func play() -> void:
 		world.music.set_cinematic(true)
 	if world.get("hud"):  # [orbD] the globe slice may run without these
 		world.hud.visible = false
-	if world.get("cam"):
-		world.cam.input_enabled = false
-	if world.patch.input is PlayerInput:
-		(world.patch.input as PlayerInput).enabled = false
+	StoryScene.set_input(world, false)
 	_set_bars(90.0)
 	Audio.play_turn("fanfare", 0.7, -8.0)  # [sound] takes its turn with the stingers
 	var patch: Node3D = world.patch
@@ -259,10 +256,7 @@ func _restore() -> void:
 	_cam = null
 	if world.get("hud"):  # [orbD]
 		world.hud.visible = true
-	if world.get("cam"):
-		world.cam.input_enabled = true
-	if world.patch.input is PlayerInput:
-		(world.patch.input as PlayerInput).enabled = true
+	StoryScene.set_input(world, true)
 	if world.get("music") != null:
 		world.music.set_cinematic(false)
 

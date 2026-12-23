@@ -279,7 +279,7 @@ func open_menu() -> void:
 	(_menu.find_child("SkipTutorialBtn", true, false) as Button).visible = tut != null and not tut.done()
 	var pb: Button = _menu.find_child("PhotoBtn", true, false) as Button  # [camp3]
 	if pb:
-		pb.visible = CameraBot.available()
+		pb.visible = CameraBot.available() and not StoryScene.busy(get_parent())  # paused over an old TV's vision
 	var rb: Button = _menu.find_child("RadioBtn", true, false) as Button  # [v10snd]
 	if rb:
 		rb.visible = Tunes.radio_open() or Tunes.glim_built()

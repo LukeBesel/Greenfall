@@ -257,13 +257,7 @@ func _quiet() -> bool:
 		return false
 	if os_ != null and os_.purpose != null and os_.purpose.title_node() != null:
 		return false  # nor over a base's arrival title: the film hid the HUD and the name was never seen
-	var intro: Variant = world.get("intro")
-	if intro is Intro and (intro as Intro).busy():
-		return false
-	var fs: Variant = world.get("first_seed")
-	if fs is FirstSeed and bool((fs as FirstSeed).get("_active")):
-		return false
-	return not BloomFinale.playing and not CradleAnswers.playing and not Homecoming.playing  # [home]
+	return not StoryScene.busy(world)
 
 
 func _play(beat: int) -> void:

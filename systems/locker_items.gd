@@ -5,7 +5,7 @@ extends RefCounted
 ## purchases, but cannot replace newer choices or resurrect deleted outfits.
 
 const OWNED := ["pet_friends", "skins_unlocked", "style_bought", "style_earned", "ship_fittings", "treasures",
-	"trinkets", "shards_found", "museum_eggs", "codex"]
+	"trinkets", "shards_found", "museum_eggs", "codex", "visions_found"]
 const CHOICES := ["patch_skin", "lumi_style", "lumi_looks", "designs_looks_only"]
 const SECRETS := ["jukebox_encore", "egg_lost_cat"]
 
