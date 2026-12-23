@@ -1,0 +1,45 @@
+--- a/tools/autoplay.gd
++++ b/tools/autoplay.gd
+@@ -564,6 +564,14 @@
+ 			if (key == asked or _at_far()) and not _skip_hex.has(h) and not _far_given_up.has(h):
+ 				_focus_hex = h
+ 				_far_cells[h] = true  # kept by _far_focus too
++				# [rime] Its trash only loads near Lumi: walk over first. Left where it stood, the bot found
++				# the cell empty, skipped it and took it up again every tick, and cleaned nothing else.
++				var at_h: Vector3 = world.field.hex_center(h)
++				if at_h.distance_to(p.global_position) > 12.0 and float(_find_walk.get(h, 0.0)) < 300.0:
++					_find_walk[h] = float(_find_walk.get(h, 0.0)) + _dt
++					_set_task("find")
++					_go(p, at_h, 3.0)
++					return true
+ 			continue
+ 		if key != asked and p.global_position.distance_to(spot) > 40.0:
+ 			continue
+@@ -577,6 +585,7 @@
+ 
+ 
+ var _find_t: Dictionary = {}
++var _find_walk: Dictionary = {}  # hex -> seconds spent walking to it
+ 
+ 
+ func _do_shard(p: Patch) -> bool:
+@@ -1617,6 +1626,19 @@
+ 	var ob_m: Objectives = world.get("objectives") as Objectives
+ 	if ob_m and str(ob_m.current().get("key", "")) == "map_seen":
+ 		GameState.flags["map_seen"] = true
++	# 2b4) [rime] The machine the card names (Rime's Telescope), and the finished requests a "Fill N requests"
++	# step waits for: a person claims them on the board.
++	if ob_m and str(ob_m.current().get("type", "")) == "build":
++		var card_build: String = str(ob_m.current().get("key", ""))
++		if HubBuilds.listed(world, card_build) and str(HubBuilds.entry(world, card_build)["reason"]) == "" and HubBuilds.build(world, card_build):
++			_event("build", {"id": card_build})
++			_progress()
++	var board: Contracts = world.get("contracts") as Contracts
++	if board and _card_key() == "contracts_done" and BenchTiers.tab_open("contracts"):
++		for i: int in Contracts.slots().size():
++			if str(Contracts.slots()[i].get("state", "")) == "done" and board.claim(i) >= 0.0:
++				_event("request", {"done": Contracts.done_total()})
++				_progress()
+ 	# 2c) [buddy] Glim's Lantern and Hex Scanner when affordable (1.5x margin: never starves the core loop).
+ 	for gid: String in ["light", "scan"]:
+ 		if Glim.block_reason(gid) == "" and GameState.can_afford_all(Glim.next_cost(gid), 1.5) and _card_spare(float(Glim.next_cost(gid).get("cubes", 0.0)), float(Glim.next_cost(gid).get("parts", 0.0))) and Glim.buy(gid):

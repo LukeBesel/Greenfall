@@ -1,0 +1,41 @@
+--- a/story/objectives.gd
++++ b/story/objectives.gd
+@@ -2730,6 +2730,12 @@
+ 			out = {"to": "hex" if offer.get("saving", false) else "bench", "row": offer.get("row", ["bots", ""])}
+ 		"research":
+ 			out = {"to": "bench", "row": ["research", key]}
++		"tower":  # [rime] a planet's own tower step: build it, then its Mk row
++			out = {"to": "bench", "row": ["build", "signal_tower"] if SignalTower.tier() == 0 else ["patch", "hb_signal_tower"]}
++		"bench":
++			out = {"to": "bench", "row": ["patch", "bench_tier"]}
++		"build":  # [rime] a named machine (the Telescope)
++			out = {"to": "bench", "row": ["build", key]}
+ 		"hub_level", "bases_l5", "frontier_base":
+ 			out = {"to": "bench", "row": ["patch", "hub_level"]}
+ 			if str(def.get("hub", "")) == "second":
+@@ -2771,6 +2777,10 @@
+ 					out = {"to": "place", "pos": stn.recycler.to_global(Recycler.PAD_LOCAL), "row": []}
+ 				else:
+ 					out = {"to": "bench", "row": ["build", "recycler"]}
++			elif key in ["research_done", "contracts_done"] and bench_short(def):  # [rime] the desk or the board first
++				out = {"to": "bench" if GameState.can_afford_all(BenchTiers.next_cost()) else "hex", "row": ["patch", "bench_tier"]}
++			elif key == "contracts_done":  # [rime] requests are taken and claimed on the board
++				out = {"to": "bench" if board_ready() else "hex", "row": ["contracts", "claim"]}
+ 			elif key in DEPOT_STATS:
+ 				out["to"] = "depot" if key != "cubes_cashed" or (p and not p.carried.is_empty()) else "hex"
+ 			elif key in BENCH_STATS:
+@@ -2793,6 +2803,14 @@
+ 	return _resolve(_earn_first(def, out))
+ 
+ 
++## [rime] A finished request waits on the board.
++static func board_ready() -> bool:
++	for slot: Variant in Contracts.slots():
++		if slot is Dictionary and str((slot as Dictionary).get("state", "")) == "done":
++			return true
++	return false
++
++
+ ## [beam] A step paid at the bench (or the Bot Bay) whose price can't be paid yet: the beam goes out
+ ## to the junk to earn it, the bench row stays the step's (the card's chips say what is missing).
+ ## "Rebuild the base to level 2", the rocket's Mk II and the goals' upgrades, base levels and robots
