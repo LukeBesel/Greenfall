@@ -1054,11 +1054,13 @@ func _spawn(key: String, e: Dictionary) -> bool:
 	elif a.kind == "bird":
 		var ak: String = "%s|%d" % [sid, a.hex]
 		var anc: Vector3 = _anchors.get(ak, Vector3.INF)
-		if anc == Vector3.INF or not FaunaRules.spot_ok(f, _w(anc), 0.4):
+		if anc == Vector3.INF or not FaunaRules.spot_ok(f, _w(anc), 0.4) or _props_blocked(anc, 0.1):  # a tree may have grown there
 			anc = find_spot(sid, a.hex)
 			_anchors[ak] = anc
 		if anc != Vector3.INF:
 			p = find_spot(sid, a.hex, anc, 1.6)
+			if p == Vector3.INF:
+				p = find_spot(sid, a.hex, anc, 3.2)  # a big flock: no two on one spot
 			if p == Vector3.INF:
 				p = anc
 			# [fauna2] Some sit up on a lamp post, a roof edge or a tree instead.
@@ -1541,6 +1543,18 @@ func _wander_target(a: Animal, r: float) -> Vector3:
 	return a.pos
 
 
+## The nearest free ground round an animal that stands in something (a.pos when there is none in 4 m).
+func _way_out(a: Animal) -> Vector3:
+	var turn: float = float(hash(a.key) % 16)  # a flock does not all go one way
+	for ring: int in range(1, 9):
+		for k: int in 8:
+			var p: Vector3 = a.pos + Vector3.FORWARD.rotated(Vector3.UP, TAU * (float(k) + turn / 16.0) / 8.0) * 0.5 * float(ring)
+			if FaunaRules.spot_ok(world.field, _w(p), 0.35) and spot_free(p, a.sp, a.kind, a, a.size):
+				p.y = _ground_y(p)
+				return p
+	return a.pos
+
+
 func _update(a: Animal, dt: float) -> void:
 	a.t -= dt
 	a.fed_t = maxf(0.0, a.fed_t - dt)
@@ -1565,6 +1579,8 @@ func _update(a: Animal, dt: float) -> void:
 					return
 			elif not FaunaRules.spot_ok(world.field, _w(a.pos), 0.2, false) or _props_blocked(a.pos, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.8):
 				a.target = _wander_target(a, 4.0)
+				if a.target == a.pos:  # its own ground is under a bush that grew: no way starts there
+					a.target = _way_out(a)
 				a.state = St.WALK
 	if a.kind != "school" and a.kind != "swarm":
 		_keep_apart(a)

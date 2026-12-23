@@ -14,6 +14,7 @@ const JERBOA_SHY_M: float = 3.2
 
 const COVEY_WARY_M: float = 7.5  # Lumi walking nearer than this: they run
 const COVEY_FLY_M: float = 3.6  # ... than this: they fly (Fauna._update_bird)
+const COVEY_GAP_M: float = 0.5  # between two birds that land
 const COVEY_RUN: float = 1.7
 const COVEY_LOOSE_M: float = 2.4  # further than this from the first bird: it runs to catch up
 
@@ -132,9 +133,14 @@ static func _lands(fa: Fauna, a: Fauna.Animal, ln: float) -> Vector3:
 ## The covey's running. Flying, pecking and short steps stay with Fauna._update_bird. a.base: 1 while
 ## it runs. (FaunaLife keeps a.home on the covey's first bird: "herd" in its data.)
 static func _covey(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
-	if a.state in [Fauna.St.FLY, Fauna.St.SOAR, Fauna.St.PERCH] or fa._scared(a, COVEY_FLY_M):
+	if a.state in [Fauna.St.FLY, Fauna.St.SOAR, Fauna.St.PERCH]:
 		a.base = 0.0
 		return false
+	if fa._scared(a, COVEY_FLY_M):
+		a.base = 0.0
+		fa._take_off(a, true)
+		_land_apart(fa, a)
+		return true
 	var wary: bool = fa._lumi_speed > 0.4 and fa._lumi_dist(a) < COVEY_WARY_M
 	if a.base > 0.0:
 		var there: bool = fa._step(a, COVEY_RUN * (0.9 + 0.2 * fposmod(float(hash(a.key)) * 0.001, 1.0)), dt, 0.12)
@@ -156,6 +162,25 @@ static func _covey(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	if a.t <= 0.0 and a.state != Fauna.St.WALK and fa._rng.randf() < 0.1 and str(a.key).ends_with("|0"):
 		return _runs_to(fa, a, fa._wander_target(a, 5.0))  # the first bird moves on, the others follow
 	return false
+
+
+## The covey comes down round the first bird's landing spot, every bird on ground of its own.
+static func _land_apart(fa: Fauna, a: Fauna.Animal) -> void:
+	var taken: Array[Vector3] = []
+	var mid: Vector3 = a.target
+	for o: Fauna.Animal in fa.animals:
+		if o.sp != a.sp or o.state != Fauna.St.FLY or o.target.distance_to(mid) > 2.5:
+			continue
+		for k: int in 40:
+			var n: float = float(k)
+			var p: Vector3 = mid + Vector3.FORWARD.rotated(Vector3.UP, n * 2.4) * 0.55 * sqrt(n)
+			if taken.any(func(q: Vector3) -> bool: return Vector2(q.x - p.x, q.z - p.z).length() < COVEY_GAP_M):
+				continue
+			if FaunaRules.spot_ok(fa.world.field, fa._w(p), 0.3) and not fa._props_blocked(p, 0.15):
+				p.y = fa._ground_y(p)
+				o.target = p
+				break
+		taken.append(o.target)
 
 
 static func _runs_to(fa: Fauna, a: Fauna.Animal, to: Vector3) -> bool:
