@@ -226,7 +226,7 @@ func _after_island() -> void:
 
 
 func open_chart() -> void:
-	if phase() == "ready" and not mail._hopping() and not bool(world().call("any_modal_open")):
+	if phase() == "ready":
 		chart.call("open")
 
 
@@ -263,8 +263,6 @@ func use_board() -> void:
 func _warn() -> void:
 	GameState.stats[WARN] = 1
 	_keep()
-	Audio.play("radio", 0.9, -4.0)
-	await get_tree().create_timer(1.2).timeout
 	open_chart()
 
 

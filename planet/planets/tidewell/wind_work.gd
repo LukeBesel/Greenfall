@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 	if here != site:
 		_leave()
 		site = here
-	if jobs.is_empty() and site > 0 and not run.row(site).is_empty() and (run.phase() in ["ready", "watch", "shore", "lamp"]):
+	if jobs.is_empty() and site > 0 and not run.row(site).is_empty() and (run.phase() in ["ready", "watch", "shore", "lamp", "over"]):
 		var p: SitePrefab = run.purpose().sm.prefab(site)
 		if p != null and p.is_built:
 			_arrive()
