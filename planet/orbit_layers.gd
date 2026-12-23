@@ -359,6 +359,9 @@ func _map_hint(_hex: int, _pos: Vector3, _bonus: BigNum) -> void:
 func open_survey() -> void:
 	if survey.is_open or system_map.is_open or so.any_screen_open():
 		return
+	var late := LateDirector.of(so.w)
+	if late and late.placer and late.placer.is_open:
+		return  # Garden Mode has the screen: Tab opened the map over it, and closing the map gave Lumi his legs back under the placer
 	if so.sites and so.sites.picker and so.sites.picker.is_open:  # [v2map] the rocket's list is up
 		return
 	so.set_input(false)
