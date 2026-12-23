@@ -724,6 +724,8 @@ func relocate_blocked(cell: int, hidden: Callable = Callable()) -> Array:
 			if not dropped.has(pid):
 				keep.append(pid)
 		hex_pieces[cell] = keep
+		if not Array(keep).any(func(pid: int) -> bool: return piece_alive[pid] == 1):
+			hex_left[cell] = 0.0  # [late works] not a rounding rest: with nothing left to pick up it could never turn clean
 	return [moved, dropped]
 
 

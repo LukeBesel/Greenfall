@@ -260,6 +260,7 @@ static func _base(world: Node) -> Array:
 				"gain": [_tr("Bales sell for +%d%%") % roundi(hub.sell_mult() * 100.0), _tr("Bales sell for +%d%%") % roundi(next_scale * 100.0)],
 				"action": TranslationServer.translate("Build base level %d") % (hub.level + 1), "act": func() -> bool: return hub.upgrade()})
 	out.append_array(_trim(ahead))
+	out.append_array(LateWorks.rows(world))
 	return out
 
 

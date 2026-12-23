@@ -429,9 +429,9 @@ func test_every_base_asks_for_its_own_work() -> void:
 
 
 ## The way to Anvil is the share of clean land alone: no number of bases, and no base level.
-func test_fifteen_percent_opens_anvil_however_many_bases_sleep() -> void:
+func test_eight_percent_opens_anvil_however_many_bases_sleep() -> void:
 	var leave: Dictionary = Homeward.leave_def(Homeward.planet_index(PLANET))
-	assert_almost_eq(float(leave["pct"]), 0.15, 0.0001)
+	assert_almost_eq(float(leave["pct"]), 0.08, 0.0001)
 	for k: String in ["hubs", "base_level", "hub_level"]:
 		assert_false(leave.has(k), "the gate does not ask for %s" % k)
 	assert_true(Homeward.leave_pct_opens(Homeward.planet_index(PLANET)))

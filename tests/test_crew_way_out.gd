@@ -67,9 +67,10 @@ func test_a_robot_in_a_corner_finds_the_way_out(kind: String = use_parameters(["
 		crew._think(crew.units[0], 1.0 / 30.0)
 		bot.step(1.0 / 30.0)
 		crew._yard_drive.update(crew)
-		if crew._yard_drive._task >= 0:
-			WorkerThreadPool.wait_for_task_completion(crew._yard_drive._task)
-			crew._yard_drive._task = WorkerThreadPool.add_task(func() -> void: pass)
+		# The search is ready by the next step, however busy the computer is: the test's clock would
+		# run on without it, and after eight seconds the crew gives the job up.
+		while crew._yard_drive._task >= 0 and not WorkerThreadPool.is_task_completed(crew._yard_drive._task):
+			OS.delay_usec(100)
 		for w: Array in walls:
 			inside += 1 if bot.dir.angle_to(w[0]) * crew.surface.radius < float(w[1]) - 0.3 else 0
 	assert_lt(bot.dir.angle_to(end) * crew.surface.radius, 3.0, "%s arrives (%.0f s)" % [kind, t])

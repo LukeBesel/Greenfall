@@ -330,8 +330,8 @@ func _process(delta: float) -> void:
 		Vfx.burst("spark", at, Color(1.0, 0.7, 0.32), 0.8)  # [v7look] was "sparkle" (hard star dots)
 		if randf() < 0.5:
 			Vfx.burst("spark", at + Vector3(0, -0.1, 0), Color(1.0, 0.86, 0.6), 0.5)
-		if is_inside_tree() and randf() < 0.4 and Audio.has_sound("zap"):
-			Audio.play("zap", randf_range(1.2, 1.6), -24.0)
+		if is_inside_tree() and randf() < 0.15 and Audio.has_sound("zap"):
+			Audio.play_at("zap", at, randf_range(1.2, 1.6), -24.0, 0.04, "", 6.0, 30.0)
 
 
 ## The first radio link lets WREN test the pod from the Cradle. The damaged

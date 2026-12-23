@@ -451,7 +451,7 @@
 {"id": "Add a Haul Bug here to carry the crew’s bales to the bin.", "now": "ここでHaul Bugを作って、クルーのベールをゴミ箱へ運んでもらおう。"},
 {"id": "Go to the rocket on the pad. Home is first on its list.", "now": "発射台のロケットへ行こう。リストの一番上がホームだよ。"},
 {"id": "Perfect! {interact} to pick up. Burn the rest for +%d cubes.", "now": "パーフェクト！{interact}で拾おう。残りも燃やせば+%dキューブ。"},
-{"id": "Press {cube} on the check. One Perfect adds %d cubes after %d bales.", "now": "チェックで{cube}を押そう。パーフェクトが1回あれば+%dキューブ。もらえるのはベール%d個の後。"},
+{"id": "Press {cube} on the check. One Perfect adds %d cubes after %d bales.", "now": "チェックで{cube}を押そう。パーフェクト1回で+%dキューブ（ベール%d個の後）。"},
 {"id": "Perfect! {cube} to bale. Burn one more for +%d cubes.", "now": "パーフェクト！{cube}で圧縮。あと1個燃やせば+%dキューブ。"},
 {"id": "Perfect! {cube} to bale. Burn the rest for +%d cubes.", "now": "パーフェクト！{cube}で圧縮。残りも燃やせば+%dキューブ。"},
 {"id": "Carry bales to the scale by the bin for cubes.", "now": "ゴミ箱のそばのはかりへベールを運んで、キューブを稼ごう。"},

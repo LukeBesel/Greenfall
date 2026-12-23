@@ -140,6 +140,7 @@ func _rebuild(gain: int = 0) -> void:
 	ws.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	ws.follow_focus = true
 	wl.add_child(ws)
+	PadScroll.on(ws)
 	_worlds_box = VBoxContainer.new()
 	_worlds_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_worlds_box.add_theme_constant_override("separation", 8)
@@ -168,6 +169,7 @@ func _rebuild(gain: int = 0) -> void:
 	hs.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	hs.follow_focus = true
 	hl.add_child(hs)
+	PadScroll.on(hs)
 	_heir_box = VBoxContainer.new()
 	_heir_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_heir_box.add_theme_constant_override("separation", 8)

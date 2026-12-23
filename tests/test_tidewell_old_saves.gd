@@ -89,6 +89,25 @@ func test_bases_that_are_awake_are_not_asked_for() -> void:
 	assert_eq(_money(), [500.0, 5.0], "their gifts came when they woke")
 
 
+## The radio was answered before the outer islands and the boat's later chapters came: those chapters
+## are left out, and after Sunk Pier the card goes on to Far Rig without showing each of their steps.
+func test_chapters_that_are_left_out_do_not_come_up_one_by_one() -> void:
+	_awake(range(1, 11))
+	GameState.flags["tw_harbour_answered"] = true
+	var card: Objectives = _load(true, "")
+	GameState.flags["tw_harbour_answered"] = true
+	for d: Dictionary in card.chain:
+		if d.has("trail"):
+			GameState.stats[d["key"]] = int(d["target"])
+	card.step = _at(card, "hub_wake_11")
+	card.complete()
+	assert_eq(card.current()["id"], "hub_fly_12")
+	_awake(range(1, 12))
+	card.step = _at(card, "hub_wake_11")
+	card.complete()
+	assert_eq(card.current()["id"], "tw_pct25", "with Far Rig awake only the clean share for the way onward is left")
+
+
 ## One of the three woken as a side base: only the two others are asked for, each by its own name.
 func test_one_side_base_awake() -> void:
 	for site: int in [9, 10, 11]:
@@ -118,6 +137,39 @@ func test_a_step_that_is_gone_from_the_route_leaves_a_card() -> void:
 	GameState.flags = {"objectives_v2": true, "objectives_v3": true, "onboard_brief": true, "signal_tower": 1, "rocket_tier": 7,
 		"route_ids": ids, "objective_step": ids.find("tw_tern_rocks")}
 	assert_eq(_again().current()["id"], "tw_mail_boat")
+
+
+## Old ground whose sea has no way for the boat: the boat's chapters are left out.
+class World extends Node:
+	var objectives: Objectives
+
+
+func _leave_out(card: Objectives, chapters: Array) -> void:
+	var world: World = add_child_autofree(World.new())
+	world.objectives = card
+	for file: String in chapters:
+		var run: Node = (load("res://planet/planets/tidewell/%s.gd" % file) as GDScript).new()
+		run.set_process(false)
+		world.add_child(run)
+		run.call("_skip")
+
+
+func test_a_ferry_that_is_left_out_is_passed_at_once() -> void:
+	_awake(range(1, 11))
+	var card: Objectives = _load(true, "tw_answer")
+	card.step = _at(card, "tw_lost_log")
+	_leave_out(card, ["lost_run"])
+	assert_eq(card.current()["id"], "hub_fly_12")
+
+
+func test_chapters_left_out_before_their_turn_are_passed_when_it_comes() -> void:
+	_awake(range(1, 11))
+	var card: Objectives = _load(true, "tw_answer")
+	card.step = _at(card, "hub_wake_11")
+	_leave_out(card, ["song_run", "grove_run", "lost_run"])
+	assert_eq(card.current()["id"], "hub_wake_11", "not before the island is done")
+	card.complete()
+	assert_eq(card.current()["id"], "hub_fly_12", "none of their cards comes up")
 
 
 func _at(card: Objectives, id: String) -> int:

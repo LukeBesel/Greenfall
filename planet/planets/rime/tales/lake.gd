@@ -1074,7 +1074,8 @@ func _bot_line(it: Ice, q: Vector2, id: String) -> Dictionary:
 		var way: int = (1 if l.way_at(i).dot(along) > 0.0 else -1) if along != Vector2.ZERO \
 			else (1 if up >= 0 and (down < 0 or posmod(up - i, l.done.size()) <= posmod(i - down, l.done.size())) else -1)
 		var next: int = up if way > 0 else down
-		if next >= 0:
+		var off: int = posmod((next - i) * way, l.done.size())
+		if next >= 0 and off <= RUN + 4:  # farther along the cut ice he only gets too fast for the bends: walk over
 			return {"pos": it.at(_beyond(l, i + 8 * way)), "near": 0.3, "press": false}
 	var g: Vector2i = _gap(l, q)
 	_bot_way = 1 if l.points[g.x].distance_to(q) <= l.points[g.y + 1].distance_to(q) else -1

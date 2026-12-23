@@ -1,0 +1,1178 @@
+{
+ "E   Take the lift and ride the wire": {
+  "de": "E   Mit dem Lift hoch und am Seil fahren",
+  "es": "E   Subir en el ascensor y bajar por el cable",
+  "fr": "E   Prendre l'ascenseur et descendre le câble",
+  "ja": "E   リフトで上がってワイヤーに乗る",
+  "pt_BR": "E   Subir no elevador e descer pelo cabo",
+  "zh_CN": "E   乘升降机上去，坐缆绳滑下来"
+ },
+ "E   Take the lift and slide down": {
+  "de": "E   Mit dem Lift hoch und hinunterrutschen",
+  "es": "E   Subir en el ascensor y bajar por el tobogán",
+  "fr": "E   Prendre l'ascenseur et glisser jusqu'en bas",
+  "ja": "E   リフトで上がってすべりおりる",
+  "pt_BR": "E   Subir no elevador e descer escorregando",
+  "zh_CN": "E   乘升降机上去，滑下来"
+ },
+ "E   Take the lift and ride the bobsled": {
+  "de": "E   Mit dem Lift hoch und Bob fahren",
+  "es": "E   Subir en el ascensor y bajar en bobsleigh",
+  "fr": "E   Prendre l'ascenseur et descendre en bobsleigh",
+  "ja": "E   リフトで上がってボブスレーに乗る",
+  "pt_BR": "E   Subir no elevador e descer de bobsled",
+  "zh_CN": "E   乘升降机上去，坐雪橇滑下来"
+ },
+ "E   Take the lift and fly the glider": {
+  "de": "E   Mit dem Lift hoch und mit dem Gleiter fliegen",
+  "es": "E   Subir en el ascensor y volar en el planeador",
+  "fr": "E   Prendre l'ascenseur et voler en planeur",
+  "ja": "E   リフトで上がってグライダーで飛ぶ",
+  "pt_BR": "E   Subir no elevador e voar no planador",
+  "zh_CN": "E   乘升降机上去，驾滑翔机飞行"
+ },
+ "E   Take a ride": {
+  "de": "E   Eine Fahrt machen",
+  "es": "E   Dar una vuelta",
+  "fr": "E   Faire un tour",
+  "ja": "E   乗ってみる",
+  "pt_BR": "E   Dar uma volta",
+  "zh_CN": "E   玩一趟"
+ },
+ "{interact}  to the end": {
+  "de": "{interact}  zum Ende",
+  "es": "{interact}  ir al final",
+  "fr": "{interact}  aller à la fin",
+  "ja": "{interact}  終わりまで進む",
+  "pt_BR": "{interact}  ir para o fim",
+  "zh_CN": "{interact}  直接到终点"
+ },
+ "E   build %s: %s": {
+  "de": "E   %s bauen: %s",
+  "es": "E   construir %s: %s",
+  "fr": "E   construire · %s : %s",
+  "ja": "E   %sを建てる：%s",
+  "pt_BR": "E   construir %s: %s",
+  "zh_CN": "E   建造%s：%s"
+ },
+ "Stage": {
+  "de": "Stufe",
+  "es": "Etapa",
+  "fr": "Étape",
+  "ja": "段階",
+  "pt_BR": "Etapa",
+  "zh_CN": "阶段"
+ },
+ "Not enough %s.": {
+  "de": "Nicht genug %s.",
+  "es": "Necesitas más %s.",
+  "fr": "Pas assez de %s.",
+  "ja": "%sが足りない。",
+  "pt_BR": "Precisa de mais %s.",
+  "zh_CN": "%s不足。"
+ },
+ "%s: %s is built.": {
+  "de": "%s: %s ist gebaut.",
+  "es": "%s: %s, construido.",
+  "fr": "%s : %s, c'est construit.",
+  "ja": "%s：%sが完成した。",
+  "pt_BR": "%s: %s, construção pronta.",
+  "zh_CN": "%s：%s建好了。"
+ },
+ "We have more glass than we need, Lumi.": {
+  "de": "Wir haben mehr Glas, als wir brauchen, Lumi.",
+  "es": "Tenemos más vidrio del que necesitamos, Lumi.",
+  "fr": "On a plus de verre qu'il n'en faut, Lumi.",
+  "ja": "ガラスがもう使いきれないほどあるよ、Lumi。",
+  "pt_BR": "Temos mais vidro do que precisamos, Lumi.",
+  "zh_CN": "我们的玻璃多得用不完了，Lumi。"
+ },
+ "The miners left drawings on the pad. None of it is work. Build it if you like it.": {
+  "de": "Die Bergleute haben Zeichnungen auf dem Landeplatz gelassen. Nichts davon ist Arbeit. Bau es, wenn es dir gefällt.",
+  "es": "Los mineros dejaron dibujos en la plataforma. Nada de eso es trabajo. Constrúyelo si te gusta.",
+  "fr": "Les mineurs ont laissé des dessins sur l'aire. Rien de tout ça n'est du travail. Construis-les si ça te plaît.",
+  "ja": "鉱山の人たちが、着陸パッドに図面を残していった。どれも仕事じゃない。気に入ったら建ててみて。",
+  "pt_BR": "Os mineiros deixaram desenhos na plataforma. Nada disso é trabalho. Construa se gostar.",
+  "zh_CN": "矿工们在停机坪上留下了图纸。都不是任务。喜欢的话就建吧。"
+ },
+ "The Night Sun": {
+  "de": "Die Nachtsonne",
+  "es": "El Sol nocturno",
+  "fr": "Le Soleil de nuit",
+  "ja": "夜の太陽",
+  "pt_BR": "O Sol da Noite",
+  "zh_CN": "夜之太阳"
+ },
+ "A tower that keeps the light of two suns and gives it back at night.": {
+  "de": "Ein Turm, der das Licht zweier Sonnen sammelt und nachts zurückgibt.",
+  "es": "Una torre que guarda la luz de dos soles y la devuelve de noche.",
+  "fr": "Une tour qui garde la lumière de deux soleils et la rend la nuit.",
+  "ja": "ふたつの太陽の光をためて、夜に返してくれる塔。",
+  "pt_BR": "Uma torre que guarda a luz de dois sóis e a devolve à noite.",
+  "zh_CN": "一座高塔，收集两个太阳的光，在夜里还给大地。"
+ },
+ "The Footing": {
+  "de": "Das Fundament",
+  "es": "Los cimientos",
+  "fr": "Les fondations",
+  "ja": "土台",
+  "pt_BR": "A Fundação",
+  "zh_CN": "地基"
+ },
+ "A round stone base, and the first steel above it.": {
+  "de": "Ein runder Steinsockel und darüber der erste Stahl.",
+  "es": "Una base redonda de piedra y, encima, el primer acero.",
+  "fr": "Un socle de pierre rond et, dessus, le premier acier.",
+  "ja": "丸い石の土台と、その上の最初の鉄骨。",
+  "pt_BR": "Uma base redonda de pedra e, em cima dela, o primeiro aço.",
+  "zh_CN": "圆形的石头底座，上面是第一段钢架。"
+ },
+ "That is a deep hole for a lamp.": {
+  "de": "Ganz schön tiefes Loch für eine Lampe.",
+  "es": "Es un hoyo muy hondo para una lámpara.",
+  "fr": "C'est un trou bien profond pour une lampe.",
+  "ja": "ランプひとつに、ずいぶん深い穴だね。",
+  "pt_BR": "É um buraco bem fundo para uma lâmpada.",
+  "zh_CN": "给一盏灯挖这么深的坑啊。"
+ },
+ "The Shaft": {
+  "de": "Der Schaft",
+  "es": "El fuste",
+  "fr": "Le fût",
+  "ja": "塔の柱",
+  "pt_BR": "O Fuste",
+  "zh_CN": "塔身"
+ },
+ "Steel and warm glass, all the way up to where the wind is steady.": {
+  "de": "Stahl und warmes Glas, bis ganz nach oben, wo der Wind gleichmäßig weht.",
+  "es": "Acero y vidrio cálido hasta arriba, donde el viento es constante.",
+  "fr": "De l'acier et du verre chaud, jusqu'en haut, là où le vent est régulier.",
+  "ja": "鋼とあたたかい色のガラスが、風のおだやかな高さまで続く。",
+  "pt_BR": "Aço e vidro quente até lá em cima, onde o vento é constante.",
+  "zh_CN": "钢铁和暖色的玻璃，一直升到风平稳的高处。"
+ },
+ "I can see it from up here now.": {
+  "de": "Jetzt kann ich ihn von hier oben sehen.",
+  "es": "Ya lo veo desde aquí arriba.",
+  "fr": "Je le vois d'ici, maintenant.",
+  "ja": "ここからも見えるようになったよ。",
+  "pt_BR": "Já dá para ver daqui de cima.",
+  "zh_CN": "现在我从上面也能看见它了。"
+ },
+ "The Gallery": {
+  "de": "Die Galerie",
+  "es": "La galería",
+  "fr": "La galerie",
+  "ja": "展望台",
+  "pt_BR": "A Galeria",
+  "zh_CN": "观景廊"
+ },
+ "A round glass deck at the top, high over the whole mine.": {
+  "de": "Ein rundes Glasdeck an der Spitze, hoch über der ganzen Mine.",
+  "es": "Una cubierta redonda de vidrio en lo alto, muy por encima de toda la mina.",
+  "fr": "Une plateforme de verre ronde au sommet, bien au-dessus de la mine.",
+  "ja": "鉱山を見わたす、てっぺんの丸いガラスの床。",
+  "pt_BR": "Um deque redondo de vidro no topo, bem acima da mina inteira.",
+  "zh_CN": "塔顶的圆形玻璃平台，高高在整座矿场之上。"
+ },
+ "The whole mine fits in one window from there.": {
+  "de": "Von dort passt die ganze Mine in ein Fenster.",
+  "es": "Desde ahí, la mina entera cabe en una ventana.",
+  "fr": "De là-haut, toute la mine tient dans une fenêtre.",
+  "ja": "あそこからなら、鉱山がまるごと窓ひとつに入るね。",
+  "pt_BR": "De lá, a mina inteira cabe numa janela.",
+  "zh_CN": "从那里看，整座矿场都装进一扇窗里。"
+ },
+ "The Great Lens": {
+  "de": "Die Große Linse",
+  "es": "La gran lente",
+  "fr": "La grande lentille",
+  "ja": "大きなレンズ",
+  "pt_BR": "A Grande Lente",
+  "zh_CN": "巨型透镜"
+ },
+ "It fills with sunlight all day and shines all night.": {
+  "de": "Sie füllt sich den ganzen Tag mit Sonnenlicht und leuchtet die ganze Nacht.",
+  "es": "Se llena de sol todo el día y brilla toda la noche.",
+  "fr": "Elle se remplit de soleil tout le jour et brille toute la nuit.",
+  "ja": "昼は太陽の光をため、夜はずっと光り続ける。",
+  "pt_BR": "Ela se enche de sol o dia todo e brilha a noite toda.",
+  "zh_CN": "白天装满阳光，整夜发亮。"
+ },
+ "Ochre has three suns tonight, Lumi.": {
+  "de": "Heute Nacht hat Ochre drei Sonnen, Lumi.",
+  "es": "Esta noche Ochre tiene tres soles, Lumi.",
+  "fr": "Ochre a trois soleils ce soir, Lumi.",
+  "ja": "今夜のOchreには太陽が三つあるよ、Lumi。",
+  "pt_BR": "Ochre tem três sóis hoje à noite, Lumi.",
+  "zh_CN": "今晚 Ochre 有三个太阳，Lumi。"
+ },
+ "The Palm House": {
+  "de": "Das Palmenhaus",
+  "es": "El Palmeral de cristal",
+  "fr": "La Palmeraie",
+  "ja": "ヤシの温室",
+  "pt_BR": "A Casa das Palmeiras",
+  "zh_CN": "椰林温室"
+ },
+ "A glasshouse with a real garden, a short walk from the pad.": {
+  "de": "Ein Glashaus mit einem echten Garten, nur ein paar Schritte vom Landeplatz.",
+  "es": "Un invernadero con un jardín de verdad, a un paseo corto de la plataforma.",
+  "fr": "Une serre avec un vrai jardin, à deux pas de l'aire.",
+  "ja": "着陸パッドからすぐの、本物の庭があるガラスの家。",
+  "pt_BR": "Uma estufa com um jardim de verdade, pertinho da plataforma.",
+  "zh_CN": "一座有真正花园的玻璃房，离停机坪只有几步路。"
+ },
+ "The Glass Hall": {
+  "de": "Die Glashalle",
+  "es": "La sala de vidrio",
+  "fr": "La salle de verre",
+  "ja": "ガラスの広間",
+  "pt_BR": "O Salão de Vidro",
+  "zh_CN": "玻璃大厅"
+ },
+ "Iron ribs, tall panes, a stone floor and the first beds.": {
+  "de": "Eiserne Rippen, hohe Scheiben, ein Steinboden und die ersten Beete.",
+  "es": "Costillas de hierro, cristales altos, suelo de piedra y los primeros arriates.",
+  "fr": "Des nervures de fer, de hautes vitres, un sol de pierre et les premiers massifs.",
+  "ja": "鉄の骨組み、背の高いガラス、石の床、そして最初の花だん。",
+  "pt_BR": "Costelas de ferro, vidraças altas, piso de pedra e os primeiros canteiros.",
+  "zh_CN": "铁骨架、高高的玻璃、石地板，还有第一批花坛。"
+ },
+ "Every pane was sand once.": {
+  "de": "Jede Scheibe war einmal Sand.",
+  "es": "Cada cristal fue arena una vez.",
+  "fr": "Chaque vitre a été du sable.",
+  "ja": "どのガラスも、昔は砂だったんだよ。",
+  "pt_BR": "Cada vidraça já foi areia.",
+  "zh_CN": "每块玻璃都曾经是沙子。"
+ },
+ "The Spring": {
+  "de": "Die Quelle",
+  "es": "El manantial",
+  "fr": "La source",
+  "ja": "泉",
+  "pt_BR": "A Nascente",
+  "zh_CN": "泉水"
+ },
+ "A glass dome on the roof, a pool inside, and two channels that carry water out into the yard.": {
+  "de": "Eine Glaskuppel auf dem Dach, ein Becken darin und zwei Rinnen, die Wasser hinaus auf den Hof leiten.",
+  "es": "Una cúpula de vidrio en el tejado, un estanque dentro y dos canales que llevan el agua al patio.",
+  "fr": "Un dôme de verre sur le toit, un bassin à l'intérieur et deux rigoles qui mènent l'eau jusque dans la cour.",
+  "ja": "屋根にはガラスのドーム、中には池、そして庭へ水を運ぶ二本の水路。",
+  "pt_BR": "Uma cúpula de vidro no telhado, um lago dentro e dois canais que levam água até o pátio.",
+  "zh_CN": "屋顶上的玻璃圆顶，里面的水池，还有两条把水引到院子里的水渠。"
+ },
+ "It got out. I think it likes the yard.": {
+  "de": "Es ist entwischt. Ich glaube, es mag den Hof.",
+  "es": "Se ha escapado. Creo que le gusta el patio.",
+  "fr": "Elle s'est échappée. Je crois que la cour lui plaît.",
+  "ja": "水が外に出ちゃった。庭が気に入ったみたい。",
+  "pt_BR": "Ela escapou. Acho que gostou do pátio.",
+  "zh_CN": "水跑出来了。我想它喜欢这个院子。"
+ },
+ "The Garden": {
+  "de": "Der Garten",
+  "es": "El jardín",
+  "fr": "Le jardin",
+  "ja": "庭園",
+  "pt_BR": "O Jardim",
+  "zh_CN": "花园"
+ },
+ "Tall palms inside and out, flowers up the walls, and lanterns for the evening.": {
+  "de": "Hohe Palmen drinnen und draußen, Blüten an den Wänden und Laternen für den Abend.",
+  "es": "Palmeras altas dentro y fuera, flores por las paredes y faroles para la noche.",
+  "fr": "De grands palmiers dedans et dehors, des fleurs le long des murs et des lanternes pour le soir.",
+  "ja": "中にも外にも高いヤシの木、壁をのぼる花、夕方のためのランタン。",
+  "pt_BR": "Palmeiras altas dentro e fora, flores subindo pelas paredes e lanternas para o anoitecer.",
+  "zh_CN": "里外都有高大的椰子树，花爬满墙壁，还有傍晚点亮的灯笼。"
+ },
+ "The miners never saw this much green.": {
+  "de": "So viel Grün haben die Bergleute nie gesehen.",
+  "es": "Los mineros nunca vieron tanto verde.",
+  "fr": "Les mineurs n'ont jamais vu autant de vert.",
+  "ja": "鉱山の人たちは、こんなにたくさんの緑を見たことがなかったんだね。",
+  "pt_BR": "Os mineiros nunca viram tanto verde.",
+  "zh_CN": "矿工们从没见过这么多绿色。"
+ },
+ "The Long Slide": {
+  "de": "Die Lange Rutsche",
+  "es": "El Gran tobogán",
+  "fr": "Le Grand toboggan",
+  "ja": "長いすべり台",
+  "pt_BR": "O Longo Escorregador",
+  "zh_CN": "长滑梯"
+ },
+ "A glass slide from the top of the Night Sun down to the yard. Lumi can ride it as often as he likes.": {
+  "de": "Eine Glasrutsche von der Spitze der Nachtsonne bis hinunter auf den Hof. Lumi kann sie so oft rutschen, wie er mag.",
+  "es": "Un tobogán de vidrio desde lo alto del Sol nocturno hasta el patio. Lumi puede bajar todas las veces que quiera.",
+  "fr": "Un toboggan de verre, du sommet du Soleil de nuit jusqu'à la cour. Lumi peut le descendre autant qu'il veut.",
+  "ja": "夜の太陽のてっぺんから庭まで続くガラスのすべり台。Lumiは何度でもすべれる。",
+  "pt_BR": "Um escorregador de vidro do topo do Sol da Noite até o pátio. Lumi pode descer quantas vezes quiser.",
+  "zh_CN": "从夜之太阳顶端一直滑到院子的玻璃滑梯。Lumi 想滑几次都行。"
+ },
+ "The Slide": {
+  "de": "Die Rutsche",
+  "es": "El tobogán",
+  "fr": "Le toboggan",
+  "ja": "すべり台",
+  "pt_BR": "O Escorregador",
+  "zh_CN": "滑梯"
+ },
+ "Amber and teal glass all the way down, and a lift to the top.": {
+  "de": "Bernsteinfarbenes und türkises Glas bis ganz nach unten und ein Lift nach oben.",
+  "es": "Vidrio ámbar y turquesa hasta abajo, y un ascensor hasta arriba.",
+  "fr": "Du verre ambre et turquoise jusqu'en bas, et un ascenseur jusqu'en haut.",
+  "ja": "下までずっと琥珀色と青緑のガラス。上まではリフトで。",
+  "pt_BR": "Vidro âmbar e turquesa até lá embaixo, e um elevador até o topo.",
+  "zh_CN": "一路都是琥珀色和青色的玻璃，还有通往顶端的升降机。"
+ },
+ "I would hold on, if I had hands.": {
+  "de": "Ich würde mich festhalten, wenn ich Hände hätte.",
+  "es": "Yo me agarraría, si tuviera manos.",
+  "fr": "Je m'accrocherais, si j'avais des mains.",
+  "ja": "わたしに手があったら、しっかりつかまるけどね。",
+  "pt_BR": "Eu me seguraria, se tivesse mãos.",
+  "zh_CN": "要是我有手，我会抓紧的。"
+ },
+ "The Lights": {
+  "de": "Die Lichter",
+  "es": "Las luces",
+  "fr": "Les lumières",
+  "ja": "灯り",
+  "pt_BR": "As Luzes",
+  "zh_CN": "灯光"
+ },
+ "Lamps along the whole slide, for riding at night.": {
+  "de": "Lampen an der ganzen Rutsche, zum Rutschen bei Nacht.",
+  "es": "Lámparas a lo largo de todo el tobogán, para bajar de noche.",
+  "fr": "Des lampes tout le long du toboggan, pour descendre la nuit.",
+  "ja": "夜でもすべれるように、すべり台にずっと並ぶランプ。",
+  "pt_BR": "Lâmpadas por todo o escorregador, para descer à noite.",
+  "zh_CN": "沿着整条滑梯的灯，夜里也能滑。"
+ },
+ "Go on. One more time.": {
+  "de": "Na los. Einmal noch.",
+  "es": "Venga. Una vez más.",
+  "fr": "Vas-y. Encore une fois.",
+  "ja": "さあ、もう一回。",
+  "pt_BR": "Vai. Só mais uma vez.",
+  "zh_CN": "去吧。再来一次。"
+ },
+ "The pans are full of salt, Lumi. I have run out of places to put it.": {
+  "de": "Die Salzpfannen sind voll, Lumi. Ich weiß nicht mehr, wohin mit dem Salz.",
+  "es": "Las salinas están llenas, Lumi. Ya no sé dónde meter la sal.",
+  "fr": "Les salines débordent, Lumi. Je ne sais plus où mettre le sel.",
+  "ja": "塩田が塩でいっぱいだよ、Lumi。もう置き場所がない。",
+  "pt_BR": "As salinas estão cheias, Lumi. Não tenho mais onde pôr o sal.",
+  "zh_CN": "盐田都满了，Lumi。我找不到地方放盐了。"
+ },
+ "Someone left sketches on the pad. Not work, just nice. Build them if you like.": {
+  "de": "Jemand hat Skizzen auf dem Landeplatz gelassen. Keine Arbeit, einfach nur schön. Bau sie, wenn du magst.",
+  "es": "Alguien dejó bocetos en la plataforma. No es trabajo, solo es bonito. Constrúyelos si quieres.",
+  "fr": "Quelqu'un a laissé des croquis sur l'aire. Pas du travail, juste de jolies choses. Construis-les si tu veux.",
+  "ja": "だれかが着陸パッドにスケッチを残していった。仕事じゃなくて、ただすてきなもの。よかったら建ててみて。",
+  "pt_BR": "Alguém deixou esboços na plataforma. Não é trabalho, é só bonito. Construa se quiser.",
+  "zh_CN": "有人在停机坪上留下了草图。不是任务，只是好看。喜欢就建吧。"
+ },
+ "The Rain Tree": {
+  "de": "Der Regenbaum",
+  "es": "El Árbol de la lluvia",
+  "fr": "L'Arbre à pluie",
+  "ja": "雨の木",
+  "pt_BR": "A Árvore da Chuva",
+  "zh_CN": "雨之树"
+ },
+ "A great tree of sea glass and old pipe that lets the rain fall in curtains.": {
+  "de": "Ein großer Baum aus Meerglas und alten Rohren, der den Regen in Vorhängen fallen lässt.",
+  "es": "Un gran árbol de vidrio marino y tubos viejos que deja caer la lluvia en cortinas.",
+  "fr": "Un grand arbre de verre marin et de vieux tuyaux qui laisse tomber la pluie en rideaux.",
+  "ja": "海のガラスと古いパイプでできた、雨をカーテンのように降らせる大きな木。",
+  "pt_BR": "Uma grande árvore de vidro marinho e canos velhos que deixa a chuva cair em cortinas.",
+  "zh_CN": "一棵用海玻璃和旧管道做成的大树，让雨像帘子一样落下。"
+ },
+ "The Roots": {
+  "de": "Die Wurzeln",
+  "es": "Las raíces",
+  "fr": "Les racines",
+  "ja": "根",
+  "pt_BR": "As Raízes",
+  "zh_CN": "树根"
+ },
+ "A round basin on arching roots of old pipe, with a ring of low jets.": {
+  "de": "Ein rundes Becken auf geschwungenen Wurzeln aus alten Rohren, mit einem Ring niedriger Fontänen.",
+  "es": "Un estanque redondo sobre raíces arqueadas de tubo viejo, con un anillo de surtidores bajos.",
+  "fr": "Un bassin rond sur des racines arquées en vieux tuyaux, avec un anneau de petits jets.",
+  "ja": "古いパイプの根がアーチになって支える丸い池。低い噴水がぐるりと囲む。",
+  "pt_BR": "Uma bacia redonda sobre raízes arqueadas de cano velho, com um anel de jatos baixos.",
+  "zh_CN": "旧管道弯成拱形的树根，托着一座圆形水池，周围一圈低低的喷泉。"
+ },
+ "Those pipes used to carry silt.": {
+  "de": "Durch diese Rohre floss früher Schlick.",
+  "es": "Por esos tubos antes pasaba lodo.",
+  "fr": "Ces tuyaux transportaient de la vase.",
+  "ja": "あのパイプは、昔は泥を運んでいたんだ。",
+  "pt_BR": "Esses canos levavam lodo.",
+  "zh_CN": "那些管子以前是运淤泥的。"
+ },
+ "The Trunk": {
+  "de": "Der Stamm",
+  "es": "El tronco",
+  "fr": "Le tronc",
+  "ja": "幹",
+  "pt_BR": "O Tronco",
+  "zh_CN": "树干"
+ },
+ "A braided trunk, 30 metres tall, with a channel of water winding down it.": {
+  "de": "Ein geflochtener Stamm, 30 Meter hoch, an dem sich eine Wasserrinne herunterwindet.",
+  "es": "Un tronco trenzado de 30 metros de alto, con un canal de agua que baja enroscándose.",
+  "fr": "Un tronc tressé de 30 mètres de haut, où un filet d'eau descend en spirale.",
+  "ja": "高さ30メートルの編みこまれた幹。水の流れが巻きつくように下りていく。",
+  "pt_BR": "Um tronco trançado de 30 metros de altura, com um canal de água que desce dando voltas.",
+  "zh_CN": "编织而成的树干，高30米，一道水流盘绕而下。"
+ },
+ "The water takes the long way down.": {
+  "de": "Das Wasser nimmt den langen Weg nach unten.",
+  "es": "El agua baja por el camino largo.",
+  "fr": "L'eau prend le chemin le plus long.",
+  "ja": "水は遠回りして下りるんだね。",
+  "pt_BR": "A água desce pelo caminho mais longo.",
+  "zh_CN": "水走的是远路。"
+ },
+ "The Branches": {
+  "de": "Die Äste",
+  "es": "Las ramas",
+  "fr": "Les branches",
+  "ja": "枝",
+  "pt_BR": "Os Galhos",
+  "zh_CN": "树枝"
+ },
+ "Five broad leaves of sea glass, each letting a curtain of water fall.": {
+  "de": "Fünf breite Blätter aus Meerglas, und von jedem fällt ein Vorhang aus Wasser.",
+  "es": "Cinco hojas anchas de vidrio marino, y de cada una cae una cortina de agua.",
+  "fr": "Cinq larges feuilles de verre marin, et de chacune tombe un rideau d'eau.",
+  "ja": "海のガラスの大きな葉が五枚。それぞれから水のカーテンが落ちる。",
+  "pt_BR": "Cinco folhas largas de vidro marinho, e de cada uma cai uma cortina de água.",
+  "zh_CN": "五片宽大的海玻璃叶子，每一片都垂下一道水帘。"
+ },
+ "You can stand behind the rain now, Lumi.": {
+  "de": "Jetzt kannst du hinter dem Regen stehen, Lumi.",
+  "es": "Ahora puedes ponerte detrás de la lluvia, Lumi.",
+  "fr": "Tu peux te tenir derrière la pluie maintenant, Lumi.",
+  "ja": "これで雨の裏側に立てるよ、Lumi。",
+  "pt_BR": "Agora você pode ficar atrás da chuva, Lumi.",
+  "zh_CN": "现在你可以站在雨的后面了，Lumi。"
+ },
+ "The Crown": {
+  "de": "Die Krone",
+  "es": "La copa",
+  "fr": "La couronne",
+  "ja": "樹冠",
+  "pt_BR": "A Copa",
+  "zh_CN": "树冠"
+ },
+ "Twenty more leaves, with water falling from leaf to leaf and lit from inside at night.": {
+  "de": "Zwanzig weitere Blätter. Das Wasser fällt von Blatt zu Blatt und leuchtet nachts von innen.",
+  "es": "Veinte hojas más, con agua que cae de hoja en hoja, iluminada por dentro de noche.",
+  "fr": "Vingt feuilles de plus, où l'eau tombe de feuille en feuille, éclairée de l'intérieur la nuit.",
+  "ja": "さらに二十枚の葉。水が葉から葉へと落ち、夜は内側から光る。",
+  "pt_BR": "Mais vinte folhas, com água caindo de folha em folha, iluminada por dentro à noite.",
+  "zh_CN": "又添二十片叶子，水从一片落到另一片，夜里从里面发光。"
+ },
+ "It has never once been late with the rain.": {
+  "de": "Er kam mit dem Regen noch nie zu spät.",
+  "es": "Nunca ha llegado tarde con la lluvia.",
+  "fr": "Il n'a jamais été en retard d'une pluie.",
+  "ja": "雨の時間に遅れたことは一度もないよ。",
+  "pt_BR": "Ela nunca se atrasou com a chuva.",
+  "zh_CN": "它下雨从来没有迟到过。"
+ },
+ "The Reef Hall": {
+  "de": "Die Riffhalle",
+  "es": "La Sala del arrecife",
+  "fr": "La Halle du récif",
+  "ja": "サンゴ礁の館",
+  "pt_BR": "O Salão do Recife",
+  "zh_CN": "珊瑚礁馆"
+ },
+ "A hall like an upturned boat, with a living reef behind the glass.": {
+  "de": "Eine Halle wie ein umgedrehtes Boot, mit einem lebenden Riff hinter Glas.",
+  "es": "Una sala como un barco volcado, con un arrecife vivo tras el cristal.",
+  "fr": "Une halle comme un bateau retourné, avec un récif vivant derrière la vitre.",
+  "ja": "ひっくり返した船のような館。ガラスの向こうに生きたサンゴ礁がある。",
+  "pt_BR": "Um salão como um barco virado, com um recife vivo atrás do vidro.",
+  "zh_CN": "像一艘翻过来的船，玻璃后面是活的珊瑚礁。"
+ },
+ "The Upturned Hull": {
+  "de": "Der Kieloben-Rumpf",
+  "es": "El casco invertido",
+  "fr": "La coque renversée",
+  "ja": "さかさまの船体",
+  "pt_BR": "O Casco Virado",
+  "zh_CN": "倒扣的船身"
+ },
+ "A long hall of bent timber and sea-green glass on a pier, with one great reef tank inside.": {
+  "de": "Eine lange Halle aus gebogenem Holz und seegrünem Glas auf einem Pier, mit einem großen Riffbecken darin.",
+  "es": "Una sala larga de madera curvada y vidrio verde mar sobre un muelle, con un gran acuario de arrecife dentro.",
+  "fr": "Une longue halle de bois courbé et de verre vert d'eau sur une jetée, avec un grand bassin de récif à l'intérieur.",
+  "ja": "桟橋に建つ、曲げた木と海の色のガラスの長い館。中には大きなサンゴ礁の水そうがひとつ。",
+  "pt_BR": "Um salão comprido de madeira curvada e vidro verde-mar sobre um píer, com um grande tanque de recife dentro.",
+  "zh_CN": "码头上一座用弯木和海绿色玻璃建成的长厅，里面有一个巨大的珊瑚礁水箱。"
+ },
+ "Somebody built a boat upside down. It still holds water.": {
+  "de": "Jemand hat ein Boot verkehrt herum gebaut. Wasser hält es trotzdem.",
+  "es": "Alguien construyó un barco al revés. Aun así, no pierde agua.",
+  "fr": "Quelqu'un a construit un bateau à l'envers. Il est quand même étanche.",
+  "ja": "だれかが船をさかさまに作ったんだね。それでも水はもれない。",
+  "pt_BR": "Alguém construiu um barco de cabeça para baixo. Mesmo assim, não vaza.",
+  "zh_CN": "有人把船造反了。不过还是不漏水。"
+ },
+ "The Reef Tunnel": {
+  "de": "Der Rifftunnel",
+  "es": "El túnel del arrecife",
+  "fr": "Le tunnel du récif",
+  "ja": "サンゴ礁のトンネル",
+  "pt_BR": "O Túnel do Recife",
+  "zh_CN": "珊瑚礁隧道"
+ },
+ "The hall grows longer, and a glass tunnel runs under the water below a round skylight.": {
+  "de": "Die Halle wird länger, und ein Glastunnel führt unter dem Wasser hindurch, unter einem runden Oberlicht.",
+  "es": "La sala se alarga, y un túnel de vidrio pasa bajo el agua, bajo un tragaluz redondo.",
+  "fr": "La halle s'allonge, et un tunnel de verre passe sous l'eau, sous une verrière ronde.",
+  "ja": "館が長くのび、丸い天窓の下で、ガラスのトンネルが水の中を通る。",
+  "pt_BR": "O salão fica mais comprido, e um túnel de vidro passa debaixo da água, sob uma claraboia redonda.",
+  "zh_CN": "长厅变得更长，圆形天窗下，一条玻璃隧道从水中穿过。"
+ },
+ "You can walk under the sea now. Your feet stay dry.": {
+  "de": "Jetzt kannst du unter dem Meer spazieren. Deine Füße bleiben trocken.",
+  "es": "Ahora puedes caminar bajo el mar. Con los pies secos.",
+  "fr": "Tu peux marcher sous la mer maintenant. Les pieds au sec.",
+  "ja": "これで海の中を歩けるよ。足はぬれないまま。",
+  "pt_BR": "Agora você pode andar debaixo do mar. Com os pés secos.",
+  "zh_CN": "现在你可以在海底散步了。脚还是干的。"
+ },
+ "The Living Garden": {
+  "de": "Der Lebende Garten",
+  "es": "El jardín vivo",
+  "fr": "Le jardin vivant",
+  "ja": "生きた庭",
+  "pt_BR": "O Jardim Vivo",
+  "zh_CN": "活的花园"
+ },
+ "Reef tanks along the walls, coral towers by the door, and jellyfish drifting in a tall glass cylinder.": {
+  "de": "Riffbecken an den Wänden, Korallentürme an der Tür und Quallen, die in einem hohen Glaszylinder treiben.",
+  "es": "Acuarios de arrecife en las paredes, torres de coral junto a la puerta y medusas a la deriva en un alto cilindro de vidrio.",
+  "fr": "Des bassins de récif le long des murs, des tours de corail près de la porte et des méduses qui dérivent dans un haut cylindre de verre.",
+  "ja": "壁ぞいのサンゴ礁の水そう、入口のサンゴの塔、そして高いガラスの筒をただようクラゲたち。",
+  "pt_BR": "Tanques de recife nas paredes, torres de coral junto à porta e águas-vivas flutuando num cilindro alto de vidro.",
+  "zh_CN": "沿墙的珊瑚礁水箱，门边的珊瑚塔，还有在高高的玻璃圆筒里漂动的水母。"
+ },
+ "The jellyfish have the best view. They have not said so.": {
+  "de": "Die Quallen haben die beste Aussicht. Gesagt haben sie es nicht.",
+  "es": "Las medusas tienen la mejor vista. No lo han dicho.",
+  "fr": "Les méduses ont la meilleure vue. Elles n'en ont rien dit.",
+  "ja": "いちばんいい眺めなのはクラゲたち。本人たちは何も言わないけど。",
+  "pt_BR": "As águas-vivas têm a melhor vista. Elas não comentaram.",
+  "zh_CN": "水母的视野最好。它们没说过。"
+ },
+ "The Kite Flight": {
+  "de": "Der Drachenflug",
+  "es": "El Vuelo de la cometa",
+  "fr": "Le Vol du cerf-volant",
+  "ja": "空のたこ",
+  "pt_BR": "O Voo da Pipa",
+  "zh_CN": "风筝飞行"
+ },
+ "A glider that carries Lumi out over the sea and home again. He can fly it as often as he likes.": {
+  "de": "Ein Gleiter, der Lumi hinaus aufs Meer und wieder nach Hause trägt. Er kann fliegen, so oft er mag.",
+  "es": "Un planeador que lleva a Lumi mar adentro y de vuelta a casa. Puede volar todas las veces que quiera.",
+  "fr": "Un planeur qui emmène Lumi au-dessus de la mer et le ramène. Il peut voler autant qu'il veut.",
+  "ja": "Lumiを海の上へ運び、また家に連れて帰るグライダー。何度でも飛べる。",
+  "pt_BR": "Um planador que leva Lumi até o mar e de volta para casa. Ele pode voar quantas vezes quiser.",
+  "zh_CN": "一架带 Lumi 飞到海上再飞回家的滑翔机。他想飞几次都行。"
+ },
+ "The Launch Mast": {
+  "de": "Der Startmast",
+  "es": "El mástil de salida",
+  "fr": "Le mât d'envol",
+  "ja": "発射マスト",
+  "pt_BR": "O Mastro de Lançamento",
+  "zh_CN": "发射桅杆"
+ },
+ "A tall dredger's mast with a lift, a launch rail and a sailcloth glider, and a landing deck by the yard.": {
+  "de": "Der hohe Mast eines Baggerschiffs mit Lift, Startschiene und einem Gleiter aus Segeltuch, dazu ein Landedeck am Hof.",
+  "es": "El alto mástil de una draga con ascensor, rampa de lanzamiento y un planeador de lona, y una cubierta de aterrizaje junto al patio.",
+  "fr": "Le haut mât d'une drague avec un ascenseur, un rail de lancement et un planeur en toile à voile, et un pont d'atterrissage près de la cour.",
+  "ja": "リフトと発射レール、帆布のグライダーをそなえた、しゅんせつ船の高いマスト。庭のそばには着陸デッキ。",
+  "pt_BR": "O mastro alto de uma draga com elevador, trilho de lançamento e um planador de lona, e um deque de pouso perto do pátio.",
+  "zh_CN": "挖泥船的高桅杆，带升降机、发射轨道和一架帆布滑翔机，院子旁还有降落平台。"
+ },
+ "It has no engine. I checked twice.": {
+  "de": "Er hat keinen Motor. Ich hab zweimal nachgesehen.",
+  "es": "No tiene motor. Lo he comprobado dos veces.",
+  "fr": "Il n'a pas de moteur. J'ai vérifié deux fois.",
+  "ja": "エンジンはないよ。二度確認した。",
+  "pt_BR": "Não tem motor. Conferi duas vezes.",
+  "zh_CN": "它没有发动机。我确认了两遍。"
+ },
+ "The Night Rigging": {
+  "de": "Die Nachttakelage",
+  "es": "El aparejo nocturno",
+  "fr": "Le gréement de nuit",
+  "ja": "夜の帆かざり",
+  "pt_BR": "O Cordame Noturno",
+  "zh_CN": "夜间帆装"
+ },
+ "Two tall striped sails, rows of signal flags, a second glider, and lights on the wings, the deck and the water.": {
+  "de": "Zwei hohe gestreifte Segel, Reihen von Signalflaggen, ein zweiter Gleiter und Lichter an den Flügeln, auf dem Deck und auf dem Wasser.",
+  "es": "Dos altas velas a rayas, filas de banderas de señales, otro planeador y luces en las alas, la cubierta y el agua.",
+  "fr": "Deux hautes voiles rayées, des rangées de pavillons, un second planeur et des lumières sur les ailes, le pont et l'eau.",
+  "ja": "高いしま模様の帆が二枚、信号旗の列、二機目のグライダー、そして翼とデッキと水面の灯り。",
+  "pt_BR": "Duas velas altas listradas, fileiras de bandeiras de sinalização, um segundo planador e luzes nas asas, no deque e na água.",
+  "zh_CN": "两面高高的条纹帆，一排排信号旗，第二架滑翔机，还有机翼、平台和水面上的灯。"
+ },
+ "The flags say something. Probably hello.": {
+  "de": "Die Flaggen sagen etwas. Wahrscheinlich Hallo.",
+  "es": "Las banderas dicen algo. Probablemente hola.",
+  "fr": "Les pavillons disent quelque chose. Sans doute bonjour.",
+  "ja": "旗が何か言ってる。たぶん「こんにちは」。",
+  "pt_BR": "As bandeiras dizem alguma coisa. Provavelmente oi.",
+  "zh_CN": "那些旗子在说什么。大概是你好。"
+ },
+ "We have more ice than Rime does, Lumi. That cannot be right.": {
+  "de": "Wir haben mehr Eis als ganz Rime, Lumi. Das kann nicht stimmen.",
+  "es": "Tenemos más hielo que la propia Rime, Lumi. No puede ser.",
+  "fr": "On a plus de glace que Rime, Lumi. Ce n'est pas possible.",
+  "ja": "Rimeの星より、わたしたちのほうが氷を持ってるよ、Lumi。そんなはずないのに。",
+  "pt_BR": "Temos mais gelo do que Rime, Lumi. Isso não pode estar certo.",
+  "zh_CN": "我们的冰比整个 Rime 还多，Lumi。这不可能吧。"
+ },
+ "The old crew pinned three drawings to the pad. Not work. Things they wished for.": {
+  "de": "Die alte Mannschaft hat drei Zeichnungen am Landeplatz angepinnt. Keine Arbeit. Dinge, die sie sich gewünscht haben.",
+  "es": "La antigua cuadrilla clavó tres dibujos en la plataforma. No es trabajo. Son cosas que deseaban.",
+  "fr": "L'ancienne équipe a épinglé trois dessins sur l'aire. Pas du travail. Des choses dont ils rêvaient.",
+  "ja": "昔のクルーが、着陸パッドに三枚の図面をとめていった。仕事じゃない。ほしかったものだって。",
+  "pt_BR": "A antiga equipe prendeu três desenhos na plataforma. Não é trabalho. São coisas que eles desejavam.",
+  "zh_CN": "以前的队员在停机坪钉了三张图。不是任务，是他们的愿望。"
+ },
+ "The Winter Wheel": {
+  "de": "Das Winterrad",
+  "es": "La Noria de invierno",
+  "fr": "La Roue d'hiver",
+  "ja": "冬の観覧車",
+  "pt_BR": "A Roda de Inverno",
+  "zh_CN": "冬日摩天轮"
+ },
+ "A slow wheel with warm cabins, built from four old drill derricks.": {
+  "de": "Ein langsames Rad mit warmen Kabinen, gebaut aus vier alten Bohrtürmen.",
+  "es": "Una noria lenta con cabinas cálidas, hecha con cuatro viejas torres de perforación.",
+  "fr": "Une roue lente aux cabines bien chaudes, faite de quatre vieux derricks de forage.",
+  "ja": "四本の古い掘削やぐらで作った、あたたかいゴンドラのゆっくりした観覧車。",
+  "pt_BR": "Uma roda lenta com cabines quentinhas, feita de quatro velhas torres de perfuração.",
+  "zh_CN": "用四座旧钻塔建成的慢慢转的摩天轮，座舱很暖和。"
+ },
+ "The Four Derricks": {
+  "de": "Die Vier Bohrtürme",
+  "es": "Las cuatro torres",
+  "fr": "Les quatre derricks",
+  "ja": "四本のやぐら",
+  "pt_BR": "As Quatro Torres",
+  "zh_CN": "四座钻塔"
+ },
+ "Four old drill derricks lean together on a stone base in the snow, with a steel hub between them.": {
+  "de": "Vier alte Bohrtürme lehnen auf einem Steinsockel im Schnee aneinander, mit einer Stahlnabe dazwischen.",
+  "es": "Cuatro viejas torres de perforación se apoyan entre sí sobre una base de piedra en la nieve, con un eje de acero en medio.",
+  "fr": "Quatre vieux derricks s'appuient l'un contre l'autre sur un socle de pierre dans la neige, avec un moyeu d'acier entre eux.",
+  "ja": "雪の中の石の土台で、四本の古い掘削やぐらが寄りかかり合い、その間に鋼の軸がある。",
+  "pt_BR": "Quatro velhas torres de perfuração se apoiam umas nas outras sobre uma base de pedra na neve, com um cubo de aço no meio.",
+  "zh_CN": "四座旧钻塔在雪中的石头底座上相互倚靠，中间是钢制轴心。"
+ },
+ "They spent years going down. Now they hold something up.": {
+  "de": "Jahrelang ging es mit ihnen nach unten. Jetzt halten sie etwas oben.",
+  "es": "Pasaron años yendo hacia abajo. Ahora sostienen algo en alto.",
+  "fr": "Ils ont passé des années à descendre. Maintenant, ils portent quelque chose.",
+  "ja": "何年も下へ下へと掘ってきた。今は上のものを支えてる。",
+  "pt_BR": "Passaram anos indo para baixo. Agora seguram algo no alto.",
+  "zh_CN": "它们多年来一直往下钻。现在它们把东西托起来。"
+ },
+ "The Great Rim": {
+  "de": "Der Große Kranz",
+  "es": "El gran aro",
+  "fr": "La grande jante",
+  "ja": "大きな輪",
+  "pt_BR": "O Grande Aro",
+  "zh_CN": "巨大的轮圈"
+ },
+ "A double steel rim on tight spokes, with rubber drive wheels at its foot. It stands still.": {
+  "de": "Ein doppelter Stahlkranz auf straffen Speichen, mit Antriebsrädern aus Gummi am Fuß. Noch steht er still.",
+  "es": "Un doble aro de acero con radios tensos y ruedas motrices de goma al pie. Aún no se mueve.",
+  "fr": "Une double jante d'acier sur des rayons tendus, avec des roues motrices en caoutchouc à son pied. Elle ne bouge pas encore.",
+  "ja": "ぴんと張ったスポークに支えられた二重の鋼の輪。足元にはゴムの駆動輪。まだ動かない。",
+  "pt_BR": "Um aro duplo de aço com raios esticados e rodas de tração de borracha ao pé. Ainda está parado.",
+  "zh_CN": "绷紧的辐条撑着双层钢轮圈，脚下是橡胶驱动轮。它还没转起来。"
+ },
+ "It is very round, Lumi. I checked.": {
+  "de": "Es ist sehr rund, Lumi. Ich hab nachgesehen.",
+  "es": "Es muy redonda, Lumi. Lo he comprobado.",
+  "fr": "Elle est très ronde, Lumi. J'ai vérifié.",
+  "ja": "とても丸いよ、Lumi。確認した。",
+  "pt_BR": "É bem redonda, Lumi. Eu conferi.",
+  "zh_CN": "它非常圆，Lumi。我查过了。"
+ },
+ "The Cabins": {
+  "de": "Die Kabinen",
+  "es": "Las cabinas",
+  "fr": "Les cabines",
+  "ja": "ゴンドラ",
+  "pt_BR": "As Cabines",
+  "zh_CN": "座舱"
+ },
+ "Eighteen round cabins with warm windows and two boarding decks. The wheel makes one turn in four minutes.": {
+  "de": "Achtzehn runde Kabinen mit warmen Fenstern und zwei Einstiegsdecks. Eine Umdrehung dauert vier Minuten.",
+  "es": "Dieciocho cabinas redondas con ventanas cálidas y dos andenes de embarque. La noria da una vuelta en cuatro minutos.",
+  "fr": "Dix-huit cabines rondes aux fenêtres chaudes et deux quais d'embarquement. La roue fait un tour en quatre minutes.",
+  "ja": "あたたかい窓の丸いゴンドラが十八台と、二つの乗り場。四分でひと回りする。",
+  "pt_BR": "Dezoito cabines redondas com janelas quentinhas e dois deques de embarque. A roda dá uma volta em quatro minutos.",
+  "zh_CN": "十八个窗户透着暖光的圆座舱，还有两个登舱平台。摩天轮四分钟转一圈。"
+ },
+ "Four minutes to go round. Nobody here is late for anything.": {
+  "de": "Vier Minuten für eine Runde. Hier kommt niemand zu spät.",
+  "es": "Cuatro minutos por vuelta. Aquí nadie llega tarde a nada.",
+  "fr": "Quatre minutes pour un tour. Ici, personne n'est en retard.",
+  "ja": "ひと回り四分。ここでは、だれも急いでないからね。",
+  "pt_BR": "Quatro minutos por volta. Ninguém aqui está atrasado para nada.",
+  "zh_CN": "四分钟一圈。这里没有人赶时间。"
+ },
+ "The Snow Star": {
+  "de": "Der Schneestern",
+  "es": "La estrella de nieve",
+  "fr": "L'étoile de neige",
+  "ja": "雪の星",
+  "pt_BR": "A Estrela de Neve",
+  "zh_CN": "雪之星"
+ },
+ "A star of icicle-glass between the spokes, lamps along them, and a small plaza with lanterns, firs in tubs and benches.": {
+  "de": "Ein Stern aus Eiszapfenglas zwischen den Speichen, Lampen daran und ein kleiner Platz mit Laternen, Tannen in Kübeln und Bänken.",
+  "es": "Una estrella de vidrio de carámbano entre los radios, con lámparas, y una placita con faroles, abetos en macetas y bancos.",
+  "fr": "Une étoile de verre en glaçons entre les rayons, garnie de lampes, et une petite place avec lanternes, sapins en pots et bancs.",
+  "ja": "スポークの間に輝くつららガラスの星とランプ。小さな広場にはランタン、鉢植えのモミの木、ベンチ。",
+  "pt_BR": "Uma estrela de vidro de pingente de gelo entre os raios, com lâmpadas, e uma pracinha com lanternas, pinheiros em vasos e bancos.",
+  "zh_CN": "辐条之间是冰柱玻璃做的星星，挂着灯；还有一个小广场，有灯笼、盆栽冷杉和长椅。"
+ },
+ "The biggest snowflake on Rime. It does not melt. I asked.": {
+  "de": "Die größte Schneeflocke auf Rime. Sie schmilzt nicht. Ich hab gefragt.",
+  "es": "El copo de nieve más grande de Rime. No se derrite. He preguntado.",
+  "fr": "Le plus gros flocon de Rime. Il ne fond pas. J'ai demandé.",
+  "ja": "Rimeでいちばん大きな雪の結晶。とけないよ。聞いてみた。",
+  "pt_BR": "O maior floco de neve de Rime. Não derrete. Eu perguntei.",
+  "zh_CN": "Rime 上最大的雪花。它不会融化。我问过了。"
+ },
+ "The Warm House": {
+  "de": "Das Warme Haus",
+  "es": "La Casa cálida",
+  "fr": "La Maison chaude",
+  "ja": "あたたかい家",
+  "pt_BR": "A Casa Quente",
+  "zh_CN": "暖屋"
+ },
+ "A bath house over the hot springs, with terraces, pools and lamps.": {
+  "de": "Ein Badehaus über den heißen Quellen, mit Terrassen, Becken und Lampen.",
+  "es": "Una casa de baños sobre las aguas termales, con terrazas, piscinas y lámparas.",
+  "fr": "Des bains au-dessus des sources chaudes, avec terrasses, bassins et lampes.",
+  "ja": "温泉の上に建つ湯屋。テラスとお湯とランプがある。",
+  "pt_BR": "Uma casa de banhos sobre as fontes termais, com terraços, piscinas e lâmpadas.",
+  "zh_CN": "建在温泉上的浴场，有露台、水池和灯。"
+ },
+ "The Lower Hall": {
+  "de": "Die Untere Halle",
+  "es": "La sala baja",
+  "fr": "La salle basse",
+  "ja": "下の広間",
+  "pt_BR": "O Salão de Baixo",
+  "zh_CN": "下厅"
+ },
+ "A timber hall under deep snow, with one big warm pool, a stone hearth and a tall chimney.": {
+  "de": "Eine Holzhalle unter tiefem Schnee, mit einem großen warmen Becken, einem Steinkamin und einem hohen Schornstein.",
+  "es": "Una sala de madera bajo mucha nieve, con una gran piscina caliente, un hogar de piedra y una chimenea alta.",
+  "fr": "Une salle en bois sous une neige épaisse, avec un grand bassin chaud, un âtre de pierre et une haute cheminée.",
+  "ja": "深い雪をかぶった木の広間。大きなお湯がひとつ、石の暖炉、高い煙突。",
+  "pt_BR": "Um salão de madeira sob muita neve, com uma grande piscina quente, uma lareira de pedra e uma chaminé alta.",
+  "zh_CN": "厚雪下的木头大厅，有一个大暖水池、石头壁炉和高高的烟囱。"
+ },
+ "Wipe your feet, Lumi. It has a proper floor.": {
+  "de": "Füße abtreten, Lumi. Hier gibt es einen richtigen Boden.",
+  "es": "Límpiate los pies, Lumi. Tiene un suelo como es debido.",
+  "fr": "Essuie-toi les pieds, Lumi. Il y a un vrai plancher.",
+  "ja": "足をふいてね、Lumi。ちゃんとした床があるんだから。",
+  "pt_BR": "Limpe os pés, Lumi. Aqui tem piso de verdade.",
+  "zh_CN": "擦擦脚，Lumi。这里有像样的地板。"
+ },
+ "The Terraces": {
+  "de": "Die Terrassen",
+  "es": "Las terrazas",
+  "fr": "Les terrasses",
+  "ja": "テラス",
+  "pt_BR": "Os Terraços",
+  "zh_CN": "露台"
+ },
+ "Two open-air pools on stone terraces, and a covered walk with paper windows up to a small tower.": {
+  "de": "Zwei Becken im Freien auf Steinterrassen und ein überdachter Gang mit Papierfenstern hinauf zu einem kleinen Turm.",
+  "es": "Dos piscinas al aire libre en terrazas de piedra y un pasillo cubierto con ventanas de papel que sube a una torrecita.",
+  "fr": "Deux bassins en plein air sur des terrasses de pierre et un passage couvert aux fenêtres de papier qui monte à une petite tour.",
+  "ja": "石のテラスに露天のお湯がふたつ。紙の窓の渡り廊下が小さな塔へ続く。",
+  "pt_BR": "Duas piscinas ao ar livre em terraços de pedra e um corredor coberto com janelas de papel que sobe até uma torrezinha.",
+  "zh_CN": "石头露台上的两个露天水池，还有一条带纸窗的走廊，通往一座小塔。"
+ },
+ "Outside, in the snow, in warm water. I see the point now.": {
+  "de": "Draußen, im Schnee, in warmem Wasser. Jetzt verstehe ich, was daran gut ist.",
+  "es": "Fuera, en la nieve, en agua caliente. Ahora lo entiendo.",
+  "fr": "Dehors, dans la neige, dans l'eau chaude. Je comprends l'intérêt, maintenant.",
+  "ja": "外で、雪の中で、あたたかいお湯。よさがわかったよ。",
+  "pt_BR": "Lá fora, na neve, em água quente. Agora eu entendi a graça.",
+  "zh_CN": "在外面，在雪里，泡在暖水中。我现在明白了。"
+ },
+ "The Upper House": {
+  "de": "Das Obere Haus",
+  "es": "La casa alta",
+  "fr": "La maison haute",
+  "ja": "上の家",
+  "pt_BR": "A Casa de Cima",
+  "zh_CN": "上屋"
+ },
+ "A tall house with a roof lantern, a third pool, a warm waterfall, moss, winter flowers and strings of lamps.": {
+  "de": "Ein hohes Haus mit Dachlaterne, ein drittes Becken, ein warmer Wasserfall, Moos, Winterblumen und Lampenketten.",
+  "es": "Una casa alta con linterna en el tejado, otra piscina, una cascada caliente, musgo, flores de invierno e hileras de lámparas.",
+  "fr": "Une haute maison au toit vitré, un troisième bassin, une cascade chaude, de la mousse, des fleurs d'hiver et des guirlandes de lampes.",
+  "ja": "明かり取りのある高い家、三つ目のお湯、あたたかい滝、コケ、冬の花、つらなるランプ。",
+  "pt_BR": "Uma casa alta com claraboia, uma terceira piscina, uma cascata quente, musgo, flores de inverno e cordões de lâmpadas.",
+  "zh_CN": "带天窗的高屋，第三个水池，温暖的瀑布，苔藓，冬天的花和一串串灯。"
+ },
+ "The miners drilled for heat for years. It was just waiting to be asked.": {
+  "de": "Jahrelang haben die Bergleute nach Wärme gebohrt. Sie hat nur darauf gewartet, dass jemand fragt.",
+  "es": "Los mineros perforaron años buscando calor. Solo esperaba a que se lo pidieran.",
+  "fr": "Les mineurs ont foré des années pour de la chaleur. Elle attendait juste qu'on lui demande.",
+  "ja": "みんな何年も熱を探して掘っていた。声をかけられるのを待っていただけなのにね。",
+  "pt_BR": "Os mineiros perfuraram anos atrás de calor. Ele só esperava que alguém pedisse.",
+  "zh_CN": "矿工们为了热量钻了好多年。它只是在等人开口。"
+ },
+ "The Ice Run": {
+  "de": "Die Eisbahn",
+  "es": "La Pista de hielo",
+  "fr": "La Piste de glace",
+  "ja": "氷のコース",
+  "pt_BR": "A Pista de Gelo",
+  "zh_CN": "冰道"
+ },
+ "A bobsled run of blue ice, from a derrick tower down to the yard. Lumi can ride it as often as he likes.": {
+  "de": "Eine Bobbahn aus blauem Eis, von einem Bohrturm hinunter auf den Hof. Lumi kann sie so oft fahren, wie er mag.",
+  "es": "Una pista de bobsleigh de hielo azul, desde una torre de perforación hasta el patio. Lumi puede bajar todas las veces que quiera.",
+  "fr": "Une piste de bobsleigh en glace bleue, d'un derrick jusqu'à la cour. Lumi peut la descendre autant qu'il veut.",
+  "ja": "やぐらから庭まで続く、青い氷のボブスレーコース。Lumiは何度でもすべれる。",
+  "pt_BR": "Uma pista de bobsled de gelo azul, de uma torre de perfuração até o pátio. Lumi pode descer quantas vezes quiser.",
+  "zh_CN": "从钻塔一直到院子的蓝冰雪橇道。Lumi 想滑几次都行。"
+ },
+ "The Run": {
+  "de": "Die Bahn",
+  "es": "La pista",
+  "fr": "La piste",
+  "ja": "コース",
+  "pt_BR": "A Pista",
+  "zh_CN": "滑道"
+ },
+ "A start house on a derrick tower, a lift, and 485 metres of banked blue ice, through a block of ice and down to the yard.": {
+  "de": "Ein Starthaus auf einem Bohrturm, ein Lift und 485 Meter blaues Eis mit Steilkurven, durch einen Eisblock hindurch bis auf den Hof.",
+  "es": "Una caseta de salida en una torre, un ascensor y 485 metros de hielo azul peraltado que atraviesan un bloque de hielo y llegan al patio.",
+  "fr": "Une cabane de départ sur un derrick, un ascenseur et 485 mètres de glace bleue aux virages relevés, à travers un bloc de glace et jusqu'à la cour.",
+  "ja": "やぐらの上のスタート小屋、リフト、そして485メートルの青い氷のコース。氷のかたまりを抜けて庭まで下りる。",
+  "pt_BR": "Uma casa de largada numa torre, um elevador e 485 metros de gelo azul inclinado, atravessando um bloco de gelo e descendo até o pátio.",
+  "zh_CN": "钻塔上的出发小屋，一部升降机，还有485米带斜弯的蓝冰，穿过一大块冰，一直到院子。"
+ },
+ "They drilled down for years. You can go down in forty seconds.": {
+  "de": "Jahrelang haben sie sich nach unten gebohrt. Du schaffst es in vierzig Sekunden.",
+  "es": "Tardaron años en llegar abajo. Tú puedes hacerlo en cuarenta segundos.",
+  "fr": "Ils ont mis des années à descendre. Toi, il te faut quarante secondes.",
+  "ja": "みんなは何年もかけて下へ掘った。きみなら四十秒で下りられるよ。",
+  "pt_BR": "Eles levaram anos para descer. Você desce em quarenta segundos.",
+  "zh_CN": "他们花了好多年往下钻。你四十秒就能下去。"
+ },
+ "The Night Dress": {
+  "de": "Das Nachtkleid",
+  "es": "Las galas nocturnas",
+  "fr": "La parure de nuit",
+  "ja": "夜の装い",
+  "pt_BR": "O Traje da Noite",
+  "zh_CN": "夜装"
+ },
+ "Lamps frozen into the ice walls, lanterns on the trestles, flags, and a small grandstand with guests made of snow.": {
+  "de": "In die Eiswände gefrorene Lampen, Laternen an den Stützen, Flaggen und eine kleine Tribüne mit Gästen aus Schnee.",
+  "es": "Lámparas congeladas en las paredes de hielo, faroles en los soportes, banderas y una pequeña grada con público de nieve.",
+  "fr": "Des lampes prises dans les parois de glace, des lanternes sur les tréteaux, des drapeaux et une petite tribune aux invités de neige.",
+  "ja": "氷の壁に閉じこめたランプ、支柱のランタン、旗、そして雪でできたお客さんの小さな観客席。",
+  "pt_BR": "Lâmpadas congeladas nas paredes de gelo, lanternas nos cavaletes, bandeiras e uma pequena arquibancada com convidados de neve.",
+  "zh_CN": "冻在冰墙里的灯，支架上的灯笼，旗子，还有一座小看台，坐着雪做的客人。"
+ },
+ "The crowd is cold, but they mean well.": {
+  "de": "Das Publikum ist kühl, aber es meint es gut.",
+  "es": "El público es frío, pero tiene buena intención.",
+  "fr": "Le public est froid, mais plein de bonnes intentions.",
+  "ja": "お客さんは冷たいけど、悪気はないよ。",
+  "pt_BR": "A plateia é fria, mas tem boas intenções.",
+  "zh_CN": "观众很冷，但都是好意。"
+ },
+ "We could buy a second planet, Lumi. I checked. None are for sale.": {
+  "de": "Wir könnten einen zweiten Planeten kaufen, Lumi. Ich hab nachgesehen. Es steht keiner zum Verkauf.",
+  "es": "Podríamos comprar otro planeta, Lumi. Lo he comprobado. No hay ninguno en venta.",
+  "fr": "On pourrait acheter une deuxième planète, Lumi. J'ai vérifié. Aucune n'est à vendre.",
+  "ja": "星をもうひとつ買えそうだよ、Lumi。調べてみた。売ってる星はなかった。",
+  "pt_BR": "Dava para comprar um segundo planeta, Lumi. Eu conferi. Nenhum está à venda.",
+  "zh_CN": "我们都能再买一颗星球了，Lumi。我查过了。没有在卖的。"
+ },
+ "So here is what the founders drew when nobody was looking. Build it because it is nice.": {
+  "de": "Darum hier, was die Gießer gezeichnet haben, wenn keiner hinsah. Bau es, weil es schön ist.",
+  "es": "Así que esto es lo que dibujaban los fundidores cuando nadie miraba. Constrúyelo porque es bonito.",
+  "fr": "Alors voici ce que les fondeurs dessinaient quand personne ne regardait. Construis-le parce que c'est beau.",
+  "ja": "だから、これ。鋳物職人たちが、だれも見ていないときに描いた絵。すてきだから建てよう。",
+  "pt_BR": "Então aqui está o que os fundidores desenhavam quando ninguém olhava. Construa porque é bonito.",
+  "zh_CN": "所以，这些是铸工们趁没人看时画的。因为好看，就建吧。"
+ },
+ "The Great Orrery": {
+  "de": "Das Große Planetarium",
+  "es": "El Gran planetario",
+  "fr": "Le Grand planétaire",
+  "ja": "大きな天球儀",
+  "pt_BR": "O Grande Planetário",
+  "zh_CN": "巨型天象仪"
+ },
+ "Iron arms that carry the five planets slowly round a sun of glass.": {
+  "de": "Eiserne Arme, die die fünf Planeten langsam um eine Sonne aus Glas tragen.",
+  "es": "Brazos de hierro que llevan los cinco planetas despacio alrededor de un sol de vidrio.",
+  "fr": "Des bras de fer qui portent lentement les cinq planètes autour d'un soleil de verre.",
+  "ja": "ガラスの太陽のまわりを、五つの星をのせた鉄の腕がゆっくり回る。",
+  "pt_BR": "Braços de ferro que levam os cinco planetas devagar em volta de um sol de vidro.",
+  "zh_CN": "铁臂托着五颗星球，绕着玻璃太阳慢慢转动。"
+ },
+ "The Great Gears": {
+  "de": "Die Großen Zahnräder",
+  "es": "Los grandes engranajes",
+  "fr": "Les grands engrenages",
+  "ja": "大きな歯車",
+  "pt_BR": "As Grandes Engrenagens",
+  "zh_CN": "巨型齿轮"
+ },
+ "A round plinth of slag and iron, with three great wheels half sunk in the ground and firelight under them.": {
+  "de": "Ein runder Sockel aus Schlacke und Eisen, mit drei großen, halb im Boden versunkenen Rädern und Feuerschein darunter.",
+  "es": "Una base redonda de escoria y hierro, con tres grandes ruedas medio hundidas en el suelo y luz de fuego debajo.",
+  "fr": "Un socle rond de scories et de fer, avec trois grandes roues à demi enfoncées dans le sol et une lueur de feu dessous.",
+  "ja": "スラグと鉄の丸い土台。三つの大きな歯車が半分地面にうまり、その下に火の光がゆれる。",
+  "pt_BR": "Uma base redonda de escória e ferro, com três grandes rodas meio enterradas no chão e luz de fogo embaixo delas.",
+  "zh_CN": "矿渣和铁做的圆形底座，三个大齿轮半埋在地里，下面透出火光。"
+ },
+ "Someone wound this up and forgot to add the clock.": {
+  "de": "Jemand hat es aufgezogen und die Uhr dazu vergessen.",
+  "es": "Alguien le dio cuerda y olvidó ponerle el reloj.",
+  "fr": "Quelqu'un l'a remonté et a oublié d'ajouter l'horloge.",
+  "ja": "だれかがねじを巻いて、時計をつけるのを忘れたんだね。",
+  "pt_BR": "Alguém deu corda nisso e esqueceu de pôr o relógio.",
+  "zh_CN": "有人给它上了发条，却忘了装上钟。"
+ },
+ "The Dark Sun": {
+  "de": "Die Dunkle Sonne",
+  "es": "El sol oscuro",
+  "fr": "Le soleil sombre",
+  "ja": "暗い太陽",
+  "pt_BR": "O Sol Escuro",
+  "zh_CN": "暗太阳"
+ },
+ "A tall iron pillar with gears turning in its housings, and a ball of black glass held in iron claws.": {
+  "de": "Eine hohe Eisensäule, in deren Gehäusen sich Zahnräder drehen, und eine Kugel aus schwarzem Glas in eisernen Klauen.",
+  "es": "Un alto pilar de hierro con engranajes que giran en su interior y una bola de vidrio negro sujeta por garras de hierro.",
+  "fr": "Un haut pilier de fer où tournent des engrenages et une boule de verre noir tenue par des griffes de fer.",
+  "ja": "歯車が回る高い鉄の柱と、鉄の爪がつかむ黒いガラスの玉。",
+  "pt_BR": "Um pilar alto de ferro com engrenagens girando por dentro e uma bola de vidro preto presa em garras de ferro.",
+  "zh_CN": "高高的铁柱，齿轮在里面转动，铁爪托着一个黑玻璃球。"
+ },
+ "It is a very good sun. It is just not on.": {
+  "de": "Es ist eine sehr gute Sonne. Sie ist nur nicht an.",
+  "es": "Es un sol muy bueno. Solo que está apagado.",
+  "fr": "C'est un très bon soleil. Il n'est juste pas allumé.",
+  "ja": "とてもいい太陽だよ。ついてないだけ。",
+  "pt_BR": "É um sol muito bom. Só não está aceso.",
+  "zh_CN": "这是个很好的太阳。只是没开。"
+ },
+ "Three Worlds": {
+  "de": "Drei Welten",
+  "es": "Tres mundos",
+  "fr": "Trois mondes",
+  "ja": "三つの世界",
+  "pt_BR": "Três Mundos",
+  "zh_CN": "三个世界"
+ },
+ "Three riveted arms carry Tidewell, Verdance and Ochre slowly round the pillar.": {
+  "de": "Drei genietete Arme tragen Tidewell, Verdance und Ochre langsam um die Säule.",
+  "es": "Tres brazos remachados llevan Tidewell, Verdance y Ochre despacio alrededor del pilar.",
+  "fr": "Trois bras rivetés portent lentement Tidewell, Verdance et Ochre autour du pilier.",
+  "ja": "リベットどめの三本の腕が、Tidewell、Verdance、Ochreをのせて柱のまわりをゆっくり回る。",
+  "pt_BR": "Três braços rebitados levam Tidewell, Verdance e Ochre devagar em volta do pilar.",
+  "zh_CN": "三条铆接的铁臂托着 Tidewell、Verdance 和 Ochre，绕着柱子慢慢转。"
+ },
+ "Mind your head, Lumi. That one is an ocean.": {
+  "de": "Kopf einziehen, Lumi. Das da ist ein Ozean.",
+  "es": "Cuidado con la cabeza, Lumi. Ese es un océano.",
+  "fr": "Attention à ta tête, Lumi. Celle-là, c'est un océan.",
+  "ja": "頭に気をつけて、Lumi。それ、海だから。",
+  "pt_BR": "Cuidado com a cabeça, Lumi. Aquele ali é um oceano.",
+  "zh_CN": "小心头，Lumi。那颗是一片海洋。"
+ },
+ "Five Worlds": {
+  "de": "Fünf Welten",
+  "es": "Cinco mundos",
+  "fr": "Cinq mondes",
+  "ja": "五つの世界",
+  "pt_BR": "Cinco Mundos",
+  "zh_CN": "五个世界"
+ },
+ "Rime and Anvil join on a mast above, every planet has its moons, and the sun is lit.": {
+  "de": "Rime und Anvil kommen an einem Mast weiter oben dazu, jeder Planet hat seine Monde, und die Sonne leuchtet.",
+  "es": "Rime y Anvil se suman en un mástil más arriba, cada planeta tiene sus lunas y el sol está encendido.",
+  "fr": "Rime et Anvil les rejoignent sur un mât plus haut, chaque planète a ses lunes, et le soleil est allumé.",
+  "ja": "上のマストにRimeとAnvilが加わり、どの星にも月がつき、太陽に火がともる。",
+  "pt_BR": "Rime e Anvil entram num mastro mais acima, cada planeta tem suas luas, e o sol está aceso.",
+  "zh_CN": "Rime 和 Anvil 加入上方的桅杆，每颗星球都有自己的月亮，太阳也点亮了。"
+ },
+ "All five in one place. I can stop using the map.": {
+  "de": "Alle fünf an einem Ort. Die Karte brauche ich nicht mehr.",
+  "es": "Los cinco en un mismo sitio. Ya puedo dejar el mapa.",
+  "fr": "Toutes les cinq au même endroit. Je peux ranger la carte.",
+  "ja": "五つともここにある。もう地図はいらないね。",
+  "pt_BR": "Os cinco num lugar só. Posso parar de usar o mapa.",
+  "zh_CN": "五颗都在一个地方。我可以不用地图了。"
+ },
+ "The Hanging Gardens": {
+  "de": "Die Hängenden Gärten",
+  "es": "Los Jardines colgantes",
+  "fr": "Les Jardins suspendus",
+  "ja": "空中庭園",
+  "pt_BR": "Os Jardins Suspensos",
+  "zh_CN": "空中花园"
+ },
+ "An old casting hall turned into terraces of green, with water where the iron ran.": {
+  "de": "Eine alte Gießhalle voller grüner Terrassen, mit Wasser, wo einst das Eisen floss.",
+  "es": "Una vieja nave de fundición convertida en terrazas verdes, con agua por donde corría el hierro.",
+  "fr": "Une ancienne halle de coulée changée en terrasses de verdure, avec de l'eau là où coulait le fer.",
+  "ja": "緑のテラスに生まれ変わった古い鋳造所。鉄が流れた場所を、今は水が流れる。",
+  "pt_BR": "Um velho salão de fundição transformado em terraços verdes, com água por onde o ferro corria.",
+  "zh_CN": "旧铸造厅变成了绿色的露台，铁水流过的地方如今流着水。"
+ },
+ "The Bare Hall": {
+  "de": "Die Kahle Halle",
+  "es": "La nave desnuda",
+  "fr": "La halle nue",
+  "ja": "からっぽの広間",
+  "pt_BR": "O Salão Vazio",
+  "zh_CN": "空大厅"
+ },
+ "The old casting hall swept clean, with its crane, the first beds and a ramp up to the first terrace.": {
+  "de": "Die alte Gießhalle, sauber gefegt, mit ihrem Kran, den ersten Beeten und einer Rampe zur ersten Terrasse.",
+  "es": "La vieja nave de fundición bien barrida, con su grúa, los primeros arriates y una rampa a la primera terraza.",
+  "fr": "L'ancienne halle de coulée bien balayée, avec son pont roulant, les premiers massifs et une rampe jusqu'à la première terrasse.",
+  "ja": "きれいに掃いた古い鋳造所。クレーンと最初の花だん、一段目のテラスへのスロープがある。",
+  "pt_BR": "O velho salão de fundição bem varrido, com seu guindaste, os primeiros canteiros e uma rampa até o primeiro terraço.",
+  "zh_CN": "打扫干净的旧铸造厅，有吊车、第一批花坛，还有通往第一层露台的坡道。"
+ },
+ "They took the roof. I call that a skylight.": {
+  "de": "Das Dach haben sie mitgenommen. Ich nenne das ein Oberlicht.",
+  "es": "Se llevaron el tejado. Yo lo llamo tragaluz.",
+  "fr": "Ils ont emporté le toit. Moi, j'appelle ça une verrière.",
+  "ja": "屋根は持っていかれた。わたしは天窓って呼んでる。",
+  "pt_BR": "Levaram o telhado. Eu chamo isso de claraboia.",
+  "zh_CN": "他们把屋顶拿走了。我管那叫天窗。"
+ },
+ "Two more terraces with bridges, ladles full of green on chains, and water running down the old pouring channel.": {
+  "de": "Zwei weitere Terrassen mit Brücken, Gießkellen voller Grün an Ketten und Wasser, das durch die alte Gießrinne läuft.",
+  "es": "Dos terrazas más con puentes, calderos llenos de verde colgados de cadenas y agua que baja por el viejo canal de colada.",
+  "fr": "Deux terrasses de plus avec des ponts, des poches de coulée pleines de verdure sur des chaînes et de l'eau dans l'ancien chenal de coulée.",
+  "ja": "橋のあるテラスがさらに二段、鎖でつるした緑いっぱいの取鍋、そして古い湯道を流れる水。",
+  "pt_BR": "Mais dois terraços com pontes, panelas de fundição cheias de verde em correntes e água descendo pelo velho canal de vazamento.",
+  "zh_CN": "又有两层带桥的露台，铁链吊着装满绿植的浇包，水沿着旧浇铸槽流下。"
+ },
+ "That channel used to carry iron. Water is easier to stand next to.": {
+  "de": "Durch diese Rinne floss früher Eisen. Neben Wasser steht es sich leichter.",
+  "es": "Por ese canal pasaba hierro. Es más fácil estar al lado del agua.",
+  "fr": "Ce chenal transportait du fer. L'eau est une voisine plus facile.",
+  "ja": "あの溝には鉄が流れていたんだ。水のほうが、そばに立ちやすいね。",
+  "pt_BR": "Esse canal levava ferro. É mais fácil ficar perto da água.",
+  "zh_CN": "那条槽以前流的是铁水。站在水旁边可舒服多了。"
+ },
+ "Trees on the roof terrace, a great slow fan, moss, blossom, and lamps in the old furnace doors.": {
+  "de": "Bäume auf der Dachterrasse, ein großer langsamer Ventilator, Moos, Blüten und Lampen in den alten Ofentüren.",
+  "es": "Árboles en la terraza del tejado, un gran ventilador lento, musgo, flores y lámparas en las viejas puertas de los hornos.",
+  "fr": "Des arbres sur la terrasse du toit, un grand ventilateur lent, de la mousse, des fleurs et des lampes dans les vieilles portes des fours.",
+  "ja": "屋上テラスの木々、ゆっくり回る大きなファン、コケ、花、そして古い炉の扉のランプ。",
+  "pt_BR": "Árvores no terraço do telhado, um grande ventilador lento, musgo, flores e lâmpadas nas velhas portas dos fornos.",
+  "zh_CN": "屋顶露台上的树，慢慢转的大风扇，苔藓，花，还有旧炉门里的灯。"
+ },
+ "The fan was for the smoke. Now it just likes turning.": {
+  "de": "Der Ventilator war für den Rauch. Jetzt dreht er sich einfach gern.",
+  "es": "El ventilador era para el humo. Ahora simplemente le gusta girar.",
+  "fr": "Le ventilateur servait pour la fumée. Maintenant, il aime juste tourner.",
+  "ja": "あのファンは煙のためのものだった。今はただ、回るのが好きみたい。",
+  "pt_BR": "O ventilador era para a fumaça. Agora ele só gosta de girar.",
+  "zh_CN": "风扇以前是排烟的。现在它只是喜欢转。"
+ },
+ "The Long Wire": {
+  "de": "Das Lange Seil",
+  "es": "El Cable largo",
+  "fr": "Le Long câble",
+  "ja": "長いワイヤー",
+  "pt_BR": "O Longo Cabo",
+  "zh_CN": "长缆绳"
+ },
+ "A cable from tower to tower over the works, and a hook with a seat for Lumi. He can ride it as often as he likes.": {
+  "de": "Ein Seil von Turm zu Turm über das Werk und ein Haken mit einem Sitz für Lumi. Er kann damit fahren, so oft er mag.",
+  "es": "Un cable de torre en torre sobre la fábrica y un gancho con un asiento para Lumi. Puede montar todas las veces que quiera.",
+  "fr": "Un câble de tour en tour au-dessus de l'usine et un crochet avec un siège pour Lumi. Il peut y monter autant qu'il veut.",
+  "ja": "工場の上を塔から塔へわたるワイヤーと、Lumiの席がついたフック。何度でも乗れる。",
+  "pt_BR": "Um cabo de torre em torre sobre a usina e um gancho com um assento para Lumi. Ele pode andar quantas vezes quiser.",
+  "zh_CN": "在厂区上空从一座塔到另一座塔的缆绳，挂钩上有 Lumi 的座位。他想坐几次都行。"
+ },
+ "The Wire": {
+  "de": "Das Seil",
+  "es": "El cable",
+  "fr": "Le câble",
+  "ja": "ワイヤー",
+  "pt_BR": "O Cabo",
+  "zh_CN": "缆绳"
+ },
+ "A winch tower with a freight lift, four pylons with great wheels, and one long cable down through the old crane to the yard.": {
+  "de": "Ein Windenturm mit Lastenlift, vier Masten mit großen Rädern und ein langes Seil, durch den alten Kran hinunter auf den Hof.",
+  "es": "Una torre de cabrestante con montacargas, cuatro pilares con grandes ruedas y un largo cable que baja por la vieja grúa hasta el patio.",
+  "fr": "Une tour de treuil avec un monte-charge, quatre pylônes à grandes roues et un long câble qui descend par la vieille grue jusqu'à la cour.",
+  "ja": "荷物用リフトのある巻き上げ塔、大きな輪のついた四本の柱、そして古いクレーンを抜けて庭へ下りる一本の長いワイヤー。",
+  "pt_BR": "Uma torre de guincho com elevador de carga, quatro pilares com grandes rodas e um longo cabo que desce pelo velho guindaste até o pátio.",
+  "zh_CN": "带货运升降机的绞车塔，四座装着大轮的支架，还有一条长缆绳，穿过旧吊车一直到院子。"
+ },
+ "The brake works. I checked it twice.": {
+  "de": "Die Bremse funktioniert. Ich hab sie zweimal geprüft.",
+  "es": "El freno funciona. Lo he comprobado dos veces.",
+  "fr": "Le frein marche. Je l'ai vérifié deux fois.",
+  "ja": "ブレーキはきくよ。二度確認した。",
+  "pt_BR": "O freio funciona. Conferi duas vezes.",
+  "zh_CN": "刹车没问题。我查了两遍。"
+ },
+ "Ember glass in the wheels, a furnace in every pylon, and lanterns along the cable that wake as you pass.": {
+  "de": "Glutglas in den Rädern, ein Ofen in jedem Mast und Laternen am Seil, die angehen, wenn du vorbeikommst.",
+  "es": "Vidrio de ascua en las ruedas, un horno en cada pilar y faroles en el cable que se encienden a tu paso.",
+  "fr": "Du verre de braise dans les roues, un four dans chaque pylône et des lanternes le long du câble qui s'éveillent à ton passage.",
+  "ja": "輪には火の色のガラス、どの柱にも炉、そしてきみが通ると灯るワイヤーのランタン。",
+  "pt_BR": "Vidro cor de brasa nas rodas, um forno em cada pilar e lanternas no cabo que acendem quando você passa.",
+  "zh_CN": "轮子里是火红的玻璃，每座支架里都有炉火，缆绳上的灯笼在你经过时亮起。"
+ },
+ "Now I can see where you are. Mostly up.": {
+  "de": "Jetzt sehe ich, wo du bist. Meistens oben.",
+  "es": "Ahora veo dónde estás. Casi siempre arriba.",
+  "fr": "Maintenant, je vois où tu es. En haut, surtout.",
+  "ja": "これできみの居場所がわかるよ。だいたい上のほう。",
+  "pt_BR": "Agora dá para ver onde você está. Quase sempre no alto.",
+  "zh_CN": "现在我能看见你在哪儿了。大多在上面。"
+ }
+}

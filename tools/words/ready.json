@@ -255,14 +255,6 @@
   "pt_BR": "%s   carregar as mudas de mangue",
   "zh_CN": "%s   装上红树苗"
  },
- "%s   look at the next photograph": {
-  "de": "%s   das nächste Foto ansehen",
-  "es": "%s   mirar la siguiente foto",
-  "fr": "%s   regarder la photo suivante",
-  "ja": "%s   次の写真を見る",
-  "pt_BR": "%s   ver a próxima foto",
-  "zh_CN": "%s   看下一张照片"
- },
  "%s   look down through the water glass": {
   "de": "%s   durch den Sichtkasten ins Wasser schauen",
   "es": "%s   mirar al fondo por el mirafondo",
@@ -270,14 +262,6 @@
   "ja": "%s   箱めがねで海の中をのぞく",
   "pt_BR": "%s   olhar para baixo pelo visor de fundo",
   "zh_CN": "%s   用观水镜往下看"
- },
- "%s   look through Sam's camera": {
-  "de": "%s   durch Sams Kamera schauen",
-  "es": "%s   mirar por la cámara de Sam",
-  "fr": "%s   regarder dans l'appareil de Sam",
-  "ja": "%s   サムのカメラをのぞく",
-  "pt_BR": "%s   olhar pela câmera do Sam",
-  "zh_CN": "%s   从萨姆的相机里看"
  },
  "%s   look through the spyglass": {
   "de": "%s   durch das Fernrohr schauen",
@@ -326,14 +310,6 @@
   "ja": "%s   ポストを開ける",
   "pt_BR": "%s   abrir a caixa de correio",
   "zh_CN": "%s   打开信箱"
- },
- "%s   open the tin box": {
-  "de": "%s   die Blechdose öffnen",
-  "es": "%s   abrir la caja de lata",
-  "fr": "%s   ouvrir la boîte en fer",
-  "ja": "%s   缶の箱を開ける",
-  "pt_BR": "%s   abrir a caixa de lata",
-  "zh_CN": "%s   打开铁皮盒"
  },
  "%s   pick up the firewood": {
   "de": "%s   das Brennholz aufheben",
@@ -639,6 +615,14 @@
   "pt_BR": "%s   girar o guincho",
   "zh_CN": "%s   转动绞盘"
  },
+ "%s %d%% clean": {
+  "de": "%s %d %% sauber",
+  "es": "%s %d%% limpio",
+  "fr": "%s %d %% propre",
+  "ja": "%s 清掃率 %d%%",
+  "pt_BR": "%s %d%% limpo",
+  "zh_CN": "%s已清理 %d%%"
+ },
  "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later.": {
   "de": "%s gilt vorerst als zu %d%% sauber. Für den Rest brauchst du %s von %s. Müll, den du räumst, zählt später trotzdem.",
   "es": "Por ahora, %s cuenta como limpio al %d%%. Para el resto hace falta %s de %s. La basura que quites contará más adelante.",
@@ -654,6 +638,14 @@
   "ja": "%sに2つの操作が重なっています：%sと%s。どちらかを変更してください。",
   "pt_BR": "%s agora faz duas coisas: %s e também %s. Mude uma delas.",
   "zh_CN": "%s 现在有两个作用：%s和%s。请更改其中一个。"
+ },
+ "%s is awake. %s keeps cleaning after you leave.": {
+  "de": "%s ist wach. %s räumt weiter auf, wenn du weiterziehst.",
+  "es": "%s ha despertado. %s seguirá limpiando cuando te vayas.",
+  "fr": "%s est réveillé. %s continue de nettoyer quand tu repars.",
+  "ja": "%s が目を覚ました。旅立ったあとも、%s は掃除を続ける。",
+  "pt_BR": "%s despertou. %s continua limpando quando você seguir viagem.",
+  "zh_CN": "%s 醒来了。你离开以后，%s 会继续清理。"
  },
  "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.": {
   "de": "%s ist sauber, also fahren die Roboter weiter nach %s. Ab jetzt ziehen fertige Teams dorthin, wo noch Müll liegt.",
@@ -1103,6 +1095,22 @@
   "pt_BR": "Uma canção",
   "zh_CN": "一首歌"
  },
+ "A song from before the disaster!": {
+  "de": "Ein Lied von vor der Katastrophe!",
+  "es": "¡Una canción de antes del desastre!",
+  "fr": "Une chanson d'avant la catastrophe !",
+  "ja": "災害が起きる前の曲だ！",
+  "pt_BR": "Uma música de antes do desastre!",
+  "zh_CN": "这是灾难前的歌！"
+ },
+ "A song from three hundred years ago!": {
+  "de": "Ein dreihundert Jahre altes Lied!",
+  "es": "¡Una canción de hace trescientos años!",
+  "fr": "Une chanson d'il y a trois cents ans !",
+  "ja": "300年前の歌だ！",
+  "pt_BR": "Uma música de trezentos anos atrás!",
+  "zh_CN": "三百年前的歌！"
+ },
  "A third Dredger at the Bot Bay. The deep water takes the longest.": {
   "de": "Ein dritter Dredger aus der Bot-Bucht. Das tiefe Wasser dauert am längsten.",
   "es": "Un tercer Dredger en la Bahía de robots. Las aguas profundas son lo que más tarda.",
@@ -1311,14 +1319,6 @@
   "pt_BR": "As três se encontram, Lumi. Marque o ponto.",
   "zh_CN": "三条线都交上了，Lumi。把那个地方标出来。"
  },
- "Along the haul roads. Each camp has one thing you can bring back.": {
-  "de": "An den Transportstraßen. In jedem Lager kannst du eine Sache wieder in Gang bringen.",
-  "es": "Junto a los caminos de acarreo. En cada campamento hay algo que puedes recuperar.",
-  "fr": "Le long des pistes. Chaque camp a une chose que tu peux remettre en marche.",
-  "ja": "運搬路のそばに。どのキャンプにも、直せるものが一つある。",
-  "pt_BR": "Ao longo das estradas. Cada acampamento tem uma coisa que você pode recuperar.",
-  "zh_CN": "就在运输道旁。每座营地都有一样东西等你修好。"
- },
  "An ice moon, core-mined until it froze.": {
   "de": "Ein Eismond. Sein Kern wurde abgebaut, bis er gefror.",
   "es": "Una luna de hielo, minada hasta el núcleo hasta que se congeló.",
@@ -1487,22 +1487,6 @@
   "pt_BR": "Com 25%, o calor da forja de Anvil pode ajudar Verdance a crescer de novo.",
   "zh_CN": "达到 25% 时，Anvil 的熔炉热能可以帮 Verdance 重新生长。"
  },
- "At Bench Cut. Put up the pipes, then play back what you hear.": {
-  "de": "Am Stufenschnitt. Stell die Rohre auf und spiel dann nach, was du hörst.",
-  "es": "En Corte en Terrazas. Levanta los tubos y repite lo que oigas.",
-  "fr": "À la Taille en gradins. Redresse les tuyaux, puis rejoue ce que tu entends.",
-  "ja": "ベンチカットで。パイプを立てて、聞こえた通りに鳴らそう。",
-  "pt_BR": "No Corte em degraus. Levante os tubos e depois repita o que ouvir.",
-  "zh_CN": "在台阶采面。把管子立起来，再照着听到的弹一遍。"
- },
- "At Mirror Field. Turn the hand mirrors and lead the sunbeam on.": {
-  "de": "Am Spiegelfeld. Dreh die Handspiegel und leite den Sonnenstrahl weiter.",
-  "es": "En el Campo de Espejos. Gira los espejos de mano y guía el rayo de sol.",
-  "fr": "Au Champ des Miroirs. Tourne les miroirs à main et guide le rayon de soleil.",
-  "ja": "鏡の原で。手回しの鏡を回して、日の光を先へ送ろう。",
-  "pt_BR": "No Campo de Espelhos. Gire os espelhos de mão e guie o raio de sol.",
-  "zh_CN": "在镜场。转动手摇镜子，把阳光引向前方。"
- },
  "At Slag Dunes, press E at each crate beside the little truck.": {
   "de": "Drück in den Schlackendünen an jeder Kiste neben dem kleinen Laster E.",
   "es": "En las Dunas de Escoria, pulsa E junto a cada caja al lado del camioncito.",
@@ -1519,14 +1503,6 @@
   "pt_BR": "Nas Dunas de Escória, aperte {interact} em cada caixa ao lado do caminhãozinho.",
   "zh_CN": "在矿渣沙丘，到小卡车旁边的每只箱子前按 {interact}。"
  },
- "At Slag Dunes. Scoop coloured sand, blow a bell and hang it.": {
-  "de": "Bei den Schlackendünen. Schaufle bunten Sand, blas eine Glocke und häng sie auf.",
-  "es": "En las Dunas de Escoria. Recoge arena de color, sopla una campana y cuélgala.",
-  "fr": "Aux Dunes de Scories. Prends du sable coloré, souffle une cloche et accroche-la.",
-  "ja": "鉱さいの砂丘で。色砂をすくい、鐘を吹いて、吊るそう。",
-  "pt_BR": "Nas Dunas de Escória. Pegue areia colorida, sopre um sino e pendure.",
-  "zh_CN": "在矿渣沙丘。舀起彩砂，吹一个铃铛，再挂上去。"
- },
  "At Spring Terraces, press E at each pot beside the truck.": {
   "de": "Drück auf den Quellterrassen an jedem Topf neben dem Laster E.",
   "es": "En las Terrazas del Manantial, pulsa E junto a cada maceta al lado del camión.",
@@ -1542,14 +1518,6 @@
   "ja": "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつ{interact}を押そう。",
   "pt_BR": "Nos Terraços da nascente, aperte {interact} em cada vaso ao lado do caminhão.",
   "zh_CN": "在泉水梯田，到卡车旁边的每个花盆前按 {interact}。"
- },
- "At Spring Terraces. Raise and lower the gates to share the water.": {
-  "de": "An den Quellterrassen. Öffne und schließe die Schieber, um das Wasser zu verteilen.",
-  "es": "En las Terrazas del Manantial. Sube y baja las compuertas para repartir el agua.",
-  "fr": "Aux Terrasses de la source. Lève et baisse les vannes pour partager l'eau.",
-  "ja": "泉の段々畑で。水門を上げ下げして、水を分けよう。",
-  "pt_BR": "Nos Terraços da nascente. Suba e desça as comportas para dividir a água.",
-  "zh_CN": "在泉水梯田。升降闸门，把水分给各处。"
  },
  "At Truck Stop OH-7, press E in front of the old truck.": {
   "de": "Drück am Rastplatz OH-7 vor dem alten Laster E.",
@@ -1647,6 +1615,14 @@
   "pt_BR": "Na bancada, adicione o Quadro de pedidos na aba Melhorias.",
   "zh_CN": "在工作台的“升级”页签里加装委托板。"
  },
+ "At the workbench, add the Requests Board in the Upgrades tab.": {
+  "de": "Bau an der Werkbank im Tab „Upgrades“ das Auftragsbrett an.",
+  "es": "En el banco de trabajo, añade el Tablón de encargos en la pestaña Mejoras.",
+  "fr": "À l'établi, ajoute le Tableau des demandes dans l'onglet Améliorations.",
+  "ja": "作業台の「アップグレード」タブで依頼ボードを追加しよう。",
+  "pt_BR": "Na bancada, adicione o Quadro de pedidos na aba Melhorias.",
+  "zh_CN": "在工作台的“升级”页签里加装委托板。"
+ },
  "At the workbench, add the Research Desk in the Upgrades tab.": {
   "de": "Bau an der Werkbank im Tab „Upgrades“ den Forschungstisch an.",
   "es": "En el banco de trabajo, añade la Mesa de investigación en la pestaña Mejoras.",
@@ -1694,14 +1670,6 @@
   "ja": "ここにはB班のガラス窯があったんだ。砂は四種類。好きな色が作れるよ。",
   "pt_BR": "O turno B tinha um forno de vidro aqui. Quatro areias, e a cor que você quiser.",
   "zh_CN": "B 班在这里有一座玻璃窑。四种沙子，想要什么颜色都行。"
- },
- "B shift's camps": {
-  "de": "Lager der B-Schicht",
-  "es": "Campamentos del turno B",
-  "fr": "Les camps de l'équipe B",
-  "ja": "B班のキャンプ",
-  "pt_BR": "Acampamentos do turno B",
-  "zh_CN": "B 班的营地"
  },
  "BEARINGS TAKEN": {
   "de": "PEILUNGEN",
@@ -1975,14 +1943,6 @@
   "pt_BR": "Leve o OH-3 até a Planície de Vidro Solar",
   "zh_CN": "带 OH-3 去日光玻璃平原"
  },
- "Bring back the wind organ": {
-  "de": "Bring die Windorgel zurück",
-  "es": "Haz sonar otra vez el órgano de viento",
-  "fr": "Fais revivre l'orgue à vent",
-  "ja": "風のオルガンをよみがえらせよう",
-  "pt_BR": "Traga de volta o órgão de vento",
-  "zh_CN": "让风管琴重新响起"
- },
  "Bring the bell and the list home to the ferry's own landing.": {
   "de": "Bring die Glocke und die Liste heim zum Anleger der Fähre.",
   "es": "Lleva la campana y la lista a casa, al embarcadero del transbordador.",
@@ -2175,6 +2135,14 @@
   "pt_BR": "Construa o Armário na bancada e abra-o no pátio.",
   "zh_CN": "在工作台建好储物柜，然后在院子里打开它。"
  },
+ "Build the Orbital drive": {
+  "de": "Bau den Orbitalantrieb",
+  "es": "Construye el motor Orbital",
+  "fr": "Construis la propulsion orbitale",
+  "ja": "オービタルドライブを作る",
+  "pt_BR": "Construa o propulsor Orbital",
+  "zh_CN": "建造轨道推进器"
+ },
  "Build the Recycler at the workbench. It turns bales into Parts.": {
   "de": "Bau an der Werkbank den Recycler. Er macht aus Ballen Teile.",
   "es": "Construye la Recicladora en el banco de trabajo. Convierte las pacas en Piezas.",
@@ -2182,6 +2150,30 @@
   "ja": "作業台でリサイクラーを作ろう。ベールをパーツに変えてくれる。",
   "pt_BR": "Construa o Reciclador na bancada. Ele transforma fardos em Peças.",
   "zh_CN": "在工作台建造回收炉。它能把捆包变成零件。"
+ },
+ "Build the Requests Board for jobs while we clean.": {
+  "de": "Baue das Auftragsbrett für Aufträge beim Aufräumen.",
+  "es": "Construye el tablón de encargos para hacer encargos mientras limpiamos.",
+  "fr": "Construis le tableau des demandes pour gagner des récompenses en nettoyant.",
+  "ja": "依頼ボードを作って、掃除しながら依頼をこなそう。",
+  "pt_BR": "Monte o quadro de pedidos para fazer tarefas enquanto limpamos.",
+  "zh_CN": "建造委托板，边清理边做任务。"
+ },
+ "Build the Requests Board for paid jobs.": {
+  "de": "Baue das Auftragsbrett für bezahlte Aufträge.",
+  "es": "Construye el tablón de encargos para tener trabajos pagados.",
+  "fr": "Construis le tableau des demandes pour des missions payées.",
+  "ja": "依頼ボードを作って、報酬のある仕事を受けよう。",
+  "pt_BR": "Monte o quadro de pedidos para ter trabalhos pagos.",
+  "zh_CN": "建造委托板，接有报酬的工作。"
+ },
+ "Build the Requests Board to earn cubes.": {
+  "de": "Baue das Auftragsbrett, um Würfel zu verdienen.",
+  "es": "Construye el tablón de encargos para ganar cubos.",
+  "fr": "Construis le tableau des demandes pour gagner des cubes.",
+  "ja": "依頼ボードを作ってキューブを稼ごう。",
+  "pt_BR": "Monte o quadro de pedidos para ganhar cubos.",
+  "zh_CN": "建造委托板，赚取方块。"
  },
  "Build the Robot Nursery at the workbench first.": {
   "de": "Baue zuerst die Roboter-Gärtnerei an der Werkbank.",
@@ -3815,6 +3807,14 @@
   "pt_BR": "E   Ver uma visão",
   "zh_CN": "E   看一段影像"
  },
+ "Each caretaker makes plants grow %d%% faster, up to %d%%.": {
+  "de": "Mit jedem Gärtner wachsen Pflanzen %d %% schneller, bis zu %d %%.",
+  "es": "Con cada cuidador, las plantas crecen un %d%% más rápido, hasta un %d%%.",
+  "fr": "Avec chaque jardinier, les plantes poussent %d %% plus vite, jusqu'à %d %%.",
+  "ja": "世話係1体につき植物の成長が%d%%速くなる（最大%d%%）。",
+  "pt_BR": "Com cada cuidador, as plantas crescem %d%% mais rápido, até %d%%.",
+  "zh_CN": "每位园丁让植物生长加快 %d%%，最多 %d%%。"
+ },
  "Each dim shape is something still out there. Choose one for a hint.": {
   "de": "Jede dunkle Form ist etwas, das noch da draußen ist. Wähle eine für einen Tipp.",
   "es": "Cada silueta tenue es algo que aún está ahí fuera. Elige una para ver una pista.",
@@ -3942,6 +3942,14 @@
   "ja": "リストの庭が、ぜんぶ見つかった。",
   "pt_BR": "Todos os jardins da lista foram encontrados.",
   "zh_CN": "清单上的花园全都找到了。"
+ },
+ "Every goal here is done.": {
+  "de": "Alle Ziele hier sind geschafft.",
+  "es": "Aquí ya has cumplido todos los objetivos.",
+  "fr": "Tous les objectifs ici sont atteints.",
+  "ja": "ここの目標はすべて達成した。",
+  "pt_BR": "Todos os objetivos daqui foram concluídos.",
+  "zh_CN": "这里的目标都完成了。"
  },
  "Every key and button is back to normal.": {
   "de": "Alle Tasten und Knöpfe sind wieder normal.",
@@ -4431,14 +4439,6 @@
   "pt_BR": "Encontre duas das coisas do Sam",
   "zh_CN": "找到萨姆的两件东西"
  },
- "Find where Sam took his pictures": {
-  "de": "Finde die Orte auf Sams Fotos",
-  "es": "Busca dónde hizo Sam sus fotos",
-  "fr": "Trouve où Sam a pris ses photos",
-  "ja": "サムが写真を撮った場所を探そう",
-  "pt_BR": "Descubra onde o Sam tirou as fotos",
-  "zh_CN": "找到萨姆拍照的地方"
- },
  "Finish 5 research projects": {
   "de": "Schließ 5 Forschungsprojekte ab",
   "es": "Termina 5 proyectos de investigación",
@@ -4462,14 +4462,6 @@
   "ja": "研究を3件完了する",
   "pt_BR": "Conclua três projetos de pesquisa",
   "zh_CN": "完成 3 个研究项目"
- },
- "First green under the glass.": {
-  "de": "Das erste Grün unter dem Glas.",
-  "es": "El primer verde bajo el cristal.",
-  "fr": "La première verdure sous le verre.",
-  "ja": "ガラスの下の、はじめての緑。",
-  "pt_BR": "O primeiro verde debaixo do vidro.",
-  "zh_CN": "玻璃下的第一抹绿。"
  },
  "First shift": {
   "de": "Die erste Schicht",
@@ -4887,6 +4879,14 @@
   "pt_BR": "Estrutura consertada. O fabricador de robôs está na bancada, em Base.",
   "zh_CN": "机架修复完毕。在工作台的“基地”分类中可以找到机器人制造机。"
  },
+ "Frame repaired. The Bot Fabricator (workbench, under Base) builds new robots.": {
+  "de": "Rahmen repariert. Der Bot-Fabrikator (Werkbank, „Basis“) baut neue Roboter.",
+  "es": "Armazón reparado. El fabricador de robots (banco de trabajo, Base) crea robots.",
+  "fr": "Châssis réparé. Le Fabricateur de robots (établi, sous Base) crée des robots.",
+  "ja": "フレーム修理完了。ボットファブリケーター（作業台の「基地」）が新しいロボットを作る。",
+  "pt_BR": "Estrutura consertada. O fabricador de robôs (bancada, Base) cria novos robôs.",
+  "zh_CN": "机架修复完毕。机器人制造机（工作台“基地”分类）会造新机器人。"
+ },
  "Friday.\n\nThe Corran men hung their old nets in the water because it was cheaper than taking them home. Miss Oda wrote them a letter. Then she wrote another one.\n\nWe think the whale should know which way is out, so we want to paint arrows on the bells. Miss Oda says whales can't read.\n\nWhales seen: a tail!!!\nWhales heard: one. It sounded sad.": {
   "de": "Freitag.\n\nDie Corran-Männer haben ihre alten Netze ins Wasser gehängt, weil das billiger war, als sie mit nach Hause zu nehmen. Frau Oda hat ihnen einen Brief geschrieben. Dann hat sie noch einen geschrieben.\n\nWir finden, der Wal soll wissen, wo es rausgeht. Darum wollen wir Pfeile auf die Glocken malen. Frau Oda sagt, Wale können nicht lesen.\n\nWale gesehen: eine Schwanzflosse!!!\nWale gehört: einen. Er klang traurig.",
   "es": "Viernes.\n\nLos hombres de Corran colgaron sus redes viejas en el agua porque era más barato que llevárselas a casa. La señorita Oda les escribió una carta. Luego les escribió otra.\n\nCreemos que la ballena tiene que saber por dónde se sale, así que queremos pintar flechas en las campanas. La señorita Oda dice que las ballenas no saben leer.\n\nBallenas vistas: ¡¡¡una cola!!!\nBallenas oídas: una. Sonaba triste.",
@@ -5119,14 +5119,6 @@
   "pt_BR": "Metade de Tidewell, Lumi. Agora há peixes debaixo de cada píer, e algo maior depois do recife.",
   "zh_CN": "半个 Tidewell 了，Lumi。现在每座栈桥下面都有鱼，礁石外面还有更大的东西。"
  },
- "Half of the board is full. Sam had a good eye.": {
-  "de": "Die halbe Tafel ist voll. Sam hatte ein gutes Auge.",
-  "es": "Medio tablero lleno. Sam tenía buen ojo.",
-  "fr": "La moitié du tableau est pleine. Sam avait l'œil.",
-  "ja": "掲示板が半分うまったね。サムはいい目をしていた。",
-  "pt_BR": "Metade do quadro está cheia. O Sam tinha um bom olho.",
-  "zh_CN": "板子已经挂满一半。萨姆很有眼光。"
- },
  "Half the line is lit. The other half goes the long way round.": {
   "de": "Die halbe Strecke leuchtet. Die andere Hälfte führt außen herum.",
   "es": "Media línea está encendida. La otra mitad da toda la vuelta.",
@@ -5182,14 +5174,6 @@
   "ja": "食堂のタンク",
   "pt_BR": "Tanque do refeitório",
   "zh_CN": "食堂水箱"
- },
- "Hang six glass bells": {
-  "de": "Häng sechs Glasglocken auf",
-  "es": "Cuelga seis campanas de vidrio",
-  "fr": "Accroche six cloches de verre",
-  "ja": "ガラスの鐘を六つ吊るそう",
-  "pt_BR": "Pendure seis sinos de vidro",
-  "zh_CN": "挂起六个玻璃铃铛"
  },
  "Hang the Marigold's bell at the Old Ferry Dock": {
   "de": "Häng die Glocke der Marigold am Alten Fähranleger auf",
@@ -5334,14 +5318,6 @@
   "ja": "彼の入坑札は、倒れた大車輪のゴミの下にある。",
   "pt_BR": "A plaqueta de turno dele está debaixo do lixo na Roda Caída.",
   "zh_CN": "他的下井牌在倒下的巨轮那里，埋在垃圾下面。"
- },
- "His tin box is at Truck Stop OH-7, next to the diner.": {
-  "de": "Seine Blechdose steht am Rastplatz OH-7, neben dem Diner.",
-  "es": "Su caja de lata está en la Parada de Camiones OH-7, junto a la cafetería.",
-  "fr": "Sa boîte en fer est au Relais Routier OH-7, à côté du restaurant.",
-  "ja": "彼の缶の箱は、トラック休憩所OH-7の食堂のとなりにある。",
-  "pt_BR": "A caixa de lata dele está na Parada de Caminhões OH-7, ao lado da lanchonete.",
-  "zh_CN": "他的铁皮盒在卡车驿站 OH-7，就在餐馆旁边。"
  },
  "Hold %s to toss scrap  ·  %d/%d": {
   "de": "Halte %s gedrückt, um Müll zu werfen  ·  %d/%d",
@@ -5791,6 +5767,30 @@
   "pt_BR": "O gelo de lá é combustível congelado, e tem muito.",
   "zh_CN": "那里的冰是冻住的燃料，而且多得很。"
  },
+ "Juno is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench.": {
+  "de": "Juno hält sich noch an deiner Kapsel fest, Lumi. Klein, mit einer Lampe. Reparier ihn an der Werkbank.",
+  "es": "Juno sigue agarrado a tu cápsula, Lumi. Es pequeño y lleva una lámpara. Repáralo en el banco de trabajo.",
+  "fr": "Juno s'accroche encore à ta capsule, Lumi. Il est petit, avec une lampe. Répare-le à l'établi.",
+  "ja": "Junoがまだきみのポッドにつかまってるよ、Lumi。小さくて、明かりを持ってる。作業台で直してあげて。",
+  "pt_BR": "Juno ainda está se segurando na sua cápsula, Lumi. Ele é pequeno e tem uma lâmpada. Conserte-o na bancada.",
+  "zh_CN": "Juno 还抓着你的逃生舱，Lumi。他小小的，带着一盏灯。到工作台把他修好吧。"
+ },
+ "Juno scans by himself. Each level scans more often.": {
+  "de": "Juno scannt von selbst. Mit jeder Stufe scannt er öfter.",
+  "es": "Juno escanea solo. Con cada nivel lo hace más a menudo.",
+  "fr": "Juno scanne tout seul. Chaque niveau le fait scanner plus souvent.",
+  "ja": "Junoが自分でスキャンする。レベルが上がるほど回数が増える。",
+  "pt_BR": "Juno escaneia sozinho. Cada nível faz isso com mais frequência.",
+  "zh_CN": "Juno 会自己扫描。等级越高，扫描越频繁。"
+ },
+ "Keep this version": {
+  "de": "Diese Version behalten",
+  "es": "Conservar esta versión",
+  "fr": "Garder cette version",
+  "ja": "このバージョンを続ける",
+  "pt_BR": "Manter esta versão",
+  "zh_CN": "保留这个版本"
+ },
  "Keep up to %d looks. Load one to try it on, then press Wear look.": {
   "de": "Speichere bis zu %d Looks. Lade einen zum Anprobieren und drück dann „Look tragen“.",
   "es": "Guarda hasta %d aspectos. Carga uno para probarlo y luego pulsa Llevar aspecto.",
@@ -5798,6 +5798,14 @@
   "ja": "外見は%d個まで保存できる。読み込んで試着し、「この外見を着る」を押そう。",
   "pt_BR": "Guarde até %d visuais. Carregue um para experimentar e depois aperte Usar visual.",
   "zh_CN": "最多保存 %d 套外观。载入一套试穿，再按“穿上外观”。"
+ },
+ "Keepsake nearby: %s. %s": {
+  "de": "Andenken in der Nähe: %s. %s",
+  "es": "Recuerdo cerca: %s. %s",
+  "fr": "Souvenir à proximité : %s. %s",
+  "ja": "近くに思い出の品：%s。%s",
+  "pt_BR": "Lembrança por perto: %s. %s",
+  "zh_CN": "附近有纪念品：%s。%s"
  },
  "Kettle Islet": {
   "de": "Kesselinsel",
@@ -5998,14 +6006,6 @@
   "ja": "上がる：引く",
   "pt_BR": "Subindo: puxe",
   "zh_CN": "上升：拉"
- },
- "Light Sam's old sun line": {
-  "de": "Bring Sams Lichtstrecke zum Leuchten",
-  "es": "Enciende la línea de luz de Sam",
-  "fr": "Rallume la ligne de lumière de Sam",
-  "ja": "サムの光の道をつなごう",
-  "pt_BR": "Acenda a linha de luz do Sam",
-  "zh_CN": "点亮萨姆的光路"
  },
  "Light can run better on an older computer.": {
   "de": "Leicht kann auf älteren Computern besser laufen.",
@@ -6567,6 +6567,22 @@
   "pt_BR": "Falta pouco. Quero ver como fica este mar sem nada dentro dele.",
   "zh_CN": "就快完成了。我想看看这片海里什么垃圾都没有的样子。"
  },
+ "New at the workbench: the Request Board. Small jobs, real rewards.": {
+  "de": "Neu an der Werkbank: das Auftragsbrett. Kleine Jobs, echte Belohnungen.",
+  "es": "Nuevo en el banco de trabajo: el tablón de encargos. Trabajos pequeños, premios de verdad.",
+  "fr": "Nouveau à l'établi : le tableau des demandes. Petits boulots, vraies récompenses.",
+  "ja": "作業台に新機能：依頼ボード。小さな仕事、ちゃんとした報酬。",
+  "pt_BR": "Novo na bancada: o quadro de pedidos. Trabalhos pequenos, recompensas de verdade.",
+  "zh_CN": "工作台新功能：委托板。小活儿，真奖励。"
+ },
+ "New at the workbench: the Requests Board. Small jobs, real rewards.": {
+  "de": "Neu an der Werkbank: das Auftragsbrett. Kleine Jobs, echte Belohnungen.",
+  "es": "Nuevo en el banco de trabajo: el tablón de encargos. Trabajos pequeños, premios de verdad.",
+  "fr": "Nouveau à l'établi : le tableau des demandes. Petits boulots, vraies récompenses.",
+  "ja": "作業台に新機能：依頼ボード。小さな仕事、ちゃんとした報酬。",
+  "pt_BR": "Novo na bancada: o quadro de pedidos. Trabalhos pequenos, recompensas de verdade.",
+  "zh_CN": "工作台新功能：委托板。小活儿，真奖励。"
+ },
  "New page in his log. Load 42: delivered.": {
   "de": "Eine neue Seite in seinem Fahrtenbuch. Ladung 42: abgeliefert.",
   "es": "Página nueva en su diario. Carga 42: entregada.",
@@ -6686,6 +6702,14 @@
   "ja": "変更はありません。",
   "pt_BR": "Nada mudou.",
   "zh_CN": "没有更改。"
+ },
+ "Nothing is lost: the version you don't play stays as a backup here.": {
+  "de": "Nichts geht verloren: Die Version, die du nicht spielst, bleibt hier als Sicherung.",
+  "es": "No se pierde nada: la versión que no juegues se guarda aquí como copia.",
+  "fr": "Rien n'est perdu : la version que tu ne joues pas reste ici en secours.",
+  "ja": "何も失われません。選ばなかったバージョンは、ここにバックアップとして残ります。",
+  "pt_BR": "Nada se perde: a versão que você não jogar fica aqui como cópia.",
+  "zh_CN": "什么都不会丢失：你没玩的版本会作为备份留在这里。"
  },
  "Nothing is set up here. Let's build the trash bin first.": {
   "de": "Hier steht noch nichts. Lass uns zuerst die Mülltonne bauen.",
@@ -7007,6 +7031,14 @@
   "pt_BR": "Lubrifique as rodas das locomotivas: %d / %d",
   "zh_CN": "给机车的车轮上油：%d / %d"
  },
+ "Old or Mk I-II robots can retire here and look after the nursery garden.": {
+  "de": "Alte Roboter und solche mit Mk I-II können hier in Rente gehen und sich um die Gärtnerei kümmern.",
+  "es": "Los robots viejos o Mk I-II pueden jubilarse aquí y cuidar el jardín del vivero.",
+  "fr": "Les vieux robots et les Mk I-II peuvent prendre leur retraite ici et s'occuper du jardin de la pépinière.",
+  "ja": "古いロボットやMk I-IIのロボットはここで引退して、苗床ガーデンの世話をしてくれる。",
+  "pt_BR": "Robôs velhos ou Mk I-II podem se aposentar aqui e cuidar do jardim do viveiro.",
+  "zh_CN": "老机器人或 Mk I-II 机器人可以在这里退休，照料苗圃花园。"
+ },
  "On a warm night the whole reef lit itself. Everything that lived there came out to see.": {
   "de": "In einer warmen Nacht leuchtete das ganze Riff von selbst. Alles, was dort lebte, kam heraus, um es zu sehen.",
   "es": "Una noche cálida, todo el arrecife se iluminó solo. Todo lo que vivía allí salió a verlo.",
@@ -7255,6 +7287,22 @@
   "pt_BR": "Abra a Cúpula da nascente. O primeiro verde de Ochre começa na água.",
   "zh_CN": "打开泉水穹顶。Ochre 的第一片绿色从水边开始。"
  },
+ "Open the backup": {
+  "de": "Sicherung öffnen",
+  "es": "Abrir la copia",
+  "fr": "Ouvrir la sauvegarde de secours",
+  "ja": "バックアップを開く",
+  "pt_BR": "Abrir a cópia",
+  "zh_CN": "打开备份"
+ },
+ "Open the map": {
+  "de": "Karte öffnen",
+  "es": "Abrir el mapa",
+  "fr": "Ouvrir la carte",
+  "ja": "地図を開く",
+  "pt_BR": "Abrir o mapa",
+  "zh_CN": "打开地图"
+ },
  "Or clean on. It counts once you have %s from %s.": {
   "de": "Oder putz weiter. Es zählt, sobald du %s von %s hast.",
   "es": "O sigue limpiando. Contará cuando tengas %s de %s.",
@@ -7286,6 +7334,14 @@
   "ja": "先に%sで仲間を集めてもいい。ロケットで行ける。",
   "pt_BR": "Ou monte antes uma equipe em %s. O foguete vai até lá.",
   "zh_CN": "也可以先在%s组建队伍。火箭能到那里。"
+ },
+ "Other version": {
+  "de": "Andere Version",
+  "es": "Otra versión",
+  "fr": "Autre version",
+  "ja": "別のバージョン",
+  "pt_BR": "Outra versão",
+  "zh_CN": "另一个版本"
  },
  "Out to the big bell": {
   "de": "Zur großen Glocke",
@@ -8263,14 +8319,6 @@
   "pt_BR": "A Ruth chamava a plataforma de hora em hora. O fone dela está debaixo do lixo na Plataforma de Corran.",
   "zh_CN": "露丝每小时都呼叫平台。她的耳机在 Corran 平台，埋在垃圾下面。"
  },
- "SAM'S PHOTOGRAPHS": {
-  "de": "SAMS FOTOS",
-  "es": "LAS FOTOS DE SAM",
-  "fr": "LES PHOTOS DE SAM",
-  "ja": "サムの写真",
-  "pt_BR": "AS FOTOS DO SAM",
-  "zh_CN": "萨姆的照片"
- },
  "Sail and listen. The rings on the water come from the song's side.": {
   "de": "Fahr und lausche. Die Ringe auf dem Wasser kommen von da, wo das Lied ist.",
   "es": "Navega y escucha. Las ondas del agua vienen del lado de la canción.",
@@ -8399,14 +8447,6 @@
   "pt_BR": "Na grande tempestade, o Sam trouxe todo o turno B por esta estrada. Ele contou todo mundo duas vezes.",
   "zh_CN": "那场大风暴里，萨姆带着整个 B 班从这条路走下来。他把人数点了两遍。"
  },
- "Sam took these. His cameras may still be standing where he left them.": {
-  "de": "Die hat Sam gemacht. Vielleicht stehen seine Kameras noch da, wo er sie gelassen hat.",
-  "es": "Estas las hizo Sam. Puede que sus cámaras sigan donde las dejó.",
-  "fr": "C'est Sam qui les a prises. Ses appareils sont peut-être encore là où il les a laissés.",
-  "ja": "これはサムが撮ったものだよ。カメラは、置いた場所にまだ立っているかもしれない。",
-  "pt_BR": "Foi o Sam que tirou estas. As câmeras dele talvez ainda estejam onde ele deixou.",
-  "zh_CN": "这些是萨姆拍的。他的相机也许还立在原来的地方。"
- },
  "Sam wrote inside the last lid. The Flats. Goggles on, even at night.": {
   "de": "Sam hat innen in den letzten Deckel geschrieben. Die Ebene. Brille auf, auch nachts.",
   "es": "Sam escribió dentro de la última tapa. La llanura. Gafas puestas, incluso de noche.",
@@ -8438,30 +8478,6 @@
   "ja": "サムの光の道だ。手で鏡を動かして、日の光を原のあちこちへ送っていたんだ。鏡を回して、光の行き先を見てみよう。",
   "pt_BR": "A linha de luz do Sam. Ele levava o sol pelo campo com as próprias mãos. Gire os espelhos e veja aonde ele vai.",
   "zh_CN": "这是萨姆的光路。他亲手把阳光送到镜场各处。转动镜子，看看光会去哪儿。"
- },
- "Sam's photographs hang at the truck stop.": {
-  "de": "Sams Fotos hängen am Rastplatz.",
-  "es": "Las fotos de Sam cuelgan en la parada de camiones.",
-  "fr": "Les photos de Sam sont accrochées au relais routier.",
-  "ja": "サムの写真が、トラック休憩所に飾られた。",
-  "pt_BR": "As fotos do Sam estão na parada de caminhões.",
-  "zh_CN": "萨姆的照片挂在了卡车驿站。"
- },
- "Sam's pictures": {
-  "de": "Sams Fotos",
-  "es": "Las fotos de Sam",
-  "fr": "Les photos de Sam",
-  "ja": "サムの写真",
-  "pt_BR": "As fotos do Sam",
-  "zh_CN": "萨姆的照片"
- },
- "Sam's sun line": {
-  "de": "Sams Lichtstrecke",
-  "es": "La línea de luz de Sam",
-  "fr": "La ligne de lumière",
-  "ja": "サムの光の道",
-  "pt_BR": "A linha de luz do Sam",
-  "zh_CN": "萨姆的光路"
  },
  "Sand with a little coal dust in it.": {
   "de": "Sand mit ein wenig Kohlenstaub darin.",
@@ -8518,6 +8534,14 @@
   "ja": "あの湯気が見える？雪解けの泉で、まだ何かが温かいんだ。",
   "pt_BR": "Está vendo aquele vapor? Algo nas Nascentes do Degelo ainda está quente.",
   "zh_CN": "看到那股蒸汽了吗？融雪泉还有东西是暖的。"
+ },
+ "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave.": {
+  "de": "Saatarche-Welle %d gepflanzt. Wenn genug Blumen blühen, schickt die Cradle neue Samen und ein Geschenk herunter. Die Karte ({open_globe}) zählt die nächste Welle.",
+  "es": "Oleada %d del Arca de Semillas plantada. Cuando florecen suficientes flores, el Cradle envía más semillas y un regalo. El mapa ({open_globe}) cuenta la próxima oleada.",
+  "fr": "Vague %d de l'Arche à graines plantée. Quand assez de fleurs ont éclos, le Cradle envoie d'autres graines et un cadeau. La carte ({open_globe}) compte la prochaine vague.",
+  "ja": "シードアーク第%d波が植えられた。花が十分に咲くと、Cradle号が新しい種と贈り物を送ってくれる。次の波はマップ（{open_globe}）で数えられる。",
+  "pt_BR": "Onda %d da Arca de Sementes plantada. Quando flores suficientes desabrocham, a Cradle envia mais sementes e um presente. O mapa ({open_globe}) conta a próxima onda.",
+  "zh_CN": "种子方舟第 %d 波已种下。开的花够多时，Cradle号会送来更多种子和一份礼物。地图（{open_globe}）会记录下一波的进度。"
  },
  "Sell 200 bales": {
   "de": "Verkauf 200 Ballen",
@@ -9126,6 +9150,14 @@
   "ja": "そばにいよう。",
   "pt_BR": "Fique ao lado dela.",
   "zh_CN": "待在它旁边。"
+ },
+ "Steam Cloud": {
+  "de": "Steam Cloud",
+  "es": "Steam Cloud",
+  "fr": "Steam Cloud",
+  "ja": "Steam Cloud",
+  "pt_BR": "Steam Cloud",
+  "zh_CN": "Steam Cloud"
  },
  "Steam on the horizon": {
   "de": "Dampf am Horizont",
@@ -9751,14 +9783,6 @@
   "pt_BR": "A grande roda caiu no dia em que a mina fechou. Ela ainda pode girar.",
   "zh_CN": "矿场关闭那天，大轮子倒下了。它还能转。"
  },
- "The big wheel. We heard it all night.": {
-  "de": "Das große Rad. Wir haben es die ganze Nacht gehört.",
-  "es": "La gran rueda. La oíamos toda la noche.",
-  "fr": "La grande roue. On l'entendait toute la nuit.",
-  "ja": "大きな車輪。一晩中、音が聞こえていた。",
-  "pt_BR": "A roda grande. A gente ouvia a noite toda.",
-  "zh_CN": "那只大轮。我们整夜都听得见它。"
- },
  "The biggest pipe on Rime turns here. I think I know why.": {
   "de": "Hier biegt das größte Rohr auf Rime ab. Ich glaube, ich weiß, warum.",
   "es": "La tubería más grande de Rime gira aquí. Creo que sé por qué.",
@@ -10119,6 +10143,14 @@
   "pt_BR": "A garagem dos tratores de neve do acampamento. Um deles nunca saiu da sua vaga.",
   "zh_CN": "营地雪地车的车库。有一辆始终没有离开车位。"
  },
+ "The garden is waiting for its first caretaker": {
+  "de": "Der Garten wartet auf seinen ersten Gärtner",
+  "es": "El jardín espera a su primer cuidador",
+  "fr": "Le jardin attend son premier jardinier",
+  "ja": "ガーデンは最初の世話係を待っている",
+  "pt_BR": "O jardim espera seu primeiro cuidador",
+  "zh_CN": "花园正等待第一位园丁"
+ },
  "The gardeners": {
   "de": "Die Gärtner",
   "es": "Los jardineros",
@@ -10158,6 +10190,14 @@
   "ja": "Lumi、またガラスが曇ってきた。それに熱の請求書を見て。Anvilは町ひとつ分の熱を買っていた。",
   "pt_BR": "O vidro está embaçando de novo, Lumi. E olhe a conta do aquecimento. Anvil comprou calor para uma cidade inteira.",
   "zh_CN": "Lumi，玻璃又起雾了。再看看供暖账单。Anvil 买的热量够一整座城用。"
+ },
+ "The gold light leads to %s. Mint and pink lights are optional: gear and CD clues.": {
+  "de": "Das goldene Licht führt zu %s. Mintgrüne und rosa Lichter sind optional: Ausrüstung und CD-Hinweise.",
+  "es": "La luz dorada lleva a %s. Las luces verde menta y rosas son opcionales: equipo y pistas de CD.",
+  "fr": "La lumière dorée mène à %s. Les lumières vert menthe et roses sont facultatives : équipement et indices de CD.",
+  "ja": "金色の光は%sへの道しるべ。薄緑とピンクの光は寄り道：装備とCDのヒント。",
+  "pt_BR": "A luz dourada leva a %s. As luzes verde-menta e rosas são opcionais: equipamento e pistas de CDs.",
+  "zh_CN": "金色的光通往%s。薄荷绿和粉色的光可去可不去：装备和 CD 线索。"
  },
  "The green is spreading from base to base.": {
   "de": "Das Grün breitet sich von Basis zu Basis aus.",
@@ -10622,14 +10662,6 @@
   "ja": "マングローブは生きていた。北の岸壁も目を覚ました。",
   "pt_BR": "Os manguezais estão vivos, e o Cais Norte despertou.",
   "zh_CN": "红树林还活着，北码头也醒来了。"
- },
- "The mast. I climbed it once.": {
-  "de": "Der Mast. Einmal bin ich hinaufgeklettert.",
-  "es": "El mástil. Una vez lo escalé.",
-  "fr": "Le mât. J'y ai grimpé une fois.",
-  "ja": "マスト。一度だけ登ったことがある。",
-  "pt_BR": "O mastro. Subi nele uma vez.",
-  "zh_CN": "测量杆。我爬上去过一次。"
  },
  "The mine's job board still works. Nobody told it that the miners left.": {
   "de": "Das Auftragsbrett der Mine läuft noch. Niemand hat ihm gesagt, dass die Bergleute fort sind.",
@@ -11119,6 +11151,22 @@
   "pt_BR": "As águas rasas. Desperte o Mastro das algas e as equipes poderão achar as velhas florestas de algas.",
   "zh_CN": "浅滩。唤醒海带桅杆，队伍就能找到从前的海带林。"
  },
+ "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Request Board at the workbench.": {
+  "de": "Der Funkturm empfängt jetzt die alten Arbeitsaufträge der Cradle. Kleine Arbeiten, und sie werden noch bezahlt. Sie hängen am Auftragsbrett an der Werkbank.",
+  "es": "La torre de señal ya capta las viejas órdenes de trabajo del Cradle. Son trabajos pequeños y todavía se pagan. Están en el tablón de encargos del banco de trabajo.",
+  "fr": "La tour radio capte maintenant les vieux ordres de travail du Cradle. De petits travaux, encore payés. Ils sont sur le tableau des demandes, à l'établi.",
+  "ja": "信号塔がCradle号の古い作業指示を拾えるようになったよ。小さな仕事だけど、今でも報酬が出る。作業台の依頼ボードにある。",
+  "pt_BR": "A torre de sinal já capta as velhas ordens de serviço da Cradle. São trabalhos pequenos e ainda pagam. Elas estão no quadro de pedidos, na bancada.",
+  "zh_CN": "信号塔现在能收到Cradle号的旧工作单了。都是小活儿，现在还有报酬。它们在工作台的委托板上。"
+ },
+ "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Requests Board at the workbench.": {
+  "de": "Der Funkturm empfängt jetzt die alten Arbeitsaufträge der Cradle. Kleine Arbeiten, und sie werden noch bezahlt. Sie hängen am Auftragsbrett an der Werkbank.",
+  "es": "La torre de señal ya capta las viejas órdenes de trabajo del Cradle. Son trabajos pequeños y todavía se pagan. Están en el tablón de encargos del banco de trabajo.",
+  "fr": "La tour radio capte maintenant les vieux ordres de travail du Cradle. De petits travaux, encore payés. Ils sont sur le tableau des demandes, à l'établi.",
+  "ja": "信号塔がCradle号の古い作業指示を拾えるようになったよ。小さな仕事だけど、今でも報酬が出る。作業台の依頼ボードにある。",
+  "pt_BR": "A torre de sinal já capta as velhas ordens de serviço da Cradle. São trabalhos pequenos e ainda pagam. Elas estão no quadro de pedidos, na bancada.",
+  "zh_CN": "信号塔现在能收到Cradle号的旧工作单了。都是小活儿，现在还有报酬。它们在工作台的委托板上。"
+ },
  "The signal tower has another level. Workbench, under Base.": {
   "de": "Der Funkturm hat noch eine Stufe. Werkbank, unter „Basis“.",
   "es": "La torre de señal tiene otro nivel. Banco de trabajo, en Base.",
@@ -11134,14 +11182,6 @@
   "ja": "信号は青だよ、Lumi。線路のわきの地面を片付けよう。",
   "pt_BR": "Os sinais estão verdes, Lumi. Vamos limpar o terreno ao lado dos trilhos.",
   "zh_CN": "信号是绿灯，Lumi。我们来清理铁轨旁的地面吧。"
- },
- "The silo, full to the top.": {
-  "de": "Das Silo, voll bis oben.",
-  "es": "El silo, lleno hasta arriba.",
-  "fr": "Le silo, plein jusqu'en haut.",
-  "ja": "てっぺんまでいっぱいのサイロ。",
-  "pt_BR": "O silo, cheio até o topo.",
-  "zh_CN": "料仓，装得满满的。"
  },
  "The slag has stopped. Only the furnace itself is left.": {
   "de": "Die Schlacke steht. Jetzt ist nur noch der Ofen selbst übrig.",
@@ -11270,14 +11310,6 @@
   "ja": "煙突に火が入ったけど、まわりの砂丘は崩れやすい。ドラムが5台あれば追いつけそうだ。",
   "pt_BR": "A chaminé está acesa, e as dunas em volta estão soltas. Cinco tambores dariam conta.",
   "zh_CN": "烟囱点着了，周围的沙丘很松。有五台滚筒就能跟上。"
- },
- "The stack, on a clear morning.": {
-  "de": "Der Schornstein, an einem klaren Morgen.",
-  "es": "La chimenea, una mañana despejada.",
-  "fr": "La cheminée, par un matin clair.",
-  "ja": "晴れた朝の煙突。",
-  "pt_BR": "A chaminé, numa manhã limpa.",
-  "zh_CN": "晴朗早晨的烟囱。"
  },
  "The survey mast saw the whole mine once. Raise it and it sees all eight bases.": {
   "de": "Vom Vermessungsmast sah man einst die ganze Mine. Richte ihn auf, dann sieht er alle acht Basen.",
@@ -11495,14 +11527,6 @@
   "pt_BR": "Agora o vento leva sementes, não poeira. Siga o marcador.",
   "zh_CN": "风里带的不再是尘土，而是种子。跟着标记走。"
  },
- "The wind organ": {
-  "de": "Die Windorgel",
-  "es": "El órgano de viento",
-  "fr": "L'orgue à vent",
-  "ja": "風のオルガン",
-  "pt_BR": "O órgão de vento",
-  "zh_CN": "风管琴"
- },
  "The wind organ plays again.": {
   "de": "Die Windorgel spielt wieder.",
   "es": "El órgano de viento vuelve a sonar.",
@@ -11519,14 +11543,6 @@
   "pt_BR": "A bomba de vento e os espelhos estão carregando o foguete.",
   "zh_CN": "风力水泵和镜子正在给火箭充能。"
  },
- "The wind pump. It gave us tea.": {
-  "de": "Die Windpumpe. Ihr verdanken wir unseren Tee.",
-  "es": "La bomba de viento. Gracias a ella teníamos té.",
-  "fr": "La pompe à vent. Grâce à elle, on avait du thé.",
-  "ja": "風車ポンプ。おかげでお茶が飲めた。",
-  "pt_BR": "A bomba de vento. Graças a ela tinha chá.",
-  "zh_CN": "风力水泵。有了它，我们才有茶喝。"
- },
  "The wind used to carry dust across the whole pit. Today it carried a seed.": {
   "de": "Früher trug der Wind Staub durch die ganze Grube. Heute trug er einen Samen.",
   "es": "Antes el viento llevaba polvo por toda la mina. Hoy ha llevado una semilla.",
@@ -11542,14 +11558,6 @@
   "ja": "Lumi、工場には道具がまだ残っている。起こせば、パーツはわたしたちのものだよ。",
   "pt_BR": "A usina ainda tem suas ferramentas, Lumi. Acorde-a e as Peças são nossas.",
   "zh_CN": "Lumi，工厂的工具都还在。唤醒它，那些零件就归我们了。"
- },
- "Then and now, side by side. I like now.": {
-  "de": "Damals und heute, nebeneinander. Mir gefällt heute.",
-  "es": "Antes y ahora, lado a lado. Me gusta el ahora.",
-  "fr": "Avant et maintenant, côte à côte. J'aime bien maintenant.",
-  "ja": "昔と今が、ならんでいる。私は今が好きだな。",
-  "pt_BR": "Antes e agora, lado a lado. Eu gosto do agora.",
-  "zh_CN": "过去和现在，并排在一起。我喜欢现在。"
  },
  "Then the one that keeps a ship from leaving.": {
   "de": "Dann, was ein Schiff nicht fortlässt.",
@@ -11590,6 +11598,14 @@
   "ja": "沖には、どのクルーも行けない小島があるんだ、Lumi。シャトルには小さすぎて、まだゴミだらけ。岸壁に、誰かがマングローブの苗のトレイを置いていったよ。その根っこは、岸をしっかり支えてくれる。",
   "pt_BR": "Há ilhotas lá fora que nenhuma equipe alcança, Lumi. Pequenas demais para uma nave de transporte e ainda cheias de lixo. Alguém deixou uma bandeja de mudas de mangue no cais. As raízes delas conseguem segurar uma margem.",
   "zh_CN": "外海有些小岛，哪支队伍都到不了，Lumi。太小了，穿梭机停不下，而且还满是垃圾。有人在码头上留了一盘红树苗。它们的根能护住一片岸。"
+ },
+ "There are rocket parts on both banks of the river. Start on this side of the Wend.": {
+  "de": "An beiden Ufern des Flusses liegen Raketenteile. Fang auf dieser Seite des Wend an.",
+  "es": "Hay piezas del cohete en ambas orillas del río. Empieza en este lado del Wend.",
+  "fr": "Il y a des pièces de fusée sur les deux rives du fleuve. Commence de ce côté du Wend.",
+  "ja": "川の両岸にロケットの部品があるよ。まずはWend川のこちら側から。",
+  "pt_BR": "Há peças do foguete nas duas margens do rio. Comece deste lado do Wend.",
+  "zh_CN": "河的两岸都有火箭零件。先从 Wend 河这边找起。"
  },
  "There is Ice on those sledges we can spend, Lumi. A crew here can cut more.": {
   "de": "Auf den Schlitten liegt Eis, das wir ausgeben können, Lumi. Ein Team hier kann mehr schneiden.",
@@ -11799,6 +11815,22 @@
   "pt_BR": "Trinta hexágonos. Os trilhos são um bom lugar para começar.",
   "zh_CN": "三十个六角格。从铁轨那边开始比较好。"
  },
+ "This chapter": {
+  "de": "Dieses Kapitel",
+  "es": "Este capítulo",
+  "fr": "Ce chapitre",
+  "ja": "この章",
+  "pt_BR": "Este capítulo",
+  "zh_CN": "本章"
+ },
+ "This computer": {
+  "de": "Dieser Computer",
+  "es": "Este ordenador",
+  "fr": "Cet ordinateur",
+  "ja": "このパソコン",
+  "pt_BR": "Este computador",
+  "zh_CN": "这台电脑"
+ },
  "This frost holds on to its trash. We need a plow.": {
   "de": "Dieser Frost hält seinen Müll fest. Wir brauchen einen Frost Plow.",
   "es": "Esta escarcha no suelta su basura. Necesitamos un Frost Plow.",
@@ -11846,6 +11878,14 @@
   "ja": "このページを最初の設定に戻しました。",
   "pt_BR": "Esta página voltou a ser como era no início.",
   "zh_CN": "本页设置已恢复为最初的样子。"
+ },
+ "This profile was played on two computers. Which version do you want to play? The other one stays as a backup under Profiles.": {
+  "de": "Dieses Profil wurde auf zwei Computern gespielt. Welche Version möchtest du spielen? Die andere bleibt als Sicherung unter „Profile“.",
+  "es": "Este perfil se ha jugado en dos ordenadores. ¿Con qué versión quieres jugar? La otra se guarda como copia en Perfiles.",
+  "fr": "Ce profil a été joué sur deux ordinateurs. Quelle version veux-tu jouer ? L'autre reste en secours dans Profils.",
+  "ja": "このプロフィールは2台のパソコンでプレイされています。どちらのバージョンで遊びますか？もう一方は「プロフィール」にバックアップとして残ります。",
+  "pt_BR": "Este perfil foi jogado em dois computadores. Com qual versão você quer jogar? A outra fica como cópia em Perfis.",
+  "zh_CN": "这个存档在两台电脑上都玩过。你想玩哪个版本？另一个会作为备份留在“存档”里。"
  },
  "This radio only plays the harbour's old call. A tower would let WREN through.": {
   "de": "Dieses Radio spielt nur den alten Ruf des Hafens. Mit einem Funkturm käme WREN durch.",
@@ -12359,6 +12399,14 @@
   "pt_BR": "Os dois sóis já nasceram, Lumi. Comece onde os mineradores pararam.",
   "zh_CN": "两个太阳都升起来了，Lumi。从矿工们停下的地方开始吧。"
  },
+ "Two versions of %s": {
+  "de": "Zwei Versionen von %s",
+  "es": "Dos versiones de %s",
+  "fr": "Deux versions de %s",
+  "ja": "%s：2つのバージョン",
+  "pt_BR": "Duas versões de %s",
+  "zh_CN": "%s有两个版本"
+ },
  "Two whales are out in deep water, and they are not quiet about it.": {
   "de": "Zwei Wale sind draußen im tiefen Wasser, und leise sind sie dabei nicht.",
   "es": "Dos ballenas nadan en aguas profundas, y no son nada discretas.",
@@ -12398,6 +12446,14 @@
   "ja": "水の下",
   "pt_BR": "Debaixo d'água",
   "zh_CN": "水面之下"
+ },
+ "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale.": {
+  "de": "Bis wir einen Haul Bug haben, drück am Ballen [%s] und trag ihn zur Waage.",
+  "es": "Hasta que tengamos un Haul Bug, pulsa [%s] junto a una paca y llévala a la báscula.",
+  "fr": "En attendant le Haul Bug, appuie sur [%s] près d'une balle et porte-la à la balance.",
+  "ja": "Haul Bugが来るまでは、ベールのそばで[%s]を押して、はかりまで運ぼう。",
+  "pt_BR": "Até termos um Haul Bug, aperte [%s] ao lado do fardo e leve-o até a balança.",
+  "zh_CN": "在有 Haul Bug 之前，走到捆包旁按[%s]，把它搬到磅秤上。"
  },
  "Upgrade the Heater to level 2": {
   "de": "Verbessere die Heizung auf Stufe 2",
@@ -12487,6 +12543,14 @@
   "pt_BR": "O WREN ainda não nos ouve. A torre está na bancada, em Base.",
   "zh_CN": "WREN 还听不见我们。信号塔在工作台的“基地”分类里。"
  },
+ "WREN reaches you through the signal tower. Each level makes her clearer.": {
+  "de": "WREN erreicht dich über den Funkturm. Mit jeder Stufe hörst du sie klarer.",
+  "es": "WREN te habla a través de la torre de señal. Con cada nivel se le oye mejor.",
+  "fr": "WREN te parle par la tour radio. Chaque niveau rend sa voix plus claire.",
+  "ja": "WRENの声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。",
+  "pt_BR": "WREN chega até você pela torre de sinal. Cada nível a deixa mais clara.",
+  "zh_CN": "WREN 通过信号塔联系你。每升一级，她的声音就更清楚。"
+ },
  "Wait until it comes up.": {
   "de": "Warte, bis er auftaucht.",
   "es": "Espera a que suba.",
@@ -12526,14 +12590,6 @@
   "ja": "Anvilで基地を16か所起こす",
   "pt_BR": "Desperte 16 bases em Anvil",
   "zh_CN": "在 Anvil 上唤醒 16 座基地"
- },
- "Wake B shift's five camps": {
-  "de": "Wecke die fünf Lager der B-Schicht",
-  "es": "Despierta los cinco campamentos del turno B",
-  "fr": "Réveille les cinq camps de l'équipe B",
-  "ja": "B班の五つのキャンプを起こそう",
-  "pt_BR": "Desperte os cinco acampamentos do turno B",
-  "zh_CN": "唤醒 B 班的五座营地"
  },
  "Wake Far Rig": {
   "de": "Weck die Ferne Plattform",
@@ -12887,14 +12943,6 @@
   "pt_BR": "Primeiro a água, depois as barcaças. Siga o canal, Lumi.",
   "zh_CN": "先有水，再有驳船。沿着运河走吧，Lumi。"
  },
- "Water the gardens": {
-  "de": "Gärten bewässern",
-  "es": "Riega los jardines",
-  "fr": "Arrose les jardins",
-  "ja": "庭に水を引く",
-  "pt_BR": "Regue os jardins",
-  "zh_CN": "给花园引水"
- },
  "Water the numbered pots: %d / %d": {
   "de": "Gieß die nummerierten Töpfe: %d / %d",
   "es": "Riega las macetas numeradas: %d / %d",
@@ -12902,14 +12950,6 @@
   "ja": "番号つきの植木鉢に水をやろう：%d / %d",
   "pt_BR": "Regue os vasos numerados: %d / %d",
   "zh_CN": "给带编号的花盆浇水：%d / %d"
- },
- "Water the six dry gardens": {
-  "de": "Bewässere die sechs trockenen Gärten",
-  "es": "Riega los seis jardines secos",
-  "fr": "Arrose les six jardins secs",
-  "ja": "かわいた六つの庭に水を引こう",
-  "pt_BR": "Regue os seis jardins secos",
-  "zh_CN": "给六座干涸的花园引水"
  },
  "Water under glass": {
   "de": "Wasser unter Glas",
@@ -13094,6 +13134,14 @@
   "ja": "どの基地からでも、外へ向かって片づけよう。水の中はDredger、岸辺は仲間たちの担当だ。",
   "pt_BR": "Avance para fora a partir de qualquer base. Os Dredger cuidam da água, e a equipe cuida da margem.",
   "zh_CN": "从任意基地开始往外清理。Dredger 负责水里，队伍负责岸边。"
+ },
+ "Workbench Mk IV: Requests Board": {
+  "de": "Werkbank Mk IV: Auftragsbrett",
+  "es": "Banco de trabajo Mk IV: Tablón de encargos",
+  "fr": "Établi Mk IV : Tableau des demandes",
+  "ja": "作業台Mk IV：依頼ボード",
+  "pt_BR": "Bancada Mk IV: Quadro de pedidos",
+  "zh_CN": "工作台 Mk IV：委托板"
  },
  "Workbench built! Press %s at it to buy upgrades.": {
   "de": "Werkbank gebaut! Drück dort %s, um Upgrades zu kaufen.",
@@ -13375,6 +13423,14 @@
   "pt_BR": "Bancada, em Base. Com a Chaminé Alta ativa, o WREN consegue alcançar a sede.",
   "zh_CN": "工作台，“基地”分类。高烟塔启动后，WREN 就能联系上总部。"
  },
+ "You can build the Requests Board now: workbench, Upgrades tab.": {
+  "de": "Du kannst jetzt das Auftragsbrett bauen: Werkbank, Tab Upgrades.",
+  "es": "Ya puedes construir el tablón de encargos: banco de trabajo, pestaña Mejoras.",
+  "fr": "Tu peux construire le tableau des demandes : établi, onglet Améliorations.",
+  "ja": "依頼ボードを作れるようになったよ：作業台、アップグレードタブ。",
+  "pt_BR": "Você já pode construir o quadro de pedidos: bancada, aba Melhorias.",
+  "zh_CN": "现在可以建造委托板了：工作台，“升级”页签。"
+ },
  "You can fly even if you can't pay the full price.": {
   "de": "Du kannst auch fliegen, wenn dein Geld nicht ganz reicht.",
   "es": "Puedes volar aunque no puedas pagar el precio completo.",
@@ -13439,6 +13495,14 @@
   "pt_BR": "Seu primeiro pedido assinado. A caneta tem uma folhinha na ponta.",
   "zh_CN": "你签下的第一份委托。笔顶有一片小小的叶子。"
  },
+ "Your name was not in them. You can set it again under Profiles.": {
+  "de": "Dein Name stand nicht darin. Du kannst ihn unter „Profile“ neu eingeben.",
+  "es": "Tu nombre no estaba en ellos. Puedes volver a ponerlo en Perfiles.",
+  "fr": "Ton nom n'y était pas. Tu peux le remettre dans Profils.",
+  "ja": "名前は残っていませんでした。「プロフィール」でもう一度付けられます。",
+  "pt_BR": "Seu nome não estava neles. Você pode colocá-lo de novo em Perfis.",
+  "zh_CN": "里面没有你的名字。你可以在“存档”里重新设置。"
+ },
  "Your own look": {
   "de": "Dein eigener Look",
   "es": "Tu propio aspecto",
@@ -13447,6 +13511,14 @@
   "pt_BR": "Seu próprio visual",
   "zh_CN": "你的自定义外观"
  },
+ "Your profile file was lost. Restored from your planets: %s.": {
+  "de": "Deine Profildatei war verloren. Aus deinen Planeten wiederhergestellt: %s.",
+  "es": "Se perdió el archivo de tu perfil. Recuperado de tus planetas: %s.",
+  "fr": "Le fichier de ton profil était perdu. Récupéré depuis tes planètes : %s.",
+  "ja": "プロフィールのファイルが失われていました。惑星のデータから復元：%s。",
+  "pt_BR": "O arquivo do seu perfil se perdeu. Recuperado dos seus planetas: %s.",
+  "zh_CN": "你的存档资料文件丢失了。已从你的星球恢复：%s。"
+ },
  "Your signal clears every chimney on Anvil now. I can hear the office, and somebody counting.": {
   "de": "Dein Signal reicht jetzt über alle Schornsteine von Anvil. Ich höre die Zentrale, und jemand zählt.",
   "es": "Tu señal ya pasa por encima de todas las chimeneas de Anvil. Oigo la oficina, y a alguien contando.",
@@ -13454,6 +13526,14 @@
   "ja": "きみの信号は、もうAnvilのどの煙突も越えて届く。本社の音が聞こえるよ。誰かが数えている。",
   "pt_BR": "Seu sinal agora passa por cima de todas as chaminés de Anvil. Consigo ouvir o escritório, e alguém contando.",
   "zh_CN": "你的信号现在能越过 Anvil 的每一座烟囱。我听见了总部，还有谁在数数。"
+ },
+ "[Under the note from Day 30, a new line in bright ink:]\n\nKept them warm. They're fine. They're more than fine.\n\n— LM-1 (and WREN, who wants it known she helped)": {
+  "de": "[Unter dem Zettel von Tag 30 eine neue Zeile in leuchtender Tinte:]\n\nWarm gehalten. Es geht ihnen gut. Mehr als gut.\n\n— LM-1 (und WREN, die betonen möchte, dass sie geholfen hat)",
+  "es": "[Bajo la nota del día 30, una línea nueva con tinta brillante:]\n\nLos mantuvimos calientes. Están bien. Más que bien.\n\n— LM-1 (y WREN, que quiere que conste que ayudó)",
+  "fr": "[Sous le mot du jour 30, une nouvelle ligne à l'encre vive :]\n\nGardés au chaud. Ils vont bien. Plus que bien.\n\n— LM-1 (et WREN, qui tient à préciser qu'elle a aidé)",
+  "ja": "［30日目のメモの下に、明るいインクで新しい1行：］\n\n温めておいたよ。元気だよ。元気すぎるくらい。\n\n— LM-1（と、手伝ったことを知っておいてほしい WREN）",
+  "pt_BR": "[Embaixo do bilhete do dia 30, uma linha nova em tinta brilhante:]\n\nMantivemos aquecidas. Estão bem. Mais do que bem.\n\n— LM-1 (e WREN, que faz questão de dizer que ajudou)",
+  "zh_CN": "［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n\n一直让它们暖着。它们很好。好得不得了。\n\n— LM-1（还有 WREN，她希望大家知道她帮了忙）"
  },
  "[k]{@look} {@move}[/k][p]{@look}[/p]  turn": {
   "de": "[k]{@look} {@move}[/k][p]{@look}[/p]  drehen",

@@ -6,13 +6,15 @@ extends Node
 ## where the film can show the yard as it was: away from it WREN asks Lumi home once, and after
 ## AWAY_S more of play the film plays where Lumi stands, without the yard. A game closed after the
 ## film goes on with the numbers, the credits or the card on the next load.
-## A save that has already flown to Ochre is past this and is marked done without a word.
+## A save that flew to Ochre before this ending existed is past it and is marked done without a word. One
+## that left in the seconds between 15% and the film (the drive can be bought there) gets it on the way back.
 ## Tool runs (--walk-*, --autoplay) are left alone unless they pass --ending-auto.
 
 const CHECK_S: float = 0.5
 const CALM_S: float = 3.0  ## the quiet that has to last before anything starts
 const AWAY_S: float = 240.0
 const CALLED := "verdance_end_called"
+const WAITS := "verdance_end_waits"  ## Lumi flew on before the film could play
 
 # l10n:begin
 const COME_HOME := "Come by Landing Yard when you can, Lumi. I want to show you something."
@@ -52,9 +54,20 @@ static func owed() -> String:
 	return "film"
 
 
+## Verdance's ending has not been shown yet and this save is one that gets it.
+static func unseen() -> bool:
+	return VerdanceEnding.step() == "" and not VerdanceEnding.seen() and not Homeward.ends_here() and Homeward.leave_ready(0)
+
+
+## The rocket leaves for another planet: Verdance's save remembers a film nobody has seen.
+static func leaving() -> void:
+	if Homeward.current_planet() == 0 and Homeward.world_of(1) < 0 and unseen():
+		GameState.flags[WAITS] = true
+
+
 ## Already flown on: Verdance's ending would be old news.
 static func stale() -> bool:
-	return VerdanceEnding.step() == "" and Homeward.world_of(1) >= 0
+	return VerdanceEnding.step() == "" and Homeward.world_of(1) >= 0 and not GameState.flags.get(WAITS, false)
 
 
 func _process(delta: float) -> void:

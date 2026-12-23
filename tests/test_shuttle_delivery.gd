@@ -185,6 +185,19 @@ func test_legacy_damage_and_prepaid_crane_never_request_missing_parts() -> void:
 	assert_true(heard.is_empty())
 
 
+func test_the_call_after_the_crash_comes_before_her_other_lines() -> void:
+	var heard: Array[String] = []
+	var radio := _radio(heard)
+	GameState.flags["rocket_frame_bent"] = true
+	GameState.flags["wren_gantry"] = 1
+	radio.speak("Half charged.", 1)
+	for k: int in 3:
+		radio._process(30.0)
+	assert_eq(heard.size(), 3, str(heard))
+	assert_string_contains(heard[0], tr("Lumi? There you are. Verdance's gravity is stronger than I calculated."))
+	assert_eq(heard[2], "Half charged.")
+
+
 func test_the_fitted_dish_turns_on_its_mount_and_only_the_fitted_cell_charges() -> void:
 	var ship: ShipModel = add_child_autofree(ShipModel.new())
 	HubPlan.wake("verdance", 7)

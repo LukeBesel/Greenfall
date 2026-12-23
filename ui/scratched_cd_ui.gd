@@ -94,7 +94,7 @@ func _build_ask() -> void:
 	var title := _line(Rect2(38, 8, 300, 40), 19, TEXT, "bold")
 	title.add_theme_font_override("font", Inst.stencil())
 	title.text = tr("SCRATCHED CD")
-	_case_hint = _line(Rect2(344, 10, 188, 36), 14, SOFT, "medium", 2)
+	_case_hint = _line(Rect2(344, 6, 188, 44), 14, SOFT, "medium", 2)
 	_case_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var left := _line(Rect2(546, 12, 106, 32), 15, AMBER, "bold")
 	left.text = tr("1 PLAY")

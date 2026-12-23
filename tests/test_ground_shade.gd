@@ -32,3 +32,25 @@ func test_only_low_wants_it() -> void:
 	Settings.quality = Settings.Quality.MEDIUM
 	assert_false(GroundShade.wanted())
 	Settings.quality = was
+
+
+func test_the_shade_comes_and_goes_with_the_preset_in_play() -> void:
+	var was: int = Settings.quality
+	Settings.quality = Settings.Quality.HIGH
+	var street: StreetFurniture = autofree(StreetFurniture.new())
+	street._body = PropColliders.body(street)
+	PropColliders.add_cyl(street._body, Vector3(3, 0, 1), 0.46, 0.55)
+	Settings.changed.connect(street._on_settings)
+	street._lay_shade()
+	assert_null(street._shade, "High has its own contact shade")
+	Settings.quality = Settings.Quality.LOW
+	Settings.changed.emit()
+	assert_not_null(street._shade, "Low was picked: it comes")
+	var first: MultiMeshInstance3D = street._shade
+	Settings.changed.emit()
+	assert_eq(street._shade, first, "another setting changed: it is left alone")
+	Settings.quality = Settings.Quality.ULTRA
+	Settings.changed.emit()
+	assert_null(street._shade, "Low was left: it goes")
+	Settings.quality = was
+	Settings.changed.emit()
