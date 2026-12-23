@@ -756,7 +756,7 @@ msgstr "[Ŕéþàîŕ ţĥé Ŵéñð Bŕîðĝé ~~~~~]"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "[Ûšé {interact} àţ ţĥé ŵéšţ éñð ôƒ ţĥé bŕîðĝé. ~~~~~~~~~~~~~]"
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4326
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4331
 msgid "Find Parts in trash on the west bank."
 msgstr "[Fîñð Þàŕţš îñ ţŕàšĥ ôñ ţĥé ŵéšţ bàñķ. ~~~~~~~~~~]"
 
@@ -788,7 +788,7 @@ msgstr "[Ţĥéŕé àŕé ŕôçķéţ þàŕţš ôñ bôţĥ bàñķš. Šţ�
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "[Çŕôšš ţĥé bŕîðĝé, Ļûmî. Ýôûŕ çŕéŵ çàñ bŕîñĝ ţĥé bàļéš bàçķ. ~~~~~~~~~~~~~~~~~~]"
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2649 systems/glim/glim_guide.gd:517
+#: planet/bellford/bellford.gd:360 story/objectives.gd:2652 systems/glim/glim_guide.gd:517
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "[Ļéţ ýôûŕ çŕéŵ ĥàñðļé ĥéàvý ĵûñķ ôŕ bûý Ļîƒţ Šţŕéñĝţĥ ÎÎ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -824,6 +824,54 @@ msgstr "[Ţĥé ļàšţ ƒûŕñàçé îš ôûţ. Àñvîļ çàñ bŕéàţ�
 msgid "Load 42"
 msgstr "[Ļôàð 42 ~]"
 
+#: planet/planets/ochre/ochre_lamp_line.gd:283
+msgid "Road lit: %s to %s"
+msgstr "[Ŕôàð ļîţ: %s ţô %s ~~~]"
+
+#: planet/planets/ochre/ochre_lamp_switch.gd:57
+msgid "%s   light every road"
+msgstr "[%s   ļîĝĥţ évéŕý ŕôàð ~~~~]"
+
+#: planet/planets/ochre/ochre_lamp_switch.gd:79
+msgid "Sam's lamp line is whole."
+msgstr "[Šàm'š ļàmþ ļîñé îš ŵĥôļé. ~~~~~~]"
+
+#: planet/planets/ochre/ochre_last_haul.gd:341
+msgid "A crate fell off the truck."
+msgstr "[À çŕàţé ƒéļļ ôƒƒ ţĥé ţŕûçķ. ~~~~~~]"
+
+#: planet/planets/ochre/ochre_last_haul.gd:375
+msgid "%s   answer OH-7"
+msgstr "[%s   àñšŵéŕ ÔĤ-7 ~~~]"
+
+#: planet/planets/ochre/ochre_last_haul.gd:386
+msgid "%s   load the crate"
+msgstr "[%s   ļôàð ţĥé çŕàţé ~~~~]"
+
+#: planet/planets/ochre/ochre_last_haul.gd:386
+msgid "%s   load the plant"
+msgstr "[%s   ļôàð ţĥé þļàñţ ~~~~]"
+
+#: planet/planets/ochre/ochre_last_haul.gd:437
+msgid "%s   roll the stone aside"
+msgstr "[%s   ŕôļļ ţĥé šţôñé àšîðé ~~~~~~]"
+
+#: planet/planets/ochre/ochre_last_haul.gd:437
+msgid "%s   open the gate"
+msgstr "[%s   ôþéñ ţĥé ĝàţé ~~~]"
+
+#: planet/planets/ochre/ochre_last_haul.gd:469
+msgid "%s   put the crate back"
+msgstr "[%s   þûţ ţĥé çŕàţé bàçķ ~~~~~]"
+
+#: planet/planets/ochre/ochre_last_haul.gd:534
+msgid "%s   plant it here"
+msgstr "[%s   þļàñţ îţ ĥéŕé ~~~]"
+
+#: planet/planets/ochre/ochre_last_haul.gd:604
+msgid "Load 42: delivered."
+msgstr "[Ļôàð 42: ðéļîvéŕéð. ~~~~]"
+
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."
 msgstr "[Ţĥéŕé. Ĥéàŕ ţĥàţ, Ļûmî? Ţĥàţ îš ŵĥàţ à ļàķé šôûñðš ļîķé. ~~~~~~~~~~~~~~~~~]"
@@ -850,7 +898,7 @@ msgstr "[Ŵôŕķbéñçĥ ~]"
 msgid "Locker"
 msgstr "[Ļôçķéŕ ~]"
 
-#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1799
+#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1802
 #: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "[Bôţ Bàý ~]"
@@ -952,7 +1000,7 @@ msgstr "[Ñéŵ: %s ~]"
 msgid "New Lumi design: %s"
 msgstr "[Ñéŵ Ļûmî ðéšîĝñ: %s ~~~~]"
 
-#: planet/sites/hub_purpose.gd:292 story/objectives.gd:1806 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:292 story/objectives.gd:1809 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "[Çļéàñ %d ĥéx ƒîŕšţ. ~~~~]"
@@ -1105,7 +1153,7 @@ msgstr "[ĤÔMÉ ~]"
 msgid "NEXT STOP"
 msgstr "[ÑÉXŢ ŠŢÔÞ ~]"
 
-#: planet/sites/orbit_sites.gd:420 story/objectives.gd:1704
+#: planet/sites/orbit_sites.gd:420 story/objectives.gd:1707
 msgid "Upgrade the rocket first"
 msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ƒîŕšţ ~~~~~]"
 
@@ -2147,15 +2195,15 @@ msgstr "[Ñô ƒŕéé ŕôbôţ çàñ ŕéàçĥ ţĥàţ ŵôŕķ. Ţŕý à 
 msgid "Robots heading there or working: %d"
 msgstr "[Ŕôbôţš ĥéàðîñĝ ţĥéŕé ôŕ ŵôŕķîñĝ: %d ~~~~~~~~~]"
 
-#: robots/sphere/sphere_crew.gd:2440
+#: robots/sphere/sphere_crew.gd:2449
 msgid "%s is free! Back to work."
 msgstr "[%s îš ƒŕéé! Bàçķ ţô ŵôŕķ. ~~~~~~]"
 
-#: robots/sphere/sphere_crew.gd:2462
+#: robots/sphere/sphere_crew.gd:2471
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "[%s îš šţûçķ îñ šàñð! Ôþéñ Ĵûñô’š màþ àñð ŵàļķ ţô Ĥéļþ. ~~~~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_crew.gd:2462
+#: robots/sphere/sphere_crew.gd:2471
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "[%s îš šţûçķ îñ mûð! Ôþéñ Ĵûñô’š màþ àñð ŵàļķ ţô Ĥéļþ. ~~~~~~~~~~~~~~~~]"
 
@@ -2171,7 +2219,7 @@ msgstr "[À Þàŕţš Fîñðéŕ îš àļŕéàðý ôñ ôŕðéŕ. ~~~~~~~~
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "[Bûîļðîñĝ ƒôŕ 1 mîñ. Ķééþ çļéàñîñĝ ŵĥîļé ýôû ŵàîţ. ~~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_fleet.gd:153 story/objectives.gd:1680
+#: robots/sphere/sphere_fleet.gd:153 story/objectives.gd:1683
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "[%s ŕéàðý! Ŕéţûŕñ ţô ţĥé Bôţ Bàý ţô ŕéļéàšé îţ. ~~~~~~~~~~~~~]"
 
@@ -2195,32 +2243,32 @@ msgstr "[Ŵàļķ ţô ţĥé ŕôçķéţ ôñ ţĥé ļàûñçĥ þàð àñ�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "[Éñéŕĝý çéļļš ŕéçĥàŕĝîñĝ: %s. Ŕôçķéţ ûþĝŕàðéš ŕéƒîļļ ţĥém ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:560
+#: scenes/slice_orbit.gd:571
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "[Fôûñð %s þàîñţ! Ţŕý îţ àţ ţĥé Ļôçķéŕ bý ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:582 ui/objective_card.gd:846
+#: scenes/slice_orbit.gd:593 ui/objective_card.gd:846
 msgid "Milestone: %d hexes clean!"
 msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
 
-#: scenes/slice_orbit.gd:661 scenes/slice_orbit.gd:667 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:672 scenes/slice_orbit.gd:678 systems/camp/camp.gd:258
 #: ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:667 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:678 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1268
+#: scenes/slice_orbit.gd:1279
 msgid "The radio is by the workbench now, out of the way."
 msgstr "[Ţĥé ŕàðîô îš bý ţĥé ŵôŕķbéñçĥ ñôŵ, ôûţ ôƒ ţĥé ŵàý. ~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1417 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1428 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:330
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:331
 msgid "Setting the scene"
 msgstr "[Šéţţîñĝ ţĥé šçéñé ~~~]"
 
@@ -2817,7 +2865,7 @@ msgstr "[Ţĥàţ ĵûñķ ĥàš þàŕţš ƒôŕ à šîĝñàļ ţôŵéŕ. 
 msgid "Fly to %s"
 msgstr "[Fļý ţô %s ~]"
 
-#: story/objectives.gd:415 story/objectives.gd:734 story/objectives.gd:1642
+#: story/objectives.gd:415 story/objectives.gd:734 story/objectives.gd:1645
 #: ui/bench_lists.gd:15 ui/globe_view.gd:311 ui/locker_editors.gd:321
 #: ui/locker_panel.gd:279 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
@@ -2828,7 +2876,7 @@ msgstr "[Ŕôçķéţ ~]"
 msgid "Other planets"
 msgstr "[Ôţĥéŕ þļàñéţš ~~]"
 
-#: story/objectives.gd:548 story/objectives.gd:813 story/objectives.gd:1740
+#: story/objectives.gd:548 story/objectives.gd:813 story/objectives.gd:1743
 #: ui/ark_bridge.gd:167 ui/ark_bridge.gd:276
 msgid "Back to %s"
 msgstr "[Bàçķ ţô %s ~]"
@@ -2862,7 +2910,7 @@ msgstr "[Çļéàñ %d%% ôƒ %s (%d%% ñôŵ) ~~~~~~]"
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "[Ŕéšţôŕé %s ţô %d%% (%d%%) ~~~~~~]"
 
-#: story/objectives.gd:700 story/objectives.gd:1789
+#: story/objectives.gd:700 story/objectives.gd:1792
 msgid "Wake %s"
 msgstr "[Ŵàķé %s ~]"
 
@@ -2878,7 +2926,7 @@ msgstr "[Bûîļð ţĥé Bôţ Bàý ôñ ţĥé màŕķéð šþôţ. ~~~~~~~~
 msgid "Find Parts in junk to build the Bot Bay."
 msgstr "[Fîñð Þàŕţš îñ ĵûñķ ţô bûîļð ţĥé Bôţ Bàý. ~~~~~~~~~~~]"
 
-#: story/objectives.gd:725 story/objectives.gd:1011 story/objectives.gd:1757
+#: story/objectives.gd:725 story/objectives.gd:1011 story/objectives.gd:1760
 #: systems/glim/glim_guide.gd:216
 msgid "Sell bales at the scale for %s."
 msgstr "[Šéļļ bàļéš àţ ţĥé šçàļé ƒôŕ %s. ~~~~~~~~]"
@@ -2900,7 +2948,7 @@ msgstr "[Ŕéšéàŕçĥ îš ŕûññîñĝ. Ĥéļþ çļéàŕ ţĥé ñéx�
 msgid "Reward: %s"
 msgstr "[Ŕéŵàŕð: %s ~]"
 
-#: story/objectives.gd:813 story/objectives.gd:4177
+#: story/objectives.gd:813 story/objectives.gd:4182
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "[Ţĥé ŕôçķéţ ŵàîţš ôñ ţĥé þàð. Ĥômé îš ƒîŕšţ ôñ îţš ļîšţ. ~~~~~~~~~~~~~~~~]"
 
@@ -2934,7 +2982,7 @@ msgid "need %s"
 msgstr "[ñééð %s ~]"
 
 #: story/objectives.gd:1010 story/objectives.gd:1071 story/objectives.gd:1108
-#: story/objectives.gd:1759 story/objectives.gd:4011 story/survey_route.gd:203
+#: story/objectives.gd:1762 story/objectives.gd:4016 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:217 ui/objective_card.gd:532
 msgid "Sell bales at the scale for cubes."
 msgstr "[Šéļļ bàļéš àţ ţĥé šçàļé ƒôŕ çûbéš. ~~~~~~~~~]"
@@ -2944,7 +2992,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "[Ýôûŕ çŕéŵ çàñ çļéàñ àñð šéļļ bàļéš ŵîţĥôûţ ýôû. ~~~~~~~~~~~~~]"
 
 #: story/objectives.gd:1032 story/objectives.gd:1161 story/objectives.gd:1230
-#: story/objectives.gd:4323 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4328 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "[À Ĥàûļ Bûĝ ƒŕôm ţĥé Bôţ Bàý çàñ šéļļ ýôûŕ bàļéš ţôô. ~~~~~~~~~~~~~~~]"
 
@@ -2958,7 +3006,7 @@ msgstr "[Çļéàñ ñéŵ ĥéxéš ƒôŕ Þàŕţš. Šéļļ bàļéš ƒô�
 
 #: story/objectives.gd:1047 story/objectives.gd:1050 story/objectives.gd:1055
 #: story/objectives.gd:1073 story/objectives.gd:1112 story/objectives.gd:1198
-#: story/objectives.gd:3917 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
+#: story/objectives.gd:3922 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
 #: ui/objective_card.gd:439
 msgid "Clean new hexes for Parts."
 msgstr "[Çļéàñ ñéŵ ĥéxéš ƒôŕ Þàŕţš. ~~~~~~]"
@@ -2976,7 +3024,7 @@ msgstr "[Ýôû çàñ bûîļð à šéçôñð Šçôôþîé àţ ţĥé Bô�
 msgid "Scoopie"
 msgstr "[Šçôôþîé ~]"
 
-#: story/objectives.gd:1110 story/objectives.gd:3915 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1110 story/objectives.gd:3920 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr "[Šçôôþ ûþ šçŕàþ méţàļ ƒôŕ Þàŕţš. ~~~~~~~~]"
 
@@ -2984,7 +3032,7 @@ msgstr "[Šçôôþ ûþ šçŕàþ méţàļ ƒôŕ Þàŕţš. ~~~~~~~~]"
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "[Šçôôþ méţàļ ƒôŕ Þàŕţš. Šéļļ bàļéš ƒôŕ çûbéš. ~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1142 story/objectives.gd:4314
+#: story/objectives.gd:1142 story/objectives.gd:4319
 msgid "Keep cleaning."
 msgstr "[Ķééþ çļéàñîñĝ. ~~]"
 
@@ -2992,7 +3040,7 @@ msgstr "[Ķééþ çļéàñîñĝ. ~~]"
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "[Ðŕîvé ƒûñðéð. Ĥéļþ ýôûŕ çŕéŵ çļéàŕ ţĥé ñéxţ ĥéx. ~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1165 story/objectives.gd:4324
+#: story/objectives.gd:1165 story/objectives.gd:4329
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "[Àðð à Šçôôþîé àţ ţĥé %s Bôţ Bàý. ~~~~~~~~]"
 
@@ -3024,178 +3072,178 @@ msgstr "[Î'ļļ ŵàţçĥ ţĥé çŕéŵ. Ýôû çàñ ûþĝŕàðé %s à�
 msgid "Keep the drive fund. Earn a little more for Mk II."
 msgstr "[Ķééþ ţĥé ðŕîvé ƒûñð. Éàŕñ à ļîţţļé môŕé ƒôŕ Mķ ÎÎ. ~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1558 ui/research_node_card.gd:178 ui/research_panel.gd:202
+#: story/objectives.gd:1561 ui/research_node_card.gd:178 ui/research_panel.gd:202
 msgid "%s left"
 msgstr "[%s ļéƒţ ~]"
 
-#: story/objectives.gd:1677 ui/bench_bots.gd:359
+#: story/objectives.gd:1680 ui/bench_bots.gd:359
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "[Ķééþ çļéàñîñĝ. Çômé bàçķ ŵĥéñ ýôûŕ ŕôbôţ îš ŕéàðý. ~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1679 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:364
+#: story/objectives.gd:1682 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:364
 msgid "Release %s"
 msgstr "[Ŕéļéàšé %s ~]"
 
-#: story/objectives.gd:1739 story/survey_route.gd:220 story/survey_route.gd:227
+#: story/objectives.gd:1742 story/survey_route.gd:220 story/survey_route.gd:227
 #: systems/glim/glim_guide.gd:719 ui/system_map.gd:919
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "[Ñéxţ šţôþ, %s. Þîçķ îţ àţ ţĥé ŕôçķéţ. ~~~~~~~~~~]"
 
-#: story/objectives.gd:1751 story/objectives.gd:1784
+#: story/objectives.gd:1754 story/objectives.gd:1787
 msgid "Save up for %s."
 msgstr "[Šàvé ûþ ƒôŕ %s. ~~]"
 
-#: story/objectives.gd:1766
+#: story/objectives.gd:1769
 msgid "Clear the outpost hex."
 msgstr "[Çļéàŕ ţĥé ôûţþôšţ ĥéx. ~~~~~]"
 
-#: story/objectives.gd:1768 data/achievements.json:achievements[outpost_1].desc
+#: story/objectives.gd:1771 data/achievements.json:achievements[outpost_1].desc
 msgid "Repair a ruined outpost."
 msgstr "[Ŕéþàîŕ à ŕûîñéð ôûţþôšţ. ~~~~~]"
 
-#: story/objectives.gd:1769
+#: story/objectives.gd:1772
 msgid "Save up to repair the outpost."
 msgstr "[Šàvé ûþ ţô ŕéþàîŕ ţĥé ôûţþôšţ. ~~~~~~~]"
 
-#: story/objectives.gd:1771
+#: story/objectives.gd:1774
 msgid "Repair outpost"
 msgstr "[Ŕéþàîŕ ôûţþôšţ ~~]"
 
-#: story/objectives.gd:1786 ui/objective_card.gd:538 ui/telescope_panel.gd:46
+#: story/objectives.gd:1789 ui/objective_card.gd:538 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "[Bûîļð %s ~]"
 
-#: story/objectives.gd:1797
+#: story/objectives.gd:1800
 msgid "Save up for a local robot."
 msgstr "[Šàvé ûþ ƒôŕ à ļôçàļ ŕôbôţ. ~~~~~~]"
 
-#: story/objectives.gd:1804
+#: story/objectives.gd:1807
 msgid "Clean %d hexes near %s."
 msgstr "[Çļéàñ %d ĥéxéš ñéàŕ %s. ~~~~~]"
 
-#: story/objectives.gd:2065
+#: story/objectives.gd:2068
 msgid "Goal complete  ·  %s"
 msgstr "[Ĝôàļ çômþļéţé  ·  %s ~~~~]"
 
-#: story/objectives.gd:2650 story/objectives.gd:4099 story/objectives.gd:4143
+#: story/objectives.gd:2653 story/objectives.gd:4104 story/objectives.gd:4148
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "[Ţôô ĥéàvý. Bûý Ļîƒţ Šţŕéñĝţĥ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:3350
+#: story/objectives.gd:3355
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "[Ţĥé Ŵîñðþûmþ ĥàš à šþàŕé ļîƒţ çôîļ. Ýôûŕ çŕéŵ çàñ ķééþ ŵôŕķîñĝ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:3500
+#: story/objectives.gd:3505
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "[Bàļéŕ ƒîţţéð. Fîļļ ýôûŕ çĥéšţ, ţĥéñ þŕéšš [%s] ţô màķé à bàļé. ~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:3537 story/objectives.gd:4060 tools/walk_opening.gd:1386
+#: story/objectives.gd:3542 story/objectives.gd:4065 tools/walk_opening.gd:1386
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Þŕéšš [%s] ţô màķé à bàļé. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:3912
+#: story/objectives.gd:3917
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "[Šçôôþ méţàļ ƒôŕ Þàŕţš ŵĥîļé ţĥé çŕéŵ šéļļš bàļéš. ~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4017
+#: story/objectives.gd:4022
 msgid "Stack another bale or sell at the scale."
 msgstr "[Šţàçķ àñôţĥéŕ bàļé ôŕ šéļļ àţ ţĥé šçàļé. ~~~~~~~~~~~]"
 
-#: story/objectives.gd:4018 ui/settings_panel.gd:975
+#: story/objectives.gd:4023 ui/settings_panel.gd:975
 msgid "Carry your bale to the scale by the bin."
 msgstr "[Çàŕŕý ýôûŕ bàļé ţô ţĥé šçàļé bý ţĥé bîñ. ~~~~~~~~~~~]"
 
-#: story/objectives.gd:4033
+#: story/objectives.gd:4038
 msgid "Build the trash bin first. Its scale buys your bales."
 msgstr "[Bûîļð ţĥé ţŕàšĥ bîñ ƒîŕšţ. Îţš šçàļé bûýš ýôûŕ bàļéš. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4035
+#: story/objectives.gd:4040
 msgid "Walk onto the outpost scale to sell."
 msgstr "[Ŵàļķ ôñţô ţĥé ôûţþôšţ šçàļé ţô šéļļ. ~~~~~~~~~~]"
 
-#: story/objectives.gd:4037 tools/walk_travel.gd:492
+#: story/objectives.gd:4042 tools/walk_travel.gd:492
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "[Çàŕŕý ýôûŕ bàļé ţô ţĥîš bàšé'š šçàļé bý îţš bîñ. ~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4039
+#: story/objectives.gd:4044
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "[Çàŕŕý ýôûŕ bàļé ĥômé: ţĥé šçàļé îš ûñðéŕ ţĥé ţàļļ šmôķé. ~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4061
+#: story/objectives.gd:4066
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Bûîļð ţĥé ţŕàšĥ bîñ ţô émþţý îţ. ~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4062
+#: story/objectives.gd:4067
 msgid "Your chest is full. Bring it to the bin."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Bŕîñĝ îţ ţô ţĥé bîñ. ~~~~~~~~~~~]"
 
-#: story/objectives.gd:4098 story/objectives.gd:4132
+#: story/objectives.gd:4103 story/objectives.gd:4137
 msgid "Build the workbench on its marked spot first."
 msgstr "[Bûîļð ţĥé ŵôŕķbéñçĥ ôñ îţš màŕķéð šþôţ ƒîŕšţ. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4110
+#: story/objectives.gd:4115
 msgid "Your chest is full. %s has a bin too."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. %s ĥàš à bîñ ţôô. ~~~~~~~~~~]"
 
-#: story/objectives.gd:4114
+#: story/objectives.gd:4119
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "[Çàŕŕý ýôûŕ bàļé ôñ ţô %s. Îţ ĥàš à šçàļé. ~~~~~~~~~~~]"
 
-#: story/objectives.gd:4118
+#: story/objectives.gd:4123
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "[Çĥéšţ ƒûļļ. Fôļļôŵ ţĥé àmbéŕ màŕķéŕ ţô ţĥîš bàšé'š bîñ. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4118
+#: story/objectives.gd:4123
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Ĥéàð ĥômé: ţĥé bîñ îš ûñðéŕ ţĥé ţàļļ šmôķé. ~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4168 ui/list_detail.gd:1053 ui/objective_card.gd:530
+#: story/objectives.gd:4173 ui/list_detail.gd:1053 ui/objective_card.gd:530
 #: ui/objective_card.gd:911
 msgid "Scoop electronics and metal to find Parts."
 msgstr "[Šçôôþ éļéçţŕôñîçš àñð méţàļ ţô ƒîñð Þàŕţš. ~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4178
+#: story/objectives.gd:4183
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "[Fôļļôŵ ţĥé àmbéŕ màŕķéŕ ĥômé ţô ţĥé ţàļļ šmôķé. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4186
+#: story/objectives.gd:4191
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "[Ñôţĥîñĝ ţô þîçķ ûþ ĥéŕé. Ŵàļķ ţô môŕé ţŕàšĥ. ~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4270
+#: story/objectives.gd:4275
 msgid "Fly to Garden Row"
 msgstr "[Fļý ţô Ĝàŕðéñ Ŕôŵ ~~~]"
 
-#: story/objectives.gd:4271
+#: story/objectives.gd:4276
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "[Ţàķé ýôûŕ ŕôçķéţ ţô Ĝàŕðéñ Ŕôŵ. Ţĥé Ŵîñðþûmþ ĥàš à šþàŕé ļîƒţ çôîļ. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4281
+#: story/objectives.gd:4286
 msgid "Clean here or fly to %s to wake another base."
 msgstr "[Çļéàñ ĥéŕé ôŕ ƒļý ţô %s ţô ŵàķé àñôţĥéŕ bàšé. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4392 story/objectives.gd:4464 story/waypoint_badge.gd:121
+#: story/objectives.gd:4397 story/objectives.gd:4469 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "[%d m ~]"
 
-#: story/objectives.gd:4414
+#: story/objectives.gd:4419
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "[Ĝôļð ļéàðš ţô %s. Mîñţ ĝéàŕ àñð þîñķ ÇÐ çļûéš àŕé ôþţîôñàļ. ~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4453
+#: story/objectives.gd:4458
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "[Ĥàļƒŵàý, Ļûmî. Ýôûŕ çŕéŵ šôļð à ļôàð bàçķ ĥômé. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4457
+#: story/objectives.gd:4462
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "[Ĥàļƒŵàý, Ļûmî. Î çàñ šţîļļ ĥéàŕ ýôû. ~~~~~~~~~~]"
 
-#: story/objectives.gd:4463 ui/rocket_picker.gd:182
+#: story/objectives.gd:4468 ui/rocket_picker.gd:182
 msgid "%.1f km"
 msgstr "[%.1f ķm ~]"
 
-#: story/planet_steps.gd:117
+#: story/planet_steps.gd:135
 msgid "Wake base %d of %d"
 msgstr "[Ŵàķé bàšé %d ôƒ %d ~~~]"
 
@@ -5499,7 +5547,7 @@ msgstr "[Bûîļð ţîmé ~]"
 msgid "%s is ready."
 msgstr "[%s îš ŕéàðý. ~]"
 
-#: ui/bench_bots.gd:360 ui/bench_bots.gd:363 ui/loading_screen.gd:332
+#: ui/bench_bots.gd:360 ui/bench_bots.gd:363 ui/loading_screen.gd:333
 msgid "Ready"
 msgstr "[Ŕéàðý ~]"
 
@@ -6253,8 +6301,8 @@ msgid "Exploring"
 msgstr "[Éxþļôŕîñĝ ~]"
 
 #: ui/codex_screen.gd:1093
-msgid "Distance rolled"
-msgstr "[Ðîšţàñçé ŕôļļéð ~~]"
+msgid "Distance traveled"
+msgstr "[Ðîšţàñçé ţŕàvéļéð ~~~]"
 
 #: ui/codex_screen.gd:1094
 msgid "Memory shards read"
@@ -7503,31 +7551,31 @@ msgstr "[Þîçķ ûþ ţŕàšĥ ţô éàŕñ môŕé. ~~~~~~]"
 msgid "You still need %s. %s"
 msgstr "[Ýôû šţîļļ ñééð %s. %s ~~~~]"
 
-#: ui/loading_screen.gd:325
+#: ui/loading_screen.gd:326
 msgid "Engines steady"
 msgstr "[Éñĝîñéš šţéàðý ~~]"
 
-#: ui/loading_screen.gd:326
+#: ui/loading_screen.gd:327
 msgid "In transit"
 msgstr "[Îñ ţŕàñšîţ ~]"
 
-#: ui/loading_screen.gd:327
+#: ui/loading_screen.gd:328
 msgid "Approaching the landing pad"
 msgstr "[Àþþŕôàçĥîñĝ ţĥé ļàñðîñĝ þàð ~~~~~~]"
 
-#: ui/loading_screen.gd:329
+#: ui/loading_screen.gd:330
 msgid "Loading"
 msgstr "[Ļôàðîñĝ ~]"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:332
 msgid "Warming up"
 msgstr "[Ŵàŕmîñĝ ûþ ~]"
 
-#: ui/loading_screen.gd:716
+#: ui/loading_screen.gd:718
 msgid "The first start takes longer. After that it is quick."
 msgstr "[Ţĥé ƒîŕšţ šţàŕţ ţàķéš ļôñĝéŕ. Àƒţéŕ ţĥàţ îţ îš qûîçķ. ~~~~~~~~~~~~~~~~]"
 
-#: ui/loading_screen.gd:745 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:747 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "[Fîŕšţ ôŕbîţ ~]"
 
@@ -9734,16 +9782,16 @@ msgid "Long Way Round"
 msgstr "[Ļôñĝ Ŵàý Ŕôûñð ~~]"
 
 #: data/achievements.json:achievements[distance_1k].desc
-msgid "Roll 1 km."
-msgstr "[Ŕôļļ 1 ķm. ~]"
+msgid "Travel 1 km."
+msgstr "[Ţŕàvéļ 1 ķm. ~]"
 
 #: data/achievements.json:achievements[distance_10k].name
-msgid "Marathon Treads"
-msgstr "[Màŕàţĥôñ Ţŕéàðš ~~]"
+msgid "Marathon Robot"
+msgstr "[Màŕàţĥôñ Ŕôbôţ ~~]"
 
 #: data/achievements.json:achievements[distance_10k].desc
-msgid "Roll 10 km."
-msgstr "[Ŕôļļ 10 ķm. ~]"
+msgid "Travel 10 km."
+msgstr "[Ţŕàvéļ 10 ķm. ~~]"
 
 #: data/achievements.json:achievements[time_1h].name
 msgid "Settling In"
@@ -12370,8 +12418,8 @@ msgid "Bales sell for 10% more per level."
 msgstr "[Bàļéš šéļļ ƒôŕ 10% môŕé þéŕ ļévéļ. ~~~~~~~~~]"
 
 #: data/cradle.json:heirlooms[swift_treads].name
-msgid "Swift Treads"
-msgstr "[Šŵîƒţ Ţŕéàðš ~]"
+msgid "Swift Jets"
+msgstr "[Šŵîƒţ Ĵéţš ~]"
 
 #: data/cradle.json:heirlooms[swift_treads].desc
 msgid "Lumi moves 5% faster per level."
@@ -14314,12 +14362,12 @@ msgid "Lumi Level 20. A little enamel sprout. The ark gave these to the Settlers
 msgstr "[Ļûmî Ļévéļ 20. À ļîţţļé éñàméļ šþŕôûţ. Ţĥé àŕķ ĝàvé ţĥéšé ţô ţĥé Šéţţļéŕš ŵĥô ţéñðéð îţš šééðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:trinkets[lumi_tread_charm].name
-msgid "Tread Charm"
-msgstr "[Ţŕéàð Çĥàŕm ~]"
+msgid "Brass Bell"
+msgstr "[Bŕàšš Béļļ ~]"
 
 #: data/events.json:trinkets[lumi_tread_charm].desc
-msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
-msgstr "[Ļûmî Ļévéļ 30. À bŕàšš béļļ ƒôŕ ţĥé ţŕéàðš. Îţ ĵîñĝļéš ôñ évéŕý bûmþ. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Lumi Level 30. A little brass bell. It jingles on every bump."
+msgstr "[Ļûmî Ļévéļ 30. À ļîţţļé bŕàšš béļļ. Îţ ĵîñĝļéš ôñ évéŕý bûmþ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/events.json:trinkets[lumi_star_chart].name
 msgid "Pocket Star Chart"
@@ -14466,16 +14514,16 @@ msgid "Look at you go."
 msgstr "[Ļôôķ àţ ýôû ĝô. ~~]"
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
-msgstr "[Çôñţŕàçţ çômþļéţé. Çôļļéçţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~]"
+msgid "Request complete. Collect at the workbench."
+msgstr "[Ŕéqûéšţ çômþļéţé. Çôļļéçţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~]"
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
-msgstr "[Àñôţĥéŕ çôñţŕàçţ ðôñé. Ţôķéñš àŕé ŵàîţîñĝ. ~~~~~~~~~~~~]"
+msgid "Another request done. Your reward is waiting."
+msgstr "[Àñôţĥéŕ ŕéqûéšţ ðôñé. Ýôûŕ ŕéŵàŕð îš ŵàîţîñĝ. ~~~~~~~~~~~~~]"
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
-msgstr "[Çôñţŕàçţ ƒûļƒîļļéð. Ţĥé bôàŕð'š ļîţ ûþ ĝŕééñ. ~~~~~~~~~~~~~]"
+msgid "Request done. The board's lit up green."
+msgstr "[Ŕéqûéšţ ðôñé. Ţĥé bôàŕð'š ļîţ ûþ ĝŕééñ. ~~~~~~~~~~~]"
 
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
@@ -17159,6 +17207,10 @@ msgstr "[Çļéàñ ŵàţéŕ ŕéàçĥéš ţĥé ŕééƒ ƒŕôm ĥéŕé. 
 msgid "Light the mooring lamps along the shore: %d / %d"
 msgstr "[Ļîĝĥţ ţĥé môôŕîñĝ ļàmþš àļôñĝ ţĥé šĥôŕé: %d / %d ~~~~~~~~~~~~~~]"
 
+#: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].clear_text
+msgid "Clear the marked hex to reach the next lamp."
+msgstr "[Çļéàŕ ţĥé màŕķéð ĥéx ţô ŕéàçĥ ţĥé ñéxţ ļàmþ. ~~~~~~~~~~~~]"
+
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].prompt
 msgid "light the mooring lamp"
 msgstr "[ļîĝĥţ ţĥé môôŕîñĝ ļàmþ ~~~~~]"
@@ -19827,6 +19879,30 @@ msgstr "[Ţŵô šûñš ôvéŕ Ôçĥŕé. Éñôûĝĥ ļîĝĥţ ƒôŕ à �
 msgid "That call for help is from Tidewell. You heard it before I did."
 msgstr "[Ţĥàţ çàļļ ƒôŕ ĥéļþ îš ƒŕôm Ţîðéŵéļļ. Ýôû ĥéàŕð îţ béƒôŕé Î ðîð. ~~~~~~~~~~~~~~~~~~~]"
 
+#: data/story_arc.json:planets.ochre.lamps
+msgid "Here it comes."
+msgstr "[Ĥéŕé îţ çôméš. ~~]"
+
+#: data/story_arc.json:planets.ochre.lamps
+msgid "Every road on Ochre, Sam. You can stop counting now."
+msgstr "[Évéŕý ŕôàð ôñ Ôçĥŕé, Šàm. Ýôû çàñ šţôþ çôûñţîñĝ ñôŵ. ~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.ochre.lamps
+msgid "Whoever is out there in the dust, there is a light to walk to."
+msgstr "[Ŵĥôévéŕ îš ôûţ ţĥéŕé îñ ţĥé ðûšţ, ţĥéŕé îš à ļîĝĥţ ţô ŵàļķ ţô. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.ochre.load_42
+msgid "New page in his log. Load 42: delivered."
+msgstr "[Ñéŵ þàĝé îñ ĥîš ļôĝ. Ļôàð 42: ðéļîvéŕéð. ~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.ochre.load_42
+msgid "Signed for by one lizard."
+msgstr "[Šîĝñéð ƒôŕ bý ôñé ļîžàŕð. ~~~~~~]"
+
+#: data/story_arc.json:planets.ochre.load_42
+msgid "No more orders, OH-7. You can rest now. We'll leave the lights on."
+msgstr "[Ñô môŕé ôŕðéŕš, ÔĤ-7. Ýôû çàñ ŕéšţ ñôŵ. Ŵé'ļļ ļéàvé ţĥé ļîĝĥţš ôñ. ~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
 msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
 msgstr "[Çļéàŕ ţĥé Bûçķéţ Ŵĥééļ àñð ŵàķé îţ. Îţ ĝŕîñðš šļàĝ îñţô šàñð à Šîƒţéŕ çàñ çļéàñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
@@ -21297,12 +21373,12 @@ msgid " m"
 msgstr " [m ~]"
 
 #: data/upgrades.json:upgrades[tread_speed].name
-msgid "Tread Speed"
-msgstr "[Ţŕéàð Šþééð ~]"
+msgid "Hover Speed"
+msgstr "[Ĥôvéŕ Šþééð ~]"
 
 #: data/upgrades.json:upgrades[tread_speed].desc
-msgid "Lumi rolls faster."
-msgstr "[Ļûmî ŕôļļš ƒàšţéŕ. ~~~]"
+msgid "Lumi moves faster."
+msgstr "[Ļûmî môvéš ƒàšţéŕ. ~~~]"
 
 #: data/upgrades.json:upgrades[boost_cell].name
 msgid "Boost Cell"
@@ -21425,8 +21501,8 @@ msgid "Hover Jets"
 msgstr "[Ĥôvéŕ Ĵéţš ~]"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Jets under the treads. Lumi floats across lakes."
-msgstr "[Ĵéţš ûñðéŕ ţĥé ţŕéàðš. Ļûmî ƒļôàţš àçŕôšš ļàķéš. ~~~~~~~~~~~~~~]"
+msgid "Stronger jets. Lumi floats across lakes."
+msgstr "[Šţŕôñĝéŕ ĵéţš. Ļûmî ƒļôàţš àçŕôšš ļàķéš. ~~~~~~~~~~~]"
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
 msgid "Reduces heat buildup on hot worlds. The second level stops it completely."
@@ -23368,6 +23444,42 @@ msgstr "[Ţŵô bàšéš ļéƒţ, Ļûmî. Ţĥé šméļţéŕ, àñð ţĥé
 msgid "All eight bases are awake, and WREN has a fix on the call."
 msgstr "[Àļļ éîĝĥţ bàšéš àŕé àŵàķé, àñð ŴŔÉÑ ĥàš à ƒîx ôñ ţĥé çàļļ. ~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/ochre/chapters.json:chapters[lamp_line].title
+msgid "The lamp line"
+msgstr "[Ţĥé ļàmþ ļîñé ~~]"
+
+#: data/planets/ochre/chapters.json:chapters[lamp_line].line
+msgid "One job left on Sam's list, Lumi. The lamps along the haul roads."
+msgstr "[Ôñé ĵôb ļéƒţ ôñ Šàm'š ļîšţ, Ļûmî. Ţĥé ļàmþš àļôñĝ ţĥé ĥàûļ ŕôàðš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/chapters.json:chapters[lamp_line].done
+msgid "The high roads are lit, from the depot to Bench Cut."
+msgstr "[Ţĥé ĥîĝĥ ŕôàðš àŕé ļîţ, ƒŕôm ţĥé ðéþôţ ţô Béñçĥ Çûţ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/chapters.json:chapters[last_road].title
+msgid "The road home"
+msgstr "[Ţĥé ŕôàð ĥômé ~~]"
+
+#: data/planets/ochre/chapters.json:chapters[last_road].line
+msgid "Half the line is lit. The other half goes the long way round."
+msgstr "[Ĥàļƒ ţĥé ļîñé îš ļîţ. Ţĥé ôţĥéŕ ĥàļƒ ĝôéš ţĥé ļôñĝ ŵàý ŕôûñð. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/chapters.json:chapters[last_road].done
+msgid "Every road on Ochre is lit. Nobody gets lost here again."
+msgstr "[Évéŕý ŕôàð ôñ Ôçĥŕé îš ļîţ. Ñôbôðý ĝéţš ļôšţ ĥéŕé àĝàîñ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/chapters.json:chapters[last_order].title
+msgid "The last order"
+msgstr "[Ţĥé ļàšţ ôŕðéŕ ~~]"
+
+#: data/planets/ochre/chapters.json:chapters[last_order].line
+msgid "Somebody saw the lights, Lumi. He is calling from the truck stop."
+msgstr "[Šômébôðý šàŵ ţĥé ļîĝĥţš, Ļûmî. Ĥé îš çàļļîñĝ ƒŕôm ţĥé ţŕûçķ šţôþ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/chapters.json:chapters[last_order].done
+msgid "Load 42 is delivered. OH-7 has a garden, and no more orders."
+msgstr "[Ļôàð 42 îš ðéļîvéŕéð. ÔĤ-7 ĥàš à ĝàŕðéñ, àñð ñô môŕé ôŕðéŕš. ~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/ochre/chapters.json:chapters[whole_pit].title
 msgid "The whole pit"
 msgstr "[Ţĥé ŵĥôļé þîţ ~~]"
@@ -23632,6 +23744,354 @@ msgstr "[Ĥéļþ ţĥé çŕéŵš çļéàŕ ţĥé ðûšţ ŵĥîļé ŴŔÉ
 msgid "There's a voice under the static. Let's see if we can get a fix on it."
 msgstr "[Ţĥéŕé'š à vôîçé ûñðéŕ ţĥé šţàţîç. Ļéţ'š šéé îƒ ŵé çàñ ĝéţ à ƒîx ôñ îţ. ~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/ochre/route.json:objectives[ochre_lamp_1].text
+msgid "Light the first lamp"
+msgstr "[Ļîĝĥţ ţĥé ƒîŕšţ ļàmþ ~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_lamp_1].desc
+msgid "It stands where the haul road leaves the depot."
+msgstr "[Îţ šţàñðš ŵĥéŕé ţĥé ĥàûļ ŕôàð ļéàvéš ţĥé ðéþôţ. ~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_lamp_1].lines
+msgid "I found Sam's map, Lumi. A lamp every forty paces, so nobody got lost in the dust."
+msgstr "[Î ƒôûñð Šàm'š màþ, Ļûmî. À ļàmþ évéŕý ƒôŕţý þàçéš, šô ñôbôðý ĝôţ ļôšţ îñ ţĥé ðûšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_glass].text
+msgid "Light the road to Sun-Glass Flats"
+msgstr "[Ļîĝĥţ ţĥé ŕôàð ţô Šûñ-Ĝļàšš Fļàţš ~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_glass].short
+msgid "Road to the Flats"
+msgstr "[Ŕôàð ţô ţĥé Fļàţš ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_glass].desc
+msgid "Lamps wake as you pass. A buried one needs its hex clean."
+msgstr "[Ļàmþš ŵàķé àš ýôû þàšš. À bûŕîéð ôñé ñééðš îţš ĥéx çļéàñ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_glass].lines
+msgid "It still works! Walk the road and the rest will wake. The rocket will meet you at the far end."
+msgstr "[Îţ šţîļļ ŵôŕķš! Ŵàļķ ţĥé ŕôàð àñð ţĥé ŕéšţ ŵîļļ ŵàķé. Ţĥé ŕôçķéţ ŵîļļ mééţ ýôû àţ ţĥé ƒàŕ éñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_spring].text
+msgid "Light the road to Spring Terraces"
+msgstr "[Ļîĝĥţ ţĥé ŕôàð ţô Šþŕîñĝ Ţéŕŕàçéš ~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_spring].short
+msgid "Road to the spring"
+msgstr "[Ŕôàð ţô ţĥé šþŕîñĝ ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_spring].desc
+msgid "It starts at Sun-Glass Flats. Follow the marker."
+msgstr "[Îţ šţàŕţš àţ Šûñ-Ĝļàšš Fļàţš. Fôļļôŵ ţĥé màŕķéŕ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_spring].lines
+msgid "Sam wrote inside the last lid. The Flats. Goggles on, even at night."
+msgstr "[Šàm ŵŕôţé îñšîðé ţĥé ļàšţ ļîð. Ţĥé Fļàţš. Ĝôĝĝļéš ôñ, évéñ àţ ñîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters8].text
+msgid "Run 8 Sand Sifters"
+msgstr "[Ŕûñ 8 Šàñð Šîƒţéŕš ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters8].short
+msgid "8 Sand Sifters"
+msgstr "[8 Šàñð Šîƒţéŕš ~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters8].desc
+msgid "At the Bot Bay. The next road runs through the dunes."
+msgstr "[Àţ ţĥé Bôţ Bàý. Ţĥé ñéxţ ŕôàð ŕûñš ţĥŕôûĝĥ ţĥé ðûñéš. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters8].lines
+msgid "The spring. Fill every bottle, he wrote. Next is the dune road. Send more drums ahead."
+msgstr "[Ţĥé šþŕîñĝ. Fîļļ évéŕý bôţţļé, ĥé ŵŕôţé. Ñéxţ îš ţĥé ðûñé ŕôàð. Šéñð môŕé ðŕûmš àĥéàð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_slag].text
+msgid "Light the road to Slag Dunes"
+msgstr "[Ļîĝĥţ ţĥé ŕôàð ţô Šļàĝ Ðûñéš ~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_slag].short
+msgid "Road to the dunes"
+msgstr "[Ŕôàð ţô ţĥé ðûñéš ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_slag].desc
+msgid "It starts at Spring Terraces. Follow the marker."
+msgstr "[Îţ šţàŕţš àţ Šþŕîñĝ Ţéŕŕàçéš. Fôļļôŵ ţĥé màŕķéŕ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_slag].lines
+msgid "The Sifters are out on the dune road. Let's follow them."
+msgstr "[Ţĥé Šîƒţéŕš àŕé ôûţ ôñ ţĥé ðûñé ŕôàð. Ļéţ'š ƒôļļôŵ ţĥém. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_wheel].text
+msgid "Light the road to the Fallen Wheel"
+msgstr "[Ļîĝĥţ ţĥé ŕôàð ţô ţĥé Fàļļéñ Ŵĥééļ ~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_wheel].short
+msgid "Road to the wheel"
+msgstr "[Ŕôàð ţô ţĥé ŵĥééļ ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_wheel].desc
+msgid "It starts at Slag Dunes. The rocket meets you there."
+msgstr "[Îţ šţàŕţš àţ Šļàĝ Ðûñéš. Ţĥé ŕôçķéţ mééţš ýôû ţĥéŕé. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_wheel].lines
+msgid "The smelter. Warm your hands, then keep walking. He knew every lamp by heart."
+msgstr "[Ţĥé šméļţéŕ. Ŵàŕm ýôûŕ ĥàñðš, ţĥéñ ķééþ ŵàļķîñĝ. Ĥé ķñéŵ évéŕý ļàmþ bý ĥéàŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_bench].text
+msgid "Light the road to Bench Cut"
+msgstr "[Ļîĝĥţ ţĥé ŕôàð ţô Béñçĥ Çûţ ~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_bench].short
+msgid "Road to Bench Cut"
+msgstr "[Ŕôàð ţô Béñçĥ Çûţ ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_bench].desc
+msgid "It starts at Slag Dunes and climbs to the pit's rim."
+msgstr "[Îţ šţàŕţš àţ Šļàĝ Ðûñéš àñð çļîmbš ţô ţĥé þîţ'š ŕîm. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_bench].lines
+msgid "Sam brought all of B shift down this road in the big storm. He counted them twice."
+msgstr "[Šàm bŕôûĝĥţ àļļ ôƒ B šĥîƒţ ðôŵñ ţĥîš ŕôàð îñ ţĥé bîĝ šţôŕm. Ĥé çôûñţéð ţĥém ţŵîçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_base5].text
+msgid "Rebuild the depot to level 5"
+msgstr "[Ŕébûîļð ţĥé ðéþôţ ţô ļévéļ 5 ~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_base5].short
+msgid "Depot to level 5"
+msgstr "[Ðéþôţ ţô ļévéļ 5 ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_base5].desc
+msgid "Workbench, Upgrades tab. The long roads need its power."
+msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. Ţĥé ļôñĝ ŕôàðš ñééð îţš þôŵéŕ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_base5].lines
+msgid "That is the high side lit. The long roads need more power than the depot has now."
+msgstr "[Ţĥàţ îš ţĥé ĥîĝĥ šîðé ļîţ. Ţĥé ļôñĝ ŕôàðš ñééð môŕé þôŵéŕ ţĥàñ ţĥé ðéþôţ ĥàš ñôŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_truck_half].text
+msgid "Light half the road to OH-7"
+msgstr "[Ļîĝĥţ ĥàļƒ ţĥé ŕôàð ţô ÔĤ-7 ~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_truck_half].short
+msgid "Halfway to OH-7"
+msgstr "[Ĥàļƒŵàý ţô ÔĤ-7 ~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_truck_half].desc
+msgid "The longest road on Ochre. It starts at the depot."
+msgstr "[Ţĥé ļôñĝéšţ ŕôàð ôñ Ôçĥŕé. Îţ šţàŕţš àţ ţĥé ðéþôţ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_truck_half].lines
+msgid "The longest road of all, Lumi. Sam says to bring a song for this one."
+msgstr "[Ţĥé ļôñĝéšţ ŕôàð ôƒ àļļ, Ļûmî. Šàm šàýš ţô bŕîñĝ à šôñĝ ƒôŕ ţĥîš ôñé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_truck].text
+msgid "Light the road to Truck Stop OH-7"
+msgstr "[Ļîĝĥţ ţĥé ŕôàð ţô Ţŕûçķ Šţôþ ÔĤ-7 ~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_truck].short
+msgid "Road to OH-7"
+msgstr "[Ŕôàð ţô ÔĤ-7 ~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_truck].desc
+msgid "On from the halfway lamp. Follow the marker."
+msgstr "[Ôñ ƒŕôm ţĥé ĥàļƒŵàý ļàmþ. Fôļļôŵ ţĥé màŕķéŕ. ~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_truck].lines
+msgid "Halfway. Sam slept here once, against the wheel of a truck. Best night of the job, he wrote."
+msgstr "[Ĥàļƒŵàý. Šàm šļéþţ ĥéŕé ôñçé, àĝàîñšţ ţĥé ŵĥééļ ôƒ à ţŕûçķ. Béšţ ñîĝĥţ ôƒ ţĥé ĵôb, ĥé ŵŕôţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_far_half].text
+msgid "Light half the road to Mirror Field"
+msgstr "[Ļîĝĥţ ĥàļƒ ţĥé ŕôàð ţô Mîŕŕôŕ Fîéļð ~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_far_half].short
+msgid "Halfway to the mirrors"
+msgstr "[Ĥàļƒŵàý ţô ţĥé mîŕŕôŕš ~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_far_half].desc
+msgid "It starts at Sun-Glass Flats. Take the rocket there."
+msgstr "[Îţ šţàŕţš àţ Šûñ-Ĝļàšš Fļàţš. Ţàķé ţĥé ŕôçķéţ ţĥéŕé. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_far_half].lines
+msgid "The truck stop. Say good night to the lizard, he wrote. So it was here all along."
+msgstr "[Ţĥé ţŕûçķ šţôþ. Šàý ĝôôð ñîĝĥţ ţô ţĥé ļîžàŕð, ĥé ŵŕôţé. Šô îţ ŵàš ĥéŕé àļļ àļôñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_far].text
+msgid "Light the road to Mirror Field"
+msgstr "[Ļîĝĥţ ţĥé ŕôàð ţô Mîŕŕôŕ Fîéļð ~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_far].short
+msgid "Road to the mirrors"
+msgstr "[Ŕôàð ţô ţĥé mîŕŕôŕš ~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_far].desc
+msgid "The second half runs down to the mirrors. Follow the marker."
+msgstr "[Ţĥé šéçôñð ĥàļƒ ŕûñš ðôŵñ ţô ţĥé mîŕŕôŕš. Fôļļôŵ ţĥé màŕķéŕ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_far].lines
+msgid "He wrote about rain in this one. It rained here once. He drew a star next to it."
+msgstr "[Ĥé ŵŕôţé àbôûţ ŕàîñ îñ ţĥîš ôñé. Îţ ŕàîñéð ĥéŕé ôñçé. Ĥé ðŕéŵ à šţàŕ ñéxţ ţô îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_last].text
+msgid "Light the last road"
+msgstr "[Ļîĝĥţ ţĥé ļàšţ ŕôàð ~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_last].short
+msgid "The last road"
+msgstr "[Ţĥé ļàšţ ŕôàð ~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_last].desc
+msgid "From Mirror Field to the lit road by OH-7."
+msgstr "[Fŕôm Mîŕŕôŕ Fîéļð ţô ţĥé ļîţ ŕôàð bý ÔĤ-7. ~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_road_last].lines
+msgid "No note in the next one. The mine closed before Sam got this far. It is ours to finish."
+msgstr "[Ñô ñôţé îñ ţĥé ñéxţ ôñé. Ţĥé mîñé çļôšéð béƒôŕé Šàm ĝôţ ţĥîš ƒàŕ. Îţ îš ôûŕš ţô ƒîñîšĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_switch].text
+msgid "Switch on Sam's lamp line"
+msgstr "[Šŵîţçĥ ôñ Šàm'š ļàmþ ļîñé ~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_switch].short
+msgid "Switch on the line"
+msgstr "[Šŵîţçĥ ôñ ţĥé ļîñé ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_switch].desc
+msgid "At the depot's signal tower, press {interact}."
+msgstr "[Àţ ţĥé ðéþôţ'š šîĝñàļ ţôŵéŕ, þŕéšš {interact}. ~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_switch].lines
+msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
+msgstr "[Ţĥàţ ŵàš ţĥé ļàšţ ļàmþ. Ţĥé šŵîţçĥ ƒôŕ ţĥé ļîñé îš àţ ţĥé ðéþôţ'š ţôŵéŕ. Ļéţ'š ĝô ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].text
+msgid "Answer the call from OH-7"
+msgstr "[Àñšŵéŕ ţĥé çàļļ ƒŕôm ÔĤ-7 ~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].short
+msgid "Answer OH-7"
+msgstr "[Àñšŵéŕ ÔĤ-7 ~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
+msgid "At Truck Stop OH-7, press {interact} in front of the old truck."
+msgstr "[Àţ Ţŕûçķ Šţôþ ÔĤ-7, þŕéšš {interact} îñ ƒŕôñţ ôƒ ţĥé ôļð ţŕûçķ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
+msgid "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot."
+msgstr "[Ļûmî, ÔĤ-7 ĥàš šééñ ţĥé ļîĝĥţš. Àƒţéŕ àļļ ţĥéšé ýéàŕš, ţĥé ôļð ţŕûçķ îš çàļļîñĝ ţĥé ðéþôţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].text
+msgid "Load six crates of Glass"
+msgstr "[Ļôàð šîx çŕàţéš ôƒ Ĝļàšš ~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].short
+msgid "Load the Glass"
+msgstr "[Ļôàð ţĥé Ĝļàšš ~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
+msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
+msgstr "[Àţ Šļàĝ Ðûñéš, þŕéšš {interact} àţ éàçĥ çŕàţé béšîðé ţĥé ļîţţļé ţŕûçķ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
+msgid "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can."
+msgstr "[Ôñé ôŕðéŕ ļéƒţ: ļôàð 42. ÔĤ-7 çàñ'ţ ŕôļļ àñý môŕé, bûţ ĥîš ļîţţļé bŕôţĥéŕ ÔĤ-3 çàñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].text
+msgid "Bring OH-3 to Spring Terraces"
+msgstr "[Bŕîñĝ ÔĤ-3 ţô Šþŕîñĝ Ţéŕŕàçéš ~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].short
+msgid "To Spring Terraces"
+msgstr "[Ţô Šþŕîñĝ Ţéŕŕàçéš ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].desc
+msgid "Go ahead and clear his road. He waits if you fall far behind."
+msgstr "[Ĝô àĥéàð àñð çļéàŕ ĥîš ŕôàð. Ĥé ŵàîţš îƒ ýôû ƒàļļ ƒàŕ béĥîñð. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].lines
+msgid "Glass bricks, for a wall. The rest is at the spring. Walk ahead, Lumi, and he won't have to stop."
+msgstr "[Ĝļàšš bŕîçķš, ƒôŕ à ŵàļļ. Ţĥé ŕéšţ îš àţ ţĥé šþŕîñĝ. Ŵàļķ àĥéàð, Ļûmî, àñð ĥé ŵôñ'ţ ĥàvé ţô šţôþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].text
+msgid "Load six young plants"
+msgstr "[Ļôàð šîx ýôûñĝ þļàñţš ~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].short
+msgid "Load the plants"
+msgstr "[Ļôàð ţĥé þļàñţš ~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].desc
+msgid "At Spring Terraces, press {interact} at each pot beside the truck."
+msgstr "[Àţ Šþŕîñĝ Ţéŕŕàçéš, þŕéšš {interact} àţ éàçĥ þôţ béšîðé ţĥé ţŕûçķ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].lines
+msgid "So that is load 42. A garden! The truck stop's cook ordered it, for the shade."
+msgstr "[Šô ţĥàţ îš ļôàð 42. À ĝàŕðéñ! Ţĥé ţŕûçķ šţôþ'š çôôķ ôŕðéŕéð îţ, ƒôŕ ţĥé šĥàðé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].text
+msgid "Bring OH-3 to Sun-Glass Flats"
+msgstr "[Bŕîñĝ ÔĤ-3 ţô Šûñ-Ĝļàšš Fļàţš ~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].short
+msgid "To Sun-Glass Flats"
+msgstr "[Ţô Šûñ-Ĝļàšš Fļàţš ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].desc
+msgid "Roll the stones aside and open the gates."
+msgstr "[Ŕôļļ ţĥé šţôñéš àšîðé àñð ôþéñ ţĥé ĝàţéš. ~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].lines
+msgid "Gently now, OH-3. The palms have never been on a truck before."
+msgstr "[Ĝéñţļý ñôŵ, ÔĤ-3. Ţĥé þàļmš ĥàvé ñévéŕ bééñ ôñ à ţŕûçķ béƒôŕé. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].text
+msgid "Bring OH-3 to Mirror Field"
+msgstr "[Bŕîñĝ ÔĤ-3 ţô Mîŕŕôŕ Fîéļð ~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].short
+msgid "To Mirror Field"
+msgstr "[Ţô Mîŕŕôŕ Fîéļð ~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].desc
+msgid "The long way round. Go ahead and clear his road."
+msgstr "[Ţĥé ļôñĝ ŵàý ŕôûñð. Ĝô àĥéàð àñð çļéàŕ ĥîš ŕôàð. ~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].lines
+msgid "OH-7 keeps asking where his load is. I told him: under the lights, and on its way."
+msgstr "[ÔĤ-7 ķééþš àšķîñĝ ŵĥéŕé ĥîš ļôàð îš. Î ţôļð ĥîm: ûñðéŕ ţĥé ļîĝĥţš, àñð ôñ îţš ŵàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].text
+msgid "Bring OH-3 to OH-7"
+msgstr "[Bŕîñĝ ÔĤ-3 ţô ÔĤ-7 ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].short
+msgid "To Truck Stop OH-7"
+msgstr "[Ţô Ţŕûçķ Šţôþ ÔĤ-7 ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].desc
+msgid "The last stretch. The truck stop is at the end of the lights."
+msgstr "[Ţĥé ļàšţ šţŕéţçĥ. Ţĥé ţŕûçķ šţôþ îš àţ ţĥé éñð ôƒ ţĥé ļîĝĥţš. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].lines
+msgid "Last stretch, Lumi. OH-7 has switched on his headlights. One of them still works."
+msgstr "[Ļàšţ šţŕéţçĥ, Ļûmî. ÔĤ-7 ĥàš šŵîţçĥéð ôñ ĥîš ĥéàðļîĝĥţš. Ôñé ôƒ ţĥém šţîļļ ŵôŕķš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].text
+msgid "Plant the garden at OH-7"
+msgstr "[Þļàñţ ţĥé ĝàŕðéñ àţ ÔĤ-7 ~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].short
+msgid "Plant the garden"
+msgstr "[Þļàñţ ţĥé ĝàŕðéñ ~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].desc
+msgid "Press {interact} at each round bed in front of the old truck."
+msgstr "[Þŕéšš {interact} àţ éàçĥ ŕôûñð béð îñ ƒŕôñţ ôƒ ţĥé ôļð ţŕûçķ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].lines
+msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
+msgstr "[Ŕîĝĥţ ĥéŕé, bý ĥîš bûmþéŕ. Ļéàvé ţĥé mîððļé ƒŕéé. Šômébôðý ļîvéš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_20].text
 msgid "Clean 20% of Ochre"
 msgstr "[Çļéàñ 20% oƒ Ôçĥŕé ~~~]"
@@ -23723,18 +24183,6 @@ msgstr "[Ôçĥŕé ţô 50% ~]"
 #: data/planets/ochre/route.json:goals[ochre_pct_50].why
 msgid "Half the pit. WREN has kept a truck log to read you at the halfway mark."
 msgstr "[Ĥàļƒ ţĥé þîţ. ŴŔÉÑ ĥàš ķéþţ à ţŕûçķ ļôĝ ţô ŕéàð ýôû àţ ţĥé ĥàļƒŵàý màŕķ. ~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/ochre/route.json:goals[ochre_base5].text
-msgid "Rebuild the depot to level 5"
-msgstr "[Ŕébûîļð ţĥé ðéþôţ ţô ļévéļ 5 ~~~~~~~]"
-
-#: data/planets/ochre/route.json:goals[ochre_base5].short
-msgid "Depot to level 5"
-msgstr "[Ðéþôţ ţô ļévéļ 5 ~~~]"
-
-#: data/planets/ochre/route.json:goals[ochre_base5].why
-msgid "Workbench, Upgrades tab. A garden yard, here where nothing grew."
-msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. À ĝàŕðéñ ýàŕð, ĥéŕé ŵĥéŕé ñôţĥîñĝ ĝŕéŵ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_55].text
 msgid "Clean 55% of Ochre"

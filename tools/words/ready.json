@@ -8790,5 +8790,157 @@
   "ja": "植木鉢に水をやる",
   "pt_BR": "regar o vaso",
   "zh_CN": "给花盆浇水"
+ },
+ "Another request done. Your reward is waiting.": {
+  "de": "Noch ein Auftrag erledigt. Deine Belohnung wartet.",
+  "es": "Otro encargo hecho. Tu recompensa te espera.",
+  "fr": "Encore une demande terminée. Ta récompense t'attend.",
+  "ja": "また依頼達成。報酬が待ってるよ。",
+  "pt_BR": "Mais um pedido feito. Sua recompensa está esperando.",
+  "zh_CN": "又完成一个委托。奖励在等你。"
+ },
+ "At Slag Dunes, press {interact} at each crate beside the little truck.": {
+  "de": "Drück in den Schlackendünen an jeder Kiste neben dem kleinen Laster {interact}.",
+  "es": "En las Dunas de Escoria, pulsa {interact} junto a cada caja al lado del camioncito.",
+  "fr": "Aux Dunes de Scories, appuie sur {interact} devant chaque caisse à côté du petit camion.",
+  "ja": "鉱さいの砂丘で、小さなトラックの横にある箱の前に立って、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Nas Dunas de Escória, aperte {interact} em cada caixa ao lado do caminhãozinho.",
+  "zh_CN": "在矿渣沙丘，到小卡车旁边的每只箱子前按 {interact}。"
+ },
+ "At Spring Terraces, press {interact} at each pot beside the truck.": {
+  "de": "Drück auf den Quellterrassen an jedem Topf neben dem Laster {interact}.",
+  "es": "En las Terrazas del Manantial, pulsa {interact} junto a cada maceta al lado del camión.",
+  "fr": "Aux Terrasses de la source, appuie sur {interact} devant chaque pot à côté du camion.",
+  "ja": "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Nos Terraços da nascente, aperte {interact} em cada vaso ao lado do caminhão.",
+  "zh_CN": "在泉水梯田，到卡车旁边的每个花盆前按 {interact}。"
+ },
+ "At Truck Stop OH-7, press {interact} in front of the old truck.": {
+  "de": "Drück am Rastplatz OH-7 vor dem alten Laster {interact}.",
+  "es": "En la Parada de Camiones OH-7, pulsa {interact} delante del camión viejo.",
+  "fr": "Au Relais Routier OH-7, appuie sur {interact} devant le vieux camion.",
+  "ja": "トラック休憩所OH-7で、古いトラックの前に立って{interact}を押そう。",
+  "pt_BR": "Na Parada de Caminhões OH-7, aperte {interact} na frente do caminhão velho.",
+  "zh_CN": "在卡车驿站 OH-7，走到老卡车前面按 {interact}。"
+ },
+ "At the depot's signal tower, press {interact}.": {
+  "de": "Drück am Funkturm des Depots {interact}.",
+  "es": "En la torre de señal del depósito, pulsa {interact}.",
+  "fr": "À la tour radio du dépôt, appuie sur {interact}.",
+  "ja": "資材置き場の信号塔で{interact}を押そう。",
+  "pt_BR": "Na torre de sinal do depósito, aperte {interact}.",
+  "zh_CN": "在仓库的信号塔旁按 {interact}。"
+ },
+ "Brass Bell": {
+  "de": "Messingglöckchen",
+  "es": "Campanita de latón",
+  "fr": "Clochette en laiton",
+  "ja": "真ちゅうの鈴",
+  "pt_BR": "Sininho de latão",
+  "zh_CN": "黄铜铃铛"
+ },
+ "Clear the marked hex to reach the next lamp.": {
+  "de": "Mach das markierte Hexfeld sauber, um an die nächste Lampe zu kommen.",
+  "es": "Limpia el hexágono marcado para llegar a la siguiente lámpara.",
+  "fr": "Nettoie l'hexagone indiqué pour atteindre la prochaine lampe.",
+  "ja": "印の付いたヘックスを片付けて、次のランプまで行こう。",
+  "pt_BR": "Limpe o hexágono marcado para chegar à próxima lâmpada.",
+  "zh_CN": "清理标记的六角格，才能够到下一盏灯。"
+ },
+ "Distance traveled": {
+  "de": "Zurückgelegte Strecke",
+  "es": "Distancia recorrida",
+  "fr": "Distance parcourue",
+  "ja": "移動した距離",
+  "pt_BR": "Distância percorrida",
+  "zh_CN": "行进距离"
+ },
+ "Hover Speed": {
+  "de": "Schwebetempo",
+  "es": "Velocidad de vuelo",
+  "fr": "Vitesse de vol",
+  "ja": "ホバーの速さ",
+  "pt_BR": "Velocidade de voo",
+  "zh_CN": "悬浮速度"
+ },
+ "Lumi Level 30. A little brass bell. It jingles on every bump.": {
+  "de": "Lumi-Stufe 30. Ein Messingglöckchen. Es bimmelt bei jedem Hopser.",
+  "es": "Nivel 30 de Lumi. Una campanita de latón. Tintinea en cada bache.",
+  "fr": "Niveau 30 de Lumi. Une clochette en laiton. Elle tinte à chaque bosse.",
+  "ja": "Lumiレベル30。小さな真ちゅうの鈴。でこぼこのたびにチリンと鳴る。",
+  "pt_BR": "Nível 30 de Lumi. Um sininho de latão. Tilinta a cada solavanco.",
+  "zh_CN": "Lumi 等级 30。小小的黄铜铃铛。每次颠簸都会叮当作响。"
+ },
+ "Lumi moves faster.": {
+  "de": "Lumi ist schneller unterwegs.",
+  "es": "Lumi se mueve más rápido.",
+  "fr": "Lumi se déplace plus vite.",
+  "ja": "Lumiが速く動く。",
+  "pt_BR": "Lumi se move mais rápido.",
+  "zh_CN": "Lumi 移动得更快。"
+ },
+ "Marathon Robot": {
+  "de": "Marathonroboter",
+  "es": "Robot maratonista",
+  "fr": "Robot marathonien",
+  "ja": "マラソンロボット",
+  "pt_BR": "Robô maratonista",
+  "zh_CN": "马拉松机器人"
+ },
+ "Press {interact} at each round bed in front of the old truck.": {
+  "de": "Drück an jedem runden Beet vor dem alten Laster {interact}.",
+  "es": "Pulsa {interact} junto a cada parterre redondo delante del camión viejo.",
+  "fr": "Appuie sur {interact} devant chaque parterre rond, face au vieux camion.",
+  "ja": "古いトラックの前にある丸い花壇で、ひとつずつ{interact}を押そう。",
+  "pt_BR": "Aperte {interact} em cada canteiro redondo na frente do caminhão velho.",
+  "zh_CN": "到老卡车前面的每个圆形花坛旁按 {interact}。"
+ },
+ "Request complete. Collect at the workbench.": {
+  "de": "Auftrag erledigt. An der Werkbank abholen.",
+  "es": "Encargo completado. Recógelo en el banco de trabajo.",
+  "fr": "Demande terminée. À récupérer à l'établi.",
+  "ja": "依頼達成。作業台で受け取ろう。",
+  "pt_BR": "Pedido concluído. Receba na bancada.",
+  "zh_CN": "委托完成。去工作台领取。"
+ },
+ "Request done. The board's lit up green.": {
+  "de": "Auftrag erfüllt. Die Tafel leuchtet grün.",
+  "es": "Encargo cumplido. El tablero se ilumina en verde.",
+  "fr": "Demande honorée. Le tableau s'allume en vert.",
+  "ja": "依頼完了。ボードが緑に光った。",
+  "pt_BR": "Pedido cumprido. O quadro acendeu verde.",
+  "zh_CN": "委托达成。面板亮绿灯了。"
+ },
+ "Stronger jets. Lumi floats across lakes.": {
+  "de": "Stärkere Düsen. Lumi schwebt über Seen.",
+  "es": "Jets más potentes. Lumi flota sobre los lagos.",
+  "fr": "Des jets plus puissants. Lumi flotte au-dessus des lacs.",
+  "ja": "より強いジェット。Lumiが湖の上を浮いて進める。",
+  "pt_BR": "Jatos mais fortes. Lumi flutua sobre os lagos.",
+  "zh_CN": "更强的喷口。Lumi 能飘过湖面。"
+ },
+ "Swift Jets": {
+  "de": "Flinke Düsen",
+  "es": "Jets veloces",
+  "fr": "Jets agiles",
+  "ja": "快速ジェット",
+  "pt_BR": "Jatos velozes",
+  "zh_CN": "疾行喷口"
+ },
+ "Travel 1 km.": {
+  "de": "Leg 1 km zurück.",
+  "es": "Recorre 1 km.",
+  "fr": "Parcours 1 km.",
+  "ja": "1 km移動する。",
+  "pt_BR": "Percorra 1 km.",
+  "zh_CN": "行进 1 公里。"
+ },
+ "Travel 10 km.": {
+  "de": "Leg 10 km zurück.",
+  "es": "Recorre 10 km.",
+  "fr": "Parcours 10 km.",
+  "ja": "10 km移動する。",
+  "pt_BR": "Percorra 10 km.",
+  "zh_CN": "行进 10 公里。"
  }
 }

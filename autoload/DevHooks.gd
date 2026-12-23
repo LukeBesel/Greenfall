@@ -129,7 +129,7 @@ func _ready() -> void:
 			Engine.physics_ticks_per_second = int(ceil(base_hz * Engine.time_scale / 4.0))
 			Engine.max_physics_steps_per_frame = maxi(Engine.max_physics_steps_per_frame, 8 * int(ceil(Engine.time_scale / 4.0)))
 	if has("l10n-audit"):  # [l10n] untranslated on-screen text (tools/l10n_audit.gd), use with --locale=pseudo
-		var au := L10nAudit.new()
+		var au: Node = DevHooks.tool("l10n_audit").new()
 		au.name = "L10nAudit"
 		add_child(au)
 	if has("quality-probe"):  # [v1menu] times quality preset switches (tools/quality_switch_probe.gd)
@@ -137,7 +137,7 @@ func _ready() -> void:
 	if has("pause-audio-probe"):  # [v8pause] what still sounds in the pause menu (tools/pause_audio_probe.gd)
 		add_child(load("res://tools/pause_audio_probe.gd").new())
 	if has("pad-audit"):  # [deck] controller-only screen audit (tools/pad_audit.gd)
-		add_child(PadAudit.new())
+		add_child(DevHooks.tool("pad_audit").new())
 	if has("no-hud"):  # [steam] store/trailer shots without HUD, toasts and subtitles
 		add_child(load("res://steam/store_shots.gd").new())
 	if has("demo-end"):  # [steam] open the end-of-demo screen after S seconds (screenshots)
@@ -155,6 +155,12 @@ func seed_rng(rng: RandomNumberGenerator, salt: String) -> void:
 		rng.seed = hash("%s|%s" % [get_s("seed", "0"), salt])
 	else:
 		rng.randomize()
+
+
+## A developer tool's script, tools/NAME.gd, read only when a flag asks for it. The game never names a
+## tool's class: one name makes the engine compile that tool, and all it names, at every start.
+func tool(file: String) -> Variant:
+	return load("res://tools/%s.gd" % file)
 
 
 func has(flag: String) -> bool:
@@ -230,10 +236,10 @@ func _process(delta: float) -> void:
 			_perf_frames = 0
 	if has("scene-stats") and _elapsed >= get_f("scene-stats", 4.0) and not _stats_done:  # [deck] geometry census
 		_stats_done = true
-		SceneStats.print_census(get_tree().current_scene)
+		DevHooks.tool("scene_stats").print_census(get_tree().current_scene)
 	if has("tex-census") and _elapsed >= get_f("tex-census", 60.0) and not _tex_done:  # [mem] texture / memory census
 		_tex_done = true
-		TexCensus.print_census(get_tree().root)
+		DevHooks.tool("tex_census").print_census(get_tree().root)
 	if has("garden-report") and _elapsed >= get_f("garden-report", 4.0) and not _garden_done:  # [green]
 		_garden_done = true
 		if get_tree().current_scene and get_tree().current_scene.get("garden") != null:
@@ -246,7 +252,7 @@ func _process(delta: float) -> void:
 		if has("report"):
 			print("[report] cubes=%s stats=%s parts=%d" % [GameState.get_currency("cubes").format(), JSON.stringify(GameState.stats), GameState.parts.size()])
 		if has_node("L10nAudit"):  # [l10n]
-			(get_node("L10nAudit") as L10nAudit).report()
+			get_node("L10nAudit").call("report")
 		get_tree().quit()
 
 
@@ -300,4 +306,4 @@ func _nan_probe(root: Node) -> void:
 		for c: Node in nd.get_children():
 			stack.append(c)
 	print("[nan] %d non-finite Node3D at %.0f s" % [n, _elapsed])
-	NanScan.print_report(root)  # instance buffers too: not finite, absurdly far, or hidden with no size under a shader that divides by it
+	DevHooks.tool("nan_scan").print_report(root)  # instance buffers too: not finite, absurdly far, or hidden with no size under a shader that divides by it

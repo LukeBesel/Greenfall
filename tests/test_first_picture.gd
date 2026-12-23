@@ -26,6 +26,10 @@ func test_it_is_the_first_autoload_and_names_nothing_of_the_game() -> void:
 		assert_false(words.has(key), "names the autoload %s" % key)
 
 
+func test_the_early_files_are_what_the_first_world_loads() -> void:
+	assert_eq(FirstPicture._files(), OrbitPreload.first_files(), "run tools/first_start/files.gd")
+
+
 func test_only_a_players_window_stops_at_once() -> void:
 	var none := PackedStringArray()
 	assert_true(FirstPicture.quick_exit("windows", none, none, false))

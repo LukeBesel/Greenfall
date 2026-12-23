@@ -7,6 +7,7 @@ extends SubViewport
 ## as long as it lives, drawn or not.
 
 const SIZE := Vector2i(512, 384)
+const MARGIN: int = 10  # px left free round the model
 
 static var _made: Dictionary = {}  # "type/look" -> ImageTexture, see-through until it is drawn
 static var _worn: Dictionary = {}  # "type/look" -> the clothes() it shows, or is about to
@@ -36,7 +37,7 @@ static func _draw_robot(type_id: String, look: String, wears: String) -> void:
 	var vp := RobotPicture.new()
 	vp.own_world_3d = true
 	vp.transparent_bg = true
-	vp.size = SIZE
+	vp.size = SIZE * 2  # then cut to the robot
 	vp.msaa_3d = Viewport.MSAA_4X
 	vp.process_mode = Node.PROCESS_MODE_ALWAYS  # the menus that show it pause the game
 	var tree := Engine.get_main_loop() as SceneTree
@@ -62,9 +63,24 @@ static func _draw_robot(type_id: String, look: String, wears: String) -> void:
 	var key := type_id + "/" + look
 	if _worn[key] == wears:  # not dressed again meanwhile
 		var img := vp.get_texture().get_image()
-		img.convert(Image.FORMAT_RGBA8)
-		(_made[key] as ImageTexture).update(img)
+		(_made[key] as ImageTexture).update(fit(img))
 	vp.queue_free()
+
+
+## The model as large as the picture allows, in its middle.
+static func fit(img: Image) -> Image:
+	img.convert(Image.FORMAT_RGBA8)
+	var used: Rect2i = img.get_used_rect()
+	var out := Image.create(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8)
+	if not used.has_area():
+		return out
+	var cut: Image = img.get_region(used)
+	var room: Vector2i = SIZE - Vector2i(MARGIN, MARGIN) * 2
+	var f: float = minf(float(room.x) / used.size.x, float(room.y) / used.size.y)
+	var to := Vector2i((Vector2(used.size) * f).round())
+	cut.resize(to.x, to.y, Image.INTERPOLATE_LANCZOS)
+	out.blit_rect(cut, Rect2i(Vector2i.ZERO, to), (SIZE - to) / 2)
+	return out
 
 
 ## Light, camera and framing of every robot picture. The model must already be in the viewport.
