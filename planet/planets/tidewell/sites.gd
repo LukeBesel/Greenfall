@@ -28,10 +28,20 @@ const FLOATERS: Array[String] = ["plastic_bottle_gallon", "bleach_bottle", "plas
 var site_id: String = ""
 var radius: float = 50.0
 var _hub: Dictionary = {}
+## The base's entry in data/planets.json (hubs[]): its name, variant and landmark.
+var hub: Dictionary:
+	get:
+		return _hub
 var _landmark: Dictionary = {}  # landmark_info()
 var _landmark_node: HubLandmarkNode
 var _junk: Array[MultiMeshInstance3D] = []
 var _junk_full: Array = []  # per MultiMeshInstance3D: Array[Transform3D]
+## [tw-sites] What makes this base its own place (TideSiteLooks, from hubs[].variant): the variant
+## ("" = the prefab as designed), its paint job, and the stilt yards' own ground.
+var variant: String = ""
+var look_keys: Dictionary = {}
+var look_palette: Dictionary = {}
+var land: Dictionary = {}
 
 
 static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration: float = 0.0, opts: Dictionary = {}) -> TideSite:
@@ -60,6 +70,12 @@ func _process(_delta: float) -> void:
 	pass
 
 
+func _enter_tree() -> void:
+	add_to_group("tide_sites")
+	if DevHooks.has("tide-ground"):
+		TideGroundProbe.attach_once(self)
+
+
 ## yielding: BuildBudget.check between the steps (build_async only; place() stays synchronous).
 func _make(p_site: String, seed_v: int, water_r: float, yielding: bool = false) -> void:
 	site_id = p_site
@@ -73,6 +89,7 @@ func _make(p_site: String, seed_v: int, water_r: float, yielding: bool = false) 
 	_bed_noise.fractal_octaves = 3
 	_field_edge = -400.0  # no play-field bank
 	kind = TidewellEnv.entry()
+	TideSiteLooks.prepare(self)
 	for g: String in ["always", "ruin", "green", "mid", "future"]:
 		var n := Node3D.new()
 		n.name = g.capitalize()
@@ -83,7 +100,7 @@ func _make(p_site: String, seed_v: int, water_r: float, yielding: bool = false) 
 			islands = []
 			TideProps.raft(self)  # [p_seas] was _site_raft()
 		"hub_stilts":
-			islands = [{"c": Vector2(6, 4), "r": 20.0, "h": 2.6, "kind": "isle", "yaw": 0.6, "stretch": 1.4}]
+			islands = []  # [tw-sites] its ground is TideSiteLooks' (bed_at): the yard is dry land in a bund
 			_site_stilts()
 			if yielding:
 				await BuildBudget.check("tide:stilts")
@@ -95,7 +112,10 @@ func _make(p_site: String, seed_v: int, water_r: float, yielding: bool = false) 
 			var a := PropBatch.Batch.new()
 			var m := PropBatch.Batch.new()
 			var f := PropBatch.Batch.new()
-			_rig(0, Vector3(0, SEA_Y, 0), 0.4, a, m, f, _groups["always"])
+			if TideSiteLooks.rig_number(self) > 0:
+				TideProps.rig(self, Vector3(0, SEA_Y, 0), 0.4, TideSiteLooks.rig_number(self))
+			else:
+				_rig(0, Vector3(0, SEA_Y, 0), 0.4, a, m, f, _groups["always"])
 			a.flush(_groups["always"])
 			m.flush(_groups["mid"])
 			f.flush(_groups["future"])
@@ -105,6 +125,7 @@ func _make(p_site: String, seed_v: int, water_r: float, yielding: bool = false) 
 		"buoy_field":
 			islands = []
 			_site_buoys()
+	TideSiteLooks.dress(self)  # [tw-sites] the base's own props and name board
 	if BERTHS.has(site_id):
 		_landing_berth()
 	if yielding:
@@ -122,7 +143,7 @@ func _make(p_site: String, seed_v: int, water_r: float, yielding: bool = false) 
 # away from buildings, the tilted hoppers and the furthest wandering buoy.
 # The raft has an opening on its north edge. The others use a slipway.
 const BERTHS := {
-	"hub_stilts": [Vector3(0, 0, -16.5), 0.0],
+	"hub_stilts": [Vector3(0, 0, -20.5), 0.0],  # [tw-sites] 4 m further out: its deck and ramp stood on the yard pad's north edge
 	"hub_raft": [Vector3(1.5, 0, -14), 0.3],
 	"wreck": [Vector3(16.5, 0, -4.0), 0.7],
 	"buoy_field": [Vector3(5.5, 0, -27.5), 0.0],
@@ -239,6 +260,7 @@ func set_state(p_stage: int, p_restoration: float) -> void:
 	var vis: Dictionary = {"always": true, "ruin": stage == 0, "green": stage >= 1, "mid": stage == 1, "future": stage == 2}
 	for g: String in _groups:
 		(_groups[g] as Node3D).visible = vis[g]
+	TideSiteLooks.restage(self)
 	if ocean_mat:
 		ocean_mat.set_shader_parameter("restore", restore)
 		ocean_mat.set_shader_parameter("future", 1.0 if stage == 2 else 0.0)
@@ -283,7 +305,7 @@ func _site_water(r: float) -> void:
 	ocean_mat.set_shader_parameter("far_size", size)
 	ocean = MeshInstance3D.new()
 	ocean.name = "SiteSea"
-	ocean.mesh = _polar_mesh(r)
+	ocean.mesh = _polar_mesh(r) if land.is_empty() else TideSiteLooks.sea_mesh(self, r)
 	ocean.material_override = ocean_mat
 	ocean.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ocean.position.y = SEA_Y
@@ -291,6 +313,15 @@ func _site_water(r: float) -> void:
 	for isl: Dictionary in islands:
 		if str(isl["kind"]) != "reef" and float(isl["h"]) > 0.0:
 			_islet_mesh(isl)
+	if not land.is_empty():
+		TideSiteLooks.land_mesh(self, _isle_material())
+
+
+## [tw-sites] The stilt yards' ground is their own (a level yard inside a bund, beaches, dunes).
+func bed_at(x: float, z: float) -> Vector2:
+	if not land.is_empty():
+		return TideSiteLooks.bed(self, x, z)
+	return super.bed_at(x, z)
 
 
 func _bake_local(size: float, res: int) -> ImageTexture:
@@ -306,8 +337,7 @@ func _bake_local(size: float, res: int) -> ImageTexture:
 	return ImageTexture.create_from_image(img)
 
 
-## A local islet / sandbar heightfield (eroded outline from bed_at), sand + rock + grass.
-func _islet_mesh(isl: Dictionary) -> void:
+func _isle_material() -> ShaderMaterial:
 	if _isle_mat == null:
 		_isle_mat = ShaderMaterial.new()
 		_isle_mat.shader = preload("res://art/shaders/terrain.gdshader")
@@ -322,6 +352,12 @@ func _islet_mesh(isl: Dictionary) -> void:
 		_isle_mat.set_shader_parameter("slope_hi", 0.45)
 		_isle_mat.set_shader_parameter("green_amt", 0.9)
 		_isle_mat.set_shader_parameter("ripple", 0.4)
+	return _isle_mat
+
+
+## A local islet / sandbar heightfield (eroded outline from bed_at), sand + rock + grass.
+func _islet_mesh(isl: Dictionary) -> void:
+	_isle_material()
 	var c: Vector2 = isl["c"]
 	var rad: float = float(isl["r"]) * float(isl["stretch"]) * 1.3
 	var rings: int = 26
@@ -367,6 +403,8 @@ func _site_junk(r: float) -> void:
 			var cl: float = floorf(_rng.randf() * 6.0)
 			var cp := Vector3(cos(cl * 1.7 + 0.4) * r * 0.55, 0, sin(cl * 2.3 + 1.0) * r * 0.55)
 			p = cp + Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1)) * 3.5
+			if not land.is_empty() and (bed_at(p.x, p.z).x > SEA_Y - 0.1 or _on_deck(p)):
+				continue  # [tw-sites] a raft that would lie on the stilt yard's beach
 		var id: String = FLOATERS[_rng.randi() % FLOATERS.size()]
 		if not AssetLib.has_model(id):
 			continue
@@ -418,10 +456,25 @@ func _site_junk(r: float) -> void:
 	b.flush(_groups["ruin"], false)
 
 
+## Where the planet's own plants may stand (CellVerdure): beyond the site, or in the stilt yard off its
+## decks. The sea, the beach and the salt pans have only the plants the site itself brings.
+func grows_at(p: Vector3) -> bool:
+	if Vector2(p.x, p.z).length() > radius + 1.0:
+		return true
+	if land.is_empty() or TideSiteLooks.pan_d(land, p.x, p.z) > -1.0:
+		return false
+	for d: Vector3 in _decks:
+		if Vector2(p.x - d.x, p.z - d.y).length() < d.z:
+			return false
+	return true
+
+
 var _decks: Array[Vector3] = []  # x, z, radius of decks/hulls (no floating junk there)
 
 
 func _on_deck(p: Vector3) -> bool:
+	if not land.is_empty() and TideSiteLooks.pan_d(land, p.x, p.z) < 1.5:
+		return true  # [tw-sites] the stilt yard's dry ground: nothing floats there
 	for d: Vector3 in _decks:
 		if Vector2(p.x - d.x, p.z - d.y).length() < d.z:
 			return true
@@ -528,6 +581,14 @@ func _mat(key: String) -> Material:
 			cd.metallic = 0.0
 			_mats[key] = cd
 			return cd
+		"skerry", "skerry_wet", "skerry_pale", "wrack":
+			# [tw-sites] Tern Rocks: wave-dark rock, dry rock, lime-pale caps, wrack.
+			var tint2: Color = {"skerry": Color(0.5, 0.58, 0.64), "skerry_wet": Color(0.24, 0.3, 0.34), "skerry_pale": Color(0.9, 0.89, 0.84), "wrack": Color(0.24, 0.2, 0.1)}[key]
+			var sk: StandardMaterial3D = AssetLib.pbr_material("dry_decay_leaves" if key == "wrack" else "dirty_concrete", 0.4, tint2, true)
+			sk.metallic = 0.0
+			sk.roughness = 0.45 if key == "skerry_wet" else 0.95
+			_mats[key] = sk
+			return sk
 		"coral":
 			var cr := StandardMaterial3D.new()
 			cr.albedo_color = Color(0.95, 0.5, 0.42)
@@ -629,7 +690,7 @@ func _site_stilts() -> void:
 	var nat_ruin := PropBatch.Batch.new()
 	var nat_grn := PropBatch.Batch.new()
 	var deck_y: float = 1.9
-	var deck_c := Vector3(-14.0, 0, -10.0)
+	var deck_c := Vector3(-21.0, 0, -13.0)  # [tw-sites] clear of the yard's pad and the rocket berth
 	var bs := Basis(Vector3.UP, 0.6)
 	var sx: float = 15.0
 	var sz: float = 11.0
@@ -663,79 +724,78 @@ func _site_stilts() -> void:
 	# Huts on the deck.
 	TideProps.shack(self, a, grn, fut, deck_c + bs * Vector3(-3.0, deck_y, -1.5), 0.6, Vector3(5.0, 2.7, 3.8), "cream", "teal")
 	TideProps.shack(self, a, grn, fut, deck_c + bs * Vector3(3.6, deck_y, -2.2), 0.6, Vector3(3.4, 2.5, 3.0), "orange", "cream")
-	# Boardwalk from the deck to the beach, with posts and a rope rail.
-	var w0: Vector3 = deck_c + bs * Vector3(sx * 0.5, deck_y, sz * 0.3)
-	var w1 := Vector3(-2.0, 1.4, 0.0)
+	# Boardwalk from the deck's south edge down to the yard, with posts and a rope rail.
+	var w0: Vector3 = deck_c + bs * Vector3(2.0, deck_y, sz * 0.5)
+	var w1 := Vector3(-13.5, 0.02, 0.5)
 	var n: int = int(w0.distance_to(w1) / 0.42)
 	var wyaw: float = atan2(w1.x - w0.x, w1.z - w0.z)
 	var wb := Basis(Vector3.UP, wyaw)
 	for k: int in n:
 		var pp: Vector3 = w0.lerp(w1, (k + 0.5) / n)
-		TideProps.box(a, pp, wb, Vector3(0, -0.05, 0), Vector3(1.6, 0.1, 0.38), TideProps.m(self, "timber" if k % 4 else "timber2"), Vector3(0, 0, _rng.randf_range(-2, 2)), 0.03)
+		TideProps.box(a, pp, wb, Vector3(0, -0.05, 0), Vector3(1.6, 0.1, 0.38), TideProps.m(self, "timber" if k % 4 else "timber2"), Vector3(10.3, 0, _rng.randf_range(-2, 2)), 0.03)
 		if k % 5 == 0:
 			for sd: float in [-0.8, 0.8]:
-				TideProps.pipe(a, pp, wb, Vector3(sd, -2.0, 0), Vector3(sd, 1.0, 0), 0.09, TideProps.m(self, "timber2"), 6)
+				TideProps.pipe(a, pp, wb, Vector3(sd, -pp.y - 0.4, 0), Vector3(sd, 1.0, 0), 0.09, TideProps.m(self, "timber2"), 6)
 	for sd: float in [-0.8, 0.8]:
 		a.rod(TideProps.m(self, "rope_line"), w0 + wb * Vector3(sd, 0.95, 0), w1 + wb * Vector3(sd, 0.95, 0), 0.025, 5)
 	var wz: Vector3 = (w1 - w0).normalized()
 	var wx: Vector3 = Vector3.UP.cross(wz).normalized()
 	TideProps.solid_box(_groups["always"], (w0 + w1) * 0.5, Basis(wx, wz.cross(wx), wz), Vector3(0, -0.25, 0), Vector3(1.6, 0.4, w0.distance_to(w1)), Vector3.ZERO, PhysLayers.WORLD)
-	# Beach: rocks (natural), a beached skiff, a net rack, crates, a lamp post.
-	var c: Vector2 = islands[0]["c"]
+	# The shore round the yard (TideSiteLooks' ground): rocks, a beached skiff, a net rack, crates,
+	# a lamp post. Nothing stands on the yard itself: that is the player's to build on.
+	var srng: RandomNumberGenerator = TideSiteLooks._rng(self, 3)
 	var rock_mat: StandardMaterial3D = AssetLib.pbr_material("dry_ground_rocks", 0.45, Color(0.7, 0.68, 0.62), true)
 	rock_mat.metallic = 0.0
-	for k: int in 16:
-		var ang: float = _rng.randf() * TAU
-		var d: float = _rng.randf_range(16.0, 26.0)
-		var p := Vector3(c.x + cos(ang) * d * 1.3, 0, c.y + sin(ang) * d * 0.8)
-		p.y = bed_at(p.x, p.z).x - 0.2
-		var s: float = _rng.randf_range(0.6, 1.8)
-		nat.add(_lumpy(k % 5, 0.42), _lxf(p, Vector3(_rng.randf() * 30, _rng.randf() * 360, 0), Vector3(s * 1.3, s * 0.6, s)), rock_mat)
-	var skiff := Vector3(c.x + 13.0, 0, c.y + 11.0)
-	skiff.y = bed_at(skiff.x, skiff.z).x + 0.1
-	TideProps.add_mesh(a, TideProps.m(self, "accent"), TideProps.hull_mesh(5.0, 1.8, 0.9, 0.35, 1.3, 0.15), Transform3D(Basis(Vector3.UP, 0.9) * Basis(Vector3.FORWARD, 0.18), skiff), 0)
-	TideProps.add_mesh(a, TideProps.m(self, "red"), TideProps.hull_mesh(5.0, 1.8, 0.9, 0.35, 1.3, 0.15), Transform3D(Basis(Vector3.UP, 0.9) * Basis(Vector3.FORWARD, 0.18), skiff), 1)
-	TideProps.solid_box(_groups["always"], skiff, Basis(Vector3.UP, 0.9), Vector3(0, 0.5, 0), Vector3(1.8, 1.0, 5.0))
-	var rack := Vector3(c.x - 4.0, 0, c.y + 6.0)
-	rack.y = bed_at(rack.x, rack.z).x
-	for sd: float in [-2.0, 2.0]:
-		a.rod(TideProps.m(self, "timber2"), rack + Vector3(sd, -0.3, 0), rack + Vector3(sd, 2.2, 0), 0.08, 6)
-	a.rod(TideProps.m(self, "timber2"), rack + Vector3(-2.2, 2.1, 0), rack + Vector3(2.2, 2.1, 0), 0.06, 6)
-	TideProps.box(a, rack, Basis(), Vector3(0, 1.3, 0), Vector3(3.8, 1.5, 0.05), TideProps.m(self, "rope"), Vector3(0, 0, 0), 0.01)
+	for k: int in 18:
+		var p: Vector3 = TideSiteLooks.shore_spot(self, srng, 4.0, 13.0, -0.9, 0.3)
+		if p == Vector3.INF:
+			continue
+		var s: float = srng.randf_range(0.6, 1.7)
+		nat.add(_lumpy(k % 5, 0.42), _lxf(p - Vector3(0, 0.2, 0), Vector3(srng.randf() * 30, srng.randf() * 360, 0), Vector3(s * 1.3, s * 0.6, s)), rock_mat)
+	var skiff: Vector3 = TideSiteLooks.shore_spot(self, srng, 4.5, 7.5, 0.0, 0.35)
+	if skiff != Vector3.INF:
+		skiff.y += 0.1
+		var sk_b: Basis = Basis(Vector3.UP, srng.randf() * TAU) * Basis(Vector3.FORWARD, 0.18)
+		TideProps.add_mesh(a, TideProps.m(self, "accent"), TideProps.hull_mesh(5.0, 1.8, 0.9, 0.35, 1.3, 0.15), Transform3D(sk_b, skiff), 0)
+		TideProps.add_mesh(a, TideProps.m(self, "red"), TideProps.hull_mesh(5.0, 1.8, 0.9, 0.35, 1.3, 0.15), Transform3D(sk_b, skiff), 1)
+		TideProps.solid_box(_groups["always"], skiff, Basis(Vector3.UP, sk_b.get_euler().y), Vector3(0, 0.5, 0), Vector3(1.8, 1.0, 5.0))
+		_decks.append(Vector3(skiff.x, skiff.z, 3.0))
+	var rack: Vector3 = TideSiteLooks.shore_spot(self, srng, 2.6, 4.0, 0.2, 0.7)
+	if rack != Vector3.INF:
+		for sd: float in [-2.0, 2.0]:
+			a.rod(TideProps.m(self, "timber2"), rack + Vector3(sd, -0.3, 0), rack + Vector3(sd, 2.2, 0), 0.08, 6)
+		a.rod(TideProps.m(self, "timber2"), rack + Vector3(-2.2, 2.1, 0), rack + Vector3(2.2, 2.1, 0), 0.06, 6)
+		TideProps.box(a, rack, Basis(), Vector3(0, 1.3, 0), Vector3(3.8, 1.5, 0.05), TideProps.m(self, "rope"), Vector3(0, 0, 0), 0.01)
 	for k: int in 4:
-		var cp := Vector3(c.x + _rng.randf_range(-6, 6), 0, c.y + _rng.randf_range(-3, 4))
-		cp.y = bed_at(cp.x, cp.z).x
-		if cp.y > SEA_Y:
-			KitProps.crate_stack(a, Transform3D(Basis(Vector3.UP, _rng.randf() * TAU), cp), 3, a.state)
-	var lp := Vector3(c.x - 1.0, 0, c.y - 1.0)
-	lp.y = bed_at(lp.x, lp.z).x
+		var cp: Vector3 = TideSiteLooks.shore_spot(self, srng, 2.4, 4.5, 0.15, 0.7)
+		if cp != Vector3.INF:
+			KitProps.crate_stack(a, Transform3D(Basis(Vector3.UP, srng.randf() * TAU), cp), 3, a.state)
+	var pc: Vector2 = land["c"]
+	var ph: Vector2 = land["half"]
+	var lp := Vector3(pc.x + ph.x - 5.0 + 4.5, 0, pc.y - ph.y + 5.0 - 4.5)  # on the bund's north-east corner
+	lp.y = bed_at(lp.x, lp.z).x - 0.05
 	KitProps.lamp_post(grn, Transform3D(Basis(), lp), 4.0, "restored", "warm")
 	grn.lights.append({"pos": lp + Vector3(0, 3.8, 0), "color": KitMat.GLOW["warm"], "range": 8.0, "energy": 1.4})
-	# Ruined: junk banks; restored: mangroves and palms (natural meshes).
+	# Ruined: junk banked up on the beaches; restored: mangroves at the waterline, palms on the dunes.
 	var heap: Array[Transform3D] = []
-	for k: int in 70:
-		var ang: float = _rng.randf() * TAU
-		var d: float = _rng.randf_range(4.0, 24.0)
-		var p := Vector3(c.x + cos(ang) * d * 1.3, 0, c.y + sin(ang) * d * 0.7)
-		p.y = bed_at(p.x, p.z).x
-		if p.y > SEA_Y:
-			heap.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).rotated(Vector3.RIGHT, _rng.randf_range(-0.6, 0.6)), p))
+	for k: int in 56:
+		var p: Vector3 = TideSiteLooks.shore_spot(self, srng, 3.0, 11.0, 0.05, 1.6)
+		if p != Vector3.INF:
+			heap.append(Transform3D(Basis(Vector3.UP, srng.randf() * TAU).rotated(Vector3.RIGHT, srng.randf_range(-0.6, 0.6)), p))
 	_scatter_models(["Barrel_01", "old_tyre", "trashbag", "plastic_jerrycan", "lifebuoy", "wooden_crate_02", "rubber_boots", "plastic_bottle_gallon"], heap, _groups["ruin"], 200.0)
 	var trunk_m: Material = _mat("trunk")
-	for k: int in 26:
-		var ang: float = TAU * k / 26.0
-		var p := Vector3(c.x + cos(ang) * 21.0 * 1.25, 0, c.y + sin(ang) * 21.0 * 0.75)
-		var gy: float = bed_at(p.x, p.z).x
-		if gy < -0.6 or gy > 2.0 or _on_deck(p):
+	for k: int in 24:
+		var p: Vector3 = TideSiteLooks.shore_spot(self, srng, 5.0, 16.0, -0.55, 0.05)
+		if p == Vector3.INF:
 			continue
-		p.y = maxf(gy, SEA_Y - 0.4)
-		_mangrove(nat_grn, p, _rng.randf_range(0.8, 1.3), trunk_m, _mat("mangrove"))
-	for k: int in 6:
-		var p := Vector3(c.x + _rng.randf_range(-8, 8), 0, c.y + _rng.randf_range(-5, 5))
-		p.y = bed_at(p.x, p.z).x
-		if p.y > 0.8:
-			_palm(nat_grn, p, _rng.randf_range(5.0, 8.0), trunk_m, _mat("leaf"))
-			_snag(nat_ruin, p, _mat("driftwood"))
+		p.y = maxf(p.y, SEA_Y - 0.4)
+		_mangrove(nat_grn, p, srng.randf_range(0.8, 1.3), trunk_m, _mat("mangrove"))
+	for k: int in (3 if variant == "hill" else 7):
+		var p: Vector3 = TideSiteLooks.shore_spot(self, srng, 3.5, 15.0, 0.45, 2.2)
+		if p == Vector3.INF:
+			continue
+		_palm(nat_grn, p - Vector3(0, 0.15, 0), srng.randf_range(5.0, 8.0), trunk_m, _mat("leaf"))
+		_snag(nat_ruin, p, _mat("driftwood"))
 	TideProps.flush(self, a, "always")
 	TideProps.flush(self, ruin, "ruin")
 	TideProps.flush(self, grn, "green")
@@ -752,6 +812,8 @@ func _site_stilts() -> void:
 ## Ruined: the same shapes bleached bone-white among ghost nets; restored: living colours, and
 ## floating garden rafts (pontoon decks with kit planters) moored round the reef.
 func _site_reef() -> void:
+	if variant == "kelp":
+		return  # [tw-sites] Kelp Shallows: no coral here, a kelp farm (TideSiteLooks)
 	var ruin: KitMesh.Builder = TideProps.builder(self, "ruin")
 	var grn: KitMesh.Builder = TideProps.builder(self, "green")
 	var live: Array[String] = ["paint:#f2785a", "paint:#ffb347", "paint:#c46bd6", "paint:#4fc3b0", "paint:#f25c8a", "paint:#ffd166"]
@@ -833,6 +895,9 @@ func _site_buoys() -> void:
 			var p := Vector3((i - 2) * 11.0 + _rng.randf_range(-2, 2), SEA_Y, (j - 1.5) * 11.0 + _rng.randf_range(-2, 2))
 			pos.append(p)
 			var t := Transform3D(Basis(Vector3.UP, _rng.randf() * TAU) * Basis(Vector3.FORWARD, _rng.randf_range(-0.12, 0.12)), p + Vector3(0, -0.5, 0))
+			if not TideSiteLooks.keeps_buoy(self, i, j, p):  # [tw-sites] Tern Rocks: rock stands here
+				pos[-1] = Vector3.INF
+				continue
 			var col: String = cols[(i + j) % cols.size()]
 			a.add(col, KitMesh.lathe(PackedVector3Array([Vector3(0, -0.4, 0), Vector3(0.7, -0.3, 1), Vector3(0.95, 0.2, 1), Vector3(0.95, 0.75, 1), Vector3(0.6, 1.0, 1), Vector3(0, 1.0, 0)]), 16), t)
 			a.add("paint:white" if col != "paint:white" else "paint:red", KitMesh.lathe(PackedVector3Array([Vector3(0, 0.35, 0), Vector3(0.97, 0.35, 1), Vector3(0.97, 0.6, 1), Vector3(0, 0.6, 0)]), 16), t)
@@ -848,10 +913,12 @@ func _site_buoys() -> void:
 			_decks.append(Vector3(p.x, p.z, 1.6))
 	if grn.lights.is_empty():
 		for k: int in mini(pos.size(), 10):
+			if pos[k * 2 % pos.size()] == Vector3.INF:
+				continue
 			grn.lights.append({"pos": pos[k * 2 % pos.size()] + Vector3(0, 2.2, 0), "color": KitMat.GLOW["warm"], "range": 6.0, "energy": 1.0})
 	# Sagging mooring ropes along the rows.
 	for i: int in pos.size():
-		if i % 4 != 3:
+		if i % 4 != 3 and pos[i] != Vector3.INF and pos[i + 1] != Vector3.INF:
 			var q: Vector3 = pos[i + 1]
 			KitProps.cable(a, Transform3D.IDENTITY, pos[i] + Vector3(0, 0.6, 0), q + Vector3(0, 0.6, 0), 0.7, 0.035)
 	TideProps.flush(self, a, "always")

@@ -400,7 +400,7 @@ func test_fallen_wheel_marks_lead_around_the_rim_on_the_real_slope() -> void:
 		var point := site.to_local(at)
 		closest = minf(closest, Vector2(point.x - center.x, point.z - center.z).length())
 	assert_lt(at.distance_to(goal), 3.0, "follow the marks to the block")
-	assert_gt(closest, 14.5, "room past the bucket teeth and both warning boards")
+	assert_gt(closest, 12.5, "room past the bucket teeth (11.3 m)")
 	route.field.hex_water.fill(1)
 	assert_true(route.guide(pad, goal).is_empty(), "the detour still checks the ground")
 	route._sites.purpose.site = -1

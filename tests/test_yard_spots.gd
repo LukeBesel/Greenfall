@@ -110,6 +110,7 @@ func test_the_camp_yards_keep_the_spots_they_had() -> void:
 		assert_false(plan.has("recycler"), "it hangs off the scale")
 		assert_eq(plan["depot"], VerdanceSite.START_YARD_ANCHORS["depot"])
 	assert_eq(VerdanceSite.start_yard_plan("ochre"), VerdanceSite.START_YARD_ANCHORS)
+	assert_eq(VerdanceSite.start_yard_plan("tidewell"), VerdanceSite.START_YARD_ANCHORS)
 
 
 class OwnScale:

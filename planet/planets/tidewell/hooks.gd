@@ -1,0 +1,29 @@
+extends RefCounted
+## [tw-sea] Tidewell's hooks for the shared globe code (static functions, no class_name).
+## Keep this file tiny: each hook's code lives in its own files beside it.
+
+
+## What lies between the bases (outskirts_field.gd). Called once when the globe is ready.
+## ctx: planet, grid, terrain, cells, hubs (Array[Vector3]), seed, keep_out (or null), focus.
+static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
+	var node: Node3D = (load("res://planet/planets/tidewell/outskirts_field.gd") as GDScript).new()
+	node.name = "TideOutskirts"
+	host.add_child(node)
+	node.call("setup", ctx)
+	var reply: Node3D = (load("res://planet/planets/tidewell/harbour_answer.gd") as GDScript).new()
+	reply.set("hubs", ctx.get("hubs", []))
+	host.add_child(reply)
+	host.add_child((load("res://planet/planets/tidewell/island_jobs.gd") as GDScript).new())
+	if DevHooks.has("tw-finish"):  # dev: plays the 100% film (tools/tw_finish_preview.gd)
+		host.add_child((load("res://tools/tw_finish_preview.gd") as GDScript).new())
+	if DevHooks.has("tw-answer"):  # dev: the end of the story (tools/tw_answer_preview.gd)
+		host.add_child((load("res://tools/tw_answer_preview.gd") as GDScript).new())
+	if DevHooks.has("tw-jobs"):  # dev: walks the islands' own jobs (tools/tw_jobs_preview.gd)
+		host.add_child((load("res://tools/tw_jobs_preview.gd") as GDScript).new())
+	return node
+
+
+## The finish moment at 100% clean (finish_film.gd): the tide comes in clean and the reef lights
+## up. ctx: planet, index, lumi, site. Returns a node with `signal finished`, emitted once.
+static func finish(world: Node, ctx: Dictionary) -> Node:
+	return (load("res://planet/planets/tidewell/finish_film.gd") as GDScript).call("play", world, ctx)

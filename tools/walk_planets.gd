@@ -285,7 +285,7 @@ static func _choose_flight(so: SliceOrbit, to: int) -> bool:
 	for k: int in 6:
 		if sm_.selected == to:
 			break
-		await _tap(tree, "ui_left" if sm_.selected > to else "ui_right")
+		await _tap(tree, "ui_left")  # round by the planets' orbits (Ochre, Verdance, Tidewell), not their numbers
 		await _frames(tree, 4)
 	_check(sm_.selected == to, "the arrow keys pick %s (%s)" % [target, Homeward.planet_name(sm_.selected)])
 	var go: Button = _launch_button(sm_)
@@ -374,15 +374,16 @@ static func _return_route(so: SliceOrbit) -> void:
 			_check(Economy.buy_upgrade("compartment_size") == 1, "paid for a larger chest with Glass")
 			chest = GameState.level_of("compartment_size")
 			glass = GameState.get_currency("cubes").to_float()
-			_stage_clean(so, 0.24)
+			var below := Homeward.leave_pct(1) - 0.01
+			_stage_clean(so, below)
 			surveyed = so.sites.sm.planet_counts().x
-			_check(SystemMap.launch_blocker(so.w, 2) != "", "24% of Ochre does not open Tidewell")
+			_check(SystemMap.launch_blocker(so.w, 2) != "", "%.0f%% of Ochre does not open Tidewell" % (below * 100.0))
 		else:
 			_check(WalkBases._staff(so) == ochre, "returning does not duplicate the Ochre arrival crew")
 			_check(GameState.level_of("compartment_size") == chest and GameState.get_currency("cubes").to_float() >= glass - 0.01, "Ochre's larger chest and remaining Glass survive")
 			_check(so.sites.sm.planet_counts().x >= surveyed, "Ochre's clean cells survived the trip")
-			_stage_clean(so, 0.25)
-			_check(SystemMap.launch_blocker(so.w, 2) == "" and Homeward.drive() == 5, "25% opens Tidewell with the existing drive")
+			_stage_clean(so, Homeward.leave_pct(1))
+			_check(SystemMap.launch_blocker(so.w, 2) == "" and Homeward.drive() == 5, "%.0f%% opens Tidewell with the existing drive" % (Homeward.leave_pct(1) * 100.0))
 	_skip_approach = false
 
 
@@ -420,8 +421,8 @@ static func _back_home(so: SliceOrbit, crew_home: int) -> void:
 
 # --- The whole system (--walk-planets-all) ----------------------------------------------------
 
-## On from Ochre through every planet, the way a player goes: Ochre at 25% opens Tidewell (the same
-## drive reaches it), Tidewell at 25% builds the Mk VI drive and opens Rime, Rime at 25% opens
+## On from Ochre through every planet, the way a player goes: Ochre at its gate opens Tidewell (the same
+## drive reaches it), Tidewell at its gate builds the Mk VI drive and opens Rime, Rime at its gate opens
 ## Anvil. Every landing is checked the same way; on Anvil the Homeward drive stays shut while the
 ## other planets are only a quarter clean (the real ending wants all five clean).
 static func _tour(tree: SceneTree) -> void:
@@ -653,24 +654,22 @@ static func _reload(so: SliceOrbit) -> SliceOrbit:
 	return await _next_world(tree, "Continue")
 
 
-## What the screen offers here: a sled parked on this side, or a bale in reach, has E before the rocket.
-static func _rocket_has_e(so: SliceOrbit, p: Patch) -> bool:
-	return so.interact_prompt(p) == so.sites.rocket_prompt() and p.pickup_target() == null
-
-
 static func _open_rocket(so: SliceOrbit) -> void:
 	var os_: OrbitSites = so.sites
 	var p: Patch = so.w.get("patch") as Patch
 	var xf: Transform3D = os_.sm.pad_xf(os_.rocket_site())
 	for off: Vector3 in [Vector3(4.5, 0, 3.0), Vector3(-4.5, 0, 3.0), Vector3(4.5, 0, -3.0), Vector3(-4.5, 0, -3.0)]:
-		if _rocket_has_e(so, p):
+		if p.prompt == os_.rocket_prompt():
 			break
 		_stand(so, p, xf * off, xf.origin)
-		await _frames(so.w.get_tree(), 6)
-		if _rocket_has_e(so, p):
+		await so.w.get_tree().create_timer(0.3, true, false, true).timeout
+		if p.prompt == os_.rocket_prompt():  # what the screen says: a bale or a parked sled on this side has E
 			break
 	await _tap(so.w.get_tree(), "interact")
 	await _frames(so.w.get_tree(), 6)
+	if not os_.picker.is_open:
+		print("%s   at the rocket the screen offered '%s', %.1f m from the pad, input %s, a screen open %s" % [TAG, p.prompt,
+			p.global_position.distance_to(xf.origin), (p.input as PlayerInput).enabled, so.w.call("any_modal_open")])
 	_check(os_.picker.is_open, "E at the rocket opens its list")
 
 

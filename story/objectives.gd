@@ -553,8 +553,7 @@ func _return_flight(gi: int) -> Dictionary:
 
 
 ## A full land survey can still be capped. Follow the order in which the
-## planets open: Rime supplies the chart for Anvil even though the Heat
-## Core raises Verdance's limit before the Cryo Beacon does.
+## planets open: each planet's tool raises Verdance's limit in turn.
 static func _return_trip() -> Dictionary:
 	var trip := StoryArc.verdance_trip()
 	if trip.is_empty():
@@ -1707,6 +1706,9 @@ func _far_card(def: Dictionary, task: Dictionary) -> Dictionary:
 	return def
 
 
+static var _count_tail := RegEx.create_from_string("\\s*[:：]\\s*\\d+ / \\d+$")  # ": 3 / 8" at the end of a line
+
+
 ## [v13goals] Far-bases helper: "Wake base N of 6" said nothing while its hexes were cleaned. On a
 ## wake step, standing at that far base before it is woken: {text, have, need} of the base's current
 ## step (HubPurpose.step_text: "Dig the landmark out. Clean hexes here: 3 / 8", the outpost, the
@@ -1768,6 +1770,12 @@ func _far_step(def: Dictionary) -> Dictionary:
 			if PlanetSteps.guided(hp.planet) and need == 1:
 				repair["offer"] = tr("Repair outpost")
 			return repair
+	if st["do"] == "job":  # the marker goes from spot to spot; a hex in the way is cleared first
+		var spot := hp.job_focus()
+		var in_way := spot.has("hex")
+		var said := _count_tail.sub(str(spot.get("text", txt)), "")  # the bar has the count
+		return {"text": said, "outpost": spot,
+			"have": int(spot["have"] if in_way else st["have"]), "need": int(spot["need"] if in_way else st["need"])}
 	if st["do"] == "build" and st["id"] == FarYard.BIN:  # free: no bill, no saving up
 		return {"text": txt}
 	if st["do"] == "build":
@@ -2791,6 +2799,8 @@ func step_target(def: Dictionary) -> Dictionary:
 	match typ:
 		"upgrade":
 			out = {"to": "bench", "row": ["patch", key]}
+		"tower":  # another planet's own first mast: the workbench, as on Verdance ("bench" with a short purse goes out to earn)
+			out = {"to": "bench", "row": ["patch", "signal_tower" if SignalTower.tier() == 0 else "hb_signal_tower"]}
 		"robot":
 			# The step that asks for the planet's own robot (Tidewell's Dredger, Rime's Frost Plow).
 			var own: String = key if PlanetRobots.planet_of(key) == PlanetSteps.planet() else ""
@@ -2805,6 +2815,10 @@ func step_target(def: Dictionary) -> Dictionary:
 			out = {"to": "hex" if offer.get("saving", false) else "bench", "row": offer.get("row", ["bots", ""])}
 		"research":
 			out = {"to": "bench", "row": ["research", key]}
+		"bench":  # a later planet's own bench tier, and a machine its card names (Rime's telescope)
+			out = {"to": "bench", "row": ["patch", "bench_tier"]}
+		"build":
+			out = {"to": "bench", "row": ["patch", key]}
 		"hub_level", "bases_l5", "frontier_base":
 			out = {"to": "bench", "row": ["patch", "hub_level"]}
 			if str(def.get("hub", "")) == "second":
@@ -2827,6 +2841,8 @@ func step_target(def: Dictionary) -> Dictionary:
 				out = {"to": "place", "pos": (world.first_seed as FirstSeed).greenhouse_point(), "row": []}
 			elif key == "seen_deer":  # [clarity] a deer is met, not walked to
 				out["to"] = ""
+			elif def.get("at", "") == "tower":  # done with E at the home base's signal tower (Tidewell's last step)
+				out = _tower_target()
 			else:
 				out["to"] = "hex"
 		"stat":
@@ -2846,6 +2862,10 @@ func step_target(def: Dictionary) -> Dictionary:
 					out = {"to": "place", "pos": stn.recycler.to_global(Recycler.PAD_LOCAL), "row": []}
 				else:
 					out = {"to": "bench", "row": ["patch", "recycler"]}
+			elif key in ["research_done", "contracts_done"] and bench_short(def) and PlanetSteps.planet() != "verdance":  # the desk or the board first
+				out = {"to": "bench", "row": ["patch", "bench_tier"]}
+			elif key == "contracts_done" and PlanetSteps.planet() != "verdance":  # filled by cleaning, claimed on the board
+				out = {"to": "bench" if _request_ready() else "hex", "row": ["contracts", "claim"]}
 			elif key in DEPOT_STATS:
 				out["to"] = "depot" if key != "cubes_cashed" or (p and not p.carried.is_empty()) else "hex"
 			elif key in BENCH_STATS:
@@ -2859,6 +2879,8 @@ func step_target(def: Dictionary) -> Dictionary:
 				out = {"to": "place" if wp is Vector3 else "hex", "pos": wp, "row": []}
 			elif key in ["treasures_found", "cds_found"] and PlanetSteps.finds_here(key) >= 0:  # [tw-finds]
 				var find: Variant = PlanetSteps.find_spot(world, key)
+				if find == null:
+					find = _find_rocket(key)
 				out = {"to": "place", "pos": find, "row": []} if find is Vector3 else {"to": "", "pos": null, "row": []}
 			# [v2guide] #37: no beam on parts (they turn up in the junk)
 			else:
@@ -2866,6 +2888,12 @@ func step_target(def: Dictionary) -> Dictionary:
 		_:
 			out["to"] = "hex"
 	return _resolve(_earn_first(def, out))
+
+
+## A finished request waits on the board.
+static func _request_ready() -> bool:
+	return Contracts.slots().any(func(slot: Variant) -> bool:
+		return slot is Dictionary and str((slot as Dictionary).get("state", "")) == "done")
 
 
 ## [beam] A step paid at the bench (or the Bot Bay) whose price can't be paid yet: the beam goes out
@@ -3182,6 +3210,16 @@ func away_rocket() -> Variant:
 	return os_.rocket_spot.global_position
 
 
+## The home base's signal tower; from another base the rocket, which flies there.
+func _tower_target() -> Dictionary:
+	var at: Variant = away_rocket()
+	var sites := OrbitSites.of(world)
+	if at == null and (sites == null or sites.purpose == null or sites.purpose.site == 0):
+		var tower: Node3D = world.get_node_or_null("SignalTower") as Node3D
+		at = tower.global_position if tower else null
+	return {"to": "place" if at is Vector3 else "", "pos": at, "row": []}
+
+
 ## The recorders are all near the starting yard. Only recommend a hop
 ## when the ship is actually here; Lumi can walk to another site too.
 func _shard_rocket() -> Variant:
@@ -3189,6 +3227,17 @@ func _shard_rocket() -> Variant:
 	if sites and sites.purpose and sites.rocket_site() == sites.purpose.site:
 		return away_rocket()
 	return null
+
+
+## The rocket, for a find the card asks for that lies at another base than this one, else null.
+func _find_rocket(key: String) -> Variant:
+	var sites := OrbitSites.of(world)
+	if sites == null or sites.purpose == null or sites.rocket_spot == null or not sites.rocket_spot.visible:
+		return null
+	var site := PlanetSteps.find_site(key)
+	if site < 0 or site == sites.purpose.site or sites.rocket_site() != sites.purpose.site or OrbitSites.grounded():
+		return null
+	return sites.rocket_spot.global_position
 
 
 func _bench_pos() -> Variant:
@@ -3657,7 +3706,7 @@ func _price_for(def: Dictionary) -> Dictionary:
 			return {}
 		if os2 and os2.purpose and os2.purpose.site > 0:  # [v10base] its build step: the machine's price
 			var bst: Dictionary = os2.purpose.current_step(os2.purpose.site)
-			if bst.get("do") in ["clean", "outposts"] or bst.get("id") == FarYard.BIN:  # the repair bill appears as a yard price once the hex is clear
+			if bst.get("do") in ["clean", "outposts", "job"] or bst.get("id") == FarYard.BIN:  # the repair bill appears as a yard price once the hex is clear
 				return {}
 			if bst.get("do") == "wake":
 				return HubPlan.wake_cost(os2.purpose.planet)
@@ -3787,6 +3836,8 @@ func _arc_beam(def: Dictionary, key: String) -> Variant:
 		var st: String = str(os_.purpose.current_step(os_.purpose.site).get("do", "")) if os_.purpose.site > 0 else ""
 		if st == "clean":
 			return "hex"
+		if st == "job":
+			return def.get("_outpost", {}).get("pos", "")
 		if st in ["outposts", "build", "robot"]:
 			if def.has("_yard_price") and not GameState.can_afford_all(def["_yard_price"]):
 				return "hex"

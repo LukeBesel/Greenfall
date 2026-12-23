@@ -197,6 +197,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		_finish()
 		return
 	await _intro()
+	await Loader.wait_done()  # its curtain lifts by the wall clock and holds Tab and V back: at --time-scale=6 the walk was faster
 	await _brief_reload()
 	# WREN's brief plays first after a skip (its lines run on the subtitle clock): wait on the
 	# condition, long, not a tight time.

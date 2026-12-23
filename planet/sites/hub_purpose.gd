@@ -32,6 +32,7 @@ var planet: String = "verdance"
 var site: int = -1          # the hub Lumi is at (-1: between hubs)
 var card_text: String = ""  # what the card shows now (tests, the clarity log)
 var title_reason: String = ""  # the arrival title's "why we came" line (tests, the walkthrough)
+var jobs: Node  # does the bases' own jobs (chain step "job"): focus() -> Dictionary, use_focus()
 var _t: float = 0.0
 var _lvl_t: float = 0.0
 var _clean_yards := Vector2i.ZERO  # Finished / total once all the planet's yards are awake.
@@ -251,6 +252,12 @@ func steps(i: int) -> Array:
 			"robot":  # this base's own robots, built at its Bot Bay
 				d["need"] = int(s.get("count", 1))
 				d["have"] = mini(int(crew_summary(i).get("robots", 0)), int(d["need"]))
+			"job":  # work only this base has
+				var count: Vector2i = HubPlan.job_count(i, s)
+				d["id"] = str(s.get("id", ""))
+				d["step"] = s
+				d["have"] = count.x
+				d["need"] = count.y
 			"wake":
 				d["have"] = 1 if HubPlan.woken(i) else 0
 		d["done"] = HubPlan.woken(i) or int(d["have"]) >= int(d["need"])
@@ -296,6 +303,8 @@ func step_text(i: int, d: Dictionary) -> String:
 			if int(d.get("need", 1)) <= 1:
 				return tr("Build a robot at the Bot Bay")
 			return tr("Build robots at the Bot Bay: %d / %d") % [int(d["have"]), int(d["need"])]
+		"job":
+			return tr(str((d["step"] as Dictionary).get("text", ""))) % [int(d["have"]), int(d["need"])]
 		"wake":
 			if needs_supply_upgrade(i):
 				return tr("Upgrade the rocket, then wake the %s") % HubPlan.landmark_name(planet, i)
@@ -551,6 +560,12 @@ func hud_lines() -> Dictionary:
 ## else null: the beam stands on it during the "Repair an outpost here" step.
 func outpost_target() -> Variant:
 	return outpost_focus().get("pos", null)
+
+
+## Where the base's own job goes on: {pos, text} and, while a hex is in the way, {hex, have, need}
+## in percent ({} when the base has no such job now, or its spots are still being laid out).
+func job_focus() -> Dictionary:
+	return jobs.call("focus") if is_instance_valid(jobs) and site > 0 else {}
 
 
 ## The crew may have cleared a ruin while Lumi was away. Prefer a repair
@@ -1242,6 +1257,8 @@ func _dev_chain(i: int) -> void:
 			HubPlan.state(i)["outposts"] = int(s.get("count", 1))
 		elif str(s["do"]) == "build":
 			FarYard.mark_built(i, str(s.get("id", "bench")))
+		elif str(s["do"]) == "job":
+			HubPlan.finish_job(i, s)
 		elif str(s["do"]) == "robot":
 			var cr: SphereCrew = so.crews.crew if so.crews else null
 			var hc: int = int(sm.sites[i]["cell"])

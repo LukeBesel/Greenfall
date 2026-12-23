@@ -29,6 +29,13 @@ uniform float stage = 1.0;     // base level 1..5
 uniform float night = 0.0;
 uniform float time_s = 0.0;
 uniform float pan_amt = 1.0;
+// Per-base ground (OchreSites.ground_look): a tint over the open ground, how much of it is a
+// pale salt floor, dark slag clinker or sheets of fused sun-glass, and whether crops grow.
+uniform vec3 ground_tint = vec3(1.0);
+uniform float salt_floor = 0.0;
+uniform float slag_amt = 0.0;
+uniform float glass_amt = 0.0;
+uniform float crop_amt = 1.0;
 // Local frame for strata and slopes (a site placed on a globe passes its own up and origin).
 uniform vec3 local_up = vec3(0.0, 1.0, 0.0);
 uniform vec3 local_origin = vec3(0.0);  // salt pans on open ground (sites turn them down)
@@ -145,6 +152,29 @@ void fragment() {
 		alb = mix(alb, salt, clamp(pan, 0.0, 1.0));
 		rough = mix(rough, 0.75, pan);
 	}
+	// A base's own floor: salt (Mirror Field), clinker (Slag Dunes), fused glass (Sun-Glass Flats).
+	float glassy = 0.0;
+	if (salt_floor > 0.001) {
+		float cr2 = cells(p * 0.4);
+		vec3 crk = two_scale(tex_crack, p, 0.16);
+		vec3 sf = c_salt * (0.86 + 0.22 * dot(crk, vec3(0.33))) * mix(0.72, 1.0, smoothstep(0.015, 0.07, cr2));
+		alb = mix(alb, sf, salt_floor * flatness * smoothstep(0.25, 0.6, n2 + 0.35));
+	}
+	if (slag_amt > 0.001) {
+		vec3 clinker = two_scale(tex_bench, p, 0.3) * vec3(0.34, 0.3, 0.3);
+		clinker = mix(clinker, c_terra * 0.45, smoothstep(0.55, 0.8, n3) * 0.5);
+		alb = mix(alb, clinker, slag_amt * smoothstep(0.2, 0.55, n2 + 0.25));
+		rough = mix(rough, 0.8, slag_amt);
+	}
+	if (glass_amt > 0.001) {
+		float sheet = smoothstep(0.5, 0.56, fbm(p * 0.085 + 9.0)) * flatness;
+		float cr3 = cells(p * 0.9);
+		vec3 gl = mix(vec3(0.1, 0.3, 0.27), vec3(0.3, 0.55, 0.46), fbm(p * 0.5)) * mix(0.55, 1.0, smoothstep(0.0, 0.05, cr3));
+		glassy = sheet * glass_amt;
+		alb = mix(alb, gl, glassy * 0.85);
+		rough = mix(rough, 0.07, glassy);
+	}
+	alb *= mix(vec3(1.0), ground_tint, flatness);
 	// Tailings stains: grey-yellow streaks running down the walls from the benches.
 	float streak = smoothstep(0.62, 0.8, fbm(vec2(p.x * 0.09 + p.y * 0.09, lh * 0.02) + 4.0)) * wallness * pit * (1.0 - restore);
 	alb = mix(alb, vec3(0.7, 0.66, 0.5), streak * 0.35);
@@ -152,7 +182,7 @@ void fragment() {
 	// --- Restoration: terraces green from the floor up --------------------------------------
 	vec3 em = vec3(0.0);
 	float wet = 0.0;
-	if (restore > 0.001 && pit > 0.5) {
+	if (restore * crop_amt > 0.001 && pit > 0.5) {
 		float reach = restore * 1.15 + (n1 - 0.5) * 0.08;
 		float g = smoothstep(lvl - 0.02, lvl + 0.06, reach);
 		if (flat_b > 0.5 && g > 0.001) {
@@ -207,10 +237,10 @@ void fragment() {
 		+ (texture(nrm_bench, p * 0.22).rgb * 2.0 - 1.0) * (1.0 - wallness);
 	vec3 t1 = normalize(cross(n, vec3(0.0, 0.0, 1.0)) + vec3(0.0001));
 	vec3 b1 = normalize(cross(t1, n));
-	vec3 wn = normalize(n + (t1 * tn.x + b1 * tn.y) * nk * (1.0 - wet));
+	vec3 wn = normalize(n + (t1 * tn.x + b1 * tn.y) * nk * (1.0 - wet) * (1.0 - glassy * 0.85));
 	ALBEDO = alb;
 	NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
 	ROUGHNESS = rough;
-	SPECULAR = mix(0.35, 0.6, wet);
+	SPECULAR = mix(0.35, 0.6, max(wet, glassy));
 	EMISSION = em;
 }
