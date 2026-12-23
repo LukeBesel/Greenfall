@@ -94,7 +94,7 @@ func test_the_ark_bridge_puts_the_pause_and_the_mouse_back() -> void:
 ## Keepsakes and CDs travel with Lumi, so a planet's "Find ..." step was met on landing.
 func test_a_planets_find_steps_count_only_what_was_found_there() -> void:
 	var was := [GameState.flags, GameState.stats]
-	GameState.flags = {"treasures": ["tin_rocket", "seed_tin"], "songs": {"found": ["fall_of_lm1"]}}
+	GameState.flags = {"treasures": ["tin_rocket", "seed_tin"], "songs": {"found": ["fall_of_lm1"], "first_cd": true}}
 	GameState.stats = {"treasures_found": 2, "cds_found": 1}
 	var goals := Goals.new()
 	autofree(goals)
@@ -105,5 +105,7 @@ func test_a_planets_find_steps_count_only_what_was_found_there() -> void:
 	assert_eq([goals.value_of(0), goals.value_of(1)], [0.0, 0.0], "nothing found on Ochre yet")
 	GameState.flags["treasures"].append("lunch_tin")
 	assert_eq(goals.value_of(0), 1.0, "Sam's lunch tin")
+	GameState.flags["songs"]["first_cd"] = false
+	assert_gt(goals.value_of(1), 0.0, "the hidden CDs don't show before the first one is Lumi's: a step never waits for them")
 	GameState.flags = was[0]
 	GameState.stats = was[1]
