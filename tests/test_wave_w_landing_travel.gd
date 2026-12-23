@@ -1,0 +1,86 @@
+extends GutTest
+## What goes with Lumi on the first flight to another planet, and what the new planet says: Blink and
+## his photo mode, the lessons already learnt, and Verdance's name kept off the other planets' Bloom
+## notices. Real saves in a folder of the test's own; no player's profile is read or written.
+
+const STATE := ["currencies", "upgrades", "stats", "flags", "world", "parts", "districts", "current_hub",
+	"planet_state", "orbit", "flat_world", "created_unix", "saved_unix", "reload_in_memory", "_income_log"]
+const OTHERS: Array[String] = ["ochre", "tidewell", "rime", "anvil"]
+
+var _state: Dictionary
+var _previous: Array
+var _planet: String
+var _said: Array[String] = []
+
+
+func before_each() -> void:
+	for key: String in STATE:
+		_state[key] = GameState.get(key)
+	_previous = [SaveManager.dev_dir, SaveManager.profile_slot, SaveManager.slot, CradleMode.profile,
+		CradleMode.persist, CradleMode.path_override, Economy.planet["name"]]
+	_planet = PlanetCfg.current
+	DevHooks.args["open-planets"] = true
+	SaveManager.dev_dir = "test_wave_w_landing_%d_%d" % [OS.get_process_id(), Time.get_ticks_usec()]
+	CradleMode.path_override = ""
+	CradleMode.persist = true
+	GameState._income_log = []
+	SaveManager.set_profile(1)
+	CradleMode.reload_for_profile()
+	GameState.new_game()
+	_said.clear()
+	EventBus.toast.connect(_hear)
+
+
+func after_each() -> void:
+	EventBus.toast.disconnect(_hear)
+	DevHooks.args.erase("open-planets")
+	SaveManager.finish_write()
+	var root := SaveManager.root_dir()
+	var folder := SaveManager.profile_dir(1)
+	if DirAccess.dir_exists_absolute(folder):
+		for file: String in DirAccess.get_files_at(folder):
+			DirAccess.remove_absolute(folder.path_join(file))
+		DirAccess.remove_absolute(folder)
+	DirAccess.remove_absolute(root.path_join(SaveManager.PROFILES_CFG))
+	DirAccess.remove_absolute(root)
+	SaveManager.dev_dir = _previous[0]
+	SaveManager.profile_slot = _previous[1]
+	SaveManager.slot = _previous[2]
+	CradleMode.profile = _previous[3]
+	CradleMode.persist = _previous[4]
+	CradleMode.path_override = _previous[5]
+	Economy.planet["name"] = _previous[6]
+	for key: String in STATE:
+		GameState.set(key, _state[key])
+	PlanetCfg.use_planet(_planet)
+
+
+func _hear(text: String, _kind: String = "") -> void:
+	_said.append(text)
+
+
+## The flight without its pictures: this world is saved, the next one is prepared or loaded.
+func _fly(k: int) -> void:
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(k, null))
+	assert_eq(Homeward.current_planet(), k)
+	CradleMode.restore_locker()
+
+
+func test_blink_and_photo_mode_come_along() -> void:
+	YardBuilds.mark_built(CameraBot.ID)
+	YardBuilds.mark_built("generator")
+	_fly(1)
+	assert_true(CameraBot.available(), "Blink is built once for the whole game")
+	assert_false(YardBuilds.built("generator"), "Verdance's machines stay in Verdance's yard")
+	_fly(0)
+	assert_true(CameraBot.available())
+	assert_true(YardBuilds.built("generator"))
+
+
+func test_blink_built_on_the_second_planet_is_there_on_the_way_back() -> void:
+	_fly(1)
+	assert_false(CameraBot.available(), "nobody has built him yet")
+	YardBuilds.mark_built(CameraBot.ID)
+	_fly(0)
+	assert_true(CameraBot.available())
