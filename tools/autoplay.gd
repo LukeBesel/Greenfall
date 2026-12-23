@@ -2129,6 +2129,9 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 		if _job_hex_t - _dt < JOB_HEX_S:
 			print("[bot] %.1f min  gave up on hex %d of the job after %.0f s (clean %.2f)" % [_now() / 60.0, hex, JOB_HEX_S, world.field.removed_fraction(hex)])
 			job.call("skip_hex", d)
+	if job.has_method("trail_play") and bool(job.call("trail_play", d, _dt)):  # at the controls of one of Anvil's machines
+		_set_task("trail")
+		return true
 	var to: Variant = PlanetSteps.trail_target(world, d)["pos"]
 	if not to is Vector3:
 		return true
