@@ -26,13 +26,16 @@ extends RefCounted
 ##   signal_box      a brick and glass signal cabin with outside stairs and a semaphore post
 ##   chimney_stump   the stump of a brick chimney and the length that fell
 ##   notice_board    the company notice board under its little roof
+## The big and the wild ones, built in anvil_landmarks.gd: viaduct, gasholder, tall_stack, headframe,
+## ore_bunker, ropeway (tall: they break the horizon), coke_ovens, steam_shovel, basalt_crag,
+## lava_ridge, boulders. round_plan() puts them round every base, off the ways.
 ##
 ## State: restoration 0..1 is the mean cleanliness of the land round the piece. It is shown in
 ## three looks (band()): derelict (< 0.34: rust, soot, things fallen), mended (< 0.75: stood back
 ## up, patched, lichen starting) and restored (rust cleaned, lichen and red-leaf scrub, lamps
 ## lit). A caller rebuilds a piece only when band() changes.
 ##
-## Cost: every piece is ONE MeshInstance3D of 4-14 surfaces (one per material) plus at most one
+## Cost: every piece is ONE MeshInstance3D of 1-17 surfaces (one per material) plus at most one
 ## small light when restored. Meshes are cached per (piece, look, far, seed % VARIANTS), so a
 ## hundred rail lengths share four meshes, and the materials are shared by every piece: a patch
 ## of land merged with PropBatch (add(), below) draws in about 15 calls however many pieces
@@ -40,22 +43,31 @@ extends RefCounted
 ## copies. Worst variant, triangles near / far (preview: --outskirts-stats):
 ##                    derelict       mended         restored
 ##   ore_rail          596 /  166     866 /  166    1748 /  166
-##   derailed_wagon   4746 /  342    4992 /  284    6762 /  308
-##   pipeline          756 /  236     918 /  236    1422 /  236
-##   leaking_joint    1640 /  516    1756 /  548    3194 /  516
-##   concrete_road    1860 /  292    2286 /  316    3462 /  364
-##   lorry_shell      3364 /  616    4002 /  716    5858 /  752
+##   derailed_wagon   4798 /  342    4992 /  284    6762 /  308
+##   pipeline         1268 /  236     918 /  236    1422 /  236
+##   leaking_joint    2104 /  508    1708 /  540    3194 /  516
+##   concrete_road    1872 /  304    2298 /  328    3474 /  376
+##   lorry_shell      3376 /  628    4014 /  728    5870 /  764
 ##   pylon_row        2562 / 1090    2856 /  904    3640 /  968
-##   slag_heap        4342 / 2100    5164 / 2100    7006 / 2208
-##   cottage_row      3374 /  268    3186 /  292    6576 /  292
-##   pump_shed        5220 /  192    5054 /  192    5762 /  192
-##   scrap_yard       4684 /  444    3996 /  444    4026 /  552
+##   slag_heap        4342 /  808    5164 /  808    7006 /  916
+##   cottage_row      4350 /  268    4494 /  292    7884 /  292
+##   pump_shed        5492 /  192    5142 /  192    5850 /  192
+##   scrap_yard       4334 /  444    3696 /  444    3826 /  552
 ##   settling_pond    1272 /  148    1188 /  168    3036 /  148
 ##   signal_box       2440 /  258    2430 /  258    3000 /  258
-##   chimney_stump     616 /  464     976 /  464    2238 /  496
+##   chimney_stump     538 /  386     898 /  386    2160 /  418
 ##   notice_board      120 /  108     294 /  108     786 /  216
-## A whole 360 m way between two bases (29 pieces) is about 51k triangles derelict and 100k
-## restored at full detail; one hub yard is 380k-440k in about 70 draws.
+##   viaduct          4038 / 1612    4150 / 1568    7138 / 1892
+##   gasholder       13766 / 3142   14222 / 3238   12406 / 2292
+##   tall_stack       6634 / 2560    6850 / 2576    7070 / 2172
+##   headframe        9460 / 2840    9498 / 2912    9868 / 2660
+##   ore_bunker       2862 / 1108    3094 / 1100    5064 / 1044
+##   ropeway          6236 / 2052    8010 / 2418    9514 / 2482
+##   coke_ovens      11360 / 1940   11286 / 1778   15102 / 1758
+##   steam_shovel     3176 / 1254    3300 / 1230    4772 / 1374
+##   basalt_crag      6592 / 4496    6592 / 4496    8992 / 4496
+##   lava_ridge       6508 / 2308    6508 / 2308    8236 / 2308
+##   boulders         2244 / 1188    2532 / 1188    3300 / 1188
 ## Colliders are plain boxes: every gap between two boxes of a piece is either closed (they
 ## touch) or at least GAP_M wide, and no piece has a pocket (tests/test_anvil_outskirts.gd floods
 ## each piece's free space from outside). Rails, road slabs and pipes overhead have no box.
@@ -1654,7 +1666,8 @@ static func _mix(a: Array[String], rng: RandomNumberGenerator) -> void:
 ## [anvil-ways] What stands in the land round one base, in every direction and not only along its ways:
 ## places to try, in slots (the first place of a slot that is free gets the piece). Entries as plan()'s,
 ## measured from the base: along towards the next base, side to the right. Reaches ROUND_M out.
-##   tall    one of each of the six tall things, one every 60 degrees, 225 to 330 m out
+##   tall    the six tall things, one every 60 degrees, 200 to 310 m out, and further out all six once
+##           more in the gaps between: each kind's other variant, on the far side of the base from its first
 ##   works   the coke ovens and the steam shovel, nearer
 ##   old     a slag heap, a pond, a scrap yard and a chimney stump
 ##   wild    basalt, ridges and boulders, from the edge of the base's own ground outwards
@@ -1669,19 +1682,23 @@ static func round_plan(seed_v: int, base_r: float) -> Array[Dictionary]:
 	_mix(tall, rng)
 	var slots: Array = []  # [piece, bearing, least and most metres out, how far the bearing may move]
 	for k: int in tall.size():
-		slots.append([tall[k], a0 + TAU * k / 6.0 + rng.randf_range(-0.2, 0.2), 225.0, 330.0, 0.5])
+		slots.append([tall[k], a0 + TAU * k / 6.0 + rng.randf_range(-0.2, 0.2), 200.0, 310.0, 0.5])
+	for k: int in tall.size():
+		slots.append([tall[(k + 3) % 6], a0 + TAU * (k + 0.5) / 6.0 + rng.randf_range(-0.15, 0.15), 320.0, 430.0, 0.4])
 	slots.append(["coke_ovens", a0 + TAU / 12.0, 180.0, 290.0, 0.6])
 	slots.append(["steam_shovel", a0 + TAU * 7.0 / 12.0, 165.0, 260.0, 0.6])
 	var old: Array[String] = ["slag_heap", "settling_pond", "scrap_yard", "chimney_stump"]
 	_mix(old, rng)
 	for k: int in 4:
 		slots.append([old[k], a0 + TAU * (k + 0.5) / 4.0 + 0.35, 170.0, 390.0, 0.6])
-	for k: int in 13:
-		slots.append([["boulders", "basalt_crag", "boulders", "lava_ridge"][k % 4], a0 + k * 2.39996, 150.0 + 20.0 * (k % 13), 190.0 + 20.0 * (k % 13), 0.8])
+	for k: int in 18:
+		slots.append([["boulders", "basalt_crag", "boulders", "lava_ridge"][k % 4], a0 + k * 2.39996, 150.0 + 14.0 * k, 190.0 + 14.0 * k, 0.8])
 	for i: int in slots.size():
 		var s: Array = slots[i]
 		var half: float = footprint(s[0]).length() * 0.5
 		var seed_e: int = int(rng.randi() & 0x7fffffff)
+		if i < 12:  # the first ring one variant, the second the other
+			seed_e = (seed_e & ~1) | ((int(i >= 6) + seed_v + tall.find(s[0])) & 1)
 		for go: int in 7:
 			var wide: float = float(s[4]) * go / 6.0
 			var b: float = float(s[1]) + rng.randf_range(-wide, wide)

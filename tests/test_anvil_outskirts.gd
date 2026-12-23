@@ -373,14 +373,19 @@ func test_the_land_round_a_base_has_tall_things_every_way_you_look() -> void:
 			assert_between(d, 122.0 + half, O.ROUND_M - half + 0.01, "%s stays between the base and the rim" % e["piece"])
 			slots[e["slot"]] = e["piece"]
 		for t: String in AnvilLandmarks.TALL:
-			assert_eq(slots.values().count(t), 1, "one %s" % t)
+			assert_eq(slots.values().count(t), 2, "two of %s" % t)
+			var looks: Dictionary = {}
+			for e: Dictionary in plan:
+				if e["piece"] == t:
+					looks[int(e["seed"]) % AnvilLandmarks.VARIANTS] = true
+			assert_eq(looks.size(), 2, "the two of %s differ" % t)
 	var field: AnvilOutskirtsField = _field(_ctx())
 	for l: AnvilOutskirtsField.Link in field.links:
 		if not l.around:
 			continue
 		var tall: Array = l.pieces.filter(func(p: AnvilOutskirtsField.Piece) -> bool: return p.piece in AnvilLandmarks.TALL)
-		assert_gte(tall.size(), 3, "tall things found room round base %d" % l.ia)
-		assert_gte(l.pieces.size(), 12, "and much else")
+		assert_gte(tall.size(), 6, "tall things found room round base %d" % l.ia)
+		assert_gte(l.pieces.size(), 18, "and much else")
 		for i: int in l.pieces.size():
 			for j: int in i:
 				assert_gte(AnvilOutskirtsField.gap(l.pieces[i], l.pieces[j]), AnvilOutskirtsField.ROUND_GAP_M - 0.1, "%s and %s stand apart" % [l.pieces[i].piece, l.pieces[j].piece])

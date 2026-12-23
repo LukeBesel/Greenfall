@@ -961,11 +961,18 @@ static func _steam_shovel(c: AnvilOutskirts.Ctx) -> void:
 static func _basalt_crag(c: AnvilOutskirts.Ctx) -> void:
 	var b: KitMesh.Builder = c.b
 	var step: float = 1.03
-	var peak: float = 10.5 if c.variant % 2 == 0 else 7.5
+	# Blocks that broke apart and sank by different amounts: [centre x, z, height, slope along x, along z].
+	# A cliff on one side, terraces and stumps on the other; no block's top is level.
+	var blocks: Array = [
+		[-3.4, -1.0, 10.2, 0.34, -0.22], [-0.2, 0.6, 7.7, -0.12, 0.2], [2.6, -2.2, 8.6, -0.3, 0.1],
+		[4.4, 1.6, 3.4, -0.25, -0.3], [-5.6, 2.8, 2.6, 0.2, -0.35], [7.0, -0.8, 1.7, -0.3, 0.0], [0.8, 4.2, 1.5, 0.1, -0.3]]
+	if c.variant % 2 == 1:
+		blocks = [
+			[5.0, -0.6, 7.4, -0.2, 0.25], [2.2, 0.8, 5.0, 0.24, -0.15], [-1.2, -1.6, 5.9, 0.12, 0.2],
+			[-3.8, 1.0, 2.7, 0.28, 0.1], [-6.4, -0.6, 4.3, 0.2, -0.2], [0.4, 4.2, 1.3, 0.0, -0.2], [7.4, 2.6, 1.8, -0.2, -0.2]]
 	var nz := FastNoiseLite.new()
 	nz.seed = 77 + c.variant * 9
 	nz.frequency = 0.16
-	var off := Vector2(-1.8 + 3.2 * (c.variant % 2), -0.6)
 	var row: int = -7
 	while row <= 7:
 		for col: int in range(-10, 11):
@@ -973,12 +980,22 @@ static func _basalt_crag(c: AnvilOutskirts.Ctx) -> void:
 			var e: float = Vector2(p.x / 8.4, p.y / 5.3).length() + nz.get_noise_2d(p.x * 3.0, p.y * 3.0) * 0.22
 			if e > 1.0:
 				continue
-			var d: float = Vector2((p.x - off.x) / 5.8, (p.y - off.y) / 4.2).length()
-			var h: float = peak * exp(-d * d * 1.5) + 0.6 + nz.get_noise_2d(p.x * 5.0 + 40.0, p.y * 5.0) * 1.3
-			# They broke off at joints: levels, with a few standing proud.
-			h = maxf(roundf(h / 0.62) * 0.62 + c.rng.randf_range(-0.1, 0.1), 0.35)
-			if c.rng.randf() < 0.07:
-				h += 1.1
+			var h: float = 0.0
+			var near: float = INF
+			for k0: int in blocks.size():
+				var bl: Array = blocks[k0]
+				var to := Vector2(p.x - bl[0], p.y - bl[1])
+				var d: float = to.length() + nz.get_noise_2d(p.x * 6.0 + 31.0 * k0, p.y * 6.0) * 1.6
+				if d < near:
+					near = d
+					h = bl[2] + to.x * bl[3] + to.y * bl[4]
+			h += nz.get_noise_2d(p.x * 5.0 + 40.0, p.y * 5.0) * 0.8 + c.rng.randf_range(-0.16, 0.16)
+			# At the rim they have mostly broken short; a few broke off low anywhere.
+			if e > 0.86:
+				h *= c.rng.randf_range(0.25, 0.8)
+			elif c.rng.randf() < 0.08:
+				h -= minf(h * 0.4, 1.9)
+			h = maxf(h, 0.35)
 			var hid: bool = c.far and (row + col) % 2 == 0 and h < 2.0
 			if hid:
 				continue
