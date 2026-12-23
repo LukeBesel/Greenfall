@@ -1,0 +1,12 @@
+{
+"_doc": "The salt yard at home (fun_yard.gd). at: [x, z, yaw in degrees] in the site's metres, x east, z south; hut: on the stilt deck, in the deck's own metres. crusts: [x, z, half x, half z], flat, walked over. gap_s: play time between two of the surprises. looks: what counts as the yard's recovery: any of clean (share of the home hexes) or awake (bases woken).",
+"at": {
+	"rack0": [15.6, -9.3, -90], "rack1": [15.9, -4.9, -84], "barrow": [13.0, -3.3, 38], "radio": [17.0, 1.9, -90],
+	"nets": [17.3, 6.5, -90], "boat": [13.9, 10.7, -78], "line": [8.5, 12.7, 0], "gauge": [-13.6, -10.6, 40],
+	"hammock": [-7.2, 12.5, 180], "clutter": [18.2, 10.9, -60], "crab": [15.5, 19.5, 200]
+},
+"hut": [-5.0, 2.9],
+"crusts": [[15.4, -7.2, 3.6, 5.6], [16.2, 6.6, 2.8, 4.6], [-14.2, -7.6, 1.7, 3.0], [3.2, -5.6, 2.6, 1.7], [4.4, 11.6, 3.4, 1.5], [-7.0, 12.3, 3.4, 1.2], [12.6, 1.4, 2.2, 2.4], [-2.2, 3.6, 2.0, 1.4]],
+"first_s": 40, "gap_s": 170, "scoops": 6,
+"looks": [{"clean": 0.3, "awake": 1}, {"clean": 0.85, "awake": 3}, {"awake": 6}]
+}

@@ -1,0 +1,256 @@
+extends "res://planet/planets/tidewell/fun_favours_play.gd"
+## Far Rig: a telephone rings and nobody finds it. Somebody took it to pieces and hid them in the old
+## lockers, chests and ovens round the place. It rings from where the next piece lies: loud is near,
+## and the door there trembles a little. Three pieces found, the phone hangs on a post and rings;
+## whoever picks it up hears the time. It stays, and can be picked up again.
+
+const PropsB := preload("res://planet/planets/tidewell/fun_favours_props_b.gd")
+const BOXES: int = 7
+const PIECES: int = 3
+const RING_S: float = 4.6
+const RING_LONG_S: float = 2.6
+
+var _boxes: Array[Node3D] = []
+var _post: Node3D
+var _next: float = 1.5
+var _rung: float = 99.0
+var _voice: AudioStreamPlayer3D
+var _t: float = 0.0
+var _heard: int = 0
+
+
+func opened(k: int) -> bool:
+	return (st()["open"] as Array).any(func(v: Variant) -> bool: return int(v) == k)
+
+
+func found() -> int:
+	return int(st().get("found", 0))
+
+
+func lay_out() -> void:
+	if not st().get("open") is Array:
+		st()["open"] = []
+	if is_done() or found() >= PIECES:
+		_put_phone()
+	if is_done():
+		return
+	var here: Transform3D = facing(at, fun.pad(site))
+	for k: int in BOXES:
+		await get_tree().process_frame
+		var xf: Transform3D = _box_place(here, k)
+		fun.make_room(xf.origin, 1.9)
+		var n: Node3D = put(PropsB.locker(k), xf)
+		var s: Vector3 = PropsB.locker_size(k)
+		Props.solid(n, s, Vector3(0, s.y * 0.5, 0))
+		_boxes.append(n)
+		if opened(k):
+			(n.get_node("Door") as Node3D).rotation = PropsB.door_open(k)
+		var foot := Node3D.new()
+		n.add_child(foot)
+		foot.position = Vector3(0, 0, s.z * 0.5 + 0.4)
+		usable(foot, 1.8, func() -> String: return [tr("open the locker"), tr("open the sea chest"), tr("open the oven")][PropsB.locker_kind(k)], _open.bind(k), func() -> bool: return not opened(k) and found() < PIECES)
+	if found() < PIECES and not st().has("in"):
+		_hide_next(fun.pad(site))
+
+
+## Round the place, each a good way from the others.
+func _box_place(here: Transform3D, k: int) -> Transform3D:
+	var key: String = "box%d" % k
+	if st().get(key) is Array:
+		var v: Array = st()[key]
+		return facing(Vector3(v[0], v[1], v[2]), at)
+	var field: SphereField = fun.field
+	var best: Transform3D = beside(here, sin(k * 0.898) * 4.4, cos(k * 0.898) * 4.4)
+	var best_m: float = 0.0
+	for turn: int in 24:
+		var a: float = TAU * k / BOXES + (turn % 6 - 2.5) * 0.13
+		var m: float = 15.0 - 2.6 * floorf(turn / 6.0) - 4.0 * (k % 2)
+		var p: Vector3 = beside(here, sin(a) * m, cos(a) * m).origin
+		var fits: bool = not bool(host.call("heap", p, 1.2))
+		for j: int in 6:
+			var q: Vector3 = ground(p + (here.basis.x * cos(j * 1.05) + here.basis.z * sin(j * 1.05)) * 1.5)
+			var c: int = field.hex_at(q)
+			fits = fits and not field.is_water(c) and field.hex_hub[c] == 0 and absf(q.length() - p.length()) < 0.6
+		if not fits:
+			continue
+		var room: float = 99.0
+		for b: Node3D in _boxes:
+			room = minf(room, b.global_position.distance_to(p))
+		if minf(room, 7.0) > best_m:
+			best_m = minf(room, 7.0)
+			best = facing(p, at)
+	st()[key] = [best.origin.x, best.origin.y, best.origin.z]
+	return facing(best.origin, at)
+
+
+## The next piece lies in a closed one far from where he is.
+func _hide_next(from: Vector3) -> void:
+	var best: int = -1
+	var best_m: float = -1.0
+	for k: int in BOXES:
+		var m: float = _boxes[k].global_position.distance_to(from)
+		if not opened(k) and m > best_m:
+			best_m = m
+			best = k
+	st()["in"] = best
+
+
+func _where() -> int:
+	return int(st().get("in", -1))
+
+
+func _open(k: int) -> void:
+	(st()["open"] as Array).append(k)
+	var door: Node3D = _boxes[k].get_node("Door") as Node3D
+	door.rotation = Vector3.ZERO
+	door.create_tween().tween_property(door, "rotation", PropsB.door_open(k), 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	sound(["tw_fun_door", "clunk"], 0.8, -5.0)
+	if k != _where():
+		later(0.7, func() -> void: fun.call("note", _junk(k)))
+		return
+	_hush()
+	var piece: Node3D = PropsB.phone_part(found())
+	_boxes[k].add_child(piece)
+	piece.position = PropsB.locker_inside(k)
+	st()["found"] = found() + 1
+	var up: Tween = piece.create_tween()
+	up.tween_interval(0.6)
+	up.tween_property(piece, "position", Vector3(0, PropsB.locker_size(k).y + 0.6, 0.6), 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	up.parallel().tween_property(piece, "rotation:y", TAU, 0.9)
+	up.tween_interval(1.2)
+	up.tween_property(piece, "scale", Vector3.ONE * 0.05, 0.3)
+	up.tween_callback(piece.queue_free)
+	later(0.7, func() -> void: sound(["ding"], 0.9 + 0.1 * found(), -6.0))
+	later(1.2, func() -> void: fun.call("note", [tr("Only the bells of a telephone. The rest of it rings somewhere else. Without them, out of spite."), tr("The dial and the box. No receiver. So who is ringing?"), tr("The receiver. That is all of it. The phone can go up on its post.")][found() - 1]))
+	_next = 3.4
+	if found() >= PIECES:
+		later(3.0, _put_phone)
+	else:
+		_hide_next(lumi.global_position)
+
+
+func _junk(k: int) -> String:
+	return [tr("Eleven left gloves. No telephone."), tr("A sail, folded very well. No telephone."), tr("A loaf of bread. It has gone to stone. No telephone."), tr("A sign that says LOCKER. No telephone."),
+		tr("Another, smaller chest. It is locked. It doesn't ring."), tr("A birthday cake for somebody called Stern. No telephone."), tr("An umbrella. It opens by itself. It was tired of waiting.")][k]
+
+
+func _put_phone() -> void:
+	if is_instance_valid(_post):
+		return
+	_post = put(PropsB.phone(), facing(at, fun.pad(site)))
+	Props.solid(_post, Vector3(0.4, 1.9, 0.3), Vector3(0, 0.95, 0))
+	if not is_done():
+		sound(["thud"], 1.2, -5.0)
+		Vfx.burst("dust", at, FxPalette.dust(0.3), 0.6)
+	usable(_post, 2.1, func() -> String: return tr("pick up the phone"), _pick_up)
+
+
+func _pick_up() -> void:
+	_hush()
+	sound(["click"], 0.8, -4.0)
+	var lines: Array = [tr("\"At the tone it will be four in the afternoon, on a Tuesday, eleven years ago. Please hold.\""), tr("\"Your call is important to us. We are out fishing.\""),
+		tr("\"Tide times for today: in, and later out.\""), tr("\"You have no new messages. You have one old one. It is a gull.\"")]
+	later(0.4, func() -> void:
+		sound(["beep"], 0.9, -9.0)
+		fun.call("note", lines[_heard % lines.size()])
+		_heard += 1)
+	if not is_done():
+		later(1.0, func() -> void: host.call("finish", id, _post.global_position + _post.global_basis.y))
+
+
+# --- The ringing --------------------------------------------------------------------------------------------
+
+func _hush() -> void:
+	if is_instance_valid(_voice):
+		_voice.stop()
+		_voice.queue_free()
+	_voice = null
+	_rung = 99.0
+
+
+func _process(delta: float) -> void:
+	if is_done() or _boxes.size() < BOXES:
+		return
+	_t += delta
+	_rung += delta
+	_next -= delta
+	var from: Node3D = _post if is_instance_valid(_post) else (_boxes[_where()] if _where() >= 0 and found() < PIECES else null)
+	if from == null:
+		return
+	if _next <= 0.0 and fun.near_m(at) < 70.0:
+		_next = RING_S
+		if fun.at_ease():
+			_ring(from)
+	if from != _post and not opened(_where()):  # to be seen, too
+		var shiver: float = 0.022 if _rung < RING_LONG_S else 0.0
+		(from.get_node("Door") as Node3D).rotation = PropsB.door_open(_where()) * (absf(sin(_t * 31.0)) * shiver)
+
+
+func _ring(from: Node3D) -> void:
+	var takes: Array = Audio.streams_of("tw_fun_old_phone")
+	if takes.is_empty():
+		takes = Audio.streams_of("phone_ring")
+	_rung = 0.0
+	if takes.is_empty():
+		return
+	_hush()
+	_rung = 0.0
+	_voice = AudioStreamPlayer3D.new()
+	_voice.stream = takes[0]
+	_voice.unit_size = 3.2
+	_voice.max_distance = 60.0
+	_voice.volume_db = 2.0
+	_voice.bus = SoundCfg.bus_of("phone_ring")
+	from.add_child(_voice)
+	_voice.position = Vector3(0, 1, 0)
+	_voice.play()
+
+
+func demo(p: Node) -> void:
+	var near: float = 99.0
+	for a: Node3D in _boxes:
+		for b: Node3D in _boxes:
+			if a != b:
+				near = minf(near, a.global_position.distance_to(b.global_position))
+	p.call("say", "phone: seven boxes, the nearest two %.1f m apart" % near, _boxes.size() == BOXES and near > 2.0)
+	await p.call("stand_at", at, 7.0)
+	await p.call("pic", "phone_before")
+	p.call("say", "phone: it rings from box %d" % _where(), await p.call("until", func() -> bool: return is_instance_valid(_voice) and _voice.playing and _voice.get_parent() == _boxes[_where()], 12.0))
+	var wrong: int = 0 if _where() != 0 else 1
+	await _go_to(p, wrong)
+	await p.call("press")
+	await p.call("seconds", 1.0)
+	await p.call("pic", "phone_wrong")
+	p.call("say", "phone: nothing in box %d, it rings on" % wrong, opened(wrong) and found() == 0)
+	for k: int in PIECES:
+		var was: int = _where()
+		await _go_to(p, was)
+		await p.call("press")
+		await p.call("seconds", 1.7)
+		await p.call("pic", "phone_piece%d" % k)
+		p.call("say", "phone: piece %d was in box %d, now it rings elsewhere" % [k, was], found() == k + 1 and (k == 2 or _where() != was))
+	await p.call("until", func() -> bool: return is_instance_valid(_post), 8.0)
+	await p.call("stand_at", at, 1.6)
+	await p.call("press")
+	await p.call("until", is_done, 5.0)
+	await p.call("stand_at", at, 3.4)
+	await p.call("pic", "phone_done")
+	await p.call("pic", "phone_close", _post.global_transform * Vector3(0, 1.4, 0.1), _post.global_transform * Vector3(0.7, 1.7, 1.9))
+
+
+func _go_to(p: Node, k: int) -> void:
+	lumi.global_position = _boxes[k].global_transform * Vector3(0, 0.9, PropsB.locker_size(k).z * 0.5 + 0.9)
+	lumi.sphere_motor.hv = Vector3.ZERO
+	p.call("look_at_", _boxes[k].global_position)
+	await p.call("seconds", 0.7)
+
+
+func half(p: Node) -> void:
+	for k: int in [_where(), _where()]:
+		await _go_to(p, _where())
+		await p.call("press")
+		await p.call("seconds", 3.5)
+
+
+func half_ok() -> bool:
+	return found() == 2 and (st()["open"] as Array).size() == 2 and _where() >= 0 and not opened(_where()) and range(BOXES).filter(func(k: int) -> bool: return (_boxes[k].get_node("Door") as Node3D).rotation.length() > 1.0).size() == 2

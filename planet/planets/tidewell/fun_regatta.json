@@ -1,0 +1,63 @@
+{
+  "_doc": "The Tidewell Regatta (fun_regatta.gd). mishaps: how many of its little accidents a race has; race_s: a boat's time without any. boats: the names on the board. weather: when = any, night, cloud, clear; board on the plank, radio is WREN's. In acts and finish %s is a boat's name.",
+  "race_s": 55.0,
+  "mishaps": 4,
+  "near_m": 22.0,
+  "far_m": 130.0,
+  "clean_share": 0.7,
+  "gift_income_s": 30.0,
+  "gift_parts": 1,
+  "title": "Tidewell Regatta",
+  "boats": ["Unsinkable II", "Cool Runner", "Minor Detail", "Flat Out", "Sunday Best"],
+  "start": "start the regatta",
+  "start_for": "start the regatta and cheer for %s",
+  "again": "send them round again",
+  "again_for": "send them round again and cheer for %s",
+  "invite": [
+    "The crew at %s has built five boats. I sent no plans. You can tell.",
+    "Lumi, there are boats by the shore at %s. One of them is a wardrobe.",
+    "The regatta has moved to %s. The robots carried the piano lid themselves."
+  ],
+  "weather": [
+    {"id": "yes", "when": "any", "board": "Weather: yes.", "radio": "Welcome to the Tidewell Regatta. We have weather today. Please enjoy it."},
+    {"id": "wind", "when": "any", "board": "Wind: from the side.", "radio": "The wind is from the side. Which side depends on the boat."},
+    {"id": "wet", "when": "any", "board": "Water: wet, mostly.", "radio": "The water is wet and the boats are nearly dry. That is the right way round."},
+    {"id": "gulls", "when": "any", "board": "Gulls: a few, later more.", "radio": "Expect gulls. If one lands on your boat, it is the captain now."},
+    {"id": "borrowed", "when": "any", "board": "Forecast: we lost it.", "radio": "The forecast blew away this morning. So there is some wind."},
+    {"id": "sun", "when": "clear", "board": "Sun: on, all day.", "radio": "Clear sky. One captain has brought an umbrella anyway. I respect that."},
+    {"id": "dry", "when": "clear", "board": "Rain: none left.", "radio": "No rain today. The bathtub was hoping for some."},
+    {"id": "cloud", "when": "cloud", "board": "Clouds: full house.", "radio": "The clouds came early to get good seats."},
+    {"id": "grey", "when": "cloud", "board": "Sky: grey, washed once.", "radio": "Grey sky, grey sea. The boats are the bit in the middle."},
+    {"id": "night", "when": "night", "board": "Dark until light.", "radio": "It is night. The course is where it was this afternoon."},
+    {"id": "stars", "when": "night", "board": "Stars: some, on time.", "radio": "They are steering by the stars tonight. Each has picked a different one."}
+  ],
+  "acts": {
+    "back": ["%s is sailing backwards. It says this is the front.", "%s has turned round to see who is behind.", "%s is going backwards, and quite well."],
+    "duck": ["%s has stopped for a duck. The duck has family.", "%s is waiting. Ducks come from the right.", "%s has stopped. Nobody explained the rules to the ducks."],
+    "tangle": ["%s and %s are tangled. They are both being very polite.", "%s and %s now share a washing line.", "%s and %s have met. Neither will let go first."],
+    "plug": ["The plug is out on %s. That is a bathtub for you.", "%s is emptying. No, filling. It depends where you stand.", "Somebody on %s has pulled the plug to see what it does."],
+    "doors": ["%s has opened both doors. That is not cheating, that is airing.", "Doors open on %s. It does go faster.", "%s has found out what doors are for."],
+    "tune": ["%s has stopped to play something. We don't know why. It is nice.", "A short concert from %s. The race goes on around it.", "%s is playing. The metronome says it is winning."],
+    "twice": ["%s is going round the buoy again. It liked it.", "%s has lost count of the buoys. There are two.", "One more time round for %s, to be sure."]
+  },
+  "finish": [
+    "%s wins! It looks as surprised as I am.",
+    "First home is %s. The others say they were not in a hurry.",
+    "%s wins, by about one bathtub.",
+    "It is %s! Put the pennant up. Mind the paint."
+  ],
+  "chat_won": [
+    [{"juno": "Your boat won."}, {"lumi": "I only stood there."}, {"juno": "You stood very well."}],
+    [{"lumi": "It won. I did nothing."}, {"juno": "You believed in furniture."}],
+    [{"juno": "How did you know?"}, {"lumi": "I liked the colour."}]
+  ],
+  "chat_lost": [
+    [{"juno": "Yours didn't win."}, {"lumi": "It floated."}, {"juno": "That was not a given."}],
+    [{"lumi": "Mine came in with everybody still on it."}, {"juno": "That's a win for a cupboard."}],
+    [{"juno": "Better luck next time."}, {"lumi": "It waved at me. That was enough."}]
+  ],
+  "chat_any": [
+    [{"juno": "Five boats, and nobody sank."}, {"lumi": "One tried."}],
+    [{"lumi": "I should build a boat."}, {"juno": "You have a rocket."}, {"lumi": "It has no plug."}]
+  ]
+}
