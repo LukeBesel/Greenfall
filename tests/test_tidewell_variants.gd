@@ -173,6 +173,17 @@ func test_kelp_shallows_has_no_coral_and_coral_reach_keeps_it() -> void:
 	assert_gt(coral.find_children("Kit_*", "MeshInstance3D", true, false).size(), kelp.find_children("Kit_*", "MeshInstance3D", true, false).size())
 
 
+## A blossom tree stood in a salt pan and grass in the surf once the land round a base had greened.
+func test_wild_plants_keep_out_of_a_bases_sea_and_salt_pans() -> void:
+	var home := _place(_hubs()[0])
+	assert_true(home.grows_at(Vector3(-4, 0, 4)), "the dry yard")
+	assert_false(home.grows_at(Vector3(28.2, 0, -4.6)), "a salt pan")
+	assert_false(home.grows_at(Vector3(-36, 0, 30)), "the sea")
+	assert_true(home.grows_at(Vector3(0, 0, home.radius + 5.0)), "the planet's own land")
+	var quay := _place(_hubs()[1])
+	assert_false(quay.grows_at(Vector3(20, 0, 20)), "a quay has only water round it")
+
+
 func test_the_museums_ground_at_home_is_free_and_low() -> void:
 	var s: TideSite = _place(_hubs()[0])
 	var hall: Rect2 = Museum.ground("tidewell")

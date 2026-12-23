@@ -456,6 +456,19 @@ func _site_junk(r: float) -> void:
 	b.flush(_groups["ruin"], false)
 
 
+## Where the planet's own plants may stand (CellVerdure): beyond the site, or in the stilt yard off its
+## decks. The sea, the beach and the salt pans have only the plants the site itself brings.
+func grows_at(p: Vector3) -> bool:
+	if Vector2(p.x, p.z).length() > radius + 1.0:
+		return true
+	if land.is_empty() or TideSiteLooks.pan_d(land, p.x, p.z) > -1.0:
+		return false
+	for d: Vector3 in _decks:
+		if Vector2(p.x - d.x, p.z - d.y).length() < d.z:
+			return false
+	return true
+
+
 var _decks: Array[Vector3] = []  # x, z, radius of decks/hulls (no floating junk there)
 
 

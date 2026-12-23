@@ -67,6 +67,7 @@ var instant: bool = false  # dev / tests: green jumps to its target
 var hex_r: float = 5.8
 var stats: Dictionary = {"growing": 0, "blocks": 0, "build_us_max": 0, "tufts": 0}
 
+var _own_ground: Array = []  # built bases with grows_at() (_on_site_built)
 var _grow: Dictionary = {}  # cell -> current green 0..1 (still growing)
 var _tick: float = 0.0
 var _per: int = 44  # grass spots per cell
@@ -203,6 +204,12 @@ func setup(p_world: Node, globe: OrbitPlanet) -> void:
 		var e: Dictionary = HubPlan.entry(LifeCfg.planet_id, int(s["index"]))
 		regions.add_hub(grid.centers[int(s["cell"])], str(e.get("id", "")), str(e.get("town", "")))
 	seed_all()
+	if globe.site_manager:
+		globe.site_manager.site_built.connect(_on_site_built)
+		for i: int in globe.site_manager.prefabs.size():
+			var built: Variant = globe.site_manager.prefabs[i]
+			if built is SitePrefab and is_instance_valid(built):
+				_on_site_built(i, built)
 	cells.cell_changed.connect(_on_cell)
 	cells.green_changed.connect(_on_green)
 	EventBus.hex_cleaned.connect(_on_cleaned)  # owner, 8 Dec: the green regrowth ring stays
@@ -510,10 +517,33 @@ func _drain() -> void:
 	Hitch.mark("verdure tufts", ht)
 
 
+## [tw-sea] A base that brings ground of its own (an island in its own sea, Tidewell's TideSite) says
+## where wild plants may stand on it: grows_at(site-local point) -> bool, true beyond its `radius`.
+## Cells that chose their spots before it stood choose again.
+func _on_site_built(_i: int, prefab: SitePrefab) -> void:
+	if prefab.content == null:
+		return
+	_own_ground = _own_ground.filter(func(n: Variant) -> bool: return is_instance_valid(n))
+	for n: Node in prefab.content.get_children():
+		if not n.has_method("grows_at"):
+			continue
+		_own_ground.append(n)
+		var at: Vector3 = (n as Node3D).global_position.normalized()
+		var reach: float = (float(n.get("radius")) + hex_r) / terrain.R
+		for c: int in _cache.keys():
+			if grid.centers[c].normalized().distance_to(at) < reach:
+				_cache.erase(c)
+				_release(c)
+				_todo[c] = true
+
+
 ## Where plants may stand in a cell: off a town's paving and lot plates, off the garden's mounds.
 func _spot_ok(c: int, p: Vector3, towns: Array, slots: PackedInt32Array, garden: Garden) -> bool:
 	for s: int in slots:
 		if garden.slot_pos[s].distance_squared_to(p) < 0.8 * 0.8:
+			return false
+	for own: Node3D in _own_ground:
+		if is_instance_valid(own) and not own.call("grows_at", own.global_transform.affine_inverse() * p):
 			return false
 	if not cells.has_flag(c, SphereCells.F_SITE):
 		return true
