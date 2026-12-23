@@ -7,12 +7,16 @@ class_name FileLine
 ## computer, so a start's files came in one after another.
 ## Names nothing of the game: autoload/FirstPicture.gd uses it before the scripts are compiled.
 
+## Set while the whole build waits for files: they get the cores it leaves idle (BuildBudget.files_in).
+static var nothing_else := false
 static var _next: PackedStringArray = []  # not asked for yet
 static var _now: Dictionary = {}  # path -> its Thread
 static var _done: Dictionary = {}  # path -> Resource, until it is taken
 
 
 static func most() -> int:
+	if nothing_else:
+		return clampi(OS.get_processor_count() - 1, 1, 6)
 	return clampi(OS.get_processor_count() / 2, 1, 5)
 
 
@@ -66,6 +70,7 @@ static func forget_next() -> void:
 
 ## Nobody wants what has not started; what has is waited for (the game quits: a thread left alone crashes it).
 static func drop() -> void:
+	nothing_else = false
 	_next.clear()
 	for path: String in _now.keys():
 		_finish(path)

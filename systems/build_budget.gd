@@ -404,8 +404,10 @@ static func ahead(paths: PackedStringArray) -> void:
 ## thread that needs one of them sleeps without serving the renderer, and a loader thread may be
 ## waiting for just that: neither would ever go on.
 static func files_in(more: PackedStringArray = []) -> void:
+	FileLine.nothing_else = true
 	for path: String in PackedStringArray(_fetching.keys()) + more:
 		await wait_while(FileLine.busy.bind(path), "files")
+	FileLine.nothing_else = false
 
 
 static func _request(path: String) -> bool:
