@@ -1,12 +1,12 @@
 extends "res://planet/planets/tidewell/outer_play.gd"
-## Tern Rocks: four broods of tern chicks have wandered off into the trash. Lumi calls a brood (E) and
+## Tern Rocks: six broods of tern chicks have wandered off into the trash. Lumi calls a brood (E) and
 ## it runs behind him in single file to the nest boxes under the Tern Light. Chicks don't walk over
 ## trash: the card marks the next hex to clear on the way. Too far ahead and they sit down and wait.
 ## A brood that is home sits in its box, and its parent comes down from circling over the light.
 
 const CHICKS: int = 3
 const CALL_M: float = 3.4
-const LOST_M: float = 15.0  # further than this from Lumi they sit down
+const LOST_M: float = 22.0  # further than this from Lumi they sit down
 const HOME_M: float = 5.0
 const GAP_M: float = 0.95  # between chicks, along their track
 const STEP_M: float = 0.4  # a crumb of Lumi's track
@@ -23,6 +23,7 @@ var _birds: Array[Node3D] = []
 var _track: Array[Vector3] = []  # Lumi's steps, oldest first; the first chick stands at _track[0]
 var _tail: Array[Vector3] = []  # where the first chick has been, newest first
 var _waits: bool = false
+var _safe: int = 0  # so many of the next steps are a way round that was looked for: not asked again
 var _way: Array[int] = []
 var _look: float = 0.0
 var _peep: float = 0.0
@@ -88,6 +89,7 @@ func _call(k: int) -> void:
 	_track.assign([_broods[k].global_position])
 	_tail.assign([_broods[k].global_position])
 	_waits = false
+	_safe = 0
 	_way.clear()
 	_look = 0.0
 	Audio.play("pop", 1.7, -6.0)
@@ -110,6 +112,7 @@ func _process(delta: float) -> void:
 		if away < LOST_M * 0.5:
 			_waits = false
 			_track.assign([head])
+			_safe = 0
 	elif away > LOST_M:
 		_waits = true
 	if not _waits:
@@ -136,10 +139,11 @@ func _run(delta: float, away: float) -> void:
 	var left: float = lerpf(RUN_MS.x, RUN_MS.y, clampf((away - 2.0) / 6.0, 0.0, 1.0)) * delta
 	var round: bool = false
 	while left > 0.0 and _track.size() > 1 and _track[0].distance_to(lumi.global_position) > 1.6:
-		if not clean(field.hex_at(_track[1])) and field.hex_at(_track[1]) != field.hex_at(_track[0]):
+		if _safe <= 0 and not clean(field.hex_at(_track[1])) and field.hex_at(_track[1]) != field.hex_at(_track[0]):
 			_peeps()
 			_track.assign(_round_it() if not round else [_track[0]] as Array[Vector3])
 			round = true
+			_safe = _track.size() - 1
 			if _track.size() < 2:
 				return
 			continue
@@ -149,6 +153,7 @@ func _run(delta: float, away: float) -> void:
 			break
 		left -= on
 		_track.pop_front()
+		_safe -= 1
 	if _tail[0].distance_to(_track[0]) > 0.15:
 		_tail.push_front(_track[0])
 		if _tail.size() > 40:

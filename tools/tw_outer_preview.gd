@@ -79,7 +79,7 @@ func _visit(site: int) -> void:
 			return
 	await _seconds(4.0)
 	await _picture("%s_done" % job["id"])
-	_say("%s: done in %.1f min, %d hexes swept for him, next is '%s'" % [job["id"], (_now() - at) / 60.0, _swept, _hp.current_step(site).get("do", "")], HubPlan.job_count(site, job).x == asked.y and _hp.current_step(site).get("do", "") == "wake")
+	_say("%s: done in %.1f min, %d hexes swept for him, next is '%s'" % [job["id"], (_now() - at) / 60.0, _swept, _hp.current_step(site).get("do", "")], HubPlan.job_count(site, job).x == asked.y and (HubPlan.woken(site) or _hp.current_step(site).get("do", "") == "wake"))
 	_say("he can walk again", not _lumi.has_meta("aboard") and _lumi.sphere_motor.speed_mult > 0.0)
 
 
