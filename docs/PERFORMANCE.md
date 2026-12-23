@@ -161,7 +161,8 @@ then travel or reload to see them).
 Renderer: Forward+ everywhere (Metal on macOS, MoltenVK fallback, OpenGL 3 if no RD driver
 works). Graphics > Renderer > "Light (Mobile)" writes `user://renderer_override.cfg` (wired
 through `application/config/project_settings_override`) and uses Godot's Mobile renderer after
-a restart; it always uses the Low look.
+a restart; it always uses the Low look. The same file gives Light at least 24 worker threads, because
+Godot 4.7 can otherwise stand still for good on a first launch (`LIGHT_WORKERS` in `autoload/Settings.gd`).
 
 ## Auto-detection (systems/quality_detect.gd, systems/quality_probe.gd)
 
