@@ -68,6 +68,9 @@ const NIGHT_VEIL := Color("253851")
 const ORBIT_VEIL := Color("405a75")  # dusk at the edge of the atmosphere
 const SEAT_FOCUS := 0.67  # frame the pilot and the hull together from flare to canopy opening
 const STEP_OFF := Vector3(4.5, 0.0, 3.0)
+## [h4] How near the ship's middle the play camera may stand on arrival (m): nearer, the hull and a
+## wing fill the picture and hide Lumi and the new base (Crane Court).
+const VIEW_CLEAR_M := 8.0
 
 var ship: ShipModel
 var flying: bool = false
@@ -387,7 +390,8 @@ func arrive_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTe
 	# A planet arrival has no local departure pad fixing its bearing.
 	# Come in facing the view the pilot will inherit. Approaching from
 	# the north made the camera reverse in one frame on Ochre.
-	var step := terrain.ground((b0 * STEP_OFF).normalized())
+	_off = _step_side(sm, to_i, b0, cam, terrain)
+	var step := terrain.ground((b0 * _off).normalized())
 	var axis := dir_b.cross(_exit_heading(sm, to_i, step, cam)).normalized()
 	var a0: float = -cfg("leg_m", LEG_M) / terrain.R
 	var dir_a: Vector3 = dir_b.rotated(axis, a0)
@@ -487,12 +491,40 @@ static func _exit_heading(sm: SiteManager, i: int, at: Vector3, cam: SphereCam) 
 	return BaseCharacter.arrival_heading(sm, i, at, -SphereGrid.frame(at.normalized()).z, cam)
 
 
+var _off := STEP_OFF  # where Lumi steps down on this pad, in the pad's frame
+
+
+## [h4] He looks at the base's best view when he steps down, and the camera stands behind him. Where
+## that puts it over the ship, he climbs out on the other side, so the view opens on him and the base.
+func _step_side(sm: SiteManager, i: int, pad: Transform3D, cam: SphereCam, terrain: SphereTerrain) -> Vector3:
+	var other := STEP_OFF * Vector3(-1, 1, 1)
+	var faces: Array[Vector3] = []
+	for off: Vector3 in [STEP_OFF, other]:
+		faces.append(_exit_heading(sm, i, terrain.ground((pad * off).normalized()), cam))
+	if clear_side(pad, faces[0], faces[1], cam.distance * cos(cam.pitch)) == STEP_OFF or not cam.is_inside_tree():
+		return STEP_OFF
+	# Something may stand there (a bin, a crate): then the usual side after all.
+	var up := pad.basis.y.normalized()
+	return other if cam._free_at(terrain.ground((pad * other).normalized()) + up * 1.0, 0.6, PhysLayers.PROP | cam.collide_mask) else STEP_OFF
+
+
+## STEP_OFF, or its mirror when only that side keeps the camera (`back` m behind him, looking along
+## `face` / `face_other`) VIEW_CLEAR_M off the ship.
+static func clear_side(pad: Transform3D, face: Vector3, face_other: Vector3, back: float) -> Vector3:
+	var up := pad.basis.y.normalized()
+	var other := STEP_OFF * Vector3(-1, 1, 1)
+	var near := (pad.basis * STEP_OFF - face.slide(up).normalized() * back).length()
+	var far := (pad.basis * other - face_other.slide(up).normalized() * back).length()
+	return other if near < VIEW_CLEAR_M and far > near + 1.0 else STEP_OFF
+
+
 # A local approach has a geographic bearing independent of the town's
 # landmarks. Frame the same walk-out as _step_off, before the veil lifts.
 func _arrival_turn(sm: SiteManager, i: int, pad: Transform3D, axis: Vector3, cam: SphereCam, terrain: SphereTerrain) -> float:
 	cam.distance = _saved_cam.x
 	cam.pitch = _saved_cam.z
-	var step := terrain.ground((pad * STEP_OFF).normalized())
+	_off = _step_side(sm, i, pad, cam, terrain)
+	var step := terrain.ground((pad * _off).normalized())
 	var face := _exit_heading(sm, i, step, cam)
 	var up := pad.origin.normalized()
 	return axis.cross(up).signed_angle_to(face.slide(up).normalized(), up)
@@ -509,9 +541,11 @@ func _step_off(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerr
 	var in_view := not silent and _focus != null and _focus.settle >= 1.0 and (not _skipped or _grounded)
 	var last_arm := cam.distance
 	_touch_down(b, silent)
-	var step := terrain.ground((b * STEP_OFF).normalized())
 	cam.distance = _saved_cam.x
 	cam.pitch = _saved_cam.z
+	if _skipped or silent:  # no approach chose the side
+		_off = _step_side(sm, to_i, b, cam, terrain)
+	var step := terrain.ground((b * _off).normalized())
 	var face := _exit_heading(sm, to_i, step, cam)
 	lumi.process_mode = Node.PROCESS_MODE_INHERIT
 	lumi.visible = not silent
@@ -890,7 +924,7 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 	var ground_view := 0.0
 	var walk_out := Vector3.ZERO
 	if handing_back:
-		walk_out = terrain.ground((land_at + _pad_basis * STEP_OFF).normalized()) - land_at
+		walk_out = terrain.ground((land_at + _pad_basis * _off).normalized()) - land_at
 	await _probe(dir_a, axis, a0, a1, terrain, lumi)
 	# The probe yields a physics frame. A pause or skip there belongs
 	# before the first roar and controller impulse, just like the picture.
