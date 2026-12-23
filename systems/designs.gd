@@ -180,8 +180,8 @@ static func check_unlocks(quiet: bool = false) -> Array[String]:
 		out.append(id)
 		if not quiet:
 			pending_toasts.append(id)
-	if not out.is_empty() and not quiet:
-		DesignToast.show_next()
+	if not quiet:
+		DesignToast.show_next()  # also the ones that waited for the end of a film or a flight
 	return out
 
 

@@ -16,8 +16,16 @@ var _stripe: ColorRect
 var _busy: bool = false
 
 
+## A film, a flight, a page that puts the HUD away or a base's arrival title has the screen: the card
+## lay over the picture for its six seconds. It waits, as the messages do (Subtitles.film_hold).
+static func screen_taken() -> bool:
+	var tree := Engine.get_main_loop() as SceneTree
+	var hud: Variant = tree.current_scene.get("hud") if tree and tree.current_scene else null
+	return Subtitles.film_holds_toasts or (hud is HUD and (not (hud as HUD).visible or (hud as HUD).all_held()))
+
+
 static func show_next() -> void:
-	if Designs.pending_toasts.is_empty():
+	if Designs.pending_toasts.is_empty() or screen_taken():
 		return
 	if _inst and is_instance_valid(_inst):
 		_inst._play_next()
@@ -124,7 +132,7 @@ func _play_next() -> void:
 	tw.parallel().tween_property(_panel, "modulate:a", 0.0, 0.35)
 	await tw.finished
 	_busy = false
-	if Designs.pending_toasts.is_empty():
+	if Designs.pending_toasts.is_empty() or screen_taken():  # the rest come later (Designs.check_unlocks)
 		_inst = null
 		queue_free()
 	else:
