@@ -47,6 +47,9 @@ var _sim_accum: float = 0.0
 var _income_log: Array[Vector2] = []
 var _crew_sales: Array[Vector2] = []
 var _clock: float = 0.0
+## The logs hold ticks in Vector2, whole numbers only up to 2^24 (466 h in one sitting): the clock
+## starts again long before that.
+const CLOCK_REBASE_TICKS: int = 1 << 20
 
 
 func _ready() -> void:
@@ -93,6 +96,8 @@ func _physics_process(delta: float) -> void:
 	while _sim_accum >= step:
 		_sim_accum -= step
 		_clock += step
+		if _income_tick() >= CLOCK_REBASE_TICKS:
+			_rebase_clock()
 		stats["time_played"] = float(stats.get("time_played", 0.0)) + step
 		EventBus.sim_tick.emit(step)
 
@@ -149,6 +154,9 @@ func refund_currency(id: String, amount: BigNum) -> void:
 
 
 func _credit_currency(id: String, amount: BigNum, kind: Credit) -> void:
+	if not is_finite(amount.to_float()):  # a division by nothing somewhere: the balance would stay endless for good
+		push_warning("[money] a payment of %s without an end was dropped" % id)
+		return
 	if not Currencies.is_currency(id) and Currencies.is_legacy(id):  # [money]
 		var per: float = float(Currencies.resolve(id, 1.0)[1])
 		if per <= 0.0:
@@ -231,7 +239,8 @@ func _keep_whole(id: String, delta: float = 0.0) -> void:
 	# when a large payment or a save/load leaves that fraction untouched.
 	var v := Currencies.snap_amount(b.to_float())
 	var whole := floorf(v) + floorf(delta)
-	var pending := (v - floorf(v)) + (delta - floorf(delta)) + float(carry.get(id, 0.0))
+	var held: Variant = carry.get(id, 0.0)
+	var pending := (v - floorf(v)) + (delta - floorf(delta)) + (float(held) if SaveManager._number(held) else 0.0)
 	var completed := Currencies.have_units(pending)
 	carry[id] = maxf(pending - completed, 0.0)
 	currencies[id] = BigNum.from_float(maxf(whole + completed, 0.0))
@@ -283,6 +292,17 @@ func add_all(reward: Dictionary, mult: float = 1.0) -> void:
 
 func _income_tick() -> int:
 	return roundi(_clock * SIM_HZ)
+
+
+func _rebase_clock() -> void:
+	var tick := _income_tick()
+	_trim_income(_income_log, tick)
+	_trim_income(_crew_sales, tick)
+	var back := float(tick - RATE_TICKS)
+	for samples: Array[Vector2] in [_income_log, _crew_sales]:
+		for i: int in samples.size():
+			samples[i].x -= back
+	_clock = RATE_TICKS / SIM_HZ
 
 
 func _trim_income(samples: Array[Vector2], tick: int) -> void:
@@ -392,11 +412,18 @@ func _load_samples(samples: Array[Vector2], raw: Variant) -> void:
 
 # --- Stats --------------------------------------------------------------------
 
+## Counters last a whole game, so one NaN or endless step must not take the count with it.
 func inc_stat(id: String, amount: float = 1.0) -> void:
+	if not is_finite(amount):
+		push_warning("[stats] %s: a step that is not a number was dropped" % id)
+		return
 	stats[id] = float(stats.get(id, 0.0)) + amount
 
 
 func add_junk_removed(type_id: String, volume: float) -> void:
+	if not is_finite(volume):
+		push_warning("[stats] junk_removed.%s: a step that is not a number was dropped" % type_id)
+		return
 	var d: Dictionary = stats.get("junk_removed", {})
 	d[type_id] = float(d.get(type_id, 0.0)) + volume
 	stats["junk_removed"] = d
@@ -525,7 +552,14 @@ func from_dict(d: Dictionary) -> void:
 			upgrades[k] = clampi(int(upgrades[k]), 0, Economy.upgrade_max(k))
 	var st: Dictionary = d.get("stats", {})
 	for k: String in st:
-		stats[k] = st[k]
+		if not (st[k] is float and not is_finite(st[k])):
+			stats[k] = st[k]
+	# JSON writes NaN as null: a kind of junk saved that way counts from 0 again, alone.
+	var kinds: Dictionary = stats["junk_removed"] if stats["junk_removed"] is Dictionary else {}
+	stats["junk_removed"] = kinds
+	for k: Variant in kinds.keys():
+		if not SaveManager._number(kinds[k]):
+			kinds.erase(k)
 	_load_income(d)
 	flags = (d.get("flags", {}) as Dictionary).duplicate(true)
 	_keep_levels(ups)

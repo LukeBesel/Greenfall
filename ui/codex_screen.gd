@@ -1212,6 +1212,8 @@ func _stat_card(parent: Control, title: String, rows: Array) -> Control:
 # --- Formatting ----------------------------------------------------------------------
 
 static func _int(v: Variant) -> String:
+	if absf(float(v)) >= 1.0e15:  # past whole numbers, and past int's end it read -9,223,372,036...
+		return Settings.fmt(BigNum.from_float(float(v)))
 	return _group(int(round(float(v))))
 
 
