@@ -105,6 +105,15 @@ func _ready() -> void:
 			get_tree().create_timer(0.25).timeout.connect((it as Intro).replay))
 	film_btn.name = "FilmBtn"
 	buttons.append(film_btn)
+	# [look-back] A restored planet's film and look back, for as long as Lumi is on it.
+	var again_btn: Button = _button(vb, "", func() -> void:
+		close_menu()
+		var here: Node = get_parent()
+		get_tree().create_timer(0.25).timeout.connect(func() -> void:
+			if is_instance_valid(here):
+				LookBack.watch_again(here)))
+	again_btn.name = "AgainBtn"
+	buttons.append(again_btn)
 	var skip_btn: Button = _button(vb, tr("Skip tutorial"), func() -> void:
 		close_menu()
 		var tut := _tutorial()
@@ -277,6 +286,10 @@ func open_menu() -> void:
 	var fb: Button = _menu.find_child("FilmBtn", true, false) as Button  # [v11film]
 	if fb:
 		fb.visible = Intro.rewatch_offered(get_parent())
+	var ab: Button = _menu.find_child("AgainBtn", true, false) as Button  # [look-back]
+	if ab:
+		ab.visible = LookBack.can_watch_again(get_parent())
+		ab.text = LookBack.again_text()
 	LateMenu.refresh(self)  # [late] show Garden Mode / Ark Bridge once they are open
 	_link_focus()
 	_fit()
