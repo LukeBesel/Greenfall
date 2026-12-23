@@ -2046,10 +2046,28 @@ func _do_far_job(p: Patch, hp: HubPurpose) -> bool:
 	if spot.is_empty():
 		return true
 	var at: Vector3 = spot["pos"]
+	var away: float = p.global_position.distance_to(at)
 	if at != _job_at:
 		_job_at = at
 		_job_t = _now()
-	var away: float = p.global_position.distance_to(at)
+		_job_best = away
+		_job_near_t = _now()
+		_job_path.clear()
+	var near: float = 3.2 if spot.has("dock") else 2.2  # how close E reaches it
+	if away < _job_best - 1.0:
+		_job_best = away
+		_job_near_t = _now()
+	elif away > near and _now() - _job_near_t > 10.0:  # a deck or a building in between: look for the way round
+		_job_near_t = _now()
+		_job_best = away
+		_job_path = WalkJourney._plan_path(world.get("orbit") as SliceOrbit, p, at)
+	while not _job_path.is_empty() and _job_path[0].distance_to(p.global_position) < 0.9:
+		_job_path.pop_front()
+		_job_near_t = _now()
+	if not _job_path.is_empty() and away > near:
+		_set_task("far_job")
+		_go_raw(p, _job_path[0], 0.3)
+		return true
 	if away > 12.0:
 		_set_task("far_job")
 		_go(p, at, 1.5)
@@ -2058,11 +2076,11 @@ func _do_far_job(p: Patch, hp: HubPurpose) -> bool:
 		_focus_hex = int(spot["hex"])
 		_skip_hex.erase(_focus_hex)
 		return false
-	if away > 2.2 and _now() - _job_t < 240.0:
+	if away > near and _now() - _job_t < 240.0:
 		_set_task("far_job")
 		_go(p, at, 1.0)
 		return true
-	if away > 2.2:
+	if away > near:
 		print("[arc] %.1f min  job spot not reached, %.1f m away: used anyway" % [_now() / 60.0, away])
 	hp.jobs.call("use_focus")
 	return true
@@ -2070,6 +2088,9 @@ func _do_far_job(p: Patch, hp: HubPurpose) -> bool:
 
 var _job_at := Vector3.ZERO
 var _job_t: float = 0.0
+var _job_best: float = 0.0
+var _job_near_t: float = 0.0
+var _job_path: Array[Vector3] = []
 
 
 ## [v6pace] The station's "repair an outpost" step: clear the outpost's hex, walk up, repair (E).
