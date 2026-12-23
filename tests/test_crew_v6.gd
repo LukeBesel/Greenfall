@@ -361,6 +361,42 @@ func test_the_wave_uses_the_clear_side_of_the_view_without_moving_the_camera() -
 	assert_gt(bay.rollout_direction(lumi).x, 0.5, "a tight view leaves one visible side")
 
 
+## Lucas, 23 Dec: eight robots left the Bot Bay in a few seconds. That was the test player building
+## past the Bay's minute. With endless money and a try every second, a Bay still makes one a minute.
+func test_a_bay_makes_at_most_one_robot_a_minute_however_rich_and_eager() -> void:
+	var old := [GameState.flags, GameState.stats, GameState.currencies]
+	GameState.flags = {"bench_tier": 2, "research": {"done": [Research.robot_requirement("scoopie")]}}
+	GameState.stats = {}
+	GameState.currencies = {"cubes": BigNum.from_float(1e12), "parts": BigNum.from_float(1e9)}
+	var crew: SphereCrew = _world().crew
+	var yard := RolloutYard.new()
+	add_child_autofree(yard)
+	var fleet := SphereFleet.new()
+	yard.fleet = fleet
+	fleet.world = yard
+	fleet.crew = crew
+	yard.add_child(fleet)
+	fleet.set_process(false)
+	var bay := BotBay.new()
+	yard.add_child(bay)
+	bay.setup(yard)
+	bay.global_position = crew.focus.global_position
+	_home_crew(yard, crew)
+	var made: Array[int] = []
+	for second: int in 190:
+		var n := fleet.count("scoopie")
+		AutoplayBot.hire(fleet, bay, "scoopie")
+		if fleet.count("scoopie") > n:
+			made.append(second)
+		fleet.advance_orders(1.0)
+	assert_eq(made.size(), 3, "three robots in just over three minutes, at %s s" % [made])
+	for i: int in range(1, made.size()):
+		assert_gte(made[i] - made[i - 1], 60, "a full minute apart")
+	GameState.flags = old[0]
+	GameState.stats = old[1]
+	GameState.currencies = old[2]
+
+
 func test_paid_bay_waits_for_release_and_survives_continue(full: bool = use_parameters([false, true])) -> void:
 	var old := [GameState.flags, GameState.stats, GameState.currencies]
 	GameState.flags = {"bench_tier": 2, "research": {"done": [Research.robot_requirement("scoopie")]}}
