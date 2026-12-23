@@ -15,7 +15,8 @@ rm -rf "$src" "$out/mac" "$out/home" "$out"/Greenfall-* "$out/SHA256SUMS.txt"; m
 if [ -z "${ID:-}" ]; then git -C "$repo" archive HEAD | tar -x -C "$src"; else cp -R "$repo/." "$src"; fi
 # Importing from nothing takes minutes: start from this folder's imported files, Godot redoes what changed.
 [ -d "$src/.godot" ] || [ ! -d "$repo/.godot" ] || cp -R "$repo/.godot" "$src/.godot"
-"$godot" --headless --path "$src" --import > "$out/import.log" 2>&1 || true
+# The import can crash part of the way (seen once, 22 Dec 2026); what is done stays done, so go on.
+for try in 1 2 3; do "$godot" --headless --path "$src" --import > "$out/import.log" 2>&1 && break; [ $try -lt 3 ] || { echo "FAIL: the import crashed three times"; exit 1; }; done
 
 bash "$src/tools/check_export.sh" "$godot" "$out/mac"
 mv "$out/mac/Greenfall.zip" "$out/Greenfall-mac-$id.zip"

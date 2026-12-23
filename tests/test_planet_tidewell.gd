@@ -14,7 +14,7 @@ class FakeWorld:
 
 
 func _kind() -> Dictionary:
-	return (Economy.read_json("res://data/planets.json") as Dictionary).get("tidewell", {})
+	return PlanetFiles.planets().get("tidewell", {})
 
 
 func _types() -> Array:

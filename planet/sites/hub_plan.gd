@@ -30,7 +30,7 @@ static var _mods_for: String = "?"
 
 static func planet_data(planet: String) -> Dictionary:
 	if _data.is_empty():
-		_data = Economy.read_json("res://data/planets.json")
+		_data = PlanetFiles.planets()
 	var d: Variant = _data.get(planet, {})
 	return d if d is Dictionary else {}
 
