@@ -447,3 +447,164 @@ func test_a_remembered_page_that_is_gone_falls_back() -> void:
 		_nothing_up("remembered " + str(bad))
 	GameState.flags = flags
 	GameState.stats = stats
+
+
+# --- Machine screens, photo mode, Garden Mode ---------------------------------------------------------
+
+func test_g_at_the_workbench_pins_and_opens_no_goals() -> void:
+	await _close_all()
+	_everything()
+	var so := _so()
+	var spot := _lumi().global_position
+	_lumi().global_position = so.bench_position()
+	await get_tree().physics_frame
+	so.open_upgrades()
+	if not _world.upgrades.is_open:  # the first use mends the bench
+		var t0 := Time.get_ticks_msec()
+		while (_world.get("camp") as Camp).repairing and Time.get_ticks_msec() - t0 < 30000:
+			await get_tree().physics_frame
+		so.open_upgrades()
+	assert_true(_world.upgrades.is_open, "the workbench is open")
+	for a: String in ["open_goals", "open_juno"]:
+		await _tap(a)
+		assert_true(_world.upgrades.is_open, "%s: the workbench stays" % a)
+		assert_false(_hub().is_open or (_hub()._goals() as GoalsPanel).expanded, "%s opens nothing over the workbench" % a)
+	await _tap("open_globe")
+	assert_false(_world.upgrades.is_open, "Tab shuts the workbench")
+	await _ticks(10)
+	_lumi().global_position = spot
+	_nothing_up("after the workbench")
+
+
+func test_photo_mode_from_juno_and_back() -> void:
+	await _close_all()
+	_everything()
+	var built: Variant = GameState.world.get("yard_builds")
+	YardBuilds.mark_built(CameraBot.ID)
+	var photo := _world.get("photo") as PhotoMode
+	for from: String in ["goals", "upgrades", "map", "robots"]:
+		assert_true(_hub().open(from), from)
+		await _ticks(3)
+		assert_true(_hub()._tabs["photo"].visible, "the Photo tab shows")
+		await _click(_hub()._tabs["photo"])
+		await _ticks(6)
+		assert_true(photo.is_open, "from %s: photo mode is up" % from)
+		assert_false(_hub().is_open, from)
+		for a: String in ["open_goals", "open_globe"]:
+			await _tap(a)
+			assert_true(photo.is_open, "%s leaves photo mode alone" % a)
+			assert_false(_hub().is_open or _so().layers.survey.is_open, "%s opens nothing over photo mode" % a)
+		await _tap("open_juno")
+		await _ticks(10)
+		assert_false(photo.is_open, "from %s: Juno's button ends photo mode" % from)
+		_nothing_up("photo from " + from)
+		assert_eq(_so().cam.view, "follow", from)
+	if built == null:
+		GameState.world.erase("yard_builds")
+	else:
+		GameState.world["yard_builds"] = built
+
+
+func test_garden_mode_from_juno_and_back() -> void:
+	await _close_all()
+	_everything()
+	var level: Variant = GameState.world.get("hub_level", 1)
+	GameState.world["hub_level"] = 5
+	var late := LateDirector.of(_world)
+	if late == null or late.placer == null:
+		pass_test("no Garden Mode on this globe")
+		GameState.world["hub_level"] = level
+		return
+	for from: String in ["goals", "upgrades", "map", "robots"]:
+		assert_true(_hub().open(from), from)
+		await _ticks(3)
+		assert_true(_hub()._tabs["garden"].visible, "the Garden tab shows")
+		await _click(_hub()._tabs["garden"])
+		await _ticks(6)
+		if not late.placer.is_open:
+			gut.p("Garden Mode did not open from %s" % from)
+			_nothing_up("garden refused, from " + from)
+			continue
+		assert_false(_hub().is_open, from)
+		for a: String in ["open_goals", "open_globe"]:
+			await _tap(a)
+			assert_true(late.placer.is_open, "%s leaves Garden Mode alone" % a)
+			assert_false(_hub().is_open or _so().layers.survey.is_open, "%s opens nothing over Garden Mode" % a)
+		await _tap("pause")
+		await _ticks(10)
+		assert_false(late.placer.is_open, "from %s: Esc ends Garden Mode" % from)
+		assert_false((_world.get("pause_menu") as PauseMenu).is_open, "from %s: and opens no pause menu in the same press" % from)
+		_nothing_up("garden from %s, Esc" % from)
+		assert_true(late.open_garden(), from)
+		await _ticks(4)
+		await _tap("open_juno")
+		await _ticks(10)
+		assert_false(late.placer.is_open, "from %s: Juno's button ends Garden Mode" % from)
+		assert_false(_hub().is_open, "from %s: and does not open Juno in the same press" % from)
+		_nothing_up("garden from " + from)
+	GameState.world["hub_level"] = level
+
+
+func test_nothing_opens_in_the_air() -> void:
+	await _close_all()
+	_everything()
+	_world.set("launching", true)
+	for a: String in ["open_juno", "open_goals"]:
+		await _tap(a)
+		assert_false(_hub().is_open or (_hub()._goals() as GoalsPanel).expanded, "%s during a launch" % a)
+	_world.set("launching", false)
+	await _ticks(4)
+	_nothing_up("after the launch")
+
+
+# --- The map's numbers -----------------------------------------------------------------------------------
+
+func test_the_map_counts_what_is_really_left_after_cleaning_and_a_load() -> void:
+	await _close_all()
+	var so := _so()
+	var map := so.layers.survey
+	var sm: SiteManager = so.globe.site_manager
+	var cells: SphereCells = sm.cells
+	var before: Vector2i = sm.live_counts()
+	var all: bool = sm.all_regions_count()
+	var cleaned: Array[int] = []
+	for ci: int in sm._reg_cells:
+		if cleaned.size() >= 7:
+			break
+		if cells.is_dirty(ci) and sm.counts_for_pct(ci, all) and ci not in cleaned:
+			cleaned.append(ci)
+	assert_eq(cleaned.size(), 7, "seven dirty hexes to clean")
+	var saved := cells.to_dict()
+	for ci: int in cleaned:
+		cells.set_junk(ci, 0.0)
+	var after: Vector2i = sm.live_counts()
+	assert_eq(after, sm.planet_counts(), "the kept count is the real one")
+	assert_eq(after.x, before.x + 7)
+	await _tap("open_globe")
+	assert_true(map.is_open)
+	map._find_btn.grab_focus()
+	await _ticks(4)
+	assert_string_contains(map._world_left.text, GlobeView._num(after.y - after.x))
+	assert_string_contains(map._world_pct.text, HUD.fmt_small_pct(100.0 * after.x / after.y))
+	assert_almost_eq(float(so.sites.planet_fraction()), float(after.x) / float(after.y), 0.0001, "the HUD's planet share is the same")
+	# A load puts the cells back as saved: the map follows.
+	var now := cells.to_dict()
+	assert_true(cells.apply_dict(saved))
+	for k: int in 70:
+		await get_tree().process_frame
+	assert_eq(sm.live_counts(), before, "the saved state counts as before")
+	assert_string_contains(map._world_left.text, GlobeView._num(before.y - before.x), "the open map follows")
+	assert_true(cells.apply_dict(now))
+	for k: int in 70:
+		await get_tree().process_frame
+	assert_string_contains(map._world_left.text, GlobeView._num(after.y - after.x))
+	# Juno over the map (Tab, then J), then Tab again.
+	GameState.flags["juno_page"] = "codex"  # (on the robots' page Tab is the next job)
+	await _tap("open_juno")
+	assert_true(_hub().is_open and not map.is_open, "J over the map goes on to Juno")
+	await _tap("open_globe")
+	assert_true(map.is_open and _hub().page == "map", "Tab under Juno is his Map tab")
+	assert_string_contains(map._world_left.text, GlobeView._num(after.y - after.x))
+	await _tap("open_globe")
+	_nothing_up("Tab shuts the map")
+	assert_true(cells.apply_dict(saved))
