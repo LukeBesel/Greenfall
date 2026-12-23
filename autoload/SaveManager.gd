@@ -695,6 +695,42 @@ static func read_world(path: String) -> Dictionary:
 	return _read_copy(path, true)
 
 
+## read_world() without the globe ("orbit" is missing): flags, stats, money and receipts, for a caller
+## that asks only for those. A finished planet is 15 to 25 MB of JSON and takes up to a second to
+## read, all of it but 50 KB the globe. The keys are sorted, so the globe lies between a short head and
+## a short tail, and a compressed file is unpacked in blocks: only the two ends are. Anything out of
+## the ordinary (a .tmp beside it, an old layout, a damaged file) is read whole, as before.
+const END_BYTES: int = 1 << 20
+
+
+static func read_world_head(path: String) -> Dictionary:
+	if FileAccess.file_exists(path + ".tmp") or not whole_file(path):
+		return read_world(path)
+	var f := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+	if f == null or f.get_length() <= 2 * END_BYTES:
+		return read_world(path)
+	var head := f.get_buffer(END_BYTES)
+	f.seek(f.get_length() - END_BYTES)
+	var tail := f.get_buffer(END_BYTES)
+	while not head.is_empty() and head[-1] >= 0x80:  # never half a letter
+		head.resize(head.size() - 1)
+	var from := 0
+	while from < tail.size() and tail[from] >= 0x80:
+		from += 1
+	var a := head.get_string_from_utf8()
+	var b := tail.slice(from).get_string_from_utf8()
+	var i := a.find(',"orbit":{')
+	var j := b.rfind('},"parts":[')
+	var json := JSON.new()
+	if i < 0 or j < 0 or json.parse(a.left(i) + b.substr(j + 1)) != OK or not json.data is Dictionary:
+		return read_world(path)
+	var d: Dictionary = json.data
+	if not (d.get("stats") is Dictionary and d.get("flags") is Dictionary and _number(d.get("version"))) or not well_formed(d):
+		return read_world(path)
+	mend(d)
+	return d
+
+
 static func _read_copy(path: String, world: bool) -> Dictionary:
 	if not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".tmp"):
 		return {}
