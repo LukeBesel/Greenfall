@@ -213,7 +213,10 @@ void fragment() {
 	}
 	vec3 clean = vec3(0.0);
 	vec3 grass = vec3(0.0);
-	if (!thrift || dirty < 0.999) {  // under a full cover of dirt neither shows
+	// Under a full cover of dirt neither shows. The cover ends sharply at a hex edge near Lumi: a pixel
+	// beside that edge reads them too, or its neighbour would not know how finely to read.
+	float seen = dirty - fwidth(dirty);
+	if (!thrift || seen < 0.999) {
 		clean = mix(tri(tex_clean, p, w), tri(tex_dirt, p * 0.7, w), 0.45) * vec3(0.33, 0.305, 0.285) * tint_clean;
 		grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
 	}

@@ -126,7 +126,17 @@ func test_the_sides_left_out_of_the_ground_were_worth_next_to_nothing() -> void:
 	assert_gt(left_out, 700, "about one side in three is not read")
 
 
-## Junk between 20 and 26 m is drawn with its far shape on Low. Hysteresis stays: what is near stays near
+## A texture read beside a pixel that skips it has no width to go by, which can draw a line where the
+## dirt ends. The change of the cover from pixel to pixel has to be asked for outside the branch.
+func test_the_edge_of_the_dirt_is_read_on_both_sides() -> void:
+	var code: String = (load("res://planet/sphere/sphere_ground.gdshader") as Shader).code
+	var asks: int = code.find("float seen = dirty - fwidth(dirty);")
+	assert_gt(asks, 0)
+	assert_gt(code.find("if (!thrift || seen < 0.999) {"), asks)
+	assert_false(code.contains("dirty < 0.999"))
+
+
+## Junk between 23 and 26 m is drawn with its far shape on Low. Hysteresis stays: what is near stays near
 ## a few metres longer.
 func test_the_ring_of_full_junk_is_smaller_on_low_only() -> void:
 	assert_eq(JunkLod.NEAR_RADIUS.slice(1), [32.0, 32.0, 44.0] as Array[float])
