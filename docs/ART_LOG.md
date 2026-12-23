@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Fetch both team branches. Check for returned work and review space. If the queue is full, finish the antenna test on the four specialist helpers. Otherwise fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507.
+**Next step** — Fetch both team branches. Fix any returned items first. Below ten waiting, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. If full, check the 51–53 façade at dusk across the Low and far transitions.
 
 ## Art handoff · after slot 53
 
@@ -23,6 +23,10 @@ I inspected [all 27 litter pieces](bakeoff/codex/production/import53_litter.jpg)
 **Remaining** — After 54–57, work through young and grown vegetation, the remaining stations, ground materials and decals, then icons from the approved models. Check each against the game camera before submitting. The [source index](bakeoff/codex/checkpoint/README.md) links to the working files.
 
 ## Laptop meshes · slots 38–45
+
+**Specialist antenna · 41M–44M** — The old 20 mm down, 40 mm back placement alone could still catch the bucket. At the same offset the new test used a uniform 1.25 scale on the complete antenna and beacon. The [dip and return](bakeoff/codex/production/crew53_arm.jpg) compare Near on the left with Mid on the right. The [side views](bakeoff/codex/production/crew53_travel.jpg) show the hardware at the throw. Keep the shift on these four jobs only. Scoopie folds its own antenna.
+
+**Low crowd check** — The [first row](bakeoff/codex/production/crew53_cap.jpg) shows the Low limit of two detailed workers in a four-worker test. The outside two dropped to their distant silhouettes even this close. The lower row shows the same four at Mid in a private rig. The lead owns the switch. The [mounting notes](bakeoff/codex/checkpoint/mid/README.md) include the socket, the test coverage and the Skimmer clearance.
 
 **Helmet check · 39M–45M** — On a themed worker, retain `ThemeFitting` and its enamel. Put the light rim on the same helmet parent as the eyes. The [mounting notes](bakeoff/codex/checkpoint/mid/README.md) include the two land offsets. In a separate Godot test, seven jobs × four finishes × six fittings retained their themed guards through the face mesh switch and restore. Open, happy, focus and sleepy selected the expected mesh for each eye in all 168 combinations.
 
@@ -80,7 +84,7 @@ Restored / Salvage / Modern / Hover go from 10,532 / 11,002 / 11,208 / 13,556 to
 
 Seedling is green. The paired Verdance frames show Near at left and Mid at right, except for the detail sheet where each Near row sits above its Mid match. Look for the split leaves, light rim, recessed hopper and three metal bands. I checked both drives and the lift from the 7.25 m chase camera, plus close and distance views. The fifth side on the lower chute matters. A four-sided trial caught the linkage. The revised chute cleared all 2,441 sampled lift angles.
 
-With 39M and its 520 mm face, Restored / Salvage / Modern / Hover go from 10,482 / 11,032 / 11,130 / 13,290 to **2,392 / 2,456 / 2,626 / 2,690** active triangles, averaging 2,541. The highest two finishes exceed the approximate 2,500 target to retain the moving drives and hopper outline. Fresh import and validation passed. The private comparison shifts the entire antenna under the head 20 mm down and 40 mm back on both detail levels. Please keep this clearance when integrating these four specialist land jobs.
+With 39M and its 520 mm face, Restored / Salvage / Modern / Hover go from 10,482 / 11,032 / 11,130 / 13,290 to **2,392 / 2,456 / 2,626 / 2,690** active triangles, averaging 2,541. The highest two finishes exceed the approximate 2,500 target to retain the moving drives and hopper outline. Fresh import and validation passed. For the four specialist land jobs use the updated antenna placement and scale from the [motion check](bakeoff/codex/checkpoint/mid/README.md).
 
 Each worker reuses the 2048 × 2048 crew colour, normal and ORM maps. The middle meshes are optional supplements. All previously approved full and distant models stay available.
 
