@@ -19,6 +19,7 @@ extends Node
 ##   --ui-audit-still[=/abs/picture.jpg]   with it: the world is never drawn at all, not even while loading;
 ##                                         the picture (or flat grey) stands behind the screens. By far the
 ##                                         fastest way to look at menus on a machine without a graphics card
+##   --ui-audit-ring                       title screen: the focus ring shows, as with keys or a controller
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
 ## seen in several configurations is printed once with how many and the first few.
@@ -1074,6 +1075,8 @@ func _run_title() -> void:
 			continue
 		var ui: Control = mm.get("_ui") as Control
 		if _want("title"):
+			if DevHooks.has("ui-audit-ring") and UIFeel.get_feel():
+				UIFeel.get_feel().pointer = false  # as with keys or a controller: the focus shows
 			await _each_size("title", func(cfg: String) -> void: _audit(cfg, "title", [ui]))
 		if _want("profiles"):
 			await _profiles_pass(mm)

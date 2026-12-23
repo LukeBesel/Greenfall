@@ -50,7 +50,7 @@ const Scoop := preload("res://ui/loading_scoop.gd")
 const Flight := preload("res://ui/loading_flight.gd")
 ## [opening] Title, status line and progress bar (warm white on the golden-hour picture).
 const INK := Color(0.96, 0.92, 0.85)
-const BAR_BED := Color(0.012, 0.04, 0.06)  # the empty bar and the shadow under the words
+const BAR_BED := Color(0.012, 0.04, 0.06)  # the shadow under the words
 ## [loader2] Hand-over fades (seconds, eased): in over the title's own 0.45 s fade to black (or
 ## over the boot splash's colour at start-up), out to what is under the cover: the film's black
 ## on a new game (its first shot then fades in from black), the world on Continue, the title.
@@ -706,7 +706,7 @@ func _draw_bar() -> void:
 	var by: float = ty + 86.0 * k
 	var bx: float = (sz.x - bw) * 0.5
 	var hh: float = maxf(3.0, 4.0 * k)
-	c.draw_rect(Rect2(bx, by, bw, hh), Color(BAR_BED, 0.6))
+	c.draw_rect(Rect2(bx, by, bw, hh), Color(UITheme.ICE, 0.2))
 	if shown > 0.001:
 		c.draw_rect(Rect2(bx, by, bw * clampf(shown, 0.0, 1.0), hh), UITheme.ICE)
 	Scoop.draw(c, Vector2(bx, by), bw, k, shown, _orbit_a, Settings.reduced_motion)
@@ -755,7 +755,7 @@ func _draw_flight(c: Control) -> void:
 	_flight_line(c, face, anchor, flight_destination, 62 * k, INK, available)
 	var start := anchor + Vector2(0, 27) * k
 	var bar := Vector2(330.0, 4.0) * k
-	c.draw_rect(Rect2(start, bar), Color(BAR_BED, 0.6))
+	c.draw_rect(Rect2(start, bar), Color(UITheme.ICE, 0.2))
 	c.draw_rect(Rect2(start, Vector2(bar.x * clampf(shown, 0, 1), bar.y)), UITheme.ICE)
 	var line := status_line(_status.text, shown, _stage == 4)
 	_shaded(c, small, start + Vector2(0, 34) * k, line, flight_text_size(small, line, 17 * k, available), Color(CREAM, 0.95))
