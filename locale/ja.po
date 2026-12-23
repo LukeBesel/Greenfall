@@ -16075,179 +16075,179 @@ msgstr "特殊モジュール"
 
 #: data/planet_words.json:all
 msgid "First Green Ground"
-msgstr ""
+msgstr "はじめての緑"
 
 #: data/planet_words.json:all
 msgid "25 Thriving hexes anywhere on this planet."
-msgstr ""
+msgstr "この惑星のどこかで繁栄ヘックス25個。"
 
 #: data/planet_words.json:all
 msgid "Reach 25 Thriving hexes across one planet."
-msgstr ""
+msgstr "ひとつの惑星で繁栄ヘックスを25個にする。"
 
 #: data/planet_words.json:all
 msgid "Sell bales at the scale."
-msgstr ""
+msgstr "はかりでベールを売ろう。"
 
 #: data/planet_words.json:all
 msgid "Clean new hexes for Parts, and sell bales."
-msgstr ""
+msgstr "新しいヘックスを片付けてパーツを手に入れ、ベールを売ろう。"
 
 #: data/planet_words.json:all
 msgid "Scoop metal for Parts, and sell bales."
-msgstr ""
+msgstr "金属を集めてパーツを入手し、ベールを売ろう。"
 
 #: data/planet_words.json:all
 msgid "Press bales. Your Haul Bug sells them."
-msgstr ""
+msgstr "ベールを作ろう。Haul Bugが売ってくれるよ。"
 
 #: data/planet_words.json:all
 msgid "Build the Request Board for paid jobs."
-msgstr ""
+msgstr "依頼ボードを作って、報酬のある仕事を受けよう。"
 
 #: data/planet_words.json:all
 msgid "Claim paid jobs. Sort Pure bales with the press."
-msgstr ""
+msgstr "報酬のある依頼をこなそう。プレスでピュアベールを作れる。"
 
 #: data/planet_words.json:all
 msgid "The most gain for its price."
-msgstr ""
+msgstr "値段に対していちばん効果が大きい。"
 
 #: data/planet_words.json:all
 msgid "Perfect! {interact} to pick up. Finish selling for +%d."
-msgstr ""
+msgstr "パーフェクト！{interact}で拾おう。売り終えたら+%d。"
 
 #: data/planet_words.json:all
 msgid "Press {cube} on the check. One Perfect adds %d after %d sales."
-msgstr ""
+msgstr "チェックで{cube}。パーフェクトなら%d加算。受け取りは%d個売った後。"
 
 #: data/planet_words.json:all
 msgid "Perfect! {cube} to bale. Sell one more for +%d."
-msgstr ""
+msgstr "パーフェクト！{cube}で圧縮。あと1個売れば+%d。"
 
 #: data/planet_words.json:all
 msgid "Perfect! {cube} to bale. Finish selling for +%d."
-msgstr ""
+msgstr "パーフェクト！{cube}で圧縮。売り終えたら+%d。"
 
 #: data/planet_words.json:all
 msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
-msgstr ""
+msgstr "収納がいっぱいになると自動でベールを作る。自分で作ったパーフェクトベールのほうが、価値は高い。"
 
 #: data/planet_words.json:all
 msgid "Lumi powers the coils. Toss in a bale to get paid."
-msgstr ""
+msgstr "Lumiがコイルに電力を送る。ベールを入れて報酬をもらおう。"
 
 #: data/planet_words.json:all
 msgid "Two coils burn bales faster and pay more."
-msgstr ""
+msgstr "2つのコイルでベールを速く燃やし、もっと稼げる。"
 
 #: data/planet_words.json:all
 msgid "A hotter chamber gets more from each bale."
-msgstr ""
+msgstr "高温で燃やすと、ベール1個からもっと多くを取り出せる。"
 
 #: data/planet_words.json:all
 msgid "A fusion core gets the most from each bale."
-msgstr ""
+msgstr "核融合コアで、ベール1個から最大限に取り出す。"
 
 #: data/planet_words.json:all
 msgid "Dump trash here to pay for a bigger chest."
-msgstr ""
+msgstr "ここにゴミを入れて稼ぎ、収納を大きくしよう。"
 
 #: data/planet_words.json:all
 msgid "Start small, Lumi. Every load in the bin pays."
-msgstr ""
+msgstr "小さく始めよう、Lumi。ゴミ箱に入れるたびに報酬がもらえるよ。"
 
 #: data/planet_words.json:all
 msgid "Empty your chest at the bin to get paid."
-msgstr ""
+msgstr "ゴミ箱で収納を空にして報酬をもらおう。"
 
 #: data/planet_words.json:all
 msgid "Carry bales to the scale by the bin. Three of them pay well."
-msgstr ""
+msgstr "ベールをゴミ箱のそばのはかりへ運んで。3個あればいい稼ぎになるよ。"
 
 #: data/planet_words.json:all
 msgid "Claim your pay at the workbench. Open Requests."
-msgstr ""
+msgstr "作業台の「依頼」で報酬を受け取ろう。"
 
 #: data/planet_words.json:all
 msgid "Request for pay"
-msgstr ""
+msgstr "報酬のある依頼"
 
 #: data/planet_words.json:all
 msgid "Waiting for money and Parts."
-msgstr ""
+msgstr "お金とパーツを待っている。"
 
 #: data/planet_words.json:all
 msgid "Earn 1,000 in total from what you sell."
-msgstr ""
+msgstr "売り上げで合計1,000稼ぐ。"
 
 #: data/planet_words.json:all
 msgid "Earn 100,000 in total from what you sell."
-msgstr ""
+msgstr "売り上げで合計100,000稼ぐ。"
 
 #: data/planet_words.json:all
 msgid "Earn 1,000,000 in total from what you sell."
-msgstr ""
+msgstr "売り上げで合計1,000,000稼ぐ。"
 
 #: data/planet_words.json:all
 msgid "Every piece you pick up is one less on this planet."
-msgstr ""
+msgstr "ひとつ拾うたびに、この惑星のゴミがひとつ減る。"
 
 #: data/planet_words.json:all
 msgid "The bin pays for every load of trash."
-msgstr ""
+msgstr "ゴミ箱は、ゴミを入れるたびに報酬をくれる。"
 
 #: data/planet_words.json:all
 msgid "The scale weighs your bale, recycles it and pays you."
-msgstr ""
+msgstr "はかりがベールを量ってリサイクルし、報酬をくれる。"
 
 #: data/planet_words.json:all
 msgid "Big trash is worth the most. It takes strong arms."
-msgstr ""
+msgstr "大きなゴミほど価値が高い。持ち上げるには強い腕がいる。"
 
 #: data/planet_words.json:all
 msgid "Big machines cost a great deal."
-msgstr ""
+msgstr "大きな機械は、とても高い。"
 
 #: data/planet_words.json:all
 msgid "Your robots turn trash into income while you do other things."
-msgstr ""
+msgstr "ほかのことをしている間も、ロボットがゴミを稼ぎに変えてくれる。"
 
 #: data/planet_words.json:all
 msgid "Every strong base keeps its part of the planet clean."
-msgstr ""
+msgstr "強い基地は、それぞれ惑星の受け持ちの場所をきれいに保つ。"
 
 #: data/planet_words.json:all
 msgid "A scrap beetle. Toss some scrap at it for a reward, or just walk away."
-msgstr ""
+msgstr "ゴミ虫だ。ゴミを投げれば報酬が手に入るよ。そのまま離れてもいい。"
 
 #: data/planet_words.json:all
 msgid "Start automatic orders at any Bot Bay on this planet."
-msgstr ""
+msgstr "この惑星のどのボットベイでも自動製造を始められるよ。"
 
 #: data/planet_words.json:all
 msgid "{robot} is working. The first new robot here in three hundred years."
-msgstr ""
+msgstr "{robot} が働いている。ここで三百年ぶりの、新しいロボット。"
 
 #: data/planet_words.json:all
 msgid "Every planet has its own colours under the trash. Let's see what these are."
-msgstr ""
+msgstr "どの惑星にも、ゴミの下に自分の色がある。ここの色を見てみよう。"
 
 #: data/planet_words.json:ochre
 msgid "Shade Yard"
-msgstr ""
+msgstr "日かげヤード"
 
 #: data/planet_words.json:tidewell
 msgid "Harbour Yard"
-msgstr ""
+msgstr "みなとヤード"
 
 #: data/planet_words.json:rime
 msgid "Thaw Yard"
-msgstr ""
+msgstr "雪どけヤード"
 
 #: data/planet_words.json:anvil
 msgid "Forge Yard"
-msgstr ""
+msgstr "かじ場ヤード"
 
 #: data/planets.json:verdance.hubs[landing_yard].name
 msgid "Landing Yard"

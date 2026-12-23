@@ -16104,179 +16104,179 @@ msgstr "Module spécial"
 
 #: data/planet_words.json:all
 msgid "First Green Ground"
-msgstr ""
+msgstr "Première verdure"
 
 #: data/planet_words.json:all
 msgid "25 Thriving hexes anywhere on this planet."
-msgstr ""
+msgstr "25 hexagones florissants n'importe où sur cette planète."
 
 #: data/planet_words.json:all
 msgid "Reach 25 Thriving hexes across one planet."
-msgstr ""
+msgstr "Atteins 25 hexagones florissants sur une planète."
 
 #: data/planet_words.json:all
 msgid "Sell bales at the scale."
-msgstr ""
+msgstr "Vends des balles à la balance."
 
 #: data/planet_words.json:all
 msgid "Clean new hexes for Parts, and sell bales."
-msgstr ""
+msgstr "Nettoie de nouveaux hexagones pour obtenir des pièces, et vends des balles."
 
 #: data/planet_words.json:all
 msgid "Scoop metal for Parts, and sell bales."
-msgstr ""
+msgstr "Ramasse du métal pour les pièces, et vends des balles."
 
 #: data/planet_words.json:all
 msgid "Press bales. Your Haul Bug sells them."
-msgstr ""
+msgstr "Presse des balles. Ton Haul Bug les vend."
 
 #: data/planet_words.json:all
 msgid "Build the Request Board for paid jobs."
-msgstr ""
+msgstr "Construis le tableau des demandes pour des missions payées."
 
 #: data/planet_words.json:all
 msgid "Claim paid jobs. Sort Pure bales with the press."
-msgstr ""
+msgstr "Des missions payées. Trie les balles pures avec la presse."
 
 #: data/planet_words.json:all
 msgid "The most gain for its price."
-msgstr ""
+msgstr "Le plus grand gain pour son prix."
 
 #: data/planet_words.json:all
 msgid "Perfect! {interact} to pick up. Finish selling for +%d."
-msgstr ""
+msgstr "Parfait ! {interact} pour ramasser. Termine les ventes pour +%d."
 
 #: data/planet_words.json:all
 msgid "Press {cube} on the check. One Perfect adds %d after %d sales."
-msgstr ""
+msgstr "À la coche, appuie sur {cube}. Une balle parfaite ajoute %d après %d ventes."
 
 #: data/planet_words.json:all
 msgid "Perfect! {cube} to bale. Sell one more for +%d."
-msgstr ""
+msgstr "Parfait ! {cube} pour presser. Encore une vente pour +%d."
 
 #: data/planet_words.json:all
 msgid "Perfect! {cube} to bale. Finish selling for +%d."
-msgstr ""
+msgstr "Parfait ! {cube} pour presser. Termine les ventes pour +%d."
 
 #: data/planet_words.json:all
 msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
-msgstr ""
+msgstr "Presse une balle automatiquement quand le coffre est plein. Une balle parfaite faite à la main vaut quand même plus."
 
 #: data/planet_words.json:all
 msgid "Lumi powers the coils. Toss in a bale to get paid."
-msgstr ""
+msgstr "Lumi alimente les bobines. Jette une balle dedans pour être payé."
 
 #: data/planet_words.json:all
 msgid "Two coils burn bales faster and pay more."
-msgstr ""
+msgstr "Deux bobines brûlent les balles plus vite et rapportent plus."
 
 #: data/planet_words.json:all
 msgid "A hotter chamber gets more from each bale."
-msgstr ""
+msgstr "Plus de chaleur tire davantage de chaque balle."
 
 #: data/planet_words.json:all
 msgid "A fusion core gets the most from each bale."
-msgstr ""
+msgstr "Le cœur à fusion tire le maximum de chaque balle."
 
 #: data/planet_words.json:all
 msgid "Dump trash here to pay for a bigger chest."
-msgstr ""
+msgstr "Jette tes déchets ici pour payer un plus grand coffre."
 
 #: data/planet_words.json:all
 msgid "Start small, Lumi. Every load in the bin pays."
-msgstr ""
+msgstr "Commence petit, Lumi. Chaque chargement dans la poubelle rapporte."
 
 #: data/planet_words.json:all
 msgid "Empty your chest at the bin to get paid."
-msgstr ""
+msgstr "Vide ton coffre dans la poubelle pour être payé."
 
 #: data/planet_words.json:all
 msgid "Carry bales to the scale by the bin. Three of them pay well."
-msgstr ""
+msgstr "Porte des balles à la balance, près de la poubelle. Trois balles, ça rapporte bien."
 
 #: data/planet_words.json:all
 msgid "Claim your pay at the workbench. Open Requests."
-msgstr ""
+msgstr "Récupère ta paie dans Demandes à l'établi."
 
 #: data/planet_words.json:all
 msgid "Request for pay"
-msgstr ""
+msgstr "Demande payée"
 
 #: data/planet_words.json:all
 msgid "Waiting for money and Parts."
-msgstr ""
+msgstr "En attente d'argent et de pièces."
 
 #: data/planet_words.json:all
 msgid "Earn 1,000 in total from what you sell."
-msgstr ""
+msgstr "Gagne 1 000 au total avec tes ventes."
 
 #: data/planet_words.json:all
 msgid "Earn 100,000 in total from what you sell."
-msgstr ""
+msgstr "Gagne 100 000 au total avec tes ventes."
 
 #: data/planet_words.json:all
 msgid "Earn 1,000,000 in total from what you sell."
-msgstr ""
+msgstr "Gagne 1 000 000 au total avec tes ventes."
 
 #: data/planet_words.json:all
 msgid "Every piece you pick up is one less on this planet."
-msgstr ""
+msgstr "Chaque déchet ramassé, c'est un de moins sur cette planète."
 
 #: data/planet_words.json:all
 msgid "The bin pays for every load of trash."
-msgstr ""
+msgstr "La poubelle paie chaque chargement de déchets."
 
 #: data/planet_words.json:all
 msgid "The scale weighs your bale, recycles it and pays you."
-msgstr ""
+msgstr "La balance pèse ta balle, la recycle et te paie."
 
 #: data/planet_words.json:all
 msgid "Big trash is worth the most. It takes strong arms."
-msgstr ""
+msgstr "Les gros déchets valent le plus. Il faut des bras solides."
 
 #: data/planet_words.json:all
 msgid "Big machines cost a great deal."
-msgstr ""
+msgstr "Les grosses machines coûtent très cher."
 
 #: data/planet_words.json:all
 msgid "Your robots turn trash into income while you do other things."
-msgstr ""
+msgstr "Tes robots changent les déchets en revenus pendant que tu fais autre chose."
 
 #: data/planet_words.json:all
 msgid "Every strong base keeps its part of the planet clean."
-msgstr ""
+msgstr "Chaque base solide garde son coin de la planète propre."
 
 #: data/planet_words.json:all
 msgid "A scrap beetle. Toss some scrap at it for a reward, or just walk away."
-msgstr ""
+msgstr "Un scarabée ferrailleur. Lance-lui des déchets pour une récompense, ou passe ton chemin."
 
 #: data/planet_words.json:all
 msgid "Start automatic orders at any Bot Bay on this planet."
-msgstr ""
+msgstr "Lance les commandes automatiques dans la baie à robots de ton choix sur cette planète."
 
 #: data/planet_words.json:all
 msgid "{robot} is working. The first new robot here in three hundred years."
-msgstr ""
+msgstr "{robot} travaille. Le premier nouveau robot ici depuis trois cents ans."
 
 #: data/planet_words.json:all
 msgid "Every planet has its own colours under the trash. Let's see what these are."
-msgstr ""
+msgstr "Chaque planète a ses propres couleurs sous les déchets. Voyons celles d'ici."
 
 #: data/planet_words.json:ochre
 msgid "Shade Yard"
-msgstr ""
+msgstr "Cour ombragée"
 
 #: data/planet_words.json:tidewell
 msgid "Harbour Yard"
-msgstr ""
+msgstr "Cour du port"
 
 #: data/planet_words.json:rime
 msgid "Thaw Yard"
-msgstr ""
+msgstr "Cour du dégel"
 
 #: data/planet_words.json:anvil
 msgid "Forge Yard"
-msgstr ""
+msgstr "Cour de la forge"
 
 #: data/planets.json:verdance.hubs[landing_yard].name
 msgid "Landing Yard"

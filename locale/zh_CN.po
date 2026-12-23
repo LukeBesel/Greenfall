@@ -16075,179 +16075,179 @@ msgstr "特殊模块"
 
 #: data/planet_words.json:all
 msgid "First Green Ground"
-msgstr ""
+msgstr "第一片绿意"
 
 #: data/planet_words.json:all
 msgid "25 Thriving hexes anywhere on this planet."
-msgstr ""
+msgstr "这颗星球上任意地方的 25 个繁茂六角格。"
 
 #: data/planet_words.json:all
 msgid "Reach 25 Thriving hexes across one planet."
-msgstr ""
+msgstr "让一颗星球上的 25 个六角格达到繁茂。"
 
 #: data/planet_words.json:all
 msgid "Sell bales at the scale."
-msgstr ""
+msgstr "在磅秤上卖掉捆包。"
 
 #: data/planet_words.json:all
 msgid "Clean new hexes for Parts, and sell bales."
-msgstr ""
+msgstr "清理新的六角格获取零件，再卖掉捆包。"
 
 #: data/planet_words.json:all
 msgid "Scoop metal for Parts, and sell bales."
-msgstr ""
+msgstr "收集金属获取零件，再卖掉捆包。"
 
 #: data/planet_words.json:all
 msgid "Press bales. Your Haul Bug sells them."
-msgstr ""
+msgstr "压好捆包。Haul Bug 会卖掉它们。"
 
 #: data/planet_words.json:all
 msgid "Build the Request Board for paid jobs."
-msgstr ""
+msgstr "建造委托板，接有报酬的工作。"
 
 #: data/planet_words.json:all
 msgid "Claim paid jobs. Sort Pure bales with the press."
-msgstr ""
+msgstr "完成有报酬的委托。用压机压出纯净捆包。"
 
 #: data/planet_words.json:all
 msgid "The most gain for its price."
-msgstr ""
+msgstr "同样的价钱，提升最多。"
 
 #: data/planet_words.json:all
 msgid "Perfect! {interact} to pick up. Finish selling for +%d."
-msgstr ""
+msgstr "完美！按{interact}拿起。完成销售后额外获得%d。"
 
 #: data/planet_words.json:all
 msgid "Press {cube} on the check. One Perfect adds %d after %d sales."
-msgstr ""
+msgstr "出现对勾时按{cube}。做出一个完美捆包可多得%d，卖出%d个后领取。"
 
 #: data/planet_words.json:all
 msgid "Perfect! {cube} to bale. Sell one more for +%d."
-msgstr ""
+msgstr "完美！按{cube}打包。再卖一个，额外获得%d。"
 
 #: data/planet_words.json:all
 msgid "Perfect! {cube} to bale. Finish selling for +%d."
-msgstr ""
+msgstr "完美！按{cube}打包。完成销售后额外获得%d。"
 
 #: data/planet_words.json:all
 msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
-msgstr ""
+msgstr "胸舱装满时自动压成捆包。自己动手压出的完美捆包还是更值钱。"
 
 #: data/planet_words.json:all
 msgid "Lumi powers the coils. Toss in a bale to get paid."
-msgstr ""
+msgstr "Lumi 为线圈供能。扔进一个捆包就能拿到报酬。"
 
 #: data/planet_words.json:all
 msgid "Two coils burn bales faster and pay more."
-msgstr ""
+msgstr "双线圈烧捆包更快，赚得也更多。"
 
 #: data/planet_words.json:all
 msgid "A hotter chamber gets more from each bale."
-msgstr ""
+msgstr "炉膛更热，每个捆包的收获更多。"
 
 #: data/planet_words.json:all
 msgid "A fusion core gets the most from each bale."
-msgstr ""
+msgstr "聚变核心能让每个捆包的收获达到最多。"
 
 #: data/planet_words.json:all
 msgid "Dump trash here to pay for a bigger chest."
-msgstr ""
+msgstr "在这里倒垃圾赚钱，换个更大的胸舱。"
 
 #: data/planet_words.json:all
 msgid "Start small, Lumi. Every load in the bin pays."
-msgstr ""
+msgstr "从小事做起，Lumi。每倒一次垃圾都有报酬。"
 
 #: data/planet_words.json:all
 msgid "Empty your chest at the bin to get paid."
-msgstr ""
+msgstr "把胸舱里的垃圾倒进垃圾桶，领取报酬。"
 
 #: data/planet_words.json:all
 msgid "Carry bales to the scale by the bin. Three of them pay well."
-msgstr ""
+msgstr "把捆包搬到垃圾桶旁边的磅秤上。三个捆包就能赚不少。"
 
 #: data/planet_words.json:all
 msgid "Claim your pay at the workbench. Open Requests."
-msgstr ""
+msgstr "在工作台打开“委托”，领取报酬。"
 
 #: data/planet_words.json:all
 msgid "Request for pay"
-msgstr ""
+msgstr "有报酬的委托"
 
 #: data/planet_words.json:all
 msgid "Waiting for money and Parts."
-msgstr ""
+msgstr "等待资金和零件。"
 
 #: data/planet_words.json:all
 msgid "Earn 1,000 in total from what you sell."
-msgstr ""
+msgstr "靠卖东西总共赚到 1,000。"
 
 #: data/planet_words.json:all
 msgid "Earn 100,000 in total from what you sell."
-msgstr ""
+msgstr "靠卖东西总共赚到 100,000。"
 
 #: data/planet_words.json:all
 msgid "Earn 1,000,000 in total from what you sell."
-msgstr ""
+msgstr "靠卖东西总共赚到 1,000,000。"
 
 #: data/planet_words.json:all
 msgid "Every piece you pick up is one less on this planet."
-msgstr ""
+msgstr "你每捡起一件，这颗星球上的垃圾就少一件。"
 
 #: data/planet_words.json:all
 msgid "The bin pays for every load of trash."
-msgstr ""
+msgstr "每倒一次垃圾，垃圾桶都会付报酬。"
 
 #: data/planet_words.json:all
 msgid "The scale weighs your bale, recycles it and pays you."
-msgstr ""
+msgstr "磅秤会称出捆包的重量，把它回收，再付你报酬。"
 
 #: data/planet_words.json:all
 msgid "Big trash is worth the most. It takes strong arms."
-msgstr ""
+msgstr "大件垃圾最值钱。得有强壮的手臂才搬得动。"
 
 #: data/planet_words.json:all
 msgid "Big machines cost a great deal."
-msgstr ""
+msgstr "大机器要花很多钱。"
 
 #: data/planet_words.json:all
 msgid "Your robots turn trash into income while you do other things."
-msgstr ""
+msgstr "你忙别的事情时，机器人会把垃圾变成收入。"
 
 #: data/planet_words.json:all
 msgid "Every strong base keeps its part of the planet clean."
-msgstr ""
+msgstr "每一座强大的基地都能让星球的一片地方保持干净。"
 
 #: data/planet_words.json:all
 msgid "A scrap beetle. Toss some scrap at it for a reward, or just walk away."
-msgstr ""
+msgstr "一只垃圾甲虫。朝它扔垃圾能得到奖励，也可以直接走开。"
 
 #: data/planet_words.json:all
 msgid "Start automatic orders at any Bot Bay on this planet."
-msgstr ""
+msgstr "在这颗星球的任意机器人舱启动自动生产。"
 
 #: data/planet_words.json:all
 msgid "{robot} is working. The first new robot here in three hundred years."
-msgstr ""
+msgstr "{robot} 在干活了。三百年来这里的第一台新机器人。"
 
 #: data/planet_words.json:all
 msgid "Every planet has its own colours under the trash. Let's see what these are."
-msgstr ""
+msgstr "每颗星球在垃圾下都有自己的颜色。我们来看看这里是什么颜色。"
 
 #: data/planet_words.json:ochre
 msgid "Shade Yard"
-msgstr ""
+msgstr "遮阴基地"
 
 #: data/planet_words.json:tidewell
 msgid "Harbour Yard"
-msgstr ""
+msgstr "海港基地"
 
 #: data/planet_words.json:rime
 msgid "Thaw Yard"
-msgstr ""
+msgstr "融雪基地"
 
 #: data/planet_words.json:anvil
 msgid "Forge Yard"
-msgstr ""
+msgstr "锻造基地"
 
 #: data/planets.json:verdance.hubs[landing_yard].name
 msgid "Landing Yard"
