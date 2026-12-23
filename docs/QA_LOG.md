@@ -12,6 +12,15 @@
 
 The gaps are inside the noise of single runs. In the first hour cleaning and saving take the time, not walking. The free-boost run stopped twice because the script pressed E at the CD player while still sliding past the workbench, and went on from its last save.
 
+**Launch run on `f346e5058` with PR 209 merged in: Planet 1 can be finished.** Two scripted players, no early film.
+
+| Player | Result |
+|---|---|
+| Follows the goals, no early tips, no boost | Free play after the ending at 124.3 min, no script errors in the game |
+| Follows the goals, boosts | Ending film at 122.3 min. The run then stopped: a test flag beginning with `walk-` lets the page of numbers close by itself, and the script still wanted to read it. The flag is now `--hurry` |
+
+Three times a new base's Workbench was not built on the first E. The boosting script had slid out of reach while the prompt it had read was still the old one. It now steps back to the spot, as a player would, and the replay built it both times.
+
 **Away pay (bug hunt, PR 214): no change proposed.** With nine far bases the trade multiplier is 3.5^9 / 3.2, about 24,600, against 164 at the ending with five. Robots Lumi left behind work at half their rate, so 16.9 million in ten minutes for two robots is half of what the same two earn while he is there. The size comes from the trade multiplier, not from being away. After the ending it follows the same easing as idle money. From reading the code and the numbers in PR 214, not from a new run.
 
 **Care package: no change proposed.** The cap of 300 is counted before the trade multiplier, so 400 Glass can add up to about 49,000 cubes on a Verdance with five far bases. One load there sells for 47,000 to 280,000. Capping after the multiplier would leave 300 cubes, which is nothing by then. From reading, not from a run.
