@@ -49,6 +49,7 @@ func _run() -> void:
 		return
 	_place(m, orbit, Vector3(0, 0, 7.0))
 	_check(await _until(func() -> bool: return m._jobs.is_empty(), 90.0), "every find is set out")
+	_check(_intruders(m) == "", "nothing of the yard stands in the hall %s" % _intruders(m))
 	await _shot("front", 4.0)
 	# In through the door on the real keys.
 	Input.action_press("move_forward")
@@ -118,6 +119,27 @@ func _stage(ob: Objectives) -> void:
 	EventBus.currency_changed.emit("cubes", GameState.currencies["cubes"])
 	Museum.dev_sample()
 	ob.changed.emit(ob.step)
+
+
+## The first piece of the yard or heap of junk standing between the hall's walls, "" for none.
+func _intruders(m: Museum) -> String:
+	var room := AABB(Vector3(-MuseumHall.WIDTH * 0.5, 0.45, -m._depth), Vector3(MuseumHall.WIDTH, 2.8, m._depth))
+	var to_hall: Transform3D = m.global_transform.affine_inverse()
+	for n: Node in _w.get_node("Globe/Sites/StartSite").find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		var xf: Transform3D = to_hall * mi.global_transform
+		if mi.mesh == null or not mi.is_visible_in_tree() or not (xf * mi.get_aabb()).intersects(room):
+			continue
+		for v: Vector3 in xf * mi.mesh.get_faces():
+			if room.has_point(v):
+				return "%s at %s" % [mi.name, v]
+	var f: SphereField = (_w.get("orbit") as SliceOrbit).globe.field
+	for i: int in 200:
+		var at: Vector3 = m.to_global(Vector3((i % 20 / 19.0 - 0.5) * room.size.x, 0, -m._depth * floorf(i / 20.0) / 9.0))
+		var h: float = f.ground_height(f.grid.cell_at(at.normalized()), at)
+		if h > 0.1:
+			return "a heap %.1f m high at %s" % [h, m.to_local(at)]
+	return ""
 
 
 func _at(m: Museum) -> Vector3:

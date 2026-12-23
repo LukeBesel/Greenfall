@@ -7,9 +7,9 @@ extends RefCounted
 ## Hall-local space: the front edge is z 0, the back wall is at -depth, x runs across, y 0 is the yard.
 
 const WIDTH := 17.5
-const ROW_GAP := 3.0
-const FIRST_ROW := 2.3       # from the front edge to the first row's centre
-const BACK_ROOM := 2.0       # from the last row's centre to the back wall
+const ROW_GAP := 2.75
+const FIRST_ROW := 2.15      # from the front edge to the first row's centre
+const BACK_ROOM := 1.75      # from the last row's centre to the back wall
 const AISLE := 1.55          # the first plinth's centre, from the middle of the hall
 const PLINTH_GAP := 1.6
 const PLINTH := Vector3(1.0, 0.9, 0.9)

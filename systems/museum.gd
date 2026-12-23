@@ -422,7 +422,12 @@ func _keep_floor_clear(w: float, d: float) -> void:
 		return
 	clear.add_clear_box(global_transform.translated_local(Vector3(0, 0, -d * 0.5)), Vector2(w, d) * 0.5 + Vector2.ONE)
 	var f := orbit.globe.field
-	if f and f.after_lay.is_valid():
+	if not f:
+		return
+	for side: float in [-0.25, 0.25]:  # a heap keeps its core where it was laid: those on the floor go
+		for c: int in f.clear_piles_near(to_global(Vector3(w * side, 0, -d * 0.5)), d * 0.5 + 1.0):
+			orbit.globe.junk_view.piles_changed(c)
+	if f.after_lay.is_valid():
 		for c: int in f.small_only:
 			if f.materialized[c] == 1 and not f.is_clean(c):
 				f.after_lay.call(c)

@@ -1,7 +1,7 @@
 {
   "_doc": "One Museum at Verdance's Landing Yard, offered once Verdance's ending has played (or its six bases are awake and the departure share is reached). Its places match the Codex collection. rows: the plinths from the door to the back wall, one or two worlds to a row; curiosities, trinkets and CDs fill the wall cases instead. Each of the keepsakes in data/treasures.json adds a plinth using its own name, note and model. The other exhibits below are individual eggs, collected parts, complete sets of curiosities, shards or trinkets, and planetary relics. Empty plinths mark missing finds. Filling every plinth earns museum_complete.",
   "cost": {"cubes": 500000, "parts": 200},
-  "pos": [-15.0, 4.0],
+  "pos": [-13.5, 3.25],
   "yaw_deg": 90.0,
   "rows": [
     ["gnomes", "duck", "biscuit", "time_capsule", "broadcast", "wren", "gold_cube", "visions"],
