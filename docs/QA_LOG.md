@@ -23,7 +23,7 @@ Four new games, nothing handed over, seed 4471, game minutes, no graphics card. 
 | 15% | 3.0 to 3.2 hours | 2.5 hours | 2.5 to 3 hours |
 | 100% | 6.7 to 6.9 hours | 5.7 hours | about 7 hours |
 
-The factor 1.5 stays a guess until somebody new has been timed. The slow player already has pauses and wrong turns built in, so it is not multiplied. **No change suggested:** both are on target. If the first timed person needs clearly more than 3 hours to 15%, shorten the 23 minutes of "Clean the west bank" first: it is the longest single step.
+The factor 1.5 stays a guess until somebody new has been timed. The slow player already has pauses and wrong turns built in, so it is not multiplied. **No change suggested:** both are on target. If the first timed person needs clearly more than 3 hours to 15%, look first at the 30 minutes between town 6 and 15%, which are cleaning by percentage only. No lever there has been tested. A shorter west bank was tried before and the ending came no sooner.
 
 The way to 100% is cleaning time on Verdance alone. The recorded number stops at 68% until Ochre's tool comes home, so the trips to the other planets come on top. The three runs to 100% end with exit 1 for that reason: the finish moment needs the four tools. It passed with them, see the Anvil trip below.
 
