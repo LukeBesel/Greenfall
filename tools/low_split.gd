@@ -1,12 +1,12 @@
 extends PixSplit
 ## Dev (`--low-split[=DIR]`, rendered, preset Low): what each saving of LowSaves is worth on the graphics
 ## chip. All the others stay on; the one asked about is switched off, on, on, off, and so on, so that a
-## slow drift of the machine cancels out. Each pair is printed: the pairs of "nothing (noise)", first and
-## last at each place, show how much a pair differs by itself.
+## slow drift of the machine cancels out. "saves" is the middle one of the pairs. Each pair is printed: the
+## pairs of "nothing (noise)", first and last at each place, show how much a pair differs by itself.
 ##   --low-views=yard,street  where to measure: where Lumi stands (the default) and a street with much
-##                            wall in view (the one of --tri-split)
-##   --low-pairs=N            pairs a case (default 4)
-##   --pix-seg, --pix-settle, --pix-cases  as in --pix-split
+##                            wall in view
+##   --pix-pairs=N            pairs a case (default 4)
+##   --pix-seg, --pix-settle, --pix-cases, --pix-stall  as in --pix-split
 ## With DIR it saves the picture with every saving (PLACE_all.png) and without each (PLACE_without_NAME.png).
 
 const RINGS: Array[float] = [23.0, 20.0]  # widths of the ring of full junk, each against the old one
@@ -25,6 +25,7 @@ func _run() -> void:
 		tree.quit()
 		return
 	_seg = DevHooks.get_f("pix-seg", 1.2)
+	_stall_us = int(DevHooks.get_f("pix-stall", 400.0) * 1000.0)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
 	var vp: Viewport = get_viewport()
@@ -42,25 +43,26 @@ func _run() -> void:
 
 
 func _place(place: String) -> void:
+	AutoLod.finish()  # no lighter mesh is still being made while the first case is timed
 	var dir: String = DevHooks.get_s("low-split", "1")
 	var shots: String = "" if dir == "1" else dir.path_join(place + "_")
 	if shots != "":
 		DirAccess.make_dir_recursive_absolute(dir)
-		await _shot(shots + "all.png")
+		await _save_picture(shots + "all.png")
 	var nothing := func() -> Callable: return func() -> void: pass
 	_worst = 0.0
 	await _case(place + " nothing (noise)", "", nothing)
 	for name_: String in LowSaves.NAMES:
 		_hold_back([name_])
 		if shots != "":
-			await _shot(shots + "without_%s.png" % name_)
+			await _save_picture(shots + "without_%s.png" % name_)
 		if name_ != "ring":
 			await _case("%s %s" % [place, name_], "", _put.bind([], [name_]))
 			continue
 		for wide: float in RINGS:
 			if shots != "":
 				_hold_back([], wide)
-				await _shot(shots + "ring_%.0f.png" % wide)
+				await _save_picture(shots + "ring_%.0f.png" % wide)
 				_hold_back([name_])
 			await _case("%s ring %.0f -> %.0f m" % [place, JunkLod.near_low(true), wide], "", _put.bind([], [name_], wide))
 	_hold_back(LowSaves.NAMES)
@@ -78,12 +80,13 @@ func _case(label: String, _kind: String, apply: Callable, _hide: bool = false) -
 	var only: String = DevHooks.get_s("pix-cases", "")
 	if only != "" and not noise and not Array(only.to_lower().split(",")).any(func(word: String) -> bool: return label.to_lower().contains(word)):
 		return
-	var sum: Array[float] = [0.0, 0.0, 0.0, 0.0]  # off: frame, chip, triangles, draws
-	var sum_on: Array[float] = [0.0, 0.0, 0.0, 0.0]
+	var without: Array[Array] = [[], [], [], []]  # frame, chip, triangles, draws: the saving taken back
+	var with: Array[Array] = [[], [], [], []]
+	var saves: Array[Array] = [[], []]  # frame, chip
 	var pairs := PackedStringArray()
-	var n: int = maxi(1, int(DevHooks.get_f("low-pairs", 4.0)))
 	var undo := Callable()
-	for i: int in n:
+	_stalls = 0
+	for i: int in maxi(1, int(DevHooks.get_f("pix-pairs", 4.0))):
 		var off: Array[float]
 		var on: Array[float]
 		if i % 2 == 0:
@@ -95,27 +98,36 @@ func _case(label: String, _kind: String, apply: Callable, _hide: bool = false) -
 			undo.call()
 			undo = Callable()
 			off = await _hold()
+		if off[1] <= 0.0 or on[1] <= 0.0:  # nothing but stalls, or the driver gives no time
+			pairs.append("none")
+			continue
 		pairs.append("%.2f" % (off[1] - on[1]))
 		if noise:
 			_worst = maxf(_worst, absf(off[1] - on[1]))
 		for k: int in 4:
-			sum[k] += off[k] / n
-			sum_on[k] += on[k] / n
+			without[k].append(off[k])
+			with[k].append(on[k])
+		for k: int in 2:
+			saves[k].append(off[k] - on[k])
 	if undo.is_valid():
 		undo.call()
-	print("[low] %-28s chip %6.2f -> %6.2f ms, saves %5.2f (pairs %s)  frame saves %5.2f  tris %5dk -> %5dk  draws %4d -> %4d" % [
-		label, sum[1], sum_on[1], sum[1] - sum_on[1], ", ".join(pairs), sum[0] - sum_on[0],
-		int(sum[2] / 1000.0), int(sum_on[2] / 1000.0), int(sum[3]), int(sum_on[3])])
+	if saves[1].is_empty():
+		print("[low] %-28s no time from the chip: %d stalls" % [label, _stalls])
+		return
+	print("[low] %-28s chip %6.2f -> %6.2f ms, saves %5.2f (pairs %s)  frame saves %5.2f  tris %5dk -> %5dk  draws %4d -> %4d  stalls %d" % [
+		label, _mid(without[1]), _mid(with[1]), _mid(saves[1]), ", ".join(pairs), _mid(saves[0]),
+		int(_mid(without[2]) / 1000.0), int(_mid(with[2]) / 1000.0), int(_mid(without[3])), int(_mid(with[3])), _stalls])
 
 
-## The street of --tri-split and --pix-split: 2.2 m up, along a row of houses in the start town.
+## 2.2 m up in the middle of a road of the start town (CityLayout: roads every 36 m, 18, 54 and 90 m out),
+## looking along it between the houses. Not the street of --tri-split: its eye is inside a corner house.
 func _go_to_street(w: Node) -> bool:
 	var sites: SiteManager = (get_parent() as LowDetail).sites
 	var p: SitePrefab = sites.prefab(0)
 	if p == null:
 		return false
 	var frame := Transform3D(p.global_basis.orthonormalized(), p.global_position)
-	var eye := Vector3(-30.0, 2.2, 40.0)
+	var eye := Vector3(-54.0, 2.2, 45.0)
 	var wp: Vector3 = frame * Vector3(eye.x, 0.0, eye.z)
 	eye.y += (frame.affine_inverse() * sites.terrain.ground(wp.normalized())).y
 	var cam := Camera3D.new()
@@ -124,11 +136,11 @@ func _go_to_street(w: Node) -> bool:
 	w.add_child(cam)
 	cam.make_current()
 	cam.global_transform = frame * Transform3D(Basis.IDENTITY, eye)
-	cam.look_at(frame * Vector3(10.0, 1.6, 0.0), frame.basis.y)
+	cam.look_at(frame * Vector3(-54.0, 5.0, 0.0), frame.basis.y)
 	return true
 
 
-func _shot(path: String) -> void:
+func _save_picture(path: String) -> void:
 	for i: int in 6:
 		await get_tree().process_frame
 	get_viewport().get_texture().get_image().save_png(path)

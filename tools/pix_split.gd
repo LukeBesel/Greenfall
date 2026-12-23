@@ -9,12 +9,19 @@ extends Node
 ##   --pix-fsr          with --pix-scale: sharpened up by FSR 1, as the game does below 100%
 ##   --pix-cases=a,b    only cases whose name holds one of these words
 ##   --pix-seg=S        seconds a state is held (default 0.9, the first 0.3 not counted)
+##   --pix-pairs=N      how often each thing is switched off and on (default 2)
+##   --pix-stall=MS     a frame longer than this is the computer's own doing (standby, a scan): it is left out
+##                      with the 0.3 s after it, and the state is held that much longer, 8 s at most (default 400)
+##   --pix-shots        with DIR: a picture of each case, as the game is (_a) and with the thing switched (_b)
 ## At the end it fits the "hide" cases: ms a 100k triangles and ms a 100 draw calls.
 
 const SETTLE_S: float = 6.0
+const HOLD_MAX_S: float = 8.0
 
 var so: SliceOrbit = null
 var _seg: float = 0.9
+var _stall_us: int = 400000
+var _stalls: int = 0  # frames left out since the last case was printed
 var _fit: Array[Array] = []  # [ms saved, triangles less, draws less]
 
 
@@ -30,11 +37,17 @@ func _hold() -> Array[float]:
 	var times := PackedFloat32Array()
 	var chip := PackedFloat32Array()
 	var t0: int = Time.get_ticks_usec()
+	var give_up: int = t0 + int(maxf(HOLD_MAX_S, _seg) * 1e6)
 	var last: int = t0
-	while Time.get_ticks_usec() - t0 < int(_seg * 1e6):
+	var got: int = 0  # us of frames that count
+	while got < int((_seg - 0.3) * 1e6) and last < give_up:
 		await tree.process_frame
 		var now: int = Time.get_ticks_usec()
-		if now - t0 > 300000:
+		if now - last > _stall_us:
+			_stalls += 1
+			t0 = now
+		elif now - t0 > 300000:
+			got += now - last
 			times.append((now - last) / 1000.0)
 			chip.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
 		last = now
@@ -45,7 +58,19 @@ func _hold() -> Array[float]:
 		float(rs.get_rendering_info(rs.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)), float(rs.get_rendering_info(rs.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))]
 
 
-## Off, on, off, on: both orders, and a drift of the machine shows as the two pairs disagreeing.
+func _shot(label: String, which: String) -> void:
+	var dir: String = DevHooks.get_s("pix-split", "1")
+	if dir != "1" and DevHooks.has("pix-shots"):
+		get_viewport().get_texture().get_image().save_png(dir.path_join("%s_%s.png" % [label.left(30).validate_filename().replace(" ", "_").replace("/", "_"), which]))
+
+
+static func _mid(list: Array) -> float:
+	var v: Array = list.duplicate()
+	v.sort()
+	return (float(v[(v.size() - 1) / 2]) + float(v[v.size() / 2])) * 0.5
+
+
+## Off, on, off, on: both orders, and a drift of the machine shows as the pairs disagreeing.
 func _case(label: String, kind: String, apply: Callable, hide: bool = false) -> void:
 	var only: String = DevHooks.get_s("pix-cases", "")
 	if only != "":
@@ -54,21 +79,37 @@ func _case(label: String, kind: String, apply: Callable, hide: bool = false) -> 
 			hit = hit or label.to_lower().contains(word.to_lower())
 		if not hit:
 			return
-	var a1: Array[float] = await _hold()
-	var undo: Callable = apply.call()
-	var b1: Array[float] = await _hold()
-	undo.call()
-	var a2: Array[float] = await _hold()
-	undo = apply.call()
-	var b2: Array[float] = await _hold()
-	undo.call()
-	var base: float = (a1[0] + a2[0]) * 0.5
-	var with: float = (b1[0] + b2[0]) * 0.5
-	print("[pix] %-44s %-7s frame %6.2f -> %6.2f ms (saves %5.2f; pairs %5.2f, %5.2f)  chip %5.2f -> %5.2f  tris %5dk -> %5dk  draws %4d -> %4d" % [
-		label.left(44), kind, base, with, base - with, a1[0] - b1[0], a2[0] - b2[0], (a1[1] + a2[1]) * 0.5, (b1[1] + b2[1]) * 0.5,
-		int(a1[2] / 1000.0), int(b1[2] / 1000.0), int(a1[3]), int(b1[3])])
+	var off: Array[Array] = [[], []]  # frame, chip: as the game is
+	var on: Array[Array] = [[], []]   # the same with the thing switched
+	var saves: Array[Array] = [[], []]
+	var a: Array[float] = []
+	var b: Array[float] = []
+	_stalls = 0
+	for i: int in maxi(1, int(DevHooks.get_f("pix-pairs", 2.0))):
+		a = await _hold()
+		if i == 0:
+			_shot(label, "a")
+		var undo: Callable = apply.call()
+		b = await _hold()
+		if i == 0:
+			_shot(label, "b")
+		undo.call()
+		if a[0] == 0.0 or b[0] == 0.0:
+			continue  # nothing but stalls
+		for k: int in 2:
+			off[k].append(a[k])
+			on[k].append(b[k])
+			saves[k].append(a[k] - b[k])
+	if off[0].is_empty():
+		print("[pix] %-44s %-7s nothing measured: %d stalls" % [label.left(44), kind, _stalls])
+		return
+	var pairs: String = ", ".join(saves[0].map(func(v: float) -> String: return "%.2f" % v))
+	var save: float = _mid(saves[0])
+	print("[pix] %-44s %-7s frame %6.2f -> %6.2f ms (saves %5.2f; pairs %s)  chip %5.2f -> %5.2f (saves %5.2f)  tris %5dk -> %5dk  draws %4d -> %4d  stalls %d" % [
+		label.left(44), kind, _mid(off[0]), _mid(on[0]), save, pairs, _mid(off[1]), _mid(on[1]), _mid(saves[1]),
+		int(a[2] / 1000.0), int(b[2] / 1000.0), int(a[3]), int(b[3]), _stalls])
 	if hide:
-		_fit.append([base - with, a1[2] - b1[2], a1[3] - b1[3]])
+		_fit.append([save, a[2] - b[2], a[3] - b[3]])
 
 
 static func _with(o: Object, p: StringName, v: Variant) -> Callable:
@@ -85,6 +126,7 @@ func _run() -> void:
 		await tree.process_frame
 	await DevHooks.wait_wall_for(DevHooks.get_f("pix-settle", SETTLE_S))
 	_seg = DevHooks.get_f("pix-seg", 0.9)
+	_stall_us = int(DevHooks.get_f("pix-stall", 400.0) * 1000.0)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
 	var vp: Viewport = get_viewport()
