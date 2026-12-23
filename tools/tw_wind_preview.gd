@@ -162,6 +162,8 @@ func _walk_to_mark() -> bool:
 	var path: Array[Vector3] = []
 	var tries: int = 0
 	var pressed: int = 0
+	var told: float = _now()
+	var last_way: Vector3 = goal
 	while true:
 		var next: Variant = _wind.trail_target()
 		if not next is Vector3 or (next as Vector3).distance_to(goal) > 0.8 or bool(_wind.watch.running) or bool(_wind.chart.is_open) or _wind.trail_site() >= 0:
@@ -178,27 +180,32 @@ func _walk_to_mark() -> bool:
 			if _wind.trail_hex() == hex:
 				_say("the hex stays dirty", false)
 				return false
-		if to.distance_to(goal) > 0.5:  # it is worth waiting there first
-			still = _now()
+		var there: float = (_lumi.global_position - to).slide(_lumi.up()).length()
+		if to.distance_to(last_way) > 0.8:
+			best = INF
 			path.clear()
-		if left < best - 0.4:
-			best = left
+			last_way = to
+		if there < best - 0.4 or to.distance_to(goal) > 0.5 and there < 1.2:  # nearer, or waiting where it is worth it
+			best = minf(best, there)
 			still = _now()
 		elif _now() - still > 30.0:
 			_steer(Vector3.ZERO)
 			_say("stuck %.1f m from the marker in %s at %s" % [left, _part_now(), _lumi.global_position], false)
 			return false
+		if _now() - told > 20.0:
+			told = _now()
+			print("[tw-wind] on the way in %s, %s: %.1f m to the marker, %.1f m to where to stand" % [_part_now(), _wind.focus(), left, to.distance_to(_lumi.global_position)])
 		if _now() - maxf(still, looked) > 3.0:
 			looked = _now()
-			path.assign(WalkJourney._plan_path(OrbitSites.of(_world).so, _lumi, goal, 90))
+			path.assign(WalkJourney._plan_path(OrbitSites.of(_world).so, _lumi, to, 90))
 			tries += 1
 			if path.is_empty() and tries <= 6:
-				var aside: Vector3 = (goal - _lumi.global_position).slide(_lumi.up()).normalized().rotated(_lumi.up(), PI * 0.62 * (1.0 if tries % 2 == 0 else -1.0))
+				var aside: Vector3 = (to - _lumi.global_position).slide(_lumi.up()).normalized().rotated(_lumi.up(), PI * 0.62 * (1.0 if tries % 2 == 0 else -1.0))
 				var t1: float = _now()
 				while _now() - t1 < 1.2 + 0.4 * tries:
 					_steer(aside)
 					await get_tree().physics_frame
-				path.assign(WalkJourney._plan_path(OrbitSites.of(_world).so, _lumi, goal, 90))
+				path.assign(WalkJourney._plan_path(OrbitSites.of(_world).so, _lumi, to, 90))
 		while not path.is_empty() and path[0].distance_to(_lumi.global_position) < 1.0:
 			path.pop_front()
 		var way: Vector3 = (path[0] if not path.is_empty() else to) - _lumi.global_position
