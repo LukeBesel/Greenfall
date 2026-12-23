@@ -76,11 +76,11 @@ msgstr ""
 msgid "Quit without saving"
 msgstr ""
 
-#: autoload/SaveManager.gd:507
+#: autoload/SaveManager.gd:513
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr ""
 
-#: autoload/SaveManager.gd:508
+#: autoload/SaveManager.gd:514
 msgid "A save file was damaged. The copy saved before it was loaded, and the damaged file is kept."
 msgstr ""
 
@@ -708,7 +708,7 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:484 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:486 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -825,27 +825,27 @@ msgstr ""
 msgid "Bot Bay"
 msgstr ""
 
-#: planet/sites/far_yard.gd:593
+#: planet/sites/far_yard.gd:589
 msgid "E   Build the rocket here  (%s)"
 msgstr ""
 
-#: planet/sites/far_yard.gd:607
+#: planet/sites/far_yard.gd:603
 msgid "The rocket needs %s."
 msgstr ""
 
-#: planet/sites/far_yard.gd:679 systems/camp/locker_cabinet.gd:52 tools/ui_audit_run.gd:241
+#: planet/sites/far_yard.gd:685 systems/camp/locker_cabinet.gd:52 tools/ui_audit_run.gd:241
 msgid "E   open locker"
 msgstr ""
 
-#: planet/sites/far_yard.gd:681
+#: planet/sites/far_yard.gd:687
 msgid "E   Build here: %s  (%s)"
 msgstr ""
 
-#: planet/sites/far_yard.gd:702
+#: planet/sites/far_yard.gd:708
 msgid "Building it needs %s."
 msgstr ""
 
-#: planet/sites/far_yard.gd:734
+#: planet/sites/far_yard.gd:740
 msgid "Built: %s. It belongs to this base."
 msgstr ""
 
@@ -1031,39 +1031,39 @@ msgstr ""
 msgid "%s  ·  the %s"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:224
+#: planet/sites/orbit_sites.gd:226
 msgid "The rocket is in flight."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:256 tools/walk_opening_garden.gd:740
+#: planet/sites/orbit_sites.gd:258 tools/walk_opening_garden.gd:740
 msgid "Bases awake: %d of %d"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:259
+#: planet/sites/orbit_sites.gd:261
 msgid "You can fly with what you have."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:315
+#: planet/sites/orbit_sites.gd:317
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:320
+#: planet/sites/orbit_sites.gd:322
 msgid "E   Rocket: choose where to fly"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:408
+#: planet/sites/orbit_sites.gd:410
 msgid "HOME"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:408 planet/sites/orbit_sites.gd:463 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:410 planet/sites/orbit_sites.gd:465 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:410 story/objectives.gd:1601
+#: planet/sites/orbit_sites.gd:412 story/objectives.gd:1601
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:483 ui/globe_view.gd:546 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:485 ui/globe_view.gd:546 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr ""
 
@@ -1221,7 +1221,7 @@ msgstr ""
 msgid "BALE READY"
 msgstr ""
 
-#: player/patch.gd:1613
+#: player/patch.gd:1620
 msgid "Found: %s"
 msgstr ""
 
@@ -2164,7 +2164,7 @@ msgstr ""
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:303
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:330
 msgid "Setting the scene"
 msgstr ""
 
@@ -2814,7 +2814,7 @@ msgstr ""
 msgid "Reward: %s"
 msgstr ""
 
-#: story/objectives.gd:766 story/objectives.gd:3889
+#: story/objectives.gd:766 story/objectives.gd:3911
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr ""
 
@@ -2866,7 +2866,7 @@ msgid "Haul Bug"
 msgstr ""
 
 #: story/objectives.gd:947 story/objectives.gd:952 story/objectives.gd:970
-#: story/objectives.gd:1009 story/objectives.gd:1095 story/objectives.gd:3656
+#: story/objectives.gd:1009 story/objectives.gd:1095 story/objectives.gd:3678
 #: story/survey_route.gd:205 systems/glim/glim_guide.gd:201
 msgid "Clean new hexes for Parts."
 msgstr ""
@@ -2876,7 +2876,7 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr ""
 
 #: story/objectives.gd:968 story/objectives.gd:1005 story/objectives.gd:1653
-#: story/objectives.gd:3749 story/survey_route.gd:186 systems/glim/glim_guide.gd:217
+#: story/objectives.gd:3771 story/survey_route.gd:186 systems/glim/glim_guide.gd:217
 #: ui/objective_card.gd:438 ui/objective_card.gd:530
 msgid "Sell bales at the scale for cubes."
 msgstr ""
@@ -2885,7 +2885,7 @@ msgstr ""
 msgid "Scoopie"
 msgstr ""
 
-#: story/objectives.gd:1007 story/objectives.gd:3654 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1007 story/objectives.gd:3676 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr ""
 
@@ -2991,108 +2991,108 @@ msgstr ""
 msgid "Goal complete  ·  %s"
 msgstr ""
 
-#: story/objectives.gd:2471 story/objectives.gd:3823 story/objectives.gd:3860
+#: story/objectives.gd:2471 story/objectives.gd:3845 story/objectives.gd:3882
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr ""
 
-#: story/objectives.gd:3107
+#: story/objectives.gd:3115
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr ""
 
-#: story/objectives.gd:3241
+#: story/objectives.gd:3263
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3278 story/objectives.gd:3787 tools/walk_opening.gd:1360
+#: story/objectives.gd:3300 story/objectives.gd:3809 tools/walk_opening.gd:1360
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3651
+#: story/objectives.gd:3673
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr ""
 
-#: story/objectives.gd:3755
+#: story/objectives.gd:3777
 msgid "Stack another bale or sell at the scale."
 msgstr ""
 
-#: story/objectives.gd:3756 ui/settings_panel.gd:966
+#: story/objectives.gd:3778 ui/settings_panel.gd:966
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
-#: story/objectives.gd:3762
+#: story/objectives.gd:3784
 msgid "Walk onto the outpost scale to sell."
 msgstr ""
 
-#: story/objectives.gd:3764 tools/walk_travel.gd:445
+#: story/objectives.gd:3786 tools/walk_travel.gd:445
 msgid "Carry your bale to this base's scale by its bin."
 msgstr ""
 
-#: story/objectives.gd:3766
+#: story/objectives.gd:3788
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3788
+#: story/objectives.gd:3810
 msgid "Your chest is full. Bring it to the bin."
 msgstr ""
 
-#: story/objectives.gd:3834
+#: story/objectives.gd:3856
 msgid "Your chest is full. %s has a bin too."
 msgstr ""
 
-#: story/objectives.gd:3838
+#: story/objectives.gd:3860
 msgid "Carry your bale on to %s. It has a scale."
 msgstr ""
 
-#: story/objectives.gd:3842
+#: story/objectives.gd:3864
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr ""
 
-#: story/objectives.gd:3842
+#: story/objectives.gd:3864
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3880 ui/list_detail.gd:1053 ui/objective_card.gd:528
+#: story/objectives.gd:3902 ui/list_detail.gd:1053 ui/objective_card.gd:528
 #: ui/objective_card.gd:905
 msgid "Scoop electronics and metal to find Parts."
 msgstr ""
 
-#: story/objectives.gd:3890
+#: story/objectives.gd:3912
 msgid "Follow the amber marker home to the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3898
+#: story/objectives.gd:3920
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr ""
 
-#: story/objectives.gd:3982
+#: story/objectives.gd:4004
 msgid "Fly to Garden Row"
 msgstr ""
 
-#: story/objectives.gd:3983
+#: story/objectives.gd:4005
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr ""
 
-#: story/objectives.gd:3993
+#: story/objectives.gd:4015
 msgid "Clean here or fly to %s to wake another base."
 msgstr ""
 
-#: story/objectives.gd:4059 story/objectives.gd:4131 story/waypoint_badge.gd:121
+#: story/objectives.gd:4081 story/objectives.gd:4153 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr ""
 
-#: story/objectives.gd:4081
+#: story/objectives.gd:4103
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr ""
 
-#: story/objectives.gd:4120
+#: story/objectives.gd:4142
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr ""
 
-#: story/objectives.gd:4124
+#: story/objectives.gd:4146
 msgid "Halfway, Lumi. I can still hear you."
 msgstr ""
 
-#: story/objectives.gd:4130 ui/rocket_picker.gd:179
+#: story/objectives.gd:4152 ui/rocket_picker.gd:179
 msgid "%.1f km"
 msgstr ""
 
@@ -3392,44 +3392,44 @@ msgstr ""
 msgid "Verdance Bloom: %s. %s"
 msgstr ""
 
-#: systems/codex.gd:57
+#: systems/codex.gd:63
 msgid "Somewhere under the trash."
 msgstr ""
 
-#: systems/codex.gd:80
+#: systems/codex.gd:86
 msgid "Found on the planet it belongs to."
 msgstr ""
 
-#: systems/codex.gd:149
+#: systems/codex.gd:155
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr ""
 
-#: systems/codex.gd:243 ui/codex_screen.gd:621
+#: systems/codex.gd:249 ui/codex_screen.gd:621
 msgid "Old Town"
 msgstr ""
 
-#: systems/codex.gd:247 ui/codex_screen.gd:621
+#: systems/codex.gd:253 ui/codex_screen.gd:621
 msgid "Wilderness bases"
 msgstr ""
 
-#: systems/codex.gd:247
+#: systems/codex.gd:253
 msgid " · often %s"
 msgstr ""
 
-#: systems/codex.gd:255 systems/codex.gd:256 systems/codex.gd:257
+#: systems/codex.gd:261 systems/codex.gd:262 systems/codex.gd:263
 #: ui/codex_screen.gd:621 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr ""
 
-#: systems/codex.gd:257
+#: systems/codex.gd:263
 msgid " · %s"
 msgstr ""
 
-#: systems/codex.gd:259 ui/codex_screen.gd:621
+#: systems/codex.gd:265 ui/codex_screen.gd:621
 msgid "Other worlds"
 msgstr ""
 
-#: systems/codex.gd:260 ui/codex_screen.gd:621
+#: systems/codex.gd:266 ui/codex_screen.gd:621
 msgid "Anywhere"
 msgstr ""
 
@@ -5343,7 +5343,7 @@ msgstr ""
 msgid "%s is ready."
 msgstr ""
 
-#: ui/bench_bots.gd:358 ui/bench_bots.gd:361 ui/loading_screen.gd:305
+#: ui/bench_bots.gd:358 ui/bench_bots.gd:361 ui/loading_screen.gd:332
 msgid "Ready"
 msgstr ""
 
@@ -5935,6 +5935,10 @@ msgid ""
 "Cleared so far: %s"
 msgstr ""
 
+#: ui/codex_screen.gd:588 ui/codex_screen.gd:709 ui/codex_screen.gd:903
+msgid "Hint: %s"
+msgstr ""
+
 #: ui/codex_screen.gd:610
 msgid "CURIOSITIES"
 msgstr ""
@@ -5945,10 +5949,6 @@ msgstr ""
 
 #: ui/codex_screen.gd:707
 msgid "Found  ·  %s"
-msgstr ""
-
-#: ui/codex_screen.gd:709 ui/codex_screen.gd:903
-msgid "Hint: %s"
 msgstr ""
 
 #: ui/codex_screen.gd:710
@@ -7356,31 +7356,31 @@ msgstr ""
 msgid "You still need %s. %s"
 msgstr ""
 
-#: ui/loading_screen.gd:298
+#: ui/loading_screen.gd:325
 msgid "Engines steady"
 msgstr ""
 
-#: ui/loading_screen.gd:299
+#: ui/loading_screen.gd:326
 msgid "In transit"
 msgstr ""
 
-#: ui/loading_screen.gd:300
+#: ui/loading_screen.gd:327
 msgid "Approaching the landing pad"
 msgstr ""
 
-#: ui/loading_screen.gd:302
+#: ui/loading_screen.gd:329
 msgid "Loading"
 msgstr ""
 
-#: ui/loading_screen.gd:304
+#: ui/loading_screen.gd:331
 msgid "Warming up"
 msgstr ""
 
-#: ui/loading_screen.gd:690
+#: ui/loading_screen.gd:716
 msgid "The first start takes longer. After that it is quick."
 msgstr ""
 
-#: ui/loading_screen.gd:719 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:745 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr ""
 
