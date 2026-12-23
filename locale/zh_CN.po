@@ -137,7 +137,7 @@ msgstr "打开 Juno"
 msgid "Goals"
 msgstr "目标"
 
-#: autoload/Settings.gd:19 ui/globe_view.gd:223 ui/juno_hub.gd:17
+#: autoload/Settings.gd:19 ui/globe_view.gd:224 ui/juno_hub.gd:17
 msgid "Map"
 msgstr "地图"
 
@@ -350,7 +350,7 @@ msgid "Clear the trash around it first (%d%% of %d%%)."
 msgstr "先清理它周围的垃圾（%d%% / %d%%）。"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
-#: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:133
+#: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:161
 #: systems/museum.gd:260 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or parts."
@@ -457,44 +457,44 @@ msgstr "%s或零件不足"
 msgid "Rocket upgraded: %s."
 msgstr "火箭已升级：%s。"
 
-#: automation/stations.gd:125 automation/telescope.gd:112 robots/fabricator/bot_fabricator.gd:145
+#: automation/stations.gd:153 automation/telescope.gd:112 robots/fabricator/bot_fabricator.gd:145
 #: systems/camp/yard_builds.gd:96
 msgid "Built."
 msgstr "已建造。"
 
-#: automation/stations.gd:129
+#: automation/stations.gd:157
 msgid "Requires research: %s."
 msgstr "需要研究：%s。"
 
-#: automation/stations.gd:148
+#: automation/stations.gd:176
 msgid "Conveyor Feeder online. Drop bales on the yellow pad."
 msgstr "传送带投料口已启动。把捆包放到黄色平台上。"
 
-#: automation/stations.gd:154
+#: automation/stations.gd:182
 msgid "Recycler lit. Bales that go in here are gone for good."
 msgstr "回收炉点燃了。放进这里的捆包会被永久清除。"
 
-#: automation/stations.gd:160
+#: automation/stations.gd:188
 msgid "Auto-baler dropped at the cleaning frontier. Cleaners will tip their hoppers into it."
 msgstr "自动打包机已投放到清理前线。清洁机器人会把料斗倒进去。"
 
-#: automation/stations.gd:294
+#: automation/stations.gd:322
 msgid "Off: every bale to the scale"
 msgstr "关闭：所有捆包送往磅秤"
 
-#: automation/stations.gd:296
+#: automation/stations.gd:324
 msgid "All bales to the recycler"
 msgstr "所有捆包送往回收炉"
 
-#: automation/stations.gd:298
+#: automation/stations.gd:326
 msgid "Every 2nd bale to the recycler"
 msgstr "每 2 个捆包送 1 个去回收炉"
 
-#: automation/stations.gd:300
+#: automation/stations.gd:328
 msgid "Every 3rd bale to the recycler"
 msgstr "每 3 个捆包送 1 个去回收炉"
 
-#: automation/stations.gd:301
+#: automation/stations.gd:329
 msgid "Every %dth bale to the recycler"
 msgstr "每 %d 个捆包送 1 个去回收炉"
 
@@ -545,63 +545,63 @@ msgstr "这里装不下了。按 [%s] 压一个捆包。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "还没有打包机。把胸舱带到垃圾桶去。"
 
-#: core/pace.gd:408 tools/walk_opening.gd:539
+#: core/pace.gd:408 tools/walk_opening.gd:541
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "现在没有散落的垃圾了。按 [%s] 压一个捆包，再把它放到磅秤上。"
 
-#: fauna/fauna.gd:2431
+#: fauna/fauna.gd:2517
 msgid "E   pet %s"
 msgstr "E   摸摸%s"
 
-#: fauna/fauna.gd:2432
+#: fauna/fauna.gd:2518
 msgid "E   pet the cat"
 msgstr "E   摸摸猫咪"
 
-#: fauna/fauna.gd:2490
+#: fauna/fauna.gd:2576
 msgid "E   scatter crumbs for the birds"
 msgstr "E   给鸟儿撒面包屑"
 
-#: fauna/fauna.gd:2538
+#: fauna/fauna.gd:2624
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 
-#: fauna/fauna.gd:2594
+#: fauna/fauna.gd:2680
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你是她的了。来认识一下%s吧。她现在住在这个基地。"
 
-#: fauna/fauna.gd:2953 ui/subtitles.gd:858
+#: fauna/fauna.gd:3090 ui/subtitles.gd:858
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
-#: fauna/fauna.gd:3042
+#: fauna/fauna.gd:3179
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "拍到了：%s。已放进你的收藏。"
 
-#: fauna/pet_friends.gd:89
+#: fauna/pet_friends.gd:113
 msgid "E   Give %s a treat"
 msgstr "E   给%s喂零食"
 
-#: fauna/pet_friends.gd:91
+#: fauna/pet_friends.gd:115
 msgid "E   Give Bandit a treat and fit a night lens"
 msgstr "E   给 Bandit 喂零食并装上夜视镜片"
 
-#: fauna/pet_friends.gd:93
+#: fauna/pet_friends.gd:117
 msgid "E   Give Waffles a treat and fit a spring paw"
 msgstr "E   给 Waffles 喂零食并装上弹簧爪"
 
-#: fauna/pet_friends.gd:107
+#: fauna/pet_friends.gd:131
 msgid "New friend"
 msgstr "新朋友"
 
-#: fauna/pet_friends.gd:127
+#: fauna/pet_friends.gd:151
 msgid "Night lens online"
 msgstr "夜视镜片已启动"
 
-#: fauna/pet_friends.gd:127
+#: fauna/pet_friends.gd:151
 msgid "Spring paw ready"
 msgstr "弹簧爪已就绪"
 
-#: fauna/pet_friends.gd:132
+#: fauna/pet_friends.gd:156
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "%s成为你的朋友了！去储物柜的“宠物”栏里选它吧。"
 
@@ -713,7 +713,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:314 planet/sites/orbit_sites.gd:491 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:314 planet/sites/orbit_sites.gd:493 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -759,7 +759,7 @@ msgstr "修好 Wend 桥"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按{interact}。"
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4255
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4272
 msgid "Find Parts in trash on the west bank."
 msgstr "在西岸的垃圾里找零件。"
 
@@ -814,6 +814,10 @@ msgstr "你的机器人清理了一格。"
 #: planet/orbit/orbit_crews.gd:304
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "区域已清理！在机器人指挥界面标记新地点，或让队伍继续工作。"
+
+#: planet/planets/ochre/hubs.gd:283 data/planets/ochre/chapters.json:chapters[load_42].title
+msgid "Load 42"
+msgstr "第 42 车"
 
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."
@@ -1030,7 +1034,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "沉睡中：%d / %d 个六角格已清理"
 
 #: planet/sites/hub_purpose.gd:539 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:696
-#: ui/globe_view.gd:820 ui/system_map.gd:917
+#: ui/globe_view.gd:826 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d / %d 座基地已干净"
 
@@ -1062,39 +1066,39 @@ msgstr "%s · 基地周边 · 已清理%s%%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:230
+#: planet/sites/orbit_sites.gd:232
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:262 tools/walk_opening_garden.gd:760
+#: planet/sites/orbit_sites.gd:264 tools/walk_opening_garden.gd:778
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:265
+#: planet/sites/orbit_sites.gd:267
 msgid "You can fly with what you have."
 msgstr "用现有的就能飞。"
 
-#: planet/sites/orbit_sites.gd:321
+#: planet/sites/orbit_sites.gd:323
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "火箭：已损毁。唤醒%s来修好它。"
 
-#: planet/sites/orbit_sites.gd:326
+#: planet/sites/orbit_sites.gd:328
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:414
+#: planet/sites/orbit_sites.gd:416
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:414 planet/sites/orbit_sites.gd:470 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:416 planet/sites/orbit_sites.gd:472 story/survey_route.gd:226
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:416 story/objectives.gd:1689
+#: planet/sites/orbit_sites.gd:418 story/objectives.gd:1689
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:490 ui/globe_view.gd:546 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:492 ui/globe_view.gd:552 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr "%s地点"
 
@@ -1192,75 +1196,75 @@ msgstr "+1 种子"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "一颗干燥的老种子，还好好地封在壳里。垃圾里藏着几颗这样的种子。"
 
-#: player/patch.gd:443
+#: player/patch.gd:447
 msgid "Lumi is back in the yard."
 msgstr "Lumi 回到了院子里。"
 
-#: player/patch.gd:666
+#: player/patch.gd:670
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:887
+#: player/patch.gd:891
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:888
+#: player/patch.gd:892
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:935 player/patch.gd:963
+#: player/patch.gd:939 player/patch.gd:967
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:942
+#: player/patch.gd:946
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先种下：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:946
+#: player/patch.gd:950
 msgid "Watering can is empty. Refill at the base."
 msgstr "水壶空了。回基地补水。"
 
-#: player/patch.gd:965
+#: player/patch.gd:969
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六角格清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:967
+#: player/patch.gd:971
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:968
+#: player/patch.gd:972
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:969
+#: player/patch.gd:973
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1340
+#: player/patch.gd:1344
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1402 ui/objective_card.gd:838
+#: player/patch.gd:1406 ui/objective_card.gd:838
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1404
+#: player/patch.gd:1408
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1406
+#: player/patch.gd:1410
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1410 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1414 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1411 ui/lens_overlay.gd:68
+#: player/patch.gd:1415 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1625
+#: player/patch.gd:1629
 msgid "Found: %s"
 msgstr "找到：%s"
 
@@ -1431,7 +1435,7 @@ msgstr "零件不足"
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
-#: ui/bench_bots.gd:400 ui/globe_view.gd:698
+#: ui/bench_bots.gd:400 ui/globe_view.gd:704
 msgid "Not enough %s"
 msgstr "%s不足"
 
@@ -1732,6 +1736,7 @@ msgid "No robots here yet."
 msgstr "这里还没有机器人。"
 
 #: robots/sphere/command_overlay.gd:154 story/objectives.gd:739 data/objectives.json:objectives[bench2].text
+#: data/planets/ochre/route.json:objectives[ochre_bay].text
 msgid "Build the Bot Bay"
 msgstr "建造机器人舱"
 
@@ -1834,12 +1839,12 @@ msgstr "按下%s派出最近的机器人"
 msgid "%s · Next job"
 msgstr "%s · 下一项任务"
 
-#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:792 ui/globe_view.gd:803
-#: ui/globe_view.gd:813 ui/system_map.gd:721
+#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:798 ui/globe_view.gd:809
+#: ui/globe_view.gd:819 ui/system_map.gd:721
 msgid "%s%% clean"
 msgstr "已清理 %s%%"
 
-#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:804
+#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:810
 msgid "%s of %s hexes"
 msgstr "%s / %s 个六角格"
 
@@ -1851,15 +1856,15 @@ msgstr "%s · 目标：清理 %d%%"
 msgid "Goal area"
 msgstr "目标区域"
 
-#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:819
+#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:825
 msgid "Base areas"
 msgstr "基地周边"
 
-#: robots/sphere/command_overlay.gd:631 ui/globe_view.gd:267
+#: robots/sphere/command_overlay.gd:631 ui/globe_view.gd:268
 msgid "Dirty"
 msgstr "未清理"
 
-#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:262 ui/hud.gd:664
+#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:263 ui/hud.gd:664
 #: ui/settings_panel.gd:999 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清洁"
@@ -2172,27 +2177,27 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:558
+#: scenes/slice_orbit.gd:560
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的储物柜试试吧。"
 
-#: scenes/slice_orbit.gd:580 ui/objective_card.gd:843
+#: scenes/slice_orbit.gd:582 ui/objective_card.gd:843
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:660 systems/camp/camp.gd:254 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:662 systems/camp/camp.gd:254 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:660 systems/camp/camp.gd:255 ui/hud.gd:810
+#: scenes/slice_orbit.gd:662 systems/camp/camp.gd:255 ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1264
+#: scenes/slice_orbit.gd:1266
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1398 systems/camp/camp.gd:302
+#: scenes/slice_orbit.gd:1400 systems/camp/camp.gd:302
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -2253,7 +2258,7 @@ msgstr "继续游戏：第一个区域仍然开放，基地等级 %d。"
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:985 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:991 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr "%d 分钟"
 
@@ -2778,7 +2783,7 @@ msgid "Fly to %s"
 msgstr "飞往%s"
 
 #: story/objectives.gd:415 story/objectives.gd:723 story/objectives.gd:1627
-#: ui/bench_lists.gd:15 ui/globe_view.gd:310 ui/locker_editors.gd:321
+#: ui/bench_lists.gd:15 ui/globe_view.gd:311 ui/locker_editors.gd:321
 #: ui/locker_panel.gd:279 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "火箭"
@@ -2860,7 +2865,7 @@ msgstr "研究正在进行。去帮忙清理下一个六角格吧。"
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
-#: story/objectives.gd:802 story/objectives.gd:4106
+#: story/objectives.gd:802 story/objectives.gd:4123
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
@@ -2894,7 +2899,7 @@ msgid "need %s"
 msgstr "还差%s"
 
 #: story/objectives.gd:995 story/objectives.gd:1056 story/objectives.gd:1093
-#: story/objectives.gd:1741 story/objectives.gd:3940 story/survey_route.gd:203
+#: story/objectives.gd:1741 story/objectives.gd:3957 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:217 ui/objective_card.gd:531
 msgid "Sell bales at the scale for cubes."
 msgstr "在磅秤上卖掉捆包，赚取方块。"
@@ -2904,7 +2909,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "你不在时，队伍也能自己清理和出售捆包。"
 
 #: story/objectives.gd:1017 story/objectives.gd:1146 story/objectives.gd:1215
-#: story/objectives.gd:4252 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4269 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "在机器人舱造的 Haul Bug 也能卖掉你压的捆包。"
 
@@ -2918,7 +2923,7 @@ msgstr "清理新的六角格获取零件，卖掉捆包赚取方块。"
 
 #: story/objectives.gd:1032 story/objectives.gd:1035 story/objectives.gd:1040
 #: story/objectives.gd:1058 story/objectives.gd:1097 story/objectives.gd:1183
-#: story/objectives.gd:3846 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
+#: story/objectives.gd:3863 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
 #: ui/objective_card.gd:438
 msgid "Clean new hexes for Parts."
 msgstr "清理新的六角格获取零件。"
@@ -2936,7 +2941,7 @@ msgstr "现在可以到机器人舱再造一台 Scoopie 了。"
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1095 story/objectives.gd:3844 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1095 story/objectives.gd:3861 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr "收集废金属获取零件。"
 
@@ -2944,7 +2949,7 @@ msgstr "收集废金属获取零件。"
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "收集金属获取零件，卖掉捆包赚取方块。"
 
-#: story/objectives.gd:1127 story/objectives.gd:4243
+#: story/objectives.gd:1127 story/objectives.gd:4260
 msgid "Keep cleaning."
 msgstr "继续清理。"
 
@@ -2952,7 +2957,7 @@ msgstr "继续清理。"
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "推进器的钱攒够了。帮队伍清理下一个六角格。"
 
-#: story/objectives.gd:1150 story/objectives.gd:4253
+#: story/objectives.gd:1150 story/objectives.gd:4270
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "在%s的机器人舱再造一台 Scoopie。"
 
@@ -3038,124 +3043,124 @@ msgstr "清理%d个六角格，就在%s附近。"
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:2626 story/objectives.gd:4028 story/objectives.gd:4072
+#: story/objectives.gd:2626 story/objectives.gd:4045 story/objectives.gd:4089
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "太重了。去工作台升级举升力。"
 
-#: story/objectives.gd:3281
+#: story/objectives.gd:3298
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "风力水泵里有备用升力线圈。这里的工作可以交给队伍。"
 
-#: story/objectives.gd:3431
+#: story/objectives.gd:3448
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "打包机装好了。装满胸舱，然后按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:3468 story/objectives.gd:3989 tools/walk_opening.gd:1382
+#: story/objectives.gd:3485 story/objectives.gd:4006 tools/walk_opening.gd:1384
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:3841
+#: story/objectives.gd:3858
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "趁队伍卖捆包时，收集金属获取零件。"
 
-#: story/objectives.gd:3946
+#: story/objectives.gd:3963
 msgid "Stack another bale or sell at the scale."
 msgstr "再叠一个捆包，或到磅秤上出售。"
 
-#: story/objectives.gd:3947 ui/settings_panel.gd:974
+#: story/objectives.gd:3964 ui/settings_panel.gd:974
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的磅秤上。"
 
-#: story/objectives.gd:3962
+#: story/objectives.gd:3979
 msgid "Build the trash bin first. Its scale buys your bales."
 msgstr "先建造垃圾桶。旁边的秤会收购你的捆包。"
 
-#: story/objectives.gd:3964
+#: story/objectives.gd:3981
 msgid "Walk onto the outpost scale to sell."
 msgstr "走上前哨站的磅秤就能卖出捆包。"
 
-#: story/objectives.gd:3966 tools/walk_travel.gd:490
+#: story/objectives.gd:3983 tools/walk_travel.gd:490
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "把捆包搬到这座基地垃圾桶旁的磅秤上。"
 
-#: story/objectives.gd:3968
+#: story/objectives.gd:3985
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：磅秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:3990
+#: story/objectives.gd:4007
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "你的胸舱满了。建造垃圾桶来清空它。"
 
-#: story/objectives.gd:3991
+#: story/objectives.gd:4008
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:4027 story/objectives.gd:4061
+#: story/objectives.gd:4044 story/objectives.gd:4078
 msgid "Build the workbench on its marked spot first."
 msgstr "先在标记的位置建造工作台。"
 
-#: story/objectives.gd:4039
+#: story/objectives.gd:4056
 msgid "Your chest is full. %s has a bin too."
 msgstr "你的胸舱满了。%s 也有垃圾桶。"
 
-#: story/objectives.gd:4043
+#: story/objectives.gd:4060
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "把捆包带到 %s。那里有磅秤。"
 
-#: story/objectives.gd:4047
+#: story/objectives.gd:4064
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "胸舱已满。跟着琥珀色标记去这座基地的垃圾桶。"
 
-#: story/objectives.gd:4047
+#: story/objectives.gd:4064
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:4097 ui/list_detail.gd:1053 ui/objective_card.gd:529
+#: story/objectives.gd:4114 ui/list_detail.gd:1053 ui/objective_card.gd:529
 #: ui/objective_card.gd:908
 msgid "Scoop electronics and metal to find Parts."
 msgstr "捡起电子设备和金属来寻找零件。"
 
-#: story/objectives.gd:4107
+#: story/objectives.gd:4124
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "跟着琥珀色标记，朝高高的烟柱走，回家吧。"
 
-#: story/objectives.gd:4115
+#: story/objectives.gd:4132
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:4199
+#: story/objectives.gd:4216
 msgid "Fly to Garden Row"
 msgstr "飞往花园街"
 
-#: story/objectives.gd:4200
+#: story/objectives.gd:4217
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "乘火箭前往花园街。风力水泵里有备用升力线圈。"
 
-#: story/objectives.gd:4210
+#: story/objectives.gd:4227
 msgid "Clean here or fly to %s to wake another base."
 msgstr "继续清理这里，或飞往%s唤醒另一座基地。"
 
-#: story/objectives.gd:4321 story/objectives.gd:4393 story/waypoint_badge.gd:121
+#: story/objectives.gd:4338 story/objectives.gd:4410 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d 米"
 
-#: story/objectives.gd:4343
+#: story/objectives.gd:4360
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "金色标记指向%s。薄荷绿的装备和粉色的 CD 线索可以稍后再看。"
 
-#: story/objectives.gd:4382
+#: story/objectives.gd:4399
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "走到一半了，Lumi。你的队伍在基地卖掉了一车货。"
 
-#: story/objectives.gd:4386
+#: story/objectives.gd:4403
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "走到一半了，Lumi。我还能听见你。"
 
-#: story/objectives.gd:4392 ui/rocket_picker.gd:179
+#: story/objectives.gd:4409 ui/rocket_picker.gd:179
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
-#: story/planet_steps.gd:79
+#: story/planet_steps.gd:117
 msgid "Wake base %d of %d"
 msgstr "唤醒第 %d 座基地（共 %d 座）"
 
@@ -3259,7 +3264,7 @@ msgstr "轻按开始或停止收集垃圾  {scoop}"
 msgid "Build the trash bin  {interact}"
 msgstr "建造垃圾桶  {interact}"
 
-#: story/tutorial.gd:141 tools/walk_opening.gd:393 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:141 tools/walk_opening.gd:394 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr "买一个更大的胸舱"
 
@@ -3379,7 +3384,7 @@ msgstr "E   再看一遍"
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "影像已保存：%s（%d / %d）。可在图鉴（{open_juno}）中重看。"
 
-#: story/waypoint.gd:569
+#: story/waypoint.gd:575
 msgid "CD"
 msgstr "CD"
 
@@ -3602,7 +3607,7 @@ msgid "Unlocks after %d requests"
 msgstr "完成 %d 个委托后解锁"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
-#: ui/globe_view.gd:938 ui/holo_frame.gd:132 ui/locker_panel.gd:293
+#: ui/globe_view.gd:944 ui/holo_frame.gd:132 ui/locker_panel.gd:293
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:857
 msgid "Locked"
 msgstr "未解锁"
@@ -3775,83 +3780,83 @@ msgstr "咔嚓！%s已加入你的收藏。%s"
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "咔嚓！又一张漂亮的%s照片。%s"
 
-#: systems/field_relics.gd:21
+#: systems/field_relics.gd:25
 msgid "Night ferry binoculars"
 msgstr "夜班渡船的望远镜"
 
-#: systems/field_relics.gd:22
+#: systems/field_relics.gd:26
 msgid "Look for mint lights about 110 m from Landing Yard on the Garden Row road."
 msgstr "从降落场沿着去花园街的路走约110米，找找薄荷绿的光。"
 
-#: systems/field_relics.gd:23
+#: systems/field_relics.gd:27
 msgid "The pilot watched for falling stars between sailings. Juno fitted the lenses and gained 40 m of signal. Follow the road to the 285 m mark for the pilot’s fare box."
 msgstr "船长在两次出航之间会看流星。Juno 装上镜片后，信号范围增加了40米。沿路走到285米处，找找船长的收款箱。"
 
-#: systems/field_relics.gd:24
+#: systems/field_relics.gd:28
 msgid "Last fare box"
 msgstr "最后的收款箱"
 
-#: systems/field_relics.gd:25
+#: systems/field_relics.gd:29
 msgid "About 285 m from Landing Yard, on the other side of the Garden Row road."
 msgstr "离降落场约285米，在通往花园街的路的另一边。"
 
-#: systems/field_relics.gd:26
+#: systems/field_relics.gd:30
 msgid "The last passenger paid with 30 spare Parts. They’re yours now. The pilot left a radio 475 m from Landing Yard, back on the binoculars’ side."
 msgstr "最后一位乘客用30个备用零件付了船费。现在它们归你啦。船长把无线电放在离降落场475米的地方，和望远镜在路的同一边。"
 
-#: systems/field_relics.gd:27
+#: systems/field_relics.gd:31
 msgid "Fog radio"
 msgstr "雾中无线电"
 
-#: systems/field_relics.gd:28
+#: systems/field_relics.gd:32
 msgid "Look beside the Garden Row road about 475 m from Landing Yard."
 msgstr "在去花园街的路边找找，离降落场约475米。"
 
-#: systems/field_relics.gd:29
+#: systems/field_relics.gd:33
 msgid "One click for open water. Two for home. With the echo coil, Lumi is 20% more likely to find Parts in electronics and metal. A paint can waits 650 m from home, across the road."
 msgstr "一声咔嗒代表开阔水域，两声代表回家。装上回声线圈后，Lumi 在电子垃圾和金属中找到零件的几率提高 20%。离家 650 米的路对面，有一罐油漆在等着。"
 
-#: systems/field_relics.gd:30
+#: systems/field_relics.gd:34
 msgid "Ferry blue paint"
 msgstr "渡船蓝油漆"
 
-#: systems/field_relics.gd:31 data/style_parts.json:swatches[ferry_blue].unlock.text
+#: systems/field_relics.gd:35 data/style_parts.json:swatches[ferry_blue].unlock.text
 msgid "Look for a paint can beside the Garden Row road, 650 m from Landing Yard."
 msgstr "在花园街的路边寻找一罐油漆，距降落场 650 米。"
 
-#: systems/field_relics.gd:32
+#: systems/field_relics.gd:36
 msgid "The deck crew kept this blue for the stripe along the hull. Try it on Lumi at the Locker."
 msgstr "甲板船员把这种蓝色留着画船身条纹。去储物柜给 Lumi 试试吧。"
 
-#: systems/field_relics.gd:89
+#: systems/field_relics.gd:93
 msgid "E   Recover %s"
 msgstr "E   取回%s"
 
-#: systems/field_relics.gd:125
+#: systems/field_relics.gd:129
 msgid "Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."
 msgstr "Juno 装上了镜片！信号范围 +40米。去离基地285米的地方找收款箱。"
 
-#: systems/field_relics.gd:126
+#: systems/field_relics.gd:130
 msgid "+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."
 msgstr "零件 +30！沿着去花园街的路走到离基地475米处，找找雾中无线电。"
 
-#: systems/field_relics.gd:127
+#: systems/field_relics.gd:131
 msgid "Echo coil fitted! Scoop electronics and metal for a 20% better chance of finding Parts."
 msgstr "回声线圈已装好！拾取电子垃圾和金属，找到零件的几率提高 20%。"
 
-#: systems/field_relics.gd:128
+#: systems/field_relics.gd:132
 msgid "Ferry blue paint found! Try it on Lumi at the Locker."
 msgstr "找到渡船蓝油漆了！去储物柜给 Lumi 试试吧。"
 
-#: systems/field_relics.gd:131
+#: systems/field_relics.gd:135
 msgid "Juno fitted the lenses! +40 m of signal."
 msgstr "Juno 装好了镜片！信号范围 +40 米。"
 
-#: systems/field_relics.gd:131
+#: systems/field_relics.gd:135
 msgid "+30 Parts!"
 msgstr "零件 +30！"
 
-#: systems/field_relics.gd:161
+#: systems/field_relics.gd:166
 msgid "Follow the mint light to recover the %s."
 msgstr "跟着薄荷绿的光走，取回%s。"
 
@@ -5126,8 +5131,8 @@ msgstr "制造机在开始组装每个新机器人时扣款。"
 msgid "Base"
 msgstr "基础"
 
-#: tools/focus_shot.gd:65 tools/full_run.gd:542 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1188 tools/walk_pad.gd:577 ui/main_menu.gd:450
+#: tools/focus_shot.gd:65 tools/full_run.gd:691 tools/title_walk.gd:191
+#: tools/walk_opening.gd:1190 tools/walk_pad.gd:580 ui/main_menu.gd:450
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "退出"
@@ -5199,11 +5204,11 @@ msgstr "%s  基地"
 msgid "Not found yet"
 msgstr "尚未发现"
 
-#: tools/walk_opening.gd:409 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:410 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr "每倒一箱垃圾，就能攒下一笔买打包机的钱。"
 
-#: tools/walk_opening.gd:563 ui/objective_card.gd:520
+#: tools/walk_opening.gd:565 ui/objective_card.gd:520
 msgid "Optional bench upgrades"
 msgstr "可在工作台选购升级"
 
@@ -5330,7 +5335,7 @@ msgstr "播种新世界"
 msgid "The Cradle has to come home first."
 msgstr "Cradle号得先回家。"
 
-#: ui/ark_bridge.gd:267 ui/frontier_rockets.gd:42 ui/globe_view.gd:559
+#: ui/ark_bridge.gd:267 ui/frontier_rockets.gd:42 ui/globe_view.gd:565
 #: ui/rockets_panel.gd:107 ui/system_map.gd:858
 msgid "Launch"
 msgstr "发射"
@@ -5523,7 +5528,7 @@ msgstr "优先制造"
 msgid "Upgrades"
 msgstr "升级"
 
-#: ui/bench_bots.gd:527 ui/globe_view.gd:223 data/homeward.json:planets[verdance].name
+#: ui/bench_bots.gd:527 ui/globe_view.gd:224 data/homeward.json:planets[verdance].name
 #: data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr "Verdance"
@@ -5571,7 +5576,7 @@ msgstr "%s 剩余时间"
 msgid "You’ll need %s to refill the reserve."
 msgstr "升级后储备金还差 %s。"
 
-#: ui/bench_bots.gd:768 ui/globe_view.gd:809
+#: ui/bench_bots.gd:768 ui/globe_view.gd:815
 msgid "This base"
 msgstr "这个基地"
 
@@ -6320,44 +6325,44 @@ msgstr "已解锁。按下即可穿戴。"
 msgid "Locked: %s"
 msgstr "未解锁：%s"
 
-#: ui/credits_roll.gd:52
+#: ui/credits_roll.gd:60
 msgid "Esc  Skip"
 msgstr "Esc  跳过"
 
-#: ui/credits_roll.gd:113
+#: ui/credits_roll.gd:121
 msgid "The Cradle is home."
 msgstr "Cradle号到家了。"
 
-#: ui/credits_roll.gd:150
+#: ui/credits_roll.gd:158
 msgid "MADE FROM TRASH, WITH CARE"
 msgstr "以垃圾制成，用心打造"
 
-#: ui/credits_roll.gd:151
+#: ui/credits_roll.gd:159
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "代码、程序化网格、合成音乐和音效以及文字均为 Greenfall 原创。"
 
-#: ui/credits_roll.gd:152 ui/main_menu.gd:863
+#: ui/credits_roll.gd:160 ui/main_menu.gd:863
 msgid "Music by Lucas"
 msgstr "音乐：Lucas"
 
-#: ui/credits_roll.gd:153
+#: ui/credits_roll.gd:161
 msgid "Built with the Godot Engine."
 msgstr "使用 Godot 引擎制作。"
 
 #. a heading in the credits; {source} is a website's name (Poly Haven, Quaternius).
-#: ui/credits_roll.gd:163
+#: ui/credits_roll.gd:171
 msgid "MODELS AND TEXTURES FROM {source}"
 msgstr "模型与贴图来自 {source}"
 
-#: ui/credits_roll.gd:164
+#: ui/credits_roll.gd:172
 msgid "Free for everyone to use (CC0). Thank you."
 msgstr "所有人均可自由使用（CC0）。谢谢。"
 
-#: ui/credits_roll.gd:171
+#: ui/credits_roll.gd:179
 msgid "Thank you for playing."
 msgstr "感谢游玩。"
 
-#: ui/credits_roll.gd:172
+#: ui/credits_roll.gd:180
 msgid "Your crews are still tending the worlds below."
 msgstr "你的队伍还在照料下方的星球。"
 
@@ -6756,7 +6761,7 @@ msgstr "灯笼机器人"
 msgid "Music"
 msgstr "音乐"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:470
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1314 ui/juno_hub.gd:470
 #: ui/lens_overlay.gd:34
 msgid "%s  close"
 msgstr "%s  关闭"
@@ -6864,122 +6869,122 @@ msgstr "和 Lumi 同款"
 msgid "Drag to turn  ·  Wheel to zoom"
 msgstr "拖动旋转  ·  滚轮缩放"
 
-#: ui/globe_view.gd:262 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
+#: ui/globe_view.gd:263 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
 #: data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr "垃圾"
 
-#: ui/globe_view.gd:262
+#: ui/globe_view.gd:263
 msgid "Green"
 msgstr "绿色"
 
-#: ui/globe_view.gd:267
+#: ui/globe_view.gd:268
 msgid "In progress"
 msgstr "进行中"
 
-#: ui/globe_view.gd:267 ui/globe_view.gd:279 ui/system_map.gd:806
+#: ui/globe_view.gd:268 ui/globe_view.gd:280 ui/system_map.gd:806
 #: data/parts.json:rarities[restored].name
 msgid "Restored"
 msgstr "已恢复"
 
-#: ui/globe_view.gd:277
+#: ui/globe_view.gd:278
 msgid "Not cleaned yet"
 msgstr "尚未清理"
 
-#: ui/globe_view.gd:277
+#: ui/globe_view.gd:278
 msgid "Cleaned"
 msgstr "已清理"
 
-#: ui/globe_view.gd:278
+#: ui/globe_view.gd:279
 msgid "Greening"
 msgstr "正在变绿"
 
-#: ui/globe_view.gd:278 data/hex_levels.json:levels[2].name
+#: ui/globe_view.gd:279 data/hex_levels.json:levels[2].name
 msgid "Planted"
 msgstr "已种植"
 
-#: ui/globe_view.gd:278 data/hex_levels.json:levels[3].name
+#: ui/globe_view.gd:279 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "生长中"
 
-#: ui/globe_view.gd:279
+#: ui/globe_view.gd:280
 msgid "Cities"
 msgstr "城市"
 
-#: ui/globe_view.gd:280
+#: ui/globe_view.gd:281
 msgid "Bases"
 msgstr "基地"
 
-#: ui/globe_view.gd:295 ui/late_menu.gd:21
+#: ui/globe_view.gd:296 ui/late_menu.gd:21
 msgid "Solar system"
 msgstr "太阳系"
 
-#: ui/globe_view.gd:310
+#: ui/globe_view.gd:311
 msgid "Travel between bases"
 msgstr "在基地间旅行"
 
-#: ui/globe_view.gd:335
+#: ui/globe_view.gd:336
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     {@dpad}  发射列表     [/p]{open_globe}  关闭"
 
-#: ui/globe_view.gd:342 ui/globe_view.gd:1312
+#: ui/globe_view.gd:343 ui/globe_view.gd:1321
 msgid "Find Lumi"
 msgstr "找到 Lumi"
 
-#: ui/globe_view.gd:556
+#: ui/globe_view.gd:562
 msgid "%d sectors away"
 msgstr "相隔 %d 个扇区"
 
-#: ui/globe_view.gd:732
+#: ui/globe_view.gd:738
 msgid "%s HEXES CLEAN"
 msgstr "%s 个六角格已清理"
 
-#: ui/globe_view.gd:734
+#: ui/globe_view.gd:740
 msgid "Map made %s ago%s"
 msgstr "%s前绘制地图%s"
 
-#: ui/globe_view.gd:734
+#: ui/globe_view.gd:740
 msgid "   ·   OUTDATED"
 msgstr "   ·   已过时"
 
-#: ui/globe_view.gd:735
+#: ui/globe_view.gd:741
 msgid "New map      %s"
 msgstr "新地图      %s"
 
-#: ui/globe_view.gd:757
+#: ui/globe_view.gd:763
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "地表已清理 %d%%  ·  %s已恢复 %d%%"
 
-#: ui/globe_view.gd:793
+#: ui/globe_view.gd:799
 msgid "%s hex left"
 msgid_plural "%s hexes left"
 msgstr[0] "还剩 %s 个六角格"
 
-#: ui/globe_view.gd:794 ui/globe_view.gd:814 ui/system_map.gd:925
+#: ui/globe_view.gd:800 ui/globe_view.gd:820 ui/system_map.gd:925
 msgid "%s of %s hexes around the bases"
 msgstr "基地周围 %s / %s 个六角格"
 
-#: ui/globe_view.gd:840
+#: ui/globe_view.gd:846
 msgid "%s   %d%% CLEAN"
 msgstr "%s   已清理 %d%%"
 
-#: ui/globe_view.gd:967
+#: ui/globe_view.gd:973
 msgid "of the ground around your bases is clean"
 msgstr "的基地周边土地已清理"
 
-#: ui/globe_view.gd:969
+#: ui/globe_view.gd:975
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/globe_view.gd:1299
+#: ui/globe_view.gd:1308
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  转动星球     {zoom_out}{zoom_in}  缩放"
 
-#: ui/globe_view.gd:1300
+#: ui/globe_view.gd:1309
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "拖动可以转动星球。滚动可以缩放。"
 
-#: ui/globe_view.gd:1311
+#: ui/globe_view.gd:1320
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_globe}  关闭"
 
@@ -8532,6 +8537,10 @@ msgstr "更改会自动保存。"
 msgid "Reset to defaults"
 msgstr "恢复默认"
 
+#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+msgid "Master"
+msgstr "总音量"
+
 #: ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Quality preset"
 msgstr "画质预设"
@@ -9197,7 +9206,7 @@ msgstr "刮花"
 msgid "Find scratched CDs in the rubble. Each has one play left."
 msgstr "从废墟中找出刮花的 CD。每张只能再播放一次。"
 
-#: ui/tunes_picker.gd:465 ui/tunes_picker.gd:738
+#: ui/tunes_picker.gd:465 ui/tunes_picker.gd:738 data/planets/ochre/route.json:goals[ochre_cd_1].short
 msgid "Find a CD"
 msgstr "寻找一张 CD"
 
@@ -14713,7 +14722,7 @@ msgstr "购买 5 项升级"
 msgid "Sell 10 bales"
 msgstr "卖掉 10 个捆包"
 
-#: data/goals.json:goals[hex_3].text data/objectives.json:objectives[hex3].text
+#: data/goals.json:goals[hex_3].text data/objectives.json:objectives[hex3].text data/planets/ochre/route.json:objectives[ochre_depot].short
 msgid "Clean 3 hexes"
 msgstr "清理 3 个六角格"
 
@@ -14773,7 +14782,7 @@ msgstr "清理 15 个六角格"
 msgid "Clean 17 hexes"
 msgstr "清理 17 个六角格"
 
-#: data/goals.json:goals[hex_20].text data/objectives.json:objectives[hex20].text
+#: data/goals.json:goals[hex_20].text data/objectives.json:objectives[hex20].text data/planets/ochre/route.json:objectives[ochre_hex20].short
 msgid "Clean 20 hexes"
 msgstr "清理 20 个六角格"
 
@@ -16823,7 +16832,7 @@ msgstr "矿石筒仓"
 msgid "Home on Ochre. The miners' depot, the ore silo and your landing pad."
 msgstr "你在 Ochre 的基地。这里有矿工的仓库、矿石筒仓和你的着陆平台。"
 
-#: data/planets.json:ochre.hubs[fallen_wheel].name
+#: data/planets.json:ochre.hubs[fallen_wheel].name data/planets/ochre/chapters.json:chapters[fallen_wheel].title
 msgid "The Fallen Wheel"
 msgstr "倒下的巨轮"
 
@@ -16916,8 +16925,8 @@ msgid "A haul truck parked here for years with a full fuel tank. A lizard lives 
 msgstr "一辆加满油的矿用卡车在这里停了好几年。车底住着一只蜥蜴。"
 
 #: data/planets.json:ochre.hubs[truck_stop].reason
-msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
-msgstr "卡车里有最后一程所需的燃料。唤醒它，整个 Ochre 的捆包售价都会上涨。"
+msgid "The truck's tank is still full. That fuel is for our last flight home."
+msgstr "卡车的油箱还是满的。这些燃料留给我们最后一次回家的飞行。"
 
 #: data/planets.json:ochre.hubs[truck_stop].hint
 msgid "Truck Stop OH-7. Clear the trash off the truck. Mind the lizard."
@@ -16935,6 +16944,10 @@ msgstr "冶炼厂烟囱"
 msgid "Dunes of waste rock round the old smelter."
 msgstr "废石堆成的沙丘环绕着旧冶炼厂。"
 
+#: data/planets.json:ochre.hubs[slag_dunes].reason
+msgid "The old smelter made every brick of Glass. Light it and the dunes get a crew."
+msgstr "老冶炼厂造出了每一块玻璃砖。点燃它，沙丘就能有一支队伍。"
+
 #: data/planets.json:ochre.hubs[slag_dunes].hint
 msgid "Slag Dunes. Light the old smelter stack again."
 msgstr "矿渣沙丘。让冶炼厂的老烟囱重新冒起烟来。"
@@ -16950,6 +16963,10 @@ msgstr "测绘桅杆"
 #: data/planets.json:ochre.hubs[glass_flats].desc
 msgid "Sand melted to glass by the two suns. The miners' survey mast still stands."
 msgstr "两颗太阳把沙子熔成了玻璃。矿工的测绘桅杆依然矗立。"
+
+#: data/planets.json:ochre.hubs[glass_flats].reason
+msgid "The survey mast saw the whole mine once. Raise it and it sees all eight bases."
+msgstr "从测绘桅杆上曾经能看到整座矿场。把它竖起来，就能看到全部八座基地。"
 
 #: data/planets.json:ochre.hubs[glass_flats].hint
 msgid "Sun-Glass Flats. Wake the survey mast. The glass here is what Ochre trades in."
@@ -19358,6 +19375,50 @@ msgstr "Ochre 有两个太阳，种花园的光照足够了。从这个发射台
 #: data/story_arc.json:planets.ochre.leave
 msgid "That call for help is from Tidewell. You heard it before I did."
 msgstr "求救声来自 Tidewell。你比我先听到了。"
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
+msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
+msgstr "清理斗轮，然后唤醒它。它会把矿渣磨成 Sifter 能清理的沙子。"
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_3.why
+msgid "Open the Spring Dome. The first green on Ochre starts at the water."
+msgstr "打开泉水穹顶。Ochre 的第一片绿色从水边开始。"
+
+#: data/story_arc.json:planets.ochre.steps.rocket_tier_2.why
+msgid "Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim."
+msgstr "在工作台装上 Mk II Glide，飞往矿坑边缘的台阶采面。"
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_4.why
+msgid "Wake the Wind Pump on the top bench. It is the first of our power for home."
+msgstr "唤醒最高一层台阶上的风力水泵。这是我们回家的第一份能量。"
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_5.why
+msgid "Turn the Sun Mirrors back to the suns. They fill the rest of our power."
+msgstr "把聚光镜重新转向太阳。它们会补足剩下的能量。"
+
+#: data/story_arc.json:planets.ochre.steps.rocket_tier_3.why
+msgid "Fit Mk III Halo at the workbench. Truck Stop OH-7 is a long way out."
+msgstr "在工作台装上 Mk III Halo。卡车驿站 OH-7 离这里很远。"
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_6.why
+msgid "Clear haul truck OH-7 and tap its tank. Mind the lizard under the bumper."
+msgstr "清理矿用卡车 OH-7，取出油箱里的燃料。小心保险杠下面的蜥蜴。"
+
+#: data/story_arc.json:planets.ochre.steps.hub_fly_7.why
+msgid "Slag Dunes, at the rocket. The old smelter there made every brick of Glass."
+msgstr "在火箭上选矿渣沙丘。那里的老冶炼厂造出了每一块玻璃砖。"
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_7.why
+msgid "Light the Smelter Stack. Its crew can clear the dunes of waste rock."
+msgstr "点燃冶炼厂烟囱。那里的队伍能清掉沙丘上的废石。"
+
+#: data/story_arc.json:planets.ochre.steps.hub_fly_8.why
+msgid "Sun-Glass Flats, at the rocket. The suns melted the sand there to glass."
+msgstr "在火箭上选日光玻璃平原。那里的沙子被太阳熔成了玻璃。"
+
+#: data/story_arc.json:planets.ochre.steps.hub_wake_8.why
+msgid "Raise the Survey Mast. From the flats it can see all eight bases."
+msgstr "竖起测绘桅杆。从平原上能看到全部八座基地。"
 
 #: data/story_arc.json:planets.tidewell.reason
 msgid "Its sea water can be made into fuel. And someone is calling."
@@ -21872,6 +21933,94 @@ msgstr "把 Anvil 全部清理干净"
 msgid "Finish the marked hexes. We need all five worlds clean to fly home."
 msgstr "清理完标记六角格。五个星球都干净了，我们才能飞回家。"
 
+#: data/planets/ochre/chapters.json:chapters[two_suns].title
+msgid "Two suns"
+msgstr "两个太阳"
+
+#: data/planets/ochre/chapters.json:chapters[two_suns].line
+msgid "Two suns up, Lumi. Start where the miners stopped."
+msgstr "两个太阳都升起来了，Lumi。从矿工们停下的地方开始吧。"
+
+#: data/planets/ochre/chapters.json:chapters[two_suns].done
+msgid "The old depot is clear, and WREN is on the air."
+msgstr "老仓库清理干净了，WREN 也接通了。"
+
+#: data/planets/ochre/chapters.json:chapters[fallen_wheel].line
+msgid "The big wheel fell the day the mine closed. It can still turn."
+msgstr "矿场关闭那天，大轮子倒下了。它还能转。"
+
+#: data/planets/ochre/chapters.json:chapters[fallen_wheel].done
+msgid "The Bucket Wheel is turning again."
+msgstr "斗轮又转起来了。"
+
+#: data/planets/ochre/chapters.json:chapters[own_depot].title
+msgid "A depot of our own"
+msgstr "我们自己的仓库"
+
+#: data/planets/ochre/chapters.json:chapters[own_depot].line
+msgid "They left this depot as it fell. Let's make it ours."
+msgstr "他们任由这座仓库塌着就走了。我们把它变成自己的吧。"
+
+#: data/planets/ochre/chapters.json:chapters[own_depot].done
+msgid "The depot has a Bot Bay, a roof and a Sand Sifter."
+msgstr "仓库有了机器人舱、屋顶和一台 Sand Sifter。"
+
+#: data/planets/ochre/chapters.json:chapters[water_under_glass].title
+msgid "Water under glass"
+msgstr "玻璃下的水"
+
+#: data/planets/ochre/chapters.json:chapters[water_under_glass].line
+msgid "There is water under Ochre. I can hear it in the old pipes."
+msgstr "Ochre 的地下有水。我能从旧管道里听到。"
+
+#: data/planets/ochre/chapters.json:chapters[water_under_glass].done
+msgid "The spring is open, and grass is following it."
+msgstr "泉水打开了，青草正跟着它生长。"
+
+#: data/planets/ochre/chapters.json:chapters[wind_and_mirrors].title
+msgid "Wind and mirrors"
+msgstr "风与镜子"
+
+#: data/planets/ochre/chapters.json:chapters[wind_and_mirrors].line
+msgid "Now the power, Lumi. Wind from the pit and light from two suns."
+msgstr "现在该找能量了，Lumi。矿坑里的风，还有两个太阳的光。"
+
+#: data/planets/ochre/chapters.json:chapters[wind_and_mirrors].done
+msgid "The wind pump and the mirrors are charging the rocket."
+msgstr "风力水泵和镜子正在给火箭充能。"
+
+#: data/planets/ochre/chapters.json:chapters[load_42].line
+msgid "One haul truck never left. Its tank is still full."
+msgstr "有一辆矿用卡车从没离开。它的油箱还是满的。"
+
+#: data/planets/ochre/chapters.json:chapters[load_42].done
+msgid "OH-7's fuel is aboard, and the depot runs on the suns."
+msgstr "OH-7 的燃料已经装上火箭，仓库也用上了太阳能。"
+
+#: data/planets/ochre/chapters.json:chapters[slag_and_glass].title
+msgid "Slag and glass"
+msgstr "矿渣与玻璃"
+
+#: data/planets/ochre/chapters.json:chapters[slag_and_glass].line
+msgid "Two bases left, Lumi. The smelter, and the glass past it."
+msgstr "还剩两个基地，Lumi。冶炼厂，还有它后面的玻璃平原。"
+
+#: data/planets/ochre/chapters.json:chapters[slag_and_glass].done
+msgid "All eight bases are awake, and WREN has a fix on the call."
+msgstr "八个基地全部唤醒，WREN 也找到了呼叫的位置。"
+
+#: data/planets/ochre/chapters.json:chapters[whole_pit].title
+msgid "The whole pit"
+msgstr "整座矿坑"
+
+#: data/planets/ochre/chapters.json:chapters[whole_pit].line
+msgid "The crews can hold Ochre now. Every hex from here is a gift."
+msgstr "队伍现在能照看 Ochre 了。从这里开始，每个六角格都是一份礼物。"
+
+#: data/planets/ochre/chapters.json:chapters[whole_pit].done
+msgid "Ochre is clean. The spring runs across the pit."
+msgstr "Ochre 干净了。泉水流过整座矿坑。"
+
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
 msgstr "在 Ochre 上清理 3 个六角格"
@@ -21884,21 +22033,237 @@ msgstr "清理旧运输站，我们就能循着矿工留下的痕迹往前走。
 msgid "A trail of slag leads from the depot to a wheel as tall as a house."
 msgstr "矿渣从旧运输站一路散落到巨轮旁。那轮子足有一栋房子那么高。"
 
+#: data/planets/ochre/route.json:objectives[ochre_sam_1].text
+msgid "Find one of Sam's things"
+msgstr "找到萨姆的一件东西"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_1].short
+msgid "Find Sam's lunch tin"
+msgstr "找到萨姆的饭盒"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_1].desc
+msgid "His lunch tin is under the trash near the depot."
+msgstr "他的饭盒就在仓库附近的垃圾下面。"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_1].lines
+msgid "Someone left a lunch tin out here, Lumi. There's still a name on the lid."
+msgstr "有人把饭盒落在这儿了，Lumi。盖子上还有名字呢。"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_2].text
+msgid "Find two of Sam's things"
+msgstr "找到萨姆的两件东西"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_2].short
+msgid "Find Sam's shift tally"
+msgstr "找到萨姆的值班记录"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_2].desc
+msgid "His shift tally is under the trash at the Fallen Wheel."
+msgstr "他的下井牌在倒下的巨轮那里，埋在垃圾下面。"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_2].lines
+msgid "Sam Okafor, B shift. He hung his tally by the wheel every morning."
+msgstr "萨姆·奥卡福，B 班。他每天早上都把牌子挂在轮子旁边。"
+
+#: data/planets/ochre/route.json:objectives[ochre_bay].desc
+msgid "Workbench, under Base. The depot needs its own workshop."
+msgstr "工作台，“基地”分类。仓库需要一个自己的工坊。"
+
+#: data/planets/ochre/route.json:objectives[ochre_bay].lines
+msgid "The miners left their robot workshop in its crate. Let's unpack it."
+msgstr "矿工们把机器人工坊留在了箱子里。我们来拆开它吧。"
+
+#: data/planets/ochre/route.json:objectives[ochre_base2].text
+msgid "Rebuild the depot to level 2"
+msgstr "把仓库重建到 2 级"
+
+#: data/planets/ochre/route.json:objectives[ochre_base2].short
+msgid "Depot to level 2"
+msgstr "仓库升到 2 级"
+
+#: data/planets/ochre/route.json:objectives[ochre_base2].desc
+msgid "Workbench, Upgrades tab. Room for one more robot."
+msgstr "工作台，“升级”页签。可以多放一台机器人。"
+
+#: data/planets/ochre/route.json:objectives[ochre_base2].lines
+msgid "Put a roof on the old depot, Lumi. The crew will need the shade."
+msgstr "给老仓库盖个屋顶吧，Lumi。队伍会需要阴凉的。"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifter].text
+msgid "Build a Sand Sifter"
+msgstr "建造一台 Sand Sifter"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifter].desc
+msgid "At the Bot Bay. Its drum sifts trash out of the sand."
+msgstr "在机器人舱建造。它的滚筒能把垃圾从沙子里筛出来。"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifter].lines
+msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
+msgstr "Ochre 有了自己的机器人。轮胎很软，不会陷进沙丘。"
+
+#: data/planets/ochre/route.json:objectives[ochre_hex20].text
+msgid "Clean 20 hexes on Ochre"
+msgstr "在 Ochre 上清理 20 个六角格"
+
+#: data/planets/ochre/route.json:objectives[ochre_hex20].desc
+msgid "Follow the marker. Your Sand Sifter's hexes count too."
+msgstr "跟着标记走。Sand Sifter 清理的六角格也算。"
+
+#: data/planets/ochre/route.json:objectives[ochre_hex20].lines
+msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
+msgstr "轮子把矿渣磨细了。沙子交给 Sifter，剩下的交给你。"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_3].text
+msgid "Find all three of Sam's things"
+msgstr "找到萨姆的全部三件东西"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_3].short
+msgid "Find Sam's goggles"
+msgstr "找到萨姆的护目镜"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_3].desc
+msgid "His dust goggles are under the trash at Spring Terraces."
+msgstr "他的防尘护目镜在泉水梯田那里，埋在垃圾下面。"
+
+#: data/planets/ochre/route.json:objectives[ochre_sam_3].lines
+msgid "Sam ate his lunch up here, in the shade. I think he left his goggles."
+msgstr "萨姆以前在这上面的阴凉处吃午饭。我想他把护目镜落下了。"
+
+#: data/planets/ochre/route.json:objectives[ochre_green].text
+msgid "Clean 2% of Ochre"
+msgstr "把 Ochre 清理到 2%"
+
+#: data/planets/ochre/route.json:objectives[ochre_green].short
+msgid "Ochre to 2%"
+msgstr "Ochre 到 2%"
+
+#: data/planets/ochre/route.json:objectives[ochre_green].desc
+msgid "Clean the marked hexes. Grass follows the water downhill."
+msgstr "清理标记的六角格。青草会跟着水往下坡长。"
+
+#: data/planets/ochre/route.json:objectives[ochre_green].lines
+msgid "Look at the terraces, Lumi. That is the first green Ochre has grown since the mine closed."
+msgstr "看那些台地，Lumi。这是矿场关闭以来 Ochre 长出的第一片绿色。"
+
+#: data/planets/ochre/route.json:objectives[ochre_base3].text
+msgid "Rebuild the depot to level 3"
+msgstr "把仓库重建到 3 级"
+
+#: data/planets/ochre/route.json:objectives[ochre_base3].short
+msgid "Depot to level 3"
+msgstr "仓库升到 3 级"
+
+#: data/planets/ochre/route.json:objectives[ochre_base3].desc
+msgid "Workbench, Upgrades tab. The spring can water a real depot."
+msgstr "工作台，“升级”页签。泉水足够供应一座真正的仓库。"
+
+#: data/planets/ochre/route.json:objectives[ochre_base3].lines
+msgid "There is water on Ochre now. The depot can grow with it."
+msgstr "Ochre 现在有水了。仓库可以跟着一起变大。"
+
+#: data/planets/ochre/route.json:objectives[ochre_seed].text
+msgid "Clean 5% of Ochre"
+msgstr "把 Ochre 清理到 5%"
+
+#: data/planets/ochre/route.json:objectives[ochre_seed].short
+msgid "Ochre to 5%"
+msgstr "Ochre 到 5%"
+
+#: data/planets/ochre/route.json:objectives[ochre_seed].desc
+msgid "Clean marked hexes near any base. Your crews help too."
+msgstr "清理任意基地附近标记的六角格。你的队伍也会帮忙。"
+
+#: data/planets/ochre/route.json:objectives[ochre_seed].lines
+msgid "The wind used to carry dust across the whole pit. Today it carried a seed."
+msgstr "以前风把灰尘吹遍整座矿坑。今天它带来了一颗种子。"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters3].text
+msgid "Run 3 Sand Sifters"
+msgstr "运行 3 台 Sand Sifter"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters3].short
+msgid "3 Sand Sifters"
+msgstr "3 台 Sand Sifter"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters3].desc
+msgid "At the Bot Bay. Sifters clear the sand round the mirrors."
+msgstr "在机器人舱建造。Sifter 会清掉镜子周围的沙子。"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters3].lines
+msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
+msgstr "镜子陷在齐膝深的沙子里。Sifter 能把沙子清掉，一道划痕都不留。"
+
 #: data/planets/ochre/route.json:objectives[ochre_power].text
-msgid "Clean 10% of Ochre"
-msgstr "把 Ochre 清理到 10%"
+msgid "Clean 8% of Ochre"
+msgstr "把 Ochre 清理到 8%"
+
+#: data/planets/ochre/route.json:objectives[ochre_power].short
+msgid "Ochre to 8%"
+msgstr "Ochre 达到 8%"
 
 #: data/planets/ochre/route.json:objectives[ochre_power].desc
 msgid "Fly to new bases. Each one you wake cleans while you’re away."
 msgstr "飞往新基地。唤醒的基地会在你离开后继续清理。"
 
 #: data/planets/ochre/route.json:objectives[ochre_power].lines
-msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
-msgstr "Lumi，泉水又流起来了。那台风力水泵能为我们回家的航程供电。"
+msgid "Wind and two suns, Lumi. That is all of Ochre's power. Now we need a full tank."
+msgstr "风和两个太阳，Lumi。这就是 Ochre 的全部能量。现在我们需要一箱燃料。"
+
+#: data/planets/ochre/route.json:objectives[ochre_base4].text
+msgid "Rebuild the depot to level 4"
+msgstr "把仓库重建到 4 级"
+
+#: data/planets/ochre/route.json:objectives[ochre_base4].short
+msgid "Depot to level 4"
+msgstr "仓库升到 4 级"
+
+#: data/planets/ochre/route.json:objectives[ochre_base4].desc
+msgid "Workbench, Upgrades tab. Sun panels for the depot's roof."
+msgstr "工作台的“升级”页签。给仓库屋顶装上太阳能板。"
+
+#: data/planets/ochre/route.json:objectives[ochre_base4].lines
+msgid "The mirrors have light to spare. Give the depot a roof that makes power."
+msgstr "镜子的光还有富余。给仓库装一个能发电的屋顶吧。"
+
+#: data/planets/ochre/route.json:objectives[ochre_charge].text
+msgid "Clean 11% of Ochre"
+msgstr "把 Ochre 清理到 11%"
+
+#: data/planets/ochre/route.json:objectives[ochre_charge].short
+msgid "Ochre to 11%"
+msgstr "Ochre 达到 11%"
+
+#: data/planets/ochre/route.json:objectives[ochre_charge].desc
+msgid "Clean marked hexes near any base. Every crew counts."
+msgstr "清理任意基地附近标记的六角格。每支队伍都算数。"
+
+#: data/planets/ochre/route.json:objectives[ochre_charge].lines
+msgid "OH-7's fuel is aboard and the cells are charging. Now the dust, Lumi."
+msgstr "OH-7 的燃料已经装好，电池也在充电。现在该对付灰尘了，Lumi。"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters5].text
+msgid "Run 5 Sand Sifters"
+msgstr "运行 5 台 Sand Sifter"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters5].short
+msgid "5 Sand Sifters"
+msgstr "5 台 Sand Sifter"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters5].desc
+msgid "At the Bot Bay. The dunes between the bases are theirs."
+msgstr "在机器人舱建造。基地之间的沙丘归它们负责。"
+
+#: data/planets/ochre/route.json:objectives[ochre_sifters5].lines
+msgid "The stack is lit, and the dunes round it are loose. Five drums could keep up."
+msgstr "烟囱点着了，周围的沙丘很松。有五台滚筒就能跟上。"
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].text
 msgid "Clean 15% of Ochre"
 msgstr "把 Ochre 清理到 15%"
+
+#: data/planets/ochre/route.json:objectives[ochre_exit].short
+msgid "Ochre to 15%"
+msgstr "Ochre 到 15%"
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].desc
 msgid "Help the crews clear the dust while WREN traces the signal."
@@ -21907,6 +22272,154 @@ msgstr "趁 WREN 追踪信号时，帮各支队伍扫清尘土。"
 #: data/planets/ochre/route.json:objectives[ochre_exit].lines
 msgid "There's a voice under the static. Let's see if we can get a fix on it."
 msgstr "杂音里有人说话。看看能不能找到信号源。"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_20].text
+msgid "Clean 20% of Ochre"
+msgstr "把 Ochre 清理到 20%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_20].short
+msgid "Ochre to 20%"
+msgstr "Ochre 到 20%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_25].text
+msgid "Clean 25% of Ochre"
+msgstr "把 Ochre 清理到 25%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_25].short
+msgid "Ochre to 25%"
+msgstr "Ochre 到 25%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_30].text
+msgid "Clean 30% of Ochre"
+msgstr "把 Ochre 清理到 30%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_30].short
+msgid "Ochre to 30%"
+msgstr "Ochre 到 30%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_35].text
+msgid "Clean 35% of Ochre"
+msgstr "把 Ochre 清理到 35%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_35].short
+msgid "Ochre to 35%"
+msgstr "Ochre 到 35%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_40].text
+msgid "Clean 40% of Ochre"
+msgstr "把 Ochre 清理到 40%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_40].short
+msgid "Ochre to 40%"
+msgstr "Ochre 到 40%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_45].text
+msgid "Clean 45% of Ochre"
+msgstr "把 Ochre 清理到 45%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_45].short
+msgid "Ochre to 45%"
+msgstr "Ochre 到 45%"
+
+#: data/planets/ochre/route.json:goals[ochre_cd_1].text
+msgid "Find a CD on Ochre"
+msgstr "在 Ochre 上找到一张 CD"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_50].text
+msgid "Clean 50% of Ochre"
+msgstr "把 Ochre 清理到 50%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_50].short
+msgid "Ochre to 50%"
+msgstr "Ochre 到 50%"
+
+#: data/planets/ochre/route.json:goals[ochre_base5].text
+msgid "Rebuild the depot to level 5"
+msgstr "把仓库重建到 5 级"
+
+#: data/planets/ochre/route.json:goals[ochre_base5].short
+msgid "Depot to level 5"
+msgstr "仓库升到 5 级"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_55].text
+msgid "Clean 55% of Ochre"
+msgstr "把 Ochre 清理到 55%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_55].short
+msgid "Ochre to 55%"
+msgstr "Ochre 到 55%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_60].text
+msgid "Clean 60% of Ochre"
+msgstr "把 Ochre 清理到 60%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_60].short
+msgid "Ochre to 60%"
+msgstr "Ochre 到 60%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_65].text
+msgid "Clean 65% of Ochre"
+msgstr "把 Ochre 清理到 65%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_65].short
+msgid "Ochre to 65%"
+msgstr "Ochre 到 65%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_70].text
+msgid "Clean 70% of Ochre"
+msgstr "把 Ochre 清理到 70%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_70].short
+msgid "Ochre to 70%"
+msgstr "Ochre 到 70%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_75].text
+msgid "Clean 75% of Ochre"
+msgstr "把 Ochre 清理到 75%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_75].short
+msgid "Ochre to 75%"
+msgstr "Ochre 到 75%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_80].text
+msgid "Clean 80% of Ochre"
+msgstr "把 Ochre 清理到 80%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_80].short
+msgid "Ochre to 80%"
+msgstr "Ochre 到 80%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_85].text
+msgid "Clean 85% of Ochre"
+msgstr "把 Ochre 清理到 85%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_85].short
+msgid "Ochre to 85%"
+msgstr "Ochre 到 85%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_90].text
+msgid "Clean 90% of Ochre"
+msgstr "把 Ochre 清理到 90%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_90].short
+msgid "Ochre to 90%"
+msgstr "Ochre 到 90%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_95].text
+msgid "Clean 95% of Ochre"
+msgstr "把 Ochre 清理到 95%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_95].short
+msgid "Ochre to 95%"
+msgstr "Ochre 到 95%"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].text
+msgid "Clean all of Ochre"
+msgstr "把 Ochre 全部清理干净"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].short
+msgid "Ochre to 100%"
+msgstr "Ochre 到 100%"
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
@@ -22303,6 +22816,15 @@ msgstr "把 Tidewell 清理到 30%"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell 达到 30%"
+
+#~ msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
+#~ msgstr "卡车里有最后一程所需的燃料。唤醒它，整个 Ochre 的捆包售价都会上涨。"
+
+#~ msgid "Clean 10% of Ochre"
+#~ msgstr "把 Ochre 清理到 10%"
+
+#~ msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
+#~ msgstr "Lumi，泉水又流起来了。那台风力水泵能为我们回家的航程供电。"
 
 #~ msgid "At the workbench, choose Bot Bay in the Build tab."
 #~ msgstr "在工作台的“建造”页签选择机器人舱。"
@@ -22750,9 +23272,6 @@ msgstr "Tidewell 达到 30%"
 
 #~ msgid "Twenty hexes next. The haze over your town is thinner already."
 #~ msgstr "接下来是二十个六角格。你镇子上空的尘雾已经薄了。"
-
-#~ msgid "Clean 25% of Ochre"
-#~ msgstr "把 Ochre 清理到 25%"
 
 #~ msgid "Plans for the base press and Lumi’s Auto Bale. Fit it at Chest Size 6."
 #~ msgstr "解锁基地压包机和Lumi的自动捆包。胸舱容量达到6级后即可安装。"

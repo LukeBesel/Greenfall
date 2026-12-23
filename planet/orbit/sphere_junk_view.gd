@@ -102,6 +102,8 @@ func setup(p_field: HexField) -> void:
 		sfield.heap_settle = settle_pile
 		if DevHooks.has("pile-shots"):
 			add_child(load("res://tools/pile_shots.gd").new())
+		if DevHooks.has("pile-walk"):
+			add_child(load("res://tools/pile_walk.gd").new())
 	if DevHooks.has("no-junk-lod"):
 		near_radius = 1e9
 		heavy_radius = 1e9

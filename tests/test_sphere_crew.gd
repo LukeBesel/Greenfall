@@ -433,7 +433,7 @@ func test_crew_clears_the_fallen_sign_during_a_live_yard_wake() -> void:
 	var fresh := await _sign_site(crew, 2)
 	var p := await _sign_site(crew, 1)
 	var d := (p.content.get_child(1) as VerdanceSite).dressing
-	var board := crew.surface.up_at(p.to_global(Vector3(d._sign_x, 0, -CityLayout.YARD_HALF - 0.45)))
+	var board := crew.surface.up_at(p.to_global(Vector3(d._sign_x, 0, d._sign_z)))
 	var pole := crew.surface.up_at(p.to_global(d._pole_tops()[2] * Vector3(1, 0, 1)))
 	crews._on_site_rebuilt(1, p)
 	crew._refresh_swarm_obstacles(0.0)
