@@ -905,9 +905,13 @@ static func light_string(env: Node, grn: KitMesh.Builder, o: Vector3, bs: Basis,
 		wire.append(hang.call(k / 12.0))
 	grn.tube("rubber", wire, 0.012, 4)
 	for k: int in n:
-		var at: Vector3 = hang.call((float(k) + 0.5) / n)
-		grn.add("rubber", KitMesh.bevel_cylinder(0.026, 0.07, 0.006, 8), Transform3D(Basis(), at - Vector3(0, 0.075, 0)))
-		grn.add(m(env, "bulb"), KitMesh.lathe(PackedVector3Array([Vector3(0, -0.2, 0), Vector3(0.036, -0.19, 0), Vector3(0.057, -0.15, 0), Vector3(0.05, -0.11, 0), Vector3(0.024, -0.07, 0)]), 10), Transform3D(Basis(), at))
+		hung_bulb(env, grn, hang.call((float(k) + 0.5) / n))
+
+
+## One socket and round bulb hanging from `at` on a wire.
+static func hung_bulb(env: Node, grn: KitMesh.Builder, at: Vector3) -> void:
+	grn.add("rubber", KitMesh.bevel_cylinder(0.026, 0.07, 0.006, 8), Transform3D(Basis(), at - Vector3(0, 0.075, 0)))
+	grn.add(m(env, "bulb"), KitMesh.lathe(PackedVector3Array([Vector3(0, -0.2, 0), Vector3(0.036, -0.19, 0), Vector3(0.057, -0.15, 0), Vector3(0.05, -0.11, 0), Vector3(0.024, -0.07, 0)]), 10), Transform3D(Basis(), at))
 
 
 ## A cloth shade sail stretched between three mast tops (local): hollow edges with a rope sewn in,

@@ -322,14 +322,6 @@ static func _light(g: KitMesh.Builder, p: Vector3, rng: float, energy: float) ->
 
 ## A lantern string from p0 to p1 (sagging): a thin dark wire always, warm bulbs when restored.
 static func _string(s: RimeHubSite, a: KitMesh.Builder, g: KitMesh.Builder, p0: Vector3, p1: Vector3, n: int, sag: float) -> void:
-	var bulb: SphereMesh = s._mats.get("_rb_bulb")
-	if bulb == null:
-		bulb = SphereMesh.new()
-		bulb.radius = 0.09
-		bulb.height = 0.2
-		bulb.radial_segments = 8
-		bulb.rings = 4
-		s._mats["_rb_bulb"] = bulb
 	var prev: Vector3 = p0
 	for k: int in n + 1:
 		var t: float = float(k) / n
@@ -338,8 +330,7 @@ static func _string(s: RimeHubSite, a: KitMesh.Builder, g: KitMesh.Builder, p0: 
 			a.rod(M("dark"), prev, q, 0.012, 4)
 		prev = q
 		if k > 0 and k < n:
-			g.rod(M("dark_rubber"), q, q - Vector3.UP * 0.09, 0.036, 5)
-			TideProps.add_mesh(g, M("bulb"), bulb, Transform3D(Basis(), q - Vector3(0, 0.12, 0)))
+			TideProps.hung_bulb(s, g, q)
 
 
 ## A cabin (RimeHubSite._cabin) at a layout point, footprint remembered.

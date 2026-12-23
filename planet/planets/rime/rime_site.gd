@@ -966,25 +966,11 @@ func _site_camp() -> void:
 		TideProps.pipe(a, p, Basis(), Vector3.ZERO, Vector3(0, 3.6, 0), 0.08, TideProps.m(self, "steel"), 8)
 		TideProps.lamp(a, grn, p, Basis(), Vector3(0, 3.5, 0), Vector3(1, 0, 0), TideProps.m(self, "steel"), TideProps.m(self, "lamp_warm"))
 		TideProps.solid_cyl(_groups["always"], p, Basis(), Vector3.ZERO, Vector3(0, 3.6, 0), 0.15)
-	var bulb := SphereMesh.new()
-	bulb.radius = 0.08
-	bulb.height = 0.16
-	bulb.radial_segments = 8
-	bulb.rings = 4
 	for i: int in posts.size():
 		var p0: Vector3 = posts[i] + Vector3(0, 3.5, 0)
 		var p1: Vector3 = posts[(i + 1) % posts.size()] + Vector3(0, 3.5, 0)
 		# The bulbs and their line appear together when power comes back.
-		# Share each joint with its bulb so the line cannot drift away.
-		var previous := p0
-		var cable := TideProps.m(self, "dark_rubber")
-		for k: int in 10:
-			var t: float = (k + 0.5) / 10.0
-			var joint := p0.lerp(p1, t) - Vector3.UP * (sin(t * PI) * 0.7)
-			grn.rod(cable, previous, joint, 0.025, 5)
-			TideProps.add_mesh(grn, TideProps.m(self, "bulb"), bulb, Transform3D(Basis(), joint - Vector3.UP * 0.065))
-			previous = joint
-		grn.rod(cable, previous, p1, 0.025, 5)
+		TideProps.light_string(self, grn, Vector3.ZERO, Basis(), p0, p1, 10, 0.7)
 	# Ruin: drifted junk heaps, a toppled drum stack, snow-buried sheet metal.
 	var heap: Array[Transform3D] = []
 	for k: int in 40:
