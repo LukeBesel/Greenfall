@@ -7,7 +7,7 @@ extends Node
 ##       --orbit-planet=anvil --no-intro --rocket-tier=9 --anvil-chapter=rail
 ## `--chapter-from=ID`, `--chapter-to=ID`: the first and the last step played (steps before it count as
 ## met). `--chapter-save=ID:SECONDS`: saves that long into the step and quits; `--chapter-resume` on the
-## same save folder goes on from there. `--chapter-shots=DIR` (absolute): a picture every
+## same save folder, without --fresh and --planet-start (they begin a new game), goes on from there. `--chapter-shots=DIR` (absolute): a picture every
 ## `--chapter-shot-every` seconds of play (default 12). `[chapter] ok / FAIL` lines are the checks; it
 ## quits when they are done, 1 after a FAIL.
 

@@ -2103,7 +2103,7 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 			return false
 		return _job_fly(os_, 0)
 	var job: Node = PlanetSteps.trail(world)
-	if job == null or p._cubing > 0.0:
+	if job == null or (p._cubing > 0.0 and p.can_process()):  # (in a seat the ram waits)
 		return job != null
 	_job_trip = true
 	var stop: int = PlanetSteps.trail_site(world, d)
