@@ -68,6 +68,14 @@ func _pass(s: float) -> void:
 		await get_tree().process_frame
 
 
+## Its 2.5 s are game time, and a slow computer's frames count for less than they take.
+func _opens(w: World) -> bool:
+	var until: int = Time.get_ticks_msec() + 10000
+	while not w.doc_view.is_open and Time.get_ticks_msec() < until:
+		await get_tree().process_frame
+	return w.doc_view.is_open
+
+
 func test_the_letter_waits_until_the_screen_is_free() -> void:
 	var t := _start()
 	var w: World = t.world
@@ -76,8 +84,7 @@ func test_the_letter_waits_until_the_screen_is_free() -> void:
 	await _pass(3.0)
 	assert_false(w.doc_view.is_open, "not over another screen")
 	w.screen = false
-	await _pass(0.3)
-	assert_true(w.doc_view.is_open, "it opens once that screen is closed")
+	assert_true(await _opens(w), "it opens once that screen is closed")
 	w.doc_view.close_doc()
 	await _pass(3.0)
 	assert_false(w.doc_view.is_open, "and only once")
@@ -87,8 +94,7 @@ func test_a_game_closed_before_the_letter_opened_opens_it_after_continue() -> vo
 	var t := _start()
 	_find_the_last(t)
 	t = _continue(t)
-	await _pass(3.0)
-	assert_true((t.world as World).doc_view.is_open, "still owed")
+	assert_true(await _opens(t.world), "still owed")
 	(t.world as World).doc_view.close_doc()
 	t = _continue(t)
 	await _pass(3.0)
