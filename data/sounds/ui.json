@@ -1,0 +1,73 @@
+{
+ "_doc": "Made by tools/build_area_sounds.py from tools/sounds/ui.py. Sources: docs/sounds/ui.md.",
+ "sounds": {
+  "ui_press": [
+   "ui/ui_press_1.ogg",
+   "ui/ui_press_2.ogg",
+   "ui/ui_press_3.ogg",
+   "ui/ui_press_4.ogg"
+  ],
+  "ui_focus": [
+   "ui/ui_focus_1.ogg",
+   "ui/ui_focus_2.ogg",
+   "ui/ui_focus_3.ogg",
+   "ui/ui_focus_4.ogg"
+  ],
+  "ui_slider": [
+   "ui/ui_slider_1.ogg",
+   "ui/ui_slider_2.ogg",
+   "ui/ui_slider_3.ogg",
+   "ui/ui_slider_4.ogg"
+  ],
+  "ui_tab": [
+   "ui/ui_tab_1.ogg",
+   "ui/ui_tab_2.ogg",
+   "ui/ui_tab_3.ogg"
+  ],
+  "ui_toggle_on": [
+   "ui/ui_toggle_on_1.ogg"
+  ],
+  "ui_toggle_off": [
+   "ui/ui_toggle_off_1.ogg"
+  ],
+  "ui_open": [
+   "ui/ui_open_1.ogg",
+   "ui/ui_open_2.ogg"
+  ],
+  "ui_close": [
+   "ui/ui_close_1.ogg",
+   "ui/ui_close_2.ogg"
+  ],
+  "ui_page": [
+   "ui/ui_page_1.ogg",
+   "ui/ui_page_2.ogg",
+   "ui/ui_page_3.ogg"
+  ],
+  "ui_new": [
+   "ui/ui_new_1.ogg"
+  ],
+  "ui_refused": [
+   "ui/ui_refused_1.ogg",
+   "ui/ui_refused_2.ogg"
+  ],
+  "ui_buy": [
+   "ui/ui_buy_1.ogg",
+   "ui/ui_buy_2.ogg"
+  ],
+  "ui_equip": [
+   "ui/ui_equip_1.ogg",
+   "ui/ui_equip_2.ogg"
+  ],
+  "ui_map_open": [
+   "ui/ui_map_open_1.ogg"
+  ],
+  "ui_map_close": [
+   "ui/ui_map_close_1.ogg"
+  ],
+  "ui_place": [
+   "ui/ui_place_1.ogg",
+   "ui/ui_place_2.ogg"
+  ]
+ },
+ "loops": []
+}
