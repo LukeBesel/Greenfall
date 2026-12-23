@@ -10,7 +10,7 @@ uniform float missing = 0.0;  // share of boards gone
 
 varying float along;
 varying float across;
-varying float strip;
+varying flat float strip;  // flat: interpolated, it shifts by a hair per pixel and the hashes below turn to speckle
 
 float h11(float n) { return fract(sin(n * 91.345) * 47453.5453); }
 
@@ -30,7 +30,7 @@ float vnoise(vec2 p) {
 void vertex() {
 	along = VERTEX.z * length(MODEL_MATRIX[2].xyz);
 	across = VERTEX.x;
-	strip = floor(dot(MODEL_MATRIX[3].xyz, vec3(3.1, 5.7, 7.3)));
+	strip = mod(floor(dot(MODEL_MATRIX[3].xyz, vec3(3.1, 5.7, 7.3))), 97.0);
 }
 
 void fragment() {
