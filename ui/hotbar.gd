@@ -42,6 +42,7 @@ var _xp_tick_t: float = 0.0
 var _lvl_t: float = 0.0  # level-up celebration time left
 var _lvl_text: String = ""
 var _reward: Array[Dictionary] = []
+var _paid: Dictionary = {}  # the amounts in _reward (LumiLevel.last_reward)
 var _lvl_num: int = 0
 var _core: float = -1.0
 var _core_t: float = 0.0
@@ -205,8 +206,16 @@ func _on_leveled(lv: int, reward_text: String) -> void:
 	_xp_tick = 0
 	_xp_tick_t = 0.0
 	_lvl_num = lv
+	var paid: Dictionary = lumi.last_reward.duplicate() if lumi else {}
+	if _lvl_t > 0.0 and _stands_aside():
+		# Several levels in one flight, or behind the map: one receipt for all of them.
+		for id: String in Currencies.IDS:
+			paid[id] = float(_paid.get(id, 0.0)) + float(paid.get(id, 0.0))
+		paid["extra"] = (str(_paid.get("extra", "")) + "  " + str(paid.get("extra", ""))).strip_edges()
+		reward_text = (_lvl_text + "  " + reward_text).strip_edges()
+	_paid = paid
 	_lvl_text = reward_text
-	_reward = reward_items(lumi.last_reward if lumi else {})
+	_reward = reward_items(paid)
 	_lvl_t = LVL_S
 	_shown_level = lv
 	_shown_xp = 0.0

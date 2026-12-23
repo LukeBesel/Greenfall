@@ -41,6 +41,28 @@ func test_a_level_reached_behind_the_map_is_shown_when_the_map_closes() -> void:
 	assert_false(_dock.celebrating(), "and then it goes")
 
 
+func _level(lv: int, cubes: float, parts: float, extra: String) -> void:
+	_dock.lumi.last_reward = {"cubes": cubes, "parts": parts, "extra": extra}
+	_dock._on_leveled(lv, "level %d" % lv)
+
+
+func test_levels_reached_behind_the_map_share_one_receipt() -> void:
+	_dock.lumi = autofree(LumiLevel.new())
+	_yard.hud.visible = false
+	_level(10, 100.0, 0.0, "Keepsake")
+	_level(11, 50.0, 15.0, "")
+	_level(12, 7.0, 0.0, "")
+	assert_eq(_dock._reward.size(), 3)
+	assert_eq(_dock._reward[0], {"id": "cubes", "text": "+" + Currencies.exact_text(157)})
+	assert_eq(_dock._reward[1], {"id": "parts", "text": "+15"})
+	assert_eq(_dock._reward[2], {"id": "", "text": "Keepsake"})
+	_yard.hud.visible = true
+	_dock._process(0.5)
+	_level(13, 9.0, 0.0, "")
+	assert_eq(_dock._reward.size(), 1, "in view a new level takes the strip for itself")
+	assert_eq(_dock._reward[0]["text"], "+9")
+
+
 func test_a_level_reached_on_landing_waits_for_the_arrival_title() -> void:
 	_dock._on_leveled(11, "+60 cubes")
 	_yard.hud.hold_corner(5.0, true)
