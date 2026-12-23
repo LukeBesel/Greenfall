@@ -56,7 +56,7 @@ func _sum(rows: Array, col: int, from: int = 0, to: int = 999) -> float:
 func test_the_test_stands_on_anvil() -> void:
 	assert_eq(str(Homeward.planet_def(Homeward.current_planet()).get("id", "")), "anvil")
 	assert_eq(HubPlan.entries("anvil").size(), 20, "Anvil has 20 bases")
-	assert_eq(HubPlan.main_total("anvil"), 16, "16 of them are the story's path")
+	assert_eq(HubPlan.main_total("anvil"), 19, "19 of them are the story's path")
 
 
 func test_a_wake_costs_its_place_in_the_order_not_the_base() -> void:

@@ -107,7 +107,7 @@ func test_chain_ids_are_unique_and_keep_the_ids_the_code_names() -> void:
 	assert_eq(ids[0], "anvil_gate", "the first job (Objectives.restore_away_hexes)")
 	var last: int = -1
 	for id: String in ["anvil_gate", "tower", "hub_fly_2", "hub_fly_5", "hub_fly_8", "anvil_trail", "hub_fly_12",
-			"hub_fly_16", "hub_wake_16", "anvil_count"]:
+			"hub_fly_16", "hub_wake_19", "anvil_count"]:
 		assert_gt(ids.find(id), last, "%s is on the card, in order" % id)
 		last = ids.find(id)
 	assert_eq(ids.back(), "anvil_count", "the story ends with a step of its own; the goals go on to 100%")
@@ -116,7 +116,7 @@ func test_chain_ids_are_unique_and_keep_the_ids_the_code_names() -> void:
 
 func test_every_main_base_is_flown_to_and_woken_in_order() -> void:
 	var ids: Array = _ids()
-	for k: int in range(2, 17):
+	for k: int in range(2, 20):
 		assert_gt(ids.find("hub_fly_%d" % k), -1)
 		assert_eq(ids.find("hub_wake_%d" % k), ids.find("hub_fly_%d" % k) + 1, "base %d is woken right after the flight" % k)
 		var fly: Dictionary = _chain()[ids.find("hub_fly_%d" % k)]
@@ -144,8 +144,8 @@ func test_wren_is_silent_before_her_tower() -> void:
 
 func test_the_story_ends_at_the_last_furnace() -> void:
 	var plan: Array = HubPlan.entries("anvil")
-	assert_eq(HubPlan.main_total("anvil"), 16)
-	assert_eq(str(plan[15]["id"]), "the_pour", "the last furnace is the last base of the story")
+	assert_eq(HubPlan.main_total("anvil"), 19)
+	assert_eq(str(plan[18]["id"]), "the_pour", "the last furnace is the last base of the story")
 	# At most three bases in a row before the card asks for something else.
 	var run: int = 0
 	for d: Dictionary in _chain():
@@ -196,7 +196,7 @@ func test_chapters_cover_the_chain() -> void:
 func test_every_step_and_goal_is_in_a_chapter() -> void:
 	var ids: Array = _ids()
 	var n: int = Chapters.list("anvil").size()
-	assert_eq(n, 9)
+	assert_eq(n, 10)
 	assert_eq(Chapters.of_step(0, ids, "anvil"), 0)
 	assert_eq(Chapters.of_step(ids.size() - 1, ids, "anvil"), n - 1)
 	var prev: int = 0

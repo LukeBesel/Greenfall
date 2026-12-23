@@ -536,8 +536,8 @@ func test_campaign_sites_have_a_plan_including_optional_stops() -> void:
 		assert_eq(HubPlan.entries(planet).size(), count, planet)
 		for site: int in count:
 			assert_false(HubPlan.entry(planet, site).is_empty(), "%s site %d" % [planet, site])
-	assert_eq(HubPlan.main_total("anvil"), 16)
-	for e: Dictionary in HubPlan.entries("anvil").slice(16):
+	assert_eq(HubPlan.main_total("anvil"), 19)
+	for e: Dictionary in HubPlan.entries("anvil").slice(19):
 		var site: int = e["site"]
 		assert_false(HubPlan.is_main("anvil", site))
 		assert_ne(SiteBuilders.hub_prefab("anvil", site), "")
