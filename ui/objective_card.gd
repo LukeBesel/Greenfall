@@ -315,6 +315,15 @@ func unfold_why() -> void:
 	_step_t = 0.0
 
 
+## The player asked for the way: the card fades in once more, with its instruction read from the start.
+func show_again() -> void:
+	unfold_why()
+	if not visible or _busy:
+		return
+	modulate.a = 0.0
+	create_tween().set_ignore_time_scale(true).tween_property(self, "modulate:a", 1.0, 0.45)
+
+
 ## [clarity] A step that starts while a menu is open (the Baler is bought AT the bench) used up its
 ## why line's WHY_S behind the menu: the player came back to a bare title. The clock waits.
 func _menu_open() -> bool:
@@ -617,7 +626,7 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 	# Radio can hide optional detail, but never the one actionable line.
 	# Yard and unlock cards already move their action into the title during speech.
 	var in_title: bool = brief and (def.has("_yard_clean") or def.get("_bay_action") == "unlock" or (def.has("_yard_offer") and not offer.is_empty()))
-	var show_why: bool = not in_title and _why.text != "" and (big or _hint_now == "")
+	var show_why: bool = not in_title and _why.text != "" and (big or _hint_now == "" or Settings.guide_level == Access.Guide.STRONG)  # strong: a hint never folds it away
 	_reward_row.visible = show_why and _why.visible_characters >= 0 and not brief
 	_why.visible = show_why and _why.visible_characters != 0
 	_hint.text = _hint_now
