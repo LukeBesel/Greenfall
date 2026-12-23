@@ -972,6 +972,23 @@ func test_a_prefab_yard_on_open_ground_keeps_to_the_anchors() -> void:
 	assert_eq((lay["moved"] as PackedStringArray).size(), 0)
 
 
+## The sled takes E within 3.0 m: parked 1.5 m from where Lumi stands at another machine, it had that machine's E.
+func test_the_called_sled_parks_out_of_reach_of_the_other_machines_e() -> void:
+	var g: Array = _grid([])
+	var pad: Transform3D = _anchors()[2]
+	# The workbench near the rocket, on the side of the Sled Post; the depot across the yard.
+	var bench := Transform3D(Basis(Vector3.UP, deg_to_rad(330.0)), Vector3(4.0, 0, -6.93))
+	var lay: Dictionary = await FarYard.pick_spots(Transform3D(Basis(Vector3.UP, PI), Vector3(0, 0, 8.0)), bench, pad, [], g[0], g[1], 12.0)
+	if not lay.has(SLED_POST):
+		fail_test("open ground all round, and no Sled Post")
+		return
+	var park: Vector3 = (lay[SLED_POST] as Transform3D) * (SledPost.PARK - SledPost.POST)
+	for id: String in ["bench", "locker", "bot_bay"]:
+		var e: Vector3 = (lay[id] as Transform3D) * Vector3(0, 0, ((FarYard.SPOTS[id] as Array)[2] as Vector2).y * 0.5 + 0.9)
+		assert_gt(Vector2(e.x - park.x, e.z - park.z).length(), HoverSled.REACH, "E at the %s is not the parked sled's" % id)
+	assert_eq((lay["far"] as PackedStringArray).size(), 0, "and all of it inside the core")
+
+
 func test_a_prefab_yard_moves_out_of_buildings_and_stays_in_the_core() -> void:
 	# A building over the depot anchor and another where the Locker would go beside the bench.
 	var g: Array = _grid([[3.0, 0.5, 10.0, 7.0], [-10.0, -3.0, -3.5, 1.0]])

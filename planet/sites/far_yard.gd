@@ -395,6 +395,7 @@ static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, o
 		return ix >= 0 and iz >= 0 and ix < n and iz < n and state[iz * n + ix] == 3
 	var placed: Array = [[land, LAND_R], [Vector3(pad.origin.x, 0, pad.origin.z), ROCKET_R]]
 	placed.append_array(others)
+	var e_points: Array[Vector3] = []  # where Lumi stands at the machines placed so far
 	var out: Dictionary = {}
 	var moved := PackedStringArray()  # (packed arrays are values: kept here, put in `out` at the end)
 	var far := PackedStringArray()
@@ -432,7 +433,7 @@ static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, o
 						continue
 					var b: Basis = pref.basis if rr == 0.0 or offset.length() < 1.0 \
 						else Basis(Vector3.UP, atan2(-offset.x, -offset.y))
-					var discs: Array = _spot_discs(id, Transform3D(b, c), reach_at, placed, bool(t[1]))
+					var discs: Array = _spot_discs(id, Transform3D(b, c), reach_at, placed, e_points, bool(t[1]))
 					if discs.is_empty():
 						continue
 					var trial: Array = placed.duplicate()
@@ -465,6 +466,8 @@ static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, o
 		if (id == "depot" or id == "bench") and xf.origin.distance_to(pref.origin) > 0.01:
 			moved.append(id)
 		placed.append_array(got[1])
+		if SPOTS.has(id):
+			e_points.append(xf * e_local(id))
 	out["moved"] = moved
 	out["far"] = far
 	return out
@@ -473,9 +476,10 @@ static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, o
 ## The discs [pos, radius] a machine at xf takes, if it fits there (else []): on reachable ground
 ## under its footprint, its E point reachable, a lane clear of everything placed. The depot brings
 ## its bin (on its +X, or its -X when that side has no room). The Sled Post needs open ground for the
-## sled it calls, too: not kept as a disc, because a parked sled stops nobody. `tight` (a Sled Post
+## sled it calls, too: not kept as a disc, because a parked sled stops nobody. But it takes E within
+## HoverSled.REACH, so it parks further than that from the other machines' `e_points`. `tight` (a Sled Post
 ## that is paid for): only off the other machines, its E point too, no lane and no ground for the sled.
-static func _spot_discs(id: String, xf: Transform3D, reach_at: Callable, placed: Array, tight: bool = false) -> Array:
+static func _spot_discs(id: String, xf: Transform3D, reach_at: Callable, placed: Array, e_points: Array[Vector3], tight: bool = false) -> Array:
 	var spaced := func(l: Vector3, rad: float) -> bool:
 		for q: Array in placed:
 			var qp: Vector3 = q[0]
@@ -498,6 +502,9 @@ static func _spot_discs(id: String, xf: Transform3D, reach_at: Callable, placed:
 		for q: Array in placed:
 			var qp: Vector3 = q[0]
 			if Vector2(qp.x - park.x, qp.z - park.z).length() < SLED_R + float(q[1]):
+				return []
+		for at: Vector3 in e_points:
+			if Vector2(at.x - park.x, at.z - park.z).length() <= HoverSled.REACH:
 				return []
 	if id != "depot":
 		return [[xf.origin, r]]
