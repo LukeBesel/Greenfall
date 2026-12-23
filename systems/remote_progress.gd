@@ -260,6 +260,8 @@ static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) ->
 			for key: String in ["unit_rate", "efficiency"]:
 				if r.has(key):
 					e[key] = r[key]
+			if not e.has("unit_rate") and e["role"] in CrewTending.ROLES:
+				e["unit_rate"] = 0.0  # a save from before the rate was written: as the landing counts it
 			robots.append(e)
 			if not by_hub.has(e["hub"]):
 				by_hub[e["hub"]] = []
@@ -594,7 +596,7 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	# A care package's extra is capped (compute_boosted): take the same share of extra seconds.
 	var fleet: Array = []
 	for u: Dictionary in crews.crew.robots():
-		fleet.append({"type": u["type"], "tier": u["tier"], "role": u["role"]})
+		fleet.append(CrewRate.away_robot(u["type"], u["tier"], u["role"]))
 	# [away] The HUD's planet % before and after: what the arrival line says the robots cleaned.
 	var sm: SiteManager = crews.globe.site_manager if crews.globe != null else null
 	var before: float = sm.planet_fraction() if sm != null else 0.0
