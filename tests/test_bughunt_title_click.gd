@@ -52,6 +52,13 @@ func _click(b: Button) -> void:
 		get_viewport().push_input(e, true)
 
 
+## How often a button was pressed from now on. What CONTINUE does next depends on the profile.
+func _presses(b: Button) -> Array[int]:
+	var n: Array[int] = [0]
+	b.pressed.connect(func() -> void: n[0] += 1)
+	return n
+
+
 func _to_the_fade() -> void:
 	Loader.release(self)
 	while int(Loader.get("_stage")) == 3:
@@ -62,20 +69,19 @@ func _to_the_fade() -> void:
 func test_a_click_on_continue_in_the_fade_onto_the_title_counts() -> void:
 	_cover(LoadingScreen.TITLE_SCENE)
 	await wait_process_frames(2)
+	var n: Array[int] = _presses(_title.get("_continue"))
 	_click(_title.get("_continue"))
-	assert_false(bool(_title.get("_leaving")), "nothing starts under the loading picture")
+	assert_eq(n[0], 0, "nothing starts under the loading picture")
 	await _to_the_fade()
 	assert_true(Loader.busy(), "the picture is still fading")
 	_click(_title.get("_continue"))
-	assert_true(bool(_title.get("_leaving")), "CONTINUE takes the click")
+	assert_eq(n[0], 1, "CONTINUE takes the click")
 
 
 func test_settings_too() -> void:
 	_cover(LoadingScreen.TITLE_SCENE)
 	await _to_the_fade()
-	for b: Node in (_title.get("_menu_box") as Node).get_children():
-		if (b as Button).text == tr("Settings").to_upper():
-			_click(b as Button)
+	_click((_title.get("_menu_box") as Node).get_node("Settings") as Button)
 	assert_true((_title.get("_settings") as Control).visible, "SETTINGS opens")
 
 
@@ -83,5 +89,6 @@ func test_the_fade_onto_the_game_still_holds_the_mouse() -> void:
 	_cover("res://scenes/slice.tscn")
 	await _to_the_fade()
 	assert_true(Loader.busy())
+	var n: Array[int] = _presses(_title.get("_continue"))
 	_click(_title.get("_continue"))
-	assert_false(bool(_title.get("_leaving")))
+	assert_eq(n[0], 0)
