@@ -144,7 +144,9 @@ func test_an_older_game_never_writes_over_the_other_windows_save() -> void:
 		for i: int in 3:  # the second save used to rotate the last copy out of the backup too
 			match how:
 				"focus loss":
+					SaveManager._gathered_path = ""  # as if ten seconds had gone by
 					SaveManager.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+					SaveManager.finish_write()
 				"autosave":
 					SaveManager.save_game(true, true)
 					SaveManager.finish_write()

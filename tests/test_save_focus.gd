@@ -62,7 +62,7 @@ func test_an_alt_tab_saves_once_and_off_the_main_thread() -> void:
 
 func test_an_autosave_never_waits_for_the_one_before() -> void:
 	SaveManager._write_task = WorkerThreadPool.add_task(func() -> void: OS.delay_msec(400))
-	SaveManager._write_box = [true]
+	SaveManager._write_box = [true, false]
 	SaveManager._write_path = SaveManager.slot_path()
 	var keep := SaveManager._timer
 	SaveManager._timer = SaveManager.AUTOSAVE_INTERVAL

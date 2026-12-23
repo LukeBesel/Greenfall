@@ -211,8 +211,8 @@ func test_a_refused_profile_write_tells_and_recovers() -> void:
 func test_a_refused_new_game_leaves_the_title_on_the_old_game() -> void:
 	_save(700.0)
 	CradleMode.save_profile()
-	var block := SaveManager.profile_dir(2).path_join(CradleMode.PROFILE_FILE) + ".tmp"
-	DirAccess.make_dir_recursive_absolute(block)
+	var block := SaveManager.profile_dir(2)  # a file where the profile's folder should be
+	FileAccess.open(block, FileAccess.WRITE).store_string("x")
 	var picker := ProfilePicker.new()
 	add_child_autofree(picker)
 	picker.open_picker()

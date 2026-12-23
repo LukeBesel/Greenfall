@@ -86,6 +86,7 @@ func _ready() -> void:
 		ovp.disable_3d = true
 	var obb: BuildBudget = BuildBudget.current
 	await orbit.build(self)
+	SaveManager.build_over()  # [ss-damage] a build a script error cut short is never saved
 	if building:
 		if obb and DevHooks.has("load-report"):
 			print("[slice] globe build spread over %d frames, longest slice %.0f ms (%s)" % [obb.frames, obb.longest_us / 1000.0, obb.longest_at])
