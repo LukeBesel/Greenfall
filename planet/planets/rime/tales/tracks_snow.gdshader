@@ -5,8 +5,8 @@ render_mode diffuse_burley, specular_schlick_ggx;
 
 #include "res://planet/planets/rime/tales/tracks_snow.gdshaderinc"
 
-uniform vec3 crest : source_color = vec3(0.83, 0.85, 0.87);
-uniform vec3 hollow : source_color = vec3(0.68, 0.74, 0.81);
+uniform vec3 crest : source_color = vec3(0.66, 0.7, 0.74);
+uniform vec3 hollow : source_color = vec3(0.5, 0.58, 0.67);
 uniform sampler2D grain : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D grain_n : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float relief = 0.1;

@@ -9,8 +9,8 @@ uniform sampler2D mask : hint_default_white, repeat_disable, filter_linear;
 uniform float radius = 20.0;
 uniform float shallow = 0.16;
 uniform float deep = 0.25;
-uniform vec3 crest : source_color = vec3(0.88, 0.89, 0.91);
-uniform vec3 hollow : source_color = vec3(0.75, 0.8, 0.87);
+uniform vec3 crest : source_color = vec3(0.74, 0.77, 0.8);
+uniform vec3 hollow : source_color = vec3(0.6, 0.66, 0.74);
 uniform sampler2D grain : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 
 varying vec2 at;

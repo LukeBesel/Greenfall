@@ -12,10 +12,10 @@ render_mode diffuse_burley, specular_schlick_ggx;
 uniform int sole = 0;             // 1 nails, 2 crescent, else plain
 uniform float heavy = 0.4;        // for what is not one of a line
 uniform bool lined = true;        // one of a MultiMesh
-uniform vec3 light_ice : source_color = vec3(0.6, 0.82, 0.93);
-uniform vec3 heavy_ice : source_color = vec3(0.3, 0.55, 0.74);
+uniform vec3 light_ice : source_color = vec3(0.5, 0.74, 0.86);
+uniform vec3 heavy_ice : source_color = vec3(0.25, 0.5, 0.69);
 uniform vec3 deep : source_color = vec3(0.05, 0.17, 0.31);
-uniform vec3 snow : source_color = vec3(0.78, 0.82, 0.87);
+uniform vec3 snow : source_color = vec3(0.64, 0.69, 0.75);
 uniform float inner = 0.16;       // the ice's own faint light at night
 
 varying vec3 op;

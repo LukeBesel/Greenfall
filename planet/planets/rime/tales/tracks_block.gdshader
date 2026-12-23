@@ -6,8 +6,8 @@ render_mode diffuse_burley, specular_schlick_ggx;
 
 #include "res://planet/planets/rime/tales/lake_noise.gdshaderinc"
 
-uniform vec3 pale : source_color = vec3(0.82, 0.86, 0.9);
-uniform vec3 shade : source_color = vec3(0.56, 0.67, 0.79);
+uniform vec3 pale : source_color = vec3(0.7, 0.75, 0.8);
+uniform vec3 shade : source_color = vec3(0.5, 0.6, 0.7);
 uniform vec3 warm : source_color = vec3(1.0, 0.62, 0.3);
 uniform vec3 lamp_at = vec3(0.0, 0.9, -0.9);
 
@@ -44,7 +44,11 @@ void fragment() {
 	float near = 1.0 / (1.0 + d2 * 0.22);
 	vec3 e = warm * near * max(facing, 0.0) * room * 0.55 * col;
 	float through = COLOR.a * smoothstep(0.35, -0.5, facing);
-	e += mix(vec3(0.85, 0.3, 0.09), warm, near) * through * near * (edge * edge * 1.15 + 0.2 + 0.22 * cloud * seed);
+	// Brightest down in a joint, gone a hand's breadth away; the thinner blocks let some through all over.
+	float seam = COLOR.r + (1.0 - COLOR.r) * exp(-in_m * 22.0) * 0.55;
+	vec3 lit = mix(vec3(0.75, 0.24, 0.05), vec3(1.0, 0.55, 0.2), near) * through * (0.35 + near) * (seam * 0.95 + (0.1 + 0.5 * seed * seed) * (0.4 + cloud) * 0.5);
+	ALBEDO *= 1.0 - 0.75 * clamp(lit.r * 1.3, 0.0, 1.0) * lamp;  // the night's blue is lost in it
+	e += lit;
 	EMISSION = e * lamp + col * vec3(0.03, 0.05, 0.08);
 	NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * (MODEL_NORMAL_MATRIX * (vec3(cloud, grit, vnoise(q * 11.0)) - 0.5) * 0.3) + mat3(VIEW_MATRIX) * MODEL_NORMAL_MATRIX * vec3(0.0, stroke * 0.06, 0.0));
 	ROUGHNESS = 0.9;

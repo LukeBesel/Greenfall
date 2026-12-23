@@ -64,8 +64,8 @@ func _go() -> void:
 		if day != is_day:
 			is_day = day
 			if air != null:
-				remove_child(air)
-				stage.add_child(air)
+				air.free()
+				stage.set("_air", null)
 			stage.call("_light", day == 0)
 			air = stage.get("_air")
 			stage.remove_child(air)
@@ -127,6 +127,9 @@ func _shots() -> Array:
 		["close_day", _close, Vector3(0, 1.9, 2.6), Vector3(0, 0, 0)],
 		["powder_day", _powder, eye, see],
 		["shelter_day", _shelter.bind(true), Vector3(3.6, 3.2, 8.2), Vector3(0, 0.9, 0.4)],
+		["boots", _boots, Vector3(0, 1.3, 2.7), Vector3(0, 0.25, 0)],
+		["rack_day", _rack, Vector3(0, 2.4, 3.6), Vector3(0, 0.85, 0)],
+		["edge_day", _edge, Vector3(0, 4.6, 7.5), Vector3(0, 0.3, 17.5)],
 		["finds_day", _finds, Vector3(0, 2.7, 3.6), Vector3(0, 0.1, 0)],
 	]
 
@@ -139,7 +142,7 @@ func _field() -> void:
 	var way := PackedVector2Array([Vector2(6.4, 6), Vector2(5.6, 0), Vector2(8.5, -9)])
 	_put(Props.runners(way))
 	_put(Props.stick_holes(PackedVector2Array([Vector2(-3.4, 3.6), Vector2(-3.2, 1.6), Vector2(-3.0, -0.4), Vector2(-2.8, -2.4)])))
-	_put(PatchModel.new(), Vector3(-0.9, 0, 3.4), PI)
+	_put(PatchModel.new(), Vector3(-0.9, 0, 3.4), 0.0)
 	_put(Props.dress(R, 7))
 
 
@@ -180,7 +183,7 @@ func _powder() -> void:
 func _shelter(open: bool) -> void:
 	_put(Props.shelter(open))
 	_put(Props.fiddle_case(true), Vector3(0.05, 0.0, -0.35), 0.25)
-	_put(PatchModel.new(), Vector3(-2.2, 0, 4.4), PI * 0.8)
+	_put(PatchModel.new(), Vector3(-1.7, 0, 5.0), -0.3)
 	_put(Props.prints(walk(Vector2(1.8, 7.0), Vector2(0.2, 3.7), "crescent", 0.2, 0.75)))
 
 
@@ -190,12 +193,12 @@ func _hut() -> void:
 	_fill(rack)
 	_put(Props.flag_pole(true), Vector3(-2.7, 0, 1.0))
 	_put(Props.flag_pole(false), Vector3(-3.7, 0, 0.6))
-	_put(PatchModel.new(), Vector3(1.0, 0, 2.6), PI)
+	_put(PatchModel.new(), Vector3(1.0, 0, 2.6), 0.3)
 
 
 func _fill(rack: Node3D) -> void:
 	for k: int in 3:
-		var pair: Node3D = Props.boots(Props.SOLES[k])
+		var pair: Node3D = Props.boots(Props.SOLES[k], false)
 		pair.transform = Props.rack_slots()[k]
 		rack.add_child(pair)
 		Props.set_tag(rack, k, ["Aino", "Pekka", "Ilse"][k])
@@ -242,3 +245,9 @@ func _count() -> void:
 					near = minf(near, Vector2(q.x, q.z).length())
 			if near < r - 2.5:
 				print("[tracks-props] dress %.0f seed %d TOO NEAR: %.2f" % [r, sd, near])
+
+
+func _boots() -> void:
+	for k: int in 3:
+		_put(Props.boots(Props.SOLES[k]), Vector3(k - 1.0, 0, 0))
+	_put(Props.hut(), Vector3(-1.0, 0, -2.2))

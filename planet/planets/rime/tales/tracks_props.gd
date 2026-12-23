@@ -199,13 +199,13 @@ static func _print_mesh(kind: String, left: bool) -> ArrayMesh:
 					g.wall(_at_y(q, H * 0.3, 0.012), _at_y(q, H), Color(0, 0.6, 0.5, 0), Color(0, 1, 0.95, 0.2), 0.2)
 					g.lid(_at_y(q, H), Color(0, 1, 1, 1))
 			"drag":  # the furrow of a toe that did not lift: a low ridge from behind up to the heel
-				var spine: Array[Vector3] = [Vector3(0.03, 0.02, -0.86), Vector3(0.036, 0.035, -0.7), Vector3(0.022, 0.048, -0.52), Vector3(0.0, 0.05, -0.33), Vector3(0.0, 0.05, -0.24)]
+				var spine: Array[Vector3] = [Vector3(0.045, 0.01, -0.84), Vector3(0.05, 0.022, -0.66), Vector3(0.022, 0.034, -0.48), Vector3(0.012, 0.026, -0.36)]
 				var o := PackedVector2Array()
 				for p: Vector3 in spine:
 					o.append(Vector2(p.x + p.y, p.z))
 				for i: int in range(spine.size() - 1, -1, -1):
 					o.append(Vector2(spine[i].x - spine[i].y, spine[i].z))
-				_pedestal(g, _ccw(o), H * 0.52, 0.8, 5)
+				_pedestal(g, _ccw(o), H * 0.42, 0.9, 5)
 			_:
 				_pedestal(g, _ccw(_sole(kind, 22)), H, 1.0, 2)
 		return g.commit())
@@ -246,6 +246,7 @@ static func prints(list: Array) -> Node3D:
 		var kind: String = key.get_slice(":", 0)
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true  # (without them Compatibility reads the mesh's own colours as black)
 		mm.use_custom_data = true
 		mm.mesh = _print_mesh(kind, key.ends_with("true"))
 		var of: Array = groups[key]
@@ -256,6 +257,7 @@ static func prints(list: Array) -> Node3D:
 			var depth: float = clampf(e[3], 0.0, 1.0)
 			var size: float = e[4]
 			var bs: Basis = Basis(Vector3.UP, p.z) * Basis.from_scale(Vector3(size * lerpf(0.94, 1.2, depth), lerpf(LOW, HIGH, depth) / H, size))
+			mm.set_instance_color(j, Color.WHITE)
 			mm.set_instance_transform(j, Transform3D(bs, Vector3(p.x, 0, p.y)))
 			var lee: Vector3 = Basis(Vector3.UP, -p.z) * Vector3(LEE.x, 0, LEE.y)
 			mm.set_instance_custom_data(j, Color(0, depth, 0, atan2(lee.z, lee.x)))
@@ -294,8 +296,9 @@ static func set_over(node: Node3D, i: int, k: float) -> void:
 ## A line of points as one low ridge of ice, `wide` at its top.
 static func _ridge_line(g: Geo, points: PackedVector2Array, off: float, wide: float, high: float) -> void:
 	var curve := Curve2D.new()
-	for p: Vector2 in points:
-		curve.add_point(p)
+	for i: int in points.size():
+		var t: Vector2 = (points[mini(i + 1, points.size() - 1)] - points[maxi(i - 1, 0)]) * 0.17
+		curve.add_point(points[i], -t, t)
 	var ln: float = curve.get_baked_length()
 	var m: int = maxi(3, ceili(ln / 0.4))
 	var rows: Array[Array] = [[], [], [], []]
@@ -359,10 +362,12 @@ static func stick_holes(points: PackedVector2Array) -> Node3D:
 	n.name = "StickHoles"
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
 	mm.use_custom_data = true
 	mm.mesh = mesh
 	mm.instance_count = points.size()
 	for i: int in points.size():
+		mm.set_instance_color(i, Color.WHITE)
 		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, i * 1.7), Vector3(points[i].x, 0, points[i].y)))
 		mm.set_instance_custom_data(i, Color(0, 0.4, 0, atan2(LEE.y, LEE.x) + i * 1.7))
 	var mi := MultiMeshInstance3D.new()
@@ -502,7 +507,9 @@ static func _snow_prop() -> Material:
 		m.uv1_triplanar = true
 		m.uv1_scale = Vector3.ONE * 0.45
 		m.normal_scale = 0.7
-		m.albedo_color = Color(0.74, 0.8, 0.88)
+		m.albedo_color = Color(0.68, 0.73, 0.79)
+		m.emission_enabled = true  # what the snow round it throws back: its shaded side is not a rock
+		m.emission = Color(0.03, 0.046, 0.08)
 		return m)
 
 
@@ -608,6 +615,22 @@ static func _plate(o: PackedVector2Array, y0: float, y1: float, cham: float = 0.
 	return [g.v, g.n, g.c, g.uv, g.idx]
 
 
+## Snow lying on something: a flat cushion, size = its half width, height and half depth.
+static func _cap(b: KitMesh.Builder, size: Vector3, t: Transform3D, sd: int = 4) -> void:
+	b.add("snow", Lake._dome(sd, 13, 4), t * Transform3D(Basis.from_scale(size), Vector3.ZERO))
+
+
+static func _warm(at: Vector3, energy: float, reach: float) -> OmniLight3D:
+	var l := OmniLight3D.new()
+	l.name = "Light"
+	l.position = at
+	l.light_color = Color(1.0, 0.68, 0.36)
+	l.light_energy = energy
+	l.omni_range = reach
+	l.omni_attenuation = 1.3
+	return l
+
+
 # --- Boots and the rack ---------------------------------------------------------------------------------
 
 ## One old boot, sole at y = 0, toe at +z, as long as a print; t places it.
@@ -666,7 +689,8 @@ static func _boot(b: KitMesh.Builder, kind: String, left: bool, t: Transform3D) 
 
 
 ## A pair of old boots tipped on their backs, soles to +z and a little up. "paw": a dog's two snow boots.
-static func boots(kind: String) -> Node3D:
+## drift: a little snow blown against them; not in the rack.
+static func boots(kind: String, drift: bool = true) -> Node3D:
 	var n: Node3D = _node("Boots")
 	n.add_child(_kit("boots:" + kind, func(b: KitMesh.Builder) -> void:
 		if kind == "paw":
@@ -676,12 +700,12 @@ static func boots(kind: String) -> Node3D:
 					_oval(Vector3(0, 0.15, -0.03), Vector3(0.09, 0, 0), Vector3(0, 0, 0.09)), _oval(Vector3(0, 0.3, -0.04), Vector3(0.1, 0, 0), Vector3(0, 0, 0.1))])), t)
 				for p: Vector3 in [Vector3(0, -0.055, 0.075), Vector3(-0.088, 0.04, 0.033), Vector3(-0.034, 0.105, 0.033), Vector3(0.034, 0.105, 0.033), Vector3(0.088, 0.04, 0.033)]:
 					b.add("paint:#2a2422", KitMesh.lathe(PackedVector3Array([Vector3(p.z, 0, 0.4), Vector3(p.z * 0.8, 0.014, 1), Vector3(0, 0.018, 0)]), 8), t * KitMesh.xf(Vector3(p.x, 0.002, p.y), Vector3(180, 0, 0)))
-			Lake._mound(b, Vector3(0, -0.01, -0.12), 0.5, 0.1, 6)
 			return
 		# standing on the heel, the leg behind: the sole looks at +z
 		_boot(b, kind, false, KitMesh.xf(Vector3(-0.19, 0.32, 0.03), Vector3(-66, 7, 3)))
-		_boot(b, kind, true, KitMesh.xf(Vector3(0.19, 0.32, 0.0), Vector3(-62, -9, -4)))
-		Lake._mound(b, Vector3(0, -0.01, -0.22), 0.62, 0.13, 4)))
+		_boot(b, kind, true, KitMesh.xf(Vector3(0.19, 0.32, 0.0), Vector3(-62, -9, -4)))))
+	if drift:
+		n.add_child(_kit("bootdrift", func(b: KitMesh.Builder) -> void: Lake._mound(b, Vector3(0, -0.01, -0.22), 0.62, 0.13, 4)))
 	return n
 
 
@@ -704,13 +728,18 @@ static func boot_rack() -> Node3D:
 		for x: float in [-0.49, 0.49]:
 			Lake._box(b, DARK, Vector3(0.05, 0.56, 0.5), Vector3(x, 0.82, -0.1), Vector3(12, 0, 0))
 		Lake._box(b, OLD, Vector3(3.5, 0.045, 0.66), Vector3(0, 1.77, -0.1), Vector3(9, 0, 0))
-		Lake._mound(b, Vector3(-0.1, 1.795, -0.12), 1.0, 0.11, 21, Vector3(1.6, 1, 0.3))
+		_cap(b, Vector3(1.05, 0.12, 0.3), KitMesh.xf(Vector3(-0.62, 1.785, -0.1), Vector3(9, 0, 0)), 21)
+		_cap(b, Vector3(0.75, 0.09, 0.27), KitMesh.xf(Vector3(0.8, 1.785, -0.12), Vector3(9, 0, 0)), 22)
+		b.tube(IRON, PackedVector3Array([Vector3(1.55, 1.62, -0.25), Vector3(1.62, 1.68, 0.1), Vector3(1.6, 1.6, 0.3)]), 0.012, 5)
+		Lake._lantern(b, Vector3(1.6, 1.31, 0.3), true, 1.25)
 		for k: int in 3:
 			var x: float = (k - 1) * SLOT_X
 			Lake._box(b, PALE, Vector3(0.62, 0.2, 0.024), Vector3(x, 1.5, -0.2), Vector3(-8, 0, 1.5 * (k - 1)))
 			for s: float in [-1.0, 1.0]:
 				Lake._stick(b, ROPE, Vector3(x + s * 0.25, 1.58, -0.2), Vector3(x + s * 0.25, 1.76, -0.17), 0.009)
 				b.add("steel", KitMesh.bolt(0.012, 0.01), KitMesh.xf(Vector3(x + s * 0.25, 1.56, -0.185), Vector3(82, 0, 0)))))
+	Lake._lamp_glow(n, Vector3(1.6, 1.42, 0.32), 0.95, 1.9)
+	n.add_child(_warm(Vector3(0.9, 1.5, 1.0), 1.1, 3.6))
 	for k: int in 3:
 		var tag := Label3D.new()
 		tag.name = "Tag%d" % k
@@ -946,7 +975,7 @@ static func hut() -> Node3D:
 			Lake._box(b, PALE, Vector3(0.075 if x != 0.7 else 0.03, 0.72, 0.06), Vector3(x, 1.3, 0.025))
 		for y: float in [0.96, 1.3, 1.65]:
 			Lake._box(b, PALE, Vector3(0.86, 0.075 if y != 1.3 else 0.03, 0.07 if y != 0.96 else 0.13), Vector3(0.7, y, 0.03))
-		Lake._mound(b, Vector3(0.72, 0.99, 0.08), 0.36, 0.06, 40, Vector3(1, 1, 0.2))
+		_cap(b, Vector3(0.38, 0.06, 0.07), KitMesh.xf(Vector3(0.7, 0.985, 0.06)))
 		# the stovepipe, the lamp on its iron, two rods and a creel
 		b.rod(IRON, Vector3(0.75, 2.2, -1.5), Vector3(0.75, 3.35, -1.5), 0.065, 8)
 		b.add(IRON, KitMesh.lathe(PackedVector3Array([Vector3(0.13, 0, 1), Vector3(0.0, 0.1, 1)]), 8), KitMesh.xf(Vector3(0.75, 3.42, -1.5)))
@@ -956,14 +985,7 @@ static func hut() -> Node3D:
 			Lake._stick(b, PALE, Vector3(1.36 + k * 0.13, 0, 0.28), Vector3(1.28 + k * 0.1, 2.0 + 0.2 * k, 0.07), 0.013)
 		b.add("wood:#a58b69", _loft([_oval(Vector3(1.25, 0, 0.5), Vector3(0.18, 0, 0), Vector3(0, 0, 0.13)), _oval(Vector3(1.25, 0.2, 0.5), Vector3(0.21, 0, 0), Vector3(0, 0, 0.15)), _oval(Vector3(1.25, 0.3, 0.5), Vector3(0.17, 0, 0), Vector3(0, 0, 0.12))]))))
 	Lake._lamp_glow(n, Vector3(0.12, 1.83, 0.36), 1.0, 2.1)
-	var l := OmniLight3D.new()
-	l.name = "Light"
-	l.position = Vector3(0.12, 1.8, 0.6)
-	l.light_color = Color(1.0, 0.68, 0.36)
-	l.light_energy = 1.3
-	l.omni_range = 5.0
-	l.omni_attenuation = 1.3
-	n.add_child(l)
+	n.add_child(_warm(Vector3(0.12, 1.8, 0.6), 1.3, 5.0))
 	return n
 
 
@@ -1007,9 +1029,9 @@ static func shelter(open: bool) -> Node3D:
 	n.add_child(_kit("shelterkit", func(b: KitMesh.Builder) -> void:
 		for k: int in 7:  # drifts against its foot
 			var a: float = 0.75 + k * 0.8
-			Lake._mound(b, Vector3(sin(a) * 2.3, -0.03, cos(a) * 2.3), 0.8, 0.3 + 0.1 * sin(k * 2.0), 50 + k, Vector3(1.25, 1, 0.7) if k % 2 == 0 else Vector3(1, 1, 0.8))
+			Lake._mound(b, Vector3(sin(a) * 2.3, -0.03, cos(a) * 2.3), 1.05, 0.26 + 0.07 * sin(k * 2.0), 50 + k)
 		for s: float in [-1.0, 1.0]:
-			Lake._mound(b, Vector3(s * 1.12, -0.02, 2.75), 0.5, 0.3, 60 + int(s), Vector3(0.7, 1, 1.4))
+			Lake._mound(b, Vector3(s * 1.15, -0.02, 2.6), 0.72, 0.24, 60 + int(s))
 		# the bench at the back, a hide and a folded blanket on it
 		b.add("snow", Lake._beam(Vector3(2.5, 0.34, 0.75), 0.05), KitMesh.xf(Vector3(0.1, 0.17, -1.22)))
 		Lake._box(b, "paint:#6b5540", Vector3(1.5, 0.035, 0.66), Vector3(0.35, 0.36, -1.17), Vector3(0, 2, 0), 0.012)
@@ -1068,7 +1090,7 @@ static func _dome_mesh() -> ArrayMesh:
 			var tilt: float = ice.rng.randf_range(-0.008, 0.008)
 			var face := func(r: float) -> PackedVector3Array:
 				return PackedVector3Array([_on_dome(r, w0 + g, up0 + tilt + 0.002), _on_dome(r, w1 - g, up0 - tilt + 0.002), _on_dome(r, w1 - g, up1 - tilt - 0.002), _on_dome(r, w0 + g, up1 + tilt - 0.002)])
-			ice.loft(face.call(DOME_OUT + jut), face.call(DOME_IN), 0.035)
+			ice.loft(face.call(DOME_OUT + jut), face.call(DOME_IN), 0.02)
 	# the last block, set from inside
 	ice.like(1.0)
 	var cap := func(r: float) -> PackedVector3Array:
@@ -1076,17 +1098,17 @@ static func _dome_mesh() -> ArrayMesh:
 		for k: int in 6:
 			out.append(_on_dome(r, TAU * k / 6.0, 1.405))
 		return out
-	ice.loft(cap.call(DOME_OUT + 0.035), cap.call(DOME_IN), 0.03)
+	ice.loft(cap.call(DOME_OUT + 0.035), cap.call(DOME_IN), 0.02)
 	# the entrance: two rows of arch stones on short posts
 	for row: int in 3:
-		var z0: float = lerpf(1.86, WAY_Z, row / 3.0) + 0.005
-		var z1: float = lerpf(1.86, WAY_Z, (row + 1) / 3.0) - 0.005
+		var z0: float = lerpf(1.58, WAY_Z, row / 3.0) + 0.005
+		var z1: float = lerpf(1.58, WAY_Z, (row + 1) / 3.0) - 0.005
 		var big: float = 0.03 if row == 2 else 0.0
 		for s: float in [-1.0, 1.0]:
 			ice.like(ice.rng.randf_range(0.5, 0.9))
 			var post := func(z: float) -> PackedVector3Array:
 				return PackedVector3Array([Vector3(s * WAY_W, 0, z), Vector3(s * (WAY_W + 0.27 + big), 0, z), Vector3(s * (WAY_W + 0.25 + big), WAY_H - 0.004, z), Vector3(s * WAY_W, WAY_H - 0.004, z)])
-			ice.loft(post.call(z1), post.call(z0), 0.03)
+			ice.loft(post.call(z1), post.call(z0), 0.02)
 		for k: int in 5:
 			ice.like(ice.rng.randf_range(0.5, 0.9))
 			var a0: float = PI * k / 5.0 + 0.012
@@ -1094,7 +1116,7 @@ static func _dome_mesh() -> ArrayMesh:
 			var out: float = WAY_W + 0.25 + big + (0.05 if k == 2 else 0.0)
 			var stone := func(z: float) -> PackedVector3Array:
 				return PackedVector3Array([Vector3(cos(a0) * WAY_W, WAY_H + sin(a0) * WAY_W, z), Vector3(cos(a0) * out, WAY_H + sin(a0) * out, z), Vector3(cos(a1) * out, WAY_H + sin(a1) * out, z), Vector3(cos(a1) * WAY_W, WAY_H + sin(a1) * WAY_W, z)])
-			ice.loft(stone.call(z1), stone.call(z0), 0.03)
+			ice.loft(stone.call(z1), stone.call(z0), 0.02)
 	return ice.commit()
 
 
@@ -1155,7 +1177,7 @@ static func fiddle_case(open: bool) -> Node3D:
 		f.lid(_at_y(inner, 0.03), Color(0, 0.75, 0.5))
 		b.add(FELT, [f.v, f.n, f.c, f.uv, f.idx])
 		for x: float in [-0.25, 0.25]:
-			Lake._box(b, "steel", Vector3(0.05, 0.05, 0.012), Vector3(x, 0.11, 0.165 if x > 0.0 else 0.128), Vector3(0, 6.0 if x < 0.0 else -4.0, 0), 0.003)
+			Lake._box(b, "steel", Vector3(0.05, 0.05, 0.012), Vector3(x, 0.1, 0.187 if x > 0.0 else 0.124), Vector3(0, 6.0 if x < 0.0 else -4.0, 0), 0.003)
 		b.tube("paint:#4a3325", PackedVector3Array([Vector3(-0.08, 0.06, 0.14), Vector3(-0.07, 0.065, 0.19), Vector3(0.06, 0.065, 0.2), Vector3(0.075, 0.06, 0.165)]), 0.011, 5)
 		_fiddle(b, KitMesh.xf(Vector3(0.03, 0.05, 0)))
 		# the bow along the back, the rosin in its paper
@@ -1169,6 +1191,7 @@ static func fiddle_case(open: bool) -> Node3D:
 	lid.add_child(_kit("caselid", func(b: KitMesh.Builder) -> void:
 		var o: PackedVector2Array = _ccw(_case_outline(0.004))
 		var g := Geo.new()
+		g.wall(_at_y(_ccw(_case_outline(-0.013)), 0.004), _at_y(o, 0.002), Color(0.8, 0.9, 0.5), Color(1, 1, 0.5), -40.0)
 		g.wall(_at_y(o, 0.002), _at_y(o, 0.05), Color(0.8, 0.9, 0.5), Color(0.2, 1, 0.5), 0.0)
 		g.wall(_at_y(o, 0.05), _at_y(o, 0.075, -0.035), Color(1, 1, 0.5), Color(0.6, 1, 0.5), 1.2)
 		g.lid(_at_y(o, 0.075, -0.035), Color(0, 1, 0.5))
@@ -1176,7 +1199,7 @@ static func fiddle_case(open: bool) -> Node3D:
 		var f: Array = _plate(_case_outline(-0.012), 0.004, 0.02, 0.002)
 		b.add("paint:#4a2430", f, KitMesh.xf(Vector3(0, 0, 0.15)))
 		for x: float in [-0.2, 0.3]:
-			Lake._box(b, "steel", Vector3(0.05, 0.02, 0.012), Vector3(x, 0.01, 0.3 if x < 0.0 else 0.34), Vector3.ZERO, 0.003)))
+			Lake._box(b, "steel", Vector3(0.05, 0.02, 0.012), Vector3(x, 0.012, 0.277 if x < 0.0 else 0.342), Vector3.ZERO, 0.003)))
 	n.add_child(lid)
 	set_case(n, 1.0 if open else 0.0)
 	return n
@@ -1228,7 +1251,7 @@ static func dress(radius: float, seed: int) -> Node3D:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
 	var ridges := Geo.new()
-	var count: int = roundi(radius * 1.05)
+	var count: int = roundi(radius * 1.7)
 	var turn: float = rng.randf() * TAU
 	for i: int in count:
 		var a: float = turn + TAU * (i + rng.randf_range(-0.3, 0.3)) / count
@@ -1262,9 +1285,9 @@ static func dress(radius: float, seed: int) -> Node3D:
 ## One ridge the wind has cut: long and low to windward, steep and undercut in the lee.
 static func _sastruga(g: Geo, a: float, radius: float, rng: RandomNumberGenerator) -> void:
 	const L := 7
-	const W := 5
-	var ln: float = rng.randf_range(1.6, 3.6)
-	var wd: float = rng.randf_range(0.7, 1.3)
+	const W := 4
+	var ln: float = rng.randf_range(1.8, 4.4)
+	var wd: float = rng.randf_range(0.7, 1.6)
 	var hi: float = rng.randf_range(0.16, 0.42)
 	var yaw: float = atan2(LEE.y, LEE.x) + rng.randf_range(-0.3, 0.3)
 	var along := Vector2(cos(yaw), sin(yaw))
