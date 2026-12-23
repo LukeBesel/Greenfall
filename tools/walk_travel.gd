@@ -1441,6 +1441,19 @@ static func _late(so: SliceOrbit) -> void:
 	print("%s end: %s, save %s" % [TAG, ob.texts(ob.current())[0] if not ob.current().is_empty() else "", str(SaveManager.save_game())])
 
 
+## The crashed rocket: its line is on screen, and E opens nothing.
+static func _wreck_stays(so: SliceOrbit) -> void:
+	var tree: SceneTree = so.w.get_tree()
+	var os_: OrbitSites = so.sites
+	await _stand_at_rocket(so)
+	await _wait(tree, 1.5)
+	var shown: Label = so.w.get("hud").get("_prompt") as Label
+	_check(shown != null and shown.text == OrbitSites.grounded_text(), "by the wreck the screen says how to repair it ('%s')" % (shown.text if shown else "-"))
+	await _tap(tree, "interact")
+	await _frames(tree, 4)
+	_check(not os_.picker.is_open and not os_.hop.flying and (so.w.get("patch") as Patch).input.enabled, "E at the wreck opens no flight list")
+
+
 # --- Steps ---------------------------------------------------------------------------------------
 
 ## E at the rocket, a click on the station's Fly button, E skips the flight; checks the landing.
@@ -1834,11 +1847,14 @@ static func _outpost_no_parts(so: SliceOrbit, site: int) -> void:
 	print("%s   no Parts: station card '%s', objective card hint '%s', prompt '%s'" % [TAG, hp.card_text, ob.situation, so.interact_prompt(w.get("patch"))])
 	var have0: int = int(hp.current_step(site).get("have", 0))
 	var clean0: int = hp.cleaned_here(site)
-	await _fly_by_click(so, 0, false)
-	await _fly_by_click(so, site, false)
+	if OrbitSites.grounded():
+		await _wreck_stays(so)
+	else:
+		await _fly_by_click(so, 0, false)
+		await _fly_by_click(so, site, false)
 	await _wait(tree, 1.2)
 	_check(str(hp.current_step(site).get("do", "")) == "outposts" and int(hp.current_step(site).get("have", 0)) == have0 and hp.cleaned_here(site) >= clean0,
-		"flown home and back: the chain is where it was (outpost %d, %d hexes)" % [int(hp.current_step(site).get("have", 0)), hp.cleaned_here(site)])
+		"after the rocket (flown home and back, or grounded as a wreck): the chain is where it was (outpost %d, %d hexes)" % [int(hp.current_step(site).get("have", 0)), hp.cleaned_here(site)])
 	await _outpost_repair(so, site)
 	await _wait(tree, 1.2)
 	_check(str(hp.current_step(site).get("do", "")) == "wake", "the outpost counts: the chain moves to the wake")

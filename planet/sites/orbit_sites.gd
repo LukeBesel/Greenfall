@@ -303,8 +303,9 @@ static func grounded_text() -> String:
 	return TranslationServer.translate("Rocket: wrecked. Wake the %s to repair it.") % HubPlan.landmark_name("verdance", int(GameState.orbit.get("rocket_site", 0)))
 
 
+## "~ " is a line to read, with no key (HUD._prompt_text).
 func rocket_prompt() -> String:
-	return grounded_text() if grounded() else tr("E   Rocket: choose where to fly")
+	return "~ " + grounded_text() if grounded() else tr("E   Rocket: choose where to fly")
 
 
 func open_rocket() -> void:

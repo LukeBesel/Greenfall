@@ -61,7 +61,7 @@ func test_no_route_flies_or_opens_the_list_before_the_repair() -> void:
 
 func test_the_prompt_names_the_repair_and_offers_no_key() -> void:
 	var sites := _sites()
-	assert_eq(sites.rocket_prompt(), OrbitSites.grounded_text())
+	assert_eq((autofree(HUD.new()) as HUD)._prompt_text(sites.rocket_prompt()), OrbitSites.grounded_text(), "the HUD shows it")
 	assert_string_contains(sites.rocket_prompt(), HubPlan.landmark_name("verdance", GANTRY))
 	assert_false(sites.rocket_prompt().begins_with("E "))
 	assert_eq(OrbitSites.boarding_prompt(sites.so.w, Vector3.ZERO), "", "a carried bale can still be put down")
