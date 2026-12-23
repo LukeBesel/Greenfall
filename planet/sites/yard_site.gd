@@ -392,12 +392,12 @@ func _yield_to_real_systems() -> void:
 ## lit, so the bin reads from across the yard, day or night.
 func _bin_bay() -> void:
 	_bay = YardSite.bin_bay(prefab.anchor_local("depot").origin, prefab.anchor_local("bin").origin)
-	# The way to the recycler's hand plate runs past the bay's north end here: the lamp stands at the
-	# south end, turned to the same middle.
+	# The way to the recycler's hand plate runs past the bay's north end here, and the Museum's door
+	# opens onto its south end: the lamp stands on the kerb between the scale and the bin.
 	var post: Node3D = _bay.get_node_or_null("BayLamp") as Node3D
 	if post:
-		post.position.z = 2.85  # past the scale's plate, short of the radio
-		(post.get_node("BayLight") as Node3D).rotation_degrees.y = -45.0
+		post.position.z = 0.0
+		(post.get_node("BayLight") as Node3D).rotation_degrees.y = -90.0
 	add_child(_bay)
 
 
