@@ -246,3 +246,20 @@ func test_bare_ground_takes_its_trash_away() -> void:
 	assert_false(k.bare_ground(Vector3(0, 1, 0)), "but its trash moves aside")
 	assert_true(k.bare_ground(Vector3(10, 100, 0)), "the hall's trash goes")
 	assert_false(k.bare_ground(Vector3(20, 100, 0)), "and nothing beyond its walls")
+
+
+## Rime's story ice stands bases away from the pad: its cleared ground must be where it stands, all of
+## it, and not also on the pad's side of the planet or out beyond its bank.
+func test_ground_cleared_far_from_the_pad_is_only_where_it_stands() -> void:
+	var k := YardKeepOut.new()
+	k.radius = 3000.0
+	k.xf_inv = Transform3D(Basis(), Vector3(0, k.radius, 0)).affine_inverse()
+	for deg: float in [60.0, 88.0, 150.0]:
+		k.boxes.clear()
+		var at: Vector3 = Vector3.UP.rotated(Vector3.BACK, deg_to_rad(deg))
+		k.add_clear_box(Transform3D(SphereGrid.frame(at), at * k.radius), Vector2(20.0, 20.0), true)
+		assert_true(k.bare_ground(at), "%d degrees out: the middle" % deg)
+		var out: Vector3 = at.rotated(Vector3.BACK, 60.0 / k.radius)
+		assert_false(k.bare_ground(out), "%d degrees out: 60 m on lies trash" % deg)
+		assert_false(k.blocks(out), "%d degrees out: and new trash is laid there" % deg)
+		assert_false(k.blocks(Vector3(at.x, -at.y, at.z)), "%d degrees out: nothing on the other side of the planet" % deg)

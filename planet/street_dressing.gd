@@ -24,6 +24,10 @@ const FLOOR_H: float = 3.0
 const BAY: float = 3.0
 enum Canopy { SCALLOP, HOOD, MARQUEE }
 
+const GroundShade := preload("res://planet/ground_shade.gd")
+var _shade: MultiMeshInstance3D = null
+var _tub_beds: Array = []
+
 # [a2] Faded cloth and enamel, on the art direction's palette (docs/ART_DIRECTION.md 2 and 9.1): were
 # six saturated colours, the loudest things in every town view.
 const AWNING: Array[Color] = [Color(0.27, 0.4, 0.36), Color(0.5, 0.25, 0.18), Color(0.58, 0.46, 0.2),
@@ -102,6 +106,7 @@ var _twigs: Array = []
 var _puddles: Array = []    # Transform3D
 var _weeds: Dictionary = {} # model id -> Array[Transform3D]
 var _cracks: Array = []     # yard cracks, Array of PackedVector2Array (world xz)
+var terraces: Array[Dictionary] = []  # shops with a sign for food or drink: tables stand here once the block is clean
 var _shops: Array = []      # {pos, out, along, width, bd}
 var _facades: Array = []    # {a: Vector2, b: Vector2, face: Vector2, floors: int}
 var _neon_count: int = 0
@@ -262,6 +267,8 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 		(g["node"] as Node).set_meta("street_power", true)
 	set_level(level, false)
 	_built = true
+	if not Settings.changed.is_connected(_on_settings):
+		Settings.changed.connect(_on_settings)
 
 
 # --- Levels: ruined -> patched -> futuristic -------------------------------------------------
@@ -351,7 +358,7 @@ func set_level(l: int, animate: bool) -> void:
 			tw.tween_callback(func() -> void:
 				Audio.play("clunk", randf_range(1.1, 1.4), -8.0, 0.04, "lights")  # [v6sound]
 				for q: int in 5:
-					Vfx.burst("sparkle", Vector3(randf_range(-7, 7), 0.6, randf_range(-7, 7)), Color(0.5, 0.95, 1.0) if level >= 3 else Color(1.0, 0.8, 0.4), 0.6))
+					Vfx.burst("sparkle", to_global(Vector3(randf_range(-7, 7), 0.6, randf_range(-7, 7))), Color(0.5, 0.95, 1.0) if level >= 3 else Color(1.0, 0.8, 0.4), 0.6))
 			tw.tween_property(node, "scale", Vector3.ONE, 0.8).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			_flicker_layer(node, 1.6 + k * 0.45)  # [world3] its lights come on once it stands
 			k += 1
@@ -359,13 +366,46 @@ func set_level(l: int, animate: bool) -> void:
 			tw.tween_interval(0.2)
 			tw.tween_callback(func() -> void:
 				for q: int in 6:
-					Vfx.burst("dust", Vector3(randf_range(-8, 8), 0.4, randf_range(-8, 8)), Color(0.7, 0.65, 0.6, 0.6), 1.2))
+					Vfx.burst("dust", to_global(Vector3(randf_range(-8, 8), 0.4, randf_range(-8, 8))), Color(0.7, 0.65, 0.6, 0.6), 1.2))
 			tw.tween_property(node, "scale", Vector3(1, 0.02, 1), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			tw.tween_callback(node.queue_free if level > r.y else node.hide)
 	_apply_surface(animate)
+	_shade_yard()
 	set_process(level >= 4)
 	if _built and old_level != level:
 		solids_changed.emit()
+
+
+## Low only: the contact shade under everything that stands in the yard at this level, in one draw.
+func _shade_yard() -> void:
+	if is_instance_valid(_shade):
+		_shade.queue_free()
+	_shade = null
+	if not GroundShade.wanted():
+		return
+	var bodies: Array[Node] = []
+	for nm: String in _layers:
+		var r: Vector2i = _layer_range(nm)
+		if level < r.x or level > r.y or not is_instance_valid(_layers[nm]):
+			continue
+		var body: Node = (_layers[nm] as Node).get_node_or_null(^"Props")
+		if body:
+			bodies.append(body)
+	_shade = GroundShade.under(bodies, 0.012)
+	if _shade:
+		add_child(_shade)
+
+
+## The preset was changed in play: the shade comes or goes, and the tub flowers' range with it.
+func _on_settings() -> void:
+	GroundShade.follow(_shade, _shade_yard)
+	for bed: MultiMeshInstance3D in _tub_beds:
+		if is_instance_valid(bed):
+			bed.visibility_range_end = _tub_range()  # its margin is set where the bed is made
+
+
+static func _tub_range() -> float:
+	return 40.0 if Settings.quality == Settings.Quality.LOW else 70.0
 
 
 ## [world3] A layer that arrives in play: its lamps, bulbs and tubes stutter on (the layer's own
@@ -679,6 +719,8 @@ func _build_shopfronts() -> void:
 			var spec: Array = NEON[NEON.size() - neon_left]
 			neon_left -= 1
 			var txt: String = spec[0]
+			if txt in ["CAFE", "BAR", "NOODLES"]:
+				terraces.append({"c": c, "face": face, "along": along, "width": width})
 			var ncol: Color = spec[1]
 			var blade: bool = txt == "24h" or txt == "BAR"
 			if blade:
@@ -1773,9 +1815,12 @@ func _build_weeds() -> void:
 	var ids: Array[String] = ["grass_medium_01", "weed_plant_02", "dandelion_01", "celandine_01", "flower_gazania"]
 	var add: Callable = func(p: Vector3, scl: float) -> void:
 		var id: String = ids[_rng.randi() % ids.size()] if _rng.randf() < 0.55 else ids[_rng.randi() % 2]
+		var xf := Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * scl * _rng.randf_range(0.6, 1.1)), p)
+		if kit_yard:  # a globe base's thick slabs lie over this square: only leaf tips stuck out of them
+			return
 		if not _weeds.has(id):
 			_weeds[id] = []
-		(_weeds[id] as Array).append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * scl * _rng.randf_range(0.6, 1.1)), p))
+		(_weeds[id] as Array).append(xf)
 	for pts: PackedVector2Array in _cracks:
 		for s: int in pts.size():
 			if _rng.randf() < 0.45:
@@ -3035,17 +3080,17 @@ func _build_planters() -> void:
 		_deco.cyl(sp, sp + Vector3(0, 0.55, 0), 0.38, 0.46, GLOSS, 16)
 		_solid_cyl(sp, 0.46, 0.55)  # [world2]
 		# The tub is a closed cylinder: soil below its rim was hidden, and the plants stood on white.
-		_deco.cyl(sp + Vector3(0, 0.54, 0), sp + Vector3(0, 0.565, 0), 0.405, 0.39, Color(0.16, 0.12, 0.09, PAINT), 16)
+		_deco.cyl(sp + Vector3(0, 0.54, 0), sp + Vector3(0, 0.565, 0), 0.405, 0.39, Color(0.13, 0.095, 0.07, FABRIC), 16)  # not PAINT: its wood grain drew light streaks on the soil
 		_tubes.cyl(sp + Vector3(0, 0.12, 0), sp + Vector3(0, 0.16, 0), 0.4, 0.4, CYAN, 16, false, Vector2(18.0, 0.0))
 		var soil: Vector3 = sp + Vector3(0, 0.555, 0)
 		(beds["bush_a"] as Array).append([_tub_plant(soil, 0.44, 0.30), Color(1, 1, 1, _rng.randf() * 0.98)])
-		for k: int in 15:
-			var low: bool = k < 7
-			var a: float = TAU * k / (7.0 if low else 8.0) + _rng.randf_range(-0.3, 0.3)
+		for k: int in 19:
+			var low: bool = k < 9
+			var a: float = TAU * k / (9.0 if low else 10.0) + _rng.randf_range(-0.3, 0.3)
 			var fp: Vector3 = soil + Vector3(cos(a), 0, sin(a)) * (_rng.randf_range(0.24, 0.31) if low else _rng.randf_range(0.04, 0.23))
 			var tint: Color = petals[(tub * 2 + (0 if low else 1)) % petals.size()].lerp(Color.WHITE, _rng.randf_range(0.0, 0.14))
 			tint.a = _rng.randf() * 0.98
-			(beds["flower_aster" if low else "flower_poppy"] as Array).append([_tub_plant(fp, _rng.randf_range(0.34, 0.44) if low else _rng.randf_range(0.22, 0.36), 0.0 if low else -0.22), tint])
+			(beds["flower_aster" if low else "flower_poppy"] as Array).append([_tub_plant(fp, _rng.randf_range(0.27, 0.36) if low else _rng.randf_range(0.18, 0.29), 0.0 if low else -0.45), tint])
 		tub += 1
 	for id: String in beds:
 		_tub_bed(id, beds[id])
@@ -3079,7 +3124,8 @@ func _tub_bed(id: String, plants: Array) -> void:
 	bed.multimesh = mm
 	bed.material_override = FloraKit.material()
 	bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	bed.visibility_range_end = 70.0
+	bed.visibility_range_end = _tub_range()
+	_tub_beds.append(bed)
 	bed.visibility_range_end_margin = VIS_MARGIN_NEAR
 	_cur.add_child(bed)
 

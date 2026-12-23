@@ -54,6 +54,7 @@ func _one(site: int, to_the_end: bool) -> void:
 	var out: Vector3 = v.tv.global_basis.z.slide(up).normalized()
 	var at: Vector3 = (_w.get("field") as SphereField).terrain.ground((v.tv.global_position + out * 1.9).normalized())
 	_check((v.tv.global_position - at).length() < 3.0, "%s stands on the ground, %.0f m from the pad" % [id, VisionTvs._flat(v.tv.position)])
+	_check(not VisionTvs.kept_free(VisionTvs.slots()[VisionTvs.slot_of(site)], v.tv.position), "%s keeps off the ground the base needs, at %s" % [id, str(v.tv.position.snapped(Vector3.ONE))])
 	lumi.place_on_sphere(at + up * 0.3, -out)
 	so.cam.reset_frame(-out)
 	var items: Interactables = _w.get("interactables")

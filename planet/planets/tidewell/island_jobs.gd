@@ -110,6 +110,7 @@ func _leave() -> void:
 	_dock_look = null
 	_load = null
 	if is_instance_valid(_play):
+		_play.process_mode = Node.PROCESS_MODE_DISABLED  # still in the tree this frame, and its step is gone
 		_play.queue_free()
 	_play = null
 

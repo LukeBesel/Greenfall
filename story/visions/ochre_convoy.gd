@@ -1,12 +1,12 @@
 extends RefCounted
 ## "The last convoy", the third vision of Ochre: Truck Stop OH-7 on the evening the miners left. The
 ## haul trucks drive away over the rise into two low suns, one behind the other. OH-7 stays parked
-## with its lights on. When they are gone a lizard crosses the light and lies down under its bumper.
+## with its lights on. Somebody small lives under its bumper: he is never shown, only his trail in the sand
+## and, once the trucks are gone, his feet on the grit.
 
 const BEDS: Array = [["v_wind", -5.0, true], ["ochre_convoy_engines", -7.0, false], ["ochre_convoy_after", -5.0, false]]
 const ROAD := "res://planet/planets/ochre/ochre_haul_road.gdshader"
 const BEAM := "res://planet/planets/ochre/ochre_lamp_beam.gdshader"
-const FUR := "res://art/shaders/fauna.gdshader"
 const RATE: int = 22050
 
 
@@ -15,7 +15,7 @@ static func make() -> VisionScenes.Stage:
 
 
 static func files() -> PackedStringArray:
-	var out := PackedStringArray([VisionKit.GROUND, VisionKit.SKY, VisionKit.PUFF, VisionKit.FROND, ROAD, BEAM, FUR, OchreHaulTruck.GLB])
+	var out := PackedStringArray([VisionKit.GROUND, VisionKit.SKY, VisionKit.PUFF, VisionKit.FROND, ROAD, BEAM, OchreHaulTruck.GLB])
 	for t: String in ["terrain_red_01", "quarry_wall"]:
 		for m: String in ["diff", "nor_gl", "arm"]:
 			out.append(AssetLib.TEX_DIR % [t, t, m])
@@ -58,7 +58,7 @@ static func _engines(rng: RandomNumberGenerator) -> PackedFloat32Array:
 	return b
 
 
-## Then only OH-7: its lamps hum, warm metal ticks as it cools, and small feet cross the grit.
+## Then only OH-7: its lamps hum, warm metal ticks as it cools, and small feet cross the grit under it.
 static func _after(rng: RandomNumberGenerator) -> PackedFloat32Array:
 	var b := PackedFloat32Array()
 	b.resize(20 * RATE)
@@ -100,7 +100,7 @@ class Set extends VisionScenes.Stage:
 	const SPEED := 9.0
 	const FIRST := 31.0                          # metres from OH-7's nose to the last truck's middle, at 0 s
 	const HEADLAMP := Vector3(5.62, 2.12, 1.88)
-	## The lizard's way: x seconds, y how far along it is by then. It stops to look, as they do.
+	## The small feet: x seconds, y how far along they are by then. They stop, as a lizard does.
 	const WALK: Array[Vector2] = [Vector2(11.6, 0.0), Vector2(13.0, 0.36), Vector2(13.9, 0.36), Vector2(15.2, 0.7), Vector2(16.1, 0.7), Vector2(17.5, 1.0)]
 
 	var _truck_file: Resource  # held until its parts are read
@@ -118,8 +118,6 @@ class Set extends VisionScenes.Stage:
 	var _spot: SpotLight3D
 	var _under: OmniLight3D
 	var _fill: OmniLight3D
-	var _lizard: MultiMeshInstance3D
-	var _shade: MeshInstance3D
 	var _noise := FastNoiseLite.new()
 
 	func _init() -> void:
@@ -168,7 +166,7 @@ class Set extends VisionScenes.Stage:
 		return Transform3D(Basis(f, side.cross(f), side).scaled_local(Vector3.ONE * S), (_on_road(m + 5.5) + _on_road(m - 5.5)) * 0.5)
 
 	func steps() -> Array[Callable]:
-		return [_earth, _earth_far, _sky, _way, _mesas, _file, _file_parts, _oh7, _line, _dust_puffs, _lamps, _stones.bind(0), _stones.bind(1), _stones.bind(2), _grass, _small_life, _posts, _tyres]
+		return [_earth, _earth_far, _sky, _way, _mesas, _file, _file_parts, _oh7, _line, _dust_puffs, _lamps, _stones.bind(0), _stones.bind(1), _stones.bind(2), _grass, _trail, _posts, _tyres]
 
 	func _soil(tint: Color, tint_b: Color, m: float) -> ShaderMaterial:
 		return VisionKit.mat(VisionKit.GROUND, {"tex": AssetLib.tex("terrain_red_01", "diff"), "nrm": AssetLib.tex("terrain_red_01", "nor_gl"), "tex_m": m, "tint": tint, "tint_b": tint_b,
@@ -403,22 +401,39 @@ class Set extends VisionScenes.Stage:
 			xfs.append(Transform3D(Basis(Vector3.UP, r(0, TAU)).scaled(Vector3.ONE * r(0.45, 1.25)), Vector3(x, _land(x, z) - 0.02, z)))
 		add_child(VisionKit.many(s.mesh(), VisionKit.mat(VisionKit.FROND, {"leaf": Color(0.42, 0.32, 0.18), "leaf_b": Color(0.58, 0.47, 0.29), "sway": 0.07, "sway_hz": 0.3, "glow": 0.5, "shine": 0.1}), xfs))
 
-	func _small_life() -> void:
-		var m := VisionKit.mat(FUR, {"coats": PackedVector3Array([Vector3(0.6, 0.45, 0.33), Vector3.ONE, Vector3.ONE, Vector3.ONE, Vector3.ONE, Vector3.ONE, Vector3.ONE, Vector3.ONE])})
-		var one: Array[Transform3D] = [Transform3D()]
-		_lizard = VisionKit.many(FaunaModels.mesh("lizard"), m, one, PackedColorArray([Color()]), true)
-		_lizard.custom_aabb = AABB(Vector3(-20, -2, -50), Vector3(40, 8, 60))
-		add_child(_lizard)
-		var q := QuadMesh.new()  # its shadow, long in the light of the lamps
+	## A trail from the stones to a warm hollow under the bumper: the groove of a tail, small feet
+	## on both sides. Who made it is not here to be seen.
+	func _trail() -> void:
+		var xfs: Array[Transform3D] = []
+		var along: float = 0.0
+		var last: Vector3 = _trail_at(0.0)
+		for i: int in range(1, 401):
+			var p: Vector3 = _trail_at(i / 400.0)
+			var f: Vector3 = p - last
+			along += f.length()
+			last = p
+			if along < 0.36:
+				continue
+			along = 0.0
+			f.y = 0.0
+			f = f.normalized()
+			var side: Vector3 = Vector3.UP.cross(f)
+			var foot: float = 0.27 if xfs.size() % 4 == 0 else -0.27
+			xfs.append(_print_at(p, f, 0.55, 0.2))
+			xfs.append(_print_at(p + side * foot + f * r(-0.02, 0.02), f, 0.36, 0.34))
+		xfs.append(_print_at(_trail_at(1.0), HEAD, 2.2, 1.4))
+		var q := QuadMesh.new()
 		q.size = Vector2.ONE
-		var sm := StandardMaterial3D.new()
-		sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		sm.albedo_color = Color(0.09, 0.045, 0.04, 0.85)
-		sm.albedo_texture = VisionScenes.soft_dot()
-		sm.disable_fog = true
-		_shade = VisionKit.node(q, sm)
-		add_child(_shade)
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color = Color(0.06, 0.025, 0.02, 0.9)
+		m.albedo_texture = VisionScenes.soft_dot()
+		m.disable_fog = true
+		add_child(VisionKit.many(q, m, xfs))
+
+	func _print_at(p: Vector3, f: Vector3, long: float, wide: float) -> Transform3D:
+		return Transform3D(Basis(f * long, Vector3.UP.cross(f).normalized() * wide, Vector3.UP), Vector3(p.x, _land(p.x, p.z) + 0.085, p.z))
 
 	## The lamp posts along the road, dark already.
 	func _posts() -> void:
@@ -470,9 +485,9 @@ class Set extends VisionScenes.Stage:
 				return lerpf(WALK[i].y, WALK[i + 1].y, smoothstep(WALK[i].x, WALK[i + 1].x, t))
 		return 1.0
 
-	func _lizard_at(u: float) -> Vector3:
+	func _trail_at(u: float) -> Vector3:
 		var a := Vector3(12.0, 0, -36.0)
-		var b: Vector3 = NOSE + Vector3(1.9, 0, 1.2)
+		var b: Vector3 = NOSE + Vector3(1.0, 0, 0.7)
 		var p: Vector3 = a.bezier_interpolate(Vector3(8.0, 0, -31.5), Vector3(4.0, 0, -31.2), b, u)
 		p.y = _land(p.x, p.z) + 0.07
 		return p
@@ -520,22 +535,3 @@ class Set extends VisionScenes.Stage:
 		_spot.light_energy = 70.0 * lamp
 		_fill.light_energy = lerpf(2.4, 2.8, dusk)
 		_under.light_energy = 3.4 * lamp
-		if _shade == null:
-			return
-		var w: float = walked(t)
-		var p: Vector3 = _lizard_at(w)
-		var f: Vector3 = _lizard_at(minf(w + 0.02, 1.0)) - _lizard_at(minf(w + 0.02, 1.0) - 0.02)
-		f.y = 0.0
-		var going: float = clampf((walked(t + 0.04) - walked(t - 0.04)) * 25.0, 0.0, 1.0)
-		var rest: float = smoothstep(17.6, 18.6, t)
-		var bs := Basis.looking_at(f, Vector3.UP) * Basis(Vector3.UP, 0.16 * sin(w * 62.0) * going)
-		_lizard.visible = t > WALK[0].x - 0.5
-		_shade.visible = _lizard.visible
-		_lizard.multimesh.set_instance_transform(0, Transform3D(bs.scaled(Vector3(1, 1.35 - 0.35 * rest, 1) * 3.0), p))
-		var look: float = 0.5 * sin(t * 1.3) * (1.0 - going) * (1.0 - rest)
-		_lizard.multimesh.set_instance_custom_data(0, Color(w * 90.0, 0.75 * going, floorf((look + 2.0) * 50.0) + (1.0 - 0.15 * rest) / 2.5 * 0.99, 0.04 + 0.12 * going))
-		var from: Vector3 = p - _spot.position
-		from.y = 0.0
-		var away: Vector3 = from.normalized() * (1.0 - smoothstep(0.75, 1.0, w))
-		var x: Vector3 = (f.normalized() + away * 0.4).normalized()
-		_shade.transform = Transform3D(Basis(x * 1.25, Vector3.UP.cross(x).normalized() * 0.42, Vector3.UP), p + away * 0.18 + Vector3(0, 0.012, 0))

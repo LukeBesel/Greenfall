@@ -21,7 +21,7 @@ static func warm() -> void:
 		_task = WorkerThreadPool.add_task(_make_all)
 
 
-## "song0" .. "song2", "blow", "splash"; null while they are still being made.
+## "song0" .. "song2", "blow", "splash", "horn"; null while they are still being made.
 static func stream(what: String) -> AudioStreamWAV:
 	if _task >= 0:
 		if not WorkerThreadPool.is_task_completed(_task):
@@ -39,6 +39,7 @@ static func _make_all() -> void:
 		out["song%d" % i] = _wav(song(i))
 	out["blow"] = _wav(breath())
 	out["splash"] = _wav(splash())
+	out["horn"] = _wav(horn())
 	_made = out
 
 
@@ -127,6 +128,20 @@ static func splash() -> PackedFloat32Array:
 		var rain: float = smoothstep(0.25, 0.7, t) * exp(-t * 1.3) * (0.4 + 0.6 * rng.randf())
 		b[i] = low * 3.2 * smoothstep(0.0, 0.03, t) * exp(-t * 2.0) + (top - low) * (0.5 * smoothstep(0.0, 0.02, t) * exp(-t * 4.5) + 0.32 * rain)
 	return _level(b, 0.85)
+
+
+## The mail boat's horn: two notes close together, warm and low, with the same echo as the song.
+static func horn() -> PackedFloat32Array:
+	var b := PackedFloat32Array()
+	b.resize(int(3.2 * RATE))
+	for i: int in int(1.5 * RATE):
+		var t: float = float(i) / RATE
+		var env: float = smoothstep(0.0, 0.12, t) * smoothstep(1.5, 1.15, t)
+		for hz: float in [131.0, 165.0]:
+			for k: int in range(1, 6):
+				b[i] += sin(TAU * hz * k * t + 0.3 * k) * env / (k * 1.6)
+	_deep(b)
+	return _level(b, 0.7)
 
 
 static func _level(b: PackedFloat32Array, peak: float) -> PackedFloat32Array:

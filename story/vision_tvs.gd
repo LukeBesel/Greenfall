@@ -275,15 +275,17 @@ static func plan(frame: Node3D, f: SphereField, cells: PackedInt32Array, slot: D
 	var r := RandomNumberGenerator.new()
 	r.seed = seed_v
 	var spare: Dictionary = {}
+	# The standing town's own street things (a lamp, a bench, a bin) are in no list: asked of their colliders.
+	var solid: TargetReach = TargetReach.for_field(f, frame.get_world_3d().direct_space_state)
 	for attempt: int in TRIES:
 		var c: int = near[r.randi() % near.size()]
 		var p: Vector3 = frame.to_local(f.hex_center(c)) + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * f.hex_size * 0.5
 		var turn: float = r.randf_range(-0.6, 0.6)
-		if refuse(frame, f, c, p, lo, hi, used) != "":
+		if kept_free(slot, p) or refuse(frame, f, c, p, lo, hi, used) != "":
 			continue
 		var at: Vector3 = frame.to_local(f.terrain.ground(frame.to_global(p).normalized()))
 		var yaw: float = open_yaw(frame, f, at, atan2(-at.x, -at.z) + turn)
-		if is_inf(yaw):
+		if is_inf(yaw) or in_the_way(solid, frame, at, yaw):
 			continue
 		var out: Dictionary = {"hex": c, "pos": at, "yaw": yaw}
 		if not f.is_clean(c):
@@ -291,6 +293,22 @@ static func plan(frame: Node3D, f: SphereField, cells: PackedInt32Array, slot: D
 		if spare.is_empty():
 			spare = out  # clean land only when no dirty spot will do (an old save)
 	return spare
+
+
+## Ground the base keeps for something else: the slot's "free", boxes [x, z, x, z] in the base's own frame.
+static func kept_free(slot: Dictionary, p: Vector3) -> bool:
+	for b: Array in slot.get("free", []):
+		if p.x > float(b[0]) and p.z > float(b[1]) and p.x < float(b[2]) and p.z < float(b[3]):
+			return true
+	return false
+
+
+## Whether something solid stands where the set would, or right before its glass.
+static func in_the_way(solid: TargetReach, frame: Node3D, at: Vector3, yaw: float) -> bool:
+	for m: float in [0.0, 1.2]:
+		if not solid.is_free(frame.to_global(at + Vector3(sin(yaw), 0, cos(yaw)) * m).normalized()):
+			return true
+	return false
 
 
 ## Which way it looks: as near `want` as leaves open ground before the glass, so that a wall or a
@@ -418,6 +436,7 @@ func _spawn(p: Dictionary) -> void:
 	tv.position = p["pos"]
 	tv.rotation.y = float(p["yaw"])
 	OrbitUp.fit_box(tv)
+	_clear_heaps()
 	_glass = tv.get_node("Set")
 	_snow = snow_glass(_glass.mesh.surface_get_material(PICTURE))
 	_light = OmniLight3D.new()
@@ -438,6 +457,15 @@ func _spawn(p: Dictionary) -> void:
 	add_child(tm)
 	tm.start()
 	_look()
+
+
+## No heap on it. The spot keeps off the heaps there are, but land Lumi has not been near has none yet
+## (its cells are laid as he comes): one set in ten was buried by a heap that came after it.
+func _clear_heaps() -> void:
+	var view: Variant = world.get("view")
+	for c: int in (world.get("field") as SphereField).clear_piles_near(tv.global_position, float(cfg().get("clear_m", 1.3))):
+		if is_instance_valid(view) and (view as Object).has_method("piles_changed"):
+			(view as Object).call("piles_changed", c)
 
 
 func _prompt() -> String:

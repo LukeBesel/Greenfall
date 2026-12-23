@@ -1021,6 +1021,8 @@ func _build_home_site() -> void:
 		# Its parked rocket replaces the old flat district's separate gantry.
 		if Homeward.current_planet() != 0 or sites.sm == null or sites.sm.planet_id != str(Homeward.planet_def(0)["id"]):
 			return
+		if GameState.flags.get("home_last_seed", false):
+			Homeward.mark_beat(Homeward.SEED_BEAT)  # planted before the profile kept it
 		var yard: SitePrefab = sites.sm.prefab(0)
 		if yard:
 			_build_bed(yard, yard.anchor_local("rocket_pad") * Transform3D(Basis(), YARD_BED_OFFSET))
@@ -1127,6 +1129,7 @@ func _build_bed(parent: Node, at: Transform3D) -> void:
 func _use_bed() -> void:
 	if not GameState.flags.get("home_last_seed", false):
 		GameState.flags["home_last_seed"] = true
+		Homeward.mark_beat(Homeward.SEED_BEAT)
 		var sprout := _bed.get_node("Sprout") as Node3D
 		sprout.visible = true
 		if not Settings.reduced_motion:

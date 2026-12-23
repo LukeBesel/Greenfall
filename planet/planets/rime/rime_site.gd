@@ -87,6 +87,7 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
 	root.add_child(s)
 	s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))))
 	s.set_state(p_stage, p_restoration)
+	s._watch_night()
 	return s
 
 
@@ -107,6 +108,7 @@ static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoratio
 	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))), true)
 	if is_instance_valid(s):
 		s.set_state(SiteBuilders.tide_stage(p_stage), p_restoration)
+		s._watch_night()
 
 
 # Sites sit on different tangent planes. A moving globe must carry the
@@ -327,6 +329,38 @@ func _ground() -> void:
 func set_night(v: float) -> void:
 	if ground_mat:
 		ground_mat.set_shader_parameter("night", clampf(v, 0.0, 1.0))
+
+
+## Nothing on the globe told a base "night": it looks at the sky's own day amount once a second.
+var _sky_owner: Node
+var _night: float = 0.0
+
+
+func _watch_night() -> void:
+	var t := Timer.new()
+	t.name = "NightWatch"
+	t.wait_time = 1.0
+	t.autostart = true
+	t.timeout.connect(_look_at_sky)
+	add_child(t)
+	_look_at_sky()
+
+
+func _look_at_sky() -> void:
+	if _sky_owner == null or not is_instance_valid(_sky_owner):
+		var n: Node = get_parent()
+		while n and n.get("sky_director") == null:
+			n = n.get_parent()
+		_sky_owner = n
+	if _sky_owner == null:
+		return
+	var sky := _sky_owner.get("sky_director") as SkyDirector
+	if sky == null:
+		return
+	var v: float = 1.0 - clampf(sky.daylight, 0.0, 1.0)
+	if absf(v - _night) > 0.02 or (v != _night and (v == 0.0 or v == 1.0)):
+		_night = v
+		set_night(v)
 
 
 ## Rings of the snow mesh, and how they spread out from the middle.

@@ -14,6 +14,7 @@ const RUN_MS: Vector2 = Vector2(2.4, 6.5)  # right behind him; when he gets ahea
 const DIRTY_COST: float = 3.0  # a hex to clear counts as this many clean ones
 const WET_COST: float = 1.5  # they paddle, but would rather walk
 const FLY_M: float = 11.0
+const ASK_S: float = 0.5  # held up by trash, they look for a way round it this often
 const ROW_EVEN_M: float = 0.4  # the ground under the nest boxes differs by no more than this
 
 var _nest: Node3D
@@ -25,6 +26,7 @@ var _track: Array[Vector3] = []  # Lumi's steps, oldest first; the first chick s
 var _tail: Array[Vector3] = []  # where the first chick has been, newest first
 var _waits: bool = false
 var _safe: int = 0  # so many of the next steps are a way round that was looked for: not asked again
+var _asked: float = -ASK_S  # when a way round was last looked for
 var _way: Array[int] = []
 var _look: float = 0.0
 var _peep: float = 0.0
@@ -171,7 +173,9 @@ func _run(delta: float, away: float) -> void:
 	while left > 0.0 and _track.size() > 1 and _track[0].distance_to(lumi.global_position) > 1.6:
 		if _safe <= 0 and not clean(field.hex_at(_track[1])) and field.hex_at(_track[1]) != field.hex_at(_track[0]):
 			_peeps()
-			_track.assign(_round_it() if not round else [_track[0]] as Array[Vector3])
+			var ask: bool = not round and _t - _asked >= ASK_S
+			_track.assign(_round_it() if ask else [_track[0]] as Array[Vector3])
+			_asked = _t if ask else _asked
 			round = true
 			_safe = _track.size() - 1
 			if _track.size() < 2:
@@ -201,12 +205,26 @@ func _round_it() -> Array[Vector3]:
 	for c: int in way:
 		if not clean(c):
 			break
-		var from: Vector3 = out[-1]
-		var to: Vector3 = _foot(field.hex_center(c))
-		var parts: int = maxi(1, ceili(from.distance_to(to) / STEP_M))
-		for m: int in range(1, parts + 1):
-			out.append(_foot(from.lerp(to, float(m) / parts)))
+		var leg: Array[Vector3] = _leg(out[-1], c)
+		if out.size() == 1 and not _all_clean(leg):  # from a corner of the hex that line cuts through a third one
+			out.append_array(_leg(out[0], here))
+			leg = _leg(out[-1], c)
+		out.append_array(leg)
 	return out
+
+
+## Crumbs from a point to the middle of a hex.
+func _leg(from: Vector3, c: int) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	var to: Vector3 = _foot(field.hex_center(c))
+	var parts: int = maxi(1, ceili(from.distance_to(to) / STEP_M))
+	for m: int in range(1, parts + 1):
+		out.append(_foot(from.lerp(to, float(m) / parts)))
+	return out
+
+
+func _all_clean(leg: Array[Vector3]) -> bool:
+	return leg.all(func(p: Vector3) -> bool: return clean(field.hex_at(p)))
 
 
 func _peeps() -> void:

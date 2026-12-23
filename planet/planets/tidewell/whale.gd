@@ -50,6 +50,9 @@ var _leap: float = -1.0
 var _splashed: bool = false
 var _was: Vector3 = Vector3.ZERO
 var _songs: int = 0
+var _tail: float = 0.05  # how far the tail hangs, in lengths; below 0 it is lifted out of the water
+
+static var _meshes: Dictionary = {}  # size -> [body, nets]: whales of one size share them
 
 
 func setup(size_m: float = 16.0) -> void:
@@ -57,7 +60,9 @@ func setup(size_m: float = 16.0) -> void:
 	Song.warm()
 	_tilt = Node3D.new()
 	add_child(_tilt)
-	var body: ArrayMesh = _body_mesh()
+	if not _meshes.has(_size):
+		_meshes[_size] = [_body_mesh(), []]
+	var body: ArrayMesh = _meshes[_size][0]
 	var skin: ShaderMaterial = _mat("whale_skin.gdshader")
 	_tilt.add_child(_show(body, skin, true))
 	var eye := SphereMesh.new()
@@ -82,11 +87,6 @@ func setup(size_m: float = 16.0) -> void:
 	_foam = _show(sheet, white, false)
 	_foam.position.y = 0.1
 	add_child(_foam)
-	for k: int in NETS.size():
-		var net: MeshInstance3D = _show(_net_mesh(k), _mat("whale_net.gdshader"), true)
-		net.name = "Net%d" % k
-		_tilt.add_child(net)
-		_nets.append(net)
 	_spout = _mist(90, 2.0, 0.8, 9.0, 12.0)
 	_spout.position = Vector3(0, 0.066, 0.3) * _size
 	_tilt.add_child(_spout)
@@ -106,6 +106,15 @@ func setup(size_m: float = 16.0) -> void:
 ## next one to cut is 4 - n.
 func set_nets(n: int) -> void:
 	net_parts = clampi(n, 0, NETS.size())
+	if net_parts > 0 and _nets.is_empty():
+		var made: Array = _meshes[_size][1]
+		for k: int in NETS.size():
+			if made.size() <= k:
+				made.append(_net_mesh(k))
+			var net: MeshInstance3D = _show(made[k], _mat("whale_net.gdshader"), true)
+			net.name = "Net%d" % k
+			_tilt.add_child(net)
+			_nets.append(net)
 	for k: int in _nets.size():
 		_nets[k].visible = k >= NETS.size() - net_parts
 
@@ -161,6 +170,14 @@ func _process(delta: float) -> void:
 		var turn: float = _was.signed_angle_to(ahead, global_basis.y.normalized()) / maxf(delta, 0.001)
 		_bend = lerpf(_bend, clampf(turn * 1.2, -0.8, 0.8), 1.0 - exp(-1.6 * delta))
 	_was = ahead
+	# At the surface the tail hangs, so that the sea never cuts the fluke off from the body. Going
+	# down it comes up first, stock and fluke together.
+	var tail: float = lerpf(0.05, 0.075, _beat)
+	if _leap >= 0.0:
+		tail = 0.0
+	elif _down_to - _down > 0.25 and _down < 0.55:
+		tail = -0.2
+	_tail = lerpf(_tail, tail, 1.0 - exp(-2.2 * delta))
 	if _leap >= 0.0:
 		_leap += delta
 		if _leap > BREACH_S:
@@ -199,6 +216,7 @@ func _place() -> void:
 		m.set_shader_parameter("phase", _phase)
 		m.set_shader_parameter("beat", _beat)
 		m.set_shader_parameter("bend", _bend)
+		m.set_shader_parameter("tail", _tail)
 	_dark.set_shader_parameter("show", show_dark)
 	(_foam.material_override as ShaderMaterial).set_shader_parameter("show", white * clampf(0.45 + _speed * 0.1, 0.0, 1.0))
 	_foam.visible = white > 0.01

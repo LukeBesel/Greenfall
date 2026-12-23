@@ -352,6 +352,8 @@ func can_hop() -> bool:
 	var sled: HoverSled = get_node_or_null("HoverSled") as HoverSled
 	if sled != null and sled.mounted:
 		return false
+	if has_meta("aboard"):
+		return false  # at the wheel of Tidewell's mail boat, or at its crane's lever
 	if _water_at(global_position) and not can_hover_water():
 		return false
 	return true
@@ -1617,7 +1619,8 @@ func _handle_interact() -> void:
 		if c:
 			pick_up(c)
 		elif not carried.is_empty() and _carry_prompt().is_empty():
-			place_top_cube()
+			if not has_meta("aboard"):  # at a boat's wheel E is the boat's, also while it has no use for it
+				place_top_cube()
 		elif world and world.has_method("try_interact"):
 			world.try_interact(self)
 	elif input.drop_pressed() and not carried.is_empty():
@@ -1689,8 +1692,15 @@ func _pickup_score(c: JunkCube) -> float:
 func nearest_loose_cube() -> JunkCube:
 	var best: JunkCube = null
 	var best_d: float = PICKUP_RANGE
+	# Asked several times a frame, with hundreds of bales about: the far ones are passed over first.
+	# The score is never under half the distance less 0.4.
+	var here := global_position
+	var far := (PICKUP_RANGE + 0.4) * 2.0 + 0.01
+	far *= far
 	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
 		var c: JunkCube = n
+		if c.global_position.distance_squared_to(here) > far:
+			continue
 		var score := _pickup_score(c)
 		if score < best_d:
 			best_d = score
@@ -1996,7 +2006,7 @@ func _update_hints(delta: float, keep: bool = false) -> void:
 			var depot: Node3D = world.depot if world else null
 			if depot:
 				look = depot.global_position
-				prompt = "place" if not (depot as Depot).pad_contains(global_position) else ""
+				prompt = "place" if not has_meta("aboard") and not (depot as Depot).pad_contains(global_position) else ""
 	elif world and world.field:
 		_look_wait -= delta
 		if _look_wait <= 0.0 or not _still_lies(_look_pid):

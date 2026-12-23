@@ -52,7 +52,8 @@ JSON_RULES: dict[str, dict] = {
     "story_reasons.json": {"all_top": True},  # [v6story] goal reasons and the exit beat
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
-                                "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42", "letter", "three_quarters", "finish", "finish_toast"}, "maps": {"juno"}},  # maps: {id: line}
+                                "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42", "letter", "three_quarters", "finish", "finish_toast",
+                                "light", "lake_voice", "hall"}, "maps": {"juno"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
@@ -67,6 +68,7 @@ JSON_RULES: dict[str, dict] = {
     "planets.json": {"keys": COMMON_KEYS | {"line", "reason", "clear_text", "fetch_text", "carry_text", "prompt", "take_prompt", "done", "page_title", "pages",
                                 "home_text", "lost_text", "way_text", "read_text", "board_title", "board", "set_text",
                                 "girder_text", "aside_text", "lens_clear", "lens_text", "door_text", "lever_text"}, "skip_fields": {"sites"}},
+    "hall.json": {"keys": {"title", "body", "guest_book"}},  # Rime's midwinter hall: its notes (planet/planets/rime/tales/)
     "route.json": {"keys": COMMON_KEYS | {"why"}},  # a planet's own steps and goals: "why" is the reason on the card
     "visions.json": {"keys": COMMON_KEYS | {"wren"}},  # the old TVs; wren: what WREN says after one
     "planet_words.json": {"pools": {"all", "ochre", "tidewell", "rime", "anvil"}},  # Verdance's sentence: the planet's
@@ -84,6 +86,11 @@ JSON_RULES: dict[str, dict] = {
 }
 # The shared files a planet's own file goes on top of (core/planet_files.gd). The planet's text is
 # listed under the shared file, where its block was before the planets had folders.
+# A whole folder under one rule: the file names there are ids.
+FOLDER_RULES = {
+    # Parcels between worlds (story/world_parcels.gd): every text is shown but the ids and plain word lists.
+    "parcels": {"all_top": True, "skip_fields": {"id", "to", "from", "offers", "packed", "marks"}},
+}
 PLANET_FILES = {"planets.json": "planet.json", "homeward.json": "homeward.json", "story_arc.json": "story.json"}
 # Strings that look like ids, colours, paths or speaker tags are never extracted from pools.
 ID_KEYS = {"id", "icon", "ears", "shape", "style", "pattern", "action", "mode", "kind", "type", "body", "anim", "set", "source", "stat", "look"}
@@ -263,7 +270,7 @@ def merge_planet_files(data: dict, name: str) -> None:
 
 def scan_json(cat: Catalog, path: str) -> None:
     name = os.path.basename(path)
-    rule = JSON_RULES.get(name, JSON_RULES["*"])
+    rule = FOLDER_RULES.get(os.path.basename(os.path.dirname(path))) or JSON_RULES.get(name, JSON_RULES["*"])
     if rule.get("skip"):
         return
     keys = rule.get("keys", COMMON_KEYS)
@@ -312,7 +319,7 @@ def scan_json(cat: Catalog, path: str) -> None:
 
     if rule.get("all_top"):
         for k, x in data.items():
-            if not k.startswith("_"):
+            if not k.startswith("_") and k not in skip_fields:
                 take_all(x, r + ":" + k)
         return
     for k, x in data.items():
@@ -497,10 +504,12 @@ def build() -> Catalog:
     data_dir = os.path.join(ROOT, "data")
     planets_dir = os.path.join(data_dir, "planets")
     planet_dirs = [os.path.join(planets_dir, d) for d in sorted(os.listdir(planets_dir))]
-    for folder in (data_dir, *planet_dirs):
+    rule_dirs = [d for d in (os.path.join(data_dir, name) for name in FOLDER_RULES) if os.path.isdir(d)]
+    for folder in (data_dir, *planet_dirs, *rule_dirs):
         for f in sorted(os.listdir(folder)):
             if f.endswith(".json") and (folder == data_dir or f not in PLANET_FILES.values()):
                 scan_json(cat, os.path.join(folder, f))
+    scan_json(cat, os.path.join(ROOT, "planet", "planets", "rime", "tales", "hall.json"))
     return cat
 
 

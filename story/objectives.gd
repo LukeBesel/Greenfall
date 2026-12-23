@@ -467,6 +467,16 @@ func _refresh_route() -> void:
 			visit = hp.site
 			if not hp.woke.is_connected(_on_yard_woken):
 				hp.woke.connect(_on_yard_woken)
+	elif settled and k > 0 and gi >= 0 and (goals().chain[gi] as Dictionary).get("type") == "planet_pct":
+		# A first stay on a later planet: "Clean 100%" leads to a side base (Anvil's Old Smelt) that still
+		# sleeps. No crew rides there until it wakes, so the card says how to wake it.
+		var sites := OrbitSites.of(world)
+		var hp := sites.purpose if sites else null
+		if hp and hp.planet == PlanetSteps.planet() and hp.site > 0 and not HubPlan.is_main(hp.planet, hp.site) and not HubPlan.woken(hp.site) \
+				and HubPlan.listed(hp.planet, hp.site) and not hp.current_step(hp.site).is_empty():
+			visit = hp.site
+			if not hp.woke.is_connected(_on_yard_woken):
+				hp.woke.connect(_on_yard_woken)
 	if route != _home_route or visit != _visiting_yard:
 		# The crew can move the next restoration mark while Lumi is
 		# mid-block. Let _pick_hex recheck the existing outline.
@@ -1984,7 +1994,7 @@ func complete() -> void:
 		step += 1
 	while step < chain.size() and _done_before(chain[step]):
 		step += 1
-	if offers_survey_flight(chain[i]):
+	if offers_survey_flight(chain[i]) or chain[i].has("trail"):  # after a planet's own chapter too: a base may have been woken before its turn
 		# Early flights and repairs already had their moment and their gift.
 		# Resume at the first unpaid step, just as Continue would.
 		while step < chain.size() and PlanetSteps.is_hub_step(chain[step]) and value_of(chain[step]) >= target_of(chain[step]):
@@ -2685,6 +2695,9 @@ func step_target(def: Dictionary) -> Dictionary:
 			if crew_job.has("bay"):  # across the river the card tells of the robot, the beam stays on the block
 				crossing["row"] = ["bots", crew_job.bay]
 				return crossing
+			if crew_job.has("bench"):
+				crossing["row"] = ["patch", crew_job.bench]
+				return crossing
 			if def.get("id") == "wend_approach" and crossing.get("to") == "hex":
 				var tool := _river_tool()
 				if not tool.is_empty():
@@ -2746,7 +2759,7 @@ func step_target(def: Dictionary) -> Dictionary:
 		return _resolve(out)
 	var arc: Variant = _arc_beam(def, key)  # [v7play] station and drive steps: the rocket or the landmark
 	if arc is Vector3:
-		return _resolve({"to": "place", "pos": arc, "row": []})
+		return _resolve({"to": "place", "pos": arc, "row": ["patch", "hub_level"] if def.has("_depot_row") else []})
 	if arc is String:  # saving up for it: out to the junk
 		return _resolve({"to": str(arc), "row": []})
 	if not def.has("_goal") and not def.has("_planet"):  # Verdance has individual step targets
@@ -3484,7 +3497,7 @@ static func way_label() -> String:
 	var at := Chapters.of_step(ids.find(step_id), ids, pid)
 	if at < 0:
 		return ""
-	return TranslationServer.translate("The way on opens with %d%% clean (%d%% now) and chapter %d of the story.") % [
+	return TranslationServer.translate("The way on opens at %d%% clean (%d%% now) and chapter %d of the story.") % [
 		roundi(Homeward.leave_pct(k) * 100.0), floori((Homeward.clean_share(k) + Homeward.SHARE_EPS) * 100.0), Chapters.number(at)]
 
 
@@ -4201,6 +4214,9 @@ func situation_hint(dt: float = 0.0) -> String:
 			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0 and (all_heavy or trash_beam() == null):
 		situation_kind = "lock"
 		situation_to = "bench"
+		# [h4] The first line on a new planet sent Lumi to a workbench that was not built yet.
+		if not far and Camp.bench_missing() and not field_bench() is Vector3:
+			return tr("Build the workbench on its marked spot first.")
 		return tr("Too heavy. Buy Lift Strength at the workbench.")
 	if short:
 		var only_parts := parts_only_short(price)
@@ -4351,7 +4367,7 @@ func _travel_step(def: Dictionary) -> Dictionary:
 	if os_ == null or not os_.rocket_unlocked():
 		if Bellford.crossing_due() and not Hub.rocket_built():
 			return _bank_crew(Bellford.inst.crossing_task())
-		return def
+		return _depot_first(def)
 	var flight := def.duplicate()
 	flight["text"] = GARDEN_FLIGHT
 	flight["short"] = GARDEN_FLIGHT
@@ -4379,6 +4395,8 @@ func _bank_crew(task: Dictionary) -> Dictionary:
 			task["_launch_work"] = {"cue": "assembling", "why": status.text + "  ·  " + tr("Keep cleaning.")}
 		else:
 			task["_launch_work"] = {"cue": "release", "why": status.desc, "bay": "build_" + str(order.type), "site": "0"}
+	elif not _depot_price().is_empty():
+		task["_launch_work"] = {"bench": "hub_level", "upgrade_cost": _depot_price(), "why": tr(DEPOT_LINE)}
 	elif _bank_t >= BANK_TIP_S:
 		var model := "haulbug" if fleet.crew_size("haul") == 0 and fleet.crew_size("clean") > 0 else "scoopie"
 		var price := {"cubes": fleet.build_cost(model).to_float(), "parts": fleet.build_parts(model).to_float()}
@@ -4392,6 +4410,34 @@ func _bank_crew(task: Dictionary) -> Dictionary:
 	if task.has("_launch_work"):
 		task["desc"] = task["_launch_work"]["why"]
 	return task
+
+
+## [late] From the bridge to Garden Row nothing was bought for 8 to 15 minutes in every logged full
+## game, with the Depot's price in the purse for much of it: its own step only comes three bases later. Once
+## the bridge is open the card offers it while it can be paid, on the east bank and before the long
+## walk (the yard is on the way). The beam stays on the work, and the step ticks itself off later.
+const DEPOT_LINE := "Workbench, Upgrades tab. Build Landing Yard's Depot."
+const DEPOT_NEAR_M: float = 260.0  # of the workbench: past that the walk has begun
+
+func _depot_price() -> Dictionary:
+	var hub := world.get("hub") as Hub if world else null
+	if hub == null or hub.level != 2 or not Bellford.active() or not Bellford.bridge_fixed() or not Camp.bench_ok():
+		return {}
+	var price: Dictionary = hub.level_def(3).get("cost", {})
+	return price if not price.is_empty() and GameState.can_afford_all(price) else {}
+
+
+func _depot_first(def: Dictionary) -> Dictionary:
+	if value_of(def) >= target_of(def) or _depot_price().is_empty():
+		return def
+	var pilot := world.get("patch") as Node3D
+	var bench: Variant = _bench_pos()
+	if pilot == null or not bench is Vector3 or pilot.global_position.distance_to(bench) > DEPOT_NEAR_M:
+		return def
+	var out := def.duplicate()
+	out["desc"] = tr(DEPOT_LINE)
+	out["_depot_row"] = true
+	return out
 
 
 ## How long the bank or the optional stop has been on the card (play time only).
