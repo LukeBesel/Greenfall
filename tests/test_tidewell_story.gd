@@ -203,8 +203,9 @@ func test_no_line_is_said_twice() -> void:
 		for k: String in ["hint", "reason"]:
 			if h.has(k):
 				lines.append(str(h[k]))
-	for k: String in _route().get("hub_reasons", {}):
-		lines.append(str(_route()["hub_reasons"][k]))
+	var why: Dictionary = _read(DIR + "story.json").get("steps", {})
+	for k: String in why:
+		lines.append(str(why[k]["why"]))
 	var seen: Dictionary = {}
 	for ln: String in lines:
 		assert_false(seen.has(ln), "said twice: " + ln)

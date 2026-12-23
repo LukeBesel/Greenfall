@@ -1,5 +1,5 @@
 {
-  "_doc": "[v7arc] Tidewell's story block: planets.tidewell of data/story_arc.json (this file wins). gives, from, reason, answers, question, half, arrive and leave are unchanged. New keys, not read by systems/story_arc.gd yet: signal = WREN's first lines on Tidewell, when the signal tower stands (her arrive line cannot be heard before that); letter = said when Pim's Hill wakes; three_quarters = at 75% clean; finish = at 100%, Tidewell's finish moment: the tide comes in clean and the reef lights up; finish_toast = its notice. Data stays English; tr() at display.",
+  "_doc": "[v7arc] Tidewell's story block: planets.tidewell of data/story_arc.json (this file wins). gives, from, reason, answers, question, half, arrive and leave are unchanged. New keys, not read by systems/story_arc.gd yet: signal = WREN's first lines on Tidewell, when the signal tower stands (her arrive line cannot be heard before that); letter = said when Pim's Hill wakes; three_quarters = at 75% clean; finish = at 100%, Tidewell's finish moment: the tide comes in clean and the reef lights up; finish_toast = its notice. Data stays English; tr() at display. steps: the why lines of the generated base steps (hub_wake_N, also hub_fly_N and rocket_tier_N), read by the shared guidance code.",
   "gives": {
     "fuel": 3,
     "power": 1
@@ -32,5 +32,22 @@
     "Look at the reef. Every light down there is something alive.",
     "The harbour radio can stop calling now. Someone came."
   ],
-  "finish_toast": "Tidewell is clean. The tide comes in clear and the reef is lit."
+  "finish_toast": "Tidewell is clean. The tide comes in clear and the reef is lit.",
+  "steps": {
+    "hub_wake_2": {
+      "why": "Wake the Quay Pump to push clean water through the mangroves."
+    },
+    "hub_wake_3": {
+      "why": "Wake the Bucket Crane. It can lift silt off the reef instead of ore."
+    },
+    "hub_wake_4": {
+      "why": "Clear the Barge Stack to stop the leak on the sandbar."
+    },
+    "hub_wake_5": {
+      "why": "Wake the Reef Beacon so the fish can find the clean water."
+    },
+    "hub_wake_6": {
+      "why": "Ring the Bell Buoy. Every island on Tidewell will hear it."
+    }
+  }
 }

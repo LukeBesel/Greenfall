@@ -1,5 +1,5 @@
 {
-  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to 15% clean, where Rime opens. WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the steps before it carry speaker juno: Juno's voice or plain card text, never WREN's), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, the six optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct15, tw_pct20 and tw_pct25 now stand for 12%, 14% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. hub_reasons: the why lines for the generated wake steps (for data/story_reasons.json goal_reasons.by_planet.tidewell).",
+  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to 15% clean, where Rime opens. WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the steps before it carry speaker juno: Juno's voice or plain card text, never WREN's), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, the six optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct15, tw_pct20 and tw_pct25 now stand for 12%, 14% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along.",
   "objectives": [
     {
       "id": "tw_pad",
@@ -393,12 +393,5 @@
         "Nearly there. I want to see what this sea looks like with nothing left in it."
       ]
     }
-  ],
-  "hub_reasons": {
-    "hub_wake_2": "Wake the Quay Pump to push clean water through the mangroves.",
-    "hub_wake_3": "Wake the Bucket Crane. It can lift silt off the reef instead of ore.",
-    "hub_wake_4": "Clear the Barge Stack to stop the leak on the sandbar.",
-    "hub_wake_5": "Wake the Reef Beacon so the fish can find the clean water.",
-    "hub_wake_6": "Ring the Bell Buoy. Every island on Tidewell will hear it."
-  }
+  ]
 }
