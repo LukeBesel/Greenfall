@@ -141,6 +141,12 @@ func test_only_a_file_that_was_surely_cut_off_is_moved() -> void:
 	_raw(path + ".tmp", zeros)
 	assert_true(CradleMode.select_world(0), "only the zeros a power cut leaves")
 	assert_true(_bytes(path + SaveManager.BROKEN_EXT) == zeros)
+	DirAccess.remove_absolute(path + SaveManager.BROKEN_EXT)  # an older one beside it is refused
+
+	_raw(path + ".tmp", PackedByteArray())
+	assert_true(CradleMode.select_world(0), "a file cut off before its first byte")
+	assert_true(FileAccess.file_exists(path + SaveManager.BROKEN_EXT))
+	assert_false(FileAccess.file_exists(path + ".tmp"))
 
 
 ## A newer version's copy, the other window's copy, or a file kept before can hold a real game.
