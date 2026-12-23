@@ -95,6 +95,9 @@ class LocalYard extends HubPurpose:
 	func crew_summary(_site: int) -> Dictionary:
 		return {"robots": workers, "text": "1 working" if workers else "No robots here yet"}
 
+	func robots_at(_site: int) -> int:
+		return workers
+
 	func town_name(_site: int) -> String:
 		return ""
 

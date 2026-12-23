@@ -7,12 +7,29 @@ extends RefCounted
 ## Rounded box centered at origin. Built from a subdivided cube whose points are pushed onto
 ## an inner box + radius, giving soft toy-like edges.
 static func rounded_box(size: Vector3, radius: float, seg: int = 4, color: Color = Color.WHITE) -> ArrayMesh:
+	var out := ArrayMesh.new()
+	var arrays: Array = rounded_arrays(size, radius, seg, color)
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	MeshData.made(out, arrays)
+	return out
+
+
+## Its surface arrays, for a box that is only merged into something else (MeshData.of).
+static func rounded_arrays(size: Vector3, radius: float, seg: int = 4, color: Color = Color.WHITE) -> Array:
 	var h: Vector3 = size * 0.5
 	var r: float = minf(radius, minf(h.x, minf(h.y, h.z)) * 0.999)
 	var inner: Vector3 = h - Vector3(r, r, r)
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var n: int = maxi(2, seg * 2)
+	var row: int = n + 1
+	var verts := PackedVector3Array()
+	var norms := PackedVector3Array()
+	verts.resize(6 * n * n * 6)
+	norms.resize(verts.size())
+	var at: int = 0
+	var pts := PackedVector3Array()
+	var dirs := PackedVector3Array()
+	pts.resize(row * row)
+	dirs.resize(row * row)
 	# Each face: normal axis and two tangent axes.
 	var faces: Array = [
 		[Vector3.RIGHT, Vector3.BACK, Vector3.UP], [Vector3.LEFT, Vector3.FORWARD, Vector3.UP],
@@ -23,26 +40,32 @@ static func rounded_box(size: Vector3, radius: float, seg: int = 4, color: Color
 		var nrm: Vector3 = f[0]
 		var u: Vector3 = f[1]
 		var v: Vector3 = f[2]
-		var grid: Array = []
-		for j: int in n + 1:
-			var row: Array = []
-			for i: int in n + 1:
+		for j: int in row:
+			var b: float = float(j) / n * 2.0 - 1.0
+			for i: int in row:
 				var a: float = float(i) / n * 2.0 - 1.0
-				var b: float = float(j) / n * 2.0 - 1.0
 				var p: Vector3 = (nrm + u * a + v * b) * h
 				var c: Vector3 = p.clamp(-inner, inner)
 				var d: Vector3 = p - c
 				var dn: Vector3 = d.normalized() if d.length() > 0.00001 else nrm
-				row.append([c + dn * r, dn])
-			grid.append(row)
+				pts[j * row + i] = c + dn * r
+				dirs[j * row + i] = dn
 		for j: int in n:
 			for i: int in n:
-				var q: Array = [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]]
-				for idx: int in [0, 1, 2, 0, 2, 3]:  # [world2] clockwise from outside (was inside-out: see-through with back-face culling)
-					st.set_color(color)
-					st.set_normal(q[idx][1])
-					st.add_vertex(q[idx][0])
-	return st.commit()
+				var k: int = j * row + i
+				for q: int in [k, k + 1, k + row + 1, k, k + row + 1, k + row]:  # [world2] clockwise from outside (was inside-out: see-through with back-face culling)
+					verts[at] = pts[q]
+					norms[at] = dirs[q]
+					at += 1
+	var cols := PackedColorArray()
+	cols.resize(verts.size())
+	cols.fill(color)
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = norms
+	arrays[Mesh.ARRAY_COLOR] = cols
+	return arrays
 
 
 ## Merges parts into one ArrayMesh. parts: Array of {mesh: Mesh, xform: Transform3D, color: Color}.
@@ -51,6 +74,7 @@ static func merge(parts: Array) -> ArrayMesh:
 	var out := ArrayMesh.new()
 	var arrays: Array = merged_arrays(parts)
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	MeshData.made(out, arrays)
 	AutoLod.later(out, [arrays])
 	return out
 
@@ -65,8 +89,9 @@ static func merged_arrays(parts: Array) -> Array:
 		var xf_: Transform3D = part_.get("xform", Transform3D.IDENTITY)
 		var col: Color = part_.get("color", Color.WHITE)
 		var basis_n: Basis = xf_.basis.inverse().transposed()
+		var even: bool = basis_n.is_conformal() and is_equal_approx(basis_n.x.length_squared(), 1.0)  # lengths stay as they are
 		for s: int in MeshData.count(mesh):
-			var arr: Array = MeshData.arrays(mesh, s)
+			var arr: Array = MeshData.plain(mesh, s)
 			if arr.is_empty() or arr[Mesh.ARRAY_VERTEX] == null or arr[Mesh.ARRAY_NORMAL] == null:
 				continue  # [main] empty surface (a zero-size piece): nothing to merge
 			var pv: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
@@ -75,16 +100,33 @@ static func merged_arrays(parts: Array) -> Array:
 			var pc: Variant = arr[Mesh.ARRAY_COLOR]
 			var use_src_col: bool = part_.get("keep_colors", false) and pc != null
 			var base: int = verts.size()
-			for i: int in pv.size():
-				verts.append(xf_ * pv[i])
-				norms.append((basis_n * pn[i]).normalized() if pn.size() > i else Vector3.UP)
-				cols.append((pc as PackedColorArray)[i] if use_src_col else col)
-			if pi.is_empty():
-				for i: int in pv.size():
-					idxs.append(base + i)
+			verts.append_array(xf_ * pv)
+			var turned: PackedVector3Array = Transform3D(basis_n, Vector3.ZERO) * pn
+			if not even:
+				for i: int in turned.size():
+					turned[i] = turned[i].normalized()
+			if turned.size() != pv.size():
+				var had: int = turned.size()
+				turned.resize(pv.size())
+				for i: int in range(had, pv.size()):
+					turned[i] = Vector3.UP
+			norms.append_array(turned)
+			if use_src_col:
+				cols.append_array((pc as PackedColorArray).slice(0, pv.size()))
 			else:
-				for i: int in pi:
-					idxs.append(base + i)
+				var flat := PackedColorArray()
+				flat.resize(pv.size())
+				flat.fill(col)
+				cols.append_array(flat)
+			var count: int = pv.size() if pi.is_empty() else pi.size()
+			var from: int = idxs.size()
+			idxs.resize(from + count)
+			if pi.is_empty():
+				for i: int in count:
+					idxs[from + i] = base + i
+			else:
+				for i: int in count:
+					idxs[from + i] = base + pi[i]
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts

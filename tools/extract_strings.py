@@ -88,6 +88,11 @@ JSON_RULES: dict[str, dict] = {
 }
 # The shared files a planet's own file goes on top of (core/planet_files.gd). The planet's text is
 # listed under the shared file, where its block was before the planets had folders.
+# A whole folder under one rule: the file names there are ids.
+FOLDER_RULES = {
+    # Parcels between worlds (story/world_parcels.gd): every text is shown but the ids and plain word lists.
+    "parcels": {"all_top": True, "skip_fields": {"id", "to", "from", "offers", "packed", "marks"}},
+}
 PLANET_FILES = {"planets.json": "planet.json", "homeward.json": "homeward.json", "story_arc.json": "story.json"}
 # Strings that look like ids, colours, paths or speaker tags are never extracted from pools.
 ID_KEYS = {"id", "icon", "ears", "shape", "style", "pattern", "action", "mode", "kind", "type", "body", "anim", "set", "source", "stat", "look"}
@@ -267,7 +272,7 @@ def merge_planet_files(data: dict, name: str) -> None:
 
 def scan_json(cat: Catalog, path: str) -> None:
     name = os.path.basename(path)
-    rule = JSON_RULES.get(name, JSON_RULES["*"])
+    rule = FOLDER_RULES.get(os.path.basename(os.path.dirname(path))) or JSON_RULES.get(name, JSON_RULES["*"])
     if rule.get("skip"):
         return
     keys = rule.get("keys", COMMON_KEYS)
@@ -316,7 +321,7 @@ def scan_json(cat: Catalog, path: str) -> None:
 
     if rule.get("all_top"):
         for k, x in data.items():
-            if not k.startswith("_"):
+            if not k.startswith("_") and k not in skip_fields:
                 take_all(x, r + ":" + k)
         return
     for k, x in data.items():
@@ -501,7 +506,8 @@ def build() -> Catalog:
     data_dir = os.path.join(ROOT, "data")
     planets_dir = os.path.join(data_dir, "planets")
     planet_dirs = [os.path.join(planets_dir, d) for d in sorted(os.listdir(planets_dir))]
-    for folder in (data_dir, *planet_dirs):
+    rule_dirs = [d for d in (os.path.join(data_dir, name) for name in FOLDER_RULES) if os.path.isdir(d)]
+    for folder in (data_dir, *planet_dirs, *rule_dirs):
         for f in sorted(os.listdir(folder)):
             if f.endswith(".json") and (folder == data_dir or f not in PLANET_FILES.values()):
                 scan_json(cat, os.path.join(folder, f))

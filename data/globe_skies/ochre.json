@@ -116,6 +116,7 @@
     ],
     "fog_mult": 1.25,
     "fog_mult_clean": 0.6,
+    "fog_lift": 1.9,
     "exposure_day": 0.92,
     "moon": [
       1.05,
