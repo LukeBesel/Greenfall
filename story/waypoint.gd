@@ -251,6 +251,12 @@ static func bearing_point(origin: Vector3, goal: Vector3) -> Vector3:
 
 func _process(delta: float) -> void:
 	_recheck -= delta  # [v4world]
+	if _target == null and _shown == null and _alpha <= 0.0 and _home == null:  # nothing to point at, or to fade out
+		_lost_t = 0.0
+		visible = false
+		_badge.clear()
+		_arrive = minf(_arrive + delta, 0.0)
+		return
 	var p: Patch = world.get("patch") as Patch if world else null
 	var hud := world.get("hud") as CanvasLayer if world else null
 	# A new objective can be assigned during the landing or restoration

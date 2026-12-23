@@ -23,6 +23,14 @@ var _scroll_end: float = 0.0
 var _w: float = 760.0
 
 
+## Rolls in the scene now. Objectives.guide_off asks every frame, and reads the world's children only then.
+static var playing: int = 0
+
+
+func _enter_tree() -> void:
+	playing += 1
+
+
 ## Plays the roll over the current scene. Returns the node (await its `finished`).
 static func play(parent: Node) -> CreditsRoll:
 	var c := CreditsRoll.new()
@@ -213,6 +221,7 @@ func skip() -> void:
 
 
 func _exit_tree() -> void:
+	playing -= 1
 	if not _done and get_tree():
 		get_tree().paused = _was_paused
 

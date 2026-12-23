@@ -22,6 +22,8 @@ static func _serial_imports(driver: String, adapter_type: int, adapter: String) 
 
 
 static func one_at_a_time() -> bool:
+	if DevHooks.has("many-files"):  # dev: load as on a graphics card, to time it here
+		return false
 	return _serial_imports(
 		RenderingServer.get_current_rendering_driver_name(),
 		RenderingServer.get_video_adapter_type(),
@@ -88,12 +90,29 @@ static func _cached_junk(entries: Array) -> Dictionary:
 const LIST: String = "res://data/orbit_preload.json"
 
 
+## The planet that is built (SliceOrbit sets it): its own data/planets/<id>/preload.json counts too.
+static var planet: String = ""
+
+
 static func listed() -> Array:
+	var out: Array = _shared()
+	for id: Variant in PlanetFiles.read(planet, "preload.json").get("models", []):
+		if id not in out:
+			out.append(id)
+	return out
+
+
+static func _shared() -> Array:
 	return Economy.read_json(LIST).get("models", []) if FileAccess.file_exists(LIST) else []
 
 
+## `--record-preload`: what this build loaded one by one. On another planet it goes to the console, for
+## that planet's preload.json: the shared list is every planet's.
 static func record(traced: Array[String]) -> void:
-	var have: Array = listed()
+	var have: Array = _shared()
+	if planet not in ["", "verdance"]:
+		print("[orbit-load] for data/planets/%s/preload.json: %s" % [planet, JSON.stringify(traced.filter(func(id: String) -> bool: return id not in have))])
+		return
 	for id: String in traced:
 		if not have.has(id):
 			have.append(id)
@@ -126,12 +145,12 @@ static func warm() -> void:
 	for tp: String in _paths.duplicate():  # the build's textures: wait for them, then hold them
 		if not tp.contains("/textures/"):
 			continue
-		while BuildBudget.active() and FileLine.busy(tp):
-			await BuildBudget.pause("preload texture")
+		await BuildBudget.wait_while(FileLine.busy.bind(tp), "preload texture")
 		var r: Resource = FileLine.take(tp)
 		if r:
 			_held.append(r)
 		_paths.remove_at(_paths.find(tp))
+	BuildBudget.step("textures held")
 	# Meshing a model (merging its parts) and simplifying it (the "lite" meshes) are 50-150 ms
 	# each and can't be split, so one worker task does them all while the loader keeps drawing.
 	# Nothing else builds meanwhile (the build awaits this), so AssetLib's caches have one writer.
@@ -148,6 +167,7 @@ static func warm() -> void:
 			sid = sid.substr(5).get_slice("::", 0)
 		await snapshot(sid)
 		BuildBudget.sub(0.4 * (i + 1) / todo.size())
+	BuildBudget.step("surface copies")
 	var one := func(i: int) -> void:
 		var id: String = todo[i]
 		if id.begins_with("lite:"):
@@ -174,6 +194,7 @@ static func warm() -> void:
 			BuildBudget.sub(0.4 + 0.6 * (i + 1) / todo.size())
 			await BuildBudget.check("preload mesh")
 	AssetLib.tracing = was
+	BuildBudget.step("%d meshes" % todo.size())
 
 
 ## Main thread: waits (yielding) for a model's file, then copies its surfaces for worker use.
@@ -222,8 +243,8 @@ static func snapshot(id: String) -> void:
 	_waiting[id] = true
 	_snapped[id] = null
 	var path: String = AssetLib.MODEL_DIR % [id, id]
-	while BuildBudget.active() and _paths.has(path) and FileLine.busy(path):
-		await BuildBudget.pause("preload " + id)
+	if _paths.has(path):
+		await BuildBudget.wait_while(FileLine.busy.bind(path), "preload " + id)
 	# A biome landmark may be absent from the initial preload list.
 	# Keep its scene beside the surface copies until done(). Otherwise
 	# the worker reopens the file and waits for fresh renderer readbacks.
@@ -248,7 +269,7 @@ static func start() -> int:
 	if not BuildBudget.threads_ok():  # [v12load] headless: loader threads must not make meshes beside the build's
 		return 0
 	var serial := one_at_a_time()
-	for path: String in YardModels.PATHS:
+	for path: String in YardModels.PATHS + Array(YardModels.PLANET_PATHS.get(planet, []), TYPE_STRING, "", null):
 		_queue(path, serial)
 	var ids: PackedStringArray = PackedStringArray()
 	var entries := listed()
@@ -274,12 +295,53 @@ static func start() -> int:
 	return _paths.size() + _serial.size()
 
 
+## Every file the title and the first world ask for, for data/first_files.json (tools/first_start/files.gd):
+## autoload/FirstPicture.gd reads them while the scripts compile.
+static func first_files() -> PackedStringArray:
+	var out := PackedStringArray()
+	var ids := PackedStringArray(TitleModels.PLACED)
+	ids.append_array(_junk_ids())
+	var pictures := PackedStringArray()
+	for e: Variant in _shared():
+		if str(e).begins_with("tex:"):
+			pictures.append(str(e).substr(4))
+		else:
+			ids.append(_model_of(str(e)))
+	ids.append_array(model_ids())
+	for id: String in ids:
+		out.append(AssetLib.MODEL_DIR % [id, id])
+	out.append_array(build_files())
+	out.append_array(YardModels.PATHS)
+	out.append_array(pictures)
+	var once := PackedStringArray()
+	for path: String in out:
+		if not once.has(path) and ResourceLoader.exists(path):
+			once.append(path)
+	return once
+
+
+## What the build fetches one by one: asked for all together at its start.
+static func build_files() -> PackedStringArray:
+	var files := JunkLooks.files()
+	for m: String in ["diff", "nor_gl", "arm"]:
+		files.append(AssetLib.TEX_DIR % ["dirt", "dirt", m])
+	for id: String in [CityView.APT, CityView.FAC, "modular_fire_escape"]:
+		files.append(AssetLib.MODEL_DIR % [id, id])
+	for t: String in ["litter_atlas", "litter_normal"]:
+		files.append("res://art/models/junk/%s.png" % t)
+	files.append(FaunaModels.BAKED)
+	for f: String in ShopBay.FILES:
+		files.append(ShopBay.FILE % f)
+	files.append(RobotVisual.WORKERS_PATH)
+	files.append_array(RobotVisual.CREW_PATHS)
+	return files
+
+
 ## Wait for the requests (normally long done) and hold the results.
 static func finish() -> void:
 	await _open_serial()  # recording or an abbreviated build can skip warm()
 	for path: String in _paths:
-		while BuildBudget.active() and FileLine.busy(path):
-			await BuildBudget.pause("preload wait")  # [v5load] never block a frame on a slow disk
+		await BuildBudget.wait_while(FileLine.busy.bind(path), "preload wait")  # [v5load] never block a frame on a slow disk
 		var r: Resource = FileLine.take(path)
 		if r:
 			_held.append(r)

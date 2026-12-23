@@ -65,11 +65,12 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		# first time, and an unversioned user://geosphere_<lv>.bin after). [O052]
 		planet = PlanetData.new(seed_value, maxi(lv, 0), GlobeSpec.HEX_M, GeoSphere.from_grid(grid))
 		terrain = SphereTerrain.new(grid, seed_value)
+		planet.mix = mix
 		planet.generate()
 		# The survey's elevation lifts the macro terrain: lakes sit low, hills read from Command view.
 		var sorted_e: PackedFloat32Array = planet.elevation.duplicate()
 		sorted_e.sort()
-		var sea: float = sorted_e[int(sorted_e.size() * 0.25)]
+		var sea: float = sorted_e[int(sorted_e.size() * float(mix.get("water_fraction", 0.25)))]
 		if shore_v >= 1 and JourneyGround.applies(str(spec.get("id", "verdance"))) and not planet.hubs.is_empty():  # [journey] no lake in the start town (new games)
 			stats["home_dried"] = JourneyGround.dry_home(planet, planet.hubs[0], sea, shore_v)
 		BellfordRiver.live = {}
@@ -82,7 +83,9 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		terrain.set_cell_elevation(planet.elevation, 14.0, sea)
 	if BuildBudget.active():
 		await BuildBudget.join(BuildBudget.add_task(survey, "globe survey"))
+		BuildBudget.step("planet survey")
 		await OrbitPreload.files_in()
+		BuildBudget.step("the rest of the files")
 	else:
 		survey.call()
 	stats["planet_ms"] = Time.get_ticks_msec() - t0
@@ -146,6 +149,7 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 				field.small_only[c] = true
 	stats["field_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("globe field")
+	BuildBudget.step("hubs, cells, field")
 	await BuildBudget.check("globe field")  # [orbE]
 	surface = SphereSurface.new(grid.radius_m)
 	surface.height_fn = terrain.height
@@ -163,6 +167,7 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 	await streamer.build_shell_async()  # [v5load] data on a worker thread behind the loader
 	stats["streamer_setup_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("globe shell")
+	BuildBudget.step("far shell")
 	await BuildBudget.check("globe shell")  # [orbE]
 	tq = Time.get_ticks_msec()
 	streamer.near_changed.connect(_on_near_changed)
@@ -377,6 +382,10 @@ var refill_old_pads: bool = false
 ## [journey] Which journey ground this globe has (JourneyGround.VERSION for a new game, the save's
 ## orbit.shore on a load: 0 = the survey as it was before).
 var shore_v: int = 0
+## [planet-world] How this planet's sea, frost and dust are shared out (PlanetData.mix, data/planets/
+## <id>/planet.json "mix"). A save keeps the one it was made with; {} is Verdance's, and that of every
+## planet saved before the mixes were used.
+var mix: Dictionary = {}
 ## [bellford] Which Bellford ground this globe has (BellfordRiver.VERSION for a new game, the save's
 ## orbit.bellford on a load: 0 = no river). bellford: the river's geometry (BellfordRiver.carve).
 var bellford_v: int = 0
@@ -692,6 +701,7 @@ func refresh_junk_async() -> void:
 		_fill_set.erase(c)
 		if field.materialized[c] == 0 and streamer.is_near(c):
 			field.materialize(c)
+			junk_view.settle_ahead(c)
 		await BuildBudget.check("junk fill")
 	_junk_dirty = false
 	await junk_view.rebuild_async(streamer.near_cells())

@@ -33,17 +33,42 @@ cause, and the owner fixes it.
 
 | Work | Branch or owner | Files to leave alone |
 |---|---|---|
-| Next version: fewer keys, robot levels, 11 bug fixes | lead, already merged there, pushed soon | `project.godot` keys, `player/`, `robots/`, `ui/settings_panel.gd`, `planet/sky_director.gd` |
-| Building everything yourself, base upgrades | `team/base-upgrades` (PR 186) | `systems/camp/`, `data/builds.json`, `data/camp.json`, `planet/sites/far_yard.gd`, `automation/`, `ui/bench_*`, `ui/build_panel.gd`, `ui/hub_panel.gd`, `ui/locker_*` |
-| Machine models | `team/machine-looks-2` (PR 212) | `systems/camp/machines/`, `assets/yard/`, `tools/yard_build/` |
-| Trash piles made of single pieces | `team/trash-piles` | `planet/junk*`, `planet/orbit/sphere_junk_view.gd`, `planet/sites/sphere_litter.gd` |
-| Guidance, chapters, goals | PRs 206 and 209 | `story/`, `systems/glim/` |
-| Museums | PR 208 | `systems/museum*` |
 | Planets 2 to 5 | `team/ochre`, `tidewell`, `rime`, `anvil` | `data/planets/`, `planet/planets/` |
-| Graphics hang on Intel Macs | PRs 180 and 211, two MacBooks | renderer choice on macOS |
-| Speed on Low: triangles and how far things are drawn; first-use stops and shader warm-up; script time on Macs | the lead's helpers | `systems/shader_preheat.gd`, `systems/shader_warmup.gd`, `planet/sphere/`, `scenes/slice_orbit.gd` |
+| Looks of the bases | `team/looks-4` (PR 282) | `art/kit/` |
+| Graphics hang on Intel Macs | two MacBooks | renderer choice on macOS |
+| First start and shaders | PRs 269, 274 and 276 | `systems/shader_preheat.gd`, `systems/shader_warmup.gd` |
+
+Everything else is free. Bases, machines, trash piles, goals and museums are merged, so you may fix bugs there yourself.
 
 ## The jobs
+
+### 0. FIRST: the new version, `418a4040f` (added 23 December, 45 minutes)
+
+**Where to get it:** build it on this laptop, the way your direct export worked before (153 s), from
+exactly this commit: `git fetch`, then `git checkout --detach 418a4040f`. There is no download: a big file on a public
+page would replace the version Lucas's Mac installs. If the lead's own zip reaches you, it is
+`Greenfall-windows-418a4040.zip`, and docs/BUILDS.md says how to join its parts. Go back to your own branch afterwards.
+**Measure, with the charger connected and nothing else open:**
+- The player's very first start: rename the game's `shader_cache` folder (do not delete it) and use
+  `--save-dir=first418`. Time from the double click to the title, and from New Game to playing. Your first report had 406 s in all.
+- The second and third start, the same two times.
+- The speed test (F9) on Low and on High, each after two minutes of walking and scooping. Your first report had 13 to 17 FPS on
+  Low and 8 to 13 on High. Give the average, the 1% low and the longest frame.
+- Any new line with ERROR in the log.
+**Write** the numbers at the top of docs/PLAYTEST_REPORT.md beside the old ones, push, then go on with job 1.
+
+### 0b. A timed first game, played like a new person (added 23 December, about 3 hours, may be split)
+
+The hours we plan for Planet 1 rest on a guess: that a person needs 1.5 times as long as our test player. Only a real game can
+check it. **Aim:** Verdance to 15% in 2.5 to 3 hours.
+**Play:** build the newest `team/lead`, start a new game with an empty `--save-dir`, normal settings, no test flags apart from that, and
+**not** the test player (tools/autoplay.gd). Play with keyboard and mouse as someone who has never seen it: read every hint, look around, walk
+to things that look interesting, and use only what the game has told you. Do not use what you know from the code.
+**Write down**, in minutes of play since New Game: the first robot, each new base, each chapter, and 15%. Also every moment
+when you did not know what to do next, when nothing new had happened for five minutes, and when you wanted to stop.
+If you stop in between, use Continue and note the minutes. If frames are so slow that walking takes longer, say how slow.
+**Done when** the table is at the top of docs/PLAYTEST_REPORT.md with the commit. Half a game with honest numbers also helps.
+**Then build:** pick the worst of those moments that lies in a free file, fix it on a branch and open a draft pull request.
 
 ### 1. Build the Windows game yourself (30 minutes, then again for every new version)
 
@@ -72,6 +97,23 @@ playing, with one frame of about 3 s. Lucas asked for at least 50% less.
 **Already being done elsewhere:** warming up shaders, and stops of a second or more on the first walk. Report those, do not fix them.
 **Done when** the report has a before and after table and every start still reaches play ten times out of ten.
 
+**First starts that never finish (added 23 December).** Godot 4.7.2 can lock up for good while it prepares
+shaders on its Mobile renderer, which is Light under Settings, Renderer (godotengine/godot issue 123060). The
+game never picks Light by itself. PR 263 gives Light at least 24 worker threads as a way around it. It is in every
+version from 8f02ad6e7 on. In the cloud the freeze came in 2 of 9 first starts on c290a70f7 and in 0 of 6 with the
+fix. It has not been tried on a real slow computer yet.
+
+- Choose Light in Settings and restart. Do not use `--rendering-method mobile` or `--rendering-driver`: they skip
+  the settings file that holds the fix.
+- Do 5 first starts on Light with a version before 8f02ad6e7, 5 on Light with 8f02ad6e7 or newer, and 5 on Standard.
+  Before each one, move the `shader_cache` folder out of the game's user folder, as described above, and start with
+  `--no-intro --fresh --load-report`.
+- For each start write down: the renderer, whether the loading picture ever stood still for good (wait three
+  minutes before you call it that), and the `[loader] ready` time.
+- Has any first load ever stood still for good on this laptop, in any version? If so, which renderer was it on?
+- When PR 258 has a build, measure it against the version before it: one very first start and one later start
+  each. Send the lines `[step]` (PR 258 only), `scripts ready`, `[preheat] waited` and `[loader] ready`.
+
 ### 3. Frame rate on Windows, measured and fixed
 
 18 to 22 FPS on Low. The graphics chip is only half to two thirds busy there, so the processor side is
@@ -86,6 +128,10 @@ the limit. That makes this laptop the best place to find it.
 outside the table above. Branch `team/playtest-fps`.
 **Done when** the list is in the report and Low is at least 30 FPS at 1280x720, or the report says what stands in the way.
 
+**Lighter trash and models on Low (added 23 December).** PRs 260 and 262 draw far fewer triangles on Low. Measure the
+frame rate on Low in the start yard and on an open Bellford street, on a version before both and a version with both:
+same place, same view, three runs each, and give the middle one.
+
 ### 4. Play Planet 1 from the start, by hand
 
 Keyboard and mouse, on Low, a new game, no shortcuts. Play past the crash at Gantry Works and the
@@ -94,6 +140,12 @@ Write down, with the minute and a picture: where you did not know what to do, wh
 minutes, where you waited for money, what looked wrong, and what was fun. Nobody has played it by hand at a person's
 pace yet, so this is worth more than any scripted run.
 **Then fix what you find** on `team/playtest-fixes`, one commit for each bug, unless the table gives the file to somebody else.
+
+**Real minutes.** Play this one at a normal person's pace: read the messages, look around, no skips,
+no `--` test flags and no autoplay. Write the clock time in the report at each of these, counted from
+New Game: the first robot, each base when it is claimed, the crash landing, and 15% clean (Ochre
+opens). Leave out breaks. The targets are 2.5 to 3 hours to 15% and about 7 hours to 100%. We guess
+that a person takes twice as long as the test player, and these minutes are how we find out.
 
 ### 5. The new things, with a real keyboard and mouse
 

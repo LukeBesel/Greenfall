@@ -17,6 +17,7 @@ func before_each() -> void:
 func after_each() -> void:
 	for k: String in _saved:
 		Settings.set(k, _saved[k])
+	Settings.reset_bindings()
 
 
 func _key(code: Key, pressed: bool = true, echo: bool = false) -> InputEventKey:
@@ -187,32 +188,21 @@ func test_badge_sized_to_the_text() -> void:
 	assert_eq(PromptGlyph.badge_w(key, 16), float(PromptGlyph.badge_h(16)), "a one-letter key is square")
 
 
-func test_mac_trackpad_prompts_follow_live_keys_without_rebinding() -> void:
+func test_prompts_teach_the_mouse_and_the_spare_keys_still_work() -> void:
 	for action: String in ["scoop", "cube"]:
 		var primary := Settings.binding(action, false)
-		var key := _key(KEY_X if action == "scoop" else KEY_C)
-		assert_true(Settings.same_event(Settings.prompt_binding(action, false, true), key))
-		assert_true(InputMap.action_has_event(action, key))
-		assert_true(Settings.same_event(Settings.prompt_binding(action, false, false), primary))
-		assert_true(Settings.same_event(Settings.prompt_binding(action, true, true), Settings.binding(action, true)))
+		assert_true(InputMap.action_has_event(action, _key(KEY_X if action == "scoop" else KEY_C)))
+		assert_true(Settings.same_event(Settings.prompt_binding(action, false), primary))
+		assert_true(Settings.same_event(Settings.prompt_binding(action, true), Settings.binding(action, true)))
 		var spec := PromptGlyph.spec_for(action, false)
-		if OS.get_name() == "macOS":
-			assert_eq(spec.shape, "key")
-			assert_eq(spec.text, KeyNames.label(key))
-			assert_eq(Settings.glyph(action), spec.text)
-		else:
-			assert_eq(spec.shape, "mouse")
-			assert_eq(spec.button, "left" if action == "scoop" else "right")
-			assert_eq(Settings.glyph(action), Settings.event_label(primary))
+		assert_eq(spec.shape, "mouse")
+		assert_eq(spec.button, "left" if action == "scoop" else "right")
+		assert_eq(Settings.glyph(action), Settings.event_label(primary))
 		var custom := InputEventMouseButton.new()
 		custom.button_index = MOUSE_BUTTON_MIDDLE
 		Settings.set_binding(action, custom)
-		assert_true(Settings.same_event(Settings.prompt_binding(action, false, true), custom))
+		assert_true(Settings.same_event(Settings.prompt_binding(action, false), custom))
 		Settings.set_binding(action, primary)
-		var events := InputMap.action_get_events(action)
-		InputMap.action_erase_event(action, key)
-		assert_true(Settings.same_event(Settings.prompt_binding(action, false, true), primary))
-		Settings._set_events(action, events)
 
 
 func test_bale_lesson_and_timing_check_follow_both_live_controls() -> void:
@@ -335,12 +325,16 @@ func test_key_strip_per_device() -> void:
 	add_child_autofree(k)
 	await wait_process_frames(1)
 	var glyphs: Array = _glyph_actions(k)
-	assert_true("tool_plant" in glyphs, "keyboard: the three tool keys")
+	assert_eq(glyphs, ["@move", "scoop"] + (["cube"] if Pace.baler_unlocked() else []) + ["interact", "jump", "@boost", "open_globe", "open_juno", "open_goals"], "the whole list")
 	Settings.last_input_pad = true
 	Settings.input_device_changed.emit(true)
 	glyphs = _glyph_actions(k)
 	assert_true("open_juno" in glyphs, "pad: Juno's button")
-	assert_true("@dpad" in glyphs, "pad: one D-pad for the tools")
+	assert_false("open_goals" in glyphs, "pad: the goals are a tab of Juno's")
+	assert_eq(PromptGlyph.spec_for("@boost", true), PromptGlyph.spec_for("boost", true), "pad: its button")
+	assert_eq(PromptGlyph.spec_for("@boost", false).text, "double-tap W")
+	for row: Array in KeyHints.SHORT + KeyHints.FULL:
+		assert_false(row[0] in Settings.QUIET, str(row[0]))
 	Settings.last_input_pad = false
 	Settings.input_device_changed.emit(false)
 	await wait_process_frames(2)  # the previous device's rows have been queued for deletion
@@ -377,7 +371,7 @@ func test_the_strip_names_one_button_for_everything_through_juno() -> void:
 	GameState.flags = {}
 	strip._on_settings()
 	await wait_process_frames(2)
-	assert_eq(_strip_label(strip, "open_juno").text, tr("goals"), "nobody has met Juno yet")
+	assert_eq(_strip_label(strip, "open_juno").text, tr("Lumi"), "nobody has met Juno yet")
 	Glim.set_found()
 	strip._on_settings()
 	await wait_process_frames(2)

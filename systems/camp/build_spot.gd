@@ -5,7 +5,7 @@ extends Node3D
 ## marked spot"): hazard-striped corner blocks, a dashed painted outline between them and the
 ## thing's picture sign on a post (systems/camp/machine_art.gd). It shows while `shown` says so and
 ## goes away for good once `built` is true. No E prompt of its own: things are bought at the
-## workbench's Build tab; the spot only says "this goes here".
+## workbench (Upgrades, Base); the spot only says "this goes here".
 ##   var s := BuildSpot.mark(parent, "bot_bay", BotBay.SIZE, func() -> bool: return BotBay.built(key),
 ##       func() -> bool: return Camp.bench_ok(), "bot_bay")
 ##   s.transform = local_xf        # under any parent (a site's prefab, the world); or global_transform

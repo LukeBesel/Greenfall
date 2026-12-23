@@ -197,7 +197,7 @@ static func _strip() -> void:
 	_check(hints != null and hints.visible, "key strip: it shows in the first minutes")
 	for it: Array in KeyHints.SHORT:
 		var a: String = str(it[0])
-		if a == "open_globe":
+		if a == JunoHub.GOALS:
 			continue  # a tab of Juno's on a controller
 		var pad_ev: InputEvent = Settings.binding(a, true)
 		var g: String = Settings.glyph(a)
@@ -223,8 +223,11 @@ static func _strip() -> void:
 		_check(gp.expanded != ex, "key strip: View opens the goal list on Juno's Goals page")
 		var sv0: Variant = WalkOpening._so.layers.get("survey") if WalkOpening._so.layers else null
 		_check(not (sv0 is Object) or not bool((sv0 as Object).get("is_open")), "key strip: View did not also open the map")
-		await _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
-		await _axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
+		for k: int in JunoHub.PAGES.size():  # Scan, Lens and Call vehicle are only marked on the way
+			if JunoHub.of(WalkOpening._w).page != "goals":
+				break
+			await _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
+			await _axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
 		_check(JunoHub.of(WalkOpening._w).page != "goals" and gp.expanded == ex, "key strip: the left trigger turns to the page before (%s)" % JunoHub.of(WalkOpening._w).page)
 		await WalkOpening._tap(JunoHub.ACTION)
 		_check(not JunoHub.of(WalkOpening._w).is_open and WalkOpening._input_on(), "key strip: View again closes Juno")
@@ -494,18 +497,16 @@ static func _photo_open() -> bool:
 	return false
 
 
-## Glim's panel: the left trigger held. It opens with a focus, names no key, B closes it.
+## Glim's panel: Juno's Upgrades tab. It opens with a focus, names no key, B closes it.
 static func _glim_panel() -> void:
 	if not InputMap.has_action("glim_scan") or not (DevHooks.has("glim") or DevHooks.has("glim-music")):
 		print("%s note: no Glim on this run (add --glim)" % TAG)
 		return
 	WalkOpening._release_all()
-	await _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
-	await _tree.create_timer(1.2, true, false, true).timeout
-	await _axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
+	await WalkOpening._tap(JunoHub.ask("upgrades"))
 	await _tree.create_timer(0.5, true, false, true).timeout
 	var up: bool = not WalkOpening._input_on() or _tree.paused
-	_check(up, "glim: holding the left trigger opens his panel")
+	_check(up, "glim: View opens his upgrades")
 	if not up:
 		return
 	var f: Control = _tree.root.gui_get_focus_owner()

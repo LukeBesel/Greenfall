@@ -1,23 +1,25 @@
 class_name JunoHub
 extends CanvasLayer
-## Juno's one button (J, View on a controller): the only way into the robots' orders, the goals, the
-## music, the Codex and Juno's upgrades. The map has a key of its own and a tab here as well. The button opens the page used last; a bar
-## of tabs along the top changes page (click, 1 to 9, or LT / RT) and the button closes them all.
+## Juno's one button (J, View on a controller): the way into the robots' orders, the goals, the
+## music, the Codex and Juno's upgrades. The map (Tab) and the goals (G) have a key of their own
+## as well. The button opens the page used last; a bar
+## of tabs along the top changes page (click, a number key, or LT / RT) and the button closes them all.
 ## Each page is its own screen, in its own file. This only opens, swaps and closes them, and keeps
 ## the bar over them. A screen opened at its machine (the radio, the Locker) comes without the bar.
-## Photo mode and Garden Mode take the whole screen, so their tabs start them and the bar goes.
-## "Call vehicle" is the same kind of tab: it calls the hover-sled to Lumi and the bar goes.
+## A scan, the lens, photo mode and Garden Mode need the whole screen: their tabs start them and
+## the bar goes. The button also ends the lens view. "Call vehicle" brings the hover-sled to Lumi.
 
 const ACTION: String = "open_juno"
+const GOALS: String = "open_goals"
 # l10n:begin
 const PAGES: Array[Array] = [
 	["robots", "Robots"], ["goals", "Goals"], ["music", "Music"], ["codex", "Codex"],
-	["upgrades", "Upgrades"], ["map", "Map"], ["vehicle", "Call vehicle"],
+	["upgrades", "Upgrades"], ["map", "Map"], ["vehicle", "Call vehicle"], ["scan", "Scan"], ["lens", "Lens"],
 	["photo", "Photo"], ["garden", "Garden"],
 ]
 # l10n:end
 ## Tabs that hand the screen over; never the page the button comes back to.
-const MODES: Array[String] = ["vehicle", "photo", "garden"]
+const MODES: Array[String] = ["vehicle", "scan", "lens", "photo", "garden"]
 const BAR_TOP: float = 12.0
 const BAR_H: float = 44.0
 const TRIGGER_ON: float = 0.5
@@ -39,6 +41,8 @@ var _keys: Array[Label] = []  # LT, RT and the close key
 var _tabs: Dictionary[String, Button] = {}
 var _axis_down: Dictionary[int, bool] = {}
 var _shade: CanvasLayer
+## A tab that starts something (a scan, the lens, Call vehicle), reached with a trigger: A starts it.
+var _pick: String = ""
 
 
 ## The next press of Juno's button opens this page. Returns the button's action name.
@@ -149,6 +153,10 @@ func _has(id: String) -> bool:
 			return _music() != null and _music().has_music()
 		"upgrades":
 			return Glim.is_found() and _upgrades() != null
+		"scan":
+			return Glim.is_found() and GlimDirector.of(world) != null
+		"lens":  # not behind an old TV's picture or WREN's telescope (the old key did nothing there either)
+			return not StoryScene.busy(world)
 		"vehicle":  # only while a hover-sled is owned and was left behind (player/sled_call.gd)
 			return SledCall.usable(world)
 		"photo":
@@ -197,6 +205,7 @@ func open(id: String = "") -> bool:
 func go(id: String) -> bool:
 	if not is_open or id == page:
 		return false
+	_pick = ""
 	var before := page
 	_close_page(before)
 	if id in MODES:
@@ -213,7 +222,7 @@ func go(id: String) -> bool:
 		if not _showing(before):
 			_set_bar(false)
 		return false
-	if id != "map":  # it has its own key: Juno's button comes back to what only he has
+	if id not in ["map", "goals"]:  # they have a key of their own: Juno's button comes back to what only he has
 		GameState.flags["juno_page"] = id
 	_refresh()
 	return true
@@ -231,6 +240,7 @@ func close() -> void:
 func _set_bar(on: bool) -> void:
 	is_open = on
 	page = ""
+	_pick = ""
 	inset = BAR_TOP + BAR_H + 8.0 if on else 0.0
 	_axis_down.clear()
 	_bar.visible = on
@@ -309,13 +319,18 @@ func _showing(id: String) -> bool:
 
 
 func _start_mode(id: String) -> void:
-	if id == "vehicle":
-		if SledCall.call_here(world):
-			EventBus.toast.emit(tr("Juno called the hover-sled."), "info")
-	elif id == "photo":
-		(world.get("photo") as PhotoMode).try_open()
-	else:
-		LateDirector.of(world).open_garden()
+	match id:
+		"vehicle":
+			if SledCall.call_here(world):
+				EventBus.toast.emit(tr("Juno called the hover-sled."), "info")
+		"scan":
+			GlimDirector.of(world).ask_scan()
+		"lens":
+			_so().cam.lens_view = true
+		"photo":
+			(world.get("photo") as PhotoMode).try_open()
+		"garden":
+			LateDirector.of(world).open_garden()
 
 
 ## The goals page has no screen of its own, so the world asks here whether it is up.
@@ -327,11 +342,24 @@ func holds_play() -> bool:
 
 func _input(event: InputEvent) -> void:
 	if not is_open:
+		if _over_map(event):
+			get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed(ACTION) and not event.is_echo():
 		close()
+	elif event.is_action_pressed("open_globe") and not event.is_echo() and not Settings.is_pad_event(event) \
+			and page not in ["map", "robots"]:  # the robots' page has Tab for the job
+		go("map")
+	elif event.is_action_pressed(GOALS) and not event.is_echo():
+		if page == "goals":
+			close()
+		else:
+			go("goals")
 	elif page == "goals" and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
 		close()
+	elif _pick != "" and event is InputEventJoypadButton and event.is_action("ui_accept"):
+		if event.is_pressed():
+			go(_pick)
 	elif event is InputEventJoypadMotion and (event as InputEventJoypadMotion).axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
 		_trigger(event as InputEventJoypadMotion)
 	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and _digit(event as InputEventKey) >= 0:
@@ -344,11 +372,30 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+## The map is up on its own key: Juno's button and the goals' go straight on from it.
+func _over_map(event: InputEvent) -> bool:
+	var juno := event.is_action_pressed(ACTION)
+	if event.is_echo() or not (juno or event.is_action_pressed(GOALS)):
+		return false
+	var so := _so()
+	if so == null or so.layers == null or so.layers.survey == null or not so.layers.survey.can_leave() \
+			or (so.layers.system_map and so.layers.system_map.is_open) or StoryScene.busy(world):
+		return false
+	var id := _first_page() if juno else "goals"
+	_set_bar(true)
+	page = "map"
+	if id == "map":
+		_refresh()
+	else:
+		go(id)
+	return true
+
+
 func _digit(k: InputEventKey) -> int:
 	if k.ctrl_pressed or k.meta_pressed or k.alt_pressed:
 		return -1
 	var code := KeyNames.code_of(k)
-	return code - KEY_1 if code >= KEY_1 and code < KEY_1 + PAGES.size() else -1
+	return code - KEY_1 if code >= KEY_1 and code <= KEY_9 else -1
 
 
 ## One page per pull of a trigger.
@@ -361,17 +408,34 @@ func _trigger(m: InputEventJoypadMotion) -> void:
 		step(1 if m.axis == JOY_AXIS_TRIGGER_RIGHT else -1)
 
 
-## The next or previous page. Photo mode and Garden Mode are only started by choosing them.
+## The next or previous tab. What needs the whole screen only starts when chosen: a trigger marks
+## such a tab over the page that is up, and A starts it. (They had no way in on a controller: the
+## hint says "press View and choose Scan", and Call vehicle is nowhere else.)
 func step(by: int) -> void:
-	var shown := pages().filter(func(id: String) -> bool: return id not in MODES)
-	go(shown[wrapi(shown.find(page) + by, 0, shown.size())])
+	var shown := pages()
+	var id := shown[wrapi(shown.find(_pick if _pick != "" else page) + by, 0, shown.size())]
+	if id in MODES:
+		_pick = id
+		_refresh()
+	elif id == page:
+		_pick = ""
+		_refresh()
+	else:
+		go(id)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open or not event.is_action_pressed(ACTION) or event.is_echo():
+	if is_open or event.is_echo():
 		return
 	var so := _so()
-	if so and so.cam and so.cam.view == "command" and not so.any_screen_open():
+	if event.is_action_pressed(GOALS):
+		if not open("goals"):
+			return
+	elif not event.is_action_pressed(ACTION):
+		return
+	elif so and so.cam and so.cam.lens_view and not so.any_screen_open():
+		so.cam.lens_view = false
+	elif so and so.cam and so.cam.view == "command" and not so.any_screen_open():
 		so.set_command_view(false)
 	elif not open():
 		return
@@ -401,6 +465,8 @@ func _refresh() -> void:
 	_title.text = "  %s  " % (tr("Juno") if Glim.is_found() else tr("Lumi")).to_upper()
 	_keys[0].text = PadGlyphs.event_name(Settings._axis(JOY_AXIS_TRIGGER_LEFT, 1.0)) + " " if pad else ""
 	_keys[1].text = " " + PadGlyphs.event_name(Settings._axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)) if pad else ""
+	if _pick != "":
+		_keys[1].text += "   " + tr("{ui_accept}  confirm").replace("{ui_accept}", PadGlyphs.event_name(Settings._joy(JOY_BUTTON_A)))
 	_keys[2].text = "   %s  " % (tr("%s  close") % Settings.glyph(ACTION))
 	var shown := pages()
 	for i: int in PAGES.size():
@@ -409,25 +475,25 @@ func _refresh() -> void:
 		b.visible = id in shown
 		b.text = tr(str(PAGES[i][1]))
 		b.tooltip_text = "" if pad else str(shown.find(id) + 1)
-		_style(b, id == page)
+		_style(b, id == (_pick if _pick != "" else page))
 	_fit()
 
 
-func _style(b: Button, on: bool) -> void:
+func _style(b: Button, on: bool, pad_x: int = 8) -> void:
 	var ink: Color = HoloFrame.EDGE
-	var normal := UITheme.box(Color(ink, 0.13) if on else Color.TRANSPARENT, ink, 0, 3, 8)
+	var normal := UITheme.box(Color(ink, 0.13) if on else Color.TRANSPARENT, ink, 0, 3, pad_x)
 	normal.border_width_bottom = 2 if on else 0
 	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", UITheme.box(Color(ink, 0.2), Color(ink, 0.5), 1, 3, 8))
-	b.add_theme_stylebox_override("pressed", UITheme.box(Color(ink, 0.28), ink, 1, 3, 8))
+	b.add_theme_stylebox_override("hover", UITheme.box(Color(ink, 0.2), Color(ink, 0.5), 1, 3, pad_x))
+	b.add_theme_stylebox_override("pressed", UITheme.box(Color(ink, 0.28), ink, 1, 3, pad_x))
 	b.add_theme_color_override("font_color", ink if on else UITheme.CREAM)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_font_override("font", UITheme.face("semibold"))
 
 
-## Smaller type first, then without the name and the close key: the tabs always fit in one row.
-func _fit() -> void:
-	var room := _bar.get_viewport_rect().size.x - 24.0
+## Smaller type first, then without the name and the close key, then closer together: the tabs
+## always fit in one row.
+func _fit(room: float = _bar.get_viewport_rect().size.x - 24.0) -> void:
 	for px: int in [16, 15, 14, 13, 12]:
 		for bare: bool in [false, true]:
 			_title.visible = not bare
@@ -438,6 +504,8 @@ func _fit() -> void:
 			if _bar.get_combined_minimum_size().x <= room and (not bare or px <= 14):
 				_centre()
 				return
+	for id: String in _tabs:
+		_style(_tabs[id], id == (_pick if _pick != "" else page), 3)
 	_centre()
 
 

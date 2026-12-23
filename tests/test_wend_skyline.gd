@@ -236,6 +236,34 @@ func test_crew_repairs_only_the_finished_roofs_and_landing_restores_them() -> vo
 	assert_same((back.get_node("Tile_3_0/Buildings") as MeshInstance3D).material_override, repaired)
 
 
+func test_low_draws_a_broken_roof_with_its_walls_until_a_street_is_repaired() -> void:
+	var was: int = Settings.quality
+	Settings.quality = Settings.Quality.LOW
+	var out := _outskirts(SphereGrid.for_freq(32))
+	var house := _house(Vector2(180, 6), 16)
+	house.ruined = true
+	house.river = true
+	await out._build_tile(Vector2i(3, 0), [house], {})
+	var walls := out.get_node("Tile_3_0/Buildings") as MeshInstance3D
+	var cap := out.get_node("Tile_3_0/RoofDamage") as MeshInstance3D
+	var tile: Variant = out._repair_tiles[0]
+	assert_false(cap.visible)
+	assert_same(walls.mesh, tile.joined)
+	Settings.quality = Settings.Quality.HIGH
+	Settings.changed.emit()
+	assert_true(cap.visible, "two meshes on the other presets, as before")
+	assert_same(walls.mesh, tile.plain)
+	Settings.quality = Settings.Quality.LOW
+	Settings.changed.emit()
+	for c: int in out._roof_cells[cap]:
+		out.cells.set_junk(c, 0.0)
+	out._process(0.5)
+	assert_false(cap.visible)
+	assert_same(walls.mesh, tile.plain, "the damage goes with the last street")
+	Settings.quality = was as Settings.Quality
+	Settings.changed.emit()
+
+
 func test_each_street_repairs_its_own_windows_regardless_of_roof_damage() -> void:
 	var out := _outskirts(SphereGrid.for_freq(32))
 	var row: Array = []

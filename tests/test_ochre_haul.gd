@@ -93,7 +93,45 @@ func test_old_haul_depot_can_reach_the_eleven_earned_bales() -> void:
 
 func test_fallen_wheel_keeps_the_assembly_solid_and_the_lane_open() -> void:
 	_dress(1)
-	var beyond := _at(59, 0)
-	assert_false(crew._dry_street(_at(26, 0), beyond), "the bucket wheel still blocks a straight run")
-	assert_true(crew._dry_street(_at(26, -16), _at(55, -16)), "the lane beside the rig is open")
-	_round_trip(beyond)
+	# The digger lies along the north side of the yard, its wheel at the east end.
+	var wheel: Vector3 = Vector3.INF
+	for n: Node in yard.find_children("*", "Node3D", true, false):
+		if n.has_meta("wheel_at"):
+			wheel = n.get_meta("wheel_at")
+	assert_true(wheel.is_finite(), "the site says where its wheel lies")
+	assert_false(crew._dry_street(_at(wheel.x, wheel.z + 14.0), _at(wheel.x, wheel.z - 14.0)), "the bucket wheel still blocks a straight run")
+	assert_true(crew._dry_street(_at(26, 0), _at(55, 0)), "the lane beside the rig is open")
+	_round_trip(_at(wheel.x, wheel.z - 14.0))
+
+
+## A trimesh only stops a body on the front of its faces. A big shape made with its faces the wrong way
+## round looks right (the material draws both sides) but lets Lumi walk in and never out again: the
+## quarry wall at Bench Cut did. Seen from outside, the first face a ray meets must be a front.
+func test_nothing_big_is_inside_out() -> void:
+	for site: int in HubPlan.entries("ochre").size():
+		for level: int in [1, 5]:
+			yard.stage = level
+			_dress(site)
+			for n: Node in yard.find_children("*", "MeshInstance3D", true, false):
+				var mi := n as MeshInstance3D
+				var box: AABB = mi.mesh.get_aabb() if mi.mesh != null else AABB()
+				if box.size.y < 2.0 or maxf(box.size.x, box.size.z) < 6.0 or mi.has_meta("no_collide"):
+					continue
+				var tris := mi.mesh.generate_triangle_mesh()
+				var faces := tris.get_faces()
+				var back := 0
+				var hits := 0
+				for k: int in 24:
+					var out := Vector3(cos(TAU * k / 24.0), 0.0, sin(TAU * k / 24.0))
+					for h: float in [0.2, 0.45]:
+						var mid := box.get_center()
+						mid.y = box.position.y + box.size.y * h
+						var hit: Dictionary = tris.intersect_ray(mid + out * box.size.length(), -out)
+						if hit.is_empty():
+							continue
+						hits += 1
+						var f: int = 3 * int(hit["face_index"])  # its "normal" always faces the ray, so from the corners (clockwise)
+						if (faces[f + 2] - faces[f]).cross(faces[f + 1] - faces[f]).dot(out) < 0.0:
+							back += 1
+				assert_true(hits < 12 or back < hits * 0.6,  # an open frame shows few sides, a plate made for both sides shows either
+						 "%s at base %d, level %d: %d of %d sides are inside out (%s, %s)" % [mi.name, site, level, back, hits, box, yard.get_path_to(mi)])

@@ -65,7 +65,7 @@ static func rocket_level() -> int:
 
 ## [v10pace] Owner: "The rocket just popped out of nowhere... I didnt even build this shuttle."
 ## The rocket is a build the player makes (data/hub.json rocket.build = a data/camp.json build id,
-## bought in the workbench's Build tab, raised on the pad): nothing stands on the pad before.
+## bought at the workbench, raised on the pad): nothing stands on the pad before.
 ## A rocket that has already flown (GameState.orbit.rocket_owned: older saves, another planet)
 ## counts as built.
 static func rocket_built() -> bool:
@@ -88,10 +88,10 @@ static func rocket_lock_text(level: int) -> String:
 
 
 ## The level a restored far hub stands at, and what restoring one costs when `n` far hubs are
-## already restored ({"cubes", "parts"}).
-static func far_cfg() -> Dictionary:
+## already restored ({"cubes", "parts"}). `planet`: another planet than the one Lumi is on.
+static func far_cfg(planet: int = -1) -> Dictionary:
 	var c: Dictionary = (_hub_cfg().get("far_hub", {}) as Dictionary).duplicate()
-	var po: Variant = Homeward.planet_def(Homeward.current_planet()).get("far_hub", {})
+	var po: Variant = Homeward.planet_def(planet if planet >= 0 else Homeward.current_planet()).get("far_hub", {})
 	if po is Dictionary:
 		c.merge(po as Dictionary, true)
 	return c
@@ -102,8 +102,8 @@ static func far_level() -> int:
 
 
 ## Owner note 63: prices multiply. base x growth^n, kept to two leading digits (1.5K, 6K, 24K...).
-static func far_cost(n: int) -> Dictionary:
-	var c: Dictionary = far_cfg()
+static func far_cost(n: int, planet: int = -1) -> Dictionary:
+	var c: Dictionary = far_cfg(planet)
 	var ov: Variant = (c.get("cost_override", {}) as Dictionary).get(str(n))
 	if ov is Dictionary:
 		return (ov as Dictionary).duplicate()
@@ -178,9 +178,17 @@ func upgrade() -> bool:
 	GameState.world["hub_level"] = level
 	_build_level(level, true)
 	level_changed.emit(level)
-	EventBus.toast.emit(tr("Base upgraded: %s.") % tr(str(next["name"])), "story")
+	EventBus.toast.emit(_upgrade_line(tr(str(next["name"]))), "story")
 	leveled.emit(level)
 	return true
+
+
+## The message for a new base level: its name and the first things it opens at the workbench.
+func _upgrade_line(level_name: String) -> String:
+	var fresh: Array[String] = HubBuilds.opens(get_parent(), level)
+	if fresh.is_empty():
+		return tr("Base upgraded: %s.") % level_name
+	return tr("Base upgraded: %s. New to build: %s.") % [level_name, ", ".join(fresh.slice(0, 3))]
 
 
 ## [steam] Demo: at the cap and able to pay for the next level (the player has "finished" the demo).
@@ -211,7 +219,7 @@ func scrubber_cost() -> Dictionary:
 
 func build_scrubber() -> bool:
 	var d: Dictionary = scrubber_def()
-	if level < int(d.get("requires_level", 2)) or scrubbers >= int(d.get("max", 6)):
+	if level < HubBuilds.base_level("air_scrubber") or scrubbers >= int(d.get("max", 6)):
 		return false
 	if not pay(scrubber_cost()):
 		return false
@@ -380,21 +388,16 @@ func _build_scrubber(i: int, animate: bool) -> void:
 	if not visuals:  # [orbB]
 		return
 	var pos := Vector3(6.5 - i * 1.6, 0, -6.5)
-	# [yard] A kit scrubber unit (systems/camp/yard_art.gd YardArt.scrubber); the fan spins in its shroud.
+	# [yard] The modelled scrubber unit (systems/camp/machines/scrubber_model.gd); the rotor turns in its shroud.
 	var unit: MeshInstance3D = _piece(ArrayMesh.new(), null, Transform3D(Basis(Vector3.UP, i * 0.4), pos), animate, 0.0)
-	YardArt.scrubber().into(unit, 0.15)
+	ScrubberModel.mount(unit)
 	YardArt.set_powered(unit, true)
 	var fan := Node3D.new()
-	fan.position = pos + Vector3(0, 1.95, 0)
+	fan.position = pos + ScrubberModel.FAN_AT
 	add_child(fan)
-	for k: int in 4:
-		var b := MeshInstance3D.new()
-		b.mesh = ProcMesh.box(Vector3(0.9, 0.02, 0.16))
-		b.material_override = Mats.metal("steel")
-		b.rotation = Vector3(0.25, TAU * k / 4.0, 0)
-		fan.add_child(b)
 	fan.rotation.x = -PI * 0.5
-	YardArt.kitify(fan)  # [yard]
+	ScrubberModel.fan(fan)
+	YardArt.set_powered(fan, true)
 	_fans.append(fan)
 	if animate:
 		Vfx.burst("dust", pos + Vector3(0, 2.2, 0), Color(0.7, 0.65, 0.6, 0.6), 1.5)

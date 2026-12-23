@@ -1,6 +1,7 @@
 extends GutTest
 ## Trash piles (planet/orbit/trash_piles.gd, trash_pile_view.gd): what a hex holds never changes,
-## heaps go down as they are cleaned, pieces roll off them, and nothing is left behind.
+## a heap is its own pieces stacked on each other, nothing hangs in the air or is hidden, what
+## lay on a piece comes down when it goes, and nothing is left behind.
 
 const N: int = 160
 var _grid: SphereGrid
@@ -69,110 +70,167 @@ func test_same_seed_same_heaps() -> void:
 	assert_eq(a.piece_pos, b.piece_pos)
 
 
+func _mine(f: SphereField, p: TrashPiles.Pile) -> Array:
+	return Array(p.pids).filter(func(pid: int) -> bool: return f.piece_alive[pid] == 1 and f.piece_embed[pid] > 0.0)
+
+
+## Every piece of the heap lies on the ground or on a piece under it: "" or what hangs.
+func _hangs(f: SphereField, p: TrashPiles.Pile) -> String:
+	for i: int in p.pids.size():
+		var pid: int = p.pids[i]
+		if f.piece_alive[pid] == 0 or f.piece_embed[pid] <= 0.0 or f.piece_rest[pid] <= 0.0:
+			continue
+		var held: bool = false
+		for j: int in i:
+			var q: int = p.pids[j]
+			if f.piece_alive[q] == 1 and f.piece_embed[q] > 0.0 and p.at[i].distance_to(p.at[j]) < maxf(p.foot[i], 0.2) + maxf(p.foot[j], 0.15) \
+					and f.piece_rest[q] + p.thick[j] * TrashPiles.PRESS >= f.piece_rest[pid] - 0.002:
+				held = true
+				break
+		if not held:
+			return "%s %.2f m up with nothing under it" % [f.piece_model[pid], f.piece_rest[pid]]
+	return ""
+
+
+func test_a_heap_is_its_own_pieces_stacked_on_each_other() -> void:
+	var f := _field()
+	var high: int = 0
+	for p: TrashPiles.Pile in f.all_piles:
+		if p.total < 20:
+			continue
+		assert_eq(p.pids.size(), p.total, "every piece of it is stacked")
+		assert_eq(_hangs(f, p), "")
+		assert_lt(p.reach, p.shape.z + 0.01, "inside the ground kept for it")
+		assert_gt(p.top, 0.3, "%s %s of %d stands up" % [p.kind, p.size, p.total])
+		assert_almost_eq(TrashPiles.height_at(p, Vector2(p.shape.x, p.shape.y) + p.at[0]), f.piece_rest[p.pids[0]] + p.thick[0] * TrashPiles.PRESS, 2.5, "the map is the stack")
+		high += 1 if p.top > 1.0 else 0
+		var up: Vector3 = f.hex_center(p.cell).normalized()
+		for i: int in p.pids.size():
+			var pid: int = p.pids[i]
+			var want: float = f.terrain.ground(f.piece_pos[pid].normalized()).length() + f.piece_lift[pid] + f.piece_rest[pid]
+			assert_almost_eq(f.piece_pos[pid].length(), want, 0.002, "on the ground under it plus the stack")
+	assert_gt(high, 5, "heaps over a metre")
+
+
+func test_no_loose_piece_lies_hidden_under_a_heap() -> void:
+	var f := _field()
+	var under: int = 0
+	var seen: int = 0
+	for p: TrashPiles.Pile in f.all_piles:
+		var mid := Vector2(p.shape.x, p.shape.y)
+		for pid: int in f.pieces_in(p.cell):
+			if f.piece_embed[pid] <= 0.0:
+				seen += 1
+				if TrashPiles.height_at(p, f.cell_local(p.cell, f.piece_pos[pid])) > 0.25 and f.cell_local(p.cell, f.piece_pos[pid]).distance_to(mid) < p.reach * 0.7:
+					under += 1
+	assert_gt(seen, 1000)
+	assert_lt(float(under) / seen, 0.002, "%d of %d" % [under, seen])
+
+
 func test_a_heap_goes_down_with_its_pieces_and_ends_flat() -> void:
 	var f := _field()
 	var p: TrashPiles.Pile = _heap(f)
-	var mid := Vector2(p.shape.x, p.shape.y)
-	var last: float = TrashPiles.height_at(p, mid)
-	assert_almost_eq(last, p.shape.w, 0.001)
-	var mine: Array = f.pieces_in(p.cell).duplicate()
-	mine = mine.filter(func(pid: int) -> bool: return f.pile_of(pid) == p)
-	assert_eq(mine.size(), p.total)
-	for pid: int in mine:
-		f.piece_alive[pid] = 0
+	var before: PackedFloat32Array = p.heights.duplicate()
+	assert_gt(p.top, 0.3)
+	for pid: int in _mine(f, p):
+		f.remove_piece(pid)
 		f.resettle(p.cell)
-		var h: float = TrashPiles.height_at(p, mid)
-		assert_lt(h, last)
-		last = h
-	assert_eq(last, 0.0)
+		for k: int in p.heights.size():
+			if p.heights[k] > before[k] + 0.001:
+				fail_test("a heap never rises where a piece went")
+				return
+		before = p.heights.duplicate()
+	assert_eq(p.top, 0.0)
+	assert_eq(TrashPiles.hull(p).size(), 0, "nothing solid left")
 
 
-func test_taking_a_piece_lets_others_roll_down_inside_the_hex() -> void:
+func test_taking_a_piece_lets_what_lay_on_it_come_down() -> void:
 	var f := _field()
 	var p: TrashPiles.Pile = _heap(f, "large")
-	var up: Vector3 = f.hex_center(p.cell).normalized()
-	var mid: Vector3 = f.pile_transform(p.cell, p.shape).origin
-	var foot: int = -1
-	for pid: int in f.pieces_in(p.cell):
-		if f.pile_of(pid) == p and (foot < 0 or f.piece_pos[pid].dot(up) < f.piece_pos[foot].dot(up)):
-			foot = pid
-	var rolled: int = 0
-	for pid: int in f.pieces_in(p.cell).duplicate():
-		if f.pile_of(pid) != p or f.piece_alive[pid] == 0:
+	var fell: int = 0
+	for i: int in 40:  # from the bottom: the pieces dropped first
+		var pid: int = p.pids[i]
+		if f.piece_alive[pid] == 0:
 			continue
 		var before: PackedVector3Array = PackedVector3Array(f.piece_pos)
 		f.remove_piece(pid)
-		f.resettle(p.cell)
-		for q: int in f.loosen(pid, before[pid]):
-			rolled += 1
+		for q: int in f.loosen(pid):
+			fell += 1
 			assert_eq(f.piece_alive[q], 1)
-			assert_lt(f.cell_local(p.cell, f.piece_pos[q]).length(), f.hex_size)
-			assert_gt(f.piece_pos[q].distance_to(before[q]), 0.05, "it moved")
-		if rolled > 12:
-			break
-	assert_gt(rolled, 5, "pieces roll")
-	assert_true(mid.is_finite())
+			assert_lt(f.piece_pos[q].length(), before[q].length() + 0.001, "down, never up")
+			assert_lt(f.piece_pos[q].normalized().distance_to(before[q].normalized()) * f.grid.radius_m, 0.01, "straight down")
+		assert_eq(_hangs(f, p), "", "after piece %d went" % i)
+		assert_eq(f.resettle(p.cell).size(), 0, "settled already")
+	assert_gt(fell, 10, "pieces come down")
 
 
-func test_the_view_follows_a_heap_down_and_leaves_nothing() -> void:
+func test_pieces_taken_out_of_sight_are_settled_when_asked() -> void:
 	var f := _field()
 	var p: TrashPiles.Pile = _heap(f, "medium")
+	for i: int in 10:
+		f.remove_piece(p.pids[i])
+	assert_true(f.piles_dirty(p.cell))
+	assert_gt(f.resettle(p.cell).size(), 0)
+	assert_false(f.piles_dirty(p.cell))
+	assert_eq(_hangs(f, p), "")
+
+
+func test_a_heaps_solid_body_can_be_climbed() -> void:
+	# One hop reaches 0.85 m, and he walks up 42 degrees.
+	var f: SphereField = _field()
+	var seen: int = 0
+	for p: TrashPiles.Pile in f.all_piles:
+		var body: PackedVector3Array = TrashPiles.hull(p)
+		if body.is_empty():
+			continue
+		seen += 1
+		var foot: float = 0.0
+		for v: Vector3 in body:
+			foot = maxf(foot, Vector2(v.x, v.z).length())
+		for v: Vector3 in body:
+			var far_in: float = foot - Vector2(v.x, v.z).length()
+			if v.y > 0.51 + far_in * tan(deg_to_rad(36.5)):
+				fail_test("cell %d: %.2f m high %.2f m in from its edge" % [p.cell, v.y, far_in])
+				return
+	assert_gt(seen, 10, "heaps measured")
+
+
+func test_the_view_adds_no_padding_and_its_body_goes_with_the_heap() -> void:
+	var f := _field()
+	var p: TrashPiles.Pile = _heap(f, "medium")
+	p.kind = "bags"  # no wreck
 	var view := TrashPileView.new()
 	add_child_autofree(view)
 	view.setup(f, 1)
 	view.show_cell(p.cell, true)
-	var full: int = view.fill_count()
-	assert_gt(full, 10)
-	view.set_near(p.cell, false)
-	assert_eq(view.fill_count(), full, "the same heap from afar")
-	for pid: int in f.pieces_in(p.cell).slice(0, 120):
-		f.piece_alive[pid] = 0
+	assert_eq(view.fill_count(), 0, "a heap is only its pieces")
+	var s: TrashPileView.Shown = null
+	for it: TrashPileView.Shown in view._cells[p.cell]:
+		if it.pile == p:
+			s = it
+	var shape: CollisionShape3D = s.body.get_child(0)
+	assert_false(shape.disabled, "solid")
+	var tall: float = 0.0
+	for v: Vector3 in (shape.shape as ConvexPolygonShape3D).points:
+		tall = maxf(tall, v.y)
+	assert_almost_eq(tall, p.top, 0.45, "as high as the stack")
+	for pid: int in _mine(f, p).slice(0, p.total - 3):
+		f.remove_piece(pid)
 	f.resettle(p.cell)
 	view.refresh(p.cell)
-	assert_lt(view.fill_count(), full, "padding goes with the pieces")
+	var low: float = 0.0
+	for v: Vector3 in (shape.shape as ConvexPolygonShape3D).points:
+		low = maxf(low, v.y)
+	assert_true(shape.disabled or low < tall, "the body comes down with it")
 	for pid: int in f.pieces_in(p.cell):
-		f.piece_alive[pid] = 0
+		if f.piece_alive[pid] == 1:
+			f.remove_piece(pid)
 	f.resettle(p.cell)
 	view.refresh(p.cell)
 	assert_eq(view.count(), 0)
-	assert_eq(view.fill_count(), 0)
 	view.show_cell(p.cell, true)
 	view.drop_cell(p.cell)
 	assert_eq(view.fill_count(), 0)
-
-
-func test_tipped_drums_and_tyres_stay_out_of_the_ground() -> void:
-	var f := _field()
-	var view := TrashPileView.new()
-	add_child_autofree(view)
-	view.setup(f, 2)
-	var seen: Dictionary = {}
-	var deepest: float = 0.0
-	for p: TrashPiles.Pile in f.all_piles:
-		if p.kind not in ["tires", "scrap", "landfill"] or int(seen.get(p.kind, 0)) >= 3:
-			continue
-		seen[p.kind] = int(seen.get(p.kind, 0)) + 1
-		view.show_cell(p.cell, true)
-		for left: float in [1.0, 0.5, 0.2]:
-			p.left = left
-			view.refresh(p.cell)
-			for s: TrashPileView.Shown in view._cells[p.cell]:
-				if s.pile != p:
-					continue
-				var home: Transform3D = s.root.global_transform.affine_inverse()
-				for fill: TrashPileView.Fill in s.fill:
-					if fill.handle < 0 or fill.wreck:
-						continue
-					var xf: Transform3D = home * view._pool._xf[fill.handle]
-					var low: float = INF
-					for v: Vector3 in view._fill_mesh(fill.model, fill.look, true).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
-						low = minf(low, (xf * v).y)
-					if low < -0.06:
-						gut.p("%s %.3f" % [fill.look, low])
-					deepest = minf(deepest, low)
-	assert_eq(seen.size(), 3, str(seen))
-	gut.p("deepest %.3f m" % deepest)
-	assert_gt(deepest, -0.06, "no piece reaches more than 6 cm under the ground")
 
 
 func test_a_barrel_landmark_wears_a_litter_drum() -> void:

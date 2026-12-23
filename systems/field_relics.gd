@@ -7,6 +7,10 @@ const DISTANCES := [110.0, 285.0, 475.0, 650.0]
 const OFFSETS := [-14.0, 24.0, -30.0, 20.0]
 const MINT := Color("#74ffbd")
 const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+## A relic is put down hidden a little before it can be seen: its beam is a material nothing else
+## uses, and shown at once it stopped the game for about half a second.
+const PLACE_M: float = 100.0
+const READY_MS: int = 1500
 var orbit: SliceOrbit
 var registry: Interactables
 var trail: Array[Dictionary] = []
@@ -147,13 +151,14 @@ func _process(delta: float) -> void:
 	refit()
 	for e: Dictionary in trail:
 		var distance := player.global_position.distance_to(e.pos)
-		if distance < 80 and not e.has("node"):
+		if distance < PLACE_M and not e.has("node"):
 			_place(e)
+			e.shown_from = Time.get_ticks_msec() + READY_MS
 		if not e.has("node"):
 			continue
 		var node: Node3D = e.node
 		distance = player.global_position.distance_to(node.global_position)
-		node.visible = distance < 95
+		node.visible = distance < 95 and Time.get_ticks_msec() >= int(e.get("shown_from", 0))
 		if node.visible and not Settings.reduced_motion:
 			node.get_node("Lens").rotation.y = clock * 0.65
 		if distance < 52 and not e.hinted and not orbit.w.call("any_modal_open"):

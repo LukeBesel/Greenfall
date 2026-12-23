@@ -334,7 +334,7 @@ static func _look_speed() -> float:
 ## [ui2] The few settings most players want, then a way to everything else.
 func _build_basics(p: VBoxContainer) -> void:
 	# [ui5] No "Basics" caption (the tab says it), so the last row fits above the footer.
-	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
+	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
 		Audio.apply_volumes())
 	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
@@ -437,7 +437,7 @@ func _mix_sliders(p: VBoxContainer, with_sfx: bool) -> void:
 
 func _build_audio(p: VBoxContainer) -> void:
 	_section(p, tr("Volume"))
-	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
+	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
 		Audio.apply_volumes())
 	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
@@ -457,7 +457,8 @@ func _build_graphics(p: VBoxContainer) -> void:
 	if Settings.quality_note != "":  # [deck] auto-detected preset
 		hint = (tr("Detected: %s for %s. ") % [QualityDetect.preset_name(Settings.quality), Settings.quality_note]) if Settings.quality_auto \
 			else (tr("Your choice (hardware: %s). ") % Settings.quality_note)
-		hint += tr("Low runs fastest. Ultra looks best and needs a strong graphics card.")
+		# Some translations end without the space of the English line.
+		hint = hint.strip_edges() + " " + tr("Low runs fastest. Ultra looks best and needs a strong graphics card.")
 	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality, hint)  # [deck] a manual choice turns auto-detection off
 	# [deck] Renderer: Mobile is lighter on old integrated GPUs (always the Low look). Restart needed.
 	var methods: Array[String] = ["forward_plus", "mobile"]
@@ -500,7 +501,7 @@ func _build_controls(p: VBoxContainer) -> void:
 	hm.add_theme_constant_override("margin_right", 8)
 	hm.add_child(head)
 	p.add_child(hm)
-	for e: Array in Settings.REBINDABLE:
+	for e: Array in Settings.REBINDABLE.filter(func(row: Array) -> bool: return row[0] not in Settings.QUIET):
 		_binding_row(p, e[0], tr(e[1]))
 	_bind_warning = UITheme.label("", 13, Color(1.0, 0.45, 0.35))
 	_bind_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -657,8 +658,16 @@ func _input(event: InputEvent) -> void:
 			m.axis_value = signf((event as InputEventJoypadMotion).axis_value)
 			got = m
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
-			_end_capture()  # keyboard / mouse while waiting for a pad button: cancel
-			get_viewport().set_input_as_handled()
+			# keyboard / mouse while waiting for a pad button: cancel. A left click on another slot,
+			# row, tab or Back also does what it says (it was swallowed: the first click after a
+			# controller slot did nothing). The wheel scrolls the list and the slot keeps waiting.
+			var click := event as InputEventMouseButton
+			if click and _is_wheel(click):
+				return
+			var passes: bool = click != null and click.button_index == MOUSE_BUTTON_LEFT and not _on_capture_slot()
+			_end_capture()
+			if not passes:
+				get_viewport().set_input_as_handled()
 			return
 	else:
 		if event is InputEventKey and event.is_pressed() and not (event as InputEventKey).echo:
@@ -667,7 +676,7 @@ func _input(event: InputEvent) -> void:
 			k.physical_keycode = src.physical_keycode if src.physical_keycode != KEY_NONE else src.keycode
 			got = k
 		elif event is InputEventMouseButton and event.is_pressed():
-			if _is_wheel(event as InputEventMouseButton) and not _capture_action.begins_with("zoom_"):
+			if _is_wheel(event as InputEventMouseButton):
 				return  # scrolling the list while a slot waits: the wheel took E (or W) away, Reset alone gave it back
 			if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and not _on_capture_slot():
 				_end_capture()  # a click on another slot or button does what it says: it bound the click (E gone, Scoop's button shared)

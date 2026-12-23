@@ -68,6 +68,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		wr0.line_started.connect(func(t: String, _st: int) -> void: _wren.append(t))
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	var tut: Tutorial = w.get("tutorial") as Tutorial
 	if tut:
 		tut.step = Tutorial.STEPS.size()
@@ -167,6 +168,8 @@ static func _station_two(so: SliceOrbit) -> void:
 	await _fly_by_click(so, site, true)
 	_check(GameState.stats.get("hubs_seen", 0) >= 1 and str(ob.current().get("id", "")) == "hub_wake_2",
 		"landed: hubs_seen 1, the card says '%s'" % ob.texts(ob.current())[0])
+	# 3b. The base is empty: its trash bin comes first.
+	await _bin_spot(so, site)
 	# 4. The station's first clean step, with the hex outlined.
 	for k: int in 12:  # the card's next-step beat first
 		await _wait(tree, 0.5)
@@ -192,6 +195,8 @@ static func _station_two(so: SliceOrbit) -> void:
 		await _finish_station(so, site, false)
 		return
 	await _finish_station(so, site, true)
+	if HubPlan.woken(site) and not FarYard.is_built(site, "locker"):  # awake is base level 2: its Locker can be built
+		await _build_spot(so, site, "locker", false)
 	# 6. Stranded? No cubes at all: the rocket still flies home.
 	_set_money(0.0, 0.0)
 	await _fly_by_click(so, 0, false)
@@ -226,17 +231,20 @@ static func _prepare_station(so: SliceOrbit, site: int, real_clean: bool, stop_a
 					return false
 				if stop_at > 0 and target == stop_at:
 					return true
+			"build" when str(st["id"]) == FarYard.BIN:
+				await _bin_spot(so, site)
+				await _wait(tree, 1.2)
 			"build":
 				if not sold:
 					await _far_sell(so, site, real_clean or must_sell)
 					sold = true
 				var id: String = str(st["id"])
 				await _build_spot(so, site, id)
-				if real_clean and id == "bench" and not FarYard.is_built(site, "locker"):
-					await _build_spot(so, site, "locker", false)
 				await _wait(tree, 1.2)
 			"robot":
 				await _robot_step(so, site)
+			"job":  # the base's own work: tools/tw_jobs_preview.gd walks it
+				HubPlan.finish_job(site, st["step"])
 			_:
 				if stop_at > 0:
 					var reached: bool = _station_cleaned(hp, site) >= stop_at
@@ -364,7 +372,45 @@ static func _finish_station(so: SliceOrbit, site: int, redirty: bool) -> void:
 
 # --- A far base's own yard (planet/sites/far_yard.gd) -------------------------------------------
 
-## [v10base] The far base's bin stands ready: a bale carried onto its scale sells there (real keys:
+## Nothing stands at a base Lumi lands at: the trash bin's marked spot is the first job, and E there
+## builds it with an empty wallet.
+static func _bin_spot(so: SliceOrbit, site: int) -> void:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var p: Patch = w.get("patch") as Patch
+	var ob: Objectives = w.get("objectives") as Objectives
+	var fy: FarYard = FarYard.of(w)
+	for k: int in 40:
+		if fy and fy.spot_point(site, FarYard.BIN) is Vector3:
+			break
+		await _wait(tree, 0.25)
+	var at: Variant = fy.spot_point(site, FarYard.BIN) if fy else null
+	_check(at is Vector3 and fy.bin_waits(site) and fy.depot(site) == null, "no trash bin or scale stands at this base yet, only its marked spot")
+	if not at is Vector3:
+		return
+	_check(FarYard.ORDER.all(func(id: String) -> bool: return not FarYard.is_built(site, id)), "nor does any other machine")
+	await _wait(tree, 1.6)
+	if str(ob.current().get("key", "")) == "hubs_woken":
+		await _yard_guide(so, site, at, "the bin's spot")
+	_stand(so, p, at, so.sites.sm.pad_xf(site).origin)
+	await _frames(tree, 6)
+	var ia: Interactables = w.get("interactables") as Interactables
+	var seen: String = ia.prompt(p.global_position) if ia else ""
+	_check(seen.begins_with("E") and seen.contains("Build"), "at the spot the prompt says '%s'" % seen)
+	await _shot(tree, "spot_bin_%d" % site)
+	var keep: Array[float] = [GameState.get_currency("cubes").to_float(), GameState.get_currency("parts").to_float()]
+	_set_money(0.0, 0.0)
+	await _tap(tree, "interact")
+	await _wait(tree, 1.0)
+	_check(FarYard.is_built(site, FarYard.BIN) and fy.depot(site) != null, "E builds the trash bin with an empty wallet")
+	_set_money(keep[0] + GameState.get_currency("cubes").to_float(), keep[1])
+	await _shot(tree, "built_bin_%d" % site)
+	# Off the new scale again: it would take the next bale the moment it is pressed.
+	var pad: Vector3 = so.sites.sm.pad_xf(site).origin
+	_stand(so, p, (at as Vector3) + (pad - (at as Vector3)).normalized() * 9.0, at)
+
+
+## [v10base] The far base's bin, once built: a bale carried onto its scale sells there (real keys:
 ## the bale key, or E by a bale lying about, then Lumi stood on the scale plate).
 static func _far_sell(so: SliceOrbit, site: int, must: bool) -> void:
 	var w: Node = so.w
@@ -430,7 +476,8 @@ static func _far_sell(so: SliceOrbit, site: int, must: bool) -> void:
 	if p.carried.is_empty() and not must:  # no cleaning was played at this base: nothing to sell
 		print("%s   no bale at hand here: the sale is played at station 2" % TAG)
 		return
-	_check(not p.carried.is_empty(), "Lumi carries a bale to sell (%d)" % p.carried.size())
+	_check(not p.carried.is_empty(), "Lumi carries a bale to sell (%d)%s" % [p.carried.size(), "" if not p.carried.is_empty() else
+		"; chest %.2f, flying in %.2f, pressing %.2f, held by a scene %s, input %s, press unlocked %s" % [p.compartment.fill, p.compartment.pending, p._cubing, str(p.cine_hold), str(p.input.get("enabled")), str(Pace.baler_unlocked())]])
 	if p.carried.is_empty():
 		return
 	# Play-tester item 4: with a bale in hand the card names this base's scale, and the beam stands on it
@@ -1363,6 +1410,7 @@ static func _late(so: SliceOrbit) -> void:
 	await _fly_by_click(so, site, true)
 	await _await_card(tree, ob, "hub_wake_6")
 	_check(str(ob.current().get("id", "")) == "hub_wake_6", "landed: the card says '%s'" % ob.texts(ob.current())[0])
+	await _bin_spot(so, site)
 	for k: int in 12:
 		await _wait(tree, 0.5)
 		if ob.target_hex >= 0:

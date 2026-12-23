@@ -25,6 +25,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	GameState.orbit["rocket_owned"] = true
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	Homeward.state()["drive"] = 6
 	for k: int in Homeward.planets().size():
 		Homeward.state()["pct"][Homeward.planet_def(k)["id"]] = 1.0
@@ -47,12 +48,23 @@ static func run_dev(so: SliceOrbit) -> void:
 		return
 	if not _check(tree, GameState.get_currency("cubes").to_float() < 0.5 and GameState.get_currency("parts").to_float() < 0.5, "purchase took the listed price"):
 		return
-	var bed: Node3D = hd._bed
+	if not await plant_and_fly(so, hd._bed):
+		return
+	print(TAG, " ALL PASS")
+	tree.quit(0)
+
+
+## From the last seed's bed to free play after the credits, by the keys. False (and quit 1) on a failure.
+## Also the end of a save played through all five planets (tools/whole_game.gd).
+static func plant_and_fly(so: SliceOrbit, bed: Node3D) -> bool:
+	var w: Node = so.w
+	var tree: SceneTree = w.get_tree()
+	var p: Patch = w.get("patch") as Patch
 	WalkTravel._stand(so, p, bed.to_global(Vector3(0, 0, 1.7)), bed.global_position)
 	await WalkTravel._wait_input(tree, p)
 	await WalkTravel._tap(tree, "interact")
 	if not _check(tree, HomewardDirector.home_ready(w) and (bed.get_node("Sprout") as Node3D).visible and not bool(w.get("launching")), "first interaction plants and stays on the ground"):
-		return
+		return false
 	await WalkTravel._wait(tree, 0.5)
 	await WalkTravel._tap(tree, "interact")
 	for i: int in 180:
@@ -60,7 +72,7 @@ static func run_dev(so: SliceOrbit) -> void:
 			break
 		await WalkTravel._wait(tree, 0.25)
 	if not _check(tree, Homecoming.playing, "second interaction launches the orbital reunion"):
-		return
+		return false
 	if not DevHooks.has("watch-homecoming"):
 		await WalkTravel._wait(tree, 1.0)
 		await WalkTravel._tap(tree, "ui_cancel")
@@ -73,30 +85,30 @@ static func run_dev(so: SliceOrbit) -> void:
 			break
 		await WalkTravel._wait(tree, 0.25)
 	if not _check(tree, roll != null and Homeward.done() and tree.paused, "home reached and credits running"):
-		return
+		return false
 	if SaveManager.dev_dir != "":
 		var saved: Dictionary = SaveManager.read_save(SaveManager.slot_path())
 		var flags: Dictionary = saved.get("flags", {})
 		if not _check(tree, flags.get("home_last_seed", false) and flags.get("credits_seen", false), "world checkpoint includes the final seed and credits"):
-			return
-	await WalkTravel._wait(tree, 1.0)
+			return false
+	while is_instance_valid(roll) and roll._t < 1.0:  # its own clock: it takes no key at first, and falls behind on a busy box
+		await tree.process_frame
 	await WalkTravel._tap(tree, "ui_accept")
 	for i: int in 80:
 		if not is_instance_valid(roll):
 			break
 		await WalkTravel._wait(tree, 0.25)
 	if not _check(tree, not tree.paused and not Homecoming.playing and not bool(w.get("launching")) and not HomewardDirector.home_ready(w), "credits skipped and launch closed"):
-		return
+		return false
 	if not _check(tree, p.is_visible_in_tree() and p.is_physics_processing() and (p.input as PlayerInput).enabled and so.cam.input_enabled and w.hud.visible, "player, camera and HUD restored"):
-		return
+		return false
 	var start: Vector3 = p.global_position
 	await WalkTravel._hold(tree, "move_right", 0.6)
 	if not _check(tree, OrbitUp.ground_dist(start, p.global_position) > 0.2, "movement works after credits"):
-		return
+		return false
 	if not _check(tree, WalkTravel._fails.is_empty(), "all controls were visible and bound"):
-		return
-	print(TAG, " ALL PASS")
-	tree.quit(0)
+		return false
+	return true
 
 
 static func _check(tree: SceneTree, ok: bool, what: String) -> bool:

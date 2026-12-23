@@ -28,6 +28,7 @@ const DETAIL_RANGE: float = 240.0
 ## [deck] Static city batches: sidewalk tops / curbs / fences merged per 72 m cell (world ==
 ## object space for these, so merging is exact), fire escapes instanced per cell.
 var _static := MeshBatch.new()
+var _details := MeshBatch.new()  # Low: the roof and wall details of 2 x 2 blocks in one mesh
 var _props := MeshBatch.new()
 ## [worlds2] A Cradle Mode world's facade tint (systems/world_look.gd): frosted, sun-bleached,
 ## coastal, overgrown or corroded cities. White on Verdance.
@@ -78,8 +79,10 @@ class FacadeBatch:
 var _merged: LowMerge = null  # the facade batches as one mesh a material, on Low
 var _facades: Dictionary = {}  # kit|piece -> FacadeBatch
 var _pieces: Dictionary = {}  # block -> set of batches containing repairs
+var _roofs: MeshInstance3D = null  # all of them in one mesh, on Low
 var _caps: Dictionary = {}  # block -> {node, broken, clean} for non-solid roof damage
 var _bent: Dictionary = {}  # block -> tilted posts in their existing street batches
+var _shops: Dictionary = {}  # houses with a shop (ShopBay.houses)
 var _life: TownLife
 var _done: Dictionary = {}
 var _changing: Dictionary = {}
@@ -123,6 +126,7 @@ func _process(_delta: float) -> void:
 ## window model can finish together without writing its batch twice.
 func _apply_repairs() -> void:
 	var touched := {}
+	var roofs_changed := false
 	for key: Vector2i in _changing.keys():
 		var repaired: bool = _changing[key]
 		if (_life.repair_mix(key) >= 0.5) != repaired:
@@ -147,11 +151,14 @@ func _apply_repairs() -> void:
 		if not _caps.has(key):
 			continue
 		var cap: Dictionary = _caps[key]
+		roofs_changed = true
 		var roof: Mesh = cap.clean if repaired else cap.broken
 		var node: MeshInstance3D = cap.node
 		node.visible = roof != null
 		if roof and node.mesh != roof:
 			node.mesh = roof
+	if _roofs and roofs_changed:
+		_join_caps()
 	for batch: FacadeBatch in touched:
 		batch.refresh(_done)
 	if _merged and not touched.is_empty():
@@ -174,12 +181,20 @@ func build(p_layout: CityLayout, p_ground_material: Material) -> void:
 	_rng.seed = layout.seed_value + 1234
 	look_tint = WorldLook.city_tint(WorldLook.current())  # [worlds2]
 	_detail.world_tint = look_tint
-	_static.cell = CityLayout.PITCH * 2.0
+	_static.cell = CityLayout.PITCH * (4.0 if LowMerge.wanted() else 2.0)
+	_details.cell = CityLayout.PITCH * 2.0
+	# The distance counts from the middle of four blocks now, so no detail goes sooner than it did.
+	_details.visibility_end = DETAIL_RANGE + CityLayout.PITCH * 1.5
+	_details.visibility_margin = 20.0
 	_props.cell = CityLayout.PITCH * 2.0
 	_props.visibility_end = 260.0
 	_props.visibility_margin = StreetDressing.VIS_MARGIN  # [v8bld] hysteresis
 	await _load_kit(APT)
 	await _load_kit(FAC)
+	if buildings:
+		_shops = ShopBay.houses(layout, detail_ring)
+		if not _shops.is_empty():
+			_kit[ShopBay.KIT] = await ShopBay.load_kit()
 	if buildings:  # [v5load] the fire escape's file and its light mesh (130 ms inside the first apartment block)
 		var fe: Resource = await BuildBudget.fetch(AssetLib.MODEL_DIR % ["modular_fire_escape", "modular_fire_escape"])
 		await BuildBudget.check("city:fire escape")
@@ -202,6 +217,8 @@ func build(p_layout: CityLayout, p_ground_material: Material) -> void:
 			await _build_skyline()  # wilderness has its own horizon (FieldView hills and biome wrecks)
 	await BuildBudget.check("city:static")
 	await _static.flush_async(self)
+	await _details.flush_async(self)
+	_share_roofs()
 	await BuildBudget.check("city:props flush")
 	var props := await _props.flush_async(self)
 	if not skyline and not props.is_empty():
@@ -284,14 +301,16 @@ func _flush_batches() -> void:
 				# Spend less on the flat plaster around the openings.
 				# Recessed returns, trim and glazing keep their detail.
 				budget = 300
-		var mesh: Mesh = AssetLib.lite(source, budget)
+		var mesh: Mesh = AssetLib.lite(source, budget) if parts[0] != ShopBay.KIT else source
 		var xfs: Array = _batches[key]
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		var mmi := MultiMeshInstance3D.new()
 		# Keep the source kit and its cached LOD untouched. A pane and its
 		# frame need separate finishes, but stay in the original batch.
-		if mesh.get_surface_count() == 1:
+		if parts[0] == ShopBay.KIT:
+			pass  # its files bring their own finish
+		elif mesh.get_surface_count() == 1:
 			mmi.material_override = _facade_finish(mesh.surface_get_material(0), finishes)
 		elif mesh.get_surface_count() > 1:
 			mesh = mesh.duplicate() as Mesh
@@ -316,7 +335,7 @@ func _flush_batches() -> void:
 		# shadow resolution a few centimetres of relief never showed. Balconies, awnings and the
 		# like keep their shadows. About a third of the town's shadow draws.
 		var bb: Vector3 = mesh.get_aabb().size
-		if minf(bb.x, minf(bb.y, bb.z)) < FLAT_PIECE_M and not DevHooks.has("no-shadow-trim"):
+		if (parts[0] == ShopBay.KIT or minf(bb.x, minf(bb.y, bb.z)) < FLAT_PIECE_M) and not DevHooks.has("no-shadow-trim"):
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mmi)
 		if _merged:
@@ -409,6 +428,39 @@ func _proxy_box(bd: Dictionary) -> void:
 	_bld_body.add_child(cs)
 
 
+func _share_roofs() -> void:
+	if LowMerge.wanted() and not _caps.is_empty():
+		_join_caps()
+		Settings.changed.connect(_show_caps)
+
+
+## Low: the roof tops of every block in one mesh, made again when a block is repaired. The blocks'
+## own nodes stay, on no layer, as the truth and for the other presets.
+func _join_caps() -> void:
+	var all := BuildingDetail.Geo.new()
+	for key: Vector2i in _caps:
+		var g: BuildingDetail.Geo = _caps[key]["clean_g" if _done.has(key) else "broken_g"]
+		all.v.append_array(g.v)
+		all.n.append_array(g.n)
+		all.c.append_array(g.c)
+		all.u.append_array(g.u)
+		all.u2.append_array(g.u2)
+	if _roofs == null:
+		_roofs = MeshInstance3D.new()
+		_roofs.name = "Rooflines"
+		_roofs.material_override = BuildingDetail.material()
+		_roofs.set_meta("no_collide", true)
+		add_child(_roofs)
+	_roofs.mesh = null if all.empty() else all.mesh()
+	_show_caps()
+
+
+func _show_caps() -> void:
+	_roofs.visible = LowMerge.wanted()
+	for key: Vector2i in _caps:
+		(_caps[key]["node"] as MeshInstance3D).layers = 0 if _roofs.visible else 1
+
+
 ## One body and one detail MeshInstance per block, centred on the block so the detail mesh's
 ## visibility range measures from there.
 func _flush_block(key: Vector2i, roofline: bool) -> void:
@@ -421,6 +473,9 @@ func _flush_block(key: Vector2i, roofline: bool) -> void:
 			# [deck] Bodies merge per 72 m cell (world-space shader: exact); detail meshes stay per
 			# block so their 240 m visibility range still measures from the block.
 			_static.merge(MeshData.of(g.arrays(c)), Transform3D(Basis.IDENTITY, c), BuildingDetail.material(), true)
+			continue
+		if LowMerge.wanted():
+			_details.merge(MeshData.of(g.arrays(c)), Transform3D(Basis.IDENTITY, c), BuildingDetail.material(), true)
 			continue
 		var mi := MeshInstance3D.new()
 		mi.name = "Buildings%s_%d_%d" % ["" if pass_i == 0 else "Detail", key.x, key.y]
@@ -444,6 +499,8 @@ func _flush_block(key: Vector2i, roofline: bool) -> void:
 			cap.visibility_range_end_margin = 20.0
 		add_child(cap)
 		_caps[key] = {"node": cap, "broken": cap.mesh, "clean": null if _mended.empty() else _mended.mesh(c)}
+		if LowMerge.wanted():
+			_caps[key].merge({"broken_g": _detail.roof_damage, "clean_g": _mended})
 	_detail.roof_damage = null
 	_mended = null
 	_body = null
@@ -528,7 +585,7 @@ func _build_sidewalks(r: Rect2, detailed: bool = true) -> void:
 		var horiz: bool = absf(a.y - bb.y) < 0.01
 		curb_parts.append(ProcMesh.part(ProcMesh.box(Vector3(len_, curb_height, CURB_WIDTH) if horiz else Vector3(CURB_WIDTH, curb_height, len_)),
 			ProcMesh.xf(Vector3(mid.x, curb_y, mid.y))))
-	_static.merge(MeshData.of(ProcMesh.merged_arrays(curb_parts)), Transform3D.IDENTITY, _curb_mat, true, Vector3(r.get_center().x, 0, r.get_center().y))  # [deck]
+	_static.merge(MeshData.of(ProcMesh.merged_arrays(curb_parts)), Transform3D.IDENTITY, _curb_mat, not (flush_walks and LowMerge.wanted()), Vector3(r.get_center().x, 0, r.get_center().y))  # [deck]
 
 
 ## [a2] A pavement slab as a grid of quads about 2.6 m a side, each corner with its owner cell.
@@ -597,6 +654,9 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 	if bd.get("ruined", false):
 		ruin_from = maxi(1, floors - _rng.randi_range(1, 3))
 	var crown := ""
+	var shop: bool = _shops.has(r)
+	if shop:
+		_shop(block, origin + along * ShopBay.DOOR_BAY * BAY, basis_)
 	for i: int in bays:
 		var bay_floors: int = floors if i % 3 != 1 or ruin_from == floors else ruin_from
 		var o2: Vector2 = origin + along * i * BAY
@@ -617,14 +677,17 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 				opening = ""
 			if f == 0:
 				doorway = opening.begins_with("door_")
-			_place(block, kit, wall, xf)
+			var own: bool = shop and ShopBay.covers(i, f)  # the same draws, but the shop stands here
+			if not own:
+				_place(block, kit, wall, xf)
 			if opening != "" and _rng.randf() > 0.12:
 				# The kit suffix fixes sill height and left/right offset. Preserve
 				# the old frame draw so the next wall and its plinth stay put.
 				# _place skips solid panels, which have no matching insert.
 				_rng.randi()
-				_place(block, kit, wall.trim_prefix("wall_"), xf)
-			elif opening != "":
+				if not own:
+					_place(block, kit, wall.trim_prefix("wall_"), xf)
+			elif opening != "" and not own:
 				_repair_piece(block, kit, wall.trim_prefix("wall_"), xf)
 			# Every cut bay has a full neighbour on its left. Copy that
 			# storey's kit and matching insert, consuming no new random draws.
@@ -637,7 +700,9 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 				if bay_floors == floors:
 					_place(block, kit, crown, Transform3D(basis_, o + Vector3(0, FLOOR_H, 0)))
 			elif f < bay_floors - 1 and (f == 0 or _rng.randf() < 0.3):
-				_place(block, kit, _pick(kit, "cornice_standard_standard_") if kit == APT else _pick(kit, "cornice02_standard_standard_"), Transform3D(basis_, o + Vector3(0, FLOOR_H, 0)))
+				var cornice: String = _pick(kit, "cornice_standard_standard_") if kit == APT else _pick(kit, "cornice02_standard_standard_")
+				if not own or f > 0:
+					_place(block, kit, cornice, Transform3D(basis_, o + Vector3(0, FLOOR_H, 0)))
 		if bay_floors < floors:
 			var low := Transform3D(basis_, Vector3(o2.x, bay_floors * FLOOR_H, o2.y))
 			var high := Transform3D(basis_, Vector3(o2.x, height, o2.y))
@@ -646,7 +711,7 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 		# bay to keep the next facade unchanged. The factory kit also ships
 		# corner returns that would run back through a neighbouring room.
 		var base := _pick(kit, "base_standard_standard_" if kit == FAC else "base_standard_")
-		if not doorway:
+		if not doorway and not (shop and ShopBay.covers(i, 0)):
 			_place(block, kit, base, Transform3D(basis_, Vector3(o2.x, 0, o2.y)))
 	# Interior/back mass, set just behind the facade so windows read as dark rooms.
 	var inset: float = 0.35
@@ -667,7 +732,8 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 	# back were flat black slabs (the start yard looked straight at one).
 	var core_r: Rect2 = BuildingDetail._inset_front(mass_r.grow(-CORE_IN), face, -CORE_IN, 0.0)
 	_body.mat(BuildingDetail.K_DARK, Color(0.05, 0.045, 0.045))
-	_body.abox(Vector3(core_r.position.x, 0.0, core_r.position.y), Vector3(core_r.size.x, mass_h - 0.05, core_r.size.y))
+	var core_y: float = ShopBay.ROOM_TOP + 0.05 if shop else 0.0  # the room panel hides that it starts over the shop
+	_body.abox(Vector3(core_r.position.x, core_y, core_r.position.y), Vector3(core_r.size.x, mass_h - 0.05 - core_y, core_r.size.y))
 	var pal: Array = BuildingDetail.APT_PALETTE[(int(bd["seed"]) >> 3) % BuildingDetail.APT_PALETTE.size()]
 	# The shell: the side and back walls on the footprint's edges, its front a little behind the
 	# core's (the core's front is what the kit windows show).
@@ -676,6 +742,9 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 	_body.uv = BuildingDetail._bay_uv(r, int(bd["seed"]) & 0xffff)
 	_body.mat(BuildingDetail.K_FACADE, pal[1] * look_tint, pal[0], BuildingDetail.F_RIBBON if kit == FAC else 0)  # [worlds2] tint
 	_body.abox(Vector3(shell_r.position.x, 0.0, shell_r.position.y), Vector3(shell_r.size.x, height, shell_r.size.y), BuildingDetail.K_ROOF if ruin_from < floors else -2)
+	if shop:
+		_body.drop_last_box_side(bz)  # it would stand across the shop's room
+		ShopBay.room(_body, Transform3D(Basis(bx, Vector3.UP, bz), Vector3(origin.x, 0.0, origin.y) + bx * ShopBay.DOOR_BAY * BAY), BuildingDetail.T_CONCRETE)
 	# Close the ends beside the recessed doors. Without these two wall
 	# returns the room panel shows through the corner behind the downpipe.
 	_body.mat(BuildingDetail.K_PLAIN, pal[1] * look_tint, pal[0])
@@ -684,6 +753,7 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 		var corner := Vector3(origin.x, 0.0, origin.y) + bx * (end_i * absf(along.dot(r.size)))
 		var back := corner - bz * shell_depth
 		_body.quad(corner, back, back + rise, corner + rise, -bx if end_i == 0 else bx)
+	_detail.way_in = Vector2(ShopBay.DOOR_BAY, ShopBay.DOOR_BAY + 1) * BAY if shop else Vector2.ZERO
 	if ruin_from < floors and _detail.roof_damage != null:
 		_detail.kit_roof(_detail.roof_damage, _detail.roof_damage, r, face, mass_h, floors, kit == FAC, int(bd["seed"]), true)
 		_detail.kit_roof(_mended, _mended, r, face, height, floors, kit == FAC, int(bd["seed"]), false, true)
@@ -706,13 +776,35 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 			_static.instance(AssetLib.lite(_fire_escape_mesh("modular_fire_escape_platform_middle"), 800), Transform3D(basis_, Vector3(o2.x, f * FLOOR_H, o2.y)))  # [deck]
 	# Collision for the whole building footprint.
 	var body := StaticBody3D.new()
-	var cs := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3(r.size.x, height, r.size.y)
-	cs.shape = box
-	cs.position = Vector3(r.get_center().x, height * 0.5, r.get_center().y)
-	body.add_child(cs)
+	for solid: Array in (ShopBay.solids(bd, height) if shop else [[box, Transform3D(Basis.IDENTITY, Vector3(r.get_center().x, height * 0.5, r.get_center().y))]]):
+		var cs := CollisionShape3D.new()
+		cs.shape = solid[0]
+		cs.transform = solid[1]
+		body.add_child(cs)
 	add_child(body)
+
+
+## The Quay shop in a house's front: broken until the block is clean, then grown over. The back
+## wall of its room is a kit wall with a shut door.
+func _shop(block: Vector2i, at: Vector2, basis_: Basis) -> void:
+	var xf := Transform3D(basis_, Vector3(at.x, 0.0, at.y))
+	for i: int in 2:
+		var key: String = "%s|%s" % [ShopBay.KIT, ShopBay.STATES[i]]
+		if not _batches.has(key):
+			_batches[key] = []
+			_facades[key] = FacadeBatch.new()
+		(_facades[key] as FacadeBatch).slots.append({"block": block, "broken": xf if i == 0 else null, "clean": xf if i == 1 else null})
+		if not _pieces.has(block):
+			_pieces[block] = {}
+		_pieces[block][_facades[key]] = true
+	for piece: String in _kit[APT]:
+		if piece.begins_with("wall_door_centered_small_") and _kit[APT].has(piece.trim_prefix("wall_")):
+			var back := xf.translated_local(Vector3(0.0, 0.0, -ShopBay.ROOM_BACK))
+			_place(block, APT, piece, back)
+			_place(block, APT, piece.trim_prefix("wall_"), back)
+			return
 
 
 var _fe_cache: Dictionary = {}

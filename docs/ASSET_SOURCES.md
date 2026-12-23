@@ -17,7 +17,7 @@ pod_paint.gdshader and pod_cloth.gdshader are project-made shaders. The pod, rep
 
 ## December 22 · Ending and litter
 
-ui/pictures/ending_before.jpg is our own picture of the game, taken with tools/ending_shots.gd (--ending-still). Take it again whenever the landing yard's look changes, or the wipe in the ending film will not match. assets/litter/ (27 models, one shared texture set) and everything in assets/junk/ made by the art workspace (car, cart, washer, fridge, dumpster, tangle, crt, tower) are original work made for Greenfall by the art workspace; no outside sources. assets/junk/hatch, assets/junk/vision, assets/critters/beetle and assets/helpers (Scoopie and Haul Bug, one shared texture set) are original models made for Greenfall by Codex in Blender, 22 Dec 2026, no outside files (details in docs/ART_LOG.md).
+ui/pictures/ending_before.png is our own picture of the game, taken with tools/ending_shots.gd (--ending-still). Take it again whenever the landing yard's look changes, or the wipe in the ending film will not match. Store it, ui/pictures/ending_home.png and every other full picture as a PNG with an alpha channel (RGBA): a picture without one is converted every time the game loads it (tests/test_texture_formats.gd). assets/litter/ (27 models, one shared texture set) and everything in assets/junk/ made by the art workspace (car, cart, washer, fridge, dumpster, tangle, crt, tower) are original work made for Greenfall by the art workspace; no outside sources. assets/junk/hatch, assets/junk/vision, assets/critters/beetle and assets/helpers (Scoopie and Haul Bug, one shared texture set) are original models made for Greenfall by Codex in Blender, 22 Dec 2026, no outside files (details in docs/ART_LOG.md). assets/helpers/worker_junk.glb and its middle version are the old-garbage parts of a Mk I robot, made for Greenfall by Claude in Blender on those same models with art/models/robots/build_robot_junk.py, 23 Dec 2026, no outside files.
 
 ## December 22 · Recorded sound effects
 
@@ -82,6 +82,10 @@ The files in [audio/sfx](../audio/sfx/) are mixes made for Greenfall by [tools/b
 ## Currency icons
 
 `assets/currency/cube.png` and `assets/currency/parts.png` are original Greenfall artwork, made with AI image generation (ChatGPT) and chosen by Lucas. No outside pack and no extra licence. Details in [assets/currency/README.md](../assets/currency/README.md).
+## December 23 · Painted adverts and dead shrubs
+
+art/signs/ghost_signs.png is drawn by [tools/make_ghost_signs.py](../tools/make_ghost_signs.py) for Greenfall: four made-up shops, lettered in Barlow (OFL, already in ui/fonts/barlow) and Lobster Two (OFL, already in addons/gut/fonts). art/flora/dead_twigs.png is drawn by [tools/make_dead_twigs.py](../tools/make_dead_twigs.py). No outside pictures and no AI-generated art.
+
 ## December 23 · Planet sound beds
 
 The files in [audio/planets](../audio/planets/) are the wind, water, machinery, wildlife and ground sounds of Ochre, Tidewell, Rime and Anvil: mixes made for Greenfall by [tools/build_planet_sounds.py](../tools/build_planet_sounds.py), which names the recordings in each one. Where they play is data/sound.json (planets, ambience). Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free to sell, change and share, also as a raw file, with no credit owed. The licence was read on each page on 23 December 2026. The files are Freesound's high-quality previews (the originals need an account). Measured, not heard: nobody has listened to these in the cloud.
@@ -130,3 +134,71 @@ The files in [audio/planets](../audio/planets/) are the wind, water, machinery, 
 | Ravens calling in rural Estonia (Kurgja) | inspire153 | https://freesound.org/people/inspire153/sounds/849152/ |
 | 03 - Birds_stereo | Nordliecht | https://freesound.org/people/Nordliecht/sounds/855953/ |
 | Splashing Footsteps Shallow Water | ChristopherJngs | https://freesound.org/people/ChristopherJngs/sounds/861369/ |
+
+## December 23 · Finish moment sounds
+
+Rime's moment at 100% (the ice opens, the northern lights wake) plays five recorded sounds from [audio/sfx](../audio/sfx/): ice_groan, ice_crack, steam_breath, aurora_shimmer and the loop lake_lap. They are mixes made by [tools/build_sounds.py](../tools/build_sounds.py) ("A planet's finish moment"), which names the recordings in each. Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), read on each page on 23 December 2026; Freesound's high-quality previews. Some are also in the lists above. Measured, not heard.
+
+| Recording | Author | Source |
+|---|---|---|
+| Frozen boing in Alaska | angel4audio | https://freesound.org/people/angel4audio/sounds/497048/ |
+| Creaking Metal - Slow | EagleStealthTeam | https://freesound.org/people/EagleStealthTeam/sounds/172411/ |
+| Cracking | IJerry2595I | https://freesound.org/people/IJerry2595I/sounds/316603/ |
+| Ice cracking | timbreknight | https://freesound.org/people/timbreknight/sounds/342546/ |
+| ice grinding cracking freezing designed.wav | kyles | https://freesound.org/people/kyles/sounds/452645/ |
+| Ice break | humanoide9000 | https://freesound.org/people/humanoide9000/sounds/329744/ |
+| steam sfx.wav | adr1911 | https://freesound.org/people/adr1911/sounds/542585/ |
+| Air release | davidlay1 | https://freesound.org/people/davidlay1/sounds/416080/ |
+| Wine Glass Ringing/Singing | BJCurlee | https://freesound.org/people/BJCurlee/sounds/396293/ |
+| Singing Bowl - Soft Stick Meditative Hit | Rimych | https://freesound.org/people/Rimych/sounds/616335/ |
+| Polar Wind | Fission9 | https://freesound.org/people/Fission9/sounds/521820/ |
+| Tiny waves lapping #3.m4a | guyburns | https://freesound.org/people/guyburns/sounds/464801/ |
+
+Ochre's finish film (water comes back to the pit) plays eight more from the same tool: ochre_seep, ochre_well, ochre_fall, ochre_stream, ochre_pond, ochre_pump, ochre_glint and ochre_swell. CC0, read on each page on 23 December 2026. Measured, not heard.
+
+| Recording | Author | Source |
+|---|---|---|
+| water trickle small dripping among rocks.flac | kyles | https://freesound.org/people/kyles/sounds/454336/ |
+| Snow Dripping | LilMati | https://freesound.org/people/LilMati/sounds/514967/ |
+| G54-06-Bubbles and Splashes.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/438841/ |
+| Bubble, murmur of small stream in Sweden, Spring (01) | dankri2 | https://freesound.org/people/dankri2/sounds/394304/ |
+| Small waterfall, creek running over rocks - Waiheke Island, Aotearoa / New Zealand | brentsimpson | https://freesound.org/people/brentsimpson/sounds/727804/ |
+| Gentle Stream Natural Stream Sound | BurghRecords | https://freesound.org/people/BurghRecords/sounds/446019/ |
+| small stream | thebrendanbrown | https://freesound.org/people/thebrendanbrown/sounds/242184/ |
+| Tiny waves lapping #3.m4a | guyburns | https://freesound.org/people/guyburns/sounds/464801/ |
+| Small Waves Lapping on Lake Ontario Close Perspective | robotjay | https://freesound.org/people/robotjay/sounds/518467/ |
+| Windmill Start And Stop.wav | LiftPizzas | https://freesound.org/people/LiftPizzas/sounds/611148/ |
+| Chergui wind in Agadir | clement.bernardeau | https://freesound.org/people/clement.bernardeau/sounds/718973/ |
+| Singing Bowl - Soft Stick Meditative Hit | Rimych | https://freesound.org/people/Rimych/sounds/616335/ |
+| Wine Glass Ringing/Singing | BJCurlee | https://freesound.org/people/BJCurlee/sounds/396293/ |
+| Desert sand - Dune atmosphere | Vrymaa | https://freesound.org/people/Vrymaa/sounds/825860/ |
+
+Anvil's finish moment (the last furnace goes out) plays eight more from the same tool: anvil_furnace, anvil_pour, anvil_quench, anvil_cooling, anvil_shoots, anvil_air, anvil_birds and anvil_ring. CC0, read on each page on 23 December 2026. Measured, not heard.
+
+| Recording | Author | Source |
+|---|---|---|
+| Gas Forge | SoundDesigner0101 | https://freesound.org/people/SoundDesigner0101/sounds/765947/ |
+| Fire crackling in fireplace | Davor | https://freesound.org/people/Davor/sounds/382616/ |
+| G54-06-Bubbles and Splashes.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/438841/ |
+| Hot metal in water.wav | jokallset | https://freesound.org/people/jokallset/sounds/395864/ |
+| steam sfx.wav | adr1911 | https://freesound.org/people/adr1911/sounds/542585/ |
+| Clicking Engine Cooldown | CmdRobot | https://freesound.org/people/CmdRobot/sounds/539514/ |
+| tree_palm_leaves_rustling_softly.MP3 | GigiPiet | https://freesound.org/people/GigiPiet/sounds/350699/ |
+| Chergui wind in Agadir | clement.bernardeau | https://freesound.org/people/clement.bernardeau/sounds/718973/ |
+| gusts on overhead power lines | bruno.auzet | https://freesound.org/people/bruno.auzet/sounds/829000/ |
+| Blackbird_Sweden_short.wav | calodas | https://freesound.org/people/calodas/sounds/188370/ |
+| 03 - Birds_stereo | Nordliecht | https://freesound.org/people/Nordliecht/sounds/855953/ |
+| mixing_bowl_ring.wav | StarTowerStudio | https://freesound.org/people/StarTowerStudio/sounds/424982/ |
+
+Tidewell's finish film (the tide comes in clean) plays seven more from the same tool: tidewell_still, tidewell_tide, tidewell_reef, tidewell_fish, tidewell_bell, tidewell_lamps and tidewell_watch. CC0, read on each page on 23 December 2026. Measured, not heard.
+
+| Recording | Author | Source |
+|---|---|---|
+| Tiny waves lapping #3.m4a | guyburns | https://freesound.org/people/guyburns/sounds/464801/ |
+| NorthSeaWaves.wav | derjuli | https://freesound.org/people/derjuli/sounds/824106/ |
+| Calm ocean waves | SamsterBirdies | https://freesound.org/people/SamsterBirdies/sounds/578524/ |
+| Underwater ambience.wav | Merrick079 | https://freesound.org/people/Merrick079/sounds/567347/ |
+| Wine Glass Ringing/Singing | BJCurlee | https://freesound.org/people/BJCurlee/sounds/396293/ |
+| burbujas_bubbles.wav | JavierSerrat | https://freesound.org/people/JavierSerrat/sounds/464187/ |
+| S29-19 Bell buoy.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/675693/ |
+| Kalimba (C-note) | foochie_foochie | https://freesound.org/people/foochie_foochie/sounds/331047/ |

@@ -62,6 +62,7 @@ const FOLDS: Array[float] = [
 var _art: bool = false
 var _litter_mat: ShaderMaterial
 var _item_mats: Dictionary = {}
+var _pair: bool = false  # Low: a hex's bottles and cans share slot 1 (litter_item.gdshader)
 var _seats := PackedVector2Array()  # upright and sideways mesh lifts, before scaling
 var _sites: SiteManager
 
@@ -157,7 +158,7 @@ func _process(delta: float) -> void:
 	if _job_cells.is_empty():
 		return
 	var q: int = clampi(Settings.quality, 0, 3)
-	_job_ctx = {"q": q, "n_mesh": _meshes.size(), "rem": {}}
+	_job_ctx = {"q": q, "n_mesh": _meshes.size(), "pair": _pair, "rem": {}}
 	if _art and is_instance_valid(_sites):
 		_job_ctx["towns"] = _towns()
 	for c: int in _job_cells:  # field state read here, so the thread never reads what the game writes
@@ -211,10 +212,30 @@ func _build_meshes() -> void:
 			mat.set_shader_parameter("bounds", Vector3(box.position.y, box.end.y, box.end.z))
 			mat.set_shader_parameter("fade_to", ITEM_RANGE[clampi(Settings.quality, 0, 3)])
 			_item_mats[slot] = mat
+	if Settings.quality == Settings.Quality.LOW and _item_mats.size() == 2:
+		_pair_items()
 	for t: String in ["litter_atlas", "litter_normal"]:
 		var keep: Resource = await BuildBudget.fetch("res://art/models/junk/%s.png" % t)
 		keep = null
 	_litter_material()
+
+
+func _pair_items() -> void:
+	var both := SurfaceTool.new()
+	for slot: int in [1, 2]:
+		var a: Array = MeshData.arrays(_meshes[slot], 0)
+		var which := PackedVector2Array()
+		which.resize((a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size())
+		which.fill(Vector2(slot - 1, 0))
+		a[Mesh.ARRAY_TEX_UV2] = which
+		both.append_from(MeshData.of(a), 0, Transform3D.IDENTITY)
+	var mat: ShaderMaterial = _item_mats[1]
+	var can: ShaderMaterial = _item_mats[2]
+	mat.set_shader_parameter("pair", true)
+	mat.set_shader_parameter("can_atlas", can.get_shader_parameter("atlas"))
+	mat.set_shader_parameter("can_bounds", can.get_shader_parameter("bounds"))
+	_meshes[1] = both.commit()
+	_pair = true
 
 
 func _litter_material() -> ShaderMaterial:
@@ -226,6 +247,14 @@ func _litter_material() -> ShaderMaterial:
 		var r: float = CARPET_RANGE[clampi(Settings.quality, 0, 3)]
 		_litter_mat.set_shader_parameter("fade_from", r * 0.4)
 		_litter_mat.set_shader_parameter("fade_to", r)
+		# [planet-world] The litter wears the planet's coat as its junk does, and reads as the
+		# planet's far trash where it thins out.
+		var pid: String = PlanetCfg.current_or("verdance")
+		var coat: Color = PlanetLook.junk_coat(pid)
+		_litter_mat.set_shader_parameter("coat", Color(coat.r, coat.g, coat.b, coat.a * 0.8))
+		var far: Variant = (PlanetCfg.look(pid).get("ground", {}) as Dictionary).get("far", {}).get("mid")
+		if far != null:
+			_litter_mat.set_shader_parameter("far_mean", (PlanetLook.to_color(far) * 0.6).linear_to_srgb())
 	return _litter_mat
 
 
@@ -377,6 +406,7 @@ func _compute_cell(c: int) -> Dictionary:
 	var raw_m := PackedInt32Array()
 	var raw_p := PackedVector3Array()
 	var raw_t := PackedFloat32Array()
+	var pair: bool = _job_ctx.get("pair", false)
 	var items_share: float = 0.88 if q == 0 else 0.82
 	var lim: float = rem * 0.9
 	for i: int in n:
@@ -455,6 +485,11 @@ func _compute_cell(c: int) -> Dictionary:
 			y += (_seats[m].x if upright else _seats[m].y) * scl
 			# The scanned tin's shared piece shader has a 12 mm sink.
 			y += 0.009 if m == 3 else -0.002
+			if pair and m == 2:
+				m = 1
+				col = Color(1.0, 0.0, 0.0, 0.0)  # custom data: a can
+			elif pair and m == 1:
+				col = Color(0.0, 0.0, 0.0, 0.0)
 		else:
 			if m >= 4:
 				bas *= Basis(Vector3.RIGHT, PI * 0.5)
@@ -467,7 +502,7 @@ func _compute_cell(c: int) -> Dictionary:
 		raw_p.append(xf * Vector3(lx, y, lz))
 		raw_t.append(thr)
 	# Split per mesh (each buffer filled once: no copies of shared packed arrays).
-	var n_cols: int = 1 if _art else 4  # slots that carry a colour
+	var n_cols: int = (2 if pair else 1) if _art else 4  # slots that carry a colour, or custom data
 	n_mesh = n_slot
 	var counts := PackedInt32Array()
 	counts.resize(n_mesh)
@@ -574,6 +609,7 @@ func _apply_cell(c: int, data: Dictionary) -> void:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = m < (1 if _art else 4)
+		mm.use_custom_data = _pair and m == 1
 		mm.mesh = _meshes[m]
 		mm.instance_count = pp.size()
 		mm.buffer = data["bufs"][m]

@@ -68,7 +68,7 @@ func _ready() -> void:
 	hv.add_child(_btn)
 	_now = BenchKit.body("", UITheme.MUTED, BenchKit.SMALL_SIZE)
 	hv.add_child(_now)
-	if hero_only:  # [ui3] the Upgrades tab shows just the level card; buildings live in the Build tab
+	if hero_only:  # [ui3] the Upgrades tab shows just the level card; buildings have their own rows under Base
 		refresh()
 		return
 	# --- Built at the hub -----------------------------------------------------------------
@@ -169,12 +169,12 @@ static func level_gains(h: Hub, lv: int) -> Array[String]:
 	if per > 0:
 		out.append(TranslationServer.translate("+%d robot spots in every crew") % per)
 	var sd: Dictionary = h.scrubber_def()
-	if int(sd.get("requires_level", 2)) == lv:
+	if HubBuilds.base_level("air_scrubber") == lv:
 		out.append(TranslationServer.translate("Air Scrubbers: clear the dusty sky"))
 	var st: Stations = Stations.of(h) if h.is_inside_tree() else null
 	if st:
 		for id: String in ["conveyor", "auto_baler", "recycler"]:
-			if int(st.def(id).get("requires_level", 0)) == lv:
+			if HubBuilds.base_level(id) == lv:
 				out.append(TranslationServer.translate("Unlocks the %s") % TranslationServer.translate(str(st.def(id).get("name", id))))
 	if lv == LockerPanel.HUB_LEVEL:
 		out.append(TranslationServer.translate("Opens the Locker: style Lumi and your robots"))
@@ -218,11 +218,11 @@ func refresh() -> void:
 		return
 	# Air Scrubbers.
 	var sd: Dictionary = hub.scrubber_def()
-	var locked: bool = hub.level < int(sd.get("requires_level", 2))
+	var locked: bool = hub.level < HubBuilds.base_level("air_scrubber")
 	var maxed: bool = hub.scrubbers >= int(sd.get("max", 6))
 	var line2: String
 	if locked:
-		line2 = tr("Opens at base level %d.") % int(sd.get("requires_level", 2))
+		line2 = tr("Opens at base level %d.") % HubBuilds.base_level("air_scrubber")
 	elif maxed:
 		line2 = tr("All built.")
 	else:

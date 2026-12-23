@@ -143,6 +143,7 @@ var _lm_col := Color(0.35, 0.55, 0.62)
 var _drift: float = 0.0
 var _drift_col := Color(0.86, 0.74, 0.55)
 var _sign_x: float = -3.8
+var _sign_z: float = -(CityLayout.YARD_HALF + 0.45)
 var _garden_rail := Vector3.ZERO
 var _lm_kind: String = ""
 var lm_kind_override: String = ""  # [v6hubs] set before build(): the landmark kind for this hub
@@ -190,6 +191,9 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 			await BuildBudget.check("dress:street_lines")
 			_build_street_lines()
 	await BuildBudget.check("dress:yard_paint")
+	if start_base and kit_yard:  # over the street north of the pad: its posts stood in the Bot Fabricator and under the rocket
+		_sign_x = 0.0
+		_sign_z = -12.4
 	if not kit_yard:  # [orbD] globe sites lay a kit ground patch instead
 		_build_yard_paint()
 	if biome != "dust_dunes":
@@ -541,6 +545,7 @@ class Geo:
 		arr[Mesh.ARRAY_TEX_UV] = u
 		var m := ArrayMesh.new()
 		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		AutoLod.later(m, [arr])
 		return m
 
 
@@ -643,6 +648,7 @@ func _build_shopfronts() -> void:
 		names[k] = names[j]
 		names[j] = t
 	var canopy_ends := {}
+	var doors: Array = ShopBay.doors(layout)
 	for idx: int in order:
 		var s: Dictionary = _shops[idx]
 		var c: Vector2 = s["c"]
@@ -681,21 +687,21 @@ func _build_shopfronts() -> void:
 				_neon_sign(txt, p, al3, 0.42, ncol, 1.0 if txt == "BAR" else 0.0, true)
 				_neon_sign(txt, p, -al3, 0.42, ncol, 0.0, true)
 			else:
-				var p2: Vector3 = base + out3 * 0.42 + Vector3.UP * 3.55
+				var p2: Vector3 = ShopBay.sign_at(doors, base + out3 * 0.42 + Vector3.UP * 3.55)
 				_neon_sign(txt, p2, out3, 0.5, ncol, 1.0 if txt == "LAUNDRY" else 0.0, txt == "OPEN", _neon_count % 3 != 1)
 		elif label_left > 0 and _rng.randf() < 0.75:
 			label_left -= 1
 			var nm: String = names[label_left % names.size()]
-			_painted_sign(nm, front + out3 * 0.36 + Vector3.UP * (3.35 if has_awning else 2.6), al3, out3, minf(exposed - 0.6, 0.32 * nm.length() + 0.6))
+			_painted_sign(nm, ShopBay.sign_at(doors, front + out3 * 0.36 + Vector3.UP * (3.35 if has_awning else 2.6)), al3, out3, minf(exposed - 0.6, 0.32 * nm.length() + 0.6))
 		# Painted pots by the door, the odd crate or barrel against the wall.
 		var n_pots: int = _rng.randi_range(0, 3) if toward else _rng.randi_range(0, 1)
 		for k: int in n_pots:
 			var off: float = _rng.randf_range(-width * 0.45, width * 0.45)
 			var pp: Vector3 = base + al3 * off + out3 * _rng.randf_range(0.32, 0.45)
-			_pot(pp, true)
+			_pot(ShopBay.clear_of(doors, pp), true)
 		if _rng.randf() < 0.35:
 			var off2: float = (_rng.randf_range(0.35, 0.48) * (1.0 if _rng.randf() < 0.5 else -1.0)) * width
-			var cp: Vector3 = base + al3 * off2 + out3 * 0.42
+			var cp: Vector3 = ShopBay.clear_of(doors, base + al3 * off2 + out3 * 0.42, 1.8)
 			var crate: bool = _rng.randf() < 0.5
 			if start_base and StartArea.inside_local(cp.x, cp.z, 2.0):  # [v8hex] no junk-looking crates or barrels round base 1
 				pass
@@ -988,14 +994,23 @@ func _crate(xf: Transform3D, col: Color) -> void:
 
 # --- Murals and billboard --------------------------------------------------------------
 
-func _mural_material(variant: float, size: Vector2, seed_: float, ghost: float = 0.0) -> ShaderMaterial:
+const GHOST_GROUND: Array[Color] = [Color(0.2, 0.29, 0.25), Color(0.33, 0.2, 0.17), Color(0.19, 0.23, 0.3), Color(0.2, 0.19, 0.18)]
+const GHOST_SIGNS: int = 4
+
+
+## An old advert on a brick wall of this size; `n` picks which one, and its colour.
+static func ghost_sign(size: Vector2, n: int) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://art/shaders/mural.gdshader")
-	m.set_shader_parameter("variant", variant)
+	var pick := Vector4.ZERO
+	pick[posmod(n, GHOST_SIGNS)] = 1.0
+	m.set_shader_parameter("pick", pick)
+	m.set_shader_parameter("ground", GHOST_GROUND[posmod(n + floori(n / float(GHOST_SIGNS)), GHOST_GROUND.size())])
 	m.set_shader_parameter("size", size)
-	m.set_shader_parameter("seed", seed_)
-	m.set_shader_parameter("ghost", ghost)
-	m.set_shader_parameter("wall_tex", AssetLib.tex("painted_concrete", "diff"))
+	m.set_shader_parameter("seed", float(n) * 2.3)
+	m.set_shader_parameter("signs", preload("res://art/signs/ghost_signs.png"))
+	m.set_shader_parameter("wall_tex", AssetLib.tex("red_brick", "diff"))
+	m.set_shader_parameter("wall_nrm", AssetLib.tex("red_brick", "nor_gl"))
 	return m
 
 
@@ -1007,7 +1022,8 @@ func _build_murals() -> void:
 		var r: Rect2 = bd["rect"]
 		var blk: Rect2 = layout.blocks[f["block"]]["rect"]
 		var face: Vector2 = f["face"]
-		var h: float = minf(int(bd["floors"]) * FLOOR_H, 10.5)
+		# Whole storeys: a taller sheet cut the next row of windows in half.
+		var h: float = mini(int(bd["floors"]), 3) * FLOOR_H
 		if h < 6.0:
 			continue
 		# End walls perpendicular to the facade, on the block edge.
@@ -1046,7 +1062,7 @@ func _build_murals() -> void:
 		mi.mesh = qm
 		var n3 := Vector3(c["n"].x, 0, c["n"].y)
 		mi.transform = Transform3D(Basis(Vector3.UP.cross(n3), Vector3.UP, n3), _xz((a3 + b3) * 0.5, h2 * 0.5 + 0.02))
-		mi.material_override = _mural_material(0.0, Vector2(w, h2), float(i) * 2.3 + float(layout.seed_value % 7), 0.85)
+		mi.material_override = ghost_sign(Vector2(w, h2), hub_index)
 		mi.visibility_range_end = 220.0
 		mi.visibility_range_end_margin = VIS_MARGIN  # [v8bld] a mural popped on and off its wall as the camera swung round
 		_cur.add_child(mi)
@@ -1099,15 +1115,7 @@ func _build_billboard(spot: Vector2) -> void:
 		_deco.box(Transform3D(Basis(), Vector3(x + side * (w * 0.5 - 0.08), y0 + h * 0.5, z - 0.32)), Vector3(0.16, h, 0.14), rust)
 	if lm_kind_override == "windpump" and HubPlan.active_planet == "verdance":
 		_garden_rail = Vector3(x, y0 + h, z - 0.3)
-	# [a2] The board itself is gone (review 3: an empty board was a big dark rectangle): the frame's
-	# rails, catwalk and posts stand, with a few planks of the old backing left on them.
-	for k: int in 3:
-		if k == 1 and _garden_rail != Vector3.ZERO:
-			continue  # Leave the top bay free for the seed store's new solar rack.
-		var bw: float = w * [0.16, 0.1, 0.22][k]
-		var bx2: float = x + w * [-0.38, -0.05, 0.3][k]
-		var by: float = y0 + h * [0.3, 0.72, 0.2][k]
-		_deco.box(Transform3D(Basis(Vector3.BACK, [0.03, -0.05, 0.02][k]), Vector3(bx2, by, z - 0.20)), Vector3(bw, h * [0.5, 0.35, 0.3][k], 0.06), Color(0.3, 0.27, 0.24, PAINT))
+	_poster(x, y0, z, w, h)
 	for k: int in 4:
 		var yy: float = y0 + k * h / 3.0
 		_deco.box(Transform3D(Basis(), Vector3(x, yy, z - 0.3)), Vector3(w, 0.18, 0.18), rust if k % 2 == 0 else steel)
@@ -1116,12 +1124,105 @@ func _build_billboard(spot: Vector2) -> void:
 		var px: float = x - w * 0.5 + k * w / 12.0
 		_deco.rod(Vector3(px, y0 - 0.15, z + 1.1), Vector3(px, y0 + 0.85, z + 1.1), 0.025, steel)
 	_deco.rod(Vector3(x - w * 0.5, y0 + 0.85, z + 1.1), Vector3(x + w * 0.5, y0 + 0.85, z + 1.1), 0.03, steel)
+	_deco.rod(Vector3(x - w * 0.5, y0 + 0.4, z + 1.1), Vector3(x + w * 0.5, y0 + 0.4, z + 1.1), 0.02, steel)
+	_deco.box(Transform3D(Basis(), Vector3(x, y0 - 0.04, z + 1.13)), Vector3(w + 0.4, 0.16, 0.03), rust)
+	# Brackets under the catwalk, back to the legs' line, and a ladder down one leg out of reach.
+	for k: int in 7:
+		var bx: float = x - w * 0.48 + k * w * 0.16
+		_deco.box(Transform3D(Basis(), Vector3(bx, y0 - 0.24, z + 0.38)), Vector3(0.08, 0.12, 1.5), steel)
+	var ladder_x: float = x + w * 0.3 + 0.55
+	for side: float in [-0.2, 0.2]:
+		_deco.rod(Vector3(ladder_x + side, 2.7, z), Vector3(ladder_x + side, y0 - 0.1, z), 0.022, steel)
+	for k: int in 10:
+		_deco.rod(Vector3(ladder_x - 0.2, 2.8 + k * 0.32, z), Vector3(ladder_x + 0.2, 2.8 + k * 0.32, z), 0.014, steel)
 	# Gooseneck lamps over the top (dead).
 	for k: int in 4:
 		var px2: float = x - w * 0.375 + k * w * 0.25
 		_deco.rod(Vector3(px2, y0 + h, z - 0.3), Vector3(px2, y0 + h + 0.5, z + 0.3), 0.03, steel)
 		_deco.rod(Vector3(px2, y0 + h + 0.5, z + 0.3), Vector3(px2, y0 + h + 0.35, z + 0.9), 0.03, steel)
-		_deco.box(Transform3D(Basis(), Vector3(px2, y0 + h + 0.3, z + 0.95)), Vector3(0.35, 0.12, 0.25), steel)
+		# A long trough reflector tipped back at the board.
+		_deco.box(Transform3D(Basis(Vector3.RIGHT, 0.5), Vector3(px2, y0 + h + 0.32, z + 0.95)), Vector3(0.95, 0.05, 0.34), rust)
+		_deco.box(Transform3D(Basis(Vector3.RIGHT, 0.5), Vector3(px2, y0 + h + 0.27, z + 0.9)), Vector3(0.8, 0.07, 0.12), Color(0.6, 0.6, 0.56, PAINT))
+
+
+## What the weather left of the last poster: a sun going down over hills, sun-bleached, in steel
+## sheets on the frame's rails. Some sheets have blown off and most have torn edges, so the frame
+## shows through and the board never reads as one dark slab. Boxes only: the sign is one batch.
+## Each layer stands a finger's width before the one behind it, in strips whose ends lean with the
+## outline, so the sun is round and the hills run smoothly from strip to strip.
+func _poster(x: float, y0: float, z: float, w: float, h: float) -> void:
+	var sky := Color(0.6, 0.64, 0.6, PLAST)
+	var haze := Color(0.73, 0.64, 0.5, PLAST)
+	var sun := Color(0.76, 0.47, 0.3, PLAST)
+	var hill := Color(0.45, 0.5, 0.4, PLAST)
+	var near := Color(0.3, 0.37, 0.32, PLAST)
+	var band := Color(0.5, 0.27, 0.21, PLAST)
+	var bare := Color(0.44, 0.42, 0.39, STEEL)
+	var top: float = y0 + h
+	if _garden_rail != Vector3.ZERO:
+		top = y0 + h * 0.62  # Leave the top bay free for the seed store's new solar rack.
+	const SHEETS: int = 10
+	const COLS: int = 4
+	const SUN_R: float = 1.7
+	# How much of each sheet is left, from its bottom and from its top (0 = whole, 1 = gone).
+	var low: Array[float] = [0.0, 0.0, 0.12, 1.0, 0.0, 0.0, 0.3, 0.0, 1.0, 0.0]
+	var high: Array[float] = [0.1, 0.0, 0.0, 1.0, 0.38, 0.0, 0.0, 0.05, 1.0, 0.22]
+	var fades: Array[float] = [0.0, 0.05, -0.03, 0.0, 0.08, 0.02, -0.04, 0.06, 0.0, 0.03]
+	var sheet_w: float = w / SHEETS
+	var strip: float = sheet_w / COLS
+	var sun_y: float = y0 + h * 0.5
+	var far_line := func(at: float) -> float: return y0 + h * (0.4 + 0.07 * sin((at - x) / w * 9.0 + 0.6))
+	var near_line := func(at: float) -> float: return y0 + h * (0.27 + 0.05 * sin((at - x) / w * 6.0 + 2.4))
+	var sun_half := func(at: float) -> float: return sqrt(maxf(SUN_R * SUN_R - pow(at - x - w * 0.17, 2.0), 0.0))
+	for i: int in SHEETS:
+		if low[i] >= 1.0:
+			continue
+		for j: int in COLS:
+			var l: float = x - w * 0.5 + (i * COLS + j) * strip
+			var r: float = l + strip
+			var tear: float = [0.0, 0.05, 0.02, 0.09][(i * 3 + j) % 4]
+			var b0: float = y0 + 0.05 + (h * (low[i] + tear) if low[i] > 0.0 else 0.0)
+			var b1: float = minf(top, y0 + h - 0.05 - (h * (high[i] + tear) if high[i] > 0.0 else 0.0))
+			var flat := func(_at: float) -> float: return b1
+			var layers: Array = [[flat, sky], [func(_at: float) -> float: return y0 + h * 0.62, haze],
+				[func(at: float) -> float: return sun_y + float(sun_half.call(at)), sun], [far_line, hill], [near_line, near],
+				[func(_at: float) -> float: return y0 + h * 0.13, band]]
+			for k: int in layers.size():
+				var line: Callable = layers[k][0]
+				var yl: float = line.call(l)
+				var yr: float = line.call(r)
+				var base: float = b0
+				if k == 2:
+					if maxf(yl, yr) - sun_y < 0.02:
+						continue
+					# The sun's lower half hides behind the far hill.
+					base = maxf(b0, minf(sun_y - 0.5 * (yl + yr - 2.0 * sun_y), float(far_line.call(l + strip * 0.5)) - 0.3))
+				if maxf(yl, yr) > b1:
+					yl = b1
+					yr = b1
+				_poster_strip(l, r, base, yl, yr, z - 0.19 + k * 0.012, _bleached(layers[k][1], fades[i]))
+		# The seam strip that holds the sheet's edge to the rails.
+		var s0: float = y0 + 0.05
+		_deco.box(Transform3D(Basis(), Vector3(x - w * 0.5 + i * sheet_w + 0.02, (s0 + top) * 0.5, z - 0.12)), Vector3(0.05, top - s0 - 0.05, 0.05), bare)
+
+
+func _bleached(c: Color, fade: float) -> Color:
+	var out: Color = c.lightened(fade) if fade > 0.0 else c.darkened(-fade)
+	out.a = c.a
+	return out
+
+
+## One upright strip of the poster from `base` up to a top edge that runs from yl to yr.
+func _poster_strip(l: float, r: float, base: float, yl: float, yr: float, z: float, col: Color) -> void:
+	var tall: float = (yl + yr) * 0.5 - base
+	var lean: float = (yr - yl) / (r - l)
+	if tall < 0.02:
+		return
+	# The foot leans too; keep it from hanging below the sheet's edge.
+	if absf(yr - yl) * 0.5 > tall:
+		lean = 0.0
+	var shear := Basis(Vector3(1.0, lean, 0.0), Vector3.UP, Vector3.BACK)
+	_deco.box(Transform3D(shear, Vector3((l + r) * 0.5, base + tall * 0.5, z)), Vector3(r - l, tall, 0.05), col)
 
 
 ## When Garden Row wakes, reuse the old sign above the seed store.
@@ -1279,7 +1380,8 @@ func _pole(base: Vector3, h: float) -> Vector3:
 
 
 func _pole_tops() -> Array[Vector3]:
-	var y: float = CityLayout.YARD_HALF + 0.35
+	# The first yard's Bot Bay and lean-to stand on the old corners.
+	var y: float = 9.5 if start_base and kit_yard else CityLayout.YARD_HALF + 0.35
 	var tops: Array[Vector3] = []
 	for c: Vector2 in [Vector2(-y, -y), Vector2(y, -y), Vector2(y, y), Vector2(-y, y)]:
 		tops.append(Vector3(c.x, 5.4, c.y))
@@ -1720,9 +1822,8 @@ func _flush() -> void:
 		bm.set_shader_parameter("twinkle", 1.0)
 		bm.set_shader_parameter("instance_seed", true)
 		if _cur == _layers.get("Base") or _cur == _layers.get("Ruin"):
-			bm.set_shader_parameter("power", 0.0)  # [world3] dead wires stay dead
-		var bulb := _bulb_mesh()
-		_mm("Bulbs", bulb, _bulbs, bm, false)
+			bm = null  # [world3] dead wires stay dead: plain glass that takes the daylight
+		_mm("Bulbs", _bulb_mesh(), _bulbs, bm if bm else _dead_glass(), false)
 	await BuildBudget.check("dress:flush")
 	var fabric := ShaderMaterial.new()
 	fabric.shader = preload("res://art/shaders/fabric.gdshader")
@@ -1770,6 +1871,7 @@ func _flush() -> void:
 	if LowMerge.wanted() and not _weeds.is_empty():
 		merged = LowMerge.new()
 		merged.name = "WeedsMerged"
+		merged.cell_m = WEED_SQUARE_M
 		_cur.add_child(merged)
 	for id: String in _weeds:
 		var wm: Mesh = AssetLib.model_mesh_lite(id, 400)
@@ -1790,6 +1892,7 @@ func _flush() -> void:
 		merged.build()
 
 
+const WEED_SQUARE_M: float = 24.0
 const WEED_CHUNK: int = 600  # [v6qa]
 
 
@@ -1832,7 +1935,36 @@ func _bulb_mesh() -> ArrayMesh:
 			g.n.append(ns[vi])
 			g.c.append(Color.WHITE)
 			g.u.append(Vector2.ZERO)
+	# The socket it hangs from. UV.y = 2: never lit.
+	for k: int in 6:
+		var a0: float = TAU * k / 6.0
+		var a1: float = TAU * (k + 1) / 6.0
+		var n0 := Vector3(cos(a0), 0, sin(a0))
+		var n1 := Vector3(cos(a1), 0, sin(a1))
+		var top := Vector3.UP * 0.105
+		var low := Vector3.UP * 0.05
+		for q: Array in [[n0 * 0.026 + top, n0], [n1 * 0.026 + top, n1], [n1 * 0.03 + low, n1], [n0 * 0.026 + top, n0], [n1 * 0.03 + low, n1], [n0 * 0.03 + low, n0]]:
+			g.v.append(q[0])
+			g.n.append(q[1])
+			g.c.append(Color(0.1, 0.1, 0.1))
+			g.u.append(Vector2(0.0, 2.0))
 	return g.mesh()
+
+
+static var _dead_glass_mat: StandardMaterial3D
+
+
+## Cold bulbs: dusty glass in the bulb's own colour.
+static func _dead_glass() -> StandardMaterial3D:
+	if _dead_glass_mat == null:
+		_dead_glass_mat = StandardMaterial3D.new()
+		_dead_glass_mat.vertex_color_use_as_albedo = true
+		_dead_glass_mat.vertex_color_is_srgb = true
+		_dead_glass_mat.albedo_color = Color(0.7, 0.7, 0.68)
+		_dead_glass_mat.roughness = 0.22
+		_dead_glass_mat.metallic_specular = 0.8
+		_dead_glass_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return _dead_glass_mat
 
 
 func _pennant_mesh() -> ArrayMesh:
@@ -2626,7 +2758,7 @@ func _dead_wire(a: Vector3, b: Vector3, sag: float) -> void:
 		if _rng.randf() < 0.3:
 			continue
 		var pp: Vector3 = _catenary(a, b, sag, float(i) / n) - Vector3.UP * 0.07
-		_bulbs.append([Transform3D(Basis(Vector3.UP, _rng.randf() * TAU), pp), Color(0.06, 0.06, 0.055)])
+		_bulbs.append([Transform3D(Basis(Vector3.UP, _rng.randf() * TAU), pp), Color(0.62, 0.62, 0.56)])
 
 
 # --- Name sign (ruined / patched) ----------------------------------------------------------
@@ -2634,7 +2766,7 @@ func _dead_wire(a: Vector3, b: Vector3, sag: float) -> void:
 ## The district's name board over the back fence. Broken: one post snapped, the board hanging
 ## off the other, letters peeled away.
 func _build_name_sign(broken: bool) -> void:
-	var z: float = -(CityLayout.YARD_HALF + 0.45)
+	var z: float = _sign_z
 	var x: float = _sign_x
 	var wild: bool = layout.wild
 	var post: Color = Color(0.4, 0.3, 0.21, PAINT) if wild else Color(0.3, 0.31, 0.33, STEEL)
@@ -2652,6 +2784,8 @@ func _build_name_sign(broken: bool) -> void:
 		board_xf = Transform3D(Basis(Vector3.BACK, -0.62).rotated(Vector3.UP, 0.12), pivot) * Transform3D(Basis(), Vector3(2.4, -0.62, 0))
 	if broken:  # [world2] the board hangs down to the ground
 		_solid_box(Transform3D(board_xf.basis.orthonormalized(), board_xf.origin), Vector3(4.8, 1.3, 0.2))
+	else:
+		_view_panel(_cur, board_xf, Vector3(4.8, 1.3, 0.08))
 	var bg: Color = _sign_bg.lerp(Color(0.62, 0.6, 0.55), 0.45 if broken else 0.12)
 	# [v10ui] Owner, playtest 3: the board's face "looks blotchy". The painted-board class of the
 	# deco shader flakes down to the grime texture in hand-sized patches: on a dark 4.8 m face
@@ -2795,9 +2929,24 @@ func _solid_cyl(base: Vector3, r: float, h: float) -> void:
 	PropColliders.add_cyl(_body, base, r, h)
 
 
+## A board up on posts: nothing to bump into, but it stood between the camera and Lumi and filled
+## the view (he walks past behind the yard's name sign). The follow camera comes in front of these
+## as it does for a bus stop's panels (SphereCam._shelter_limit reads the box alone). Not under a
+## body, so no physics; under `parent`, so it is hidden with its hub layer.
+func _view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> void:
+	var cs := CollisionShape3D.new()
+	cs.name = "ViewPanel"
+	var box := BoxShape3D.new()
+	box.size = size
+	cs.shape = box
+	cs.transform = xf
+	cs.add_to_group(&"shelter_panel")
+	parent.add_child(cs)
+
+
 ## Holographic name sign: a white projector pylon pair throwing the district name in cyan.
 func _build_holo_sign() -> void:
-	var z: float = -(CityLayout.YARD_HALF + 0.45)
+	var z: float = _sign_z
 	var x: float = _sign_x
 	for sx: float in [-2.5, 2.5]:
 		var bp := Vector3(x + sx, 0, z)
@@ -2840,6 +2989,7 @@ func _build_holo_sign() -> void:
 	panel.material_override = pm
 	panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	holo.add_child(panel)
+	_view_panel(holo, Transform3D(), Vector3(w, hh, 0.05))
 	var txt: String = district.to_upper()
 	var prev: Node3D = _cur
 	_cur = holo
@@ -2874,6 +3024,8 @@ func _build_planters() -> void:
 	# The far yard's Workbench and Bot Bay both face the middle of the pad.
 	var front_x := 3.8 if kit_yard and not start_base else 5.2
 	var spots: Array[Vector3] = [Vector3(-front_x, 0, 7.8), Vector3(front_x, 0, 7.8), Vector3(_sign_x - 3.1, 0, -7.75), Vector3(_sign_x + 3.1, 0, -7.75), Vector3(7.8, 0, 1.8)]
+	if start_base and kit_yard:  # on the first pad's rim, between its machines (VerdanceSite.START_YARD_ANCHORS)
+		spots = [Vector3(-9.9, 0, 9.3), Vector3(6.1, 0, 10.0), Vector3(-8.6, 0, -10.0), Vector3(8.3, 0, -9.9), Vector3(10.0, 0, 5.2)]
 	var flowers: Array[String] = ["flower_gazania", "flower_heliophila", "celandine_01", "dandelion_01"]
 	for sp: Vector3 in spots:
 		_deco.cyl(sp, sp + Vector3(0, 0.55, 0), 0.38, 0.46, GLOSS, 16)

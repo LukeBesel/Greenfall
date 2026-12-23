@@ -66,8 +66,28 @@ func why(d: Vector3) -> String:
 	if g != "":
 		return g
 	if space and _solid(d):
-		return "solid"
+		var h: float = _deck_h(d)
+		if h <= 0.0 or _solid(d, null, h):
+			return "solid"
 	return ""
+
+
+## How high a deck Lumi walks on lies over the ground here (Tidewell's bases stand on stilts), 0
+## where there is none. A deck is level this far to three sides or
+## more (Lumi may stand by its edge); the top of a bench or a crate is not.
+const DECK_M: float = 1.5
+
+
+func _deck_h(d: Vector3) -> float:
+	var h: float = _surface_h(d, null)
+	if h <= 0.0:
+		return 0.0
+	var f: Basis = SphereGrid.frame(d)
+	var level: int = 0
+	for o: Vector3 in [f.x, f.z, -f.x, -f.z]:
+		if absf(_surface_h((d * terrain.R + o * DECK_M).normalized(), null) - h) < 0.15:
+			level += 1
+	return h if level >= 3 else 0.0
 
 
 ## why() without the collider probe (footprints, water, slope only): the walk out uses this.
@@ -126,8 +146,26 @@ func _solid(d: Vector3, soft: Node = null, up_m: float = 0.0) -> bool:
 ## tangent frame, outward first, so open ground answers in a few dozen steps).
 func escapes(d: Vector3) -> bool:
 	d = d.normalized()
-	if not is_free(d):
-		return false
+	return is_free(d) and _leads_out(d)
+
+
+## The walk out goes by the ground alone, so its answer holds until a building is added or the bridge
+## is mended. The beacon asks about the same few places again and again.
+static var _out: Dictionary = {}  # direction -> leads out
+static var _out_for: Array = []
+
+
+func _leads_out(d: Vector3) -> bool:
+	var now: Array = [field.get_instance_id(), keep_out.get_instance_id() if keep_out else 0, keep_out.version if keep_out else 0, Bellford.bridge_fixed()]
+	if now != _out_for or _out.size() > 500:
+		_out_for = now
+		_out.clear()
+	if not _out.has(d):
+		_out[d] = _walk_out(d)
+	return _out[d]
+
+
+func _walk_out(d: Vector3) -> bool:
 	var f: Basis = SphereGrid.frame(d)
 	var R: float = terrain.R
 	var lim: int = int(ESCAPE_M / STEP_M)
@@ -137,6 +175,9 @@ func escapes(d: Vector3) -> bool:
 	var nb: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 	while not stack.is_empty() and n < MAX_FLOOD:
 		var at: Vector2i = stack.pop_back()
+		# Looked at only when it is its turn: going straight out, most neighbours never get one.
+		if at != Vector2i.ZERO and why_ground((d * R + (f.x * at.x + f.z * at.y) * STEP_M).normalized()) != "":
+			continue
 		n += 1
 		if at.x * at.x + at.y * at.y >= lim * lim:
 			return true
@@ -144,11 +185,8 @@ func escapes(d: Vector3) -> bool:
 		var nxt: Array[Vector2i] = []
 		for o: Vector2i in nb:
 			var q: Vector2i = at + o
-			if seen.has(q):
-				continue
-			seen[q] = true
-			var qd: Vector3 = (d * R + (f.x * q.x + f.z * q.y) * STEP_M).normalized()
-			if why_ground(qd) == "":
+			if not seen.has(q):
+				seen[q] = true
 				nxt.append(q)
 		nxt.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.length_squared() < b.length_squared())
 		stack.append_array(nxt)
@@ -269,7 +307,8 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 				continue
 			if rolling:
 				var h: float = _surface_h(qd, soft)
-				if absf(h - float(high[at])) > step * MAX_RISE or _solid(qd, soft, h):
+				# A step down is a way out (he drops off a slab). His body then clears the edge he comes from.
+				if h - float(high[at]) > step * MAX_RISE or _solid(qd, soft, maxf(h, float(high[at]))):
 					seen.erase(q)  # too steep from this side, maybe not from another
 					continue
 				high[q] = h

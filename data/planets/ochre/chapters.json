@@ -1,0 +1,82 @@
+{
+  "_doc": "[ochre-story] Ochre's chapters (story/chapters.gd). Each starts at a step of data/planets/ochre/route.json (objectives, or a goal for the last one) and lasts until the next starts. line: WREN as the chapter starts, under 70 characters. done: what the chapter gave, said as it ends.",
+  "chapters": [
+    {
+      "id": "two_suns",
+      "title": "Two suns",
+      "starts_at": "ochre_depot",
+      "line": "Two suns up, Lumi. Start where the miners stopped.",
+      "done": "The old depot is clear, and WREN is on the air."
+    },
+    {
+      "id": "fallen_wheel",
+      "title": "The Fallen Wheel",
+      "starts_at": "hub_fly_2",
+      "line": "The big wheel fell the day the mine closed. It can still turn.",
+      "done": "The Bucket Wheel is turning again."
+    },
+    {
+      "id": "own_depot",
+      "title": "A depot of our own",
+      "starts_at": "ochre_bay",
+      "line": "They left this depot as it fell. Let's make it ours.",
+      "done": "The depot has a Bot Bay, a roof and a Sand Sifter."
+    },
+    {
+      "id": "water_under_glass",
+      "title": "Water under glass",
+      "starts_at": "hub_fly_3",
+      "line": "There is water under Ochre. I can hear it in the old pipes.",
+      "done": "The spring is open, and grass is following it."
+    },
+    {
+      "id": "wind_and_mirrors",
+      "title": "Wind and mirrors",
+      "starts_at": "rocket_tier_2",
+      "line": "Now the power, Lumi. Wind from the pit and light from two suns.",
+      "done": "The wind pump and the mirrors are charging the rocket."
+    },
+    {
+      "id": "load_42",
+      "title": "Load 42",
+      "starts_at": "rocket_tier_3",
+      "line": "One haul truck never left. Its tank is still full.",
+      "done": "OH-7's fuel is aboard, and the depot runs on the suns."
+    },
+    {
+      "id": "slag_and_glass",
+      "title": "Slag and glass",
+      "starts_at": "hub_fly_7",
+      "line": "Two bases left, Lumi. The smelter, and the glass past it.",
+      "done": "All eight bases are awake, and WREN has a fix on the call."
+    },
+    {
+      "id": "lamp_line",
+      "title": "The lamp line",
+      "starts_at": "ochre_lamp_1",
+      "line": "One job left on Sam's list, Lumi. The lamps along the haul roads.",
+      "done": "The high roads are lit, from the depot to Bench Cut."
+    },
+    {
+      "id": "last_road",
+      "title": "The road home",
+      "starts_at": "ochre_base5",
+      "line": "Half the line is lit. The other half goes the long way round.",
+      "done": "Every road on Ochre is lit. Nobody gets lost here again."
+    },
+    {
+      "id": "last_order",
+      "title": "The last order",
+      "starts_at": "ochre_haul_call",
+      "line": "Somebody saw the lights, Lumi. He is calling from the truck stop.",
+      "done": "Load 42 is delivered. OH-7 has a garden, and no more orders."
+    },
+    {
+      "id": "whole_pit",
+      "title": "The whole pit",
+      "starts_at": "ochre_pct_20",
+      "line": "The crews can hold Ochre now. Every hex from here is a gift.",
+      "done": "Ochre is clean. The spring runs across the pit."
+    }
+  ]
+}

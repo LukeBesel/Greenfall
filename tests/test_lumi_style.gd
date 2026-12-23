@@ -313,6 +313,16 @@ func test_cosmetic_targets_registry() -> void:
 	assert_false(CosmeticTargets.has("test_buddy"))
 
 
+func test_design_picture_is_a_view_like_the_game_and_twice_its_size() -> void:
+	var p := DesignPreview.new(Vector2i(150, 150))
+	add_child_autofree(p)
+	assert_eq(p._vp.msaa_3d, get_tree().root.msaa_3d)
+	p.size = Vector2(150, 170)
+	await wait_process_frames(1)
+	assert_eq(p._vp.size, Vector2i(300, 340))
+	assert_eq(p.get_combined_minimum_size(), Vector2(150, 150))
+
+
 func test_locked_design_is_a_silhouette() -> void:
 	var p := DesignPreview.new(Vector2i(64, 64))
 	add_child_autofree(p)

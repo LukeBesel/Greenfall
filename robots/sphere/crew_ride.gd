@@ -11,6 +11,16 @@ static func _open(sm: SiteManager, i: int) -> bool:
 	return HubPlan.woken(i) and FarYard.is_built(i, "bot_bay")
 
 
+## Bases whose Bot Bay is open: the yards a worker can ride between.
+static func open_bases(sites: Node) -> int:
+	var sm := sites.get("sm") as SiteManager if sites else null
+	var n := 0
+	if sm:
+		for i: int in sm.sites.size():
+			n += int(_open(sm, i))
+	return n
+
+
 static func _room(fleet: SphereFleet, hub: int, role: String) -> bool:
 	var left := fleet.crew_cap()
 	for u: Dictionary in fleet.crew.units:
@@ -27,6 +37,19 @@ static func _dirty(crew: SphereCrew, hub: int, region: PackedInt32Array) -> bool
 		if crew._local_cell(hub, c, crew.region_m(), survey) and crew.haul_land(hub, c).has(c):
 			return true
 	return false
+
+
+## The counted dirty blocks this base's cleaners can walk to: x all of them, y those nobody works on yet.
+static func _reachable(crew: SphereCrew, hub: int, region: PackedInt32Array) -> Vector2i:
+	var survey := crew._survey_for(hub)
+	var out := Vector2i.ZERO
+	for c: int in region:
+		if not crew.wants("clean", c) or crew.cells.has_flag(c, SphereCells.F_HUB):
+			continue
+		if crew._local_cell(hub, c, crew.region_m(), survey) and crew.haul_land(hub, c).has(c):
+			out.x += 1
+			out.y += 0 if crew.is_claimed(c) else 1
+	return out
 
 
 static func _fleet(sites: Node) -> SphereFleet:
@@ -86,10 +109,11 @@ static func options(sites: Node, from_i: int, to_i: int, automatic: bool = false
 ## worker moves, so the next dispatch sees the new crew and any new claims.
 static func redeploy(sites: Node) -> Dictionary:
 	var sm := sites.get("sm") as SiteManager if sites else null
-	if not sm or sm.planet_id != "verdance":
+	# [planet-features] "crew_shuttle": on every planet unless its data switches it off.
+	if not sm or not BotFabricator.feature(sm.planet_id, "crew_shuttle"):
 		return {}
 	var fleet := _fleet(sites)
-	if not fleet or fleet.crew.planet_id != "verdance":
+	if not fleet or fleet.crew.planet_id != sm.planet_id:
 		return {}
 	var crew := fleet.crew
 	var staff := {}
@@ -135,6 +159,81 @@ static func redeploy(sites: Node) -> Dictionary:
 	crew.transfer(worker, int(sm.sites[destination].cell))
 	return {"from": origin, "site": destination, "type": worker.type, "name": worker.name,
 		"slot": worker.slot, "hub": worker.hub}
+
+
+## [last-tenth] Near the end of a planet (data/robots.json "move_on") nobody has to sort out crews by
+## hand. Once the ground a base's crew can reach is clean, its cleaners ride to the base with the most ground left per
+## cleaner, however far, and its haulers follow the bales. They stop sweeping streets outside the
+## survey for it. Water robots, planters, waterers and finders stay, and so do robots Lumi can see,
+## robots called to painted ground and anything that carries a load. The rocket carries them, so
+## islands are no obstacle. The crew limit only holds back buying: nobody new is hired here.
+## Returns the moves made: [{from, to, unit}].
+static func move_on(sites: Node) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var sm := sites.get("sm") as SiteManager if sites else null
+	var rule: Dictionary = Economy.robot_cfg.get("move_on", {})
+	if not sm or rule.is_empty() or not BotFabricator.feature(sm.planet_id, "crew_shuttle"):
+		return out
+	var fleet := _fleet(sites)
+	if not fleet or fleet.crew.planet_id != sm.planet_id:
+		return out
+	var share := sm.planet_fraction()
+	if share < float(rule.get("from_share", 0.9)) or share >= 1.0:
+		return out
+	var crew := fleet.crew
+	var done := {}  # hub cell -> its site
+	var goals := {}  # site -> {cell, left: {role: work}, team: {role: robots}}
+	for i: int in sm.sites.size():
+		if not _open(sm, i):
+			continue
+		var count := sm.region_counts(i)
+		var cell := int(sm.sites[i].cell)
+		if count.y == 0:
+			continue
+		var todo := Vector2i.ZERO if count.x == count.y else _reachable(crew, cell, sm.regions[i])
+		if todo.x == 0:  # clean, or what is left lies on islets that only Lumi gets to
+			done[cell] = i
+		elif todo.y > 0:
+			goals[i] = {"cell": cell, "left": {"clean": todo.x, "haul": crew.bales_waiting(cell)}, "team": {"clean": 0, "haul": 0}}
+	if done.is_empty() or goals.is_empty():
+		return out
+	for u: Dictionary in crew.units:
+		for i: int in goals:
+			if int(u.hub) == int(goals[i].cell) and goals[i].team.has(u.role):
+				goals[i].team[u.role] += 1
+	var all_regions := sm.all_regions_count()
+	# A few at a time: the crowd leaves in a stream, and a big fleet costs no frame.
+	var most := maxi(2, ceili(crew.units.size() / float(rule.get("waves", 20))))
+	for u: Dictionary in crew.units:
+		if out.size() >= most:
+			break
+		if not done.has(int(u.hub)) or not _can_leave(sm, crew, u, all_regions):
+			continue
+		var best := -1
+		var most_left := 1.0  # never more robots than blocks or bales
+		for i: int in goals:
+			var each := float(goals[i].left[u.role]) / (1 + int(goals[i].team[u.role]))
+			if each >= most_left:
+				most_left = each
+				best = i
+		if best < 0:
+			continue
+		var from := int(done[int(u.hub)])
+		goals[best].team[u.role] += 1
+		crew.transfer(u, int(goals[best].cell))
+		out.append({"from": from, "to": best, "unit": u})
+	return out
+
+
+static func _can_leave(sm: SiteManager, crew: SphereCrew, u: Dictionary, all_regions: bool) -> bool:
+	if u.bot != null or u.mode == "passenger" or not u.carry.is_empty() or crew.is_called(u):
+		return false
+	match str(u.role):
+		"clean":  # a neighbour's ground still counts: that job is finished first
+			return int(u.job) < 0 or not sm.counts_for_pct(int(u.job), all_regions)
+		"haul":
+			return int(u.bale) < 0 and crew.bales_waiting(int(u.hub), 1) == 0
+	return false
 
 
 ## Plain Fly is still the way to visit a finished yard. Its existing

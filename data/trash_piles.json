@@ -1,14 +1,22 @@
 {
-	"_doc": "Trash piles (planet/orbit/trash_piles.gd, trash_pile_view.gd). A pile gathers part of a hex's own junk pieces, so what a hex pays never changes. kinds: weight = how often, start = allowed where only small junk lies (round the landing yard), draws = how strongly each junk type is pulled into the pile (0 = left on the ground), fill = [model, weight, size] of the pieces that pad the heap out (drawn only, never scooped), wreck = a solid car at the foot of a heap this wide: share of those heaps, room = smallest radius in metres, slope = 1 flat dome to 2 steep cone, flies = flies over it, sound = its main material. sizes: weight, radius and height in metres [from, to], share = part of the hex's pieces it takes, fill = padding pieces per square metre, roll = pieces that may tumble after one is taken.",
+	"_doc": "Trash piles (planet/orbit/trash_piles.gd, trash_pile_view.gd). A pile IS part of a hex's own junk pieces, stacked on each other (Lucas, 23 Dec 2026): nothing is drawn that cannot be picked up, and what a hex holds and pays never changes. kinds: weight = how often, start = allowed where only small junk lies (round the landing yard), draws = how strongly each junk type is pulled into the pile (0 = left on the ground), fill = [model, weight, unused] the models the kind favours among its pieces (with the bulky ones of each type), so a tyre heap is tyres, wreck = a solid car at the foot of a heap whose ground is this wide: share of those heaps, room = smallest radius in metres, slope = unused, flies = flies over it, sound = its main material. sizes: weight, radius = the ground kept free for it in metres [from, to] (the heap is as wide as its pieces fill, never wider), height = unused (how high it stands comes from its pieces), share = part of the hex's pieces it takes. Top level: skirt_share = loose pieces spilled round a heap's foot; skirt_pull = how tightly they lie to the foot (1 = spread evenly out to 1.8 radii); aspect = how narrow the pieces are dropped before they slide (height over radius); repose = the steepest a heap's side stands (rise per metre: pieces slide down until it is no steeper); bunch = how much the pieces are drawn to the middle (1 = even); slide = when a heap is first seen its pieces slide a step sideways wherever they could lie lower by more than this per metre (their drawn shapes: no thin towers); piece_scale = the most a heap's pieces are drawn larger than loose ones, fill_room = the part of its ground the heap is grown to fill (the whole stack is scaled up until it does; looks only: what the pieces hold and pay is unchanged); climb = how the solid body of a heap is kept climbable: its edge stands at most rim_m metres high and its side rises at most side_deg degrees from there, a little under the drawn pieces where they stand steeper.",
 	"empty_share": 0.12,
 	"second_share": 0.45,
 	"huge_one_in": 34,
 	"skirt_share": 0.6,
+	"skirt_pull": 2.2,
+	"piece_scale": 1.6,
+	"slide": 0.8,
+	"climb": { "rim_m": 0.5, "side_deg": 36 },
+	"fill_room": 0.85,
+	"aspect": 2.0,
+	"repose": 0.7,
+	"bunch": 1.0,
 	"sizes": {
-		"small": {"weight": 5, "radius": [1.3, 1.7], "height": [0.6, 0.85], "share": 0.3, "fill": 8.0, "roll": 1},
-		"medium": {"weight": 4, "radius": [2.2, 2.8], "height": [1.2, 1.65], "share": 0.45, "fill": 7.5, "roll": 2},
-		"large": {"weight": 2, "radius": [3.3, 4.0], "height": [2.0, 2.7], "share": 0.62, "fill": 7.0, "roll": 3},
-		"huge": {"weight": 0, "radius": [5.4, 6.2], "height": [3.5, 4.3], "share": 0.82, "fill": 6.0, "roll": 3}
+		"small": {"weight": 5, "radius": [1.3, 1.7], "height": [0.6, 0.85], "share": 0.3},
+		"medium": {"weight": 4, "radius": [2.2, 2.8], "height": [1.2, 1.65], "share": 0.45},
+		"large": {"weight": 2, "radius": [3.3, 4.0], "height": [2.0, 2.7], "share": 0.62},
+		"huge": {"weight": 0, "radius": [5.4, 6.2], "height": [3.5, 4.3], "share": 0.82}
 	},
 	"kinds": {
 		"street": {

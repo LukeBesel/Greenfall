@@ -1,20 +1,17 @@
 class_name TrashPileView
 extends Node3D
-## Draws the trash piles of the near cells (TrashPiles): a dark packed core, padding pieces in the
-## same models as the junk itself, a stain on the ground, a soft collider and a few flies. The
-## pieces Lumi takes are the hex's own (SphereJunkView); this follows them down as they go.
+## What a trash pile has besides its pieces: a stain on the ground, a solid body the shape of what
+## is stacked there now, a few flies, and at a wide scrap heap a car wreck at its foot.
+## The pile itself is the hex's own junk pieces, stacked (TrashPiles.stack) and drawn by
+## SphereJunkView like every other piece: nothing here pads a heap out, so everything a player
+## sees in a pile can be picked up (Lucas, 23 Dec 2026).
 
 const FLIES: int = 2
 const FLIES_M: float = 13.0
 const STAIN_M: float = 34.0
-const FILL_BY_QUALITY: Array[float] = [0.5, 0.75, 1.0, 1.2]
-const CORE_K: float = 0.8            # the core's size inside the heap
-const SOLID_K := Vector2(0.66, 0.72) # the collider's share of radius and height: Lumi wades into the foot
-const SLUMP_AT: Array[float] = [0.7, 0.4]  # a big heap visibly settles as it passes these shares
-const DIG_M: float = 0.036           # how far a tipped drum or tyre may reach under the ground (the shader sinks it 12 mm more)
-const WRECK_REACH: float = 1.05      # a car's far corners, as a share of the heap's radius
+const SLUMP_AT: Array[float] = [0.7, 0.4]  # a big heap audibly settles as it passes these shares
+const WRECK_REACH: float = 1.05      # a car's far corners, as a share of the radius kept for the heap
 const RARE_APART_M: float = 250.0    # between two of a rare look (the yellow hatchback)
-const SOLID_MIN_M: float = 0.65      # lower heaps have no collider
 
 
 class Shown:
@@ -22,26 +19,18 @@ class Shown:
 	var root: Node3D
 	var body: StaticBody3D
 	var stain: Decal
-	var core: int = -1
 	var near: bool = true
 	var drawn_left: float = -1.0
-	var fill: Array[Fill] = []
+	var tilt := Vector2.ZERO  # the ground's rise per metre along the heap's own x and z
+	var fill: Array[Fill] = []  # its wreck, if it has one
 
 
 class Fill:
 	var handle: int = -1
 	var model: String
 	var look: String
-	var at: Vector2     # share of the radius
-	var deep: float     # share of the surface height it sits at
-	var gone_at: float  # hidden once less than this share is left
-	var turn: Basis
-	var lift: float
-	var feet: PackedVector3Array  # its outermost points (JunkLooks.feet)
-	var tilt: Basis               # the pose `low` was measured in
-	var place: Transform3D        # where a wreck stands (world): it does not sink with the heap
+	var place: Transform3D        # where the wreck stands (world)
 	var wreck: bool = false
-	var low: float = INF          # its lowest point in that pose, from the pivot
 
 
 var field: SphereField
@@ -80,7 +69,8 @@ func drop_cell(cell: int) -> void:
 
 
 ## Pieces left or came: the heaps of the cell stand as high as what is left of them.
-func refresh(cell: int) -> void:
+## again: they were stacked anew with nothing taken (HeapSettle), so their bodies are out of date.
+func refresh(cell: int, again: bool = false) -> void:
 	if not _cells.has(cell):
 		return
 	var standing: Array[TrashPiles.Pile] = field.piles_of(cell)
@@ -88,9 +78,9 @@ func refresh(cell: int) -> void:
 	for s: Shown in _cells[cell]:
 		if s.pile.left > 0.0 and standing.has(s.pile):
 			var was: float = s.drawn_left
-			_stand(s)
+			_stand(s, again)
 			for at: float in SLUMP_AT:
-				if was > at and s.pile.left <= at and s.pile.shape.w > 1.2:
+				if was > at and s.pile.left <= at and s.pile.reach > 1.8:
 					_slump(s)
 			keep.append(s)
 		else:
@@ -132,56 +122,24 @@ func _build(p: TrashPiles.Pile, near: bool) -> Shown:
 	s.root.name = "Pile%d" % p.id
 	add_child(s.root)
 	s.root.global_transform = field.pile_transform(p.cell, p.shape)
+	s.tilt = _ground_tilt(s.root.global_transform, maxf(p.reach, 0.5))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([field.seed_value, p.cell, p.shape, 77])
-	var table: Array = p.spec()["fill"]
-	var sum: float = 0.0
-	for e: Array in table:
-		sum += float(e[1])
-	var small: bool = field.small_only.has(p.cell)
-	var n: int = int(PI * p.shape.z * p.shape.z * float(p.size_spec()["fill"]) * FILL_BY_QUALITY[quality])
-	for k: int in n:
-		var pick: float = rng.randf() * sum
-		var e: Array = table[0]
-		for row: Array in table:
-			pick -= float(row[1])
-			if pick < 0.0:
-				e = row
-				break
-		var f := Fill.new()
-		f.model = e[0]
-		if not AssetLib.has_mesh(f.model):
-			continue
-		f.look = JunkLooks.pick(f.model, hash([p.cell, p.id, k]))
-		var room: float = float(JunkLooks.spec(f.look).get("room", 0.0))
-		if p.shape.z < room:  # a washing machine or a trolley would hide a small heap
-			f.look = JunkLooks.pick_small(f.model, hash([p.cell, p.id, k]))
-			room = 0.0
-		var out: float = sqrt((k + 0.5) / n)
-		f.at = Vector2.from_angle(k * 2.39996 + rng.randf_range(-0.35, 0.35)) * out * 0.95
-		f.deep = rng.randf_range(0.62, 0.98)
-		f.gone_at = clampf(lerpf(0.5, 0.05, out) + rng.randf_range(-0.1, 0.4), 0.02, 0.92)
-		var size: float = float(e[2]) * rng.randf_range(0.88, 1.12) * (minf(1.0, 1.0 / float(e[2])) if small else 1.0)
-		if room > 0.0:
-			size = clampf(size, 0.95, 1.05)  # large junk stays its true size
-		var lie: bool = rng.randf() < 0.45 and f.model != "trashbag" and not JunkLooks.is_flat(f.look)
-		var yaw: float = rng.randf() * TAU
-		if lie and bool(JunkLooks.spec(f.look).get("split", false)):
-			yaw = PI * 0.5 - f.at.angle() + (yaw / TAU - 0.5) * 1.2  # the split faces out of the heap
-		f.turn = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, (PI * 0.5 if lie else 0.0) + rng.randf_range(-0.35, 0.35)) * Basis(Vector3.BACK, rng.randf_range(-0.35, 0.35))
-		f.turn = f.turn.scaled(Vector3.ONE * size)
-		f.lift = -AssetLib.model_aabb(f.model).position.y * size * (0.0 if lie else 1.0)
-		f.feet = JunkLooks.feet(f.model, f.look)
-		s.fill.append(f)
-	if p.shape.w >= SOLID_MIN_M:
-		s.body = MoundColliders.make(s.root, Vector4(0, 0, p.shape.z, p.shape.w))
+	s.body = MoundColliders.make(s.root, Vector4(0, 0, p.reach, p.top))
 	_add_wreck(s)
 	s.stain = _stain(p, rng)
 	s.stain.visible = not DevHooks.has("no-stain")
 	s.root.add_child(s.stain)
-	s.core = _pool.add(_pool.group("core", _core_mesh), Transform3D())
 	_stand(s)
 	return s
+
+
+## The ground's rise per metre along the heap's own x and z, from four points under it: the solid
+## body leans with a bank or a shore as the pieces on it do.
+func _ground_tilt(base: Transform3D, r: float) -> Vector2:
+	var h := func(side: Vector3) -> float:
+		return (field.terrain.ground((base.origin + side * r).normalized()) - base.origin).dot(base.basis.y)
+	return Vector2(float(h.call(base.basis.x)) - float(h.call(-base.basis.x)), float(h.call(base.basis.z)) - float(h.call(-base.basis.z))) / (2.0 * r)
 
 
 ## A heap settling, or its last bit going: dust round its foot and a soft shift.
@@ -190,11 +148,11 @@ func _slump(s: Shown) -> void:
 	var at: Vector3 = s.root.global_position
 	if cam == null or cam.global_position.distance_to(at) > STAIN_M:
 		return
-	var size: float = clampf(s.pile.shape.w / 3.0, 0.0, 1.0)
+	var size: float = clampf(s.pile.reach / 3.0, 0.0, 1.0)
 	Audio.pile_slump(size, at)
 	var f: Basis = s.root.global_basis
 	for k: int in 2 + int(size * 4.0):
-		var side: Vector2 = Vector2.from_angle(k * 2.4) * s.pile.shape.z * 0.7
+		var side: Vector2 = Vector2.from_angle(k * 2.4) * s.pile.reach * 0.7
 		Vfx.burst("dust", at + f.x * side.x + f.z * side.y + f.y * 0.15, Color(0.42, 0.38, 0.32, 0.45), 0.4 + size * 0.5)
 
 
@@ -202,7 +160,6 @@ func _erase(s: Shown) -> void:
 	for f: Fill in s.fill:
 		if f.handle >= 0:
 			_pool.drop(f.handle)
-	_pool.drop(s.core)
 	s.root.queue_free()
 
 
@@ -222,7 +179,8 @@ func _add_wreck(s: Shown) -> void:
 	f.look = _wreck_look(p, f.model)
 	var box: AABB = JunkLooks.look_aabb(f.look, f.model)
 	var half: Vector3 = box.size * 0.5
-	var away: float = sqrt(maxf(0.0, pow(p.shape.z * WRECK_REACH, 2.0) - half.z * half.z)) - half.x
+	# Beside the heap, its near side in the heap's foot, and inside the ground kept for the heap.
+	var away: float = minf(p.reach * 0.9 + half.x, sqrt(maxf(0.0, pow(p.shape.z * WRECK_REACH, 2.0) - half.z * half.z)) - half.x)
 	var angle: float = rng.randf() * TAU
 	var turn := Basis(Vector3.UP, -angle + (PI if rng.randf() < 0.5 else 0.0))
 	var mid: Vector3 = Vector3(cos(angle), 0.0, sin(angle)) * away
@@ -259,56 +217,30 @@ func rare_near(look: String, at: Vector3) -> bool:
 	return field.landmarks.any(func(lm: Dictionary) -> bool: return lm.get("look", "") == look and (lm["pos"] as Vector3).distance_to(at) < RARE_APART_M)
 
 
-## A tipped drum or an upright tyre at the foot of a heap: up until it digs in no deeper than DIG_M.
-static func _out_of_ground(f: Fill, base: Transform3D, xf: Transform3D) -> Transform3D:
-	var here: Transform3D = base.affine_inverse() * xf
-	xf.origin += base.basis.y * maxf(0.0, -DIG_M - _low(f, here.basis) - here.origin.y)
-	return xf
-
-
-## The lowest point of a piece in this pose, measured from its pivot. Kept until the pose changes.
-static func _low(f: Fill, tilt: Basis) -> float:
-	if f.low == INF or not f.tilt.is_equal_approx(tilt):
-		f.tilt = tilt
-		f.low = 0.0 if f.feet.is_empty() else INF
-		var down := Vector3(tilt.x.y, tilt.y.y, tilt.z.y)  # the row of the basis that gives the height
-		for v: Vector3 in f.feet:
-			f.low = minf(f.low, down.dot(v))
-	return f.low
-
-
-func _stand(s: Shown) -> void:
+## The heap as it stands now: its solid body is the shape of the pieces still stacked there
+## (TrashPiles.hull), so Lumi walks against it, hops onto it and stands on it, and it is gone where
+## the pieces are gone.
+func _stand(s: Shown, again: bool = false) -> void:
 	var p: TrashPiles.Pile = s.pile
-	if is_equal_approx(s.drawn_left, p.left):
+	if not again and is_equal_approx(s.drawn_left, p.left) and not p.dirty:
 		return
 	s.drawn_left = p.left
-	var base: Transform3D = s.root.global_transform
-	var r: float = p.shape.z * TrashPiles.radius_k(p.left)
-	var h: float = p.shape.w * TrashPiles.height_k(p.left)
-	var slope: float = float(p.spec()["slope"])
 	for f: Fill in s.fill:
-		if f.wreck:
-			if f.handle < 0:
-				f.handle = _pool.add(_fill_group(f, s.near), f.place)
-			continue
-		if p.left < f.gone_at:
-			if f.handle >= 0:
-				_pool.drop(f.handle)
-				f.handle = -1
-			continue
-		var out: float = f.at.length()
-		var y: float = h * TrashPiles.profile(out, slope) * f.deep
-		# lean with the heap's side
-		var lean := Basis(Vector3(f.at.y, 0.0, -f.at.x).normalized() if out > 0.01 else Vector3.RIGHT, -atan2(h, r) * minf(1.0, out * 1.4) * 0.7)
-		var xf := base * Transform3D(lean * f.turn, Vector3(f.at.x * r, y + f.lift - 0.05, f.at.y * r))
-		xf = _out_of_ground(f, base, xf)
-		if f.handle < 0:
-			f.handle = _pool.add(_fill_group(f, s.near), xf)
-		else:
-			_pool.move(f.handle, xf)
-	_pool.move(s.core, base * Transform3D(Basis.from_scale(Vector3(r * CORE_K, maxf(h * CORE_K, 0.01), r * CORE_K)), Vector3.ZERO))
-	if s.body != null:
-		MoundColliders.update(s.body, Vector3(r * SOLID_K.x, h * SOLID_K.y, r * SOLID_K.x), h > SOLID_MIN_M * 0.7)
+		if f.wreck and f.handle < 0:
+			f.handle = _pool.add(_fill_group(f, s.near), f.place)
+	# A heap about to be set down for the first time gets its body then, not twice.
+	if not again and not p.spread and field.heap_settle.is_valid():
+		MoundColliders.update(s.body, Vector3.ONE, false)
+		s.stain.modulate.a = clampf(0.35 + p.left, 0.0, 1.0)
+		return
+	# A copy: it is turned below, and the outline may be asked for again.
+	var hull: PackedVector3Array = p.outline.duplicate() if not p.outline.is_empty() else TrashPiles.hull(p)
+	# The heap's map lies in its cell's frame; the body in the heap's own (the two differ by a turn).
+	var turn: Basis = s.root.global_basis.inverse() * SphereGrid.frame(field.grid.centers[p.cell])
+	for k: int in hull.size():
+		var v: Vector3 = turn * hull[k]
+		hull[k] = Vector3(v.x, v.y + s.tilt.x * v.x + s.tilt.y * v.z + 0.02, v.z)
+	MoundColliders.update(s.body, Vector3(p.reach, p.top, p.reach), not hull.is_empty(), 1.0, hull)
 	s.stain.modulate.a = clampf(0.35 + p.left, 0.0, 1.0)
 
 
@@ -318,7 +250,7 @@ func _fill_group(f: Fill, near: bool) -> int:
 		(func() -> Mesh: return _fill_mesh(f.model, f.look, false)) if near else Callable())
 
 
-## The same meshes the loose junk is drawn with (SphereJunkView), so a heap adds no new art to load.
+## The wreck's mesh, near or far.
 func _fill_mesh(model: String, look: String, near: bool) -> Mesh:
 	var kit: Mesh = JunkLooks.look_mesh(look, 0 if near else 1) if look != "" else null
 	if kit != null:
@@ -328,39 +260,10 @@ func _fill_mesh(model: String, look: String, near: bool) -> Mesh:
 	return JunkLooks.far(JunkFarSingle.single(JunkLod.far_mesh(model, JunkLod.FAR_TRIS[quality])), model)
 
 
-## Unit heap: radius 1, height 1, lumpy, dark. It only closes the gaps between the pieces.
-static func _core_mesh() -> Mesh:
-	var noise := FastNoiseLite.new()
-	noise.seed = 31
-	noise.frequency = 1.7
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var rings: int = 7
-	var segs: int = 18
-	var at := func(ring: int, seg: int) -> Vector3:
-		var dd: float = float(ring) / rings
-		var side := Vector2.from_angle(float(seg % segs) / segs * TAU) * dd
-		var bump: float = noise.get_noise_2d(side.x * 2.0, side.y * 2.0) * 0.28 * (1.0 - dd)
-		return Vector3(side.x, TrashPiles.profile(dd) + bump - (0.06 if ring == rings else 0.0), side.y)
-	for ring: int in rings:
-		for seg: int in segs:
-			var a: Vector3 = at.call(ring, seg)
-			var b: Vector3 = at.call(ring, seg + 1)
-			var c: Vector3 = at.call(ring + 1, seg + 1)
-			var d: Vector3 = at.call(ring + 1, seg)
-			for v: Vector3 in [a, b, c, a, c, d]:
-				st.add_vertex(v)
-	st.index()
-	st.generate_normals()
-	var mesh: ArrayMesh = st.commit()
-	mesh.surface_set_material(0, AssetLib.pbr_material("rubble", 1.3, Color("332c25"), true))
-	return mesh
-
-
 func _stain(p: TrashPiles.Pile, rng: RandomNumberGenerator) -> Decal:
 	_make_stains()
 	var d := Decal.new()
-	var w: float = p.shape.z * 3.1
+	var w: float = maxf(p.reach, 1.0) * 3.1
 	d.size = Vector3(w, 1.4, w)
 	d.rotation.y = rng.randf() * TAU
 	d.texture_albedo = _stain_albedo
@@ -425,8 +328,8 @@ func _process(delta: float) -> void:
 			if _flies.size() <= k:
 				_flies.append(_make_flies())
 			var s: Shown = near[k][1]
-			_flies[k].global_transform = s.root.global_transform.translated_local(Vector3.UP * (s.pile.shape.w * TrashPiles.height_k(s.pile.left) + 0.25))
-			_flies[k].emission_sphere_radius = s.pile.shape.z * 0.6
+			_flies[k].global_transform = s.root.global_transform.translated_local(Vector3.UP * (s.pile.top + 0.25))
+			_flies[k].emission_sphere_radius = maxf(s.pile.reach, 0.5) * 0.6
 			_flies[k].emitting = true
 		elif k < _flies.size():
 			_flies[k].emitting = false

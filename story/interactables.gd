@@ -5,6 +5,7 @@ extends Node
 ## an optional `enabled` Callable. The slice scene asks it first in try_interact/interact_prompt.
 
 var _items: Array[Dictionary] = []
+var _builds: Array[Dictionary] = []  # the entries marked as builds (mark_build)
 
 
 ## Registers an interactable (prompt: String or Callable -> String). Returns the entry so the caller can tweak/remove it later.
@@ -14,6 +15,39 @@ func register(anchor: Node3D, radius: float, prompt_: Variant, on_use: Callable,
 		e.price = price
 	_items.append(e)
 	return e
+
+
+## Marks an entry as a build paid for with E at its own spot (a far base's marked build spots).
+## While it can be paid, its spot keeps E whatever Lumi carries or has at his feet (at_build); it
+## needs a `price`, or `free` (the trash bin).
+func mark_build(e: Dictionary, free: bool = false) -> void:
+	e["build"] = true
+	e["free"] = free
+	_builds.append(e)
+
+
+## Whether Lumi stands at a build spot he can pay for now, and that spot is what E would use:
+## anywhere its "Build here" prompt shows, not only in the middle. A bale beside the spot took E:
+## pick up, put down, pick up, and the build was never bought (as at the outposts, QA-007).
+func at_build(pos: Vector3, up: Vector3) -> bool:
+	var close := false
+	for i: int in range(_builds.size() - 1, -1, -1):
+		var nv: Variant = _builds[i]["node"]
+		if not is_instance_valid(nv):
+			_builds.remove_at(i)
+		elif (nv as Node3D).is_inside_tree() and ((nv as Node3D).global_position - pos).slide(up).length() < float(_builds[i]["r"]):
+			close = true
+	if not close:
+		return false
+	var e: Dictionary = nearest(pos)
+	if not bool(e.get("build", false)):
+		return false
+	if bool(e.get("free", false)):
+		return true
+	if not e.has("price"):
+		return false
+	var bill: Dictionary = (e["price"] as Callable).call()
+	return not bill.is_empty() and GameState.can_afford_all(bill)
 
 
 func unregister(anchor: Node3D) -> void:

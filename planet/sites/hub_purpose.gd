@@ -32,9 +32,10 @@ var planet: String = "verdance"
 var site: int = -1          # the hub Lumi is at (-1: between hubs)
 var card_text: String = ""  # what the card shows now (tests, the clarity log)
 var title_reason: String = ""  # the arrival title's "why we came" line (tests, the walkthrough)
+var jobs: Node  # does the bases' own jobs (chain step "job"): focus() -> Dictionary, use_focus()
 var _t: float = 0.0
 var _lvl_t: float = 0.0
-var _clean_yards := Vector2i.ZERO  # Finished / total once all Verdance yards are awake.
+var _clean_yards := Vector2i.ZERO  # Finished / total once all the planet's yards are awake.
 var _spot: Node3D           # the landmark's interact anchor
 var _beacon: Node3D
 var _way: Waypoint
@@ -251,6 +252,12 @@ func steps(i: int) -> Array:
 			"robot":  # this base's own robots, built at its Bot Bay
 				d["need"] = int(s.get("count", 1))
 				d["have"] = mini(int(crew_summary(i).get("robots", 0)), int(d["need"]))
+			"job":  # work only this base has
+				var count: Vector2i = HubPlan.job_count(i, s)
+				d["id"] = str(s.get("id", ""))
+				d["step"] = s
+				d["have"] = count.x
+				d["need"] = count.y
 			"wake":
 				d["have"] = 1 if HubPlan.woken(i) else 0
 		d["done"] = HubPlan.woken(i) or int(d["have"]) >= int(d["need"])
@@ -289,11 +296,15 @@ func step_text(i: int, d: Dictionary) -> String:
 		"outposts":
 			return tr("Repair an outpost here: %d / %d") % [int(d["have"]), int(d["need"])]
 		"build":
+			if str(d.get("id", "")) == FarYard.BIN:
+				return tr("Build the trash bin on the marked spot.")
 			return tr("Build on the marked spot: %s (%s)") % [FarYard.title(str(d.get("id", "bench"))), Currencies.cost_text(FarYard.cost(planet, str(d.get("id", "bench"))))]
 		"robot":
 			if int(d.get("need", 1)) <= 1:
 				return tr("Build a robot at the Bot Bay")
 			return tr("Build robots at the Bot Bay: %d / %d") % [int(d["have"]), int(d["need"])]
+		"job":
+			return tr(str((d["step"] as Dictionary).get("text", ""))) % [int(d["have"]), int(d["need"])]
 		"wake":
 			if needs_supply_upgrade(i):
 				return tr("Upgrade the rocket, then wake the %s") % HubPlan.landmark_name(planet, i)
@@ -440,7 +451,7 @@ func _update_levels() -> void:
 	# Reuse the level survey, including side towns. Empty regions have zero
 	# share. Only the home region needs an extra count on this three-second tick.
 	_clean_yards = Vector2i.ZERO
-	if planet == "verdance" and awake == entries.size():
+	if awake == entries.size() and PlanetSteps.guided(planet):
 		if sm.region_clean(0) >= 1.0:
 			clean += 1
 		_clean_yards = Vector2i(clean, awake)
@@ -473,7 +484,7 @@ func crew_line(i: int) -> String:
 	if i > 0 and sm != null and i != site and i != sm.nearest and i < sm.built.size() and sm.built[i] != 0 \
 			and HubPlan.woken(i) and str(s.get("delivery", "")) == "":
 		var counts := sm.region_counts(i)
-		var per_min := BaseKeepers.rate(sm.levels[i] if i < sm.levels.size() else 1, n)
+		var per_min := BaseKeepers.rate(sm.levels[i] if i < sm.levels.size() else 1, n) * BaseKeepers.late_pace(sm.planet_id)
 		if counts.x < counts.y and per_min > 0.0:
 			if n == 0:
 				return tr("Cleans by itself · %.1f hexes/min") % per_min
@@ -549,6 +560,12 @@ func hud_lines() -> Dictionary:
 ## else null: the beam stands on it during the "Repair an outpost here" step.
 func outpost_target() -> Variant:
 	return outpost_focus().get("pos", null)
+
+
+## Where the base's own job goes on: {pos, text} and, while a hex is in the way, {hex, have, need}
+## in percent ({} when the base has no such job now, or its spots are still being laid out).
+func job_focus() -> Dictionary:
+	return jobs.call("focus") if is_instance_valid(jobs) and site > 0 else {}
 
 
 ## The crew may have cleared a ruin while Lumi was away. Prefer a repair
@@ -645,8 +662,7 @@ func _refresh() -> void:
 	# the landmark's mark and the woken landmark's glow step back while any beam draws.
 	# A title hides the mission marker. Do not briefly direct Lumi to
 	# the landmark while the first local job is still taking its place.
-	var hud := so.w.get("hud") as HUD
-	var beam_up := (hud and hud.all_held()) or not Waypoint.showing(0.05).is_empty()
+	var beam_up := beacon_waits()
 	_show_beacon(far and not lm.is_empty() and HubPlan.woken(site) and not beam_up, lm)
 	# Reaching a block, lifting a bale or opening the Bay briefly hides
 	# the trail. Keep that pause quiet until the landmark is the next job.
@@ -689,7 +705,7 @@ func _refresh() -> void:
 
 
 func _landmark_due(guided: bool, ready: bool) -> bool:
-	if not guided or planet != "verdance":
+	if not guided or not PlanetSteps.guided(planet):
 		return true
 	return ready and not needs_supply_upgrade(site) and GameState.can_afford_all(HubPlan.wake_cost(planet))
 
@@ -724,6 +740,12 @@ func _card_says_it() -> bool:
 	# departure requirement (15%) during the 10% and 13% missions.
 	# Keep the main goal in charge through hints and price changes.
 	return not def.is_empty() and HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet)
+
+
+## A title or the card's beam is guiding: the woken landmark's glow stays off.
+func beacon_waits() -> bool:
+	var hud := so.w.get("hud") as HUD
+	return (hud and hud.all_held()) or not Waypoint.showing(0.05).is_empty()
 
 
 func _show_beacon(on: bool, lm: Dictionary) -> void:
@@ -1235,6 +1257,8 @@ func _dev_chain(i: int) -> void:
 			HubPlan.state(i)["outposts"] = int(s.get("count", 1))
 		elif str(s["do"]) == "build":
 			FarYard.mark_built(i, str(s.get("id", "bench")))
+		elif str(s["do"]) == "job":
+			HubPlan.finish_job(i, s)
 		elif str(s["do"]) == "robot":
 			var cr: SphereCrew = so.crews.crew if so.crews else null
 			var hc: int = int(sm.sites[i]["cell"])

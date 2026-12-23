@@ -2,10 +2,12 @@ class_name RobotVisual
 extends Node3D
 ## Helper-robot models. Three body types (scoopie, haul bug, skimmer; planters, waterers and
 ## multibots are scoopie bodies with a job kit), four looks by tier:
-##   salvage  (Mk I)  worn through: chipped faded paint, a cover missing, a patch plate, a dim amber glow.
-##   restored (Mk II) repainted, all covers on, ear rings lit.
+##   salvage  (Mk I)  junk: rust through the paint, bare iron panels and tool, a patch plate, a bent
+##                    antenna, weak lights.
+##   restored (Mk II) patched up: panels and tool painted again, still chipped and stained.
 ##   modern   (Mk III) clean lacquer, light strips, lit hubs.
-##   hover    (Mk IV) hover pods instead of wheels.
+##   hover    (Mk IV) the full design: spotless, hover pods instead of wheels.
+## The paint colour is the kind's own at every level; only the Locker changes it (RobotDesign).
 ## [art6] Scoopie and Haul Bug are Blender-built (art/models/robots) in Lumi's family: a pale
 ## shell with the type's own accent colour (Scoopie yellow, Haul Bug orange), dark mechanics, a
 ## visor with two eyes and a glow ring that lights the ground. The Skimmer is still procedural.
@@ -80,6 +82,8 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 	theme_id = RobotDesign.theme_for(type_id)
 	if preview_theme != "@worn" and RobotDesign.theme_unlocked(preview_theme):
 		theme_id = preview_theme
+	if look == "salvage":  # garbage can't be painted: a design waits for the first upgrade
+		theme_id = ""
 	_theme = PatchModel.VARIANTS.get(theme_id, {})
 	hover = look == "hover"
 	floats = type_id == "skimmer" or PlanetRobots.floats(type_id)
@@ -125,6 +129,10 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 	if _kind != null:
 		_kind.call("build", self)
 		RobotFarProxy.build(self)  # [planets] one cheap mesh from FAR_M on, as the workers
+		_load_wparts()
+		if _wparts.has("%s_scrap_%s" % [type_id, look]):  # a Mk I of the later planets
+			_wpart(_body, type_id + "_scrap")
+			_wpart(_head, type_id + "_headpatch", Vector3.ZERO, false)
 		if type_id == "skimmer":
 			_kind.call("fittings", self)
 	elif base_type == "skimmer":
@@ -136,6 +144,10 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 		var kit: String = "drip_" + look if type_id == "drip" else type_id
 		_pair_mids(_body.find_children("*", "MeshInstance3D", true, false).filter(func(n: Node) -> bool: return not _near.has(n)),
 			(MID_KITS[kit] as Array).map(func(p: String) -> String: return kit + "_" + p))
+		for part: Array in _mid_parts:  # an upgrade level's own version of a fitting, as _part_at()
+			var own: String = "%s_%s" % [part[1], look]
+			if str(part[1]).begins_with(kit) and _wparts.has(own):
+				(part[0] as MeshInstance3D).mesh = _wparts[own]
 		for n: Node in _body.find_children("*", "GeometryInstance3D", true, false):
 			var g: GeometryInstance3D = n
 			if g.visibility_range_end <= 0.0:  # the far mesh stands in for the kit too
@@ -188,7 +200,7 @@ func _job_kit(t: String) -> void:
 		"seedling":
 			# [r3] A pale seed hopper behind the big head, a seedling sprouting from its lit rim (it
 			# shows over the head from the front), and the seed chute down the side to the front.
-			var pale_c: Color = (WORKER_PAINT["seedling"][look] as Array)[1]
+			var pale_c: Color = (WORKER_PAINT["seedling"]["body"] as Array)[1]
 			@warning_ignore("incompatible_ternary")
 			var pale: Material = _gloss(pale_c, 0.3) if shiny else _worn(pale_c, 0.8, 0.35)
 			var leaf_m: Material = _gloss(Color(0.42, 0.7, 0.26), 0.45, 0.0, 0.2)
@@ -211,9 +223,9 @@ func _job_kit(t: String) -> void:
 			for x: float in [-0.13, 0.13]:
 				_mi(_body, ProcMesh.cyl(0.015, 0.015, 0.22, 6), rack, rk + Vector3(x, -0.11, 0))
 			_mi(_body, _rbox(Vector3(0.6, 0.035, 0.2), 0.012, 2), rack, rk + Vector3(0, 0.0, 0))
-			_mi(_body, ProcMesh.cyl(0.055, 0.055, 0.18, 10), _worn((WORKER_PAINT["seedling"]["restored"] as Array)[0], 0.8, 0.4), rk + Vector3(-0.22, 0.11, 0))
-			_mi(_body, ProcMesh.capsule(0.055, 0.2), _worn((WORKER_PAINT["drip"]["restored"] as Array)[0], 0.8, 0.4), rk + Vector3(0.0, 0.075, 0), Vector3(0, 0, 90))
-			_mi(_body, _rbox(Vector3(0.11, 0.04, 0.13), 0.012, 2), _worn((WORKER_PAINT["scoopie"]["restored"] as Array)[0], 0.8, 0.4), rk + Vector3(0.22, 0.04, 0))
+			_mi(_body, ProcMesh.cyl(0.055, 0.055, 0.18, 10), _worn((WORKER_PAINT["seedling"]["body"] as Array)[0], 0.8, 0.4), rk + Vector3(-0.22, 0.11, 0))
+			_mi(_body, ProcMesh.capsule(0.055, 0.2), _worn((WORKER_PAINT["drip"]["body"] as Array)[0], 0.8, 0.4), rk + Vector3(0.0, 0.075, 0), Vector3(0, 0, 90))
+			_mi(_body, _rbox(Vector3(0.11, 0.04, 0.13), 0.012, 2), _worn((WORKER_PAINT["scoopie"]["body"] as Array)[0], 0.8, 0.4), rk + Vector3(0.22, 0.04, 0))
 			_mi(_body, ProcMesh.box(Vector3(0.56, 0.012, 0.012)), _glow((WORKER_PAINT["multibot"]["eye"] as Color), 1.0), rk + Vector3(0, 0.0, 0.104))
 			_stencil(_body, "MULTI", rk + Vector3(0, -0.035, 0.105), Vector3.ZERO, 24)
 
@@ -227,8 +239,8 @@ func _drip_kit(top: Vector3) -> void:
 	# [r3] The water glows the Drip's own pale blue (its eyes), never cyan; tanks and drums are
 	# pale against the blue body; nozzles sit clear of the big head.
 	var water: Color = WORKER_PAINT["drip"]["eye"]
-	var pale: Color = (WORKER_PAINT["drip"][look] as Array)[1]
-	var blue: Color = (WORKER_PAINT["drip"][look] as Array)[0]
+	var pale: Color = (WORKER_PAINT["drip"]["body"] as Array)[1]
+	var blue: Color = (WORKER_PAINT["drip"]["body"] as Array)[0]
 	match look:
 		"salvage":
 			var drum: Material = _worn(pale, 0.85, 0.2, 0.6)
@@ -499,7 +511,8 @@ const WORKERS_PATH := "res://art/models/robots/workers.glb"
 ## 39 and 40): bare metal wears the file's own "Forge" material, the rest the slots above.
 const CREW_PATHS: Array[String] = ["res://assets/helpers/scoopie.glb", "res://assets/helpers/haulbug.glb",
 	"res://assets/helpers/seedling.glb", "res://assets/helpers/drip.glb", "res://assets/helpers/finder.glb",
-	"res://assets/helpers/multibot.glb", "res://assets/helpers/skimmer.glb"]
+	"res://assets/helpers/multibot.glb", "res://assets/helpers/skimmer.glb",
+	"res://assets/helpers/worker_junk.glb"]  # the Mk I scrap: art/models/robots/build_robot_junk.py
 const HERO_PAINT := preload("res://art/shaders/hero_paint.gdshader")
 const WORKER_FAR := preload("res://art/shaders/worker_far.gdshader")
 const WORKER_TOOL := preload("res://robots/worker_tool.gdshader")
@@ -512,7 +525,7 @@ const FAR_M: float = 34.0
 const MID_PATHS: Array[String] = ["res://assets/helpers/worker_faces_mid.glb", "res://assets/helpers/worker_eyes_mid.glb",
 	"res://assets/helpers/scoopie_mid.glb", "res://assets/helpers/haulbug_mid.glb", "res://assets/helpers/seedling_mid.glb",
 	"res://assets/helpers/drip_mid.glb", "res://assets/helpers/finder_mid.glb", "res://assets/helpers/multibot_mid.glb",
-	"res://assets/helpers/skimmer_mid.glb"]
+	"res://assets/helpers/skimmer_mid.glb", "res://assets/helpers/worker_junk_mid.glb"]
 ## The job kits' parts in the order _job_kit() makes them.
 const MID_KITS := {
 	"seedling": ["drum", "rim", "lid", "stem", "leaf_l", "leaf_r", "chute"],
@@ -525,15 +538,18 @@ const MID_KITS := {
 }
 static var _mids: Dictionary = {}  # part name -> middle mesh
 static var _mids_read: int = 0     # how many of MID_PATHS are in _mids
-## [r3] Wear per look. "amber": how far the type's eye glow leans to a dim old amber (the worn
-## Mk I), "eye" / "ring": glow energy of the eyes and of the ring and ear rings.
+## Wear per look: a worker starts as salvage and each upgrade repairs it (Lucas, 22 Dec: "all bots
+## start out as old garbage design and as we upgrade them they get the better looking design").
+## Only wear and light strength differ. The colour is the kind's own from Mk II on (WORKER_PAINT); a Mk I is scrap().
+## "eye" / "ring": glow energy of the eyes and of the ring and ear rings.
 const WORKER_LOOKS := {
-	"salvage": {"cover": 0.74, "rust": 0.75, "grime": 0.9, "dust": 0.65, "specks": 1.0, "edge": 0.9, "coat": 0.0, "amber": 0.35, "eye": 1.05, "ring": 1.2},
-	"restored": {"cover": 0.88, "rust": 0.35, "grime": 0.6, "dust": 0.45, "specks": 0.8, "edge": 0.65, "coat": 0.25, "amber": 0.0, "eye": 1.15, "ring": 1.8},
-	"modern": {"cover": 0.94, "rust": 0.15, "grime": 0.4, "dust": 0.3, "specks": 0.5, "edge": 0.45, "coat": 0.7, "amber": 0.0, "eye": 1.2, "ring": 2.2},
-	"hover": {"cover": 0.96, "rust": 0.1, "grime": 0.35, "dust": 0.25, "specks": 0.4, "edge": 0.4, "coat": 0.8, "amber": 0.0, "eye": 1.25, "ring": 2.5},
+	"salvage": {"cover": 0.62, "rust": 1.0, "grime": 1.0, "dust": 0.9, "specks": 1.0, "edge": 1.0, "coat": 0.0, "eye": 0.8, "ring": 0.6},
+	"restored": {"cover": 0.66, "rust": 0.6, "grime": 0.8, "dust": 0.55, "specks": 1.0, "edge": 1.0, "coat": 0.1, "eye": 1.05, "ring": 1.4},
+	"modern": {"cover": 0.93, "rust": 0.12, "grime": 0.35, "dust": 0.2, "specks": 0.4, "edge": 0.4, "coat": 0.7, "eye": 1.2, "ring": 2.2},
+	"hover": {"cover": 0.99, "rust": 0.0, "grime": 0.15, "dust": 0.08, "specks": 0.08, "edge": 0.15, "coat": 1.0, "eye": 1.25, "ring": 2.5},
 }
-## [r3] The owner's look: [role colour, second colour] per type and look. The role colour paints
+## [r3] The owner's look: "body" is [role colour, second colour], the same from Mk II on
+## until the player picks a design for the kind in the Locker (RobotDesign). The role colour paints
 ## most of the body and the head (Scoopie warm yellow, Haul Bug orange, Seedling leaf green, Drip
 ## water blue, Multibot graphite); the second paints the panels and trim (the old pale shell;
 ## Multibot's muted violet). "eye": the
@@ -541,21 +557,11 @@ const WORKER_LOOKS := {
 ## booms, bucket, fork and clamps (Multibot's muted violet), else a deeper role colour.
 ## Seedling, Drip and Multibot are Scoopie bodies in their own paint (by type id, else the base).
 const WORKER_PAINT := {
-	"scoopie": {"salvage": [Color(0.84, 0.65, 0.19), Color(0.74, 0.7, 0.6)], "restored": [Color(0.93, 0.68, 0.13), Color(0.86, 0.83, 0.74)],
-		"modern": [Color(0.98, 0.72, 0.14), Color(0.92, 0.91, 0.88)], "hover": [Color(1.0, 0.76, 0.2), Color(0.95, 0.94, 0.92)],
-		"eye": Color(1.0, 0.74, 0.28), "ring": Color(1.0, 0.7, 0.3)},
-	"haulbug": {"salvage": [Color(0.8, 0.33, 0.12), Color(0.73, 0.69, 0.61)], "restored": [Color(0.92, 0.4, 0.12), Color(0.86, 0.83, 0.76)],
-		"modern": [Color(0.97, 0.43, 0.15), Color(0.92, 0.91, 0.88)], "hover": [Color(1.0, 0.47, 0.18), Color(0.95, 0.94, 0.92)],
-		"eye": Color(1.0, 0.55, 0.2), "ring": Color(1.0, 0.58, 0.26)},
-	"seedling": {"salvage": [Color(0.4, 0.5, 0.25), Color(0.74, 0.7, 0.6)], "restored": [Color(0.4, 0.6, 0.27), Color(0.86, 0.83, 0.74)],
-		"modern": [Color(0.43, 0.65, 0.3), Color(0.92, 0.91, 0.88)], "hover": [Color(0.47, 0.69, 0.33), Color(0.95, 0.94, 0.92)],
-		"eye": Color(0.62, 1.0, 0.45), "ring": Color(0.85, 0.9, 0.42)},
-	"drip": {"salvage": [Color(0.33, 0.47, 0.62), Color(0.74, 0.7, 0.6)], "restored": [Color(0.35, 0.53, 0.74), Color(0.86, 0.83, 0.74)],
-		"modern": [Color(0.38, 0.57, 0.79), Color(0.92, 0.91, 0.88)], "hover": [Color(0.42, 0.61, 0.83), Color(0.95, 0.94, 0.92)],
-		"eye": Color(0.66, 0.82, 1.0), "ring": Color(0.9, 0.82, 0.62)},
-	"multibot": {"salvage": [Color(0.34, 0.35, 0.39), Color(0.5, 0.43, 0.58)], "restored": [Color(0.38, 0.39, 0.44), Color(0.56, 0.47, 0.68)],
-		"modern": [Color(0.4, 0.41, 0.46), Color(0.6, 0.51, 0.72)], "hover": [Color(0.42, 0.43, 0.48), Color(0.63, 0.54, 0.75)],
-		"worked": Color(0.52, 0.41, 0.68), "eye": Color(0.8, 0.7, 1.0), "ring": Color(0.95, 0.75, 0.55)},
+	"scoopie": {"body": [Color(0.95, 0.69, 0.13), Color(0.88, 0.86, 0.8)], "eye": Color(1.0, 0.74, 0.28), "ring": Color(1.0, 0.7, 0.3)},
+	"haulbug": {"body": [Color(0.94, 0.41, 0.13), Color(0.88, 0.86, 0.8)], "eye": Color(1.0, 0.55, 0.2), "ring": Color(1.0, 0.58, 0.26)},
+	"seedling": {"body": [Color(0.41, 0.62, 0.28), Color(0.88, 0.86, 0.8)], "eye": Color(0.62, 1.0, 0.45), "ring": Color(0.85, 0.9, 0.42)},
+	"drip": {"body": [Color(0.36, 0.55, 0.76), Color(0.88, 0.86, 0.8)], "eye": Color(0.66, 0.82, 1.0), "ring": Color(0.9, 0.82, 0.62)},
+	"multibot": {"body": [Color(0.39, 0.4, 0.45), Color(0.58, 0.49, 0.7)], "worked": Color(0.52, 0.41, 0.68), "eye": Color(0.8, 0.7, 1.0), "ring": Color(0.95, 0.75, 0.55)},
 }
 ## [a1] A second paint scheme for the owner to compare, OFF by default: the Settler livery of
 ## docs/ART_DIRECTION.md (the machines the Settlers left share Lumi's warm white shell and wear;
@@ -564,6 +570,14 @@ const WORKER_PAINT := {
 ## builds it for a render. Faces, eyes and lights are the same in both.
 const SETTLER_LIVERY: bool = false
 const SETTLER_SHELL := {"salvage": Color(0.74, 0.7, 0.6), "restored": Color(0.83, 0.8, 0.73), "modern": Color(0.85, 0.82, 0.765), "hover": Color(0.85, 0.82, 0.765)}
+
+
+static func scrap(role: Color) -> Color:
+	return SCRAP.lerp(role, 0.22)
+
+
+static func scrap_head(p_type: String) -> Color:
+	return SCRAP_HEADS[posmod(Economy.robot_order.find(p_type), SCRAP_HEADS.size())]
 
 
 static func settler_livery() -> bool:
@@ -579,6 +593,19 @@ const HB := {"head": Vector3(0, 0.56, -0.4), "eyes": Vector3(0, 0.669, -0.522), 
 	"fork": Vector3(0, 0.2, -0.6), "meter": Vector3(-0.24, 0.605, -0.005), "bed": Vector3(0, 0.335, 0.3), "wheel_r": 0.13,
 	"wheels": [Vector3(-0.4, 0.13, -0.36), Vector3(0.4, 0.13, -0.36), Vector3(-0.4, 0.13, 0.08), Vector3(0.4, 0.13, 0.08), Vector3(-0.4, 0.13, 0.5), Vector3(0.4, 0.13, 0.5)],
 	"pods": [Vector3(-0.33, 0.1, -0.3), Vector3(0.33, 0.1, -0.3), Vector3(-0.33, 0.1, 0.14), Vector3(0.33, 0.1, 0.14), Vector3(-0.33, 0.1, 0.52), Vector3(0.33, 0.1, 0.52)]}
+## A Mk I's bare panels, and its scoop, arms and forks.
+const IRON := Color(0.36, 0.31, 0.27)
+## Garbage has no colour of its own kind yet (Lucas, 23 Dec: "their trashy design cant be colored"):
+## the shell is bare scrap with a ghost of the old paint, the head comes off another machine. The
+## Locker's colours show from Mk II on. Kinds are told apart by shape, tools and eyes.
+const SCRAP := Color(0.43, 0.35, 0.28)
+const SCRAP_HEADS: Array[Color] = [Color(0.6, 0.56, 0.46), Color(0.33, 0.42, 0.4), Color(0.5, 0.33, 0.24), Color(0.44, 0.45, 0.36), Color(0.42, 0.44, 0.47)]
+const ODD_WHEEL: int = 1  # the front right one
+const BENT: float = 0.6  # how far its antenna leans (rad)
+const IRON_TOOL := Color(0.31, 0.2, 0.14)
+
+## How much of its paint reads as rust in the distance, where chips are too small to draw.
+const FAR_RUST := {"salvage": 0.38, "restored": 0.1, "modern": 0.0, "hover": 0.0}
 const CLAMP_OPEN: float = -0.5
 const CLAMP_SHUT: float = 0.16
 const HAUL_FULL: int = 6
@@ -719,7 +746,8 @@ func show_middle(on: bool) -> void:
 			continue
 		if on:
 			part[2] = mi.mesh
-			mi.mesh = _mids[part[1]]
+			var own: String = "%s_%s" % [part[1], look]  # as _part_at()
+			mi.mesh = _mids[own if _mids.has(own) else part[1]]
 		else:
 			mi.mesh = part[2]
 	PlanetRobots.eye_detail(self, _mids if on else {})
@@ -740,6 +768,9 @@ static func load_next_mid() -> void:
 	if _mids_read >= MID_PATHS.size() or _wparts.is_empty():
 		return
 	var path: String = MID_PATHS[_mids_read]
+	if not BuildBudget.threads_ok():
+		_keep_mids(load(path) as PackedScene)
+		return
 	match ResourceLoader.load_threaded_get_status(path):
 		ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			return
@@ -836,16 +867,38 @@ static func _far_ring_eyes(mesh: Mesh) -> Mesh:
 	return ProcMesh.merge(parts)
 
 
+## Behind the loading screen: every robot's parts, a file at a time. The first robot out of the Bot Bay
+## read all of them in its own frame.
+static func fetch_parts() -> void:
+	for path: String in [WORKERS_PATH] + CREW_PATHS:
+		if not _part_files.has(path):
+			var held: Resource = await BuildBudget.fetch(path)
+			_load_file(path)
+			held = null
+			await BuildBudget.check("robot parts")
+
+
+static var _part_files: Dictionary = {}  # path -> read
+
+
+## Read in one order: a crew file's parts lie over the ones of the same name in WORKERS_PATH.
+static func _load_file(path: String) -> void:
+	if _part_files.has(path):
+		return
+	_part_files[path] = true
+	var inst: Node = (load(path) as PackedScene).instantiate()
+	for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		var part: String = str(mi.name)
+		_wparts[part] = _far_ring_eyes(mi.mesh) if part.contains("_far") and part.left(3) in ["sc_", "hb_"] else mi.mesh
+	inst.free()
+
+
 static func _load_wparts() -> void:
-	if not _wparts.is_empty():
+	if _lamp_mat != null:
 		return
 	for path: String in [WORKERS_PATH] + CREW_PATHS:
-		var inst: Node = (load(path) as PackedScene).instantiate()
-		for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
-			var mi: MeshInstance3D = n
-			var part: String = str(mi.name)
-			_wparts[part] = _far_ring_eyes(mi.mesh) if part.contains("_far") and part.left(3) in ["sc_", "hb_"] else mi.mesh
-		inst.free()
+		_load_file(path)
 	# Fixed lamps (headlights, tail lights): their colour is in the vertex colours.
 	_lamp_mat = StandardMaterial3D.new()
 	_lamp_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -907,13 +960,14 @@ func _hero(c: Color, seed_: float, lk: Dictionary, metal: float = 0.0, rough: fl
 	m.set_shader_parameter("dust", float(lk["dust"]))
 	m.set_shader_parameter("specks", float(lk["specks"]))
 	m.set_shader_parameter("edge_wear", float(lk["edge"]))
+	m.set_shader_parameter("rust_stain", minf(float(lk["rust"]) * 1.2, 1.0))
 	m.set_shader_parameter("metallic_bare", 0.3)
 	m.set_shader_parameter("rim_strength", 0.06)
 	m.set_shader_parameter("fade", 0.3 if look == "salvage" else 0.05)
 	m.set_shader_parameter("sun_dir", _sun_dir)
 	if type_id in ["scoopie", "haulbug"]:
 		# Keep the job colour broad across a worn shell, with light catching the lip of each cover.
-		m.set_shader_parameter("stain", 0.42)
+		m.set_shader_parameter("stain", lerpf(0.3, 0.6, float(lk["rust"])))
 		m.set_shader_parameter("rim_strength", 0.13)
 	_paint_mats.append(m)
 	return m
@@ -929,11 +983,18 @@ func _tool_finish(c: Color, lk: Dictionary) -> ShaderMaterial:
 	return mat
 
 
+## An upgrade level may have its own version of a part: "sc_bucket_salvage" stands in for "sc_bucket"
+## on a Mk I. A crew file only has to hold the part under that name.
+func _part_at(part: String) -> String:
+	var own: String = part + "_" + look
+	return own if _wparts.has(own) else part
+
+
 ## A glb part as a MeshInstance3D under `parent`, at `pos`, with this robot's materials on its
 ## surfaces (by surface material name).
 func _wpart(parent: Node3D, part: String, pos: Vector3 = Vector3.ZERO, shadow: bool = true) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
-	mi.mesh = _wparts[part]
+	mi.mesh = _wparts[_part_at(part)]
 	mi.position = pos
 	for i: int in mi.mesh.get_surface_count():
 		var src: Material = mi.mesh.surface_get_material(i)
@@ -968,9 +1029,9 @@ func _build_worker(base_type: String) -> void:
 	var lk: Dictionary = WORKER_LOOKS[look]
 	# [r3] Paint by type (Seedling, Drip, Multibot have their own), else the base body's.
 	var paint: Dictionary = WORKER_PAINT[type_id] if WORKER_PAINT.has(type_id) else WORKER_PAINT[base_type]
-	var cols: Array = paint[look]
-	var eye_c: Color = (paint["eye"] as Color).lerp(AMBER, float(lk["amber"]))
-	var glow: Color = (paint["ring"] as Color).lerp(AMBER, float(lk["amber"]))
+	var cols: Array = paint["body"]
+	var eye_c: Color = paint["eye"]
+	var glow: Color = paint["ring"]
 	var lit: bool = look in ["modern", "hover"]
 	_ring_mat = _glow(glow, float(lk["ring"]))
 	_beacon_mat = Mats.lamp(AMBER, 1.5)
@@ -992,9 +1053,15 @@ func _build_worker(base_type: String) -> void:
 		role = SETTLER_SHELL[look]
 		second = band
 		worked_c = band.darkened(0.06)
+	# A Mk I has no paint left on its panels and tool: bare rusty iron, whatever the kind's colour.
+	var junk: bool = look == "salvage"
+	var panel: Color = IRON if junk else second
+	var tool_c: Color = IRON_TOOL if junk else worked_c
+	if junk:
+		role = scrap(role)
 	_mats = {
 		"paint": _hero(role, 3.0, lk, 0.0, 0.36),
-		"accent": _hero(second, 11.0, lk, 0.0, 0.38, -0.02),
+		"accent": _hero(panel, 11.0, lk, 0.0, 0.38, -0.02),
 		"trim": _hero(Color(0.16, 0.17, 0.19), 7.0, lk, 0.35, 0.42, 0.05),
 		"dark": _hero(Color(0.1, 0.105, 0.115), 5.0, lk, 0.85, 0.3, 0.1),
 		"steel": Mats.metal("steel"),
@@ -1002,12 +1069,12 @@ func _build_worker(base_type: String) -> void:
 		"lamp": _lamp_mat,
 		"glow": _glow(glow, 2.6),
 	}
-	theme_paint(_mats["paint"], _mats["accent"])
-	var worked: ShaderMaterial = _tool_finish(worked_c, lk) if type_id == "haulbug" else _hero(worked_c, 13.0, lk, 0.0, 0.4, -0.04)
+	theme_paint(_mats["paint"], null if junk else _mats["accent"])
+	var worked: ShaderMaterial = _tool_finish(tool_c, lk) if type_id == "haulbug" else _hero(tool_c, 13.0, lk, 0.0, 0.4, -0.04)
 	if type_id == "scoopie":
-		_mats["bucket"] = _tool_finish(worked_c, lk)
+		_mats["bucket"] = _tool_finish(tool_c, lk)
 	elif base_type == "scoopie":
-		_mats["bucket"] = _hero(worked_c.darkened(0.06), 17.0, lk, 0.1, 0.4, -0.08)
+		_mats["bucket"] = _hero(tool_c.darkened(0.06), 17.0, lk, 0.1, 0.4, -0.08)
 		(_mats["bucket"] as ShaderMaterial).set_shader_parameter("edge_wear", 1.0)
 	# The mechanics chip to dark steel, not to the shell's warm primer, and rust less.
 	for key: String in ["trim", "dark"]:
@@ -1027,7 +1094,9 @@ func _build_worker(base_type: String) -> void:
 		for p: Vector3 in a["wheels"]:
 			var w := _node(_base, p)
 			w.set_meta("r", float(a["wheel_r"]))
-			_wpart(w, pre + "tyre", Vector3.ZERO, false)
+			# A Mk I has one wheel off something else.
+			var odd: bool = _wheels.size() == ODD_WHEEL and _wparts.has(pre + "tyre_odd_" + look)
+			_wpart(w, pre + ("tyre_odd" if odd else "tyre"), Vector3.ZERO, false)
 			if lit:
 				_wpart(w, pre + "hub_glow", Vector3.ZERO, false)
 			_wheels.append(w)
@@ -1040,7 +1109,7 @@ func _build_worker(base_type: String) -> void:
 	# [r3] Two-tone: the body's trim panels in the second (pale) colour over the role colour.
 	var dark_trim: Material = _mats["trim"]
 	# (Settler livery: the panels stay shell white, so the band plates are the one colour.)
-	_mats["trim"] = _hero((role if settler_livery() else second).darkened(0.04), 19.0, lk, 0.0, 0.4, -0.02)
+	_mats["trim"] = _hero((role if settler_livery() else panel).darkened(0.04), 19.0, lk, 0.0, 0.4, -0.02)
 	_wpart(_body, _shell_part(pre))
 	_mats["trim"] = dark_trim
 	_wpart(_body, pre + "lamps", Vector3.ZERO, false)
@@ -1053,6 +1122,8 @@ func _build_worker(base_type: String) -> void:
 		_wpart(_body, pre + "patch")
 		_wpart(_body, pre + "guts", Vector3.ZERO, false)
 		_mats["accent"] = own
+	elif look == "restored":
+		_wpart(_body, pre + "patch")  # mended, not replaced
 	_wpart(_body, pre + "ring", Vector3.ZERO, false).set_surface_override_material(0, _ring_mat)
 	_wpart(_body, pre + "status", Vector3.ZERO, false).set_surface_override_material(0, _status_mat)
 	# [r3] Head: the family face (PlanetRobots.face: a big round shell in the role colour, a dark
@@ -1081,13 +1152,15 @@ func _build_worker(base_type: String) -> void:
 	_near.append(neck)
 	_mid_parts.append([neck, "r3_neck", null])
 	var head_at := Vector3(0, 0.175, -0.01) if sc else Vector3(0, 0.17, -0.02)
-	var helmet := _hero(role, 29.0, lk, float(_theme.get("metal", 0.0)), 0.34, 0.02)
+	var helmet := _hero(scrap_head(type_id) if junk else role, 29.0, lk, float(_theme.get("metal", 0.0)), 0.34, 0.02)
 	helmet.set_shader_parameter("moss", float(_theme.get("moss", 0.0)))
 	var face: Node3D = PlanetRobots.face(self, _head, head_at, hw, helmet, _mats["trim"], eye_c,
 		{"antenna": false, "squash": squash, "energy": float(lk["eye"])})
 	_head = face.get_parent()
 	if type_id in ["scoopie", "haulbug"]:  # the job variants carry their fittings on the body
 		_wpart(_head, pre + "guard", Vector3.ZERO, false)
+	elif _wparts.has(pre + "headpatch_" + look):
+		_wpart(_head, pre + "headpatch", Vector3.ZERO, false)
 	var vcol := func(m: Mesh, key: String) -> Mesh:
 		if not _wparts.has(key):
 			var arr: Array = m.surface_get_arrays(0)
@@ -1212,9 +1285,11 @@ func _build_worker(base_type: String) -> void:
 	_far_mat.shader = WORKER_FAR
 	# [r3] Far away the shell and the worked parts (the far mesh's "accent": booms, bucket, fork)
 	# are both the role colour, so a robot is told by its colour across the field.
-	_far_mat.set_shader_parameter("paint", role)
-	_far_mat.set_shader_parameter("accent", role.darkened(0.12))
-	_far_mat.set_shader_parameter("kit", second)
+	# A Mk I is rust and scrap out there too.
+	var stain: float = FAR_RUST[look]
+	_far_mat.set_shader_parameter("paint", role.lerp(IRON_TOOL, stain))
+	_far_mat.set_shader_parameter("accent", tool_c if junk else role.darkened(0.12))
+	_far_mat.set_shader_parameter("kit", second.lerp(IRON_TOOL, stain))
 	_far_mat.set_shader_parameter("glow", glow)
 	_far.material_override = _far_mat
 	_far.visibility_range_begin = FAR_M
@@ -1714,12 +1789,12 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 	if _antenna != null:
 		# Fold the tall whip under the passing bucket, then let it stand up again.
 		var fold: float = smoothstep(0.4, 1.2, _arm_a) * 1.15 if loader else 0.0
-		_antenna.rotation = Vector3(fold + _whip + cos(_t * 5.3) * 0.02, 0, _roll * 2.0 + sin(_t * 7.0) * 0.02 * minf(speed, 1.5))
+		_antenna.rotation = Vector3(fold + _whip + cos(_t * 5.3) * 0.02, 0, (BENT if look == "salvage" else 0.0) + _roll * 2.0 + sin(_t * 7.0) * 0.02 * minf(speed, 1.5))
 	for i: int in _feelers.size():
 		var spread: float = _qk_env(_lift_time, 0.0, 0.16, 0.55, 0.86) * 0.35 if lifting else 0.0
 		var side: float = -1.0 if i == 0 else 1.0
 		var sweep: float = sin(_t * 1.1 + i * 2.0) * 0.06 - spread
-		_feelers[i].rotation = Vector3(_whip * 0.9 + sin(_t * 1.7 + i * 1.3 + _seed) * 0.05, 0, _roll * 2.0 + side * sweep)
+		_feelers[i].rotation = Vector3(_whip * 0.9 + sin(_t * 1.7 + i * 1.3 + _seed) * 0.05, 0, (BENT if look == "salvage" and i == 0 else 0.0) + _roll * 2.0 + side * sweep)
 	# Lights: eyes blink and brighten at work; the ring breathes; the status light tells the job.
 	if _eye != null and _eye_mat != null:
 		var cyc: float = fmod(_t + _blink_phase, 4.2)

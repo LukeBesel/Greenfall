@@ -402,6 +402,7 @@ const TITLE_LINES: int = 2
 
 
 func set_title(t: String) -> void:
+	t = t.replace("Mk ", "Mk\u00a0")  # "Mk V" never breaks over two lines
 	if t != _title.text:
 		_title.text = t
 		_fit_key = ""
@@ -434,8 +435,9 @@ func _yard_sale_hint() -> String:
 	if not is_instance_valid(scale) or not scale.is_visible_in_tree() or not scale.is_physics_processing():
 		return ""
 	if Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0 and HexSalvage.per_hex() > 0.0:
-		return tr("Clean new hexes for Parts. Sell bales for cubes.")
-	return tr("Sell bales at the scale for cubes.")
+		return tr("Clean new hexes for Parts. Sell bales for cubes.") if Currencies.local_is_cubes() \
+			else tr("Clean new hexes for Parts.") + " " + Objectives.sell_tip()
+	return Objectives.sell_tip()
 
 
 ## The first crew can reach the bridge controls while Lumi is saving for
@@ -543,14 +545,16 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		var preview := _bridge_preview()
 		if not preview.is_empty():
 			t[1] += "\n" + preview
-	elif def.get("id") in ["base_4", "rocket_tier_3", "base_5"] and def.has("_goal") and PlanetSteps.planet() == "verdance":
+	elif (def.get("id") in ["base_4", "rocket_tier_3", "base_5"] and def.has("_goal") and PlanetSteps.planet() == "verdance") or Objectives.base_bill(def):
 		if not big and not _price.is_empty():
-			t[1] = _yard_sale_hint()
+			var sale := _yard_sale_hint()
+			if sale != "" or not def.has("_planet"):  # another planet's step keeps its own line at home
+				t[1] = sale
 		elif not big and not pr.is_empty():
 			# A funded route upgrade used to show the reward where the
 			# player had just been reading the price. Keep the two separate.
 			offer = tr("Workbench")
-			var directions := t[1].get_slice("\n", 0) + "\n" if t[1].contains("\n") else ""
+			var directions := t[1].get_slice("\n", 0) + "\n" if t[1].contains("\n") or (def.has("_planet") and t[1] != "") else ""
 			t[1] = directions + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
 			if was_saving:
 				_step_t = 0.0  # Crew income can finish the bill during a transmission.
@@ -564,7 +568,9 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		# Carry the flight bill through the walk to the rocket. Expanded
 		# Goals still shows the completion bonus.
 		offer = tr("Cost")
-		t[1] = t[1].get_slice("\n", 0) + "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
+		var meanwhile := str(def.get("_meanwhile", ""))
+		t[1] = t[1].get_slice("\n", 0) + ("\n" + Objectives.glyphs(meanwhile) if meanwhile != "" else "") \
+			+ "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
 	elif not big and not brief and pr.is_empty() and job.has("upgrade_cost"):
 		pr = job.upgrade_cost
 		offer = tr("Cost")

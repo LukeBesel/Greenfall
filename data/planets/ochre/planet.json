@@ -1,6 +1,7 @@
 {
   "climate": {"module": "air_conditioner", "exposure_s": 52, "night_heat": 0.0},
-  "globe": {"radius": 0.85, "frequency": 109, "hub_count": 8},
+  "mix": {"water_fraction": 0.08, "city_count": 20, "frost_lat": 0.96, "dust_m": 0.15, "dust_lat": 0.9, "marsh_m": 0.8},
+  "globe": {"seed": 51207, "radius": 0.85, "frequency": 109, "hub_count": 8},
   "id": "ochre",
   "name": "Ochre",
   "world_type": "desert",
@@ -84,6 +85,7 @@
   "_doc_hubs": "[planet-ochre] Ochre's eight bases (thread 'Make Ochre worth the trip'). Each names its own prefab from sites.list; 'variant' is read by OchreSites through the per-hub opts. The landmark is part of the prefab (OchreSites sets the site's 'landmark' meta for HubPurpose; the kit ones are HubLandmarks windpump, smokestack, radio_mast in data/landmarks.json planets.ochre colours), so no landmark.kind. The story: power from the sun mirrors and the wind pump, fuel from the parked haul truck OH-7 (data/story_arc.json ochre).",
   "look": {
     "ground": {
+      "far": {"dark": [0.16, 0.09, 0.06], "mid": [0.55, 0.33, 0.17], "pale": [0.78, 0.6, 0.4], "rust": [0.56, 0.25, 0.12], "clean": [0.74, 0.5, 0.3]},
       "dirt_tex": "red_laterite_soil_stones",
       "rubble_tex": "rubble",
       "clean_tex": "terrain_red_01",
@@ -95,9 +97,11 @@
     "junk": {"biome": "dust_dunes", "tint": [0.86, 0.6, 0.38, 0.32], "density": 1.25}
   },
   "hub_defaults": {
-    "main_path": 6,
+    "main_path": 8,
     "clean_hexes": 6,
-    "build": ["bench"]
+    "clean_before_crew": 1,
+    "build": ["bench", "bot_bay"],
+    "robots": 1
   },
   "hubs": [
     {"site": 0, "order": 1, "id": "haul_depot", "home": true, "prefab": "hub_base", "name": "Old Haul Depot",
@@ -120,28 +124,35 @@
      "desc": "The steps of the first pit. A wind pump still stands on the top bench.",
      "reason": "The wind never stops in the pit. Wake the wind pump and it makes power for home.",
      "hint": "Bench Cut. The wind pump on the top bench is the first of Ochre's power.",
+     "chain": [{"do": "clean", "hexes": 6}, {"do": "build", "id": "bench"}, {"do": "build", "id": "bot_bay"}, {"do": "robot", "count": 1}, {"do": "outposts", "count": 1}, {"do": "wake"}],
      "gift": {"parts": 200}},
     {"site": 4, "order": 5, "id": "mirror_field", "prefab": "hub_base", "variant": "mirrors", "name": "Mirror Field",
      "landmark": {"name": "Sun Mirrors"},
      "desc": "Rows of sun mirrors, all pointing at the ground under the dust.",
      "reason": "Two suns and a field of mirrors. Clean them and they fill the rest of our power.",
      "hint": "Mirror Field. Clear the dust and turn the mirrors back to the suns.",
+     "chain": [{"do": "clean", "hexes": 6}, {"do": "build", "id": "bench"}, {"do": "build", "id": "bot_bay"}, {"do": "robot", "count": 2}, {"do": "wake"}],
      "gift": {"cubes": 4000}},
     {"site": 5, "order": 6, "id": "truck_stop", "prefab": "toppled_excavator", "variant": "truck", "name": "Truck Stop OH-7",
      "landmark": {"name": "Haul Truck OH-7"},
      "desc": "A haul truck parked here for years with a full fuel tank. A lizard lives under it.",
-     "reason": "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre.",
+     "reason": "The truck's tank is still full. That fuel is for our last flight home.",
      "hint": "Truck Stop OH-7. Clear the trash off the truck. Mind the lizard.",
+     "chain": [{"do": "clean", "hexes": 6}, {"do": "build", "id": "bench"}, {"do": "build", "id": "bot_bay"}, {"do": "robot", "count": 1}, {"do": "outposts", "count": 2}, {"do": "wake"}],
      "gift": {"parts": 300, "flag": "ochre_truck_fuel"}},
     {"site": 6, "order": 7, "id": "slag_dunes", "prefab": "hub_base", "variant": "slag", "name": "Slag Dunes",
      "landmark": {"name": "Smelter Stack"},
      "desc": "Dunes of waste rock round the old smelter.",
+     "reason": "The old smelter made every brick of Glass. Light it and the dunes get a crew.",
      "hint": "Slag Dunes. Light the old smelter stack again.",
+     "chain": [{"do": "clean", "hexes": 6}, {"do": "build", "id": "bench"}, {"do": "build", "id": "bot_bay"}, {"do": "robot", "count": 2}, {"do": "outposts", "count": 1}, {"do": "wake"}],
      "gift": {"cubes": 6000}},
     {"site": 7, "order": 8, "id": "glass_flats", "prefab": "oasis", "variant": "glass", "name": "Sun-Glass Flats",
      "landmark": {"name": "Survey Mast"},
      "desc": "Sand melted to glass by the two suns. The miners' survey mast still stands.",
+     "reason": "The survey mast saw the whole mine once. Raise it and it sees all eight bases.",
      "hint": "Sun-Glass Flats. Wake the survey mast. The glass here is what Ochre trades in.",
+     "chain": [{"do": "clean", "hexes": 6}, {"do": "build", "id": "bench"}, {"do": "build", "id": "bot_bay"}, {"do": "robot", "count": 1}, {"do": "outposts", "count": 2}, {"do": "wake"}],
      "gift": {"parts": 400}}
   ]
 }

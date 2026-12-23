@@ -154,6 +154,7 @@ func setup(p_world: Node) -> void:
 				_add((it as Dictionary).duplicate(), false)
 	_count_kinds()
 	_store()
+	_block_robots()
 
 
 func persist_save() -> void:
@@ -194,8 +195,11 @@ func place_block_reason(type_id: String, cell: Vector2i, rot: int, ignore_item: 
 		return "no field"
 	var f: HexField = world.field
 	var yard: float = float(cfg().get("yard_radius", 9.0))
+	var lumi: Node3D = world.get("patch") as Node3D
 	for c: Vector2i in footprint(type_id, cell, rot):
 		var p := Vector3((c.x + 0.5) * grid(), 0.0, (c.y + 0.5) * grid())
+		if lumi != null and lumi.is_inside_tree() and _lumi_on(lumi, c):
+			return TranslationServer.translate("Something is already here")
 		if _globe:  # [orbB] the site's yard has its machines at anchors, and buildings with colliders
 			p.y = ground_y(p)
 			if _near_anchor(p):
@@ -217,7 +221,19 @@ func place_block_reason(type_id: String, cell: Vector2i, rot: int, ignore_item: 
 			return TranslationServer.translate("A building is in the way")
 		if _occupied.has(c) and int(_occupied[c]) != ignore_item:
 			return TranslationServer.translate("Something is already here")
+	if _globe and _robots_block(type_id, cell, rot):
+		return TranslationServer.translate("Robots need a way through here")
 	return ""
+
+
+## Lumi's body (a 0.5 m round column) reaches onto cell `c`: nothing is put down on him (the
+## solid check below leaves his physics layer out, and a statue stood round him).
+func _lumi_on(lumi: Node3D, c: Vector2i) -> bool:
+	var l: Vector3 = to_local(lumi.global_position) if is_inside_tree() else lumi.global_position
+	var g: float = grid()
+	var dx: float = maxf(maxf(c.x * g - l.x, l.x - (c.x + 1) * g), 0.0)
+	var dz: float = maxf(maxf(c.y * g - l.z, l.z - (c.y + 1) * g), 0.0)
+	return Vector2(dx, dz).length() < Patch.BODY_R
 
 
 func item_at(cell: Vector2i) -> int:
@@ -241,6 +257,7 @@ func place(type_id: String, cell: Vector2i, rot: int, pay: bool = true, fx: bool
 	_count_kinds()
 	GameState.stats["decor_charm_best"] = maxf(float(GameState.stats.get("decor_charm_best", 0.0)), charm())
 	_store()
+	_block_robots()
 	return true
 
 
@@ -261,6 +278,7 @@ func remove(index: int, refund: bool = true) -> Dictionary:
 	nodes.remove_at(index)
 	_reindex()
 	_store()
+	_block_robots()
 	return it
 
 
@@ -331,18 +349,69 @@ func up_basis(p: Vector3) -> Basis:
 	return Basis(Quaternion(Vector3.UP, up))
 
 
-const YARD_ANCHORS: Array[String] = ["bench", "depot", "bin", "pod", "signal_tower", "telescope", "radio", "locker", "nursery", "rocket_pad", "stations"]
+const YARD_ANCHORS: Array[String] = ["bench", "depot", "bin", "pod", "signal_tower", "telescope", "radio", "locker", "nursery", "rocket_pad", "stations", "bot_bay"]
+## Room kept round a machine's anchor, past a build spot's or the rocket's outline, and round the
+## point Lumi stands at to use one (m, to a cell's centre).
+const ANCHOR_M: float = 2.2
+const SPOT_EDGE_M: float = 0.6
+const E_POINT_M: float = 1.0
+## The Sled Post's plinth, and the ground the parked hover-sled takes beside it (1.0 x 1.8 m, on
+## any heading).
+const SLED_POST_SIZE := Vector2(0.7, 0.7)
+const SLED_PARK_SIZE := Vector2(1.8, 1.8)
 
 
+## A base's machines, the marked spots they are built on, their E points and the rocket's pad take
+## no decoration, at every base: a fountain stood on a far base's Bot Bay spot or under the
+## rocket. Placed ones are not checked again: a decoration an old save has there stays where it is
+## and can be picked up.
 func _near_anchor(p: Vector3) -> bool:
 	var so: Node = world.get("orbit")
-	if so == null or hub_index != 0:
+	if so == null:
 		return false
-	for nm: String in YARD_ANCHORS:
-		var a: Vector3 = to_local(so.call("yard_point", nm))
-		if Vector2(a.x - p.x, a.z - p.z).length() < 2.2:
+	var orbit := so as SliceOrbit
+	var sm: SiteManager = orbit.globe.site_manager if orbit and orbit.globe else null
+	if sm and hub_index >= 0 and hub_index < sm.sites.size():  # where the rocket stands and lands
+		if _in_spot(sm.pad_xf(hub_index), FarYard.ROCKET_SIZE, p):
+			return true
+	if hub_index == 0:
+		if sm:  # the Sled Post (built or not: its spot is fixed) and where a called sled parks
+			var pad: Transform3D = sm.pad_xf(0)
+			if _in_spot(pad * Transform3D(Basis(), SledPost.POST), SLED_POST_SIZE, p) or _in_spot(pad * Transform3D(Basis(), SledPost.PARK), SLED_PARK_SIZE, p):
+				return true
+		for nm: String in YARD_ANCHORS:
+			var a: Vector3 = to_local(so.call("yard_point", nm))
+			if Vector2(a.x - p.x, a.z - p.z).length() < ANCHOR_M:
+				return true
+		return false
+	var fy: FarYard = FarYard.of(world)
+	if fy == null:
+		return false
+	for id: String in FarYard.ORDER:  # the spots as this base's yard has them (a prefab planet's are its own)
+		var spot: Node3D = fy.spot_node(hub_index, id)
+		if spot and spot.is_inside_tree() and _in_spot((spot.get_parent() as Node3D).global_transform, (FarYard.SPOTS[id] as Array)[2], p):
+			return true
+		var e: Variant = fy.spot_point(hub_index, id)
+		if e is Vector3 and _flat_m(to_local(e), p) < E_POINT_M:
+			return true
+	var dep: Depot = fy.depot_spot(hub_index)
+	if dep and dep.is_inside_tree():
+		if _flat_m(to_local(dep.global_position), p) < ANCHOR_M or _flat_m(to_local(dep.bin_world()), p) < ANCHOR_M:
 			return true
 	return false
+
+
+## p (frame-local) lies on a marked spot (its world transform, x across and z deep), its edge
+## strip or where Lumi stands at its front (+Z) to use it.
+func _in_spot(xf: Transform3D, size: Vector2, p: Vector3) -> bool:
+	var l: Vector3 = xf.affine_inverse() * to_global(p)
+	if absf(l.x) < size.x * 0.5 + SPOT_EDGE_M and absf(l.z) < size.y * 0.5 + SPOT_EDGE_M:
+		return true
+	return Vector2(l.x, l.z - (size.y * 0.5 + 0.9)).length() < E_POINT_M
+
+
+static func _flat_m(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x - b.x, a.z - b.z).length()
 
 
 func _solid_at(p: Vector3) -> bool:
@@ -365,3 +434,176 @@ func _own_bodies() -> Array[RID]:
 		for sb: Node in n.find_children("*", "StaticBody3D", true, false):
 			out.append((sb as StaticBody3D).get_rid())
 	return out
+
+
+# --- Robots and solid decorations -----------------------------------------------------------
+# Globe robots never touch physics: they drove through every statue, fountain and bench. Each
+# decoration with a collider is given to the crew as ground circles (SphereCrew.set_obstacles,
+# one list per hub, as the yard machines are), on load and whenever one is placed or picked up.
+# So that a garden can never shut a robot in or out, a placement is refused when a robot stands
+# on the spot, or when it would close the last way a robot has into a piece of ground.
+
+## Room a robot needs to a decoration's circle (the widest body is 0.65 m).
+const ROBOT_M: float = 0.7
+## Decoration colliders are cut into circles about this far apart (a tight fit, low ones too).
+const ROBOT_STEP_M: float = 1.2
+## The way-through check: its grid, and how far from the new decoration ground counts as open.
+const WAY_STEP_M: float = 0.5
+const WAY_OPEN_M: float = 20.0
+
+static var _boxes: Dictionary = {}  # type id -> [[Transform3D in the prop, Vector3 size], ...]
+var _blocking: bool = false  # this hub's list at the crew is not empty
+
+
+## The collider boxes of a decoration type, in the prop's own frame ([] = robots and Lumi pass).
+static func solid_boxes(type_id: String) -> Array:
+	if not _boxes.has(type_id):
+		var out: Array = []
+		if not def(type_id).is_empty():
+			var n: Node3D = DecorProps.build(type_id)
+			for sb: Node in n.find_children("*", "StaticBody3D", true, false):
+				for c: Node in sb.get_children():
+					var cs: CollisionShape3D = c as CollisionShape3D
+					if cs != null and cs.shape is BoxShape3D and not cs.disabled:
+						var xf: Transform3D = cs.transform
+						var up: Node = sb
+						while up != n and up is Node3D:
+							xf = (up as Node3D).transform * xf
+							up = up.get_parent()
+						out.append([xf, (cs.shape as BoxShape3D).size])
+			n.free()
+		_boxes[type_id] = out
+	return _boxes[type_id]
+
+
+func _crew() -> SphereCrew:
+	var so: Node = world.get("orbit") if is_instance_valid(world) else null
+	var oc: OrbitCrews = so.get("crews") as OrbitCrews if so != null else null
+	return oc.crew if oc != null and is_instance_valid(oc.crew) and oc.crew.surface != null else null
+
+
+## The crew's circles ([[unit direction, radius m], ...]) for one decoration at `cell`.
+func _robot_circles(crew: SphereCrew, type_id: String, cell: Vector2i, rot: int) -> Array:
+	var out: Array = []
+	var boxes: Array = solid_boxes(type_id)
+	if boxes.is_empty() or not is_inside_tree():
+		return out
+	var p: Vector3 = center_of(type_id, cell, rot)
+	p.y = ground_y(p)
+	var xf: Transform3D = global_transform * Transform3D(up_basis(p) * Basis(Vector3.UP, rot * PI * 0.5), p)
+	for b: Array in boxes:
+		var size: Vector3 = b[1]
+		size.y = maxf(size.y, SphereObstacles.MIN_H + 0.1)  # a bench and a fountain's basin are low: round them too
+		out.append_array(SphereObstacles._circles_of(xf * (b[0] as Transform3D), AABB(-size * 0.5, size), crew.surface, ROBOT_STEP_M))
+	return out
+
+
+## Tells the crew where this hub's solid decorations stand.
+func _block_robots() -> void:
+	var crew: SphereCrew = _crew()
+	if not _globe or crew == null or not is_inside_tree():
+		return
+	var circles: Array = []
+	for it: Dictionary in items:
+		circles.append_array(_robot_circles(crew, str(it["t"]), Vector2i(int(it["x"]), int(it["z"])), int(it.get("r", 0))))
+	if circles.is_empty() and not _blocking:
+		return
+	_blocking = not circles.is_empty()
+	# (They close no hex to the crew's routes: a statue near a hex's middle shut all 17 m of it.)
+	crew.set_obstacles("decor%d" % hub_index, circles, false)
+
+
+## A robot stands where this decoration would go, or it would close ground off from the robots.
+func _robots_block(type_id: String, cell: Vector2i, rot: int) -> bool:
+	if solid_boxes(type_id).is_empty():
+		return false
+	var crew: SphereCrew = _crew()
+	if crew == null or crew.swarm == null:
+		return false
+	var fresh: Array = _robot_circles(crew, type_id, cell, rot)
+	if fresh.is_empty():
+		return false
+	var radius: float = crew.surface.radius
+	for u: Dictionary in crew.units:
+		var d: Vector3 = crew.unit_dir(u)
+		for ob: Array in fresh:
+			if d.angle_to(ob[0]) * radius < float(ob[1]) + ROBOT_M:
+				return true
+	return _closes_ground(crew, fresh, center_of(type_id, cell, rot))
+
+
+## Frame-local ground point (x, z) of a unit direction.
+func _flat(crew: SphereCrew, d: Vector3) -> Vector2:
+	var l: Vector3 = to_local(crew.surface.ground(d))
+	return Vector2(l.x, l.z)
+
+
+## With the circles `fresh` added to what already stands (buildings, machines, decorations), a
+## piece of ground beside them that a robot can drive to now could no longer be reached: a ring
+## or a wall with its last gap closed. Checked on a WAY_STEP_M grid in the hub frame, a robot
+## needing ROBOT_M to every circle; ground WAY_OPEN_M from the new decoration counts as open.
+func _closes_ground(crew: SphereCrew, fresh: Array, ctr3: Vector3) -> bool:
+	var ctr := Vector2(ctr3.x, ctr3.z)
+	var base: Dictionary = {}   # grid point -> true: no robot fits there now
+	var added: Dictionary = {}  # ... nor there with the new decoration
+	var at: Vector3 = crew.surface.up_at(to_global(Vector3(ctr3.x, ground_y(ctr3), ctr3.z)))
+	for ob: Array in crew.swarm.obstacles_near(at, WAY_OPEN_M + 2.0):
+		_stamp(base, _flat(crew, ob[0]), float(ob[1]) + ROBOT_M)
+	var seeds: Array[Vector2i] = []
+	var seen_seed: Dictionary = {}
+	for ob: Array in fresh:
+		var c: Vector2 = _flat(crew, ob[0])
+		var r: float = float(ob[1]) + ROBOT_M
+		_stamp(added, c, r)
+		var reach: float = r + WAY_STEP_M * 2.0
+		for ix: int in range(floori((c.x - reach) / WAY_STEP_M), ceili((c.x + reach) / WAY_STEP_M) + 1):
+			for iz: int in range(floori((c.y - reach) / WAY_STEP_M), ceili((c.y + reach) / WAY_STEP_M) + 1):
+				var k := Vector2i(ix, iz)
+				if not seen_seed.has(k):
+					seen_seed[k] = true
+					seeds.append(k)
+	var open: Dictionary = {}    # points known to reach open ground with the decoration there
+	var pocket: Dictionary = {}  # points shut in with it, and shut in before it too
+	for s: Vector2i in seeds:
+		if base.has(s) or added.has(s) or open.has(s) or pocket.has(s):
+			continue
+		var shut: Dictionary = _flood(s, ctr, base, added, open)
+		if shut.is_empty():
+			continue
+		if _flood(s, ctr, base, {}, {}).is_empty():
+			return true  # it reached open ground until now
+		pocket.merge(shut)
+	return false
+
+
+static func _stamp(into: Dictionary, c: Vector2, r: float) -> void:
+	for ix: int in range(ceili((c.x - r) / WAY_STEP_M), floori((c.x + r) / WAY_STEP_M) + 1):
+		for iz: int in range(ceili((c.y - r) / WAY_STEP_M), floori((c.y + r) / WAY_STEP_M) + 1):
+			if Vector2(ix * WAY_STEP_M - c.x, iz * WAY_STEP_M - c.y).length() < r:
+				into[Vector2i(ix, iz)] = true
+
+
+## The grid points a robot can reach from `from` without leaving them for open ground (more than
+## WAY_OPEN_M from `ctr`, or a point of `open`): {} when it gets out (the way out is added to
+## `open`), else every point of the shut piece of ground. Outward first, so open ground is quick.
+static func _flood(from: Vector2i, ctr: Vector2, wall_a: Dictionary, wall_b: Dictionary, open: Dictionary) -> Dictionary:
+	var seen: Dictionary = {from: true}
+	var stack: Array[Vector2i] = [from]
+	var out_sq: float = WAY_OPEN_M * WAY_OPEN_M
+	while not stack.is_empty():
+		var cur: Vector2i = stack.pop_back()
+		if open.has(cur) or (Vector2(cur) * WAY_STEP_M).distance_squared_to(ctr) > out_sq:
+			open.merge(seen)
+			return {}
+		var next: Array[Vector2i] = []
+		for step: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var nb: Vector2i = cur + step
+			if seen.has(nb) or wall_a.has(nb) or wall_b.has(nb):
+				continue
+			seen[nb] = true
+			next.append(nb)
+		# The neighbour farthest from the decoration is looked at first (it is pushed last).
+		next.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+			return (Vector2(a) * WAY_STEP_M).distance_squared_to(ctr) < (Vector2(b) * WAY_STEP_M).distance_squared_to(ctr))
+		stack.append_array(next)
+	return seen

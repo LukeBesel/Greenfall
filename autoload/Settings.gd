@@ -16,7 +16,7 @@ const REBINDABLE: Array = [
 	["move_left", "Move left"], ["move_right", "Move right"],
 	["scoop", "Pick up trash"], ["cube", "Make a bale"], ["interact", "Interact"], ["drop", "Drop"],
 	["tool_scoop", "Tool: scoop"], ["tool_plant", "Tool: plant"], ["tool_water", "Tool: water"],
-	["open_juno", "Open Juno"], ["open_globe", "Map"],
+	["open_juno", "Open Juno"], ["open_goals", "Goals"], ["open_globe", "Map"],
 	["lens_view", "Lens view"], ["pause", "Pause"],
 	["zoom_in", "Zoom in"], ["zoom_out", "Zoom out"],
 	["glim_scan", "Juno: scan"],  # [buddy]
@@ -24,6 +24,9 @@ const REBINDABLE: Array = [
 	["jump", "Jump"],  # [v11jump] Lumi's hop (SphereInput)
 ]
 # l10n:end
+## Lucas, 23 Dec: few keys, all simple. These old ones still work but are named nowhere (what they do
+## is in Juno's tabs, on E or on the mouse), and give way when the player puts something on their key.
+const QUIET: Array[String] = ["drop", "tool_scoop", "tool_plant", "tool_water", "lens_view", "zoom_in", "zoom_out", "glim_scan"]
 ## [v11jump] Pairs of gameplay actions that share a button on purpose (no conflict shown). A on a
 ## controller is "use" when there is something to use and the hop otherwise (Patch._use_takes_press).
 const SHARED_OK: Array = [["interact", "jump"]]
@@ -183,6 +186,7 @@ func _ready() -> void:
 		for key: String in fields:
 			_initial[key] = get(key)
 	load_settings()
+	_renew_renderer_override()
 	Input.joy_connection_changed.connect(_on_joy_connection)
 	for a: String in OS.get_cmdline_user_args():  # [l10n] dev hook: --locale=pseudo|de|es|en
 		if a.begins_with("--locale="):
@@ -312,6 +316,7 @@ func _register_default_actions() -> void:
 		"lens_view": [_key(KEY_V), _joy(JOY_BUTTON_RIGHT_STICK)],
 		"open_globe": [_key(KEY_TAB), _joy(JOY_BUTTON_Y)],  # Lucas, 22 Dec: the map is on Tab (it was M); the key also shuts the bench screens
 		"open_juno": [_key(KEY_J), _joy(JOY_BUTTON_BACK)],  # the one way into the robots, goals, music, Codex and upgrades (ui/juno_hub.gd)
+		"open_goals": [_key(KEY_G)],  # Juno's Goals page (a controller has it in Juno's tabs)
 		"tool_scoop": [_key(KEY_1), _joy(JOY_BUTTON_DPAD_UP)],
 		"tool_plant": [_key(KEY_2), _joy(JOY_BUTTON_DPAD_LEFT)],
 		"tool_water": [_key(KEY_3), _joy(JOY_BUTTON_DPAD_RIGHT)],
@@ -458,6 +463,11 @@ func load_settings() -> void:
 	_drop_space_from_old_scoop()
 	_move_keys_to_juno(cfg)
 	_yield_map_keys()
+	# Before the unnamed keys give way: the player's own G stays where they put it, shown or not (as
+	# their own J and Tab do), and the goals are in Juno's tabs.
+	if not _overrides.has("open_goals") and find_conflict("open_goals", _key(KEY_G)) != "":
+		_set_events("open_goals", [] as Array[InputEvent])
+	_quiet_keys_yield()
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
 	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
@@ -550,6 +560,7 @@ func _load_translation(locale: String) -> void:
 ## text built in code refreshes when its screen is rebuilt.
 func apply_language() -> void:
 	_load_translation(resolved_locale())
+	PlanetWords.apply()
 	TranslationServer.set_locale(resolved_locale())
 	CJKFallback.apply(resolved_locale())  # [i18n] CJK glyph fallback on the UI fonts
 
@@ -607,6 +618,25 @@ func set_binding(action: String, ev: InputEvent) -> void:
 	if not replaced:
 		evs.append(ev)
 	_set_events(action, evs)
+	_quiet_keys_yield()
+
+
+## A key the player gave to something shown leaves the unnamed action that had it, and comes back
+## to it when it is free again (no row in Settings could give it back, only Reset).
+func _quiet_keys_yield() -> void:
+	for quiet: String in QUIET:
+		var had := InputMap.action_get_events(quiet)
+		var own: bool = false  # the player's own binding from an older file: left as it is
+		for ev: InputEvent in had:
+			if not (_defaults[quiet] as Array).any(func(d: InputEvent) -> bool: return same_event(d, ev)):
+				own = true
+		var from: Array = had if own else _defaults[quiet]
+		var evs: Array[InputEvent] = []
+		for ev: InputEvent in from:
+			if find_conflict(quiet, ev) in ["", quiet] or find_conflict(quiet, ev) in QUIET:
+				evs.append(ev)
+		if evs.size() != had.size():
+			_set_events(quiet, evs)
 
 
 func _set_events(action: String, evs: Array[InputEvent]) -> void:
@@ -674,6 +704,16 @@ func _yield_map_keys() -> void:
 func _move_keys_to_juno(cfg: ConfigFile) -> void:
 	if _overrides.has("open_juno"):
 		return
+	# The map had View until Juno took it, and a saved map binding holds the whole list, View
+	# included: Juno then ended up on the Share button, which many controllers do not have.
+	if _overrides.has("open_globe") and (_overrides["open_globe"] as Array).any(func(e: InputEvent) -> bool: return same_event(e, _joy(JOY_BUTTON_BACK))):
+		var map_evs: Array[InputEvent] = []
+		for ev: InputEvent in _overrides["open_globe"]:
+			if not same_event(ev, _joy(JOY_BUTTON_BACK)):
+				map_evs.append(ev)
+			elif find_conflict("open_globe", _joy(JOY_BUTTON_Y)) == "":
+				map_evs.append(_joy(JOY_BUTTON_Y))
+		_set_events("open_globe", map_evs)
 	var keys: Array[InputEvent] = []
 	var pads: Array[InputEvent] = []
 	var stored: Variant = cfg.get_value("bindings", "open_radio", [])
@@ -859,18 +899,11 @@ static func event_label(ev: InputEvent) -> String:
 	return ""
 
 
-## On a Mac trackpad, teach the keys for scooping and timing a press
-## without requiring a held click or secondary click. Keep custom bindings
-## and the primary inputs shown in the rebinding screen intact.
-func prompt_binding(action: String, pad: bool, mac: bool = OS.get_name() == "macOS") -> InputEvent:
+## The input a prompt names: the first one bound, so left and right click for the trash and the bale on
+## every computer (Lucas, 23 Dec). X and C stay as spares for a trackpad.
+func prompt_binding(action: String, pad: bool) -> InputEvent:
 	var ev := binding(action, pad)
-	if ev == null:
-		ev = binding(action, not pad)
-	if mac and action in ["scoop", "cube"] and ev is InputEventMouseButton and same_event(ev, _defaults[action][0]):
-		for alt: InputEvent in InputMap.action_get_events(action):
-			if alt is InputEventKey:
-				return alt
-	return ev
+	return ev if ev != null else binding(action, not pad)
 
 
 ## A rebind replaces the first desktop control and may leave a second one.
@@ -977,8 +1010,8 @@ func _exit_tree() -> void:
 func apply_display() -> void:
 	if is_inside_tree():
 		get_tree().root.scaling_3d_scale = render_scale
-		# [deck] FSR 1 upscaling when rendering below native (Forward+ / Mobile only).
-		var fsr_ok: bool = RenderingServer.get_current_rendering_method() != "gl_compatibility"
+		# [deck] FSR 1 upscaling when rendering below native (Forward+ only).
+		var fsr_ok: bool = RenderingServer.get_current_rendering_method() == "forward_plus"
 		get_tree().root.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if (render_scale < 0.99 and fsr_ok) else Viewport.SCALING_3D_MODE_BILINEAR
 	if DisplayServer.get_name() == "headless":
 		return
@@ -1098,6 +1131,12 @@ func _detected_quality(d: Dictionary, reset_scale: bool) -> void:
 ## points here). "" = the project's Forward+ (Metal on macOS, Vulkan / D3D12 elsewhere, OpenGL if
 ## neither works); "mobile" = Godot's Mobile renderer for weak GPUs. Applies after a restart.
 const RENDERER_OVERRIDE: String = "user://renderer_override.cfg"
+## Godot 4.7's Mobile renderer can stand still for good on a first launch (godotengine/godot #123060,
+## fixed in 4.8): the main thread holds a lock and waits for a free worker, while each worker builds a
+## pipeline and waits for that lock. With one worker per processor core, four cores froze in 2 to 4 of
+## 5 first launches. More workers than pipelines in the queue leave one free. Delete with Godot 4.8.
+const LIGHT_WORKERS: int = 24
+const _WORKERS_KEY: String = "worker_pool/max_threads"
 
 
 func renderer_override() -> String:
@@ -1113,7 +1152,15 @@ func set_renderer_override(method: String) -> void:
 		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("rendering", "renderer/rendering_method", method)
+	cfg.set_value("threading", _WORKERS_KEY, maxi(LIGHT_WORKERS, OS.get_processor_count() * 2))
 	cfg.save(RENDERER_OVERRIDE)
+
+
+## A player who chose Light before LIGHT_WORKERS existed gets it from the next launch on.
+func _renew_renderer_override() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(RENDERER_OVERRIDE) == OK and not cfg.has_section_key("threading", _WORKERS_KEY):
+		set_renderer_override(renderer_override())
 
 
 ## The player picked a preset in Settings: stop auto-adjusting it.

@@ -33,6 +33,14 @@ const SITES: Dictionary = {
 	"hub_glasshouse": {"kind": "hub", "radius": 44.0, "pad": 12.0},
 	"hub_depot": {"kind": "hub", "radius": 44.0, "pad": 12.0},
 	"hub_relay": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	# The seven bases that used to repeat a prefab (rime_more_bases.gd; RimeBases.BY_HUB).
+	"hub_coldstore": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_mess": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_halt": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_shaft": {"kind": "hub", "radius": 46.0, "pad": 12.0},
+	"hub_ferry": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_weather": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_bend": {"kind": "hub", "radius": 44.0, "pad": 12.0},
 }
 const ICE_SHADER := preload("res://planet/planets/rime/rime_ice.gdshader")
 const PROP_ICE_SHADER := preload("res://planet/planets/rime/rime_prop_ice.gdshader")
@@ -52,6 +60,12 @@ var _ice_b: Dictionary = {}  # group -> PropBatch.Batch of glassy ice (custom ma
 ## Per-hub re-dress (opts.hub.variant): 1 mirrors and turns the feature layout, swaps paints/props.
 var variant: int = 0
 var _landmark: Dictionary = {}  # landmark_info()
+## The base's hubs[] entry (opts.hub): its id picks the base's own look, its landmark.kind names
+## the landmark the builder marks.
+var hub: Dictionary = {}
+## The seven newer bases lay their feature out in plain site space (RimeBases.L does not mirror
+## or turn it); the yard keeps the variant's mirror.
+var layout_plain: bool = false
 ## Flattened discs (x, z, radius) under structures: the drift noise fades out over them.
 var _flat: Array[Vector3] = []
 ## Keep-clear discs (x, z, radius) round the anchors: no clutter, no props.
@@ -61,9 +75,14 @@ var _anchor_d: Dictionary = {}
 
 static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration: float = 0.0, opts: Dictionary = {}) -> RimeHubSite:
 	var s := RimeHubSite.new()
-	s.name = "RimeSite_" + p_site
 	var hub: Variant = opts.get("hub", {})
+	if hub is Dictionary:
+		s.hub = hub
+	p_site = RimeBases.resolve(p_site, s.hub)
+	s.name = "RimeSite_" + p_site
 	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
+	if RimeBases.is_more(p_site):
+		s.variant = 1  # these seven are laid out round the mirrored yard only
 	s.set_notify_transform(true)
 	root.add_child(s)
 	s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))))
@@ -75,9 +94,14 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
 ## its build steps behind the loading screen (and in play under the hub's play budget).
 static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoration: float, opts: Dictionary = {}) -> void:
 	var s := RimeHubSite.new()
-	s.name = "RimeSite_" + p_site
 	var hub: Variant = opts.get("hub", {})
+	if hub is Dictionary:
+		s.hub = hub
+	p_site = RimeBases.resolve(p_site, s.hub)
+	s.name = "RimeSite_" + p_site
 	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
+	if RimeBases.is_more(p_site):
+		s.variant = 1  # these seven are laid out round the mirrored yard only
 	s.set_notify_transform(true)
 	root.add_child(s)
 	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))), true)
@@ -103,6 +127,8 @@ func _process(_delta: float) -> void:
 ## yielding: BuildBudget.check between the steps (build_async only; place() stays synchronous).
 func _make(p_site: String, seed_v: int, r: float, yielding: bool = false) -> void:
 	site_id = p_site
+	if site_id == "hub_camp":
+		_museum_ground = Museum.ground("rime")
 	radius = r
 	pad_r = float(SITES.get(p_site, {}).get("pad", 14.0))
 	_rng.seed = seed_v
@@ -234,7 +260,7 @@ func _ground() -> void:
 	for i: int in 8:
 		sv.append(Vector4(gp.x, gp.z, pad_r * 1.5, 0.7) if i == 0 and site_id in ["derrick", "borehole"] else Vector4(0, 0, -1, 0))
 	ground_mat.set_shader_parameter("sites", sv)
-	var rings: int = 40
+	var rings: int = RINGS
 	# Spend vertices on the pressure ridges where the old angular spacing
 	# exceeded two metres. Each band doubles its predecessor at a shared seam.
 	var inner := 0
@@ -243,20 +269,20 @@ func _ground() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	# A single centre avoids collapsed triangles and divergent normals at spawn.
-	# A shallow crown separates snow from the tangent globe at spawn.
+	# The snow lies SNOW_LIFT_M over the globe's own ground (_snow_vertex).
 	var centre := _hm(0,0)
 	st.set_color(Color(centre[1],centre[2],centre[3],centre[4]))
-	st.add_vertex(Vector3(0,centre[0]+0.018,0))
+	st.add_vertex(Vector3(0,centre[0]+SNOW_LIFT_M,0))
 	for i: int in range(1,rings+1):
-		var spokes := 18 if i <= 4 else (36 if i <= 10 else (72 if i <= 21 else 144))
-		var rr: float = radius * pow(float(i) / rings, 0.85)
+		var spokes := _spokes(i)
+		var rr: float = radius * pow(float(i) / rings, RING_POW)
 		for j: int in spokes:
 			var ang: float = TAU * float(j) / spokes
 			var x: float = cos(ang) * rr
 			var z: float = sin(ang) * rr
 			var a: Array = _hm(x, z)
 			st.set_color(Color(float(a[1]), float(a[2]), float(a[3]), float(a[4])))
-			st.add_vertex(Vector3(x, float(a[0])+0.018*(1.0-smoothstep(5.0,pad_r,rr)), z))
+			st.add_vertex(Vector3(x, _snow_vertex(float(a[0]), rr), z))
 		if previous == 0:
 			for j in spokes:
 				st.add_index(0)
@@ -302,8 +328,65 @@ func set_night(v: float) -> void:
 		ground_mat.set_shader_parameter("night", clampf(v, 0.0, 1.0))
 
 
+## Rings of the snow mesh, and how they spread out from the middle.
+const RINGS: int = 40
+const RING_POW: float = 0.85
+## The snow lies this far over the globe's ground. Level snow used to lie exactly on it (and crevasses
+## under it), so the dark ground came through in saw teeth round every building.
+const SNOW_LIFT_M: float = 0.025
+
+
+static func _spokes(ring: int) -> int:
+	return 18 if ring <= 4 else (36 if ring <= 10 else (72 if ring <= 21 else 144))
+
+
+func _snow_vertex(h: float, rr: float) -> float:
+	var inside: float = 1.0 - smoothstep(radius * 0.9, radius, rr)
+	return lerpf(h, maxf(h, 0.0) + SNOW_LIFT_M, inside)
+
+
+## Height of the snow as it is drawn at local x, z. It reads the mesh's own corners: the smooth height
+## between them can be half a metre higher on a peak, and things set on it hung in the air.
 func ground_y(x: float, z: float) -> float:
-	return float(_hm(x, z)[0])
+	var d: float = Vector2(x, z).length()
+	if d <= pad_r:
+		return float(_hm(x, z)[0])
+	var ring: int = clampi(int(RINGS * pow(minf(d / radius, 1.0), 1.0 / RING_POW)), 1, RINGS - 1)
+	var at := Vector2(x, z)
+	var step: float = TAU / _spokes(ring)
+	var k: float = floorf(fposmod(at.angle(), TAU) / step)
+	# The cell of _ground's mesh around the point: its corners inside, then outside (three where the
+	# spokes double).
+	var left := _corner(ring, k * step)
+	var right := _corner(ring, (k + 1.0) * step)
+	var rim: Array[Vector3] = [_corner(ring + 1, k * step), _corner(ring + 1, (k + 1.0) * step)]
+	var tris: Array = [[left, rim[0], right], [right, rim[0], rim[1]]]
+	if _spokes(ring + 1) != _spokes(ring):
+		var mid := _corner(ring + 1, (k + 0.5) * step)
+		tris = [[left, rim[0], mid], [left, mid, right], [right, mid, rim[1]]]
+	# The rings are straight between their corners, so a point can lie a little outside its cell:
+	# the triangle that holds it best answers.
+	var best: float = -INF
+	var h: float = 0.0
+	for t: Array in tris:
+		var a: Vector3 = t[0]
+		var u := Vector2(t[1].x - a.x, t[1].z - a.z)
+		var v := Vector2(t[2].x - a.x, t[2].z - a.z)
+		var q := at - Vector2(a.x, a.z)
+		var area: float = u.cross(v)
+		var wu: float = q.cross(v) / area
+		var wv: float = u.cross(q) / area
+		var held: float = minf(minf(wu, wv), 1.0 - wu - wv)
+		if held > best:
+			best = held
+			h = a.y + (t[1].y - a.y) * wu + (t[2].y - a.y) * wv
+	return h
+
+
+## A corner of the snow mesh: ring, and angle round the middle.
+func _corner(ring: int, ang: float) -> Vector3:
+	var rr: float = radius * pow(float(ring) / RINGS, RING_POW)
+	return Vector3(cos(ang) * rr, _snow_vertex(_hm(cos(ang) * rr, sin(ang) * rr)[0], rr), sin(ang) * rr)
 
 
 func _ice_mat(key: String) -> ShaderMaterial:
@@ -314,7 +397,7 @@ func _ice_mat(key: String) -> ShaderMaterial:
 	s.set_shader_parameter("site_local", true)
 	s.set_shader_parameter("site_from_world", global_transform.affine_inverse() if is_inside_tree() else Transform3D.IDENTITY)
 	if key == "clear":
-		s.set_shader_parameter("snow_top", 0.15)
+		s.set_shader_parameter("snow_top", 0.5)
 	if key == "frost":
 		s.set_shader_parameter("rough_add", 0.3)
 	_mats["ice:" + key] = s
@@ -728,6 +811,9 @@ func _ice_add(group: String, mesh: Mesh, xf: Transform3D, mat: Material) -> void
 func mark_landmark(lk: String, p: Vector3, h: float, out: float) -> void:
 	var at: Vector3 = p + Vector3(-p.x, 0, -p.z).normalized() * out
 	at.y = ground_y(at.x, at.z)
+	var named: Variant = hub.get("landmark")
+	if named is Dictionary and str((named as Dictionary).get("kind", "")) != "":
+		lk = str((named as Dictionary)["kind"])  # the data names the kind; the builder made the thing
 	_landmark = {"kind": lk, "pos": at, "top": Vector3(p.x, ground_y(p.x, p.z) + h, p.z)}
 
 
@@ -824,8 +910,10 @@ func _site_camp() -> void:
 	_cabin(a, grn, fut, Vector3(5.0, 0, -9.5), -0.2, Vector3(6.5, 2.6, 3.4), "cream")
 	_cabin(a, grn, fut, Vector3(11.0, 0, 1.0), -1.3, Vector3(6.0, 2.6, 3.4), "teal")
 	_dome(a, ruin, grn, Vector3(-10.0, 0, 8.0), 5.0)
-	_tank(a, Vector3(2.0, 0, 11.5), 0.15, 6.0, 1.0, "red")
-	_tank(a, Vector3(5.5, 0, 13.5), 0.25, 5.0, 0.9, "cream")
+	# The fuel tanks stand out past the snowcat. South of the yard belongs to the landing pod
+	# (VerdanceSite.START_YARD_ANCHORS "pod"): a tank there pushed it aside and shut Lumi in between.
+	_tank(a, Vector3(14.0, 0, 12.5), -0.88, 6.0, 1.0, "red")
+	_tank(a, Vector3(17.0, 0, 10.0), -0.88, 5.0, 0.9, "cream")
 	_mast(a, grn, Vector3(15.0, 0, -10.0), 14.0)
 	mark_landmark("radio_mast", Vector3(15.0, 0, -10.0), 14.0, 2.5)
 	_snowcat(a, grn, Vector3(9.5, 0, 8.5), 2.4, "ledger")  # parked off the yard's rocket and bench spots
@@ -878,25 +966,11 @@ func _site_camp() -> void:
 		TideProps.pipe(a, p, Basis(), Vector3.ZERO, Vector3(0, 3.6, 0), 0.08, TideProps.m(self, "steel"), 8)
 		TideProps.lamp(a, grn, p, Basis(), Vector3(0, 3.5, 0), Vector3(1, 0, 0), TideProps.m(self, "steel"), TideProps.m(self, "lamp_warm"))
 		TideProps.solid_cyl(_groups["always"], p, Basis(), Vector3.ZERO, Vector3(0, 3.6, 0), 0.15)
-	var bulb := SphereMesh.new()
-	bulb.radius = 0.08
-	bulb.height = 0.16
-	bulb.radial_segments = 8
-	bulb.rings = 4
 	for i: int in posts.size():
 		var p0: Vector3 = posts[i] + Vector3(0, 3.5, 0)
 		var p1: Vector3 = posts[(i + 1) % posts.size()] + Vector3(0, 3.5, 0)
 		# The bulbs and their line appear together when power comes back.
-		# Share each joint with its bulb so the line cannot drift away.
-		var previous := p0
-		var cable := TideProps.m(self, "dark_rubber")
-		for k: int in 10:
-			var t: float = (k + 0.5) / 10.0
-			var joint := p0.lerp(p1, t) - Vector3.UP * (sin(t * PI) * 0.7)
-			grn.rod(cable, previous, joint, 0.025, 5)
-			TideProps.add_mesh(grn, TideProps.m(self, "bulb"), bulb, Transform3D(Basis(), joint - Vector3.UP * 0.065))
-			previous = joint
-		grn.rod(cable, previous, p1, 0.025, 5)
+		TideProps.light_string(self, grn, Vector3.ZERO, Basis(), p0, p1, 10, 0.7)
 	# Ruin: drifted junk heaps, a toppled drum stack, snow-buried sheet metal.
 	var heap: Array[Transform3D] = []
 	for k: int in 40:
@@ -1190,6 +1264,8 @@ func set_anchor(nm: String, p: Vector3, yaw: float, keep_r: float) -> void:
 
 ## The drill camp's yard spots (between its cabins, dome and tanks).
 func _camp_anchors() -> void:
+	var hall: Rect2 = Museum.ground("rime")  # level ground, and no ridge or floe, where the Museum is built later
+	_flat.append(Vector3(hall.get_center().x, hall.get_center().y, hall.size.length() * 0.5 + 0.5))
 	set_anchor("rocket_pad", Vector3(-1.5, 0, -0.5), 0.0, 4.5)
 	set_anchor("bench", Vector3(-4.5, 0, 4.5), PI * 0.5, 1.6)
 	set_anchor("locker", Vector3(-1.0, 0, 6.0), 0.0, 1.3)

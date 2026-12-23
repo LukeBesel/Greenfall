@@ -39,6 +39,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	# Stage the tutorial before the city can queue the opening radio call.
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(so.w)
 	var tree: SceneTree = so.w.get_tree()
 	await tree.create_timer(DevHooks.get_f("walk-journey", 6.0)).timeout
 	var w: Node = so.w
@@ -178,6 +179,8 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var start_m: float = OrbitUp.ground_dist(p.global_position, pad)
 	var best: float = start_m
 	var still: float = 0.0
+	var hopping: float = 0.0
+	var hops: int = 0
 	var snags: Array[String] = []
 	var detours: int = 0
 	var same: int = 0
@@ -261,6 +264,15 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 			anchor = p.global_position
 		else:
 			still += dt
+		# Trash is solid and can be climbed (PR 223): a person who is stopped by it hops onto it.
+		if hopping > 0.0:
+			hopping -= dt
+			if hopping <= 0.0:
+				WalkTravel._send("jump", false)
+		elif still > 0.6 and p.can_hop() and _solid_trash_ahead(p, dir):
+			hopping = 0.4
+			hops += 1
+			WalkTravel._send("jump", true)
 		if still > 3.0:
 			# A snag is Lumi held in place (under 1.5 m in those 3 s). Walking round a fence or a mound
 			# without getting nearer is a detour, not a snag: the walked/crow-flies check below
@@ -302,6 +314,8 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 			await _full_chest(so, pad)
 	Engine.time_scale = old_scale
 	_release()
+	WalkTravel._send("jump", false)
+	print("%s   %d hops onto trash in the way" % [TAG, hops])
 	_check(saw_home, "a bearing back to the first yard appeared during travel")
 	if use_boost:
 		var mean_speed := boosted_m / boosted_s if boosted_s > 0.0 else 0.0
@@ -462,6 +476,16 @@ static func _rocket(so: SliceOrbit, site: int) -> void:
 
 # --- Keys and steering -------------------------------------------------------------------------------
 
+## A piece or pile of trash he pushes against on his way.
+static func _solid_trash_ahead(p: Patch, dir: Vector3) -> bool:
+	var up: Vector3 = p.global_position.normalized()
+	for hit: KinematicCollision3D in p.sphere_motor.hits:
+		var body := hit.get_collider() as Node
+		if body and str(body.get_path()).contains("/Junk/") and absf(hit.get_normal().dot(up)) < 0.8 and hit.get_normal().dot(dir) < -0.2:
+			return true
+	return false
+
+
 static func _keys(p: Patch, dir: Vector3) -> void:
 	var cam: Node = p.get("sphere_cam")
 	var fr: Basis = cam.get("frame") if cam and "frame" in cam else p.global_basis
@@ -529,7 +553,7 @@ static func _steer(p: Patch, dir: Vector3, ahead: float, prefer: int) -> Vector3
 ## A way round from Lumi toward `target` over a 0.5 m map (41 m across) of what stands from knee to
 ## chest height, his body's width clear, on land: waypoints to the free cell nearest the target
 ## (WalkOpening._plan_path, wider).
-static func _plan_path(so: SliceOrbit, p: Patch, target: Vector3) -> Array[Vector3]:
+static func _plan_path(so: SliceOrbit, p: Patch, target: Vector3, N: int = 41) -> Array[Vector3]:
 	var out: Array[Vector3] = []
 	var space: PhysicsDirectSpaceState3D = p.get_world_3d().direct_space_state
 	var u: Vector3 = p.global_position.normalized()
@@ -540,7 +564,6 @@ static func _plan_path(so: SliceOrbit, p: Patch, target: Vector3) -> Array[Vecto
 	q.shape = box
 	q.collision_mask = p.collision_mask
 	q.exclude = [p.get_rid()]
-	const N: int = 41
 	var w: int = 2 * N + 1
 	var at: Callable = func(i: int) -> Vector3:
 		return p.global_position + fr.x * ((i % w - N) * 0.5) + fr.z * ((i / w - N) * 0.5)

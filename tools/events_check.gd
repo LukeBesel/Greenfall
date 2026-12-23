@@ -49,23 +49,26 @@ func _ready() -> void:
 	ev.streak.add_scoop(65.0)  # tier 2
 	var info2: Dictionary = ev.apply_bale_bonus({"value": BigNum.from_float(100.0)})
 	_check("streak_bonus_on_bale", absf((info2["value"] as BigNum).to_float() - 106.0) < 0.01, str((info2["value"] as BigNum).to_float()))
-	# --- Rain: dry plants get watered.
+	# --- Rain: clean ground greens faster while it rains (the player no longer plants or waters;
+	# with planting by hand turned back on, dry plants get watered instead).
 	var g: Garden = s.garden
-	var slot: int = -1
-	for k: int in g.slot_species.size():
-		if g.slot_species[k] < 0:
-			slot = k
-			break
-	GameState.add_currency("seeds", BigNum.from_float(5))
-	g.slot_species[slot] = 0
-	g.slot_water[slot] = 0.0
 	_check("rain_start", ev.start("rain_shower", true))
-	ev._tick_t = 2.0
-	await _frames(3)
-	_check("rain_waters", g.slot_water[slot] > 20.0, str(g.slot_water[slot]))
+	if AutoGrow.on():
+		await _frames(3)
+		_check("rain_greens_faster", is_equal_approx(g.rain_mult, WorldEvents.RAIN_GROW), str(g.rain_mult))
+	else:
+		var slot: int = g.slot_species.find(-1)
+		_check("rain_has_soil", slot >= 0, "%d slots" % g.slot_species.size())
+		if slot >= 0:
+			g.slot_species[slot] = 0
+			g.slot_water[slot] = 0.0
+			ev._tick_t = 2.0
+			await _frames(3)
+			_check("rain_waters", g.slot_water[slot] > 20.0, str(g.slot_water[slot]))
 	ev.active["left"] = 0.0
 	await _frames(2)
 	_check("rain_ends", ev.active.is_empty())
+	_check("rain_growth_back_to_normal", is_equal_approx(g.rain_mult, 1.0), str(g.rain_mult))
 	# --- Robot hiccup: the robot freezes, E fixes it.
 	var r: Robot = s.fleet.spawn("scoopie", 0, Vector3(3, 0.2, 3), 0.0, "Hic")
 	await _frames(2)
@@ -86,10 +89,15 @@ func _ready() -> void:
 		var fl: String = str((e.get("requires", {}) as Dictionary).get("flag", ""))
 		if fl != "":
 			GameState.flags[fl] = true
+	# Nothing is planted in a fresh slice, crates no longer drop by themselves and no crew is hired:
+	# a hex grown to level 4 meets the wildlife visit's gate.
+	var hl: HexLevels = s.hex_levels
+	hl.levels[0] = 4
 	WorldEvents.persist_state()["next_in"] = 0.05
 	await _frames(10)
 	_check("scheduler_starts_event", not ev.active.is_empty(), str(ev.active.get("id", "")) if not ev.active.is_empty() else str(WorldEvents.eligible_ids(ev.context())))
 	ev.cancel()
+	hl.levels.erase(0)
 	_check("next_delay_set", float(WorldEvents.persist_state()["next_in"]) >= 200.0)
 	print("[events-check] %s (%d failures)" % ["OK" if _fails == 0 else "FAILED", _fails])
 	get_tree().quit(1 if _fails > 0 else 0)

@@ -12,6 +12,11 @@ extends RefCounted
 const HIDDEN := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3(0, -50, 0))
 const NEAR_RADIUS: Array[float] = [26.0, 32.0, 32.0, 44.0]  # by quality preset, metres to hex centre
 const FAR_TRIS: Array[int] = [80, 120, 180, 240]
+## On Low a far mesh is reduced further, while the engine's own measure of how far its shape strays
+## (surface_get_lod_size, metres) stays under this, and never under LEAST_TRIS. At 26 m, where the far
+## band begins, 4 cm are one pixel of Low's picture on a 1080p screen; most of it lies 40 to 80 m away.
+const FAR_OFF_M: Array[float] = [0.16, 0.0, 0.0, 0.0]
+const LEAST_TRIS: int = 16
 ## Models whose near mesh stays heavy (importer LODs stall: the 10k-triangle plastic crate)
 ## switch closer, to a far mesh with 4x the usual budget.
 const HEAVY_TRIS: int = 3000
@@ -61,7 +66,7 @@ func add_group(parent: Node3D, name: String, model: String, near_mesh: Mesh, pid
 	var heavy: bool = _tris(near_mesh) > HEAVY_TRIS
 	_heavy.append(1 if heavy else 0)
 	var mm_n := _new_mm(near_mesh, pids.size())
-	var mm_f := _new_mm(far_mesh(model, FAR_TRIS[clampi(quality, 0, 3)] * (4 if heavy else 1)), pids.size())
+	var mm_f := _new_mm(far_for(model, quality, heavy), pids.size())
 	near_mm.append(mm_n)
 	far_mm.append(mm_f)
 	_near_pids.append(PackedInt32Array())
@@ -287,6 +292,44 @@ static func far_mesh(id: String, max_tris: int) -> Mesh:
 		_far[key] = lite
 		return lite
 	_far[key] = out
+	return out
+
+
+## The far mesh of a model at this quality preset.
+static func far_for(id: String, quality: int, heavy: bool = false) -> Mesh:
+	var q: int = clampi(quality, 0, 3)
+	var tris: int = FAR_TRIS[q] * (4 if heavy else 1)
+	if FAR_OFF_M[q] <= 0.0:
+		return far_mesh(id, tris)
+	var key: String = "%s@%d light" % [id, tris]
+	if not _far.has(key):
+		_far[key] = lighter(far_mesh(id, tris), FAR_OFF_M[q])
+	return _far[key]
+
+
+## `mesh` with as few triangles as keep its shape within `off_m` metres; its texture seams hold.
+static func lighter(mesh: Mesh, off_m: float) -> Mesh:
+	if mesh == null or off_m <= 0.0:
+		return mesh
+	var out := ArrayMesh.new()
+	var made: Array = []
+	for s: int in mesh.get_surface_count():
+		var arrays: Array = AssetLib.surf_arrays(mesh, s).duplicate()
+		if arrays[Mesh.ARRAY_INDEX] == null or (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).is_empty():
+			return mesh
+		var im := ImporterMesh.new()
+		im.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		im.generate_lods(180.0, 180.0, [])
+		for li: int in im.get_surface_lod_count(0):
+			if im.get_surface_lod_size(0, li) > off_m or im.get_surface_lod_indices(0, li).size() < LEAST_TRIS * 3:
+				break
+			arrays[Mesh.ARRAY_INDEX] = im.get_surface_lod_indices(0, li)
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		out.surface_set_material(s, mesh.surface_get_material(s))
+		made.append(arrays)
+	if _tris(out) >= _tris(mesh):
+		return mesh
+	AssetLib.surf_note(out, made)
 	return out
 
 

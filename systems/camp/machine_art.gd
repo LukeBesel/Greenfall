@@ -11,6 +11,8 @@ extends RefCounted
 ##
 ##   put_sign(kit, id, pos, rot, two_sided)  the round sign of machine `id` (data: signs.<id>)
 ##   sign_post(id, height)               the same sign on its own post (a Kit; origin on the ground)
+##   sign_stalk(id, stalk)               the same sign on a short stalk
+##   dress(kit, mesh)                    the signs' hardware (assets/yard/signs.glb) under a Kit's mesh
 ##   pod_service()                       the repair cart and cones by the crashed pod (story/crash_site.gd)
 ##   baler_body() / baler_platen() / baler_gate()    automation/auto_baler.gd
 ##   belt_pad() / belt_turntable() / belt_segment()  automation/conveyor.gd (the Belt Drive)
@@ -74,6 +76,18 @@ static func _hex(v: Variant, fallback: Color) -> Color:
 
 # --- Picture signs -----------------------------------------------------------------------------------
 
+## The signs' hardware (tools/yard_build/machines/signs.py): the cast ring with its strap, bolts and
+## hood, the post's foot, shaft and yoke, the short stalk. The picture (rim disc, enamel face and
+## pictogram, coloured from the data) stays in the caller's Kit; the hardware is hung under the
+## Kit's mesh when Kit.into makes it (dress), so every caller of put_sign gets it.
+const SIGN_GLB: String = "res://assets/yard/signs.glb"
+const SIGN_NEAR_M: float = 30.0
+const SIGN_HW: String = "SignHardware"  # the hardware nodes' names start with this
+const SIGN_RIM_K: float = 0.958   # the Kit's rim disc, of the sign's radius: it fills the ring's bore
+const POST_FOOT_H: float = 0.34   # the file's Foot
+const YOKE_GRIP: float = 0.5 / 0.36  # how far under the sign's centre the post ends, in sign radii
+
+
 ## The round picture sign of machine `id`, facing +Z after `rot` (degrees), centred on `pos`.
 ## two_sided: the picture on the back as well (signs on posts).
 static func put_sign(k: YardArt.Kit, id: String, pos: Vector3, rot: Vector3 = Vector3.ZERO, two_sided: bool = false) -> void:
@@ -82,21 +96,23 @@ static func put_sign(k: YardArt.Kit, id: String, pos: Vector3, rot: Vector3 = Ve
 		return
 	var size: float = float(d.get("size", SIGN_BASE))
 	var u: float = size / SIGN_BASE
-	# [art4] Old enamel signs: the data's colours taken down a step (candy rims read as cartoon), a
-	# thinner pressed rim; the kit's wear chips and rusts them like the machines they stand on.
+	# [art4] Old enamel signs: the data's colours taken down a step (candy rims read as cartoon);
+	# the kit's wear chips and rusts them like the machines they stand on.
 	var rim: Color = _aged(_hex(d.get("rim"), YardArt.ORANGE), 0.35)
 	var face: Color = _aged(_hex(d.get("face"), YardArt.CREAM), 0.15)
 	var ink: Color = _hex(d.get("ink"), YardArt.DARK)
 	var accent: Color = _aged(_hex(d.get("accent"), rim), 0.25)
 	var r: float = size * 0.5
 	k.push(ProcMesh.xf(pos, rot))
-	k.cyl(r, 0.056, Vector3.ZERO, rim, Vector3(90, 0, 0), 0.012, 24)
-	for i: int in 8:  # rim bolts
-		var a: float = TAU * (i + 0.5) / 8.0
-		k.bolt(Vector3(cos(a) * (r - 0.022 * u), sin(a) * (r - 0.022 * u), 0.028), Vector3.BACK, YardArt.STEEL, 0.012 * u)
+	# The ring round it (cast ring, strap, bolts, hood) is the file's: see dress().
+	var rows: Array = k.get_meta("sign_rings", [])
+	rows.append([k._stack.back() * Transform3D(Basis.from_scale(Vector3.ONE * u), Vector3.ZERO), two_sided])
+	k.set_meta("sign_rings", rows)
+	k.cyl(r * SIGN_RIM_K, 0.056, Vector3.ZERO, rim, Vector3(90, 0, 0), 0.012, 24)
 	for side: int in (2 if two_sided else 1):
 		k.push(Transform3D(Basis(Vector3.UP, PI * side), Vector3.ZERO))
-		k.cyl(r - 0.042 * u, 0.02, Vector3(0, 0, 0.036), face, Vector3(90, 0, 0), 0.006, 24)
+		# The enamel face takes no wear ("pad"): chipped and rusted edges ate into the picture.
+		k.cyl(r - 0.042 * u, 0.02, Vector3(0, 0, 0.036), face, Vector3(90, 0, 0), 0.006, 24, "pad")
 		_icon(k, str(d.get("icon", id)), u, ink, accent, face)
 		k.pop()
 	k.pop()
@@ -106,26 +122,71 @@ static func put_sign(k: YardArt.Kit, id: String, pos: Vector3, rot: Vector3 = Ve
 static func sign_post(id: String, height: float = 2.6) -> YardArt.Kit:
 	var k := YardArt.Kit.new()
 	k.sign_post = true
-	var d: Dictionary = sign_def(id)
-	var r: float = float(d.get("size", SIGN_BASE)) * 0.5
-	k.cyl(0.2, 0.1, Vector3(0, 0.05, 0), YardArt.DARK, Vector3.ZERO, 0.025, 8)
-	k.cyl(0.14, 0.18, Vector3(0, 0.19, 0), YardArt.TEAL_D, Vector3.ZERO, 0.03, 8, "paint", 0.1)
-	k.hazard(Vector3(0.13, 0.3, 0.13), Vector3(0, 0.45, 0))
-	k.cyl(0.055, height - r - 0.2, Vector3(0, (height - r + 0.2) * 0.5, 0), YardArt.TEAL, Vector3.ZERO, 0.012, 10)
-	k.cyl(0.075, 0.06, Vector3(0, height - r - 0.03, 0), YardArt.GUNMETAL, Vector3.ZERO, 0.015, 10)
 	put_sign(k, id, Vector3(0, height, 0), Vector3.ZERO, true)
+	k.set_meta("sign_stand", ["post", height, float(sign_def(id).get("size", SIGN_BASE))])
 	return k
 
 
 ## The sign of machine `id` on a short stalk (origin: the stalk's foot): for a bench top or a roof edge.
 static func sign_stalk(id: String, stalk: float = 0.3) -> YardArt.Kit:
 	var k := YardArt.Kit.new()
-	var r: float = float(sign_def(id).get("size", SIGN_BASE)) * 0.5
-	for x: float in [-0.12, 0.12]:
-		k.box(Vector3(0.05, stalk + 0.06, 0.05), Vector3(x, stalk * 0.5, 0), YardArt.TEAL, Vector3.ZERO, 0.012)
-	k.box(Vector3(0.4, 0.05, 0.12), Vector3(0, 0.025, 0), YardArt.GUNMETAL, Vector3.ZERO, 0.012)
-	put_sign(k, id, Vector3(0, stalk + r, 0), Vector3.ZERO, true)
+	var size: float = float(sign_def(id).get("size", SIGN_BASE))
+	put_sign(k, id, Vector3(0, stalk + size * 0.5, 0), Vector3.ZERO, true)
+	k.set_meta("sign_stand", ["stalk", stalk, size])
 	return k
+
+
+## Hangs the signs' hardware under `m`, the mesh Kit.into just made from `k` (called by Kit.into).
+## A sign on a post or a stalk gets its whole stand as one mesh (and a Far mesh at distance); any
+## other sign gets its ring. Each shows the file's Low mesh on Low (YardModels).
+static func dress(k: YardArt.Kit, m: MeshInstance3D) -> void:
+	for c: Node in m.get_children():  # into() may run again on the same node
+		if str(c.name).begins_with(SIGN_HW):
+			m.remove_child(c)
+			c.queue_free()
+	var rings: Array = k.get_meta("sign_rings", [])
+	if rings.is_empty():
+		return
+	var stand: Array = k.get_meta("sign_stand", [])
+	if not stand.is_empty():
+		var key: String = "sign %s %.3f %.3f " % stand
+		var near := MeshInstance3D.new()
+		near.name = SIGN_HW
+		near.mesh = YardModels._join(key + "near", SIGN_GLB, stand_rows(stand, ""))
+		near.set_meta("yard_on_low", false)
+		var low := MeshInstance3D.new()
+		low.name = SIGN_HW + "Low"
+		low.mesh = YardModels._join(key + "low", SIGN_GLB, stand_rows(stand, "Low"))
+		low.set_meta("yard_on_low", true)
+		for n: MeshInstance3D in [near, low]:
+			YardModels._near(n, SIGN_NEAR_M)
+			m.add_child(n)
+		var far: MeshInstance3D = YardModels._far(m, SIGN_HW + "Far", YardModels._join(key + "far", SIGN_GLB, stand_rows(stand, "Far")), SIGN_NEAR_M)
+		if k.sign_post:  # the camera's sight rule for posts (SphereCam._clear_sight) takes the stand with the picture
+			for n: MeshInstance3D in [near, low, far]:
+				n.add_to_group(&"yard_sight_post")
+		return
+	for i: int in rings.size():
+		# No Far mesh here: at distance the machine's own far mesh stands in for its sign.
+		var node := YardModels._part(m, SIGN_HW + (str(i + 1) if i > 0 else ""), SIGN_GLB, "Rim" if bool(rings[i][1]) else "RimBack", SIGN_NEAR_M)
+		node.transform = rings[i][0]
+
+
+## The parts of a stand and where they go (YardModels._join rows): `stand` is ["post", the sign's
+## height, its size] or ["stalk", the stalk's height, the sign's size].
+static func stand_rows(stand: Array, lod: String) -> Array:
+	var h: float = float(stand[1])
+	var size: float = float(stand[2])
+	var u: float = size / SIGN_BASE
+	var su := Basis.from_scale(Vector3.ONE * u)
+	if str(stand[0]) == "stalk":
+		return [["Stalk" + lod, Transform3D(Basis.from_scale(Vector3(1, h / 0.3, 1)), Vector3.ZERO)],
+			["Rim" + lod, Transform3D(su, Vector3(0, h + size * 0.5, 0))]]
+	var top: float = h - size * 0.5 * YOKE_GRIP  # the shaft ends inside the yoke's socket
+	return [["Foot" + lod, Transform3D.IDENTITY],
+		["Shaft" + lod, Transform3D(Basis.from_scale(Vector3(1, maxf(0.05, top - POST_FOOT_H + 0.02), 1)), Vector3(0, POST_FOOT_H - 0.02, 0))],
+		["Yoke" + lod, Transform3D(su, Vector3(0, h, 0))],
+		["Rim" + lod, Transform3D(su, Vector3(0, h, 0))]]
 
 
 ## A flat pictogram bar (w x h, centre x,y in the sign's plane; `layer` 1 lies over layer 0).
