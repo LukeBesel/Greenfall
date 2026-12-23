@@ -11,6 +11,7 @@ extends Node
 ## A worker that sleeps needs a moment to wake up; that is not a queue.
 const WAKE_US: int = 1000
 ## Then one step runs whatever it costs: other long work must not hold the bales for ever.
+## Not behind the loading screen: nobody sees a bale there, and that step would wait for every shader.
 const MAX_SKIP_MS: int = 5000
 
 var skipped: int = 0  # steps, since the start
@@ -54,7 +55,7 @@ func queue_is_long() -> bool:
 func _before_step() -> void:
 	var now: int = Time.get_ticks_msec()
 	var skip: bool = queue_is_long()
-	if skip and _off and now - _off_since > MAX_SKIP_MS:
+	if skip and _off and now - _off_since > MAX_SKIP_MS and not Loader.active:
 		skip = false
 	if skip != _off:
 		_off_since = now

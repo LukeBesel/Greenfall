@@ -138,6 +138,6 @@
     "event_wildlife_visit": [["Something alive is moving out there. Not a robot."], ["A visitor! Go slowly. Take a picture, it lasts longer."], ["The thriving hexes are calling things home. Look."]],
     "event_won": [["Well done. That's going in my log."], ["Nicely handled."], ["You make this look easy."]],
     "streak_max": [["You're on a roll!"], ["Max streak. The scoop is singing."], ["Look at you go."]],
-    "contract_done": [["Contract complete. Collect at the workbench."], ["Another contract done. Tokens are waiting."], ["Contract fulfilled. The board's lit up green."]]
+    "contract_done": [["Request complete. Collect at the workbench."], ["Another request done. Your reward is waiting."], ["Request done. The board's lit up green."]]
   }
 }
