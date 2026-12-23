@@ -738,7 +738,7 @@ func prepare_async() -> void:
 		var lm_tris: int = LANDMARK_TRIS[clampi(Settings.quality, 0, 3)]
 		var warm_one := func(m: String) -> void:
 			var nm: Mesh = AssetLib.model_mesh_lite(m, [320, 500, 700, 700][q])
-			var fm: Mesh = JunkLod.far_mesh(m, JunkLod.FAR_TRIS[q] * (4 if JunkLod._tris(nm) > JunkLod.HEAVY_TRIS else 1))
+			var fm: Mesh = JunkLod.far_for(m, q, JunkLod._tris(nm) > JunkLod.HEAVY_TRIS)
 			if not DevHooks.has("no-far-single"):
 				JunkFarSingle.single(fm)
 		if BuildBudget.threads_ok():
@@ -762,7 +762,7 @@ func prepare_async() -> void:
 			for m: String in todo:
 				var nm2: Mesh = AssetLib.model_mesh_lite(m, [320, 500, 700, 700][q])
 				JunkLooks.dressed(nm2, m)
-				var fm2: Mesh = JunkLod.far_mesh(m, JunkLod.FAR_TRIS[q] * (4 if JunkLod._tris(nm2) > JunkLod.HEAVY_TRIS else 1))
+				var fm2: Mesh = JunkLod.far_for(m, q, JunkLod._tris(nm2) > JunkLod.HEAVY_TRIS)
 				if not DevHooks.has("no-far-single"):
 					JunkLooks.far(JunkFarSingle.single(fm2), m)
 				await BuildBudget.check("junk looks")
@@ -786,7 +786,7 @@ func _build_far(g: int) -> void:
 func _far_mesh_of(g: int) -> Mesh:
 	if _g_look[g] != "":  # [art3] a kit piece: its own light mesh, the kit's one material
 		return JunkLooks.look_mesh(_g_look[g], 1)
-	var fm: Mesh = JunkLod.far_mesh(_g_model[g], JunkLod.FAR_TRIS[quality] * (4 if _g_heavy[g] == 1 else 1))
+	var fm: Mesh = JunkLod.far_for(_g_model[g], quality, _g_heavy[g] == 1)
 	return fm if DevHooks.has("no-far-single") else JunkLooks.far(JunkFarSingle.single(fm), _g_model[g])  # [orbE] one draw per far model
 
 

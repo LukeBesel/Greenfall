@@ -12,6 +12,7 @@ extends Control
 ##   is doing (CrewTalk.look_text).
 ## Robots behind the planet's horizon are not drawn. Everything is drawn in one _draw pass.
 
+const CARD_W := 400.0  ## about the widest the crew card gets
 const ROLE_COL: Dictionary = BotBadge.ROLE_COL
 # l10n:begin
 const ROLE_NAME: Dictionary = {"clean": "Cleaners", "haul": "Haulers", "plant": "Planters", "water": "Waterers", "skim": "Skimmers", "find": "Parts Finder"}
@@ -594,9 +595,28 @@ func _draw() -> void:
 	# The card (left, under the cube counter) and the paint hints (top centre, clear of the HUD).
 	var hud := crew.world.get("hud") as HUD if is_instance_valid(crew.world) else null
 	var wallet := hud.top_left_rect() if hud else Rect2()
+	var hints: Array = hint_lines(cmd)
+	var left := wallet.end.x + 12.0
+	var room := size.x - left - 48.0
+	var face := _font
+	var w0 := face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+	var w1 := face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	var w2 := face.get_string_size(hints[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	if maxf(maxf(w0, w1), w2) > room:
+		face = UITheme.face("cond_semibold")
+		w0 = face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+		w1 = face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+		w2 = face.get_string_size(hints[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	var hint_width := maxf(maxf(w0, w1), w2)
+	var bw := hint_width + 36.0
+	var mid_x := maxf(size.x * 0.5, left + bw * 0.5)
+	var top := JunoHub.inset  # under Juno's tabs
+	var hint_box := Rect2(Vector2(mid_x - bw * 0.5, 16 + top), Vector2(bw, 83 if w2 > 0 else 62))
 	# Reserve both wallet rows so a Parts payment won't move the controls.
 	# Keep a strip below the card for hover text on narrow displays.
 	var origin := Vector2(22, maxf(112.0, wallet.end.y + 8.0))
+	if JunoHub.inset > 0.0 and hint_box.position.x < origin.x + CARD_W:  # his tabs push the hints down to the card
+		origin.y = maxf(origin.y, hint_box.end.y + 8.0)
 	var progress: Array = []
 	if yard >= 0:
 		var count := ob.survey_work
@@ -686,23 +706,6 @@ func _draw() -> void:
 			x += 22.0
 		draw_string(_font, Vector2(x, y), str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, l["col"])
 		y += 7.0
-	var hints: Array = hint_lines(cmd)
-	var left := wallet.end.x + 12.0
-	var room := size.x - left - 48.0
-	var face := _font
-	var w0 := face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-	var w1 := face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-	var w2 := face.get_string_size(hints[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-	if maxf(maxf(w0, w1), w2) > room:
-		face = UITheme.face("cond_semibold")
-		w0 = face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-		w1 = face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-		w2 = face.get_string_size(hints[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-	var hint_width := maxf(maxf(w0, w1), w2)
-	var bw := hint_width + 36.0
-	var mid_x := maxf(size.x * 0.5, left + bw * 0.5)
-	var top := JunoHub.inset  # under Juno's tabs
-	var hint_box := Rect2(Vector2(mid_x - bw * 0.5, 16 + top), Vector2(bw, 83 if w2 > 0 else 62))
 	draw_style_box(_box, hint_box)
 	panels.append({"name": "hints", "rect": hint_box, "text_w": hint_width})
 	draw_circle(Vector2(mid_x - w0 * 0.5 - 4.0, 36 + top), 7.0, zcol)

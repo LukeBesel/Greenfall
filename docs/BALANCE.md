@@ -879,7 +879,7 @@ planets) is capped until the listed tech is found; each tech is found when its p
 
 | Planet | Found there (at 25%) | Where it is needed |
 |---|---|---|
-| Verdance | (start) | Its own cap: 68% without the Deep Drill, 80% without the Tide Pump, 90% without the Heat Core, 97% without the Cryo Beacon |
+| Verdance | (start) | Its own cap: 68% without the Deep Drill, 80% without the Tide Pump, 90% without the Cryo Beacon, 97% without the Heat Core |
 | Ochre | Deep Drill | Verdance's buried landfill: Dune Charts research, so the Dust Flats; caps Ochre at 75% without the Tide Pump, 90% without the Heat Core |
 | Tidewell | Tide Pump | Verdance's flooded streets: Pump Works, so the Sunken City; Ochre's last quarter; caps Tidewell at 75% without the Cryo Beacon, 90% without the Heat Core |
 | Rime | Cryo Beacon | Verdance's Ark Beacon (the Cradle Returns and the finale); Tidewell's last quarter; Rime itself caps at 80% without the Heat Core |

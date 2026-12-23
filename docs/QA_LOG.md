@@ -1,5 +1,46 @@
 # QA log (second Claude owns this file)
 
+## Solid trash, real trips for the other tools, random keys, every screen at four sizes, 23 December 2026 (branch `team/tool-trips`)
+
+**Planet 1 has not become longer since trash is solid (PR 223).** New game to the ending with real keys, seed 4471, game minutes, no graphics card, build `c93c7528`. The first column is the range of four runs from before. C ended 1.6 minutes later than the slowest of those, A and D earlier than all of them: that is the spread between runs.
+
+| Milestone | Before | A (never hops) | C (hops) | D (PR 252 merged in) |
+|---|---:|---:|---:|---:|
+| Landing Yard base level 2 | 17.1 to 20.2 | 18.0 | 18.2 | 18.5 |
+| West bank done | 42.9 to 43.7 | 39.5 | 43.2 | 41.3 |
+| Base 2 awake | 58.8 to 61.2 | 60.1 | 62.3 | 57.9 |
+| Base 3 awake | 69.8 to 72.6 | 71.6 | 71.6 | 69.0 |
+| Base 4 awake | 77.5 to 82.6 | 78.1 | 82.3 | 76.8 |
+| Base 5 awake | 87.5 to 95.9 | 91.7 | 91.7 | 86.6 |
+| Base 6 awake | 97.1 to 104.2 | 100.5 | 101.2 | 95.3 |
+| 10% clean | 108.3 to 112.8 | 107.0 | 114.4 | 106.7 |
+| 15% clean | 123.4 to 126.2 | 121.9 | 128.3 | 122.2 |
+| Free play after the ending | 124.3 to 127.9 | 121.9 | 129.5 | 123.0 |
+
+**What did get slower:** the long walk to Garden Row. Before: 215 to 291 seconds, no snags. A: 355 seconds, 12 snags. C: 428 seconds, 27 snags. D: 274 seconds, no snags, with 24 hops; D had PR 252 and a walker that hops on this walk, so the two cannot be told apart. The total hides it, because robots earn in the meantime.
+
+**One player stood still for good** between two pieces of trash near the west bridge (four tries of 150 seconds). That was the script: it hopped over bales but never over trash. Checked with real keys by the trash piles thread: Lumi gets out in at least 7 of 8 directions. `walk_opening.gd` and `walk_journey.gd` hop onto trash now, as a person would.
+
+**The real trips for the tools, nothing handed over.** One save after the ending, each planet played by the pacing bot to 25%, flights by clicks on the real buttons, standing at the rocket set by the script.
+
+| Tool | Planet | Minutes there until the tool | Flight home | Verdance's limit |
+|---|---|---:|---|---|
+| Tide Pump | Tidewell | 121 | worked | 80 to 90% |
+| Cryo Beacon | Rime | 212 (the bot had nothing left in its area from minute 91 and stood idle) | worked | stays at 90%: Anvil's Heat Core is the 90% step |
+| Heat Core | Anvil | still running when this was written, 13% after 158 minutes | | |
+
+**Rime's flight list did not open at first**, each time from the same save. Bales stood beside the rocket, and a bale in reach takes E before the rocket. The screen says so; my script read the rocket's own prompt instead. It walks to a free side now. A player may have to do the same.
+
+**For the planets thread:** the cards lead to Rime before Anvil, but Verdance needs Anvil's tool first (90 to 97%), so Rime's brings nothing home at once. PR 222 swaps the two steps; the limits in the table are from before that. On Rime the wallet rose from 2.8 to 74 million in 13 minutes while Lumi worked. The planets thread puts that down to the bot no longer paying for new bases (worked out, not run again). `heap_settle.gd` (lines 222 and 252) logged 365 "Out of bounds" errors in 66 minutes on Rime; the trash piles thread has it.
+
+**Random keys, clicks, menus, pausing, saving and quitting at bad moments.** More than 4 hours of game time, from a new game and from a save after the ending, with other dice at each start. The game was closed or killed more than 50 times, often with a screen open; every start had everything the last save held, the controls always came back and there was no script error. Three alarms were the check's own: robots earn while the file is written, a save made between two bases starts at the nearest one, and a slow frame at 6 times speed is over a second of play time.
+
+**Screens in French and German (two of the three longest languages) at 1280x720, 1920x1080, 3440x1440 and 1500x1000.** The layout check covers both languages, at normal and 1.25 text size on one late save. The pictures are French at normal size, and I looked at them. Fixed: the rocket list did not refit after the window shrank; the tabs above the music list could not be reached with a controller; long corner messages lost their end; the robots page and its hints overlapped; "Mk V" broke over two lines; two sentences ran together in the settings; a comma as thousands mark. Left alone: at 1280 wide Juno's bar covers the tail of the money panel, and the map's list names six bases only.
+
+**UNTESTED:** a real person, frame rate, other languages by eye, a real controller.
+
+Commands: `--walk-planets --walk-planets-tool --tool-trip-last=4` on a save after the ending; `--full-run --random-soak=25 --random-soak-seed=N`, again and again on one save; `--ui-audit --ui-audit-locales=fr,de --ui-audit-sizes=...` (`tools/ui_audit_run.gd`). The whole test set on this branch with `team/lead` c93c7528: 4,477 pass, 2 pending, 1 failure from my own change, fixed.
+
 ## The last tenth, the way to towns 7 to 10, and the real trip to Ochre, 23 December 2026 (branch `team/last-tenth`)
 
 **From 90% of a planet on, finished crews go where trash is left.** Before, robots only worked round their own base, and a clean base's cleaners swept streets that do not count. Now its cleaners, and its haulers once no bale waits there, ride to the base with the most ground left per cleaner (`move_on` in `data/robots.json`, `CrewRide.move_on`). Water robots, planters, waterers, finders, robots Lumi can see and robots called to painted ground stay. Nothing changes before 90%, so the 15% ending cannot move.
@@ -28,6 +69,28 @@ Same normal player from the same save after the ending, one run each, game minut
 **UNTESTED:** the trips for the other three tools, crews moving on in a long run on planets 2 to 5 (checked STAGED on each real globe: 40 blocks left at the last base, clean 3 to 4 minutes later), screen sizes, a real person.
 
 Commands: `--full-run --full-clean` as below, `--walk-planets --walk-planets-tool` on a save after the ending.
+
+
+## One save from a new game through the planets, 23 December 2026 (branch `team/whole-game`)
+
+One save, nothing handed over: Verdance by `--full-run` with real keys and clicks, the later planets by the pacing bot, every flight with real keys and clicks. The script sets Lumi down beside the rocket instead of walking there. Built on `c290a70f` with PR 242. No graphics card, one run.
+
+| Planet | Minutes there until the next planet opened (15%) | Robots then |
+|---|---:|---:|
+| Verdance | 136.9 | 26 |
+| Ochre | 86.6 | 53 |
+| Tidewell | 83.8 (Mk VI drive paid at 85.1) | 58 |
+| Rime, Anvil | UNTESTED so far | |
+
+Ochre and Tidewell are far under the 200 and 240 minutes aimed for. A save that starts on Ochre with `--planet-start` was at 3.2% after 95 minutes, so measure the length of a planet on an earned save.
+
+**Passed at Ochre, Tidewell and Rime:** launch from the map, the drive bought by a click, the planet's own money, the arrival crew given once, the save of every planet behind, a flight back with its pay, the Museum offered on the planet left, quit and Continue before and after each flight with the same crew, money, drive and share. Verdance's Museum was built for 500,000 cubes on a copy of the save and stood after Continue.
+
+**Fixed here:** a trash pile stacked again while it was still spreading threw a script error every frame (115 on Ochre).
+
+**Not fixed here, with the planet threads:** robots left on Ochre and Tidewell soon run out of work. All of them stand at the home base, because the other bases ask for a bench only. By the game's own estimate Ochre gained 1.0 point in 86 minutes away; Verdance, with a crew at each of six bases, gained 21.1 in 82.
+
+**Run it:** the two Verdance commands below, then on the same `--save-dir`, copying the save folder after each: `--orbit --no-intro --whole-game=play --autoplay --far-chain-max=1000000 --time-scale=8`, `--orbit --no-intro --whole-game=fly`, and so on. `--whole-game=museum`, `=visit --whole-game-to=0` and `=crews` are for a look aside (tools/whole_game.gd).
 
 ## Can anyone get stuck, how long for a person, and 15% to 100%, 23 December 2026 (branch `team/stuck-players`)
 

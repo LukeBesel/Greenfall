@@ -773,7 +773,7 @@ matched the actual surveyed count and the original 42 bales remained.
 
 These are physical survey results. [Homeward](../../systems/homeward.gd)
 still limited campaign progress to 68% on this profile. The Deep Drill,
-Tide Pump, Heat Core and Cryo Beacon remove the respective 68%, 80%, 90%
+Tide Pump, Cryo Beacon and Heat Core remove the respective 68%, 80%, 90%
 and 97% limits. Finishing the land alone never grants those technologies.
 
 ## Time spent on Verdance
@@ -847,15 +847,14 @@ once. The leaf should stay closed on the second visit.
 | --- | --- | ---: |
 | Deep Drill | 25% of Ochre | 68% |
 | Tide Pump | 25% of Tidewell | 80% |
-| Heat Core | 25% of Anvil | 90% |
-| Cryo Beacon | 25% of Rime | 97% |
+| Cryo Beacon | 25% of Rime | 90% |
+| Heat Core | 25% of Anvil | 97% |
 | All four earned | Return to Verdance for a live survey | 100% |
 
 [Homeward](../../systems/homeward.gd) takes the lowest applicable limit in
 [the planet data](../../data/homeward.json). A tool from a world closed in
-the current release cannot impose a limit. Earn the Cryo Beacon before the
-Heat Core and the limit can jump straight from 90% to 100% on earning the
-Heat Core. The system never takes away progress already credited.
+the current release cannot impose a limit. Each tool lifts the
+limit in the order the planets open. The system never takes away progress already credited.
 
 Cleared land remains cleared at the limit. The map can read a parked
 world's saved survey as soon as a tool is earned. On returning, the live

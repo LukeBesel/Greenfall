@@ -219,6 +219,9 @@ func on_signal_raised(tier_: int) -> void:
 	GameState.flags["wren_awake"] = true
 	say("wake" if tier_ == 1 else "signal_up", 1.0, true)
 	GameState.flags["wren_backlog"] = []
+	var home := HomewardDirector.of(world as Node)
+	if tier_ == 1 and home:
+		home.signal_up()
 
 
 ## Queue a line from a trigger pool. chance < 1 lets frequent events stay sparse.
