@@ -42,14 +42,68 @@ func _tris(v: RobotVisual, d: float) -> int:
 	return t
 
 
-func test_only_the_nearest_few_draw_their_full_body() -> void:
+func _full(bots: Array[RobotVisual]) -> Array:
+	return bots.map(func(v: RobotVisual) -> bool: return v.full_body)
+
+
+func test_far_from_the_camera_only_the_nearest_few_draw_their_full_body() -> void:
 	var bots := _crew(12)
+	for v: RobotVisual in bots:
+		v.position.z -= 14.0  # 18 m and on: past CLOSE_M for all
 	for q: int in 4:
 		Settings.quality = q
 		NearCrew.rank()
-		var full: Array = bots.map(func(v: RobotVisual) -> bool: return v.full_body)
-		assert_eq(full.count(true), NearCrew.MOST[q], "preset %d" % q)
-		assert_false(full.slice(NearCrew.MOST[q]).has(true), "and they are the nearest")
+		NearCrew.rank()
+		assert_eq(_full(bots).count(true), NearCrew.MOST[q], "preset %d" % q)
+		assert_false(_full(bots).slice(NearCrew.MOST[q]).has(true), "and they are the nearest")
+
+
+## Close up the light body shows, so nobody near wears it, except on Low.
+func test_close_to_the_camera_all_have_their_full_body() -> void:
+	var bots := _crew(10)  # 4 to 13 m
+	for q: int in 4:
+		Settings.quality = q
+		NearCrew.rank()
+		assert_eq(_full(bots).count(true), 2 if q == 0 else 10, "preset %d" % q)
+
+
+func test_a_crowd_at_one_bay_stays_drawable() -> void:
+	var bots := _crew(30, 0.2)  # all within 10 m
+	for q: int in 4:
+		Settings.quality = q
+		NearCrew.rank()
+		assert_eq(_full(bots).count(true), NearCrew.CLOSE_MOST[q], "preset %d" % q)
+		assert_false(_full(bots).slice(NearCrew.CLOSE_MOST[q]).has(true), "the nearest")
+
+
+## Light bodies look at you with the family's ring eyes, turned to the front and lit.
+func test_the_light_body_has_ring_eyes() -> void:
+	RobotVisual._load_wparts()
+	for part: String in ["sc_far", "sc_far_hover", "hb_far", "hb_far_open", "hb_far_carry", "hb_far_hover", "hb_far_hover_carry"]:
+		var a: Array = (RobotVisual._wparts[part] as Mesh).surface_get_arrays(0)
+		var pos: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+		var seen: Dictionary = {-1.0: 0, 1.0: 0}
+		for i: int in range(idx.size() - 108, idx.size(), 3):  # the rings are merged last: 2 x 18
+			var p: Vector3 = pos[idx[i]]
+			var n: Vector3 = (pos[idx[i + 2]] - p).cross(pos[idx[i + 1]] - p)
+			assert_lt(n.z, 0.0, "%s faces forward" % part)
+			assert_eq((a[Mesh.ARRAY_COLOR] as PackedColorArray)[idx[i]].g, 1.0)
+			seen[signf(p.x)] += 1
+		assert_eq(seen, {-1.0: 18, 1.0: 18}, part)
+
+
+## The light body of a job robot keeps the part that tells it from a Scoopie, in its one mesh.
+func test_the_light_body_keeps_its_kit() -> void:
+	for look: String in ["salvage", "restored", "modern", "hover"]:
+		for kind: String in ["finder", "seedling", "drip", "multibot"]:
+			var v := RobotVisual.new()
+			add_child_autofree(v)
+			v.build(kind, look)
+			var plain: Mesh = RobotVisual._wparts["sc_far_hover" if v.hover else "sc_far"]
+			var more: int = (v._far.mesh.get_faces().size() - plain.get_faces().size()) / 3
+			assert_eq(v._far.mesh.get_surface_count(), 1)
+			assert_between(more, 20, 220, "%s/%s kit triangles" % [kind, look])
 
 
 func test_each_robot_shows_exactly_one_body() -> void:
@@ -91,6 +145,29 @@ func test_two_robots_side_by_side_do_not_trade_places() -> void:
 	assert_false(bots[2].full_body)
 
 
+## Robots behind the camera move only every third frame (SphereBot): when the camera turns to them
+## the nearest already have their full body.
+func test_a_crew_behind_the_camera_is_ready_when_it_turns() -> void:
+	Settings.quality = 2
+	var surface := SphereSurface.new(500.0)
+	var bots: Array[SphereBot] = []
+	for i: int in 9:
+		var b := SphereBot.new()
+		add_child_autofree(b)
+		b.setup(surface, Vector3(0.0, 1.0, (18.0 + i * 1.5) / 500.0))
+		b.add_visual("scoopie", "restored")
+		bots.append(b)
+	_cam.global_position = Vector3(0, 502, 0)
+	_cam.look_at(Vector3(0, 502, -10))  # they are all behind it
+	await wait_seconds(0.8)
+	var full: Array = bots.map(func(b: SphereBot) -> bool: return (b.visual as RobotVisual).full_body)
+	assert_eq(full, [true, true, true, true, true, true, false, false, false])
+	_cam.look_at(Vector3(0, 502, 10))
+	await wait_seconds(0.5)
+	assert_eq(bots.map(func(b: SphereBot) -> bool: return (b.visual as RobotVisual).full_body), full, "turning changes nothing")
+	assert_false((bots[0].visual as RobotVisual)._is_far, "and its springs run")
+
+
 func test_a_load_that_comes_later_stays_hidden_with_the_body() -> void:
 	Settings.quality = 0
 	var bots := _crew(8)
@@ -113,5 +190,5 @@ func test_a_late_crew_costs_less_than_before() -> void:
 		for i: int in bots.size():
 			now += _tris(bots[i], 4.0 + i)
 		gut.p("[crew] preset %d: %d triangles, %d without the cap" % [q, now, all])
-		# The old bodies were 8,225 triangles or more each.
-		assert_lt(now, 26 * 8225 / 2, "preset %d" % q)
+		# The old bodies were 8,225 triangles or more each. (10 of these 26 stand within 14 m.)
+		assert_lt(now, int(26 * 8225 * 0.65), "preset %d" % q)

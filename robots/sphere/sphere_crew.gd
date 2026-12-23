@@ -2434,6 +2434,7 @@ func tick(delta: float) -> void:
 				near = false
 			else:
 				_think(u, delta)
+				_float(u, delta)
 				_update_centre(u)
 				continue
 		if _far_due == 0 or (int(u.get("slot", 0)) % _far_k - _far_first + _far_k) % _far_k >= _far_due:
@@ -2530,6 +2531,7 @@ func _promote(u: Dictionary) -> void:
 		b.add_child(lf)
 		lf.setup(self, u)
 	u["bot"] = b
+	_float(u, 0.0)
 	u.erase("spd0")
 	_near_n += 1
 	SphereBales.dress_cargo(b, (u["carry"] as Array).size(), u.get("manual_info", {}))
@@ -2573,6 +2575,13 @@ func _demote(u: Dictionary) -> void:
 	_near_n -= 1
 	if streamer:
 		streamer.remove_centre("bot:" + str(u["name"]))
+
+
+## A boat rides on the water it is over and on the bank when it lands.
+func _float(u: Dictionary, delta: float) -> void:
+	if str(u["type"]) in SphereRobotKinds.AFLOAT:
+		var b: SphereBot = u["bot"]
+		SphereRobotKinds.float_on(b, cells.state[unit_cell(u)] == 5, delta)
 
 
 func _update_centre(u: Dictionary) -> void:

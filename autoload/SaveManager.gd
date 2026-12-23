@@ -370,9 +370,31 @@ func _exit_tree() -> void:
 
 func _notification(what: int) -> void:
 	match what:
-		NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_PAUSED, \
+		NOTIFICATION_WM_CLOSE_REQUEST:
+			save_game()
+			# The engine quits right after this notification, unless it is told not to.
+			get_tree().auto_accept_quit = not _hold_quit()
+		NOTIFICATION_APPLICATION_PAUSED, \
 		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT:
 			save_game()
+
+
+var _quit_box: ChoiceBox
+
+
+## The window's close button and Cmd+Q, with a game that could not be written: say so once and stay,
+## as Quit in the pause menu does (ui/pause_menu.gd). A second close request always leaves.
+func _hold_quit() -> bool:
+	if not write_failed or loading() or not (enabled or dev_dir != ""):  # the title has nothing to save
+		return false
+	if is_instance_valid(_quit_box) and not _quit_box.is_queued_for_deletion():
+		return false
+	_quit_box = ChoiceBox.ask("", tr("The game could not be saved. Check for free disk space."),
+		[tr("Keep playing"), tr("Quit without saving")], true)
+	_quit_box.chosen.connect(func(i: int) -> void:
+		if i == 1:
+			FirstPicture.quit_game())
+	return true
 
 
 ## True while a rocket hop between hubs is in the air (planet/sites/hub_hop.gd). Lumi is 45 m up
@@ -446,7 +468,7 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		_write_task = WorkerThreadPool.add_task(func() -> void:
 			GardenSaveJob.finish(d, jobs)
 			box[0] = SaveManager.write_dict(path, d)
-			d.clear(), false, "autosave")
+			d.clear(), true, "autosave")  # high: a low one waits behind every shader still compiling
 		Hitch.mark("autosave gather", h)
 		return true
 	var ok: bool = write_dict(path, d)

@@ -7,7 +7,6 @@ extends Node3D
 ##   rain_shower       rain keeps every plant watered (2 min), puddles shimmer
 ##   robot_hiccup      a helper robot freezes; walk over and press E to fix it
 ##   wildlife_visit    a rare animal visits a Sustained/Thriving hex; press E for a photo
-##   rare_part_signal  a violet beam marks a buried part; dig it up for a bonus rare part
 ## Nothing is ever lost: an event that times out just ends. Rewards scale with progress (see
 ## progress_cubes) so they stay a spike, never a flood. Also owns the cleaning streak (Streak)
 ## and the per-bale streak bonus, applied by Patch when a bale is pressed. The Salvage Surge (a
@@ -94,7 +93,7 @@ static func pick_event(event_defs: Array, eligible: Dictionary, recent: Array, r
 
 
 ## Which events can run given a snapshot of the game: {junk_hexes, planted, robots,
-## max_hex_level, parts_left}.
+## max_hex_level}.
 static func eligible_ids(ctx: Dictionary) -> Dictionary:
 	var out: Dictionary = {}
 	for e: Dictionary in defs():
@@ -108,10 +107,8 @@ static func eligible_ids(ctx: Dictionary) -> Dictionary:
 		if int(req.get("hex_level", 0)) > int(ctx.get("max_hex_level", 0)):
 			ok = false
 		if str(req.get("flag", "")) != "" and not bool((ctx.get("flags", GameState.flags) as Dictionary).get(str(req["flag"]), false)):
-			ok = false  # [pace] needs an unlock (has_baler, has_signal_finder, ...: Pace.sync_flags)
+			ok = false  # [pace] needs an unlock (has_baler, ...: Pace.sync_flags)
 		if id == "supply_drop" and int(ctx.get("junk_hexes", 0)) <= 0:
-			ok = false
-		if id == "rare_part_signal" and int(ctx.get("parts_left", 0)) <= 0:
 			ok = false
 		if not bool(e.get("enabled", true)):
 			ok = false  # [pace] no spontaneous reward crates (owner playtest #2): supplies are found, never dropped
@@ -249,9 +246,6 @@ func _process(delta: float) -> void:
 	if _paused():
 		return
 	streak.tick(delta)
-	var schedule := persist_state()
-	if float(schedule.get("signal_wait", 0.0)) > 0.0:
-		schedule["signal_wait"] = maxf(0.0, float(schedule.signal_wait) - delta)
 	if not _loaded:
 		_loaded = true
 		resume_saved()
@@ -297,18 +291,13 @@ func context() -> Dictionary:
 	if hl:
 		for h: Variant in hl.levels:
 			lvl = maxi(lvl, int(hl.levels[h]))
-	var parts_left: int = f.part_found.count(0)
 	var fleet: Fleet = world.get("fleet") as Fleet
-	return {"junk_hexes": junk, "planted": planted, "robots": fleet.robot_total() if fleet else 0, "max_hex_level": lvl,
-		"parts_left": parts_left}
+	return {"junk_hexes": junk, "planted": planted, "robots": fleet.robot_total() if fleet else 0, "max_hex_level": lvl}
 
 
 func start_random() -> bool:
 	var st: Dictionary = persist_state()
 	var elig: Dictionary = eligible_ids(context())
-	# Apply before both the weighted roll and any fallback attempt.
-	if float(st.get("signal_wait", 0.0)) > 0.0:
-		elig.erase("rare_part_signal")
 	# Try the weighted pick first, then anything eligible (a pick can fail if no spot fits).
 	var first: String = pick_event(defs(), elig, st.get("recent", []), rng.randf(), int(sched().get("no_repeat", 2)))
 	if first != "" and start(first):
@@ -345,7 +334,7 @@ func start(id: String, force: bool = false) -> bool:
 	if not active.is_empty() or world == null:
 		return false
 	var d: Dictionary = def(id)
-	if d.is_empty() or (not force and id == "rare_part_signal"):
+	if d.is_empty():
 		return false
 	active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
 		"left": float(d.get("duration_s", 120)), "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),  # [v9d] the player's interact key, not a fixed E
@@ -357,7 +346,6 @@ func start(id: String, force: bool = false) -> bool:
 		"rain_shower": ok = _start_rain(d, force)
 		"robot_hiccup": ok = _start_hiccup(d, force)
 		"wildlife_visit": ok = _start_wildlife(d, force)
-		"rare_part_signal": ok = _start_signal(d, force)
 	if not ok:
 		_clear_props()
 		active = {}
@@ -372,14 +360,12 @@ func start(id: String, force: bool = false) -> bool:
 		arg = str(active.get("robot_name", "A robot"))
 	# A passing shower has no action to take. Its timed growth bonus
 	# already appears on the HUD, leaving the radio free for WREN.
-	if id == "rare_part_signal":
-		persist_state()["signal_wait"] = 25.0 * 60.0
-	if id != "rain_shower" and id != "rare_part_signal":
+	if id != "rain_shower":
 		var toast: String = Tutorial.glyphs(tr(str(d.get("toast", d.get("name", id)))))
 		EventBus.toast.emit(toast % arg if "%s" in toast else toast, "story")
 		Audio.play("blip", 1.25, -4.0)
 		Audio.play("chime", 1.5, -8.0)
-	if id != "rare_part_signal" and world.get("wren") != null:
+	if world.get("wren") != null:
 		world.wren.say("event_" + id, 1.0, true, {"robot": str(active.get("robot_name", "")), "animal": str(active.get("animal_name", ""))})
 	GameState.inc_stat("ev_events_started")
 	persist_state()["active"] = _saved_event()
@@ -415,7 +401,6 @@ func _finish(handled: bool, text: String = "") -> void:
 
 # --- The running event in the save [v15qa] ------------------------------------------------------
 
-## No "part": a buried part's index is its materialisation order on the globe, and the signal is retired.
 const SAVED_KEYS: Array[String] = ["hex", "took", "n0", "landed", "robot_name", "animal_id"]
 
 
@@ -476,7 +461,7 @@ func resume_saved() -> bool:
 	var left: float = float(saved.get("left", 0.0))
 	var ok: bool = false
 	# A legacy save can hold an event that has since been switched off (data/events.json
-	# enabled:false: supply_drop, rare_part_signal). It is dropped like one that cannot come back.
+	# enabled:false: supply_drop) or removed (rare_part_signal). It is dropped like one that cannot come back.
 	if not d.is_empty() and bool(d.get("enabled", true)) and left >= 2.0:
 		active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
 			"left": left, "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),
@@ -487,7 +472,6 @@ func resume_saved() -> bool:
 			"rain_shower": ok = _start_rain(d, false)
 			"robot_hiccup": ok = _start_hiccup(d, false)
 			"wildlife_visit": ok = _start_wildlife(d, false)
-			"rare_part_signal": ok = false  # Retired. Use the normal delay on Continue.
 		_resume = {}
 	if not ok:
 		_clear_props()
@@ -560,7 +544,6 @@ func _update_active(delta: float) -> void:
 		"rain_shower": _update_rain(delta)
 		"robot_hiccup": _update_hiccup(delta)
 		"wildlife_visit": _update_wildlife(delta)
-		"rare_part_signal": _update_signal()
 
 
 # --- Patch hooks -------------------------------------------------------------------------------
@@ -1110,69 +1093,6 @@ func _photo() -> void:
 	var got: String = _pay(rw, an.global_position, "wildlife_visit")
 	_animal_leave(an)
 	_finish(true, (tr("Snap! The %s is in your Collection. %s") if first else tr("Snap! Another lovely shot of the %s. %s")) % [str(active.get("animal_name", "visitor")), got])
-
-
-# --- Rare part signal --------------------------------------------------------------------------
-
-func _start_signal(_d: Dictionary, force: bool) -> bool:
-	var f: HexField = world.field
-	var pp: Vector3 = world.patch.global_position
-	var best: int = -1
-	var best_d: float = INF
-	for i: int in f.part_pos.size():
-		if f.part_found[i] == 1:
-			continue
-		var dd: float = OrbitUp.ground_dist(pp, f.part_pos[i])
-		var score: float = absf(dd - 25.0)  # not on top of Patch, not across the map
-		if (dd >= 8.0 or force) and score < best_d:
-			best_d = score
-			best = i
-	if not _resume.is_empty():  # [v15qa] the saved signal: the same part, if it still lies buried
-		best = int(_resume.get("part", -1))
-		if best < 0 or best >= f.part_pos.size() or f.part_found[best] == 1:
-			return false
-	if best < 0:
-		return false
-	var frame := SphereGrid.frame(f.part_pos[best].normalized()) if OrbitUp.on_globe() else Basis.IDENTITY
-	var offset := Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized()
-	var fuzzy: Vector3 = f.part_pos[best] + frame * offset * rng.randf_range(0.8, 2.6)
-	var pos: Vector3 = _gp(_saved_v3(_resume, "pos", fuzzy))
-	active["part"] = best
-	active["pos"] = pos
-	var col: Color = active["color"]
-	var root := Node3D.new()
-	root.name = "Signal"
-	add_child(root)
-	_keep(root)
-	root.global_position = pos
-	_upright(root)  # [orbB]
-	root.add_child(EventProps.beacon(col, 34.0, 0.4))
-	var ring: MeshInstance3D = EventProps.zone_ring(4.0, col)
-	root.add_child(ring)
-	active["ring"] = ring
-	var light := OmniLight3D.new()
-	light.light_color = col
-	light.light_energy = 1.5
-	light.omni_range = 6.0
-	light.position = Vector3(0, 1.5, 0)
-	root.add_child(light)
-	return true
-
-
-func _update_signal() -> void:
-	var ring: MeshInstance3D = active.get("ring")
-	if is_instance_valid(ring):
-		var s: float = 1.0 + 0.06 * sin(_anim_t * 5.0)
-		ring.scale = Vector3(s, 1, s)
-	var idx: int = int(active["part"])
-	var d: float = OrbitUp.ground_dist(world.patch.global_position, world.field.part_pos[idx])
-	active["progress"] = tr("Signal %d%%") % int(clampf(1.0 - d / 40.0, 0.0, 1.0) * 100.0)
-	if world.field.part_found[idx] == 1:
-		var got: String = _pay(def("rare_part_signal").get("reward", {}), world.field.part_pos[idx], "rare_part_signal")
-		Audio.play("fanfare", 1.0, -6.0)
-		_finish(true, tr("That was the signal: a stash with a rare part inside. %s") % got)
-	elif float(active["left"]) <= 0.0:
-		_finish(false, tr("The signal faded. The part is still down there; the detector will find it."))
 
 
 # --- Queries for the HUD and Command view --------------------------------------------------------

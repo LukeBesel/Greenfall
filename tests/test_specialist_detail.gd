@@ -145,7 +145,8 @@ func test_themed_specialists_keep_the_planet_robot_budgets() -> void:
 			if n.mesh != null:
 				faces += n.mesh.get_faces().size() / 3
 				count += 1
-		assert_lt(faces, 9000, kind)
+		# (22 Dec: the Skimmer wears the approved crew fittings; the cap in robots/near_crew.gd counts it.)
+		assert_lt(faces, 12000 if kind == "skimmer" else 9000, kind)
 		assert_lt(count, 50, kind)
 		assert_lt(v._far.mesh.get_faces().size() / 3, 1500, kind)
 		assert_lte(v._far.mesh.get_surface_count(), 2, kind)

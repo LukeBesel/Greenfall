@@ -833,13 +833,14 @@ func _cycler(p: VBoxContainer, text: String, options: Array, index: int, cb: Cal
 		Settings.save_settings()
 		Audio.play("click", 1.0 + 0.05 * d, -8.0)
 	show_.call()
-	var by_click: Array[int] = [1]  # a click on the left third, where the ‹ is, goes back
-	b.pressed.connect(func() -> void:
-		step.call(by_click[0])
-		by_click[0] = 1)
+	# A click on the left third, where the ‹ is, goes back. Read as the mouse is let go, and gone with
+	# that same event: a press dragged off the button left it set, and the next Enter / A went back.
+	var by_click: Array[int] = [1]
+	b.pressed.connect(func() -> void: step.call(by_click[0]))
+	b.button_up.connect(func() -> void: by_click[0] = 1)
 	b.gui_input.connect(func(e: InputEvent) -> void:
 		var click := e as InputEventMouseButton
-		if click and click.button_index == MOUSE_BUTTON_LEFT:
+		if click and click.button_index == MOUSE_BUTTON_LEFT and not click.pressed:
 			by_click[0] = -1 if click.position.x < b.size.x / 3.0 else 1
 		elif e.is_action_pressed("ui_left"):
 			step.call(-1)

@@ -187,12 +187,18 @@ func _swallow(cube: JunkCube) -> void:
 	var end: Vector3 = mouth_world()
 	# [fx] The bale goes in with its weight: a low lift over the lip (slow off the pad), then it
 	# drops into the chute and is gone below. (It flew a 2.2 m arc, spinning, and shrank to nothing.)
+	# The incinerator's wide rim stands in the way of that arc: there it goes up first, then across.
 	var top: Vector3 = (start + end) * 0.5 + global_basis.y.normalized() * 0.7
+	var from: Vector3 = to_local(start)
 	Audio.play_machine("whoosh", self, 0.9, -14.0)
 	var q0: Quaternion = cube.global_basis.get_rotation_quaternion()
 	var q1: Quaternion = global_basis.get_rotation_quaternion()
 	var tw := create_tween()
 	tw.tween_method(func(t: float) -> void:
+		if not bare:
+			cube.global_position = to_global(lift_path(from, _chute_mouth, t))
+			cube.global_basis = Basis(q0.slerp(q1, smoothstep(0.0, LIFT_T, t)))
+			return
 		var e: float = t * t * (3.0 - 2.0 * t)
 		var a: Vector3 = start.lerp(top, e)
 		var b: Vector3 = top.lerp(end, e)
@@ -201,6 +207,19 @@ func _swallow(cube: JunkCube) -> void:
 		, 0.0, 1.0, 0.42)
 	tw.tween_property(cube, "global_position", end - global_basis.y.normalized() * 0.5, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(_finish_intake.bind(cube))
+
+
+const LIFT_T: float = 0.37  # the share of the throw spent going up
+const LIP_CLEAR_M: float = 0.205
+
+
+## A bale's way into the incinerator (depot space): up beside it until it is over the rim, then
+## across to just above the mouth. It crosses no face of any level (tests/test_yard_models.gd).
+static func lift_path(from: Vector3, mouth: Vector3, t: float) -> Vector3:
+	var over: Vector3 = mouth + Vector3(0, LIP_CLEAR_M, 0)
+	var off: Vector3 = from - mouth
+	var up: Vector3 = Vector3(from.x, over.y, over.z) if absf(off.x) > absf(off.z) else Vector3(over.x, over.y, from.z)
+	return from.lerp(up, smoothstep(0.0, LIFT_T, t)).lerp(over, smoothstep(LIFT_T, 1.0, t))
 
 
 func _cash(cube: JunkCube) -> void:
@@ -275,9 +294,8 @@ func _build_body(l: int) -> void:
 	_chute.add_child(sb)
 
 
-## [yard] The body comes from YardArt.bin_body (systems/camp/yard_art.gd): L1 a dented rusty
-## wheelie bin, L2 a fresh skip, L3 ribs and an amber beacon, L4 a compactor frame and ram, L5 a
-## clean white smart shell with a cyan seam. Returns the collider size.
+## [yard] The body comes from YardArt.bin_body: L1 the small core, L2 the wide twin, L3 a lit rim,
+## L4 a press and its ram, L5 the cream shell. Returns the collider size.
 func _build_bin_art(l: int) -> Vector3:
 	var b: Dictionary = YardArt.bin_body(l)
 	var root: Node3D = b["root"]

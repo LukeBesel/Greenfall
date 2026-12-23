@@ -23,6 +23,7 @@ const FADE_S: float = 0.5
 const FRAME_MS: int = 12
 ## Frames the picture stays once the game runs: the loading screen has then drawn itself under it.
 const KEEP_FRAMES: int = 3
+const PIPELINE_FILE: String = "res://systems/pipeline_file.gd"
 
 var _vp := RID()
 var _canvas := RID()
@@ -41,6 +42,8 @@ func _init() -> void:
 	if DisplayServer.get_name() == "headless" or "--no-first-picture" in OS.get_cmdline_user_args():
 		return
 	_t0 = Time.get_ticks_msec()
+	if RenderingServer.get_current_rendering_driver_name() == "vulkan":
+		ProjectSettings.set_setting("rendering/rendering_device/pipeline_cache/save_chunk_size_mb", 100000.0)  # systems/pipeline_file.gd writes it
 	var cfg := ConfigFile.new()
 	cfg.load(SETTINGS)
 	# Settings.apply_display() asks again later; by then it is already so.
@@ -174,6 +177,9 @@ func _process(_delta: float) -> void:
 		loader.call("_apply_alpha")
 	if _frames > KEEP_FRAMES:
 		_close()
+		var script: GDScript = load(PIPELINE_FILE)
+		if script.needed():
+			add_child(script.new(), true)
 	else:
 		_paint()
 
@@ -191,19 +197,46 @@ func _close() -> void:
 	_font = null
 
 
-## First in the list means last out: the scene and every other autoload have left the tree, so the
-## save is on disk and in the cloud (SaveManager waits for its writer thread) and the worker tasks are
-## done (Audio). Steam gets its last stats and its shutdown here. What follows in the engine only
-## hands hundreds of thousands of objects back to a system that takes the memory anyway: 35 to 97 s
-## of a frozen window on a full 16 GB laptop. So the game stops here.
+## The window's close button and Cmd+Q. Everyone hears this before the game goes: SaveManager saves,
+## and says no (auto_accept_quit) when the save failed and the player has to choose.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_closed.call_deferred()
+
+
+func _closed() -> void:
+	if get_tree().auto_accept_quit:
+		leave()
+
+
+## Quit on the title.
+func quit_game() -> void:
+	leave()
+	get_tree().quit()
+
+
+## Ends the process before the engine takes the scene apart. That waited for every pipeline still
+## compiling on the worker threads (30 s, a stack sample showed) and then handed hundreds of
+## thousands of objects back to a system that takes the memory anyway: 35 to 97 s of a frozen window
+## on a full 16 GB laptop. Nothing may be lost, so first: the save that is being written, with its
+## profile and cloud copy, Steam's last stats and its shutdown.
+func leave() -> void:
+	if not quick_exit(DisplayServer.get_name(), OS.get_cmdline_args(), OS.get_cmdline_user_args()):
+		return
+	for last: Array in [[^"/root/SaveManager", &"finish_write"], [^"/root/SteamService", &"close_down"]]:
+		var node: Node = get_node_or_null(last[0])
+		if node:
+			node.call(last[1])
+	for own: Node in get_children():
+		own.call("finish")
+	OS.kill(OS.get_process_id())
+
+
+## Any other quit() ends here at the latest: first in the list means last out of the tree.
 func _exit_tree() -> void:
 	if _vp.is_valid():
 		_close()
-	if quick_exit(DisplayServer.get_name(), OS.get_cmdline_args(), OS.get_cmdline_user_args()):
-		var steam: Node = get_parent().get_node_or_null(^"SteamService")
-		if steam:
-			steam.call("close_down")
-		OS.kill(OS.get_process_id())
+	leave()
 
 
 ## Players only. A run with a script or dev arguments ends the engine's own way: its exit code and

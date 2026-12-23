@@ -6,14 +6,17 @@ extends Node
 ## himself). Inputs drop what they hold in memory then too (focus_epoch). After the window gets
 ## focus back, and whenever the mouse is captured, mouse moves are dropped for settle_s
 ## (data/patch.json "input"): the cursor's jump back to the window's middle read as one big look
-## and swung the camera. Clicks are never dropped: the click that brings the window back still
-## scoops.
+## and swung the camera. The click that brings the window back is not a scoop: SphereInput ignores it
+## as a tap (click_back) and scoops only once it is held.
 
 ## Bumped on every focus loss; SphereInput compares it to drop latched presses.
 static var focus_epoch: int = 0
 ## The window is in the background. A controller still reaches the game there, so Lumi's input
 ## reads nothing until the window is back (SphereInput.keys_withheld).
 static var away: bool = false
+## The last mouse press brought the window back to the front. SphereInput clears it once the button
+## is up again.
+static var click_back: bool = false
 static var _inst: InputGuard
 
 ## Tests and tools/input_probe.gd: a headless run never captures the mouse.
@@ -24,6 +27,7 @@ var dropped: int = 0
 ## var: freed with the tree, nothing left over at exit).
 var _watched: Array[WeakRef] = []
 var _settle_until_ms: int = 0
+var _back_ms: int = -100000  # when the window came back
 var _settle_frames: int = 0
 var _last_mode: int = -1
 
@@ -61,6 +65,8 @@ func _notification(what: int) -> void:
 		away = true
 		focus_lost()
 	elif what in [NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_WM_WINDOW_FOCUS_IN, NOTIFICATION_APPLICATION_RESUMED]:
+		if away:
+			_back_ms = Time.get_ticks_msec()
 		away = false
 		settle()
 
@@ -96,6 +102,9 @@ func _check_mode() -> void:
 
 func _input(event: InputEvent) -> void:
 	_check_mode()
+	if event is InputEventMouseButton and event.is_pressed():
+		# The window's own message comes just before the click on most systems, after it on some.
+		click_back = away or Time.get_ticks_msec() - _back_ms < roundi(InputFeel.num("focus_click_s") * 1000.0)
 	if away and (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 		away = false  # only the front window gets these: the message that it came back was lost
 	if event is InputEventMouseMotion and _captured() and settling():

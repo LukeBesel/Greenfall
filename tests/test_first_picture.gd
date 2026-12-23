@@ -66,3 +66,4 @@ func test_a_language_is_read_when_it_is_chosen() -> void:
 		if e[0] != "" and e[0] != "en":
 			assert_true(have.has(e[0]), "headless runs have %s" % e[0])
 	assert_false(FileAccess.get_file_as_string("res://project.godot").contains("locale/translations="), "every language at every start")
+

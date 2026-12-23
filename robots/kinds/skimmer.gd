@@ -29,6 +29,8 @@ const HOOP_R: float = 0.13
 ## The hoop's centre past the wrist pin.
 const HOOP_OFF: float = HOOP_R + 0.025
 const CYCLE_S: float = 6.0
+## The head leans this far forward while the wet catch swings over it.
+const HEAD_DUCK_M: float = 0.075
 ## Work starts with the hoop going straight into the water beside the hull, mid-sweep.
 const START_S: float = 1.75
 ## Rest pose: [yaw deg, lift deg, tilt deg, reach m]. Yaw + swings the boom forward, lift +
@@ -203,6 +205,24 @@ static func build(v: RobotVisual) -> void:
 	v.emitter_point = _hoop_at(sh, [40.0, dip, 0.0, BOOM_L])
 	v.nozzle_point = v.emitter_point
 	v.fork_point = Vector3(0, deck, -0.62)
+
+
+## The crew's fittings (assets/helpers/skimmer.glb, the shared crew atlas) over the painted body, and
+## its own far mesh. After RobotFarProxy.build, which makes the far mesh from the body alone.
+static func fittings(v: RobotVisual) -> void:
+	RobotVisual._load_wparts()
+	var d: Dictionary = v.get_meta("sk")
+	var kit: String = v.look if v.look in ["salvage", "hover"] else "restored"
+	v._wpart(v._body, "sk_" + kit, Vector3.ZERO, false)
+	v._wpart(v._head, "sk_head", Vector3.ZERO, false)
+	v._wpart(d["lift"], "sk_lift", Vector3.ZERO, false)
+	v._wpart(d["hoop"], "sk_hoop", Vector3.ZERO, false)
+	if v._far == null or not v._theme.is_empty():
+		return  # a painted robot keeps the far mesh that was made in its own colours
+	var paint: Material = v._far.mesh.surface_get_material(0)
+	v._far.mesh = RobotVisual._wparts["sk_far_" + kit]
+	v._far.set_surface_override_material(0, paint)
+	v._far.set_surface_override_material(1, v._eye_mat)
 
 
 ## Two rounded pontoons: role colour, a cream rub strip, dark bottom paint up to the waterline.
@@ -517,6 +537,7 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 				v._body.position.y -= hop * 0.07
 			bob = hop * 0.03
 	neck.position.y = float(d["neck_y"]) + bob
+	neck.position.z = NECK_Z - HEAD_DUCK_M * smoothstep(70.0, 100.0, float(shown[1]))
 	# A net in the water or a full hoop out over the side heels it a touch to starboard.
 	var out: float = clampf((hoop_p.x - 0.4) / 0.5, 0.0, 1.0) * (1.0 if working else 0.3)
 	d["heel"] = lerpf(float(d["heel"]), out, 1.0 - exp(-dt * 2.0))

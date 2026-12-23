@@ -50,7 +50,6 @@ func test_only_lumis_legendary_scoop_shows_its_own_parts_gain(still: bool = use_
 	Settings.reduced_motion = still
 	_patch.global_position = Vector3(55, 0, 70)
 	var next := Vfx._text_idx
-	assert_false(_patch.detector.is_processing())
 	_patch._maybe_salvage_part("no_drop")
 	assert_eq(GameState.stats.parts_found, 7)
 	_patch._pay_scoop_part(0, 3)

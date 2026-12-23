@@ -306,7 +306,6 @@ func update(delta: float) -> void:
 		_report["probed"] = true
 		for h: int in _hexes():
 			print("[probe] hex %d hub=%d water=%d pieces=%d vol=%.0f slots=%d dist=%.0f" % [h, world.field.hex_hub[h], int(world.field.is_water(h)), world.field.hex_pieces[h].size(), world.field.hex_total[h], (world.garden.hex_slots.get(h, PackedInt32Array()) as PackedInt32Array).size(), world.field.hex_center(h).length()])
-		print("[probe] parts buried=%d" % world.field.part_pos.size())
 	_cooldown -= delta
 	_detour_t -= delta
 	_progress_t += delta
@@ -328,7 +327,7 @@ func update(delta: float) -> void:
 		return  # [v6pace] rocket in flight / the planet's exit
 	if world.first_seed and world.first_seed.get("_active"):
 		return  # the seed-tin cinematic
-	if p._cubing > 0.0 or p.detector.digging > 0.0:
+	if p._cubing > 0.0:
 		return
 	if _escape_t > 0.0:
 		_escape_t -= delta

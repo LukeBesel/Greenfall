@@ -117,8 +117,6 @@ func test_passing_the_repaired_bench_keeps_the_first_pickup_prompt_clear() -> vo
 		yard.patch.prompt = tr("E   Open the workbench")
 		assert_eq(HUD._field_prompt(yard, yard.patch.prompt), "")
 		assert_ne(yard.patch.prompt, "", "E still interacts normally")
-		yard.patch.prompt = "dig"
-		assert_eq(HUD._field_prompt(yard, yard.patch.prompt), "dig")
 		yard.patch.prompt = tr("E   Empty the bin")
 		assert_eq(HUD._field_prompt(yard, yard.patch.prompt), yard.patch.prompt)
 	yard.patch.prompt = tr("E   Open the workbench")

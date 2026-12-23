@@ -36,6 +36,7 @@ var _scoop_on: bool = false       # the scoop's button counts as down for play t
 var _scoop_at_off: bool = false   # it was down when a screen took the keys
 var _scoop_block: bool = false    # a press that began while the keys were away: not until let go
 var _scoop_press_t: float = 0.0
+var _back_t: float = 0.0          # how long the click that brought the window back is held
 var _press_turned_on: bool = false
 var _interact_now: bool = false
 var _interact_left: float = 0.0
@@ -147,7 +148,7 @@ func _sync() -> void:
 		InputGuard.release_orphans(OWN_ACTIONS)
 	elif enabled and not _was_enabled:
 		var raw: float = Input.get_action_raw_strength("scoop") if InputMap.has_action("scoop") else 0.0
-		if (_scoop_trig.on or raw >= InputFeel.num("trigger_press")) and not _scoop_at_off:
+		if not InputGuard.click_back and (_scoop_trig.on or raw >= InputFeel.num("trigger_press")) and not _scoop_at_off:
 			_scoop_block = true  # pressed while the keys were away (the click that closed a screen)
 		_drop_latched()
 		InputGuard.release_orphans(OWN_ACTIONS)
@@ -167,18 +168,22 @@ func _drop_latched() -> void:
 func _update_scoop(delta: float) -> void:
 	var raw: float = Input.get_action_raw_strength("scoop") if InputMap.has_action("scoop") else 0.0
 	var down: bool = _scoop_trig.feed(raw, InputFeel.num("trigger_press"), InputFeel.num("trigger_release"))
+	# The click that brought the window back: a tap does nothing, held on it scoops.
+	var back: bool = InputGuard.click_back
+	_back_t = _back_t + delta if back and down else 0.0
 	if not down:
 		_scoop_block = false
+		InputGuard.click_back = false
 		# A tap that began and ended between two ticks (a slow computer) still counts as one tick held.
-		down = not _scoop_on and raw <= 0.0 and enabled and _fresh() and InputMap.has_action("scoop") and Input.is_action_just_pressed("scoop")
+		down = not back and not _scoop_on and raw <= 0.0 and enabled and _fresh() and InputMap.has_action("scoop") and Input.is_action_just_pressed("scoop")
 	var was: bool = _scoop_on
-	_scoop_on = down and enabled and not _scoop_block
+	_scoop_on = down and enabled and not _scoop_block and (not back or _back_t >= InputFeel.num("scoop_tap_s"))
 	if _scoop_on:
 		_scoop_press_t += delta
 	if Settings.hold_to_scoop:
 		return
 	if _scoop_on and not was:
-		_scoop_press_t = 0.0
+		_scoop_press_t = _back_t
 		_press_turned_on = not _scoop_toggled
 		_scoop_toggled = not _scoop_toggled
 	elif was and not _scoop_on:

@@ -165,3 +165,121 @@ func test_a_robot_stands_on_the_deck_and_drives_off_it() -> void:
 			assert_between(last - y, -0.0001, 0.03, "at %.2f m" % (z * 0.01))
 			last = y
 
+
+
+func _chamber(l: int) -> YardArt.CoreChamber:
+	var root: YardArt.CoreChamber = YardArt.bin_body(l)["root"]
+	add_child_autofree(root)
+	return root
+
+
+func test_every_incinerator_level_draws_its_own_parts() -> void:
+	var near: Array[int] = [5660, 6424, 6504, 7932, 7956]
+	var far: Array[int] = [424, 496, 496, 684, 684]
+	for l: int in range(1, 6):
+		var root := _chamber(l)
+		assert_eq(_tris(_shown(root, false)), near[l - 1], "level %d near" % l)
+		assert_eq(_tris(_shown(root, true)), far[l - 1], "level %d far" % l)
+		assert_eq((root.get_node("Induction") as MeshInstance3D).material_override, root.plasma, "the surge lights the coils")
+		for nm: String in ["Body", "Hearth"]:
+			assert_not_null(root.get_node(nm))
+		assert_eq(root.has_node("Ram"), l >= 4)
+
+
+func _crossings(tm: TriangleMesh, l: int, pads: Array, old: bool) -> int:
+	var mouth := Vector3(0, 1.43 if l == 1 else 1.65, 0)
+	var hits: int = 0
+	for start: Vector3 in pads:
+		for c: int in 9:
+			var d: Vector3 = AABB(Vector3.ONE * -0.275, Vector3.ONE * 0.55).get_endpoint(c) if c < 8 else Vector3.ZERO
+			var prev := Vector3.INF
+			for k: int in 65:
+				var t: float = k / 64.0
+				var p: Vector3 = Depot.lift_path(start, mouth, t)
+				if old:
+					var top: Vector3 = (start + mouth) * 0.5 + Vector3.UP * 0.7
+					var e: float = t * t * (3.0 - 2.0 * t)
+					p = start.lerp(top, e).lerp(top.lerp(mouth, e), e)
+				if prev != Vector3.INF:
+					hits += int(not tm.intersect_segment(prev + d, p + d).is_empty())
+				prev = p
+	return hits
+
+
+func test_a_bale_goes_over_the_rim_not_through_it() -> void:
+	var pads: Array = [Vector3(-3.3, 0.34, 0), Vector3(-3.3, 0.34, 1.2), Vector3(-2.2, 0.34, -1.0), Vector3(0, 0.34, 2.7), Vector3(1.2, 0.34, 2.7)]
+	for l: int in range(1, 6):
+		var tm: TriangleMesh = (_chamber(l).get_node("Body") as MeshInstance3D).mesh.generate_triangle_mesh()
+		gut.p("level %d: %d crossings on the old arc, %d now" % [l, _crossings(tm, l, pads, true), _crossings(tm, l, pads, false)])
+		assert_eq(_crossings(tm, l, pads, false), 0, "level %d" % l)
+	var end: Vector3 = Depot.lift_path(pads[0], Vector3(0, 1.65, 0), 1.0)
+	assert_true(end.is_equal_approx(Vector3(0, 1.65 + Depot.LIP_CLEAR_M, 0)))
+	assert_true(Depot.lift_path(pads[0], Vector3(0, 1.65, 0), 0.0).is_equal_approx(pads[0]))
+
+
+func test_the_recharge_pad_pulses_on_both_meshes_and_only_its_post_is_solid() -> void:
+	var was: int = Settings.quality
+	var flux := StandardMaterial3D.new()
+	var amber := StandardMaterial3D.new()
+	var pad := Node3D.new()
+	add_child_autofree(pad)
+	YardModels.charger(pad, flux, amber)
+	for row: Array in [[Settings.Quality.HIGH, 3992], [Settings.Quality.LOW, 1056]]:
+		Settings.quality = row[0]
+		YardModels._on_settings()
+		assert_eq(_tris(_shown(pad, false)), row[1])
+		for nm: String in ["ChargerDeck", "ChargerPost", "ChargerTip"]:
+			var node := pad.get_node(nm) as MeshInstance3D
+			for s: int in node.mesh.get_surface_count():
+				var want: Material = {"Flux": flux, "Element": amber}.get(node.mesh.surface_get_material(s).resource_name)
+				assert_eq(node.get_surface_override_material(s), want, "%s surface %d" % [nm, s])
+		var body := StaticBody3D.new()
+		add_child_autofree(body)
+		assert_eq(PropColliders.fit(body, pad), 1, "one post, no step at the deck")
+		assert_true((body.get_child(0) as CollisionShape3D).shape is CylinderShape3D)
+	assert_eq(_tris(_shown(pad, true)), 640, "far")
+	Settings.quality = was
+	YardModels._on_settings()
+
+
+func test_the_signal_tower_has_one_mast_and_one_sign_on_every_preset() -> void:
+	var was: int = Settings.quality
+	var full: Array[int] = [5962, 8118, 8958, 10146]
+	var low: Array[int] = [1442, 1966, 2196, 2488]
+	var far: Array[int] = [352, 532, 530, 570]
+	for t: int in range(1, 5):
+		var mast: Node3D = YardModels.signal_tower(t)[0]
+		add_child_autofree(mast)
+		Settings.quality = Settings.Quality.HIGH
+		YardModels._on_settings()
+		assert_eq(_tris([mast.get_node("Tower")] as Array[MeshInstance3D]), full[t - 1])
+		assert_eq(_shown(mast, false).size(), 2, "mast and live sign")
+		assert_true((mast.get_node("Sign") as Node3D).visible)
+		Settings.quality = Settings.Quality.LOW
+		YardModels._on_settings()
+		assert_eq(_tris(_shown(mast, false)), low[t - 1] + 268, "Low mast and Low sign")
+		assert_eq(_tris(_shown(mast, true)), far[t - 1] + 28)
+	Settings.quality = was
+	YardModels._on_settings()
+	var names: Array = (YardArt as Script).get_script_method_list().map(func(d: Dictionary) -> String: return d["name"])
+	assert_false(names.has("signal_tower"), "the Kit mast is gone")
+
+
+func test_an_upgrade_joins_nothing_new() -> void:
+	await YardModels.join_ahead()
+	var made: int = YardModels._joined.size()
+	for l: int in range(TrashBin.level(), 6):
+		_chamber(l)
+	for t: int in range(1, 5):
+		add_child_autofree(YardModels.signal_tower(t)[0])
+	assert_eq(YardModels._joined.size(), made)
+
+
+func test_joined_meshes_need_no_pipeline_of_their_own() -> void:
+	await YardModels.join_ahead()
+	_bench()
+	var own: ArrayMesh = YardModels.mesh(YardModels.BENCH, "Body")
+	for key: String in YardModels._joined:
+		var m: ArrayMesh = YardModels._joined[key]
+		for s: int in m.get_surface_count():
+			assert_eq(m.surface_get_format(s), own.surface_get_format(0), key)

@@ -661,6 +661,7 @@ func _input(event: InputEvent) -> void:
 		if _t >= 1.0:
 			_pauser.set_paused(false)
 			_skipped = true
+			Audio.stop_film_cues()
 			_end()
 	elif (event is InputEventKey or event is InputEventJoypadButton) and event.is_pressed():
 		get_viewport().set_input_as_handled()  # the world's keys (Codex, map, bench) do nothing behind the film
