@@ -268,14 +268,16 @@ func _plan(f: SphereField, d: Dictionary, avoid: Array[Vector3], min_r: float, k
 	var seed_v: int = f.seed_value + 4421 + hub_index * 53 + k * 7
 	if str(d.get("reveal", "open")) == "clean":
 		var max_m: float = float(d.get("max_m", 0.0))  # near the yard: found while the first hexes get cleaned
-		var dirty := PackedInt32Array()
-		for c: int in frame_cells:
-			if not f.is_clean(c) and (max_m <= 0.0 or to_local(f.hex_center(c)).length() < max_m):
-				dirty.append(c)
-		if dirty.size() > 0:
-			var pl: Array[Dictionary] = EasterEggs.plan_spots_cells(self, f, dirty, [id], defs, avoid, seed_v)
-			if not pl.is_empty():
-				return pl[0]
+		# Where the yard and the shore leave no spot that near, a little farther out each time.
+		for m: float in ([max_m, max_m * 1.4, max_m * 2.0, max_m * 2.8, 0.0] if max_m > 0.0 else [0.0]):
+			var dirty := PackedInt32Array()
+			for c: int in frame_cells:
+				if not f.is_clean(c) and (m <= 0.0 or to_local(f.hex_center(c)).length() < m):
+					dirty.append(c)
+			if dirty.size() > 0:
+				var pl: Array[Dictionary] = EasterEggs.plan_spots_cells(self, f, dirty, [id], defs, avoid, seed_v)
+				if not pl.is_empty():
+					return pl[0]
 	var pl2: Array[Dictionary] = EasterEggs.plan_spots_cells(self, f, frame_cells, [id], defs, avoid, seed_v)
 	return pl2[0] if not pl2.is_empty() else {}
 

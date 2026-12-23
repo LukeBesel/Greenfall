@@ -1,0 +1,160 @@
+extends Node
+## Dev: walks the islands' own jobs (planet/planets/tidewell/island_jobs.gd) without playing up to
+## them. Added to the world by `--tw-jobs[=DIR]`; DIR (absolute) gets pictures of each job's
+## first spots and leaves out the rest. Flies to
+## each island with a job (`--tw-jobs-at=SITE`: only that one), sets the steps before the job done,
+## then follows the card's marker spot by spot: clears a hex in the way, stands Lumi there, presses E.
+##   godot --headless --path . -- --fresh --save-dir=tw_jobs --planet-start=tidewell \
+##       --orbit-planet=tidewell --no-intro --hop-skip --tw-jobs
+## `[tw-jobs] ok / FAIL` lines are its checks; it quits when they are done, 1 after a FAIL.
+
+const FREE_M: float = 1.4
+
+var _fails: int = 0
+var _ended: bool = false  # a script error in a visit ends it early without a word
+var _world: Node
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	_world = get_parent()
+	while Loader.busy() or OrbitSites.of(_world) == null or OrbitSites.of(_world).purpose == null:
+		await get_tree().process_frame
+	await _seconds(4.0)
+	DevHooks.args["rocket-tier"] = str(RocketTiers.max_tier())
+	var hp: HubPurpose = OrbitSites.of(_world).purpose
+	for entry: Dictionary in HubPlan.entries("tidewell"):
+		var site: int = int(entry["site"])
+		if DevHooks.has("tw-jobs-at") and site != int(DevHooks.get_f("tw-jobs-at", 4.0)):
+			continue
+		for step: Dictionary in HubPlan.chain("tidewell", site):
+			if step["do"] == "job":
+				_ended = false
+				await _visit(hp, site, step)
+				_say("%s: walked to the end" % step["id"], _ended)
+	print("[tw-jobs] %s" % ("PASS" if _fails == 0 else "%d FAILED" % _fails))
+	get_tree().quit(mini(_fails, 1))
+
+
+func _visit(hp: HubPurpose, site: int, job: Dictionary) -> void:
+	var name_: String = str(job["id"])
+	_say("%s: flown to site %d" % [name_, site], await hp.sites.hop_to(site))
+	for k: int in 240:
+		if hp.site == site and not hp.landmark(site).is_empty():
+			break
+		await _seconds(0.5)
+	var card: Objectives = _world.get("objectives") as Objectives
+	card.revealed = true
+	card.step = card.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("hub_wake_%d" % int(HubPlan.entry("tidewell", site)["order"]))
+	GameState.flags["objective_step"] = card.step
+	_do_before(hp, site, job)
+	for k: int in 80:
+		if not hp.job_focus().is_empty():
+			break
+		await _seconds(0.25)
+	var asked: Vector2i = HubPlan.job_count(site, job)
+	_say("%s: %d spots of %d" % [name_, asked.y, int(job["count"])], asked.y == int(job["count"]))
+	await _seconds(2.0)
+	var pad: Vector3 = hp.sm.pad_xf(site).origin
+	var last: Vector3 = pad
+	var walk: float = 0.0
+	var turns: int = 60 if DevHooks.get_s("tw-jobs", "1") == "1" else 4  # pictures: the first few spots only
+	for turn: int in turns:
+		var at: Dictionary = hp.job_focus()
+		if at.is_empty():
+			break
+		var done: int = HubPlan.job_count(site, job).x
+		var pos: Vector3 = at["pos"]
+		walk += last.distance_to(pos)
+		last = pos
+		if turn == 0:
+			_say("%s: the card says '%s'" % [name_, card.current().get("desc", "")], str(at["text"]).begins_with(str(card.current().get("desc", "?"))))
+			var marker: Variant = card.waypoint_target()
+			_say("%s: the marker stands on the spot" % name_, marker is Vector3 and (marker as Vector3).distance_to(pos) < 1.0)
+		if at.has("hex"):
+			var field: SphereField = _world.get("field") as SphereField
+			_world.get("orbit").get("crews").call("work_cell", int(at["hex"]), 0.0)
+			_world.get("orbit").call("on_hex_clean", int(at["hex"]), true)
+			await _seconds(0.4)
+			if not field.is_clean(int(at["hex"])):
+				_say("%s: hex %d cleared" % [name_, int(at["hex"])], false)
+				return
+		var lumi: Node3D = _world.get("patch") as Node3D
+		var up: Vector3 = pos.normalized()
+		var side: Vector3 = (pad - pos).slide(up).normalized()
+		lumi.global_position = pos + side * FREE_M + up * 0.3
+		((_world.get("orbit") as SliceOrbit).cam as SphereCam).reset_frame(side.rotated(up, PI * 0.5))  # both side by side in the picture
+		await _seconds(0.8)
+		if turn < 4:
+			var use: Interactables = _world.get("interactables") as Interactables
+			print("[tw-jobs]   %s | %s" % [at["text"], use.prompt(lumi.global_position)])
+			await _picture("%s_%d_before" % [name_, turn], pos)
+		await _press()
+		await _seconds(0.5)
+		var viewer: DocumentView = _world.get("doc_view") as DocumentView
+		if viewer.is_open:
+			if turn < 2:
+				await _picture("%s_page" % name_, pos)
+			viewer.close_doc()
+			await _seconds(0.5)
+		if turn < 4 or HubPlan.job_count(site, job).x == asked.y:
+			await _seconds(1.0)
+			await _picture("%s_%d_after" % [name_, turn], pos)
+		var now: Dictionary = hp.job_focus()
+		if HubPlan.job_count(site, job).x == done and now.get("dock", false) == at.get("dock", false):
+			_say("%s: E at %s did something" % [name_, str(at)], false)
+			return
+	_ended = true
+	print("[tw-jobs]   %s: %.0f m from spot to spot" % [name_, walk])
+	if turns < 60:
+		return
+	_say("%s: finished, next is '%s'" % [name_, hp.current_step(site).get("do", "")], HubPlan.job_count(site, job).x == asked.y and hp.current_step(site).get("do") != "job")
+
+
+## Every step before the job, as if played.
+func _do_before(hp: HubPurpose, site: int, job: Dictionary) -> void:
+	for step: Dictionary in HubPlan.chain("tidewell", site):
+		match str(step["do"]):
+			"job":
+				if step["id"] == job["id"]:
+					return
+			"clean":
+				HubPlan.state(site)["clean_best"] = int(step["hexes"])
+			"build":
+				FarYard.of(_world).build(site, str(step["id"]), true)
+			"outposts":
+				HubPlan.state(site)["outposts"] = int(step["count"])
+			"robot":
+				var crew: SphereCrew = hp.so.crews.crew
+				var hub: int = int(hp.sm.sites[site]["cell"])
+				for k: int in int(step["count"]):
+					crew.spawn("scoopie", 0, crew.depot_of(hub), hub)
+
+
+func _press() -> void:
+	for down: bool in [true, false]:
+		var ev := InputEventAction.new()
+		ev.action = "interact"
+		ev.pressed = down
+		Input.parse_input_event(ev)
+		await _seconds(0.15)
+
+
+func _seconds(s: float) -> void:
+	await get_tree().create_timer(s).timeout
+
+
+func _picture(name_: String, _at: Vector3) -> void:
+	var dir: String = DevHooks.get_s("tw-jobs", "")
+	if not dir.begins_with("/") or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg("%s/%s.jpg" % [dir, name_])
+
+
+func _say(what: String, ok: bool) -> void:
+	_fails += 0 if ok else 1
+	print("[tw-jobs] %s %s" % ["ok  " if ok else "FAIL", what])

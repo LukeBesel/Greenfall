@@ -234,7 +234,7 @@ func test_dredger_job_opens_the_bay_purchase_first_then_the_real_robot_without_a
 	assert_eq(obj.step_price(), {"cubes": 1100.0, "parts": 80.0})
 	yard.fleet.crew.units.append({"type": "dredger", "role": "skim", "hub": 0})
 	obj._catch_up()
-	assert_eq(obj.current().id, "hub_fly_2")
+	assert_eq(obj.current().id, "tw_keepsake")
 
 
 func test_away_clears_do_not_skip_the_first_local_bay_requirement_or_hide_a_far_bay() -> void:

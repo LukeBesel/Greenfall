@@ -39,7 +39,10 @@ const GROUP_STATE: Dictionary = {"always": "repaired", "ruin": "broken", "green"
 
 
 ## Kit key for a TideProps material name (env kept for the old call shape).
-static func m(_env: Node, key: String) -> String:
+static func m(env: Node, key: String) -> String:
+	# A base's own paint job (TideSite.look_keys from TideSiteLooks: the far rig is oxide red).
+	if env is TideSite and (env as TideSite).look_keys.has(key):
+		return str((env as TideSite).look_keys[key])
 	return str(KEYS.get(key, "paint:" + key))
 
 
@@ -54,6 +57,8 @@ const PALETTES: Dictionary = {
 static func builder(env: Node, group: String) -> KitMesh.Builder:
 	var rng: RandomNumberGenerator = env.get("_rng")
 	var pal: Dictionary = PALETTES["rime" if env is RimeHubSite else "tidewell"]
+	if env is TideSite and not (env as TideSite).look_palette.is_empty():
+		pal = (env as TideSite).look_palette  # the base's own hut colours (hubs[].variant)
 	return KitMesh.Builder.new(rng.randi(), pal, str(GROUP_STATE.get(group, "repaired")))
 
 
@@ -205,7 +210,7 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 		var hz: float = -11.0 + k * 7.6
 		var y: float = deck.call(hz)
 		box(a, o, bs, Vector3(0, y + 0.45, hz), Vector3(8.6, 1.0, 6.2), m(env, "ledger"))
-		box(a, o, bs, Vector3(0, y + 0.97, hz), Vector3(8.7, 0.08, 6.3), m(env, "hazard"))
+		striped_edge(a, o, bs, Vector3(0, y + 0.97, hz), Vector3(8.7, 0.08, 6.3), 0.32, m(env, "hazard"))
 		box(a, o, bs, Vector3(0, y + 0.7, hz), Vector3(7.6, 0.4, 5.2), m(env, "dark"))
 		for j: int in 3:
 			add_mesh(ruin, m(env, "ore"), env.call("_lumpy", j + k, 0.4, 2.2), Transform3D(bs * Basis.from_scale(Vector3(2.4, 0.9, 1.8)), o + bs * Vector3(-2.2 + j * 2.2, y + 0.9, hz + rng.randf_range(-1, 1))))
@@ -412,7 +417,8 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 	var top: float = dy + 3.4     # main deck
 	# Hull: plated box with a chamfer, strakes, hazard band, deck rail.
 	box(a, o, bs, Vector3(0, dy + 1.7, 0), Vector3(hx * 2.0, 3.4, hz * 2.0), m(env, "hull"), Vector3.ZERO, 0.45)
-	box(a, o, bs, Vector3(0, dy + 0.12, 0), Vector3(hx * 2.0 - 0.6, 0.3, hz * 2.0 - 0.6), m(env, "hazard"), Vector3.ZERO, 0.08)
+	box(a, o, bs, Vector3(0, dy + 0.14, 0), Vector3(hx * 2.0 - 0.8, 0.3, hz * 2.0 - 0.8), m(env, "dark"), Vector3.ZERO, 0.08)
+	striped_edge(a, o, bs, Vector3(0, dy + 0.12, 0), Vector3(hx * 2.0 - 0.6, 0.3, hz * 2.0 - 0.6), 0.6, m(env, "hazard"))
 	for sd: float in [-1.0, 1.0]:
 		side_wall(a, o, bs, Vector3(0, dy + 0.3, sd * (hz + 0.05)), Vector3(0, 0, sd), hx * 2.0 - 1.0, 2.8, m(env, "hull"), {"panel": Vector2(2.4, 1.4), "hazard": true})
 		side_wall(a, o, bs, Vector3(sd * (hx + 0.05), dy + 0.3, 0), Vector3(sd, 0, 0), hz * 2.0 - 1.0, 2.8, m(env, "hull"), {"panel": Vector2(2.4, 1.4), "hazard": true})
@@ -683,6 +689,15 @@ static func raft(env: Node) -> void:
 		for sd: float in [-1.0, 1.0]:
 			rail(a, o, bs, [gc + Vector3(-1.2, y, sd * 1.05), gc + Vector3(1.2, y, sd * 1.05)] as Array[Vector3], 0.95, m(env, "ledger"), 0.035)
 		solid_box(always, o, bs, gc + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, 2.2), Vector3.ZERO, PhysLayers.WORLD)  # [orbD] a floor: Lumi crossed into the sea here
+	# [tw-sea] The corner between the main deck, the crane's deck and the rocket berth is decked over: the
+	# slot of water there narrowed to nothing, and Lumi was shut in at its end on the way to the Bot Bay.
+	for g: Array in [[Vector3(9.75, 0, -8.5), 2.5, 3.0], [Vector3(10.5, 0, -5.55), 1.0, 2.9]]:
+		var fc: Vector3 = g[0]
+		var fz: float = -float(g[2]) * 0.5 + 0.25
+		while fz < float(g[2]) * 0.5:
+			box(a, o, bs, fc + Vector3(0, y - 0.05, fz), Vector3(float(g[1]) + 0.1, 0.12, 0.46), m(env, "timber2"), Vector3.ZERO, 0.03)
+			fz += 0.5
+		solid_box(always, o, bs, fc + Vector3(0, y - 0.6, 0), Vector3(float(g[1]) + 0.1, 1.2, float(g[2])), Vector3.ZERO, PhysLayers.WORLD)
 	# [orbD] The boardwalk to the annex: planks on stringers, Ledger rails both sides, floats under it.
 	var bw_a: Vector3 = Vector3(ANNEX_GAP_X, 0, 7.0)
 	var bw_len: float = (ANNEX[0] as Vector3).z - float(ANNEX[2]) * 0.5 - 7.0 + 0.4
@@ -833,6 +848,14 @@ static func axis_xf(a: Vector3, c: Vector3) -> Transform3D:
 static func box(bt: KitMesh.Builder, o: Vector3, bs: Basis, pos: Vector3, size: Vector3, mat: String, rot: Vector3 = Vector3.ZERO, bev: float = -1.0) -> void:
 	var lb: Basis = bs * Basis.from_euler(rot * (PI / 180.0))
 	bt.add(mat, KitMesh.bevel_box(size.max(Vector3.ONE * 0.01), _bev(size, bev)), Transform3D(lb, o + bs * pos))
+
+
+## Hazard stripes along the four edges of a plate (its middle and outer size), `w` wide: a deck is
+## striped where you could step off it, not all over.
+static func striped_edge(bt: KitMesh.Builder, o: Vector3, bs: Basis, pos: Vector3, size: Vector3, w: float, mat: String) -> void:
+	for sd: float in [-1.0, 1.0]:
+		box(bt, o, bs, pos + Vector3(0, 0, sd * (size.z - w) * 0.5), Vector3(size.x, size.y, w), mat, Vector3.ZERO, 0.01)
+		box(bt, o, bs, pos + Vector3(sd * (size.x - w) * 0.5, 0, 0), Vector3(w, size.y, size.z - w * 2.0), mat, Vector3.ZERO, 0.01)
 
 
 ## A bevelled cylinder (pipe, post, tank) between local points a and c, radius r.

@@ -1706,6 +1706,9 @@ func _far_card(def: Dictionary, task: Dictionary) -> Dictionary:
 	return def
 
 
+static var _count_tail := RegEx.create_from_string("\\s*[:：]\\s*\\d+ / \\d+$")  # ": 3 / 8" at the end of a line
+
+
 ## [v13goals] Far-bases helper: "Wake base N of 6" said nothing while its hexes were cleaned. On a
 ## wake step, standing at that far base before it is woken: {text, have, need} of the base's current
 ## step (HubPurpose.step_text: "Dig the landmark out. Clean hexes here: 3 / 8", the outpost, the
@@ -1767,6 +1770,12 @@ func _far_step(def: Dictionary) -> Dictionary:
 			if PlanetSteps.guided(hp.planet) and need == 1:
 				repair["offer"] = tr("Repair outpost")
 			return repair
+	if st["do"] == "job":  # the marker goes from spot to spot; a hex in the way is cleared first
+		var spot := hp.job_focus()
+		var in_way := spot.has("hex")
+		var said := _count_tail.sub(str(spot.get("text", txt)), "")  # the bar has the count
+		return {"text": said, "outpost": spot,
+			"have": int(spot["have"] if in_way else st["have"]), "need": int(spot["need"] if in_way else st["need"])}
 	if st["do"] == "build" and st["id"] == FarYard.BIN:  # free: no bill, no saving up
 		return {"text": txt}
 	if st["do"] == "build":
@@ -2832,6 +2841,8 @@ func step_target(def: Dictionary) -> Dictionary:
 				out = {"to": "place", "pos": (world.first_seed as FirstSeed).greenhouse_point(), "row": []}
 			elif key == "seen_deer":  # [clarity] a deer is met, not walked to
 				out["to"] = ""
+			elif def.get("at", "") == "tower":  # done with E at the home base's signal tower (Tidewell's last step)
+				out = _tower_target()
 			else:
 				out["to"] = "hex"
 		"stat":
@@ -3197,6 +3208,16 @@ func away_rocket() -> Variant:
 	if os_ == null or os_.purpose == null or os_.purpose.site <= 0 or os_.rocket_spot == null or not os_.rocket_spot.visible:
 		return null
 	return os_.rocket_spot.global_position
+
+
+## The home base's signal tower; from another base the rocket, which flies there.
+func _tower_target() -> Dictionary:
+	var at: Variant = away_rocket()
+	var sites := OrbitSites.of(world)
+	if at == null and (sites == null or sites.purpose == null or sites.purpose.site == 0):
+		var tower: Node3D = world.get_node_or_null("SignalTower") as Node3D
+		at = tower.global_position if tower else null
+	return {"to": "place" if at is Vector3 else "", "pos": at, "row": []}
 
 
 ## The recorders are all near the starting yard. Only recommend a hop
@@ -3685,7 +3706,7 @@ func _price_for(def: Dictionary) -> Dictionary:
 			return {}
 		if os2 and os2.purpose and os2.purpose.site > 0:  # [v10base] its build step: the machine's price
 			var bst: Dictionary = os2.purpose.current_step(os2.purpose.site)
-			if bst.get("do") in ["clean", "outposts"] or bst.get("id") == FarYard.BIN:  # the repair bill appears as a yard price once the hex is clear
+			if bst.get("do") in ["clean", "outposts", "job"] or bst.get("id") == FarYard.BIN:  # the repair bill appears as a yard price once the hex is clear
 				return {}
 			if bst.get("do") == "wake":
 				return HubPlan.wake_cost(os2.purpose.planet)
@@ -3815,6 +3836,8 @@ func _arc_beam(def: Dictionary, key: String) -> Variant:
 		var st: String = str(os_.purpose.current_step(os_.purpose.site).get("do", "")) if os_.purpose.site > 0 else ""
 		if st == "clean":
 			return "hex"
+		if st == "job":
+			return def.get("_outpost", {}).get("pos", "")
 		if st in ["outposts", "build", "robot"]:
 			if def.has("_yard_price") and not GameState.can_afford_all(def["_yard_price"]):
 				return "hex"

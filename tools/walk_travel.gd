@@ -243,6 +243,8 @@ static func _prepare_station(so: SliceOrbit, site: int, real_clean: bool, stop_a
 				await _wait(tree, 1.2)
 			"robot":
 				await _robot_step(so, site)
+			"job":  # the base's own work: tools/tw_jobs_preview.gd walks it
+				HubPlan.finish_job(site, st["step"])
 			_:
 				if stop_at > 0:
 					var reached: bool = _station_cleaned(hp, site) >= stop_at
