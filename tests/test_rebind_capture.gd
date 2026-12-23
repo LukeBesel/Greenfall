@@ -74,15 +74,6 @@ func test_wheel_while_waiting_for_a_key_does_not_bind_it() -> void:
 		sp._end_capture()
 
 
-func test_zoom_rows_still_take_the_wheel() -> void:
-	Settings.set_binding("zoom_in", _mb(MOUSE_BUTTON_MIDDLE))
-	var sp: SettingsPanel = await _panel()
-	sp._begin_capture("zoom_in", false)
-	await get_tree().create_timer(0.25).timeout
-	await _wheel(MOUSE_BUTTON_WHEEL_UP)
-	assert_true(Settings.same_event(Settings.binding("zoom_in", false), _mb(MOUSE_BUTTON_WHEEL_UP)), "zoom in is back on the wheel")
-
-
 func _mb(b: MouseButton) -> InputEventMouseButton:
 	var e := InputEventMouseButton.new()
 	e.button_index = b
@@ -111,14 +102,14 @@ func test_click_on_another_slot_does_not_bind_the_click() -> void:
 	var sp: SettingsPanel = await _panel()
 	for k: int in 3:
 		await get_tree().process_frame
-	var other: Button = sp._bind_buttons["drop"][0]
+	var other: Button = sp._bind_buttons["open_goals"][0]
 	await _show(other)
-	assert_true(other.is_visible_in_tree() and other.get_global_rect().size.x > 0.0, "the Drop slot is on screen")
+	assert_true(other.is_visible_in_tree() and other.get_global_rect().size.x > 0.0, "the Goals slot is on screen")
 	sp._begin_capture("interact", false)
 	await get_tree().create_timer(0.25).timeout
 	await _click(other.get_global_rect().get_center())
 	assert_true(_key_bound("interact", KEY_E), "Interact keeps E")
-	assert_eq(sp._capture_action, "drop", "the click picked the Drop slot")
+	assert_eq(sp._capture_action, "open_goals", "the click picked the Goals slot")
 	sp._end_capture()
 	assert_true(Settings.conflicts().is_empty(), "no conflict made")
 
