@@ -215,6 +215,9 @@ func next_cue(ob: Objectives) -> Dictionary:
 		if not Currencies.local_is_cubes():
 			return {"id": "earn", "text": tr("Sell bales at the scale for %s.") % Currencies.local_unit()}
 		return {"id": "earn", "text": tr("Sell bales at the scale for cubes.")}
+	# Garden Row's blocks all hold something heavy, and its own workbench comes after the first one.
+	if d.get("id") == "hub_fly_2" and not said.has("hub_fly_2/lift") and _lift_before_walk(ob, d):
+		return {"id": "hub_fly_2/lift", "text": tr("Let your crew handle heavy junk or buy Lift Strength II at the workbench.")}
 	# Both banks are done and the walk is long: the one stretch with savings and nothing to buy.
 	if d.get("id") == "hub_fly_2" and not said.has("hub_fly_2/depot") and _depot_before_walk(ob, d):
 		return {"id": "hub_fly_2/depot", "text": tr("We can afford the Depot at the home workbench. Bales sell for more with it.")}
@@ -363,6 +366,14 @@ func _can_relieve_crossing(fleet: SphereFleet) -> bool:
 
 ## The card asks for the Depot only after the second rocket, but it is sold from base level 2 on.
 ## Offered while Lumi is still near home, and only if Garden Row stays paid for.
+func _lift_before_walk(ob: Objectives, d: Dictionary) -> bool:
+	if not ob.walking(d) or Pace.lift_class() >= Pace.SIZE_LARGE or not Economy.is_unlocked(Pace.UP_LIFT):
+		return false
+	var left := ob.walk_left_m(d)
+	return float(GameState.flags.get("walk_from_m", left)) - left <= DEPOT_WALK_M \
+		and GameState.can_afford("cubes", Economy.upgrade_cost(Pace.UP_LIFT))
+
+
 func _depot_before_walk(ob: Objectives, d: Dictionary) -> bool:
 	var hub := ob.world.get("hub") as Hub if ob.world else null
 	var fleet := ob.world.get("fleet") as SphereFleet if ob.world else null

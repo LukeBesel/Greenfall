@@ -2167,6 +2167,11 @@ func _hex_ok(h: int, lift: int = -1) -> bool:
 ## Moves to the hex Lumi is working on once that one is clearly further along, or when Lumi has
 ## wandered off; otherwise the most-cleared unfinished hex near him.
 var _none_near: bool = false  # [v9c] _pick_hex looked 6 rings out and found no finishable hex
+## Laid blocks within 6 rings that only a stronger Lift can finish, counted while none can be outlined.
+## Garden Row with Lift level 1: every block there holds a fridge or a tyre, so "Clean 1 hex first" had no
+## outline and no word why, however long the player scooped.
+var _heavy_near: int = 0
+const HEAVY_BLOCKS := 12
 
 
 ## When a crew reaches 10% or 13% elsewhere, keep Lumi's unfinished block
@@ -2285,6 +2290,7 @@ var _depot_blocked := false
 
 func _pick_hex(check_depot: bool = false) -> int:
 	_depot_blocked = false
+	_heavy_near = 0
 	var f: HexField = world.field
 	var p: Patch = world.patch
 	if f == null or p == null:
@@ -2329,6 +2335,8 @@ func _pick_hex(check_depot: bool = false) -> int:
 						# A block still streaming is not evidence for buying a tool.
 						if check_depot and not _depot_blocked and _hex_ok(hid, Pace.SIZE_LARGE) and not Pace.hex_clearable(f, hid, Pace.SIZE_MEDIUM):
 							_depot_blocked = true
+						if h < 0 and _heavy_near < HEAVY_BLOCKS and _hex_ok(hid, Pace.SIZE_LARGE):
+							_heavy_near += 1
 						continue
 					bd = dd
 					h = hid
@@ -2485,6 +2493,7 @@ func _set_hex(h: int) -> void:
 		_west_scale = {}
 	if h >= 0:
 		_none_near = false
+		_heavy_near = 0
 	if outline:
 		outline.set_hex(-1 if _checklist_active() else h)
 
@@ -3982,8 +3991,10 @@ func situation_hint(dt: float = 0.0) -> String:
 	# [o145] _none_near only means no finishable hex within 6 rings. Dirty ground further out (the
 	# last block of a far base the crew nearly cleaned, often not laid yet) is a walk, not a Lift
 	# problem: while trash_beam() still has a place with trash, keep that beam and say nothing.
-	if target_hex < 0 and _none_near and str(step_target(current()).get("to", "")) == "hex" and Pace.lift_class() < Pace.SIZE_LARGE \
-			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0 and trash_beam() == null:
+	# Unless a whole neighbourhood is laid and none of it can be finished: loose scrap there is no way on.
+	var all_heavy: bool = _heavy_near >= HEAVY_BLOCKS and not _survey and not _funding
+	if target_hex < 0 and (_none_near or all_heavy) and str(step_target(current()).get("to", "")) == "hex" and Pace.lift_class() < Pace.SIZE_LARGE \
+			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0 and (all_heavy or trash_beam() == null):
 		situation_kind = "lock"
 		situation_to = "bench"
 		return tr("Too heavy. Buy Lift Strength at the workbench.")

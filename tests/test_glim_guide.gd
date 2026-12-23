@@ -2595,6 +2595,7 @@ func test_the_depot_is_offered_once_before_the_walk_and_never_from_garden_rows_b
 	world.hub.data = Economy.read_json("res://data/hub.json")
 	world.hub.level = 2
 	var guide := director.guide
+	GameState.upgrades[Pace.UP_LIFT] = 2
 	GameState.flags["walk_from_m"] = 1700.0
 	var need: Dictionary = GlimDirector.GuideVoice._depot_budget(world.hub)
 	assert_gt(float(need["cubes"]), float(world.hub.level_def(3)["cost"]["cubes"]) + float(HubPlan.wake_cost("verdance")["cubes"]))
@@ -2612,3 +2613,28 @@ func test_the_depot_is_offered_once_before_the_walk_and_never_from_garden_rows_b
 	GameState.currencies["cubes"] = BigNum.from_float(float(need["cubes"]))
 	GameState.flags["glim_guide"] = {"hub_fly_2/depot": true}
 	assert_eq(guide.next_cue(walk).id, "hub_fly_2", "said once, then the directions")
+
+
+func test_a_weak_lift_is_named_before_the_walk_to_garden_row() -> void:
+	Glim.set_found()
+	var walk: CoastWalk = autofree(CoastWalk.new())
+	walk.world = world
+	walk.revealed = true
+	walk.chain = [{"id": "hub_fly_2", "type": "stat", "key": "hubs_seen", "target": 1, "walk_to": 2}]
+	world.objectives = walk
+	GameState.flags["walk_from_m"] = 1700.0
+	GameState.upgrades[Pace.UP_LIFT] = 1
+	GameState.currencies["cubes"] = Economy.upgrade_cost(Pace.UP_LIFT)
+	var guide := director.guide
+	assert_eq(guide.next_cue(walk).id, "hub_fly_2/lift")
+	walk.left = 1500.0
+	assert_ne(guide.next_cue(walk).id, "hub_fly_2/lift", "too far along to turn back")
+	walk.left = 1700.0
+	GameState.currencies["cubes"] = BigNum.from_float(1.0)
+	assert_ne(guide.next_cue(walk).id, "hub_fly_2/lift", "not before it can be paid")
+	GameState.currencies["cubes"] = Economy.upgrade_cost(Pace.UP_LIFT)
+	GameState.flags["glim_guide"] = {"hub_fly_2/lift": true}
+	assert_ne(guide.next_cue(walk).id, "hub_fly_2/lift", "said once")
+	GameState.flags["glim_guide"] = {}
+	GameState.upgrades[Pace.UP_LIFT] = 2
+	assert_ne(guide.next_cue(walk).id, "hub_fly_2/lift", "already strong enough")

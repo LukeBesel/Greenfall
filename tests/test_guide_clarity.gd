@@ -2166,3 +2166,22 @@ class FlickerMetal extends Objectives:
 		pass
 	func _metal_near() -> bool:
 		return near
+
+
+func test_ground_where_every_block_is_too_heavy_counts_as_a_lift_problem() -> void:
+	var w := _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	var sizes: Array = []
+	for i: int in Objectives.HEAVY_BLOCKS + 2:
+		sizes.append(Pace.SIZE_LARGE)
+	var f := _field(sizes)
+	w.field = f
+	var ob := _objectives(w, [])
+	assert_eq(ob._pick_hex(), -1)
+	assert_eq(ob._heavy_near, Objectives.HEAVY_BLOCKS, "a neighbourhood of fridges")
+	f.piece_size[5] = Pace.SIZE_SMALL
+	assert_eq(ob._pick_hex(), 5, "one block can be finished: that one is outlined")
+	ob._set_hex(5)
+	assert_eq(ob._heavy_near, 0)
