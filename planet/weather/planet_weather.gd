@@ -41,6 +41,7 @@ var sun_dir := Vector3.UP
 var sun_tint := Color.WHITE
 var gust: float = 1.0
 
+var _world: Node
 var _axes := Basis.IDENTITY
 var _eye := Vector3.ZERO
 var _held: float = -1.0
@@ -69,6 +70,7 @@ static func attach(world: Node, p_sky: SkyDirector) -> PlanetWeather:
 	w.name = "PlanetWeather"
 	w.sky = p_sky
 	w.planet = id
+	w._world = world
 	w.rainfall = world.get_node_or_null("Rainfall") as Rainfall
 	w.setup(c)
 	world.add_child(w)
@@ -145,13 +147,13 @@ func _pick() -> String:
 	var total: float = 0.0
 	var can: Array[Dictionary] = []
 	var wet: float = rainfall.wet if rainfall else 0.0
-	var raining: float = maxf(sky.rain, sky.snow)
+	var shower: float = raining()
 	for id: String in _spells:
 		var s: Dictionary = _spells[id]
 		var w: float = weight_of(s, clean)
-		if raining > 0.3 and not bool(s.get("with_rain", false)):
+		if shower > 0.3 and not bool(s.get("with_rain", false)):
 			continue
-		if w > 0.0 and fits(str(s.get("when", "any")), sky.daylight, sky.time_of_day, wet, raining):
+		if w > 0.0 and fits(str(s.get("when", "any")), sky.daylight, sky.time_of_day, wet, shower):
 			can.append(s)
 			total += w
 	var at: float = _rng.randf() * total
@@ -178,7 +180,9 @@ func turn(delta: float) -> void:
 	if not fading:
 		left -= delta
 	if spell == "":
-		if left <= 0.0:
+		if left <= 0.0 and _event_near():
+			left = 30.0
+		elif left <= 0.0:
 			spell = _pick()
 			if spell == "":
 				left = 20.0  # nothing fits this hour
@@ -200,12 +204,31 @@ func turn(delta: float) -> void:
 		var hour: String = str(_spells[spell].get("when", "any"))
 		if hour in ["day", "night", "low_sun"] and strength >= 1.0 and not fits(hour, sky.daylight, sky.time_of_day, 0.0, 0.0):
 			left = minf(left, 5.0)
-		elif maxf(sky.rain, sky.snow) > 0.3 and not bool(_spells[spell].get("with_rain", false)):
+		elif raining() > 0.3 and not bool(_spells[spell].get("with_rain", false)):
 			left = minf(left, 0.0)  # a shower takes over
 	_save_t -= delta
 	if _save_t <= 0.0:
 		_save_t = 5.0
 		GameState.flags[_flag()] = {"spell": spell if left > 0.0 else "", "left": snappedf(maxf(left, 0.0), 1.0)}
+
+
+## A surprise event (systems/events.gd) is on, or about to be: no weather starts on top of it.
+func _event_near() -> bool:
+	var ev: WorldEvents = _world.get("events") as WorldEvents if is_instance_valid(_world) else null
+	if ev == null:
+		return false
+	return not ev.active.is_empty() or float(WorldEvents.persist_state().get("next_in", 999.0)) < EASE_S * 2.0
+
+
+## The other way round, for the events: a spell is just coming in, so an event should wait a little.
+func arriving() -> bool:
+	return spell != "" and left > 0.0 and strength < 1.0
+
+
+## A shower from the clouds, or the Rain Shower event.
+func raining() -> float:
+	var ev: WorldEvents = _world.get("events") as WorldEvents if is_instance_valid(_world) else null
+	return 1.0 if ev and str(ev.active.get("id", "")) == "rain_shower" else maxf(sky.rain, sky.snow)
 
 
 func _said(what: String) -> void:

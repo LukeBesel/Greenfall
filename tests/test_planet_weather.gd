@@ -128,6 +128,32 @@ func test_a_shower_and_a_flight_clear_a_spell() -> void:
 				assert_ne(w.spell, s["id"], "%s %s under a shower" % [id, s["id"]])
 
 
+class WithEvents extends Node3D:
+	var events: WorldEvents
+
+
+func test_weather_and_a_surprise_event_never_start_together() -> void:
+	var w := _weather("ochre")
+	w.sky.time_of_day = 0.5
+	var world: WithEvents = autofree(WithEvents.new())
+	world.events = autofree(WorldEvents.new())
+	w._world = world
+	GameState.flags["events"] = {"next_in": 10.0}
+	w.left = 0.0
+	w.turn(1.0)
+	assert_eq(w.spell, "", "an event is due: the weather waits")
+	GameState.flags["events"] = {"next_in": 500.0}
+	world.events.active = {"id": "rain_shower"}
+	w.left = 0.0
+	w.turn(1.0)
+	assert_eq(w.spell, "", "an event is on")
+	world.events.active = {}
+	w.left = 0.0
+	w.turn(1.0)
+	assert_ne(w.spell, "")
+	assert_true(w.arriving(), "and events can see it coming")
+
+
 func test_the_sky_gets_its_own_numbers_back() -> void:
 	assert_false(_files().is_empty())
 	for id: String in _files():
