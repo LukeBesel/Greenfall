@@ -14,8 +14,8 @@ void fragment() {
 	if (k > filled) { discard; }
 	float fresh = 1.0 - smoothstep(0.0, 0.25, filled - k) ;
 	float slow = 0.5 + 0.5 * sin(TIME * 0.6 + at.x * 1.1);
-	vec3 amber = mix(vec3(0.95, 0.34, 0.05), vec3(1.0, 0.62, 0.2), slow * 0.6);
-	ALBEDO = amber * 0.5;
+	vec3 amber = mix(vec3(0.95, 0.2, 0.015), vec3(1.0, 0.4, 0.06), slow * 0.7);
+	ALBEDO = amber * 0.32;
 	EMISSION = mix(amber * (0.55 + 0.25 * slow), vec3(1.0, 0.8, 0.45) * 1.7, fresh * step(filled, 1.15)) * heat;
 	ROUGHNESS = 0.12;
 	SPECULAR = 0.6;

@@ -16,7 +16,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("whistle", P.facing(self, SPOT.x, SPOT.y), Vector2(2.4, 3.4))
+	P.clear_ground(self, "whistle", P.facing(self, SPOT.x, SPOT.y), Vector2(2.4, 3.4))
 
 
 func stand() -> void:
@@ -27,6 +27,11 @@ func stand() -> void:
 	_busy = P.fresh(self)  # no steam yet
 	if _busy:
 		(_root.get_node("Needle") as Node3D).rotation.z = 2.2
+
+
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 
 
 func play() -> void:
@@ -88,7 +93,7 @@ func _after(n: int) -> void:
 
 func _puff(amount: float) -> void:
 	var s: CPUParticles3D = _root.get_node("Steam")
-	s.amount_ratio = amount
+	s.amount = int(22.0 * amount)
 	s.restart()
 
 

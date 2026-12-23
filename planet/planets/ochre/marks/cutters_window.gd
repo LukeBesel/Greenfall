@@ -21,7 +21,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("window", P.facing(self, SPOT.x, SPOT.y), Vector2(4.4, 4.8))
+	P.clear_ground(self, "window", P.facing(self, SPOT.x, SPOT.y), Vector2(4.4, 4.8))
 
 
 func stand() -> void:
@@ -60,6 +60,8 @@ func play() -> void:
 
 
 func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 	if _root != null and _show >= 1.0:
 		_throw()
 

@@ -56,6 +56,35 @@ static func facing(m: CleanMark, x: float, z: float) -> Transform3D:
 	return m.on_ground(x, z, atan2(-x, -z))
 
 
+## No trash on this ground, and none of the crates, stones and plants the base itself strews about (they have no
+## colliders, and lie elsewhere at every level of the base). From plan(), and from tend() while not swept().
+static func clear_ground(m: CleanMark, key: String, xf: Transform3D, half: Vector2) -> void:
+	m.keep_free(key, xf, half)
+	if swept(m):
+		return
+	var content: Node3D = m.sites().sm.prefab(m.site()).content
+	content.set_meta("swept_" + m.id, true)
+	for n: Node in content.find_children("*", "MultiMeshInstance3D", true, false):
+		if not str(n.get_parent().name).begins_with("OchreSite_"):
+			continue
+		var mm: MultiMesh = (n as MultiMeshInstance3D).multimesh
+		var size: Vector3 = mm.mesh.get_aabb().size
+		var to_mark: Transform3D = xf.affine_inverse() * (n as Node3D).global_transform
+		for i: int in mm.instance_count:
+			var t: Transform3D = mm.get_instance_transform(i)
+			var reach: float = minf(maxf(size.x, size.z) * t.basis.get_scale().x * 0.5, 2.0)
+			var p: Vector3 = to_mark * t.origin
+			if absf(p.x) < half.x + reach and absf(p.z) < half.y + reach:
+				mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * 0.001), t.origin + Vector3(0, -5, 0)))
+
+
+## True as well while the base is not there to be swept.
+static func swept(m: CleanMark) -> bool:
+	var s: OrbitSites = m.sites()
+	var p: SitePrefab = s.sm.prefab(m.site()) if s != null and s.sm != null else null
+	return p == null or not p.is_built or not is_instance_valid(p.content) or p.content.has_meta("swept_" + m.id)
+
+
 # --- Lettering -------------------------------------------------------------------------------------
 
 ## Quick, slanted lettering: what somebody wrote with chalk or a brush.

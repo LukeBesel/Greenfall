@@ -21,7 +21,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("pitch", P.facing(self, SPOT.x, SPOT.y).translated_local(Vector3(0, 0, 3.4)), Vector2(3.0, 5.0))
+	P.clear_ground(self, "pitch", P.facing(self, SPOT.x, SPOT.y).translated_local(Vector3(0, 0, 3.4)), Vector2(3.0, 5.0))
 
 
 func stand() -> void:
@@ -31,6 +31,11 @@ func stand() -> void:
 	use_at(xf.translated_local(REST), _words, kick, 2.6)
 	_busy = P.fresh(self)
 	(_root.get_node("Ball") as Node3D).visible = not _busy  # still up on the roof
+
+
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 
 
 func play() -> void:

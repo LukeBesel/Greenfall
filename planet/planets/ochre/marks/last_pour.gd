@@ -17,7 +17,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("mould", P.facing(self, SPOT.x, SPOT.y), Vector2(4.8, 3.0))
+	P.clear_ground(self, "mould", P.facing(self, SPOT.x, SPOT.y), Vector2(4.8, 3.0))
 
 
 func stand() -> void:
@@ -41,6 +41,11 @@ func _before() -> void:
 	((_root.get_node("Letters") as MeshInstance3D).material_override as ShaderMaterial).set_shader_parameter("filled", 0.0)
 	(_root.get_node("Ladle") as Node3D).rotation.z = 0.0
 	(_root.get_node("Warm") as OmniLight3D).light_energy = 0.0
+
+
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 
 
 func play() -> void:

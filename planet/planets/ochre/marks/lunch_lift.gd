@@ -21,7 +21,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("foot", _foot(), Vector2(2.6, 3.4))
+	P.clear_ground(self, "foot", _foot(), Vector2(2.6, 3.4))
 
 
 func _foot() -> Transform3D:
@@ -36,6 +36,11 @@ func stand() -> void:
 	_held = P.fresh(self)
 	if _held:
 		set_car(_root, STUCK)
+
+
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 
 
 func play() -> void:

@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, diffuse_burley;
+render_mode cull_disabled, diffuse_burley, shadows_disabled;
 // Washing on a line, all in one mesh. COLOR: the cloth. UV: x its own phase, y metres below the line.
 // UV2: x the order it was hung in (0..1), y the line's height there. hung 0..1: how much is up.
 

@@ -13,7 +13,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("statue", P.facing(self, SPOT.x, SPOT.y), Vector2(2.4, 3.6))
+	P.clear_ground(self, "statue", P.facing(self, SPOT.x, SPOT.y), Vector2(2.4, 3.6))
 
 
 func stand() -> void:
@@ -21,6 +21,11 @@ func stand() -> void:
 	_root = put(model(), xf) as Node3D
 	solid(xf, Vector3(1.9, 3.4, 1.7))
 	(_root.get_node("Sheet") as Node3D).visible = P.fresh(self)
+
+
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 
 
 func play() -> void:

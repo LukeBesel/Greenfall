@@ -20,7 +20,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("line", P.facing(self, SPOT.x, SPOT.y), Vector2(6.2, 3.4))
+	P.clear_ground(self, "line", P.facing(self, SPOT.x, SPOT.y), Vector2(6.2, 3.4))
 
 
 func stand() -> void:
@@ -35,6 +35,11 @@ func stand() -> void:
 
 func _hang(k: float) -> void:
 	((_root.get_node("Cloth") as MeshInstance3D).material_override as ShaderMaterial).set_shader_parameter("hung", k)
+
+
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 
 
 ## It is hung up piece by piece, from left to right.

@@ -17,7 +17,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("dial", P.facing(self, SPOT.x, SPOT.y), Vector2(4.6, 4.6))
+	P.clear_ground(self, "dial", P.facing(self, SPOT.x, SPOT.y), Vector2(4.6, 4.6))
 
 
 func stand() -> void:
@@ -57,6 +57,8 @@ func play() -> void:
 
 
 func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 	if _root != null and _spread >= 1.0:
 		_hands()
 

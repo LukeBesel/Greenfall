@@ -20,7 +20,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("ride", P.facing(self, SPOT.x, SPOT.y), Vector2(2.6, 4.0))
+	P.clear_ground(self, "ride", P.facing(self, SPOT.x, SPOT.y), Vector2(2.6, 4.0))
 
 
 func stand() -> void:
@@ -49,6 +49,8 @@ func play() -> void:
 
 
 func tend(lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 	_wants = _root != null and not _asleep and lumi.distance_to(_root.global_position) < NEAR_M
 
 
