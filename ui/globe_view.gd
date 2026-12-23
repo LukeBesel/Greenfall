@@ -167,6 +167,7 @@ func survey_progress() -> Dictionary:
 	var live: Dictionary = survey_fn.call() if survey_fn.is_valid() else {}
 	var pr := progress_of(areas + live.get("side_areas", []), live.get("counts", Vector2i(-1, -1)))
 	pr["rows"] = areas
+	pr["side_areas"] = live.get("side_areas", [])
 	pr["local"] = live.get("local", here_area(areas))
 	pr["destination"] = live.get("destination", "")
 	return pr
@@ -853,6 +854,8 @@ func _refresh_progress() -> void:
 	var sig: String = TranslationServer.get_locale()
 	for a: Dictionary in areas:
 		sig += "|%s:%s:%s:%s:%s" % [str(a.get("name", "")), _area_pct(a), str(a.get("kind", "")), str(a.get("here", false)), str(_area_done(a))]
+	for a: Dictionary in pr["side_areas"] + [here]:  # a side town has no row, only its picture on the globe: that stayed as first drawn
+		sig += "|%s:%s" % [str(a.get("name", "")), area_state(a)]
 	if sig == _area_sig:
 		return
 	_area_sig = sig

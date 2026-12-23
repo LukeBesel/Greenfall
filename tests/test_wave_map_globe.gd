@@ -57,3 +57,24 @@ func test_opening_the_map_in_a_jump_does_not_put_lumi_on_the_ground() -> void:
 	lumi.global_position += Vector3.UP * 0.8
 	_pick_side(lumi)
 	assert_almost_eq(lumi.sphere.altitude(lumi.global_position), DECK + 0.8, 0.1, "the jump goes on")
+
+
+## Only the bases of the main route have a row in the list. The others have their picture on the globe.
+func test_the_picture_of_a_side_town_follows_its_state() -> void:
+	var town := {"name": "Side", "ok": 0, "n": 4, "kind": "awake", "here": true}
+	var g := GlobeView.new()
+	g.planet = PlanetData.new()
+	g.areas_fn = func() -> Array: return [{"name": "Main", "ok": 1, "n": 6, "kind": "home", "here": false}]
+	g.survey_fn = func() -> Dictionary: return {"counts": Vector2i(1, 10), "local": town, "side_areas": [town]}
+	g.hub_dirs = func() -> Array: return [Vector3.UP, Vector3.RIGHT]
+	g.hub_names = func() -> Array: return ["Main", "Side"]
+	g.pod_dir = func() -> Vector3: return Vector3.BACK
+	add_child_autofree(g)
+	g._refresh_text()
+	g._here_pin(Vector3.UP)
+	for step: Array in [[0, "dirty"], [2, "progress"], [4, "sprout"]]:
+		town["ok"] = step[0]
+		g._refresh_text()
+		var glyph := g._glyphs.get_child(1) as Sprite3D
+		assert_same(glyph.texture, MapGlyphs.texture(str(step[1])), "%d of 4 hexes clean: %s" % step)
+	await get_tree().process_frame  # the rows and pictures it replaced
