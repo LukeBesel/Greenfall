@@ -317,23 +317,23 @@ msgstr "Base melhorada: %s. Novo para construir: %s."
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Purificador de Ar construído. Agora o céu limpa mais rápido."
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "BALANÇA"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "POSTO %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  CONTÊINER GRANDE"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "POSTO %d  ·  ONLINE"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "RECARGA"
 
@@ -855,23 +855,23 @@ msgstr "%s   carregar a caixa"
 msgid "%s   load the plant"
 msgstr "%s   carregar a planta"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   rolar a pedra para o lado"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   abrir o portão"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   pôr a caixa de volta"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   plantar aqui"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "Carga 42: entregue."
 
@@ -1003,128 +1003,128 @@ msgstr "Novo: %s"
 msgid "New Lumi design: %s"
 msgstr "Novo visual do Lumi: %s"
 
-#: planet/sites/hub_purpose.gd:292 story/objectives.gd:1809 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:293 story/objectives.gd:1809 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "Limpe %d hexágono primeiro."
 msgstr[1] "Limpe %d hexágonos primeiro."
 
-#: planet/sites/hub_purpose.gd:295
+#: planet/sites/hub_purpose.gd:296
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "Limpe hexágonos aqui para acordar: %s. %d / %d"
 
-#: planet/sites/hub_purpose.gd:297
+#: planet/sites/hub_purpose.gd:298
 msgid "Repair an outpost here: %d / %d"
 msgstr "Conserte um posto aqui: %d / %d"
 
-#: planet/sites/hub_purpose.gd:300
+#: planet/sites/hub_purpose.gd:301
 msgid "Build the trash bin on the marked spot."
 msgstr "Construa a lixeira no local marcado."
 
-#: planet/sites/hub_purpose.gd:301
+#: planet/sites/hub_purpose.gd:302
 msgid "Build on the marked spot: %s (%s)"
 msgstr "Construa no lugar marcado: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:304 robots/sphere/command_overlay.gd:155
+#: planet/sites/hub_purpose.gd:305 robots/sphere/command_overlay.gd:155
 msgid "Build a robot at the Bot Bay"
 msgstr "Construa um robô na Baia de robôs"
 
-#: planet/sites/hub_purpose.gd:305
+#: planet/sites/hub_purpose.gd:306
 msgid "Build robots at the Bot Bay: %d / %d"
 msgstr "Construa robôs na Baia de robôs: %d / %d"
 
-#: planet/sites/hub_purpose.gd:310
+#: planet/sites/hub_purpose.gd:311
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "Melhore o foguete e depois desperte: %s"
 
-#: planet/sites/hub_purpose.gd:311 systems/homeward.gd:330
+#: planet/sites/hub_purpose.gd:312 systems/homeward.gd:330
 msgid "Wake the %s (%s)"
 msgstr "Desperte: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:362 tools/ui_audit_run.gd:774
+#: planet/sites/hub_purpose.gd:363 tools/ui_audit_run.gd:774
 msgid "E   Wake the %s  (%s)"
 msgstr "E   Despertar: %s  (%s)"
 
-#: planet/sites/hub_purpose.gd:363
+#: planet/sites/hub_purpose.gd:364
 msgid "%s: asleep. %s"
 msgstr "%s: dormindo. %s"
 
-#: planet/sites/hub_purpose.gd:368
+#: planet/sites/hub_purpose.gd:369
 msgid "The rocket can carry supplies to %d bases. Upgrade it at the workbench."
 msgstr "O foguete consegue levar suprimentos a %d bases. Melhore-o na bancada."
 
-#: planet/sites/hub_purpose.gd:384
+#: planet/sites/hub_purpose.gd:385
 msgid "Waking the %s needs %s."
 msgstr "Para despertar (%s) faltam %s."
 
-#: planet/sites/hub_purpose.gd:410
+#: planet/sites/hub_purpose.gd:411
 msgid "%s is awake. %s keeps cleaning when you fly on."
 msgstr "%s despertou. %s continua limpando quando você seguir viagem."
 
-#: planet/sites/hub_purpose.gd:450
+#: planet/sites/hub_purpose.gd:451
 msgid "%s grows: level %d."
 msgstr "%s cresce: nível %d."
 
-#: planet/sites/hub_purpose.gd:490
+#: planet/sites/hub_purpose.gd:491
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "Limpa sozinha · %.1f hexágonos/min"
 
-#: planet/sites/hub_purpose.gd:493
+#: planet/sites/hub_purpose.gd:494
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · cerca de %.1f hexágonos/min no total"
 
-#: planet/sites/hub_purpose.gd:498
+#: planet/sites/hub_purpose.gd:499
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d robô trabalhando"
 msgstr[1] "%d robôs trabalhando"
 
-#: planet/sites/hub_purpose.gd:520
+#: planet/sites/hub_purpose.gd:521
 msgid "Home: %s%% clean"
 msgstr "Casa: %s%% limpo"
 
-#: planet/sites/hub_purpose.gd:522
+#: planet/sites/hub_purpose.gd:523
 msgid "Awake: %s%% clean"
 msgstr "Desperta: %s%% limpa"
 
-#: planet/sites/hub_purpose.gd:524
+#: planet/sites/hub_purpose.gd:525
 msgid "New"
 msgstr "Novo"
 
-#: planet/sites/hub_purpose.gd:527
+#: planet/sites/hub_purpose.gd:528
 msgid "Asleep: %d of %d hexes clean"
 msgstr "Dormindo: %d de %d hexágonos limpos"
 
-#: planet/sites/hub_purpose.gd:548 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:698
+#: planet/sites/hub_purpose.gd:549 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:698
 #: ui/globe_view.gd:828 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d de %d bases limpas"
 
-#: planet/sites/hub_purpose.gd:551
+#: planet/sites/hub_purpose.gd:552
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:553 ui/hud.gd:499
+#: planet/sites/hub_purpose.gd:554 ui/hud.gd:499
 msgid "%s   %s%% CLEAN"
 msgstr "%s   %s%% LIMPO"
 
-#: planet/sites/hub_purpose.gd:687
+#: planet/sites/hub_purpose.gd:688
 msgid "This base is awake. Next: fly to %s."
 msgstr "Esta base despertou. A seguir: voe para %s."
 
-#: planet/sites/hub_purpose.gd:694
+#: planet/sites/hub_purpose.gd:695
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "As %d bases estão de pé. Construa o propulsor no foguete."
 
-#: planet/sites/hub_purpose.gd:1043
+#: planet/sites/hub_purpose.gd:1044
 msgid "100% restored"
 msgstr "100% restaurado"
 
-#: planet/sites/hub_purpose.gd:1050
+#: planet/sites/hub_purpose.gd:1051
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · Áreas das bases · %s%% limpo"
 
-#: planet/sites/hub_purpose.gd:1060
+#: planet/sites/hub_purpose.gd:1061
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -1148,7 +1148,7 @@ msgstr "Foguete: destruído. Para consertar, desperte: %s"
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Foguete: escolha para onde voar"
 
-#: planet/sites/orbit_sites.gd:418
+#: planet/sites/orbit_sites.gd:418 data/wake_moments.json:moments.bus_depot.stops
 msgid "HOME"
 msgstr "CASA"
 
@@ -1258,75 +1258,75 @@ msgstr "+1 SEMENTE"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "Uma semente velha e seca, ainda lacrada na casca. O lixo esconde algumas dessas."
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumi está de volta no pátio."
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi não sabe nadar. Com os Jatos de flutuação da bancada ele flutua sobre os lagos."
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Pegue a lata de sementes primeiro: siga o feixe até a estufa."
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "Ainda sem sementes. Continue limpando."
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Sem sementes. Plantas florindo dão mais."
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Plante primeiro: aperte  {tool_plant}  para a semente"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "Regador vazio. Reabasteça na base."
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Limpe este hexágono primeiro. Sementes precisam de chão limpo."
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "Já tem algo crescendo aqui. Tente um lugar livre."
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma. Tente os canteiros da estufa."
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma."
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Seu baú está vazio. Pegue um pouco de lixo primeiro."
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "FARDO PERFEITO  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "ABARROTADO  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "PURO  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "SEQUÊNCIA"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "FARDO PRONTO"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -4312,27 +4312,27 @@ msgstr "reduzido após checar a taxa de quadros"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos em %s para manter tudo fluido. Dá para mudar nas Configurações."
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Seus robôs continuaram trabalhando em %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Seus robôs limparam %s%% de %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "Nenhum mundo à vista."
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "Um pacote de ajuda já está a caminho."
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Um pacote de ajuda não vai acelerar a limpeza desta equipe."
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "Precisa de %s."
 
@@ -21534,6 +21534,38 @@ msgstr "O último foguete"
 #: data/visions.json:visions[leaving].desc
 msgid "Everyone who was going had gone. The wind came down the street and found something to play with."
 msgstr "Todos os que iam partir já tinham partido. O vento desceu a rua e achou com o que brincar."
+
+#: data/wake_moments.json:moments.signal_heights.hello
+msgid "hello?"
+msgstr "alô?"
+
+#: data/wake_moments.json:moments.signal_heights.hello
+msgid "hello!"
+msgstr "alô!"
+
+#: data/wake_moments.json:moments.bus_depot.stops
+msgid "THE MOON"
+msgstr "A LUA"
+
+#: data/wake_moments.json:moments.bus_depot.stops
+msgid "THE OTHER MOON"
+msgstr "A OUTRA LUA"
+
+#: data/wake_moments.json:moments.bus_depot.stops
+msgid "YESTERDAY"
+msgstr "ONTEM"
+
+#: data/wake_moments.json:moments.bus_depot.stops
+msgid "NOT SURE YET"
+msgstr "VAMOS VENDO"
+
+#: data/wake_moments.json:moments.crane_court.front
+msgid "BACK AFTER LUNCH"
+msgstr "VOLTO DEPOIS DO ALMOÇO"
+
+#: data/wake_moments.json:moments.crane_court.back
+msgid "LUNCH IS OVER"
+msgstr "O ALMOÇO ACABOU"
 
 #: data/workbench.json:tiers[0].desc
 msgid "The repaired workbench: upgrades for Lumi and things to build."

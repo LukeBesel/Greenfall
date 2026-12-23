@@ -77,6 +77,7 @@ func _ready() -> void:
 	_way.set_target(null)
 	_build_ui()
 	sites.hop.hopped.connect(_on_hopped)
+	woke.connect(func(i: int) -> void: get_tree().call_group(WakeMoments.GROUP, "on_woke", i))  # [fun-wakes]
 	_apply_saved()
 	if DevHooks.has("hub-wake"):
 		for s: String in DevHooks.get_s("hub-wake", "").split(",", false):

@@ -541,6 +541,10 @@ turning). Check the numbers with `godot --headless --path . res://tools/machine_
 `res://tools/yard_lineup.tscn -- --shots=v6 --lm-state=broken|repaired|restored --out=screenshots/yard/v6`
 (rendered; one picture per machine and landmark).
 
+### What a landmark does when it wakes (fun-wakes)
+
+`data/wake_moments.json`, one entry per Verdance base: `seconds` is how long it lasts, `cues` are its sounds (`[second, sound, pitch, dB]`), `puffs` its dust and steam, and the words on the signs (`stops`, `front`, `back`, `hello`) are translated (docs/LOCALIZATION.md). `again` is how often the Tall Stack blows another ring. To switch a landmark's moment off, delete its entry. The movement is one function per base in `planet/sites/wake_moments.gd` (`_pose_garden_row` and so on); keep a `cue` and the movement it belongs to at the same second. See one in a few minutes with `tools/landmark_wake_clip.tscn -- --site=N --day --at=1,4,8` or in the game with `--wake-moment`.
+
 ## A new planet (v7planet)
 
 `data/planets.json` `_default` is what every planet gets; a planet block (`"<id>": {...}`) repeats only what it changes: `name`, `globe` (`frequency`, `hub_count`, optional `seed`: the size), `site_kit` (`towns` or `prefab`), `look.ground` (ground textures and colour multipliers), `hub_defaults`, `hubs`, `hub_steps` (`generated`: the card's fly/wake/rocket steps come from the planet's `hubs[]`; Verdance keeps `shared`). `"dev": true` makes a test planet that only `--orbit-planet=<id>` reaches.

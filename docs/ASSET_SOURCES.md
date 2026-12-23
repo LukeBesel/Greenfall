@@ -19,6 +19,10 @@ pod_paint.gdshader and pod_cloth.gdshader are project-made shaders. The pod, rep
 
 ui/pictures/ending_before.png is our own picture of the game, taken with tools/ending_shots.gd (--ending-still). Take it again whenever the landing yard's look changes, or the wipe in the ending film will not match. Store it, ui/pictures/ending_home.png and every other full picture as a PNG with an alpha channel (RGBA): a picture without one is converted every time the game loads it (tests/test_texture_formats.gd). assets/litter/ (27 models, one shared texture set) and everything in assets/junk/ made by the art workspace (car, cart, washer, fridge, dumpster, tangle, crt, tower) are original work made for Greenfall by the art workspace; no outside sources. assets/junk/hatch, assets/junk/vision, assets/critters/beetle and assets/helpers (Scoopie and Haul Bug, one shared texture set) are original models made for Greenfall by Codex in Blender, 22 Dec 2026, no outside files (details in docs/ART_LOG.md). assets/helpers/worker_junk.glb and its middle version are the old-garbage parts of a Mk I robot, made for Greenfall by Claude in Blender on those same models with art/models/robots/build_robot_junk.py, 23 Dec 2026, no outside files.
 
+## December 23 · Sounds of the landmarks' wakes
+
+The seven wake_*.wav files in [audio/sfx](../audio/sfx/) (the piano, the ship's horns, the loudspeakers' "hello?", the boot, the trough) are made from plain maths by [tools/wake_sounds.py](../tools/wake_sounds.py). No recordings, no outside source.
+
 ## December 22 · Recorded sound effects
 
 The files in [audio/sfx](../audio/sfx/) are mixes made for Greenfall by [tools/build_sounds.py](../tools/build_sounds.py), which names the recordings in each one. Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free to sell, change and share, also as a raw file, with no credit owed. The licence was read on each page on 22 December 2026. The Freesound files are the site's high-quality previews (the originals need an account); the packs are the full files.

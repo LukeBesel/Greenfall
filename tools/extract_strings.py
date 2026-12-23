@@ -72,6 +72,7 @@ JSON_RULES: dict[str, dict] = {
     "lumi_level.json": {"skip": True},
     "world_looks.json": {"skip": True},  # [worlds2] look tuning only
     "machine_art.json": {"skip": True},  # [v6yard] colours and sizes only ("body" is a paint colour there)
+    "wake_moments.json": {"keys": {"hello", "stops", "front", "back"}},  # [fun-wakes] signs and loudspeakers at the landmarks
     "landmarks.json": {"skip": True},  # [v6yard] landmark model sizes and colours only
 }
 # The shared files a planet's own file goes on top of (core/planet_files.gd). The planet's text is

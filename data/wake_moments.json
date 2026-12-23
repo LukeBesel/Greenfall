@@ -1,0 +1,57 @@
+{
+	"_doc": "[fun-wakes] What each of Verdance's landmarks does in the seconds after it wakes (planet/sites/wake_moments.gd), by base id. seconds: how long it lasts. cues: [second, sound, pitch, dB] (autoload/Audio.gd names). puffs: [second, Vfx kind, [x, y, z] in the landmark's own metres, amount, colour]. again: seconds between the small repeats once awake (Stack Works' rings). text fields are shown on signs and are translated. The movement itself is in the script, one pose function per base. Tune: docs/ADJUSTING.md.",
+	"heard_m": 90.0,
+	"near_m": 45.0,
+	"moments": {
+		"garden_row": {
+			"seconds": 12.0,
+			"cues": [[0.6, "engine_cough", 1.25, -8.0], [1.7, "engine_cough", 1.05, -6.0], [2.7, "wake_boot", 1.0, -4.0], [3.75, "thunk", 1.3, -8.0], [4.15, "thunk", 1.5, -14.0], [4.6, "wake_water", 0.8, -9.0], [7.9, "chirp", 1.0, -12.0], [8.6, "wake_water", 1.05, -14.0], [9.6, "chirp", 1.1, -14.0]],
+			"puffs": [[0.6, "dust", [2.7, 1.0, 2.7], 1.0, "#a48f74"], [1.7, "dust", [2.7, 1.0, 2.7], 1.6, "#a48f74"], [2.7, "steam", [2.6, 1.05, 2.8], 1.0, "#d8d0c2"], [3.75, "dust", [2.05, 0.05, 3.7], 0.7, "#a48f74"]]
+		},
+		"gantry_works": {
+			"seconds": 12.0,
+			"cues": [[0.5, "groan", 0.9, -9.0], [0.9, "servo", 0.6, -10.0], [2.9, "servo", 0.55, -11.0], [5.1, "wake_piano_down", 1.0, -7.0], [6.1, "whoosh", 0.8, -13.0], [8.7, "wake_piano_note", 1.0, -4.0], [10.6, "wake_piano_note", 1.335, -8.0]],
+			"puffs": [[5.1, "dust", [-1.2, 0.1, 2.7], 1.4, "#a48f74"], [6.3, "dust", [-1.2, 0.3, 1.5], 1.0, "#c8bda8"]]
+		},
+		"signal_heights": {
+			"seconds": 11.0,
+			"hello": ["hello?", "hello?", "hello?", "hello!"],
+			"cues": [[0.7, "wake_hello", 1.0, -6.0], [2.0, "wake_hello", 1.16, -7.0], [3.3, "wake_hello", 0.82, -5.0], [5.3, "wake_hello", 1.75, -8.0], [6.6, "tick", 1.0, -8.0], [6.9, "tick", 1.1, -8.0], [7.2, "tick", 1.2, -8.0], [7.5, "tick", 1.32, -8.0], [7.8, "tick", 1.45, -9.0], [8.1, "tick", 1.6, -10.0], [8.8, "ding", 1.2, -10.0]],
+			"puffs": []
+		},
+		"fairground": {
+			"seconds": 12.0,
+			"cues": [[0.4, "groan", 1.1, -10.0], [4.7, "ding", 0.72, -5.0], [5.0, "ding", 0.72, -7.0], [6.4, "thunk", 1.6, -12.0], [8.0, "thunk", 1.3, -8.0], [9.4, "squeak", 1.0, -14.0]],
+			"puffs": [[8.0, "dust", [1.65, 0.05, 3.7], 0.8, "#a48f74"]]
+		},
+		"stack_works": {
+			"seconds": 11.0,
+			"again": 24.0,
+			"cues": [[0.5, "engine_cough", 1.4, -9.0], [1.5, "engine_cough", 1.1, -7.0], [2.6, "steam", 0.7, -5.0], [5.4, "steam", 1.5, -9.0]],
+			"puffs": [[0.5, "dust", [5.95, 1.8, 2.1], 1.0, "#6d675f"], [1.5, "dust", [5.95, 1.8, 2.1], 1.8, "#8d877d"], [2.6, "steam", [0.0, 26.8, 0.0], 2.0, "#f2f0ea"], [5.4, "steam", [0.0, 26.8, 0.0], 1.0, "#f2f0ea"]]
+		},
+		"bus_depot": {
+			"seconds": 12.0,
+			"stops": ["THE MOON", "THE OTHER MOON", "YESTERDAY", "NOT SURE YET", "HOME"],
+			"cues": [[0.8, "tick", 0.9, -5.0], [0.95, "tick", 1.0, -6.0], [2.0, "tick", 0.9, -5.0], [2.15, "tick", 1.0, -6.0], [3.2, "tick", 0.9, -5.0], [3.35, "tick", 1.0, -6.0], [4.4, "tick", 0.9, -5.0], [4.55, "tick", 1.0, -6.0], [5.9, "tick", 0.8, -4.0], [6.1, "ding", 1.0, -7.0], [6.8, "air_out", 1.0, -8.0], [8.7, "quack", 1.0, -6.0], [11.4, "quack", 1.1, -8.0], [10.7, "air_out", 1.2, -12.0]],
+			"puffs": [[6.8, "steam", [1.75, 0.7, 0.9], 0.7, "#e8e6e0"]]
+		},
+		"crane_court": {
+			"seconds": 13.0,
+			"front": "BACK AFTER LUNCH",
+			"back": "LUNCH IS OVER",
+			"cues": [[0.4, "servo", 0.6, -10.0], [2.4, "servo", 0.55, -10.0], [3.9, "clunk", 1.3, -12.0], [6.3, "whoosh", 0.7, -12.0], [9.0, "thunk", 1.1, -7.0], [9.9, "servo", 0.75, -11.0]],
+			"puffs": [[9.0, "dust", [3.9, 0.05, 1.9], 0.8, "#a48f74"]]
+		},
+		"tank_hill": {
+			"seconds": 11.0,
+			"cues": [[0.5, "groan", 0.8, -10.0], [1.5, "wake_water", 0.75, -5.0], [3.6, "rubber_duck", 1.0, -5.0], [5.2, "wake_water", 0.95, -9.0], [9.0, "rubber_duck", 1.15, -14.0]],
+			"puffs": [[1.9, "steam", [0.45, 0.8, 3.1], 1.4, "#dfeaec"], [3.6, "steam", [0.45, 0.7, 3.1], 1.8, "#dfeaec"]]
+		},
+		"lake_light": {
+			"seconds": 13.0,
+			"cues": [[1.6, "wake_horn_small", 1.0, -6.0], [4.2, "wake_horn_far", 1.0, -8.0], [7.6, "wake_horn_small", 1.12, -10.0], [9.4, "wake_horn_far", 1.0, -15.0], [10.4, "gull", 1.0, -13.0]],
+			"puffs": [[1.6, "steam", [0.0, 10.1, 1.5], 0.8, "#f2f0ea"], [7.6, "steam", [0.0, 10.1, 1.5], 0.6, "#f2f0ea"]]
+		}
+	}
+}

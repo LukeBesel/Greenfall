@@ -322,6 +322,8 @@ func set_level(l: int, animate: bool) -> void:
 	if is_instance_valid(_lm_node):  # [v6yard] the landmark wakes with the hub
 		var previous_solids := _lm_node.data.solids
 		_lm_node.set_level(level)
+		if is_instance_valid(_wake_moment):  # [fun-wakes] settled, unless the wake plays it this frame
+			_wake_moment.level_changed.call_deferred()
 		if previous_solids != _lm_node.data.solids:
 			_sync_kit_solids()
 	var k: int = 0
@@ -2338,6 +2340,7 @@ func _build_landmark() -> void:
 ## [v6yard] The hub's landmark as an art-kit model (HubLandmarks; sizes and colours in
 ## data/landmarks.json). It follows the hub's level: broken and dark at 1, lit and turning from 2.
 var _lm_node: HubLandmarkNode
+var _wake_moment: WakeMoments  # [fun-wakes] its own few seconds when the base wakes
 
 
 ## The gantry lifts its load on repair. Keep the same physics body and layer
@@ -2354,6 +2357,7 @@ func _kit_landmark(p: Vector3) -> void:
 	_lm_node = HubLandmarks.create(_lm_kind, level, hub_index + 1, HubPlan.active_planet)
 	_lm_node.transform = Transform3D(Basis.looking_at(-_facing(p)), p)
 	_cur.add_child(_lm_node)
+	_wake_moment = WakeMoments.attach(_lm_node, hub_index, HubPlan.active_planet)
 	_sync_kit_solids()
 	_lm_top = _lm_node.transform * _lm_node.data.top
 	# The spot HubPurpose's prompt and beam point at: just in front of the wake console.

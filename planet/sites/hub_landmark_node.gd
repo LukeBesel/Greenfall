@@ -16,6 +16,8 @@ var _spin: MeshInstance3D
 var _gondolas: Array[MultiMeshInstance3D] = []
 var _lights: Array[OmniLight3D] = []
 var _angle: float = 0.0
+## 0 holds the turning part (turn_to places it), 1 lets it turn: a wake moment uses both (WakeMoments).
+var spin_k: float = 1.0
 ## The wake: when a hub is restored in play (not when a save loads), the landmark comes back to
 ## life over WAKE_S seconds instead of switching on at once: its work lamps come up one after
 ## another and the turning part spins up from rest. Calm and physical; nothing pops.
@@ -159,6 +161,11 @@ func _wake_pose() -> void:
 		_lights[i].visible = k > 0.0
 
 
+func turn_to(angle: float) -> void:
+	_angle = fposmod(angle, TAU)
+	_pose()
+
+
 ## Puts the turning part and the gondolas at the current angle (gondolas hang level).
 func _pose() -> void:
 	if _spin:
@@ -183,5 +190,5 @@ func _process(delta: float) -> void:
 		if _wake_t < 0.0 and not _turning():
 			set_process(false)
 	if _turning():
-		_angle = fposmod(_angle + data.spin_speed * _wake_k() * delta, TAU)
+		_angle = fposmod(_angle + data.spin_speed * spin_k * _wake_k() * delta, TAU)
 		_pose()

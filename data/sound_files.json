@@ -305,6 +305,27 @@
   ],
   "tidewell_watch": [
    "tidewell_watch_1.ogg"
+  ],
+  "wake_piano_down": [
+   "wake_piano_down_1.wav"
+  ],
+  "wake_piano_note": [
+   "wake_piano_note_1.wav"
+  ],
+  "wake_horn_far": [
+   "wake_horn_far_1.wav"
+  ],
+  "wake_horn_small": [
+   "wake_horn_small_1.wav"
+  ],
+  "wake_hello": [
+   "wake_hello_1.wav"
+  ],
+  "wake_boot": [
+   "wake_boot_1.wav"
+  ],
+  "wake_water": [
+   "wake_water_1.wav"
   ]
  },
  "loops": [
