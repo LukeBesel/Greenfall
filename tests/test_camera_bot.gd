@@ -59,12 +59,11 @@ func test_hidden_until_unlocked_then_a_one_time_build() -> void:
 	assert_true(CameraBot.available())
 
 
-func test_photo_hint_waits_for_him() -> void:
-	var has_photo := func() -> bool:
-		return KeyHints.items_for(true, true).any(func(it: Array) -> bool: return str(it[0]) == "photo_mode")
-	assert_false(has_photo.call(), "no photo key hint before Blink")
+func test_photo_tab_waits_for_him() -> void:
+	var hub: JunoHub = add_child_autofree(JunoHub.new())
+	assert_does_not_have(hub.pages(), "photo", "no Photo tab before Blink")
 	YardBuilds.mark_built(CameraBot.ID)
-	assert_true(has_photo.call())
+	assert_has(hub.pages(), "photo")
 
 
 func test_old_saves_that_used_photo_mode_keep_him() -> void:

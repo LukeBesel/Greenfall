@@ -257,7 +257,7 @@ static func _pet(so: SliceOrbit, w: Node, p: Patch) -> void:
 	_check(float(GameState.stats.get("cats_petted", 0.0)) > c0, "stat: E by a cat counts cats_petted (\"Pet a stray cat\")")
 
 
-## The goal "Place a decoration ({garden_mode})": its card and goal row show the player's key, not "(H)".
+## The goal "Place a decoration ({open_juno})": its card and goal row show the player's key, not "(H)".
 static func _decor_text(w: Node) -> void:
 	var g: Dictionary = {}
 	for d: Variant in Economy.read_json("res://data/goals.json").get("goals", []):
@@ -265,7 +265,7 @@ static func _decor_text(w: Node) -> void:
 			g = d
 			break
 	var shown: String = ObjectiveCard.title_of(g)
-	var key: String = Settings.glyph("garden_mode")
+	var key: String = Settings.glyph("open_juno")
 	_check(not g.is_empty() and key in shown and not "{" in shown, "decor goal: the card says the Garden Mode key (%s)" % shown)
 
 

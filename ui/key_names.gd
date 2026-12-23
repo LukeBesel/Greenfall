@@ -12,7 +12,7 @@ extends RefCounted
 # l10n:begin
 const ACTION_NAMES: Dictionary = {
 	"ui_accept": "Confirm", "ui_cancel": "Back", "ui_tab_next": "Next tab", "ui_tab_prev": "Previous tab",
-	"buy_max": "Buy as many as you can", "garden_mode": "Garden Mode",
+	"buy_max": "Buy as many as you can", "pin_goal": "Pin goal",
 	"look_left": "Look left", "look_right": "Look right", "look_up": "Look up", "look_down": "Look down",
 }
 # l10n:end

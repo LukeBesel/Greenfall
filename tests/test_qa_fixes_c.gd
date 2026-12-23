@@ -85,8 +85,8 @@ func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
 	scr._set_tab("contracts")
 	await wait_physics_frames(2)
 	var close := InputEventAction.new()
-	close.action = "open_upgrades"
+	close.action = "open_globe"
 	close.pressed = true
 	scr._input(close)
-	assert_false(scr.is_open, "open_upgrades (Tab) closes the workbench from _input")
+	assert_false(scr.is_open, "the map key (Tab) closes the workbench from _input")
 	EventBus.ui_modal_changed.emit(false)
