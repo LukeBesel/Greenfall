@@ -12,8 +12,8 @@ void fragment() {
 	vec3 n = normalize(NORMAL);
 	float nv = abs(dot(n, normalize(VIEW)));
 	float deep = 1.0 - min(tint.r, min(tint.g, tint.b));
-	ALBEDO = tint * mix(0.42, 0.7, nv) * (1.0 - heat);
-	BACKLIGHT = tint * 0.45 * (1.0 - heat);
+	ALBEDO = tint * mix(0.34, 0.56, nv) * (1.0 - heat);
+	BACKLIGHT = tint * 0.3 * (1.0 - heat);
 	ROUGHNESS = 0.12;
 	SPECULAR = 0.6;
 	EMISSION = vec3(1.0, 0.3, 0.05) * heat * 0.8 + tint * glow * 0.4;

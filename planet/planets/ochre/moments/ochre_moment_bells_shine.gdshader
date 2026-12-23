@@ -15,11 +15,11 @@ void fragment() {
 	float cool = 1.0 - heat;
 	float sky = smoothstep(0.42, 0.5, -n.x) * (1.0 - smoothstep(0.6, 0.7, -n.x)) * (1.0 - smoothstep(0.35, 0.6, abs(n.y)));
 	sky += 0.4 * smoothstep(0.66, 0.72, n.x) * (1.0 - smoothstep(0.76, 0.84, n.x)) * (1.0 - smoothstep(0.35, 0.6, abs(n.y)));
-	ALBEDO = mix(tint * mix(0.75, 0.32, edge), vec3(0.95), sky * 0.6) * cool;
-	BACKLIGHT = tint * 0.4 * cool;
+	ALBEDO = mix(tint * mix(0.56, 0.24, edge), vec3(0.95), sky * 0.6) * cool;
+	BACKLIGHT = tint * 0.28 * cool;
 	ROUGHNESS = 0.06;
 	SPECULAR = 0.8;
 	vec3 hot = mix(vec3(1.0, 0.24, 0.03), vec3(1.0, 0.58, 0.16), nv);
 	EMISSION = hot * heat * 1.3 + tint * glow * (0.4 + 0.6 * edge);
-	ALPHA = clamp(mix(mix(0.1, 0.36, deep) + edge * 0.5 + sky * 0.3, 0.95, heat), 0.0, 1.0);
+	ALPHA = clamp(mix(mix(0.1, 0.46, deep) + edge * 0.5 + sky * 0.3, 0.95, heat), 0.0, 1.0);
 }
