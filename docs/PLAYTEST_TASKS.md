@@ -45,6 +45,21 @@ cause, and the owner fixes it.
 
 ## The jobs
 
+### 0. FIRST: the new version, `418a4040f` (added 23 December, 45 minutes)
+
+**Where to get it:** build it on this laptop, the way your direct export worked before (153 s), from
+exactly this commit: `git fetch`, then `git checkout --detach 418a4040f`. There is no download: a big file on a public
+page would replace the version Lucas's Mac installs. If the lead's own zip reaches you, it is
+`Greenfall-windows-418a4040.zip`, and docs/BUILDS.md says how to join its parts. Go back to your own branch afterwards.
+**Measure, with the charger connected and nothing else open:**
+- The player's very first start: rename the game's `shader_cache` folder (do not delete it) and use
+  `--save-dir=first418`. Time from the double click to the title, and from New Game to playing. Your first report had 406 s in all.
+- The second and third start, the same two times.
+- The speed test (F9) on Low and on High, each after two minutes of walking and scooping. Your first report had 13 to 17 FPS on
+  Low and 8 to 13 on High. Give the average, the 1% low and the longest frame.
+- Any new line with ERROR in the log.
+**Write** the numbers at the top of docs/PLAYTEST_REPORT.md beside the old ones, push, then go on with job 1.
+
 ### 1. Build the Windows game yourself (30 minutes, then again for every new version)
 
 `tools/make_builds.sh` stops on Windows because it makes the Mac app first and needs `ditto` and `zip`. Your
