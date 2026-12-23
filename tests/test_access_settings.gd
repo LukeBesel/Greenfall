@@ -71,6 +71,40 @@ func test_swapped_sticks_keep_the_players_own_buttons() -> void:
 	Settings.reset_bindings()
 
 
+## A moved key keeps its action's whole list in the file, the stick with it.
+func test_swapped_sticks_reach_an_action_with_a_moved_key() -> void:
+	Settings.set_binding("move_forward", Settings._key(KEY_Z))
+	Settings.swap_sticks = true
+	assert_eq((Settings.binding("move_forward", true) as InputEventJoypadMotion).axis, JOY_AXIS_RIGHT_Y)
+	assert_eq(Settings.conflicts(), {})
+	Settings.save_settings()
+	Settings.reset_bindings()
+	Settings.swap_sticks = false
+	Settings.load_settings()
+	assert_true(Settings.swap_sticks)
+	assert_eq((Settings.binding("move_forward", true) as InputEventJoypadMotion).axis, JOY_AXIS_RIGHT_Y, "not swapped twice")
+	assert_true(Settings.same_event(Settings.binding("move_forward", false), Settings._key(KEY_Z)))
+	Settings.reset_bindings()
+
+
+func test_an_old_files_walking_keys_do_not_work_photo_mode() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("bindings", "move_forward", [{"t": "key", "code": KEY_R}])
+	cfg.save(TEST_PATH)
+	Settings.load_settings()
+	assert_false(Settings._bound("photo_up", Settings._key(KEY_R)))
+	assert_not_null(Settings.binding("photo_up", false))
+	Settings.reset_bindings()
+
+
+func test_prompts_name_the_right_button_with_the_mouse_alone() -> void:
+	var rmb := Settings._mouse(MOUSE_BUTTON_RIGHT)
+	assert_false(Settings.same_event(Settings.prompt_binding("interact", false), rmb))
+	Settings.mouse_only = true
+	assert_true(Settings.same_event(Settings.prompt_binding("interact", false), rmb))
+	assert_false(Settings.same_event(Settings.prompt_binding("interact", true), rmb))
+
+
 func test_a_second_controller_plays_too() -> void:
 	var e := InputEventJoypadButton.new()
 	e.device = 1
