@@ -104,6 +104,12 @@ func test_finds_english_and_missing_letters() -> void:
 	assert_eq(_kinds(found).count("glyph"), 1, "the font has no picture for U+E123")
 	(_root.get_child(0) as Label).auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
 	assert_eq(_kinds(UIAudit.words([_root])).count("english"), 0, "the engine translates a plain msgid as it draws it")
+	var hint := PromptLabel.new("{interact}  [k]/ Esc  [/k]close")  # as under a paper: "/ Esc  close" alone is no text the game knows
+	_root.add_child(hint)
+	assert_gt(_kinds(UIAudit.words([hint])).count("english"), 0, "a line with key pictures is judged by its whole sentence")
+	hint.set_template("{interact}  [k]/ Esc  [/k]schließen")
+	assert_eq(_kinds(UIAudit.words([hint])).count("english"), 0)
+	hint.free()
 	TranslationServer.set_locale("pseudo")
 	var plain := L10nAudit.new()
 	assert_eq(_kinds(UIAudit.words([_root], plain)).count("english"), 2, "no brackets: never went through tr()")

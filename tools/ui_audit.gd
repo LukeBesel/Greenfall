@@ -230,6 +230,8 @@ static func words(roots: Array, plain: L10nAudit = null) -> Array[Dictionary]:
 			if plain != null and plain.is_untranslated(t):
 				out.append(_issue("english", c, rect_of(c), "not passed through tr()"))
 		elif not loc.begins_with("en"):
+			if c.get_parent() is PromptLabel:  # its labels hold pieces of the sentence, which is the template
+				t = (c.get_parent() as PromptLabel).template
 			for line: String in t.split("\n"):
 				for piece: String in line.split("  ·  "):
 					var p: String = piece.strip_edges()
