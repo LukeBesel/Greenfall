@@ -146,6 +146,16 @@ func setup(p_world: Node) -> void:
 
 
 func _exit_tree() -> void:
+	_finish()
+
+
+## Closing the window ends the game before anything leaves the tree (autoload/FirstPicture.gd).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_finish()
+
+
+func _finish() -> void:
 	for id: int in _tasks:
 		WorkerThreadPool.wait_for_task_completion(id)
 	_tasks.clear()
