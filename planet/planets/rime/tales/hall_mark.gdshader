@@ -25,6 +25,11 @@ float vn(vec2 p) {
 	return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
 }
 
+// Boot prints and scuffs: two sizes of lumps, turned against each other.
+float tread_at(vec2 p) {
+	return vn(mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * p * 4.3 + 31.0) * 0.55 + vn(mat2(vec2(0.5, -0.87), vec2(0.87, 0.5)) * p * 9.7 + 3.0) * 0.45;
+}
+
 float rect(vec2 p, vec2 half_size, float round_m) {
 	half_size.x *= 1.0 - taper * (0.5 - 0.5 * clamp(p.y / half_size.y, -1.0, 1.0));
 	vec2 d = abs(p) - half_size + round_m;
@@ -38,7 +43,7 @@ void vertex() {
 
 void fragment() {
 	vec2 p = UV;
-	float grit = vn(p * 21.0 + 5.0);
+	float grit = vn(p * 21.0 + 5.0) * 0.6 + vn(mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * p * 43.0) * 0.4;
 	float mid = vn(p * 5.3 + 11.0);
 	float big = vn(p * 1.4 + 2.0);
 	float a = 0.0;
@@ -56,14 +61,14 @@ void fragment() {
 	} else if (mode == 1) {
 		float d = rect(p, UV2, 0.35) + (big - 0.5) * 0.4 + (mid - 0.5) * 0.24 + (grit - 0.5) * 0.08;
 		a = smoothstep(0.05, -0.16, d) * (0.8 + 0.2 * mid);
-		float tread = smoothstep(0.42, 0.6, vn(p * vec2(3.6, 5.2) + 31.0));
+		float tread = smoothstep(0.42, 0.6, tread_at(p));
 		float dirt = smoothstep(0.62, 0.82, grit) * 0.6 + smoothstep(0.55, 0.8, mid) * 0.25;
 		col = mix(vec3(0.62, 0.7, 0.8), vec3(0.86, 0.91, 0.97), tread * 0.7 + grit * 0.3);
-		col = mix(col, vec3(0.2, 0.19, 0.19), dirt * 0.62);
+		col = mix(col, vec3(0.2, 0.19, 0.19), dirt * 0.75);
 		float e = 0.05;
-		float slope_x = vn((p + vec2(e, 0.0)) * vec2(3.6, 5.2) + 31.0) - vn((p - vec2(e, 0.0)) * vec2(3.6, 5.2) + 31.0);
-		float slope_y = vn((p + vec2(0.0, e)) * vec2(3.6, 5.2) + 31.0) - vn((p - vec2(0.0, e)) * vec2(3.6, 5.2) + 31.0);
-		vec3 bn = normalize(vec3(-slope_x * 1.6 + (grit - 0.5) * 0.3, 1.0, -slope_y * 1.6 + (mid - 0.5) * 0.3));
+		float slope_x = tread_at(p + vec2(e, 0.0)) - tread_at(p - vec2(e, 0.0));
+		float slope_y = tread_at(p + vec2(0.0, e)) - tread_at(p - vec2(0.0, e));
+		vec3 bn = normalize(vec3(-slope_x * 0.9 + (grit - 0.5) * 0.3, 1.0, -slope_y * 0.9 + (mid - 0.5) * 0.3));
 		NORMAL = normalize((VIEW_MATRIX * vec4(MODEL_NORMAL_MATRIX * bn, 0.0)).xyz);
 	} else if (mode == 2) {
 		float wob = (big - 0.5) * 0.22 + (mid - 0.5) * 0.09;
@@ -73,8 +78,8 @@ void fragment() {
 		vec2 low = p - v.xz / max(v.y, 0.25) * 0.24;
 		float dw = rect(low, UV2, 0.42) + (vn(low * 1.4 + 2.0) - 0.5) * 0.22 + (vn(low * 5.3 + 11.0) - 0.5) * 0.09;
 		float wall = smoothstep(-0.02, 0.02, dw);
-		float slush = smoothstep(0.42, 0.62, vn(low * 3.1 + TIME * vec2(0.05, 0.03)) * 0.7 + vn(low * 13.0) * 0.4 + dw * 0.35);
-		vec3 water = mix(vec3(0.004, 0.012, 0.025), vec3(0.45, 0.6, 0.72), slush * 0.85);
+		float slush = smoothstep(0.42, 0.78, vn(low * 3.1 + TIME * vec2(0.05, 0.03)) * 0.7 + vn(low * 13.0) * 0.4 + dw * 0.35);
+		vec3 water = mix(vec3(0.006, 0.02, 0.036), vec3(0.26, 0.38, 0.48), slush * 0.8);
 		vec3 side = mix(vec3(0.05, 0.22, 0.4), vec3(0.5, 0.75, 0.88), clamp(dw * 5.0 + mid * 0.3, 0.0, 1.0));
 		col = mix(water, side, wall);
 		float lip = smoothstep(-0.07, 0.03, d);
@@ -104,8 +109,8 @@ void fragment() {
 		float d = rect(p, UV2, 1.0);
 		a = 0.0;
 		float l = d < 0.0 ? 1.0 : exp(-d * 0.75) * smoothstep(3.6, 1.6, d);
-		ALPHA = l * lamp_k * strength * 0.45 * (0.75 + 0.35 * big);
-		EMISSION = tint * 0.8;
+		ALPHA = l * l * lamp_k * strength * 0.2 * (0.7 + 0.4 * big);
+		EMISSION = tint * 2.4;
 	}
 	ALBEDO = mode == 6 ? vec3(0.0) : col;
 	if (mode != 6) {

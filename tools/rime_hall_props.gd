@@ -28,6 +28,9 @@ func _go() -> void:
 	var air: Node3D = stage.get("_air")
 	stage.remove_child(air)
 	add_child(air)
+	# The moon stands as low over Lantern Lake (site 3) as in the chapter's own pictures.
+	var globe := SphereTerrain.new(SphereGrid.for_freq(205), 4471)
+	var low: Basis = SphereGrid.frame(Vector3.UP.rotated(Vector3.RIGHT, 3 * 1100.0 / globe.R)).inverse()
 	var sheet := Ice.new()
 	sheet.radius = 30.0
 	add_child(sheet)
@@ -53,6 +56,7 @@ func _go() -> void:
 		_set = Node3D.new()
 		add_child(_set)
 		(s[1] as Callable).call()
+		air.basis = Basis() if str(s[0]).ends_with("_bright") else low
 		_cam.look_at_from_position(s[2], s[3])
 		await get_tree().create_timer(0.4).timeout
 		await RenderingServer.frame_post_draw
@@ -87,10 +91,13 @@ func _shots() -> Array:
 		["hall9", _hall.bind(9), Vector3(-10.5, 3.6, 16.0), Vector3(0, 3.6, 0)],
 		["hall9_front", _hall.bind(9), Vector3(1.2, 2.4, 19.5), Vector3(0, 3.9, 0)],
 		["hall9_side", _hall.bind(9), Vector3(13.0, 7.5, 6.0), Vector3(0, 2.8, -0.5)],
+		["hall9_bright", _hall.bind(9), Vector3(13.0, 6.5, 8.0), Vector3(0, 2.8, -0.5)],
 		["hall9_door", _hall.bind(9), Vector3(0.3, 1.9, 9.8), Vector3(0, 2.6, 0)],
 		["hall9_in", _hall.bind(9), Vector3(0.9, 2.3, 5.2), Vector3(-0.1, 2.5, -4.0)],
 		["hall9_back", _hall.bind(9), Vector3(-1.4, 1.6, -5.2), Vector3(0.3, 3.0, 4.0)],
 		["hall9_wall", _hall.bind(9), Vector3(7.2, 2.0, 3.6), Vector3(3.6, 1.8, 0.6)],
+		["dress2", _edge, Vector3(10.5, 3.4, 0), Vector3(18, 0.3, -1.5)],
+		["dress3", _edge, Vector3(-10.5, 3.4, 0), Vector3(-18, 0.3, 1.5)],
 		["dress", _edge, Vector3(0, 4.6, 7.5), Vector3(0, 0.3, 17.5)],
 	]
 

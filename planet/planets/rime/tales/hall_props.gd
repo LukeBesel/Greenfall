@@ -16,22 +16,23 @@ const WARM := Color(1.0, 0.68, 0.36)
 const TIMBER := "wood:#8f6a47"
 const TIMBER2 := "wood:#664a33"
 const ROPE := "paint:#a08a60"
-const LIFT: float = 0.014            # marks lie this far above the ice
+const LIFT: float = 0.02            # marks lie this far above the ice
 
 # The hall's measures.
 const BASE_H: float = 0.35           # the footing's top
 const COURSE_H: float = 0.55
-const WALL_COURSES: int = 5
-const WALL_TOP: float = 3.1
+const WALL_COURSES: int = 4
+const WALL_TOP: float = 2.55       # hall_ice.gdshader knows it too
 const IN_X: float = 3.2              # the side walls' inner and outer faces
 const OUT_X: float = 3.9
 const IN_Z: float = 5.8              # the end walls'
 const OUT_Z: float = 6.5
-const VAULT_C: float = 0.35          # how far past the middle the vault's arcs are struck: a pointed arch
+const VAULT_C: float = 1.0          # how far past the middle the vault's arcs are struck: a pointed arch
 const FRAME_Z: float = 5.6           # the first and last rib; six ribs, five bays
 const BAY: float = 2.24
 const DOOR := {"cx": 0.0, "hw": 1.3, "sill": 0.0, "spring": 2.0, "rise": 1.65}
 const LAMPS: Array[Vector3] = [Vector3(-2.5, 0, 3.36), Vector3(2.5, 0, 3.36), Vector3(-2.5, 0, -1.12), Vector3(2.5, 0, -1.12), Vector3(0, 0, -4.7)]
+const FAKED: int = 1 << 9             # the hall's ice: its shader works the lamps out, the real ones leave it be
 const LAMP_Y: float = 1.42           # the flame above a lamp's foot
 
 static var _made: Dictionary = {}
@@ -54,6 +55,7 @@ class IceMesh:
 	var clear: float = 0.0
 	var snow: float = 0.8
 	var carve: float = 0.0
+	var of_hall: float = 0.0
 	var seed_v: float = 0.5
 
 	func _init(s: int = 1) -> void:
@@ -70,7 +72,7 @@ class IceMesh:
 		c.append(Color(ch, ao, seed_v, through))
 		uv.append(u)
 		uv2.append(size)
-		k.append_array([clear, snow, carve, 0.0])
+		k.append_array([clear, snow, carve, of_hall])
 		return v.size() - 1
 
 	## A flat face; `out` is roughly outwards. Four corners get edge coordinates, more a middle.
@@ -143,14 +145,14 @@ class IceMesh:
 				face(PackedVector3Array([ring[0][i], ring[0][j], ring[1][j], ring[1][i]]), (ring[0][i] + ring[1][j]) * 0.5 - mid)
 
 	## An upright block: size, the middle of its foot; top: how much its head is drawn in.
-	func upright(size: Vector3, foot: Vector3, top: float = 1.0, ch: float = 0.03, yaw: float = 0.0, ends: int = 3) -> void:
+	func upright(size: Vector3, foot: Vector3, top: float = 1.0, ch: float = 0.03, yaw: float = 0.0, ends: int = 3, sides: int = 0xFFFF) -> void:
 		var a := PackedVector3Array()
 		var b := PackedVector3Array()
 		var bs := Basis(Vector3.UP, yaw)
 		for s: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
 			a.append(foot + bs * Vector3(s.x * size.x * 0.5, 0, s.y * size.z * 0.5))
 			b.append(foot + bs * Vector3(s.x * size.x * 0.5 * top, size.y, s.y * size.z * 0.5 * top))
-		loft(a, b, ch, 0xFFFF, ends)
+		loft(a, b, ch, sides, ends)
 
 	func tris() -> int:
 		@warning_ignore("integer_division")
@@ -295,6 +297,7 @@ static func _light(at: Vector3, energy: float, reach: float, nm: String = "Light
 	l.omni_range = reach
 	l.omni_attenuation = 1.3
 	l.shadow_enabled = false
+	l.light_cull_mask = 0xFFFFF & ~FAKED
 	return l
 
 
@@ -331,8 +334,8 @@ static func _sawn(kind: String, h: float, sd: int) -> IceMesh:
 	var drop := PackedFloat32Array()
 	for i: int in m:
 		var deep: float = ice.rng.randf_range(0.02, 0.05)
-		if ice.rng.randf() < 0.16:
-			deep = ice.rng.randf_range(0.07, 0.15)
+		if ice.rng.randf() < 0.13:
+			deep = ice.rng.randf_range(0.06, 0.11)
 		chip.append(deep)
 		drop.append(deep * ice.rng.randf_range(0.8, 1.6))
 	var put := func(q: Vector2, y: float, inward: float) -> Vector3:
@@ -687,11 +690,11 @@ static func _courses(ice: IceMesh, k0: int, k1: int, half: Callable, holes: Arra
 					continue
 				q.y = maxf(q.y, p.y + 0.06)
 				q.x = maxf(q.x, p.x + 0.06)
-				var out: float = 1.0 + ice.rng.randf_range(-0.035, 0.035)
-				var inn: float = ice.rng.randf_range(-0.025, 0.025)
+				var out: float = 1.0 + ice.rng.randf_range(-0.014, 0.016)
+				var inn: float = ice.rng.randf_range(-0.014, 0.014)
 				var a := PackedVector3Array([put.call(p.x, ya, inn), put.call(q.x, ya, inn), put.call(q.y, yb, inn), put.call(p.y, yb, inn)])
 				var b := PackedVector3Array([put.call(p.x, ya, out), put.call(q.x, ya, out), put.call(q.y, yb, out), put.call(p.y, yb, out)])
-				ice.loft(a, b, 0.034, 4)
+				ice.loft(a, b, 0.034, 4 | (8 if i == 0 else 0) | (2 if i == cuts.size() - 2 else 0))
 	ice.through = thick
 
 
@@ -749,7 +752,7 @@ static func _pane(ice: IceMesh, o: Dictionary, put: Callable, bars: int = 1) -> 
 	var a := PackedVector3Array()
 	var b := PackedVector3Array()
 	var edge := PackedVector2Array([Vector2(-hw, o["sill"]), Vector2(hw, o["sill"])])
-	const N := 5
+	const N := 4
 	for s: float in [1.0, -1.0]:
 		for i: int in N + 1:
 			var t: float = (float(i) if s > 0.0 else float(N - i)) / N
@@ -757,11 +760,13 @@ static func _pane(ice: IceMesh, o: Dictionary, put: Callable, bars: int = 1) -> 
 				continue
 			var ang: float = t * acos(clampf(c / (hw + c), -1.0, 1.0))
 			edge.append(Vector2(s * (cos(ang) * (hw + c) - c), spring + sin(ang) * (hw + c)))
-	ice.like(1.55, 1.0, 0.0)
+	ice.like(1.0, 1.0, 0.0)
+	ice.carve = 3.0
 	for p: Vector2 in edge:
 		a.append(put.call(float(o["cx"]) + p.x, p.y, 0.42))
 		b.append(put.call(float(o["cx"]) + p.x, p.y, 0.58))
 	ice.loft(a, b, 0.01, 0)
+	ice.carve = 0.0
 	ice.like(0.45, 0.2, 0.2)
 	var bar := func(x0: float, x1: float, y0: float, y1: float) -> void:
 		var pa := PackedVector3Array()
@@ -769,7 +774,7 @@ static func _pane(ice: IceMesh, o: Dictionary, put: Callable, bars: int = 1) -> 
 		for p: Vector2 in [Vector2(x0, y0), Vector2(x1, y0), Vector2(x1, y1), Vector2(x0, y1)]:
 			pa.append(put.call(float(o["cx"]) + p.x, p.y, 0.3))
 			pb.append(put.call(float(o["cx"]) + p.x, p.y, 0.7))
-		ice.loft(pa, pb, 0.016)
+		ice.loft(pa, pb, 0.0)
 	bar.call(-0.035, 0.035, float(o["sill"]), spring + float(o["rise"]) - 0.02)
 	for k: int in bars:
 		var y: float = lerpf(float(o["sill"]), spring, float(k + 1) / bars)
@@ -821,6 +826,7 @@ static func _spire(ice: IceMesh, at: Vector3, w: float, shaft: float, point: flo
 static func _stage_ice(stage: int) -> IceMesh:
 	return _once("stage:%d" % stage, func() -> IceMesh:
 		var ice := IceMesh.new(900 + stage * 13)
+		ice.of_hall = 1.0
 		match stage:
 			1:
 				_footings(ice)
@@ -938,7 +944,7 @@ static func _buttress(ice: IceMesh, at: Vector3, out: Vector3, w: float, shaft: 
 ## A slim half column against the inside of a wall, up to its rib.
 static func _pillar(ice: IceMesh, s: float, z: float) -> void:
 	const PLAN: Array[Vector2] = [Vector2(0, -0.25), Vector2(0.2, -0.25), Vector2(0.33, -0.12), Vector2(0.33, 0.12), Vector2(0.2, 0.25), Vector2(0, 0.25)]
-	var ys: Array[float] = [0.0, 0.3, 0.42, 1.55, 2.74, WALL_TOP]
+	var ys: Array[float] = [0.0, 0.3, 0.42, 1.3, WALL_TOP - 0.34, WALL_TOP]
 	var wide: Array[Vector2] = [Vector2(1.4, 1.4), Vector2(1.4, 1.0), Vector2(0.86, 0.86), Vector2(0.86, 0.86), Vector2(0.95, 1.35)]
 	for i: int in wide.size():
 		var a := PackedVector3Array()
@@ -964,7 +970,7 @@ static func _vault(ice: IceMesh) -> void:
 				var t1: float = last * (float(i + 1) / RINGS if not kerb_ring else 1.03)
 				var o0: float = 0.0 if not kerb_ring else -0.07
 				var o1: float = 0.36 if not kerb_ring else 0.52
-				var cuts := PackedFloat32Array([0.0, 0.5, 1.0] if i % 2 == 0 else [0.0, 0.27, 0.74, 1.0])
+				var cuts := PackedFloat32Array([0.0, 0.5, 1.0] if i % 2 == 0 else [0.0, 0.27 if (i + bay * 2) % 4 == 1 else 0.73, 1.0])
 				for k: int in cuts.size() - 1:
 					var za: float = lerpf(z0, z1, cuts[k])
 					var zb: float = lerpf(z0, z1, cuts[k + 1])
@@ -993,6 +999,10 @@ static func _gables(ice: IceMesh) -> void:
 
 
 static func _finish(ice: IceMesh) -> void:
+	for i: int in 5:  # the floor: slabs of polished ice, a finger above the lake's own
+		for j: int in 9:
+			ice.like(0.5, 0.7, 0.12)
+			ice.upright(Vector3(1.27, 0.05, 1.28), Vector3((i - 2) * 1.28, -0.04, (j - 4) * 1.29), 0.99, 0.018, 0.0, 2, 0)
 	for s: float in [-1.0, 1.0]:
 		for o: Dictionary in _side_windows():
 			_pane(ice, o, _put_side(s))
@@ -1038,17 +1048,16 @@ static func _pole(b: KitMesh.Builder, at: Vector3, yaw: float) -> void:
 	_cy(b, TIMBER2, 0.07, 3.0, t, 0.012, 8)
 	_bx(b, TIMBER2, Vector3(0.07, 0.07, 0.72), t * KitMesh.xf(Vector3(0, 2.86, 0.26)), 0.01)
 	b.rod(TIMBER2, t * Vector3(0, 2.45, 0), t * Vector3(0, 2.83, 0.38), 0.024, 5)
-	_lantern(b, t * KitMesh.xf(Vector3(0, 2.3, 0.54)), 0.1)
-	b.add("snow", _heap(0.4, 0.2, 0.4, 21), t)
+	_lantern(b, t * KitMesh.xf(Vector3(0, 2.3, 0.54)), 0.1, 0)
 	_bx(b, "snow", Vector3(0.16, 0.06, 0.16), t * KitMesh.xf(Vector3(0, 3.02, 0)), 0.025)
 
 
 ## A storm lantern hanging from `drop` above its cap; t: the middle of its foot.
-static func _lantern(b: KitMesh.Builder, t: Transform3D, drop: float) -> void:
+static func _lantern(b: KitMesh.Builder, t: Transform3D, drop: float, cage: int = 4) -> void:
 	_cy(b, "dark_steel", 0.115, 0.05, t, 0.015, 10)
 	_cy(b, "trim:warm", 0.078, 0.23, t * KitMesh.xf(Vector3(0, 0.05, 0)), 0.03, 10)
 	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.125, 0.27, 1), Vector3(0.13, 0.3, 1), Vector3(0.075, 0.37, 0.4), Vector3(0.045, 0.38, 1), Vector3(0.045, 0.43, 1), Vector3(0, 0.44, 1)]), 10), t)
-	for k: int in 4:
+	for k: int in cage:
 		var a: float = TAU * k / 4.0 + 0.4
 		b.rod("dark_steel", t * Vector3(cos(a) * 0.1, 0.04, sin(a) * 0.1), t * Vector3(cos(a) * 0.1, 0.29, sin(a) * 0.1), 0.007, 4)
 	b.rod("dark_steel", t * Vector3(0, 0.43, 0), t * Vector3(0, 0.44 + drop, 0), 0.008, 4)
@@ -1089,7 +1098,7 @@ static func _stage_solid(stage: int) -> Array:
 					out.append(_box(Vector3(s * (cos(a) * r - VAULT_C), WALL_TOP + sin(a) * r, 0), Vector3(0.36, r * last / 3.0 + 0.06, 11.6), Basis(Vector3.BACK, s * a)))
 				out.append(_box(Vector3(0, 5.9, s * 6.15), Vector3(4.6, 3.4, 0.7)))
 				for t: float in [-1.0, 1.0]:
-					out.append(_box(Vector3(t * 2.9, 4.0, s * 6.15), Vector3(1.8, 1.8, 0.7)))
+					out.append(_box(Vector3(t * 2.8, 3.6, s * 6.15), Vector3(1.6, 2.2, 0.7)))
 	return out
 
 
@@ -1113,9 +1122,14 @@ static func _hall(nm: String, from: int, to: int) -> Node3D:
 		var all := IceMesh.new()
 		for s: int in range(maxi(from, 1), mini(to, 8) + 1):
 			all.add(_stage_ice(s))
+		if from == 0 and to >= 7:  # roofed: the room inside grows dim
+			for i: int in range(3, all.k.size(), 4):
+				all.k[i] = 2.0
 		return all.commit() if not all.idx.is_empty() else null)
 	if mesh != null:
-		n.add_child(_ice_node(mesh as Mesh))
+		var ice: MeshInstance3D = _ice_node(mesh as Mesh)
+		ice.layers = FAKED
+		n.add_child(ice)
 	for s: int in [0, 8]:
 		if s >= from and s <= to:
 			var kit: MeshInstance3D = _stage_kit(s)
@@ -1220,6 +1234,7 @@ static func lamp(lit: bool) -> Node3D:
 		_lantern(b, KitMesh.xf(Vector3(0, LAMP_Y - 0.16, 0.1)), 0.07), lit))
 	var foot: ArrayMesh = _once("lampfoot", func() -> ArrayMesh:
 		var ice := IceMesh.new(5)
+		ice.of_hall = 1.0
 		ice.like(0.6, 0.5, 0.6)
 		ice.upright(Vector3(0.44, 0.24, 0.44), Vector3(0, 0, -0.06), 0.82, 0.03)
 		return ice.commit())
