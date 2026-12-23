@@ -25,7 +25,7 @@ const CAPTIONS: Dictionary = {
 	"chest:buzz": ["chest full", 3.0, false],
 	"spark:buzz": ["sparks", 3.0, false],
 	"bench_on": ["workbench hums awake", 4.0, false],
-	"robot_start": ["robot starts up", 4.0, false],
+	"robot_hello": ["robot starts up", 4.0, false],
 	"charge": ["power building up", 4.0, false],
 	"dig": ["digging", 8.0, false],
 	"hex_done": ["ground comes clean", 12.0, false],

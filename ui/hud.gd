@@ -898,7 +898,7 @@ func _refresh_prompt() -> void:
 		_prompt.text = _prompt_text(prompt_override if prompt_override != "" else _field_prompt(world, patch.prompt))
 		_prompt.bill = patch.prompt_bill if prompt_override == "" and not _prompt.text.is_empty() else {}
 		if hotbar:
-			hotbar.prompt_available = prompt_override == "" and (_prompt.text == "" or patch.prompt == "pick_up")
+			hotbar.prompt_available = prompt_override == "" and (_prompt.text == "" or patch.prompt in ["", "pick_up"])  # the beetle tip gives its line up, as the empty one did
 
 
 func _on_hire(_name: String) -> void:

@@ -941,6 +941,15 @@ func lend() -> Array[Dictionary]:
 	return kept
 
 
+## Speech that came while the bar was lent joins what waits: the broadcast's next caption clears the queue.
+func keep_speech(kept: Array[Dictionary], lent_to: String) -> void:
+	if _phase in [1, 2] and not _cur.is_empty() and str(_cur.get("speaker", "")) != lent_to:
+		kept.append(_cur.duplicate())
+	for q: Dictionary in _queue:
+		if int(q.get("prio", 3)) >= 3 and str(q.get("speaker", "")) != lent_to:
+			kept.append(q)
+
+
 func give_back(kept: Array[Dictionary]) -> void:
 	show_now("")
 	_queue.append_array(kept)

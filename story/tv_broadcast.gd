@@ -42,6 +42,7 @@ var _caption: Label
 var _old_mat: Material
 var _done: bool = false
 var _bar: Subtitles  # the message bar carries the captions while it plays (subtitles on)
+var _lent: bool = false  # not asked of _bar: a freed one equals null, and the low place would stay on
 var _waiting: Array[Dictionary] = []
 var _frame_s: float = FRAME_S
 
@@ -86,6 +87,7 @@ func start() -> void:
 	_lock(true)
 	if Settings.subtitles_enabled and is_instance_valid(Subtitles.current):
 		_bar = Subtitles.current
+		_lent = true
 		_waiting = _bar.lend()
 		Subtitles.force_low(true)
 		_caption.visible = false  # said once
@@ -144,14 +146,17 @@ func _update_caption() -> void:
 	if _caption:
 		_caption.text = tr(caption(frame))
 	if is_instance_valid(_bar):
+		_bar.keep_speech(_waiting, "tv")
 		_bar.show_now(tr(caption(frame)), "tv")
 
 
 func _release_bar() -> void:
-	if _bar == null:
+	if not _lent:
 		return
+	_lent = false
 	Subtitles.force_low(false)
 	if is_instance_valid(_bar):
+		_bar.keep_speech(_waiting, "tv")
 		_bar.give_back(_waiting)
 	else:
 		Subtitles.film_hold(false)

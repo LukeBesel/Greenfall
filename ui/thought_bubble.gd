@@ -114,8 +114,8 @@ func _restyle() -> void:
 	var rows: int = maxi(1, roundi(box.y / single))
 	var row: float = maxf(face.get_height(px), _label.get_line_height())
 	var tall: float = ceilf(rows * row) + float((rows - 1) * _label.get_theme_constant("line_spacing"))
-	_label.size = Vector2(ceilf(box.x) + 2.0, tall)
-	var inner := _label.size
+	var inner := Vector2(ceilf(box.x) + 2.0, tall)  # not read back: a set size is held at the label's old minimum
+	_label.size = inner
 	_name.visible = Settings.bubble_names
 	if _name.visible:
 		_name.text = name_of(who)
