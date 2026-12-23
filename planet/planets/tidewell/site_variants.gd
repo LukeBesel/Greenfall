@@ -310,14 +310,14 @@ static func _name_board(site: TideSite) -> void:
 	var t := Transform3D(Basis(Vector3.UP, yaw), at)
 	var foot: float = -1.2 if not pad.has("rocket_pad") else 0.0
 	for sd: float in [-1.0, 1.0]:
-		a.rod("paint:" + TideProps.TIMBER2, t * Vector3(sd * (w * 0.5 + 0.12), foot, 0), t * Vector3(sd * (w * 0.5 + 0.12), 2.75, 0), 0.085, 8)
+		a.rod("wood:" + TideProps.TIMBER2, t * Vector3(sd * (w * 0.5 + 0.12), foot, 0), t * Vector3(sd * (w * 0.5 + 0.12), 2.75, 0), 0.085, 8)
 		a.add("steel", KitMesh.bevel_cylinder(0.11, 0.05, 0.015, 8), t * Transform3D(Basis(), Vector3(sd * (w * 0.5 + 0.12), 2.75, 0)))
-	a.box("paint:" + TideProps.TIMBER2, Vector3(w + 0.16, 0.86, 0.07), t * KitMesh.xf(Vector3(0, 2.1, 0)), 0.02)
+	a.box("wood:" + TideProps.TIMBER2, Vector3(w + 0.16, 0.86, 0.07), t * KitMesh.xf(Vector3(0, 2.1, 0)), 0.02)
 	a.box("paint:" + paint, Vector3(w, 0.7, 0.1), t * KitMesh.xf(Vector3(0, 2.1, 0)), 0.02)
-	a.box("paint:" + TideProps.TIMBER2, Vector3(w + 0.5, 0.06, 0.34), t * KitMesh.xf(Vector3(0, 2.62, 0), Vector3(0, 0, 0)), 0.015)  # a little rain cap
+	a.box("wood:" + TideProps.TIMBER2, Vector3(w + 0.5, 0.06, 0.34), t * KitMesh.xf(Vector3(0, 2.62, 0), Vector3(0, 0, 0)), 0.015)  # a little rain cap
 	if foot < 0.0:
-		a.rod("paint:" + TideProps.TIMBER2, t * Vector3(-w * 0.5 - 0.12, 0.5, 0), t * Vector3(w * 0.5 + 0.12, 1.3, 0), 0.05, 6)
-	grn.add("trim:warm", KitMesh.bevel_cylinder(0.05, w * 0.7, 0.01, 6), t * Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(w * 0.35, 2.56, 0.12)))
+		a.rod("wood:" + TideProps.TIMBER2, t * Vector3(-w * 0.5 - 0.12, 0.5, 0), t * Vector3(w * 0.5 + 0.12, 1.3, 0), 0.05, 6)
+	grn.add("trim:warm", KitMesh.bevel_cylinder(0.05, w * 0.7, 0.01, 6), t * Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(-w * 0.35, 2.56, 0.12)))
 	_flush(site, a, "always", "NameBoard")
 	_flush(site, grn, "green", "NameBoardLamp", false)
 	var dark: bool = Color(paint).get_luminance() > 0.55
@@ -347,9 +347,9 @@ static func _salt_works(site: TideSite) -> void:
 	var grn := _b(site, "green", 23)
 	var fut := _b(site, "future", 24)
 	var rng := _rng(site, 5)
-	var timber: String = "paint:" + TideProps.TIMBER
-	var timber2: String = "paint:" + TideProps.TIMBER2
-	var y0: float = BERM_H - 0.06
+	var timber: String = "wood:" + TideProps.TIMBER
+	var timber2: String = "wood:" + TideProps.TIMBER2
+	var y0: float = BERM_H + 0.03  # on the apron: 6 cm under its crest the floors and planks lay buried
 	# Crystalliser pans: a kerb of boards, a floor of crust (grey when ruined, white with a blush
 	# of brine pink once the works run again).
 	for k: int in 2:
@@ -383,7 +383,7 @@ static func _salt_works(site: TideSite) -> void:
 	# The barrow run: planks from the pans to the heaps, a barrow, sacks on pallets.
 	for k: int in 9:
 		a.box(timber if k % 3 else timber2, Vector3(0.46, 0.06, 1.5), Transform3D(Basis(Vector3.UP, PI * 0.5 + rng.randf_range(-0.03, 0.03)), Vector3(21.4 + k * 0.5, y0 + 0.03, -0.3)), 0.015)
-	var bt := Transform3D(Basis(Vector3.UP, 1.9), Vector3(23.2, y0 + 0.06, 0.7))
+	var bt := Transform3D(Basis(Vector3.UP, 1.9), Vector3(23.2, y0 - 0.03, 0.7))
 	a.box("paint:#6d7f86", Vector3(0.7, 0.34, 1.0), bt * KitMesh.xf(Vector3(0, 0.5, 0), Vector3(-8, 0, 0)), 0.05)
 	a.add("rubber", KitMesh.bevel_cylinder(0.24, 0.1, 0.03, 12), bt * Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(0.05, 0.24, -0.62)))
 	for sd: float in [-1.0, 1.0]:
@@ -416,8 +416,8 @@ static func _salt_works(site: TideSite) -> void:
 	# Ruin: a split sack, a broken kerb board, crusted drums. Restored: a lamp over the works.
 	ruin.box("paint:#b9ad94", Vector3(0.56, 0.16, 0.9), KitMesh.xf(Vector3(24.0, y0 + 0.1, -1.6), Vector3(0, 40, 6)), 0.07)
 	ruin.box(timber2, Vector3(2.4, 0.3, 0.16), KitMesh.xf(Vector3(31.0, y0 + 0.12, -8.4), Vector3(0, 24, 14)), 0.03)
-	KitProps.barrel(ruin, KitMesh.xf(Vector3(24.4, y0, 9.4)), "paint:#6d7f86", true)
-	KitProps.barrel(ruin, KitMesh.xf(Vector3(25.3, y0, 9.9), Vector3(0, 50, 0)), "paint:#6d7f86")
+	KitProps.barrel(ruin, KitMesh.xf(Vector3(24.4, bed(site, 24.4, 9.4).x, 9.4)), "paint:#6d7f86", true)
+	KitProps.barrel(ruin, KitMesh.xf(Vector3(25.3, bed(site, 25.3, 9.9).x, 9.9), Vector3(0, 50, 0)), "paint:#6d7f86")
 	KitProps.lamp_post(grn, KitMesh.xf(Vector3(24.6, y0, -0.3)), 3.8, "restored", "warm")
 	grn.lights.append({"pos": Vector3(24.6, y0 + 3.6, -0.3), "color": KitMat.GLOW["warm"], "range": 9.0, "energy": 1.3})
 	_flush(site, a, "always", "SaltWorks")
@@ -434,8 +434,8 @@ static func _hill(site: TideSite) -> void:
 	var grn := _b(site, "green", 33)
 	var fut := _b(site, "future", 34)
 	var rng := _rng(site, 6)
-	var timber: String = "paint:" + TideProps.TIMBER
-	var timber2: String = "paint:" + TideProps.TIMBER2
+	var timber: String = "wood:" + TideProps.TIMBER
+	var timber2: String = "wood:" + TideProps.TIMBER2
 	var dn: Array = site.land["dunes"][0]
 	var top := Vector3(float(dn[0]), 0, float(dn[1]))
 	top.y = bed(site, top.x, top.z).x
@@ -506,7 +506,7 @@ static func _hill(site: TideSite) -> void:
 		nat_g.add(site._twig(), PropBatch._beam_xf(mid, tip, 0.11), site._mat("trunk"))
 		for j: int in 3:
 			var s: float = h * (0.42 - j * 0.08)
-			nat_g.add(site._lumpy(5 + (k + j) % 3, 0.5, 2.6), TidewellEnv._lxf(mid.lerp(tip, j * 0.5) + lean * 0.25 + Vector3(0, 0.3, 0), Vector3(0, rng.randf() * 360.0, 8), Vector3(s * 1.5, s * 0.42, s * 1.1)), site._mat("mangrove"))
+			nat_g.add(site._crown((k + j) % 3), TidewellEnv._lxf(mid.lerp(tip, j * 0.5) + lean * 0.25 + Vector3(0, 0.3, 0), Vector3(0, rng.randf() * 360.0, 8), Vector3(s * 1.5, s * 0.42, s * 1.1)), site._mat("crown"))
 		nat_r.add(site._twig(), PropBatch._beam_xf(p, mid + lean * 0.3, 0.13), site._mat("driftwood"))
 		nat_r.add(site._twig(), PropBatch._beam_xf(mid, mid + lean * 0.8 + Vector3(0, 0.7, 0.5), 0.06), site._mat("driftwood"))
 		TideProps.solid_cyl(site._groups["always"], p, Basis(), Vector3.ZERO, Vector3(0, 2.0, 0), 0.3)
@@ -586,10 +586,10 @@ static func _quay(site: TideSite) -> void:
 			var p: Vector3 = o + bs * Vector3(wd * 0.5 + 2.2 + row * 1.9 + rng.randf_range(-0.2, 0.2), TidewellEnv.SEA_Y, -15.0 + k * 2.6 + row * 0.9)
 			if site._on_deck(p) or Vector2(p.x, p.z).length() < 21.5 or absf(p.z - 3.0) < 2.2:
 				continue
-			a.rod("paint:" + TideProps.TIMBER2, p + Vector3(0, -1.0, 0), p + Vector3(rng.randf_range(-0.05, 0.05), 1.0, rng.randf_range(-0.05, 0.05)), 0.035, 5)
+			a.rod("wood:" + TideProps.TIMBER2, p + Vector3(0, -1.0, 0), p + Vector3(rng.randf_range(-0.05, 0.05), 1.0, rng.randf_range(-0.05, 0.05)), 0.035, 5)
 			ruin.rod("paint:#6a5f50", p + Vector3(0.12, -0.2, 0), p + Vector3(0.3, 0.55, 0.1), 0.02, 5)
 			if (row + k) % 2 == 0:
-				site._mangrove(nat_g, p + Vector3(0.2, -0.15, 0.1), rng.randf_range(0.5, 0.8), site._mat("trunk"), site._mat("mangrove"))
+				site._mangrove(nat_g, p + Vector3(0.2, -0.15, 0.1), rng.randf_range(0.5, 0.8), site._mat("trunk"))
 			else:
 				KitProps.bush(grn, KitMesh.xf(p + Vector3(0.15, 0.25, 0.0)), rng.randf_range(0.22, 0.32))
 	nat_g.flush(site._groups["green"])
@@ -658,7 +658,7 @@ static func _ferry(site: TideSite) -> void:
 		TideProps.pipe(a, o, bs, Vector3(sd * 2.6, dk + 0.1, rz + 0.3), Vector3(sd * 2.6, dk + 3.3, rz + 0.3), 0.14, "paint:accent", 8)
 		TideProps.pipe(a, o, bs, Vector3(sd * 2.6, dk + 3.2, rz + 0.3), Vector3(sd * 2.4, dk - 0.5, rz + 4.9), 0.02, "dark_steel", 4)
 	var lk: Vector3 = Vector3(0, 1.0, ln * 0.5 + 2.55)
-	TideProps.box(a, o, bs, lk + Vector3(0, 0.4, 0), Vector3(6.4, 0.3, 4.6), "paint:" + TideProps.TIMBER2, Vector3.ZERO, 0.05)
+	TideProps.box(a, o, bs, lk + Vector3(0, 0.4, 0), Vector3(6.4, 0.3, 4.6), "wood:" + TideProps.TIMBER2, Vector3.ZERO, 0.05)
 	for sd: float in [-1.0, 1.0]:
 		TideProps.pipe(a, o, bs, lk + Vector3(-3.0, -0.1, sd * 1.5), lk + Vector3(3.0, -0.1, sd * 1.5), 0.6, "paint:main", 14)
 	# Life rings along the bulwark, a name plank, mooring lines to the dock.
@@ -687,7 +687,7 @@ static func _ferry(site: TideSite) -> void:
 		TideProps.pipe(a, sh, sbs, Vector3(cx, 0, -0.55), Vector3(cx, 2.0, -0.55), 0.05, "paint:main", 6)
 	TideProps.box(a, sh, sbs, Vector3(0, 2.14, 0), Vector3(2.7, 0.07, 1.5), "paint:accent", Vector3(-10, 0, 0), 0.02)
 	TideProps.box(a, sh, sbs, Vector3(0, 1.1, -0.55), Vector3(2.3, 1.6, 0.05), "paint:main", Vector3.ZERO, 0.015)
-	TideProps.box(a, sh, sbs, Vector3(0, 0.45, -0.2), Vector3(2.0, 0.07, 0.42), "paint:" + TideProps.TIMBER, Vector3.ZERO, 0.02)
+	TideProps.box(a, sh, sbs, Vector3(0, 0.45, -0.2), Vector3(2.0, 0.07, 0.42), "wood:" + TideProps.TIMBER, Vector3.ZERO, 0.02)
 	for cx: float in [-0.8, 0.8]:
 		TideProps.box(a, sh, sbs, Vector3(cx, 0.22, -0.2), Vector3(0.07, 0.42, 0.36), "steel", Vector3.ZERO, 0.015)
 	TideProps.box(grn, sh, sbs, Vector3(0, 2.02, 0.1), Vector3(1.6, 0.04, 0.08), "trim:warm", Vector3.ZERO, 0.01)
@@ -712,8 +712,8 @@ static func _pier(site: TideSite) -> void:
 	var grn := _b(site, "green", 63)
 	var fut := _b(site, "future", 64)
 	var rng := _rng(site, 8)
-	var timber: String = "paint:" + TideProps.TIMBER
-	var timber2: String = "paint:" + TideProps.TIMBER2
+	var timber: String = "wood:" + TideProps.TIMBER
+	var timber2: String = "wood:" + TideProps.TIMBER2
 	# Off the bar's dry crown and north along the wreck's port side, well clear of the yard.
 	var p0 := Vector3(-25.5, 0, 13.5)
 	var dirv := Vector3(0.25, 0, -0.97).normalized()
@@ -819,6 +819,7 @@ static func _far_rig(site: TideSite) -> void:
 		var t := Transform3D(Basis(Vector3.UP, k * 1.1) * Basis(Vector3.FORWARD, 0.06 - k * 0.03), p)
 		a.add("paint:#22262a" if k % 2 else "paint:#e8c531", KitMesh.lathe(PackedVector3Array([Vector3(0, -0.5, 0), Vector3(0.9, -0.3, 1), Vector3(1.05, 0.4, 1), Vector3(0.7, 0.8, 1), Vector3(0.34, 1.0, 1), Vector3(0.3, 2.3, 1), Vector3(0, 2.3, 0)]), 14), t)
 		a.add("paint:#e8c531" if k % 2 else "paint:#22262a", KitMesh.lathe(PackedVector3Array([Vector3(0, 2.3, 0), Vector3(0.3, 2.3, 1), Vector3(0.26, 3.9, 1), Vector3(0, 3.9, 0)]), 14), t)
+		a.rod("paint:#22262a", t * Vector3(0, 3.8, 0), t * Vector3(0, 5.0, 0), 0.05, 6)  # the staff its topmarks sit on
 		for j: int in 2:
 			var up: bool = [[true, true], [false, true], [false, false], [true, false]][k][j]
 			a.add("paint:#22262a", KitMesh.lathe(PackedVector3Array([Vector3(0, 0, 0), Vector3(0.36, 0, 1), Vector3(0, 0.5, 1)]) if up else PackedVector3Array([Vector3(0, 0, 0), Vector3(0.36, 0.5, 1), Vector3(0, 0.5, 0)]), 10), t * Transform3D(Basis(), Vector3(0, 4.0 + j * 0.6, 0)))
@@ -866,7 +867,7 @@ static func _far_rig(site: TideSite) -> void:
 	var hull: ArrayMesh = TideProps.hull_mesh(10.5, 3.6, 1.7, 0.75, 3.2, 0.35)
 	TideProps.add_mesh(a, "paint:#ddd6c6", hull, Transform3D(bb, bo), 0)
 	TideProps.add_mesh(a, "paint:#7c342b", hull, Transform3D(bb, bo), 1)
-	TideProps.box(a, bo, bb, Vector3(0, 1.72, -0.3), Vector3(3.0, 0.08, 8.6), "paint:" + TideProps.TIMBER, Vector3.ZERO, 0.02)
+	TideProps.box(a, bo, bb, Vector3(0, 1.72, -0.3), Vector3(3.0, 0.08, 8.6), "wood:" + TideProps.TIMBER, Vector3.ZERO, 0.02)
 	TideProps.box(a, bo, bb, Vector3(0, 2.6, -2.6), Vector3(2.3, 1.8, 2.4), "paint:#ddd6c6", Vector3.ZERO, 0.1)
 	TideProps.box(a, bo, bb, Vector3(0, 2.95, -2.6), Vector3(2.36, 0.6, 2.46), "glass", Vector3.ZERO, 0.04)
 	TideProps.box(grn, bo, bb, Vector3(0, 2.95, -2.6), Vector3(2.4, 0.36, 2.5), "trim:warm", Vector3.ZERO, 0.04)
@@ -943,15 +944,15 @@ static func _kelp(site: TideSite) -> void:
 		var t := Transform3D(Basis(Vector3.UP, 0.5 + k * 1.9), gp)
 		site._decks.append(Vector3(gp.x, gp.z, 3.8))
 		for sd: float in [-1.0, 1.0]:
-			a.add("paint:#2f6f73", KitMesh.bevel_cylinder(0.42, 5.0, 0.1, 14), t * Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(2.5, 0.05, sd * 1.3)))
-		a.box("paint:" + TideProps.TIMBER, Vector3(5.4, 0.14, 3.4), t * KitMesh.xf(Vector3(0, 0.5, 0)), 0.04)
+			a.add("paint:#2f6f73", KitMesh.bevel_cylinder(0.42, 5.0, 0.1, 14), t * Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(-2.5, 0.05, sd * 1.3)))
+		a.box("wood:" + TideProps.TIMBER, Vector3(5.4, 0.14, 3.4), t * KitMesh.xf(Vector3(0, 0.5, 0)), 0.04)
 		for ex: float in [-2.2, 2.2]:
 			for sd: float in [-1.0, 1.0]:
-				a.rod("paint:" + TideProps.TIMBER2, t * Vector3(ex, 0.55, sd * 1.2), t * Vector3(ex, 2.5, 0), 0.06, 6)
+				a.rod("wood:" + TideProps.TIMBER2, t * Vector3(ex, 0.55, sd * 1.2), t * Vector3(ex, 2.5, 0), 0.06, 6)
 		for hy: float in [2.5, 1.7]:
 			var half: float = 0.0 if hy > 2.0 else 0.5
 			for sd: float in ([0.0] if half == 0.0 else [-1.0, 1.0]):
-				a.rod("paint:" + TideProps.TIMBER2, t * Vector3(-2.4, hy, sd * half), t * Vector3(2.4, hy, sd * half), 0.04, 6)
+				a.rod("wood:" + TideProps.TIMBER2, t * Vector3(-2.4, hy, sd * half), t * Vector3(2.4, hy, sd * half), 0.04, 6)
 				for j: int in 9:
 					var ln: float = rng.randf_range(0.7, 1.1)
 					grn.box(kelp[j % kelp.size()], Vector3(0.34, ln, 0.025), t * KitMesh.xf(Vector3(-2.0 + j * 0.5, hy - ln * 0.5 - 0.03, sd * half), Vector3(rng.randf_range(-6, 6), rng.randf_range(-20, 20), 0)), 0.01)
@@ -1013,7 +1014,7 @@ static func _rocks(site: TideSite) -> void:
 			for e: int in 2 + j % 2:
 				grn.add("paint:#e9e4d4", KitMesh.pebble(e), Transform3D(Basis(Vector3.UP, e * 2.0).scaled(Vector3(0.055, 0.045, 0.07)), lp + Vector3(cos(e * 2.2) * 0.06, 0.09, sin(e * 2.2) * 0.06)))
 			var tp: Vector3 = lp + Vector3(cos(ang2 + 1.2) * 0.5, -0.06, sin(ang2 + 1.2) * 0.5)
-			nat_g.add(site._lumpy(5 + j, 0.5, 2.6), TidewellEnv._lxf(tp, Vector3(0, j * 80.0, 0), Vector3(0.5, 0.2, 0.44)), site._mat("mangrove"))
+			nat_g.add(site._crown(j), TidewellEnv._lxf(tp, Vector3(0, j * 80.0, 0), Vector3(0.5, 0.2, 0.44)), site._mat("crown"))
 			grn.add("paint:#d98aa6", KitMesh.pebble(j), Transform3D(Basis().scaled(Vector3(0.3, 0.05, 0.26)), tp + Vector3(0, 0.2, 0)))
 			nat_r.add(site._lumpy(j, 0.5, 3.0), TidewellEnv._lxf(lp + Vector3(0.3, -0.05, 0.2), Vector3(0, j * 50.0, 0), Vector3(0.6, 0.1, 0.5)), site._mat("wrack"))
 		ruin.add("paint:#e06a2c", KitMesh.lathe(PackedVector3Array([Vector3(0, -0.2, 0), Vector3(0.22, -0.1, 1), Vector3(0.22, 0.1, 1), Vector3(0, 0.2, 0)]), 8), Transform3D(Basis(Vector3.RIGHT, 0.6), c + Vector3(r * 0.5, h * 0.5, r * 0.3)))

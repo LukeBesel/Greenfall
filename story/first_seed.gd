@@ -16,7 +16,7 @@ const LINES: Array[Array] = [
 	["Wait. Hold it up to the light.", 3.5],
 	["A seed tin! The Settlers left it here, long ago.", 4.5],
 	["Nothing grows here on its own any more. Somebody has to plant it.", 5.0],
-	["That somebody is you, Lumi. Small. Stubborn. Perfect.", 4.5],
+	["That somebody is you, Lumi. You kept our garden alive.", 4.5],
 	["Find clean ground. Plant the seed. Then water it.", 5.0],
 ]
 # l10n:end

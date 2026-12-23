@@ -643,6 +643,7 @@ func test_return_to_verdance_after_reloading_the_drill_with_tidewell_open(joy: b
 	Homeward.state().drive = 5
 	Homeward.state().pct.verdance = 0.68
 	Homeward.state().pct.ochre = 1375.0 / 5499.0
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_eq(Homeward.grant_techs(1), ["deep_drill"] as Array[String])
 	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
 	RemoteProgress.sample = {"world": CradleMode.worlds()[0], "snap": {}}

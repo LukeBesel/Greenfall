@@ -322,7 +322,7 @@ static func preview_leave(k: int, wr: Wren) -> void:
 	if not wr or not wr.awake() or Homeward.ends_here() or Homeward.current_planet() != k:
 		return
 	var key := exit_beat(k) + "_preview"
-	if Homeward.beat_done(key) or Homeward.beat_done(exit_beat(k)) or Homeward.leave_ready(k):
+	if Homeward.beat_done(key) or Homeward.beat_done(exit_beat(k)) or Homeward.leave_ready(k) or not Homeward.leave_story_told(k):
 		return
 	var lines := _lines(k, "leave")
 	if not lines.is_empty():

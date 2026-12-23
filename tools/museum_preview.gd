@@ -1,8 +1,9 @@
 extends Node3D
 ## The Museum's hall on a plain yard, without loading a planet:
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 --resolution 960x540 \
-##     res://tools/museum_preview.tscn -- --out=screenshots/museum/a [--shots=front,aisle] [--fill=all|some|none] [--night]
+##     res://tools/museum_preview.tscn -- --out=screenshots/museum/a [--shots=front,aisle,@visions] [--fill=all|some|none] [--night]
 ##     [--museum-planet=anvil]
+## A shot named @<exhibit id> is a close-up of that plinth.
 ## Writes <out>_<shot>.png and prints what the hall costs to build and draw. The save is not touched.
 
 ## Hall-local camera and target: the front edge is z 0 and the back wall is at -z.
@@ -95,7 +96,7 @@ func _fill(how: String) -> void:
 	GameState.flags["museum_eggs"] = part.call(Codex.egg_defs().map(func(e: Dictionary) -> String: return str(e["id"])))
 	GameState.flags["trinkets"] = part.call(Collection.defs().map(func(d: Dictionary) -> String: return str(d["id"])))
 	GameState.flags["shards_found"] = part.call((Economy.read_json("res://data/shards.json")["shards"] as Array).map(func(d: Dictionary) -> String: return str(d["id"])))
-	GameState.flags["visions_found"] = part.call(VisionTvs.visions().map(func(d: Dictionary) -> String: return str(d["id"])))
+	GameState.flags["visions_found"] = part.call(Museum.vision_ids())
 	for id: Variant in part.call(Tunes.listed()):
 		if not Tunes.is_found(str(id)):
 			(Tunes.st()["found"] as Array).append(str(id))
@@ -113,16 +114,20 @@ func _fill(how: String) -> void:
 
 func _shoot() -> void:
 	for s: String in _shots:
-		if not SHOTS.has(s):
+		var plinth: Node3D = _hall.plinths.get(s.trim_prefix("@")) if s.begins_with("@") else null
+		if plinth:
+			_cam.look_at_from_position(plinth.position + Vector3(-0.7, 1.75, 2.3), plinth.position + Vector3(0, 1.0, 0))
+		elif SHOTS.has(s):
+			_cam.look_at_from_position(SHOTS[s][0], SHOTS[s][1])
+		else:
 			continue
-		_cam.look_at_from_position(SHOTS[s][0], SHOTS[s][1])
 		var roof: Node3D = _hall._roof
 		if roof:
 			roof.visible = s in ["front", "door", "above"]
 		for i: int in 4:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png("%s_%s.png" % [_out, s])
+		get_viewport().get_texture().get_image().save_png("%s_%s.png" % [_out, s.trim_prefix("@")])
 		print("[museum] %s: %d draw calls, %d triangles" % [s,
 			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])

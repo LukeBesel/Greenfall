@@ -1,5 +1,57 @@
 # QA log (second Claude owns this file)
 
+## Seven testers side by side, 23 December 2026 (branch `team/p1-checks`)
+
+All on `706e8315` (team/lead with PRs 288 and 291). No run got stuck for good. The fixes are in the pull request of this branch, each with a test that fails without it.
+
+| Area | What ran | Result |
+|---|---|---|
+| Full runs | 4 players, 2 of them to 100% of the ground | nobody blocked; times in [PACING.md](PACING.md) |
+| Quit and continue | 121 quit points from a new game to free play, about 150 loads, 40 kills during a write (`tools/quit_check.sh`) | nothing earned lost or paid twice; 2 small bugs fixed |
+| Controller | `--walk-controller`, `--walk-controller-more`, `--walk-pad`, `--walk-pad-screens`, `--walk-pad-title` | 5 bugs fixed, 2 of them serious |
+| Odd order | 7 live runs with a temporary script that places Lumi and gives money | no dead end; one wrong arrow fixed |
+| Texts | every string read against code and data, no line seen live | about 20 fixed in six languages |
+| Story code | read for dead ends, flights and new game at 10 frames a second | 2 safety fixes |
+| Saves | 17 damage cases, full and read-only disk, 3 profiles, 14 older saves | 7 bugs fixed, 3 of them serious |
+
+**Open after this round:** the wait for the Haul Bug's Parts after unlucky finds; a gap at Gantry Works yard (32.9, -16.3) that Lumi only left
+with a hop; "DONE" instead of the reward on "Clean 5 hexes" (`--walk-opening-full` exits 1 for it); no arrow on "Boost the signal tower" with no
+money and clean ground around; Steam Cloud picks the newest save without telling the player; the credits say "Esc" on a controller.
+**UNTESTED:** a real person, a real controller, real Steam Cloud, Windows and Mac file locks, looks, sound, frame rate.
+
+## Planet 1's hours against Lucas's targets, and a new player on batch thirteen, 23 December 2026
+
+Four new games, nothing handed over, seed 4471, game minutes, no graphics card. N1, N2 and the slow player ran on `06a5573b`, N3 on `418a4040f` (batch thirteen). Between those two only planets 2 to 5 changed.
+
+| Measured | N1 | N2 | N3 (batch thirteen) | Slow player |
+|---|---:|---:|---:|---:|
+| Base level 2 | 17.8 | 17.3 | 19.5 | 25.7 |
+| Town 2 awake | 58.7 | 54.7 | 59.7 | 73.1 |
+| Town 6 awake | 95.0 | 91.0 | 94.6 | 121.6 |
+| 15% clean | 124.9 | 118.5 | 126.0 | 151.0 |
+| Free play after the ending | 126.6 | 121.6 | 126.8 | 153.7 |
+| 50% | 174.7 | 170.1 | not played | 209.0 |
+| 75% | 205.5 | 204.0 | not played | 252.1 |
+| 90% | 244.5 | 235.7 | not played | 295.6 |
+| 100% of the ground | 275.1 | 268.9 | not played | 340.2 |
+
+**For a person (estimate, not measured):**
+
+| | Normal player times 1.5 | Slow player as it is | Lucas's target |
+|---|---:|---:|---:|
+| 15% | 3.0 to 3.2 hours | 2.5 hours | 2.5 to 3 hours |
+| 100% | 6.7 to 6.9 hours | 5.7 hours | about 7 hours |
+
+The factor 1.5 stays a guess until somebody new has been timed. The slow player already has pauses and wrong turns built in, so it is not multiplied. **No change suggested:** both are on target. If the first timed person needs clearly more than 3 hours to 15%, look first at the 30 minutes between town 6 and 15%, which are cleaning by percentage only. No lever there has been tested. A shorter west bank was tried before and the ending came no sooner.
+
+The way to 100% is cleaning time on Verdance alone. The recorded number stops at 68% until Ochre's tool comes home, so the trips to the other planets come on top. The three runs to 100% end with exit 1 for that reason: the finish moment needs the four tools. It passed with them, see the Anvil trip below.
+
+**A new player on `418a4040f`:** new game to free play with five quits and loads (at 7.8, 7.9, 10.1, 14.2% and in free play), each with everything kept. No script errors, no stretch with an empty card. I read every card and message in order: each card names one next step. One thing was puzzling and is fixed (PR 277): WREN said "contract" and "Tokens are waiting", but the board is called Requests and tokens no longer exist. On cleaning steps the light beam is off while the outlined block is near, up to 3 minutes at Garden Row and Gantry Works. That is on purpose.
+
+Script slips, not the game: a Bot Bay visit during WREN's memory film, one claim skipped after a failed walk (75 others worked), three walks to the bridge from a far town. **Not looked at:** pictures, frame rate, a real person.
+
+Commands: as in the launch run below, the slow player with `--slow-player`, then `--full-run --full-clean` on the same save.
+
 ## Solid trash, real trips for the other tools, random keys, every screen at four sizes, 23 December 2026 (branch `team/tool-trips`)
 
 
@@ -32,6 +84,17 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 
 **Tidewell again with its new base crews (`06a5573b`):** 15% after 66.8 game minutes, 45 robots at seven bases (83.8 minutes and 58 robots with the old steps). By the game's estimate it then gains 23.6, 37.1, 42.8 and 43.1 points after 1 to 4 hours away; it was 0.7 and then nothing.
 
+**Tidewell's whole story from the earned landing (`bbeaa18e` with PR 286, one run of the pacing bot, no graphics card).** It has the longer island jobs, but not yet the chapter "The last mail". The save starts with 754 Parts and the hand tools earned on Verdance and Ochre.
+
+| Milestone | Game minute on Tidewell | Planet clean | Robots |
+|---|---:|---:|---:|
+| Seventh of nine bases awake | 66.2 | 16.8% | 47 |
+| Eighth base awake | 81.5 | 26.8% | 65 |
+| Ninth base awake | 91.7 | 33.4% | 78 |
+| The harbour radio answered, the story ends | 92.3 | 33.8% | 79 |
+
+15% fell at about minute 63.5 (interpolated between two status lines); the flight to Rime was offered on the card only after the story. The wallet held 389 million Salt at the end, just before the Mk VI drive was paid. No script errors, and the bot never stood still for good: all five island jobs were done, the eighth base's in 5.7 minutes and the ninth's in 3.0. The aim for Tidewell is 240 minutes to 15% on this measure.
+
 **Three hours away, with the slowdown after 15% (`418a4040`, STAGED: the hours were set, the landing is real).** The first number is the landing, the second what the map had said.
 
 | Left at | Points cleaned | Paid |
@@ -41,6 +104,19 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 | Tidewell, 45.7% | 10.058 / 10.058 | 145 million Salt |
 
 Before PR 272 the landing left out the planet's own pace and gave more than the map said (Ochre left at 40.6%: 16.8 and 11.5). The pay is far more than Tidewell costs; the planets thread is lowering it. An older save whose robots all stand at a finished home base still gains nothing.
+
+**Ochre's whole story from an earned landing (`0a27d995`, one run of the pacing bot, no graphics card):**
+
+| Milestone | Game minute on Ochre |
+|---|---:|
+| 15%, Tidewell opens | about 67 |
+| All eight bases awake | 87 |
+| The switch is thrown | 152.9 |
+| The garden stands, the story ends | 179.2, about 9 of them standing still |
+
+The planet was 87.7% clean then, with 71 robots and 1.6 billion Glass in the wallet. In the last chapter a bale beside the stone on OH-3's road took E: up, down, up again, and the stone was never rolled aside. A person could have carried the bale away. Fixed: the stones, gates, crates and beds of "The last order", and the switch, now have E before a bale. The run went on from its save at that spot, with the fix.
+
+**Three hours away with the lower pay (`0a27d995`, STAGED hours):** Tidewell left at 15.0% gave 30.5 points and 19.5 million Salt (372 million before). Ochre left at 17.1% with 2.0 million Glass gave 22.0 points and 327,000 Glass (10.0 million before). The map had promised the same.
 
 **The credits to their own end:** with no key pressed they run 101 s and give the game back by themselves.
 

@@ -25,7 +25,7 @@ const VIEWS: Dictionary = {
 	"east": [Vector3(2.4, 0, 4.0), Vector3(8.4, 0, 4.2), 5.6, -0.18],
 	"botbay": [Vector3(4.6, 0, 6.4), Vector3(8.0, 0, 7.6), 3.2, -0.1],
 	"locker": [Vector3(5.6, 0, 4.8), Vector3(8.5, 0, 3.6), 2.8, -0.1],
-	"tower": [Vector3(4.0, 0, -3.0), Vector3(9.4, 0, -7.5), 6.5, 0.02],
+	"tower": [Vector3(4.0, 0, -3.0), Vector3(9.5, 0, -7.7), 6.5, 0.02],
 	"ship": [Vector3(4.4, 0, -2.4), Vector3(0.0, 0, -6.5), 5.0, -0.16],
 	"nursery": [Vector3(-8.6, 0, -5.6), Vector3(-12.6, 0, -6.8), 5.0, -0.34],  # with --base-shots-also=nursery
 	# with --base-shots-also=scrubbers,scope,fabricator,stations (dev: stood as built, not bought)

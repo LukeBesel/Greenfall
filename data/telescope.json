@@ -12,7 +12,7 @@
   "away_pay": {
     "_doc": "Planets 2 to 5 only. A trip away pays in full until Lumi owns full_bases x the price of that planet's next base, then less and less (ease_bases x that price is how fast it eases). RemoteProgress.away_pay.",
     "full_bases": 2.0,
-    "ease_bases": 0.3
+    "ease_bases": 1.0
   },
   "care": {"cost_cubes": 400, "boost_s": 300.0, "boost_mult": 2.0, "extra_cap": 0.75},
   "spot_s": 1.2,

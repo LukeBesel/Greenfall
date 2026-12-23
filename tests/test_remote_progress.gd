@@ -1,6 +1,8 @@
 extends GutTest
 ## [scope] Remote progress maths (systems/remote_progress.gd) and its caps.
 
+const Ways := preload("res://tests/support/ways.gd")
+
 const FLEET: Array = [{"type": "scoopie", "tier": 1}, {"type": "scoopie", "tier": 0}, {"type": "haulbug", "tier": 0}]
 
 var _keep_cubes: BigNum
@@ -254,6 +256,7 @@ func _globe_save(pct: Array = [1200, 10000], hubs: Dictionary = {"500": [80000.0
 
 func _save_two_worlds(home_save: Dictionary = {}) -> String:
 	var keep_dir := SaveManager.dev_dir
+	SaveManager._timer = 0.0  # a dev folder turns the autosave on: not in the middle of this test, over slot 0
 	SaveManager.dev_dir = "away_sparse_%d_%d" % [OS.get_process_id(), Time.get_ticks_usec()]
 	CradleMode.profile = CradleMode.from_dict({"current": 2, "worlds": [
 		{"index": 0, "slot": 0, "name": "Verdance", "planet": "verdance"},
@@ -816,24 +819,34 @@ func test_a_long_trip_eases_as_the_planet_gets_cleaner() -> void:
 	var fleet: Array = []
 	for i: int in 12:
 		fleet.append({"type": "scoopie", "tier": 2, "role": "clean"})
-	var snap := {"planet_id": "ochre", "globe": true, "pct_ok": 1500, "pct_n": 10000, "robots": fleet,
+	var snap := {"planet_id": "tidewell", "globe": true, "pct_ok": 1500, "pct_n": 10000, "robots": fleet,
 		"hubs": [{"cell": 5, "robots": fleet, "land_units": 8500.0 * SphereWork.UNITS_PER_CELL, "water_units": 0.0,
 			"dirty": 8500, "dirty_units": 8500.0 * SphereWork.UNITS_PER_CELL, "steps": [], "runs": []}]}
-	Homeward.state()["pct"]["ochre"] = 0.15
+	Homeward.state()["pct"]["tidewell"] = 0.15
+	RemoteProgress._eased.clear()
+	Ways.slow_after_fifteen()
 	assert_almost_eq(RemoteProgress.eased_seconds(snap, 200.0), 200.0, 0.01, "a short trip is as before")
 	var last := 0.0
 	for t: float in [600.0, 3600.0, 3601.0, 7200.0, 30000.0, RemoteProgress.CAP_S]:
 		var e := RemoteProgress.eased_seconds(snap, t)
 		assert_gt(e, last, "more time never gives less")
 		assert_lte(e, t)
-		assert_gte(e, t * SphereCrew.late_pace_at("ochre", 1.0) - 0.01)
+		assert_gte(e, t * SphereCrew.late_pace_at("tidewell", 1.0) - 0.01)
 		last = e
 	assert_lt(last, RemoteProgress.CAP_S * 0.9)
-	Homeward.state()["pct"]["ochre"] = 0.6
+	assert_eq(RemoteProgress.eased_seconds(snap, 3601.0), RemoteProgress.eased_seconds(snap.duplicate(), 3601.0), "what is kept of a longer trip gives the same")
+	# The map and the goal card ask every second: an hour of asking must not work the whole trip out each time.
+	RemoteProgress.eased_seconds(snap, 36000.0)
+	var steps: int = (RemoteProgress._eased["tidewell"]["sums"] as PackedFloat64Array).size()
+	RemoteProgress.eased_seconds(snap, 36001.0)
+	assert_eq((RemoteProgress._eased["tidewell"]["sums"] as PackedFloat64Array).size(), steps)
+	assert_true(is_same(RemoteProgress._eased["tidewell"]["snap"], snap))
+	Homeward.state()["pct"]["tidewell"] = 0.6
 	assert_almost_eq(RemoteProgress.eased_seconds(snap, 7200.0), 7200.0, 0.01, "the robots' own rate already holds the pace")
 	Homeward.state()["pct"]["verdance"] = 0.2
 	snap["planet_id"] = "verdance"
 	assert_almost_eq(RemoteProgress.eased_seconds(snap, 7200.0), 7200.0, 0.01, "Verdance never slows")
+	SphereCrew._late_cfg.clear()
 	CradleMode.profile = before
 
 
