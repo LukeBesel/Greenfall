@@ -542,8 +542,8 @@ func _spot_ok(c: int, p: Vector3, towns: Array, slots: PackedInt32Array, garden:
 	for s: int in slots:
 		if garden.slot_pos[s].distance_squared_to(p) < 0.8 * 0.8:
 			return false
-	for own: Node3D in _own_ground:
-		if is_instance_valid(own) and not own.call("grows_at", own.global_transform.affine_inverse() * p):
+	for own: Variant in _own_ground:  # a base Lumi has left is freed: untyped, or the loop itself fails on it
+		if is_instance_valid(own) and not own.call("grows_at", (own as Node3D).global_transform.affine_inverse() * p):
 			return false
 	if not cells.has_flag(c, SphereCells.F_SITE):
 		return true
