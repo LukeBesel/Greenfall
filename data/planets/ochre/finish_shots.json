@@ -1,5 +1,5 @@
 {
-  "_doc": "Ochre's finish moment, shot by shot (story/finish/ochre_finish.gd plays this table on the set story/finish/ochre_finish_set.gd; docs/planets/OCHRE.md 'Finish moment'). Shots play in order, hard cuts unless a shot has 'fade_in' / 'fade_out' seconds. Per shot: 'id', 'dur' seconds, 'cam', 'stream_wide' (how much wider the far shots draw the stream), 'near' (camera near plane, metres). 'on_bench': true in a 'cam' reads its offsets along the pit's own lines instead: x metres along the bench, z metres up the slope, y metres above the ground there (a straight sideways step would cross benches, the pit is not round). Camera: 'from'/'to' where it stands at the start and the end, 'look_from'/'look_to' what it looks at, each [x, y, z] metres from a named place ('anchor' for the position, 'look_anchor' for the target, same if left out): x is to the right when looking down the stream, y is up, z is back up the slope (so -z is toward the pit floor). Places: spring (middle of the pool), dome, lumi, crest (where the stream leaves the rim), pit (middle of the pit at the wide bench's height), pond (middle of the pit floor), pump, mirrors, and those in 'anchors' (metres along the stream). 'fov' [start, end] degrees, 'ease' (linear, in, out, inout, smoother). 'tracks' are what happens, each a list of [film second, value, ease]: damp (the pool bed darkens, 0..1), pool (the spring pool fills), front (how far the water has come) and green_front (how far the green has followed), both in metres along the stream or a place name with metres added ('crest', 'bench_top+40'; names: pool, gate, crest, bench_top, bench_foot, floor, pond, end, and those in 'anchors'), terraces (0..1, the gardens of Spring Terraces greening), green (0..1, the pit greening from the floor up), pond (the pit-floor pond fills and clears), pump (wind pump speed), glint (the mirrors' one glint running along the rows, 0..1). 'beds' are looping sounds from the planets' own ambience (audio/ambience_synth.gd ids) with a level track; 'sfx' are [second, sound, pitch, dB] from the game's sounds, or 'sting:<name>' for a music sting. 'place' and 'light' build the set.",
+  "_doc": "Ochre's finish moment, shot by shot (story/finish/ochre_finish.gd plays this table on the set story/finish/ochre_finish_set.gd; docs/planets/OCHRE.md 'Finish moment'). Shots play in order, hard cuts unless a shot has 'fade_in' / 'fade_out' seconds. Per shot: 'id', 'dur' seconds, 'cam', 'stream_wide' (how much wider the far shots draw the stream), 'near' (camera near plane, metres). 'on_bench': true in a 'cam' reads its offsets along the pit's own lines instead: x metres along the bench, z metres up the slope, y metres above the ground there (a straight sideways step would cross benches, the pit is not round). Camera: 'from'/'to' where it stands at the start and the end, 'look_from'/'look_to' what it looks at, each [x, y, z] metres from a named place ('anchor' for the position, 'look_anchor' for the target, same if left out): x is to the right when looking down the stream, y is up, z is back up the slope (so -z is toward the pit floor). Places: spring (middle of the pool), dome, lumi, crest (where the stream leaves the rim), pit (middle of the pit at the wide bench's height), pond (middle of the pit floor), pump, mirrors, and those in 'anchors' (metres along the stream). 'fov' [start, end] degrees, 'ease' (linear, in, out, inout, smoother). 'tracks' are what happens, each a list of [film second, value, ease]: damp (the pool bed darkens, 0..1), pool (the spring pool fills), front (how far the water has come) and green_front (how far the green has followed), both in metres along the stream or a place name with metres added ('crest', 'bench_top+40'; names: pool, gate, crest, bench_top, bench_foot, floor, pond, end, and those in 'anchors'), terraces (0..1, the gardens of Spring Terraces greening), green (0..1, the pit greening from the floor up), pond (the pit-floor pond fills; it also clears with it unless 'pond_clear' 0..1 says when), pump (wind pump speed), glint (the mirrors' one glint running along the rows, 0..1). 'beds' are looping sounds from the planets' own ambience (audio/ambience_synth.gd ids) with a level track; 'sfx' are [second, sound, pitch, dB] from the game's sounds, or 'sting:<name>' for a music sting. 'place' and 'light' build the set.",
   "lead_in": 0.6,
   "place": {
     "_doc": "pit_seed: the pit's shape. angle: where on the rim the spring stands (radians round the pit; 1.3 to 2.5 is clear of haul roads). site_out: how far behind the rim, in pit units. stage: the look of the base (1 ruined .. 5 futuristic). pad_*: the levelled ground under the base. channel_*: the stream's bed, metres. stream_half / fall_half: half the water's width on level ground / down a wall. meander: how far the stream wanders, metres. green_reach: how far up the pit the terraces green (0..1). pond_low: how far under its brim the pond stands before the water comes. plant_gap / plant_grow_m: bank plants every so many metres, grown over so many metres behind the green. spoke_fine / spokes_coarse / far: ground detail.",
@@ -20,16 +20,16 @@
   "anchors": {"_doc": "Metres along the stream.", "falls": 110, "bench": 300},
   "watchers": {"show": true, "lane_deg": 34, "r": 13.0},
   "pump": {"at": 262, "side": 10, "yaw_deg": 150, "seed": 4107},
-  "mirrors": {"at": 300, "side": -62, "yaw_deg": 0, "glint_size": 2.8},
+  "mirrors": {"_doc": "seen_m: the field is drawn only when the camera is this near (from the air its lamp burns out white).", "at": 300, "side": -62, "yaw_deg": 0, "glint_size": 2.8, "seen_m": 420},
   "shots": [
     {"id": "dome", "dur": 5.5, "fade_in": 1.4,
       "cam": {"anchor": "spring", "from": [-14, 1.8, 7.6], "to": [-13, 2.0, 6.5], "look_from": [9, 2.6, -12], "look_to": [9, 2.4, -12], "fov": [46, 44]}},
     {"id": "well", "dur": 6.0,
       "cam": {"anchor": "spring", "from": [-4.5, 1.3, 11], "to": [-3.5, 1.6, 9.5], "look_from": [1, 0.2, -12], "look_to": [1, 0.2, -15], "fov": [44, 42]}},
     {"id": "rim", "dur": 5.5,
-      "cam": {"anchor": "crest", "on_bench": true, "from": [-19, 3.0, -53.5], "to": [-16, 3.3, -53.5], "look_from": [0, 4.5, -45], "look_to": [0, 3.5, -46], "fov": [56, 54]}},
-    {"id": "benches", "dur": 5.0, "stream_wide": 1.7,
-      "cam": {"anchor": "pit", "from": [120, 60, 60], "to": [112, 62, 52], "look_anchor": "falls", "look_from": [0, -6, -20], "look_to": [0, -16, -40], "fov": [42, 40]}},
+      "cam": {"anchor": "crest", "from": [-10, -8.5, -32], "to": [-8.5, -8.8, -31], "look_from": [0, -5.0, -13], "look_to": [0, -6.5, -14], "fov": [50, 48]}},
+    {"id": "benches", "dur": 5.0, "stream_wide": 1.1,
+      "cam": {"anchor": "falls", "from": [28, -3, -62], "to": [26, -13, -60], "look_from": [0, -2, -8], "look_to": [0, -17, -31], "fov": [46, 44], "ease": "linear"}},
     {"id": "pond", "dur": 5.5,
       "cam": {"anchor": "pond", "from": [46, 18, -6], "to": [42, 17, -3], "look_from": [-8, -1, 6], "look_to": [-8, -1, 6], "fov": [48, 46]}},
     {"id": "green", "dur": 5.5,
@@ -40,13 +40,14 @@
   "tracks": {
     "damp": [[0.6, 0.0], [5.3, 1.0]],
     "pool": [[5.0, 0.0], [9.6, 1.0]],
-    "front": [[7.6, "pool"], [10.2, "gate+10", "in"], [11.5, "crest+24", "linear"], [14.8, "falls+25", "linear"], [17.0, "falls+45", "linear"], [20.5, "bench_top", "linear"], [22.0, "bench_foot", "linear"], [25.2, "end", "linear"]],
-    "pond": [[22.0, 0.45], [26.4, 1.0]],
+    "front": [[7.6, "pool"], [10.2, "gate+10", "in"], [11.5, "crest+13", "linear"], [12.8, "crest+25", "linear"], [16.95, "crest+58", "linear"], [17.0, 100, "linear"], [17.6, 110, "linear"], [18.5, 120, "linear"], [19.1, 131, "linear"], [20.0, 141, "linear"], [20.6, 153, "linear"], [21.6, 164, "linear"], [21.95, 170, "linear"], [22.0, "bench_foot+26", "linear"], [22.5, "pond", "linear"], [23.4, "end", "linear"]],
+    "pond_clear": [[22.0, 0.62], [23.3, 1.0, "out"]],
+    "pond": [[22.0, 0.5], [26.4, 1.0]],
     "green_front": [[12.0, "pool"], [28.0, "bench_top", "linear"], [34.5, "end", "linear"]],
     "terraces": [[9.5, 0.0], [22.0, 1.0]],
     "green": [[24.5, 0.0], [34.5, 1.0]],
     "pump": [[27.5, 0.0], [31.5, 1.0]],
-    "glint": [[30.2, 0.0], [32.4, 1.0, "linear"]]
+    "glint": [[29.6, 0.0], [32.6, 1.0, "linear"]]
   },
   "beds": {
     "wind_warm": {"db": -15, "keys": [[0.0, 0.0], [1.5, 1.0], [37.5, 1.0], [39.0, 0.0]]},
@@ -54,7 +55,7 @@
   },
   "sfx": [
     [9.0, "chime", 0.7, -14],
-    [30.6, "sparkle", 0.8, -16],
+    [30.2, "sparkle", 0.8, -16],
     [33.4, "sting:first_sprout"]
   ]
 }

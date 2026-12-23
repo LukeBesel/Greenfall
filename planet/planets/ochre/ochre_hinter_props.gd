@@ -21,13 +21,13 @@ const KINDS: Dictionary = {
 	"outhouse": [1.4, 1.4, 2.4, 260.0, 9.0, 0.1, 1.3],
 	"fence": [6.0, 0.4, 1.7, 260.0, 4.0, 0.1],
 	"stores": [2.8, 2.4, 1.5, 220.0, 0.0, 0.08],
-	"dozer_blade": [5.2, 2.6, 1.8, 420.0, 11.0, 0.55],
+	"dozer_blade": [5.2, 2.6, 1.8, 420.0, 7.0, 0.32],
 	"conveyor": [1.9, 9.0, 1.4, 520.0, 3.0, 0.3],
 	"conveyor_high": [1.9, 9.0, 3.4, 520.0, 2.0, 0.15],
 	"ore_cart": [2.0, 4.4, 1.6, 320.0, 0.0, 0.2],
 	"pipe_stack": [3.2, 6.6, 1.5, 320.0, 0.0, 0.25],
 	"drill_rig": [4.6, 5.6, 4.0, 760.0, 5.0, 0.3],
-	"tyre": [3.4, 1.3, 2.0, 320.0, 14.0, 0.5],
+	"tyre": [3.4, 1.3, 2.6, 320.0, 9.0, 0.7],
 	"pylon": [3.2, 3.2, 6.0, 900.0, 2.5, 0.0],
 	"pylon_down": [3.6, 15.0, 1.6, 760.0, 0.0, 0.2],
 	"marker": [0.3, 0.3, 0.0, 150.0, 16.0, 0.05],
@@ -50,10 +50,20 @@ const TIN_B: String = "paint:#a9765a"
 const DOOR: String = "paint:#2f7f7c"
 const TIMBER: String = "paint:#6b5138"
 const RIG: String = "paint:#d99a1c"
+const DOWN_STEEL: String = "rust_flat"  # a fallen pylon's lattice: plain weathered brown (on thin rods the kit's edge wear takes over and the whole lattice reads cream)
 
+## Far meshes (mesh_far): the most triangles one may have, and where they take over.
+const FAR_TRIS: int = 320
+const LOD_BASE_M: float = 85.0
+const LOD_PER_M: float = 9.0
+const LOD_MAX_M: float = 190.0
+
+## True while a far mesh is being built: a builder may then use fewer sides for a round shape.
+static var far: bool = false
 static var _cache: Dictionary = {}
 static var _sand_mat: StandardMaterial3D
 static var _rock_mat: StandardMaterial3D
+static var _rust_mat: StandardMaterial3D
 
 
 static func footprint(kind: String) -> Vector2:
@@ -67,7 +77,40 @@ static func mesh(kind: String, tidy: bool) -> ArrayMesh:
 		return _cache[key]
 	var state: String = "repaired" if tidy else "broken"
 	var b := KitMesh.Builder.new(hash(kind) & 0xFFFF, OchreSites.KIT_PALETTE, state)
-	var r: bool = not tidy
+	_build(kind, b, not tidy)
+	var m: ArrayMesh = _bake(b, state)
+	_cache[key] = m
+	return m
+
+
+## The cheap far version of a kind (OchreHinterFar): the same build calls, one surface, one
+## material, at most FAR_TRIS triangles. OchreHinter draws it beyond lod_m(kind).
+static func mesh_far(kind: String, tidy: bool) -> ArrayMesh:
+	var key: String = kind + (":tf" if tidy else ":rf")
+	if _cache.has(key):
+		return _cache[key]
+	var state: String = "repaired" if tidy else "broken"
+	var b := OchreHinterFar.new(hash(kind) & 0xFFFF, OchreSites.KIT_PALETTE, state)
+	far = true
+	_build(kind, b, not tidy)
+	far = false
+	var m: ArrayMesh = b.far_mesh(FAR_TRIS)
+	_cache[key] = m
+	return m
+
+
+## Beyond this many metres from the camera a kind is drawn as its far mesh. Big things keep the
+## full mesh further out; the land refills every OchreHinter.REBUILD_M, so the far mesh has to
+## hold up from that much nearer.
+static func lod_m(kind: String) -> float:
+	if not KINDS.has(kind):
+		return INF
+	var k: Array = KINDS[kind]
+	var big: float = maxf(maxf(float(k[0]), float(k[1])), float(k[2])) * (float(k[6]) if k.size() > 6 else 1.0)
+	return clampf(LOD_BASE_M + big * LOD_PER_M, LOD_BASE_M, LOD_MAX_M)
+
+
+static func _build(kind: String, b: KitMesh.Builder, r: bool) -> void:
 	match kind:
 		"shack_a": _shack(b, r, 4.2, 3.4, false)
 		"shack_b": _shack(b, r, 6.0, 3.6, true)
@@ -97,9 +140,6 @@ static func mesh(kind: String, tidy: bool) -> ArrayMesh:
 		"bathtub": _bathtub(b, r)
 		"wire": _wire(b, false)
 		"wire_down": _wire(b, true)
-	var m: ArrayMesh = _bake(b, state)
-	_cache[key] = m
-	return m
 
 
 ## The kit's materials go into the mesh (a MultiMesh has no per-surface overrides); "sand" is the
@@ -112,6 +152,8 @@ static func _bake(b: KitMesh.Builder, state: String) -> ArrayMesh:
 			m.surface_set_material(s, sand_mat())
 		elif m.surface_get_name(s) == "rock":
 			m.surface_set_material(s, rock_mat())
+		elif m.surface_get_name(s) == "rust_flat":
+			m.surface_set_material(s, rust_mat())
 		else:
 			m.surface_set_material(s, mi.get_surface_override_material(s))
 	mi.free()
@@ -125,10 +167,22 @@ static func sand_mat() -> StandardMaterial3D:
 		_sand_mat.uv1_triplanar = true
 		_sand_mat.uv1_world_triplanar = true
 		_sand_mat.uv1_scale = Vector3.ONE * 0.18
-		_sand_mat.albedo_color = Color(0.52, 0.41, 0.35)
+		_sand_mat.albedo_color = Color(0.38, 0.29, 0.25)  # a shade under the open ground, so a drift never glows against dirty sand
 		_sand_mat.roughness = 1.0
 		_sand_mat.metallic_specular = 0.1
 	return _sand_mat
+
+
+static func rust_mat() -> StandardMaterial3D:
+	if _rust_mat == null:
+		_rust_mat = StandardMaterial3D.new()
+		_rust_mat.albedo_texture = AssetLib.tex("rusty_metal_02", "diff")
+		_rust_mat.uv1_triplanar = true
+		_rust_mat.uv1_scale = Vector3.ONE * 0.6
+		_rust_mat.albedo_color = Color(0.45, 0.33, 0.28)
+		_rust_mat.roughness = 0.9
+		_rust_mat.metallic_specular = 0.15
+	return _rust_mat
 
 
 static func rock_mat() -> StandardMaterial3D:
@@ -418,28 +472,79 @@ static func _stores(b: KitMesh.Builder, r: bool) -> void:
 		b.box("paint:#3c5a78", Vector3(2.0, 0.03, 1.5), X(Vector3(-0.5, 0.92, 0.0), Vector3(3, 0, 2)), 0.01)  # a tarp over the crates
 
 
-## A bulldozer's blade and push arms, the rest of the machine long gone (or under the sand).
+## A bulldozer's blade on its push frame, the tractor long gone (or under the sand). 4.8 m wide
+## and 1.7 m high: the blade of a mine dozer, a little over twice Lumi's height. The curved
+## mouldboard is one plate (overlapping strakes), scoured to bare steel where the dirt ran; a
+## bolted cutting edge in three lengths with a corner bit at each end; a spill guard along the
+## top; box stiffeners, ribs and trunnion lugs on the back; two box push arms to their trunnion
+## caps, a diagonal brace on one and a tilt ram with its hoses on the other.
 static func _dozer_blade(b: KitMesh.Builder, r: bool) -> void:
-	# The curved mouldboard: slats round an arc, hollow side to the front.
-	for k: int in 7:
-		var a: float = deg_to_rad(-42.0 + 14.0 * k)
-		b.box(RIG, Vector3(4.7, 0.47, 0.09), X(Vector3(0, 1.0 + sin(a) * 1.25, 1.55 - cos(a) * 1.25), Vector3(-rad_to_deg(a), 0, 0)), 0.02)
-	b.box("steel", Vector3(4.8, 0.26, 0.1), X(Vector3(0, 0.1, 0.66), Vector3(-40, 0, 0)), 0.01)  # the cutting edge
-	for sx: float in [-2.3, 2.3]:
-		b.box(RIG, Vector3(0.1, 1.5, 0.75), X(Vector3(sx, 0.8, 0.3), Vector3(-14, 0, 0)), 0.02)  # end bits
-	for sx2: float in [-1.5, 0.0, 1.5]:
-		b.box(RIG, Vector3(0.12, 1.25, 0.3), X(Vector3(sx2, 0.85, -0.02), Vector3(-10, 0, 0)), 0.02)  # ribs on the back
-	b.box(RIG, Vector3(4.5, 0.16, 0.26), X(Vector3(0, 1.48, -0.1)), 0.03)
-	# Push arms run back and down into the ground; a tilt ram on one.
-	for sx3: float in [-1.7, 1.7]:
-		b.box(RIG, Vector3(0.26, 0.3, 2.3), X(Vector3(sx3, 0.34, -1.1), Vector3(-9, 0, 0)), 0.04)
-		b.cyl("dark_steel", 0.16, 0.34, X(Vector3(sx3 - 0.17, 0.5, -0.15), Vector3(0, 0, -90)), 0.03, 10)
-	b.rod("steel", Vector3(1.2, 1.3, -0.1), Vector3(1.6, 0.5, -1.3), 0.06, 8)
-	b.rod(RIG, Vector3(1.4, 0.9, -0.7), Vector3(1.6, 0.5, -1.3), 0.1, 8)
-	b.decal("num_0%d" % (1 + b.rng.randi() % 6), Vector2(0.7, 0.7), X(Vector3(-1.2, 0.95, -0.2), Vector3(-10, 180, 0)))
+	var rad: float = 1.3
+	var cy: float = 1.02
+	var cz: float = 1.6
+	var n: int = 5 if far else 11
+	var a0: float = -48.0
+	var a1: float = 46.0
+	var chord: float = 2.0 * rad * sin(deg_to_rad((a1 - a0) / n) * 0.5) + 0.03
+	for k: int in n:
+		var a: float = deg_to_rad(lerpf(a0, a1, (k + 0.5) / n))
+		# The lower third is worn bright, the band above it is half worn (primer showing).
+		var key: String = "paint:#5e5a54" if k * 3 < n else ("paint:#b9862a" if k * 2 < n else RIG)
+		b.box(key, Vector3(4.6, chord, 0.07), X(Vector3(0, cy + sin(a) * rad, cz - cos(a) * rad), Vector3(rad_to_deg(a), 0, 0)), 0.012)
+	# The cutting edge: three bolted lengths and two corner bits, proud of the plate.
+	var e_a: float = deg_to_rad(a0 - 2.0)
+	var e_y: float = cy + sin(e_a) * rad - 0.05
+	var e_z: float = cz - cos(e_a) * rad + 0.02
+	for i: int in 3:
+		var ex: float = (i - 1) * 1.36
+		b.box("paint:#77736b", Vector3(1.33, 0.3, 0.06), X(Vector3(ex, e_y, e_z), Vector3(a0 - 4.0, 0, 0)), 0.01)
+		for j: int in 3:
+			b.cyl("dark_steel", 0.035, 0.03, X(Vector3(ex + (j - 1) * 0.42, e_y + 0.07, e_z + 0.06), Vector3(90.0 + a0 - 4.0, 0, 0)), 0.005, 6)
+	for sx: float in [-1.0, 1.0]:
+		b.box("dark_steel", Vector3(0.36, 0.42, 0.08), X(Vector3(sx * 2.2, e_y + 0.04, e_z + 0.01), Vector3(a0 - 4.0, 0, sx * -8.0)), 0.012)
+		# End plates: the blade's side walls, a taller rear part and a nose that follows the curve.
+		b.box(RIG, Vector3(0.09, 1.55, 0.5), X(Vector3(sx * 2.33, 0.95, 0.42), Vector3(-6, 0, 0)), 0.02)
+		b.box(RIG, Vector3(0.09, 0.6, 0.34), X(Vector3(sx * 2.33, 0.42, 0.74), Vector3(-40, 0, 0)), 0.02)
+		b.box(RIG, Vector3(0.09, 0.42, 0.3), X(Vector3(sx * 2.33, 1.56, 0.66), Vector3(40, 0, 0)), 0.02)
+	# Spill guard along the top, and its gussets.
+	var t_a: float = deg_to_rad(a1)
+	var t_y: float = cy + sin(t_a) * rad
+	var t_z: float = cz - cos(t_a) * rad
+	b.box(RIG, Vector3(4.7, 0.2, 0.16), X(Vector3(0, t_y + 0.08, t_z - 0.04), Vector3(a1, 0, 0)), 0.03)
+	# The back: two box stiffeners, ribs between them, lugs for the arms and the rams.
+	b.box(RIG, Vector3(4.5, 0.22, 0.2), X(Vector3(0, 1.38, 0.21)), 0.03)
+	b.box(RIG, Vector3(4.5, 0.26, 0.22), X(Vector3(0, 0.55, 0.25)), 0.03)
+	for sx2: float in [-1.85, -0.62, 0.62, 1.85]:
+		b.box(RIG, Vector3(0.07, 0.72, 0.2), X(Vector3(sx2, 0.97, 0.18)), 0.015)
+	for sx3: float in [-1.0, 1.0]:
+		for off: float in [-0.14, 0.14]:
+			b.box(RIG, Vector3(0.05, 0.44, 0.36), X(Vector3(sx3 * 1.7 + off, 0.5, 0.06), Vector3(-10, 0, 0)), 0.015)   # push-arm lugs
+			b.box(RIG, Vector3(0.05, 0.3, 0.3), X(Vector3(sx3 * 0.62 + off * 0.8, 1.5, 0.08), Vector3(20, 0, 0)), 0.015)  # lift-ram ears
+		b.cyl("steel", 0.06, 0.4, X(Vector3(sx3 * 1.7 - 0.2, 0.5, 0.02), Vector3(0, 0, -90)), 0.01, 8)  # the arm's pin
+		b.cyl("steel", 0.05, 0.34, X(Vector3(sx3 * 0.62 - 0.17, 1.52, 0.02), Vector3(0, 0, -90)), 0.01, 8)
+		# Push arm: a box section running back and down to its trunnion cap.
+		b.box(RIG, Vector3(0.24, 0.32, 2.5), X(Vector3(sx3 * 1.7, 0.36, -1.22), Vector3(-6.5, 0, 0)), 0.04)
+		b.box("paint:#b9862a", Vector3(0.245, 0.1, 2.2), X(Vector3(sx3 * 1.7, 0.535, -1.2), Vector3(-6.5, 0, 0)), 0.01)  # the top face, scuffed by boots
+		b.cyl("dark_steel", 0.2, 0.3, X(Vector3(sx3 * 1.7 - 0.15, 0.24, -2.4), Vector3(0, 0, -90)), 0.03, 10)
+		b.cyl("steel", 0.09, 0.36, X(Vector3(sx3 * 1.7 - 0.18, 0.24, -2.4), Vector3(0, 0, -90)), 0.01, 8)
+	# One side: a fixed diagonal brace from the arm to the blade's top stiffener.
+	b.rod(RIG, Vector3(-1.7, 0.5, -1.5), Vector3(-1.15, 1.36, 0.1), 0.065, 8)
+	# The other: the tilt ram. Barrel, bright rod, gland, and two hoses sagging back along the arm.
+	b.rod("dark_steel", Vector3(1.7, 0.56, -1.6), Vector3(1.38, 1.02, -0.62), 0.095, 10)
+	b.rod("steel", Vector3(1.38, 1.02, -0.62), Vector3(1.15, 1.36, 0.1), 0.045, 8)
+	b.rod(RIG, Vector3(1.4, 0.99, -0.68), Vector3(1.36, 1.05, -0.56), 0.11, 10)
+	for h: int in 2:
+		var hx: float = 1.56 + 0.07 * h
+		b.tube("rubber", PackedVector3Array([Vector3(hx, 0.66, -1.5), Vector3(hx, 0.6, -1.9), Vector3(hx + 0.02, 0.52, -2.2), Vector3(hx + (0.25 if r else 0.0), 0.3 if r else 0.46, -2.5)]), 0.022, 6)
+	# A lift ram broke off at its ear on the ruined one: the stub of its rod is still pinned.
 	if r:
-		_drift(b, Vector3(0.4, 0, 1.4), Vector3(5.6, 0.9, 2.6), 5, 9)
-		_drift(b, Vector3(-0.8, 0, -1.6), Vector3(4.4, 0.6, 2.4), 0, 10)
+		b.rod("rusty", Vector3(-0.62, 1.52, 0.0), Vector3(-0.7, 1.75, -0.55), 0.04, 6)
+	b.decal("num_0%d" % (1 + b.rng.randi() % 6), Vector2(0.62, 0.62), X(Vector3(-1.22, 0.97, 0.1), Vector3(-4, 180, 0)))
+	b.decal("warn", Vector2(0.34, 0.34), X(Vector3(1.2, 0.98, 0.1), Vector3(-4, 180, 0)))
+	if r:
+		# Sand banked into one end of the blade and over one arm: the face and the edge still show.
+		_drift(b, Vector3(1.5, 0, 1.3), Vector3(3.4, 0.75, 2.4), 5, 9)
+		_drift(b, Vector3(-1.4, 0, -1.7), Vector3(3.2, 0.55, 2.4), 0, 10)
 	else:
 		_drift(b, Vector3(0.3, 0, 1.2), Vector3(4.0, 0.3, 1.6), 5, 9)
 
@@ -608,15 +713,47 @@ static func _drill_rig(b: KitMesh.Builder, r: bool) -> void:
 		_drift(b, Vector3(1.9, 0, 0.6), Vector3(2.4, 0.6, 3.4), 0, 8)
 
 
-## A haul truck's tyre, taller than Lumi, standing half in the sand.
-static func _tyre(b: KitMesh.Builder, _r: bool) -> void:
-	var t: Transform3D = X(Vector3(0, 1.0, 0), Vector3(90, 0, 0))
-	b.add("rubber", KitMesh.lathe(_circle(1.05, 0.55, 12, 1.0), 26), t)
-	for k: int in 40:
-		var a: float = TAU * k / 40.0
-		b.box("rubber", Vector3(0.1, 0.5, 0.07), t * X(Vector3(cos(a) * 1.59, 0.26 if k % 2 == 0 else -0.26, sin(a) * 1.59), Vector3(0, -rad_to_deg(a) + 90.0, 24.0 if k % 2 == 0 else -24.0)), 0.015)
-	b.add("rusty", KitMesh.bevel_cylinder(0.62, 0.5, 0.05, 16), t * X(Vector3(0, -0.25, 0)))
-	_drift(b, Vector3(0.2, 0, 0.1), Vector3(3.8, 0.5, 2.2), 0, 9)
+## A haul truck's tyre standing in the sand, 3.3 m across and 1.1 m wide: half again Lumi's
+## height above its hub. A real section (flat tread, square shoulders, bulged sidewalls, beads),
+## deep cross lugs that wrap onto the shoulders, a raised band on each sidewall, and the wheel
+## still in it: a dished steel rim with its lock ring, a hub plate with a ring of studs and the
+## hole you can see sky through.
+static func _tyre(b: KitMesh.Builder, r: bool) -> void:
+	var t: Transform3D = X(Vector3(0, 1.58, 0), Vector3(90, 0, 0))
+	var prof := PackedVector3Array([Vector3(1.6, 0, 1), Vector3(1.6, -0.4, 1), Vector3(1.52, -0.52, 1), Vector3(1.3, -0.56, 1), Vector3(1.02, -0.52, 1),
+		Vector3(0.84, -0.42, 1), Vector3(0.8, -0.3, 1), Vector3(0.86, 0, 1), Vector3(0.8, 0.3, 1), Vector3(0.84, 0.42, 1), Vector3(1.02, 0.52, 1),
+		Vector3(1.3, 0.56, 1), Vector3(1.52, 0.52, 1), Vector3(1.6, 0.4, 1), Vector3(1.6, 0, 1)])
+	b.add("rubber", KitMesh.lathe(prof, 12 if far else 28), t)
+	# Tread: lugs from the middle out to each shoulder, staggered side to side, raked like a rock tyre's.
+	var lugs: int = 0 if far else 18
+	for k: int in lugs * 2:
+		var side: float = -1.0 if k % 2 == 0 else 1.0
+		var a: float = TAU * (k * 0.5) / lugs
+		var at: Transform3D = t * X(Vector3(cos(a) * 1.615, side * 0.22, sin(a) * 1.615), Vector3(0, -rad_to_deg(a) + 90.0, side * 16.0))
+		b.box("rubber", Vector3(0.24, 0.46, 0.07), at, 0.0)
+		b.box("rubber", Vector3(0.24, 0.2, 0.07), t * X(Vector3(cos(a) * 1.565, side * 0.49, sin(a) * 1.565), Vector3(0, -rad_to_deg(a) + 90.0, side * 52.0)), 0.0)  # onto the shoulder
+	# Sidewalls: a raised band (where the maker's name was) and a scuff ring nearer the bead.
+	for sy: float in [-1.0, 1.0]:
+		b.add("rubber", KitMesh.lathe(PackedVector3Array([Vector3(1.36, sy * 0.555, 1), Vector3(1.36, sy * 0.585, 1), Vector3(1.2, sy * 0.585, 1), Vector3(1.2, sy * 0.545, 1)] if sy < 0.0 else [Vector3(1.2, 0.545, 1), Vector3(1.2, 0.585, 1), Vector3(1.36, 0.585, 1), Vector3(1.36, 0.555, 1)]), 10 if far else 24), t)
+	# The wheel: rim barrel, lock ring on the outer face, dished disc, hub plate with studs.
+	var rim: String = "rusty" if r else "paint:#c9c2ae"
+	b.add(rim, KitMesh.lathe(PackedVector3Array([Vector3(0.87, 0.44, 1), Vector3(0.9, 0.4, 1), Vector3(0.82, 0.36, 1), Vector3(0.8, -0.36, 1), Vector3(0.9, -0.4, 1), Vector3(0.87, -0.44, 1), Vector3(0.76, -0.4, 1), Vector3(0.74, 0.4, 1), Vector3(0.87, 0.44, 1)]), 10 if far else 28), t)
+	b.add("steel" if not r else "rusty", KitMesh.lathe(PackedVector3Array([Vector3(0.93, -0.43, 1), Vector3(0.93, -0.47, 1), Vector3(0.86, -0.47, 1), Vector3(0.86, -0.43, 1)]), 10 if far else 28), t)  # the lock ring
+	b.add(rim, KitMesh.lathe(PackedVector3Array([Vector3(0.76, -0.2, 1), Vector3(0.5, -0.06, 1), Vector3(0.34, -0.05, 1), Vector3(0.34, 0.0, 1), Vector3(0.5, -0.01, 1), Vector3(0.76, -0.14, 1)]), 10 if far else 24), t)  # the dished disc, open in the middle
+	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.5, -0.1, 1), Vector3(0.34, -0.1, 1), Vector3(0.34, -0.06, 1), Vector3(0.5, -0.06, 1)]), 8 if far else 20), t)  # hub plate
+	for k2: int in 0 if far else 12:
+		var a2: float = TAU * k2 / 12.0
+		b.cyl("steel" if not r else "rusty", 0.028, 0.07, t * X(Vector3(cos(a2) * 0.42, -0.16, sin(a2) * 0.42)), 0.006, 6)
+	# Hand holes in the disc read as dark ovals.
+	for k3: int in 0 if far else 5:
+		var a3: float = TAU * (k3 + 0.5) / 5.0
+		b.add("paint:#14110e", KitMesh.bevel_cylinder(0.075, 0.012, 0.003, 10), t * X(Vector3(cos(a3) * 0.63, -0.142, sin(a3) * 0.63), Vector3(-28.0 * 0.0, 0, 0)))
+	# A valve stem, and on the ruined one a gash in the sidewall with the cords showing.
+	b.rod("steel", t * Vector3(0.78, -0.3, 0.1), t * Vector3(0.7, -0.46, 0.1), 0.018, 6)
+	if r:
+		b.box("paint:#5a4028", Vector3(0.5, 0.012, 0.09), t * X(Vector3(-0.9, -0.553, 0.75), Vector3(0, 38, 3)), 0.002)
+		b.box("paint:#14110e", Vector3(0.56, 0.01, 0.14), t * X(Vector3(-0.9, -0.55, 0.75), Vector3(0, 38, 3)), 0.002)
+	_drift(b, Vector3(0.2, 0, 0.1), Vector3(4.2, 0.55 if r else 0.3, 2.4), 0, 9)
 
 
 ## A lattice power pylon, 17.5 m: four legs on concrete feet, two cross-arms with insulators, an
@@ -670,7 +807,7 @@ static func _corner(k: int, half: float, y: float) -> Vector3:
 static func _pylon_down(b: KitMesh.Builder, _r: bool) -> void:
 	for k: int in 4:
 		b.box("concrete", Vector3(0.6, 1.0, 0.6), X(_corner(k, 1.5, -0.2) + Vector3(0, 0, -6.0)), 0.04)
-		b.rod("rusty", _corner(k, 1.5, 0.0) + Vector3(0, 0, -6.0), _corner(k, 1.35, 1.2 + 0.3 * (k % 2)) + Vector3(0, 0, -5.8 + 0.5 * (k % 2)), 0.07, 5)
+		b.rod(DOWN_STEEL, _corner(k, 1.5, 0.0) + Vector3(0, 0, -6.0), _corner(k, 1.35, 1.2 + 0.3 * (k % 2)) + Vector3(0, 0, -5.8 + 0.5 * (k % 2)), 0.07, 5)
 	var t: Transform3D = X(Vector3(0, 0.75, -5.0), Vector3(84, 0, 6))
 	var lv_y: Array[float] = [1.4, 4.4, 7.4, 10.2, 12.6]
 	var lv_h: Array[float] = [1.25, 0.98, 0.74, 0.54, 0.4]
@@ -679,11 +816,11 @@ static func _pylon_down(b: KitMesh.Builder, _r: bool) -> void:
 		for f: int in 4:
 			var i0: int = order[f]
 			var i1: int = order[(f + 1) % 4]
-			b.rod("rusty", t * _corner(i0, lv_h[lv], lv_y[lv]), t * _corner(i0, lv_h[lv + 1], lv_y[lv + 1]), 0.07, 5)
-			b.rod("rusty", t * _corner(i0, lv_h[lv + 1], lv_y[lv + 1]), t * _corner(i1, lv_h[lv + 1], lv_y[lv + 1]), 0.035, 4)
-			b.rod("rusty", t * _corner(i0, lv_h[lv], lv_y[lv]), t * _corner(i1, lv_h[lv + 1], lv_y[lv + 1]), 0.03, 4)
+			b.rod(DOWN_STEEL, t * _corner(i0, lv_h[lv], lv_y[lv]), t * _corner(i0, lv_h[lv + 1], lv_y[lv + 1]), 0.07, 5)
+			b.rod(DOWN_STEEL, t * _corner(i0, lv_h[lv + 1], lv_y[lv + 1]), t * _corner(i1, lv_h[lv + 1], lv_y[lv + 1]), 0.035, 4)
+			b.rod(DOWN_STEEL, t * _corner(i0, lv_h[lv], lv_y[lv]), t * _corner(i1, lv_h[lv + 1], lv_y[lv + 1]), 0.03, 4)
 	for sx: float in [-1.0, 1.0]:
-		b.rod("rusty", t * Vector3(sx * 0.4, 12.4, 0), t * Vector3(sx * 3.4, 12.2, 0.3 * sx), 0.04, 4)
+		b.rod(DOWN_STEEL, t * Vector3(sx * 0.4, 12.4, 0), t * Vector3(sx * 3.4, 12.2, 0.3 * sx), 0.04, 4)
 		b.cyl("paint:#d8d2c4", 0.09, 0.7, t * X(Vector3(sx * 3.3, 11.6, 0)), 0.02, 8)
 	_drift(b, Vector3(0.5, 0, 2.5), Vector3(6.5, 1.0, 9.0), 10, 10)
 	_drift(b, Vector3(-0.6, 0, -3.0), Vector3(4.0, 0.7, 5.0), 0, 8)

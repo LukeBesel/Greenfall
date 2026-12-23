@@ -217,6 +217,35 @@ of the Hinterland. `--no-hinterland` turns it off.
 
 Numbers live at the top of the two scripts (`VIEW_M`, `ROAD_W`, `KINDS` …).
 
+Near and far (23 Dec, round 2):
+
+- Every prop kind has a **far mesh** (`OchreHinterProps.mesh_far`, built by `ochre_hinter_far.gd`):
+  the same build calls as the full mesh, but boxes are plain, thin sheets one quad, cylinders
+  prisms, thin rods and decals dropped, mounds and boulders melted onto a coarse grid; one
+  surface, one shared material, colour per vertex, at most `FAR_TRIS` (320) triangles. Full meshes
+  are 320 to 12,300 triangles. A thing further from the camera than `OchreHinterProps.lod_m(kind)`
+  (88 m for a marker to 190 m for a fallen pylon; `LOD_BASE_M`, `LOD_PER_M`, `LOD_MAX_M`) is drawn
+  as its far mesh, still batched in one MultiMesh per kind and look, without a shadow. The land
+  refills when Lumi or the camera has moved 40 m.
+- Measured in a rendered run (Low, 960x540, software GL), triangles of the land's props handed to
+  the renderer, full meshes only (`--ochre-land-no-far`) -> with far meshes:
+  at a camp from the play camera 189,898 -> 51,559; the same camp from 90 m up 187,622 -> 48,678;
+  a camp from 170 m away in the air 176,566 -> 12,730 (draw calls of the whole picture 126 -> 95).
+  The whole picture at a camp from the play camera is about 2 million triangles, nearly all of it
+  junk and ground, so the props were about a tenth of the picture and are now about a fortieth.
+- The dozer blade (4.8 m wide, 1.7 m high) and the haul tyre (3.3 m across) were rebuilt:
+  `_dozer_blade`, `_tyre` in `ochre_hinter_props.gd`.
+- Big junk wrecks: the junk field keeps its wrecks (cars, tree trunks, barriers) off its
+  `pile_clear` discs only, not off the junk keep-out, and one stood 0.2 m from a shack. The land
+  now hands the field the footprints round a hex as discs just before that hex's wreck is rolled
+  (`OchreHinter._wreck_clear`, from `ensure_decided`). The walk check counts wrecks within 0.4 m of
+  a solid thing at twelve places (145 wrecks, none against anything).
+
+More dev flags: `--ochre-land-no-far` (full meshes at any distance), and the tour prints
+`props handed to the renderer: N full (T triangles), M far (...)` and the picture's triangles
+and draw calls at every stop. `tools/ochre_land_preview.tscn` takes `--far` (back row: the far
+mesh), `--lumi` (Lumi beside each prop), `--swap`, `--yaw=DEG`, `--dist=M`.
+
 Dev flags (after `--`):
 
 | Flag | What it does |
@@ -227,7 +256,7 @@ Dev flags (after `--`):
 | `--ochre-land-tidy` | shows everything in its tidy look |
 | `--ochre-land-hide` | plans but draws nothing (for "before" pictures) |
 | `--ochre-land-sync` | plans on the main thread (timing) |
-| `--ochre-land-walk` | runs `tools/ochre_hinter_walk.gd`: checks the whole plan and flood-fills on foot round six places; prints `[ochre-walk] PASS` or `FAIL` |
+| `--ochre-land-walk` | runs `tools/ochre_hinter_walk.gd`: checks the whole plan and flood-fills on foot round twelve places (junk on blocked ground, wrecks against things); prints `[ochre-walk] PASS` or `FAIL` |
 
 `tools/ochre_land_preview.tscn` shows the props in a line without the planet.
 
@@ -243,10 +272,10 @@ What the player sees:
 |---|---|---|---|
 | 1 | `dome` | 0 to 5.5 | Spring Terraces, the Spring Dome behind the dry pool bed. The bed darkens from the middle out and beads with water. Lumi and Juno stand by the wall, watching. |
 | 2 | `well` | 5.5 to 11.5 | Low over the pool. Water wells up, fills it and leaves through the gap in the terrace walls. The gardens begin to green. |
-| 3 | `rim` | 11.5 to 17 | From a bench just under the rim: the water comes over the edge, falls down the first wall and runs on along the bench. |
-| 4 | `benches` | 17 to 22 | From across the pit: a thin bright stream down all nine benches. |
-| 5 | `pond` | 22 to 27.5 | The pit floor. The stream comes down the last two steps into the old pond, which fills and clears, the two suns on it. |
-| 6 | `green` | 27.5 to 33 | The wide bench. Green follows the water's edge, the wind pump begins to turn, the mirrors of Mirror Field catch the suns once, one after another. |
+| 3 | `rim` | 11.5 to 17 | From the air just off the first bench, the rim against the sky: the water is at the lip as the shot opens, falls as a narrow tongue that thickens into a sheet, wets the rock to both sides, raises a little spray at the foot and runs on along the bench. |
+| 4 | `benches` | 17 to 22 | Close, from below and to one side, the camera sinking with the water: it comes down three benches, fall by fall, the two suns glinting on the level runs. |
+| 5 | `pond` | 22 to 27.5 | The pit floor. The stream is already coming down the last two steps; the old pond clears in the first second (`pond_clear`) and goes on filling, the two suns on it. |
+| 6 | `green` | 27.5 to 33 | The wide bench. Green follows the water's edge, the wind pump begins to turn, the mirrors of Mirror Field catch the suns once, one soft glint running along the rows (drawn larger with distance so it reads from the pump). |
 | 7 | `air` | 33 to 39 | Ochre's pit from the air: a blue thread from the spring on the rim to the pond. Fade to black, then the game's own report. |
 
 ### Where it lives
@@ -256,7 +285,7 @@ What the player sees:
 | `data/planets/ochre/finish_shots.json` | Every number: shots, cameras, what happens when (`tracks`), sounds, the set's layout and light. The `_doc` at its top explains each field. |
 | `story/finish/ochre_finish.gd` | The film (`OchreFinish`). `OchreFinish.play(host, {"world": world}, done)` adds it under `host` and calls `done` when the game has the screen back. Built on `story/cine.gd` (black bars, pause, skip, hand-back of camera, HUD and controls). |
 | `story/finish/ochre_finish_set.gd` | The set (`OchreFinishSet`): a pit of its own in its own 3D world, shown under the bars. Built from Ochre's kit: `OchrePit`, the planet's terrain material, the `oasis` prefab, Bench Cut's wind pump, Mirror Field's mirrors, the game's Lumi and Juno. |
-| `story/finish/ochre_finish_*.gdshader` | The stream, its banks (damp, then green), the darkening pool bed, the mirrors' glint. |
+| `story/finish/ochre_finish_*.gdshader` | The stream (a fall starts thin and thickens, `full`), its banks (damp, wider and darker down a wall, then green), the spray at each fall's foot, the darkening pool bed, the mirrors' glint. |
 | `tools/ochre_finish_preview.tscn` | Plays the film without the globe. |
 | `tools/ochre_finish_stills.sh`, `tools/ochre_finish_render.sh`, `tools/ochre_finish_check.sh` | Pictures of single moments, the whole film as a contact sheet, and the "same world" check. |
 | `tests/test_ochre_finish.gd` | The shot table is whole; a skipped film hands the screen back. |
@@ -267,6 +296,8 @@ The film is not in the game world. It writes nothing to the save and moves nothi
 
 - **Timing, cameras, what happens when:** edit `data/planets/ochre/finish_shots.json`. A camera position is `[x, y, z]` in metres from a named place: x is to the right when looking down the stream, y is up, z is back up the slope. How far the water has come (`tracks.front`) is in metres along the stream or a place name (`crest`, `bench_top+40`). The film prints the real lengths when it starts: `[ochre-finish] set built: stream 439 m (crest 43, bench 242-393, pond 431)`.
 - **Sound:** `beds` are loops from the planets' own ambience (`wind_warm`, `water`), `sfx` are the game's sounds by name, `sting:first_sprout` is the music's own swell. No audio files were added.
+- **The falls:** the set finds every fall of the stream itself and prints where they land (`[ochre-finish] 11 falls: 65, 88, 110 ...`, metres along the stream); the `front` track uses those numbers to put the water at a lip when a shot opens. `place.fall_half` is the sheet's half width, `spray_wide` / `spray_high` the spray card.
+- **Mirror Field from the air:** the field is hidden when the camera is further than `mirrors.seen_m` (its lamp burnt a white patch into the air shot).
 - **Look of the set:** `place` (where the spring stands, the channel, the plants) and `light` (the suns, haze, exposure) in the same file.
 
 ### Seeing it
