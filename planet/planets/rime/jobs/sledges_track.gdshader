@@ -31,10 +31,10 @@ void fragment() {
 	float ends = smoothstep(0.0, 1.5, UV.y) * (1.0 - smoothstep(upto - 0.25, upto, UV.y));
 	if (runners) {
 		float off = abs(abs(UV.x) - 0.8);
-		float cut = 1.0 - smoothstep(0.07, 0.13, off);
+		float cut = 1.0 - smoothstep(0.045, 0.1, off);
 		// The snow pressed up beside each runner catches the light.
-		float lip = smoothstep(0.11, 0.16, off) * (1.0 - smoothstep(0.18, 0.3, off));
-		ALBEDO = mix(vec3(0.72, 0.8, 0.9), vec3(0.17, 0.25, 0.37), cut);
+		float lip = smoothstep(0.08, 0.13, off) * (1.0 - smoothstep(0.15, 0.27, off));
+		ALBEDO = mix(vec3(0.72, 0.8, 0.9), vec3(0.23, 0.32, 0.45), cut);
 		ALPHA = max(cut * (0.62 + 0.25 * n), lip * 0.4 * n) * ends;
 	} else {
 		float edge = 1.0 - smoothstep(1.15, 1.75, abs(UV.x) + (n - 0.5) * 0.7);

@@ -8,6 +8,8 @@ const DRUM_R: float = 0.62
 const DRUM_Y: float = 1.25
 const NOSE_Y: float = 0.42
 
+static var _clear: ShaderMaterial
+
 
 static func M(k: String) -> String:
 	return TideProps.m(null, k)
@@ -142,7 +144,7 @@ static func dock(h: Callable, flip: float) -> Node3D:
 	for k: int in 4:
 		var x: float = Lead.BAYS[k]
 		# Its number, a roller between two cheeks, two timber skids to stand on.
-		TideProps.box(b, o, bs, Vector3(x * flip, top + 1.12, Lead.ROLLER_Z - 0.08), Vector3(0.95, 0.72, 0.06), M("cream"), Vector3.ZERO, 0.02)
+		TideProps.box(b, o, bs, Vector3(x * flip, top + 1.12, Lead.ROLLER_Z - 0.08), Vector3(0.95, 0.72, 0.06), M("orange"), Vector3.ZERO, 0.02)
 		TideProps.decal(b, o, bs, Vector3(x * flip, top + 1.12, Lead.ROLLER_Z - 0.045), Vector3(0, 0, 1), 0.62, 0.62, "num_0%d" % (k + 1))
 		for sd: float in [-0.16, 0.16]:
 			TideProps.box(b, o, bs, Vector3(x * flip + sd, top, Lead.ROLLER_Z + 0.12), Vector3(0.06, 0.44, 0.42), M("steel"), Vector3.ZERO, 0.02)
@@ -168,8 +170,8 @@ static func beam_y(h: Callable) -> float:
 static func bay_lamp(lit: bool) -> MeshInstance3D:
 	var b: KitMesh.Builder = builder(931)
 	TideProps.pipe(b, Vector3.ZERO, Basis(), Vector3(0, 0, 0), Vector3(0, 0, 0.5), 0.035, M("dark"), 6)
-	TideProps.pipe(b, Vector3.ZERO, Basis(), Vector3(0, -0.02, 0.5), Vector3(0, 0.1, 0.5), 0.2, M("dark"), 14)
-	TideProps.pipe(b, Vector3.ZERO, Basis(), Vector3(0, -0.12, 0.5), Vector3(0, 0.0, 0.5), 0.13, M("lamp_warm") if lit else M("glass"), 12)
+	TideProps.pipe(b, Vector3.ZERO, Basis(), Vector3(0, -0.02, 0.5), Vector3(0, 0.1, 0.5), 0.24, M("dark"), 14)
+	TideProps.pipe(b, Vector3.ZERO, Basis(), Vector3(0, -0.12, 0.5), Vector3(0, 0.0, 0.5), 0.17, M("lamp_warm") if lit else M("glass"), 12)
 	return _mesh(b)
 
 
@@ -211,7 +213,10 @@ static func sledge(number: int, base: RimeHubSite, frozen: bool, trailer: bool) 
 				var size := Vector3(rng.randf_range(0.95, 1.0), rng.randf_range(0.93, 1.03), rng.randf_range(0.93, 1.0))
 				var turn: Basis = Basis(Vector3.UP, rng.randf_range(-0.035, 0.035)) * Basis.from_scale(size)
 				parts.append([cube, Transform3D(turn, Vector3(sd, 0.89 + layer * 0.64, -1.35 + i * 1.18))])
-	root.add_child(ice(parts, base._ice_mat("clear")))
+	if _clear == null:
+		_clear = ShaderMaterial.new()
+		_clear.shader = preload("res://planet/planets/rime/jobs/sledges_ice.gdshader")
+	root.add_child(ice(parts, _clear))
 	for z: float in [-0.95, 0.4]:
 		TideProps.box(b, o, bs, Vector3(0, 1.88, z), Vector3(1.86, 0.025, 0.1), M("dark"), Vector3.ZERO, 0.005)
 		for sd: float in [-1.0, 1.0]:
@@ -255,6 +260,16 @@ static func post(b: KitMesh.Builder, at: Vector3) -> void:
 	TideProps.pipe(b, at, Basis(), Vector3(0, 0.74, 0), Vector3(0, 0.84, 0), 0.255, M("cream"), 16)
 
 
+## A small warm light over the dock, once everything is home.
+static func dock_light() -> OmniLight3D:
+	var light := OmniLight3D.new()
+	light.light_color = KitMat.GLOW["warm"]
+	light.omni_range = 12.0
+	light.light_energy = 1.6
+	light.shadow_enabled = false
+	return light
+
+
 ## A thin pole with a small worn flag beside the old road.
 static func flag(b: KitMesh.Builder, at: Vector3, yaw: float) -> void:
 	var bs := Basis(Vector3.UP, yaw)
@@ -295,8 +310,8 @@ static func hook() -> MeshInstance3D:
 ## The cable: one bar a metre long, drawn as often as it takes (sledges.gd lays them end to end).
 static func cable(most: int) -> MultiMeshInstance3D:
 	var bar := CylinderMesh.new()
-	bar.top_radius = 0.038
-	bar.bottom_radius = 0.038
+	bar.top_radius = 0.028
+	bar.bottom_radius = 0.028
 	bar.height = 1.0
 	bar.radial_segments = 6
 	bar.rings = 1

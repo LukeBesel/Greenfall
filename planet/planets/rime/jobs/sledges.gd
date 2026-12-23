@@ -14,8 +14,8 @@ const CELL: float = 1.5  # the snow's heights over the yard, asked for once
 const GRID_FROM := Vector2(-39.0, -13.0)
 const GRID_N := Vector2i(53, 56)
 const FAR_M: float = 75.0  # no work with Lumi further off than this from the middle of the yard
-const LINK: float = 1.3  # of the loose cable
-const LINKS: int = 70
+const LINK: float = 1.0  # of the loose cable
+const LINKS: int = 95
 const BARS: int = 190
 const USE_M: float = 2.8
 const POST_Y: float = 0.62
@@ -33,6 +33,7 @@ var _trailer: Node3D
 var _bar: Node3D
 var _runners: Array = []  # by round: the two lines in the snow, or null
 var _lamps: Array[MeshInstance3D] = []
+var _light: OmniLight3D
 var _drum: Node3D
 var _arm: Node3D
 var _hook: Node3D
@@ -265,12 +266,14 @@ func _build_yard() -> void:
 	for p: Vector2 in Lead.POSTS:
 		Props.post(b, _snow(p))
 		TideProps.solid_cyl(_yard, _snow(p), Basis(), Vector3.ZERO, Vector3(0, 1.2, 0), 0.4)
+	var flags: Array[Vector2] = []
 	for k: int in range(1, 4):
 		var way: PackedVector2Array = ways[k]
 		for i: int in range(24, way.size() - 24, 16):
 			var side: float = 1.0 if (i / 16) % 2 else -1.0
 			var p: Vector2 = way[i] + (way[i + 1] - way[i]).orthogonal().normalized() * 2.5 * side
-			if _free_of_roads(p, ways):
+			if _free_of_roads(p, ways) and flags.all(func(o: Vector2) -> bool: return o.distance_to(p) > 5.0):
+				flags.append(p)
 				Props.flag(b, _snow(p), k * 0.9 + i * 0.13)
 	var shards: Array = []
 	for k: int in Lead.RIDGES.size():
@@ -313,7 +316,7 @@ func _build_loads() -> void:
 		if home:
 			_leave_runners(k)
 		var way: PackedVector2Array = Lead.path(k, _way_home(k) if home else Lead.ROADS[k])
-		_place(k, way, way.size() * Lead.STEP - Lead.HALF if home else Lead.start_s(k))
+		_place(k, way, Lead.length(way) - Lead.HALF if home else Lead.start_s(k))
 		var lamp := Node3D.new()
 		_yard.add_child(lamp)
 		lamp.position = Vector3(Lead.BAYS[k] * _flip, _top + 1.72, Lead.ROLLER_Z - 0.15)
@@ -417,6 +420,10 @@ func _dress() -> void:
 	for i: int in 4:
 		_lamps[i].visible = done(i)
 		(_lamps[i].get_parent().get_child(0) as Node3D).visible = not done(i)
+	if k < 0 and _light == null:
+		_light = Props.dock_light()
+		_yard.add_child(_light)
+		_light.position = Vector3(0, _top + 2.0, Lead.ROLLER_Z + 1.4)
 	_bar.visible = k != 3 or bool(state().get("coupled", false))
 	var now: int = k if k >= 0 else 3
 	_at_roller.position = _snow(Vector2(Lead.BAYS[now], -1.4))
@@ -490,7 +497,8 @@ func _use_nose() -> void:
 		return
 	state()["hook"] = "on"
 	_say("hook", "clunk", 1.3, _at_nose)
-	_links[-1] = _nose_at()
+	for i: int in 14:  # let go, the cable eases
+		_trail(_nose_at())
 	_draw_cable()
 
 
@@ -624,7 +632,7 @@ func _trail(end: Vector2) -> void:
 		if gap.length() > LINK:
 			_links[i] = _links[i + 1] + gap.normalized() * LINK
 		else:
-			_links[i] = _links[i].lerp((_links[i - 1] + _links[i + 1]) * 0.5, 0.06)
+			_links[i] = _links[i].lerp((_links[i - 1] + _links[i + 1]) * 0.5, 0.12)
 		for r: Vector3 in Lead.RIDGES:
 			var off := Vector2(_links[i].x - r.x, _links[i].y - r.y)
 			if off.length_squared() < r.z * r.z:
@@ -707,12 +715,12 @@ func _stuck() -> void:
 
 func _slide(delta: float, who: Node3D) -> void:
 	var k: int = _round()
-	var end: float = _way.size() * Lead.STEP - Lead.HALF
+	var end: float = Lead.length(_way) - Lead.HALF
 	var left: float = end - _s
 	_held_up = _is_before(_sledges[k], who) or (k == 3 and _is_before(_trailer, who))
-	var full: float = clampf(end / 9.0, 4.2, 7.0)
-	var want: float = 0.0 if _held_up else full * clampf(left / 5.0, 0.16, 1.0)
-	_v = 0.0 if _held_up else move_toward(_v, want, delta * (2.4 if want > _v else 5.0))
+	var full: float = clampf(end / 7.4, 4.2, 8.0)
+	var want: float = 0.0 if _held_up else full * clampf(left / 5.0, 0.24, 1.0)
+	_v = 0.0 if _held_up else move_toward(_v, want, delta * (2.8 if want > _v else 5.0))
 	_s = minf(_s + _v * delta, end)
 	_place(k, _way, _s)
 	((_runners[k] as MeshInstance3D).material_override as ShaderMaterial).set_shader_parameter("upto", _s + Lead.HALF - 0.6)
@@ -944,6 +952,8 @@ func stage_shots() -> Array:
 		{"name": "sledge", "set": _shot_hooked, "eye": eye.call(-8.5, 3.2, 22), "look": eye.call(-4.4, 0.7, 29)},
 		{"name": "pull", "set": _shot_pull, "eye": eye.call(8, 4.5, 23), "look": eye.call(-3, 0.5, 15), "wait": 0.1},
 		{"name": "stopped", "set": _shot_stopped, "eye": eye.call(3, 3.6, 19), "look": eye.call(-4, 0.7, 11), "wait": 0.1},
+		{"name": "strain", "set": _shot_strain, "eye": eye.call(27, 5.5, 30), "look": eye.call(13, 0.5, 26), "wait": 0.1},
+		{"name": "bend", "set": _shot_bend, "eye": eye.call(28, 5, 13), "look": eye.call(19, 0.6, 22), "wait": 0.05},
 		{"name": "field", "set": _shot_round.bind(1), "eye": eye.call(3, 26, -20), "look": eye.call(0, 0, 24)},
 		{"name": "post", "set": _shot_post, "eye": eye.call(28, 4.5, 14), "look": eye.call(17, 0.8, 23)},
 		{"name": "home", "set": _shot_round.bind(4), "eye": eye.call(9, 5, 17), "look": eye.call(-1, 0.6, 0)},
@@ -1012,6 +1022,7 @@ func _shot_round(n: int) -> void:
 	for c: Node in _yard.get_children():
 		c.free()
 	_sledges.clear()
+	_light = null
 	_lamps.clear()
 	_runners.clear()
 	_build_yard()
@@ -1020,6 +1031,36 @@ func _shot_round(n: int) -> void:
 	_reset_links()
 	_dress()
 	_draw_cable()
+
+
+## The cable tight across the ridge: no way through.
+func _shot_strain() -> void:
+	_shot_round(1)
+	_walk_to(Vector2(5.7, 0))
+	_use_roller()
+	_walk_to(Vector2(20, 30))
+	_walk_to(Vector2(18, 38))
+	_use_nose()
+	_walk_to(Vector2(21, 36))
+	_pull()
+	while _do != Do.SHAKE:
+		await get_tree().process_frame
+
+
+## The pair on its way round the post.
+func _shot_bend() -> void:
+	_shot_round(3)
+	_walk_to(Vector2(1.9, 0))
+	_use_roller()
+	_walk_to(Vector2(19, 17.5))
+	_use_post(1)
+	_walk_to(Vector2(7, 44))
+	_use_nose()
+	_couple()
+	_walk_to(Vector2(23.5, 27))
+	_pull()
+	while _do != Do.PULL or _s < 42.0:
+		await get_tree().process_frame
 
 
 func _shot_post() -> void:

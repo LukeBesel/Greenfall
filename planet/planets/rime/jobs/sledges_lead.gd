@@ -9,7 +9,7 @@ const BAY_IN_Z: float = 9.5  # from here a sledge runs straight into its place
 const HALF: float = 2.3  # half a sledge
 const WIDE: float = 1.2
 const COUPLED: float = 6.0  # from the front sledge of the pair to the one behind it
-const ROUND_POST: float = 2.0  # a sledge goes round a post this far out
+const ROUND_POST: float = 2.3  # a sledge goes round a post this far out
 const TRIM: float = 5.0  # how far before and after a bend it turns
 const STEP: float = 0.5
 
@@ -96,9 +96,13 @@ static func start_s(k: int) -> float:
 
 
 static func at_s(way: PackedVector2Array, s: float) -> Vector2:
-	var f: float = clampf(s / STEP, 0.0, way.size() - 1.001)
-	var i: int = int(f)
-	return way[i].lerp(way[i + 1], f - i)
+	var i: int = clampi(int(s / STEP), 0, way.size() - 2)
+	var part: float = STEP if i < way.size() - 2 else maxf(way[i].distance_to(way[i + 1]), 0.001)
+	return way[i].lerp(way[i + 1], clampf((s - i * STEP) / part, 0.0, 1.0))
+
+
+static func length(way: PackedVector2Array) -> float:
+	return (way.size() - 2) * STEP + way[-2].distance_to(way[-1])
 
 
 ## What stands in the sledge's way on this path: [x, z] of the first thing met and how far along it is
