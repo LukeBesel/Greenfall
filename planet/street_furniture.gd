@@ -32,6 +32,8 @@ var keep_r: float = 24.0   # no furniture this close to the yard centre (its mac
 var goal_r: float = 40.0   # no wrecks this close (the first hexes)
 var state: String = "broken"
 var obstacles: Array[Vector2] = []  # lamps, hydrants, boxes CityView put on the sidewalks
+var lights: Array[Dictionary] = []  # traffic lights {xf: the pole, -z over the junction, heads} (planet/bellford/street_wakes.gd)
+var benches: Array[Transform3D] = []  # the whole ones, +z to the road
 var bollards: Array[Vector2] = []  # regrowth only, to preserve seeded parking and furniture
 var prop_rects: Array[Rect2] = []   # junk keep-out (site-local)
 var counts: Dictionary = {}
@@ -49,6 +51,7 @@ var _boats: Dictionary = {}   # Moored and sunken boats keep their weathering as
 var _paint := SurfaceTool.new()
 var _paint_n: int = 0
 var _body: StaticBody3D
+var _shade: MultiMeshInstance3D
 var _meshes: Array[MeshInstance3D] = []
 
 
@@ -248,7 +251,7 @@ func _sidewalks() -> void:
 					_post_box(q, o)
 				elif r < 0.6 and int(b["type"]) != CityLayout.Block.BUILDINGS:
 					for k: int in 3:
-						_bollard(c + o * 13.0 + along * (t2 - 1.2 + k * 1.2))
+						_bollard(c + o * 13.0 + along * (t2 + (k - 1) * BOLLARD_STEP), c + o * 13.0 + along * (t2 + (k - 1) * 1.2))
 
 
 func _bus_stop(p: Vector2, o: Vector2) -> void:
@@ -335,6 +338,8 @@ func _bench(p: Vector2, o: Vector2, reserve_only: bool = false) -> void:
 		b.box("paint:#2c2e31", Vector3(0.05, 0.45, 0.45), xf * KitMesh.xf(Vector3(sx, 0.225, -0.08)), 0.01)
 		b.box("paint:#2c2e31", Vector3(0.05, 0.42, 0.05), xf * KitMesh.xf(Vector3(sx, 0.62, -0.3), Vector3(-12, 0, 0)), 0.01)
 	_collide(xf, Vector3(1.8, 0.85, 0.5))
+	if not broken:
+		benches.append(xf)
 	_count("benches")
 
 
@@ -470,12 +475,20 @@ func _post_box(p: Vector2, o: Vector2) -> void:
 	_count("post_boxes")
 
 
-func _bollard(p: Vector2) -> void:
-	if not _ok(p):
+## 1.2 m left exactly Lumi's own width between two: he wedged there, by Gantry Works' yard.
+const BOLLARD_STEP: float = 1.6
+
+
+## `reserved`: the spot before that was widened. It decides whether the dice are thrown, so every
+## street drawn after this one stays as it was.
+func _bollard(p: Vector2, reserved: Vector2 = p) -> void:
+	if not _ok(reserved):
 		return
 	var b: KitMesh.Builder = _builder(p)
 	var lean: Vector3 = Vector3(_rng.randf_range(-12, 12), 0, _rng.randf_range(-12, 12)) if _rng.randf() < 0.3 else Vector3.ZERO
 	var xf: Transform3D = _at(p, 0.0) * KitMesh.xf(Vector3.ZERO, lean)
+	if not _ok(p):
+		return
 	b.cyl("paint:#2a2c30", 0.09, 0.85, xf, 0.02, 10)
 	b.cyl("paint:yellow", 0.095, 0.1, xf * KitMesh.xf(Vector3(0, 0.62, 0)), 0.01, 10)
 	_collide(_at(p, 0.0), Vector3(0.2, 0.85, 0.2))
@@ -587,6 +600,7 @@ func _traffic_light(p: Vector2, ic: Vector2) -> void:
 	b.box("paint:#474b50", Vector3(0.16, 0.16, 0.21), xf * KitMesh.xf(joint), 0.02)
 	b.box("paint:#474b50", Vector3(0.19, 0.09, 0.21), hanging.translated_local(Vector3.UP * 0.49), 0.015)
 	b.rod("paint:#2c2e31", xf * Vector3(0, 3.79, 0), xf * Vector3(0, 4.44, -1.15), 0.04, 8)
+	lights.append({"xf": xf, "heads": [hanging, lower]})
 	for hx: Transform3D in [hanging, lower]:
 		b.box("paint:#2a2c30", Vector3(0.36, 0.95, 0.3), hx, 0.03)
 		var lens: Array[String] = ["trim:red", "trim:#ffb020", "trim:green"]
@@ -1013,6 +1027,21 @@ func _ship(shore: Array) -> void:
 
 # --- Flush ------------------------------------------------------------------------------------
 
+## Low only: the contact shade under benches, bins, posts and parked cars.
+func _lay_shade() -> void:
+	if is_instance_valid(_shade):
+		_shade.queue_free()
+	_shade = null
+	if GroundShade.wanted():
+		_shade = GroundShade.under([_body], 0.042)  # over the flush paving and its kerb
+		if _shade:
+			add_child(_shade)
+
+
+func _on_settings() -> void:
+	GroundShade.follow(_shade, _lay_shade)
+
+
 func _flush() -> void:
 	_parking.build(self, town_r)
 	_build_litter()
@@ -1046,9 +1075,8 @@ func _flush() -> void:
 		pm.visibility_range_end_margin = StreetDressing.VIS_MARGIN  # [v8bld]
 		pm.set_meta("no_collide", true)
 		add_child(pm)
-	if GroundShade.wanted():
-		var shade: MultiMeshInstance3D = GroundShade.under([_body], 0.042)  # over the flush paving and its kerb
-		if shade:
-			add_child(shade)
+	_lay_shade()
+	if not Settings.changed.is_connected(_on_settings):
+		Settings.changed.connect(_on_settings)
 	_b.clear()
 	_boats.clear()

@@ -25,6 +25,7 @@ var claimed: bool = false:  # being sucked into a depot
 ## radial (a point-gravity Area3D set up by the planet scene).
 static var planet_radius: float = 0.0
 
+var odd: OddBales  # what is odd about it (story/odd_bales.gd), or null; only looks and sounds
 var _visual: MeshInstance3D
 var _mat: ShaderMaterial
 var _shape: CollisionShape3D
@@ -128,6 +129,8 @@ func _ready() -> void:
 		if not sleeping:
 			_stir())
 	_spawn_time = Time.get_ticks_msec() / 1000.0
+	if info.has("odd"):
+		OddBales.dress(self)
 
 
 func _physics_process(delta: float) -> void:
@@ -296,7 +299,7 @@ func _on_body_entered(_body: Node) -> void:
 	var speed: float = linear_velocity.length()
 	if speed > 1.2:
 		_land_cooldown = 0.15
-		Audio.play("clunk", clampf(1.3 - size, 0.7, 1.2), linear_to_db(clampf(speed / 5.0, 0.15, 1.0)))
+		Audio.play("clunk", clampf(1.3 - size, 0.7, 1.2), linear_to_db(clampf(speed / 5.0, 0.15, 1.0)) - 8.0)
 		Vfx.burst("dust", global_position - Vector3(0, size * 0.45, 0), Color(0.6, 0.55, 0.5, 0.5), 0.6)
 
 
@@ -345,7 +348,7 @@ static func free_spot(space: PhysicsDirectSpaceState3D, from: Vector3, fwd: Vect
 
 ## Unit block. Keep the folds in face space so the contents stay put as
 ## the bale turns or squashes. The eight steps land on all three straps.
-static func bale_mesh() -> ArrayMesh:
+static func bale_mesh(corner: float = 0.056) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	const N := 8
@@ -360,7 +363,7 @@ static func bale_mesh() -> ArrayMesh:
 				var p := normal * 0.5 + u * (uv.x - 0.5) + v * (uv.y - 0.5)
 				st.set_uv(uv)
 				st.set_uv2(Vector2(face, 0))
-				st.add_vertex(_bale_point(p))
+				st.add_vertex(_bale_point(p, corner))
 				if i > 0 and j > 0:
 					var c := face * (N + 1) * (N + 1) + j * (N + 1) + i
 					for idx: int in [c - N - 2, c - N - 1, c, c - N - 2, c, c - 1]:
@@ -370,14 +373,14 @@ static func bale_mesh() -> ArrayMesh:
 	return st.commit()
 
 
-static func _bale_point(p: Vector3) -> Vector3:
+static func _bale_point(p: Vector3, corner: float = 0.056) -> Vector3:
 	# Slightly crushed corners, compressed directly below the bands.
-	var core := p.clampf(-0.444, 0.444)
+	var core := p.clampf(corner - 0.5, 0.5 - corner)
 	var roll := (p - core).normalized()
 	var free := smoothstep(0.0, 0.1, minf(absf(absf(p.x) - 0.25), absf(p.z)))
 	var dent := fposmod(sin(p.dot(Vector3(12.9898, 78.233, 37.719))) * 43758.5453, 1.0)
 	var relief := (0.003 + 0.016 * (dent - 0.22)) * free if p.y > -0.499 else 0.0
-	return core + roll * (0.056 + relief)
+	return core + roll * (corner + relief)
 
 
 ## Each galvanised band folds over the compressed corners. A narrow worn
@@ -438,6 +441,8 @@ func set_carried(on: bool) -> void:
 	if not on:
 		sleeping = false
 		_unstick_frames = 2  # [world2] put down inside a slab or a heap: lift it out
+	if odd:
+		odd.handled(on)
 
 
 func to_dict() -> Dictionary:
@@ -459,11 +464,14 @@ static func saved_info(source: Dictionary) -> Dictionary:
 	var cols: Array = []
 	for c: Color in source.get("colors", []):
 		cols.append(c.to_html())
-	return {
+	var out: Dictionary = {
 		"pure": source.get("pure", false), "perfect": source.get("perfect", false),
 		"lumpy": source.get("lumpy", false), "fill": source.get("fill", 1.0), "colors": cols,
 		"dominant": str(source.get("dominant", "")), "volume": float(source.get("volume", 0.0)),
 	}
+	if source.has("odd"):  # a few of Lumi's own (story/odd_bales.gd)
+		out["odd"] = str(source["odd"])
+	return out
 
 
 static func restored_info(d: Dictionary) -> Dictionary:
@@ -478,6 +486,8 @@ static func restored_info(d: Dictionary) -> Dictionary:
 	# Only when saved: pre-fix saves fall back to fill * 12 in the recycler (0.0 would pay nothing).
 	if d.has("volume") and float(d["volume"]) > 0.0:
 		info_d["volume"] = float(d["volume"])
+	if d.has("odd"):
+		info_d["odd"] = str(d["odd"])
 	return info_d
 
 

@@ -355,7 +355,7 @@ static func _blade(st: SurfaceTool, base: Vector3, out: Vector3, h: float, w: fl
 		right = centre + offset
 
 
-## Two or three stems with flat, five-petal heads (painted red: the shader picks the colour) and a
+## Three stems with small cupped heads (painted red: the shader picks the colour) and a
 ## few leaves at the base.
 static func _flower_mesh() -> ArrayMesh:
 	var st := SurfaceTool.new()
@@ -370,17 +370,30 @@ static func _flower_mesh() -> ArrayMesh:
 		var lean: float = rng.randf_range(0.05, 0.18)
 		_blade(st, base, out, h, 0.018, lean, Color.BLACK)
 		var top: Vector3 = base + out * lean + Vector3(0.0, h, 0.0)
-		var r: float = rng.randf_range(0.2, 0.27)
+		var r: float = rng.randf_range(0.115, 0.15)
 		var tilt: Basis = Basis(out.cross(Vector3.UP).normalized(), -0.35)
-		for k: int in 5:
-			var pa: float = TAU * k / 5.0
-			var c0: Vector3 = top
-			var c1: Vector3 = top + tilt * (Vector3(cos(pa - 0.42), 0.0, sin(pa - 0.42)) * r * 0.55)
-			var c2: Vector3 = top + tilt * (Vector3(cos(pa), 0.05, sin(pa)) * r)
-			var c3: Vector3 = top + tilt * (Vector3(cos(pa + 0.42), 0.0, sin(pa + 0.42)) * r * 0.55)
-			for v: Vector3 in [c0, c1, c2, c0, c2, c3]:
+		# Eight blunt petals in a shallow cup, each turned a little on its own axis so they catch the
+		# light differently, round a raised dark eye (leaf colour).
+		for k: int in 8:
+			var pa: float = TAU * k / 8.0 + rng.randf_range(-0.08, 0.08)
+			var len_k: float = r * rng.randf_range(0.86, 1.0)
+			var roll: float = rng.randf_range(0.05, 0.16)
+			var at := func(along: float, across: float, up: float) -> Vector3:
+				return top + tilt * (Vector3(cos(pa + across), up + across * roll * 2.0, sin(pa + across)) * len_k * along)
+			var root: Vector3 = at.call(0.16, 0.0, 0.0)
+			var wl: Vector3 = at.call(0.66, -0.31, 0.2)
+			var wr: Vector3 = at.call(0.66, 0.31, 0.2)
+			var tl: Vector3 = at.call(0.99, -0.13, 0.1)
+			var tr: Vector3 = at.call(0.99, 0.13, 0.1)
+			for v: Vector3 in [root, wl, wr, wl, tl, wr, wr, tl, tr]:
 				st.set_color(Color.RED)
-				st.add_vertex(v + Vector3(0.0, 0.01, 0.0))
+				st.add_vertex(v)
+		for k: int in 5:
+			var e0: float = TAU * k / 5.0
+			var e1: float = TAU * (k + 1) / 5.0
+			for v: Vector3 in [Vector3(0.0, 0.2, 0.0), Vector3(cos(e0) * 0.25, 0.06, sin(e0) * 0.25), Vector3(cos(e1) * 0.25, 0.06, sin(e1) * 0.25)]:
+				st.set_color(Color.BLACK)
+				st.add_vertex(top + tilt * (v * r))
 	for l: int in 4:
 		var a2: float = TAU * l / 4.0 + 0.4
 		_blade(st, Vector3.ZERO, Vector3(cos(a2), 0.0, sin(a2)), 0.35, 0.05, 0.25, Color.BLACK)

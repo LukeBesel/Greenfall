@@ -15,6 +15,14 @@ static func wanted() -> bool:
 	return Settings.quality == Settings.Quality.LOW
 
 
+## A yard's or a town's shade after a settings change: built when Low was picked, gone when it was left.
+## `build`: func() -> void, lays it or takes it away.
+static func follow(have: Variant, build: Callable) -> void:
+	var there: bool = is_instance_valid(have) and not (have as Node).is_queued_for_deletion()
+	if there != wanted():
+		build.call()
+
+
 ## The shade under every collider of `bodies` that stands on the ground, or null. `y`: height of the
 ## ground they stand on, in the parent's own metres.
 static func under(bodies: Array[Node], y: float) -> MultiMeshInstance3D:

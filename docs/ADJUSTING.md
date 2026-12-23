@@ -32,6 +32,7 @@ command). The whole way to a built hall: `--fresh --orbit --no-intro --open-plan
 | To change | Where |
 |---|---|
 | Which bases have a TV, how far from the pad, which vision it shows | `slots` in `data/planets/<id>/visions.json` (Verdance: `data/visions.json`, which also explains every key) |
+| Ground near a base where no TV may stand | `free` in that slot: boxes `[x, z, x, z]` in metres, in the base's own frame. A TV already placed in a save stays where it is |
 | A vision's name, text and WREN's line | `visions` in the same file |
 | What is seen and heard | `story/visions/<scene>.gd`, one file each: `make()`, `files()`, `BEDS`, `bed()`. Verdance's are in `story/vision_scenes.gd` |
 | A new vision | An entry in `visions`, a slot for it, and its scene file. The Codex, the Museums and the counts follow |
@@ -462,6 +463,10 @@ Other probes: `--feel=sweep [--feel-baler] [--feel-sweep-s=60]` (the scoop's rhy
 --feel-out=/abs/x.png` (a 1 m map of a town), `--feel=camshot` and `--feel=cam --feel-out=PREFIX` in a rendered run (stills and
 frame bursts from the play camera). All listed at the top of tools/feel_probe.gd.
 
+## Odd finds and odd bales
+
+`data/odd_finds.json`. While Lumi scoops, something odd turns up now and then: the first after `first_s` seconds of play, the next after `gap_s` seconds of real scooping (time between two pieces counts up to `work_gap_s`), each once per game. A new one is a line in `finds` (its `line`, and `at` for a fixed place in the order; without `at` it is shuffled) and a builder of the same name in `story/odd_props.gd`; the crate has 24 places, so more needs a fifth board (`OddProps.ROW`, `place()`). The crate stands at `OddFinds.SPOT`. `bales.every` is how many of Lumi's own bales go by between two odd ones. Neither changes a price, a count or a weight. What is painted on things goes in `painted.words` too, so that it is translated. Run `tools/scene_freezes/find_audit.tscn` after adding a model.
+
 ## Lumi's hop (v11jump)
 `data/patch.json` `jump` holds the hop (Space, or A on a controller; rebindable in Settings > Controls as "Jump").
 - `height_m` (0.6): how high a held hop lifts him. He gets onto things up to about `height_m` + 0.25 m high, because his body rides 0.25 m off the ground: bales, kerbs, benches, low crates. Not onto the workbench (0.95 m), bins, fences (1.8 m) or walls, and never onto or over a junk heap (heaps stop him at any height, so he still scoops them from the edge).
@@ -499,6 +504,14 @@ After changing `height_m`, rerun `godot --headless --path . -- --fresh --orbit -
 `data/start_area.json` controls the start area round Verdance's Landing Yard. `radius_m` (50) is how far from the yard centre hexes hold only junk Lumi lifts with the starter scoop and no big thing stands (no wreck, drum, barrel, crate stack or landfill debris); `junk_look` is the list of words in prop names the audit treats as junk-looking. `leftover_from` (0.8) is how cleaned a hex must be before leftover pieces that are hidden (under or inside something) or out of reach stop counting and the hex clears; `heal_from` (0.9) is how cleaned a saved start-area hex must be to heal once on load; `greenhouse_half` is the First Seed greenhouse's junk-free ground (half x, z in metres).
 Check a change with `godot --headless --path . -- --fresh --orbit --no-intro --hex-audit --hex-audit-quit` (exit 1 lists stuck hexes and big things; add `--seed=N` for other seeds, `--hex-audit-hubs` for the other hubs, `--hex-audit-all` for every hex). Test: `tests/test_hex_leftovers.gd`.
 
+## The street wakes up
+
+Seven small one-time moments while Bellford's west bank is cleaned, in `data/street_wakes.json`: `at` = due from this many
+clean west blocks on (the half, 25, has its own find). A due moment waits for a block cleaned within `near_m` of Lumi, then
+has `open_s` seconds to find a fitting spot in his view, `reach_m` away from him (`far_m`: a nearer limit for the small ones); `gap_s` is the least time between two.
+`line_s`: when in the scene its one line may come. None is needed for anything; a save already past the bank gets none.
+Scenes: `planet/bellford/street_scene.gd`; choosing, saving (`flags.street_wakes`) and the closed shops: `street_wakes.gd`.
+
 ## Which planets are open in this release (v7play)
 
 `data/homeward.json`: each planet's `"open"` is the switch (missing = open). Today only Verdance is open: Ochre, Tidewell, Rime and Anvil have `"open": false` because their round worlds are not built yet. A closed planet still shows on the solar-system map, with `closed.map_line` ("Coming in a future update") instead of a Launch button; the goals in `closed.hide_goals` (fly to another planet, restore more planets, the Mk VI/VII and the ending) leave the goal chain, and `closed.hide_achievements` leave the Codex, while the next planet is closed. `closed.hide_builds` (the Telescope) leaves the workbench too. While the next planet is closed the game ends on this one (owner, 8 Dec: one planet; `Homeward.ends_here`): the planet's leave gate (Verdance: six stations awake) opens no system map, sells no drive and plays no exit beat. WREN says `closed.home_line` once, the card shows `closed.home_step` ("Go home") with the beam on the home base's signal tower (the rocket, from a far base), and with Lumi within `HomewardDirector.HOME_R` metres of it the finale plays (`story/bloom_finale.gd`, its `LINES`), then the credits, then the end card once per save (`closed.card`: title, line, hint; `ui/to_be_continued.gd`). After it: free play. Tech from a closed planet caps nothing and the research that needs it is left out of the tree. Play it: `--fresh --orbit --no-intro --walk-travel --walk-travel-ending`.
@@ -529,6 +542,13 @@ The ring, hood, post and stalk that hold it are a model (`assets/yard/signs.glb`
 `tools/yard_build/machines/signs.py`; `MachineArt.dress` hangs it under every sign and scales it
 to `size`). Look: `res://tools/yard_lineup.tscn -- --shots=signs,signs_close,signs_other,signs_far`.
 
+**Machines with character: `data/machine_moods.json`** (story/machine_moods.gd). How many loads, sales and
+bench visits lie between two reactions (`loads_gap`, `sales_gap`, `visits_gap`: [least, most]), how long
+between two knocks in a Bot Bay that is building (`knock_gap_s`) and how often one of them is the claw
+(`claw_every`), how near Lumi must be (`see_m`, `pass_m`) and how loud they are (`volume_db`). The burp of the
+first load, the first bale's needle and the first drawer play once a game (`flags.machine_moods.done`). What
+Lumi and Juno say about them is in `data/banter.json`. Nothing here touches pay, prices or timing.
+
 **Hub landmarks: `data/landmarks.json`.** Which hub has which landmark stays in
 `data/planets.json` (`hubs[].landmark.kind`, see "Hubs" above). This file is how each kind looks.
 
@@ -551,6 +571,15 @@ turning). Check the numbers with `godot --headless --path . res://tools/machine_
 (triangles, draw calls and build time per model), and look at them with
 `res://tools/yard_lineup.tscn -- --shots=v6 --lm-state=broken|repaired|restored --out=screenshots/yard/v6`
 (rendered; one picture per machine and landmark).
+
+## The walk to the second base: who stands by the road
+
+`data/road_folk.json` (code `planet/sites/road_folk.gd`, looks `planet/sites/road_folk_props.gd`): the gnome, the scarecrow, the
+telephone, the trolley, the three signs and the wind-up robot beside the road to Garden Row. `at` is each one's share of the way,
+`side` its metres from the middle of the road (keep it between 3 and 5.2: past the asphalt, inside the strip kept clear of heaps).
+`say` / `take` / `home` are bubbles as in `data/banter.json`, said once a game and only while play is free. Also there: how far and
+fast the trolley rolls (`roll_m`, `speed`), when the telephone rings and stops (`ring_m`, `hush_m`, `again_m`) and how fast the
+robot walks (`speed`; `away_speed` and `away_max_m` while nobody is near). The state is `GameState.flags.road_folk`.
 
 ## A new planet (v7planet)
 
@@ -690,6 +719,10 @@ look the same on Forward+ and Compatibility. The planet seen from space is
 `art/shaders/space_atmosphere.gdshader`. On the planet the film darkens the picture a little and
 dusts the sky (`SkyDirector.film_dust`), easing back to the game's own look over the hand-off.
 
+## The duck convoy
+
+`data/ducks.json` has when it opens (`from_clean`, or all main bases awake), the free play between two sights (`first_s`, `other_base_s` at a base that has had none, `same_base_s`), how far from Lumi they stand (`near_m`), the order, every line, the size and speed of the convoy (`convoy`, `convoy_mps`; Lumi's count in `chats.count` must match) and what the last one pays (`reward_cubes`). What each sight looks like is in `story/duck_props.gd`. `[ducks] no spot here` in the log says why no ground suited.
+
 ## Treasures and hidden CDs (treasures)
 
 Each world has one person's things to find, next to the silly curiosities (`data/eggs.json`). They live in
@@ -727,3 +760,12 @@ res://tools/treasure_preview.tscn -- --out=/abs/prefix --found=2 [--planets=rime
 In the game, `--treasure-at=ID --treasure-use=S` puts Lumi by a find and presses E at S s. ID is like `tin_rocket` or
 `cd:clean_sweep`. Add `--orbit-hop=SITE` or `--orbit-planet=ochre` for finds elsewhere. Checks: `tests/test_treasures.gd`
 and the real-input walk `--walk-treasures` (in tools/check_exit.sh).
+
+## Town evenings (the parties of finished towns)
+
+`data/town_evenings.json`: when all the land of a Verdance base is clean its crew waits by the landmark with a small party (once
+per town, for as long as it takes), and at `half_at` (0.5) a washing line goes up by the pad. `cubes` is what a party pays (keep it
+at a curiosity's level), `robots` how many stand there at each quality preset, `dance_s` the length, `use_m` the E range, `music_db`
+the music box, `flags` the bunting's colours. Each town in `towns` (by hub id) has its `layout` (`arc`, `queue`, `ring`), its food
+(`table`), own prop (`extra`), what the robots wear (`hats`), the washing (`line`) and its words; the models are in
+`story/town_evening_props.gd`. The spots are chosen once and saved in `flags.town_evenings`. Checks: `tests/test_fun_parties.gd`.

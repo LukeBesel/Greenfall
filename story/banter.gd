@@ -22,6 +22,7 @@ const FRESH: Dictionary = {"junk": 8.0, "cleaned": 20.0, "bale": 15.0, "egg": 90
 const FRESH_S: float = 60.0
 ## A moment counts as heard once its last line has been up this long.
 const HEARD_S: float = 0.8
+const ASIDE_S: float = 1.6
 
 var world: Node
 var bubble: ThoughtBubble
@@ -41,6 +42,7 @@ var _cut_id: String = ""
 var _hop_n: int = 0
 var _in_air: bool = false
 var _flying: bool = false
+var _aside: bool = false  # the moment on screen came by at_once()
 
 
 static func cfg() -> Dictionary:
@@ -62,6 +64,7 @@ static func attach(p_world: Node) -> Banter:
 
 
 func _ready() -> void:
+	add_to_group("banter")
 	rng.randomize()
 	bubble = ThoughtBubble.new()
 	add_child(bubble)
@@ -169,7 +172,7 @@ func pick(due: bool) -> Dictionary:
 	var left: int = 0
 	for m: Dictionary in moments():
 		var again: bool = not m.get("react", false)
-		if m["id"] in seen:
+		if m["id"] in seen or m.get("aside", false):
 			continue
 		left += 1 if again else 0
 		if first and not m.get("first", false):
@@ -194,7 +197,17 @@ static func _by_id(id: String) -> Dictionary:
 
 ## Play is free: no screen, film, flight, event, story step or lesson has the player.
 func play_free() -> bool:
-	if world == null or Loader.active or not Settings.companion_chats or not Settings.subtitles_enabled:
+	return Settings.companion_chats and Settings.subtitles_enabled and hands_free()
+
+
+## The same without the chat settings: a small thing may happen in the street (StreetWakes).
+func scene_free() -> bool:
+	return hands_free()
+
+
+## The same, whether or not the player wants to read small talk (story/odd_finds.gd).
+func hands_free() -> bool:
+	if world == null or Loader.active:
 		return false
 	var lumi := _lumi()
 	if lumi == null or lumi.cine_hold or not lumi.is_visible_in_tree() or lumi.thermal.needs_gauge():
@@ -208,7 +221,7 @@ func play_free() -> bool:
 	if events and (not events.active.is_empty() or events._quiet_step()):
 		return false
 	var tutorial := world.get("tutorial") as Tutorial
-	if tutorial and not tutorial.done():
+	if tutorial and not tutorial.done() and not _aside:  # an aside stands beside the lesson and never holds it up
 		return false
 	var wren := world.get("wren") as Wren
 	if wren and wren.queued() > 0:
@@ -278,8 +291,57 @@ func play(m: Dictionary) -> void:
 	playing = m
 	print("[banter] %s at %.0f s" % [m["id"], float(st()["t"])])
 	beat = -1
-	Subtitles.chat_up = true
+	Subtitles.chat_up = not _aside
 	_next_beat()
+
+
+## One thought about what has just happened in front of Lumi, even during the restart lesson. It plays
+## once a game, only while nothing is on the message bar nor due within ASIDE_S, and ends the moment
+## something comes up there: it holds back no notice. It leaves the clock of the other moments alone.
+func at_once(id: String) -> bool:
+	var m := _by_id(id)
+	if m.is_empty() or not playing.is_empty() or id in (st()["seen"] as Array):
+		return false
+	_aside = true
+	if play_free() and _bar_free(ASIDE_S):
+		(st()["seen"] as Array).append(id)
+		play(m)
+	else:
+		_aside = false
+	return _aside
+
+
+## Nothing is up, and what waits in line stays there for `secs` more by the bar's own pace.
+func _bar_free(secs: float) -> bool:
+	var bar := Subtitles.current
+	if not is_instance_valid(bar) or not bar._cur.is_empty():
+		return false
+	return bar._queue.is_empty() or Subtitles.pace_wait(bar._queue[0], bar._starts, bar._last_hint, bar._clock) >= secs
+## One thought of Lumi's about something odd in his hands (story/odd_finds.gd, story/odd_bales.gd). It is no
+## small talk: nothing is ticked off, the next chat only waits a little. False: not now.
+func say(line: String) -> bool:
+	var bar := Subtitles.current
+	if not playing.is_empty() or not play_free() or not is_instance_valid(bar) or bar.needs_bar():
+		return false
+	play({"id": "odd", "guest": true, "beats": [{"lumi": line}]})
+	return true
+
+
+## This moment has had its day (a later joke builds on it).
+static func mark_seen(id: String) -> void:
+	var seen: Array = st()["seen"]
+	if not id in seen:
+		seen.push_front(id)
+
+
+## One line of theirs about something in the world (StreetWakes): {id, beats}. False while anybody
+## speaks or play is not free. It counts as talk, so the next chat keeps its distance, but not as heard.
+func aside(m: Dictionary) -> bool:
+	var bar := Subtitles.current
+	if not playing.is_empty() or not is_instance_valid(bar) or not bar.story_toast_ready() or not play_free():
+		return false
+	play(m.merged({"aside": true}))
+	return true
 
 
 func _next_beat() -> void:
@@ -309,7 +371,7 @@ static func read_s(text: String) -> float:
 func _play(delta: float) -> void:
 	st()["t"] = float(st()["t"]) + delta
 	var bar := Subtitles.current
-	if not play_free() or not is_instance_valid(bar) or bar.needs_bar():
+	if not play_free() or not is_instance_valid(bar) or (not _bar_free(0.0) if _aside else bar.needs_bar()):
 		stop()
 		return
 	_shown += delta
@@ -329,11 +391,27 @@ func stop() -> void:
 		bubble.hide_line()
 	if playing.is_empty():
 		return
+	if _aside:
+		_aside = false
+		playing = {}
+		return
 	var id: String = playing["id"]
 	var s := st()
+	if playing.has("guest"):
+		var soon: float = float(s["t"]) + float(cfg().get("retry_s", 90.0))
+		s["next"] = maxf(float(s["next"]), soon)
+		s["last"] = maxf(float(s.get("last", 0.0)), soon - float(cfg().get("react_gap_s", 360.0)))
+		playing = {}
+		_quiet = 0.0
+		return
 	var told: bool = beat == (playing["beats"] as Array).size() - 1 and _shown >= HEARD_S
+	var by_the_way: bool = playing.has("aside")
 	playing = {}
 	_quiet = 0.0
+	if by_the_way:
+		s["last"] = maxf(float(s.get("last", 0.0)), float(s["t"]) - float(cfg().get("react_gap_s", 360.0)) + float(cfg().get("retry_s", 90.0)))
+		s["next"] = maxf(float(s["next"]), float(s["t"]) + float(cfg().get("retry_s", 90.0)))
+		return
 	if told or _cut_id == id:
 		if not id in (s["seen"] as Array):
 			(s["seen"] as Array).append(id)

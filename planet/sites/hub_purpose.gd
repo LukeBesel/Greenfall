@@ -24,7 +24,6 @@ const LANDMARK_REACH_M: float = 11.0  # how near the landmark's foot E wakes it
 const LANDMARK_KEEP_M: float = 5.0  # this near, a wake that can be paid keeps E from a bale
 const GOLD := Color(1.0, 0.82, 0.42)
 const TEAL := Color(0.47, 0.86, 0.78)
-const CREAM := Color(0.98, 0.93, 0.8)
 
 var sites: OrbitSites
 var so: SliceOrbit
@@ -253,7 +252,7 @@ func steps(i: int) -> Array:
 				d["have"] = 1 if FarYard.is_built(i, str(d["id"])) else 0
 			"robot":  # this base's own robots, built at its Bot Bay
 				d["need"] = int(s.get("count", 1))
-				d["have"] = int(crew_summary(i).get("robots", 0))
+				d["have"] = robots_at(i)
 				d["kind"] = _asked_kind(s)
 				if d["kind"] != "":
 					d["have"] = _of_kind(i, str(d["kind"]))
@@ -410,12 +409,14 @@ func wake(i: int, free: bool = false) -> bool:
 	var tl: String = HubPlan.trade_line()  # the per-hub multiplier (v6pace's Hub.trade_mult, off SiteManager.built)
 	if tl != "":
 		lines.append(tl)
+	if not Audio.can_sting():  # a song plays, or the music rests: the biggest reward still has a sound
+		Audio.play_turn("base_wake", 1.0, 0.0, "wake")
 	Audio.music_sting("wake")  # [v13goals] one sound for the moment (the thud went); [sound] a stinger of its own
 	Objectives.quiet_until_ms = Time.get_ticks_msec() + 3000  # [clarity] ...so the finished "Wake base N" step plays no chime on top of it
 	HubPlan.opt_static("res://systems/tunes.gd", "play_moment", ["base_restored"])  # v6sound: a song for the moment, once one is marked
 	EventBus.shake_requested.emit(0.25)
 	# [v13goals] [calm] The wake was six toasts at once. One toast: the line, then what it gave on one row under it.
-	var head: String = tr("%s is awake. %s keeps cleaning when you fly on.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)]
+	var head: String = tr("%s is awake. %s keeps cleaning after you leave.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)]
 	# [clarity] The wake is one moment: one line. It says the base is awake and, under it, the one
 	# thing Lumi came for (the rocket piece). The row of everything else it gave (cubes, boosts, the
 	# trade line) ran over three more lines on the bar; the counters and the card show those.
@@ -444,6 +445,8 @@ func _update_levels() -> void:
 			continue
 		var share: float = sm.region_clean(i)
 		awake += 1
+		if planet == "verdance":
+			TownEvenings.note(i, share)
 		if share >= 1.0:
 			clean += 1
 		var lv: int = 2
@@ -456,6 +459,8 @@ func _update_levels() -> void:
 			sm.set_level(i, lv)
 			if i == site:
 				EventBus.toast.emit(tr("%s grows: level %d.") % [HubPlan.hub_name(planet, i), lv], "info")
+	if planet == "verdance" and not TownEvenings.peek(0).get("due", false):
+		TownEvenings.note(0, sm.region_clean(0))
 	# Reuse the level survey, including side towns. Empty regions have zero
 	# share. Only the home region needs an extra count on this three-second tick.
 	_clean_yards = Vector2i.ZERO
@@ -495,6 +500,15 @@ func crew_summary(i: int) -> Dictionary:
 		if int(u.get("hub", -1)) == cell:
 			n += 1
 	return {"robots": n}
+
+
+## How many robots belong to base i, without the rest of crew_summary: that walks every waiting bale,
+## which made a long frame of it several times a minute late in the game.
+func robots_at(i: int) -> int:
+	var crew: SphereCrew = so.crews.crew if so and so.crews else null
+	if crew == null or i < 0 or i >= sm.sites.size():
+		return 0
+	return crew.hub_robots(int(sm.sites[i]["cell"])).size()
 
 
 func crew_line(i: int) -> String:
@@ -538,6 +552,8 @@ var _harbour: Dictionary = {}
 
 ## After a visit, give the next local task and its price before the player flies back.
 func status_text(i: int) -> String:
+	if planet == "verdance" and TownEvenings.waiting(i):
+		return tr("All clean. The crew is waiting for you.")
 	if HubPlan.is_home(planet, i):
 		return tr("Home: %s%% clean") % HUD.fmt_area_pct(sm.region_clean(i))
 	if HubPlan.woken(i):
@@ -949,7 +965,7 @@ func _build_ui() -> void:
 	_card = PanelContainer.new()
 	_card.name = "HubCard"
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_card.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.11, 0.1, 0.78), Color(TEAL, 0.5), 1, 8, 10))
+	ObjectiveCard.quiet_frame(_card)
 	_card.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_card.offset_top = 64.0
@@ -958,10 +974,11 @@ func _build_ui() -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 0)
 	_card.add_child(vb)
-	_card_title = UITheme.label("", 11, Color(TEAL, 0.95))
+	_card_title = UITheme.label("", 12, UITheme.ICE)
+	ObjectiveCard.lettering(_card_title, "semibold", 1)
 	_card_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_title)
-	_card_body = UITheme.label("", 15, CREAM)
+	_card_body = UITheme.label("", 15, UITheme.CREAM)
 	_card_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_body)
 	EventBus.ui_modal_changed.connect(func(open: bool) -> void:
@@ -1025,9 +1042,6 @@ func _arrival_line(vb: VBoxContainer, text: String, color: Color) -> void:
 	var line := UITheme.label(text, 17, color)
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	line.add_theme_constant_override("outline_size", 5)
-	line.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
-	line.modulate.a = 0.92
 	vb.add_child(line)
 
 
@@ -1056,11 +1070,10 @@ func _present_title(i: int, first: bool, renewed: bool, report: String = "") -> 
 		var mark := preload("res://ui/orbit_emblem.gd").new()
 		mark.restored = renewed
 		vb.add_child(mark)
-	var big: Label = UITheme.label(nm.to_upper(), 33, Color("#fff5dd"))
+	var big: Label = UITheme.label(nm.to_upper(), 32, UITheme.CREAM)
+	ObjectiveCard.lettering(big, "semibold", 2)
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	big.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	big.add_theme_constant_override("outline_size", 8)
-	big.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
 	vb.add_child(big)
 	var sub_t: String = tr("100% restored") if renewed else town_name(i)
 	# Bespoke landing sites such as Ochre's depot have no town type.
@@ -1080,11 +1093,9 @@ func _present_title(i: int, first: bool, renewed: bool, report: String = "") -> 
 		var name_t := HubPlan.landmark_name(planet, i)
 		if not sub_t.contains(name_t):  # A wake task already names the landmark.
 			sub_t = tr("%s  ·  the %s") % [sub_t, name_t]
-	var sub: Label = UITheme.label(sub_t, 18, Color("#84efff"))
+	var sub: Label = UITheme.label(sub_t, 18, UITheme.ICE)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	sub.add_theme_constant_override("outline_size", 5)
-	sub.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.05, 0.85))
 	vb.add_child(sub)
 	var reason := "" if renewed else arrival_reason(planet, i)
 	title_reason = tr(reason) if reason != "" else ""
@@ -1092,20 +1103,15 @@ func _present_title(i: int, first: bool, renewed: bool, report: String = "") -> 
 		title_reason = report
 	elif not renewed and HubPlan.woken(i) and not HubPlan.is_home(planet, i):  # [v14travel] back at a woken base: how it is doing, not the old errand (its piece is long given)
 		title_reason = status_text(i)
-	_arrival_line(vb, title_reason, UITheme.GOLD if not report.is_empty() else UITheme.CREAM)
+	_arrival_line(vb, title_reason, UITheme.CREAM)
 	if welcome:
 		_arrival_line(vb, WorldBanner.kit_text(_new_planet, true), UITheme.CREAM)
-		_arrival_line(vb, WorldBanner.crew_text(), UITheme.GOLD)
+		_arrival_line(vb, WorldBanner.crew_text(), UITheme.MUTED)
 	# A soft dark plate behind the lines: over a bright wall or the day sky the small lines could
 	# not be read (rendered at Signal Heights by day, 8 Dec).
-	var plate := StyleBoxFlat.new()
-	plate.bg_color = Color("#071521e6")
-	plate.border_width_top = 2
-	plate.border_color = Color("#88edc8") if renewed else Color("#ffbd59")
-	plate.set_corner_radius_all(4)
-	plate.shadow_color = Color(0.03, 0.06, 0.05, 0.3)
-	plate.shadow_size = 6
-	vb.draw.connect(func() -> void: vb.draw_style_box(plate, Rect2(Vector2(-20, -8), vb.size + Vector2(40, 18))))
+	# The HUD's own plate, a little denser. Green edge for the whole planet restored, else Lumi's colour.
+	var light := Color("#88edc8") if renewed else Color.TRANSPARENT
+	vb.draw.connect(func() -> void: ObjectiveCard.plate(vb, Rect2(Vector2(-20, -10), vb.size + Vector2(40, 22)), 0.88, light))
 	vb.resized.connect(vb.queue_redraw)
 	_layer.get_child(0).add_child(vb)
 	_title = vb

@@ -1,0 +1,148 @@
+{
+  "_doc": "What other people left at Rime's later bases, one find to a base, in the order the bases are visited (story/treasures.gd others()). Same fields as the finds in data/treasures.json, and owner = whose it was, as its label shows it. The models are in story/things/rime.gd. No step or letter waits for these.",
+  "treasures": [
+    {
+      "id": "bite_bell",
+      "site": 3,
+      "kind": "bite_bell",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The fisher, Lantern Lake",
+      "name": "Fishing Bell",
+      "note": "If the bell rings, it's a fish. It has rung once, and that was me sitting on the rod.",
+      "hint": "Under the trash at Lantern Lake."
+    },
+    {
+      "id": "knitted_tongs",
+      "site": 4,
+      "kind": "knitted_tongs",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The night melter, Melt Works",
+      "name": "Ice Tongs in Sleeves",
+      "note": "The ice is cold and the tongs are colder. I had some wool left over.",
+      "hint": "Under the trash at Melt Works."
+    },
+    {
+      "id": "warm_drill_bit",
+      "site": 5,
+      "kind": "warm_drill_bit",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The drill crew, The Borehole",
+      "name": "The Last Drill Bit",
+      "note": "It came up warm from the bottom. We passed it round like a cup of tea.",
+      "hint": "Under the trash at The Borehole."
+    },
+    {
+      "id": "coat_hanger",
+      "site": 6,
+      "kind": "coat_hanger",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The keeper, Glasshouse Ridge",
+      "name": "Coat Hanger",
+      "note": "My coat is out with the seedlings. This is keeping its place.",
+      "hint": "Under the trash at Glasshouse Ridge."
+    },
+    {
+      "id": "cold_recorder",
+      "site": 14,
+      "kind": "cold_recorder",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The observer, Weather Hut",
+      "name": "Cold Recorder",
+      "note": "The line went off the bottom of the chart. I've taped on more paper.",
+      "hint": "Under the trash at Weather Hut."
+    },
+    {
+      "id": "stuck_saw",
+      "site": 13,
+      "kind": "stuck_saw",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The channel crew, Ferry Cut",
+      "name": "Ice Saw",
+      "note": "I left it in the cut while I had my lunch. The lake kept it.",
+      "hint": "Under the trash at Ferry Cut."
+    },
+    {
+      "id": "pipe_toast_rack",
+      "site": 15,
+      "kind": "pipe_toast_rack",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "A pipe fitter, Pipe Bend",
+      "name": "Pipe Toast Rack",
+      "note": "Stood on the big pipe, it made toast by six. Every year it took a bit longer.",
+      "hint": "Under the trash at Pipe Bend."
+    },
+    {
+      "id": "memo_spike",
+      "site": 8,
+      "kind": "memo_spike",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The operator, Relay Ridge",
+      "name": "Memo Spike",
+      "note": "Nine hundred memos from head office. This one flew the furthest.",
+      "hint": "Under the trash at Relay Ridge."
+    },
+    {
+      "id": "engine_bottle",
+      "site": 7,
+      "kind": "engine_bottle",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The mechanic, Snowcat Depot",
+      "name": "Engine's Hot Water Bottle",
+      "note": "She won't start if she gets cold in the night. She has the bottle and I have two hats.",
+      "hint": "Under the trash at Snowcat Depot."
+    },
+    {
+      "id": "saved_peaches",
+      "site": 9,
+      "kind": "saved_peaches",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The storekeeper, Cold Store",
+      "name": "Tin of Peaches",
+      "note": "I was saving these for a special day. There was always going to be a better one.",
+      "hint": "Under the trash at Cold Store."
+    },
+    {
+      "id": "coffee_timer",
+      "site": 10,
+      "kind": "coffee_timer",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The cook, Mess Hall",
+      "name": "Coffee Timer",
+      "note": "Four minutes. After that it isn't coffee, it's a complaint.",
+      "hint": "Under the trash at Mess Hall."
+    },
+    {
+      "id": "road_draughts",
+      "site": 11,
+      "kind": "road_draughts",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "A driver, Ice Road Halt",
+      "name": "Nuts and Bolts Draughts",
+      "note": "Your move. I'm back through on Thursday. I've counted the bolts.",
+      "hint": "Under the trash at Ice Road Halt."
+    },
+    {
+      "id": "last_slate",
+      "site": 12,
+      "kind": "last_slate",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "owner": "The tally clerk, North Shaft",
+      "name": "Tally Slate",
+      "note": "The last tub came up empty. I still had the chalk, so I drew us a sun.",
+      "hint": "Under the trash at North Shaft."
+    }
+  ]
+}

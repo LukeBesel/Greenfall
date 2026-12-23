@@ -138,7 +138,7 @@ func _place() -> void:
 
 class Glass extends Control:
 	const PAD := Vector2(16, 10)
-	const EDGE := Color("#c4eaff55")
+	const EDGE := Color("#76daf355")
 	var ink: Color
 	var light: Color
 	var thought: bool = true
@@ -150,7 +150,7 @@ class Glass extends Control:
 			sb.bg_color = ink
 			sb.border_color = EDGE
 			sb.set_border_width_all(1)
-			sb.set_corner_radius_all(18 if thought else 8)
+			sb.set_corner_radius_all(8)
 			draw_style_box(sb, Rect2(Vector2.ZERO, size))
 		var inset: float = 24.0 if thought else 16.0
 		var from := Vector2(clampf(tip.x, inset, size.x - inset), size.y if tip.y > size.y * 0.5 else 0.0)

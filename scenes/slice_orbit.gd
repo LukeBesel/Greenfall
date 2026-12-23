@@ -239,6 +239,9 @@ func build(p_world: Node3D) -> void:
 	var rain_bed := RainBed.new()  # the sound of a shower; silent without a Rainfall node (audio/rain_bed.gd)
 	w.add_child(rain_bed)
 	rain_bed.setup(w)
+	var weather_sounds := WeatherSounds.new()  # quiet beds of the planet's weather (audio/weather_sounds.gd)
+	w.add_child(weather_sounds)
+	weather_sounds.setup(w)
 	if BuildBudget.active():
 		await BuildBudget.pause("orbit before hud")
 	if not (DevHooks.has("orbit-nohud") or DevHooks.has("no-hud")):
@@ -529,16 +532,16 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 	GameState.add_currency("cubes", bonus)
 	if first:
 		GameState.inc_stat("hexes_cleaned")
-	# The ten-block task counts the crew too. Match its live counter even
+	# The step "Clean 5 hexes" (hex10) counts the crew too. Match its live counter even
 	# on an older save whose paid-cell history differs from that counter.
-	var tenth: bool = first and GameState.stats.hexes_cleaned == 10
+	var ob := w.get("objectives") as Objectives
+	var task: Dictionary = ob.current() if ob and first else {}
+	var goal_met: bool = task.get("id") == "hex10" and int(GameState.stats.hexes_cleaned) == int(ob.target_of(task))
 	# Freeze the displayed change before other rewards can alter the balance.
 	# Reports and listeners still receive the full fractional payment.
-	var gain := BigNum.from_float(Currencies.local_gain(bonus.to_float())) if not quiet or tenth else null
-	if tenth:
-		var ob := w.get("objectives") as Objectives
-		if ob and ob.current().get("id") == "hex10":
-			ob.clear_receipt = gain
+	var gain := BigNum.from_float(Currencies.local_gain(bonus.to_float())) if not quiet or goal_met else null
+	if goal_met:
+		ob.clear_receipt = gain
 	var parts := 0
 	if first and by_lumi:
 		parts = HexSalvage.pay(hid)  # [x018] keyed: a rolled-back world does not pay this hex's Parts twice
@@ -570,6 +573,7 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 			if paint != "":
 				var tint := LumiStyle.swatch(paint)
 				EventBus.toast.emit(tr("Found %s paint! Try it at the Locker by the workbench.") % tr(str(tint.name)), "reward")
+				Audio.play("find", 1.15, -8.0)
 				if not Settings.reduced_motion:
 					Vfx.burst("sparkle", center, LumiStyle.swatch_color(tint), 1.0)
 	EventBus.field_progress_changed.emit(field.cleaned_count, field.junk_hex_count)
@@ -579,7 +583,6 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 	if n == 1 and first and not quiet:  # [orbC]
 		# The camera can already be following the next pile when the pay
 		# rises over this cell. Mirror the actual deposit on its green tick.
-		var ob := w.get("objectives") as Objectives
 		if ob and ob.current().get("id") == "hex":
 			ob.clear_receipt = gain
 		EventBus.hitstop_requested.emit(0.45, 0.25)
@@ -677,7 +680,9 @@ func interact_prompt(p: Patch) -> String:
 		if _repairing:
 			return ""
 		return tr("E   Fix the workbench") if not Camp.bench_ok() else tr("E   Open the workbench")  # [v3clear]
-	return crews.robot_prompt(p) if crews else ""  # [v6crew] standing by a robot: what it is doing, or why it can't work
+	if crews:
+		crews.speak(p)  # [v6crew] standing by a robot: it says what it is doing, or why it can't work
+	return ""
 
 
 func any_modal_open() -> bool:
@@ -745,6 +750,8 @@ func _build_story() -> void:
 	w.set("tutorial", tut)
 	if DevHooks.has("clarity-log"):  # [v3clear] what the player is told, over time (tools/clarity_log.gd)
 		w.add_child(DevHooks.tool("clarity_log").new(w))
+	if DevHooks.has("read-log"):  # every text on screen, in the order it comes up (tools/read_log.gd)
+		DevHooks.tool("read_log").attach(w.get_tree() if w.is_inside_tree() else Engine.get_main_loop() as SceneTree)
 	var ct := Contracts.new()
 	ct.name = "Contracts"
 	ct.world = w
@@ -776,6 +783,8 @@ func _build_yard_systems() -> void:
 		preload("res://systems/usb_clues.gd").attach(self)
 		preload("res://systems/field_relics.gd").attach(self)
 		preload("res://fauna/pet_friends.gd").attach(self)
+		preload("res://planet/sites/road_folk.gd").attach(self)
+		DuckConvoy.attach(self)  # the lost rubber ducks (data/ducks.json)
 	var ev := WorldEvents.new()  # world events + the cleaning streak (systems/events.gd)
 	ev.name = "WorldEvents"
 	ev.world = w
@@ -808,6 +817,8 @@ func _build_yard_systems() -> void:
 	BuildBudget.lap("yard:_attach_camp")
 	await BuildBudget.check("yard:_attach_camp")  # [v5load]
 	Banter.attach(w)  # Lumi and Juno's rare small talk (story/banter.gd)
+	MachineMoods.attach(w)  # the bin burps, the scale bows (story/machine_moods.gd)
+	await OddFinds.attach(self)  # the odd things in the trash and their crate (story/odd_finds.gd)
 	GlimDirector.attach(w)  # Glim the lantern bot: light, hex scanner, upgrades, looks (systems/glim/)
 	BuildBudget.lap("yard:GlimDirector")
 	await BuildBudget.check("yard:GlimDirector")  # [v5load]
@@ -1009,8 +1020,25 @@ func _build_hub_frame() -> void:
 		tr_.setup()
 		return tr_)
 	await BuildBudget.idle()
+	hub_frame.host("CrewFinds", func(f: HubFrame, hub: int) -> Node:  # what the robots turn up, to 100%
+		var finds := CrewFinds.new()
+		finds.name = "CrewFinds"
+		finds.world = w
+		finds.hub_index = hub
+		f.add_child(finds)
+		finds.frame_cells = f.region()
+		finds.setup()
+		return finds)
 	await BuildBudget.check("hub frame:treasures")
 	w.set("fauna", hub_frame.node("Fauna") as Fauna)
+	if globe.site_manager and globe.site_manager.planet_id == "verdance":
+		hub_frame.host("TownEvenings", func(f: HubFrame, hub: int) -> Node:  # a finished town's party (story/town_evenings.gd)
+			var te := TownEvenings.new()
+			te.world = w
+			te.hub_index = hub
+			f.add_child(te)
+			te.setup()
+			return te)
 	hub_frame.host("Decor", func(f: HubFrame, hub: int) -> Node:  # Garden Mode's decorations at this hub
 		var dc := Decor.new()
 		dc.hub_index = hub
@@ -1181,7 +1209,7 @@ func _refresh_home_obstacles() -> void:
 	var circles: Array = []
 	# The built telescope replaces YardSite's stand-in outside the prefab.
 	# Its parent stays visible, so also observe the actual model arriving.
-	for id: String in ["SignalTower", "LockerCabinet", "BotBay", "Telescope"]:
+	for id: String in ["SignalTower", "LockerCabinet", "BotBay", "Telescope", OddFinds.CRATE]:
 		var machine := w.get_node_or_null(id) as Node3D
 		if not machine:
 			continue

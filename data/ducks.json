@@ -1,0 +1,26 @@
+{
+  "_doc": "The duck convoy (story/duck_convoy.gd): an optional side story for the quiet stretch before the ending. The rubber ducks of the lost container turn up near Lumi, one sight at a time, in this order. from_clean: opens at this clean share of Verdance, or as soon as its main bases are all awake. first_s / other_base_s / same_base_s: free play before the next sight. near_m: how far from Lumi it stands. The last sight brings the whole convoy. sights.kind: DuckProps.build().",
+  "from_clean": 0.08,
+  "first_s": 45,
+  "other_base_s": 40,
+  "same_base_s": 170,
+  "near_m": [12, 28],
+  "forget_m": 95,
+  "quack_s": 11,
+  "convoy": 48,
+  "convoy_mps": 2.6,
+  "reward_cubes": 300,
+  "sights": [
+    {"id": "queue", "kind": "queue", "toast": "Five ducks at a bus stop. They think it is running late."},
+    {"id": "foreman", "kind": "foreman", "toast": "One duck has the hard hat. The others do what it says."},
+    {"id": "gnomes", "kind": "gnomes", "toast": "Four gnomes and one duck in a hat. The gnomes have not noticed."},
+    {"id": "wall", "kind": "wall", "toast": "Ducks on a wall, sorted by size. Somebody had a quiet afternoon."},
+    {"id": "meeting", "kind": "meeting", "toast": "A meeting. Every duck was for it. Nobody wrote down what it was."},
+    {"id": "boot", "kind": "boot", "toast": "The smallest duck, asleep in a boot. Something is coming to fetch it."}
+  ],
+  "chats": {
+    "heard": [{"juno": "Did you hear that?"}, {"lumi": "It squeaked. It wasn't me."}],
+    "count": [{"juno": "One, two, six, four... hold still."}, {"juno": "Eleven. Definitely eleven."}, {"lumi": "Forty-eight. And one late."}],
+    "home": [{"juno": "They live here now. Eleven. I told you."}]
+  }
+}

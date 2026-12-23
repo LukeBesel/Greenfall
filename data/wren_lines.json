@@ -36,6 +36,9 @@
     ["A rubber duck on a hydrant. Somebody put it there to make people smile. It still works."],
     ["The duck is still on its hydrant. It has sat through every storm I logged."]
   ],
+  "duck_convoy": [
+    ["A container was lost at the old port, Lumi. I had it down as missing. I can mark it found."]
+  ],
   "egg_jukebox": [
     ["Music. I know that song."],
     ["The jukebox. It plays when someone works nearby. The diner cook put it on every night at closing."],

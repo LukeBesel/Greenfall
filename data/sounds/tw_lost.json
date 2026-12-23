@@ -1,0 +1,100 @@
+{
+ "_doc": "Made by tools/build_area_sounds.py from tools/sounds/tw_lost.py. Sources: docs/sounds/tw_lost.md.",
+ "sounds": {
+  "tw_lost_log": [
+   "tw_lost/tw_lost_log_1.ogg",
+   "tw_lost/tw_lost_log_2.ogg"
+  ],
+  "tw_lost_glass_open": [
+   "tw_lost/tw_lost_glass_open_1.ogg"
+  ],
+  "tw_lost_glass_miss": [
+   "tw_lost/tw_lost_glass_miss_1.ogg"
+  ],
+  "tw_lost_glass_bearing": [
+   "tw_lost/tw_lost_glass_bearing_1.ogg"
+  ],
+  "tw_lost_chart_open": [
+   "tw_lost/tw_lost_chart_open_1.ogg"
+  ],
+  "tw_lost_chart_ruler": [
+   "tw_lost/tw_lost_chart_ruler_1.ogg",
+   "tw_lost/tw_lost_chart_ruler_2.ogg"
+  ],
+  "tw_lost_chart_line": [
+   "tw_lost/tw_lost_chart_line_1.ogg",
+   "tw_lost/tw_lost_chart_line_2.ogg",
+   "tw_lost/tw_lost_chart_line_3.ogg"
+  ],
+  "tw_lost_chart_miss": [
+   "tw_lost/tw_lost_chart_miss_1.ogg",
+   "tw_lost/tw_lost_chart_miss_2.ogg"
+  ],
+  "tw_lost_chart_dividers": [
+   "tw_lost/tw_lost_chart_dividers_1.ogg"
+  ],
+  "tw_lost_chart_ring": [
+   "tw_lost/tw_lost_chart_ring_1.ogg"
+  ],
+  "tw_lost_line_out": [
+   "tw_lost/tw_lost_line_out_1.ogg"
+  ],
+  "tw_lost_line_splash": [
+   "tw_lost/tw_lost_line_splash_1.ogg",
+   "tw_lost/tw_lost_line_splash_2.ogg"
+  ],
+  "tw_lost_line_sand": [
+   "tw_lost/tw_lost_line_sand_1.ogg"
+  ],
+  "tw_lost_line_wood": [
+   "tw_lost/tw_lost_line_wood_1.ogg"
+  ],
+  "tw_lost_dive_in": [
+   "tw_lost/tw_lost_dive_in_1.ogg"
+  ],
+  "tw_lost_dive_out": [
+   "tw_lost/tw_lost_dive_out_1.ogg"
+  ],
+  "tw_lost_hook_down": [
+   "tw_lost/tw_lost_hook_down_1.ogg"
+  ],
+  "tw_lost_hook_catch": [
+   "tw_lost/tw_lost_hook_catch_1.ogg"
+  ],
+  "tw_lost_winch": [
+   "tw_lost/tw_lost_winch_1.ogg",
+   "tw_lost/tw_lost_winch_2.ogg",
+   "tw_lost/tw_lost_winch_3.ogg",
+   "tw_lost/tw_lost_winch_4.ogg",
+   "tw_lost/tw_lost_winch_5.ogg"
+  ],
+  "tw_lost_wreck_creak": [
+   "tw_lost/tw_lost_wreck_creak_1.ogg",
+   "tw_lost/tw_lost_wreck_creak_2.ogg",
+   "tw_lost/tw_lost_wreck_creak_3.ogg"
+  ],
+  "tw_lost_hatch": [
+   "tw_lost/tw_lost_hatch_1.ogg"
+  ],
+  "tw_lost_bell_under": [
+   "tw_lost/tw_lost_bell_under_1.ogg"
+  ],
+  "tw_lost_find_up": [
+   "tw_lost/tw_lost_find_up_1.ogg"
+  ],
+  "tw_lost_bell": [
+   "tw_lost/tw_lost_bell_1.ogg"
+  ],
+  "tw_lost_under": [
+   "tw_lost/tw_lost_under_1.ogg"
+  ],
+  "tw_lost_glass_turn": [
+   "tw_lost/tw_lost_glass_turn_1.ogg"
+  ]
+ },
+ "loops": [
+  "tw_lost_glass_turn",
+  "tw_lost_under"
+ ],
+ "gain_db": -8.0
+}

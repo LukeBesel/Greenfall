@@ -42,7 +42,7 @@ static func everything(host: Node) -> Dictionary:
 		out["poster %d" % i] = EggProps.poster.bind(i)
 	var planets: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/treasures.json"))["planets"]
 	for pid: String in planets:
-		for t: Dictionary in planets[pid]["treasures"]:
+		for t: Dictionary in planets[pid]["treasures"] + Treasures.others(pid):
 			out["keepsake " + str(t["kind"])] = TreasureProps.build.bind(str(t["kind"]))
 	for id: String in ["ferry_blue", "lenses", "fare", "radio"]:
 		out["relic " + id] = Relics.model.bind(id)
@@ -51,6 +51,10 @@ static func everything(host: Node) -> Dictionary:
 	out["scratched CD"] = CdFinds.build_cd.bind(true)
 	out["first CD"] = CdFinds.build_first_cd
 	out["old television"] = VisionTvs.build_tv
+	for d: Dictionary in OddFinds.cfg()["finds"]:
+		out["odd find " + str(d["id"])] = OddProps.build.bind(str(d["id"]))
+	for id: String in ["crate", "mat", "gnome_hat", "teddy_arm"]:
+		out["odd " + id] = OddProps.build.bind(id)
 	for s: Dictionary in Contracts.shop():
 		if str(s.get("kind", "")) == "livery":
 			out["robot extra " + str(s["id"])] = Liveries.build.bind(str(s["id"]))

@@ -70,13 +70,27 @@ func load_data() -> void:
 			d["id"] = uid
 			d["tab"] = "bots"
 			d["robot"] = r["id"]
-			d["name"] = "%s: %s" % [tr(str(r["name"])), tr(str(u["name"]))]
-			d["desc"] = tr("Every %s you have.") % tr(str(r["name"]))
+			d["robot_name"] = str(r["name"])
+			d["part_name"] = str(u["name"])
+			_word_robot_upgrade(d)
 			d["stat"] = "%s.%s" % [r["id"], u["stat"]]
 			d["icon"] = "speed"
 			upgrade_defs[uid] = d
 			upgrade_order.append(uid)
 	_index_upgrades()
+
+
+## Two texts in one, so they don't follow a change of language by themselves.
+func _word_robot_upgrade(d: Dictionary) -> void:
+	d["name"] = "%s: %s" % [tr(str(d["robot_name"])), tr(str(d["part_name"]))]
+	d["desc"] = tr("Every %s you have.") % tr(str(d["robot_name"]))
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		for d: Dictionary in upgrade_defs.values():
+			if d.has("robot_name"):
+				_word_robot_upgrade(d)
 
 
 ## [health] stat id -> upgrade ids in upgrade_order order, so stat() doesn't scan every upgrade

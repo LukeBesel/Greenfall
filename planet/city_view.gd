@@ -687,6 +687,8 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 				_rng.randi()
 				if not own:
 					_place(block, kit, wall.trim_prefix("wall_"), xf)
+					if f < 2 and not bd.get("ruined", false):
+						_note_front(kit, wall.trim_prefix("wall_"), xf, r)
 			elif opening != "" and not own:
 				_repair_piece(block, kit, wall.trim_prefix("wall_"), xf)
 			# Every cut bay has a full neighbour on its left. Copy that
@@ -772,6 +774,7 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 	if kit == APT and floors >= 3 and _rng.randf() < 0.45:
 		var bay: int = _rng.randi_range(0, maxi(bays - 2, 0))
 		var o2: Vector2 = origin + along * (bay + 1.5) * BAY + face * 0.7
+		escapes.append(o2)
 		for f: int in range(1, floors):
 			_static.instance(AssetLib.lite(_fire_escape_mesh("modular_fire_escape_platform_middle"), 800), Transform3D(basis_, Vector3(o2.x, f * FLOOR_H, o2.y)))  # [deck]
 	# Collision for the whole building footprint.
@@ -956,6 +959,19 @@ func _mesh_prop(model: String, pos: Vector3, yaw: float, collide: bool, scl: flo
 	return true
 
 
+## Where the street's small moments can happen (planet/bellford/street_wakes.gd): the near whole houses'
+## doors and windows of the first two floors {xf (the bay's start, +z out), piece, mesh, house},
+## their fire escapes, and the hydrants (+z over the kerb).
+var fronts: Array[Dictionary] = []
+var escapes: Array[Vector2] = []
+var hydrants: Array[Transform3D] = []
+
+
+func _note_front(kit: String, piece: String, xf: Transform3D, house: Rect2) -> void:
+	if (_kit[kit] as Dictionary).has(piece):
+		fronts.append({"xf": xf, "piece": piece, "mesh": _kit[kit][piece], "house": house})
+
+
 ## [world3] Street lamp heads, [Transform3D, Color]: dead bulbs that StreetPower lights by hex.
 var lamp_bulbs: Array = []
 
@@ -1001,7 +1017,8 @@ func _build_street_props() -> void:
 							var head := Transform3D(Basis(Vector3.UP, lamp_yaw), foot + Vector3.UP * StreetLantern.HEAD_Y)
 							lamp_bulbs.append([head, Color(1.0, 0.64, 0.27)])
 			var q: Vector2 = c + Vector2(_rng.randf_range(-half + 5, half - 5), -walk_mid + 0.7)
-			_mesh_prop("fire_hydrant::fire_hydrant_aged", Vector3(q.x, _walk_h(), q.y), _rng.randf() * TAU, true)
+			if _mesh_prop("fire_hydrant::fire_hydrant_aged", Vector3(q.x, _walk_h(), q.y), _rng.randf() * TAU, true):
+				hydrants.append(Transform3D(Basis(Vector3.UP, PI), Vector3(q.x, _walk_h(), q.y)))
 			# Seat the cover in the running lane, clear of the painted centre line.
 			var m: Vector2 = c + Vector2(_rng.randf_range(-6, 6), half - 1.1)
 			_mesh_prop("water_manhole_cover", Vector3(m.x, 0.005, m.y), _rng.randf() * TAU, false)

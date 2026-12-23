@@ -248,6 +248,7 @@ static func on_world_ready(w: Node) -> void:
 		park_ark(w, Vector3(float(at[0]), float(at[1]), float(at[2])))
 	EndingWatch.attach(w)
 	MuseumGuide.attach(w)
+	LateWorks.attach(w)  # [late works] big things to buy late (systems/late/late_works.gd)
 	if ["ending-still", "ending-shots", "ending-stage", "ending-close"].any(DevHooks.has):
 		w.add_child((load("res://tools/ending_shots.gd") as GDScript).new())
 	if DevHooks.has("verdance-ending"):
@@ -748,7 +749,7 @@ func _after_film() -> void:
 		await roll.finished
 		_reach("credits")
 	var to_map: bool = false
-	if onward and Homeward.current_planet() == 0 and Homeward.planet_open(1):
+	if onward and Homeward.current_planet() == 0 and Homeward.planet_open(1) and Homeward.world_of(1) < 0:
 		var card := ToBeContinued.new()
 		add_child(card)
 		card.open_next(1)

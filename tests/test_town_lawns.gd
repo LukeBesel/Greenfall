@@ -272,3 +272,40 @@ func test_stack_works_corner_opens_only_after_the_last_cell_and_survives_continu
 	vs.globe_ctx = {"terrain": ground, "xf": vs.global_transform}
 	life = TownLife.attach(vs, grid, cells, 4)
 	assert_false(life.edge_courts.has(KEY), "leave the road from the other town clear")
+
+
+const Gardens := preload("res://planet/sites/town_gardens.gd")
+
+
+func test_every_open_lot_gets_all_four_gardens_and_its_crossing_stays_free() -> void:
+	var vs := _site()
+	var ctx := TownGreen.context_of(vs)
+	var beds := Lawns.plan(vs, COURT, ctx)
+	assert_eq(beds.size(), 4)
+	var kinds: Dictionary = {}
+	for i: int in 4:
+		kinds[Gardens.kind_of(COURT, i)] = true
+	assert_eq(kinds.size(), 4)
+	var garden: Node3D = autofree(Gardens.build(vs, COURT, beds, 0.05, ctx, true))
+	var mesh: Mesh = (garden.get_node("Planting") as MeshInstance3D).mesh
+	assert_lte(mesh.get_surface_count(), 4, "a lot is a handful of draws")
+	assert_lt(mesh.get_faces().size() / 3, 9000)
+	assert_not_null(garden.get_node_or_null("Petals"))
+	var centre := Vector2(COURT) * CityLayout.PITCH
+	var solids: int = 0
+	for cs: Node in garden.find_children("*", "CollisionShape3D", true, false):
+		var at: Vector3 = (cs as CollisionShape3D).position
+		var off := (Vector2(at.x, at.z) - centre).abs()
+		assert_gt(minf(off.x, off.y), Lawns.PATH_HALF, "nothing solid on the paths")
+		solids += 1
+	assert_gt(solids, 4, "trees, beds, basin and bench are solid")
+	assert_null(Gardens.build(vs, Vector2i.ZERO, [] as Array[Rect2], 0.05, ctx, true), "the yard is Lumi's")
+	vs.free()
+
+
+func test_only_flat_whole_works_roofs_are_planted() -> void:
+	var bd: Dictionary = {"style": "factory", "floors": 3, "ruined": false}
+	assert_true(Gardens.roof_fits(bd))
+	assert_false(Gardens.roof_fits(bd.merged({"ruined": true}, true)))
+	assert_false(Gardens.roof_fits(bd.merged({"floors": 12}, true)))
+	assert_false(Gardens.roof_fits(bd.merged({"style": "apartments"}, true)), "it may have a pitched slate roof")

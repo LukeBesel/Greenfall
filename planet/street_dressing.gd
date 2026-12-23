@@ -26,6 +26,7 @@ enum Canopy { SCALLOP, HOOD, MARQUEE }
 
 const GroundShade := preload("res://planet/ground_shade.gd")
 var _shade: MultiMeshInstance3D = null
+var _tub_beds: Array = []
 
 # [a2] Faded cloth and enamel, on the art direction's palette (docs/ART_DIRECTION.md 2 and 9.1): were
 # six saturated colours, the loudest things in every town view.
@@ -105,7 +106,10 @@ var _twigs: Array = []
 var _puddles: Array = []    # Transform3D
 var _weeds: Dictionary = {} # model id -> Array[Transform3D]
 var _cracks: Array = []     # yard cracks, Array of PackedVector2Array (world xz)
+var terraces: Array[Dictionary] = []  # shops with a sign for food or drink: tables stand here once the block is clean
 var _shops: Array = []      # {pos, out, along, width, bd}
+var canopies: Array = []    # over the shops: {at: Vector3, along: Vector3, width} (planet/bellford/street_wakes.gd)
+var neon_at: Array[Vector3] = []
 var _facades: Array = []    # {a: Vector2, b: Vector2, face: Vector2, floors: int}
 var _neon_count: int = 0
 
@@ -265,6 +269,8 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 		(g["node"] as Node).set_meta("street_power", true)
 	set_level(level, false)
 	_built = true
+	if not Settings.changed.is_connected(_on_settings):
+		Settings.changed.connect(_on_settings)
 
 
 # --- Levels: ruined -> patched -> futuristic -------------------------------------------------
@@ -390,6 +396,18 @@ func _shade_yard() -> void:
 	_shade = GroundShade.under(bodies, 0.012)
 	if _shade:
 		add_child(_shade)
+
+
+## The preset was changed in play: the shade comes or goes, and the tub flowers' range with it.
+func _on_settings() -> void:
+	GroundShade.follow(_shade, _shade_yard)
+	for bed: MultiMeshInstance3D in _tub_beds:
+		if is_instance_valid(bed):
+			bed.visibility_range_end = _tub_range()  # its margin is set where the bed is made
+
+
+static func _tub_range() -> float:
+	return 40.0 if Settings.quality == Settings.Quality.LOW else 70.0
 
 
 ## [world3] A layer that arrives in play: its lamps, bulbs and tubes stutter on (the layer's own
@@ -703,6 +721,8 @@ func _build_shopfronts() -> void:
 			var spec: Array = NEON[NEON.size() - neon_left]
 			neon_left -= 1
 			var txt: String = spec[0]
+			if txt in ["CAFE", "BAR", "NOODLES"]:
+				terraces.append({"c": c, "face": face, "along": along, "width": width})
 			var ncol: Color = spec[1]
 			var blade: bool = txt == "24h" or txt == "BAR"
 			if blade:
@@ -781,6 +801,7 @@ func _awning(base: Vector3, al: Vector3, out: Vector3, width: float, col: Color,
 		return
 	width = minf(width, exposed)
 	stripes = maxi(4, int(width / 0.32))
+	canopies.append({"at": base, "along": al, "width": width})
 	var left := Vector3(base.x, 2.95, base.z) - al * width * 0.5
 	if style == Canopy.MARQUEE:
 		_marquee(left, al, out, width, depth * 0.85, col)
@@ -904,6 +925,7 @@ func _painted_sign(text: String, center: Vector3, _al: Vector3, out: Vector3, wi
 ## [world3] Each sign is its own node (tubes + backing) on the district's power: dead when you
 ## land, and `hang` ones dangle off one bracket until the power comes back (StreetPower).
 func _neon_sign(text: String, center: Vector3, out: Vector3, h: float, col: Color, state: float, frame: bool, hang: bool = false) -> void:
+	neon_at.append(center)
 	var up := Vector3.UP
 	var right: Vector3 = up.cross(out).normalized()  # reads left-to-right for someone facing the sign
 	var s: float = h / 6.0
@@ -1797,9 +1819,12 @@ func _build_weeds() -> void:
 	var ids: Array[String] = ["grass_medium_01", "weed_plant_02", "dandelion_01", "celandine_01", "flower_gazania"]
 	var add: Callable = func(p: Vector3, scl: float) -> void:
 		var id: String = ids[_rng.randi() % ids.size()] if _rng.randf() < 0.55 else ids[_rng.randi() % 2]
+		var xf := Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * scl * _rng.randf_range(0.6, 1.1)), p)
+		if kit_yard:  # a globe base's thick slabs lie over this square: only leaf tips stuck out of them
+			return
 		if not _weeds.has(id):
 			_weeds[id] = []
-		(_weeds[id] as Array).append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * scl * _rng.randf_range(0.6, 1.1)), p))
+		(_weeds[id] as Array).append(xf)
 	for pts: PackedVector2Array in _cracks:
 		for s: int in pts.size():
 			if _rng.randf() < 0.45:
@@ -3103,7 +3128,8 @@ func _tub_bed(id: String, plants: Array) -> void:
 	bed.multimesh = mm
 	bed.material_override = FloraKit.material()
 	bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	bed.visibility_range_end = 40.0 if Settings.quality == Settings.Quality.LOW else 70.0
+	bed.visibility_range_end = _tub_range()
+	_tub_beds.append(bed)
 	bed.visibility_range_end_margin = VIS_MARGIN_NEAR
 	_cur.add_child(bed)
 

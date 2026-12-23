@@ -212,3 +212,29 @@ func _body(at: Vector3, b: Basis, size: Vector3) -> void:
 	body.add_child(cs)
 	add_child_autofree(body)
 	body.global_transform = Transform3D(b, at)
+
+
+## A corner by a bin (tools/explore.gd, 23 Dec 2026): the gap out is Lumi's width and a hand more, at a
+## slant. The quick look calls that shut and lifted him away from places he walks out of. Asked with his
+## own body it is open; the same yard with the gap closed is shut either way.
+func test_a_slanted_gap_he_fits_is_a_way_out() -> void:
+	for wide: float in [1.2, 0.8]:
+		var host := Node3D.new()
+		add_child(host)
+		var yard := Transform3D(_fr.basis, _terrain.ground(_at(-25.0, 25.0).normalized())).rotated_local(Vector3.UP, PI / 4.0)
+		for w: Array in [[0.0, 1.5, 4.0, 1.0], [0.0, -1.5, 4.0, 1.0], [-1.5, 0.0, 1.0, 4.0],
+				[1.5, 1.0 + wide * 0.5, 1.0, 2.0], [1.5, -1.0 - wide * 0.5, 1.0, 2.0]]:
+			var b := StaticBody3D.new()
+			b.collision_layer = PhysLayers.PROP
+			var cs := CollisionShape3D.new()
+			cs.shape = BoxShape3D.new()
+			(cs.shape as BoxShape3D).size = Vector3(w[2], 2.6, w[3])
+			b.add_child(cs)
+			host.add_child(b)
+			b.global_transform = yard.translated_local(Vector3(w[0], 1.0, w[1]))
+		for i: int in 3:
+			await get_tree().physics_frame
+		var t: TargetReach = TargetReach.for_field(_field, host.get_world_3d().direct_space_state)
+		assert_true(t.shut_in(yard.origin), "the quick look finds no way through a slanted gap of %.1f m" % wide)
+		assert_eq(t.shut_in_close(yard.origin), wide < 1.0, "his own body and a gap of %.1f m" % wide)
+		host.free()

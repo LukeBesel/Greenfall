@@ -46,6 +46,7 @@ const float BAY = 3.0;
 varying vec3 wp;
 varying vec3 wn;
 varying vec3 vray;  // [art3] camera to surface, in the space of wp
+varying flat float v_mend;  // 0 a ruin .. 1 mended: a MultiMesh's first custom number (planet/sites/hinterland.gd), 0 elsewhere
 varying flat float v_salt;  // [art3] one whole number per building face (set per vertex, not interpolated)
 
 float h21(vec2 p) {
@@ -76,6 +77,12 @@ float lum(vec3 c) {
 void vertex() {
 	vec3 camw = INV_VIEW_MATRIX[3].xyz;
 	v_salt = mod(floor(UV.x * 7.3 + 0.37), 61.0);
+	v_mend = local_space ? INSTANCE_CUSTOM.x : 0.0;
+	// Boards over a window go (BuildingDetail.F_GONE) and new glass comes (F_NEW) as a house is mended.
+	int part = int(UV2.y + 0.5);
+	if (((part & 65536) != 0 && v_mend > 0.5) || ((part & 131072) != 0 && v_mend <= 0.5)) {
+		VERTEX = vec3(0.0);
+	}
 	wp = (site_inv * MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wn = normalize((site_inv * MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vray = wp - (site_inv * vec4(camw, 1.0)).xyz;
@@ -338,6 +345,8 @@ void fragment() {
 		repair = float((street_repairs >> int(side.x + 2.0 * side.y)) & 1);
 		// Ivy on a completed street can grow in before the rest of town.
 		life.g = max(life.g, repair);
+		repair = max(repair, v_mend);
+		life.g = max(life.g, 0.6 * v_mend);
 	}
 	float dirty = (1.0 - 0.75 * life.g) * (1.0 - repair);
 	vec3 emi = vec3(0.0);
@@ -881,6 +890,17 @@ void fragment() {
 		alb = mix(alb, vec3(lum(alb)) * vec3(1.0, 0.97, 0.9), 0.3 * dirty);
 		alb *= 1.0 - 0.35 * smoothstep(0.5, 0.85, vnoise(fp * 1.6 + 8.0)) * dirty;
 		rough = 0.85;
+		if ((flags & 4096) != 0) {
+			// Old house paint on boards and frames (BuildingDetail.F_PAINT): chalky along the grain,
+			// rain runs down it, and it flakes off in thin slivers to the grey wood.
+			vec2 q = fp + vec2(wp.x + wp.z, 0.0) * 0.13;
+			alb = tint * (0.9 + 0.14 * vnoise(q * vec2(0.8, 5.0))) * (1.0 - 0.2 * dirty * smoothstep(0.45, 0.9, vnoise(vec2(q.x * 5.0, q.y * 0.35))));
+			float worn = 0.62 * vnoise(q * vec2(2.2, 19.0)) + 0.38 * vnoise(q * 0.55 + 3.0);
+			float flake = smoothstep(0.67, 0.74, worn) * dirty;
+			alb = mix(alb, vec3(0.34, 0.31, 0.27) * (0.8 + 0.4 * vnoise(q * vec2(3.0, 40.0))), flake * mix(0.8, 0.45, far));
+			alb = mix(alb, lum(alb) * vec3(0.98, 0.93, 0.84), 0.38 * dirty) * (1.0 - 0.2 * dirty);
+			rough = 0.9;
+		}
 		if ((flags & 8192) != 0) {
 			// [greening] A rooftop or terrace planting (BuildingDetail.F_PLANT): dry stalks and a
 			// withered shrub while the block is dirty, back in leaf (olive, plant by plant) as it is
@@ -911,7 +931,7 @@ void fragment() {
 		rough = 0.8;
 	} else if (kind == 10) {
 		// Mast beacons follow the AWAKE block. The outskirts only receive mean clean share.
-		float power = life_on > 0.5 ? smoothstep(0.46, 0.66, life.b) : smoothstep(0.7, 0.9, life.g);
+		float power = life_on > 0.5 ? smoothstep(0.46, 0.66, life.b) : max(smoothstep(0.7, 0.9, life.g), v_mend);
 		alb = tint * (0.16 + 0.34 * power);
 		emi = tint * (2.4 * life_night * power);
 		rough = 0.3;
@@ -998,6 +1018,7 @@ void fragment() {
 		alb = vec3(0.2, 0.25, 0.3) + tint * 0.05;
 		rough = 0.12;
 		metal = 0.7;
+		emi = vec3(1.0, 0.66, 0.32) * life_night * v_mend * step(0.42, h21(floor(wp.xz * 0.6 + 0.3) + floor(wp.y / 3.0)));
 		spec = 0.7;
 	}
 	// [v6life] A clean block gets its colour back (facades, awnings, roofs a little).

@@ -1308,6 +1308,17 @@ func _far_restored(os_: OrbitSites) -> int:
 	return n
 
 
+## The sleeping base the card names as the next stop of a "clean the planet" goal, or -1.
+func _side_stop(ob: Objectives, os_: OrbitSites) -> int:
+	if ob == null or os_.sm.planet_id == "verdance":
+		return -1
+	var named: String = str(ob.current().get("_survey_stop", ""))
+	for i: int in range(1, os_.sm.built.size() if named != "" else 0):
+		if os_.sm.built[i] == 0 and os_.site_name(i) == named:
+			return i
+	return -1
+
+
 ## [v6pace] The arc's steps past the base levels, as the card asks for them: the rocket hop to a
 ## second hub (and back: the bot's yard is the start hub), the planet's drive, the launch onward.
 ## Returns true while the bot should stand still (in flight, or looking round the far hub).
@@ -1612,6 +1623,19 @@ func _arc(p: Patch) -> bool:
 			os_.hop_to(_hop_to)
 			_mark.call_deferred("hop_%d_s" % (nf + 2))  # [v7play] --stop-at=hop_N_s: save and quit mid-flight
 			return true
+	# The card's NEXT STOP is a base that still sleeps (a side base near the end of a planet): fly there and wake it, as the card asks.
+	var stop: int = _side_stop(ob, os_)
+	if stop > 0 and not want_hub and _hop_state == 0 and os_.rocket_unlocked() and not ShuttleBuild.building and Hub.can_pay(fc):
+		if not _at_base(p):
+			_go(p, os_.sm.pad_xf(0).origin, 3.0)
+			return true
+		_hop_state = 1
+		_hop_t = _now()
+		_hop_to = stop
+		_focus_hex = -1
+		print("[arc] %.1f min  off to site %d, the card's next stop  %s" % [_now() / 60.0, stop, _planet_line()])
+		os_.hop_to(stop)
+		return true
 	# Nothing left to clean at home and the next base's price still short (mostly Parts, which Lumi finds in
 	# the trash): off to the newest base, whose ground is still full of it.
 	_price_wait = _price_wait + _dt if want_hub and _task == "idle" and not Hub.can_pay(fc) else 0.0
@@ -2188,7 +2212,7 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 			return false  # no flight to where he is already: the card's step walks there
 		return _job_fly(os_, 0)
 	var job: Node = PlanetSteps.trail(world)
-	if job == null or p._cubing > 0.0:
+	if job == null or (p._cubing > 0.0 and p.can_process()):  # (in a seat the ram waits)
 		return job != null
 	_job_trip = true
 	var stop: int = PlanetSteps.trail_site(world, d)
@@ -2214,7 +2238,13 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 		if _job_hex_t - _dt < JOB_HEX_S:
 			print("[bot] %.1f min  gave up on hex %d of the job after %.0f s (clean %.2f)" % [_now() / 60.0, hex, JOB_HEX_S, world.field.removed_fraction(hex)])
 			job.call("skip_hex", d)
-	var to: Variant = PlanetSteps.trail_target(world, d)["pos"]
+	if job.has_method("trail_play") and bool(job.call("trail_play", d, _dt)):  # at the controls of one of Anvil's machines
+		_set_task("trail")
+		return true
+	# A puzzle's next move is not on the player's marker, so a chapter may tell the test player apart:
+	# trail_bot(def) -> {"pos", "near" (m), "press"}, {} for "wait".
+	var hint: Dictionary = job.call("trail_bot", d) if job.has_method("trail_bot") else {"pos": PlanetSteps.trail_target(world, d)["pos"]}
+	var to: Variant = hint.get("pos")
 	if not to is Vector3:
 		return true
 	_set_task("trail")
@@ -2223,7 +2253,8 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 		if way is Vector3 and way != to:
 			_go_raw(p, way, 0.5)
 			return true
-	if _trail_go(p, os_, to) < 2.2 and bool(job.call("trail_press", d)) and _cooldown <= 0.0:
+	# A side moment has its things close together: right up to the mark, or E means the one beside it.
+	if _trail_go(p, os_, to, 0.4 if str(d["trail"]) == "moment" else 1.2) < float(hint.get("near", 2.2)) and bool(hint.get("press", job.call("trail_press", d))) and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 1.0
 	return true
@@ -2231,12 +2262,13 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 
 ## Straight to the mark; after three seconds without getting nearer (a building of the base in the
 ## way), look round for the way, as on the walk to the second base.
-func _trail_go(p: Patch, os_: OrbitSites, to: Vector3) -> float:
+func _trail_go(p: Patch, os_: OrbitSites, to: Vector3, stop: float = 1.2) -> float:
 	var left: float = OrbitUp.ground_dist(p.global_position, to)
 	if to != _trail_to or left < _walk_best - 0.3:
 		if to != _trail_to:
 			_walk_path.clear()
 			_trail_snags = 0
+			_trail_shut.clear()
 		_trail_to = to
 		_walk_best = left
 		_walk_still_t = _now()
@@ -2244,14 +2276,15 @@ func _trail_go(p: Patch, os_: OrbitSites, to: Vector3) -> float:
 		_walk_still_t = _now()
 		_trail_snags += 1
 		_trail_mark_t = _now()
-		# Still no nearer after two looks: a wall longer than the look, so look four times as wide.
-		_walk_path = WalkJourney._plan_path(os_.so, p, to, 41 if _trail_snags <= 2 else 90)
+		# Still no nearer after two looks: a wall longer than the look, so look further round, twice.
+		_walk_path = WalkJourney._plan_over(os_.so, p, to, 41 if _trail_snags <= 2 else (90 if _trail_snags <= 4 else 170), _trail_shut)
 	while not _walk_path.is_empty() and _walk_path[0].distance_to(p.global_position) < 0.8:
 		_walk_path.pop_front()
 		_trail_mark_t = _now()
 	if _walk_path.is_empty():
-		_go(p, to, 1.2)
-	elif _now() - _trail_mark_t > 2.5:  # caught on the way round (a kerb the look missed): look again from here
+		_go(p, to, stop)
+	elif _now() - _trail_mark_t > 2.5:  # caught on the way round (a kerb the look missed): look again from here, not that way
+		_trail_shut.append(_walk_path[0])
 		_walk_path.clear()
 	else:
 		_walk_still_t = maxf(_walk_still_t, _now() - 1.5)  # on the way round: it may lead away first
@@ -2261,6 +2294,7 @@ func _trail_go(p: Patch, os_: OrbitSites, to: Vector3) -> float:
 
 var _trail_to := Vector3.ZERO
 var _trail_snags: int = 0
+var _trail_shut: Array[Vector3] = []  # places on the way to this mark where it was caught
 var _trail_mark_t: float = 0.0  # when the last mark of the way round was reached
 
 
@@ -2428,6 +2462,10 @@ func _do_far_job(p: Patch, hp: HubPurpose) -> bool:
 	if world.doc_view and world.doc_view.is_open:
 		world.doc_view.close_doc()  # a page of a letter: read
 		return true
+	if p.has_meta("aboard") and hp.jobs != null:  # at a crane's lever he stands still; the hook does the going
+		_set_task("lever")
+		hp.jobs.call("use_focus")
+		return true
 	var spot: Dictionary = hp.job_focus()
 	if spot.is_empty():
 		return true
@@ -2447,7 +2485,16 @@ func _do_far_job(p: Patch, hp: HubPurpose) -> bool:
 	elif walks and _now() - _job_near_t > 10.0:  # a deck or a building in between: look for the way round
 		_job_near_t = _now()
 		_job_best = away
-		_job_path = WalkJourney._plan_path(world.get("orbit") as SliceOrbit, p, at)
+		# Far enough to see past a quarry's terraces: half-metre steps, the spot itself inside the search.
+		_job_path = WalkJourney._plan_path(world.get("orbit") as SliceOrbit, p, at, clampi(ceili(away * 2.0) + 24, 41, 130))
+	if walks and DevHooks.has("bot-debug") and _now() - _job_said > 20.0:
+		_job_said = _now()
+		var held: Array[String] = []
+		for q: int in p.get_slide_collision_count():
+			var by: Object = p.get_slide_collision(q).get_collider()
+			held.append(str((by as Node).get_path()).right(70) if by is Node else str(by))
+		print("[bot-far] %.1f min  job: %.1f m left, way round %d marks to %.1f m from it, touches %s" % [_now() / 60.0, away, _job_path.size(),
+			_job_path[-1].distance_to(at) if not _job_path.is_empty() else -1.0, held])
 	while not _job_path.is_empty() and _job_path[0].distance_to(p.global_position) < 0.9:
 		_job_path.pop_front()
 		_job_near_t = _now()
@@ -2477,6 +2524,7 @@ var _job_at := Vector3.ZERO
 var _job_t: float = 0.0
 var _job_best: float = 0.0
 var _job_near_t: float = 0.0
+var _job_said: float = 0.0
 var _job_path: Array[Vector3] = []
 
 

@@ -104,7 +104,7 @@ func _fill(how: String) -> void:
 		Codex.unlock("relics:" + id)
 	for planet: String in Treasures.planets():
 		if all or planet == "verdance":
-			for d: Dictionary in Treasures.list(planet).slice(0, 99 if all else 4):
+			for d: Dictionary in Treasures.all(planet).slice(0, 99 if all else 4):
 				Treasures.keep(str(d["id"]))
 	if all:
 		for x: Dictionary in Museum.exhibits():
