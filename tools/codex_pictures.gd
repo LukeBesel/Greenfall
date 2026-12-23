@@ -70,6 +70,8 @@ func _run() -> void:
 				continue
 			var look: Dictionary = set_.call("look", key) if _has(set_, "look") else {}
 			var img: Image = await _photo(model, look)
+			img.convert(Image.FORMAT_RGBA8)  # one pixel not quite opaque keeps it RGBA (tests/test_texture_formats.gd)
+			img.set_pixel(0, 0, Color(img.get_pixel(0, 0), 0.996))
 			img.save_webp(to, true, 0.88)
 			made.append(img)
 			print("[codex-pictures] %s" % key)
@@ -186,7 +188,7 @@ static func _lamp(vp: SubViewport, col: Color, energy: float, turn: Vector3, r: 
 static func _sheet(all: Array[Image]) -> Image:
 	var cell := Vector2i(320, 240)
 	var cols: int = mini(5, all.size())
-	var out := Image.create(cell.x * cols, cell.y * ceili(all.size() / float(cols)), false, Image.FORMAT_RGB8)
+	var out := Image.create(cell.x * cols, cell.y * ceili(all.size() / float(cols)), false, Image.FORMAT_RGBA8)
 	for i: int in all.size():
 		var small: Image = all[i].duplicate()
 		small.resize(cell.x, cell.y, Image.INTERPOLATE_LANCZOS)

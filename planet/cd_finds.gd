@@ -187,7 +187,9 @@ func _bring_up_last() -> void:
 		return
 	var planet: String = SolarSystem.current_id()
 	var taken: Array[int] = []
-	for id: String in candidates(planet, GameState.current_hub):
+	for id: String in Tunes.cds_left(planet):
+		if _discs.has(id) or Treasures.cd_hidden(planet, id):
+			continue  # one that turned up before but whose disc is gone from the ground comes up again
 		var hid: int = _clean_hex_near((world.get("patch") as Node3D).global_position, taken)
 		if hid < 0:
 			return
@@ -200,12 +202,15 @@ func _clean_hex_near(at: Vector3, taken: Array[int]) -> int:
 	var f: SphereField = world.field
 	var best: int = -1
 	var best_d: float = INF
-	for c: int in f.grid.cells_around(f.grid.cell_at(at), FIRST_RINGS):
-		var d: float = f.hex_center(c).distance_to(at)
-		if d > FIRST_MIN_M and d < best_d and f.is_clean(c) and f.hex_hub[c] == 0 and not f.is_water(c) \
-				and not c in taken and spot(c).distance_to(f.hex_center(c)) < 6.0:
-			best = c
-			best_d = d
+	for rings: int in [FIRST_RINGS, FIRST_RINGS * 3]:  # farther only when he stands in a town or by the sea
+		for c: int in f.grid.cells_around(f.grid.cell_at(at), rings):
+			var d: float = f.hex_center(c).distance_to(at)
+			if d > FIRST_MIN_M and d < best_d and f.is_clean(c) and f.hex_hub[c] == 0 and not f.is_water(c) \
+					and not c in taken and spot(c).distance_to(f.hex_center(c)) < 6.0:
+				best = c
+				best_d = d
+		if best >= 0:
+			break
 	return best
 
 
