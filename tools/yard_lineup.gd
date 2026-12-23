@@ -37,6 +37,11 @@ const SHOTS: Dictionary = {
 	"belt_close": [Vector3(59.6, 1.7, 2.6), Vector3(56.6, 0.5, -0.9)],
 	"belt_far": [Vector3(78.0, 9.0, 24.0), Vector3(55.0, 0.5, -1.0)],
 	"signs": [Vector3(130.0, 2.6, 7.5), Vector3(130.0, 1.6, 0.0)],
+	"signs_close": [Vector3(128.0, 1.9, 2.5), Vector3(128.7, 1.45, 0.0)],  # two posts from the front
+	"signs_back": [Vector3(132.6, 2.3, -2.6), Vector3(131.4, 1.1, 0.0)],
+	"signs_play": [Vector3(130.0, 9.5, 10.5), Vector3(130.0, 1.0, 0.0)],  # about the play camera's height and distance
+	"signs_far": [Vector3(130.0, 4.0, 40.0), Vector3(130.0, 1.6, 0.0)],  # past the near meshes' range: the Far stand-ins
+	"signs_other": [Vector3(135.6, 1.5, 2.4), Vector3(135.2, 0.75, 0.0)],  # on a stalk, and a one-sided sign on a pole
 	"pod": [Vector3(152.5, 2.4, 5.5), Vector3(150.0, 1.3, 0.0)],
 	"lm_water_tower": [Vector3(16.0, 9.0, 232.0), Vector3(0.0, 9.0, 200.0)],
 	"lm_windpump": [Vector3(74.0, 7.0, 226.0), Vector3(60.0, 7.0, 200.0)],
@@ -310,6 +315,16 @@ func _build_v6() -> void:
 		var sp: MeshInstance3D = MachineArt.sign_post(ids[i], 1.7).mi(0.15)
 		sp.position = Vector3(130.0 + (i - 3) * 1.1, 0, 0)
 		add_child(sp)
+	var stalk: MeshInstance3D = MachineArt.sign_stalk("workbench").mi(0.15)  # as on the bench top and the roof edge
+	stalk.position = Vector3(134.6, 0, 0)
+	add_child(stalk)
+	var pole := YardArt.Kit.new()  # a one-sided sign, as on the bin bay's lamp post
+	pole.cyl(0.06, 1.6, Vector3(0, 0.8, 0), YardArt.TEAL_D)
+	MachineArt.put_sign(pole, "trash_bin", Vector3(0, 1.2, 0.14))
+	var pole_mi: MeshInstance3D = pole.mi(0.15)
+	pole_mi.position = Vector3(135.8, 0, 0)
+	pole_mi.rotation.y = 0.5
+	add_child(pole_mi)
 	var pod: Node3D = EscapePod.build()
 	pod.position = Vector3(150.0, 0, 0)
 	pod.rotation.y = PI * 0.8
