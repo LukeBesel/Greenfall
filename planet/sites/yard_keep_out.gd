@@ -73,10 +73,11 @@ func _bin_rect(g: Rect2) -> void:
 			(_bins[k] as Array).append(g)
 
 
-## Site-local (x, z) of a world direction, on the pad's plane.
+## Site-local (x, z) of a world direction, on the pad's plane. The other half of the globe counts as
+## far away from everything: the point opposite a house has the same x and z.
 func local(dir: Vector3) -> Vector2:
 	var p: Vector3 = xf_inv * (dir.normalized() * radius)
-	return Vector2(p.x, p.z)
+	return Vector2(p.x, p.z) if p.y >= -radius else Vector2(1e6, 1e6)
 
 
 func blocks_local(q: Vector2) -> bool:
