@@ -160,6 +160,17 @@ func test_a_later_planets_tv_shows_its_own_place() -> void:
 			assert_eq(VisionTvs.order_for(seed_v, pid), own, "the seed never moves them")
 
 
+func test_a_base_can_keep_ground_free() -> void:
+	var slot: Dictionary = {"free": [[-20, -24, 8, 4]]}
+	assert_true(VisionTvs.kept_free(slot, Vector3(-6.4, 3.0, -10.3)))
+	assert_false(VisionTvs.kept_free(slot, Vector3(30.0, 0.0, -10.0)))
+	assert_false(VisionTvs.kept_free({}, Vector3.ZERO))
+	for pid: String in VisionTvs.planets():
+		for s: Dictionary in VisionTvs.slots(pid):
+			for b: Array in s.get("free", []):
+				assert_true(b.size() == 4 and float(b[0]) < float(b[2]) and float(b[1]) < float(b[3]), "%s, base %d" % [pid, int(s["site"])])
+
+
 func test_finds_count_for_their_planet() -> void:
 	GameState.flags = {"visions_found": ["sea", "rime_lake", "rime_snow"]}
 	assert_eq(VisionTvs.found_ids("rime").size(), 2)

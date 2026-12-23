@@ -3,6 +3,7 @@ extends RefCounted
 ## landings with their letter boxes and the big bell. y = 0 is the sea.
 
 const TideProps := preload("res://planet/planets/tidewell/tide_props.gd")
+const GroveProps := preload("res://planet/planets/tidewell/grove_props.gd")
 const TIMBER := "paint:#8f6a47"
 const TIMBER_DARK := "paint:#664a33"
 const ROPE := "paint:#a08a60"
@@ -21,7 +22,8 @@ static func _done(root: Node3D, b: KitMesh.Builder, far_m: float = 420.0) -> Nod
 
 
 ## The bow looks along +Z, the wheel stands aft. Before Lumi gets it going its paint is worn.
-static func boat(running: bool) -> Node3D:
+## nets: -1 has the mail aboard, else the song's deck with so many cut nets (song_props.gd).
+static func boat(running: bool, plants: bool = false, nets: int = -1) -> Node3D:
 	var root := Node3D.new()
 	var b := KitMesh.Builder.new(5201, {}, "restored" if running else "broken")
 	var hull: Mesh = TideProps.hull_mesh(7.4, 2.7, 1.25, 0.6, 2.4, 0.42)
@@ -61,7 +63,11 @@ static func boat(running: bool) -> Node3D:
 	b.box(CREAM, Vector3(0.026, 0.12, 0.8), KitMesh.xf(foot + Vector3(0, 2.05, -0.42)), 0.004)
 	b.cyl("trim:warm" if running else "glass", 0.08, 0.14, KitMesh.xf(foot + Vector3(0, 2.3, 0)), 0.03, 8)
 	# Sacks of old mail along the sides.
-	for k: int in 4:
+	if plants:
+		GroveProps.cargo(b, deck)
+	elif nets >= 0:
+		load("res://planet/planets/tidewell/song_props.gd").call("cargo", b, deck, nets)
+	for k: int in 0 if plants or nets >= 0 else 4:
 		_sack(b, KitMesh.xf(Vector3(-0.72 if k % 2 == 0 else 0.72, deck + 0.03, -1.9 - 0.72 * floorf(k / 2.0)), Vector3(0, k * 71.0, 0)), 0.78)
 	# The plough: two boards to a point at the waterline, and a rolled net over them.
 	for s: float in [-1.0, 1.0]:

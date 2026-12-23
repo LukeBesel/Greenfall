@@ -57,6 +57,24 @@ func test_the_pilot_carries_the_seedlings_forward_and_sets_them_down_once() -> v
 	assert_lt(last.distance_to(table), 0.001, "the tray stays put after the claw moves away")
 
 
+func test_every_line_ends_before_the_next_and_on_its_own_picture() -> void:
+	var was: String = Settings.locale_override
+	for id: String in ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja"]:
+		Settings.locale_override = id
+		Settings.apply_language()
+		var film := 0.0
+		for lines: Array in [Homecoming.SPACE_LINES, Homecoming.SPACE_LINES_AWAKE, Homecoming.VAULT_LINES]:
+			var at: Array[float] = Homecoming.line_times(lines)
+			for i: int in lines.size():
+				assert_gte(at[i + 1] - at[i], Subtitles.total_time(Homecoming._spoken(lines[i])), "%s: %s" % [id, lines[i][0]])
+			if lines != Homecoming.SPACE_LINES_AWAKE:
+				film += at[-1]
+		gut.p("%s: %.0f s of film" % [id, film])
+		assert_lt(film, 80.0, "%s: the film stays short" % id)
+	Settings.locale_override = was
+	Settings.apply_language()
+
+
 func _stage() -> SpaceStage:
 	var st := SpaceStage.new()
 	add_child_autofree(st)

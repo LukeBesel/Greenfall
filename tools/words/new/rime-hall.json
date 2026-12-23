@@ -1,0 +1,1570 @@
+{
+ "start this board again": {
+  "de": "dieses Eisfeld neu beginnen",
+  "fr": "recommencer ce plateau",
+  "es": "empezar de nuevo este tablero",
+  "pt_BR": "recomeçar este tabuleiro",
+  "ja": "この盤をやり直す",
+  "zh_CN": "重新开始这片冰场"
+ },
+ "read the note": {
+  "de": "den Zettel lesen",
+  "fr": "lire le mot",
+  "es": "leer la nota",
+  "pt_BR": "ler o bilhete",
+  "ja": "メモを読む",
+  "zh_CN": "读便条"
+ },
+ "push the block": {
+  "de": "den Block schieben",
+  "fr": "pousser le bloc",
+  "es": "empujar el bloque",
+  "pt_BR": "empurrar o bloco",
+  "ja": "ブロックを押す",
+  "zh_CN": "推冰块"
+ },
+ "ring the camp bell": {
+  "de": "die Lagerglocke läuten",
+  "fr": "sonner la cloche du camp",
+  "es": "tocar la campana del campamento",
+  "pt_BR": "tocar o sino do acampamento",
+  "ja": "キャンプの鐘を鳴らす",
+  "zh_CN": "敲响营地钟"
+ },
+ "take back the last push": {
+  "de": "den letzten Schub zurücknehmen",
+  "fr": "annuler la dernière poussée",
+  "es": "deshacer el último empujón",
+  "pt_BR": "desfazer o último empurrão",
+  "ja": "最後のひと押しを取り消す",
+  "zh_CN": "撤回上一次推动"
+ },
+ "light the lamp": {
+  "de": "die Lampe anzünden",
+  "fr": "allumer la lampe",
+  "es": "encender la lámpara",
+  "pt_BR": "acender o lampião",
+  "ja": "ランプをともす",
+  "zh_CN": "点亮灯"
+ },
+ "read the guest book": {
+  "de": "das Gästebuch lesen",
+  "fr": "lire le livre d'or",
+  "es": "leer el libro de visitas",
+  "pt_BR": "ler o livro de visitas",
+  "ja": "ゲストブックを読む",
+  "zh_CN": "读宾客留言簿"
+ },
+ "sit down at the table": {
+  "de": "an den Tisch setzen",
+  "fr": "s'asseoir à la table",
+  "es": "sentarse a la mesa",
+  "pt_BR": "sentar-se à mesa",
+  "ja": "テーブルにつく",
+  "zh_CN": "在桌边坐下"
+ },
+ "THE GUEST BOOK": {
+  "de": "DAS GÄSTEBUCH",
+  "fr": "LE LIVRE D'OR",
+  "es": "EL LIBRO DE VISITAS",
+  "pt_BR": "O LIVRO DE VISITAS",
+  "ja": "ゲストブック",
+  "zh_CN": "宾客留言簿"
+ },
+ "Midwinter at Lantern Lake": {
+  "de": "Mittwinter am Laternensee",
+  "fr": "Solstice d'hiver au Lac des Lanternes",
+  "es": "Solsticio de invierno en el Lago de los Faroles",
+  "pt_BR": "Solstício de inverno no Lago das Lanternas",
+  "ja": "ランタン湖の真冬",
+  "zh_CN": "灯笼湖的隆冬"
+ },
+ "A NOTE ON THE CRATE": {
+  "de": "EIN ZETTEL AUF DER KISTE",
+  "fr": "UN MOT SUR LA CAISSE",
+  "es": "UNA NOTA SOBRE LA CAJA",
+  "pt_BR": "UM BILHETE NA CAIXA",
+  "ja": "木箱の上のメモ",
+  "zh_CN": "木箱上的便条"
+ },
+ "take the skates off": {
+  "de": "die Schlittschuhe ausziehen",
+  "fr": "enlever les patins",
+  "es": "quitarse los patines",
+  "pt_BR": "tirar os patins",
+  "ja": "スケート靴を脱ぐ",
+  "zh_CN": "脱下冰鞋"
+ },
+ "put the skates on": {
+  "de": "die Schlittschuhe anziehen",
+  "fr": "mettre les patins",
+  "es": "ponerse los patines",
+  "pt_BR": "calçar os patins",
+  "ja": "スケート靴をはく",
+  "zh_CN": "穿上冰鞋"
+ },
+ "sit down and listen": {
+  "de": "hinsetzen und zuhören",
+  "fr": "s'asseoir et écouter",
+  "es": "sentarse a escuchar",
+  "pt_BR": "sentar-se e escutar",
+  "ja": "座って耳をすます",
+  "zh_CN": "坐下来听"
+ },
+ "The sled leaves no mark on this ice. Get off and skate.": {
+  "de": "Der Schlitten hinterlässt auf diesem Eis keine Spur. Steig ab und lauf.",
+  "fr": "Le traîneau ne laisse aucune trace sur cette glace. Descends et patine.",
+  "es": "El trineo no deja marca en este hielo. Bájate y patina.",
+  "pt_BR": "O trenó não deixa marca neste gelo. Desça e patine.",
+  "ja": "ホバーそりでは、この氷に跡がつかない。降りて滑ろう。",
+  "zh_CN": "悬浮雪橇在这种冰上留不下痕迹。下来滑吧。"
+ },
+ "Too slow. This ice only lets go at speed.": {
+  "de": "Zu langsam. Dieses Eis gibt nur bei Tempo nach.",
+  "fr": "Trop lent. Cette glace ne cède qu'avec de la vitesse.",
+  "es": "Demasiado lento. Este hielo solo cede con velocidad.",
+  "pt_BR": "Devagar demais. Este gelo só cede com velocidade.",
+  "ja": "遅すぎる。この氷は、勢いがないと割れない。",
+  "zh_CN": "太慢了。这里的冰，要有速度才会裂开。"
+ },
+ "White ice. This line is dead from here on.": {
+  "de": "Weißes Eis. Ab hier ist diese Linie tot.",
+  "fr": "Glace blanche. À partir d'ici, cette ligne est morte.",
+  "es": "Hielo blanco. De aquí en adelante, esta línea está muerta.",
+  "pt_BR": "Gelo branco. Daqui em diante, esta linha está morta.",
+  "ja": "白い氷だ。この線は、ここから先には通じない。",
+  "zh_CN": "是白冰。这条线从这里起就走不通了。"
+ },
+ "White ice. The blades find nothing here.": {
+  "de": "Weißes Eis. Hier finden die Kufen keinen Halt.",
+  "fr": "Glace blanche. Les lames ne trouvent rien ici.",
+  "es": "Hielo blanco. Las cuchillas no encuentran nada aquí.",
+  "pt_BR": "Gelo branco. As lâminas não encontram nada aqui.",
+  "ja": "白い氷だ。ここでは刃が立たない。",
+  "zh_CN": "是白冰。冰刀在这里划不进去。"
+ },
+ "White ice. The crack ends here.": {
+  "de": "Weißes Eis. Hier endet der Riss.",
+  "fr": "Glace blanche. La fissure s'arrête ici.",
+  "es": "Hielo blanco. La grieta acaba aquí.",
+  "pt_BR": "Gelo branco. A rachadura termina aqui.",
+  "ja": "白い氷だ。ひびはここで途切れる。",
+  "zh_CN": "是白冰。裂缝到这里就断了。"
+ },
+ "The glide ended. Go on from the last hole.": {
+  "de": "Die Fahrt ist zu Ende. Mach am letzten Loch weiter.",
+  "fr": "La glisse s'est arrêtée. Repars du dernier trou.",
+  "es": "Te has parado. Sigue desde el último agujero.",
+  "pt_BR": "O deslize acabou. Continue do último buraco.",
+  "ja": "滑りが止まった。最後の穴から続けよう。",
+  "zh_CN": "滑行停了。从上一个冰洞接着滑。"
+ },
+ "Start at the last open hole. Its water is blue.": {
+  "de": "Fang am letzten offenen Loch an. Sein Wasser ist blau.",
+  "fr": "Pars du dernier trou ouvert. Son eau est bleue.",
+  "es": "Empieza en el último agujero abierto. Su agua es azul.",
+  "pt_BR": "Comece no último buraco aberto. A água dele é azul.",
+  "ja": "最後に開いた穴から始めよう。水が青く見える穴だ。",
+  "zh_CN": "从最后打开的冰洞开始。那里的水是蓝色的。"
+ },
+ "lift the lens": {
+  "de": "die Linse hochheben",
+  "fr": "soulever la lentille",
+  "es": "levantar la lente",
+  "pt_BR": "levantar a lente",
+  "ja": "レンズを持ち上げる",
+  "zh_CN": "拿起透镜"
+ },
+ "turn the prism": {
+  "de": "das Prisma drehen",
+  "fr": "tourner le prisme",
+  "es": "girar el prisma",
+  "pt_BR": "girar o prisma",
+  "ja": "プリズムを回す",
+  "zh_CN": "转动棱镜"
+ },
+ "turn the lens": {
+  "de": "die Linse drehen",
+  "fr": "tourner la lentille",
+  "es": "girar la lente",
+  "pt_BR": "girar a lente",
+  "ja": "レンズを回す",
+  "zh_CN": "转动透镜"
+ },
+ "set the lens down": {
+  "de": "die Linse absetzen",
+  "fr": "poser la lentille",
+  "es": "dejar la lente",
+  "pt_BR": "pousar a lente",
+  "ja": "レンズを置く",
+  "zh_CN": "放下透镜"
+ },
+ "light the last lamp": {
+  "de": "die letzte Lampe anzünden",
+  "fr": "allumer la dernière lampe",
+  "es": "encender la última lámpara",
+  "pt_BR": "acender o último lampião",
+  "ja": "最後のランプをともす",
+  "zh_CN": "点亮最后一盏灯"
+ },
+ "read the page on the lantern": {
+  "de": "die Seite an der Laterne lesen",
+  "fr": "lire la page sur la lanterne",
+  "es": "leer la página del farol",
+  "pt_BR": "ler a página na lanterna",
+  "ja": "ランタンに留めたページを読む",
+  "zh_CN": "读灯笼上的那页笔记"
+ },
+ "put the lenses back": {
+  "de": "die Linsen zurückstellen",
+  "fr": "remettre les lentilles en place",
+  "es": "devolver las lentes a su sitio",
+  "pt_BR": "pôr as lentes de volta",
+  "ja": "レンズを元に戻す",
+  "zh_CN": "把透镜放回原位"
+ },
+ "T O M A S ' S   N O T E B O O K": {
+  "de": "T O M A S '   N O T I Z B U C H",
+  "fr": "L E   C A R N E T   D E   T O M A S",
+  "es": "C U A D E R N O   D E   T O M A S",
+  "pt_BR": "C A D E R N O   D O   T O M A S",
+  "ja": "ト マ ス の 手 帳",
+  "zh_CN": "托 马 斯 的 笔 记 本"
+ },
+ "The first winter": {
+  "de": "Der erste Winter",
+  "fr": "Le premier hiver",
+  "es": "El primer invierno",
+  "pt_BR": "O primeiro inverno",
+  "ja": "最初の冬",
+  "zh_CN": "第一个冬天"
+ },
+ "The sun has gone for the year, and the heat goes down the pipe. I have forty trays of seedlings and nobody I can tell.\n\nToday I cut a lens out of the lake. It carried my lantern a hundred meters. That is further than the office ever looked.": {
+  "de": "Die Sonne ist für dieses Jahr fort, und die Wärme geht durchs Rohr davon. Ich habe vierzig Schalen mit Setzlingen und niemanden, dem ich es sagen kann.\n\nHeute habe ich eine Linse aus dem See geschnitten. Sie hat das Licht meiner Laterne hundert Meter weit getragen. So weit hat das Büro nie geschaut.",
+  "fr": "Le soleil est parti pour l'année, et la chaleur s'en va par la conduite. J'ai quarante caissettes de pousses et personne à qui le dire.\n\nAujourd'hui, j'ai taillé une lentille dans le lac. Elle a porté la lumière de ma lanterne à cent mètres. Le bureau n'a jamais regardé aussi loin.",
+  "es": "El sol se ha ido hasta el año que viene, y el calor se va por la tubería. Tengo cuarenta bandejas de brotes y nadie a quien contárselo.\n\nHoy he cortado una lente del hielo del lago. Ha llevado la luz de mi farol a cien metros. Más lejos de lo que la oficina ha mirado nunca.",
+  "pt_BR": "O sol se foi até o ano que vem, e o calor vai embora pelo cano. Tenho quarenta bandejas de mudas e ninguém a quem contar.\n\nHoje cortei uma lente do gelo do lago. Ela levou a luz da minha lanterna a cem metros. Mais longe do que o escritório jamais olhou.",
+  "ja": "今年の太陽はもう沈んだきりで、熱はパイプで運び去られていく。手元には苗のトレイが40枚。打ち明けられる相手はいない。\n\n今日、湖の氷からレンズを切り出した。ランタンの光が100メートル先まで届いた。事務所の連中が見ようとした範囲より、ずっと遠くだ。",
+  "zh_CN": "今年的太阳已经落下，不会再升起，热量也顺着管道流走了。我有四十盘幼苗，却没有一个能说的人。\n\n今天我从湖里切出了一块透镜。它把灯笼的光送出了一百米。办公室那些人，从来没看过这么远。"
+ },
+ "The prism": {
+  "de": "Das Prisma",
+  "fr": "Le prisme",
+  "es": "El prisma",
+  "pt_BR": "O prisma",
+  "ja": "プリズム",
+  "zh_CN": "棱镜"
+ },
+ "It broke my light in two and I swore at it for an hour. Then I saw that the beans lean to the green half and the moss likes the violet.\n\nGreen goes left, violet goes right. I have scratched one bar and two bars into the frames. My eyes are not what they were.": {
+  "de": "Es hat mein Licht in zwei Teile gebrochen, und ich habe es eine Stunde lang verflucht. Dann sah ich, dass sich die Bohnen zur grünen Hälfte neigen und das Moos das Violett mag.\n\nGrün geht nach links, Violett nach rechts. Ich habe einen Strich und zwei Striche in die Rahmen geritzt. Meine Augen sind nicht mehr die besten.",
+  "fr": "Il a cassé ma lumière en deux, et je l'ai maudit pendant une heure. Puis j'ai vu que les haricots se penchent vers la moitié verte et que la mousse aime le violet.\n\nLe vert part à gauche, le violet à droite. J'ai gravé un trait ou deux traits dans les cadres. Mes yeux ne sont plus ce qu'ils étaient.",
+  "es": "Me partió la luz en dos y me pasé una hora maldiciéndolo. Luego vi que las judías se inclinan hacia la mitad verde y que al musgo le gusta la violeta.\n\nEl verde va a la izquierda; el violeta, a la derecha. He grabado una raya y dos rayas en los marcos. Mis ojos ya no son lo que eran.",
+  "pt_BR": "Ele partiu a minha luz em duas e passei uma hora xingando. Depois vi que os feijões se inclinam para a metade verde e que o musgo gosta da violeta.\n\nO verde vai para a esquerda, o violeta vai para a direita. Risquei uma barra e duas barras nas molduras. Meus olhos já não são os mesmos.",
+  "ja": "光が二つに割れてしまい、1時間ほど毒づいていた。そのうち気がついた。豆は緑の光のほうへ伸び、苔は紫を好む。\n\n緑は左へ、紫は右へ。枠に線を1本と2本、刻んでおいた。私の目も、昔ほどは見えない。",
+  "zh_CN": "它把我的光劈成了两半，我冲它骂了一个钟头。后来我发现，豆苗朝绿色那半边长，苔藓喜欢紫色。\n\n绿光往左，紫光往右。我在框上分别刻了一道杠和两道杠。我的眼睛不如从前了。"
+ },
+ "The lens that walks": {
+  "de": "Die Linse, die wandert",
+  "fr": "La lentille qui marche",
+  "es": "La lente que camina",
+  "pt_BR": "A lente que anda",
+  "ja": "歩くレンズ",
+  "zh_CN": "会走路的透镜"
+ },
+ "I have more stands than lenses now, so one of them has to walk. I lift it, I set it down, and the light goes on the way I was pushing.\n\nTonight it froze in while I drank my coffee. Four minutes.": {
+  "de": "Ich habe jetzt mehr Ständer als Linsen, also muss eine davon wandern. Ich hebe sie hoch, ich setze sie ab, und das Licht geht in die Richtung weiter, in die ich geschoben habe.\n\nHeute Abend ist sie festgefroren, während ich meinen Kaffee trank. Vier Minuten.",
+  "fr": "J'ai maintenant plus de supports que de lentilles, alors il faut bien que l'une d'elles marche. Je la soulève, je la pose, et la lumière repart dans le sens où je poussais.\n\nCe soir, elle a été prise par la glace le temps de boire mon café. Quatre minutes.",
+  "es": "Ahora tengo más soportes que lentes, así que una de ellas tiene que caminar. La levanto, la dejo, y la luz sigue hacia donde yo empujaba.\n\nEsta noche se quedó atrapada en el hielo mientras me tomaba el café. Cuatro minutos.",
+  "pt_BR": "Agora tenho mais suportes do que lentes, então uma delas tem que andar. Eu a levanto, pouso, e a luz segue para onde eu estava empurrando.\n\nHoje à noite ela ficou presa no gelo enquanto eu tomava café. Quatro minutos.",
+  "ja": "レンズより台のほうが多くなったので、一つには歩いてもらう。持ち上げて、置く。すると光は、私が押していた向きへ進んでいく。\n\n今夜、コーヒーを飲んでいる間に凍りついてしまった。たったの4分だ。",
+  "zh_CN": "现在底座比透镜多，所以得有一块透镜来回走。我把它拿起来，再放下，光就朝我推的方向射出去。\n\n今晚我喝杯咖啡的工夫，它就冻住了。才四分钟。"
+ },
+ "The last page": {
+  "de": "Die letzte Seite",
+  "fr": "La dernière page",
+  "es": "La última página",
+  "pt_BR": "A última página",
+  "ja": "最後のページ",
+  "zh_CN": "最后一页"
+ },
+ "They are closing the wells. The ship takes the crew on Friday, and it has no room for trays.\n\nI have wrapped the small ones in my coat. The lenses stay out on the ice. If somebody comes: one lantern is enough. Keep turning until something answers.\n\nTomas": {
+  "de": "Sie schließen die Bohrlöcher. Am Freitag nimmt das Schiff die Leute mit, und für Schalen ist kein Platz.\n\nDie Kleinen habe ich in meinen Mantel gewickelt. Die Linsen bleiben draußen auf dem Eis. Falls jemand kommt: Eine Laterne reicht. Dreh weiter, bis etwas antwortet.\n\nTomas",
+  "fr": "Ils ferment les puits. Le vaisseau emmène l'équipe vendredi, et il n'y a pas de place pour des caissettes.\n\nJ'ai enveloppé les petites dans mon manteau. Les lentilles restent dehors, sur la glace. Si quelqu'un vient : une seule lanterne suffit. Continue de tourner jusqu'à ce que quelque chose réponde.\n\nTomas",
+  "es": "Van a cerrar los pozos. La nave se lleva a la cuadrilla el viernes y no tiene sitio para bandejas.\n\nHe envuelto los más pequeños en mi abrigo. Las lentes se quedan fuera, en el hielo. Si viene alguien: con un farol basta. Sigue girando hasta que algo responda.\n\nTomas",
+  "pt_BR": "Vão fechar os poços. A nave leva a equipe na sexta-feira e não tem espaço para bandejas.\n\nEmbrulhei as menores no meu casaco. As lentes ficam lá fora, no gelo. Se alguém vier: uma lanterna basta. Continue girando até que algo responda.\n\nTomas",
+  "ja": "採掘坑が閉鎖される。金曜の船が作業員を乗せていくが、苗のトレイを積む場所はない。\n\n小さい苗は私のコートで包んだ。レンズは氷の上に置いていく。もし誰かが来たら。ランタンは一つあれば足りる。何かが応えてくれるまで、回し続けてほしい。\n\nトマス",
+  "zh_CN": "矿井要关了。星期五的船来接大家走，船上没有地方放育苗盘。\n\n小的那些，我用外套裹好了。透镜就留在冰面上。如果有人来：一盏灯笼就够了。一直转下去，直到有什么回应你。\n\n托马斯"
+ },
+ "Once a year they sat here and nobody talked about work. There is no memo about it.": {
+  "de": "Einmal im Jahr saßen sie hier, und niemand sprach von der Arbeit. Darüber gibt es kein Memo.",
+  "fr": "Une fois par an, ils s'asseyaient ici et personne ne parlait du travail. Aucune note n'en parle.",
+  "es": "Una vez al año se sentaban aquí y nadie hablaba de trabajo. No hay ningún memorando sobre eso.",
+  "pt_BR": "Uma vez por ano eles se sentavam aqui e ninguém falava de trabalho. Não há nenhum memorando sobre isso.",
+  "ja": "年に一度、みんなここに座って、誰も仕事の話をしなかった。それについての通達は、一通も残っていない。",
+  "zh_CN": "每年有一次，他们坐在这里，谁也不谈工作。这件事，没有任何通告提到过。"
+ },
+ "This is the sky they came out to look at. It never sent anyone a bill.": {
+  "de": "Das ist der Himmel, für den sie herauskamen. Er hat nie jemandem eine Rechnung geschickt.",
+  "fr": "C'est ce ciel qu'ils sortaient regarder. Il n'a jamais envoyé de facture à personne.",
+  "es": "Este es el cielo que salían a mirar. Nunca le pasó la factura a nadie.",
+  "pt_BR": "Este é o céu que eles saíam para ver. Ele nunca mandou a conta para ninguém.",
+  "ja": "みんなが外へ出て見上げたのは、この空だよ。空は誰にも、請求書を送らなかった。",
+  "zh_CN": "他们走出来，就是为了看这片天空。它从没给谁寄过账单。"
+ },
+ "The door stays open. If anyone comes back, they will see the light from the ridge.": {
+  "de": "Die Tür bleibt offen. Wenn jemand zurückkommt, sieht er das Licht schon vom Kamm aus.",
+  "fr": "La porte reste ouverte. Si quelqu'un revient, il verra la lumière depuis la crête.",
+  "es": "La puerta se queda abierta. Si alguien vuelve, verá la luz desde la loma.",
+  "pt_BR": "A porta fica aberta. Se alguém voltar, vai ver a luz lá da serra.",
+  "ja": "扉は開けておこう。誰かが帰ってきたら、尾根からこの明かりが見える。",
+  "zh_CN": "门就一直开着吧。要是有人回来，在山脊上就能看见这灯光。"
+ },
+ "There. That is what a lake sounds like. I had almost forgotten it myself.": {
+  "de": "Da. So klingt ein See. Ich hatte es selbst fast vergessen.",
+  "fr": "Voilà. C'est le bruit que fait un lac. Je l'avais presque oublié moi-même.",
+  "es": "Ahí está. Así suena un lago. Casi lo había olvidado yo también.",
+  "pt_BR": "Pronto. É assim que soa um lago. Até eu tinha quase esquecido.",
+  "ja": "ほら。これが湖の音だよ。わたしも忘れかけていた。",
+  "zh_CN": "听。这就是湖的声音。连我自己都快忘了。"
+ },
+ "You asked me every night, Lumi. I always said tomorrow. This is tomorrow.": {
+  "de": "Du hast mich jeden Abend gefragt, Lumi. Ich habe immer gesagt: morgen. Jetzt ist morgen.",
+  "fr": "Tu me le demandais tous les soirs, Lumi. Je répondais toujours demain. Demain, c'est maintenant.",
+  "es": "Me lo pedías cada noche, Lumi. Yo siempre decía que mañana. Hoy es mañana.",
+  "pt_BR": "Você me pedia toda noite, Lumi. Eu sempre dizia amanhã. Hoje é amanhã.",
+  "ja": "きみは毎晩聞いてきたね、Lumi。わたしはいつも、また明日と答えた。今日が、その明日だよ。",
+  "zh_CN": "你每天晚上都问我，Lumi。我总说明天。今天就是那个明天。"
+ },
+ "We can stay a while. Nobody is waiting, and it has a lot to say.": {
+  "de": "Wir können eine Weile bleiben. Niemand wartet, und er hat viel zu erzählen.",
+  "fr": "On peut rester un moment. Personne ne nous attend, et il a beaucoup à dire.",
+  "es": "Podemos quedarnos un rato. Nadie nos espera, y el lago tiene mucho que contar.",
+  "pt_BR": "Podemos ficar um pouco. Ninguém está esperando, e o lago tem muito a dizer.",
+  "ja": "しばらくここにいよう。待っている人はいないし、湖には話したいことがたくさんあるようだ。",
+  "zh_CN": "我们可以多待一会儿。没有人在等，它也有很多话要说。"
+ },
+ "There. They think it is morning.": {
+  "de": "Da. Sie glauben, es ist Morgen.",
+  "fr": "Voilà. Elles croient que c'est le matin.",
+  "es": "Ya está. Creen que es de día.",
+  "pt_BR": "Pronto. Elas acham que é de manhã.",
+  "ja": "ほら。苗たちは、朝が来たと思っているよ。",
+  "zh_CN": "看。它们以为天亮了。"
+ },
+ "He did this every night for eleven years, so that something here would be green.": {
+  "de": "Elf Jahre lang hat er das jede Nacht getan, damit hier etwas grün ist.",
+  "fr": "Il a fait ça chaque nuit pendant onze ans, pour qu'il y ait ici quelque chose de vert.",
+  "es": "Hizo esto cada noche durante once años, para que aquí hubiera algo verde.",
+  "pt_BR": "Ele fez isso toda noite, durante onze anos, para que algo aqui fosse verde.",
+  "ja": "彼は11年間、毎晩これを続けた。ここに何か一つ、緑のものがあるように。",
+  "zh_CN": "他每天晚上都这么做，做了十一年，只为让这里有一点绿色。"
+ },
+ "I said it was a long night, Lumi. I never said it was a bad one.": {
+  "de": "Ich habe gesagt, es ist eine lange Nacht, Lumi. Ich habe nie gesagt, dass es eine schlechte ist.",
+  "fr": "J'ai dit que la nuit serait longue, Lumi. Je n'ai jamais dit qu'elle serait mauvaise.",
+  "es": "Dije que era una noche larga, Lumi. Nunca dije que fuera mala.",
+  "pt_BR": "Eu disse que era uma noite longa, Lumi. Nunca disse que era ruim.",
+  "ja": "長い夜だとは言ったよ、Lumi。悪い夜だとは、一度も言っていない。",
+  "zh_CN": "我说过这一夜很长，Lumi。可我从没说过它不好。"
+ },
+ "The long night": {
+  "de": "Die lange Nacht",
+  "fr": "La longue nuit",
+  "es": "La larga noche",
+  "pt_BR": "A longa noite",
+  "ja": "長い夜",
+  "zh_CN": "长夜"
+ },
+ "No sun here until spring. The seedlings need another one.": {
+  "de": "Bis zum Frühling keine Sonne. Die Setzlinge brauchen eine andere.",
+  "fr": "Pas de soleil ici avant le printemps. Il en faut un autre aux pousses.",
+  "es": "Aquí no habrá sol hasta la primavera. Los brotes necesitan otro.",
+  "pt_BR": "Aqui não tem sol até a primavera. As mudas precisam de outro.",
+  "ja": "ここは春まで日が昇らない。苗には、別の太陽が必要だ。",
+  "zh_CN": "这里到春天才有太阳。幼苗需要另一个太阳。"
+ },
+ "Every glass bed is lit, and the seedlings are up.": {
+  "de": "Jedes Glasbeet hat Licht, und die Setzlinge sind aufgegangen.",
+  "fr": "Chaque parterre de verre est éclairé, et les pousses sont sorties.",
+  "es": "Todos los bancales de cristal tienen luz, y los brotes han salido.",
+  "pt_BR": "Todos os canteiros de vidro têm luz, e as mudas brotaram.",
+  "ja": "ガラスの苗床すべてに光が届き、苗が起き上がった。",
+  "zh_CN": "每个玻璃苗床都亮了，幼苗也挺起来了。"
+ },
+ "What a lake sounds like": {
+  "de": "Wie ein See klingt",
+  "fr": "Le bruit que fait un lac",
+  "es": "Así suena un lago",
+  "pt_BR": "O som de um lago",
+  "ja": "湖の音",
+  "zh_CN": "湖的声音"
+ },
+ "I promised you a lake, Lumi. I think I know how it is done.": {
+  "de": "Ich habe dir einen See versprochen, Lumi. Ich glaube, ich weiß jetzt, wie es geht.",
+  "fr": "Je t'ai promis un lac, Lumi. Je crois savoir comment on s'y prend.",
+  "es": "Te prometí un lago, Lumi. Creo que ya sé cómo se hace.",
+  "pt_BR": "Eu prometi um lago a você, Lumi. Acho que sei como se faz.",
+  "ja": "湖の音を聞かせると約束したね、Lumi。やり方がわかった気がする。",
+  "zh_CN": "我答应过让你听湖的声音，Lumi。我想，我知道该怎么做了。"
+ },
+ "The ice let go. Lantern Lake can be heard from the shore.": {
+  "de": "Das Eis hat nachgegeben. Man hört den Laternensee vom Ufer aus.",
+  "fr": "La glace a cédé. On entend le Lac des Lanternes depuis la rive.",
+  "es": "El hielo ha cedido. El Lago de los Faroles se oye desde la orilla.",
+  "pt_BR": "O gelo cedeu. Dá para ouvir o Lago das Lanternas da margem.",
+  "ja": "氷がほどけた。ランタン湖の音が、岸まで聞こえてくる。",
+  "zh_CN": "冰松开了。在岸边就能听见灯笼湖的声音。"
+ },
+ "The midwinter hall": {
+  "de": "Die Mittwinterhalle",
+  "fr": "La salle du solstice",
+  "es": "El salón del solsticio",
+  "pt_BR": "O salão do solstício",
+  "ja": "真冬の広間",
+  "zh_CN": "隆冬大厅"
+ },
+ "They never finished their last hall. We could, Lumi.": {
+  "de": "Ihre letzte Halle haben sie nie fertig gebaut. Wir könnten es, Lumi.",
+  "fr": "Ils n'ont jamais fini leur dernière salle. Nous, on pourrait, Lumi.",
+  "es": "Nunca terminaron su último salón. Podríamos hacerlo nosotros, Lumi.",
+  "pt_BR": "Eles nunca terminaram o último salão. Nós podemos terminar, Lumi.",
+  "ja": "みんなは最後の広間を完成できなかった。わたしたちならできるよ、Lumi。",
+  "zh_CN": "他们最后那座大厅一直没有完工。我们可以把它建完，Lumi。"
+ },
+ "A hall of ice stands at Lantern Lake, with its lamps lit.": {
+  "de": "Am Laternensee steht eine Halle aus Eis, und ihre Lampen brennen.",
+  "fr": "Une salle de glace se dresse au Lac des Lanternes, toutes lampes allumées.",
+  "es": "Hay un salón de hielo en el Lago de los Faroles, con las lámparas encendidas.",
+  "pt_BR": "Há um salão de gelo no Lago das Lanternas, com os lampiões acesos.",
+  "ja": "ランタン湖に、ランプのともる氷の広間が立っている。",
+  "zh_CN": "灯笼湖上立着一座冰的大厅，里面灯火通明。"
+ },
+ "Light the old lantern": {
+  "de": "Zünde die alte Laterne an",
+  "fr": "Allume la vieille lanterne",
+  "es": "Enciende el viejo farol",
+  "pt_BR": "Acenda a velha lanterna",
+  "ja": "古いランタンをともす",
+  "zh_CN": "点亮旧灯笼"
+ },
+ "Light the lantern": {
+  "de": "Zünde die Laterne an",
+  "fr": "Allume la lanterne",
+  "es": "Enciende el farol",
+  "pt_BR": "Acenda a lanterna",
+  "ja": "ランタンをともす",
+  "zh_CN": "点亮灯笼"
+ },
+ "An old lantern stands on the ice. Press {interact} at it.": {
+  "de": "Auf dem Eis steht eine alte Laterne. Drück dort {interact}.",
+  "fr": "Une vieille lanterne se dresse sur la glace. Appuie sur {interact} devant elle.",
+  "es": "Hay un viejo farol sobre el hielo. Pulsa {interact} junto a él.",
+  "pt_BR": "Há uma velha lanterna sobre o gelo. Aperte {interact} perto dela.",
+  "ja": "氷の上に古いランタンがある。そばで{interact}を押そう。",
+  "zh_CN": "冰面上立着一盏旧灯笼。走到旁边按 {interact}。"
+ },
+ "Follow the marker out onto the ice. The lantern is at the near end of it.": {
+  "de": "Folge der Markierung hinaus aufs Eis. Die Laterne steht am vorderen Ende.",
+  "fr": "Suis le repère jusque sur la glace. La lanterne est au bord le plus proche.",
+  "es": "Sigue el marcador hasta el hielo. El farol está en el extremo más cercano.",
+  "pt_BR": "Siga o marcador até o gelo. A lanterna fica na ponta mais próxima.",
+  "ja": "マーカーをたどって氷の上へ出よう。ランタンは手前の端にある。",
+  "zh_CN": "跟着标记走到冰面上。灯笼就在靠近你的这一头。"
+ },
+ "The seedlings are warm now, Lumi. But there is no sun out here until spring.": {
+  "de": "Die Setzlinge haben es jetzt warm, Lumi. Aber bis zum Frühling gibt es hier draußen keine Sonne.",
+  "fr": "Les pousses sont au chaud maintenant, Lumi. Mais ici, pas de soleil avant le printemps.",
+  "es": "Los brotes ya no pasan frío, Lumi. Pero aquí fuera no habrá sol hasta la primavera.",
+  "pt_BR": "As mudas já estão aquecidas, Lumi. Mas aqui fora não tem sol até a primavera.",
+  "ja": "苗はもう温かいよ、Lumi。でもここは、春まで日が昇らない。",
+  "zh_CN": "幼苗现在暖和了，Lumi。可是这里到春天才会有太阳。"
+ },
+ "Wake the first glass bed": {
+  "de": "Weck das erste Glasbeet",
+  "fr": "Réveille le premier parterre de verre",
+  "es": "Despierta el primer bancal de cristal",
+  "pt_BR": "Desperte o primeiro canteiro de vidro",
+  "ja": "最初のガラスの苗床を起こす",
+  "zh_CN": "唤醒第一个玻璃苗床"
+ },
+ "The first glass bed": {
+  "de": "Das erste Glasbeet",
+  "fr": "Le premier parterre",
+  "es": "Primer bancal de cristal",
+  "pt_BR": "Primeiro canteiro de vidro",
+  "ja": "最初のガラスの苗床",
+  "zh_CN": "第一个玻璃苗床"
+ },
+ "Press {interact} at the lens to turn it. Send the light onto the bed.": {
+  "de": "Drück an der Linse {interact}, um sie zu drehen. Schick das Licht auf das Beet.",
+  "fr": "Appuie sur {interact} devant la lentille pour la tourner. Envoie la lumière sur le parterre.",
+  "es": "Pulsa {interact} junto a la lente para girarla. Lleva la luz hasta el bancal.",
+  "pt_BR": "Aperte {interact} perto da lente para girá-la. Mande a luz para o canteiro.",
+  "ja": "レンズのそばで{interact}を押すと回せる。光を苗床に当てよう。",
+  "zh_CN": "在透镜旁按 {interact} 转动它。把光送到苗床上。"
+ },
+ "The light leaves the lens where its brass hood points.": {
+  "de": "Das Licht verlässt die Linse dort, wohin ihre Messinghaube zeigt.",
+  "fr": "La lumière sort de la lentille là où pointe son capot de laiton.",
+  "es": "La luz sale de la lente hacia donde apunta su visera de latón.",
+  "pt_BR": "A luz sai da lente para onde aponta a aba de latão.",
+  "ja": "光は、レンズの真ちゅうのフードが向いているほうへ出る。",
+  "zh_CN": "透镜的黄铜罩朝哪边，光就从哪边射出。"
+ },
+ "Tomas cut that lens out of the lake. Clear ice bends light as well as glass does.": {
+  "de": "Tomas hat diese Linse aus dem See geschnitten. Klares Eis bricht Licht so gut wie Glas.",
+  "fr": "Tomas a taillé cette lentille dans le lac. La glace claire dévie la lumière aussi bien que le verre.",
+  "es": "Tomas cortó esa lente del hielo del lago. El hielo claro desvía la luz tan bien como el cristal.",
+  "pt_BR": "O Tomas cortou essa lente do gelo do lago. Gelo límpido desvia a luz tão bem quanto o vidro.",
+  "ja": "そのレンズは、トマスが湖の氷から切り出したものだよ。澄んだ氷は、ガラスと同じくらいよく光を曲げる。",
+  "zh_CN": "那块透镜是托马斯从湖里切出来的。清澈的冰折光，不比玻璃差。"
+ },
+ "Light both beds at once": {
+  "de": "Beleuchte beide Beete gleichzeitig",
+  "fr": "Éclaire les deux parterres à la fois",
+  "es": "Ilumina los dos bancales a la vez",
+  "pt_BR": "Ilumine os dois canteiros juntos",
+  "ja": "二つの苗床を同時に照らす",
+  "zh_CN": "同时照亮两个苗床"
+ },
+ "Light both beds": {
+  "de": "Beleuchte beide Beete",
+  "fr": "Éclaire deux parterres",
+  "es": "Ilumina los dos bancales",
+  "pt_BR": "Ilumine os dois canteiros",
+  "ja": "二つの苗床を照らす",
+  "zh_CN": "照亮两个苗床"
+ },
+ "A lit bed lets the light through, on to what stands behind it.": {
+  "de": "Ein beleuchtetes Beet lässt das Licht durch, zu dem, was dahinter steht.",
+  "fr": "Un parterre éclairé laisse passer la lumière vers ce qui se trouve derrière.",
+  "es": "Un bancal iluminado deja pasar la luz hacia lo que hay detrás.",
+  "pt_BR": "Um canteiro iluminado deixa a luz passar para o que está atrás dele.",
+  "ja": "照らされた苗床は光を通す。光はその後ろにあるものへ届く。",
+  "zh_CN": "亮起的苗床会让光透过去，照到后面的东西。"
+ },
+ "The stars scratched into the ice show what is in line.": {
+  "de": "Die ins Eis geritzten Sterne zeigen, was auf einer Linie liegt.",
+  "fr": "Les étoiles gravées dans la glace montrent ce qui est aligné.",
+  "es": "Las estrellas grabadas en el hielo muestran qué está alineado.",
+  "pt_BR": "As estrelas riscadas no gelo mostram o que está alinhado.",
+  "ja": "氷に刻まれた星を見れば、何が一直線に並んでいるかわかる。",
+  "zh_CN": "看冰上刻的星星，就知道哪些东西在一条直线上。"
+ },
+ "He kept a whole garden alive with one lantern. He was stubborn. I like him.": {
+  "de": "Mit einer einzigen Laterne hat er einen ganzen Garten am Leben gehalten. Er war stur. Ich mag ihn.",
+  "fr": "Il a gardé tout un jardin en vie avec une seule lanterne. Il était têtu. Je l'aime bien.",
+  "es": "Mantuvo vivo un jardín entero con un solo farol. Era terco. Me cae bien.",
+  "pt_BR": "Ele manteve um jardim inteiro vivo com uma lanterna só. Era teimoso. Gosto dele.",
+  "ja": "彼はランタン一つで、庭をまるごと生かし続けた。頑固な人だね。わたしは好きだよ。",
+  "zh_CN": "他靠一盏灯笼养活了整座花园。真是个倔脾气。我喜欢他。"
+ },
+ "Find a way past the ice": {
+  "de": "Finde einen Weg am Eis vorbei",
+  "fr": "Trouve un passage malgré la glace",
+  "es": "Encuentra un paso a través del hielo",
+  "pt_BR": "Ache um caminho através do gelo",
+  "ja": "氷の先へ進む道を見つける",
+  "zh_CN": "找到越过冰的路"
+ },
+ "A way past the ice": {
+  "de": "Ein Weg am Eis vorbei",
+  "fr": "Un passage dans la glace",
+  "es": "Un paso a través del hielo",
+  "pt_BR": "Um caminho pelo gelo",
+  "ja": "氷の先への道",
+  "zh_CN": "越过冰的路"
+ },
+ "Light melts a block of ice for good. Then the way is open.": {
+  "de": "Licht schmilzt einen Eisblock für immer. Dann ist der Weg frei.",
+  "fr": "La lumière fait fondre un bloc de glace pour de bon. Ensuite, la voie est libre.",
+  "es": "La luz derrite un bloque de hielo para siempre. Entonces queda el paso libre.",
+  "pt_BR": "A luz derrete um bloco de gelo de vez. Aí o caminho fica livre.",
+  "ja": "光で解けた氷の塊は、もう元に戻らない。それで道が開く。",
+  "zh_CN": "光能把大冰块彻底融掉。路就通了。"
+ },
+ "Hold the light on the ice until it is gone, then go on behind it.": {
+  "de": "Halte das Licht auf das Eis, bis es weg ist. Dann geht es dahinter weiter.",
+  "fr": "Garde la lumière sur la glace jusqu'à ce qu'elle disparaisse, puis continue derrière.",
+  "es": "Mantén la luz sobre el hielo hasta que desaparezca y sigue por detrás.",
+  "pt_BR": "Mantenha a luz no gelo até ele sumir, depois siga por trás dele.",
+  "ja": "氷が消えるまで光を当て続けよう。それから、その奥へ進む。",
+  "zh_CN": "让光一直照着冰，直到它消失，再继续往后面走。"
+ },
+ "There is ice in the way. Light is patient with ice. We can be, too.": {
+  "de": "Da ist Eis im Weg. Licht hat Geduld mit Eis. Die können wir auch haben.",
+  "fr": "Il y a de la glace sur le chemin. La lumière est patiente avec la glace. On peut l'être aussi.",
+  "es": "Hay hielo en medio. La luz tiene paciencia con el hielo. Nosotros también podemos tenerla.",
+  "pt_BR": "Tem gelo no caminho. A luz tem paciência com o gelo. Nós também podemos ter.",
+  "ja": "氷が道をふさいでいる。光は氷を相手に、気長に待てる。わたしたちもそうしよう。",
+  "zh_CN": "有冰挡着路。光对冰很有耐心。我们也可以。"
+ },
+ "Split the light in two": {
+  "de": "Teile das Licht in zwei Hälften",
+  "fr": "Sépare la lumière en deux",
+  "es": "Divide la luz en dos",
+  "pt_BR": "Divida a luz em duas",
+  "ja": "光を二つに分ける",
+  "zh_CN": "把光分成两束"
+ },
+ "Split the light": {
+  "de": "Teile das Licht",
+  "fr": "Sépare la lumière",
+  "es": "Divide la luz",
+  "pt_BR": "Divida a luz",
+  "ja": "光を分ける",
+  "zh_CN": "把光分开"
+ },
+ "A prism sends green light to its left and violet to its right.": {
+  "de": "Ein Prisma schickt grünes Licht nach links und violettes nach rechts.",
+  "fr": "Un prisme envoie la lumière verte à sa gauche et la violette à sa droite.",
+  "es": "Un prisma envía luz verde a su izquierda y violeta a su derecha.",
+  "pt_BR": "Um prisma manda luz verde para a esquerda dele e violeta para a direita.",
+  "ja": "プリズムは、緑の光を左へ、紫の光を右へ送る。",
+  "zh_CN": "棱镜把绿光送往左边，紫光送往右边。"
+ },
+ "Both parts of the light can pass through as many beds as you like.": {
+  "de": "Beide Teile des Lichts können durch beliebig viele Beete gehen.",
+  "fr": "Les deux parties de la lumière peuvent traverser autant de parterres que tu veux.",
+  "es": "Las dos partes de la luz pueden atravesar tantos bancales como quieras.",
+  "pt_BR": "As duas partes da luz podem atravessar quantos canteiros você quiser.",
+  "ja": "分かれた光はどちらも、苗床をいくつでも通り抜けられる。",
+  "zh_CN": "分开的两束光，都能穿过任意多个苗床。"
+ },
+ "That one is not a lens. It takes the light apart. He wrote \"careful\" on its case.": {
+  "de": "Das da ist keine Linse. Es zerlegt das Licht. Auf den Kasten hat er „Vorsicht“ geschrieben.",
+  "fr": "Ça, ce n'est pas une lentille. Ça décompose la lumière. Il a écrit « attention » sur l'étui.",
+  "es": "Eso no es una lente. Separa la luz en partes. Él escribió «cuidado» en el estuche.",
+  "pt_BR": "Isso não é uma lente. Separa a luz em partes. O Tomas escreveu \"cuidado\" no estojo.",
+  "ja": "それはレンズじゃない。光をばらばらにするものだ。ケースに彼の字で「注意」と書いてある。",
+  "zh_CN": "那个不是透镜。它会把光拆开。他在盒子上写了“小心”。"
+ },
+ "Give each bed its color": {
+  "de": "Gib jedem Beet seine Farbe",
+  "fr": "Donne sa couleur à chaque parterre",
+  "es": "Dale a cada bancal su color",
+  "pt_BR": "Dê a cada canteiro a sua cor",
+  "ja": "それぞれの苗床に合う色を届ける",
+  "zh_CN": "给每个苗床送去它要的颜色"
+ },
+ "Each bed its color": {
+  "de": "Jedem Beet seine Farbe",
+  "fr": "À chacun sa couleur",
+  "es": "Cada bancal, su color",
+  "pt_BR": "Cada canteiro, sua cor",
+  "ja": "苗床に合う色を",
+  "zh_CN": "各有各的颜色"
+ },
+ "One bar wants green, two bars want violet. A plain bed takes any.": {
+  "de": "Ein Strich will Grün, zwei Striche wollen Violett. Ein Beet ohne Strich nimmt jedes Licht.",
+  "fr": "Un trait veut du vert, deux traits du violet. Un parterre sans trait prend tout.",
+  "es": "Una raya pide verde; dos rayas, violeta. Un bancal sin rayas acepta cualquiera.",
+  "pt_BR": "Uma barra pede verde, duas barras pedem violeta. Um canteiro sem barras aceita qualquer uma.",
+  "ja": "線1本は緑、線2本は紫。印のない苗床は何色でもいい。",
+  "zh_CN": "一道杠要绿光，两道杠要紫光。没有杠的苗床什么光都行。"
+ },
+ "Follow each half of the light by itself. They may cross.": {
+  "de": "Folge jeder Hälfte des Lichts für sich. Sie dürfen sich kreuzen.",
+  "fr": "Suis chaque moitié de la lumière séparément. Elles peuvent se croiser.",
+  "es": "Sigue cada mitad de la luz por separado. Pueden cruzarse.",
+  "pt_BR": "Siga cada metade da luz separadamente. Elas podem se cruzar.",
+  "ja": "分かれた光を片方ずつ目で追おう。交差してもかまわない。",
+  "zh_CN": "把两束光分开来看。它们可以交叉。"
+ },
+ "Some of them only grow in green, some only in violet. I knew a crew like that.": {
+  "de": "Manche wachsen nur in Grün, manche nur in Violett. Ich kannte mal ein Team, das war genauso.",
+  "fr": "Certaines ne poussent que dans le vert, d'autres que dans le violet. J'ai connu une équipe comme ça.",
+  "es": "Algunos solo crecen con luz verde y otros solo con violeta. Conocí a un equipo así.",
+  "pt_BR": "Algumas só crescem na luz verde, outras só na violeta. Conheci uma equipe assim.",
+  "ja": "緑の光でしか育たない苗もあれば、紫でしか育たない苗もある。昔、そういうクルーがいたよ。",
+  "zh_CN": "有的只在绿光里长，有的只在紫光里长。我以前认识一队人，也是这样。"
+ },
+ "Move a lens to a better place": {
+  "de": "Stell eine Linse an einen neuen Platz",
+  "fr": "Déplace une lentille au bon endroit",
+  "es": "Lleva una lente a un sitio mejor",
+  "pt_BR": "Leve uma lente a um lugar melhor",
+  "ja": "レンズをもっといい場所へ移す",
+  "zh_CN": "把透镜移到更好的位置"
+ },
+ "Move a lens": {
+  "de": "Versetze eine Linse",
+  "fr": "Déplace une lentille",
+  "es": "Mueve una lente",
+  "pt_BR": "Mova uma lente",
+  "ja": "レンズを移す",
+  "zh_CN": "移动透镜"
+ },
+ "{interact} lifts it and sets it down. The light leaves away from you.": {
+  "de": "Mit {interact} hebst du sie hoch und setzt sie ab. Das Licht geht von dir weg.",
+  "fr": "{interact} la soulève et la pose. La lumière part à l'opposé de toi.",
+  "es": "{interact} la levanta y la deja. La luz sale en dirección contraria a ti.",
+  "pt_BR": "{interact} levanta e pousa a lente. A luz sai na direção oposta a você.",
+  "ja": "{interact}で持ち上げ、もう一度押すと置く。光は自分と反対の側へ出る。",
+  "zh_CN": "按 {interact} 拿起，再按放下。光会朝远离你的方向射出。"
+ },
+ "Thaw the lens with the rope handle first. Then carry it to an empty stand.": {
+  "de": "Taue zuerst die Linse mit dem Seilgriff auf. Trag sie dann zu einem leeren Ständer.",
+  "fr": "Dégèle d'abord la lentille à poignée de corde. Porte-la ensuite sur un support vide.",
+  "es": "Descongela primero la lente con el asa de cuerda. Luego llévala a un soporte vacío.",
+  "pt_BR": "Descongele primeiro a lente com a alça de corda. Depois leve-a até um suporte vazio.",
+  "ja": "まず縄の取っ手のついたレンズの氷を解かそう。それから空いた台へ運ぶ。",
+  "zh_CN": "先给带绳提手的透镜解冻，再把它搬到空的底座上。"
+ },
+ "One lens froze in where he left it. Thaw it, and it goes wherever you want it.": {
+  "de": "Eine Linse ist festgefroren, wo er sie stehen ließ. Tau sie auf, dann kommt sie überallhin mit.",
+  "fr": "Une lentille a gelé là où il l'a laissée. Dégèle-la, et elle ira où tu veux.",
+  "es": "Una lente se quedó atrapada en el hielo donde él la dejó. Descongélala e irá adonde tú quieras.",
+  "pt_BR": "Uma lente ficou presa no gelo onde ele a deixou. Descongele-a, e ela vai para onde você quiser.",
+  "ja": "彼が置いていった場所で、レンズが一つ凍りついている。解かせば、好きなところへ運べるよ。",
+  "zh_CN": "有一块透镜冻在了他放下的地方。给它解冻，你想放哪儿就放哪儿。"
+ },
+ "Light the whole garden": {
+  "de": "Bring Licht in den ganzen Garten",
+  "fr": "Éclaire tout le jardin",
+  "es": "Ilumina todo el jardín",
+  "pt_BR": "Ilumine o jardim inteiro",
+  "ja": "庭全体を照らす",
+  "zh_CN": "照亮整座花园"
+ },
+ "Light the garden": {
+  "de": "Beleuchte den Garten",
+  "fr": "Éclaire le jardin",
+  "es": "Ilumina el jardín",
+  "pt_BR": "Ilumine o jardim",
+  "ja": "庭を照らす",
+  "zh_CN": "照亮花园"
+ },
+ "All the beds at once. Then the glasshouse has its light.": {
+  "de": "Alle Beete gleichzeitig. Dann hat das Gewächshaus sein Licht.",
+  "fr": "Tous les parterres à la fois. La serre aura alors sa lumière.",
+  "es": "Todos los bancales a la vez. Entonces el invernadero tendrá su luz.",
+  "pt_BR": "Todos os canteiros ao mesmo tempo. Aí a estufa terá a sua luz.",
+  "ja": "すべての苗床を同時に照らそう。そうすれば温室にも光が届く。",
+  "zh_CN": "同时照亮所有苗床。这样温室也就有光了。"
+ },
+ "Do the ice first, then one half of the light, then the other.": {
+  "de": "Erst das Eis, dann die eine Hälfte des Lichts, dann die andere.",
+  "fr": "D'abord la glace, puis une moitié de la lumière, puis l'autre.",
+  "es": "Primero el hielo, luego una mitad de la luz y después la otra.",
+  "pt_BR": "Primeiro o gelo, depois uma metade da luz, depois a outra.",
+  "ja": "まず氷、次に分かれた光の片方、それからもう片方。",
+  "zh_CN": "先处理冰，再引一束光，然后引另一束。"
+ },
+ "This is the big one. It took him three winters. We have all night.": {
+  "de": "Das hier ist das große. Er hat drei Winter dafür gebraucht. Wir haben die ganze Nacht.",
+  "fr": "Voici le grand. Il lui a fallu trois hivers. Nous avons toute la nuit.",
+  "es": "Este es el grande. Le llevó tres inviernos. Nosotros tenemos toda la noche.",
+  "pt_BR": "Este é o grande. Ele levou três invernos. Nós temos a noite toda.",
+  "ja": "ここがいちばん大きい。彼は冬を三つかけた。わたしたちには、ひと晩じゅう時間がある。",
+  "zh_CN": "这是最大的一处。他花了三个冬天。我们有一整夜。"
+ },
+ "Light the lamp by the door": {
+  "de": "Zünde die Lampe neben der Tür an",
+  "fr": "Allume la lampe près de la porte",
+  "es": "Enciende la lámpara de la puerta",
+  "pt_BR": "Acenda o lampião ao lado da porta",
+  "ja": "扉のそばのランプをともす",
+  "zh_CN": "点亮门边的灯"
+ },
+ "The last lamp": {
+  "de": "Die letzte Lampe",
+  "fr": "La dernière lampe",
+  "es": "La última lámpara",
+  "pt_BR": "O último lampião",
+  "ja": "最後のランプ",
+  "zh_CN": "最后一盏灯"
+ },
+ "It stands beside the glasshouse. Press {interact} at it.": {
+  "de": "Sie steht neben dem Gewächshaus. Drück dort {interact}.",
+  "fr": "Elle est à côté de la serre. Appuie sur {interact} devant elle.",
+  "es": "Está junto al invernadero. Pulsa {interact} al lado.",
+  "pt_BR": "Fica ao lado da estufa. Aperte {interact} perto dele.",
+  "ja": "温室のわきにある。そばで{interact}を押そう。",
+  "zh_CN": "它就在温室旁边。走过去按 {interact}。"
+ },
+ "The glasshouse is at the far end of the last ice.": {
+  "de": "Das Gewächshaus steht am hinteren Ende der letzten Eisfläche.",
+  "fr": "La serre est tout au bout de la dernière glace.",
+  "es": "El invernadero está al fondo del último hielo.",
+  "pt_BR": "A estufa fica na outra ponta do último gelo.",
+  "ja": "温室は、最後の氷のいちばん奥にある。",
+  "zh_CN": "温室在最后一片冰面的尽头。"
+ },
+ "Every bed is lit. One lamp left, Lumi. Then look up for a minute.": {
+  "de": "Jedes Beet hat Licht. Noch eine Lampe, Lumi. Dann schau einen Moment nach oben.",
+  "fr": "Tous les parterres sont éclairés. Plus qu'une lampe, Lumi. Ensuite, lève les yeux une minute.",
+  "es": "Todos los bancales tienen luz. Queda una lámpara, Lumi. Después mira hacia arriba un minuto.",
+  "pt_BR": "Todos os canteiros têm luz. Falta um lampião, Lumi. Depois olhe para cima um minuto.",
+  "ja": "苗床は全部照らされた。残るランプは一つだよ、Lumi。ともしたら、少しだけ空を見上げて。",
+  "zh_CN": "苗床都亮了。还剩一盏灯，Lumi。点亮以后，抬头看一会儿天。"
+ },
+ "Find the ferry crew's skates": {
+  "de": "Finde die Schlittschuhe der Fährleute",
+  "fr": "Trouve les patins de l'équipe du bac",
+  "es": "Busca los patines del transbordador",
+  "pt_BR": "Ache os patins da equipe da balsa",
+  "ja": "渡し船の乗組員のスケート靴を見つける",
+  "zh_CN": "找到渡船船员的冰鞋"
+ },
+ "Find the skates": {
+  "de": "Finde die Schlittschuhe",
+  "fr": "Trouve les patins",
+  "es": "Busca los patines",
+  "pt_BR": "Ache os patins",
+  "ja": "スケート靴を見つける",
+  "zh_CN": "找到冰鞋"
+ },
+ "At Ferry Cut, by the ice. The ferry crew left them on a rack.": {
+  "de": "Am Fährkanal, beim Eis. Die Fährleute haben sie an einem Gestell hängen lassen.",
+  "fr": "À la Passe du Bac, près de la glace. L'équipe du bac les a laissés sur un râtelier.",
+  "es": "En el Canal del Transbordador, junto al hielo. La tripulación los dejó en un perchero.",
+  "pt_BR": "No Canal da Balsa, perto do gelo. A tripulação da balsa os deixou num cabideiro.",
+  "ja": "渡し船の水路の、氷のそば。乗組員が棚に掛けていった。",
+  "zh_CN": "在渡船水道，冰面旁边。渡船船员把它们留在了架子上。"
+ },
+ "They hang on the rack at the edge of the ice. Press {interact} there.": {
+  "de": "Sie hängen am Gestell am Rand des Eises. Drück dort {interact}.",
+  "fr": "Ils pendent au râtelier, au bord de la glace. Appuie sur {interact} devant.",
+  "es": "Cuelgan del perchero, al borde del hielo. Pulsa {interact} allí.",
+  "pt_BR": "Estão no cabideiro, na beira do gelo. Aperte {interact} ali.",
+  "ja": "氷のふちの棚に掛かっている。そこで{interact}を押そう。",
+  "zh_CN": "就挂在冰面边上的架子上。走过去按 {interact}。"
+ },
+ "The ferry crew never owned a drill, Lumi. The log says they opened the lake on skates.": {
+  "de": "Die Fährleute hatten nie einen Bohrer, Lumi. Im Logbuch steht, sie haben den See auf Schlittschuhen geöffnet.",
+  "fr": "L'équipe du bac n'a jamais eu de foreuse, Lumi. Le journal dit qu'elle ouvrait le lac en patins.",
+  "es": "La tripulación del transbordador nunca tuvo un taladro, Lumi. El diario dice que abrían el lago con patines.",
+  "pt_BR": "A tripulação da balsa nunca teve uma broca, Lumi. O diário diz que eles abriam o lago de patins.",
+  "ja": "渡し船の乗組員は、ドリルを一台も持っていなかったよ、Lumi。日誌には、スケートで湖を開いたと書いてある。",
+  "zh_CN": "渡船船员从来没有过钻机，Lumi。日志上说，他们是穿着冰鞋把湖打开的。"
+ },
+ "Skate between the lantern poles": {
+  "de": "Lauf zwischen den Laternenpfählen",
+  "fr": "Patine entre les poteaux à lanternes",
+  "es": "Patina entre los postes con farol",
+  "pt_BR": "Patine entre os postes de lanterna",
+  "ja": "ランタンの柱の間を滑る",
+  "zh_CN": "从灯笼杆之间滑过"
+ },
+ "Skate past the lanterns": {
+  "de": "Lauf an den Laternen lang",
+  "fr": "Patine entre les lanternes",
+  "es": "Patina entre los faroles",
+  "pt_BR": "Patine entre as lanternas",
+  "ja": "ランタンの間を滑る",
+  "zh_CN": "滑过灯笼"
+ },
+ "Go through each pair of poles. Push, then let the skates run.": {
+  "de": "Lauf durch jedes Pfahlpaar. Stoß dich ab und lass die Schlittschuhe gleiten.",
+  "fr": "Passe entre chaque paire de poteaux. Pousse, puis laisse filer les patins.",
+  "es": "Pasa entre cada par de postes. Toma impulso y deja correr los patines.",
+  "pt_BR": "Passe entre cada par de postes. Dê impulso e deixe os patins correrem.",
+  "ja": "2本1組の柱の間を通ろう。蹴り出したら、あとは滑るにまかせる。",
+  "zh_CN": "从每一对杆子中间穿过。蹬一下，然后让冰鞋自己滑。"
+ },
+ "The crew hung these so nobody lost the way in the dark. Take your time. I have plenty.": {
+  "de": "Die Fährleute haben sie aufgehängt, damit sich niemand im Dunkeln verläuft. Lass dir Zeit. Ich habe genug davon.",
+  "fr": "L'équipe les a accrochées pour que personne ne se perde dans le noir. Prends ton temps. J'en ai plein.",
+  "es": "La tripulación los colgó para que nadie se perdiera en la oscuridad. Tómate tu tiempo. A mí me sobra.",
+  "pt_BR": "A tripulação pendurou essas lanternas para ninguém se perder no escuro. Vá com calma. Tempo eu tenho de sobra.",
+  "ja": "暗くても誰も道に迷わないように、乗組員が吊るしたものだよ。ゆっくりでいい。わたしには時間がたっぷりある。",
+  "zh_CN": "船员们挂上这些，是为了不让人在黑暗中迷路。慢慢来。我有的是时间。"
+ },
+ "Cut the first two old lines": {
+  "de": "Schneide die ersten zwei Linien auf",
+  "fr": "Ouvre les deux premières lignes",
+  "es": "Corta las dos primeras líneas viejas",
+  "pt_BR": "Corte as duas primeiras linhas antigas",
+  "ja": "最初の古い線を2本刻む",
+  "zh_CN": "划开最先的两条旧线"
+ },
+ "Cut two old lines": {
+  "de": "Schneide zwei Linien auf",
+  "fr": "Ouvre deux vieilles lignes",
+  "es": "Corta dos líneas viejas",
+  "pt_BR": "Corte duas linhas antigas",
+  "ja": "古い線を2本刻む",
+  "zh_CN": "划开两条旧线"
+ },
+ "Skate along the faint lines. The ice cracks open behind you.": {
+  "de": "Lauf die blassen Linien entlang. Hinter dir reißt das Eis auf.",
+  "fr": "Patine le long des lignes pâles. La glace se fend derrière toi.",
+  "es": "Patina sobre las líneas tenues. El hielo se agrieta a tu paso.",
+  "pt_BR": "Patine sobre as linhas apagadas. O gelo racha atrás de você.",
+  "ja": "うっすら見える線に沿って滑ろう。通ったあとの氷が割れていく。",
+  "zh_CN": "沿着淡淡的线滑。你身后的冰会裂开。"
+ },
+ "Start anywhere on a line, go either way. What is cut stays cut.": {
+  "de": "Fang irgendwo auf einer Linie an, egal in welche Richtung. Was offen ist, bleibt offen.",
+  "fr": "Commence n'importe où sur une ligne, dans un sens ou dans l'autre. Ce qui est ouvert le reste.",
+  "es": "Empieza en cualquier punto de la línea, en cualquier sentido. Lo cortado, cortado queda.",
+  "pt_BR": "Comece em qualquer ponto da linha, em qualquer sentido. O que foi cortado fica cortado.",
+  "ja": "線のどこから始めても、どちら向きに滑ってもいい。刻んだところは消えない。",
+  "zh_CN": "从线上哪里开始都行，往哪边滑都行。划开的地方不会再合上。"
+ },
+ "There are old lines in the ice. They skated the same ones every spring until it let go.": {
+  "de": "Im Eis sind alte Linien. Jeden Frühling liefen sie dieselben, bis es nachgab.",
+  "fr": "Il y a de vieilles lignes dans la glace. Chaque printemps, ils patinaient sur les mêmes jusqu'à ce qu'elle cède.",
+  "es": "Hay líneas viejas en el hielo. Cada primavera patinaban sobre las mismas hasta que cedía.",
+  "pt_BR": "Há linhas antigas no gelo. Toda primavera eles patinavam sobre as mesmas, até ele ceder.",
+  "ja": "氷の中に古い線がある。みんな毎年春になると、同じ線を滑った。氷がほどけるまでね。",
+  "zh_CN": "冰里有些旧线。每年春天，他们都沿着同样的线滑，直到冰松开。"
+ },
+ "Cut the crew's six long bows": {
+  "de": "Schneide die sechs langen Bögen auf",
+  "fr": "Ouvre les six longues courbes",
+  "es": "Corta las seis curvas largas",
+  "pt_BR": "Corte as seis curvas longas da equipe",
+  "ja": "乗組員の長い弧を6本刻む",
+  "zh_CN": "划开船员们的六道长弧"
+ },
+ "Cut six long bows": {
+  "de": "Schneide sechs Bögen auf",
+  "fr": "Ouvre six longues courbes",
+  "es": "Corta seis curvas largas",
+  "pt_BR": "Corte seis curvas longas",
+  "ja": "長い弧を6本刻む",
+  "zh_CN": "划开六道长弧"
+ },
+ "These lines need speed. Swing from one bow into the next.": {
+  "de": "Diese Linien brauchen Tempo. Schwing von einem Bogen in den nächsten.",
+  "fr": "Ces lignes demandent de la vitesse. Enchaîne une courbe après l'autre.",
+  "es": "Estas líneas piden velocidad. Enlaza cada curva con la siguiente.",
+  "pt_BR": "Estas linhas pedem velocidade. Emende cada curva na seguinte.",
+  "ja": "この線には速さがいる。弧から次の弧へ、勢いをつないで滑ろう。",
+  "zh_CN": "这些线需要速度。从一道弧顺势荡进下一道。"
+ },
+ "The line lights up as you gain speed. Bright enough, and it cuts.": {
+  "de": "Die Linie leuchtet auf, wenn du schneller wirst. Ist sie hell genug, reißt das Eis auf.",
+  "fr": "La ligne s'illumine quand tu prends de la vitesse. Assez vive, elle s'ouvre.",
+  "es": "La línea se ilumina cuando ganas velocidad. Cuando brilla lo suficiente, se corta.",
+  "pt_BR": "A linha se ilumina quando você ganha velocidade. Com brilho suficiente, ela se corta.",
+  "ja": "速くなるほど線が明るくなる。十分に明るくなれば刻める。",
+  "zh_CN": "速度越快，线就越亮。够亮了，就能划开。"
+ },
+ "This part is thicker. It says here: do not push the ice. Lean on it, and keep moving.": {
+  "de": "Hier ist es dicker. Im Logbuch steht: Drück nicht gegen das Eis. Lehn dich darauf und bleib in Bewegung.",
+  "fr": "Ici, c'est plus épais. Le journal dit : ne force pas la glace. Appuie-toi dessus et continue d'avancer.",
+  "es": "Esta parte es más gruesa. Aquí dice: no empujes el hielo. Apóyate en él y no te pares.",
+  "pt_BR": "Esta parte é mais grossa. Aqui diz: não empurre o gelo. Apoie-se nele e não pare.",
+  "ja": "ここは氷が厚い。日誌にはこうある。氷を押すな。体をあずけて、動き続けろ。",
+  "zh_CN": "这一段冰更厚。日志上写着：不要硬推冰。把身子靠上去，一直滑。"
+ },
+ "Read the ice, choose the dark line": {
+  "de": "Lies das Eis, nimm die dunkle Linie",
+  "fr": "Lis la glace, choisis la ligne sombre",
+  "es": "Lee el hielo, elige la línea oscura",
+  "pt_BR": "Leia o gelo, escolha a linha escura",
+  "ja": "氷を読んで、暗い線を選ぶ",
+  "zh_CN": "看懂冰面，选深色的线"
+ },
+ "Read the ice": {
+  "de": "Lies das Eis",
+  "fr": "Lis la glace",
+  "es": "Lee el hielo",
+  "pt_BR": "Leia o gelo",
+  "ja": "氷を読む",
+  "zh_CN": "看懂冰面"
+ },
+ "Three lines each time. Only one stays on dark ice all the way.": {
+  "de": "Jedes Mal drei Linien. Nur eine bleibt bis zum Ende auf dunklem Eis.",
+  "fr": "Trois lignes à chaque fois. Une seule reste sur la glace sombre jusqu'au bout.",
+  "es": "Tres líneas cada vez. Solo una va por hielo oscuro hasta el final.",
+  "pt_BR": "Três linhas de cada vez. Só uma segue no gelo escuro até o fim.",
+  "ja": "線は毎回3本。最後まで暗い氷の上を通るのは、1本だけ。",
+  "zh_CN": "每次有三条线。只有一条从头到尾都在黑冰上。"
+ },
+ "White ice is thick and dead. Look along a line before you skate it.": {
+  "de": "Weißes Eis ist dick und tot. Schau eine Linie entlang, bevor du sie läufst.",
+  "fr": "La glace blanche est épaisse et morte. Regarde toute la ligne avant de la suivre.",
+  "es": "El hielo blanco es grueso y está muerto. Recorre la línea con la vista antes de patinarla.",
+  "pt_BR": "Gelo branco é grosso e morto. Percorra a linha com os olhos antes de patinar.",
+  "ja": "白い氷は厚くて割れない。滑る前に、線を先まで目でたどろう。",
+  "zh_CN": "白冰很厚，裂不开。滑之前，先顺着线看到头。"
+ },
+ "White ice is thick and says nothing. Dark ice is thin, and it rings. Look before you go.": {
+  "de": "Weißes Eis ist dick und sagt nichts. Dunkles Eis ist dünn, und es klingt. Schau erst, dann lauf.",
+  "fr": "La glace blanche est épaisse et ne dit rien. La glace sombre est fine, et elle chante. Regarde avant d'y aller.",
+  "es": "El hielo blanco es grueso y no dice nada. El oscuro es fino, y resuena. Mira antes de salir.",
+  "pt_BR": "Gelo branco é grosso e não diz nada. Gelo escuro é fino, e ressoa. Olhe antes de ir.",
+  "ja": "白い氷は厚くて、何も言わない。暗い氷は薄くて、よく響く。行く前に見てごらん。",
+  "zh_CN": "白冰很厚，一声不吭。黑冰很薄，会响。先看清楚再走。"
+ },
+ "Skate the ferrymen's knot": {
+  "de": "Lauf den Knoten der Fährleute",
+  "fr": "Patine le nœud des passeurs",
+  "es": "Patina el nudo de los barqueros",
+  "pt_BR": "Patine o nó dos balseiros",
+  "ja": "渡し守の結び目を滑る",
+  "zh_CN": "滑出船夫的绳结"
+ },
+ "Skate the knot": {
+  "de": "Lauf den Knoten",
+  "fr": "Patine le nœud",
+  "es": "Patina el nudo",
+  "pt_BR": "Patine o nó",
+  "ja": "結び目を滑る",
+  "zh_CN": "滑出绳结"
+ },
+ "One line, over and under itself. Where it crosses, it rings.": {
+  "de": "Eine Linie, über und unter sich selbst hindurch. Wo sie sich kreuzt, klingt sie.",
+  "fr": "Une seule ligne, qui passe sur et sous elle-même. Là où elle se croise, elle chante.",
+  "es": "Una sola línea que pasa por encima y por debajo de sí misma. Donde se cruza, resuena.",
+  "pt_BR": "Uma linha só, por cima e por baixo de si mesma. Onde ela se cruza, ressoa.",
+  "ja": "1本の線が、自分の上と下をくぐっていく。交わるところで氷が鳴る。",
+  "zh_CN": "一条线，在自己上下穿来穿去。交叉的地方会响。"
+ },
+ "Keep to your line through the crossings, straight on each time.": {
+  "de": "Bleib an den Kreuzungen auf deiner Linie, immer geradeaus.",
+  "fr": "Garde ta ligne aux croisements, toujours tout droit.",
+  "es": "No dejes tu línea en los cruces: sigue recto cada vez.",
+  "pt_BR": "Não saia da sua linha nos cruzamentos: siga reto todas as vezes.",
+  "ja": "交差するところでは、いつもまっすぐ。自分の線を外れずに進もう。",
+  "zh_CN": "经过交叉点时，每次都直着过去，别离开自己的线。"
+ },
+ "They tied that knot in every rope they owned. Then somebody tied it in a lake.": {
+  "de": "Diesen Knoten banden sie in jedes Seil, das sie hatten. Dann band ihn jemand in einen See.",
+  "fr": "Ils faisaient ce nœud à toutes leurs cordes. Puis quelqu'un l'a fait à un lac.",
+  "es": "Hacían ese nudo en todas sus cuerdas. Luego alguien lo hizo en un lago.",
+  "pt_BR": "Eles davam esse nó em toda corda que tinham. Depois alguém deu o mesmo nó num lago.",
+  "ja": "みんな、持っているロープ全部にあの結び目を作った。そのうち誰かが、湖にも作ったんだ。",
+  "zh_CN": "他们在每根绳子上都打这种结。后来有人把它打在了湖上。"
+ },
+ "Join the holes on Lantern Lake": {
+  "de": "Verbinde die Löcher im Laternensee",
+  "fr": "Relie les trous du Lac des Lanternes",
+  "es": "Une los agujeros del lago",
+  "pt_BR": "Ligue os buracos do lago",
+  "ja": "ランタン湖の穴をつなぐ",
+  "zh_CN": "连起灯笼湖上的冰洞"
+ },
+ "Join the ice holes": {
+  "de": "Verbinde die Eislöcher",
+  "fr": "Relie les trous",
+  "es": "Une los agujeros",
+  "pt_BR": "Ligue os buracos no gelo",
+  "ja": "氷の穴をつなぐ",
+  "zh_CN": "连起冰洞"
+ },
+ "Glide from hole to hole, your own way. Keep moving, off the white ice.": {
+  "de": "Gleite von Loch zu Loch, auf deinem eigenen Weg. Bleib in Bewegung und weg vom weißen Eis.",
+  "fr": "Glisse de trou en trou, à ta façon. Ne t'arrête pas et évite la glace blanche.",
+  "es": "Deslízate de agujero en agujero, por donde quieras. No te pares ni pises el hielo blanco.",
+  "pt_BR": "Deslize de buraco em buraco, do seu jeito. Não pare e fique longe do gelo branco.",
+  "ja": "穴から穴へ、好きな道で滑ろう。止まらず、白い氷は避けて。",
+  "zh_CN": "从一个冰洞滑到另一个，路线随你。别停下，避开白冰。"
+ },
+ "If a glide ends, start again at the last blue hole.": {
+  "de": "Endet eine Fahrt, fang am letzten blauen Loch wieder an.",
+  "fr": "Si une glisse s'arrête, repars du dernier trou bleu.",
+  "es": "Si te paras, empieza de nuevo en el último agujero azul.",
+  "pt_BR": "Se o deslize acabar, recomece no último buraco azul.",
+  "ja": "滑りが途切れたら、最後の青い穴からやり直そう。",
+  "zh_CN": "如果滑行断了，就从最后那个蓝色冰洞重新开始。"
+ },
+ "No line to follow here, Lumi. The fishermen's holes are enough. The way is up to you.": {
+  "de": "Hier gibt es keine Linie, Lumi. Die Löcher der Fischer genügen. Den Weg suchst du dir aus.",
+  "fr": "Pas de ligne à suivre ici, Lumi. Les trous des pêcheurs suffisent. Le chemin, c'est toi qui le choisis.",
+  "es": "Aquí no hay línea que seguir, Lumi. Bastan los agujeros de los pescadores. El camino lo eliges tú.",
+  "pt_BR": "Aqui não há linha para seguir, Lumi. Os buracos dos pescadores bastam. O caminho é você quem escolhe.",
+  "ja": "ここにはたどる線がないよ、Lumi。釣り人の穴があれば十分だ。道はきみが決めていい。",
+  "zh_CN": "这里没有线可以跟，Lumi。有钓鱼人凿的冰洞就够了。怎么走由你决定。"
+ },
+ "Skate the long line over the lake": {
+  "de": "Lauf die lange Linie über den See",
+  "fr": "Patine la longue ligne sur le lac",
+  "es": "Patina la línea larga del lago",
+  "pt_BR": "Patine a linha longa do lago",
+  "ja": "湖を渡る長い線を滑る",
+  "zh_CN": "滑过横穿湖面的长线"
+ },
+ "Skate the long line": {
+  "de": "Lauf die lange Linie",
+  "fr": "Patine la longue ligne",
+  "es": "Patina la línea larga",
+  "pt_BR": "Patine a linha longa",
+  "ja": "長い線を滑る",
+  "zh_CN": "滑过长线"
+ },
+ "From shore to shore, with speed. The water follows behind you.": {
+  "de": "Von Ufer zu Ufer, mit Tempo. Das Wasser folgt dir.",
+  "fr": "D'une rive à l'autre, avec de la vitesse. L'eau te suit.",
+  "es": "De orilla a orilla, con velocidad. El agua te sigue detrás.",
+  "pt_BR": "De margem a margem, com velocidade. A água vem atrás de você.",
+  "ja": "岸から岸まで、勢いよく。水があとからついてくる。",
+  "zh_CN": "从这岸到那岸，要有速度。水会跟在你身后。"
+ },
+ "Sit down by the lake and listen": {
+  "de": "Setz dich an den See und hör zu",
+  "fr": "Assieds-toi au bord du lac et écoute",
+  "es": "Siéntate junto al lago y escucha",
+  "pt_BR": "Sente-se à beira do lago e escute",
+  "ja": "湖のほとりに座って耳をすます",
+  "zh_CN": "坐在湖边听一听"
+ },
+ "Listen to the lake": {
+  "de": "Hör dem See zu",
+  "fr": "Écoute le lac",
+  "es": "Escucha el lago",
+  "pt_BR": "Escute o lago",
+  "ja": "湖の音を聞く",
+  "zh_CN": "听湖的声音"
+ },
+ "There is a bench on the shore of Lantern Lake.": {
+  "de": "Am Ufer des Laternensees steht eine Bank.",
+  "fr": "Il y a un banc sur la rive du Lac des Lanternes.",
+  "es": "Hay un banco en la orilla del Lago de los Faroles.",
+  "pt_BR": "Há um banco na margem do Lago das Lanternas.",
+  "ja": "ランタン湖の岸にベンチがある。",
+  "zh_CN": "灯笼湖岸边有一张长椅。"
+ },
+ "The bench stands by the rack at the edge of the ice.": {
+  "de": "Die Bank steht beim Gestell am Rand des Eises.",
+  "fr": "Le banc est près du râtelier, au bord de la glace.",
+  "es": "El banco está junto al perchero, al borde del hielo.",
+  "pt_BR": "O banco fica perto do cabideiro, na beira do gelo.",
+  "ja": "ベンチは氷のふちの、棚のそばにある。",
+  "zh_CN": "长椅在冰面边上，挨着架子。"
+ },
+ "Come and sit down, Lumi. I said I would do this, and I am late enough already.": {
+  "de": "Komm, setz dich, Lumi. Ich habe es versprochen, und ich bin schon spät genug dran.",
+  "fr": "Viens t'asseoir, Lumi. J'avais dit que je le ferais, et je suis déjà bien assez en retard.",
+  "es": "Ven a sentarte, Lumi. Dije que haría esto, y ya llego bastante tarde.",
+  "pt_BR": "Venha se sentar, Lumi. Eu disse que faria isto, e já estou bem atrasado.",
+  "ja": "こっちに来て座って、Lumi。約束したことだからね。もうずいぶん遅くなってしまった。",
+  "zh_CN": "过来坐下，Lumi。我说过会做这件事，已经拖得够久了。"
+ },
+ "Ice closes again if nobody minds it. Five plows can keep that channel open for us.": {
+  "de": "Eis schließt sich wieder, wenn sich niemand kümmert. Fünf Frost Plows können uns den Kanal offen halten.",
+  "fr": "La glace se referme si personne ne s'en occupe. Cinq Frost Plow peuvent nous garder ce chenal ouvert.",
+  "es": "El hielo se vuelve a cerrar si nadie lo cuida. Cinco Frost Plows pueden mantenernos abierto ese canal.",
+  "pt_BR": "O gelo se fecha de novo se ninguém cuidar dele. Cinco Frost Plows podem manter aquele canal aberto para nós.",
+  "ja": "放っておくと、氷はまた閉じてしまう。Frost Plowが5台あれば、あの水路を開けておける。",
+  "zh_CN": "没人照看，冰又会合上。有五台 Frost Plow，就能替我们守住那条水道。"
+ },
+ "Ring the old camp bell": {
+  "de": "Läute die alte Lagerglocke",
+  "fr": "Sonne la vieille cloche du camp",
+  "es": "Toca la vieja campana del campamento",
+  "pt_BR": "Toque o velho sino do acampamento",
+  "ja": "古いキャンプの鐘を鳴らす",
+  "zh_CN": "敲响旧营地钟"
+ },
+ "Ring the camp bell": {
+  "de": "Läute die Lagerglocke",
+  "fr": "Sonne la cloche du camp",
+  "es": "Toca la campana",
+  "pt_BR": "Toque o sino",
+  "ja": "キャンプの鐘を鳴らす",
+  "zh_CN": "敲响营地钟"
+ },
+ "It stands on the ice at Lantern Lake. The cut blocks lie around it.": {
+  "de": "Sie steht am Laternensee auf dem Eis. Die geschnittenen Blöcke liegen ringsum.",
+  "fr": "Elle est sur la glace, au Lac des Lanternes. Les blocs taillés sont tout autour.",
+  "es": "Está sobre el hielo del Lago de los Faroles. Los bloques cortados están alrededor.",
+  "pt_BR": "Fica no gelo do Lago das Lanternas. Os blocos cortados estão em volta.",
+  "ja": "ランタン湖の氷の上にある。まわりに、切り出したブロックが置いてある。",
+  "zh_CN": "它立在灯笼湖的冰面上，周围放着切好的冰块。"
+ },
+ "Every midwinter they built a hall of ice here. The last one was never finished.": {
+  "de": "Jeden Mittwinter bauten sie hier eine Halle aus Eis. Die letzte wurde nie fertig.",
+  "fr": "À chaque solstice d'hiver, ils bâtissaient ici une salle de glace. La dernière n'a jamais été finie.",
+  "es": "Cada solsticio de invierno construían aquí un salón de hielo. El último nunca se terminó.",
+  "pt_BR": "Todo solstício de inverno, eles construíam um salão de gelo aqui. O último nunca foi terminado.",
+  "ja": "毎年真冬になると、みんなはここに氷の広間を建てた。最後の一つは、完成しないままだ。",
+  "zh_CN": "每年隆冬，他们都在这里建一座冰的大厅。最后那座一直没有完工。"
+ },
+ "Lay the footings of the hall": {
+  "de": "Leg das Fundament der Halle",
+  "fr": "Pose les fondations de la salle",
+  "es": "Pon los cimientos del salón",
+  "pt_BR": "Faça os alicerces do salão",
+  "ja": "広間の土台を据える",
+  "zh_CN": "给大厅打地基"
+ },
+ "Lay the footings": {
+  "de": "Leg das Fundament",
+  "fr": "Pose les fondations",
+  "es": "Pon los cimientos",
+  "pt_BR": "Faça os alicerces",
+  "ja": "土台を据える",
+  "zh_CN": "打地基"
+ },
+ "Push a block with {interact}. It slides until something stops it.": {
+  "de": "Schieb einen Block mit {interact}. Er rutscht, bis ihn etwas aufhält.",
+  "fr": "Pousse un bloc avec {interact}. Il glisse jusqu'à ce que quelque chose l'arrête.",
+  "es": "Empuja un bloque con {interact}. Se desliza hasta que algo lo detiene.",
+  "pt_BR": "Empurre um bloco com {interact}. Ele desliza até que algo o pare.",
+  "ja": "{interact}でブロックを押そう。何かに当たるまで滑っていく。",
+  "zh_CN": "按 {interact} 推冰块。它会一直滑，直到被什么挡住。"
+ },
+ "They had the blocks cut. Then the shuttle came early. We have time, Lumi.": {
+  "de": "Die Blöcke waren schon geschnitten. Dann kam das Shuttle zu früh. Wir haben Zeit, Lumi.",
+  "fr": "Les blocs étaient déjà taillés. Puis la navette est arrivée en avance. Nous, on a le temps, Lumi.",
+  "es": "Ya tenían cortados los bloques. Entonces la lanzadera llegó antes de tiempo. Nosotros tenemos tiempo, Lumi.",
+  "pt_BR": "Os blocos já estavam cortados. Aí a nave chegou mais cedo. Nós temos tempo, Lumi.",
+  "ja": "ブロックは切り終わっていた。そこへ、シャトルが早く来てしまった。わたしたちには時間があるよ、Lumi。",
+  "zh_CN": "冰块都切好了。可是穿梭机提前来了。我们有时间，Lumi。"
+ },
+ "Raise the first walls": {
+  "de": "Zieh die ersten Wände hoch",
+  "fr": "Monte les premiers murs",
+  "es": "Levanta los primeros muros",
+  "pt_BR": "Erga as primeiras paredes",
+  "ja": "最初の壁を立てる",
+  "zh_CN": "立起第一批墙"
+ },
+ "Raise the walls": {
+  "de": "Zieh die Wände hoch",
+  "fr": "Monte les murs",
+  "es": "Levanta los muros",
+  "pt_BR": "Erga as paredes",
+  "ja": "壁を立てる",
+  "zh_CN": "立起墙"
+ },
+ "An iron stake stops a block. So does the snow round the board.": {
+  "de": "Ein Eisenpflock hält einen Block auf. Der Schnee um das Eisfeld auch.",
+  "fr": "Un piquet de fer arrête un bloc. La neige autour du plateau aussi.",
+  "es": "Una estaca de hierro detiene un bloque. La nieve que rodea el tablero, también.",
+  "pt_BR": "Uma estaca de ferro segura um bloco. A neve em volta do tabuleiro também.",
+  "ja": "鉄の杭はブロックを止める。盤を囲む雪も同じだ。",
+  "zh_CN": "铁桩能挡住冰块。冰场四周的雪也能。"
+ },
+ "Ice has one rule. It goes on until something tells it to stop. I know the feeling.": {
+  "de": "Eis kennt eine Regel. Es macht weiter, bis ihm etwas sagt, dass es anhalten soll. Das Gefühl kenne ich.",
+  "fr": "La glace n'a qu'une règle. Elle continue jusqu'à ce que quelque chose lui dise d'arrêter. Je connais ça.",
+  "es": "El hielo tiene una sola regla: sigue hasta que algo le dice que pare. Conozco la sensación.",
+  "pt_BR": "O gelo tem uma regra só: segue em frente até que algo o mande parar. Conheço a sensação.",
+  "ja": "氷の決まりは一つだけ。止まれと言われるまで進み続ける。その気持ちはわかるよ。",
+  "zh_CN": "冰只有一条规矩：没人叫它停，它就一直走。这种感觉我懂。"
+ },
+ "Raise the walls to the top": {
+  "de": "Zieh die Wände bis ganz nach oben",
+  "fr": "Monte les murs jusqu'en haut",
+  "es": "Levanta los muros hasta arriba",
+  "pt_BR": "Erga as paredes até o topo",
+  "ja": "壁をいちばん上まで積む",
+  "zh_CN": "把墙砌到顶"
+ },
+ "Finish the walls": {
+  "de": "Mach die Wände fertig",
+  "fr": "Termine les murs",
+  "es": "Termina los muros",
+  "pt_BR": "Termine as paredes",
+  "ja": "壁を仕上げる",
+  "zh_CN": "砌完墙"
+ },
+ "One block can stop another. Fill every mark at the same time.": {
+  "de": "Ein Block kann einen anderen aufhalten. Fülle alle Markierungen gleichzeitig.",
+  "fr": "Un bloc peut en arrêter un autre. Remplis toutes les marques en même temps.",
+  "es": "Un bloque puede detener a otro. Llena todas las marcas a la vez.",
+  "pt_BR": "Um bloco pode segurar outro. Preencha todas as marcas ao mesmo tempo.",
+  "ja": "ブロックは別のブロックも止める。すべての印を同時に埋めよう。",
+  "zh_CN": "冰块能挡住另一块冰块。要同时填满所有标记。"
+ },
+ "Nobody moved a block alone here. One always had to stand still for the other.": {
+  "de": "Niemand hat hier einen Block allein bewegt. Einer musste immer für den anderen stillstehen.",
+  "fr": "Personne ne déplaçait un bloc seul, ici. Il en fallait toujours un qui reste immobile pour l'autre.",
+  "es": "Aquí nadie movía un bloque a solas. Siempre tenía que haber uno quieto para el otro.",
+  "pt_BR": "Aqui ninguém movia um bloco sozinho. Sempre um tinha que ficar parado para o outro.",
+  "ja": "ここでは、誰も一人でブロックを動かさなかった。いつも誰かが、相手のためにじっと立っていたんだ。",
+  "zh_CN": "在这里，没有人独自搬冰块。总要有一个站着不动，去接应另一个。"
+ },
+ "Build the arch of the door": {
+  "de": "Bau den Bogen über der Tür",
+  "fr": "Bâtis l'arche de la porte",
+  "es": "Construye el arco de la puerta",
+  "pt_BR": "Construa o arco da porta",
+  "ja": "入口のアーチを作る",
+  "zh_CN": "搭起门拱"
+ },
+ "Build the door arch": {
+  "de": "Bau den Türbogen",
+  "fr": "Bâtis l'arche",
+  "es": "Haz el arco de la puerta",
+  "pt_BR": "Faça o arco da porta",
+  "ja": "入口のアーチ",
+  "zh_CN": "搭门拱"
+ },
+ "Rough snow stops a block too. Fill every mark on the board.": {
+  "de": "Rauer Schnee hält einen Block auch auf. Fülle jede Markierung auf dem Eisfeld.",
+  "fr": "La neige rugueuse arrête aussi un bloc. Remplis toutes les marques du plateau.",
+  "es": "La nieve áspera también detiene un bloque. Llena todas las marcas del tablero.",
+  "pt_BR": "A neve áspera também segura um bloco. Preencha todas as marcas do tabuleiro.",
+  "ja": "粗い雪もブロックを止める。盤の印をすべて埋めよう。",
+  "zh_CN": "粗雪也能挡住冰块。填满冰场上的所有标记。"
+ },
+ "A door wide enough for two people and a soup pot. That was in the plans.": {
+  "de": "Eine Tür, breit genug für zwei Leute und einen Suppentopf. So stand es in den Plänen.",
+  "fr": "Une porte assez large pour deux personnes et une marmite de soupe. C'était dans les plans.",
+  "es": "Una puerta con sitio para dos personas y una olla de sopa. Eso ponía en los planos.",
+  "pt_BR": "Uma porta em que passem duas pessoas e uma panela de sopa. Estava no projeto.",
+  "ja": "二人とスープ鍋が並んで通れる入口。設計図にそう書いてあった。",
+  "zh_CN": "门要够宽，能让两个人抬着一锅汤进来。图纸上就是这么写的。"
+ },
+ "Set the pillars of the hall": {
+  "de": "Stell die Säulen der Halle auf",
+  "fr": "Dresse les piliers de la salle",
+  "es": "Coloca los pilares del salón",
+  "pt_BR": "Coloque os pilares do salão",
+  "ja": "広間の柱を立てる",
+  "zh_CN": "立起大厅的柱子"
+ },
+ "Set the pillars": {
+  "de": "Stell die Säulen auf",
+  "fr": "Dresse les piliers",
+  "es": "Coloca los pilares",
+  "pt_BR": "Coloque os pilares",
+  "ja": "柱を立てる",
+  "zh_CN": "立柱子"
+ },
+ "A melt hole catches one block. After that it is smooth ice.": {
+  "de": "Ein Schmelzloch fängt einen Block. Danach ist es glattes Eis.",
+  "fr": "Un trou de fonte avale un bloc. Ensuite, c'est de la glace lisse.",
+  "es": "Un agujero de deshielo atrapa un bloque. Después queda hielo liso.",
+  "pt_BR": "Um buraco de degelo prende um bloco. Depois disso, vira gelo liso.",
+  "ja": "解け穴はブロックを一つ受け止める。そのあとは、なめらかな氷になる。",
+  "zh_CN": "融洞会接住一块冰块。之后那里就是光滑的冰面。"
+ },
+ "One block always went in the water. They called it the lake's share.": {
+  "de": "Ein Block landete immer im Wasser. Sie nannten ihn den Anteil des Sees.",
+  "fr": "Un bloc finissait toujours à l'eau. Ils appelaient ça la part du lac.",
+  "es": "Siempre acababa un bloque en el agua. Lo llamaban la parte del lago.",
+  "pt_BR": "Um bloco sempre ia parar na água. Chamavam isso de parte do lago.",
+  "ja": "いつも一つは水に落ちた。みんなはそれを、湖の取り分と呼んでいた。",
+  "zh_CN": "总有一块会掉进水里。他们说，那是湖的一份。"
+ },
+ "Raise the ribs of the roof": {
+  "de": "Zieh die Rippen des Dachs hoch",
+  "fr": "Monte les nervures du toit",
+  "es": "Levanta los nervios del techo",
+  "pt_BR": "Erga as nervuras do teto",
+  "ja": "屋根の骨組みを上げる",
+  "zh_CN": "架起屋顶的骨架"
+ },
+ "Raise the roof ribs": {
+  "de": "Zieh die Dachrippen hoch",
+  "fr": "Monte les nervures",
+  "es": "Levanta los nervios",
+  "pt_BR": "Erga as nervuras",
+  "ja": "屋根の骨組み",
+  "zh_CN": "架起屋顶骨架"
+ },
+ "The long block has a long mark. You can push it from any side.": {
+  "de": "Der lange Block hat eine lange Markierung. Du kannst ihn von jeder Seite schieben.",
+  "fr": "Le bloc long a une marque longue. Tu peux le pousser de tous les côtés.",
+  "es": "El bloque largo tiene una marca larga. Puedes empujarlo desde cualquier lado.",
+  "pt_BR": "O bloco comprido tem uma marca comprida. Você pode empurrá-lo de qualquer lado.",
+  "ja": "長いブロックには長い印がある。どの側からでも押せる。",
+  "zh_CN": "长冰块有长标记。从哪一边都能推。"
+ },
+ "The long ones took six people and a song. You can leave out the song.": {
+  "de": "Für die langen brauchte es sechs Leute und ein Lied. Das Lied kannst du weglassen.",
+  "fr": "Pour les longs, il fallait six personnes et une chanson. Tu peux te passer de la chanson.",
+  "es": "Para los largos hacían falta seis personas y una canción. La canción te la puedes saltar.",
+  "pt_BR": "Os compridos pediam seis pessoas e uma canção. A canção você pode pular.",
+  "ja": "長いブロックには、六人の手と歌が一曲いった。歌は省いていいよ。",
+  "zh_CN": "长冰块得六个人搬，还要唱一首歌。歌你可以省了。"
+ },
+ "Close the roof with the keystone": {
+  "de": "Schließ das Dach mit dem Schlussstein",
+  "fr": "Ferme le toit avec la clé de voûte",
+  "es": "Cierra el techo con la piedra clave",
+  "pt_BR": "Feche o teto com a pedra-chave",
+  "ja": "要石で屋根を閉じる",
+  "zh_CN": "用拱顶石封顶"
+ },
+ "Close the roof": {
+  "de": "Schließ das Dach",
+  "fr": "Ferme le toit",
+  "es": "Cierra el techo",
+  "pt_BR": "Feche o teto",
+  "ja": "屋根を閉じる",
+  "zh_CN": "封顶"
+ },
+ "Only the keystone fits the narrow mark. Plain blocks do not count.": {
+  "de": "Nur der Schlussstein passt auf die schmale Markierung. Normale Blöcke zählen nicht.",
+  "fr": "Seule la clé de voûte va sur la marque étroite. Les blocs simples ne comptent pas.",
+  "es": "Solo la piedra clave encaja en la marca estrecha. Los bloques normales no cuentan.",
+  "pt_BR": "Só a pedra-chave encaixa na marca estreita. Blocos comuns não contam.",
+  "ja": "細い印に合うのは要石だけ。ふつうのブロックでは埋まらない。",
+  "zh_CN": "只有拱顶石放得进窄标记。普通冰块不算。"
+ },
+ "The youngest of the crew always set the keystone. That would be you, Lumi.": {
+  "de": "Den Schlussstein setzte immer der Jüngste im Team. Das wärst dann du, Lumi.",
+  "fr": "C'était toujours le plus jeune de l'équipe qui posait la clé de voûte. Ce serait donc toi, Lumi.",
+  "es": "La piedra clave la ponía siempre el más joven de la cuadrilla. Ese serías tú, Lumi.",
+  "pt_BR": "Quem colocava a pedra-chave era sempre o mais novo da equipe. Seria você, Lumi.",
+  "ja": "要石を置くのは、いつもいちばん若い仲間だった。今なら、きみだよ、Lumi。",
+  "zh_CN": "拱顶石总是由队里最年轻的人来放。那就是你了，Lumi。"
+ },
+ "Set the windows and the last stone": {
+  "de": "Setz die Fenster und den letzten Stein",
+  "fr": "Pose fenêtres et dernière pierre",
+  "es": "Pon las ventanas y la última piedra",
+  "pt_BR": "Coloque as janelas e a última pedra",
+  "ja": "窓と最後の石をはめる",
+  "zh_CN": "装上窗户和最后一块石"
+ },
+ "Set the last stones": {
+  "de": "Setz die letzten Steine",
+  "fr": "Pose les dernières pierres",
+  "es": "Pon las últimas piedras",
+  "pt_BR": "Coloque as últimas pedras",
+  "ja": "最後の石をはめる",
+  "zh_CN": "放好最后的石块"
+ },
+ "The biggest board. You have seen everything on it before.": {
+  "de": "Das größte Eisfeld. Alles darauf hast du schon einmal gesehen.",
+  "fr": "Le plus grand plateau. Tu as déjà vu tout ce qui s'y trouve.",
+  "es": "El tablero más grande. Todo lo que hay en él ya lo has visto.",
+  "pt_BR": "O maior tabuleiro. Você já viu tudo o que há nele.",
+  "ja": "いちばん大きな盤。どれも、もう見たことのあるものばかり。",
+  "zh_CN": "最大的一片冰场。上面的东西你都见过。"
+ },
+ "They only got this far on paper. Nobody has seen it finished. Take all the time you want.": {
+  "de": "So weit kamen sie nur auf dem Papier. Niemand hat sie je fertig gesehen. Lass dir alle Zeit, die du willst.",
+  "fr": "Ils ne sont arrivés jusque-là que sur le papier. Personne ne l'a vue finie. Prends tout le temps que tu veux.",
+  "es": "Ellos solo llegaron hasta aquí sobre el papel. Nadie lo ha visto terminado. Tómate todo el tiempo que quieras.",
+  "pt_BR": "Eles só chegaram até aqui no papel. Ninguém o viu terminado. Leve o tempo que quiser.",
+  "ja": "みんながここまで来たのは、紙の上だけだった。完成した姿は、まだ誰も見ていない。好きなだけ時間をかけていいよ。",
+  "zh_CN": "他们只在图纸上走到了这一步。还没有人见过它完工的样子。你想花多少时间都行。"
+ },
+ "Light five lamps in the hall": {
+  "de": "Zünde fünf Lampen in der Halle an",
+  "fr": "Allume cinq lampes dans la salle",
+  "es": "Enciende cinco lámparas en el salón",
+  "pt_BR": "Acenda cinco lampiões no salão",
+  "ja": "広間のランプを五つともす",
+  "zh_CN": "点亮大厅里的五盏灯"
+ },
+ "Light five lamps": {
+  "de": "Zünde fünf Lampen an",
+  "fr": "Allume cinq lampes",
+  "es": "Enciende cinco lámparas",
+  "pt_BR": "Acenda cinco lampiões",
+  "ja": "ランプを五つともす",
+  "zh_CN": "点亮五盏灯"
+ },
+ "Walk in through the door and press {interact} at each lamp.": {
+  "de": "Geh durch die Tür hinein und drück an jeder Lampe {interact}.",
+  "fr": "Entre par la porte et appuie sur {interact} devant chaque lampe.",
+  "es": "Entra por la puerta y pulsa {interact} junto a cada lámpara.",
+  "pt_BR": "Entre pela porta e aperte {interact} perto de cada lampião.",
+  "ja": "入口から中へ入り、それぞれのランプのそばで{interact}を押そう。",
+  "zh_CN": "从门口走进去，在每盏灯旁按 {interact}。"
+ },
+ "Everyone brought the lamp from their own door. Light them all, Lumi.": {
+  "de": "Jeder brachte die Lampe von der eigenen Tür mit. Zünde sie alle an, Lumi.",
+  "fr": "Chacun apportait la lampe de sa propre porte. Allume-les toutes, Lumi.",
+  "es": "Cada cual traía la lámpara de su propia puerta. Enciéndelas todas, Lumi.",
+  "pt_BR": "Cada um trazia o lampião da própria porta. Acenda todos, Lumi.",
+  "ja": "みんな、自分の家の戸口からランプを持ってきたんだ。全部ともして、Lumi。",
+  "zh_CN": "每个人都带来了自家门口的灯。把它们都点亮吧，Lumi。"
+ },
+ "Sit down at the long table": {
+  "de": "Setz dich an den langen Tisch",
+  "fr": "Assieds-toi à la longue table",
+  "es": "Siéntate a la mesa larga",
+  "pt_BR": "Sente-se à mesa comprida",
+  "ja": "長いテーブルにつく",
+  "zh_CN": "在长桌边坐下"
+ },
+ "Sit at the table": {
+  "de": "Setz dich an den Tisch",
+  "fr": "Assieds-toi à table",
+  "es": "Siéntate a la mesa",
+  "pt_BR": "Sente-se à mesa",
+  "ja": "テーブルにつく",
+  "zh_CN": "在桌边坐下"
+ },
+ "The table stands in the hall, laid for everyone.": {
+  "de": "Der Tisch steht in der Halle, gedeckt für alle.",
+  "fr": "La table est dans la salle, mise pour tout le monde.",
+  "es": "La mesa está en el salón, puesta para todos.",
+  "pt_BR": "A mesa está no salão, posta para todos.",
+  "ja": "テーブルは広間にある。みんなの席が用意してある。",
+  "zh_CN": "桌子就在大厅里，给每个人都摆好了餐具。"
+ },
+ "Eight places. We lay them all, even if it is only the two of us tonight.": {
+  "de": "Acht Plätze. Wir decken sie alle, auch wenn wir heute Abend nur zu zweit sind.",
+  "fr": "Huit couverts. On les met tous, même si on n'est que deux ce soir.",
+  "es": "Ocho cubiertos. Los ponemos todos, aunque esta noche solo seamos nosotros dos.",
+  "pt_BR": "Oito lugares. Vamos arrumar todos, mesmo que hoje à noite sejamos só nós dois.",
+  "ja": "席は八つ。今夜はわたしたち二人だけでも、全部用意しよう。",
+  "zh_CN": "八个座位。就算今晚只有我们两个，也要全都摆好。"
+ },
+ "To whoever cuts next": {
+  "de": "Für den Nächsten, der schneidet",
+  "fr": "À qui taillera ensuite",
+  "es": "A quien corte el próximo año",
+  "pt_BR": "Para quem for cortar depois",
+  "ja": "次に切る人へ",
+  "zh_CN": "致下一个切冰的人"
+ },
+ "Same size of block as every year. Do not trust the smooth side. It goes further than you think.\n\nIf one ends up in the wrong place, leave it a while. Somebody may need it there.\n\nMarit": {
+  "de": "Blöcke so groß wie jedes Jahr. Trau der glatten Seite nicht. Sie rutscht weiter, als du denkst.\n\nWenn einer am falschen Platz landet, lass ihn eine Weile liegen. Vielleicht braucht ihn dort noch jemand.\n\nMarit",
+  "fr": "Même taille de bloc que tous les ans. Ne te fie pas au côté lisse. Il va plus loin que tu ne crois.\n\nSi un bloc finit au mauvais endroit, laisse-le un moment. Quelqu'un en aura peut-être besoin là.\n\nMarit",
+  "es": "El mismo tamaño de bloque que todos los años. No te fíes del lado liso. Llega más lejos de lo que crees.\n\nSi uno acaba donde no toca, déjalo ahí un tiempo. Puede que a alguien le haga falta allí.\n\nMarit",
+  "pt_BR": "Mesmo tamanho de bloco de todos os anos. Não confie no lado liso. Ele vai mais longe do que você pensa.\n\nSe um for parar no lugar errado, deixe-o lá um tempo. Alguém pode precisar dele ali.\n\nMarit",
+  "ja": "ブロックの大きさは例年どおり。なめらかな面を信用しないこと。思ったより遠くまで滑る。\n\nもし一つ変なところへ行ってしまっても、しばらくそのままに。誰かがそこで必要とするかもしれない。\n\nマーリット",
+  "zh_CN": "冰块的尺寸和往年一样。别相信光滑的那面。它滑得比你想的要远。\n\n要是有一块停错了地方，先放着别动。也许有人正好需要它在那儿。\n\n玛丽特"
+ },
+ "Supper list": {
+  "de": "Liste fürs Abendessen",
+  "fr": "Liste pour le souper",
+  "es": "Lista para la cena",
+  "pt_BR": "Lista do jantar",
+  "ja": "夕食の分担",
+  "zh_CN": "晚餐分工"
+ },
+ "Soup: Tomas\nBread: the winder house\nLamps: everyone brings one\nFiddle: Inger, three strings\nSpeeches: none, please": {
+  "de": "Suppe: Tomas\nBrot: das Fördermaschinenhaus\nLampen: jeder bringt eine mit\nGeige: Inger, drei Saiten\nReden: bitte keine",
+  "fr": "Soupe : Tomas\nPain : la salle du treuil\nLampes : chacun apporte la sienne\nViolon : Inger, trois cordes\nDiscours : aucun, merci",
+  "es": "Sopa: Tomas\nPan: la sala del cabrestante\nLámparas: cada cual trae la suya\nViolín: Inger, tres cuerdas\nDiscursos: ninguno, por favor",
+  "pt_BR": "Sopa: Tomas\nPão: a casa do guincho\nLampiões: cada um traz o seu\nRabeca: Inger, três cordas\nDiscursos: nenhum, por favor",
+  "ja": "スープ：トマス\nパン：巻き上げ機の小屋\nランプ：一人一つ持参\nフィドル：インゲル、弦は3本\nスピーチ：なしでお願いします",
+  "zh_CN": "汤：托马斯\n面包：绞车房\n灯：每人带一盏\n小提琴：英厄，三根弦\n致辞：免了，拜托"
+ },
+ "The shuttle is early": {
+  "de": "Das Shuttle kommt früher",
+  "fr": "La navette est en avance",
+  "es": "La lanzadera se adelanta",
+  "pt_BR": "A nave vem mais cedo",
+  "ja": "シャトルが早まった",
+  "zh_CN": "穿梭机提前了"
+ },
+ "They moved the shuttle to Thursday. We asked for two more days. They said the seats were paid for.\n\nThe roof was next. I left the keystone where it lay. It is a good one.\n\nTomas": {
+  "de": "Sie haben das Shuttle auf Donnerstag vorverlegt. Wir haben um zwei Tage mehr gebeten. Sie sagten, die Plätze seien bezahlt.\n\nAls Nächstes wäre das Dach dran gewesen. Den Schlussstein habe ich liegen lassen, wo er lag. Es ist ein guter.\n\nTomas",
+  "fr": "Ils ont avancé la navette à jeudi. On a demandé deux jours de plus. Ils ont dit que les places étaient payées.\n\nLe toit venait ensuite. J'ai laissé la clé de voûte où elle était. C'est une bonne pierre.\n\nTomas",
+  "es": "Han adelantado la lanzadera al jueves. Pedimos dos días más. Dijeron que los asientos ya estaban pagados.\n\nLo siguiente era el techo. He dejado la piedra clave donde estaba. Es de las buenas.\n\nTomas",
+  "pt_BR": "Adiantaram a nave para quinta-feira. Pedimos mais dois dias. Disseram que os assentos já estavam pagos.\n\nO próximo passo era o teto. Deixei a pedra-chave onde estava. É das boas.\n\nTomas",
+  "ja": "シャトルが木曜に早まった。あと2日ほしいと頼んだ。座席の代金はもう払ってある、と言われた。\n\n次は屋根だった。要石は、あった場所にそのまま残してきた。いい石だ。\n\nトマス",
+  "zh_CN": "他们把穿梭机改到了星期四。我们请求再给两天。他们说座位的钱已经付了。\n\n接下来本该是屋顶。拱顶石我留在了原处。那是块好石头。\n\n托马斯"
+ },
+ "Tomas Berg, Drill Camp. Made the soup.\nMarit, Derrick Nine. Cut the door.\nInger, the winder house. Three strings are enough.\nOle and Sanna, Thaw Springs. Slept in the hall. Cold. Would do it again.\n\nThis year's page is ruled and empty. If you got the hall up without us, please use it.\n\nLumi, Drill Camp. Finished the hall.\n\nAnd room for one more:\n______________________": {
+  "de": "Tomas Berg, Bohrlager. Hat die Suppe gekocht.\nMarit, Bohrturm Neun. Hat die Tür geschnitten.\nInger, Fördermaschinenhaus. Drei Saiten reichen.\nOle und Sanna, Tauquellen. Haben in der Halle geschlafen. Kalt. Jederzeit wieder.\n\nDie Seite für dieses Jahr ist liniert und leer. Wenn du die Halle ohne uns fertig bekommen hast, nimm sie bitte.\n\nLumi, Bohrlager. Hat die Halle fertig gebaut.\n\nUnd Platz für noch jemanden:\n______________________",
+  "fr": "Tomas Berg, Camp de forage. A fait la soupe.\nMarit, Derrick Neuf. A taillé la porte.\nInger, salle du treuil. Trois cordes suffisent.\nOle et Sanna, Sources du Dégel. Ont dormi dans la salle. Froid. À refaire.\n\nLa page de cette année est lignée et vide. Si tu as monté la salle sans nous, sers-t'en, s'il te plaît.\n\nLumi, Camp de forage. A fini la salle.\n\nEt de la place pour quelqu'un d'autre :\n______________________",
+  "es": "Tomas Berg, Campamento de perforación. Hizo la sopa.\nMarit, Torre Nueve. Cortó la puerta.\nInger, la sala del cabrestante. Con tres cuerdas basta.\nOle y Sanna, Manantiales del Deshielo. Durmieron en el salón. Frío. Lo repetirían.\n\nLa página de este año está pautada y vacía. Si habéis levantado el salón sin nosotros, usadla, por favor.\n\nLumi, Campamento de perforación. Terminó el salón.\n\nY sitio para uno más:\n______________________",
+  "pt_BR": "Tomas Berg, Acampamento de perfuração. Fez a sopa.\nMarit, Torre Nove. Cortou a porta.\nInger, a casa do guincho. Três cordas bastam.\nOle e Sanna, Nascentes do Degelo. Dormiram no salão. Frio. Dormiriam de novo.\n\nA página deste ano está pautada e vazia. Se vocês ergueram o salão sem nós, por favor, usem.\n\nLumi, Acampamento de perfuração. Terminou o salão.\n\nE espaço para mais um:\n______________________",
+  "ja": "トマス・ベルグ、ドリルキャンプ。スープを作った。\nマーリット、第九掘削塔。入口を切り出した。\nインゲル、巻き上げ機の小屋。弦は3本あれば足りる。\nオーレとサンナ、雪解けの泉。広間で眠った。寒かった。またやりたい。\n\n今年のページは、線を引いて空けてある。もし私たち抜きで広間を建ててくれたなら、どうか使ってほしい。\n\nLumi、ドリルキャンプ。広間を完成させた。\n\nそして、もう一人分の空き：\n______________________",
+  "zh_CN": "托马斯·贝格，钻探营地。煮了汤。\n玛丽特，九号钻塔。凿了门。\n英厄，绞车房。三根弦就够了。\n奥勒和桑娜，融雪泉。在大厅里睡了一夜。冷。下次还来。\n\n今年这一页画好了格线，还空着。如果你们没等我们就把大厅建起来了，请用这一页。\n\nLumi，钻探营地。建完了大厅。\n\n还能再写一位：\n______________________"
+ },
+ "This is the last line in their log. After it there was nobody left to skate one.": {
+  "de": "Das ist die letzte Linie in ihrem Logbuch. Danach war niemand mehr da, um eine zu laufen.",
+  "fr": "C'est la dernière ligne de leur journal. Après elle, il n'y avait plus personne pour patiner.",
+  "es": "Esta es la última línea de su diario. Después ya no quedaba nadie para patinar otra.",
+  "pt_BR": "Esta é a última linha do diário deles. Depois dela, não restava ninguém para patinar outra.",
+  "ja": "日誌に残る最後の線だよ。このあと、滑る人はもう誰もいなかった。",
+  "zh_CN": "这是他们日志里的最后一条线。在那之后，再没有人留下来滑了。"
+ },
+ "Let go and you glide on. Steer the other way to brake.": {
+  "de": "Lass los, und du gleitest weiter. Lenk dagegen, um zu bremsen.",
+  "fr": "Lâche tout et tu continues de glisser. Va dans l'autre sens pour freiner.",
+  "es": "Suelta y seguirás deslizándote. Ve en sentido contrario para frenar.",
+  "pt_BR": "Solte e você continua deslizando. Vá no sentido contrário para frear.",
+  "ja": "手を離しても滑り続ける。逆向きに入れるとブレーキがかかる。",
+  "zh_CN": "松开也会继续滑。往反方向推就能刹住。"
+ }
+}

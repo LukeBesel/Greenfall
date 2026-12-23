@@ -211,6 +211,14 @@ job_walk_landing() {
 	done
 }
 
+job_late_works() {
+	# Ochre's late works (docs/LATE_WORKS.md): every purchase, a restart, another planet and back, the slide.
+	local start="--fresh --orbit --no-intro --planet-start=ochre --orbit-planet=ochre --rocket"
+	run late_works -- $start --walk-late-works --save-dir=check_exit_late_$$
+	run late_works_reload -- --orbit --no-intro --walk-late-works=reload --save-dir=check_exit_late_$$
+	run late_works_trip -- --orbit --no-intro --open-planets --walk-late-works=trip --save-dir=check_exit_late_$$
+	run late_works_ride -- $start --walk-late-works=ride --time-scale=2 --save-dir=check_exit_late_ride_$$
+}
 job_walk_museum() {
 	# From the next planet reached to a plaque in the built Museum: Verdance's, then the last planet's (tools/walk_museum.gd).
 	run walk_museum -- --fresh --orbit --no-intro --open-planets --walk-museum --museum-guide --save-dir=check_exit_museum_$$
@@ -388,6 +396,13 @@ job_walk_pad_title() {
 	# [g4pad] The title on a controller alone: PLAY, CONTINUE, Settings, the Profiles page
 	# with a new profile, Delete behind its question and the Rename box a pad can leave.
 	run walk_pad_title -- --menu --walk-pad-title --save-dir=check_exit_padt_$$
+}
+
+job_walk_controller() {
+	# Every screen on a controller alone, from the title through a new game to Continue
+	# (tools/walk_controller.gd). What it leaves out is in walk_controller_more: not here until the
+	# credits' "Esc  Skip" names the pad's button (ui/credits_roll.gd), its one failure.
+	run walk_controller -- --menu --intro --walk-controller --save-dir=check_exit_ctl_$$
 }
 
 job_shore() {

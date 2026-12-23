@@ -101,7 +101,7 @@ static func press_help(cost: Dictionary, stage: String) -> Dictionary:
 		if Research.has("auto_baler"):
 			var price := {"cubes": Economy.upgrade_cost("auto_compactor").to_float()}
 			if Economy.is_unlocked("auto_compactor") and spare(cost, price):
-				return {"bench": "auto_compactor", "upgrade_cost": price, "why": Tutorial.glyphs(TranslationServer.translate("Fit Auto Bale at the bench. Hold {scoop} to keep going."))}
+				return {"bench": "auto_compactor", "upgrade_cost": price, "why": Tutorial.glyphs(TranslationServer.translate("Fit Auto Bale at the workbench. Hold {scoop} to keep going."))}
 			return {}
 		# The first stage has time for the full chain. Finish a started
 		# logistics project later, but don't start a fresh chain at 10%.
@@ -116,7 +116,7 @@ static func press_help(cost: Dictionary, stage: String) -> Dictionary:
 				if not Research.can_start(project) or not spare(cost, price):
 					return {}
 				var label := TranslationServer.translate(str(Research.def(project)["name"]))
-				return {"research": project, "upgrade_cost": price, "cue": "auto", "why": TranslationServer.translate("Research %s at the bench for Auto Bale.") % label}
+				return {"research": project, "upgrade_cost": price, "cue": "auto", "why": TranslationServer.translate("Research %s at the workbench for Auto Bale.") % label}
 	if stage == "pct_21" and Research.can_start("bigger_hopper"):
 		var price := {Research.CURRENCY: Research.cost("bigger_hopper").to_float()}
 		if spare(cost, price):
@@ -219,7 +219,7 @@ static func _arm_tip(world: Node, id: String, cost: Dictionary) -> Dictionary:
 	if not spare(cost, bill):
 		return {}
 	var seconds := TranslationServer.translate("%ds")
-	var why := TranslationServer.translate("Add an arm at the Bot Bay. %s → %s per bot.") % [
+	var why := TranslationServer.translate("Add an arm at the Bot Bay. %s → %s per robot.") % [
 		seconds % roundi(fab.build_seconds()), seconds % roundi(fab.build_seconds(rank + 1))]
 	return {"why": why, "bay": "fabricator_upgrade", "upgrade_cost": arm}
 
@@ -252,7 +252,7 @@ static func funded(world: Node, id: String, cost: Dictionary, bench: bool, bay: 
 	if bench and can_build_board(world):
 		var price := BenchTiers.next_cost()
 		if spare(cost, price):
-			return {"upgrade_cost": price, "why": TranslationServer.translate("Build the Request Board for jobs while we clean."), "bench": "bench_tier"}
+			return {"upgrade_cost": price, "why": TranslationServer.translate("Build the Request Board at the workbench for more jobs."), "bench": "bench_tier"}
 	if not at_bay:
 		return {}
 	# A shared upgrade has value across all six bases. Offer one tier per

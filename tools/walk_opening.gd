@@ -540,7 +540,7 @@ static func _power() -> void:
 	await _secs(1.5)
 	_check(_p.compartment.fill >= f0 - 0.01, "power: the bin takes no loose junk after the Baler")
 	var said: String = ", ".join(_floats_since(fl0)) + " | " + ", ".join(_toasts)
-	_check(said.contains(TranslationServer.translate("No loose trash now. Press [%s] for a bale, then put it on the scale.") % Settings.bale_prompt()), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
+	_check(said.contains(TranslationServer.translate("The bin only takes bales now. Press [%s] to make one for the scale.") % Settings.bale_prompt()), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
 	for k: int in 4:
 		if int(GameState.stats.get("cubes_cashed", 0)) >= 3:
 			break
@@ -1299,7 +1299,7 @@ static func _short(v: Variant) -> String:
 static func _brief_reload() -> void:
 	if not _reloads or _ob.revealed:
 		return
-	await _wait(func() -> bool: return bool(GameState.flags.get("onboard_brief", false)) or _ob.revealed, 20.0)
+	await _wait(func() -> bool: return bool(GameState.flags.get("onboard_brief", false)) or _ob.revealed or (_w.get("wren") as Wren).queued() > 0, 20.0)
 	if _ob.revealed:
 		print("%s note: the card came before a brief could be interrupted" % TAG)
 		return
@@ -1591,6 +1591,7 @@ static func _make_and_lift_bale(reload_label: String, first_sale: bool) -> void:
 		await _secs(0.6)
 		_check(_card_costs().contains(" / "), "%s: saving up with a bale on the ground, the card still shows what is missing (%s)" % [str(_ob.current().get("id", "")), _card_costs()])
 	var parts_b: float = GameState.get_currency("parts").to_float()
+	await _wait(func() -> bool: return _p.prompt == "pick_up", 3.0)  # as a player: once E is offered
 	if first_sale:
 		var tip := _card(true)
 		_check(tip.contains("[%s]" % Settings.glyph("interact")) and not tip.contains("[%s]" % Settings.bale_prompt()),
@@ -2524,7 +2525,21 @@ static func _send(action: String, down: bool) -> void:
 	Input.flush_buffered_events()
 
 
+## Another window came to the front (runs side by side open windows of their own): the game let go of
+## every key, as it should, and waits for the player to come back. The driver comes back: true if so.
+static var _epoch: int = 0
+
+static func _come_back() -> bool:
+	if not InputGuard.away and InputGuard.focus_epoch == _epoch:
+		return false
+	_epoch = InputGuard.focus_epoch
+	InputGuard.away = false
+	_keys.clear()
+	return true
+
+
 static func _hold_action(action: String, down: bool) -> void:
+	_come_back()
 	if bool(_keys.get(action, false)) == down:
 		return
 	_keys[action] = down
@@ -2550,6 +2565,8 @@ static func _release_all() -> void:
 static func _tap(action: String) -> void:
 	if action == "interact":
 		await _linger("use")
+	if _come_back():
+		await _frames(6)  # the press that comes back does nothing in play: not this one
 	await _tree.physics_frame
 	_send(action, true)
 	await _frames(6)
@@ -2635,11 +2652,21 @@ static func _tick_s() -> float:
 	return (_ts if _full else 1.0) / float(Engine.physics_ticks_per_second)
 
 
-## Game seconds since start (physics frames).
+## Game seconds since start. Counted up tick by tick at the rate each stretch ran at: on a slow
+## picture the game goes from 120 to 60 ticks a second (systems/tick_rate.gd), and all ticks so far
+## times the new length jumped a minute ahead, so every walk and wait under way ran out at once.
 static func _gt() -> float:
-	return float(Engine.get_physics_frames()) * _tick_s()
+	var f: int = Engine.get_physics_frames()
+	_clock += float(f - _clock_f) * _tick_s()
+	_clock_f = f
+	return _clock
+
+
+static var _clock: float = 0.0
+static var _clock_f: int = 0
 
 
 static func _frames(n: int) -> void:
 	for k: int in n:
 		await _tree.physics_frame
+		_gt()

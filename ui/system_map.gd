@@ -5,7 +5,7 @@ extends CanvasLayer
 ## orange companion Ember, data/solar_system.json) circle each other; thin orbit lines; each planet
 ## a detailed PlanetGlobe (ui/planet_globe.gd); a parallax starfield.
 ## [sysmap2] A clean view: no text in the 3D scene. Only discovered planets show (they are found in
-## campaign order, Homeward.discovered); the one Lumi is on wears a soft gold ring. One small panel
+## campaign order, Homeward.discovered); the one Lumi is on wears a thin cyan ring. One small panel
 ## at the right edge describes the selected planet (status, restoration, launch / build the drive it
 ## needs) with a one-line system summary; the orrery is framed into the space left of it with an
 ## off-axis projection, so no planet ever passes under the panel.
@@ -18,8 +18,7 @@ extends CanvasLayer
 
 signal closed
 
-const HOLO := Color(0.9, 0.9, 0.87)  # [g7] was teal  # [v2map] seed-keeper teal, as the survey map
-const GOLD := Color(1.0, 0.78, 0.36)
+const HOLO := UITheme.CREAM
 const OrbitEmblem := preload("res://ui/orbit_emblem.gd")
 const AU_UNITS: float = 8.0
 const FOV: float = 42.0
@@ -41,7 +40,8 @@ const SELECT_GROW: float = 1.3
 const GLOBE_FILL: float = 0.55
 const RING_FILL: float = 0.8
 ## The info panel (canvas px) and the margin kept around it and the screen edge.
-const PANEL_W: float = 300.0
+const PANEL_W: float = 320.0
+const PAD: float = 16.0
 const MARGIN: float = 24.0
 
 var world: Node
@@ -116,6 +116,17 @@ func _ready() -> void:
 	_root.theme = UITheme.get_theme()
 	add_child(_root)
 	_root.visible = false
+	_root.resized.connect(func() -> void:  # the window or the interface scale changed under the open map
+		if is_open and _cards:
+			_refit.call_deferred())
+
+
+func _refit() -> void:
+	if is_open and _cards:
+		_fit_overview()
+		_rebuild_cards()
+		if _zoom_planet >= 0:
+			_off_to = _zoom_off()
 
 
 # --- Open / close ----------------------------------------------------------------------------
@@ -199,6 +210,7 @@ func close_map(keep_paused: bool = false) -> void:
 	if not is_open or _locked:
 		return
 	is_open = false
+	_handing_over = false  # B while it zooms in on the planet: the globe does not open after all
 	_root.visible = false
 	_teardown()
 	get_viewport().disable_3d = false
@@ -416,7 +428,7 @@ func _ring_out(k: int) -> float:
 	return _globe_r(k) * float(RING_REACH.get(_pid_of(k), 1.15))
 
 
-## Everything drawn around planet k: rings plus the gold "Lumi is here" ring just outside them.
+## Everything drawn around planet k: rings plus the "Lumi is here" ring just outside them.
 func _reach(k: int) -> float:
 	return _ring_out(k) + 0.12
 
@@ -502,16 +514,16 @@ func _build_planet(k: int) -> void:
 		if sh:
 			g.set_cells(sh)
 			_update_here(g)
-	if k == Homeward.current_planet():  # where Lumi is: a soft gold ring, no text
+	if k == Homeward.current_planet():  # where Lumi is: a thin cyan ring, no text
 		var ring := MeshInstance3D.new()
 		var rr: float = _ring_out(k) + 0.04
-		ring.mesh = _arc_mesh(rr, rr + 0.07, 1.0)
+		ring.mesh = _arc_mesh(rr, rr + 0.03, 1.0)
 		var rm := StandardMaterial3D.new()
 		rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		rm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		rm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		rm.cull_mode = BaseMaterial3D.CULL_DISABLED
-		rm.albedo_color = Color(GOLD, 0.45)
+		rm.albedo_color = Color(UITheme.ICE, 0.4)
 		ring.material_override = rm
 		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		ring.name = "HereRing"
@@ -691,12 +703,12 @@ func _rebuild_cards() -> void:
 func _bar(v: float, col: Color) -> ProgressBar:
 	var b := ProgressBar.new()
 	b.show_percentage = false
-	b.custom_minimum_size = Vector2(0, 5)
+	b.custom_minimum_size = Vector2(0, 6)
 	b.max_value = 1.0
 	b.step = 0.0  # Keep the first few clears and the final missing hex in the meter.
 	b.value = v
 	b.add_theme_stylebox_override("fill", UITheme.box(col, Color(0, 0, 0, 0), 0, 3, 0))
-	b.add_theme_stylebox_override("background", UITheme.box(Color(HOLO, 0.12), Color(0, 0, 0, 0), 0, 3, 0))
+	b.add_theme_stylebox_override("background", UITheme.box(Color(UITheme.ICE, 0.14), Color(0, 0, 0, 0), 0, 3, 0))
 	return b
 
 
@@ -721,15 +733,19 @@ func _progress_label(k: int, credit: float) -> String:
 	return (tr("%s%% clean") % clean) + "  ·  " + restored
 
 
-func _button(b: Button, accent := ObjectiveCard.ICE) -> void:
-	RocketPicker.style_flight_button(b, accent)
+## `go`: the one thing to do here (a flight that is ready, a drive you can build).
+func _button(b: Button, go: bool = false) -> void:
+	if go:
+		Inst.primary(b)
+	else:
+		Inst.secondary(b)
 	b.clip_text = true
 
 
 func _wrap(text: String, size: int, col: Color) -> Label:
 	var l := UITheme.label(text, size, col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(PANEL_W - 28.0, 0)
+	l.custom_minimum_size = Vector2(PANEL_W - PAD * 2.0, 0)
 	return l
 
 
@@ -751,7 +767,7 @@ func _cargo_note() -> String:
 ## An earned keepsake on Verdance, even when looking back from another
 ## planet. Projected crew work and the next flight price are not awards.
 func _planet_heading(k: int) -> Control:
-	var title := UITheme.label(Homeward.planet_name(k).to_upper(), 20, ObjectiveCard.PAPER)
+	var title := UITheme.label(Homeward.planet_name(k).to_upper(), 20, UITheme.CREAM)
 	title.add_theme_font_override("font", UITheme.face("semibold"))
 	if k != 0 or OnePlanet.on():
 		return title
@@ -777,16 +793,20 @@ func _info_panel() -> PanelContainer:
 	var k: int = selected
 	var d: Dictionary = Homeward.planet_def(k)
 	var pc := PanelContainer.new()
-	ObjectiveCard.frame(pc)
-	pc.get_theme_stylebox("panel").set_content_margin_all(14)
+	var plate := Inst.panel(int(PAD))
+	pc.add_theme_stylebox_override("panel", plate)
 	pc.custom_minimum_size = Vector2(PANEL_W, 0)
 	var b := VBoxContainer.new()
 	# Keep the drive quote and planet controls in frame at 150% UI scale.
 	var height := get_viewport().get_visible_rect().size.y if is_inside_tree() else 720.0
-	b.add_theme_constant_override("separation", 2 if height < 550.0 else 7)
+	var tight := height < 550.0
+	b.add_theme_constant_override("separation", 1 if tight else 8)
+	if tight:
+		plate.content_margin_top = 8
+		plate.content_margin_bottom = 8
 	pc.add_child(b)
 	var t: Dictionary = WorldGen.world_type(str(d.get("type", "")))
-	b.add_child(UITheme.label(tr("%s  ·  %.2f AU") % [tr(str(t.get("name", "Home world"))), SolarSystem.orbit_au(_pid_of(k))], 11, Color(HOLO, 0.7)))
+	b.add_child(UITheme.label(tr(str(t.get("name", "Home world"))), 13, UITheme.MUTED))
 	b.add_child(_planet_heading(k))
 	var here: bool = k == Homeward.current_planet()
 	var why: String = launch_blocker(world, k)
@@ -795,13 +815,13 @@ func _info_panel() -> PanelContainer:
 	var status_col: Color = UITheme.MUTED
 	if _locked:
 		status = tr("In flight")
-		status_col = GOLD
+		status_col = UITheme.ICE
 	elif here:
 		status = tr("Lumi is here")
-		status_col = GOLD
+		status_col = UITheme.ICE
 	elif not cargo_note.is_empty():
 		status = cargo_note
-		status_col = GOLD
+		status_col = UITheme.CREAM
 	elif Homeward.restored(k):
 		status = tr("Restored")
 		status_col = UITheme.GREEN
@@ -812,20 +832,23 @@ func _info_panel() -> PanelContainer:
 		status_col = UITheme.GREEN
 	else:
 		status = why
-	b.add_child(_wrap(status, 13, status_col))
+	b.add_child(_wrap(status, 13 if tight else 15, status_col))
 	if Homeward.discovered(k) and Homeward.planet_open(k):
 		var forecast := preload("res://systems/thermal_control.gd").forecast(_pid_of(k))
 		if forecast != "":
-			b.add_child(_wrap(forecast, 13, HOLO))
+			b.add_child(_wrap(forecast, 13 if tight else 14, HOLO))
 	var p: float = Homeward.clean_share(k)  # [away] the HUD's planet %, with the crews' away work
 	if (here or p > 0.0 or Homeward.world_of(k) >= 0) and not OnePlanet.on():
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
-		var bar := _bar(p, Color(0.55, 1.0, 0.6))
+		var bar := _bar(p, UITheme.GREEN if p >= 1.0 else UITheme.ICE)
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(bar)
-		row.add_child(UITheme.label(_progress_label(k, p), 13, Color.WHITE))
+		var reading := _progress_label(k, p)
+		row.add_child(UITheme.label(reading, 13 if reading.contains("·") else 14, UITheme.CREAM))
+		if not reading.contains("·"):  # (a longer reading says itself what it counts)
+			row.add_child(UITheme.label(tr("clean"), 14, UITheme.MUTED))
 		b.add_child(row)
 	var one: bool = OnePlanet.on()  # [g7] nothing about the trip home or other planets on the card
 	if one:
@@ -833,10 +856,9 @@ func _info_panel() -> PanelContainer:
 	else:
 		_arc_rows(b, k, here)  # [v7arc]
 	var act := Button.new()
-	act.custom_minimum_size = Vector2(0, 38)
-	_button(act)
+	act.custom_minimum_size = Vector2(0, 34 if tight else 40)
 	if not travel and not _locked:  # [v2map] a map, not a launcher: travel is at the rocket
-		act.text = tr("Choose a base") if here else tr("Launch from the rocket pad")
+		act.text = tr("Choose a base") if here else tr("Fly from the launch pad")
 		act.disabled = not here or world == null or world.get("globe") == null
 		if here:
 			act.pressed.connect(_hand_to_globe)
@@ -861,6 +883,7 @@ func _info_panel() -> PanelContainer:
 			var kk: int = selected
 			close_map()
 			HomewardDirector.launch_planet(world, kk))
+	_button(act, travel and not here and not act.disabled or here and act.text == tr("Launch home"))
 	b.add_child(act)
 	_first = act
 	if travel or _locked:  # [v2map] the drive is a rocket part: built from the rocket's list
@@ -868,14 +891,16 @@ func _info_panel() -> PanelContainer:
 	if one:
 		return pc
 	var line := ColorRect.new()
-	line.color = Color(HOLO, 0.25)
+	line.color = Inst.LINE
 	line.custom_minimum_size = Vector2(0, 1)
 	b.add_child(line)
 	_home_meter(b)  # [v7arc]
-	var foot: String = tr("System %d%% restored  ·  relics %d/%d") % [int(floor(Homeward.system_pct() * 100.0 + 0.0001)), Homeward.relics().size(), Homeward.planets().size() - 1]
+	var foot: String = tr("All planets: %d%% restored") % int(floor(Homeward.system_pct() * 100.0 + 0.0001))
+	foot += ("  ·  " if tight else "\n") + tr("Relics found: %d of %d") % [Homeward.relics().size(), Homeward.planets().size() - 1]
 	if Homeward.picks() > 0:
 		foot += "  ·  " + tr("%d Heirloom picks") % Homeward.picks()
-	b.add_child(_wrap(foot, 11, UITheme.MUTED))
+	if not (tight and travel):  # on a low screen the flight and its price come first
+		b.add_child(_wrap(foot, 13, UITheme.MUTED))
 	if not _locked:
 		b.add_child(_controls())
 	return pc
@@ -886,13 +911,13 @@ func _controls() -> HFlowContainer:
 	var row := HFlowContainer.new()
 	row.add_theme_constant_override("h_separation", 10)
 	row.add_theme_constant_override("v_separation", 2)
-	var ink := Color(HOLO, 0.8)
+	var ink := UITheme.MUTED
 	if Homeward.discovered(1):
-		row.add_child(PromptLabel.new(tr("{ui_left}{ui_right}  planet"), 12, ink))
-	_accept_hint = PromptLabel.new("", 12, ink)
+		row.add_child(PromptLabel.new(tr("{ui_left}{ui_right}  planet"), 13, ink))
+	_accept_hint = PromptLabel.new("", 13, ink)
 	_sync_accept_hint()
 	row.add_child(_accept_hint)
-	row.add_child(PromptLabel.new(tr("{ui_cancel}  back"), 12, ink))
+	row.add_child(PromptLabel.new(tr("{ui_cancel}  back"), 13, ink))
 	return row
 
 
@@ -911,7 +936,7 @@ func _left_to_do(b: VBoxContainer) -> void:
 	if gv == null or not gv.areas_fn.is_valid():
 		return
 	var pr := gv.survey_progress()
-	b.add_child(UITheme.label(tr("%d%% clean") % int(pr["pct"]), 22, Color.WHITE))
+	b.add_child(UITheme.label(tr("%d%% clean") % int(pr["pct"]), 24, UITheme.CREAM))
 	var bar := _bar(float(pr["frac"]), UITheme.GREEN)
 	b.add_child(bar)
 	var status := tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])]
@@ -921,8 +946,8 @@ func _left_to_do(b: VBoxContainer) -> void:
 	# Keep its name visible until the final street is clear.
 	elif pr.done >= pr.total - 1 and pr.pct < 100 and not pr.local.is_empty() and pr.local.ok < pr.local.n:
 		status = tr("%s: %s%% clean") % [pr.local.name, GlobeView._area_pct(pr.local)]
-	b.add_child(_wrap(status, 13, HOLO))
-	b.add_child(_wrap(tr("%s of %s hexes around the bases") % [GlobeView._num(int(pr["ok"])), GlobeView._num(int(pr["n"]))], 12, UITheme.MUTED))
+	b.add_child(_wrap(status, 15, HOLO))
+	b.add_child(_wrap(tr("%s of %s hexes around the bases") % [GlobeView._num(int(pr["ok"])), GlobeView._num(int(pr["n"]))], 14, UITheme.MUTED))
 
 
 func _first_trip(k: int) -> bool:
@@ -938,7 +963,7 @@ func _show_drill(k: int) -> bool:
 func _arc_rows(b: VBoxContainer, k: int, here: bool) -> void:
 	if not Homeward.discovered(k) or StoryArc.block(k).is_empty():
 		return
-	b.add_child(_wrap(StoryArc.gives_text(k), 12, UITheme.GREEN if StoryArc.given(k) else GOLD))
+	b.add_child(_wrap(StoryArc.gives_text(k), 13, UITheme.GREEN if StoryArc.given(k) else UITheme.CREAM))
 	# Older completed worlds can predate tools. Match the local map:
 	# keep the earned credit without advertising the same cleanup again.
 	if Homeward.restored(k):
@@ -947,33 +972,42 @@ func _arc_rows(b: VBoxContainer, k: int, here: bool) -> void:
 	# The flight briefing already covers the solar mirrors. Leave the
 	# reason to come back beside Launch, including after Continue.
 	if _show_drill(k):
-		b.add_child(_wrap(" ".join(HomewardDirector.exit_lines("drive_built")), 12, HOLO))
+		b.add_child(_wrap(" ".join(HomewardDirector.exit_lines("drive_built")), 13, HOLO))
 		return
 	var trip := StoryArc.verdance_return_hint() if k == 0 else StoryArc.local_tool_goal(k)
 	if trip != "":
-		b.add_child(_wrap(trip, 12, HOLO))
+		b.add_child(_wrap(trip, 13, HOLO))
 	elif tech != "" and Homeward.clean_share(k) >= Homeward.cap_for(k) - Homeward.SHARE_EPS:
-		b.add_child(_wrap(StoryArc.tool_goal(tech), 12, GOLD))
+		b.add_child(_wrap(StoryArc.tool_goal(tech), 13, UITheme.CREAM))
 	elif not here and not StoryArc.given(k) and StoryArc.reason(k) != "":
-		b.add_child(_wrap(StoryArc.reason(k), 12, HOLO.lerp(Color.WHITE, 0.35)))
+		b.add_child(_wrap(StoryArc.reason(k), 13, UITheme.MUTED))
 
 
-## [v7arc] The two home meters, the same on every planet: "Home: fuel 2/10, power 2/10" over a
-## fuel bar and a power bar.
+## [v7arc] What the trip home still needs, the same on every planet: a fuel and a power meter,
+## each with its own name and count.
 func _home_meter(b: VBoxContainer) -> void:
 	var n: Vector2i = StoryArc.need()
 	if n.x <= 0 or n.y <= 0:
 		return
 	var m: Vector2i = StoryArc.meter()
-	b.add_child(_wrap(StoryArc.format_meter(m), 13, GOLD))
+	b.add_child(UITheme.label(tr("The trip home"), 15, UITheme.CREAM))
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	for pair: Array in [[float(m.x) / float(n.x), Color(1.0, 0.62, 0.3)], [float(m.y) / float(n.y), Color(0.55, 0.85, 1.0)]]:
-		var bar := _bar(clampf(float(pair[0]), 0.0, 1.0), pair[1])
-		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(bar)
+	row.add_theme_constant_override("separation", 16)
+	for part: Array in [[tr("Fuel"), m.x, n.x], [tr("Power"), m.y, n.y]]:
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_theme_constant_override("separation", 2)
+		var head := HBoxContainer.new()
+		var name_ := UITheme.label(str(part[0]), 13, UITheme.MUTED)
+		name_.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(name_)
+		head.add_child(UITheme.label("%d / %d" % [int(part[1]), int(part[2])], 13, UITheme.CREAM))
+		col.add_child(head)
+		var share := clampf(float(part[1]) / float(part[2]), 0.0, 1.0)
+		col.add_child(_bar(share, UITheme.GREEN if share >= 1.0 else UITheme.ICE))
+		row.add_child(col)
 	b.add_child(row)
-	b.add_child(_wrap(StoryArc.route_hint(), 12, HOLO))
+	b.add_child(_wrap(StoryArc.route_hint(), 13, UITheme.MUTED))
 
 
 ## The interplanetary drive, shown only where it matters: the selected planet needs a better drive,
@@ -993,7 +1027,7 @@ func _drive_row(b: VBoxContainer, k: int) -> void:
 		needs = true
 	if not needs and not home:
 		return
-	b.add_child(_wrap(tr(str(nd["name"])), 13, GOLD))
+	b.add_child(_wrap(tr(str(nd["name"])), 15, UITheme.CREAM))
 	var cost: Dictionary = nd.get("cost", {})
 	if not cost.is_empty():
 		b.add_child(BenchKit.flight_price(cost))
@@ -1006,7 +1040,7 @@ func _drive_row(b: VBoxContainer, k: int) -> void:
 	# the next press after zoom to the purchase, then rebuild on Launch.
 	if _first and _first.disabled and not bb.disabled:
 		_first = bb
-	_button(bb, GOLD)
+	_button(bb, not bb.disabled)
 	bb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bb.clip_text = false
 	bb.pressed.connect(func() -> void:
@@ -1074,6 +1108,8 @@ func _hand_to_globe() -> void:
 	_frame(_planet_frame(selected, 1.2 * _globe_r(selected)), _zoom_off(), 0.9)
 	_fade.create_tween().tween_property(_fade, "color:a", 1.0, 0.8)
 	await get_tree().create_timer(0.85, true, false, true).timeout
+	if not _handing_over:
+		return
 	_handing_over = false
 	close_map(true)
 	var g: GlobeView = world.globe
@@ -1101,7 +1137,7 @@ func _process(delta: float) -> void:
 	for k: int in _planets.size():
 		_planets[k].position = _planet_pos(k)
 		var sel: bool = k == selected
-		# Globe, rings and gold ring swell together.
+		# Globe and rings swell together.
 		var grow: float = SELECT_GROW if sel and _zoom_planet < 0 and _fly_t < 0.0 else 1.0
 		_planets[k].scale = Vector3.ONE * lerpf(_planets[k].scale.x, grow, clampf(delta * 4.0, 0.0, 1.0))
 		_orbit_mats[k].albedo_color = Color(HOLO, 0.45 if sel else 0.16)
@@ -1161,9 +1197,9 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_open or _locked or _handing_over:
 		return
-	if event.is_action_pressed("ui_left"):
+	if MenuNav.pressed(event, &"ui_left"):
 		_cycle(-1)
-	elif event.is_action_pressed("ui_right"):
+	elif MenuNav.pressed(event, &"ui_right"):
 		_cycle(1)
 	elif event.is_action_pressed("ui_accept") and _zoom_planet < 0 and not (event is InputEventMouseButton):
 		_select(selected, true)

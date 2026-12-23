@@ -241,6 +241,11 @@ func _taken() -> Array[Vector3]:
 			for e: Variant in n.get("placed"):
 				if e is Dictionary and is_instance_valid((e as Dictionary).get("node")):
 					out.append(to_local(((e as Dictionary)["node"] as Node3D).global_position))
+	var jobs: Variant = HubPlan.peek(hub_index).get("jobs")  # a base's own task, laid out before this set (an older save)
+	for job: Variant in (jobs as Dictionary).values() if jobs is Dictionary else []:
+		for p: Variant in (job as Dictionary).get("spots", []) if job is Dictionary else []:
+			if p is Array and (p as Array).size() >= 3:
+				out.append(to_local(Vector3(float(p[0]), float(p[1]), float(p[2]))))
 	var so: Variant = world.get("orbit")
 	if hub_index == 0 and is_instance_valid(so) and (so as Object).has_method("yard_point"):
 		for nm: String in ["bench", "depot", "bin", "pod", "signal_tower", "rocket_pad"]:
@@ -274,7 +279,7 @@ static func plan(frame: Node3D, f: SphereField, cells: PackedInt32Array, slot: D
 		var c: int = near[r.randi() % near.size()]
 		var p: Vector3 = frame.to_local(f.hex_center(c)) + Vector3(r.randf_range(-1, 1), 0, r.randf_range(-1, 1)) * f.hex_size * 0.5
 		var turn: float = r.randf_range(-0.6, 0.6)
-		if refuse(frame, f, c, p, lo, hi, used) != "":
+		if kept_free(slot, p) or refuse(frame, f, c, p, lo, hi, used) != "":
 			continue
 		var at: Vector3 = frame.to_local(f.terrain.ground(frame.to_global(p).normalized()))
 		var yaw: float = open_yaw(frame, f, at, atan2(-at.x, -at.z) + turn)
@@ -286,6 +291,14 @@ static func plan(frame: Node3D, f: SphereField, cells: PackedInt32Array, slot: D
 		if spare.is_empty():
 			spare = out  # clean land only when no dirty spot will do (an old save)
 	return spare
+
+
+## Ground the base keeps for something else: the slot's "free", boxes [x, z, x, z] in the base's own frame.
+static func kept_free(slot: Dictionary, p: Vector3) -> bool:
+	for b: Array in slot.get("free", []):
+		if p.x > float(b[0]) and p.z > float(b[1]) and p.x < float(b[2]) and p.z < float(b[3]):
+			return true
+	return false
 
 
 ## Which way it looks: as near `want` as leaves open ground before the glass, so that a wall or a
@@ -474,10 +487,11 @@ func _process(delta: float) -> void:
 func _sound(on: bool) -> void:
 	if on and _hiss == null:
 		StorySfx.prewarm_vision(str(vision(vision_id).get("scene", "")))
-		if not StorySfx.vision_ready("static"):
+		var hiss: AudioStream = StorySfx.vision_recording("tv_hiss")
+		if hiss == null and not StorySfx.vision_ready("static"):
 			return
 		_hiss = AudioStreamPlayer3D.new()
-		_hiss.stream = StorySfx.vision_bed("v_static")
+		_hiss.stream = hiss if hiss else StorySfx.vision_bed("v_static")
 		_hiss.bus = "SFX"
 		_hiss.volume_db = -14.0
 		_hiss.unit_size = 5.0
@@ -532,19 +546,37 @@ func use() -> void:
 
 ## After it: the count, and one short line from WREN the first time.
 static func told(w: Node, id: String, first: bool) -> void:
-	if not first:
-		return
 	var d: Dictionary = vision(id)
+	if not first:
+		_say(w, id, d, true)
+		return
 	var on: String = str(d.get("planet", here()))
 	EventBus.toast.emit(TranslationServer.translate("Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno}).") % [
 		TranslationServer.translate(str(d.get("name", id))), found_ids(on).size(), total(on)], "story")
 	print("[visions] kept %s (%d of %d)" % [id, found_ids(on).size(), total(on)])
-	var wren: Variant = w.get("wren") if is_instance_valid(w) else null
-	if is_instance_valid(wren) and d.has("wren"):  # a later planet's own line, in its visions.json
-		(wren as Wren).lines["vision_" + id] = [d["wren"]]
-		(wren as Wren).say("vision_" + id, 1.0, true)
-	elif is_instance_valid(wren) and (wren as Wren).lines.has(str(d.get("line", ""))):
-		(wren as Wren).say(str(d["line"]), 1.0, true)
+	_say(w, id, d, false)
+
+
+## WREN's line about a vision, once. On a planet whose signal tower is still down he can't be heard: then
+## he says it when the set is watched again.
+static func _say(w: Node, id: String, d: Dictionary, again: bool) -> void:
+	var late: Array = GameState.flags.get("visions_unsaid", []) if GameState.flags.get("visions_unsaid") is Array else []
+	if again and not id in late:
+		return
+	var wren: Wren = w.get("wren") as Wren if is_instance_valid(w) else null
+	if wren == null:
+		return
+	if not wren.awake():
+		if not id in late:
+			GameState.flags["visions_unsaid"] = late + [id]
+		return
+	if id in late:
+		GameState.flags["visions_unsaid"] = late.filter(func(x: Variant) -> bool: return x != id)
+	if d.has("wren"):  # a later planet's own line, in its visions.json
+		wren.lines["vision_" + id] = [d["wren"]]
+		wren.say("vision_" + id, 1.0, true)
+	elif wren.lines.has(str(d.get("line", ""))):
+		wren.say(str(d["line"]), 1.0, true)
 
 
 # --- Dev ---------------------------------------------------------------------------------------------------
