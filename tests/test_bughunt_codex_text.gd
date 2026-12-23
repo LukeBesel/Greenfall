@@ -148,3 +148,11 @@ func test_entries_follow_a_language_change() -> void:
 		book._show_entry(Codex.entry("junk:glass"))
 		assert_eq(book._d_name.text, TranslationServer.translate(src), "%s: the glass page's name" % l)
 		book.close_screen()
+
+
+## German nouns keep their capital, and Lumi is a name.
+func test_a_trinket_hint_keeps_the_sources_capitals() -> void:
+	for l: String in ["en", "de"]:
+		TranslationServer.set_locale(l)
+		var hint: String = CodexScreen._trinket_hint({"source": "lumi_level"})
+		assert_string_contains(hint, Collection.source_name("lumi_level"))

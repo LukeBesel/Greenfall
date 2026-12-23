@@ -932,7 +932,7 @@ static func _trinket_hint(t: Dictionary) -> String:
 		"contracts": return TranslationServer.translate("Hint: finish %d requests (Requests tab at the workbench).") % int(t.get("milestone", 1))
 		"capsule": return TranslationServer.translate("Hint: Curio Capsules, on the Requests reward track at the workbench.")
 		"streak": return TranslationServer.translate("Hint: keep scooping without stopping until the streak meter is full.")
-	return TranslationServer.translate("Hint: turns up during %s.") % Collection.source_name(str(t.get("source", ""))).to_lower()
+	return TranslationServer.translate("Hint: turns up during %s.") % Collection.source_name(str(t.get("source", "")))  # as named: German nouns and "Lumi" keep their capital
 
 
 ## [v6screens] A detail column that scrolls when the screen is short (UI scale 1.5 at 720p), so
