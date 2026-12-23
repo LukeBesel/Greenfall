@@ -4481,15 +4481,19 @@ func print_report() -> void:
 ## Saved as directions on the planet (never flat x/z) plus the job state.
 func to_dict() -> Dictionary:
 	var list: Array = []
+	var rates: Dictionary = {}  # type -> {tier: [work rate, efficiency]}: worked out once, not for each of 3,000 robots
 	for u: Dictionary in units:
+		var by_tier: Dictionary = rates.get_or_add(u["type"], {})
+		if not by_tier.has(u["tier"]):
+			by_tier[u["tier"]] = [work_rate(u["type"], u["tier"]), Economy.robot_stat(u["type"], "efficiency", u["tier"])]
 		var rec: Dictionary = (u["bot"] as SphereBot).to_record() if u["bot"] != null else u["rec"]
 		var d: Vector3 = rec["dir"]
 		var h: Vector3 = rec.get("heading", Vector3.ZERO)
 		# Store each planet's effective rates for the telescope. Live robots
 		# recalculate them after loading the planet's own research.
 		list.append({"name": u["name"], "type": u["type"], "tier": u["tier"], "hub": u["hub"], "dir": [d.x, d.y, d.z],
-			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else work_rate(u["type"], u["tier"]),
-			"efficiency": Economy.robot_stat(u["type"], "efficiency", u["tier"]),
+			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else by_tier[u["tier"]][0],
+			"efficiency": by_tier[u["tier"]][1],
 			"heading": [h.x, h.y, h.z], "hopper": u["hopper"], "carry": (u["carry"] as Array).duplicate(), "log": (u["log"] as Dictionary).duplicate()})
 		if u.has("water"):
 			list[-1]["water"] = u["water"]

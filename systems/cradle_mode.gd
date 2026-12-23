@@ -139,7 +139,7 @@ static func adopt_paid_drive() -> void:
 		if not CampaignParts.campaign(w):
 			continue
 		var s := int(w.get("slot", -1))
-		var data := SaveManager.read_world(SaveManager.slot_path(s))
+		var data := SaveManager.read_world_head(SaveManager.slot_path(s))  # every start asks all five worlds: 2 s on finished ones
 		var saved := CampaignParts.receipt(data)
 		if saved.is_empty() or s not in saved["slots"] or int(saved["rev"]) <= int(own["rev"]):
 			continue

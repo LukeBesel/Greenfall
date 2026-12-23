@@ -472,7 +472,24 @@ func to_dict() -> Dictionary:
 	saved_unix = Time.get_unix_time_from_system() if not is_finite(saved_unix) else maxf(Time.get_unix_time_from_system(), saved_unix + 1.0)
 	# [O055] A read-only garden (Garden.persist_sparse, made fresh for each save and never changed
 	# after) is shared with the save thread, not deep-copied: on a planted planet the copy was
-	# 100+ ms of the autosave's frame. The copy keeps its key and place.
+	# 100+ ms of the autosave's frame. The copy keeps its key and place. So are the globe's crew and
+	# hex levels (SliceOrbit.persist_save): 18,000 hexes and 3,000 robots on a finished planet.
+	var kept: Dictionary = {}
+	for k: String in SHARED_ORBIT:
+		if orbit.get(k) is Dictionary and (orbit[k] as Dictionary).is_read_only():
+			kept[k] = orbit[k]
+			orbit[k] = null
+	var d: Dictionary = _garden_shared(cur)
+	for k: String in kept:
+		orbit[k] = kept[k]
+		d["orbit"][k] = kept[k]
+	return d
+
+
+const SHARED_ORBIT: Array[String] = ["robots", "hex_levels"]
+
+
+func _garden_shared(cur: Dictionary) -> Dictionary:
 	var gd: Variant = world.get("garden")
 	if gd is Dictionary and (gd as Dictionary).is_read_only():
 		world["garden"] = null

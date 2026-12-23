@@ -354,7 +354,7 @@ func _process(delta: float) -> void:
 	if _write_task >= 0 and WorkerThreadPool.is_task_completed(_write_task):
 		finish_write()
 	_timer += delta
-	if _timer >= AUTOSAVE_INTERVAL:
+	if _timer >= AUTOSAVE_INTERVAL and _write_task < 0:  # a slow disk: never stand and wait for the save before
 		_timer = 0.0
 		save_game(true, true)  # [v5load] the autosave writes its file on a worker thread
 
@@ -713,9 +713,28 @@ func _notification(what: int) -> void:
 			save_game()
 			# The engine quits right after this notification, unless it is told not to.
 			get_tree().auto_accept_quit = not _hold_quit()
-		NOTIFICATION_APPLICATION_PAUSED, \
-		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT:
+		NOTIFICATION_APPLICATION_PAUSED:
 			save_game()
+		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT:
+			_save_unfocused()
+
+
+## Every alt-tab sends both focus notices, and each wrote the whole save on the main thread: on a
+## finished planet the game stood still for two seconds, and both copies on disk (the save and its
+## .bak) were of the same moment. The game runs on without the focus, so this save is written on the
+## save thread like the autosave, and once is enough: not while a save is being written, and not
+## within FOCUS_GAP_MS of the state the last good one holds. Quitting always saves everything.
+const FOCUS_GAP_MS: int = 10000
+var _gathered_ms: int = -FOCUS_GAP_MS  # when the state of the last save was taken
+var _gathered_path: String = ""
+
+
+func _save_unfocused() -> void:
+	if _write_task >= 0:
+		return
+	if not write_failed and _gathered_path == slot_path() and Time.get_ticks_msec() - _gathered_ms < FOCUS_GAP_MS:
+		return
+	save_game(true, true)
 
 
 var _quit_box: ChoiceBox
@@ -801,6 +820,8 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 	var path: String = slot_path()
 	var prof: String = CradleMode.profile_path() if CradleMode.persist else ""
 	var side := _side_of(path)  # used only when another game's save is at `path`
+	_gathered_ms = Time.get_ticks_msec()
+	_gathered_path = path
 	var parts := CradleMode.CampaignParts.stamp(d)
 	CradleMode.ProfileEcho.stamp(d)
 	if background:
@@ -832,6 +853,7 @@ func load_game() -> bool:
 	finish_write()  # [v5load]
 	var path: String = slot_path()
 	saw_none(path)
+	_gathered_path = ""  # another game may be loaded: the next focus loss saves
 	if not has_save():
 		return false
 	# The newest copy that reads and has a save's shape: the file, then the .tmp a crash between
@@ -1084,6 +1106,42 @@ static func read_save(path: String) -> Dictionary:
 ## must never move a file, rewrite an old schema or switch the active profile.
 static func read_world(path: String) -> Dictionary:
 	return _read_copy(path, true)
+
+
+## read_world() without the globe ("orbit" is missing): flags, stats, money and receipts, for a caller
+## that asks only for those. A finished planet is 15 to 25 MB of JSON and takes up to a second to
+## read, all of it but 50 KB the globe. The keys are sorted, so the globe lies between a short head and
+## a short tail, and a compressed file is unpacked in blocks: only the two ends are. Anything out of
+## the ordinary (a .tmp beside it, an old layout, a damaged file) is read whole, as before.
+const END_BYTES: int = 1 << 20
+
+
+static func read_world_head(path: String) -> Dictionary:
+	if FileAccess.file_exists(path + ".tmp") or not whole_file(path):
+		return read_world(path)
+	var f := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+	if f == null or f.get_length() <= 2 * END_BYTES:
+		return read_world(path)
+	var head := f.get_buffer(END_BYTES)
+	f.seek(f.get_length() - END_BYTES)
+	var tail := f.get_buffer(END_BYTES)
+	while not head.is_empty() and head[-1] >= 0x80:  # never half a letter
+		head.resize(head.size() - 1)
+	var from := 0
+	while from < tail.size() and tail[from] >= 0x80:
+		from += 1
+	var a := head.get_string_from_utf8()
+	var b := tail.slice(from).get_string_from_utf8()
+	var i := a.find(',"orbit":{')
+	var j := b.rfind('},"parts":[')
+	var json := JSON.new()
+	if i < 0 or j < 0 or json.parse(a.left(i) + b.substr(j + 1)) != OK or not json.data is Dictionary:
+		return read_world(path)
+	var d: Dictionary = json.data
+	if not (d.get("stats") is Dictionary and d.get("flags") is Dictionary and _number(d.get("version"))) or not well_formed(d):
+		return read_world(path)
+	mend(d)
+	return d
 
 
 static func _read_copy(path: String, world: bool) -> Dictionary:

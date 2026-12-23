@@ -159,6 +159,9 @@ func test_auto_sowing_shares_the_town_survey_and_only_remembers_confirmed_ground
 	for s: int in ids:
 		g.slot_pos[s] = Vector3.ZERO
 	assert_eq(g.soil_count(0), ids.size(), "before a town is streamed the site looks like open land")
+	var looked := g.checks
+	assert_eq(g.soil_count(0), ids.size())
+	assert_eq(g.checks, looked, "and is not counted slot by slot again until one is")
 	g.town = autofree(VerdanceSite.new())
 	g.town.layout = CityLayout.new(4471, 140.0, true)
 	g.surveys = 0
