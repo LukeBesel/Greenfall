@@ -682,6 +682,7 @@ func launch_planet(target: int) -> bool:
 		return false
 	if sm == null or hop.flying or bool(so.w.get("launching")) or not Homeward.first_launch_allowed(k):
 		return false
+	EndingWatch.leaving()  # before the pad save: nothing is written once the rocket is off
 	if not _begin_launch():
 		return false
 	var from_i: int = sm.nearest if sm.nearest >= 0 else 0
