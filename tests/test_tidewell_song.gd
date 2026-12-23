@@ -19,11 +19,18 @@ class Motor extends RefCounted:
 class Lumi extends Node3D:
 	var sphere_motor := Motor.new()
 
+	func forward() -> Vector3:
+		return -global_basis.z
+
+	func up() -> Vector3:
+		return global_position.normalized()
+
 
 class Boat extends Node3D:
 	var aboard: bool = true
 	var lumi := Lumi.new()
 	var _may: bool = true
+	var nets: int = -1
 
 
 ## The mail round as far as the song asks it.
@@ -108,9 +115,9 @@ func _with_whale() -> Node3D:
 func test_the_card_asks_for_every_place_net_and_bell() -> void:
 	var run: Node3D = autofree(Run.new())
 	var keys: Array = _steps().map(func(d: Dictionary) -> String: return str(d["key"]))
-	assert_eq(keys, [Run.BOAT_STEP, Run.key_of(0), Run.key_of(1), Run.key_of(2), Run.FREE_STEP, Run.BELLS_STEP, Run.DEEP_STEP, Run.LOG_STEP])
+	assert_eq(keys, [Run.BOAT_STEP, Run.key_of(0), Run.key_of(1), Run.key_of(2), Run.FREE_STEP, Run.BREATH_STEP, Run.FEED_STEP, Run.BELLS_STEP, Run.HORN_STEP, Run.DEEP_STEP, Run.LOG_STEP])
 	var targets: Array = _steps().map(func(d: Dictionary) -> int: return int(d["target"]))
-	assert_eq(targets, [1, 1, 1, 1, int(run.cfg["nets"]), int(run.cfg["bells"]), 1, 1])
+	assert_eq(targets, [1, 1, 1, 1, int(run.cfg["nets"]), run.waves_to(9), (run.cfg["feed_m"] as Array).size(), int(run.cfg["bells"]), (run.cfg["horn_m"] as Array).size(), 1, 1])
 	for d: Dictionary in _steps():
 		assert_eq(d["trail"], "mail")
 
@@ -191,13 +198,15 @@ func test_each_cut_takes_a_net_and_it_drags_the_rest_on() -> void:
 		run._cut()
 		assert_eq(int(GameState.stats[Run.FREE_STEP]), k + 1)
 		assert_eq(run.whale.net_parts, 3 - k)
-	assert_eq(run.part_now(), 4)
+	assert_eq(run.part_now(), Run.BREATH)
 	assert_true(GameState.flags.has(Run.STATE), "it is saved")
 
 
 func test_it_follows_the_boat_and_waits_when_he_is_too_far() -> void:
 	var run := _with_whale()
 	GameState.stats[Run.FREE_STEP] = 4
+	GameState.stats[Run.BREATH_STEP] = 9
+	GameState.stats[Run.FEED_STEP] = 2
 	run._state["m"] = 250.0
 	run._held_t = 99.0
 	var ahead := func(m: float) -> float: return run._led(0.1, _put(run, m))
@@ -248,3 +257,103 @@ func test_without_a_mail_round_there_is_no_song() -> void:
 	run.mail.left_out = true
 	run._process(1.0)
 	assert_true(run.over())
+
+
+func test_the_bow_takes_the_trash_and_a_clump_that_arrives_is_no_loss() -> void:
+	var run := _with_whale()
+	GameState.stats[Run.FREE_STEP] = 4
+	run._state["m"] = 210.0
+	run._swim(0.01)
+	_put(run, 230.0)
+	run._wave_t = 0.0
+	run._breathe(0.1, run.mail.boat.lumi.global_position)
+	assert_eq(run._clumps.size(), int(run.cfg["waves"][0]))
+	for c: Dictionary in run._clumps:
+		assert_gt(run._from_back(c["node"].global_position).length(), 25.0, "far enough to sail there")
+	var first: Dictionary = run._clumps[0]
+	first["node"].global_position = run._on_sea(run.whale.global_position + run.whale.global_basis.x * 5.0)
+	run._breathe(0.1, run._on_lead(260.0).origin)
+	assert_gt(run._shy_t, 0.0, "the whale ducks away")
+	assert_gt(float(first["back"]), 0.0, "and the clump is carried off")
+	assert_eq(int(GameState.stats.get(Run.BREATH_STEP, 0)), 0)
+	run.mail.boat.lumi.global_position = run._clumps[1]["node"].global_position
+	run._breathe(0.01, run.mail.boat.lumi.global_position)
+	assert_eq(int(GameState.stats[Run.BREATH_STEP]), 1)
+
+
+func test_a_loaded_save_gets_the_rest_of_its_wave() -> void:
+	var run := _with_whale()
+	GameState.stats[Run.FREE_STEP] = 4
+	GameState.stats[Run.BREATH_STEP] = 3
+	run._swim(0.01)
+	run._drift_in(3)
+	assert_eq(run._clumps.size(), 2)
+
+
+func test_sailing_round_the_shoal_bunches_it_up_and_sailing_through_does_not() -> void:
+	var run := _with_whale()
+	GameState.stats[Run.FREE_STEP] = 4
+	GameState.stats[Run.BREATH_STEP] = 9
+	assert_eq(run.part_now(), Run.FEED)
+	run._state["m"] = run.shoal_m(0) - float(run.cfg["feed_wait_m"])
+	run._swim(0.01)
+	var lumi: Lumi = run.mail.boat.lumi
+	var at: Transform3D = run._on_lead(run.shoal_m(0))
+	var turns: float = 0.0
+	while run._lunge_t < 0.0 and turns < 4.0:
+		lumi.global_position = run._on_sea(at * (Vector3.RIGHT.rotated(Vector3.UP, turns * TAU) * 18.0))
+		run._herd(0.05, lumi.global_position)
+		turns += 0.01
+	assert_almost_eq(turns, float(run.cfg["feed_turns"]), 0.1)
+	for i: int in 400:
+		run._swim(0.05)
+	assert_eq(int(GameState.stats[Run.FEED_STEP]), 1, "the whale has eaten")
+	assert_almost_eq(float(run._state["m"]), run.shoal_m(0), 40.0)
+	run._swept = 3.0
+	for i: int in 20:
+		lumi.global_position = run._shoal()
+		run._herd(0.05, lumi.global_position)
+	assert_lt(run._swept, 3.0)
+	assert_gt(run.bell_m(0), run.shoal_m(1) + 60.0)
+
+
+func test_the_horn_answers_only_where_the_song_comes_from() -> void:
+	var run := _with_whale()
+	for key: String in [Run.FREE_STEP, Run.BREATH_STEP, Run.FEED_STEP, Run.BELLS_STEP]:
+		GameState.stats[key] = 9
+	assert_eq(run.part_now(), Run.HORN)
+	for k: int in 3:
+		run._state["m"] = run.horn_m(k)
+		assert_gt(run.horn_m(k), run.bell_m(3))
+		_put(run, run.horn_m(k) + 30.0)
+		var lumi: Lumi = run.mail.boat.lumi
+		assert_true(run._at_horn())
+		lumi.look_at(lumi.global_position - run._far_way() * 10.0, lumi.up())
+		run._sound_horn()
+		assert_lt(run._horn_t, 0.0, "the wrong way")
+		lumi.look_at(lumi.global_position + run._far_way() * 10.0, lumi.up())
+		run._sound_horn()
+		assert_gte(run._horn_t, 0.0)
+		for i: int in 60:
+			run._horn_on(0.1)
+		assert_eq(int(GameState.stats[Run.HORN_STEP]), k + 1)
+	assert_eq(run.part_now(), Run.DEEP)
+
+
+func test_a_save_with_the_log_in_the_box_is_over_whatever_came_later() -> void:
+	var run: Node3D = autofree(Run.new())
+	GameState.stats[Run.LOG_STEP] = 1
+	assert_true(run.over())
+
+
+func test_the_tail_never_floats_apart_from_the_body() -> void:
+	var whale: Node3D = add_child_autofree(Whale.new())
+	whale.setup(16.0)
+	whale.swim(4.0)
+	for i: int in 60:
+		whale._process(0.05)
+	assert_gt(whale._tail, 0.04, "at the surface the fluke hangs under it")
+	whale.breach()
+	for i: int in 30:
+		whale._process(0.05)
+	assert_lt(whale._tail, 0.02, "in the air it is straight")

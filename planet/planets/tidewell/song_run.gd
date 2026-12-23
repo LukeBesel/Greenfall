@@ -2,14 +2,17 @@ extends Node3D
 ## The song under the water: something sings in the sea, and it isn't a ship. Lumi follows the song
 ## with the mail boat, louder and quieter, past three listening buoys that a school class left. At the
 ## end of it a whale lies in Corran's old nets. He cuts it free, slowly, for the boat frightens it, and
-## then sails ahead of it: old wreck bells clang on the way out, and it only passes the ones he has
-## quietened. In deep water another whale answers.
+## keeps the drifting trash off while it lies there and breathes, and herds two shoals of fish for it by
+## sailing round them. Then he sails ahead of it: old wreck
+## bells clang on the way out, and it only passes the ones he has quietened. Something calls back; he
+## turns the bow to it and answers with the horn, and in deep water two others come. Later they greet
+## the boat now and then.
 ##
 ## Boat, lanes and landings are the mail round's (mail_run.gd passes the card's questions on:
 ## route.json "trail": "mail", "part": "song"). Numbers: song_run.json. Looks: whale.gd, song_props.gd.
-## Saved: GameState.flags["tw_song"] {places: [cell], lead: [cells], cuts, bells: [k], m}; the card counts
-## GameState.stats tw_song_boat, tw_song_1 to 3, tw_song_free, tw_song_bells, tw_song_deep and
-## tw_song_log. While Lumi listens the card says whether the song gets louder; the marker shows the place
+## Saved: GameState.flags["tw_song"] {places: [cell], lead: [cells], bells: [k], m, greeted}; the card
+## counts GameState.stats tw_song_boat, tw_song_1 to 3, tw_song_free, tw_song_breath, tw_song_feed,
+## tw_song_bells, tw_song_horn, tw_song_deep and tw_song_log. While Lumi listens the card says whether the song gets louder; the marker shows the place
 ## only when he has not come nearer for a while.
 
 const Whale := preload("res://planet/planets/tidewell/whale.gd")
@@ -23,12 +26,24 @@ const PATH: String = "res://planet/planets/tidewell/song_run.json"
 const STATE: String = "tw_song"
 const BOAT_STEP: String = "tw_song_boat"
 const FREE_STEP: String = "tw_song_free"
+const BREATH_STEP: String = "tw_song_breath"
+const FEED_STEP: String = "tw_song_feed"
 const BELLS_STEP: String = "tw_song_bells"
+const HORN_STEP: String = "tw_song_horn"
 const BUOY_M: float = 3.4        # and this far off a buoy
 const DEEP_STEP: String = "tw_song_deep"
 const LOG_STEP: String = "tw_song_log"
 const ANSWERED: String = "tw_harbour_answered"
 const PLACES: int = 3
+## The parts after the listening places, see part_now().
+const NETS: int = 3
+const BREATH: int = 4
+const FEED: int = 5
+const BELLS: int = 6
+const HORN: int = 7
+const DEEP: int = 8
+const LOG: int = 9
+const OVER: int = 10
 const POLL_S: float = 0.3
 const AHEAD_STEPS: int = 4       # so many steps before the first one the places are looked for
 const LOST_M: float = 180.0
@@ -36,7 +51,12 @@ const LED_M: float = 60.0  # this near the whale's own way the boat needs no oth
 const TRIES: int = 14            # places looked at before the chapter is left out
 const NEAR_M: float = 170.0      # "right here somewhere"
 const WIDE_M: float = 4.6        # the boat's middle keeps this far off the whale's back
-const DEEP_S: float = 24.0
+const DEEP_S: float = 27.0
+const SMALL_M: float = 6.4       # the small one's length
+const EYE_M: float = 2.5         # so far the view leans toward the leap
+const VIEW_M: float = 16.0
+const DAWN: Vector2 = Vector2(0.27, 0.8)  # local times the last part is not darker than (0.5 noon)
+const QUIET: Array[String] = ["", "boat", "leg", "song", "ferry", "wind"]  # parts of the card without a greeting
 
 var cfg: Dictionary = {}
 var ready_: bool = false
@@ -72,6 +92,26 @@ var _held_t: float = 0.0
 var _deep_t: float = -1.0
 var _breath_t: float = 8.0
 var _t: float = 0.0
+var _small: Node3D               # the small one
+var _small_t: float = 0.0
+var _small_left: float = 0.0     # so many metres it still swims along
+var _clumps: Array[Dictionary] = []  # what drifts at it: {node, m: away from its back, back: seconds it is pushed off}
+var _wave_t: float = 1.5
+var _told_drift: bool = false
+var _swept: float = 0.0          # radians he has sailed round the shoal
+var _was_at := Vector3.ZERO      # from the shoal to the boat, a frame ago
+var _lunge_t: float = -1.0       # the whale is on its way up through the shoal
+var _told_fish: bool = false
+var _horn_t: float = -1.0        # seconds since the horn
+var _wait_t: float = 0.0         # looking for the answer's side
+var _far: AudioStreamPlayer3D    # the voice from far out
+var _hush: Node3D                # see _looks_on()
+var _eye: Node3D
+var _view: Dictionary = {}       # the camera as it was
+var _greeting: bool = false      # the chapter is over
+var _greet_t: float = 0.0
+var _meet_t: float = -1.0
+var _pod: Array[Node3D] = []
 
 
 func _init() -> void:
@@ -81,6 +121,9 @@ func _init() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _greeting:
+		_greet(delta)
+		return
 	if ready_ and whale != null:
 		_swim(delta)
 		_keep_off()
@@ -120,18 +163,29 @@ func _stat(key: String) -> int:
 	return int(GameState.stats.get(key, 0))
 
 
-## 0 to 2: the listening places; 3 the nets, 4 the bells, 5 deep water, 6 the log on the quay, 7 over.
+## 0 to 2: the listening places; then NETS, BREATH, FEED, BELLS, HORN, DEEP, LOG (on the quay) and OVER.
 func part_now() -> int:
+	if _stat(LOG_STEP) > 0:
+		return OVER
 	for k: int in PLACES:
 		if _stat(key_of(k)) < 1:
 			return k
 	if _stat(FREE_STEP) < int(cfg["nets"]):
-		return 3
+		return NETS
+	if _stat(BREATH_STEP) < waves_to((cfg["waves"] as Array).size()):
+		return BREATH
+	if _stat(FEED_STEP) < (cfg["feed_m"] as Array).size():
+		return FEED
 	if _stat(BELLS_STEP) < int(cfg["bells"]):
-		return 4
-	if _stat(DEEP_STEP) < 1:
-		return 5
-	return 6 if _stat(LOG_STEP) < 1 else 7
+		return BELLS
+	if _stat(HORN_STEP) < (cfg["horn_m"] as Array).size():
+		return HORN
+	return DEEP if _stat(DEEP_STEP) < 1 else LOG
+
+
+## How many clumps drift in with the first n waves.
+func waves_to(n: int) -> int:
+	return int((cfg["waves"] as Array).slice(0, n).reduce(func(a: float, b: float) -> float: return a + b, 0.0))
 
 
 func begun() -> bool:
@@ -139,7 +193,7 @@ func begun() -> bool:
 
 
 func over() -> bool:
-	return part_now() >= 7
+	return part_now() >= OVER
 
 
 ## See mail_run.gd, parts.
@@ -155,7 +209,10 @@ func _skip() -> void:
 	for k: int in PLACES:
 		GameState.stats[key_of(k)] = 1
 	GameState.stats[FREE_STEP] = int(cfg["nets"])
+	GameState.stats[BREATH_STEP] = waves_to((cfg["waves"] as Array).size())
+	GameState.stats[FEED_STEP] = (cfg["feed_m"] as Array).size()
 	GameState.stats[BELLS_STEP] = int(cfg["bells"])
+	GameState.stats[HORN_STEP] = (cfg["horn_m"] as Array).size()
 	GameState.stats[DEEP_STEP] = 1
 	GameState.stats[LOG_STEP] = 1
 	MailRun.pass_by(get_parent())
@@ -270,8 +327,18 @@ func place_at(k: int) -> Vector3:
 
 
 func bell_m(k: int) -> float:
-	var first: float = float(cfg["drag_m"]) * (float(cfg["nets"]) - 1.0) + 150.0
-	return lerpf(first, _lead.length_m() - 170.0, float(k) / maxf(1.0, float(cfg["bells"]) - 1.0))
+	var first: float = shoal_m((cfg["feed_m"] as Array).size() - 1) + 90.0
+	return lerpf(first, _lead.length_m() - float(cfg["horn_m"][0]) - 90.0, float(k) / maxf(1.0, float(cfg["bells"]) - 1.0))
+
+
+## Where the k-th shoal stands: on the way out, after the place where it has rested.
+func shoal_m(k: int) -> float:
+	return float(cfg["drag_m"]) * (float(cfg["nets"]) - 1.0) + float(cfg["feed_m"][mini(k, (cfg["feed_m"] as Array).size() - 1)])
+
+
+## Where along the way out it stops and listens for the k-th answer.
+func horn_m(k: int) -> float:
+	return _lead.length_m() - float(cfg["horn_m"][mini(k, (cfg["horn_m"] as Array).size() - 1)])
 
 
 ## A frame on the way out, -Z the way on.
@@ -296,19 +363,29 @@ func _tend(delta: float) -> void:
 	if not begun() and boat.aboard:
 		GameState.stats[BOAT_STEP] = 1
 		_best_m = INF
+		_keep()
 	var now: int = part_now()
 	var see: float = float(cfg["see_m"])
 	for k: int in PLACES:
 		_show("place:%d" % k, begun() and k <= now and place_at(k).distance_to(lumi) < see and (k < now or _is_found(k)), _put_place.bind(k))
 	for k: int in int(cfg["bells"]):
-		_show("bell:%d" % k, now >= 3 and _on_lead(bell_m(k)).origin.distance_to(lumi) < see, _put_bell.bind(k))
-	_show("net", now == 3, _put_net)
-	_show("quay", now == 6 and mail.landing_xf(int(cfg["quay"])).origin.distance_to(lumi) < see, _put_quay)
+		_show("bell:%d" % k, now >= NETS and _on_lead(bell_m(k)).origin.distance_to(lumi) < see, _put_bell.bind(k))
+	_show("net", now == NETS, _put_net)
+	for k: int in (cfg["feed_m"] as Array).size():
+		_show("shoal:%d" % k, now in [BREATH, FEED] and k >= _stat(FEED_STEP) and _on_lead(shoal_m(k)).origin.distance_to(lumi) < see, _put_shoal.bind(k))
+	_show("quay", now == LOG and mail.landing_xf(int(cfg["quay"])).origin.distance_to(lumi) < see, _put_quay)
+	mail.boat.nets = _stat(FREE_STEP)
 	if now < PLACES and begun():
 		_listen(now, delta)
+	elif now == HORN:
+		_hark(delta)
 	elif _gauge != null:
 		_gauge.queue_free()
 		_gauge = null
+	if _hush == null and _leads():
+		_hush = Node3D.new()
+		mail.boat.lumi.add_child(_hush)
+		_use(_hush, 9.0, func() -> String: return "", func() -> void: pass, _looks_on)
 	_tell()
 	_tend_way()
 
@@ -328,14 +405,25 @@ func _show(id: String, on: bool, put: Callable) -> void:
 func _clear_away() -> void:
 	for id: String in _things.keys():
 		_show(id, false, Callable())
-	for n: Node in [_gauge, _floats, whale, _other]:
+	_let_view()
+	_drop_clumps()
+	mail.boat.nets = 0
+	for n: Node in [_gauge, _floats, whale, _other, _small, _far, _hush]:
 		if n != null and is_instance_valid(n):
 			n.queue_free()
 	_gauge = null
 	_floats = null
 	whale = null
 	_other = null
-	set_process(false)
+	_small = null
+	_far = null
+	_hush = null
+	_greeting = true
+	_greet_t = float(cfg["greet_first_s"])
+
+
+func _exit_tree() -> void:
+	_let_view()
 
 
 ## E at it, only from the boat and only when it has all but stopped.
@@ -355,7 +443,7 @@ func _put_place(n: Node3D, k: int) -> void:
 func _put_bell(n: Node3D, k: int) -> void:
 	n.global_transform = _on_lead(bell_m(k), float(cfg["bell_side_m"]) * (1.0 if k % 2 == 0 else -1.0))
 	_dress_bell(n, k)
-	_use(n, float(cfg["bell_m"]), func() -> String: return tr("%s   tie the clapper of the bell") % "E", _quiet.bind(k), func() -> bool: return part_now() == 4 and not _bell_quiet(k))
+	_use(n, float(cfg["bell_m"]), func() -> String: return tr("%s   tie the clapper of the bell") % "E", _quiet.bind(k), func() -> bool: return part_now() == BELLS and not _bell_quiet(k))
 
 
 func _dress_bell(n: Node3D, k: int) -> void:
@@ -366,12 +454,17 @@ func _dress_bell(n: Node3D, k: int) -> void:
 
 func _put_net(n: Node3D) -> void:
 	n.global_position = _alongside()
-	_use(n, float(cfg["cut_m"]), _net_words, _cut, func() -> bool: return part_now() == 3)
+	_use(n, float(cfg["cut_m"]), _net_words, _cut, func() -> bool: return part_now() == NETS)
+
+
+func _put_shoal(n: Node3D, k: int) -> void:
+	n.global_transform = _on_lead(shoal_m(k))
+	n.add_child(Props.shoal())
 
 
 func _put_quay(n: Node3D) -> void:
 	n.global_transform = mail.landing_xf(int(cfg["quay"]))
-	_use(n, 16.0, func() -> String: return tr("%s   put the whale log in the box") % "E", _keep_log, func() -> bool: return part_now() == 6)
+	_use(n, 16.0, func() -> String: return tr("%s   put the whale log in the box") % "E", _keep_log, func() -> bool: return part_now() == LOG)
 
 
 # --- Listening ------------------------------------------------------------------------------------
@@ -396,15 +489,20 @@ func _listen(k: int, delta: float) -> void:
 		var gained: float = _was_m - m
 		_louder = 0 if absf(gained) < 1.2 * delta or _was_m == INF else (1 if gained > 0.0 else -1)
 	_was_m = m
+	_dial(_loud(m))
+	if not _is_found(k) and m < float(cfg["found_m"]):
+		_find(k)
+
+
+## The class's spare buoy stands by the wheel, its dial shows how loud the song is.
+func _dial(loud: float) -> void:
 	if _gauge == null:
 		_gauge = Props.song_buoy()
 		mail.boat.add_child(_gauge)
 		_gauge.position = Vector3(0.72, 0.75, -2.5)
 		_gauge.scale = Vector3.ONE * 0.55
 	_gauge.visible = mail.boat.aboard
-	Props.set_loud(_gauge, _loud(m))
-	if not _is_found(k) and m < float(cfg["found_m"]):
-		_find(k)
+	Props.set_loud(_gauge, loud)
 
 
 ## 0 far off, 1 right at it.
@@ -467,7 +565,7 @@ func _source() -> Vector3:
 ## With every call a ring spreads on the water by the boat, from the song's side; near the song also
 ## where it is.
 func _ring_out(delta: float) -> void:
-	if not begun() or part_now() >= 6 or _deep_t >= 0.0:
+	if not begun() or part_now() >= LOG or _deep_t >= 0.0 or _horn_t >= 0.0:
 		return
 	_sing_t -= delta
 	if _sing_t > 0.0:
@@ -478,6 +576,10 @@ func _ring_out(delta: float) -> void:
 	var loud: float = _loud(m)
 	_sing_t = float(cfg["sing_every_s"]) * lerpf(1.25, 0.8, loud)
 	if m > 2500.0:
+		return
+	if part_now() == HORN and _at_horn():
+		if mail.boat.aboard:
+			_call_back(0.45)
 		return
 	whale.sing(loud)
 	if mail.boat.aboard and part_now() < PLACES:
@@ -510,7 +612,7 @@ func _card() -> String:
 	var now: int = part_now()
 	if not begun():
 		return ""
-	if now < 6 and not mail.boat.aboard:
+	if now < LOG and not mail.boat.aboard:
 		return tr("Take the wheel of the mail boat.")
 	if now < PLACES:
 		if _is_found(now):
@@ -523,22 +625,41 @@ func _card() -> String:
 			1: return tr("The song is getting louder.")
 			-1: return tr("The song is getting quieter. Turn the boat.")
 		return tr("Sail and listen. The rings on the water come from the song's side.")
-	if now == 3:
+	if now == NETS:
 		if _shy_t > 0.0:
 			return tr("It is afraid of the boat. Wait until it comes up again, then go slowly.")
 		if _drag_left > 0.0:
 			return tr("It drags the nets on. Stay beside it.")
 		return tr("Bring the boat slowly alongside and cut the net.")
-	if now == 4:
-		var k: int = _next_bell()
+	if now == BREATH:
+		if _strays():
+			return tr("It lies there all alone. Go back to it.")
+		if _clumps.is_empty():
+			return tr("It breathes. Stay close.")
+		return tr("Trash is drifting toward the whale. Catch it with the bow.")
+	if now == FEED and not _strays():
+		if _lunge_t >= 0.0:
+			return tr("Look at the water.")
+		if _off_shoal().length() > 40.0:
+			return tr("Fish! Sail to the shoal and go round it.")
+		return tr("Sail round and round the fish, so that they bunch up.")
+	if now in [FEED, BELLS, HORN]:
 		if _strays():
 			return tr("It can't hear where you are. Go back to it.")
 		if _rubbish() >= 0:
 			return tr("It won't swim through trash. Clear the way with the bow.")
-		if bell_m(k) - float(_state["m"]) < float(cfg["bell_stop_m"]) + 8.0:
+		if now == HORN:
+			if not _at_horn():
+				return tr("Sail slowly ahead. It follows the boat.")
+			if _horn_t >= 0.0:
+				return tr("Listen.")
+			if _points():
+				return tr("That is where it calls from. Sound the horn.")
+			return tr("It has to be over there. Point the bow at the marker.") if _wait_t > float(cfg["horn_help_s"]) else tr("Something calls back. Turn the bow until the dial is full.")
+		if bell_m(_next_bell()) - float(_state["m"]) < float(cfg["bell_stop_m"]) + 8.0:
 			return tr("The bell frightens it. Tie the clapper.")
 		return tr("Sail slowly ahead. It follows the boat.")
-	if now == 5:
+	if now == DEEP:
 		return tr("The last bit, out to deep water. It is right behind you.") if _deep_t < 0.0 else tr("Listen.")
 	return ""
 
@@ -562,8 +683,9 @@ func _swim(delta: float) -> void:
 		if whale.visible:
 			_set_whale(whale.global_position + whale.global_basis.z * _moving * delta, whale.global_basis.z)
 		return
-	if now >= 6 and _deep_t < 0.0:
+	if now >= LOG and _deep_t < 0.0:
 		whale.visible = false
+		_race(delta)
 		return
 	whale.visible = true
 	if _deep_t >= 0.0:
@@ -574,10 +696,17 @@ func _swim(delta: float) -> void:
 		var there: Transform3D = _on_lead(float(_state["m"]))
 		_set_whale(there.origin, -there.basis.z)
 	var want: float = 0.0
-	if now == 3:
+	if now == NETS:
 		want = _caught(delta, p)
+	elif now == BREATH:
+		_breathe(delta, p)
+	elif now == FEED and _herd(delta, p):
+		want = float(cfg["lunge_ms"]) if float(_state["m"]) < shoal_m(_stat(FEED_STEP)) else 1.0
 	else:
 		want = _led(delta, p)
+	_horn_on(delta)
+	if now >= HORN:
+		_toward_dawn(delta)
 	_moving = move_toward(_moving, want, delta * 3.0)
 	_state["m"] = minf(float(_state["m"]) + _moving * delta, _lead.length_m())
 	_drag_left = maxf(0.0, _drag_left - _moving * delta) if _moving > 0.05 else _drag_left
@@ -622,7 +751,7 @@ func _keep_off() -> void:
 		return
 	var lumi: Patch = mail.boat.lumi
 	var middle: Vector3 = lumi.global_position + lumi.forward() * 1.75
-	if _sunk < 0.5 and _deep_t < 0.0 and part_now() >= 3:
+	if (_sunk < 0.5 or _lunge_t >= 0.0) and _deep_t < 0.0 and part_now() >= NETS and part_now() < LOG:
 		_shove(_from_back(middle), WIDE_M)
 	for id: String in _things:
 		if id.begins_with("place") or id.begins_with("bell"):
@@ -664,7 +793,7 @@ func _slow() -> bool:
 
 
 func _cut() -> void:
-	if part_now() != 3 or _shy_t > 0.0 or _sunk > 0.4 or _drag_left > 0.0 or not _slow():
+	if part_now() != NETS or _shy_t > 0.0 or _sunk > 0.4 or _drag_left > 0.0 or not _slow():
 		return
 	var at: Vector3 = whale.net_point(mini(_net_now(), int(cfg["nets"]) - 1))
 	GameState.stats[FREE_STEP] = _stat(FREE_STEP) + 1
@@ -694,8 +823,12 @@ func _led(delta: float, p: Vector3) -> float:
 		_held_t = 0.0
 		return 0.0
 	var stop: float = _lead.length_m() - 45.0
-	if part_now() == 4:
+	if part_now() == FEED:
+		stop = shoal_m(_stat(FEED_STEP)) - float(cfg["feed_wait_m"])
+	elif part_now() == BELLS:
 		stop = bell_m(_next_bell()) - float(cfg["bell_stop_m"])
+	elif part_now() == HORN:
+		stop = horn_m(_stat(HORN_STEP))
 	if _rubbish() >= 0:
 		_held_t += delta
 		return 0.0
@@ -708,7 +841,7 @@ func _led(delta: float, p: Vector3) -> float:
 			_sink_to = 0.05
 			whale.blow()
 	if m >= stop - 0.5:
-		if part_now() == 5:
+		if part_now() == DEEP:
 			_deep()
 		return 0.0
 	return float(cfg["lead_ms"]) * clampf((ahead - float(cfg["gap_m"]) * 0.5) / float(cfg["gap_m"]), 0.35, 1.0) * clampf((stop - m) / 12.0, 0.12, 1.0)
@@ -743,7 +876,7 @@ func _dirt_ahead() -> int:
 
 
 func _quiet(k: int) -> void:
-	if part_now() != 4 or _bell_quiet(k):
+	if part_now() != BELLS or _bell_quiet(k):
 		return
 	(_state["bells"] as Array).append(k)
 	GameState.stats[BELLS_STEP] = (_state["bells"] as Array).size()
@@ -752,7 +885,7 @@ func _quiet(k: int) -> void:
 	Audio.play("tidewell_bell", 0.8, -14.0)
 	Audio.play("sweep", 1.1, -4.0)
 	whale.blow()
-	if part_now() == 5:
+	if part_now() == HORN:
 		EventBus.toast.emit(tr("The last bell is quiet. Listen how still it is now."), "story")
 
 
@@ -761,11 +894,273 @@ var _clang_t: float = 3.0
 
 func _clang(delta: float) -> void:
 	_clang_t -= delta
-	if _clang_t > 0.0 or part_now() != 4:
+	if _clang_t > 0.0 or part_now() != BELLS:
 		return
 	_clang_t = 2.3
 	var at: Vector3 = _on_lead(bell_m(_next_bell())).origin
 	Audio.play_at("clank", at, 0.55, -3.0, 0.12, "", 30.0, 260.0)
+
+
+# --- It breathes --------------------------------------------------------------------------------------
+
+## Worn out, it lies still at the surface. Clumps of trash drift at it, in waves, and the bow takes
+## them out of the water. One that gets there makes it duck away; the swell carries it off again.
+func _breathe(delta: float, p: Vector3) -> void:
+	_shy_t = maxf(0.0, _shy_t - delta)
+	_sink_to = 0.7 if _shy_t > 0.0 else 0.1 + 0.05 * sin(_t * 0.5)
+	_breath_t -= delta
+	var done: int = _stat(BREATH_STEP)
+	if _breath_t < 0.0 and _shy_t <= 0.0:
+		_breath_t = lerpf(6.0, 10.0, float(done) / waves_to(9))  # calmer all the time
+		whale.blow()
+	if not mail.boat.aboard or _strays():
+		return  # the sea waits for him
+	if _clumps.is_empty():
+		_wave_t -= delta
+		if _wave_t <= 0.0:
+			_wave_t = float(cfg["wave_wait_s"])
+			_drift_in(done)
+		return
+	var bow: Vector3 = p + mail.boat.lumi.forward() * float(cfg["bow_m"])
+	for c: Dictionary in _clumps.duplicate():
+		var n: Node3D = c["node"]
+		var off: Vector3 = _from_back(n.global_position)
+		c["back"] = maxf(0.0, float(c["back"]) - delta)
+		var way: Vector3 = off.normalized() * (4.5 if float(c["back"]) > 0.0 else -float(c["ms"]))
+		var up: Vector3 = (n.global_position + way * delta).normalized()
+		n.global_position = _on_sea(up)
+		n.global_basis = Basis(up.cross(n.global_basis.z).normalized(), up, n.global_basis.z.slide(up).normalized()).orthonormalized().rotated(up, delta * 0.12)
+		if (n.global_position - bow).slide(up).length() < float(cfg["catch_m"]) or (n.global_position - p).slide(up).length() < float(cfg["catch_m"]) * 0.7:
+			_catch(c)
+		elif off.length() < 5.5 and float(c["back"]) <= 0.0:
+			c["back"] = 7.0
+			_shy_t = 3.0
+			Audio.play("whoosh", 0.6, -10.0)
+			if not _told_drift:
+				_told_drift = true
+				EventBus.toast.emit(tr("It ducks away from the trash. Catch the next one before it gets there."), "info")
+
+
+## The clumps still to come of the wave that is on, all from different sides.
+func _drift_in(done: int) -> void:
+	var wave: int = 0
+	while waves_to(wave + 1) <= done:
+		wave += 1
+	var from: float = randf() * TAU
+	var many: int = waves_to(wave + 1) - done
+	for k: int in many:
+		var at: Vector3 = _open_side(from + TAU * (k + 0.25 * randf()) / many, float(cfg["drift_m"]) + 9.0 * k)
+		var n: Node3D = Props.drift(done + k)
+		add_child(n)
+		n.global_transform = Transform3D(SphereGrid.frame(at.normalized()), at)
+		n.scale = Vector3.ONE * 0.05
+		n.create_tween().tween_property(n, "scale", Vector3.ONE, 1.2).set_trans(Tween.TRANS_SINE)
+		_clumps.append({"node": n, "back": 0.0, "ms": float(cfg["drift_ms"]) * (1.0 + 0.12 * wave)})
+	if wave > 0:
+		EventBus.toast.emit([tr("Its breath gets slower. More trash comes in with the current."), tr("Nearly there. It has opened its eye and looks at the boat.")][mini(wave, 2) - 1], "story")
+
+
+## A place on open water that far off the whale, on one side of it if there is water, or nearer.
+func _open_side(turn: float, far: float) -> Vector3:
+	var up: Vector3 = whale.global_position.normalized()
+	for k: int in 12:
+		var way: Vector3 = whale.global_basis.z.slide(up).normalized().rotated(up, turn + (k % 6) * PI / 3.0)
+		var at: Vector3 = whale.global_position + way * far * (1.0 if k < 6 else 0.6)
+		if lane.open(lane.grid.cell_at_exact(at.normalized())):
+			return _on_sea(at)
+	return _on_lead(float(_state["m"]) + far * 0.7).origin
+
+
+func _catch(c: Dictionary) -> void:
+	_clumps.erase(c)
+	var n: Node3D = c["node"]
+	var go: Tween = n.create_tween()
+	go.tween_property(n, "scale", Vector3.ONE * 0.05, 0.45).set_trans(Tween.TRANS_SINE)
+	go.tween_callback(n.queue_free)
+	Vfx.burst("puff", n.global_position, Color(0.9, 0.97, 1.0, 0.8), 1.8)
+	Audio.play("sweep", 0.8, -5.0)
+	GameState.stats[BREATH_STEP] = _stat(BREATH_STEP) + 1
+	if part_now() != BREATH:
+		whale.blow()
+		whale.sing(0.9)
+		Audio.play("ding", 0.8, -6.0)
+		EventBus.toast.emit(tr("It takes one long breath and lifts its head. It is ready to go."), "story")
+	_keep()
+
+
+func _drop_clumps() -> void:
+	for c: Dictionary in _clumps:
+		(c["node"] as Node).queue_free()
+	_clumps.clear()
+
+
+# --- It eats ------------------------------------------------------------------------------------------
+
+func _shoal() -> Vector3:
+	return _on_lead(shoal_m(_stat(FEED_STEP))).origin
+
+
+func _off_shoal() -> Vector3:
+	var at: Vector3 = _shoal()
+	return (mail.boat.lumi.global_position - at).slide(at.normalized())
+
+
+## How tight the shoal is, 0 to 1.
+func herded() -> float:
+	return clampf(_swept / (TAU * float(cfg["feed_turns"])), 0.0, 1.0)
+
+
+## Every bit he sails round the shoal, either way, draws it closer; straight through it, it opens up
+## again. Bunched up, it is a meal: the whale comes up through it. True while it does.
+func _herd(delta: float, p: Vector3) -> bool:
+	var id: String = "shoal:%d" % _stat(FEED_STEP)
+	var fish: Node3D = (_things[id] as Node3D).get_child(0) if _things.has(id) else null
+	if _lunge_t >= 0.0:
+		return _come_up(delta, fish)
+	var off: Vector3 = _off_shoal()
+	if mail.boat.aboard and _was_at != Vector3.ZERO:
+		if off.length() < 6.0:
+			if _swept > 0.6 and not _told_fish:
+				_told_fish = true
+				EventBus.toast.emit(tr("Not through them. Go round them, a little further out."), "info")
+			_swept = maxf(0.0, _swept - delta * 1.2)
+		elif off.length() < float(cfg["feed_wide_m"]):
+			var was: int = int(_swept / (TAU / 4.0))
+			_swept += minf(off.angle_to(_was_at), 0.2)
+			if int(_swept / (TAU / 4.0)) > was:  # a quarter round
+				_ring_at(p, 8.0, 2.0)
+				Audio.play("sweep", 0.8 + 0.35 * herded(), -9.0)
+	_was_at = off
+	if fish != null:
+		Props.stir(fish, _t, herded())
+	if herded() >= 1.0 and float(_state["m"]) > shoal_m(_stat(FEED_STEP)) - float(cfg["feed_wait_m"]) - 25.0:
+		_lunge_t = 0.0
+		whale.sing(0.9)
+		return true
+	return false
+
+
+func _come_up(delta: float, fish: Node3D) -> bool:
+	var left: float = shoal_m(_stat(FEED_STEP)) - float(_state["m"])
+	var was: float = _lunge_t
+	if left > 7.0:
+		_sink_to = 1.0
+		if fish != null:
+			Props.stir(fish, _t, 1.0)
+		return true
+	_lunge_t += delta
+	_sink_to = 0.1
+	if was == 0.0:
+		whale.breach()
+	if fish != null:  # what is left of them is off in all directions
+		Props.stir(fish, _t, 1.0 - smoothstep(1.4, 3.4, _lunge_t) * 1.6)
+		fish.visible = _lunge_t < 3.6
+	if _lunge_t < 5.0:
+		return true
+	_lunge_t = -1.0
+	_swept = 0.0
+	_was_at = Vector3.ZERO
+	var k: int = _stat(FEED_STEP)
+	GameState.stats[FEED_STEP] = k + 1
+	_keep()
+	EventBus.toast.emit([tr("A whole mouthful. There is another shoal further on."), tr("That was good. It swims like a different whale now.")][mini(k, 1)], "story")
+	return false
+
+
+# --- Something calls back -----------------------------------------------------------------------------
+
+func _at_horn() -> bool:
+	return part_now() == HORN and not _strays() and float(_state["m"]) >= horn_m(_stat(HORN_STEP)) - 1.0
+
+
+## The way to the one that calls: it swims about out there, each time it is somewhere else.
+func _far_way() -> Vector3:
+	var up: Vector3 = mail.boat.lumi.global_position.normalized()
+	var turns: Array = cfg["horn_turn_deg"]
+	var on: Vector3 = -_on_lead(horn_m(_stat(HORN_STEP))).basis.z
+	return on.slide(up).normalized().rotated(up, deg_to_rad(float(turns[mini(_stat(HORN_STEP), turns.size() - 1)])))
+
+
+func _bow_off() -> float:
+	return mail.boat.lumi.forward().angle_to(_far_way())
+
+
+func _points() -> bool:
+	return _bow_off() < deg_to_rad(float(cfg["horn_deg"]))
+
+
+func _hark(delta: float) -> void:
+	var here: bool = _at_horn()
+	_show("horn", here and mail.boat.aboard, _put_horn)
+	if not here:
+		_dial(0.03)
+		_wait_t = 0.0
+		return
+	_wait_t += delta if mail.boat.aboard and _horn_t < 0.0 else 0.0
+	_dial(1.0 if _points() else clampf(0.86 - _bow_off() / PI, 0.03, 0.8))
+
+
+func _put_horn(n: Node3D) -> void:
+	n.reparent(mail.boat.lumi, false)
+	_use(n, 6.0, func() -> String: return tr("%s   sound the horn") % "E" if _points() else tr("Turn the bow to the song."), _sound_horn, func() -> bool: return _at_horn() and _horn_t < 0.0)
+
+
+func _sound_horn() -> void:
+	if not _at_horn() or _horn_t >= 0.0 or not _points():
+		return
+	_horn_t = 0.0
+	_say_far("horn", mail.boat.lumi.global_position + mail.boat.lumi.forward() * 4.0, 0.0, 1.0)
+	_ring_at(mail.boat.lumi.global_position + mail.boat.lumi.forward() * 9.0, 14.0, 2.6)
+
+
+## The voice from far out, and its ring on the water beside the boat.
+func _call_back(loud: float) -> void:
+	var p: Vector3 = mail.boat.lumi.global_position
+	_say_far("song%d" % (_stat(HORN_STEP) % 3), p + _far_way() * 90.0, lerpf(-14.0, 2.0, loud), 0.84)
+	_ring_at(p + _far_way() * 13.0, lerpf(3.0, 9.0, loud), 2.0)
+
+
+func _say_far(what: String, at: Vector3, db: float, pitch: float) -> void:
+	if _far == null:
+		_far = whale.call("_player", 60.0, 1500.0)
+		_far.reparent(self)
+	var s: AudioStream = (load("res://planet/planets/tidewell/whale_song.gd") as GDScript).call("stream", what)
+	if s == null:
+		return
+	_far.global_position = at
+	_far.stream = s
+	_far.volume_db = db
+	_far.pitch_scale = pitch
+	_far.play()
+
+
+func _horn_on(delta: float) -> void:
+	if _horn_t < 0.0:
+		return
+	var was: float = _horn_t
+	_horn_t += delta
+	if was < 2.0 and _horn_t >= 2.0:
+		_call_back(1.0)
+		_ring_at(mail.boat.lumi.global_position + _far_way() * 70.0, 24.0, 4.0)
+	if was < 3.4 and _horn_t >= 3.4:
+		whale.sing(0.9)
+		_ring_at(whale.global_position, 16.0, 3.0)
+	if _horn_t < 4.6:
+		return
+	_horn_t = -1.0
+	_wait_t = 0.0
+	var k: int = _stat(HORN_STEP)
+	GameState.stats[HORN_STEP] = k + 1
+	_keep()
+	EventBus.toast.emit([tr("It heard you. It is still far away."), tr("It has moved. It is much nearer now."), tr("It is coming. Our whale can hardly wait.")][mini(k, 2)], "story")
+
+
+## Is it night when they sing to each other, the morning comes a little sooner than it would have.
+func _toward_dawn(delta: float) -> void:
+	var sky: SkyDirector = get_parent().get("sky_director") as SkyDirector
+	if sky == null or sky.frozen or not mail.boat.aboard or sky.time_of_day > DAWN.x and sky.time_of_day < DAWN.y:
+		return
+	sky.spin = fposmod(sky.spin + TAU * delta * float(cfg["dawn_speed"]), TAU)
 
 
 # --- Deep water --------------------------------------------------------------------------------------
@@ -778,9 +1173,15 @@ func _deep() -> void:
 	_other.set_nets(0)
 	_other.dive(1.0)
 	_other.visible = false
+	_small = Whale.new()
+	add_child(_small)
+	_small.setup(SMALL_M)
+	_small.dive(1.0)
+	_small.visible = false
 
 
-## The other one answers; ours swims once round the boat, breathes, and they go together.
+## The other one answers; ours swims once round the boat, breathes, and they go together. The small
+## one tries the leap too.
 func _farewell(delta: float) -> void:
 	var was: float = _deep_t
 	_deep_t += delta
@@ -788,18 +1189,24 @@ func _farewell(delta: float) -> void:
 	var p: Vector3 = mail.boat.lumi.global_position
 	var up: Vector3 = p.normalized()
 	var meet: Vector3 = end.origin - end.basis.z * 55.0
-	for beat: Array in [[1.0, _answers.bind(meet)], [6.0, _answers.bind(meet)], [9.0, whale.blow], [14.5, _other.blow], [17.0, whale.breach]]:
+	for beat: Array in [[1.0, _answers.bind(meet)], [6.0, _answers.bind(meet)], [9.0, whale.blow], [14.5, _other.blow], [17.0, whale.breach], [21.4, _small.breach]]:
 		if was < float(beat[0]) and _deep_t >= float(beat[0]):
 			(beat[1] as Callable).call()
 	_other.visible = _deep_t > 5.0
-	_other.dive(clampf(1.0 - (_deep_t - 5.0) * 0.3, 0.12, 1.0) if _deep_t < 21.0 else clampf((_deep_t - 21.0) * 0.4, 0.12, 1.0))
+	var down: float = clampf(1.0 - (_deep_t - 5.0) * 0.3, 0.12, 1.0) if _deep_t < 24.0 else clampf((_deep_t - 24.0) * 0.4, 0.12, 1.0)
+	_other.dive(down)
 	_other.swim(4.0)
 	var oup: Vector3 = meet.normalized()
 	var turn: float = _deep_t * 0.12
 	var oat: Vector3 = _on_sea(meet + (end.basis.x * cos(turn) - end.basis.z * sin(turn)) * 22.0)
 	var oon: Vector3 = (-end.basis.x * sin(turn) - end.basis.z * cos(turn)).slide(oup).normalized()
 	_other.global_transform = Transform3D(Basis(oup.cross(oon).normalized(), oup, oon), oat)
-	_sunk = 0.12 if _deep_t < 21.0 else clampf((_deep_t - 21.0) * 0.4, 0.12, 1.0)
+	_small.visible = _other.visible
+	_small.dive(down if _deep_t < 24.0 else 0.12)
+	_small.swim(6.0)
+	_place_whale(_small, oat + oon.cross(oup) * 9.0 - oon * (3.0 + 2.0 * sin(_t * 0.6)), oon)
+	_look_at_leap(delta)
+	_sunk = 0.12 if _deep_t < 24.0 else clampf((_deep_t - 24.0) * 0.4, 0.12, 1.0)
 	_sink_to = _sunk
 	whale.dive(_sunk)
 	var on: Vector3
@@ -821,9 +1228,176 @@ func _farewell(delta: float) -> void:
 	whale.visible = false
 	_other.queue_free()
 	_other = null
+	_let_view()
+	_small_left = float(cfg["race_m"])
+	_small_t = 3.0
 	GameState.stats[DEEP_STEP] = 1
 	_state["m"] = _lead.length_m()
 	_keep()
+
+
+static func _place_whale(w: Node3D, at: Vector3, ahead: Vector3) -> void:
+	var up: Vector3 = at.normalized()
+	ahead = ahead.slide(up).normalized()
+	w.global_transform = Transform3D(Basis(up.cross(ahead).normalized(), up, ahead), at)
+
+
+## The view leans to the leap and turns to it, unless the player looks round himself.
+func _look_at_leap(delta: float) -> void:
+	var lumi: Patch = mail.boat.lumi
+	var orbit: SliceOrbit = get_parent().get("orbit") as SliceOrbit
+	var w: float = smoothstep(12.0, 15.5, _deep_t) * smoothstep(DEEP_S - 0.3, DEEP_S - 3.0, _deep_t)
+	if orbit == null or not is_instance_valid(orbit.cam):
+		return
+	var cam: SphereCam = orbit.cam
+	if _view.is_empty():
+		if w <= 0.0 or _deep_t > 20.0 or cam.target != lumi or cam.view != "follow" or cam.lens_view:
+			return
+		_view = {"distance": cam.distance}
+		_eye = Node3D.new()
+		add_child(_eye)
+		_eye.global_position = lumi.global_position
+		cam.target = _eye
+	if w <= 0.0 or cam.target != _eye or cam.view != "follow" or bool(get_parent().get("launching")):
+		return _let_view()
+	var up: Vector3 = lumi.up()
+	var to: Vector3 = (whale.global_position - lumi.global_position).slide(up)
+	_eye.global_position = lumi.global_position + (to.normalized() * EYE_M + up * 1.5) * w
+	cam.distance = lerpf(float(_view["distance"]), VIEW_M, w)
+	if float(cam.get("_since_look")) > 1.0:
+		var off: float = (-cam.view_frame().z).slide(up).signed_angle_to(to, up)
+		cam.add_yaw(clampf(off, -1.0, 1.0) * w * (1.0 - exp(-1.5 * delta)))
+
+
+## The camera as it was. Safe to call at any time.
+func _let_view() -> void:
+	if _view.is_empty():
+		return
+	var orbit: SliceOrbit = get_parent().get("orbit") as SliceOrbit if get_parent() != null else null
+	if orbit != null and is_instance_valid(orbit.cam) and orbit.cam.target == _eye and is_instance_valid(mail.boat.lumi):
+		orbit.cam.target = mail.boat.lumi
+		orbit.cam.distance = _view["distance"]
+	_view = {}
+	if is_instance_valid(_eye):
+		_eye.queue_free()
+	_eye = null
+
+
+## On the way to the quay the small one swims beside the boat and leaps when it is fast, for a while.
+func _race(delta: float) -> void:
+	if _small == null:
+		return
+	var lumi: Patch = mail.boat.lumi
+	var fast: float = lumi.sphere_motor.hv.length() if mail.boat.aboard else 0.0
+	var up: Vector3 = lumi.up()
+	_small_left -= fast * delta
+	var beside: Vector3 = lumi.global_position + lumi.forward().cross(up) * 8.5 + lumi.forward() * (2.0 + 4.0 * sin(_t * 0.4))
+	var gap: Vector3 = (beside - _small.global_position).slide(up)
+	var on: Vector3 = lumi.forward() if gap.length() < 6.0 else gap.normalized()
+	var ms: float = clampf(fast + (gap.length() - 2.0) * 0.7, 1.5, 17.0) if gap.length() > 2.0 else maxf(fast, 1.5)
+	if _small_left <= 0.0:  # home to the others
+		on = -lumi.forward().rotated(up, 0.5)
+		ms = 7.0
+		_small.dive(1.0)
+	else:
+		_small.dive(0.1)
+	on = _small.global_basis.z.slide(up).normalized().slerp(on, 1.0 - exp(-2.0 * delta)).normalized()
+	var at: Vector3 = _small.global_position + (on * ms + (gap * 0.35 if gap.length() < 6.0 and _small_left > 0.0 else Vector3.ZERO)) * delta
+	_small.visible = true
+	_small.swim(ms)
+	_place_whale(_small, _on_sea(at), on)
+	_small_t -= delta
+	if _small_left > 0.0 and _small_t < 0.0 and fast > 6.0 and gap.length() < 14.0:
+		_small_t = randf_range(6.5, 11.0)
+		_small.breach()
+	elif _small_left <= 0.0 and _small_t > -90.0:
+		if _small_t > -50.0:
+			EventBus.toast.emit(tr("The small one turns round. The others are calling it."), "story")
+			_small_t = -60.0
+			_small.blow()
+			get_tree().create_timer(6.0).timeout.connect(_small_home)
+
+
+func _small_home() -> void:
+	if is_instance_valid(_small):
+		_small.queue_free()
+	_small = null
+
+
+# --- Later ------------------------------------------------------------------------------------------
+
+## After the chapter they come up beside the mail boat now and then, breathe, and are gone. Never while
+## the card has him busy at the wheel (QUIET).
+func _greet(delta: float) -> void:
+	if _meet_t >= 0.0:
+		return _meet(delta)
+	_wait -= delta
+	if _wait > 0.0:
+		return
+	_wait = 1.0
+	if not mail.boat.aboard or mail.boat.lumi.sphere_motor.hv.length() < 3.0 or not _free_card():
+		return
+	_greet_t -= 1.0
+	if _greet_t > 0.0:
+		return
+	var at: Vector3 = _greet_place()
+	if at == Vector3.ZERO:
+		_greet_t = 15.0
+		return
+	_greet_t = randf_range(float(cfg["greet_s"][0]), float(cfg["greet_s"][1]))
+	_meet_t = 0.0
+	var on: Vector3 = mail.boat.lumi.forward()
+	for k: int in 2 + int(randf() < 0.5):
+		var w: Node3D = Whale.new()
+		add_child(w)
+		w.setup(SMALL_M if k == 1 else float(cfg["whale_m"]))
+		w.dive(1.0)
+		_place_whale(w, _on_sea(at + on.cross(at.normalized()) * 13.0 * k - on * 6.0 * k), on)
+		_pod.append(w)
+
+
+func _free_card() -> bool:
+	var card: Objectives = get_parent().get("objectives") as Objectives
+	if card == null or card.step >= card.chain.size():
+		return true
+	var def: Dictionary = card.chain[card.step]
+	return str(def.get("trail", "")) != "mail" or not QUIET.has(str(def.get("part", "")))
+
+
+## Ahead and to one side, on wide open water. ZERO: there is none here.
+func _greet_place() -> Vector3:
+	var lumi: Patch = mail.boat.lumi
+	for turn: float in [0.55, -0.55, 0.9, -0.9]:
+		var at: Vector3 = lumi.global_position + lumi.forward().rotated(lumi.up(), turn) * float(cfg["greet_m"])
+		if _all_open(at.normalized(), 32.0):
+			return _on_sea(at)
+	return Vector3.ZERO
+
+
+func _meet(delta: float) -> void:
+	var was: float = _meet_t
+	_meet_t += delta
+	for k: int in _pod.size():
+		var w: Node3D = _pod[k]
+		w.swim(5.0)
+		w.dive(1.0 if _meet_t < 0.6 * k or _meet_t > 16.0 + k else 0.08)
+		_place_whale(w, _on_sea(w.global_position + w.global_basis.z * 5.0 * delta), w.global_basis.z)
+		var breath: float = 3.0 + 1.7 * k
+		if was < breath and _meet_t >= breath:
+			w.blow()
+	if was < 5.5 and _meet_t >= 5.5:
+		_pod[0].sing(0.5)
+		if not _state.get("greeted", false):
+			_state["greeted"] = true
+			_keep()
+			EventBus.toast.emit(tr("There they are. They know the boat now."), "story")
+	if was < 9.0 and _meet_t >= 9.0:
+		_pod[1].breach()
+	if _meet_t > 21.0:
+		_meet_t = -1.0
+		for w: Node3D in _pod:
+			w.queue_free()
+		_pod.clear()
 
 
 func _answers(at: Vector3) -> void:
@@ -833,7 +1407,7 @@ func _answers(at: Vector3) -> void:
 
 
 func _keep_log() -> void:
-	if part_now() != 6:
+	if part_now() != LOG:
 		return
 	GameState.stats[LOG_STEP] = 1
 	Audio.play("thud", 1.1, -6.0)
@@ -849,17 +1423,33 @@ func _goal() -> Vector3:
 	if now < PLACES:
 		var at: Vector3 = place_at(now)
 		return _on_sea(at + (mail.boat.lumi.global_position - at).slide(at.normalized()).normalized() * 6.0)
-	if now == 3:
+	if now == NETS:
 		return _alongside()
-	if now == 6:
+	if now == LOG:
 		return mail.dock_xf(int(cfg["quay"])).origin
 	var m: float = float(_state["m"])
 	if _strays():
 		return _on_lead(m + float(cfg["gap_m"])).origin
+	if now == BREATH:
+		var next: Vector3 = _on_lead(m + float(cfg["gap_m"])).origin
+		var near: float = INF
+		for c: Dictionary in _clumps:  # the one that gets there first
+			var far: float = _from_back((c["node"] as Node3D).global_position).length() + 60.0 * float(float(c["back"]) > 0.0)
+			if far < near:
+				near = far
+				next = (c["node"] as Node3D).global_position
+		return next
+	if now == FEED:
+		return _shoal()
+	if now == HORN and _at_horn():
+		var p: Vector3 = mail.boat.lumi.global_position
+		return p if _points() else _on_sea(p + _far_way() * 45.0)
 	var dirt: int = _rubbish()
 	if dirt >= 0:
 		return _on_sea(lane.grid.centers[dirt])
-	if now == 5:
+	if now == HORN:
+		return _on_lead(minf(m + 70.0, horn_m(_stat(HORN_STEP)) + 45.0)).origin
+	if now == DEEP:
 		return _on_lead(minf(m + 70.0, _lead.length_m() + 5.0)).origin
 	var bell: float = bell_m(_next_bell())
 	if bell - m < float(cfg["wait_m"]) * 0.9:
@@ -870,19 +1460,32 @@ func _goal() -> Vector3:
 func _tend_way() -> void:
 	_clang(POLL_S)
 	var now: int = part_now()
-	var led: bool = now in [4, 5] and _lead.off_m(mail.boat.lumi.global_position) < LED_M
-	var shown: bool = mail.boat.aboard and begun() and (now >= 3 and not led or now < PLACES and _helps())
+	var shown: bool = mail.boat.aboard and begun() and (now == LOG or now == NETS or _lost() or now < PLACES and _helps())
 	if _floats != null:
 		_floats.visible = shown and _way != null and _way_to == _way_key()
-	if not mail.boat.aboard or not begun() or led or _looking:
+	if not mail.boat.aboard or not begun() or _leads() and not _lost() or _looking:
 		return
 	var p: Vector3 = mail.boat.lumi.global_position
 	if _way_to != _way_key() or _way != null and _way.off_m(p) > LOST_M:
 		_look(p)
 
 
+func _leads() -> bool:
+	return part_now() >= BREATH and part_now() <= DEEP
+
+
+## Something happens that he only looks at or listens to: no marker, nothing to press.
+func _looks_on() -> bool:
+	return _deep_t >= 0.0 or _horn_t >= 0.0 or _lunge_t >= 0.0
+
+
+## Back from somewhere else, far from the way out: he needs a way to the whale first.
+func _lost() -> bool:
+	return _leads() and _lead.off_m(mail.boat.lumi.global_position) > 90.0
+
+
 func _way_key() -> String:
-	return str(mini(part_now(), 6))
+	return str(mini(part_now(), LOG))
 
 
 func _look(p: Vector3) -> void:
@@ -942,8 +1545,12 @@ func trail_target() -> Variant:
 	var now: int = part_now()
 	if now < PLACES and not _is_found(now) and not _helps():
 		return null  # he listens for it
-	if _deep_t >= 0.0:
-		return whale.global_position
+	if _looks_on():
+		return null  # he looks and listens
+	if now == BREATH and _clumps.is_empty() and not _strays():
+		return null
+	if now == HORN and _at_horn() and not _points() and _wait_t < float(cfg["horn_help_s"]):
+		return null  # by ear first
 	return _goal()
 
 
@@ -964,11 +1571,32 @@ func way_to_goal() -> Vector3:
 	if _deep_t >= 0.0:
 		return p  # he looks on
 	var to: Vector3 = _goal()
+	if part_now() == BREATH and not _strays():
+		return _round_whale(p, to)
+	if part_now() == FEED and not _strays() and _off_shoal().length() < 45.0:
+		if _lunge_t >= 0.0:
+			return p
+		var up: Vector3 = to.normalized()
+		return _on_sea(to + _off_shoal().normalized().rotated(up, 0.8) * 19.0)  # round it
+	if part_now() == HORN and _at_horn():
+		return to
 	if p.distance_to(to) < (60.0 if part_now() < PLACES else 40.0):
 		return to
-	if part_now() in [3, 4, 5] and _lead.off_m(p) < LED_M:
+	if (part_now() == NETS or _leads()) and _lead.off_m(p) < LED_M:
 		var m: float = _lead.nearest_m(p)
 		return _lead.at(m + clampf(_lead.nearest_m(to) - m, -28.0, 28.0)) * p.length()
 	if _way == null or _way_to != _way_key():
 		return p
 	return _way.at(_way.nearest_m(p) + 28.0) * p.length()
+
+
+## Straight there, or round the whale when it lies between.
+func _round_whale(p: Vector3, to: Vector3) -> Vector3:
+	var up: Vector3 = whale.global_position.normalized()
+	var a: Vector3 = (p - whale.global_position).slide(up)
+	var b: Vector3 = (to - whale.global_position).slide(up)
+	var near: Vector3 = Geometry3D.get_closest_point_to_segment(Vector3.ZERO, a, b)
+	if near.length() > 13.0 or a.length() < 0.1:
+		return to
+	var side: float = signf(a.cross(b).dot(up))
+	return _on_sea(whale.global_position + a.normalized().rotated(up, (0.75 if side >= 0.0 else -0.75)) * 21.0)
