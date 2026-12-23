@@ -858,7 +858,7 @@ func _sweep_late_keep_out(late: PackedInt32Array) -> void:
 
 
 ## A building the player just placed (the Museum) joined the keep-out: junk already laid within r_m
-## of p moves off it the same way.
+## of p goes, or moves off it, the same way.
 func sweep_ground(p: Vector3, r_m: float) -> void:
 	_sweep_late_keep_out(sm.grid.cells_within(p.normalized(), r_m))
 
@@ -895,6 +895,10 @@ func _sweep_late_step() -> void:
 			for pid: int in r[1]:
 				jv.hide_piece(pid)
 		so.globe.call("write_cell", c)
+		if jv and not (r[1] as PackedInt32Array).is_empty() and fld.check_clean(c):
+			so.globe.call("write_cell", c)  # a building took the last of this hex: it counts as cleaned
+			jv.refresh_hex(c, true)
+			so.on_hex_clean(c, true)
 		moved_off_roads += (r[0] as PackedInt32Array).size() + (r[1] as PackedInt32Array).size()
 	Hitch.mark("late keep-out sweep", t0 if Hitch.on else 0)
 
