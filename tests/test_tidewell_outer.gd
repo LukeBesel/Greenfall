@@ -104,3 +104,17 @@ func test_the_outer_islands_come_after_the_mail_and_before_the_answer() -> void:
 		assert_lt(ids.find("hub_wake_%d" % k), ids.find("tw_answer"), "base %d" % k)
 	assert_lt(ids.find("hub_wake_11"), ids.find("tw_grove_load"))
 	assert_gt(ids.find("hub_wake_12"), ids.find("tw_grove_quay"))
+
+
+func test_a_play_left_behind_stops_in_the_same_frame() -> void:
+	var jobs: Node = Jobs.new()
+	jobs.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(jobs)
+	var play := Node3D.new()
+	play.process_mode = Node.PROCESS_MODE_ALWAYS
+	jobs.add_child(play)
+	jobs.set("_play", play)
+	assert_true(play.can_process())
+	jobs.call("_leave")
+	assert_false(play.can_process(), "flying off empties the step it would ask for")
+	assert_null(jobs.get("_play"))
