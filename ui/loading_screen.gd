@@ -262,6 +262,7 @@ func goto(path: String) -> void:
 	if not _threaded:
 		_stage = 2
 	print("[loader] loading %s" % path)
+	BuildBudget.step("before this load")
 
 
 ## [O118] The scene would not open (a damaged install): the cover used to wait for it for good,
@@ -499,6 +500,7 @@ func _process(delta: float) -> void:
 				if _warm:
 					_warm.queue_free()
 					_warm = null
+				BuildBudget.step("shader warm-up")
 				print("[loader] ready in %d ms, longest frame %.0f ms (ending in stage %s) (%s)" % [Time.get_ticks_msec() - _shown_ms, max_stall_ms, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_stall_stage], _path])
 				if BuildBudget.lap_on:  # [v5load]
 					print("[loader] longest frame by main-thread CPU time: %.0f ms (stage %s); longest build slice %.0f ms at %s" % [_max_cpu_us / 1000.0, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_cpu_stage], BuildBudget.longest_cpu_us / 1000.0, BuildBudget.longest_cpu_at])

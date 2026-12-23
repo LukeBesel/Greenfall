@@ -22,8 +22,7 @@ static func ensure() -> void:
 	var bufs: Dictionary = {}
 	if BuildBudget.active():
 		var task: int = WorkerThreadPool.add_task(_synth_all.bind(bufs), false, "fauna sounds")
-		while not WorkerThreadPool.is_task_completed(task):
-			await BuildBudget.pause("sounds (thread)")
+		await BuildBudget.wait_while(func() -> bool: return not WorkerThreadPool.is_task_completed(task), "sounds (thread)")
 		WorkerThreadPool.wait_for_task_completion(task)
 	else:
 		_synth_all(bufs)

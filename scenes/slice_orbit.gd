@@ -71,7 +71,9 @@ func build(p_world: Node3D) -> void:
 	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
 	OrbitPreload.planet = pid
 	if BuildBudget.active():
+		BuildBudget.step("scene file")
 		await ShaderPreheat.run(pid)
+		BuildBudget.step("graphics preparation")
 	if not OrbitPreload.one_at_a_time():
 		var files := JunkLooks.files()
 		for m: String in ["diff", "nor_gl", "arm"]:
@@ -166,6 +168,7 @@ func build(p_world: Node3D) -> void:
 	var site: Node3D = await globe.build_start_site()
 	BuildBudget.sub(0.85)
 	BuildBudget.lap("orbit start site")
+	BuildBudget.step("start town")
 	if DevHooks.has("load-report"):  # [orbE] what the start site loads on the main thread
 		print("[orbit-load] start site %d ms" % (Time.get_ticks_msec() - tq))
 	await BuildBudget.check("orbit start site")  # [orbE]
@@ -178,6 +181,7 @@ func build(p_world: Node3D) -> void:
 	BuildBudget.span(0.60, 0.65)
 	_build_patch(not loaded)
 	BuildBudget.lap("orbit patch")
+	BuildBudget.step("reach check, Lumi")
 	await BuildBudget.check("orbit patch")  # [v5load]
 	_build_depot(site)
 	BuildBudget.lap("orbit depot")
@@ -194,6 +198,7 @@ func build(p_world: Node3D) -> void:
 	await BuildBudget.check("orbit bench")  # [v5load]
 	crews.build_crew(self)  # [orbC] the robot crew (planet/orbit/orbit_crews.gd)
 	BuildBudget.lap("orbit build_crew")
+	BuildBudget.step("depot, sites, hub, bench, crew")
 	if DevHooks.has("orbit-bots"):  # [orbC] stand-in bots only on request (the crew replaces them)
 		crews.spawn_demo_bots(globe.start_cell(), int(DevHooks.get_f("orbit-bots", 4.0)), w)
 	await BuildBudget.check("orbit crew")  # [orbE]
@@ -253,12 +258,14 @@ func build(p_world: Node3D) -> void:
 	pm.closed.connect(on_modal_closed)
 	w.set("pause_menu", pm)
 	BuildBudget.lap("orbit hud+pause")
+	BuildBudget.step("garden, green, HUD")
 	await BuildBudget.check("orbit hud")  # [orbE]
 	_build_upgrades()
 	BuildBudget.lap("orbit upgrades")
 	await BuildBudget.check("orbit upgrades")
 	w.call("_setup_research_codex")  # slice.gd's own: Research, Achievements, the Codex (UI + data)
 	BuildBudget.lap("orbit codex")
+	BuildBudget.step("upgrades, codex")
 	await BuildBudget.check("orbit codex")  # [orbE]
 	await BuildBudget.join(ck_task)  # [v5load]
 	if calls_task >= 0:
@@ -275,9 +282,11 @@ func build(p_world: Node3D) -> void:
 		await BuildBudget.check("story sfx")
 	_build_story()
 	BuildBudget.lap("orbit story")
+	BuildBudget.step("sounds, robots, animals")
 	await _build_yard_systems()
 	BuildBudget.sub(0.75)
 	BuildBudget.lap("orbit yard systems")
+	BuildBudget.step("yard systems")
 	await BuildBudget.check("orbit story")  # [orbE]
 	if loaded and not migrate:
 		restore_world()
@@ -294,6 +303,7 @@ func build(p_world: Node3D) -> void:
 	layers = await OrbitLayers.attach(self)  # [orbE] sky + day/night, Glim, future layer, survey, system map, photo mode
 	globe.stats["layers_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("orbit layers")
+	BuildBudget.step("layers")
 	await BuildBudget.check("orbit layers")  # [orbE]
 	await LowDetail.join_shadows(w)
 	BuildBudget.span(0.8, 1.0)
@@ -303,6 +313,7 @@ func build(p_world: Node3D) -> void:
 	globe.stats["preload_wait_ms"] = Time.get_ticks_msec() - tw
 	globe.stats["preload_models"] = preload_n
 	BuildBudget.lap("orbit preload finish")
+	BuildBudget.step("shadows, files")
 	globe.update_centres()
 	var t2: int = Time.get_ticks_msec()
 	globe.defer_fill = BuildBudget.active()  # [v5load] the first ring's junk fills in slices (refresh_junk_async)
@@ -310,6 +321,7 @@ func build(p_world: Node3D) -> void:
 		globe.junk_view.prepare_async()  # beside the chunks: refresh_junk_async() waits for it
 	await globe.streamer.settle_async(20000, not DevHooks.has("orbit-settle-all"))  # [orbE] near chunks only; the rest streams in
 	BuildBudget.sub(0.4)
+	BuildBudget.step("near ground")
 	globe.stats["settle_ms"] = Time.get_ticks_msec() - t2
 	var t3: int = Time.get_ticks_msec()
 	await globe.refresh_junk_async()
@@ -317,12 +329,14 @@ func build(p_world: Node3D) -> void:
 	OrbitPreload.done()  # [v5load] the surface copies the worker mesh tasks read
 	globe.stats["junk_fill_ms"] = Time.get_ticks_msec() - t3
 	BuildBudget.lap("orbit junk fill")
+	BuildBudget.step("junk")
 	await BuildBudget.check("orbit junk")  # [orbE]
 	await ShaderPreheat.finish()
 	Settings.apply_quality_to_tree(w)
 	QualityUpscale.follow()  # after the preset: that switches TAA on, and MetalFX does not go with it
 	day.after_quality(view_mode == "command")
 	BuildBudget.lap("orbit quality")
+	BuildBudget.step("graphics preparation, the rest")
 	if DevHooks.has("give"):
 		GameState.add_currency("cubes", BigNum.from_float(DevHooks.get_f("give", 100.0)))
 	Pace.sync_flags()

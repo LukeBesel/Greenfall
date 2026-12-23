@@ -20,10 +20,10 @@ static func ask(path: String) -> bool:
 	if ResourceLoader.has_cached(path) or not ResourceLoader.exists(path):
 		return false
 	_next.append(path)
-	_move()
+	move()
 	var tree: SceneTree = Engine.get_main_loop()
-	if not _next.is_empty() and not tree.process_frame.is_connected(_move):
-		tree.process_frame.connect(_move)
+	if not _next.is_empty() and not tree.process_frame.is_connected(move):
+		tree.process_frame.connect(move)
 	return true
 
 
@@ -34,7 +34,7 @@ static func busy(path: String) -> bool:
 		_next.remove_at(at)
 		_next.insert(0, path)
 	if at >= 0:
-		_move()
+		move()
 	return _next.has(path) or ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS
 
 
@@ -53,7 +53,10 @@ static func drop() -> void:
 	_next.clear()
 
 
-static func _move() -> void:
+## The next ones start as the ones before them come in.
+static func move() -> void:
+	if _now.is_empty() and _next.is_empty():
+		return
 	for i: int in range(_now.size() - 1, -1, -1):
 		if ResourceLoader.load_threaded_get_status(_now[i]) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			_now.remove_at(i)
@@ -63,5 +66,5 @@ static func _move() -> void:
 		if ResourceLoader.load_threaded_request(path, "", false) == OK:
 			_now.append(path)
 	var tree: SceneTree = Engine.get_main_loop()
-	if _next.is_empty() and tree.process_frame.is_connected(_move):
-		tree.process_frame.disconnect(_move)
+	if _next.is_empty() and tree.process_frame.is_connected(move):
+		tree.process_frame.disconnect(move)

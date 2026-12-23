@@ -22,6 +22,8 @@ static func _serial_imports(driver: String, adapter_type: int, adapter: String) 
 
 
 static func one_at_a_time() -> bool:
+	if DevHooks.has("many-files"):  # dev: load as on a graphics card, to time it here
+		return false
 	return _serial_imports(
 		RenderingServer.get_current_rendering_driver_name(),
 		RenderingServer.get_video_adapter_type(),
@@ -143,12 +145,12 @@ static func warm() -> void:
 	for tp: String in _paths.duplicate():  # the build's textures: wait for them, then hold them
 		if not tp.contains("/textures/"):
 			continue
-		while BuildBudget.active() and FileLine.busy(tp):
-			await BuildBudget.pause("preload texture")
+		await BuildBudget.wait_while(FileLine.busy.bind(tp), "preload texture")
 		var r: Resource = FileLine.take(tp)
 		if r:
 			_held.append(r)
 		_paths.remove_at(_paths.find(tp))
+	BuildBudget.step("textures held")
 	# Meshing a model (merging its parts) and simplifying it (the "lite" meshes) are 50-150 ms
 	# each and can't be split, so one worker task does them all while the loader keeps drawing.
 	# Nothing else builds meanwhile (the build awaits this), so AssetLib's caches have one writer.
@@ -165,6 +167,7 @@ static func warm() -> void:
 			sid = sid.substr(5).get_slice("::", 0)
 		await snapshot(sid)
 		BuildBudget.sub(0.4 * (i + 1) / todo.size())
+	BuildBudget.step("surface copies")
 	var one := func(i: int) -> void:
 		var id: String = todo[i]
 		if id.begins_with("lite:"):
@@ -191,6 +194,7 @@ static func warm() -> void:
 			BuildBudget.sub(0.4 + 0.6 * (i + 1) / todo.size())
 			await BuildBudget.check("preload mesh")
 	AssetLib.tracing = was
+	BuildBudget.step("%d meshes" % todo.size())
 
 
 ## Main thread: waits (yielding) for a model's file, then copies its surfaces for worker use.
@@ -239,8 +243,8 @@ static func snapshot(id: String) -> void:
 	_waiting[id] = true
 	_snapped[id] = null
 	var path: String = AssetLib.MODEL_DIR % [id, id]
-	while BuildBudget.active() and _paths.has(path) and FileLine.busy(path):
-		await BuildBudget.pause("preload " + id)
+	if _paths.has(path):
+		await BuildBudget.wait_while(FileLine.busy.bind(path), "preload " + id)
 	# A biome landmark may be absent from the initial preload list.
 	# Keep its scene beside the surface copies until done(). Otherwise
 	# the worker reopens the file and waits for fresh renderer readbacks.
@@ -295,8 +299,7 @@ static func start() -> int:
 static func finish() -> void:
 	await _open_serial()  # recording or an abbreviated build can skip warm()
 	for path: String in _paths:
-		while BuildBudget.active() and FileLine.busy(path):
-			await BuildBudget.pause("preload wait")  # [v5load] never block a frame on a slow disk
+		await BuildBudget.wait_while(FileLine.busy.bind(path), "preload wait")  # [v5load] never block a frame on a slow disk
 		var r: Resource = FileLine.take(path)
 		if r:
 			_held.append(r)

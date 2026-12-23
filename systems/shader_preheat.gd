@@ -49,7 +49,7 @@ static var _hold: bool = false  # files are being read: see release()
 ## Before the title screen builds, on a first launch: what the title itself draws. The loading
 ## picture keeps moving meanwhile; the title's first frame would stand still for it (15-20 s).
 static func title() -> void:
-	if DisplayServer.get_name() == "headless" or not BuildBudget.active() or _begun or not _is_first():
+	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active() or _begun or not _is_first():
 		return
 	_title = true
 	_work()
@@ -61,7 +61,7 @@ static func title() -> void:
 ## main thread with them (frames of 3-4 s).
 ## p_planet: the planet that is built; what only it draws (its preload.json) is compiled with the rest.
 static func run(p_planet: String = "") -> void:
-	if DisplayServer.get_name() == "headless" or not BuildBudget.active():
+	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active():
 		return
 	_planet = p_planet
 	if _ready:
