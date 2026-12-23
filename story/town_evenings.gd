@@ -507,7 +507,7 @@ func _flash() -> void:
 func _petals() -> void:
 	var p := CPUParticles3D.new()
 	p.name = "Petals"
-	p.mesh = ProcMesh.merge([ProcMesh.part(TownEveningProps.cloth(PackedVector2Array([Vector2(0, 0.055), Vector2(0.032, 0), Vector2(0, -0.055), Vector2(-0.032, 0)])))])
+	p.mesh = ProcMesh.merge([ProcMesh.part(TownEveningProps.cloth(PackedVector2Array([Vector2(0, 0.085), Vector2(0.05, 0), Vector2(0, -0.085), Vector2(-0.05, 0)])))])
 	p.material_override = EggProps.vc(0.8)
 	p.amount = maxi(12, int(54 * Settings.particle_scale()))
 	p.lifetime = 4.5
