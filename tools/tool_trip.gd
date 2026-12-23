@@ -79,20 +79,39 @@ static func _trip(so: SliceOrbit) -> SliceOrbit:
 ## to the base in the flight list with the most ground left and works there.
 static func _fly_on(so: SliceOrbit, bot: RefCounted) -> void:
 	var sm: SiteManager = so.sites.sm
+	var here: int = so.sites.rocket_site()  # Lumi may have strayed outside every base
+	if here > 0 and not HubPlan.woken(here):  # the rocket is at a base that is not woken: build it up first
+		if int(bot.get("_hop_state")) == 0:
+			print("%s %.1f min  builds up and wakes the base its rocket is at (site %d)" % [TAG, _min(), here])
+			bot.set("_hop_to", here)
+			bot.set("_hop_t", bot.call("_now"))
+			bot.set("_hop_state", 2)
+		return
 	var to := -1
 	var most := 3
 	for e: Dictionary in so.sites.destinations():
 		var i := int(e["site"])
-		if i == so.sites.purpose.site or not (HubPlan.woken(i) or i == HubPlan.next_site(sm.planet_id)):
+		if i == here or e.has("locked"):
 			continue
 		var count: Vector2i = sm.region_counts(i)
+		if i > 0 and not HubPlan.woken(i):  # waking it opens the next one, however clean its ground is
+			to = i
+			most = count.y - count.x
+			break
 		if count.y - count.x > most:
 			most = count.y - count.x
 			to = i
 	if to < 0:
 		return
 	print("%s %.1f min  nothing left in reach: flies on to site %d (%d hexes left)" % [TAG, _min(), to, most])
+	if not HubPlan.woken(to):  # the bot's own way to a new base: build it up, wake it, fly back
+		bot.set("_hop_state", 1)
+		bot.set("_hop_t", bot.call("_now"))
+		bot.set("_hop_to", to)
 	if not await so.sites.hop_to(to):
+		bot.set("_hop_state", 0)
+		return
+	if not HubPlan.woken(to):
 		return
 	bot.set("_play_area", so.globe.grid.cells_around(so.globe.grid.cell_at(sm.pad_xf(to).origin), SiteManager.REGION_RINGS))
 	(bot.get("_skip_hex") as Dictionary).clear()
@@ -187,6 +206,8 @@ static func _clean_until(so: SliceOrbit, tool: String) -> bool:
 		await tree.create_timer(5.0).timeout
 		var bot: RefCounted = so.w.get("bot")
 		idle = idle + 1 if bot != null and bot.get("_task") == "idle" and int(bot.get("_hop_state")) == 0 else 0
+		if bot != null and so.sites.rocket_site() > 0 and not HubPlan.woken(so.sites.rocket_site()) and int(bot.get("_hop_state")) == 0 and not so.sites.hop.flying:
+			await _fly_on(so, bot)  # nothing further opens until this base is woken
 		if idle > 20 and not so.sites.hop.flying:  # over 100 s with nothing in reach: a player flies on
 			idle = 0
 			await _fly_on(so, bot)

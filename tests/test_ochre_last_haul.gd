@@ -142,6 +142,37 @@ func test_what_was_loaded_is_still_loaded_after_a_restart() -> void:
 	assert_eq(again._state["garden"], "000000")
 
 
+## What a save really gives back: every number of the file is a float.
+func _continue() -> OchreLastHaul:
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	GameState.stats = JSON.parse_string(JSON.stringify(GameState.stats))
+	var again := OchreLastHaul.new()
+	line.add_child(again)
+	again.setup(line)
+	return again
+
+
+func test_a_stone_rolled_aside_ahead_of_him_stays_aside_after_a_restart() -> void:
+	_road()
+	lumi.global_position = haul.truck.global_position
+	haul._tend_snags(world.interactables)
+	haul._clear_snag(0)
+	var again := _continue()
+	again._snags = haul._snags
+	assert_eq(again._next_snag(), -1)
+
+
+func test_a_game_closed_while_the_last_piece_flies_counts_it() -> void:
+	_road()
+	GameState.stats["ochre_load_glass"] = 5
+	haul._state["load_glass"] = "111111"
+	haul._save()
+	var again := _continue()
+	GameState.stats["ochre_load_glass"] = 5.0  # this small globe has no roads, so setup counted it as brought
+	again._recount()
+	assert_eq(int(GameState.stats["ochre_load_glass"]), OchreLastHaul.PIECES, "nothing is left to load, so the step must be done")
+
+
 func test_the_middle_of_the_garden_stays_free_for_the_lizard() -> void:
 	var front: Vector3 = Basis(Vector3.UP, OchreLastHaul.OH7_YAW) * Vector3.RIGHT
 	for i: int in OchreLastHaul.PIECES:

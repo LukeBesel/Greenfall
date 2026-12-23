@@ -82,7 +82,7 @@ MIN="${1:-45}"
 NAME="${2:-check}"
 shift $(( $# > 2 ? 2 : $# ))
 LOG="${OCHRE_PACE_LOG:-/tmp/ochre_pace_$NAME.log}"
-ARGS=(--fresh --planet-start=ochre --orbit-planet=ochre --no-intro --rocket --autoplay "--game-minutes=$MIN" --time-scale=8 "--save-dir=ochre_pace_$NAME")
+ARGS=(--fresh --planet-start=ochre --orbit-planet=ochre --no-intro --rocket --stay --autoplay "--game-minutes=$MIN" --time-scale=8 "--save-dir=ochre_pace_$NAME")
 [ -n "$CARRY" ] && ARGS+=("--carry-upgrades=$CARRY")
 echo "[ochre_pace] $GODOT --headless --path . -- ${ARGS[*]} $*  > $LOG"
 "$GODOT" --headless --path . -- "${ARGS[@]}" "$@" > "$LOG" 2>&1

@@ -838,39 +838,39 @@ msgstr ""
 msgid "Sam's lamp line is whole."
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:331
+#: planet/planets/ochre/ochre_last_haul.gd:341
 msgid "A crate fell off the truck."
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:365
+#: planet/planets/ochre/ochre_last_haul.gd:375
 msgid "%s   answer OH-7"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:376
+#: planet/planets/ochre/ochre_last_haul.gd:386
 msgid "%s   load the crate"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:376
+#: planet/planets/ochre/ochre_last_haul.gd:386
 msgid "%s   load the plant"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:427
+#: planet/planets/ochre/ochre_last_haul.gd:437
 msgid "%s   roll the stone aside"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:427
+#: planet/planets/ochre/ochre_last_haul.gd:437
 msgid "%s   open the gate"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:459
+#: planet/planets/ochre/ochre_last_haul.gd:469
 msgid "%s   put the crate back"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:524
+#: planet/planets/ochre/ochre_last_haul.gd:534
 msgid "%s   plant it here"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:591
+#: planet/planets/ochre/ochre_last_haul.gd:604
 msgid "Load 42: delivered."
 msgstr ""
 
@@ -6287,7 +6287,7 @@ msgid "Exploring"
 msgstr ""
 
 #: ui/codex_screen.gd:1093
-msgid "Distance rolled"
+msgid "Distance traveled"
 msgstr ""
 
 #: ui/codex_screen.gd:1094
@@ -9742,15 +9742,15 @@ msgid "Long Way Round"
 msgstr ""
 
 #: data/achievements.json:achievements[distance_1k].desc
-msgid "Roll 1 km."
+msgid "Travel 1 km."
 msgstr ""
 
 #: data/achievements.json:achievements[distance_10k].name
-msgid "Marathon Treads"
+msgid "Marathon Robot"
 msgstr ""
 
 #: data/achievements.json:achievements[distance_10k].desc
-msgid "Roll 10 km."
+msgid "Travel 10 km."
 msgstr ""
 
 #: data/achievements.json:achievements[time_1h].name
@@ -12378,7 +12378,7 @@ msgid "Bales sell for 10% more per level."
 msgstr ""
 
 #: data/cradle.json:heirlooms[swift_treads].name
-msgid "Swift Treads"
+msgid "Swift Jets"
 msgstr ""
 
 #: data/cradle.json:heirlooms[swift_treads].desc
@@ -14260,11 +14260,11 @@ msgid "Lumi Level 20. A little enamel sprout. The ark gave these to the Settlers
 msgstr ""
 
 #: data/events.json:trinkets[lumi_tread_charm].name
-msgid "Tread Charm"
+msgid "Brass Bell"
 msgstr ""
 
 #: data/events.json:trinkets[lumi_tread_charm].desc
-msgid "Lumi Level 30. A brass bell for the treads. It jingles on every bump."
+msgid "Lumi Level 30. A little brass bell. It jingles on every bump."
 msgstr ""
 
 #: data/events.json:trinkets[lumi_star_chart].name
@@ -17019,6 +17019,10 @@ msgstr ""
 
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].text
 msgid "Light the mooring lamps along the shore: %d / %d"
+msgstr ""
+
+#: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].clear_text
+msgid "Clear the marked hex to reach the next lamp."
 msgstr ""
 
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].prompt
@@ -21056,11 +21060,11 @@ msgid " m"
 msgstr ""
 
 #: data/upgrades.json:upgrades[tread_speed].name
-msgid "Tread Speed"
+msgid "Hover Speed"
 msgstr ""
 
 #: data/upgrades.json:upgrades[tread_speed].desc
-msgid "Lumi rolls faster."
+msgid "Lumi moves faster."
 msgstr ""
 
 #: data/upgrades.json:upgrades[boost_cell].name
@@ -21184,7 +21188,7 @@ msgid "Hover Jets"
 msgstr ""
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Jets under the treads. Lumi floats across lakes."
+msgid "Stronger jets. Lumi floats across lakes."
 msgstr ""
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
