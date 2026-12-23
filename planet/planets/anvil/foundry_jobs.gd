@@ -1,6 +1,7 @@
 extends "res://planet/planets/tidewell/island_jobs.gd"
-## The work only one of Anvil's bases has: the digger's lost buckets at Bucket Bend, Raincatch's small
-## funnels, the potters' bricks in Kiln Street, engine wheels at Roundhouse End, the bridge's beams at
+## The work only one of Anvil's bases has: the canteen's chairs at Furnace Row and the rail clocks at
+## Tipple Junction (looks: foundry_job_props_row.gd), the digger's lost buckets at Bucket Bend,
+## Raincatch's small funnels, the potters' bricks in Kiln Street, engine wheels at Roundhouse End, the bridge's beams at
 ## Twin Flues, the points down Switchback Yard's bank, the numbered pots
 ## in Blackglass Cut, Pipe Orchard's fruit trees, Ribbon Mill's rolling stands, Edwin's logbooks at
 ## Tallstack, Lantern Court's lanterns and the slag gates at The Pour. Each is a "job" step of the
@@ -35,6 +36,10 @@ func _dock_point(foot: Vector3) -> Vector3:
 func _done_with(k: int) -> void:
 	var n: int = (_state()["done"] as Array).size()
 	match str(_step["id"]):
+		"chairs":
+			Audio.play("thud", 1.25, -5.0)
+		"clocks":
+			Audio.play("ding", 0.8 + 0.05 * n, -5.0)
 		"points":
 			Audio.play("thud", 1.15, -3.0)
 		"pots":

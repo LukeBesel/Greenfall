@@ -16,6 +16,7 @@ const BLOOM: Array[String] = ["paint:#f2c14e", "paint:#ef7f5a", "paint:#e9e3f5",
 const COVERS: Array[String] = ["paint:#2f5d4a", "paint:#7a2f2a", "paint:#2f466b"]
 const LAMP_GLOW := Color(1.0, 0.76, 0.42)
 const SEE_M: float = 170.0
+const Row := preload("res://planet/planets/anvil/foundry_job_props_row.gd")
 const GLOW: Shader = preload("res://planet/planets/anvil/job_glow.gdshader")
 static var _glow_mat: ShaderMaterial
 
@@ -25,6 +26,10 @@ static func spot(kind: String, index: int, done: bool) -> Node3D:
 	var root := Node3D.new()
 	var b := KitMesh.Builder.new(7100 + index * 17, {}, "restored")
 	match kind:
+		"chairs":
+			Row.chair_spot(b, index, done)
+		"clocks":
+			Row.clock(b, index, done)
 		"points":
 			_points(b, done)
 		"pots":
@@ -62,6 +67,8 @@ static func dock(kind: String, brought: int) -> Node3D:
 	var root := Node3D.new()
 	var b := KitMesh.Builder.new(7099, {}, "restored")
 	match kind:
+		"chairs":
+			Row.table(b, brought)
 		"logbooks":
 			_hoist(b, brought)
 		"buckets":
@@ -79,6 +86,8 @@ static func load_of(kind: String, count: int) -> Node3D:
 	var root := Node3D.new()
 	var b := KitMesh.Builder.new(7098, {}, "restored")
 	match kind:
+		"chairs":
+			Row.chair(b, Transform3D())
 		"logbooks":
 			_logbook(b, Transform3D(Basis(Vector3.UP, 0.3), Vector3.ZERO), 0)
 		"buckets":
