@@ -3,6 +3,7 @@ extends Node3D
 ## each kind ruined (front row) and tidy (back row) on a patch of sand, a few to a picture.
 ##   flock /tmp/gf-render.lock xvfb-run -a -s "-screen 0 960x540x24" godot --path . --rendering-driver opengl3 \
 ##     --resolution 960x540 res://tools/ochre_land_preview.tscn -- --out=/abs/prefix [--kinds=shack_a,shed] [--per=3] [--close]
+##     [--far | --far=tidy] (back row: the far mesh of the front row's look) [--lumi] (Lumi beside each, for scale) [--dist=M] (camera that far) [--swap] (tidy in front) [--yaw=DEG] (turn every prop)
 ## Writes <out>_<n>.png. Headless: builds every mesh and prints its triangles and surfaces.
 
 var _groups: Array = []
@@ -52,9 +53,16 @@ func _ready() -> void:
 			continue
 		var fp: Vector2 = OchreHinterProps.footprint(k) if OchreHinterProps.KINDS.has(k) else Vector2(8, 1)
 		var w: float = maxf(fp.x, 2.0) + 2.5
+		var far_row: bool = DevHooks.has("far")  # back row: the far mesh of the ruined look, not the tidy one
+		var far_tidy: bool = DevHooks.get_s("far", "") == "tidy"
 		for tidy: bool in [false, true]:
 			var t0: int = Time.get_ticks_usec()
 			var m: ArrayMesh = OchreHinterProps.mesh(k, tidy)
+			if far_row:
+				m = OchreHinterProps.mesh_far(k, far_tidy) if tidy else OchreHinterProps.mesh(k, far_tidy)
+			elif OchreHinterProps.KINDS.has(k):
+				var fm: ArrayMesh = OchreHinterProps.mesh_far(k, tidy)
+				print("[ochre-land] %s %s far: %d tris, shown past %.0f m" % [k, "tidy" if tidy else "ruined", int(fm.surface_get_array_index_len(0) / 3.0) if fm.get_surface_count() > 0 else 0, OchreHinterProps.lod_m(k)])
 			var tris: int = 0
 			for s: int in m.get_surface_count():
 				tris += int(m.surface_get_array_index_len(s) / 3.0)
@@ -64,17 +72,23 @@ func _ready() -> void:
 			mm.mesh = m
 			mm.instance_count = 1
 			var info: Array = OchreHinterProps.KINDS.get(k, [0, 0, 0, 0, 0.0, 0.0])
-			var xf := Transform3D(Basis(), Vector3(x + w * 0.5, 0, -maxf(fp.y, 3.0) - 6.0 if tidy else 0.0))
+			var back: bool = tidy != DevHooks.has("swap")  # --swap: the tidy look in the front row
+			var xf := Transform3D(Basis(Vector3.UP, deg_to_rad(DevHooks.get_f("yaw", 0.0))), Vector3(x + w * 0.5, 0, -maxf(fp.y, 3.0) - 6.0 if back else 0.0))
 			if k.begins_with("wire"):
 				xf = Transform3D(Basis(Vector3.RIGHT, Vector3.UP * 0.4, Vector3.BACK * 12.0), xf.origin)
-			elif not tidy:
+			elif not tidy or far_row and not far_tidy:
 				xf = xf * Transform3D(Basis(Vector3(0.6, 0, 0.8).normalized(), deg_to_rad(float(info[4]))), Vector3(0, -float(info[5]), 0))
 			mm.set_instance_transform(0, xf)
 			var mi := MultiMeshInstance3D.new()
 			mi.multimesh = mm
 			add_child(mi)
+		if DevHooks.has("lumi"):  # Lumi beside it, for scale
+			var lumi := PatchModel.new()
+			add_child(lumi)
+			lumi.position = Vector3(x + w * 0.5 + fp.x * 0.5 + 0.9, 0, 1.2)
+			lumi.rotation.y = 0.5
 		group.append(k)
-		x += w
+		x += w + (1.6 if DevHooks.has("lumi") else 0.0)
 		if group.size() >= per or k == kinds[kinds.size() - 1]:
 			_groups.append([x0, x, group.duplicate()])
 			group.clear()
@@ -103,6 +117,8 @@ func _process(_d: float) -> void:
 	var span: float = float(g[1]) - float(g[0])
 	var close: bool = DevHooks.has("close")
 	var dist: float = maxf(span * (0.62 if close else 0.95), 6.0)
+	if DevHooks.has("dist"):
+		dist = DevHooks.get_f("dist", dist)
 	_cam.position = Vector3(mid + dist * 0.25, dist * (0.3 if close else 0.42), dist * (0.8 if close else 1.0))
 	_cam.look_at(Vector3(mid, 1.2, -4.0 if not close else 0.0))
 	_wait = 12
