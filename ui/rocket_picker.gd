@@ -37,6 +37,8 @@ var _list: VBoxContainer
 var _first: Button
 var _hint: PromptLabel
 
+var _taps := TapGuard.new()
+
 const INK := ObjectiveCard.SECONDARY
 const CREAM := ObjectiveCard.PAPER
 const GOLD := ObjectiveCard.ACCENT
@@ -106,6 +108,7 @@ func open(prefer_planets: bool = false) -> void:
 	if is_open:
 		return
 	is_open = true
+	_taps.opened()
 	var initial := _rebuild(prefer_planets)
 	_root.visible = true
 	_root.modulate.a = 0.0
@@ -115,6 +118,11 @@ func open(prefer_planets: bool = false) -> void:
 	Audio.play("blip", 1.0, -8.0)
 	if initial:
 		initial.call_deferred("grab_focus")
+
+
+func _input(event: InputEvent) -> void:
+	if is_open and _taps.takes(event):
+		get_viewport().set_input_as_handled()
 
 
 func close() -> void:
