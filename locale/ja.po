@@ -221,75 +221,75 @@ msgstr "タッチパッド"
 msgid "Paddle 1"
 msgstr "パドル 1"
 
-#: autoload/Settings.gd:862
+#: autoload/Settings.gd:880
 msgid "LMB"
 msgstr "左クリック"
 
-#: autoload/Settings.gd:863
+#: autoload/Settings.gd:881
 msgid "RMB"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:864
+#: autoload/Settings.gd:882
 msgid "MMB"
 msgstr "中クリック"
 
-#: autoload/Settings.gd:865
+#: autoload/Settings.gd:883
 msgid "Wheel up"
 msgstr "ホイール上"
 
-#: autoload/Settings.gd:866
+#: autoload/Settings.gd:884
 msgid "Wheel down"
 msgstr "ホイール下"
 
-#: autoload/Settings.gd:867
+#: autoload/Settings.gd:885
 msgid "Mouse %d"
 msgstr "マウス %d"
 
-#: autoload/Settings.gd:869 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:887 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "ボタン %d"
 
-#: autoload/Settings.gd:874
+#: autoload/Settings.gd:892
 msgid "LS left"
 msgstr "Lスティック左"
 
-#: autoload/Settings.gd:874
+#: autoload/Settings.gd:892
 msgid "LS right"
 msgstr "Lスティック右"
 
-#: autoload/Settings.gd:875
+#: autoload/Settings.gd:893
 msgid "LS up"
 msgstr "Lスティック上"
 
-#: autoload/Settings.gd:875
+#: autoload/Settings.gd:893
 msgid "LS down"
 msgstr "Lスティック下"
 
-#: autoload/Settings.gd:876
+#: autoload/Settings.gd:894
 msgid "RS left"
 msgstr "Rスティック左"
 
-#: autoload/Settings.gd:876
+#: autoload/Settings.gd:894
 msgid "RS right"
 msgstr "Rスティック右"
 
-#: autoload/Settings.gd:877
+#: autoload/Settings.gd:895
 msgid "RS up"
 msgstr "Rスティック上"
 
-#: autoload/Settings.gd:877
+#: autoload/Settings.gd:895
 msgid "RS down"
 msgstr "Rスティック下"
 
-#: autoload/Settings.gd:907
+#: autoload/Settings.gd:925
 msgid "Right-click"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:911
+#: autoload/Settings.gd:929
 msgid "Bale"
 msgstr "圧縮"
 
-#: autoload/Settings.gd:912
+#: autoload/Settings.gd:930
 msgid "%s or %s"
 msgstr "%s または %s"
 
@@ -803,15 +803,15 @@ msgstr "E   Wend橋を修理  （%s）"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend橋が開通。これで仲間も渡れるよ。"
 
-#: planet/orbit/orbit_crews.gd:242
+#: planet/orbit/orbit_crews.gd:244
 msgid "Since your last visit to %s"
 msgstr "前回の%s訪問から"
 
-#: planet/orbit/orbit_crews.gd:289
+#: planet/orbit/orbit_crews.gd:291
 msgid "Your robot cleaned a hex."
 msgstr "ロボットがヘックスを1つきれいにしたよ。"
 
-#: planet/orbit/orbit_crews.gd:302
+#: planet/orbit/orbit_crews.gd:304
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "清掃完了！ロボット指令で次の場所を選ぶか、そのまま仲間に任せよう。"
 
@@ -1098,15 +1098,15 @@ msgstr "先にロケットを強化"
 msgid "%s site"
 msgstr "%sの地点"
 
-#: planet/sites/scrap_beetles.gd:263
+#: planet/sites/scrap_beetles.gd:264
 msgid "A scrap beetle. Toss some scrap at it for cubes, or just walk away."
 msgstr "ゴミ虫だ。ゴミを投げればキューブが手に入るよ。そのまま離れてもいい。"
 
-#: planet/sites/scrap_beetles.gd:440
+#: planet/sites/scrap_beetles.gd:441
 msgid "Hold %s to toss scrap  ·  %d/2"
 msgstr "%s長押しでゴミを投げる  ·  %d/2"
 
-#: planet/sites/scrap_beetles.gd:467
+#: planet/sites/scrap_beetles.gd:468
 msgid "Scrap beetle cleared!"
 msgstr "ゴミ虫を退治！"
 
@@ -1578,7 +1578,7 @@ msgstr "ここには建てられない"
 msgid "Not on the lake"
 msgstr "湖の上には置けない"
 
-#: robots/water_net.gd:141 systems/decor.gd:213
+#: robots/water_net.gd:141 systems/decor.gd:217
 msgid "Clean this hex first"
 msgstr "まずこのヘックスを片づけよう"
 
@@ -2124,15 +2124,15 @@ msgstr "そこまで行ける空きロボットがいない。もっと近くの
 msgid "Robots heading there or working: %d"
 msgstr "移動中・作業中のロボット：%d台"
 
-#: robots/sphere/sphere_crew.gd:2404
+#: robots/sphere/sphere_crew.gd:2414
 msgid "%s is free! Back to work."
 msgstr "%sが動けるようになったよ！作業に戻ろう。"
 
-#: robots/sphere/sphere_crew.gd:2426
+#: robots/sphere/sphere_crew.gd:2436
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%sが砂にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
 
-#: robots/sphere/sphere_crew.gd:2426
+#: robots/sphere/sphere_crew.gd:2436
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%sが泥にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
 
@@ -2779,7 +2779,7 @@ msgstr "%sへ飛ぶ"
 
 #: story/objectives.gd:415 story/objectives.gd:723 story/objectives.gd:1627
 #: ui/bench_lists.gd:15 ui/globe_view.gd:310 ui/locker_editors.gd:321
-#: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
+#: ui/locker_panel.gd:279 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "ロケット"
 
@@ -3602,7 +3602,7 @@ msgid "Unlocks after %d requests"
 msgstr "依頼 %d 件で解放"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
-#: ui/globe_view.gd:938 ui/holo_frame.gd:132 ui/locker_panel.gd:288
+#: ui/globe_view.gd:938 ui/holo_frame.gd:132 ui/locker_panel.gd:293
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:857
 msgid "Locked"
 msgstr "ロック中"
@@ -3632,27 +3632,28 @@ msgstr "コレクションの品が%d個必要（いまは%d個）"
 msgid "Needs %s"
 msgstr "%s が必要"
 
-#: systems/decor.gd:202 systems/decor.gd:206
-msgid "Too close to the base machines"
-msgstr "基地の機械に近すぎる"
-
-#: systems/decor.gd:204 systems/decor.gd:219
+#: systems/decor.gd:202 systems/decor.gd:208 systems/decor.gd:223
+#: systems/decor.gd:225
 msgid "Something is already here"
 msgstr "ここにはもう何か置いてある"
 
-#: systems/decor.gd:209
+#: systems/decor.gd:206 systems/decor.gd:210
+msgid "Too close to the base machines"
+msgstr "基地の機械に近すぎる"
+
+#: systems/decor.gd:213
 msgid "Too far from the base"
 msgstr "基地から遠すぎる"
 
-#: systems/decor.gd:211
+#: systems/decor.gd:215
 msgid "That's water"
 msgstr "そこは水だよ"
 
-#: systems/decor.gd:215
+#: systems/decor.gd:219
 msgid "Frozen in"
 msgstr "凍っている"
 
-#: systems/decor.gd:217
+#: systems/decor.gd:221
 msgid "A building is in the way"
 msgstr "建物がじゃまをしている"
 
@@ -4766,8 +4767,8 @@ msgid "Scan %d times with Juno"
 msgstr "Junoで %d 回スキャンする"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:446 ui/key_hints.gd:18 ui/key_hints.gd:21
-#: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
+#: ui/juno_hub.gd:465 ui/key_hints.gd:18 ui/key_hints.gd:21
+#: ui/key_hints.gd:29 ui/locker_panel.gd:273 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
 
@@ -5284,7 +5285,8 @@ msgstr "ワールド"
 msgid "HEIRLOOMS  ·  KEPT ON EVERY WORLD"
 msgstr "家宝  ·  どのワールドでも持ち越し"
 
-#: ui/ark_bridge.gd:163 ui/rocket_picker.gd:267 ui/system_map.gd:902
+#: ui/ark_bridge.gd:163 ui/juno_hub.gd:469 ui/rocket_picker.gd:267
+#: ui/system_map.gd:902
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  決定"
 
@@ -5399,7 +5401,7 @@ msgid "Models"
 msgstr "モデル"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:448 ui/bench_bots.gd:722
-#: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:273
+#: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:278
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "ロボット"
@@ -5573,7 +5575,7 @@ msgstr "強化後は備蓄が%s不足します。"
 msgid "This base"
 msgstr "この基地"
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:446 ui/key_hints.gd:124
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:465 ui/key_hints.gd:124
 #: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:999
 #: ui/tunes_picker.gd:327 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -6754,7 +6756,7 @@ msgstr "ランタンのロボット"
 msgid "Music"
 msgstr "ミュージック"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:449
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:470
 #: ui/lens_overlay.gd:34
 msgid "%s  close"
 msgstr "%s  閉じる"
@@ -7170,7 +7172,7 @@ msgstr "レンズ"
 msgid "Garden"
 msgstr "ガーデン"
 
-#: ui/juno_hub.gd:319
+#: ui/juno_hub.gd:325
 msgid "Juno called the hover-sled."
 msgstr "Junoがホバーそりを呼びました。"
 
@@ -7532,7 +7534,7 @@ msgstr "さびだらけ。色は%sから"
 msgid "Every %s wears this"
 msgstr "すべての%sがこの見た目になる"
 
-#: ui/locker_editors.gd:138 ui/locker_panel.gd:225
+#: ui/locker_editors.gd:138 ui/locker_panel.gd:230
 msgid "Build the Locker at the workbench, then open it in the yard."
 msgstr "作業台でロッカーを建て、庭で開こう。"
 
@@ -7561,23 +7563,23 @@ msgstr "解放して着る"
 msgid "Plain"
 msgstr "無地"
 
-#: ui/locker_panel.gd:165
+#: ui/locker_panel.gd:170
 msgid "Previous category"
 msgstr "前のカテゴリー"
 
-#: ui/locker_panel.gd:165
+#: ui/locker_panel.gd:170
 msgid "Next category"
 msgstr "次のカテゴリー"
 
-#: ui/locker_panel.gd:224
+#: ui/locker_panel.gd:229
 msgid "The Locker"
 msgstr "ロッカー"
 
-#: ui/locker_panel.gd:226
+#: ui/locker_panel.gd:231
 msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
 msgstr "Lumiとすべてのロボットを着せ替え：色、目、頭パーツ、飾り、ロボットの塗装。新しいパーツは遊ぶうちに増えるよ。"
 
-#: ui/locker_panel.gd:275
+#: ui/locker_panel.gd:280
 msgid "Pets"
 msgstr "ペット"
 
