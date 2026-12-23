@@ -65,32 +65,36 @@ msgstr "基地レベル%dが必要"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:381 autoload/SaveManager.gd:423 ui/pause_menu.gd:282
+#: autoload/SaveManager.gd:382 autoload/SaveManager.gd:424 ui/pause_menu.gd:282
 #: ui/profile_picker.gd:338 ui/profile_picker.gd:443 ui/version_choice.gd:22
 msgid "The game could not be saved. Check for free disk space."
 msgstr "ゲームを保存できませんでした。ディスクの空き容量を確認してください。"
 
-#: autoload/SaveManager.gd:424 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:425 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "プレイを続ける"
 
-#: autoload/SaveManager.gd:424 ui/pause_menu.gd:287
+#: autoload/SaveManager.gd:425 ui/pause_menu.gd:287
 msgid "Quit without saving"
 msgstr "セーブせずに終了"
 
-#: autoload/SaveManager.gd:545
+#: autoload/SaveManager.gd:551
+msgid "A save file was damaged, and there was no older copy. It was loaded as it is, so some of it may be wrong. The damaged file is kept."
+msgstr "セーブファイルが壊れていて、古いコピーもありませんでした。そのまま読み込んだので、一部が正しくないかもしれません。壊れたファイルは残してあります。"
+
+#: autoload/SaveManager.gd:554
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "セーブファイルが壊れていて開けませんでした。ファイルは残してあります。新しいゲームを始めました。"
 
-#: autoload/SaveManager.gd:546
+#: autoload/SaveManager.gd:555
 msgid "A save file was damaged, so the save before it was loaded. The damaged file is kept."
 msgstr "セーブファイルが壊れていたため、ひとつ前のセーブを読み込みました。壊れたファイルは残してあります。"
 
-#: autoload/SaveManager.gd:552
+#: autoload/SaveManager.gd:561
 msgid "A save file was missing. The copy saved before it was loaded."
 msgstr "セーブファイルが見つかりませんでした。ひとつ前の控えを読み込みました。"
 
-#: autoload/SaveManager.gd:562
+#: autoload/SaveManager.gd:571
 msgid "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."
 msgstr "このセーブは新しいバージョンのゲームで作られたため、一部が失われている場合があります。元のコピーは残してあります。"
 
@@ -6218,19 +6222,19 @@ msgstr "依頼%d件で解放"
 msgid "Locked"
 msgstr "ロック中"
 
-#: systems/cradle_mode.gd:498
+#: systems/cradle_mode.gd:503
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "家宝を解放：%s、レベル%d。Lumiといっしょにどの世界へも旅をする。"
 
-#: systems/cradle_mode.gd:555 systems/cradle_mode.gd:561
+#: systems/cradle_mode.gd:560 systems/cradle_mode.gd:566
 msgid "Fully grown"
 msgstr "最大レベル"
 
-#: systems/cradle_mode.gd:562
+#: systems/cradle_mode.gd:567
 msgid "Restore a planet to choose one. Next to unlock by itself: %s, at %d restoration"
 msgstr "惑星を再生すると1つ選べる。次に自動で解放：%s（復興度%d）"
 
-#: systems/cradle_mode.gd:575
+#: systems/cradle_mode.gd:580
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "家宝：%s、レベル%d。Lumiといっしょにどの世界へも旅をする。"
 
@@ -8015,7 +8019,7 @@ msgstr "「{preset}」のままにする"
 msgid "Use {preset}"
 msgstr "「{preset}」にする"
 
-#: tools/walk_homecoming.gd:40 tools/walk_opening_drive.gd:1255 ui/system_map.gd:1037
+#: tools/walk_homecoming.gd:44 tools/walk_opening_drive.gd:1255 ui/system_map.gd:1037
 msgid "Build the drive"
 msgstr "ドライブを建造"
 

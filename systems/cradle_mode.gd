@@ -279,6 +279,11 @@ static func read_profile_copy(path: String) -> Dictionary:
 			if ext != "":
 				push_warning("[save] %s could not be used: the profile from %s was loaded" % [path.get_file(), (path + ext).get_file()])
 			return d
+	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:  # no whole copy: one that reads though its checksum is wrong
+		var d := SaveManager.read_dict(path + ext, true) if FileAccess.file_exists(path + ext) else {}
+		if not d.is_empty() and profile_well_formed(d):
+			push_warning("[save] %s is damaged and has no whole copy: loaded as it is" % path.get_file())
+			return d
 	return {}
 
 
