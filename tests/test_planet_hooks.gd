@@ -101,6 +101,7 @@ func test_a_planet_without_hooks_finishes_as_before() -> void:
 
 func test_the_hooks_that_exist_have_the_right_shape() -> void:
 	PlanetHooks.scripts = {}
+	assert_false(PlanetHooks.has("verdance", "finish"), "Verdance keeps its own ending")
 	for id: String in PlanetCfg.ids(true):
 		var s: GDScript = PlanetHooks.script_of(id)
 		if s == null:
