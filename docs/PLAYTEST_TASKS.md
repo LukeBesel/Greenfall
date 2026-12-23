@@ -35,7 +35,7 @@ Use `--no-intro` in every job except 4.
    with a picture.
 
 What changed since your last session: the loading screen no longer freezes for good, the title keeps
-only Continue, Profiles, Settings and Quit, the Museum can be built, robots further away are lighter,
+only Continue, Profiles, Settings and Quit, robots further away are lighter,
 the money shows the grey and blue cube and the red gear, the start picks graphics more carefully, loading is shorter,
 the film draws its shots once behind the loading screen, closing no longer waits for compiling
 shaders, flights cost a few cubes, and the wrecked rocket stays down until it is repaired.
