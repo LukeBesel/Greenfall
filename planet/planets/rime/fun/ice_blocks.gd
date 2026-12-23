@@ -6,7 +6,8 @@ extends "res://planet/planets/rime/fun/piece.gd"
 ## The parts: ice_moment.gd (what a scene is), ice_moments_table.gd and ice_moments_yard.gd (the scenes),
 ## ice_block.gd (the ice, the snow it stands in, what is solid), ice_block_shell.gdshader (its look).
 ## state: {"done": [names], "melt": {name: 0..1}}. found() and total() count them.
-## Dev: --rime-ice-where prints where each one near Lumi stands. --rime-fun=ice_blocks [--rime-ice=NAME] [--rime-ice-melt=0.4 | --rime-ice-go] puts one before Lumi.
+## Dev: --rime-ice-where prints where each one near Lumi stands. --rime-fun=ice_blocks
+## [--rime-ice-there: he goes to its real place] [--rime-ice=NAME] [--rime-ice-melt=0.4 | --rime-ice-go] puts one before Lumi.
 
 const Moment := preload("res://planet/planets/rime/fun/ice_moment.gd")
 const Table := preload("res://planet/planets/rime/fun/ice_moments_table.gd")
@@ -383,6 +384,21 @@ func dev_show() -> void:
 	var what: String = DevHooks.get_s("rime-ice", "breakfast")
 	if not _makers.has(what):
 		print("[rime-ice] one of ", _makers.keys())
+		return
+	if DevHooks.has("rime-ice-there"):  # he goes to where it really stands
+		var site: int = 0
+		for p: Array in PLACES:
+			site = int(p[1]) if p[0] == what else site
+		_spots[what] = _find(what, site)
+		var motor: SphereMotor = lumi().get("sphere_motor") as SphereMotor
+		if _spots[what] is Transform3D and motor != null:
+			var spot: Transform3D = _spots[what]
+			motor.place(lumi() as CharacterBody3D, spot * Vector3(-0.6, 0, _size_of(what).z + 1.0), -spot.basis.z)
+			while not _blocks.has(what) or not (_blocks[what] as Block).visible:
+				await get_tree().process_frame
+			print("[rime-ice] at %s, %s" % [what, spot.origin])
+			if DevHooks.has("rime-ice-go"):
+				_lean_on(what)
 		return
 	if _blocks.has(what):
 		_take_down(what)
