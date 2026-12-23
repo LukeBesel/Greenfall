@@ -428,6 +428,8 @@ func test_late_ground_slows_every_robot_but_never_the_way_to_the_next_planet() -
 	CradleMode.profile = before
 	CradleMode.persist = persist
 	crew._late_frame = -1
+
+
 ## The map counts a planet left behind from its save, the landing counts it from the live crew. The
 ## landing took each robot at its bare rate, so on these planets it paid more than the map had said.
 func test_the_landing_pays_what_the_map_promised(pid: String = use_parameters(OTHERS)) -> void:
