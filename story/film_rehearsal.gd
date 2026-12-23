@@ -71,6 +71,8 @@ func _open_stage() -> void:
 
 
 func _process(_delta: float) -> void:
+	if is_instance_valid(_loader) and _loader.unseen():  # minimized: no picture would be drawn
+		return
 	if _next >= _plan.size():
 		print("[intro] film rehearsed in %d ms (%d pictures)" % [Time.get_ticks_msec() - _t0, _plan.size()])
 		set_process(false)

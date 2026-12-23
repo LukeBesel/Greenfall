@@ -472,7 +472,7 @@ func _process(delta: float) -> void:
 		6:
 			if _scene_changed and get_tree().current_scene != null and _still_building():
 				target = maxf(target, 0.2 + 0.65 * BuildBudget.current.progress())
-			elif _scene_changed and get_tree().current_scene != null:
+			elif _scene_changed and get_tree().current_scene != null and not unseen():
 				BuildBudget.end()
 				_stage = 3
 				_warm_t0 = Time.get_ticks_msec()
@@ -488,7 +488,7 @@ func _process(delta: float) -> void:
 			var min_ok: bool = (Time.get_ticks_msec() - _shown_ms) / 1000.0 >= (0.0 if _headless() else MIN_SHOW_S)
 			var warmed := (_warm == null or _warm.finished()) and _holders.is_empty()
 			_skip_covered_draw(frame_us, warmed)
-			if warmed and min_ok:
+			if warmed and min_ok and not unseen():
 				target = 1.0
 				# No wait for the bar: it runs to its end during the fade.
 				_stage = 4
@@ -612,6 +612,13 @@ func _still_building() -> bool:
 		_build_frames = BuildBudget.current.frames
 		_build_still = 0
 	return true
+
+
+## The window is minimized, so the engine draws nothing: the warm-up would draw no material, and what
+## follows the cover (the opening film) would play to nobody. The world is built meanwhile; the rest
+## waits for the player.
+func unseen() -> bool:
+	return DisplayServer.get_name() != "headless" and DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_MINIMIZED
 
 
 ## Headless runs and screenshot tooling skip the minimum show time.
