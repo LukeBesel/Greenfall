@@ -769,7 +769,7 @@ msgstr "Wend橋を修理"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "橋の西端で{interact}を使おう。"
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4394
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4404
 msgid "Find Parts in trash on the west bank."
 msgstr "西岸のゴミからパーツを探そう。"
 
@@ -801,7 +801,7 @@ msgstr "川の両岸にロケットの部品があるよ。まずはWend川の�
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "橋を渡って、Lumi。ベールはクルーが運んでくれるよ。"
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2654 systems/glim/glim_guide.gd:517
+#: planet/bellford/bellford.gd:360 story/objectives.gd:2664 systems/glim/glim_guide.gd:517
 msgid "Let your crew lift heavy trash or buy Lift Strength II at the workbench."
 msgstr "重いゴミはクルーに任せるか、作業台でリフト力IIを買おう。"
 
@@ -2373,8 +2373,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "北"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4460
-#: story/objectives.gd:4532 story/waypoint_badge.gd:121
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4470
+#: story/objectives.gd:4542 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 
@@ -3214,7 +3214,7 @@ msgstr "作業台"
 msgid "Locker"
 msgstr "ロッカー"
 
-#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1804
+#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1814
 #: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "ボットベイ"
@@ -3312,7 +3312,7 @@ msgstr "新しい研究：%s"
 msgid "New Lumi design: %s"
 msgstr "Lumiの新デザイン：%s"
 
-#: planet/sites/hub_purpose.gd:297 story/objectives.gd:1811 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:297 story/objectives.gd:1821 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "まずヘックスを%d個片づけよう。"
@@ -3467,7 +3467,7 @@ msgstr "ホーム"
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:424 story/objectives.gd:1709
+#: planet/sites/orbit_sites.gd:424 story/objectives.gd:1719
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
@@ -4015,7 +4015,7 @@ msgstr "配分を決めると始まる。"
 msgid "Waiting for cubes and Parts."
 msgstr "キューブとパーツを待っている。"
 
-#: robots/fabricator/bot_fabricator.gd:1057 story/objectives.gd:737
+#: robots/fabricator/bot_fabricator.gd:1057 story/objectives.gd:747
 msgid "Building."
 msgstr "製造中。"
 
@@ -4116,7 +4116,7 @@ msgstr "信号 %d%%"
 msgid "No robots here yet."
 msgstr "ここにはまだロボットがいない。"
 
-#: robots/sphere/command_overlay.gd:147 story/objectives.gd:752 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:147 story/objectives.gd:762 data/objectives.json:objectives[bench2].text
 #: data/planets/anvil/route.json:objectives[anvil_bay].text data/planets/ochre/route.json:objectives[ochre_bay].text
 msgid "Build the Bot Bay"
 msgstr "ボットベイを建てる"
@@ -4534,7 +4534,7 @@ msgstr "パーツ探査機は注文済み。"
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "あと1分で完成。待つあいだも片づけを続けよう。"
 
-#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1685
+#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1695
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%sが完成！ボットベイに戻って出発させよう。"
 
@@ -4783,15 +4783,15 @@ msgstr "Cradle号は軌道上で待機中。五つの星すべてを緑にしよ
 
 #: story/crew_finds.gd:141
 msgid "The crew turned something up."
-msgstr ""
+msgstr "作業班が何か見つけた。"
 
 #: story/crew_finds.gd:142
 msgid "Look for the orange flag, %s of you."
-msgstr ""
+msgstr "オレンジの旗が目印。%sの方向。"
 
 #: story/crew_finds.gd:319
 msgid "%d m %s"
-msgstr ""
+msgstr "%d m、%s"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -5031,11 +5031,11 @@ msgstr "掃除を続けてもいい。クルーはゴミの残る場所へ向か
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr "%sの清掃率は、今のところ%d%%が上限。残りには%sが必要（%s）。今片づけたゴミも、あとで数に入る。"
 
-#: story/goals.gd:113 story/objectives.gd:528
+#: story/goals.gd:113 story/objectives.gd:538
 msgid "Clean Verdance to %d%%"
 msgstr "Verdanceを%d%%まできれいにする"
 
-#: story/goals.gd:113 story/objectives.gd:1434
+#: story/goals.gd:113 story/objectives.gd:1444
 msgid "Clean %d%% of base areas"
 msgstr "基地周辺を%d%%掃除しよう"
 
@@ -5195,386 +5195,386 @@ msgstr "作業台で依頼ボードを作って、受けられる依頼を増や
 msgid "That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
 msgstr "そのゴミに信号塔のパーツがあるよ。帰り道を[glitch]案内す…[/glitch]"
 
-#: story/objectives.gd:416 story/objectives.gd:550 story/objectives.gd:591
-#: story/objectives.gd:632 systems/story_arc.gd:140
+#: story/objectives.gd:416 story/objectives.gd:560 story/objectives.gd:601
+#: story/objectives.gd:642 systems/story_arc.gd:140
 msgid "Fly to %s"
 msgstr "%sへ飛ぶ"
 
-#: story/objectives.gd:417 story/objectives.gd:736 story/objectives.gd:1647
+#: story/objectives.gd:417 story/objectives.gd:746 story/objectives.gd:1657
 #: ui/bench_lists.gd:19 ui/globe_view.gd:327 ui/locker_editors.gd:333
 #: ui/locker_panel.gd:314 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "ロケット"
 
-#: story/objectives.gd:417 story/objectives.gd:564 tools/walk_opening_drive.gd:1218
+#: story/objectives.gd:417 story/objectives.gd:574 tools/walk_opening_drive.gd:1218
 #: ui/rocket_picker.gd:267
 msgid "Other planets"
 msgstr "ほかの惑星"
 
-#: story/objectives.gd:550 story/objectives.gd:815 story/objectives.gd:1745
-#: story/objectives.gd:4243 ui/ark_bridge.gd:184 ui/ark_bridge.gd:297
+#: story/objectives.gd:560 story/objectives.gd:825 story/objectives.gd:1755
+#: story/objectives.gd:4253 ui/ark_bridge.gd:184 ui/ark_bridge.gd:297
 msgid "Back to %s"
 msgstr "%sに戻る"
 
-#: story/objectives.gd:551 systems/glim/glim_guide.gd:148
+#: story/objectives.gd:561 systems/glim/glim_guide.gd:148
 msgid "We could fly to %s and start a crew there."
 msgstr "%sまで飛んで、そこでもクルーを作るのはどう？"
 
-#: story/objectives.gd:595 data/goals.json:goals[home_drive_7].text
+#: story/objectives.gd:605 data/goals.json:goals[home_drive_7].text
 msgid "Build the Homeward rocket"
 msgstr "帰郷ロケットを作る"
 
-#: story/objectives.gd:598 systems/story_arc.gd:139
+#: story/objectives.gd:608 systems/story_arc.gd:139
 msgid "Return to Landing Yard on Verdance"
 msgstr "Verdanceの着陸ヤードに戻る"
 
-#: story/objectives.gd:602 ui/rocket_picker.gd:258 ui/system_map.gd:871
+#: story/objectives.gd:612 ui/rocket_picker.gd:258 ui/system_map.gd:871
 #: ui/system_map.gd:886 data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr "故郷へ飛び立つ"
 
-#: story/objectives.gd:605 data/goals.json:goals[home_last_seed].text
+#: story/objectives.gd:615 data/goals.json:goals[home_last_seed].text
 msgid "Plant the last seed"
 msgstr "最後の種を植える"
 
-#: story/objectives.gd:624
+#: story/objectives.gd:634
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr "目標%d%%：%sをきれいにしよう（いま%d%%）"
 
-#: story/objectives.gd:625 systems/homeward.gd:260
+#: story/objectives.gd:635 systems/homeward.gd:260
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "%sを%d%%まで再生（%d%%）"
 
-#: story/objectives.gd:702 story/objectives.gd:1794
+#: story/objectives.gd:712 story/objectives.gd:1804
 msgid "Wake %s"
 msgstr "%sを目覚めさせよう"
 
-#: story/objectives.gd:718 story/objectives.gd:729
+#: story/objectives.gd:728 story/objectives.gd:739
 msgid "Build a robot at the Bot Bay. Come back to release it."
 msgstr "ボットベイでロボットを作ろう。完成したら戻って送り出そう。"
 
-#: story/objectives.gd:723
+#: story/objectives.gd:733
 msgid "Build the Bot Bay on the marked spot."
 msgstr "印の場所にボットベイを建てよう。"
 
-#: story/objectives.gd:725
+#: story/objectives.gd:735
 msgid "Find Parts in trash to build the Bot Bay."
 msgstr "ゴミの中からパーツを見つけて、ボットベイを建てよう。"
 
-#: story/objectives.gd:727 story/objectives.gd:1013 story/objectives.gd:1762
+#: story/objectives.gd:737 story/objectives.gd:1023 story/objectives.gd:1772
 #: systems/glim/glim_guide.gd:216
 msgid "Carry bales to the scale by the bin for %s."
 msgstr "ゴミ箱のそばのはかりへベールを運んで、%sを稼ごう。"
 
-#: story/objectives.gd:744
+#: story/objectives.gd:754
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "%sに飛んで、作業台で「アップグレード」を開こう。"
 
-#: story/objectives.gd:780 systems/glim/glim_guide.gd:427 systems/glim/glim_guide.gd:744
+#: story/objectives.gd:790 systems/glim/glim_guide.gd:427 systems/glim/glim_guide.gd:744
 #: systems/glim/glim_guide.gd:937
 msgid "Add a Haul Bug here to carry the crew’s bales to the bin."
 msgstr "ここでHaul Bugを作って、クルーのベールをゴミ箱へ運んでもらおう。"
 
-#: story/objectives.gd:787
+#: story/objectives.gd:797
 msgid "Research is running. Help clear the next hex."
 msgstr "研究中だよ。次のヘックスの片づけを手伝おう。"
 
-#: story/objectives.gd:809 ui/objective_card.gd:665 ui/objective_card.gd:881
+#: story/objectives.gd:819 ui/objective_card.gd:665 ui/objective_card.gd:881
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
-#: story/objectives.gd:815 story/objectives.gd:4241
+#: story/objectives.gd:825 story/objectives.gd:4251
 msgid "Go to the rocket on the pad. Home is first on its list."
 msgstr "発射台のロケットへ行こう。リストの一番上がホームだよ。"
 
-#: story/objectives.gd:860 story/vision_tvs.gd:452 tools/walk_visions.gd:61
+#: story/objectives.gd:870 story/vision_tvs.gd:452 tools/walk_visions.gd:61
 msgid "E   Tune in the old TV"
 msgstr "E   古いテレビのチャンネルを合わせる"
 
-#: story/objectives.gd:970
+#: story/objectives.gd:980
 msgid "Perfect! {interact} to pick up. Burn the rest for +%d cubes."
 msgstr "パーフェクト！{interact}で拾おう。残りも燃やせば+%dキューブ。"
 
-#: story/objectives.gd:971
+#: story/objectives.gd:981
 msgid "Pick up with {interact}. Carry the bale to the scale."
 msgstr "{interact}で拾って、ベールをはかりまで運ぼう。"
 
-#: story/objectives.gd:973
+#: story/objectives.gd:983
 msgid "Press {cube} on the check. One Perfect adds %d cubes after %d bales."
 msgstr "チェックで{cube}を押そう。パーフェクト1回で+%dキューブ（ベール%d個の後）。"
 
-#: story/objectives.gd:975
+#: story/objectives.gd:985
 msgid "Perfect! {cube} to bale. Burn one more for +%d cubes."
 msgstr "パーフェクト！{cube}で圧縮。あと1個燃やせば+%dキューブ。"
 
-#: story/objectives.gd:977
+#: story/objectives.gd:987
 msgid "Perfect! {cube} to bale. Burn the rest for +%d cubes."
 msgstr "パーフェクト！{cube}で圧縮。残りも燃やせば+%dキューブ。"
 
-#: story/objectives.gd:994 ui/bench_kit.gd:185 ui/objective_card.gd:670
+#: story/objectives.gd:1004 ui/bench_kit.gd:185 ui/objective_card.gd:670
 #: ui/objective_card.gd:1161 ui/upgrade_card.gd:222
 msgid "need %s"
 msgstr "あと%s"
 
-#: story/objectives.gd:1012 story/objectives.gd:1073 story/objectives.gd:1110
-#: story/objectives.gd:1764 story/objectives.gd:4070 story/survey_route.gd:203
+#: story/objectives.gd:1022 story/objectives.gd:1083 story/objectives.gd:1120
+#: story/objectives.gd:1774 story/objectives.gd:4080 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:217 ui/objective_card.gd:556
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "ゴミ箱のそばのはかりへベールを運んで、キューブを稼ごう。"
 
-#: story/objectives.gd:1025 data/chapters.json:verdance[first_crew].done
+#: story/objectives.gd:1035 data/chapters.json:verdance[first_crew].done
 msgid "Your crew can clean and burn bales without you."
 msgstr "クルーだけでも、掃除してベールを燃やせるよ。"
 
-#: story/objectives.gd:1034 story/objectives.gd:1163 story/objectives.gd:1232
-#: story/objectives.gd:4391 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:1044 story/objectives.gd:1173 story/objectives.gd:1242
+#: story/objectives.gd:4401 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can carry your bales too."
 msgstr "ボットベイで作れるHaul Bugは、Lumiのベールも運んでくれるよ。"
 
-#: story/objectives.gd:1046 story/objectives.gd:1059 story/objectives.gd:1063
+#: story/objectives.gd:1056 story/objectives.gd:1069 story/objectives.gd:1073
 msgid "Carry bales to the scale while your crew cleans."
 msgstr "クルーが掃除している間に、ベールをはかりへ運ぼう。"
 
-#: story/objectives.gd:1048 story/objectives.gd:1114 ui/objective_card.gd:457
+#: story/objectives.gd:1058 story/objectives.gd:1124 ui/objective_card.gd:457
 msgid "Clean new hexes for Parts. Burn bales for cubes."
 msgstr "新しいヘックスを片づけてパーツを、ベールを燃やしてキューブを手に入れよう。"
 
-#: story/objectives.gd:1049 story/objectives.gd:1052 story/objectives.gd:1057
-#: story/objectives.gd:1075 story/objectives.gd:1114 story/objectives.gd:1200
-#: story/objectives.gd:3976 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
+#: story/objectives.gd:1059 story/objectives.gd:1062 story/objectives.gd:1067
+#: story/objectives.gd:1085 story/objectives.gd:1124 story/objectives.gd:1210
+#: story/objectives.gd:3986 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
 #: ui/objective_card.gd:458
 msgid "Clean new hexes for Parts."
 msgstr "新しいヘックスを片づけてパーツを手に入れよう。"
 
-#: story/objectives.gd:1050 story/objectives.gd:1053 tools/audit_fabricator.gd:545
+#: story/objectives.gd:1060 story/objectives.gd:1063 tools/audit_fabricator.gd:545
 #: data/robots.json:types[haulbug].name
 msgid "Haul Bug"
 msgstr "Haul Bug"
 
-#: story/objectives.gd:1067
+#: story/objectives.gd:1077
 msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "ボットベイでもう1台Scoopieを作れるよ。"
 
-#: story/objectives.gd:1076 data/robots.json:types[scoopie].name
+#: story/objectives.gd:1086 data/robots.json:types[scoopie].name
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1112 story/objectives.gd:3974 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1122 story/objectives.gd:3984 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr "金属くずを集めてパーツを手に入れよう。"
 
-#: story/objectives.gd:1112
+#: story/objectives.gd:1122
 msgid "Scoop metal for Parts. Burn bales for cubes."
 msgstr "金属を拾ってパーツを、ベールを燃やしてキューブを手に入れよう。"
 
-#: story/objectives.gd:1144 story/objectives.gd:4382
+#: story/objectives.gd:1154 story/objectives.gd:4392
 msgid "Keep cleaning."
 msgstr "掃除を続けよう。"
 
-#: story/objectives.gd:1153
+#: story/objectives.gd:1163
 msgid "The drive is covered. Help your crew clean the next hex."
 msgstr "ドライブの資金は足りたよ。クルーを手伝って、次のヘックスを片づけよう。"
 
-#: story/objectives.gd:1167 story/objectives.gd:4392
+#: story/objectives.gd:1177 story/objectives.gd:4402
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "%sのボットベイでScoopieを追加しよう。"
 
-#: story/objectives.gd:1175
+#: story/objectives.gd:1185
 msgid "Upgrade every Scoopie to clean faster."
 msgstr "Scoopieを全台強化して掃除を速くしよう。"
 
-#: story/objectives.gd:1175
+#: story/objectives.gd:1185
 msgid "Upgrade every Haul Bug for faster deliveries."
 msgstr "Haul Bugを全台強化して運搬を速くしよう。"
 
-#: story/objectives.gd:1178
+#: story/objectives.gd:1188
 msgid "Press bales at 90–100% full for more cubes."
 msgstr "収納が90～100%のときに圧縮すると、もらえるキューブが増えるよ。"
 
-#: story/objectives.gd:1201 story/survey_route.gd:203
+#: story/objectives.gd:1211 story/survey_route.gd:203
 msgid "Burn full bales to pay for the Orbital drive."
 msgstr "満杯のベールを燃やして、オービタルドライブの資金を貯めよう。"
 
-#: story/objectives.gd:1238
+#: story/objectives.gd:1248
 msgid "Build the Request Board at the workbench to earn cubes."
 msgstr "作業台で依頼ボードを作って、キューブを稼ごう。"
 
-#: story/objectives.gd:1243 systems/glim/glim_guide.gd:776
+#: story/objectives.gd:1253 systems/glim/glim_guide.gd:776
 msgid "Upgrade %s at the workbench while your crew cleans."
 msgstr "クルーが掃除している間に、作業台で「%s」を強化しよう。"
 
-#: story/objectives.gd:1252
+#: story/objectives.gd:1262
 msgid "Keep the drive fund. Earn a little more for Mk II."
 msgstr "ドライブの資金は残そう。Mk II用にもう少し稼ごう。"
 
-#: story/objectives.gd:1563 ui/research_node_card.gd:178 ui/research_panel.gd:202
+#: story/objectives.gd:1573 ui/research_node_card.gd:178 ui/research_panel.gd:202
 msgid "%s left"
 msgstr "残り %s"
 
-#: story/objectives.gd:1682 ui/bench_bots.gd:364
+#: story/objectives.gd:1692 ui/bench_bots.gd:364
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "掃除を続けよう。ロボットが完成したら戻ってきてね。"
 
-#: story/objectives.gd:1684 systems/camp/bot_bay.gd:287 ui/bench_bots.gd:369
+#: story/objectives.gd:1694 systems/camp/bot_bay.gd:287 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "%sを出発させる"
 
-#: story/objectives.gd:1744 story/survey_route.gd:220 story/survey_route.gd:227
+#: story/objectives.gd:1754 story/survey_route.gd:220 story/survey_route.gd:227
 #: systems/glim/glim_guide.gd:719 ui/system_map.gd:944
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "次は%sだよ。ロケットで行き先を選んでね。"
 
-#: story/objectives.gd:1756 story/objectives.gd:1789
+#: story/objectives.gd:1766 story/objectives.gd:1799
 msgid "Save up for %s."
 msgstr "%sのために貯めよう。"
 
-#: story/objectives.gd:1771
+#: story/objectives.gd:1781
 msgid "Clean the hex with the ruined outpost."
 msgstr "廃墟の前哨基地があるヘックスを片づけよう。"
 
-#: story/objectives.gd:1773 data/achievements.json:achievements[outpost_1].desc
+#: story/objectives.gd:1783 data/achievements.json:achievements[outpost_1].desc
 msgid "Repair a ruined outpost."
 msgstr "廃墟の前哨基地を修理しよう。"
 
-#: story/objectives.gd:1774
+#: story/objectives.gd:1784
 msgid "Save up to repair the outpost."
 msgstr "前哨基地の修理に必要な資材を貯めよう。"
 
-#: story/objectives.gd:1776
+#: story/objectives.gd:1786
 msgid "Repair outpost"
 msgstr "前哨基地を修理"
 
-#: story/objectives.gd:1791 ui/objective_card.gd:562 ui/telescope_panel.gd:46
+#: story/objectives.gd:1801 ui/objective_card.gd:562 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "%sを建てる"
 
-#: story/objectives.gd:1802
+#: story/objectives.gd:1812
 msgid "Save up for a robot at this base."
 msgstr "この基地のロボットを作る資材を貯めよう。"
 
-#: story/objectives.gd:1809
+#: story/objectives.gd:1819
 msgid "Clean %d hexes near %s."
 msgstr "ヘックスを%d個きれいにしよう（%sの近く）。"
 
-#: story/objectives.gd:2070
+#: story/objectives.gd:2080
 msgid "Goal complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
-#: story/objectives.gd:2655 story/objectives.gd:4160 story/objectives.gd:4207
+#: story/objectives.gd:2665 story/objectives.gd:4170 story/objectives.gd:4217
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "重すぎる。作業台でリフト力を買おう。"
 
-#: story/objectives.gd:3392
+#: story/objectives.gd:3402
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "風力ポンプに予備の浮上コイルがある。ここの作業はクルーに任せてね。"
 
-#: story/objectives.gd:3487
+#: story/objectives.gd:3497
 msgid "The way on opens at %d%% clean (%d%% now) and chapter %d of the story."
 msgstr "先へ進む道は、きれいな場所が%d%%（今は%d%%）になり、物語が第%d章まで進むと開くよ。"
 
-#: story/objectives.gd:3559
+#: story/objectives.gd:3569
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "ベーラーを取り付けた。収納をいっぱいにして、[%s]を押してベールを作ろう。"
 
-#: story/objectives.gd:3596 story/objectives.gd:4121 tools/walk_opening.gd:1386
+#: story/objectives.gd:3606 story/objectives.gd:4131 tools/walk_opening.gd:1386
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "収納がいっぱい。[%s]を押してベールを作ろう。"
 
-#: story/objectives.gd:3971
+#: story/objectives.gd:3981
 msgid "Scoop metal for Parts while the crew burns bales."
 msgstr "クルーがベールを燃やす間に、金属を拾ってパーツを手に入れよう。"
 
-#: story/objectives.gd:4076
+#: story/objectives.gd:4086
 msgid "Stack another bale or take this one to the scale."
 msgstr "もう1個積むか、このベールをはかりへ運ぼう。"
 
-#: story/objectives.gd:4077 ui/settings_panel.gd:1154
+#: story/objectives.gd:4087 ui/settings_panel.gd:1154
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:4092
+#: story/objectives.gd:4102
 msgid "Build the trash bin first. Its scale takes your bales."
 msgstr "先にゴミ箱を建てよう。ベールはとなりのはかりに載せるよ。"
 
-#: story/objectives.gd:4094
+#: story/objectives.gd:4104
 msgid "Carry your bale onto the outpost scale."
 msgstr "ベールを前哨基地のはかりに載せよう。"
 
-#: story/objectives.gd:4096 tools/walk_travel.gd:492
+#: story/objectives.gd:4106 tools/walk_travel.gd:492
 msgid "Carry your bale to the scale by this base's bin."
 msgstr "ベールを、この基地のゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:4099 story/objectives.gd:4175
+#: story/objectives.gd:4109 story/objectives.gd:4185
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "ベールを%sまで運ぼう。はかりがあるよ。"
 
-#: story/objectives.gd:4100
+#: story/objectives.gd:4110
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "ベールをホームへ運ぼう。はかりは、高く上がる煙の下だよ。"
 
-#: story/objectives.gd:4122
+#: story/objectives.gd:4132
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "収納がいっぱい。ゴミ箱を建てて空にしよう。"
 
-#: story/objectives.gd:4123
+#: story/objectives.gd:4133
 msgid "Your chest is full. Bring it to the bin."
 msgstr "収納がいっぱい。ゴミ箱へ運ぼう。"
 
-#: story/objectives.gd:4159 story/objectives.gd:4193 story/objectives.gd:4206
+#: story/objectives.gd:4169 story/objectives.gd:4203 story/objectives.gd:4216
 msgid "Build the workbench on its marked spot first."
 msgstr "まず印のある場所に作業台を建てよう。"
 
-#: story/objectives.gd:4171
+#: story/objectives.gd:4181
 msgid "Your chest is full. %s has a bin too."
 msgstr "収納がいっぱい。%sにもゴミ箱があるよ。"
 
-#: story/objectives.gd:4179
+#: story/objectives.gd:4189
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "収納がいっぱい。オレンジ色のマーカーをたどって、この基地のゴミ箱へ。"
 
-#: story/objectives.gd:4179
+#: story/objectives.gd:4189
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "収納がいっぱい。ホームへ帰ろう。ゴミ箱は、高く上がる煙の下だよ。"
 
-#: story/objectives.gd:4232 ui/list_detail.gd:1139 ui/objective_card.gd:554
+#: story/objectives.gd:4242 ui/list_detail.gd:1139 ui/objective_card.gd:554
 #: ui/objective_card.gd:958
 msgid "Scoop electronics and metal to find Parts."
 msgstr "電子機器や金属を拾ってパーツを探そう。"
 
-#: story/objectives.gd:4244
+#: story/objectives.gd:4254
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "オレンジ色のマーカーをたどって、煙が高く上がるホームへ帰ろう。"
 
-#: story/objectives.gd:4252
+#: story/objectives.gd:4262
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
-#: story/objectives.gd:4338
+#: story/objectives.gd:4348
 msgid "Fly to Garden Row"
 msgstr "ガーデン通りへ飛ぼう"
 
-#: story/objectives.gd:4339
+#: story/objectives.gd:4349
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "ロケットでガーデン通りへ。風力ポンプに予備の浮上コイルがあるよ。"
 
-#: story/objectives.gd:4349
+#: story/objectives.gd:4359
 msgid "Clean here or fly to %s to wake another base."
 msgstr "ここを掃除するか、%sへ飛んで別の基地を目覚めさせよう。"
 
-#: story/objectives.gd:4482
+#: story/objectives.gd:4492
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "金色の光をたどって%sへ。ほかの光への寄り道は自由だよ。"
 
-#: story/objectives.gd:4521
+#: story/objectives.gd:4531
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "半分まで来たね、Lumi。基地ではクルーがひと荷分燃やしたよ。"
 
-#: story/objectives.gd:4525
+#: story/objectives.gd:4535
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "半分まで来たね、Lumi。まだ声が聞こえるよ。"
 
-#: story/objectives.gd:4531 ui/rocket_picker.gd:189
+#: story/objectives.gd:4541 ui/rocket_picker.gd:189
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -11783,11 +11783,11 @@ msgstr "%d / %d 見つけた"
 
 #: ui/treasure_shelf.gd:111
 msgid "Left behind by others"
-msgstr ""
+msgstr "ほかの人たちの忘れもの"
 
 #: ui/treasure_shelf.gd:120
 msgid "Turned up by the crew"
-msgstr ""
+msgstr "作業班が見つけたもの"
 
 #: ui/treasure_shelf.gd:137
 msgid "Nothing to show yet."
@@ -13821,7 +13821,7 @@ msgstr "サビて、ガチャガチャ、どこにでもある。"
 
 #: data/codex.json:junk.metal.desc
 msgid "Food cans, paint tins and wheel rims. All of it was built to last, and it did. The soup didn't."
-msgstr ""
+msgstr "食べ物の缶、ペンキの缶、車のホイール。どれも長もちするように作られ、そのとおり長もちした。スープは別として。"
 
 #: data/codex.json:junk.plastic.hint
 msgid "Bright colours that never faded."
@@ -13829,19 +13829,19 @@ msgstr "ずっと色あせない、あざやかな色。"
 
 #: data/codex.json:junk.plastic.desc
 msgid "Mostly cleaning bottles. People bought a great many things to keep the place clean, and this is where the bottles went."
-msgstr ""
+msgstr "ほとんどが洗剤のボトル。みんな、まわりをきれいにするために山ほど買った。そのボトルの行き着いた先が、ここ。"
 
 #: data/codex.json:junk.glass.hint
 msgid "Look for bottles and jugs in the trash."
-msgstr ""
+msgstr "ゴミの中のびんや水差しを探そう。"
 
 #: data/codex.json:junk.glass.desc
 msgid "Jugs and wine bottles, a few still corked. Lumi holds each one up to the light before it goes in the chest. It slows the work down a little."
-msgstr ""
+msgstr "水差しとワインのびん。まだ栓がしてあるものも。Lumiは収納にしまう前に、ひとつずつ光にかざす。おかげで仕事は少し遅れる。"
 
 #: data/codex.json:junk.rubber.hint
 msgid "Look for old tyres and boots in the trash."
-msgstr ""
+msgstr "ゴミの中の古いタイヤや長靴を探そう。"
 
 #: data/codex.json:junk.rubber.desc
 msgid "Tyres, boots and one very patient rubber duck. Old tyres hold rainwater, and that breeds mosquitoes. Clearing them helps frogs."
@@ -13849,7 +13849,7 @@ msgstr "タイヤ、長靴、そしてとてもがまん強いゴムのアヒル
 
 #: data/codex.json:junk.electronics.hint
 msgid "The rarest kind of trash. Look for old laptops and TVs."
-msgstr ""
+msgstr "いちばんめずらしいゴミ。古いノートパソコンやテレビを探そう。"
 
 #: data/codex.json:junk.electronics.desc
 msgid "Laptops, radios and televisions with nothing left to say. Inside are useful Parts. Lumi keeps the good ones for new robots."
@@ -13857,11 +13857,11 @@ msgstr "ノートパソコン、ラジオ、もう何も言うことのないテ
 
 #: data/codex.json:junk.paper.hint
 msgid "Cardboard boxes and sacks, all over the place."
-msgstr ""
+msgstr "段ボール箱と袋。そこらじゅうにある。"
 
 #: data/codex.json:junk.paper.desc
 msgid "Cardboard boxes, sacks and old gloves. Some of the boxes still say which room they were packed for."
-msgstr ""
+msgstr "段ボール箱、袋、古い手袋。どの部屋の荷物か、まだ読める箱もある。"
 
 #: data/codex.json:plants.grass.name
 msgid "Meadow Grass"
@@ -13893,7 +13893,7 @@ msgstr "ヒメリュウキンカ"
 
 #: data/codex.json:plants.celandine.hint
 msgid "A small yellow flower. It comes up by itself on clean ground."
-msgstr ""
+msgstr "小さな黄色い花。きれいな地面にひとりでに生える。"
 
 #: data/codex.json:plants.celandine.desc
 msgid "Glossy yellow petals that open in the sun and close when clouds pass. Bees find it before they find anything else."
@@ -13905,7 +13905,7 @@ msgstr "ガザニア"
 
 #: data/codex.json:plants.gazania.hint
 msgid "A striped flower. It comes up by itself on clean ground."
-msgstr ""
+msgstr "しま模様の花。きれいな地面にひとりでに生える。"
 
 #: data/codex.json:plants.gazania.desc
 msgid "A tough little sun-lover with striped petals. It does not mind poor soil. It seems to enjoy proving people wrong."
@@ -13917,11 +13917,11 @@ msgstr "ヘリオフィラ"
 
 #: data/codex.json:plants.heliophila.hint
 msgid "A small blue flower. It comes up by itself on clean ground."
-msgstr ""
+msgstr "小さな青い花。きれいな地面にひとりでに生える。"
 
 #: data/codex.json:plants.heliophila.desc
 msgid "Small blue flowers that turn to follow the sun. There are two suns here, so by evening half of them are facing the wrong way."
-msgstr ""
+msgstr "太陽を追って向きを変える、小さな青い花。ここには太陽がふたつあるので、夕方には半分があさっての方を向いている。"
 
 #: data/codex.json:plants.dandelion.name
 msgid "Dandelion"
@@ -13929,7 +13929,7 @@ msgstr "タンポポ"
 
 #: data/codex.json:plants.dandelion.hint
 msgid "First yellow, then a white puff. It comes up by itself on clean ground."
-msgstr ""
+msgstr "はじめは黄色、やがて白いわた毛。きれいな地面にひとりでに生える。"
 
 #: data/codex.json:plants.dandelion.desc
 msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself."
@@ -13941,7 +13941,7 @@ msgstr "シダ"
 
 #: data/codex.json:plants.fern.hint
 msgid "Rarer than the flowers. Keep cleaning and one will come up."
-msgstr ""
+msgstr "花よりめずらしい。そうじを続ければ、そのうち生えてくる。"
 
 #: data/codex.json:plants.fern.desc
 msgid "Fronds that unroll like slow fireworks. Ferns are very old. They have come back from worse than this."
@@ -13953,7 +13953,7 @@ msgstr "低木"
 
 #: data/codex.json:plants.shrub.hint
 msgid "Rare and slow. Clean a lot of ground, then give it time."
-msgstr ""
+msgstr "めずらしくて、のんびり屋。地面をたくさんきれいにして、あとは待とう。"
 
 #: data/codex.json:plants.shrub.desc
 msgid "A low woody bush. Birds will notice it before you do. Shrubs are how a meadow starts thinking about becoming a wood."
@@ -13969,7 +13969,7 @@ msgstr "研究「丈夫なイラクサ」が必要。"
 
 #: data/codex.json:plants.nettle.desc
 msgid "It stings. Caterpillars eat it anyway and seem pleased. Lumi has no skin and can't see what the fuss is about."
-msgstr ""
+msgstr "さわるとチクチクする。イモムシはかまわず食べて、ごきげんだ。皮ふのないLumiには、何が大変なのかわからない。"
 
 #: data/codex.json:plants.mint.name data/research.json:nodes[wild_mint].name
 msgid "Wild Mint"
@@ -13993,7 +13993,7 @@ msgstr "研究「生け垣」が必要。"
 
 #: data/codex.json:plants.hedge.desc
 msgid "A thick green wall, full of small rustlings. A wren moved into the first one. WREN has asked twice if it can sing."
-msgstr ""
+msgstr "厚い緑の壁。中は小さなカサコソ音でいっぱい。最初の生け垣にはミソサザイが越してきた。歌えるのかと、WRENはもう二度も聞いている。"
 
 #: data/codex.json:plants.pine.name
 msgid "Pine Sapling"
@@ -14013,7 +14013,7 @@ msgstr "クリスタル・アイスプラント"
 
 #: data/codex.json:plants.iceplant.hint data/codex.json:plants.rooibos.hint data/codex.json:plants.ursinia.hint
 msgid "Comes up by itself on clean ground on the dry planets, far from Verdance."
-msgstr ""
+msgstr "Verdanceから遠い、乾いた星のきれいな地面にひとりでに生える。"
 
 #: data/codex.json:plants.iceplant.desc
 msgid "A desert succulent whose leaves are covered in tiny glassy blisters that store water. It glitters at noon and needs almost nothing to drink."
@@ -14041,11 +14041,11 @@ msgstr "ツルニチニチソウ"
 
 #: data/codex.json:plants.periwinkle.hint data/codex.json:plants.frost_moss.hint
 msgid "Comes up by itself on clean ground on the ice planet, far from Verdance."
-msgstr ""
+msgstr "Verdanceから遠い、氷の星のきれいな地面にひとりでに生える。"
 
 #: data/codex.json:plants.periwinkle.desc
 msgid "It keeps its leaves on under the snow and waits. When the snow goes, the violet flowers are already open, as if somebody told them."
-msgstr ""
+msgstr "雪の下でも葉を落とさずに待つ。雪がとけると、すみれ色の花はもう開いている。誰かに教えてもらったみたいに。"
 
 #: data/codex.json:plants.frost_moss.name
 msgid "Frost Moss"
@@ -14053,7 +14053,7 @@ msgstr "フロストモス"
 
 #: data/codex.json:plants.frost_moss.desc
 msgid "A tight green cushion on cold stone. In a good year it grows as wide as a coin. It has never been in a hurry."
-msgstr ""
+msgstr "冷たい石の上の、ぎゅっとつまった緑のクッション。調子のいい年には硬貨くらいまで育つ。急いだことは一度もない。"
 
 #: data/codex.json:plants.reed.name
 msgid "Marsh Reed"
@@ -14061,11 +14061,11 @@ msgstr "湿地のアシ"
 
 #: data/codex.json:plants.reed.hint data/codex.json:plants.marsh_mint.hint
 msgid "Comes up by itself on clean ground by the sea, far from Verdance."
-msgstr ""
+msgstr "Verdanceから遠い、海辺のきれいな地面にひとりでに生える。"
 
 #: data/codex.json:plants.reed.desc
 msgid "Tall reeds that drink up the mud and leave the water clearer. Little birds sit on them and complain about the wind."
-msgstr ""
+msgstr "泥を吸って水を澄ませる、背の高いアシ。小鳥がとまっては、風に文句を言っている。"
 
 #: data/codex.json:plants.marsh_mint.name
 msgid "Marsh Mint"
@@ -14073,7 +14073,7 @@ msgstr "ウォーターミント"
 
 #: data/codex.json:plants.marsh_mint.desc
 msgid "Mint that doesn't mind wet feet. When the tide goes out, the whole shore smells of toothpaste."
-msgstr ""
+msgstr "足がぬれても平気なミント。潮が引くと、岸辺じゅうが歯みがき粉のにおいになる。"
 
 #: data/codex.json:robots.scoopie.hint data/codex.json:robots.haulbug.hint
 msgid "Build one at the Bot Bay."
@@ -14089,7 +14089,7 @@ msgstr "決して文句を言わないフォークカート。置いてあるベ
 
 #: data/codex.json:robots.finder.hint
 msgid "Build one at the Bot Bay. One is all you need."
-msgstr ""
+msgstr "ボットベイで作ろう。1台あれば十分。"
 
 #: data/codex.json:robots.finder.desc
 msgid "Its violet sensor spots useful Parts in the trash. It searches each dirty hex once and leaves the rest for your cleaners."
@@ -14097,7 +14097,7 @@ msgstr "紫のセンサーでゴミの中の使えるパーツを見つける。
 
 #: data/codex.json:robots.seedling.hint
 msgid "Research the Seedling Blueprint, then build one at the Bot Bay."
-msgstr ""
+msgstr "「Seedlingの設計図」を研究して、ボットベイで作ろう。"
 
 #: data/codex.json:robots.seedling.desc
 msgid "A patient planter. It sets sprouts one by one and pats the soil down after each."
@@ -14105,7 +14105,7 @@ msgstr "気長な植え付けロボット。芽を1つずつ植えて、その�
 
 #: data/codex.json:robots.drip.hint
 msgid "Research the Drip Blueprint, then build one at the Bot Bay."
-msgstr ""
+msgstr "「Dripの設計図」を研究して、ボットベイで作ろう。"
 
 #: data/codex.json:robots.drip.desc
 msgid "A small water tank on wheels. It follows the planters and sprays until the flowers open."
@@ -14113,15 +14113,15 @@ msgstr "車輪のついた小さな水タンク。植え付けロボットにつ
 
 #: data/codex.json:robots.multibot.hint
 msgid "Research the Multibot Blueprint, then build one at the Bot Bay."
-msgstr ""
+msgstr "「Multibotの設計図」を研究して、ボットベイで作ろう。"
 
 #: data/codex.json:robots.multibot.desc
 msgid "It can clean, haul, plant or water, whichever you pick. It does none of them quickly. It has never once said that something isn't its job."
-msgstr ""
+msgstr "そうじ、運搬、植え付け、水やり、どれでも頼める。どれも速くはない。「それは自分の仕事じゃない」と言ったことは一度もない。"
 
 #: data/codex.json:robots.skimmer.hint
 msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
-msgstr ""
+msgstr "基地レベル3のころ、WRENが設計図を見つける。そうしたらボットベイで作ろう。"
 
 #: data/codex.json:robots.skimmer.desc
 msgid "A little raft robot with a net on its arm. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."
@@ -14133,7 +14133,7 @@ msgstr "Rimeのボットベイで作ろう。"
 
 #: data/codex.json:robots.frost_plow.desc
 msgid "A low, wide plow on two rubber tracks. Its warm blade thaws trash out of the ice. The ground behind it stays warm for a while, so in the evenings it tends to have company."
-msgstr ""
+msgstr "ゴムのクローラーで進む、低くて幅の広い除雪ロボ。温かい刃で氷の中のゴミをとかし出す。通ったあとの地面はしばらく温かいので、夕方にはたいてい誰かがついてくる。"
 
 #: data/codex.json:robots.sand_sifter.hint
 msgid "Build one at the Bot Bay on Ochre."
@@ -14157,7 +14157,7 @@ msgstr "Anvilのボットベイで作ろう。"
 
 #: data/codex.json:robots.scrap_cutter.desc
 msgid "A heavy robot on tracks with a round saw on its arm. It cuts big scrap down to bale size. You will hear it before you see it."
-msgstr ""
+msgstr "アームに丸のこをつけた、クローラー式の重いロボット。大きなゴミをベールの大きさに切る。姿より先に音が来る。"
 
 #: data/codex.json:shards.back_soon.desc
 msgid "A hand-lettered sign from a bakery. Marta promised to be back soon."
@@ -14185,7 +14185,7 @@ msgstr "避難についての社内連絡。とても丁寧。とても疲れて
 
 #: data/codex.json:shards.voicemail.desc
 msgid "A voicemail from somebody's dad, the night before the shuttle left."
-msgstr ""
+msgstr "シャトルが出る前の晩の、誰かのお父さんの留守番電話。"
 
 #: data/codex.json:shards.poster.desc
 msgid "A faded safety poster. The smiling robot on it is waving."
@@ -14197,11 +14197,11 @@ msgstr "カバーをかけた車"
 
 #: data/codex.json:landmarks.covered_car.hint
 msgid "A car under a tarp, out in the trash between the bases."
-msgstr ""
+msgstr "シートをかぶった車。基地と基地のあいだのゴミの中。"
 
 #: data/codex.json:landmarks.covered_car.desc
 msgid "Somebody tucked the tarp in all the way round, even at the back where nobody would look. You only do that if you're coming back."
-msgstr ""
+msgstr "シートのすそは、ぐるりと全部たくしこんである。誰も見ない後ろ側まで。そこまでするのは、帰ってくるつもりの人だけだ。"
 
 #: data/codex.json:landmarks.concrete_road_barrier.name
 msgid "Road Barrier"
@@ -14209,7 +14209,7 @@ msgstr "道路のバリケード"
 
 #: data/codex.json:landmarks.concrete_road_barrier.hint
 msgid "A grey concrete block, out between the bases."
-msgstr ""
+msgstr "灰色のコンクリートの塊。基地と基地のあいだ。"
 
 #: data/codex.json:landmarks.concrete_road_barrier.desc
 msgid "Once it told traffic where to go. Now moss is slowly telling it where to stay."
@@ -14221,11 +14221,11 @@ msgstr "エアコン"
 
 #: data/codex.json:landmarks.exterior_aircon_unit.hint
 msgid "A metal box with a fan in it, out between the bases."
-msgstr ""
+msgstr "ファンの入った金属の箱。基地と基地のあいだ。"
 
 #: data/codex.json:landmarks.exterior_aircon_unit.desc
 msgid "It cooled one bedroom for eleven summers. The family next door complained about the noise every single one."
-msgstr ""
+msgstr "11回の夏、ひとつの寝室を冷やしつづけた。隣の家族は11回とも、うるさいと文句を言った。"
 
 #: data/codex.json:landmarks.electric_stove.name
 msgid "Abandoned Stove"
@@ -14233,11 +14233,11 @@ msgstr "捨てられたコンロ"
 
 #: data/codex.json:landmarks.electric_stove.hint
 msgid "A whole kitchen stove, standing out in the trash."
-msgstr ""
+msgstr "台所のコンロがまるごと、ゴミの中に立っている。"
 
 #: data/codex.json:landmarks.electric_stove.desc
 msgid "Somebody carried it out of the house, down the street and as far as this. Then they must have remembered it was one bag each on the shuttle."
-msgstr ""
+msgstr "誰かが家から運び出し、通りを下って、ここまで来た。そこで思い出したのだろう。シャトルの荷物は、ひとりかばん1つまで。"
 
 #: data/codex.json:landmarks.Barrel_01.name
 msgid "Old Barrel"
@@ -14245,11 +14245,11 @@ msgstr "古いたる"
 
 #: data/codex.json:landmarks.Barrel_01.hint
 msgid "A rusty drum. There are plenty of them out between the bases."
-msgstr ""
+msgstr "さびたドラム缶。基地と基地のあいだにたくさんある。"
 
 #: data/codex.json:landmarks.Barrel_01.desc
 msgid "Empty now, thankfully. There are dents all round it at the height of a child's foot. It must have made a very good noise."
-msgstr ""
+msgstr "ありがたいことに、今は空っぽ。子どもの足の高さに、ぐるりとへこみがある。きっと、すごくいい音がしたのだ。"
 
 #: data/codex.json:landmarks.metal_trash_can.name
 msgid "Trash Can"
@@ -14257,7 +14257,7 @@ msgstr "ゴミ箱"
 
 #: data/codex.json:landmarks.metal_trash_can.hint
 msgid "A metal trash can, out between the bases, with trash all round it."
-msgstr ""
+msgstr "金属のゴミ箱。基地と基地のあいだで、ゴミに囲まれている。"
 
 #: data/codex.json:landmarks.metal_trash_can.desc
 msgid "The one place trash was supposed to go."
@@ -14269,11 +14269,11 @@ msgstr "プロパンタンク"
 
 #: data/codex.json:landmarks.propane_tank.hint
 msgid "A gas tank, out between the bases. It's empty and safe."
-msgstr ""
+msgstr "ガスのタンク。基地と基地のあいだ。空なので安全。"
 
 #: data/codex.json:landmarks.propane_tank.desc
 msgid "Filled for a barbecue on the Saturday. The shuttles left on the Friday."
-msgstr ""
+msgstr "土曜のバーベキューのために満タンにした。シャトルが出たのは金曜だった。"
 
 #: data/codex.json:landmarks.plastic_monobloc_chair_01.name
 msgid "Plastic Chair"
@@ -14281,11 +14281,11 @@ msgstr "プラスチックの椅子"
 
 #: data/codex.json:landmarks.plastic_monobloc_chair_01.hint
 msgid "A plastic chair, out between the bases."
-msgstr ""
+msgstr "プラスチックの椅子。基地と基地のあいだ。"
 
 #: data/codex.json:landmarks.plastic_monobloc_chair_01.desc
 msgid "There were millions of these, and nobody ever called one their favourite. Somebody scratched a word under the seat of this one: MINE."
-msgstr ""
+msgstr "何百万脚もあったのに、お気に入りだと言う人はいなかった。この椅子の座面の裏には、誰かがひっかいた文字がある。「わたしの」"
 
 #: data/codex.json:landmarks.dead_tree_trunk.name
 msgid "Old Tree Trunk"
@@ -14293,11 +14293,11 @@ msgstr "古い木の幹"
 
 #: data/codex.json:landmarks.dead_tree_trunk.hint
 msgid "A bare old trunk, out between the bases."
-msgstr ""
+msgstr "葉も枝もない古い幹。基地と基地のあいだ。"
 
 #: data/codex.json:landmarks.dead_tree_trunk.desc
 msgid "The tree gave up the year the air went bad. The beetles moved in that autumn, and they have been very happy with it."
-msgstr ""
+msgstr "空気が悪くなった年に、木はあきらめた。その秋に甲虫が越してきて、以来とても気に入っている。"
 
 #: data/codex.json:landmarks.old_drill_press.name
 msgid "Drill Press"
@@ -14305,11 +14305,11 @@ msgstr "ボール盤"
 
 #: data/codex.json:landmarks.old_drill_press.hint data/codex.json:landmarks.old_military_compressor.hint
 msgid "By the old mines, far from Verdance."
-msgstr ""
+msgstr "Verdanceから遠い、古い鉱山のそば。"
 
 #: data/codex.json:landmarks.old_drill_press.desc
 msgid "A workshop drill with no workshop. The walls went, then the roof. The drill was bolted to the floor, so it stayed for the rest of its shift."
-msgstr ""
+msgstr "作業場のない、作業場のボール盤。まず壁が、次に屋根がなくなった。床にボルトで留めてあったので、勤務の終わりまで残った。"
 
 #: data/codex.json:landmarks.old_military_compressor.name
 msgid "Field Compressor"
@@ -14325,7 +14325,7 @@ msgstr "切り株"
 
 #: data/codex.json:landmarks.tree_stump_01.hint
 msgid "A sawn-off tree stump, out between the bases."
-msgstr ""
+msgstr "のこぎりで切られた切り株。基地と基地のあいだ。"
 
 #: data/codex.json:landmarks.tree_stump_01.desc
 msgid "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."
@@ -14337,7 +14337,7 @@ msgstr "打ち上げられたブイ"
 
 #: data/codex.json:landmarks.ocean_buoy.hint data/codex.json:landmarks.wooden_crate_02.hint
 msgid "By the sea, far from Verdance."
-msgstr ""
+msgstr "Verdanceから遠い、海のそば。"
 
 #: data/codex.json:landmarks.ocean_buoy.desc
 msgid "A channel buoy that drifted inland on a storm tide and never found its way back. Its lamp still blinks, once an hour, out of habit."
@@ -14349,7 +14349,7 @@ msgstr "貨物の木箱"
 
 #: data/codex.json:landmarks.wooden_crate_02.desc
 msgid "The label says forty mugs, for the island school. It's empty, so perhaps they got them."
-msgstr ""
+msgstr "ラベルには「マグカップ40個、島の学校行き」。中は空っぽ。ちゃんと届いたのかもしれない。"
 
 #: data/codex.json:landmarks.barrel_03.name
 msgid "Sand-Blasted Drum"
@@ -14357,11 +14357,11 @@ msgstr "砂に磨かれたドラム缶"
 
 #: data/codex.json:landmarks.barrel_03.hint
 msgid "On the dry planets, far from Verdance."
-msgstr ""
+msgstr "Verdanceから遠い、乾いた星。"
 
 #: data/codex.json:landmarks.barrel_03.desc
 msgid "The wind has thrown grit at this drum for three hundred years. The paint is long gone, and it shines like a new spoon."
-msgstr ""
+msgstr "風は三百年間、このドラム缶に砂をぶつけてきた。塗料はとっくに消え、新品のスプーンみたいに光っている。"
 
 #: data/codex.json:landmarks.dead_quiver_trunk.name
 msgid "Dead Quiver Tree"
@@ -14369,7 +14369,7 @@ msgstr "枯れたアロエの木"
 
 #: data/codex.json:landmarks.dead_quiver_trunk.hint
 msgid "Out in the sand, far from Verdance."
-msgstr ""
+msgstr "Verdanceから遠い、砂の中。"
 
 #: data/codex.json:landmarks.dead_quiver_trunk.desc
 msgid "A desert tree that stored water in its trunk until there was none left to store. It still stands, bleached silver, pointing at the sky."
@@ -14381,7 +14381,7 @@ msgstr "砂漠の岩"
 
 #: data/codex.json:landmarks.namaqualand_rocks_01.hint
 msgid "By the old foundries, far from Verdance."
-msgstr ""
+msgstr "Verdanceから遠い、古い鋳造所のそば。"
 
 #: data/codex.json:landmarks.namaqualand_rocks_01.desc
 msgid "Wind-polished stones. Lumi swears one of them looks like WREN's logo. WREN says it does not."
@@ -14393,11 +14393,11 @@ msgstr "ガスボンベ"
 
 #: data/codex.json:landmarks.small_lpg_tank.hint data/codex.json:landmarks.portable_generator.hint
 msgid "Out on the ice, far from Verdance."
-msgstr ""
+msgstr "Verdanceから遠い、氷の上。"
 
 #: data/codex.json:landmarks.small_lpg_tank.desc
 msgid "It ran one small heater in a drillers' hut. Whoever was up first had to light it, so everyone got very good at pretending to be asleep."
-msgstr ""
+msgstr "掘削小屋の小さなストーブの燃料だった。最初に起きた人が火をつける決まりなので、みんな寝たふりがとても上手になった。"
 
 #: data/codex.json:landmarks.portable_generator.name
 msgid "Field Generator"
@@ -14405,7 +14405,7 @@ msgstr "フィールド発電機"
 
 #: data/codex.json:landmarks.portable_generator.desc
 msgid "It kept the lights on in the drill camp. The manual says to switch it off before you leave, and somebody did."
-msgstr ""
+msgstr "掘削キャンプの明かりを守っていた。説明書には「出る前に電源を切ること」とある。誰かが、ちゃんと切っていった。"
 
 #: data/codex.json:landmarks.utility_box_01.name
 msgid "Launch Utility Box"
@@ -14413,7 +14413,7 @@ msgstr "発射場の配電ボックス"
 
 #: data/codex.json:landmarks.utility_box_01.hint
 msgid "A metal box with a door, out between the bases."
-msgstr ""
+msgstr "扉のついた金属の箱。基地と基地のあいだ。"
 
 #: data/codex.json:landmarks.utility_box_01.desc
 msgid "A junction box for the launch field's lights. Someone wrote GOOD LUCK on the door in marker pen, three hundred years ago."
@@ -14425,7 +14425,7 @@ msgstr "防爆バリア"
 
 #: data/codex.json:landmarks.concrete_road_barrier_02.hint
 msgid "An old crowd barrier, out between the bases."
-msgstr ""
+msgstr "古い人よけの柵。基地と基地のあいだ。"
 
 #: data/codex.json:landmarks.concrete_road_barrier_02.desc
 msgid "Barriers that kept the crowd back from the pad. The crowd has been gone a long time. The barriers took their job very seriously."
@@ -14861,7 +14861,7 @@ msgstr "「Cradle号の帰還」のビーコンを灯す。"
 
 #: data/codex.json:homeward.charter.desc
 msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
-msgstr ""
+msgstr "入植者たちは眠りにつき、WRENに一行だけ残した。「五つの星すべてで食べていけるようになったら起こして」。続きがあるかもしれないと、WRENは三百年間、毎朝読み返している。"
 
 #: data/codex.json:homeward.buried_worlds.name
 msgid "The Buried Worlds"
@@ -14869,7 +14869,7 @@ msgstr "埋もれた星々"
 
 #: data/codex.json:homeward.buried_worlds.desc
 msgid "Verdance was never the only one. Miners dug up every world round the two suns: Ochre's sand, Tidewell's seabed, Rime's warm core, most of Anvil. The ore ran out and they left. The trash stayed."
-msgstr ""
+msgstr "Verdanceだけではなかった。採掘者たちは、ふたつの太陽をめぐる星を残らず掘った。Ochreの砂、Tidewellの海底、Rimeの温かい核、Anvilのほとんど。鉱石が尽きると去っていった。ゴミは残った。"
 
 #: data/codex.json:homeward.binary_suns.name
 msgid "Hearth and Ember"
@@ -14889,7 +14889,7 @@ msgstr "すべての世界を再生して、ふるさとへ飛び立つ。"
 
 #: data/codex.json:homeward.homecoming.desc
 msgid "The rocket was built from pieces of all five worlds. On board were one small robot and a tray of seedlings. The Cradle opened its bay. Below decks, somebody woke up and asked what day it was."
-msgstr ""
+msgstr "ロケットは五つの星のかけらで作られた。乗っていたのは小さなロボット1台と、苗のトレイひとつ。Cradle号がベイを開いた。下の階で誰かが目を覚まし、今日は何曜日かと聞いた。"
 
 #: data/codex.json:sightings.first_light.name
 msgid "First Light"
@@ -15405,7 +15405,7 @@ msgstr "ジュークボックスが目を覚まし、働く者たちにオルゴ
 
 #: data/eggs.json:eggs[jukebox].hint
 msgid "It stays silent until you pick up trash right beside it."
-msgstr ""
+msgstr "すぐ横でゴミを拾うまで、黙ったまま。"
 
 #: data/eggs.json:eggs[mural].name
 msgid "The Crew Mural"
@@ -15421,7 +15421,7 @@ msgstr "昔の清掃クルーの壁画。「昼休み後に戻ります」"
 
 #: data/eggs.json:eggs[mural].hint
 msgid "A painted wall in the town round your first base. Just walk up to it."
-msgstr ""
+msgstr "最初の基地のまわりの町にある、絵の描かれた壁。近づくだけでいい。"
 
 #: data/eggs.json:eggs[gnomes].name data/museum.json:exhibits[gnomes].name
 msgid "Gnome Patrol"
@@ -15495,7 +15495,7 @@ msgstr "Lumiは収納の中でコインを見つけた。スイープ・オ・�
 
 #: data/eggs.json:eggs[arcade].hint
 msgid "A coin-op cabinet with a high score to beat. Try the Fairground or Garden Row."
-msgstr ""
+msgstr "ハイスコアに挑めるコイン式ゲーム機。遊園地かガーデン通りを探そう。"
 
 #: data/eggs.json:eggs[lost_cat].prompt
 msgid "E   read the poster"
@@ -15577,7 +15577,7 @@ msgstr "自販機が最後のFIZZを一本出した。「売り切れ」のラ�
 
 #: data/eggs.json:eggs[vending].hint
 msgid "A red drinks machine with one can left. Give it a whack."
-msgstr ""
+msgstr "缶が1本だけ残った赤い自販機。たたいてみよう。"
 
 #: data/eggs.json:eggs[stars].name data/museum.json:exhibits[wren].name
 msgid "WREN's Constellation"
@@ -15617,7 +15617,7 @@ msgstr "「そのままお待ちください。お客さまからのお電話は
 
 #: data/eggs.json:eggs[payphone].hint
 msgid "Listen for a phone ringing at Crane Court. Nobody else is going to answer it."
-msgstr ""
+msgstr "クレーン・コートで電話の音に耳をすまそう。ほかに出る人はいない。"
 
 #: data/eggs.json:eggs[tv].name
 msgid "Still Broadcasting"
@@ -15677,7 +15677,7 @@ msgstr "Lumiは2台の古いロボットのあいだに、小さな花を置い�
 
 #: data/eggs.json:eggs[bench_bots].hint
 msgid "Two old robots on a bench. Try the Fairground or the Bus Depot."
-msgstr ""
+msgstr "ベンチに座る2台の古いロボット。遊園地かバス車庫を探そう。"
 
 #: data/eggs.json:eggs[microwave].name
 msgid "Ding!"
@@ -15697,7 +15697,7 @@ msgstr "中にはポップコーンが一袋。三百年たっても、はじけ
 
 #: data/eggs.json:eggs[microwave].hint
 msgid "Something beeps when you pick up trash near it. Try Signal Heights or Stack Works."
-msgstr ""
+msgstr "近くでゴミを拾うと、何かがピーッと鳴る。シグナル・ハイツか煙突工場を探そう。"
 
 #: data/eggs.json:eggs[wet_floor].name
 msgid "Caution"
@@ -15717,7 +15717,7 @@ msgstr "注意：床がぬれています。Lumiが確かめる。床は乾い�
 
 #: data/eggs.json:eggs[wet_floor].hint
 msgid "A yellow warning sign on ground that is perfectly dry."
-msgstr ""
+msgstr "すっかり乾いた地面に立つ、黄色い注意の看板。"
 
 #: data/eggs.json:eggs[camera].name
 msgid "Being Watched"
@@ -15733,7 +15733,7 @@ msgstr "古いカメラはずっとLumiを追っていた。Lumiが手をふる�
 
 #: data/eggs.json:eggs[camera].hint
 msgid "An old street camera. Stand near it for five seconds and let it look."
-msgstr ""
+msgstr "古い街頭カメラ。そばに5秒立って、見せてあげよう。"
 
 #: data/eggs.json:eggs[tyre_tower].name
 msgid "Tyre Tower"
@@ -15753,7 +15753,7 @@ msgstr "タイヤの塔がぐらりとゆれて、もちこたえた。てっぺ
 
 #: data/eggs.json:eggs[tyre_tower].hint
 msgid "At the Fairground: a tall stack that really should have fallen over."
-msgstr ""
+msgstr "遊園地：とっくに倒れているはずの、高い積み重ね。"
 
 #: data/eggs.json:eggs[odd_sock].name
 msgid "The Odd Sock"
@@ -15765,7 +15765,7 @@ msgstr "E   靴下を外す"
 
 #: data/eggs.json:eggs[odd_sock].hint
 msgid "At the Bus Depot: a washing line with exactly one thing on it."
-msgstr ""
+msgstr "バス車庫：ちょうど1つだけ何かが干してある物干しロープ。"
 
 #: data/eggs.json:eggs[odd_sock].lore
 msgid "A clothesline with exactly one sock on it. The laundromat's lost-and-found book lists 4,112 single socks. This is number 4,113."
@@ -15785,7 +15785,7 @@ msgstr "E   プレートを磨く"
 
 #: data/eggs.json:eggs[gold_cube].hint
 msgid "Something golden on a pedestal. Try the Fairground, Signal Heights or Stack Works."
-msgstr ""
+msgstr "台座の上の金色の何か。遊園地、シグナル・ハイツ、煙突工場を探そう。"
 
 #: data/eggs.json:eggs[gold_cube].lore
 msgid "A pedestal with one perfect golden cube and a plaque: EMPLOYEE OF THE MONTH. The cleanup crews voted for it every month. It never once complained."
@@ -15805,7 +15805,7 @@ msgstr "E   天気予報を聞く"
 
 #: data/eggs.json:eggs[weatherman].hint
 msgid "At Tank Hill: a little robot on a pole, sure about tomorrow."
-msgstr ""
+msgstr "タンクの丘：ポールの上の小さなロボット。明日のことなら自信満々。"
 
 #: data/eggs.json:eggs[weatherman].lore
 msgid "A weather-station robot on a pole. It has given a forecast every morning for three hundred years, and it has been wrong every time, with total confidence."
@@ -15825,7 +15825,7 @@ msgstr "E   ジャガイモをなでる"
 
 #: data/eggs.json:eggs[potato].hint
 msgid "A crate marked SHOW ENTRY, with something big inside. Try Gantry Works or Stack Works."
-msgstr ""
+msgstr "「品評会 出品」と書かれた木箱。中身は大きい。ガントリー工場か煙突工場を探そう。"
 
 #: data/eggs.json:eggs[potato].lore
 msgid "A potato the size of a beanbag in a crate marked SHOW ENTRY. The county fair was the day after everything stopped, so nobody ever judged it."
@@ -15845,7 +15845,7 @@ msgstr "E   ラジオを合わせる"
 
 #: data/eggs.json:eggs[night_shift].hint
 msgid "At Crane Court: an old radio aimed at the moon. It only hears anything after dark."
-msgstr ""
+msgstr "クレーン・コート：月に向けた古いラジオ。何か聞こえるのは暗くなってから。"
 
 #: data/eggs.json:eggs[night_shift].lore
 msgid "A shortwave radio on a crate, its antenna aimed at the moon. On clear nights it picks up a faint crew working somewhere very far up: 'Section nine, swept. Moving on.'"
@@ -15865,7 +15865,7 @@ msgstr "E   メモを読む"
 
 #: data/eggs.json:eggs[builders_notes].hint
 msgid "A folding desk with a clipboard on it. Try Signal Heights or Crane Court."
-msgstr ""
+msgstr "クリップボードがのった折りたたみ机。シグナル・ハイツかクレーン・コートを探そう。"
 
 #: data/eggs.json:eggs[builders_notes].lore
 msgid "A folding desk and a clipboard of notes signed 'the builders'. They seem to have put this whole world together, and they left a few notes on how it went."
@@ -15919,7 +15919,7 @@ msgstr "E   手をふる"
 
 #: data/eggs.json:eggs[scarecrow].hint
 msgid "Arms open, guarding a field of trash. Try the Fairground or the Bus Depot."
-msgstr ""
+msgstr "腕を広げて、ゴミの畑を守っている。遊園地かバス車庫を探そう。"
 
 #: data/eggs.json:eggs[scarecrow].lore
 msgid "A farm robot in a straw hat and an old coat, arms out, guarding a field of trash. No crows have come in three hundred years."
@@ -15939,7 +15939,7 @@ msgstr "E   網をほどく"
 
 #: data/eggs.json:eggs[fishing_net].hint
 msgid "An old net hung out to dry, still holding a catch. Try Garden Row or Gantry Works."
-msgstr ""
+msgstr "干したままの古い網。獲物がまだ入っている。ガーデン通りかガントリー工場を探そう。"
 
 #: data/eggs.json:eggs[fishing_net].lore
 msgid "A fishing net strung between two posts, a buoy still tangled in it. The fishers hung their nets out to dry on the day the boats stopped."
@@ -15959,7 +15959,7 @@ msgstr "E   フロントガラスを確認する"
 
 #: data/eggs.json:eggs[parking].hint
 msgid "A car that stayed far too long. Try Garden Row or Gantry Works, and check the windscreen."
-msgstr ""
+msgstr "長く停めすぎた車。ガーデン通りかガントリー工場を探して、フロントガラスを見てみよう。"
 
 #: data/eggs.json:eggs[parking].lore
 msgid "A car sunk to its doors in sand with a ticket under the wiper. Someone fined it for every day it stayed. The fine is now bigger than the planet's economy."
@@ -15975,7 +15975,7 @@ msgstr "道しるべのケルン"
 
 #: data/eggs.json:eggs[cairn].hint
 msgid "A stack of flat stones. Try the Fairground or Stack Works, and walk right up to it."
-msgstr ""
+msgstr "平たい石の山。遊園地か煙突工場を探して、すぐそばまで行こう。"
 
 #: data/eggs.json:eggs[cairn].lore
 msgid "A stack of flat stones marking a hiking trail long since gone. Every hiker added one stone on the way past. Lumi adds one too."
@@ -15995,7 +15995,7 @@ msgstr "E   たき火に火をつける"
 
 #: data/eggs.json:eggs[campfire].hint
 msgid "A ring of stones, two stools and a cold kettle. Try Garden Row or Gantry Works."
-msgstr ""
+msgstr "石の輪、丸椅子ふたつ、冷えたやかん。ガーデン通りかガントリー工場を探そう。"
 
 #: data/eggs.json:eggs[campfire].lore
 msgid "A ring of stones, two folding stools and a dented kettle: somebody's last camping trip before the Settlers left. The ashes are three hundred years cold."
@@ -16011,7 +16011,7 @@ msgstr "5分で戻ります"
 
 #: data/eggs.json:eggs[back_in_five].hint
 msgid "A workshop drill with no workshop, and a sign. Try Garden Row or Signal Heights."
-msgstr ""
+msgstr "作業場のない作業場のボール盤と、札が1枚。ガーデン通りかシグナル・ハイツを探そう。"
 
 #: data/eggs.json:eggs[back_in_five].lore
 msgid "A drill press alone in a field with a hand-written sign: BACK IN 5 MINUTES. The workshop around it blew away long ago. The sign stayed."
@@ -16055,7 +16055,7 @@ msgstr "中にロボットが入った雪だるま。それとも、雪だるま
 
 #: data/eggs.json:eggs[snow_bot].lore
 msgid "Every winter the lake crew built a snowman round a dead loader robot, for luck. This one has stood for three hundred winters. The scarf is new-ish."
-msgstr ""
+msgstr "湖の作業班は毎年冬、動かなくなった荷役ロボットに雪をかぶせて雪だるまにした。縁起かつぎだ。これは三百回の冬を越えてきた。マフラーは、わりと新しい。"
 
 #: data/eggs.json:eggs[snow_bot].toast
 msgid "Lumi straightens the snowbot's scarf. Its old lamp eyes flicker once, as if to say thanks."
@@ -16075,7 +16075,7 @@ msgstr "洪水が、封をした何かを残していった。地面をきれい
 
 #: data/eggs.json:eggs[bottle_message].lore
 msgid "A green bottle, corked and waxed, left by someone who stayed while the water came up."
-msgstr ""
+msgstr "コルクとろうで封をした緑のびん。水が上がってくるあいだも残った誰かが置いていった。"
 
 #: data/eggs.json:eggs[bottle_message].toast
 msgid "A message in a bottle, still dry inside."
@@ -16109,11 +16109,11 @@ msgstr "おかえりなさい"
 
 #: data/eggs.json:eggs[welcome_home].hint
 msgid "At Stack Works: a painted banner on two poles. The spelling took them a while."
-msgstr ""
+msgstr "煙突工場：2本の柱に張った手描きの横断幕。つづりには少し手こずったらしい。"
 
 #: data/eggs.json:eggs[welcome_home].lore
 msgid "A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better."
-msgstr ""
+msgstr "古い着陸場のそばの、手描きの横断幕。箱舟が降りてくるときにきれいに見えるよう、地上クルーのロボットが毎年春に塗り直した。つづりも上達した。"
 
 #: data/eggs.json:eggs[welcome_home].toast
 msgid "WELCOME HOME, CRADLE. Someone has crossed out the earlier spellings very neatly."
@@ -16129,7 +16129,7 @@ msgstr "E   クロスワードを読む"
 
 #: data/eggs.json:eggs[crossword].hint
 msgid "A folded newspaper and a pen, left on a crate. Try Gantry Works or Stack Works."
-msgstr ""
+msgstr "木箱の上に、たたんだ新聞とペン。ガントリー工場か煙突工場を探そう。"
 
 #: data/eggs.json:eggs[crossword].lore
 msgid "The last edition of the morning paper, folded open at the crossword. Every clue is filled in except one."
@@ -16175,7 +16175,7 @@ msgstr "けんけんぱ"
 
 #: data/eggs.json:eggs[hopscotch].hint
 msgid "Chalk squares on the pavement, still faintly there. Try Garden Row or Signal Heights."
-msgstr ""
+msgstr "歩道にうっすら残る、チョークの四角。ガーデン通りかシグナル・ハイツを探そう。"
 
 #: data/eggs.json:eggs[hopscotch].lore
 msgid "A chalk hopscotch grid, drawn so many times on the same spot that it soaked into the stone. A pebble still sits on square seven."
@@ -16195,11 +16195,11 @@ msgstr "E   風船をほどく"
 
 #: data/eggs.json:eggs[balloon].hint
 msgid "At Crane Court: something red, tied to a post and still holding its breath."
-msgstr ""
+msgstr "クレーン・コート：柱に結ばれた赤いもの。まだ息を止めている。"
 
 #: data/eggs.json:eggs[balloon].lore
 msgid "A red balloon tied to a sign post. It should have gone flat centuries ago. Nobody has told it."
-msgstr ""
+msgstr "標識の柱に結ばれた赤い風船。何百年も前にしぼんでいるはずだが、誰もそれを教えていない。"
 
 #: data/eggs.json:eggs[balloon].toast
 msgid "Lumi unties the balloon. It drifts up, slowly, toward where the Cradle would be."
@@ -16215,7 +16215,7 @@ msgstr "E   郵便を見る"
 
 #: data/eggs.json:eggs[mailbox].hint
 msgid "At Stack Works: a mailbox so full the flap won't shut."
-msgstr ""
+msgstr "煙突工場：いっぱいすぎて、ふたが閉まらない郵便受け。"
 
 #: data/eggs.json:eggs[mailbox].lore
 msgid "A street mailbox stuffed with letters that never went out. The post stopped the week the town left for the Cradle."
@@ -16259,7 +16259,7 @@ msgstr "しんぼう強い木"
 
 #: data/eggs.json:eggs[bonsai].hint
 msgid "One very small tree on a wooden stand. Try Garden Row or Tank Hill."
-msgstr ""
+msgstr "木の台にのった、とても小さな木が1本。ガーデン通りかタンクの丘を探そう。"
 
 #: data/eggs.json:eggs[bonsai].lore
 msgid "A bonsai on a little stand, three hundred years old and about thirty centimetres tall. A care robot watered it until its battery ran out; the rain did the rest."
@@ -16279,7 +16279,7 @@ msgstr "E   アンテナを回す"
 
 #: data/eggs.json:eggs[listening_dish].hint
 msgid "A small dish aimed at the sky, still listening. Try Signal Heights or Gantry Works."
-msgstr ""
+msgstr "空に向いた小さなアンテナ。まだ耳をすましている。シグナル・ハイツかガントリー工場を探そう。"
 
 #: data/eggs.json:eggs[listening_dish].lore
 msgid "A homemade satellite dish on a tripod, pointed at the sky. A note taped to it says 'KEEP LISTENING. THEY SAID THEY'D CALL.'"
@@ -16341,7 +16341,7 @@ msgstr "新しい世界で：ふるさとの何かがLumiのポッドから落�
 
 #: data/eggs.json:eggs[heirloom_tin].lore
 msgid "A seed tin from Verdance. Lumi packed it with soil from the first garden before leaving, and it came open on landing. Something is already growing in it."
-msgstr ""
+msgstr "Verdanceの種の缶。出発前にLumiが最初の庭の土を詰め、着陸のときにふたが開いた。中ではもう何か育っている。"
 
 #: data/eggs.json:eggs[heirloom_tin].toast
 msgid "Lumi's tin of Verdance soil. A little bit of home, already spilled on new ground."
@@ -16513,7 +16513,7 @@ msgstr "種のペンダント"
 
 #: data/events.json:trinkets[seed_locket].desc
 msgid "A locket with a seed where the photo should be. It's a tomato. Somebody must have been very fond of it."
-msgstr ""
+msgstr "写真の場所に種が入ったロケットペンダント。トマトの種だ。よほど好きだったにちがいない。"
 
 #: data/events.json:trinkets[snow_globe].name data/songs.json:songs[snow_globe].title data/planets/rime/finds.json:finds[ri_snow_globe].name
 msgid "Snow Globe"
@@ -16521,7 +16521,7 @@ msgstr "スノードーム"
 
 #: data/events.json:trinkets[snow_globe].desc
 msgid "A tiny city under glass. It has snowed in there for three hundred years and the streets are still clean."
-msgstr ""
+msgstr "ガラスの中の小さな街。三百年間雪が降りつづけているのに、通りは今もきれいだ。"
 
 #: data/events.json:trinkets[crate_stencil].name
 msgid "Cradle Crate Stencil"
@@ -16537,7 +16537,7 @@ msgstr "金のボルト"
 
 #: data/events.json:trinkets[golden_bolt].desc
 msgid "Rolled out of a capsule, still warm. Lumi has tried it in every hole on the base. It fits the workbench, but the workbench already has one."
-msgstr ""
+msgstr "カプセルから転がり出た。まだ温かい。Lumiは基地じゅうの穴で試した。作業台にぴったりだったが、そこにはもう1本ある。"
 
 #: data/events.json:trinkets[glow_shard].name
 msgid "Glow Glass"
@@ -16553,7 +16553,7 @@ msgstr "はじめての雨のびん"
 
 #: data/events.json:trinkets[rain_jar].desc
 msgid "Rain from the first shower in years, with the lid screwed on tight. One very small leaf got in too, and is doing laps."
-msgstr ""
+msgstr "何年ぶりかの雨を入れて、ふたをきつく閉めた。小さな葉っぱも1枚まぎれこんで、ぐるぐる泳いでいる。"
 
 #: data/events.json:trinkets[paper_boat].name
 msgid "Paper Boat"
@@ -16561,7 +16561,7 @@ msgstr "紙の舟"
 
 #: data/events.json:trinkets[paper_boat].desc
 msgid "Folded from an old bus timetable. It sailed one whole puddle and arrived on time."
-msgstr ""
+msgstr "古いバスの時刻表で折った舟。水たまりをまるごとひとつ渡り、定刻に着いた。"
 
 #: data/events.json:trinkets[lucky_spanner].name
 msgid "Lucky Spanner"
@@ -16617,7 +16617,7 @@ msgstr "写真：ビロードウサギ"
 
 #: data/events.json:trinkets[photo_velvet_hare].desc
 msgid "It wouldn't sit still. This is the best of nine photos, and most of it is ear."
-msgstr ""
+msgstr "じっとしてくれなかった。9枚のうちのベストショットで、ほとんど耳。"
 
 #: data/events.json:trinkets[crumb_bag].name
 msgid "Crumb Bag"
@@ -16633,7 +16633,7 @@ msgstr "写真：ノラネコ"
 
 #: data/events.json:trinkets[pic_cat].desc
 msgid "She fell asleep on a warm engine. Nobody has dared to move it since."
-msgstr ""
+msgstr "温かいエンジンの上で寝てしまった。以来、誰も動かす勇気がない。"
 
 #: data/events.json:trinkets[pic_pigeon].name
 msgid "Photo: Pigeon"
@@ -16641,7 +16641,7 @@ msgstr "写真：ハト"
 
 #: data/events.json:trinkets[pic_pigeon].desc
 msgid "It wanted to know if the camera was a crumb. It checked twice."
-msgstr ""
+msgstr "カメラがパンくずかどうか知りたかったらしい。二度確かめた。"
 
 #: data/events.json:trinkets[pic_sparrow].name
 msgid "Photo: Sparrow"
@@ -16649,7 +16649,7 @@ msgstr "写真：スズメ"
 
 #: data/events.json:trinkets[pic_sparrow].desc
 msgid "Two sparrows and one kerb. Both of them were there first."
-msgstr ""
+msgstr "スズメが2羽、縁石がひとつ。どちらも先に来ていた。"
 
 #: data/events.json:trinkets[pic_rat].name
 msgid "Photo: Rat"
@@ -16657,7 +16657,7 @@ msgstr "写真：ネズミ"
 
 #: data/events.json:trinkets[pic_rat].desc
 msgid "It looked out to see who was knocking, then went on packing."
-msgstr ""
+msgstr "誰のノックか顔を出して確かめ、また荷造りに戻った。"
 
 #: data/events.json:trinkets[pic_rabbit].name
 msgid "Photo: Rabbit"
@@ -16665,7 +16665,7 @@ msgstr "写真：ウサギ"
 
 #: data/events.json:trinkets[pic_rabbit].desc
 msgid "The daisy was meant to be in front. The rabbit ate most of it."
-msgstr ""
+msgstr "手前にデイジーが写るはずだった。ほとんどウサギが食べた。"
 
 #: data/events.json:trinkets[pic_deer].name
 msgid "Photo: Roe Deer"
@@ -16673,7 +16673,7 @@ msgstr "写真：ノロジカ"
 
 #: data/events.json:trinkets[pic_deer].desc
 msgid "It looked up once, decided Lumi was a bush, and went on eating."
-msgstr ""
+msgstr "一度だけ顔を上げ、Lumiを茂みだと決めて、また食べはじめた。"
 
 #: data/events.json:trinkets[pic_fox].name
 msgid "Photo: Red Fox"
@@ -16681,7 +16681,7 @@ msgstr "写真：アカギツネ"
 
 #: data/events.json:trinkets[pic_fox].desc
 msgid "Lumi took one step closer, so it took one step back and sat down again."
-msgstr ""
+msgstr "Lumiが一歩近づくと、一歩下がって、また座った。"
 
 #: data/events.json:trinkets[pic_bee].name
 msgid "Photo: Honeybee"
@@ -16689,7 +16689,7 @@ msgstr "写真：ミツバチ"
 
 #: data/events.json:trinkets[pic_bee].desc
 msgid "In the other eleven photos it had already left."
-msgstr ""
+msgstr "ほかの11枚では、もういなかった。"
 
 #: data/events.json:trinkets[pic_songbird].name
 msgid "Photo: Robin"
@@ -16697,7 +16697,7 @@ msgstr "写真：コマドリ"
 
 #: data/events.json:trinkets[pic_songbird].desc
 msgid "It sang right through the photo, so Lumi stayed for the second verse."
-msgstr ""
+msgstr "撮っているあいだも歌いつづけた。Lumiは二番まで聞いていった。"
 
 #: data/events.json:trinkets[pic_firefly].name
 msgid "Photo: Firefly"
@@ -16705,7 +16705,7 @@ msgstr "写真：ホタル"
 
 #: data/events.json:trinkets[pic_firefly].desc
 msgid "It came out nearly black, with five green dots. Lumi kept it."
-msgstr ""
+msgstr "ほぼ真っ黒で、緑の点が5つ。Lumiは取っておいた。"
 
 #: data/events.json:trinkets[pic_fish].name
 msgid "Photo: Lake Fish"
@@ -16713,7 +16713,7 @@ msgstr "写真：湖の魚"
 
 #: data/events.json:trinkets[pic_fish].desc
 msgid "One came to look at the lens. The others had seen a lens before."
-msgstr ""
+msgstr "1匹がレンズを見に来た。ほかの魚は、レンズなら前に見たことがあった。"
 
 #: data/events.json:trinkets[pic_duck].name
 msgid "Photo: Mallard"
@@ -16721,7 +16721,7 @@ msgstr "写真：マガモ"
 
 #: data/events.json:trinkets[pic_duck].desc
 msgid "One was busy. The other one had a complaint about the camera."
-msgstr ""
+msgstr "1羽は忙しかった。もう1羽はカメラに苦情があった。"
 
 #: data/events.json:trinkets[pic_frog].name
 msgid "Photo: Green Frog"
@@ -16729,7 +16729,7 @@ msgstr "写真：アオガエル"
 
 #: data/events.json:trinkets[pic_frog].desc
 msgid "Lumi wanted one more photo. The frog did not. Plop."
-msgstr ""
+msgstr "Lumiはもう1枚撮りたかった。カエルはちがった。ぽちゃん。"
 
 #: data/events.json:trinkets[pic_lizard].name
 msgid "Photo: Sand Lizard"
@@ -16737,7 +16737,7 @@ msgstr "写真：スナトカゲ"
 
 #: data/events.json:trinkets[pic_lizard].desc
 msgid "Then Lumi's shadow touched the rock, and it was only a photo of a rock."
-msgstr ""
+msgstr "このあとLumiの影が岩にかかり、ただの岩の写真になった。"
 
 #: data/events.json:trinkets[pic_fennec].name
 msgid "Photo: Fennec Fox"
@@ -16745,7 +16745,7 @@ msgstr "写真：フェネック"
 
 #: data/events.json:trinkets[pic_fennec].desc
 msgid "It heard the camera click before Lumi had pressed anything."
-msgstr ""
+msgstr "Lumiがまだ何も押さないうちに、シャッターの音を聞きつけた。"
 
 #: data/events.json:trinkets[pic_seal].name
 msgid "Photo: Harbour Seal"
@@ -16753,7 +16753,7 @@ msgstr "写真：ゼニガタアザラシ"
 
 #: data/events.json:trinkets[pic_seal].desc
 msgid "Lumi waited an hour for it to do something. This is it doing something."
-msgstr ""
+msgstr "何かするのをLumiは1時間待った。これが、何かしているところ。"
 
 #: data/events.json:trinkets[pic_gull].name
 msgid "Photo: Herring Gull"
@@ -16761,7 +16761,7 @@ msgstr "写真：セグロカモメ"
 
 #: data/events.json:trinkets[pic_gull].desc
 msgid "It flew over twice to see if the camera was food."
-msgstr ""
+msgstr "カメラが食べ物かどうか、二度飛んできて確かめた。"
 
 #: data/events.json:trinkets[pic_arctic_fox].name
 msgid "Photo: Arctic Fox"
@@ -16769,7 +16769,7 @@ msgstr "写真：ホッキョクギツネ"
 
 #: data/events.json:trinkets[pic_arctic_fox].desc
 msgid "It snowed all morning. Without the nose, Lumi would have missed it."
-msgstr ""
+msgstr "朝からずっと雪だった。鼻がなければ、Lumiは見落としていた。"
 
 #: data/events.json:trinkets[pic_heron].name
 msgid "Photo: Grey Heron"
@@ -16777,7 +16777,7 @@ msgstr "写真：アオサギ"
 
 #: data/events.json:trinkets[pic_heron].desc
 msgid "It stood still for forty minutes and moved when Lumi blinked."
-msgstr ""
+msgstr "40分じっと立っていて、Lumiがまばたきした瞬間に動いた。"
 
 #: data/events.json:trinkets[pic_turtle].name
 msgid "Photo: Pond Turtle"
@@ -16785,7 +16785,7 @@ msgstr "写真：イシガメ"
 
 #: data/events.json:trinkets[pic_turtle].desc
 msgid "It came up, looked at Lumi and swam on down the street."
-msgstr ""
+msgstr "浮かんできてLumiを見ると、そのまま通りを泳いでいった。"
 
 #: data/events.json:trinkets[pic_crane].name
 msgid "Photo: Cradle Crane"
@@ -16793,7 +16793,7 @@ msgstr "写真：Cradleヅル"
 
 #: data/events.json:trinkets[pic_crane].desc
 msgid "Three of the first flock. Lumi waved, and felt silly, and waved again."
-msgstr ""
+msgstr "最初の群れの3羽。Lumiは手をふり、照れくさくなって、もう一度ふった。"
 
 #: data/events.json:trinkets[pic_glasswing].name
 msgid "Photo: Glasswing"
@@ -16801,7 +16801,7 @@ msgstr "写真：ガラスツバサ"
 
 #: data/events.json:trinkets[pic_glasswing].desc
 msgid "Lumi held the camera up to the sun. There were two of them, as always."
-msgstr ""
+msgstr "Lumiはカメラを太陽に向けた。いつもどおり、2羽いた。"
 
 #: data/events.json:trinkets[pic_mossback].name
 msgid "Photo: Mossback"
@@ -16809,7 +16809,7 @@ msgstr "写真：コケセナカ"
 
 #: data/events.json:trinkets[pic_mossback].desc
 msgid "Lumi came too close and the big one tucked in. The little one forgot to."
-msgstr ""
+msgstr "Lumiが近づきすぎて、大きいほうは引っこんだ。小さいほうは忘れていた。"
 
 #: data/events.json:trinkets[pic_skipper].name
 msgid "Photo: Sand Skipper"
@@ -16817,7 +16817,7 @@ msgstr "写真：スナハシリ"
 
 #: data/events.json:trinkets[pic_skipper].desc
 msgid "It ran out of six photos and stopped dead for this one."
-msgstr ""
+msgstr "6枚からは走って消え、この1枚でぴたりと止まった。"
 
 #: data/events.json:trinkets[pic_driftbell].name
 msgid "Photo: Driftbell"
@@ -16825,7 +16825,7 @@ msgstr "写真：ウキガネ"
 
 #: data/events.json:trinkets[pic_driftbell].desc
 msgid "A whole crowd of them went by over Lumi's head, without a sound."
-msgstr ""
+msgstr "大きな群れが、Lumiの頭の上を音もなく通りすぎた。"
 
 #: data/events.json:trinkets[pic_longback].name
 msgid "Photo: Longback"
@@ -16833,7 +16833,7 @@ msgstr "写真：ナガセナカ"
 
 #: data/events.json:trinkets[pic_longback].desc
 msgid "One slow breath, two flukes, and then flat water. Lumi stayed until dark."
-msgstr ""
+msgstr "ゆっくりとひと息、尾びれがふたつ、そして静かな水面。Lumiは暗くなるまでいた。"
 
 #: data/events.json:trinkets[maker_badge].name
 msgid "Settler's Badge"
@@ -16849,7 +16849,7 @@ msgstr "シグナルクリスタル"
 
 #: data/events.json:trinkets[signal_crystal].desc
 msgid "It was pinging when it came out of the capsule and it hasn't stopped. WREN pinged back once. Now they do it every evening."
-msgstr ""
+msgstr "カプセルから出たときからピン、ピンと鳴りつづけている。WRENが一度返事をした。今では毎晩のことだ。"
 
 #: data/events.json:trinkets[streak_medal].name
 msgid "Streak Medal"
@@ -16857,7 +16857,7 @@ msgstr "コンボメダル"
 
 #: data/events.json:trinkets[streak_medal].desc
 msgid "For picking up trash so long without a stop that the counter ran out of numbers. The ribbon is a strip of old curtain."
-msgstr ""
+msgstr "休まずゴミを拾いつづけ、カウンターの数字が足りなくなった記念。リボンは古いカーテンの切れはし。"
 
 #: data/events.json:trinkets[lumi_lens_cap].name
 msgid "Lumi's First Lens Cap"
@@ -16881,7 +16881,7 @@ msgstr "真ちゅうの鈴"
 
 #: data/events.json:trinkets[lumi_tread_charm].desc
 msgid "Lumi Level 30. A little brass bell. The pigeons can hear Lumi coming now, and they still don't move."
-msgstr ""
+msgstr "Lumiレベル30。小さな真ちゅうの鈴。これでハトにもLumiが来るのが聞こえる。それでも、どかない。"
 
 #: data/events.json:trinkets[lumi_star_chart].name
 msgid "Pocket Star Chart"
@@ -18984,35 +18984,35 @@ msgstr "Anvilを再生する。"
 
 #: data/museum.json:exhibits[things_ochre].name
 msgid "Left Behind on Ochre"
-msgstr ""
+msgstr "Ochreの忘れもの"
 
 #: data/museum.json:exhibits[things_ochre].hint
 msgid "Every later base on Ochre hides something its people left. Clean the ground around it."
-msgstr ""
+msgstr "Ochreのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
 
 #: data/museum.json:exhibits[things_tidewell].name
 msgid "Left Behind on Tidewell"
-msgstr ""
+msgstr "Tidewellの忘れもの"
 
 #: data/museum.json:exhibits[things_tidewell].hint
 msgid "Every later base on Tidewell hides something its people left. Clean the ground around it."
-msgstr ""
+msgstr "Tidewellのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
 
 #: data/museum.json:exhibits[things_rime].name
 msgid "Left Behind on Rime"
-msgstr ""
+msgstr "Rimeの忘れもの"
 
 #: data/museum.json:exhibits[things_rime].hint
 msgid "Every later base on Rime hides something its people left. Clean the ground around it."
-msgstr ""
+msgstr "Rimeのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
 
 #: data/museum.json:exhibits[things_anvil].name
 msgid "Left Behind on Anvil"
-msgstr ""
+msgstr "Anvilの忘れもの"
 
 #: data/museum.json:exhibits[things_anvil].hint
 msgid "Every later base on Anvil hides something its people left. Clean the ground around it."
-msgstr ""
+msgstr "Anvilのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
 
 #: data/objectives.json:wren_brief.lines
 msgid "Your light’s on aboard the Cradle. I want you home when the children wake, Lumi."
@@ -24504,7 +24504,7 @@ msgstr "核融合コアで、ベール1個から最大数のキューブを作�
 
 #: data/treasures.json:planets.verdance.owner
 msgid "Nell Hollis"
-msgstr ""
+msgstr "ネル・ホリス"
 
 #: data/treasures.json:planets.verdance.set.title
 msgid "To whoever finds my things"
@@ -24602,7 +24602,7 @@ msgstr "煙突工場のどこか、ゴミの下。"
 
 #: data/treasures.json:planets.ochre.owner
 msgid "Sam Okafor"
-msgstr ""
+msgstr "サム・オカフォー"
 
 #: data/treasures.json:planets.ochre.set.title
 msgid "Last shift"
@@ -24664,7 +24664,7 @@ msgstr "泉の段々畑、ゴミの下。"
 
 #: data/treasures.json:planets.tidewell.owner
 msgid "Ruth Penhale"
-msgstr ""
+msgstr "ルース・ペンヘイル"
 
 #: data/treasures.json:planets.tidewell.set.title
 msgid "Leave the radio on"
@@ -24730,7 +24730,7 @@ msgstr "Tidewellの3つ目の基地、ゴミの下。"
 
 #: data/treasures.json:planets.rime.owner
 msgid "Tomas Berg"
-msgstr ""
+msgstr "トマス・ベルグ"
 
 #: data/treasures.json:planets.rime.set.title
 msgid "Where the heat went"
@@ -24792,7 +24792,7 @@ msgstr "第九掘削塔のどこか、ゴミの下。"
 
 #: data/treasures.json:planets.anvil.owner
 msgid "Edwin Marsh"
-msgstr ""
+msgstr "エドウィン・マーシュ"
 
 #: data/treasures.json:planets.anvil.set.title
 msgid "To whoever cleans up"
@@ -27107,275 +27107,275 @@ msgstr "最後のヘックスがきれいになったら、最後の炉の火を
 
 #: data/planets/anvil/treasures.json:treasures[flat_spoon].owner
 msgid "A wagon greaser, Tipple Junction"
-msgstr ""
+msgstr "荷下ろし分岐駅の貨車の油さし係"
 
 #: data/planets/anvil/treasures.json:treasures[flat_spoon].name
 msgid "Flat Spoon"
-msgstr ""
+msgstr "ぺたんこのスプーン"
 
 #: data/planets/anvil/treasures.json:treasures[flat_spoon].note
 msgid "I left it on the rail to see what the ore train would do. Soup takes me all day now."
-msgstr ""
+msgstr "鉱石列車が何をするか見たくて、線路に置いた。おかげでスープに一日かかる。"
 
 #: data/planets/anvil/treasures.json:treasures[flat_spoon].hint
 msgid "Under the trash at Tipple Junction."
-msgstr ""
+msgstr "荷下ろし分岐駅、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[winch_bell].owner
 msgid "The winchman, Slagback Quarry"
-msgstr ""
+msgstr "鉱さいの採石場の巻き上げ係"
 
 #: data/planets/anvil/treasures.json:treasures[winch_bell].name
 msgid "Winch Bell"
-msgstr ""
+msgstr "巻き上げの鐘"
 
 #: data/planets/anvil/treasures.json:treasures[winch_bell].note
 msgid "One ring is stop. Two is up, three is down. Four is lunch, and nobody ever got four wrong."
-msgstr ""
+msgstr "1回は止まれ。2回は上げ、3回は下げ。4回は昼めし。4回を聞きまちがえたやつはいない。"
 
 #: data/planets/anvil/treasures.json:treasures[winch_bell].hint
 msgid "Under the trash at Slagback Quarry."
-msgstr ""
+msgstr "鉱さいの採石場、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[basin_line].owner
 msgid "A pump hand, Stillwater Towers"
-msgstr ""
+msgstr "静水の塔のポンプ係"
 
 #: data/planets/anvil/treasures.json:treasures[basin_line].name
 msgid "Fishing Line"
-msgstr ""
+msgstr "釣り糸"
 
 #: data/planets/anvil/treasures.json:treasures[basin_line].note
 msgid "I fished basin two for nine years. There were never any fish in it. I knew that."
-msgstr ""
+msgstr "2番の水槽で9年釣りをした。魚は一匹もいなかった。知ってたよ。"
 
 #: data/planets/anvil/treasures.json:treasures[basin_line].hint
 msgid "Under the trash at Stillwater Towers."
-msgstr ""
+msgstr "静水の塔、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[depth_stick].owner
 msgid "A bargeman, Barge Cut"
-msgstr ""
+msgstr "はしけの運河の船頭"
 
 #: data/planets/anvil/treasures.json:treasures[depth_stick].name
 msgid "Depth Stick"
-msgstr ""
+msgstr "水深棒"
 
 #: data/planets/anvil/treasures.json:treasures[depth_stick].note
 msgid "Monday, up to the red. Tuesday, up to the string. Wednesday I got it wet myself, so there was something to write."
-msgstr ""
+msgstr "月曜、赤い印まで。火曜、ひもの所まで。水曜は自分でぬらした。書くことがほしくて。"
 
 #: data/planets/anvil/treasures.json:treasures[depth_stick].hint
 msgid "Under the trash at Barge Cut."
-msgstr ""
+msgstr "はしけの運河、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[wheel_tooth].owner
 msgid "A digger driver, Bucket Bend"
-msgstr ""
+msgstr "バケットの曲がり角の掘削機の運転手"
 
 #: data/planets/anvil/treasures.json:treasures[wheel_tooth].name
 msgid "Wheel Tooth"
-msgstr ""
+msgstr "大車輪の歯"
 
 #: data/planets/anvil/treasures.json:treasures[wheel_tooth].note
 msgid "The big wheel lost a tooth, so I put it under my pillow. No coin. I did get a stiff neck."
-msgstr ""
+msgstr "でかい車輪の歯が抜けたので、枕の下に入れて寝た。コインはなし。首は寝ちがえた。"
 
 #: data/planets/anvil/treasures.json:treasures[wheel_tooth].hint
 msgid "Under the trash at Bucket Bend."
-msgstr ""
+msgstr "バケットの曲がり角、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].owner
 msgid "A funnel keeper, Raincatch"
-msgstr ""
+msgstr "雨集めの池のじょうご番"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].name
 msgid "Upside-Down Umbrella"
-msgstr ""
+msgstr "さかさまの傘"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].note
 msgid "First rain in two years. Everyone ran out with a pan. This was all I had."
-msgstr ""
+msgstr "2年ぶりの雨。みんな鍋を持って飛び出した。うちにはこれしかなかった。"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].hint
 msgid "Under the trash at Raincatch."
-msgstr ""
+msgstr "雨集めの池、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[wrong_teapot].owner
 msgid "A potter, Kiln Street"
-msgstr ""
+msgstr "窯通りの陶工"
 
 #: data/planets/anvil/treasures.json:treasures[wrong_teapot].name
 msgid "First Teapot"
-msgstr ""
+msgstr "最初のティーポット"
 
 #: data/planets/anvil/treasures.json:treasures[wrong_teapot].note
 msgid "My first one. I put the spout under the handle. It pours well, mostly on me."
-msgstr ""
+msgstr "初めての作品。注ぎ口を取っ手の下につけてしまった。よく出ます。おもに私のほうへ。"
 
 #: data/planets/anvil/treasures.json:treasures[wrong_teapot].hint
 msgid "Under the trash at Kiln Street."
-msgstr ""
+msgstr "窯通り、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[wheel_chock].owner
 msgid "A brakeman, Switchback Yard"
-msgstr ""
+msgstr "折り返し操車場のブレーキ係"
 
 #: data/planets/anvil/treasures.json:treasures[wheel_chock].name
 msgid "Wheel Chock"
-msgstr ""
+msgstr "車輪止め"
 
 #: data/planets/anvil/treasures.json:treasures[wheel_chock].note
 msgid "This goes under the top wagon. If you're holding it, please look up the hill."
-msgstr ""
+msgstr "いちばん上の貨車の下に置くもの。これを手に持っている人は、坂の上を見てください。"
 
 #: data/planets/anvil/treasures.json:treasures[wheel_chock].hint
 msgid "Under the trash at Switchback Yard."
-msgstr ""
+msgstr "折り返し操車場、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[egg_shovel].owner
 msgid "An engine stoker, Roundhouse End"
-msgstr ""
+msgstr "扇形車庫の終着駅のかまたき"
 
 #: data/planets/anvil/treasures.json:treasures[egg_shovel].name
 msgid "Breakfast Shovel"
-msgstr ""
+msgstr "朝食用シャベル"
 
 #: data/planets/anvil/treasures.json:treasures[egg_shovel].note
 msgid "Two eggs, ten seconds in the firebox. The marks never came off. I never tried very hard."
-msgstr ""
+msgstr "卵2個、火室で10秒。焼きあとはとうとう落ちなかった。落とす気もあまりなかった。"
 
 #: data/planets/anvil/treasures.json:treasures[egg_shovel].hint
 msgid "Under the trash at Roundhouse End."
-msgstr ""
+msgstr "扇形車庫の終着駅、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[slag_mirror].owner
 msgid "A slag breaker, Blackglass Cut"
-msgstr ""
+msgstr "黒ガラスの切り通しの鉱さい割り"
 
 #: data/planets/anvil/treasures.json:treasures[slag_mirror].name
 msgid "Slag Mirror"
-msgstr ""
+msgstr "鉱さいの鏡"
 
 #: data/planets/anvil/treasures.json:treasures[slag_mirror].note
 msgid "It took all winter to polish. Then I saw my face and went to find some soap."
-msgstr ""
+msgstr "磨くのにひと冬かかった。それから自分の顔を見て、石けんを探しに行った。"
 
 #: data/planets/anvil/treasures.json:treasures[slag_mirror].hint
 msgid "Under the trash at Blackglass Cut."
-msgstr ""
+msgstr "黒ガラスの切り通し、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[pipe_nest].owner
 msgid "A pipe fitter, Pipe Orchard"
-msgstr ""
+msgstr "パイプの果樹園の配管工"
 
 #: data/planets/anvil/treasures.json:treasures[pipe_nest].name
 msgid "Pipe With a Nest"
-msgstr ""
+msgstr "巣のあるパイプ"
 
 #: data/planets/anvil/treasures.json:treasures[pipe_nest].note
 msgid "I told the foreman this valve was rusted shut. It opened fine once they had flown."
-msgstr ""
+msgstr "このバルブはさびて動かないと監督に言った。ひなが巣立ったら、すんなり開いた。"
 
 #: data/planets/anvil/treasures.json:treasures[pipe_nest].hint
 msgid "Under the trash at Pipe Orchard."
-msgstr ""
+msgstr "パイプの果樹園、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[tin_phone].owner
 msgid "Two stack hands, Twin Flues"
-msgstr ""
+msgstr "双子の煙突の煙突番ふたり"
 
 #: data/planets/anvil/treasures.json:treasures[tin_phone].name
 msgid "Tin Telephone"
-msgstr ""
+msgstr "缶の糸電話"
 
 #: data/planets/anvil/treasures.json:treasures[tin_phone].note
 msgid "One tin for each chimney. The bridge fell, and we still had lunch together every day."
-msgstr ""
+msgstr "煙突1本に缶ひとつ。橋が落ちても、昼めしは毎日いっしょに食べた。"
 
 #: data/planets/anvil/treasures.json:treasures[tin_phone].hint
 msgid "Under the trash at Twin Flues."
-msgstr ""
+msgstr "双子の煙突、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[steel_bow].owner
 msgid "A mill hand, Ribbon Mill"
-msgstr ""
+msgstr "帯鋼の圧延所の工員"
 
 #: data/planets/anvil/treasures.json:treasures[steel_bow].name
 msgid "Steel Bow"
-msgstr ""
+msgstr "鋼のリボン"
 
 #: data/planets/anvil/treasures.json:treasures[steel_bow].note
 msgid "I tied it for Ana's birthday. It took two pairs of pliers. She needed the same two to open it."
-msgstr ""
+msgstr "アナの誕生日に結んだ。ペンチが2本いった。ほどくのにも、同じ2本がいった。"
 
 #: data/planets/anvil/treasures.json:treasures[steel_bow].hint
 msgid "Under the trash at Ribbon Mill."
-msgstr ""
+msgstr "帯鋼の圧延所、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].owner
 msgid "A steeplejack, Tallstack"
-msgstr ""
+msgstr "大煙突の煙突職人"
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].name
 msgid "Plumb Bob"
-msgstr ""
+msgstr "下げ振り"
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].note
 msgid "I let go of it at the top. The stack is straight. The foreman's roof has a hole."
-msgstr ""
+msgstr "てっぺんで手を離した。煙突はまっすぐ。監督の家の屋根には穴。"
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].hint
 msgid "Under the trash at Tallstack."
-msgstr ""
+msgstr "大煙突、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[last_match].owner
 msgid "A neighbour, Lantern Court"
-msgstr ""
+msgstr "灯りの広場のご近所さん"
 
 #: data/planets/anvil/treasures.json:treasures[last_match].name
 msgid "Last Match"
-msgstr ""
+msgstr "最後のマッチ"
 
 #: data/planets/anvil/treasures.json:treasures[last_match].note
 msgid "All the lanterns are up. I have one match, so I'm waiting for a night with no wind."
-msgstr ""
+msgstr "ランタンは全部つるしました。マッチは1本。だから、風のない夜を待っています。"
 
 #: data/planets/anvil/treasures.json:treasures[last_match].hint
 msgid "Under the trash at Lantern Court."
-msgstr ""
+msgstr "灯りの広場、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[no_hands_clock].owner
 msgid "The night foreman, The Pour"
-msgstr ""
+msgstr "出湯口の夜勤の監督"
 
 #: data/planets/anvil/treasures.json:treasures[no_hands_clock].name
 msgid "Clock With No Hands"
-msgstr ""
+msgstr "針のない時計"
 
 #: data/planets/anvil/treasures.json:treasures[no_hands_clock].note
 msgid "The furnace never stops, so I took the hands off. Now it is always nearly lunch."
-msgstr ""
+msgstr "炉は止まらないから、針を外した。これでいつでも、もうすぐ昼めし。"
 
 #: data/planets/anvil/treasures.json:treasures[no_hands_clock].hint
 msgid "Under the trash at The Pour."
-msgstr ""
+msgstr "出湯口、ゴミの下。"
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].owner
 msgid "A smelter hand, Old Smelt"
-msgstr ""
+msgstr "旧製錬所の工員"
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].name
 msgid "Hard Hat"
-msgstr ""
+msgstr "ヘルメット"
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].note
 msgid "The roof came down on a Sunday. My hat was at work. I was in bed."
-msgstr ""
+msgstr "屋根が落ちたのは日曜だった。ヘルメットは職場に、おれは布団にいた。"
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].hint
 msgid "Under the trash at Old Smelt."
-msgstr ""
+msgstr "旧製錬所、ゴミの下。"
 
 #: data/planets/anvil/visions.json:visions[anvil_meadow].name
 msgid "The red meadows"
@@ -28411,83 +28411,83 @@ msgstr "最後の地面だ。片づけば泉があふれ出し、採掘場を流
 
 #: data/planets/ochre/treasures.json:treasures[peach_windmill].owner
 msgid "The pump minder"
-msgstr ""
+msgstr "ポンプの番人"
 
 #: data/planets/ochre/treasures.json:treasures[peach_windmill].name
 msgid "Peach Tin Windmill"
-msgstr ""
+msgstr "桃缶の風車"
 
 #: data/planets/ochre/treasures.json:treasures[peach_windmill].note
 msgid "Made from two tins of peaches. If it ever stops turning, wake me up."
-msgstr ""
+msgstr "桃の缶詰ふたつで作った。もし止まったら、起こしてくれ。"
 
 #: data/planets/ochre/treasures.json:treasures[peach_windmill].hint
 msgid "Under the trash at Bench Cut."
-msgstr ""
+msgstr "ベンチカット、ゴミの下。"
 
 #: data/planets/ochre/treasures.json:treasures[mirror_egg].owner
 msgid "The mirror polisher"
-msgstr ""
+msgstr "鏡磨き"
 
 #: data/planets/ochre/treasures.json:treasures[mirror_egg].name
 msgid "Mirror-Fried Egg"
-msgstr ""
+msgstr "鏡で焼いた目玉焼き"
 
 #: data/planets/ochre/treasures.json:treasures[mirror_egg].note
 msgid "Mirror nineteen fries an egg in nine seconds. Ten is too many."
-msgstr ""
+msgstr "19番の鏡なら、目玉焼きは9秒。10秒だと焼きすぎ。"
 
 #: data/planets/ochre/treasures.json:treasures[mirror_egg].hint
 msgid "Under the trash at Mirror Field."
-msgstr ""
+msgstr "鏡の原、ゴミの下。"
 
 #: data/planets/ochre/treasures.json:treasures[order_bell].owner
 msgid "The truck stop's cook"
-msgstr ""
+msgstr "トラック休憩所の料理人"
 
 #: data/planets/ochre/treasures.json:treasures[order_bell].name
 msgid "Order Bell"
-msgstr ""
+msgstr "注文のベル"
 
 #: data/planets/ochre/treasures.json:treasures[order_bell].note
 msgid "One ding means food's up. The truck outside always flashed his lights. He never ate a thing."
-msgstr ""
+msgstr "チン、で料理のできあがり。外のトラックはいつもライトで返事をした。一度も食べなかったけどね。"
 
 #: data/planets/ochre/treasures.json:treasures[order_bell].hint
 msgid "Under the trash at Truck Stop OH-7."
-msgstr ""
+msgstr "トラック休憩所OH-7、ゴミの下。"
 
 #: data/planets/ochre/treasures.json:treasures[furnace_clogs].owner
 msgid "A furnace hand"
-msgstr ""
+msgstr "炉の作業員"
 
 #: data/planets/ochre/treasures.json:treasures[furnace_clogs].name
 msgid "Furnace Clogs"
-msgstr ""
+msgstr "炉の木靴"
 
 #: data/planets/ochre/treasures.json:treasures[furnace_clogs].note
 msgid "The floor melted our boots, so we wore wood. You could hear the whole shift walking home."
-msgstr ""
+msgstr "床で長靴がとけるので、木をはいた。帰り道は、班のみんなの足音がよく響いた。"
 
 #: data/planets/ochre/treasures.json:treasures[furnace_clogs].hint
 msgid "Under the trash at Slag Dunes."
-msgstr ""
+msgstr "鉱さいの砂丘、ゴミの下。"
 
 #: data/planets/ochre/treasures.json:treasures[rain_gauge].owner
 msgid "The surveyor"
-msgstr ""
+msgstr "測量士"
 
 #: data/planets/ochre/treasures.json:treasures[rain_gauge].name
 msgid "Rain Gauge"
-msgstr ""
+msgstr "雨量計"
 
 #: data/planets/ochre/treasures.json:treasures[rain_gauge].note
 msgid "Eleven years of nothing, then four drops. I drew a line so they'd believe me."
-msgstr ""
+msgstr "11年間ゼロ、それから4滴。信じてもらえるように線を引いた。"
 
 #: data/planets/ochre/treasures.json:treasures[rain_gauge].hint
 msgid "Under the trash at Sun-Glass Flats."
-msgstr ""
+msgstr "太陽ガラスの平原、ゴミの下。"
 
 #: data/planets/ochre/visions.json:visions[ochre_river].name
 msgid "The river"
@@ -29987,211 +29987,211 @@ msgstr "Rimeを50%に"
 
 #: data/planets/rime/treasures.json:treasures[bite_bell].owner
 msgid "The fisher, Lantern Lake"
-msgstr ""
+msgstr "ランタン湖の釣り人"
 
 #: data/planets/rime/treasures.json:treasures[bite_bell].name
 msgid "Fishing Bell"
-msgstr ""
+msgstr "釣りの鈴"
 
 #: data/planets/rime/treasures.json:treasures[bite_bell].note
 msgid "If the bell rings, it's a fish. It has rung once, and that was me sitting on the rod."
-msgstr ""
+msgstr "鈴が鳴ったら魚です。鳴ったのは一度だけ。私が竿に座ったときでした。"
 
 #: data/planets/rime/treasures.json:treasures[bite_bell].hint
 msgid "Under the trash at Lantern Lake."
-msgstr ""
+msgstr "ランタン湖、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].owner
 msgid "The night melter, Melt Works"
-msgstr ""
+msgstr "融氷工場の夜番"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].name
 msgid "Ice Tongs in Sleeves"
-msgstr ""
+msgstr "そでつきの氷ばさみ"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].note
 msgid "The ice is cold and the tongs are colder. I had some wool left over."
-msgstr ""
+msgstr "氷は冷たい。氷ばさみはもっと冷たい。毛糸が少し余っていたので。"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].hint
 msgid "Under the trash at Melt Works."
-msgstr ""
+msgstr "融氷工場、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[warm_drill_bit].owner
 msgid "The drill crew, The Borehole"
-msgstr ""
+msgstr "ボーリング坑の掘削班"
 
 #: data/planets/rime/treasures.json:treasures[warm_drill_bit].name
 msgid "The Last Drill Bit"
-msgstr ""
+msgstr "最後のドリル刃"
 
 #: data/planets/rime/treasures.json:treasures[warm_drill_bit].note
 msgid "It came up warm from the bottom. We passed it round like a cup of tea."
-msgstr ""
+msgstr "底から温かいまま上がってきた。お茶みたいに、みんなで回して手を温めた。"
 
 #: data/planets/rime/treasures.json:treasures[warm_drill_bit].hint
 msgid "Under the trash at The Borehole."
-msgstr ""
+msgstr "ボーリング坑、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].owner
 msgid "The keeper, Glasshouse Ridge"
-msgstr ""
+msgstr "温室の尾根の温室番"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].name
 msgid "Coat Hanger"
-msgstr ""
+msgstr "ハンガー"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].note
 msgid "My coat is out with the seedlings. This is keeping its place."
-msgstr ""
+msgstr "私のコートは苗といっしょに外出中。これは席取りです。"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].hint
 msgid "Under the trash at Glasshouse Ridge."
-msgstr ""
+msgstr "温室の尾根、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[cold_recorder].owner
 msgid "The observer, Weather Hut"
-msgstr ""
+msgstr "気象観測小屋の観測員"
 
 #: data/planets/rime/treasures.json:treasures[cold_recorder].name
 msgid "Cold Recorder"
-msgstr ""
+msgstr "寒さの記録計"
 
 #: data/planets/rime/treasures.json:treasures[cold_recorder].note
 msgid "The line went off the bottom of the chart. I've taped on more paper."
-msgstr ""
+msgstr "線がグラフの下にはみ出しました。紙をつぎ足しておきました。"
 
 #: data/planets/rime/treasures.json:treasures[cold_recorder].hint
 msgid "Under the trash at Weather Hut."
-msgstr ""
+msgstr "気象観測小屋、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[stuck_saw].owner
 msgid "The channel crew, Ferry Cut"
-msgstr ""
+msgstr "渡し船の水路の水路班"
 
 #: data/planets/rime/treasures.json:treasures[stuck_saw].name
 msgid "Ice Saw"
-msgstr ""
+msgstr "氷のこぎり"
 
 #: data/planets/rime/treasures.json:treasures[stuck_saw].note
 msgid "I left it in the cut while I had my lunch. The lake kept it."
-msgstr ""
+msgstr "昼めしのあいだ、切り口に差しておいた。湖が返してくれない。"
 
 #: data/planets/rime/treasures.json:treasures[stuck_saw].hint
 msgid "Under the trash at Ferry Cut."
-msgstr ""
+msgstr "渡し船の水路、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[pipe_toast_rack].owner
 msgid "A pipe fitter, Pipe Bend"
-msgstr ""
+msgstr "配管の曲がり角の配管工"
 
 #: data/planets/rime/treasures.json:treasures[pipe_toast_rack].name
 msgid "Pipe Toast Rack"
-msgstr ""
+msgstr "パイプのトースト立て"
 
 #: data/planets/rime/treasures.json:treasures[pipe_toast_rack].note
 msgid "Stood on the big pipe, it made toast by six. Every year it took a bit longer."
-msgstr ""
+msgstr "太い管にのせれば、6時にはトーストができた。毎年、少しずつ遅くなった。"
 
 #: data/planets/rime/treasures.json:treasures[pipe_toast_rack].hint
 msgid "Under the trash at Pipe Bend."
-msgstr ""
+msgstr "配管の曲がり角、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[memo_spike].owner
 msgid "The operator, Relay Ridge"
-msgstr ""
+msgstr "中継所の尾根の通信士"
 
 #: data/planets/rime/treasures.json:treasures[memo_spike].name
 msgid "Memo Spike"
-msgstr ""
+msgstr "伝票刺し"
 
 #: data/planets/rime/treasures.json:treasures[memo_spike].note
 msgid "Nine hundred memos from head office. This one flew the furthest."
-msgstr ""
+msgstr "本社からの連絡、900枚。いちばん遠くまで飛んだのはこれ。"
 
 #: data/planets/rime/treasures.json:treasures[memo_spike].hint
 msgid "Under the trash at Relay Ridge."
-msgstr ""
+msgstr "中継所の尾根、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[engine_bottle].owner
 msgid "The mechanic, Snowcat Depot"
-msgstr ""
+msgstr "雪上車の車庫の整備士"
 
 #: data/planets/rime/treasures.json:treasures[engine_bottle].name
 msgid "Engine's Hot Water Bottle"
-msgstr ""
+msgstr "エンジンの湯たんぽ"
 
 #: data/planets/rime/treasures.json:treasures[engine_bottle].note
 msgid "She won't start if she gets cold in the night. She has the bottle and I have two hats."
-msgstr ""
+msgstr "夜に冷えると、この子は動いてくれない。この子には湯たんぽ、私には帽子ふたつ。"
 
 #: data/planets/rime/treasures.json:treasures[engine_bottle].hint
 msgid "Under the trash at Snowcat Depot."
-msgstr ""
+msgstr "雪上車の車庫、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[saved_peaches].owner
 msgid "The storekeeper, Cold Store"
-msgstr ""
+msgstr "冷蔵倉庫の倉庫番"
 
 #: data/planets/rime/treasures.json:treasures[saved_peaches].name
 msgid "Tin of Peaches"
-msgstr ""
+msgstr "桃の缶詰"
 
 #: data/planets/rime/treasures.json:treasures[saved_peaches].note
 msgid "I was saving these for a special day. There was always going to be a better one."
-msgstr ""
+msgstr "特別な日のために取っておいた。いつも、もっといい日が来る気がして。"
 
 #: data/planets/rime/treasures.json:treasures[saved_peaches].hint
 msgid "Under the trash at Cold Store."
-msgstr ""
+msgstr "冷蔵倉庫、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].owner
 msgid "The cook, Mess Hall"
-msgstr ""
+msgstr "食堂の料理人"
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].name
 msgid "Coffee Timer"
-msgstr ""
+msgstr "コーヒータイマー"
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].note
 msgid "Four minutes. After that it isn't coffee, it's a complaint."
-msgstr ""
+msgstr "4分。それを過ぎたらコーヒーじゃない。苦情だ。"
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].hint
 msgid "Under the trash at Mess Hall."
-msgstr ""
+msgstr "食堂、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[road_draughts].owner
 msgid "A driver, Ice Road Halt"
-msgstr ""
+msgstr "氷の道の停留所の運転手"
 
 #: data/planets/rime/treasures.json:treasures[road_draughts].name
 msgid "Nuts and Bolts Draughts"
-msgstr ""
+msgstr "ボルトとナットのチェッカー"
 
 #: data/planets/rime/treasures.json:treasures[road_draughts].note
 msgid "Your move. I'm back through on Thursday. I've counted the bolts."
-msgstr ""
+msgstr "そっちの番だ。木曜にまた通る。ボルトの数は数えてあるからな。"
 
 #: data/planets/rime/treasures.json:treasures[road_draughts].hint
 msgid "Under the trash at Ice Road Halt."
-msgstr ""
+msgstr "氷の道の停留所、ゴミの下。"
 
 #: data/planets/rime/treasures.json:treasures[last_slate].owner
 msgid "The tally clerk, North Shaft"
-msgstr ""
+msgstr "北の縦坑の記録係"
 
 #: data/planets/rime/treasures.json:treasures[last_slate].name
 msgid "Tally Slate"
-msgstr ""
+msgstr "記録用の石板"
 
 #: data/planets/rime/treasures.json:treasures[last_slate].note
 msgid "The last tub came up empty. I still had the chalk, so I drew us a sun."
-msgstr ""
+msgstr "最後のトロッコは空で上がってきた。チョークが残っていたので、みんなに太陽を描いた。"
 
 #: data/planets/rime/treasures.json:treasures[last_slate].hint
 msgid "Under the trash at North Shaft."
-msgstr ""
+msgstr "北の縦坑、ゴミの下。"
 
 #: data/planets/rime/visions.json:visions[rime_heart].desc
 msgid "Deep under the ice there was a sea that had never seen the sky. It was warm, and it was not empty."
@@ -31403,147 +31403,147 @@ msgstr "もう少し。何も落ちていないこの海がどう見えるか、
 
 #: data/planets/tidewell/treasures.json:treasures[borrowed_teapot].owner
 msgid "Night shift, the Ore Barge"
-msgstr ""
+msgstr "鉱石運搬船の夜勤一同"
 
 #: data/planets/tidewell/treasures.json:treasures[borrowed_teapot].name
 msgid "Borrowed Teapot"
-msgstr ""
+msgstr "借りたティーポット"
 
 #: data/planets/tidewell/treasures.json:treasures[borrowed_teapot].note
 msgid "Property of the post office. We only borrowed it for one night. That was in spring."
-msgstr ""
+msgstr "郵便局の備品。ひと晩借りただけです。春のことでした。"
 
 #: data/planets/tidewell/treasures.json:treasures[borrowed_teapot].hint
 msgid "Under the trash at the Ore Barge."
-msgstr ""
+msgstr "鉱石運搬船、ゴミの下。"
 
 #: data/planets/tidewell/treasures.json:treasures[diving_mask].owner
 msgid "Ines, Coral Reach"
-msgstr ""
+msgstr "サンゴの瀬のイネス"
 
 #: data/planets/tidewell/treasures.json:treasures[diving_mask].name
 msgid "Diving Mask"
-msgstr ""
+msgstr "水中マスク"
 
 #: data/planets/tidewell/treasures.json:treasures[diving_mask].note
 msgid "Rub half a potato on the glass and it won't fog up. Rinse it after, and put it back on the hook."
-msgstr ""
+msgstr "半分に切ったジャガイモでガラスをこすると、くもらないよ。あとで洗って、フックに戻してね。"
 
 #: data/planets/tidewell/treasures.json:treasures[diving_mask].hint
 msgid "Under the trash at Coral Reach."
-msgstr ""
+msgstr "サンゴの瀬、ゴミの下。"
 
 #: data/planets/tidewell/treasures.json:treasures[bell_cosy].owner
 msgid "The mooring keeper, Bell Moorings"
-msgstr ""
+msgstr "鐘の係留地の係留番"
 
 #: data/planets/tidewell/treasures.json:treasures[bell_cosy].name
 msgid "Bell Cosy"
-msgstr ""
+msgstr "鐘のセーター"
 
 #: data/planets/tidewell/treasures.json:treasures[bell_cosy].note
 msgid "Somebody complained about the bell, so I knitted it a jumper. It still rings. It just sounds sorry."
-msgstr ""
+msgstr "鐘がうるさいと言われたので、セーターを編みました。今も鳴ります。申しわけなさそうに。"
 
 #: data/planets/tidewell/treasures.json:treasures[bell_cosy].hint
 msgid "Under the trash at Bell Moorings."
-msgstr ""
+msgstr "鐘の係留地、ゴミの下。"
 
 #: data/planets/tidewell/treasures.json:treasures[growing_stick].owner
 msgid "Pim, Pim's Hill"
-msgstr ""
+msgstr "Pimの丘のPim"
 
 #: data/planets/tidewell/treasures.json:treasures[growing_stick].name
 msgid "Growing Stick"
-msgstr ""
+msgstr "せいくらべの棒"
 
 #: data/planets/tidewell/treasures.json:treasures[growing_stick].note
 msgid "Red is me and green is Grandad's tree. I'm winning, but Grandad says the tree isn't in a hurry."
-msgstr ""
+msgstr "赤がわたしで、緑がおじいちゃんの木。わたしの勝ち。でも木は急いでないんだって、おじいちゃんが言ってる。"
 
 #: data/planets/tidewell/treasures.json:treasures[growing_stick].hint
 msgid "Under the trash at Pim's Hill."
-msgstr ""
+msgstr "Pimの丘、ゴミの下。"
 
 #: data/planets/tidewell/treasures.json:treasures[half_tuba].owner
 msgid "Lost freight, Old Ferry Dock"
-msgstr ""
+msgstr "古い渡し場の迷子の荷物"
 
 #: data/planets/tidewell/treasures.json:treasures[half_tuba].name
 msgid "Half a Tuba"
-msgstr ""
+msgstr "チューバの半分"
 
 #: data/planets/tidewell/treasures.json:treasures[half_tuba].note
 msgid "Nobody has asked for this half. Two people have asked for the other one."
-msgstr ""
+msgstr "こちらの半分は、問い合わせなし。もう半分には2件ありました。"
 
 #: data/planets/tidewell/treasures.json:treasures[half_tuba].hint
 msgid "Under the trash at the Old Ferry Dock."
-msgstr ""
+msgstr "古い渡し場、ゴミの下。"
 
 #: data/planets/tidewell/treasures.json:treasures[kelp_forecast].owner
 msgid "The kelp cutters, Kelp Shallows"
-msgstr ""
+msgstr "海藻の浅瀬の海藻刈り一同"
 
 #: data/planets/tidewell/treasures.json:treasures[kelp_forecast].name
 msgid "Kelp Forecast"
-msgstr ""
+msgstr "海藻の天気予報"
 
 #: data/planets/tidewell/treasures.json:treasures[kelp_forecast].note
 msgid "Wet kelp means rain. Dry kelp means sun. No kelp means it was very windy."
-msgstr ""
+msgstr "海藻がぬれていたら雨。乾いていたら晴れ。なくなっていたら、すごい風だった。"
 
 #: data/planets/tidewell/treasures.json:treasures[kelp_forecast].hint
 msgid "Under the trash at Kelp Shallows."
-msgstr ""
+msgstr "海藻の浅瀬、ゴミの下。"
 
 #: data/planets/tidewell/treasures.json:treasures[tern_hat].owner
 msgid "The tern counter, Tern Rocks"
-msgstr ""
+msgstr "アジサシ岩のアジサシ係"
 
 #: data/planets/tidewell/treasures.json:treasures[tern_hat].name
 msgid "Tern Hat"
-msgstr ""
+msgstr "アジサシ帽"
 
 #: data/planets/tidewell/treasures.json:treasures[tern_hat].note
 msgid "Terns peck whatever is highest. Since I put the cork on, that isn't my head."
-msgstr ""
+msgstr "アジサシはいちばん高いものをつつく。コルクをつけてからは、私の頭じゃなくなった。"
 
 #: data/planets/tidewell/treasures.json:treasures[tern_hat].hint
 msgid "Under the trash at Tern Rocks."
-msgstr ""
+msgstr "アジサシ岩、ゴミの下。"
 
 #: data/planets/tidewell/treasures.json:treasures[mouse_bed].owner
 msgid "Line two, the Sunk Pier cannery"
-msgstr ""
+msgstr "沈んだ桟橋の缶詰工場、2番ライン"
 
 #: data/planets/tidewell/treasures.json:treasures[mouse_bed].name
 msgid "Mouse Bed"
-msgstr ""
+msgstr "ネズミのベッド"
 
 #: data/planets/tidewell/treasures.json:treasures[mouse_bed].note
 msgid "For the mouse on line two. We haven't seen him since the cannery closed, but his bed is made."
-msgstr ""
+msgstr "2番ラインのネズミへ。工場が閉まってから見かけないけれど、ベッドは整えてあります。"
 
 #: data/planets/tidewell/treasures.json:treasures[mouse_bed].hint
 msgid "Under the trash at the Sunk Pier."
-msgstr ""
+msgstr "沈んだ桟橋、ゴミの下。"
 
 #: data/planets/tidewell/treasures.json:treasures[bottled_rig].owner
 msgid "A crane driver, Far Rig"
-msgstr ""
+msgstr "沖のリグのクレーン運転手"
 
 #: data/planets/tidewell/treasures.json:treasures[bottled_rig].name
 msgid "Rig in a Bottle"
-msgstr ""
+msgstr "びんの中のリグ"
 
 #: data/planets/tidewell/treasures.json:treasures[bottled_rig].note
 msgid "I built our rig first. There was room left, so I put in a boat coming to fetch us."
-msgstr ""
+msgstr "先におれたちのリグを作った。すき間が余ったので、迎えに来る船も入れた。"
 
 #: data/planets/tidewell/treasures.json:treasures[bottled_rig].hint
 msgid "Under the trash at Far Rig."
-msgstr ""
+msgstr "沖のリグ、ゴミの下。"
 
 #: data/planets/tidewell/visions.json:visions[tidewell_reef].name
 msgid "The reef awake"
