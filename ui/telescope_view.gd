@@ -194,6 +194,7 @@ func _build() -> void:
 		c.queue_free()
 	_planet_nodes.clear()
 	_spot_t.clear()
+	_drag = false  # closed with the mouse button still down: its release never came, and the next view turned with every mouse move
 	_gather()
 	var size: Vector2 = _root.get_viewport_rect().size
 	_vp = SubViewport.new()
