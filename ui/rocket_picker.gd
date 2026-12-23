@@ -112,7 +112,7 @@ func open(prefer_planets: bool = false) -> void:
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.18)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
-	Audio.play("blip", 1.0, -8.0)
+	Audio.play("blip", 1.0, -8.0, 0.04, "menu")
 	if initial:
 		initial.call_deferred("grab_focus")
 

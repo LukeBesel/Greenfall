@@ -484,7 +484,7 @@ func open_view() -> void:
 	_root.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
-	Audio.play("whoosh", 0.7, -8.0)
+	Audio.play("whoosh", 0.7, -8.0, 0.04, "menu")
 	var ht: int = Hitch.t()
 	_set_handheld(holder != null and world_root != null)
 	Hitch.mark("map place", ht)
@@ -602,7 +602,7 @@ func close_view() -> void:
 	is_open = false
 	_root.visible = false
 	_set_handheld(false)
-	Audio.play("whoosh", 1.1, -12.0)  # the hologram folds away (opening had a sound, closing had none)
+	Audio.play("whoosh", 1.1, -12.0, 0.04, "menu")  # the hologram folds away (opening had a sound, closing had none)
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 

@@ -533,7 +533,7 @@ func _zoom_to(i: int, instant: bool = false) -> void:
 	if instant:
 		_show_remote(i)
 		return
-	Audio.play("whoosh", 1.2, -10.0)
+	Audio.play("whoosh", 1.2, -10.0, 0.04, "menu")
 	var tw := create_tween()
 	tw.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 0.0, 1.0, 0.35)
 	tw.tween_callback(_show_remote.bind(i))

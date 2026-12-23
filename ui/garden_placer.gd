@@ -305,7 +305,7 @@ func pick_up() -> bool:
 	var it: Dictionary = decor.remove(i)
 	rot = int(it.get("r", 0))
 	select(str(it["t"]))
-	Audio.play("whoosh", 1.3, -8.0)
+	Audio.play("whoosh", 1.3, -8.0, 0.04, "menu")
 	EventBus.toast.emit(tr("Picked up: %s. Put it down somewhere else, or leave it in storage.") % tr(str(Decor.def(str(it["t"])).get("name", ""))), "hint")
 	_refresh()
 	return true

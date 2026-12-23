@@ -338,7 +338,7 @@ func _update_banner(delta: float) -> void:
 		_banner.modulate.a = 0.0
 		var tw := create_tween()
 		tw.tween_property(_banner, "modulate:a", 1.0, 0.35)
-		Audio.play("blip", 1.5, -10.0)
+		Audio.play("blip", 1.5, -10.0, 0.04, "menu")
 		_b_icon.queue_redraw()
 	_b_title.text = tr(str(a.get("name", ""))).to_upper()
 	if shower:

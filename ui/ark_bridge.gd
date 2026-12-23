@@ -60,7 +60,7 @@ func open_bridge() -> void:
 	GameState.inc_stat("ark_bridge_opened")
 	if _first:
 		_first.call_deferred("grab_focus")
-	Audio.play("whoosh", 0.8, -8.0)
+	Audio.play("whoosh", 0.8, -8.0, 0.04, "menu")
 
 
 func close_bridge() -> void:
