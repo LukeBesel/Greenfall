@@ -1141,7 +1141,7 @@ func _seat_builds() -> void:
 ## The home machines and crash site live on the slice, outside OrbitCrews' site prefabs.
 ## Collect once next frame so the Locker's deferred collision change has taken effect.
 func _queue_home_obstacles() -> void:
-	if not is_inside_tree() or not is_instance_valid(crews) or not is_instance_valid(crews.crew) or crews.crew.planet_id != "verdance":
+	if not is_inside_tree() or not is_instance_valid(crews) or not is_instance_valid(crews.crew):
 		return
 	if not get_tree().process_frame.is_connected(_refresh_home_obstacles):
 		get_tree().process_frame.connect(_refresh_home_obstacles, CONNECT_ONE_SHOT)

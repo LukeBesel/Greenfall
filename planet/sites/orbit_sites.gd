@@ -529,7 +529,7 @@ func _sync_rocket() -> void:
 ## On Continue the solid can already be in place when the crew first loads.
 func _sync_rocket_obstacle(ship: ShipModel, fitted: bool) -> void:
 	var crew := so.crews.crew if so.crews else null
-	if crew == null or crew.planet_id != "verdance" or crew.surface == null:
+	if crew == null or crew.surface == null:
 		return
 	if not fitted and crew == _rocket_crew and ship.global_position == _rocket_at:
 		return
