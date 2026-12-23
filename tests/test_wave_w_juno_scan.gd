@@ -101,6 +101,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Input.action_release("glim_scan")
 	GameState.from_dict(_saved)
 	Settings.hud_mode = _hud
 	Settings.reduced_motion = _reduced
@@ -164,3 +165,31 @@ func test_auto_scan_waits_for_a_film_and_for_the_map() -> void:
 	yard.menu = false
 	director._process(every)
 	assert_true(director.scan.active(), "and he goes on afterwards")
+
+
+func _tap_scan() -> void:
+	Input.action_press("glim_scan")
+	director._input_poll(0.02)
+	Input.action_release("glim_scan")
+	director._input_poll(0.02)
+
+
+func test_the_scan_key_waits_for_a_film_and_for_the_map() -> void:
+	var film := Node.new()
+	film.add_to_group(StoryScene.FILMS)
+	yard.add_child(film)
+	_tap_scan()
+	assert_false(director.scan.active(), "no ring through a film")
+	film.free()
+	yard.menu = true
+	_tap_scan()
+	assert_false(director.scan.active(), "nor under the map")
+	Input.action_press("glim_scan")
+	director._input_poll(0.02)
+	yard.menu = false
+	director._input_poll(0.02)
+	Input.action_release("glim_scan")
+	director._input_poll(0.02)
+	assert_false(director.scan.active(), "a press from under the map is spent")
+	_tap_scan()
+	assert_true(director.scan.active(), "the next one scans")

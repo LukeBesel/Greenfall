@@ -390,8 +390,8 @@ func _blocked() -> bool:
 	return bool(world.get("launching")) if world.get("launching") != null else false
 
 
-## A film, an old TV's picture or a map has the screen: Juno's own pings wait. Their ring ran
-## through the picture and the whoosh played over it.
+## A film, an old TV's picture or a map has the screen: Juno's own pings and the scan key
+## wait. The ring ran through the picture and the whoosh played over it.
 func _picture_up() -> bool:
 	return StoryScene.busy(world) or (world.has_method("any_screen_open") and bool(world.call("any_screen_open")))
 
@@ -500,7 +500,7 @@ func _process(delta: float) -> void:
 
 
 func _input_poll(_delta: float) -> void:
-	if world.get("bot") != null or _blocked():
+	if world.get("bot") != null or _blocked() or _picture_up():
 		# A press that is still down when a menu shuts is spent: it must not scan on its release.
 		_hold = -2.0 if Input.is_action_pressed("glim_scan") else -1.0
 		return
