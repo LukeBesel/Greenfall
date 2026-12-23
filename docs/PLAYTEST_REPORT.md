@@ -16,8 +16,8 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do the first job not marked done here.
 
-- Done on 76c06353: jobs 1 and 2.
-- Next: job 3 (speed), then 4 (opening film), then 5 (play Planet 1 past the rocket repair).
+- Done on 76c06353: jobs 1, 2 and 3 of the list as it was then.
+- The list changed at 9ad22c41. Next: its new job 1 (ten starts), then 2, 3, 4 and 5 on 01e4c5ca or newer.
 
 ## Session 3, 22 December 2026 (night): the lead's job list
 
@@ -68,6 +68,27 @@ Nothing was cleared. Start 1 was the first start of this version, after the impo
 - **These were not mouse clicks on the X.** Another window covered the corner, so I sent the game the same close message that the X sends, from the pause menu. A real click on X was timed on the version before: 0.16 s.
 - Two more closes from the pause menu took 0.18 s and 0.40 s.
 - The same message did nothing while the game was running and holding the mouse. A player cannot click X in that state either. Closing from the taskbar while playing is UNTESTED.
+
+### Job 3: speed at 1920x1080
+
+Each test ran once, with the charger connected in every check. The Claude window covered the game while they ran. Whether that changes the numbers is UNTESTED.
+
+| | Low | High | Low, late game | High, late game |
+|---|---|---|---|---|
+| **Average FPS** | **18** | **10** | **14** | **10** |
+| Slowest 1% | 7 | 4 | 6 | 4 |
+| Longest frame, all while opening the map | 390 ms | 488 ms | 346 ms | 612 ms |
+| Memory, most seen | 4.0 GB | 3.6 GB | 3.8 GB | 3.8 GB |
+| Beside the biggest trash pile | 21 | 12 | none on the route | none on the route |
+| Graphics chip time per frame | 39 to 60 ms | 75 to 124 ms | 34 to 48 ms | 76 to 97 ms |
+| Load | 38.5 s | 47.7 s | 36.7 s | 39.4 s |
+| Average FPS on 47b7a092 | 15, partly on battery | 10, partly on battery | 13 | 10 |
+
+- **Still far below 60 FPS.** Low is a little faster than on 47b7a092, but steadier power explains part of that.
+- Free memory fell to between 145 and 430 MB during the runs, so the computer was short of memory.
+- In the late game the game's own work is 33 to 53 ms a frame, on top of the graphics chip.
+
+**Loading screen:** all 10 starts on 76c06353 (6 plain or `--no-intro`, 4 speed tests) got past it. None stood still. This computer has 12 processor threads.
 
 ## Session 2, 22 December 2026 (evening): the faster version
 
