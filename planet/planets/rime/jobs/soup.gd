@@ -75,6 +75,7 @@ var _spill: MeshInstance3D
 var _wedges: Array[Node3D] = []
 var _dish: Node3D
 var _crack: Node3D
+var _ice_body: StaticBody3D  # gone with the ice
 var _door: Node3D
 var _fish: Node3D
 var _snow: Array[Node3D] = []
@@ -169,8 +170,8 @@ func _wren(text: String) -> void:
 		Subtitles.say(tr(text), "wren")
 
 
-func _solid(id: String, at: Vector3, size: Vector3) -> void:
-	TideProps.solid_box(_at[id], Vector3.ZERO, Basis(), at, size)
+func _solid(id: String, at: Vector3, size: Vector3) -> StaticBody3D:
+	return TideProps.solid_box(_at[id], Vector3.ZERO, Basis(), at, size)
 
 
 # --- Building ---------------------------------------------------------------------------------------
@@ -321,7 +322,7 @@ func _build_sources() -> void:
 		w.visible = _dish.visible and k >= rules.work("potatoes")
 		block.add_child(w)
 		_wedges.append(w)
-	_solid("potatoes", Vector3(0, 0.25, 0), Vector3(0.95, 0.5, 0.95))
+	_ice_body = _solid("potatoes", Vector3(0, 0.25, 0), Vector3(0.95, 0.5, 0.95))
 	_crack = MeshInstance3D.new()
 	(_crack as MeshInstance3D).mesh = _crack_mesh()
 	block.add_child(_crack)
@@ -583,6 +584,7 @@ func _dress_block() -> void:
 	var k: int = rules.work("potatoes")
 	_crack.visible = _dish.visible and k < 3
 	_crack.rotation.y = -TAU / 3.0 * k
+	_ice_body.process_mode = Node.PROCESS_MODE_INHERIT if _dish.visible else Node.PROCESS_MODE_DISABLED
 
 
 # --- Every frame, near only -------------------------------------------------------------------------------
@@ -854,6 +856,7 @@ func _use_block(anyhow: bool) -> void:
 		return
 	if rules.is_ready("potatoes"):
 		_dish.visible = false
+		_dress_block()
 		_pick_up("potatoes")
 		return
 	if not anyhow and not _by_crack():
@@ -882,6 +885,7 @@ func _use_block(anyhow: bool) -> void:
 		_dress_block()
 		if loose:
 			_dish.visible = false
+			_dress_block()
 			_pick_up("potatoes"))
 
 
@@ -1221,6 +1225,17 @@ func use_focus() -> void:
 ## Dev (--soup-keys): the test player goes the way a person's E goes, through the prompts in reach, from
 ## a place a person would stand at. Says so when another thing had the key.
 func _press_e() -> void:
+	if rules.burning() and rules.hand() == "" and rules.num("wrong") == 0 and rules.next() in ["onions", "jar"]:
+		# One wrong thing at each of two moments, as a person would try it.
+		if rules.next() == "jar":
+			rules.take("jar", "sugar")
+		else:
+			rules.toil("herring")
+			rules.take("herring")
+		_dress_hand()
+		_use_pot()
+		print("[soup] tried %s: on the bench %s, wrong %d" % [rules.jar() + " herring", rules.bench(), rules.num("wrong")])
+		return
 	var goal: String = rules.goal()
 	var up: Vector3 = _yard.global_basis.y
 	var to: Vector3 = (_at[goal] as Node3D).global_position
