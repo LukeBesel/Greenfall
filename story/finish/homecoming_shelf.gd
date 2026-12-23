@@ -116,9 +116,9 @@ func _build_sill() -> void:
 	_board(4.79, 5.12, TOP + RISE - 0.012, TOP + RISE, white)
 	for deg: float in [FROM_DEG, -6.0, 10.0, TO_DEG]:  # it hangs on the wall
 		var b := MeshInstance3D.new()
-		b.mesh = ProcMesh.box(Vector3(0.035, 0.2, 0.56))
-		b.material_override = dark
-		b.position = spot(deg, 4.86, TOP - 0.16)
+		b.mesh = ProcMesh.box(Vector3(0.05, 0.09, 0.5))
+		b.material_override = white
+		b.position = spot(deg, 4.86, TOP - 0.105)
 		b.rotation.y = -deg_to_rad(deg)
 		add_child(b)
 

@@ -23,6 +23,12 @@ void fragment() {
 	vec3 ng = normalize(w_n);
 	vec3 v = normalize(CAMERA_POSITION_WORLD - w_p);
 	vec3 lit = pl_light2(ng, ng, 0.2, 0.7) + 0.02;
-	ALBEDO = mix(vec3(0.12, 0.07, 0.045), vec3(0.42, 0.25, 0.15), smoothstep(0.3, 0.7, n)) * lit;
-	ALPHA = thick * (1.0 - k) * 0.96 * smoothstep(0.0, 0.25, abs(dot(ng, v)));
+	vec3 smoke = mix(vec3(0.12, 0.07, 0.045), vec3(0.42, 0.25, 0.15), smoothstep(0.3, 0.7, n)) * lit;
+	float smoke_a = thick * (1.0 - k) * 0.96 * smoothstep(0.0, 0.25, abs(dot(ng, v)));
+	// What is left is clean air: a thin blue edge where the sun reaches it.
+	float edge = pow(1.0 - abs(dot(ng, v)), 2.6);
+	vec3 air = vec3(0.2, 0.42, 0.8) * lit;
+	float air_a = edge * 0.75 * k * pl_daylight(ng);
+	ALPHA = max(smoke_a, air_a);
+	ALBEDO = mix(air, smoke, smoke_a / max(smoke_a + air_a, 0.001));
 }

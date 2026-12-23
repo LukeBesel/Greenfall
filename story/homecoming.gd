@@ -271,7 +271,8 @@ const DOCK_VIEW := 0.44
 const DOCK_REST_S := 1.4
 const DOCK_BY := 0.66  # the rocket is home at this share of the docking picture
 const WINDOWS_FROM := 0.6
-const VERDANCE_TURN := Vector3(0, 0, 0)
+const VERDANCE_TURN := Vector3(240, 0, 90)  # a green continent below the ark (degrees), not the salt or the pole
+const VERDANCE_BRIGHT := 2.0  # the sun only grazes the side the camera sees
 var _space_sun := SpaceStage.SUN_DIR
 
 
@@ -305,7 +306,7 @@ func _wants(part: String) -> bool:
 # --- Space -----------------------------------------------------------------------------
 
 ## A globe for the far-off or the huge: the system map's own, turning slowly.
-func _globe(parent: Node3D, pid: String, at: Vector3, radius: float, detail: int, green: float, to_sun: Vector3) -> PlanetGlobe:
+func _globe(parent: Node3D, pid: String, at: Vector3, radius: float, detail: int, green: float, to_sun: Vector3, bright: float = 1.0) -> PlanetGlobe:
 	var g := PlanetGlobe.new()
 	g.position = at
 	g.radius = radius
@@ -314,6 +315,8 @@ func _globe(parent: Node3D, pid: String, at: Vector3, radius: float, detail: int
 	parent.add_child(g)
 	g.setup(pid, green)
 	g.set_sun_dirs(to_sun, to_sun.rotated(Vector3.UP, 0.24))
+	var light: Dictionary = PlanetGlobe.sun_light(pid)
+	g.set_sun_colors(light["a"] * bright, light["b"] * bright)
 	return g
 
 
@@ -322,6 +325,7 @@ static func _green(pid: String, full: bool) -> float:
 
 
 var _rocket: RocketModel
+var _windows: HomecomingWindows
 var _dock_at: Vector3
 var _climb_from := Vector3(10, -46, 16)
 
@@ -333,7 +337,7 @@ func _dress_space(full: bool) -> void:
 	# The opening's painted planet is a wreck by design and stays blurred when it is tinted green: the real
 	# globe takes its place, the same size.
 	st.planet.visible = false
-	_globe(root, "verdance", st.planet.position, SpaceStage.PLANET_R, 2, 1.0, st.sun.global_basis.z).rotation_degrees = VERDANCE_TURN
+	_globe(root, "verdance", st.planet.position, SpaceStage.PLANET_R, 2, 1.0, st.sun.global_basis.z, VERDANCE_BRIGHT).rotation_degrees = VERDANCE_TURN
 	for pid: String in SURVEY_GLOBES:
 		var at: Vector4 = SURVEY_GLOBES[pid]
 		_globe(root, pid, Vector3(at.x, at.y, at.z), at.w, 0, _green(pid, full), st.sun.global_basis.z)
@@ -345,6 +349,8 @@ func _dress_space(full: bool) -> void:
 	# dock_world is the approach marker 1.2 m below the belly. The
 	# illuminated collar projects 0.62 m below the skin (CradleShip).
 	_dock_at = ark.dock_world() + ark.global_basis.y * 0.58
+	if full:
+		_windows = HomecomingWindows.on(ark, space_view(1.0, _dock_at)[0])
 	_light_space()
 
 
@@ -418,7 +424,6 @@ func _dock(full: bool) -> bool:
 	if full:
 		_dissolve()
 	_light_space()
-	var windows: HomecomingWindows = HomecomingWindows.on(ark, space_view(1.0, _dock_at)[0]) if full else null
 	if Settings.reduced_motion:
 		# Keep both ends of the approach inside the fixed letterbox.
 		st.aim(Vector3(40, -22, 109), _climb_from.lerp(_dock_at, 0.5), 46.0)
@@ -440,8 +445,8 @@ func _dock(full: bool) -> bool:
 		if _rocket.plume:
 			_rocket.plume.power = 1.0 - smoothstep(0.36, 0.98, k)
 		SystemProps.wake_ark(ark, clampf((u - WAKE_FROM) / WAKE_SHARE, 0.0, 1.0), 0.0 if Settings.reduced_motion else t)
-		if windows:
-			windows.wake(clampf((q - WINDOWS_FROM) / (0.97 - WINDOWS_FROM), 0.0, 1.0))
+		if _windows:
+			_windows.wake(clampf((q - WINDOWS_FROM) / (0.97 - WINDOWS_FROM), 0.0, 1.0))
 		if k >= 1.0 and not _rocket.has_meta("docked"):
 			_rocket.set_meta("docked", true)
 			Audio.play("bay_release", 0.9, -13.0)  # it stood 10 dB over everything else
@@ -493,14 +498,15 @@ static func tray_position(hand: Vector3, table: Vector3, t: float) -> Vector3:
 
 ## The five worlds outside the glass, seen from the window: [direction as (azimuth, height) in degrees, how
 ## large (radius in degrees)]. Verdance fills the lower half of the window and is placed by hand.
-const OUTSIDE := {
-	"ochre": Vector3(-27.0, 8.5, 2.6),
-	"tidewell": Vector3(-13.5, 12.0, 2.2),
-	"rime": Vector3(2.0, 9.5, 1.8),
-	"anvil": Vector3(15.0, 13.0, 2.0),
+const OUTSIDE := {  # one in each pane over the crossbar, as the last view frames them
+	"ochre": Vector3(-39.5, 12.0, 2.5),
+	"tidewell": Vector3(-23.5, 13.2, 2.8),
+	"rime": Vector3(-5.8, 12.4, 2.3),
+	"anvil": Vector3(11.0, 13.4, 2.6),
 }
 const OUTSIDE_FAR := 1500.0
-const VERDANCE_OUTSIDE := Vector3(-60, -478, -640)
+const VERDANCE_OUTSIDE := Vector3(-130, -383, -690)
+const OUTSIDE_TURN := Vector3(240, 0, 90)
 const WINDOW_SPOT := Vector3(0.1, 0.15, -3.7)  # where he stood in the opening (Intro.WINDOW_SPOT)
 
 
@@ -516,7 +522,8 @@ func _dress_vault(full: bool) -> void:
 	st.vault_pod.visible = false  # it lies in the yard, down there
 	var to_sun := Vector3(-0.55, 0.62, 0.35).normalized()
 	_outside.clear()
-	_outside.append(_globe(root, "verdance", VERDANCE_OUTSIDE, SpaceStage.PLANET_R, 2, 1.0, to_sun))
+	_outside.append(_globe(root, "verdance", VERDANCE_OUTSIDE, SpaceStage.PLANET_R, 2, 1.0, to_sun, 1.3))
+	_outside[0].rotation_degrees = OUTSIDE_TURN
 	await _c.frame
 	for pid: String in OUTSIDE:
 		var o: Vector3 = OUTSIDE[pid]

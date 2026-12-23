@@ -32,7 +32,7 @@ void fragment() {
 	vec3 ng = normalize(w_n);
 	vec3 v = normalize(CAMERA_POSITION_WORLD - w_p);
 	vec3 lit = pl_light2(ng, ng, 0.1, 0.4) + vec3(0.03, 0.035, 0.04);
-	vec3 blue = vec3(0.03, 0.33, 0.5) * lit * 1.25 + pl_spec2(ng, ng, v, 60.0, 0.5);
+	vec3 blue = vec3(0.03, 0.33, 0.5) * lit * 1.25 + pl_spec2(ng, ng, v, 60.0, 0.12);
 	vec3 green = vec3(0.13, 0.27, 0.07) * lit;
 	ALBEDO = mix(green, blue, water);
 	ALPHA = max(water * 0.96, bank * 0.8);

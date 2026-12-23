@@ -59,12 +59,12 @@ void fragment() {
 		on_land = smoothstep(0.0, 0.012, h) * (1.0 - 0.92 * smoothstep(0.03, 0.2, h));
 		where = 0.03 + smoothstep(0.46, 0.66, pl_fbm(p * 11.0 + 2.0, 3));
 	}
-	vec2 big = points(p, 58.0, 0.1);
-	vec2 small = points(p + 0.013, 150.0, 0.18);
+	vec2 big = points(p, 74.0, 0.1);
+	vec2 small = points(p + 0.013, 210.0, 0.2);
 	float on_big = smoothstep(big.y * 0.8, big.y * 0.8 + 0.2, k);
 	float on_small = smoothstep(small.y * 0.8, small.y * 0.8 + 0.2, k);
 	float night = 1.0 - pl_daylight(normalize(w_n));
-	float amount = (big.x * on_big * 1.3 + small.x * on_small * 1.3) * on_land * where * night;
+	float amount = (big.x * on_big * 1.1 + small.x * on_small * 1.7) * on_land * where * night;
 	float glow = smoothstep(0.0, 1.0, where) * on_land * 0.07 * k * night;
 	ALBEDO = vec3(1.0, 0.72, 0.4) * (amount * 1.7 + glow);
 }

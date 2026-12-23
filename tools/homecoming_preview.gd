@@ -35,6 +35,8 @@ func _ready() -> void:
 	_give_save()
 	var w := World.new()
 	w.name = "World"
+	w.hud = CanvasLayer.new()  # hidden by the film: the captions drop into the letterbox, as in the game
+	w.add_child(w.hud)
 	add_child(w)
 	var cam := Camera3D.new()
 	w.add_child(cam)
@@ -70,6 +72,10 @@ func _stills(w: Node) -> void:
 	ship.set_legs(0.0)
 	worlds.ship = ship
 	st.show_set(HomecomingWorlds.SET)
+	if DevHooks.has("hc-tries"):
+		await _tries(worlds)
+		get_tree().quit()
+		return
 	var only: String = DevHooks.get_s("hc-only", "")
 	for i: int in HomecomingWorlds.list().size():
 		var id: String = str(HomecomingWorlds.list()[i]["id"])
@@ -82,6 +88,27 @@ func _stills(w: Node) -> void:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_jpg("%s/%s_%03d.jpg" % [_dir, id, int(float(s) * 10.0)], 0.92)
 	get_tree().quit()
+
+
+## --hc-tries=FILE.json: [{"id", "name", "t", and anything of data/homecoming.json to try}], one picture each.
+func _tries(worlds: HomecomingWorlds) -> void:
+	for d: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(DevHooks.get_s("hc-tries", ""))):
+		for i: int in HomecomingWorlds.list().size():
+			var w: Dictionary = HomecomingWorlds.list()[i]
+			if str(w["id"]) != str(d["id"]):
+				continue
+			w.merge(d, true)
+			var g: PlanetGlobe = worlds.globes[i]
+			g.rotation_degrees = HomecomingWorlds.v3(w["turn"])
+			var sun: Vector3 = HomecomingWorlds.v3(w["sun"]).normalized()
+			g.set_sun_dirs(sun, sun.rotated(Vector3.UP, 0.24))
+			var light: Dictionary = PlanetGlobe.sun_light(str(w["id"]))
+			g.set_sun_colors(light["a"] * float(w["bright"]), light["b"] * float(w["bright"]))
+			worlds.pose(i, float(d.get("t", 5.0)), float(HomecomingWorlds.cfg()["world_s"]))
+			for k: int in 2:
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg("%s/%s.jpg" % [_dir, d["name"]], 0.9)
 
 
 ## A save that has earned the ending.

@@ -63,6 +63,8 @@ func raise(frame: Signal = Signal()) -> void:
 		g.setup(str(d["id"]), 0.0)
 		var sun: Vector3 = v3(d["sun"]).normalized()
 		g.set_sun_dirs(sun, sun.rotated(Vector3.UP, 0.24))
+		var light: Dictionary = PlanetGlobe.sun_light(str(d["id"]))
+		g.set_sun_colors(light["a"] * float(d["bright"]), light["b"] * float(d["bright"]))
 		globes.append(g)
 		_own.append(_thing(g, d))
 		if not frame.is_null():
