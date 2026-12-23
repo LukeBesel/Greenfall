@@ -1,8 +1,8 @@
 class_name UpgradeCard
 extends PanelContainer
 ## A chunky upgrade card: icon, level, before → after numbers, cost with an affordability bar and
-## time estimate, x1 / x10 / Max buttons, best-value tag, and a buy flourish (click, flash, shine,
-## sparkle burst, level tick).
+## time estimate, x1 / x10 / Max buttons and the best-value tag. A purchase is heard (two notes) and
+## the level lights up for a moment.
 
 signal bought(id: String, count: int)
 
@@ -23,10 +23,6 @@ var _btn10: Button
 var _btnmax: Button
 var _tag: Label
 var _breakdown: Label
-var _flash: ColorRect
-var _shine: ColorRect
-var _particles: CPUParticles2D
-var _bounce_t: float = 0.0
 var _affordable: bool = false
 var _quoted_level := -1
 var _quoted_max := 0
@@ -77,12 +73,9 @@ func _ready() -> void:
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cost_row.add_child(sp)
-	_eta = UITheme.label("", 14, UITheme.MUTED)
+	_eta = UITheme.label("", 15, UITheme.MUTED)
 	cost_row.add_child(_eta)
-	_bar = ProgressBar.new()
-	_bar.custom_minimum_size = Vector2(0, 4)  # [ui2] a hairline progress bar
-	_bar.show_percentage = false
-	_bar.max_value = 1.0
+	_bar = FabricatorPanel.assembly_bar()  # the thin cyan bar: how much of the price you have
 	vb.add_child(_bar)
 	var btns := HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 8)
@@ -103,32 +96,6 @@ func _ready() -> void:
 		sp.visible = false
 		_name.add_theme_font_size_override("font_size", 17)
 		_change.add_theme_font_size_override("font_size", 16)
-	# Overlays for the buy flourish.
-	_flash = ColorRect.new()
-	_flash.color = Color(1, 1, 0.8, 0)
-	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_flash)
-	_shine = ColorRect.new()
-	_shine.color = Color(1, 1, 1, 0.0)
-	_shine.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_shine.size = Vector2(50, 600)
-	_shine.rotation = 0.35
-	add_child(_shine)
-	_particles = CPUParticles2D.new()
-	_particles.emitting = false
-	_particles.one_shot = true
-	_particles.amount = 26
-	_particles.lifetime = 0.8
-	_particles.explosiveness = 1.0
-	_particles.spread = 180.0
-	_particles.initial_velocity_min = 120.0
-	_particles.initial_velocity_max = 320.0
-	_particles.gravity = Vector2(0, 500)
-	_particles.scale_amount_min = 3.0
-	_particles.scale_amount_max = 6.0
-	_particles.color = UITheme.GOLD
-	add_child(_particles)
 	mouse_entered.connect(func() -> void: _breakdown.visible = true)
 	mouse_exited.connect(func() -> void: _breakdown.visible = false)
 	refresh()
@@ -166,29 +133,11 @@ func _on_buy(n: int) -> void:
 	if got <= 0:
 		Audio.play("buzz", 1.3, -8.0)
 		Refuse.say(Economy.lock_reason(upgrade_id) if not Economy.is_unlocked(upgrade_id) else ListDetail.short_text({"cubes": Economy.upgrade_cost(upgrade_id).to_float()}))  # [v9d] say why
-		if Settings.reduced_motion:  # [a11y] no jiggle (the buzz and the line say it)
-			return
-		var tw := create_tween()
-		tw.tween_property(self, "position:x", position.x + 8, 0.04)
-		tw.tween_property(self, "position:x", position.x - 8, 0.06)
-		tw.tween_property(self, "position:x", position.x, 0.04)
 		return
 	Audio.play("buy", 1.0, -2.0)
 	Audio.play("coin", 1.0 + minf(got, 10) * 0.03, -6.0)
 	Audio.play("confirm", 1.0 + minf(got - 1, 6) * 0.025, -6.0)  # [first] two-note confirm
-	_flash.color.a = 0.0 if Settings.reduced_motion else 0.55  # [a11y] no flash or pop
-	var tw2 := create_tween().set_parallel(true)
-	tw2.tween_property(_flash, "color:a", 0.0, 0.35)
-	_shine.position = Vector2(-80, -60)
-	_shine.color.a = 0.45
-	tw2.tween_property(_shine, "position:x", size.x + 80, 0.4).set_trans(Tween.TRANS_QUAD)
-	tw2.tween_property(_shine, "color:a", 0.0, 0.4)
-	pivot_offset = size * 0.5
-	scale = Vector2.ONE if Settings.reduced_motion else Vector2(1.06, 1.06)
-	tw2.tween_property(self, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	_particles.position = size * 0.5
-	_particles.restart()
-	_level.add_theme_color_override("font_color", UITheme.GOLD)
+	_level.add_theme_color_override("font_color", BenchKit.HOLO)
 	var tw3 := create_tween()
 	tw3.tween_interval(0.4)
 	tw3.tween_callback(func() -> void: _level.add_theme_color_override("font_color", UITheme.MUTED))
@@ -224,7 +173,7 @@ func refresh(after_click := false) -> void:
 		_change.add_theme_color_override("font_color", UITheme.MUTED)
 	elif maxed:
 		_change.text = tr("%s%s  (max)") % [_fmt(before), unit]
-		_change.add_theme_color_override("font_color", UITheme.GOLD)
+		_change.add_theme_color_override("font_color", UITheme.CREAM)
 	elif str(def["stat"]) in ["auto_compactor", "auto_collect", "baler_unlocked", "signal_finder"]:  # [pace] on/off unlocks
 		_change.text = tr("Off  →  On")
 		_change.add_theme_color_override("font_color", UITheme.GREEN)
@@ -235,6 +184,7 @@ func refresh(after_click := false) -> void:
 	var cost: BigNum = Economy.upgrade_cost(upgrade_id)
 	_cost.text = tr("MAX") if maxed else Currencies.exact_text(cost.to_float())
 	var enough := money.gte(cost)
+	_bar.visible = unlocked and not maxed
 	_bar.value = 1.0 if maxed or enough else clampf(money.ratio_to(cost), 0.0, 1.0)
 	_affordable = unlocked and not maxed and enough
 	_cost.add_theme_color_override("font_color", BenchKit.OK if _affordable or maxed else (BenchKit.SHORT if not enough else UITheme.MUTED))
@@ -275,10 +225,9 @@ func refresh(after_click := false) -> void:
 	for b: Dictionary in Economy.stat_breakdown(def["stat"]):
 		lines.append("%s %s" % [b["source"], tr(str(b["text"]))])
 	_breakdown.text = tr("Where it comes from:  %s") % "  ·  ".join(lines)
-	# [ui2] Holo card: a green glowing frame when you can buy it, a quiet one when you can't.
-	add_theme_stylebox_override("panel", BenchKit.holo(Color(BenchKit.OK, 0.7) if _affordable else Color(BenchKit.HOLO, 0.2), BenchKit.CARD_BG, 0.9 if _affordable else 0.2, 10, 12))
+	# A quiet glass row; the frame is a little brighter when you can buy.
+	add_theme_stylebox_override("panel", Inst.box(Color(Inst.GRAPHITE, 0.62), Color(Inst.ICE, 0.4 if _affordable else 0.14), 1, 12))
 	modulate = Color(1, 1, 1, 0.55) if not unlocked else (Color.WHITE if _affordable or maxed else Color(0.82, 0.84, 0.86))
-	_bar.modulate = BenchKit.OK if _affordable else BenchKit.HOLO
 
 
 static func _tip(b: Control, t: String) -> void:

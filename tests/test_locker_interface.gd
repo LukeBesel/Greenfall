@@ -164,15 +164,18 @@ func test_rocket_trials_leave_the_worn_paint_alone_and_only_an_affordable_action
 func test_locker_arrows_wrap_and_skip_locked_categories() -> void:
 	var panel := _panel()
 	await wait_process_frames(3)
-	var rail := panel._rail
-	var previous := rail.get_child(0) as Button
-	var next := rail.get_child(2) as Button
-	assert_true(previous.is_visible_in_tree())
-	assert_true(next.is_visible_in_tree())
+	var previous := panel._arrows[0]
+	var next := panel._arrows[1]
+	assert_false(previous.visible, "every tab fits: no arrows")
+	assert_false(next.visible)
 	previous.pressed.emit()
 	assert_eq(panel.editing(),"cats")
 	next.pressed.emit()
 	assert_eq(panel.editing(),"target:lumi")
 	assert_lt(panel._who_btns[0].size.x,130.0)
-	assert_lt(rail.get_child(1).size.x,panel.size.x-95.0)
+	assert_lt(panel._tab_scroll.size.x,panel.size.x-95.0)
+	panel._rail.get_parent().size.x = 260
+	await wait_process_frames(3)
+	assert_true(previous.is_visible_in_tree(), "too narrow for all of them: the arrows come")
+	assert_true(next.is_visible_in_tree())
 	await wait_process_frames(2)

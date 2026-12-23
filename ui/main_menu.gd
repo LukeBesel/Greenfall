@@ -374,14 +374,20 @@ func _build_ui() -> void:
 	_main = MarginContainer.new()
 	_main.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_main.add_theme_constant_override("margin_left", 84)
-	_main.add_theme_constant_override("margin_top", 70)
-	_main.add_theme_constant_override("margin_bottom", 48)
+	_main.add_theme_constant_override("margin_top", 48)
+	_main.add_theme_constant_override("margin_bottom", 40)
 	_ui.add_child(_main)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 0)
 	col.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_main.add_child(col)
 
+	# The name, the line under it and the buttons are one block, a little above the middle on any
+	# screen height; the version line stays at the bottom.
+	var above := Control.new()
+	above.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	above.size_flags_stretch_ratio = 0.7
+	col.add_child(above)
 	var title := UITheme.label("GREENFALL", 92, Color(1.0, 0.95, 0.86))
 	title.add_theme_font_override("font", _title_font())
 	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.22))
@@ -397,14 +403,15 @@ func _build_ui() -> void:
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 12)
 	col.add_child(gap)
-	var tagline: Label = UITheme.label(tr("One small robot. One very big cleanup."), 20, Color(0.92, 0.88, 0.8))
+	var tagline: Label = UITheme.label(tr("One small robot. One very big cleanup."), 20, UITheme.CREAM)
 	col.add_child(tagline)
 	_fit_refs["tagline"] = tagline  # [v6screens]
 	if Demo.is_demo():  # [steam]
 		col.add_child(UITheme.label(tr("DEMO  ·  the first district"), 15, UITheme.GOLD))
 	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.custom_minimum_size = Vector2(0, 36)
 	col.add_child(spacer)
+	_fit_refs["spacer"] = spacer
 
 	_menu_box = VBoxContainer.new()
 	_menu_box.add_theme_constant_override("separation", 10)
@@ -445,13 +452,13 @@ func _build_ui() -> void:
 		for v: String in details:
 			subs.append(pname + "  ·  " + v)
 		subs.append(pname)
-		_continue = _menu_button(tr("Continue"), _play_profile.bind(last), subs)
+		_continue = _menu_button(tr("Continue"), _play_profile.bind(last), subs, true)
 		_continue.name = "Continue"
 		buttons.append(_continue)
 	else:  # first launch: one big button
-		_play = _menu_button(tr("Play"), _play_profile.bind(active))
+		_play = _menu_button(tr("Play"), _play_profile.bind(active), "", true)
 		_play.name = "Play"
-		_play.add_theme_font_size_override("font_size", 30)
+		_play.add_theme_font_size_override("font_size", 26)
 		_play.set_meta("tall", true)
 		_play.custom_minimum_size.y = 76
 		buttons.append(_play)
@@ -464,15 +471,18 @@ func _build_ui() -> void:
 	if Demo.is_demo():  # [steam]
 		buttons.append(_menu_button(tr("Wishlist on Steam"), SteamService.open_store_page))
 	buttons.append(_menu_button(tr("Settings"), _open_settings))
+	buttons[-1].name = "Settings"
 	# [v1menu] No Credits button (owner, 2026-11-08): the notices are in Settings > Gameplay > Licenses.
 	buttons.append(_menu_button(tr("Quit"), func() -> void: FirstPicture.quit_game()))
+	buttons[-1].name = "Quit"
 	_chain_focus(buttons)
 	var spacer2 := Control.new()
-	spacer2.custom_minimum_size = Vector2(0, 26)
+	spacer2.custom_minimum_size = Vector2(0, 16)
+	spacer2.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(spacer2)
 	_fit_refs["spacer2"] = spacer2  # [v6screens]
 	var ver: String = str(ProjectSettings.get_setting("application/config/version", ""))
-	var ver_l: Label = UITheme.label(("v" + ver + "   ·   " if ver != "" else "") + tr("Made with Godot"), 13, Color(1, 1, 1, 0.7))
+	var ver_l: Label = UITheme.label(("v" + ver + "   ·   " if ver != "" else "") + tr("Made with Godot"), 13, Color(UITheme.CREAM, 0.75))
 	ver_l.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN  # [v8ui] its rect is its text, not the column (the song tag sits beside it)
 	col.add_child(ver_l)
 	_fit_refs["version"] = ver_l  # [v6screens]
@@ -543,7 +553,6 @@ func _title_font() -> FontVariation:
 	return f
 
 
-## A big left-aligned menu entry with an amber edge on hover. Optional second line underneath.
 ## [v6screens] A short screen (interface scale 1.25 / 1.5) gets a compact title: smaller logo and
 ## margins, slimmer buttons, no tagline on the shortest, so Quit and the version line stay on screen
 ## (tools/ui_audit.gd). The song tag hides when it would run into the menu.
@@ -563,17 +572,19 @@ func _fit_title() -> void:
 	var crowded: bool = not compact and rows_h > h - 350.0
 	compact = compact or crowded
 	var tiny: bool = h < 560.0
-	_main.add_theme_constant_override("margin_top", 70 if not compact else (22 if tiny else 36))
-	_main.add_theme_constant_override("margin_bottom", 48 if not compact else 16)
+	_main.add_theme_constant_override("margin_top", 48 if not compact else (16 if tiny else 28))
+	_main.add_theme_constant_override("margin_bottom", 40 if not compact else 16)
 	(_fit_refs["title"] as Label).add_theme_font_size_override("font_size", 92 if not compact else (54 if tiny else 68))
 	(_fit_refs["tagline"] as Control).visible = not tiny and not crowded
-	(_fit_refs["spacer2"] as Control).custom_minimum_size.y = 26.0 if not compact else 6.0
+	(_fit_refs["spacer"] as Control).custom_minimum_size.y = 36.0 if not compact else (12.0 if tiny else 20.0)
+	(_fit_refs["spacer2"] as Control).custom_minimum_size.y = 16.0 if not compact else 6.0
+	(_fit_refs["song"] as TitleSongTag).set_edge(32.0 if not compact else 10.0)
 	(_fit_refs["version"] as Control).visible = not tiny
 	_menu_box.add_theme_constant_override("separation", 10 if not compact else 6)
 	for c: Node in _menu_box.get_children():
 		if c is Button:
 			var tall: bool = bool((c as Button).get_meta("tall", false))
-			(c as Button).custom_minimum_size.y = (76.0 if tall else 56.0) if not compact else (62.0 if tall else 44.0)
+			(c as Button).custom_minimum_size.y = (76.0 if tall else 56.0) if not compact else (64.0 if tall else 46.0)
 	_fit_subs()
 	_fit_song()
 
@@ -641,36 +652,47 @@ func _fit_song() -> void:
 		song.visible = fits
 
 
+## A big left-aligned menu entry: glass, or amber for the one that starts the game (`primary`).
 ## `sub` is the second line, or a list of versions of it from longest to shortest (_fit_subs).
-func _menu_button(text: String, cb: Callable, sub: Variant = "") -> Button:
+func _menu_button(text: String, cb: Callable, sub: Variant = "", primary: bool = false) -> Button:
 	var subs: Array = sub if sub is Array else ([sub] if str(sub) != "" else [])
 	sub = str(subs[0]) if not subs.is_empty() else ""
 	var b := Button.new()
-	b.text = text.to_upper()
+	b.text = text
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.custom_minimum_size = Vector2(340, 56 if sub == "" else 76)
 	b.set_meta("tall", sub != "")  # [v6screens] _fit_title
-	b.add_theme_font_size_override("font_size", 21)
-	var pad_l: int = 22
-	var normal: StyleBoxFlat = UITheme.box(Color(0.05, 0.055, 0.06, 0.55), Color(1, 1, 1, 0.1), 1, 3, 12)
-	var hover: StyleBoxFlat = UITheme.box(Color(0.1, 0.09, 0.07, 0.8), UITheme.GOLD, 1, 3, 12)
-	hover.border_width_left = 4
-	var pressed: StyleBoxFlat = hover.duplicate()
-	pressed.bg_color = Color(0.22, 0.15, 0.06, 0.9)
+	b.add_theme_font_size_override("font_size", 22)
+	var normal: StyleBoxFlat
+	var hover: StyleBoxFlat
+	var pressed: StyleBoxFlat
+	if primary:
+		normal = Inst.box(Inst.AMBER)
+		hover = Inst.box(Inst.AMBER.lightened(0.18))
+		pressed = Inst.box(Inst.AMBER.darkened(0.15))
+	else:
+		normal = Inst.box(Color(UITheme.TEAL, 0.8), UITheme.RUST, 1)
+		hover = Inst.box(UITheme.BTN_HOVER, Color(UITheme.ICE, 0.6), 1)
+		hover.border_width_left = 4
+		pressed = hover.duplicate()
+		pressed.bg_color = UITheme.CHOSEN
 	for sb: StyleBoxFlat in [normal, hover, pressed]:
-		sb.content_margin_left = pad_l
+		sb.content_margin_left = SUB_PAD_L
 		if sub != "":
-			sb.content_margin_bottom = 30
+			sb.content_margin_top = 4
+			sb.content_margin_bottom = 28
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("focus", hover)
 	b.add_theme_stylebox_override("pressed", pressed)
 	b.add_theme_stylebox_override("hover_pressed", pressed)
-	b.add_theme_color_override("font_focus_color", UITheme.GOLD)
+	b.add_theme_font_override("font", Inst.strong())
+	for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, Inst.INK if primary else UITheme.CREAM)
 	if sub != "":
-		var l := UITheme.label(sub, 13, Color(0.8, 0.8, 0.76))
+		var l := Inst.text(sub, 15, Color(Inst.INK, 0.85) if primary else UITheme.MUTED)
 		l.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-		l.offset_left = pad_l
+		l.offset_left = SUB_PAD_L
 		l.offset_top = -32
 		l.offset_bottom = -12
 		l.offset_right = -SUB_PAD_R  # [v8ui] never past the button's right edge
@@ -816,6 +838,6 @@ func _on_sub_closed(which: int) -> void:
 	var target: Button = _profiles_btn if which == 4 and _profiles_btn else _first_btn  # [worlds2]
 	for c: Node in _menu_box.get_children():
 		var b: Button = c as Button
-		if b and which == 2 and b.text == tr("Settings").to_upper():
+		if b and which == 2 and b.name == &"Settings":
 			target = b
 	target.grab_focus()

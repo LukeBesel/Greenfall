@@ -49,7 +49,7 @@ func _ready() -> void:
 	name = "NowPlaying"
 	mouse_filter = MOUSE_FILTER_PASS
 	visible = false
-	_glass = UITheme.box(Color(0.037,0.047,0.058,0.9),Color(0.9,0.96,1,0.45),1,13,0)
+	_glass = UITheme.box(Color(UITheme.PLUM,0.9),Color(UITheme.ICE,0.4),1,13,0)
 	_glass.shadow_color = Color(0,0,0,0.42)
 	_glass.shadow_size = 7
 	_glass.shadow_offset = Vector2(0,3)

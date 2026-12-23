@@ -230,7 +230,7 @@ func test_parts_gained_after_a_purchase_start_a_new_gold_total() -> void:
 	GameState.add_currency("parts", BigNum.from_float(0.75))
 	assert_eq(chip.delta_label.text, "-15", "no whole Part yet")
 	GameState.add_currency("parts", BigNum.from_float(0.25))
-	assert_eq(chip.label.text, "PARTS  26")
+	assert_eq(chip.label.text, "26")
 	assert_eq(chip.delta_label.text, "+1")
 	assert_eq(chip.delta_label.get_theme_color("font_color"), CurrencyCluster.gain_color("parts"))
 	GameState.add_currency("cubes", BigNum.from_float(20.0))
@@ -238,7 +238,7 @@ func test_parts_gained_after_a_purchase_start_a_new_gold_total() -> void:
 	assert_eq(_hud._receipt.text, "+20 cubes")
 	GameState.add_currency("parts", BigNum.from_float(1.0))
 	assert_eq(cluster.chip_count(), 1)
-	assert_eq(chip.label.text, "PARTS  27")
+	assert_eq(chip.label.text, "27")
 	assert_eq(chip.delta_label.text, "+2")
 
 
@@ -1067,7 +1067,7 @@ func test_automatic_order_explains_both_debits_in_one_wallet_row() -> void:
 	assert_false(row.visible)
 	assert_true(chip.icon.is_visible_in_tree())
 	assert_eq(chip.delta_label.text, "+3", "both finds are independent of the builder receipt")
-	assert_eq(chip.label.text, "PARTS  303")
+	assert_eq(chip.label.text, "303")
 	assert_eq(wallet.chip_count(), 1)
 	wallet._process(CurrencyCluster.CHIP_LIFE)
 	assert_eq(wallet.chip_count(), 0)
@@ -1130,11 +1130,11 @@ func test_parts_balance_survives_pickups_and_spending() -> void:
 	assert_eq(wallet._chip_map.parts.label.text, wallet._parts_count.text)
 	wallet._process(CurrencyCluster.CHIP_LIFE + 1.0)
 	assert_true(wallet._parts_frame.visible)
-	assert_eq(wallet._parts_count.text, Currencies.short_name("parts") + "  85")
+	assert_eq(wallet._parts_count.text, "85")
 	assert_true(GameState.spend("parts", BigNum.from_float(85)))
 	wallet._process(CurrencyCluster.CHIP_LIFE + 1.0)
 	assert_true(wallet._parts_frame.visible)
-	assert_eq(wallet._parts_count.text, Currencies.short_name("parts") + "  0")
+	assert_eq(wallet._parts_count.text, "0")
 
 
 func test_wallet_responds_to_direct_gains_and_settles_without_replaying_spending() -> void:
