@@ -655,15 +655,8 @@ func _build_fixed(lv: int, drop_lv: int) -> void:
 		var cp := Node3D.new()
 		cp.position = CHARGER
 		_part(cp, 3)
-		cp.add_child(EggProps.mesh(ProcMesh.cyl(1.25, 1.32, 0.12, 40), white, Vector3(0, 0.06, 0)))
-		cp.add_child(EggProps.mesh(ProcMesh.cyl(1.05, 1.05, 0.02, 40), dark, Vector3(0, 0.125, 0)))
 		_charge_mat = Mats.lamp(Color(0.3, 0.85, 1.0), 2.0)
-		cp.add_child(EggProps.mesh(ProcMesh.torus(0.95, 1.05, 48, 4), _charge_mat, Vector3(0, 0.14, 0)))
-		cp.add_child(EggProps.mesh(ProcMesh.torus(0.35, 0.42, 28, 4), _charge_mat, Vector3(0, 0.14, 0)))
-		cp.add_child(EggProps.mesh(ProcMesh.cyl(0.08, 0.12, 1.5, 12), white, Vector3(1.4, 0.75, -0.3)))
-		for yy: float in [0.6, 0.85, 1.1, 1.35]:
-			cp.add_child(EggProps.mesh(ProcMesh.torus(0.1, 0.15, 16, 4), _charge_mat, Vector3(1.4, yy, -0.3)))
-		cp.add_child(EggProps.mesh(ProcMesh.sphere(0.12, 12, 6), orange_glow, Vector3(1.4, 1.6, -0.3)))
+		YardModels.charger(cp, _charge_mat, orange_glow)
 		cp.add_child(EggProps.mesh(ProcMesh.cyl(1.0, 1.0, 1.2, 32), _holo_mat(Color(0.3, 0.85, 1.0), 0.05), Vector3(0, 0.75, 0)))
 		_charge_light = EggProps.glow(Color(0.35, 0.85, 1.0), 1.0, 4.0, Vector3(0, 0.6, 0))
 		cp.add_child(_charge_light)

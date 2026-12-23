@@ -559,8 +559,6 @@ static func run(rt: Node, check: Callable) -> void:
 			so.crews.work_cell(c, 0.4)
 			break
 	g.cells.set_level(g.start_cell(), 3)
-	if g.field.part_pos.size() > 0:  # the detector dug one up
-		g.field.part_found[0] = 1
 	# The workbench: Lumi at the start site's bench anchor gets the prompt, E opens the Upgrades.
 	var so1: SliceOrbit = so
 	p.place_on_sphere(so1.bench_position() + so1.bench_position().normalized() * 0.3, p.forward())

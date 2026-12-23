@@ -140,4 +140,3 @@ Open:
   the other early hints and F is not taught on the bar any more. It belongs on the "Repair Glim" card's line (G1/G10).
 - "New sighting: ..." lines arrive as kind hint (four inside a minute at 20.2-21.3 min) and were already cut as low value.
 - German "Empty your chest into the trash bin" reads "Leere deine Brust in die Mülltonne" (Brust is a person's chest): G10.
-- data/events.json rare_part_signal still says "Follow the violet beam": a second beam by design, behind the Signal Finder.

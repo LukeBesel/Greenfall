@@ -305,3 +305,18 @@ func test_system_locale_mapping() -> void:
 		var code: String = str(l[0])
 		if code != "" and code != "pseudo":
 			assert_true(code in Settings.SYSTEM_LOCALES, "%s selectable by system default" % code)
+
+
+func test_close_buttons_with_a_key_follow_a_language_change() -> void:
+	var was := TranslationServer.get_locale()
+	TranslationServer.set_locale("en")
+	var book := CodexScreen.new()
+	add_child_autofree(book)
+	var bench := UpgradesScreen.new()
+	add_child_autofree(bench)
+	TranslationServer.set_locale("de")
+	await get_tree().process_frame
+	for screen: Node in [book, bench]:
+		var close: Button = screen.get("_close_btn")
+		assert_string_contains(close.text, "Schließen  [")
+	TranslationServer.set_locale(was)

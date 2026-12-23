@@ -67,7 +67,7 @@ func test_old_save_loads_and_saves_round() -> void:
 	var back: Dictionary = SaveManager.migrate(GameState.to_dict())
 	assert_false(JSON.stringify(back).to_lower().contains("ledger"))
 	# The events' memory holds only events that exist: the next pick can't land on the audit.
-	var elig: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 9, "planted": 9, "robots": 2, "max_hex_level": 5, "parts_left": 2})
+	var elig: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 9, "planted": 9, "robots": 2, "max_hex_level": 5})
 	assert_false(elig.has("ledger_audit"))
 	for id: Variant in WorldEvents.persist_state()["recent"]:
 		assert_false(WorldEvents.def(str(id)).is_empty(), "%s is an event that exists" % id)

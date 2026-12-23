@@ -158,17 +158,17 @@ func test_remodelled_structures_stay_inside_their_footprints() -> void:
 func test_signal_tower_tiers_grow_and_keep_their_tip() -> void:
 	var last: float = 0.0
 	for t: int in [1, 2, 3, 4]:
-		var d: Dictionary = YardArt.signal_tower(t)
-		var mi: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.15)
-		add_child_autofree(mi)
-		var tip: Vector3 = d["tip"]
+		var d: Array = YardModels.signal_tower(t)
+		add_child_autofree(d[0])
+		var mi := (d[0] as Node3D).get_node("Tower") as MeshInstance3D
+		var tip: Vector3 = d[1]
 		assert_gt(tip.y, last - 0.001, "tier %d is no shorter than the one before" % t)
 		last = tip.y
 		assert_almost_eq(tip.x, 0.0, 0.001)
 		var ab: AABB = mi.mesh.get_aabb()
 		assert_lt(absf(ab.position.x), 1.5, "tier %d stays on its plinth (dishes aside)" % t)
-		assert_lt(_tris(mi.mesh), 34000, "tier %d triangles" % t)
-	assert_almost_eq((YardArt.signal_tower(1)["tip"] as Vector3).y, 0.265 + 3.0 + 0.3, 0.01)
+		assert_lt(_tris(mi.mesh), 11000, "tier %d triangles" % t)
+	assert_almost_eq(YardModels.TIP_Y[0], 0.265 + 3.0 + 0.3, 0.01)
 
 
 func test_far_base_quay_shares_the_mesh_and_stays_dark() -> void:

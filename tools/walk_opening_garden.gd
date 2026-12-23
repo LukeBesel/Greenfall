@@ -575,8 +575,6 @@ static func _save_for(price: Dictionary, label: String) -> void:
 			for i: int in 40:
 				if GameState.can_afford_all(price) or not WalkOpening._fails.is_empty():
 					break
-				if WalkOpening._wallet("parts") < int(price.get("parts", 0)) and await WalkOpening._dig_part(100.0):
-					continue
 				await WalkOpening._secs(10.0)
 			_mark("saving for " + label)
 	WalkOpening._check(GameState.can_afford_all(price), "earned the price of %s" % label)

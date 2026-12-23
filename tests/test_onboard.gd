@@ -160,13 +160,6 @@ func test_key_hints_strip_builds() -> void:
 	assert_true(k.visible)
 
 
-func test_detector_waits_for_the_checklist() -> void:
-	GameState.flags["tutorial_step"] = 0
-	assert_false(PartDetector.active())
-	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
-	assert_true(PartDetector.active())
-
-
 func test_objective_card_shows_current() -> void:
 	var o := Objectives.new()
 	o.chain = _cfg()["objectives"]
