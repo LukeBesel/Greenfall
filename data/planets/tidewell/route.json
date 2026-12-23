@@ -600,7 +600,7 @@
       "id": "tw_song_deep",
       "text": "Bring the whale to deep water",
       "short": "Deep water",
-      "desc": "The last bit, out to deep water. It is right behind you.",
+      "desc": "The last stretch, out to deep water. It is right behind you.",
       "type": "stat",
       "key": "tw_song_deep",
       "target": 1,

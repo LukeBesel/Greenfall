@@ -1263,7 +1263,7 @@ msgid "W"
 msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:566
-msgid "The hair line isn't on what the note describes yet."
+msgid "The thin line isn't where the note says yet."
 msgstr ""
 
 #: planet/planets/tidewell/lost_scope.gd:668
@@ -1600,7 +1600,7 @@ msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
 msgstr ""
 
 #: planet/planets/tidewell/song_run.gd:632
-msgid "It drags the nets on. Stay beside it."
+msgid "It is dragging the nets. Stay beside it."
 msgstr ""
 
 #: planet/planets/tidewell/song_run.gd:633
@@ -1664,7 +1664,7 @@ msgid "The bell frightens it. Tie the clapper."
 msgstr ""
 
 #: planet/planets/tidewell/song_run.gd:663 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
-msgid "The last bit, out to deep water. It is right behind you."
+msgid "The last stretch, out to deep water. It is right behind you."
 msgstr ""
 
 #: planet/planets/tidewell/song_run.gd:727
@@ -1692,7 +1692,7 @@ msgid "The last net is off. It could swim anywhere now, but it stays by the boat
 msgstr ""
 
 #: planet/planets/tidewell/song_run.gd:889
-msgid "The last bell is quiet. Listen how still it is now."
+msgid "The last bell is quiet. Listen to how still it is now."
 msgstr ""
 
 #: planet/planets/tidewell/song_run.gd:941
@@ -3616,7 +3616,7 @@ msgid "Or first start a crew at %s. The rocket goes there."
 msgstr ""
 
 #: story/free_play.gd:33
-msgid "Or clean on. It counts once you have %s from %s."
+msgid "Or keep cleaning. It counts once you have %s from %s."
 msgstr ""
 
 #: story/free_play.gd:34
@@ -3624,11 +3624,11 @@ msgid "All clean here. Next, get %s on %s."
 msgstr ""
 
 #: story/free_play.gd:36
-msgid "Or clean on. The map marks what is still dirty."
+msgid "Or keep cleaning. The map marks what is still dirty."
 msgstr ""
 
 #: story/free_play.gd:37
-msgid "Or clean on. Your crews go where trash is left."
+msgid "Or keep cleaning. Your crews go where trash is left."
 msgstr ""
 
 #: story/free_play.gd:62 tools/ui_audit_run.gd:478
@@ -4074,7 +4074,7 @@ msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr ""
 
 #: story/objectives.gd:3487
-msgid "The way on opens with %d%% clean (%d%% now) and chapter %d of the story."
+msgid "The way on opens at %d%% clean (%d%% now) and chapter %d of the story."
 msgstr ""
 
 #: story/objectives.gd:3559
@@ -6376,11 +6376,11 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: tools/walk_travel.gd:1488 ui/system_map.gd:1075
+#: tools/walk_travel.gd:1491 ui/system_map.gd:1075
 msgid "Rocket not ready"
 msgstr ""
 
-#: tools/walk_travel.gd:1564 ui/rocket_picker.gd:294 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1567 ui/rocket_picker.gd:294 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr ""
 
@@ -22048,7 +22048,7 @@ msgid "Rose gold"
 msgstr ""
 
 #: data/telescope.json:desc
-msgid "A small observatory dome with a long-range optical array. Look across the system at the other worlds you have visited and watch your crews there at work."
+msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
 msgstr ""
 
 #: data/trash_bin.json:levels[0].name

@@ -3484,7 +3484,7 @@ static func way_label() -> String:
 	var at := Chapters.of_step(ids.find(step_id), ids, pid)
 	if at < 0:
 		return ""
-	return TranslationServer.translate("The way on opens with %d%% clean (%d%% now) and chapter %d of the story.") % [
+	return TranslationServer.translate("The way on opens at %d%% clean (%d%% now) and chapter %d of the story.") % [
 		roundi(Homeward.leave_pct(k) * 100.0), floori((Homeward.clean_share(k) + Homeward.SHARE_EPS) * 100.0), Chapters.number(at)]
 
 

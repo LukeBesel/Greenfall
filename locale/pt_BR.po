@@ -1297,8 +1297,8 @@ msgid "W"
 msgstr "O"
 
 #: planet/planets/tidewell/lost_scope.gd:566
-msgid "The hair line isn't on what the note describes yet."
-msgstr "A linha fina ainda não está sobre o que o bilhete descreve."
+msgid "The thin line isn't where the note says yet."
+msgstr "A linha fina ainda não está onde o bilhete indica."
 
 #: planet/planets/tidewell/lost_scope.gd:668
 msgid "Try a little further to the right."
@@ -1706,7 +1706,7 @@ msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
 msgstr "Ela tem medo do barco. Espere ela subir de novo e vá devagar."
 
 #: planet/planets/tidewell/song_run.gd:632
-msgid "It drags the nets on. Stay beside it."
+msgid "It is dragging the nets. Stay beside it."
 msgstr "Ela continua arrastando as redes. Fique ao lado dela."
 
 #: planet/planets/tidewell/song_run.gd:633
@@ -1770,7 +1770,7 @@ msgid "The bell frightens it. Tie the clapper."
 msgstr "O sino assusta a baleia. Amarre o badalo."
 
 #: planet/planets/tidewell/song_run.gd:663 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
-msgid "The last bit, out to deep water. It is right behind you."
+msgid "The last stretch, out to deep water. It is right behind you."
 msgstr "O último trecho, até as águas profundas. Ela está logo atrás de você."
 
 #: planet/planets/tidewell/song_run.gd:727
@@ -1798,7 +1798,7 @@ msgid "The last net is off. It could swim anywhere now, but it stays by the boat
 msgstr "A última rede saiu. Agora ela poderia nadar para qualquer lugar, mas fica perto do barco."
 
 #: planet/planets/tidewell/song_run.gd:889
-msgid "The last bell is quiet. Listen how still it is now."
+msgid "The last bell is quiet. Listen to how still it is now."
 msgstr "O último sino se calou. Escute como está quieto agora."
 
 #: planet/planets/tidewell/song_run.gd:941
@@ -2210,7 +2210,7 @@ msgstr "Bases acordadas: %d de %d"
 
 #: planet/sites/orbit_sites.gd:271
 msgid "You can fly even if you can't pay the full price."
-msgstr ""
+msgstr "Você pode voar mesmo sem conseguir pagar o preço todo."
 
 #: planet/sites/orbit_sites.gd:327
 msgid "Rocket: wrecked. Wake the %s to repair it."
@@ -2929,7 +2929,7 @@ msgstr "Direcional esquerda / direita: quantos vêm"
 
 #: robots/sphere/command_overlay.gd:263
 msgid "Click - or + to choose how many come"
-msgstr ""
+msgstr "Clique em - ou + para escolher quantos vêm"
 
 #: robots/sphere/command_overlay.gd:292
 msgid "OTHER BASES"
@@ -2965,11 +2965,11 @@ msgstr "Segure %s para pintar   Segure %s para apagar   %s para voltar"
 
 #: robots/sphere/command_overlay.gd:335
 msgid "Click to select   ·   Right-click to undo   ·   Drag to pan   ·   %s to go back"
-msgstr ""
+msgstr "Clique para escolher   ·   Clique direito para desfazer   ·   Arraste para mover   ·   %s para voltar"
 
 #: robots/sphere/command_overlay.gd:340
 msgid "Drag a robot to a hex to send it there"
-msgstr ""
+msgstr "Arraste um robô até um hexágono para enviá-lo"
 
 #: robots/sphere/command_overlay.gd:344
 msgid "Click %s to send the nearest robot"
@@ -3768,7 +3768,7 @@ msgid "Or first start a crew at %s. The rocket goes there."
 msgstr "Ou monte antes uma equipe em %s. O foguete vai até lá."
 
 #: story/free_play.gd:33
-msgid "Or clean on. It counts once you have %s from %s."
+msgid "Or keep cleaning. It counts once you have %s from %s."
 msgstr "Ou continue limpando. Vai contar quando você tiver %s de %s."
 
 #: story/free_play.gd:34
@@ -3776,11 +3776,11 @@ msgid "All clean here. Next, get %s on %s."
 msgstr "Está tudo limpo aqui. Agora consiga %s em %s."
 
 #: story/free_play.gd:36
-msgid "Or clean on. The map marks what is still dirty."
+msgid "Or keep cleaning. The map marks what is still dirty."
 msgstr "Ou continue limpando. O mapa marca o que ainda está sujo."
 
 #: story/free_play.gd:37
-msgid "Or clean on. Your crews go where trash is left."
+msgid "Or keep cleaning. Your crews go where trash is left."
 msgstr "Ou continue limpando. Suas equipes vão para onde ainda há lixo."
 
 #: story/free_play.gd:62 tools/ui_audit_run.gd:478
@@ -4226,7 +4226,7 @@ msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "A bomba de vento tem uma bobina de elevação reserva. Sua equipe pode continuar trabalhando aqui."
 
 #: story/objectives.gd:3487
-msgid "The way on opens with %d%% clean (%d%% now) and chapter %d of the story."
+msgid "The way on opens at %d%% clean (%d%% now) and chapter %d of the story."
 msgstr "O caminho adiante abre com %d%% limpo (%d%% agora) e no capítulo %d da história."
 
 #: story/objectives.gd:3559
@@ -6528,11 +6528,11 @@ msgstr "Voar"
 msgid "Play"
 msgstr "Jogar"
 
-#: tools/walk_travel.gd:1488 ui/system_map.gd:1075
+#: tools/walk_travel.gd:1491 ui/system_map.gd:1075
 msgid "Rocket not ready"
 msgstr "Foguete não está pronto"
 
-#: tools/walk_travel.gd:1564 ui/rocket_picker.gd:294 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1567 ui/rocket_picker.gd:294 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr "Grátis"
 
@@ -6907,7 +6907,7 @@ msgstr "Comprar %d níveis"
 
 #: ui/bench_lists.gd:94
 msgid "Holds %s"
-msgstr ""
+msgstr "Capacidade: %s"
 
 #: ui/bench_lists.gd:113
 msgid "Collect by hand"
@@ -6959,7 +6959,7 @@ msgstr "Base nível %d"
 
 #: ui/bench_lists.gd:260
 msgid "Bales sell for +%d%%"
-msgstr ""
+msgstr "Fardos valem +%d%%"
 
 #: ui/bench_lists.gd:261
 msgid "Build base level %d"
@@ -7304,7 +7304,7 @@ msgstr "%d / %d conhecidos"
 
 #: ui/codex_screen.gd:419
 msgid "Each dim shape is something still out there. Choose one for a hint."
-msgstr ""
+msgstr "Cada silhueta apagada é algo que ainda está por aí. Escolha uma para ver uma dica."
 
 #: ui/codex_screen.gd:639
 msgid "Watch it again"
@@ -7402,7 +7402,7 @@ msgstr "Desbloqueado"
 
 #: ui/codex_screen.gd:1021
 msgid "Still to do"
-msgstr ""
+msgstr "A fazer"
 
 #: ui/codex_screen.gd:1075
 msgid "Unlocked  ·  %s"
@@ -7548,7 +7548,7 @@ msgstr "Tritanopia (azul)"
 
 #: ui/contracts_panel.gd:27
 msgid "Requests start on their own. Do the work, then claim the reward here."
-msgstr ""
+msgstr "Os pedidos começam sozinhos. Faça o trabalho e receba a recompensa aqui."
 
 #: ui/contracts_panel.gd:90
 msgid "With an empty chest, press {open_juno} and choose Scan. Face a metal diamond up close and press {cube}."
@@ -7701,7 +7701,7 @@ msgstr "1 USO"
 
 #: ui/document_view.gd:86
 msgid "MEMORY SHARD  ·  %s"
-msgstr ""
+msgstr "FRAGMENTO DE MEMÓRIA  ·  %s"
 
 #: ui/ending_stats.gd:40
 msgid "Trash cleaned"
@@ -7934,27 +7934,27 @@ msgstr "Aposentar  (+%d peças)"
 
 #: ui/fabricator_panel.gd:54
 msgid "Likely goes to %s"
-msgstr ""
+msgstr "Destino provável: %s"
 
 #: ui/fabricator_panel.gd:147
 msgid "One robot every %s"
-msgstr ""
+msgstr "Um robô a cada %s"
 
 #: ui/fabricator_panel.gd:149
 msgid "Every share is 0: raise one to build."
-msgstr ""
+msgstr "Todas as proporções estão em 0: aumente uma para montar."
 
 #: ui/fabricator_panel.gd:150
 msgid "Mix for every %d robots"
-msgstr ""
+msgstr "Proporção a cada %d robôs"
 
 #: ui/fabricator_panel.gd:216
 msgid "More of this robot"
-msgstr ""
+msgstr "Mais robôs deste tipo"
 
 #: ui/fabricator_panel.gd:216
 msgid "Fewer of this robot. 0 skips it."
-msgstr ""
+msgstr "Menos robôs deste tipo. Com 0, ele é pulado."
 
 #: ui/fabricator_panel.gd:295 ui/fabricator_panel.gd:442 ui/fabricator_panel.gd:457
 msgid "New orders are on hold. Switch off the shuttle to build again."
@@ -7990,7 +7990,7 @@ msgstr "Dê prioridade a um robô. Você paga quando a montagem começa. O desti
 
 #: ui/fabricator_panel.gd:498
 msgid "One order at a time. Cancel the other one first."
-msgstr ""
+msgstr "Só um pedido por vez. Cancele o outro primeiro."
 
 #: ui/frontier_rockets.gd:11
 msgid "FRONTIERS"
@@ -8002,27 +8002,27 @@ msgstr "Inexplorada  ·  fardos rendem x%d aqui"
 
 #: ui/garden_placer.gd:121 ui/photo_panel.gd:143
 msgid "{@move}  move"
-msgstr ""
+msgstr "{@move}  mover"
 
 #: ui/garden_placer.gd:121
 msgid "[k]{kbd:@look} scroll to change item[/k][p]{tool_plant}{tool_water}  change item[/p]"
-msgstr ""
+msgstr "[k]{kbd:@look} roda: trocar item[/k][p]{tool_plant}{tool_water}  trocar item[/p]"
 
 #: ui/garden_placer.gd:121
 msgid "{cube}  turn"
-msgstr ""
+msgstr "{cube}  girar"
 
 #: ui/garden_placer.gd:122
 msgid "{interact}  place"
-msgstr ""
+msgstr "{interact}  colocar"
 
 #: ui/garden_placer.gd:122
 msgid "{scoop}  pick up"
-msgstr ""
+msgstr "{scoop}  pegar"
 
 #: ui/garden_placer.gd:122
 msgid "{ui_cancel}  done"
-msgstr ""
+msgstr "{ui_cancel}  pronto"
 
 #: ui/garden_placer.gd:144
 msgid "Garden Mode opens when this base reaches level 5, or once the Cradle comes home."
@@ -8034,11 +8034,11 @@ msgstr "charme +%.1f"
 
 #: ui/garden_placer.gd:280
 msgid "Here: %s"
-msgstr ""
+msgstr "Aqui: %s"
 
 #: ui/garden_placer.gd:284
 msgid "Charm %.1f. Plants here grow %.1f%% faster."
-msgstr ""
+msgstr "Charme: %.1f. As plantas daqui crescem %.1f%% mais rápido."
 
 #: ui/garden_placer.gd:340
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
@@ -8643,6 +8643,8 @@ msgid ""
 "Chest %d%% full\n"
 "%s"
 msgstr ""
+"Baú %d%% cheio\n"
+"%s"
 
 #: ui/lens_overlay.gd:110
 msgid "Block repaired"
@@ -8727,7 +8729,7 @@ msgstr "Você já pode comprar isto."
 
 #: ui/list_detail.gd:1098
 msgid "After buying"
-msgstr ""
+msgstr "Após a compra"
 
 #: ui/list_detail.gd:1139
 msgid "Pick up trash to earn more."
@@ -8795,7 +8797,7 @@ msgstr "Chapéu"
 
 #: ui/locker_cats.gd:265
 msgid "Leave at home"
-msgstr ""
+msgstr "Deixar em casa"
 
 #: ui/locker_cats.gd:265
 msgid "Walk together"
@@ -8877,7 +8879,7 @@ msgstr "Liso"
 
 #: ui/locker_editors.gd:313
 msgid "A better rocket brings more looks."
-msgstr ""
+msgstr "Um foguete melhor traz mais visuais."
 
 #: ui/locker_panel.gd:192
 msgid "Previous category"
@@ -8929,7 +8931,7 @@ msgstr "Alterações não salvas"
 
 #: ui/lumi_builder.gd:665
 msgid "Your own look"
-msgstr ""
+msgstr "Seu próprio visual"
 
 #: ui/lumi_builder.gd:707
 msgid "Custom colour"
@@ -8973,7 +8975,7 @@ msgstr "Um visual próprio pode usar o bônus de qualquer visual desbloqueado."
 
 #: ui/lumi_builder.gd:877
 msgid "Keep up to %d looks. Load one to try it on, then press Wear look."
-msgstr ""
+msgstr "Guarde até %d visuais. Carregue um para experimentar e depois aperte Usar visual."
 
 #: ui/lumi_builder.gd:882 ui/lumi_builder.gd:924
 msgid "Look %d"
@@ -9151,7 +9153,7 @@ msgstr "Salva o jogo e volta para a tela de título."
 
 #: ui/pause_menu.gd:159
 msgid "Quit saves your game first."
-msgstr ""
+msgstr "Ao sair, o jogo é salvo antes."
 
 #: ui/photo_filters.gd:11
 msgid "Natural"
@@ -9203,11 +9205,11 @@ msgstr "Névoa"
 
 #: ui/photo_mode.gd:27
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: ui/photo_mode.gd:27
 msgid "Double"
-msgstr ""
+msgstr "Dupla"
 
 #: ui/photo_mode.gd:28
 msgid "Orbit Lumi"
@@ -9364,27 +9366,27 @@ msgstr "Salva  %s  (%dx%d)"
 
 #: ui/photo_panel.gd:60
 msgid "Hide"
-msgstr ""
+msgstr "Ocultar"
 
 #: ui/photo_panel.gd:93 ui/photo_panel.gd:127
 msgid "Take photo"
-msgstr ""
+msgstr "Tirar foto"
 
 #: ui/photo_panel.gd:143
 msgid "{@look}  [k]drag to turn[/k][p]turn[/p]"
-msgstr ""
+msgstr "{@look}  [k]arraste para girar[/k][p]girar[/p]"
 
 #: ui/photo_panel.gd:144
 msgid "{kbd:open_globe}{pad:#3}  hide panel"
-msgstr ""
+msgstr "{kbd:open_globe}{pad:#3}  ocultar painel"
 
 #: ui/photo_panel.gd:144
 msgid "{kbd:open_globe}{pad:#3}  show panel"
-msgstr ""
+msgstr "{kbd:open_globe}{pad:#3}  mostrar painel"
 
 #: ui/photo_panel.gd:145
 msgid "{pad:#2}  [p]take photo[/p]"
-msgstr ""
+msgstr "{pad:#2}  [p]tirar foto[/p]"
 
 #: ui/pinned_goal.gd:156
 msgid "Ready to buy"
@@ -9429,7 +9431,7 @@ msgstr "Florada %d%%"
 
 #: ui/profile_picker.gd:311
 msgid "Start over in %s?"
-msgstr ""
+msgstr "Recomeçar em %s?"
 
 #: ui/profile_picker.gd:312
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
@@ -9441,7 +9443,7 @@ msgstr "Escolha seu nome"
 
 #: ui/profile_picker.gd:373
 msgid "Delete %s?"
-msgstr ""
+msgstr "Excluir %s?"
 
 #: ui/profile_picker.gd:374
 msgid "This profile's progress will be erased. This can't be undone."
@@ -9461,7 +9463,7 @@ msgstr "(outro jogo salvo também diz ser deste planeta)"
 
 #: ui/profile_picker.gd:403
 msgid "Recover %s?"
-msgstr ""
+msgstr "Recuperar %s?"
 
 #: ui/profile_picker.gd:404
 msgid "This adds that save back to your planets as it was. No items, Parts or Heirlooms are added. Your current planet does not change."
@@ -9477,7 +9479,7 @@ msgstr "Não foi possível recuperar este jogo salvo. Seus arquivos continuam in
 
 #: ui/profile_picker.gd:425
 msgid "Rename profile"
-msgstr ""
+msgstr "Renomear perfil"
 
 #: ui/profile_picker.gd:448
 msgid "Save"
@@ -9657,7 +9659,7 @@ msgstr "Um voo custa %s."
 
 #: ui/rockets_panel.gd:85
 msgid "At the rocket: choose where to fly."
-msgstr ""
+msgstr "No foguete: escolha para onde voar."
 
 #: ui/rockets_panel.gd:93
 msgid "Not built yet"
@@ -9793,11 +9795,11 @@ msgstr "Restaurar padrões"
 
 #: ui/settings_panel.gd:286
 msgid "This page is back to how it was at the start."
-msgstr ""
+msgstr "Esta página voltou a ser como era no início."
 
 #: ui/settings_panel.gd:369 ui/settings_panel.gd:473
 msgid "Overall volume"
-msgstr ""
+msgstr "Volume geral"
 
 #: ui/settings_panel.gd:376 ui/settings_panel.gd:495
 msgid "Quality preset"
@@ -9837,7 +9839,7 @@ msgstr "Efeitos sonoros"
 
 #: ui/settings_panel.gd:461
 msgid "Scooping, pressing bales and machines."
-msgstr ""
+msgstr "Máquinas, recolher lixo e prensar fardos."
 
 #: ui/settings_panel.gd:462
 msgid "Reward sounds"
@@ -9845,7 +9847,7 @@ msgstr "Sons de recompensa"
 
 #: ui/settings_panel.gd:465
 msgid "The tunes and chimes when you finish or earn something."
-msgstr ""
+msgstr "As melodias e os sininhos quando você termina ou ganha algo."
 
 #: ui/settings_panel.gd:466
 msgid "Wind and animals"
@@ -9853,7 +9855,7 @@ msgstr "Vento e animais"
 
 #: ui/settings_panel.gd:469
 msgid "Wind, water, birds and other animals."
-msgstr ""
+msgstr "Vento, água, pássaros e outros animais."
 
 #: ui/settings_panel.gd:472
 msgid "Volume"
@@ -9861,11 +9863,11 @@ msgstr "Volume"
 
 #: ui/settings_panel.gd:475
 msgid "Everything you hear."
-msgstr ""
+msgstr "Tudo o que você ouve."
 
 #: ui/settings_panel.gd:478
 msgid "The songs while you play and in films."
-msgstr ""
+msgstr "As músicas enquanto você joga e nas cenas."
 
 #: ui/settings_panel.gd:480 ui/settings_panel.gd:834
 msgid "Interface"
@@ -9873,7 +9875,7 @@ msgstr "Interface"
 
 #: ui/settings_panel.gd:483
 msgid "Clicks in menus like this one."
-msgstr ""
+msgstr "Cliques em menus como este."
 
 #: ui/settings_panel.gd:487
 msgid "Rendering"
@@ -9897,11 +9899,11 @@ msgstr "Sua escolha (hardware: %s)."
 
 #: ui/settings_panel.gd:504
 msgid "Restart the game to switch."
-msgstr ""
+msgstr "Reinicie o jogo para mudar."
 
 #: ui/settings_panel.gd:504
 msgid "Light can run better on an older computer."
-msgstr ""
+msgstr "Leve pode rodar melhor em um computador antigo."
 
 #: ui/settings_panel.gd:506
 msgid "Renderer"
@@ -9933,27 +9935,27 @@ msgstr "V-Sync"
 
 #: ui/settings_panel.gd:524
 msgid "Stops the picture from tearing when you look around."
-msgstr ""
+msgstr "Evita que a imagem apareça cortada quando você olha em volta."
 
 #: ui/settings_panel.gd:527
 msgid "Start the test"
-msgstr ""
+msgstr "Iniciar teste"
 
 #: ui/settings_panel.gd:529
 msgid "Speed test"
-msgstr ""
+msgstr "Teste de velocidade"
 
 #: ui/settings_panel.gd:529
 msgid "Walks a short route by itself and shows how smoothly the game runs."
-msgstr ""
+msgstr "Faz um percurso curto sozinho e mostra se o jogo roda com fluidez."
 
 #: ui/settings_panel.gd:533
 msgid "Keys and buttons"
-msgstr ""
+msgstr "Teclas e botões"
 
 #: ui/settings_panel.gd:536
 msgid "Pick a key or button to change it."
-msgstr ""
+msgstr "Escolha uma tecla ou um botão para mudar."
 
 #: ui/settings_panel.gd:539
 msgid "KEYBOARD / MOUSE"
@@ -9965,19 +9967,19 @@ msgstr "CONTROLE"
 
 #: ui/settings_panel.gd:555
 msgid "Reset keys and buttons"
-msgstr ""
+msgstr "Redefinir teclas e botões"
 
 #: ui/settings_panel.gd:561
 msgid "Every key and button is back to normal."
-msgstr ""
+msgstr "Todas as teclas e botões voltaram ao normal."
 
 #: ui/settings_panel.gd:563
 msgid "Start again"
-msgstr ""
+msgstr "Começar de novo"
 
 #: ui/settings_panel.gd:563
 msgid "Puts every key and button back to normal."
-msgstr ""
+msgstr "Faz todas as teclas e botões voltarem ao normal."
 
 #: ui/settings_panel.gd:565
 msgid "Button prompts"
@@ -10041,35 +10043,35 @@ msgstr "%s serve para %s e para %s. Mude um deles."
 
 #: ui/settings_panel.gd:684
 msgid "Left click"
-msgstr ""
+msgstr "Clique esquerdo"
 
 #: ui/settings_panel.gd:685
 msgid "Right click"
-msgstr ""
+msgstr "Clique direito"
 
 #: ui/settings_panel.gd:686
 msgid "Middle click"
-msgstr ""
+msgstr "Clique do meio"
 
 #: ui/settings_panel.gd:711
 msgid "Press the controller button for %s. Wait to keep the old one."
-msgstr ""
+msgstr "Aperte o botão do controle para: %s. Espere para manter o antigo."
 
 #: ui/settings_panel.gd:712
 msgid "Press the key for %s. Esc keeps the old one."
-msgstr ""
+msgstr "Aperte a tecla para: %s. Esc mantém a antiga."
 
 #: ui/settings_panel.gd:721
 msgid "Nothing changed."
-msgstr ""
+msgstr "Nada mudou."
 
 #: ui/settings_panel.gd:817
 msgid "%s does two things now: %s and %s. Change one of them."
-msgstr ""
+msgstr "%s agora faz duas coisas: %s e também %s. Mude uma delas."
 
 #: ui/settings_panel.gd:819
 msgid "%s: now on %s."
-msgstr ""
+msgstr "%s: agora em %s."
 
 #: ui/settings_panel.gd:837
 msgid "Show control hints"
@@ -10077,7 +10079,7 @@ msgstr "Mostrar dicas de controle"
 
 #: ui/settings_panel.gd:838
 msgid "The small list of keys in the corner while you play."
-msgstr ""
+msgstr "A pequena lista de teclas no canto enquanto você joga."
 
 #: ui/settings_panel.gd:839
 msgid "Lumi and Juno's chats"
@@ -10280,7 +10282,7 @@ msgstr "Pronto para decolar"
 
 #: ui/system_map.gd:851
 msgid "clean"
-msgstr ""
+msgstr "limpo"
 
 #: ui/system_map.gd:861 ui/system_map.gd:876
 msgid "Choose a base"
@@ -10296,11 +10298,11 @@ msgstr "Bases neste planeta"
 
 #: ui/system_map.gd:898
 msgid "All planets: %d%% restored"
-msgstr ""
+msgstr "Todos os planetas: %d%% restaurado"
 
 #: ui/system_map.gd:899
 msgid "Relics found: %d of %d"
-msgstr ""
+msgstr "Artefatos encontrados: %d de %d"
 
 #: ui/system_map.gd:901
 msgid "%d Heirloom picks"
@@ -10324,15 +10326,15 @@ msgstr "%s: %s%% limpo"
 
 #: ui/system_map.gd:993
 msgid "The trip home"
-msgstr ""
+msgstr "A viagem para casa"
 
 #: ui/system_map.gd:996
 msgid "Fuel"
-msgstr ""
+msgstr "Combustível"
 
 #: ui/system_map.gd:996
 msgid "Power"
-msgstr ""
+msgstr "Energia"
 
 #: ui/system_map.gd:1065
 msgid "Not discovered yet"
@@ -10448,7 +10450,7 @@ msgstr "Voltar ao sistema"
 
 #: ui/telescope_view.gd:629
 msgid "Right stick or drag: turn and zoom.  Keep an animal in the circle to log it."
-msgstr ""
+msgstr "Analógico direito ou arrastar: girar e dar zoom.  Mantenha um animal no círculo para registrar."
 
 #: ui/telescope_view.gd:702
 msgid ""
@@ -22149,7 +22151,7 @@ msgstr "Módulos laterais"
 
 #: data/style_parts.json:slots[wear].name
 msgid "Weathering"
-msgstr ""
+msgstr "Desgaste"
 
 #: data/style_parts.json:slots[pattern].name
 msgid "Pattern"
@@ -22441,7 +22443,7 @@ msgid "Rose gold"
 msgstr "Ouro rosé"
 
 #: data/telescope.json:desc
-msgid "A small observatory dome with a long-range optical array. Look across the system at the other worlds you have visited and watch your crews there at work."
+msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
 msgstr "Uma pequena cúpula de observatório com lentes de longo alcance. Veja os outros mundos que você visitou e suas equipes trabalhando lá."
 
 #: data/trash_bin.json:levels[0].name
@@ -27546,6 +27548,33 @@ msgstr "Chovia no dia em que plantaram os mangues. O último barco esperou até 
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "Eles sabiam que nunca os veriam crescidos. Você viu, {name}."
+
+#~ msgid "The hair line isn't on what the note describes yet."
+#~ msgstr "A linha fina ainda não está sobre o que o bilhete descreve."
+
+#~ msgid "It drags the nets on. Stay beside it."
+#~ msgstr "Ela continua arrastando as redes. Fique ao lado dela."
+
+#~ msgid "The last bit, out to deep water. It is right behind you."
+#~ msgstr "O último trecho, até as águas profundas. Ela está logo atrás de você."
+
+#~ msgid "The last bell is quiet. Listen how still it is now."
+#~ msgstr "O último sino se calou. Escute como está quieto agora."
+
+#~ msgid "Or clean on. It counts once you have %s from %s."
+#~ msgstr "Ou continue limpando. Vai contar quando você tiver %s de %s."
+
+#~ msgid "Or clean on. The map marks what is still dirty."
+#~ msgstr "Ou continue limpando. O mapa marca o que ainda está sujo."
+
+#~ msgid "Or clean on. Your crews go where trash is left."
+#~ msgstr "Ou continue limpando. Suas equipes vão para onde ainda há lixo."
+
+#~ msgid "The way on opens with %d%% clean (%d%% now) and chapter %d of the story."
+#~ msgstr "O caminho adiante abre com %d%% limpo (%d%% agora) e no capítulo %d da história."
+
+#~ msgid "A small observatory dome with a long-range optical array. Look across the system at the other worlds you have visited and watch your crews there at work."
+#~ msgstr "Uma pequena cúpula de observatório com lentes de longo alcance. Veja os outros mundos que você visitou e suas equipes trabalhando lá."
 
 #~ msgid "You can fly with what you have."
 #~ msgstr "Você pode voar com o que tem."
