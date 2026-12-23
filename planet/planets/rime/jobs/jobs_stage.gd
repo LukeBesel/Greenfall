@@ -300,7 +300,7 @@ func _ground(d: Vector3) -> void:
 
 static func _snow() -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.9, 0.95, 1.0)
+	m.albedo_color = Color(0.5, 0.58, 0.7)  # as bright as the base's own snow in this light
 	m.roughness = 0.92
 	m.albedo_texture = AssetLib.tex("snow_02", "diff")
 	m.normal_enabled = true
