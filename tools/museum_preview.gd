@@ -1,8 +1,8 @@
 extends Node3D
 ## The Museum's hall on a plain yard, without loading a planet:
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 --resolution 960x540 \
-##     res://tools/museum_preview.tscn -- --out=screenshots/museum/a [--shots=front,aisle] [--fill=all|some|none] [--night]
-## Writes <out>_<shot>.png and prints what the hall costs to build and draw. The save is not touched.
+##     res://tools/museum_preview.tscn -- --out=screenshots/museum/a [--shots=front,aisle] [--fill=all|some|none] [--night] [--far]
+## --quality=0 shows the Low meshes, --far the Far ones up close. Writes <out>_<shot>.png and prints what the hall costs to build and draw. The save is not touched.
 
 ## Hall-local camera and target: the front edge is z 0 and the back wall is at -z.
 const SHOTS: Dictionary = {
@@ -16,6 +16,12 @@ const SHOTS: Dictionary = {
 	"back": [Vector3(0.0, 2.4, -7.0), Vector3(0.0, 1.9, -13.0)],
 	"play": [Vector3(0.0, 4.6, 1.5), Vector3(0.0, 0.8, -4.5)],
 	"above": [Vector3(11.0, 12.0, 11.0), Vector3(0.0, 0.0, -6.0)],
+	"rear": [Vector3(-13.0, 5.0, -24.0), Vector3(0.0, 2.0, -6.0)],
+	"wall": [Vector3(15.0, 2.2, 3.0), Vector3(8.5, 1.8, -5.0)],
+	"plinth": [Vector3(-2.5, 1.55, -0.5), Vector3(-1.75, 0.75, -2.15)],
+	"up": [Vector3(0.0, 1.5, -0.6), Vector3(0.0, 4.2, -8.0)],
+	"canopy": [Vector3(6.5, 1.7, 4.0), Vector3(2.0, 2.7, 0.0)],
+	"yard": [Vector3(0.0, 9.5, 14.0), Vector3(0.0, 1.0, -3.0)],
 }
 
 var _shots: PackedStringArray
@@ -44,6 +50,13 @@ func _ready() -> void:
 	_hall.fill_all()
 	print("[museum] finds set out in %.1f ms, the longest piece of it %.1f ms" % [(Time.get_ticks_usec() - t0) / 1000.0, _hall.longest_job / 1000.0])
 	_heavy()
+	if DevHooks.has("far"):  # the far meshes, close enough to judge
+		for n: Node in _hall.find_children("Shell", "MeshInstance3D", true, false):
+			var far := n.get_child(0) as MeshInstance3D
+			var show := MeshInstance3D.new()
+			show.mesh = far.mesh
+			n.add_sibling(show)
+			(n as Node3D).visible = false
 	_cam = Camera3D.new()
 	_cam.fov = 50.0
 	add_child(_cam)
@@ -117,7 +130,7 @@ func _shoot() -> void:
 		_cam.look_at_from_position(SHOTS[s][0], SHOTS[s][1])
 		var roof: Node3D = _hall._roof
 		if roof:
-			roof.visible = s in ["front", "door", "above"]
+			roof.visible = s in ["front", "door", "above", "rear", "wall", "up", "canopy", "yard"]
 		for i: int in 4:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw

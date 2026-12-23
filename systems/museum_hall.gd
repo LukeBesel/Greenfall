@@ -1,9 +1,10 @@
 class_name MuseumHall
 extends RefCounted
 ## The Museum's building and the way finds are set out in it (systems/museum.gd owns the rules).
-## An old works hall put back up: brick outside, plaster inside, a steel front open to the yard and a
-## seamed metal roof. Everything that never changes is merged into one mesh per material, so the hall
-## is a few dozen draw calls. Each find is baked down to one mesh as well (bake()).
+## An old civic hall put back up: cream panel walls on a concrete plinth, a teal steel frame, a timber
+## floor and a seamed metal roof, open to the yard at the front. The building, the plinths and the
+## wall cases are modelled parts joined into two meshes (systems/camp/machines/museum_model.gd); the
+## panes of glass are one more. Each find is baked down to one mesh as well (bake()).
 ## Hall-local space: the front edge is z 0, the back wall is at -depth, x runs across, y 0 is the yard.
 
 const WIDTH := 17.5
@@ -22,18 +23,12 @@ const CASE_D := 0.55         # the wall cases' depth
 const CASE_SHELVES: Array[float] = [0.62, 1.22, 1.82]
 const CASE_TOP := 2.4
 
-const BRICK := Color(0.62, 0.56, 0.53)
-const PLASTER := Color(0.68, 0.73, 0.8)
-const STONE := Color(0.46, 0.49, 0.53)
 const GRAPHITE := Color("2b2d30")
 const CREAM := Color("d9d2c4")
-const ORANGE := Color("d9772b")
-const BRASS := Color(0.5, 0.465, 0.395)
 const INK := Color(0.1, 0.095, 0.09)
 const LAMP := Color(1.0, 0.86, 0.68)
 
 static var _mats: Dictionary = {}
-static var _plinth_mesh: Mesh
 
 
 # --- Measures ---------------------------------------------------------------------------------
@@ -66,21 +61,6 @@ static func mat(id: String) -> Material:
 		return _mats[id]
 	var m: StandardMaterial3D
 	match id:
-		"brick": m = AssetLib.pbr_material("brick_wall_02", 0.62, BRICK, true)
-		"plaster": m = AssetLib.pbr_material("concrete_wall_008", 0.34, PLASTER, true)
-		"floor": m = AssetLib.pbr_material("concrete_floor_worn_001", 0.32, Color(0.66, 0.63, 0.58), true)
-		"stone": m = AssetLib.pbr_material("concrete_wall_008", 0.7, STONE, true)
-		"roof": m = AssetLib.pbr_material("metal_plate", 0.5, Color(0.46, 0.49, 0.5), true)
-		"steel": m = _plain(GRAPHITE, 0.5, 0.35)
-		"card": m = _plain(Color(0.47, 0.455, 0.43), 0.85, 0.0)
-		"band": m = _plain(ORANGE, 0.6, 0.0)
-		"back": m = _plain(Color(0.25, 0.255, 0.26), 0.9, 0.0)
-		"brass": m = _plain(BRASS, 0.5, 0.45)
-		"lamp":
-			m = _plain(LAMP, 0.5, 0.0)
-			m.emission_enabled = true
-			m.emission = LAMP
-			m.emission_energy_multiplier = 1.7
 		"glass":  # the show glass and the windows: nearly clear, it is there for its edge and its shine
 			m = _plain(Color(0.62, 0.72, 0.75, 0.13), 0.06, 0.0)
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -117,24 +97,33 @@ static func _tinted(rough: float, metal: float) -> StandardMaterial3D:
 
 ## The hall without its finds. Its "Roof" child holds everything over head height, so the camera can
 ## see in while Lumi is inside. `rows` holds each row's plinth points, `glass` the ones under a
-## show glass; low: one lamp lights the room.
+## show glass; low: one lamp lights the room. The building and its furniture are modelled
+## (MuseumModel, assets/yard/museum.glb); only the panes of glass are made here.
 static func build(d: float, rows: Array, glass: Array[Vector3], low: bool) -> Node3D:
 	var hall := Node3D.new()
 	hall.name = "Hall"
-	var b := MeshBatch.new()
-	_floor(b, d)
-	_walls(b, d)
-	_front(b)
-	_plinths(b, rows)
-	for p: Vector3 in glass:
-		_box(b, "glass", Vector3(0.84, 0.62, 0.74), p + Vector3(0, PLINTH.y + 0.31, 0), Vector3.ZERO, false)
-	for side: float in [-1.0, 1.0]:
-		_case(b, d, side)
-	b.flush(hall)
 	var roof := Node3D.new()
 	roof.name = "Roof"
+	var points: Array[Vector3] = []
+	for pts: Array in rows:
+		points.append_array(pts)
+	MuseumModel.mount(hall, roof, d, points, glass)
+	var b := MeshBatch.new()
+	for p: Vector3 in glass:
+		_box(b, "glass", Vector3(0.84, 0.62, 0.74), p + Vector3(0, PLINTH.y + 0.31, 0), Vector3.ZERO, false)
+	var hw: float = WIDTH * 0.5
+	var bays: int = MuseumModel.side_bays(d)
+	var span: float = (d - MuseumModel.SIDE_FROM) / bays
+	for side: float in [-1.0, 1.0]:
+		var c: Vector3 = case_span(d, side)
+		_box(b, "glass", Vector3(0.01, CASE_TOP - 0.6, c.y - c.z), Vector3(c.x, (CASE_TOP + 0.58) * 0.5, (c.y + c.z) * 0.5), Vector3.ZERO, false)
+		for i: int in bays:  # the strip of windows between the piers
+			_box(b, "glass", Vector3(0.02, WALL_H - SILL - 0.2, span - 0.4), Vector3(side * (hw - WALL_T * 0.5), (WALL_H + SILL) * 0.5 - 0.06, -MuseumModel.SIDE_FROM - (i + 0.5) * span), Vector3.ZERO, false)
+	b.flush(hall)
 	hall.add_child(roof)
-	_roof(b, d)
+	var pane := PrismMesh.new()  # the front gable, between its bars
+	pane.size = Vector3(WIDTH - 0.3, RIDGE - 0.05, 0.02)
+	b.merge(pane, ProcMesh.xf(Vector3(0, WALL_H + RIDGE * 0.5, -0.2)), mat("glass"), false)
 	b.flush(roof)
 	_lights(hall, d, low)
 	_colliders(hall, d)
@@ -143,158 +132,6 @@ static func build(d: float, rows: Array, glass: Array[Vector3], low: bool) -> No
 
 static func _box(b: MeshBatch, m: String, size: Vector3, pos: Vector3, rot: Vector3 = Vector3.ZERO, shadow: bool = true) -> void:
 	b.merge(ProcMesh.box(size), ProcMesh.xf(pos, rot), mat(m), shadow)
-
-
-static func _floor(b: MeshBatch, d: float) -> void:
-	_box(b, "floor", Vector3(WIDTH, 0.6, d), Vector3(0, FLOOR - 0.3, -d * 0.5), Vector3.ZERO, false)
-	_box(b, "stone", Vector3(WIDTH + 0.5, 0.5, d + 0.5), Vector3(0, FLOOR - 0.29, -d * 0.5 - 0.05), Vector3.ZERO, false)
-	# The sill is a slope, not a step: Lumi rolls in.
-	_box(b, "stone", Vector3(WIDTH - 1.0, 0.3, 1.1), Vector3(0, FLOOR - 0.2, 0.62), Vector3(5.5, 0, 0), false)
-	_box(b, "steel", Vector3(WIDTH - 1.0, 0.02, 0.08), Vector3(0, FLOOR + 0.005, 0.02), Vector3.ZERO, false)
-
-
-static func _walls(b: MeshBatch, d: float) -> void:
-	var hw: float = WIDTH * 0.5
-	# Back wall: brick outside, plaster inside, under a brick gable.
-	_box(b, "brick", Vector3(WIDTH, WALL_H, WALL_T * 0.6), Vector3(0, WALL_H * 0.5, -d + WALL_T * 0.3))
-	_box(b, "plaster", Vector3(WIDTH - WALL_T * 2.0, WALL_H - FLOOR, WALL_T * 0.4), Vector3(0, (WALL_H + FLOOR) * 0.5, -d + WALL_T * 0.8), Vector3.ZERO, false)
-	for side: float in [-1.0, 1.0]:
-		var x: float = side * (hw - WALL_T * 0.3)
-		var xi: float = side * (hw - WALL_T * 0.8)
-		_box(b, "brick", Vector3(WALL_T * 0.6, SILL, d), Vector3(x, SILL * 0.5, -d * 0.5))
-		_box(b, "plaster", Vector3(WALL_T * 0.4, SILL - FLOOR, d - WALL_T), Vector3(xi, (SILL + FLOOR) * 0.5, -d * 0.5), Vector3.ZERO, false)
-		_box(b, "stone", Vector3(WALL_T + 0.1, 0.09, d + 0.04), Vector3(side * (hw - WALL_T * 0.5), SILL, -d * 0.5))
-		_box(b, "steel", Vector3(WALL_T, 0.2, d), Vector3(side * (hw - WALL_T * 0.5), WALL_H - 0.1, -d * 0.5))
-		# Brick piers with a strip of windows between them.
-		var bays: int = maxi(3, roundi(d / 2.7))
-		for i: int in bays + 1:
-			var z: float = -0.2 - i * (d - 0.4) / bays
-			_box(b, "brick", Vector3(WALL_T, WALL_H - SILL, 0.4), Vector3(side * (hw - WALL_T * 0.5), (WALL_H + SILL) * 0.5, z))
-			_box(b, "brick", Vector3(0.14, WALL_H - 0.1, 0.5), Vector3(side * (hw + 0.05), (WALL_H - 0.1) * 0.5, z))
-			if i == bays:
-				continue
-			var span: float = (d - 0.4) / bays
-			_box(b, "glass", Vector3(0.02, WALL_H - SILL - 0.2, span - 0.4), Vector3(side * (hw - WALL_T * 0.5), (WALL_H + SILL) * 0.5 - 0.06, z - span * 0.5), Vector3.ZERO, false)
-			for k: int in 3:
-				_box(b, "steel", Vector3(0.05, WALL_H - SILL - 0.2, 0.04), Vector3(side * (hw - WALL_T * 0.5), (WALL_H + SILL) * 0.5 - 0.06, z - 0.2 - (k + 0.5) * (span - 0.4) / 3.0), Vector3.ZERO, false)
-	# A course of stone at the foot, where the yard's dirt splashes up.
-	_box(b, "stone", Vector3(WIDTH + 0.12, 0.36, 0.12), Vector3(0, 0.18, -d - 0.02))
-	for side: float in [-1.0, 1.0]:
-		_box(b, "stone", Vector3(0.12, 0.36, d), Vector3(side * (hw + 0.02), 0.18, -d * 0.5))
-	# A dark rail to hang the records on.
-	_box(b, "steel", Vector3(9.4, 0.05, 0.05), Vector3(0, 1.3, -d + WALL_T + 0.02), Vector3.ZERO, false)
-
-
-## The open front: brick ends, two steel posts and what stands beside the door.
-static func _front(b: MeshBatch) -> void:
-	var hw: float = WIDTH * 0.5
-	for side: float in [-1.0, 1.0]:
-		_box(b, "brick", Vector3(1.0, WALL_H, 0.42), Vector3(side * (hw - 0.5), WALL_H * 0.5, -0.2))
-		_box(b, "stone", Vector3(1.12, 0.4, 0.54), Vector3(side * (hw - 0.5), 0.2, -0.2))
-		_box(b, "stone", Vector3(1.1, 0.12, 0.52), Vector3(side * (hw - 0.5), WALL_H - 0.06, -0.2))
-		var px: float = side * 3.7
-		for f: float in [-1.0, 1.0]:  # an H section: two flanges and a web
-			_box(b, "steel", Vector3(0.2, WALL_H - FLOOR, 0.025), Vector3(px, (WALL_H + FLOOR) * 0.5, -0.2 + f * 0.1))
-		_box(b, "steel", Vector3(0.025, WALL_H - FLOOR, 0.19), Vector3(px, (WALL_H + FLOOR) * 0.5, -0.2))
-		_box(b, "steel", Vector3(0.36, 0.03, 0.36), Vector3(px, FLOOR + 0.015, -0.2), Vector3.ZERO, false)
-		# A bench outside each end.
-		var bx: float = side * 6.0
-		for k: float in [-0.75, 0.75]:
-			_box(b, "stone", Vector3(0.16, 0.4, 0.42), Vector3(bx + k, 0.2, 1.5))
-		for k: int in 3:
-			b.merge(ProcMesh.box(Vector3(1.9, 0.05, 0.13)), ProcMesh.xf(Vector3(bx, 0.43, 1.36 + k * 0.15)), DecorProps.wood(Color(0.42, 0.3, 0.2)))
-	# The board that counts the collection, just inside on the left.
-	_box(b, "steel", Vector3(2.0, 1.5, 0.05), Vector3(-6.4, 1.62, -0.52))
-	for k: float in [-0.9, 0.9]:
-		_box(b, "steel", Vector3(0.07, 0.9, 0.07), Vector3(-6.4 + k, 0.5, -0.52))
-	_box(b, "band", Vector3(2.0, 0.035, 0.056), Vector3(-6.4, 2.13, -0.52), Vector3.ZERO, false)
-
-
-static func _plinth_body() -> Mesh:
-	if _plinth_mesh == null:
-		var k := KitMesh.Builder.new(5, {}, "restored")
-		k.box("paint:#ffffff", Vector3(PLINTH.x, PLINTH.y - 0.1, PLINTH.z), Transform3D(Basis(), Vector3(0, 0.1 + (PLINTH.y - 0.1) * 0.5, 0)), 0.018)
-		_plinth_mesh = k.commit()
-	return _plinth_mesh
-
-
-static func _plinths(b: MeshBatch, rows: Array) -> void:
-	for pts: Array in rows:
-		for p: Vector3 in pts:
-			b.merge(_plinth_body(), Transform3D(Basis(), p), mat("plaster"))
-			_box(b, "steel", Vector3(PLINTH.x - 0.12, 0.1, PLINTH.z - 0.12), p + Vector3(0, 0.05, 0), Vector3.ZERO, false)
-			_box(b, "brass", Vector3(0.74, 0.2, 0.012), p + Vector3(0, 0.66, PLINTH.z * 0.5 + 0.006), Vector3.ZERO, false)
-
-
-## A long steel and glass case against a side wall, its shelves stepped for small things.
-static func _case(b: MeshBatch, d: float, side: float) -> void:
-	var c: Vector3 = case_span(d, side)
-	var length: float = c.y - c.z
-	var zm: float = (c.y + c.z) * 0.5
-	var xm: float = c.x + side * CASE_D * 0.5
-	_box(b, "steel", Vector3(CASE_D, 0.5, length), Vector3(xm, FLOOR + 0.25, zm))
-	_box(b, "back", Vector3(0.03, CASE_TOP - 0.55, length), Vector3(c.x + side * (CASE_D - 0.02), (CASE_TOP + 0.55) * 0.5, zm), Vector3.ZERO, false)
-	_box(b, "steel", Vector3(CASE_D, 0.07, length), Vector3(xm, CASE_TOP, zm))
-	_box(b, "lamp", Vector3(0.05, 0.02, length - 0.2), Vector3(c.x + side * 0.07, CASE_TOP - 0.045, zm), Vector3.ZERO, false)
-	for y: float in CASE_SHELVES:
-		_box(b, "card", Vector3(CASE_D - 0.08, 0.025, length - 0.04), Vector3(xm, y - 0.0125, zm), Vector3.ZERO, false)
-	var posts: int = maxi(2, roundi(length / 2.4))
-	for i: int in posts + 1:
-		_box(b, "steel", Vector3(0.04, CASE_TOP - 0.55, 0.04), Vector3(c.x + side * 0.02, (CASE_TOP + 0.55) * 0.5, lerpf(c.y - 0.02, c.z + 0.02, float(i) / posts)), Vector3.ZERO, false)
-	_box(b, "glass", Vector3(0.01, CASE_TOP - 0.6, length), Vector3(c.x, (CASE_TOP + 0.58) * 0.5, zm), Vector3.ZERO, false)
-	_box(b, "brass", Vector3(0.012, 0.2, 1.7), Vector3(c.x - side * 0.006, 0.4, zm), Vector3.ZERO, false)
-
-
-static func _roof(b: MeshBatch, d: float) -> void:
-	var half: float = WIDTH * 0.5 + 0.45
-	var slope: float = atan2(RIDGE, WIDTH * 0.5)
-	var run: float = half / cos(slope)
-	var length: float = d + 1.1
-	var zm: float = -d * 0.5 + 0.1
-	for side: float in [-1.0, 1.0]:
-		var basis := Basis(Vector3.BACK, -side * slope)
-		var mid := Vector3(side * half * 0.5, WALL_H + RIDGE - tan(slope) * half * 0.5 + 0.06, zm)
-		b.merge(ProcMesh.box(Vector3(run, 0.07, length)), Transform3D(basis, mid), mat("roof"))
-		var seams: int = roundi(length / 0.62)
-		for i: int in seams + 1:
-			b.merge(ProcMesh.box(Vector3(run, 0.045, 0.03)), Transform3D(basis, mid + basis * Vector3(0, 0.055, -length * 0.5 + i * length / seams)), mat("roof"), false)
-		# Gutter and downpipe.
-		_box(b, "steel", Vector3(0.13, 0.12, length), Vector3(side * (half + 0.02), WALL_H - 0.06, zm))
-	_box(b, "steel", Vector3(0.5, 0.06, length + 0.04), Vector3(0, WALL_H + RIDGE + 0.1, zm))
-	# Gables: brick at the back, glass between steel bars at the front.
-	var tri := PrismMesh.new()
-	tri.size = Vector3(WIDTH, RIDGE, 0.2)
-	b.merge(tri, ProcMesh.xf(Vector3(0, WALL_H + RIDGE * 0.5, -d + 0.12)), mat("brick"))
-	var pane := PrismMesh.new()
-	pane.size = Vector3(WIDTH - 0.3, RIDGE - 0.05, 0.02)
-	b.merge(pane, ProcMesh.xf(Vector3(0, WALL_H + RIDGE * 0.5, -0.2)), mat("glass"), false)
-	for i: int in 9:
-		var x: float = (i - 4) * WIDTH / 10.0
-		var h: float = RIDGE * (1.0 - absf(x) / (WIDTH * 0.5))
-		_box(b, "steel", Vector3(0.06, h, 0.08), Vector3(x, WALL_H + h * 0.5, -0.2))
-	for side: float in [-1.0, 1.0]:
-		var basis := Basis(Vector3.BACK, -side * slope)
-		b.merge(ProcMesh.box(Vector3(run, 0.2, 0.1)), Transform3D(basis, Vector3(side * half * 0.5, WALL_H + RIDGE - tan(slope) * half * 0.5 - 0.06, 0.6)), mat("steel"))
-	# Trusses over the room.
-	var frames: int = maxi(2, roundi(d / 3.2))
-	for i: int in frames:
-		var z: float = -(i + 0.75) * d / (frames + 0.5)
-		_box(b, "steel", Vector3(WIDTH - 0.5, 0.12, 0.1), Vector3(0, WALL_H - 0.02, z))
-		_box(b, "steel", Vector3(0.08, RIDGE, 0.08), Vector3(0, WALL_H + RIDGE * 0.5, z))
-		for side: float in [-1.0, 1.0]:
-			_box(b, "steel", Vector3(0.07, 0.95, 0.07), Vector3(side * WIDTH * 0.25, WALL_H + 0.46, z))
-			_box(b, "steel", Vector3(0.06, 2.4, 0.06), Vector3(side * WIDTH * 0.125, WALL_H + 0.5, z), Vector3(0, 0, side * -66.0), false)
-	# The lintel the name stands on.
-	_box(b, "steel", Vector3(WIDTH - 1.9, 0.62, 0.16), Vector3(0, WALL_H - 0.31, -0.02))
-	_box(b, "band", Vector3(WIDTH - 1.9, 0.04, 0.17), Vector3(0, WALL_H - 0.6, -0.02), Vector3.ZERO, false)
-	# Pendants down the aisle, and one lamp over the name.
-	for i: int in maxi(2, roundi(d / 3.4)):
-		var z: float = -FIRST_ROW - i * 3.4
-		if z < -d + 1.0:
-			break
-		_box(b, "steel", Vector3(0.02, 0.7, 0.02), Vector3(0, WALL_H - 0.3, z), Vector3.ZERO, false)
-		b.merge(ProcMesh.cyl(0.07, 0.3, 0.2, 16), ProcMesh.xf(Vector3(0, WALL_H - 0.72, z)), mat("steel"), false)
-		b.merge(ProcMesh.cyl(0.22, 0.22, 0.03, 16), ProcMesh.xf(Vector3(0, WALL_H - 0.82, z)), mat("lamp"), false)
 
 
 static func _lights(hall: Node3D, d: float, low: bool) -> void:
