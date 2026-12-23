@@ -1,0 +1,155 @@
+extends GutTest
+## Wild plants on cleaned ground past the towns keep out of the buildings that stand there, whether
+## the building was known before the plants came up or joined the keep-out later.
+
+const HOUSE := Vector2(9.0, 8.0)
+
+class FakeWorld extends Node3D:
+	var patch: Node3D
+
+var _grid: SphereGrid
+var _globe: OrbitPlanet
+var _ko: YardKeepOut
+var _green: CellVerdure
+var _home: int = -1  # Lumi's cell; the buildings go on the cells round it
+
+
+func before_all() -> void:
+	_grid = SphereGrid.new()
+	_grid.generate(3)
+	_grid.radius_m = SphereGrid.radius_for(3, 10.0)
+
+
+## Thriving ground all round Lumi, on a globe without towns.
+func before_each() -> void:
+	_home = _grid.cell_at(Vector3(1, 0.2, 0.3))
+	_globe = autofree(OrbitPlanet.new())
+	_globe.grid = _grid
+	_globe.terrain = SphereTerrain.new(_grid)
+	_globe.cells = SphereCells.new(_grid.cell_count())
+	for c: int in _grid.cells_around(_home, 4):
+		_globe.cells.set_junk(c, 0.0)
+		_globe.cells.set_level(c, 5)
+	_globe.field = SphereField.new(_grid, _globe.terrain, _globe.cells)
+	_ko = YardKeepOut.for_ground({"transform": _frame(_home, 0.0)}, _globe.terrain)
+	_globe.field.keep_out = _ko.blocks
+	var w := FakeWorld.new()
+	add_child_autofree(w)
+	w.patch = Node3D.new()
+	w.add_child(w.patch)
+	w.patch.position = _globe.terrain.ground(_grid.centers[_home])
+	_green = CellVerdure.new()
+	w.add_child(_green)
+	_green.set_process(false)
+	_green.setup(w, _globe)
+
+
+## Lets the plants come up (or be done again).
+func _grow() -> void:
+	_green._process(1.0)
+	for k: int in 6000:
+		if _green._todo.is_empty():
+			break
+		_green._process(0.0)
+	assert_true(_green._todo.is_empty(), "every cell has its plants")
+
+
+func _frame(c: int, turn: float) -> Transform3D:
+	var d: Vector3 = _grid.centers[c]
+	return Transform3D(SphereGrid.frame(d).rotated(d, turn), _globe.terrain.ground(d))
+
+
+## The houses: one on each cell of the first ring round Lumi.
+func _houses() -> Array[Transform3D]:
+	var out: Array[Transform3D] = []
+	for c: int in _grid.cells_around(_home, 1):
+		if c != _home:
+			out.append(_frame(c, float(c)))
+	return out
+
+
+func _build(at: Array[Transform3D]) -> void:
+	for fr: Transform3D in at:
+		_ko.add_world(str(fr), [[fr, Rect2(-HOUSE * 0.5, HOUSE)]])
+
+
+## Every spot with a plant: cell -> its transforms, copied.
+func _spots() -> Dictionary:
+	var out: Dictionary = {}
+	for c: int in _green._cache:
+		out[c] = (_green._cache[c]["xf"] as Array).duplicate()
+	return out
+
+
+## Metres from a plant to a box on the ground (0 inside it).
+func _gap(xf: Transform3D, fr: Transform3D, size: Vector2) -> float:
+	var q: Vector3 = fr.affine_inverse() * (xf.origin.normalized() * fr.origin.length())
+	return Vector2(maxf(absf(q.x) - size.x * 0.5, 0.0), maxf(absf(q.z) - size.y * 0.5, 0.0)).length()
+
+
+## [plants inside the houses, grown trees whose crown reaches well into one]
+func _in_the_way(at: Array[Transform3D]) -> Array[int]:
+	var inside: int = 0
+	var crowns: int = 0
+	for c: int in _green._cache:
+		var e: Dictionary = _green._cache[c]
+		for i: int in (e["xf"] as Array).size():
+			var xf: Transform3D = e["xf"][i]
+			for fr: Transform3D in at:
+				var gap: float = _gap(xf, fr, HOUSE)
+				inside += int(gap <= 0.0)
+				if int(e["cls"][i]) == CellVerdure.C_TREE:
+					crowns += int(gap < 4.1 * xf.basis.x.length() * 0.6)
+	return [inside, crowns]
+
+
+func test_plants_keep_out_of_houses_that_were_there_first() -> void:
+	_grow()
+	var free: Dictionary = _spots()
+	var at: Array[Transform3D] = _houses()
+	assert_gt(_in_the_way(at)[0], 20, "without the houses plants stand there")
+	_green.free()
+	before_each()
+	_build(at)
+	_grow()
+	assert_eq(_in_the_way(at), [0, 0] as Array[int], "[inside a house, crown in a wall]")
+	var kept: int = 0
+	var moved: int = 0
+	var beside: int = 0
+	for c: int in _green._cache:
+		for xf: Transform3D in _green._cache[c]["xf"]:
+			kept += 1
+			moved += int(not (free[c] as Array).has(xf))
+			beside += int(at.any(func(fr: Transform3D) -> bool: return _gap(xf, fr, HOUSE) < 1.0))
+	assert_gt(kept, 1000)
+	assert_eq(moved, 0, "every other plant stands where it stood")
+	assert_gt(beside, 5, "and the grass still comes up to the walls")
+
+
+## After a load, and when a far town is built as Lumi comes near, the plants are there first.
+func test_plants_make_room_for_a_house_that_comes_later() -> void:
+	_grow()
+	var at: Array[Transform3D] = _houses()
+	var far: int = -1
+	for c: int in _grid.cells_around(_home, 4):
+		if _green._cache.has(c) and at.all(func(fr: Transform3D) -> bool: return fr.origin.distance_to(_globe.terrain.ground(_grid.centers[c])) > 45.0):
+			far = c
+	assert_ne(far, -1)
+	var untouched: Dictionary = _green._cache[far]
+	_build(at)
+	_grow()
+	assert_eq(_in_the_way(at), [0, 0] as Array[int], "[inside a house, crown in a wall]")
+	assert_true(is_same(_green._cache[far], untouched), "cells away from the houses are not worked out again")
+
+
+func test_no_grass_comes_through_the_floor_of_a_hall_lumi_built() -> void:
+	_grow()
+	var fr: Transform3D = _frame(_home, 0.4)
+	var hall := Vector2(12.0, 10.0)
+	_ko.add_clear_box(fr, hall * 0.5, true)
+	_grow()
+	var on_floor: int = 0
+	for c: int in _green._cache:
+		for xf: Transform3D in _green._cache[c]["xf"]:
+			on_floor += int(_gap(xf, fr, hall - Vector2(0.4, 0.4)) <= 0.0)
+	assert_eq(on_floor, 0)

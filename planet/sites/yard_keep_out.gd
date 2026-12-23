@@ -119,6 +119,7 @@ func add_clear_box(xf: Transform3D, half: Vector2, bare: bool = false) -> void:
 	var ax: Vector3 = xf_inv.basis * xf.basis.x
 	var az: Vector3 = xf_inv.basis * xf.basis.z
 	boxes.append([Vector2(o.x, o.z), Vector2(ax.x, ax.z).normalized(), Vector2(az.x, az.z).normalized(), half, bare])
+	added.append(Vector4(xf.origin.x, xf.origin.y, xf.origin.z, half.length()))
 	version += 1
 
 
@@ -147,6 +148,9 @@ func in_building(dir: Vector3) -> bool:
 
 ## [v4world] Bumped whenever footprints are added: spots checked before can be checked again.
 var version: int = 0
+## Where each building of add_world (not the soft lanes) and each clear box came down, in that order:
+## (its middle, metres to its corners). What chose its ground before looks again only round these.
+var added := PackedVector4Array()
 
 
 # --- [v3city] Town outskirts round any hub: footprints in their own ground frames ----------------
@@ -190,6 +194,9 @@ func add_world(key: Variant, items: Array, soft: bool = false) -> void:
 						_world[k] = []
 					(_world[k] as Array).append([inv, r, rad, soft])
 		_world_n += 1
+		if not soft:
+			var mid: Vector3 = fr * Vector3(r.get_center().x, 0.0, r.get_center().y)
+			added.append(Vector4(mid.x, mid.y, mid.z, r.size.length() * 0.5))
 	version += 1  # [v4world]
 
 
