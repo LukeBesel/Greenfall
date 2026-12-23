@@ -478,13 +478,15 @@ func _let_go() -> void:
 	_tubs = null
 
 
-## A plant leaves its tub, floats out from the edge and goes down among the new green.
+## A plant leaves its tub, floats out from the edge and goes down among the new green. They go in side by
+## side, three on each side of Lumi.
 func _drift(plant: Node3D, k: int, from: Vector3) -> void:
 	plant.reparent(_garden)
-	var a: float = TAU * k / 6.0 + 0.4
-	var to: Vector3 = POOL + Vector3(cos(a) * HALF.x * 0.5, -0.1, sin(a) * HALF.y * 0.5)
+	var edge: float = atan2((from.z - POOL.z) / HALF.y, (from.x - POOL.x) / HALF.x) + [0.75, 0.5, 0.25, -0.25, -0.5, -0.75][k]
+	var over := Vector3(cos(edge) * HALF.x, 0.0, sin(edge) * HALF.y)
+	var to: Vector3 = POOL + over * (0.35 + 0.2 * (k % 3))
 	var tw: Tween = plant.create_tween()
-	tw.tween_property(plant, "position", from + Vector3(0, 0.55, 0) + (to - from) * 0.12, 1.4).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(plant, "position", POOL + over + Vector3(0, 0.75, 0), 1.8 + 0.2 * k).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(plant, "position", Vector3(to.x, WATER_Y - 0.3, to.z), 5.0 + 0.4 * k).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(plant, "scale", Vector3.ONE * 0.01, 5.0)
 	tw.tween_callback(plant.queue_free)

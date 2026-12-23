@@ -34,12 +34,9 @@ static func play(so: SliceOrbit, d: Dictionary) -> SliceOrbit:
 		WalkPlanets._check(WorldParcels.own(d).get("run", false), "the water runs through")
 		if Play.stuck():
 			return null
-		await WalkPlanets._wait(tree, 11.0)
+		await _until(tree, func() -> bool: return _work(d)._thaw > 0.4)
 		await _look(so, d, "7_thawing", Vector3(2.6, 5.0, 10.0), Vector3(6.2, 0.0, 1.2))
-	for i: int in 400:  # a drawn run is slow
-		if WorldParcels.own(d).get("warm", false):
-			break
-		await WalkPlanets._wait(tree, 0.5)
+	await _until(tree, func() -> bool: return WorldParcels.own(d).get("warm", false))
 	WalkPlanets._check(WorldParcels.own(d).get("warm", false), "the ice is gone")
 	so = await _again(so)
 	if so == null:
@@ -52,10 +49,11 @@ static func play(so: SliceOrbit, d: Dictionary) -> SliceOrbit:
 	WalkPlanets._check(WorldParcels.own(d).get("green", false), "the plants are in the pool")
 	if Play.stuck():
 		return null
-	await WalkPlanets._wait(tree, 7.0)
+	await WalkPlanets._wait(tree, 2.5)
+	await Play.shot(tree, "9_letting_go")
+	await _until(tree, func() -> bool: return _work(d)._front > Moss.SPREAD_M * 0.5)
 	await Play.shot(tree, "9_spreading")
-	await WalkPlanets._wait(tree, 6.0)
-	await Play.shot(tree, "9_spread")
+	await _until(tree, func() -> bool: return WorldParcels.at(d) == "done" and not _work(d).busy)
 	await Play.until_done(tree, d)
 	so = await _again(so)
 	if so != null:
@@ -64,6 +62,14 @@ static func play(so: SliceOrbit, d: Dictionary) -> SliceOrbit:
 		await _look(so, d, "10_stays", Vector3(1.0, 5.0, 11.0), Vector3(4.6, 0.0, 1.2))
 		await _look(so, d, "10_close", Vector3(5.0, 1.7, 7.0), Vector3(7.6, 0.3, 2.0))
 	return so
+
+
+## Waits for it; a drawn run is slow.
+static func _until(tree: SceneTree, there: Callable) -> void:
+	for i: int in 600:
+		if there.call():
+			return
+		await WalkPlanets._wait(tree, 0.5)
 
 
 ## Quit and Continue. Not in a run that takes pictures: drawn, a new world takes minutes.
