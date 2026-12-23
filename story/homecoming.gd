@@ -502,7 +502,7 @@ const OUTSIDE := {  # one in each pane over the crossbar, as the last view frame
 	"ochre": Vector3(-39.5, 12.0, 2.5),
 	"tidewell": Vector3(-23.5, 13.2, 2.8),
 	"rime": Vector3(-5.8, 12.4, 2.3),
-	"anvil": Vector3(11.0, 13.4, 2.6),
+	"anvil": Vector3(7.0, 11.6, 2.5),
 }
 const OUTSIDE_FAR := 1500.0
 const VERDANCE_OUTSIDE := Vector3(-130, -383, -690)
@@ -620,14 +620,18 @@ func _shelf() -> bool:
 	lumi.holding = true
 	lumi.look_toward(v + home)
 	lumi.set_happy(0.8)
-	var stand: Vector3 = HomecomingShelf.spot(deg, 3.86, 0.3)
-	var facing := Basis(Vector3.UP, -deg_to_rad(deg))
+	# He stands past the end of the row and turns back to it, so the camera coming along the sill sees his face.
+	var stand: Vector3 = HomecomingShelf.spot(deg + 11.0, 4.15, 0.3)
+	var facing := Basis(Vector3.UP, atan2(stand.x - home.x, stand.z - home.z))
+	var beside: Vector3 = HomecomingShelf.spot(deg + 28.6, 3.93, 1.5)
 	lumi.transform = Transform3D(facing, stand)
 	return await _run([[shelf_line(), SHELF_S]], func(t: float, total: float, dt: float) -> void:
 		var q: float = 0.6 if Settings.reduced_motion else smoothstep(0.0, 1.0, clampf(t / (total - 0.8), 0.0, 1.0))
-		var from: float = clampf(first_deg - 7.0, -27.0, deg - 26.0)
-		var a: float = lerpf(from, deg - 21.0, q)
-		st.aim(v + HomecomingShelf.spot(a, 3.72, 1.5), v + HomecomingShelf.spot(a + lerpf(17.0, 19.0, q), 4.8, 1.17), 44.0)
+		var from: float = clampf(first_deg - 7.0, -27.0, deg - 29.0)
+		var a: float = lerpf(from, deg - 24.0, q)
+		# Close along the things first; it draws back as he comes into the picture.
+		var e: float = smoothstep(0.35, 1.0, q)
+		st.aim(v + HomecomingShelf.spot(a, lerpf(3.72, 3.1, e), 1.5), v + HomecomingShelf.spot(a + lerpf(17.0, 30.8, e), lerpf(4.8, 4.19, e), lerpf(1.17, 1.2, e)), 44.0)
 		lumi.transform = Transform3D(facing, stand + Vector3(0, 0.012 * sin(t * 1.3), 0))
 		var hand: Vector3 = lumi.claw_point() - v
 		var u: float = smoothstep(LAST_DOWN_S - 1.5, LAST_DOWN_S, t)
@@ -635,8 +639,9 @@ func _shelf() -> bool:
 		if t >= LAST_DOWN_S and t - dt < LAST_DOWN_S:
 			lumi.holding = false
 			Audio.film_cue("chime", 1.25, -12.0)
-		var beside: Vector3 = HomecomingShelf.spot(deg + 9.0, 4.05, 1.62)
-		_juno_at(beside, v + home))
+		var share: bool = _juno != null and t > LAST_DOWN_S + 0.7  # it stands: they look at each other
+		lumi.look_toward(_juno.global_position if share else v + home)
+		_juno_at(beside, lumi.global_position + Vector3(0, 0.9, 0) if share else v + home))
 
 
 ## Where the opening began: at the glass, with one small robot looking for something green. True if skipped.
@@ -654,6 +659,8 @@ func _window() -> bool:
 	lumi.set_happy(1.0)
 	lumi.transform = Transform3D(Basis(), WINDOW_SPOT)
 	lumi.look_toward(v + Vector3(-6, 1, -30))
+	for l: Node in st.root_of("vault").find_children("*", "OmniLight3D", true, false):
+		(l as OmniLight3D).light_specular = 0.0  # a lamp mirrored in the glass hung among the worlds like a smudge
 	var reply: float = line_times(WINDOW_LINES)[1] + 0.9
 	var sung: Array[bool] = [false]
 	var skipped: bool = await _run(WINDOW_LINES, func(t: float, total: float, dt: float) -> void:
@@ -700,7 +707,7 @@ func _twinkle(i: int, t: float) -> void:
 				near = (near + Vector3(-0.05, 0.62, -0.05)).normalized()
 				ball.scale = Vector3.ONE * r * 0.045
 			else:
-				ball.scale = Vector3.ONE * r * 0.55
+				ball.scale = Vector3.ONE * r * 0.36
 			ball.position = near * r * 1.02
 			g.add_child(ball)
 			_twinkles.append(m)
