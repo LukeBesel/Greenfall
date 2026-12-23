@@ -66,8 +66,11 @@ class Lite:
 			return
 		add(key, KitMesh.lathe(PackedVector3Array([Vector3(radius, 0, 1), Vector3(radius, l, 1), Vector3(0, l, 1)]), 4), KitMesh.look_y(a, d))
 
-	func tube(key: String, pts: PackedVector3Array, radius: float, _sides: int = 8, bend: float = 0.0) -> void:
-		add(key, KitMesh.sweep(pts, maxf(radius, 0.05), 3, bend), Transform3D.IDENTITY)
+	func tube(key: String, pts: PackedVector3Array, radius: float, _sides: int = 8, _bend: float = 0.0) -> void:
+		var r: float = maxf(radius, 0.05)
+		for i: int in pts.size() - 1:
+			var d: Vector3 = pts[i + 1] - pts[i]
+			add(key, KitMesh.lathe(PackedVector3Array([Vector3(r, 0, 1), Vector3(r, d.length(), 1)]), 3), KitMesh.look_y(pts[i], d))
 
 
 static func build(kind: int, variant: int, restored: bool, far: bool = false) -> ArrayMesh:
@@ -112,14 +115,14 @@ static func X(pos: Vector3, rot: Vector3 = Vector3.ZERO) -> Transform3D:
 
 # --- Routes --------------------------------------------------------------------------------
 
-## One strip of the shell track along +Z, a unit long (scaled to its length per instance): pale
-## crushed shell between two timber kerbs, skirts down the sides so it bridges a dip.
+## One strip of the causeway track along +Z, a unit long (scaled to its length per instance): pale
+## worn paving between two timber kerbs, skirts down the sides so it bridges a dip.
 static func _track(restored: bool) -> ArrayMesh:
 	var hw: float = 1.3
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var shell: Color = Color(0.86, 0.82, 0.72) if restored else Color(0.7, 0.66, 0.57)
-	var kerb: Color = Color(0.5, 0.4, 0.29) if restored else Color(0.4, 0.35, 0.3)
+	var shell: Color = Color(0.8, 0.79, 0.74) if restored else Color(0.6, 0.59, 0.56)
+	var kerb: Color = Color(0.42, 0.36, 0.29) if restored else Color(0.36, 0.33, 0.3)
 	var parts: Array = [[-hw + 0.14, hw - 0.14, 0.0, shell], [-hw, -hw + 0.14, 0.05, kerb], [hw - 0.14, hw, 0.05, kerb]]
 	for pt: Array in parts:
 		var x0: float = pt[0]
@@ -142,11 +145,11 @@ static func _track(restored: bool) -> ArrayMesh:
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
 	mat.vertex_color_is_srgb = true
-	mat.albedo_texture = AssetLib.tex("damp_sand", "diff")
+	mat.albedo_texture = AssetLib.tex("concrete_pavement", "diff")
 	mat.uv1_triplanar = true
 	mat.uv1_world_triplanar = true
 	mat.uv1_scale = Vector3(0.35, 0.35, 0.35)
-	mat.albedo_color = Color(1.9, 1.9, 1.9)
+	mat.albedo_color = Color(1.25, 1.24, 1.2)
 	mat.roughness = 1.0
 	mat.metallic_specular = 0.15
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -191,11 +194,13 @@ static func _post(b: KitMesh.Builder, restored: bool) -> void:
 		b.cyl("paint:slate", 0.12, 0.04, t * X(Vector3(0, 2.8, 0)), 0.01, 8)
 	else:
 		b.box("paint:white", Vector3(0.06, 0.24, 0.95), t * X(Vector3(-0.11, 1.7, -0.22), Vector3(38, 0, 0)), 0.015)
-	for k: int in 6:
-		var a: float = TAU * k / 6.0 + 0.4
-		var r: float = 0.3 + 0.1 * (k % 2)
-		b.add("concrete", KitMesh.pebble(k % 3), Transform3D(Basis(Vector3.UP, a * 2.0).scaled(Vector3.ONE * (0.9 + 0.3 * (k % 3))), Vector3(cos(a) * r, 0.05, sin(a) * r)))
-	b.add("concrete", KitMesh.pebble(1), Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 1.1), Vector3(0.05, 0.3, 0.0)))
+	for k: int in 7:  # the cairn (a kit pebble is about a metre across)
+		var a: float = TAU * k / 7.0 + 0.4
+		var r: float = 0.24 + 0.08 * (k % 2)
+		b.add("concrete", KitMesh.pebble(k % 3), Transform3D(Basis(Vector3.UP, a * 2.0).scaled(Vector3.ONE * (0.2 + 0.06 * (k % 3))), Vector3(cos(a) * r, 0.02, sin(a) * r)))
+	for k2: int in 3:
+		var a2: float = TAU * k2 / 3.0
+		b.add("concrete", KitMesh.pebble(k2), Transform3D(Basis(Vector3.UP, a2).scaled(Vector3.ONE * 0.2), Vector3(cos(a2) * 0.13, 0.2, sin(a2) * 0.13)))
 
 
 ## A pile marker in the channel: three piles lashed at the head, a top mark (0 red square,
@@ -283,10 +288,8 @@ static func _shack(b: KitMesh.Builder, variant: int, restored: bool) -> void:
 		for k5: int in 8:  # sheet laps
 			b.box(roof, Vector3(0.05, 0.03, sl), t * X(Vector3(-cw * 0.5 + 0.1 + 0.5 * k5, top + rise * 0.5 + 0.035, cz + sgn * run * 0.5), Vector3(sgn * pitch, 0, 0)), 0.006)
 	b.box(TIMBER_D, Vector3(cw + 0.7, 0.1, 0.16), t * X(Vector3(0, top + rise + 0.02, cz)), 0.02)
-	for sx: float in [-1.0, 1.0]:
-		for k6: int in 4:  # stepped gable boards
-			var f: float = (k6 + 0.5) / 4.0
-			b.box(wall, Vector3(0.09, rise / 4.0 + 0.02, cd * (1.0 - f)), t * X(Vector3(sx * cw * 0.5, top + rise * f, cz)), 0.008)
+	for sx: float in [-1.0, 1.0]:  # the gable ends
+		b.add(wall, KitMesh._prim("twsea_gable_%.2f_%.2f" % [cd, rise], _gable_prim.bind(cd, rise, 0.1)), t * X(Vector3(sx * cw * 0.5, top, cz)))
 	# Porch rail, steps down the front.
 	var pz: float = 1.85
 	for px: float in [-2.1, -0.9, 0.9, 2.1]:
@@ -344,7 +347,7 @@ static func _shed(b: KitMesh.Builder, restored: bool) -> void:
 		b.box(TIMBER, Vector3(1.9, 0.12, 0.14), X(Vector3(0, 0.62, tz)), 0.015)
 		for sx3: float in [-0.8, 0.8]:
 			b.rod(TIMBER, Vector3(sx3 * 1.2, -0.3, tz), Vector3(sx3, 0.62, tz), 0.05, 6)
-	var hull: ArrayMesh = TideProps.hull_mesh(4.6, 1.6, 0.75, 0.3, 1.2, 0.14)
+	var hull: Mesh = _hull(b, TideProps.hull_mesh(4.6, 1.6, 0.75, 0.3, 1.2, 0.14))
 	var hx: Transform3D = X(Vector3(0, 0.68, 0), Vector3(0, 0, 0.0 if restored else 9.0))
 	TideProps.add_mesh(b, "paint:orange", hull, hx, 0)
 	TideProps.add_mesh(b, ANTIFOUL, hull, hx, 1)
@@ -406,24 +409,28 @@ static func _rack(b: KitMesh.Builder, variant: int, restored: bool) -> void:
 static func _saltpan(b: KitMesh.Builder, restored: bool) -> void:
 	var hw: float = 4.5
 	var hd: float = 3.5
+	var kerb: String = TIMBER if restored else TIMBER_GREY
 	for sz: float in [-1.0, 1.0]:
-		b.box("concrete", Vector3(hw * 2.0, 0.9, 0.32), X(Vector3(0, -0.27, sz * (hd - 0.16))), 0.05)
+		b.box(kerb, Vector3(hw * 2.0, 0.9, 0.14), X(Vector3(0, -0.2, sz * (hd - 0.07))), 0.02)
+		for kp: int in 6:
+			b.box(TIMBER_D, Vector3(0.12, 1.0, 0.12), X(Vector3(-hw + 0.3 + (hw * 2.0 - 0.6) * kp / 5.0, -0.12, sz * (hd + 0.06))), 0.015)
 	for sx: float in [-1.0, 1.0]:
-		b.box("concrete", Vector3(0.32, 0.9, hd * 2.0 - 0.6), X(Vector3(sx * (hw - 0.16), -0.27, 0)), 0.05)
-	b.box("snow" if restored else "dirt", Vector3(hw * 2.0 - 0.6, 0.5, hd * 2.0 - 0.6), X(Vector3(0, -0.19 if restored else -0.22, 0)), 0.01)
-	b.box(TIMBER_D, Vector3(0.9, 0.5, 0.07), X(Vector3(1.6, 0.1, hd - 0.16)), 0.01)
-	for sx2: float in [-0.5, 0.5]:
-		b.box(TIMBER_D, Vector3(0.1, 0.9, 0.12), X(Vector3(1.6 + sx2, 0.2, hd - 0.16)), 0.01)
+		b.box(kerb, Vector3(0.14, 0.9, hd * 2.0 - 0.28), X(Vector3(sx * (hw - 0.07), -0.2, 0)), 0.02)
+		for kp2: int in 4:
+			b.box(TIMBER_D, Vector3(0.12, 1.0, 0.12), X(Vector3(sx * (hw + 0.06), -0.12, -hd + 1.2 + (hd * 2.0 - 2.4) * kp2 / 3.0)), 0.015)
+	b.box("snow" if restored else "concrete", Vector3(hw * 2.0 - 0.28, 0.5, hd * 2.0 - 0.28), X(Vector3(0, -0.16 if restored else -0.2, 0)), 0.01)
+	b.box(TIMBER_D, Vector3(0.9, 0.5, 0.07), X(Vector3(1.6, 0.12, hd - 0.02)), 0.01)  # the sluice board
 	if restored:
 		var cone := PackedVector3Array([Vector3(0.62, 0, 1), Vector3(0.3, 0.3, 1), Vector3(0.06, 0.46, 1), Vector3(0, 0.47, 1)])
-		for p: Vector3 in [Vector3(-2.6, 0.05, -1.4), Vector3(-1.2, 0.05, -1.7), Vector3(0.3, 0.05, -1.5), Vector3(-2.4, 0.05, 0.9)]:
+		for p: Vector3 in [Vector3(-2.6, 0.08, -1.4), Vector3(-1.2, 0.08, -1.7), Vector3(0.3, 0.08, -1.5), Vector3(-2.4, 0.08, 0.9)]:
 			b.add("snow", KitMesh.lathe(cone, 12), Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * (0.8 + 0.25 * absf(sin(p.x * 3.0)))), p))
-		b.rod(TIMBER, Vector3(2.4, 0.1, 0.4), Vector3(3.9, 0.55, 2.9), 0.025, 5)  # the rake against the kerb
-		b.box(TIMBER, Vector3(0.6, 0.05, 0.08), X(Vector3(2.4, 0.09, 0.4), Vector3(0, 30, 0)), 0.01)
+		b.rod(TIMBER, Vector3(2.4, 0.12, 0.4), Vector3(3.9, 0.5, 2.9), 0.025, 5)  # the rake against the kerb
+		b.box(TIMBER, Vector3(0.6, 0.05, 0.08), X(Vector3(2.4, 0.11, 0.4), Vector3(0, 30, 0)), 0.01)
 	else:
-		for k: int in 5:
-			b.add("concrete", KitMesh.pebble(k % 3), Transform3D(Basis(Vector3.UP, k * 1.3).scaled(Vector3.ONE * (1.2 + 0.4 * (k % 2))), Vector3(-3.0 + 1.5 * k, 0.07, -1.0 + 0.9 * (k % 3))))
-		b.box("concrete", Vector3(1.4, 0.3, 0.3), X(Vector3(-2.2, 0.12, hd + 0.3), Vector3(0, 24, 8)), 0.05)  # a slumped length of kerb
+		# Dried out: a grey bed, a few lumps of sludge, a kerb board down.
+		for cr: Array in [[-2.4, -1.2, 0.3], [0.6, 1.1, 1.9], [2.3, -1.6, 0.9], [-1.0, 1.9, 2.6], [-3.2, 1.4, 4.0]]:
+			b.add("concrete", KitMesh.pebble(int(cr[2] * 3.0) % 3), Transform3D(Basis(Vector3.UP, float(cr[2])).scaled(Vector3(0.32, 0.2, 0.26)), Vector3(float(cr[0]), 0.08, float(cr[1]))))
+		b.box(TIMBER_GREY, Vector3(2.2, 0.5, 0.1), X(Vector3(-2.2, 0.05, hd + 0.35), Vector3(62, 6, 0)), 0.02)
 
 
 ## A mangrove stand: a handful of small trees on arched prop roots; bare grey snags as a ruin.
@@ -449,10 +456,11 @@ static func _mangrove(b: KitMesh.Builder, variant: int, restored: bool) -> void:
 			var ba: float = TAU * k2 / 3.0 + rng.randf()
 			var tip: Vector3 = top + Vector3(cos(ba) * 0.7, rng.randf_range(0.25, 0.7), sin(ba) * 0.7) * s
 			b.rod(bark, top.lerp(knot, 0.25 * k2), tip, 0.035 * s, 5)
-			if restored:
-				KitProps.bush(b, Transform3D(Basis.IDENTITY, tip + Vector3(0, -0.5 * s, 0)), rng.randf_range(0.55, 0.8) * s)
+			var leaf_r: float = rng.randf_range(0.55, 0.8) * s
+			if restored and not b is Lite:
+				KitProps.bush(b, Transform3D(Basis.IDENTITY, tip + Vector3(0, -0.5 * s, 0)), leaf_r)
 		if restored:
-			KitProps.bush(b, Transform3D(Basis.IDENTITY, top + Vector3(0, -0.2 * s, 0)), 0.85 * s)
+			KitProps.bush(b, Transform3D(Basis.IDENTITY, top + Vector3(0, -0.2 * s, 0)), (1.1 if b is Lite else 0.85) * s)
 
 
 # --- Boats ---------------------------------------------------------------------------------
@@ -460,7 +468,7 @@ static func _mangrove(b: KitMesh.Builder, variant: int, restored: bool) -> void:
 ## A skiff, waterline at y = 0: the lofted hull (TideProps.hull_mesh) with a coaming, thwarts,
 ## a foredeck cleat and an outboard.
 static func _boat(b: KitMesh.Builder, variant: int, restored: bool) -> void:
-	var hull: ArrayMesh = TideProps.hull_mesh(4.8, 1.7, 0.78, 0.32, 1.3, 0.16)
+	var hull: Mesh = _hull(b, TideProps.hull_mesh(4.8, 1.7, 0.78, 0.32, 1.3, 0.16))
 	var hx: Transform3D = X(Vector3(0, -0.3, 0))
 	TideProps.add_mesh(b, HULLS[variant % HULLS.size()], hull, hx, 0)
 	TideProps.add_mesh(b, ANTIFOUL, hull, hx, 1)
@@ -482,7 +490,7 @@ static func _boat(b: KitMesh.Builder, variant: int, restored: bool) -> void:
 
 ## A work boat, waterline at y = 0: a 9 m hull, a wheelhouse aft, a mast and derrick, a winch.
 static func _workboat(b: KitMesh.Builder, variant: int, restored: bool) -> void:
-	var hull: ArrayMesh = TideProps.hull_mesh(8.8, 3.0, 1.5, 0.62, 2.3, 0.4)
+	var hull: Mesh = _hull(b, TideProps.hull_mesh(8.8, 3.0, 1.5, 0.62, 2.3, 0.4))
 	var hx: Transform3D = X(Vector3(0, -0.6, 0))
 	var col: String = "paint:navy" if variant == 0 else "paint:#2f6b5e"
 	TideProps.add_mesh(b, col, hull, hx, 0)
@@ -633,7 +641,7 @@ static func _rig(b: KitMesh.Builder, restored: bool) -> void:
 
 ## A coaster aground: a 15 m hull heeled over, a deckhouse and a funnel aft, the mast down.
 static func _wreck(b: KitMesh.Builder) -> void:
-	var hull: ArrayMesh = TideProps.hull_mesh(15.0, 4.4, 2.5, 1.0, 3.6, 0.7)
+	var hull: Mesh = _hull(b, TideProps.hull_mesh(15.0, 4.4, 2.5, 1.0, 3.6, 0.7))
 	TideProps.add_mesh(b, "paint:navy", hull, Transform3D.IDENTITY, 0)
 	TideProps.add_mesh(b, ANTIFOUL, hull, Transform3D.IDENTITY, 1)
 	var dy: float = 2.5
@@ -679,3 +687,50 @@ static func _floats(b: KitMesh.Builder, restored: bool) -> void:
 static func _railing(b: KitMesh.Builder, t: Transform3D, a: Vector3, c: Vector3, height: float, key: String, state: String) -> void:
 	if not b is Lite:
 		KitProps.railing(b, t, a, c, height, key, state)
+
+
+## A gable end as kit primitive arrays: a triangle `depth` wide (along Z) and `rise` high, `thick`
+## through (along X), standing on y = 0.
+static func _gable_prim(depth: float, rise: float, thick: float) -> Array:
+	var hz: float = depth * 0.5
+	var hx: float = thick * 0.5
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var c := PackedColorArray()
+	var uv := PackedVector2Array()
+	var idx := PackedInt32Array()
+	for sx: float in [-1.0, 1.0]:
+		var base: int = v.size()
+		for p: Vector3 in [Vector3(sx * hx, 0, -hz), Vector3(sx * hx, 0, hz), Vector3(sx * hx, rise, 0)]:
+			v.append(p)
+			n.append(Vector3(sx, 0, 0))
+			c.append(Color(0.0, 1.0, 0.0))
+			uv.append(Vector2(p.z, p.y))
+		idx.append_array([base, base + 2, base + 1] if sx < 0.0 else [base, base + 1, base + 2])
+	for sz: float in [-1.0, 1.0]:
+		var nrm: Vector3 = Vector3(0, hz, sz * rise).normalized()
+		var base2: int = v.size()
+		for p2: Vector3 in [Vector3(-hx, 0, sz * hz), Vector3(hx, 0, sz * hz), Vector3(hx, rise, 0), Vector3(-hx, rise, 0)]:
+			v.append(p2)
+			n.append(nrm)
+			c.append(Color(1.0, 1.0, 0.0))
+			uv.append(Vector2(p2.x, p2.y))
+		idx.append_array([base2, base2 + 1, base2 + 2, base2, base2 + 2, base2 + 3] if sz < 0.0 else [base2, base2 + 2, base2 + 1, base2, base2 + 3, base2 + 2])
+	return [v, n, c, uv, idx]
+
+
+## The hull for a builder: a far piece gets a lighter one (the lofted hull is 900 triangles and
+## has no index, so it is indexed first for AssetLib.lite).
+static var _lite_hulls: Dictionary = {}
+
+
+static func _hull(b: KitMesh.Builder, full: ArrayMesh) -> Mesh:
+	if not b is Lite:
+		return full
+	var id: int = full.get_instance_id()
+	if not _lite_hulls.has(id):
+		var st := SurfaceTool.new()
+		st.create_from(full, 0)
+		st.index()
+		_lite_hulls[id] = [AssetLib.lite(st.commit(), 240), full]  # (the hull is kept so its id stays its own)
+	return _lite_hulls[id][0]

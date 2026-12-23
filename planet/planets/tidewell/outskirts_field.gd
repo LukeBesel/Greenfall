@@ -31,7 +31,7 @@ var _keep_out: YardKeepOut
 var _cfg: Dictionary = {}
 var _view_m: float = 440.0
 var _small_m: float = 230.0
-var _near_m: float = 80.0
+var _near_m: float = 60.0
 var _collide_m: float = 60.0
 var _rebuild_m: float = 40.0
 var _budget_us: int = 2500
@@ -53,6 +53,7 @@ var _ensuring: bool = false
 var _clean_frac: Dictionary = {}  # cell -> bool (restored look)
 var _was_clean: Dictionary = {}
 var _dirty_in: float = -1.0
+var _foot: Dictionary = {}       # cell -> [[world -> piece frame, Rect2, radius]] (blocks())
 
 
 func setup(ctx: Dictionary) -> void:
@@ -117,8 +118,45 @@ func solid_circles_near(dir: Vector3, m: float) -> Array:
 	return out
 
 
+## Whether a direction lies under a land piece's footprint (grown 1 m) or on the track's lane:
+## the junk field's keep-out (SphereField.keep_out takes this Callable) on a planet that has no
+## YardKeepOut, so no junk is laid inside a shack or on the track.
+func blocks(dir: Vector3) -> bool:
+	if plan == null:
+		return false
+	var d: Vector3 = dir.normalized()
+	for o: int in _grid.cells_around(_grid.cell_at(d), 1):
+		var fp: Variant = _foot.get(o)
+		if fp == null:
+			fp = _footprints(o)
+			_foot[o] = fp
+		for f: Array in fp:
+			var lp: Vector3 = (f[0] as Transform3D) * (d * float(f[2]))
+			if (f[1] as Rect2).has_point(Vector2(lp.x, lp.z)):
+				return true
+	return false
+
+
+func _footprints(c: int) -> Array:
+	var out: Array = []
+	if plan.is_water(c):
+		return out
+	_decide(c)
+	for e: Array in plan.decide(c):
+		var k: int = e[0]
+		if Plan.WHERE[k] == 1:
+			continue
+		var xf: Transform3D = e[1]
+		var sz: Vector2 = e[2]
+		var fr := Transform3D(xf.basis.orthonormalized(), xf.origin)
+		var r: Rect2 = Rect2(-0.8, 0.0, 1.6, sz.y) if k == Plan.K_TRACK else Rect2(-sz * 0.5, sz).grow(1.0)
+		out.append([fr.affine_inverse(), r, xf.origin.length()])
+	return out
+
+
 func is_settled() -> bool:
-	return _last_pos != Vector3.INF and _pending_at >= _pending.size() and _queue.is_empty()
+	return _last_pos != Vector3.INF and _pending_at >= _pending.size() and _queue.is_empty() \
+		and focus != null and is_instance_valid(focus) and focus.global_position.distance_to(_last_pos) <= _rebuild_m
 
 
 # --- Streaming -----------------------------------------------------------------------------

@@ -181,6 +181,24 @@ func test_hook_builds_its_node() -> void:
 		if ch is MultiMeshInstance3D:
 			drawn += (ch as MultiMeshInstance3D).multimesh.instance_count
 	assert_eq(drawn, int(stats["items"]), "every piece in view is in a MultiMesh")
+	# The junk keep-out: a solid land piece's middle is blocked, open ground far from any is not.
+	var plan: Plan = node.get("plan")
+	var checked: int = 0
+	for c: int in grid.cells_within(focus.global_position.normalized(), 200.0):
+		var lst: Array = plan.decide(c)
+		if lst.is_empty() and not plan.is_water(c):
+			var free: bool = true
+			for o: int in grid.cells_around(c, 2):
+				if not plan.decide(o).is_empty():
+					free = false
+			if free:
+				assert_false(bool(node.call("blocks", grid.centers[c])), "open ground is not kept out")
+				checked += 1
+		for e: Array in lst:
+			if Plan.WHERE[int(e[0])] != 1 and not plan.is_water(c) and int(e[0]) != Plan.K_TRACK:
+				assert_true(bool(node.call("blocks", (e[1] as Transform3D).origin)), "%s keeps junk out" % Plan.NAMES[int(e[0])])
+				checked += 1
+	assert_gt(checked, 3, "keep-out checked on pieces and open ground")
 	# Cleaning the hexes round a piece turns it to its restored look.
 	var cells: SphereCells = w["cells"]
 	for c: int in grid.cells_within(focus.global_position.normalized(), 200.0):

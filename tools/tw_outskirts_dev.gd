@@ -14,6 +14,9 @@ var _eye: Camera3D
 var _tour: PackedStringArray = []
 var _tour_at: int = -1
 var _tour_wait: float = 0.0
+var _ab: int = -1
+var _ab_t: int = 0
+var _ab_hold: bool = false
 
 
 func _find(n: Node, depth: int) -> Node:
@@ -51,11 +54,16 @@ func _process(delta: float) -> void:
 			if fld != null and not fld.pile_block.is_valid():
 				fld.pile_block = Callable(_node, "is_track_cell")
 				fld.before_lay = Callable(_node, "ensure_decided")
+			if fld != null and not fld.keep_out.is_valid():  # no YardKeepOut on this planet: the node's own footprints
+				fld.keep_out = Callable(_node, "blocks")
 			print("[tw-outskirts] attached: %d hubs, %d routes, keep_out=%s" % [hubs.size(), (_node.get("plan") as Plan).routes.size(), ctx["keep_out"] != null])
 		return
 	_t += delta
 	if _eye != null and not _eye.current:
 		_eye.make_current()
+	if Loader.active:  # the loading screen is still up
+		_t = 0.0
+		return
 	if DevHooks.has("tw-tour"):  # a software-rendered frame takes seconds: do the frames' worth of deciding now
 		for _i: int in 80:
 			if bool(_node.call("is_settled")):
@@ -186,14 +194,30 @@ func _tour_step(delta: float) -> void:
 	if _tour.is_empty():
 		_tour = DevHooks.get_s("tw-tour", "shack").split(";", false)
 		_tour_at = -1
-		_tour_wait = 0.0
+		_tour_wait = 12.0
 	_tour_wait -= 1.0
 	if delta < 0.0 or _tour_wait > 0.0:
 		return
-	if _tour_at >= 0:
+	if _tour_at >= 0 and not _ab_hold:
 		var img: Image = get_viewport().get_texture().get_image()
 		var path: String = "%s/%d_%s.png" % [DevHooks.get_s("tw-tour-dir", "/tmp"), _tour_at, _tour[_tour_at].split(",")[0]]
 		print("[tw-outskirts] shot %s %s stats %s" % [path, "ok" if img != null and img.save_png(path) == OK else "FAILED", str(_node.get("stats"))])
+	if _ab >= 0 or (_tour_at == _tour.size() - 1 and DevHooks.has("tw-ab")):
+		# --tw-ab: at the last stop, the same view with the outskirts drawn and hidden.
+		_ab += 1
+		if _ab > 0:
+			print("[tw-outskirts] ab %s: draw_calls=%d prims=%d frame_ms=%.0f" % ["shown" if _ab == 1 else "hidden",
+				int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)),
+				int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)),
+				(Time.get_ticks_msec() - _ab_t) / 6.0])
+		if _ab < 2:
+			_node.visible = _ab == 0
+			_ab_t = Time.get_ticks_msec()
+			_tour_wait = 6.0
+			_tour_at = -2 if _tour_at < 0 else _tour_at
+			_ab_hold = true
+			return
+		_node.visible = true
 	_tour_at += 1
 	if _tour_at >= _tour.size():
 		_report()

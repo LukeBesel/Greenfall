@@ -2,7 +2,7 @@
   "_doc": "[tw-sea] What lies between Tidewell's bases (planet/planets/tidewell/outskirts_*.gd, entered through hooks.gd outskirts()). Distances in metres, chances 0..1 per hex (hexes are about 17 m apart). Land or water is read per hex from the globe at run time, so these numbers hold for any sea share.",
   "view_m": 440,
   "small_m": 230,
-  "near_m": 80,
+  "near_m": 60,
   "collide_m": 60,
   "rebuild_m": 25,
   "decide_usec": 2500,
@@ -11,7 +11,7 @@
   "min_gap_m": 2.4,
   "restore": {"_doc": "A piece shows its restored look when this share of the hexes within `rings` of it is clean.", "rings": 2, "at": 0.6, "refresh_s": 1.5},
   "routes": {
-    "_doc": "Each base is joined to its `links` nearest bases along the short arc. On water the arc is a buoyed channel (a buoy every marker_m, alternating sides channel_half_m off the line, every dolphin_every-th a pile marker); on land a shell track of piece_m strips with a way post every post_m.",
+    "_doc": "Each base is joined to its `links` nearest bases along the short arc. On water the arc is a buoyed channel (a buoy every marker_m, alternating sides channel_half_m off the line, every dolphin_every-th a pile marker); on land a paved causeway track of piece_m strips with a way post every post_m.",
     "links": 2,
     "piece_m": 6.0,
     "track_w": 2.6,

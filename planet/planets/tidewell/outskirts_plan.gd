@@ -4,7 +4,7 @@ extends RefCounted
 ##
 ##   routes   every base is joined to its nearest bases along the short arc. Over water the arc is a
 ##            buoyed channel (buoys on alternating sides, now and then a pile marker); over land it
-##            is a shell track with way posts. Nothing else stands on a route.
+##            is a paved causeway track with way posts. Nothing else stands on a route.
 ##   water    shore hexes: piers out from the bank, moored boats, mangroves, a wreck aground, net
 ##            floats. A one-hex strait between two islands: a plank causeway on piles. Shallows:
 ##            boats, floats, half-sunk boats, mooring piles. Open sea: a small rig now and then,
