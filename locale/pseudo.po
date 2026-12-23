@@ -25946,9 +25946,33 @@ msgstr "[Ôçĥŕé ţô 20% ~]"
 msgid "Crews at every step of the pit. They clean while you are away."
 msgstr "[Çŕéŵš àţ évéŕý šţéþ ôƒ ţĥé þîţ. Ţĥéý çļéàñ ŵĥîļé ýôû àŕé àŵàý. ~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/ochre/route.json:goals[ochre_side_mirrors].text
+msgid "Light Sam's old sun line"
+msgstr "[Ļîĝĥţ Šàm'š ôļð šûñ ļîñé ~~~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_mirrors].short
+msgid "Sam's sun line"
+msgstr "[Šàm'š šûñ ļîñé ~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_mirrors].why
+msgid "At Mirror Field. Turn the hand mirrors and lead the sunbeam on."
+msgstr "[Àţ Mîŕŕôŕ Fîéļð. Ţûŕñ ţĥé ĥàñð mîŕŕôŕš àñð ļéàð ţĥé šûñbéàm ôñ. ~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_25].why
 msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
 msgstr "[Àţ 25% ţĥé mîñéŕš' Ðééþ Ðŕîļļ îš ôûŕš. Véŕðàñçé ñééðš îţ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_gates].text
+msgid "Water the six dry gardens"
+msgstr "[Ŵàţéŕ ţĥé šîx ðŕý ĝàŕðéñš ~~~~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_gates].short
+msgid "Water the gardens"
+msgstr "[Ŵàţéŕ ţĥé ĝàŕðéñš ~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_gates].why
+msgid "At Spring Terraces. Raise and lower the gates to share the water."
+msgstr "[Àţ Šþŕîñĝ Ţéŕŕàçéš. Ŕàîšé àñð ļôŵéŕ ţĥé ĝàţéš ţô šĥàŕé ţĥé ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_30].text
 msgid "Clean 30% of Ochre"
@@ -25962,6 +25986,18 @@ msgstr "[Ôçĥŕé ţô 30% ~]"
 msgid "The dust is thinner now. You can see the far rim of the pit."
 msgstr "[Ţĥé ðûšţ îš ţĥîññéŕ ñôŵ. Ýôû çàñ šéé ţĥé ƒàŕ ŕîm ôƒ ţĥé þîţ. ~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/ochre/route.json:goals[ochre_side_organ].text
+msgid "Bring back the wind organ"
+msgstr "[Bŕîñĝ bàçķ ţĥé ŵîñð ôŕĝàñ ~~~~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_organ].short
+msgid "The wind organ"
+msgstr "[Ţĥé ŵîñð ôŕĝàñ ~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_organ].why
+msgid "At Bench Cut. Put up the pipes, then play back what you hear."
+msgstr "[Àţ Béñçĥ Çûţ. Þûţ ûþ ţĥé þîþéš, ţĥéñ þļàý bàçķ ŵĥàţ ýôû ĥéàŕ. ~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_35].text
 msgid "Clean 35% of Ochre"
 msgstr "[Çļéàñ 35% oƒ Ôçĥŕé ~~~]"
@@ -25973,6 +26009,18 @@ msgstr "[Ôçĥŕé ţô 35% ~]"
 #: data/planets/ochre/route.json:goals[ochre_pct_35].why
 msgid "Grass is holding on the pit's first step. It is the hardest one."
 msgstr "[Ĝŕàšš îš ĥôļðîñĝ ôñ ţĥé þîţ'š ƒîŕšţ šţéþ. Îţ îš ţĥé ĥàŕðéšţ ôñé. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_camps].text
+msgid "Wake B shift's five camps"
+msgstr "[Ŵàķé B šĥîƒţ'š ƒîvé çàmþš ~~~~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_camps].short
+msgid "B shift's camps"
+msgstr "[B šĥîƒţ'š çàmþš ~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_camps].why
+msgid "Along the haul roads. Each camp has one thing you can bring back."
+msgstr "[Àļôñĝ ţĥé ĥàûļ ŕôàðš. Éàçĥ çàmþ ĥàš ôñé ţĥîñĝ ýôû çàñ bŕîñĝ bàçķ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_40].text
 msgid "Clean 40% of Ochre"
@@ -25986,6 +26034,14 @@ msgstr "[Ôçĥŕé ţô 40% ~]"
 msgid "Eight crews at work. Ochre has not been this busy since the mine."
 msgstr "[Éîĝĥţ çŕéŵš àţ ŵôŕķ. Ôçĥŕé ĥàš ñôţ bééñ ţĥîš bûšý šîñçé ţĥé mîñé. ~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/ochre/route.json:goals[ochre_side_bells].text
+msgid "Hang six glass bells"
+msgstr "[Ĥàñĝ šîx ĝļàšš béļļš ~~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_bells].why
+msgid "At Slag Dunes. Scoop coloured sand, blow a bell and hang it."
+msgstr "[Àţ Šļàĝ Ðûñéš. Šçôôþ çôļôûŕéð šàñð, bļôŵ à béļļ àñð ĥàñĝ îţ. ~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_45].text
 msgid "Clean 45% of Ochre"
 msgstr "[Çļéàñ 45% oƒ Ôçĥŕé ~~~]"
@@ -25997,6 +26053,18 @@ msgstr "[Ôçĥŕé ţô 45% ~]"
 #: data/planets/ochre/route.json:goals[ochre_pct_45].why
 msgid "The spring has reached the second terrace. Keep the hexes round it clean."
 msgstr "[Ţĥé šþŕîñĝ ĥàš ŕéàçĥéð ţĥé šéçôñð ţéŕŕàçé. Ķééþ ţĥé ĥéxéš ŕôûñð îţ çļéàñ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_photos].text
+msgid "Find where Sam took his pictures"
+msgstr "[Fîñð ŵĥéŕé Šàm ţôôķ ĥîš þîçţûŕéš ~~~~~~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_photos].short
+msgid "Sam's pictures"
+msgstr "[Šàm'š þîçţûŕéš ~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_side_photos].why
+msgid "His tin box is at Truck Stop OH-7, next to the diner."
+msgstr "[Ĥîš ţîñ bôx îš àţ Ţŕûçķ Šţôþ ÔĤ-7, ñéxţ ţô ţĥé ðîñéŕ. ~~~~~~~~~~~~~~~~]"
 
 #: data/planets/ochre/route.json:goals[ochre_cd_1].text
 msgid "Find a CD on Ochre"

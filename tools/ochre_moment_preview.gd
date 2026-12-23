@@ -5,6 +5,8 @@ extends Node
 ##   --ochre-moment-shots=DIR     (absolute) a picture before, after every press and at the end.
 ##   --ochre-moment-cam=x,y,z;x,y,z  camera and what it looks at, in the base's frame (else over Lumi's shoulder).
 ##   --ochre-moment-done          only shows it finished.
+##   --ochre-moment-card=MIN      the card asks for it (every goal before it counts as done) and Lumi starts
+##                                at the depot; with --autoplay the test player follows the card, MIN minutes at most.
 ##   --ochre-moment-dusk          in the evening light.
 ## godot --headless --path . -- --fresh --save-dir=mo --planet-start=ochre --orbit-planet=ochre \\
 ##     --orbit --no-intro --rocket --ochre-moment=mirrors
@@ -40,6 +42,9 @@ func _run() -> void:
 		tower.raise()
 	GameState.flags[OchreMoments.OPEN] = true
 	lumi = world.get("patch") as Patch
+	if DevHooks.has("ochre-moment-card"):
+		await _by_card(m)
+		return
 	if m.base() != 0:
 		OrbitSites.of(world).hop_to(m.base())
 	for i: int in 150:
@@ -68,6 +73,39 @@ func _run() -> void:
 		check("it is done: %d of %d" % [m.count(), m.parts()], m.is_done())
 		await wait(4.0)
 		await picture(m)
+	print("[ochre-moment] %s" % ("PASS" if _fails == 0 else "FAIL"))
+	get_tree().quit(0 if _fails == 0 else 1)
+
+
+func _by_card(m: OchreMoment) -> void:
+	var steps: Objectives = world.get("objectives") as Objectives
+	steps.revealed = true
+	steps.step = steps.chain.size()
+	GameState.flags["objective_step"] = steps.step
+	var goals: Goals = steps.goals()
+	var id: String = "ochre_side_" + m.id
+	for i: int in goals.chain.size():
+		if str(goals.chain[i]["id"]) == id:
+			break
+		goals._done[str(goals.chain[i]["id"])] = true
+	GameState.flags["goals_done"] = goals._done.keys()
+	await wait(3.0)
+	var def: Dictionary = steps.current()
+	check("the card asks for it: %s" % def.get("id"), str(def.get("id")) == id)
+	check("the marker stands somewhere: %s" % steps.step_target(def), steps.step_target(def).get("pos") is Vector3)
+	print("[ochre-moment] title '%s', why '%s', fly to '%s'" % [Objectives.task_title(def), Objectives.step_why(def), steps.flight_destination(def)])
+	var last: int = -1
+	var t: float = 0.0
+	while t < DevHooks.get_f("ochre-moment-card", 15.0) * 60.0 and not m.is_done():
+		await wait(1.0)
+		t += 1.0
+		if m.count() != last or int(t) % 60 == 0:
+			last = m.count()
+			var at: Variant = m.target()
+			print("[ochre-moment] %.0f s  %d of %d, %.0f m from the marker, E wanted %s, prompt '%s'" % [t, last, m.parts(), (at as Vector3).distance_to(lumi.global_position) if at is Vector3 else -1.0, m.wants_press(), (world.get("interactables") as Interactables).prompt(lumi.global_position)])
+	check("done by the card in %.1f minutes: %d of %d" % [t / 60.0, m.count(), m.parts()], m.is_done())
+	await wait(4.0)
+	check("the card moves on: %s" % steps.current().get("id"), str(steps.current().get("id")) != id)
 	print("[ochre-moment] %s" % ("PASS" if _fails == 0 else "FAIL"))
 	get_tree().quit(0 if _fails == 0 else 1)
 

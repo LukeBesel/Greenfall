@@ -25919,9 +25919,33 @@ msgstr "Ochreを20%に"
 msgid "Crews at every step of the pit. They clean while you are away."
 msgstr "採掘場のどの段にもクルーがいる。きみがいないあいだも、掃除を続ける。"
 
+#: data/planets/ochre/route.json:goals[ochre_side_mirrors].text
+msgid "Light Sam's old sun line"
+msgstr "サムの光の道をつなごう"
+
+#: data/planets/ochre/route.json:goals[ochre_side_mirrors].short
+msgid "Sam's sun line"
+msgstr "サムの光の道"
+
+#: data/planets/ochre/route.json:goals[ochre_side_mirrors].why
+msgid "At Mirror Field. Turn the hand mirrors and lead the sunbeam on."
+msgstr "鏡の原で。手回しの鏡を回して、日の光を先へ送ろう。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_25].why
 msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
 msgstr "25%になれば、採掘者たちのディープドリルが手に入る。Verdanceに必要なんだ。"
+
+#: data/planets/ochre/route.json:goals[ochre_side_gates].text
+msgid "Water the six dry gardens"
+msgstr "かわいた六つの庭に水を引こう"
+
+#: data/planets/ochre/route.json:goals[ochre_side_gates].short
+msgid "Water the gardens"
+msgstr "庭に水を引く"
+
+#: data/planets/ochre/route.json:goals[ochre_side_gates].why
+msgid "At Spring Terraces. Raise and lower the gates to share the water."
+msgstr "泉の段々畑で。水門を上げ下げして、水を分けよう。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_30].text
 msgid "Clean 30% of Ochre"
@@ -25935,6 +25959,18 @@ msgstr "Ochreを30%に"
 msgid "The dust is thinner now. You can see the far rim of the pit."
 msgstr "砂ぼこりが薄くなった。採掘場の向こう側のふちが見える。"
 
+#: data/planets/ochre/route.json:goals[ochre_side_organ].text
+msgid "Bring back the wind organ"
+msgstr "風のオルガンをよみがえらせよう"
+
+#: data/planets/ochre/route.json:goals[ochre_side_organ].short
+msgid "The wind organ"
+msgstr "風のオルガン"
+
+#: data/planets/ochre/route.json:goals[ochre_side_organ].why
+msgid "At Bench Cut. Put up the pipes, then play back what you hear."
+msgstr "ベンチカットで。パイプを立てて、聞こえた通りに鳴らそう。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_35].text
 msgid "Clean 35% of Ochre"
 msgstr "Ochreの35%をきれいにする"
@@ -25946,6 +25982,18 @@ msgstr "Ochreを35%に"
 #: data/planets/ochre/route.json:goals[ochre_pct_35].why
 msgid "Grass is holding on the pit's first step. It is the hardest one."
 msgstr "採掘場の一段目に草が根づいた。ここがいちばん難しい段なんだ。"
+
+#: data/planets/ochre/route.json:goals[ochre_side_camps].text
+msgid "Wake B shift's five camps"
+msgstr "B班の五つのキャンプを起こそう"
+
+#: data/planets/ochre/route.json:goals[ochre_side_camps].short
+msgid "B shift's camps"
+msgstr "B班のキャンプ"
+
+#: data/planets/ochre/route.json:goals[ochre_side_camps].why
+msgid "Along the haul roads. Each camp has one thing you can bring back."
+msgstr "運搬路のそばに。どのキャンプにも、直せるものが一つある。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_40].text
 msgid "Clean 40% of Ochre"
@@ -25959,6 +26007,14 @@ msgstr "Ochreを40%に"
 msgid "Eight crews at work. Ochre has not been this busy since the mine."
 msgstr "八つのクルーが働いている。Ochreがこんなににぎやかなのは、鉱山のころ以来だ。"
 
+#: data/planets/ochre/route.json:goals[ochre_side_bells].text
+msgid "Hang six glass bells"
+msgstr "ガラスの鐘を六つ吊るそう"
+
+#: data/planets/ochre/route.json:goals[ochre_side_bells].why
+msgid "At Slag Dunes. Scoop coloured sand, blow a bell and hang it."
+msgstr "鉱さいの砂丘で。色砂をすくい、鐘を吹いて、吊るそう。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_45].text
 msgid "Clean 45% of Ochre"
 msgstr "Ochreの45%をきれいにする"
@@ -25970,6 +26026,18 @@ msgstr "Ochreを45%に"
 #: data/planets/ochre/route.json:goals[ochre_pct_45].why
 msgid "The spring has reached the second terrace. Keep the hexes round it clean."
 msgstr "泉の水が二段目まで届いた。まわりのヘックスをきれいにしておこう。"
+
+#: data/planets/ochre/route.json:goals[ochre_side_photos].text
+msgid "Find where Sam took his pictures"
+msgstr "サムが写真を撮った場所を探そう"
+
+#: data/planets/ochre/route.json:goals[ochre_side_photos].short
+msgid "Sam's pictures"
+msgstr "サムの写真"
+
+#: data/planets/ochre/route.json:goals[ochre_side_photos].why
+msgid "His tin box is at Truck Stop OH-7, next to the diner."
+msgstr "彼の缶の箱は、トラック休憩所OH-7の食堂のとなりにある。"
 
 #: data/planets/ochre/route.json:goals[ochre_cd_1].text
 msgid "Find a CD on Ochre"
