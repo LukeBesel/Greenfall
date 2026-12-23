@@ -1,0 +1,372 @@
+extends GutTest
+## The chapter Engine Nine (planet/planets/anvil/engine_nine.gd) on Anvil's real ground, with a seat that
+## plays without waiting for frames: every step from where the last one leaves the train, saving, wrong
+## moves, and the engine that comes round. In the whole game it is played by tools/anvil_chapters_preview.gd.
+
+const Nine := preload("res://planet/planets/anvil/engine_nine.gd")
+const Words := preload("res://planet/planets/anvil/nine_words.gd")
+const Trail := preload("res://planet/planets/anvil/foundry_trail.gd")
+const Seat := preload("res://planet/planets/anvil/machine_seat.gd")
+const FREQ: int = 256
+## Where the game puts Anvil's sites 17, 12 and 4.
+const HUBS: Dictionary = {
+	17: Vector3(0.199186027, 0.975680828, 0.09149842),
+	12: Vector3(0.336147934, 0.843968034, -0.417998224),
+	4: Vector3(-0.373582959, 0.58044225, -0.723548591),
+}
+const DT: float = 0.05
+
+
+class Steps extends Objectives:
+	func _process(_delta: float) -> void:
+		pass
+
+
+class World extends Node3D:
+	var objectives: Objectives
+	var interactables: Interactables
+	var patch: Patch
+	var orbit: SliceOrbit
+	var hud: CanvasLayer
+	var launching := false
+
+
+## The seat of the test: the keys count at once, Lumi and the view stay where they are.
+class QuickSeat extends Seat:
+	var press := ""
+	func _ready() -> void:
+		set_process(false)
+		set_physics_process(false)
+	func sit(on: Node3D, _opts: Dictionary) -> void:
+		_seated = true
+		machine = on
+	func stand(_at: Vector3, _fwd: Vector3) -> void:
+		_seated = false
+		machine = null
+	func axis() -> Vector2:
+		return bot_axis
+	func pressed(action: String) -> bool:
+		return press == action
+	func held(action: String) -> bool:
+		return press == action
+	func bot_press(action: String) -> void:
+		press = action
+	func set_keys(_keys: Array) -> void:
+		pass
+	func say(_text: String) -> void:
+		pass
+	func turn_view(_a: float) -> void:
+		pass
+
+
+static var _ground: Dictionary = {}
+
+var _old: Array
+var _world: World
+var _trail: Trail
+var _nine: Nine
+var _seat: QuickSeat
+
+
+func before_all() -> void:
+	var grid: SphereGrid = SphereGrid.for_freq(FREQ, GlobeSpec.HEX_M)
+	var entry: Dictionary = AnvilEnv.planet_entry()
+	var seed_v: int = int(entry["globe"]["seed"])
+	var planet := PlanetData.new(seed_v, SphereGrid.level_of_freq(FREQ), GlobeSpec.HEX_M, GeoSphere.from_grid(grid))
+	planet.mix = entry["mix"]
+	planet.generate()
+	var heights: PackedFloat32Array = planet.elevation.duplicate()
+	heights.sort()
+	var terrain := SphereTerrain.new(grid, seed_v)
+	terrain.set_cell_elevation(planet.elevation, 14.0, heights[int(heights.size() * float(entry["mix"]["water_fraction"]))])
+	var hubs: Array[Vector3] = []
+	hubs.resize(20)
+	hubs.fill(Vector3.DOWN)
+	for site: int in HUBS:
+		var c: int = grid.cell_at((HUBS[site] as Vector3).normalized())
+		terrain.reserve_site(c, 82.0, 40.0)
+		hubs[site] = grid.centers[c]
+	_ground = {"planet": "anvil", "grid": grid, "terrain": terrain, "hubs": hubs}
+
+
+func after_all() -> void:
+	_ground = {}
+
+
+func before_each() -> void:
+	_old = [GameState.flags, GameState.stats]
+	GameState.flags = {}
+	GameState.stats = {}
+
+
+func after_each() -> void:
+	_close()
+	GameState.flags = _old[0]
+	GameState.stats = _old[1]
+
+
+func _close() -> void:
+	if is_instance_valid(_world):
+		_world.free()
+
+
+## The chapter with every step before `part` met; "" keeps the stats and flags as they are.
+func _open(part: String = "") -> void:
+	_close()
+	_world = World.new()
+	add_child(_world)
+	_world.interactables = Interactables.new()
+	_world.add_child(_world.interactables)
+	_world.orbit = autofree(SliceOrbit.new())
+	var terrain: SphereTerrain = _ground["terrain"]
+	var ball := SphereSurface.new(terrain.R)
+	var cam := SphereCam.new()
+	cam.surface = ball
+	_world.add_child(cam)
+	_world.orbit.cam = cam
+	_world.patch = Patch.new()
+	_world.patch.input = PlayerInput.new()
+	_world.patch.enable_sphere(ball, cam)
+	_world.add_child(_world.patch)
+	_world.patch.process_mode = Node.PROCESS_MODE_DISABLED
+	cam.process_mode = Node.PROCESS_MODE_DISABLED
+	_world.objectives = autofree(Steps.new())
+	var route: Dictionary = PlanetFiles.read("anvil", "route.json")
+	_world.objectives.chain = (route["objectives"] as Array).filter(func(d: Dictionary) -> bool: return d.get("trail") == "rail")
+	if part != "":
+		GameState.stats = {}
+	for p: Array in Nine.PARTS:
+		if p[0] == part or part == "":
+			break
+		GameState.stats[p[1]] = p[2]
+	if part != "":
+		GameState.flags = {}
+	_world.objectives.step = 0
+	_trail = Trail.new()
+	_trail.ctx = _ground
+	_trail.world = _world
+	_seat = QuickSeat.new()
+	_seat.world = _world
+	_seat.lumi = _world.patch
+	_trail.seat = _seat
+	_trail.add_child(_seat)
+	_world.add_child(_trail)
+	_nine = Nine.new()
+	_trail.add_child(_nine)
+	_nine.setup(_trail)
+	_nine.set_process(false)
+	_nine.cfg["load_s"] = 0.02
+	_world.patch.global_position = terrain.ground((_ground["hubs"] as Array)[17])
+	_nine._lay_out()
+	_nine.land.set_process(false)
+
+
+## The test player at the controls until `until` holds. Returns the seconds of play it took.
+func _play(until: Callable, most: float = 700.0) -> float:
+	var t: float = 0.0
+	if not _seat.taken():
+		_nine._climb()
+	while t < most and not bool(until.call()):
+		_seat.press = ""
+		if _nine._busy:
+			await get_tree().process_frame
+			continue
+		if not _seat.taken():
+			if _nine._chain_wanted():
+				_nine._hook_chain()
+			_nine._climb()
+		_nine.trail_play({}, DT)
+		_nine._drive(DT)
+		t += DT
+	assert_true(bool(until.call()), "after %.0f s: %s, engine on %s" % [t, _nine.stage(), _nine.line.vehicle("engine")])
+	return t
+
+
+func _part_is(id: String) -> Callable:
+	return func() -> bool: return _nine.part() == id
+
+
+## What a save and a load do to the flags and stats: numbers come back as floats.
+func _through_a_save() -> void:
+	_nine._keep()
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	GameState.stats = JSON.parse_string(JSON.stringify(GameState.stats))
+	_open()
+
+
+func _where() -> Dictionary:
+	var out: Dictionary = {}
+	for v: Dictionary in _nine.line.vehicles:
+		out[v["id"]] = [v["track"], snappedf(float(v["m"]), 0.01)]
+	return out
+
+
+func test_the_parts_are_the_cards_steps() -> void:
+	var steps: Array = (PlanetFiles.read("anvil", "route.json")["objectives"] as Array).filter(func(d: Dictionary) -> bool: return d.get("trail") == "rail")
+	assert_eq(steps.size(), Nine.PARTS.size())
+	for i: int in steps.size():
+		assert_eq([steps[i]["part"], steps[i]["key"], int(steps[i]["target"])], Nine.PARTS[i])
+	assert_eq(steps[0]["id"], Nine.FIRST)
+	assert_eq(steps[steps.size() - 1]["id"], Nine.LAST)
+
+
+func test_every_word_asked_for_is_there_and_plain() -> void:
+	var code: String = FileAccess.get_file_as_string("res://planet/planets/anvil/engine_nine.gd")
+	var all := PackedStringArray()
+	for call_: Array in [["Words\\.hint\\(\"(\\w+)\"", Words.hint], ["Words\\.toast\\(\"(\\w+)\"", Words.toast], ["_say\\(\"(\\w+)\"", Words.wren], ["_mark_hint\\(\"(\\w+)\"", Words.hint]]:
+		for m: RegExMatch in RegEx.create_from_string(call_[0]).search_all(code):
+			var text: String = (call_[1] as Callable).call(m.get_string(1))
+			assert_ne(text, "", m.get_string())
+			all.append(text)
+	for id: String in ["doors", "fuse", "brake", "climb", "waybill", "order", "chain", "book", "horn", "let_go", "load", "water", "stray", "leave_wagon"]:
+		assert_ne(Words.prompt(id), "", id)
+		all.append(Words.prompt(id))
+	for run: String in ["run1", "water", "run2"]:
+		for id: String in JSON.parse_string(FileAccess.get_file_as_string(Nine.PATH))["views"][run]:
+			assert_ne(Words.wren(id), "", id)
+			all.append(Words.wren(id))
+	for letter: Dictionary in Words.letters().values():
+		all.append(letter["body"])
+	all.append_array(Words.closing())
+	for text: String in all:
+		assert_false(text.contains("!") or text.contains("\u2014") or text.contains("\u2013") or text.contains(" - "), text)
+
+
+func test_waking_goes_one_thing_after_the_other() -> void:
+	_open("wake")
+	var use: Interactables = _world.interactables
+	var at := func(id: String) -> bool:
+		return use.try_use((_nine._anchors[id] as Node3D).global_position)
+	assert_false(at.call("fuse"), "the doors come first")
+	assert_true(at.call("doors"))
+	assert_eq(int(GameState.stats["anvil_nine_ready"]), 1)
+	assert_true(at.call("fuse"))
+	assert_true(use.try_use(_nine._cab_side()), "the brake, from the ground")
+	assert_eq(int(GameState.stats["anvil_nine_ready"]), 3)
+	assert_true(_seat.taken(), "and he sits in the cab")
+
+
+func test_from_every_step_there_is_a_way_on() -> void:
+	for p: Array in Nine.PARTS.slice(1, 7):
+		_open(str(p[0]))
+		assert_eq(_nine.part(), str(p[0]))
+		assert_eq(_nine.line.vehicles.size(), 7, "an engine, five wagons and the stray one")
+		assert_false(_nine._move().is_empty(), "%s: a first move" % p[0])
+		assert_true(_nine.trail_target({}) is Vector3)
+
+
+func test_the_garden_train_is_made_up_with_a_save_in_the_middle() -> void:
+	_open("shunt")
+	var s: float = await _play(func() -> bool: return _nine.line.wagons().size() > 0)
+	var was: Dictionary = _where()
+	var row: Array = _nine.line.wagons().duplicate()
+	_through_a_save()
+	assert_eq(_where(), was, "everything where it was")
+	assert_eq(_nine.line.wagons(), row)
+	assert_false(_seat.taken())
+	s += await _play(_part_is("run1"))
+	assert_eq(_nine.line.wagons(), ["soil", "water", "saplings", "glass"])
+	gut.p("shunt: %.1f min" % (s / 60.0))
+
+
+func test_the_first_run_past_the_pipe_and_the_signal() -> void:
+	_open("run1")
+	await _play(func() -> bool: return _nine.done("hooked"))
+	assert_false(_nine.done("pipe"))
+	_through_a_save()
+	assert_true(_nine.done("hooked"))
+	await _play(func() -> bool: return _nine.done("pipe"))
+	assert_true(_nine.line.gates["pipe"]["open"])
+	assert_false(_nine.done("gate1"), "the signal is red until the points are right")
+	await _play(_part_is("pots"))
+	assert_true(_nine.done("gate1"))
+	assert_true(_nine.done("run1:0"), "a garden answered the horn")
+	assert_eq(int(_nine.line.points["loop_in"]), 0)
+
+
+func test_the_chain_keeps_its_length_and_the_pipe_ends_beside_the_rails() -> void:
+	_open("run1")
+	_nine.state["hook_m"] = _nine._m("pipe") - float(_nine.cfg["chain_before_pipe_m"])
+	var home: Transform3D = _nine._pipe_xf()
+	var ring: Node3D = _nine.land.thing("pipe").get_node("Hook")
+	var first: float = -1.0
+	for i: int in 11:
+		var k: float = i / 10.0
+		_nine._pose_pipe(k)
+		var nose := Vector3(0.0, ring.position.y, float(_nine.cfg["chain_before_pipe_m"]) - 4.0 + float(_nine.cfg["pull_m"]) * k)
+		var far: float = (home.affine_inverse() * ring.global_position).distance_to(nose)
+		first = far if first < 0.0 else first
+		assert_almost_eq(far, first, 0.25, "at %.1f" % k)
+	assert_lt((home.affine_inverse() * ring.global_position).x, -2.4, "off the rails")
+
+
+func test_pots_and_water() -> void:
+	_open("pots")
+	await _play(_part_is("water"))
+	assert_eq(str(_nine.state["pots"]), "111")
+	assert_eq(_nine.line.wagons().size(), 5)
+	await _play(_part_is("run2"))
+	assert_almost_eq(float(_nine.state["level"]), 1.0, 0.001)
+
+
+func test_the_second_run_takes_the_coal_wagon_along() -> void:
+	_open("run2")
+	await _play(func() -> bool: return _nine.line.wagons(1).has("stray"))
+	_through_a_save()
+	assert_true(_nine.line.wagons(1).has("stray"), "still in front after a load")
+	await _play(func() -> bool: return _nine.done("stray"))
+	assert_lt(await _play(_part_is("deliver")), 90.0, "back off the points and on, not round by the last station")
+	assert_eq(str(_nine.line.vehicle("stray")["track"]), "spur")
+	assert_eq(_nine.line.wagons().size(), 5)
+
+
+func test_each_wagon_comes_to_its_own_garden_with_a_save_in_the_middle() -> void:
+	_open("deliver")
+	await _play(func() -> bool: return int(GameState.stats.get("anvil_nine_left", 0)) == 2)
+	var was: Dictionary = _where()
+	_through_a_save()
+	assert_eq(_where(), was)
+	assert_eq(int(GameState.stats["anvil_nine_left"]), 2)
+	await _play(_part_is("book"))
+	for kind: String in Nine.GARDEN:
+		assert_eq(str(_nine.line.vehicle(kind)["track"]), str(Nine.GARDEN[kind]), kind)
+
+
+func test_no_wagon_is_left_in_another_ones_garden() -> void:
+	_open("deliver")
+	_nine._climb()
+	_nine.line.vehicle("pots")["track"] = "garden_0"
+	_nine.line.vehicle("pots")["m"] = 6.0
+	assert_ne(_nine._act(), "leave_wagon")
+	_nine.line.vehicle("pots")["track"] = "garden_4"
+	assert_eq(_nine._act(), "leave_wagon")
+
+
+func test_an_engine_left_in_the_middle_of_nowhere_comes_round() -> void:
+	_open("run1")
+	assert_true(_nine.move_train(900.0))
+	var terrain: SphereTerrain = _ground["terrain"]
+	_world.patch.global_position = _nine.engine.global_position + _nine.engine.global_basis.x * 6.0
+	_nine._tend()
+	assert_almost_eq(float(_nine.line.vehicle("engine")["m"]), 900.0, 0.01, "he stands beside it: it stays")
+	_world.patch.global_position = terrain.ground((_ground["hubs"] as Array)[17])
+	_nine._tend()
+	assert_lt(float(_nine.line.vehicle("engine")["m"]), 200.0, "at the base he is at")
+	assert_eq(_nine.line.wagons().size(), 4, "with its train")
+	for id: String in _nine.line.train_of("engine"):
+		assert_eq(str(_nine.line.vehicle(id)["track"]), "main")
+	_nine.move_train(900.0)
+	_world.patch.global_position = terrain.ground((_ground["hubs"] as Array)[12])
+	_nine._tend()
+	assert_almost_eq(float(_nine.line.vehicle("engine")["m"]), 900.0, 0.01, "not past the pipe that still lies there")
+
+
+func test_after_the_chapter_all_of_it_stays() -> void:
+	_open("nothing left")
+	assert_eq(_nine.part(), "")
+	assert_true(_nine.done("doors"))
+	for kind: String in Nine.GARDEN:
+		assert_true(_nine._is_home(kind), kind)
+	_nine._climb()
+	_nine._drive(DT)
+	assert_true(_seat.taken(), "he may still drive it")
