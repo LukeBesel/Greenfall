@@ -62,10 +62,10 @@ func test_a_robot_that_loses_its_body_ends_the_scene() -> void:
 	assert_eq(c.on.size(), 0)
 
 
-func test_only_a_robot_with_nothing_to_do_is_free() -> void:
+func test_only_a_robot_with_nothing_to_do_is_spare() -> void:
 	var u: Dictionary = _unit()
-	assert_true(CrewScenes.free(u))
+	assert_true(CrewScenes.spare(u))
 	for change: Dictionary in [{"mode": "work"}, {"job": 4}, {"bale": 2}, {"carry": [1]}, {"bot": null}]:
 		var busy: Dictionary = u.duplicate()
 		busy.merge(change, true)
-		assert_false(CrewScenes.free(busy), str(change))
+		assert_false(CrewScenes.spare(busy), str(change))

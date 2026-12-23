@@ -2,7 +2,7 @@ class_name CrewScene
 extends RefCounted
 ## One small scene among the robots near Lumi: somebody waves, two lend a hand, one naps by a lamp.
 ## CrewScenes casts it and steps it. A scene only shows: it never changes a robot's job, hopper, path
-## to work or claims, and it may move only robots with nothing to do (CrewScenes.free), a few metres,
+## to work or claims, and it may move only robots with nothing to do (CrewScenes.spare), a few metres,
 ## with go_near(). The moment a robot gets work the scene lets it go.
 
 var stage: CrewScenes
@@ -32,7 +32,7 @@ func end() -> void:
 
 ## Whether robot `u` may still be in it. A scene for robots at work says so for itself.
 func holds(u: Dictionary) -> bool:
-	return CrewScenes.free(u)
+	return CrewScenes.spare(u)
 
 
 ## Seconds before the same scene may be cast again.

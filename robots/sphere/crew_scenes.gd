@@ -33,7 +33,7 @@ func _init(p_crew: SphereCrew = null) -> void:
 
 
 ## Nothing to do, and nowhere on its way to.
-static func free(u: Dictionary) -> bool:
+static func spare(u: Dictionary) -> bool:
 	return u.get("bot") != null and is_instance_valid(u["bot"]) and str(u["mode"]) == "idle" and int(u["job"]) < 0 \
 		and int(u["bale"]) < 0 and (u["carry"] as Array).is_empty()
 
