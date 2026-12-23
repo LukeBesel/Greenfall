@@ -116,6 +116,11 @@ func open() -> bool:
 		EventBus.toast.emit(tr("Garden Mode opens when this base reaches level 5, or once the Cradle comes home."), "info")
 		Audio.play("buzz", 1.2, -10.0)
 		return false
+	var so := world.get("orbit") as SliceOrbit
+	if so and so.cam and so.cam.view == "command":
+		# From the pause menu in the Command view (a controller's Start): placing is done from the
+		# follow camera, and leaving gave Lumi the move keys back under the Command view.
+		so.set_command_view(false)
 	is_open = true
 	var patch: Node3D = world.patch
 	var fwd: Vector3 = -patch.global_transform.basis.z

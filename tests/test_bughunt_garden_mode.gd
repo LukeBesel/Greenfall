@@ -287,3 +287,27 @@ func test_a_story_film_waits_for_garden_mode() -> void:
 	await _tap("pause")
 	_play_is_back("Esc")
 	assert_true(bool(cc.call("_quiet")), "and may again once Garden Mode is left")
+
+
+func test_garden_mode_from_the_command_view_keeps_lumi_still_afterwards() -> void:
+	# A controller's Start opens the pause menu in the Command view (Esc leaves the view first);
+	# its Garden Mode button closes the menu and calls LateDirector.open_garden().
+	_so().set_command_view(true)
+	_so().set_input(true)
+	await _ticks(30)
+	assert_false((_lumi().input as PlayerInput).enabled, "in the Command view the move keys pan the view")
+	var opened: bool = LateDirector.of(_world).open_garden()
+	await _ticks(20)
+	if opened:
+		await _tap("drop")
+		await _ticks(20)
+	assert_false(_placer().is_open, "Garden Mode is shut again (%s)" % _state())
+	if _so().cam.view == "command":
+		var at: Vector3 = _lumi().global_position
+		_key("move_forward", true)
+		await _ticks(40)
+		_key("move_forward", false)
+		assert_lt(_lumi().global_position.distance_to(at), 0.05, "back in the Command view W pans, Lumi stands (%s)" % _state())
+		assert_false((_lumi().input as PlayerInput).enabled, "Lumi has no keys in the Command view (%s)" % _state())
+	else:
+		_play_is_back("Garden Mode left the Command view")
