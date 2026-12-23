@@ -110,6 +110,8 @@ func close() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if StoryScene.screen_over(world):
+		return
 	if _t > 0.6 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel")):
 		close()
 		get_viewport().set_input_as_handled()
@@ -119,6 +121,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if _done or cam == null:
+		return
+	if StoryScene.screen_over(world):
 		return
 	_t += delta
 	_lock(true)  # a pause menu closed over it gave the controls back

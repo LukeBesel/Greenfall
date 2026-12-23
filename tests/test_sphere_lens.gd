@@ -407,3 +407,35 @@ func test_lens_readout_yields_to_the_raised_radio_and_event_banner() -> void:
 	assert_false(LensOverlay.readout_origin(view, text, panels).is_finite())
 	panels.erase(radio)
 	assert_eq(LensOverlay.readout_origin(view, text, panels), Vector2(60, 100))
+
+
+# [h4] A post right by the lens filled the edge of the screen without hiding Lumi.
+func test_a_post_beside_the_lens_steps_out_with_what_hangs_on_it() -> void:
+	var surface := SphereSurface.new(1840.0)
+	var t := _target(surface, Vector3(0.45, 0.52, -0.73).normalized())
+	var model := PatchModel.new()
+	t.add_child(model)
+	t.set("model", model)
+	var cam := SphereCam.new()
+	cam.surface = surface
+	cam.target = t
+	cam.distance = 8.6
+	add_child_autofree(cam)
+	cam.set_process(false)
+	cam.reset_frame(-t.global_basis.z)
+	var depot := Depot.new()
+	add_child_autofree(depot)
+	var post := depot._scale_post as MeshInstance3D
+	depot.global_transform = t.global_transform
+	depot.global_position += t.to_global(Vector3(1.6, 0, 6.6)) - post.global_position
+	cam.update_camera(1.0 / 60.0)
+	assert_eq(cam.camera.cull_mask & post.layers, 0, "beside the lens")
+	assert_eq(cam.camera.cull_mask & depot._needle.layers, 0, "its hand goes with it")
+	depot.global_position += t.global_basis.z * -3.0
+	cam.update_camera(1.0 / 60.0)
+	assert_eq(post.layers, 1, "back a few steps on")
+	assert_eq(depot._needle.layers, 1)
+	depot.global_position += t.global_basis.x * 3.4
+	cam.update_camera(1.0 / 60.0)
+	var foot := cam.camera.global_transform.affine_inverse() * post.global_position
+	assert_eq(post.layers == 1, not (absf(foot.x) > -foot.z * 0.7 and foot.length() < 4.8), "large at the picture's edge")

@@ -226,7 +226,7 @@ func test_gantry_quotes_the_outpost_at_a_distance_only_after_the_ground_is_ready
 	var hud := view.objective
 	hud.bind(o)
 	hud._process(12.0)
-	assert_eq(o.current().desc, "Clear the outpost hex.")
+	assert_eq(o.current().desc, "Clean the hex with the ruined outpost.")
 	assert_true(hud._bar.visible)
 	assert_eq(hud._count.text, "28% / 50%")
 	assert_false(hud._reward_row.visible)
@@ -897,7 +897,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	yard.sm.regions[7] = PackedInt32Array(range(94, 100))
 	for h: int in 100:
 		yard.sm._region_of[h] = 5 if h < 88 else (6 if h < 94 else 7)
-		if h < 8:
+		if h < 18:
 			yard.sm.cells.set_junk(h, 0.0)
 	for i: int in range(1, 6):
 		HubPlan.state(i).merge({"seen": true, "woken": true})
@@ -922,14 +922,14 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	assert_eq(card.chapter_text(), "")
 	panel.expanded = true
 	card._process(0.1)
-	assert_eq(card.chapter_text(), "Clean 15% of base areas")
+	assert_eq(card.chapter_text(), "Clean 25% of base areas")
 	for h: int in range(88, 94):
 		yard.sm.cells.set_junk(h, 0.0)
 	assert_eq(o.step_price(), FarYard.cost("ochre", "bench"))
 	yard.site = 5
 	o._refresh_route()
 	assert_eq(o.current().id, "ochre_exit")
-	assert_eq(card.chapter_text(), "Chapter 7 · Slag and glass", "Ochre has chapters now: the last one titles the survey")
+	assert_eq(card.chapter_text(), "Chapter 10 · The last order", "Ochre has chapters now: the last one titles the survey")
 	assert_true(o.step_price().is_empty())
 	yard.site = 6
 	o._refresh_route()
@@ -945,7 +945,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	HubPlan.state(7).merge({"seen": true, "base": 0})
 	o._refresh_route()
 	assert_eq(o.current().text, "Wake Sun-Glass Flats")
-	yard.sm.cells.set_junk(8, 0.0)
+	yard.sm.cells.set_junk(18, 0.0)
 	o._refresh_route()
 	assert_eq(o.current().id, "ochre_exit")
 	assert_gte(o.value_of(o.current()), o.target_of(o.current()))
@@ -1417,6 +1417,43 @@ class FairgroundScale extends FarYard:
 		return null
 
 
+## A stroll out of Gantry Works' range: its bench is 700 m away and Landing Yard 2.5 km. The card said
+## "Follow the amber marker home to the tall smoke" and the beam stood at Landing Yard.
+func test_a_stroll_out_of_a_far_base_leads_back_to_that_base() -> void:
+	var saved := [JunkCube.planet_radius, Pace.heavy_at]
+	JunkCube.planet_radius = 0.0
+	Pace.heavy_at = 0
+	GameState.flags = {"signal_tower": 1}
+	GameState.upgrades = {"baler": 1}
+	GameState.currencies = {"cubes": BigNum.from_float(10000), "parts": BigNum.from_float(1000)}
+	var yard := _garden_row()
+	var o := _yard_card(yard, "tower2")
+	var w := o.world as TravelWorld
+	w.depot = add_child_autofree(Node3D.new())
+	w.patch = Walker.new()
+	w.patch.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(w.patch)
+	w.patch.position = Vector3.RIGHT * 1800.0
+	yard.sm.sites[7].transform = Transform3D(Basis(), Vector3.RIGHT * 2500.0)
+	var pad := yard.sm.pad_xf(7).origin
+	yard.site = -1
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "tall smoke", "no bench there yet: home is the only one")
+	FarYard.mark_built(7, "bench")
+	o.situation = o.situation_hint()
+	assert_eq(o.situation, "Back to Gantry Works")
+	assert_eq(o.waypoint_target(), pad)
+	w.patch.carried.append(autofree(JunkCube.new()))
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "Gantry Works", "a bale goes to its scale too")
+	assert_eq(o.waypoint_target(), pad)
+	w.patch.position = Vector3.RIGHT * 900.0
+	o.situation = o.situation_hint()
+	assert_string_contains(o.situation, "tall smoke", "nearer to Landing Yard: home")
+	JunkCube.planet_radius = saved[0]
+	Pace.heavy_at = saved[1]
+
+
 func test_continue_at_gantry_waits_for_the_saved_bench_instead_of_pointing_home() -> void:
 	var saved := [JunkCube.planet_radius, Pace.heavy_at]
 	JunkCube.planet_radius = 0.0
@@ -1488,7 +1525,7 @@ func test_recent_heavy_scrap_keeps_garden_rows_scale_and_funded_jobs_in_reach() 
 	Pace.heavy_at = Time.get_ticks_msec()
 	Pace.heavy_need = Pace.SIZE_LARGE
 	o.situation = o.situation_hint()
-	assert_string_contains(o.situation, "this base's scale")
+	assert_string_contains(o.situation, "this base's bin")
 	assert_eq(o.waypoint_target(), scale.global_position)
 	pilot.carried.clear()
 	o.situation = o.situation_hint()
@@ -1521,7 +1558,7 @@ func test_recent_heavy_scrap_keeps_garden_rows_scale_and_funded_jobs_in_reach() 
 	GameState.currencies.parts = BigNum.from_float(bill.parts)
 	pilot.carried.append(autofree(JunkCube.new()))
 	o.situation = o.situation_hint()
-	assert_string_contains(o.situation, "this base's scale")
+	assert_string_contains(o.situation, "this base's bin")
 	assert_eq(o.waypoint_target(), scale.global_position)
 	pilot.carried.clear()
 	GameState.currencies.cubes = BigNum.from_float(bill.cubes)
@@ -1636,7 +1673,7 @@ func test_big_wheel_funding_keeps_the_scale_and_then_the_landmark_in_reach() -> 
 	assert_string_contains(o.current().desc, "Save up for")
 	scale.set_physics_process(true)
 	assert_eq(ObjectiveCard.title_of(o.current()), "Recover the fuel cell")
-	assert_eq(o.current().desc, "Sell bales at the scale for cubes.")
+	assert_eq(o.current().desc, "Carry bales to the scale by the bin for cubes.")
 	assert_eq(o.step_price(), bill)
 	assert_eq(o.step_target(o.current()).to, "hex")
 	w.patch.carried.append(autofree(JunkCube.new()))
@@ -1644,7 +1681,7 @@ func test_big_wheel_funding_keeps_the_scale_and_then_the_landmark_in_reach() -> 
 	Pace.heavy_at = 0
 	o.situation = o.situation_hint()
 	Pace.heavy_at = heavy
-	assert_string_contains(o.situation, "this base's scale")
+	assert_string_contains(o.situation, "this base's bin")
 	assert_eq(o.waypoint_target(), scale.global_position)
 	w.patch.carried.clear()
 	o.situation = ""
@@ -1991,13 +2028,13 @@ func test_offworld_flight_matches_card_and_return(planet: String = use_parameter
 	assert_eq(card.flight_destination(trip), town)
 	assert_eq(card.progress(false, trip), [-1.0, town])
 	var sides: Array = HubPlan.entries(planet).filter(func(e: Dictionary) -> bool: return not HubPlan.is_main(planet, int(e.site)))
-	var side: int = 8 if sides.is_empty() else int(sides[0].site)  # Ochre has every base in its story
+	var side: int = 8 if sides.is_empty() else int(sides[0].site)  # Ochre and Tidewell have every base in their story
 	var rows := [{"site": 0, "name": "Home", "home": true}, {"site": side, "name": "Other"}, {"site": site, "name": town}]
 	OrbitSites._return_offers(rows, town, planet)
 	assert_eq(rows[1].name, town)
 	assert_true(rows[1].get("preferred", false))
 	assert_false(rows[1].has("gift"), "the main path names its own reward")
-	assert_eq(rows[2].get("gift", {}), HubPlan.entry(planet, side).get("gift", {}), "a side base shows what it pays")
+	assert_eq(rows[2].get("gift", {}), {} if sides.is_empty() else HubPlan.entry(planet, side).get("gift", {}), "a side base shows what it pays")
 	HubPlan.state(site).seen = true
 	assert_eq(card.flight_destination(trip), "")
 	assert_eq(card.flight_destination(repair), town)
@@ -2051,7 +2088,7 @@ func test_tidewell_pump_routes_to_salt_until_funded() -> void:
 	GameState.currencies["cubes"] = BigNum.from_float(0)
 	assert_eq(o.step_price(), bill)
 	assert_eq(o.step_target(o.current()).to, "hex")
-	assert_eq(o.current().desc, "Sell bales at the scale for salt.")
+	assert_eq(o.current().desc, "Carry bales to the scale by the bin for salt.")
 	GameState.currencies["cubes"] = BigNum.from_float(bill.cubes)
 	assert_eq(o.step_target(o.current()).get("pos"), yard.landmark_pos)
 	var w := o.world as TravelWorld

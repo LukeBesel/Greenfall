@@ -199,7 +199,7 @@ func sync_achievements() -> void:
 	var n: int = 0
 	# An older save may retain timestamps for achievements retired from the catalog.
 	var unlocked := Achievements.unlocked_map()
-	for achievement: Dictionary in Achievements.defs():
+	for achievement: Dictionary in Achievements.shown_defs():
 		var id := str(achievement["id"])
 		if not unlocked.has(id):
 			continue

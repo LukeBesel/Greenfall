@@ -1145,7 +1145,7 @@ static func _part_robot2() -> void:
 	var c: Array[String] = _card()
 	# (13 Dec) Short of the price the card says how to earn what is missing; the Bot Bay is the beam's
 	# to show once it can be paid (checked after the reload below).
-	_check(c[0] == "Build a second robot" and c[1].contains("Parts") and c[1].contains("Sell bales") and c[2].contains("100 /"), "robot2: short of the price, the card says Build a second robot, how to earn it and what is missing (%s)" % str(c))
+	_check(c[0] == "Build a second robot" and c[1].contains("Parts") and c[1].contains("Burn bales") and c[2].contains("100 /"), "robot2: short of the price, the card says Build a second robot, how to earn it and what is missing (%s)" % str(c))
 	_check(not _beam_on_bay(), "robot2: short of the price, the beam does not lead to a Bot Bay that can only say no")
 	var price: Dictionary = ob.step_price()
 	_check(float(price.get("cubes", 0.0)) > 0.0, "robot2: the card shows the robot's price (%s)" % str(price))

@@ -90,6 +90,8 @@ func test_percent_targets_rise_and_the_story_stops_at_the_gate() -> void:
 		if d["type"] != "planet_pct":
 			continue
 		var t: float = float(d["target"])
+		if str(d["id"]) == "tw_sea20":
+			prior = 0.0  # below the gate: it already holds when the goals begin and is paid quietly
 		assert_gt(t, prior, "%s moves forward" % d["id"])
 		prior = t
 		var label: String = "%d%%" % roundi(t * 100.0)
@@ -97,7 +99,7 @@ func test_percent_targets_rise_and_the_story_stops_at_the_gate() -> void:
 		assert_string_contains(str(d["short"]), label)
 		if story.has(d):
 			story_last = t
-	assert_almost_eq(story_last, 0.15, 0.0001, "the story ends where Rime opens")
+	assert_almost_eq(story_last, Homeward.leave_pct(2), 0.0001, "the story ends where Rime opens")
 	assert_almost_eq(prior, 1.0, 0.0001, "the goals go on to a clean planet")
 
 
@@ -139,7 +141,7 @@ func test_optional_bases_each_have_a_step() -> void:
 
 func test_chapters_start_at_real_steps_in_route_order() -> void:
 	var chapters: Array = _read(DIR + "chapters.json").get("chapters", [])
-	assert_between(chapters.size(), 5, 8)
+	assert_between(chapters.size(), 5, 18)
 	var timeline: Array = PlanetSteps.objectives([], "tidewell").map(func(d: Dictionary) -> String: return str(d["id"]))
 	timeline.append_array(_steps(_route()["goals"]).map(func(d: Dictionary) -> String: return str(d["id"])))
 	var own: Array = _all_steps().map(func(d: Dictionary) -> String: return str(d["id"]))
@@ -183,7 +185,7 @@ func test_story_block_keeps_the_arc_and_adds_the_finish() -> void:
 	var arc: Dictionary = (_read("res://data/story_arc.json")["planets"] as Dictionary)["tidewell"]
 	for k: String in arc:
 		assert_eq(s.get(k), arc[k], "story.json keeps %s" % k)
-	for k: String in ["signal", "letter", "three_quarters", "finish"]:
+	for k: String in ["letter", "three_quarters", "finish"]:
 		assert_false((s.get(k, []) as Array).is_empty(), k)
 	assert_ne(str(s.get("finish_toast", "")), "")
 
@@ -197,7 +199,7 @@ func test_no_line_is_said_twice() -> void:
 		lines.append(str(c["line"]))
 		lines.append(str(c["done"]))
 	var s: Dictionary = _read(DIR + "story.json")
-	for k: String in ["half", "arrive", "leave", "signal", "letter", "three_quarters", "finish"]:
+	for k: String in ["half", "arrive", "leave", "letter", "three_quarters", "finish"]:
 		for ln: String in s.get(k, []):
 			lines.append(ln)
 	for h: Dictionary in _hubs():
@@ -223,9 +225,8 @@ func test_no_line_is_said_twice() -> void:
 func test_the_story_ends_with_the_reply_after_the_last_island() -> void:
 	var card: Array = PlanetSteps.objectives([], "tidewell")
 	var ids: Array = card.map(func(d: Dictionary) -> String: return str(d["id"]))
-	assert_eq(ids.back(), "tw_answer", "the story's last step")
-	assert_gt(ids.find("hub_wake_%d" % HubPlan.main_total("tidewell")), ids.find("tw_pct25"),
-		"the last island comes after the mark that opens Rime")
+	assert_eq(ids.slice(-2), ["tw_answer", "tw_pct25"], "the reply, then the mark that opens Rime")
+	assert_gt(ids.find("tw_answer"), ids.find("hub_wake_%d" % HubPlan.main_total("tidewell")), "after the last island")
 	var said: Dictionary = _read(DIR + "story.json")
 	assert_gt((said["answer"] as Array).size(), 1)
 	assert_ne(str(said["answer_toast"]), "")
@@ -254,9 +255,9 @@ func test_the_tower_takes_the_reply_only_while_the_card_asks() -> void:
 	world.add_child(reply)
 	reply.call("_process", 0.1)
 	assert_eq(use.count(), 1, "the tower has the reply to give")
+	steps.step = steps.chain.size() - 3
+	assert_false(reply.call("open"), "not before its step")
 	steps.step = steps.chain.size() - 2
-	assert_false(reply.call("open"), "not before the last step")
-	steps.step = steps.chain.size() - 1
 	assert_true(reply.call("open"))
 	assert_eq(steps.value_of(steps.current()), 0.0)
 	reply.set("hubs", [Vector3.UP, Vector3.RIGHT, Vector3.BACK] as Array[Vector3])

@@ -312,7 +312,8 @@ static func baler_hint(patch: Node3D) -> void:
 		return
 	_hint_t = now
 	Audio.play("buzz", 1.2, -10.0)
-	Vfx.float_text(patch.global_position + OrbitUp.up(patch.global_position) * 1.9, TranslationServer.translate("No Baler yet. Bring your chest to the bin."), Color(1.0, 0.85, 0.5), 0.4, 0.7)
+	# [h4] a line over "Your chest is full", which is often still there: the two were printed on each other
+	Vfx.float_text(patch.global_position + OrbitUp.up(patch.global_position) * 2.55, TranslationServer.translate("No Baler yet. Bring your chest to the bin."), Color(1.0, 0.85, 0.5), 0.4, 0.7)
 
 
 # --- Emptying the chest (before the Baler) -------------------------------------------------
@@ -405,7 +406,7 @@ static func bin_refused_hint(patch: Node3D, bin_pos: Vector3) -> void:
 		return
 	_hint_t = now
 	Audio.play("buzz", 1.2, -12.0)
-	Vfx.float_text(patch.global_position + OrbitUp.up(patch.global_position) * 1.9, TranslationServer.translate("No loose trash now. Press [%s] for a bale, then put it on the scale.") % Settings.bale_prompt(), Color(1.0, 0.85, 0.5), 0.45, 0.8)
+	Vfx.float_text(patch.global_position + OrbitUp.up(patch.global_position) * 1.9, TranslationServer.translate("The bin only takes bales now. Press [%s] to make one for the scale.") % Settings.bale_prompt(), Color(1.0, 0.85, 0.5), 0.45, 0.8)
 
 
 ## Per-frame check from the depot (and anything else Lumi can empty into): dumps when Lumi is

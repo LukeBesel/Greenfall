@@ -261,6 +261,10 @@ func _hexes() -> Variant:
 
 
 func _go(p: Patch, target: Vector3, stop_dist: float = 0.3) -> float:
+	var past_wall: Vector3 = _round_wall(p, target, stop_dist)
+	if past_wall != Vector3.ZERO:
+		_go_raw(p, past_wall, 0.3)
+		return maxf(target.distance_to(p.global_position), stop_dist + 1.0)
 	var orb: Variant = world.get("orbit")  # [orbD] on a globe hub site: round its buildings along the streets
 	if orb is SliceOrbit and (orb as SliceOrbit).globe.site_manager:
 		var via: Vector3 = (orb as SliceOrbit).globe.site_manager.detour(p.global_position, target)
@@ -272,6 +276,35 @@ func _go(p: Patch, target: Vector3, stop_dist: float = 0.3) -> float:
 		_go_raw(p, round_gh, 1.0)
 		return maxf(target.distance_to(p.global_position), stop_dist + 1.0)
 	return _go_raw(p, target, stop_dist)
+
+
+## Walks at a far base: no nearer for four seconds means a wall in between (Slagback's terraces), so
+## look round for the way as on the walk to the second base. ZERO while the straight line will do.
+const FAR_TASKS: Array[String] = ["far_walk", "far_build", "far_robot", "far_job", "outpost", "landmark", "tower"]
+var _round_path: Array[Vector3] = []
+var _round_to: Vector3 = Vector3.ZERO
+var _round_best: float = INF
+var _round_t: float = 0.0
+func _round_wall(p: Patch, target: Vector3, stop_dist: float) -> Vector3:
+	if not _at_far() or not _task in FAR_TASKS:
+		return Vector3.ZERO
+	var left: float = target.distance_to(p.global_position)
+	if target.distance_to(_round_to) > 2.0 or left <= stop_dist:
+		_round_to = target
+		_round_path.clear()
+		_round_best = INF
+	while not _round_path.is_empty() and _round_path[0].distance_to(p.global_position) < 0.8:
+		_round_path.pop_front()
+		_round_best = INF
+	if not _round_path.is_empty() and _now() - _round_t < 30.0:
+		return _round_path[0]
+	if left < _round_best - 0.5:
+		_round_best = left
+		_round_t = _now()
+	elif _now() - _round_t > 4.0:
+		_round_t = _now()
+		_round_path = WalkJourney._plan_path(world.get("orbit") as SliceOrbit, p, target)
+	return Vector3.ZERO
 
 
 ## [v5play] The First Seed greenhouse stands by the yard's south-east corner, on the bot's way
@@ -384,7 +417,7 @@ func update(delta: float) -> void:
 ## A walk to a job at a far base frees itself like any other: without this the bot pushed at a heap
 ## between it and an outpost until the base's time was up.
 func _free_walk(p: Patch, delta: float) -> void:
-	if not _task in ["far_walk", "far_build", "far_robot", "far_job", "outpost", "landmark", "tower"]:
+	if not _task in FAR_TASKS:
 		return
 	if _escape_t > 0.0:
 		_escape_t -= delta
@@ -764,6 +797,18 @@ func _do_deliver(p: Patch) -> bool:
 		_drop_all(p)  # [v6pace] at a far station: put the stack down and keep working
 		return false
 	var full: bool = p.carried.size() >= p.carry_cap()
+	var feed: Variant = _feed_recycler()
+	if feed is Vector3:
+		if not full and _nearest_loose(p) != null and _task_t < 60.0:
+			return false
+		_set_task("recycle")
+		if _task_t > 60.0:  # _go is a straight line; a person walks round the yard's machines
+			print("[bot-trap] t=%.1f task=recycle: could not walk to the Recycler, set down on its plate" % (_now() / 60.0))
+			p.place_on_sphere((feed as Vector3) + (feed as Vector3).normalized() * 0.5, p.forward())
+			_task_t = 0.0
+			return true
+		_go(p, feed, 0.4)
+		return true
 	if _haulers() > 0:
 		# Haul Bugs take bales; set the stack down and get back to work.
 		_drop_all(p)
@@ -876,7 +921,7 @@ func _drop_all(p: Patch) -> void:
 func _do_pickup(p: Patch) -> bool:
 	if _at_far():
 		return false  # [v6pace] at a far station: nothing to take home to
-	if _haulers() > 0 or p.carried.size() >= p.carry_cap():
+	if (_haulers() > 0 and not _feed_recycler() is Vector3) or p.carried.size() >= p.carry_cap():
 		return false
 	var loose: JunkCube = _nearest_loose(p)
 	if loose == null:
@@ -1250,6 +1295,10 @@ var _walk_path: Array[Vector3] = []  # [journey] a way round, as WalkJourney fin
 var _walk_best: float = INF
 var _walk_still_t: float = 0.0
 var _walk_snags: int = 0
+var _far_picked_up: bool = false
+var _price_trip: bool = false
+var _price_wait: float = 0.0
+var _far_wait: float = 0.0
 
 
 func _far_restored(os_: OrbitSites) -> int:
@@ -1268,6 +1317,15 @@ func _arc(p: Patch) -> bool:
 		return _exit_done
 	if os_.hop.flying or bool(world.get("launching")):
 		return true
+	if not _far_picked_up and os_.purpose != null:  # a save made at a far base: carry on with that base
+		_far_wait += _dt
+		var here: int = os_.purpose.site  # known a moment after the load
+		_far_picked_up = here > 0 or _hop_state != 0 or _far_wait > 20.0
+		if _hop_state == 0 and here > 0 and os_.sm.built[here] == 0:
+			_hop_state = 2
+			_hop_to = here
+			_hop_t = _now()
+			print("[arc] %.1f min  carries on at site %d" % [_now() / 60.0, here])
 	var ob: Objectives = world.get("objectives") as Objectives
 	var d: Dictionary = ob.current() if ob else {}
 	if _hop_state == 0 and _do_job(p, os_, d):
@@ -1346,6 +1404,15 @@ func _arc(p: Patch) -> bool:
 			# landmark), done the way a player does it, so the time per station is measured. Capped at
 			# --far-chain-max game seconds (default 2700; a stuck chain is logged and woken anyway).
 			# --far-dwell=S keeps the old stand-in: wait S seconds and wake.
+			if _price_trip:  # out for the next base's price, not for this base's chain
+				if _now() - _hop_t > 1500.0 or Hub.can_pay(Hub.far_cost(_far_restored(os_))):
+					print("[arc] %.1f min  has the next base's price  parts=%.0f" % [_now() / 60.0, GameState.get_currency("parts").to_float()])
+					_price_trip = false
+					_hop_state = 3
+					_hop_t = _now()
+					os_.hop_to(0)
+					return true
+				return _far_work(p, os_)
 			if DevHooks.has("far-dwell"):
 				if _now() - _hop_t < DevHooks.get_f("far-dwell", 240.0):
 					return true
@@ -1402,7 +1469,7 @@ func _arc(p: Patch) -> bool:
 					var order: Dictionary = (fl as SphereFleet).bay_orders().get(str(_hop_to), {}) if fl is SphereFleet else {}
 					if not order.is_empty() and float(order["left"]) > 0.0:
 						return _far_work(p, os_)  # paid: clean here while the Bay builds it
-					var rid: String = str(order.get("type", ""))
+					var rid: String = str(order.get("type", os_.purpose.current_step(_hop_to).get("kind", "")))
 					for r: String in Economy.robot_order if rid == "" else []:
 						if Research.robot_unlocked(r):
 							rid = r
@@ -1461,7 +1528,7 @@ func _arc(p: Patch) -> bool:
 			_target_piece = -1
 			print("[arc] %.1f min  back at the start hub" % (_now() / 60.0))
 			return false
-	if d.get("at", "") == "tower" and os_.purpose.site == 0:  # a card step done with E at the home signal tower
+	if d.get("at", "") == "tower" and (os_.purpose.site == 0 or os_.purpose.site < 0 and OrbitUp.ground_dist(p.global_position, os_.sm.pad_xf(0).origin) < JOB_WALK_M):  # a card step done with E at the home signal tower
 		var mast: Node3D = world.get_node_or_null("SignalTower") as Node3D
 		if mast != null and p_ok(p) and p.carried.is_empty():
 			_set_task("tower")
@@ -1507,7 +1574,7 @@ func _arc(p: Patch) -> bool:
 			_target_piece = -1
 			print("[arc] %.1f min  walking to site %d (%.0f m)" % [_now() / 60.0, _hop_to, ob.walk_left_m(d)])
 			return true
-	if not want_hub and os_.sm.planet_id != "verdance" and _hop_state == 0 and not ShuttleBuild.building and os_.rocket_unlocked() and _at_base(p):
+	if not want_hub and os_.sm.planet_id != "verdance" and _hop_state == 0 and not ShuttleBuild.building and os_.rocket_unlocked() and _at_base(p) and not _card_at_home():
 		var idle: int = _base_without_crew(os_)
 		if idle > 0:
 			_crew_trip = true
@@ -1517,6 +1584,17 @@ func _arc(p: Patch) -> bool:
 			_focus_hex = -1
 			_event("launch", {"to": idle, "why": "home is clean, this base has no crew"})
 			os_.hop_to(idle)
+			return true
+	# Paid for and nothing in his hands: walk home and fly. A round between two heaps just outside the
+	# yard kept him from the pad for an hour on Ochre, with ten times the price in his pocket.
+	if want_hub and arc_turn and _hop_state == 0 and os_.rocket_unlocked() and not ShuttleBuild.building and p_ok(p) \
+			and not _at_base(p) and Hub.can_pay(fc) and nf + 2 <= RocketTiers.hub_limit():
+		# Ninety seconds at most, then two minutes of the usual round, which knows ways out of corners.
+		if _now() - _fly_home_t > 210.0:
+			_fly_home_t = _now()
+		if _now() - _fly_home_t < 90.0:
+			_set_task("fly_home")
+			_go(p, _bench_at(), 2.0)
 			return true
 	if want_hub and os_.rocket_unlocked() and not ShuttleBuild.building and p_ok(p) and _at_base(p) and Hub.can_pay(fc) \
 			and arc_turn:  # [v10pace] not while the shuttle is still going up on the pad (a player's E is off then)
@@ -1533,6 +1611,27 @@ func _arc(p: Patch) -> bool:
 			_event("launch", {"to": _hop_to})
 			os_.hop_to(_hop_to)
 			_mark.call_deferred("hop_%d_s" % (nf + 2))  # [v7play] --stop-at=hop_N_s: save and quit mid-flight
+			return true
+	# Nothing left to clean at home and the next base's price still short (mostly Parts, which Lumi finds in
+	# the trash): off to the newest base, whose ground is still full of it.
+	_price_wait = _price_wait + _dt if want_hub and _task == "idle" and not Hub.can_pay(fc) else 0.0
+	if _price_wait > 20.0 and _hop_state == 0 and os_.rocket_unlocked() and not ShuttleBuild.building:
+		var dirty: int = 0
+		for e: Dictionary in HubPlan.entries(os_.sm.planet_id):
+			if int(e["site"]) > 0 and os_.sm.built[int(e["site"])] != 0:
+				dirty = int(e["site"])
+		if dirty > 0:
+			if not _at_base(p):
+				_go(p, os_.sm.pad_xf(0).origin, 3.0)
+				return true
+			_price_wait = 0.0
+			_price_trip = true
+			_hop_state = 1
+			_hop_t = _now()
+			_hop_to = dirty
+			_focus_hex = -1
+			print("[arc] %.1f min  home is clean: off to site %d for the next base's price  parts=%.0f" % [_now() / 60.0, dirty, GameState.get_currency("parts").to_float()])
+			os_.hop_to(dirty)
 			return true
 	if str(d.get("key", "")) == "drive_tier" and Homeward.drive() < int(d.get("target", 5)) and Homeward.drive_blocker(false) == "":
 		if Homeward.buy_drive(false):
@@ -1674,7 +1773,7 @@ func _shopping_list() -> Dictionary:
 			out["reserve"] = maxf(float(out["reserve"]), hc)
 			if Hub.can_pay(c):
 				out["trip"] = true
-	if _research_pick() != "":
+	if _research_pick() != "" or _request_ready() >= 0 or _card_trip():
 		out["trip"] = true
 	var st: Stations = Stations.of(world)
 	if st:
@@ -1702,6 +1801,51 @@ static func hire(fleet: Fleet, bay: BotBay, type_id: String, at: Vector3 = Vecto
 	if order.is_empty():
 		return sf.start_order(bay, type_id)
 	return float(order["left"]) <= 0.0 and sf.release_order(bay, str(order["type"]))
+
+
+## [rime] A finished request on the board (its slot) while the card asks for filled requests; -1: none.
+func _request_ready() -> int:
+	if _card_key() != "contracts_done" or not BenchTiers.tab_open("contracts") or not world.get("contracts") is Contracts:
+		return -1
+	for i: int in Contracts.slots().size():
+		if str(Contracts.slots()[i].get("state", "")) == "done":
+			return i
+	return -1
+
+
+## [rime] The card's machine can be built, or its flight paid: a person walks in for it at once (the bot
+## only flew when some other errand had brought it to its bench).
+func _card_trip() -> bool:
+	if _card_type() == "build":
+		return HubBuilds.listed(world, _card_key()) and str(HubBuilds.entry(world, _card_key())["reason"]) == ""
+	if not _card_key() in HUB_KEYS or _hop_state != 0:
+		return false
+	var os_: OrbitSites = OrbitSites.of(world)
+	return os_ != null and os_.sm != null and os_.rocket_unlocked() and Hub.can_pay(_card_cost())
+
+
+## [rime] The card's step is being done at the home base right now (a robot in its Bay, or one, a build or a
+## tower tier that is paid for): no trip to crew another base first. Each took five minutes, a plow a visit.
+func _card_at_home() -> bool:
+	match _card_type():
+		"robot":
+			return not _home_order().is_empty() or (world.fleet != null and world.fleet.build_block_reason(_card_key()) == "")
+		"build":
+			return _card_trip()
+		"tower":
+			return Hub.can_pay(_card_cost())
+	return false
+
+
+## [rime] The Recycler's feed plate while the card asks for recycled bales: the stack goes there and not to
+## the scale, Haul Bugs or not. null: no such step, or no Recycler yet.
+func _feed_recycler() -> Variant:
+	if _card_key() != "bales_recycled" or _at_far():
+		return null
+	var st: Stations = Stations.of(world)
+	if st == null or st.recycler == null or not st.recycler.is_inside_tree():
+		return null
+	return st.recycler.to_global(Recycler.PAD_LOCAL)
 
 
 func _home_order() -> Dictionary:
@@ -1779,6 +1923,20 @@ func _shop(want: Dictionary) -> void:
 	var ob_m: Objectives = world.get("objectives") as Objectives
 	if ob_m and str(ob_m.current().get("key", "")) == "map_seen":
 		GameState.flags["map_seen"] = true
+	# 2b4) [rime] The machine a "build" step names (Rime's Telescope), and the finished requests a "Fill N
+	# requests" step waits for: a person claims them on the board. Without it the card stood there for good.
+	if _card_type() == "build":
+		var card_build: String = _card_key()
+		if HubBuilds.listed(world, card_build) and str(HubBuilds.entry(world, card_build)["reason"]) == "" and HubBuilds.build(world, card_build):
+			_event("build", {"id": card_build})
+			_progress()
+	var claim: int = _request_ready()
+	while claim >= 0:
+		var what: String = str(Contracts.slots()[claim].get("tpl", ""))
+		(world.get("contracts") as Contracts).claim(claim)
+		_event("request", {"tpl": what, "done": int(GameState.stats.get("contracts_done", 0))})
+		_progress()
+		claim = _request_ready()
 	# 2c) [buddy] Glim's Lantern and Hex Scanner when affordable (1.5x margin: never starves the core loop).
 	for gid: String in ["light", "scan"]:
 		if Glim.block_reason(gid) == "" and GameState.can_afford_all(Glim.next_cost(gid), 1.5) and _card_spare(float(Glim.next_cost(gid).get("cubes", 0.0)), float(Glim.next_cost(gid).get("parts", 0.0))) and Glim.buy(gid):
@@ -1854,7 +2012,7 @@ func _shop(want: Dictionary) -> void:
 				_event("station", {"id": id})
 		# Recycle every 2nd bale while the next base level is short of materials, else none.
 		if st.recycler:
-			var want_n: int = 2 if _hub_mats_short() else 4
+			var want_n: int = 2 if _hub_mats_short() or _card_key() == "bales_recycled" else 4
 			var g2: int = 0
 			while st.route_n != want_n and g2 < 8:
 				st.cycle_route()
@@ -2012,6 +2170,7 @@ func _far_steps_line() -> String:
 ## follow the card's marker, clean the hex it waits for, press E at the end. When the card then asks
 ## for something at home, fly there: a job ends kilometres away.
 const JOB_HEX_S: float = 150.0
+const JOB_WALK_M: float = 450.0  # so near home it walks
 var _job_trip: bool = false
 var _job_fly_t: float = 0.0
 var _job_hex: int = -1
@@ -2025,6 +2184,8 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 		if os_.purpose.site == 0 or OrbitUp.ground_dist(p.global_position, os_.sm.pad_xf(0).origin) < 120.0:
 			_job_trip = false
 			return false
+		if OrbitUp.ground_dist(p.global_position, os_.sm.pad_xf(0).origin) < JOB_WALK_M:
+			return false  # no flight to where he is already: the card's step walks there
 		return _job_fly(os_, 0)
 	var job: Node = PlanetSteps.trail(world)
 	if job == null or p._cubing > 0.0:
@@ -2057,6 +2218,11 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 	if not to is Vector3:
 		return true
 	_set_task("trail")
+	if job.has_method("trail_way"):  # aboard Tidewell's mail boat: along its lane, not across the islands
+		var way: Variant = job.call("trail_way", d)
+		if way is Vector3 and way != to:
+			_go_raw(p, way, 0.5)
+			return true
 	if _trail_go(p, os_, to) < 2.2 and bool(job.call("trail_press", d)) and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 1.0
@@ -2380,6 +2546,7 @@ func _card_cost() -> Dictionary:
 
 
 var _saving_arc: bool = false
+var _fly_home_t: float = -1000.0  # when he last set off home for a flight he can pay
 
 
 ## The next step of the hub chain once the rocket stands on the pad: the rocket tier that reaches

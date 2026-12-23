@@ -25,6 +25,7 @@ static func for_bodies(root: Node3D, surface: SphereSurface, bodies: Array[Node]
 	var sliced: bool = yard != null and not PlanetCfg.uses_towns(yard.planet_id)
 	var to_yard: Transform3D = root.global_transform.affine_inverse()
 	var walls: Dictionary = {}
+	var grounds: Dictionary = _ground_sizes(root) if sliced else {}
 	for b: StaticBody3D in bodies:
 		if b.collision_layer == 0 and b.has_meta("layer_on"):
 			continue  # PropColliders.set_active switches the whole layer off before it fades.
@@ -35,7 +36,8 @@ static func for_bodies(root: Node3D, surface: SphereSurface, bodies: Array[Node]
 			if sliced and cs.shape is ConcavePolygonShape3D:
 				# Cut in the prefab's upright frame, even for the digger's tilted
 				# bucket wheel and for a site that brings its own bodies (Rime's snow).
-				_wall_tiles(to_yard * cs.global_transform * (cs.shape as ConcavePolygonShape3D).get_faces(), walls)
+				var faces := (cs.shape as ConcavePolygonShape3D).get_faces()
+				_wall_tiles(to_yard * cs.global_transform * faces, walls, grounds.has(faces.size()))
 				continue
 			var ab: AABB = _shape_aabb(cs.shape)
 			if ab.size == Vector3.ZERO:
@@ -59,13 +61,34 @@ static func for_bodies(root: Node3D, surface: SphereSurface, bodies: Array[Node]
 ## street: on Rime and Anvil the whole crew stood walled in at home.
 ## Find the edges at robot height once per build, sharing tiles across meshes.
 const TILE_M: float = 1.25
+## The base's own ground is no wall where a robot can drive up it: Rime's snow lies up to 2.5 m high,
+## and every gentle drift that passed MIN_H ran round the yard as a wall. Robots stood before it with
+## their wheels turning. Only its steep faces (over 45 degrees) are still driven round.
+const CLIMB_Y: float = 0.707
 
 
-static func _wall_tiles(faces: PackedVector3Array, walls: Dictionary) -> void:
+## How many corners the drawn ground of a site has (RobotVisual.FLOOR_NAMES): its collider is made of
+## the same triangles, and that tells it from the buildings. The triangle mesh asked for here is kept
+## by the mesh; the robots stand on it later, so it is made while the base goes up.
+static func _ground_sizes(root: Node3D) -> Dictionary:
+	var out: Dictionary = {}
+	for k: String in RobotVisual.FLOOR_NAMES:
+		for m: MeshInstance3D in root.find_children(k, "MeshInstance3D", true, false):
+			var tm: TriangleMesh = m.mesh.generate_triangle_mesh() if m.mesh != null else null
+			if tm != null:
+				out[tm.get_faces().size()] = true
+	return out
+
+
+static func _wall_tiles(faces: PackedVector3Array, walls: Dictionary, ground: bool = false) -> void:
 	for i: int in range(0, faces.size(), 3):
 		var a: Vector3 = faces[i]
 		var b: Vector3 = faces[i + 1]
 		var c: Vector3 = faces[i + 2]
+		if ground:
+			var n: Vector3 = (b - a).cross(c - a)
+			if absf(n.y) >= n.length() * CLIMB_Y:  # (a face without area too)
+				continue
 		# Put the vertex on the opposite side of the cut in a.
 		if (a.y >= MIN_H) == (b.y >= MIN_H):
 			if (a.y >= MIN_H) == (c.y >= MIN_H):
