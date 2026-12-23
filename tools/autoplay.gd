@@ -343,7 +343,7 @@ func update(delta: float) -> void:
 ## A walk to a job at a far base frees itself like any other: without this the bot pushed at a heap
 ## between it and an outpost until the base's time was up.
 func _free_walk(p: Patch, delta: float) -> void:
-	if not _task in ["far_walk", "far_build", "far_robot", "outpost", "landmark", "tower"]:
+	if not _task in ["far_walk", "far_build", "far_robot", "far_job", "outpost", "landmark", "tower"]:
 		return
 	if _escape_t > 0.0:
 		_escape_t -= delta
@@ -1257,12 +1257,12 @@ func _arc(p: Patch) -> bool:
 		2:
 			# [v6pace] The station's own chain (v6hubs: clean N hexes here, repair an outpost, wake the
 			# landmark), done the way a player does it, so the time per station is measured. Capped at
-			# --far-chain-max game seconds (default 1500; a stuck chain is logged and woken anyway).
+			# --far-chain-max game seconds (default 2700; a stuck chain is logged and woken anyway).
 			# --far-dwell=S keeps the old stand-in: wait S seconds and wake.
 			if DevHooks.has("far-dwell"):
 				if _now() - _hop_t < DevHooks.get_f("far-dwell", 240.0):
 					return true
-			elif os_.purpose != null and _now() - _hop_t < DevHooks.get_f("far-chain-max", 1500.0):
+			elif os_.purpose != null and _now() - _hop_t < DevHooks.get_f("far-chain-max", 2700.0):
 				var stp: String = str(os_.purpose.current_step(_hop_to).get("do", ""))
 				if stp == "clean":
 					_set_far_step("clean")
@@ -1290,6 +1290,9 @@ func _arc(p: Patch) -> bool:
 				if stp == "outposts":
 					_set_far_step("outposts")
 					return _do_far_outpost(p)
+				if stp == "job":
+					_set_far_step("job")
+					return _do_far_job(p, os_.purpose)
 				if stp == "build":  # [v10base] the base's marked build spot: walk there, pay, build
 					_set_far_step("build")
 					var fy: FarYard = FarYard.of(world)
@@ -1888,7 +1891,7 @@ func _set_far_step(step: String) -> void:
 
 func _far_steps_line() -> String:
 	var parts: Array[String] = ["landed %.1f" % (_hop_t / 60.0)]
-	for k: String in ["clean", "build", "robot", "outposts", "wake"]:
+	for k: String in ["clean", "build", "robot", "outposts", "job", "wake"]:
 		if _far_steps.has(k):
 			parts.append("%s from %.1f" % [k, float(_far_steps[k]) / 60.0])
 	return ", ".join(parts)
@@ -1950,6 +1953,41 @@ func _outpost_at(ops: Outposts, k: int) -> Vector3:
 	if k < ops.items.size() and is_instance_valid(ops.items[k]):
 		return ops.items[k].pad_world()
 	return ops.to_global(ops.spots[k]["pos"])
+
+
+## The base's own job: clear the hex when one is in the way, walk to the spot, use it.
+func _do_far_job(p: Patch, hp: HubPurpose) -> bool:
+	if world.doc_view and world.doc_view.is_open:
+		world.doc_view.close_doc()  # a page of a letter: read
+		return true
+	var spot: Dictionary = hp.job_focus()
+	if spot.is_empty():
+		return true
+	var at: Vector3 = spot["pos"]
+	if at != _job_at:
+		_job_at = at
+		_job_t = _now()
+	var away: float = p.global_position.distance_to(at)
+	if away > 12.0:
+		_set_task("far_job")
+		_go(p, at, 1.5)
+		return true
+	if spot.has("hex"):
+		_focus_hex = int(spot["hex"])
+		_skip_hex.erase(_focus_hex)
+		return false
+	if away > 2.2 and _now() - _job_t < 240.0:
+		_set_task("far_job")
+		_go(p, at, 1.0)
+		return true
+	if away > 2.2:
+		print("[arc] %.1f min  job spot not reached, %.1f m away: used anyway" % [_now() / 60.0, away])
+	hp.jobs.call("use_focus")
+	return true
+
+
+var _job_at := Vector3.ZERO
+var _job_t: float = 0.0
 
 
 ## [v6pace] The station's "repair an outpost" step: clear the outpost's hex, walk up, repair (E).

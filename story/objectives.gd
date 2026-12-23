@@ -1752,6 +1752,11 @@ func _far_step(def: Dictionary) -> Dictionary:
 			if PlanetSteps.guided(hp.planet) and need == 1:
 				repair["offer"] = tr("Repair outpost")
 			return repair
+	if st["do"] == "job":  # the marker goes from spot to spot; a hex in the way is cleared first
+		var spot := hp.job_focus()
+		var in_way := spot.has("hex")
+		return {"text": str(spot.get("text", txt)), "outpost": spot,
+			"have": int(spot["have"] if in_way else st["have"]), "need": int(spot["need"] if in_way else st["need"])}
 	if st["do"] == "build" and st["id"] == FarYard.BIN:  # free: no bill, no saving up
 		return {"text": txt}
 	if st["do"] == "build":
@@ -3653,7 +3658,7 @@ func _price_for(def: Dictionary) -> Dictionary:
 			return {}
 		if os2 and os2.purpose and os2.purpose.site > 0:  # [v10base] its build step: the machine's price
 			var bst: Dictionary = os2.purpose.current_step(os2.purpose.site)
-			if bst.get("do") in ["clean", "outposts"] or bst.get("id") == FarYard.BIN:  # the repair bill appears as a yard price once the hex is clear
+			if bst.get("do") in ["clean", "outposts", "job"] or bst.get("id") == FarYard.BIN:  # the repair bill appears as a yard price once the hex is clear
 				return {}
 			if bst.get("do") == "wake":
 				return HubPlan.wake_cost(os2.purpose.planet)
@@ -3783,6 +3788,8 @@ func _arc_beam(def: Dictionary, key: String) -> Variant:
 		var st: String = str(os_.purpose.current_step(os_.purpose.site).get("do", "")) if os_.purpose.site > 0 else ""
 		if st == "clean":
 			return "hex"
+		if st == "job":
+			return def.get("_outpost", {}).get("pos", "")
 		if st in ["outposts", "build", "robot"]:
 			if def.has("_yard_price") and not GameState.can_afford_all(def["_yard_price"]):
 				return "hex"
