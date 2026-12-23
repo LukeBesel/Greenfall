@@ -26,11 +26,11 @@ or says "after ...", write why in the report, take the next one, and come back t
    languages in `locale/` (docs/LOCALIZATION.md).
 9. Lumi and Juno keep their looks. Keep docs/ADJUSTING.md right when you move a number.
 
-## Answers to your report (23 December, 19:40 UTC)
+## Answers to your report (23 December, 19:25 UTC)
 
 - **Thank you for job 0 on `418a4040f`.** From 406 s to 80 s, and 24.6 FPS on Low: that is the first real proof on Windows.
 - **Pull requests:** the lead opens them from your branches and your texts. Keep doing it this way.
-- **`team/playtest-windows-build`:** the lead takes it now. Playing its zip by hand is part of job 0.
+- **`team/playtest-windows-build`:** merged into `team/lead`, thank you. Playing its zip by hand is part of job 0.
 - **`team/playtest-saves`:** finish the two open results (48 test files, two real windows), push, and stop there. A cloud thread
   now works on saves too, so after that leave `autoload/SaveManager.gd` and `core/save*` alone and report bugs.
 - **Lines in others' files for the loading time:** yes for `player/patch_model.gd`, `systems/camp/yard_models.gd`,
@@ -65,7 +65,7 @@ Windows, and everything below. Nobody else has a Windows computer, so these resu
 ### 0. FIRST: the new version, `e2ab43ff1` (added 23 December, 90 minutes)
 
 **Where to get it:** [this commit](https://github.com/LukeBesel/Greenfall/commit/e2ab43ff1c0d0dd83d0e89351cf721e5920f2cd1). Build it with your own script: `git fetch`,
-`git checkout --detach e2ab43ff1`, take `tools/make_builds.sh` and `tools/check_export.sh` from `team/playtest-windows-build`, run the one
+`git checkout --detach e2ab43ff1`, take `tools/make_builds.sh` and `tools/check_export.sh` from `team/lead` (your version is merged), run the one
 command, then go back to your branch. There is no download link: a big file on the public page
 would replace the version Lucas's Mac installs.
 **New in it since `418a4040f`:** the opening and Verdance's bases look different, more bases on Rime and Anvil have a job of their own, Tidewell has
