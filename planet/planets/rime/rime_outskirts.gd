@@ -995,10 +995,40 @@ func _decide_chunk(ch: int) -> void:
 	var out: Array = []
 	for c: int in grid.cells_in_chunk(ch):
 		_decide_cell(c, out)
+	out = out.filter(_outside_discs)
 	if not out.is_empty():
 		_scat[ch] = out
 		stats["scatter"] += out.size()
 	_register(ch)
+
+
+## Ground a story chapter lays its ice on (tales/ice.gd): no spires, drifts or sledges within r_m of dir.
+var _discs: Array[Array] = []
+
+
+func clear_disc(dir: Vector3, r_m: float) -> void:
+	_discs.append([dir.normalized() * R, r_m])
+	for ch: int in grid.chunks_within(dir, r_m + 20.0):
+		if _scat.has(ch):
+			_scat[ch] = (_scat[ch] as Array).filter(_outside_discs)
+	_last_pos = Vector3.INF  # drawn again without them
+
+
+func _outside_discs(e: Array) -> bool:
+	for disc: Array in _discs:
+		if ((e[1] as Transform3D).origin.normalized() * R).distance_to(disc[0]) < float(disc[1]):
+			return false
+	return true
+
+
+## The pipe, its trail or a camp runs within r_m of dir (nothing may be built there).
+func line_near(dir: Vector3, r_m: float) -> bool:
+	if not _planned:
+		_plan_all()
+	for c: int in grid.cells_within(dir, r_m):
+		if _line_cells.has(c):
+			return true
+	return false
 
 
 func _decide_cell(c: int, out: Array) -> void:
