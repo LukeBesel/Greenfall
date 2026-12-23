@@ -94,12 +94,12 @@ func _build_banner() -> void:
 	_banner = PanelContainer.new()
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_banner.custom_minimum_size = Vector2(BANNER_W, 0)
-	var sb: StyleBoxFlat = UITheme.box(Color(0.03, 0.04, 0.05, 0.55), Color(0.9, 0.9, 0.85, 0.14), 1, 11, 0)
+	ObjectiveCard.quiet_frame(_banner)  # the goal card's plate
+	var sb: StyleBox = _banner.get_theme_stylebox("panel")
 	sb.content_margin_left = 14
 	sb.content_margin_right = 14
 	sb.content_margin_top = 8
 	sb.content_margin_bottom = 9
-	_banner.add_theme_stylebox_override("panel", sb)
 	vb.add_child(_banner)
 	var tv := VBoxContainer.new()
 	tv.add_theme_constant_override("separation", 3)
@@ -131,7 +131,7 @@ func _build_banner() -> void:
 	_b_hint.max_lines_visible = 2
 	_b_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tv.add_child(_b_hint)
-	_b_prog = UITheme.label("", HudReadable.PX_CAPTION, UITheme.MUTED)
+	_b_prog = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
 	_b_prog.custom_minimum_size = Vector2(BANNER_W - 28.0, 0)
 	_b_prog.clip_text = true
 	_b_prog.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

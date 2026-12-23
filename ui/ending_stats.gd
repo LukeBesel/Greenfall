@@ -10,12 +10,15 @@ signal closed
 const COUNT_S: float = 1.4  ## the numbers count up to their value in this long
 const READ_S: float = 0.6  ## a key still held from the film cannot close it before this
 const COLUMNS: int = 4
+const TILE := Vector2(236, 116)
+const GAP: int = 12
 
 var _root: Control
 var _button: Button
 var _tiles: Array[Dictionary] = []  # {label, value, format}
 var _t: float = 0.0
 var _done: bool = false
+var _col: VBoxContainer
 
 
 static func open(parent: Node) -> EndingStats:
@@ -84,13 +87,14 @@ func _ready() -> void:
 	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(centre)
 	var col := VBoxContainer.new()
+	_col = col
 	col.add_theme_constant_override("separation", 14)
 	centre.add_child(col)
 	col.add_child(_head())
 	var grid := GridContainer.new()
 	grid.columns = COLUMNS
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 12)
+	grid.add_theme_constant_override("h_separation", GAP)
+	grid.add_theme_constant_override("v_separation", GAP)
 	col.add_child(grid)
 	for v: Array in values():
 		grid.add_child(_tile(str(v[1]), float(v[2]), str(v[3])))
@@ -104,11 +108,28 @@ func _ready() -> void:
 	_button.pressed.connect(close)
 	col.add_child(_button)
 	_button.grab_focus()
+	_root.resized.connect(_fit)
+	_fit()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root.modulate.a = 0.0
-	create_tween().tween_property(_root, "modulate:a", 1.0, 0.6)
+	create_tween().tween_property(_root, "modulate:a", 1.0, 0.3)
 	Audio.play("chime", 0.9, -8.0)
 	_count(1.0 if Settings.reduced_motion else 0.0)
+
+
+## A small window or a large interface: narrower, lower tiles, so that all of it stays on the screen.
+func _fit() -> void:
+	var view: Vector2 = _root.size
+	if view.x < 1.0:
+		return
+	var w: float = minf(TILE.x, floorf((view.x - 48.0 - GAP * (COLUMNS - 1)) / COLUMNS))
+	var low: bool = view.y < 560.0
+	_col.add_theme_constant_override("separation", 8 if low else 14)
+	for t: Dictionary in _tiles:
+		(t["tile"] as Control).custom_minimum_size = Vector2(w, 92.0 if low else TILE.y)
+		(t["label"] as Label).add_theme_font_size_override("font_size", 28 if low or w < 200.0 else 36)
+		(t["name"] as Label).add_theme_font_size_override("font_size", 15 if low else 17)
+	_button.custom_minimum_size.y = 42.0 if low else 48.0
 
 
 func _head() -> Control:
@@ -119,8 +140,8 @@ func _head() -> Control:
 
 func _tile(label: String, value: float, format: String) -> Control:
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", Inst.panel(16))
-	pc.custom_minimum_size = Vector2(236, 116)
+	pc.add_theme_stylebox_override("panel", Inst.panel(12))
+	pc.custom_minimum_size = TILE
 	var vb := VBoxContainer.new()
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_theme_constant_override("separation", 4)
@@ -128,11 +149,11 @@ func _tile(label: String, value: float, format: String) -> Control:
 	var number: Label = Inst.text("", 36, Inst.CREAM, Inst.strong())
 	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(number)
-	var name_: Label = Inst.text(label, 17, Color(0.78, 0.79, 0.77))
+	var name_: Label = Inst.text(label, 17, Inst.MUTED)
 	name_.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(name_)
-	_tiles.append({"label": number, "value": value, "format": format})
+	_tiles.append({"tile": pc, "name": name_, "label": number, "value": value, "format": format})
 	return pc
 
 
