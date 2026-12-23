@@ -23,6 +23,10 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	grove.set("mail", mail)
 	(mail.get("parts") as Dictionary)["grove"] = grove
 	host.add_child(grove)
+	var wind: Node3D = (load("res://planet/planets/tidewell/wind_run.gd") as GDScript).new()
+	wind.set("mail", mail)
+	(mail.get("parts") as Dictionary)["wind"] = wind
+	host.add_child(wind)
 	if DevHooks.has("tw-finish"):  # dev: plays the 100% film (tools/tw_finish_preview.gd)
 		host.add_child((load("res://tools/tw_finish_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-answer"):  # dev: the end of the story (tools/tw_answer_preview.gd)
@@ -33,6 +37,8 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 		host.add_child((load("res://tools/tw_mail_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-grove"):  # dev: plays the walking forest (tools/tw_grove_preview.gd)
 		host.add_child((load("res://tools/tw_grove_preview.gd") as GDScript).new())
+	if DevHooks.has("tw-wind"):  # dev: plays the big wind (tools/tw_wind_preview.gd)
+		host.add_child((load("res://tools/tw_wind_preview.gd") as GDScript).new())
 	return node
 
 

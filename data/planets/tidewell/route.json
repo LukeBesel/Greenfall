@@ -577,6 +577,132 @@
       ]
     },
     {
+      "id": "tw_wind_warn",
+      "text": "Hear the storm warning at the Pan Light",
+      "short": "Storm warning",
+      "desc": "The radio plays a different call. The storm board stands at the foot of the light at your first base.",
+      "type": "stat",
+      "key": "tw_wind_warn",
+      "target": 1,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "The harbour radio has changed its song, Lumi. This one is short, and it repeats. I looked it up. It means: big wind."
+      ]
+    },
+    {
+      "id": "tw_wind_1",
+      "text": "Make a first island ready for the storm",
+      "short": "The first island",
+      "desc": "Fly to the island you picked on the storm chart. Follow the marker and make everything fast.",
+      "type": "stat",
+      "key": "tw_wind_1",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "The storm is still far out, and it is in no hurry. You choose where to begin. The open islands feel it first."
+      ]
+    },
+    {
+      "id": "tw_wind_2",
+      "text": "Make a second island ready",
+      "short": "The second island",
+      "desc": "The storm board at the Pan Light shows which islands are waiting. Any order will do.",
+      "type": "stat",
+      "key": "tw_wind_2",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "One island ready. The wind has noticed us. It is only saying hello for now."
+      ]
+    },
+    {
+      "id": "tw_wind_3",
+      "text": "Make a third island ready",
+      "short": "The third island",
+      "desc": "Fly to the next island and make everything fast.",
+      "type": "stat",
+      "key": "tw_wind_3",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "I can see it from up here. It is very large and very slow, like a thought somebody is still having."
+      ]
+    },
+    {
+      "id": "tw_wind_4",
+      "text": "Make a fourth island ready",
+      "short": "The fourth island",
+      "desc": "Fly to the next island and make everything fast.",
+      "type": "stat",
+      "key": "tw_wind_4",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "The gulls have all sat down. They always know. Two islands left."
+      ]
+    },
+    {
+      "id": "tw_wind_5",
+      "text": "Make the last island ready",
+      "short": "The last island",
+      "desc": "One more. Then go home to the Pan Light.",
+      "type": "stat",
+      "key": "tw_wind_5",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "One left, Lumi. After that there is nothing more to do, and that is the hard part."
+      ]
+    },
+    {
+      "id": "tw_wind_watch",
+      "text": "Sit out the storm at the Pan Light",
+      "short": "The night at the light",
+      "desc": "Light the lamp from the storm board at its foot. Everything you made fast will hold.",
+      "type": "stat",
+      "key": "tw_wind_watch",
+      "target": 1,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "Everything is tied down. In Pim's letter Ruth stayed at the light. On nights like this one, I think I know why."
+      ]
+    },
+    {
+      "id": "tw_wind_shore",
+      "text": "Look for what the sea washed up",
+      "short": "After the storm",
+      "desc": "The storm took nothing. It left a few things on the beach. Look where the gulls circle.",
+      "type": "stat",
+      "key": "tw_wind_shore",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "Good morning. Count the islands, Lumi. I did. They are all still there. The sea has brought something back, too."
+      ]
+    },
+    {
+      "id": "tw_wind_lamp",
+      "text": "Hang Ruth's lantern at the Pan Light",
+      "short": "Ruth's lantern",
+      "desc": "It belongs on the hook of the storm board, at the foot of the light.",
+      "type": "stat",
+      "key": "tw_wind_lamp",
+      "target": 1,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "So it was hers. It has been out there all this time. Take it home to the light, Lumi."
+      ]
+    },
+    {
       "id": "tw_answer",
       "text": "Answer the harbour radio from the signal tower",
       "short": "Answer the harbour radio",
