@@ -7,9 +7,9 @@ const SPOT := Vector2(-8.0, 30.5)
 const HALF: float = 5.2
 const LINE_Y: float = 2.75
 const SAG: float = 0.42
-const ORANGE := Color(0.9, 0.44, 0.13)
+const ORANGE := Color(0.8, 0.3, 0.05)
 const BLUE := Color(0.2, 0.36, 0.5)
-const CREAM := Color(0.88, 0.82, 0.68)
+const CREAM := Color(0.8, 0.73, 0.58)
 const TEAL := Color(0.12, 0.45, 0.43)
 
 var _root: Node3D
@@ -69,7 +69,7 @@ static func pieces() -> Array:
 		[0.35, check()],
 		[1.85, overalls(BLUE, 1.0)],
 		[2.75, overalls(ORANGE, 0.55)],
-		[4.25, [[0, 0, 0.7, 0.72, 0.8, Color(0.93, 0.72, 0.16)], [0, 0.3, 0.72, 0.725, 0.09, Color(0.9, 0.9, 0.86)], [0, 0.55, 0.725, 0.73, 0.09, Color(0.9, 0.9, 0.86)]]],
+		[4.25, [[0, 0, 0.7, 0.72, 0.8, Color(0.86, 0.62, 0.08)], [0, 0.3, 0.72, 0.725, 0.09, Color(0.9, 0.9, 0.86)], [0, 0.55, 0.725, 0.73, 0.09, Color(0.9, 0.9, 0.86)]]],
 	]
 
 

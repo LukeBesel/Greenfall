@@ -18,8 +18,8 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = COLOR.rgb;
+	ALBEDO = COLOR.rgb * 0.8;
 	ROUGHNESS = 0.95;
 	SPECULAR = 0.1;
-	BACKLIGHT = COLOR.rgb * 0.45;
+	BACKLIGHT = COLOR.rgb * 0.2;
 }
