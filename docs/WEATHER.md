@@ -16,6 +16,7 @@ Rules: no flashes, no camera shake, nothing sudden, and the way ahead always sho
   - `kind` "drift": small pieces. `count`, `box` half extents round the camera (m), `size` (m), `stretch` (seconds of path a piece is drawn out to; 0 round), `sway` / `sway_speed`, `shape` (0 grain, 1 tumbling leaf), `drift` [x, up, z] m/s, `alpha`(`_clean`), `color` / `color_b` (`_clean`), `glow` + `glow_color` + `glow_day` (own light; night only unless `glow_day`), `glint` (lit from behind toward a low sun).
   - `kind` "veil": wide thin upright sheets. `count`, `box`, `card` [w, h] m, `clear_m` (none nearer than this), `ribbon` (0 soft banks, 1 low streamers), `rise` (m climbed in a life: steam), `drift`, `alpha`, `color`, `glint`.
 - `spells`: `id`, `when` (any, day, night, low_sun, after_rain), `weight`, `amount`, `lasts` [from, to] s, `layers` {layer: share 0..1}, `air` {`fog` colour, `fog_mix`, `fog_mult`, `sun`, `ambient`; each may have a `_clean` twin}, `sky` {sky shader number: value it eases toward}, and what others read with `PlanetWeather.eased()`: `wind` (plants, wind sound), `lamps` (robot lamps).
+- `extra`: a node script for a moment with its own rules; it gets `weather` and is added under PlanetWeather. Ochre's one rain is one (`planet/weather/ochre_first_rain.gd`, its numbers in `first_rain`): once per save, `flags.ochre_first_rain` holds the time left, 0 when it is over.
 
 Reading it from other code: `PlanetWeather.of(world)`, then `.spell` (id or ""), `.level()` (0..1, how strong it shows now), signals `spell_began(id)` and `spell_ended(id)`.
 
