@@ -74,7 +74,7 @@ static func merge(parts: Array) -> ArrayMesh:
 	var out := ArrayMesh.new()
 	var arrays: Array = merged_arrays(parts)
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	MeshData.made(out, arrays)
+	MeshData.briefly(out, arrays)
 	AutoLod.later(out, [arrays])
 	return out
 

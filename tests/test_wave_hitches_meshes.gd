@@ -97,6 +97,24 @@ func test_a_rounded_box_is_the_same_box() -> void:
 		_same(mesh.surface_get_arrays(0), _plain_box(box[0], box[1], box[2], Color(0.3, 0.9, 0.1, 0.4)).surface_get_arrays(0), str(box))
 
 
+## Only the far stand-in reads a merged mesh again, right after the robot is built. Kept any longer, the
+## copy would double what every robot, machine and prop made in play holds.
+func test_a_merged_mesh_lets_go_of_its_arrays_after_the_frame() -> void:
+	var box: ArrayMesh = ProcMesh.rounded_box(Vector3(0.5, 0.3, 0.4), 0.06, 2)
+	var again: Array = []
+	for i: int in 2:
+		again.append({"mesh": ProcMesh.merge([ProcMesh.part(box), ProcMesh.part(ProcMesh.sphere(0.3 + i, 8, 4))]), "keep_colors": true})
+	for part: Dictionary in again:
+		assert_true(part["mesh"].has_meta(KEPT), "the far stand-in finds them")
+	var want: Array = ProcMesh.merged_arrays(again)
+	for i: int in 2:
+		await get_tree().process_frame
+	for part: Dictionary in again:
+		assert_false(part["mesh"].has_meta(KEPT), "the frame is over")
+	assert_true(box.has_meta(KEPT), "a small box keeps them for the next robot")
+	_same(ProcMesh.merged_arrays(again), want, "merged again later")
+
+
 ## Who asks for arrays() may change them (the Scrap Cutter's track shoes do).
 func test_the_copy_is_the_callers_in_play_too() -> void:
 	for mesh: Mesh in _shapes():
