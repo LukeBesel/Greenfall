@@ -288,7 +288,7 @@ var last_room: Dictionary = {}  # where the last shut_in() that said yes could w
 ## pressed against a wall). Needs `space`. Used by Patch's pocket rescue (player/patch.gd).
 ## A prefab planet's site has rolling ground of its own over the globe's (dunes, drifts). It is no
 ## wall while it can be walked up: the rescue moved Lumi off a knee-high dune on Ochre, over and over.
-func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.0, step: float = 0.5) -> bool:
+func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.0, step: float = 0.5, most: int = 2500) -> bool:
 	if space == null:
 		return false
 	d = d.normalized()
@@ -303,7 +303,7 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 	var gone: Dictionary = {}
 	last_room = {}
 	var nb: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
-	var cap: int = int(2500.0 * 0.25 / (step * step))
+	var cap: int = int(float(most) * 0.25 / (step * step))
 	while not stack.is_empty() and n < cap:
 		var at: Vector2i = stack.pop_back()
 		n += 1
@@ -358,8 +358,9 @@ func shut_in_close(d: Vector3, soft: Node = null, hover: bool = false) -> bool:
 ## Indoors with no way out: something overhead, and the flood of shut_in never gets out of the room,
 ## however roomy (the site office on Ochre is 25 m long: from its middle no wall is within shut_in's 9 m).
 const ROOF_M: float = 40.0
-const ROOM_M: float = 18.0
-const ROOM_STEP_M: float = 0.8  # under PROBE's 0.9: no wall between two steps is missed
+const ROOM_M: float = 30.0
+const ROOM_STEP_M: float = 0.5  # no more: a probe right inside a wall meets nothing, and must not be the only one there
+const ROOM_STEPS: int = 5000  # 1250 m2 of floor
 
 
 func indoors(p: Vector3, soft: Node = null, hover: bool = false) -> bool:
@@ -369,7 +370,7 @@ func indoors(p: Vector3, soft: Node = null, hover: bool = false) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(p + u * ROOF_M, p + u, PhysLayers.WORLD)  # from above: a roof's top always stops it
 	if ignore is CollisionObject3D:
 		q.exclude = [(ignore as CollisionObject3D).get_rid()]
-	return not space.intersect_ray(q).is_empty() and shut_in(u, soft, hover, ROOM_M, ROOM_STEP_M)
+	return not space.intersect_ray(q).is_empty() and shut_in(u, soft, hover, ROOM_M, ROOM_STEP_M, ROOM_STEPS)
 
 
 ## Whether p lies on the ground the last shut_in() that said yes went over (`room`: its last_room), or
