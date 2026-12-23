@@ -337,6 +337,10 @@ const YARD_ANCHORS: Array[String] = ["bench", "depot", "bin", "pod", "signal_tow
 const ANCHOR_M: float = 2.2
 const SPOT_EDGE_M: float = 0.6
 const E_POINT_M: float = 1.0
+## The Sled Post's plinth, and the ground the parked hover-sled takes beside it (1.0 x 1.8 m, on
+## any heading).
+const SLED_POST_SIZE := Vector2(0.7, 0.7)
+const SLED_PARK_SIZE := Vector2(1.8, 1.8)
 
 
 ## A base's machines, the marked spots they are built on, their E points and the rocket's pad take
@@ -353,6 +357,10 @@ func _near_anchor(p: Vector3) -> bool:
 		if _in_spot(sm.pad_xf(hub_index), FarYard.ROCKET_SIZE, p):
 			return true
 	if hub_index == 0:
+		if sm:  # the Sled Post (built or not: its spot is fixed) and where a called sled parks
+			var pad: Transform3D = sm.pad_xf(0)
+			if _in_spot(pad * Transform3D(Basis(), SledPost.POST), SLED_POST_SIZE, p) or _in_spot(pad * Transform3D(Basis(), SledPost.PARK), SLED_PARK_SIZE, p):
+				return true
 		for nm: String in YARD_ANCHORS:
 			var a: Vector3 = to_local(so.call("yard_point", nm))
 			if Vector2(a.x - p.x, a.z - p.z).length() < ANCHOR_M:
