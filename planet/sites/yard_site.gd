@@ -195,7 +195,7 @@ func _build(bench: Node3D) -> void:
 	YardArt.solid(_composter, Vector3(1.6, 1.4, 1.2), Vector3(0.5, 0.7, 0), "ComposterBody")
 	await BuildBudget.check("yard composter")  # [v5load]
 	_radio = _slot("radio")
-	_radio.add_child(YardArt.radio_stand().mi(0.15, "Stand"))
+	RadioStandModel.mount(_radio)  # "Stand"
 	YardArt.solid(_radio, Vector3(1.2, 1.3, 0.8), Vector3(0, 0.65, 0), "RadioBody")
 	await BuildBudget.check("yard radio")  # [v5load]
 	_nursery = _slot("nursery")

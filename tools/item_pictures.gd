@@ -41,9 +41,9 @@ func _make(id: String) -> Node3D:
 				c.add_child(part)
 			return c
 		"radio":
-			var st: MeshInstance3D = YardArt.radio_stand().mi(0.15)
-			YardArt.set_powered(st, true)
-			return st
+			var rs := Node3D.new()
+			YardArt.set_powered(RadioStandModel.mount(rs), true)
+			return rs
 		"generator":
 			var gen := MeshInstance3D.new()
 			GeneratorModel.mount(gen)
