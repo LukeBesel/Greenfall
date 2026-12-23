@@ -62,7 +62,10 @@ extends RefCounted
 
 const PIECES: Array[String] = ["ore_rail", "derailed_wagon", "pipeline", "leaking_joint", "concrete_road",
 	"lorry_shell", "pylon_row", "slag_heap", "cottage_row", "pump_shed", "scrap_yard", "settling_pond",
-	"signal_box", "chimney_stump", "notice_board"]
+	"signal_box", "chimney_stump", "notice_board",
+	# The big and the wild ones (anvil_landmarks.gd).
+	"viaduct", "gasholder", "tall_stack", "headframe", "ore_bunker", "ropeway", "coke_ovens", "steam_shovel",
+	"basalt_crag", "lava_ridge", "boulders"]
 ## Footprint (m along X, m along Z, centred on the origin): everything the piece draws that
 ## stands on the ground; junk keeps off it and the plan keeps footprints apart.
 const SIZE: Dictionary = {
@@ -71,6 +74,10 @@ const SIZE: Dictionary = {
 	"pylon_row": Vector2(28.0, 6.0), "slag_heap": Vector2(27.0, 12.0), "cottage_row": Vector2(21.0, 14.0),
 	"pump_shed": Vector2(12.0, 6.0), "scrap_yard": Vector2(23.0, 6.5), "settling_pond": Vector2(15.0, 10.0),
 	"signal_box": Vector2(13.0, 7.0), "chimney_stump": Vector2(12.0, 5.6), "notice_board": Vector2(3.4, 1.6),
+	"viaduct": Vector2(40.0, 7.0), "gasholder": Vector2(23.0, 23.0), "tall_stack": Vector2(24.0, 12.0),
+	"headframe": Vector2(25.0, 11.5), "ore_bunker": Vector2(36.0, 9.5), "ropeway": Vector2(43.0, 6.5),
+	"coke_ovens": Vector2(31.0, 13.6), "steam_shovel": Vector2(18.0, 8.0), "basalt_crag": Vector2(19.0, 13.0),
+	"lava_ridge": Vector2(21.0, 9.0), "boulders": Vector2(8.0, 6.5),
 }
 ## Pieces that tile end to end at LINE_STEP (their lane in the plan).
 const LINE: Dictionary = {"ore_rail": "rail", "derailed_wagon": "rail", "pipeline": "pipe", "leaking_joint": "pipe",
@@ -81,10 +88,13 @@ const LINE_STEP: float = 24.0
 const BUDGET: Dictionary = {
 	"ore_rail": [1800, 250], "derailed_wagon": [7200, 450], "pipeline": [1600, 320], "leaking_joint": [3200, 650],
 	"concrete_road": [3500, 450], "lorry_shell": [6000, 900], "pylon_row": [3900, 1200], "slag_heap": [7600, 2500],
-	"cottage_row": [7000, 400], "pump_shed": [6200, 300], "scrap_yard": [4900, 650], "settling_pond": [3100, 250],
+	"cottage_row": [8000, 400], "pump_shed": [6200, 300], "scrap_yard": [4900, 650], "settling_pond": [3100, 250],
 	"signal_box": [3300, 350], "chimney_stump": [2400, 600], "notice_board": [900, 300],
+	"viaduct": [8200, 2000], "gasholder": [14400, 3400], "tall_stack": [7600, 2700], "headframe": [10300, 3000],
+	"ore_bunker": [5600, 1200], "ropeway": [9700, 2600], "coke_ovens": [16200, 2100], "steam_shovel": [5000, 1500],
+	"basalt_crag": [9500, 4500], "lava_ridge": [8700, 2500], "boulders": [3500, 1300],
 }
-const MAX_SURFACES: int = 14
+const MAX_SURFACES: int = 17
 const VARIANTS: int = 4
 ## Narrowest way a robot or Lumi is ever asked to use between two boxes (Hinterland's is 2.2).
 const GAP_M: float = 2.4
@@ -102,7 +112,8 @@ const OUT_PALETTE: Dictionary = {"main": "#5b4c44", "accent": "#8e3a2c", "pipe":
 const PALETTE: Dictionary = {"dust": [0.56, 0.2, 0.1], "soot": [0.06, 0.05, 0.045], "lichen": [0.44, 0.54, 0.3],
 	"redleaf": [0.62, 0.12, 0.1], "green": [0.3, 0.52, 0.2], "line": [1.0, 0.88, 0.7]}
 const RUSTS: Array[String] = ["paint:main", "paint:accent", "paint:pipe", "paint:pole", "paint:rail"]
-const OWN_KEYS: Array[String] = ["ballast", "slag", "mud", "road", "lichen", "redleaf", "cloth", "iron", "sheet"]
+const OWN_KEYS: Array[String] = ["ballast", "slag", "mud", "road", "lichen", "redleaf", "cloth", "iron", "sheet", "basalt", "cast", "soot"]
+const LAND_SHADER := preload("res://planet/planets/anvil/anvil_land.gdshader")
 const HUB_KEYS: Array[String] = ["brick", "roofing", "slate", "cobble", "water"]
 
 static var _cache: Dictionary = {}
@@ -269,7 +280,10 @@ static func built(piece: String, seed_v: int, restoration: float, far: bool = fa
 	c.restored = bd == RESTORED
 	c.rng.seed = hash(piece) ^ (variant * 2654435761 + 97)
 	c.b = KitMesh.Builder.new(int(c.rng.seed & 0x7fffffff), OUT_PALETTE, c.st)
-	Callable(AnvilOutskirts, "_p_" + piece).call(c)
+	if piece in AnvilLandmarks.PIECES:
+		AnvilLandmarks.build(piece, c)
+	else:
+		Callable(AnvilOutskirts, "_p_" + piece).call(c)
 	var bt := Built.new()
 	bt.mesh = c.b.commit()
 	bt.boxes = c.boxes
@@ -277,7 +291,7 @@ static func built(piece: String, seed_v: int, restoration: float, far: bool = fa
 	bt.surfaces = bt.mesh.get_surface_count()
 	for s: int in bt.surfaces:
 		var k: String = bt.mesh.surface_get_name(s)
-		bt.mesh.surface_set_material(s, mat(k, c.derelict) if (k in OWN_KEYS or k in HUB_KEYS) else KitMat.for_key(k, c.st, c.restored, c.b.palette))
+		bt.mesh.surface_set_material(s, mat(k, c.derelict, c.restored) if (k in OWN_KEYS or k in HUB_KEYS) else KitMat.for_key(k, c.st, c.restored, c.b.palette))
 	if c.restored and not c.b.lights.is_empty():
 		var l: Dictionary = c.b.lights[0]
 		bt.lights.append({"pos": l["pos"], "color": pal("line"), "range": 7.0, "energy": 1.1})
@@ -307,26 +321,70 @@ static func pal(key: String) -> Color:
 	return Color(float(a[0]), float(a[1]), float(a[2]))
 
 
-## Materials the kit has no key for. Sooted while derelict.
-static func mat(key: String, soot: bool) -> Material:
-	var id: String = key + ("_soot" if soot else "")
+## One material of anvil_land.gdshader over a Poly Haven texture set. look: uniforms by name.
+static func _land(id: String, uv_scale: float, tint: Color, look: Dictionary) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = LAND_SHADER
+	m.set_shader_parameter("tex_diff", AssetLib.tex(id, "diff"))
+	m.set_shader_parameter("tex_nor", AssetLib.tex(id, "nor_gl"))
+	m.set_shader_parameter("tex_arm", AssetLib.tex(id, "arm"))
+	m.set_shader_parameter("uv_scale", uv_scale)
+	m.set_shader_parameter("tint", tint)
+	for k: String in look:
+		m.set_shader_parameter(k, look[k])
+	return m
+
+
+## Materials the kit has no key for. Sooted and streaked while derelict; lichen sits on what faces up
+## once the land is restored.
+static func mat(key: String, soot: bool, grown: bool = false) -> Material:
+	var id: String = key + ("_soot" if soot else ("_grown" if grown else ""))
 	if _mats.has(id):
 		return _mats[id]
 	var m: Material
+	var st: float = 0.42 if soot else 0.24
+	var fs: float = 0.45 if soot else 0.25
+	var ds: float = 0.65 if soot else (0.12 if grown else 0.35)
+	var mo: float = 0.75 if grown else (0.0 if soot else 0.2)
 	match key:
-		"brick", "roofing", "slate", "cobble", "water":
-			m = AnvilHubs.mat(id)
+		"brick":
+			m = _land("red_brick", 0.5, Color(0.6, 0.43, 0.37) if soot else Color(0.8, 0.55, 0.46),
+				{"flat_faces": true, "part_var": 0.22, "streaks": st, "foot_soot": fs, "dust_amt": ds, "moss_amt": mo})
+		"roofing":
+			m = _land("rusted_shutter", 0.35, Color(0.72, 0.55, 0.48), {"flat_faces": true, "turned": true, "part_var": 0.25, "streaks": st, "foot_soot": 0.0, "dust_amt": ds, "metal": 0.4}) if soot \
+				else _land("corrugated_iron", 0.35, Color(0.62, 0.5, 0.43), {"flat_faces": true, "part_var": 0.2, "streaks": st, "foot_soot": 0.0, "dust_amt": ds, "moss_amt": mo * 0.5})
+		"slate":
+			m = _land("painted_metal_shutter", 0.7, Color(0.3, 0.28, 0.29) if soot else Color(0.38, 0.38, 0.42),
+				{"flat_faces": true, "part_var": 0.22, "streaks": st, "foot_soot": 0.0, "dust_amt": ds, "moss_amt": mo})
 		"sheet":
 			# Fence sheet: old corrugated iron in every look (clean roofing read as new cream panels).
-			m = AnvilHubs.mat("roofing_soot")
+			m = _land("rusted_shutter", 0.35, Color(0.7, 0.56, 0.5), {"flat_faces": true, "turned": true, "part_var": 0.35, "streaks": 0.4, "foot_soot": fs, "dust_amt": ds, "metal": 0.4})
 		"iron":
-			m = AssetLib.pbr_material("rusty_metal_02", 0.5, Color(0.6, 0.42, 0.34), true)
-			(m as StandardMaterial3D).metallic = 0.25
-			(m as StandardMaterial3D).roughness = 0.85
+			m = _land("rusty_metal_02", 0.5, Color(0.46, 0.35, 0.3) if soot else Color(0.5, 0.4, 0.35),
+				{"part_var": 0.4, "streaks": 0.4, "foot_soot": 0.35, "dust_amt": ds * 0.8, "metal": 0.25, "rough": 0.95})
+		"cobble", "water":
+			m = AnvilHubs.mat(key + ("_soot" if soot else ""))
 		"ballast":
 			m = AssetLib.pbr_material("rubble", 0.35, Color(0.4, 0.34, 0.31) if soot else Color(0.5, 0.46, 0.43), true)
 		"slag":
-			m = AssetLib.pbr_material("quarry_wall", 0.22, Color(0.3, 0.26, 0.25) if soot else Color(0.4, 0.35, 0.33), true)
+			m = _land("quarry_wall", 0.22, Color(0.42, 0.36, 0.35) if soot else Color(0.52, 0.46, 0.44),
+				{"part_var": 0.3, "streaks": 0.15, "foot_soot": 0.2, "dust_amt": ds * 0.7, "moss_amt": mo * 0.8})
+		"basalt":
+			m = _land("quarry_wall", 0.3, Color(0.4, 0.4, 0.44) if soot else Color(0.5, 0.5, 0.54),
+				{"flat_faces": true, "part_var": 0.4, "streaks": 0.4, "foot_soot": 0.35, "dust_amt": ds, "moss_amt": mo * 1.2})
+		"cast":
+			m = _land("dirty_concrete", 0.3, Color(0.52, 0.48, 0.45) if soot else Color(0.72, 0.69, 0.65),
+				{"flat_faces": true, "part_var": 0.2, "streaks": st * 1.2, "foot_soot": fs, "dust_amt": ds, "moss_amt": mo})
+		"road":
+			m = _land("dirty_concrete", 0.22, Color(0.52, 0.47, 0.44) if soot else Color(0.7, 0.67, 0.63),
+				{"flat_faces": true, "part_var": 0.3, "streaks": 0.1, "foot_soot": 0.0, "dust_amt": ds * 0.45, "moss_amt": mo * 0.6})
+		"soot":
+			# The dark behind an opening.
+			var dk := StandardMaterial3D.new()
+			dk.albedo_color = Color(0.018, 0.015, 0.014)
+			dk.roughness = 1.0
+			dk.metallic_specular = 0.1
+			m = dk
 		"mud":
 			m = AssetLib.pbr_material("mud_cracked_dry_03", 0.3, Color(0.62, 0.5, 0.42).lerp(pal("dust"), 0.2), true)
 		"road":
@@ -517,18 +575,20 @@ static func _hut(c: Ctx, t: Transform3D, size: Vector3, opts: Dictionary = {}) -
 	if str(opts.get("roof", "gable")) == "gable":
 		var rise: float = float(opts.get("rise", d * 0.4))
 		var turn := Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, h, 0))
-		if bool(opts.get("hole", false)) and not c.far:
-			# Fallen in: one slope left, the rafters of the other showing.
-			b.add(roof_key, AnvilHubs.prism(PackedVector2Array([Vector2(-d * 0.5 - 0.35, -0.1), Vector2(0, -0.1), Vector2(0, rise)]), w + 0.3), t * turn)
-			for k: int in int(w / 1.0):
-				var px: float = -w * 0.5 + 0.5 + k * 1.0
-				c.rod("iron", t * Vector3(px, h, d * 0.5), t * Vector3(px, h + rise - 0.1, 0), 0.05, 4)
-			c.rod("iron", t * Vector3(-w * 0.5, h + rise - 0.1, 0), t * Vector3(w * 0.5, h + rise - 0.1, 0), 0.07, 4)
+		if not c.far:
+			# Two slopes with an edge to them, a ridge and gutters; where the slates have gone, the laths
+			# and the dark of the loft.
+			c.bx("soot", Vector3(w - 0.4, 0.04, d - 0.4), t * x(Vector3(0, h + 0.03, 0)))
+			AnvilLandmarks._pitched(c, t, Vector3(0, h - 0.12, 0), w + 0.36, d + 0.8, rise + 0.16, roof_key, bool(opts.get("hole", false)))
 		else:
 			b.add(roof_key, AnvilHubs.prism(PackedVector2Array([Vector2(-d * 0.5 - 0.35, -0.1), Vector2(d * 0.5 + 0.35, -0.1), Vector2(0, rise)]), w + 0.3), t * turn)
 		var gab := PackedVector2Array([Vector2(-d * 0.5, 0), Vector2(d * 0.5, 0), Vector2(0, rise - 0.3)])
 		for sx: float in [-1.0, 1.0]:
 			b.add("brick", AnvilHubs.prism(gab, 0.3), t * Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(sx * (w * 0.5 - 0.15), h, 0)))
+			if not c.far and d > 6.0:  # a round eye in the gable
+				c.b.add("cast", AnvilLandKit.arch_ring(0.7, 0.35, 0.16, 0.1, 8), t * x(Vector3(sx * (w * 0.5 + 0.03), h + rise * 0.3, 0), Vector3(0, 90, 0)))
+				c.bx("soot", Vector3(0.04, 0.34, 0.66), t * x(Vector3(sx * (w * 0.5 + 0.005), h + rise * 0.3 + 0.16, 0)))
+				c.bx("cast", Vector3(0.12, 0.14, 1.05), t * x(Vector3(sx * (w * 0.5 + 0.03), h + rise * 0.3 - 0.06, 0)))
 	elif str(opts.get("roof", "gable")) == "flat":
 		c.bx(roof_key, Vector3(w - 0.2, 0.2, d - 0.2), t * x(Vector3(0, h - 0.05, 0)))
 		for sz: float in [-1.0, 1.0]:
@@ -596,6 +656,12 @@ static func _cottage(c: Ctx, t: Transform3D, w: float, k: int, fallen: bool) -> 
 				KitProps.bush(b, bt * x(Vector3(-0.25, 0.12, 0)), 0.17)
 				_scrub(c, bt * x(Vector3(0.25, 0.12, 0)), 0.05, 1, 0.2)
 		_line(c, t * x(Vector3(0, h - 0.3, d * 0.5 + 0.03)), w - 0.4)
+		# Behind: two more windows up, a string course, and the downpipe at the party wall.
+		for wx2: float in [-w * 0.25, w * 0.25]:
+			_window(c, t * x(Vector3(wx2, 4.4, -d * 0.5), Vector3(0, 180, 0)), Vector2(0.9, 1.2), c.derelict and c.rng.randf() < 0.45)
+		for sz: float in [-1.0, 1.0]:
+			c.bx("cast", Vector3(w, 0.16, 0.1), t * x(Vector3(0, 3.25, sz * (d * 0.5 + 0.02))))
+			c.rod("iron" if c.derelict else "dark_steel", t * Vector3(w * 0.5 - 0.25, 0.6 if sz > 0.0 or not c.derelict else 2.6, sz * (d * 0.5 + 0.12)), t * Vector3(w * 0.5 - 0.25, h - 0.1, sz * (d * 0.5 + 0.12)), 0.06, 6)
 	# The stack on the party wall.
 	var cht: Transform3D = t * x(Vector3(w * 0.5, h + 1.6, -0.6))
 	c.bx("brick", Vector3(0.9, 3.6, 1.6), cht)
@@ -767,7 +833,10 @@ static func _p_derailed_wagon(c: Ctx) -> void:
 	var yaw: float = 13.0
 	var off := Vector3(wx, 0.05 if c.derelict else 0.5, 1.5)
 	var wt2: Transform3D = x(off, Vector3(0, yaw, 0))
-	_wagon(c, wt2, c.derelict, c.derelict)
+	_wagon(c, wt2, c.derelict and c.far, c.derelict)
+	if c.derelict and not c.far:
+		# The ore it still carries, slid to the low side.
+		b.add("slag", AnvilLandKit.mound(c.variant), wt2 * Transform3D(Basis.from_scale(Vector3(3.7, 0.75, 1.42)), Vector3(0, 3.22, 0)) , 0.3, 0.0)
 	if c.derelict:
 		# The load went over the low side.
 		for k: int in 3 if c.far else 6:
@@ -823,10 +892,10 @@ static func _pipe_extras(c: Ctx) -> void:
 			continue
 		c.rod("steel", Vector3(-12.0 + k * 8.0 + 0.2, PIPE_Y - 0.2, 0.62), Vector3(-4.0 + k * 8.0 - 0.2, PIPE_Y - 0.2, 0.62), 0.07, 6)
 	if c.derelict:
-		# Lagging hanging off in strips.
+		# The tin lagging has come away: lengths of it still sit on the main, torn and curling off one side.
 		for k: int in 4:
-			var lx: float = c.rng.randf_range(-11, 11)
-			c.bx("iron", Vector3(0.5, c.rng.randf_range(0.5, 1.2), 0.03), x(Vector3(lx, PIPE_Y - PIPE_R - 0.4, 0.2), Vector3(c.rng.randf_range(-10, 10), 0, c.rng.randf_range(-8, 8))), 0.01)
+			var lx: float = -10.4 + k * 5.6 + c.rng.randf_range(-1.6, 1.6)
+			c.b.add("sheet", AnvilLandKit.torn_shell(PIPE_R + 0.03, k + c.variant), Transform3D(Basis(Vector3.UP, PI if c.rng.randf() < 0.4 else 0.0) * Basis.from_scale(Vector3(c.rng.randf_range(1.3, 2.6), 1.0, 1.0)), Vector3(lx, PIPE_Y, 0)))
 	_line(c, x(Vector3(0, PIPE_Y - PIPE_R - 0.26, 0.76)), 16.0)
 
 
@@ -869,7 +938,7 @@ static func _p_leaking_joint(c: Ctx) -> void:
 		_scrub(c, pool, 1.7, 10, 0.55)
 	else:
 		var sc: float = 2.3 if c.derelict else 1.4
-		c.cyl("water", 1.0, 0.03, pool * Transform3D(Basis.from_scale(Vector3(sc, 1.0, sc * 0.72)), Vector3.ZERO), 0.01, 10 if c.far else 18)
+		b.add("water", AnvilLandKit.pool(c.variant), pool * Transform3D(Basis.from_scale(Vector3(sc, 1.0, sc * 0.72)), Vector3(0.1, 0.01, 0)))
 		if not c.far:
 			for k: int in 5:
 				c.rod("iron", Vector3(jx + c.rng.randf_range(-0.3, 0.3), PIPE_Y - drop - PIPE_R + 0.05, c.rng.randf_range(-0.2, 0.2)), Vector3(jx + c.rng.randf_range(-0.3, 0.3), PIPE_Y - drop - PIPE_R - c.rng.randf_range(0.2, 0.7), c.rng.randf_range(-0.2, 0.2)), 0.025, 4)
@@ -1062,9 +1131,7 @@ static func _p_slag_heap(c: Ctx) -> void:
 	var hx: float = 5.5
 	var lobes: Array = [[Vector3(0, -0.25, 0), Vector3(6.4, 5.0, 4.9)], [Vector3(-3.4, -0.2, 1.4), Vector3(4.2, 3.0, 3.4)]]
 	for k: int in lobes.size():
-		if c.far and k == 1:
-			continue
-		b.add("slag", heap_prim((k + c.variant) % 3), Transform3D(Basis(Vector3.UP, 0.8 * k + c.variant) * Basis.from_scale(lobes[k][1]), Vector3(hx, 0, 0) + lobes[k][0]), 0.5, 0.0)
+		b.add("slag", AnvilLandKit.mound(k) if c.far else heap_prim((k + c.variant) % 3), Transform3D(Basis(Vector3.UP, 0.8 * k + c.variant) * Basis.from_scale(lobes[k][1]), Vector3(hx, 0, 0) + lobes[k][0]), 0.5, 0.0)
 	# The tipping track: up a timber ramp to the crest.
 	var a := Vector3(-13.0, 0.1, 0.0)
 	var e := Vector3(1.6, 3.7, 0.0)
@@ -1274,7 +1341,10 @@ static func _p_scrap_yard(c: Ctx) -> void:
 		var row: int = k / 3
 		var key: String = ["iron", "paint:accent", "iron", "paint:main"][(k + c.variant) % 4]
 		var jit: float = 0.0 if c.restored else c.rng.randf_range(-9, 9)
-		c.bx(key, Vector3(1.5, 1.25, 1.5), x(Vector3(-9.6 + col * 1.75 + row * 0.5, 0.63 + row * 1.27, -1.15), Vector3(0, jit, jit * 0.25)), 0.09, true)
+		if c.far:
+			c.bx(key, Vector3(1.5, 1.25, 1.5), x(Vector3(-9.6 + col * 1.75 + row * 0.5, 0.63 + row * 1.27, -1.15)))
+		else:
+			b.add(c.pk(key), AnvilLandKit.bale(k + c.variant), x(Vector3(-9.6 + col * 1.75 + row * 0.5, row * 1.24, -1.15), Vector3(0, jit + 90.0 * (k % 4), jit * 0.25)) * Transform3D(Basis.from_scale(Vector3(1.6, 1.3, 1.6)), Vector3.ZERO))
 	if not c.far:
 		for k: int in 4:
 			b.add("rubber", _ring(0.4, 0.15, 12), x(Vector3(-4.2, 0.15 + k * 0.3, -1.0), Vector3(0, 0, 0 if c.restored else c.rng.randf_range(-5, 5))))
@@ -1406,16 +1476,10 @@ static func _p_chimney_stump(c: Ctx) -> void:
 	var h: float = 6.2 + c.variant * 0.5
 	var t: Transform3D = x(Vector3(sx, 0, 0), Vector3(0, 22.5, 0))
 	# (A brick plinth: a plain concrete drum read as a white tub once the land was restored.)
-	b.add("brick", KitMesh.lathe(PackedVector3Array([Vector3(2.6, -1.0, 0), Vector3(2.6, 0.7, 0), Vector3(2.12, 0.98, 0)]), sides), t)
-	var prof := PackedVector3Array([Vector3(0, 0.9, 0), Vector3(2.15, 0.9, 1), Vector3(2.05, 1.3, 0), Vector3(1.78, h, 0), Vector3(1.78, h + 0.01, 1), Vector3(1.3, h + 0.01, 1), Vector3(1.3, h - 2.4, 0), Vector3(0, h - 2.4, 0)])
-	b.add("brick", KitMesh.lathe(prof, sides), t)
-	# The broken top: courses standing to different heights round the rim.
+	var jag := PackedFloat32Array()
 	for k: int in sides:
-		var a: float = TAU * (k + 0.5) / sides
-		var up: float = [1.5, 0.9, 0.3, 0.0, 0.5, 1.2, 1.9, 1.1][(k + c.variant) % 8]
-		if up <= 0.0:
-			continue
-		c.bx("brick", Vector3(1.28, up, 0.44), t * Transform3D(Basis(Vector3.UP, -a + PI * 0.5), Vector3(cos(a) * 1.44, h + up * 0.5, sin(a) * 1.44)), 0.03)
+		jag.append([1.5, 0.9, 0.3, 0.0, 0.5, 1.2, 1.9, 1.1][(k + c.variant) % 8])
+	b.add("brick", AnvilLandKit.tower(PackedVector2Array([Vector2(2.6, -1.0), Vector2(2.6, 0.7), Vector2(2.12, 0.98), Vector2(2.05, 1.3), Vector2(1.78, h)]), sides, jag, 0.45, 2.4), t)
 	# Iron bands: rust; new when restored.
 	for by: float in [2.2, 4.4]:
 		var rr: float = lerpf(2.05, 1.78, (by - 1.3) / (h - 1.3)) + 0.05
@@ -1557,6 +1621,78 @@ static func plan(dist_m: float, seed_v: int, base_r_a: float = 75.0, base_r_b: f
 		_try(out, used, piece2, at, side, yaw, rng, "off", s0, s1)
 		at += 90.0 + rng.randf_range(0.0, 45.0)
 		turn += 1
+	# [anvil-ways] Further out (round_plan has the land near a base): something tall every 170 m or so
+	# to walk towards, wild rock between. On numbers of their own, after everything else, so what stood
+	# here before still stands where it did.
+	var far_rng := RandomNumberGenerator.new()
+	far_rng.seed = seed_v * 40503 + 77
+	var tall: Array[String] = AnvilLandmarks.TALL.duplicate()
+	_mix(tall, far_rng)
+	var q2: int = 0
+	var at2: float = base_r_a + 330.0
+	while at2 < dist_m - base_r_b - 330.0:
+		var sd: float = (1.0 if q2 % 2 == 0 else -1.0) * far_rng.randf_range(70.0, 80.0)
+		_try(out, used, tall[q2 % tall.size()], at2, sd, far_rng.randf_range(-0.3, 0.3) + (PI if sd > 0.0 else 0.0), far_rng, "off", s0, s1)
+		_try(out, used, AnvilLandmarks.WILD[q2 % 2], at2 + far_rng.randf_range(60.0, 90.0), -sd * far_rng.randf_range(0.8, 1.05), far_rng.randf_range(-PI, PI), far_rng, "off", s0, s1)
+		at2 += far_rng.randf_range(150.0, 195.0)
+		q2 += 1
+	at2 = s0 + 20.0
+	while at2 < s1 - 20.0:
+		_try(out, used, "boulders", at2, (1.0 if far_rng.randf() < 0.5 else -1.0) * far_rng.randf_range(20.0, 88.0), far_rng.randf_range(-PI, PI), far_rng, "off", s0, s1)
+		at2 += far_rng.randf_range(38.0, 80.0)
+	return out
+
+
+static func _mix(a: Array[String], rng: RandomNumberGenerator) -> void:
+	for i: int in range(a.size() - 1, 0, -1):
+		var j: int = rng.randi_range(0, i)
+		var t: String = a[i]
+		a[i] = a[j]
+		a[j] = t
+
+
+## [anvil-ways] What stands in the land round one base, in every direction and not only along its ways:
+## places to try, in slots (the first place of a slot that is free gets the piece). Entries as plan()'s,
+## measured from the base: along towards the next base, side to the right. Reaches ROUND_M out.
+##   tall    one of each of the six tall things, one every 60 degrees, 225 to 330 m out
+##   works   the coke ovens and the steam shovel, nearer
+##   old     a slag heap, a pond, a scrap yard and a chimney stump
+##   wild    basalt, ridges and boulders, from the edge of the base's own ground outwards
+const ROUND_M: float = 450.0
+
+static func round_plan(seed_v: int, base_r: float) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v * 69069 + 5
+	var a0: float = rng.randf() * TAU
+	var tall: Array[String] = AnvilLandmarks.TALL.duplicate()
+	_mix(tall, rng)
+	var slots: Array = []  # [piece, bearing, least and most metres out, how far the bearing may move]
+	for k: int in tall.size():
+		slots.append([tall[k], a0 + TAU * k / 6.0 + rng.randf_range(-0.2, 0.2), 225.0, 330.0, 0.5])
+	slots.append(["coke_ovens", a0 + TAU / 12.0, 180.0, 290.0, 0.6])
+	slots.append(["steam_shovel", a0 + TAU * 7.0 / 12.0, 165.0, 260.0, 0.6])
+	var old: Array[String] = ["slag_heap", "settling_pond", "scrap_yard", "chimney_stump"]
+	_mix(old, rng)
+	for k: int in 4:
+		slots.append([old[k], a0 + TAU * (k + 0.5) / 4.0 + 0.35, 170.0, 390.0, 0.6])
+	for k: int in 13:
+		slots.append([["boulders", "basalt_crag", "boulders", "lava_ridge"][k % 4], a0 + k * 2.39996, 150.0 + 20.0 * (k % 13), 190.0 + 20.0 * (k % 13), 0.8])
+	for i: int in slots.size():
+		var s: Array = slots[i]
+		var half: float = footprint(s[0]).length() * 0.5
+		var seed_e: int = int(rng.randi() & 0x7fffffff)
+		for go: int in 7:
+			var wide: float = float(s[4]) * go / 6.0
+			var b: float = float(s[1]) + rng.randf_range(-wide, wide)
+			var d: float = maxf(rng.randf_range(s[2], s[3]), base_r + 6.0 + half)
+			if d > ROUND_M - half:
+				d = ROUND_M - half
+			# The front looks at the base (rock lies any way it likes).
+			var yaw: float = atan2(-cos(b), -sin(b)) + rng.randf_range(-0.4, 0.4)
+			if s[0] in AnvilLandmarks.WILD:
+				yaw = rng.randf() * TAU
+			out.append({"piece": s[0], "along": cos(b) * d, "side": sin(b) * d, "yaw": yaw, "seed": seed_e, "role": "round", "slot": i})
 	return out
 
 

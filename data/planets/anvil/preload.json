@@ -30,6 +30,7 @@
   "res://planet/orbit/junk_coat.gdshader",
   "res://planet/planets/anvil/anvil_coat.gdshader",
   "res://planet/planets/anvil/anvil_grass.gdshader",
+  "res://planet/planets/anvil/anvil_land.gdshader",
   "res://planet/planets/anvil/anvil_lava.gdshader",
   "res://planet/planets/anvil/anvil_terrain.gdshader",
   "res://planet/sites/sphere_water.gdshader",
