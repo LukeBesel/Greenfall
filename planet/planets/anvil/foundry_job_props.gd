@@ -275,7 +275,7 @@ static func _lantern(b: KitMesh.Builder, lit: bool) -> void:
 	b.box(CREAM, Vector3(0.7, 0.08, 0.7), KitMesh.xf(Vector3(0, 0.54, 0)), 0.02)
 	b.cyl(IRON_DARK, 0.07, 1.6, KitMesh.xf(Vector3(0, 0.56, 0)), 0.01, 10)
 	b.cyl("paint:#b3372c" if lit else "paint:#6e4438", 0.3, 0.08, KitMesh.xf(Vector3(0, 2.14, 0)), 0.02, 6)
-	b.cyl("trim:#ff9a2e" if lit else "paint:#5d574d", 0.23, 0.55, KitMesh.xf(Vector3(0, 2.22, 0)), 0.02, 6)
+	b.cyl("trim:#ff7414" if lit else "paint:#5d574d", 0.23, 0.55, KitMesh.xf(Vector3(0, 2.22, 0)), 0.02, 6)
 	for k: int in 6:
 		var a: float = TAU * k / 6.0
 		b.rod(IRON_DARK, Vector3(cos(a) * 0.26, 2.2, sin(a) * 0.26), Vector3(cos(a) * 0.26, 2.8, sin(a) * 0.26), 0.022, 5)
