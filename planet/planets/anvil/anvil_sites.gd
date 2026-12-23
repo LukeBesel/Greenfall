@@ -238,7 +238,7 @@ static func edge_ring(kit: AnvilEnv, root: Node3D, radius: float, restoration: f
 			b.add(AnvilProps.slag_mesh(seed_v + k), Transform3D(bs, at), kit.mat("ridge"))
 		if rng.randf() < 0.35:
 			var r2: float = r + rng.randf_range(4.0, 9.0)
-			b.add(AnvilProps.slag_mesh(seed_v + 400 + k), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * rng.randf_range(1.2, 3.0) * Vector3(1.0, 0.45, 1.0)), Vector3(cos(a + 0.05) * r2, -0.3, sin(a + 0.05) * r2)), kit.mat("rust") if k % 2 else kit.mat("ridge"))
+			b.add(AnvilProps.slag_mesh(seed_v + 400 + k), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * rng.randf_range(1.2, 3.0) * Vector3(1.0, 0.45, 1.0)), Vector3(cos(a + 0.05) * r2, -0.3, sin(a + 0.05) * r2)), kit.mat("rust_heap") if k % 2 else kit.mat("ridge"))
 	b.flush(root)
 	trash(kit, root, radius * 1.35, radius * 0.86, 260, restoration * 0.6, seed_v + 77, -0.2, "EdgeTrash_")
 
@@ -469,7 +469,7 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 		var w: float = rng.randf_range(2.0, 5.0)
 		var xf := Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(w, w * rng.randf_range(0.35, 0.6), w * 0.8)), Vector3(cos(a) * r, -0.15, sin(a) * r))
 		if (not yard.is_finite() or xf.origin.distance_to(yard) >= 12.0 + w) and not _in_clear(clear, xf.origin, w):
-			b.add(AnvilProps.slag_mesh(seed_v + k), xf, kit.mat("rust") if k % 2 == 0 else kit.mat("ore"))
+			b.add(AnvilProps.slag_mesh(seed_v + k), xf, kit.mat("rust_heap") if k % 2 == 0 else kit.mat("ore"))
 	b.flush(root)
 
 

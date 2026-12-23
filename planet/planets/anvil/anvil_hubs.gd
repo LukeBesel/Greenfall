@@ -232,7 +232,26 @@ static func node(b: KitMesh.Builder, root: Node3D, nm: String, powered: bool) ->
 			mi.set_surface_override_material(s, mat(k + ("_soot" if soot else "")))
 		elif k == "rusty" or (k == "paint" and soot):
 			mi.set_surface_override_material(s, weathered(k, b.state, mi.get_surface_override_material(s)))
+		elif k == "concrete":
+			mi.set_surface_override_material(s, dusty_concrete(b.state, mi.get_surface_override_material(s)))
 	return mi
+
+
+## The kit's concrete comes out near black under Anvil's low sun, with no grain left on a tower or a
+## plinth: a paler copy with a larger, deeper grain (the kit itself is untouched).
+static func dusty_concrete(state: String, src: Material) -> Material:
+	var ck: String = "dusty_concrete:" + state
+	if _mats.has(ck):
+		return _mats[ck]
+	var sm: ShaderMaterial = src as ShaderMaterial
+	if sm == null:
+		return src
+	var m: ShaderMaterial = sm.duplicate()
+	m.set_shader_parameter("base_tint", Color(1.0, 0.91, 0.82))
+	m.set_shader_parameter("tex_scale", 0.27)
+	m.set_shader_parameter("base_normal_strength", 1.3)
+	_mats[ck] = m
+	return m
 
 
 ## [anvil-bases2] The kit's worn paint chips to a pale plate and its rust is a pale orange: under
@@ -1341,6 +1360,19 @@ static func cooling_tower(b: KitMesh.Builder, c: Vector3, h: float, rb: float, b
 				var by: float = h * lerpf(bd[0], bd[1], k5 / 3.0)
 				bp.append(Vector3(rad.call(by) + 0.05, by, 1.0 if k5 == 0 or k5 == 3 else 0.0))
 			b.add("paint:accent", KitMesh.lathe(bp, 40), t)
+	# The shell was poured in lifts between wind ribs: without them it is a smooth plastic vase.
+	var rib_top: float = h * (0.66 if bite else 0.69)
+	for lift: int in 8:
+		var ly: float = lerpf(leg_h + 1.0, rib_top, lift / 7.0)
+		var lr: float = rad.call(ly)
+		b.add("concrete", ring(lr - 0.1, lr + 0.07, ly - 0.07, ly + 0.07, 40), t)
+	for rib: int in 28:
+		var ra: float = TAU * rib / 28.0
+		var rd := Vector3(cos(ra), 0, sin(ra))
+		for sg: int in 5:
+			var y0: float = lerpf(leg_h, rib_top, sg / 5.0)
+			var y1: float = lerpf(leg_h, rib_top, (sg + 1) / 5.0)
+			b.rod("concrete", c + rd * float(rad.call(y0)) + Vector3(0, y0, 0), c + rd * float(rad.call(y1)) + Vector3(0, y1, 0), 0.12, 4)
 	# Ring beam and raked legs in V pairs.
 	b.add("concrete", ring(rb - 0.5, rb + 0.25, leg_h - 0.5, leg_h + 0.2, 40), t)
 	var legs: int = 18
@@ -1906,9 +1938,9 @@ static func _ore_dock(kit: AnvilEnv, root: Node3D, stage: int, restoration: floa
 		var left: float = 1.0 - clampf(r * 0.9, 0.0, 0.7)
 		for k: int in 4:
 			var p := Vector3(-34.0 + k * 6.5, -0.3, 22.0 + (k % 2) * 1.5)
-			sb.add(AnvilProps.slag_mesh(670 + k), Transform3D(Basis(Vector3.UP, 0.1 * k) * Basis.from_scale(Vector3(5.5, 4.2 * left, 6.0)), p), kit.mat("ore") if k % 2 == 0 else kit.mat("rust"))
+			sb.add(AnvilProps.slag_mesh(670 + k), Transform3D(Basis(Vector3.UP, 0.1 * k) * Basis.from_scale(Vector3(5.5, 4.2 * left, 6.0)), p), kit.mat("ore") if k % 2 == 0 else kit.mat("rust_heap"))
 		for k2: int in 2:
-			sb.add(AnvilProps.slag_mesh(680 + k2), Transform3D(Basis(Vector3.UP, 1.4) * Basis.from_scale(Vector3(4.0, 3.0 * left, 5.0)), Vector3(28.0 + k2 * 7.0, -0.3, 2.0)), kit.mat("rust"))
+			sb.add(AnvilProps.slag_mesh(680 + k2), Transform3D(Basis(Vector3.UP, 1.4) * Basis.from_scale(Vector3(4.0, 3.0 * left, 5.0)), Vector3(28.0 + k2 * 7.0, -0.3, 2.0)), kit.mat("rust_heap"))
 		sb.flush(root)
 		AnvilKit.building(root, "machine_housing", stage, 671, pal, Vector3(34, 0, 18), -100.0, 1.1)
 		AnvilKit.building(root, "module_small", stage, 672, _pal(AnvilKit.HABITAT, v), Vector3(-34, 0, -8), 80.0, 1.05)
@@ -2919,7 +2951,7 @@ static func _bucket_bend(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		var sb := Batch.new()
 		var left: float = 1.0 - clampf(r * 0.9, 0.0, 0.7)
 		for k: int in 3:
-			sb.add(AnvilProps.slag_mesh(1470 + k), Transform3D(Basis(Vector3.UP, 0.5 * k) * Basis.from_scale(Vector3(6.4, 6.0 * left + 0.8, 5.6)), Vector3(31.0 + k * 3.6, -0.3, 6.0 + k * 6.0)), kit.mat("ore") if k % 2 == 0 else kit.mat("rust"))
+			sb.add(AnvilProps.slag_mesh(1470 + k), Transform3D(Basis(Vector3.UP, 0.5 * k) * Basis.from_scale(Vector3(6.4, 6.0 * left + 0.8, 5.6)), Vector3(31.0 + k * 3.6, -0.3, 6.0 + k * 6.0)), kit.mat("ore") if k % 2 == 0 else kit.mat("rust_heap"))
 		sb.flush(root)
 		AnvilKit.building(root, "machine_housing", stage, 1416, pal, Vector3(30, 0, 26), -120.0, 1.05)
 		_growth(root, stage, v, 1417, [[Vector3(4, 0, 31), 180.0], [Vector3(-12, 0, 32), 165.0], [Vector3(16, 0, 34), 190.0], [Vector3(40, 0, -18), 0.0]], "module_small"))
@@ -3024,7 +3056,7 @@ static func _twin_flues(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 		var sb := Batch.new()
 		var left: float = 1.0 - clampf(r * 0.9, 0.0, 0.75)
 		for k: int in 3:
-			sb.add(AnvilProps.slag_mesh(1580 + k), Transform3D(Basis(Vector3.UP, 0.7 * k) * Basis.from_scale(Vector3(2.6, 2.4 * left + 0.3, 2.6)), Vector3(-29.6, -0.2, -2.5 + k * 7.0)), [kit.mat("ore"), kit.mat("rust"), kit.slag_mat][k])
+			sb.add(AnvilProps.slag_mesh(1580 + k), Transform3D(Basis(Vector3.UP, 0.7 * k) * Basis.from_scale(Vector3(2.6, 2.4 * left + 0.3, 2.6)), Vector3(-29.6, -0.2, -2.5 + k * 7.0)), [kit.mat("ore"), kit.mat("rust_heap"), kit.slag_mat][k])
 		sb.flush(root)
 		_growth(root, stage, v, 1517, [[Vector3(-12, 0, 31), 170.0], [Vector3(10, 0, 32), 195.0], [Vector3(-32, 0, 26), 130.0], [Vector3(-40, 0, -16), 0.0]]))
 	steps.append_array(_dressing(kit, root, stage, r, 151))
