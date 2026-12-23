@@ -439,8 +439,17 @@ func test_only_touchdown_rehomes_the_passenger(skip: bool = use_parameters([fals
 	hauler.name = cleaner.name
 	assert_false(await sites.hop_to(0, cleaner.duplicate()), "a stale selection never starts the engines")
 	assert_false(SaveManager.has_save())
+	var fare := HubHop.fare("verdance", 1, 0)
+	assert_gt(fare, 0.0)
+	GameState.currencies["cubes"] = BigNum.from_float(500.0)
+	var view := sites.so.cam
+	sites.so.cam = null
+	assert_false(await sites.hop_to(0))
+	assert_eq(GameState.get_currency("cubes").to_float(), 500.0, "a refused flight gives the fare back")
+	sites.so.cam = view
 	var check_flight := func() -> void:
 		assert_eq(cleaner.mode, "passenger")
+		assert_eq(GameState.get_currency("cubes").to_float(), 500.0 - fare, "paid at lift-off")
 		assert_false(SaveManager.save_game(), "an interruption keeps the launch checkpoint")
 		var before := _saved_roster()
 		assert_eq(before.size(), 2)

@@ -28,12 +28,19 @@ func test_it_is_the_first_autoload_and_names_nothing_of_the_game() -> void:
 
 func test_only_a_players_window_stops_at_once() -> void:
 	var none := PackedStringArray()
-	assert_true(FirstPicture.quick_exit("windows", none, none))
-	assert_true(FirstPicture.quick_exit("macOS", none, none))
-	assert_false(FirstPicture.quick_exit("headless", none, none), "tests and walks report their exit code")
-	assert_false(FirstPicture.quick_exit("windows", PackedStringArray(["-s", "x.gd"]), none))
-	assert_false(FirstPicture.quick_exit("windows", none, PackedStringArray(["--fresh"])))
-	assert_true(FirstPicture.quick_exit("windows", none, PackedStringArray(["--quick-exit"])))
+	assert_true(FirstPicture.quick_exit("windows", none, none, false))
+	assert_true(FirstPicture.quick_exit("macOS", none, none, false))
+	assert_false(FirstPicture.quick_exit("headless", none, none, false), "tests and walks report their exit code")
+	assert_false(FirstPicture.quick_exit("headless", none, none, true), "tools/check_export.sh reads it too")
+	assert_false(FirstPicture.quick_exit("windows", PackedStringArray(["-s", "x.gd"]), none, false))
+	assert_false(FirstPicture.quick_exit("windows", none, PackedStringArray(["--fresh"]), false))
+	assert_true(FirstPicture.quick_exit("windows", none, PackedStringArray(["--quick-exit"]), false))
+	assert_true(FirstPicture.quick_exit("macOS", none, PackedStringArray(["--quit-after=9"]), true), "an exported game")
+
+
+func test_the_close_button_is_heard_after_the_save() -> void:
+	var game: Node = get_node("/root/FirstPicture")
+	assert_true(get_tree().root.close_requested.is_connected(Callable(game, "_closed")))
 
 
 func test_sounds_made_early_are_the_same_sounds() -> void:

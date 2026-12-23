@@ -102,6 +102,7 @@ var _threaded: bool = false  # [v12load] the scene file loads on loader threads 
 var _t: float = 0.0
 var _shown_ms: int = 0
 var _warm: ShaderWarmup
+var _holders: Dictionary = {}  # instance id -> true
 var _stars: PackedVector3Array = PackedVector3Array()  # x, y in 0..1 of the screen; z = phase
 var _orbit_a: float = 0.0
 var _blink: float = 0.0
@@ -179,6 +180,15 @@ func _ready() -> void:
 
 func busy() -> bool:
 	return active
+
+
+## The cover stays up until everything that holds it has let go (the film's rehearsal).
+func hold(who: Object) -> void:
+	_holders[who.get_instance_id()] = true
+
+
+func release(who: Object) -> void:
+	_holders.erase(who.get_instance_id())
 
 
 ## Resolves once the cover is gone (immediately if nothing is loading).
@@ -452,7 +462,7 @@ func _process(delta: float) -> void:
 			var wk: float = _warm.progress() if _warm else 1.0
 			target = maxf(target, 0.86 + 0.12 * wk)
 			var min_ok: bool = (Time.get_ticks_msec() - _shown_ms) / 1000.0 >= (0.0 if _headless() else MIN_SHOW_S)
-			var warmed := _warm == null or _warm.finished()
+			var warmed := (_warm == null or _warm.finished()) and _holders.is_empty()
 			_skip_covered_draw(frame_us, warmed)
 			if warmed and min_ok:
 				target = 1.0

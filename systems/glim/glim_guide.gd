@@ -80,8 +80,8 @@ func tick(delta: float, world: Node) -> String:
 		if EventBus.robot_built.is_connected(dismiss):
 			EventBus.robot_built.disconnect(dismiss)
 		EventBus.robot_built.connect(dismiss, CONNECT_ONE_SHOT)
-	if id == "command_map":
-		JunoHub.ask("robots")
+	if id in ["command_map", "scan"]:  # the line names Juno's button: it opens that page next
+		JunoHub.ask("robots" if id == "command_map" else "upgrades")
 	said[id] = true
 	if topic != id:
 		said[topic] = true

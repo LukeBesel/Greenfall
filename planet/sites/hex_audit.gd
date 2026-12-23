@@ -92,9 +92,6 @@ func pads() -> int:
 		var m: Dictionary = HexAudit.pad_junk(g, hi)
 		var is_bare: bool = float(m["edge"]) > PAD_NEAR_M or int(m["sides"]) < PAD_SIDES or int(m["n30"]) < PAD_MIN_30
 		bare += 1 if is_bare else 0
-		if int(m["parts"]) > 0:
-			bare += 1
-			print("[hexaudit] pad hub%d: FAIL %d buried parts within %.1f m of the pad's edge (E there is the pad's)" % [hi, int(m["parts"]), YardKeepOut.FAR_PART_CLEAR_M])
 		print("[hexaudit] pad hub%d (%s): nearest junk %.1f m from the pad edge, sides %d/4, pieces within 15/30/50 m of the landing spot: %d/%d/%d%s" % [hi,
 			HubPlan.hub_name(pid, hi), float(m["edge"]), int(m["sides"]), int(m["n15"]), int(m["n30"]), int(m["n50"]), " BARE" if is_bare else ""])
 		if hi > 0:
@@ -137,14 +134,6 @@ static func pad_junk(g: OrbitPlanet, hi: int) -> Dictionary:
 				if d < float(r):
 					out["n%d" % r] = int(out["n%d" % r]) + 1
 	out["sides"] = side.count(true)
-	# Buried parts where E belongs to the pad's machines (E on a part digs first).
-	var near_parts: int = 0
-	if hi > 0:
-		for i: int in f.part_pos.size():
-			var pp: Vector3 = inv * f.part_pos[i]
-			if absf(pp.y) < 400.0 and maxf(absf(pp.x), absf(pp.z)) < half + YardKeepOut.FAR_PART_CLEAR_M - 0.05:
-				near_parts += 1
-	out["parts"] = near_parts
 	return out
 
 

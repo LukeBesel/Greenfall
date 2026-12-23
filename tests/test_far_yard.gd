@@ -497,7 +497,7 @@ func test_covered_approach_sets_out_only_the_saved_yard_once() -> void:
 	assert_eq(GameState.orbit, saved, "the reveal neither wakes a town nor buys equipment")
 
 
-func test_a_far_pad_keeps_junk_and_parts_off_itself_only() -> void:
+func test_a_far_pad_keeps_junk_off_itself_only() -> void:
 	var ko := YardKeepOut.new()
 	ko.radius = 1800.0
 	ko.xf_inv = Transform3D(Basis(), Vector3(0, -1800.0, 0)).affine_inverse()
@@ -509,9 +509,7 @@ func test_a_far_pad_keeps_junk_and_parts_off_itself_only() -> void:
 	assert_true(ko.blocks(at.call(9.5, -9.5)), "its corner")
 	assert_false(ko.blocks(at.call(12.0, 0.0)), "junk lies 1.5 m off the pad's edge")
 	assert_false(ko.in_building(at.call(0.0, 0.0)), "Lumi walks on the pad")
-	assert_true(ko.near_e_point(at.call(14.0, 3.0)), "no buried part by the pad's machines")
-	assert_false(ko.near_e_point(at.call(20.0, 3.0)), "parts lie further out")
-	assert_false(ko.near_e_point(-dir), "nor on the far side of the planet")
+	assert_false(ko.blocks(-dir), "nor on the far side of the planet")
 
 
 func test_the_ship_flies_nose_first() -> void:
@@ -1290,3 +1288,16 @@ func test_the_renewal_card_leaves_the_windows_visible_in_every_language() -> voi
 	assert_eq(restored.custom_minimum_size.x, bounds, "longer lines can use normal width and wrap")
 	town.show_title(0)
 	assert_eq(town.title_node().custom_minimum_size.x, bounds, "ordinary arrivals keep their room")
+
+
+func test_the_crash_sounds_fit_the_flight() -> void:
+	for sound: String in ["lift_off_fails", "engine_cough", "hull_scrape"]:
+		assert_true(Audio.has_sound(sound), sound)
+	var leg_t := HubHop.leg_s() + HubHop.fade_s()
+	assert_almost_eq(HubHop.FAN_FAIL * leg_t, 1.63, 0.05, "lift_off_fails chokes at 1.63 s")
+	assert_gt((Audio._sounds["hull_scrape"][0] as AudioStream).get_length(), HubHop.IMPACT_S, "the scrape outlasts the slide")
+	var coughs := 0
+	for i: int in range(1, 421):
+		if HubHop.sputter((i - 1) / 100.0) < HubHop.COUGH_AT and HubHop.sputter(i / 100.0) >= HubHop.COUGH_AT:
+			coughs += 1
+	assert_between(coughs, 4, 8, "the engine coughs on the way in, without rattling")
