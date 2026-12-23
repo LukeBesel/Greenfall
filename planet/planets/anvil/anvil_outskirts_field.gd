@@ -12,11 +12,11 @@ extends Node3D
 ## meet near a shared base). Line pieces (rail, main, road) tilt with the ground; the rest stand
 ## nearly upright on footings.
 ##
-## When: the ways are worked out a little each frame (PLAN_US), the nearest to Lumi first, until
-## the whole globe is planned (well under a minute of play), and at once when the junk field is
-## about to lay a cell near an unplanned one (ensure_decided: the two ways out of the base Lumi
-## starts at, while the planet loads), so every footprint is in the junk keep-out before any junk
-## lies there. A cell's junk that was made
+## When: the ways out of the base Lumi is at are worked out while the planet loads. The rest of
+## the globe follows a little each frame (15% of the frame, at least PLAN_US), the nearest first:
+## about ten seconds of play. A way is also finished at once when the junk field is about to lay a
+## cell near it (ensure_decided), so every footprint is in the junk keep-out before any junk lies
+## there, and before a base's outposts look for open ground. A cell's junk that was made
 ## earlier is moved off by OrbitSites (keep_out_late).
 ##
 ## Drawing: one MultiMesh per look in view (piece, band, near or far, variant), so a hundred rail
@@ -156,6 +156,17 @@ func setup(ctx: Dictionary) -> void:
 	add_child(_body)
 	if bool(ctx.get("prewarm", focus != null)) and not DevHooks.has("anvil-land-no-prewarm"):
 		prewarm()
+		# The ways out of the base Lumi is at, now, while the planet loads: their ground is in the
+		# keep-out before that base's junk and outposts are placed (the outposts look for open
+		# ground: Outposts._open_cells), the same on every load.
+		if focus != null and is_instance_valid(focus) and focus.is_inside_tree():
+			var here: int = 0
+			for h3: int in hub_dirs.size():
+				if hub_dirs[h3].dot(focus.global_position.normalized()) > hub_dirs[here].dot(focus.global_position.normalized()):
+					here = h3
+			for i3: int in links.size():
+				if links[i3].ia == here or links[i3].ib == here:
+					_finish(i3)
 	if DevHooks.has("anvil-land-clean"):
 		force_rest = clampf(DevHooks.get_f("anvil-land-clean", 1.0), 0.0, 1.0)
 	if DevHooks.has("anvil-land-total"):
@@ -474,7 +485,9 @@ func _process(delta: float) -> void:
 	var i: int = _next_link(pos)
 	if i >= 0:
 		var t0: int = Time.get_ticks_usec()
-		_work(i, PLAN_US)
+		# A slice of the frame, so the whole globe is planned about ten seconds into play at any
+		# frame rate (before Lumi can fly to another base).
+		_work(i, clampi(int(delta / maxf(Engine.time_scale, 0.01) * 150000.0), PLAN_US, PLAN_US * 4))
 		_plan_time(t0)
 		Hitch.mark("anvil land plan", h)
 		h = Hitch.t()

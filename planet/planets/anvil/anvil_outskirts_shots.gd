@@ -112,9 +112,9 @@ func _frame_piece(p: AnvilOutskirtsField.Piece) -> void:
 	var at: Vector3 = field.terrain.ground(p.xf.origin + front * (p.size.y * 0.5 + 5.0) + p.xf.basis.x * (p.size.x * 0.22))
 	if lumi and lumi.has_method("place_on_sphere"):
 		lumi.call("place_on_sphere", at + at.normalized() * 0.6, -front)
-	var d: float = clampf(p.size.x * 0.8, 9.0, 22.0)
-	var eye: Vector3 = field.terrain.ground(p.xf.origin + front * (p.size.y * 0.5 + d) - p.xf.basis.x * d * 0.55)
-	look(eye + eye.normalized() * clampf(p.size.x * 0.16, 2.2, 4.5), p.xf.origin + p.xf.basis.y * clampf(p.size.x * 0.1, 1.0, 3.0))
+	var d: float = clampf(p.size.x * 0.5, 6.0, 13.0)
+	var eye: Vector3 = field.terrain.ground(p.xf.origin + front * (p.size.y * 0.5 + d) - p.xf.basis.x * d * 0.7)
+	look(eye + eye.normalized() * clampf(p.size.x * 0.12, 1.9, 3.4), p.xf.origin + p.xf.basis.y * clampf(p.size.x * 0.1, 1.0, 3.2))
 
 
 func _clean(dirs: Array, r_m: float) -> void:
@@ -164,7 +164,7 @@ func _tour() -> void:
 		await _shot(dir, "flying_down_the_line_" + look_name)
 		fly(0, s0 + 120.0, 120.0, 34.0, s0 + 120.0, 0.0)
 		await _shot(dir, "flying_side_on_" + look_name)
-		fly(0, s0 + 330.0, -30.0, 16.0, s0 + 90.0, 6.0)
+		fly(0, s0 + 330.0, -22.0, 16.0, s0 + 90.0, 6.0)
 		await _shot(dir, "flying_back_to_the_base_" + look_name)
 		for kind2: String in kinds:
 			_frame_piece(kinds[kind2])
@@ -195,14 +195,27 @@ func _audit() -> void:
 		picks.append(p)
 	var each: Dictionary = _nearest_of_each()
 	for kind: String in each:
-		if not picks.has(each[kind]):
+		if not picks.has(each[kind]) and (each[kind] as AnvilOutskirtsField.Piece).xf.origin.distance_to(from) < 700.0:
 			picks.append(each[kind])
+	# No outpost ruin may stand on a piece's ground (the outposts are placed after the land).
+	var mgr: Outposts = Outposts.of(host)
+	var clash: int = 0
+	var n_out: int = 0
+	if mgr != null:
+		for o: Node3D in mgr.items:
+			n_out += 1
+			for p3: AnvilOutskirtsField.Piece in field.all_pieces():
+				var lp2: Vector3 = p3.xf.affine_inverse() * o.global_position
+				if absf(lp2.x) < p3.size.x * 0.5 + 3.0 and absf(lp2.z) < p3.size.y * 0.5 + 3.0:
+					clash += 1
+					print("[anvil-land] audit CLASH outpost %s stands on %s" % [o.name, p3.piece])
+	print("[anvil-land] audit: %d outposts at this base, %d on a piece's ground" % [n_out, clash])
 	var hl: HexLeftovers = HexLeftovers.for_world(host)
 	hl.lumi = null
 	var lumi: Node3D = field.focus
 	var seen: Dictionary = {}
 	var hexes: int = 0
-	var stuck: int = 0
+	var stuck: int = clash
 	var junk: int = 0
 	var why_all: Dictionary = {}
 	for p2: AnvilOutskirtsField.Piece in picks:

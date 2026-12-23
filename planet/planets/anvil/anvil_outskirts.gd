@@ -2,7 +2,7 @@ class_name AnvilOutskirts
 extends RefCounted
 ## [anvil-outskirts] The foundry land between Anvil's bases: what the Ledger left behind on the
 ## way from one works to the next. Self-contained (reads the Anvil kit, edits nothing shared), so
-## a shared "land between prefab bases" layer can use it with four calls:
+## the game's layer for the globe (anvil_outskirts_field.gd, made by hook() below) uses it with four calls:
 ##
 ##   AnvilOutskirts.plan(dist_m, seed, base_r_a, base_r_b)   pure data: which piece goes where
 ##   AnvilOutskirts.place(a, b, entry, radius)               entry -> Transform3D (flat or globe)
@@ -39,19 +39,19 @@ extends RefCounted
 ## stand on it. opts {"far": true} drops bolts, braces, plants, glass and litter for distant
 ## copies. Worst variant, triangles near / far (preview: --outskirts-stats):
 ##                    derelict       mended         restored
-##   ore_rail          608 /  166     866 /  166    1748 /  166
-##   derailed_wagon   4758 /  342    4992 /  284    6762 /  308
+##   ore_rail          596 /  166     866 /  166    1748 /  166
+##   derailed_wagon   4746 /  342    4992 /  284    6762 /  308
 ##   pipeline          756 /  236     918 /  236    1422 /  236
 ##   leaking_joint    1640 /  516    1756 /  548    3194 /  516
 ##   concrete_road    1860 /  292    2286 /  316    3462 /  364
 ##   lorry_shell      3364 /  616    4002 /  716    5858 /  752
 ##   pylon_row        2562 / 1090    2856 /  904    3640 /  968
 ##   slag_heap        4342 / 2100    5164 / 2100    7006 / 2208
-##   cottage_row      2270 /  268    2826 /  292    6576 /  292
-##   pump_shed        4872 /  192    4994 /  192    5762 /  192
-##   scrap_yard       4420 /  444    3996 /  444    4026 /  552
+##   cottage_row      3374 /  268    3186 /  292    6576 /  292
+##   pump_shed        5220 /  192    5054 /  192    5762 /  192
+##   scrap_yard       4684 /  444    3996 /  444    4026 /  552
 ##   settling_pond    1272 /  148    1188 /  168    3036 /  148
-##   signal_box       2092 /  258    2370 /  258    3000 /  258
+##   signal_box       2440 /  258    2430 /  258    3000 /  258
 ##   chimney_stump     616 /  464     976 /  464    2238 /  496
 ##   notice_board      120 /  108     294 /  108     786 /  216
 ## A whole 360 m way between two bases (29 pieces) is about 51k triangles derelict and 100k
@@ -455,8 +455,18 @@ static func _track(c: Ctx, a: Vector3, e: Vector3) -> void:
 	var side := Vector3(-d.z, 0, d.x).normalized()
 	var n: int = maxi(1, int(d.length() / (2.7 if c.far else 0.9)))
 	var basis := Basis(side, Vector3.UP, side.cross(Vector3.UP))
+	var jr := RandomNumberGenerator.new()  # its own, so the near and far copies still agree on the rest
+	jr.seed = c.rng.seed + 7919
 	for k: int in n:
-		c.bx("concrete", Vector3(2.0, 0.16, 0.3), Transform3D(basis, a + d * ((k + 0.5) / n) + Vector3(0, 0.08, 0)))
+		var sb: Basis = basis
+		var at: Vector3 = a + d * ((k + 0.5) / n) + Vector3(0, 0.08, 0)
+		if c.derelict and not c.far:
+			# Nobody has packed this line for years: sleepers have crept, a few have rotted out.
+			if jr.randf() < 0.07:
+				continue
+			sb = Basis(Vector3.UP, jr.randf_range(-0.07, 0.07)) * basis
+			at += side * jr.randf_range(-0.09, 0.09) - Vector3(0, jr.randf_range(0.0, 0.05), 0)
+		c.bx("concrete", Vector3(2.0, 0.16, 0.3), Transform3D(sb, at))
 	for sx: float in [-0.62, 0.62]:
 		c.rod("steel", a + side * sx + Vector3(0, 0.22, 0), e + side * sx + Vector3(0, 0.22, 0), 0.06, 6)
 
@@ -475,6 +485,19 @@ static func _window(c: Ctx, t: Transform3D, size: Vector2, boarded: bool) -> voi
 	else:
 		c.b.add("sash", KitMesh.quad(size - Vector2(0.14, 0.14)), t * x(Vector3(0, 0, 0.05)))
 		c.bx("paint:main", Vector3(size.x - 0.1, 0.06, 0.06), t * x(Vector3(0, 0, 0.05)))
+
+
+## Fallen brick and wind-drifted slag along the foot of a wall (t: the middle of the wall's foot,
+## +X along it, +Z away from it): what stops a building reading as a box set on the ground. Thick
+## while derelict, swept to a few stones when mended, gone when restored.
+static func _rubble(c: Ctx, t: Transform3D, length: float) -> void:
+	if c.far or c.restored:
+		return
+	var n: int = int(length / (1.5 if c.derelict else 4.0))
+	for k: int in n:
+		var sc := Vector3(c.rng.randf_range(0.35, 0.95), c.rng.randf_range(0.14, 0.38), c.rng.randf_range(0.3, 0.6))
+		var o := Vector3(c.rng.randf_range(-0.5, 0.5) * length, -0.04, c.rng.randf_range(0.05, 0.55))
+		c.b.add("slag" if k % 3 != 0 else "brick", KitMesh.pebble(k % 4), t * Transform3D(Basis(Vector3.UP, c.rng.randf() * TAU) * Basis.from_scale(sc), o))
 
 
 ## A small brick building on t (front +Z): plinth, walls, a gable roof along x or a flat roof
@@ -512,6 +535,13 @@ static func _hut(c: Ctx, t: Transform3D, size: Vector3, opts: Dictionary = {}) -
 		if not c.far:
 			c.bx("concrete", Vector3(w + 0.24, 0.1, d + 0.24), t * x(Vector3(0, h + 0.65, 0)))
 			c.bx("brick", Vector3(w - 0.5, 0.12, d - 0.5), t * x(Vector3(0, h + 0.62, 0)))
+	# (After everything seeded above, on its own generator: the windows keep their boards.)
+	var keep: int = c.rng.state
+	_rubble(c, t * x(Vector3(0, 0, d * 0.5 + 0.15)), w)
+	_rubble(c, t * x(Vector3(0, 0, -d * 0.5 - 0.15), Vector3(0, 180, 0)), w)
+	_rubble(c, t * x(Vector3(w * 0.5 + 0.15, 0, 0), Vector3(0, 90, 0)), d)
+	_rubble(c, t * x(Vector3(-w * 0.5 - 0.15, 0, 0), Vector3(0, -90, 0)), d)
+	c.rng.state = keep
 	var win_size: Vector2 = opts.get("win_size", Vector2(0.9, 1.1))
 	var win_y: float = float(opts.get("win_y", h * 0.58))
 	for wx: float in opts.get("win", []):
