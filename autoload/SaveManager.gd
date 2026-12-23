@@ -291,7 +291,7 @@ func _process(delta: float) -> void:
 	if _write_task >= 0 and WorkerThreadPool.is_task_completed(_write_task):
 		finish_write()
 	_timer += delta
-	if _timer >= AUTOSAVE_INTERVAL:
+	if _timer >= AUTOSAVE_INTERVAL and _write_task < 0:  # a slow disk: never stand and wait for the save before
 		_timer = 0.0
 		save_game(true, true)  # [v5load] the autosave writes its file on a worker thread
 
@@ -374,9 +374,28 @@ func _notification(what: int) -> void:
 			save_game()
 			# The engine quits right after this notification, unless it is told not to.
 			get_tree().auto_accept_quit = not _hold_quit()
-		NOTIFICATION_APPLICATION_PAUSED, \
-		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT:
+		NOTIFICATION_APPLICATION_PAUSED:
 			save_game()
+		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT:
+			_save_unfocused()
+
+
+## Every alt-tab sends both focus notices, and each wrote the whole save on the main thread: on a
+## finished planet the game stood still for two seconds, and both copies on disk (the save and its
+## .bak) were of the same moment. The game runs on without the focus, so this save is written on the
+## save thread like the autosave, and once is enough: not while a save is being written, and not
+## within FOCUS_GAP_MS of the state the last good one holds. Quitting always saves everything.
+const FOCUS_GAP_MS: int = 10000
+var _gathered_ms: int = -FOCUS_GAP_MS  # when the state of the last save was taken
+var _gathered_path: String = ""
+
+
+func _save_unfocused() -> void:
+	if _write_task >= 0:
+		return
+	if not write_failed and _gathered_path == slot_path() and Time.get_ticks_msec() - _gathered_ms < FOCUS_GAP_MS:
+		return
+	save_game(true, true)
 
 
 var _quit_box: ChoiceBox
@@ -454,6 +473,8 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		GameState.saved_unix = gone
 	var d: Dictionary = GameState.to_dict()
 	var path: String = slot_path()
+	_gathered_ms = Time.get_ticks_msec()
+	_gathered_path = path
 	var parts := CradleMode.CampaignParts.stamp(d)
 	if background:
 		var box: Array = [false]
@@ -482,6 +503,7 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 
 func load_game() -> bool:
 	finish_write()  # [v5load]
+	_gathered_path = ""  # another game may be loaded: the next focus loss saves
 	if not has_save():
 		return false
 	var path: String = slot_path()
