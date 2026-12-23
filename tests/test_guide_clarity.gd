@@ -1004,25 +1004,25 @@ func test_workshop_only_suggests_salvage_that_can_actually_pay_parts() -> void:
 
 func _check_scan_bindings(juno: GlimDirector, o: Objectives) -> void:
 	var old_pad := Settings.last_input_pad
-	var old := InputMap.action_get_events("glim_scan")
+	var old := InputMap.action_get_events("open_juno")
 	var mouse := InputEventMouseButton.new()
 	mouse.button_index = MOUSE_BUTTON_MIDDLE
 	var trigger := InputEventJoypadMotion.new()
 	trigger.axis = JOY_AXIS_TRIGGER_LEFT
 	trigger.axis_value = 1.0
-	InputMap.action_erase_events("glim_scan")
+	InputMap.action_erase_events("open_juno")
 	assert_ne(juno.guide.next_cue(o).get("id", ""), "base2/metal", "never ask to tap an unbound control")
-	InputMap.action_add_event("glim_scan", mouse)
-	InputMap.action_add_event("glim_scan", trigger)
+	InputMap.action_add_event("open_juno", mouse)
+	InputMap.action_add_event("open_juno", trigger)
 	for pad: bool in [false, true]:
 		Settings.last_input_pad = pad
 		var button := PadGlyphs.event_name(trigger) if pad else Settings.event_label(mouse)
 		var tip := juno.guide.next_cue(o)
 		assert_eq(tip.get("id"), "base2/metal")
 		assert_string_contains(tip.get("text", ""), button)
-	InputMap.action_erase_events("glim_scan")
+	InputMap.action_erase_events("open_juno")
 	for ev: InputEvent in old:
-		InputMap.action_add_event("glim_scan", ev)
+		InputMap.action_add_event("open_juno", ev)
 	Settings.last_input_pad = old_pad
 
 
@@ -1128,7 +1128,7 @@ func test_manual_scan_marks_only_liftable_metal_while_saving_for_parts(job: Stri
 	_check_scan_bindings(juno, o)
 	var cue := juno.guide.next_cue(o)
 	assert_eq(cue.get("id"), "base2/metal", "a general saving tip does not preempt the active option")
-	assert_string_contains(cue.get("text", ""), Settings.glyph("glim_scan"))
+	assert_string_contains(cue.get("text", ""), Settings.glyph("open_juno"))
 	GameState.flags["glim_guide"]["base2/metal"] = true
 	assert_ne(juno.guide.next_cue(o).get("id", ""), "base2/metal", "one introduction is enough")
 	if job == "base2":

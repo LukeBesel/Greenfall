@@ -136,13 +136,13 @@ func test_rebind_replaces_primary_only() -> void:
 
 func test_rebind_persists_through_save_and_load() -> void:
 	Settings.set_binding("interact", _key(KEY_F))
-	Settings.set_binding("drop", _joy(JOY_BUTTON_Y))
+	Settings.set_binding("cube", _joy(JOY_BUTTON_Y))
 	Settings.save_settings()
 	Settings.reset_bindings()
 	assert_eq(Settings.event_label(Settings.binding("interact", false)), "E")
 	Settings.load_settings()
 	assert_eq(Settings.event_label(Settings.binding("interact", false)), "F")
-	assert_eq(Settings.event_label(Settings.binding("drop", true)), "Y")
+	assert_eq(Settings.event_label(Settings.binding("cube", true)), "Y")
 	assert_true(InputMap.action_has_event("interact", _key(KEY_F)))
 
 
@@ -150,9 +150,9 @@ func test_conflict_detected_in_same_context_only() -> void:
 	assert_eq(Settings.find_conflict("interact", _key(KEY_Q)), "drop")
 	# ui_tab_next also uses E but lives in the UI context: no conflict.
 	assert_eq(Settings.find_conflict("interact", _key(KEY_E)), "")
-	Settings.set_binding("interact", _key(KEY_Q))
+	Settings.set_binding("interact", _key(KEY_C))
 	assert_true(Settings.conflicts().has("interact"))
-	assert_true(Settings.conflicts().has("drop"))
+	assert_true(Settings.conflicts().has("cube"))
 
 
 func test_reset_to_defaults() -> void:
@@ -443,6 +443,24 @@ func test_old_screen_keys_become_junos_one_button() -> void:
 	_old_file({"open_radio": [{"t": "key", "code": KEY_O}], "jump": [{"t": "key", "code": KEY_O}]})
 	Settings.load_settings()
 	assert_true(InputMap.action_has_event("open_juno", _key(KEY_J)))
+	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
+
+
+## Few keys are shown (Lucas, 23 Dec). An old one still works until the player puts something on it.
+func test_unnamed_keys_give_way() -> void:
+	assert_true(InputMap.action_has_event("lens_view", _key(KEY_V)))
+	Settings.set_binding("jump", _key(KEY_V))
+	assert_false(InputMap.action_has_event("lens_view", _key(KEY_V)))
+	assert_true(InputMap.action_has_event("lens_view", Settings._joy(JOY_BUTTON_RIGHT_STICK)), "only the key that was taken")
+	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
+	Settings.reset_bindings()
+	assert_true(InputMap.action_has_event("lens_view", _key(KEY_V)))
+	# A file from before: the player's own G and F stay.
+	_old_file({"jump": [{"t": "key", "code": KEY_G}], "boost": [{"t": "key", "code": KEY_F}]})
+	Settings.load_settings()
+	assert_true(InputMap.action_has_event("jump", _key(KEY_G)))
+	assert_false(InputMap.action_has_event("open_goals", _key(KEY_G)))
+	assert_false(InputMap.action_has_event("glim_scan", _key(KEY_F)))
 	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
 
 
