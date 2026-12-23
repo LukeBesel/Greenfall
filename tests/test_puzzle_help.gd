@@ -377,6 +377,7 @@ func _round() -> Round:
 
 func _thing(run: Round, id: String) -> void:
 	var n := Node3D.new()
+	n.add_child(Node3D.new())  # what is seen of it
 	run.add_child(n)
 	run._things[id] = n
 
@@ -385,7 +386,10 @@ func test_a_leg_of_the_mail_round_finished_for_the_player_is_saved_as_if_sailed(
 	var run: Round = _round()
 	for k: int in run.spots_of(0):
 		_thing(run, "0:%d" % k)
-		run._haul("0:%d" % k, 0, k)
+		if run.is_sack(k):
+			run._haul("0:%d" % k, 0, k)
+		else:
+			run._right("0:%d" % k, 0, k)
 	_thing(run, "stop:1")
 	run._post("stop:1", 1)
 	var sailed: String = _saved()

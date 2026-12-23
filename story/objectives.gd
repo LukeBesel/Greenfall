@@ -2250,6 +2250,11 @@ func lost_signature(def: Dictionary) -> String:
 			out += "|%d" % floori(minf(GameState.get_currency(id).to_float(), need))
 	if _free_cleaning(def):
 		out += "|%d" % int(GameState.stats.get("junk_scooped", 0))
+	elif def.get("type") == "planet_pct" or def.has("_survey_cell") or def.has("bank") or def.has("_outpost") or def.has("_yard_clean"):
+		# A big hex can take longer than LOST_S, and the count only moves once it is clean.
+		var f := world.get("field") as HexField if world else null
+		if f and target_hex >= 0 and target_hex < f.hex_count():
+			out += "|%d:%d" % [target_hex, floori(f.removed_fraction(target_hex) * 20.0)]
 	return out
 
 
@@ -2269,7 +2274,13 @@ func _lost_tick(dt: float, def: Dictionary) -> void:
 	if def.is_empty() or def.has("_ending") or Settings.guide_level == Access.Guide.OFF:
 		_lost_t = 0.0
 		return
-	if _nudge_paused():
+	# The restart checklist has its own directions, and a step without a place (a wait, "pet a cat") has no way to show.
+	var wait := str(def.get("wait_flag", ""))
+	var waits: bool = def.has("_research_active") or (wait != "" and not GameState.flags.get(wait, false))
+	if _checklist_active() or waits or str(step_target(def).get("to", "")) == "":
+		_lost_t = 0.0
+		return
+	if _nudge_paused() or ShuttleBuild.building or guide_off():
 		return
 	var p := _patch()
 	if p and p.is_inside_tree():
