@@ -259,6 +259,20 @@ static func vision_bed(id: String) -> AudioStreamWAV:
 	return _visions.get(id) as AudioStreamWAV
 
 
+## A recording of an old TV, looping, when there is one (data/sound_files.json): "tv_hiss" for its
+## static, "tv_bed_<scene>" for a vision's background. Null: the made one plays.
+static func vision_recording(id: String) -> AudioStream:
+	if not Audio.has_sound(id):
+		return null
+	var st: AudioStream = Audio.streams_of(id)[0]
+	if st is AudioStreamOggVorbis:
+		(st as AudioStreamOggVorbis).loop = true
+	elif st is AudioStreamWAV:
+		(st as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+		(st as AudioStreamWAV).loop_end = int(st.get_length() * (st as AudioStreamWAV).mix_rate)
+	return st
+
+
 static func _vision_bed(id: String) -> AudioStreamWAV:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(id)
