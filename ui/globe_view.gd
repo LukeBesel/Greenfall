@@ -316,7 +316,7 @@ func _ready() -> void:
 	_first_hint.align_center = true
 	_first_hint.visible = false
 	tv.add_child(_first_hint)
-	var hint := PromptLabel.new(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"), 13)  # [deck]
+	var hint := PromptLabel.new(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_juno}  close"), 13)  # [deck]
 	hint.align_center = true
 	tv.add_child(hint)
 	_hint = hint
@@ -349,7 +349,7 @@ func _fit_survey() -> void:
 	if not progress_mode() or _root.size.y <= 0.0:
 		return
 	_left_card.reset_size()
-	var available := _root.size.y - 2.0 * _left_card.position.y
+	var available := _root.size.y - 2.0 * _left_card.position.y + JunoHub.inset
 	_left_card.scale = Vector2.ONE * clampf(available / maxf(_left_card.size.y, 1.0), 0.1, 1.0)
 
 
@@ -361,14 +361,14 @@ func _fit_top() -> void:
 	var plate_w: float = maxf(0.0 if progress_mode() else _big.get_minimum_size().x, maxf(_hint.get_combined_minimum_size().x, _first_hint.get_combined_minimum_size().x if _first_hint.visible else 0.0)) + 24.0  # the same whether _big shows or not
 	if progress_mode():
 		var compact := _root.size.y < 640.0
-		_left_card.position = Vector2(14, 12) if compact else Vector2(28, 28)
+		_left_card.position = (Vector2(14, 12) if compact else Vector2(28, 28)) + Vector2(0, JunoHub.inset)
 		_left_card.custom_minimum_size.x = clampf(w - plate_w - 56.0, 300.0, 360.0) if compact else 300.0
 		_fit_survey()
 	var left_end: float = _left_card.position.x + _left_card.get_combined_minimum_size().x
 	var narrow: bool = w * 0.5 - plate_w * 0.5 < left_end + 12.0 or (right_w > 0.0 and w * 0.5 + plate_w * 0.5 > w - right_w - 12.0)
 	_big.visible = not narrow and not progress_mode()  # [v15qa] the card says it; the plate keeps to the controls
 	if narrow:  # under the rocket card on the right (the survey card fills the left)
-		var below: float = 28.0 + (_rocket_card.get_combined_minimum_size().y + 12.0 if _rocket_card and _rocket_card.visible else 0.0)
+		var below: float = 28.0 + JunoHub.inset + (_rocket_card.get_combined_minimum_size().y + 12.0 if _rocket_card and _rocket_card.visible else 0.0)
 		_top_plate.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 		_top_plate.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 		_top_plate.offset_left = 0.0
@@ -380,8 +380,8 @@ func _fit_top() -> void:
 		_top_plate.grow_horizontal = Control.GROW_DIRECTION_BOTH
 		_top_plate.offset_left = 0.0
 		_top_plate.offset_right = 0.0
-		_top_plate.offset_top = 18.0
-		_top_plate.offset_bottom = 18.0
+		_top_plate.offset_top = 18.0 + JunoHub.inset
+		_top_plate.offset_bottom = 18.0 + JunoHub.inset
 	_top_plate.grow_vertical = Control.GROW_DIRECTION_END
 
 
@@ -1273,13 +1273,13 @@ func _sync_hint() -> void:
 	_first_hint.set_template(controls if keys else "[k]" + tr("Drag to turn the planet. Scroll to zoom.") + "[/k][p]" + controls + "[/p]")
 	if travel_in_map:
 		return
-	var close_key := tr("%s  close") % "{open_globe}"
+	var close_key := tr("%s  close") % "{open_juno}"
 	if _first_hint.visible:
 		_hint.set_template(close_key)
 	elif keys:
 		_hint.set_template(controls + "     " + close_key)
 	else:
-		_hint.set_template(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"))
+		_hint.set_template(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_juno}  close"))
 	_find_btn.text = "%s   %s" % [tr("Find Lumi"), Settings.glyph("lens_view")]
 
 
@@ -1314,7 +1314,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("lens_view"):
 		find_lumi()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("open_globe") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	elif event.is_action_pressed("open_juno") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		if _flight_locked or _fly_t >= 0.0:
 			get_viewport().set_input_as_handled()
 			return

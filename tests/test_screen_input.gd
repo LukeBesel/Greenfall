@@ -113,13 +113,13 @@ func test_lumi_walks_in_play() -> void:
 ## The first minutes of the game: E fixes the bench, the map key right after it.
 func test_the_bench_repair_ends_under_the_map() -> void:
 	_fix_bench_starts()
-	await _tap("open_globe")
+	await _tap(JunoHub.ask("map"))
 	assert_true(_so().layers.survey.is_open, "the map opens during the repair")
 	await _repair_over()
 	assert_true(_so().layers.survey.is_open)
 	_key("move_forward", true)
 	assert_lt(await _moved(), 0.1, "Lumi stands still under the map")
-	await _tap("open_globe")
+	await _tap(JunoHub.ask("map"))
 	assert_false(_so().layers.survey.is_open)
 	assert_gt(await _moved(), 0.5, "the key is really held: he walks once the map is shut")
 	_key("move_forward", false)
@@ -129,13 +129,13 @@ func test_the_bench_repair_ends_under_the_map() -> void:
 
 func test_the_bench_repair_ends_under_the_codex() -> void:
 	_fix_bench_starts()
-	await _tap("open_codex")
+	await _tap(JunoHub.ask("codex"))
 	assert_true((_world.get("codex") as CodexScreen).is_open)
 	await _repair_over()
 	_key("move_forward", true)
 	assert_lt(await _moved(), 0.1, "Lumi stands still under the Codex")
 	_key("move_forward", false)
-	await _tap("open_codex")
+	await _tap(JunoHub.ask("codex"))
 	assert_lt(await _moved(), 0.1, "a key let go while the screen was up is not stuck")
 	_key("move_forward", true)
 	assert_gt(await _moved(), 0.5)
@@ -151,12 +151,12 @@ func test_closing_the_map_over_the_tv_or_the_telescope_keeps_lumi_still() -> voi
 	_world.add_child(node)
 	node.global_position = _lumi().global_position
 	for kind: String in ["_tune_tv", "_peek_stars"]:
-		for opener: String in ["open_globe", "open_codex"]:
+		for opener: String in ["map", "codex"]:
 			_eggs().call(kind, {"node": node, "id": "test"})
 			await _ticks(50)
 			assert_false(_lumi().input.enabled, "%s takes the keys" % kind)
-			await _tap(opener)
-			await _tap(opener)
+			await _tap(JunoHub.ask(opener))
+			await _tap(JunoHub.ACTION)
 			assert_false(_so().any_screen_open(), "the second screen is shut again")
 			var view: Variant = _eggs().get("_tv" if kind == "_tune_tv" else "_peek")
 			assert_true(is_instance_valid(view), "%s is still up" % kind)

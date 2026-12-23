@@ -2028,7 +2028,7 @@ func test_clarity_log_matches_the_map_shortcut_in_the_cradle_message() -> void:
 	var audit := QuietAudit.new()
 	add_child_autofree(audit)
 	audit.set_process(false)
-	var notice := "Check the solar map ({open_globe}) to see which worlds still need you."
+	var notice := "Check the solar map ({open_juno}) to see which worlds still need you."
 	EventBus.toast.emit(notice, "story")
 	assert_eq(audit._toasts, 1)
 	var shown := Objectives.glyphs(notice)

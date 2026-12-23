@@ -4,7 +4,7 @@ extends CanvasLayer
 ##   top-left      main currency (Cubes) with a count-up and rate; other currencies as brief chips
 ##                 (ui/currency_cluster.gd)
 ##   top-right     district line (fades when unchanged) and the compact goal tracker with the
-##                 restart checklist (ui/goals_panel.gd; G / L3 expands)
+##                 restart checklist (ui/goals_panel.gd; Juno's Goals page expands it)
 ##   bottom-centre hotbar with the Lumi Level bar above and the hopper gauge below (ui/hotbar.gd);
 ##                 above it the interact prompt and a contextual readout (hex %, part signal,
 ##                 carried bales) that only shows while relevant
@@ -446,7 +446,7 @@ func show_toast(text: String, kind: String = "info") -> void:
 		_notify.push(text, kind)
 
 
-## A key stands in its own brackets, so a line that also puts it in parentheses, "({open_codex})",
+## A key stands in its own brackets, so a line that also puts it in parentheses, "({open_juno})",
 ## read "([K])". Drops the parentheses, in every language.
 static func _bare_keys(text: String) -> String:
 	return RegEx.create_from_string("[(（](\\{[a-z0-9_]+\\})[)）]").sub(text, "$1", true)

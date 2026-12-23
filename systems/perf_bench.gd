@@ -571,12 +571,12 @@ func _run() -> void:
 					await _wall(0.1)
 			"map":
 				await _wall(secs * 0.15)
-				_action("open_globe", true)
-				_action("open_globe", false)
+				_action(JunoHub.ask("map"), true)
+				_action(JunoHub.ask("map"), false)
 				await _wall(secs * 0.6)
 				map_seen = so.layers != null and so.layers.survey != null and so.layers.survey.is_open
-				_action("open_globe", true)
-				_action("open_globe", false)
+				_action(JunoHub.ask("map"), true)
+				_action(JunoHub.ask("map"), false)
 				await _wall(secs * 0.25)
 		if DevHooks.has("record-shaders"):
 			ShaderPreheat.record_tree(_tree.root)
@@ -601,8 +601,8 @@ func _run() -> void:
 	# 3. Everything back: the save from before, and the world rebuilt from it.
 	so = _orbit()
 	if so and so.layers and so.layers.survey and so.layers.survey.is_open:  # stopped with the map up
-		_action("open_globe", true)
-		_action("open_globe", false)
+		_action(JunoHub.ask("map"), true)
+		_action(JunoHub.ask("map"), false)
 		await _tree.process_frame
 	if DevHooks.has("bench-fault"):  # the check's own check: keep what the route did (must FAIL)
 		snap = _take()

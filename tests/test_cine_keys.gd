@@ -110,9 +110,9 @@ func test_the_codex_key_does_nothing_during_a_beat() -> void:
 	var so: SliceOrbit = _so()
 	cc.call("_play", 25)
 	await _wait(1.0)
-	await _tap("open_codex")
+	await _tap(JunoHub.ask("codex"))
 	assert_false(cx.is_open, "the Codex key does not open the Codex over the film")
-	await _tap("open_globe")
+	await _tap(JunoHub.ask("map"))
 	assert_false(so.layers.survey.is_open, "the map key does not open the map over the film")
 	if so.layers.survey.is_open:
 		so.layers.survey.close_view()

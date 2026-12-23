@@ -125,5 +125,5 @@ func _advance_transmission(c: Cine, dt: float) -> bool:
 ## The beacon can light after Lumi has already flown to another planet.
 func _next_step() -> String:
 	if Homeward.drive() >= 5:
-		return tr("The Cradle is holding orbit. Check the solar map ({open_globe}) to see which worlds still need you.")
-	return tr("The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell.")
+		return tr("The Cradle is holding orbit. Check the solar map ({open_juno}) to see which worlds still need you.")
+	return tr("The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_juno}). Build the Mk V Orbital drive to reach Ochre and Tidewell.")

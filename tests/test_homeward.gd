@@ -586,7 +586,7 @@ func test_map_then_takeoff_during_a_transparent_renewal_keeps_the_ship_until_the
 	Settings.last_input_pad = false
 	show.record_survey(sm.planet_fraction())
 	var letter := tr(str(Homeward.cfg().docs[Homeward.GREEN_LOG].title))
-	assert_eq(town.title_reason, (tr("Codex  [%s]") % Settings.glyph("open_codex")) + "  ·  " + letter)
+	assert_eq(town.title_reason, (tr("Codex  [%s]") % Settings.glyph("open_juno")) + "  ·  " + letter)
 	Settings.last_input_pad = pad
 	assert_eq(town.title_node().modulate.a, 0.0)
 	assert_true(Homeward.restored(0))

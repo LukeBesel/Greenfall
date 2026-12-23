@@ -150,10 +150,12 @@ func test_the_worlds_keys_do_nothing_under_a_vision() -> void:
 	await _vision()
 	var goals: GoalsPanel = _world.find_children("*", "GoalsPanel", true, false)[0]
 	var spread: bool = goals.expanded
-	for a: String in ["toggle_goals", "open_command", "open_globe", "open_upgrades"]:
-		await _key(a)
-	var tap := InputEventAction.new()  # the View button's short tap (ui/pad_hold.gd)
-	tap.action = "open_globe"
+	for a: String in ["goals", "robots", "map"]:
+		await _key(JunoHub.ask(a))
+	await _key("open_upgrades")
+	JunoHub.ask("map")
+	var tap := InputEventAction.new()  # the View button's short tap
+	tap.action = "open_juno"
 	await _press(tap)
 	assert_eq(_so().cam.view, "follow")
 	assert_eq(goals.expanded, spread)
@@ -192,7 +194,7 @@ func test_the_camera_rests_under_a_memory_film() -> void:
 	c.begin()
 	assert_false(_so().cam.input_enabled)
 	var tap := InputEventAction.new()
-	tap.action = "open_globe"
+	tap.action = "open_juno"
 	await _press(tap)
 	assert_false(_so().any_screen_open(), "the View button opens no map behind it")
 	c.free()

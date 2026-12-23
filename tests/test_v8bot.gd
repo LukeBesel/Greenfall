@@ -40,7 +40,7 @@ func test_no_early_text_tells_the_player_to_direct_the_robot() -> void:
 	for i: int in stop + 1:
 		var d: Dictionary = ch[i]
 		var all: String = " ".join([str(d.get("text", "")), str(d.get("desc", "")), str(d.get("hint", "")), " ".join(d.get("lines", []))]).to_lower()
-		for bad: String in ["paint", "zone", "open_command", "show your robot", "show it where", "where to clean"]:
+		for bad: String in ["paint", "zone", "open_juno", "show your robot", "show it where", "where to clean"]:
 			assert_false(all.contains(bad), "%s says '%s'" % [d.get("id", ""), bad])
 	var after: Dictionary = ch[_index("robot") + 1]
 	assert_eq(str(after["id"]), "hex3", "the story goes straight on after the first robot")

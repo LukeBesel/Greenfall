@@ -225,7 +225,7 @@ static func _menu() -> void:
 		print("%s note: no map screen here" % TAG)
 		return
 	var h0: int = _hops
-	await WalkGoals._tap(_tree, "open_globe")
+	await WalkGoals._tap(_tree, JunoHub.ask("map"))
 	await _secs(0.6)
 	var open: bool = bool((sv as Object).get("is_open"))
 	_check(open and not _input_on(), "M opens the map and takes the keys")
@@ -236,7 +236,7 @@ static func _menu() -> void:
 	_check(_hops == h0 and _p.sphere_motor.grounded, "with the map open Space does not hop")
 	WalkGoals._send("jump", true)  # pressed while it closes
 	await _tree.physics_frame
-	await WalkGoals._tap(_tree, "open_globe")
+	await WalkGoals._tap(_tree, JunoHub.ask("map"))
 	WalkGoals._send("jump", false)
 	await _secs(1.0)
 	if bool((sv as Object).get("is_open")):

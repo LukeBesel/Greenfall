@@ -1,6 +1,6 @@
 class_name CodexScreen
 extends CanvasLayer
-## Codex (K / pause menu).
+## Codex (a page of Juno's button, and in the pause menu).
 ##   Codex        entries for junk, plants, robots, memory shards and landmarks you have found
 ##   Achievements every achievement with progress
 ##   Stats        lifetime stats
@@ -73,10 +73,8 @@ func _ready() -> void:
 	for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
 		mc.add_theme_constant_override(side, 40)
 	_root.add_child(mc)
-	_root.resized.connect(func() -> void:  # [v6screens] a short or narrow screen (UI scale 1.5) keeps every px
-		var m: int = 40 if _root.size.y >= 600.0 and _root.size.x >= 1000.0 else 10
-		for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-			mc.add_theme_constant_override(side, m))
+	_margins = mc
+	_root.resized.connect(_fit_margins)
 	_panel = PanelContainer.new()
 	_panel.add_theme_stylebox_override("panel", Inst.panel(20))
 	mc.add_child(_panel)
@@ -144,6 +142,16 @@ func _ready() -> void:
 
 
 var _story_btn: Button
+var _margins: MarginContainer
+
+
+## [v6screens] A short or narrow screen (UI scale 1.5) keeps every px. Juno's tabs stay clear on top.
+func _fit_margins() -> void:
+	var m: int = 40 if _root.size.y >= 600.0 and _root.size.x >= 1000.0 else 10
+	for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		_margins.add_theme_constant_override(side, m)
+	if JunoHub.inset > 0.0:
+		_margins.add_theme_constant_override("margin_top", int(JunoHub.inset))
 
 
 ## [g7] At the largest interface scale the six equal tabs were 86 px each and "Achievements" broke
@@ -185,7 +193,7 @@ func _notification(what: int) -> void:
 
 
 func _close_text() -> String:
-	return tr("Close  [%s]") % Settings.glyph("open_codex" if not Settings.last_input_pad else "ui_cancel")
+	return tr("Close  [%s]") % Settings.glyph("open_juno" if not Settings.last_input_pad else "ui_cancel")
 
 
 func open_screen(tab: String = "") -> void:
@@ -197,6 +205,7 @@ func open_screen(tab: String = "") -> void:
 	Codex.scan(null)
 	if tab == "" and str(GameState.flags.get("codex_lesson", "")) != "":
 		_tab = "codex"
+	_fit_margins()
 	_root.visible = true
 	_build_tab()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -255,7 +264,7 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("open_codex") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("open_juno") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		close_screen()
 		get_viewport().set_input_as_handled()
 
@@ -914,7 +923,7 @@ func _show_trinket(t: Dictionary) -> void:
 static func _trinket_hint(t: Dictionary) -> String:
 	match str(t.get("source", "")):
 		"wildlife_visit": return TranslationServer.translate("Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera.")
-		"animal_photos": return Objectives.glyphs(TranslationServer.translate("Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."))  # [wild]
+		"animal_photos": return Objectives.glyphs(TranslationServer.translate("Hint: animals come back as the ground heals. Photograph them in photo mode ({open_juno})."))  # [wild]
 		"contracts": return TranslationServer.translate("Hint: finish %d requests (Requests tab at the workbench).") % int(t.get("milestone", 1))
 		"capsule": return TranslationServer.translate("Hint: Curio Capsules, on the Requests reward track at the workbench.")
 		"streak": return TranslationServer.translate("Hint: keep scooping without stopping until the streak meter is full.")

@@ -121,12 +121,12 @@ func _process(_d: float) -> void:
 
 ## The key or button that opens and closes this view, as text ("B").
 static func back_key(pad: bool) -> String:
-	for ev: InputEvent in InputMap.action_get_events("open_command") if InputMap.has_action("open_command") else []:
+	for ev: InputEvent in InputMap.action_get_events("open_juno") if InputMap.has_action("open_juno") else []:
 		if pad and (ev is InputEventJoypadButton or ev is InputEventJoypadMotion):
 			return PadGlyphs.event_name(ev)
 		if not pad and (ev is InputEventKey or ev is InputEventMouseButton):
 			return Settings.event_label(ev)
-	return "B"
+	return "J"
 
 
 ## The card's lines for the hub in view: [{text, col, size, dot?}] (tests read it too).

@@ -104,9 +104,9 @@ func test_touch_and_code_sent_actions_do_not_count() -> void:
 	em.device = InputEvent.DEVICE_ID_EMULATION
 	assert_eq(d.feed(em, 0.0, true), InputDevice.NO_CHANGE, "a mouse click made from a touch")
 	var a := InputEventAction.new()
-	a.action = "open_globe"
+	a.action = "open_juno"
 	a.pressed = true
-	assert_eq(d.feed(a, 0.0, true), InputDevice.NO_CHANGE, "an action sent by code (PadHold)")
+	assert_eq(d.feed(a, 0.0, true), InputDevice.NO_CHANGE, "an action sent by code")
 	assert_eq(d.feed(_joy(JOY_BUTTON_X), 0.0, false), InputDevice.PAD)
 	assert_eq(d.pad_device, 0)
 
@@ -165,7 +165,7 @@ func test_no_raw_ids_or_question_marks() -> void:
 	InputMap.add_action("test_unbound_prompt")
 	assert_eq(Settings.glyph("test_unbound_prompt"), "—", "an action with no key reads as a dash, never '?'")
 	InputMap.erase_action("test_unbound_prompt")
-	assert_eq(Settings.display_name("open_radio"), tr("Juno: music player"))
+	assert_eq(Settings.display_name("open_juno"), tr("Open Juno"))
 	assert_eq(Settings.display_name("ui_tab_next"), tr("Next tab"))
 	assert_eq(Settings.display_name("some_new_thing"), "Some New Thing")
 	for a: StringName in InputMap.get_actions():
@@ -249,30 +249,12 @@ func test_badge_specs_per_device() -> void:
 	assert_eq(str(PromptGlyph.spec_for("zoom_in", false)["button"]), "wheel_up")
 	assert_eq(str(PromptGlyph.spec_for("@look", false)["shape"]), "mouse")
 	assert_eq(PromptGlyph.move_keys(), "WASD")
-	var goals: Dictionary = PromptGlyph.spec_for("toggle_goals", true)
-	assert_true(bool(goals.get("hold", false)), "the goals on a pad are a hold of the map button")
-	assert_eq(str(goals["shape"]), "view")
-	assert_false(PromptGlyph.has_binding("photo_mode", true), "no photo key on a pad")
-	assert_true(PromptGlyph.has_binding("photo_mode", false))
+	assert_eq(str(PromptGlyph.spec_for("open_juno", true)["shape"]), "view")
+	assert_false(PromptGlyph.has_binding("pin_goal", true), "no pad button")
+	assert_true(PromptGlyph.has_binding("pin_goal", false))
 	var up := InputEventKey.new()
 	up.physical_keycode = KEY_UP
 	assert_eq(PadGlyphs.badge(up)["arrow"], Vector2.UP, "arrow keys are drawn as arrows")
-
-
-func test_button_shortcuts_only_when_bound_here() -> void:
-	Settings.last_input_pad = false
-	assert_eq(PromptGlyph.shortcut("Photo mode  [%s]", "photo_mode"), "Photo mode  [P]")
-	Settings.last_input_pad = true
-	assert_eq(PromptGlyph.shortcut("Photo mode  [%s]", "photo_mode"), "Photo mode", "no keyboard key in brackets on a pad")
-	assert_eq(PromptGlyph.shortcut("Codex  [%s]", "open_codex"), "Codex  [Share]")
-
-
-func test_hold_progress_lapses() -> void:
-	PadHold.report("test_hold", 0.4)
-	assert_almost_eq(PadHold.progress("test_hold"), 0.4, 0.001)
-	assert_eq(PadHold.progress("not_held"), 0.0)
-	await wait_seconds(0.2)
-	assert_eq(PadHold.progress("test_hold"), 0.0, "a hold nobody reports any more is over")
 
 
 # --- The HUD prompt -------------------------------------------------------------------------
@@ -357,7 +339,7 @@ func test_key_strip_per_device() -> void:
 	Settings.last_input_pad = true
 	Settings.input_device_changed.emit(true)
 	glyphs = _glyph_actions(k)
-	assert_false("photo_mode" in glyphs, "pad: no key for photo mode (it is in the pause menu)")
+	assert_true("open_juno" in glyphs, "pad: Juno's button")
 	assert_true("@dpad" in glyphs, "pad: one D-pad for the tools")
 	Settings.last_input_pad = false
 	Settings.input_device_changed.emit(false)
@@ -382,48 +364,25 @@ func _strip_label(k: KeyHints, action: String) -> Label:
 	return null
 
 
-func test_hold_goals_is_visible_before_the_button_is_down() -> void:
+func test_the_strip_names_one_button_for_everything_through_juno() -> void:
 	var strip := KeyHints.new()
 	add_child_autofree(strip)
 	strip.set_process(false)
-	var pause_strip := KeyHints.new(KeyHints.Mode.PAUSE)
-	add_child_autofree(pause_strip)
-	assert_eq(_strip_label(strip, PadHold.LONG_ACTION).text, tr("goals"))
-	Settings.last_input_pad = true
-	Settings.input_device_changed.emit(true)
-	for panel: KeyHints in [strip, pause_strip]:
-		var nameplate := _strip_label(panel, PadHold.LONG_ACTION)
-		assert_true(nameplate.visible)
-		assert_string_contains(nameplate.text, tr("goals"))
-		assert_string_contains(nameplate.text, tr("Hold").to_lower())
-		assert_eq(_strip_label(panel, PadHold.SHORT_ACTION).text, tr("map"))
+	assert_eq(strip.item_count(), 2)
 	for width: float in [853.0, 960.0, 1280.0]:
 		strip.cap_w = width * 0.5 - Hotbar.BAND_HALF_W - HudReadable.SAFE - 8.0
 		await wait_process_frames(3)
-		assert_eq(strip.item_count(), 3)
 		assert_lte(strip.get_combined_minimum_size().x, strip.cap_w + 8.0, str(width))
-		var nameplate := _strip_label(strip, PadHold.LONG_ACTION)
-		assert_eq(nameplate.visible, width >= 1280.0)
-		var badge := nameplate.get_parent().get_child(0).get_child(0) as PromptGlyph
-		assert_true(badge._spec.get("hold", false), "the hold track stays on the compact icon")
-		PadHold.report(PadHold.LONG_ACTION, 0.6)
-		badge._process(0.0)
-		assert_almost_eq(badge.fill, 0.6, 0.001)
-		PadHold.report(PadHold.LONG_ACTION, 0.0)
-	var language := TranslationServer.get_locale()
-	for code: String in ["de", "es", "fr", "pt_BR", "ja", "zh_CN"]:
-		TranslationServer.set_locale(code)
-		strip._on_settings()
-		await wait_process_frames(2)
-		var nameplate := _strip_label(strip, PadHold.LONG_ACTION)
-		assert_true(nameplate.visible, code)
-		assert_string_contains(nameplate.text, tr("Hold").to_lower(), code)
-		assert_lte(strip.get_combined_minimum_size().x, strip.cap_w + 8.0, code)
-	TranslationServer.set_locale(language)
-	Settings.last_input_pad = false
-	Settings.input_device_changed.emit(false)
-	assert_eq(_strip_label(strip, PadHold.LONG_ACTION).text, tr("goals"))
+	var flags := GameState.flags
+	GameState.flags = {}
+	strip._on_settings()
 	await wait_process_frames(2)
+	assert_eq(_strip_label(strip, "open_juno").text, tr("map"), "nobody has met Juno yet")
+	Glim.set_found()
+	strip._on_settings()
+	await wait_process_frames(2)
+	assert_eq(_strip_label(strip, "open_juno").text, tr("Juno"))
+	GameState.flags = flags
 
 
 func test_prompt_label_fades_in_when_it_gets_text() -> void:

@@ -216,12 +216,15 @@ static func _strip() -> void:
 	var gp: GoalsPanel = hud.get("goals") as GoalsPanel if hud else null
 	if gp:
 		var ex: bool = gp.expanded
-		await _hold_view(0.9)
-		_check(gp.expanded != ex, "key strip: holding View opens the goal list")
+		await WalkOpening._tap(JunoHub.ask("goals"))
+		_check(gp.expanded != ex, "key strip: View opens the goal list on Juno's Goals page")
 		var sv0: Variant = WalkOpening._so.layers.get("survey") if WalkOpening._so.layers else null
-		_check(not (sv0 is Object) or not bool((sv0 as Object).get("is_open")), "key strip: the held View did not also open the map")
-		await _hold_view(0.9)
-		_check(gp.expanded == ex, "key strip: holding View again closes the goal list")
+		_check(not (sv0 is Object) or not bool((sv0 as Object).get("is_open")), "key strip: View did not also open the map")
+		await _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
+		await _axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
+		_check(JunoHub.of(WalkOpening._w).page != "goals" and gp.expanded == ex, "key strip: the left trigger turns to the page before (%s)" % JunoHub.of(WalkOpening._w).page)
+		await WalkOpening._tap(JunoHub.ACTION)
+		_check(not JunoHub.of(WalkOpening._w).is_open and WalkOpening._input_on(), "key strip: View again closes Juno")
 
 
 ## The actions of the key badges the strip draws, in order (ui/prompt_glyph.gd).
@@ -262,17 +265,17 @@ static func _camera() -> void:
 	_check(d1 < d0 - 0.2 and float(cam.get("distance")) > d1 + 0.2, "camera: the bumpers zoom in and out (%.1f -> %.1f -> %.1f m)" % [d0, d1, float(cam.get("distance"))])
 
 
-## D-pad down is the Command view (robots' zones). A child presses it by accident long before he
+## Juno's Robots page is the Command view (robots' zones). A child can get there before he
 ## has a robot: whatever it shows, it must name pad buttons and B (or the same button) must give
 ## the play view back.
 static func _command() -> void:
 	var cam: Node = WalkOpening._p.get("sphere_cam")
 	if cam == null or not ("view" in cam):
 		return
-	await WalkOpening._tap("open_command")
+	await WalkOpening._tap(JunoHub.ask("robots"))
 	await WalkOpening._secs(0.8)
 	var opened: bool = str(cam.get("view")) == "command"
-	print("%s note: D-pad down with no robot built: the view is '%s'" % [TAG, str(cam.get("view"))])
+	print("%s note: the Robots page with no robot built: the view is '%s'" % [TAG, str(cam.get("view"))])
 	if not opened:
 		return
 	await _scan("the Command view")
@@ -281,9 +284,9 @@ static func _command() -> void:
 	await WalkOpening._secs(0.8)
 	var by_b: bool = str(cam.get("view")) != "command"
 	if not by_b:
-		await WalkOpening._tap("open_command")
+		await WalkOpening._tap(JunoHub.ask("robots"))
 		await WalkOpening._secs(0.8)
-	_check(str(cam.get("view")) != "command" and WalkOpening._input_on(), "command view: %s gives the play view back and Lumi takes the stick" % ("B" if by_b else Settings.glyph("open_command")))
+	_check(str(cam.get("view")) != "command" and WalkOpening._input_on(), "command view: %s gives the play view back and Lumi takes the stick" % ("B" if by_b else Settings.glyph("open_juno")))
 	_check(by_b, "command view: B leaves it (a child's first try)")
 
 
@@ -357,7 +360,7 @@ static func _map() -> void:
 		return
 	var gv: Object = sv
 	WalkOpening._release_all()
-	await WalkOpening._tap("open_globe")
+	await WalkOpening._tap(JunoHub.ask("map"))
 	await WalkOpening._secs(1.0)
 	_check(bool(gv.get("is_open")), "map: a tap on View opens it")
 	if not bool(gv.get("is_open")):
@@ -440,7 +443,7 @@ static func _menu_screens() -> void:
 	if not CameraBot.available():  # (the camera bot is a late yard build: given here, so photo mode is in the menu)
 		YardBuilds.mark_built(CameraBot.ID)
 		print("%s note: the camera bot is given for this run" % TAG)
-	for want: String in ["Codex", "Keepsakes", "Photo mode", "Radio"]:
+	for want: String in ["Codex", "Keepsakes", "Photo mode", "Music"]:
 		WalkOpening._release_all()
 		await WalkOpening._tap("pause")
 		await _tree.create_timer(0.6, true, false, true).timeout
@@ -707,27 +710,3 @@ static func _axis(axis: JoyAxis, value: float) -> void:
 	Input.parse_input_event(m)
 	Input.flush_buffered_events()
 	await WalkOpening._frames(1)
-
-
-## View held for `s` seconds of real time (ui/pad_hold.gd counts process time), then let go.
-static func _hold_view(s: float) -> void:
-	var ev: InputEvent = Settings.binding("open_globe", true)
-	if not (ev is InputEventJoypadButton):
-		_check(false, "no pad button on the map action")
-		return
-	var b: JoyButton = (ev as InputEventJoypadButton).button_index
-	var e := InputEventJoypadButton.new()
-	e.device = 0
-	e.button_index = b
-	e.pressed = true
-	Input.parse_input_event(e)
-	Input.flush_buffered_events()
-	await _tree.create_timer(s, true, false, true).timeout
-	await WalkOpening._frames(2)
-	var r := InputEventJoypadButton.new()
-	r.device = 0
-	r.button_index = b
-	r.pressed = false
-	Input.parse_input_event(r)
-	Input.flush_buffered_events()
-	await WalkOpening._frames(8)
