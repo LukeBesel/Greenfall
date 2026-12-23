@@ -16,6 +16,9 @@ static func run(so: SliceOrbit) -> void:
 	EventBus.toast.connect(func(t: String, k: String) -> void:
 		if k == "story":
 			print("%s %.1f min  said: %s" % [TAG, _min(), t]))
+	if Homeward.current_planet() == 1 and Homeward.has_tech("deep_drill"):  # a save from Ochre, drill on board: just the way home
+		await _home(so, Homeward.planet_clean(0), -1)
+		return
 	Walk._check(VerdanceEnding.over(), "the save is in free play after the ending")
 	_state(so, "start")
 	var cap := Homeward.cap_for(0)
@@ -44,15 +47,31 @@ static func run(so: SliceOrbit) -> void:
 	Engine.time_scale = 1.0
 	(ochre.w.get("patch") as Patch).input = SphereInput.new()
 	ochre.w.set("bot", null)
+	await _home(ochre, physical, crew)
+
+
+## `physical`: Verdance's clean share on leaving. `crew`: its robots then (-1: not known).
+static func _home(ochre: SliceOrbit, physical: float, crew: int) -> void:
+	var tree := ochre.get_tree()
 	await Walk._close_docs(ochre)
+	var p := ochre.w.get("patch") as Patch
+	print("%s to the rocket: site %d, Lumi near site %d, carrying %d, chest %.1f, prompt \"%s\", input %s" % [TAG, ochre.sites.rocket_site(), ochre.sites.purpose.site,
+		p.carried.size(), p.compartment.fill, ochre.interact_prompt(p), str((p.input as PlayerInput).enabled)])
+	for i: int in 3:  # a load in hand takes the E first, as it does for a player
+		if p.carried.is_empty():
+			break
+		await Walk._tap(tree, "interact")
+		await tree.create_timer(1.0).timeout
 	if not await Walk._choose_flight(ochre, 0):
+		print("%s at the rocket the prompt says \"%s\", modal %s" % [TAG, ochre.interact_prompt(p), str(ochre.w.call("any_modal_open"))])
 		return
 	var home: SliceOrbit = await Walk._next_world(tree, "Verdance")
 	if home == null:
 		return
 	Walk._check(Homeward.has_tech("deep_drill") and is_equal_approx(Homeward.cap_for(0), 0.8), "the drill came home: Verdance counts up to 80%")
 	Walk._check(home.sites.sm.planet_fraction() >= physical - 0.0001, "no clean ground was lost (%.4f, %.4f on leaving)" % [home.sites.sm.planet_fraction(), physical])
-	Walk._check((home.w.get("fleet") as Fleet).robot_total() == crew, "the crew of %d is still here" % crew)
+	if crew >= 0:
+		Walk._check((home.w.get("fleet") as Fleet).robot_total() == crew, "the crew of %d is still here" % crew)
 	await tree.create_timer(12.0).timeout
 	var want := minf(home.sites.sm.planet_fraction(), 0.8)
 	Walk._check(Homeward.stored_pct(0) >= want - 0.002, "the trash cleared before counts at once: %.2f%%" % (Homeward.stored_pct(0) * 100.0))

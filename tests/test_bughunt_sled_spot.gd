@@ -13,3 +13,48 @@ func test_only_a_whole_saved_spot_moves_the_sled() -> void:
 	assert_false(OrbitSites.sled_spot_ok([0.0, "x", 0.0, 0.0]))
 	assert_false(OrbitSites.sled_spot_ok([0.0, 1.0, 0.0, null]), "NaN is saved as null")
 	assert_false(OrbitSites.sled_spot_ok({"at": 1}))
+
+
+class Spot extends Node3D:
+	var interactables: Interactables
+
+
+## Parked by the rocket on Ochre, the sled took every E while the screen said "Rocket: choose where to fly".
+func test_the_sled_leaves_e_to_a_nearer_rocket_and_to_the_rocket_after_the_ride() -> void:
+	HoverSled.register_upgrade()
+	var had: bool = GameState.upgrades.has(HoverSled.UPGRADE_ID)
+	var saved: Variant = GameState.upgrades.get(HoverSled.UPGRADE_ID, 0)
+	GameState.upgrades[HoverSled.UPGRADE_ID] = 1
+	var w := Spot.new()
+	w.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(w)
+	w.interactables = Interactables.new()
+	w.add_child(w.interactables)
+	var rocket := Node3D.new()
+	w.add_child(rocket)
+	w.interactables.register(rocket, 6.0, "E   Rocket", func() -> void: pass)
+	var p := Patch.new()
+	p.sphere_motor = SphereMotor.new()
+	p.world = w
+	w.add_child(p)
+	var s := HoverSled.new()
+	s.lumi = p
+	w.add_child(s)
+	rocket.global_position = Vector3(1, 0, 0)
+	s.global_position = Vector3(0, 0, 2)
+	assert_false(s.takes_e(), "the rocket is nearer")
+	rocket.global_position = Vector3(4, 0, 0)
+	assert_true(s.takes_e(), "the sled is nearer")
+	assert_ne(s.prompt(), "")
+	s.mount()
+	s.dismount()
+	assert_false(s.takes_e(), "he rode up to the rocket: the rocket has E")
+	assert_eq(s.prompt(), "")
+	p.global_position = Vector3(-8, 0, 0)
+	s._process(0.1)
+	p.global_position = s.global_position + Vector3(-1, 0, 0)
+	assert_true(s.takes_e(), "back at the sled, he rides again")
+	if had:
+		GameState.upgrades[HoverSled.UPGRADE_ID] = saved
+	else:
+		GameState.upgrades.erase(HoverSled.UPGRADE_ID)

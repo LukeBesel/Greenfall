@@ -28,6 +28,7 @@ const GLOW := Color(0.3, 0.88, 1.0)
 var lumi: Patch
 var tier: int = 1
 var mounted: bool = false
+var _got_off: bool = false  # until Lumi has walked out of REACH
 var _saved: Dictionary = {}
 var _model: Node3D
 var _mesh: MeshInstance3D
@@ -78,6 +79,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _got_off and lumi and is_inside_tree() and global_position.distance_to(lumi.global_position) > REACH:
+		_got_off = false
 	_own_t -= delta
 	if _own_t <= 0.0:  # [v1yard] no vehicle at the start: the parked sled shows once it is bought
 		_own_t = 0.5
@@ -146,7 +149,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return  # a screen has the keys (the map leaves the game running): E there threw Lumi off the sled
 	if mounted:
 		dismount()
-	elif owned_tier() > 0 and not _calling and global_position.distance_to(lumi.global_position) < REACH and not _bale_first():
+	elif takes_e():
 		mount()
 	else:
 		return
@@ -181,11 +184,25 @@ func _unbury() -> void:
 
 ## Prompt for the HUD when Lumi is near the parked sled ("" otherwise).
 func prompt() -> String:
+	return tr("Ride the hover-sled") if takes_e() else ""
+
+
+## E belongs to the parked sled: the prompt and the key both ask here, so they can't disagree. Parked
+## by the rocket, E rode the sled while the screen offered the rocket's list, and nobody could fly.
+func takes_e() -> bool:
 	if lumi == null or mounted or _calling or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
-		return ""  # [v1yard] not there until it is bought
-	if _bale_first():
-		return ""  # [O081] Patch's "pick up" prompt has E
-	return tr("Ride the hover-sled")
+		return false  # [v1yard] not there until it is bought
+	return not _bale_first() and not _other_first()  # [O081] Patch's "pick up" prompt has E
+
+
+## A machine, the rocket or a build spot in reach. The nearer of the two has E, except right after
+## getting off: whoever rides up to the rocket wants the rocket. A few steps away the sled is back.
+func _other_first() -> bool:
+	var ia := lumi.world.get("interactables") as Interactables if lumi.world else null
+	var e := ia.nearest(lumi.global_position) if ia else {}
+	if e.is_empty() or bool(e.get("low", false)):
+		return false
+	return _got_off or (e["node"] as Node3D).global_position.distance_to(lumi.global_position) < global_position.distance_to(lumi.global_position)
 
 
 ## [O081] A bale Lumi pressed while riding keeps E once he is off: getting off to collect it
@@ -255,6 +272,7 @@ func dismount() -> void:
 	_model.rotation = Vector3.ZERO
 	lumi.global_position += step
 	mounted = false
+	_got_off = true
 	mounted_changed.emit(false)
 
 
