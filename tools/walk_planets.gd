@@ -374,15 +374,16 @@ static func _return_route(so: SliceOrbit) -> void:
 			_check(Economy.buy_upgrade("compartment_size") == 1, "paid for a larger chest with Glass")
 			chest = GameState.level_of("compartment_size")
 			glass = GameState.get_currency("cubes").to_float()
-			_stage_clean(so, 0.24)
+			var below := Homeward.leave_pct(1) - 0.01
+			_stage_clean(so, below)
 			surveyed = so.sites.sm.planet_counts().x
-			_check(SystemMap.launch_blocker(so.w, 2) != "", "24% of Ochre does not open Tidewell")
+			_check(SystemMap.launch_blocker(so.w, 2) != "", "%.0f%% of Ochre does not open Tidewell" % (below * 100.0))
 		else:
 			_check(WalkBases._staff(so) == ochre, "returning does not duplicate the Ochre arrival crew")
 			_check(GameState.level_of("compartment_size") == chest and GameState.get_currency("cubes").to_float() >= glass - 0.01, "Ochre's larger chest and remaining Glass survive")
 			_check(so.sites.sm.planet_counts().x >= surveyed, "Ochre's clean cells survived the trip")
-			_stage_clean(so, 0.25)
-			_check(SystemMap.launch_blocker(so.w, 2) == "" and Homeward.drive() == 5, "25% opens Tidewell with the existing drive")
+			_stage_clean(so, Homeward.leave_pct(1))
+			_check(SystemMap.launch_blocker(so.w, 2) == "" and Homeward.drive() == 5, "%.0f%% opens Tidewell with the existing drive" % (Homeward.leave_pct(1) * 100.0))
 	_skip_approach = false
 
 
@@ -420,8 +421,8 @@ static func _back_home(so: SliceOrbit, crew_home: int) -> void:
 
 # --- The whole system (--walk-planets-all) ----------------------------------------------------
 
-## On from Ochre through every planet, the way a player goes: Ochre at 25% opens Tidewell (the same
-## drive reaches it), Tidewell at 25% builds the Mk VI drive and opens Rime, Rime at 25% opens
+## On from Ochre through every planet, the way a player goes: Ochre at its gate opens Tidewell (the same
+## drive reaches it), Tidewell at its gate builds the Mk VI drive and opens Rime, Rime at its gate opens
 ## Anvil. Every landing is checked the same way; on Anvil the Homeward drive stays shut while the
 ## other planets are only a quarter clean (the real ending wants all five clean).
 static func _tour(tree: SceneTree) -> void:

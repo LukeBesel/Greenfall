@@ -739,6 +739,9 @@ func _move(delta: float) -> void:
 		var cell_s: float = stat("boost_seconds")
 		if not is_equal_approx(sphere_motor.speed_mult, 1.0):
 			cell_s *= float(BoostCharge.cfg().get("sled_mult", 2.0))
+		# Frost or heat has stopped the booster (systems/thermal_control.gd): a held key runs nothing,
+		# so it costs no charge and the charge refills meanwhile.
+		boost = boost and thermal.reset_left <= 0.0
 		boost = boost_charge.tick(delta, boost and wish.length_squared() > 0.01, cell_s) and boost
 		if not cine_hold and input.get("enabled") != false:
 			var pushing := boost and wish.length_squared() > 0.01
@@ -1530,11 +1533,16 @@ func _at_controls() -> bool:
 	return _at_bay_controls() or Bellford.at_repair_controls(self) or Outposts.at_repair_controls(self) or _at_build_spot()
 
 
-## A marked build spot (a far base's Workbench, Locker, Bot Bay, the first rocket) that can be paid
-## for now. From its rim a bale can still be handled, as at the outposts.
+## A marked build spot (the trash bin, a far base's Workbench, Locker, Bot Bay, the first rocket, a
+## later planet's landing workbench) that can be paid for now: wherever its prompt shows, E builds.
 func _at_build_spot() -> bool:
 	var ia := world.get("interactables") as Interactables if world else null
-	return ia != null and ia.at_build(global_position, up(), PICKUP_RANGE - 0.25)
+	if ia == null:
+		return false
+	if ia.at_build(global_position, up()):
+		return true
+	var so := world.get("orbit") as SliceOrbit
+	return so != null and so.at_bench_spot() and ia.nearest(global_position).is_empty()
 
 
 ## Input and Juno share one choice, including when a bale is under the bench.
@@ -1543,6 +1551,8 @@ func pickup_target() -> JunkCube:
 		return null
 	if _cubing > 0.0:
 		# Only the bale that just came out may interrupt the closing hatch.
+		if _at_build_spot():
+			return null
 		if _cube_spawned and is_instance_valid(_ejected_bale) and _pickup_score(_ejected_bale) < PICKUP_RANGE and not _bench_first(_ejected_bale):
 			return _ejected_bale
 		return null
@@ -1563,6 +1573,8 @@ func _handle_interact() -> void:
 			var fresh := pickup_target()
 			if fresh:
 				pick_up(fresh)
+			elif _at_build_spot():
+				world.try_interact(self)
 		return
 	if input.interact_pressed():
 		# [v9a] The same order as the prompt (_update_hints): a bale in reach first.
@@ -1947,7 +1959,7 @@ func _update_hints(delta: float) -> void:
 			look = world.field.piece_pos[_look_pid]
 	if world and world.has_method("interact_prompt") and prompt == "":
 		prompt = world.interact_prompt(self)
-	if _cubing > 0.0 and near_cube == null:
+	if _cubing > 0.0 and near_cube == null and not _at_build_spot():
 		prompt = ""
 	model.look_toward(look)
 	_update_aim(delta)

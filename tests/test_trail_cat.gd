@@ -148,6 +148,7 @@ func test_perks_follow_equipment_and_looks_only() -> void:
 	assert_eq(Economy.stat("move_speed"),start)
 	Cat.select(8)
 	assert_almost_eq(Economy.stat("move_speed"),start*1.03,0.00001)
+	GameState.flags["tier_scoopie"] = 1  # a Mk I is too rusty to paint: its design and the bonus wait
 	var speed := Economy.robot_stat("scoopie","speed")
 	var other := Economy.robot_stat("haulbug","speed")
 	GameState.flags["robot_designs"] = {"scoopie":{"theme":"aurora"}}

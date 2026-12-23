@@ -8,6 +8,7 @@ extends Node
 const SEEN_M: float = 60.0        # a thing 1 m across is drawn this far (about 8 pixels at 720p)
 const LEAST_M: float = 45.0
 const SHADOW_FROM_M: float = 0.9  # smaller things cast no shadow
+const SHADOW_STRAY_M: float = 0.035  # a dot of the sun's shadow on Low is about that wide (35 m, 2048 dots)
 const PER_FRAME: int = 60
 const LOOK_S: float = 1.0
 const PIXEL_M: float = 400.0      # a part of an animal or robot 1 m across is a pixel or so this far off
@@ -191,6 +192,7 @@ static func join_shadow(g: MeshInstance3D) -> bool:
 	arrays[Mesh.ARRAY_INDEX] = order
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	AutoLod.later(mesh, [arrays], SHADOW_STRAY_M)
 	var twin := MeshInstance3D.new()
 	twin.name = TWIN
 	twin.mesh = mesh

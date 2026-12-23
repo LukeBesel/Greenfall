@@ -49,7 +49,9 @@ static func rounded_box(size: Vector3, radius: float, seg: int = 4, color: Color
 ## Colors overwrite per part so the result has consistent vertex colors.
 static func merge(parts: Array) -> ArrayMesh:
 	var out := ArrayMesh.new()
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, merged_arrays(parts))
+	var arrays: Array = merged_arrays(parts)
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	AutoLod.later(out, [arrays])
 	return out
 
 

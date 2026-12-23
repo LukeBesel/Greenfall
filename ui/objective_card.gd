@@ -402,6 +402,7 @@ const TITLE_LINES: int = 2
 
 
 func set_title(t: String) -> void:
+	t = t.replace("Mk ", "Mk\u00a0")  # "Mk V" never breaks over two lines
 	if t != _title.text:
 		_title.text = t
 		_fit_key = ""

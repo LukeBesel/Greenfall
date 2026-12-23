@@ -66,6 +66,7 @@ func outfit(category: String, id: String, caption: String, blocked: bool) -> voi
 
 func _setup() -> void:
 	flat = true
+	set_meta("own_focus_ring", true)  # the frame of the row previewed (_draw), which the focus moves
 	custom_minimum_size = Vector2(183,152)
 	mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	for mode in ["normal","hover","pressed","focus","disabled","hover_pressed"]:
