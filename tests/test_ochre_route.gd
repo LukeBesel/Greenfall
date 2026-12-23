@@ -374,3 +374,19 @@ func _far_texts() -> Array:
 		if e is Dictionary and str((e as Dictionary).get("id", "")) in ["truck_stop", "slag_dunes", "glass_flats"]:
 			out.append(e)
 	return out
+
+
+func test_a_find_at_another_base_is_known_by_its_base() -> void:
+	var kept: Array = Treasures.found_ids().duplicate()
+	var orbit: Dictionary = GameState.orbit.duplicate(true)
+	GameState.flags["treasures"] = []
+	assert_eq(PlanetSteps.find_site("treasures_found"), 0, "the lunch tin, at home")
+	GameState.flags["treasures"] = ["lunch_tin"]
+	GameState.orbit["hub_plan"] = {}
+	assert_eq(PlanetSteps.find_site("treasures_found"), -1, "no word of a base Lumi has not been to")
+	GameState.orbit["hub_plan"] = {"1": {"seen": true}}
+	assert_eq(PlanetSteps.find_site("treasures_found"), 1, "the shift tally, at the Fallen Wheel")
+	assert_eq(str(HubPlan.entry("ochre", 1)["name"]), "The Fallen Wheel")
+	assert_eq(str(HubPlan.entry("ochre", 2)["name"]), "Spring Terraces")
+	GameState.flags["treasures"] = kept
+	GameState.orbit = orbit

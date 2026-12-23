@@ -2843,6 +2843,8 @@ func step_target(def: Dictionary) -> Dictionary:
 				out = {"to": "place" if wp is Vector3 else "hex", "pos": wp, "row": []}
 			elif key in ["treasures_found", "cds_found"] and PlanetSteps.finds_here(key) >= 0:  # [tw-finds]
 				var find: Variant = PlanetSteps.find_spot(world, key)
+				if find == null:
+					find = _find_rocket(key)
 				out = {"to": "place", "pos": find, "row": []} if find is Vector3 else {"to": "", "pos": null, "row": []}
 			# [v2guide] #37: no beam on parts (they turn up in the junk)
 			else:
@@ -3172,6 +3174,17 @@ func _shard_rocket() -> Variant:
 	if sites and sites.purpose and sites.rocket_site() == sites.purpose.site:
 		return away_rocket()
 	return null
+
+
+## The rocket, for a find the card asks for that lies at another base than this one, else null.
+func _find_rocket(key: String) -> Variant:
+	var sites := OrbitSites.of(world)
+	if sites == null or sites.purpose == null or sites.rocket_spot == null or not sites.rocket_spot.visible:
+		return null
+	var site := PlanetSteps.find_site(key)
+	if site < 0 or site == sites.purpose.site or sites.rocket_site() != sites.purpose.site or OrbitSites.grounded():
+		return null
+	return sites.rocket_spot.global_position
 
 
 func _bench_pos() -> Variant:
