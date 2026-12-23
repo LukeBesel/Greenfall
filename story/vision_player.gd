@@ -108,6 +108,7 @@ func _ready() -> void:
 	prompt.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(prompt)
 	_hint = prompt
+	CloseButton.add(self, tr("Skip"), close)
 	StorySfx.ensure()
 	StorySfx.prewarm_vision(str(_def.get("scene", "")))
 	Audio.hush_music("vision")

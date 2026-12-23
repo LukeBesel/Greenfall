@@ -46,6 +46,7 @@ func _ready() -> void:
 	vb.add_child(_body)
 	var hint := PromptLabel.new(tr("{interact}  [k]/ Esc  [/k]close"), 13, Color(0.4, 0.38, 0.35))  # [deck]
 	vb.add_child(hint)
+	CloseButton.add(_root, tr("Close"), close_doc, true)
 	_root.resized.connect(_fit)
 	_root.visible = false
 

@@ -154,7 +154,7 @@ func _input(event: InputEvent) -> void:
 			return
 		if mb.button_index != MOUSE_BUTTON_WHEEL_UP and mb.button_index != MOUSE_BUTTON_WHEEL_DOWN:
 			return
-		if not _can_take_input():
+		if Settings.mouse_only or not _can_take_input():  # there the wheel hops and opens the bar, which has the tools
 			return
 		cycle(1 if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1)
 		get_viewport().set_input_as_handled()

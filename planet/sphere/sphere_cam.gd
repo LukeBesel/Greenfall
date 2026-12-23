@@ -268,6 +268,8 @@ func _notification(what: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled or target is ChaseFocus:
 		return
+	if view == "follow" and _wheel(event) and bool(_setting("mouse_only", false)):
+		return  # the wheel hops and opens the bar there (ui/mouse_bar.gd), which has the zoom
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var m: InputEventMouseMotion = event
 		var inv: float = -1.0 if _setting("invert_y", false) else 1.0
@@ -293,6 +295,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			command_height = minf(max_command, command_height * 1.18)
 		else:
 			distance = minf(max_distance, distance * 1.13)
+
+
+static func _wheel(event: InputEvent) -> bool:
+	return event is InputEventPanGesture or (event is InputEventMouseButton \
+		and (event as InputEventMouseButton).button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN])
 
 
 ## Camera distance (Command view: height) times f, inside the limits.

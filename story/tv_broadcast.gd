@@ -117,6 +117,7 @@ func _build_overlay(tex: Texture2D) -> void:
 	vb.add_child(_caption)
 	var hint := PromptLabel.new(tr("{interact}  [k]/ Esc  [/k]turn it off"), 13, Color(0.6, 0.58, 0.52))
 	vb.add_child(hint)
+	CloseButton.add(_layer, tr("Close"), close)
 
 
 func _update_caption() -> void:
