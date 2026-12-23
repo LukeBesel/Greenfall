@@ -396,15 +396,24 @@ func _exit_tree() -> void:
 	finish_write()
 
 
+## Leaving for another program says so twice, for the window and for the game. The second save wrote the
+## same moment again: twice the wait on a late save, and the copy kept as .bak was no older than the save.
+var _saved_away: bool = false
+
+
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_WM_CLOSE_REQUEST:
 			save_game()
 			# The engine quits right after this notification, unless it is told not to.
 			get_tree().auto_accept_quit = not _hold_quit()
-		NOTIFICATION_APPLICATION_PAUSED, \
-		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT:
+		NOTIFICATION_APPLICATION_PAUSED:
 			save_game()
+		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT:
+			if not _saved_away:
+				_saved_away = save_game()
+		NOTIFICATION_WM_WINDOW_FOCUS_IN, NOTIFICATION_APPLICATION_FOCUS_IN:
+			_saved_away = false
 
 
 var _quit_box: ChoiceBox
