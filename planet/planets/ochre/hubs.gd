@@ -513,6 +513,297 @@ static func _smooth(pts: PackedVector2Array, passes: int = 2) -> PackedVector2Ar
 	return out
 
 
+# --- Old Haul Depot ---------------------------------------------------------------------------------------
+
+## The rail spur's line (site-local): north-south, east of the silo, clear of the gallery's legs.
+const SPUR_X: float = 24.7
+const SPUR_Z0: float = -39.0
+const SPUR_Z1: float = -5.5
+const GAUGE: float = 1.5
+const TIMBER: String = "paint:#4d3a2b"
+
+
+## What makes the home base a haul depot and not just a yard with a silo (all scenery, all outside
+## the start yard's |x|, |z| < 11 m, none of it on a build spot or in the lane north):
+##   - the gate on the haul road north of the pad: two lattice posts and the depot's name board;
+##   - a rail spur past the silo with two ore carts, and the loading conveyor from the silo's
+##     hopper out over the track;
+##   - the frame of the depot's shed north-east of the yard, by the spots the player's own
+##     buildings take, with stacked sleepers and drums under it.
+## Ruined: the name board hangs by one end, the conveyor's head is down on the track, a cart lies
+## off the rails with its ore spilled, the shed is bare ribs. Woken: board up and lit, conveyor
+## and carts in line, half the shed's roof sheeted, a lamp under it.
+static func depot_works(site: Node3D, b: KitMesh.Builder, stage: int) -> void:
+	_depot_gate(site, b, stage)
+	_depot_spur(site, b, stage)
+	_depot_conveyor(b, stage)
+	_depot_shed(site, b, stage)
+
+
+static func _depot_gate(site: Node3D, b: KitMesh.Builder, stage: int) -> void:
+	var ruined: bool = stage <= 1
+	var gz: float = -15.6
+	var half: float = 5.6
+	var h: float = 7.4
+	for sx: float in [-1.0, 1.0]:
+		var lean := Vector3(0, 0, -3.0 if ruined and sx > 0.0 else 0.0)
+		var pt: Transform3D = KitMesh.xf(Vector3(sx * half, 0, gz), lean)
+		b.box("concrete", Vector3(2.0, 0.7, 2.0), KitMesh.xf(Vector3(sx * half, 0.3, gz)), 0.08)
+		OchreLandmarks.lattice(b, pt * KitMesh.xf(Vector3(0, 0.6, 0)), h - 0.6, 0.62, 0.45, 5, "paint:pole", "paint:accent" if not ruined else "rusty", 0.08)
+		b.box("dark_steel", Vector3(1.3, 0.16, 1.3), pt * KitMesh.xf(Vector3(0, h + 0.05, 0)), 0.03)
+		# A boom barrier on each post, swung open along the road.
+		b.box("hazard", Vector3(0.16, 0.16, 4.4), pt * KitMesh.xf(Vector3(-sx * 0.9, 1.25, -2.0), Vector3(-4.0 if ruined else 0.0, 12.0 * sx, 0)), 0.03)
+		b.box("dark_steel", Vector3(0.3, 1.3, 0.3), pt * KitMesh.xf(Vector3(-sx * 0.9, 0.65, 0.0)), 0.04)
+		for k: int in 2:
+			b.cyl("hazard", 0.16, 0.9, KitMesh.xf(Vector3(sx * (half + 2.2 + k * 1.6), 0, gz + 0.4 + k * 0.5), Vector3(0, 0, 8.0 * sx if ruined and k == 1 else 0.0)), 0.03, 8)
+		OchreSites._avoid.append([Vector2(sx * half, gz), 3.5])
+	# The beam and the name board (a truss between the post heads, the board hung under it).
+	var drop: Transform3D = KitMesh.xf(Vector3(-half, h - 0.2, gz), Vector3(0, 0, -24.0)) if ruined else KitMesh.xf(Vector3(-half, h - 0.2, gz))
+	for dy: float in [0.0, 0.9]:
+		if ruined and dy > 0.1:
+			continue
+		b.rod("paint:pole", Vector3(-half, h - 0.2 + dy, gz), Vector3(half, h - 0.2 + dy, gz), 0.09, 8)
+	if not ruined:
+		for k: int in 8:
+			var x0: float = -half + k * half * 0.25
+			b.rod("paint:pole", Vector3(x0, h - 0.2 + (0.9 if k % 2 == 0 else 0.0), gz), Vector3(x0 + half * 0.25, h - 0.2 + (0.0 if k % 2 == 0 else 0.9), gz), 0.045, 6)
+	var bw: float = half * 2.0 - 1.6
+	var board: Transform3D = drop * KitMesh.xf(Vector3(half, -1.15, 0))
+	b.box("paint:accent" if not ruined else "rusty", Vector3(bw + 0.24, 1.74, 0.16), board, 0.05)
+	b.box("paint:main", Vector3(bw, 1.5, 0.22), board, 0.04)
+	for sx: float in [-1.0, 1.0]:
+		b.rod("dark_steel", board * Vector3(sx * (bw * 0.5 - 0.5), 0.8, 0), board * Vector3(sx * (bw * 0.5 - 0.5), 1.2, 0), 0.04, 6)
+		for sy: float in [-0.6, 0.6]:
+			b.add("dark_steel", KitMesh.bolt(0.06, 0.05), board * KitMesh.xf(Vector3(sx * (bw * 0.5 - 0.22), sy, 0.11), Vector3(90, 0, 0)))
+	var title: String = TranslationServer.translate(str(HubPlan.entry("ochre", 0).get("name", "Old Haul Depot"))).to_upper()
+	var ink := Color(0.33, 0.1, 0.07) if not ruined else Color(0.34, 0.24, 0.19)
+	var th: float = minf(0.98, bw / maxf(title.length(), 8.0) * 1.55)
+	OchreLandmarks.marking(site, title, board * Transform3D(Basis(), Vector3(0, -0.04, 0.12)), th, ink, 420.0)
+	OchreLandmarks.marking(site, title, board * Transform3D(Basis(Vector3.UP, PI), Vector3(0, -0.04, -0.12)), th, ink, 420.0)
+	if not ruined:
+		for sx: float in [-0.5, 0.5]:
+			b.box("dark_steel", Vector3(0.5, 0.14, 0.4), KitMesh.xf(Vector3(sx * bw * 0.6, h - 0.5, gz + 0.5)), 0.03)
+			b.box("trim:warm", Vector3(0.4, 0.04, 0.3), KitMesh.xf(Vector3(sx * bw * 0.6, h - 0.59, gz + 0.5)), 0.01)
+		b.lights.append({"pos": Vector3(0, h - 1.4, gz + 2.2), "color": KitMat.GLOW["warm"], "range": 13.0, "energy": 1.6})
+
+
+static func _depot_spur(site: Node3D, b: KitMesh.Builder, stage: int) -> void:
+	var ruined: bool = stage <= 1
+	var st: String = OchreSites.kit_state(stage)
+	# The bed: a strip of ballast lying on the sand.
+	var mid := Vector3(SPUR_X, 0, (SPUR_Z0 + SPUR_Z1) * 0.5)
+	OchreSites.apron(site, Transform3D(Basis(), mid), Vector2(1.9, (SPUR_Z1 - SPUR_Z0) * 0.5 + 0.6), 1.9, OchreSites.mat("ballast"))
+	# Sleepers and rails follow the ground; too low to be a wall, so they do not collide.
+	var r := KitMesh.Builder.new(4170 + stage, OchreSites.KIT_PALETTE, st)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4171
+	var z: float = SPUR_Z0
+	while z <= SPUR_Z1:
+		var gone: bool = ruined and rng.randf() < 0.12
+		var skew: float = rng.randf_range(-9.0, 9.0) if ruined and rng.randf() < 0.3 else rng.randf_range(-1.0, 1.0)
+		if not gone:
+			r.box(TIMBER, Vector3(2.4, 0.16, 0.26), KitMesh.xf(Vector3(SPUR_X, OchreSites.ground_y(SPUR_X, z) + 0.1, z), Vector3(0, skew, 0)), 0.03)
+		z += 0.78
+	for sx: float in [-1.0, 1.0]:
+		var x: float = SPUR_X + sx * GAUGE * 0.5
+		var z0: float = SPUR_Z0
+		while z0 < SPUR_Z1 - 0.01:
+			var z1: float = minf(z0 + 2.6, SPUR_Z1)
+			var p0 := Vector3(x, OchreSites.ground_y(x, z0) + 0.26, z0)
+			var p1 := Vector3(x, OchreSites.ground_y(x, z1) + 0.26, z1)
+			r.rod("dark_steel", p0, p1, 0.075, 5)
+			z0 = z1
+	OchreLandmarks.commit(site, r, stage, "DepotRail", {}, false)
+	# The buffer stop at the yard end.
+	var by: float = OchreSites.ground_y(SPUR_X, SPUR_Z1 + 0.6)
+	for sx: float in [-1.0, 1.0]:
+		b.box("dark_steel", Vector3(0.24, 1.3, 0.24), KitMesh.xf(Vector3(SPUR_X + sx * GAUGE * 0.5, by + 0.65, SPUR_Z1 + 0.5)), 0.03)
+		b.rod("dark_steel", Vector3(SPUR_X + sx * GAUGE * 0.5, by + 1.2, SPUR_Z1 + 0.5), Vector3(SPUR_X + sx * GAUGE * 0.5, by + 0.1, SPUR_Z1 + 2.0), 0.07, 6)
+	b.box("hazard", Vector3(2.5, 0.42, 0.3), KitMesh.xf(Vector3(SPUR_X, by + 1.05, SPUR_Z1 + 0.4), Vector3(0, 0, 5.0 if ruined else 0.0)), 0.04)
+	# Spare sleepers stacked by the buffer, criss-cross.
+	_sleeper_stack(b, Vector3(SPUR_X + 4.1, OchreSites.ground_y(SPUR_X + 4.1, -9.0), -9.0), 20.0, 4, ruined)
+	# The carts: one under the loading chute, one coupled behind it. Ruined, the second lies on
+	# its side east of the track, its load spilled.
+	var ore := OchreProps.Batch.new()
+	_ore_cart(b, ore, Transform3D(Basis(), Vector3(SPUR_X, OchreSites.ground_y(SPUR_X, -16.7) + 0.34, -16.7)), true)
+	if ruined:
+		var off := Vector3(SPUR_X + 3.6, 0, -11.6)
+		_ore_cart(b, ore, Transform3D(Basis(Vector3.UP, 0.5) * Basis(Vector3.BACK, deg_to_rad(-96.0)), off + Vector3(0, OchreSites.ground_y(off.x, off.z) + 1.0, 0)), false)
+		for k: int in 6:
+			var sp: Vector3 = off + Vector3(1.4 + (k % 3) * 0.9, 0, -1.2 + k * 0.55)
+			ore.add(OchreProps.boulder(3 + k % 4), Transform3D(Basis(Vector3.UP, k * 1.3) * Basis.from_scale(Vector3.ONE * (0.5 - 0.05 * (k % 3))), Vector3(sp.x, OchreSites.ground_y(sp.x, sp.z) + 0.1, sp.z)), rock_mat(), STRATA[k % 3].darkened(0.25))
+	else:
+		_ore_cart(b, ore, Transform3D(Basis(), Vector3(SPUR_X, OchreSites.ground_y(SPUR_X, -12.9) + 0.34, -12.9)), false)
+		b.rod("dark_steel", Vector3(SPUR_X, OchreSites.ground_y(SPUR_X, -15.1) + 0.9, -15.1), Vector3(SPUR_X, OchreSites.ground_y(SPUR_X, -14.5) + 0.9, -14.5), 0.06, 6)
+	for mi: MeshInstance3D in ore.flush(site, true, 500.0):
+		mi.set_meta("no_collide", true)
+	var zz: float = SPUR_Z0
+	while zz <= SPUR_Z1 + 2.0:
+		OchreSites._avoid.append([Vector2(SPUR_X, zz), 4.2])
+		zz += 4.0
+
+
+## A side-tipping ore cart at `t` (origin on the rail head between the wheels, length along Z).
+static func _ore_cart(b: KitMesh.Builder, ore: OchreProps.Batch, t: Transform3D, loaded: bool) -> void:
+	b.box("dark_steel", Vector3(1.3, 0.2, 3.0), t * KitMesh.xf(Vector3(0, 0.5, 0)), 0.03)
+	for sz: float in [-0.95, 0.95]:
+		b.cyl("dark_steel", 0.07, 1.8, t * KitMesh.xf(Vector3(0.9, 0.3, sz), Vector3(0, 0, 90)), 0.01, 6)
+		for sx: float in [-1.0, 1.0]:
+			b.cyl("steel", 0.3, 0.14, t * KitMesh.xf(Vector3(sx * GAUGE * 0.5 + 0.07, 0.3, sz), Vector3(0, 0, 90)), 0.03, 12)
+		b.box("dark_steel", Vector3(0.14, 0.9, 0.14), t * KitMesh.xf(Vector3(0, 1.0, sz * 1.5)), 0.02)
+		b.box("dark_steel", Vector3(0.34, 0.2, 0.3), t * KitMesh.xf(Vector3(0, 0.62, sz * 1.72)), 0.03)
+	# The tub: a V of two plates, end plates, a rim.
+	for sx: float in [-1.0, 1.0]:
+		b.box("paint:rail", Vector3(0.09, 1.34, 2.5), t * KitMesh.xf(Vector3(sx * 0.6, 1.36, 0), Vector3(0, 0, -sx * 24.0)), 0.02)
+		b.box("dark_steel", Vector3(0.12, 0.12, 2.62), t * KitMesh.xf(Vector3(sx * 0.87, 1.98, 0)), 0.02)
+		for k: int in 3:
+			b.box("dark_steel", Vector3(0.07, 1.2, 0.09), t * KitMesh.xf(Vector3(sx * 0.66, 1.36, -0.9 + k * 0.9), Vector3(0, 0, -sx * 24.0)), 0.01)
+	for sz: float in [-1.0, 1.0]:
+		b.box("paint:rail", Vector3(1.72, 1.24, 0.09), t * KitMesh.xf(Vector3(0, 1.4, sz * 1.27)), 0.02)
+	b.box("paint:rail", Vector3(0.7, 0.09, 2.5), t * KitMesh.xf(Vector3(0, 0.76, 0)), 0.02)
+	if loaded:
+		for k: int in 5:
+			var s: float = [0.62, 0.5, 0.56, 0.44, 0.5][k]
+			ore.add(OchreProps.boulder(2 + k), t * Transform3D(Basis(Vector3.UP, k * 1.7) * Basis.from_scale(Vector3(s, s * 0.8, s)), Vector3([0.0, -0.3, 0.25, 0.1, -0.15][k], 1.72 + [0.18, 0.0, 0.05, 0.12, 0.0][k], -0.9 + k * 0.45)), rock_mat(), STRATA[k % 3].darkened(0.22))
+
+
+## A criss-cross stack of spare sleepers at `at` (its bottom middle).
+static func _sleeper_stack(b: KitMesh.Builder, at: Vector3, yaw_deg: float, layers: int, ruined: bool) -> void:
+	for l: int in layers:
+		var along: bool = l % 2 == 0
+		for k: int in 4:
+			if ruined and l == layers - 1 and k > 1:
+				continue
+			var off: float = -0.9 + k * 0.6
+			var t: Transform3D = KitMesh.xf(at, Vector3(0, yaw_deg, 0)) * KitMesh.xf(Vector3(off if along else 0.0, 0.11 + l * 0.2, 0.0 if along else off), Vector3(0, 0.0 if along else 90.0, 0))
+			b.box(TIMBER, Vector3(0.26, 0.18, 2.4), t, 0.03)
+	if ruined:
+		b.box(TIMBER, Vector3(0.26, 0.18, 2.4), KitMesh.xf(at + Vector3(1.9, 0.12, 0.5), Vector3(4.0, yaw_deg + 55.0, 0)), 0.03)
+		b.box(TIMBER, Vector3(0.26, 0.18, 2.4), KitMesh.xf(at + Vector3(1.5, 0.3, -0.9), Vector3(14.0, yaw_deg + 20.0, 0)), 0.03)
+
+
+## The loading conveyor: from a feeder gate under the silo's hopper, between the frame's legs
+## and out east over the track, on a trestle, to a chute above the cart. Ruined: the head end
+## has dropped onto the track and the trestle has folded.
+static func _depot_conveyor(b: KitMesh.Builder, stage: int) -> void:
+	var ruined: bool = stage <= 1
+	var silo := Vector3(17.0, 0, -18.0)
+	var cz: float = -16.7
+	var tail := Vector3(18.0, 3.05, cz)
+	var head := Vector3(SPUR_X - 0.5, 4.3, cz) if not ruined else Vector3(SPUR_X - 1.1, 1.75, cz + 0.5)
+	# Feeder gate under the cone and the cross chute onto the belt's tail.
+	b.box("paint:accent" if not ruined else "rusty", Vector3(1.7, 0.8, 1.7), KitMesh.xf(silo + Vector3(0, 2.9, 0)), 0.06)
+	b.box("dark_steel", Vector3(1.0, 0.5, 1.6), KitMesh.xf(Vector3(17.6, 2.75, -17.3), Vector3(-22.0, 30.0, 0)), 0.04)
+	b.cyl("dark_steel", 0.07, 1.6, KitMesh.xf(silo + Vector3(1.4, 2.9, 0.0), Vector3(0, 0, 90)), 0.01, 6)
+	b.cyl("hazard", 0.3, 0.1, KitMesh.xf(silo + Vector3(1.75, 2.9, 0.0), Vector3(0, 0, 90)), 0.02, 10)
+	# The belt on its two stringers, idlers under it.
+	var d: Vector3 = head - tail
+	var side := Vector3(0, 0, 0.55)
+	for sgn: float in [-1.0, 1.0]:
+		b.rod("paint:accent" if not ruined else "rusty", tail + side * sgn, head + side * sgn, 0.09, 6)
+		b.rod("dark_steel", tail + side * sgn + Vector3(0, 0.5, 0), head + side * sgn + Vector3(0, 0.5, 0), 0.035, 5)
+	var n: int = 6
+	for k: int in n + 1:
+		var p: Vector3 = tail + d * (float(k) / n)
+		b.cyl("dark_steel", 0.09, 1.2, KitMesh.xf(p + Vector3(0, 0.02, 0.6), Vector3(-90, 0, 0)), 0.01, 6)
+		for sgn: float in [-1.0, 1.0]:
+			b.rod("dark_steel", p + side * sgn, p + side * sgn + Vector3(0, 0.5, 0), 0.03, 4)
+	var belt: Transform3D = KitMesh.look_y(tail + Vector3(0, 0.16, 0), d)
+	b.box("rubber", Vector3(0.86, d.length() * (0.96 if not ruined else 0.6), 0.05), belt * KitMesh.xf(Vector3(0, d.length() * (0.5 if not ruined else 0.32), 0)), 0.01)
+	b.cyl("dark_steel", 0.24, 1.0, KitMesh.xf(head + Vector3(0, 0.1, 0.5), Vector3(-90, 0, 0)), 0.03, 10)
+	b.cyl("dark_steel", 0.2, 1.0, KitMesh.xf(tail + Vector3(0, 0.1, 0.5), Vector3(-90, 0, 0)), 0.03, 10)
+	# Head: drive box and the chute down to the cart.
+	b.box("paint:main", Vector3(0.7, 0.6, 0.5), KitMesh.xf(head + Vector3(-0.2, 0.25, -0.85)), 0.05)
+	if not ruined:
+		b.box("paint:accent", Vector3(0.9, 1.3, 1.0), KitMesh.xf(head + Vector3(0.55, -0.55, 0), Vector3(0, 0, 14.0)), 0.05)
+		b.box("dark_steel", Vector3(0.7, 0.5, 0.8), KitMesh.xf(head + Vector3(0.5, -1.35, 0)), 0.04)
+		# The trestle: an A each side, tied.
+		var tx: float = lerpf(tail.x, head.x, 0.62)
+		var ty: float = lerpf(tail.y, head.y, 0.62)
+		for sgn: float in [-1.0, 1.0]:
+			b.rod("paint:pole", Vector3(tx, ty, cz + sgn * 0.55), Vector3(tx - 0.7, 0.3, cz + sgn * 1.25), 0.07, 6)
+			b.rod("paint:pole", Vector3(tx, ty, cz + sgn * 0.55), Vector3(tx + 0.7, 0.3, cz + sgn * 1.25), 0.07, 6)
+			b.box("concrete", Vector3(2.0, 0.4, 0.6), KitMesh.xf(Vector3(tx, 0.15, cz + sgn * 1.25)), 0.05)
+		b.rod("paint:pole", Vector3(tx - 0.45, 1.6, cz - 1.0), Vector3(tx + 0.45, 1.6, cz + 1.0), 0.04, 5)
+	else:
+		b.box("rusty", Vector3(0.9, 1.3, 1.0), KitMesh.xf(Vector3(SPUR_X - 2.6, 0.5, cz + 2.2), Vector3(74.0, 40.0, 10.0)), 0.05)
+		for sgn: float in [-1.0, 1.0]:
+			b.rod("rusty", Vector3(21.6, 0.3, cz + sgn * 1.1), Vector3(22.6 + sgn * 0.8, 1.9, cz + sgn * 0.3 + 0.6), 0.07, 6)
+			b.box("concrete", Vector3(2.0, 0.4, 0.6), KitMesh.xf(Vector3(21.9, 0.15, cz + sgn * 1.25)), 0.05)
+
+
+## The depot's shed, north-east of the yard: six posts on blocks, three trusses, purlins, tin on
+## part of the roof; a concrete floor, spare sleepers and drums under it.
+static func _depot_shed(site: Node3D, b: KitMesh.Builder, stage: int) -> void:
+	var ruined: bool = stage <= 1
+	var st: String = OchreSites.kit_state(stage)
+	var xs: Array = [12.7, 17.3, 21.9]
+	var z0: float = -10.6
+	var z1: float = -3.6
+	var eave: float = 5.0
+	var ridge: float = 6.5
+	var zm: float = (z0 + z1) * 0.5
+	# Its floor east of the yard's own plates (they end at x = 15).
+	OchreSites.apron(site, Transform3D(Basis(), Vector3(19.0, 0, zm)), Vector2(3.8, 4.2), 1.9, OchreSites.mat("apron"))
+	for i: int in 3:
+		var x: float = xs[i]
+		var bent: bool = ruined and i == 2
+		for z: float in [z0, z1]:
+			b.box("concrete", Vector3(0.9, 0.6, 0.9), KitMesh.xf(Vector3(x, 0.25, z)), 0.06)
+			b.box("paint:pole", Vector3(0.3, eave - 0.5, 0.3), KitMesh.xf(Vector3(x, 0.5 + (eave - 0.5) * 0.5, z), Vector3(0, 0, -4.0 if bent else 0.0)), 0.03)
+		var sag: float = -0.5 if bent else 0.0
+		b.rod("paint:pole", Vector3(x, eave, z0), Vector3(x, ridge + sag, zm), 0.1, 6)
+		b.rod("paint:pole", Vector3(x, eave, z1), Vector3(x, ridge + sag, zm), 0.1, 6)
+		b.rod("paint:pole", Vector3(x, eave, z0), Vector3(x, eave, z1), 0.07, 6)
+		b.rod("dark_steel", Vector3(x, eave, zm), Vector3(x, ridge + sag, zm), 0.05, 5)
+		b.rod("dark_steel", Vector3(x, eave, zm), Vector3(x, eave + (ridge - eave) * 0.5, lerpf(z0, zm, 0.5)), 0.04, 5)
+		b.rod("dark_steel", Vector3(x, eave, zm), Vector3(x, eave + (ridge - eave) * 0.5, lerpf(z1, zm, 0.5)), 0.04, 5)
+		for z: float in [z0, z1]:  # knee braces
+			var zin: float = 1.0 if z < zm else -1.0
+			b.rod("dark_steel", Vector3(x, eave - 1.1, z), Vector3(x, eave, z + zin * 1.1), 0.045, 5)
+	# Purlins and eave beams along the shed, wind braces in the end bay.
+	var xa: float = float(xs[0]) - 0.5
+	var xb: float = float(xs[2]) + 0.5
+	for k: int in 4:
+		var u: float = k / 3.0
+		for sgn: float in [-1.0, 1.0]:
+			var zp: float = lerpf(z0 if sgn < 0.0 else z1, zm, u)
+			b.rod("dark_steel", Vector3(xa, lerpf(eave, ridge, u) + 0.1, zp), Vector3(xb, lerpf(eave, ridge, u) + 0.1 - (0.35 if ruined and k > 0 else 0.0), zp), 0.055, 5)
+	for z: float in [z0, z1]:
+		b.rod("dark_steel", Vector3(xs[0], 0.8, z), Vector3(xs[1], eave - 0.2, z), 0.035, 5)
+		b.rod("dark_steel", Vector3(xs[1], 0.8, z), Vector3(xs[0], eave - 0.2, z), 0.035, 5)
+	# Tin: the north slope sheeted (a few sheets left while ruined), the south slope open.
+	var slope: float = rad_to_deg(atan2(ridge - eave, zm - z0))
+	var run: float = Vector2(zm - z0, ridge - eave).length()
+	var sheets: int = 8
+	var sw: float = (xb - xa) / sheets
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4190
+	for k: int in sheets:
+		if ruined and not k in [0, 1, 4]:
+			continue
+		var slip: float = rng.randf_range(0.0, 0.5) if ruined else 0.0
+		var roof: Transform3D = KitMesh.xf(Vector3(xa + (k + 0.5) * sw, (eave + ridge) * 0.5 + 0.22 - slip * 0.3, (z0 + zm) * 0.5 - slip), Vector3(-slope + (rng.randf_range(-5.0, 5.0) if ruined else 0.0), 0, rng.randf_range(-3.0, 3.0) if ruined else 0.0))
+		b.box("paint:accent" if not ruined else "rusty", Vector3(sw - 0.04, 0.06, run + 0.5), roof, 0.015)
+		b.box("paint:accent" if not ruined else "rusty", Vector3(0.08, 0.06, run + 0.5), roof * KitMesh.xf(Vector3(0, 0.06, 0)), 0.015)
+	if stage >= 2:
+		for k: int in 3:  # the first sheets of the south slope, as far as the crew has got
+			var roof2: Transform3D = KitMesh.xf(Vector3(xa + (k + 0.5) * sw, (eave + ridge) * 0.5 + 0.22, (z1 + zm) * 0.5), Vector3(slope, 0, 0))
+			b.box("paint:main", Vector3(sw - 0.04, 0.06, run + 0.5), roof2, 0.015)
+			b.box("paint:main", Vector3(0.08, 0.06, run + 0.5), roof2 * KitMesh.xf(Vector3(0, 0.06, 0)), 0.015)
+		b.rod("dark_steel", Vector3(xs[1], ridge - 0.1, zm), Vector3(xs[1], eave - 0.4, zm), 0.02, 4)
+		b.cyl("dark_steel", 0.32, 0.16, KitMesh.xf(Vector3(xs[1], eave - 0.56, zm)), 0.03, 10)
+		b.cyl("trim:warm", 0.2, 0.04, KitMesh.xf(Vector3(xs[1], eave - 0.6, zm)), 0.01, 10)
+		b.lights.append({"pos": Vector3(xs[1], eave - 1.0, zm), "color": KitMat.GLOW["warm"], "range": 12.0, "energy": 1.7})
+	# Under it: spare sleepers and the depot's drums, clear of the posts.
+	_sleeper_stack(b, Vector3(19.6, 0.04, -8.4), 90.0, 5, ruined)
+	_sleeper_stack(b, Vector3(19.4, 0.04, -5.4), 84.0, 3, false)
+	for k: int in 7:
+		var dp := Vector3(13.9 + (k % 4) * 0.82 + (0.41 if k >= 4 else 0.0), 0.04, -9.4 + (0.74 if k >= 4 else 0.0))
+		KitProps.barrel(b, KitMesh.xf(dp), "paint:barrel" if k % 3 != 1 else "paint:pipe", ruined and k == 6)
+	OchreSites._avoid.append([Vector2(17.3, zm), 7.5])
+
+
 # --- Bench Cut, Slag Dunes, Sun-Glass Flats --------------------------------------------------------------
 
 ## Bench Cut: the first pit's wall behind the yard. Three quarried benches, 4 m each, sweep in

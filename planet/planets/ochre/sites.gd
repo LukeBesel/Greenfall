@@ -214,6 +214,10 @@ static func mat(key: String) -> Material:
 			m = sail_mat(_pal("cream", Color(0.9, 0.8, 0.62)).lightened(0.25), 0.0, 0.0, 0.0)
 		"rubber":
 			m = Mats.rubber()
+		"ballast":  # the rail bed: crushed red stone
+			var bl: StandardMaterial3D = AssetLib.pbr_material("red_laterite_soil_stones", 0.45, Color(0.62, 0.5, 0.44), true)
+			bl.cull_mode = BaseMaterial3D.CULL_DISABLED
+			m = bl
 		"apron":  # poured concrete laid on the sand: the truck stop's forecourt, the depot's loading strip
 			var ap: StandardMaterial3D = AssetLib.pbr_material("dirty_concrete", 0.16, Color(0.66, 0.6, 0.54), true)
 			ap.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -835,6 +839,7 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 				ore_silo(b, KitMesh.xf(Vector3(17.0, 0, -18.0), Vector3(0, 180, 0)), stage)
 				_avoid.append([Vector2(17.0, -18.0), 7.0])
 				lm = {"pos": Vector3(15.5, 0, -12.0), "top": Vector3(17.0, 19.5, -18.0)}
+				OchreHubs.depot_works(site, b, stage)
 			else:
 				ore_silo(b, KitMesh.xf(Vector3(19.0, 0, -12.0)), stage)
 				_avoid.append([Vector2(19.0, -12.0), 7.0])
@@ -900,7 +905,7 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 			_:
 				_kb(site, "module_large", Vector3(-20.0, 0, -15.0) if not start else Vector3(-24.0, 0, -6.0), 15.0, stage, 51, 1.55)  # the hero: site office
 				_kb(site, "hangar", Vector3(20.0, 0, 15.0) if not start else Vector3(24.0, 0, 16.0), -100.0, stage, 52)
-				_kb(site, "machine_housing", Vector3(8.0, 0, -19.0) if not start else Vector3(4.0, 0, -24.0), 0.0, stage, 53)
+				_kb(site, "machine_housing", Vector3(8.0, 0, -19.0) if not start else Vector3(-8.0, 0, -28.5), 0.0, stage, 53)
 				_kb(site, "tank_farm", Vector3(-21.0, 0, 15.0) if not start else Vector3(-24.0, 0, 18.0), 70.0, stage, 54)
 	return lm
 
