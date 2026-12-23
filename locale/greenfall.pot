@@ -3417,6 +3417,18 @@ msgstr ""
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr ""
 
+#: story/eggs.gd:851
+msgid "A   P O S T E R   ·   %d  O F  %d"
+msgstr ""
+
+#: story/eggs.gd:858
+msgid "T I M E   C A P S U L E   ·   L E T T E R"
+msgstr ""
+
+#: story/eggs.gd:858
+msgid "A   C L I P B O A R D   ·   N O T E S"
+msgstr ""
+
 #: story/eggs.gd:870
 msgid "SOLD OUT"
 msgstr ""
@@ -4150,6 +4162,10 @@ msgstr ""
 
 #: story/survey_route.gd:219
 msgid "Fly to %s for more trash to burn."
+msgstr ""
+
+#: story/treasures.gd:104
+msgid "A   L E T T E R"
 msgstr ""
 
 #: story/treasures.gd:316 tools/walk_treasures.gd:182

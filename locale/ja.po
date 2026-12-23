@@ -3560,6 +3560,18 @@ msgstr "ラジオはザーッと鳴るだけ。上ではまだ誰も起きてい
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "望遠鏡をのぞく。明るくほこりっぽい空が見えるだけ。暗くなってからまた来よう。"
 
+#: story/eggs.gd:851
+msgid "A   P O S T E R   ·   %d  O F  %d"
+msgstr "ポ ス タ ー   ·   %d / %d"
+
+#: story/eggs.gd:858
+msgid "T I M E   C A P S U L E   ·   L E T T E R"
+msgstr "タ イ ム カ プ セ ル   ·   手 紙"
+
+#: story/eggs.gd:858
+msgid "A   C L I P B O A R D   ·   N O T E S"
+msgstr "ク リ ッ プ ボ ー ド   ·   メ モ"
+
 #: story/eggs.gd:870
 msgid "SOLD OUT"
 msgstr "売り切れ"
@@ -4294,6 +4306,10 @@ msgstr "スペース  一時停止   ·   Esc  スキップ"
 #: story/survey_route.gd:219
 msgid "Fly to %s for more trash to burn."
 msgstr "%sへ飛んで、燃やせるゴミをもっと集めよう。"
+
+#: story/treasures.gd:104
+msgid "A   L E T T E R"
+msgstr "手 紙"
 
 #: story/treasures.gd:316 tools/walk_treasures.gd:182
 msgid "E   Pick up the CD"

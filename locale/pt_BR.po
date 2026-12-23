@@ -3569,6 +3569,18 @@ msgstr "O rádio só chia. Ninguém lá em cima acordou ainda. Volte depois que 
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "Pelo telescópio: só um céu claro e empoeirado. Volte depois que escurecer."
 
+#: story/eggs.gd:851
+msgid "A   P O S T E R   ·   %d  O F  %d"
+msgstr "U M   C A R T A Z   ·   %d  D E  %d"
+
+#: story/eggs.gd:858
+msgid "T I M E   C A P S U L E   ·   L E T T E R"
+msgstr "C Á P S U L A   D O   T E M P O   ·   C A R T A"
+
+#: story/eggs.gd:858
+msgid "A   C L I P B O A R D   ·   N O T E S"
+msgstr "U M A   P R A N C H E T A   ·   A N O T A Ç Õ E S"
+
 #: story/eggs.gd:870
 msgid "SOLD OUT"
 msgstr "ESGOTADO"
@@ -4303,6 +4315,10 @@ msgstr "Espaço  pausar   ·   Esc  pular"
 #: story/survey_route.gd:219
 msgid "Fly to %s for more trash to burn."
 msgstr "Voe até %s: lá tem mais lixo para queimar."
+
+#: story/treasures.gd:104
+msgid "A   L E T T E R"
+msgstr "U M A   C A R T A"
 
 #: story/treasures.gd:316 tools/walk_treasures.gd:182
 msgid "E   Pick up the CD"

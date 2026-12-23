@@ -3560,6 +3560,18 @@ msgstr "收音机里只有沙沙声。上面的人都还没醒。天黑后再来
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "望远镜里只有亮晃晃、灰蒙蒙的天空。天黑后再来吧。"
 
+#: story/eggs.gd:851
+msgid "A   P O S T E R   ·   %d  O F  %d"
+msgstr "海 报   ·   %d / %d"
+
+#: story/eggs.gd:858
+msgid "T I M E   C A P S U L E   ·   L E T T E R"
+msgstr "时 间 胶 囊   ·   信"
+
+#: story/eggs.gd:858
+msgid "A   C L I P B O A R D   ·   N O T E S"
+msgstr "写 字 板   ·   笔 记"
+
 #: story/eggs.gd:870
 msgid "SOLD OUT"
 msgstr "售罄"
@@ -4294,6 +4306,10 @@ msgstr "空格  暂停   ·   Esc  跳过"
 #: story/survey_route.gd:219
 msgid "Fly to %s for more trash to burn."
 msgstr "飞往%s，那里有更多垃圾可烧。"
+
+#: story/treasures.gd:104
+msgid "A   L E T T E R"
+msgstr "一 封 信"
 
 #: story/treasures.gd:316 tools/walk_treasures.gd:182
 msgid "E   Pick up the CD"
