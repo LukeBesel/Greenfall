@@ -14412,15 +14412,15 @@ msgid "Look at you go."
 msgstr ""
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
+msgid "Request complete. Collect at the workbench."
 msgstr ""
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
+msgid "Another request done. Your reward is waiting."
 msgstr ""
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
+msgid "Request done. The board's lit up green."
 msgstr ""
 
 #: data/fabricator.json:verdance.desc

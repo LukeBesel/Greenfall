@@ -14517,15 +14517,15 @@ msgid "Look at you go."
 msgstr "Du bist ja nicht zu bremsen."
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
+msgid "Request complete. Collect at the workbench."
 msgstr "Auftrag erledigt. An der Werkbank abholen."
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
-msgstr "Noch ein Auftrag erledigt. Die Marken warten."
+msgid "Another request done. Your reward is waiting."
+msgstr "Noch ein Auftrag erledigt. Deine Belohnung wartet."
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
+msgid "Request done. The board's lit up green."
 msgstr "Auftrag erfüllt. Die Tafel leuchtet grün."
 
 #: data/fabricator.json:verdance.desc
@@ -25142,6 +25142,15 @@ msgstr "Säubere auch das letzte Hexfeld. Dann sieh zu, wie die Flut kommt."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Fast geschafft. Ich will sehen, wie dieses Meer aussieht, wenn nichts mehr darin liegt."
+
+#~ msgid "Contract complete. Collect at the workbench."
+#~ msgstr "Auftrag erledigt. An der Werkbank abholen."
+
+#~ msgid "Another contract done. Tokens are waiting."
+#~ msgstr "Noch ein Auftrag erledigt. Die Marken warten."
+
+#~ msgid "Contract fulfilled. The board's lit up green."
+#~ msgstr "Auftrag erfüllt. Die Tafel leuchtet grün."
 
 #~ msgid "At the depot's signal tower, press E."
 #~ msgstr "Drück am Funkturm des Depots E."

@@ -14517,16 +14517,16 @@ msgid "Look at you go."
 msgstr "Mírate."
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
-msgstr "Contrato completado. Cobra la recompensa en el banco de trabajo."
+msgid "Request complete. Collect at the workbench."
+msgstr "Encargo completado. Recógelo en el banco de trabajo."
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
-msgstr "Otro contrato hecho. Las fichas te esperan."
+msgid "Another request done. Your reward is waiting."
+msgstr "Otro encargo hecho. Tu recompensa te espera."
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
-msgstr "Contrato cumplido. El tablero se ilumina en verde."
+msgid "Request done. The board's lit up green."
+msgstr "Encargo cumplido. El tablero se ilumina en verde."
 
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
@@ -25142,6 +25142,15 @@ msgstr "Limpia hasta el último hexágono. Y luego mira cómo sube la marea."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Ya casi está. Quiero ver cómo es este mar sin nada dentro."
+
+#~ msgid "Contract complete. Collect at the workbench."
+#~ msgstr "Contrato completado. Cobra la recompensa en el banco de trabajo."
+
+#~ msgid "Another contract done. Tokens are waiting."
+#~ msgstr "Otro contrato hecho. Las fichas te esperan."
+
+#~ msgid "Contract fulfilled. The board's lit up green."
+#~ msgstr "Contrato cumplido. El tablero se ilumina en verde."
 
 #~ msgid "At the depot's signal tower, press E."
 #~ msgstr "En la torre de señal del depósito, pulsa E."

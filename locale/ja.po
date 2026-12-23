@@ -14488,15 +14488,15 @@ msgid "Look at you go."
 msgstr "いい調子だね。"
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
+msgid "Request complete. Collect at the workbench."
 msgstr "依頼達成。作業台で受け取ろう。"
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
-msgstr "また依頼達成。トークンが待ってるよ。"
+msgid "Another request done. Your reward is waiting."
+msgstr "また依頼達成。報酬が待ってるよ。"
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
+msgid "Request done. The board's lit up green."
 msgstr "依頼完了。ボードが緑に光った。"
 
 #: data/fabricator.json:verdance.desc
@@ -25113,6 +25113,15 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "Contract complete. Collect at the workbench."
+#~ msgstr "依頼達成。作業台で受け取ろう。"
+
+#~ msgid "Another contract done. Tokens are waiting."
+#~ msgstr "また依頼達成。トークンが待ってるよ。"
+
+#~ msgid "Contract fulfilled. The board's lit up green."
+#~ msgstr "依頼完了。ボードが緑に光った。"
 
 #~ msgid "At the depot's signal tower, press E."
 #~ msgstr "資材置き場の信号塔でEを押そう。"

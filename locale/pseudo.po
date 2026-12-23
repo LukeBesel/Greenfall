@@ -14514,16 +14514,16 @@ msgid "Look at you go."
 msgstr "[Ļôôķ àţ ýôû ĝô. ~~]"
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
-msgstr "[Çôñţŕàçţ çômþļéţé. Çôļļéçţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~]"
+msgid "Request complete. Collect at the workbench."
+msgstr "[Ŕéqûéšţ çômþļéţé. Çôļļéçţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~]"
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
-msgstr "[Àñôţĥéŕ çôñţŕàçţ ðôñé. Ţôķéñš àŕé ŵàîţîñĝ. ~~~~~~~~~~~~]"
+msgid "Another request done. Your reward is waiting."
+msgstr "[Àñôţĥéŕ ŕéqûéšţ ðôñé. Ýôûŕ ŕéŵàŕð îš ŵàîţîñĝ. ~~~~~~~~~~~~~]"
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
-msgstr "[Çôñţŕàçţ ƒûļƒîļļéð. Ţĥé bôàŕð'š ļîţ ûþ ĝŕééñ. ~~~~~~~~~~~~~]"
+msgid "Request done. The board's lit up green."
+msgstr "[Ŕéqûéšţ ðôñé. Ţĥé bôàŕð'š ļîţ ûþ ĝŕééñ. ~~~~~~~~~~~]"
 
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
