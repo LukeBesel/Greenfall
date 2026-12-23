@@ -420,6 +420,15 @@ func yard_keep_out() -> YardKeepOut:
 	return _keep_out
 
 
+## [planet-hooks] The keep-out for what a planet's own outskirts build. A prefab planet has none (its
+## bases keep whole cells clear), so it starts empty here and only blocks what is added to it.
+func outskirts_keep_out() -> YardKeepOut:
+	if yard_keep_out() == null and not sites.is_empty():
+		_keep_out = YardKeepOut.for_ground(sites[0], terrain)
+		field.keep_out = _keep_out.blocks
+	return _keep_out
+
+
 var _keep_out: YardKeepOut
 
 

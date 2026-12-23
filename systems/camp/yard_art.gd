@@ -842,48 +842,6 @@ static func dress_bench(bench: Node3D) -> void:
 	YardModels.bench_far(body)
 
 
-## The storm lantern on a far base's field bench (`at`: its foot, bench-local).
-static func bench_lantern(at: Vector3) -> Kit:
-	var k := Kit.new()
-	k.cyl(0.075, 0.05, at + Vector3(0, 0.025, 0), TEAL_D, Vector3.ZERO, 0.012, 12)
-	k.glow_cyl(0.05, 0.13, at + Vector3(0, 0.115, 0), WARM, Vector3.ZERO, 10)
-	for a: int in 4:
-		var d := Vector3(cos(a * PI * 0.5 + 0.4), 0, sin(a * PI * 0.5 + 0.4)) * 0.062
-		k.pipe(at + d + Vector3(0, 0.05, 0), at + d + Vector3(0, 0.185, 0), 0.006, TEAL_D, false)
-	k.cyl(0.08, 0.035, at + Vector3(0, 0.2, 0), TEAL_D, Vector3.ZERO, 0.012, 12, "paint", 0.05)
-	k.ring(0.05, 0.006, at + Vector3(0, 0.26, 0), STEEL, Vector3.ZERO, 10)
-	k.light(at + Vector3(0.3, 0.55, 0.45), POOL, LANTERN_E / KIT_LIGHT_X, 5.0)
-	return k
-
-
-## [art-bases] A far base's workbench: the Settlers' field bench in their livery (shell white, graphite,
-## one service-orange band), with its storm lantern. It replaces hub_purpose's stand-in (raw orange
-## and dark boxes with a glowing teal screen). Footprint 1.7 x 0.9 m, top at 0.93 m, back board to
-## 1.68 m: inside the collider the stand-in had. Origin on the ground, front +Z. Dark until powered.
-static func field_bench() -> Kit:
-	var k := Kit.new()
-	for z: float in [-0.36, 0.36]:  # skids
-		k.box(Vector3(1.7, 0.08, 0.12), Vector3(0, 0.04, z), TEAL_D, Vector3.ZERO, 0.02)
-	k.box(Vector3(1.5, 0.74, 0.7), Vector3(0, 0.47, 0), CREAM, Vector3.ZERO, 0.04)  # cabinet
-	k.box(Vector3(1.52, 0.07, 0.012), Vector3(0, 0.775, 0.352), ORANGE)  # the one orange band
-	for x: float in [-0.37, 0.37]:  # two drawers you could pull
-		k.box(Vector3(0.64, 0.42, 0.02), Vector3(x, 0.42, 0.352), TEAL, Vector3.ZERO, 0.008)
-		k.box(Vector3(0.26, 0.03, 0.035), Vector3(x, 0.52, 0.375), STEEL, Vector3.ZERO, 0.01)
-		k.bolts4(Vector3(x, 0.42, 0.363), Vector3(0.28, 0, 0), Vector3(0, 0.17, 0), Vector3.BACK, STEEL, 0.012)
-	k.box(Vector3(1.7, 0.07, 0.9), Vector3(0, 0.895, 0), TEAL_D, Vector3.ZERO, 0.02)  # work top
-	k.box(Vector3(0.6, 0.012, 0.44), Vector3(0.35, 0.936, 0.1), STEEL)  # wear plate
-	for x: float in [-0.78, 0.78]:  # back board on two posts
-		k.box(Vector3(0.06, 0.78, 0.06), Vector3(x, 1.3, -0.4), TEAL_D, Vector3.ZERO, 0.012)
-	k.box(Vector3(1.5, 0.56, 0.045), Vector3(0, 1.38, -0.4), CREAM, Vector3.ZERO, 0.012)
-	k.box(Vector3(0.66, 0.38, 0.03), Vector3(0.32, 1.4, -0.37), DARK, Vector3.ZERO, 0.01)  # the screen, dark glass
-	k.glow_box(Vector3(0.5, 0.025, 0.01), Vector3(0.32, 1.27, -0.352), CYAN)
-	k.box(Vector3(0.05, 0.3, 0.014), Vector3(-0.5, 1.4, -0.372), STEEL, Vector3(0, 0, 12))  # a spanner and a driver on pegs
-	k.box(Vector3(0.03, 0.26, 0.014), Vector3(-0.34, 1.38, -0.372), STEEL)
-	k.cyl(0.035, 0.09, Vector3(-0.34, 1.21, -0.365), ORANGE.darkened(0.35), Vector3.ZERO, 0.008, 8)
-	k.box(Vector3(0.22, 0.16, 0.26), Vector3(0.62, 1.01, -0.18), TEAL, Vector3.ZERO, 0.03)  # parts box on the top
-	return k
-
-
 ## Broken: rusty, the pegboard has slumped back against the wall, the middle drawer hangs out,
 ## scraps on the floor, everything dark. Fixed: clean paint, all in place, lamp and screen lit.
 static func bench_state(bench: Node3D, ok: bool, animate: bool) -> void:
@@ -1133,10 +1091,10 @@ static func bin_body(l: int) -> Dictionary:
 	root.plasma.emission = Color(0.21, 0.415, 0.456)
 	root.plasma.emission_energy_multiplier = 1.4
 	var fire := StandardMaterial3D.new()
-	fire.albedo_color = Color("#fb5813")
+	fire.albedo_color = Color("#2a0503")  # dark metal: a pale one washed the red out
 	fire.emission_enabled = true
-	fire.emission = Color(1.0, 0.21, 0.015)
-	fire.emission_energy_multiplier = 1.65
+	fire.emission = Color(1.0, 0.06, 0.012)
+	fire.emission_energy_multiplier = 0.85
 	var ram: Node3D = YardModels.incinerator(root, l, root.plasma, fire)
 	var size := Vector3(0.96, 1.25, 1.02) if small else Vector3(2.6, 2.8 if l >= 4 else 1.45, 1.6)
 	return {"root": root, "size": size, "mouth_y": root.mouth_y, "ram": ram,

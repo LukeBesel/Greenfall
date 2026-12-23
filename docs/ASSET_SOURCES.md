@@ -17,7 +17,7 @@ pod_paint.gdshader and pod_cloth.gdshader are project-made shaders. The pod, rep
 
 ## December 22 · Ending and litter
 
-ui/pictures/ending_before.jpg is our own picture of the game, taken with tools/ending_shots.gd (--ending-still). Take it again whenever the landing yard's look changes, or the wipe in the ending film will not match. assets/litter/ (27 models, one shared texture set) and everything in assets/junk/ made by the art workspace (car, cart, washer, fridge, dumpster, tangle, crt, tower) are original work made for Greenfall by the art workspace; no outside sources. assets/junk/hatch, assets/junk/vision, assets/critters/beetle and assets/helpers (Scoopie and Haul Bug, one shared texture set) are original models made for Greenfall by Codex in Blender, 22 Dec 2026, no outside files (details in docs/ART_LOG.md).
+ui/pictures/ending_before.png is our own picture of the game, taken with tools/ending_shots.gd (--ending-still). Take it again whenever the landing yard's look changes, or the wipe in the ending film will not match. Store it, ui/pictures/ending_home.png and every other full picture as a PNG with an alpha channel (RGBA): a picture without one is converted every time the game loads it (tests/test_texture_formats.gd). assets/litter/ (27 models, one shared texture set) and everything in assets/junk/ made by the art workspace (car, cart, washer, fridge, dumpster, tangle, crt, tower) are original work made for Greenfall by the art workspace; no outside sources. assets/junk/hatch, assets/junk/vision, assets/critters/beetle and assets/helpers (Scoopie and Haul Bug, one shared texture set) are original models made for Greenfall by Codex in Blender, 22 Dec 2026, no outside files (details in docs/ART_LOG.md). assets/helpers/worker_junk.glb and its middle version are the old-garbage parts of a Mk I robot, made for Greenfall by Claude in Blender on those same models with art/models/robots/build_robot_junk.py, 23 Dec 2026, no outside files.
 
 ## December 22 · Recorded sound effects
 
@@ -82,3 +82,51 @@ The files in [audio/sfx](../audio/sfx/) are mixes made for Greenfall by [tools/b
 ## Currency icons
 
 `assets/currency/cube.png` and `assets/currency/parts.png` are original Greenfall artwork, made with AI image generation (ChatGPT) and chosen by Lucas. No outside pack and no extra licence. Details in [assets/currency/README.md](../assets/currency/README.md).
+## December 23 · Planet sound beds
+
+The files in [audio/planets](../audio/planets/) are the wind, water, machinery, wildlife and ground sounds of Ochre, Tidewell, Rime and Anvil: mixes made for Greenfall by [tools/build_planet_sounds.py](../tools/build_planet_sounds.py), which names the recordings in each one. Where they play is data/sound.json (planets, ambience). Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free to sell, change and share, also as a raw file, with no credit owed. The licence was read on each page on 23 December 2026. The files are Freesound's high-quality previews (the originals need an account). Measured, not heard: nobody has listened to these in the cloud.
+
+| Recording | Author | Source |
+|---|---|---|
+| Gull.wav | nigelcoop | https://freesound.org/people/nigelcoop/sounds/73497/ |
+| Dock,Wood,Creak,Water,Laping.wav | Filipe Chagas | https://freesound.org/people/Filipe%20Chagas/sounds/91912/ |
+| Creaking Metal - Slow | EagleStealthTeam | https://freesound.org/people/EagleStealthTeam/sounds/172411/ |
+| Blackbird_Sweden_short.wav | calodas | https://freesound.org/people/calodas/sounds/188370/ |
+| wet sand.wav | squashy555 | https://freesound.org/people/squashy555/sounds/244247/ |
+| Hawk,Cry,Bird,Ext.wav | Framing_Noise | https://freesound.org/people/Framing_Noise/sounds/319619/ |
+| Ice break | humanoide9000 | https://freesound.org/people/humanoide9000/sounds/329744/ |
+| distant falling glass/metal | Kostrava | https://freesound.org/people/Kostrava/sounds/333988/ |
+| Ice cracking | timbreknight | https://freesound.org/people/timbreknight/sounds/342546/ |
+| canyon_wren.mp3 | alyceobvious | https://freesound.org/people/alyceobvious/sounds/351649/ |
+| Ship Bell Single Ring | Sojan | https://freesound.org/people/Sojan/sounds/353233/ |
+| SnowSteps.wav | edschaefer | https://freesound.org/people/edschaefer/sounds/380041/ |
+| SFX_Steps_Gravel_Walk.wav | GiocoSound | https://freesound.org/people/GiocoSound/sounds/401345/ |
+| Stone on frozen lake | hellonyou | https://freesound.org/people/hellonyou/sounds/426852/ |
+| G21-06-Tern calls.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/438260/ |
+| crickets.wav | ES335-001 | https://freesound.org/people/ES335-001/sounds/440574/ |
+| Gentle Stream Natural Stream Sound | BurghRecords | https://freesound.org/people/BurghRecords/sounds/446019/ |
+| Meise im Winter-Wald / chikadee in forest (winter) | FunkyFilms | https://freesound.org/people/FunkyFilms/sounds/458512/ |
+| Frozen boing in Alaska | angel4audio | https://freesound.org/people/angel4audio/sounds/497048/ |
+| Howling winter storm ambient sounds | DBlover | https://freesound.org/people/DBlover/sounds/505999/ |
+| Snow Dripping | LilMati | https://freesound.org/people/LilMati/sounds/514967/ |
+| Small Waves Lapping on Lake Ontario Close Perspective | robotjay | https://freesound.org/people/robotjay/sounds/518467/ |
+| Common Raven - Yellowstone National Park | Nivatius | https://freesound.org/people/Nivatius/sounds/519591/ |
+| Polar Wind | Fission9 | https://freesound.org/people/Fission9/sounds/521820/ |
+| Herring Gull 1.wav | Canardo55 | https://freesound.org/people/Canardo55/sounds/538016/ |
+| frogs1.wav | quality83 | https://freesound.org/people/quality83/sounds/546159/ |
+| Walking - Sand | Bricklover | https://freesound.org/people/Bricklover/sounds/560950/ |
+| 200620 Brook, Stream, flowing water, close, gentle, Mineral Springs Rd, Hamilton, 3pm.flac | TRP | https://freesound.org/people/TRP/sounds/567730/ |
+| seagulls 2 good sounds close nearby or distant.flac | kyles | https://freesound.org/people/kyles/sounds/637813/ |
+| Barbed wire warehouse roomtone, distant mesh fence machine, metallic noises, hum and buzz in Dawis factory Colorado | felix.blume | https://freesound.org/people/felix.blume/sounds/642446/ |
+| Slight cricket singing with silent breeze recorded at night in the desert at Bagdad California | felix.blume | https://freesound.org/people/felix.blume/sounds/651241/ |
+| Black Capped Chickadee bird call | nfrae | https://freesound.org/people/nfrae/sounds/703254/ |
+| Chergui wind in Agadir | clement.bernardeau | https://freesound.org/people/clement.bernardeau/sounds/718973/ |
+| Distant Metallic scraping of rusty gate and soft wind | Alex_hears_things | https://freesound.org/people/Alex_hears_things/sounds/758863/ |
+| Bird - Red-shouldered hawk | Vrymaa | https://freesound.org/people/Vrymaa/sounds/770032/ |
+| Old-Timey Saloon Sign | SoundsCoolio | https://freesound.org/people/SoundsCoolio/sounds/820118/ |
+| NorthSeaWaves.wav | derjuli | https://freesound.org/people/derjuli/sounds/824106/ |
+| Desert sand - Dune atmosphere | Vrymaa | https://freesound.org/people/Vrymaa/sounds/825860/ |
+| gusts on overhead power lines | bruno.auzet | https://freesound.org/people/bruno.auzet/sounds/829000/ |
+| Ravens calling in rural Estonia (Kurgja) | inspire153 | https://freesound.org/people/inspire153/sounds/849152/ |
+| 03 - Birds_stereo | Nordliecht | https://freesound.org/people/Nordliecht/sounds/855953/ |
+| Splashing Footsteps Shallow Water | ChristopherJngs | https://freesound.org/people/ChristopherJngs/sounds/861369/ |

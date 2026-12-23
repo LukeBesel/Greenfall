@@ -226,12 +226,13 @@ func test_ambience_beds() -> void:
 	assert_not_null(amb)
 	Audio.set_planet_theme("tidewell")
 	assert_eq(amb.planet, "tidewell")
-	var ruined: Array[String] = amb.active_loops()
-	assert_true(ruined.has("waves"))
-	assert_false(ruined.has("water"), "no restored layer while ruined")
+	# [planet-sounds] The bed is a recorded sea now; what comes back with the cleaning (lapping water,
+	# gulls, frogs) is the planet's life block, round Lumi (tests/test_planet_sound_beds.gd).
+	var sea: String = "res://audio/planets/tidewell/sea.ogg"
+	assert_true(amb.active_loops().has(sea), "the sea while ruined")
 	Audio.set_restoration(1.0)
-	assert_true(amb.active_loops().has("water"), "restored adds water")
-	assert_true(amb.active_loops().has("crickets"), "restored adds insects")
+	assert_true(amb.active_loops().has(sea), "and once restored")
+	assert_lt(float(amb._loops[sea]["w"]), db_to_linear(float(amb._level_db)), "calmer once restored")
 	assert_false(amb.set_planet("mars"), "unknown bed ignored")
 	assert_eq(amb.planet, "tidewell")
 	Audio.set_planet_theme("verdance")

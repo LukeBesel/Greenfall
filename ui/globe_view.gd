@@ -116,6 +116,11 @@ var areas_fn: Callable = Callable()
 ## Returns {counts: Vector2i, local?: Dictionary, side_areas?: Array}.
 var survey_fn: Callable = Callable()
 var _areas_lbl: Label
+## Lucas, 22 Dec: the map "should also show entire world percentage and count of hexes left".
+var _world_row: HBoxContainer
+var _world_name: Label
+var _world_pct: Label
+var _world_left: Label
 var _card_title: Label
 var _card_glyph: TextureRect  # the state of the base the card is about
 var _card_sub: Label
@@ -221,7 +226,7 @@ func _ready() -> void:
 	_card_title = b1.get_child(0).get_child(1).get_child(0) as Label
 	_card_glyph = b1.get_child(0).get_node("Glyph") as TextureRect
 	_card_sub = b1.get_child(0).get_child(1).get_child(1) as Label
-	_pct = UITheme.label("0.0 %", 40, CREAM)
+	_pct = UITheme.label("0.0 %", 32, CREAM)
 	b1.add_child(_pct)
 	_pct_sub = UITheme.label("", 13, UITheme.MUTED)
 	b1.add_child(_pct_sub)
@@ -231,6 +236,17 @@ func _ready() -> void:
 	_bar.add_theme_stylebox_override("fill", UITheme.box(_legend_col(PlanetData.State.CLEAN), Color(0, 0, 0, 0), 0, 4, 0))
 	_bar.add_theme_stylebox_override("background", UITheme.box(Color(_legend_col(PlanetData.State.JUNK), 0.35), Color(0, 0, 0, 0), 0, 4, 0))
 	b1.add_child(_bar)
+	_world_row = HBoxContainer.new()
+	_world_row.visible = false
+	b1.add_child(_world_row)
+	_world_name = UITheme.label("", 16, CREAM)
+	_world_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_world_row.add_child(_world_name)
+	_world_pct = UITheme.label("", 16, CREAM)
+	_world_row.add_child(_world_pct)
+	_world_left = UITheme.label("", 13, UITheme.MUTED)
+	_world_left.visible = false
+	b1.add_child(_world_left)
 	_areas_lbl = UITheme.label("", 12, CREAM)  # [v10ui] "2 of 6 bases clean"; [v15qa] small: the planet's % under this base's
 	_areas_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_areas_lbl.visible = false
@@ -349,7 +365,7 @@ func _fit_survey() -> void:
 	if not progress_mode() or _root.size.y <= 0.0:
 		return
 	_left_card.reset_size()
-	var available := _root.size.y - 2.0 * _left_card.position.y
+	var available := _root.size.y - 2.0 * _left_card.position.y + JunoHub.inset
 	_left_card.scale = Vector2.ONE * clampf(available / maxf(_left_card.size.y, 1.0), 0.1, 1.0)
 
 
@@ -361,14 +377,14 @@ func _fit_top() -> void:
 	var plate_w: float = maxf(0.0 if progress_mode() else _big.get_minimum_size().x, maxf(_hint.get_combined_minimum_size().x, _first_hint.get_combined_minimum_size().x if _first_hint.visible else 0.0)) + 24.0  # the same whether _big shows or not
 	if progress_mode():
 		var compact := _root.size.y < 640.0
-		_left_card.position = Vector2(14, 12) if compact else Vector2(28, 28)
+		_left_card.position = (Vector2(14, 12) if compact else Vector2(28, 28)) + Vector2(0, JunoHub.inset)
 		_left_card.custom_minimum_size.x = clampf(w - plate_w - 56.0, 300.0, 360.0) if compact else 300.0
 		_fit_survey()
 	var left_end: float = _left_card.position.x + _left_card.get_combined_minimum_size().x
 	var narrow: bool = w * 0.5 - plate_w * 0.5 < left_end + 12.0 or (right_w > 0.0 and w * 0.5 + plate_w * 0.5 > w - right_w - 12.0)
 	_big.visible = not narrow and not progress_mode()  # [v15qa] the card says it; the plate keeps to the controls
 	if narrow:  # under the rocket card on the right (the survey card fills the left)
-		var below: float = 28.0 + (_rocket_card.get_combined_minimum_size().y + 12.0 if _rocket_card and _rocket_card.visible else 0.0)
+		var below: float = 28.0 + JunoHub.inset + (_rocket_card.get_combined_minimum_size().y + 12.0 if _rocket_card and _rocket_card.visible else 0.0)
 		_top_plate.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 		_top_plate.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 		_top_plate.offset_left = 0.0
@@ -380,8 +396,8 @@ func _fit_top() -> void:
 		_top_plate.grow_horizontal = Control.GROW_DIRECTION_BOTH
 		_top_plate.offset_left = 0.0
 		_top_plate.offset_right = 0.0
-		_top_plate.offset_top = 18.0
-		_top_plate.offset_bottom = 18.0
+		_top_plate.offset_top = 18.0 + JunoHub.inset
+		_top_plate.offset_bottom = 18.0 + JunoHub.inset
 	_top_plate.grow_vertical = Control.GROW_DIRECTION_END
 
 
@@ -567,6 +583,11 @@ func fly(from_hub: int, to_hub: int, duration: float) -> void:
 	_spin = Vector2.ZERO
 	_homing = false
 	Audio.play("whoosh", 0.5, -4.0)
+
+
+## Open, and not in the middle of a flight.
+func can_leave() -> bool:
+	return is_open and not _flight_locked and _fly_t < 0.0
 
 
 func close_view() -> void:
@@ -764,8 +785,14 @@ func _refresh_progress() -> void:
 	var here: Dictionary = pr["local"]
 	var planet_name: String = tr(str(Economy.planet.get("name", "Verdance")))
 	var planet_pct := HUD.fmt_small_pct(float(pr["frac"]) * 100.0)
-	_areas_lbl.tooltip_text = tr("%s of %s hexes around the bases") % [_num(int(pr["ok"])), _num(int(pr["n"]))]
-	_areas_lbl.mouse_filter = Control.MOUSE_FILTER_PASS
+	var left := int(pr["n"]) - int(pr["ok"])
+	_world_row.visible = not here.is_empty()  # else the big number is already the planet's
+	_world_left.visible = true
+	_world_name.text = planet_name
+	_world_pct.text = tr("%s%% clean") % planet_pct
+	_world_left.text = tr_n("%s hex left", "%s hexes left", left) % _num(left)
+	_world_left.tooltip_text = tr("%s of %s hexes around the bases") % [_num(int(pr["ok"])), _num(int(pr["n"]))]
+	_world_left.mouse_filter = Control.MOUSE_FILTER_PASS
 	if not here.is_empty():
 		var bank := {}
 		if here.get("kind", "") == "home" and sphere_grid and patch_cell_provider.is_valid():
@@ -781,7 +808,7 @@ func _refresh_progress() -> void:
 			_card_glyph.texture = MapGlyphs.texture(state_glyph(area_state(here)))
 			_card_sub.text = str(bank.name) if not bank.is_empty() else tr("This base")
 		# The route stays below the headline, even when a side town is selected.
-		_areas_lbl.text = tr("%s · Base areas · %s%% clean") % [planet_name, planet_pct]
+		_areas_lbl.text = ""
 	else:
 		_pct.text = tr("%s%% clean") % planet_pct
 		_pct_sub.text = tr("%s of %s hexes around the bases") % [_num(int(pr["ok"])), _num(int(pr["n"]))]
@@ -793,18 +820,18 @@ func _refresh_progress() -> void:
 		_areas_lbl.text = tr("%d of %d bases clean") % [int(pr["done"]), int(pr["total"])]
 	var note := _restoration_note(pr)
 	if not str(pr.destination).is_empty():
-		_areas_lbl.text += "  →  " + str(pr.destination)
+		_areas_lbl.text = (_areas_lbl.text + "  →  " + str(pr.destination)).strip_edges()
 	elif not note.is_empty():
 		_areas_lbl.text = note
 	else:
 		var tool := _survey_tool()
 		if not tool.is_empty():
-			_areas_lbl.text += "\n" + tool
+			_areas_lbl.text = (_areas_lbl.text + "\n" + tool).strip_edges()
 		else:
 			var signal_text := SignalTower.signal_label()
 			if not signal_text.is_empty():
-				_areas_lbl.text += "   ·   " + signal_text
-	_areas_lbl.visible = true
+				_areas_lbl.text += ("   ·   " if _areas_lbl.text != "" else "") + signal_text
+	_areas_lbl.visible = _areas_lbl.text != ""
 	_area_rows.visible = true
 	_legend.visible = true
 	_rows.visible = false
@@ -856,7 +883,7 @@ func read_progress() -> Dictionary:
 		rows.append({"name": str(a.get("name", "")), "pct": p, "kind": str(a.get("kind", "")), "done": _area_done(a), "here": bool(a.get("here", false))})
 	var ha: Dictionary = pr["local"]
 	return {"pct": int(pr["pct"]), "done": int(pr["done"]), "total": int(pr["total"]), "big": _pct.text,
-		"here_pct": whole_pct(int(ha.get("ok", 0)), int(ha.get("n", 0))) if not ha.is_empty() else int(pr["pct"]), "here": str(ha.get("name", "")), "planet": _areas_lbl.text, "title": _card_title.text if _card_title else "", "sub": _pct_sub.text, "ok": int(pr["ok"]), "n": int(pr["n"]), "areas": _areas_lbl.text, "rows": rows, "shown_rows": _area_rows.get_child_count()}
+		"here_pct": whole_pct(int(ha.get("ok", 0)), int(ha.get("n", 0))) if not ha.is_empty() else int(pr["pct"]), "here": str(ha.get("name", "")), "planet": "%s %s\n%s" % [_world_name.text, _world_pct.text, _areas_lbl.text], "left": _world_left.text, "title": _card_title.text if _card_title else "", "sub": _pct_sub.text, "ok": int(pr["ok"]), "n": int(pr["n"]), "areas": _areas_lbl.text, "rows": rows, "shown_rows": _area_rows.get_child_count()}
 
 
 ## A base's state, on the globe, in its row and in the key: the same four pictures.
@@ -1273,14 +1300,16 @@ func _sync_hint() -> void:
 	_first_hint.set_template(controls if keys else "[k]" + tr("Drag to turn the planet. Scroll to zoom.") + "[/k][p]" + controls + "[/p]")
 	if travel_in_map:
 		return
-	var close_key := tr("%s  close") % "{open_globe}"
+	# Among Juno's tabs his button closes it (on a controller the map has no button of its own).
+	var by := "{open_juno}" if JunoHub.inset > 0.0 else "{open_globe}"
+	var close_key := tr("%s  close") % by
 	if _first_hint.visible:
 		_hint.set_template(close_key)
 	elif keys:
 		_hint.set_template(controls + "     " + close_key)
 	else:
-		_hint.set_template(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"))
-	_find_btn.text = "%s   %s" % [tr("Find Lumi"), Settings.glyph("lens_view")]
+		_hint.set_template(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close").replace("{open_globe}", by))
+	_find_btn.text = "%s   %s" % [tr("Find Lumi"), Settings.glyph("lens_view")] if Settings.last_input_pad else tr("Find Lumi")
 
 
 ## What the small key line says now (the map walk reads it).
@@ -1308,13 +1337,20 @@ func view_state() -> Dictionary:
 		"drag": _drag, "spin": _spin, "homing": _homing, "turn": _hand_turn_deg, "hint": _first_hint != null and _first_hint.visible and _first_hint.modulate.a > 0.5}
 
 
+## The map key shuts the map here, ahead of the buttons: Tab also moves the focus between them.
+func _input(event: InputEvent) -> void:
+	if is_open and event.is_action_pressed("open_globe"):
+		close_view()  # (a flight stays)
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
 	if event.is_action_pressed("lens_view"):
 		find_lumi()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("open_globe") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	elif event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		if _flight_locked or _fly_t >= 0.0:
 			get_viewport().set_input_as_handled()
 			return

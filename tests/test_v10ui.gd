@@ -344,7 +344,8 @@ func test_progress_card_fits_every_language_and_screen() -> void:
 		# The local headline stays whole. The smaller planet line matches the survey on the HUD.
 		assert_true(str(rd["big"]).contains(str(int(rd["here_pct"]))), "%s: the big number is this base's whole %%: %s" % [loc, rd["big"]])
 		assert_false(str(rd["big"]).contains("."), "%s: no decimals: %s" % [loc, rd["big"]])
-		assert_string_contains(rd["planet"], "21.16%", "%s: 127 of 600 blocks" % loc)
+		assert_string_contains(rd["planet"], "21.16", "%s: 127 of 600 blocks" % loc)  # (German and French put a space before the %)
+		assert_string_contains(rd["left"], "473", "%s: the hexes still to clean" % loc)
 		assert_ne(str(rd["title"]), "", "%s: the card names the base" % loc)
 		assert_false(g._resurvey.visible, "%s: no paid re-survey" % loc)
 		var card: Control = g._left_card

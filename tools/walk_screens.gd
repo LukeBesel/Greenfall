@@ -9,7 +9,9 @@ extends RefCounted
 
 const TAG: String = "[walk-screens]"
 ## What a player can press in play to open something.
-const KEYS: Array[String] = ["open_globe", "open_codex", "open_upgrades", "pause", "open_command", "photo_mode", "open_radio", "garden_mode", "lens_view", "toggle_goals", "interact"]
+const KEYS: Array[String] = ["open_juno", "open_globe", "pause", "glim_scan", "lens_view", "interact"]
+## The pages of Juno's button, each opened the way a hint leads there.
+const PAGES: Array[String] = ["map", "robots", "goals", "music", "codex", "upgrades", "photo", "garden"]
 
 static var _fails: Array[String] = []
 static var _tree: SceneTree
@@ -38,18 +40,18 @@ static func run_dev(so: SliceOrbit) -> void:
 			break
 		await _secs(0.5)
 	WalkHome._base_state()
-	YardBuilds._global()[CameraBot.ID] = true  # Blink is built: P opens photo mode
+	YardBuilds._global()[CameraBot.ID] = true  # Blink is built: photo mode opens
 	await _secs(1.0)
 	_check(_input_on() and not _tree.paused and _open().is_empty(), "play: Lumi takes input, nothing open (%s)" % _state())
 
-	var bases: Array[String] = ["open_globe", "bench", "bay", "open_codex", "pause", "photo_mode", "open_radio", "open_command"]
+	var bases: Array[String] = ["map", "bench", "bay", "codex", "pause", "photo", "music", "robots", "goals", "upgrades"]
 	var only: String = DevHooks.get_s("walk-screens-only", "")
 	for base: String in bases:
 		if only != "" and base != only:
 			continue
 		for key: String in KEYS:
 			await _combo(base, key, false)
-		for key: String in ["pause", "open_globe", "open_upgrades", "drop", "open_codex"]:
+		for key: String in ["pause", "open_juno", "open_globe", "drop"]:
 			await _combo(base, key, true)
 	print("%s %s" % [TAG, "PASS" if _fails.is_empty() else "FAIL (%d): %s" % [_fails.size(), "; ".join(_fails)]])
 	_tree.quit(0 if _fails.is_empty() else 1)
@@ -72,15 +74,16 @@ static func _film() -> void:
 	_p = _w.get("patch") as Patch
 	await _secs(3.0)
 	for pad: bool in [false, true]:
-		for key: String in ["open_globe", "open_codex", "open_upgrades", "open_command", "photo_mode", "open_radio", "garden_mode", "toggle_goals", "interact"]:
+		for key: String in PAGES + ["open_globe", "interact"] as Array[String]:
 			if not it.running:
 				_check(false, "the film still plays before %s" % key)
 				break
 			var t0: bool = _tree.paused
+			var action: String = JunoHub.ask(key) if key in PAGES else key
 			if pad:
-				await _pad_tap(key)
+				await _pad_tap(action)
 			else:
-				await _tap(key)
+				await _tap(action)
 			await _secs(0.4)
 			var st: String = _state()
 			var bad: bool = not _open().is_empty() or _input_on() or _so.cam.view == "command" or _tree.paused != t0
@@ -150,7 +153,7 @@ static func _combo(base: String, key: String, pad: bool) -> void:
 	var cmd: bool = _so.cam.view == "command"
 	_check(_open().is_empty() and not _tree.paused and (_input_on() or cmd),
 		"%s: closed again, the game runs and Lumi takes the keys (%s; presses: %s)" % [name, s2, " > ".join(trail)])
-	if base != "open_command":
+	if base != "robots":
 		_check(not cmd, "%s: a key under the screen did not change the camera view (%s)" % [name, s2])
 	if cmd:  # Command view: the move keys pan the view, Lumi stands
 		var at: Vector3 = _p.global_position
@@ -177,9 +180,9 @@ static func _open_base(base: String) -> bool:
 			await WalkGoals._frames(_tree, 4)
 			await _tap("interact")
 		_:
-			await _tap(base)
+			await _tap(JunoHub.ask(base) if base in PAGES else base)
 	await _secs(0.7)
-	if base == "open_command":
+	if base == "robots":
 		return _so.cam.view == "command"
 	return _open().size() == 1
 
@@ -221,8 +224,8 @@ static func _open_nodes() -> Array[Node]:
 	var bays: Array[Node] = out.filter(func(o: Node) -> bool: return o is BotBay)
 	for b: Node in bays:
 		out.erase((b as BotBay).screen)
-	# The settings panel lives inside the pause menu.
-	return out
+	# Juno's bar lies over a page that is a screen of its own. Only his Goals page is not.
+	return out.filter(func(o: Node) -> bool: return not (o is JunoHub) or (o as JunoHub).holds_play())
 
 
 static func _open() -> Array[String]:

@@ -9,6 +9,7 @@ const LANDMARK_RANGE: float = 7.0
 
 static var _cfg: Dictionary = {}
 static var _entries: Array[Dictionary] = []
+static var _entries_locale: String = ""  # the language _entries was read in
 
 
 static func cfg() -> Dictionary:
@@ -40,8 +41,13 @@ static func shown() -> Array[Dictionary]:
 
 ## All entries in display order: {key, cat, id, name, desc, hint}.
 static func entries() -> Array[Dictionary]:
-	if not _entries.is_empty():
+	# The names and texts are translated as they are read, so a language change reads them again
+	# (German stayed on the pages after a switch to Japanese or back to English).
+	var locale: String = TranslationServer.get_locale()
+	if not _entries.is_empty() and _entries_locale == locale:
 		return _entries
+	_entries.clear()
+	_entries_locale = locale
 	var c: Dictionary = cfg()
 	for id: String in Economy.junk_ids:
 		var e: Dictionary = c.get("junk", {}).get(id, {})
@@ -145,9 +151,7 @@ static func introduce(found: Array[String]) -> String:
 static func lesson_text(item: Dictionary) -> String:
 	if item.is_empty():
 		return ""
-	var control := Settings.glyph("open_codex")
-	if Settings.last_input_pad:
-		control = TranslationServer.translate("Pause") + " > " + TranslationServer.translate("Codex")
+	var control := Settings.glyph("open_juno")
 	return TranslationServer.translate("You found %s! The Codex keeps your discoveries. Open it with %s.") % [TranslationServer.translate(item["name"]), control]
 
 

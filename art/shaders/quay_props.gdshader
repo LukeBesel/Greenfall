@@ -26,7 +26,9 @@ void vertex() {
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	vec3 up = dot(origin, origin) > 1.0 ? normalize(origin) : vec3(0.0, 1.0, 0.0);
 	mat3 basis = mat3(MODEL_MATRIX);
-	vec3 local_up = normalize(up * basis);
+	// A prop hidden with no size has no up of its own: normalize() of that gave NaN corners.
+	vec3 local_up = up * basis;
+	local_up *= inversesqrt(max(dot(local_up, local_up), 1e-12));
 	float scale_m = max(length(basis[0]), 0.001);
 	height_m = (dot(p - box_center, local_up) + dot(abs(local_up), box_half)) * scale_m;
 	detail = 1.0 - smoothstep(11.0, 28.0, distance(origin, CAMERA_POSITION_WORLD));

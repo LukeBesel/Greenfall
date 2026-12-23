@@ -13,6 +13,9 @@ extends Node3D
 ## Nothing goes on lake cells (water_fn), inside `keep_r` of the yard, or out past `town_r`.
 
 const CELL: float = 144.0  # [v3city] batch: one mesh per 144 m square and kind (few draws)
+## Low: smaller squares. The yard stands where four of the large ones meet, so all the town's
+## furniture (300k triangles) was drawn whichever way Lumi looked; a square behind him is not.
+const CELL_LOW: float = 48.0
 const KERB: float = CityLayout.PITCH * 0.5 - CityLayout.ROAD_W * 0.5  # 13.5: kerb line from a block centre
 const ROAD_C: float = CityLayout.PITCH * 0.5                          # 18: road centre line
 const ZEBRA_OFFSET := 6.6
@@ -96,11 +99,17 @@ func _clear_of(p: Vector2, r: float) -> bool:
 
 
 func _builder(p: Vector2, boat: bool = false) -> KitMesh.Builder:
-	var c := Vector2i(floori(p.x / CELL), floori(p.y / CELL))
+	var size: float = cell_m(boat)
+	var c := Vector2i(floori(p.x / size), floori(p.y / size))
 	var d: Dictionary = _boats if boat else _b
 	if not d.has(c):
 		d[c] = KitMesh.Builder.new(1 + c.x * 31 + c.y * 7, {}, "broken" if boat else state)
 	return d[c]
+
+
+## The side of a batch's square. The few boats stay in the large ones.
+static func cell_m(boat: bool = false) -> float:
+	return CELL_LOW if not boat and Settings.quality == Settings.Quality.LOW else CELL
 
 
 func _count(k: String) -> void:

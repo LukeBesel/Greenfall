@@ -172,7 +172,7 @@
   "attack_s": 0.25,
   "release_s": 0.9
  },
- "_doc_planets": "One block per planet, all the same shape. theme: which built-in score and instruments the planet uses. ambience.level_db: trim of the whole bed. ambience.loops: id -> [level while ruined, level once restored]. ambience.events: [sound, shortest wait s, longest wait s, dB, pitch low, pitch high, chance while ruined, chance once restored].",
+ "_doc_planets": "One block per planet, all the same shape. theme: which built-in score and instruments the planet uses. ambience.level_db: trim of the whole bed. ambience.loops: id -> [level while ruined, level once restored]. ambience.events: [sound, shortest wait s, longest wait s, dB, pitch low, pitch high, chance while ruined, chance once restored]. [planet-sounds] Ochre, Tidewell, Rime and Anvil play recordings (audio/planets/<planet>/, mixed by tools/build_planet_sounds.py, sources in docs/ASSET_SOURCES.md): a loop id or an event sound can be a res:// file; an event file name.ogg brings its other takes name_2.ogg, name_3.ogg. ambience.min_gap_s: a recorded event never twice within this many seconds. Their life block (same shape as Verdance's, see its _doc) adds the ground round Lumi: dirty and green loops, wildlife that comes back on green ground, and the ground under his hover ring: a loop whose on is moving, moving_land or moving_water follows his speed (travel_speed: m/s where it starts / is full).",
  "planets": {
   "_default": {"_doc": "[v7planet] A planet with no block here gets this (core/sound_cfg.gd). like: start from that planet's block; any key given here (theme, ambience) replaces its. A planet block can use like too, e.g. {\"like\": \"verdance\", \"theme\": \"ochre\"}.", "like": "verdance"},
   "testworld": {"_doc": "[v7planet] Dev stub planet (docs/NEW_PLANET.md): Verdance's ambience and life bed under Ochre's score.", "like": "verdance", "theme": "ochre"},
@@ -205,69 +205,117 @@
   "ochre": {
    "theme": "ochre",
    "ambience": {
-    "level_db": -3.0,
+    "level_db": -6.0,
+    "min_gap_s": 90.0,
     "loops": {
-     "wind_warm": [1.0, 0.55],
-     "heat_buzz": [0.3, 0.12],
-     "cicadas": [0.0, 0.5]
+     "res://audio/planets/ochre/wind.ogg": [1.0, 0.5]
     },
     "events": [
-     ["whoosh", 35.0, 85.0, -18.0, 0.35, 0.5, 1.0, 0.4],
-     ["song", 5.0, 12.0, -19.0, 0.9, 1.1, 0.0, 1.0],
-     ["chirp", 4.0, 9.0, -21.0, 0.9, 1.15, 0.0, 0.8]
-    ]
+     ["res://audio/planets/ochre/sign.ogg", 120.0, 300.0, -14.0, 0.9, 1.05, 0.9, 0.15]
+    ],
+    "life": {
+     "rings": 3,
+     "fade_s": 6.0,
+     "min_gap_floor_s": 120.0,
+     "travel_speed": [0.8, 4.5],
+     "loops": {
+      "res://audio/planets/ochre/sand.ogg": [-25.0, "dirty"],
+      "res://audio/planets/ochre/dusk.ogg": [-24.0, "green"],
+      "res://audio/planets/ochre/tread.ogg": [-24.0, "moving"]
+     },
+     "events": [
+      ["res://audio/planets/ochre/wren.ogg", 150.0, 330.0, -12.0, 0.97, 1.04, "green_day", 150.0],
+      ["res://audio/planets/ochre/hawk.ogg", 240.0, 520.0, -15.0, 0.95, 1.03, "green", 240.0]
+     ]
+    }
    }
   },
   "tidewell": {
    "theme": "tidewell",
    "ambience": {
-    "level_db": -3.0,
+    "level_db": -6.0,
+    "min_gap_s": 90.0,
     "loops": {
-     "waves": [1.0, 0.85],
-     "wind_sea": [0.45, 0.25],
-     "crickets": [0.0, 0.4],
-     "water": [0.0, 0.35]
+     "res://audio/planets/tidewell/sea.ogg": [1.0, 0.7]
     },
     "events": [
-     ["gull", 5.0, 12.0, -13.0, 0.9, 1.1, 1.0, 1.0],
-     ["amb_buoy", 40.0, 100.0, -20.0, 0.95, 1.05, 1.0, 0.6],
-     ["song", 6.0, 13.0, -20.0, 0.9, 1.1, 0.0, 0.9],
-     ["frog", 20.0, 45.0, -20.0, 0.9, 1.1, 0.0, 0.6]
-    ]
+     ["res://audio/planets/tidewell/bell.ogg", 140.0, 320.0, -14.0, 0.96, 1.03, 0.9, 0.4]
+    ],
+    "life": {
+     "rings": 3,
+     "fade_s": 6.0,
+     "min_gap_floor_s": 120.0,
+     "travel_speed": [0.8, 4.5],
+     "loops": {
+      "res://audio/planets/tidewell/dock.ogg": [-24.0, "dirty"],
+      "res://audio/planets/tidewell/lap.ogg": [-23.0, "green"],
+      "res://audio/planets/tidewell/tread.ogg": [-24.0, "moving_land"],
+      "res://audio/planets/tidewell/tread_water.ogg": [-23.0, "moving_water"]
+     },
+     "events": [
+      ["res://audio/planets/tidewell/gull.ogg", 150.0, 330.0, -13.0, 0.95, 1.05, "green_day", 150.0],
+      ["res://audio/planets/tidewell/tern.ogg", 200.0, 420.0, -14.0, 0.96, 1.04, "green_day", 200.0],
+      ["res://audio/planets/tidewell/frog.ogg", 180.0, 400.0, -14.0, 0.95, 1.05, "green", 180.0]
+     ]
+    }
    }
   },
   "rime": {
    "theme": "rime",
    "ambience": {
-    "level_db": -3.0,
+    "level_db": -6.0,
+    "min_gap_s": 90.0,
     "loops": {
-     "wind_eerie": [1.0, 0.5],
-     "water": [0.0, 0.65]
+     "res://audio/planets/rime/wind.ogg": [1.0, 0.4]
     },
     "events": [
-     ["amb_creak", 45.0, 110.0, -17.0, 0.8, 1.2, 1.0, 0.35],
-     ["amb_geyser", 55.0, 125.0, -17.0, 0.9, 1.1, 1.0, 0.6],
-     ["song", 6.0, 14.0, -21.0, 1.0, 1.2, 0.0, 0.7],
-     ["chirp", 5.0, 11.0, -22.0, 1.0, 1.2, 0.0, 0.6]
-    ]
+     ["res://audio/planets/rime/ice.ogg", 100.0, 260.0, -13.0, 0.85, 1.1, 1.0, 0.35]
+    ],
+    "life": {
+     "rings": 3,
+     "fade_s": 6.0,
+     "min_gap_floor_s": 120.0,
+     "travel_speed": [0.8, 4.5],
+     "loops": {
+      "res://audio/planets/rime/drift.ogg": [-25.0, "dirty"],
+      "res://audio/planets/rime/melt.ogg": [-23.0, "green"],
+      "res://audio/planets/rime/tread.ogg": [-23.0, "moving"]
+     },
+     "events": [
+      ["res://audio/planets/rime/chickadee.ogg", 150.0, 330.0, -12.0, 0.97, 1.04, "green_day", 150.0],
+      ["res://audio/planets/rime/raven.ogg", 240.0, 500.0, -15.0, 0.92, 1.02, "green", 240.0]
+     ]
+    }
    }
   },
   "anvil": {
    "theme": "anvil",
    "ambience": {
-    "level_db": -3.0,
+    "level_db": -6.0,
+    "min_gap_s": 90.0,
     "loops": {
-     "wind_dust": [1.0, 0.5],
-     "water": [0.0, 0.55],
-     "crickets": [0.0, 0.45]
+     "res://audio/planets/anvil/hum.ogg": [0.7, 0.1],
+     "res://audio/planets/anvil/wires.ogg": [0.8, 0.45]
     },
     "events": [
-     ["groan", 48.0, 110.0, -17.0, 0.45, 0.65, 1.0, 0.2],
-     ["clunk", 55.0, 130.0, -23.0, 0.5, 0.7, 1.0, 0.2],
-     ["amb_devil", 60.0, 135.0, -16.0, 0.9, 1.1, 1.0, 0.3],
-     ["song", 5.0, 12.0, -19.0, 0.9, 1.1, 0.0, 1.0],
-     ["chirp", 4.0, 9.0, -21.0, 0.9, 1.15, 0.0, 0.8]
-    ]
+     ["res://audio/planets/anvil/groan.ogg", 130.0, 300.0, -14.0, 0.85, 1.0, 1.0, 0.2],
+     ["res://audio/planets/anvil/fall.ogg", 180.0, 420.0, -15.0, 0.9, 1.05, 0.8, 0.1]
+    ],
+    "life": {
+     "rings": 3,
+     "fade_s": 6.0,
+     "min_gap_floor_s": 120.0,
+     "travel_speed": [0.8, 4.5],
+     "loops": {
+      "res://audio/planets/anvil/yard.ogg": [-24.0, "dirty"],
+      "res://audio/planets/anvil/brook.ogg": [-23.0, "green"],
+      "res://audio/planets/anvil/tread.ogg": [-24.0, "moving"]
+     },
+     "events": [
+      ["res://audio/planets/anvil/blackbird.ogg", 150.0, 330.0, -12.0, 0.97, 1.04, "green_day", 150.0],
+      ["res://audio/planets/anvil/songbird.ogg", 200.0, 420.0, -13.0, 0.96, 1.05, "green_day", 200.0]
+     ]
+    }
    }
   }
  }

@@ -47,11 +47,11 @@ static func run_dev(so: SliceOrbit) -> void:
 static func _held_across_map() -> void:
 	WalkGoals._send("move_forward", true)
 	await _secs(0.4)
-	await WalkScreens._tap("open_globe")
+	await WalkScreens._tap(JunoHub.ask("map"))
 	await _secs(0.3)
 	WalkGoals._send("move_forward", false)
 	await _secs(0.3)
-	await WalkScreens._tap("open_globe")
+	await WalkScreens._tap(JunoHub.ask("map"))
 	await _secs(0.3)
 	var a: Vector3 = _p.global_position
 	await _secs(0.6)
@@ -66,8 +66,8 @@ static func _glim_director() -> GlimDirector:
 	return null
 
 
-## Hold F: Glim's panel. Tap F again: it closes, and nothing else happens (no scan, no "still
-## scanning" refusal), and it does not open again.
+## Juno's upgrades are a page of his button. F with them up does nothing, and an F still down when
+## Esc closes them does not scan when it is let go.
 static func _glim_close() -> void:
 	var gd: GlimDirector = _glim_director()
 	if gd == null or not Glim.is_found():
@@ -75,20 +75,17 @@ static func _glim_close() -> void:
 		return
 	await _secs(9.0)  # any earlier scan's cool-down is over
 	var scans0: int = int(GameState.stats.get("glim_scans", 0))
-	WalkGoals._send("glim_scan", true)
-	await _secs(0.8)
-	WalkGoals._send("glim_scan", false)
+	await WalkScreens._tap(JunoHub.ask("upgrades"))
 	await _secs(0.3)
-	_check(gd.panel.is_open, "F held: Juno's panel opens (%s)" % WalkScreens._state())
+	_check(gd.panel.is_open, "Juno's button: his upgrades open (%s)" % WalkScreens._state())
 	await WalkScreens._tap("glim_scan")
 	await _secs(0.8)
 	var scans1: int = int(GameState.stats.get("glim_scans", 0))
-	_check(not gd.panel.is_open and not _tree.paused, "F tapped: Juno's panel closes (%s)" % WalkScreens._state())
-	_check(scans1 == scans0, "the F that closed the panel did not also scan (%d scans)" % (scans1 - scans0))
-	# Held F through the close (Esc closes it while F is still down): it does not open again.
+	_check(gd.panel.is_open and _tree.paused, "F tapped: Juno's upgrades stay up (%s)" % WalkScreens._state())
+	_check(scans1 == scans0, "F under the panel does not scan (%d scans)" % (scans1 - scans0))
+	# Held F through the close (Esc closes it while F is still down).
 	WalkGoals._send("glim_scan", true)
 	await _secs(0.8)
-	_check(gd.panel.is_open, "F held again: the panel opens")
 	await WalkScreens._tap("pause")
 	await _secs(1.0)
 	_check(not gd.panel.is_open, "Esc with F still down: the panel stays shut (%s)" % WalkScreens._state())
@@ -145,8 +142,8 @@ static func _sled_use() -> void:
 	if not sled.mounted:
 		await WalkScreens._tap("interact")
 		await _secs(0.4)
-	for key: String in ["open_globe", "open_codex"]:
-		await WalkScreens._tap(key)
+	for key: String in ["map", "codex"]:
+		await WalkScreens._tap(JunoHub.ask(key))
 		await _secs(0.5)
 		var st: String = WalkScreens._state()
 		await WalkScreens._tap("interact")
