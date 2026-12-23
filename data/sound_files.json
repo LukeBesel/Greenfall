@@ -260,6 +260,51 @@
   ],
   "ochre_swell": [
    "ochre_swell_1.ogg"
+  ],
+  "anvil_furnace": [
+   "anvil_furnace_1.ogg"
+  ],
+  "anvil_pour": [
+   "anvil_pour_1.ogg"
+  ],
+  "anvil_quench": [
+   "anvil_quench_1.ogg"
+  ],
+  "anvil_cooling": [
+   "anvil_cooling_1.ogg"
+  ],
+  "anvil_shoots": [
+   "anvil_shoots_1.ogg"
+  ],
+  "anvil_air": [
+   "anvil_air_1.ogg"
+  ],
+  "anvil_birds": [
+   "anvil_birds_1.ogg"
+  ],
+  "anvil_ring": [
+   "anvil_ring_1.ogg"
+  ],
+  "tidewell_still": [
+   "tidewell_still_1.ogg"
+  ],
+  "tidewell_tide": [
+   "tidewell_tide_1.ogg"
+  ],
+  "tidewell_reef": [
+   "tidewell_reef_1.ogg"
+  ],
+  "tidewell_fish": [
+   "tidewell_fish_1.ogg"
+  ],
+  "tidewell_bell": [
+   "tidewell_bell_1.ogg"
+  ],
+  "tidewell_lamps": [
+   "tidewell_lamps_1.ogg"
+  ],
+  "tidewell_watch": [
+   "tidewell_watch_1.ogg"
   ]
  },
  "loops": [

@@ -266,7 +266,7 @@ func upgrade_tier(type_id: String) -> bool:
 	# Fast-build moment: each robot of this type gets rebuilt in a shower of sparks.
 	for r: Robot in robots():
 		if r.type_id == type_id:
-			r.tier = t
+			r.tier = maxi(r.tier, t)  # never down: see SphereFleet.upgrade_tier
 			r.rebuild_visual()
 			Vfx.burst("big_sparkle", r.global_position + Vector3(0, 0.6, 0), Color(0.5, 0.9, 1.0) if t >= 2 else Color(1.0, 0.8, 0.4))
 	Audio.play("fanfare", 1.0, -6.0)

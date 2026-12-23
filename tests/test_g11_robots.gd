@@ -213,14 +213,17 @@ func test_scoopie_mows_its_hex_lane_by_lane() -> void:
 				flips += 1
 			last_w = wv
 			flip_t = 0.0
+		var gone: Array[int] = []  # the last crumbs go together as the hex turns clean: no order among them
 		for pid: int in alive.keys():
 			if field.piece_alive[pid] == 0:
 				alive.erase(pid)
 				var sw: Dictionary = u.get("sweep", {})
 				assert_eq(int(sw.get("c", -1)), c, "the hex has its lanes")
-				lanes.append(SphereCrew.lane_of(crew._hex_xy(c, field.piece_pos[pid]).y * float(sw["sy"])))
+				gone.append(SphereCrew.lane_of(crew._hex_xy(c, field.piece_pos[pid]).y * float(sw["sy"])))
 				if b.global_position.distance_to(field.piece_pos[pid]) < 2.2:
 					took_near += 1
+		gone.sort()
+		lanes.append_array(gone)
 	assert_true(alive.is_empty(), "the whole hex is cleaned (%d of %d pieces left after %.0f s)" % [alive.size(), n_pieces, t])
 	var back: int = 0
 	for i: int in range(1, lanes.size()):
