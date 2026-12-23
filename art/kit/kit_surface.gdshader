@@ -184,7 +184,7 @@ void fragment() {
 	float g = (1.0 - smoothstep(0.0, grime_height, opos.y + (big - 0.5) * 0.4)) * grime;
 	alb = mix(alb, alb * vec3(0.42, 0.38, 0.33), g);
 	rough = mix(rough, 0.92, g);
-	float d = smoothstep(0.55, 0.95, n.y) * dust * smoothstep(0.35, 0.7, fbm3(q * 3.0 + 5.0));
+	float d = smoothstep(0.55, 0.95, n.y) * dust * smoothstep(0.25, 0.85, fbm3(q * 1.3 + 5.0) * 0.6 + r_fine * 0.4);  // thin and uneven, not in hand-size blots
 	alb = mix(alb, mix(alb, vec3(0.62, 0.56, 0.48), 0.6), d * 0.7);
 	rough = mix(rough, 0.95, d);
 	// baked AO (vertex) + texture AO
