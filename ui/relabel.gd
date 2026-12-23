@@ -22,8 +22,13 @@ static func swap(root: Node, was: String, now: String) -> void:
 		if (n is Control and not n is LineEdit and not n is TextEdit) or n is Label3D:
 			for p: StringName in PROPS:
 				var shown: Variant = n.get(p)
-				if shown is String and words.has(shown):
+				if not shown is String:
+					continue
+				var core: String = str(shown).strip_edges()  # some labels keep their distance with spaces
+				if words.has(shown):
 					n.set(p, words[shown])
+				elif core != "" and words.has(core):
+					n.set(p, str(shown).replace(core, words[core]))
 
 
 ## The words of every key in one language -> the same in the other, as they are and in capitals.

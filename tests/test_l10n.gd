@@ -337,3 +337,15 @@ func test_pet_coats_are_translated() -> void:
 		var t: Translation = load("res://locale/%s.po" % l)
 		for coat: String in preload("res://fauna/trail_cat.gd").COATS:
 			assert_ne(str(t.get_message(coat)), "", "%s: %s" % [l, coat])
+
+
+## A language change under a built screen: Juno's panel kept "  lantern robot" in the old language,
+## because the label starts with two spaces and the words were looked up with them.
+func test_a_label_with_spaces_round_it_follows_a_language_change() -> void:
+	var l := Label.new()
+	l.text = "  lantern robot"
+	add_child_autofree(l)
+	(load("res://ui/relabel.gd") as GDScript).call("swap", l, "en", "de")
+	assert_eq(l.text, "  Laternenroboter")
+	(load("res://ui/relabel.gd") as GDScript).call("swap", l, "de", "fr")
+	assert_eq(l.text, "  robot lanterne")
