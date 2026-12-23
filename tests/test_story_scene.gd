@@ -199,3 +199,24 @@ func test_the_camera_rests_under_a_memory_film() -> void:
 	assert_true(_so().cam.input_enabled)
 	if _so().layers.survey.is_open:
 		_so().layers.survey.close_view()
+
+
+func test_a_skipped_film_takes_its_sounds_along() -> void:
+	for id: String in ["roar", "fanfare"]:
+		for p: AudioStreamPlayer in Audio._players:
+			if p.stream in Audio.streams_of(id):
+				p.stop()
+	var c := Cine.new()
+	c.world = _world
+	_world.add_child(c)
+	c.begin()
+	Audio.game_t += 20.0
+	Audio.film_cue("roar", 0.2, -40.0)
+	Audio.film_cue("fanfare", 0.2, -40.0)
+	assert_eq(Audio._voices_of(Audio.streams_of("roar")), 1)
+	await _key("ui_cancel")
+	assert_true(c.skipped)
+	await get_tree().create_timer(0.6).timeout
+	assert_eq(Audio._voices_of(Audio.streams_of("roar")), 0, "the engines stop with the picture")
+	assert_eq(Audio._voices_of(Audio.streams_of("fanfare")), 0)
+	c.free()

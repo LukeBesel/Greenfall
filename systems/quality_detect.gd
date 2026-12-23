@@ -138,6 +138,13 @@ static func first_run_quality(picked: Dictionary) -> int:
 	return int(picked.get("quality", LOW)) if bool(picked.get("weak", false)) else HIGH
 
 
+## The lower preset to offer an install made before weak hardware started on Low; -1 = nothing to ask.
+## `asked`: the preset is the player's own answer already.
+static func offer(picked: Dictionary, quality: int, asked: bool) -> int:
+	var low: int = first_run_quality(picked)
+	return low if bool(picked.get("weak", false)) and not asked and quality > low else -1
+
+
 static func preset_name(q: int) -> String:
 	return TranslationServer.translate(["Low", "Medium", "High", "Ultra"][clampi(q, 0, 3)])  # l10n
 

@@ -63,6 +63,29 @@ func _ready() -> void:
 	_build_stage()
 	_build_ui()
 	building = false
+	_offer_quality()
+
+
+## An install from before built-in graphics started on Low still runs on High. Its settings file does
+## not say whether the player chose that, so the title asks, once.
+func _offer_quality() -> void:
+	var low: int = Settings.quality_offer() if DevHooks.args.is_empty() else -1
+	if low < 0:
+		return
+	while Loader.active:  # not under the loading screen
+		await get_tree().process_frame
+	if not is_inside_tree() or _leaving:
+		return
+	var now_name: String = QualityDetect.preset_name(Settings.quality)
+	var low_name: String = QualityDetect.preset_name(low)
+	var box := ChoiceBox.ask(tr("Graphics"),
+		tr("Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings.").format({"now": now_name, "low": low_name}),
+		[tr("Keep {preset}").format({"preset": now_name}), tr("Use {preset}").format({"preset": low_name})], false)
+	box.chosen.connect(func(i: int) -> void:
+		Settings.answer_quality_offer(QualityDetect.pick(QualityDetect.probe_info()), i == 1)
+		if i == 1:
+			Settings.apply_display()
+			Settings.apply_quality_to_tree(self))
 
 
 # --- 3D stage -------------------------------------------------------------------------

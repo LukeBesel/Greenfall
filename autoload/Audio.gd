@@ -332,6 +332,36 @@ func film_cue(sound: String, pitch: float, volume_db: float) -> void:
 	play(sound, pitch, volume_db, 0.04, "film")
 
 
+## One-shot players sounding for a film -> the Tween fading them out (null while they just play).
+var _film_players: Dictionary = {}
+const FILM_CUT_S: float = 0.25
+
+
+## The film was skipped: its sounds end with it. A short fade, as a cut tail clicks. The tween is
+## this autoload's own, so it runs on while the game is paused behind the numbers or a menu.
+func stop_film_cues() -> void:
+	for p: AudioStreamPlayer in _film_players.keys():
+		if not p.playing:
+			_film_players.erase(p)
+		elif _film_players[p] == null:
+			var tw := create_tween().set_ignore_time_scale()
+			tw.tween_property(p, "volume_db", -60.0, FILM_CUT_S)
+			tw.tween_callback(func() -> void:
+				p.stop()
+				_film_players.erase(p))
+			_film_players[p] = tw
+
+
+## The player takes a new sound: it is not the old film's any more.
+func _claim_player(p: AudioStreamPlayer, film: bool) -> void:
+	var tw: Tween = _film_players.get(p)
+	if tw:
+		tw.kill()
+	_film_players.erase(p)
+	if film:
+		_film_players[p] = null
+
+
 ## `tag` names where the sound comes from ("scoop", "lumi", "lights"...): data/sound.json can then
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
@@ -388,6 +418,7 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	jitter = maxf(jitter, SoundCfg.pitch_spread(sound, tag))
 	var p: AudioStreamPlayer = _players[_free_player()]
 	_next_player = (_next_player + 1) % _players.size()
+	_claim_player(p, tag == "film" or film_plays)
 	p.stream_paused = false
 	p.stream = list[pick_take(sound, list.size())]
 	p.pitch_scale = maxf(0.05, pitch * (1.0 + _rng.randf_range(-jitter, jitter)))

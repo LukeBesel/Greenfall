@@ -65,15 +65,23 @@ msgstr "基地レベル %d が必要"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:351 ui/pause_menu.gd:246
+#: autoload/SaveManager.gd:351 autoload/SaveManager.gd:392 ui/pause_menu.gd:246
 msgid "The game could not be saved. Check for free disk space."
 msgstr "ゲームを保存できませんでした。ディスクの空き容量を確認してください。"
 
-#: autoload/SaveManager.gd:485
+#: autoload/SaveManager.gd:393 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+msgid "Keep playing"
+msgstr "プレイを続ける"
+
+#: autoload/SaveManager.gd:393 ui/pause_menu.gd:249
+msgid "Quit without saving"
+msgstr "セーブせずに終了"
+
+#: autoload/SaveManager.gd:507
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "セーブファイルが壊れていて開けませんでした。ファイルは残してあります。新しいゲームを始めました。"
 
-#: autoload/SaveManager.gd:486
+#: autoload/SaveManager.gd:508
 msgid "A save file was damaged. The copy saved before it was loaded, and the damaged file is kept."
 msgstr "セーブファイルが壊れていました。ひとつ前の控えを読み込みました。壊れたファイルは残してあります。"
 
@@ -138,7 +146,7 @@ msgstr "マップ"
 msgid "Lens view"
 msgstr "レンズビュー"
 
-#: autoload/Settings.gd:20 systems/codex.gd:150 systems/homeward_director.gd:557
+#: autoload/Settings.gd:20 systems/codex.gd:150 systems/homeward_director.gd:556
 #: ui/codex_screen.gd:18 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "図鑑"
@@ -228,79 +236,79 @@ msgstr "タッチパッド"
 msgid "Paddle 1"
 msgstr "パドル 1"
 
-#: autoload/Settings.gd:777
+#: autoload/Settings.gd:797
 msgid "LMB"
 msgstr "左クリック"
 
-#: autoload/Settings.gd:778
+#: autoload/Settings.gd:798
 msgid "RMB"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:779
+#: autoload/Settings.gd:799
 msgid "MMB"
 msgstr "中クリック"
 
-#: autoload/Settings.gd:780
+#: autoload/Settings.gd:800
 msgid "Wheel up"
 msgstr "ホイール上"
 
-#: autoload/Settings.gd:781
+#: autoload/Settings.gd:801
 msgid "Wheel down"
 msgstr "ホイール下"
 
-#: autoload/Settings.gd:782
+#: autoload/Settings.gd:802
 msgid "Mouse %d"
 msgstr "マウス %d"
 
-#: autoload/Settings.gd:784 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:804 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "ボタン %d"
 
-#: autoload/Settings.gd:789
+#: autoload/Settings.gd:809
 msgid "LS left"
 msgstr "Lスティック左"
 
-#: autoload/Settings.gd:789
+#: autoload/Settings.gd:809
 msgid "LS right"
 msgstr "Lスティック右"
 
-#: autoload/Settings.gd:790
+#: autoload/Settings.gd:810
 msgid "LS up"
 msgstr "Lスティック上"
 
-#: autoload/Settings.gd:790
+#: autoload/Settings.gd:810
 msgid "LS down"
 msgstr "Lスティック下"
 
-#: autoload/Settings.gd:791
+#: autoload/Settings.gd:811
 msgid "RS left"
 msgstr "Rスティック左"
 
-#: autoload/Settings.gd:791
+#: autoload/Settings.gd:811
 msgid "RS right"
 msgstr "Rスティック右"
 
-#: autoload/Settings.gd:792
+#: autoload/Settings.gd:812
 msgid "RS up"
 msgstr "Rスティック上"
 
-#: autoload/Settings.gd:792
+#: autoload/Settings.gd:812
 msgid "RS down"
 msgstr "Rスティック下"
 
-#: autoload/Settings.gd:829
+#: autoload/Settings.gd:849
 msgid "Right-click"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:833
+#: autoload/Settings.gd:853
 msgid "Bale"
 msgstr "圧縮"
 
-#: autoload/Settings.gd:834
+#: autoload/Settings.gd:854
 msgid "%s or %s"
 msgstr "%s または %s"
 
-#: autoload/Settings.gd:844 tools/walk_opening.gd:303
+#: autoload/Settings.gd:864 tools/walk_opening.gd:303
 msgid "hold %s"
 msgstr "%s 長押し"
 
@@ -514,7 +522,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "基地レベル %d または研究「%s」が必要。"
 
 #: automation/telescope.gd:112 automation/trash_bin.gd:87 robots/fabricator/bot_fabricator.gd:122
-#: systems/camp/camp.gd:449 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:152
+#: systems/camp/camp.gd:464 systems/camp/hub_builds.gd:73 systems/camp/hub_builds.gd:152
 #: systems/camp/hub_builds.gd:162 systems/camp/hub_builds.gd:191 systems/camp/yard_builds.gd:104
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -997,7 +1005,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "眠っている：%d / %d ヘックス清掃済み"
 
 #: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1075 ui/bench_bots.gd:689
-#: ui/globe_view.gd:787 ui/system_map.gd:917
+#: ui/globe_view.gd:793 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d / %d 基地が清掃済み"
 
@@ -1021,7 +1029,7 @@ msgstr "基地%dか所がすべてそろった。ロケットでドライブを�
 msgid "100% restored"
 msgstr "再生率100%"
 
-#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:778
+#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:784
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · 基地周辺 · %s%%清掃済み"
 
@@ -1037,7 +1045,7 @@ msgstr "ロケットは飛行中。"
 msgid "Bases awake: %d of %d"
 msgstr "目を覚ました基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:244 tools/walk_travel.gd:1492 ui/rockets_panel.gd:51
+#: planet/sites/orbit_sites.gd:244 tools/walk_travel.gd:1498 ui/rockets_panel.gd:51
 msgid "Flying costs nothing."
 msgstr "飛ぶのにお金はかからない。"
 
@@ -1361,7 +1369,7 @@ msgstr "ロック中 · 研究 %s"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:961 robots/fabricator/bot_fabricator.gd:991
 #: robots/fabricator/bot_fabricator.gd:1030 robots/fabricator/bot_fabricator.gd:1068 robots/fabricator/bot_fabricator.gd:1079
-#: robots/sphere/sphere_fleet.gd:92 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:97 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:663 ui/bench_bots.gd:714 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
@@ -1378,7 +1386,7 @@ msgstr "パーツが足りない"
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
-#: ui/bench_bots.gd:398 ui/globe_view.gd:671
+#: ui/bench_bots.gd:398 ui/globe_view.gd:677
 msgid "Not enough %s"
 msgstr "%sが足りない"
 
@@ -1782,12 +1790,12 @@ msgstr "%sを押し込んで最寄りのロボットを送る"
 msgid "%s · Next job"
 msgstr "%s · 次の仕事"
 
-#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:770 ui/globe_view.gd:780
+#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:776 ui/globe_view.gd:786
 #: ui/system_map.gd:721
 msgid "%s%% clean"
 msgstr "清掃率 %s%%"
 
-#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:771
+#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:777
 msgid "%s of %s hexes"
 msgstr "%s / %s ヘックス"
 
@@ -1799,7 +1807,7 @@ msgstr "%s · 目標：清掃率%d%%"
 msgid "Goal area"
 msgstr "目標エリア"
 
-#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:786
+#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:792
 msgid "Base areas"
 msgstr "基地周辺"
 
@@ -1808,7 +1816,7 @@ msgid "Dirty"
 msgstr "汚れあり"
 
 #: robots/sphere/command_overlay.gd:632 ui/builder_panel.gd:21 ui/globe_view.gd:246
-#: ui/hud.gd:688 ui/settings_panel.gd:988 data/hex_levels.json:auto_levels[1].name
+#: ui/hud.gd:688 ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name
 #: data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "きれい"
@@ -2085,31 +2093,31 @@ msgstr "%sが砂にはまったよ！Junoのマップを開いて「救助」ま
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%sが泥にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
 
-#: robots/sphere/sphere_fleet.gd:95
+#: robots/sphere/sphere_fleet.gd:100
 msgid "Your Parts Finder is already on duty."
 msgstr "パーツ探査機はもう作業中。"
 
-#: robots/sphere/sphere_fleet.gd:98
+#: robots/sphere/sphere_fleet.gd:103
 msgid "A Parts Finder is already on order."
 msgstr "パーツ探査機は注文済み。"
 
-#: robots/sphere/sphere_fleet.gd:117
+#: robots/sphere/sphere_fleet.gd:122
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "組み立てに1分かかるよ。その間も掃除できるよ。"
 
-#: robots/sphere/sphere_fleet.gd:129 story/objectives.gd:1565
+#: robots/sphere/sphere_fleet.gd:134 story/objectives.gd:1565
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%sが完成！ボットベイに戻って出発させよう。"
 
-#: robots/sphere/sphere_fleet.gd:258 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:263 systems/camp/machine_reveal.gd:51
 msgid "%s built."
 msgstr "%s を建てた。"
 
-#: robots/sphere/sphere_fleet.gd:261
+#: robots/sphere/sphere_fleet.gd:266
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "こちらは%s！ 最初のScoopieがお掃除を始めるよ。"
 
-#: robots/sphere/sphere_fleet.gd:263
+#: robots/sphere/sphere_fleet.gd:268
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s ができた。そうじを始める。"
 
@@ -2129,11 +2137,11 @@ msgstr "%sの塗料を発見！作業台のそばのロッカーで試そう。"
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス %d 個！"
 
-#: scenes/slice_orbit.gd:629 systems/camp/camp.gd:210 tools/orbit_roundtrip.gd:569
+#: scenes/slice_orbit.gd:629 systems/camp/camp.gd:211 tools/orbit_roundtrip.gd:569
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:629 systems/camp/camp.gd:211 ui/hud.gd:898
+#: scenes/slice_orbit.gd:629 systems/camp/camp.gd:212 ui/hud.gd:898
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
@@ -2145,7 +2153,7 @@ msgstr "作業台にもっと近づこう。"
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr "アップグレードには作業台が必要。基地に戻ろう。"
 
-#: scenes/slice_orbit.gd:1362 systems/camp/camp.gd:256
+#: scenes/slice_orbit.gd:1362 systems/camp/camp.gd:257
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで %s を押してアップグレードを買おう。"
 
@@ -2190,13 +2198,9 @@ msgstr "作ったロボット"
 msgid "Time played"
 msgstr "プレイ時間"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:426
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:456
 msgid "Wishlist on Steam"
 msgstr "Steamでウィッシュリストに追加"
-
-#: steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
-msgid "Keep playing"
-msgstr "プレイを続ける"
 
 #: steam/demo_end_screen.gd:92
 msgid "Title screen"
@@ -2206,11 +2210,11 @@ msgstr "タイトル画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "プレイを続ける：最初の地区は基地レベル %d のまま遊べます。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1142 ui/main_menu.gd:700
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1142 ui/main_menu.gd:730
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:952 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:958 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr "%d 分"
 
@@ -2238,7 +2242,7 @@ msgstr "入植者たちは、もう帰ってこられる。"
 msgid "Thank you, {name}. We are home."
 msgstr "ありがとう、{name}。ここがわたしたちの家だよ。"
 
-#: story/bloom_finale.gd:237
+#: story/bloom_finale.gd:234
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
 msgstr "Cradle号が帰還した。シードアークが開いた。Verdanceで咲く花は、すべて次の波の力になる。進み具合はホログラム（{open_globe}）で見られる。"
 
@@ -2246,55 +2250,55 @@ msgstr "Cradle号が帰還した。シードアークが開いた。Verdanceで�
 msgid "Chapter %d · %s"
 msgstr "第%d章 · %s"
 
-#: story/core_charge.gd:279
+#: story/core_charge.gd:273
 msgid "Bloom Core 25%: WREN's signal is clear now."
 msgstr "ブルームコア 25%：WRENの信号がはっきりした。"
 
-#: story/core_charge.gd:285
+#: story/core_charge.gd:279
 msgid "Bloom Core 100%. Lumi's core is full of green light."
 msgstr "ブルームコア 100%。Lumiのコアは緑の光でいっぱい。"
 
-#: story/core_charge.gd:312
+#: story/core_charge.gd:306
 msgid "Bloom Core  25%"
 msgstr "ブルームコア  25%"
 
-#: story/core_charge.gd:313
+#: story/core_charge.gd:307
 msgid "There. The signal holds now. I can hear you clearly, Lumi."
 msgstr "よし。信号が安定したよ。Lumi、はっきり聞こえる。"
 
-#: story/core_charge.gd:333
+#: story/core_charge.gd:327
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "ある記憶  ·  Cradle号の庭園デッキ"
 
-#: story/core_charge.gd:344
+#: story/core_charge.gd:338
 msgid "Remember the garden deck? You watered every bed twice, just to be sure."
 msgstr "庭園デッキのこと、覚えてる？念のためにって、どの苗床も2回ずつ水をあげてたよね。"
 
-#: story/core_charge.gd:347
+#: story/core_charge.gd:341
 msgid "Every patch you clean down there turns into a bed like these. You're not lost, Lumi. You're bringing it back."
 msgstr "きみが下できれいにした場所は、どこもこんな花壇になる。迷子なんかじゃないよ、Lumi。きみが取り戻しているんだ。"
 
-#: story/core_charge.gd:378
+#: story/core_charge.gd:372
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "半分充電。光ってるよ、Lumi。ちゃんと光ってる。こんなに明るくなれるの、忘れてた。"
 
-#: story/core_charge.gd:381
+#: story/core_charge.gd:375
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "ブルームコア 50%：Lumiの輝きが戻った。ここ何年でいちばん明るい。"
 
-#: story/core_charge.gd:414
+#: story/core_charge.gd:408
 msgid "That night..."
 msgstr "あの夜……"
 
-#: story/core_charge.gd:438
+#: story/core_charge.gd:432
 msgid "Lumi, look up. That light. West to east, steady, not twinkling."
 msgstr "Lumi、上を見て。あの光。西から東へ、ゆっくりと、またたかずに。"
 
-#: story/core_charge.gd:443
+#: story/core_charge.gd:437
 msgid "That's the Cradle. I can see your lamp from here. Can you see mine?"
 msgstr "あれがCradle号だよ。ここからきみの明かりが見える。わたしの明かりも見える？"
 
-#: story/core_charge.gd:453
+#: story/core_charge.gd:447
 msgid "Bloom Core 75%. Look for the Cradle crossing the night sky."
 msgstr "ブルームコア 75%。夜空を横切るCradle号を探してみよう。"
 
@@ -2935,7 +2939,7 @@ msgstr "残り %s"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "掃除を続けよう。ロボットが完成したら戻ってきてね。"
 
-#: story/objectives.gd:1564 systems/camp/bot_bay.gd:249 ui/bench_bots.gd:362
+#: story/objectives.gd:1564 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:362
 msgid "Release %s"
 msgstr "%sを出発させる"
 
@@ -3005,7 +3009,7 @@ msgstr "仲間がベールを売る間に、金属を集めてパーツを手に
 msgid "Stack another bale or sell at the scale."
 msgstr "もう1個積むか、はかりで売ろう。"
 
-#: story/objectives.gd:3759 ui/settings_panel.gd:963
+#: story/objectives.gd:3759 ui/settings_panel.gd:964
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
@@ -3218,7 +3222,7 @@ msgstr "信号途絶"
 msgid "CH 4  ·  OLD TOWN NEWS  ·  LAST BROADCAST"
 msgstr "4チャンネル  ·  旧市街ニュース  ·  最後の放送"
 
-#: story/tv_broadcast.gd:118 story/vision_player.gd:104
+#: story/tv_broadcast.gd:118 story/vision_player.gd:105
 msgid "{interact}  [k]/ Esc  [/k]turn it off"
 msgstr "{interact}  [k]/ Esc  [/k]消す"
 
@@ -3537,7 +3541,7 @@ msgid "Unlocks after %d requests"
 msgstr "依頼 %d 件で解放"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:437 ui/glim_panel.gd:734
-#: ui/globe_view.gd:905 ui/holo_frame.gd:132 ui/locker_panel.gd:268
+#: ui/globe_view.gd:911 ui/holo_frame.gd:132 ui/locker_panel.gd:268
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:848
 msgid "Locked"
 msgstr "ロック中"
@@ -3861,43 +3865,43 @@ msgstr "Verdanceの着陸ヤードで造る"
 msgid "Rocket drive built: %s."
 msgstr "ロケットのドライブが完成：%s。"
 
-#: systems/homeward_director.gd:557 ui/pause_menu.gd:97
+#: systems/homeward_director.gd:556 ui/pause_menu.gd:97
 msgid "Codex  [%s]"
 msgstr "図鑑  [%s]"
 
-#: systems/homeward_director.gd:594
+#: systems/homeward_director.gd:593
 msgid "Intercepted: %s"
 msgstr "傍受：%s"
 
-#: systems/homeward_director.gd:648
+#: systems/homeward_director.gd:647
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:724
+#: systems/homeward_director.gd:723
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみは五つの星をまるごと照らしたんだね。"
 
-#: systems/homeward_director.gd:725
+#: systems/homeward_director.gd:724
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみは星をまるごと照らしたんだね。"
 
-#: systems/homeward_director.gd:780
+#: systems/homeward_director.gd:779
 msgid "%s is restored. System: %d%%."
 msgstr "%s が再生した。星系：%d%%。"
 
-#: systems/homeward_director.gd:783
+#: systems/homeward_director.gd:782
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遺物：%s。家宝の選択権 +1（アークブリッジ）。"
 
-#: systems/homeward_director.gd:1053
+#: systems/homeward_director.gd:1052
 msgid "E   launch home"
 msgstr "E   ふるさとへ発射"
 
-#: systems/homeward_director.gd:1053
+#: systems/homeward_director.gd:1052
 msgid "E   plant the last seed"
 msgstr "E   最後の種を植える"
 
-#: systems/homeward_director.gd:1074
+#: systems/homeward_director.gd:1073
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最後の種が土に入った。準備は全部できた。もう一度ここで {interact} を押すと、ふるさとへ発射する。"
 
@@ -4005,7 +4009,7 @@ msgstr "{robot} の{stat} +{amount}"
 msgid "The Ark Bridge opens once the Cradle has come home."
 msgstr "アークブリッジはCradle号が帰ってきたら開く。"
 
-#: systems/late_director.gd:154
+#: systems/late_director.gd:148
 msgid "Cradle Mode: the ark's seed vault holds seeds for other worlds. Pause > Ark Bridge to see them and the Heirlooms your restoration has unlocked, or seed a new world. Garden Mode ({garden_mode}) is open too."
 msgstr "Cradleモード：箱舟の種子庫には、ほかの世界のための種がある。ポーズ > アークブリッジで、種と、再生で解放した家宝を見たり、新しい世界に種をまいたりできる。ガーデンモード（{garden_mode}）も使える。"
 
@@ -4078,20 +4082,20 @@ msgstr "プロフィール %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d 時間"
 
-#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "低"
 
-#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 #: ui/settings_panel.gd:752
 msgid "Medium"
 msgstr "中"
 
-#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "高"
 
-#: systems/quality_detect.gd:142 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "最高"
 
@@ -4499,19 +4503,19 @@ msgstr "Junoのピンに向かって区画を掃除しよう。"
 msgid "Your map pin stays put."
 msgstr "マップのピンはそのままだよ。"
 
-#: systems/camp/bot_bay.gd:95 ui/hud.gd:888
+#: systems/camp/bot_bay.gd:105 ui/hud.gd:888
 msgid "E   open the Bot Bay"
 msgstr "E   ボットベイを開く"
 
-#: systems/camp/camp.gd:433
+#: systems/camp/camp.gd:448
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s（Lv %d）：アップグレード完了"
 
-#: systems/camp/camp.gd:439
+#: systems/camp/camp.gd:454
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s（Lv %d）：%s にアップグレード（%s）"
 
-#: systems/camp/camp.gd:445
+#: systems/camp/camp.gd:460
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "ゴミ箱をアップグレード：%s。ここではベールが %d%% で売れる。"
 
@@ -5001,8 +5005,8 @@ msgstr "ボットファブリケーターはロボットごとに、組み立て
 msgid "Machines"
 msgstr "機械"
 
-#: tools/focus_shot.gd:65 tools/full_run.gd:485 tools/title_walk.gd:176
-#: tools/walk_opening.gd:1188 tools/walk_pad.gd:573 ui/main_menu.gd:429
+#: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:176
+#: tools/walk_opening.gd:1188 tools/walk_pad.gd:573 ui/main_menu.gd:459
 #: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr "終了"
@@ -5016,7 +5020,7 @@ msgstr "アップグレード"
 msgid "Watch the opening again"
 msgstr "オープニングをもう一度見る"
 
-#: tools/title_walk.gd:90 ui/ending_stats.gd:99 ui/main_menu.gd:397
+#: tools/title_walk.gd:90 ui/ending_stats.gd:99 ui/main_menu.gd:427
 #: ui/profile_picker.gd:132
 msgid "Continue"
 msgstr "つづきから"
@@ -5037,7 +5041,7 @@ msgstr "名前変更"
 msgid "Delete"
 msgstr "削除"
 
-#: tools/title_walk.gd:100 ui/main_menu.gd:409 ui/profile_picker.gd:134
+#: tools/title_walk.gd:100 ui/main_menu.gd:439 ui/profile_picker.gd:134
 #: ui/profile_picker.gd:300 ui/tunes_picker.gd:558
 msgid "Play"
 msgstr "あそぶ"
@@ -5046,12 +5050,12 @@ msgstr "あそぶ"
 msgid "Erase and start"
 msgstr "消去して始める"
 
-#: tools/title_walk.gd:176 tools/walk_pad_title.gd:78 ui/main_menu.gd:427
-#: ui/main_menu.gd:834 ui/pause_menu.gd:142
+#: tools/title_walk.gd:176 tools/walk_pad_title.gd:78 ui/main_menu.gd:457
+#: ui/main_menu.gd:864 ui/pause_menu.gd:142
 msgid "Settings"
 msgstr "設定"
 
-#: tools/title_walk.gd:234 ui/key_names.gd:14 ui/main_menu.gd:875
+#: tools/title_walk.gd:234 ui/key_names.gd:14 ui/main_menu.gd:905
 #: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
 msgid "Back"
 msgstr "戻る"
@@ -5081,7 +5085,7 @@ msgstr "作業台で追加強化も可能"
 msgid "Fly"
 msgstr "飛ぶ"
 
-#: tools/walk_travel.gd:1428 ui/system_map.gd:1039
+#: tools/walk_travel.gd:1434 ui/system_map.gd:1039
 msgid "Rocket not ready"
 msgstr "ロケットの準備ができていない"
 
@@ -5190,7 +5194,7 @@ msgstr "新しい世界に種をまく"
 msgid "The Cradle has to come home first."
 msgstr "まずはCradle号が帰ってこないと。"
 
-#: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:537
+#: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:543
 #: ui/rockets_panel.gd:101 ui/system_map.gd:858
 msgid "Launch"
 msgstr "発射"
@@ -5392,14 +5396,14 @@ msgstr "%d秒ごとに空きロボットを探して無料で移動。支払い�
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:98
 #: ui/bench_lists.gd:109 ui/bench_lists.gd:118 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:861
+#: ui/settings_panel.gd:862
 msgid "On"
 msgstr "オン"
 
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:109
 #: ui/bench_lists.gd:118 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:861
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:862
 msgid "Off"
 msgstr "オフ"
 
@@ -5424,12 +5428,12 @@ msgstr "%sの残り時間"
 msgid "You’ll need %s to refill the reserve."
 msgstr "強化後は備蓄が%s不足します。"
 
-#: ui/bench_bots.gd:761 ui/globe_view.gd:776
+#: ui/bench_bots.gd:761 ui/globe_view.gd:782
 msgid "This base"
 msgstr "この基地"
 
 #: ui/bench_lists.gd:15 ui/photo_mode.gd:389 ui/photo_mode.gd:416
-#: ui/settings_panel.gd:988 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
+#: ui/settings_panel.gd:989 ui/tunes_picker.gd:326 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -6206,7 +6210,7 @@ msgstr "ゴミから、ていねいに作りました"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "コード、プロシージャルメッシュ、合成した音楽と効果音、テキストはGreenfallのオリジナルです。"
 
-#: ui/credits_roll.gd:152 ui/main_menu.gd:889
+#: ui/credits_roll.gd:152 ui/main_menu.gd:919
 msgid "Music by Lucas"
 msgstr "音楽：Lucas"
 
@@ -6625,7 +6629,7 @@ msgstr "ランタンのロボット"
 msgid "Music"
 msgstr "ミュージック"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1270
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1276
 msgid "%s  close"
 msgstr "%s  閉じる"
 
@@ -6786,59 +6790,59 @@ msgstr "基地間を移動"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     {@dpad}  発射リスト     [/p]{open_globe}  閉じる"
 
-#: ui/globe_view.gd:326 ui/globe_view.gd:1277
+#: ui/globe_view.gd:326 ui/globe_view.gd:1283
 msgid "Find Lumi"
 msgstr "Lumiをさがす"
 
-#: ui/globe_view.gd:534
+#: ui/globe_view.gd:540
 msgid "%d sectors away"
 msgstr "%d セクター先"
 
-#: ui/globe_view.gd:705
+#: ui/globe_view.gd:711
 msgid "%s HEXES CLEAN"
 msgstr "きれいなヘックス %s"
 
-#: ui/globe_view.gd:707
+#: ui/globe_view.gd:713
 msgid "Map made %s ago%s"
 msgstr "%s前にマップ作成%s"
 
-#: ui/globe_view.gd:707
+#: ui/globe_view.gd:713
 msgid "   ·   OUTDATED"
 msgstr "   ·   古い情報"
 
-#: ui/globe_view.gd:708
+#: ui/globe_view.gd:714
 msgid "New map      %s"
 msgstr "新しいマップ      %s"
 
-#: ui/globe_view.gd:730
+#: ui/globe_view.gd:736
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "清掃済み %d%%  ·  %sの再生率 %d%%"
 
-#: ui/globe_view.gd:761 ui/globe_view.gd:781 ui/system_map.gd:925
+#: ui/globe_view.gd:767 ui/globe_view.gd:787 ui/system_map.gd:925
 msgid "%s of %s hexes around the bases"
 msgstr "基地のまわり %s / %s ヘックス"
 
-#: ui/globe_view.gd:807
+#: ui/globe_view.gd:813
 msgid "%s   %d%% CLEAN"
 msgstr "%s   清掃率 %d%%"
 
-#: ui/globe_view.gd:934
+#: ui/globe_view.gd:940
 msgid "of the ground around your bases is clean"
 msgstr "基地のまわりの地面がきれい"
 
-#: ui/globe_view.gd:936
+#: ui/globe_view.gd:942
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "この星で取り戻した土地  ·  陸のヘックス %s / %s"
 
-#: ui/globe_view.gd:1266
+#: ui/globe_view.gd:1272
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  星を回す     {zoom_out}{zoom_in}  ズーム"
 
-#: ui/globe_view.gd:1267
+#: ui/globe_view.gd:1273
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "ドラッグで星を回す。スクロールでズーム。"
 
-#: ui/globe_view.gd:1276
+#: ui/globe_view.gd:1282
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
@@ -7554,91 +7558,107 @@ msgstr "クリア"
 msgid "Unsaved changes"
 msgstr "未保存の変更"
 
-#: ui/main_menu.gd:347
+#: ui/main_menu.gd:81 ui/settings_panel.gd:12
+msgid "Graphics"
+msgstr "グラフィック"
+
+#: ui/main_menu.gd:82
+msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
+msgstr "グラフィック設定は「{now}」です。このパソコンには重めです。「{low}」のほうがなめらかに動きます。設定でいつでも変更できます。"
+
+#: ui/main_menu.gd:83
+msgid "Keep {preset}"
+msgstr "「{preset}」のままにする"
+
+#: ui/main_menu.gd:83
+msgid "Use {preset}"
+msgstr "「{preset}」にする"
+
+#: ui/main_menu.gd:377
 msgid "One small robot. One very big cleanup."
 msgstr "小さなロボット。とても大きなお片づけ。"
 
-#: ui/main_menu.gd:351
+#: ui/main_menu.gd:381
 msgid "DEMO  ·  the first district"
 msgstr "体験版  ·  最初の地区"
 
-#: ui/main_menu.gd:418
+#: ui/main_menu.gd:448
 msgid "New profile"
 msgstr "新しいプロフィール"
 
-#: ui/main_menu.gd:421
+#: ui/main_menu.gd:451
 msgid "Profiles"
 msgstr "プロフィール"
 
-#: ui/main_menu.gd:421
+#: ui/main_menu.gd:451
 msgid "Rename, start over, delete"
 msgstr "名前変更、最初から、削除"
 
-#: ui/main_menu.gd:437
+#: ui/main_menu.gd:467
 msgid "Made with Godot"
 msgstr "Godotで制作"
 
-#: ui/main_menu.gd:700
+#: ui/main_menu.gd:730
 msgid "%dm"
 msgstr "%d分"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "Jan"
 msgstr "1月"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "Feb"
 msgstr "2月"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "Mar"
 msgstr "3月"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "Apr"
 msgstr "4月"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "May"
 msgstr "5月"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "Jun"
 msgstr "6月"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "Jul"
 msgstr "7月"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "Aug"
 msgstr "8月"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "Sep"
 msgstr "9月"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "Oct"
 msgstr "10月"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "Nov"
 msgstr "11月"
 
-#: ui/main_menu.gd:711
+#: ui/main_menu.gd:741
 msgid "Dec"
 msgstr "12月"
 
-#: ui/main_menu.gd:834
+#: ui/main_menu.gd:864
 msgid "Credits"
 msgstr "クレジット"
 
-#: ui/main_menu.gd:860
+#: ui/main_menu.gd:890
 msgid "CREDITS"
 msgstr "クレジット"
 
-#: ui/main_menu.gd:888
+#: ui/main_menu.gd:918
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -7648,11 +7668,11 @@ msgstr ""
 "コード、プロシージャルメッシュ、合成オーディオ、テキストはGreenfallのオリジナルです。\n"
 "\n"
 
-#: ui/main_menu.gd:892
+#: ui/main_menu.gd:922
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "サードパーティ素材：CC0、Poly Haven（polyhaven.com）。"
 
-#: ui/main_menu.gd:910
+#: ui/main_menu.gd:940
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 
@@ -7731,10 +7751,6 @@ msgstr "思い出の品"
 #: ui/pause_menu.gd:148 ui/pause_menu.gd:266
 msgid "Saves the game and goes back to the title screen."
 msgstr "ゲームをセーブしてタイトル画面に戻ります。"
-
-#: ui/pause_menu.gd:249
-msgid "Quit without saving"
-msgstr "セーブせずに終了"
 
 #: ui/photo_filters.gd:11
 msgid "Natural"
@@ -8339,10 +8355,6 @@ msgid "Audio"
 msgstr "オーディオ"
 
 #: ui/settings_panel.gd:12
-msgid "Graphics"
-msgstr "グラフィック"
-
-#: ui/settings_panel.gd:12
 msgid "Gameplay"
 msgstr "ゲームプレイ"
 
@@ -8671,15 +8683,15 @@ msgstr "画面のフラッシュ・揺れ・ちらつきなし。カメラも穏
 msgid "Camera shake"
 msgstr "カメラの揺れ"
 
-#: ui/settings_panel.gd:959
+#: ui/settings_panel.gd:960
 msgid "WREN"
 msgstr "WREN"
 
-#: ui/settings_panel.gd:988
+#: ui/settings_panel.gd:989
 msgid "Next step"
 msgstr "次の手順"
 
-#: ui/settings_panel.gd:988
+#: ui/settings_panel.gd:989
 msgid "Can't / danger"
 msgstr "不可／危険"
 
