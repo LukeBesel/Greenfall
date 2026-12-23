@@ -289,6 +289,7 @@ static func ground_cover(kit: AnvilEnv, root: Node3D, radius: float, keep_r: flo
 	var flower: ArrayMesh = Meadow._flower_mesh()
 	var gmat := ShaderMaterial.new()
 	gmat.shader = preload("res://planet/planets/anvil/anvil_grass.gdshader")
+	FloraKit.sways(gmat)
 	for kind: int in 2:
 		var want: int = grass_n if kind == 0 else flower_n
 		var xfs: Array[Transform3D] = []

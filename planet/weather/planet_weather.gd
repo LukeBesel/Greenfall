@@ -17,6 +17,7 @@ extends Node3D
 ## The most a spell may thicken the distance fog.
 const FOG_MAX: float = 2.2
 const EASE_S: float = 24.0
+const SLOW_S: float = 0.1
 
 signal spell_began(id: String)
 signal spell_ended(id: String)
@@ -40,6 +41,8 @@ var light := Color.WHITE
 var sun_dir := Vector3.UP
 var sun_tint := Color.WHITE
 var gust: float = 1.0
+## True in one frame of every SLOW_S: what changes over seconds is worked out and sent then.
+var slow: bool = true
 
 var _world: Node
 var _axes := Basis.IDENTITY
@@ -48,6 +51,7 @@ var _held: float = -1.0
 var _held_clean: float = -1.0
 var _rng := RandomNumberGenerator.new()
 var _save_t: float = 0.0
+var _slow_t: float = 0.0
 var _spells: Dictionary = {}  # id -> its block
 
 
@@ -74,6 +78,7 @@ static func attach(world: Node, p_sky: SkyDirector) -> PlanetWeather:
 	w.rainfall = world.get_node_or_null("Rainfall") as Rainfall
 	w.setup(c)
 	world.add_child(w)
+	w.add_child(WeatherReactions.make(w, world))  # Lumi, the crew and the plants take a little notice
 	p_sky.air_fn = w.color_air
 	return w
 
@@ -250,6 +255,11 @@ func eased(key: String, rest: float) -> float:
 	return lerpf(rest, float(_spells[spell][key]), level())
 
 
+## Anything else the present spell says ("leaves", "lovely"), or `fallback`.
+func says(key: String, fallback: Variant = null) -> Variant:
+	return (_spells[spell] as Dictionary).get(key, fallback) if spell != "" else fallback
+
+
 func _process(delta: float) -> void:
 	if sky == null or not sky.eye_fn.is_valid():
 		return
@@ -258,12 +268,20 @@ func _process(delta: float) -> void:
 	elif _held >= 0.0:
 		strength = _held
 	clean = _held_clean if _held_clean >= 0.0 else clampf(sky.clarity * 0.8 + (1.0 - sky.haze) * 0.2, 0.0, 1.0)
+	_slow_t -= delta
+	slow = _slow_t <= 0.0
+	if slow:
+		_slow_t = SLOW_S
 	_follow(delta)
 	var shown: float = level()
 	var hidden: bool = sky.fog_scale < 0.99 or (sky.space_fn.is_valid() and bool(sky.space_fn.call()))
-	var uses: Dictionary = _spells[spell].get("layers", {}) if spell != "" else {}
+	if shown <= 0.0 or hidden:
+		for id: String in layers:
+			(layers[id] as WeatherLayer).step(delta, 0.0, gust, clean, self)
+		return
+	var uses: Dictionary = _spells[spell].get("layers", {})
 	for id: String in layers:
-		var a: float = 0.0 if hidden else shown * float(uses.get(id, 0.0))
+		var a: float = shown * float(uses.get(id, 0.0))
 		(layers[id] as WeatherLayer).step(delta, clampf(a, 0.0, 1.0), gust, clean, self)
 
 
@@ -289,7 +307,7 @@ func _follow(delta: float) -> void:
 	var p: Vector3 = sky.player_fn.call() if sky.player_fn.is_valid() else e - up * 3.0
 	ground_y = lerpf(ground_y, clampf(p.length() - e.length(), -12.0, 0.5), clampf(delta * 6.0, 0.0, 1.0))
 	# The colour of the hour: pale by day, gold with a low sun, dim blue at night.
-	if sky.sun:
+	if slow and sky.sun:
 		sun_dir = sky.sun.global_basis.z
 		sun_tint = sky.sun.light_color * clampf(sky.sun.light_energy * 0.4, 0.0, 1.0)
 		var by_day := Color(1, 1, 1).lerp(sky.sun.light_color, 0.55)

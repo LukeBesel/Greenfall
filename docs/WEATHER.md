@@ -15,9 +15,19 @@ Rules: no flashes, no camera shake, nothing sudden, and the way ahead always sho
 - `layers`: what the air can carry. Each is one draw that moves in its shader.
   - `kind` "drift": small pieces. `count`, `box` half extents round the camera (m), `size` (m), `stretch` (seconds of path a piece is drawn out to; 0 round), `sway` / `sway_speed`, `shape` (0 grain, 1 tumbling leaf), `drift` [x, up, z] m/s, `alpha`(`_clean`), `color` / `color_b` (`_clean`), `glow` + `glow_color` + `glow_day` (own light; night only unless `glow_day`), `glint` (lit from behind toward a low sun).
   - `kind` "veil": wide thin upright sheets. `count`, `box`, `card` [w, h] m, `clear_m` (none nearer than this), `ribbon` (0 soft banks, 1 low streamers), `rise` (m climbed in a life: steam), `drift`, `alpha`, `color`, `glint`.
-- `spells`: `id`, `when` (any, day, night, low_sun, after_rain), `weight`, `amount`, `lasts` [from, to] s, `layers` {layer: share 0..1}, `air` {`fog` colour, `fog_mix`, `fog_mult`, `sun`, `ambient`; each may have a `_clean` twin}, `sky` {sky shader number: value it eases toward}, and what others read with `PlanetWeather.eased()`: `wind` (plants, wind sound), `lamps` (robot lamps).
+- `spells`: `id`, `when` (any, day, night, low_sun, after_rain), `weight`, `amount`, `lasts` [from, to] s, `layers` {layer: share 0..1}, `air` {`fog` colour, `fog_mix`, `fog_mult`, `sun`, `ambient`; each may have a `_clean` twin}, `sky` {sky shader number: value it eases toward}, and what others read with `PlanetWeather.eased()`: `wind` (0.7 to 1.5; plants, cloth, wind sound) and `lamps` (1 to 1.6; robot lamps). Two more, both optional: `leaves` ("sand", "snow", "ash" or "wet": what sticks to Lumi) and `"lovely": true` (worth a look up when it begins).
 
-Reading it from other code: `PlanetWeather.of(world)`, then `.spell` (id or ""), `.level()` (0..1, how strong it shows now), signals `spell_began(id)` and `spell_ended(id)`.
+## Who takes notice
+
+`planet/weather/weather_reactions.gd`, a child of PlanetWeather, works five times a second and puts everything back when the planet is left:
+
+- **Plants and cloth** follow `wind`; rain and snow add a little. A new swaying material joins with one line where it is made: `FloraKit.sways(material, "its sway number", its normal value)`.
+- **Robot headlights** follow `lamps`. Far robots have no headlights drawn, so they don't change.
+- **Lumi**, only while he stands idle: lids a little lower in sand and ash; at most once in 90 s he shakes off what the spell `leaves` (rain: a flick of the fin); one look up when a `lovely` spell begins.
+- **One near robot** nods now and then in sand, snow or ash. Work goes on at the same pace.
+- Reduced motion: no shake, look or nod, and never more wind than normal. Juno is left alone: his squint is tied to his lamp.
+
+Reading it from other code: `PlanetWeather.of(world)`, then `.spell` (id or ""), `.level()` (0..1, how strong it shows now), `.says(key)` (anything else in the spell's block), signals `spell_began(id)` and `spell_ended(id)`.
 
 ## Looking at it
 
