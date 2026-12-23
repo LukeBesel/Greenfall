@@ -373,7 +373,7 @@ func update(delta: float) -> void:
 		_escape_t -= delta
 		_move = _escape_dir
 		return
-	if not (_do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_pet(p) or _do_garden(p)):
+	if not (_do_find(p) or _do_tin(p) or _do_bench(p) or _do_shard(p) or _do_dump(p) or _do_deliver(p) or _do_pickup(p) or _do_pet(p) or _do_garden(p)):
 		_do_clean(p)
 	_leap_trash(p, delta)
 	_watch_stuck(p, delta)
@@ -587,6 +587,37 @@ func _do_bench(p: Patch) -> bool:
 		_last_bench_t = _now()
 		_shop(_shopping_list())
 	return true
+
+
+## [tw-finds] A later planet's keepsakes and CDs: its card can ask for one, and waits for it. One that
+## shows is fetched when it is near or when the card asks; one under the trash gets its hex cleaned
+## first, when the card asks or at a far base (the bot does not fly back for a CD).
+func _do_find(p: Patch) -> bool:
+	if PlanetSteps.finds_here("treasures_found") < 0 or not p.carried.is_empty():
+		return false
+	var asked: String = _card_key()
+	for key: String in ["treasures_found", "cds_found"]:
+		var spot: Variant = PlanetSteps.find_spot(world, key)
+		if not (spot is Vector3) or float(_find_t.get(spot, 0.0)) > 90.0:
+			continue
+		var h: int = world.field.hex_at(spot)
+		if h >= 0 and not world.field.is_clean(h):
+			if (key == asked or _at_far()) and not _skip_hex.has(h) and not _far_given_up.has(h):
+				_focus_hex = h
+				_far_cells[h] = true  # kept by _far_focus too
+			continue
+		if key != asked and p.global_position.distance_to(spot) > 40.0:
+			continue
+		_find_t[spot] = float(_find_t.get(spot, 0.0)) + _dt  # out of reach: a person would give up on it
+		_set_task("find")
+		if _go(p, spot, 1.2) < 2.2 and _cooldown <= 0.0:
+			_interact = true
+			_cooldown = 1.0
+		return true
+	return false
+
+
+var _find_t: Dictionary = {}
 
 
 func _do_shard(p: Patch) -> bool:

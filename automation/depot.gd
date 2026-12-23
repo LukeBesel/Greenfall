@@ -94,6 +94,11 @@ func _over_plate(d: Vector3) -> bool:
 	return d.x * d.x + d.z * d.z <= pad_radius * pad_radius
 
 
+## [grow] No point pad_contains takes is farther off than this (squared metres).
+func _reach_sq() -> float:
+	return pad_radius * pad_radius + INTAKE_HEIGHT * INTAKE_HEIGHT if JunkCube.planet_radius > 0.0 else INF
+
+
 ## A world point in the depot's frame (unscaled): y is height above the pad.
 func _local(world_pos: Vector3) -> Vector3:
 	return global_basis.orthonormalized().inverse() * (world_pos - global_position)
@@ -186,9 +191,13 @@ func _physics_process(delta: float) -> void:
 		if _at_pad_height(d):
 			_feed_player(d)
 	# Ground deliveries still run while the pilot is away.
+	# [grow] Every bale in the world is looked at each tick, and most lie nowhere near this scale: one
+	# distance rules those out before pad_contains turns the point into the pad's frame.
+	var at: Vector3 = global_position
+	var reach2: float = _reach_sq()
 	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
 		var c: JunkCube = n
-		if c.carried or c.claimed:
+		if c.global_position.distance_squared_to(at) > reach2 or c.carried or c.claimed:
 			continue
 		if pad_contains(c.global_position) and (JunkCube.planet_radius > 0.0 or c.global_position.y < INTAKE_HEIGHT):
 			_swallow(c)
