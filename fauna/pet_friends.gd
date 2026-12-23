@@ -110,12 +110,15 @@ func _place(id: int, pos: Vector3) -> void:
 	label.position.y = 0.92
 	pet.add_child(label)
 	nearby[id] = pet
-	var prompt := tr("E   Give %s a treat") % Pets.NAMES[id]
+	registry.register(pet, 3.0, _prompt.bind(id), _feed.bind(id), func() -> bool: return pet.visible)
+
+## Asked for while Lumi stands there, so it is in the language of now.
+func _prompt(id: int) -> String:
 	if id == 6:
-		prompt = tr("E   Give Bandit a treat and fit a night lens")
-	elif id == 8:
-		prompt = tr("E   Give Waffles a treat and fit a spring paw")
-	registry.register(pet, 3.0, prompt, _feed.bind(id), func() -> bool: return pet.visible)
+		return tr("E   Give Bandit a treat and fit a night lens")
+	if id == 8:
+		return tr("E   Give Waffles a treat and fit a spring paw")
+	return tr("E   Give %s a treat") % Pets.NAMES[id]
 
 func _feed(id: int) -> void:
 	if not nearby.has(id) or not Pets.befriend(id):

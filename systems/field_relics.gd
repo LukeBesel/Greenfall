@@ -90,7 +90,7 @@ func _place(e: Dictionary) -> void:
 	add_child(node)
 	node.global_transform = Transform3D(SphereGrid.frame(pos), pos)
 	e.node = node
-	var prompt := tr("E   pick up %s") % str(e.info.name)
+	var prompt := func() -> String: return tr("E   pick up %s") % str(catalog()[e.i].name)  # in the language of now
 	registry.register(node, 3.0, prompt, _recover.bind(e), func() -> bool: return node.visible)
 
 
@@ -163,7 +163,7 @@ func _process(delta: float) -> void:
 			node.get_node("Lens").rotation.y = clock * 0.65
 		if distance < 52 and not e.hinted and not orbit.w.call("any_modal_open"):
 			e.hinted = true
-			var hint := tr("Follow the mint light to recover the %s.") % str(e.info.name)
+			var hint := tr("Follow the mint light to recover the %s.") % str(catalog()[e.i].name)
 			var ob := orbit.w.get("objectives") as Objectives
 			if ob:
 				hint = ob.discovery_hint(hint)
