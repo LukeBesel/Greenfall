@@ -154,3 +154,15 @@ func test_each_recording_has_its_own_sleeve_and_audio_envelope() -> void:
 		assert_eq(samples.size(), 128, id)
 		assert_gt(float(samples.max()), float(samples.min()), id)
 	assert_null(art.sleeve("future_track"))
+
+
+func test_a_controller_steps_through_every_tab_of_the_row() -> void:
+	var want: Array[Control] = [_picker._collection, _picker._case]
+	want.append_array(_picker._tabs.values())
+	want.append_array(_picker._modes.values())
+	want = want.filter(func(c: Control) -> bool: return c.is_visible_in_tree())
+	var at: Control = want[0]
+	for i in range(1, want.size()):
+		at = at.find_valid_focus_neighbor(SIDE_RIGHT)
+		assert_eq(at, want[i], "step %d to the right" % i)
+	assert_eq(at.find_valid_focus_neighbor(SIDE_LEFT), want[-2], "and back")

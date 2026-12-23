@@ -1144,7 +1144,7 @@ static func _group(n: int) -> String:
 	var s: String = str(absi(n))
 	var out: String = ""
 	while s.length() > 3:
-		out = "," + s.substr(s.length() - 3) + out
+		out = "\u00a0" + s.substr(s.length() - 3) + out
 		s = s.substr(0, s.length() - 3)
 	return ("-" if n < 0 else "") + s + out
 

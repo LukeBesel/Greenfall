@@ -1007,7 +1007,7 @@ static func _num(n: int) -> String:
 	var s: String = str(n)
 	var out: String = ""
 	while s.length() > 3:
-		out = "," + s.substr(s.length() - 3) + out
+		out = "\u00a0" + s.substr(s.length() - 3) + out  # as the wallet: a comma is a decimal point in half the languages
 		s = s.substr(0, s.length() - 3)
 	return s + out
 

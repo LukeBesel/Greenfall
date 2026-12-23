@@ -56,6 +56,12 @@ static func run_dev(so: SliceOrbit) -> void:
 		await ShoreEscape.run()
 		WalkOpening._tree.quit(0)
 		return
+	if DevHooks.has("random-soak"):  # a long sitting of random keys, leaving at bad moments (tools/random_soak.gd)
+		await (load("res://tools/random_soak.gd") as GDScript).call("run")
+		WalkOpening._release_all()
+		print("%s %s" % [TAG, "PASS" if WalkOpening._fails.is_empty() else "FAIL: " + "; ".join(WalkOpening._fails)])
+		WalkOpening._tree.quit(0 if WalkOpening._fails.is_empty() else 1)
+		return
 	await _play()
 	WalkOpening._release_all()
 	WalkOpening._check(VerdanceEnding.onward_done() or DevHooks.has("full-run-stop") or DevHooks.has("full-run-towns"), "the run reached free play after the ending")

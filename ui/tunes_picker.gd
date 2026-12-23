@@ -171,6 +171,13 @@ func _ready() -> void:
 		b.set_meta("pick",id)
 		b.draw.connect(Glass.mode_icon.bind(b,i))
 		_modes[id] = b
+	# One row for a controller, left to right: the engine's own guess stepped over the last tab.
+	var row: Array[Button] = [_collection, _case]
+	row.append_array(_tabs.values())
+	row.append_array(_modes.values())
+	for i in range(1, row.size()):
+		row[i - 1].focus_neighbor_right = row[i - 1].get_path_to(row[i])
+		row[i].focus_neighbor_left = row[i].get_path_to(row[i - 1])
 	_scroll = ScrollContainer.new()
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
