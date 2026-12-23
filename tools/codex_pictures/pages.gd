@@ -8,7 +8,7 @@ const TP := preload("res://story/treasure_props.gd")
 const FieldRelics := preload("res://systems/field_relics.gd")
 const CdFinds := preload("res://planet/cd_finds.gd")
 
-const SETS: Array[String, "things"] = ["eggs", "shards", "trinkets", "visions", "ferry", "cds"]
+const SETS: Array[String] = ["eggs", "shards", "trinkets", "visions", "ferry", "cds", "things"]
 const SKY: Array[String] = ["charter", "buried_worlds", "binary_suns", "verdance_first_orbit", "verdance_lights"]  # no floor under these
 const PAPER := Color(0.86, 0.81, 0.69)
 const INK := Color(0.13, 0.14, 0.18)
