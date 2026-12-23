@@ -4,16 +4,27 @@ Where to change things without reading the code. One section per area.
 
 ## The Museum
 
+Every planet has a Museum of its own at its home base. It shows what was found on that planet, and it can be
+built once Lumi has reached a planet after it. The last planet's Museum shows every find of every planet, with
+an empty place for each one still missing. Nothing in the game mentions a Museum before it can be built.
+
 | To change | Edit |
 |---|---|
-| What it costs | `data/museum.json` `cost` (Cubes and Parts only) |
-| Which find stands where | `data/museum.json` `rows`: the plinths from the door to the back wall, at most 8 to a row. A find no row names joins the last one |
-| A new collectible | An entry in `exhibits` (see the kinds in `systems/museum.gd` `progress`). A new keepsake in `data/treasures.json`, curiosity, trinket or CD gets its place by itself; a trinket also needs a small model in `systems/museum_small.gd` `SHAPES` |
+| One planet's Museum | Its entry in `data/museum.json` `planets`, or `data/planets/<id>/museum.json`, which goes on top of it. Both take the keys below |
+| Where it stands | `pos` ([x, z] in metres from the middle of the home base, the middle of its door) and `yaw_deg` (0 faces +z). The base must keep `Museum.ground("<id>")` free at every level |
+| What it costs | `cost` (Cubes and Parts only; the planet's own money) |
+| Which find stands where | `rows`: the plinths from the door to the back wall. Rows of up to 4 make a small hall, up to 8 a wide one. A find no row names joins the last one |
+| A new collectible | An entry in `exhibits` (see the kinds in `systems/museum.gd` `progress`), with its `planet`. In a planet's own `museum.json` the planet is filled in. A new keepsake in `data/treasures.json`, curiosity, trinket or CD gets its place by itself; a trinket also needs a small model in `systems/museum_small.gd` `SHAPES` |
 | The building | `systems/museum_hall.gd` |
+| When it unlocks | `systems/museum.gd` `unlocked` |
 | When WREN mentions it, how long the goal card offers it | `systems/museum_guide.gd` |
 
-Pictures without loading a planet: `tools/museum_preview.tscn` (its header has the command). The whole way from the
-ending to a built hall: `--fresh --orbit --no-intro --walk-museum --museum-guide --save-dir=walk_museum`.
+Curiosities that turn up on every planet count as Verdance's; one that lies on a single planet gets a plinth
+there as `egg_<id>`. Trinkets belong to no planet and only stand in the last one.
+
+Pictures without loading a planet: `tools/museum_preview.tscn` with `--museum-planet=<id>` (its header has the
+command). The whole way to a built hall: `--fresh --orbit --no-intro --open-planets --walk-museum --museum-guide
+--save-dir=walk_museum --orbit-planet=<id>`; it also checks that nothing of the base stands in the hall.
 
 ## Hubs: what each town is for (v6hubs)
 

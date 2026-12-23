@@ -240,6 +240,9 @@ the extractor, so Testworld's strings stay English and out of the catalog.
   `homeward.json`, `story.json`, `chapters.json`, `route.json`), which go on top of the shared files
   named in the steps above. The shared file still needs the planet's empty block, which sets the
   order. Read them through `PlanetFiles` (core/planet_files.gd) only.
+- **Museum**: every planet has one at its home base. `museum.json` in the same folder (or the planet's
+  entry in `data/museum.json`) says where it stands, what it costs and which finds stand in which
+  row (docs/ADJUSTING.md "The Museum"). The home base must keep that ground free at every level.
 - **Scenes**: `planet/planets/<id>/hooks.gd` plugs in the land between the bases (`outskirts`) and
   the moment at 100% (`finish`). What each receives is at the top of `core/planet_hooks.gd`.
 

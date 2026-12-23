@@ -167,7 +167,7 @@ static func is_kept(id: String) -> bool:
 
 func setup() -> void:
 	planet = _planet_id()
-	if planet == "verdance" and hub_index == 0 and world and (Museum.built() or DevHooks.has("museum-built")):
+	if hub_index == 0 and world and (Museum.built() or DevHooks.has("museum-built")):
 		Museum.attach.call_deferred(world)
 	var here: Array[Dictionary] = []  # every find of this base, kept or not: the plan must not move
 	for d: Dictionary in list(planet) + cds(planet):
