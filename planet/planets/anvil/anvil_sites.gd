@@ -91,6 +91,8 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 	for step: Callable in steps:
 		step.call()
 		await BuildBudget.check("anvil:" + site_id)
+		if not is_instance_valid(root):
+			return null  # flown on before it stood
 	_vary(root, site_id if look == "" else look, opts)
 	KitBatch.merge(root)  # [orbE]
 	PropBatch.merge(root)
