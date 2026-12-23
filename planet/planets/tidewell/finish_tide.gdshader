@@ -56,6 +56,29 @@ float fbm3(vec2 p) {
 	return vnoise(p) * 0.55 + vnoise(p * 2.07 + 13.1) * 0.3 + vnoise(p * 4.3 + 7.7) * 0.15;
 }
 
+// Scattered round heads, one per cell at most: x how much of a head is here (0..1), y its random id.
+vec4 heads(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	float best = 0.0;
+	float id = 0.0;
+	for (int y = -1; y <= 1; y++) {
+		for (int x = -1; x <= 1; x++) {
+			vec2 g = vec2(float(x), float(y));
+			vec2 c = i + g;
+			float r1 = h21(c + 3.1);
+			if (r1 < 0.3) { continue; }  // bare sand
+			vec2 o = vec2(h21(c + 11.7), h21(c + 29.3)) * 0.7 + 0.15;
+			vec2 v = g + o - f;
+			float ang = atan(v.y, v.x);
+			float rad = mix(0.18, 0.44, r1 * r1) * (1.0 + 0.16 * sin(ang * 5.0 + r1 * 20.0) + 0.08 * sin(ang * 11.0 + r1 * 50.0));
+			float k = 1.0 - smoothstep(0.35, 1.0, length(v) / rad);
+			if (k > best) { best = k; id = h21(c + 47.9); }
+		}
+	}
+	return vec4(best, id, 0.0, 0.0);
+}
+
 // ocean.gdshader's swell, heights only (keep in step with it).
 float swell(vec2 p, float amp) {
 	vec2 d1 = normalize(vec2(0.8, 0.6));
@@ -123,16 +146,25 @@ void fragment() {
 		// Reef grounds some tens of metres across; in them coral heads a metre or three wide, each
 		// its own colour, with a soft spill of light in the water round it.
 		float zone = smoothstep(0.3, 0.52, fbm3(q * 0.055 + 11.0));
-		float hn = fbm3(q * 0.5 + 3.0);
-		float heads = smoothstep(0.42, 0.62, hn);
-		float spill = smoothstep(0.3, 0.56, hn) * 0.3;
-		float fine = detail > 0.5 ? 0.45 + 0.55 * smoothstep(0.3, 0.75, vnoise(q * 3.4) * 0.55 + vnoise(q * 7.3 + 2.0) * 0.45) : 0.75;
+		// Coral heads: scattered round colonies, each its own size and its own one colour.
+		vec4 c1 = heads(q * 0.42);
+		vec4 c2 = heads(q * 0.95 + 17.3);
+		float big = c1.x, small = c2.x * 0.8 * detail;
+		float hs = max(big, small);
+		float id = big >= small ? c1.y : c2.y;
+		float fine = 1.0;
+		if (detail > 0.5) {  // branching texture, brighter at the head's crown
+			fine = 0.55 + 0.45 * smoothstep(0.3, 0.7, vnoise(q * 5.5) * 0.6 + vnoise(q * 11.0 + 2.0) * 0.4);
+		}
+		float spill = smoothstep(0.35, 0.75, fbm3(q * 0.16 + 3.0)) * 0.2;  // one lagoon colour between them
 		float habitat = clamp(reefm * 0.8 + (1.0 - smoothstep(0.7, 5.0, depth)) * 0.4 + 0.5, 0.0, 1.0) * smoothstep(0.03, 0.3, depth);
-		float colony = (heads * fine + spill) * mix(0.25, 1.0, zone) * habitat;
-		float hue = vnoise(q * 0.21 + 21.0);
-		float hue2 = vnoise(q * 0.33 + 40.0);
-		vec3 pal = mix(mix(reef_a, reef_b, smoothstep(0.35, 0.65, hue2)), mix(reef_c, reef_d, smoothstep(0.35, 0.65, hue2)), smoothstep(0.42, 0.58, hue));
-		pal = mix(vec3(dot(pal, vec3(0.333))), pal, 1.35);  // deep colour, not pastel: it is seen through water
+		float zk = mix(0.12, 1.0, zone) * habitat;
+		float colony = (hs * fine + spill * (1.0 - hs)) * zk;
+		// Mostly sea green and lagoon blue; about one head in four is warm, one in eight violet.
+		vec3 hc = mix(reef_a, reef_c, step(0.36, id));
+		hc = mix(hc, reef_b, step(0.62, id));
+		hc = mix(hc, reef_d, step(0.88, id));
+		vec3 pal = mix(reef_c, hc, smoothstep(0.05, 0.35, hs));
 		float rd = length(p - reef_from) + (fbm3(p * 0.07 + 30.0) - 0.5) * 10.0;
 		float lit = 1.0 - smoothstep(reef_r - 12.0, reef_r, rd);
 		float crest = exp(-pow((rd - reef_r + 3.0) / 5.5, 2.0));

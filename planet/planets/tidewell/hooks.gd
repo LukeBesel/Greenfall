@@ -10,6 +10,8 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	node.name = "TideOutskirts"
 	host.add_child(node)
 	node.call("setup", ctx)
+	if DevHooks.has("tw-finish"):  # dev: plays the 100% film (tools/tw_finish_preview.gd)
+		host.add_child((load("res://tools/tw_finish_preview.gd") as GDScript).new())
 	return node
 
 

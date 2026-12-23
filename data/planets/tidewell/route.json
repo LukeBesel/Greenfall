@@ -77,6 +77,19 @@
       ]
     },
     {
+      "id": "tw_keepsake",
+      "text": "Find a keepsake on Tidewell",
+      "short": "Find a keepsake",
+      "desc": "Someone left their things behind here. The first is under the trash near Saltpan Landing.",
+      "hint": "Clear the hexes round your base. Keepsakes lie under the trash.",
+      "type": "stat",
+      "key": "treasures_found",
+      "target": 1,
+      "lines": [
+        "Someone kept that radio going, Lumi. I'd like to know who they were."
+      ]
+    },
+    {
       "id": "tw_tower2",
       "text": "Boost the signal tower",
       "short": "Boost the tower",
@@ -114,6 +127,20 @@
       "radio": true,
       "lines": [
         "Someone stayed behind to keep this radio on. Let's clean up their harbour."
+      ]
+    },
+    {
+      "id": "tw_cd",
+      "text": "Find a CD on Tidewell",
+      "short": "Find a CD",
+      "desc": "Islanders kept music at every quay. Look round the bases you have visited.",
+      "hint": "CDs are hidden at North Quay, Corran Rig and the Ore Barge.",
+      "type": "stat",
+      "key": "cds_found",
+      "target": 1,
+      "radio": true,
+      "lines": [
+        "It was a long shift out on the rigs. They must have had something to listen to."
       ]
     },
     {

@@ -4,7 +4,7 @@ extends Node3D
 ## kind, look, state and distance (full within near_m, a plain-box build past it) (outskirts_meshes.gd, built one a frame when first needed); box colliders
 ## only for the solid pieces within collide_m. A piece shows its restored look when most hexes
 ## round it are clean (SphereCells: land hexes that left the JUNK state, water hexes whose junk is
-## gone), checked again a moment after a hex changes. Numbers: data/planets/tidewell/outskirts.json.
+## gone), checked again a moment after a hex changes. Numbers: planet/planets/tidewell/outskirts.json.
 ## The optional members the shared code reads are the Hinterland's: keep_out_late, is_track_cell,
 ## ensure_decided.
 

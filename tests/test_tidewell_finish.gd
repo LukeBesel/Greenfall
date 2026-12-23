@@ -1,6 +1,6 @@
 extends GutTest
 ## [tw-finish] Tidewell at 100% (planet/planets/tidewell/finish_film.gd): the rules its table
-## (data/planets/tidewell/finish.json) must keep, and what it must hand back: `finished` exactly
+## (planet/planets/tidewell/finish.json) must keep, and what it must hand back: `finished` exactly
 ## once (played through, skipped, or with nothing to play in), never when the tree goes away under
 ## it, and the camera, the HUD and the controls as they were in every one of those cases.
 
@@ -82,7 +82,7 @@ func _sea(r: float = 48.0) -> MeshInstance3D:
 
 func test_the_film_is_25_to_40_seconds_and_well_inside_the_callers_minute() -> void:
 	var d: Dictionary = Film.data()
-	assert_false(d.is_empty(), "data/planets/tidewell/finish.json is read")
+	assert_false(d.is_empty(), "planet/planets/tidewell/finish.json is read")
 	assert_between(float(d["total_s"]), 25.0, 40.0, "about 25-40 s")
 	assert_lt(float(d["total_s"]) + Film.BUSY_WAIT_S + 2.0, 60.0, "over before the caller's 60 s, even after its longest wait")
 

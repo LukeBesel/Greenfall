@@ -21,12 +21,12 @@ extends Node3D
 ## it was skipped (Esc / B; Space / A pauses, as in the other films), or at once when there is
 ## nothing to play in. It is not emitted when the tree goes away under the film; the camera, the
 ## HUD, the controls, the music and the planet's clock are still handed back then.
-## Numbers: data/planets/tidewell/finish.json. Dev: tools/tw_finish_preview.gd (--tw-finish).
+## Numbers: planet/planets/tidewell/finish.json. Dev: tools/tw_finish_preview.gd (--tw-finish).
 
 signal finished
 
 const DIR := "res://planet/planets/tidewell/"
-const DATA := "res://data/planets/tidewell/finish.json"
+const DATA := "res://planet/planets/tidewell/finish.json"
 const TIDE_SHADER := DIR + "finish_tide.gdshader"
 const GLINT_SHADER := DIR + "finish_glint.gdshader"
 const BELL := "amb_buoy"  ## the bell buoy's toll (audio/ambience.gd, Tidewell's own bed)
@@ -107,7 +107,7 @@ static func play(w: Node, p_ctx: Dictionary = {}) -> Node:
 	return f
 
 
-## The film's numbers (data/planets/tidewell/finish.json).
+## The film's numbers (planet/planets/tidewell/finish.json).
 static func data() -> Dictionary:
 	if _data.is_empty() and FileAccess.file_exists(DATA):
 		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA))

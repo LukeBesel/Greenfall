@@ -19,7 +19,7 @@ extends RefCounted
 ## An item is [kind, Transform3D (world, planet at the origin), footprint Vector2 (x, z),
 ## variant, collider height (0 = walk-through), flags].
 
-const PATH: String = "res://data/planets/tidewell/outskirts.json"
+const PATH: String = "res://planet/planets/tidewell/outskirts.json"
 const WATER: int = 5
 
 enum {K_TRACK, K_POST, K_BUOY, K_DOLPHIN, K_SHACK, K_SHED, K_RACK, K_SALTPAN, K_MANGROVE, K_BOAT, K_WORKBOAT, K_PIER, K_CAUSEWAY, K_RIG, K_WRECK, K_FLOATS, K_COUNT}
