@@ -305,15 +305,15 @@ msgstr "未解锁。把基地升到 %d 级来建造发射台。"
 msgid "No rocket yet. You can build one when WREN finds a place to fly to."
 msgstr "还没有火箭。等 WREN 找到要去的地方，就能造一枚。"
 
-#: automation/hub.gd:190
+#: automation/hub.gd:193
 msgid "Base upgraded: %s."
 msgstr "基地已升级：%s。"
 
-#: automation/hub.gd:191
+#: automation/hub.gd:194
 msgid "Base upgraded: %s. New to build: %s."
 msgstr "基地已升级：%s。新增可建造：%s。"
 
-#: automation/hub.gd:229
+#: automation/hub.gd:232
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "空气净化器建好了。天空会更快变清。"
 
@@ -605,15 +605,15 @@ msgstr "弹簧爪已就绪"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "%s成为你的朋友了！去储物柜的“宠物”栏里选它吧。"
 
-#: planet/cd_finds.gd:434
+#: planet/cd_finds.gd:441
 msgid "A scratched CD lay under the trash."
 msgstr "垃圾下面有一张刮花的 CD。"
 
-#: planet/cd_finds.gd:434
+#: planet/cd_finds.gd:441
 msgid "An old CD lay under the trash."
 msgstr "垃圾下面有一张旧 CD。"
 
-#: planet/cd_finds.gd:528
+#: planet/cd_finds.gd:535
 msgid "Your CD case is full."
 msgstr "你的 CD 盒满了。"
 
@@ -713,13 +713,13 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:318 planet/sites/orbit_sites.gd:495 robots/sphere/command_overlay.gd:220
+#: planet/orbit_layers.gd:319 planet/sites/orbit_sites.gd:495 robots/sphere/command_overlay.gd:220
 #: robots/sphere/command_overlay.gd:301 story/treasures.gd:220 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "基地 %d"
 
-#: planet/orbit_layers.gd:360
+#: planet/orbit_layers.gd:361
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "按  {open_globe}  看看星球有多少已经干净"
 
@@ -911,19 +911,19 @@ msgstr "挂上吊钩"
 msgid "That one goes on later."
 msgstr "那一块要晚点再装。"
 
-#: planet/planets/tidewell/grove_run.gd:330
+#: planet/planets/tidewell/grove_run.gd:333
 msgid "%s   plant the mangrove"
 msgstr "%s   种下红树"
 
-#: planet/planets/tidewell/grove_run.gd:449
+#: planet/planets/tidewell/grove_run.gd:452
 msgid "%s   load the young mangroves"
 msgstr "%s   装上红树苗"
 
-#: planet/planets/tidewell/grove_run.gd:450
+#: planet/planets/tidewell/grove_run.gd:453
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr "%s   挂上哈多先生的帽子"
 
-#: planet/planets/tidewell/grove_run.gd:461
+#: planet/planets/tidewell/grove_run.gd:464
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr "哈多先生的帽子挂在码头上了。已经有一只海鸥在盯着它看。"
 
@@ -1089,7 +1089,7 @@ msgstr "不是这里。顺着线找到三条线相交的地方。"
 msgid "Only fish out here. The three lines meet somewhere else."
 msgstr "这里只有鱼。三条线在别的地方相交。"
 
-#: planet/planets/tidewell/lost_chart.gd:327 planet/sites/hub_hop.gd:127
+#: planet/planets/tidewell/lost_chart.gd:327 planet/sites/hub_hop.gd:130
 msgid "{interact}  skip"
 msgstr "{interact}  跳过"
 
@@ -1638,120 +1638,120 @@ msgstr "“替我跟灯塔说声晚安。”"
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr "“如果你捡到了这个，就给我回信吧。我有的是时间。”"
 
-#: planet/planets/tidewell/song_run.gd:346
+#: planet/planets/tidewell/song_run.gd:349
 msgid "%s   read the page in the buoy"
 msgstr "%s   读浮标里的那一页"
 
-#: planet/planets/tidewell/song_run.gd:352
+#: planet/planets/tidewell/song_run.gd:355
 msgid "%s   tie the clapper of the bell"
 msgstr "%s   绑住钟舌"
 
-#: planet/planets/tidewell/song_run.gd:368
+#: planet/planets/tidewell/song_run.gd:371
 msgid "%s   put the whale log in the box"
 msgstr "%s   把鲸鱼日志放进箱子"
 
-#: planet/planets/tidewell/song_run.gd:431
+#: planet/planets/tidewell/song_run.gd:434
 msgid "Something dark, bigger than the boat. It breathed, and now it is gone."
 msgstr "一个黑黑的东西，比船还大。它呼了口气，然后就不见了。"
 
-#: planet/planets/tidewell/song_run.gd:432
+#: planet/planets/tidewell/song_run.gd:435
 msgid "There it is again. It pulls something behind it."
 msgstr "它又出现了。身后拖着什么东西。"
 
-#: planet/planets/tidewell/song_run.gd:432
+#: planet/planets/tidewell/song_run.gd:435
 msgid "It is tired. It hardly comes up any more."
 msgstr "它累了，几乎不再浮上来了。"
 
-#: planet/planets/tidewell/song_run.gd:508
+#: planet/planets/tidewell/song_run.gd:511
 msgid "Take the wheel of the mail boat."
 msgstr "去掌邮船的舵。"
 
-#: planet/planets/tidewell/song_run.gd:511
+#: planet/planets/tidewell/song_run.gd:514
 msgid "An old buoy from the school. There is a page in it."
 msgstr "学校的旧浮标。里面有一页纸。"
 
-#: planet/planets/tidewell/song_run.gd:513
+#: planet/planets/tidewell/song_run.gd:516
 msgid "It has to be over there. Follow the marker."
 msgstr "一定就在那边。跟着标记走。"
 
-#: planet/planets/tidewell/song_run.gd:515
+#: planet/planets/tidewell/song_run.gd:518
 msgid "Very loud now. It is right here somewhere."
 msgstr "现在很响了。就在这附近。"
 
-#: planet/planets/tidewell/song_run.gd:517
+#: planet/planets/tidewell/song_run.gd:520
 msgid "The song is getting louder."
 msgstr "歌声越来越响了。"
 
-#: planet/planets/tidewell/song_run.gd:518
+#: planet/planets/tidewell/song_run.gd:521
 msgid "The song is getting quieter. Turn the boat."
 msgstr "歌声越来越轻了。掉转船头。"
 
-#: planet/planets/tidewell/song_run.gd:519 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
+#: planet/planets/tidewell/song_run.gd:522 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
 #: data/planets/tidewell/route.json:objectives[tw_song_3].desc
 msgid "Sail and listen. The rings on the water come from the song's side."
 msgstr "一边航行一边听。水面的波纹来自歌声那边。"
 
-#: planet/planets/tidewell/song_run.gd:522
+#: planet/planets/tidewell/song_run.gd:525
 msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
 msgstr "它害怕船。等它再浮上来，然后慢慢靠近。"
 
-#: planet/planets/tidewell/song_run.gd:524
+#: planet/planets/tidewell/song_run.gd:527
 msgid "It drags the nets on. Stay beside it."
 msgstr "它拖着渔网往前游。待在它旁边。"
 
-#: planet/planets/tidewell/song_run.gd:525
+#: planet/planets/tidewell/song_run.gd:528
 msgid "Bring the boat slowly alongside and cut the net."
 msgstr "把船慢慢靠到它身边，割断渔网。"
 
-#: planet/planets/tidewell/song_run.gd:529
+#: planet/planets/tidewell/song_run.gd:532
 msgid "It can't hear where you are. Go back to it."
 msgstr "它听不见你在哪里。回到它身边去。"
 
-#: planet/planets/tidewell/song_run.gd:531
+#: planet/planets/tidewell/song_run.gd:534
 msgid "It won't swim through trash. Clear the way with the bow."
 msgstr "它不肯从垃圾里游过去。用船头清出一条路。"
 
-#: planet/planets/tidewell/song_run.gd:533
+#: planet/planets/tidewell/song_run.gd:536
 msgid "The bell frightens it. Tie the clapper."
 msgstr "钟声吓到它了。把钟舌绑住。"
 
-#: planet/planets/tidewell/song_run.gd:534 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
+#: planet/planets/tidewell/song_run.gd:537 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
 msgid "Sail slowly ahead. It follows the boat."
 msgstr "慢慢在前面开。它会跟着船。"
 
-#: planet/planets/tidewell/song_run.gd:536 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
+#: planet/planets/tidewell/song_run.gd:539 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
 msgid "The last bit, out to deep water. It is right behind you."
 msgstr "最后一段，开到深水去。它就在你身后。"
 
-#: planet/planets/tidewell/song_run.gd:536
+#: planet/planets/tidewell/song_run.gd:539
 msgid "Listen."
 msgstr "听。"
 
-#: planet/planets/tidewell/song_run.gd:592
+#: planet/planets/tidewell/song_run.gd:595
 msgid "Too fast. It hides under the water when the boat rushes at it."
 msgstr "太快了。船一冲过去，它就躲到水下。"
 
-#: planet/planets/tidewell/song_run.gd:650
+#: planet/planets/tidewell/song_run.gd:653
 msgid "Wait until it comes up."
 msgstr "等它浮上来。"
 
-#: planet/planets/tidewell/song_run.gd:652
+#: planet/planets/tidewell/song_run.gd:655
 msgid "Stay beside it."
 msgstr "待在它旁边。"
 
-#: planet/planets/tidewell/song_run.gd:653
+#: planet/planets/tidewell/song_run.gd:656
 msgid "%s   cut the net"
 msgstr "%s   割断渔网"
 
-#: planet/planets/tidewell/song_run.gd:653
+#: planet/planets/tidewell/song_run.gd:656
 msgid "Slowly."
 msgstr "慢一点。"
 
-#: planet/planets/tidewell/song_run.gd:678
+#: planet/planets/tidewell/song_run.gd:681
 msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
 msgstr "最后一张网解开了。它现在想去哪儿都行，却还待在船边。"
 
-#: planet/planets/tidewell/song_run.gd:746
+#: planet/planets/tidewell/song_run.gd:749
 msgid "The last bell is quiet. Listen how still it is now."
 msgstr "最后一口钟也安静了。听，现在多么宁静。"
 
@@ -1908,7 +1908,7 @@ msgstr "建好了：%s。它属于这座基地。"
 msgid "Building it needs %s."
 msgstr "建造它需要 %s。"
 
-#: planet/sites/hub_hop.gd:1019
+#: planet/sites/hub_hop.gd:1053
 msgid "Losing height. Set down at Gantry Works."
 msgstr "高度在下降。降落在龙门工厂。"
 
@@ -3187,7 +3187,7 @@ msgstr "组装需要1分钟。你可以继续清理。"
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%s 已就绪！返回机器人舱放它出来。"
 
-#: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:52
+#: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
 msgid "%s built."
 msgstr "%s 建好了。"
 

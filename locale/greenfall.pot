@@ -304,15 +304,15 @@ msgstr ""
 msgid "No rocket yet. You can build one when WREN finds a place to fly to."
 msgstr ""
 
-#: automation/hub.gd:190
+#: automation/hub.gd:193
 msgid "Base upgraded: %s."
 msgstr ""
 
-#: automation/hub.gd:191
+#: automation/hub.gd:194
 msgid "Base upgraded: %s. New to build: %s."
 msgstr ""
 
-#: automation/hub.gd:229
+#: automation/hub.gd:232
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr ""
 
@@ -604,15 +604,15 @@ msgstr ""
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr ""
 
-#: planet/cd_finds.gd:434
+#: planet/cd_finds.gd:441
 msgid "A scratched CD lay under the trash."
 msgstr ""
 
-#: planet/cd_finds.gd:434
+#: planet/cd_finds.gd:441
 msgid "An old CD lay under the trash."
 msgstr ""
 
-#: planet/cd_finds.gd:528
+#: planet/cd_finds.gd:535
 msgid "Your CD case is full."
 msgstr ""
 
@@ -712,13 +712,13 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:318 planet/sites/orbit_sites.gd:495 robots/sphere/command_overlay.gd:220
+#: planet/orbit_layers.gd:319 planet/sites/orbit_sites.gd:495 robots/sphere/command_overlay.gd:220
 #: robots/sphere/command_overlay.gd:301 story/treasures.gd:220 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr ""
 
-#: planet/orbit_layers.gd:360
+#: planet/orbit_layers.gd:361
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr ""
 
@@ -910,19 +910,19 @@ msgstr ""
 msgid "That one goes on later."
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:330
+#: planet/planets/tidewell/grove_run.gd:333
 msgid "%s   plant the mangrove"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:449
+#: planet/planets/tidewell/grove_run.gd:452
 msgid "%s   load the young mangroves"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:450
+#: planet/planets/tidewell/grove_run.gd:453
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:461
+#: planet/planets/tidewell/grove_run.gd:464
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr ""
 
@@ -1055,7 +1055,7 @@ msgstr ""
 msgid "Only fish out here. The three lines meet somewhere else."
 msgstr ""
 
-#: planet/planets/tidewell/lost_chart.gd:327 planet/sites/hub_hop.gd:127
+#: planet/planets/tidewell/lost_chart.gd:327 planet/sites/hub_hop.gd:130
 msgid "{interact}  skip"
 msgstr ""
 
@@ -1532,120 +1532,120 @@ msgstr ""
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:346
+#: planet/planets/tidewell/song_run.gd:349
 msgid "%s   read the page in the buoy"
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:352
+#: planet/planets/tidewell/song_run.gd:355
 msgid "%s   tie the clapper of the bell"
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:368
+#: planet/planets/tidewell/song_run.gd:371
 msgid "%s   put the whale log in the box"
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:431
+#: planet/planets/tidewell/song_run.gd:434
 msgid "Something dark, bigger than the boat. It breathed, and now it is gone."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:432
+#: planet/planets/tidewell/song_run.gd:435
 msgid "There it is again. It pulls something behind it."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:432
+#: planet/planets/tidewell/song_run.gd:435
 msgid "It is tired. It hardly comes up any more."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:508
+#: planet/planets/tidewell/song_run.gd:511
 msgid "Take the wheel of the mail boat."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:511
+#: planet/planets/tidewell/song_run.gd:514
 msgid "An old buoy from the school. There is a page in it."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:513
+#: planet/planets/tidewell/song_run.gd:516
 msgid "It has to be over there. Follow the marker."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:515
+#: planet/planets/tidewell/song_run.gd:518
 msgid "Very loud now. It is right here somewhere."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:517
+#: planet/planets/tidewell/song_run.gd:520
 msgid "The song is getting louder."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:518
+#: planet/planets/tidewell/song_run.gd:521
 msgid "The song is getting quieter. Turn the boat."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:519 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
+#: planet/planets/tidewell/song_run.gd:522 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
 #: data/planets/tidewell/route.json:objectives[tw_song_3].desc
 msgid "Sail and listen. The rings on the water come from the song's side."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:522
+#: planet/planets/tidewell/song_run.gd:525
 msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:524
+#: planet/planets/tidewell/song_run.gd:527
 msgid "It drags the nets on. Stay beside it."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:525
+#: planet/planets/tidewell/song_run.gd:528
 msgid "Bring the boat slowly alongside and cut the net."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:529
+#: planet/planets/tidewell/song_run.gd:532
 msgid "It can't hear where you are. Go back to it."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:531
+#: planet/planets/tidewell/song_run.gd:534
 msgid "It won't swim through trash. Clear the way with the bow."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:533
+#: planet/planets/tidewell/song_run.gd:536
 msgid "The bell frightens it. Tie the clapper."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:534 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
+#: planet/planets/tidewell/song_run.gd:537 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
 msgid "Sail slowly ahead. It follows the boat."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:536 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
+#: planet/planets/tidewell/song_run.gd:539 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
 msgid "The last bit, out to deep water. It is right behind you."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:536
+#: planet/planets/tidewell/song_run.gd:539
 msgid "Listen."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:592
+#: planet/planets/tidewell/song_run.gd:595
 msgid "Too fast. It hides under the water when the boat rushes at it."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:650
+#: planet/planets/tidewell/song_run.gd:653
 msgid "Wait until it comes up."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:652
+#: planet/planets/tidewell/song_run.gd:655
 msgid "Stay beside it."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:653
+#: planet/planets/tidewell/song_run.gd:656
 msgid "%s   cut the net"
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:653
+#: planet/planets/tidewell/song_run.gd:656
 msgid "Slowly."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:678
+#: planet/planets/tidewell/song_run.gd:681
 msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
 msgstr ""
 
-#: planet/planets/tidewell/song_run.gd:746
+#: planet/planets/tidewell/song_run.gd:749
 msgid "The last bell is quiet. Listen how still it is now."
 msgstr ""
 
@@ -1769,7 +1769,7 @@ msgstr ""
 msgid "Building it needs %s."
 msgstr ""
 
-#: planet/sites/hub_hop.gd:1019
+#: planet/sites/hub_hop.gd:1053
 msgid "Losing height. Set down at Gantry Works."
 msgstr ""
 
@@ -3053,7 +3053,7 @@ msgstr ""
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:52
+#: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
 msgid "%s built."
 msgstr ""
 

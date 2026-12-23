@@ -91,6 +91,9 @@ func _process(delta: float) -> void:
 	if GameState.flags.get(ANSWERED, false) and not GameState.flags.has(STATE):
 		_skip()  # an older save whose story is over
 		return
+	if mail != null and not mail.ready_ and not mail.is_processing():
+		_skip()  # no way over this sea, so no boat either
+		return
 	if mail == null or not mail.ready_:
 		return
 	if not ready_:
