@@ -13,6 +13,7 @@ extends Node3D
 const PATH: String = "res://data/museum.json"
 const NEAR_M := 60.0         # finds are set out once Lumi is this close
 const FILL_MS := 3.0         # and take no more of a frame than this
+const DOOR_M := 3.0          # and the ground before the door stays free of trash
 const FOCUS_M := 2.1         # how close E reads a plaque from
 const LABEL_M := 15.0
 const FieldRelics := preload("res://systems/field_relics.gd")
@@ -365,7 +366,8 @@ static func attach(w: Node) -> Museum:
 static func ground(planet_: String = here()) -> Rect2:
 	var p: Array = setting("pos", [-15.0, 4.0], planet_)
 	var hall: Vector2 = size(planet_)
-	var room := AABB(Vector3(-hall.x * 0.5, 0, -hall.y), Vector3(hall.x, 1, hall.y + 1.2))
+	var front: float = MuseumHall.TERRACE_M + MuseumHall.RAMP_M if float(setting("raise", 0.0, planet_)) > 0.0 else 1.2
+	var room := AABB(Vector3(-hall.x * 0.5, 0, -hall.y), Vector3(hall.x, 1, hall.y + front))
 	var at: AABB = Transform3D(Basis(Vector3.UP, deg_to_rad(float(setting("yaw_deg", 0.0, planet_)))), Vector3(float(p[0]), 0, float(p[1]))) * room
 	return Rect2(at.position.x, at.position.z, at.size.x, at.size.z)
 
@@ -375,6 +377,7 @@ func _pos() -> Vector3:
 	var v := Vector3(float(p[0]), 0.0, float(p[1]))
 	if world and world.get("field") != null and not world.field is SphereField and world.field.layout:
 		v.y = clampf(world.field.layout.height_at(v.x, v.z), 0.0, 0.3)
+	v.y += float(setting("raise", 0.0))
 	return v
 
 
@@ -429,7 +432,7 @@ func _build_hall(animate: bool) -> void:
 	_depth = d
 	_keep_floor_clear(w, d)
 	_interior = AABB(Vector3(-w * 0.5 - 0.8, -2, -d - 0.8), Vector3(w + 1.6, 8, d + 3.3))
-	var hall: Node3D = MuseumHall.build(w, d, points, glass, _case_sides(), Settings.quality == 0)
+	var hall: Node3D = MuseumHall.build(w, d, float(setting("raise", 0.0)), points, glass, _case_sides(), Settings.quality == 0)
 	add_child(hall)
 	_roof = hall.get_node("Roof")
 	var all_: bool = whole(planet)
@@ -576,7 +579,7 @@ func _keep_floor_clear(w: float, d: float) -> void:
 	var clear := orbit.globe.outskirts_keep_out()
 	if not clear:
 		return
-	clear.add_clear_box(global_transform.translated_local(Vector3(0, 0, -d * 0.5)), Vector2(w, d) * 0.5 + Vector2.ONE)
+	clear.add_clear_box(global_transform.translated_local(Vector3(0, 0, (DOOR_M - d) * 0.5)), Vector2(w, d + DOOR_M) * 0.5 + Vector2(1.0, 0.5))
 	var f := orbit.globe.field
 	if not f:
 		return

@@ -146,7 +146,7 @@ func _stage(ob: Objectives) -> void:
 
 ## The first piece of the yard or heap of junk standing between the hall's walls, "" for none.
 func _intruders(m: Museum) -> String:
-	var room := AABB(Vector3(-m._w * 0.5, 0.45, -m._depth), Vector3(m._w, 2.8, m._depth))
+	var room := AABB(Vector3(-m._w * 0.5, MuseumHall.FLOOR + 0.02, -m._depth), Vector3(m._w, 3.1, m._depth))  # no ground through the floor either
 	var to_hall: Transform3D = m.global_transform.affine_inverse()
 	for n: Node in _w.get_node("Globe/Sites/StartSite").find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
@@ -159,6 +159,7 @@ func _intruders(m: Museum) -> String:
 	# Street furniture is drawn in batches: its colliders tell where it stands.
 	var ask := PhysicsShapeQueryParameters3D.new()
 	var box := BoxShape3D.new()
+	room = AABB(room.position + Vector3(0, 0.35, 0), room.size - Vector3(0, 0.35, 0))  # the ground itself is solid too
 	box.size = room.size
 	ask.shape = box
 	ask.transform = m.global_transform * Transform3D(Basis(), room.get_center())
