@@ -456,12 +456,18 @@ func _draw_marker() -> void:
 		sh.append(q + Vector2(0, 1.5))
 	_marker.draw_colored_polygon(sh, Color(0, 0, 0, 0.4))
 	_marker.draw_colored_polygon(tri, Color(col, 0.9))
-	_dist_text(at - dir * 24.0 + Vector2(0, 4.0), dist)
+	_dist_text(at - dir * dist_inset(dir) + Vector2(0, 4.0), dist)
 
 
 ## [a11y] The caption size at the Text size setting (a text drawn here is no Label: ReadableUI misses it).
 static func dist_px() -> int:
 	return ReadableUI.size_for(HudReadable.PX_CAPTION)
+
+
+## How far behind an edge arrow the middle of its metres is. Larger ones are wider, so beside an arrow
+## that points sideways they move inward and keep off its back.
+static func dist_inset(dir: Vector2) -> float:
+	return 24.0 + (dist_px() - HudReadable.PX_CAPTION) * 1.5 * absf(dir.x)
 
 
 ## "12 m" centred on a point, in the HUD's caption size with its halo.

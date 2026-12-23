@@ -130,9 +130,15 @@ static func distance_px(font: Font, caption: String) -> int:
 	return px
 
 
+## How much lower larger digits are written, so that they grow away from the badge above them. A
+## distance that stands above the badge has to be raised by the same.
+static func distance_drop(font: Font, caption: String) -> float:
+	return roundf((distance_px(font, caption) - 16) * 0.7)
+
+
 static func draw_distance(item: CanvasItem, font: Font, caption: String) -> void:
 	var px := distance_px(font, caption)
-	var at := Vector2(-42, 35.0 + roundf((px - 16) * 0.7))  # larger digits grow away from the badge
+	var at := Vector2(-42, 35.0 + distance_drop(font, caption))
 	item.draw_string_outline(font, at, caption, HORIZONTAL_ALIGNMENT_CENTER, 84, px, 5, INK)
 	item.draw_string(font, at, caption, HORIZONTAL_ALIGNMENT_CENTER, 84, px, LIGHT)
 

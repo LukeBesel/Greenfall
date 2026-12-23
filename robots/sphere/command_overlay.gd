@@ -829,7 +829,7 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 		draw_string(_font, label.position + Vector2(0, 19), caption, HORIZONTAL_ALIGNMENT_CENTER,
 				label.size.x, 16, Waypoint.Badge.GOLD)
 	else:
-		draw_set_transform(at - Vector2(0, 58) if above else at)
+		draw_set_transform(at - Vector2(0, 58.0 + Waypoint.Badge.distance_drop(_font, distance)) if above else at)
 		Waypoint.Badge.draw_distance(self, _font, distance)
 	if outside:
 		draw_set_transform(at, direction.angle())
