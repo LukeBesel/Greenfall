@@ -35,7 +35,15 @@ static func run(folk: Node) -> void:
 		_check(folk.met(id), "%s was met; %s" % [id, str(folk.st())])
 	if "gnome" in ids:
 		await _go(folk, p, "home", folk.length - 26.0, false)
-		await WalkTravel._wait(tree, 3.0)
+		for k: int in 240:  # Lumi was set down here: the town may still be building round him
+			if int(folk.st()["gnome"]) == 2:
+				break
+			await WalkTravel._wait(tree, 0.25)
+		if folk.live.has("gnome"):
+			folk.orbit.cam.reset_frame(WalkJourney._flat(p, (folk.live["gnome"]["node"] as Node3D).global_position - p.global_position).normalized())
+			folk.orbit.cam.snap()
+		for k: int in 30:
+			await _frame(tree, DevHooks.get_s("road-folk-walk", "1"), "home", 900 + k)
 		_check(int(folk.st()["gnome"]) == 2 and folk.live.has("gnome"), "the gnome got off at Garden Row")
 	SaveManager.save_game()
 	print("%s %s" % [TAG, "PASS" if _bad == 0 else "FAIL"])
