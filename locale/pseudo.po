@@ -25165,8 +25165,8 @@ msgid "The terns' light"
 msgstr "[Ţĥé ţéŕñš' ļîĝĥţ ~~~]"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].line
-msgid "There are birds over Tern Rocks, Lumi. They keep circling and they won't land."
-msgstr "[Ţĥéŕé àŕé bîŕðš ôvéŕ Ţéŕñ Ŕôçķš, Ļûmî. Ţĥéý ķééþ çîŕçļîñĝ àñð ţĥéý ŵôñ'ţ ļàñð. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
+msgstr "[Ţĥéŕé àŕé bîŕðš ôvéŕ Ţéŕñ Ŕôçķš, Ļûmî. Ţĥéý çîŕçļé àñð ñévéŕ ļàñð. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].done
 msgid "The terns have landed. Every nest under the light is full."
@@ -25177,8 +25177,8 @@ msgid "The foreman's rhyme"
 msgstr "[Ţĥé ƒôŕémàñ'š ŕĥýmé ~~~~]"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
-msgid "The old cannery is still running, all by itself. Somebody has to turn it off."
-msgstr "[Ţĥé ôļð çàññéŕý îš šţîļļ ŕûññîñĝ, àļļ bý îţšéļƒ. Šômébôðý ĥàš ţô ţûŕñ îţ ôƒƒ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The old cannery is still running. Somebody has to turn it off."
+msgstr "[Ţĥé ôļð çàññéŕý îš šţîļļ ŕûññîñĝ. Šômébôðý ĥàš ţô ţûŕñ îţ ôƒƒ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
 msgid "The cannery is quiet, and the bay is clearing."

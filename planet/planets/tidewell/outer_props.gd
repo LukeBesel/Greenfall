@@ -117,7 +117,7 @@ static func tern() -> Node3D:
 
 ## Where the parent of brood k sits: on the roof of its box.
 static func box_top(k: int, boxes: int) -> Transform3D:
-	return Transform3D(Basis(Vector3.UP, 0.3 * sin(k * 2.0)), Vector3((k - (boxes - 1) * 0.5) * BOX_M, BOX_Y + 1.13, 0.0))
+	return Transform3D(Basis(Vector3.UP, 0.3 * sin(k * 2.0)), Vector3((k - (boxes - 1) * 0.5) * BOX_M, BOX_Y + 1.03, 0.0))
 
 
 ## A row of open boxes on posts; the broods that are home sit in theirs.
@@ -181,9 +181,19 @@ static func valve(picture: String, closed: bool) -> Node3D:
 	b.rod("steel", Vector3(0, 0.75, 0.1), Vector3(0, 1.08, 0.42), 0.045, 8)
 	# The plate stands behind the wheel, over it.
 	b.rod(IRON, Vector3(0, 0.6, -0.25), Vector3(0, 1.65, -0.25), 0.04, 6)
-	b.box(CREAM, Vector3(1.05, 0.95, 0.05), KitMesh.xf(Vector3(0, 2.05, -0.22)), 0.02)
-	_picture(b, picture, KitMesh.xf(Vector3(0, 2.05, -0.19)))
 	_done(root, b)
+	# The plate is enamel: no rust, the picture must be plain from afar.
+	var plate := MeshInstance3D.new()
+	var flat := BoxMesh.new()
+	flat.size = Vector3(1.05, 0.95, 0.05)
+	plate.mesh = flat
+	plate.material_override = _soft(Color(0.93, 0.89, 0.78))
+	plate.position = Vector3(0, 2.05, -0.22)
+	plate.visibility_range_end = 260.0
+	root.add_child(plate)
+	var ink := KitMesh.Builder.new(5442, {}, "restored")
+	_picture(ink, picture, KitMesh.xf(Vector3(0, 2.05, -0.19)))
+	_done(root, ink)
 	var wheel := Node3D.new()
 	var tilt := Node3D.new()
 	tilt.transform = KitMesh.xf(Vector3(0, 1.1, 0.44), Vector3(-45, 0, 0))

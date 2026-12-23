@@ -25106,7 +25106,7 @@ msgid "The terns' light"
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].line
-msgid "There are birds over Tern Rocks, Lumi. They keep circling and they won't land."
+msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].done
@@ -25118,7 +25118,7 @@ msgid "The foreman's rhyme"
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
-msgid "The old cannery is still running, all by itself. Somebody has to turn it off."
+msgid "The old cannery is still running. Somebody has to turn it off."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].done

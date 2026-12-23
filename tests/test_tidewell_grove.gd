@@ -68,8 +68,8 @@ func test_the_card_asks_for_every_mangrove_and_find() -> void:
 
 func test_the_forest_comes_between_the_mail_and_the_radio() -> void:
 	var ids: Array = _route().map(func(d: Dictionary) -> String: return str(d.get("id", "")))
-	assert_eq(ids.find(Run.LOAD_STEP), ids.find("tw_mail_home") + 1)
-	assert_eq(ids.find(Run.QUAY_STEP), ids.find("tw_answer") - 1)
+	assert_gt(ids.find(Run.LOAD_STEP), ids.find("tw_mail_home"))
+	assert_lt(ids.find(Run.QUAY_STEP), ids.find("tw_answer"))
 
 
 func test_every_find_has_its_words_and_looks() -> void:

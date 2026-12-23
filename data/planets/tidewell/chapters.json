@@ -61,14 +61,14 @@
       "id": "tw_terns",
       "title": "The terns' light",
       "starts_at": "hub_fly_10",
-      "line": "There are birds over Tern Rocks, Lumi. They keep circling and they won't land.",
+      "line": "There are birds over Tern Rocks, Lumi. They circle and never land.",
       "done": "The terns have landed. Every nest under the light is full."
     },
     {
       "id": "tw_cannery",
       "title": "The foreman's rhyme",
       "starts_at": "hub_fly_11",
-      "line": "The old cannery is still running, all by itself. Somebody has to turn it off.",
+      "line": "The old cannery is still running. Somebody has to turn it off.",
       "done": "The cannery is quiet, and the bay is clearing."
     },
     {
