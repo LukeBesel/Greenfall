@@ -1,8 +1,18 @@
 # Art log
 
-**Next step** — Check the lighter beetle on live terrain in rest, warning and pursuit. Verify the two texture import paths and sole contact before submitting 38M. Shop entry 52 follows.
+**Next step** — Verify that the full room is visible through shop entrance 52 at distance. Compare both wall replacements before submitting. Then check apartment 53. Recheck the review count before adding another module.
 
 ## Laptop meshes · slots 38–45
+
+### 38M · Scrap beetle · READY FOR REVIEW
+
+[Scrap beetle](../assets/critters/beetle/beetle_mid.glb) · [Rest, warning and pursuit](bakeoff/codex/production/beetle38m_game.jpg) · [Close comparison](bakeoff/codex/production/beetle38m_detail.jpg) · [Near, Mid and Far](bakeoff/codex/production/beetle38m_distance.jpg) · [Mounts and sources](bakeoff/codex/checkpoint/mid/README.md)
+
+**5,942 Near / 2,500 Mid / 1,200 Far**. Same 11 pivots, 14 surfaces and 2048² beetle colour, normal and ORM maps. Fresh Godot import and glTF validation passed. I synchronized the two stale texture destination lists with this import. Only file format references changed in the colour and ORM import records. Source pixels, UIDs and compression settings are unchanged.
+
+Inspected on Verdance terrain with the live rig at 62° and 7.25 m, closer and at distance. The close pair shows the simpler bearings and lamp bowls. The distance rows compare Near, Mid and Far at 17 and 19 m, enlarged 3×. The lowest shoe was within 0.001 mm of its configured support in all 16 captures. The live eyes went from 0.30 at rest to 0.90 on notice and 0.45 on pursuit. Keep the lamp overrides when swapping meshes. The current loader treats every subsequent entry as Far, so select one body per pivot before the 18 m handoff.
+
+**Handoff** — The seven helper supplements and this beetle are complete for review. Across 28 worker combinations the mean at rest fell from 10,893 to 2,405 triangles. That comparison counts each job and finish once. It does not estimate frame rate. Integration and laptop profiling remain with the lead. The shop and mill studies are in the checkpoint. Entry, apartments, paving, room and both mill modules still need their individual submissions.
 
 ### 45M · Skimmer · READY FOR REVIEW
 

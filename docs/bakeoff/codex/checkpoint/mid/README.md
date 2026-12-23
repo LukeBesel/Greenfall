@@ -84,3 +84,11 @@ The mesh keys below use the skp_ prefix. The order follows direct body meshes be
 - Keep skp_paddle under the drive wheel or skp_fan under the hover ring. Use skp_turret on yaw. The lift carries skp_spindle and skp_sleeve. The sliding pole uses skp_slide. Attach skp_rim, skp_corks and skp_bag to the hoop. Salvage uses skp_rim_oval and skp_corks_oval. The existing net texture remains live.
 - Use skp_wet on the catch, skp_drip per drop and skp_pile0 / 1 / 2 on the loaded pile at positive fill below 23%, from 23% to under 57% and from 57% upward. Reapply after WorkerLoad syncs and on any loaded switch. Preserve the existing height normalization using the active pile mesh’s own bounds.
 - For the reviewed motion the turret slides out along body X up to 70 mm as the arm dips from 3° to 35° below horizontal. The neck moves from Z −0.250 m to −0.325 m as the lift rises from 70° to 100°. Ease both with smoothstep. Use the shifted shoulder when computing the hoop and carrying the catch. On release aim the visible bundle at deck height plus 110 mm over the basket centre. Retain reduced motion and the actual hopper record. These are proposed attachment and animation settings for the lead.
+
+## Scrap beetle
+
+This separate family uses the original beetle maps. Source arrays use the same convention as above without vertex colour. Body, ShellL, ShellR, Leg1 to Leg6, FeelerL and FeelerR match the existing rig. Keep the live Body pivot at zero. The model’s 0.57 m ride height is already applied by the pose. Preserve the existing foot support points and recovery, gait and notice logic.
+
+Choose only one mesh at each pivot. The Middle option can replace Near at the lead’s chosen setting or range before Far. A third entry in the current loader would overlap Far. The test swapped the visible mesh at the existing pivot, keeping all its surface overrides. Use Bonnet_and_Motor on surface 0. Preserve the body’s per-instance AmberEyes override and the two FeelerLights overrides at 0.4 on surface 1. Keep feeler shadows off.
+
+Body uses 632 triangles, the two hinged lids 424 and 348, each leg 140 and each feeler 128. The near stripe, patch, arch and vent edges, the approved far sole and the feeler tips and eyes retain their established atlas placement.
