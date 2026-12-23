@@ -155,7 +155,7 @@ func next_cue(ob: Objectives) -> Dictionary:
 	# Lumi can finish the first hex before repairing Juno. Offer the control
 	# hints on the next cleanup instead, unless the player has already scanned.
 	if said.has("hello") and not said.has("scan") and target.get("to") == "hex" and GameState.stats.get("glim_scans", 0) == 0:
-		return {"id": "scan", "text": tr("Tap %s and I'll light up the last scraps. Press %s for my upgrades.") % [Settings.glyph("glim_scan"), Settings.glyph("open_juno")]}
+		return {"id": "scan", "text": tr("Press %s and choose Scan. I'll light up the last scraps. My upgrades are there too.") % Settings.glyph("open_juno")}
 	# The robot works on its own. Introduce steering without blocking the mission.
 	if d.get("id") in ["hex3", "hex10", "wend_west"] and target.get("to") == "hex" \
 			and not said.has("command_map") and GameState.stats.get("robots_built", 0) > 0:
@@ -178,9 +178,9 @@ func next_cue(ob: Objectives) -> Dictionary:
 	if Objectives.parts_scan_job(d) and target.get("to") == "hex" and not said.has("base2/metal"):
 		var juno := GlimDirector.of(ob.world)
 		if juno and juno.parts_scan_ready(ob):
-			var button := Settings.glyph("glim_scan")
+			var button := Settings.glyph("open_juno")
 			if button != "—":
-				return {"id": "base2/metal", "text": tr("Tap %s. Diamonds mark metal for Parts.") % button}
+				return {"id": "base2/metal", "text": tr("Press %s and choose Scan. Diamonds mark metal for Parts.") % button}
 	if d.has("_bay_action"):
 		return {"id": "bench2/" + str(d["_bay_action"]), "text": str(d["desc"])}
 	var price := ob.step_price()

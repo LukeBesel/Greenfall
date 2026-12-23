@@ -133,7 +133,11 @@ msgstr "Werkzeug: Gießen"
 msgid "Open Juno"
 msgstr "Juno öffnen"
 
-#: autoload/Settings.gd:19 ui/globe_view.gd:223 ui/juno_hub.gd:14
+#: autoload/Settings.gd:19 ui/juno_hub.gd:16
+msgid "Goals"
+msgstr "Ziele"
+
+#: autoload/Settings.gd:19 ui/globe_view.gd:223 ui/juno_hub.gd:17
 msgid "Map"
 msgstr "Karte"
 
@@ -165,127 +169,127 @@ msgstr "Schwebeschub"
 msgid "Jump"
 msgstr "Springen"
 
-#: autoload/Settings.gd:33
+#: autoload/Settings.gd:36
 msgid "View"
 msgstr "Ansicht"
 
-#: autoload/Settings.gd:33
+#: autoload/Settings.gd:36
 msgid "Menu"
 msgstr "Menü"
 
-#: autoload/Settings.gd:33
+#: autoload/Settings.gd:36
 msgid "LS"
 msgstr "LS"
 
-#: autoload/Settings.gd:34
+#: autoload/Settings.gd:37
 msgid "RS"
 msgstr "RS"
 
-#: autoload/Settings.gd:34
+#: autoload/Settings.gd:37
 msgid "LB"
 msgstr "LB"
 
-#: autoload/Settings.gd:34
+#: autoload/Settings.gd:37
 msgid "RB"
 msgstr "RB"
 
-#: autoload/Settings.gd:35
+#: autoload/Settings.gd:38
 msgid "D-pad up"
 msgstr "Steuerkreuz oben"
 
-#: autoload/Settings.gd:35
+#: autoload/Settings.gd:38
 msgid "D-pad down"
 msgstr "Steuerkreuz unten"
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:39
 msgid "D-pad left"
 msgstr "Steuerkreuz links"
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:39
 msgid "D-pad right"
 msgstr "Steuerkreuz rechts"
 
-#: autoload/Settings.gd:37
+#: autoload/Settings.gd:40
 msgid "Share"
 msgstr "Teilen"
 
-#: autoload/Settings.gd:38
+#: autoload/Settings.gd:41
 msgid "Touchpad"
 msgstr "Touchpad"
 
-#: autoload/Settings.gd:38
+#: autoload/Settings.gd:41
 msgid "Paddle 1"
 msgstr "Paddle 1"
 
-#: autoload/Settings.gd:837
+#: autoload/Settings.gd:857
 msgid "LMB"
 msgstr "LMT"
 
-#: autoload/Settings.gd:838
+#: autoload/Settings.gd:858
 msgid "RMB"
 msgstr "RMT"
 
-#: autoload/Settings.gd:839
+#: autoload/Settings.gd:859
 msgid "MMB"
 msgstr "MMT"
 
-#: autoload/Settings.gd:840
+#: autoload/Settings.gd:860
 msgid "Wheel up"
 msgstr "Rad hoch"
 
-#: autoload/Settings.gd:841
+#: autoload/Settings.gd:861
 msgid "Wheel down"
 msgstr "Rad runter"
 
-#: autoload/Settings.gd:842
+#: autoload/Settings.gd:862
 msgid "Mouse %d"
 msgstr "Maus %d"
 
-#: autoload/Settings.gd:844 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:864 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "Taste %d"
 
-#: autoload/Settings.gd:849
+#: autoload/Settings.gd:869
 msgid "LS left"
 msgstr "LS links"
 
-#: autoload/Settings.gd:849
+#: autoload/Settings.gd:869
 msgid "LS right"
 msgstr "LS rechts"
 
-#: autoload/Settings.gd:850
+#: autoload/Settings.gd:870
 msgid "LS up"
 msgstr "LS hoch"
 
-#: autoload/Settings.gd:850
+#: autoload/Settings.gd:870
 msgid "LS down"
 msgstr "LS runter"
 
-#: autoload/Settings.gd:851
+#: autoload/Settings.gd:871
 msgid "RS left"
 msgstr "RS links"
 
-#: autoload/Settings.gd:851
+#: autoload/Settings.gd:871
 msgid "RS right"
 msgstr "RS rechts"
 
-#: autoload/Settings.gd:852
+#: autoload/Settings.gd:872
 msgid "RS up"
 msgstr "RS hoch"
 
-#: autoload/Settings.gd:852
+#: autoload/Settings.gd:872
 msgid "RS down"
 msgstr "RS runter"
 
-#: autoload/Settings.gd:889
+#: autoload/Settings.gd:909
 msgid "Right-click"
 msgstr "Rechtsklick"
 
-#: autoload/Settings.gd:893
+#: autoload/Settings.gd:913
 msgid "Bale"
 msgstr "Ballen pressen"
 
-#: autoload/Settings.gd:894
+#: autoload/Settings.gd:914
 msgid "%s or %s"
 msgstr "%s oder %s"
 
@@ -537,7 +541,7 @@ msgstr "Hier passt nichts mehr rein. Drück [%s] für einen Ballen."
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Noch keine Ballenpresse. Bring dein Brustfach zur Tonne."
 
-#: core/pace.gd:401 tools/walk_opening.gd:515
+#: core/pace.gd:401 tools/walk_opening.gd:517
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "Jetzt kein loser Müll. Drück [%s] für einen Ballen und stell ihn auf die Waage."
 
@@ -996,7 +1000,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "Schläft: %d von %d Hexfeldern sauber"
 
 #: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1075 ui/bench_bots.gd:689
-#: ui/globe_view.gd:815 ui/system_map.gd:917
+#: ui/globe_view.gd:820 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d von %d Basen sauber"
 
@@ -1218,7 +1222,7 @@ msgstr "REIN  %s"
 msgid "STREAK"
 msgstr "SERIE"
 
-#: player/patch.gd:1398 ui/lens_overlay.gd:64
+#: player/patch.gd:1398 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "BALLEN FERTIG"
 
@@ -1373,7 +1377,7 @@ msgstr "Nicht genug Teile"
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
-#: ui/bench_bots.gd:398 ui/globe_view.gd:693
+#: ui/bench_bots.gd:398 ui/globe_view.gd:698
 msgid "Not enough %s"
 msgstr "Nicht genug %s"
 
@@ -1778,12 +1782,12 @@ msgstr "%s drücken, um den nächsten Roboter zu schicken"
 msgid "%s · Next job"
 msgstr "%s · Nächste Aufgabe"
 
-#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:787 ui/globe_view.gd:798
-#: ui/globe_view.gd:808 ui/system_map.gd:721
+#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:792 ui/globe_view.gd:803
+#: ui/globe_view.gd:813 ui/system_map.gd:721
 msgid "%s%% clean"
 msgstr "%s %% sauber"
 
-#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:799
+#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:804
 msgid "%s of %s hexes"
 msgstr "%s von %s Hexfeldern"
 
@@ -1795,7 +1799,7 @@ msgstr "%s · Ziel: %d %% sauber"
 msgid "Goal area"
 msgstr "Zielgebiet"
 
-#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:814
+#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:819
 msgid "Base areas"
 msgstr "Basisgebiete"
 
@@ -2202,7 +2206,7 @@ msgstr "Weiterspielen: Der erste Bezirk bleibt offen, auf Basisstufe %d."
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:980 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:985 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr "%d Min."
 
@@ -2993,7 +2997,7 @@ msgstr "Die Windpumpe hat eine Ersatz-Hubspule. Dein Team kann hier weiterarbeit
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse eingebaut. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:3278 story/objectives.gd:3787 tools/walk_opening.gd:1358
+#: story/objectives.gd:3278 story/objectives.gd:3787 tools/walk_opening.gd:1360
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
@@ -3186,7 +3190,7 @@ msgstr "Zur Werkbank"
 msgid "Tap to start or stop scooping  {scoop}"
 msgstr "Zum Sammeln oder Stoppen antippen  {scoop}"
 
-#: story/tutorial.gd:128 tools/walk_opening.gd:369 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:128 tools/walk_opening.gd:371 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr "Kauf ein größeres Brustfach"
 
@@ -3533,7 +3537,7 @@ msgid "Unlocks after %d requests"
 msgstr "Frei nach %d Aufträgen"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
-#: ui/globe_view.gd:933 ui/holo_frame.gd:132 ui/locker_panel.gd:288
+#: ui/globe_view.gd:938 ui/holo_frame.gd:132 ui/locker_panel.gd:288
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:857
 msgid "Locked"
 msgstr "Gesperrt"
@@ -4663,7 +4667,7 @@ msgid "Scan %d times with Juno"
 msgstr "Scanne %d Mal mit Juno"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:394 ui/key_hints.gd:16 ui/key_hints.gd:20
+#: ui/juno_hub.gd:441 ui/key_hints.gd:17 ui/key_hints.gd:20
 #: ui/key_hints.gd:28 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
@@ -4688,7 +4692,7 @@ msgstr "Hier ist nichts mehr."
 msgid "Only big pieces left"
 msgstr "Nur noch große Teile übrig"
 
-#: systems/glim/glim_director.gd:508
+#: systems/glim/glim_director.gd:515
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "Juno scannt noch. Versuch es gleich noch mal."
 
@@ -4713,16 +4717,16 @@ msgid "Your builder is ready. Start it at the Bot Bay."
 msgstr "Dein Bauroboter ist bereit. Starte ihn in der Bot-Bucht."
 
 #: systems/glim/glim_guide.gd:158
-msgid "Tap %s and I'll light up the last scraps. Press %s for my upgrades."
-msgstr "Tippe %s an, dann zeige ich dir die letzten Reste. Drücke %s für meine Upgrades."
+msgid "Press %s and choose Scan. I'll light up the last scraps. My upgrades are there too."
+msgstr "Drücke %s und wähle Scan, dann zeige ich dir die letzten Reste. Dort sind auch meine Upgrades."
 
 #: systems/glim/glim_guide.gd:164
 msgid "Press %s for my map. Pick a dirty hex to send Scoopie there first."
 msgstr "Drücke %s für meine Karte. Wähle ein schmutziges Hexfeld, damit Scoopie dort anfängt."
 
 #: systems/glim/glim_guide.gd:183
-msgid "Tap %s. Diamonds mark metal for Parts."
-msgstr "Tippe %s an. Rauten zeigen Altmetall für Teile."
+msgid "Press %s and choose Scan. Diamonds mark metal for Parts."
+msgstr "Drücke %s und wähle Scan. Rauten zeigen Altmetall für Teile."
 
 #: systems/glim/glim_guide.gd:196
 msgid "Save Parts for the Workshop. Your bales will sell for more."
@@ -5015,7 +5019,7 @@ msgid "Machines"
 msgstr "Maschinen"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1164 tools/walk_pad.gd:579 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1166 tools/walk_pad.gd:577 ui/main_menu.gd:450
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "Beenden"
@@ -5086,11 +5090,11 @@ msgstr "%s  BASIS"
 msgid "Duck on Duty"
 msgstr "Ente im Dienst"
 
-#: tools/walk_opening.gd:385 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:387 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr "Mit jeder Ladung kommst du der Ballenpresse näher."
 
-#: tools/walk_opening.gd:539 ui/objective_card.gd:519
+#: tools/walk_opening.gd:541 ui/objective_card.gd:519
 msgid "Optional bench upgrades"
 msgstr "Werkbank · Extra-Upgrades"
 
@@ -5288,7 +5292,7 @@ msgid "Models"
 msgstr "Modelle"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:441 ui/bench_bots.gd:715
-#: ui/codex_screen.gd:1086 ui/juno_hub.gd:13 ui/locker_panel.gd:273
+#: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:273
 #: ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "Roboter"
@@ -5450,13 +5454,13 @@ msgstr "Restzeit für %s"
 msgid "You’ll need %s to refill the reserve."
 msgstr "Nach dem Ausbau fehlen der Reserve %s."
 
-#: ui/bench_bots.gd:761 ui/globe_view.gd:804
+#: ui/bench_bots.gd:761 ui/globe_view.gd:809
 msgid "This base"
 msgstr "Diese Basis"
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:394 ui/photo_mode.gd:389
-#: ui/photo_mode.gd:416 ui/settings_panel.gd:989 ui/tunes_picker.gd:327
-#: ui/upgrades_panel.gd:32
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:441 ui/key_hints.gd:123
+#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:989
+#: ui/tunes_picker.gd:327 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -5655,7 +5659,8 @@ msgid "Bale quality"
 msgstr "Ballenqualität"
 
 #: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/builder_panel.gd:16
-#: ui/builder_panel.gd:17 ui/builder_panel.gd:18 data/robot_parts.json:stats[scan].name
+#: ui/builder_panel.gd:17 ui/builder_panel.gd:18 ui/juno_hub.gd:17
+#: data/robot_parts.json:stats[scan].name
 msgid "Scan"
 msgstr "Scan"
 
@@ -5843,7 +5848,7 @@ msgstr "Finde eine ihrer CDs unter dem Müll auf %s."
 msgid "Your CDs (%d / %d): %s"
 msgstr "Deine CDs (%d / %d): %s"
 
-#: ui/codex_screen.gd:18 ui/juno_hub.gd:13 ui/pause_menu.gd:94
+#: ui/codex_screen.gd:18 ui/juno_hub.gd:16 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "Kodex"
 
@@ -6154,8 +6159,8 @@ msgid "Tritanopia (blue-weak)"
 msgstr "Tritanopie (Blauschwäche)"
 
 #: ui/contracts_panel.gd:91
-msgid "With an empty chest, tap {glim_scan}. Face a metal diamond up close and press {cube}."
-msgstr "Tippe mit leerem Brustfach {glim_scan} an. Geh nah an eine Metallraute heran, ziele darauf und drücke {cube}."
+msgid "With an empty chest, press {open_juno} and choose Scan. Face a metal diamond up close and press {cube}."
+msgstr "Drücke mit leerem Brustfach {open_juno} und wähle Scan. Geh nah an eine Metallraute heran, ziele darauf und drücke {cube}."
 
 #: ui/contracts_panel.gd:100
 msgid "%d done"
@@ -6505,7 +6510,7 @@ msgstr "Nur vorher"
 msgid "PHOTOS  ·  %d"
 msgstr "FOTOS  ·  %d"
 
-#: ui/extras_panel.gd:273 ui/juno_hub.gd:14
+#: ui/extras_panel.gd:273 ui/juno_hub.gd:18
 msgid "Photo"
 msgstr "Foto"
 
@@ -6657,12 +6662,13 @@ msgstr "JUNO"
 msgid "lantern robot"
 msgstr "Laternenroboter"
 
-#: ui/glim_panel.gd:67 ui/juno_hub.gd:13 ui/pause_menu.gd:125
+#: ui/glim_panel.gd:67 ui/juno_hub.gd:16 ui/pause_menu.gd:125
 #: data/glim.json:tracks[music].name
 msgid "Music"
 msgstr "Musik"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1300 ui/juno_hub.gd:397
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:444
+#: ui/lens_overlay.gd:34
 msgid "%s  close"
 msgstr "%s  schließen"
 
@@ -6827,7 +6833,7 @@ msgstr "Zwischen Basen reisen"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]Ziehen zum Drehen   ·   Scrollen zum Zoomen   ·   [/k][p]{@look}  drehen     {zoom_out}{zoom_in}  Zoom     {@dpad}  Startliste     [/p]{open_globe}  schließen"
 
-#: ui/globe_view.gd:342 ui/globe_view.gd:1307
+#: ui/globe_view.gd:342 ui/globe_view.gd:1312
 msgid "Find Lumi"
 msgstr "Lumi finden"
 
@@ -6835,57 +6841,57 @@ msgstr "Lumi finden"
 msgid "%d sectors away"
 msgstr "%d Sektoren entfernt"
 
-#: ui/globe_view.gd:727
+#: ui/globe_view.gd:732
 msgid "%s HEXES CLEAN"
 msgstr "%s HEXFELDER SAUBER"
 
-#: ui/globe_view.gd:729
+#: ui/globe_view.gd:734
 msgid "Map made %s ago%s"
 msgstr "Karte erstellt vor %s%s"
 
-#: ui/globe_view.gd:729
+#: ui/globe_view.gd:734
 msgid "   ·   OUTDATED"
 msgstr "   ·   VERALTET"
 
-#: ui/globe_view.gd:730
+#: ui/globe_view.gd:735
 msgid "New map      %s"
 msgstr "Neue Karte      %s"
 
-#: ui/globe_view.gd:752
+#: ui/globe_view.gd:757
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "Land %d %% sauber  ·  %s %d %% erholt"
 
-#: ui/globe_view.gd:788
+#: ui/globe_view.gd:793
 msgid "%s hex left"
 msgid_plural "%s hexes left"
 msgstr[0] "Noch %s Hexfeld"
 msgstr[1] "Noch %s Hexfelder"
 
-#: ui/globe_view.gd:789 ui/globe_view.gd:809 ui/system_map.gd:925
+#: ui/globe_view.gd:794 ui/globe_view.gd:814 ui/system_map.gd:925
 msgid "%s of %s hexes around the bases"
 msgstr "%s von %s Hexfeldern rund um die Basen"
 
-#: ui/globe_view.gd:835
+#: ui/globe_view.gd:840
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d %% SAUBER"
 
-#: ui/globe_view.gd:962
+#: ui/globe_view.gd:967
 msgid "of the ground around your bases is clean"
 msgstr "des Bodens rund um deine Basen ist sauber"
 
-#: ui/globe_view.gd:964
+#: ui/globe_view.gd:969
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "des Planeten zurückgewonnen  ·  %s von %s Land-Hexfeldern"
 
-#: ui/globe_view.gd:1294
+#: ui/globe_view.gd:1299
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  Planet drehen     {zoom_out}{zoom_in}  Zoom"
 
-#: ui/globe_view.gd:1295
+#: ui/globe_view.gd:1300
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "Ziehe, um den Planeten zu drehen. Scrolle zum Zoomen."
 
-#: ui/globe_view.gd:1306
+#: ui/globe_view.gd:1311
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Ziehen zum Drehen   ·   Scrollen zum Zoomen   ·   [/k][p]{@look}  drehen     {zoom_out}{zoom_in}  Zoom     [/p]{open_globe}  schließen"
 
@@ -7062,20 +7068,20 @@ msgstr "%s   Ballen abstellen"
 msgid "%s   workbench"
 msgstr "%s   Werkbank"
 
-#: ui/juno_hub.gd:13
-msgid "Goals"
-msgstr "Ziele"
-
-#: ui/juno_hub.gd:14 ui/objective_card.gd:522 ui/objective_card.gd:537
+#: ui/juno_hub.gd:17 ui/objective_card.gd:522 ui/objective_card.gd:537
 #: ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "Upgrades"
 
-#: ui/juno_hub.gd:14
+#: ui/juno_hub.gd:17 ui/photo_mode.gd:370 ui/photo_mode.gd:416
+msgid "Lens"
+msgstr "Linse"
+
+#: ui/juno_hub.gd:18
 msgid "Garden"
 msgstr "Garten"
 
-#: ui/key_hints.gd:18
+#: ui/key_hints.gd:19
 msgid "press bale"
 msgstr "Ballen pressen"
 
@@ -7084,10 +7090,6 @@ msgid "map"
 msgstr "Karte"
 
 #: ui/key_hints.gd:28
-msgid "lens"
-msgstr "Linse"
-
-#: ui/key_hints.gd:28 ui/key_hints.gd:132
 msgid "goals"
 msgstr "Ziele"
 
@@ -7100,16 +7102,16 @@ msgid "use"
 msgstr "benutzen"
 
 #: ui/key_hints.gd:28
-msgid "drop"
-msgstr "ablegen"
+msgid "move"
+msgstr "bewegen"
+
+#: ui/key_hints.gd:28
+msgid "boost"
+msgstr "Boost"
 
 #: ui/key_hints.gd:29
 msgid "jump"
 msgstr "springen"
-
-#: ui/key_hints.gd:133
-msgid "tools"
-msgstr "Werkzeuge"
 
 #: ui/key_names.gd:14 ui/settings_panel.gd:247
 msgid "Confirm"
@@ -7250,7 +7252,7 @@ msgstr "Pfeil rechts"
 msgid "Ark Bridge"
 msgstr "Archenbrücke"
 
-#: ui/lens_overlay.gd:61
+#: ui/lens_overlay.gd:65
 msgid ""
 "LM-1  OPTICAL   %s\n"
 "IRIS  f/%.1f      CHEST  %d%%\n"
@@ -7260,39 +7262,39 @@ msgstr ""
 "IRIS  f/%.1f      BRUSTFACH  %d %%\n"
 "%s"
 
-#: ui/lens_overlay.gd:62
+#: ui/lens_overlay.gd:66
 msgid "REC"
 msgstr "REC"
 
-#: ui/lens_overlay.gd:102
+#: ui/lens_overlay.gd:106
 msgid "Block repaired"
 msgstr "Block repariert"
 
-#: ui/lens_overlay.gd:105
+#: ui/lens_overlay.gd:109
 msgid "Block repair · 1 hex left"
 msgstr "Blockreparatur · noch 1 Hexfeld"
 
-#: ui/lens_overlay.gd:109
+#: ui/lens_overlay.gd:113
 msgid "Last hex · Here"
 msgstr "Letztes Hexfeld · Hier"
 
-#: ui/lens_overlay.gd:111
+#: ui/lens_overlay.gd:115
 msgid "Last hex · %d m right"
 msgstr "Letztes Hexfeld · %d m rechts"
 
-#: ui/lens_overlay.gd:111
+#: ui/lens_overlay.gd:115
 msgid "Last hex · %d m left"
 msgstr "Letztes Hexfeld · %d m links"
 
-#: ui/lens_overlay.gd:112
+#: ui/lens_overlay.gd:116
 msgid "Last hex · %d m ahead"
 msgstr "Letztes Hexfeld · %d m voraus"
 
-#: ui/lens_overlay.gd:112
+#: ui/lens_overlay.gd:116
 msgid "Last hex · %d m behind"
 msgstr "Letztes Hexfeld · %d m hinten"
 
-#: ui/lens_overlay.gd:113
+#: ui/lens_overlay.gd:117
 msgid "Block repair · %d hexes left"
 msgstr "Blockreparatur · noch %d Hexfelder"
 
@@ -7885,10 +7887,6 @@ msgstr "Höhe"
 #: ui/photo_mode.gd:369
 msgid "Reset camera"
 msgstr "Kamera zurücksetzen"
-
-#: ui/photo_mode.gd:370 ui/photo_mode.gd:416
-msgid "Lens"
-msgstr "Linse"
 
 #: ui/photo_mode.gd:371
 msgid "Auto-focus Lumi"
@@ -10111,69 +10109,6 @@ msgstr "Vier Pfoten auf Tour"
 #: data/achievements.json:achievements[trail_cat_walk].desc
 msgid "Walk 1 km together with a pet."
 msgstr "Geh 1 km zusammen mit einem Haustier."
-
-#: data/anvil_route.json:objectives[anvil_gate].text data/planets/anvil/route.json:objectives[anvil_gate].text
-msgid "Clean 3 hexes on Anvil"
-msgstr "Säubere 3 Hexfelder auf Anvil"
-
-#: data/anvil_route.json:objectives[anvil_gate].desc data/planets/anvil/route.json:objectives[anvil_gate].desc
-msgid "Follow the marker. Clear all the trash from each hex."
-msgstr "Folge der Markierung. Räum allen Müll aus jedem Hexfeld."
-
-#: data/anvil_route.json:objectives[anvil_gate].lines data/planets/anvil/route.json:objectives[anvil_gate].lines
-msgid "The switchboard at Cinder Gate still has one live wire. It runs to the mill."
-msgstr "Am Schaltpult von Cinder Gate steht noch eine Leitung unter Strom. Sie führt zum Walzwerk."
-
-#: data/anvil_route.json:objectives[tower].text data/objectives.json:objectives[tower].text data/ochre_route.json:objectives[tower].text
-#: data/rime_route.json:objectives[tower].text data/planets/anvil/route.json:objectives[tower].text data/planets/ochre/route.json:objectives[tower].text
-#: data/planets/rime/route.json:objectives[tower].text data/planets/tidewell/route.json:objectives[tower].text
-msgid "Build the signal tower"
-msgstr "Bau den Funkturm"
-
-#: data/anvil_route.json:objectives[tower].desc data/objectives.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc
-#: data/rime_route.json:objectives[tower].desc data/planets/anvil/route.json:objectives[tower].desc data/planets/ochre/route.json:objectives[tower].desc
-#: data/planets/rime/route.json:objectives[tower].desc data/planets/tidewell/route.json:objectives[tower].desc
-msgid "Workbench, Build tab. Then WREN can talk to you."
-msgstr "Werkbank, Tab „Bauen“. Dann kann WREN mit dir reden."
-
-#: data/anvil_route.json:objectives[tower].lines data/objectives.json:objectives[tower].lines data/ochre_route.json:objectives[tower].lines
-#: data/rime_route.json:objectives[tower].lines data/planets/anvil/route.json:objectives[tower].lines data/planets/ochre/route.json:objectives[tower].lines
-#: data/planets/rime/route.json:objectives[tower].lines data/planets/tidewell/route.json:objectives[tower].lines
-msgid "Build the tower, Lumi. Then I can stay with you."
-msgstr "Bau den Turm, Lumi. Dann kann ich bei dir bleiben."
-
-#: data/anvil_route.json:objectives[anvil_trail].text data/planets/anvil/route.json:objectives[anvil_trail].text
-msgid "Clean 15% of Anvil"
-msgstr "Säubere 15 % von Anvil"
-
-#: data/anvil_route.json:objectives[anvil_trail].desc data/rime_route.json:objectives[rime_pipes].desc data/planets/anvil/route.json:objectives[anvil_trail].desc
-#: data/planets/rime/route.json:objectives[rime_pipes].desc
-msgid "Clean marked hexes near any base. Your robots help too."
-msgstr "Säubere markierte Hexfelder bei einer Basis. Deine Roboter helfen mit."
-
-#: data/anvil_route.json:objectives[anvil_trail].lines data/planets/anvil/route.json:objectives[anvil_trail].lines
-msgid "This is where they sent the heat from Rime. The cooling towers need clean water."
-msgstr "Hierher haben sie die Wärme von Rime geleitet. Die Kühltürme brauchen sauberes Wasser."
-
-#: data/anvil_route.json:objectives[anvil_power].text data/planets/anvil/route.json:objectives[anvil_power].text
-msgid "Clean 50% of Anvil"
-msgstr "Säubere 50 % von Anvil"
-
-#: data/anvil_route.json:objectives[anvil_power].desc data/planets/anvil/route.json:objectives[anvil_power].desc
-msgid "Clear marked hexes with your crew to power the drive home."
-msgstr "Räum mit deinem Team die markierten Hexfelder frei, um den Antrieb für den Heimflug mit Energie zu versorgen."
-
-#: data/anvil_route.json:objectives[anvil_power].lines data/planets/anvil/route.json:objectives[anvil_power].lines
-msgid "The last furnace is quiet. Let's put that power into our drive."
-msgstr "Der letzte Ofen ist aus. Leiten wir die Energie in unseren Antrieb."
-
-#: data/anvil_route.json:objectives[anvil_restore].text data/planets/anvil/route.json:objectives[anvil_restore].text
-msgid "Finish cleaning Anvil"
-msgstr "Säubere Anvil vollständig"
-
-#: data/anvil_route.json:objectives[anvil_restore].desc data/planets/anvil/route.json:objectives[anvil_restore].desc
-msgid "Finish the marked hexes. We need all five worlds clean to fly home."
-msgstr "Mach die markierten Hexfelder fertig. Alle fünf Welten müssen sauber sein, damit wir heimfliegen können."
 
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
@@ -15073,6 +15008,21 @@ msgstr "Mit {cube} pressen. Ein Haken bringt 50 % mehr."
 msgid "Carry bales to the scale by the bin. Three of them make plenty of cubes."
 msgstr "Trag Ballen zur Waage neben der Tonne. Drei davon geben schon viele Würfel."
 
+#: data/objectives.json:objectives[tower].text data/planets/anvil/route.json:objectives[tower].text data/planets/ochre/route.json:objectives[tower].text
+#: data/planets/rime/route.json:objectives[tower].text data/planets/tidewell/route.json:objectives[tower].text
+msgid "Build the signal tower"
+msgstr "Bau den Funkturm"
+
+#: data/objectives.json:objectives[tower].desc data/planets/anvil/route.json:objectives[tower].desc data/planets/ochre/route.json:objectives[tower].desc
+#: data/planets/rime/route.json:objectives[tower].desc data/planets/tidewell/route.json:objectives[tower].desc
+msgid "Workbench, Build tab. Then WREN can talk to you."
+msgstr "Werkbank, Tab „Bauen“. Dann kann WREN mit dir reden."
+
+#: data/objectives.json:objectives[tower].lines data/planets/anvil/route.json:objectives[tower].lines data/planets/ochre/route.json:objectives[tower].lines
+#: data/planets/rime/route.json:objectives[tower].lines data/planets/tidewell/route.json:objectives[tower].lines
+msgid "Build the tower, Lumi. Then I can stay with you."
+msgstr "Bau den Turm, Lumi. Dann kann ich bei dir bleiben."
+
 #: data/objectives.json:objectives[glim].desc
 msgid "Build tab. He lights the dark and finds missed trash."
 msgstr "Tab „Bauen“. Er leuchtet im Dunkeln und findet übersehenen Müll."
@@ -15252,42 +15202,6 @@ msgstr "Weck Basis 4 von 6"
 #: data/objectives.json:objectives[hub_wake_4].short
 msgid "Restore rocket guidance"
 msgstr "Setz das Raketenleitsystem instand"
-
-#: data/ochre_route.json:objectives[ochre_depot].text data/planets/ochre/route.json:objectives[ochre_depot].text
-msgid "Clean 3 hexes on Ochre"
-msgstr "Säubere 3 Hexfelder auf Ochre"
-
-#: data/ochre_route.json:objectives[ochre_depot].desc data/planets/ochre/route.json:objectives[ochre_depot].desc
-msgid "Clear the old depot so we can trace the miners' tracks."
-msgstr "Räum das alte Depot frei, damit wir den Spuren der Bergleute folgen können."
-
-#: data/ochre_route.json:objectives[ochre_depot].lines data/planets/ochre/route.json:objectives[ochre_depot].lines
-msgid "A trail of slag leads from the depot to a wheel as tall as a house."
-msgstr "Eine Spur aus Schlacke führt vom Depot zu einem haushohen Rad."
-
-#: data/ochre_route.json:objectives[ochre_power].text data/planets/ochre/route.json:objectives[ochre_power].text
-msgid "Clean 10% of Ochre"
-msgstr "Säubere 10 % von Ochre"
-
-#: data/ochre_route.json:objectives[ochre_power].desc data/planets/ochre/route.json:objectives[ochre_power].desc
-msgid "Fly to new bases. Each one you wake cleans while you’re away."
-msgstr "Flieg zu neuen Basen. Jede geweckte Basis räumt in deiner Abwesenheit auf."
-
-#: data/ochre_route.json:objectives[ochre_power].lines data/planets/ochre/route.json:objectives[ochre_power].lines
-msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
-msgstr "Die Quelle sprudelt wieder, Lumi. Die Windpumpe könnte uns Energie für den Heimflug liefern."
-
-#: data/ochre_route.json:objectives[ochre_exit].text data/planets/ochre/route.json:objectives[ochre_exit].text
-msgid "Clean 15% of Ochre"
-msgstr "Säubere 15 % von Ochre"
-
-#: data/ochre_route.json:objectives[ochre_exit].desc data/planets/ochre/route.json:objectives[ochre_exit].desc
-msgid "Help the crews clear the dust while WREN traces the signal."
-msgstr "Hilf den Teams, den Staub zu entfernen, während WREN das Signal ortet."
-
-#: data/ochre_route.json:objectives[ochre_exit].lines data/planets/ochre/route.json:objectives[ochre_exit].lines
-msgid "There's a voice under the static. Let's see if we can get a fix on it."
-msgstr "Im Rauschen höre ich eine Stimme. Mal sehen, ob wir sie orten können."
 
 #: data/outposts.json:levels[0].name
 msgid "Weigh Station"
@@ -16845,38 +16759,6 @@ msgstr "Arche-Leuchtfeuer"
 #: data/research.json:nodes[ark_beacon].desc
 msgid "Optional study of the ark's signal. You can fly home without it."
 msgstr "Optionale Studie zum Signal der Arche. Du kannst auch ohne sie nach Hause fliegen."
-
-#: data/rime_route.json:objectives[rime_camp].text data/planets/rime/route.json:objectives[rime_camp].text
-msgid "Clean 3 hexes on Rime"
-msgstr "Säubere 3 Hexfelder auf Rime"
-
-#: data/rime_route.json:objectives[rime_camp].desc data/planets/rime/route.json:objectives[rime_camp].desc
-msgid "Follow the marker. Pick up all the trash in each hex."
-msgstr "Folge der Markierung. Heb in jedem Hexfeld allen Müll auf."
-
-#: data/rime_route.json:objectives[rime_camp].lines data/planets/rime/route.json:objectives[rime_camp].lines
-msgid "I thought this moon had frozen solid. Look at that steam, Lumi."
-msgstr "Ich dachte, dieser Mond wäre völlig durchgefroren. Sieh dir den Dampf an, Lumi."
-
-#: data/rime_route.json:objectives[rime_pipes].text data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 10% of Rime"
-msgstr "Säubere 10 % von Rime"
-
-#: data/rime_route.json:objectives[rime_pipes].lines data/planets/rime/route.json:objectives[rime_pipes].lines
-msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
-msgstr "Die Bergleute holten Wärme unter dem Eis hervor. Die alten Rohre führen zum Schmelzwerk."
-
-#: data/rime_route.json:objectives[rime_exit].text data/planets/rime/route.json:objectives[rime_exit].text
-msgid "Clean 15% of Rime"
-msgstr "Säubere 15 % von Rime"
-
-#: data/rime_route.json:objectives[rime_exit].desc data/planets/rime/route.json:objectives[rime_exit].desc
-msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
-msgstr "Säubere die markierten Hexfelder. Bei 15 % können wir nach Anvil fliegen."
-
-#: data/rime_route.json:objectives[rime_exit].lines data/planets/rime/route.json:objectives[rime_exit].lines
-msgid "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bought enough heat for a whole city."
-msgstr "Das Glas beschlägt wieder, Lumi. Und sieh dir die Heizrechnung an. Anvil hat Wärme für eine ganze Stadt gekauft."
 
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"
@@ -20711,6 +20593,118 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Wir haben sie ausgeglichen."
 
+#: data/planets/anvil/route.json:objectives[anvil_gate].text
+msgid "Clean 3 hexes on Anvil"
+msgstr "Säubere 3 Hexfelder auf Anvil"
+
+#: data/planets/anvil/route.json:objectives[anvil_gate].desc
+msgid "Follow the marker. Clear all the trash from each hex."
+msgstr "Folge der Markierung. Räum allen Müll aus jedem Hexfeld."
+
+#: data/planets/anvil/route.json:objectives[anvil_gate].lines
+msgid "The switchboard at Cinder Gate still has one live wire. It runs to the mill."
+msgstr "Am Schaltpult von Cinder Gate steht noch eine Leitung unter Strom. Sie führt zum Walzwerk."
+
+#: data/planets/anvil/route.json:objectives[anvil_trail].text
+msgid "Clean 15% of Anvil"
+msgstr "Säubere 15 % von Anvil"
+
+#: data/planets/anvil/route.json:objectives[anvil_trail].desc data/planets/rime/route.json:objectives[rime_pipes].desc
+msgid "Clean marked hexes near any base. Your robots help too."
+msgstr "Säubere markierte Hexfelder bei einer Basis. Deine Roboter helfen mit."
+
+#: data/planets/anvil/route.json:objectives[anvil_trail].lines
+msgid "This is where they sent the heat from Rime. The cooling towers need clean water."
+msgstr "Hierher haben sie die Wärme von Rime geleitet. Die Kühltürme brauchen sauberes Wasser."
+
+#: data/planets/anvil/route.json:objectives[anvil_power].text
+msgid "Clean 50% of Anvil"
+msgstr "Säubere 50 % von Anvil"
+
+#: data/planets/anvil/route.json:objectives[anvil_power].desc
+msgid "Clear marked hexes with your crew to power the drive home."
+msgstr "Räum mit deinem Team die markierten Hexfelder frei, um den Antrieb für den Heimflug mit Energie zu versorgen."
+
+#: data/planets/anvil/route.json:objectives[anvil_power].lines
+msgid "The last furnace is quiet. Let's put that power into our drive."
+msgstr "Der letzte Ofen ist aus. Leiten wir die Energie in unseren Antrieb."
+
+#: data/planets/anvil/route.json:objectives[anvil_restore].text
+msgid "Finish cleaning Anvil"
+msgstr "Säubere Anvil vollständig"
+
+#: data/planets/anvil/route.json:objectives[anvil_restore].desc
+msgid "Finish the marked hexes. We need all five worlds clean to fly home."
+msgstr "Mach die markierten Hexfelder fertig. Alle fünf Welten müssen sauber sein, damit wir heimfliegen können."
+
+#: data/planets/ochre/route.json:objectives[ochre_depot].text
+msgid "Clean 3 hexes on Ochre"
+msgstr "Säubere 3 Hexfelder auf Ochre"
+
+#: data/planets/ochre/route.json:objectives[ochre_depot].desc
+msgid "Clear the old depot so we can trace the miners' tracks."
+msgstr "Räum das alte Depot frei, damit wir den Spuren der Bergleute folgen können."
+
+#: data/planets/ochre/route.json:objectives[ochre_depot].lines
+msgid "A trail of slag leads from the depot to a wheel as tall as a house."
+msgstr "Eine Spur aus Schlacke führt vom Depot zu einem haushohen Rad."
+
+#: data/planets/ochre/route.json:objectives[ochre_power].text
+msgid "Clean 10% of Ochre"
+msgstr "Säubere 10 % von Ochre"
+
+#: data/planets/ochre/route.json:objectives[ochre_power].desc
+msgid "Fly to new bases. Each one you wake cleans while you’re away."
+msgstr "Flieg zu neuen Basen. Jede geweckte Basis räumt in deiner Abwesenheit auf."
+
+#: data/planets/ochre/route.json:objectives[ochre_power].lines
+msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
+msgstr "Die Quelle sprudelt wieder, Lumi. Die Windpumpe könnte uns Energie für den Heimflug liefern."
+
+#: data/planets/ochre/route.json:objectives[ochre_exit].text
+msgid "Clean 15% of Ochre"
+msgstr "Säubere 15 % von Ochre"
+
+#: data/planets/ochre/route.json:objectives[ochre_exit].desc
+msgid "Help the crews clear the dust while WREN traces the signal."
+msgstr "Hilf den Teams, den Staub zu entfernen, während WREN das Signal ortet."
+
+#: data/planets/ochre/route.json:objectives[ochre_exit].lines
+msgid "There's a voice under the static. Let's see if we can get a fix on it."
+msgstr "Im Rauschen höre ich eine Stimme. Mal sehen, ob wir sie orten können."
+
+#: data/planets/rime/route.json:objectives[rime_camp].text
+msgid "Clean 3 hexes on Rime"
+msgstr "Säubere 3 Hexfelder auf Rime"
+
+#: data/planets/rime/route.json:objectives[rime_camp].desc
+msgid "Follow the marker. Pick up all the trash in each hex."
+msgstr "Folge der Markierung. Heb in jedem Hexfeld allen Müll auf."
+
+#: data/planets/rime/route.json:objectives[rime_camp].lines
+msgid "I thought this moon had frozen solid. Look at that steam, Lumi."
+msgstr "Ich dachte, dieser Mond wäre völlig durchgefroren. Sieh dir den Dampf an, Lumi."
+
+#: data/planets/rime/route.json:objectives[rime_pipes].text
+msgid "Clean 10% of Rime"
+msgstr "Säubere 10 % von Rime"
+
+#: data/planets/rime/route.json:objectives[rime_pipes].lines
+msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
+msgstr "Die Bergleute holten Wärme unter dem Eis hervor. Die alten Rohre führen zum Schmelzwerk."
+
+#: data/planets/rime/route.json:objectives[rime_exit].text
+msgid "Clean 15% of Rime"
+msgstr "Säubere 15 % von Rime"
+
+#: data/planets/rime/route.json:objectives[rime_exit].desc
+msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
+msgstr "Säubere die markierten Hexfelder. Bei 15 % können wir nach Anvil fliegen."
+
+#: data/planets/rime/route.json:objectives[rime_exit].lines
+msgid "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bought enough heat for a whole city."
+msgstr "Das Glas beschlägt wieder, Lumi. Und sieh dir die Heizrechnung an. Anvil hat Wärme für eine ganze Stadt gekauft."
+
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"
 msgstr "Räum rund um den Landeplatz auf"
@@ -20874,6 +20868,24 @@ msgstr "Säubere 30 % von Tidewell"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell auf 30 %"
+
+#~ msgid "Tap %s and I'll light up the last scraps. Press %s for my upgrades."
+#~ msgstr "Tippe %s an, dann zeige ich dir die letzten Reste. Drücke %s für meine Upgrades."
+
+#~ msgid "Tap %s. Diamonds mark metal for Parts."
+#~ msgstr "Tippe %s an. Rauten zeigen Altmetall für Teile."
+
+#~ msgid "With an empty chest, tap {glim_scan}. Face a metal diamond up close and press {cube}."
+#~ msgstr "Tippe mit leerem Brustfach {glim_scan} an. Geh nah an eine Metallraute heran, ziele darauf und drücke {cube}."
+
+#~ msgid "lens"
+#~ msgstr "Linse"
+
+#~ msgid "drop"
+#~ msgstr "ablegen"
+
+#~ msgid "tools"
+#~ msgstr "Werkzeuge"
 
 #~ msgid "Move closer to the workbench."
 #~ msgstr "Geh näher an die Werkbank."

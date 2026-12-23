@@ -500,7 +500,7 @@ func _build_controls(p: VBoxContainer) -> void:
 	hm.add_theme_constant_override("margin_right", 8)
 	hm.add_child(head)
 	p.add_child(hm)
-	for e: Array in Settings.REBINDABLE:
+	for e: Array in Settings.REBINDABLE.filter(func(row: Array) -> bool: return row[0] not in Settings.QUIET):
 		_binding_row(p, e[0], tr(e[1]))
 	_bind_warning = UITheme.label("", 13, Color(1.0, 0.45, 0.35))
 	_bind_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

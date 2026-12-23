@@ -335,12 +335,14 @@ func test_key_strip_per_device() -> void:
 	add_child_autofree(k)
 	await wait_process_frames(1)
 	var glyphs: Array = _glyph_actions(k)
-	assert_true("tool_plant" in glyphs, "keyboard: the three tool keys")
+	assert_eq(glyphs, ["@move", "scoop"] + (["cube"] if Pace.baler_unlocked() else []) + ["interact", "jump", "boost", "open_globe", "open_juno", "open_goals"], "the whole list")
 	Settings.last_input_pad = true
 	Settings.input_device_changed.emit(true)
 	glyphs = _glyph_actions(k)
 	assert_true("open_juno" in glyphs, "pad: Juno's button")
-	assert_true("@dpad" in glyphs, "pad: one D-pad for the tools")
+	assert_false("open_goals" in glyphs, "pad: the goals are a tab of Juno's")
+	for row: Array in KeyHints.SHORT + KeyHints.FULL:
+		assert_false(row[0] in Settings.QUIET, str(row[0]))
 	Settings.last_input_pad = false
 	Settings.input_device_changed.emit(false)
 	await wait_process_frames(2)  # the previous device's rows have been queued for deletion
@@ -377,7 +379,7 @@ func test_the_strip_names_one_button_for_everything_through_juno() -> void:
 	GameState.flags = {}
 	strip._on_settings()
 	await wait_process_frames(2)
-	assert_eq(_strip_label(strip, "open_juno").text, tr("goals"), "nobody has met Juno yet")
+	assert_eq(_strip_label(strip, "open_juno").text, tr("Lumi"), "nobody has met Juno yet")
 	Glim.set_found()
 	strip._on_settings()
 	await wait_process_frames(2)
