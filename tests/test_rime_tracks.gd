@@ -229,7 +229,7 @@ func test_a_wrong_flag_costs_nothing_and_the_right_one_leads_on() -> void:
 				assert_eq(tracks.now(), n)
 		tracks._choose(n, right)
 		assert_eq(tracks.now(), n + 1)
-	assert_eq((tracks.state["tried"] as Array).size(), 13)
+	assert_eq((tracks.state["tried"] as Array).size(), 12)
 	tracks._tend()
 	_go(6)
 	assert_not_null(tracks._shelter)

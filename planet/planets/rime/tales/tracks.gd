@@ -29,6 +29,7 @@ const HUT := Vector2(-3.0, 10.6)
 var fields: Array = []
 
 var _busy: bool = false
+var _all_laid: bool = false       # the picture stage asks for any field
 var _since: float = 0.0
 var _now: int = -2
 var _yards: Dictionary = {}       # field name -> {"n", "lines", "way", "nodes", "flags", "finds", "mask", ...}
@@ -92,7 +93,7 @@ func _tend() -> void:
 		_now = n
 		_since = 0.0
 		_glow.clear()
-	for k: int in range(maxi(n, 0), -1, -1):
+	for k: int in range(fields.size() if _all_laid else maxi(n, 0), -1, -1):
 		ice(name_of(k), SITE, float(plan_of(k)["r"]), SEE_FIELD_M)
 
 
@@ -644,6 +645,8 @@ func _stage_at(shot: Dictionary, n: int, blow: bool = false) -> void:
 	for part: String in ["eye", "look"]:
 		var p: Vector3 = shot["plan_" + part]
 		shot[part] = into * f.from_plan(Vector2(p.x, p.z), p.y)
+	if shot.has("glow"):
+		_start_hint(y)
 	if shot.has("plan_lumi"):
 		lumi().global_position = f.from_plan(shot["plan_lumi"])
 
@@ -656,11 +659,25 @@ func _take(name_: String, n: int, eye: Vector3, look: Vector3, more: Dictionary 
 
 
 func stage_shots() -> Array:
-	GameState.stats["rime_tracks_boots"] = 1
-	for k: int in fields.size():
-		GameState.stats[key_of(k)] = 1  # every field may be laid
+	_all_laid = true
 	var out: Array = []
-	for n: int in fields.size():
+	for n: int in fields.size() + 1:
 		var r: float = plan_of(n)["r"]
 		out.append(_take("over_%d" % (n + 1), n, Vector3(0, r * 1.25, r * 1.2), Vector3(0, 0, 1.5), {"blow": true, "plan_lumi": Vector2(0, r - 1.5)}))
+	# as the player's camera sees it: 8.6 m behind Lumi, 3 m up
+	for v: Array in [["boots", 0, Vector2(1.6, 7.6), 180.0], ["soles", 0, Vector2(-2.6, 3.2), 0.0], ["crowd", 2, Vector2(0, 6.5), 0.0], ["crowd_exit", 2, Vector2(7, -9), 40.0], ["load", 3, Vector2(1.5, 7.5), 0.0],
+			["sledge", 4, Vector2(-1, 14.5), -20.0], ["sledge_off", 4, Vector2(6.5, -1.6), 20.0], ["cross", 5, Vector2(6.8, 10.5), -40.0], ["cross_2", 5, Vector2(-6, -2.5), -50.0], ["looked_back", 1, Vector2(1.5, 2.5), 0.0]]:
+		for hour: String in ["", "_day"]:
+			out.append(_play_shot(v[0] + hour, v[1], v[2], deg_to_rad(v[3]), {"blow": true, "day": hour != ""}))
+	out.append(_play_shot("powder", 1, Vector2(-3, 10), 0.0, {}))
+	out.append(_play_shot("glow", 2, Vector2(-1, 17), 0.0, {"glow": true, "wait": 2.5}))
+	out.append(_play_shot("shelter", fields.size(), Vector2(1.5, 3.5), deg_to_rad(-15.0), {}))
+	out.append(_play_shot("two_lines", fields.size(), Vector2(3.5, 1), deg_to_rad(110.0), {}))
 	return out
+
+
+## ahead: which way he looks, 0 the far side, to the right.
+func _play_shot(name_: String, n: int, at: Vector2, ahead: float, more: Dictionary) -> Dictionary:
+	var d := Vector2(sin(ahead), -cos(ahead))
+	var eye: Vector2 = at - d * 8.1
+	return _take(name_, n, Vector3(eye.x, 3.2, eye.y), Vector3(at.x + d.x * 2.0, 0.6, at.y + d.y * 2.0), {"plan_lumi": at}.merged(more))

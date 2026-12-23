@@ -495,6 +495,9 @@ func test_old_saves_land_on_the_first_job_they_have_not_done() -> void:
 		_find("cds_found", 1)
 		_find("treasures_found", 3)
 		GameState.stats.merge({"research_done": 8, "bales_recycled": 20, "contracts_done": 3}, true)
+		for d: Dictionary in _built():
+			if d.get("trail") == "tracks":  # and the story chapter that comes in between
+				GameState.stats[d["key"]] = d["target"]
 		var crew: Dictionary = {"frost_plow": 3}
 		var obj: Objectives = _card(_built(), crew)
 		obj._follow_route()
