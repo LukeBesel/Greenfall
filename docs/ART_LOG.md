@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, finish the car’s 80-triangle window frame and verify the tipped model at the same four thresholds.
+**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, compare the washer drum, fridge liner and open panels in the 320 and 80 triangle meshes at the Verdance crossing.
 
 ## Art handoff · after slot 53
 
@@ -291,6 +291,12 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 
 ## Large junk
 
+**28 · Estate car at the cell edge** — [Verdance](bakeoff/codex/production/car53_game.jpg) · [Hood and glass](bakeoff/codex/production/car53_glass.jpg) · [Loose pieces](bakeoff/codex/production/car53_switch.jpg) · [Editable mesh](bakeoff/codex/checkpoint/field/README.md)
+
+The 80-triangle mesh in [car.res](../assets/junk/car/car.res) keeps a bent hood, exposed engine, cracked windscreen with a missing corner and an opening through the cabin. The wheel profiles and ground contacts stay in place. The two rear hubs give four triangles to the window frames. The seat backs are baked on this level and the thin centre pillar drops out. All ten other levels, the full GLB, collider and original 2K maps are unchanged.
+
+I inspected standing and tipped models in Verdance at 62° and a 7.25 m camera arm on Low. Comparisons show 320 triangles at left and 80 at right. I staged the same pieces at the same coordinates and applied the game's selector to each side of the cell thresholds. All four car looks passed 384 ground checks across both host rotations, both distances, three scales, terrain and road, and all four presets. No measured lift at the switch.
+
 **29 · Trolley at the cell edge** — [Verdance](bakeoff/codex/production/cart53_game.jpg) · [Pile comparison](bakeoff/codex/production/cart53_kerb.jpg) · [Editable mesh](bakeoff/codex/checkpoint/field/README.md)
 
 The last 80 triangles in [cart.res](../assets/junk/cart/cart.res) have a wider middle basket rail, braced supports and four recut casters. The orange seat, worn red corners, 2K maps, full model, collision and ten preceding levels stay in place. With the same tipped rotation on all seven field meshes, the difference between their lowest points fell from 36 to 15 mm before the game fits the mesh to its host.
@@ -319,7 +325,7 @@ I baked the hood crease and shadow under the lifted steel into 42 faces on the f
 
 **Moving camera** — [Near](bakeoff/codex/production/motion30_close.png) · [Distance change](bakeoff/codex/production/motion30_switch.png)
 
-I moved the camera sideways through 17 quarter-pixel steps per view and inspected native crops at the 1080p projection. The near sheet shows Low above High, with the trolley and washer at 7.25 m and the car at 14 m. The second sheet pairs the near and far models at 26 m on Low and 32 m on High. These are distances to the model centre. The game measures distance to the hex centre. I checked the trolley at [16 angles](bakeoff/codex/production/trolley26.png) on Low, upright and tipped. The top half shows 320 triangles and the lower half shows 80, both at 26 m. Joining the front posts to the rim made room for the missing side rail while keeping the braces and wheel supports. Some thin bars still disappear edge-on. The opening above the car door stays visible at 26 m and 32 m. At 26 m the broken windscreen fills in.
+I moved the camera sideways through 17 quarter-pixel steps per view and inspected native crops at the 1080p projection. The near sheet shows Low above High, with the trolley and washer at 7.25 m and the car at 14 m. The second sheet pairs the near and far models at 26 m on Low and 32 m on High. These are distances to the model centre. The game measures distance to the hex centre. I checked the trolley at [16 angles](bakeoff/codex/production/trolley26.png) on Low, upright and tipped. The top half shows 320 triangles and the lower half shows 80, both at 26 m. Joining the front posts to the rim made room for the missing side rail while keeping the braces and wheel supports. Some thin bars still disappear edge-on. The opening above the car door stays visible at 26 m and 32 m. The previous 80-triangle view filled in the broken windscreen at 26 m. See the revised car above.
 
 **Road contact, slots 28–30** — [Low at 26 m](bakeoff/codex/production/rest30_low_standing_far_range.jpg) · [High at 32 m](bakeoff/codex/production/rest30_high_standing_far_range.jpg) · [Far mesh detail](bakeoff/codex/production/reverse30_low_far_front_detail.jpg) · [Reverse](bakeoff/codex/production/reverse30_low_far_back_detail.jpg)
 
@@ -347,7 +353,7 @@ The standard quarter turn puts weight on the open doors. For a fall onto the opp
 | Piece | Local rotation (x, y, z, w) | Lift (m) | Spread (mm) |
 |---|---|---:|---:|
 | Car | (-0.768208, 0.0, 0.002069, 0.640198) | 0.946051 | 51.2 |
-| Trolley | (0.615876, 0.0, 0.369625, 0.695754) | 0.312333 | 36.3 |
+| Trolley | (0.615876, 0.0, 0.369625, 0.695754) | 0.312333 | 15.0 |
 | Washer | (-0.011717, 0.0, 0.706153, 0.707962) | 0.303454 | 3.6 |
 
 **Landmarks, slots 28–30** — [Low](bakeoff/codex/production/lm30_low.jpg) · [Medium](bakeoff/codex/production/lm30_medium.jpg) · [High](bakeoff/codex/production/lm30_high.jpg) · [Ultra](bakeoff/codex/production/lm30_ultra.jpg) · [Medium back](bakeoff/codex/production/lm30_medium_back.jpg) · [High back](bakeoff/codex/production/lm30_high_back.jpg)
