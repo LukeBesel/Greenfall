@@ -22,5 +22,6 @@ Everything in this folder is current unless a note says otherwise. Older plans, 
 | How do I add a planet or its robots? | [NEW_PLANET.md](NEW_PLANET.md), [ROBOTS_LATER_PLANETS.md](ROBOTS_LATER_PLANETS.md) |
 | Sound, music, languages | [AUDIO.md](AUDIO.md), [music/](music/), [LOCALIZATION.md](LOCALIZATION.md) |
 | How do people play a test build? | [PLAYTEST.md](PLAYTEST.md) |
+| What should the Windows laptop test next? | [PLAYTEST_TASKS.md](PLAYTEST_TASKS.md) |
 | Steam page material | [steam/](steam/) |
 | Test evidence and old screenshots | [qa/](qa/), [progress/](progress/) |
