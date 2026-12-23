@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Fetch both team branches. Fix any returned items first. Below ten waiting, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. If full, check the 51–53 façade at dusk across the Low and far transitions.
+**Next step** — Fetch and merge both team branches. Fix any returned items first. With a review slot free, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. If full, measure duplicate vertices in the imported worker shells and check whether sharing them preserves the finish and moving parts.
 
 ## Art handoff · after slot 53
 
@@ -107,6 +107,10 @@ Scoopie is on the left of Lumi in the chase view. Compare Near on the left with 
 Inspected in Verdance with Godot 4.7.2, 62° and 7.25 m, with extra closer and distance views. The camera test assigned meshes privately. Lead still owns runtime selection and laptop timing. Keep the full and distant rigs, painter, tool overrides and collision. Use the shared 520 mm face, including both light rims. Swap the shape table on each eye so a blink or expression change stays at the selected level. All three libraries reuse the crew maps. Fresh import and glTF validation passed.
 
 ## Quayside replacements · slots 51–57
+
+**Distance shading · 51–53** — The distant versions lost the shadows in the window frames and door recesses. I restored those shadows on the solid parts of both conditions. The [sunset and night comparison](bakeoff/codex/production/quay53_dusk.jpg) shows Low, old Far and corrected Far at 13.54 m. The [longer view](bakeoff/codex/production/quay53_alley.jpg) shows Low and corrected Far at 17.71 m. Rows show Ruined at sunset and night, then Overgrown at sunset and night. Both sheets use 2× crops from the 62° Verdance chase camera on a 7.25 m arm.
+
+Across the four closer pairs the mean absolute difference between Low and Far went from 12.23 to 5.19 per RGB channel out of 255 in the same 230 × 231 px crop. The comparison includes the room study behind the doorway. The three GLBs pass validation and Godot import. Only the opaque Far vertex RGB values changed. All other bytes match, including the optional door collision, glass, Near and Low.
 
 ### 53 · Quay apartment · READY FOR REVIEW
 

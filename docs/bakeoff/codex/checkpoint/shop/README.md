@@ -46,3 +46,7 @@ The original `_1` figures above describe an archived draft. The shipped sets bel
 ## Entrance collision update
 
 Use one set for every entrance state and distance. The named hulls are collision-only, in the same coordinates as the wall. DoorLeaf is the fourth convex box, for the part of the fixed leaf projecting into the room. For re-export use opposite corners (−0.650, 0.034, −1.092) and (−0.469, 2.122, −0.2875) m with the name `DoorLeaf-convcolonly`. It overlaps the HingePost by 0.5 mm in depth. The passage remains open along Z. Omit these proxies if the building remains sealed.
+
+## Keeping the shadows across the street
+
+In 51–53 the Far mesh carries contact shading in vertex RGB too. Reuse the Low colour at common points where the position, normal, atlas coordinates and paint agree. For unmatched vertices, sample the reduced geometry over 273 mm with 42 rays, excluding panes and leaf cards as occluders. Keep the foot darkening off the upstairs flat. Leave the glass tint, alpha and atlas untouched. The game files already contain these values.
