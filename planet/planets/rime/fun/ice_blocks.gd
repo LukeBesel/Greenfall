@@ -26,6 +26,7 @@ const LEAN_S: float = 0.6     # he leans in, and off again
 const MELT_S: float = 7.5     # a whole block, leaning
 const BELLY_M: float = 0.30   # from his middle to the ice
 const WALK_M: float = 0.35    # he has walked off
+const REACH_M: float = 1.5    # of air between him and the ice, at most
 const PAUSE_S: float = 0.8    # the ice is gone, nothing has moved yet
 const KEEP_S: float = 1.0
 
@@ -37,6 +38,7 @@ var _makers: Dictionary = {}
 var _at: String = ""          # the block he leans on
 var _from := Vector3.ZERO     # where he stood when he began
 var _gap: float = 0.0
+var _leant: float = 0.0       # the gap his body is posed for
 var _k: float = 0.0           # how far he leans, 0..1
 var _hold: float = 0.0
 var _unkept: float = 0.0
@@ -232,7 +234,7 @@ func _can_lean(what: String) -> bool:
 	if _at != "" or not _blocks.has(what):
 		return false
 	var b: Block = _blocks[what]
-	return not b.open_ and b.visible and _gap_to(b) < 1.5
+	return not b.open_ and b.visible and _gap_to(b) < REACH_M
 
 
 ## Metres of air between him and the ice.
@@ -248,14 +250,35 @@ func _lean_on(what: String) -> void:
 	var me: Node3D = lumi()
 	_at = what
 	_from = me.global_position
-	var wall: Vector3 = b.wall_at(_from)
-	b.lean_at(wall)
-	var to: Vector3 = (b.global_transform * wall - _from).slide(up_at(_from))
-	_gap = clampf(to.length() - BELLY_M, 0.0, 1.4)
+	b.lean_at(b.wall_at(_from))
+	var to: Vector3 = _to_wall(b)
+	_gap = _reach(to)
 	var motor: SphereMotor = me.get("sphere_motor") as SphereMotor
 	if motor != null and to.length() > 0.05:
 		motor.face(me, to.normalized())
 	sound("ri_lean_ice", "", 1.0, -10.0)
+
+
+func _to_wall(b: Block) -> Vector3:
+	var p: Vector3 = lumi().global_position
+	return (b.global_transform * b.wall_at(p) - p).slide(up_at(p))
+
+
+## How far his body leans out to touch the ice.
+func _reach(to: Vector3) -> float:
+	return clampf(to.length() - BELLY_M, 0.0, 1.4)
+
+
+## Only his own steps are walking off. A bale that drops out behind his back shoves him a little: he leans on.
+func _walked_off(b: Block, delta: float) -> bool:
+	if lumi() == null or _gap_to(b) > REACH_M:
+		return true
+	var now: Vector3 = lumi().global_position
+	var motor: SphereMotor = lumi().get("sphere_motor") as SphereMotor
+	if motor != null and motor.hv.length() < 0.3:
+		_from = now
+		_gap = move_toward(_gap, _reach(_to_wall(b)), delta)
+	return now.distance_to(_from) > WALK_M
 
 
 func _walk_off() -> void:
@@ -295,14 +318,15 @@ func _live(delta: float) -> void:
 	if _at != "":
 		_melt(delta)
 	var want: float = 1.0 if _at != "" else 0.0
-	if _k != want:
+	if _k != want or _gap != _leant:
+		_leant = _gap
 		_k = move_toward(_k, want, delta / LEAN_S)
 		_lean_model(smoothstep(0.0, 1.0, _k))
 
 
 func _melt(delta: float) -> void:
 	var b: Block = _blocks[_at]
-	if lumi() == null or lumi().global_position.distance_to(_from) > WALK_M:
+	if _walked_off(b, delta):
 		_walk_off()
 		return
 	b.set_warmth(_k)

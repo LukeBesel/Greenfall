@@ -269,6 +269,31 @@ func test_walking_off_keeps_what_is_melted_and_a_save_too() -> void:
 	assert_false((GameState.flags["rime_fun_ice_blocks"]["melt"] as Dictionary).has("breakfast"))
 
 
+func test_a_shove_is_not_walking_off() -> void:
+	_open()
+	var b: Node3D = _go_to("breakfast")
+	var me := _world.patch as Lumi
+	me.sphere_motor = SphereMotor.new()
+	_press()
+	_run(2.0)
+	var out: float = me.model.position.length()
+	for i: int in 2:  # a bale drops out behind him, twice
+		me.global_position -= b.global_basis.z * 0.23
+		_run(1.0)
+	assert_eq(_piece.get("_at"), "breakfast", "he leans on")
+	assert_lt(me.model.position.length(), out, "and does not sink into the ice")
+	var melt: float = b.get("melt")
+	me.sphere_motor.hv = b.global_basis.z * 2.0  # his own steps
+	me.global_position += b.global_basis.z * 0.5
+	_run(1.0)
+	assert_eq(_piece.get("_at"), "", "now he has walked off")
+	assert_almost_eq(float(b.get("melt")), melt, 0.02)
+	me.sphere_motor.hv = Vector3.ZERO
+	_press()
+	_run(9.0)
+	assert_true(b.get("open_"))
+
+
 func test_a_melted_one_stays_as_it_ended() -> void:
 	_open({"done": ["breakfast"]})
 	var b: Node3D = _go_to("breakfast")
