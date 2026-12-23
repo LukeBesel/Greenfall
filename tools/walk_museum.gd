@@ -175,6 +175,21 @@ func _intruders(m: Museum) -> String:
 		var h: float = f.ground_height(f.grid.cell_at(at.normalized()), at)
 		if h > 0.1:
 			return "a heap %.1f m high at %s" % [h, m.to_local(at)]
+	# Loose pieces are drawn in batches without a collider: ask the field where each one lies.
+	var loose: int = 0
+	var first: String = ""
+	for c: int in f.grid.cells_within(m.global_position.normalized(), m._depth + m._w):
+		if f.materialized[c] == 0:
+			continue
+		for pid: int in f.pieces_in(c):
+			var at: Vector3 = m.to_local(f.piece_pos[pid])
+			if f.piece_alive[pid] == 1 and absf(at.x) < m._w * 0.5 and at.z > -m._depth and at.z < 2.0:
+				loose += 1
+				first = str(at)
+		if f.pieces_in(c).is_empty() and not f.is_clean(c) and f.hex_water[c] == 0 and f.hex_hub[c] == 0:
+			return "hex %d has nothing left to pick up and is not clean" % c
+	if loose > 0:
+		return "%d loose pieces of trash, one at %s" % [loose, first]
 	return ""
 
 

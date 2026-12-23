@@ -842,6 +842,12 @@ func _sweep_late_keep_out(late: PackedInt32Array) -> void:
 				_late_q.append(c2)
 
 
+## A building the player just placed (the Museum) joined the keep-out: junk already laid within r_m
+## of p moves off it the same way.
+func sweep_ground(p: Vector3, r_m: float) -> void:
+	_sweep_late_keep_out(sm.grid.cells_within(p.normalized(), r_m))
+
+
 ## [opus O034] A hub town's buildings and outskirts join the junk keep-out only when the town is
 ## built. Junk already laid round it (Lumi there first: a fast sled ride in, a second town still
 ## building ahead of it) lay inside them, out of Lumi's reach yet counted. Sweep it off as the

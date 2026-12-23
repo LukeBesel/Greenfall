@@ -587,6 +587,9 @@ func _keep_floor_clear(w: float, d: float) -> void:
 	for at: Vector3 in [Vector3(-w * 0.25, 0, -d * 0.5), Vector3(w * 0.25, 0, -d * 0.5), Vector3(-w * 0.35, 0, 1.0), Vector3(0, 0, 1.0), Vector3(w * 0.35, 0, 1.0)]:
 		for c: int in f.clear_piles_near(to_global(at), d * 0.5 + 1.0 if at.z < 0.0 else 3.5):
 			orbit.globe.junk_view.piles_changed(c)
+	# Loose pieces under the floor could never be picked up: they move off it, a few cells a frame.
+	if orbit.sites:
+		orbit.sites.sweep_ground(to_global(Vector3(0, 0, (DOOR_M - d) * 0.5)), Vector2(w, d + DOOR_M).length() * 0.5 + 1.0)
 	if f.after_lay.is_valid():
 		for c: int in f.small_only:
 			if f.materialized[c] == 1 and not f.is_clean(c):
