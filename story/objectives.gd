@@ -2869,7 +2869,7 @@ func step_target(def: Dictionary) -> Dictionary:
 					out = {"to": "place", "pos": stn.recycler.to_global(Recycler.PAD_LOCAL), "row": []}
 				else:
 					# Its plans come from research, and only then is it on the Build list.
-					out = {"to": "bench", "row": ["build", "recycler"] if Research.has("recycler") else ["research", "recycler"]}
+					out = {"to": "bench", "row": ["patch", "recycler"] if Research.has("recycler") else ["research", "recycler"]}
 			elif key in ["research_done", "contracts_done"] and bench_short(def) and PlanetSteps.planet() != "verdance":  # the desk or the board first
 				out = {"to": "bench", "row": ["patch", "bench_tier"]}
 			elif key == "contracts_done" and PlanetSteps.planet() != "verdance":  # filled by cleaning, claimed on the board

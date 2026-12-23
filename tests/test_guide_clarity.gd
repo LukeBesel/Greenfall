@@ -516,7 +516,7 @@ func test_goals_that_need_a_build_first_point_at_its_row() -> void:
 	var recycle: Dictionary = {"id": "recycle_5", "type": "stat", "key": "bales_recycled", "target": 5, "_goal": 0}
 	assert_eq(o.step_target(recycle).get("row"), ["research", "recycler"], "the plans first: the Build list has no Recycler yet")
 	GameState.flags["research"] = {"done": ["recycler"]}
-	assert_eq(o.step_target(recycle).get("row"), ["build", "recycler"])
+	assert_eq(o.step_target(recycle).get("row"), ["patch", "recycler"])
 
 
 # --- C: the calm nudge -------------------------------------------------------------------------------

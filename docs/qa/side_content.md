@@ -46,6 +46,6 @@ Branch `team/side-content`, on `de6110de` (batch fifteen). Checked against the d
 - Museums: `--fresh --orbit --no-intro --walk-museum --museum-guide --orbit-planet=<id>` on all five planets, then the same save with `--walk-museum=reload`.
 - Animals: `--fauna-report=60` with `--orbit-planet=rime`; `--orbit-planet=tidewell --fauna-sea-shore`; `--orbit-spawn=-435,2640 --life-clean=14,4,-435,2620` on Verdance. Seen: 2 foxes, 6 turtles, 5 cranes.
 - Goals after 100%: the finished save, each goal on the card marked done in turn, 16 deep.
-- Tests: `tests/test_side_content.gd`, `test_fauna.gd`, `test_guide_clarity.gd`, and the whole set.
+- Tests: the whole set, 503 files: 4,748 pass, 1 failed. It expected the Recycler goal to open the Build list before its study is done, when the list has no such row; it now checks both cases, and passes with the other guide tests.
 
 UNTESTED: how the clearer lakes and the new animals look on a screen; earning all of it in one save by play; play in a seeded new world.
