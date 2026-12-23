@@ -122,6 +122,18 @@ static func played(n: int) -> bool:
 	return false
 
 
+## A save set aside, or a side copy, still lies in profile n: a new game there would erase it.
+static func has_kept(n: int) -> bool:
+	var dir: String = SaveManager.profile_dir(n)
+	if not DirAccess.dir_exists_absolute(dir):  # as in played(): listing a missing folder logs an error
+		return false
+	for nm: String in DirAccess.get_files_at(dir):
+		var low: String = nm.to_lower()
+		if low.begins_with("slot_") and (".save.broken" in low or ".save.v" in low or ".save.other" in low):
+			return true
+	return false
+
+
 ## Whether a new profile can go in slot n without asking: nothing there, or only a name (renamed, or
 ## started over and never played). A profile that lists several planets is never free, even when their
 ## saves are missing.
