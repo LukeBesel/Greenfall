@@ -16,7 +16,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr "NOVO NA EQUIPE  ·  %s"
 
-#: art/vfx.gd:508
+#: art/vfx.gd:571
 msgid "Needs Lift %d"
 msgstr "Requer Força de elevação %d"
 
@@ -1350,7 +1350,7 @@ msgstr "%d de %d bases limpas"
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:573 ui/hud.gd:499
+#: planet/sites/hub_purpose.gd:573 ui/hud.gd:510
 msgid "%s   %s%% CLEAN"
 msgstr "%s   %s%% LIMPO"
 
@@ -2174,7 +2174,7 @@ msgstr "Áreas das bases"
 msgid "Dirty"
 msgstr "Sujo"
 
-#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:666
+#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:677
 #: ui/settings_panel.gd:1000 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Limpo"
@@ -2472,7 +2472,7 @@ msgstr "Montagem em 1 min. Continue limpando."
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%s pronto! Volte à Baia de robôs para liberá-lo."
 
-#: robots/sphere/sphere_fleet.gd:284 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:284 systems/camp/machine_reveal.gd:52
 msgid "%s built."
 msgstr "%s construído."
 
@@ -2501,7 +2501,7 @@ msgid "Milestone: %d hexes clean!"
 msgstr "Marco: %d hexágonos limpos!"
 
 #: scenes/slice_orbit.gd:672 scenes/slice_orbit.gd:678 systems/camp/camp.gd:258
-#: ui/hud.gd:814
+#: ui/hud.gd:838
 msgid "E   Open the workbench"
 msgstr "E   Abrir a bancada"
 
@@ -3329,7 +3329,7 @@ msgstr "Faltam %s"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "Continue limpando. Volte quando seu robô estiver pronto."
 
-#: story/objectives.gd:1682 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:369
+#: story/objectives.gd:1682 systems/camp/bot_bay.gd:287 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "Liberar %s"
 
@@ -3500,7 +3500,7 @@ msgstr "Acorde a base %d de %d"
 msgid "A memory shard lay under the trash."
 msgstr "Havia um fragmento de memória debaixo do lixo."
 
-#: story/signal_tower.gd:36 ui/hud.gd:559
+#: story/signal_tower.gd:36 ui/hud.gd:570
 msgid "WREN SIGNAL   %d%%"
 msgstr "SINAL DO WREN   %d%%"
 
@@ -3716,7 +3716,7 @@ msgstr "E   Ver de novo"
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "Visão guardada: %s (%d de %d). Veja de novo no Códice ({open_juno})."
 
-#: story/waypoint.gd:594
+#: story/waypoint.gd:595
 msgid "CD"
 msgstr "CD"
 
@@ -4952,7 +4952,7 @@ msgstr "Siga o marcador de Juno e limpe o quarteirão."
 msgid "Your map pin stays put."
 msgstr "Seu marcador continua no mesmo lugar no mapa."
 
-#: systems/camp/bot_bay.gd:105 ui/hud.gd:804
+#: systems/camp/bot_bay.gd:129 ui/hud.gd:828
 msgid "E   open the Bot Bay"
 msgstr "E   abrir a baia de robôs"
 
@@ -5556,7 +5556,7 @@ msgstr "Fechar"
 msgid "Build the drive"
 msgstr "Construa o propulsor"
 
-#: tools/walk_map.gd:81 ui/hud.gd:637
+#: tools/walk_map.gd:81 ui/hud.gd:648
 msgid "%s  BASE"
 msgstr "BASE %s"
 
@@ -7482,56 +7482,56 @@ msgstr ""
 msgid "All built"
 msgstr "Todos construídos"
 
-#: ui/hud.gd:115
+#: ui/hud.gd:118
 msgid "Lumi reached level %d%s"
 msgstr "Lumi chegou ao nível %d%s"
 
-#: ui/hud.gd:229
+#: ui/hud.gd:232
 msgid "OLD TOWN   0%"
 msgstr "CIDADE VELHA   0%"
 
-#: ui/hud.gd:630
+#: ui/hud.gd:641
 msgid "HEX  %d%% CLEAN"
 msgstr "HEX  %d%% LIMPO"
 
-#: ui/hud.gd:657
+#: ui/hud.gd:668
 msgid "CARRYING %d/%d"
 msgstr "CARREGANDO %d/%d"
 
-#: ui/hud.gd:751
+#: ui/hud.gd:775
 msgid "HEX  CLEAN"
 msgstr "HEX  LIMPO"
 
-#: ui/hud.gd:755
+#: ui/hud.gd:779
 msgid "HEX  %s"
 msgstr "HEX  %s"
 
-#: ui/hud.gd:758
+#: ui/hud.gd:782
 msgid "  SUSTAIN %d%%"
 msgstr "  SUSTENTADO %d%%"
 
-#: ui/hud.gd:760
+#: ui/hud.gd:784
 msgid "  THIRSTY"
 msgstr "  COM SEDE"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:848
+#: ui/hud.gd:872
 msgid "%s   pick up bale"
 msgstr "%s   pegar fardo"
 
-#: ui/hud.gd:849
+#: ui/hud.gd:873
 msgid "%s   read memory shard"
 msgstr "%s   ler fragmento de memória"
 
-#: ui/hud.gd:850
+#: ui/hud.gd:874
 msgid "%s   pick up the seed tin"
 msgstr "%s   pegar a lata de sementes"
 
-#: ui/hud.gd:851
+#: ui/hud.gd:875
 msgid "%s   set bale down"
 msgstr "%s   largar fardo"
 
-#: ui/hud.gd:852
+#: ui/hud.gd:876
 msgid "%s   workbench"
 msgstr "%s   bancada"
 

@@ -13,7 +13,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr "[ÑÉŴ ÇŔÉŴMÀŢÉ  ·  %s ~~~~]"
 
-#: art/vfx.gd:508
+#: art/vfx.gd:571
 msgid "Needs Lift %d"
 msgstr "[Ñééðš Ļîƒţ %d ~~]"
 
@@ -1347,7 +1347,7 @@ msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
 msgid "%s   BASES %d/%d"
 msgstr "[%s   BÀŠÉŠ %d/%d ~~~]"
 
-#: planet/sites/hub_purpose.gd:573 ui/hud.gd:499
+#: planet/sites/hub_purpose.gd:573 ui/hud.gd:510
 msgid "%s   %s%% CLEAN"
 msgstr "[%s   %s%% ÇĻÉÀÑ ~~]"
 
@@ -2171,7 +2171,7 @@ msgstr "[Bàšé àŕéàš ~]"
 msgid "Dirty"
 msgstr "[Ðîŕţý ~]"
 
-#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:666
+#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:677
 #: ui/settings_panel.gd:1000 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "[Çļéàñ ~]"
@@ -2469,7 +2469,7 @@ msgstr "[Bûîļðîñĝ ƒôŕ 1 mîñ. Ķééþ çļéàñîñĝ ŵĥîļé ý
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "[%s ŕéàðý! Ŕéţûŕñ ţô ţĥé Bôţ Bàý ţô ŕéļéàšé îţ. ~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_fleet.gd:284 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:284 systems/camp/machine_reveal.gd:52
 msgid "%s built."
 msgstr "[%s bûîļţ. ~]"
 
@@ -2498,7 +2498,7 @@ msgid "Milestone: %d hexes clean!"
 msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
 
 #: scenes/slice_orbit.gd:672 scenes/slice_orbit.gd:678 systems/camp/camp.gd:258
-#: ui/hud.gd:814
+#: ui/hud.gd:838
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
@@ -3326,7 +3326,7 @@ msgstr "[%s ļéƒţ ~]"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "[Ķééþ çļéàñîñĝ. Çômé bàçķ ŵĥéñ ýôûŕ ŕôbôţ îš ŕéàðý. ~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1682 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:369
+#: story/objectives.gd:1682 systems/camp/bot_bay.gd:287 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "[Ŕéļéàšé %s ~]"
 
@@ -3497,7 +3497,7 @@ msgstr "[Ŵàķé bàšé %d ôƒ %d ~~~]"
 msgid "A memory shard lay under the trash."
 msgstr "[À mémôŕý šĥàŕð ļàý ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~~~~]"
 
-#: story/signal_tower.gd:36 ui/hud.gd:559
+#: story/signal_tower.gd:36 ui/hud.gd:570
 msgid "WREN SIGNAL   %d%%"
 msgstr "[ŴŔÉÑ ŠÎĜÑÀĻ   %d%% ~~~]"
 
@@ -3713,7 +3713,7 @@ msgstr "E   [Ŵàţçĥ îţ àĝàîñ ~~]"
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "[Vîšîôñ ķéþţ: %s (%d ôƒ %d). Ŵàţçĥ îţ àĝàîñ îñ ţĥé Çôðéx ({open_juno}). ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/waypoint.gd:594
+#: story/waypoint.gd:595
 msgid "CD"
 msgstr "[ÇÐ ~]"
 
@@ -4949,7 +4949,7 @@ msgstr "[Fôļļôŵ Ĵûñô’š þîñ àñð çļéàñ ţĥé bļôçķ. ~~
 msgid "Your map pin stays put."
 msgstr "[Ýôûŕ màþ þîñ šţàýš þûţ. ~~~~~]"
 
-#: systems/camp/bot_bay.gd:105 ui/hud.gd:804
+#: systems/camp/bot_bay.gd:129 ui/hud.gd:828
 msgid "E   open the Bot Bay"
 msgstr "E   [ôþéñ ţĥé Bôţ Bàý ~~~]"
 
@@ -5553,7 +5553,7 @@ msgstr "[Çļôšé ~]"
 msgid "Build the drive"
 msgstr "[Bûîļð ţĥé ðŕîvé ~~]"
 
-#: tools/walk_map.gd:81 ui/hud.gd:637
+#: tools/walk_map.gd:81 ui/hud.gd:648
 msgid "%s  BASE"
 msgstr "[%s  BÀŠÉ ~]"
 
@@ -7479,56 +7479,56 @@ msgstr ""
 msgid "All built"
 msgstr "[Àļļ bûîļţ ~]"
 
-#: ui/hud.gd:115
+#: ui/hud.gd:118
 msgid "Lumi reached level %d%s"
 msgstr "[Ļûmî ŕéàçĥéð ļévéļ %d%s ~~~~~]"
 
-#: ui/hud.gd:229
+#: ui/hud.gd:232
 msgid "OLD TOWN   0%"
 msgstr "[ÔĻÐ ŢÔŴÑ   0% ~~]"
 
-#: ui/hud.gd:630
+#: ui/hud.gd:641
 msgid "HEX  %d%% CLEAN"
 msgstr "[ĤÉX  %d%% ÇĻÉÀÑ ~~]"
 
-#: ui/hud.gd:657
+#: ui/hud.gd:668
 msgid "CARRYING %d/%d"
 msgstr "[ÇÀŔŔÝÎÑĜ %d/%d ~~]"
 
-#: ui/hud.gd:751
+#: ui/hud.gd:775
 msgid "HEX  CLEAN"
 msgstr "[ĤÉX  ÇĻÉÀÑ ~]"
 
-#: ui/hud.gd:755
+#: ui/hud.gd:779
 msgid "HEX  %s"
 msgstr "[ĤÉX  %s ~]"
 
-#: ui/hud.gd:758
+#: ui/hud.gd:782
 msgid "  SUSTAIN %d%%"
 msgstr "  [ŠÛŠŢÀÎÑ %d%% ~~]"
 
-#: ui/hud.gd:760
+#: ui/hud.gd:784
 msgid "  THIRSTY"
 msgstr "  [ŢĤÎŔŠŢÝ ~]"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:848
+#: ui/hud.gd:872
 msgid "%s   pick up bale"
 msgstr "[%s   þîçķ ûþ bàļé ~~~]"
 
-#: ui/hud.gd:849
+#: ui/hud.gd:873
 msgid "%s   read memory shard"
 msgstr "[%s   ŕéàð mémôŕý šĥàŕð ~~~~~]"
 
-#: ui/hud.gd:850
+#: ui/hud.gd:874
 msgid "%s   pick up the seed tin"
 msgstr "[%s   þîçķ ûþ ţĥé šééð ţîñ ~~~~~~]"
 
-#: ui/hud.gd:851
+#: ui/hud.gd:875
 msgid "%s   set bale down"
 msgstr "[%s   šéţ bàļé ðôŵñ ~~~]"
 
-#: ui/hud.gd:852
+#: ui/hud.gd:876
 msgid "%s   workbench"
 msgstr "[%s   ŵôŕķbéñçĥ ~~]"
 

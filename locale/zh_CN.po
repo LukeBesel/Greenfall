@@ -16,7 +16,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新船员  ·  %s"
 
-#: art/vfx.gd:508
+#: art/vfx.gd:571
 msgid "Needs Lift %d"
 msgstr "需要举升力 %d"
 
@@ -1348,7 +1348,7 @@ msgstr "%d / %d 座基地已干净"
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:573 ui/hud.gd:499
+#: planet/sites/hub_purpose.gd:573 ui/hud.gd:510
 msgid "%s   %s%% CLEAN"
 msgstr "%s   已清理 %s%%"
 
@@ -2170,7 +2170,7 @@ msgstr "基地周边"
 msgid "Dirty"
 msgstr "未清理"
 
-#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:666
+#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:677
 #: ui/settings_panel.gd:1000 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清洁"
@@ -2463,7 +2463,7 @@ msgstr "组装需要1分钟。你可以继续清理。"
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%s 已就绪！返回机器人舱放它出来。"
 
-#: robots/sphere/sphere_fleet.gd:284 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:284 systems/camp/machine_reveal.gd:52
 msgid "%s built."
 msgstr "%s 建好了。"
 
@@ -2492,7 +2492,7 @@ msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
 #: scenes/slice_orbit.gd:672 scenes/slice_orbit.gd:678 systems/camp/camp.gd:258
-#: ui/hud.gd:814
+#: ui/hud.gd:838
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
@@ -3320,7 +3320,7 @@ msgstr "剩余 %s"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "继续清理吧。机器人造好后再回来。"
 
-#: story/objectives.gd:1682 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:369
+#: story/objectives.gd:1682 systems/camp/bot_bay.gd:287 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "放出 %s"
 
@@ -3491,7 +3491,7 @@ msgstr "唤醒第 %d 座基地（共 %d 座）"
 msgid "A memory shard lay under the trash."
 msgstr "垃圾下面有一块记忆碎片。"
 
-#: story/signal_tower.gd:36 ui/hud.gd:559
+#: story/signal_tower.gd:36 ui/hud.gd:570
 msgid "WREN SIGNAL   %d%%"
 msgstr "WREN 信号   %d%%"
 
@@ -3707,7 +3707,7 @@ msgstr "E   再看一遍"
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "影像已保存：%s（%d / %d）。可在图鉴（{open_juno}）中重看。"
 
-#: story/waypoint.gd:594
+#: story/waypoint.gd:595
 msgid "CD"
 msgstr "CD"
 
@@ -4929,7 +4929,7 @@ msgstr "跟着 Juno 的标记走，清理那个街区。"
 msgid "Your map pin stays put."
 msgstr "你的地图路标不会移动。"
 
-#: systems/camp/bot_bay.gd:105 ui/hud.gd:804
+#: systems/camp/bot_bay.gd:129 ui/hud.gd:828
 msgid "E   open the Bot Bay"
 msgstr "E   打开机器人舱"
 
@@ -5533,7 +5533,7 @@ msgstr "关闭"
 msgid "Build the drive"
 msgstr "建造推进器"
 
-#: tools/walk_map.gd:81 ui/hud.gd:637
+#: tools/walk_map.gd:81 ui/hud.gd:648
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -7454,56 +7454,56 @@ msgstr ""
 msgid "All built"
 msgstr "已全部建成"
 
-#: ui/hud.gd:115
+#: ui/hud.gd:118
 msgid "Lumi reached level %d%s"
 msgstr "Lumi 达到了 %d 级%s"
 
-#: ui/hud.gd:229
+#: ui/hud.gd:232
 msgid "OLD TOWN   0%"
 msgstr "老城区   0%"
 
-#: ui/hud.gd:630
+#: ui/hud.gd:641
 msgid "HEX  %d%% CLEAN"
 msgstr "六角格  已清理 %d%%"
 
-#: ui/hud.gd:657
+#: ui/hud.gd:668
 msgid "CARRYING %d/%d"
 msgstr "携带 %d/%d"
 
-#: ui/hud.gd:751
+#: ui/hud.gd:775
 msgid "HEX  CLEAN"
 msgstr "六角格  已清理"
 
-#: ui/hud.gd:755
+#: ui/hud.gd:779
 msgid "HEX  %s"
 msgstr "六角格  %s"
 
-#: ui/hud.gd:758
+#: ui/hud.gd:782
 msgid "  SUSTAIN %d%%"
 msgstr "  稳定 %d%%"
 
-#: ui/hud.gd:760
+#: ui/hud.gd:784
 msgid "  THIRSTY"
 msgstr "  缺水"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:848
+#: ui/hud.gd:872
 msgid "%s   pick up bale"
 msgstr "%s   拿起捆包"
 
-#: ui/hud.gd:849
+#: ui/hud.gd:873
 msgid "%s   read memory shard"
 msgstr "%s   阅读记忆碎片"
 
-#: ui/hud.gd:850
+#: ui/hud.gd:874
 msgid "%s   pick up the seed tin"
 msgstr "%s   拿起种子罐"
 
-#: ui/hud.gd:851
+#: ui/hud.gd:875
 msgid "%s   set bale down"
 msgstr "%s   放下捆包"
 
-#: ui/hud.gd:852
+#: ui/hud.gd:876
 msgid "%s   workbench"
 msgstr "%s   工作台"
 
