@@ -208,7 +208,6 @@ static func _drop_test(patch: CharacterBody3D, p: Vector3, r: float) -> void:
 				shut += 1
 				print("[spot] drop: can't leave (%.1f, %.1f), stands at %s, %s%s" % [xi * step, zi * step, at, _held_by(patch),
 					", wedged: the lift would come" if patch is Patch and (patch as Patch)._is_wedged() else ""])
-				_tmp(patch)
 	Engine.time_scale = scale_was
 	print("[spot] drop: %d places tried, %d can't be left, %d only with the safety net  %s" % [tried, shut, netted, "PASS" if shut == 0 else "FAIL"])
 
@@ -233,28 +232,3 @@ static func _held_by(patch: CharacterBody3D) -> String:
 			var cs: Node3D = c.get_collider_shape() as Node3D
 			names.append("%s %s" % [str(n.get_path()).get_slice("/HubFrame/", 1), "" if cs == null else str(cs.position.snappedf(0.1))])
 	return "held by " + (", ".join(names) if not names.is_empty() else "nothing it touches")
-
-
-static func _tmp(patch: CharacterBody3D) -> void:
-	var u := patch.global_position.normalized()
-	var fr := Transform3D(SphereGrid.frame(u), patch.global_position)
-	var q := PhysicsShapeQueryParameters3D.new()
-	var sp := SphereShape3D.new()
-	sp.radius = 1.3
-	q.shape = sp
-	q.collision_mask = PhysLayers.SOLID
-	q.transform = fr
-	q.exclude = [patch.get_rid()]
-	for h: Dictionary in patch.get_world_3d().direct_space_state.intersect_shape(q, 32):
-		var co := h["collider"] as CollisionObject3D
-		if co.is_in_group("ground"): continue
-		var cs := co.shape_owner_get_owner(co.shape_find_owner(int(h["shape"]))) as CollisionShape3D
-		var sh: Shape3D = cs.shape
-		var l := fr.affine_inverse() * cs.global_transform
-		print("[tmp] %s layer %d %s %s" % [co.name, co.collision_layer, var_to_str(l), str((sh as BoxShape3D).size) if sh is BoxShape3D else (str((sh as ConvexPolygonShape3D).points) if sh is ConvexPolygonShape3D else sh.get_class())])
-	print("[tmp] body mask %d basis %s vv %s grounded %s perch %s alt %s" % [patch.collision_mask, var_to_str(fr.basis.inverse() * patch.global_basis), str((patch as Patch).sphere_motor.vv), str((patch as Patch).sphere_motor.grounded), str((patch as Patch).sphere_motor._perch), str((patch as Patch).sphere_motor.altitude)])
-	for i in 8:
-		var hit := KinematicCollision3D.new()
-		var way := fr.basis.x.rotated(u, TAU * i / 8) * 0.3
-		var c := patch.test_move(patch.global_transform, way, hit, 0.001, true)
-		print("[tmp] way %d hit %s travel %s n %s by %s" % [i, c, str((fr.basis.inverse() * hit.get_travel()).snappedf(0.001)), str((fr.basis.inverse() * hit.get_normal()).snappedf(0.01)), str(hit.get_collider())])
