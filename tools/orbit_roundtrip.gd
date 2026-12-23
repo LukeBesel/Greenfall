@@ -587,7 +587,7 @@ static func run(rt: Node, check: Callable) -> void:
 		var reach: Node3D = ex.radio.get("_anchor") as Node3D
 		p.place_on_sphere(reach.global_position, p.forward())
 		await tree.physics_frame
-		check.call("orbit_radio_prompt", true, s1.interact_prompt(p).contains(TranslationServer.translate("E   CD player: %s").split(":")[0]))
+		check.call("orbit_radio_prompt", TranslationServer.translate("E   Play the CD in the radio"), s1.interact_prompt(p))
 	# The base: a hub upgrade raises the start site's stage and stays in the site's own dict.
 	GameState.add_currency("cubes", BigNum.from_float(1e6))
 	GameState.add_currency("parts", BigNum.from_float(1e5))

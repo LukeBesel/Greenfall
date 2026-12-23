@@ -4617,11 +4617,11 @@ msgstr ""
 msgid "%s points proudly at a new bud."
 msgstr ""
 
-#: systems/extras/radio.gd:237
+#: systems/extras/radio.gd:237 tools/orbit_roundtrip.gd:590
 msgid "E   Play the CD in the radio"
 msgstr ""
 
-#: systems/extras/radio.gd:237 tools/orbit_roundtrip.gd:590
+#: systems/extras/radio.gd:237
 msgid "E   CD player: %s"
 msgstr ""
 

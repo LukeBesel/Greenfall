@@ -4631,11 +4631,11 @@ msgstr "%s fredonne pour les semis. La retraite lui va bien."
 msgid "%s points proudly at a new bud."
 msgstr "%s montre fièrement un nouveau bourgeon."
 
-#: systems/extras/radio.gd:237
+#: systems/extras/radio.gd:237 tools/orbit_roundtrip.gd:590
 msgid "E   Play the CD in the radio"
 msgstr "E   Écouter le CD dans la radio"
 
-#: systems/extras/radio.gd:237 tools/orbit_roundtrip.gd:590
+#: systems/extras/radio.gd:237
 msgid "E   CD player: %s"
 msgstr "E   Lecteur CD : %s"
 
