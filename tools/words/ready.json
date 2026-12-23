@@ -10478,5 +10478,21 @@
   "ja": "300年前のポップコーン。",
   "pt_BR": "Pipoca de trezentos anos.",
   "zh_CN": "三百年前的爆米花。"
+ },
+ "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept.": {
+  "de": "Dieser Spielstand stammt aus einer neueren Version des Spiels, daher kann hier etwas davon fehlen. Eine Kopie bleibt erhalten.",
+  "es": "Esta partida es de una versión más nueva del juego, así que aquí puede faltar una parte. Se conserva una copia.",
+  "fr": "Cette sauvegarde vient d'une version plus récente du jeu : il peut en manquer une partie ici. Une copie est conservée.",
+  "ja": "このセーブは新しいバージョンのゲームで作られたため、一部が失われている場合があります。元のコピーは残してあります。",
+  "pt_BR": "Este jogo salvo é de uma versão mais nova do jogo, então parte dele pode faltar aqui. Uma cópia foi mantida.",
+  "zh_CN": "此存档来自更新版本的游戏，部分内容在这里可能会缺失。已保留一份副本。"
+ },
+ "A save file was missing. The copy saved before it was loaded.": {
+  "de": "Eine Speicherdatei fehlte. Die zuvor gespeicherte Kopie wurde geladen.",
+  "es": "Faltaba un archivo de guardado. Se cargó la copia anterior.",
+  "fr": "Un fichier de sauvegarde manquait. La copie précédente a été chargée.",
+  "ja": "セーブファイルが見つかりませんでした。ひとつ前の控えを読み込みました。",
+  "pt_BR": "Um arquivo de salvamento estava faltando. A cópia anterior foi carregada.",
+  "zh_CN": "缺少一个存档文件。已载入之前保存的副本。"
  }
 }

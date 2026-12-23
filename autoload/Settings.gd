@@ -437,13 +437,26 @@ func save_settings() -> void:
 	cfg.set_value("controls", "glyph_style", glyph_style)
 	cfg.set_value("controls", "stick_sensitivity", stick_sensitivity)
 	cfg.set_value("ui", "language", language)  # [l10n]
-	cfg.save(settings_path)
+	write_cfg(cfg, settings_path)
 	changed.emit()
+
+
+## Writes a settings file beside the old one, reads it back, then puts it in its place. ConfigFile.save
+## empties the file before it writes: on a full disk, or when the game stopped there, every setting and
+## every key the player chose was gone at the next start. False keeps the file that was there.
+static func write_cfg(cfg: ConfigFile, path: String) -> bool:
+	var tmp := path + ".tmp"
+	if cfg.save(tmp) == OK and FileAccess.get_file_as_string(tmp) == cfg.encode_to_text() \
+			and DirAccess.rename_absolute(tmp, path) == OK:
+		return true
+	DirAccess.remove_absolute(tmp)
+	return false
 
 
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
-	if cfg.load(settings_path) != OK:
+	# A file cut off or damaged part way still gives what stands before the damage.
+	if cfg.load(settings_path) != OK and cfg.get_sections().is_empty():
 		auto_detect_display(cfg)  # [deck] first launch
 		return
 	number_format = clampi(int(_num(cfg, "display", "number_format", number_format)), 0, BigNum.Format.size() - 1)

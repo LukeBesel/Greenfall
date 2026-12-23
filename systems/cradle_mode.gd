@@ -100,6 +100,11 @@ static func load_profile() -> void:
 	var d: Dictionary = read_profile_copy(profile_path())
 	if not d.get("worlds") is Array:
 		d = recover_index(d)
+	if SaveManager._number(d.get("version")) and int(d["version"]) > PROFILE_VERSION:
+		# As for a world save (SaveManager.load_game): the next write drops what this build does not know.
+		var newer := "%s.v%d" % [profile_path(), int(d["version"])]
+		if not FileAccess.file_exists(newer):
+			DirAccess.copy_absolute(profile_path(), newer)
 	profile = from_dict(d)
 	# The game may have stopped after paying for a drive but before publishing
 	# its tier. Only the matching world checkpoint confirms this purchase.
@@ -186,6 +191,14 @@ static func recover_index(lost: Dictionary) -> Dictionary:
 		# mark, or landing_claim caps every later stay on that world at 0 until it catches up.
 		var rp: Variant = (r["profile"] as Dictionary).get("worlds")
 		if rp is Array:
+			# The drive is paid for with the worlds' own money, and each save says which one was fitted.
+			var tier := 0
+			for w: Variant in rp:
+				var t: Variant = SaveManager.read_world(SaveManager.slot_path(int(w.get("slot", -1)))).get("stats", {}).get("drive_tier")
+				if SaveManager._number(t) and int(t) > tier and not Homeward.drive_def(int(t)).is_empty():
+					tier = int(t)
+			if tier > 0:
+				r["profile"]["homeward"] = {"drive": tier, "whole_cells": true}
 			for w: Variant in rp:
 				if w is Dictionary and not (w as Dictionary).has("away_total_s"):
 					var f: Variant = SaveManager.read_world(SaveManager.slot_path(int(w.get("slot", -1)))).get("flags", {})
