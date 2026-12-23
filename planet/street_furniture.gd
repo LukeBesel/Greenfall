@@ -472,7 +472,7 @@ func _post_box(p: Vector2, o: Vector2) -> void:
 
 
 ## 1.2 m left exactly Lumi's own width between two: he wedged there, by Gantry Works' yard.
-const BOLLARD_STEP: float = 1.2
+const BOLLARD_STEP: float = 1.6
 
 
 ## `reserved`: the spot before that was widened. It decides whether the dice are thrown, so every

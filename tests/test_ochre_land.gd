@@ -120,3 +120,18 @@ func test_an_arch_stands_on_its_two_feet_over_the_road() -> void:
 			assert_gt(p.y, 6.5, "nothing hangs into the road")
 			if p.y <= 6.5:
 				break
+
+
+func test_nothing_is_planted_on_the_haul_roads() -> void:
+	assert_gt(land.roads.size(), 0)
+	for road: PackedVector3Array in land.roads:
+		for i: int in range(2, road.size() - 2, 7):
+			var side: Vector3 = road[i].cross(road[i + 1] - road[i - 1]).normalized()
+			var mid: Vector3 = (road[i] + road[i + 1]) * 0.5
+			for m: float in [0.0, OchreHinter.ROAD_W * 0.5, OchreHinter.ROAD_W * -0.5]:
+				var at: Vector3 = (mid + side * m / land.terrain.R).normalized() * land.terrain.R
+				assert_false(land.grows_at(at), "road point %d, %.1f m from the middle" % [i, m])
+	var bare: int = 0
+	for c: int in land._track_cells:
+		bare += 0 if land.grows_at(land.grid.centers[c] * land.terrain.R) else 1
+	assert_lt(bare, land._track_cells.size(), "the ground beside a road still grows")

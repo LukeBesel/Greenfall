@@ -38,6 +38,7 @@ const HUB_PAD_M: float = 88.0     # OrbitPlanet.HUB_SITE_M + a margin
 const PROP_CLEAR_M: float = 34.0  # props keep this much further off a pad than the road's end
 const ROAD_W: float = 5.6
 const DRAW_W: float = 7.0         # as drawn: the last bit on each side thins out into the sand
+const VERGE_M: float = 1.0                       # beside a road, bare of trees and planting
 const SEG_M: float = 4.0
 const MIN_GAP_M: float = 2.6
 const WATER: int = 5
@@ -1083,6 +1084,7 @@ func _process(delta: float) -> void:
 	if not _late_done:
 		_late_done = true
 		_emit_late(pos)
+		_bar_plants()
 	if _phase > 0:
 		var h: int = Hitch.t()
 		_fill_step()
@@ -1120,6 +1122,45 @@ func _emit_late(pos: Vector3) -> void:
 			late.append(c)
 	if not late.is_empty():
 		keep_out_late.emit(late)
+
+
+## Trees, grass and planting keep off the roads: CellVerdure asks each of its _own_ground, the garden its
+## keep_off. Cells that chose their plants before the roads were known choose again.
+func _bar_plants() -> void:
+	var host: Node = get_parent()
+	while host != null and not host.has_node("CellVerdure"):
+		host = host.get_parent()
+	if host == null:
+		return
+	var garden: Garden = host.get("garden") as Garden
+	if garden != null:
+		garden.keep_off = func(p: Vector3) -> bool: return on_road(p)
+	var wild := host.get_node("CellVerdure") as CellVerdure
+	if wild._own_ground.has(self):
+		return
+	wild._own_ground.append(self)
+	for c: int in wild._cache.keys():
+		if Array(grid.cells_around(c, 1)).any(func(o: int) -> bool: return _pts_by_cell.has(o)):
+			wild._cache.erase(c)
+			wild._release(c)
+			wild._todo[c] = true
+
+
+func grows_at(p: Vector3) -> bool:
+	return not on_road(p)
+
+
+## Whether p (world) lies on a road or on its verge, where a trunk would still lean into the lane.
+func on_road(p: Vector3) -> bool:
+	var dir: Vector3 = p.normalized()
+	var c: int = grid.cell_at(dir)
+	# The road's points stand SEG_M apart: a disc round each covers the lane between two.
+	var reach: float = Vector2(ROAD_W * 0.5 + VERGE_M, SEG_M * 0.5).length() / terrain.R
+	for o: int in grid.cells_around(c, 1):
+		for q: Vector3 in _pts_by_cell.get(o, PackedVector3Array()):
+			if q.distance_squared_to(dir) < reach * reach:
+				return true
+	return false
 
 
 ## A fill in steps, each a frame: which road strips are new (1: fit them to the ground, a few a

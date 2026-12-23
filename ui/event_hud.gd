@@ -139,7 +139,8 @@ func _build_banner() -> void:
 	tv.add_child(_b_hint)
 	_b_prog = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
 	_b_prog.custom_minimum_size = Vector2(BANNER_W - 28.0, 0)
-	_b_prog.clip_text = true
+	_b_prog.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_b_prog.max_lines_visible = 2
 	_b_prog.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tv.add_child(_b_prog)
 	_banner.visible = false

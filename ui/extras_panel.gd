@@ -369,8 +369,9 @@ func _build_album() -> void:
 		_first = _slider
 	elif _view.before == null or _album_kind != "":
 		right.add_child(_wrap(tr("This picture is missing. You can still take your own in photo mode."), 14, UITheme.MUTED))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
+	var row := HFlowContainer.new()  # wraps at large text and in long languages
+	row.add_theme_constant_override("h_separation", 6)
+	row.add_theme_constant_override("v_separation", 6)
 	right.add_child(row)
 	for m: String in PhotoAlbum.MILESTONES:
 		var mb := Button.new()

@@ -706,8 +706,13 @@ var _showing_row: bool = false
 
 
 func _show_row() -> void:
-	if is_inside_tree():
-		await get_tree().process_frame  # the rows are laid out again
+	if is_inside_tree():  # once the rows are laid out again; a closed screen drops the call
+		get_tree().process_frame.connect(_keep_row_in_view, CONNECT_ONE_SHOT)
+	else:
+		_showing_row = false
+
+
+func _keep_row_in_view() -> void:
 	_showing_row = false
 	var b: Button = _rows.get(_sel) as Button
 	if is_instance_valid(b) and b.is_visible_in_tree():

@@ -1,0 +1,1202 @@
+{
+ "lean on it again": {
+  "de": "wieder ans Eis lehnen",
+  "es": "apoyarse otra vez en el hielo",
+  "fr": "s'appuyer encore sur la glace",
+  "ja": "もう一度、氷にもたれる",
+  "pt_BR": "encostar de novo no gelo",
+  "zh_CN": "再靠到冰上"
+ },
+ "lean on the ice": {
+  "de": "ans Eis lehnen",
+  "es": "apoyarse en el hielo",
+  "fr": "s'appuyer sur la glace",
+  "ja": "氷にもたれる",
+  "pt_BR": "encostar no gelo",
+  "zh_CN": "靠到冰上"
+ },
+ "All those years in the air, and it still landed on the plate.": {
+  "de": "All die Jahre in der Luft, und er landet trotzdem auf dem Teller.",
+  "es": "Tantos años en el aire, y al final ha caído en el plato.",
+  "fr": "Toutes ces années en l'air, et il a quand même atterri dans l'assiette.",
+  "ja": "何年も宙に浮いていたのに、ちゃんとお皿に着地したね。",
+  "pt_BR": "Tantos anos no ar, e mesmo assim caiu no prato.",
+  "zh_CN": "在空中停了这么多年，还是稳稳落在了盘子里。"
+ },
+ "Somebody here was not a morning person.": {
+  "de": "Hier war jemand kein Morgenmensch.",
+  "es": "Aquí alguien no era de madrugar.",
+  "fr": "Quelqu'un ici n'était pas du matin.",
+  "ja": "ここには、朝が苦手な人がいたみたい。",
+  "pt_BR": "Alguém aqui não gostava de acordar cedo.",
+  "zh_CN": "这里有人不太喜欢早起。"
+ },
+ "Mostly bills, I expect.": {
+  "de": "Vor allem Rechnungen, nehme ich an.",
+  "es": "Casi todo facturas, me imagino.",
+  "fr": "Surtout des factures, j'imagine.",
+  "ja": "ほとんど請求書だろうね。",
+  "pt_BR": "Quase tudo conta para pagar, imagino.",
+  "zh_CN": "大概多半是账单。"
+ },
+ "I think he was better off before we helped.": {
+  "de": "Ich glaube, vor unserer Hilfe ging es ihm besser.",
+  "es": "Creo que estaba mejor antes de que lo ayudáramos.",
+  "fr": "Je crois qu'il allait mieux avant notre aide.",
+  "ja": "助ける前のほうが、元気だった気がする。",
+  "pt_BR": "Acho que ele estava melhor antes da nossa ajuda.",
+  "zh_CN": "我觉得我们帮忙之前，他过得更好。"
+ },
+ "It held longer than most things on Rime.": {
+  "de": "Das hat länger gehalten als das meiste auf Rime.",
+  "es": "Ha aguantado más que casi todo en Rime.",
+  "fr": "Ça a tenu plus longtemps que presque tout sur Rime.",
+  "ja": "Rimeのたいていのものより長持ちしたね。",
+  "pt_BR": "Durou mais do que quase tudo em Rime.",
+  "zh_CN": "它比 Rime 上大多数东西都撑得久。"
+ },
+ "thaw it out": {
+  "de": "auftauen",
+  "es": "descongelarlo",
+  "fr": "le dégeler",
+  "ja": "溶かしてあげる",
+  "pt_BR": "descongelar",
+  "zh_CN": "把它化开"
+ },
+ "Juno: I thought it was waving.": {
+  "de": "Juno: Ich dachte, er winkt.",
+  "es": "Juno: Creía que estaba saludando.",
+  "fr": "Juno : Je croyais qu'il faisait coucou.",
+  "ja": "Juno: 手を振ってるのかと思った。",
+  "pt_BR": "Juno: Achei que ele estava acenando.",
+  "zh_CN": "Juno：我还以为它在挥手呢。"
+ },
+ "Juno: It says it was only resting.": {
+  "de": "Juno: Er sagt, er hat sich nur ausgeruht.",
+  "es": "Juno: Dice que solo estaba descansando.",
+  "fr": "Juno : Il dit qu'il se reposait, c'est tout.",
+  "ja": "Juno: 休んでただけだって。",
+  "pt_BR": "Juno: Ele diz que só estava descansando.",
+  "zh_CN": "Juno：它说它只是在休息。"
+ },
+ "Juno: It asks us not to tell the others.": {
+  "de": "Juno: Er bittet uns, es den anderen nicht zu sagen.",
+  "es": "Juno: Nos pide que no se lo contemos a los demás.",
+  "fr": "Juno : Il nous demande de ne rien dire aux autres.",
+  "ja": "Juno: みんなには内緒にして、だって。",
+  "pt_BR": "Juno: Ele pede para não contarmos aos outros.",
+  "zh_CN": "Juno：它请我们别告诉其他机器人。"
+ },
+ "Juno: Frozen solid, and still on duty.": {
+  "de": "Juno: Steif gefroren und immer noch im Dienst.",
+  "es": "Juno: Congelado del todo, y aún de servicio.",
+  "fr": "Juno : Complètement gelé, et toujours en service.",
+  "ja": "Juno: カチカチに凍っても、まだ勤務中。",
+  "pt_BR": "Juno: Todo congelado, e ainda em serviço.",
+  "zh_CN": "Juno：冻得硬邦邦的，还在值班。"
+ },
+ "Juno: They never look at the weather first.": {
+  "de": "Juno: Sie sehen nie zuerst nach dem Wetter.",
+  "es": "Juno: Nunca miran antes el tiempo.",
+  "fr": "Juno : Ils ne regardent jamais la météo avant.",
+  "ja": "Juno: みんな、先に天気を見ないんだから。",
+  "pt_BR": "Juno: Eles nunca olham a previsão do tempo antes.",
+  "zh_CN": "Juno：它们从来不先看看天气。"
+ },
+ "Nobody told them to stop. They just did.": {
+  "de": "Niemand hat ihnen gesagt, dass sie anhalten sollen. Sie haben es einfach getan.",
+  "es": "Nadie les ha dicho que paren. Han parado sin más.",
+  "fr": "Personne ne leur a dit de s'arrêter. Ils l'ont fait, c'est tout.",
+  "ja": "止まれなんて誰も言ってない。みんな、自分から止まったんだ。",
+  "pt_BR": "Ninguém mandou eles pararem. Eles só pararam.",
+  "zh_CN": "没人叫它们停下。它们自己就停了。"
+ },
+ "I have a word for this somewhere. It'll come to me.": {
+  "de": "Dafür habe ich irgendwo ein Wort. Es fällt mir schon noch ein.",
+  "es": "Tengo una palabra para esto en alguna parte. Ya me saldrá.",
+  "fr": "J'ai un mot pour ça quelque part. Ça me reviendra.",
+  "ja": "ぴったりの言葉があったはず。そのうち思い出すよ。",
+  "pt_BR": "Tenho uma palavra para isso em algum lugar. Já vou lembrar.",
+  "zh_CN": "我记得有个词能形容这个。会想起来的。"
+ },
+ "Work can wait a minute. I've checked with work.": {
+  "de": "Die Arbeit kann kurz warten. Ich habe die Arbeit gefragt.",
+  "es": "El trabajo puede esperar un minuto. Se lo he preguntado.",
+  "fr": "Le travail peut attendre une minute. Je lui ai demandé.",
+  "ja": "仕事は少し待ってくれる。仕事に聞いておいた。",
+  "pt_BR": "O trabalho pode esperar um minuto. Já falei com ele.",
+  "zh_CN": "工作可以等一会儿。我问过工作了。"
+ },
+ "Nothing to scan. It's only pretty.": {
+  "de": "Nichts zu scannen. Es ist einfach nur schön.",
+  "es": "No hay nada que escanear. Solo es bonito.",
+  "fr": "Rien à scanner. C'est juste joli.",
+  "ja": "調べるものはないよ。ただ、きれいなだけ。",
+  "pt_BR": "Nada para escanear. É só bonito.",
+  "zh_CN": "没什么可扫描的。只是很好看。"
+ },
+ "One item left. It wants exact change.": {
+  "de": "Ein Stück ist noch drin. Der Automat will es passend.",
+  "es": "Queda un artículo. Quiere el importe exacto.",
+  "fr": "Il reste un article. Elle veut l'appoint.",
+  "ja": "残りは1つ。おつりは出ないって。",
+  "pt_BR": "Resta um item. Ela só aceita o valor exato.",
+  "zh_CN": "只剩一件了。它不设找零。"
+ },
+ "It's red. There's nobody coming. I'm still going to wait.": {
+  "de": "Rot. Es kommt niemand. Ich warte trotzdem.",
+  "es": "Está en rojo. No viene nadie. Voy a esperar igual.",
+  "fr": "C'est rouge. Personne n'arrive. J'attends quand même.",
+  "ja": "赤だ。誰も来ない。それでも待つよ。",
+  "pt_BR": "Está vermelho. Não vem ninguém. Vou esperar mesmo assim.",
+  "zh_CN": "是红灯。没有人来。我还是等一等。"
+ },
+ "Whoever launched the bath also launched the duck. On purpose.": {
+  "de": "Wer die Wanne hochgeschossen hat, hat auch die Ente mitgeschickt. Mit Absicht.",
+  "es": "Quien lanzó la bañera también lanzó el pato. A propósito.",
+  "fr": "Celui qui a lancé la baignoire a aussi lancé le canard. Exprès.",
+  "ja": "お風呂を打ち上げた人は、アヒルも打ち上げた。わざとだね。",
+  "pt_BR": "Quem lançou a banheira lançou o pato também. De propósito.",
+  "zh_CN": "把浴缸发射上去的人，也把鸭子一起发射了。是故意的。"
+ },
+ "A lawn chair. The nearest lawn is on another planet.": {
+  "de": "Ein Gartenstuhl. Der nächste Garten ist auf einem anderen Planeten.",
+  "es": "Una silla de jardín. El jardín más cercano está en otro planeta.",
+  "fr": "Une chaise de jardin. Le jardin le plus proche est sur une autre planète.",
+  "ja": "庭用の椅子。いちばん近い庭は、別の星にある。",
+  "pt_BR": "Uma cadeira de jardim. O jardim mais próximo fica em outro planeta.",
+  "zh_CN": "一把草坪椅。最近的草坪在另一颗星球上。"
+ },
+ "Forty-one minutes left on it. We should be back by then.": {
+  "de": "Noch einundvierzig Minuten drauf. Bis dahin sind wir wohl zurück.",
+  "es": "Le quedan cuarenta y un minutos. Para entonces ya habremos vuelto.",
+  "fr": "Il reste quarante et une minutes. On devrait être revenus d'ici là.",
+  "ja": "残り41分。それまでには戻れるね。",
+  "pt_BR": "Ainda restam quarenta e um minutos. Até lá já voltamos.",
+  "zh_CN": "还剩四十一分钟。到时候我们应该回来了。"
+ },
+ "He packed a blanket. He knew where he was going.": {
+  "de": "Er hat eine Decke eingepackt. Er wusste, wohin es geht.",
+  "es": "Se trajo una manta. Sabía adónde iba.",
+  "fr": "Il a pris une couverture. Il savait où il allait.",
+  "ja": "毛布を持ってきてる。行き先を知っていたんだ。",
+  "pt_BR": "Ele trouxe um cobertor. Sabia para onde ia.",
+  "zh_CN": "他带了毯子。他知道自己要去哪儿。"
+ },
+ "It's locked. You can walk around it, though. I checked.": {
+  "de": "Abgeschlossen. Man kann aber außen herumgehen. Ich habe nachgesehen.",
+  "es": "Está cerrada con llave. Pero se puede rodear. Lo he comprobado.",
+  "fr": "Elle est fermée à clé. On peut la contourner, cela dit. J'ai vérifié.",
+  "ja": "鍵がかかってる。でも横を通れるよ。確かめた。",
+  "pt_BR": "Está trancada. Mas dá para passar ao lado. Eu conferi.",
+  "zh_CN": "锁着呢。不过可以从旁边绕过去，我试过了。"
+ },
+ "They shot a fridge into space. From an ice moon.": {
+  "de": "Sie haben einen Kühlschrank ins All geschossen. Von einem Eismond aus.",
+  "es": "Lanzaron una nevera al espacio. Desde una luna de hielo.",
+  "fr": "Ils ont envoyé un frigo dans l'espace. Depuis une lune de glace.",
+  "ja": "冷蔵庫を宇宙に打ち上げたんだ。氷の月から。",
+  "pt_BR": "Eles lançaram uma geladeira no espaço. De uma lua de gelo.",
+  "zh_CN": "他们把冰箱发射到了太空。从一颗冰卫星上。"
+ },
+ "We can do that.": {
+  "de": "Das schaffen wir.",
+  "es": "Eso podemos hacerlo.",
+  "fr": "Ça, on peut le faire.",
+  "ja": "それならできるね。",
+  "pt_BR": "Isso a gente consegue.",
+  "zh_CN": "这个我们做得到。"
+ },
+ "One letter inside. \"Please stop sending things up here.\"": {
+  "de": "Ein Brief ist drin. „Bitte schickt nichts mehr hier hoch.“",
+  "es": "Dentro hay una carta. «Por favor, dejad de mandar cosas aquí arriba».",
+  "fr": "Une lettre à l'intérieur. « Merci de ne plus rien envoyer ici. »",
+  "ja": "手紙が1通。「ここに物を送るのは、もうやめてください。」",
+  "pt_BR": "Tem uma carta dentro. “Por favor, parem de mandar coisas para cá.”",
+  "zh_CN": "里面有一封信：“请别再往上面寄东西了。”"
+ },
+ "All those years in orbit, and it still pulls to the left.": {
+  "de": "All die Jahre im Orbit, und er zieht immer noch nach links.",
+  "es": "Tantos años en órbita, y todavía se va hacia la izquierda.",
+  "fr": "Toutes ces années en orbite, et il tire encore à gauche.",
+  "ja": "何年も軌道を回っていたのに、まだ左に曲がっていく。",
+  "pt_BR": "Tantos anos em órbita, e ele ainda puxa para a esquerda.",
+  "zh_CN": "在轨道上转了这么多年，推起来还是往左偏。"
+ },
+ "It'll be right one day. We're working on it.": {
+  "de": "Eines Tages stimmt es wieder. Wir arbeiten daran.",
+  "es": "Algún día tendrá razón. Estamos en ello.",
+  "fr": "Un jour, il aura raison. On y travaille.",
+  "ja": "いつか本当になるよ。いま頑張ってるところ。",
+  "pt_BR": "Um dia vai ser verdade. Estamos cuidando disso.",
+  "zh_CN": "总有一天它会说对的。我们正在努力。"
+ },
+ "Keep off the grass": {
+  "de": "Rasen nicht betreten",
+  "es": "No pisar el césped",
+  "fr": "Pelouse interdite",
+  "ja": "芝生に入らないでください",
+  "pt_BR": "Não pise na grama",
+  "zh_CN": "请勿践踏草坪"
+ },
+ "No meteor, Lumi. The first crew shot their trash into orbit. Up was easier.": {
+  "de": "Kein Meteor, Lumi. Die erste Crew hat ihren Müll in den Orbit geschossen. Nach oben war einfacher.",
+  "es": "No es un meteorito, Lumi. La primera cuadrilla lanzó su basura a la órbita. Arriba era más fácil.",
+  "fr": "Pas une météorite, Lumi. La première équipe a tiré ses déchets en orbite. Vers le haut, c'était plus simple.",
+  "ja": "流れ星ではないよ、Lumi。最初の作業班は、ゴミを軌道に打ち上げた。上のほうが楽だったんだ。",
+  "pt_BR": "Não é um meteoro, Lumi. A primeira equipe lançou o lixo em órbita. Para cima era mais fácil.",
+  "zh_CN": "那不是流星，Lumi。第一批工人把垃圾发射进了轨道。往上扔更省事。"
+ },
+ "Crack the ice": {
+  "de": "Das Eis aufbrechen",
+  "es": "Romper el hielo",
+  "fr": "Briser la glace",
+  "ja": "氷を割る",
+  "pt_BR": "Quebrar o gelo",
+  "zh_CN": "敲开冰块"
+ },
+ "give it a hat": {
+  "de": "einen Hut aufsetzen",
+  "es": "ponerle un sombrero",
+  "fr": "lui mettre un chapeau",
+  "ja": "帽子をかぶせる",
+  "pt_BR": "pôr um chapéu",
+  "zh_CN": "给它戴顶帽子"
+ },
+ "give it a scarf": {
+  "de": "einen Schal umlegen",
+  "es": "ponerle una bufanda",
+  "fr": "lui mettre une écharpe",
+  "ja": "マフラーを巻く",
+  "pt_BR": "pôr um cachecol",
+  "zh_CN": "给它围条围巾"
+ },
+ "give it a flag": {
+  "de": "eine Fahne geben",
+  "es": "darle una bandera",
+  "fr": "lui donner un drapeau",
+  "ja": "旗を持たせる",
+  "pt_BR": "dar uma bandeira",
+  "zh_CN": "给它一面旗"
+ },
+ "give it a button": {
+  "de": "einen Knopf anstecken",
+  "es": "ponerle un botón",
+  "fr": "lui mettre un bouton",
+  "ja": "ボタンをつける",
+  "pt_BR": "pôr um botão",
+  "zh_CN": "给它按上一颗纽扣"
+ },
+ "Juno: Somebody put me on a stick.": {
+  "de": "Juno: Jemand hat mich auf einen Stock gesteckt.",
+  "es": "Juno: Alguien me ha puesto en un palo.",
+  "fr": "Juno : Quelqu'un m'a mis sur un bâton.",
+  "ja": "Juno: 誰かがぼくを棒に刺した。",
+  "pt_BR": "Juno: Alguém me colocou num palito.",
+  "zh_CN": "Juno：有人把我插在了棍子上。"
+ },
+ "Juno: That one is you, Lumi. They were generous.": {
+  "de": "Juno: Der da bist du, Lumi. Sie waren großzügig.",
+  "es": "Juno: Ese eres tú, Lumi. Han sido generosos.",
+  "fr": "Juno : Celui-là, c'est toi, Lumi. Ils ont été généreux.",
+  "ja": "Juno: あれは君だよ、Lumi。ずいぶん気前がいいね。",
+  "pt_BR": "Juno: Aquele é você, Lumi. Eles foram generosos.",
+  "zh_CN": "Juno：那个是你，Lumi。它们可真大方。"
+ },
+ "Juno: I hope that one is not me.": {
+  "de": "Juno: Ich hoffe, der da bin nicht ich.",
+  "es": "Juno: Espero que ese no sea yo.",
+  "fr": "Juno : J'espère que celui-là, ce n'est pas moi.",
+  "ja": "Juno: あれがぼくじゃないといいな。",
+  "pt_BR": "Juno: Espero que aquele não seja eu.",
+  "zh_CN": "Juno：希望那个不是我。"
+ },
+ "Looking at the lights.": {
+  "de": "Ich schaue mir die Lichter an.",
+  "es": "Mirando las luces.",
+  "fr": "Je regarde les lumières.",
+  "ja": "光を眺めている。",
+  "pt_BR": "Olhando as luzes.",
+  "zh_CN": "正在看极光。"
+ },
+ "The ice is clear here, Lumi. I can see all the way down.": {
+  "de": "Hier ist das Eis klar, Lumi. Ich kann bis ganz nach unten sehen.",
+  "es": "Aquí el hielo es transparente, Lumi. Se ve hasta el fondo.",
+  "fr": "La glace est claire ici, Lumi. Je vois jusqu'au fond.",
+  "ja": "ここの氷は澄んでいるね、Lumi。底まで見える。",
+  "pt_BR": "O gelo aqui é transparente, Lumi. Dá para ver até o fundo.",
+  "zh_CN": "这里的冰很清澈，Lumi。我能一直看到底。"
+ },
+ "The lakes have open water too, Lumi. I found plans for a Skimmer. It nets what floats.": {
+  "de": "Auch die Seen haben offenes Wasser, Lumi. Ich habe Pläne für einen Skimmer gefunden. Er fischt heraus, was treibt.",
+  "es": "Los lagos también tienen agua sin helar, Lumi. He encontrado los planos de un Skimmer. Pesca con su red lo que flota.",
+  "fr": "Les lacs ont aussi de l'eau libre, Lumi. J'ai trouvé les plans d'un Skimmer. Il prend au filet ce qui flotte.",
+  "ja": "湖にも凍っていない水があるよ、Lumi。Skimmerの設計図を見つけた。浮いているものを網ですくうんだ。",
+  "pt_BR": "Os lagos também têm água sem gelo, Lumi. Achei os planos de um Skimmer. Ele pega com a rede o que boia.",
+  "zh_CN": "湖上也有没结冰的水面，Lumi。我找到了 Skimmer 的图纸。它会用网捞起漂着的东西。"
+ },
+ "First Thawed Ground": {
+  "de": "Erster aufgetauter Boden",
+  "es": "Primer suelo deshelado",
+  "fr": "Premier sol dégelé",
+  "ja": "はじめての雪どけ",
+  "pt_BR": "Primeiro chão degelado",
+  "zh_CN": "第一片解冻的土地"
+ },
+ "Everything's wet here. The trash bin first, before we slip.": {
+  "de": "Hier ist alles nass. Erst die Mülltonne, bevor wir ausrutschen.",
+  "es": "Aquí está todo mojado. Primero el contenedor, antes de que resbalemos.",
+  "fr": "Tout est mouillé ici. D'abord la poubelle, avant qu'on glisse.",
+  "ja": "ここはびしょびしょだね。滑る前に、まずゴミ箱。",
+  "pt_BR": "Está tudo molhado aqui. Primeiro a lixeira, antes que a gente escorregue.",
+  "zh_CN": "这里到处很湿。先建垃圾桶，免得滑倒。"
+ },
+ "Clear the hexes round the Spring Tank. Mind the puddles.": {
+  "de": "Räum die Hexfelder um den Quelltank. Pass auf die Pfützen auf.",
+  "es": "Limpia los hexágonos del Tanque del manantial. Cuidado con los charcos.",
+  "fr": "Nettoie les hexagones autour du Réservoir de la source. Attention aux flaques.",
+  "ja": "温泉タンクの周りのヘックスを片づけよう。水たまりに気をつけて。",
+  "pt_BR": "Limpe os hexágonos em volta do Tanque da nascente. Cuidado com as poças.",
+  "zh_CN": "清理温泉水箱周围的六角格。小心水坑。"
+ },
+ "The Spring Tank gurgles already. Come and wake it!": {
+  "de": "Der Quelltank gluckert schon. Komm, wir wecken ihn!",
+  "es": "El Tanque del manantial ya hace gluglú. ¡Ven a despertarlo!",
+  "fr": "Le Réservoir de la source gargouille déjà. Viens le réveiller !",
+  "ja": "温泉タンクがもうゴボゴボいってる。起こしに行こう！",
+  "pt_BR": "O Tanque da nascente já está gorgolejando. Venha acordá-lo!",
+  "zh_CN": "温泉水箱已经咕噜咕噜响了。来唤醒它吧！"
+ },
+ "The sledges are still loaded. We'll need a trash bin.": {
+  "de": "Die Schlitten sind noch beladen. Wir brauchen eine Mülltonne.",
+  "es": "Los trineos siguen cargados. Vamos a necesitar un contenedor.",
+  "fr": "Les traîneaux sont encore chargés. Il va nous falloir une poubelle.",
+  "ja": "そりが荷物を積んだままだ。ゴミ箱がいるね。",
+  "pt_BR": "Os trenós ainda estão carregados. Vamos precisar de uma lixeira.",
+  "zh_CN": "雪橇上还装着货。我们得有个垃圾桶。"
+ },
+ "Clear the hexes round the Drill Derrick. It wants room to swing.": {
+  "de": "Räum die Hexfelder um den Bohrturm. Er braucht Platz zum Schwenken.",
+  "es": "Limpia los hexágonos de la Torre de perforación. Necesita sitio para girar.",
+  "fr": "Nettoie les hexagones autour de la Tour de forage. Il lui faut de la place pour tourner.",
+  "ja": "掘削やぐらの周りのヘックスを片づけよう。回る場所がほしいんだって。",
+  "pt_BR": "Limpe os hexágonos em volta da Torre de perfuração. Ela quer espaço para girar.",
+  "zh_CN": "清理钻井架周围的六角格。它需要地方转动。"
+ },
+ "The Drill Derrick can lift again. Do you want to wake it?": {
+  "de": "Der Bohrturm kann wieder heben. Willst du ihn wecken?",
+  "es": "La Torre de perforación ya puede levantar peso. ¿La despiertas tú?",
+  "fr": "La Tour de forage peut de nouveau soulever. Tu veux la réveiller ?",
+  "ja": "掘削やぐらがまた持ち上げられるよ。起こしてみる？",
+  "pt_BR": "A Torre de perfuração já pode erguer de novo. Quer acordá-la?",
+  "zh_CN": "钻井架又能吊东西了。你来唤醒它好吗？"
+ },
+ "Fishing huts! Let's put the trash bin down, off the ice.": {
+  "de": "Fischerhütten! Stellen wir die Mülltonne lieber neben das Eis.",
+  "es": "¡Cabañas de pesca! Pongamos el contenedor fuera del hielo.",
+  "fr": "Des cabanes de pêche ! Posons la poubelle à côté de la glace.",
+  "ja": "釣り小屋だ！ゴミ箱は氷の外に置こう。",
+  "pt_BR": "Cabanas de pesca! Vamos pôr a lixeira fora do gelo.",
+  "zh_CN": "钓鱼小屋！我们把垃圾桶放在冰面外边吧。"
+ },
+ "Clear the hexes round the Lantern Tower. It wants to be seen.": {
+  "de": "Räum die Hexfelder um den Laternenturm. Er will gesehen werden.",
+  "es": "Limpia los hexágonos de la Torre de los faroles. Quiere que la vean.",
+  "fr": "Nettoie les hexagones autour de la Tour des lanternes. Elle veut qu'on la voie.",
+  "ja": "ランタン塔の周りのヘックスを片づけよう。見てほしいんだって。",
+  "pt_BR": "Limpe os hexágonos em volta da Torre das lanternas. Ela quer ser vista.",
+  "zh_CN": "清理灯笼塔周围的六角格。它想让大家看见。"
+ },
+ "Let's light the Lantern Tower. Somebody always did.": {
+  "de": "Zünden wir den Laternenturm an. Irgendwer hat es immer getan.",
+  "es": "Encendamos la Torre de los faroles. Siempre lo hacía alguien.",
+  "fr": "Allumons la Tour des lanternes. Il y avait toujours quelqu'un pour le faire.",
+  "ja": "ランタン塔に灯りをともそう。いつも誰かがそうしていたんだ。",
+  "pt_BR": "Vamos acender a Torre das lanternas. Alguém sempre acendia.",
+  "zh_CN": "点亮灯笼塔吧。以前总有人这么做。"
+ },
+ "All the pipes end here. So does our trash. Bin first!": {
+  "de": "Hier enden alle Rohre. Und unser Müll. Erst die Tonne!",
+  "es": "Aquí acaban todas las tuberías. Y nuestra basura. ¡Primero el contenedor!",
+  "fr": "Tous les tuyaux finissent ici. Nos déchets aussi. D'abord la poubelle !",
+  "ja": "配管はみんなここで終わり。ゴミもここまで。まずゴミ箱！",
+  "pt_BR": "Todos os canos terminam aqui. O nosso lixo também. Primeiro a lixeira!",
+  "zh_CN": "所有管道都通到这里。我们的垃圾也到此为止。先建垃圾桶！"
+ },
+ "Clear the hexes round the Melt Stack. It's going to get warm.": {
+  "de": "Räum die Hexfelder um den Schmelzschlot. Gleich wird es warm.",
+  "es": "Limpia los hexágonos de la Chimenea de deshielo. Va a hacer calor.",
+  "fr": "Nettoie les hexagones autour de la Cheminée de fonte. Il va faire chaud.",
+  "ja": "融氷炉の煙突の周りのヘックスを片づけよう。暖かくなるよ。",
+  "pt_BR": "Limpe os hexágonos em volta da Chaminé do degelo. Vai ficar quentinho.",
+  "zh_CN": "清理融冰炉烟囱周围的六角格。马上就暖和了。"
+ },
+ "The Melt Stack is ready. I'm not cold, I just like warm.": {
+  "de": "Der Schmelzschlot ist bereit. Mir ist nicht kalt, ich mag es nur warm.",
+  "es": "La Chimenea de deshielo está lista. No tengo frío, es que me gusta el calor.",
+  "fr": "La Cheminée de fonte est prête. Je n'ai pas froid, j'aime juste la chaleur.",
+  "ja": "融氷炉の煙突は準備できたよ。寒くはないけど、暖かいのが好きなんだ。",
+  "pt_BR": "A Chaminé do degelo está pronta. Não estou com frio, só gosto de calor.",
+  "zh_CN": "融冰炉烟囱准备好了。我不冷，只是喜欢暖和。"
+ },
+ "It's a very deep hole. Let's build the trash bin away from it.": {
+  "de": "Das ist ein sehr tiefes Loch. Bauen wir die Mülltonne weit weg davon.",
+  "es": "Es un agujero muy hondo. Pongamos el contenedor lejos de él.",
+  "fr": "C'est un trou très profond. Mettons la poubelle loin du bord.",
+  "ja": "とても深い穴だね。ゴミ箱は離れたところに建てよう。",
+  "pt_BR": "É um buraco bem fundo. Vamos pôr a lixeira longe dele.",
+  "zh_CN": "这个洞很深。我们把垃圾桶建得离它远一点。"
+ },
+ "Clear the hexes round the Headframe. Nothing goes down the hole, please.": {
+  "de": "Räum die Hexfelder um das Fördergerüst. Bitte nichts ins Loch werfen.",
+  "es": "Limpia los hexágonos del Castillete. Que no caiga nada por el agujero, por favor.",
+  "fr": "Nettoie les hexagones autour du Chevalement. Rien dans le trou, s'il te plaît.",
+  "ja": "巻き上げやぐらの周りのヘックスを片づけよう。穴には何も落とさないでね。",
+  "pt_BR": "Limpe os hexágonos em volta da Torre de extração. Nada no buraco, por favor.",
+  "zh_CN": "清理提升井架周围的六角格。请别往洞里掉东西。"
+ },
+ "The Headframe is ready to wake. I'll stay up here.": {
+  "de": "Das Fördergerüst kann geweckt werden. Ich bleibe hier oben.",
+  "es": "El Castillete está listo para despertar. Yo me quedo aquí arriba.",
+  "fr": "Le Chevalement est prêt à se réveiller. Moi, je reste en haut.",
+  "ja": "巻き上げやぐらを起こせるよ。ぼくは上で待ってる。",
+  "pt_BR": "A Torre de extração está pronta para acordar. Eu fico aqui em cima.",
+  "zh_CN": "提升井架可以唤醒了。我就待在上面。"
+ },
+ "Glass everywhere, and most of it whole! The trash bin first.": {
+  "de": "Überall Glas, und das meiste noch heil! Erst die Mülltonne.",
+  "es": "Cristal por todas partes, ¡y casi todo entero! Primero el contenedor.",
+  "fr": "Du verre partout, et presque tout est entier ! D'abord la poubelle.",
+  "ja": "ガラスだらけ、しかもほとんど割れてない！まずゴミ箱だね。",
+  "pt_BR": "Vidro por todo lado, e quase tudo inteiro! Primeiro a lixeira.",
+  "zh_CN": "到处是玻璃，大多还是完整的！先建垃圾桶。"
+ },
+ "Clear the hexes round the Ridge Tank. The domes want their water.": {
+  "de": "Räum die Hexfelder um den Kammtank. Die Kuppeln wollen ihr Wasser.",
+  "es": "Limpia los hexágonos del Tanque de la loma. Las cúpulas quieren su agua.",
+  "fr": "Nettoie les hexagones autour du Réservoir de la crête. Les dômes veulent leur eau.",
+  "ja": "尾根のタンクの周りのヘックスを片づけよう。温室が水を待ってる。",
+  "pt_BR": "Limpe os hexágonos em volta do Tanque da serra. As cúpulas querem água.",
+  "zh_CN": "清理山脊水箱周围的六角格。温室穹顶等着用水呢。"
+ },
+ "The Ridge Tank can fill the domes again. Shall we?": {
+  "de": "Der Kammtank kann die Kuppeln wieder versorgen. Wollen wir?",
+  "es": "El Tanque de la loma ya puede llenar las cúpulas. ¿Vamos?",
+  "fr": "Le Réservoir de la crête peut de nouveau alimenter les dômes. On y va ?",
+  "ja": "尾根のタンクで、また温室に水を送れるよ。やろうか？",
+  "pt_BR": "O Tanque da serra já pode abastecer as cúpulas. Vamos?",
+  "zh_CN": "山脊水箱又能给穹顶供水了。开始吧？"
+ },
+ "So many snowcats, and no bin. Let's fix that.": {
+  "de": "So viele Schneeraupen und keine Mülltonne. Das ändern wir.",
+  "es": "Tantas orugas de nieve y ningún contenedor. Vamos a arreglarlo.",
+  "fr": "Tant de chenillettes, et pas de poubelle. On va arranger ça.",
+  "ja": "雪上車はこんなにあるのに、ゴミ箱がない。なんとかしよう。",
+  "pt_BR": "Tantos tratores de neve e nenhuma lixeira. Vamos resolver isso.",
+  "zh_CN": "这么多雪地车，却没有垃圾桶。我们来解决。"
+ },
+ "Clear the hexes round the Last Snowcat. It would like to see out.": {
+  "de": "Räum die Hexfelder um die Letzte Schneeraupe. Sie würde gern hinaussehen.",
+  "es": "Limpia los hexágonos de la Última oruga de nieve. Le gustaría ver algo.",
+  "fr": "Nettoie les hexagones autour de la Dernière chenillette. Elle aimerait voir dehors.",
+  "ja": "最後の雪上車の周りのヘックスを片づけよう。外が見たいんだって。",
+  "pt_BR": "Limpe os hexágonos em volta do Último trator de neve. Ele quer ver lá fora.",
+  "zh_CN": "清理最后的雪地车周围的六角格。它想看看外面。"
+ },
+ "The Last Snowcat has waited long enough. Wake it!": {
+  "de": "Die Letzte Schneeraupe hat lange genug gewartet. Weck sie!",
+  "es": "La Última oruga de nieve ya ha esperado bastante. ¡Despiértala!",
+  "fr": "La Dernière chenillette a assez attendu. Réveille-la !",
+  "ja": "最後の雪上車は、もう十分待ったよ。起こしてあげて！",
+  "pt_BR": "O Último trator de neve já esperou bastante. Acorde ele!",
+  "zh_CN": "最后的雪地车等得够久了。唤醒它吧！"
+ },
+ "I can hear every other base from up here. Bin first, then we listen.": {
+  "de": "Von hier oben höre ich alle anderen Stützpunkte. Erst die Tonne, dann lauschen wir.",
+  "es": "Desde aquí oigo todas las demás bases. Primero el contenedor, luego escuchamos.",
+  "fr": "D'ici, j'entends toutes les autres bases. D'abord la poubelle, ensuite on écoute.",
+  "ja": "ここからは、ほかの拠点の声が全部聞こえる。まずゴミ箱、それから聞こう。",
+  "pt_BR": "Daqui de cima ouço todas as outras bases. Primeiro a lixeira, depois a gente escuta.",
+  "zh_CN": "在这上面能听到其他所有基地。先建垃圾桶，再慢慢听。"
+ },
+ "Clear the hexes round the Relay Mast. I want to hear more.": {
+  "de": "Räum die Hexfelder um den Funkmast. Ich will mehr hören.",
+  "es": "Limpia los hexágonos del Mástil repetidor. Quiero oír más.",
+  "fr": "Nettoie les hexagones autour du Mât relais. Je veux en entendre plus.",
+  "ja": "中継マストの周りのヘックスを片づけよう。もっと聞きたいな。",
+  "pt_BR": "Limpe os hexágonos em volta do Mastro retransmissor. Quero ouvir mais.",
+  "zh_CN": "清理中继桅杆周围的六角格。我想听到更多。"
+ },
+ "The Relay Mast is ready. Say something nice when it wakes.": {
+  "de": "Der Funkmast ist bereit. Sag etwas Nettes, wenn er aufwacht.",
+  "es": "El Mástil repetidor está listo. Dile algo bonito cuando despierte.",
+  "fr": "Le Mât relais est prêt. Dis quelque chose de gentil à son réveil.",
+  "ja": "中継マストは準備できたよ。起きたら、やさしい言葉をかけてね。",
+  "pt_BR": "O Mastro retransmissor está pronto. Diga algo gentil quando ele acordar.",
+  "zh_CN": "中继桅杆准备好了。它醒来时，说句好听的吧。"
+ },
+ "It's colder inside the Cold Store than out here. Trash bin first.": {
+  "de": "Im Kühlhaus ist es kälter als hier draußen. Erst die Mülltonne.",
+  "es": "En la Cámara Fría hace más frío que aquí fuera. Primero el contenedor.",
+  "fr": "Il fait plus froid dans la Chambre Froide que dehors. D'abord la poubelle.",
+  "ja": "冷蔵倉庫の中は、外より寒いよ。まずゴミ箱。",
+  "pt_BR": "Dentro da Câmara Fria é mais frio do que aqui fora. Primeiro a lixeira.",
+  "zh_CN": "冷库里面比外面还冷。先建垃圾桶。"
+ },
+ "Clear the hexes round the Store Stack. Somebody labelled everything.": {
+  "de": "Räum die Hexfelder um den Lagerschlot. Hier hat jemand alles beschriftet.",
+  "es": "Limpia los hexágonos de la Chimenea del almacén. Alguien le puso etiqueta a todo.",
+  "fr": "Nettoie les hexagones autour de la Cheminée de l'entrepôt. Quelqu'un a tout étiqueté.",
+  "ja": "倉庫の煙突の周りのヘックスを片づけよう。何にでもラベルが貼ってあるね。",
+  "pt_BR": "Limpe os hexágonos em volta da Chaminé do depósito. Alguém etiquetou tudo.",
+  "zh_CN": "清理仓库烟囱周围的六角格。有人给每样东西都贴了标签。"
+ },
+ "The Store Stack is ready. It keeps things cold. On this moon.": {
+  "de": "Der Lagerschlot ist bereit. Er hält Sachen kalt. Auf diesem Mond.",
+  "es": "La Chimenea del almacén está lista. Mantiene las cosas frías. En esta luna.",
+  "fr": "La Cheminée de l'entrepôt est prête. Elle garde les choses au froid. Sur cette lune.",
+  "ja": "倉庫の煙突は準備できたよ。ものを冷やすためのもの。この月で。",
+  "pt_BR": "A Chaminé do depósito está pronta. Ela mantém as coisas frias. Nesta lua.",
+  "zh_CN": "仓库烟囱准备好了。它是用来保冷的。在这颗卫星上。"
+ },
+ "The menu says soup. Let's start with the trash bin.": {
+  "de": "Auf der Karte steht Suppe. Fangen wir mit der Mülltonne an.",
+  "es": "En el menú pone sopa. Empecemos por el contenedor.",
+  "fr": "Au menu : de la soupe. Commençons par la poubelle.",
+  "ja": "メニューはスープだって。まずはゴミ箱から。",
+  "pt_BR": "No cardápio tem sopa. Vamos começar pela lixeira.",
+  "zh_CN": "菜单上写着汤。我们先从垃圾桶开始。"
+ },
+ "Clear the hexes round the Hall Tank. People ate here, so it's a mess.": {
+  "de": "Räum die Hexfelder um den Kantinentank. Hier wurde gegessen, das sieht man.",
+  "es": "Limpia los hexágonos del Tanque del comedor. Aquí comía gente, y se nota.",
+  "fr": "Nettoie les hexagones autour du Réservoir du réfectoire. On mangeait ici, et ça se voit.",
+  "ja": "食堂のタンクの周りのヘックスを片づけよう。みんなが食べた場所だから、散らかってるね。",
+  "pt_BR": "Limpe os hexágonos em volta do Tanque do refeitório. Comiam aqui, dá para notar.",
+  "zh_CN": "清理食堂水箱周围的六角格。大家在这儿吃过饭，所以很乱。"
+ },
+ "Hot water for the kitchen! Let's wake the Hall Tank.": {
+  "de": "Heißes Wasser für die Küche! Wecken wir den Kantinentank.",
+  "es": "¡Agua caliente para la cocina! Despertemos el Tanque del comedor.",
+  "fr": "De l'eau chaude pour la cuisine ! Réveillons le Réservoir du réfectoire.",
+  "ja": "台所にお湯を！食堂のタンクを起こそう。",
+  "pt_BR": "Água quente para a cozinha! Vamos acordar o Tanque do refeitório.",
+  "zh_CN": "厨房要有热水了！唤醒食堂水箱吧。"
+ },
+ "Halfway to somewhere. Good place for a trash bin.": {
+  "de": "Auf halbem Weg nach irgendwo. Ein guter Platz für eine Mülltonne.",
+  "es": "A medio camino de alguna parte. Buen sitio para un contenedor.",
+  "fr": "À mi-chemin de quelque part. Bon endroit pour une poubelle.",
+  "ja": "どこかへ行く途中の、ちょうど真ん中。ゴミ箱にいい場所だね。",
+  "pt_BR": "No meio do caminho para algum lugar. Bom lugar para uma lixeira.",
+  "zh_CN": "去某个地方的半路上。正适合放个垃圾桶。"
+ },
+ "Clear the hexes round the Road Snowcat. It's parked very neatly.": {
+  "de": "Räum die Hexfelder um die Straßenraupe. Sie ist sehr ordentlich geparkt.",
+  "es": "Limpia los hexágonos de la Oruga del camino. Está muy bien aparcada.",
+  "fr": "Nettoie les hexagones autour de la Chenillette de la route. Elle est très bien garée.",
+  "ja": "街道の雪上車の周りのヘックスを片づけよう。きちんと停めてあるね。",
+  "pt_BR": "Limpe os hexágonos em volta do Trator de neve da estrada. Ele está muito bem estacionado.",
+  "zh_CN": "清理公路雪地车周围的六角格。它停得可真整齐。"
+ },
+ "The Road Snowcat is ready. It knows the way better than I do.": {
+  "de": "Die Straßenraupe ist bereit. Sie kennt den Weg besser als ich.",
+  "es": "La Oruga del camino está lista. Conoce el camino mejor que yo.",
+  "fr": "La Chenillette de la route est prête. Elle connaît le chemin mieux que moi.",
+  "ja": "街道の雪上車は準備できたよ。道はぼくより詳しいんだ。",
+  "pt_BR": "O Trator de neve da estrada está pronto. Ele conhece o caminho melhor do que eu.",
+  "zh_CN": "公路雪地车准备好了。它比我更认得路。"
+ },
+ "Another shaft. They really liked holes. Trash bin first.": {
+  "de": "Noch ein Schacht. Löcher mochten sie wirklich. Erst die Mülltonne.",
+  "es": "Otro pozo. Sí que les gustaban los agujeros. Primero el contenedor.",
+  "fr": "Encore un puits. Ils aimaient vraiment les trous. D'abord la poubelle.",
+  "ja": "また縦穴だ。穴がほんとに好きだったんだね。まずゴミ箱。",
+  "pt_BR": "Outro poço. Eles gostavam mesmo de buracos. Primeiro a lixeira.",
+  "zh_CN": "又是一个竖井。他们可真喜欢挖洞。先建垃圾桶。"
+ },
+ "Clear the hexes round the North Headframe. The wall has chalk on it.": {
+  "de": "Räum die Hexfelder um das Nordfördergerüst. An der Wand steht etwas in Kreide.",
+  "es": "Limpia los hexágonos del Castillete norte. Hay tiza en la pared.",
+  "fr": "Nettoie les hexagones autour du Chevalement nord. Il y a de la craie sur le mur.",
+  "ja": "北の巻き上げやぐらの周りのヘックスを片づけよう。壁にチョークの跡があるよ。",
+  "pt_BR": "Limpe os hexágonos em volta da Torre de extração norte. Tem giz na parede.",
+  "zh_CN": "清理北部井架周围的六角格。墙上有粉笔字。"
+ },
+ "The North Headframe is ready. That's the last of the holes, I hope.": {
+  "de": "Das Nordfördergerüst ist bereit. Hoffentlich war das das letzte Loch.",
+  "es": "El Castillete norte está listo. Espero que sea el último agujero.",
+  "fr": "Le Chevalement nord est prêt. C'est le dernier trou, j'espère.",
+  "ja": "北の巻き上げやぐらは準備できたよ。穴はこれで最後だといいな。",
+  "pt_BR": "A Torre de extração norte está pronta. Espero que seja o último buraco.",
+  "zh_CN": "北部井架准备好了。希望这是最后一个洞。"
+ },
+ "A ferry, stuck in the ice. We'll do the trash bin, then the rest.": {
+  "de": "Eine Fähre, im Eis festgefroren. Erst die Mülltonne, dann der Rest.",
+  "es": "Un transbordador atrapado en el hielo. Primero el contenedor, luego lo demás.",
+  "fr": "Un bac, coincé dans la glace. D'abord la poubelle, puis le reste.",
+  "ja": "渡し船が氷に閉じこめられてる。まずゴミ箱、それから残りだね。",
+  "pt_BR": "Uma balsa presa no gelo. Primeiro a lixeira, depois o resto.",
+  "zh_CN": "一艘渡船冻在了冰里。先建垃圾桶，再做别的。"
+ },
+ "Clear the hexes round the Ferry Lantern. The ferry will want to see it.": {
+  "de": "Räum die Hexfelder um die Fährlaterne. Die Fähre will sie sehen können.",
+  "es": "Limpia los hexágonos del Farol del transbordador. El barco querrá verlo.",
+  "fr": "Nettoie les hexagones autour de la Lanterne du bac. Le bac voudra la voir.",
+  "ja": "渡し場のランタンの周りのヘックスを片づけよう。船から見えるようにね。",
+  "pt_BR": "Limpe os hexágonos em volta da Lanterna da balsa. A balsa vai querer vê-la.",
+  "zh_CN": "清理渡口提灯周围的六角格。渡船会想看见它的。"
+ },
+ "Let's light the Ferry Lantern. The ferry's only a little late.": {
+  "de": "Zünden wir die Fährlaterne an. Die Fähre ist nur ein bisschen spät dran.",
+  "es": "Encendamos el Farol del transbordador. El barco solo llega un poco tarde.",
+  "fr": "Allumons la Lanterne du bac. Le bac n'a qu'un peu de retard.",
+  "ja": "渡し場のランタンをともそう。船はちょっと遅れてるだけだよ。",
+  "pt_BR": "Vamos acender a Lanterna da balsa. A balsa só está um pouco atrasada.",
+  "zh_CN": "点亮渡口提灯吧。渡船只是晚了一点点。"
+ },
+ "I can tell you today's weather: cold. Trash bin first.": {
+  "de": "Das Wetter für heute: kalt. Erst die Mülltonne.",
+  "es": "El tiempo de hoy: frío. Primero el contenedor.",
+  "fr": "La météo du jour : froid. D'abord la poubelle.",
+  "ja": "今日の天気ならわかるよ。寒い。まずゴミ箱。",
+  "pt_BR": "A previsão de hoje eu já sei: frio. Primeiro a lixeira.",
+  "zh_CN": "今天的天气我知道：冷。先建垃圾桶。"
+ },
+ "Clear the hexes round the Weather Mast. The wind helps a bit.": {
+  "de": "Räum die Hexfelder um den Wettermast. Der Wind hilft ein bisschen.",
+  "es": "Limpia los hexágonos del Mástil meteorológico. El viento ayuda un poco.",
+  "fr": "Nettoie les hexagones autour du Mât météo. Le vent aide un peu.",
+  "ja": "気象観測マストの周りのヘックスを片づけよう。風も少し手伝ってくれるよ。",
+  "pt_BR": "Limpe os hexágonos em volta do Mastro meteorológico. O vento ajuda um pouco.",
+  "zh_CN": "清理气象桅杆周围的六角格。风也会帮点忙。"
+ },
+ "The Weather Mast is ready. I think it will say cold.": {
+  "de": "Der Wettermast ist bereit. Ich glaube, er wird kalt sagen.",
+  "es": "El Mástil meteorológico está listo. Creo que dirá que hace frío.",
+  "fr": "Le Mât météo est prêt. Je pense qu'il va dire : froid.",
+  "ja": "気象観測マストは準備できたよ。たぶん「寒い」って言うね。",
+  "pt_BR": "O Mastro meteorológico está pronto. Acho que ele vai dizer: frio.",
+  "zh_CN": "气象桅杆准备好了。我猜它会说：冷。"
+ },
+ "The pipe turns left here. We don't. Trash bin first.": {
+  "de": "Hier biegt das Rohr nach links ab. Wir nicht. Erst die Mülltonne.",
+  "es": "Aquí la tubería gira a la izquierda. Nosotros no. Primero el contenedor.",
+  "fr": "Ici, le tuyau tourne à gauche. Pas nous. D'abord la poubelle.",
+  "ja": "配管はここで左に曲がる。ぼくたちは曲がらない。まずゴミ箱。",
+  "pt_BR": "Aqui o cano vira à esquerda. Nós não. Primeiro a lixeira.",
+  "zh_CN": "管道在这里左转。我们不转。先建垃圾桶。"
+ },
+ "Clear the hexes round the Pipe Derrick. Don't trip on the bend.": {
+  "de": "Räum die Hexfelder um den Rohrbohrturm. Stolper nicht über den Knick.",
+  "es": "Limpia los hexágonos de la Torre de tuberías. No tropieces con el codo.",
+  "fr": "Nettoie les hexagones autour du Derrick des conduites. Ne trébuche pas sur le coude.",
+  "ja": "配管やぐらの周りのヘックスを片づけよう。曲がり角でつまずかないでね。",
+  "pt_BR": "Limpe os hexágonos em volta da Torre da tubulação. Não tropece na curva.",
+  "zh_CN": "清理管道井架周围的六角格。别被弯管绊倒。"
+ },
+ "The Pipe Derrick is ready to wake. Straight ahead, then stop.": {
+  "de": "Der Rohrbohrturm kann geweckt werden. Geradeaus, dann anhalten.",
+  "es": "La Torre de tuberías está lista para despertar. Todo recto y para.",
+  "fr": "Le Derrick des conduites est prêt à se réveiller. Tout droit, puis stop.",
+  "ja": "配管やぐらを起こせるよ。まっすぐ行って、止まって。",
+  "pt_BR": "A Torre da tubulação está pronta para acordar. Siga reto e pare.",
+  "zh_CN": "管道井架可以唤醒了。直走，然后停下。"
+ },
+ "To the hut, and whoever finds it": {
+  "de": "An die Hütte und alle, die sie finden",
+  "es": "Para la cabaña y para quien la encuentre",
+  "fr": "À la cabane, et à qui la trouvera",
+  "ja": "小屋と、見つけてくれた人へ",
+  "pt_BR": "Para a cabana e para quem a encontrar",
+  "zh_CN": "致小屋，以及找到它的人"
+ },
+ "Hello, hut. This comes from the shuttle.\n\nWe shared you for ten years, twelve hours each, and never once met awake. Then the last ship came a day before the party, and we all sat on one bench. Everybody forgot the presents.\n\nNobody slept. We sang the song with both verses. It turns out we were friends already.\n\nKeep what you like, and please water the cactus. Only once. We checked.\n\nThe day shift and the night shift\n\nP.S. The spoon is ours.\nP.P.S. It is not.": {
+  "de": "Hallo, Hütte. Dieser Brief kommt aus dem Shuttle.\n\nWir haben dich zehn Jahre lang geteilt, jeder zwölf Stunden, und uns kein einziges Mal wach getroffen. Dann kam das letzte Schiff einen Tag vor der Feier, und wir saßen alle auf einer Bank. Die Geschenke hat jeder vergessen.\n\nGeschlafen hat niemand. Wir haben das Lied mit beiden Strophen gesungen. Wie sich zeigte, waren wir längst Freunde.\n\nBehalte, was dir gefällt, und gieß bitte den Kaktus. Nur einmal. Wir haben nachgefragt.\n\nDie Tagschicht und die Nachtschicht\n\nP.S. Der Löffel gehört uns.\nP.P.S. Tut er nicht.",
+  "es": "Hola, cabaña. Te escribimos desde la lanzadera.\n\nTe compartimos diez años, doce horas cada turno, y nunca nos vimos despiertos. Luego la última nave llegó un día antes de la fiesta y nos sentamos todos en un mismo banco. A todos se nos olvidaron los regalos.\n\nNadie durmió. Cantamos la canción con las dos estrofas. Resulta que ya éramos amigos.\n\nQuédate con lo que te guste y riega el cactus, por favor. Solo una vez. Lo hemos preguntado.\n\nEl turno de día y el turno de noche\n\nP. D.: La cuchara es nuestra.\nP. P. D.: No lo es.",
+  "fr": "Bonjour, cabane. Cette lettre vient de la navette.\n\nOn t'a partagée pendant dix ans, douze heures chacun, sans jamais se croiser éveillés. Puis le dernier vaisseau est arrivé un jour avant la fête, et on s'est tous retrouvés sur le même banc. Tout le monde avait oublié les cadeaux.\n\nPersonne n'a dormi. On a chanté la chanson avec les deux couplets. En fait, on était déjà amis.\n\nGarde ce qui te plaît, et arrose le cactus, s'il te plaît. Une seule fois. On a vérifié.\n\nL'équipe de jour et l'équipe de nuit\n\nP.-S. La cuillère est à nous.\nP.-P.-S. Non.",
+  "ja": "小屋へ。シャトルの中から書いています。\n\n私たちは10年間、12時間ずつあなたを分けあって使い、起きている相手には一度も会いませんでした。ところがパーティーの前の日に最後の船が来て、みんなで1つのベンチに座ったのです。プレゼントは全員が忘れてきました。\n\n誰も眠りませんでした。あの歌を1番も2番も歌いました。私たちは、とっくに友だちだったようです。\n\n気に入ったものは持っていてください。それから、サボテンに水をお願いします。1回だけ。確認しました。\n\n日勤と夜勤より\n\n追伸 スプーンは私たちのです。\n追追伸 ちがいます。",
+  "pt_BR": "Olá, cabana. Esta carta vem da nave.\n\nDividimos você por dez anos, doze horas para cada turno, e nunca nos encontramos acordados. Aí a última nave chegou um dia antes da festa, e sentamos todos no mesmo banco. Todo mundo esqueceu os presentes.\n\nNinguém dormiu. Cantamos a música com as duas estrofes. No fim, já éramos amigos.\n\nFique com o que quiser e, por favor, regue o cacto. Só uma vez. Nós conferimos.\n\nO turno do dia e o turno da noite\n\nP.S. A colher é nossa.\nP.P.S. Não é.",
+  "zh_CN": "你好，小屋。这封信是在穿梭机上写的。\n\n我们共用了你十年，每班十二个小时，却从没在醒着的时候见过面。后来，最后一班飞船在派对前一天到了，我们全都坐在了同一条长椅上。礼物大家都忘了带。\n\n谁也没睡。我们把那首歌的两段都唱了。原来我们早就是朋友了。\n\n喜欢的东西就留着吧，另外请给仙人掌浇浇水。只浇一次。我们核对过了。\n\n白班和夜班\n\n又及：勺子是我们的。\n再及：不是。"
+ },
+ "Both shifts' things are safe now, all on one shelf.": {
+  "de": "Die Sachen beider Schichten sind in Sicherheit, alle auf einem Regal.",
+  "es": "Las cosas de los dos turnos ya están a salvo, todas en un mismo estante.",
+  "fr": "Les affaires des deux équipes sont en sécurité, toutes sur la même étagère.",
+  "ja": "日勤と夜勤のものは、みんな1つの棚に無事そろった。",
+  "pt_BR": "As coisas dos dois turnos estão a salvo, todas na mesma prateleira.",
+  "zh_CN": "两个班的东西都安全了，全放在同一个架子上。"
+ },
+ "Frozen Spoon": {
+  "de": "Gefrorener Löffel",
+  "es": "Cuchara congelada",
+  "fr": "Cuillère gelée",
+  "ja": "凍ったスプーン",
+  "pt_BR": "Colher congelada",
+  "zh_CN": "冻住的勺子"
+ },
+ "Two shifts shared one hut and never met. The night shift began it, with the day shift's best spoon.": {
+  "de": "Zwei Schichten teilten eine Hütte und trafen sich nie. Die Nachtschicht fing an, mit dem besten Löffel der Tagschicht.",
+  "es": "Dos turnos compartían cabaña y nunca se vieron. Empezó el de noche, con la mejor cuchara del de día.",
+  "fr": "Deux équipes partageaient une cabane sans jamais se voir. Celle de nuit a commencé, avec la meilleure cuillère de l'autre.",
+  "ja": "日勤と夜勤は同じ小屋を使い、一度も会わなかった。始めたのは夜勤。日勤のいちばんいいスプーンで。",
+  "pt_BR": "Dois turnos dividiam uma cabana e nunca se viam. O da noite começou, com a melhor colher do turno do dia.",
+  "zh_CN": "两个班共用一间小屋，却从没见过面。先动手的是夜班，用的是白班最好的勺子。"
+ },
+ "Something shiny in a lump of ice. The crew wants a second opinion.": {
+  "de": "Etwas Glänzendes in einem Klumpen Eis. Die Crew hätte gern eine zweite Meinung.",
+  "es": "Algo brillante en un trozo de hielo. La cuadrilla quiere una segunda opinión.",
+  "fr": "Quelque chose de brillant dans un bloc de glace. L'équipe voudrait un deuxième avis.",
+  "ja": "氷のかたまりの中に光るもの。作業班が意見を聞きたいって。",
+  "pt_BR": "Algo brilhante num pedaço de gelo. A equipe quer uma segunda opinião.",
+  "zh_CN": "冰块里有个闪亮的东西。机器人们想听听你的意见。"
+ },
+ "Left Boot": {
+  "de": "Linker Stiefel",
+  "es": "Bota izquierda",
+  "fr": "Botte gauche",
+  "ja": "左の長靴",
+  "pt_BR": "Bota esquerda",
+  "zh_CN": "左脚靴子"
+ },
+ "The day shift's answer. The label points left, in case the night shift wasn't sure which one it was.": {
+  "de": "Die Antwort der Tagschicht. Das Schild zeigt nach links, falls die Nachtschicht nicht wusste, welcher es ist.",
+  "es": "La respuesta del turno de día. El cartel señala a la izquierda, por si el de noche no sabía cuál era.",
+  "fr": "La réponse de l'équipe de jour. L'étiquette pointe à gauche, au cas où l'équipe de nuit aurait un doute.",
+  "ja": "日勤の返事。どっちの足か夜勤が迷わないように、札が左を指している。",
+  "pt_BR": "A resposta do turno do dia. A etiqueta aponta para a esquerda, caso o da noite não soubesse qual era.",
+  "zh_CN": "白班的回应。标签指着左边，免得夜班弄不清是哪一只。"
+ },
+ "One boot. It isn't going anywhere, the crew says.": {
+  "de": "Ein Stiefel. Er geht nirgendwohin, sagt die Crew.",
+  "es": "Una bota. La cuadrilla dice que no se va a ninguna parte.",
+  "fr": "Une botte. Elle n'ira nulle part, dit l'équipe.",
+  "ja": "長靴が片方。どこにも行きそうにない、と作業班。",
+  "pt_BR": "Uma bota. A equipe diz que ela não vai a lugar nenhum.",
+  "zh_CN": "一只靴子。机器人们说，它哪儿也去不了。"
+ },
+ "Complaint Form": {
+  "de": "Beschwerdeformular",
+  "es": "Hoja de quejas",
+  "fr": "Formulaire de plainte",
+  "ja": "苦情届",
+  "pt_BR": "Formulário de queixa",
+  "zh_CN": "投诉单"
+ },
+ "The night shift reports one boot, nailed down. Turned down by the day shift. Reason given: good nails.": {
+  "de": "Die Nachtschicht meldet: ein Stiefel, festgenagelt. Von der Tagschicht abgelehnt. Begründung: gute Nägel.",
+  "es": "El turno de noche denuncia una bota clavada. Rechazado por el de día. Motivo: buenos clavos.",
+  "fr": "L'équipe de nuit signale une botte clouée. Refusé par l'équipe de jour. Motif : bons clous.",
+  "ja": "夜勤より、長靴がくぎで打ちつけられた件。日勤が却下。理由は「いいくぎだから」。",
+  "pt_BR": "O turno da noite relata uma bota pregada. Negado pelo turno do dia. Motivo: pregos bons.",
+  "zh_CN": "夜班报告：一只靴子被钉住了。白班驳回。理由：钉子不错。"
+ },
+ "Paperwork. Somebody was very upset, and very neat about it.": {
+  "de": "Papierkram. Jemand war sehr verärgert und dabei sehr ordentlich.",
+  "es": "Papeleo. Alguien estaba muy enfadado y lo escribió con muy buena letra.",
+  "fr": "De la paperasse. Quelqu'un était très fâché, et très soigneux.",
+  "ja": "書類だ。とても怒っていて、とても字がきれいな人のもの。",
+  "pt_BR": "Papelada. Alguém estava muito bravo, e foi muito caprichoso.",
+  "zh_CN": "一份文件。有人非常生气，字却写得非常工整。"
+ },
+ "Locked Kettle": {
+  "de": "Abgesperrter Kessel",
+  "es": "Tetera encadenada",
+  "fr": "Bouilloire enchaînée",
+  "ja": "鎖つきのやかん",
+  "pt_BR": "Chaleira trancada",
+  "zh_CN": "上锁的水壶"
+ },
+ "The night shift locked up the kettle at six in the morning. The key was in the tea. Nobody could make tea.": {
+  "de": "Um sechs Uhr früh sperrte die Nachtschicht den Kessel ab. Der Schlüssel lag im Tee. Tee kochen konnte niemand.",
+  "es": "A las seis de la mañana, el turno de noche encadenó la tetera. La llave estaba en el té. Nadie pudo hacer té.",
+  "fr": "À six heures du matin, l'équipe de nuit a enchaîné la bouilloire. La clé était dans le thé. Plus de thé pour personne.",
+  "ja": "朝6時、夜勤がやかんに鍵をかけた。鍵はお茶の葉の中。誰もお茶をいれられなかった。",
+  "pt_BR": "Às seis da manhã, o turno da noite trancou a chaleira. A chave estava no chá. Ninguém pôde fazer chá.",
+  "zh_CN": "早上六点，夜班锁上了水壶。钥匙在茶叶里。谁也泡不了茶。"
+ },
+ "A kettle, with more chain on it than it needs.": {
+  "de": "Ein Kessel mit mehr Kette, als er braucht.",
+  "es": "Una tetera, con más cadena de la que necesita.",
+  "fr": "Une bouilloire, avec plus de chaîne qu'il n'en faut.",
+  "ja": "やかん。鎖が多すぎる気がする。",
+  "pt_BR": "Uma chaleira, com mais corrente do que precisa.",
+  "zh_CN": "一把水壶，缠的链子比它需要的多。"
+ },
+ "Short Chair": {
+  "de": "Kurzer Stuhl",
+  "es": "Silla corta",
+  "fr": "Chaise courte",
+  "ja": "低くなった椅子",
+  "pt_BR": "Cadeira curta",
+  "zh_CN": "矮了的椅子"
+ },
+ "It wobbled, so every shift sawed a bit off one leg. It used to be a tall chair. It still wobbles.": {
+  "de": "Er wackelte, also sägte jede Schicht ein Stück von einem Bein ab. Früher war er hoch. Er wackelt immer noch.",
+  "es": "Cojeaba, y cada turno le serraba un poco a una pata. Antes era una silla alta. Aún cojea.",
+  "fr": "Elle était bancale, alors chaque équipe sciait un bout de pied. C'était une chaise haute. Elle est toujours bancale.",
+  "ja": "ぐらつくので、交代のたびに脚を少し切った。もとは高い椅子だった。まだぐらつく。",
+  "pt_BR": "Ela balançava, então cada turno serrava um pouco de uma perna. Era uma cadeira alta. Ainda balança.",
+  "zh_CN": "它老是晃，每个班就把一条腿锯短一点。它以前是把高椅子。现在还是晃。"
+ },
+ "It's furniture. The crew can't agree on how much of it.": {
+  "de": "Ein Möbelstück. Die Crew ist sich nicht einig, wie viel davon.",
+  "es": "Es un mueble. La cuadrilla no se pone de acuerdo en cuánto.",
+  "fr": "C'est un meuble. L'équipe n'est pas d'accord sur la quantité.",
+  "ja": "家具だ。どれくらい家具なのかで、作業班の意見が割れている。",
+  "pt_BR": "É um móvel. A equipe não concorda sobre quanto dele.",
+  "zh_CN": "是件家具。至于还剩多少，机器人们意见不一。"
+ },
+ "Quiet Bell": {
+  "de": "Leise Glocke",
+  "es": "Campana silenciosa",
+  "fr": "Cloche muette",
+  "ja": "静かなベル",
+  "pt_BR": "Sino silencioso",
+  "zh_CN": "安静的铃"
+ },
+ "The wake-up bell, with a sock in it. The day shift slept until noon and called it a very good morning.": {
+  "de": "Die Weckglocke mit einer Socke drin. Die Tagschicht schlief bis mittags und fand, es sei ein sehr guter Morgen.",
+  "es": "La campana de despertar, con un calcetín dentro. El turno de día durmió hasta las doce. Una mañana estupenda, dijeron.",
+  "fr": "La cloche du réveil, avec une chaussette dedans. L'équipe de jour a dormi jusqu'à midi. Très bonne matinée, selon elle.",
+  "ja": "靴下が詰まった起床ベル。日勤は昼まで眠り、とてもいい朝だったと言った。",
+  "pt_BR": "O sino de acordar, com uma meia dentro. O turno do dia dormiu até o meio-dia e achou a manhã ótima.",
+  "zh_CN": "起床铃，里面塞了一只袜子。白班睡到中午，说这真是个美好的早晨。"
+ },
+ "The crew rang it. Nothing happened. They're still puzzled.": {
+  "de": "Die Crew hat sie geläutet. Nichts ist passiert. Sie rätselt noch.",
+  "es": "La cuadrilla la tocó. No pasó nada. Aún le dan vueltas.",
+  "fr": "L'équipe l'a fait sonner. Rien. Elle se pose encore des questions.",
+  "ja": "作業班が鳴らしてみた。何も起きなかった。まだ首をかしげている。",
+  "pt_BR": "A equipe tocou. Nada aconteceu. Ela ainda está intrigada.",
+  "zh_CN": "机器人们摇了摇它。什么也没发生。它们到现在还很纳闷。"
+ },
+ "Roll of Tape": {
+  "de": "Rolle Klebeband",
+  "es": "Rollo de cinta",
+  "fr": "Rouleau d'adhésif",
+  "ja": "テープ",
+  "pt_BR": "Rolo de fita",
+  "zh_CN": "一卷胶带"
+ },
+ "The day shift taped a line down the middle of the hut. The stove turned out to be on the other side.": {
+  "de": "Die Tagschicht klebte eine Linie mitten durch die Hütte. Der Ofen stand dann auf der anderen Seite.",
+  "es": "El turno de día puso una línea de cinta en medio de la cabaña. La estufa quedó al otro lado.",
+  "fr": "L'équipe de jour a collé une ligne au milieu de la cabane. Le poêle s'est retrouvé de l'autre côté.",
+  "ja": "日勤が小屋の真ん中にテープで線を引いた。ストーブは向こう側だった。",
+  "pt_BR": "O turno do dia passou uma fita no meio da cabana. O fogão ficou do outro lado.",
+  "zh_CN": "白班在小屋正中间贴了一条线。结果炉子在另一边。"
+ },
+ "Something round and stripy. One end of it got away.": {
+  "de": "Etwas Rundes mit Streifen. Ein Ende ist entwischt.",
+  "es": "Algo redondo y a rayas. Un extremo se ha escapado.",
+  "fr": "Quelque chose de rond et de rayé. Un bout s'est échappé.",
+  "ja": "丸くてしましまのもの。片方の端が逃げている。",
+  "pt_BR": "Algo redondo e listrado. Uma das pontas fugiu.",
+  "zh_CN": "圆圆的、带条纹的东西。有一头溜走了。"
+ },
+ "Warmest Hands Cup": {
+  "de": "Pokal der wärmsten Hände",
+  "es": "Copa a las manos más calientes",
+  "fr": "Coupe des mains chaudes",
+  "ja": "あったかい手の優勝杯",
+  "pt_BR": "Taça das mãos quentes",
+  "zh_CN": "最暖双手奖杯"
+ },
+ "Tomas held the thermometer. The night shift won by half a degree and polished the cup for a week.": {
+  "de": "Tomas hielt das Thermometer. Die Nachtschicht gewann mit einem halben Grad und polierte den Pokal eine Woche lang.",
+  "es": "Tomas sostenía el termómetro. El turno de noche ganó por medio grado y pasó una semana puliendo la copa.",
+  "fr": "Tomas tenait le thermomètre. L'équipe de nuit a gagné d'un demi-degré et a lustré la coupe toute une semaine.",
+  "ja": "温度計を持ったのはTomas。夜勤が0.5度差で勝ち、1週間カップを磨いていた。",
+  "pt_BR": "Tomas segurou o termômetro. O turno da noite venceu por meio grau e poliu a taça por uma semana.",
+  "zh_CN": "Tomas 拿着温度计。夜班以半度之差获胜，把奖杯擦了整整一个星期。"
+ },
+ "A prize of some kind. The crew is standing up straight beside it.": {
+  "de": "Irgendein Preis. Die Crew steht kerzengerade daneben.",
+  "es": "Una especie de premio. La cuadrilla está muy tiesa a su lado.",
+  "fr": "Une sorte de prix. L'équipe se tient bien droite à côté.",
+  "ja": "何かの賞らしい。作業班が横で背筋をのばしている。",
+  "pt_BR": "Algum tipo de prêmio. A equipe está toda ereta ao lado.",
+  "zh_CN": "某种奖品。机器人们在旁边站得笔直。"
+ },
+ "Soup Tin": {
+  "de": "Suppendose",
+  "es": "Lata de sopa",
+  "fr": "Boîte de soupe",
+  "ja": "スープの缶",
+  "pt_BR": "Lata de sopa",
+  "zh_CN": "汤罐头"
+ },
+ "The day shift found out how the night shift got such warm hands. They kept the tin. They also kept the cup.": {
+  "de": "Die Tagschicht fand heraus, warum die Hände der Nachtschicht so warm waren. Sie behielt die Dose. Den Pokal auch.",
+  "es": "El turno de día descubrió por qué el de noche tenía las manos tan calientes. Se quedó la lata. Y también la copa.",
+  "fr": "L'équipe de jour a compris d'où venaient ces mains si chaudes. Elle a gardé la boîte. Et la coupe aussi.",
+  "ja": "夜勤の手があんなに温かかったわけを、日勤が突き止めた。缶は没収。カップも没収。",
+  "pt_BR": "O turno do dia descobriu por que as mãos do outro eram tão quentes. Ficou com a lata. E com a taça também.",
+  "zh_CN": "白班发现了夜班的手为什么那么暖。他们留下了罐头，也留下了奖杯。"
+ },
+ "A tin with a tag on it. The crew thinks it's evidence.": {
+  "de": "Eine Dose mit einem Zettel dran. Die Crew hält sie für ein Beweisstück.",
+  "es": "Una lata con una etiqueta. La cuadrilla cree que es una prueba.",
+  "fr": "Une boîte avec une étiquette. L'équipe pense que c'est une preuve.",
+  "ja": "札のついた缶。作業班は証拠品だと思っている。",
+  "pt_BR": "Uma lata com uma etiqueta. A equipe acha que é uma prova.",
+  "zh_CN": "一个挂着标签的罐头。机器人们认为这是证物。"
+ },
+ "Noughts and Crosses": {
+  "de": "Drei gewinnt",
+  "es": "Tres en raya",
+  "fr": "Morpion",
+  "ja": "まるばつゲーム",
+  "pt_BR": "Jogo da velha",
+  "zh_CN": "井字棋"
+ },
+ "One move a shift, chalked up on the way to bed. This game took five days. Nobody won, so they played again.": {
+  "de": "Ein Zug pro Schicht, mit Kreide vor dem Schlafengehen. Das Spiel dauerte fünf Tage. Niemand gewann, also noch eins.",
+  "es": "Una jugada por turno, con tiza, antes de acostarse. Duró cinco días. No ganó nadie y volvieron a jugar.",
+  "fr": "Un coup par équipe, à la craie, avant d'aller dormir. La partie a duré cinq jours. Match nul, alors ils ont rejoué.",
+  "ja": "寝る前に、チョークで1手ずつ。この勝負は5日かかった。引き分けだったので、もう1回。",
+  "pt_BR": "Uma jogada por turno, a giz, a caminho da cama. Durou cinco dias. Ninguém ganhou, então jogaram de novo.",
+  "zh_CN": "每班下一步，睡前用粉笔画上。这一局下了五天。没人赢，于是又来了一局。"
+ },
+ "A game, left out. It looks like nobody is winning.": {
+  "de": "Ein Spiel, das liegen geblieben ist. Sieht aus, als gewinnt niemand.",
+  "es": "Un juego a medias. Parece que no gana nadie.",
+  "fr": "Un jeu, laissé là. On dirait que personne ne gagne.",
+  "ja": "置きっぱなしのゲーム。誰も勝っていないみたい。",
+  "pt_BR": "Um jogo deixado ali. Parece que ninguém está ganhando.",
+  "zh_CN": "一盘留在那儿的棋。看样子没人占上风。"
+ },
+ "Cactus with Hat": {
+  "de": "Kaktus mit Hut",
+  "es": "Cactus con gorro",
+  "fr": "Cactus à bonnet",
+  "ja": "帽子のサボテン",
+  "pt_BR": "Cacto de gorro",
+  "zh_CN": "戴帽子的仙人掌"
+ },
+ "Each shift watered it in secret, sure that the other one forgot. The hat was there one cold morning.": {
+  "de": "Jede Schicht goss ihn heimlich, weil die andere ihn sicher vergaß. Der Hut war eines kalten Morgens einfach da.",
+  "es": "Cada turno lo regaba en secreto, seguro de que el otro se olvidaba. El gorro apareció una mañana fría.",
+  "fr": "Chaque équipe l'arrosait en secret, sûre que l'autre l'oubliait. Le bonnet est apparu un matin de grand froid.",
+  "ja": "相手は忘れているはずと、どちらもこっそり水をやっていた。帽子は、ある寒い朝にのっていた。",
+  "pt_BR": "Cada turno o regava em segredo, certo de que o outro esquecia. O gorro apareceu numa manhã fria.",
+  "zh_CN": "两个班都偷偷给它浇水，都以为对方肯定忘了。帽子是在一个寒冷的早晨出现的。"
+ },
+ "It's green, and it's dressed for the weather.": {
+  "de": "Es ist grün und passend zum Wetter angezogen.",
+  "es": "Es verde y va vestido para el tiempo que hace.",
+  "fr": "C'est vert, et habillé pour la saison.",
+  "ja": "緑色で、天気に合った格好をしている。",
+  "pt_BR": "É verde e está vestido para o clima.",
+  "zh_CN": "它是绿色的，穿戴很适合这天气。"
+ },
+ "Both shifts paid half. It came all the way by ship to show them what snow looks like.": {
+  "de": "Jede Schicht zahlte die Hälfte. Sie kam den ganzen Weg per Schiff, um ihnen zu zeigen, wie Schnee aussieht.",
+  "es": "Cada turno pagó la mitad. Vino en nave desde muy lejos para enseñarles cómo es la nieve.",
+  "fr": "Chaque équipe a payé la moitié. Elle est venue de loin, en vaisseau, pour leur montrer à quoi ressemble la neige.",
+  "ja": "代金は半分ずつ。雪がどんなものか見せるために、はるばる船で運ばれてきた。",
+  "pt_BR": "Cada turno pagou metade. Veio de nave, de muito longe, para mostrar a eles como é a neve.",
+  "zh_CN": "两个班各付了一半。它坐着飞船远道而来，就为了让他们看看雪是什么样子。"
+ },
+ "Glass, and not broken. The crew carried it with four hands.": {
+  "de": "Glas, und nicht zerbrochen. Die Crew hat es mit vier Händen getragen.",
+  "es": "Cristal, y sin romper. La cuadrilla lo trajo con cuatro manos.",
+  "fr": "Du verre, et pas cassé. L'équipe l'a porté à quatre mains.",
+  "ja": "ガラスなのに割れていない。作業班が4本の手で運んできた。",
+  "pt_BR": "Vidro, e inteiro. A equipe carregou com quatro mãos.",
+  "zh_CN": "玻璃的，还没碎。机器人们用四只手把它搬了出来。"
+ },
+ "Mug for Two": {
+  "de": "Becher für zwei",
+  "es": "Taza para dos",
+  "fr": "Tasse pour deux",
+  "ja": "ふたりのマグカップ",
+  "pt_BR": "Caneca para dois",
+  "zh_CN": "双人马克杯"
+ },
+ "There was one good mug. The night shift gave it a second handle, so now each shift has its own.": {
+  "de": "Es gab nur einen guten Becher. Die Nachtschicht gab ihm einen zweiten Henkel. Jetzt hat jede Schicht ihren eigenen.",
+  "es": "Solo había una taza buena. El turno de noche le puso otra asa, y así cada turno tiene la suya.",
+  "fr": "Il n'y avait qu'une bonne tasse. L'équipe de nuit lui a ajouté une anse : chacun a la sienne.",
+  "ja": "いいマグカップは1つだけ。夜勤が取っ手をもう1つ付けたので、いまは1つずつある。",
+  "pt_BR": "Só havia uma caneca boa. O turno da noite pôs outra alça, e agora cada turno tem a sua.",
+  "zh_CN": "好杯子只有一个。夜班给它加了第二个把手，这样每个班都有自己的了。"
+ },
+ "A mug. The crew counted the handles twice.": {
+  "de": "Ein Becher. Die Crew hat die Henkel zweimal gezählt.",
+  "es": "Una taza. La cuadrilla contó las asas dos veces.",
+  "fr": "Une tasse. L'équipe a compté les anses deux fois.",
+  "ja": "マグカップ。作業班は取っ手を2回数えた。",
+  "pt_BR": "Uma caneca. A equipe contou as alças duas vezes.",
+  "zh_CN": "一个马克杯。机器人们把把手数了两遍。"
+ },
+ "Hot-Water Bottle": {
+  "de": "Wärmflasche",
+  "es": "Bolsa de agua caliente",
+  "fr": "Bouillotte",
+  "ja": "湯たんぽ",
+  "pt_BR": "Bolsa de água quente",
+  "zh_CN": "热水袋"
+ },
+ "At every change of shift it was in the bunk, already warm. Both shifts said they knew nothing about it.": {
+  "de": "Bei jedem Schichtwechsel lag sie schon warm im Bett. Beide Schichten sagten, sie wüssten von nichts.",
+  "es": "En cada cambio de turno estaba ya caliente en la litera. Los dos turnos decían no saber nada.",
+  "fr": "À chaque relève, elle était déjà chaude dans la couchette. Les deux équipes ont dit ne rien savoir.",
+  "ja": "交代のたびに、寝床にはもう温かい湯たんぽがあった。どちらも、何も知らないと言った。",
+  "pt_BR": "A cada troca de turno, ela já estava quentinha na cama. Os dois turnos disseram que não sabiam de nada.",
+  "zh_CN": "每次换班，它都已经暖好了放在床铺里。两个班都说自己什么也不知道。"
+ },
+ "Something soft in a knitted jacket. They laid it on its pillow.": {
+  "de": "Etwas Weiches in einer Strickjacke. Sie haben es auf sein Kissen gelegt.",
+  "es": "Algo blandito con una funda de punto. Lo han puesto sobre su almohada.",
+  "fr": "Quelque chose de doux dans un gilet tricoté. Ils l'ont posé sur son oreiller.",
+  "ja": "編んだ上着を着た、やわらかいもの。枕の上に寝かせてあげたみたい。",
+  "pt_BR": "Algo macio num casaquinho de tricô. Eles o puseram no travesseiro.",
+  "zh_CN": "一个软软的东西，穿着针织外套。它们让它躺在了枕头上。"
+ },
+ "Little Ukulele": {
+  "de": "Kleine Ukulele",
+  "es": "Pequeño ukelele",
+  "fr": "Petit ukulélé",
+  "ja": "小さなウクレレ",
+  "pt_BR": "Pequeno ukulele",
+  "zh_CN": "小尤克里里"
+ },
+ "The day shift wrote the first verse, the night shift the second. Nobody ever heard both in one go.": {
+  "de": "Die Tagschicht schrieb die erste Strophe, die Nachtschicht die zweite. Beide am Stück hat nie jemand gehört.",
+  "es": "El turno de día escribió la primera estrofa y el de noche la segunda. Nadie oyó nunca las dos seguidas.",
+  "fr": "L'équipe de jour a écrit le premier couplet, celle de nuit le second. Personne n'a jamais entendu les deux d'affilée.",
+  "ja": "1番を日勤が、2番を夜勤が書いた。続けて聞いた人は、誰もいない。",
+  "pt_BR": "O turno do dia escreveu a primeira estrofe, e o da noite, a segunda. Ninguém nunca ouviu as duas seguidas.",
+  "zh_CN": "白班写了第一段，夜班写了第二段。从来没有人一口气听完两段。"
+ },
+ "It has three strings and a nice voice. The crew was careful.": {
+  "de": "Sie hat drei Saiten und eine schöne Stimme. Die Crew war vorsichtig.",
+  "es": "Tiene tres cuerdas y una voz bonita. La cuadrilla fue con cuidado.",
+  "fr": "Il a trois cordes et une jolie voix. L'équipe a fait attention.",
+  "ja": "弦は3本、いい音がする。作業班は大事に扱った。",
+  "pt_BR": "Tem três cordas e uma voz bonita. A equipe teve cuidado.",
+  "zh_CN": "它有三根弦，声音很好听。机器人们很小心。"
+ },
+ "Calendar": {
+  "de": "Kalender",
+  "es": "Calendario",
+  "fr": "Calendrier",
+  "ja": "カレンダー",
+  "pt_BR": "Calendário",
+  "zh_CN": "日历"
+ },
+ "The hut turns ten. The day shift put a ring round the date. So did the night shift, a bit bigger.": {
+  "de": "Die Hütte wird zehn. Die Tagschicht machte einen Kreis um das Datum. Die Nachtschicht auch, etwas größer.",
+  "es": "La cabaña cumple diez años. El turno de día rodeó la fecha. El de noche también, un poco más grande.",
+  "fr": "La cabane fête ses dix ans. L'équipe de jour a entouré la date. Celle de nuit aussi, en un peu plus grand.",
+  "ja": "小屋の10周年。日勤がその日に丸をつけた。夜勤も、少し大きい丸をつけた。",
+  "pt_BR": "A cabana faz dez anos. O turno do dia circulou a data. O da noite também, um pouco maior.",
+  "zh_CN": "小屋要满十岁了。白班在那天画了个圈。夜班也画了一个，稍微大一点。"
+ },
+ "A calendar. One day on it mattered to somebody. Maybe to two.": {
+  "de": "Ein Kalender. Ein Tag darauf war jemandem wichtig. Vielleicht zweien.",
+  "es": "Un calendario. Un día le importaba a alguien. Puede que a dos.",
+  "fr": "Un calendrier. Un jour comptait pour quelqu'un. Peut-être pour deux.",
+  "ja": "カレンダー。誰かにとって大事な日がある。ふたりかもしれない。",
+  "pt_BR": "Um calendário. Um dia era importante para alguém. Talvez para dois.",
+  "zh_CN": "一本日历。上面有一天对某个人很重要。也许是对两个人。"
+ },
+ "Fourteen Hats": {
+  "de": "Vierzehn Hüte",
+  "es": "Catorce gorros",
+  "fr": "Quatorze chapeaux",
+  "ja": "14個の帽子",
+  "pt_BR": "Catorze chapéus",
+  "zh_CN": "十四顶帽子"
+ },
+ "Seven for each shift. It was the first time anyone had asked how many of the others there were.": {
+  "de": "Sieben pro Schicht. Zum ersten Mal hatte jemand gefragt, wie viele die anderen eigentlich sind.",
+  "es": "Siete para cada turno. Era la primera vez que alguien preguntaba cuántos eran los otros.",
+  "fr": "Sept par équipe. C'était la première fois que quelqu'un demandait combien ils étaient, les autres.",
+  "ja": "それぞれ7個ずつ。相手が何人いるのか、誰かが初めて聞いた。",
+  "pt_BR": "Sete para cada turno. Foi a primeira vez que alguém perguntou quantos eram os outros.",
+  "zh_CN": "每班七顶。这是第一次有人问起，对方有几个人。"
+ },
+ "Paper hats, still in their stacks. The crew tried one on.": {
+  "de": "Papierhüte, noch gestapelt. Die Crew hat einen anprobiert.",
+  "es": "Gorros de papel, aún apilados. La cuadrilla se probó uno.",
+  "fr": "Des chapeaux en papier, encore empilés. L'équipe en a essayé un.",
+  "ja": "重なったままの紙の帽子。作業班が1つかぶってみた。",
+  "pt_BR": "Chapéus de papel, ainda empilhados. A equipe experimentou um.",
+  "zh_CN": "纸帽子，还一叠叠摞着。机器人们试戴了一顶。"
+ },
+ "Birthday Cake": {
+  "de": "Geburtstagstorte",
+  "es": "Tarta de cumpleaños",
+  "fr": "Gâteau d'anniversaire",
+  "ja": "誕生日ケーキ",
+  "pt_BR": "Bolo de aniversário",
+  "zh_CN": "生日蛋糕"
+ },
+ "Each shift iced its half. At forty below you cut cake with a saw. They used the one from the chair.": {
+  "de": "Jede Schicht verzierte ihre Hälfte. Bei minus vierzig schneidet man Torte mit der Säge. Mit der vom Stuhl.",
+  "es": "Cada turno decoró su mitad. A cuarenta bajo cero, la tarta se corta con sierra. Usaron la de la silla.",
+  "fr": "Chaque équipe a glacé sa moitié. À moins quarante, le gâteau se coupe à la scie. C'était celle de la chaise.",
+  "ja": "半分ずつ飾りつけた。氷点下40度では、ケーキはのこぎりで切る。使ったのは、椅子を切ったあれ。",
+  "pt_BR": "Cada turno confeitou a sua metade. A quarenta negativos, bolo se corta com serra. Usaram a da cadeira.",
+  "zh_CN": "每班给自己那一半抹了糖霜。零下四十度，切蛋糕得用锯子。用的就是锯椅子的那把。"
+ },
+ "It's a cake. It's very hard. There's a tool in it.": {
+  "de": "Eine Torte. Sie ist sehr hart. Da steckt ein Werkzeug drin.",
+  "es": "Es una tarta. Está muy dura. Tiene una herramienta dentro.",
+  "fr": "C'est un gâteau. Il est très dur. Il y a un outil dedans.",
+  "ja": "ケーキだ。とても硬い。道具が刺さっている。",
+  "pt_BR": "É um bolo. Está muito duro. Tem uma ferramenta nele.",
+  "zh_CN": "是个蛋糕。很硬。里面还插着一把工具。"
+ },
+ "Small Brass Sun": {
+  "de": "Kleine Messingsonne",
+  "es": "Pequeño sol de latón",
+  "fr": "Petit soleil de laiton",
+  "ja": "小さな真ちゅうの太陽",
+  "pt_BR": "Pequeno sol de latão",
+  "zh_CN": "小黄铜太阳"
+ },
+ "To the night shift, from the day shift. You always miss it, so here is one to keep by the bunk.": {
+  "de": "An die Nachtschicht, von der Tagschicht. Ihr verpasst sie immer, darum hier eine fürs Bett.",
+  "es": "Para el turno de noche, del turno de día. Siempre os lo perdéis, así que aquí tenéis uno para la litera.",
+  "fr": "À l'équipe de nuit, de l'équipe de jour. Vous le ratez toujours, alors en voici un pour la couchette.",
+  "ja": "日勤から夜勤へ。いつも見られないだろうから、枕もとに1つどうぞ。",
+  "pt_BR": "Para o turno da noite, do turno do dia. Vocês sempre perdem o sol, então aqui vai um para pôr perto da cama.",
+  "zh_CN": "白班送给夜班。你们总是见不到它，所以送你们一个，放在床边。"
+ },
+ "It's warm and bright and somebody made it by hand.": {
+  "de": "Es ist warm und hell, und jemand hat es von Hand gemacht.",
+  "es": "Es cálido y brillante, y alguien lo hizo a mano.",
+  "fr": "C'est chaud et brillant, et quelqu'un l'a fait à la main.",
+  "ja": "温かくて明るい。誰かの手作りだ。",
+  "pt_BR": "É quente e brilhante, e alguém fez à mão.",
+  "zh_CN": "暖暖的，亮亮的，是有人亲手做的。"
+ },
+ "Last Present": {
+  "de": "Letztes Geschenk",
+  "es": "Último regalo",
+  "fr": "Dernier cadeau",
+  "ja": "最後のプレゼント",
+  "pt_BR": "Último presente",
+  "zh_CN": "最后的礼物"
+ },
+ "To the day shift, from the night shift: a lamp full of tiny holes. Switch it on in the dark and look up.": {
+  "de": "An die Tagschicht, von der Nachtschicht: eine Lampe voll winziger Löcher. Im Dunkeln anmachen und hochschauen.",
+  "es": "Para el turno de día, del de noche: una lámpara llena de agujeritos. Encendedla a oscuras y mirad arriba.",
+  "fr": "À l'équipe de jour, de l'équipe de nuit : une lampe pleine de petits trous. Allumez-la dans le noir et levez les yeux.",
+  "ja": "夜勤から日勤へ。小さな穴がたくさんあいたランプ。暗いところでつけて、上を見て。",
+  "pt_BR": "Para o turno do dia, do turno da noite: uma luminária cheia de furinhos. Acendam no escuro e olhem para cima.",
+  "zh_CN": "夜班送给白班：一盏布满小孔的灯。在黑暗里打开它，然后抬头看。"
+ },
+ "One parcel, still tied. The crew didn't even shake it.": {
+  "de": "Ein Päckchen, noch verschnürt. Die Crew hat es nicht mal geschüttelt.",
+  "es": "Un paquete, aún atado. La cuadrilla ni siquiera lo ha agitado.",
+  "fr": "Un paquet, encore ficelé. L'équipe ne l'a même pas secoué.",
+  "ja": "まだひもで結んだままの包み。作業班は振ってもいない。",
+  "pt_BR": "Um pacote, ainda amarrado. A equipe nem sacudiu.",
+  "zh_CN": "一个还系着绳子的包裹。机器人们连晃都没晃一下。"
+ }
+}
