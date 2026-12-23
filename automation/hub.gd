@@ -380,21 +380,16 @@ func _build_scrubber(i: int, animate: bool) -> void:
 	if not visuals:  # [orbB]
 		return
 	var pos := Vector3(6.5 - i * 1.6, 0, -6.5)
-	# [yard] A kit scrubber unit (systems/camp/yard_art.gd YardArt.scrubber); the fan spins in its shroud.
+	# [yard] The modelled scrubber unit (systems/camp/machines/scrubber_model.gd); the rotor turns in its shroud.
 	var unit: MeshInstance3D = _piece(ArrayMesh.new(), null, Transform3D(Basis(Vector3.UP, i * 0.4), pos), animate, 0.0)
-	YardArt.scrubber().into(unit, 0.15)
+	ScrubberModel.mount(unit)
 	YardArt.set_powered(unit, true)
 	var fan := Node3D.new()
-	fan.position = pos + Vector3(0, 1.95, 0)
+	fan.position = pos + ScrubberModel.FAN_AT
 	add_child(fan)
-	for k: int in 4:
-		var b := MeshInstance3D.new()
-		b.mesh = ProcMesh.box(Vector3(0.9, 0.02, 0.16))
-		b.material_override = Mats.metal("steel")
-		b.rotation = Vector3(0.25, TAU * k / 4.0, 0)
-		fan.add_child(b)
 	fan.rotation.x = -PI * 0.5
-	YardArt.kitify(fan)  # [yard]
+	ScrubberModel.fan(fan)
+	YardArt.set_powered(fan, true)
 	_fans.append(fan)
 	if animate:
 		Vfx.burst("dust", pos + Vector3(0, 2.2, 0), Color(0.7, 0.65, 0.6, 0.6), 1.5)

@@ -26,6 +26,8 @@ const SHOTS: Dictionary = {
 	"nursery_top": [Vector3(44.0, 7.5, -1.2), Vector3(44.0, 0.0, -1.5)],
 	"stations": [Vector3(66.0, 6.0, 13.0), Vector3(66.0, 0.8, 0.0)],
 	"tower": [Vector3(90.0, 4.5, 15.0), Vector3(90.0, 3.0, 0.0)],
+	"scrubber": [Vector3(97.9, 2.3, 4.2), Vector3(95.5, 1.15, 0.5)],  # the air scrubber, three-quarter and from behind
+	"scrubber_back": [Vector3(93.4, 2.3, -3.2), Vector3(95.5, 1.15, 0.5)],
 	"fabricator": [Vector3(115.5, 3.6, 6.5), Vector3(114.0, 1.1, -0.3)],
 	"botbay": [Vector3(142.6, 2.3, -6.6), Vector3(140.0, 1.25, -12.0)],  # [art-bases] the Bot Bay, three-quarter and into its mouth
 	"botbay_in": [Vector3(140.0, 1.5, -7.2), Vector3(140.0, 1.2, -12.0)],
@@ -317,10 +319,9 @@ func _build_towers() -> void:
 		m.position = Vector3(84.0 + (t - 1) * 2.6, 0, 0)
 		add_child(m)
 		YardArt.set_powered(m, true)
-	var su: MeshInstance3D = YardArt.scrubber().mi(0.15)
+	var su: Node3D = ScrubberModel.standalone()
 	su.position = Vector3(95.5, 0, 0.5)
 	add_child(su)
-	YardArt.set_powered(su, true)
 	var fab := FabricatorModel.new()  # building: bay lit, arm posed mid-work
 	fab.position = Vector3(114.0, 0, 0)
 	add_child(fab)
