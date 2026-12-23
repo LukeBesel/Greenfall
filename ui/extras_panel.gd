@@ -8,14 +8,15 @@ extends CanvasLayer
 const TABS: Array[String] = ["treasures", "radio", "album", "nursery"]
 const TAB_NAMES: Dictionary = {"treasures": "Treasures", "radio": "CD player", "album": "Album", "nursery": "Nursery"}  # l10n
 const VIEW_SIZE := Vector2(620, 349)
-const PANEL := Vector2(1040, 584)
 
 var world: Node
 var is_open: bool = false
 var tab: String = "treasures"
 var _root: Control
-var _pc: PanelContainer
-var _close_btn: Button
+var _margins: MarginContainer
+var _tab_row: HBoxContainer
+var _page := Vector2.ZERO  # the room inside the frame
+var _close_btn: CloseButton
 var _view_size: Vector2 = VIEW_SIZE
 var _tab_btns: Dictionary = {}
 var _body: HBoxContainer
@@ -69,38 +70,37 @@ func _ready() -> void:
 	dim.color = Color(0.02, 0.04, 0.05, 0.6)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(dim)
-	var cc := CenterContainer.new()
-	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_root.add_child(cc)
-	var pc := PanelContainer.new()
-	_pc = pc
+	_margins = MarginContainer.new()  # the frame, header and tabs of the Codex
+	_margins.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(_margins)
 	_root.resized.connect(_fit)
+	var pc := PanelContainer.new()
 	pc.add_theme_stylebox_override("panel", Inst.panel(20))
-	cc.add_child(pc)
+	_margins.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
 	pc.add_child(vb)
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
+	head.add_theme_constant_override("separation", 12)
 	vb.add_child(head)
 	var title: Control = Inst.header(tr("KEEPSAKES"))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
+	_close_btn = CloseButton.new()
+	_close_btn.pressed.connect(close_panel)
+	head.add_child(_close_btn)
+	_tab_row = HBoxContainer.new()
+	_tab_row.add_theme_constant_override("separation", 8)
+	vb.add_child(_tab_row)
 	for t: String in TABS:
 		var b := Button.new()
 		b.text = tr(str(TAB_NAMES[t]))
-		b.custom_minimum_size = Vector2(0, 38)
+		b.custom_minimum_size = Vector2(0, 42)
 		b.focus_mode = Control.FOCUS_ALL
 		b.pressed.connect(func() -> void: _set_tab(t))
-		head.add_child(b)
+		_tab_row.add_child(b)
 		_tab_btns[t] = b
-	head.add_child(PromptLabel.new("{pad:ui_tab_prev}{pad:ui_tab_next}", 13))
-	var close := Button.new()
-	_close_btn = close
-	Settings.bind_text(close, _close_text)
-	close.custom_minimum_size = Vector2(120, 38)
-	close.pressed.connect(close_panel)
-	head.add_child(close)
+	_tab_row.add_child(PromptLabel.new("{pad:ui_tab_prev}{pad:ui_tab_next}", 13))
 	_body = HBoxContainer.new()
 	_body.add_theme_constant_override("separation", 12)
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -108,20 +108,21 @@ func _ready() -> void:
 	_root.visible = false
 
 
-func _close_text() -> String:
-	return tr("Close  [%s]") % Settings.glyph("ui_cancel")
-
-
-## One size for every tab; a short or narrow screen (interface scale 1.5) gets what fits.
+## One size for every page, the Codex's; a short or narrow screen (interface scale 1.5) gets what fits.
 func _fit() -> void:
-	var before: Vector2 = _pc.custom_minimum_size
-	_pc.custom_minimum_size = Vector2(minf(PANEL.x, _root.size.x - 20.0), minf(PANEL.y, _root.size.y - 20.0))
-	for b: Button in _tab_btns.values() + [_close_btn]:  # long words on a narrow screen
-		b.add_theme_font_size_override("font_size", 16 if _root.size.x >= PANEL.x else 14)
+	var before: Vector2 = _page
+	CodexScreen.fit_book(_margins, _root.size)
+	var side: float = _margins.get_theme_constant("margin_left") + _margins.get_theme_constant("margin_right")
+	var ends: float = _margins.get_theme_constant("margin_top") + _margins.get_theme_constant("margin_bottom")
+	_page = _root.size - Vector2(side, ends) - Vector2(40, 40)
+	# A tab is as wide as one of the Codex's six, or as its word needs.
+	for b: Button in _tab_btns.values():
+		var word: float = b.get_theme_font("font").get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x + 22.0
+		b.custom_minimum_size.x = maxf(floorf((_page.x - 40.0) / CodexScreen.TABS.size()), word)
 	# The picture with its slider and buttons fits beside the list and under the tabs.
-	var part: float = minf((_pc.custom_minimum_size.x - 342.0) / VIEW_SIZE.x, (_pc.custom_minimum_size.y - 235.0) / VIEW_SIZE.y)
-	_view_size = (VIEW_SIZE * minf(part, 1.0)).floor()
-	if is_open and before != Vector2.ZERO and _pc.custom_minimum_size != before:
+	var part: float = minf((_page.x - 302.0) / VIEW_SIZE.x, (_page.y - 249.0) / VIEW_SIZE.y)
+	_view_size = (VIEW_SIZE * clampf(part, 0.5, 1.3)).floor()
+	if is_open and before != Vector2.ZERO and _page != before:
 		_rebuild()
 
 
@@ -138,10 +139,10 @@ func open_panel(p_tab: String = "") -> void:
 		tab = tabs[0]
 	for k: String in _tab_btns:
 		(_tab_btns[k] as Button).visible = k in tabs
+	_tab_row.visible = tabs.size() > 1  # nothing to choose yet
 	if not is_open:
 		is_open = true
 		_root.visible = true
-		_close_btn.text = _close_text()  # the language may have changed since
 		_fit()
 		_root.modulate.a = 0.0
 		create_tween().tween_property(_root, "modulate:a", 1.0, 0.15)
@@ -191,7 +192,7 @@ func _rebuild() -> void:
 		"album": _build_album()
 		"nursery": _build_nursery()
 	if _first == null:  # a page with nothing to press: its own tab has the focus
-		_first = _tab_btns[tab]
+		_first = _tab_btns[tab] if _tab_row.visible else _close_btn
 	_focus_current.call_deferred(_first)
 
 
@@ -202,12 +203,15 @@ func _focus_current(control: Control) -> void:
 
 # --- Shared bits -------------------------------------------------------------------------
 
+## A page's column: `width` px, or a share of the page when it is under 10.
 func _col(width: float, title: String = "") -> VBoxContainer:
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", TreasureShelf._glass(12))
-	pc.custom_minimum_size = Vector2(width, 0)
-	if width <= 0.0:
+	pc.add_theme_stylebox_override("panel", TreasureShelf._glass(16))
+	if width < 10.0:
 		pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pc.size_flags_stretch_ratio = width
+	else:
+		pc.custom_minimum_size = Vector2(width, 0)
 	_body.add_child(pc)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -296,7 +300,7 @@ func _build_album() -> void:
 		if h == _album_hub and _album_photo < 0:
 			_mark(b)
 			_first = b
-	left.add_child(UITheme.label(tr("PHOTOS  ·  %d") % photos.size(), 13, UITheme.MUTED))
+	left.add_child(UITheme.label(tr("PHOTOS  ·  %d") % photos.size(), 14, UITheme.MUTED))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 6)
@@ -321,10 +325,10 @@ func _build_album() -> void:
 	if photos.is_empty():
 		left.add_child(_wrap(tr("Photos you take in photo mode show up here."), 14, UITheme.MUTED))
 		left.add_child(_wrap(tr("Pause") + " > " + tr("Photo mode"), 14, UITheme.CREAM))
-	var right: VBoxContainer = _col(0)
+	var right: VBoxContainer = _col(1)
 	if _album_photo >= 0 and _album_photo < photos.size():
 		var p2: Dictionary = photos[_album_photo]
-		right.add_child(UITheme.label(tr("PHOTO MODE"), 13, UITheme.MUTED))
+		right.add_child(UITheme.label(tr("PHOTO MODE"), 14, UITheme.MUTED))
 		var tr_ := TextureRect.new()
 		tr_.custom_minimum_size = _view_size
 		tr_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -343,7 +347,7 @@ func _build_album() -> void:
 	var e2: Dictionary = PhotoAlbum.entry(_album_hub)
 	if _album_kind == "" or not PhotoAlbum.has_shot(_album_hub, _album_kind):
 		_album_kind = PhotoAlbum.latest_after(_album_hub)
-	right.add_child(UITheme.label(tr(str(e2.get("name", ""))).to_upper(), 13, UITheme.MUTED))
+	right.add_child(UITheme.label(tr(str(e2.get("name", ""))).to_upper(), 14, UITheme.MUTED))
 	_view = BeforeAfterView.new()
 	_view.custom_minimum_size = _view_size
 	_view.before = _tex(str(e2.get("before", "")), true)
@@ -389,11 +393,60 @@ func _build_album() -> void:
 # --- Nursery -----------------------------------------------------------------------------
 
 func _build_nursery() -> void:
-	var left: VBoxContainer = _col(440, tr("CARETAKERS  ·  %d") % Nursery.count())
-	left.add_child(_wrap(tr("Garden bonus: plants grow %d%% faster (up to %d%%).") % [int(round(Nursery.garden_bonus() * 100.0)), int(round(Nursery.BONUS_CAP * 100.0))], 14, UITheme.GREEN))
 	var recs: Array = Nursery.list()
+	var fl: Fleet = world.get("fleet") as Fleet if world else null
+	var crew: Array = fl.robots() if fl else []
 	if recs.is_empty():
-		left.add_child(_wrap(tr("No one has retired yet. Old or Mk I-II robots can retire here and look after the nursery garden."), 14, UITheme.MUTED))
+		_nursery_start(crew.is_empty())
+		if crew.is_empty():  # one calm page, not two empty boxes
+			return
+	else:
+		_nursery_list(recs)
+	var right: VBoxContainer = _col(1, tr("RETIRE A ROBOT"))
+	if not recs.is_empty():  # (the first page says it itself)
+		right.add_child(_wrap(tr("Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."), 14, UITheme.MUTED))
+	if crew.is_empty():
+		right.add_child(_wrap(tr("No robots at this base."), 15, UITheme.CREAM))
+		right.add_child(_wrap(tr("Build a robot at the Bot Bay"), 14, UITheme.MUTED))
+		return
+	_nursery_crew(right, fl)
+
+
+## Before the first caretaker: what the nursery is for and how it gets one.
+func _nursery_start(alone: bool) -> void:
+	var page: VBoxContainer = _col(1.2)
+	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.alignment = BoxContainer.ALIGNMENT_CENTER
+	var mid := VBoxContainer.new()
+	mid.add_theme_constant_override("separation", 16)
+	mid.custom_minimum_size.x = minf(520.0, _page.x - 60.0) if alone else 0.0
+	mid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER if alone else Control.SIZE_EXPAND_FILL
+	page.add_child(mid)
+	var pic := ResearchIcons.IconView.new("flower", 72, UITheme.ICE)
+	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	mid.add_child(pic)
+	var name_l: Label = _wrap(tr("The garden is waiting for its first caretaker"), 20, UITheme.CREAM)
+	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mid.add_child(name_l)
+	var lines: Array = [
+		["bot", tr("Old or Mk I-II robots can retire here and look after the nursery garden.")],
+		["gear", tr("Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery.")],
+		["sprout", tr("Each caretaker makes plants grow %d%% faster, up to %d%%.") % [roundi(Nursery.BONUS_PER * 100.0), roundi(Nursery.BONUS_CAP * 100.0)]]]
+	if alone:
+		lines.append(["map", tr("No robots at this base.") + " " + tr("Build a robot at the Bot Bay") + "."])
+	for l: Array in lines:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		row.add_child(ResearchIcons.IconView.new(str(l[0]), 28, UITheme.ICE, false))
+		var words: Label = _wrap(str(l[1]), 15, UITheme.MUTED)
+		words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(words)
+		mid.add_child(row)
+
+
+func _nursery_list(recs: Array) -> void:
+	var left: VBoxContainer = _col(1.2, tr("CARETAKERS  ·  %d") % recs.size())
+	left.add_child(_wrap(tr("Garden bonus: plants grow %d%% faster (up to %d%%).") % [int(round(Nursery.garden_bonus() * 100.0)), int(round(Nursery.BONUS_CAP * 100.0))], 14, UITheme.GREEN))
 	for i: int in range(recs.size() - 1, -1, -1):
 		var r: Dictionary = recs[i]
 		var tdef: Dictionary = RobotBuilder.trait_def(str(r.get("trait", "")))
@@ -404,12 +457,9 @@ func _build_nursery() -> void:
 		row.add_child(_wrap("%s  ·  %s %s" % [str(r.get("name", "")), tr(str(Economy.robots.get(str(r.get("type", "")), {}).get("name", ""))), Economy.tier_name(tier)], 15, UITheme.CREAM))
 		row.add_child(UITheme.label(tr(str(tdef.get("name", ""))), 14, UITheme.MUTED))
 		left.add_child(row)
-	var right: VBoxContainer = _col(0, tr("RETIRE A ROBOT"))
-	var fl: Fleet = world.get("fleet") as Fleet if world else null
-	right.add_child(_wrap(tr("Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."), 14, UITheme.MUTED))
-	if fl == null or fl.robots().is_empty():
-		right.add_child(_wrap(tr("No robots at this base."), 14, UITheme.MUTED))
-		return
+
+
+func _nursery_crew(right: VBoxContainer, fl: Fleet) -> void:
 	for rb: Robot in fl.robots():
 		var why: String = Nursery.retire_block_reason(rb)
 		var key: String = rb.robot_name
