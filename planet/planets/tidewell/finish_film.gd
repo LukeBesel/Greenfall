@@ -58,6 +58,9 @@ var _sea: MeshInstance3D    # the base's sea patch (null: no water here, the sho
 var _sea_inv := Transform3D()
 var _sea_r: float = 48.0
 var _reach: float = 40.0    # metres of water in front of Lumi
+var _bed: Image             # the sea's own bed map (R = metres of ground, in the site's plane)
+var _bed_size: float = 1.0
+var _sea_y: float = 0.14
 var _sheet: MeshInstance3D
 var _mat: ShaderMaterial
 var _schools: Array[Dictionary] = []
@@ -140,9 +143,8 @@ static func front_at(cfg: Dictionary, reach: float, t: float) -> float:
 ## of the base (its decks and sheds) counts for less; Lumi's own heading breaks a tie.
 ## Returns [heading, metres of water in front].
 static func pick_seaward(at: Vector2, r: float, facing: Vector2, open_m: Variant = null) -> Array:
-	var best := Vector2(0, -1)
-	var best_score: float = -INF
-	var best_run: float = 0.0
+	var runs := PackedFloat32Array()
+	var dirs := PackedVector2Array()
 	for k: int in 16:
 		var a: float = TAU * float(k) / 16.0
 		var u := Vector2(cos(a), sin(a))
@@ -152,14 +154,22 @@ static func pick_seaward(at: Vector2, r: float, facing: Vector2, open_m: Variant
 		var run: float = maxf(0.0, -b + sqrt(disc)) if disc > 0.0 else 0.0
 		if open_m is Callable:
 			run = minf(run, float((open_m as Callable).call(u)))
-		var score: float = run
-		if b < 0.0 and absf(at.x * u.y - at.y * u.x) < 14.0 and at.length() > 14.0:
+		runs.append(run)
+		dirs.append(u)
+	var best := Vector2(0, -1)
+	var best_score: float = -INF
+	var best_run: float = 0.0
+	for k: int in 16:
+		var u: Vector2 = dirs[k]
+		# Open water to both sides counts too: the middle of a clear stretch, not its edge.
+		var score: float = (runs[(k + 14) % 16] + 2.0 * runs[(k + 15) % 16] + 3.0 * runs[k] + 2.0 * runs[(k + 1) % 16] + runs[(k + 2) % 16]) / 9.0
+		if at.dot(u) < 0.0 and absf(at.x * u.y - at.y * u.x) < 14.0 and at.length() > 14.0:
 			score -= 30.0  # across the middle of the base
 		score += 3.0 * u.dot(facing)
 		if score > best_score:
 			best_score = score
 			best = u
-			best_run = run
+			best_run = runs[k]
 	return [best, best_run]
 
 
@@ -274,29 +284,78 @@ func _frame_of_film() -> void:
 		while site != null and site.get("radius") == null:
 			site = site.get_parent()
 		_sea_r = float(site.get("radius")) if site != null else _sea.mesh.get_aabb().size.x * 0.5
+		var sea_mat: ShaderMaterial = _sea.material_override as ShaderMaterial
+		if sea_mat and sea_mat.get_shader_parameter("near_tex") is Texture2D:
+			_bed = (sea_mat.get_shader_parameter("near_tex") as Texture2D).get_image()
+			_bed_size = maxf(1.0, float(sea_mat.get_shader_parameter("near_size")))
+			if sea_mat.get_shader_parameter("sea_y") is float:
+				_sea_y = sea_mat.get_shader_parameter("sea_y")
 		var at3: Vector3 = _sea_inv * _c
 		var f3: Vector3 = _sea_inv.basis * ahead
 		var pick: Array = pick_seaward(Vector2(at3.x, at3.z), _sea_r, Vector2(f3.x, f3.z).normalized(), _open_m)
 		var u: Vector2 = pick[0]
+		if DevHooks.has("tw-finish-log"):  # dev: the open water along each of the 16 headings
+			var runs: Array[int] = []
+			for k: int in 16:
+				runs.append(int(_open_m(Vector2(cos(TAU * k / 16.0), sin(TAU * k / 16.0)))))
+			print("[tw-finish] open water by heading %s, Lumi at %s facing %s, picked %s" % [runs, Vector2(at3.x, at3.z), Vector2(f3.x, f3.z), u])
 		_reach = clampf(float(pick[1]), 14.0, 90.0)
 		sea_dir = (_sea.global_basis * Vector3(u.x, 0.0, u.y)).slide(up).normalized()
 	_fb = Basis.looking_at(sea_dir, up)
 	print("[tw-finish] water %s, %d m of it in front of Lumi" % ["found (r %d m)" % int(_sea_r) if _sea else "not found", int(_reach)])
 
 
-## Metres from Lumi to the first wall along a heading in the sea's plane (a ray at chest height).
+## Metres of open water from Lumi along a heading in the sea's plane: rays straight down every
+## few metres (and a little to each side) find the decks, sheds and islets standing in it; the
+## first metres are Lumi's own footing and do not count against a heading.
 func _open_m(u: Vector2) -> float:
 	var w3: World3D = _lumi.get_world_3d()
 	if w3 == null or w3.direct_space_state == null:
 		return 1e6
-	var up: Vector3 = _sea.global_basis.y.normalized()
-	var from: Vector3 = _c + up * 1.3
-	var to: Vector3 = from + (_sea.global_basis * Vector3(u.x, 0.0, u.y)).normalized() * 60.0
-	var q := PhysicsRayQueryParameters3D.create(from, to)
-	if _lumi is CollisionObject3D:
-		q.exclude = [(_lumi as CollisionObject3D).get_rid()]
-	var hit: Dictionary = w3.direct_space_state.intersect_ray(q)
-	return 1e6 if hit.is_empty() else from.distance_to(hit["position"] as Vector3)
+	var b: Basis = _sea.global_basis.orthonormalized()
+	var up: Vector3 = b.y
+	var at: Vector3 = _sea_inv * _c
+	var side := Vector2(-u.y, u.x)
+	var open: float = 0.0
+	var d: float = 6.0
+	while d <= 60.0:
+		var clear: int = 0
+		for off: float in [-5.0, 0.0, 5.0]:
+			var q2: Vector2 = Vector2(at.x, at.z) + u * d + side * off
+			var p: Vector3 = _sea.global_transform * Vector3(q2.x, 0.0, q2.y)
+			var q := PhysicsRayQueryParameters3D.create(p + up * 30.0, p - up * 0.2)
+			if _lumi is CollisionObject3D:
+				q.exclude = [(_lumi as CollisionObject3D).get_rid()]
+			var hit: Dictionary = w3.direct_space_state.intersect_ray(q)
+			if (hit.is_empty() or ((hit["position"] as Vector3) - p).dot(up) < 0.3) and _ground(q2) < -0.25:
+				clear += 1
+		if clear == 3:
+			open += 4.0
+		elif clear < 2 and d > 14.0:
+			break
+		d += 4.0
+	return open
+
+
+## The ground at a point of the sea's plane, in metres over the water (below 0: water there).
+func _ground(at: Vector2) -> float:
+	if _bed == null or _bed.is_empty():
+		return -10.0
+	var uv: Vector2 = at / _bed_size + Vector2(0.5, 0.5)
+	if uv.x < 0.0 or uv.y < 0.0 or uv.x >= 1.0 or uv.y >= 1.0:
+		return -10.0
+	return _bed.get_pixel(int(uv.x * _bed.get_width()), int(uv.y * _bed.get_height())).r - _sea_y
+
+
+## A camera spot kept over the islets (they have no walls a ray would find).
+func _over_ground(pos: Vector3) -> Vector3:
+	if _sea == null or _bed == null:
+		return pos
+	var l: Vector3 = _sea_inv * pos
+	var low: float = _ground(Vector2(l.x, l.z)) + 1.5
+	if l.y >= low:
+		return pos
+	return _sea.global_transform * Vector3(l.x, low, l.z)
 
 
 ## The sheet over the water: the sea's own mesh again, a few centimetres up.
@@ -353,9 +412,6 @@ func _build_glints() -> void:
 	var n: int = int(cfg.get("count_low" if _low else "count", 20))
 	if n <= 0:
 		return
-	var globe: Node = world.get_node_or_null("Globe") if is_instance_valid(world) else null
-	var terrain: Object = globe.get("terrain") if globe != null else null
-	var centre: Vector3 = (globe as Node3D).global_position if globe is Node3D else Vector3.ZERO
 	var dist: Array = cfg.get("dist_m", [215.0, 300.0])
 	var high: Array = cfg.get("height_m", [9.0, 15.0])
 	var warm: Array = cfg.get("warm", [1.0, 0.78, 0.46])
@@ -387,11 +443,9 @@ func _build_glints() -> void:
 		var d: float = rng.randf_range(float(dist[0]), float(dist[1]))
 		var h: float = rng.randf_range(float(high[0]), float(high[1]))
 		var p: Vector3 = _c + _fb * Vector3(sin(a) * d, 0.0, -cos(a) * d)
-		if terrain != null and terrain.has_method("height"):
-			var pd: Vector3 = (p - centre).normalized()
-			p = centre + pd * (float(terrain.get("R")) + float(terrain.call("height", pd)) + h)
-		else:
-			p += up * h
+		# Heights are over the base's own level plane: its pad is flat for a long way and the globe
+		# falls away behind the rim, so a light on the ground out there would be under the skyline.
+		p += up * h
 		var is_house: bool = i % every == 0
 		var size: float = float(cfg.get("house_size_m" if is_house else "size_m", 5.5)) * rng.randf_range(0.85, 1.15)
 		mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * size), p))
@@ -413,9 +467,10 @@ func _build_glints() -> void:
 	_glints.global_transform = Transform3D.IDENTITY
 
 
-## The base's own lamps coming on: one warm light over its middle (none on Low).
+## The base's own lamps coming on: one warm light over its decks, on High and Ultra only (a
+## light more is a pass more for everything it reaches; the base's lanterns are lit anyway).
 func _build_lamp() -> void:
-	if _low:
+	if Settings.quality < Settings.Quality.HIGH:
 		return
 	var cfg: Dictionary = _d.get("lights", {})
 	_lamp = OmniLight3D.new()
@@ -428,8 +483,8 @@ func _build_lamp() -> void:
 	_lamp.top_level = true
 	add_child(_lamp)
 	var mid: Vector3 = _sea.global_position if _sea != null else _c
-	# Between the base's middle and Lumi, so the light falls on him too.
-	_lamp.global_position = mid.lerp(_c, 0.5) + _fb.y * float(cfg.get("base_height_m", 5.5))
+	# Over the base's decks: behind Lumi as he looks out, a little toward him so it reaches him.
+	_lamp.global_position = (mid + _fb.z * 8.0).lerp(_c, 0.25) + _fb.y * float(cfg.get("base_height_m", 5.5))
 
 
 ## The bell buoy's toll: Tidewell's ambience has made it already; else it is made on a worker.
@@ -604,6 +659,7 @@ func _frame(t: float) -> void:
 	var pos: Vector3 = _c + _fb * _v3(s[2]).lerp(_v3(s[3]), e)
 	if s.size() > 8 and int(s[8]) == 1:
 		pos = _clear(pos)
+	pos = _over_ground(pos)
 	var look: Vector3 = _c + _fb * _v3(s[4]).lerp(_v3(s[5]), e)
 	if is_instance_valid(_cam):
 		_cam.global_position = pos

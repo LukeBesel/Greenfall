@@ -28,13 +28,13 @@ uniform sampler2D bed_tex : filter_linear, hint_default_black;  // R bed height 
 uniform float bed_size = 116.0;
 uniform float sea_y = 0.14;
 uniform bool has_bed = false;
-uniform vec3 film_col : source_color = vec3(0.34, 0.36, 0.35);
-uniform vec3 slick_col : source_color = vec3(0.15, 0.16, 0.16);
+uniform vec3 film_col : source_color = vec3(0.4, 0.42, 0.4);
+uniform vec3 slick_col : source_color = vec3(0.2, 0.21, 0.2);
 uniform vec3 fresh_col : source_color = vec3(0.55, 0.9, 0.86);
-uniform vec3 reef_a : source_color = vec3(0.96, 0.47, 0.5);   // coral rose
-uniform vec3 reef_b : source_color = vec3(0.98, 0.74, 0.38);  // amber
-uniform vec3 reef_c : source_color = vec3(0.22, 0.84, 0.76);  // sea green
-uniform vec3 reef_d : source_color = vec3(0.56, 0.46, 0.92);  // violet
+uniform vec3 reef_a : source_color = vec3(0.32, 0.82, 0.62);   // sea green
+uniform vec3 reef_b : source_color = vec3(0.92, 0.72, 0.42);  // amber
+uniform vec3 reef_c : source_color = vec3(0.3, 0.7, 0.88);    // lagoon blue
+uniform vec3 reef_d : source_color = vec3(0.56, 0.48, 0.84);  // violet
 uniform float reef_gain = 1.0;
 
 varying vec3 lpos;
@@ -81,8 +81,8 @@ void fragment() {
 	float across = dot(p - origin, side);
 
 	// The tide line wanders: long lobes, and a slow breathing in and out.
-	float wob = (fbm3(vec2(across * 0.045, TIME * 0.04) + 3.7) - 0.5) * 9.0 + sin(across * 0.23 + TIME * 0.6) * 0.5;
-	float x = along - front - wob;  // > 0 still to come (grey), < 0 the tide has been
+	float wob = (fbm3(vec2(across * 0.06, TIME * 0.04) + 3.7) - 0.5) * 5.0 + sin(across * 0.23 + TIME * 0.6) * 0.4;
+	float x = front + wob - along;  // > 0 the tide has still to come (grey, toward the base), < 0 it has been (out to sea)
 	float ahead = smoothstep(-0.4, 3.5, x);
 
 	// --- The grey film: a dull skin with darker, smoother slicks drifting in it.
@@ -90,9 +90,9 @@ void fragment() {
 	float slick = smoothstep(0.4, 0.62, n);
 	vec3 col = mix(film_col, slick_col, slick);
 	col *= 0.92 + 0.16 * vnoise(p * 0.9 + 5.0);
-	float a = ahead * film * mix(0.56, 0.8, slick);
-	float rough = mix(0.34, 0.12, slick);
-	float spec = 0.45;
+	float a = ahead * film * mix(0.74, 0.9, slick);
+	float rough = mix(0.62, 0.3, slick);
+	float spec = mix(0.04, 0.3, ahead * film);  // only the film has a skin to shine; the rest is the sea's own
 
 	// --- The line itself: broken foam lace, thin streaks left behind it, and fresh water.
 	float lace = fbm3(p * 0.85 + vec2(TIME * 0.22, -TIME * 0.1));
@@ -120,22 +120,30 @@ void fragment() {
 		}
 		// Seen through moving water: the picture below shifts a little.
 		vec2 q = p + vec2(sin(TIME * 0.7 + p.y * 0.35), cos(TIME * 0.6 + p.x * 0.31)) * 0.14;
-		float colony = smoothstep(0.47, 0.7, fbm3(q * 0.15 + 11.0));
-		float fine = detail > 0.5 ? 0.5 + 0.5 * smoothstep(0.25, 0.8, vnoise(q * 2.4) * 0.6 + vnoise(q * 5.1 + 2.0) * 0.4) : 0.78;
-		float habitat = clamp(reefm * 1.1 + smoothstep(5.0, 0.7, depth) * 0.55 + 0.22, 0.0, 1.0) * smoothstep(0.03, 0.3, depth);
-		float hue = vnoise(q * 0.05 + 21.0);
-		float hue2 = vnoise(q * 0.085 + 40.0);
-		vec3 pal = mix(mix(reef_a, reef_b, smoothstep(0.3, 0.7, hue2)), mix(reef_c, reef_d, smoothstep(0.35, 0.65, hue2)), smoothstep(0.42, 0.58, hue));
+		// Reef grounds some tens of metres across; in them coral heads a metre or three wide, each
+		// its own colour, with a soft spill of light in the water round it.
+		float zone = smoothstep(0.34, 0.58, fbm3(q * 0.055 + 11.0));
+		float hn = fbm3(q * 0.5 + 3.0);
+		float heads = smoothstep(0.47, 0.66, hn);
+		float spill = smoothstep(0.34, 0.6, hn) * 0.22;
+		float fine = detail > 0.5 ? 0.3 + 0.7 * smoothstep(0.3, 0.75, vnoise(q * 3.4) * 0.55 + vnoise(q * 7.3 + 2.0) * 0.45) : 0.7;
+		float habitat = clamp(reefm * 0.8 + (1.0 - smoothstep(0.7, 5.0, depth)) * 0.4 + 0.5, 0.0, 1.0) * smoothstep(0.03, 0.3, depth);
+		float colony = (heads * fine + spill) * mix(0.16, 1.0, zone) * habitat;
+		float hue = vnoise(q * 0.21 + 21.0);
+		float hue2 = vnoise(q * 0.33 + 40.0);
+		vec3 pal = mix(mix(reef_a, reef_b, smoothstep(0.35, 0.65, hue2)), mix(reef_c, reef_d, smoothstep(0.35, 0.65, hue2)), smoothstep(0.42, 0.58, hue));
 		float rd = length(p - reef_from) + (fbm3(p * 0.07 + 30.0) - 0.5) * 10.0;
-		float lit = smoothstep(reef_r, reef_r - 12.0, rd);
+		float lit = 1.0 - smoothstep(reef_r - 12.0, reef_r, rd);
 		float crest = exp(-pow((rd - reef_r + 3.0) / 5.5, 2.0));
 		float breathe = 0.86 + 0.14 * sin(TIME * 1.1 + vnoise(q * 0.4) * 6.283);
-		float g = reef * (lit * 0.62 * breathe + crest * 0.55) * colony * fine * habitat * clean;
+		// From above the light comes up through the water; at a low angle the surface mirrors the sky instead.
+		float through = mix(0.35, 1.0, smoothstep(0.06, 0.45, clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0)));
+		float g = reef * (lit * breathe + crest * 0.8) * colony * clean * through;
 		// The wave's own soft front: a faint lift of the whole water as the light passes.
-		float wash = reef * crest * 0.1 * habitat * clean;
-		glow = pal * g * reef_gain + mix(reef_c, fresh_col, 0.5) * wash;
-		col = mix(col, pal * 0.5, clamp(g * 0.5, 0.0, 1.0));
-		a = max(a, clamp(g * 0.42 + wash * 0.5, 0.0, 0.6));
+		float wash = reef * crest * 0.2 * habitat * clean;
+		glow = pal * g * 0.85 * reef_gain + mix(reef_c, fresh_col, 0.5) * wash;
+		col = mix(col, pal * 0.55, clamp(g * 0.55, 0.0, 1.0));
+		a = max(a, clamp(g * 0.55 + wash * 0.5, 0.0, 0.6));
 	}
 
 	// --- Fish: a few schools, each a handful of dark backs that flick as they swim.
@@ -154,16 +162,16 @@ void fragment() {
 				vec2 off = vec2(h21(vec2(fk, 1.7)) - 0.5, h21(vec2(fk, 9.2)) - 0.5) * vec2(5.2, 3.4);
 				off += vec2(sin(TIME * 0.5 + fk), cos(TIME * 0.4 + fk * 1.7)) * 0.25;
 				vec2 f = v - off;
-				float len = 0.36 + 0.2 * h21(vec2(fk, 4.4));
-				f.y += sin(TIME * 5.0 + fk * 2.1 - f.x * 4.0) * 0.035 * smoothstep(0.2, -len, f.x);  // the tail end swings
-				float body = length(vec2(f.x / len, f.y / (len * 0.2)));
-				sh = max(sh, 1.0 - smoothstep(0.65, 1.0, body));
+				float len = 0.24 + 0.12 * h21(vec2(fk, 4.4));
+				f.y += sin(TIME * 5.0 + fk * 2.1 - f.x * 4.0) * 0.035 * (1.0 - smoothstep(-len, 0.2, f.x));  // the tail end swings
+				float body = length(vec2(f.x / len, f.y / (len * 0.24)));
+				sh = max(sh, 1.0 - smoothstep(0.45, 1.0, body));
 			}
 		}
 		sh *= fish_k * clean;
-		col = mix(col, vec3(0.03, 0.06, 0.08), sh);
+		col = mix(col, vec3(0.04, 0.09, 0.12), sh);
 		glow *= 1.0 - sh * 0.85;
-		a = max(a, sh * 0.62);
+		a = max(a, sh * 0.5);
 	}
 
 	ALBEDO = col;

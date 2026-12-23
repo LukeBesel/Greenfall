@@ -19,8 +19,8 @@ void vertex() {
 void fragment() {
 	vec2 c = (UV - 0.5) * 2.0;
 	float r2 = dot(c, c);
-	float core = exp(-r2 * 70.0);
-	float halo = exp(-r2 * 6.0) * 0.16 * (1.0 - smoothstep(0.6, 1.0, r2));
+	float core = exp(-r2 * 34.0);
+	float halo = exp(-r2 * 5.0) * 0.3 * (1.0 - smoothstep(0.5, 1.0, r2));
 	float air = 0.94 + 0.06 * sin(TIME * 2.3 + phase);  // the air between: a slow shimmer, not a blink
-	ALBEDO = tint.rgb * (core * 2.4 + halo) * tint.a * air;
+	ALBEDO = tint.rgb * (core * 2.2 + halo) * tint.a * air;
 }

@@ -118,8 +118,8 @@ func test_every_beat_falls_in_the_shot_that_shows_it() -> void:
 	assert_lte(int(d["lights"]["count_low"]) * 2, int(d["lights"]["count"]), "Low has half the far lights or fewer")
 	assert_lt(int(d["fish"]["schools_low"]), int(d["fish"]["schools"]), "and fewer schools")
 	assert_lte(int(d["fish"]["schools"]), 4, "the shader holds four schools")
-	assert_between(float(d["sky"]["hour_from"]), 0.6, 0.75, "late afternoon")
-	assert_between(float(d["sky"]["hour_to"]), float(d["sky"]["hour_from"]), 0.78, "into dusk, not night")
+	assert_between(float(d["sky"]["hour_from"]), 0.6, 0.75, "a low sun")
+	assert_between(float(d["sky"]["hour_to"]), float(d["sky"]["hour_from"]), 0.718, "into dusk, not night (the aurora is up by 0.72)")
 
 
 func test_the_tide_only_comes_in() -> void:

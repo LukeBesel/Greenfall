@@ -105,3 +105,6 @@ func _dress(w: Node, patch: Node3D) -> void:
 		(sd as SkyDirector).clean_fn = func() -> float: return 1.0
 		(sd as SkyDirector).local_clean_fn = func() -> float: return 1.0
 	print("[tw-finish] preview: %d site(s) restored" % sites)
+	var banner: Node = w.get_node_or_null("WorldBanner")  # the arrival card of a fresh start
+	if banner is CanvasLayer:
+		(banner as CanvasLayer).visible = false
