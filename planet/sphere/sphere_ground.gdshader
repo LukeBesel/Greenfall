@@ -94,6 +94,7 @@ varying vec3 wpos;
 varying vec3 wnrm;
 varying float wet;
 varying float in_town;
+varying vec3 region;  // frost, dust, marsh: how much of each
 varying float verd;  // [v6life] how green a clean cell is (state_tex R on clean land; junk left on junk and water)
 
 void vertex() {
@@ -104,6 +105,10 @@ void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	wet = UV2.y;
+	// Blend the tints, not the biome's number: between a 3 and a 7 the number passes 5, and that drew
+	// a white frost line round every shore of Tidewell.
+	float b_id = floor(st.b * 255.0 / 17.0 + 0.5);
+	region = vec3(b_id == 5.0 ? 1.0 : 0.0, b_id == 4.0 ? 1.0 : 0.0, b_id == 3.0 ? 1.0 : 0.0);
 	rev = abs(float(idx) - reveal_cell) < 0.5 ? 1.0 : 0.0;
 	// [v6life] Split R per vertex (junk on junk and water cells, green on clean ones), so the two
 	// never blend into each other across a cell border.
@@ -138,17 +143,37 @@ float verd_mask(vec3 p) {
 }
 
 vec3 tri(sampler2D t, vec3 p, vec3 w) {
-	return texture(t, p.yz).rgb * w.x + texture(t, p.xz).rgb * w.y + texture(t, p.xy).rgb * w.z;
+	// A side that hardly faces this way is not read at all: on level ground that is often two of the three.
+	vec3 dx = dFdx(p);
+	vec3 dy = dFdy(p);
+	vec3 c = vec3(0.0);
+	if (w.x > 0.0) c += textureGrad(t, p.yz, dx.yz, dy.yz).rgb * w.x;
+	if (w.y > 0.0) c += textureGrad(t, p.xz, dx.xz, dy.xz).rgb * w.y;
+	if (w.z > 0.0) c += textureGrad(t, p.xy, dx.xy, dy.xy).rgb * w.z;
+	return c;
 }
+
+// A second frame, turned against the planet's axes (a plain rotation). A texture laid in both frames
+// meets itself again only after hundreds of metres, so no row of the same stones runs to the horizon.
+const mat3 TURN = mat3(vec3(0.419253, 0.717928, -0.555704), vec3(-0.495347, 0.693851, 0.522687), vec3(0.760828, 0.056128, 0.646522));
 
 void fragment() {
 	vec3 w = pow(abs(wnrm), vec3(4.0));
+	w = max(w / dot(w, vec3(1.0)) - 0.04, 0.0);  // the last few percent of a side go to nothing (tri skips it)
 	w /= dot(w, vec3(1.0));
+	vec3 tpos = TURN * wpos;
+	vec3 tw = pow(abs(TURN * wnrm), vec3(4.0));
+	tw = max(tw / dot(tw, vec3(1.0)) - 0.04, 0.0);
+	tw /= dot(tw, vec3(1.0));
+	// The land changes slowly from place to place: 0 worn and dark, 1 dusty and pale (80 m and 20 m).
+	float drifts = vnoise3(wpos * 0.049 + 4.0);
+	float wide = vnoise3(wpos * 0.0127 + 21.0);
+	float land = smoothstep(0.28, 0.72, wide * 0.64 + drifts * 0.36);
+	vec3 bend = vec3(drifts, wide * 2.0, 1.0 - drifts) * 0.7;  // bends the far mottling's rows out of line
 	float sc = mix(tex_scale, tex_scale * 0.02, far_shell);
 	vec3 p = wpos * sc;
 	float junk = st.r;
 	float state = floor(st.g * 255.0 / 36.0 + 0.5);
-	float biome = floor(st.b * 255.0 / 17.0 + 0.5);
 	float n = dot(tri(tex_rubble, wpos * mix(0.031, 0.002, far_shell), w), vec3(0.33));
 	float dirty = smoothstep(0.38, 0.62, junk + (n - 0.45) * 0.7);
 	float contact = 0.0;
@@ -167,15 +192,15 @@ void fragment() {
 		float hold = rev * smoothstep(reveal_r - reveal_edge, reveal_r, distance(wpos, reveal_from)) * (1.0 - swept);
 		dirty = max(dirty, hold * cover);
 	}
-	vec3 dirt = mix(tri(tex_dirt, p, w), tri(tex_rubble, p * 1.3, w), 0.55) * vec3(0.43, 0.4, 0.37);  // [a2] dark damp grime, as the owner's world target (was 0.6, 0.53, 0.46: pale tan under the noon sun)  // [v1world] grimier (was 0.78, 0.7, 0.62): trashed ground reads dark, as on the flat field
+	vec3 dirt = mix(tri(tex_dirt, p, w), tri(tex_rubble, tpos * sc * 1.3, tw), 0.55) * vec3(0.43, 0.4, 0.37);  // [a2] dark damp grime, as the owner's world target (was 0.6, 0.53, 0.46: pale tan under the noon sun)  // [v1world] grimier (was 0.78, 0.7, 0.62): trashed ground reads dark, as on the flat field
 	float grain = dot(dirt, vec3(0.333));  // [water] pebble detail for the beach (before the far trash mottling)
 	// [v1world] Past the litter carpet's reach the junk ground still reads as trash: bags, rust and
 	// paper mottled from the rubble texture (mipmapped, so stable far off), fading in with distance.
 	float far_k = far_shell > 0.5 ? 1.0 : smoothstep(45.0, 95.0, length(VERTEX));
-	float tl = dot(tri(tex_rubble, wpos * 0.09, w), vec3(0.333));
-	float tl2 = dot(tri(tex_rubble, wpos * 0.23 + 3.7, w), vec3(0.333));
-	vec3 trash = mix(far_dark, far_mid, smoothstep(0.3, 0.46, tl));
-	trash = mix(trash, far_pale, smoothstep(0.55, 0.66, tl2) * 0.7);  // [first-hour] was paler and wider: the far land read as bare sand from the air
+	float tl = dot(tri(tex_rubble, wpos * 0.09 + bend, w), vec3(0.333));
+	float tl2 = dot(tri(tex_rubble, tpos * 0.19 + 3.7 + bend, tw), vec3(0.333));
+	vec3 trash = mix(far_dark, far_mid, smoothstep(0.28, 0.5, tl + (drifts - 0.5) * 0.3));
+	trash = mix(trash, far_pale, smoothstep(0.55, 0.68, tl2 + (tl - 0.42) * 0.35 + (drifts - 0.5) * 0.4 + (land - 0.5) * 0.1) * 0.7 * smoothstep(0.2, 0.7, drifts));  // [first-hour] was paler and wider: the far land read as bare sand from the air
 	// [first-hour] Owner's reference: dark, grimy, wet street ground, not bright orange dry dirt. The
 	// trashed ground sits darker and greyer (its warmth stays in the low sun and the rust).
 	dirt = mix(dirt, vec3(dot(dirt, vec3(0.3, 0.5, 0.2))) * vec3(0.92, 0.95, 1.0), 0.38) * 0.8;
@@ -184,6 +209,7 @@ void fragment() {
 	// grime, lighter; SWEPT = dark damp earth (this `clean`), darker than the dirt it was under, so
 	// the reward reads at a glance; then moss in the cracks, then grass (verd, below).
 	dirt = mix(dirt, vec3(0.2, 0.18, 0.155) * tint_dirt, 0.3 * (1.0 - far_k));
+	dirt *= mix(vec3(0.72, 0.75, 0.8), vec3(1.26, 1.18, 1.06), land);
 	if (ground_drift.a + ground_stain.a > 0.0) {
 		// [anvil-look] World-space, so the patches cross cell borders and stay put. The drift noise
 		// is squeezed along the planet's axis: streaks run east-west, as a steady wind lays them.
@@ -196,7 +222,7 @@ void fragment() {
 		float drift_k = smoothstep(0.48, 0.74, dz + (n - 0.45) * 0.2 + (fray - 0.5) * 0.14) * mix(0.5, 1.0, fray) * ground_drift.a;
 		dirt = mix(dirt, ground_drift.rgb * (0.66 + 0.75 * n), drift_k);
 	}
-	vec3 clean = mix(tri(tex_clean, p, w), tri(tex_dirt, p * 0.7, w), 0.45) * vec3(0.33, 0.305, 0.285) * tint_clean;
+	vec3 clean = mix(tri(tex_clean, p, w), tri(tex_dirt, tpos * sc * 0.7, tw), 0.45) * vec3(0.33, 0.305, 0.285) * tint_clean * mix(0.88, 1.12, land);
 	vec3 grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
 	// The old planted / growing / restored lawn (state 2-4) only where CellVerdure draws no green: on a
 	// self-greening hex it laid a hard-edged lawn over the whole cell the moment its first plant came up.
@@ -253,9 +279,8 @@ void fragment() {
 	green = max(green, gcov);
 	vec3 col = mix(mix(clean, gcol, green), dirt, dirty);
 	// Biome tints (frost, dust, marsh) so regions read from orbit.
-	if (abs(biome - 5.0) < 0.5) col = mix(col, vec3(0.86, 0.9, 0.95), frost_cover);
-	else if (abs(biome - 4.0) < 0.5) col *= vec3(1.12, 0.98, 0.8);
-	else if (abs(biome - 3.0) < 0.5) col *= vec3(0.85, 0.95, 0.8);
+	col = mix(col, vec3(0.86, 0.9, 0.95), frost_cover * region.x);
+	col *= mix(vec3(1.0), vec3(1.12, 0.98, 0.8), region.y) * mix(vec3(1.0), vec3(0.85, 0.95, 0.8), region.z);
 	float water = far_shell > 0.5 ? step(4.5, state) : smoothstep(0.45, 0.8, wet);  // [v1world] chunks: smooth wetness (UV2.y), not the warped owner's state
 	// [art3] (moved up: the shore's patches use it too) world-space noise for damp patches and puddles.
 	float pn = vnoise3(wpos * 0.31) * 0.6 + vnoise3(wpos * 1.17 + 9.0) * 0.4;
@@ -540,6 +565,18 @@ void fragment() {
 	col = mix(col, col * 0.4 + vec3(0.006), puddle);
 	col *= (1.0 - 0.59 * contact) * (1.0 - 0.17 * silt);
 	col = mix(col, col * lod_color, lod_tint);
+	// Stones and grit near the camera catch the sun on one side: the texture's own light and dark taken as
+	// height, shaded here in the colour. (Turning NORMAL instead cost a third of the frame.) It fades
+	// before a stone is a few pixels wide, and with the sun.
+	float bump = (1.0 - smoothstep(0.012, 0.045, fp)) * (1.0 - far_shell) * (1.0 - water) * (1.0 - puddle) * (1.0 - green * 0.8) * (1.0 - surface) * sun_vis;
+	float lie = mix(dot(clean, vec3(0.6)), grain, dirty) * 0.1;
+	vec3 px = dFdx(wpos);
+	vec3 py = dFdy(wpos);
+	vec3 rx = cross(py, wnrm);
+	vec3 ry = cross(wnrm, px);
+	float area = dot(px, rx);
+	vec3 lean = (dFdx(lie) * rx + dFdy(lie) * ry) * sign(area) / max(abs(area), 1e-7);
+	col *= 1.0 - bump * clamp(dot(lean, sun_dir), -0.35, 0.35);
 	ALBEDO = col;
 	ROUGHNESS = mix(mix(mix(mix(0.78, 0.96, dirty), 0.6, water), 1.0, ow), 0.3, damp * (1.0 - ow) * (1.0 - dirty * 0.8));  // [a2] swept earth: its wet patches mirror the sky (art direction's ruling of 9 Dec: 0.25-0.35 in the wet mask); grime is matt
 	ROUGHNESS = mix(ROUGHNESS, 0.14 + max(0.2 * silt, 0.4 * murk) + 0.19 * surface, puddle);
