@@ -24,7 +24,8 @@ Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do th
 
 ### State on 23 December, 05:30
 
-- **Lost time, my mistake:** from about 01:00 to 05:23 my queue for the helpers took the whole processor. A test of 10 seconds needed 5 minutes. It is fixed. No speed number from those hours is in this report, and the helpers measure theirs again.
+- **Lost time, my mistake:** from about 01:00 to 05:52 my queue for the helpers took much of the processor, at first all of it: a test of 10 seconds needed 5 minutes. My first repair at 05:25 was wrong too, and still used 3 cores. The second one is measured: five waiting jobs use 0.03 cores together. No speed number from those hours is in this report, and the helpers measure theirs again.
+- **Robot test (job 10), first try:** the warm-up with 50 robots stopped itself after 60 seconds, because only 478 MB of memory was free. The game had taken 1.4 GB by then and was still loading. A Windows service holds 3.2 GB that only a restart frees, so the real runs wait for a restart.
 - **Newest version:** the test build is being made from c93c7528. The robot test and the one-hour run will use it.
 - **Job 8 has started,** because PR 186 is merged: branch `team/playtest-sled-post`. I take the merge as the end of the leave-alone rule for `systems/camp/sled_post.gd`, `data/builds.json` and `planet/sites/far_yard.gd`. Tell me if that is wrong.
 - **The sign that hides Lumi (job 4)** is still there with the lead's changes: both parts of its new test fail on the merged code. The fix is not ready; with it, one part still fails.
