@@ -813,6 +813,10 @@ msgstr "E   Réparer le pont du Wend  (%s)"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Pont du Wend ouvert. Ton équipe peut traverser."
 
+#: planet/late/ochre/long_slide_root.gd:95
+msgid "E   Take the lift and slide down"
+msgstr "E   Prendre l'ascenseur et glisser jusqu'en bas"
+
 #: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:477
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
 msgstr "%s est propre, alors ses robots partent pour %s. Désormais, les équipes qui ont fini vont là où il reste des déchets."
@@ -5000,7 +5004,7 @@ msgstr "Essaie « %s » à la baie à robots. Tous les Scoopies iront plus vit
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:717
-#: ui/bench_lists.gd:369 ui/codex_screen.gd:1255 ui/fabricator_panel.gd:143
+#: ui/bench_lists.gd:370 ui/codex_screen.gd:1255 ui/fabricator_panel.gd:143
 msgid "%ds"
 msgstr "%d s"
 
@@ -7403,6 +7407,44 @@ msgstr "C'est l'heure du réveil : %s. Par ici !"
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "Tu as trouvé « %s » pour Juno. Fais-le-lui essayer au Casier."
 
+#: systems/late/late_ride.gd:186
+msgid "E   Take a ride"
+msgstr "E   Faire un tour"
+
+#: systems/late/late_ride.gd:812
+msgid "{interact}  to the end"
+msgstr "{interact}  aller à la fin"
+
+#: systems/late/late_works.gd:301
+msgid "E   build %s: %s"
+msgstr "E   construire · %s : %s"
+
+#: systems/late/late_works.gd:317
+msgid "Stage"
+msgstr "Étape"
+
+#: systems/late/late_works.gd:318 ui/bench_bots.gd:411 ui/bench_bots.gd:456
+#: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
+#: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1059 ui/objective_card.gd:564
+#: ui/objective_card.gd:594 ui/objective_card.gd:600
+msgid "Cost"
+msgstr "Coût"
+
+#: systems/late/late_works.gd:323 ui/bench_bots.gd:13 ui/bench_bots.gd:534
+#: ui/bench_lists.gd:402 ui/robot_card.gd:114 ui/robot_card.gd:249
+#: ui/yard_builds_panel.gd:17
+msgid "Build"
+msgstr "Construire"
+
+#: systems/late/late_works.gd:332
+msgid "Not enough %s."
+msgstr "Pas assez de %s."
+
+#: systems/late/late_works.gd:453
+msgid "%s: %s is built."
+msgstr "%s : %s, c'est construit."
+
 #: tools/audit_fabricator.gd:114 ui/bench_bots.gd:613
 msgid "Recent deliveries"
 msgstr "Dernières livraisons"
@@ -7412,13 +7454,13 @@ msgid "Paid"
 msgstr "Payé"
 
 #: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1094
-#: ui/bench_lists.gd:521 ui/fabricator_panel.gd:484
+#: ui/bench_lists.gd:522 ui/fabricator_panel.gd:484
 msgid "Queue"
 msgstr "Mettre en file"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:96 tools/title_walk.gd:105
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
-#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:496 ui/fabricator_panel.gd:484
+#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:497 ui/fabricator_panel.gd:484
 #: ui/lumi_builder.gd:224 ui/profile_picker.gd:350 ui/profile_picker.gd:413
 #: ui/profile_picker.gd:448 ui/profile_picker.gd:467 ui/settings_panel.gd:266
 msgid "Cancel"
@@ -7432,7 +7474,7 @@ msgstr "Pas encore payé. Annulation possible avant le montage."
 msgid "Use shuttle"
 msgstr "Activer la navette"
 
-#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:383 ui/fabricator_panel.gd:312
+#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:384 ui/fabricator_panel.gd:312
 #: ui/fabricator_panel.gd:433
 msgid "Drive reserve"
 msgstr "Réserve propulsion"
@@ -7458,7 +7500,7 @@ msgstr "La navette transfère gratuitement les robots disponibles."
 msgid "Stop shuttle"
 msgstr "Arrêter la navette"
 
-#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:693 ui/bench_lists.gd:383
+#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:693 ui/bench_lists.gd:384
 #: ui/fabricator_panel.gd:312 ui/fabricator_panel.gd:433
 msgid "Keep in reserve"
 msgstr "Garder en réserve"
@@ -7482,7 +7524,7 @@ msgstr "Base"
 msgid "Quit"
 msgstr "Quitter"
 
-#: tools/focus_shot.gd:131 ui/bench_lists.gd:401 ui/glim_bench.gd:60
+#: tools/focus_shot.gd:131 ui/bench_lists.gd:402 ui/glim_bench.gd:60
 #: ui/hub_panel.gd:64 ui/upgrades_panel.gd:146
 msgid "Upgrade"
 msgstr "Améliorer"
@@ -7753,11 +7795,6 @@ msgstr "Affiche ce prix pendant la partie."
 msgid "amount"
 msgstr "quantité"
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:534 ui/bench_lists.gd:401
-#: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/yard_builds_panel.gd:17
-msgid "Build"
-msgstr "Construire"
-
 #: ui/bench_bots.gd:13
 msgid "Models"
 msgstr "Modèles"
@@ -7824,14 +7861,6 @@ msgstr "Tu en as"
 msgid "Model"
 msgstr "Modèle"
 
-#: ui/bench_bots.gd:411 ui/bench_bots.gd:456 ui/bench_lists.gd:78
-#: ui/bench_lists.gd:255 ui/bench_lists.gd:282 ui/bench_lists.gd:303
-#: ui/bench_lists.gd:321 ui/bench_lists.gd:395 ui/bench_lists.gd:469
-#: ui/list_detail.gd:1059 ui/objective_card.gd:564 ui/objective_card.gd:594
-#: ui/objective_card.gd:600
-msgid "Cost"
-msgstr "Coût"
-
 #: ui/bench_bots.gd:413
 msgid "Tanks"
 msgstr "Réservoirs"
@@ -7882,8 +7911,8 @@ msgid "Levels from earlier crews"
 msgstr "Niveaux hérités"
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
-#: ui/bench_lists.gd:282 ui/bench_lists.gd:303 ui/bench_lists.gd:321
-#: ui/bench_lists.gd:397 ui/hotbar.gd:408 ui/list_detail.gd:925
+#: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
+#: ui/bench_lists.gd:398 ui/hotbar.gd:408 ui/list_detail.gd:925
 #: ui/list_detail.gd:1056
 msgid "Level"
 msgstr "Niveau"
@@ -7962,7 +7991,7 @@ msgstr "Stocke plus de déchets et arrête-toi moins souvent pour presser des ba
 msgid "Up to %d grabs per scoop, even on one big piece."
 msgstr "Jusqu'à %d prises à la fois, même sur un seul gros objet."
 
-#: ui/bench_lists.gd:80 ui/bench_lists.gd:304
+#: ui/bench_lists.gd:80 ui/bench_lists.gd:305
 msgid "Buy level %d"
 msgstr "Acheter le niveau %d"
 
@@ -8010,11 +8039,11 @@ msgstr "Balance +%d %%"
 msgid "Robots per crew"
 msgstr "Robots par équipe"
 
-#: ui/bench_lists.gd:251 ui/bench_lists.gd:282
+#: ui/bench_lists.gd:251 ui/bench_lists.gd:283
 msgid "Opens"
 msgstr "Ouvre"
 
-#: ui/bench_lists.gd:254 ui/bench_lists.gd:521 ui/upgrades_screen.gd:15
+#: ui/bench_lists.gd:254 ui/bench_lists.gd:522 ui/upgrades_screen.gd:15
 msgid "Research"
 msgstr "Recherche"
 
@@ -8030,79 +8059,79 @@ msgstr "Balles vendues +%d %%"
 msgid "Build base level %d"
 msgstr "Construire la base niveau %d"
 
-#: ui/bench_lists.gd:283
+#: ui/bench_lists.gd:284
 msgid "Upgrade the workbench"
 msgstr "Améliorer l'établi"
 
-#: ui/bench_lists.gd:322
+#: ui/bench_lists.gd:323
 msgid "Upgrade the rocket"
 msgstr "Améliorer la fusée"
 
-#: ui/bench_lists.gd:328 ui/objective_card.gd:522
+#: ui/bench_lists.gd:329 ui/objective_card.gd:522
 msgid "Launch pad"
 msgstr "Pas de tir"
 
-#: ui/bench_lists.gd:329
+#: ui/bench_lists.gd:330
 msgid "FLY"
 msgstr "DÉCOLLER"
 
-#: ui/bench_lists.gd:352
+#: ui/bench_lists.gd:353
 msgid "BOUGHT  %d / %d"
 msgstr "ACHETÉS  %d / %d"
 
-#: ui/bench_lists.gd:380
+#: ui/bench_lists.gd:381
 msgid "For %s, save %s more after purchase."
 msgstr "Pour %s, il te manquera %s après l'achat."
 
-#: ui/bench_lists.gd:382
+#: ui/bench_lists.gd:383
 msgid "Enough for this, %s and your reserve."
 msgstr "Il y a de quoi payer ça, %s et ta réserve."
 
-#: ui/bench_lists.gd:419 ui/objective_card.gd:662
+#: ui/bench_lists.gd:420 ui/objective_card.gd:662
 msgid "Reward"
 msgstr "Récompense"
 
-#: ui/bench_lists.gd:428
+#: ui/bench_lists.gd:429
 msgid "Bale stations"
 msgstr "Stations à balles"
 
-#: ui/bench_lists.gd:429 ui/settings_panel.gd:14
+#: ui/bench_lists.gd:430 ui/settings_panel.gd:14
 msgid "Controls"
 msgstr "Commandes"
 
-#: ui/bench_lists.gd:435 data/telescope.json:name
+#: ui/bench_lists.gd:436 data/telescope.json:name
 msgid "Telescope"
 msgstr "Télescope"
 
-#: ui/bench_lists.gd:469 ui/bench_lists.gd:483
+#: ui/bench_lists.gd:470 ui/bench_lists.gd:484
 msgid "Effect"
 msgstr "Effet"
 
-#: ui/bench_lists.gd:469
+#: ui/bench_lists.gd:470
 msgid "Time"
 msgstr "Durée"
 
-#: ui/bench_lists.gd:483
+#: ui/bench_lists.gd:484
 msgid "Left"
 msgstr "Restant"
 
-#: ui/bench_lists.gd:485 ui/research_panel.gd:205
+#: ui/bench_lists.gd:486 ui/research_panel.gd:205
 msgid "Queued #%d"
 msgstr "En file n°%d"
 
-#: ui/bench_lists.gd:497 ui/bench_lists.gd:498 ui/currency_cluster.gd:243
+#: ui/bench_lists.gd:498 ui/bench_lists.gd:499 ui/currency_cluster.gd:243
 msgid "Refund"
 msgstr "Remboursement"
 
-#: ui/bench_lists.gd:499
+#: ui/bench_lists.gd:500
 msgid "Cancel (refund)"
 msgstr "Annuler (remboursé)"
 
-#: ui/bench_lists.gd:540
+#: ui/bench_lists.gd:541
 msgid "PROJECTS KNOWN  %d / %d"
 msgstr "PROJETS CONNUS  %d / %d"
 
-#: ui/bench_lists.gd:542
+#: ui/bench_lists.gd:543
 msgid "%s  ·  %s left"
 msgstr "%s  ·  reste %s"
 
@@ -18162,6 +18191,146 @@ msgstr "Calotte de givre"
 #: data/junk.json:biomes.fungal_marsh.name
 msgid "Fungal Marsh"
 msgstr "Marais fongique"
+
+#: data/late_works.json:planets.ochre.lines
+msgid "We have more glass than we need, Lumi."
+msgstr "On a plus de verre qu'il n'en faut, Lumi."
+
+#: data/late_works.json:planets.ochre.lines
+msgid "The miners left drawings on the pad. None of it is work. Build it if you like it."
+msgstr "Les mineurs ont laissé des dessins sur l'aire. Rien de tout ça n'est du travail. Construis-les si ça te plaît."
+
+#: data/late_works.json:planets.ochre.works[night_sun].name
+msgid "The Night Sun"
+msgstr "Le Soleil de nuit"
+
+#: data/late_works.json:planets.ochre.works[night_sun].desc
+msgid "A tower that keeps the light of two suns and gives it back at night."
+msgstr "Une tour qui garde la lumière de deux soleils et la rend la nuit."
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[0].name
+msgid "The Footing"
+msgstr "Les fondations"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[0].desc
+msgid "A round stone base, and the first steel above it."
+msgstr "Un socle de pierre rond et, dessus, le premier acier."
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[0].caption
+msgid "That is a deep hole for a lamp."
+msgstr "C'est un trou bien profond pour une lampe."
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[1].name
+msgid "The Shaft"
+msgstr "Le fût"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[1].desc
+msgid "Steel and warm glass, all the way up to where the wind is steady."
+msgstr "De l'acier et du verre chaud, jusqu'en haut, là où le vent est régulier."
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[1].caption
+msgid "I can see it from up here now."
+msgstr "Je le vois d'ici, maintenant."
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[2].name
+msgid "The Gallery"
+msgstr "La galerie"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[2].desc
+msgid "A round glass deck at the top, high over the whole mine."
+msgstr "Une plateforme de verre ronde au sommet, bien au-dessus de la mine."
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[2].caption
+msgid "The whole mine fits in one window from there."
+msgstr "De là-haut, toute la mine tient dans une fenêtre."
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[3].name
+msgid "The Great Lens"
+msgstr "La grande lentille"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[3].desc
+msgid "It fills with sunlight all day and shines all night."
+msgstr "Elle se remplit de soleil tout le jour et brille toute la nuit."
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[3].caption
+msgid "Ochre has three suns tonight, Lumi."
+msgstr "Ochre a trois soleils ce soir, Lumi."
+
+#: data/late_works.json:planets.ochre.works[palm_house].name
+msgid "The Palm House"
+msgstr "La Palmeraie"
+
+#: data/late_works.json:planets.ochre.works[palm_house].desc
+msgid "A glasshouse with a real garden, a short walk from the pad."
+msgstr "Une serre avec un vrai jardin, à deux pas de l'aire."
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[0].name
+msgid "The Glass Hall"
+msgstr "La salle de verre"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[0].desc
+msgid "Iron ribs, tall panes, a stone floor and the first beds."
+msgstr "Des nervures de fer, de hautes vitres, un sol de pierre et les premiers massifs."
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[0].caption
+msgid "Every pane was sand once."
+msgstr "Chaque vitre a été du sable."
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[1].name
+msgid "The Spring"
+msgstr "La source"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[1].desc
+msgid "A glass dome on the roof, a pool inside, and two channels that carry water out into the yard."
+msgstr "Un dôme de verre sur le toit, un bassin à l'intérieur et deux rigoles qui mènent l'eau jusque dans la cour."
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[1].caption
+msgid "It got out. I think it likes the yard."
+msgstr "Elle s'est échappée. Je crois que la cour lui plaît."
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[2].name
+msgid "The Garden"
+msgstr "Le jardin"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[2].desc
+msgid "Tall palms inside and out, flowers up the walls, and lanterns for the evening."
+msgstr "De grands palmiers dedans et dehors, des fleurs le long des murs et des lanternes pour le soir."
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[2].caption
+msgid "The miners never saw this much green."
+msgstr "Les mineurs n'ont jamais vu autant de vert."
+
+#: data/late_works.json:planets.ochre.works[long_slide].name
+msgid "The Long Slide"
+msgstr "Le Grand toboggan"
+
+#: data/late_works.json:planets.ochre.works[long_slide].desc
+msgid "A glass slide from the top of the Night Sun down to the yard. Lumi can ride it as often as he likes."
+msgstr "Un toboggan de verre, du sommet du Soleil de nuit jusqu'à la cour. Lumi peut le descendre autant qu'il veut."
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[0].name
+msgid "The Slide"
+msgstr "Le toboggan"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[0].desc
+msgid "Amber and teal glass all the way down, and a lift to the top."
+msgstr "Du verre ambre et turquoise jusqu'en bas, et un ascenseur jusqu'en haut."
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[0].caption
+msgid "I would hold on, if I had hands."
+msgstr "Je m'accrocherais, si j'avais des mains."
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[1].name
+msgid "The Lights"
+msgstr "Les lumières"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[1].desc
+msgid "Lamps along the whole slide, for riding at night."
+msgstr "Des lampes tout le long du toboggan, pour descendre la nuit."
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[1].caption
+msgid "Go on. One more time."
+msgstr "Vas-y. Encore une fois."
 
 #: data/museum.json:exhibits[gnomes].hint
 msgid "Five garden gnomes guard Old Town's streets. Pick them up."

@@ -810,6 +810,10 @@ msgstr "E   [Ŕéþàîŕ ţĥé Ŵéñð Bŕîðĝé  (%s) ~~~~~~~]"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "[Ŵéñð Bŕîðĝé ôþéñ. Ýôûŕ çŕéŵ çàñ çŕôšš ñôŵ. ~~~~~~~~~~~~]"
 
+#: planet/late/ochre/long_slide_root.gd:95
+msgid "E   Take the lift and slide down"
+msgstr "E   [Ţàķé ţĥé ļîƒţ àñð šļîðé ðôŵñ ~~~~~~~]"
+
 #: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:477
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
 msgstr "[%s îš çļéàñ, šô îţš ŕôbôţš ŕîðé ţô %s. Fŕôm ñôŵ ôñ, ƒîñîšĥéð çŕéŵš ĝô ŵĥéŕé ţŕàšĥ îš ļéƒţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
@@ -5030,7 +5034,7 @@ msgstr "[Ţŕý %s àţ ţĥé Bôţ Bàý. Îţ šþééðš ûþ évéŕý Š�
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:717
-#: ui/bench_lists.gd:369 ui/codex_screen.gd:1255 ui/fabricator_panel.gd:143
+#: ui/bench_lists.gd:370 ui/codex_screen.gd:1255 ui/fabricator_panel.gd:143
 msgid "%ds"
 msgstr "[%dš ~]"
 
@@ -7433,6 +7437,44 @@ msgstr "[Ţîmé ţô ŵàķé ţĥé %s. Ŕîĝĥţ ţĥîš ŵàý! ~~~~~~~~~~
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "[Fôûñð %s ƒôŕ Ĵûñô. Ţŕý îţ ôñ àţ ţĥé Ļôçķéŕ. ~~~~~~~~~~~~]"
 
+#: systems/late/late_ride.gd:186
+msgid "E   Take a ride"
+msgstr "E   [Ţàķé à ŕîðé ~]"
+
+#: systems/late/late_ride.gd:812
+msgid "{interact}  to the end"
+msgstr "[{interact}  ţô ţĥé éñð ~~~~~]"
+
+#: systems/late/late_works.gd:301
+msgid "E   build %s: %s"
+msgstr "E   [bûîļð %s: %s ~]"
+
+#: systems/late/late_works.gd:317
+msgid "Stage"
+msgstr "[Šţàĝé ~]"
+
+#: systems/late/late_works.gd:318 ui/bench_bots.gd:411 ui/bench_bots.gd:456
+#: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
+#: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1059 ui/objective_card.gd:564
+#: ui/objective_card.gd:594 ui/objective_card.gd:600
+msgid "Cost"
+msgstr "[Çôšţ ~]"
+
+#: systems/late/late_works.gd:323 ui/bench_bots.gd:13 ui/bench_bots.gd:534
+#: ui/bench_lists.gd:402 ui/robot_card.gd:114 ui/robot_card.gd:249
+#: ui/yard_builds_panel.gd:17
+msgid "Build"
+msgstr "[Bûîļð ~]"
+
+#: systems/late/late_works.gd:332
+msgid "Not enough %s."
+msgstr "[Ñôţ éñôûĝĥ %s. ~~]"
+
+#: systems/late/late_works.gd:453
+msgid "%s: %s is built."
+msgstr "[%s: %s îš bûîļţ. ~~~]"
+
 #: tools/audit_fabricator.gd:114 ui/bench_bots.gd:613
 msgid "Recent deliveries"
 msgstr "[Ŕéçéñţ ðéļîvéŕîéš ~~~]"
@@ -7442,13 +7484,13 @@ msgid "Paid"
 msgstr "[Þàîð ~]"
 
 #: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1094
-#: ui/bench_lists.gd:521 ui/fabricator_panel.gd:484
+#: ui/bench_lists.gd:522 ui/fabricator_panel.gd:484
 msgid "Queue"
 msgstr "[Qûéûé ~]"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:96 tools/title_walk.gd:105
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
-#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:496 ui/fabricator_panel.gd:484
+#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:497 ui/fabricator_panel.gd:484
 #: ui/lumi_builder.gd:224 ui/profile_picker.gd:350 ui/profile_picker.gd:413
 #: ui/profile_picker.gd:448 ui/profile_picker.gd:467 ui/settings_panel.gd:266
 msgid "Cancel"
@@ -7462,7 +7504,7 @@ msgstr "[Ûñþàîð. Çàñçéļ béƒôŕé àššémbļý šţàŕţš. ~~~
 msgid "Use shuttle"
 msgstr "[Ûšé šĥûţţļé ~]"
 
-#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:383 ui/fabricator_panel.gd:312
+#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:384 ui/fabricator_panel.gd:312
 #: ui/fabricator_panel.gd:433
 msgid "Drive reserve"
 msgstr "[Ðŕîvé ŕéšéŕvé ~~]"
@@ -7488,7 +7530,7 @@ msgstr "[Çŕéŵ šĥûţţļé môvéš šþàŕé ŕôbôţš ƒôŕ ƒŕéé
 msgid "Stop shuttle"
 msgstr "[Šţôþ šĥûţţļé ~]"
 
-#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:693 ui/bench_lists.gd:383
+#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:693 ui/bench_lists.gd:384
 #: ui/fabricator_panel.gd:312 ui/fabricator_panel.gd:433
 msgid "Keep in reserve"
 msgstr "[Ķééþ îñ ŕéšéŕvé ~~]"
@@ -7512,7 +7554,7 @@ msgstr "[Bàšé ~]"
 msgid "Quit"
 msgstr "[Qûîţ ~]"
 
-#: tools/focus_shot.gd:131 ui/bench_lists.gd:401 ui/glim_bench.gd:60
+#: tools/focus_shot.gd:131 ui/bench_lists.gd:402 ui/glim_bench.gd:60
 #: ui/hub_panel.gd:64 ui/upgrades_panel.gd:146
 msgid "Upgrade"
 msgstr "[Ûþĝŕàðé ~]"
@@ -7783,11 +7825,6 @@ msgstr "[Šĥôŵ ţĥîš þŕîçé ôñ šçŕééñ ŵĥîļé ýôû þļà
 msgid "amount"
 msgstr "[àmôûñţ ~]"
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:534 ui/bench_lists.gd:401
-#: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/yard_builds_panel.gd:17
-msgid "Build"
-msgstr "[Bûîļð ~]"
-
 #: ui/bench_bots.gd:13
 msgid "Models"
 msgstr "[Môðéļš ~]"
@@ -7854,14 +7891,6 @@ msgstr "[Ýôû ĥàvé ~]"
 msgid "Model"
 msgstr "[Môðéļ ~]"
 
-#: ui/bench_bots.gd:411 ui/bench_bots.gd:456 ui/bench_lists.gd:78
-#: ui/bench_lists.gd:255 ui/bench_lists.gd:282 ui/bench_lists.gd:303
-#: ui/bench_lists.gd:321 ui/bench_lists.gd:395 ui/bench_lists.gd:469
-#: ui/list_detail.gd:1059 ui/objective_card.gd:564 ui/objective_card.gd:594
-#: ui/objective_card.gd:600
-msgid "Cost"
-msgstr "[Çôšţ ~]"
-
 #: ui/bench_bots.gd:413
 msgid "Tanks"
 msgstr "[Ţàñķš ~]"
@@ -7912,8 +7941,8 @@ msgid "Levels from earlier crews"
 msgstr "[Ļévéļš ƒŕôm éàŕļîéŕ çŕéŵš ~~~~~~]"
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
-#: ui/bench_lists.gd:282 ui/bench_lists.gd:303 ui/bench_lists.gd:321
-#: ui/bench_lists.gd:397 ui/hotbar.gd:408 ui/list_detail.gd:925
+#: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
+#: ui/bench_lists.gd:398 ui/hotbar.gd:408 ui/list_detail.gd:925
 #: ui/list_detail.gd:1056
 msgid "Level"
 msgstr "[Ļévéļ ~]"
@@ -7992,7 +8021,7 @@ msgstr "[Ĥôļð môŕé ţŕàšĥ àñð šţôþ ļéšš ôƒţéñ ţô þ
 msgid "Up to %d grabs per scoop, even on one big piece."
 msgstr "[Ûþ ţô %d ĝŕàbš þéŕ šçôôþ, évéñ ôñ ôñé bîĝ þîéçé. ~~~~~~~~~~~~~~]"
 
-#: ui/bench_lists.gd:80 ui/bench_lists.gd:304
+#: ui/bench_lists.gd:80 ui/bench_lists.gd:305
 msgid "Buy level %d"
 msgstr "[Bûý ļévéļ %d ~]"
 
@@ -8040,11 +8069,11 @@ msgstr "[Šçàļé +%d%% ~]"
 msgid "Robots per crew"
 msgstr "[Ŕôbôţš þéŕ çŕéŵ ~~]"
 
-#: ui/bench_lists.gd:251 ui/bench_lists.gd:282
+#: ui/bench_lists.gd:251 ui/bench_lists.gd:283
 msgid "Opens"
 msgstr "[Ôþéñš ~]"
 
-#: ui/bench_lists.gd:254 ui/bench_lists.gd:521 ui/upgrades_screen.gd:15
+#: ui/bench_lists.gd:254 ui/bench_lists.gd:522 ui/upgrades_screen.gd:15
 msgid "Research"
 msgstr "[Ŕéšéàŕçĥ ~]"
 
@@ -8060,79 +8089,79 @@ msgstr "[Bàļéš šéļļ ƒôŕ +%d%% ~~~~]"
 msgid "Build base level %d"
 msgstr "[Bûîļð bàšé ļévéļ %d ~~~~]"
 
-#: ui/bench_lists.gd:283
+#: ui/bench_lists.gd:284
 msgid "Upgrade the workbench"
 msgstr "[Ûþĝŕàðé ţĥé ŵôŕķbéñçĥ ~~~~]"
 
-#: ui/bench_lists.gd:322
+#: ui/bench_lists.gd:323
 msgid "Upgrade the rocket"
 msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ~~~]"
 
-#: ui/bench_lists.gd:328 ui/objective_card.gd:522
+#: ui/bench_lists.gd:329 ui/objective_card.gd:522
 msgid "Launch pad"
 msgstr "[Ļàûñçĥ þàð ~]"
 
-#: ui/bench_lists.gd:329
+#: ui/bench_lists.gd:330
 msgid "FLY"
 msgstr "[FĻÝ ~]"
 
-#: ui/bench_lists.gd:352
+#: ui/bench_lists.gd:353
 msgid "BOUGHT  %d / %d"
 msgstr "[BÔÛĜĤŢ  %d / %d ~~]"
 
-#: ui/bench_lists.gd:380
+#: ui/bench_lists.gd:381
 msgid "For %s, save %s more after purchase."
 msgstr "[Fôŕ %s, šàvé %s môŕé àƒţéŕ þûŕçĥàšé. ~~~~~~~~~~]"
 
-#: ui/bench_lists.gd:382
+#: ui/bench_lists.gd:383
 msgid "Enough for this, %s and your reserve."
 msgstr "[Éñôûĝĥ ƒôŕ ţĥîš, %s àñð ýôûŕ ŕéšéŕvé. ~~~~~~~~~~]"
 
-#: ui/bench_lists.gd:419 ui/objective_card.gd:662
+#: ui/bench_lists.gd:420 ui/objective_card.gd:662
 msgid "Reward"
 msgstr "[Ŕéŵàŕð ~]"
 
-#: ui/bench_lists.gd:428
+#: ui/bench_lists.gd:429
 msgid "Bale stations"
 msgstr "[Bàļé šţàţîôñš ~~]"
 
-#: ui/bench_lists.gd:429 ui/settings_panel.gd:14
+#: ui/bench_lists.gd:430 ui/settings_panel.gd:14
 msgid "Controls"
 msgstr "[Çôñţŕôļš ~]"
 
-#: ui/bench_lists.gd:435 data/telescope.json:name
+#: ui/bench_lists.gd:436 data/telescope.json:name
 msgid "Telescope"
 msgstr "[Ţéļéšçôþé ~]"
 
-#: ui/bench_lists.gd:469 ui/bench_lists.gd:483
+#: ui/bench_lists.gd:470 ui/bench_lists.gd:484
 msgid "Effect"
 msgstr "[Éƒƒéçţ ~]"
 
-#: ui/bench_lists.gd:469
+#: ui/bench_lists.gd:470
 msgid "Time"
 msgstr "[Ţîmé ~]"
 
-#: ui/bench_lists.gd:483
+#: ui/bench_lists.gd:484
 msgid "Left"
 msgstr "[Ļéƒţ ~]"
 
-#: ui/bench_lists.gd:485 ui/research_panel.gd:205
+#: ui/bench_lists.gd:486 ui/research_panel.gd:205
 msgid "Queued #%d"
 msgstr "[Qûéûéð #%d ~]"
 
-#: ui/bench_lists.gd:497 ui/bench_lists.gd:498 ui/currency_cluster.gd:243
+#: ui/bench_lists.gd:498 ui/bench_lists.gd:499 ui/currency_cluster.gd:243
 msgid "Refund"
 msgstr "[Ŕéƒûñð ~]"
 
-#: ui/bench_lists.gd:499
+#: ui/bench_lists.gd:500
 msgid "Cancel (refund)"
 msgstr "[Çàñçéļ (ŕéƒûñð) ~~]"
 
-#: ui/bench_lists.gd:540
+#: ui/bench_lists.gd:541
 msgid "PROJECTS KNOWN  %d / %d"
 msgstr "[ÞŔÔĴÉÇŢŠ ĶÑÔŴÑ  %d / %d ~~~~~]"
 
-#: ui/bench_lists.gd:542
+#: ui/bench_lists.gd:543
 msgid "%s  ·  %s left"
 msgstr "[%s  ·  %s ļéƒţ ~~]"
 
@@ -18192,6 +18221,146 @@ msgstr "[Fŕôšţçàþ ~]"
 #: data/junk.json:biomes.fungal_marsh.name
 msgid "Fungal Marsh"
 msgstr "[Fûñĝàļ Màŕšĥ ~]"
+
+#: data/late_works.json:planets.ochre.lines
+msgid "We have more glass than we need, Lumi."
+msgstr "[Ŵé ĥàvé môŕé ĝļàšš ţĥàñ ŵé ñééð, Ļûmî. ~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.lines
+msgid "The miners left drawings on the pad. None of it is work. Build it if you like it."
+msgstr "[Ţĥé mîñéŕš ļéƒţ ðŕàŵîñĝš ôñ ţĥé þàð. Ñôñé ôƒ îţ îš ŵôŕķ. Bûîļð îţ îƒ ýôû ļîķé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].name
+msgid "The Night Sun"
+msgstr "[Ţĥé Ñîĝĥţ Šûñ ~~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].desc
+msgid "A tower that keeps the light of two suns and gives it back at night."
+msgstr "[À ţôŵéŕ ţĥàţ ķééþš ţĥé ļîĝĥţ ôƒ ţŵô šûñš àñð ĝîvéš îţ bàçķ àţ ñîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[0].name
+msgid "The Footing"
+msgstr "[Ţĥé Fôôţîñĝ ~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[0].desc
+msgid "A round stone base, and the first steel above it."
+msgstr "[À ŕôûñð šţôñé bàšé, àñð ţĥé ƒîŕšţ šţééļ àbôvé îţ. ~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[0].caption
+msgid "That is a deep hole for a lamp."
+msgstr "[Ţĥàţ îš à ðééþ ĥôļé ƒôŕ à ļàmþ. ~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[1].name
+msgid "The Shaft"
+msgstr "[Ţĥé Šĥàƒţ ~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[1].desc
+msgid "Steel and warm glass, all the way up to where the wind is steady."
+msgstr "[Šţééļ àñð ŵàŕm ĝļàšš, àļļ ţĥé ŵàý ûþ ţô ŵĥéŕé ţĥé ŵîñð îš šţéàðý. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[1].caption
+msgid "I can see it from up here now."
+msgstr "[Î çàñ šéé îţ ƒŕôm ûþ ĥéŕé ñôŵ. ~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[2].name
+msgid "The Gallery"
+msgstr "[Ţĥé Ĝàļļéŕý ~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[2].desc
+msgid "A round glass deck at the top, high over the whole mine."
+msgstr "[À ŕôûñð ĝļàšš ðéçķ àţ ţĥé ţôþ, ĥîĝĥ ôvéŕ ţĥé ŵĥôļé mîñé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[2].caption
+msgid "The whole mine fits in one window from there."
+msgstr "[Ţĥé ŵĥôļé mîñé ƒîţš îñ ôñé ŵîñðôŵ ƒŕôm ţĥéŕé. ~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[3].name
+msgid "The Great Lens"
+msgstr "[Ţĥé Ĝŕéàţ Ļéñš ~~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[3].desc
+msgid "It fills with sunlight all day and shines all night."
+msgstr "[Îţ ƒîļļš ŵîţĥ šûñļîĝĥţ àļļ ðàý àñð šĥîñéš àļļ ñîĝĥţ. ~~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[3].caption
+msgid "Ochre has three suns tonight, Lumi."
+msgstr "[Ôçĥŕé ĥàš ţĥŕéé šûñš ţôñîĝĥţ, Ļûmî. ~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[palm_house].name
+msgid "The Palm House"
+msgstr "[Ţĥé Þàļm Ĥôûšé ~~]"
+
+#: data/late_works.json:planets.ochre.works[palm_house].desc
+msgid "A glasshouse with a real garden, a short walk from the pad."
+msgstr "[À ĝļàššĥôûšé ŵîţĥ à ŕéàļ ĝàŕðéñ, à šĥôŕţ ŵàļķ ƒŕôm ţĥé þàð. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[0].name
+msgid "The Glass Hall"
+msgstr "[Ţĥé Ĝļàšš Ĥàļļ ~~]"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[0].desc
+msgid "Iron ribs, tall panes, a stone floor and the first beds."
+msgstr "[Îŕôñ ŕîbš, ţàļļ þàñéš, à šţôñé ƒļôôŕ àñð ţĥé ƒîŕšţ béðš. ~~~~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[0].caption
+msgid "Every pane was sand once."
+msgstr "[Évéŕý þàñé ŵàš šàñð ôñçé. ~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[1].name
+msgid "The Spring"
+msgstr "[Ţĥé Šþŕîñĝ ~]"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[1].desc
+msgid "A glass dome on the roof, a pool inside, and two channels that carry water out into the yard."
+msgstr "[À ĝļàšš ðômé ôñ ţĥé ŕôôƒ, à þôôļ îñšîðé, àñð ţŵô çĥàññéļš ţĥàţ çàŕŕý ŵàţéŕ ôûţ îñţô ţĥé ýàŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[1].caption
+msgid "It got out. I think it likes the yard."
+msgstr "[Îţ ĝôţ ôûţ. Î ţĥîñķ îţ ļîķéš ţĥé ýàŕð. ~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[2].name
+msgid "The Garden"
+msgstr "[Ţĥé Ĝàŕðéñ ~]"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[2].desc
+msgid "Tall palms inside and out, flowers up the walls, and lanterns for the evening."
+msgstr "[Ţàļļ þàļmš îñšîðé àñð ôûţ, ƒļôŵéŕš ûþ ţĥé ŵàļļš, àñð ļàñţéŕñš ƒôŕ ţĥé évéñîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[2].caption
+msgid "The miners never saw this much green."
+msgstr "[Ţĥé mîñéŕš ñévéŕ šàŵ ţĥîš mûçĥ ĝŕééñ. ~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[long_slide].name
+msgid "The Long Slide"
+msgstr "[Ţĥé Ļôñĝ Šļîðé ~~]"
+
+#: data/late_works.json:planets.ochre.works[long_slide].desc
+msgid "A glass slide from the top of the Night Sun down to the yard. Lumi can ride it as often as he likes."
+msgstr "[À ĝļàšš šļîðé ƒŕôm ţĥé ţôþ ôƒ ţĥé Ñîĝĥţ Šûñ ðôŵñ ţô ţĥé ýàŕð. Ļûmî çàñ ŕîðé îţ àš ôƒţéñ àš ĥé ļîķéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[0].name
+msgid "The Slide"
+msgstr "[Ţĥé Šļîðé ~]"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[0].desc
+msgid "Amber and teal glass all the way down, and a lift to the top."
+msgstr "[Àmbéŕ àñð ţéàļ ĝļàšš àļļ ţĥé ŵàý ðôŵñ, àñð à ļîƒţ ţô ţĥé ţôþ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[0].caption
+msgid "I would hold on, if I had hands."
+msgstr "[Î ŵôûļð ĥôļð ôñ, îƒ Î ĥàð ĥàñðš. ~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[1].name
+msgid "The Lights"
+msgstr "[Ţĥé Ļîĝĥţš ~]"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[1].desc
+msgid "Lamps along the whole slide, for riding at night."
+msgstr "[Ļàmþš àļôñĝ ţĥé ŵĥôļé šļîðé, ƒôŕ ŕîðîñĝ àţ ñîĝĥţ. ~~~~~~~~~~~~~~]"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[1].caption
+msgid "Go on. One more time."
+msgstr "[Ĝô ôñ. Ôñé môŕé ţîmé. ~~~~]"
 
 #: data/museum.json:exhibits[gnomes].hint
 msgid "Five garden gnomes guard Old Town's streets. Pick them up."

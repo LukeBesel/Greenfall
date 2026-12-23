@@ -813,6 +813,10 @@ msgstr "E   Wend橋を修理  （%s）"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend橋が開通。これでクルーも渡れるよ。"
 
+#: planet/late/ochre/long_slide_root.gd:95
+msgid "E   Take the lift and slide down"
+msgstr "E   リフトで上がってすべりおりる"
+
 #: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:477
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
 msgstr "%sがきれいになったので、ロボットたちは%sへ向かう。これからは、仕事を終えたクルーがゴミの残る場所へ行く。"
@@ -4991,7 +4995,7 @@ msgstr "ボットベイで「%s」を試そう。Scoopieがみんな速くなる
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:717
-#: ui/bench_lists.gd:369 ui/codex_screen.gd:1255 ui/fabricator_panel.gd:143
+#: ui/bench_lists.gd:370 ui/codex_screen.gd:1255 ui/fabricator_panel.gd:143
 msgid "%ds"
 msgstr "%d秒"
 
@@ -7380,6 +7384,44 @@ msgstr "%sを起こそう。こっちだよ！"
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "Juno用の「%s」を見つけたよ。ロッカーで試着してみよう。"
 
+#: systems/late/late_ride.gd:186
+msgid "E   Take a ride"
+msgstr "E   乗ってみる"
+
+#: systems/late/late_ride.gd:812
+msgid "{interact}  to the end"
+msgstr "{interact}  終わりまで進む"
+
+#: systems/late/late_works.gd:301
+msgid "E   build %s: %s"
+msgstr "E   %sを建てる：%s"
+
+#: systems/late/late_works.gd:317
+msgid "Stage"
+msgstr "段階"
+
+#: systems/late/late_works.gd:318 ui/bench_bots.gd:411 ui/bench_bots.gd:456
+#: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
+#: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1059 ui/objective_card.gd:564
+#: ui/objective_card.gd:594 ui/objective_card.gd:600
+msgid "Cost"
+msgstr "コスト"
+
+#: systems/late/late_works.gd:323 ui/bench_bots.gd:13 ui/bench_bots.gd:534
+#: ui/bench_lists.gd:402 ui/robot_card.gd:114 ui/robot_card.gd:249
+#: ui/yard_builds_panel.gd:17
+msgid "Build"
+msgstr "建造"
+
+#: systems/late/late_works.gd:332
+msgid "Not enough %s."
+msgstr "%sが足りない。"
+
+#: systems/late/late_works.gd:453
+msgid "%s: %s is built."
+msgstr "%s：%sが完成した。"
+
 #: tools/audit_fabricator.gd:114 ui/bench_bots.gd:613
 msgid "Recent deliveries"
 msgstr "最近の配送"
@@ -7389,13 +7431,13 @@ msgid "Paid"
 msgstr "支払済み"
 
 #: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1094
-#: ui/bench_lists.gd:521 ui/fabricator_panel.gd:484
+#: ui/bench_lists.gd:522 ui/fabricator_panel.gd:484
 msgid "Queue"
 msgstr "予約する"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:96 tools/title_walk.gd:105
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
-#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:496 ui/fabricator_panel.gd:484
+#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:497 ui/fabricator_panel.gd:484
 #: ui/lumi_builder.gd:224 ui/profile_picker.gd:350 ui/profile_picker.gd:413
 #: ui/profile_picker.gd:448 ui/profile_picker.gd:467 ui/settings_panel.gd:266
 msgid "Cancel"
@@ -7409,7 +7451,7 @@ msgstr "未払いです。組み立て前ならキャンセルできます。"
 msgid "Use shuttle"
 msgstr "シャトルを使う"
 
-#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:383 ui/fabricator_panel.gd:312
+#: tools/audit_fabricator.gd:439 ui/bench_lists.gd:384 ui/fabricator_panel.gd:312
 #: ui/fabricator_panel.gd:433
 msgid "Drive reserve"
 msgstr "ドライブ用の積立"
@@ -7435,7 +7477,7 @@ msgstr "クルーシャトルで手の空いたロボットを無料で移動で
 msgid "Stop shuttle"
 msgstr "シャトル停止"
 
-#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:693 ui/bench_lists.gd:383
+#: tools/audit_fabricator.gd:526 ui/bench_bots.gd:693 ui/bench_lists.gd:384
 #: ui/fabricator_panel.gd:312 ui/fabricator_panel.gd:433
 msgid "Keep in reserve"
 msgstr "積立分"
@@ -7459,7 +7501,7 @@ msgstr "基地"
 msgid "Quit"
 msgstr "終了"
 
-#: tools/focus_shot.gd:131 ui/bench_lists.gd:401 ui/glim_bench.gd:60
+#: tools/focus_shot.gd:131 ui/bench_lists.gd:402 ui/glim_bench.gd:60
 #: ui/hub_panel.gd:64 ui/upgrades_panel.gd:146
 msgid "Upgrade"
 msgstr "アップグレード"
@@ -7730,11 +7772,6 @@ msgstr "プレイ中にこの価格を表示します。"
 msgid "amount"
 msgstr "個数"
 
-#: ui/bench_bots.gd:13 ui/bench_bots.gd:534 ui/bench_lists.gd:401
-#: ui/robot_card.gd:114 ui/robot_card.gd:249 ui/yard_builds_panel.gd:17
-msgid "Build"
-msgstr "建造"
-
 #: ui/bench_bots.gd:13
 msgid "Models"
 msgstr "モデル"
@@ -7801,14 +7838,6 @@ msgstr "所持数"
 msgid "Model"
 msgstr "モデル"
 
-#: ui/bench_bots.gd:411 ui/bench_bots.gd:456 ui/bench_lists.gd:78
-#: ui/bench_lists.gd:255 ui/bench_lists.gd:282 ui/bench_lists.gd:303
-#: ui/bench_lists.gd:321 ui/bench_lists.gd:395 ui/bench_lists.gd:469
-#: ui/list_detail.gd:1059 ui/objective_card.gd:564 ui/objective_card.gd:594
-#: ui/objective_card.gd:600
-msgid "Cost"
-msgstr "コスト"
-
 #: ui/bench_bots.gd:413
 msgid "Tanks"
 msgstr "タンク"
@@ -7858,8 +7887,8 @@ msgid "Levels from earlier crews"
 msgstr "引き継いだレベル"
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
-#: ui/bench_lists.gd:282 ui/bench_lists.gd:303 ui/bench_lists.gd:321
-#: ui/bench_lists.gd:397 ui/hotbar.gd:408 ui/list_detail.gd:925
+#: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
+#: ui/bench_lists.gd:398 ui/hotbar.gd:408 ui/list_detail.gd:925
 #: ui/list_detail.gd:1056
 msgid "Level"
 msgstr "レベル"
@@ -7938,7 +7967,7 @@ msgstr "ゴミがたくさん入り、ベールを作るために止まる回数
 msgid "Up to %d grabs per scoop, even on one big piece."
 msgstr "一度に最大%d回つかめる。大きなゴミ1個にも有効。"
 
-#: ui/bench_lists.gd:80 ui/bench_lists.gd:304
+#: ui/bench_lists.gd:80 ui/bench_lists.gd:305
 msgid "Buy level %d"
 msgstr "レベル%dを買う"
 
@@ -7986,11 +8015,11 @@ msgstr "はかり +%d%%"
 msgid "Robots per crew"
 msgstr "クルーごとのロボット数"
 
-#: ui/bench_lists.gd:251 ui/bench_lists.gd:282
+#: ui/bench_lists.gd:251 ui/bench_lists.gd:283
 msgid "Opens"
 msgstr "解放"
 
-#: ui/bench_lists.gd:254 ui/bench_lists.gd:521 ui/upgrades_screen.gd:15
+#: ui/bench_lists.gd:254 ui/bench_lists.gd:522 ui/upgrades_screen.gd:15
 msgid "Research"
 msgstr "研究"
 
@@ -8006,79 +8035,79 @@ msgstr "ベールの売値 +%d%%"
 msgid "Build base level %d"
 msgstr "基地レベル%dを建設"
 
-#: ui/bench_lists.gd:283
+#: ui/bench_lists.gd:284
 msgid "Upgrade the workbench"
 msgstr "作業台をアップグレード"
 
-#: ui/bench_lists.gd:322
+#: ui/bench_lists.gd:323
 msgid "Upgrade the rocket"
 msgstr "ロケットをアップグレード"
 
-#: ui/bench_lists.gd:328 ui/objective_card.gd:522
+#: ui/bench_lists.gd:329 ui/objective_card.gd:522
 msgid "Launch pad"
 msgstr "発射台"
 
-#: ui/bench_lists.gd:329
+#: ui/bench_lists.gd:330
 msgid "FLY"
 msgstr "飛ぶ"
 
-#: ui/bench_lists.gd:352
+#: ui/bench_lists.gd:353
 msgid "BOUGHT  %d / %d"
 msgstr "購入済み  %d / %d"
 
-#: ui/bench_lists.gd:380
+#: ui/bench_lists.gd:381
 msgid "For %s, save %s more after purchase."
 msgstr "購入後、%sを作るにはあと%s必要だよ。"
 
-#: ui/bench_lists.gd:382
+#: ui/bench_lists.gd:383
 msgid "Enough for this, %s and your reserve."
 msgstr "これと%sの費用を払っても、積立は残ります。"
 
-#: ui/bench_lists.gd:419 ui/objective_card.gd:662
+#: ui/bench_lists.gd:420 ui/objective_card.gd:662
 msgid "Reward"
 msgstr "報酬"
 
-#: ui/bench_lists.gd:428
+#: ui/bench_lists.gd:429
 msgid "Bale stations"
 msgstr "ベールステーション"
 
-#: ui/bench_lists.gd:429 ui/settings_panel.gd:14
+#: ui/bench_lists.gd:430 ui/settings_panel.gd:14
 msgid "Controls"
 msgstr "操作"
 
-#: ui/bench_lists.gd:435 data/telescope.json:name
+#: ui/bench_lists.gd:436 data/telescope.json:name
 msgid "Telescope"
 msgstr "望遠鏡"
 
-#: ui/bench_lists.gd:469 ui/bench_lists.gd:483
+#: ui/bench_lists.gd:470 ui/bench_lists.gd:484
 msgid "Effect"
 msgstr "効果"
 
-#: ui/bench_lists.gd:469
+#: ui/bench_lists.gd:470
 msgid "Time"
 msgstr "時間"
 
-#: ui/bench_lists.gd:483
+#: ui/bench_lists.gd:484
 msgid "Left"
 msgstr "残り"
 
-#: ui/bench_lists.gd:485 ui/research_panel.gd:205
+#: ui/bench_lists.gd:486 ui/research_panel.gd:205
 msgid "Queued #%d"
 msgstr "予約%d番目"
 
-#: ui/bench_lists.gd:497 ui/bench_lists.gd:498 ui/currency_cluster.gd:243
+#: ui/bench_lists.gd:498 ui/bench_lists.gd:499 ui/currency_cluster.gd:243
 msgid "Refund"
 msgstr "返却"
 
-#: ui/bench_lists.gd:499
+#: ui/bench_lists.gd:500
 msgid "Cancel (refund)"
 msgstr "キャンセル（返却）"
 
-#: ui/bench_lists.gd:540
+#: ui/bench_lists.gd:541
 msgid "PROJECTS KNOWN  %d / %d"
 msgstr "習得済みの研究  %d / %d"
 
-#: ui/bench_lists.gd:542
+#: ui/bench_lists.gd:543
 msgid "%s  ·  %s left"
 msgstr "%s  ·  残り %s"
 
@@ -18132,6 +18161,146 @@ msgstr "フロストキャップ"
 #: data/junk.json:biomes.fungal_marsh.name
 msgid "Fungal Marsh"
 msgstr "キノコの湿地"
+
+#: data/late_works.json:planets.ochre.lines
+msgid "We have more glass than we need, Lumi."
+msgstr "ガラスがもう使いきれないほどあるよ、Lumi。"
+
+#: data/late_works.json:planets.ochre.lines
+msgid "The miners left drawings on the pad. None of it is work. Build it if you like it."
+msgstr "鉱山の人たちが、着陸パッドに図面を残していった。どれも仕事じゃない。気に入ったら建ててみて。"
+
+#: data/late_works.json:planets.ochre.works[night_sun].name
+msgid "The Night Sun"
+msgstr "夜の太陽"
+
+#: data/late_works.json:planets.ochre.works[night_sun].desc
+msgid "A tower that keeps the light of two suns and gives it back at night."
+msgstr "ふたつの太陽の光をためて、夜に返してくれる塔。"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[0].name
+msgid "The Footing"
+msgstr "土台"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[0].desc
+msgid "A round stone base, and the first steel above it."
+msgstr "丸い石の土台と、その上の最初の鉄骨。"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[0].caption
+msgid "That is a deep hole for a lamp."
+msgstr "ランプひとつに、ずいぶん深い穴だね。"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[1].name
+msgid "The Shaft"
+msgstr "塔の柱"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[1].desc
+msgid "Steel and warm glass, all the way up to where the wind is steady."
+msgstr "鋼とあたたかい色のガラスが、風のおだやかな高さまで続く。"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[1].caption
+msgid "I can see it from up here now."
+msgstr "ここからも見えるようになったよ。"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[2].name
+msgid "The Gallery"
+msgstr "展望台"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[2].desc
+msgid "A round glass deck at the top, high over the whole mine."
+msgstr "鉱山を見わたす、てっぺんの丸いガラスの床。"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[2].caption
+msgid "The whole mine fits in one window from there."
+msgstr "あそこからなら、鉱山がまるごと窓ひとつに入るね。"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[3].name
+msgid "The Great Lens"
+msgstr "大きなレンズ"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[3].desc
+msgid "It fills with sunlight all day and shines all night."
+msgstr "昼は太陽の光をため、夜はずっと光り続ける。"
+
+#: data/late_works.json:planets.ochre.works[night_sun].stages[3].caption
+msgid "Ochre has three suns tonight, Lumi."
+msgstr "今夜のOchreには太陽が三つあるよ、Lumi。"
+
+#: data/late_works.json:planets.ochre.works[palm_house].name
+msgid "The Palm House"
+msgstr "ヤシの温室"
+
+#: data/late_works.json:planets.ochre.works[palm_house].desc
+msgid "A glasshouse with a real garden, a short walk from the pad."
+msgstr "着陸パッドからすぐの、本物の庭があるガラスの家。"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[0].name
+msgid "The Glass Hall"
+msgstr "ガラスの広間"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[0].desc
+msgid "Iron ribs, tall panes, a stone floor and the first beds."
+msgstr "鉄の骨組み、背の高いガラス、石の床、そして最初の花だん。"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[0].caption
+msgid "Every pane was sand once."
+msgstr "どのガラスも、昔は砂だったんだよ。"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[1].name
+msgid "The Spring"
+msgstr "泉"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[1].desc
+msgid "A glass dome on the roof, a pool inside, and two channels that carry water out into the yard."
+msgstr "屋根にはガラスのドーム、中には池、そして庭へ水を運ぶ二本の水路。"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[1].caption
+msgid "It got out. I think it likes the yard."
+msgstr "水が外に出ちゃった。庭が気に入ったみたい。"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[2].name
+msgid "The Garden"
+msgstr "庭園"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[2].desc
+msgid "Tall palms inside and out, flowers up the walls, and lanterns for the evening."
+msgstr "中にも外にも高いヤシの木、壁をのぼる花、夕方のためのランタン。"
+
+#: data/late_works.json:planets.ochre.works[palm_house].stages[2].caption
+msgid "The miners never saw this much green."
+msgstr "鉱山の人たちは、こんなにたくさんの緑を見たことがなかったんだね。"
+
+#: data/late_works.json:planets.ochre.works[long_slide].name
+msgid "The Long Slide"
+msgstr "長いすべり台"
+
+#: data/late_works.json:planets.ochre.works[long_slide].desc
+msgid "A glass slide from the top of the Night Sun down to the yard. Lumi can ride it as often as he likes."
+msgstr "夜の太陽のてっぺんから庭まで続くガラスのすべり台。Lumiは何度でもすべれる。"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[0].name
+msgid "The Slide"
+msgstr "すべり台"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[0].desc
+msgid "Amber and teal glass all the way down, and a lift to the top."
+msgstr "下までずっと琥珀色と青緑のガラス。上まではリフトで。"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[0].caption
+msgid "I would hold on, if I had hands."
+msgstr "わたしに手があったら、しっかりつかまるけどね。"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[1].name
+msgid "The Lights"
+msgstr "灯り"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[1].desc
+msgid "Lamps along the whole slide, for riding at night."
+msgstr "夜でもすべれるように、すべり台にずっと並ぶランプ。"
+
+#: data/late_works.json:planets.ochre.works[long_slide].stages[1].caption
+msgid "Go on. One more time."
+msgstr "さあ、もう一回。"
 
 #: data/museum.json:exhibits[gnomes].hint
 msgid "Five garden gnomes guard Old Town's streets. Pick them up."
