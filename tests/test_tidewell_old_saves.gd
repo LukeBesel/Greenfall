@@ -105,7 +105,7 @@ func test_chapters_that_are_left_out_do_not_come_up_one_by_one() -> void:
 	_awake(range(1, 12))
 	card.step = _at(card, "hub_wake_11")
 	card.complete()
-	assert_gte(card.step, card.chain.size(), "and with Far Rig awake the story is over")
+	assert_eq(card.current()["id"], "tw_pct25", "with Far Rig awake only the clean share for the way onward is left")
 
 
 ## One of the three woken as a side base: only the two others are asked for, each by its own name.
