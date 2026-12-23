@@ -985,6 +985,11 @@ func _fix_hiccup() -> void:
 
 # --- Wildlife visit ----------------------------------------------------------------------------
 
+## How far off a visitor may stand: a walk that fits in the visit. The planet's greenest hex can be
+## at another base, across the sea.
+const VISIT_M: float = 120.0
+
+
 func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	var hl: HexLevels = world.get("hex_levels") as HexLevels
 	var need: int = int(d.get("requires", {}).get("hex_level", 4))
@@ -994,7 +999,7 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	if hl:
 		for h: Variant in hl.levels:
 			var l: int = int(hl.levels[h])
-			if l >= need and (best < 0 or l > best_l or (l == best_l and world.field.hex_center(int(h)).distance_to(pp) < world.field.hex_center(best).distance_to(pp))):
+			if l >= need and OrbitUp.ground_dist(pp, world.field.hex_center(int(h))) <= VISIT_M and (best < 0 or l > best_l or (l == best_l and world.field.hex_center(int(h)).distance_to(pp) < world.field.hex_center(best).distance_to(pp))):
 				best = int(h)
 				best_l = l
 	if not _resume.is_empty():  # [v15qa] the saved visit: the same hex
