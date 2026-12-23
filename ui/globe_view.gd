@@ -282,6 +282,8 @@ func _ready() -> void:
 		var r: HBoxContainer = UITheme.stat_row(k[1], k[2])
 		r.name = k[0]
 		_rows.add_child(r)
+	_key_cb = UITheme.colorblind()
+	Settings.changed.connect(_repaint_key)
 	_age = UITheme.label("", 13, UITheme.GOLD)
 	b1.add_child(_age)
 	_ark = UITheme.label("", 13, MapGlyphs.LEAF)  # [bloom] Seed Ark / Verdance Bloom line
@@ -1908,3 +1910,24 @@ func focus_on(cell: int, at_once: bool = true) -> void:
 ## Legend / bar colour for a cell state (colour-blind palette aware).
 func _legend_col(state: int) -> Color:
 	return UITheme.globe_state_color(state, COLORS.get(state, Color.WHITE))
+
+
+## The card's colours are the ones it was built with.
+var _key_cb: bool = false
+
+
+## The globe is painted again when the colour-blind colours go on or off. The card beside it (the
+## bar, the key, the rows) has to name the same colours.
+func _repaint_key() -> void:
+	if _key_cb == UITheme.colorblind():
+		return
+	_key_cb = UITheme.colorblind()
+	_bar.add_theme_stylebox_override("fill", UITheme.box(_legend_col(PlanetData.State.CLEAN), Color(0, 0, 0, 0), 0, 4, 0))
+	_bar.add_theme_stylebox_override("background", UITheme.box(Color(_legend_col(PlanetData.State.JUNK), 0.35), Color(0, 0, 0, 0), 0, 4, 0))
+	var dots: Dictionary = {_legend.get_child(0): PlanetData.State.JUNK, _legend.get_child(1): PlanetData.State.CLEAN,
+		_legend.get_child(2): PlanetData.State.RESTORED, _rows.get_node("junk"): PlanetData.State.JUNK,
+		_rows.get_node("clean"): PlanetData.State.CLEAN, _rows.get_node("planted"): PlanetData.State.PLANTED,
+		_rows.get_node("growing"): PlanetData.State.GROWING, _rows.get_node("restored"): PlanetData.State.RESTORED}
+	for row: Node in dots:
+		(row.get_child(0) as Panel).add_theme_stylebox_override("panel", UITheme.box(_legend_col(dots[row]), Color(0, 0, 0, 0), 0, 6, 0))
+	_area_sig = ""  # the bases' rows are built again at the next refresh
