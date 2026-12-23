@@ -33,10 +33,10 @@ var _poll: float = 0.0
 var _solid_sig: String = ""  # [yard-obstacles] last solid_signature() the crew was told about
 var _bench_sign: Node3D  # [v6yard]
 var _roof_sign: Node3D
-## Where the Air Scrubbers stand (site-local): a bank on the pad's east edge between the signal
-## tower and the Locker, facing the yard. Three along the kerb first, then three in front of them.
-const SCRUBBER_AT := Vector3(9.45, 0, -5.2)
-const SCRUBBER_STEP := Vector2(1.95, 1.6)  # a row further into the yard, the next unit along the kerb
+## Where the Air Scrubbers stand (site-local): a bank on the pad's south edge between the crashed pod
+## and the Bot Bay, facing the yard, in pairs from the kerb inward.
+const SCRUBBER_AT := Vector3(4.7, 0, 9.3)
+const SCRUBBER_STEP := Vector2(1.6, 1.95)  # the unit beside it, the next pair further into the yard
 const SIGN_ON_BENCH := Vector3(-0.35, 1.84, -0.32)   # in the bench's "Upper": on the pegboard's top shelf
 const SIGN_ON_ROOF := Vector3(0.0, 2.55, 1.27)       # shack-local: on the roof's raised front edge
 
@@ -329,8 +329,8 @@ func solid_signature() -> String:
 
 ## Where Air Scrubber `i` stands (site-local) and which way it faces.
 static func scrubber_xf(i: int) -> Transform3D:
-	var at := SCRUBBER_AT + Vector3(-SCRUBBER_STEP.x * float(i / 3), 0, SCRUBBER_STEP.y * float(i % 3))
-	return Transform3D(Basis(Vector3.UP, -PI * 0.5), at)
+	var at := SCRUBBER_AT + Vector3(-SCRUBBER_STEP.x * float(i % 2), 0, -SCRUBBER_STEP.y * float(i / 2))
+	return Transform3D(Basis(Vector3.UP, PI), at)
 
 
 ## One unit for every Air Scrubber bought (GameState.world.hub_scrubbers; Hub runs logic-only on
