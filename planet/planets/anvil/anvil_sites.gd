@@ -74,6 +74,8 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 ## [orbE] build() behind the globe's loading screen: the hub yard yields between its steps
 ## (BuildBudget) so no frame runs over ~1 s; the landmarks build at once, as before. Same result.
 static func build_async(site_root: Node3D, site_id: String, stage: int, restoration: float, opts: Dictionary = {}) -> Node3D:
+	if DevHooks.has("anvil-tour"):  # dev: Anvil's bases on the globe in one run (anvil_tour.gd)
+		(load("res://planet/planets/anvil/anvil_tour.gd") as GDScript).call("maybe_start", site_root)
 	if not is_hub(site_id) or not BuildBudget.active():
 		return build(site_root, site_id, stage, restoration, opts)
 	var kit: AnvilEnv = AnvilEnv.kit()
