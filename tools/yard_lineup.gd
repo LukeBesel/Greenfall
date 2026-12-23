@@ -10,6 +10,12 @@ extends Node3D
 const SHOTS: Dictionary = {
 	"yard": [Vector3(7.5, 7.5, 11.0), Vector3(-1.5, 0.3, -0.5)],
 	"shack": [Vector3(1.2, 2.6, 4.2), Vector3(-4.6, 1.0, 1.4)],
+	# the yard's generator (its control box toward +Z) and street lantern, close
+	"generator": [Vector3(-2.7, 1.5, 1.9), Vector3(-5.2, 0.6, -0.7)],
+	"generator_back": [Vector3(-7.6, 1.5, -3.2), Vector3(-5.2, 0.6, -0.7)],
+	"lamp": [Vector3(7.4, 2.6, 3.4), Vector3(4.2, 2.0, -3.0)],
+	"lamp_head": [Vector3(5.5, 3.2, -0.9), Vector3(4.2, 3.55, -3.0)],
+	"lamp_foot": [Vector3(5.8, 1.5, -0.6), Vector3(4.2, 0.75, -3.0)],
 	"bench": [Vector3(23.2, 2.2, 2.6), Vector3(20.0, 0.8, 0.0)],
 	"locker": [Vector3(-4.0, 1.9, 7.4), Vector3(-6.4, 1.1, 4.6)],
 	"builds": [Vector3(40.5, 3.6, 6.8), Vector3(40.5, 0.6, 0.0)],
