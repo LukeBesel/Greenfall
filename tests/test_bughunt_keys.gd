@@ -5,12 +5,15 @@ extends GutTest
 var _world: Node3D
 var _was_enabled: bool
 var _args: Dictionary
+var _homeward: Variant
 
 
 func before_all() -> void:
 	_was_enabled = SaveManager.enabled
 	_args = DevHooks.args.duplicate()
 	SaveManager.enabled = false
+	_homeward = CradleMode._p().get("homeward")
+	CradleMode._p()["homeward"] = {}  # a finished Verdance in the tester's own profile would start its ending here
 	for k: String in ["fresh", "orbit", "no-intro"]:
 		DevHooks.args[k] = "1"
 	GameState.new_game()
@@ -32,6 +35,7 @@ func after_all() -> void:
 		await get_tree().process_frame
 	get_tree().paused = false
 	DevHooks.args = _args
+	CradleMode._p()["homeward"] = _homeward if _homeward is Dictionary else {}
 	SaveManager.enabled = _was_enabled
 	Settings.reset_bindings()
 	GameState.new_game()
