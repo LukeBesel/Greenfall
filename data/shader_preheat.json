@@ -216,6 +216,11 @@
 		"res://art/shaders/worker_far.gdshader",
 		"res://art/shaders/worker_wheel.gdshader",
 		"res://robots/worker_tool.gdshader",
+		"res://story/finish/verdance_finish_ground.gdshader",
+		"res://story/finish/verdance_finish_halo.gdshader",
+		"res://story/finish/verdance_finish_lamp.gdshader",
+		"res://story/finish/verdance_finish_plant.gdshader",
+		"res://story/finish/verdance_finish_water.gdshader",
 		"res://systems/glim/glim_fabric.gdshader"
 	],
 	"materials": [

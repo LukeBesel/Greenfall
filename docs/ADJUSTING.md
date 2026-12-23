@@ -570,6 +570,19 @@ new planet needs only its block (keyed by its id in `data/homeward.json`). After
 `python3 tools/extract_strings.py` and fill the six languages (docs/LOCALIZATION.md). Check with
 `godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_story_arc.gd -gexit`.
 
+## Verdance's film at 100% (the lights on the Wend)
+
+Every number is in `story/finish/verdance_finish.json`; `_doc` in it says what each means.
+
+| To change | Edit |
+|---|---|
+| When a shot starts, its camera | `shots`: `at`, `from`, `to` (`via` bends the move), `look_from`, `look_to`, `fov`. Keep `found` and `now` the same camera |
+| When the river turns, how slowly | `turn`, `dissolve_s` |
+| How fast green, windows and lamps spread from Lumi | `waves`: `[second, metres]` |
+| How many windows are lit | `lit`: `front` (by the river), `back` |
+| How dark it is | `hour` (0.75 = sunset); the dead river's grey: `grey` |
+| Sounds and WREN's two lines | `cues`, `lines` (the words are `LINES` in `verdance_finish.gd`) |
+
 ## The opening film (v9intro, rewritten and re-shot by v11film)
 
 The film a new game opens with is a shot table: `data/intro_shots.json`. `story/intro.gd` plays
