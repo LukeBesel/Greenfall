@@ -574,6 +574,8 @@ func sea_spot(p: Vector3, far: bool = false) -> bool:
 ## Visible lake surface: in city districts a lake hex's kerbs and lots sit above the water line,
 ## so only its road area shows open water.
 func open_water(p: Vector3) -> bool:
+	if _globe and FaunaShore.wet(self, p) < FaunaShore.AFLOAT:
+		return false  # the bank of a water cell: a duck swam over the sand
 	var lay: CityLayout = world.field.layout
 	return lay == null or lay.wild or lay.surface_at(p.x, p.z) == CityLayout.Surface.ROAD
 
@@ -938,8 +940,8 @@ func _phys_clear(p: Vector3, r: float) -> bool:
 	q.collision_mask = 1 | (PhysLayers.PROP if _globe else 0)  # [orbB] the site prefabs build with prop colliders
 	if not w3.direct_space_state.intersect_shape(q, 1).is_empty():
 		return false
-	# Nor under a low deck (a bridge's ramp over the bank): out of sight in there.
-	var ray := PhysicsRayQueryParameters3D.create(_w(p + Vector3(0, DECK_M, 0)), _w(p + Vector3(0, 0.4, 0)), q.collision_mask)
+	# Nor under a low deck or in a ramp (a bridge's end over the bank): out of sight in there.
+	var ray := PhysicsRayQueryParameters3D.create(_w(p + Vector3(0, DECK_M, 0)), _w(p + Vector3(0, 0.18, 0)), q.collision_mask)
 	ray.hit_from_inside = true
 	return w3.direct_space_state.intersect_ray(ray).is_empty()
 
@@ -1570,7 +1572,7 @@ func _wander_target(a: Animal, r: float) -> Vector3:
 		var p: Vector3 = a.home + Vector3(_rng.randf_range(-r, r), 0, _rng.randf_range(-r, r))
 		var mid: Vector3 = (p + a.pos) * 0.5
 		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and FaunaRules.spot_ok(world.field, _w(mid), 0.25, junk_ok) and not near_outpost(p) \
-				and spot_free(p, a.sp, a.kind, a, a.size) and not space.blocked(mid, FaunaSpace.radius_of(a.sp, a.kind) * 0.7 * a.size):
+				and spot_free(p, a.sp, a.kind, a, a.size) and not _props_blocked(mid, FaunaSpace.radius_of(a.sp, a.kind) * 0.7 * a.size):
 			p.y = _ground_y(p)
 			return p
 	return a.pos
@@ -1599,8 +1601,8 @@ func _update(a: Animal, dt: float) -> void:
 					_leave(a)
 					return
 			elif (not FaunaRules.spot_ok(world.field, _w(a.pos), 0.2, false) and not FaunaShore.beach(self, a.pos)) or _props_blocked(a.pos, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.8):
-				if a.act == "sleep":
-					FaunaLife.end(a)  # not a place to lie
+				if a.act != "":
+					FaunaLife.end(a)  # not a place to lie or to drink
 				a.target = _wander_target(a, 4.0)
 				a.state = St.WALK
 	if a.kind != "school" and a.kind != "swarm":

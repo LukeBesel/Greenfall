@@ -6,6 +6,7 @@ extends RefCounted
 ## stood over the water in one place and drank from the sand two metres short of it in another.
 
 const DRY: float = 0.62  # wetness up to which a land animal walks; the water stands from about 0.69
+const AFLOAT: float = 0.76  # and from which there is water to swim in
 const DEEP_M: float = 0.2  # no lower than this under the land: that is where the water stands
 
 static var _job: SphereChunkJob  # the ground's own sums, so the two never differ

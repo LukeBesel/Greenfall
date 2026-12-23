@@ -411,7 +411,7 @@ static func _path_ok(fa: Fauna, a: Fauna.Animal, to: Vector3) -> bool:
 	var n: int = maxi(1, int(a.pos.distance_to(to) / 1.2))
 	for i: int in range(1, n):
 		var p: Vector3 = a.pos.lerp(to, float(i) / n)
-		if (not FaunaRules.spot_ok(f, fa._w(p), 0.25) and not FaunaShore.beach(fa, p)) or fa.space.blocked(p, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.7):
+		if (not FaunaRules.spot_ok(f, fa._w(p), 0.25) and not FaunaShore.beach(fa, p)) or fa._props_blocked(p, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.7):
 			return false
 	return true
 
