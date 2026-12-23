@@ -131,8 +131,8 @@ def _wall(k: Kit, s: int) -> None:
         k.box((0.30, 2.22, 0.20), (x, 1.57, 0.70), "paint:" + CREAM, bevel=0, keep=True, faces="xXzZ")
         k.box((0.34, 0.26, 0.24), (x, 0.33, 0.70), DARK, bevel=0, keep=True, faces="xXzZY")
     k.box((0.30, 2.50, 0.16), (x, 1.47, -1.60), FRAME_D, bevel=0, keep=True, faces="xXzZ")
-    k.box((0.07, 2.36, 2.12), (s * 1.565, 1.42, -0.45), SHELL, bevel=0, keep=True, faces="xX")
-    k.box((0.05, 2.36, 2.12), (s * 1.325, 1.42, -0.45), LINER, bevel=0, keep=True, faces="xX")
+    k.box((0.07, 2.46, 2.12), (s * 1.565, 1.47, -0.45), SHELL, bevel=0, keep=True, faces="xX")
+    k.box((0.05, 2.46, 2.12), (s * 1.325, 1.47, -0.45), LINER, bevel=0, keep=True, faces="xX")
     k.box((0.36, 0.10, 2.56), (x, 2.75, -0.40), FRAME, bevel=0.025, keep=True)
     if k.far:
         return
@@ -430,12 +430,13 @@ def _head(k: Kit) -> None:
     k.box((0.46, 0.28, 0.016), (0, 0.02, fz + 0.006), "worn:" + STEEL_M, bevel=0, keep=1, faces="ZxXyY")
     lx, ly = -0.09, 0.02
     if k.near:
-        k.lathe([(0.118, 0.0), (0.118, 0.09), (0.128, 0.09), (0.128, 0.12), (0.10, 0.12), (0.094, 0.095), (0.0, 0.095)], (lx, ly, fz + 0.012), "worn:" + STEEL_D, (90, 0, 0), seg=14, keep=True, caps=False, crease=30.0)
-        k.lathe([(0.093, 0.0), (0.0, 0.0)], (lx, ly, fz + 0.1085), "paint:16222d", (90, 0, 0), seg=14, keep=True, caps=False)
+        k.lathe([(0.118, 0.0), (0.118, 0.09), (0.128, 0.09)], (lx, ly, fz + 0.012), "worn:" + STEEL_M, (90, 0, 0), seg=14, keep=True, caps=False, crease=30.0)
+        k.lathe([(0.128, 0.09), (0.128, 0.12), (0.10, 0.12), (0.094, 0.095)], (lx, ly, fz + 0.012), "steel:" + STEEL, (90, 0, 0), seg=14, keep=True, caps=False, crease=30.0)
+        k.lathe([(0.094, 0.0), (0.058, 0.0)], (lx, ly, fz + 0.1075), "paint:1b2c3a", (90, 0, 0), seg=14, keep=True, caps=False)
+        k.lathe([(0.058, -0.004), (0.0, -0.012)], (lx, ly, fz + 0.1075), "paint:2c4a5e", (90, 0, 0), seg=14, keep=True, caps=False)
     else:
         k.lathe([(0.122, 0.0), (0.122, 0.12), (0.095, 0.12)], (lx, ly, fz + 0.012), "worn:" + STEEL_D, (90, 0, 0), seg=14, keep=True, caps=False, crease=30.0)
         k.lathe([(0.095, 0.0), (0.0, 0.0)], (lx, ly, fz + 0.131), "paint:16222d", (90, 0, 0), seg=14, keep=True, caps=False)
-    k.lathe([(0.045, 0.0), (0.0, 0.0)], (lx, ly, fz + 0.110), "paint:2a4152", (90, 0, 0), seg=8, keep=False, caps=False, size=0.1)
     k.box((0.11, 0.06, 0.03), (0.14, -0.055, fz + 0.02), "worn:" + STEEL_D, bevel=0, keep=False, faces="ZxXyY")
     k.quad((0.085, 0.036), (0.14, -0.055, fz + 0.0355), GLASS, keep=False)
     k.box((0.03, 0.03, 0.01), (0.18, 0.10, fz + 0.016), "pilot:" + AMBER, bevel=0, keep=False, faces="ZxXyY")
@@ -581,6 +582,11 @@ def _housing(k: Kit) -> None:
         k.box((0.40, 0.20, 0.012), (sx * 0.311, 0.50, 0), "panel:" + CREAM_D, (0, sx * 90, 0), bevel=0, fit=True, keep=False, faces="ZxXyY")
         _bar_handle(k, 0.14, (sx * 0.317, 0.575, 0.0), (0, sx * 90, 90), stand=0.025)
     _louvre(k, 0.30, 0.14, (0, 0.50, -0.272), "paint:" + CREAM_D, (0, 180, 0), slats=3)
+    # The front's mounting face, where the sensor bar bolts on in the last stage.
+    k.box((0.46, 0.11, 0.006), (0, 0.50, 0.271), "steel:" + STEEL_D, bevel=0, keep=1, faces="Z")
+    k.box((0.07, 0.05, 0.012), (0.12, 0.50, 0.276), DARK, bevel=0, keep=False, faces="ZxXyY")
+    _stud(k, (-0.19, 0.50, 0.274), (0, 0, 1), 0.011)
+    _stud(k, (0.20, 0.50, 0.274), (0, 0, 1), 0.011)
     k.box((0.36, 0.30, 0.004), (0, 0.6605, -0.02), "panel:" + CREAM_D, (-90, 0, 0), bevel=0, fit=True, keep=False, faces="Z")
     k.quad((0.12, 0.03), (-0.20, 0.661, 0.22), "paint:fff3d8@label", (-90, 0, 0), keep=False)
 
