@@ -19,8 +19,29 @@ Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do th
 - Done on 76c06353: jobs 1, 2 and 3 of the list as it was then.
 - The list changed at 9ad22c41. Done on 01e4c5ca: its jobs 1 (ten starts), 2 (closing) and 3 (speed).
 - Done on 3876a68a: jobs 0 (the real Windows build) and 4 (opening film).
-- The new list (db0fcc14) has building in it. In progress on the laptop: `team/playtest-windows-build` (job 1), `team/playtest-load` (job 2), `team/playtest-fps` (job 3), and playing Planet 1 by hand (job 4, on 3da44a1a).
+- The new list (db0fcc14) has building in it. In progress on the laptop: `team/playtest-windows-build` (job 1), `team/playtest-load` (job 2), `team/playtest-fps` (job 3), `team/playtest-saves` (job 6), and playing Planet 1 by hand (job 4, on 3da44a1a).
 - **For the lead: the laptop cannot open pull requests yet**, because the GitHub command line tool is not installed there. It pushes the branches and puts each pull request's text here. Please open them from the branches.
+
+## Session 6, 23 December 2026 (night): Planet 1 by hand, part 1
+
+**Tested:** `team/lead` at 3da44a1a, exported Windows build, 1280x720, Low, new game, keyboard and mouse. The opening film was skipped. The charger dropped in and out. Other work was running on the laptop, so no speed numbers count here.
+
+**Stopped after about 3 minutes of play, at "Save up for the Baler", 14 of 80 cubes.** The game is saved and goes on from there.
+
+| Minute | What I saw |
+|---|---|
+| 0 to 1 | Workbench fixed at once. The first chest of 12 was full after about 10 seconds in the pile behind it. |
+| 1 | Walking from that pile back to the bin, the "Old Town" sign covered half the picture. This is the second game in which it got in the way. |
+| 1 to 2 | First dump paid 35 cubes. The workbench opened on the right row, and Chest Size cost exactly that. |
+| 2 to 3 | Full chests of 17 paid about 5 to 7 cubes each. |
+
+- **Confusing:** the streets are covered in flat papers that cannot be picked up. I walked over them for 7 seconds, got nothing, and thought scooping was off.
+- **Good:** the red fire in the bin is there, and it reads well from a distance.
+- **Good:** the key hints at the bottom right now say Tab for the map, J for goals and V for the lens.
+
+### For job 6: a save can probably be lost with two copies open
+
+Found by reading code, not reproduced yet. Nothing stops a second copy of the game, and saving never checks what is on disk (`autoload/SaveManager.gd`). So an older window can write over a newer save, and over its backup. I had two copies open by accident today. A fix is being made on `team/playtest-saves`.
 
 ## Session 5, 22 December 2026 (late night): the real Windows build
 
