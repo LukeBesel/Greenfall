@@ -11,7 +11,7 @@ uniform sampler2D normal_atlas : hint_normal, filter_linear_mipmap;
 uniform float fade_from = 24.0;
 uniform float fade_to = 60.0;
 uniform float thin = 0.72;  // share of the pieces gone at the far end
-uniform float grow = 0.9;   // how much the rest grow there
+uniform float grow = 0.4;   // how much the rest grow there
 uniform vec3 far_mean : source_color = vec3(0.19, 0.165, 0.14);
 uniform float far_amt = 0.78;
 uniform vec4 coat : source_color = vec4(1.0, 1.0, 1.0, 0.0);  // [planet-world] the planet's dust, frost, salt or rust; a = amount
@@ -22,6 +22,8 @@ varying flat float v_far;
 varying flat vec2 v_tile;
 varying flat float v_foil;
 varying float v_foot;
+varying flat float v_lie;   // 0 at your feet, 1 where a piece is just part of the dirty ground
+varying flat float v_stock_dust;  // how much of the planet's dust this piece wears, 0 .. 1
 varying flat vec3 v_stock;  // carton dye, crease and ink coverage (-1 outside cardboard)
 
 void vertex() {
@@ -53,7 +55,12 @@ void vertex() {
 	// The packed tint is constant while the scoop moves a piece. Ease each
 	// scrap out over a few metres before the entire cell is culled.
 	float h = batch * 0.92;
-	float drop = max(f * thin, smoothstep(fade_to * 0.76, fade_to - 3.0, d));
+	// From above a drift is hundreds of sheets. Past the ground at your feet they sink into the
+	// dirt's own tone and a third are gone, so the earth shows between them (all in one pale dust,
+	// they ran together into flat bright blotches).
+	v_lie = smoothstep(7.0, 26.0, d);
+	v_stock_dust = fract(batch * 13.7 + curl * 5.3);
+	float drop = max(max(f * thin, 0.34 * v_lie), smoothstep(fade_to * 0.76, fade_to - 3.0, d));
 	float keep = 1.0 - smoothstep(h, h + 0.08, drop);
 	float fold = clamp(VERTEX.y * 20.0, 0.0, 1.0);
 	v_tint = COLOR.rgb * (0.90 + 0.18 * fold);
@@ -112,8 +119,12 @@ void fragment() {
 	c *= mix(0.55, 1.0, smoothstep(0.5, 0.95, a.a));
 	c *= 1.0 - (0.16 + 0.27 * quiet) * smoothstep(OUTPUT_IS_SRGB ? 0.36 : 0.14, 0.76, max(c.r, max(c.g, c.b)));
 	float foot = v_foot * v_foot;
-	c = mix(c, coat.rgb * (0.35 + 0.65 * smoothstep(0.0, 0.5, dot(c, vec3(0.333)))), coat.a);
-	ALBEDO = mix(c, far_mean, max(v_far, 0.58 * quiet) * far_amt) * (1.0 - 0.34 * foot);
+	// Dust lies unevenly: some sheets are fresh, some nearly buried, and it fills the creases first.
+	float bury = clamp(0.35 + 0.75 * v_stock_dust + 0.5 * (0.5 - a.g), 0.0, 1.0);
+	c = mix(c, coat.rgb * (0.3 + 0.6 * smoothstep(0.0, 0.6, dot(c, vec3(0.333)))), coat.a * bury);
+	vec3 dirt = far_mean * mix(0.3, 0.72, v_stock_dust);
+	c = mix(c, dirt, 0.68 * v_lie);
+	ALBEDO = mix(c, dirt, max(v_far, 0.58 * quiet) * far_amt) * (1.0 - 0.34 * foot);
 	AO = 1.0 - 0.56 * foot;
 	ROUGHNESS = mix(0.92, 0.65, v_foil * (1.0 - quiet));
 	SPECULAR = mix(0.16 + 0.13 * v_foil, 0.05, quiet) * (1.0 - 0.74 * foot);
