@@ -147,6 +147,24 @@ func test_force_clean_for_the_heal() -> void:
 	assert_false(f.force_clean(c), "a clean hex stays as it is")
 
 
+func test_big_prop_check_leaves_out_the_yards_own_litter() -> void:
+	var globe: OrbitPlanet = autofree(OrbitPlanet.new())
+	var at := Vector3(0, 1800, 0)
+	globe.sites.assign([{"transform": Transform3D(Basis(), at)}])
+	var world := Node3D.new()
+	add_child_autofree(world)
+	var litter := Node3D.new()
+	world.add_child(litter)
+	var crate := MeshInstance3D.new()
+	crate.name = "crate_parts"
+	crate.mesh = BoxMesh.new()
+	litter.add_child(crate)
+	crate.global_position = at + Vector3(7, 0, 3)
+	assert_eq(StartArea.junk_props(globe, world).size(), 1, "a crate Lumi can't take")
+	litter.add_to_group("local_salvage")
+	assert_eq(StartArea.junk_props(globe, world), [], "one the scoop takes bit by bit")
+
+
 func test_clear_box_keeps_junk_off_but_lets_lumi_in() -> void:
 	var c0: int = _grid.cell_at(Vector3(0.1, 0.95, 0.2).normalized())
 	var xf := Transform3D(SphereGrid.frame(_grid.centers[c0]), _terrain.ground(_grid.centers[c0]))
