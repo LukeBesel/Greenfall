@@ -886,7 +886,7 @@ static func case_slots(kind: String, w: float, d: float, scope: String = "") -> 
 				_shelve(out, ids.slice(0, half), w, d, -1.0)
 				_shelve(out, ids.slice(half), w, d, 1.0)
 		"trinkets":
-			var ids: Array = Collection.defs().map(func(t: Dictionary) -> String: return str(t["id"]))
+			var ids: Array = Collection.listed().map(func(t: Dictionary) -> String: return str(t["id"]))
 			_shelve(out, ids.filter(func(id: String) -> bool: return not MuseumSmall.is_photo(id)), w, d, 1.0)
 			# The photos hang on the back wall, either side of the records.
 			var photos: Array = ids.filter(MuseumSmall.is_photo)

@@ -743,7 +743,7 @@ func _build_collection() -> Control:
 	var first: Control = _build_museum_list(list)  # [eggs2] Lumi's collection (every collectible, all planets)
 	var pick: Dictionary = {}
 	for src: String in Collection.sources():
-		var items: Array = Collection.defs().filter(func(t: Dictionary) -> bool: return str(t.get("source", "")) == src)
+		var items: Array = Collection.listed().filter(func(t: Dictionary) -> bool: return str(t.get("source", "")) == src)
 		var n_found: int = items.filter(func(t: Dictionary) -> bool: return Collection.has(str(t["id"]))).size()
 		list.add_child(UITheme.label("%s   %d / %d" % [Collection.source_name(src).to_upper(), n_found, items.size()], 12, UITheme.MUTED))
 		var flow := HFlowContainer.new()

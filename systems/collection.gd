@@ -39,8 +39,16 @@ static func count() -> int:
 	return found_list().size()
 
 
+## The trinkets the Collection and the Museum list and count: defs() without the photos of animals
+## no planet has (Codex.gone), unless this save holds one.
+static func listed() -> Array:
+	return defs().filter(func(t: Dictionary) -> bool:
+		var id: String = str(t["id"])
+		return has(id) or not (id.begins_with("pic_") and Codex.gone("animals:" + id.trim_prefix("pic_"))))
+
+
 static func total() -> int:
-	return defs().size()
+	return listed().size()
 
 
 ## Adds a trinket (true if new). Announces it unless quiet.
