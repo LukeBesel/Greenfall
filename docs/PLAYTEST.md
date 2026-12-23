@@ -61,26 +61,25 @@ Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside t
 | Pick up / interact | E | A |
 | Drop | Q | B |
 | Zoom | Trackpad pinch or mouse wheel | LB / RB |
-| Juno scan / settings | Tap / hold F | Tap / hold left trigger |
-| More goals | G | Hold View or tap the touchpad |
+| Juno's scan | F | Left trigger |
+| Juno: robots, goals, music, Codex, upgrades, map | J, then the tabs (click or number keys) | Back / Select, then the triggers |
 | Upgrades (at the workbench) | Tab or U | Y |
-| Command robots | B | D-pad down |
-| Survey hologram (planet map) | M | Back / Select |
+| Survey hologram (planet map) | M | Juno's Map tab |
 | Lens view | V | Right stick click |
-| Photo mode | P | Pause menu |
+| Photo mode | Juno's Photo tab or the pause menu | Pause menu |
 | Pause / settings | Esc | Start |
 
 ### In Command view
 
-Press **B** to open Juno’s map. Drag the ground to look around. Cyan means dirty, yellow outlines show the current cleanup goal, and clean ground loses its grid. Zooming out shows more terrain. Upgrade your signal to direct robots farther away.
+Press **J** and choose **Robots** to open Juno’s map. Drag the ground to look around. Cyan means dirty, yellow outlines show the current cleanup goal, and clean ground loses its grid. Zooming out shows more terrain. Upgrade your signal to direct robots farther away.
 
 - **Click** a dirty hex to put it first. **Shift-click** to add or remove one. Shift-drag across several to select or clear them together. The first hex sets which action you take.
 - **Click a crew row** to send the closest available robots to selected work, up to your count. Drag the row onto a block for one nearby worker. Haulers collect bales automatically.
 - **World** shows how much land still needs cleaning across the planet, including wilderness. The area below it follows Lumi as you travel. Both percentages show what remains. Flight eligibility still uses base regions.
 - **Base areas** appears during a percentage goal. Follow the yellow edges. Those dirty hexes advance the goal. A cyan hex without a yellow edge still counts toward the world total.
 - **Drag a robot dot** to send that worker. For the nearest available robot, point and press **V** or middle-click. Use **Tab** to change jobs and **− / +** to change how many robots come.
-- Press **R** to set or move your waypoint. **Shift+R** clears it. Press **B** to return to Lumi. Follow the displayed keys if you changed your controls.
-- **Controller** — Open or close with D-pad down. Pan with the left stick. Hold A to select or X to erase. Use Y to change jobs and click the right stick to send a robot. D-pad up sets your waypoint. These are Xbox defaults.
+- Press **R** to set or move your waypoint. **Shift+R** clears it. Press **J** to return to Lumi. Follow the displayed keys if you changed your controls.
+- **Controller** — Open Juno with Back / Select and turn to Robots with the triggers; the same button or B closes it. Pan with the left stick. Hold A to select or X to erase. Use Y to change jobs and click the right stick to send a robot. D-pad up sets your waypoint. These are Xbox defaults.
 
 On Mac, try panning with WASD and then sliding one finger slowly across the trackpad. The target should move from the center to the pointer. If you assign keyboard shortcuts to Zoom in and Zoom out in Settings, try them with the map open. Close the map with **M** and check that your view of the yard stayed at the same distance.
 
@@ -88,7 +87,7 @@ On Mac, try panning with WASD and then sliding one finger slowly across the trac
 
 - During the intro, **Space** pauses or resumes and **Esc** skips. Clean your first hex, press a bale, and sell it on the scale.
 - Buy an upgrade at the workbench in the shack.
-- Hire a Scoopie and a Haul Bug at the Bot Bay, then press **B**. Pick the cleaners and drag over hexes to send them there.
+- Hire a Scoopie and a Haul Bug at the Bot Bay, then press **J** and choose **Robots**. Pick the cleaners and drag over hexes to send them there.
 - Open the map with **M**. Look for the two banks of the Wend and the next yard. Take the service road to Garden Row and hold **Shift** to boost once the road opens up. Your crew keeps selling bales while you travel.
 - At the rocket, press **E** to open the flight list. Use the arrow keys to select a stop, then **Return** on Mac or **Enter** on PC to confirm. You can also click **Fly**. On Mac, when Verdance needs the Deep Drill, **Return** opens the planet map. Choose **Bases on this planet** if you want a local flight.
 - Wake the Gantry Crane and check the Fabricator price at the workbench. The table and each worker cost money separately. Buy the table, go to **Bot Bay → Fabricator** and start the line. The reserve starts on. Watch the first automatic worker head to its job.
