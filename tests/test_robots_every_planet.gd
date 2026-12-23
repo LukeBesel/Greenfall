@@ -111,15 +111,19 @@ func test_the_three_robot_features_are_on_for_every_planet_and_can_be_switched_o
 
 func test_every_planet_has_the_numbers_the_line_reads(pid: String = use_parameters(OTHERS)) -> void:
 	var data := BotFabricator.settings(pid)
-	assert_almost_eq(float(data.build_s), 60.0, 0.001, "one robot a minute, never faster")
+	assert_almost_eq(float(data.build_s), 240.0, 0.001, "a slow start: Rime was 15% clean in 77 minutes at a robot a minute")
 	for key: String in ["cubes", "parts"]:
 		assert_gt(float(data.reserve[key]), 0.0)
 		assert_gt(float(BotFabricator.cost(pid)[key]), 0.0)
 	assert_gt(float(data.shuttle_s), 0.0)
 	assert_gte(int(data.shuttle_bases), 2)
 	var f := _fab(pid)
-	assert_eq(f.max_level(), 1, "no arm to buy: the line already runs at the fastest allowed pace")
-	assert_almost_eq(f.build_seconds(), 60.0, 0.001)
+	assert_almost_eq(f.build_seconds(), 240.0, 0.001)
+	assert_almost_eq(f.build_seconds(f.max_level()), 60.0, 0.001, "one robot a minute at the end, never faster")
+	var before: float = INF
+	for rank: int in range(1, f.max_level() + 1):
+		assert_lt(f.build_seconds(rank), before, "every arm is faster")
+		before = f.build_seconds(rank)
 	var verdance := BotFabricator.settings("verdance")
 	assert_eq(verdance.reserve, {"cubes": 12500.0, "parts": 300.0}, "Verdance keeps its own numbers")
 	assert_false(verdance.has("shuttle_bases"), "and its shuttle still waits for every town")
