@@ -226,6 +226,22 @@ says `"hub_steps": "shared"`. Every other planet gets `"_default".hub_steps`, wh
   every planet. A planet that needs a different early chain still needs a per-planet objectives
   list (to do, with v6pace).
 
+### Step 7c. Guidance on the planet's own route
+
+`PlanetSteps.guided(id)` is on for every planet (planet.json `"features": {"guidance": false}` turns it
+off). With it the card and Juno give a new planet what Verdance has: crew and Parts tips in local
+money, funded actions, planet-wide markers on percent steps, side bases, return visits.
+
+In `data/planets/<id>/route.json`:
+- a step may have a `"hint"`: shown after the player has stood still on it for 50 s, or while it waits
+  (`wait_flag`, `needs_bench`);
+- a goal may have its own `"why"`, shown above its reward;
+- a `planet_pct` step with bases still to come after it also offers the flight to the next one.
+
+`data/planets/<id>/chapters.json` is `{"chapters": [{id, title, starts_at, line, done}]}`. `starts_at` is
+a step or goal id of that route, or `hub_fly_N` / `hub_wake_N`. A save keeps its place in the route by
+number, so moving or inserting a step in a shipped route needs a save migration.
+
 ### Step 8. Translations
 
 Every player-facing string in the new blocks (`name`, hub `name`, `desc`, `hint`, `reason`,
