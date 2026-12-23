@@ -548,6 +548,8 @@ func _steam_at(p: Vector3, r: float) -> void:
 		st.color_ramp = _steam[0].color_ramp
 		st.scale_amount_curve = _steam[0].scale_amount_curve
 	st.position = p
+	st.add_to_group("warm_spot")  # animals sleep beside it (fauna/planets/rime_life.gd)
+	st.set_meta("warm_r", r / 0.6)
 	st.emitting = false
 	_groups["always"].add_child(st)
 	_steam.append(st)
