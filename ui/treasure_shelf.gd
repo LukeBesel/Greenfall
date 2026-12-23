@@ -85,6 +85,16 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 		row2.add_child(t2)
 		row2.add_child(UITheme.label(_t("%d of %d found") % [tally.x, tally.y], 13, UITheme.GOLD if tally.x >= tally.y else LABEL_COL))
 		_grid(into, pid, others, set_first, rebuild)
+	var by_crew: Array = Treasures.crew(pid)
+	if Treasures.crew_tally(pid).x > 0:  # the row opens with the crew's first find
+		var turned_up: Vector2i = Treasures.crew_tally(pid)
+		var row3 := HBoxContainer.new()
+		into.add_child(row3)
+		var t3: Label = UITheme.label(_t("Turned up by the crew").to_upper(), 13, LABEL_COL)
+		t3.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row3.add_child(t3)
+		row3.add_child(UITheme.label(_t("%d of %d found") % [turned_up.x, turned_up.y], 13, UITheme.GOLD if turned_up.x >= turned_up.y else LABEL_COL))
+		_grid(into, pid, by_crew, set_first, rebuild)
 	# Right: the chosen treasure.
 	var right := PanelContainer.new()
 	right.add_theme_stylebox_override("panel", UITheme.box(Color(0.07, 0.075, 0.08, 0.96), Color(1, 1, 1, 0.06), 1, 8, 16))
