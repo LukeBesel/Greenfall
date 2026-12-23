@@ -54,6 +54,7 @@ var _table: Node3D
 var _hand: Node3D                      # stands by Lumi while he can push: what E is registered on
 var _aim: Dictionary = {}
 var _hoist: Tween
+var _round: Array[Vector3] = []        # x, z and radius of what stands about on the ice, for the test player
 var _busy: bool = false                # a course is on its way to the hall, or the last scene plays
 var _since: float = 0.0                # seconds without a push that helps
 var _known: Dictionary = {}            # str(at) -> the shortest way from there
@@ -151,6 +152,7 @@ func _undress(_name: String) -> void:
 	_holes.clear()
 	_lamps.clear()
 	_yard.clear()
+	_round.clear()
 	_hall_stage = -1
 	_busy = false
 	_aim = {}
@@ -161,6 +163,11 @@ func _put(n: Node3D, q: Vector2, yaw: float = 0.0, parent: Node3D = null) -> Nod
 	n.position = Vector3(q.x, 0.0, q.y)
 	n.rotation.y = yaw
 	_solid(n, StaticBody3D.new())
+	if n.get_parent() == _ice:
+		for b: Array in n.get_meta("solid", []):
+			var at: Vector3 = n.transform * (b[0] as Transform3D).origin
+			if (b[1] as Vector3).length() < 5.0:
+				_round.append(Vector3(at.x, at.z, Vector2(b[1].x, b[1].z).length() * 0.5))
 	return n
 
 
@@ -963,6 +970,23 @@ func _next_lamp() -> Vector3:
 
 
 func trail_bot(def: Dictionary) -> Dictionary:
+	var move: Dictionary = _bot_move(def)
+	if _ice == null or not move.get("pos") is Vector3:
+		return move
+	# A straight line may lead into a sledge or the bell: first to a place beside it.
+	var q: Vector2 = _ice.on(lumi().global_position)
+	var to: Vector2 = _ice.on(move["pos"])
+	for r: Vector3 in _round:
+		var c := Vector2(r.x, r.y)
+		var near: Vector2 = Geometry2D.get_closest_point_to_segment(c, q, to)
+		if near.distance_to(c) < r.z + 0.65 and near.distance_to(to) > 0.3 and near.distance_to(q) > 0.05 and c.distance_to(to) > r.z + 0.65:
+			var side: Vector2 = (to - q).normalized().orthogonal()
+			side *= 1.0 if (near - c).dot(side) >= 0.0 else -1.0
+			return {"pos": _ice.at(c + side * (r.z + 1.3)), "near": 0.4, "press": false}
+	return move
+
+
+func _bot_move(def: Dictionary) -> Dictionary:
 	if _ice == null:
 		var to: Variant = place_of(ICE_ID)
 		return {"pos": to, "near": 12.0, "press": false} if to is Vector3 else {}
