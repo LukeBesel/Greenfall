@@ -277,7 +277,7 @@ static func _intro() -> void:
 
 ## Juno's Goals page unfolds the goal card; the same button folds it again.
 static func _toggle_goals() -> void:
-	await _tap(JunoHub.ask("goals"))
+	await _tap(JunoHub.ask("goals") if _pad else JunoHub.GOALS)
 	await _frames(6)
 
 
@@ -288,6 +288,8 @@ static func _key_strip() -> void:
 		_check(Settings.last_input_pad, "controller input switches the prompts")
 	for it: Array in KeyHints.SHORT:
 		var action := str(it[0])
+		if _pad and action == JunoHub.GOALS:
+			continue  # a tab of Juno's on a controller
 		var ev := _event(action)
 		var key := ""
 		if _pad and ev != null:
@@ -305,14 +307,14 @@ static func _key_strip() -> void:
 			var vp: Viewport = _p.get_viewport()
 			print("%s debug V: focus %s, paused %s, modal %s, ts %.2f, view %s, input %s, scene %s" % [TAG, str(vp.gui_get_focus_owner()), str(_tree.paused),
 				str(_w.call("any_modal_open")), Engine.time_scale, str(cam.get("view")), str(Input.is_action_pressed("lens_view")), str(_tree.current_scene)])
-		_check(bool(cam.get("lens_view")) != was, "key strip: %s switches the lens view" % Settings.glyph("lens_view"))
+		_check(bool(cam.get("lens_view")) != was, "the old lens key still switches the lens view")
 		await _tap("lens_view")
 	var hud: Node = _w.get("hud")
 	var gp: GoalsPanel = hud.get("goals") as GoalsPanel if hud else null
 	if gp:
 		var ex: bool = gp.expanded
 		await _toggle_goals()
-		_check(gp.expanded != ex, "key strip: %s opens the goal list" % Settings.glyph("open_juno"))
+		_check(gp.expanded != ex, "key strip: %s opens the goal list" % Settings.glyph("open_juno" if _pad else JunoHub.GOALS))
 		await _toggle_goals()
 		_check(gp.expanded == ex, "key strip: the second input restores the goal list")
 	var sv: Variant = _so.layers.get("survey") if _so.layers else null

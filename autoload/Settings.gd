@@ -16,7 +16,7 @@ const REBINDABLE: Array = [
 	["move_left", "Move left"], ["move_right", "Move right"],
 	["scoop", "Pick up trash"], ["cube", "Make a bale"], ["interact", "Interact"], ["drop", "Drop"],
 	["tool_scoop", "Tool: scoop"], ["tool_plant", "Tool: plant"], ["tool_water", "Tool: water"],
-	["open_juno", "Open Juno"], ["open_globe", "Map"],
+	["open_juno", "Open Juno"], ["open_goals", "Goals"], ["open_globe", "Map"],
 	["lens_view", "Lens view"], ["pause", "Pause"],
 	["zoom_in", "Zoom in"], ["zoom_out", "Zoom out"],
 	["glim_scan", "Juno: scan"],  # [buddy]
@@ -24,6 +24,9 @@ const REBINDABLE: Array = [
 	["jump", "Jump"],  # [v11jump] Lumi's hop (SphereInput)
 ]
 # l10n:end
+## Lucas, 23 Dec: few keys, all simple. These old ones still work but are named nowhere (what they do
+## is in Juno's tabs, on E or on the mouse), and give way when the player puts something on their key.
+const QUIET: Array[String] = ["drop", "tool_scoop", "tool_plant", "tool_water", "lens_view", "zoom_in", "zoom_out", "glim_scan"]
 ## [v11jump] Pairs of gameplay actions that share a button on purpose (no conflict shown). A on a
 ## controller is "use" when there is something to use and the hop otherwise (Patch._use_takes_press).
 const SHARED_OK: Array = [["interact", "jump"]]
@@ -312,6 +315,7 @@ func _register_default_actions() -> void:
 		"lens_view": [_key(KEY_V), _joy(JOY_BUTTON_RIGHT_STICK)],
 		"open_globe": [_key(KEY_TAB), _joy(JOY_BUTTON_Y)],  # Lucas, 22 Dec: the map is on Tab (it was M); the key also shuts the bench screens
 		"open_juno": [_key(KEY_J), _joy(JOY_BUTTON_BACK)],  # the one way into the robots, goals, music, Codex and upgrades (ui/juno_hub.gd)
+		"open_goals": [_key(KEY_G)],  # Juno's Goals page (a controller has it in Juno's tabs)
 		"tool_scoop": [_key(KEY_1), _joy(JOY_BUTTON_DPAD_UP)],
 		"tool_plant": [_key(KEY_2), _joy(JOY_BUTTON_DPAD_LEFT)],
 		"tool_water": [_key(KEY_3), _joy(JOY_BUTTON_DPAD_RIGHT)],
@@ -458,6 +462,9 @@ func load_settings() -> void:
 	_drop_space_from_old_scoop()
 	_move_keys_to_juno(cfg)
 	_yield_map_keys()
+	_quiet_keys_yield()
+	if not _overrides.has("open_goals") and find_conflict("open_goals", _key(KEY_G)) != "":
+		_set_events("open_goals", [] as Array[InputEvent])  # the player's own G stays; the goals are in Juno's tabs
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
 	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
@@ -607,6 +614,19 @@ func set_binding(action: String, ev: InputEvent) -> void:
 	if not replaced:
 		evs.append(ev)
 	_set_events(action, evs)
+	_quiet_keys_yield()
+
+
+## A key the player gave to something shown leaves the unnamed action that had it.
+func _quiet_keys_yield() -> void:
+	for quiet: String in QUIET:
+		var evs: Array[InputEvent] = []
+		var had := InputMap.action_get_events(quiet)
+		for ev: InputEvent in had:
+			if find_conflict(quiet, ev) in ["", quiet] or find_conflict(quiet, ev) in QUIET:
+				evs.append(ev)
+		if evs.size() < had.size():
+			_set_events(quiet, evs)
 
 
 func _set_events(action: String, evs: Array[InputEvent]) -> void:

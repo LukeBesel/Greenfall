@@ -249,3 +249,24 @@ func test_rotated_morning_and_far_side_share_one_clock() -> void:
 	assert_lt(noon.dot(-home), -0.5)
 	_sd.align_sky(home, {})
 	assert_eq(_sd.sky_frame, Basis.IDENTITY)
+
+
+## Lucas, 23 Dec: "I see shadows like moving back and forth". A shadow map turned a hair every frame
+## lands on other pixels each time. The lights with shadows hold still between small steps.
+func test_shadows_hold_still_between_small_steps_of_the_sun() -> void:
+	_setup(1840.0, Vector3(0, 0, 1840), 0.4)
+	for light: DirectionalLight3D in [_sd.sun, _sd.moon]:
+		_sd.spin = SkyDirector.spin_for_local_time(0.4, _pos)
+		_sd._apply_sphere()
+		var turns: int = 0
+		var last: Basis = light.global_basis
+		var first: Basis = last
+		for k: int in 600:  # ten seconds of a normal day
+			_sd.spin += TAU / _sd.day_period_s * 0.7 / 60.0
+			_sd._apply_sphere()
+			var sky: Vector3 = SkyDirector.sphere_sun_dir(_sd.spin) if light == _sd.sun else SkyDirector.sphere_moon_dir(_sd.spin)
+			assert_lt(rad_to_deg(light.global_basis.z.angle_to(_sd.sky_frame * sky)), 0.3, "never far behind the sky")
+			turns += 1 if light.global_basis != last else 0
+			last = light.global_basis
+		assert_between(turns, 2, 8, "it follows in a few small steps, not in 600")
+		assert_gt(rad_to_deg(light.global_basis.z.angle_to(first.z)), 0.5, "and it does follow")

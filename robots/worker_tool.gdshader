@@ -43,6 +43,7 @@ void fragment() {
 		float aa = max(fwidth(d), 0.002);
 		marking = (1.0 - smoothstep(0.025 - aa, 0.025 + aa, d)) * smoothstep(0.084, 0.1, -p.z);
 	}
+	marking *= 1.0 - smoothstep(0.7, 1.0, wear);  // a junk tool has lost its markings
 	vec3 enamel = mix(paint_color.rgb, hauler ? vec3(0.84, 0.78, 0.63) : vec3(0.07, 0.06, 0.045), marking);
 	vec3 primer = mix(vec3(0.12, 0.09, 0.07), vec3(0.37, 0.14, 0.04), stain);
 	vec3 metal = vec3(0.46, 0.48, 0.49) * (1.0 - 0.32 * scuff + 0.12 * grain);

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do4ecvthoubjn"
-path="res://.godot/imported/ending_home.jpg-c8e9a9c797226bf1b896f9254d2ec944.ctex"
+uid="uid://c6nybfngmpo3n"
+path="res://.godot/imported/frost_plow_hover.png-c72c21ea93e19d2a29d807da4015b7f9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/pictures/ending_home.jpg"
-dest_files=["res://.godot/imported/ending_home.jpg-c8e9a9c797226bf1b896f9254d2ec944.ctex"]
+source_file="res://ui/pictures/frost_plow_hover.png"
+dest_files=["res://.godot/imported/frost_plow_hover.png-c72c21ea93e19d2a29d807da4015b7f9.ctex"]
 
 [params]
 

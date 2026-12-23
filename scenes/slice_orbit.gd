@@ -328,6 +328,10 @@ func build(p_world: Node3D) -> void:
 	w.add_child(dev)
 	if DevHooks.has("perf-split"):
 		w.add_child(PerfSplit.new())
+	if DevHooks.has("tri-split"):  # dev: triangles a group, picture and shadows apart (tools/tri_split.gd)
+		var ts := TriSplit.new()
+		ts.so = self
+		w.add_child(ts)
 	if DevHooks.has("motion-shots"):
 		w.add_child(load("res://tools/motion_shots.gd").new())
 	if not w.get("bot") and DisplayServer.get_name() != "headless":
@@ -1435,6 +1439,9 @@ func unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and cam.view == "command":
 		# [g4pad] B / Esc leaves the Command view, not only the button that opened it.
 		set_command_view(false)
+		w.get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel") and cam.lens_view:
+		cam.lens_view = false
 		w.get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause"):
 		pm.open_menu()
