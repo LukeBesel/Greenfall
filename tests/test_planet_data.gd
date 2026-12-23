@@ -22,7 +22,7 @@ func after_each() -> void:
 
 
 func _raw(id: String) -> Dictionary:
-	return Economy.read_json("res://data/planets.json").get(id, {})
+	return PlanetFiles.planets().get(id, {})
 
 
 func test_every_planet_has_its_blocks() -> void:

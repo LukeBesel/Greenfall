@@ -90,6 +90,11 @@ func _lane_blocks(pos: Vector2, radius: float) -> bool:
 	return ground.on_service_road(xf * Vector3(pos.x, 0.0, pos.y), radius)
 
 
+## The lane, and in the home town the ground the Museum is built on later: no lamp stands in its hall.
+func _street_blocks(pos: Vector2, radius: float) -> bool:
+	return _lane_blocks(pos, radius) or (site_id == "start_yard" and Museum.ground().grow(0.4).has_point(pos))
+
+
 ## [v3city] Share of sample points (every `step` m) of a rect that lie on water.
 func _wet_share(r: Rect2, step: float = 3.0) -> float:
 	if not water.is_valid():
@@ -196,7 +201,7 @@ const START_YARD_ANCHORS: Dictionary = {
 	"depot": [Vector3(-8.0, 0, 2.0), PI * 0.5],
 	"bin": [Vector3(-8.0, 0, -1.3), PI * 0.5],
 	"stations": [Vector3(16.5, 0, 1.5), 0.0],  # out on the street east of the yard (flat: "keep the base yard free")
-	"radio": [Vector3(5.0, 0, -1.5), -PI * 0.5],
+	"radio": [Vector3(-9.5, 0, 4.75), 0.0],  # beside the workbench, its back to the deck's edge (Radio.FLOOR before the first upgrade)
 	"signal_tower": [Vector3(9.4, 0, -7.5), -PI * 0.5],  # [v9a] 1.4 m east: its E spot stood 2.1 m from the telescope's door
 	"telescope": [Vector3(4.8, 0, -9.0), 0.0],
 	"shack": [Vector3(-7.35, 0, 7.5), PI * 0.5],  # over the bench: the flat lean-to has it 0.65 m in from its centre
@@ -269,7 +274,7 @@ func _make() -> void:
 	city.buildings = CITY_BUILDINGS  # [v1world] the flat district's brick and factory buildings (owner, Nov 8); was the kit's
 	city.flush_walks = true
 	city.water_fn = water  # [v3city]
-	city.road_clear = _lane_blocks
+	city.road_clear = _street_blocks
 	city.cell_fn = func(x: float, z: float) -> int: return _cell_at(Vector3(x, 0.0, z))  # [a2]
 	# [v3city] kit facades on the inner ring, proxies (with colliders) beyond; props everywhere
 	city.detail_ring = 1
@@ -295,7 +300,7 @@ func _make() -> void:
 		furniture = StreetFurniture.new()
 		furniture.name = "Furniture"
 		furniture.water_fn = water
-		furniture.road_clear = _lane_blocks
+		furniture.road_clear = _street_blocks
 		furniture.town_r = town_r
 		furniture.goal_r = maxf(GOAL_R, StartArea.radius_m() + 4.0) if start else 18.0  # [v8hex] no wrecks in the start area
 		furniture.state = kit_state(level)

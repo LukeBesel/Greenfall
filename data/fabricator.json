@@ -1,5 +1,5 @@
 {
-  "_doc": "The Gantry Crane unlocks a local builder on Verdance. Other worlds retain their campaign unlock and throughput. A new Verdance table starts paused with a reserve for the next yard. The active line spends once per robot and ships to working bases. Level costs are paid separately. The automatic fleet limit scales with the size of each globe.",
+  "_doc": "The Gantry Crane unlocks a local builder on Verdance. Other worlds retain their campaign unlock. No line, at any level, builds faster than one robot a minute (Lucas, 23 Dec 2026). A new Verdance table starts paused with a reserve for the next yard. The active line spends once per robot and ships to working bases. Level costs are paid separately. The automatic fleet limit scales with the size of each globe.",
   "verdance": {
     "desc": "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds.",
     "unlock_site": "gantry_works",
@@ -18,7 +18,7 @@
   "desc": "A builder bot that makes more robots for your bases. Set the mix in Bot Bay → Fabricator.",
   "cost": {"cubes": 8000, "parts": 300},
   "unlock_planet": "tidewell",
-  "build_s": 30.0,
+  "build_s": 60.0,
   "cost_mult": 0.35,
   "cap_per_kcell": 0.6,
   "flat_cap_crews": 3,

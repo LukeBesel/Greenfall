@@ -79,6 +79,10 @@ The files in [audio/sfx](../audio/sfx/) are mixes made for Greenfall by [tools/b
 | 100 CC0 SFX (pack) | rubberduck | https://opengameart.org/content/100-cc0-sfx |
 | 51 UI sound effects (pack) | Kenney | https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks |
 
+## Currency icons
+
+`assets/currency/cube.png` and `assets/currency/parts.png` are original Greenfall artwork, made with AI image generation (ChatGPT) and chosen by Lucas. No outside pack and no extra licence. Details in [assets/currency/README.md](../assets/currency/README.md).
+
 ## December 23 · Planet sound beds
 
 The files in [audio/planets](../audio/planets/) are the wind, water, machinery, wildlife and ground sounds of Ochre, Tidewell, Rime and Anvil: mixes made for Greenfall by [tools/build_planet_sounds.py](../tools/build_planet_sounds.py), which names the recordings in each one. Where they play is data/sound.json (planets, ambience). Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free to sell, change and share, also as a raw file, with no credit owed. The licence was read on each page on 23 December 2026. The files are Freesound's high-quality previews (the originals need an account). Measured, not heard: nobody has listened to these in the cloud.

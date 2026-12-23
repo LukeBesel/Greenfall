@@ -2,6 +2,19 @@
 
 Where to change things without reading the code. One section per area.
 
+## The Museum
+
+| To change | Edit |
+|---|---|
+| What it costs | `data/museum.json` `cost` (Cubes and Parts only) |
+| Which find stands where | `data/museum.json` `rows`: the plinths from the door to the back wall, at most 8 to a row. A find no row names joins the last one |
+| A new collectible | An entry in `exhibits` (see the kinds in `systems/museum.gd` `progress`). A new keepsake in `data/treasures.json`, curiosity, trinket or CD gets its place by itself; a trinket also needs a small model in `systems/museum_small.gd` `SHAPES` |
+| The building | `systems/museum_hall.gd` |
+| When WREN mentions it, how long the goal card offers it | `systems/museum_guide.gd` |
+
+Pictures without loading a planet: `tools/museum_preview.tscn` (its header has the command). The whole way from the
+ending to a built hall: `--fresh --orbit --no-intro --walk-museum --museum-guide --save-dir=walk_museum`.
+
 ## Hubs: what each town is for (v6hubs)
 
 Everything about a planet's hubs is in `data/planets.json`, under the planet's id.
@@ -72,7 +85,7 @@ What a file with no entry gets is `"defaults"` in the same file.
 |---|---|
 | Quiet between songs (seconds, shortest and longest) | `gap_s` |
 | Quiet after loading a save | `first_gap_s` |
-| The first song: the CD in the junk by the start pad (no song before it; found = that song plays and the radio, N, opens) | `first_cd.song`, `first_cd.planet` |
+| The first song: the CD in the junk by the start pad (no song before it; found = that song plays and the radio, J, opens) | `first_cd.song`, `first_cd.planet` |
 | After the first CD every song may come up at random (true), or only the found ones (false) | `shuffle_all` |
 | How often the main theme is picked (0 to 1). It still never plays twice in a row | `main_share` |
 | Which song is the main theme (first on the title screen) | `main_theme` |

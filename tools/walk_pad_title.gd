@@ -68,9 +68,6 @@ func _run() -> void:
 		_write_save(n, [3000.0, 5400.0, 600.0][n - 1])
 	m = await _title()
 	_check(_focus() == m.get("_continue"), "three profiles: CONTINUE has the focus (%s)" % _fname(_focus()))
-	for n: int in [2, 3]:
-		var pb: Button = (m.get("_profile_btns") as Dictionary).get(n) as Button
-		_check(await _go_to(pb), "three profiles: the D-pad reaches profile %d's button" % n)
 	_scan("the title with three profiles")
 	await _shot("three_profiles")
 	var st: Button = null
@@ -104,6 +101,8 @@ func _run() -> void:
 		_check(_focus() is Button and pk.is_ancestor_of(_focus()), "profiles: the focus is on a button (%s)" % _fname(_focus()))
 		_scan("the Profiles page")
 		await _shot("profiles_page")
+		for n: int in [2, 3]:
+			_check(await _go_to(_row_btn(pk, n, tr("Continue"))), "profiles: the D-pad reaches profile %d's Continue" % n)
 		var at_del: bool = await _go_to(_row_btn(pk, 3, tr("Delete")))
 		_check(at_del, "profiles: the D-pad reaches profile 3's Delete")
 		if not at_del:
@@ -132,6 +131,19 @@ func _run() -> void:
 		await _wait(0.5)
 		_check(not _has_save(3) and _has_save(1) and _has_save(2), "profiles: A on Delete erases that profile and no other")
 		_check(_focus() is Button and pk.is_ancestor_of(_focus()) and _focus().is_visible_in_tree(), "profiles: after the delete the focus is on a button of the page (%s)" % _fname(_focus()))
+		# The freed slot takes a new profile: A opens the name box, B backs out with nothing added.
+		var add: Button = _row_btn(pk, 3, tr("New profile"))
+		var at_add: bool = add != null and await _go_to(add)
+		_check(at_add, "profiles: the D-pad reaches New profile in the free slot")
+		if at_add:
+			await _press(JOY_BUTTON_A)
+			await _wait(0.4)
+			_check(_dialog_btn(pk, tr("Play")) != null, "profiles: A on New profile asks for a name")
+			_check(await _go_to(_dialog_btn(pk, tr("Play"))), "profiles: the D-pad reaches the name box's Play")
+			await _press(JOY_BUTTON_B)
+			await _wait(0.4)
+			_check(pk.get("_dialog") == null and SaveManager.profile_slot == 1 and not _has_save(3), "profiles: B adds nothing")
+			_check(_focus() == add, "profiles: the focus is back on New profile (%s)" % _fname(_focus()))
 		# Rename: a text box. A pad has no keys: it must at least be possible to leave it.
 		var rn: Button = _row_btn(pk, 2, tr("Rename"))
 		if rn and await _go_to(rn):

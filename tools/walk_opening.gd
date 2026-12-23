@@ -1233,11 +1233,11 @@ static func _reload(label: String) -> void:
 		return
 	var b: Dictionary = _snap()
 	var diff: Array[String] = []
-	# (22 Dec) The outline is not saved: it is picked afresh on load, the most-cleared hex near Lumi. With
-	# a robot out that can be the robot's. On a step any hex counts for, that is right as long as the
+	# (22 Dec) The outline is not saved: it is picked afresh on load, the most-cleared hex near Lumi: a
+	# robot's, or one Lumi cleaned further on the way. On a step any hex counts for, that is right as long as the
 	# old hex kept its work and the new one is further along (tools/walk_home.gd has the same rule).
 	var kept: float = (_w.get("field") as HexField).removed_fraction(int(a["hex"])) if int(a["hex"]) >= 0 else 0.0
-	var repicked: bool = int(a["robots"]) > 0 and a["card"] == b["card"] and not bool(_ob.current().get("hex", false)) and int(a["hex"]) >= 0 \
+	var repicked: bool = a["card"] == b["card"] and not bool(_ob.current().get("hex", false)) and int(a["hex"]) >= 0 \
 		and int(b["hex"]) >= 0 and int(b["hex"]) != int(a["hex"]) and kept >= float(a["clean"]) - 0.01 and float(b["clean"]) >= float(a["clean"])
 	if repicked:
 		print("%s note: reload at %s: the outline moved from hex %d (%.0f%%, kept %.0f%%) to hex %d (%.0f%%)" % [TAG, label, int(a["hex"]), float(a["clean"]) * 100.0, kept * 100.0, int(b["hex"]), float(b["clean"]) * 100.0])

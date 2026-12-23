@@ -487,6 +487,9 @@ void fragment() {
 		float pf = 0.16 + 0.84 * pow(1.0 - clamp(dot(up, vw), 0.0, 1.0), 3.0);  // more than physics from the high play camera: a puddle must read as a mirror
 		vec3 prv = reflect(-vw, up);
 		vec3 psky = mix(sky_hor, sky_zen, (0.15 + 0.85 * smoothstep(0.0, 0.5, clamp(dot(prv, up), 0.0, 1.0))) * mix(1.0, 0.45, sky_low));  // low sun: more of the warm band, less of the blue dome
+		// Thin water over dark ground shows the sky nearly grey. The bare zenith
+		// blue on a swept cell read as spilled paint, so only a trace of it stays.
+		psky = mix(psky, vec3(dot(psky, vec3(0.3, 0.5, 0.2))) * vec3(0.98, 1.0, 1.03), 0.82);
 		vec3 prh = prv - up * dot(prv, up);
 		vec3 psd = sun_dir - up * dot(sun_dir, up);
 		float ptw = pow(max(dot(normalize(prh + vec3(1e-5)), normalize(psd + vec3(1e-5))), 0.0), 3.0) * sky_low * sun_vis;
@@ -495,7 +498,7 @@ void fragment() {
 	}
 	col *= mix(1.0, 0.66, wetness * (1.0 - green * 0.6) * (1.0 - water) * 0.6);  // the whole ground sits darker
 	col *= mix(1.0, 0.7, damp);
-	col = mix(col, col * 0.4 + vec3(0.004, 0.006, 0.008), puddle);
+	col = mix(col, col * 0.4 + vec3(0.006), puddle);
 	col *= (1.0 - 0.59 * contact) * (1.0 - 0.17 * silt);
 	col = mix(col, col * lod_color, lod_tint);
 	ALBEDO = col;

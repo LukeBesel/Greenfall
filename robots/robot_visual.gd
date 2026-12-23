@@ -90,6 +90,8 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 		c.queue_free()
 	_worker = false
 	full_body = true
+	middle = false
+	_mid_parts.clear()
 	_base = null
 	_far = null
 	_bucket = null
@@ -131,6 +133,9 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 		_build_worker(base_type)
 	if type_id != base_type and _kind == null:
 		_job_kit(type_id)
+		var kit: String = "drip_" + look if type_id == "drip" else type_id
+		_pair_mids(_body.find_children("*", "MeshInstance3D", true, false).filter(func(n: Node) -> bool: return not _near.has(n)),
+			(MID_KITS[kit] as Array).map(func(p: String) -> String: return kit + "_" + p))
 		for n: Node in _body.find_children("*", "GeometryInstance3D", true, false):
 			var g: GeometryInstance3D = n
 			if g.visibility_range_end <= 0.0:  # the far mesh stands in for the kit too
@@ -501,6 +506,25 @@ const WORKER_TOOL := preload("res://robots/worker_tool.gdshader")
 ## Beyond this many metres from the camera a worker is one mesh (a few hundred triangles, one
 ## draw) and its part animation rests.
 const FAR_M: float = 34.0
+## The jointed body at middle detail (about 2,400 triangles in place of 11,000): the same parts under
+## the same names, put on the same nodes by show_middle(). Read one file at a time after the first
+## robot is built (load_next_mid), so nothing waits for them.
+const MID_PATHS: Array[String] = ["res://assets/helpers/worker_faces_mid.glb", "res://assets/helpers/worker_eyes_mid.glb",
+	"res://assets/helpers/scoopie_mid.glb", "res://assets/helpers/haulbug_mid.glb", "res://assets/helpers/seedling_mid.glb",
+	"res://assets/helpers/drip_mid.glb", "res://assets/helpers/finder_mid.glb", "res://assets/helpers/multibot_mid.glb",
+	"res://assets/helpers/skimmer_mid.glb"]
+## The job kits' parts in the order _job_kit() makes them.
+const MID_KITS := {
+	"seedling": ["drum", "rim", "lid", "stem", "leaf_l", "leaf_r", "chute"],
+	"finder": ["mast", "dish", "ring"],
+	"multibot": ["post_l", "post_r", "tray", "seed", "water", "tooth", "strip"],
+	"drip_salvage": ["drum", "strap_l", "strap_r", "cap", "jar", "level", "hose_0", "hose_1", "hose_2", "hose_3", "nozzle"],
+	"drip_restored": ["tank", "strap_l", "strap_r", "track", "level", "hose_0", "hose_1", "hose_2", "hose_3", "bar", "jet_l", "jet_c", "jet_r"],
+	"drip_modern": ["tank", "strap_l", "strap_r", "track", "level", "hose_0", "hose_1", "hose_2", "hose_3", "nozzle", "rim"],
+	"drip_hover": ["orb", "level", "halo"],
+}
+static var _mids: Dictionary = {}  # part name -> middle mesh
+static var _mids_read: int = 0     # how many of MID_PATHS are in _mids
 ## [r3] Wear per look. "amber": how far the type's eye glow leans to a dim old amber (the worn
 ## Mk I), "eye" / "ring": glow energy of the eyes and of the ring and ear rings.
 const WORKER_LOOKS := {
@@ -644,6 +668,9 @@ var _lod_t: float = 0.0
 var _is_far: bool = false
 ## False while enough other robots are nearer the camera (robots/near_crew.gd): the far mesh shows.
 var full_body: bool = true
+## The jointed body wears its middle meshes (near_crew.gd: further off, or one of a crowd).
+var middle: bool = false
+var _mid_parts: Array = []  # [MeshInstance3D, its part's name, its full mesh while the middle one is on]
 const NearCrew := preload("res://robots/near_crew.gd")
 const NEVER_M: float = 0.01  # a full body that ends here is never seen
 var _dumped: bool = false
@@ -679,6 +706,62 @@ func show_full_body(on: bool) -> void:
 	_far.visibility_range_begin = FAR_M if on else 0.0
 	_far.visibility_range_begin_margin = 3.0 if on else 0.0
 	_lod_t = 0.0  # the springs start or rest with it
+
+
+## Middle or full meshes on the same nodes: pose, materials, shadows and expression carry on.
+func show_middle(on: bool) -> void:
+	if on == middle or (on and _mids_read < MID_PATHS.size()):
+		return
+	middle = on
+	for part: Array in _mid_parts:
+		var mi: MeshInstance3D = part[0]
+		if mi.name == &"ThemeFitting":  # a hat is one mesh with its ear pair
+			continue
+		if on:
+			part[2] = mi.mesh
+			mi.mesh = _mids[part[1]]
+		else:
+			mi.mesh = part[2]
+	PlanetRobots.eye_detail(self, _mids if on else {})
+
+
+## Notes which middle meshes belong on `nodes`, in order ("" keeps the mesh it has).
+func _pair_mids(nodes: Array, names: Array) -> void:
+	if nodes.size() != names.size():
+		push_error("%s/%s: %d parts for %d middle meshes" % [type_id, look, nodes.size(), names.size()])
+		return
+	for i: int in nodes.size():
+		if names[i] != "":
+			_mid_parts.append([nodes[i], names[i], null])
+
+
+## One step of reading the middle meshes in the background (near_crew.gd calls it a few times a second).
+static func load_next_mid() -> void:
+	if _mids_read >= MID_PATHS.size() or _wparts.is_empty():
+		return
+	var path: String = MID_PATHS[_mids_read]
+	match ResourceLoader.load_threaded_get_status(path):
+		ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			return
+		ResourceLoader.THREAD_LOAD_LOADED:
+			_keep_mids(ResourceLoader.load_threaded_get(path) as PackedScene)
+		_:
+			if ResourceLoader.load_threaded_request(path) != OK:
+				_keep_mids(load(path) as PackedScene)
+
+
+## All of them now (tests, pictures).
+static func load_mids() -> void:
+	while _mids_read < MID_PATHS.size():
+		_keep_mids(load(MID_PATHS[_mids_read]) as PackedScene)
+
+
+static func _keep_mids(scene: PackedScene) -> void:
+	_mids_read += 1
+	var inst: Node = scene.instantiate()
+	for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
+		_mids[str(n.name)] = (n as MeshInstance3D).mesh
+	inst.free()
 
 
 ## Everything on the robot that ends at FAR_M ends at once instead, or is given back.
@@ -863,6 +946,7 @@ func _wpart(parent: Node3D, part: String, pos: Vector3 = Vector3.ZERO, shadow: b
 	mi.visibility_range_end_margin = 3.0
 	parent.add_child(mi)
 	_near.append(mi)
+	_mid_parts.append([mi, part, null])
 	return mi
 
 
@@ -995,6 +1079,7 @@ func _build_worker(base_type: String) -> void:
 	neck.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_head.add_child(neck)
 	_near.append(neck)
+	_mid_parts.append([neck, "r3_neck", null])
 	var head_at := Vector3(0, 0.175, -0.01) if sc else Vector3(0, 0.17, -0.02)
 	var helmet := _hero(role, 29.0, lk, float(_theme.get("metal", 0.0)), 0.34, 0.02)
 	helmet.set_shader_parameter("moss", float(_theme.get("moss", 0.0)))
@@ -1053,6 +1138,8 @@ func _build_worker(base_type: String) -> void:
 			fm.visibility_range_end = FAR_M
 			fm.visibility_range_end_margin = 3.0
 			_near.append(fm)
+			if fm.get_parent() != _eye:
+				_mid_parts.append([fm, (key + ("_vc" if fm.material_override is ShaderMaterial else "")).replace(".", "_"), null])
 	# [a1] Of the face only the big shell casts a shadow (visor, eyes, ear discs and rings lie on it).
 	var shell_fm: MeshInstance3D = null
 	for fn: Node in face.find_children("*", "MeshInstance3D", true, false):
