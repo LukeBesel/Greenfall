@@ -18,6 +18,7 @@ const MOST_WAITING: int = 2    # unfetched finds on a planet; the next one waits
 const NEAR_M: float = 18.0     # never right under Lumi's nose
 const FAR_M: float = 130.0     # from Lumi, so he can see the flag
 const PAD_M: float = 24.0
+const REACH_M: float = 200.0   # from the pad: the hub frame wakes at 220 m, so a find is there before Lumi is
 const STUCK_S: float = 60.0    # no robot finished a fitting hex for so long: clean ground will do
 const WAIT_NEAR_M: float = 60.0
 const WAIT_S: float = 75.0     # how long one robot stands by
@@ -304,7 +305,7 @@ func _near_cells(from: Variant) -> PackedInt32Array:
 		if f.is_water(c) or not f.is_clean(c):
 			continue
 		var m: float = f.hex_center(c).distance_to(patch.global_position)
-		if m > NEAR_M and m < FAR_M:
+		if m > NEAR_M and m < FAR_M and to_local(f.hex_center(c)).length() < REACH_M:
 			out.append(c)
 	return out
 
