@@ -2150,15 +2150,15 @@ msgstr "Aucun robot libre ne peut y aller. Essaie un îlot plus proche."
 msgid "Robots heading there or working: %d"
 msgstr "Robots en route ou au travail sur place : %d"
 
-#: robots/sphere/sphere_crew.gd:2440
+#: robots/sphere/sphere_crew.gd:2449
 msgid "%s is free! Back to work."
 msgstr "%s est libre ! Au travail."
 
-#: robots/sphere/sphere_crew.gd:2462
+#: robots/sphere/sphere_crew.gd:2471
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%s est coincé dans le sable ! Ouvre la carte de Juno et va au repère Aide."
 
-#: robots/sphere/sphere_crew.gd:2462
+#: robots/sphere/sphere_crew.gd:2471
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s est coincé dans la boue ! Ouvre la carte de Juno et va au repère Aide."
 
@@ -14469,16 +14469,16 @@ msgid "Look at you go."
 msgstr "Regarde-moi ça."
 
 #: data/events.json:wren
-msgid "Contract complete. Collect at the workbench."
-msgstr "Contrat rempli. À récupérer à l'établi."
+msgid "Request complete. Collect at the workbench."
+msgstr "Demande terminée. À récupérer à l'établi."
 
 #: data/events.json:wren
-msgid "Another contract done. Tokens are waiting."
-msgstr "Encore un contrat rempli. Les jetons t'attendent."
+msgid "Another request done. Your reward is waiting."
+msgstr "Encore une demande terminée. Ta récompense t'attend."
 
 #: data/events.json:wren
-msgid "Contract fulfilled. The board's lit up green."
-msgstr "Contrat honoré. Le tableau s'allume en vert."
+msgid "Request done. The board's lit up green."
+msgstr "Demande honorée. Le tableau s'allume en vert."
 
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots automatically. Start and upgrade in Bot Bay → Fabricator. Each bot uses surplus funds."
@@ -24698,6 +24698,15 @@ msgstr "Nettoie jusqu'au dernier hexagone. Puis regarde la marée monter."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "On y est presque. Je veux voir cette mer quand il n'y aura plus rien dedans."
+
+#~ msgid "Contract complete. Collect at the workbench."
+#~ msgstr "Contrat rempli. À récupérer à l'établi."
+
+#~ msgid "Another contract done. Tokens are waiting."
+#~ msgstr "Encore un contrat rempli. Les jetons t'attendent."
+
+#~ msgid "Contract fulfilled. The board's lit up green."
+#~ msgstr "Contrat honoré. Le tableau s'allume en vert."
 
 #~ msgid "The mill's crane can still lift. Clear the coil yard and wake it."
 #~ msgstr "Le pont roulant fonctionne encore. Dégage le parc à bobines et réveille-le."
