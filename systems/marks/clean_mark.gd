@@ -22,7 +22,15 @@ func site() -> int:
 	return int(def.get("site", 0))
 
 
-## Once, before any trash is laid: keep its ground free with keep_free().
+## Where it stands, in the world: Lumi within `see` metres of here (marks.json, 90 without it) sees it play. The
+## base's middle; override it for a mark well away from that. null (site -1): wherever Lumi is.
+func stand_point() -> Variant:
+	return null if site() < 0 else site_xf().origin
+
+
+## Before any trash is laid: keep its ground free with keep_free(). Called again before every stand(), when the
+## base's own ground is there and places are exact (keep_free() does nothing then): places worked out here are
+## good to use in stand().
 func plan() -> void:
 	pass
 
@@ -34,7 +42,8 @@ func stand() -> void:
 
 
 ## The first time Lumi is there: bring to life what stand() put up. The mark's line is said by the director.
-## May await. The player keeps control all the time.
+## May await: when Lumi leaves meanwhile the mark is freed and the rest never runs. Next time it just stands.
+## The player keeps control all the time.
 func play() -> void:
 	pass
 
