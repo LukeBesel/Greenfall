@@ -1,0 +1,22 @@
+{
+  "_doc": "The exact replacement for planets.anvil in data/story_arc.json (a shared file this thread does not commit). gives is unchanged (the sums in tests/test_story_arc.gd still hold). Changed: reason, answers, half, arrive, leave; from and question as they are.",
+  "anvil": {
+    "gives": {
+      "fuel": 1,
+      "power": 3
+    },
+    "from": "Power from the last furnace at The Pour, cooled and stored. Fuel from its last tank.",
+    "reason": "The miners' head office. Its last furnace has the power we still need.",
+    "answers": "The head office is on Anvil. Nobody works there now: only one old counting robot, still counting. He was told to report every garden. He counted them and told no one.",
+    "question": "Will Lumi make it back to WREN aboard the Cradle?",
+    "half": [
+      "The counting robot found 215 gardens. He wants to stop counting and sit in one."
+    ],
+    "arrive": [
+      "Anvil. One light in the whole office. Someone else has been keeping watch."
+    ],
+    "leave": [
+      "There’s my light, Lumi. You can see home from here. I’ll wait for you to finish."
+    ]
+  }
+}

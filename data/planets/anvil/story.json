@@ -1,0 +1,142 @@
+{
+  "_doc": "Anvil's story text that the game does not read from here yet (same schemas as the shared files it would go in). juno: Juno's line for each step id of the card (today Juno reads the card's title on a planet's own steps: systems/glim/glim_guide.gd task_cue). goal_reasons: paste into data/story_reasons.json as goal_reasons.by_planet.anvil; the hub_wake_k and rocket_tier_k lines are read from there today (story/planet_steps.gd _by_planet), the anvil_g_ lines need Objectives.goal_reason to look in by_planet too. wren: her lines at the beats. counting_robot: how the player meets him, for whoever builds props and documents. Data stays English; tr() at display.",
+  "juno": {
+    "anvil_gate": "Three hexes, Lumi. Follow my light.",
+    "anvil_ingots": "Press what you carry into bales. The scale pays in Ingots here.",
+    "anvil_tower": "WREN can't hear us down here. The signal tower is in the Build tab.",
+    "anvil_bay": "A Bot Bay next. Workbench, Build tab.",
+    "anvil_hex10": "Ten hexes. The crew's hexes count too.",
+    "hub_fly_2": "The live wire runs to Coilworks. Board the rocket and choose it.",
+    "hub_wake_2": "Clear the coil yard, then wake the Gantry Crane.",
+    "anvil_base2": "Upgrades tab. A bigger Cinder Gate runs a bigger crew.",
+    "hub_fly_3": "Furnace Row is next. That's where the workers lived.",
+    "hub_wake_3": "Clear the little square, then light the Canteen Sign.",
+    "anvil_base3": "One more level and there's room for a Scrap Cutter.",
+    "anvil_cutter": "The Bot Bay can build a Scrap Cutter now. Watch the sparks.",
+    "rocket_tier_2": "More bases need supplies. Fit Mk II Glide at the workbench.",
+    "hub_fly_4": "Every rail line meets at Tipple Junction. Let's fly there.",
+    "hub_wake_4": "Clear the sidings, then wake the Signal Gantry.",
+    "anvil_trail": "Clear the marked hexes. We could fly to Slagback Quarry too.",
+    "hub_fly_5": "Slagback Quarry next. Look for flower pots on the slag.",
+    "hub_wake_5": "Clear the terraces, then wake the Winch House.",
+    "anvil_hex60": "Sixty hexes. Every base's crew is helping.",
+    "rocket_tier_3": "Mk III Halo can supply every base. Fit it at the workbench.",
+    "hub_fly_6": "Follow the big pipes to Stillwater Towers.",
+    "hub_wake_6": "Wake the Pump House and the basins fill.",
+    "anvil_cutters3": "Two more Scrap Cutters. Any Bot Bay can build them.",
+    "hub_fly_7": "Barge Cut is next. The canal runs to the last furnace.",
+    "hub_wake_7": "Clear the quay, then wake the Ship Loader.",
+    "anvil_crew14": "Fourteen robots. Build some at each Bot Bay.",
+    "hub_fly_8": "The Pour. One furnace never went out.",
+    "hub_wake_8": "Clear a way to the furnace, then wake the Lava Forge.",
+    "anvil_power": "Half of Anvil. Pick a new base on the rocket's list.",
+    "anvil_restore": "Follow the marker to the last trash. Then Anvil is clean."
+  },
+  "goal_reasons": {
+    "rocket_tier_2": "Fit Mk II Glide at the workbench to supply Tipple Junction.",
+    "rocket_tier_3": "Fit Mk III Halo at the workbench to supply Stillwater Towers.",
+    "hub_wake_2": "Wake the mill's crane. It can lift the heavy scrap off the floor.",
+    "hub_wake_3": "Light the Canteen Sign, so the street knows someone is home.",
+    "hub_wake_4": "Wake the Signal Gantry to open the rail lines to the rest of Anvil.",
+    "hub_wake_5": "Wake the Winch House to haul the slag off the terraces.",
+    "hub_wake_6": "Wake the Pump House to fill the basins with clean water.",
+    "hub_wake_7": "Wake the Ship Loader so the canal can carry scrap to the mills.",
+    "hub_wake_8": "Wake the Lava Forge to cool the last furnace and store its power.",
+    "anvil_g_scoop": "Every piece you pick up is one less on Anvil.",
+    "anvil_g_bale1": "Pressed trash melts down into more Ingots than loose trash.",
+    "anvil_g_perfect": "A perfect bale has no gaps, so nothing is lost.",
+    "anvil_g_sell10": "The scale weighs your bale and melts it into Ingots.",
+    "anvil_g_sell50": "The scale weighs your bale and melts it into Ingots.",
+    "anvil_g_sell200": "The scale weighs your bale and melts it into Ingots.",
+    "anvil_g_earn10k": "Everything on Anvil is built from Ingots.",
+    "anvil_g_earn50k": "Everything on Anvil is built from Ingots.",
+    "anvil_g_earn250k": "Big machines are built from a great many Ingots.",
+    "anvil_g_earn1m": "Big machines are built from a great many Ingots.",
+    "anvil_g_cool": "Anvil's ground is hot. An Air Conditioner keeps your casing cool.",
+    "anvil_g_find1": "Edwin Marsh kept the mine's books. His things are under the trash.",
+    "anvil_g_find3": "Edwin left a letter for whoever cleans up. Find all three and read it.",
+    "anvil_g_tower2": "A stronger tower makes WREN's voice clearer.",
+    "anvil_g_disc": "The workers left their music behind. Play it on the base radio.",
+    "anvil_g_mk": "Bot Bay, Models. One upgrade helps every Scrap Cutter.",
+    "anvil_g_cutters6": "Heavy scrap needs more than one saw.",
+    "anvil_g_base4": "A bigger base makes more power for robots and machines.",
+    "anvil_g_base5": "A bigger base makes more power for robots and machines.",
+    "anvil_g_bases12": "Twelve more old works are on the rocket's list. Each has a garden waiting.",
+    "anvil_g_bases16": "Every base you wake keeps its own corner of Anvil clean.",
+    "anvil_g_bases20": "Four more, and every works on Anvil has a light on.",
+    "anvil_g_pct25": "At 25%, Anvil's forge heat can help Verdance grow again.",
+    "anvil_g_pct35": "The red dust is settling. You can see blue sky over the works.",
+    "anvil_g_pct65": "More than half of Anvil is clean. The gardens are joining up.",
+    "anvil_g_pct80": "The rust is nearly gone. Grass grows between the rails.",
+    "anvil_g_pct90": "Nearly there. Every clean hex is one more for the count."
+  },
+  "wren": {
+    "_doc": "WREN at Anvil's beats. arrive / half / leave are the anvil block of data/story_arc.json (see story_arc_anvil.json). tower_up: said once when anvil_tower is built, before the anvil_bay line; no trigger reads it today. The step lines are in data/anvil_route.json (lines, radio true); the chapter lines in chapters.json.",
+    "tower_up": [
+      "Lumi. There you are. Anvil is a long way down, but I hear you."
+    ],
+    "pct_15": [
+      "This is where they sent the heat from Rime. The cooling towers need clean water."
+    ],
+    "pct_25": [
+      "A quarter of Anvil is clean. The forge heat can warm Verdance's last cold ground now."
+    ],
+    "pct_50": [
+      "The last furnace is quiet. Let's put that power into our drive."
+    ],
+    "pct_100": [
+      "Every base is awake. Now the last of the trash, Lumi, and the counting can stop."
+    ]
+  },
+  "counting_robot": {
+    "_doc": "The counting robot (COUNTING ROBOT 0001, 'he'). Never seen: no model, no voice, no new character. The player meets him through documents and places only. Each entry: where, what the player finds there, and which text carries it today.",
+    "who": "The mine's last counting robot. Nobody told him the company closed, so he still walks his round and counts. Long ago he found a garden he was meant to report. He counted it and left it alone. Now there are 215.",
+    "trail": [
+      {
+        "at": "Cinder Gate",
+        "sign": "One window is lit in the head office. The board's last minutes say 'Lights left on.'",
+        "text": "story_arc anvil.arrive; homeward doc anvil_arrive; route step anvil_bay"
+      },
+      {
+        "at": "Cinder Gate, Coilworks, Furnace Row",
+        "sign": "Edwin Marsh's stamp, adding roll and nameplate under the trash. His letter asks someone to tell the counting robot it can stop.",
+        "text": "data/treasures.json anvil (already in the game); goals anvil_g_find1, anvil_g_find3"
+      },
+      {
+        "at": "Furnace Row",
+        "sign": "The canteen steps are swept every morning.",
+        "text": "hub reason; route step anvil_base3"
+      },
+      {
+        "at": "Slagback Quarry",
+        "sign": "Flower pots along the top of the slag tips, each with a number.",
+        "text": "hub reason; route step anvil_hex60"
+      },
+      {
+        "at": "Pipe Orchard",
+        "sign": "A fruit tree planted between the pipes.",
+        "text": "hub reason"
+      },
+      {
+        "at": "Lantern Court",
+        "sign": "A lantern left on in one window.",
+        "text": "hub reason"
+      },
+      {
+        "at": "50% clean",
+        "sign": "His last audit: 'Unauthorised gardens. 215 counts. Recommend we stop counting. It is rather nice.'",
+        "text": "homeward doc anvil_half; story_arc anvil.half; route step anvil_power"
+      },
+      {
+        "at": "100% clean",
+        "sign": "The clerk's letter: someone finally balanced the account.",
+        "text": "homeward doc anvil_restored; route step anvil_restore"
+      }
+    ],
+    "props_wanted": [
+      "Numbered clay pots on the Slagback terraces (art request, not built)",
+      "A swept patch and a broom by the Furnace Row canteen (art request, not built)",
+      "One lit window in the Cinder Gate office (art request, not built)"
+    ]
+  }
+}

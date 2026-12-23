@@ -1,0 +1,12 @@
+{
+  "_doc": "Anvil's chapters, in the shape of data/chapters.json (story/chapters.gd): paste this file's \"anvil\" list into data/chapters.json as the key \"anvil\" (a shared file this thread does not commit). Each chapter starts at a step id of data/anvil_route.json, with {\"hub\": k} read as hub_fly_k. line: WREN, once, as the chapter starts (under 70 characters; the first is never spoken: she is silent until the tower). done: ends the notice when the chapter finishes.",
+  "anvil": [
+    {"id": "cinder_gate", "title": "Cinder Gate", "starts_at": "anvil_gate", "line": "Start at the gate, Lumi. One load at a time.", "done": "WREN can reach you on Anvil."},
+    {"id": "office_light", "title": "A light in the office", "starts_at": "anvil_bay", "line": "Let's give Cinder Gate a crew. Then we find who kept that light on.", "done": "Cinder Gate has a crew of its own."},
+    {"id": "live_wire", "title": "The live wire", "starts_at": "hub_fly_2", "line": "Follow the live wire, Lumi. It runs from base to base.", "done": "Coilworks and Furnace Row are awake."},
+    {"id": "rails_meet", "title": "Where the rails meet", "starts_at": "anvil_cutter", "line": "Big scrap blocks the rails. A Scrap Cutter can clear them.", "done": "Four bases are awake, and Anvil is 15% clean."},
+    {"id": "borrowed_heat", "title": "Borrowed heat", "starts_at": "hub_fly_5", "line": "Anvil took Rime's heat. Let's see what it did with it.", "done": "The cooling towers have clean water again."},
+    {"id": "last_furnace", "title": "The last furnace", "starts_at": "hub_fly_7", "line": "One furnace is still burning. The canal leads to it.", "done": "Anvil has given its power to the drive home."},
+    {"id": "gardens", "title": "Unauthorised gardens", "starts_at": "anvil_restore", "line": "Some old works are still dark. Each one has a garden waiting.", "done": "Anvil is clean. The counting can stop."}
+  ]
+}
