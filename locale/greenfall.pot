@@ -316,23 +316,23 @@ msgstr ""
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr ""
 
-#: automation/outpost.gd:527
+#: automation/outpost.gd:531
 msgid "SCALE"
 msgstr ""
 
-#: automation/outpost.gd:538
+#: automation/outpost.gd:542
 msgid "OUTPOST %d%s"
 msgstr ""
 
-#: automation/outpost.gd:538
+#: automation/outpost.gd:542
 msgid "  ·  BIG SKIP"
 msgstr ""
 
-#: automation/outpost.gd:653
+#: automation/outpost.gd:657
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr ""
 
-#: automation/outpost.gd:680
+#: automation/outpost.gd:684
 msgid "RECHARGE"
 msgstr ""
 
