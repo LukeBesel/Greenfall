@@ -1303,3 +1303,4 @@ from the code until that has run on such a laptop; a saving that shows nothing t
 | ring | junk is drawn in full to 20 m, not 26: about 1,100 of 2,700 pieces round a busy yard drop from about 220 triangles to 45 | pieces 20 to 26 m off are coarser, the big ones there lose their shadow | 1 to 3 ms |
 | sky | the finest of the cloud layers: 10 noise reads a sky pixel for 13, in the sky's light map 6 | cloud edges a little softer; the light from the sky the same but for the wisps | 0.2 to 1 ms |
 | facades | window panes are worked out where an opening is, ivy where it can grow; it was done for every pixel of a wall and thrown away | nothing: the parts left out came to exactly 0 | 0.2 to 1 ms in town |
+| relief | relief maps of junk and house walls are not read where they have faded out; on walls they fade from 30 to 90 m, not 60 to 180 | walls past 30 m a little flatter, their panes less uneven | 0.2 to 0.8 ms |

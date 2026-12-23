@@ -8,6 +8,7 @@ const SHADERS: Dictionary = {
 	"ground": ["planet/sphere/sphere_ground.gdshader"],
 	"sky": ["planet/orbit/orbit_sky.gdshader"],
 	"facades": ["art/shaders/building_city.gdshader"],
+	"relief": ["art/shaders/building_city.gdshader", "art/shaders/junk_piece.gdshader"],
 }
 
 var _was: int = 0

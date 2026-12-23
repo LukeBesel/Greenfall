@@ -29,6 +29,8 @@ uniform float far_to = 56.0;
 uniform float far_amt = 0.45;
 uniform int finish = 0; // JunkLooks.Finish
 uniform vec3 ink : source_color = vec3(0.36, 0.43, 0.395);
+// Bit 8: Low reads no relief map where it has faded out (systems/low_saves.gd, "relief").
+global uniform int low_saves;
 
 varying float v_h;
 varying vec3 v_lp;
@@ -225,6 +227,10 @@ void fragment() {
 	METALLIC = metal * (1.0 - climb * 0.8) * mix(0.16, 1.0, resolved);
 	SPECULAR = mix(0.11, 0.4, resolved) * (1.0 - 0.5 * climb);
 	AO = mix(1.0, orm.r, ao_mix) * mix(0.55, 1.0, smoothstep(0.0, 0.09, v_h));
-	NORMAL_MAP = texture(normal_tex, UV).rgb;
-	NORMAL_MAP_DEPTH = normal_scale * resolved * 0.78 * normal_weight;
+	float relief = normal_scale * resolved * 0.78 * normal_weight;
+	NORMAL_MAP = vec3(0.5, 0.5, 1.0);
+	if (relief > 0.0 || (low_saves & 8) == 0) {
+		NORMAL_MAP = texture(normal_tex, UV).rgb;
+	}
+	NORMAL_MAP_DEPTH = relief;
 }

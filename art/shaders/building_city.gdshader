@@ -19,6 +19,7 @@ render_mode diffuse_burley, specular_schlick_ggx;
 // nearest hub site's local metres, y up on its pad (planet/sites/site_manager.gd).
 global uniform mat4 site_inv;
 // Bit 4: Low works out no window pane and no ivy where there is none (systems/low_saves.gd, "facades").
+// Bit 8: Low reads no relief map where it has faded out, and lets it fade sooner ("relief").
 global uniform int low_saves;
 // [v3city] Town outskirts on the globe (planet/sites/town_outskirts.gd): each tile's mesh is built
 // in its own ground frame (y up there), so the maths run in object space instead.
@@ -105,7 +106,7 @@ void vertex() {
 
 // [art3] The wall behind the windows. p in metres on the face; far 0..1 fades fine lines out
 // (a seam under a pixel wide only shimmers).
-vec3 wall_albedo(int id, vec2 p, vec3 tint, float far, float repair, out vec3 nm, out float rough, out float metal) {
+vec3 wall_albedo(int id, vec2 p, vec3 tint, float far, float repair, bool relief, out vec3 nm, out float rough, out float metal) {
 	vec3 c;
 	rough = 0.9;
 	metal = 0.0;
@@ -113,16 +114,16 @@ vec3 wall_albedo(int id, vec2 p, vec3 tint, float far, float repair, out vec3 nm
 	if (id == 0) {
 		c = texture(tex_red_brick, p * 0.85).rgb;
 		c = mix(vec3(lum(c)), c, 0.8) * 0.84 * tint;  // [art3] real brick size; old brick, not fresh orange
-		nm = texture(nrm_red_brick, p * 0.85).rgb;
+		if (relief) { nm = texture(nrm_red_brick, p * 0.85).rgb; }
 	} else if (id == 1) {
 		c = texture(tex_brick, p * 0.8).rgb;
 		c = mix(vec3(lum(c)), c, 0.45) * 0.98 * tint;
-		nm = texture(nrm_brick, p * 0.8).rgb;
+		if (relief) { nm = texture(nrm_brick, p * 0.8).rgb; }
 	} else if (id == 2) {
 		// Stone or render: coursed blocks with a pour line every 0.75 m, each block its own tone.
 		c = texture(tex_concrete, p * 0.2).rgb;
 		c = mix(vec3(lum(c)), c, 0.15) * 1.25 * tint;
-		nm = texture(nrm_concrete, p * 0.2).rgb;
+		if (relief) { nm = texture(nrm_concrete, p * 0.2).rgb; }
 		vec2 q = vec2(p.x / 1.5, p.y / 0.75);
 		q.x += 0.5 * mod(floor(q.y), 2.0);
 		vec2 pw = fwidth(q) + vec2(0.006, 0.012);
@@ -163,7 +164,7 @@ vec3 wall_albedo(int id, vec2 p, vec3 tint, float far, float repair, out vec3 nm
 		c *= 1.0 - seam * 0.5 * (1.0 - far);
 		rough = mix(rough, 0.95, max(seam * (1.0 - far), gone));
 		metal *= 1.0 - gone;
-		nm = mix(vec3(0.5, 0.5, 1.0), texture(nrm_concrete, p * 0.37).rgb, 0.35);
+		if (relief) { nm = mix(vec3(0.5, 0.5, 1.0), texture(nrm_concrete, p * 0.37).rgb, 0.35); }
 	}
 	return c * (1.0 + 0.13 * repair);
 }
@@ -322,6 +323,9 @@ void fragment() {
 		fp = vec2(fp.x, -h_top) * 1.5;
 	}
 	float dist = length(vray);
+	// [art3] The wall's relief fades out with distance: far off it only made the walls sparkle.
+	bool sooner = (low_saves & 8) != 0;
+	float relief = 1.0 - smoothstep(sooner ? 30.0 : 60.0, sooner ? 90.0 : 180.0, dist);
 	vec2 fwp = fwidth(fp);
 	float far = smoothstep(0.012, 0.06, max(fwp.x, fwp.y));  // 0 near .. 1 where a 3 cm line is under a pixel
 	vec3 alb = tint;
@@ -347,7 +351,7 @@ void fragment() {
 
 	if (kind == 0 || kind == 1) {
 		// Facade (with windows) or plain wall.
-		alb = wall_albedo(tex_id, fp, tint, far, repair, nm, rough, metal);
+		alb = wall_albedo(tex_id, fp, tint, far, repair, relief > 0.0 || !sooner, nm, rough, metal);
 		// [art3] One whole number per building face. The hashes below only ever see whole numbers:
 		// fed the interpolated UV itself they flipped from pixel to pixel (the old "dithered" windows).
 		float salt = v_salt;
@@ -906,7 +910,7 @@ void fragment() {
 		// Coping / cornice: cast stone, weathered grey with dark runs from its top.
 		vec3 c = texture(tex_concrete, fp * 0.3).rgb;
 		alb = vec3(lum(c)) * 1.25 * tint;
-		nm = texture(nrm_concrete, fp * 0.3).rgb;
+		if (relief > 0.0 || !sooner) { nm = texture(nrm_concrete, fp * 0.3).rgb; }
 		if (!top) {
 			float c2 = vnoise(vec2(fp.x * 5.0, 2.0));
 			alb *= 1.0 - (0.2 + 0.4 * c2) * (1.0 - smoothstep(0.0, 0.5, h_top)) * dirty;
@@ -1014,8 +1018,7 @@ void fragment() {
 	ALBEDO = clamp(alb, 0.0, 1.0);
 	EMISSION = emi;
 	NORMAL_MAP = nm;
-	// [art3] The wall's relief fades out with distance: far off it only made the walls sparkle.
-	NORMAL_MAP_DEPTH = 0.8 * (1.0 - smoothstep(60.0, 180.0, dist));
+	NORMAL_MAP_DEPTH = 0.8 * relief;
 	ROUGHNESS = rough;
 	METALLIC = metal;
 	SPECULAR = spec;
