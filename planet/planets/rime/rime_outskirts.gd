@@ -1344,9 +1344,13 @@ func _decide_cell(c: int, out: Array) -> void:
 	if zone > 0.2:
 		if roll < 0.62:
 			_spires(c, d, f, rng, out)
+		else:
+			_lone(c, d, f, rng, out)
 	elif zone < -0.2:
 		if roll < 0.6:
 			_ridge(c, d, f, rng, out)
+		else:
+			_lone(c, d, f, rng, out)
 	elif roll < 0.07:
 		out.append([K_PYLON, Transform3D(f.rotated(d, rng.randf() * TAU), _ground(d)), c])
 	elif roll < 0.11:
@@ -1359,6 +1363,46 @@ func _decide_cell(c: int, out: Array) -> void:
 		_drifts(c, d, f, rng, out)
 	elif roll < 0.62:
 		_pond(c, d, f, rng, out)
+	else:
+		_lone(c, d, f, rng, out)
+
+
+## Far from bases and the heat main: a crag, a horn or a glacier block, seldom something the mine left,
+## so there is always one on the horizon to walk towards.
+func _lone(c: int, d: Vector3, f: Basis, rng: RandomNumberGenerator, out: Array) -> void:
+	if DevHooks.has("rimeout-plain"):
+		return
+	for o: int in grid.cells_around(c, 2):
+		if cells.has_flag(o, SphereCells.F_SITE) or cells.has_flag(o, SphereCells.F_HUB):
+			return
+	var roll: float = rng.randf()
+	var kind: int
+	if roll < 0.36:
+		kind = K_HORN_A if roll < 0.18 else K_HORN_B
+	elif roll < 0.84:
+		kind = LAND_NEAR[rng.randi() % LAND_NEAR.size()]
+	else:
+		kind = [K_DERRICK, K_BOXES, K_TANKS][rng.randi() % 3]
+	# (on the corner of three hexes, as in _stand_one)
+	var nb: PackedInt32Array = grid.neighbors(c)
+	var one: int = nb[rng.randi() % nb.size()]
+	for o: int in grid.neighbors(one):
+		if nb.has(o):
+			d = (d + grid.centers[one] + grid.centers[o]).normalized()
+			break
+	f = SphereGrid.frame(d)
+	var lo: float = INF
+	var hi: float = -INF
+	for k: int in 6:
+		var a: float = TAU * k / 6.0
+		var y: float = terrain.height((d + (f.x * cos(a) + f.z * sin(a)) * (6.0 / R)).normalized())
+		lo = minf(lo, y)
+		hi = maxf(hi, y)
+	if hi - lo > float(LAND[kind][1]):
+		return
+	var sc: float = 1.0 if kind >= K_DERRICK else rng.randf_range(0.8, 1.2)
+	var yaw: float = rng.randf() * TAU if kind >= K_DERRICK else _wind(d) + rng.randf_range(-0.3, 0.3)
+	out.append([kind, Transform3D(f.rotated(d, yaw) * Basis.from_scale(Vector3(sc, sc, sc)), d * (R + lerpf(lo, terrain.height(d), 0.5))), c])
 
 
 ## Two to four drifts lying one way (the wind's), staggered.
