@@ -31,6 +31,36 @@ const DEFAULT_ACCENT: Dictionary = {"rolling_mill": "#3b5a7e", "slag_quarry": "#
 ## Front doors on the workers' row.
 const DOORS: Array[String] = ["#7a2e22", "#2f4f5a", "#4d5a2a", "#8a6a2a", "#5a3a4a", "#3a3a3a"]
 
+## [anvil-looks] Bases 11 to 20: each a design of its own in place of the prefab its
+## data/planets.json entry names (keyed by the hub's id, AnvilSites passes opts.hub). Each has its
+## own centrepiece, landmark name and accent paint, so no two bases on Anvil read as one place:
+##   switchback_yard  a brick bank climbed by a three-leg zig-zag track, a signal box at its foot
+##   raincatch        tall rain funnels on single stems over a bank of settling basins
+##   kiln_street      three brick bottle kilns on a cobbled street, a drying shed, one short row
+##   bucket_bend      a canal bending round the yard, the bucket wheel reaching over it, a
+##                    bucket elevator up to the ore bins
+##   twin_flues       two matched stacks joined by a high bridge over a brick boiler house, an
+##                    open casting floor of ingot moulds
+##   ribbon_mill      a barrel-vault mill, steel strip looping up a tall tower and out in a ribbon
+##   blackglass_cut   a straight cut between slag banks, its north wall a face of black glass,
+##                    cut blocks and a derrick
+##   roundhouse_end   the roundhouse itself: eight stalls round the turntable, the end of the line
+##   pipe_orchard     rows of standpipes branching like trees under an overhead trellis, the old
+##                    manifold in the middle
+##   lantern_court    brick homes on three sides of a court, strings of lanterns, a great lamp
+const LOOKS: Dictionary = {
+	"switchback_yard": {"prefab": "rail_depot", "accent": "#d0661e", "landmark": "Signal Box"},
+	"raincatch": {"prefab": "cooling_towers", "accent": "#4a7f93", "landmark": "Great Funnel"},
+	"kiln_street": {"prefab": "furnace_row", "accent": "#b5532e", "landmark": "Bottle Kilns"},
+	"bucket_bend": {"prefab": "ore_dock", "accent": "#5d6b2e", "landmark": "Bucket Wheel"},
+	"twin_flues": {"prefab": "foundry_yard", "accent": "#a8321c", "landmark": "Flue Bridge"},
+	"ribbon_mill": {"prefab": "rolling_mill", "accent": "#8fa3ad", "landmark": "Looping Tower"},
+	"blackglass_cut": {"prefab": "slag_quarry", "accent": "#6a4a7a", "landmark": "Glass Face"},
+	"roundhouse_end": {"prefab": "rail_depot", "accent": "#2f5d4e", "landmark": "Roundhouse"},
+	"pipe_orchard": {"prefab": "cooling_towers", "accent": "#d9a441", "landmark": "Manifold Tree"},
+	"lantern_court": {"prefab": "furnace_row", "accent": "#7a2e3a", "landmark": "Great Lantern"},
+}
+
 static var _mats: Dictionary = {}
 
 
@@ -57,11 +87,28 @@ static func variation(site_id: String, opts: Dictionary) -> Var:
 		v.alt = v.rng.randi() % 4
 	else:
 		v.rng.seed = hash(site_id)
+	if LOOKS.has(site_id):
+		# [anvil-looks] A base with a design of its own keeps its own paint; only its heading turns.
+		v.accent = str((LOOKS[site_id] as Dictionary)["accent"])
+		v.seed_v = 0
+		v.alt = 0
 	return v
 
 
 static func has(site_id: String) -> bool:
-	return site_id in IDS
+	return site_id in IDS or LOOKS.has(site_id)
+
+
+## [anvil-looks] The design a base builds: its own (LOOKS) when the hub's id names one and the
+## prefab it stands in for matches (or the id is asked for directly, as the preview does), else "".
+static func look_id(site_id: String, opts: Dictionary) -> String:
+	if LOOKS.has(site_id):
+		return site_id
+	var hub: Variant = opts.get("hub", {})
+	var id: String = str((hub as Dictionary).get("id", "")) if hub is Dictionary else ""
+	if LOOKS.has(id) and str((LOOKS[id] as Dictionary)["prefab"]) == site_id:
+		return id
+	return ""
 
 
 ## The hub's build steps (each a short piece of work, so build_async can yield between them).
@@ -80,6 +127,26 @@ static func steps(site_id: String, kit: AnvilEnv, root: Node3D, stage: int, rest
 			return _furnace_row(kit, root, stage, restoration, v)
 		"ore_dock":
 			return _ore_dock(kit, root, stage, restoration, v)
+		"switchback_yard":
+			return _switchback_yard(kit, root, stage, restoration, v)
+		"raincatch":
+			return _raincatch(kit, root, stage, restoration, v)
+		"kiln_street":
+			return _kiln_street(kit, root, stage, restoration, v)
+		"bucket_bend":
+			return _bucket_bend(kit, root, stage, restoration, v)
+		"twin_flues":
+			return _twin_flues(kit, root, stage, restoration, v)
+		"ribbon_mill":
+			return _ribbon_mill(kit, root, stage, restoration, v)
+		"blackglass_cut":
+			return _blackglass_cut(kit, root, stage, restoration, v)
+		"roundhouse_end":
+			return _roundhouse_end(kit, root, stage, restoration, v)
+		"pipe_orchard":
+			return _pipe_orchard(kit, root, stage, restoration, v)
+		"lantern_court":
+			return _lantern_court(kit, root, stage, restoration, v)
 	return []
 
 
@@ -123,6 +190,14 @@ static func mat(key: String) -> Material:
 			m = AssetLib.pbr_material("brick_wall_02", 0.45, Color(0.62, 0.52, 0.48), true)
 		"cobble_soot":
 			m = AssetLib.pbr_material("brick_wall_02", 0.45, Color(0.42, 0.32, 0.28), true)
+		"blackglass", "blackglass_soot":
+			# Slag cooled to glass: near black, a hard clear shine once the soot is off it.
+			var g := StandardMaterial3D.new()
+			g.albedo_color = Color(0.018, 0.018, 0.028) if key == "blackglass" else Color(0.06, 0.045, 0.04)
+			g.roughness = 0.2 if key == "blackglass" else 0.5
+			g.metallic_specular = 0.4
+			g.cull_mode = BaseMaterial3D.CULL_DISABLED
+			m = g
 		"water", "water_soot":
 			var w := StandardMaterial3D.new()
 			w.albedo_color = Color(0.16, 0.3, 0.29, 0.86) if key == "water" else Color(0.09, 0.06, 0.04, 0.95)
@@ -486,7 +561,7 @@ static func _rolling_mill(kit: AnvilEnv, root: Node3D, stage: int, restoration: 
 			for k2: int in 4:
 				var q := Vector3(rng.randf_range(14, 34), 0, rng.randf_range(10, 20))
 				coil(b, x(q, Vector3(0, rng.randf_range(0, 180), 0)), 1.0, 1.4, "rusty")
-		gantry(b, yard + Vector3(0, 0, 0), 16.0, 12.0, PI * 0.5 if v.alt == 2 else 0.0, 34.0, 6.0 if st != "broken" else 2.6)
+		gantry(b, yard + Vector3(0, 0, 0), 16.0, 12.0, PI * 0.5 if v.alt == 2 else 0.0, 28.0 if v.alt == 2 else 34.0, 6.0 if st != "broken" else 2.6)  # [anvil-looks] turned, the long rails reached 3 m into the clear core
 		_clutter_spots(b, [Vector3(-14, 0, 14), Vector3(-20, 0, -8), Vector3(8, 0, 20), Vector3(-6, 0, 22)], [Vector3(-13, 0, 9), Vector3(14, 0, -12)])
 		if st == "restored":
 			for k3: int in 3:
@@ -814,7 +889,7 @@ static func signal_gantry(b: KitMesh.Builder, a: Vector3, c: Vector3, h: float, 
 
 ## The turntable pit with its girder bridge, and a brick roundhouse of `stalls` bays on its far
 ## side (an arc building: back wall, lean roof, piers and arched heads, doors).
-static func turntable_roundhouse(b: KitMesh.Builder, c: Vector3, face: float, stalls: int) -> void:
+static func turntable_roundhouse(b: KitMesh.Builder, c: Vector3, face: float, stalls: int, r_in: float = 12.0, r_out: float = 27.0, grand: bool = false) -> void:
 	var st: String = b.state
 	var broken: bool = st == "broken"
 	b.add("concrete", ring(8.2, 8.9, -0.05, 0.25, 40), x(c))
@@ -831,8 +906,6 @@ static func turntable_roundhouse(b: KitMesh.Builder, c: Vector3, face: float, st
 	var step: float = deg_to_rad(17.0)
 	var a0: float = face + PI - step * stalls * 0.5
 	var arc_deg: float = rad_to_deg(step * stalls)
-	var r_in: float = 12.0
-	var r_out: float = 27.0
 	var wall_h: float = 6.0
 	var xf: Transform3D = arc_xf(c, a0)
 	b.add("brick", ring(r_out, r_out + 0.6, 0.0, wall_h, 24, arc_deg), xf)
@@ -867,11 +940,24 @@ static func turntable_roundhouse(b: KitMesh.Builder, c: Vector3, face: float, st
 		# Track into the stall.
 		for sx2: float in [-0.62, 0.62]:
 			b.rod("steel", c + dir3 * 8.4 + Vector3(-dir3.z, 0, dir3.x) * sx2 + Vector3(0, 0.2, 0), c + dir3 * (r_out - 1.0) + Vector3(-dir3.z, 0, dir3.x) * sx2 + Vector3(0, 0.2, 0), 0.06, 5)
-		b.decal("num_0%d" % (k3 + 1), Vector2(1.0, 1.0), Transform3D(Basis(Vector3.UP, -ak3 - PI * 0.5), c + dir3 * (r_in - 0.32) + Vector3(0, wall_h - 0.5, 0)))
+		b.decal("num_0%d" % (k3 % 6 + 1), Vector2(1.0, 1.0), Transform3D(Basis(Vector3.UP, -ak3 - PI * 0.5), c + dir3 * (r_in - 0.32) + Vector3(0, wall_h - 0.5, 0)))
 		# smoke vents on the roof
 		var vr: float = lerpf(r_in, r_out, 0.4)
 		if not broken or k3 < 1:
 			b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.5, 0, 1), Vector3(0.45, 2.0, 0), Vector3(0.9, 2.1, 1), Vector3(0.9, 2.3, 1), Vector3(0, 2.6, 0)]), 8), x(c + dir3 * vr + Vector3(0, wall_h + 0.55, 0)))
+	if grand:
+		# [anvil-looks] Roundhouse End: a glazed monitor along the roof, a planted outer roof and
+		# a warm line under the eaves once restored.
+		var m0: float = lerpf(r_in, r_out, 0.62)
+		var m1: float = lerpf(r_in, r_out, 0.8)
+		var my: float = wall_h + 0.45
+		var marc: float = arc_deg * (0.45 if broken else 1.0)
+		b.add("paint:main", ring(m0, m1, my, my + 1.3, 24, marc), xf)
+		b.add("glass", ring(m0 - 0.04, m0, my + 0.35, my + 1.1, 24, marc), xf)
+		b.add("roofing", ring(m0 - 0.5, m1 + 0.5, my + 1.3, my + 1.48, 24, marc), xf)
+		if st == "restored":
+			b.add("leaves", ring(m1 + 0.9, r_out + 0.6, wall_h + 0.2, wall_h + 0.42, 24, arc_deg), xf)
+			b.add("trim:warm", ring(r_in - 0.66, r_in - 0.6, wall_h + 0.72, wall_h + 0.78, 24, arc_deg), xf)
 
 
 ## A small diesel shunter along local x: chassis, long hood with grilles, cab, stack, wheels.
@@ -1521,4 +1607,1414 @@ static func _ore_dock(kit: AnvilEnv, root: Node3D, stage: int, restoration: floa
 		if stage >= 4:
 			AnvilSites.turbine(root, stage, Vector3(38, 0, -40), 1.5, 7))
 	steps.append_array(_dressing(kit, root, stage, r, 66))
+	return steps
+
+
+# === [anvil-looks] Bases 11 to 20: designs of their own ========================================
+
+## Where the base's landmark stands (site-local: `pos` on open ground beside it, `top` its
+## crown), read by HubPurpose like the landmark sites' own.
+static func _mark(root: Node3D, pos: Vector3, top: Vector3) -> void:
+	root.set_meta("landmark", {"pos": pos, "top": top})
+
+
+## The habitat pieces every base grows as it levels: a crew module from the start, a dome at
+## stage 3, a greenhouse and a wind turbine at stage 4. at = [module, dome, greenhouse, turbine],
+## each [Vector3, yaw_deg].
+static func _growth(root: Node3D, stage: int, v: Var, seed_v: int, at: Array, module: String = "module_medium") -> void:
+	var hab: Dictionary = _pal(AnvilKit.HABITAT, v)
+	AnvilKit.building(root, module, stage, seed_v, hab, at[0][0], float(at[0][1]), 1.08)
+	if stage >= 3:
+		AnvilKit.building(root, "dome", stage, seed_v + 1, hab, at[1][0], float(at[1][1]), 1.0)
+	if stage >= 4:
+		AnvilKit.building(root, "greenhouse", stage, seed_v + 2, hab, at[2][0], float(at[2][1]), 0.95)
+		AnvilSites.turbine(root, stage, at[3][0], 1.6, seed_v % 7)
+
+
+static func _steps_head(kit: AnvilEnv, root: Node3D, stage: int, seed_v: int, mark_pos: Vector3, mark_top: Vector3) -> Callable:
+	return func() -> void:
+		_ground(kit, root, stage, seed_v, Vector2(24, 20), Vector3(0, 0, 1))
+		_mark(root, mark_pos, mark_top)
+
+
+# --- switchback_yard ---------------------------------------------------------------------------
+
+## A semaphore signal: a post with a ladder rung or two, the arm (level = stop, raised = clear),
+## its lamp.
+static func semaphore(b: KitMesh.Builder, p: Vector3, h: float, yaw: float, clear: bool) -> void:
+	var broken: bool = b.state == "broken"
+	var t := Transform3D(Basis(Vector3.UP, yaw), p)
+	b.box("concrete", Vector3(0.7, 0.4, 0.7), t * x(Vector3(0, 0.2, 0)), 0.05)
+	b.rod("paint:main", p + Vector3(0, 0.3, 0), p + Vector3(0, h, 0), 0.11, 8)
+	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.16, 0, 1), Vector3(0.03, 0.5, 0), Vector3(0, 0.5, 0)]), 6), t * x(Vector3(0, h, 0)))
+	var ang: float = (-70.0 if broken else (38.0 if clear else 0.0))
+	var arm: Transform3D = t * x(Vector3(0, h - 0.7, 0.14), Vector3(0, 0, ang))
+	b.box("paint:accent" if not broken else "rusty", Vector3(1.7, 0.3, 0.05), arm * x(Vector3(0.75, 0, 0)), 0.01)
+	b.box("paint:#e8e0cc", Vector3(0.22, 0.31, 0.055), arm * x(Vector3(1.2, 0, 0)), 0.01)
+	b.box("dark_steel", Vector3(0.3, 0.42, 0.22), t * x(Vector3(-0.3, h - 0.75, 0.14)), 0.03)
+	b.add("trim:red" if not clear and not broken else ("trim:green" if not broken else "dark_steel"), KitMesh.bevel_cylinder(0.09, 0.06, 0.01, 8), t * Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(-0.3, h - 0.75, 0.27)))
+
+
+## The signal box: a brick base, a glazed cabin on top under a hipped roof, outside stairs.
+static func signal_box(b: KitMesh.Builder, t: Transform3D) -> void:
+	var st: String = b.state
+	var broken: bool = st == "broken"
+	brick_block(b, t, Vector3(6.4, 4.4, 4.4), {"roof": "flat", "roof_key": "concrete", "door": -1.9, "win_n": 3, "win_rows": [2.6], "win": Vector2(0.9, 1.2), "back_windows": false})
+	var cy: float = 4.4
+	b.box("paint:main", Vector3(7.2, 0.9, 5.2), t * x(Vector3(0, cy + 0.45, 0)), 0.05)
+	b.box("paint:main", Vector3(7.2, 0.35, 5.2), t * x(Vector3(0, cy + 2.5, 0)), 0.05)
+	b.box("paint:accent", Vector3(7.3, 0.14, 5.3), t * x(Vector3(0, cy + 0.92, 0)), 0.03)
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			b.box("paint:main", Vector3(0.3, 1.5, 0.3), t * x(Vector3(sx * 3.45, cy + 1.65, sz * 2.45)), 0.03)
+	for k: int in 5:
+		var mx: float = -2.3 + k * 1.15
+		for sz2: float in [-1.0, 1.0]:
+			b.box("paint:main", Vector3(0.1, 1.4, 0.1), t * x(Vector3(mx, cy + 1.6, sz2 * 2.52)), 0.01)
+	if not broken:
+		for sz3: float in [-1.0, 1.0]:
+			b.box("glass", Vector3(6.7, 1.35, 0.05), t * x(Vector3(0, cy + 1.62, sz3 * 2.5)), 0.01)
+		for sx2: float in [-1.0, 1.0]:
+			b.box("glass", Vector3(0.05, 1.35, 4.7), t * x(Vector3(sx2 * 3.5, cy + 1.62, 0)), 0.01)
+	else:
+		for k2: int in 4:
+			b.box("rusty", Vector3(1.5, 0.22, 0.05), t * x(Vector3(-2.4 + k2 * 1.6, cy + 1.4 + (k2 % 2) * 0.4, 2.55), Vector3(0, 0, b.rng.randf_range(-14, 14))), 0.01)
+	# Hipped roof (a four-sided lathe stretched to the cabin's plan), a stove pipe.
+	var roof := PackedVector3Array([Vector3(5.7, 0.0, 1), Vector3(5.7, 0.12, 1), Vector3(0.5, 1.9, 0), Vector3(0, 1.9, 0)])
+	b.add("slate", KitMesh.lathe(roof, 4), t * Transform3D(Basis.from_scale(Vector3(1.0, 1.0, 0.74)) * Basis(Vector3.UP, PI * 0.25), Vector3(0, cy + 2.66, 0)))
+	b.cyl("dark_steel", 0.14, 1.6, t * x(Vector3(2.0, cy + 3.2, -1.0)), 0.02, 8)
+	# Outside stairs up the east end to a landing.
+	KitProps.stairs(b, t * x(Vector3(4.3, 0, -2.2)), cy + 0.4, 4.2, 1.0, "paint:rail", st)
+	b.box("dark_steel", Vector3(1.3, 0.1, 1.2), t * x(Vector3(4.25, cy + 0.38, 2.6)), 0.02)
+	if st == "restored":
+		b.add("trim:warm", KitMesh.bevel_box(Vector3(7.0, 0.05, 0.05), 0.01), t * x(Vector3(0, cy + 2.3, 2.63)))
+		for k3: int in 3:
+			var wb: Transform3D = t * x(Vector3(-2.2 + k3 * 2.2, cy + 0.98, 2.72))
+			b.box("paint:accent", Vector3(1.3, 0.24, 0.3), wb, 0.03)
+			for f: int in 3:
+				KitProps.bush(b, wb * x(Vector3(-0.4 + f * 0.4, 0.12, 0)), 0.18)
+
+
+static func _switchback_yard(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
+	var r: float = AnvilSites.eff(stage, restoration)
+	var pw: bool = stage >= 2
+	var st: String = AnvilKit.kit_state(stage)
+	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
+	# The three legs of the climb: [x0, y0, x1, y1, z] (x0 < x1 in every leg).
+	var legs: Array = [[-34.0, 0.0, 28.0, 4.0, -19.5], [-28.0, 8.0, 28.0, 4.0, -24.5], [-28.0, 8.0, 26.0, 11.4, -29.5]]
+	var steps: Array[Callable] = [_steps_head(kit, root, stage, 1111, Vector3(15.0, 0, -9.0), Vector3(21.0, 8.5, -11.0))]
+	# The bank: three inclined brick legs, a flat reversing stub at each turn.
+	steps.append(func() -> void:
+		var b := _b(stage, 1112, pal)
+		for lg: Array in legs:
+			var x0: float = lg[0]
+			var x1: float = lg[2]
+			var y0: float = lg[1]
+			var y1: float = lg[3]
+			var wall := PackedVector2Array([Vector2(x0, -0.3), Vector2(x1, -0.3), Vector2(x1, y1), Vector2(x0, y0)])
+			if y0 < 0.05:
+				wall = PackedVector2Array([Vector2(x0, -0.3), Vector2(x1, -0.3), Vector2(x1, y1)])
+			b.add("brick", prism(wall, 5.0), x(Vector3(0, 0, float(lg[4]))))
+			var bed := PackedVector2Array([Vector2(x0, y0 - 0.05), Vector2(x1, y1 - 0.05), Vector2(x1, y1 + 0.14), Vector2(x0, y0 + 0.14)])
+			b.add("concrete", prism(bed, 4.4), x(Vector3(0, 0, float(lg[4]))))
+			AnvilKit.track(b, Vector3(x0, y0 + 0.14, float(lg[4])), Vector3(x1, y1 + 0.14, float(lg[4])))
+		# East stub (legs 1 and 2 meet at 3 m), west stub (legs 2 and 3 at 6 m), the top landing.
+		var stubs: Array = [[Vector3(34.0, 0, -22.0), Vector3(12.0, 4.0, 10.0)], [Vector3(-33.0, 0, -27.0), Vector3(10.0, 8.0, 10.0)], [Vector3(31.0, 0, -29.5), Vector3(10.0, 11.4, 5.0)]]
+		for sb: Array in stubs:
+			var sp: Vector3 = sb[0]
+			var ss: Vector3 = sb[1]
+			b.box("brick", Vector3(ss.x, ss.y + 0.3, ss.z), x(sp + Vector3(0, ss.y * 0.5 - 0.15, 0)), 0.04)
+			b.box("concrete", Vector3(ss.x + 0.3, 0.2, ss.z + 0.3), x(sp + Vector3(0, ss.y + 0.05, 0)), 0.04)
+		AnvilKit.track(b, Vector3(28, 4.16, -19.5), Vector3(35, 4.16, -22.0))
+		AnvilKit.track(b, Vector3(28, 4.16, -24.5), Vector3(35, 4.16, -22.0))
+		AnvilKit.track(b, Vector3(35, 4.16, -22.0), Vector3(39, 4.16, -22.0))
+		AnvilKit.track(b, Vector3(-34, 8.16, -27.0), Vector3(-28, 8.16, -24.5))
+		AnvilKit.track(b, Vector3(-34, 8.16, -27.0), Vector3(-28, 8.16, -29.5))
+		AnvilKit.track(b, Vector3(-37.2, 8.16, -27.0), Vector3(-34, 8.16, -27.0))
+		AnvilKit.track(b, Vector3(26, 11.56, -29.5), Vector3(35, 11.56, -29.5))
+		AnvilKit.track(b, Vector3(-44, 0, -13.0), Vector3(-34, 0.1, -19.5))
+		for bf: Vector3 in [Vector3(39.4, 4.7, -22.0), Vector3(-37.6, 8.7, -27.0), Vector3(35.4, 12.1, -29.5)]:
+			b.box("hazard", Vector3(0.6, 1.0, 2.2), x(bf), 0.05)
+		# Brick piers buttress the long first leg.
+		for k: int in 6:
+			var px: float = -20.0 + k * 9.0
+			var ph: float = 4.0 * (px + 34.0) / 62.0
+			b.box("brick", Vector3(1.0, ph + 0.2, 0.7), x(Vector3(px, ph * 0.5 - 0.1, -16.8)), 0.03)
+			b.box("concrete", Vector3(1.2, 0.18, 0.9), x(Vector3(px, ph + 0.05, -16.8)), 0.03)
+		node(b, root, "Switchback", pw))
+	# Wagons strung up the climb, the shunter on the east stub, one wagon over the edge when ruined.
+	steps.append(func() -> void:
+		var b := _b(stage, 1113, pal)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 1113
+		var places: Array = [[0, 0.28], [0, 0.43], [0, 0.72], [1, 0.3], [1, 0.47], [1, 0.64], [2, 0.38], [2, 0.55], [2, 0.86]]
+		for k: int in places.size():
+			var lg: Array = legs[int(places[k][0])]
+			var f: float = places[k][1]
+			if st == "broken" and k == 4:
+				wagon(b, Transform3D(Basis(Vector3.UP, 0.3) * Basis(Vector3.RIGHT, 1.35), Vector3(-24.0, 1.5, -14.4)), false, false, "rusty")
+				continue
+			var p := Vector3(lerpf(lg[0], lg[2], f), lerpf(lg[1], lg[3], f) + 0.34, float(lg[4]))
+			var pitch: float = atan((float(lg[3]) - float(lg[1])) / (float(lg[2]) - float(lg[0])))
+			var key: String = "rusty" if st == "broken" and rng.randf() < 0.55 else ("paint:accent" if k % 2 == 0 else "paint:main")
+			wagon(b, Transform3D(Basis(Vector3.BACK, pitch), p), rng.randf() < 0.6, false, key)
+		shunter(b, x(Vector3(34.5, 4.36, -22.0), Vector3(0, 0, -5 if st == "broken" else 0)))
+		node(b, root, "Wagons", pw))
+	# The signal box at the foot of the bank, semaphores at each turn, two short sidings.
+	steps.append(func() -> void:
+		var b := _b(stage, 1114, pal)
+		signal_box(b, x(Vector3(21.0, 0, -11.0)))
+		semaphore(b, Vector3(30.5, 4.2, -17.6), 5.5, 0.0, false)
+		semaphore(b, Vector3(-30.0, 8.2, -22.6), 5.5, PI, true)
+		semaphore(b, Vector3(27.0, 11.6, -31.6), 5.0, 0.0, false)
+		semaphore(b, Vector3(-36.0, 0, -12.0), 6.5, PI, true)
+		for k: int in 2:
+			var tz: float = 17.0 + k * 4.5
+			AnvilKit.track(b, Vector3(15.0 + k * 3.0, 0, tz), Vector3(41.0, 0, tz))
+			b.box("hazard", Vector3(0.6, 1.0, 2.2), x(Vector3(41.5, 0.5, tz)), 0.05)
+		wagon(b, x(Vector3(24.0, 0.2, 17.0)), true, false, "paint:main" if st != "broken" else "rusty")
+		wagon(b, x(Vector3(33.4, 0.2, 17.0)), false, st == "broken", "paint:accent")
+		wagon(b, x(Vector3(30.0, 0.2, 21.5)), true, false, "paint:accent" if st != "broken" else "rusty")
+		_clutter_spots(b, [Vector3(-14, 0, 14), Vector3(-6, 0, 22), Vector3(8, 0, 24), Vector3(-22, 0, -8)], [Vector3(12.5, 0, -12.5), Vector3(-14, 0, 10)])
+		if st == "restored":
+			_planter_line(b, x(Vector3(-10, 0, -15.6)), 4.0)
+			_planter_line(b, x(Vector3(2, 0, -15.6)), 4.0)
+			for k2: int in 4:
+				_wall_garden(b, x(Vector3(-4.0 + k2 * 8.0, 0.0, -16.95)), 3.0, 1.5 + k2 * 0.5)
+		node(b, root, "Depot", pw))
+	steps.append(func() -> void:
+		_growth(root, stage, v, 1115, [[Vector3(-29, 0, 10), 70.0], [Vector3(-8, 0, 32), 180.0], [Vector3(-30, 0, 26), 130.0], [Vector3(40, 0, 2), 0.0]]))
+	steps.append_array(_dressing(kit, root, stage, r, 111))
+	return steps
+
+
+# --- roundhouse_end ----------------------------------------------------------------------------
+
+static func _roundhouse_end(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
+	var r: float = AnvilSites.eff(stage, restoration)
+	var pw: bool = stage >= 2
+	var st: String = AnvilKit.kit_state(stage)
+	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
+	var tc := Vector3(0, 0, -22.5)
+	var face: float = PI * 0.5
+	var steps: Array[Callable] = [_steps_head(kit, root, stage, 1811, Vector3(10.5, 0, -13.5), Vector3(0, 9.5, -38.0))]
+	# The roundhouse: eight stalls in an arc behind the turntable, the yard's whole north side.
+	steps.append(func() -> void:
+		var b := _b(stage, 1812, pal)
+		turntable_roundhouse(b, tc, face, 8, 11.5, 22.5, true)
+		var bt := Transform3D(Basis(Vector3.UP, face + 0.5), tc)
+		shunter(b, bt * x(Vector3(0.5, 1.02, 0), Vector3(0, 0, -4 if st == "broken" else 0)))
+		node(b, root, "Roundhouse", pw))
+	# The end of the line: one track in from the east to the pit, a stub to the buffer under the
+	# water tower.
+	steps.append(func() -> void:
+		var b := _b(stage, 1813, pal)
+		var edge: Vector3 = tc + Vector3(cos(0.35), 0, sin(0.35)) * 9.0
+		AnvilKit.track(b, Vector3(44, 0, -8.0), edge)
+		AnvilKit.track(b, Vector3(38, 0, -9.0), Vector3(33.0, 0, 14.0))
+		b.box("hazard", Vector3(2.2, 1.0, 0.6), x(Vector3(32.9, 0.5, 14.6), Vector3(0, -12, 0)), 0.05)
+		b.box("dark_steel", Vector3(2.6, 1.3, 0.3), x(Vector3(32.8, 0.65, 15.0), Vector3(0, -12, 0)), 0.04)
+		water_tower(b, Vector3(25.0, 0, 9.0), 12.5)
+		var yaw: float = rad_to_deg(atan2(5.0, 23.0)) + 90.0
+		wagon(b, x(Vector3(35.6, 0.2, 2.0), Vector3(0, yaw, 0)), true, st == "broken", "rusty" if st == "broken" else "paint:accent")
+		# Coal stage: a low brick bunker with a heap, by the stub.
+		b.box("brick", Vector3(7.0, 1.6, 0.5), x(Vector3(40.0, 0.8, 16.0)), 0.03)
+		b.box("brick", Vector3(0.5, 1.6, 5.0), x(Vector3(43.3, 0.8, 18.5)), 0.03)
+		b.add("rubber", KitMesh.pebble(2), Transform3D(Basis.from_scale(Vector3(3.2, 1.3, 2.2)), Vector3(40.0, 0.0, 18.6)))
+		semaphore(b, Vector3(41.0, 0, -5.0), 6.5, PI * 0.5, st != "broken")
+		_clutter_spots(b, [Vector3(-16, 0, 12), Vector3(-6, 0, 22), Vector3(12, 0, 22), Vector3(18, 0, -6)], [Vector3(-12.5, 0, -11), Vector3(13, 0, 9)])
+		if st == "restored":
+			_planter_line(b, x(Vector3(-17, 0, -13.2), Vector3(0, 24, 0)), 3.6)
+			_planter_line(b, x(Vector3(17, 0, -13.2), Vector3(0, -24, 0)), 3.6)
+		node(b, root, "LineEnd", pw))
+	steps.append(func() -> void:
+		_growth(root, stage, v, 1815, [[Vector3(-30, 0, 8), 80.0], [Vector3(-12, 0, 32), 170.0], [Vector3(10, 0, 33), 190.0], [Vector3(-40, 0, -6), 0.0]]))
+	steps.append_array(_dressing(kit, root, stage, r, 181))
+	return steps
+
+
+# --- raincatch ---------------------------------------------------------------------------------
+
+## A rain funnel: a wide sheet-metal bowl on one stem with three struts and a down pipe.
+## mode 0 whole, 1 a bite out of the bowl, 2 toppled on its rim (ruined only).
+static func rain_funnel(b: KitMesh.Builder, c: Vector3, h: float, rr: float, mode: int, yaw: float = 0.0) -> void:
+	var restored: bool = b.state == "restored"
+	var r0: float = maxf(0.6, rr * 0.11)
+	var neck: float = h - rr * 1.0
+	var outer := PackedVector3Array([Vector3(r0 * 1.7, 0.5, 1), Vector3(r0, 1.4, 0), Vector3(r0, neck, 0)])
+	var inner := PackedVector3Array()
+	for k: int in range(1, 8):
+		var f: float = k / 7.0
+		var rad: float = r0 + (rr - r0) * pow(f, 1.45)
+		var y: float = neck + (h - neck) * f
+		outer.append(Vector3(rad, y, 1.0 if k == 7 else 0.0))
+		if k >= 2:
+			inner.append(Vector3(rad - 0.22, y + 0.1 * (1.0 - f), 1.0 if k == 7 else 0.0))
+	inner.reverse()
+	var prof := PackedVector3Array(outer)
+	prof.append_array(inner)
+	prof.append(Vector3(0, inner[inner.size() - 1].y - 0.15, 0))
+	var t := Transform3D(Basis(Vector3.UP, yaw), c)
+	if mode == 2:
+		t = Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.FORWARD, PI * 0.5 - asin(clampf(rr * 0.92 / h, 0.0, 1.0))), c + Vector3(0, 0.5, 0))
+		b.add("rusty", KitMesh.lathe(prof, 28), t)
+		b.box("concrete", Vector3(2.6, 0.8, 2.6), x(c + Vector3(0, 0.3, 0), Vector3(6, yaw, 9)), 0.08)
+		return
+	b.box("concrete", Vector3(r0 * 4.4, 0.6, r0 * 4.4), t * x(Vector3(0, 0.3, 0)), 0.08)
+	b.add("paint:main", KitMesh.lathe(prof, 32, 290.0 if mode == 1 else 360.0), t)
+	b.add("paint:accent", ring(rr - 0.02, rr + 0.12, h - 0.5, h - 0.05, 32, 290.0 if mode == 1 else 360.0), t)
+	for k2: int in 3:
+		var a: float = TAU * k2 / 3.0 + 0.5
+		var d := Vector3(cos(a), 0, sin(a))
+		b.rod("dark_steel", t * (d * rr * 0.55 + Vector3(0, 0.3, 0)), t * (d * r0 + Vector3(0, h * 0.5, 0)), 0.16, 6)
+		b.box("concrete", Vector3(1.0, 0.5, 1.0), t * x(d * rr * 0.55 + Vector3(0, 0.25, 0)), 0.05)
+		# Ribs under the bowl.
+		b.rod("dark_steel", t * (d * r0 + Vector3(0, neck, 0)), t * (d * (rr * 0.72) + Vector3(0, neck + (h - neck) * 0.6, 0)), 0.1, 5)
+	b.rod("paint:pipe", t * Vector3(r0 + 0.25, neck - 0.3, 0), t * Vector3(r0 + 0.25, 0.9, 0), 0.2, 8)
+	KitProps.ladder(b, t * x(Vector3(0, 0.6, r0 + 0.05)), neck - 0.8)
+	if restored:
+		# A planter round the foot, a warm line under the rim.
+		for k3: int in 3:
+			var a3: float = TAU * k3 / 3.0 + 0.5 + PI / 3.0
+			KitProps.planter(b, t * Transform3D(Basis(Vector3.UP, -a3 + PI * 0.5), Vector3(cos(a3), 0, sin(a3)) * (r0 * 2.2 + 1.0)), 2.2, "restored")
+		b.add("trim:warm", ring(rr + 0.12, rr + 0.2, h - 0.2, h - 0.12, 32), t)
+
+
+## A bank of n open settling basins in a row along local x, a weir between each, a catwalk
+## along the back; full when `wet`.
+static func settling_bank(b: KitMesh.Builder, t: Transform3D, n: int, wet: bool) -> void:
+	var st: String = b.state
+	var w: float = 8.4
+	var d: float = 6.4
+	var x0: float = -n * w * 0.5
+	for k: int in n:
+		var cx: float = x0 + (k + 0.5) * w
+		var wall_h: float = 1.5 - k * 0.2
+		for sz: float in [-1.0, 1.0]:
+			b.box("concrete", Vector3(w, wall_h, 0.45), t * x(Vector3(cx, wall_h * 0.5, sz * d * 0.5)), 0.04)
+		b.box("concrete", Vector3(0.45, wall_h, d), t * x(Vector3(cx - w * 0.5 + 0.22, wall_h * 0.5, 0)), 0.04)
+		if k == n - 1:
+			b.box("concrete", Vector3(0.45, wall_h, d), t * x(Vector3(cx + w * 0.5 - 0.22, wall_h * 0.5, 0)), 0.04)
+		else:
+			b.box("dark_steel", Vector3(0.2, 0.5, 1.6), t * x(Vector3(cx + w * 0.5, wall_h - 0.2, 0)), 0.02)
+		b.box("water", Vector3(w - 0.6, 0.08, d - 0.5), t * x(Vector3(cx, (wall_h - 0.35) if wet else 0.14, 0)), 0.01)
+		if st == "restored":
+			KitProps.planter(b, t * x(Vector3(cx, wall_h, d * 0.5)), 3.0, "restored")
+	# Catwalk on posts along the back wall, a feed pipe along the front.
+	b.box("dark_steel", Vector3(n * w, 0.08, 1.0), t * x(Vector3(0, 1.75, -d * 0.5 - 0.6)), 0.02)
+	for k2: int in n + 1:
+		b.rod("dark_steel", t * Vector3(x0 + k2 * w, 0.0, -d * 0.5 - 0.6), t * Vector3(x0 + k2 * w, 1.72, -d * 0.5 - 0.6), 0.07, 6)
+	KitProps.railing(b, t, Vector3(x0, 1.8, -d * 0.5 - 1.05), Vector3(-x0, 1.8, -d * 0.5 - 1.05), 0.95, "paint:rail", st)
+	if st == "restored":
+		b.add("trim:warm", KitMesh.bevel_box(Vector3(n * w - 1.0, 0.04, 0.04), 0.01), t * x(Vector3(0, 1.66, -d * 0.5 - 0.1)))
+
+
+static func _raincatch(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
+	var r: float = AnvilSites.eff(stage, restoration)
+	var pw: bool = stage >= 2
+	var st: String = AnvilKit.kit_state(stage)
+	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
+	pal["main"] = "#59646a"  # weathered galvanised sheet
+	var wet: bool = r > 0.45
+	var steps: Array[Callable] = [_steps_head(kit, root, stage, 1211, Vector3(4.0, 0, -17.0), Vector3(4.0, 21.0, -29.0))]
+	steps.append(func() -> void:
+		var b := _b(stage, 1212, pal)
+		rain_funnel(b, Vector3(4, 0, -29), 21.0, 9.0, 0, 0.4)
+		rain_funnel(b, Vector3(-20, 0, -22), 15.0, 6.8, 1 if st == "broken" else 0, 2.2)
+		rain_funnel(b, Vector3(27, 0, -17), 11.5, 5.4, 0, 1.1)
+		rain_funnel(b, Vector3(-33, 0, 4), 9.0, 4.4, 2 if st == "broken" else 0, 0.9)
+		node(b, root, "Funnels", pw))
+	# The basins the funnels drain to, the valve house, the pipes between.
+	steps.append(func() -> void:
+		var b := _b(stage, 1213, pal)
+		settling_bank(b, x(Vector3(30, 0, 13), Vector3(0, 90, 0)), 3, wet)
+		var vh := Vector3(-9, 0, -18)
+		brick_block(b, x(vh), Vector3(6.0, 4.0, 4.6), {"roof": "gable", "roof_key": "slate", "door": 1.4, "win_n": 2, "win_rows": [2.4], "win": Vector2(1.0, 1.3), "roof_hole": true})
+		b.add("paint:accent", ring(0.62, 0.74, 0.0, 0.08, 14), x(vh + Vector3(-1.4, 1.5, 2.5), Vector3(90, 0, 0)))
+		b.rod("dark_steel", vh + Vector3(-1.4, 1.5, 2.3), vh + Vector3(-1.4, 1.5, 2.62), 0.06, 6)
+		KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([Vector3(-13.6, 1.1, -22), Vector3(-13.0, 1.1, -19.0), Vector3(-12.0, 1.1, -18.5)]), 0.4)
+		KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([Vector3(-6, 1.1, -19.0), Vector3(-1.0, 1.1, -24.0), Vector3(2.6, 1.1, -28.2)]), 0.4)
+		KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([Vector3(5.6, 1.1, -28.4), Vector3(18.0, 1.1, -24.0), Vector3(30.5, 1.1, -9.0), Vector3(30.5, 1.1, 0.2)]), 0.5)
+		KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([Vector3(27.6, 1.1, -16.2), Vector3(29.6, 1.1, -11.0)]), 0.35)
+		# Rain butts in a row by the west funnel.
+		for k: int in 3:
+			KitProps.tank(b, x(Vector3(-36.0 + k * 3.4, 0, 16.0 + k * 1.2)), 1.3, 3.2, "paint:accent" if k != 1 else "paint:main", st)
+		_clutter_spots(b, [Vector3(-16, 0, 14), Vector3(10, 0, 22), Vector3(-22, 0, -6), Vector3(-6, 0, 24)], [Vector3(-12, 0, 9), Vector3(13, 0, -9)])
+		if st == "restored":
+			_wall_garden(b, x(vh + Vector3(-1.3, 0.5, 2.35)), 2.2, 2.6)
+			_planter_line(b, x(Vector3(16, 0, -14), Vector3(0, -40, 0)), 3.6)
+		node(b, root, "Basins", pw))
+	steps.append(func() -> void:
+		_growth(root, stage, v, 1215, [[Vector3(-28, 0, 26), 50.0], [Vector3(-10, 0, 33), 160.0], [Vector3(10, 0, 33), 190.0], [Vector3(-40, 0, -12), 0.0]], "module_small"))
+	steps.append_array(_dressing(kit, root, stage, r, 121))
+	return steps
+
+
+# --- pipe_orchard ------------------------------------------------------------------------------
+
+## A standpipe grown like a tree: a flanged trunk, three or four branch pipes with an elbow up
+## to a capped end. Snapped to a stump with the trunk on the ground when `fallen`. Restored:
+## each branch carries a crown of leaves.
+static func pipe_tree(b: KitMesh.Builder, c: Vector3, h: float, rng: RandomNumberGenerator, fallen: bool) -> void:
+	var st: String = b.state
+	var key: String = "rusty" if st == "broken" and rng.randf() < 0.6 else "paint:main"
+	b.cyl("concrete", 0.6, 0.3, x(c + Vector3(0, 0.0, 0)), 0.05, 10)
+	b.cyl("dark_steel", 0.42, 0.14, x(c + Vector3(0, 0.3, 0)), 0.02, 10)
+	if fallen:
+		var a0: float = rng.randf() * TAU
+		var d0 := Vector3(cos(a0), 0, sin(a0))
+		b.rod(key, c + Vector3(0, 0.3, 0), c + Vector3(0, 1.3, 0), 0.24, 8)
+		b.rod("rusty", c + d0 * 0.9 + Vector3(0, 0.26, 0), c + d0 * (h - 0.6) + Vector3(0, 0.3, 0), 0.24, 8)
+		return
+	b.rod(key, c + Vector3(0, 0.3, 0), c + Vector3(0, h, 0), 0.24, 8)
+	b.cyl("dark_steel", 0.36, 0.12, x(c + Vector3(0, h * 0.45, 0)), 0.02, 10)
+	b.cyl("paint:accent", 0.34, 0.16, x(c + Vector3(0, h - 0.08, 0)), 0.03, 10)
+	# A hand wheel on the trunk.
+	var wa: float = rng.randf() * TAU
+	b.add("paint:accent", ring(0.2, 0.27, 0.0, 0.05, 10), Transform3D(Basis(Vector3.UP, wa) * Basis(Vector3.RIGHT, PI * 0.5), c + Vector3(cos(-wa) * 0.0, 1.25, 0) + Basis(Vector3.UP, wa) * Vector3(0, 0, 0.3)))
+	var n: int = 3 + rng.randi() % 2
+	var base: float = rng.randf() * TAU
+	for k: int in n:
+		var a: float = base + TAU * k / n + rng.randf_range(-0.3, 0.3)
+		var d := Vector3(cos(a), 0, sin(a))
+		var y: float = h * (0.5 + 0.13 * k) + rng.randf_range(-0.2, 0.2)
+		var out: float = rng.randf_range(1.4, 2.3)
+		var p1: Vector3 = c + d * out + Vector3(0, y + 0.6, 0)
+		var p2: Vector3 = p1 + Vector3(0, rng.randf_range(0.7, 1.4), 0)
+		b.rod(key, c + Vector3(0, y, 0), p1, 0.13, 6)
+		b.rod(key, p1 - Vector3(0, 0.1, 0), p2, 0.13, 6)
+		b.cyl("paint:accent", 0.2, 0.1, x(p2), 0.02, 8)
+		if st == "restored":
+			KitProps.bush(b, x(p2 + Vector3(0, 0.05, 0)), rng.randf_range(1.0, 1.5))
+	if st == "restored":
+		KitProps.bush(b, x(c + Vector3(0, h, 0)), rng.randf_range(1.2, 1.6))
+
+
+## The old manifold: a thick riser on an octagonal plinth, three tiers of branch pipes with
+## elbows and blank flanges, hand wheels round its foot. The orchard's biggest tree.
+static func manifold_tree(b: KitMesh.Builder, c: Vector3, h: float) -> void:
+	var st: String = b.state
+	var key: String = "rusty" if st == "broken" else "paint:main"
+	b.add("concrete", KitMesh.bevel_cylinder(3.0, 0.7, 0.12, 8), x(c))
+	var trunk := PackedVector3Array([Vector3(1.25, 0.7, 1), Vector3(1.25, 1.0, 1), Vector3(0.85, 1.25, 0), Vector3(0.8, h * 0.6, 0), Vector3(0.62, h, 0), Vector3(0, h + 0.3, 0)])
+	b.add(key, KitMesh.lathe(trunk, 16), x(c))
+	for fy: float in [2.6, h * 0.38, h * 0.62, h * 0.84]:
+		b.add("dark_steel", KitMesh.bevel_cylinder(1.08, 0.2, 0.03, 16), x(c + Vector3(0, fy, 0)))
+	var tiers: Array = [[h * 0.4, 5.2, 0.34, 6], [h * 0.64, 4.0, 0.28, 6], [h * 0.86, 2.8, 0.22, 5]]
+	for ti: int in tiers.size():
+		var tr: Array = tiers[ti]
+		var n: int = tr[3]
+		for k: int in n:
+			if st == "broken" and (k + ti) % 4 == 1:
+				continue
+			var a: float = TAU * k / n + ti * 0.5
+			var d := Vector3(cos(a), 0, sin(a))
+			var p0: Vector3 = c + Vector3(0, float(tr[0]), 0)
+			var p1: Vector3 = c + d * float(tr[1]) + Vector3(0, float(tr[0]) + 0.8, 0)
+			var p2: Vector3 = p1 + Vector3(0, 1.6 - ti * 0.3, 0)
+			b.rod(key, p0, p1, float(tr[2]), 8)
+			b.rod(key, p1 - Vector3(0, 0.2, 0), p2, float(tr[2]), 8)
+			b.cyl("paint:accent", float(tr[2]) + 0.14, 0.16, x(p2), 0.03, 10)
+			b.cyl("dark_steel", float(tr[2]) + 0.1, 0.14, x(c + d * (float(tr[1]) * 0.5) + Vector3(0, float(tr[0]) + 0.33, 0)), 0.02, 8)
+			if st == "restored":
+				KitProps.bush(b, x(p2 + Vector3(0, 0.1, 0)), 1.9 - ti * 0.3)
+	for k2: int in 3:
+		var a2: float = TAU * k2 / 3.0 + 0.9
+		var wt := Transform3D(Basis(Vector3.UP, -a2 + PI * 0.5) * Basis(Vector3.RIGHT, PI * 0.5), c + Vector3(cos(a2) * 1.45, 1.9, sin(a2) * 1.45))
+		b.add("paint:accent", ring(0.5, 0.6, 0.0, 0.08, 14), wt)
+		b.rod("dark_steel", c + Vector3(cos(a2) * 0.9, 1.9, sin(a2) * 0.9), c + Vector3(cos(a2) * 1.5, 1.9, sin(a2) * 1.5), 0.06, 6)
+	KitProps.ladder(b, x(c + Vector3(0, 0.7, 0.9)), h * 0.4 - 0.7)
+	if st == "restored":
+		KitProps.bush(b, x(c + Vector3(0, h + 0.2, 0)), 2.4)
+		b.add("trim:warm", ring(0.9, 0.98, 3.2, 3.28, 16), x(c))
+		b.lights.append({"pos": c + Vector3(1.6, 3.4, 1.6), "color": KitMat.GLOW["warm"], "range": 12.0, "energy": 1.6})
+
+
+static func _pipe_orchard(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
+	var r: float = AnvilSites.eff(stage, restoration)
+	var pw: bool = stage >= 2
+	var st: String = AnvilKit.kit_state(stage)
+	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
+	pal["main"] = "#6f7f78"  # verdigris-grey pipe paint
+	var mt := Vector3(0, 0, -24)
+	var steps: Array[Callable] = [_steps_head(kit, root, stage, 1911, Vector3(0, 0, -17.0), mt + Vector3(0, 14.0, 0))]
+	# The orchard rows: three along the north, two down the west, an overhead trellis pipe along
+	# every row.
+	var rows: Array = []
+	for z: float in [-19.0, -26.5, -34.0]:
+		var row: Array = []
+		for kx: int in 8:
+			var px: float = -29.0 + kx * 8.3
+			if absf(px) < 8.0 and z > -30.0:
+				continue
+			row.append(Vector3(px, 0, z))
+		rows.append(row)
+	for px2: float in [-23.5, -31.5]:
+		var row2: Array = []
+		for kz: int in 4:
+			row2.append(Vector3(px2, 0, -9.0 + kz * 8.0))
+		rows.append(row2)
+	for half: int in 2:
+		steps.append(func() -> void:
+			var b := _b(stage, 1912 + half, pal)
+			var rng := RandomNumberGenerator.new()
+			rng.seed = 1912 + half
+			for ri: int in rows.size():
+				if (ri < 2) != (half == 0):
+					continue
+				var row: Array = rows[ri]
+				var tops: Array = []
+				for p: Vector3 in row:
+					var fallen: bool = st == "broken" and rng.randf() < 0.22
+					var h: float = rng.randf_range(5.3, 6.6)
+					pipe_tree(b, p, h, rng, fallen)
+					tops.append(Vector3.INF if fallen else p + Vector3(0, 5.0, 0))
+				for k: int in tops.size() - 1:
+					var a: Vector3 = tops[k]
+					var c: Vector3 = tops[k + 1]
+					if not a.is_finite() or not c.is_finite() or a.distance_to(c) > 9.0:
+						continue
+					b.rod("paint:pipe" if st != "broken" else "rusty", a, c, 0.09, 6)
+					if st == "restored" and (k + ri) % 2 == 0:
+						var mid: Vector3 = (a + c) * 0.5
+						var dirv: Vector3 = (c - a).normalized()
+						b.box("leaves", Vector3(a.distance_to(c) * 0.7, 0.55, 0.4), Transform3D(Basis(Vector3.UP, atan2(-dirv.z, dirv.x)), mid - Vector3(0, 0.32, 0)), 0.12)
+						b.add("trim:warm", KitMesh.bevel_box(Vector3(a.distance_to(c) * 0.6, 0.035, 0.035), 0.01), Transform3D(Basis(Vector3.UP, atan2(-dirv.z, dirv.x)), mid - Vector3(0, 0.64, 0)))
+			node(b, root, "Orchard%d" % half, pw))
+	steps.append(func() -> void:
+		var b := _b(stage, 1914, pal)
+		manifold_tree(b, mt, 13.5)
+		# Two feed mains leave the manifold north, out of the yard.
+		for sx: float in [-1.0, 1.0]:
+			KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([mt + Vector3(sx * 1.0, 1.6, -0.8), mt + Vector3(sx * 2.4, 0.7, -3.4), mt + Vector3(sx * 3.0, 0.7, -5.0), mt + Vector3(sx * 4.0, 0.2, -20.0)]), 0.42)
+		# The pump hut and its header tank on the east side.
+		var hut := Vector3(27, 0, 6)
+		brick_block(b, x(hut, Vector3(0, -90, 0)), Vector3(5.6, 3.6, 4.4), {"roof": "gable", "roof_key": "roofing", "door": 1.2, "win_n": 2, "win_rows": [2.2], "win": Vector2(0.9, 1.2), "roof_hole": true})
+		KitProps.tank(b, x(Vector3(28, 0, 13.5)), 1.7, 4.6, "paint:accent", st)
+		KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([Vector3(28, 1.0, 11.6), Vector3(28, 1.0, 8.4)]), 0.25)
+		# Fruit crates and a ladder left against a tree.
+		_clutter_spots(b, [Vector3(-15, 0, 13), Vector3(10, 0, 21), Vector3(18, 0, -10), Vector3(-6, 0, 24)], [Vector3(-12, 0, -11), Vector3(13, 0, 9)])
+		KitProps.ladder(b, x(Vector3(-20.5, 0, -18.4), Vector3(-14, 90, 0)), 4.2)
+		if st == "restored":
+			_planter_line(b, x(Vector3(-9, 0, -14.2)), 3.6)
+			_planter_line(b, x(Vector3(9, 0, -14.2)), 3.6)
+		node(b, root, "Manifold", pw))
+	steps.append(func() -> void:
+		_growth(root, stage, v, 1915, [[Vector3(-28, 0, 27), 55.0], [Vector3(8, 0, 32), 180.0], [Vector3(30, 0, 26), -60.0], [Vector3(40, 0, -10), 0.0]], "module_small"))
+	steps.append_array(_dressing(kit, root, stage, r, 191))
+	return steps
+
+
+# --- kiln_street -------------------------------------------------------------------------------
+
+## A brick bottle kiln: a round base with fire mouths, a shoulder drawn in to a tall neck with
+## a corbelled lip, iron bands. Ruined, `fallen` leaves it broken off at the shoulder.
+static func bottle_kiln(b: KitMesh.Builder, c: Vector3, h: float, rb: float, fallen: bool, yaw: float = 0.0) -> void:
+	var st: String = b.state
+	var rn: float = rb * 0.34
+	var rad := func(y: float) -> float:
+		var f: float = smoothstep(h * 0.28, h * 0.74, y)
+		return lerpf(rb, rn, f)
+	var prof := PackedVector3Array([Vector3(rb + 0.35, 0.0, 1), Vector3(rb + 0.35, 0.7, 1), Vector3(rb, 0.75, 1)])
+	var top: float = h * 0.5 if fallen else h
+	var n: int = 12
+	for k: int in n + 1:
+		var y: float = lerpf(0.8, top - (0.0 if fallen else 0.6), float(k) / n)
+		prof.append(Vector3(rad.call(y), y, 0))
+	if fallen:
+		prof.append(Vector3(rad.call(top) - 0.5, top, 1))
+		prof.append(Vector3(rad.call(top) - 0.5, top - 1.5, 0))
+	else:
+		prof.append(Vector3(rn + 0.22, h - 0.6, 1))
+		prof.append(Vector3(rn + 0.22, h, 1))
+		prof.append(Vector3(rn - 0.3, h, 1))
+		prof.append(Vector3(rn - 0.3, h - 2.0, 0))
+	var t := Transform3D(Basis(Vector3.UP, yaw), c)
+	b.add("brick", KitMesh.lathe(prof, 24, 300.0 if fallen else 360.0), t)
+	for by: float in [h * 0.14, h * 0.26, h * 0.42]:
+		var br: float = rad.call(by)
+		b.add("dark_steel", ring(br - 0.02, br + 0.07, by, by + 0.22, 24, 300.0 if fallen else 360.0), t)
+	if not fallen:
+		var ny: float = h * 0.8
+		b.add("dark_steel", ring(rn - 0.02, rn + 0.07, ny, ny + 0.2, 16), t)
+	# Fire mouths round the base, the wicket (door) at the front.
+	var lit: bool = st != "broken" and not fallen
+	for k2: int in 7:
+		var a: float = TAU * (k2 + 0.5) / 8.0 + PI * 0.5 + TAU / 16.0
+		var mt := t * Transform3D(Basis(Vector3.UP, -a + PI * 0.5), Vector3(cos(a), 0, sin(a)) * (rb + 0.02))
+		b.box("concrete", Vector3(1.3, 0.22, 0.3), mt * x(Vector3(0, 1.75, 0.0)), 0.03)
+		b.box("dark_steel", Vector3(0.9, 1.0, 0.16), mt * x(Vector3(0, 1.15, 0.0)), 0.02)
+		if lit and k2 % 2 == 0:
+			b.add("trim:warm", KitMesh.bevel_box(Vector3(0.5, 0.28, 0.04), 0.01), mt * x(Vector3(0, 1.0, 0.1)))
+	var wk := t * x(Vector3(0, 0, rb + 0.02))
+	b.box("concrete", Vector3(2.0, 0.3, 0.4), wk * x(Vector3(0, 2.75, 0)), 0.03)
+	b.box("dark_steel" if st != "broken" else "rusty", Vector3(1.5, 2.6, 0.2), wk * x(Vector3(0, 1.3, 0)), 0.03)
+	if fallen:
+		for q: int in 5:
+			b.add("brick", KitMesh.pebble(q % 4), t * Transform3D(Basis(Vector3.UP, q * 1.3) * Basis.from_scale(Vector3(2.2, 1.0, 1.7) * b.rng.randf_range(0.6, 1.1)), Vector3(cos(q * 1.1 - 0.6) * (rb + 1.5), 0.0, sin(q * 1.1 - 0.6) * (rb + 1.5))))
+	elif st == "restored":
+		var y0: float = h * 0.3
+		b.add("leaves", KitMesh.lathe(PackedVector3Array([Vector3(rad.call(y0) + 0.03, y0, 1), Vector3(rad.call(y0) + 0.24, y0 + 0.2, 0), Vector3(rad.call(y0 + 1.0) + 0.24, y0 + 0.9, 0), Vector3(rad.call(y0 + 1.0) + 0.03, y0 + 1.0, 1)]), 24, 150.0), t * Transform3D(Basis(Vector3.UP, 0.6), Vector3.ZERO))
+		b.add("trim:warm", ring(rn + 0.22, rn + 0.29, h - 0.7, h - 0.63, 16), t)
+
+
+## An open drying shed along local z: posts, a corrugated gable roof, racks of stacked brick.
+static func drying_shed(b: KitMesh.Builder, t: Transform3D, length: float) -> void:
+	var st: String = b.state
+	var broken: bool = st == "broken"
+	var hw: float = 3.4
+	var n: int = int(length / 4.4)
+	for k: int in n + 1:
+		var z: float = -length * 0.5 + k * length / n
+		for sx: float in [-1.0, 1.0]:
+			var lean: float = b.rng.randf_range(-0.3, 0.3) if broken else 0.0
+			b.box("concrete", Vector3(0.6, 0.4, 0.6), t * x(Vector3(sx * hw, 0.2, z)), 0.04)
+			b.rod("paint:main" if not broken else "rusty", t * Vector3(sx * hw, 0.3, z), t * Vector3(sx * hw + lean, 3.9, z), 0.14, 6)
+		b.rod("dark_steel", t * Vector3(-hw, 3.9, z), t * Vector3(hw, 3.9, z), 0.09, 5)
+	var gable := PackedVector2Array([Vector2(-hw - 0.5, 0.0), Vector2(hw + 0.5, 0.0), Vector2(0, 1.7)])
+	if broken:
+		b.add("roofing", prism(gable, length * 0.45), t * x(Vector3(0, 3.95, -length * 0.26)))
+		for k2: int in 4:
+			b.rod("rusty", t * Vector3(-hw, 3.95, length * 0.1 + k2 * 2.0), t * Vector3(0, 5.6, length * 0.1 + k2 * 2.0), 0.07, 4)
+		b.rod("rusty", t * Vector3(0, 5.6, 0), t * Vector3(0, 5.6, length * 0.48), 0.09, 5)
+	else:
+		b.add("roofing", prism(gable, length + 0.6), t * x(Vector3(0, 3.95, 0)))
+	# Brick stacks on boards under the roof.
+	for k3: int in n * 2:
+		var z2: float = -length * 0.5 + 1.4 + k3 * (length - 2.8) / maxf(1.0, n * 2 - 1)
+		for sx2: float in [-1.0, 1.0]:
+			if b.rng.randf() < (0.45 if broken else 0.15):
+				continue
+			var hgt: float = b.rng.randf_range(0.7, 1.7)
+			b.box("dark_steel", Vector3(1.9, 0.1, 1.3), t * x(Vector3(sx2 * 1.5, 0.05, z2)), 0.02)
+			b.box("brick", Vector3(1.7, hgt, 1.1), t * x(Vector3(sx2 * 1.5, 0.1 + hgt * 0.5, z2), Vector3(0, b.rng.randf_range(-5, 5), 0)), 0.03)
+	if st == "restored":
+		b.add("trim:warm", KitMesh.bevel_box(Vector3(0.04, 0.04, length - 0.6), 0.01), t * x(Vector3(hw, 3.7, 0)))
+
+
+static func _kiln_street(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
+	var r: float = AnvilSites.eff(stage, restoration)
+	var pw: bool = stage >= 2
+	var st: String = AnvilKit.kit_state(stage)
+	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
+	pal["main"] = "#d8c9a8"
+	var steps: Array[Callable] = []
+	steps.append(func() -> void:
+		_ground(kit, root, stage, 1311, Vector2(26, 22), Vector3(0, 0, 0))
+		_mark(root, Vector3(-7.0, 0, -17.0), Vector3(-7.0, 17.0, -29.0))
+		var cb := _b(stage, 1312, pal)
+		cb.box("cobble", Vector3(64.0, 0.12, 6.4), x(Vector3(-2, 0.0, -18.0)), 0.02)
+		cb.box("cobble", Vector3(6.0, 0.12, 32.0), x(Vector3(20.5, 0.0, 1.0)), 0.02)
+		cb.box("concrete", Vector3(64.0, 0.2, 0.3), x(Vector3(-2, 0.06, -14.7)), 0.02)
+		node(cb, root, "Street", pw))
+	# The three kilns along the street.
+	steps.append(func() -> void:
+		var b := _b(stage, 1313, pal)
+		bottle_kiln(b, Vector3(-24, 0, -28), 14.0, 4.5, false, 0.0)
+		bottle_kiln(b, Vector3(-7, 0, -29), 17.0, 5.2, false, 0.0)
+		bottle_kiln(b, Vector3(10, 0, -27.5), 13.0, 4.2, st == "broken", 0.3)
+		node(b, root, "Kilns", pw))
+	# The potters' row down the east lane, the drying shed on the west side.
+	steps.append(func() -> void:
+		var b := _b(stage, 1314, pal)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 1314
+		terrace_row(b, x(Vector3(28.0, 0, 3.0), Vector3(0, -90, 0)), 4, 6.0, rng, 1)
+		drying_shed(b, x(Vector3(-27.0, 0, 5.0)), 22.0)
+		node(b, root, "Row", pw))
+	steps.append(func() -> void:
+		var b := _b(stage, 1315, pal)
+		# Saggars and pots stacked by the kilns, a hand cart, lamps on the street.
+		for k: int in 6:
+			var sp: Vector3 = [Vector3(-16, 0, -22.5), Vector3(-14.6, 0, -23.4), Vector3(1.5, 0, -23.0), Vector3(3.0, 0, -23.8), Vector3(17, 0, -23.5), Vector3(-30.5, 0, -22.0)][k]
+			for q: int in 1 + (k * 7) % 3:
+				b.cyl("paint:#b98a62" if st != "broken" else "rusty", 0.42, 0.34, x(sp + Vector3(0, q * 0.35, 0)), 0.04, 10)
+		_lamps(b, [Vector3(-16, 0, -14.9), Vector3(2, 0, -14.9), Vector3(17.2, 0, -8.0), Vector3(17.2, 0, 12.0)])
+		_clutter_spots(b, [Vector3(-10, 0, 22), Vector3(6, 0, 26), Vector3(-18, 0, 20)], [])
+		if st != "broken":
+			# Washing strung across the lane's back yards.
+			var la := Vector3(38.5, 0, -6.0)
+			var lb := Vector3(38.5, 0, 10.0)
+			for p: Vector3 in [la, lb]:
+				b.rod("dark_steel", p, p + Vector3(0, 3.2, 0), 0.06, 5)
+			KitProps.cable(b, Transform3D.IDENTITY, la + Vector3(0, 3.1, 0), lb + Vector3(0, 3.1, 0), 0.5, 0.02)
+			for k2: int in 7:
+				var f: float = 0.12 + k2 * 0.12
+				var cp: Vector3 = la.lerp(lb, f) + Vector3(0, 3.1 - 0.5 * 4.0 * f * (1.0 - f) - 0.45, 0)
+				b.box("paint:" + ["#e8e0cc", "#a8c0c8", "#d8a890", "#c8c890"][k2 % 4], Vector3(0.03, 0.8, 0.7), x(cp), 0.01)
+		if st == "restored":
+			for k3: int in 3:
+				_planter_line(b, x(Vector3(-15.5 + k3 * 9.0, 0, -14.2)), 3.0)
+			_planter_line(b, x(Vector3(16.9, 0, 2.0), Vector3(0, 90, 0)), 3.6)
+		node(b, root, "Yard", pw))
+	steps.append(func() -> void:
+		_growth(root, stage, v, 1316, [[Vector3(-8, 0, 31), 175.0], [Vector3(10, 0, 32), 200.0], [Vector3(-30, 0, 27), 130.0], [Vector3(38, 0, -24), 0.0]], "module_small"))
+	steps.append_array(_dressing(kit, root, stage, r, 131, 13.0, 620))
+	return steps
+
+
+# --- lantern_court -----------------------------------------------------------------------------
+
+## A hanging lantern at p (its top): cap, a warm pane box, a base plate. Dark when ruined.
+static func lantern(b: KitMesh.Builder, p: Vector3, s: float) -> void:
+	var broken: bool = b.state == "broken"
+	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.27, 0, 1), Vector3(0.05, 0.17, 0), Vector3(0, 0.17, 0)]), 4), Transform3D(Basis.from_scale(Vector3.ONE * s), p - Vector3(0, 0.17 * s, 0)))
+	b.box("rusty" if broken else "trim:warm", Vector3(0.24, 0.3, 0.24) * s, x(p - Vector3(0, 0.34 * s, 0)), 0.02 * s)
+	b.box("dark_steel", Vector3(0.3, 0.04, 0.3) * s, x(p - Vector3(0, 0.51 * s, 0)), 0.01)
+
+
+## The court's great lamp: a stepped plinth, a cast column, four bracket lanterns and a big
+## glazed head under a little roof.
+static func great_lantern(b: KitMesh.Builder, c: Vector3) -> void:
+	var st: String = b.state
+	var broken: bool = st == "broken"
+	b.add("concrete", KitMesh.bevel_cylinder(2.6, 0.35, 0.06, 8), x(c))
+	b.add("concrete", KitMesh.bevel_cylinder(1.9, 0.35, 0.06, 8), x(c + Vector3(0, 0.35, 0)))
+	b.add("concrete", KitMesh.bevel_cylinder(1.1, 0.9, 0.08, 8), x(c + Vector3(0, 0.7, 0)))
+	var col := PackedVector3Array([Vector3(0.62, 1.6, 1), Vector3(0.62, 1.9, 1), Vector3(0.4, 2.2, 0), Vector3(0.36, 3.0, 0), Vector3(0.46, 3.15, 1), Vector3(0.46, 3.3, 1), Vector3(0.3, 3.5, 0), Vector3(0.22, 8.0, 0), Vector3(0.4, 8.15, 1), Vector3(0.4, 8.4, 1), Vector3(0, 8.4, 0)])
+	b.add("paint:accent", KitMesh.lathe(col, 12), x(c))
+	for k: int in 4:
+		var a: float = k * PI * 0.5 + PI * 0.25
+		var d := Vector3(cos(a), 0, sin(a))
+		var tip: Vector3 = c + d * 1.9 + Vector3(0, 7.0, 0)
+		b.rod("paint:accent", c + Vector3(0, 6.2, 0), tip, 0.07, 6)
+		b.rod("paint:accent", c + Vector3(0, 7.3, 0), tip, 0.05, 6)
+		if not (broken and k == 2):
+			lantern(b, tip - Vector3(0, 0.05, 0), 1.5)
+	# The head: four panes round a warm core, corner bars, a pitched cap and finial.
+	var hy: float = 8.4
+	b.box("dark_steel", Vector3(1.5, 0.14, 1.5), x(c + Vector3(0, hy + 0.07, 0)), 0.03)
+	b.box("rusty" if broken else "trim:warm", Vector3(0.7, 1.3, 0.7), x(c + Vector3(0, hy + 0.95, 0)), 0.05)
+	if not broken:
+		b.box("glass", Vector3(1.3, 1.6, 1.3), x(c + Vector3(0, hy + 0.95, 0)), 0.02)
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			b.rod("dark_steel", c + Vector3(sx * 0.66, hy + 0.1, sz * 0.66), c + Vector3(sx * 0.66, hy + 1.8, sz * 0.66), 0.05, 5)
+	b.add("paint:accent", KitMesh.lathe(PackedVector3Array([Vector3(1.25, 0, 1), Vector3(1.25, 0.1, 1), Vector3(0.12, 0.9, 0), Vector3(0.08, 1.5, 0), Vector3(0, 1.5, 0)]), 4), Transform3D(Basis(Vector3.UP, PI * 0.25), c + Vector3(0, hy + 1.8, 0)))
+	if not broken:
+		b.lights.append({"pos": c + Vector3(0, hy + 0.9, 0), "color": KitMat.GLOW["warm"], "range": 18.0, "energy": 2.6})
+	if st == "restored":
+		for k2: int in 4:
+			var a2: float = k2 * PI * 0.5
+			KitProps.planter(b, Transform3D(Basis(Vector3.UP, -a2 + PI * 0.5), c + Vector3(cos(a2) * 3.2, 0, sin(a2) * 3.2)), 2.2, "restored")
+
+
+static func _lantern_court(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
+	var r: float = AnvilSites.eff(stage, restoration)
+	var pw: bool = stage >= 2
+	var st: String = AnvilKit.kit_state(stage)
+	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
+	pal["main"] = "#d8c9a8"
+	pal["pole"] = "#2e2a2c"
+	var gl := Vector3(15.5, 0, -15.0)
+	var steps: Array[Callable] = []
+	steps.append(func() -> void:
+		_ground(kit, root, stage, 2011, Vector2(26, 24), Vector3(0, 0, 0))
+		_mark(root, gl + Vector3(-3.6, 0, 3.6), gl + Vector3(0, 11.5, 0))
+		# The court's paving: three cobbled sides round the open yard.
+		var cb := _b(stage, 2012, pal)
+		cb.box("cobble", Vector3(46.0, 0.12, 6.0), x(Vector3(0, 0.0, -17.3)), 0.02)
+		cb.box("cobble", Vector3(6.0, 0.12, 36.0), x(Vector3(-20.0, 0.0, 3.7)), 0.02)
+		cb.box("cobble", Vector3(6.0, 0.12, 36.0), x(Vector3(20.0, 0.0, 3.7)), 0.02)
+		node(cb, root, "Court", pw))
+	# Homes on three sides: north, west and east rows, alleys at the corners, the south open.
+	steps.append(func() -> void:
+		var b := _b(stage, 2013, pal)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 2013
+		terrace_row(b, x(Vector3(0.0, 0, -24.5)), 6, 6.0, rng, 4)
+		node(b, root, "RowNorth", pw))
+	steps.append(func() -> void:
+		var b := _b(stage, 2014, pal)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 2014
+		terrace_row(b, x(Vector3(-27.5, 0, 4.0), Vector3(0, 90, 0)), 5, 6.0, rng, 1)
+		terrace_row(b, x(Vector3(27.5, 0, 4.0), Vector3(0, -90, 0)), 5, 6.0, rng, -1)
+		node(b, root, "RowSides", pw))
+	# The lantern strings round the court, the great lamp, the gate on the south side.
+	steps.append(func() -> void:
+		var b := _b(stage, 2015, pal)
+		var posts: Array[Vector3] = []
+		for k: int in 8:
+			var a: float = deg_to_rad(22.5 + 45.0 * k)
+			posts.append(Vector3(cos(a) * 17.0, 0, sin(a) * 17.0))
+		for k2: int in 8:
+			var p: Vector3 = posts[k2]
+			b.box("concrete", Vector3(0.55, 0.35, 0.55), x(p + Vector3(0, 0.17, 0)), 0.05)
+			b.rod("paint:pole", p + Vector3(0, 0.3, 0), p + Vector3(0, 5.4, 0), 0.085, 8)
+			b.cyl("paint:accent", 0.14, 0.12, x(p + Vector3(0, 5.4, 0)), 0.02, 8)
+			if st != "broken" and k2 % 2 == 0:
+				b.lights.append({"pos": p + Vector3(0, 4.4, 0), "color": KitMat.GLOW["warm"], "range": 9.0, "energy": 1.1})
+			var q: Vector3 = posts[(k2 + 1) % 8]
+			var top_a: Vector3 = p + Vector3(0, 5.3, 0)
+			var top_b: Vector3 = q + Vector3(0, 5.3, 0)
+			if k2 == 1:
+				continue  # the south span stays open: the way in under the gate
+			if st == "broken" and k2 % 3 == 0:
+				# A cut string: it hangs from one post to the ground.
+				KitProps.cable(b, Transform3D.IDENTITY, top_a, p.lerp(q, 0.3) + Vector3(0, 0.1, 0), 0.4, 0.02)
+				lantern(b, p.lerp(q, 0.34) + Vector3(0, 0.62, 0), 1.0)
+				continue
+			KitProps.cable(b, Transform3D.IDENTITY, top_a, top_b, 0.9, 0.02)
+			for j: int in 4:
+				var f: float = 0.2 + j * 0.2
+				lantern(b, top_a.lerp(top_b, f) - Vector3(0, 0.9 * 4.0 * f * (1.0 - f) + 0.02, 0), 1.5)
+		great_lantern(b, gl)
+		# The gate: two brick piers, an iron arch between them, a lantern under its crown.
+		for sx: float in [-1.0, 1.0]:
+			b.box("brick", Vector3(1.3, 4.0, 1.3), x(Vector3(sx * 5.2, 2.0, 23.0)), 0.04)
+			b.box("concrete", Vector3(1.6, 0.3, 1.6), x(Vector3(sx * 5.2, 4.15, 23.0)), 0.04)
+			b.box("brick", Vector3(5.0, 1.5, 0.4), x(Vector3(sx * 8.3, 0.75, 23.0)), 0.03)
+		var arch := PackedVector3Array()
+		for k3: int in 13:
+			var a3: float = PI * k3 / 12.0
+			arch.append(Vector3(cos(a3) * 5.2, 4.3 + sin(a3) * 2.2, 23.0))
+		b.tube("paint:accent", arch, 0.09, 6)
+		b.tube("paint:accent", PackedVector3Array([Vector3(-5.2, 4.3, 23.0), Vector3(5.2, 4.3, 23.0)]), 0.06, 6)
+		lantern(b, Vector3(0, 6.45, 23.0), 2.0)
+		if st != "broken":
+			b.lights.append({"pos": Vector3(0, 5.2, 23.0), "color": KitMat.GLOW["warm"], "range": 9.0, "energy": 1.2})
+		# The hand pump in the corner, benches under the strings.
+		var hp := Vector3(-15.0, 0, -15.0)
+		b.add("concrete", KitMesh.bevel_cylinder(1.3, 0.3, 0.05, 8), x(hp))
+		b.cyl("paint:accent" if st != "broken" else "rusty", 0.14, 1.5, x(hp + Vector3(0, 0.3, 0)), 0.03, 8)
+		b.rod("dark_steel", hp + Vector3(0, 1.7, 0), hp + Vector3(0.9, 2.1, 0), 0.04, 5)
+		b.rod("paint:accent", hp + Vector3(0, 1.3, 0), hp + Vector3(-0.45, 1.15, 0), 0.06, 6)
+		for k4: int in 4:
+			var bp: Vector3 = [Vector3(-8, 0, -15.6), Vector3(7, 0, -15.6), Vector3(-17.4, 0, 4), Vector3(17.4, 0, 6)][k4]
+			var by: float = 0.0 if k4 < 2 else 90.0
+			b.box("paint:accent" if st != "broken" else "rusty", Vector3(2.0, 0.12, 0.6), x(bp + Vector3(0, 0.5, 0), Vector3(0, by, 0)), 0.03)
+			for sx2: float in [-0.8, 0.8]:
+				b.box("dark_steel", Vector3(0.1, 0.5, 0.5), x(bp + Vector3(0, 0.25, 0), Vector3(0, by, 0)) * x(Vector3(sx2, 0, 0)), 0.02)
+		_clutter_spots(b, [Vector3(-12, 0, 27), Vector3(13, 0, 28)], [])
+		if st == "restored":
+			for k5: int in 2:
+				_planter_line(b, x(Vector3(-17.2, 0, -6.0 + k5 * 16.0), Vector3(0, 90, 0)), 3.2)
+				_planter_line(b, x(Vector3(17.2, 0, -4.0 + k5 * 16.0), Vector3(0, -90, 0)), 3.2)
+		node(b, root, "Lanterns", pw))
+	steps.append(func() -> void:
+		_growth(root, stage, v, 2016, [[Vector3(-16, 0, 34), 165.0], [Vector3(16, 0, 34), 200.0], [Vector3(0, 0, 38), 180.0], [Vector3(-40, 0, 24), 0.0]], "module_small"))
+	steps.append_array(_dressing(kit, root, stage, r, 201, 13.0, 620))
+	return steps
+
+
+# --- bucket_bend -------------------------------------------------------------------------------
+
+## A bucket elevator from `foot` up to `head`: twin chords with ties, a chain of buckets, a
+## trestle under the middle.
+static func bucket_elevator(b: KitMesh.Builder, foot: Vector3, head: Vector3) -> void:
+	var broken: bool = b.state == "broken"
+	var d: Vector3 = head - foot
+	var side: Vector3 = Vector3(-d.z, 0, d.x).normalized() * 0.75
+	for s: float in [-1.0, 1.0]:
+		b.rod("paint:main", foot + side * s, head + side * s, 0.13, 6)
+		b.rod("paint:main", foot + side * s + Vector3(0, 1.3, 0), head + side * s + Vector3(0, 1.3, 0), 0.09, 6)
+	var n: int = int(d.length() / 1.5)
+	for k: int in n:
+		var p: Vector3 = foot + d * ((k + 0.5) / n)
+		b.rod("dark_steel", p - side, p + side, 0.05, 5)
+		b.rod("dark_steel", p - side, p + side * 0.0 + Vector3(0, 1.3, 0) - side, 0.04, 4)
+		b.rod("dark_steel", p + side, p + Vector3(0, 1.3, 0) + side, 0.04, 4)
+		if broken and k % 3 == 1:
+			continue
+		b.box(("hazard" if k % 2 == 0 else "paint:accent") if not broken else "rusty", Vector3(0.95, 0.6, 0.8), Transform3D(Basis.looking_at(d.normalized(), Vector3.UP), p + Vector3(0, 0.62, 0)), 0.06)
+	for f: float in [0.4, 0.75]:
+		var m: Vector3 = foot + d * f
+		for s2: float in [-1.0, 1.0]:
+			b.rod("paint:main", Vector3(m.x, 0.2, m.z) + side * s2 * 2.4, m + side * s2, 0.16, 6)
+			b.box("concrete", Vector3(0.9, 0.5, 0.9), x(Vector3(m.x, 0.25, m.z) + side * s2 * 2.4), 0.05)
+		b.rod("dark_steel", Vector3(m.x, m.y * 0.5, m.z) - side * 1.7, Vector3(m.x, m.y * 0.5, m.z) + side * 1.7, 0.06, 5)
+	b.box("paint:accent", Vector3(2.4, 2.0, 2.4), Transform3D(Basis(Vector3.UP, atan2(d.x, d.z)), head + Vector3(0, 1.0, 0)), 0.1)
+	b.box("dark_steel", Vector3(2.0, 1.0, 2.0), Transform3D(Basis(Vector3.UP, atan2(d.x, d.z)), foot + Vector3(0, 0.6, 0)), 0.08)
+
+
+static func _bucket_bend(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
+	var r: float = AnvilSites.eff(stage, restoration)
+	var pw: bool = stage >= 2
+	var st: String = AnvilKit.kit_state(stage)
+	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
+	var cc := Vector3(4, 0, 4)  # the bend's centre
+	var rc: float = 31.0  # centre line radius
+	var hw: float = 4.5
+	var a0: float = deg_to_rad(150.0)
+	var arc: float = 140.0
+	var wet: bool = r > 0.45
+	var at := func(deg: float, rad: float) -> Vector3:
+		return cc + Vector3(cos(deg_to_rad(deg)), 0, sin(deg_to_rad(deg))) * rad
+	var steps: Array[Callable] = [_steps_head(kit, root, stage, 1411, Vector3(-7.5, 0, -13.5), Vector3(-7.0, 9.0, -24.0))]
+	# The canal's bend: two curved quay walls with copings and bollards, lock gates at the ends.
+	steps.append(func() -> void:
+		var b := _b(stage, 1412, pal)
+		var xf: Transform3D = arc_xf(cc, a0)
+		for rr: float in [rc - hw - 1.0, rc + hw]:
+			b.add("concrete", ring(rr, rr + 1.0, 0.0, 1.6, 44, arc), xf)
+			b.add("concrete", ring(rr - 0.2, rr + 1.2, 1.6, 1.85, 44, arc), xf)
+		for k: int in 12:
+			var deg: float = 155.0 + k * 11.8
+			b.cyl("dark_steel", 0.26, 0.6, x(at.call(deg, rc - hw - 0.5) + Vector3(0, 1.85, 0)), 0.04, 10)
+		var wy: float = 1.05 if wet else 0.35
+		b.add("water", ring(rc - hw, rc + hw, wy, wy + 0.1, 44, arc), xf)
+		for deg2: float in [150.0, 290.0]:
+			var a: float = deg_to_rad(deg2)
+			var gt := Transform3D(Basis(Vector3.UP, -a), at.call(deg2, rc))
+			b.box("dark_steel" if st != "broken" else "rusty", Vector3(hw * 2.0 + 2.0, 2.1, 0.5), gt * x(Vector3(0, 1.05, 0)), 0.05)
+			b.box("paint:accent", Vector3(hw * 2.0 + 2.4, 0.2, 1.1), gt * x(Vector3(0, 2.2, 0)), 0.03)
+			KitProps.railing(b, gt, Vector3(-hw - 1.0, 2.3, 0.45), Vector3(hw + 1.0, 2.3, 0.45), 0.95, "paint:rail", st)
+		if st == "restored":
+			b.add("trim:warm", ring(rc - hw - 0.04, rc - hw + 0.02, 1.68, 1.73, 44, arc), xf)
+		node(b, root, "Canal", pw))
+	# Barges nose to tail round the bend.
+	steps.append(func() -> void:
+		var b := _b(stage, 1413, pal)
+		var degs: Array = [176.0, 213.0, 252.0]
+		for k: int in degs.size():
+			var a: float = deg_to_rad(float(degs[k]))
+			var fy: float = -0.2 if wet else 0.1
+			var roll: float = 0.0 if wet else [0.1, -0.06, 0.05][k]
+			var key: String = "rusty" if st == "broken" and k != 1 else "paint:accent"
+			barge(b, Transform3D(Basis(Vector3.UP, -a - PI * 0.5) * Basis(Vector3.RIGHT, roll), at.call(float(degs[k]), rc - 0.2) + Vector3(0, fy, 0)), st == "restored" and k == 2, key)
+		node(b, root, "Barges", pw))
+	# The bucket wheel on the inside of the bend, its boom over the water.
+	steps.append(func() -> void:
+		var b := _b(stage, 1414, pal)
+		bucket_wheel(b, Transform3D(Basis(Vector3.UP, deg_to_rad(62.0)).scaled(Vector3.ONE * 1.2), Vector3(-16.5, 0, -8.0)), deg_to_rad(-4.0 if st != "broken" else -11.0))
+		node(b, root, "Wheel", pw))
+	# The bucket elevator from the quay up to the ore bins, the stockpiles.
+	steps.append(func() -> void:
+		var b := _b(stage, 1415, pal)
+		var foot: Vector3 = at.call(284.0, rc - hw - 3.2)
+		var head := Vector3(26.5, 11.6, -13.0)
+		bucket_elevator(b, foot + Vector3(0, 0.4, 0), head)
+		hopper(b, x(Vector3(27.5, 0, -12.0), Vector3(0, 35, 0)))
+		hopper(b, x(Vector3(33.0, 0, -4.5), Vector3(0, 35, 0)))
+		AnvilKit.truss(b, Vector3(28.5, 0, -10.0), Vector3(36.0, 0, 1.0), 10.0)
+		_clutter_spots(b, [Vector3(14, 0, 12), Vector3(-6, 0, 22), Vector3(22, 0, 20), Vector3(-14, 0, 14)], [Vector3(13.5, 0, -8), Vector3(12, 0, 10)])
+		if st == "restored":
+			for k: int in 3:
+				var deg: float = 190.0 + k * 34.0
+				_planter_line(b, Transform3D(Basis(Vector3.UP, -deg_to_rad(deg) - PI * 0.5), at.call(deg, rc - hw - 0.5) + Vector3(0, 1.845, 0)), 3.6)
+		node(b, root, "Bins", pw))
+	steps.append(func() -> void:
+		var sb := Batch.new()
+		var left: float = 1.0 - clampf(r * 0.9, 0.0, 0.7)
+		for k: int in 3:
+			sb.add(AnvilProps.slag_mesh(1470 + k), Transform3D(Basis(Vector3.UP, 0.5 * k) * Basis.from_scale(Vector3(4.6, 3.6 * left, 4.2)), Vector3(31.0 + k * 4.0, -0.3, 6.0 + k * 5.0)), kit.mat("ore") if k % 2 == 0 else kit.mat("rust"))
+		sb.flush(root)
+		AnvilKit.building(root, "machine_housing", stage, 1416, pal, Vector3(30, 0, 26), -120.0, 1.05)
+		_growth(root, stage, v, 1417, [[Vector3(4, 0, 31), 180.0], [Vector3(-12, 0, 32), 165.0], [Vector3(16, 0, 34), 190.0], [Vector3(40, 0, -18), 0.0]], "module_small"))
+	steps.append_array(_dressing(kit, root, stage, r, 141))
+	return steps
+
+
+# --- twin_flues --------------------------------------------------------------------------------
+
+static func _twin_flues(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
+	var r: float = AnvilSites.eff(stage, restoration)
+	var pw: bool = stage >= 2
+	var st: String = AnvilKit.kit_state(stage)
+	var broken: bool = st == "broken"
+	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
+	var sx0: float = 9.5
+	var sz: float = -35.5
+	var sh: float = 42.0
+	var sr: float = 2.9
+	var by: float = 27.0
+	var steps: Array[Callable] = [_steps_head(kit, root, stage, 1511, Vector3(0, 0, -16.5), Vector3(0, by + 1.0, sz))]
+	# The pair: two matched stacks, the bridge between them high up.
+	steps.append(func() -> void:
+		var b := _b(stage, 1512, pal)
+		AnvilKit.stack(b, x(Vector3(-sx0, 0, sz)), sh, sr, 15)
+		node(b, root, "FlueWest", pw))
+	steps.append(func() -> void:
+		var b := _b(stage, 1513, pal)
+		AnvilKit.stack(b, x(Vector3(sx0, 0, sz), Vector3(0, 180, 0)), sh, sr, 15)
+		node(b, root, "FlueEast", pw))
+	steps.append(func() -> void:
+		var b := _b(stage, 1514, pal)
+		var rr: float = lerpf(sr, sr * 0.8, by / sh)
+		for s: float in [-1.0, 1.0]:
+			var sc := Vector3(s * sx0, 0, sz)
+			b.add("dark_steel", ring(rr - 0.05, rr + 1.3, by - 0.25, by, 20), x(sc))
+			b.add("paint:accent", ring(rr - 0.05, rr + 0.2, by - 1.4, by - 1.0, 20), x(sc))
+			# Half the span from each stack: they meet in the middle, or sag apart when ruined.
+			var inner: float = sx0 - rr - 1.0
+			var droop: float = (16.0 if s < 0.0 else 7.0) if broken else 0.0
+			var ht := Transform3D(Basis(Vector3.BACK, deg_to_rad(droop) * -s), Vector3(s * (sx0 - rr - 1.0), by, sz))
+			var hl: float = inner + (0.0 if not broken else -0.8)
+			b.box("dark_steel", Vector3(hl, 0.22, 1.7), ht * x(Vector3(-s * hl * 0.5, -0.11, 0)), 0.03)
+			for z2: float in [-0.8, 0.8]:
+				b.box("paint:accent", Vector3(hl, 0.5, 0.14), ht * x(Vector3(-s * hl * 0.5, -0.5, z2)), 0.03)
+				KitProps.railing(b, ht, Vector3(0, 0, z2), Vector3(-s * hl, 0, z2), 1.0, "paint:rail", st)
+			for k: int in 3:
+				var px: float = -s * hl * (k + 0.5) / 3.0
+				b.rod("dark_steel", ht * Vector3(px - s * hl / 6.0, -0.5, 0.8), ht * Vector3(px + s * hl / 6.0, -2.4 * (1.0 - (k + 0.5) / 3.0) - 0.5, 0.8), 0.06, 5)
+				b.rod("dark_steel", ht * Vector3(px - s * hl / 6.0, -0.5, -0.8), ht * Vector3(px + s * hl / 6.0, -2.4 * (1.0 - (k + 0.5) / 3.0) - 0.5, -0.8), 0.06, 5)
+			b.rod("paint:accent", sc + Vector3(-s * rr, by - 3.2, 0.8), ht * Vector3(-s * hl * 0.6, -0.6, 0.8), 0.1, 6)
+			b.rod("paint:accent", sc + Vector3(-s * rr, by - 3.2, -0.8), ht * Vector3(-s * hl * 0.6, -0.6, -0.8), 0.1, 6)
+			if st == "restored":
+				b.add("trim:warm", KitMesh.bevel_box(Vector3(hl - 0.4, 0.05, 0.05), 0.01), ht * x(Vector3(-s * hl * 0.5, -0.78, 0.9)))
+				for k2: int in 2:
+					KitProps.bush(b, ht * x(Vector3(-s * hl * (0.3 + k2 * 0.4), -0.8, 0.95)), 0.6)
+		node(b, root, "FlueBridge", pw))
+	# The brick boiler house in front, a breeching duct from its back to each stack.
+	steps.append(func() -> void:
+		var b := _b(stage, 1515, pal)
+		var bh := Vector3(0, 0, -24.5)
+		brick_block(b, x(bh), Vector3(27.0, 8.0, 8.6), {"roof": "gable", "roof_key": "roofing", "rise": 3.0, "door": 0.0, "win_rows": [4.7], "win": Vector2(1.5, 3.2), "win_n": 8, "roof_hole": true, "back_windows": false})
+		for s: float in [-1.0, 1.0]:
+			var a := bh + Vector3(s * sx0, 6.2, -4.0)
+			var c := Vector3(s * sx0, 8.4, sz + sr - 0.2)
+			b.rod("paint:main", a, c, 1.05, 12)
+			b.add("dark_steel", KitMesh.bevel_cylinder(1.25, 0.3, 0.04, 12), KitMesh.look_y(a.lerp(c, 0.5), c - a))
+			b.box("concrete", Vector3(2.6, 5.0, 1.0), x(a.lerp(c, 0.45) * Vector3(1, 0, 1) + Vector3(0, 2.5, 0)), 0.06)
+		# Roof ventilators and the doorway's hoist beam.
+		for k: int in 4:
+			b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.55, 0, 1), Vector3(0.5, 1.2, 0), Vector3(0.95, 1.3, 1), Vector3(0.95, 1.5, 1), Vector3(0, 1.8, 0)]), 8), x(bh + Vector3(-9.0 + k * 6.0, 10.4, 0)))
+		if st == "restored":
+			_wall_garden(b, x(bh + Vector3(-10.1, 0.5, 4.35)), 3.0, 3.0)
+			_wall_garden(b, x(bh + Vector3(10.1, 0.5, 4.35)), 3.0, 3.0)
+			for k2: int in 4:
+				_planter_line(b, x(Vector3([-10.5, -5.5, 5.5, 10.5][k2], 0, -19.3)), 3.2)
+		node(b, root, "BoilerHouse", pw))
+	# The open casting floor on the east side: rows of ingot moulds under a ladle crane, the
+	# charge bays on the west.
+	steps.append(func() -> void:
+		var b := _b(stage, 1516, pal)
+		var cf := Vector3(26, 0, 2)
+		b.box("concrete", Vector3(15.0, 0.24, 22.0), x(cf + Vector3(0, 0.02, 0)), 0.04)
+		for row: int in 3:
+			for k: int in 7:
+				var mp: Vector3 = cf + Vector3(-4.2 + row * 4.2, 0.14, -8.4 + k * 2.8)
+				b.box("dark_steel", Vector3(2.2, 0.5, 1.0), x(mp + Vector3(0, 0.25, 0)), 0.05)
+				if (row + k) % 3 != 0 or not broken:
+					b.box("rusty" if broken or (row * 3 + k) % 4 == 0 else "steel", Vector3(1.8, 0.24, 0.62), x(mp + Vector3(0, 0.52, 0)), 0.04)
+		AnvilKit.crane(b, cf + Vector3(0, 0, -1.0), 16.0, 11.0, 0.0)
+		for k2: int in 2:
+			var pp: Vector3 = cf + Vector3(4.0 - k2 * 9.0, 0, 13.5)
+			var tilt: float = 1.4 if broken and k2 == 0 else 0.0
+			AnvilKit.pot(b, Transform3D(Basis(Vector3.UP, k2 * 1.3) * Basis(Vector3.RIGHT, tilt) * Basis.from_scale(Vector3.ONE * 0.5), pp + Vector3(0, 0.3 + (1.4 if tilt > 1.0 else 0.0), 0)))
+		# Charge bays: three concrete pens open to the yard.
+		for k3: int in 4:
+			b.box("concrete", Vector3(7.0, 2.6, 0.5), x(Vector3(-30.0, 1.3, -6.0 + k3 * 7.0)), 0.04)
+		b.box("concrete", Vector3(0.5, 2.6, 21.5), x(Vector3(-33.4, 1.3, 4.5)), 0.04)
+		_clutter_spots(b, [Vector3(-14, 0, 14), Vector3(-6, 0, 22), Vector3(10, 0, 22), Vector3(15, 0, -13)], [Vector3(-13, 0, -12), Vector3(13.5, 0, 12)])
+		node(b, root, "CastingFloor", pw))
+	steps.append(func() -> void:
+		var sb := Batch.new()
+		var left: float = 1.0 - clampf(r * 0.9, 0.0, 0.75)
+		for k: int in 3:
+			sb.add(AnvilProps.slag_mesh(1580 + k), Transform3D(Basis(Vector3.UP, 0.7 * k) * Basis.from_scale(Vector3(2.6, 2.4 * left + 0.3, 2.6)), Vector3(-29.6, -0.2, -2.5 + k * 7.0)), [kit.mat("ore"), kit.mat("rust"), kit.slag_mat][k])
+		sb.flush(root)
+		_growth(root, stage, v, 1517, [[Vector3(-12, 0, 31), 170.0], [Vector3(10, 0, 32), 195.0], [Vector3(-32, 0, 26), 130.0], [Vector3(-40, 0, -16), 0.0]]))
+	steps.append_array(_dressing(kit, root, stage, r, 151))
+	return steps
+
+
+# --- ribbon_mill -------------------------------------------------------------------------------
+
+## A strip of steel hung from a to c (a ribbon of flat segments on a sag).
+static func ribbon(b: KitMesh.Builder, a: Vector3, c: Vector3, sag: float, w: float, key: String, n: int = 10) -> void:
+	var prev: Vector3 = a
+	for k: int in range(1, n + 1):
+		var f: float = float(k) / n
+		var p: Vector3 = a.lerp(c, f) - Vector3(0, sag * 4.0 * f * (1.0 - f), 0)
+		var d: Vector3 = p - prev
+		b.box(key, Vector3(w, 0.035, d.length() + 0.03), Transform3D(Basis.looking_at(d.normalized(), Vector3.UP), (p + prev) * 0.5), 0.0)
+		prev = p
+
+
+## A mill shed under a barrel vault along local x: low side walls, brick ends, steel ribs, a
+## corrugated vault per bay (ribs only where it fell in).
+static func vault_shed(b: KitMesh.Builder, t: Transform3D, length: float, rad: float, wall_h: float, bays: int, door_x: float) -> void:
+	var st: String = b.state
+	var broken: bool = st == "broken"
+	var hl: float = length * 0.5
+	var bay: float = length / bays
+	var up := Basis(Vector3(0, 0, 1), Vector3(1, 0, 0), Vector3(0, 1, 0))  # lathe axis along x, arc over the top
+	b.box("concrete", Vector3(length + 0.6, 0.5, rad * 2.0 + 0.6), t * x(Vector3(0, 0.25, 0)), 0.06)
+	b.box("paint:main", Vector3(length, wall_h - 0.5, 0.3), t * x(Vector3(0, 0.5 + (wall_h - 0.5) * 0.5, -rad + 0.15)), 0.03)
+	for sg: Array in [[-hl, door_x - 3.2], [door_x + 3.2, hl]]:
+		var w: float = float(sg[1]) - float(sg[0])
+		b.box("paint:main", Vector3(w, wall_h - 0.5, 0.3), t * x(Vector3((float(sg[0]) + float(sg[1])) * 0.5, 0.5 + (wall_h - 0.5) * 0.5, rad - 0.15)), 0.03)
+	b.box("dark_steel", Vector3(7.0, 0.5, 0.45), t * x(Vector3(door_x, wall_h - 0.1, rad - 0.15)), 0.04)
+	for sx: float in [-1.0, 1.0]:
+		b.box("hazard", Vector3(0.4, wall_h - 0.6, 0.4), t * x(Vector3(door_x + sx * 3.2, 0.5 + (wall_h - 0.6) * 0.5, rad - 0.15)), 0.04)
+	for sz: float in [-1.0, 1.0]:
+		b.box("paint:accent", Vector3(length + 0.1, 0.3, 0.36), t * x(Vector3(0, wall_h - 0.15, sz * (rad - 0.15))), 0.03)
+	var shell := PackedVector3Array([Vector3(rad, 0, 1), Vector3(rad, bay, 1), Vector3(rad - 0.1, bay, 1), Vector3(rad - 0.1, 0, 1), Vector3(rad, 0, 1)])
+	for k: int in bays:
+		var x0: float = -hl + k * bay
+		var gone: bool = broken and (k == 1 or k == bays - 2)
+		if not gone:
+			b.add("roofing", KitMesh.lathe(shell, 14, 180.0), t * Transform3D(up, Vector3(x0, wall_h, 0)))
+			if st == "restored" and k % 2 == 1:
+				b.add("leaves", ring(rad + 0.02, rad + 0.24, 0.6, bay - 0.6, 6, 50.0), t * Transform3D(up * Basis(Vector3.UP, -deg_to_rad(65.0)), Vector3(x0, wall_h, 0)))
+	for k2: int in bays + 1:
+		b.add("dark_steel", ring(rad - 0.16, rad + 0.14, -0.15, 0.15, 14, 180.0), t * Transform3D(up, Vector3(-hl + k2 * bay, wall_h, 0)))
+	# Brick ends: a wall up to the springing, a half-round gable with a round window.
+	var gab := PackedVector2Array()
+	for k3: int in 13:
+		var a: float = PI * k3 / 12.0
+		gab.append(Vector2(cos(a) * (rad - 0.1), sin(a) * (rad - 0.1)))
+	for ex: float in [-1.0, 1.0]:
+		b.box("brick", Vector3(0.4, wall_h, rad * 2.0), t * x(Vector3(ex * (hl - 0.2), wall_h * 0.5, 0)), 0.03)
+		b.add("brick", prism(gab, 0.4), t * Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(ex * (hl - 0.2), wall_h, 0)))
+		b.add("paint:main", ring(1.3, 1.6, 0.0, 0.12, 16), t * Transform3D(Basis(Vector3.FORWARD, PI * 0.5 * ex), Vector3(ex * (hl + 0.02), wall_h + rad * 0.42, 0)))
+		if not broken:
+			b.add("glass", KitMesh.bevel_cylinder(1.3, 0.05, 0.01, 16), t * Transform3D(Basis(Vector3.FORWARD, PI * 0.5 * ex), Vector3(ex * (hl + 0.02), wall_h + rad * 0.42, 0)))
+	if st == "restored":
+		b.add("trim:warm", KitMesh.bevel_box(Vector3(length - 0.6, 0.05, 0.05), 0.01), t * x(Vector3(0, wall_h - 0.45, rad + 0.04)))
+
+
+## The looping tower: a lattice tower with rolls top and bottom, the strip running up and down
+## between them in loops (a few left hanging, the rest in a heap when ruined).
+static func looping_tower(b: KitMesh.Builder, c: Vector3, h: float) -> void:
+	var st: String = b.state
+	var broken: bool = st == "broken"
+	var hw: float = 2.3
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			b.rod("paint:accent", c + Vector3(sx * hw, 0.4, sz * hw), c + Vector3(sx * hw, h, sz * hw), 0.2, 8)
+			b.box("concrete", Vector3(1.2, 0.6, 1.2), x(c + Vector3(sx * hw, 0.3, sz * hw)), 0.06)
+	var tiers: int = 5
+	for k: int in tiers:
+		var y0: float = 0.6 + k * (h - 0.6) / tiers
+		var y1: float = 0.6 + (k + 1) * (h - 0.6) / tiers
+		for f: int in 4:
+			var bs := Basis(Vector3.UP, f * PI * 0.5)
+			b.rod("dark_steel", c + bs * Vector3(-hw, y0, hw), c + bs * Vector3(hw, y1, hw), 0.055, 5)
+			b.rod("paint:main", c + bs * Vector3(-hw, y1, hw), c + bs * Vector3(hw, y1, hw), 0.09, 6)
+	b.box("dark_steel", Vector3(hw * 2.0 + 1.8, 0.14, hw * 2.0 + 1.8), x(c + Vector3(0, h + 0.07, 0)), 0.03)
+	for f2: int in 4:
+		var bs2 := Basis(Vector3.UP, f2 * PI * 0.5)
+		KitProps.railing(b, Transform3D(bs2, c), Vector3(-hw - 0.85, h + 0.14, hw + 0.85), Vector3(hw + 0.85, h + 0.14, hw + 0.85), 1.0, "paint:rail", st)
+	b.box("paint:main", Vector3(2.2, 2.0, 2.2), x(c + Vector3(0, h + 1.15, -1.4)), 0.08)
+	KitProps.ladder(b, x(c + Vector3(-hw - 0.05, 0.6, 0), Vector3(0, -90, 0)), h - 0.4)
+	# Rolls (axes across the strip, along z) and the loops of strip along x.
+	var lay := Basis(Vector3.RIGHT, PI * 0.5)
+	var xs: Array[float] = [-1.5, -0.5, 0.5, 1.5]
+	for rx: float in xs:
+		b.add("steel", KitMesh.bevel_cylinder(0.42, 2.2, 0.04, 12), Transform3D(lay, c + Vector3(rx, h - 1.0, -1.1)))
+		b.add("steel", KitMesh.bevel_cylinder(0.42, 2.2, 0.04, 12), Transform3D(lay, c + Vector3(rx + (0.5 if rx < 1.0 else 0.0), 2.2, -1.1)))
+	var key: String = "rusty" if broken else "steel"
+	var n_strip: int = 0
+	for k2: int in 8:
+		var px: float = -1.92 + k2 * 0.5 + (0.08 if k2 % 2 == 1 else 0.0)
+		if broken and not k2 in [0, 1, 6]:
+			continue
+		var bot: float = 2.2 if not (broken and k2 == 6) else 9.0
+		b.box(key, Vector3(0.035, h - 1.0 - bot, 1.5), x(c + Vector3(px, (h - 1.0 + bot) * 0.5, 0)), 0.0)
+		n_strip += 1
+	if broken:
+		for q: int in 6:
+			b.box("rusty", Vector3(1.5, 0.035, b.rng.randf_range(3.0, 6.0)), Transform3D(Basis(Vector3.UP, q * 1.1) * Basis(Vector3.RIGHT, b.rng.randf_range(-0.35, 0.35)), c + Vector3(b.rng.randf_range(-1.5, 1.5), 0.35 + q * 0.16, b.rng.randf_range(3.4, 6.5))), 0.0)
+	if st == "restored":
+		for sx2: float in [-1.0, 1.0]:
+			b.box("leaves", Vector3(0.5, h * 0.42, 0.5), x(c + Vector3(sx2 * hw, h * 0.23, hw)), 0.15)
+		b.add("trim:warm", KitMesh.bevel_box(Vector3(hw * 2.0 + 1.6, 0.05, 0.05), 0.01), x(c + Vector3(0, h - 0.1, hw + 0.9)))
+		b.lights.append({"pos": c + Vector3(0, 3.0, hw + 1.5), "color": KitMat.GLOW["warm"], "range": 12.0, "energy": 1.5})
+
+
+static func _ribbon_mill(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
+	var r: float = AnvilSites.eff(stage, restoration)
+	var pw: bool = stage >= 2
+	var st: String = AnvilKit.kit_state(stage)
+	var broken: bool = st == "broken"
+	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
+	var lz: float = -29.0  # the strip line
+	var tw := Vector3(13.0, 0, lz)
+	var th: float = 21.0
+	var steps: Array[Callable] = [_steps_head(kit, root, stage, 1611, Vector3(12.0, 0, -19.5), tw + Vector3(0, th + 2.0, 0))]
+	steps.append(func() -> void:
+		var b := _b(stage, 1612, pal)
+		vault_shed(b, x(Vector3(-17.0, 0, lz)), 36.0, 7.2, 3.6, 6, 6.0)
+		AnvilKit.stack(b, x(Vector3(-39.0, 0, -20.0)), 20.0, 1.6, 9)
+		node(b, root, "MillShed", pw))
+	# The strip line: out of the shed's east end, up the looping tower, out in a long ribbon to
+	# the coiler.
+	steps.append(func() -> void:
+		var b := _b(stage, 1613, pal)
+		looping_tower(b, tw, th)
+		var key: String = "rusty" if broken else "steel"
+		var lay := Basis(Vector3.RIGHT, PI * 0.5)
+		# Entry: a pinch-roll stand between the shed and the tower.
+		var es := Vector3(5.5, 0, lz)
+		for sz: float in [-1.0, 1.0]:
+			b.box("paint:main", Vector3(1.0, 3.2, 0.4), x(es + Vector3(0, 1.6, sz * 1.1)), 0.05)
+		for ry: float in [2.1, 2.9]:
+			b.add("steel", KitMesh.bevel_cylinder(0.36, 2.0, 0.04, 12), Transform3D(lay, es + Vector3(0, ry, -1.0)))
+		ribbon(b, Vector3(1.2, 2.5, lz), es + Vector3(0, 2.5, 0), 0.1, 1.5, key, 3)
+		ribbon(b, es + Vector3(0, 2.5, 0), tw + Vector3(-1.9, 2.6, 0), 0.25, 1.5, key, 4)
+		# Exit: from the tower's top down to the tension stand, then onto the coiler.
+		var xs := Vector3(28.0, 0, lz)
+		for sz2: float in [-1.0, 1.0]:
+			b.box("paint:main", Vector3(1.2, 4.4, 0.4), x(xs + Vector3(0, 2.2, sz2 * 1.1)), 0.05)
+		b.add("steel", KitMesh.bevel_cylinder(0.4, 2.0, 0.04, 12), Transform3D(lay, xs + Vector3(0, 4.0, -1.0)))
+		if broken:
+			# The ribbon tore: one end hangs off the tower, the other lies across the stand.
+			ribbon(b, tw + Vector3(2.0, th - 0.6, 0), tw + Vector3(5.5, 7.0, 0), -1.2, 1.5, key, 6)
+			ribbon(b, Vector3(22.5, 0.3, lz + 0.6), xs + Vector3(0, 4.4, 0), -0.9, 1.5, key, 5)
+		else:
+			ribbon(b, tw + Vector3(2.0, th - 0.6, 0), xs + Vector3(0, 4.42, 0), 2.6, 1.5, key, 12)
+		var cl := Vector3(32.5, 0, lz)
+		if not broken:
+			ribbon(b, xs + Vector3(0, 4.42, 0), cl + Vector3(-0.2, 3.0, 0), 0.15, 1.5, key, 3)
+		b.box("paint:accent", Vector3(2.6, 1.6, 0.5), x(cl + Vector3(0, 0.8, -1.3)), 0.06)
+		b.box("paint:accent", Vector3(2.6, 1.6, 0.5), x(cl + Vector3(0, 0.8, 1.3)), 0.06)
+		b.add(key, KitMesh.bevel_cylinder(1.35, 1.6, 0.05, 20), Transform3D(lay, cl + Vector3(0, 1.75, -0.8)))
+		b.add("dark_steel", KitMesh.bevel_cylinder(0.5, 2.9, 0.03, 12), Transform3D(lay, cl + Vector3(0, 1.75, -1.45)))
+		node(b, root, "StripLine", pw))
+	# The ribbon yard: narrow coils of strip on racks, slit strip hung to cure on a drying frame.
+	steps.append(func() -> void:
+		var b := _b(stage, 1614, pal)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 1614
+		var yard := Vector3(27.0, 0, 4.0)
+		for row: int in 3:
+			for k: int in 7:
+				if rng.randf() < (0.35 if broken else 0.1):
+					continue
+				var p: Vector3 = yard + Vector3(-4.5 + row * 4.5, 0, -9.0 + k * 3.0)
+				var key: String = "rusty" if broken and rng.randf() < 0.7 else "steel"
+				for q: int in 3:
+					coil(b, x(p + Vector3(-1.0 + q * 1.0, 0, 0), Vector3(0, rng.randf_range(-3, 3), 0)), rng.randf_range(0.7, 0.95), 0.34, key)
+		if broken:
+			for k2: int in 3:
+				coil(b, x(Vector3(rng.randf_range(15, 22), 0, rng.randf_range(12, 22)), Vector3(0, rng.randf_range(0, 180), 0)), 0.9, 0.34, "rusty")
+		# The drying frame: two A-frames and a top rail, ribbons draped over it.
+		var fa := Vector3(-27.0, 0, -2.0)
+		var fb := Vector3(-27.0, 0, 16.0)
+		for p2: Vector3 in [fa, fb, (fa + fb) * 0.5]:
+			for sx: float in [-1.0, 1.0]:
+				b.rod("paint:accent", p2 + Vector3(sx * 1.6, 0.2, 0), p2 + Vector3(0, 5.6, 0), 0.14, 6)
+				b.box("concrete", Vector3(0.8, 0.4, 0.8), x(p2 + Vector3(sx * 1.6, 0.2, 0)), 0.05)
+		b.rod("paint:main", fa + Vector3(0, 5.6, 0), fb + Vector3(0, 5.6, 0), 0.12, 8)
+		for k3: int in 9:
+			if broken and k3 % 3 != 0:
+				continue
+			var z: float = lerpf(fa.z + 1.0, fb.z - 1.0, k3 / 8.0)
+			var len_: float = rng.randf_range(2.6, 4.6)
+			var skey: String = "rusty" if broken else ("steel" if k3 % 3 != 1 else "paint:accent")
+			for sx2: float in [-1.0, 1.0]:
+				b.box(skey, Vector3(0.03, len_, 0.5), x(Vector3(fa.x + sx2 * 0.14, 5.6 - len_ * 0.5, z), Vector3(0, 0, sx2 * 2.0)), 0.0)
+		_clutter_spots(b, [Vector3(-14, 0, 14), Vector3(-6, 0, 22), Vector3(8, 0, 21), Vector3(-19, 0, -9)], [Vector3(-13, 0, -12), Vector3(14, 0, 11)])
+		if st == "restored":
+			for k4: int in 3:
+				_planter_line(b, x(Vector3(-24.0 + k4 * 7.0, 0, -20.6)), 3.2)
+			_wall_garden(b, x(Vector3(-30.0, 0.5, -21.75)), 4.0, 2.6)
+		node(b, root, "RibbonYard", pw))
+	steps.append(func() -> void:
+		AnvilKit.building(root, "tank_farm", stage, 1615, pal, Vector3(-30, 0, 28), 150.0, 0.95)
+		_growth(root, stage, v, 1616, [[Vector3(-10, 0, 32), 170.0], [Vector3(10, 0, 32), 195.0], [Vector3(30, 0, 27), -60.0], [Vector3(40, 0, -14), 0.0]]))
+	steps.append_array(_dressing(kit, root, stage, r, 161))
+	return steps
+
+
+# --- blackglass_cut ----------------------------------------------------------------------------
+
+## A straight slag bank along x (length l): cross-section prof [[p, y], ...] from the cut's
+## floor (p = 0) outward along +z, tapering to the ground at both ends.
+static func bank_mesh(l: float, prof: Array, seed_v: int) -> ArrayMesh:
+	var nz := FastNoiseLite.new()
+	nz.seed = seed_v
+	nz.frequency = 0.09
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var nx: int = maxi(12, int(l / 1.4))
+	var np: int = prof.size()
+	for j: int in nx + 1:
+		var u: float = float(j) / nx
+		var px: float = -l * 0.5 + l * u
+		var taper: float = smoothstep(0.0, 0.14, u) * smoothstep(1.0, 0.86, u)
+		for i: int in np:
+			var pr: Array = prof[i]
+			var pp: float = float(pr[0]) + nz.get_noise_2d(px * 2.0, i * 9.0) * 0.5 * (1.0 if i > 1 else 0.3)
+			var hh: float = float(pr[1]) * taper
+			if i > 0 and i < np - 1:
+				hh += nz.get_noise_2d(px * 3.0, 40.0 + i * 13.0) * 0.5 * taper
+			st.set_uv(Vector2(px, hh))
+			st.add_vertex(Vector3(px, hh - 0.25, pp))
+	for j: int in nx:
+		for i: int in np - 1:
+			var a0: int = j * np + i
+			var b0: int = (j + 1) * np + i
+			for idx: int in [a0, b0, a0 + 1, a0 + 1, b0, b0 + 1]:
+				st.add_index(idx)
+	st.generate_normals()
+	return st.commit()
+
+
+## The glass face: a faceted sheet (flat shaded) l long and h high, leaning back by `lean`,
+## its facets pushed out a little, its top edge broken.
+static func glass_face_mesh(l: float, h: float, lean: float, seed_v: int) -> ArrayMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	var nx: int = int(l / 2.4)
+	var ny: int = 4
+	var grid: Array[Vector3] = []
+	for j: int in nx + 1:
+		var u: float = float(j) / nx
+		var taper: float = smoothstep(0.0, 0.12, u) * smoothstep(1.0, 0.88, u)
+		var top: float = h * taper * rng.randf_range(0.72, 1.0)
+		for i: int in ny + 1:
+			var f: float = float(i) / ny
+			var y: float = top * f
+			var out: float = rng.randf_range(0.0, 0.75) * (1.0 if i > 0 and i < ny else 0.3)
+			grid.append(Vector3(-l * 0.5 + l * u + rng.randf_range(-0.5, 0.5) * (1.0 if j > 0 and j < nx else 0.0), y - 0.2, lean * f + out))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j: int in nx:
+		for i: int in ny:
+			var a: Vector3 = grid[j * (ny + 1) + i]
+			var c: Vector3 = grid[(j + 1) * (ny + 1) + i]
+			var d: Vector3 = grid[(j + 1) * (ny + 1) + i + 1]
+			var e: Vector3 = grid[j * (ny + 1) + i + 1]
+			var tris: Array = [a, c, d, a, d, e] if (i + j) % 2 == 0 else [a, c, e, c, d, e]
+			for p: Vector3 in tris:
+				st.add_vertex(p)
+	st.generate_normals()
+	return st.commit()
+
+
+## A shard of slag glass: a five-sided splinter with an off-centre point (flat shaded, unit
+## height, about 0.5 across).
+static func shard_mesh(variant: int) -> ArrayMesh:
+	var key: String = "anvshard:%d" % variant
+	if _mats.has(key):
+		return _mats[key]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7700 + variant
+	var base: Array[Vector3] = []
+	var mid: Array[Vector3] = []
+	for k: int in 5:
+		var a: float = TAU * k / 5.0 + rng.randf_range(-0.3, 0.3)
+		var rr: float = rng.randf_range(0.2, 0.32)
+		base.append(Vector3(cos(a) * rr, -0.15, sin(a) * rr))
+		mid.append(Vector3(cos(a) * rr * 0.8 + 0.05, rng.randf_range(0.45, 0.7), sin(a) * rr * 0.8))
+	var tip := Vector3(rng.randf_range(-0.12, 0.16), 1.0, rng.randf_range(-0.1, 0.1))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for k: int in 5:
+		var k1: int = (k + 1) % 5
+		for p: Vector3 in [base[k], mid[k], base[k1], base[k1], mid[k], mid[k1], mid[k], tip, mid[k1]]:
+			st.add_vertex(p)
+	st.generate_normals()
+	var m: ArrayMesh = st.commit()
+	_mats[key] = m
+	return m
+
+
+static func _blackglass_cut(kit: AnvilEnv, root: Node3D, stage: int, restoration: float, v: Var) -> Array[Callable]:
+	var r: float = AnvilSites.eff(stage, restoration)
+	var pw: bool = stage >= 2
+	var st: String = AnvilKit.kit_state(stage)
+	var broken: bool = st == "broken"
+	var pal: Dictionary = _pal(AnvilKit.FOUNDRY, v)
+	var heat: float = 1.0 - 0.95 * smoothstep(0.1, 0.8, r)
+	var zc: float = -27.0  # the cut's centre line
+	var glass: Material = mat("blackglass_soot" if broken else "blackglass")
+	var steps: Array[Callable] = [_steps_head(kit, root, stage, 1711, Vector3(0, 0, -17.0), Vector3(0, 9.5, -34.0))]
+	# The cut: a high north bank and a low south bank (in two halves, the way in between them),
+	# the slag run along its floor.
+	steps.append(func() -> void:
+		var m: ShaderMaterial = kit._terrain_material(0.75)
+		m.set_shader_parameter("strata", 1.0)
+		m.set_shader_parameter("ember", 0.4 * heat)
+		m.set_shader_parameter("restore", r * 0.85)
+		var north := MeshInstance3D.new()
+		north.name = "BankNorth"
+		north.mesh = bank_mesh(72.0, [[0.0, 0.0], [0.8, 3.2], [1.6, 6.4], [2.4, 9.0], [5.5, 9.4], [9.0, 6.0], [12.5, 2.0], [15.0, 0.0]], 1712)
+		north.material_override = m
+		north.transform = Transform3D(Basis(Vector3.UP, PI), Vector3(0, 0, zc - 4.5))
+		root.add_child(north)
+		for s: float in [-1.0, 1.0]:
+			var south := MeshInstance3D.new()
+			south.name = "BankSouth%d" % (0 if s < 0.0 else 1)
+			south.mesh = bank_mesh(30.0, [[0.0, 0.0], [0.9, 2.4], [1.8, 4.2], [3.6, 4.4], [5.4, 2.2], [7.0, 0.0]], 1713 + int(s))
+			south.material_override = m
+			south.position = Vector3(s * 20.5, 0, zc + 4.5)
+			root.add_child(south)
+		var pts := PackedVector3Array()
+		for k: int in 26:
+			var t: float = float(k) / 25.0
+			pts.append(Vector3(-30.0 + 60.0 * t, 0, zc + sin(t * 7.0) * 1.2))
+		AnvilSites.lava_channel(kit, root, pts, 2.4, AnvilSites.lava_material(heat), 1714))
+	# The glass face down the north wall, shards at its foot and along its crest.
+	steps.append(func() -> void:
+		var face := MeshInstance3D.new()
+		face.name = "GlassFace"
+		face.mesh = glass_face_mesh(60.0, 8.8, -2.3, 1715)
+		face.material_override = glass
+		face.position = Vector3(0, 0, zc - 4.15)
+		root.add_child(face)
+		var sb := Batch.new()
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 1716
+		var put := func(p: Vector3, hgt: float, lean_to: Vector3) -> void:
+			var w: float = hgt * rng.randf_range(0.9, 1.5)
+			var axis: Vector3 = Vector3(lean_to.z, 0, -lean_to.x).normalized() if lean_to.length() > 0.01 else Vector3.RIGHT
+			var bs: Basis = Basis(axis, rng.randf_range(0.05, 0.45)) * Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(w, hgt, w))
+			sb.add(shard_mesh(rng.randi() % 5), Transform3D(bs, p), glass)
+		for k: int in 22:
+			var px: float = -29.0 + k * 2.7 + rng.randf_range(-0.8, 0.8)
+			put.call(Vector3(px, 0.0, zc - 3.6 + rng.randf_range(-0.4, 0.5)), rng.randf_range(1.2, 3.4), Vector3(0, 0, 1))
+		for k2: int in 11:
+			var px2: float = -26.0 + k2 * 5.2 + rng.randf_range(-1.0, 1.0)
+			put.call(Vector3(px2, 8.6, zc - 8.0 + rng.randf_range(-1.0, 1.0)), rng.randf_range(2.4, 5.5), Vector3(0, 0, -1))
+		for k3: int in 12:
+			var s: float = -1.0 if k3 % 2 == 0 else 1.0
+			var px3: float = s * rng.randf_range(7.0, 33.0)
+			put.call(Vector3(px3, 0.0, zc + 3.7 + rng.randf_range(-0.3, 0.3)), rng.randf_range(0.9, 2.2), Vector3(0, 0, -1))
+		# A cluster each side of the way in, like gateposts.
+		for s2: float in [-1.0, 1.0]:
+			for q: int in 4:
+				put.call(Vector3(s2 * (5.6 + q * 0.9), 0.0, zc + 7.5 + q * 1.3), 3.6 - q * 0.7, Vector3(s2, 0, 0))
+		# Cut blocks stacked by the derrick, one on the hook.
+		var by := Vector3(27.0, 0, 6.0)
+		for k4: int in 9:
+			var bp: Vector3 = by + Vector3((k4 % 3) * 1.6 - 1.6, 0.65 + (k4 / 6) * 1.25, (k4 / 3 % 2) * 1.7)
+			sb.add(AnvilProps.bevel_box(Vector3(1.4, 1.2, 1.5)), Transform3D(Basis(Vector3.UP, rng.randf_range(-0.08, 0.08)), bp), glass)
+		if not broken:
+			sb.add(AnvilProps.bevel_box(Vector3(1.4, 1.2, 1.5)), Transform3D(Basis(Vector3.UP, 0.4), Vector3(22.0, 4.4, 3.5)), glass)
+		sb.flush(root))
+	# The cutters' yard: a guyed derrick, a wire saw frame over a block, the winch hut.
+	steps.append(func() -> void:
+		var b := _b(stage, 1717, pal)
+		var dk := Vector3(27.0, 0, -2.0)
+		var mast_top: Vector3 = dk + Vector3(0, 13.0, 0)
+		var boom_tip := Vector3(22.0, 10.5, 3.5) if not broken else Vector3(20.0, 2.2, 5.0)
+		b.box("concrete", Vector3(2.4, 0.7, 2.4), x(dk + Vector3(0, 0.35, 0)), 0.08)
+		b.rod("paint:accent", dk + Vector3(0, 0.6, 0), mast_top, 0.26, 8)
+		b.rod("paint:accent" if not broken else "rusty", dk + Vector3(0, 1.4, 0), boom_tip, 0.2, 8)
+		for g: Vector3 in [Vector3(38.0, 0.2, -8.0), Vector3(36.0, 0.2, 6.0), Vector3(20.0, 0.2, -11.0)]:
+			b.rod("steel", mast_top, g, 0.04, 4)
+			b.box("concrete", Vector3(1.0, 0.5, 1.0), x(g + Vector3(0, 0.1, 0)), 0.05)
+		if not broken:
+			b.rod("steel", mast_top, boom_tip, 0.04, 4)
+			b.rod("rubber", boom_tip, Vector3(boom_tip.x, 5.1, boom_tip.z), 0.035, 4)
+			b.box("hazard", Vector3(0.6, 0.5, 0.4), x(Vector3(boom_tip.x, 5.3, boom_tip.z)), 0.05)
+		# Wire saw: two posts with wheels, a beam, the wire down through a block.
+		var sw := Vector3(-27.0, 0, 6.0)
+		for sz: float in [-1.0, 1.0]:
+			b.box("paint:main", Vector3(0.5, 4.6, 0.5), x(sw + Vector3(0, 2.3, sz * 3.0)), 0.05)
+			b.add("paint:accent", ring(0.7, 0.85, 0.0, 0.14, 16), Transform3D(Basis(Vector3.FORWARD, PI * 0.5), sw + Vector3(0.35, 3.9, sz * 3.0)))
+		b.box("dark_steel", Vector3(0.4, 0.4, 6.6), x(sw + Vector3(0, 4.7, 0)), 0.04)
+		if not broken:
+			b.rod("steel", sw + Vector3(0.42, 3.2, -3.0), sw + Vector3(0.42, 3.2, 3.0), 0.02, 4)
+		b.box("concrete", Vector3(2.6, 0.4, 3.4), x(sw + Vector3(0.4, 0.2, 0)), 0.05)
+		brick_block(b, x(Vector3(30.0, 0, -12.0), Vector3(0, -90, 0)), Vector3(5.6, 3.4, 4.2), {"roof": "gable", "roof_key": "roofing", "door": 1.2, "win_n": 2, "win_rows": [2.1], "win": Vector2(0.9, 1.1), "roof_hole": true})
+		_clutter_spots(b, [Vector3(-14, 0, 14), Vector3(-6, 0, 22), Vector3(10, 0, 22), Vector3(17, 0, 12)], [Vector3(-12.5, 0, -11.5), Vector3(12.5, 0, -11.5)])
+		if st == "restored":
+			for s: float in [-1.0, 1.0]:
+				KitProps.planter(b, x(Vector3(s * 16.0, 4.05, zc + 7.6)), 3.2, "restored")
+				KitProps.planter(b, x(Vector3(s * 26.0, 4.05, zc + 7.6)), 3.2, "restored")
+				b.add("trim:warm", KitMesh.bevel_box(Vector3(16.0, 0.04, 0.04), 0.01), x(Vector3(s * 21.0, 4.2, zc + 8.4)))
+		node(b, root, "CutYard", pw))
+	steps.append(func() -> void:
+		var sb := Batch.new()
+		sb.add(AnvilProps.bevel_box(Vector3(2.0, 1.8, 2.6)), Transform3D(Basis(Vector3.UP, 0.05), Vector3(-26.6, 1.3, 6.0)), glass)
+		sb.flush(root)
+		AnvilKit.building(root, "machine_housing", stage, 1718, pal, Vector3(30, 0, 24), -130.0, 1.1)
+		_growth(root, stage, v, 1719, [[Vector3(-30, 0, 22), 60.0], [Vector3(8, 0, 32), 160.0], [Vector3(-10, 0, 33), 175.0], [Vector3(-22.0, 8.6, zc - 9.5), 0.0]], "module_small"))
+	steps.append_array(_dressing(kit, root, stage, r, 171))
 	return steps

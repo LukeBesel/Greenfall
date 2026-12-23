@@ -19,6 +19,9 @@ extends RefCounted
 ##   cooling_towers  hub: squat hyperboloid cooling towers, big pipes, brick pump house
 ##   furnace_row     hub: a workers' town street, brick terraces, the canteen, a little square
 ##   ore_dock        hub: canal with ore barges, ship loader, hopper bins, bucket-wheel reclaimer
+## [anvil-looks] Bases 11-20 (switchback_yard, raincatch, kiln_street, bucket_bend, twin_flues,
+## ribbon_mill, blackglass_cut, roundhouse_end, pipe_orchard, lantern_court) keep their prefab id
+## in data/planets.json but build a design of their own, picked by opts.hub.id (AnvilHubs.LOOKS).
 ## Hubs take an optional opts {"seed"} / {"hub_index"}: build(site_root, id, stage, r, opts).
 ## Every site is fully trashed while ruined (junk MultiMeshes with the rust/soot coat, scrap
 ## mounds); restoration clears the trash, cools the lava, greens the ground and plants it, and
@@ -39,7 +42,11 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 	stage = clampi(stage, 1, 5)
 	restoration = clampf(restoration, 0.0, 1.0)
 	_apply_site_recovery(kit, stage, restoration)
-	match site_id:
+	var look: String = AnvilHubs.look_id(site_id, opts)  # [anvil-looks] bases 11-20: their own design
+	match site_id if look == "" else "":
+		"":
+			for step: Callable in AnvilHubs.steps(look, kit, root, stage, restoration, opts):
+				step.call()
 		"foundry_yard":
 			_foundry_yard(kit, root, stage, restoration)
 		"foundry_tower":
@@ -54,10 +61,11 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 					step.call()
 			else:
 				push_warning("AnvilSites: unknown site " + site_id)
-	_vary(root, site_id, opts)
+	_vary(root, site_id if look == "" else look, opts)
 	KitBatch.merge(root)  # [orbE] perf: the site's kit buildings as one surface per material
 	PropBatch.merge(root)  # [orbE] and its static loose pieces
 	root.set_meta("site", site_id)
+	root.set_meta("look", look)
 	root.set_meta("stage", stage)
 	root.set_meta("restoration", restoration)
 	return root
@@ -76,14 +84,16 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 	stage = clampi(stage, 1, 5)
 	restoration = clampf(restoration, 0.0, 1.0)
 	_apply_site_recovery(kit, stage, restoration)
-	var steps: Array[Callable] = _foundry_yard_steps(kit, root, stage, restoration) if site_id == "foundry_yard" else AnvilHubs.steps(site_id, kit, root, stage, restoration, opts)
+	var look: String = AnvilHubs.look_id(site_id, opts)  # [anvil-looks]
+	var steps: Array[Callable] = _foundry_yard_steps(kit, root, stage, restoration) if site_id == "foundry_yard" and look == "" else AnvilHubs.steps(site_id if look == "" else look, kit, root, stage, restoration, opts)
 	for step: Callable in steps:
 		step.call()
 		await BuildBudget.check("anvil:" + site_id)
-	_vary(root, site_id, opts)
+	_vary(root, site_id if look == "" else look, opts)
 	KitBatch.merge(root)  # [orbE]
 	PropBatch.merge(root)
 	root.set_meta("site", site_id)
+	root.set_meta("look", look)
 	root.set_meta("stage", stage)
 	root.set_meta("restoration", restoration)
 	return root
