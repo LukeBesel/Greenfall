@@ -22,6 +22,10 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 
 **Not fixed here, with the planet threads:** robots left on Ochre and Tidewell soon run out of work. All of them stand at the home base, because the other bases ask for a bench only. By the game's own estimate Ochre gained 1.0 point in 86 minutes away; Verdance, with a crew at each of six bases, gained 21.1 in 82. For the same reason Rime stood still at 13.4%: home ground clean, 67 robots idle. The card named the next base, but the bot did not go; it now hires four robots at another base then.
 
+**Ochre again with its new base crews (`8f02ad6e`):** 37 robots at five bases when Lumi leaves at 15%. The game's estimate is 18.4, 29.6, 37.4 and 39.9 points after 1, 2, 3 and 4 hours away (it was 1.0 and then nothing). A real trip of 290 s paid what was estimated: 1.67 points. Tidewell is to be measured again when its new steps are in.
+
+**The credits to their own end:** with no key pressed they run 101 s and give the game back by themselves.
+
 **The real ending, same save (STAGED ground, on `c93c7528` with the sled fix, and the way home and the ending again on `8f02ad6e`).** All counted hexes were handed over except one per planet, which Lumi cleaned with the scoop key, the very last one on Anvil:
 
 - Rime, Tidewell, Verdance and Anvil went to 100% on that hex (98, 161, 173 and 291 pieces), each with its finish moment and relic, and stayed at 100% after Continue.
