@@ -4,9 +4,21 @@ extends GutTest
 
 
 func test_the_file_matches_the_models() -> void:
-	var made: Dictionary = load(FaunaModels.BAKED).get_meta("meshes")
-	assert_eq(made.keys(), Array(FaunaModels.IDS))
-	for id: String in FaunaModels.IDS:
+	_check(FaunaModels.BAKED, Array(FaunaModels.IDS))
+
+
+func test_each_planets_own_file_matches_its_models() -> void:
+	for pid: String in PlanetCfg.ids(true):
+		var ids: Array = FaunaModels.own_ids(pid)
+		if not ids.is_empty():
+			_check(FaunaModels.OWN_BAKED % pid, ids)
+	pass_test("every planet with models of its own was read")
+
+
+func _check(path: String, ids: Array) -> void:
+	var made: Dictionary = load(path).get_meta("meshes")
+	assert_eq(made.keys(), ids)
+	for id: String in ids:
 		var got: Mesh = made[id]
 		var want: Mesh = FaunaModels.build(id)
 		assert_eq(got.get_surface_count(), want.get_surface_count(), id)

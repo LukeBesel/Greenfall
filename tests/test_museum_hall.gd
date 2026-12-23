@@ -108,7 +108,7 @@ func test_every_trinket_has_its_own_model() -> void:
 		var id: String = str(t["id"])
 		if MuseumSmall.is_photo(id):
 			var animal: String = id.trim_prefix("pic_")
-			assert_true(MuseumSmall.VISITORS.has(id.trim_prefix("photo_")) or animal in FaunaModels.IDS or animal + "_fly" in FaunaModels.IDS, "%s shows a real animal" % id)
+			assert_true(MuseumSmall.VISITORS.has(id.trim_prefix("photo_")) or FaunaModels.has(animal) or FaunaModels.has(animal + "_fly"), "%s shows a real animal" % id)
 		else:
 			assert_has(MuseumSmall.SHAPES, id)
 

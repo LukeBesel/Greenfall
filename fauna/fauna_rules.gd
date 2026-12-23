@@ -23,6 +23,9 @@ const FULL_WINDOW: int = 19  # hexes within AREA_RINGS of open land
 
 static var _cfg: Dictionary = {}
 static var _by_id: Dictionary = {}
+static var _off: Dictionary = {}  # planet tag -> the species that never come there
+## Clean share of the planet Lumi is on ("min_planet" waits for it); 1 away from the globe and in tests.
+static var planet_clean: float = 1.0
 
 ## Kinds planned as one group per hex (one entry, n members), not n animals.
 const GROUP_KINDS: Array[String] = ["swarm", "school", "drift"]  # [wildlife] drift: driftbells
@@ -35,9 +38,51 @@ static func is_group(kind: String) -> bool:
 static func cfg() -> Dictionary:
 	if _cfg.is_empty():
 		_cfg = Economy.read_json(PATH)
+		_add_planets()
 		for d: Dictionary in _cfg.get("species", []):
 			_by_id[str(d["id"])] = d
 	return _cfg
+
+
+## Each planet's own animals (data/planets/<id>/fauna.json), on top of the shared file:
+##   regions / bases   its tags, as in "planets" there      not_here  species that never come to this planet
+##   looks             {species: {tint "#rrggbb", amount}}: a shared species in this planet's colours
+##   species           animals of its own, as in the shared list. More fields a species may have:
+##                     model (another's model), like (another's habits), rig (a skinned model), look,
+##                     life (fauna/fauna_life.gd), voice (a sound id), wet, girth, min_planet (the share
+##                     of the whole planet that must be clean), codex {hint, desc}, photo {name, desc}
+static func _add_planets() -> void:
+	var tags: Dictionary = _cfg.get_or_add("planets", {})
+	for pid: String in PlanetCfg.ids(true):
+		var own: Dictionary = PlanetFiles.read(pid, "fauna.json")
+		if own.is_empty():
+			continue
+		(_cfg["species"] as Array).append_array(own.get("species", []))
+		own.erase("species")
+		PlanetCfg.deep_merge(tags.get_or_add(pid, {}) as Dictionary, own)
+		if own.has("not_here"):
+			_off[planet_tag(pid)] = own["not_here"]
+
+
+static func planet_tag(planet: String) -> String:
+	return "planet:" + planet
+
+
+## How a species is coloured on a planet: the planet's own look for it, else the species' own.
+static func look(id: String, planet: String) -> Dictionary:
+	var own: Dictionary = ((cfg().get("planets", {}) as Dictionary).get(planet, {}) as Dictionary).get("looks", {})
+	return own.get(id, def(id).get("look", {}))
+
+
+static func look_color(lk: Dictionary) -> Vector3:
+	var c := Color.html(str(lk.get("tint", "#ffffff")))
+	return Vector3(c.r, c.g, c.b)
+
+
+## The skinned model a species wears ("" none). stag: every third deer is a buck.
+static func rig_of(id: String, stag: bool) -> String:
+	var r: String = str(def(id).get("rig", id if id in ["deer", "fox", "fennec", "arctic_fox"] else ""))
+	return "stag" if r == "deer" and stag else r
 
 
 static func defs() -> Array:
@@ -85,6 +130,9 @@ static func planet_regions(planet: String, hub: int) -> Array[String]:
 
 
 static func in_region(d: Dictionary, regs: Array) -> bool:
+	for t: Variant in regs:
+		if _off.has(t) and d["id"] in _off[t]:
+			return false
 	for r: Variant in d.get("regions", []):
 		if str(r) in regs:
 			return true
@@ -112,7 +160,7 @@ static func on_clean_night(d: Dictionary, ctx: Dictionary, regs: Array, night: b
 
 ## Does this hex suit the species at all (ignoring chance and caps)?
 static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> bool:
-	if not in_region(d, regs) or not time_ok(d, night):
+	if not in_region(d, regs) or not time_ok(d, night) or planet_clean < float(d.get("min_planet", 0.0)):
 		return false
 	var where: String = str(d.get("where", "land"))
 	if where == "district":

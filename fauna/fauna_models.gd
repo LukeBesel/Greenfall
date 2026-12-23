@@ -29,29 +29,77 @@ const IDS: Array[String] = ["cat", "cat_sit", "cat_curl", "rat", "rabbit", "deer
 ## All of IDS, made ahead by tools/bake_fauna.gd: the same meshes, read on a loader thread.
 const BAKED: String = "res://art/models/fauna/built.res"
 
+## A planet's own models: fauna/models/<planet>.gd has IDS and build(id) -> Mesh (null: sculpted parts,
+## PARTS), made ahead into its own file by tools/bake_fauna.gd and read on that planet only.
+const OWN: String = "res://fauna/models/%s.gd"
+const OWN_BAKED: String = "res://art/models/fauna/built_%s.res"
+static var _own: Dictionary = {}  # model id -> planet
+
+
+static func own_ids(planet: String) -> Array:
+	return (load(OWN % planet) as GDScript).get_script_constant_map()["IDS"] if ResourceLoader.exists(OWN % planet) else []
+
+
+static func _owner_of(id: String) -> String:
+	if _own.is_empty():
+		_own["-"] = ""
+		for pid: String in PlanetCfg.ids(true):
+			for one: String in own_ids(pid):
+				_own[one] = pid
+	return str(_own.get(id, ""))
+
+
+## A species that wears another's model: "snow_hare_fly" -> "rabbit_fly".
+static func _worn(id: String) -> String:
+	for tail: String in ["", "_fly", "_stag", "_tuck", "_sit"]:
+		if id.ends_with(tail):
+			var m: String = str(FaunaRules.def(id.trim_suffix(tail)).get("model", ""))
+			if m != "":
+				return m + tail
+	return id
+
+
+static func has(id: String) -> bool:
+	var w: String = _worn(id)
+	return w in IDS or _owner_of(w) != ""
+
 
 static func prewarm() -> void:
 	if ResourceLoader.exists(BAKED):
 		var file: Resource = await BuildBudget.fetch(BAKED)
 		if file == null:
 			file = load(BAKED)
-		var made: Dictionary = file.get_meta("meshes")
-		for id: String in made:
-			if not _cache.has(id):
-				_cache[id] = made[id]
-	for id: String in IDS:
+		_take(file)
+	var pid: String = PlanetCfg.current_or()
+	if ResourceLoader.exists(OWN_BAKED % pid):
+		var own: Resource = await BuildBudget.fetch(OWN_BAKED % pid)
+		_take(own if own else load(OWN_BAKED % pid))
+	for id: String in IDS + own_ids(pid):
 		mesh(id)
 		await BuildBudget.check("fauna model")
 
 
+static func _take(file: Resource) -> void:
+	var made: Dictionary = file.get_meta("meshes")
+	for id: String in made:
+		if not _cache.has(id):
+			_cache[id] = made[id]
+
+
 static func mesh(id: String) -> Mesh:
 	if not _cache.has(id):
-		_cache[id] = build(id)
+		var worn: String = _worn(id)
+		_cache[id] = build(id) if worn == id else mesh(worn)
 	return _cache[id]
 
 
 static func build(id: String) -> Mesh:
-	var m: Mesh = sculpted(id)
+	var pid: String = _owner_of(id)
+	var m: Mesh = null
+	if pid != "":
+		m = load(OWN % pid).build(id)
+	if m == null:
+		m = sculpted(id)
 	if m == null and id in FaunaNativeModels.IDS:
 		m = FaunaNativeModels.mesh(id)
 	match (id if m == null else ""):
