@@ -32,6 +32,7 @@ static var CLEAN_2: float = LifeCfg.num("town", "awake_at", 0.9)
 static var PLANTED: int = LifeCfg.integer("town", "planted_cells", 1)
 ## Share of windows lit at dusk per stage.
 static var LIT: Array[float] = LifeCfg.floats("town", "lit_windows", [0.0, 0.07, 0.22, 0.5], 4)
+const TownGardens := preload("res://planet/sites/town_gardens.gd")
 const TEX_N: int = 16
 const HALF: int = 8
 ## Seconds for a block's windows / colour to follow a change.
@@ -507,6 +508,7 @@ func _process(delta: float) -> void:
 		var sky: Variant = w.get("sky_director") if w else null
 		_night = dusk(float((sky as Object).get("time_of_day"))) if sky is Object else 0.0
 		_push_material()
+		TownGardens.set_night(get_tree(), _night)
 		_moving = _moving or _lagging()
 	var relight := _wave >= 0.0 and _wave < WELCOME_END and not Settings.reduced_motion
 	if relight:
