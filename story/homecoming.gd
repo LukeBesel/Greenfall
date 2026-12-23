@@ -271,8 +271,8 @@ const DOCK_VIEW := 0.44
 const DOCK_REST_S := 1.4
 const DOCK_BY := 0.66  # the rocket is home at this share of the docking picture
 const WINDOWS_FROM := 0.6
-const VERDANCE_TURN := Vector3(240, 0, 90)  # a green continent below the ark (degrees), not the salt or the pole
-const VERDANCE_BRIGHT := 2.0  # the sun only grazes the side the camera sees
+const VERDANCE_TURN := Vector3(250, 0, 90)  # a green continent below the ark (degrees), not the salt or the pole
+const VERDANCE_BRIGHT := 1.7  # the sun only grazes the side the camera sees
 var _space_sun := SpaceStage.SUN_DIR
 
 

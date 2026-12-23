@@ -50,8 +50,8 @@ void fragment() {
 		vec4 r = pl_ridged(p * 2.4 + wv * 1.4 + 3.0, 4);
 		vec4 isl = pl_fbmd(p * 11.0 + wv * 2.0, 4, 0.5, 0.6);
 		float ih = smoothstep(0.55, 0.85, r.x) * 0.7 + isl.x * 0.55 + smoothstep(0.35, 0.6, sea.x) * 0.5 - 0.52;
-		on_land = smoothstep(-0.05, 0.0, ih) * (1.0 - smoothstep(0.05, 0.12, ih));
-		where = smoothstep(0.46, 0.56, pl_fbm(p * 9.0 + 5.0, 3));
+		on_land = smoothstep(-0.05, 0.0, ih) * (1.0 - smoothstep(0.06, 0.18, ih));
+		where = 0.1 + smoothstep(0.38, 0.5, pl_fbm(p * 9.0 + 5.0, 3));
 	} else {
 		vec3 q = p * 1.45 + vec3(seed, seed * 0.7, -seed);
 		vec3 wv = pl_warp(q * 1.3, 4) * 1.1;
@@ -64,6 +64,9 @@ void fragment() {
 	float on_big = smoothstep(big.y * 0.8, big.y * 0.8 + 0.2, k);
 	float on_small = smoothstep(small.y * 0.8, small.y * 0.8 + 0.2, k);
 	float night = 1.0 - pl_daylight(normalize(w_n));
+	if (harbours) {  // small islands: their lamps are lit from dusk on, or nobody would see them
+		night = 3.0 * (1.0 - smoothstep(0.25, 0.6, dot(normalize(w_n), normalize(sun_a_dir))));
+	}
 	float amount = (big.x * on_big * 1.1 + small.x * on_small * 1.7) * on_land * where * night;
 	float glow = smoothstep(0.0, 1.0, where) * on_land * 0.07 * k * night;
 	ALBEDO = vec3(1.0, 0.72, 0.4) * (amount * 1.7 + glow);
