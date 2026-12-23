@@ -10,6 +10,8 @@ const DIR: String = "res://data/planets/rime/"
 const PCT_AT_BASE_4: float = 0.038
 ## Hexes the arrival crew had cleaned when base 3 woke (run 2: 322).
 const HEXES_AT_BASE_3: int = 322
+## Ice a minute the bot earned with n far bases awake; past the list it grows with the sales.
+const INCOME: Array[float] = [1200.0, 2700.0, 5600.0, 15000.0, 70000.0, 360000.0]
 
 
 func _json(path: String) -> Dictionary:
@@ -65,32 +67,25 @@ func test_the_kit_is_listed_once_and_pays_for_the_first_steps() -> void:
 	assert_gte(float(kit.get("parts", 0.0)), float(_wake(0).get("parts", 0.0)), "the landing Parts cover the first base")
 
 
+## Every woken base multiplies what a bale sells for by sell_growth, so prices that grow by the same factor
+## cost the same minutes of work at every base (fewer as the crew grows): no wall, and no pocket change.
 func test_wake_prices_keep_step_with_sales() -> void:
 	var c: Dictionary = _far_cfg()
 	var sell: float = float(c.get("sell_growth", 1.0))
 	var ov: Dictionary = c.get("cost_override", {})
-	assert_false(ov.has("4"), "Verdance's single-step price (200K for the fifth far base) is not inherited")
-	var last: int = _main_path() - 2
-	for k: String in ov:
-		assert_eq(int(k), last, "only the last wake has its own price: the planet passes 15% about then, so it must not be a long save")
-	var prev: float = 0.0
-	for n: int in range(0, _main_path() - 1):
-		var price: float = float(_wake(n).get("cubes", 0.0))
-		assert_gt(price, prev, "wake %d costs more than the one before" % (n + 2))
-		if prev > 0.0 and not ov.has(str(n)):
-			# Sales grow x sell_growth a base and the crew grows too (income rose about x5 between bases 4 and 5
-			# on sales alone staying flat), so a price curve at or under sell_growth is paid from pocket change.
-			assert_gte(price / prev, sell, "wake %d: the price keeps up with what a bale sells for (x%.1f a base)" % [n + 2, sell])
-			assert_lte(price / prev, sell * 1.5, "wake %d: the price does not run away from sales" % (n + 2))
-		prev = price
+	assert_true(ov.is_empty(), "one curve for all the bases; Verdance's 200K for the fifth far base is not inherited")
+	for n: int in range(1, _main_path() - 1):
+		var a: Dictionary = _wake(n - 1)
+		var b: Dictionary = _wake(n)
+		assert_almost_eq(float(b["cubes"]) / float(a["cubes"]), sell, sell * 0.06, "wake %d follows the sales" % (n + 2))
+		assert_gt(float(b["parts"]), float(a["parts"]), "wake %d asks for a few more Parts" % (n + 2))
 
 
-func test_every_wake_is_reachable() -> void:
-	# Measured Ice a minute by the autoplay bot with n far bases awake (run 2 and run 3, the low end).
-	var income: Array[float] = [1200.0, 2700.0, 5600.0, 15000.0, 70000.0, 360000.0]
+func test_every_wake_is_a_few_minutes_of_income() -> void:
 	for n: int in range(0, _main_path() - 1):
-		var minutes: float = float(_wake(n).get("cubes", 0.0)) / income[mini(n, income.size() - 1)]
-		assert_lte(minutes, 20.0, "wake %d is at most 20 minutes of the lowest income seen at that stage (%.1f min)" % [n + 2, minutes])
+		var income: float = INCOME[n] if n < INCOME.size() else INCOME[-1] * pow(float(_far_cfg()["sell_growth"]), n - INCOME.size() + 1)
+		var minutes: float = float(_wake(n).get("cubes", 0.0)) / income
+		assert_lte(minutes, 6.0, "wake %d is a few minutes of the income measured at that stage (%.1f min)" % [n + 2, minutes])
 		assert_lte(float(_wake(n).get("parts", 0.0)), 200.0, "wake %d asks for Parts a base's ground gives" % (n + 2))
 
 

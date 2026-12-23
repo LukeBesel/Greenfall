@@ -19,7 +19,13 @@
     {"id": "rime_heart", "title": "The warm heart", "starts_at": "hub_fly_6",
      "line": "The Borehole goes all the way down. I want to see why.",
      "done": "We know what the miners took, and the domes are warm."},
-    {"id": "rime_office", "title": "Signed by head office", "starts_at": "rime_exit",
+    {"id": "rime_lakes", "title": "The day the lakes froze", "starts_at": "hub_fly_8",
+     "line": "The Weather Hut kept a log. Let's find the day it went wrong.",
+     "done": "The Ferry Lantern is lit. There is water under that ice."},
+    {"id": "rime_sold", "title": "Off the moon", "starts_at": "hub_fly_10",
+     "line": "The biggest pipe on Rime turns here. I think I know why.",
+     "done": "The heat went up the pipe, onto the ships, and away."},
+    {"id": "rime_office", "title": "Signed by head office", "starts_at": "rime_tower4",
      "line": "Every memo on this moon has the same stamp. Whose is it?",
      "done": "Rime is warming, and the way to Anvil is open."}
   ]
