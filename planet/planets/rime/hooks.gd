@@ -14,6 +14,9 @@ const FINISH_PATH := "res://planet/planets/rime/rime_finish.gd"
 ## focus. Returns the node it added to host, or null when the piece is not there.
 static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	_restore_finish(host, ctx)
+	host.add_child((load("res://planet/planets/rime/jobs/rime_jobs.gd") as GDScript).new())  # the bases' own jobs
+	if DevHooks.has("rime-jobs"):  # dev: plays them all
+		host.add_child((load("res://planet/planets/rime/jobs/jobs_walk.gd") as GDScript).new())
 	if not ResourceLoader.exists(OUTSKIRTS_PATH):
 		return null
 	var script: GDScript = load(OUTSKIRTS_PATH)
