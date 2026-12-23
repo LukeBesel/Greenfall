@@ -33,6 +33,17 @@ func _dock_point(foot: Vector3) -> Vector3:
 	return near
 
 
+## A step's "in_front" keeps its spots on the pad's side of the base's quarry wall or canal: only hexes
+## with more than this many metres on the site's own Z, so that no spot asks for the long way round.
+func _candidates(field: SphereField, pad: Vector3, taken: Dictionary, shore: bool) -> Array[int]:
+	var open: Array[int] = super(field, pad, taken, shore)
+	if not _step.has("in_front"):
+		return open
+	var site: Transform3D = _purpose.sm.pad_xf(_site).affine_inverse()
+	var line: float = float(_step["in_front"])
+	return open.filter(func(c: int) -> bool: return (site * field.hex_center(c)).z > line)
+
+
 func _done_with(k: int) -> void:
 	var n: int = (_state()["done"] as Array).size()
 	match str(_step["id"]):
