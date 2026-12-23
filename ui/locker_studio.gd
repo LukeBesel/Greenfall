@@ -15,7 +15,6 @@ func stage(dist: float, centre: float, radius: float, turn: float) -> void:
 	custom_minimum_size = Vector2(218, 134)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_DRAG
-	tooltip_text = tr("Drag to turn  ·  Wheel to zoom")
 	HoloFrame.instrument(self,true)
 	spin = 0.0 if Settings.reduced_motion else turn
 	_radius = radius
@@ -25,7 +24,7 @@ func stage(dist: float, centre: float, radius: float, turn: float) -> void:
 	for node: Node in _vp.get_children():
 		if node is MeshInstance3D and node.mesh is TorusMesh:
 			node.scale = Vector3.ONE * radius
-			node.material_override = Mats.lamp(Inst.ORANGE, 0.65)
+			node.material_override = Mats.lamp(Inst.ICE, 0.65)
 		elif node is WorldEnvironment:
 			node.environment.background_color = Color("#1b1e22")
 			node.environment.ambient_light_energy = 0.8

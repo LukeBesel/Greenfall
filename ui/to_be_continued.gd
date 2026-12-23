@@ -70,7 +70,7 @@ func _ready() -> void:
 	_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_line.custom_minimum_size.x = 520
-	_hint = PromptLabel.new("", 15, Color(1, 1, 1, 0.75))
+	_hint = PromptLabel.new("", 16, UITheme.CREAM)
 	_hint.align_center = true
 	var foot := VBoxContainer.new()
 	foot.add_theme_constant_override("separation", 6)
@@ -117,7 +117,7 @@ func open_card() -> void:
 	GameState.flags[seen_flag()] = true
 	_root.visible = true
 	_root.modulate.a = 0.0
-	create_tween().tween_property(_root, "modulate:a", 1.0, 0.8)
+	create_tween().tween_property(_root, "modulate:a", 1.0, 0.4)
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
@@ -183,7 +183,7 @@ func open_next(k: int) -> void:
 			b.grab_focus.call_deferred()
 	_root.visible = true
 	_root.modulate.a = 0.0
-	create_tween().tween_property(_root, "modulate:a", 1.0, 0.8)
+	create_tween().tween_property(_root, "modulate:a", 1.0, 0.4)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	print("[home] next planet card: %s" % str(Homeward.planet_def(k).get("id", "")))
 

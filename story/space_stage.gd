@@ -6,6 +6,8 @@ extends SubViewportContainer
 ##   "space"  : starfield, Verdance below, the ark Cradle, meteors, the cargo pod.
 ##   "vault"  : the Cradle's seed vault, a small round room of glowing seed drawers (Lumi + tray).
 ##   "garden" : the ark's garden deck under the glass dome (a warm memory).
+## A fourth, "planet", is only built when asked for (`only`): the stars and an empty root, for a scene that
+## brings its own globe (ui/credits_roll.gd).
 ## Free it to drop everything; nothing outside it is touched.
 
 const PLANET_R := 420.0
@@ -169,6 +171,8 @@ func _build(id: String) -> void:
 			await _build_vault()
 		"garden":
 			_build_garden()
+		"planet":
+			_new_set("planet")
 	_sets[id].visible = _set == id
 	_built.append(id)
 

@@ -19,7 +19,7 @@ extends VBoxContainer
 
 signal acted(id: String)
 
-const ROW_H: float = 48.0  # [v3clear] big readable rows (owner item 41)
+const ROW_H: float = 52.0  # [v3clear] big readable rows (owner item 41)
 const GOAL := Color(1.0, 0.702, 0.259)  # [g7] amber: "your next step" (was cyan)  # [v3clear] the row the objective card asks for
 const TAG_OK := Color(1.0, 0.55, 0.18)
 const SEL_BG := Color(1.0, 0.55, 0.18, 0.9)
@@ -33,6 +33,9 @@ var title: String = ""
 ## [ui7] Float the list and the detail as separate glass modules (ui/holo_frame.gd): the category
 ## chips go on top of the list module, the counter on the detail module's eyebrow row.
 var modules: bool = false
+## The workbench and the Bot Bay: the base's own totals stand under the list, and a locked thing
+## still says what it does.
+var bench: bool = false
 
 var _cat: String = ""
 var _sel: String = ""
@@ -42,17 +45,20 @@ var _cat_row: HBoxContainer
 var _cat_btns: Dictionary = {}
 var _counter: Label
 var _list: VBoxContainer
+var _list_box: VBoxContainer  # the list and what stands under it
 var _rows: Dictionary = {}  # id -> Button
 var _empty: Label
 var _detail: VBoxContainer
 var _detail_hide: Control  # [v6screens] what an empty selection hides (was _detail's third parent)
 var _d_eyebrow: Label
+var _name_row: Control
 var _d_name: Label
 var _d_desc: Label
 var _d_icon_box: CenterContainer
 var _d_icon_key: String = ""
 var _d_pic: TextureRect  # [g7] the picture of the selected thing
 var _d_table: GridContainer
+var _d_gain: PanelContainer
 var _d_line: HBoxContainer  # [v9d] now -> next
 var _d_line_sig: String = ""
 var _d_custom: Control
@@ -75,7 +81,7 @@ func _ready() -> void:
 	_cat_row.add_theme_constant_override("separation", 6)
 	_cat_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_cat_row)
-	_counter = HoloFrame.mono_label("", 13, Color(HoloFrame.EDGE, 0.7)) if modules else UITheme.label("", 14, UITheme.MUTED)
+	_counter = Inst.text("", 13, Inst.MUTED) if modules else UITheme.label("", 14, UITheme.MUTED)
 	_counter.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_counter.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # [v6screens] was clipped ("RECHERCHÉ…" at UI 1.5): it wraps
 	_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -98,10 +104,12 @@ func _ready() -> void:
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.custom_minimum_size = Vector2(0, 160 if modules else 300)
 	sc.follow_focus = true
-	(lp[1] as VBoxContainer).add_child(sc)
+	_list_box = lp[1]
+	_list_box.add_child(sc)
+	_slim_bar(sc)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 3)
+	_list.add_theme_constant_override("separation", 4)
 	sc.add_child(_list)
 	_empty = BenchKit.body(tr("Nothing here yet. Keep playing."), UITheme.MUTED, BenchKit.SMALL_SIZE)
 	(lp[1] as VBoxContainer).add_child(_empty)
@@ -118,6 +126,7 @@ func _ready() -> void:
 	dsc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	dsc.follow_focus = true
 	(dp[1] as VBoxContainer).add_child(dsc)
+	_slim_bar(dsc)
 	_detail = VBoxContainer.new()
 	_detail.add_theme_constant_override("separation", 8)
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -125,7 +134,6 @@ func _ready() -> void:
 	dsc.add_child(_detail)
 	_d_eyebrow = BenchKit.caps("", Inst.MUTED)
 	if modules:
-		_d_eyebrow.add_theme_font_override("font", HoloFrame.mono())
 		var er := HBoxContainer.new()
 		er.add_theme_constant_override("separation", 10)
 		_detail.add_child(er)
@@ -138,26 +146,23 @@ func _ready() -> void:
 	else:
 		_detail.add_child(_d_eyebrow)
 	var nr := HBoxContainer.new()
+	_name_row = nr
 	nr.add_theme_constant_override("separation", 12)
 	_detail.add_child(nr)
 	var nv := VBoxContainer.new()
 	nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nr.add_child(nv)
-	# [g7] The name stands on a plate like the list's selected row (hardware variant), so the
-	# detail reads as the same piece of kit.
-	_d_name = Inst.text("", 24, Inst.row_ink(true), Inst.strong())
+	# The name is plain text (a filled bar behind it read as a button). The holder stays: the Locker
+	# puts its previous / next arrows in it.
+	_d_name = Inst.text("", 26, Color.WHITE, Inst.strong())
 	_d_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_d_name.custom_minimum_size.x = 120
 	var plate := PanelContainer.new()
-	var psb: StyleBoxFlat = Inst.box(Inst.SHELL if Inst.b() else Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 0)
-	psb.content_margin_left = 10 if Inst.b() else 0
-	psb.content_margin_right = 10 if Inst.b() else 0
-	psb.content_margin_top = 3
-	psb.content_margin_bottom = 4
-	plate.add_theme_stylebox_override("panel", psb)
+	plate.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	plate.add_child(_d_name)
 	nv.add_child(plate)
 	_d_desc = BenchKit.body("", UITheme.MUTED, BenchKit.SMALL_SIZE + 1)
+	_d_desc.add_theme_constant_override("shadow_outline_size", 0)
 	nv.add_child(_d_desc)
 	_d_icon_box = CenterContainer.new()
 	_d_icon_box.custom_minimum_size = Vector2(56, 56) if modules else Vector2(72, 72)
@@ -172,13 +177,13 @@ func _ready() -> void:
 	_d_req.custom_minimum_size.x = 120
 	_detail.add_child(_d_req)
 	_detail.add_child(BenchKit.spacer(0, true))
-	_d_cost = BenchKit.CostRow.new(20, 18)
+	_d_cost = BenchKit.CostRow.new(26, 22)
 	_d_cost.alignment = BoxContainer.ALIGNMENT_CENTER
 	_detail.add_child(_d_cost)
 	_d_btn = BenchKit.big_button("")
 	if modules:  # [ui7] a little more compact inside the floating frame
-		_d_btn.custom_minimum_size.y = 44
-		_detail.add_theme_constant_override("separation", 5)
+		_d_btn.custom_minimum_size.y = 50
+		_detail.add_theme_constant_override("separation", 8)
 		_d_table.add_theme_constant_override("v_separation", 2)
 	_d_btn.pressed.connect(func() -> void: _do(_sel))
 	_d_btn.set_meta("primary_action", true)  # [v9d] tools/ui_audit.gd: never cut, scrolling or not
@@ -195,10 +200,28 @@ func _ready() -> void:
 	foot.add_child(_d_req)
 	foot.add_child(_d_btn)
 	_d_line = HBoxContainer.new()  # [v9d] ONE "now -> next" line with a picture
-	_d_line.add_theme_constant_override("separation", 8)
-	_detail.add_child(_d_line)
-	_detail.move_child(_d_line, _d_table.get_index())
+	_d_line.add_theme_constant_override("separation", 12)
+	_d_gain = PanelContainer.new()
+	_d_gain.add_theme_stylebox_override("panel", UITheme.row_box())
+	_d_gain.add_child(_d_line)
+	_detail.add_child(_d_gain)
+	_detail.move_child(_d_gain, _d_table.get_index())
 	refresh(true)
+
+
+## A quiet scroll bar in the panel's colours.
+static func _slim_bar(sc: ScrollContainer) -> void:
+	var bar := sc.get_v_scroll_bar()
+	bar.custom_minimum_size.x = 12
+	var track := Inst.box(Color(Inst.ICE, 0.07), Color.TRANSPARENT, 0, 0)
+	track.content_margin_left = 6  # what the rows make room for
+	track.content_margin_right = 6
+	track.expand_margin_left = -6  # the bar is 6 px wide, with a gap to the rows
+	bar.add_theme_stylebox_override("scroll", track)
+	for state: String in ["grabber", "grabber_highlight", "grabber_pressed"]:
+		var grip := Inst.box(Color(Inst.ICE, 0.35 if state == "grabber" else 0.65), Color.TRANSPARENT, 0, 0)
+		grip.expand_margin_left = -6
+		bar.add_theme_stylebox_override(state, grip)
 
 
 ## A dark panel with an orange hazard edge on top: [PanelContainer, VBoxContainer body].
@@ -272,8 +295,22 @@ func refresh(force: bool = false) -> void:
 		_rebuild_rows(rows)
 	for it: Dictionary in rows:
 		_style_row(_rows.get(str(it["id"])), it)
+	if bench:
+		_line_up_tags()
 	_empty.visible = rows.is_empty()
 	_show_detail(_find(_sel))
+
+
+## One width for every price in the list, so the levels beside them stand in one column.
+func _line_up_tags() -> void:
+	var w: float = TAG_W
+	for b: Button in _rows.values():
+		var parts: Array = b.get_meta("parts")
+		w = maxf(w, ceilf((parts[4] as Control).get_combined_minimum_size().x + 12.0))
+	for b: Button in _rows.values():
+		var tag: Control = (b.get_meta("parts") as Array)[3]
+		if tag.custom_minimum_size.x != w:
+			tag.custom_minimum_size.x = w
 
 
 func _find(id: String) -> Dictionary:
@@ -295,9 +332,10 @@ func _rebuild_cats(cats_here: Array[String]) -> void:
 		if not (cid in cats_here):
 			continue
 		var b := Button.new()
-		b.text = tr(str(c[1])).to_upper()
-		b.custom_minimum_size = Vector2(0, 32)
-		b.add_theme_font_size_override("font_size", 14)
+		b.text = tr(str(c[1]))
+		b.custom_minimum_size = Vector2(0, 38)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 16)
 		b.focus_mode = Control.FOCUS_NONE  # LB / RB style: the list keeps the focus
 		var on: bool = cid == _cat
 		Inst.tab(b, on)
@@ -398,24 +436,25 @@ func _rebuild_rows(rows: Array) -> void:
 		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(hb)
 		var icon_box := CenterContainer.new()
-		icon_box.custom_minimum_size = Vector2(24, 24)
+		icon_box.custom_minimum_size = Vector2(ICON_PX + 4.0, ICON_PX)
 		icon_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hb.add_child(icon_box)
-		var nm: Label = UITheme.label("", 19, UITheme.CREAM)  # [v3clear] 17 -> 19
-		nm.add_theme_constant_override("outline_size", 0)
-		nm.add_theme_constant_override("shadow_outline_size", 0)
-		nm.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
-		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var nm: Label = Inst.text("", NAME_PX, UITheme.CREAM, UITheme.face("medium"))
 		nm.clip_text = true
 		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		nm.resized.connect(_fit_name.bind(nm))  # [v6screens] long names step the font down before they cut
-		hb.add_child(nm)
+		var words := VBoxContainer.new()
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		words.alignment = BoxContainer.ALIGNMENT_CENTER
+		words.add_theme_constant_override("separation", -2)
+		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hb.add_child(words)
+		words.add_child(nm)
 		var pips := BenchKit.Pips.new(3, false, TAG_OK)
 		pips.pip = 7.0
 		hb.add_child(pips)
 		var tag := PanelContainer.new()
-		tag.custom_minimum_size = Vector2(78, 0)
+		tag.custom_minimum_size = Vector2(TAG_W, 32)
 		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		tag.mouse_filter = Control.MOUSE_FILTER_STOP  # [v1guide] the price square is the buy button
 		tag.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -475,9 +514,16 @@ static func _icon(kind: String, set_: String, px: float, col: Color) -> Control:
 			pic.texture = ItemPicture.texture(kind)
 			pic.custom_minimum_size = Vector2(px, px)
 			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED  # the picture's empty sides are cut
 			pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			if col == Inst.DIM:  # locked
+				pic.modulate = Color(0.6, 0.6, 0.6)
 			return pic
+		"step":
+			var sg := _StepGlyph.new(kind)
+			sg.col = col
+			sg.custom_minimum_size = Vector2(px, px)
+			return sg
 		"ui":
 			return UIIcon.new(kind, px, col)
 		"research":
@@ -498,6 +544,15 @@ class _HazardEdge extends Control:
 
 	func _draw() -> void:
 		draw_rect(Rect2(0, 0, size.x, 1.0), Inst.LINE)  # [g7] a hairline (it was a hazard strip)
+
+
+## A picture from the goal card (ui/step_icons.gd), in the same ring as the other icons.
+class _StepGlyph extends BenchKit.Glyph:
+	func _draw() -> void:
+		var r: float = minf(size.x, size.y) * 0.5
+		draw_circle(size * 0.5, r, Color(col, 0.08))
+		draw_arc(size * 0.5, r - 1.0, 0.0, TAU, 40, Color(col, 0.35), 1.2, true)
+		StepIcons.draw(self, kind, size * 0.5, r * 0.62, col, w)
 
 
 class _ResearchGlyph extends Control:
@@ -530,27 +585,27 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		for c: Node in icon_box.get_children():
 			icon_box.remove_child(c)
 			c.queue_free()
-		if not locked:
-			var ic: Control = _icon(str(it.get("icon", "cube")), str(it.get("icon_set", "hud")), 22.0, ObjectiveCard.ICE if factory and not on else Inst.row_ink(on))
-			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			icon_box.add_child(ic)
+		# A locked row keeps its own icon, dimmed, so every name starts on the same line.
+		var ic: Control = _icon(str(it.get("icon", "cube")), str(it.get("icon_set", "hud")), ICON_PX + (4.0 if it.get("icon_set", "") == "picture" else 0.0), Inst.DIM if locked else (ObjectiveCard.ICE if factory and not on else Inst.row_ink(on)))
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon_box.add_child(ic)
 	# [v3clear] Locked rows keep their name (the detail says what unlocks them); the goal's row is cyan;
 	# rows you can't pay yet are dimmer than the ones you can.
 	var goal: bool = str(it["id"]) == _goal and not locked and st != "done"
 	nm.text = ("▸ " if goal else "") + str(it.get("name", ""))
 	_fit_name(nm)  # [v6screens]
-	nm.add_theme_color_override("font_color", Inst.row_ink(true) if on else (Inst.DIM if locked else (UITheme.CREAM if st == "ready" or goal or (factory and st == "busy" and it.has("custom")) else Inst.MUTED)))
+	nm.add_theme_color_override("font_color", Inst.row_ink(true) if on else (Color(Inst.MUTED, 0.85) if locked else (UITheme.CREAM if st == "ready" or goal or (factory and st == "busy" and it.has("custom")) else Inst.MUTED)))
 	var mx: int = int(it.get("max", 0))
-	pips.visible = mx > 0 and not locked  # [g7] every upgrade row shows its level the same way (it was dots, on short ladders only)
+	pips.visible = mx > (1 if bench else 0) and not locked  # [g7] every upgrade row shows its level the same way (it was dots, on short ladders only)
 	if not pips.meter:
 		pips.meter = true
 		pips.custom_minimum_size.x = 0.0  # set_counts sizes it again
 	if pips.visible:
-		pips.col = Inst.row_ink(on) if on else Inst.MUTED
+		pips.col = Inst.row_ink(on)
 		pips.set_counts(int(it.get("lv", 0)), mx)
 		pips.queue_redraw()
 	# Price tag: orange when you can pay, dim red when short, grey LOCKED / DONE.
-	var tsig: String = "%s|%s|%s|%s|%d" % [st, JSON.stringify(it.get("price", {})), str(on), str(it.get("requires", "")) if locked else "", int(b.size.x / 16.0) if locked else 0]  # a locked row's reason depends on the row's width
+	var tsig: String = "%s|%s|%s|%s|%d" % [st, JSON.stringify(it.get("price", {})), str(on), lock_text(it) if locked else "", int(b.size.x / 16.0) if locked else 0]  # a locked row's reason depends on the row's width
 	tsig += "|" + str(it.get("tag", ""))  # WORN can change while the price stays the same
 	if str(tag.get_meta("sig", "")) != tsig:
 		tag.set_meta("sig", tsig)
@@ -564,23 +619,16 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		match st:
 			"locked":
 				# [g7] The row itself says what unlocks it (it said LOCKED and nothing else).
-				tl.add_child(_icon("lock", "hud", 14.0, fg))
-				var why: String = str(it.get("requires", ""))
-				if why != "":
-					var wl: Label = _tag_label(why, fg)
-					# The reason shows whole or not at all (never cut, never squeezing the name): on a
-					# narrow list or in a long language the lock alone stays, and the detail pane has
-					# the sentence.
-					var f: Font = wl.get_theme_font("font")
-					var want: float = f.get_string_size(why, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 6.0
-					var name_w: float = nm.get_theme_font("font").get_string_size(str(it.get("name", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_PX).x
-					var room: float = (b.size.x if b.size.x > 1.0 else _list.size.x) - name_w - 165.0
-					if want <= room:
-						wl.custom_minimum_size.x = want
-						tl.add_child(wl)
-					else:
-						wl.free()
-						sub_text = why  # too long for the tag: a small line under the name instead
+				# A lock in the price's place; the reason goes under the name, so the tags line up. A
+				# short count (the Locker's "3 / 10") fits beside the lock.
+				tl.add_child(_LockMark.new())
+				var why: String = lock_text(it)
+				var wl: Label = _tag_label(why, Inst.MUTED)
+				if why != "" and wl.get_theme_font("font").get_string_size(why, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x <= TAG_W - 36.0:
+					tl.add_child(wl)
+				else:
+					wl.free()
+					sub_text = why
 			"done":
 				tl.add_child(_tag_label(tr("DONE"), fg))
 			"busy":
@@ -597,7 +645,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 					if v <= 0.0 or shown >= 2:
 						continue
 					shown += 1
-					var ic := CurrencyIcon.new(cid, 14.0)
+					var ic := CurrencyIcon.new(cid, 17.0)
 					tl.add_child(ic)
 					tl.add_child(_tag_label(Settings.fmt(BigNum.from_float(Currencies.price_units(v))), fg))
 				if shown == 0 and not price.has("_"):
@@ -617,43 +665,42 @@ func _style_row(b: Button, it: Dictionary) -> void:
 		tag.tooltip_text = tip
 
 
-## [g7] A locked row's reason when it is a sentence ("Comes when two bases are awake."): a small
-## line under the name, shown only if it fits the row whole (else the detail pane has it).
+## A locked row's reason: a small line under the name, shown only if it fits the row whole (else the
+## detail pane has it).
 func _set_sub(b: Button, text: String) -> void:
 	var sub: Label = b.get_meta("sub") as Label if b.has_meta("sub") else null
-	var hb: Control = b.get_child(0) as Control
-	var room: float = (b.size.x if b.size.x > 1.0 else _list.size.x) - 44.0 - 70.0
-	var fits: bool = text != "" and ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x * 1.08 <= room
-	if not fits:
+	var room: float = (b.size.x if b.size.x > 1.0 else _list.size.x) - ICON_PX - TAG_W - 52.0
+	if text == "" or UITheme.font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x > room:
 		if sub:
 			sub.visible = false
-		if hb:
-			hb.offset_bottom = 0
 		return
 	if sub == null:
-		sub = Inst.text("", 12, Inst.DIM)
+		sub = Inst.text("", 13, Inst.MUTED)
 		sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		sub.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-		sub.offset_left = 44
-		sub.offset_top = -19
-		sub.offset_bottom = -3
-		sub.set_meta("ui_audit_overlap_ok", true)
-		b.add_child(sub)
+		((b.get_meta("parts") as Array)[1] as Label).get_parent().add_child(sub)
 		b.set_meta("sub", sub)
 	sub.text = text
 	sub.visible = true
-	if hb:
-		hb.offset_bottom = -13  # the name sits in the upper part of the row
+
+
+## A padlock where the price would be.
+class _LockMark extends Control:
+	func _init() -> void:
+		custom_minimum_size = Vector2(18, 20)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		HoloFrame.draw_lock(self, size * 0.5)
+
+
+## What opens a locked row, readable on its own.
+static func lock_text(it: Dictionary) -> String:
+	var req := str(it.get("requires", ""))
+	return TranslationServer.translate("Needs research: %s") % req if it.get("requires_research", false) else req
 
 
 func _tag_label(t: String, col: Color) -> Label:
-	var l: Label = UITheme.label(t, 14, col)
-	l.add_theme_constant_override("outline_size", 0)
-	l.add_theme_constant_override("shadow_outline_size", 0)
-	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
-	if modules:
-		l.add_theme_font_override("font", HoloFrame.mono())
-	return l
+	return Inst.text(t, 15, col, UITheme.face("semibold"))
 
 
 func _select(id: String) -> void:
@@ -714,14 +761,14 @@ func _do(id: String) -> void:
 	_flash_row(id)  # [v3clear] the bought row lights up (the HUD is hidden behind the bench)
 
 
-## [v3clear] A short bright pulse on a row and the detail's name: "that worked".
+## [v3clear] A short soft light on a row and the detail's name: "that worked".
 func _flash_row(id: String) -> void:
 	var b: Control = _rows.get(id) as Control
 	for c: Control in [b, _d_name]:
 		if c == null or not c.is_inside_tree():
 			continue
-		c.modulate = Color(1.8, 1.7, 1.2)
-		c.create_tween().set_ignore_time_scale(true).tween_property(c, "modulate", Color.WHITE, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		c.modulate = Color(1.3, 1.3, 1.2)
+		c.create_tween().set_ignore_time_scale(true).tween_property(c, "modulate", Color.WHITE, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 ## [g7] The picture takes exactly what the pane has left once the name, the sentence, the stat
@@ -739,7 +786,7 @@ func _fit_picture() -> void:
 	if _d_pic != null:
 		_d_pic.visible = false
 		_d_pic.custom_minimum_size.y = 0.0
-	_d_icon_box.visible = true
+	_d_icon_box.visible = not _tight()  # the row beside it shows the same icon
 	if _d_pic == null or _d_pic_want == null:
 		return
 	var rest: float = _detail.get_combined_minimum_size().y  # everything but the picture, icon shown
@@ -751,6 +798,11 @@ func _fit_picture() -> void:
 	_d_pic.modulate = Color(0.55, 0.55, 0.55) if _d_pic_locked else Color.WHITE
 	_d_pic.custom_minimum_size = Vector2(0, minf(room, 260.0))
 	_d_pic.visible = true
+
+
+## A short screen (interface scale 1.5 at 720p).
+func _tight() -> bool:
+	return bench and size.y > 1.0 and size.y < 400.0
 
 
 ## True when the detail pane shows everything without scrolling (tools/ui_audit_run.gd: with a
@@ -770,10 +822,12 @@ static func _space_row(row: HBoxContainer) -> void:
 		row.add_theme_constant_override("separation", gap)
 
 
-## [v6screens] A row name that does not fit its width steps down from 19 px to 14 px before the
+## [v6screens] A row name that does not fit its width steps down from 18 px to 13 px before the
 ## ellipsis cuts it (long names in German, French and Portuguese on a narrow screen).
-const NAME_PX: int = 19
-const NAME_MIN_PX: int = 14
+const ICON_PX: float = 34.0
+const TAG_W: float = 92.0
+const NAME_PX: int = 18
+const NAME_MIN_PX: int = 13
 
 
 static func _fit_name(nm: Label) -> void:
@@ -793,7 +847,9 @@ func _show_detail(it: Dictionary) -> void:
 	# The selected paid project already has a timer or queue number.
 	# Give refunds and dependent projects priority over the lab totals.
 	var preview := it.has("refund_tip")
-	_counter.visible = not (modules and preview)
+	_counter.visible = _counter.text != "" and not (modules and preview)
+	if bench:
+		_place_counter(not it.has("counter"))
 	_d_eyebrow.visible = not preview
 	if preview and _refund_id != it.id:
 		(_detail.get_parent() as ScrollContainer).scroll_vertical = 0
@@ -809,7 +865,7 @@ func _show_detail(it: Dictionary) -> void:
 			cat_name = tr(str(c[1]))
 	_d_eyebrow.text = cat_name.to_upper()
 	_d_name.text = str(it.get("name", ""))  # [v3clear] locked items keep their name
-	_d_desc.text = "" if locked else str(it.get("desc", ""))
+	_d_desc.text = "" if locked and not bench else str(it.get("desc", ""))
 	_d_desc.visible = _d_desc.text != ""
 	_d_desc.add_theme_color_override("font_color", it.get("desc_color", UITheme.MUTED))
 	var ikey: String = "%s|%s|%s" % [it.get("icon", ""), it.get("icon_set", "hud"), str(locked)]
@@ -828,7 +884,7 @@ func _show_detail(it: Dictionary) -> void:
 		_d_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_d_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_detail.add_child(_d_pic)
-		_detail.move_child(_d_pic, 0)
+		_detail.move_child(_d_pic, _name_row.get_index() + 1)
 	_d_pic_want = pic
 	_d_pic_locked = locked
 	_fit_picture.call_deferred()  # after the rest of the pane is filled in below
@@ -862,10 +918,20 @@ func _show_detail(it: Dictionary) -> void:
 		(_d_custom as FabricatorPanel).refresh(_rows.get(_sel))
 	var rows_in: Array = it.get("table", [])
 	var squeezed: Array = squeeze_table(rows_in)  # [v9d] level to the eyebrow, cost to the chips, now/next to one line
-	if str(squeezed[0]) != "":
-		_d_eyebrow.text = "%s   %s" % [cat_name.to_upper(), str(squeezed[0])]
-	_set_line(str(squeezed[1]), str(squeezed[2]), "lock" if locked else str(it.get("icon", "cube")), str(it.get("icon_set", "hud")))
-	_d_line.visible = not locked and (str(squeezed[1]) != "" or str(squeezed[2]) != "")
+	var level: String = str(squeezed[0])
+	if level != "" and not (bench and level.ends_with("/ 1")):  # one purchase has no levels to count
+		if level.left(1).is_valid_int():  # "3 / 25" alone does not say what it counts
+			level = tr("Level").to_upper() + " " + level
+		_d_eyebrow.text = "%s  ·  %s" % [cat_name.to_upper(), level]
+	if it.has("gain") and str(squeezed[1]) != "":
+		squeezed[1] = it.gain[0]
+		squeezed[2] = it.gain[1] if str(squeezed[2]) != "" else ""
+	var opens_at: String = lock_text(it) if locked and bench else ""
+	if opens_at != "":
+		_set_line(opens_at, "", tr("Locked"))
+	else:
+		_set_line(str(squeezed[1]), str(squeezed[2]))
+	_d_gain.visible = opens_at != "" or not locked and (str(squeezed[1]) != "" or str(squeezed[2]) != "")
 	it = it.duplicate()
 	it["table"] = squeezed[3]
 	var tsig: String = JSON.stringify(it.get("table", []))
@@ -877,10 +943,8 @@ func _show_detail(it: Dictionary) -> void:
 		for row: Variant in it.get("table", []):
 			if not (row is Array) or (row as Array).size() < 2:
 				continue
-			var k: Label = UITheme.label(str(row[0]).to_upper(), 13, UITheme.MUTED)
+			var k: Label = UITheme.label(str(row[0]), 15, UITheme.MUTED)
 			k.add_theme_constant_override("outline_size", 0)
-			if modules:
-				k.add_theme_font_override("font", HoloFrame.mono())
 			_d_table.add_child(k)
 			var is_cost: bool = row.size() == 4 and row[3] == "cost"
 			if (is_cost or row.size() == 3) and row[2] is Dictionary:
@@ -908,15 +972,15 @@ func _show_detail(it: Dictionary) -> void:
 	_d_table.visible = _d_table.get_child_count() > 0 and not locked
 	var req: String = str(it.get("requires", ""))
 	if locked:
-		_d_req.text = (tr("LOCKED.  To unlock: %s") % req) if req != "" else tr("Locked. Keep playing to unlock it.")  # [v3clear]
-		_d_req.add_theme_color_override("font_color", Inst.MUTED)
+		_d_req.text = "" if bench and req != "" else (tr("To unlock: %s") % req) if req != "" else tr("Locked. Keep playing to unlock it.")  # [v3clear]
+		_d_req.add_theme_color_override("font_color", Inst.CREAM)
 	elif st == "done" and it.id == Pace.UP_LIFT and _goal == Pace.UP_SCOOP_SIZE:
 		# The bridge approach shares one spoken cue across both tools. Keep
 		# Lift selected and explain the next highlighted row without a new popup.
 		_d_req.text = tr("Scoop Size II grabs up to three pieces at once.")
 		_d_req.add_theme_color_override("font_color", GOAL)
 	elif req != "":
-		_d_req.text = tr("REQUIRES   %s") % req
+		_d_req.text = req if bench else tr("REQUIRES   %s") % req
 		_d_req.add_theme_color_override("font_color", Inst.MUTED if st == "short" else UITheme.MUTED)
 	elif it.get("read_only", false):
 		_d_req.text = str(it.get("note", ""))
@@ -930,6 +994,8 @@ func _show_detail(it: Dictionary) -> void:
 		_d_req.text = str(it.get("ready_note", tr("You can buy this now."))) if st == "ready" else (need_text(it.get("price", {})) if st == "short" else "")  # [v3clear] [v9d] the one blocking need
 		_d_req.add_theme_color_override("font_color", BenchKit.OK if st == "ready" else Inst.MUTED)
 	_d_req.visible = _d_req.text != ""
+	if _tight() and st == "ready" and _d_req.text == tr("You can buy this now."):
+		_d_req.visible = false  # the amber button says it too; the room goes to what the thing gives
 	var action: String = str(it.get("action", ""))
 	_d_btn.visible = action != "" and not locked
 	_d_btn.text = action
@@ -1011,27 +1077,46 @@ static func squeeze_table(rows: Array) -> Array:
 	return [level, now, next, rest]
 
 
-func _set_line(now: String, next: String, icon: String, icon_set: String) -> void:
-	var sig: String = "%s|%s|%s" % [now, next, icon]
+## "Now 12 -> After buying 17": each number under its own small heading.
+func _set_line(now: String, next: String, heading: String = tr("Now")) -> void:
+	var sig: String = "%s|%s|%s" % [now, next, heading]
 	if sig == _d_line_sig:
 		return
 	_d_line_sig = sig
 	for c: Node in _d_line.get_children():
 		_d_line.remove_child(c)
 		c.queue_free()
-	_d_line.add_child(_icon(icon, icon_set, 28.0, BenchKit.HOLO))
+	var px: int = 21 if maxi(now.length(), next.length()) <= 14 else 16
 	if now != "":
-		var a: Label = UITheme.label(now, 16, UITheme.MUTED)
-		a.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_d_line.add_child(a)
+		_d_line.add_child(_side(heading, now, px, UITheme.CREAM))
 	if now != "" and next != "":
-		_d_line.add_child(UITheme.label("→", 18, BenchKit.HOLO))
+		var arrow := Inst.text("→", 22, Inst.ICE)
+		arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_d_line.add_child(arrow)
 	if next != "":
-		var b: Label = UITheme.label(next, 17, BenchKit.OK)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_d_line.add_child(b)
+		_d_line.add_child(_side(tr("After buying"), next, px, UITheme.GREEN))
+
+
+static func _side(heading: String, value: String, px: int, col: Color) -> Control:
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override("separation", 0)
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.add_child(Inst.text(heading, 13, Inst.MUTED))
+	var v: Label = Inst.text(value, px, col, UITheme.face("semibold"))
+	v.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	side.add_child(v)
+	return side
+
+
+## A row's own counter (the Fabricator's) stands over its name; the base's totals under the list.
+func _place_counter(under_list: bool) -> void:
+	var home: Node = _list_box if under_list else _detail
+	if _counter.get_parent() == home:
+		return
+	_counter.get_parent().remove_child(_counter)
+	home.add_child(_counter)
+	if not under_list:
+		home.move_child(_counter, 1)
 
 
 ## The first shortage, with its counted unit. The chips show the rest.

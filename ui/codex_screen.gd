@@ -8,7 +8,8 @@ extends CanvasLayer
 ##   Collection   keepsakes, trinkets and Museum progress
 ##   Artists      music and credits
 ##   Said lately  the last lines anybody spoke (ui/said_lately.gd)
-## Slate glass panel, amber accent; tabs switch with Q/E or the shoulder buttons; tweens in/out.
+## What is found stands in front, with its name; what is still out there is one small dim shape each,
+## which gives its hint. The chosen one is cyan and shows on the right.
 
 signal closed
 
@@ -25,12 +26,11 @@ const TABS: Array[Dictionary] = [
 	{"id": "said", "name": "Said lately"},
 ]
 # l10n:end
-const COLLECT_COLOR := Color(0.55, 0.95, 0.85)
-const CURIO_COLOR := Color(1.0, 0.62, 0.78)
-const CAT_COLORS: Dictionary = {
-	"junk": Color(1.0, 0.7, 0.26), "plants": Color(0.56, 0.86, 0.54), "robots": Color(0.4, 0.72, 1.0),
-	"shards": Color(0.5, 0.85, 1.0), "landmarks": Color(0.83, 0.61, 1.0),
-}
+## The widest and tallest the book gets: on a large or ultra-wide screen it stays in the middle.
+const MAX_SIZE := Vector2(1160, 780)
+const COLLECT_COLOR := Color(0.42, 0.76, 0.84)  # the drawn things: a calmer cyan than the lines
+const CHIP: float = 40.0
+const STAMP: float = 76.0
 
 var is_open: bool = false
 var _hidden_hud: Array[CanvasLayer] = []
@@ -44,7 +44,7 @@ var _close_btn: Button
 var _summary: Label
 var _tween: Tween
 # Curiosities tab detail pane.
-var _c_icon: Label
+var _c_pic: Control
 var _c_where: Label
 var _c_name: Label
 var _c_text: Label
@@ -57,6 +57,7 @@ var _d_cat: Label
 var _d_name: Label
 var _d_desc: Label
 var _d_watch: Button
+var _chosen: Button
 
 
 func _ready() -> void:
@@ -86,8 +87,7 @@ func _ready() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 12)
 	vb.add_child(header)
-	header.add_child(ResearchIcons.IconView.new("book", 32, Inst.CREAM))
-	header.add_child(Inst.text(tr("CODEX"), 24, Inst.CREAM, Inst.stencil()))  # [g7] a name, not an action: cream
+	header.add_child(Inst.header(tr("CODEX")))
 	_summary = UITheme.label("", 14, UITheme.MUTED)
 	_summary.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_summary.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # [vqa] wraps in long languages
@@ -97,27 +97,10 @@ func _ready() -> void:
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(sp)
-	# [intro2] Rewatch the opening cinematic (owner playtest #2).
-	var story := Button.new()
-	story.text = tr("Watch the opening again")  # [v11film] the same words as the pause menu's entry
-	story.custom_minimum_size = Vector2(120, 44)  # [v6screens] was 170; wraps in long languages
-	story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	story.focus_mode = Control.FOCUS_ALL
-	story.pressed.connect(func() -> void:
-		close_screen()
-		var w: Node = get_tree().current_scene
-		var intro: Variant = w.get("intro") if w else null
-		if intro is Intro:
-			if (intro as Intro).can_replay():
-				get_tree().create_timer(0.25).timeout.connect((intro as Intro).replay)
-			else:  # [v11film] the film is shot round the pod: its ground has to be loaded
-				Subtitles.say(tr("Go back to your pod to watch it.")))
-	header.add_child(story)
-	_story_btn = story
 	var close := Button.new()
 	_close_btn = close
 	Settings.bind_text(close, _close_text)  # [deck]
-	close.custom_minimum_size = Vector2(140, 44)
+	close.custom_minimum_size = Vector2(120, 40)
 	close.focus_mode = Control.FOCUS_NONE
 	close.pressed.connect(close_screen)
 	header.add_child(close)
@@ -130,11 +113,14 @@ func _ready() -> void:
 		b.custom_minimum_size = Vector2(72, 42)  # [vqa] was 150: five tabs + the prompt overflowed the Deck at 110%; [ui4] 100: six tabs at 125%
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # [v6screens] two lines on a narrow screen instead of "Achieve..."
-		b.focus_mode = Control.FOCUS_NONE
+		b.focus_mode = Control.FOCUS_ALL  # the arrow keys reach the tabs too
 		b.pressed.connect(_set_tab.bind(str(t["id"])))
 		tabs.add_child(b)
 		_tab_buttons[str(t["id"])] = b
-	tabs.add_child(PromptLabel.new("  {ui_tab_prev}{ui_tab_next}", 13))  # [deck] [ui4] glyphs only (fits 125%)
+	_bumpers = PromptLabel.new("{pad:ui_tab_prev}{pad:ui_tab_next}", 13)  # a keyboard player uses the mouse or the arrows
+	tabs.add_child(_bumpers)
+	Settings.input_device_changed.connect(_on_device)
+	_on_device(Settings.last_input_pad)
 	_body = MarginContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_body)
@@ -143,23 +129,32 @@ func _ready() -> void:
 	_fit_header.call_deferred()
 
 
-var _story_btn: Button
 var _margins: MarginContainer
+var _bumpers: PromptLabel
 
 
-## [v6screens] A short or narrow screen (UI scale 1.5) keeps every px. Juno's tabs stay clear on top.
+func _on_device(pad: bool) -> void:
+	_bumpers.visible = pad
+
+
+## The book has a sensible size and stays in the middle. A short or narrow screen (UI scale 1.5) keeps every px. Juno's tabs stay clear on top.
 func _fit_margins() -> void:
-	var m: int = 40 if _root.size.y >= 600.0 and _root.size.x >= 1000.0 else 10
-	for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-		_margins.add_theme_constant_override(side, m)
+	var m: float = 40.0 if _root.size.y >= 600.0 and _root.size.x >= 1000.0 else 10.0
+	var side: float = maxf(m, (_root.size.x - MAX_SIZE.x) * 0.5)
+	var top: float = maxf(m, (_root.size.y - MAX_SIZE.y) * 0.5)
+	var bottom: float = top
 	if JunoHub.inset > 0.0:
-		_margins.add_theme_constant_override("margin_top", int(JunoHub.inset))
+		top = JunoHub.inset
+		bottom = maxf(m, _root.size.y - top - MAX_SIZE.y)
+	for k: String in ["margin_left", "margin_right"]:
+		_margins.add_theme_constant_override(k, int(side))
+	_margins.add_theme_constant_override("margin_top", int(top))
+	_margins.add_theme_constant_override("margin_bottom", int(bottom))
 
 
 ## [g7] At the largest interface scale the six equal tabs were 86 px each and "Achievements" broke
-## inside the word ("Achieveme / nts"); the film button stood three lines tall. Each tab now gets
-## the width its own word needs, at the largest type size at which the row fits (wrapping stays
-## only as the last resort), and the film button gets its one line whenever the header has room.
+## inside the word ("Achieveme / nts"). Each tab now gets the width its own word needs, at the
+## largest type size at which the row fits (wrapping stays only as the last resort).
 func _fit_header() -> void:
 	if _panel == null or _tab_buttons.is_empty():
 		return
@@ -180,12 +175,6 @@ func _fit_header() -> void:
 			b.autowrap_mode = TextServer.AUTOWRAP_OFF if done else TextServer.AUTOWRAP_WORD_SMART
 			b.custom_minimum_size.x = font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 22.0 if done else 72.0
 		break
-	if _story_btn:
-		var fs2: int = _story_btn.get_theme_font_size("font_size")
-		var want: float = font.get_string_size(_story_btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x + 26.0
-		var fits: bool = want <= _panel.size.x - 40.0 - 640.0  # the icon, CODEX, the count on one line, Close
-		_story_btn.autowrap_mode = TextServer.AUTOWRAP_OFF if fits else TextServer.AUTOWRAP_WORD_SMART
-		_story_btn.custom_minimum_size.x = want if fits else 120.0
 
 
 ## The exhibit the Collection opens at next: the plaque Lumi reads in the Museum (systems/museum.gd).
@@ -283,8 +272,9 @@ func _build_tab() -> void:
 	for id: String in _tab_buttons:
 		var b: Button = _tab_buttons[id]
 		var on: bool = id == _tab
-		b.add_theme_stylebox_override("normal", UITheme.box(Color(0.2, 0.15, 0.07, 0.9) if on else UITheme.TEAL, UITheme.GOLD if on else UITheme.RUST, 1, 6, 8))
-		b.add_theme_color_override("font_color", UITheme.GOLD if on else UITheme.CREAM)
+		Inst.tab(b, on)
+	_fit_header()
+	_chosen = null
 	# [ui5] One counter, for the tab you're on (four on one line wrapped and restated the tabs).
 	match _tab:
 		"curiosities":
@@ -296,6 +286,8 @@ func _build_tab() -> void:
 		"codex":
 			var entries := _entry_counts()
 			_summary.text = tr("%d / %d entries") % [entries.x, entries.y]
+		"artists":
+			_summary.text = tr("%d / %d known") % [Tunes.known_artists().size(), Tunes.listed_artists().size()]
 		_:
 			_summary.text = ""
 	var first: Control = null
@@ -311,10 +303,10 @@ func _build_tab() -> void:
 		"collection":
 			first = _build_collection()
 		"artists":
-			first = CodexArtists.build(_body)  # [tunes]
+			first = CodexArtists.build(self, _body)  # [tunes]
 		"said":
 			first = SaidLately.build(_body)
-	_focus_first = first if first else _story_btn  # an empty page has nothing to stand on
+	_focus_first = first if first else _tab_buttons[_tab]  # an empty page has nothing to stand on
 	_focus_tab.call_deferred()
 
 
@@ -324,6 +316,24 @@ var _focus_first: Control
 func _focus_tab() -> void:
 	if is_open and is_instance_valid(_focus_first) and _focus_first.is_visible_in_tree():
 		_focus_first.grab_focus()
+		_show_focus()
+
+
+## Focus taken before the page is laid out scrolled it to a wrong place: show the top, or as far
+## down as the chosen thing needs.
+func _show_focus() -> void:
+	for i: int in 2:
+		await get_tree().process_frame
+	if not is_open or not is_instance_valid(_focus_first) or not _focus_first.has_focus():
+		return
+	var n: Node = _focus_first.get_parent()
+	while n != null and not n is ScrollContainer:
+		n = n.get_parent()
+	if n:
+		(n as ScrollContainer).scroll_vertical = 0
+		await get_tree().process_frame
+		if is_instance_valid(n) and is_instance_valid(_focus_first):
+			(n as ScrollContainer).ensure_control_visible(_focus_first)
 
 
 func _scroll() -> ScrollContainer:
@@ -361,77 +371,237 @@ static func _fit_tiles(flow: HFlowContainer, base: float) -> void:
 	place.call()
 
 
-static func _glass(radius: int = 12, pad: int = 12) -> StyleBoxFlat:
-	return UITheme.box(Color(0.04, 0.045, 0.055, 0.85), Color(1, 1, 1, 0.07), 1, radius, pad)
+# --- Parts the pages share ------------------------------------------------------------
+
+## A page with a list on the left and the chosen thing on the right: returns [list, detail].
+func _two_panes() -> Array:
+	return split(_body)
+
+
+static func split(body: Control, ratio: float = 1.6) -> Array:
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 12)
+	body.add_child(hb)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.size_flags_stretch_ratio = ratio
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.follow_focus = true
+	hb.add_child(sc)
+	var mc := MarginContainer.new()  # room for the focus line at the edges, and clear of the scroll bar
+	mc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side: String in ["margin_left", "margin_top", "margin_bottom"]:
+		mc.add_theme_constant_override(side, 4)
+	mc.add_theme_constant_override("margin_right", 12)
+	sc.add_child(mc)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 8)
+	mc.add_child(list)
+	var det := PanelContainer.new()
+	var glass: StyleBoxFlat = UITheme.row_box()
+	glass.set_content_margin_all(20)
+	det.add_theme_stylebox_override("panel", glass)
+	det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hb.add_child(det)
+	var dsc := ScrollContainer.new()  # [v6screens] scrolls on a short screen (tools/ui_audit.gd)
+	dsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	dsc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	det.add_child(dsc)
+	var dv := VBoxContainer.new()
+	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dv.add_theme_constant_override("separation", 8)
+	dsc.add_child(dv)
+	return [list, dv]
+
+
+## The line over a page with things still to find.
+static func guide(list: Control) -> void:
+	var l := UITheme.label(TranslationServer.translate("Each dim shape is something still out there. Choose one for a hint."), 14, UITheme.MUTED)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	list.add_child(l)
+
+
+## A section's name and count; green once it is complete.
+static func section(list: Control, name_: String, got: int, all: int, icon: String = "") -> void:
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	list.add_child(head)
+	if icon != "":
+		head.add_child(ResearchIcons.IconView.new(icon, 22, UITheme.ICE, false))
+	head.add_child(UITheme.label(name_.to_upper(), 14, UITheme.CREAM))
+	head.add_child(UITheme.label("%d / %d" % [got, all], 14, UITheme.GREEN if got >= all and all > 0 else UITheme.MUTED))
+
+
+static func flow_in(list: Control) -> HFlowContainer:
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 8)
+	flow.add_theme_constant_override("v_separation", 8)
+	list.add_child(flow)
+	return flow
+
+
+## The found and the missing things of a section: two flows under each other (an empty one goes away).
+static func shelves(list: Control) -> Array:
+	return [flow_in(list), flow_in(list)]
+
+
+static func shelves_done(rows: Array, base: float) -> void:
+	for flow: HFlowContainer in rows:
+		flow.visible = flow.get_child_count() > 0
+	if (rows[0] as Control).visible:
+		_fit_tiles(rows[0], base)
+	# The arrow keys walk the small ones one after the other, whatever stands above them.
+	var small: Array[Node] = (rows[1] as Control).get_children()
+	for i: int in small.size() - 1:
+		(small[i] as Control).focus_neighbor_right = small[i].get_path_to(small[i + 1])
+		(small[i + 1] as Control).focus_neighbor_left = small[i + 1].get_path_to(small[i])
+
+
+## A thing that is found: its name on glass.
+static func tile(text: String, got: bool = true) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(150, 40)
+	b.text = text
+	b.clip_text = true
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_size_override("font_size", 15)
+	b.set_meta("got", got)
+	if not got:
+		b.add_theme_color_override("font_color", UITheme.MUTED)
+	dress(b, false)
+	UITheme.juice(b)
+	return b
+
+
+## A small square with a picture: a thing still to find (dim), or a stamp of the collection.
+static func chip(pic: Control, got: bool = false, px: float = CHIP) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(px, px)
+	b.set_meta("got", got)
+	var mid := CenterContainer.new()
+	mid.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mid.add_child(pic)
+	b.add_child(mid)
+	dress(b, false)
+	UITheme.juice(b)
+	return b
+
+
+static func missing_icon(kind: String) -> Control:
+	return ResearchIcons.IconView.new(kind, 24, Color(UITheme.MUTED, 0.6), false)
+
+
+## The glass of a tile: chosen (cyan), found, or still missing.
+static func dress(b: Button, on: bool) -> void:
+	var got: bool = bool(b.get_meta("got", false))
+	var bg: Color = UITheme.CHOSEN if on else (Color(UITheme.TEAL, 0.9) if got else Color(Inst.GRAPHITE, 0.4))
+	var edge: Color = Color(UITheme.ICE, 0.75 if on else (0.28 if got else 0.1))
+	b.add_theme_stylebox_override("normal", UITheme.box(bg, edge, 1, 4, 8))
+	b.add_theme_stylebox_override("hover", UITheme.box(UITheme.CHOSEN if on else UITheme.BTN_HOVER, Color(UITheme.ICE, 0.75 if on else 0.6), 1, 4, 8))
+	b.add_theme_stylebox_override("pressed", UITheme.box(UITheme.CHOSEN, Color(UITheme.ICE, 0.75), 1, 4, 8))
+
+
+func _choose(b: Button) -> void:
+	if b == _chosen:
+		return
+	if is_instance_valid(_chosen):
+		dress(_chosen, false)
+	_chosen = b
+	dress(b, true)
+
+
+## Focus, the mouse and a press all choose a tile and show it on the right.
+func _wire(b: Button, show_: Callable) -> void:
+	var pick := func() -> void:
+		_choose(b)
+		show_.call()
+	b.focus_entered.connect(pick)
+	b.mouse_entered.connect(pick)
+	b.pressed.connect(func() -> void:
+		pick.call()
+		Audio.play("click", 1.3, -10.0))
+
+
+## The picture, place, name and text of a chosen curiosity or treasure.
+func _curio_detail(dv: VBoxContainer) -> void:
+	_c_pic = HBoxContainer.new()
+	dv.add_child(_c_pic)
+	_c_where = UITheme.label("", 13, UITheme.MUTED)
+	_c_where.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dv.add_child(_c_where)
+	_c_name = UITheme.label("", 22, UITheme.CREAM)
+	_c_name.autowrap_mode = TextServer.AUTOWRAP_WORD
+	dv.add_child(_c_name)
+	_c_text = _para(dv, 16, UITheme.CREAM)
+	_c_quote = _para(dv, 15, UITheme.ICE)
+	_c_reward = _para(dv, 14, UITheme.MUTED)
+
+
+static func _para(dv: VBoxContainer, px: int, col: Color) -> Label:
+	var l := UITheme.label("", px, col)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.custom_minimum_size = Vector2(200, 0)
+	dv.add_child(l)
+	return l
+
+
+func _set_pic(pic: Control) -> void:
+	for c: Node in _c_pic.get_children():
+		c.queue_free()
+	_c_pic.add_child(pic)
 
 
 # --- Codex tab -----------------------------------------------------------------------
 
 func _build_codex() -> Control:
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 16)
-	_body.add_child(hb)
-	var sc := _scroll()
-	sc.size_flags_stretch_ratio = 1.6
-	hb.add_child(sc)
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 10)
-	sc.add_child(list)
+	var panes: Array = _two_panes()
+	var list: VBoxContainer = panes[0]
+	var n := _entry_counts()
+	if n.x < n.y:
+		guide(list)
 	var first: Control = null
 	var chosen: Dictionary = {}
 	var pending := str(GameState.flags.get("codex_lesson", ""))
 	var wanted := pending if pending != "" else _last_entry
 	for cat: Dictionary in _listed_categories():
 		var cid: String = str(cat["id"])
-		var col: Color = CAT_COLORS.get(cid, UITheme.GOLD)
-		var head := HBoxContainer.new()
-		head.add_theme_constant_override("separation", 8)
-		list.add_child(head)
-		head.add_child(ResearchIcons.IconView.new(str(cat.get("icon", "book")), 26, col))
-		head.add_child(UITheme.label(tr(str(cat["name"])).to_upper(), 15, col))
-		head.add_child(UITheme.label("%d / %d" % [Codex.count(cid), Codex.total(cid)], 13, UITheme.MUTED))
-		var flow := HFlowContainer.new()
-		flow.add_theme_constant_override("h_separation", 8)
-		flow.add_theme_constant_override("v_separation", 8)
-		list.add_child(flow)
+		var icon: String = str(cat.get("icon", "book"))
+		section(list, tr(str(cat["name"])), Codex.count(cid), Codex.total(cid), icon)
+		var rows: Array = shelves(list)
 		for e: Dictionary in Codex.shown():
 			if e["cat"] != cid:
 				continue
-			var b := _entry_button(e, col)
-			flow.add_child(b)
-			if first == null or (e["key"] == wanted and Codex.is_unlocked(wanted)):
+			var got: bool = Codex.is_unlocked(str(e["key"]))
+			var b := _entry_button(e, icon)
+			(rows[0 if got else 1] as Control).add_child(b)
+			# The page opens at the entry asked for, else at the first find, else at the first hint.
+			if first == null or e["key"] == wanted and got or got and not _is_got(chosen):
 				first = b
 				chosen = e
-		_fit_tiles(flow, 150.0)
+		shelves_done(rows, 150.0)
 	var seen := _build_visions(list, wanted)
 	if not seen.is_empty():
 		first = seen["button"] if first == null or bool(seen["wanted"]) else first
 		chosen = seen["entry"] if chosen.is_empty() or bool(seen["wanted"]) else chosen
 	# Detail pane.
-	var det := PanelContainer.new()
-	det.add_theme_stylebox_override("panel", _glass(14, 20))
-	det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(det)
-	var dv := VBoxContainer.new()
-	dv.add_theme_constant_override("separation", 10)
-	det.add_child(_scroll_wrap(dv))  # [v6screens] scrolls on a short screen
-	_d_icon = ResearchIcons.IconView.new("book", 72, UITheme.GOLD)
+	var dv: VBoxContainer = panes[1]
+	_d_icon = ResearchIcons.IconView.new("book", 64, UITheme.ICE)
+	_d_icon.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	dv.add_child(_d_icon)
 	_d_mark = OrbitEmblem.new()
 	_d_mark.keepsake = true
 	_d_mark.custom_minimum_size = Vector2(0, 72)
 	_d_mark.visible = false
 	dv.add_child(_d_mark)
-	_d_cat = UITheme.label("", 12, UITheme.MUTED)
+	_d_cat = UITheme.label("", 13, UITheme.MUTED)
 	dv.add_child(_d_cat)
-	_d_name = UITheme.label("", 24, Color.WHITE)
+	_d_name = UITheme.label("", 22, UITheme.CREAM)
 	_d_name.autowrap_mode = TextServer.AUTOWRAP_WORD
 	dv.add_child(_d_name)
-	_d_desc = UITheme.label("", 16, UITheme.CREAM)
-	_d_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_d_desc.custom_minimum_size = Vector2(280, 0)
-	dv.add_child(_d_desc)
+	_d_desc = _para(dv, 16, UITheme.CREAM)
 	_d_watch = Button.new()
 	_d_watch.text = tr("Watch it again")
 	_d_watch.custom_minimum_size = Vector2(200, 44)
@@ -440,6 +610,7 @@ func _build_codex() -> Control:
 	_d_watch.pressed.connect(func() -> void: _watch_vision(str(_d_watch.get_meta("vision", ""))))
 	dv.add_child(_d_watch)
 	if not chosen.is_empty():
+		_choose(first as Button)
 		_show_entry(chosen)
 		if pending != "":
 			GameState.flags["codex_lesson"] = ""
@@ -450,7 +621,6 @@ func _build_codex() -> Control:
 # Their own list under the entries, numbered by age, not counted with them: five rare finds that
 # nothing asks for. A found one plays again from here.
 
-const VISION_COLOR := Color(0.66, 0.84, 0.95)
 # l10n:begin
 const VISION_HINT: String = "Somewhere in the junk, an old TV still flickers."
 # l10n:end
@@ -462,32 +632,26 @@ func _build_visions(list: VBoxContainer, wanted: String) -> Dictionary:
 	var all: Array = VisionTvs.visions()
 	if all.is_empty():
 		return pick
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	list.add_child(head)
-	head.add_child(ResearchIcons.IconView.new("star", 26, VISION_COLOR))
-	head.add_child(UITheme.label(tr("Visions on old TVs").to_upper(), 15, VISION_COLOR))
-	head.add_child(UITheme.label("%d / %d" % [VisionTvs.found_ids().size(), VisionTvs.total()], 13, UITheme.MUTED))
-	var flow := HFlowContainer.new()
-	flow.add_theme_constant_override("h_separation", 8)
-	flow.add_theme_constant_override("v_separation", 8)
-	list.add_child(flow)
+	section(list, tr("Visions on old TVs"), VisionTvs.found_ids().size(), VisionTvs.total(), "star")
+	var rows: Array = shelves(list)
 	for v: Dictionary in all:
 		var e: Dictionary = {"key": "vision:" + str(v["id"]), "cat": "visions", "id": str(v["id"]), "name": str(v["name"]), "desc": str(v["desc"]),
 			"age": int(v["age"]), "hint": VISION_HINT}
 		var got: bool = VisionTvs.is_found(str(v["id"]))
-		var b := _entry_button(e, VISION_COLOR)
+		var b := _entry_button(e, "star")
 		b.pressed.connect(func() -> void:
 			if VisionTvs.is_found(str(e["id"])) and Settings.last_input_pad:
 				_watch_vision(str(e["id"])))
-		flow.add_child(b)
+		(rows[0] as Control).add_child(b)
 		if pick.is_empty() or (e["key"] == wanted and got):
 			pick = {"button": b, "entry": e, "wanted": e["key"] == wanted and got}
-	_fit_tiles(flow, 150.0)
+	shelves_done(rows, 150.0)
 	return pick
 
 
 static func _is_got(e: Dictionary) -> bool:
+	if e.is_empty():
+		return false
 	return VisionTvs.is_found(str(e["id"])) if e["cat"] == "visions" else Codex.is_unlocked(str(e["key"]))
 
 
@@ -526,26 +690,16 @@ static func _entry_counts() -> Vector2i:
 	return out
 
 
-func _entry_button(e: Dictionary, col: Color) -> Button:
+func _entry_button(e: Dictionary, icon: String) -> Button:
 	var got: bool = _is_got(e)
-	var b := Button.new()
-	b.custom_minimum_size = Vector2(150, 40)
-	b.text = tr(str(e["name"])) if got else "? ? ?"
-	if e.has("age"):
-		b.text = "%d.  %s" % [int(e["age"]), b.text]  # visions are numbered by age, found in any order
-	b.clip_text = true
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.add_theme_font_size_override("font_size", 14)
-	b.add_theme_stylebox_override("normal", UITheme.box(Color(col.r * 0.15 + 0.05, col.g * 0.15 + 0.05, col.b * 0.15 + 0.05, 0.9) if got else Color(0.06, 0.065, 0.07, 0.8), Color(col, 0.45) if got else Color(1, 1, 1, 0.06), 1, 8, 8))
-	b.add_theme_stylebox_override("hover", UITheme.box(Color(0.12, 0.12, 0.12, 0.95), UITheme.GOLD, 1, 8, 8))
-	b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 2, 8, 8))
-	b.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
-	UITheme.juice(b, 1.04)
-	b.focus_entered.connect(_show_entry.bind(e))
-	b.mouse_entered.connect(_show_entry.bind(e))
-	b.pressed.connect(func() -> void:
-		_show_entry(e)
-		Audio.play("click", 1.3, -10.0))
+	var b: Button
+	if e.has("age"):  # visions are numbered by age, found in any order: a missing one keeps its place
+		b = tile("%d.  %s" % [int(e["age"]), tr(str(e["name"])) if got else "? ? ?"], got)
+	elif got:
+		b = tile(tr(str(e["name"])))
+	else:
+		b = chip(missing_icon(icon))
+	_wire(b, _show_entry.bind(e))
 	return b
 
 
@@ -553,7 +707,6 @@ func _show_entry(e: Dictionary) -> void:
 	_last_entry = str(e["key"])
 	var got: bool = _is_got(e)
 	var vision: bool = e["cat"] == "visions"
-	var col: Color = VISION_COLOR if vision else CAT_COLORS.get(str(e["cat"]), UITheme.GOLD)
 	var icon: String = "star" if vision else "book"
 	for cat: Dictionary in Codex.categories():
 		if cat["id"] == e["cat"]:
@@ -565,7 +718,7 @@ func _show_entry(e: Dictionary) -> void:
 		_d_mark.restored = log_id == Homeward.GREEN_LOG
 		_d_mark.queue_redraw()
 	_d_icon.kind = icon if got else "lock"
-	_d_icon.color = col if got else UITheme.MUTED
+	_d_icon.color = UITheme.ICE if got else UITheme.MUTED
 	_d_icon.queue_redraw()
 	var cat_name: String = str(e["cat"]).to_upper()
 	for cat: Dictionary in Codex.categories():
@@ -576,7 +729,6 @@ func _show_entry(e: Dictionary) -> void:
 	_d_watch.visible = vision and got
 	_d_watch.set_meta("vision", str(e["id"]) if vision else "")
 	_d_cat.text = cat_name
-	_d_cat.add_theme_color_override("font_color", col)
 	_d_name.text = tr(str(e["name"])) if got else tr("Not found yet")
 	if got:
 		var extra: String = ""
@@ -595,31 +747,14 @@ func _show_entry(e: Dictionary) -> void:
 # --- Curiosities tab -----------------------------------------------------------------
 
 func _build_curiosities() -> Control:
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 16)
-	_body.add_child(hb)
-	var sc := _scroll()
-	sc.size_flags_stretch_ratio = 1.6
-	hb.add_child(sc)
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 10)
-	sc.add_child(list)
+	var panes: Array = _two_panes()
+	var list: VBoxContainer = panes[0]
+	_curio_detail(panes[1])
 	var all: Array[Dictionary] = Codex.curiosities()
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	list.add_child(head)
-	head.add_child(ResearchIcons.IconView.new("star", 26, CURIO_COLOR))
-	head.add_child(UITheme.label(tr("CURIOSITIES"), 15, CURIO_COLOR))
-	head.add_child(UITheme.label(tr("%d / %d found") % [Codex.curiosities_found(), all.size()], 13, UITheme.MUTED))
-	var bar := ProgressBar.new()
-	bar.show_percentage = false
-	bar.max_value = maxf(all.size(), 1)
-	bar.value = Codex.curiosities_found()
-	bar.custom_minimum_size = Vector2(160, 6)
-	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(bar)
-	var first: Control = null
+	if Codex.curiosities_found() < all.size():
+		guide(list)
+	var first: Button = null
+	var pick: Dictionary = {}
 	# Grouped by where they turn up, so a player knows a rocket trip might be needed.
 	for group: String in [tr("Old Town"), tr("Anywhere"), tr("Wilderness bases"), tr("Frontiers"), tr("Other worlds")]:  # [late] +2 groups
 		var items: Array[Dictionary] = []
@@ -628,80 +763,26 @@ func _build_curiosities() -> Control:
 				items.append(c)
 		if items.is_empty():
 			continue
-		var n_found: int = items.filter(func(c: Dictionary) -> bool: return bool(c["found"])).size()
-		list.add_child(UITheme.label("%s   %d / %d" % [group.to_upper(), n_found, items.size()], 12, UITheme.MUTED))
-		var flow := HFlowContainer.new()
-		flow.add_theme_constant_override("h_separation", 8)
-		flow.add_theme_constant_override("v_separation", 8)
-		list.add_child(flow)
+		section(list, group, items.filter(func(c: Dictionary) -> bool: return bool(c["found"])).size(), items.size())
+		var rows: Array = shelves(list)
 		for c: Dictionary in items:
-			var b := _curio_button(c)
-			flow.add_child(b)
-			if first == null:
+			var got: bool = bool(c["found"])
+			var b: Button = tile(tr(str(c["name"]))) if got else chip(missing_icon("star"))
+			_wire(b, _show_curio.bind(c))
+			(rows[0 if got else 1] as Control).add_child(b)
+			if first == null or got and not bool(pick["found"]):  # the first find, else the first hint
 				first = b
-		_fit_tiles(flow, 168.0)
-	var det := PanelContainer.new()
-	det.add_theme_stylebox_override("panel", _glass(14, 20))
-	det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(det)
-	var dv := VBoxContainer.new()
-	dv.add_theme_constant_override("separation", 10)
-	det.add_child(_scroll_wrap(dv))  # [v6screens] scrolls on a short screen
-	_c_icon = UITheme.label("?", 64, UITheme.MUTED)
-	dv.add_child(_c_icon)
-	_c_where = UITheme.label("", 12, CURIO_COLOR)
-	_c_where.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	dv.add_child(_c_where)
-	_c_name = UITheme.label("", 24, Color.WHITE)
-	_c_name.autowrap_mode = TextServer.AUTOWRAP_WORD
-	dv.add_child(_c_name)
-	_c_text = UITheme.label("", 16, UITheme.CREAM)
-	_c_text.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_c_text.custom_minimum_size = Vector2(280, 0)
-	dv.add_child(_c_text)
-	_c_quote = UITheme.label("", 14, UITheme.GOLD)
-	_c_quote.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_c_quote.custom_minimum_size = Vector2(280, 0)
-	dv.add_child(_c_quote)
-	_c_reward = UITheme.label("", 13, UITheme.MUTED)
-	dv.add_child(_c_reward)
-	# Show the first found one (or the first hint) to start.
-	var pick: Dictionary = all[0] if not all.is_empty() else {}
-	for c: Dictionary in all:
-		if bool(c["found"]):
-			pick = c
-			break
-	if not pick.is_empty():
+				pick = c
+		shelves_done(rows, 168.0)
+	if first:
+		_choose(first)
 		_show_curio(pick)
 	return first
 
 
-func _curio_button(c: Dictionary) -> Button:
-	var got: bool = bool(c["found"])
-	var b := Button.new()
-	b.custom_minimum_size = Vector2(168, 40)
-	b.text = ("★  " + tr(str(c["name"]))) if got else "?   ? ? ?"
-	b.clip_text = true
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.add_theme_font_size_override("font_size", 14)
-	var col: Color = CURIO_COLOR
-	b.add_theme_stylebox_override("normal", UITheme.box(Color(col.r * 0.15 + 0.05, col.g * 0.15 + 0.05, col.b * 0.15 + 0.05, 0.9) if got else Color(0.05, 0.055, 0.06, 0.85), Color(col, 0.45) if got else Color(1, 1, 1, 0.06), 1, 8, 8))
-	b.add_theme_stylebox_override("hover", UITheme.box(Color(0.12, 0.12, 0.12, 0.95), UITheme.GOLD, 1, 8, 8))
-	b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 2, 8, 8))
-	b.add_theme_color_override("font_color", UITheme.CREAM if got else Color(UITheme.MUTED, 0.8))
-	UITheme.juice(b, 1.04)
-	b.focus_entered.connect(_show_curio.bind(c))
-	b.mouse_entered.connect(_show_curio.bind(c))
-	b.pressed.connect(func() -> void:
-		_show_curio(c)
-		Audio.play("click", 1.3, -10.0))
-	return b
-
-
 func _show_curio(c: Dictionary) -> void:
 	var got: bool = bool(c["found"])
-	_c_icon.text = "★" if got else "?"
-	_c_icon.add_theme_color_override("font_color", CURIO_COLOR if got else Color(UITheme.MUTED, 0.6))
+	_set_pic(ResearchIcons.IconView.new("star" if got else "lock", 64, UITheme.ICE if got else UITheme.MUTED))
 	_c_where.text = str(c["where"]).to_upper()
 	_c_name.text = tr(str(c["name"])) if got else tr("Not found yet")
 	if got:
@@ -712,6 +793,7 @@ func _show_curio(c: Dictionary) -> void:
 		_c_text.text = tr("Hint: %s") % tr(str(c["hint"]))
 		_c_quote.text = (tr("Parts found: %d / %d") % [int(c["parts_seen"]), int(c["parts"])]) if int(c["parts"]) > 1 else ""
 		_c_reward.text = tr("Reward: a small surprise")
+	_c_quote.visible = _c_quote.text != ""
 	_c_text.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
 
 
@@ -719,101 +801,45 @@ func _show_curio(c: Dictionary) -> void:
 # Trinkets and photos from world events, contracts, streaks and Curio Capsules (systems/collection.gd).
 
 func _build_collection() -> Control:
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 16)
-	_body.add_child(hb)
-	var sc := _scroll()
-	sc.size_flags_stretch_ratio = 1.6
-	hb.add_child(sc)
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 10)
-	sc.add_child(list)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	list.add_child(head)
-	head.add_child(ResearchIcons.IconView.new("star", 26, COLLECT_COLOR))
-	head.add_child(UITheme.label(tr("Collection").to_upper(), 15, COLLECT_COLOR))
-	head.add_child(UITheme.label(tr("%d / %d complete") % [Museum.filled(), Museum.exhibits().size()], 13, UITheme.MUTED))
-	var bar := ProgressBar.new()
-	bar.show_percentage = false
-	bar.max_value = maxf(Museum.exhibits().size(), 1)
-	bar.value = Museum.filled()
-	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bar.custom_minimum_size = Vector2(48, 6)
-	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(bar)
-	var first: Control = _build_museum_list(list)  # [eggs2] Lumi's collection (every collectible, all planets)
-	var pick: Dictionary = {}
+	var panes: Array = _two_panes()
+	var list: VBoxContainer = panes[0]
+	_curio_detail(panes[1])
+	if not Museum.complete():
+		guide(list)
+	var first: Button = _build_museum_list(list)  # [eggs2] Lumi's collection (every collectible, all planets)
+	if first:
+		_choose(first)
+		_show_exhibit(first.get_meta("exhibit"))
 	for src: String in Collection.sources():
 		var items: Array = Collection.defs().filter(func(t: Dictionary) -> bool: return str(t.get("source", "")) == src)
-		var n_found: int = items.filter(func(t: Dictionary) -> bool: return Collection.has(str(t["id"]))).size()
-		list.add_child(UITheme.label("%s   %d / %d" % [Collection.source_name(src).to_upper(), n_found, items.size()], 12, UITheme.MUTED))
-		var flow := HFlowContainer.new()
-		flow.add_theme_constant_override("h_separation", 8)
-		flow.add_theme_constant_override("v_separation", 8)
-		list.add_child(flow)
+		section(list, Collection.source_name(src), items.filter(func(t: Dictionary) -> bool: return Collection.has(str(t["id"]))).size(), items.size())
+		var rows: Array = shelves(list)
 		for t: Dictionary in items:
 			var got: bool = Collection.has(str(t["id"]))
-			var b := Button.new()
-			b.custom_minimum_size = Vector2(168, 40)
-			b.text = ("◆  " + tr(str(t["name"]))) if got else "?   ? ? ?"
-			b.clip_text = true
-			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			b.add_theme_font_size_override("font_size", 14)
-			var col: Color = COLLECT_COLOR
-			b.add_theme_stylebox_override("normal", UITheme.box(Color(col.r * 0.15 + 0.05, col.g * 0.15 + 0.05, col.b * 0.15 + 0.05, 0.9) if got else Color(0.05, 0.055, 0.06, 0.85), Color(col, 0.45) if got else Color(1, 1, 1, 0.06), 1, 8, 8))
-			b.add_theme_stylebox_override("hover", UITheme.box(Color(0.12, 0.12, 0.12, 0.95), UITheme.GOLD, 1, 8, 8))
-			b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 2, 8, 8))
-			b.add_theme_color_override("font_color", UITheme.CREAM if got else Color(UITheme.MUTED, 0.8))
-			UITheme.juice(b, 1.04)
-			b.focus_entered.connect(_show_trinket.bind(t))
-			b.mouse_entered.connect(_show_trinket.bind(t))
-			b.pressed.connect(func() -> void:
-				_show_trinket(t)
-				Audio.play("click", 1.3, -10.0))
-			flow.add_child(b)
+			var b: Button = tile(tr(str(t["name"]))) if got else chip(CollectIcon.new(_trinket_shape(t), false, UITheme.ICE, 24.0))
+			_wire(b, _show_trinket.bind(t))
+			(rows[0 if got else 1] as Control).add_child(b)
 			if first == null:
 				first = b
-			if pick.is_empty() and got:
-				pick = t
-		_fit_tiles(flow, 168.0)
-	var det := PanelContainer.new()
-	det.add_theme_stylebox_override("panel", _glass(14, 20))
-	det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hb.add_child(det)
-	var dv := VBoxContainer.new()
-	dv.add_theme_constant_override("separation", 10)
-	det.add_child(_scroll_wrap(dv))  # [v6screens] scrolls on a short screen
-	_c_icon = UITheme.label("?", 64, UITheme.MUTED)
-	dv.add_child(_c_icon)
-	_c_where = UITheme.label("", 12, COLLECT_COLOR)
-	_c_where.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	dv.add_child(_c_where)
-	_c_name = UITheme.label("", 24, Color.WHITE)
-	_c_name.autowrap_mode = TextServer.AUTOWRAP_WORD
-	dv.add_child(_c_name)
-	_c_text = UITheme.label("", 16, UITheme.CREAM)
-	_c_text.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_c_text.custom_minimum_size = Vector2(280, 0)
-	dv.add_child(_c_text)
-	_c_reward = UITheme.label("", 13, UITheme.MUTED)
-	_c_reward.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_c_reward.custom_minimum_size = Vector2(280, 0)
-	dv.add_child(_c_reward)
-	if not Museum.exhibits().is_empty():  # [eggs2]
-		_show_exhibit(first.get_meta("exhibit") if first and first.has_meta("exhibit") else Museum.exhibits()[0])
-	else:
-		if pick.is_empty() and not Collection.defs().is_empty():
-			pick = Collection.defs()[0]
-		if not pick.is_empty():
-			_show_trinket(pick)
+				_choose(b)
+				_show_trinket(t)
+		shelves_done(rows, 168.0)
 	return first
+
+
+static func _trinket_shape(t: Dictionary) -> String:
+	match str(t.get("source", "")):
+		"wildlife_visit", "animal_photos": return "photo"
+		"contracts": return "clipboard"
+		"capsule": return "capsule"
+		"rain_shower": return "drop"
+		"streak", "lumi_level": return "star"
+	return "box"
 
 
 # [eggs2] Lumi's collection: every collectible in the game (data/museum.json) with counts and a
 # silhouette while missing; the same list fills the Museum's plinths.
-func _build_museum_list(list: VBoxContainer) -> Control:
+func _build_museum_list(list: VBoxContainer) -> Button:
 	# [g7] One planet for this release: an exhibit that can only be found on a planet that is not
 	# open is not listed (it was a "? ? ?" row nobody could ever fill), and the count is of what
 	# is listed.
@@ -823,78 +849,54 @@ func _build_museum_list(list: VBoxContainer) -> Control:
 		if k >= 0 and not Homeward.planet_open(k):
 			continue
 		xs.append(x0)
-	if xs.is_empty():
-		return null
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	list.add_child(head)
-	head.add_child(UITheme.label(tr("Treasures").to_upper(), 15, COLLECT_COLOR))
-	var treasures := xs.filter(func(x: Dictionary) -> bool: return x.get("kind") == "treasure")
-	var found := treasures.filter(func(x: Dictionary) -> bool: return Museum.is_full(x)).size()
-	head.add_child(UITheme.label(tr("%d / %d found") % [found, treasures.size()], 13, UITheme.MUTED))
-	var flow := HFlowContainer.new()
-	flow.add_theme_constant_override("h_separation", 8)
-	flow.add_theme_constant_override("v_separation", 8)
-	list.add_child(flow)
-	var first: Control = null
-	var other := xs.filter(func(e: Dictionary) -> bool: return e.get("kind") != "treasure")
-	for x: Dictionary in treasures + other:
-		if not other.is_empty() and x == other[0]:
-			list.add_child(UITheme.label(tr("LUMI'S COLLECTION"), 15, COLLECT_COLOR))
-			flow = HFlowContainer.new()
-			flow.add_theme_constant_override("h_separation", 8)
-			flow.add_theme_constant_override("v_separation", 8)
-			list.add_child(flow)
-		var p: Vector2i = Museum.progress(x)
-		var got: bool = p.x > 0
-		var b := Button.new()
-		b.set_meta("exhibit", x)
-		b.custom_minimum_size = Vector2(236, 48)
-		b.clip_text = true
-		var col: Color = Color.html(str(x.get("color", ""))) if str(x.get("color", "")) != "" else COLLECT_COLOR
-		b.add_theme_stylebox_override("normal", UITheme.box(Color(col.r * 0.15 + 0.05, col.g * 0.15 + 0.05, col.b * 0.15 + 0.05, 0.9) if got else Color(0.05, 0.055, 0.06, 0.85), Color(col, 0.45) if got else Color(1, 1, 1, 0.06), 1, 8, 8))
-		b.add_theme_stylebox_override("hover", UITheme.box(Color(0.12, 0.12, 0.12, 0.95), UITheme.GOLD, 1, 8, 8))
-		b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 2, 8, 8))
-		var hb := HBoxContainer.new()
-		hb.set_anchors_preset(Control.PRESET_FULL_RECT)
-		hb.offset_left = 8
-		hb.add_theme_constant_override("separation", 8)
-		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(hb)
-		hb.add_child(CollectIcon.new(str(x.get("shape", "dot")), got, col, 34.0))
-		var name_: String = tr(str(x["name"])) if got else "? ? ?"
-		if not got and x.get("kind") == "treasure":
-			var where := str(x["planet"])
-			if where == "verdance" or Homeward.discovered(Homeward.planet_index(where)):
-				name_ = "?   " + TreasureShelf.base_label(where, int(x["site"]), str(x["id"]))
-		var cnt: String = ("  %d / %d" % [p.x, p.y]) if p.y > 1 else ("  ✓" if got else "")
-		var l: Label = UITheme.label(name_ + cnt, 14, UITheme.CREAM if got else Color(UITheme.MUTED, 0.8))
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		hb.add_child(l)
-		UITheme.juice(b, 1.04)
-		b.focus_entered.connect(_show_exhibit.bind(x))
-		b.mouse_entered.connect(_show_exhibit.bind(x))
-		b.pressed.connect(func() -> void:
-			_show_exhibit(x)
-			Audio.play("click", 1.3, -10.0))
-		flow.add_child(b)
-		if first == null or str(x["id"]) == wanted_exhibit:
-			first = b
+	var first: Button = null
+	var is_treasure := func(x: Dictionary) -> bool: return x.get("kind") == "treasure"
+	for part: Array in [[tr("Treasures"), xs.filter(is_treasure)], [tr("LUMI'S COLLECTION"), xs.filter(func(x: Dictionary) -> bool: return not is_treasure.call(x))]]:
+		if (part[1] as Array).is_empty():
+			continue
+		section(list, str(part[0]), Museum.filled(part[1]), (part[1] as Array).size())
+		var flow := flow_in(list)
+		for x: Dictionary in part[1]:
+			var b := _stamp(x)
+			_wire(b, _show_exhibit.bind(x))
+			flow.add_child(b)
+			if first == null or str(x["id"]) == wanted_exhibit:
+				first = b
+		_fit_tiles(flow, STAMP)
 	wanted_exhibit = ""
-	list.add_child(UITheme.label(tr("TRINKETS AND CURIOS") + "   %d / %d" % [Collection.count(), Collection.total()], 13, UITheme.MUTED))
 	return first
 
 
+## A stamp of the collection: the thing's picture, in colour once it is found, with its count.
+func _stamp(x: Dictionary) -> Button:
+	var p: Vector2i = Museum.progress(x)
+	var b := chip(_exhibit_pic(x, 48.0), p.x > 0, STAMP)
+	b.set_meta("exhibit", x)
+	if p.y > 1:
+		(b.get_child(0) as Control).offset_bottom = -16.0
+		var n := UITheme.label("%d / %d" % [p.x, p.y], 13, UITheme.GREEN if p.x >= p.y else UITheme.MUTED)
+		n.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		n.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		n.offset_bottom = -3.0
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(n)
+	return b
+
+
+static func _exhibit_pic(x: Dictionary, px: float) -> Control:
+	var got: bool = Museum.progress(x).x > 0
+	if x.get("kind") == "treasure":
+		return TreasureShelf.picture(str(x.get("prop", "")), got, px)
+	return CollectIcon.new(str(x.get("shape", "dot")), got, Color.html(str(x["color"])) if str(x.get("color", "")) != "" else COLLECT_COLOR, px)
+
+
 func _show_exhibit(x: Dictionary) -> void:  # [eggs2]
-	if _c_icon == null:
+	if _c_name == null:
 		return
 	var p: Vector2i = Museum.progress(x)
 	var got: bool = p.x > 0
-	_c_icon.text = "◆" if p.x >= p.y else ("◇" if got else "?")
-	_c_icon.add_theme_color_override("font_color", COLLECT_COLOR if got else Color(UITheme.MUTED, 0.6))
+	_set_pic(_exhibit_pic(x, 120.0 if x.get("kind") == "treasure" else 72.0))
 	var planet: String = str(x.get("planet", ""))
 	if planet == "all" and OnePlanet.on():  # [one planet] the only planet there is
 		planet = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))
@@ -919,8 +921,7 @@ func _show_exhibit(x: Dictionary) -> void:  # [eggs2]
 func _show_trinket(t: Dictionary) -> void:
 	var got: bool = Collection.has(str(t["id"]))
 	var src: String = str(t.get("source", ""))
-	_c_icon.text = "◆" if got else "?"
-	_c_icon.add_theme_color_override("font_color", COLLECT_COLOR if got else Color(UITheme.MUTED, 0.6))
+	_set_pic(CollectIcon.new(_trinket_shape(t), got, COLLECT_COLOR, 72.0))
 	_c_where.text = Collection.source_name(src).to_upper()
 	_c_name.text = tr(str(t["name"])) if got else tr("Not found yet")
 	_c_text.text = tr(str(t.get("desc", ""))) if got else _trinket_hint(t)
@@ -938,46 +939,43 @@ static func _trinket_hint(t: Dictionary) -> String:
 	return TranslationServer.translate("Hint: turns up during %s.") % Collection.source_name(str(t.get("source", "")))  # as named: German nouns and "Lumi" keep their capital
 
 
-## [v6screens] A detail column that scrolls when the screen is short (UI scale 1.5 at 720p), so
-## the Codex never runs off the bottom (tools/ui_audit.gd).
-func _scroll_wrap(c: Control) -> ScrollContainer:
-	var sc := ScrollContainer.new()
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(c)
-	return sc
-
-
 # --- Achievements tab ----------------------------------------------------------------
 
 func _build_achievements() -> Control:
 	var sc := _scroll()
 	_body.add_child(sc)
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
-	sc.add_child(grid)
-	sc.resized.connect(func() -> void: grid.columns = clampi(int(sc.size.x / 330.0), 1, 3))  # [v6screens] cards never squeeze into each other
+	var mc := MarginContainer.new()
+	mc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side: String in ["margin_left", "margin_top", "margin_bottom"]:
+		mc.add_theme_constant_override(side, 4)
+	mc.add_theme_constant_override("margin_right", 12)
+	sc.add_child(mc)
+	var page := VBoxContainer.new()
+	page.add_theme_constant_override("separation", 8)
+	mc.add_child(page)
 	var first: Control = null
 	# Unlocked first (newest at the top), then the rest by progress.
-	var list: Array = Achievements.shown_defs().duplicate()  # [v6screens]
 	var um: Dictionary = Achievements.unlocked_map()
-	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		var ua: bool = um.has(a["id"])
-		var ub: bool = um.has(b["id"])
-		if ua != ub:
-			return ua
-		if ua:
-			return float(um[a["id"]]) > float(um[b["id"]])
-		return Achievements.progress(str(a["id"])) > Achievements.progress(str(b["id"])))
-	for a: Dictionary in list:
-		var card := _achievement_card(a)
-		grid.add_child(card)
-		if first == null:
-			first = card
+	var got: Array = Achievements.shown_defs().filter(func(a: Dictionary) -> bool: return um.has(a["id"]))
+	var rest: Array = Achievements.shown_defs().filter(func(a: Dictionary) -> bool: return not um.has(a["id"]))
+	got.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(um[a["id"]]) > float(um[b["id"]]))
+	rest.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return Achievements.progress(str(a["id"])) > Achievements.progress(str(b["id"])))
+	for part: Array in [[tr("Unlocked"), got], [tr("Still to do"), rest]]:
+		if (part[1] as Array).is_empty():
+			continue
+		page.add_child(UITheme.label("%s  ·  %d" % [str(part[0]).to_upper(), (part[1] as Array).size()], 14, UITheme.CREAM))
+		var grid := GridContainer.new()
+		grid.columns = 3
+		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_theme_constant_override("h_separation", 8)
+		grid.add_theme_constant_override("v_separation", 8)
+		page.add_child(grid)
+		sc.resized.connect(func() -> void: grid.columns = clampi(int(sc.size.x / 330.0), 1, 3))  # [v6screens] cards never squeeze into each other
+		for a: Dictionary in part[1]:
+			var card := _achievement_card(a)
+			grid.add_child(card)
+			if first == null:
+				first = card
 	return first
 
 
@@ -987,10 +985,8 @@ func _achievement_card(a: Dictionary) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(0, 84)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.add_theme_stylebox_override("normal", UITheme.box(Color(0.13, 0.1, 0.05, 0.9) if got else Color(0.05, 0.055, 0.065, 0.85), Color(UITheme.GOLD, 0.5) if got else Color(1, 1, 1, 0.06), 1, 12, 10))
-	b.add_theme_stylebox_override("hover", UITheme.box(Color(0.12, 0.11, 0.1, 0.95), UITheme.GOLD, 1, 12, 10))
-	b.add_theme_stylebox_override("pressed", UITheme.box(Color(0.12, 0.11, 0.1, 0.95), UITheme.GOLD, 1, 12, 10))
-	b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 2, 12, 10))
+	b.set_meta("got", got)
+	dress(b, false)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	hb.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -998,7 +994,7 @@ func _achievement_card(a: Dictionary) -> Button:
 	hb.offset_right = -12
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(hb)
-	var ic := ResearchIcons.IconView.new(str(a.get("icon", "star")), 50, UITheme.GOLD if got else Color(0.5, 0.52, 0.53))
+	var ic := ResearchIcons.IconView.new(str(a.get("icon", "star")), 44, UITheme.ICE if got else Color(UITheme.MUTED, 0.7))
 	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(ic)
 	var vb := VBoxContainer.new()
@@ -1007,17 +1003,18 @@ func _achievement_card(a: Dictionary) -> Button:
 	vb.add_theme_constant_override("separation", 2)
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hb.add_child(vb)
-	var n := UITheme.label(tr(str(a["name"])), 16, Color.WHITE if got else UITheme.CREAM)
+	var n := UITheme.label(tr(str(a["name"])), 16, UITheme.CREAM)
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(n)
-	var d := UITheme.label(tr(str(a.get("desc", ""))), 12, UITheme.MUTED)
+	var d := UITheme.label(tr(str(a.get("desc", ""))), 13, UITheme.MUTED)
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD
 	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(d)
 	if got:
 		var stamp: Variant = Achievements.unlocked_map()[id]
 		var dated: bool = (stamp is float or stamp is int) and float(stamp) > 86400.0  # [o181] an old world's plain true has no date
-		var l := UITheme.label(tr("Unlocked  ·  %s") % Time.get_date_string_from_unix_time(int(float(stamp))) if dated else tr("Unlocked"), 11, UITheme.GOLD)
+		var l := UITheme.label(tr("Unlocked  ·  %s") % Time.get_date_string_from_unix_time(int(float(stamp))) if dated else tr("Unlocked"), 13, UITheme.ICE)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(l)
 	else:
@@ -1031,18 +1028,29 @@ func _achievement_card(a: Dictionary) -> Button:
 		bar.custom_minimum_size = Vector2(0, 6)
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		bar.add_theme_stylebox_override("fill", UITheme.box(UITheme.ICE, Color(0, 0, 0, 0), 0, 1, 0))
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(bar)
 		var c: Dictionary = a.get("cond", {})
-		var pl := UITheme.label("  %s / %s" % [_short(Achievements.value_of(c)), _short(float(c.get("target", 1)))], 11, UITheme.MUTED)
+		var pl := UITheme.label("  %s / %s" % [_amount(c, Achievements.value_of(c)), _amount(c, float(c.get("target", 1)))], 13, UITheme.MUTED)
 		pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(pl)
-	UITheme.juice(b, 1.02)
+	UITheme.juice(b)
 	# [v6screens] The card grows with its text (long descriptions wrap to more lines in some
 	# languages) instead of spilling into the card below.
 	hb.minimum_size_changed.connect(_grow_card.bind(b, hb))
 	_grow_card.bind(b, hb).call_deferred()
 	return b
+
+
+## How far along, in the unit the achievement speaks of: "2m 48s / 1h 00m", "120 kg / 500 kg".
+static func _amount(cond: Dictionary, v: float) -> String:
+	if str(cond.get("type", "")) == "junk_kg":
+		return _kg(v)
+	match str(cond.get("key", "")):
+		"time_played": return _time(v)
+		"distance_m", "cat_metres": return _dist(v)
+	return _short(floorf(v))
 
 
 ## A method, not a lambda: the engine drops the deferred call when the screen is freed first
@@ -1063,77 +1071,89 @@ func _build_stats() -> Control:
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	sc.add_child(grid)
+	var cols: Array[VBoxContainer] = []  # two cards under each other in each column, about as long as the next
+	for i: int in 3:
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_theme_constant_override("separation", 12)
+		grid.add_child(col)
+		cols.append(col)
 	sc.resized.connect(func() -> void: grid.columns = clampi(int(sc.size.x / 300.0), 1, 3))  # [v6screens] narrow screens: fewer columns
 	var st: Dictionary = GameState.stats
 	var junk_rows: Array = []
 	for t: String in Economy.junk_ids:
-		junk_rows.append([Color.html(str(Economy.junk_types[t].get("cube_color", "#888888"))).lightened(0.25), tr(str(Economy.junk_types[t].get("name", t))), _kg(Codex.junk_kg(t))])
-	junk_rows.append([UITheme.GOLD, tr("Total"), _kg(Codex.junk_kg("*"))])
-	var first: Control = _stat_card(grid, tr("Trash removed"), tr("by type"), junk_rows)
-	_stat_card(grid, tr("Cleaning"), "", [
-		[UITheme.GOLD, tr("Hexes cleaned"), _int(st.get("hexes_cleaned", 0))],
-		[UITheme.GREEN, tr("Hexes restored"), _int(st.get("hexes_restored", 0))],
-		[UITheme.CREAM, tr("Bales pressed"), _int(st.get("cubes_made", 0))],
-		[Color(0.6, 0.86, 1.0), tr("Pure bales"), _int(st.get("pure_cubes", 0))],
-		[UITheme.GOLD, tr("Perfect bales"), _int(st.get("perfect_cubes", 0))],
-		[UITheme.MUTED, tr("Lumpy bales"), _int(st.get("lumpy_cubes", 0))],
-		[UITheme.GOLD, tr("Bales cashed in"), _int(st.get("cubes_cashed", 0))],
+		junk_rows.append([tr(str(Economy.junk_types[t].get("name", t))), _kg(Codex.junk_kg(t))])
+	junk_rows.append([tr("Total"), _kg(Codex.junk_kg("*"))])
+	var first: Control = _stat_card(cols[0], tr("Trash removed"), junk_rows)
+	_stat_card(cols[1], tr("Cleaning"), [
+		[tr("Hexes cleaned"), _int(st.get("hexes_cleaned", 0))],
+		[tr("Hexes restored"), _int(st.get("hexes_restored", 0))],
+		[tr("Bales pressed"), _int(st.get("cubes_made", 0))],
+		[tr("Pure bales"), _int(st.get("pure_cubes", 0))],
+		[tr("Perfect bales"), _int(st.get("perfect_cubes", 0))],
+		[tr("Lumpy bales"), _int(st.get("lumpy_cubes", 0))],
+		[tr("Bales cashed in"), _int(st.get("cubes_cashed", 0))],
 		# TRANSLATORS: a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-		[UITheme.GOLD, tr("{money} earned").format({"money": Currencies.local_name()}), Currencies.have_text(BigNum.from_serialized(st.get("cubes_earned_total", [0.0, 0])).to_float())],  # [planets-money]
+		[tr("{money} earned").format({"money": Currencies.local_name()}), Currencies.have_text(BigNum.from_serialized(st.get("cubes_earned_total", [0.0, 0])).to_float())],  # [planets-money]
 	])
-	_stat_card(grid, tr("Growing", "stats heading"), "", [
-		[UITheme.GREEN, tr("Plants grown") if AutoGrow.on() else tr("Seeds planted"), _int(st.get("plants_sprouted" if AutoGrow.on() else "plants_planted", 0))],  # [v13goals]
-		[Color(1.0, 0.85, 0.4), tr("Plants bloomed"), _int(st.get("plants_bloomed", 0))],
-		[Color(0.6, 0.8, 1.0), tr("Air filtered"), _int(st.get("air_filtered", 0))],
+	_stat_card(cols[0], tr("Growing", "stats heading"), [
+		[tr("Plants grown") if AutoGrow.on() else tr("Seeds planted"), _int(st.get("plants_sprouted" if AutoGrow.on() else "plants_planted", 0))],  # [v13goals]
+		[tr("Plants bloomed"), _int(st.get("plants_bloomed", 0))],
+		[tr("Air filtered"), _int(st.get("air_filtered", 0))],
 	])
-	_stat_card(grid, tr("Robots"), "", [
-		[Color(0.4, 0.72, 1.0), tr("Robots built"), _int(st.get("robots_built", 0))],
-		[UITheme.CREAM, tr("Bales by robots"), _int(st.get("robot_bales", 0))],
-		[UITheme.GOLD, tr("Parts found"), _int(st.get("parts_found", 0))],
+	_stat_card(cols[1], tr("Robots"), [
+		[tr("Robots built"), _int(st.get("robots_built", 0))],
+		[tr("Bales by robots"), _int(st.get("robot_bales", 0))],
+		[tr("Parts found"), _int(st.get("parts_found", 0))],
 	])
 	var entries := _entry_counts()
-	_stat_card(grid, tr("Exploring"), "", [
-		[UITheme.CREAM, tr("Distance traveled"), _dist(float(st.get("distance_m", 0.0)))],
-		[Color(0.5, 0.85, 1.0), tr("Memory shards read"), _int(st.get("shards_found", 0))],
-		[Color(0.83, 0.61, 1.0), tr("Codex entries"), "%d / %d" % [entries.x, entries.y]],
-		[UITheme.MUTED, tr("Time played"), _time(float(st.get("time_played", 0.0)))],
+	_stat_card(cols[2], tr("Exploring"), [
+		[tr("Distance traveled"), _dist(float(st.get("distance_m", 0.0)))],
+		[tr("Memory shards read"), _int(st.get("shards_found", 0))],
+		[tr("Codex entries"), "%d / %d" % [entries.x, entries.y]],
+		[tr("Time played"), _time(float(st.get("time_played", 0.0)))],
 	])
 	var projects := BenchLists.study_counts()
-	_stat_card(grid, tr("Progress"), "", [
-		[UITheme.GOLD, tr("Upgrades bought"), _int(st.get("upgrades_bought", 0))],
-		[Color(0.45, 0.8, 1.0), tr("Field notes logged"), _int(st.get("data_earned", 0))],
-		[Color(0.45, 0.8, 1.0), tr("Projects known"), "%d / %d" % [projects.x, projects.y]],
-		[Color(0.45, 0.8, 1.0), tr("Paid projects finished"), _int(Research.finished_count())],
-		[UITheme.GOLD, tr("Achievements"), "%d / %d" % [Achievements.shown_unlocked_count(), Achievements.shown_defs().size()]],
-		[UITheme.CREAM, tr("Best base level"), str(Achievements.best_hub_level())],
+	_stat_card(cols[2], tr("Progress"), [
+		[tr("Upgrades bought"), _int(st.get("upgrades_bought", 0))],
+		[tr("Field notes logged"), _int(st.get("data_earned", 0))],
+		[tr("Projects known"), "%d / %d" % [projects.x, projects.y]],
+		[tr("Paid projects finished"), _int(Research.finished_count())],
+		[tr("Achievements"), "%d / %d" % [Achievements.shown_unlocked_count(), Achievements.shown_defs().size()]],
+		[tr("Best base level"), str(Achievements.best_hub_level())],
 	])
 	return first
 
 
 ## A stats card; focusable so a controller can scroll through them.
-func _stat_card(parent: Control, title: String, subtitle: String, rows: Array) -> Control:
+func _stat_card(parent: Control, title: String, rows: Array) -> Control:
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", _glass(12, 14))
+	var calm: StyleBoxFlat = UITheme.row_box()
+	calm.set_content_margin_all(16)
+	var lit: StyleBoxFlat = calm.duplicate()
+	lit.border_color = Color(UITheme.ICE, 0.6)
+	pc.add_theme_stylebox_override("panel", calm)
 	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	pc.focus_mode = Control.FOCUS_ALL
-	pc.set_meta("own_focus_ring", true)  # [v6screens] its border turns gold on focus (tools/ui_audit.gd)
+	pc.set_meta("own_focus_ring", true)  # [v6screens] its border lights up on focus (tools/ui_audit.gd)
 	parent.add_child(pc)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 3)  # all six cards fit a 16:9 window without scrolling
+	vb.add_theme_constant_override("separation", 4)
 	pc.add_child(vb)
-	var th := HBoxContainer.new()
-	vb.add_child(th)
-	th.add_child(UITheme.label(title.to_upper(), 15, UITheme.GOLD))
-	if subtitle != "":
-		th.add_child(UITheme.label("  " + subtitle, 12, UITheme.MUTED))
-	var line := ColorRect.new()
-	line.color = Color(1, 1, 1, 0.07)
-	line.custom_minimum_size = Vector2(0, 1)
-	vb.add_child(line)
+	vb.add_child(UITheme.label(title.to_upper(), 14, UITheme.ICE))
+	vb.add_child(UITheme.hazard_strip())
 	for r: Array in rows:
-		vb.add_child(UITheme.stat_row(r[0], str(r[1]), str(r[2])))
-	pc.focus_entered.connect(func() -> void: pc.add_theme_stylebox_override("panel", Inst.panel(14)))
-	pc.focus_exited.connect(func() -> void: pc.add_theme_stylebox_override("panel", _glass(12, 14)))
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 8)
+		vb.add_child(hb)
+		var n := UITheme.label(str(r[0]), 15, UITheme.CREAM)
+		n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hb.add_child(n)
+		var none: bool = str(r[1]) in ["0", _kg(0.0), _dist(0.0)]
+		hb.add_child(UITheme.label(str(r[1]), 15, UITheme.MUTED if none else Color.WHITE))
+	pc.focus_entered.connect(func() -> void: pc.add_theme_stylebox_override("panel", lit))
+	pc.focus_exited.connect(func() -> void: pc.add_theme_stylebox_override("panel", calm))
 	return pc
 
 

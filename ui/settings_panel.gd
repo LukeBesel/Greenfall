@@ -8,12 +8,16 @@ extends Control
 ## tabs, B / Esc closes.
 
 signal closed
+## The Speed test row was pressed (shown only while the host offers it: in the game).
+signal speed_test_requested
 
 const TABS: Array[String] = ["Basics", "Audio", "Graphics", "Controls", "Gameplay", "Accessibility"]  # l10n
 const ROW_W: float = 300.0
 const BIND_W: float = 190.0
 const CLEAR_W: float = 64.0
-const LIST_H: float = 510.0  # the list at full height
+const ROW_H: float = 48.0  # every row, with or without a second line under it
+const HINT_PX: int = 14
+const LIST_H: float = 496.0  # the list at full height
 const EDGE: float = 18.0  # clear space kept above and below the panel
 ## Seconds a rebind capture waits before giving up (pad-only players have no Esc).
 const CAPTURE_TIMEOUT: float = 8.0
@@ -23,7 +27,10 @@ const UI_SCALES: Array[float] = [0.8, 0.9, 1.0, 1.1, 1.25, 1.4, 1.5]
 
 ## Darken whatever is behind the panel (off when the host already dims).
 var dim_background: bool = true
+## The pause menu turns this on in test builds: a Speed test row on the Graphics page.
+var offer_speed_test: bool = false
 var is_open: bool = false
+var _licenses: LicensesPage
 
 var _tab_buttons: Array[Button] = []
 var _pages: Array[VBoxContainer] = []
@@ -45,8 +52,6 @@ var _capture_t: float = 0.0
 var _capture_held: Dictionary = {}
 var _back_down: InputEventJoypadButton
 var _back_t: float = 0.0
-## What the last binding changed besides itself, or why it was not possible.
-var _bind_says: String = ""
 ## "More controls": built when unfolded, gone when folded.
 var _fold: VBoxContainer
 var _fold_button: Button
@@ -87,14 +92,14 @@ func _ready() -> void:
 
 	var head := HBoxContainer.new()
 	vb.add_child(head)
-	var title := UITheme.label(tr("SETTINGS"), 28, BenchKit.HOLO)  # [ui2]
+	var title: Control = Inst.header(tr("SETTINGS"))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
-	var hint := PromptLabel.new(tr("{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"), 13)  # [deck]
+	var hint := PromptLabel.new(tr("{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"), 14)  # [deck]
 	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(hint)
 	_tabs_hint = hint
-	_back_hint = PromptLabel.new(tr("{ui_cancel}  back"), 13)  # [ui5] Basics has one tab: no "switch tabs"
+	_back_hint = PromptLabel.new(tr("{ui_cancel}  back"), 14)  # [ui5] Basics has one tab: no "switch tabs"
 	_back_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_back_hint)
 
@@ -108,11 +113,9 @@ func _ready() -> void:
 		b.text = tr(TABS[i]).to_upper()
 		b.toggle_mode = true
 		b.button_group = group
-		b.custom_minimum_size = Vector2(0, 36)
+		b.custom_minimum_size = Vector2(0, 38)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		Inst.tab(b,false)
-		b.add_theme_stylebox_override("pressed", UITheme.box(Color("603716cf"), UITheme.GOLD, 1, 2, 4))
-		b.add_theme_color_override("font_pressed_color", UITheme.GOLD)
+		_tab_look(b, false)
 		b.add_theme_font_size_override("font_size", 15)
 		b.toggled.connect(func(on: bool) -> void:
 			if on:
@@ -121,7 +124,7 @@ func _ready() -> void:
 		tabs.add_child(b)
 		_tab_buttons.append(b)
 	var rule := ColorRect.new()
-	rule.color = Color("69dff965")
+	rule.color = Color(UITheme.ICE, 0.22)
 	rule.custom_minimum_size = Vector2(0, 1)
 	vb.add_child(rule)
 
@@ -148,20 +151,22 @@ func _ready() -> void:
 	var foot := HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 10)
 	vb.add_child(foot)
-	_footer_note = UITheme.label("", 13, UITheme.MUTED)
+	_footer_note = UITheme.label("", HINT_PX, UITheme.MUTED)
+	_footer_note.custom_minimum_size.y = 40.0  # two lines: a longer note never moves the panel
 	_footer_note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_footer_note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_footer_note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_footer_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	foot.add_child(_footer_note)
 	_reset = Button.new()
 	Inst.tab(_reset,false)
-	_reset.custom_minimum_size = Vector2(126, 36)
+	_reset.custom_minimum_size = Vector2(126, 38)
 	_reset.pressed.connect(_reset_pressed)
 	UITheme.juice(_reset)
 	foot.add_child(_reset)
 	_back = Button.new()
 	Inst.tab(_back,false)
-	_back.custom_minimum_size = Vector2(126, 36)
+	_back.custom_minimum_size = Vector2(126, 38)
 	_back.pressed.connect(_back_pressed)
 	UITheme.juice(_back)
 	foot.add_child(_back)
@@ -172,6 +177,17 @@ func _ready() -> void:
 	_fit()
 	get_viewport().size_changed.connect(_fit)
 	_panel.minimum_size_changed.connect(_fit)  # wrapped text finds its height after the first layout
+
+
+## The open tab is cyan with a bar under it, the others quiet (Inst.tab), pressed or not.
+static func _tab_look(b: Button, on: bool) -> void:
+	Inst.tab(b, on)
+	var open_box: StyleBox = b.get_theme_stylebox("normal") if on else b.get_theme_stylebox("hover")
+	b.add_theme_stylebox_override("pressed", open_box)
+	b.add_theme_stylebox_override("hover_pressed", open_box)
+	b.add_theme_color_override("font_hover_pressed_color", Inst.tab_ink(true))
+	b.add_theme_stylebox_override("focus", FocusRing.empty_box())  # the ring is the one focus mark
+	b.set_meta("own_focus_ring", true)
 
 
 ## [l10n] Rebuilds the pages after a language change so every row shows the new language, and
@@ -256,9 +272,15 @@ func close_panel() -> void:
 
 func _reset_prompt(confirm: bool) -> void:
 	_confirm_reset = confirm
-	_footer_note.text = tr("Reset %s?") % tr(TABS[_tab]) if confirm else tr("Changes are saved automatically.")
+	_say(tr("Reset %s?") % tr(TABS[_tab]) if confirm else tr("Changes are saved automatically."), UITheme.CREAM if confirm else UITheme.MUTED)
 	_reset.text = tr("Confirm") if confirm else tr("Reset to defaults")
 	_back.text = tr("Cancel") if confirm else tr("Back")
+
+
+## The line beside the buttons at the bottom, always in view: what is asked, what just happened.
+func _say(text: String, col: Color = UITheme.MUTED) -> void:
+	_footer_note.text = text
+	_footer_note.add_theme_color_override("font_color", col)
 
 
 func _reset_pressed() -> void:
@@ -272,6 +294,7 @@ func _reset_pressed() -> void:
 		_quality_applied = -1
 	Settings.reset_tab(TABS[_tab])
 	_relocalize()  # Also refresh shared sliders, bindings and translated option lists.
+	_say(tr("This page is back to how it was at the start."), UITheme.ICE)
 	_reset.grab_focus()
 	Audio.play("click", 0.9, -8.0)
 
@@ -286,6 +309,11 @@ func _back_pressed() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
+		return
+	if _licenses != null:  # it is on top: only its own keys
+		if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
+			_licenses.close()
+			get_viewport().set_input_as_handled()
 		return
 	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 		_back_pressed()
@@ -337,6 +365,8 @@ static func picker_languages() -> Array:
 
 
 var _look_slider: HSlider
+## The renderer chosen when the game started (-1: not read yet): another choice waits for a restart.
+static var _renderer_at_start: int = -1
 
 
 ## [g4pad] The look speed of the device in use, as the Basics row shows it (x0.5 .. x2.0).
@@ -347,7 +377,7 @@ static func _look_speed() -> float:
 ## [ui2] The few settings most players want, then a way to everything else.
 func _build_basics(p: VBoxContainer) -> void:
 	# [ui5] No "Basics" caption (the tab says it), so the last row fits above the footer.
-	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
+	_slider(p, tr("Overall volume"), Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
 		Audio.apply_volumes())
 	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
@@ -398,6 +428,7 @@ func _show_tab(i: int) -> void:
 	_reset_prompt(false)
 	for p: int in _pages.size():
 		_pages[p].visible = p == i
+		_tab_look(_tab_buttons[p], p == i)
 	_scroll.scroll_vertical = 0
 	_link_focus()
 
@@ -438,29 +469,29 @@ func _mix_sliders(p: VBoxContainer, with_sfx: bool) -> void:
 		_slider(p, tr("Sound effects"), Settings.sfx_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 			Settings.sfx_volume = v
 			Audio.apply_volumes()
-			Audio.play("pop", 1.0, -6.0))
+			Audio.play("pop", 1.0, -6.0), tr("Scooping, pressing bales and machines."))
 	_slider(p, tr("Reward sounds"), Settings.jingle_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.jingle_volume = v
 		Audio.apply_volumes()
-		Audio.play("chime", 1.0, -6.0))
+		Audio.play("chime", 1.0, -6.0), tr("The tunes and chimes when you finish or earn something.") if with_sfx else "")
 	_slider(p, tr("Wind and animals"), Settings.ambience_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.ambience_volume = v
 		Audio.apply_volumes()
-		Audio.play("bird", 1.0, -8.0))
+		Audio.play("bird", 1.0, -8.0), tr("Wind, water, birds and other animals.") if with_sfx else "")
 
 func _build_audio(p: VBoxContainer) -> void:
 	_section(p, tr("Volume"))
-	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
+	_slider(p, tr("Overall volume"), Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
-		Audio.apply_volumes())
+		Audio.apply_volumes(), tr("Everything you hear."))
 	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.music_volume = v
-		Audio.apply_volumes())
+		Audio.apply_volumes(), tr("The songs while you play and in films."))
 	_mix_sliders(p, true)
 	_slider(p, tr("Interface"), Settings.ui_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # [v6sound]
 		Settings.ui_volume = v
 		Audio.apply_volumes()
-		Audio.play("click", 1.0, -6.0))
+		Audio.play("click", 1.0, -6.0), tr("Clicks in menus like this one."))
 	AccessRows.audio(self, p)
 
 
@@ -477,10 +508,17 @@ func _build_graphics(p: VBoxContainer) -> void:
 	# [deck] Renderer: Mobile is lighter on old integrated GPUs (always the Low look). Restart needed.
 	var methods: Array[String] = ["forward_plus", "mobile"]
 	var cur_m: int = 1 if Settings.renderer_override() == "mobile" else 0
-	var running: String = RenderingServer.get_current_rendering_method()
-	_cycler(p, tr("Renderer"), [tr("Standard"), tr("Light")], cur_m, func(i: int) -> void:
-		Settings.set_renderer_override(methods[i]),
-		tr("Light suits older integrated graphics. Restart the game to change it (now: %s).") % (tr("Standard") if running == "forward_plus" else tr("Light")))
+	if _renderer_at_start < 0:
+		_renderer_at_start = cur_m
+	var hint_l: Array[Label] = [null]
+	var say: Callable = func(i: int) -> void:
+		var waits: bool = i != _renderer_at_start
+		hint_l[0].text = tr("Restart the game to switch.") if waits else tr("Light can run better on an older computer.")
+		hint_l[0].add_theme_color_override("font_color", UITheme.GOLD if waits else UITheme.MUTED)
+	hint_l[0] = _cycler(p, tr("Renderer"), [tr("Standard"), tr("Light")], cur_m, func(i: int) -> void:
+		Settings.set_renderer_override(methods[i])
+		say.call(i), " ")
+	say.call(cur_m)
 	var scales: Array[float] = [0.5, 0.67, 0.75, 0.85, 1.0]
 	var idx: int = 4
 	for k: int in scales.size():
@@ -495,14 +533,19 @@ func _build_graphics(p: VBoxContainer) -> void:
 		Settings.apply_display())
 	_toggle(p, tr("V-Sync"), Settings.vsync, func(v: bool) -> void:
 		Settings.vsync = v
-		Settings.apply_display())
+		Settings.apply_display(), tr("Stops the picture from tearing when you look around."))
+	if offer_speed_test:
+		var go := _value_button()
+		go.text = tr("Start the test")
+		go.pressed.connect(func() -> void: speed_test_requested.emit())
+		_row(p, tr("Speed test"), go, tr("Walks a short route by itself and shows how smoothly the game runs."))
 
 
 func _build_controls(p: VBoxContainer) -> void:
-	_section(p, tr("Bindings"))
+	_section(p, tr("Keys and buttons"))
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
-	var h0 := UITheme.label(tr("ACTION   (select a binding to rebind it)"), 12, UITheme.MUTED)
+	var h0 := UITheme.label(tr("Pick a key or button to change it."), HINT_PX, UITheme.MUTED)
 	h0.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(h0)
 	for t: String in [tr("KEYBOARD / MOUSE"), tr("CONTROLLER")]:
@@ -514,25 +557,25 @@ func _build_controls(p: VBoxContainer) -> void:
 	over_clear.custom_minimum_size = Vector2(CLEAR_W, 0)
 	head.add_child(over_clear)
 	var hm := MarginContainer.new()
-	hm.add_theme_constant_override("margin_left", 8)
+	hm.add_theme_constant_override("margin_left", 6)
 	hm.add_theme_constant_override("margin_right", 8)
 	hm.add_child(head)
 	p.add_child(hm)
 	for e: Array in Settings.REBINDABLE.filter(func(row: Array) -> bool: return row[0] not in Settings.QUIET):
 		_binding_row(p, e[0], tr(e[1]))
-	_bind_warning = UITheme.label("", 13, Color(1.0, 0.45, 0.35))
+	_bind_warning = UITheme.label("", HINT_PX, ColorblindPalette.DANGER)
 	_bind_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	p.add_child(_bind_warning)
 	var reset := _value_button()
-	reset.text = tr("Reset bindings")
+	reset.text = tr("Reset keys and buttons")
 	reset.pressed.connect(func() -> void:
 		_end_capture()
-		_bind_says = ""
 		Settings.reset_bindings()
 		Settings.save_settings()
 		_refresh_bindings()
+		_say(tr("Every key and button is back to normal."), UITheme.ICE)
 		Audio.play("click", 0.9, -8.0))
-	_row(p, tr("Bindings"), reset, tr("Restore every key and controller binding."))
+	_row(p, tr("Start again"), reset, tr("Puts every key and button back to normal."))
 	_refresh_bindings()
 	_cycler(p, tr("Button prompts"), PadGlyphs.STYLE_NAMES, Settings.glyph_style, func(i: int) -> void:  # [deck]
 		Settings.glyph_style = i
@@ -545,9 +588,6 @@ func _build_controls(p: VBoxContainer) -> void:
 		func(v: float) -> String: return "x%.1f" % v,
 		func(v: float) -> void: Settings.stick_sensitivity = v)
 	_toggle(p, tr("Invert look Y"), Settings.invert_y, func(v: bool) -> void: Settings.invert_y = v)
-	_slider(p, tr("Field of view"), Settings.fov, 50.0, 90.0, 1.0,
-		func(v: float) -> String: return "%d°" % roundi(v),
-		func(v: float) -> void: Settings.fov = v)
 	_toggle(p, tr("Mouse smoothing"), Settings.mouse_smoothing, func(v: bool) -> void: Settings.mouse_smoothing = v,
 		tr("Eases mouse look over a few frames."))
 	AccessRows.camera(self, p)
@@ -585,14 +625,15 @@ func _unfold(on: bool) -> void:
 
 func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
 	var row := PanelContainer.new()
-	var idle: StyleBoxFlat = UITheme.box(Color(1, 1, 1, 0.025), Color(0, 0, 0, 0), 0, 4, 6)
-	var lit: StyleBoxFlat = UITheme.box(Color(1, 0.7, 0.26, 0.08), Color(1, 0.7, 0.26, 0.35), 1, 4, 6)
+	var idle: StyleBoxFlat = _row_box(false)
+	var lit: StyleBoxFlat = _row_box(true)
+	row.custom_minimum_size.y = ROW_H - 4.0
 	row.add_theme_stylebox_override("panel", idle)
 	p.add_child(row)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	row.add_child(hb)
-	var l := UITheme.label(title, 16)
+	var l := UITheme.label(title, 17)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # a long name must not push the panel off a small screen
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -600,10 +641,13 @@ func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
 	var btns: Array[Button] = []
 	for pad: bool in [false, true]:
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(BIND_W, 32)
+		b.custom_minimum_size = Vector2(BIND_W, 34)
+		Inst.tab(b, false)
 		b.add_theme_font_size_override("font_size", 15)
 		b.pressed.connect(_begin_capture.bind(action, pad))
-		b.focus_entered.connect(func() -> void: row.add_theme_stylebox_override("panel", lit))
+		b.focus_entered.connect(func() -> void:
+			row.add_theme_stylebox_override("panel", lit)
+			_show_row.call_deferred(row))
 		b.focus_exited.connect(func() -> void: row.add_theme_stylebox_override("panel", idle))
 		hb.add_child(b)
 		btns.append(b)
@@ -614,10 +658,15 @@ func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
 		var clear := Button.new()
 		clear.text = tr("Clear", "remove a key")
 		clear.tooltip_text = tr("Leaves it without a key and a button.")
-		clear.custom_minimum_size = Vector2(CLEAR_W, 32)
+		clear.custom_minimum_size = Vector2(CLEAR_W, 34)
+		Inst.tab(clear, false)
+		clear.add_theme_stylebox_override("focus", FocusRing.empty_box())
+		clear.set_meta("own_focus_ring", true)
 		clear.add_theme_font_size_override("font_size", 13)
 		clear.pressed.connect(clear_binding.bind(action))
-		clear.focus_entered.connect(func() -> void: row.add_theme_stylebox_override("panel", lit))
+		clear.focus_entered.connect(func() -> void:
+			row.add_theme_stylebox_override("panel", lit)
+			_show_row.call_deferred(row))
 		clear.focus_exited.connect(func() -> void: row.add_theme_stylebox_override("panel", idle))
 		hb.add_child(clear)
 		btns[1].focus_neighbor_right = btns[1].get_path_to(clear)
@@ -637,11 +686,17 @@ func _refresh_bindings() -> void:
 			var b: Button = btns[k]
 			var pad: bool = k == 1
 			if action == _capture_action and pad == _capture_pad:
-				b.text = tr("press a button…") if pad else tr("press a key…")
-				b.add_theme_color_override("font_color", UITheme.GOLD)
+				b.text = "%s  %d" % [tr("press a button…") if pad else tr("press a key…"), _capture_left()]
+				_ink(b, UITheme.GOLD)
+				b.add_theme_stylebox_override("normal", Inst.box(Color("0b1f2b"), Color(UITheme.GOLD, 0.8), 1, 8))
+				b.add_theme_stylebox_override("hover", b.get_theme_stylebox("normal"))
+				b.tooltip_text = ""
 				continue
+			Inst.tab(b, false)
+			b.add_theme_stylebox_override("focus", FocusRing.empty_box())
+			b.set_meta("own_focus_ring", true)
 			var ev: InputEvent = Settings.binding(action, pad)
-			b.text = (PadGlyphs.event_name(ev) if pad else Settings.event_label(ev)) if ev else "—"  # [deck]
+			b.text = _input_name(ev, pad)  # [deck]
 			# Alternatives (e.g. arrow keys next to WASD) in the tooltip.
 			var alts: Array[String] = []
 			for o: InputEvent in InputMap.action_get_events(action):
@@ -653,14 +708,10 @@ func _refresh_bindings() -> void:
 				for o: InputEvent in InputMap.action_get_events(action):
 					if Settings.is_pad_event(o) == pad and Settings.find_conflict(action, o) == other:
 						clash = true
-			var col: Color = Color(1.0, 0.45, 0.35) if clash else (UITheme.GOLD if Settings.is_rebound(action) else UITheme.CREAM)
-			b.add_theme_color_override("font_color", col)
+			var col: Color = ColorblindPalette.DANGER if clash else (UITheme.CHOSEN_INK if _is_own(action, ev, pad) else UITheme.CREAM)
+			_ink(b, col)
 	if _bind_warning:
 		var lines: Array[String] = []
-		if _capture_action != "" and _capture_pad:
-			lines.append(tr("Hold %s to cancel.") % Settings.glyph("ui_cancel"))
-		elif _bind_says != "":
-			lines.append(_bind_says)
 		var seen: Dictionary = {}
 		for action: String in conf:
 			for other: String in conf[action]:
@@ -671,24 +722,59 @@ func _refresh_bindings() -> void:
 				var shared: String = ""
 				for o: InputEvent in InputMap.action_get_events(action):
 					if Settings.find_conflict(action, o) == other:
-						shared = Settings.event_label(o)
+						shared = _input_name(o, Settings.is_pad_event(o))
 						break
-				lines.append(tr("Conflict: %s is used by both %s and %s.") % [shared, Settings.display_name(action), Settings.display_name(other)])
+				lines.append(tr("%s does two things now: %s and %s. Change one of them.") % [shared, Settings.display_name(action), Settings.display_name(other)])
 		_bind_warning.text = "\n".join(lines)
 		_bind_warning.visible = not lines.is_empty()
-		if _footer_note and not _confirm_reset:  # the line above the list is out of sight from the rows further down
-			_footer_note.text = lines[0] if not lines.is_empty() and _tab == TABS.find("Controls") else tr("Changes are saved automatically.")
+
+
+## Every state of a key box in one colour (hover and focus kept the plain one: a clash looked fine
+## while it was chosen).
+static func _ink(b: Button, col: Color) -> void:
+	for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(k, col)
+
+
+## What a key box says: "Left click" and not "LMB".
+func _input_name(ev: InputEvent, pad: bool) -> String:
+	if ev == null:
+		return "—"
+	var mb := ev as InputEventMouseButton
+	if mb:
+		match mb.button_index:
+			MOUSE_BUTTON_LEFT: return tr("Left click")
+			MOUSE_BUTTON_RIGHT: return tr("Right click")
+			MOUSE_BUTTON_MIDDLE: return tr("Middle click")
+	return PadGlyphs.event_name(ev) if pad else Settings.event_label(ev)
+
+
+## The player changed this box (the key or the controller button, each for itself).
+static func _is_own(action: String, ev: InputEvent, pad: bool) -> bool:
+	if ev == null or not Settings.is_rebound(action):
+		return false
+	for d: InputEvent in Settings._defaults.get(action, []):
+		if Settings.is_pad_event(d) == pad:
+			return not Settings.same_event(d, ev)
+	return true
+
+
+## Whole seconds until a waiting box gives up.
+func _capture_left() -> int:
+	return ceili(CAPTURE_TIMEOUT - _capture_t)
 
 
 func _begin_capture(action: String, pad: bool) -> void:
+	_reset_prompt(false)
 	_capture_action = action
 	_capture_pad = pad
 	_capture_t = 0.0
 	_capture_held = Settings.pushed_axes()
 	_back_down = null
 	_back_t = 0.0
-	_bind_says = ""
 	_refresh_bindings()
+	_say(tr("Press the controller button for %s. Wait to keep the old one.") % Settings.display_name(action) + " " + tr("Hold %s to cancel.") % Settings.glyph("ui_cancel") if pad \
+		else tr("Press the key for %s. Esc keeps the old one.") % Settings.display_name(action), UITheme.GOLD)
 	Audio.play("click", 1.1, -8.0)
 
 
@@ -698,14 +784,18 @@ func _end_capture() -> void:
 	_capture_action = ""
 	_back_down = null
 	_refresh_bindings()
+	_say(tr("Nothing changed."))
 
 
 func _process(delta: float) -> void:
 	if _capture_action == "":
 		return
+	var left: int = _capture_left()
 	_capture_t += delta
 	if _back_down:
 		_back_t += delta
+	if _capture_left() != left:
+		_refresh_bindings()
 	if _capture_t > CAPTURE_TIMEOUT or _back_t >= HOLD_TO_CANCEL:
 		_end_capture()
 
@@ -803,31 +893,32 @@ static func _is_wheel(mb: InputEventMouseButton) -> bool:
 
 
 ## Binds `ev` to `action` (primary binding of its kind), saves, and refreshes the rows. What had it
-## before takes the old one in exchange (Settings.bind), and the warning line says so.
+## before takes the old one in exchange (Settings.bind), and the line at the bottom says so.
 func apply_binding(action: String, ev: InputEvent) -> void:
 	var done: Dictionary = Settings.bind(action, ev)
-	_bind_says = _bind_story(action, ev, done)
 	Settings.save_settings()
 	_refresh_bindings()
+	_say_bound(action, ev, done)
 	Audio.play("click" if done["ok"] else "buzz", 1.2, -8.0)
 
 
-static func _name_of(ev: InputEvent) -> String:
-	return PadGlyphs.event_name(ev) if Settings.is_pad_event(ev) else Settings.event_label(ev)
-
-
-func _bind_story(action: String, ev: InputEvent, done: Dictionary) -> String:
+## The line at the bottom says what the new key did: where the old one went, or why it was not possible.
+func _say_bound(action: String, ev: InputEvent, done: Dictionary) -> void:
+	var key: String = _input_name(ev, Settings.is_pad_event(ev))
 	var why: String = done["why"]
 	if why != "":
 		if Settings._bound(why, ev) and why not in Settings._set_of(action):
-			return tr("%s is already %s there. Choose another one.") % [_name_of(ev), Settings.display_name(why)]
-		return tr("%s would be left without a button. Give it another one first.") % Settings.display_name(why)
-	var others: Array = (done["others"] as Array).map(func(other: String) -> String: return Settings.display_name(other))
-	if others.is_empty():
-		return ""
-	if done["got"]:
-		return tr("%s was used by %s, which is on %s now.") % [_name_of(ev), ", ".join(PackedStringArray(others)), _name_of(done["got"])]
-	return tr("%s is not used by %s any more.") % [_name_of(ev), ", ".join(PackedStringArray(others))]
+			_say(tr("%s is already %s there. Choose another one.") % [key, Settings.display_name(why)], ColorblindPalette.DANGER)
+		else:
+			_say(tr("%s would be left without a button. Give it another one first.") % Settings.display_name(why), ColorblindPalette.DANGER)
+		return
+	var others: String = ", ".join(PackedStringArray((done["others"] as Array).map(func(other: String) -> String: return Settings.display_name(other))))
+	if others == "":
+		_say(tr("%s: now on %s.") % [Settings.display_name(action), key], UITheme.ICE)
+	elif done["got"]:
+		_say(tr("%s was used by %s, which is on %s now.") % [key, others, _input_name(done["got"], Settings.is_pad_event(done["got"]))], UITheme.ICE)
+	else:
+		_say(tr("%s is not used by %s any more.") % [key, others], UITheme.ICE)
 
 
 ## Both the key and the button go; one of them alone is a matter of choosing the other again.
@@ -835,7 +926,7 @@ func clear_binding(action: String) -> void:
 	_end_capture()
 	for pad: bool in [false, true]:
 		Settings.clear_binding(action, pad)
-	_bind_says = ""
+	_reset_prompt(false)
 	Settings.save_settings()
 	_refresh_bindings()
 	Audio.play("click", 0.9, -8.0)
@@ -851,16 +942,44 @@ func _build_gameplay(p: VBoxContainer) -> void:
 		Settings.language = codes[i]
 		Settings.apply_language()
 		_relocalize.call_deferred())  # [v6screens] the hint named the test language, which players no longer see
-	# [a11y] Camera shake and Reduced motion moved to Accessibility > Motion.
+	# [a11y] Reduced motion is on Accessibility > Motion.
 	_section(p, tr("Interface"))
 	# [v6screens] No "Number format" (the HUD, the workbench and the map never used it) and no
 	# "Best-value tags" (the workbench lists have no upgrade cards to tag): options that did nothing.
 	_toggle(p, tr("Show control hints"), Settings.show_control_hints, func(on: bool) -> void:
-		Settings.show_control_hints = on)
+		Settings.show_control_hints = on, tr("The small list of keys in the corner while you play."))
 	_toggle(p, tr("Lumi and Juno's chats"), Settings.companion_chats, func(on: bool) -> void:
 		Settings.companion_chats = on, tr("Now and then they share a thought. Just for fun."))
 	_cycler(p, tr("HUD"), [tr("Full", "HUD mode"), tr("Minimal"), tr("Hidden")], Settings.hud_mode, func(i: int) -> void:  # [hud]
 		Settings.hud_mode = i, tr("Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."))
+	_section(p, tr("Camera"))
+	_slider(p, tr("Field of view"), Settings.fov, 50.0, 90.0, 1.0,
+		func(v: float) -> String: return "%d°" % roundi(v),
+		func(v: float) -> void: Settings.fov = v)
+	_slider(p, tr("Camera shake"), Settings.shake_intensity, 0.0, 1.0, 0.05, _pct,
+		func(v: float) -> void: Settings.shake_intensity = v)
+	_section(p, tr("About"))
+	var lic := _value_button()
+	lic.text = tr("Read")
+	lic.pressed.connect(open_licenses)
+	_licenses_btn = lic
+	_row(p, tr("Licenses"), lic, tr("Notices for the engine, fonts, models and textures."))
+
+
+var _licenses_btn: Button
+
+
+## The notices the game has to carry, over this panel. Back or Esc returns to the row.
+func open_licenses() -> void:
+	if _licenses != null:
+		return
+	_licenses = LicensesPage.new()
+	add_child(_licenses)
+	_licenses.closed.connect(func() -> void:
+		_licenses.queue_free()
+		_licenses = null
+		if is_instance_valid(_licenses_btn) and _licenses_btn.is_visible_in_tree():
+			_licenses_btn.grab_focus())
 
 
 ## [a11y] Every accessibility option in one place, each with a line on what it does. Every change
@@ -900,8 +1019,6 @@ func _build_access(p: VBoxContainer) -> void:
 	_section(p, tr("Motion"))
 	_toggle(p, tr("Reduced motion"), Settings.reduced_motion, func(v: bool) -> void: Settings.reduced_motion = v,
 		tr("No screen flashes, shaking or flicker; a steadier camera."))
-	_slider(p, tr("Camera shake"), Settings.shake_intensity, 0.0, 1.0, 0.05, _pct,
-		func(v: float) -> void: Settings.shake_intensity = v)
 	AccessRows.motion(self, p)
 	AccessRows.holding(self, p)
 	AccessRows.help(self, p)
@@ -914,7 +1031,8 @@ func _pct(v: float) -> String:
 
 
 func _section(p: VBoxContainer, text: String) -> void:
-	var l := UITheme.label(text.to_upper(), 12, UITheme.GOLD.darkened(0.1))
+	var l := UITheme.label(text.to_upper(), 13, Color(UITheme.ICE, 0.85))
+	l.add_theme_font_override("font", UITheme.face("semibold", 1))
 	if p.get_child_count() > 0:
 		var gap := Control.new()
 		gap.custom_minimum_size = Vector2(0, 8)
@@ -922,13 +1040,22 @@ func _section(p: VBoxContainer, text: String) -> void:
 	p.add_child(l)
 
 
+## A row's box: a hairline under it, or cyan glass while its control has the focus.
+static func _row_box(on: bool) -> StyleBoxFlat:
+	var sb: StyleBoxFlat = Inst.box(Inst.SHELL if on else Color.TRANSPARENT, Color(UITheme.ICE, 0.45 if on else 0.14), 1 if on else 0, 6)
+	sb.border_width_bottom = 1
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 4
+	return sb
+
+
 ## A row: label (and optional hint) on the left, the control on the right. The row lights up
-## while its control has focus.
-func _row(p: VBoxContainer, text: String, ctl: Control, hint: String = "", focus_ctl: Control = null) -> void:
+## while its control has focus. Returns the hint's label (null without one).
+func _row(p: VBoxContainer, text: String, ctl: Control, hint: String = "", focus_ctl: Control = null) -> Label:
 	var row := PanelContainer.new()
-	var idle := Inst.box(Color.TRANSPARENT,Color("a9eaff2a"),0,6)
-	idle.border_width_bottom = 1
-	var lit: StyleBoxFlat = UITheme.box(Color(1, 0.7, 0.26, 0.08), Color(1, 0.7, 0.26, 0.35), 1, 4, 8)
+	var idle: StyleBoxFlat = _row_box(false)
+	var lit: StyleBoxFlat = _row_box(true)
+	row.custom_minimum_size.y = ROW_H
 	row.add_theme_stylebox_override("panel", idle)
 	p.add_child(row)
 	var hb := HBoxContainer.new()
@@ -942,8 +1069,9 @@ func _row(p: VBoxContainer, text: String, ctl: Control, hint: String = "", focus
 	var tl: Label = UITheme.label(text, 17)
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # [v6screens] long names wrap instead of pushing the panel off a small screen
 	lv.add_child(tl)
+	var h: Label = null
 	if hint != "":
-		var h := UITheme.label(hint, 12, UITheme.MUTED)
+		h = UITheme.label(hint, HINT_PX, UITheme.MUTED)
 		h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lv.add_child(h)
 	ctl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -951,8 +1079,22 @@ func _row(p: VBoxContainer, text: String, ctl: Control, hint: String = "", focus
 	var f: Control = focus_ctl if focus_ctl else ctl
 	f.set_meta("row_ctl", true)
 	f.set_meta("own_focus_ring", true)  # [v6screens] the whole row lights up (tools/ui_audit.gd)
-	f.focus_entered.connect(func() -> void: row.add_theme_stylebox_override("panel", lit))
+	f.focus_entered.connect(func() -> void:
+		row.add_theme_stylebox_override("panel", lit)
+		_show_row.call_deferred(row))
 	f.focus_exited.connect(func() -> void: row.add_theme_stylebox_override("panel", idle))
+	return h
+
+
+## The whole row in view, not only its slider (the list follows the focused control alone: the top
+## of the first row was cut on a small screen). The first row brings its section's name along.
+func _show_row(row: Control) -> void:
+	if _scroll == null or not is_instance_valid(row) or not row.is_visible_in_tree() or not _scroll.is_ancestor_of(row):
+		return
+	if row.position.y < 64.0:
+		_scroll.scroll_vertical = 0
+	else:
+		_scroll.ensure_control_visible(row)
 
 
 func _value_button() -> Button:
@@ -964,10 +1106,11 @@ func _value_button() -> Button:
 
 
 ## A value picker: press (or right) for next, left for previous. One focus stop per row.
-func _cycler(p: VBoxContainer, text: String, options: Array, index: int, cb: Callable, hint: String = "") -> void:
+func _cycler(p: VBoxContainer, text: String, options: Array, index: int, cb: Callable, hint: String = "") -> Label:
 	var b: Button = _value_button()
+	_draw_arrows(b)
 	var state: Array[int] = [clampi(index, 0, options.size() - 1)]
-	var show_: Callable = func() -> void: b.text = "‹   %s   ›" % options[state[0]]
+	var show_: Callable = func() -> void: b.text = str(options[state[0]])
 	var step: Callable = func(d: int) -> void:
 		state[0] = wrapi(state[0] + d, 0, options.size())
 		show_.call()
@@ -990,7 +1133,21 @@ func _cycler(p: VBoxContainer, text: String, options: Array, index: int, cb: Cal
 			elif Settings.just_pressed(e, "ui_right"):
 				step.call(1)
 			b.accept_event())  # also the rest of a stick's push, or the focus walks off the row
-	_row(p, text, b, hint)
+	return _row(p, text, b, hint)
+
+
+## The arrows of a value picker, at the ends of its box, so they stay put while the value changes.
+static func _draw_arrows(b: Button) -> void:
+	for k: String in ["normal", "hover", "pressed"]:  # the value keeps clear of them
+		var sb: StyleBox = b.get_theme_stylebox(k)
+		sb.content_margin_left = 28
+		sb.content_margin_right = 28
+	b.draw.connect(func() -> void:
+		var y: float = roundf(b.size.y * 0.5)
+		var col := Color(UITheme.ICE, 1.0 if b.is_hovered() or b.has_focus() else 0.7)
+		for side: float in [-1.0, 1.0]:
+			var x: float = 16.0 if side < 0.0 else b.size.x - 16.0
+			b.draw_polyline(PackedVector2Array([Vector2(x - 2.5 * side, y - 5.0), Vector2(x + 2.5 * side, y), Vector2(x - 2.5 * side, y + 5.0)]), col, 1.8, true))
 
 
 func _toggle(p: VBoxContainer, text: String, value: bool, cb: Callable, hint: String = "") -> void:
@@ -1017,7 +1174,7 @@ func _toggle(p: VBoxContainer, text: String, value: bool, cb: Callable, hint: St
 	_row(p, text, b, hint)
 
 
-func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable) -> void:
+func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable, hint: String = "") -> void:
 	var hb := HBoxContainer.new()
 	hb.custom_minimum_size = Vector2(ROW_W, 36)
 	hb.add_theme_constant_override("separation", 10)
@@ -1030,8 +1187,10 @@ func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float,
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	s.custom_minimum_size = Vector2(0, 30)
 	s.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	s.add_theme_stylebox_override("grabber_area", UITheme.box(Color(UITheme.ICE, 0.85), Color.TRANSPARENT, 0, 1, 2))
+	s.add_theme_stylebox_override("grabber_area_highlight", UITheme.box(UITheme.ICE, Color.TRANSPARENT, 0, 1, 2))
 	hb.add_child(s)
-	var val := UITheme.label(fmt.call(value), 15, UITheme.GOLD)
+	var val := UITheme.label(fmt.call(value), 15, UITheme.CREAM)
 	val.custom_minimum_size = Vector2(52, 0)
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hb.add_child(val)
@@ -1039,7 +1198,7 @@ func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float,
 		val.text = fmt.call(v)
 		cb.call(v)
 		Settings.save_settings())
-	_row(p, text, hb, "", s)
+	_row(p, text, hb, hint, s)
 
 
 # --- [v1menu] Quality preset changes, applied once the player stops cycling ----------------
@@ -1079,18 +1238,29 @@ func _apply_quality_now() -> void:
 # --- [a11y] Live samples on the Accessibility tab ---------------------------------------------
 
 ## The subtitle bar as it will look: the speaker's name, a sample line, the chosen size and backing.
-class SubtitleSample extends CenterContainer:
+class SubtitleSample extends PanelContainer:
 	var _pill: PanelContainer
 	var _tag: Label
 	var _text: Label
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		custom_minimum_size = Vector2(0, 64)
-		# A slice of daylight behind it, so the backing has something to hold against.
-		var sky := PanelContainer.new()
+		custom_minimum_size = Vector2(0, 96)
+		# A slice of daylight over ground behind it, so the backing has something to hold against.
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.52, 0.56, 1.0])
+		g.colors = PackedColorArray([Color("7fa3ad"), Color("b3bfb8"), Color("6d6f62"), Color("4c4f47")])
+		var tex := GradientTexture2D.new()
+		tex.gradient = g
+		tex.width = 8
+		tex.height = 96
+		tex.fill_to = Vector2(0, 1)
+		var view := StyleBoxTexture.new()
+		view.texture = tex
+		view.set_content_margin_all(12)
+		add_theme_stylebox_override("panel", view)
+		var sky := CenterContainer.new()
 		sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		sky.add_theme_stylebox_override("panel", UITheme.box(Color(0.46, 0.55, 0.58, 0.9), Color(0, 0, 0, 0), 0, 8, 10))
 		add_child(sky)
 		_pill = PanelContainer.new()
 		_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE

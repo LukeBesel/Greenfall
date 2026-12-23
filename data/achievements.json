@@ -482,7 +482,7 @@
   {
    "id": "hub_2",
    "name": "Home Improvements",
-   "desc": "Upgrade the hub.",
+   "desc": "Upgrade a base.",
    "icon": "gear",
    "cond": {
     "type": "hub_level",
@@ -492,7 +492,7 @@
   {
    "id": "hub_5",
    "name": "Hub Sweet Hub",
-   "desc": "Reach hub level 5.",
+   "desc": "Reach base level 5.",
    "icon": "rocket",
    "cond": {
     "type": "hub_level",

@@ -257,8 +257,8 @@ func test_a_tap_of_b_binds_and_a_long_press_cancels() -> void:
 func test_the_page_says_what_was_swapped() -> void:
 	var sp: SettingsPanel = await _panel()
 	sp.apply_binding("open_globe", Settings._key(KEY_ESCAPE))
-	assert_true(sp._bind_warning.visible)
-	assert_string_contains(sp._bind_warning.text, Settings.display_name("pause"))
+	assert_true(sp._footer_note.is_visible_in_tree(), "the line at the bottom, in view from every row")
+	assert_string_contains(sp._footer_note.text, Settings.display_name("pause"))
 
 
 func test_more_controls_has_a_row_for_every_other_action() -> void:

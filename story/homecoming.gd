@@ -81,6 +81,8 @@ func play() -> void:
 	add_child(_c)
 	_c.begin()
 	_c.fade_to(1.0, 0.3)
+	if is_instance_valid(Subtitles.current):
+		Subtitles.current.clear()  # a line from the yard still waiting its turn would hold up the film's own
 	_c.prepare_stage()  # the ark and its sky in the dark, the vault while the rocket docks
 	await get_tree().create_timer(0.35).timeout
 	if not await _c.stage_built("space"):
@@ -98,7 +100,8 @@ func play() -> void:
 	# Cine.end restores controls and fades back to the play camera. Have
 	# Lumi in place before either that fade or the credits fade reveals him.
 	_land_lumi()
-	await _c.end()
+	await _c.end(not credits_due)  # straight into the title: the yard and its HUD flashed up in between
+	var black: Cine = _c if credits_due else null
 	_c = null
 	# Homeward.save persists the profile only. After the launch lock clears,
 	# checkpoint the world's last seed and ending flags before the roll, and
@@ -108,31 +111,43 @@ func play() -> void:
 	Homeward.save()
 	Audio.music_sting("level_up")
 	if credits_due:
-		var roll: CreditsRoll = CreditsRoll.play(world)
+		var roll: CreditsRoll = CreditsRoll.play(world, true)
+		black.queue_free()
 		await roll.finished
 	playing = false
 	queue_free()
 
 
-func _say(lines: Array, i: int) -> void:
-	var name_s: String = str(GameState.flags.get("patch_name", "Lumi"))
-	_c.wren(tr(str(lines[i][0])).format({"name": name_s}), 2)
+static func _spoken(line: Array) -> String:
+	return str(TranslationServer.translate(str(line[0]))).format({"name": str(GameState.flags.get("patch_name", "Lumi"))})
 
 
-static func _slot(l: Array) -> float:
-	return Subtitles.film_slot(TranslationServer.translate(str(l[0])), float(l[1]))
+const FIRST_LINE_AT := 0.6
+## A line may still be up this long after its picture's planned end; the picture waits for it, no longer.
+const LATE_MAX_S := 10.0
 
 
-## Plays a line list over `extra` seconds while f(t) runs each frame. `lead`: seconds before the
-## first line, for one that is already up. Returns true if skipped.
-func _run(lines: Array, f: Callable, extra: float = 0.0, lead: float = 0.0) -> bool:
-	var total: float = extra + lead
+## When each line starts, and last the second after the final one, in the language in use. A line gets the time
+## the subtitle bar needs to show it, never less than the script gives it: the bar says one line at a time, so
+## with shorter slots every line came later, and the last ones over 16 s of black.
+static func line_times(lines: Array) -> Array[float]:
+	var out: Array[float] = [FIRST_LINE_AT]
 	for l: Array in lines:
-		total += _slot(l)
+		out.append(out[-1] + maxf(float(l[1]), Subtitles.total_time(_spoken(l), Subtitles.hold_now()) + 0.1))
+	return out
+
+
+func _talking() -> bool:
+	return is_instance_valid(Subtitles.current) and Subtitles.current.is_busy()
+
+
+## Plays a line list while f(t) runs each frame, then `extra` seconds more. Returns true if skipped.
+func _run(lines: Array, f: Callable, extra: float = 0.0) -> bool:
+	var at: Array[float] = line_times(lines)
+	var total: float = at[-1] + extra
 	var t: float = 0.0
-	var next_line: float = 0.6 + lead
 	var li: int = 0
-	while t < total:
+	while t < total or (t < total + LATE_MAX_S and _talking()):
 		if _c.skipped:
 			return true
 		if get_tree().paused:
@@ -141,9 +156,8 @@ func _run(lines: Array, f: Callable, extra: float = 0.0, lead: float = 0.0) -> b
 		var dt: float = get_process_delta_time()
 		t += dt
 		HomewardDirector.shot_tick(dt)
-		if t >= next_line and li < lines.size():
-			_say(lines, li)
-			next_line += _slot(lines[li])
+		if li < lines.size() and t >= at[li]:
+			_c.wren(_spoken(lines[li]), 2)
 			li += 1
 		f.call(t, total, dt)
 		await get_tree().process_frame
@@ -236,7 +250,6 @@ func _space() -> void:
 		st.aim(Vector3(40, -22, 109), start.lerp(dock, 0.5), 46.0)
 	await _c.settle()
 	_c.fade_to(0.0, 1.2)
-	_c.caption(tr("Homecoming"))
 	Audio.film_cue("fanfare", 0.8, -8.0)
 	Audio.film_cue("roar", 0.75, -12.0)
 	var skipped: bool = await _run(SPACE_LINES if full else SPACE_LINES_AWAKE, func(t: float, total: float, _dt: float) -> void:
@@ -248,12 +261,10 @@ func _space() -> void:
 		if rocket.plume:
 			rocket.plume.power = 1.0 - smoothstep(0.36, 0.98, k)
 		SystemProps.wake_ark(ark, clampf((t / total - WAKE_FROM) / WAKE_SHARE, 0.0, 1.0), 0.0 if Settings.reduced_motion else t)
-		if t > 4.0:
-			_c.caption("")
 		if k >= 1.0 and not rocket.has_meta("docked"):
 			rocket.set_meta("docked", true)
-			Audio.play("bay_release", 0.9, -6.0)
-			st.blast(dock, 0.4, Color(0.6, 1.0, 0.7)), 2.5, Subtitles.film_slot(tr("Homecoming"), 0.0))
+			Audio.play("bay_release", 0.9, -13.0)  # it stood 10 dB over everything else
+			st.blast(dock, 0.4, Color(0.6, 1.0, 0.7)), 2.5)
 	if skipped:
 		return
 	_c.fade_to(1.0, 0.6)
@@ -290,13 +301,11 @@ func _vault() -> void:
 		st.aim(v + Vector3(2.1, 1.7, 3.0), v + Vector3(0.15, 0.95, -0.9), 44.0)
 	else:
 		st.shot(v + Vector3(2.6, 1.9, 3.2), v + Vector3(0.2, 0.95, -1.3),
-			v + Vector3(1.55, 1.45, 2.0), v + Vector3(0.18, 0.95, -0.55), 12.0, 46.0, 40.0)
+			v + Vector3(1.55, 1.45, 2.0), v + Vector3(0.18, 0.95, -0.55), line_times(VAULT_LINES)[-1] * 0.55, 46.0, 40.0)
 	await _c.settle()
 	_c.fade_to(0.0, 1.0)
 	var placed: Array[bool] = [false]
-	var first_reply := 1.2
-	for i: int in VAULT_LINES.size() - 1:
-		first_reply += _slot(VAULT_LINES[i])
+	var first_reply: float = line_times(VAULT_LINES)[VAULT_LINES.size() - 1] + 0.6
 	var skipped: bool = await _run(VAULT_LINES, func(t: float, _total: float, dt: float) -> void:
 		lumi.transform = vault_pose(t)
 		lumi.look_toward(table + Vector3.UP * 0.2 if t < TRAY_DOWN_S + 2.0 else st.cam.global_position)
@@ -318,7 +327,7 @@ func _vault() -> void:
 		for i: int in 5:
 			var at := first_reply + i * 0.88
 			if t >= at and t - dt < at:
-				Audio.play("beep", 0.8 + i * 0.08, -15.0, 0.0)
+				Audio.play("beep", 0.8 + i * 0.08, -6.0, 0.0)
 				if not Settings.reduced_motion:
 					st.note(lumi.global_position + Vector3(-0.5, 1.0, 0)), 2.0)
 	if skipped:

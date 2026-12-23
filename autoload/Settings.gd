@@ -223,9 +223,9 @@ const TAB_FIELDS := {
 	"Basics": ["master_volume", "music_volume", "jingle_volume", "ambience_volume", "fullscreen", "language"],
 	"Audio": ["master_volume", "music_volume", "sfx_volume", "jingle_volume", "ambience_volume", "ui_volume"],
 	"Graphics": ["fullscreen", "vsync", "render_scale"],
-	"Controls": ["glyph_style", "mouse_sensitivity", "stick_sensitivity", "invert_y", "fov", "mouse_smoothing"],
-	"Gameplay": ["language", "hud_mode", "show_control_hints", "companion_chats"],
-	"Accessibility": ["text_scale", "ui_scale", "subtitles_enabled", "subtitle_size", "subtitle_backing", "colorblind_mode", "reduced_motion", "shake_intensity", "hold_to_scoop"],
+	"Controls": ["glyph_style", "mouse_sensitivity", "stick_sensitivity", "invert_y", "mouse_smoothing"],
+	"Gameplay": ["language", "hud_mode", "show_control_hints", "companion_chats", "fov", "shake_intensity"],
+	"Accessibility": ["text_scale", "ui_scale", "subtitles_enabled", "subtitle_size", "subtitle_backing", "colorblind_mode", "reduced_motion", "hold_to_scoop"],
 }
 var _initial: Dictionary = {}
 

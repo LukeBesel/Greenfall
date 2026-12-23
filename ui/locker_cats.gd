@@ -10,6 +10,8 @@ var hats := OptionButton.new()
 var hint := Label.new()
 var title := Label.new()
 var count := Label.new()
+var friends := HFlowContainer.new()
+var chips: Array[Button] = []
 var action: Button
 var index := 0
 var world: Node
@@ -42,7 +44,9 @@ func _ready() -> void:
 	header.add_child(HoloFrame.step_button(1,tr("Next pet"),page))
 	left.add_child(stage)
 	stage.add_child(view)
-	left.add_child(count)
+	view.mouse_filter = Control.MOUSE_FILTER_STOP
+	view.mouse_default_cursor_shape = Control.CURSOR_DRAG
+	view.gui_input.connect(_on_view)
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.custom_minimum_size.x = 324
@@ -53,18 +57,33 @@ func _ready() -> void:
 	sample.scale = Vector3.ONE*1.85
 	sample.position = Vector3(0.022,0,-0.045)
 	view.set_model(sample)
-	var tools := HBoxContainer.new()
-	right.add_child(tools)
-	action = HoloFrame.nav_button("",equip,true)
-	HoloFrame.compact(action)
-	tools.add_child(action)
+	# Everyone at a glance: a click shows that pet, a lock is one you haven't met yet.
+	right.add_child(count)
+	friends.add_theme_constant_override("h_separation",6)
+	friends.add_theme_constant_override("v_separation",6)
+	right.add_child(friends)
+	for i in Cat.NAMES.size():
+		var chip := Button.new()
+		chip.text = Cat.NAMES[i]
+		chip.custom_minimum_size = Vector2(96,38)
+		chip.add_theme_font_size_override("font_size",16)
+		chip.pressed.connect(func() -> void: page(i-index))
+		chip.draw.connect(_mark_chip.bind(chip,i))
+		friends.add_child(chip)
+		chips.append(chip)
+	right.add_child(HSeparator.new())
 	for line in [title,count,hint]:
-		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if line!=hint else HORIZONTAL_ALIGNMENT_LEFT
-		line.add_theme_color_override("font_color",Color.WHITE if line == title else HoloFrame.EDGE)
-		line.add_theme_font_size_override("font_size",22 if line == title else (18 if line == hint else 15))
+		line.add_theme_color_override("font_color",Color.WHITE if line == title else UITheme.CREAM)
+		line.add_theme_font_size_override("font_size",22 if line == title else (18 if line == count else 16))
+	title.add_theme_font_override("font",Inst.strong())
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	right.add_child(hint)
-	right.add_child(HSeparator.new())
+	var tools := HFlowContainer.new()
+	tools.add_theme_constant_override("h_separation",8)
+	right.add_child(tools)
+	action = _action_button(equip)
+	tools.add_child(action)
 	hats.custom_minimum_size = Vector2(128,36)
 	hats.add_theme_font_size_override("font_size",16)
 	hats.add_theme_stylebox_override("normal",HoloFrame.glass(0.9,0.6,6))
@@ -85,17 +104,53 @@ func _ready() -> void:
 	hat_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	hat_bar.add_child(hat_label)
 	hat_bar.add_child(HoloFrame.step_button(1,tr("Next hat"),page_hat))
+	var back := hat_bar.get_child(0) as Button
+	var on := hat_bar.get_child(2) as Button
+	back.focus_neighbor_right = back.get_path_to(on)
+	on.focus_neighbor_left = on.get_path_to(back)
+	back.focus_neighbor_top = back.get_path_to(action)
+	action.focus_neighbor_bottom = action.get_path_to(back)
 	var orbit := world.get("orbit") as SliceOrbit if world else null
 	if orbit:
 		encounters = orbit.get_node_or_null("PetFriends") as Encounters
-	route = HoloFrame.nav_button("",_track,true)
-	HoloFrame.compact(route)
+	route = _action_button(_track)
 	tools.add_child(route)
 	hats.item_selected.connect(func(i: int) -> void:
 		if index == Cat.chosen():
 			Cat.dress(hats.get_item_metadata(i))
 			_update())
 	_update()
+
+func _action_button(what: Callable) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(180,42)
+	b.add_theme_font_size_override("font_size",16)
+	b.pressed.connect(what)
+	return b
+
+
+func _mark_chip(chip: Button, i: int) -> void:
+	if not Cat.owned(i):
+		chip.draw_set_transform(Vector2(15,chip.size.y*0.5),0.0,Vector2.ONE*0.75)
+		HoloFrame.draw_lock(chip,Vector2.ZERO)
+	elif i == Cat.chosen():  # out walking with Lumi
+		var c := Vector2(15,chip.size.y*0.5)
+		chip.draw_polyline(PackedVector2Array([c+Vector2(-5,0),c+Vector2(-1,4),c+Vector2(5,-4)]),Inst.ICE,2,true)
+
+
+func _show_friends() -> void:
+	var met := 0
+	for i in chips.size():
+		var known := Cat.owned(i)
+		met += int(known)
+		Inst.tab(chips[i],i == index)
+		for state in ["normal","hover","pressed"]:
+			chips[i].get_theme_stylebox(state).content_margin_left = 28 if not known or i == Cat.chosen() else 10
+		if not known and i != index:
+			chips[i].add_theme_color_override("font_color",Inst.DIM)
+		chips[i].queue_redraw()
+	count.text = "%s   %d / %d" % [tr("Pets"),met,Cat.NAMES.size()]
+
 
 func page_hat(step: int) -> void:
 	if not hats.disabled and index == Cat.chosen():
@@ -134,10 +189,29 @@ func _refresh_colors() -> void:
 		shades.add_child(b)
 
 
+## Drag (or the right stick) turns the pet, as every other picture in the Locker.
+func _on_view(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		_spin(event.relative.x*0.014)
+
+
+func _process(delta: float) -> void:
+	var stick := Input.get_axis("look_left", "look_right")
+	if absf(stick) > 0.2:
+		_spin(stick*delta*2.4)
+
+
+func _spin(by: float) -> void:
+	if turn and turn.is_valid():
+		turn.kill()
+	sample.rotation.y += by
+
+
 var turn: Tween
 
 func page(step: int) -> void:
 	index = wrapi(index+step,0,Cat.NAMES.size())
+	Audio.play("click",1.1,-8.0)
 	_update()
 	if turn and turn.is_valid():
 		turn.kill()
@@ -155,6 +229,7 @@ func _track() -> void:
 func equip() -> void:
 	if Cat.owned(index):
 		Cat.select(-1 if index == Cat.chosen() else index)
+		Audio.play("click",1.3,-6.0)
 		_update()
 
 func _update() -> void:
@@ -166,7 +241,7 @@ func _update() -> void:
 	sample.scale = Vector3.ONE * (1.55 if index == 10 else 1.85)
 	sample.refresh()
 	title.text = "%s   ·   %s" % [Cat.NAMES[index],tr(Cat.COATS[index])]
-	count.text = "%02d   /   %02d" % [index+1,Cat.NAMES.size()]
+	_show_friends()
 	route.visible = not known and is_instance_valid(encounters) and encounters.spots.has(index)
 	if route.visible:
 		var tracked := Waypoint.personal_pet()
@@ -179,15 +254,16 @@ func _update() -> void:
 			hats.select(i)
 	action.disabled = not known
 	action.visible = known
-	action.set_meta("selected",walking)
-	action.queue_redraw()
 	hat_bar.visible = walking and hats.item_count > 1
 	hat_label.text = tr("Hat")+"   ·   "+hats.get_item_text(hats.selected)
 	_refresh_colors()
-	route.set_meta("selected",Waypoint.personal_pet() == Cat.NAMES[index])
-	route.queue_redraw()
-	action.text = tr("Walking together") if walking else (tr("Walk together") if known else tr("Not yet friends"))
-	hint.text = Designs.companion_text(index)
+	# Amber for the one thing to do; undoing it is a quiet button.
+	if walking: Inst.secondary(action)
+	else: Inst.primary(action)
+	if Waypoint.personal_pet() == Cat.NAMES[index]: Inst.secondary(route)
+	else: Inst.primary(route)
+	action.text = tr("Leave at home") if walking else (tr("Walk together") if known else tr("Not yet friends"))
+	hint.text = (tr("Walking together")+"  ·  " if walking else "")+Designs.companion_text(index)
 	if not known:
 		hint.text = tr("Look about %d m from Landing Yard along the Garden Row road. Give a treat to make friends.") % Cat.METRES[index]
 		if route.visible and Waypoint.personal_pet() == Cat.NAMES[index]:

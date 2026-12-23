@@ -153,3 +153,16 @@ func test_a_price_says_what_is_missing() -> void:
 	assert_eq(row.get_child_count(), before + 1, "and the row on screen follows")
 	_set_look(false)
 	assert_eq(row.get_child_count(), before)
+
+
+func test_the_map_takes_a_new_palette_at_once() -> void:
+	var map := GlobeView.new()
+	add_child_autofree(map)
+	var ground: Node = map._legend.get_child(0)
+	assert_eq(ground.get_child_count(), 3, "trash, clean, green")
+	for mode: int in [1, 0]:
+		_set_look(false, mode)
+		var states: Array[int] = [PlanetData.State.JUNK, PlanetData.State.CLEAN, PlanetData.State.RESTORED]
+		for i: int in states.size():
+			var dot := ground.get_child(i).get_child(0) as Panel
+			assert_eq((dot.get_theme_stylebox("panel") as StyleBoxFlat).bg_color, map._legend_col(states[i]), "%d in mode %d" % [i, mode])

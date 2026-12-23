@@ -60,8 +60,10 @@ func _check(lines: Array[Array], end: float) -> void:
 func test_the_homecoming_gives_each_line_its_time() -> void:
 	for k: float in HOLDS:
 		Settings.subtitle_hold = k
-		for l: Array in Homecoming.SPACE_LINES + Homecoming.VAULT_LINES:
-			assert_gte(Homecoming._slot(l) + 0.001, Subtitles.total_time(tr(str(l[0])), k), str(l[0]))
+		for lines: Array in [Homecoming.SPACE_LINES, Homecoming.VAULT_LINES]:
+			var at: Array[float] = Homecoming.line_times(lines)
+			for i: int in lines.size():
+				assert_gte(at[i + 1] - at[i] + 0.001, Subtitles.total_time(Homecoming._spoken(lines[i]), k), str(lines[i][0]))
 
 
 func test_the_opening_stretches_itself() -> void:

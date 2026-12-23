@@ -57,12 +57,12 @@ static func build(body: Control) -> Control:
 static func _row(line: Dictionary) -> Control:
 	var who: String = line["who"]
 	var row := PanelContainer.new()
-	var rest := UITheme.box(Color(0.04, 0.045, 0.055, 0.85), Color(1, 1, 1, 0.07), 1, 8, 12)
+	var rest := Inst.box(Color(Inst.GRAPHITE, 0.62), Color(Inst.ICE, 0.12), 1, 12)
 	row.add_theme_stylebox_override("panel", rest)
 	row.focus_mode = Control.FOCUS_ALL
 	row.mouse_filter = Control.MOUSE_FILTER_PASS  # the wheel reaches the list
 	row.set_meta("own_focus_ring", true)
-	row.focus_entered.connect(func() -> void: row.add_theme_stylebox_override("panel", UITheme.box(Color(0.12, 0.12, 0.12, 0.95), UITheme.GOLD, 1, 8, 12)))
+	row.focus_entered.connect(func() -> void: row.add_theme_stylebox_override("panel", Inst.box(Inst.SHELL, Color(Inst.ICE, 0.45), 1, 12)))
 	row.focus_exited.connect(func() -> void: row.add_theme_stylebox_override("panel", rest))
 	var vb := VBoxContainer.new()
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE

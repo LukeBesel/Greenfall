@@ -20,7 +20,7 @@ extends CanvasLayer
 const FADE_AFTER_S: float = 6.0
 # At 720p, leave 39 px for one location row and 2 px for the divider.
 # The row's own minimum height is unreliable before its first layout.
-const TASK_H_WITH_LOCATION := 124.0
+const TASK_H_WITH_LOCATION := 130.0
 const CONTEXT_HOLD_S: float = 3.0
 const NOTIFY_LIFT: int = 250
 ## Over the safe margin: the prompt above the dock (168 px from the bottom), and key hints without room beside it.

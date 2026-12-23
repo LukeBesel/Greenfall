@@ -23,10 +23,12 @@ var open_planets: Callable = Callable()
 var planets_open: Callable = func() -> bool: return false
 var launch_home: Callable = Callable()
 var home_ready: Callable = func() -> bool: return false
-## [v6hubs] Optional line under the title ("Bases restored: 2 of 6"); "" hides it.
+## [v6hubs] Optional line beside the title ("Bases restored: 2 of 6"); "" hides it. A second line
+## (after a line break) stands under the question.
 var planet_line_fn: Callable = func() -> String: return ""
 var _planet_line: Label
 var _question: Label
+var _note: Label  # under the question: what a second line of planet_line_fn says
 var _scroll: ScrollContainer
 ## [v9c] Below the scrolling hub list: with every station and the extras listed, the list runs past
 ## the screen and "Other planets" (the way to the drive) sat at its very bottom, out of sight.
@@ -37,10 +39,11 @@ var _list: VBoxContainer
 var _first: Button
 var _hint: PromptLabel
 
-const INK := ObjectiveCard.SECONDARY
-const CREAM := ObjectiveCard.PAPER
-const GOLD := ObjectiveCard.ACCENT
-const ICE := ObjectiveCard.ICE
+const INK := UITheme.MUTED
+const CREAM := UITheme.CREAM
+const ICE := UITheme.ICE
+const W: float = 640.0
+const TEXT_W: float = 280.0
 
 
 func _ready() -> void:
@@ -52,14 +55,13 @@ func _ready() -> void:
 	_root.visible = false
 	add_child(_root)
 	var dim := ColorRect.new()
-	dim.color = Color("#030d184d")
+	dim.color = Color(0.01, 0.04, 0.07, 0.6)  # the yard behind goes quiet
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(dim)
 	var pc := PanelContainer.new()
-	ObjectiveCard.frame(pc)
-	pc.get_theme_stylebox("panel").set_content_margin_all(18)
+	pc.add_theme_stylebox_override("panel", Inst.panel(20))
 	# Leave room for the crew rate beside Fly, even with no passengers.
-	pc.custom_minimum_size = Vector2(minf(588.0, get_viewport().get_visible_rect().size.x - 40.0), 0)
+	pc.custom_minimum_size = Vector2(minf(W, get_viewport().get_visible_rect().size.x - 40.0), 0)
 	pc.set_anchors_preset(Control.PRESET_CENTER)
 	pc.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	pc.grow_vertical = Control.GROW_DIRECTION_BOTH
@@ -69,32 +71,32 @@ func _ready() -> void:
 	pc.add_child(vb)
 	var title := HBoxContainer.new()
 	title.add_theme_constant_override("separation", 12)
-	title.add_child(StepIcons.Picture.new("rocket", 28.0, GOLD))
-	var heading := Inst.text(tr("ROCKET"), 22, CREAM, UITheme.face("semibold", 2))
+	var heading := Inst.header(tr("ROCKET"))
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_child(heading)
-	_planet_line = Inst.text("", 14, ICE, UITheme.face("semibold"))
+	_planet_line = Inst.text("", 15, CREAM)
 	_planet_line.visible = false
 	title.add_child(_planet_line)
 	vb.add_child(title)
-	_question = Inst.text(tr("Where to?"), 14, INK)
+	_question = Inst.text(tr("Where to?"), 15, INK)
+	_question.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_question)
-	var line := ColorRect.new()
-	line.color = Color(INK, 0.4)
-	line.custom_minimum_size = Vector2(0, 1)
-	vb.add_child(line)
+	_note = Inst.text("", 14, INK)
+	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_note.visible = false
+	vb.add_child(_note)
 	_scroll = ScrollContainer.new()  # [v6hubs] every restored hub is listed: the list scrolls when it is long
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.follow_focus = true
 	vb.add_child(_scroll)
 	_list = VBoxContainer.new()
-	_list.add_theme_constant_override("separation", 6)
+	_list.add_theme_constant_override("separation", 8)
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_list)
 	_foot = VBoxContainer.new()  # [v9c] Launch home and Other planets stay in view under the list
-	_foot.add_theme_constant_override("separation", 6)
+	_foot.add_theme_constant_override("separation", 8)
 	vb.add_child(_foot)
-	_hint = PromptLabel.new(tr("{ui_cancel}  close"), 12)
+	_hint = PromptLabel.new(tr("{ui_cancel}  close"), 13)
 	_hint.align_center = true
 	vb.add_child(_hint)
 	get_viewport().size_changed.connect(func() -> void:  # the window or the interface scale changed under the open list
@@ -112,6 +114,8 @@ func open(prefer_planets: bool = false) -> void:
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.18)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
+	if Subtitles.current:
+		Subtitles.current.hush(3600.0)  # a spoken line waits behind the list and plays on after
 	Audio.play("blip", 1.0, -8.0, 0.04, "menu")
 	if initial:
 		initial.call_deferred("grab_focus")
@@ -123,6 +127,8 @@ func close() -> void:
 	is_open = false
 	_root.visible = false
 	EventBus.ui_modal_changed.emit(false)
+	if Subtitles.current:
+		Subtitles.current.hush(0.0)
 	closed.emit()
 
 
@@ -147,37 +153,38 @@ func _rebuild(prefer_planets: bool = false) -> Button:
 	_first = null
 	_question.text = tr("Where to?")
 	var pl_t: String = str(planet_line_fn.call())
-	_planet_line.text = pl_t
+	_planet_line.text = pl_t.get_slice("\n", 0)
 	_planet_line.visible = pl_t != ""
+	_note.text = pl_t.get_slice("\n", 1) if pl_t.contains("\n") else ""
+	_note.visible = _note.text != ""
 	var why: String = str(blocker_fn.call())
 	if why != "":
-		var l := UITheme.label(why, 13, UITheme.MUTED)
+		var l := UITheme.label(why, 15, CREAM)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_list.add_child(l)
 	var entries: Array = entries_fn.call()
 	var previous: Button
 	var preferred: Button
 	if entries.is_empty():
-		_list.add_child(UITheme.label(tr("No other bases found yet."), 13, UITheme.MUTED))
+		_list.add_child(UITheme.label(tr("No other bases found yet."), 15, UITheme.MUTED))
 	for e: Dictionary in entries:
 		var row := PanelContainer.new()
 		var marked: bool = not e.get("home", false) and str(e.get("tag", "")) != ""
-		var plate := UITheme.box(Color(ICE, 0.09 if marked else 0.025), Color(ICE, 0.42 if marked else 0.11), 1, 3, 9)
-		if marked:
-			plate.border_width_left = 3
+		var plate: StyleBoxFlat = Inst.row(marked)["normal"]
+		plate.set_content_margin_all(12)
 		row.add_theme_stylebox_override("panel", plate)
 		var hb := HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 10)
+		hb.add_theme_constant_override("separation", 12)
 		row.add_child(hb)
 		var tv := VBoxContainer.new()
 		tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tv.add_theme_constant_override("separation", 0)
+		tv.add_theme_constant_override("separation", 2)
 		# [v6hubs] Why go: name (+ HOME / NEXT STOP), town and distance, what it offers, its state.
 		var head := HBoxContainer.new()
 		head.add_theme_constant_override("separation", 8)
 		head.add_child(Inst.text(str(e["name"]), 17, CREAM, UITheme.face("semibold")))
 		if str(e.get("tag", "")) != "":
-			head.add_child(Inst.text(str(e["tag"]), 11, ICE if marked else GOLD, UITheme.face("semibold", 1)))
+			head.add_child(Inst.text(str(e["tag"]), 12, ICE if marked else INK, UITheme.face("semibold", 1)))
 		tv.add_child(head)
 		var sub_t: String = tr("%.1f km") % float(e["km"])
 		if str(e.get("town", "")) != "":
@@ -198,34 +205,39 @@ func _rebuild(prefer_planets: bool = false) -> Button:
 			detail.add_child(Inst.text("+" + BigNum.from_float(value).format(), 14, CurrencyIcon.tint(cur).lerp(Color.WHITE, 0.35), UITheme.face("semibold")))
 		tv.add_child(detail)
 		if str(e.get("offer", "")) != "":
-			var ol := Inst.text(str(e["offer"]), 14, CREAM)
+			var ol := Inst.text(str(e["offer"]), 15, CREAM)
 			ol.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			ol.custom_minimum_size = Vector2(300, 0)
+			ol.custom_minimum_size = Vector2(TEXT_W, 0)
 			tv.add_child(ol)
 		var st_t: String = str(e.get("state", ""))
+		if st_t == tr("New"):
+			st_t = tr("Not visited yet")  # "New" alone did not say what was new
 		if str(e.get("robots", "")) != "":
 			st_t = "%s  ·  %s" % [st_t, str(e["robots"])] if st_t != "" else str(e["robots"])
 		if st_t != "":
 			var status := Inst.text(st_t, 13, INK)
 			status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			status.custom_minimum_size.x = 300
+			status.custom_minimum_size.x = TEXT_W
 			tv.add_child(status)
 		if str(e.get("locked", "")) != "":
-			tv.add_child(UITheme.label(str(e["locked"]), 12, GOLD))
+			tv.add_child(UITheme.label(str(e["locked"]), 14, CREAM))
 		hb.add_child(tv)
-		var b := _button(tr("Fly"), GOLD if marked else ICE)
+		var b := _button(tr("Fly"), marked)
 		b.disabled = why != "" or str(e.get("locked", "")) != ""
 		var site: int = int(e["site"])
 		b.pressed.connect(func() -> void:
 			if is_open:
 				close()
 				picked.emit(site))
-		var fly := VBoxContainer.new()
+		# The price stands before its button. With passengers to pick, over it: the row is full.
+		var riders := not b.disabled and not (e.get("rides", []) as Array).is_empty()
+		var fly := BoxContainer.new()
+		fly.vertical = riders
 		fly.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		fly.add_theme_constant_override("separation", 3)
-		fly.add_child(b)
+		fly.add_theme_constant_override("separation", 4 if riders else 12)
 		if e.has("fare") and str(e.get("locked", "")) == "":
 			fly.add_child(_fare(float(e["fare"])))
+		fly.add_child(b)
 		hb.add_child(fly)
 		_list.add_child(row)
 		if b.disabled:
@@ -279,10 +291,10 @@ func _fare(cubes: float) -> Control:
 	line.alignment = BoxContainer.ALIGNMENT_CENTER
 	line.add_theme_constant_override("separation", 5)
 	if cubes <= 0.0:
-		line.add_child(Inst.text(tr("Free"), 13, ICE, UITheme.face("semibold")))
+		line.add_child(Inst.text(tr("Free"), 15, CREAM, UITheme.face("semibold")))
 		return line
-	line.add_child(CurrencyIcon.new("cubes", 17.0))
-	line.add_child(Inst.text(Settings.fmt(BigNum.from_float(Currencies.display_price(cubes))), 13, CREAM, UITheme.face("semibold")))
+	line.add_child(CurrencyIcon.new("cubes", 20.0))
+	line.add_child(Inst.text(Settings.fmt(BigNum.from_float(Currencies.display_price(cubes))), 15, CREAM, UITheme.face("semibold")))
 	return line
 
 
@@ -299,7 +311,7 @@ func _passengers(hb: HBoxContainer, fly: Button, site: int, rides: Array) -> voi
 		ride.text = tr("Fly with %s") % tr(str(model.get("name", passenger["type"])))
 		ride.tooltip_text = name_
 		ride.custom_minimum_size.y = 40
-		ride.add_theme_font_size_override("font_size", 13)
+		ride.add_theme_font_size_override("font_size", 14)
 		ride.pressed.connect(func() -> void:
 			if is_open:
 				close()
@@ -316,31 +328,36 @@ func _passengers(hb: HBoxContainer, fly: Button, site: int, rides: Array) -> voi
 
 ## [v6hubs] The list takes the height it needs, up to what the screen leaves.
 func _fit() -> void:
-	var room: float = maxf(160.0, get_viewport().get_visible_rect().size.y - 190.0 - _foot.get_combined_minimum_size().y)
+	var room: float = maxf(160.0, get_viewport().get_visible_rect().size.y - (228.0 if _note.visible else 200.0) - _foot.get_combined_minimum_size().y)
 	_scroll.custom_minimum_size.y = minf(_list.get_combined_minimum_size().y, room)
+	_show_row.call_deferred()
 
 
-func _button(text: String, accent := ICE) -> Button:
+## The whole row of the chosen flight is in view, not only its button.
+func _show_row() -> void:
+	await get_tree().process_frame
+	var f: Control = get_viewport().gui_get_focus_owner() if is_open else null
+	if f == null or not _list.is_ancestor_of(f):
+		return
+	for row: Node in _list.get_children():
+		if row.is_ancestor_of(f):
+			if row.get_index() == 0:
+				_scroll.scroll_vertical = 0
+			else:
+				_scroll.ensure_control_visible(row as Control)
+
+
+## `go`: the next stop. Its Fly is the one amber button of the list.
+func _button(text: String, go: bool = false) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.custom_minimum_size = Vector2(96, 42)
-	style_flight_button(b, accent)
+	if go:
+		Inst.primary(b)
+	else:
+		Inst.secondary(b)
 	return b
-
-
-static func style_flight_button(b: Button, accent := ICE) -> void:
-	b.add_theme_font_override("font", UITheme.face("semibold"))
-	b.add_theme_font_size_override("font_size", 15)
-	b.add_theme_stylebox_override("normal", UITheme.box(Color(accent, 0.09), Color(accent, 0.5), 1, 3, 8))
-	b.add_theme_stylebox_override("hover", UITheme.box(Color(accent, 0.23), accent, 1, 3, 8))
-	b.add_theme_stylebox_override("focus", UITheme.box(Color(accent, 0.18), CREAM, 2, 3, 8))
-	b.add_theme_stylebox_override("pressed", UITheme.box(Color(accent, 0.44), CREAM, 2, 3, 8))
-	b.add_theme_stylebox_override("disabled", UITheme.box(Color(INK, 0.04), Color(INK, 0.2), 1, 3, 8))
-	b.add_theme_color_override("font_color", accent)
-	b.add_theme_color_override("font_focus_color", CREAM)
-	b.add_theme_color_override("font_hover_color", CREAM)
-	b.add_theme_color_override("font_disabled_color", Color(INK, 0.80))
 
 
 func _unhandled_input(event: InputEvent) -> void:
