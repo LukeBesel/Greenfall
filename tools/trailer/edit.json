@@ -16,7 +16,7 @@
   {"take": "crew_march", "at": 28, "until": 31, "in": 0.3},
   {"take": "crew_low", "at": 31, "until": 33, "in": 0.3},
   {"take": "crew_air", "at": 33, "until": 36, "in": 0.2},
-  {"take": "command", "at": 36, "until": 38, "in": 0.2},
+  {"take": "07_command", "at": 36, "until": 38, "in": 0.2},
   {"take": "sled", "at": 38, "until": 40, "in": 0.5},
   {"take": "crew_flood", "at": 40, "until": 42, "in": 0},
   {"take": "street_dirty", "at": 42, "until": 44, "in": 0},

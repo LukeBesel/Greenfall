@@ -27,8 +27,8 @@ def font(name, px):
 def lettering(text, style, w, h):
     """The text as a full-frame premultiplied layer with a soft shadow, cropped to its box: (rgb, alpha, x, y)."""
     from PIL import ImageFilter
-    face, size, y = {"title": ("SemiBold", 0.075, 0.80), "place": ("SemiBold", 0.05, 0.86),
-                     "slogan": ("Medium", 0.044, 0.66)}[style]
+    face, size, y = {"title": ("SemiBold", 0.075, 0.91), "place": ("SemiBold", 0.05, 0.86),
+                     "slogan": ("Medium", 0.044, 0.80)}[style]
     f = font(face, h * size)
     mask = Image.new("L", (w, h), 0)
     d = ImageDraw.Draw(mask)
