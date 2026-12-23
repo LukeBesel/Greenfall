@@ -190,6 +190,7 @@ func _ready() -> void:
 	load_settings()
 	_renew_renderer_override()
 	Input.joy_connection_changed.connect(_on_joy_connection)
+	get_tree().root.window_input.connect(_on_window_input)
 	for a: String in OS.get_cmdline_user_args():  # [l10n] dev hook: --locale=pseudo|de|es|en
 		if a.begins_with("--locale="):
 			locale_override = a.substr(9)
@@ -251,6 +252,13 @@ func _notification(what: int) -> void:
 		for action: StringName in [&"move_left", &"move_right", &"move_forward", &"move_back"]:
 			if InputMap.has_action(action):
 				Input.action_release(action)
+
+
+## Autoloads get _input() last, and a press that a screen takes there never came this far: LB / RB at
+## the workbench, a trigger in Juno's tabs or A in a film left the prompts on the keyboard.
+func _on_window_input(event: InputEvent) -> void:
+	if not event is InputEventMouse:  # the mouse moves are added up in _input(), once each
+		_input(event)
 
 
 func _input(event: InputEvent) -> void:

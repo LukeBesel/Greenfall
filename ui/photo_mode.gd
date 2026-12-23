@@ -795,6 +795,8 @@ func _input(event: InputEvent) -> void:
 			JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT:
 				if _panel.collapsed or b == JOY_BUTTON_LEFT_SHOULDER or b == JOY_BUTTON_RIGHT_SHOULDER:
 					pass  # polled in _poll_input
+				elif get_viewport().gui_get_focus_owner() == null:
+					_panel.focus_first()  # a drag with the mouse let it go: the D-pad was dead until Y twice
 				else:
 					return
 			_:
