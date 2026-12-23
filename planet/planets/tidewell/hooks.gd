@@ -33,6 +33,8 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 		host.add_child((load("res://tools/tw_mail_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-grove"):  # dev: plays the walking forest (tools/tw_grove_preview.gd)
 		host.add_child((load("res://tools/tw_grove_preview.gd") as GDScript).new())
+	if DevHooks.has("tw-outer"):  # dev: plays the outer islands' jobs (tools/tw_outer_preview.gd)
+		host.add_child((load("res://tools/tw_outer_preview.gd") as GDScript).new())
 	return node
 
 

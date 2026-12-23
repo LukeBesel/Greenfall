@@ -1,5 +1,5 @@
 {
-  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to the end of the story. Rime opens at 15% clean, during it; after the last main base comes the last mail (tw_mail_*, trail: mail, planet/planets/tidewell/mail_run.gd; a leg's target is its spots in mail_run.json + 1), and the story ends with tw_answer (planet/planets/tidewell/harbour_answer.gd; at: tower puts its marker on the signal tower). WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, the six optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct10, tw_pct15, tw_pct20 and tw_pct25 now stand for 5%, 9%, 12% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. Three side bases (Pim's Hill, the Old Ferry Dock, Kelp Shallows), the third Dredger, base level 4 and a crew of fifteen sit on the story before 15% so the card has a new step about every ten minutes (23 Dec pace: about six hours to 15%). Step ids used once and gone, never to be used again: tw_pims_hill, tw_ferry_dock, tw_kelp_shallows (bases 7 to 9 of the main path now).",
+  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to the end of the story. Rime opens at 15% clean, during it; after base 9 comes the last mail (tw_mail_*, trail: mail, planet/planets/tidewell/mail_run.gd; a leg's target is its spots in mail_run.json + 1), and the story ends with tw_answer (planet/planets/tidewell/harbour_answer.gd; at: tower puts its marker on the signal tower). WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct10, tw_pct15, tw_pct20 and tw_pct25 now stand for 5%, 9%, 12% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. Three side bases (Pim's Hill, the Old Ferry Dock, Kelp Shallows), the third Dredger, base level 4 and a crew of fifteen sit on the story before 15% so the card has a new step about every ten minutes (23 Dec pace: about six hours to 15%). Step ids used once and gone, never to be used again: tw_pims_hill, tw_ferry_dock, tw_kelp_shallows, tw_tern_rocks, tw_sunk_pier, tw_far_rig (bases 7 to 12 of the main path now).",
   "objectives": [
     {
       "id": "tw_pad",
@@ -479,6 +479,12 @@
       ]
     },
     {
+      "hub": 10
+    },
+    {
+      "hub": 11
+    },
+    {
       "id": "tw_grove_load",
       "text": "Load the young mangroves at North Quay",
       "short": "Young mangroves",
@@ -577,6 +583,9 @@
       ]
     },
     {
+      "hub": 12
+    },
+    {
       "id": "tw_answer",
       "text": "Answer the harbour radio from the signal tower",
       "short": "Answer the harbour radio",
@@ -622,23 +631,6 @@
       ]
     },
     {
-      "id": "tw_tern_rocks",
-      "text": "Wake Tern Rocks",
-      "short": "Wake Tern Rocks",
-      "desc": "Fly to Tern Rocks and light the Tern Light.",
-      "type": "flag",
-      "key": "hub_woken_9",
-      "target": 1,
-      "site": 9,
-      "optional": true,
-      "reward": {
-        "parts": 150
-      },
-      "lines": [
-        "A small light on bare rock. Seabirds will cross a whole ocean for a safe place to land."
-      ]
-    },
-    {
       "id": "tw_pct30",
       "text": "Clean 30% of Tidewell",
       "short": "Tidewell to 30%",
@@ -651,40 +643,6 @@
       "desc": "Clear marked hexes near any base. Robots at every base help too.",
       "lines": [
         "The grey is going out of the water. From orbit the shallows look like glass."
-      ]
-    },
-    {
-      "id": "tw_sunk_pier",
-      "text": "Wake the Sunk Pier",
-      "short": "Wake the Sunk Pier",
-      "desc": "Fly to the Sunk Pier and clear the Pier Stack.",
-      "type": "flag",
-      "key": "hub_woken_10",
-      "target": 1,
-      "site": 10,
-      "optional": true,
-      "reward": {
-        "parts": 150
-      },
-      "lines": [
-        "The cannery closed when the fish went quiet. Its pier went into the sea soon after."
-      ]
-    },
-    {
-      "id": "tw_far_rig",
-      "text": "Wake Far Rig",
-      "short": "Wake Far Rig",
-      "desc": "Fly to Far Rig and wake the Far Crane. It is the last base on Tidewell.",
-      "type": "flag",
-      "key": "hub_woken_11",
-      "target": 1,
-      "site": 11,
-      "optional": true,
-      "reward": {
-        "parts": 200
-      },
-      "lines": [
-        "Corran's last rig. They left it running and nobody came back to switch it off."
       ]
     },
     {

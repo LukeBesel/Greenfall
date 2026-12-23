@@ -58,11 +58,32 @@
       "done": "Every letter is home, and every bell on the sea is ringing."
     },
     {
+      "id": "tw_terns",
+      "title": "The terns' light",
+      "starts_at": "hub_fly_10",
+      "line": "There are birds over Tern Rocks, Lumi. They keep circling and they won't land.",
+      "done": "The terns have landed. Every nest under the light is full."
+    },
+    {
+      "id": "tw_cannery",
+      "title": "The foreman's rhyme",
+      "starts_at": "hub_fly_11",
+      "line": "The old cannery is still running, all by itself. Somebody has to turn it off.",
+      "done": "The cannery is quiet, and the bay is clearing."
+    },
+    {
       "id": "tw_grove",
       "title": "The walking forest",
       "starts_at": "tw_grove_load",
       "line": "Mangroves walk, Lumi. Very slowly. Let's carry them the first bit.",
       "done": "Five islets are green, and their roots keep the sea clean."
+    },
+    {
+      "id": "tw_far",
+      "title": "The edge of the charts",
+      "starts_at": "hub_fly_12",
+      "line": "One island left. The charts stop there, and so did the last light.",
+      "done": "The Far Light is shining. Now the whole sea can find its way home."
     },
     {
       "id": "tw_tide",
