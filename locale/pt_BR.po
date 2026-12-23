@@ -177,138 +177,142 @@ msgid "Juno: scan (hold: upgrades)"
 msgstr "Juno: escanear (segure: melhorias)"
 
 #: autoload/Settings.gd:25
+msgid "Juno: music player"
+msgstr "Juno: tocador de música"
+
+#: autoload/Settings.gd:26
 msgid "Hover boost"
 msgstr "Impulso flutuante"
 
-#: autoload/Settings.gd:26
+#: autoload/Settings.gd:27
 msgid "Jump"
 msgstr "Pular"
 
-#: autoload/Settings.gd:35
+#: autoload/Settings.gd:36
 msgid "View"
 msgstr "Visão"
 
-#: autoload/Settings.gd:35
+#: autoload/Settings.gd:36
 msgid "Menu"
 msgstr "Menu"
 
-#: autoload/Settings.gd:35
+#: autoload/Settings.gd:36
 msgid "LS"
 msgstr "LS"
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:37
 msgid "RS"
 msgstr "RS"
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:37
 msgid "LB"
 msgstr "LB"
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:37
 msgid "RB"
 msgstr "RB"
 
-#: autoload/Settings.gd:37
+#: autoload/Settings.gd:38
 msgid "D-pad up"
 msgstr "Direcional cima"
 
-#: autoload/Settings.gd:37
+#: autoload/Settings.gd:38
 msgid "D-pad down"
 msgstr "Direcional baixo"
 
-#: autoload/Settings.gd:38
+#: autoload/Settings.gd:39
 msgid "D-pad left"
 msgstr "Direcional esquerda"
 
-#: autoload/Settings.gd:38
+#: autoload/Settings.gd:39
 msgid "D-pad right"
 msgstr "Direcional direita"
 
-#: autoload/Settings.gd:39
+#: autoload/Settings.gd:40
 msgid "Share"
 msgstr "Compartilhar"
 
-#: autoload/Settings.gd:40
+#: autoload/Settings.gd:41
 msgid "Touchpad"
 msgstr "Touchpad"
 
-#: autoload/Settings.gd:40
+#: autoload/Settings.gd:41
 msgid "Paddle 1"
 msgstr "Paddle 1"
 
-#: autoload/Settings.gd:797
+#: autoload/Settings.gd:810
 msgid "LMB"
 msgstr "Botão esq."
 
-#: autoload/Settings.gd:798
+#: autoload/Settings.gd:811
 msgid "RMB"
 msgstr "Botão dir."
 
-#: autoload/Settings.gd:799
+#: autoload/Settings.gd:812
 msgid "MMB"
 msgstr "Botão do meio"
 
-#: autoload/Settings.gd:800
+#: autoload/Settings.gd:813
 msgid "Wheel up"
 msgstr "Roda p/ cima"
 
-#: autoload/Settings.gd:801
+#: autoload/Settings.gd:814
 msgid "Wheel down"
 msgstr "Roda p/ baixo"
 
-#: autoload/Settings.gd:802
+#: autoload/Settings.gd:815
 msgid "Mouse %d"
 msgstr "Mouse %d"
 
-#: autoload/Settings.gd:804 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:817 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "Botão %d"
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:822
 msgid "LS left"
 msgstr "LS esquerda"
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:822
 msgid "LS right"
 msgstr "LS direita"
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:823
 msgid "LS up"
 msgstr "LS cima"
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:823
 msgid "LS down"
 msgstr "LS baixo"
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:824
 msgid "RS left"
 msgstr "RS esquerda"
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:824
 msgid "RS right"
 msgstr "RS direita"
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:825
 msgid "RS up"
 msgstr "RS cima"
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:825
 msgid "RS down"
 msgstr "RS baixo"
 
-#: autoload/Settings.gd:849
+#: autoload/Settings.gd:862
 msgid "Right-click"
 msgstr "Clique direito"
 
-#: autoload/Settings.gd:853
+#: autoload/Settings.gd:866
 msgid "Bale"
 msgstr "Prensar"
 
-#: autoload/Settings.gd:854
+#: autoload/Settings.gd:867
 msgid "%s or %s"
 msgstr "%s ou %s"
 
-#: autoload/Settings.gd:864 tools/walk_opening.gd:303
+#: autoload/Settings.gd:877 tools/walk_opening.gd:303
 msgid "hold %s"
 msgstr "segure %s"
 
@@ -4488,7 +4492,7 @@ msgstr "de %s, de %s"
 msgid "Juno"
 msgstr "Juno"
 
-#: systems/tunes.gd:763 ui/key_names.gd:15
+#: systems/tunes.gd:763
 msgid "Radio"
 msgstr "Rádio"
 

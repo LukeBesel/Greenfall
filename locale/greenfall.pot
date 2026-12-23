@@ -176,138 +176,142 @@ msgid "Juno: scan (hold: upgrades)"
 msgstr ""
 
 #: autoload/Settings.gd:25
-msgid "Hover boost"
+msgid "Juno: music player"
 msgstr ""
 
 #: autoload/Settings.gd:26
+msgid "Hover boost"
+msgstr ""
+
+#: autoload/Settings.gd:27
 msgid "Jump"
 msgstr ""
 
-#: autoload/Settings.gd:35
+#: autoload/Settings.gd:36
 msgid "View"
 msgstr ""
 
-#: autoload/Settings.gd:35
+#: autoload/Settings.gd:36
 msgid "Menu"
 msgstr ""
 
-#: autoload/Settings.gd:35
+#: autoload/Settings.gd:36
 msgid "LS"
 msgstr ""
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:37
 msgid "RS"
 msgstr ""
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:37
 msgid "LB"
 msgstr ""
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:37
 msgid "RB"
 msgstr ""
 
-#: autoload/Settings.gd:37
+#: autoload/Settings.gd:38
 msgid "D-pad up"
 msgstr ""
 
-#: autoload/Settings.gd:37
+#: autoload/Settings.gd:38
 msgid "D-pad down"
 msgstr ""
 
-#: autoload/Settings.gd:38
+#: autoload/Settings.gd:39
 msgid "D-pad left"
 msgstr ""
 
-#: autoload/Settings.gd:38
+#: autoload/Settings.gd:39
 msgid "D-pad right"
 msgstr ""
 
-#: autoload/Settings.gd:39
+#: autoload/Settings.gd:40
 msgid "Share"
 msgstr ""
 
-#: autoload/Settings.gd:40
+#: autoload/Settings.gd:41
 msgid "Touchpad"
 msgstr ""
 
-#: autoload/Settings.gd:40
+#: autoload/Settings.gd:41
 msgid "Paddle 1"
 msgstr ""
 
-#: autoload/Settings.gd:797
+#: autoload/Settings.gd:810
 msgid "LMB"
 msgstr ""
 
-#: autoload/Settings.gd:798
+#: autoload/Settings.gd:811
 msgid "RMB"
 msgstr ""
 
-#: autoload/Settings.gd:799
+#: autoload/Settings.gd:812
 msgid "MMB"
 msgstr ""
 
-#: autoload/Settings.gd:800
+#: autoload/Settings.gd:813
 msgid "Wheel up"
 msgstr ""
 
-#: autoload/Settings.gd:801
+#: autoload/Settings.gd:814
 msgid "Wheel down"
 msgstr ""
 
-#: autoload/Settings.gd:802
+#: autoload/Settings.gd:815
 msgid "Mouse %d"
 msgstr ""
 
-#: autoload/Settings.gd:804 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:817 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr ""
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:822
 msgid "LS left"
 msgstr ""
 
-#: autoload/Settings.gd:809
+#: autoload/Settings.gd:822
 msgid "LS right"
 msgstr ""
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:823
 msgid "LS up"
 msgstr ""
 
-#: autoload/Settings.gd:810
+#: autoload/Settings.gd:823
 msgid "LS down"
 msgstr ""
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:824
 msgid "RS left"
 msgstr ""
 
-#: autoload/Settings.gd:811
+#: autoload/Settings.gd:824
 msgid "RS right"
 msgstr ""
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:825
 msgid "RS up"
 msgstr ""
 
-#: autoload/Settings.gd:812
+#: autoload/Settings.gd:825
 msgid "RS down"
 msgstr ""
 
-#: autoload/Settings.gd:849
+#: autoload/Settings.gd:862
 msgid "Right-click"
 msgstr ""
 
-#: autoload/Settings.gd:853
+#: autoload/Settings.gd:866
 msgid "Bale"
 msgstr ""
 
-#: autoload/Settings.gd:854
+#: autoload/Settings.gd:867
 msgid "%s or %s"
 msgstr ""
 
-#: autoload/Settings.gd:864 tools/walk_opening.gd:303
+#: autoload/Settings.gd:877 tools/walk_opening.gd:303
 msgid "hold %s"
 msgstr ""
 
@@ -4474,7 +4478,7 @@ msgstr ""
 msgid "Juno"
 msgstr ""
 
-#: systems/tunes.gd:763 ui/key_names.gd:15
+#: systems/tunes.gd:763
 msgid "Radio"
 msgstr ""
 

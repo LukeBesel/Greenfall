@@ -165,7 +165,7 @@ func test_no_raw_ids_or_question_marks() -> void:
 	InputMap.add_action("test_unbound_prompt")
 	assert_eq(Settings.glyph("test_unbound_prompt"), "—", "an action with no key reads as a dash, never '?'")
 	InputMap.erase_action("test_unbound_prompt")
-	assert_eq(Settings.display_name("open_radio"), tr("Radio"))
+	assert_eq(Settings.display_name("open_radio"), tr("Juno: music player"))
 	assert_eq(Settings.display_name("ui_tab_next"), tr("Next tab"))
 	assert_eq(Settings.display_name("some_new_thing"), "Some New Thing")
 	for a: StringName in InputMap.get_actions():
