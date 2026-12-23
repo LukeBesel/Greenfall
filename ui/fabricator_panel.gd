@@ -144,10 +144,10 @@ func pace_text() -> String:
 	var sum := 0
 	for t: String in _roster:
 		sum += fab.weight(t)
-	var line := tr("Builds one robot every %s.") % each
+	var line := tr("One robot every %s") % each
 	if sum == 0:
-		return line + " " + tr("Every share is 0: raise one to build.")
-	return line + (" " + tr("Out of every %d robots:") % sum if sum > 1 else "")
+		return line + "  ·  " + tr("Every share is 0: raise one to build.")
+	return line + ("  ·  " + tr("Mix for every %d robots") % sum if sum > 1 else "")
 
 
 func _changed() -> void:
@@ -491,7 +491,7 @@ class Priority extends VBoxContainer:
 						title += "  →  " + yard
 			_names[id].text = title
 			button.accessibility_name = button.text + "  " + title + "  " + Currencies.cost_text(price, 1.0, true)
-			button.get_parent().modulate.a = 0.55 if button.disabled else 1.0
+			button.get_parent().modulate.a = 0.75 if button.disabled else 1.0
 			if button.disabled:
 				_return_focus(button)
 			button.focus_mode = Control.FOCUS_NONE if button.disabled else Control.FOCUS_ALL

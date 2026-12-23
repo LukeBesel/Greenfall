@@ -139,6 +139,7 @@ func _rebuild() -> void:
 	_row_refs.clear()
 	var target: Control
 	var arr: Array = Contracts.slots()
+	var claims: bool = arr.any(func(o: Dictionary) -> bool: return str(o.get("state", "")) == "done")
 	for i: int in arr.size():
 		var s: Dictionary = arr[i]
 		var st: String = str(s.get("state", "wait"))
@@ -195,6 +196,10 @@ func _rebuild() -> void:
 				if world and world.get("patch") != null:
 					Vfx.burst("confetti", world.patch.global_position + Vector3(0, 1.5, 0), Color.WHITE, 0.5)
 				refresh(true))
+		if claims and st == "active":  # keep the counts in one column with the rows that have a button
+			var gap := Control.new()
+			gap.custom_minimum_size.x = 150
+			row.add_child(gap)
 		row.add_child(b)
 		refs["btn"] = b
 		_row_refs.append(refs)

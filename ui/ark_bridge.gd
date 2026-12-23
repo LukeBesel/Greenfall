@@ -228,23 +228,24 @@ func _world_row(i: int) -> Control:
 	var stl := UITheme.label(line, 14, UITheme.MUTED)
 	stl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(stl)
+	# [pace2] [home] Until the ending, the system's planets are reached by rocket.
+	if here or (not CradleMode.unlocked() and Homeward.system_open()):
+		var note := UITheme.label(tr("You are here") if here else tr("By rocket"), 15, Inst.ICE if here else UITheme.MUTED)
+		note.custom_minimum_size.x = 150
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(note)
+		return pc
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(150, 44)
 	Inst.secondary(b)
-	if here:
-		b.text = tr("You are here")
-		b.disabled = true
-	elif not CradleMode.unlocked() and Homeward.system_open():  # [pace2]  # [home] system planets: by rocket, until the ending
-		b.text = tr("By rocket")
-		b.disabled = true
-	else:
-		b.text = tr("Travel")
-		b.pressed.connect(func() -> void:
-			Audio.play("click", 1.0, -6.0)
-			_travel(i))
-		UITheme.juice(b, 1.03)
-		if _first == null:
-			_first = b
+	b.text = tr("Travel")
+	b.pressed.connect(func() -> void:
+		Audio.play("click", 1.0, -6.0)
+		_travel(i))
+	UITheme.juice(b, 1.03)
+	if _first == null:
+		_first = b
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(b)
 	return pc
