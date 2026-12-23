@@ -36,6 +36,10 @@ var world: Node
 var running: bool = false
 ## True from _finish() until the hand-off has given the camera and controls back.
 var ending: bool = false
+## The film a new game starts with is on: long work of the renderer waits (ShaderPreheat).
+static var playing: bool = false
+var _behind: BehindFilm  # the world is made ready behind the space scenes
+var _skip_asked: bool = false
 var _waiting: bool = false
 ## Resume at the unheard line if the player skips between WREN's two shots.
 var brief_spoken := 0
@@ -228,6 +232,10 @@ static func set_fire(fire: Node3D, k: float, t: float) -> void:
 
 
 func should_play() -> bool:
+	return will_play()
+
+
+static func will_play() -> bool:
 	if DevHooks.has("intro"):
 		return true
 	if GameState.flags.get("intro_done", false):
@@ -689,6 +697,9 @@ func play() -> void:
 	if site_fn.is_valid():  # [orbE]
 		site_xf = site_fn.call()
 	running = true
+	playing = not _replay
+	if not _replay:
+		_behind = BehindFilm.begin(self)
 	_skipped = false
 	_placed = false
 	_handoff_done = false
@@ -696,7 +707,7 @@ func play() -> void:
 	_rumble = 0.0
 	_flicker = 0.0
 	if DevHooks.has("intro-frames"):  # dev: the film as a frame sequence (tools/intro_capture.gd)
-		var cap := IntroCapture.new()
+		var cap: Node = DevHooks.tool("intro_capture").new()
 		cap.intro = self
 		add_child(cap)
 	var patch: Node3D = world.patch
@@ -746,6 +757,9 @@ func play() -> void:
 	if DevHooks.has("intro"):
 		for s: Dictionary in _shots:
 			print("[intro] shot %-10s %6.1f - %6.1f s  (%s)" % [s["id"], s["t0"], s["t1"], s["set"]])
+	if _behind and at >= 1.0:  # dev: straight into a shot, perhaps of the world
+		while not _behind.ready_now:
+			await get_tree().process_frame
 	seek(at)
 	_warm = 3 if _stage != null and at < 1.0 else 0
 	_film = not DevHooks.has("intro-scout")
@@ -780,6 +794,8 @@ func _process(delta: float) -> void:
 			_pose(0.0)
 		return
 	_t += delta
+	if _behind and _keep_out(delta):
+		return
 	if DevHooks.has("intro"):
 		_log_frame()
 	if DevHooks.has("intro-skip-at") and _t >= DevHooks.get_f("intro-skip-at", 0.0):  # dev: tests skip here
@@ -803,22 +819,42 @@ func _process(delta: float) -> void:
 	_pose(delta)
 
 
+## A first start: the world is not ready to be drawn. The film stops at its cut to the world, which is all
+## cloud; a skip shows black until then.
+func _keep_out(delta: float) -> bool:
+	var left: float = float(_shots[_si]["t1"]) - _t
+	var cut: bool = left <= 0.0 and _si + 1 < _shots.size() and str(_shots[_si + 1]["set"]) == "world"
+	if not (_skip_asked or cut) or not _behind.hold(delta):
+		if _behind.ready_now:
+			_behind.queue_free()
+			_behind = null
+			if _skip_asked:
+				skip()
+				return true
+		return false
+	_t -= maxf(-left, 0.0)
+	if _skip_asked:
+		_fade.color = Color(0, 0, 0, minf(1.0, _fade.color.a + delta / 0.4))
+	return true
+
+
 ## Dev (--intro): how each shot ran, printed as the next one starts: its pictures, the longest wait
 ## between two, and the pipelines the renderer had to make meanwhile.
 func _log_frame() -> void:
 	var now: int = Time.get_ticks_usec()
-	var made: int = 0
+	var made: Array[int] = []
 	for k: int in [RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS, RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_MESH,
 			RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SURFACE, RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_DRAW]:
-		made += RenderingServer.get_rendering_info(k)
+		made.append(RenderingServer.get_rendering_info(k))
 	if _log.is_empty():
 		_log = {"si": _si, "at": now, "last": now, "n": 0, "max": 0, "made": made}
 	_log["n"] += 1
 	_log["max"] = maxi(_log["max"], now - int(_log["last"]))
 	_log["last"] = now
 	if int(_log["si"]) != _si:
-		print("[intro] ran %-10s %4d pictures in %5.1f s, longest wait %4d ms, %d pipelines made" % [_shots[int(_log["si"])]["id"], _log["n"],
-			(now - int(_log["at"])) / 1000000.0, int(_log["max"]) / 1000, made - int(_log["made"])])
+		var kinds: Array = range(4).map(func(i: int) -> int: return made[i] - int(_log["made"][i]))
+		print("[intro] ran %-10s %4d pictures in %5.1f s, longest wait %4d ms, %d pipelines made (flat, mesh, surface, drawn: %s)" % [_shots[int(_log["si"])]["id"], _log["n"],
+			(now - int(_log["at"])) / 1000000.0, int(_log["max"]) / 1000, kinds.reduce(func(a: int, b: int) -> int: return a + b), kinds])
 		_log = {"si": _si, "at": now, "last": now, "n": 0, "max": 0, "made": made}
 
 
@@ -3165,6 +3201,11 @@ func skip() -> void:
 		return
 	if _pauser:
 		_pauser.set_paused(false)
+	if _behind and not _behind.ready_now:
+		_skip_asked = true
+		Audio.stop_film_cues()
+		_subs().clear()
+		return
 	_skipped = true
 	Audio.stop_film_cues()
 	_finish()
@@ -3178,6 +3219,7 @@ func _finish() -> void:
 		return
 	running = false
 	ending = true
+	playing = false
 	_film = false
 	_hold_tray = false
 	_flicker = 0.0

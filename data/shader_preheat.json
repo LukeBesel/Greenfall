@@ -801,5 +801,115 @@
 		"res://planet/sites/sphere_water.gdshader": [
 			"f"
 		]
-	}
+	},
+	"film_layouts": {
+		"res://art/kit/kit_surface.gdshader": [
+			"f05f"
+		],
+		"res://art/kit/kit_trim.gdshader": [
+			"f05f"
+		],
+		"res://art/shaders/ark_hull.gdshader": [
+			"1f",
+			"3f"
+		],
+		"res://art/shaders/hero_paint.gdshader": [
+			"2000101f"
+		],
+		"res://art/shaders/pod_paint.gdshader": [
+			"1f",
+			"f05f"
+		],
+		"res://player/lumi_hatch.gdshader": [
+			"2000101f"
+		],
+		"res://player/lumi_vent.gdshader": [
+			"2000101f"
+		],
+		"res://player/lumi_visor.gdshader": [
+			"2000101f"
+		],
+		"res://systems/glim/glim_enamel.gdshader": [
+			"100f"
+		],
+		"{\"backlight_enabled\":true,\"cull_mode\":2}": [
+			"f"
+		],
+		"{\"cull_mode\":2,\"emission_enabled\":true,\"transparency\":1}": [
+			"7"
+		],
+		"{\"cull_mode\":2,\"emission_enabled\":true}": [
+			"f"
+		],
+		"{\"cull_mode\":2,\"vertex_color_use_as_albedo\":true}": [
+			"f"
+		],
+		"{\"disable_fog\":true,\"shading_mode\":0,\"vertex_color_use_as_albedo\":true}": [
+			"101f"
+		],
+		"{\"emission_enabled\":true}": [
+			"f",
+			"2000101f"
+		],
+		"{\"shading_mode\":0}": [
+			"100f"
+		],
+		"{\"uv1_triplanar\":true}": [
+			"2000101f"
+		],
+		"{\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
+			"100f"
+		],
+		"{}": [
+			"f",
+			"100f",
+			"2000101f"
+		]
+	},
+	"film_materials": [
+		{
+			"emission_enabled": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1.0,
+			"depth_draw_mode": 2.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2.0,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2.0,
+			"transparency": 1.0
+		},
+		{
+			"backlight_enabled": true,
+			"cull_mode": 2
+		},
+		{
+			"disable_fog": true,
+			"shading_mode": 0,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"cull_mode": 2,
+			"emission_enabled": true,
+			"transparency": 1
+		}
+	],
+	"film_shaders": [
+		"res://art/shaders/space_planet.gdshader",
+		"res://art/shaders/space_atmosphere.gdshader",
+		"res://art/shaders/ark_hull.gdshader",
+		"res://art/shaders/ark_dome.gdshader",
+		"res://art/shaders/cine_glow.gdshader",
+		"res://art/shaders/cine_fire.gdshader",
+		"res://art/shaders/cine_trail.gdshader",
+		"res://art/shaders/cine_puff.gdshader"
+	]
 }

@@ -32,7 +32,7 @@ func start(scene: Node) -> void:
 	for n: Node in scene.find_children("*", "GeometryInstance3D", true, false):
 		var gi: GeometryInstance3D = n
 		var vp: Viewport = gi.get_viewport()
-		if vp == null:
+		if vp == null or (BehindFilm.on and vp == get_viewport()):
 			continue
 		for m: Material in _materials_of(gi):
 			if _count >= MAX_MATERIALS:
@@ -82,6 +82,8 @@ func start(scene: Node) -> void:
 		# What the first seconds of play add: flies, litter near Lumi, labels.
 		get_tree().create_timer(12.0).timeout.connect(func() -> void: ShaderPreheat.record_tree(scene.get_tree().root, false))
 	print("[warmup] %d materials across %d viewports" % [_count, _rigs.size()])
+	if BehindFilm.on:
+		get_viewport().disable_3d = true  # the film's own stage comes next, and shows the world when it is ready
 
 
 static func _spatial(m: Material) -> bool:
