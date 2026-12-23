@@ -14,6 +14,8 @@ const CELL: float = 0.5
 const PROP_MAX_SIDE: float = 4.5
 const PROP_MIN_H: float = 0.18
 const PROP_MAX_BOTTOM: float = 0.8
+const TRUNK_R: float = 0.2
+const TREETOP_DIP: float = 0.12  # a bird sits in the topmost leaves, not on the tip of one
 ## Node names (prefixes) that are never obstacles: ground cover, decals, effects, animals.
 const SKIP_PREFIX: Array[String] = ["Weeds", "Puddles", "Flags", "Fauna", "Grass", "Decal", "Cracks", "Garden", "Junk", "Piece",
 	"Litter", "Skyline", "Future_line", "Future_orb", "Future_sign", "Future_beam", "Future_pane", "FutureMover"]
@@ -30,6 +32,9 @@ static var _told_empty: bool = false
 var frame := Transform3D.IDENTITY
 var reach: float = INF
 var center := Vector2.ZERO
+## The ground's height at a point of this frame (the globe curves away from its hub's flat frame:
+## a tree 160 m out stands far below 0). Not set: the ground is at 0, as in the flat game.
+var ground_at := Callable()
 
 
 static func cell_of(x: float, z: float) -> Vector2i:
@@ -178,9 +183,13 @@ func scan_step(budget_us: int) -> bool:
 					if reach < INF and Vector2(ixf.origin.x, ixf.origin.z).distance_to(center) > reach:  # [orbB]
 						continue
 					var bb: AABB = ixf * aabb
-					if perch_sized(bb):
+					if node.get_parent() is CellVerdure:
+						_add_plant(nm, bb, ixf, mm.mesh, mmi)
+						continue
+					var gy: float = _ground_under(bb)
+					if perch_sized(bb, gy):
 						perches.append(ixf * top_point(mm.mesh, mmi))
-					if prop_sized(bb):
+					if prop_sized(bb, gy):
 						_stamp_bb(bb)
 						_n += 1
 						by_node[str(node.get_parent().name) + "/" + nm.left(18)] = int(by_node.get(str(node.get_parent().name) + "/" + nm.left(18), 0)) + 1
@@ -189,9 +198,10 @@ func scan_step(budget_us: int) -> bool:
 			var mxf: Transform3D = frame * mi.global_transform  # [orbB] frame
 			if mi.mesh and (reach == INF or Vector2(mxf.origin.x, mxf.origin.z).distance_to(center) <= reach):
 				var bb2: AABB = mxf * mi.mesh.get_aabb()
-				if perch_sized(bb2):
+				var gy2: float = _ground_under(bb2)
+				if perch_sized(bb2, gy2):
 					perches.append(mxf * top_point(mi.mesh, mi))
-				if prop_sized(bb2):
+				if prop_sized(bb2, gy2):
 					_stamp_bb(bb2)
 					_n += 1
 					by_node[str(node.get_parent().name) + "/" + nm.left(18)] = int(by_node.get(str(node.get_parent().name) + "/" + nm.left(18), 0)) + 1
@@ -201,9 +211,30 @@ func scan_step(budget_us: int) -> bool:
 	return true
 
 
+## The ground under a box, asked only for one that could be a prop or a perch at all.
+func _ground_under(bb: AABB) -> float:
+	if not ground_at.is_valid() or bb.size.y < PROP_MIN_H or minf(bb.size.x, bb.size.z) > PROP_MAX_SIDE:
+		return 0.0
+	return float(ground_at.call(bb.get_center()))
+
+
+## The plants of clean ground: a grown tree is a perch, its trunk (not its crown) is in the way,
+## and so is the heart of a bush. Grass, ferns and flowers are walked through.
+func _add_plant(nm: String, bb: AABB, xf: Transform3D, m: Mesh, who: Node) -> void:
+	var tree: bool = nm.begins_with("tree_")
+	if not tree and not nm.begins_with("bush"):
+		return
+	if xf.basis.get_scale().y < 0.05:
+		return  # a slot not in use
+	if tree and bb.size.y >= 2.5:
+		perches.append(xf * (top_point(m, who) - Vector3(0, TREETOP_DIP, 0)))
+	add_rect(Rect2(xf.origin.x, xf.origin.z, 0.0, 0.0).grow(TRUNK_R))
+	_n += 1
+
+
 ## Something a small bird could sit on top of: tall and slim, or a roof crown up high.
-static func perch_sized(bb: AABB) -> bool:
-	return bb.end.y >= 2.5 and bb.end.y <= 30.0 and bb.size.y >= 0.3 and maxf(bb.size.x, bb.size.z) <= PROP_MAX_SIDE
+static func perch_sized(bb: AABB, ground_y: float = 0.0) -> bool:
+	return bb.end.y - ground_y >= 2.5 and bb.end.y - ground_y <= 30.0 and bb.size.y >= 0.3 and maxf(bb.size.x, bb.size.z) <= PROP_MAX_SIDE
 
 
 ## The middle of a mesh's highest vertices (local space): where a bird stands on it.

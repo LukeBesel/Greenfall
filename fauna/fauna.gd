@@ -873,6 +873,7 @@ func _ensure_space() -> void:
 	var sp := FaunaSpace.new()
 	if _globe:  # [orbB] props in this hub frame, near Lumi only
 		sp.frame = global_transform.affine_inverse()
+		sp.ground_at = _ground_y
 		sp.reach = float(_cfg.get("despawn_radius", 70.0)) + 12.0
 		sp.center = Vector2(_lumi_pos.x, _lumi_pos.z)
 	var skip: Array = [self]

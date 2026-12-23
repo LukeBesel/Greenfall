@@ -135,6 +135,23 @@ func test_live_fauna_refuses_overlapping_spots() -> void:
 	assert_gt(gap, FaunaSpace.radius_of("fox", "quad") + FaunaSpace.radius_of("deer", "deer") - 0.05, "pushed apart")
 
 
+## Out of town the globe curves away under the hub's frame: height counts from the ground there.
+func test_props_and_trees_far_from_the_hub() -> void:
+	var lamp := AABB(Vector3(99.2, -8.0, 0), Vector3(1.6, 5.4, 0.4))
+	assert_false(FaunaSpace.perch_sized(lamp), "below the frame's own ground")
+	assert_true(FaunaSpace.perch_sized(lamp, -8.0), "a lamp post on the ground there")
+	assert_true(FaunaSpace.prop_sized(lamp, -8.0))
+	var s := FaunaSpace.new()
+	var m := BoxMesh.new()
+	m.size = Vector3(5, 7, 5)
+	s._add_plant("tree_oak_2", AABB(Vector3(97, -8, -3), Vector3(5, 7, 5)), Transform3D(Basis(), Vector3(100, -8, 0)), m, null)
+	assert_eq(s.perches.size(), 1, "a tree is a perch")
+	assert_true(s.blocked(Vector3(100, -8, 0), 0.2), "its trunk is in the way")
+	assert_false(s.blocked(Vector3(102, -8, 0), 0.2), "under its crown there is room")
+	s._add_plant("fern", AABB(Vector3(0, 0, 0), Vector3(1, 0.6, 1)), Transform3D(), m, null)
+	assert_false(s.blocked(Vector3(0, 0, 0), 0.2), "ferns are walked through")
+
+
 func test_songbird_perches() -> void:
 	assert_true(FaunaSpace.perch_sized(AABB(Vector3(-0.8, 0.1, -0.2), Vector3(1.6, 5.4, 0.4))), "a lamp post")
 	assert_true(FaunaSpace.perch_sized(AABB(Vector3(0, 9.0, 0), Vector3(3.0, 0.6, 0.5))), "a roof crown")
