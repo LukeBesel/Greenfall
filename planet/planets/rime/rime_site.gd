@@ -167,6 +167,24 @@ func set_state(p_stage: int, p_restoration: float) -> void:
 
 # --- Ground ----------------------------------------------------------------------------------------
 
+## The ploughed lanes from the yard to the rim: directions from +Z (the way in) in radians, half
+## width and the snow left lying on them, in metres.
+const LANES: Array[float] = [0.0, 2.1, -2.1]
+const LANE_M: float = 2.6
+const LANE_H: float = 0.3
+
+
+## Metres from the middle of the nearest ploughed lane.
+static func _off_lane(x: float, z: float) -> float:
+	var off: float = INF
+	for a: float in LANES:
+		var dir := Vector2(sin(a), cos(a))
+		var p := Vector2(x, z)
+		if p.dot(dir) > 0.0:
+			off = minf(off, absf(p.cross(dir)))
+	return off
+
+
 ## Height and masks (crevasse, drift, ridge, hollow) at local x, z.
 func _hm(x: float, z: float) -> Array:
 	var d: float = Vector2(x, z).length()
@@ -183,6 +201,10 @@ func _hm(x: float, z: float) -> Array:
 	var crev: float = smoothstep(0.86, 0.97, _rn.get_noise_2d(x * 2.2 + 40.0, z * 2.2)) * pad
 	var hollow: float = clampf(-n, 0.0, 1.0) * pad
 	h -= crev * 0.5
+	# Ploughed ways out of the camp. The drifts rise over a robot's head and they are walls to the
+	# crew (SphereObstacles): without a lane some bases were a closed ring of snow.
+	if d > pad_r:
+		h = lerpf(minf(h, LANE_H), h, smoothstep(LANE_M, LANE_M + 2.5, _off_lane(x, z)))
 	# The rim blends down to the globe surface (y = 0).
 	# The pad is boot-trodden, compacted snow (never bare blue ice), with grit near its middle.
 	var snow: float = lerpf(0.75 - 0.25 * clampf(_hn.get_noise_2d(x * 3.0, z * 3.0), 0.0, 1.0), drift, pad)
@@ -393,7 +415,7 @@ func _ice_rocks() -> void:
 		var ang: float = _rng.randf() * TAU
 		var d: float = _rng.randf_range(pad_r + 5.0, radius * 0.9)
 		var p := Vector3(cos(ang) * d, 0, sin(ang) * d)
-		if _in_flat(p, 1.5):
+		if _in_flat(p, 1.5) or _off_lane(p.x, p.z) < LANE_M + 2.0:
 			continue
 		p.y = ground_y(p.x, p.z) - 0.3
 		var s: float = _rng.randf_range(0.8, 2.6)
@@ -409,7 +431,7 @@ func _ice_rocks() -> void:
 		var ang: float = _rng.randf() * TAU
 		var d: float = _rng.randf_range(pad_r + 7.0, radius * 0.88)
 		var p := Vector3(cos(ang) * d, 0, sin(ang) * d)
-		if _rn.get_noise_2d(p.x * 1.3, p.z) < 0.55 or _in_flat(p, 2.0):
+		if _rn.get_noise_2d(p.x * 1.3, p.z) < 0.55 or _in_flat(p, 2.0) or _off_lane(p.x, p.z) < LANE_M + 2.0:
 			continue
 		placed += 1
 		p.y = ground_y(p.x, p.z) - 0.4

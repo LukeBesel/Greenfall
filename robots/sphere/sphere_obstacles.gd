@@ -22,7 +22,8 @@ static func circles(root: Node3D, surface: SphereSurface, step_m: float = STEP_M
 static func for_bodies(root: Node3D, surface: SphereSurface, bodies: Array[Node], step_m: float = STEP_M) -> Array:
 	var out: Array = []
 	var yard := root as SitePrefab
-	var sliced: StaticBody3D = yard.body if yard and yard.planet_id == "ochre" else null
+	var sliced: bool = yard != null and not PlanetCfg.uses_towns(yard.planet_id)
+	var to_yard: Transform3D = root.global_transform.affine_inverse()
 	var walls: Dictionary = {}
 	for b: StaticBody3D in bodies:
 		if b.collision_layer == 0 and b.has_meta("layer_on"):
@@ -31,10 +32,10 @@ static func for_bodies(root: Node3D, surface: SphereSurface, bodies: Array[Node]
 			var cs: CollisionShape3D = c as CollisionShape3D
 			if cs == null or cs.shape == null or cs.disabled:
 				continue
-			if b == sliced and cs.shape is ConcavePolygonShape3D:
-				# SiteBody is at the prefab origin. Cut in its local upright frame,
-				# even for the digger's tilted bucket wheel.
-				_wall_tiles(cs.transform * (cs.shape as ConcavePolygonShape3D).get_faces(), walls)
+			if sliced and cs.shape is ConcavePolygonShape3D:
+				# Cut in the prefab's upright frame, even for the digger's tilted
+				# bucket wheel and for a site that brings its own bodies (Rime's snow).
+				_wall_tiles(to_yard * cs.global_transform * (cs.shape as ConcavePolygonShape3D).get_faces(), walls)
 				continue
 			var ab: AABB = _shape_aabb(cs.shape)
 			if ab.size == Vector3.ZERO:
@@ -53,8 +54,9 @@ static func for_bodies(root: Node3D, surface: SphereSurface, bodies: Array[Node]
 	return kept
 
 
-## Ochre batches the silo, railings and crates across the yard into one mesh.
-## The sand alone undulates by a metre. A box around either seals the street.
+## The prefab planets batch the silo, railings and crates across the yard into one mesh (Ochre,
+## Anvil), and the sand and the snow undulate by a metre and more. A box around either seals the
+## street: on Rime and Anvil the whole crew stood walled in at home.
 ## Find the edges at robot height once per build, sharing tiles across meshes.
 const TILE_M: float = 1.25
 
