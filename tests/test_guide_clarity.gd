@@ -2168,20 +2168,41 @@ class FlickerMetal extends Objectives:
 		return near
 
 
-func test_ground_where_every_block_is_too_heavy_counts_as_a_lift_problem() -> void:
+class LightField extends Field:
+	var small_only: Dictionary = {}
+
+
+func test_heavy_ground_leads_to_the_towns_light_blocks_and_only_then_blames_the_lift() -> void:
 	var w := _world()
 	var lumi := Lumi.new()
 	w.add_child(lumi)
 	w.patch = lumi
-	var sizes: Array = []
-	for i: int in Objectives.HEAVY_BLOCKS + 2:
-		sizes.append(Pace.SIZE_LARGE)
-	var f := _field(sizes)
+	var f := LightField.new()
+	var far: int = Objectives.HEAVY_BLOCKS + 1
+	for i: int in far + 1:
+		f.centers.append(Vector3(20.0 * (i + 1), 0.0, 0.0))
+		f.hex_pieces.append(PackedInt32Array([i]))
+		f.piece_pos.append(f.centers[i])
+		f.piece_alive.append(1)
+		f.piece_size.append(Pace.SIZE_SMALL if i == far else Pace.SIZE_LARGE)
+		f.piece_hex.append(i)
+		f.piece_vol.append(1.0)
+		f.hex_total.append(1.0)
+		f.hex_left.append(1.0)
+		f.hex_clean.append(0)
+		f.hex_hub.append(0)
+	f.hex_size = 4.0
+	f.small_only = {far: true}
+	f.near_limit = far  # the light block lies past what the outline looks at
 	w.field = f
 	var ob := _objectives(w, [])
 	assert_eq(ob._pick_hex(), -1)
-	assert_eq(ob._heavy_near, Objectives.HEAVY_BLOCKS, "a neighbourhood of fridges")
-	f.piece_size[5] = Pace.SIZE_SMALL
-	assert_eq(ob._pick_hex(), 5, "one block can be finished: that one is outlined")
-	ob._set_hex(5)
+	assert_eq(ob._heavy_near, Objectives.HEAVY_BLOCKS)
+	assert_eq(ob.trash_beam(), f.hex_center(far), "on to the block that can be finished")
+	f.hex_clean[far] = 1
+	assert_eq(ob._light_hex(f, Vector3.ZERO), -1, "none left: now it is a Lift problem")
+	f.hex_clean[far] = 0
+	f.near_limit = far + 1
+	assert_eq(ob._pick_hex(), far, "in sight: outlined")
+	ob._set_hex(far)
 	assert_eq(ob._heavy_near, 0)
