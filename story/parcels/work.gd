@@ -142,10 +142,11 @@ func finish(a: Vector3, z: Vector3, look: Vector3) -> void:
 	film.fade_to(1.0, 0.5)
 	await film.hold(0.6)
 	var up: Vector3 = look.normalized()
-	film.cam.fov = 48.0
-	film.cam.look_at_from_position(a, look, up)
-	film.cam.create_tween().tween_method(func(k: float) -> void:
-		film.cam.look_at_from_position(a.lerp(z, k), look, up), 0.0, 1.0, 17.0).set_trans(Tween.TRANS_SINE)
+	var cam: Camera3D = film.cam  # the film lets go of it while the move still runs
+	cam.fov = 48.0
+	cam.look_at_from_position(a, look, up)
+	cam.create_tween().tween_method(func(k: float) -> void:
+		cam.look_at_from_position(a.lerp(z, k), look, up), 0.0, 1.0, 17.0).set_trans(Tween.TRANS_SINE)
 	film.fade_to(0.0, 1.0)
 	await film.hold(1.4)
 	for l: Variant in def["last"]:
