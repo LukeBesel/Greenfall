@@ -367,6 +367,7 @@ class Priority extends VBoxContainer:
 		add_child(_receipt)
 		_reserve_row = HBoxContainer.new()
 		_reserve_label = BenchKit.body("", UITheme.MUTED, BenchKit.SMALL_SIZE)
+		_reserve_label.custom_minimum_size.x = 64
 		_reserve_row.add_child(_reserve_label)
 		_funds = BenchKit.CostRow.new(17, BenchKit.SMALL_SIZE)
 		_reserve_row.add_child(_funds)
@@ -376,8 +377,8 @@ class Priority extends VBoxContainer:
 		refresh()
 
 	func _model_row(id: String) -> void:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
+		var row := HFlowContainer.new()  # large text: the button goes under the name
+		row.add_theme_constant_override("h_separation", 8)
 		add_child(row)
 		var pic := TextureRect.new()
 		pic.texture = ItemPicture.texture(ItemPicture.robot(id, int(GameState.flags.get("tier_" + id, 0))))
@@ -535,7 +536,7 @@ class Priority extends VBoxContainer:
 	func _wire() -> Array[Button]:
 		var active: Array[Button] = []
 		for child in get_children():
-			if child is HBoxContainer:
+			if child is HFlowContainer:  # the model rows
 				var button := child.get_child(-1) as Button
 				if button and not button.disabled:
 					active.append(button)
