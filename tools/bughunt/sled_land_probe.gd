@@ -6,6 +6,7 @@ extends SceneTree
 ##   straight line a called sled used to take with the way it takes now, at spots round four towns.
 ## decks: at every base, Lumi on the berth's deck, a call: the height of the deck, of the ground the
 ##   search gives back, and of the sled once it has landed; and the call from the water beside it.
+## snow: at two bases, a call from the highest open snow round them (--planet-start=rime --rocket).
 var t := 0.0
 var done := false
 var mode := "town"
@@ -79,7 +80,9 @@ func _go(cs) -> void:
 	root.get_node("GameState").upgrades["hover_sled"] = 3
 	await _secs(1.2)
 	print("[land] planet %s, input %s" % [so.sites.sm.planet_id, patch.input.get("enabled")])
-	if mode == "decks":
+	if mode == "snow":
+		await _snow(cs, so, patch)
+	elif mode == "decks":
 		await _decks(cs, so, patch)
 	else:
 		await _rides(cs, so, patch)
@@ -191,6 +194,49 @@ func _towns(cs, so, patch) -> void:
 	if not took.is_empty():
 		took.sort()
 		print("[land] one look for a way in: middle %.2f ms, slowest %.2f ms (%d looks)" % [took[took.size() / 2] / 1000.0, took[-1] / 1000.0, took.size()])
+
+func _snow(cs, so, patch) -> void:
+	var sm = so.sites.sm
+	var caller = so.sites.get_node("SledCall")
+	for i in 2:
+		var pad: Transform3D = sm.pad_xf(i)
+		patch.place_on_sphere(so.globe.terrain.ground(pad.origin.normalized()), -pad.basis.z)
+		for k in 60:
+			await _secs(0.5)
+			if sm.prefab(i) != null and sm.prefab(i).is_built:
+				break
+		await _secs(2.0)
+		pad = sm.pad_xf(i)
+		var reach = load("res://planet/sites/target_reach.gd").for_world(cs, true, patch)
+		var best := 0.0
+		var top := Vector3.ZERO
+		for k in 36:
+			for r in range(14, 42, 2):
+				var d: Vector3 = (pad.origin + (pad.basis.x * cos(TAU * k / 36.0) + pad.basis.z * sin(TAU * k / 36.0)) * r).normalized()
+				var h: float = reach._own_h(d, 60.0)
+				if h <= best or h > 4.0 or reach.why_ground(d) != "":
+					continue
+				reach._own_top = h + 1.0
+				if reach._why_own(d) == "":
+					best = h
+					top = so.globe.terrain.ground(d) + d * h
+		reach._own_top = 0.0
+		if best <= 0.0:
+			print("[land] snow %d: none found" % i)
+			continue
+		var u := top.normalized()
+		var from_below := PhysicsRayQueryParameters3D.create(top - u * (best - 0.2), top + u * 0.5, 1)
+		from_below.hit_back_faces = false
+		var seen: Dictionary = cs.get_world_3d().direct_space_state.intersect_ray(from_below)
+		patch.place_on_sphere(top, pad.basis.x, true)
+		await _secs(1.0)
+		so.sites.sled.global_position = so.globe.terrain.ground((top + pad.basis.x * 150.0).normalized())
+		caller._wait = 0.0
+		var ok: bool = caller.call_to_lumi()
+		await _secs(4.0)
+		var at: Vector3 = so.sites.sled.global_position
+		print("[land] snow %d: %.2f m deep, a look from below that leaves out back faces meets %s; Lumi %.2f m up; called %s: sled %.1f m from Lumi, %.2f m up, %.2f m over the snow, prompt '%s'" % [
+			i, best, "nothing" if seen.is_empty() else str(seen["collider"]), _alt(so, patch.global_position), ok, at.distance_to(patch.global_position), _alt(so, at), _alt(so, at) - reach._own_h(at.normalized(), 60.0), so.sites.sled.prompt()])
 
 func _decks(cs, so, patch) -> void:
 	var sm = so.sites.sm
