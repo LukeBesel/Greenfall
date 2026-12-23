@@ -798,7 +798,7 @@ static func _forge_works(b: KitMesh.Builder, f: Vector3) -> void:
 			b.rod("paint:pipe", c + d * (r - 0.2) + Vector3(0, 9.0, 0), c + d * 6.2 + Vector3(0, 9.0, 0), 0.8, 12)
 		b.rod("dark_steel", c + d * 6.2 + Vector3(0, 0.2, 0), c + d * 6.2 + Vector3(0, 8.4, 0), 0.24, 8)
 		if st == "restored":
-			b.add("leaves", KitMesh.lathe(PackedVector3Array([Vector3(r + 0.05, 3.6, 1), Vector3(r + 0.4, 4.0, 0), Vector3(r + 0.4, 8.0, 0), Vector3(r + 0.05, 8.4, 1)]), 28), t)
+			b.add("planting", KitMesh.lathe(PackedVector3Array([Vector3(r + 0.05, 3.6, 1), Vector3(r + 0.4, 4.0, 0), Vector3(r + 0.4, 8.0, 0), Vector3(r + 0.05, 8.4, 1)]), 28), t)
 	# The hot-blast main past all three, then down onto the bustle ring.
 	var into: Vector3 = f + Vector3(2.0, 6.2, -9.0)
 	b.tube("paint:pipe", PackedVector3Array([main_pts[0], main_pts[1], main_pts[2], into + Vector3(0, 2.8, -1.5), into]), 1.0, 14, 2.4)
@@ -994,7 +994,7 @@ static func _ruined_smelter(kit: AnvilEnv, root: Node3D, stage: int, restoration
 			tops.append(base + lean + Vector3(0, hgt, 0) if hgt > 10.0 else Vector3.INF)
 			if restored:
 				# Vines up every column, a warm lamp line at head height.
-				b.box("leaves", Vector3(1.0, hgt0 * 0.72, 1.1), AnvilKit.x(base + Vector3(0, hgt0 * 0.38 + 0.6, 0)), 0.3)
+				AnvilKit.planting(b, Vector3(1.0, hgt0 * 0.72, 1.1), AnvilKit.x(base + Vector3(0, hgt0 * 0.38 + 0.6, 0)))
 				b.add("trim:warm", KitMesh.bevel_box(Vector3(0.12, hgt0 * 0.8, 0.12), 0.03), AnvilKit.x(base + basis * Vector3(0.6, hgt0 * 0.5, 0.6 * -side)))
 		# Arched truss: a curved top chord, a straight tie, webs. In the ruin only some still span.
 		var span: bool = tops[0].is_finite() and tops[1].is_finite() and (not broken or k in [0, 2, 3, 6])
@@ -1044,7 +1044,7 @@ static func _ruined_smelter(kit: AnvilEnv, root: Node3D, stage: int, restoration
 					var g0 := Vector2(lerpf(-10.0, 10.0, u0), hgt0 + 0.8 + sin(PI * u0) * rise)
 					var g1 := Vector2(lerpf(-10.0, 10.0, u1), hgt0 + 0.8 + sin(PI * u1) * rise)
 					var gm: Vector2 = (g0 + g1) * 0.5
-					b.box("leaves", Vector3(4.5, 0.55, (g1 - g0).length() + 0.25), Transform3D(basis, Vector3(0, 0, HALL_Z)) * Transform3D(Basis(Vector3.RIGHT, -atan2(g1.y - g0.y, g1.x - g0.x)), Vector3(-15.0 + k2 * 5.0, gm.y, gm.x)), 0.18)
+					AnvilKit.planting(b, Vector3(4.5, 0.55, (g1 - g0).length() + 0.25), Transform3D(basis, Vector3(0, 0, HALL_Z)) * Transform3D(Basis(Vector3.RIGHT, -atan2(g1.y - g0.y, g1.x - g0.x)), Vector3(-15.0 + k2 * 5.0, gm.y, gm.x)))
 			for sz: float in [-1.0, 1.0]:
 				b.add("trim:warm", KitMesh.bevel_box(Vector3(35.0, 0.12, 0.12), 0.03), Transform3D(basis, Vector3(0, 0, HALL_Z)) * AnvilKit.x(Vector3(0, hgt0 - 0.5, sz * 10.5)))
 		# The old charging crane still rides the hall's rails, its pot over the middle bay.

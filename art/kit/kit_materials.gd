@@ -342,6 +342,20 @@ static func leaves(state: String = "restored") -> StandardMaterial3D:
 	return m
 
 
+const PLANTING_SHADER: Shader = preload("res://art/kit/kit_planting.gdshader")
+
+
+## Beds of leaves on roofs and walls (restored sites): one surface cut out leaf by leaf.
+static func planting() -> ShaderMaterial:
+	if _cache.has("planting"):
+		return _cache["planting"]
+	var m := ShaderMaterial.new()
+	m.resource_name = "planting"
+	m.shader = PLANTING_SHADER
+	_cache["planting"] = m
+	return m
+
+
 ## Snow is independent of the wear and power state of its supporting structure.
 static func snow() -> StandardMaterial3D:
 	if _cache.has("snow"):
@@ -477,6 +491,8 @@ static func for_key(key: String, state: String = "repaired", powered: bool = tru
 			return foliage(state)
 		"leaves":
 			return leaves(state)
+		"planting":
+			return planting()
 		"snow":
 			return snow()
 		"dirt":

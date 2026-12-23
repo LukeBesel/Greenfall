@@ -64,6 +64,7 @@ assigns that surface's material for the state:
 | `glasshouse` | own | Light see-through greenhouse/dome panes (alpha). Grimy when broken. |
 | `trim:<warm|cool|green|red|white>` | `trim` | Thin emissive strips and lenses. All trims share one draw call. They're dark when unpowered or broken. |
 | `leaves` | own | Bushes in planters (dry when broken). |
+| `planting` | own | Beds of leaves on roofs, walls and round shells (`kit_planting.gdshader`): cut out leaf by leaf, ragged at the outline. Shape them with `AnvilKit.planting` or a lathe whose ends carry edge 1. |
 | `dirt` | own | Soil in planters and ground skirts. |
 | `decal` (via `b.decal(name, ...)`) | `decal` | Atlas decals: `arrow`, `chevrons`, `warn`, `power`, `logo`, `num_01`..`num_06`, `label_hub/power/water/dock/scrap/seeds`, `solar_cells`, `grille`. |
 

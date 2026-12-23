@@ -126,7 +126,7 @@ static func stack(b: KitMesh.Builder, t: Transform3D, h: float, r: float, seed_v
 		for k: int in 3:
 			var y5: float = h * (0.12 + 0.28 * k)
 			var gp := PackedVector3Array([Vector3(rad.call(y5) + 0.05, y5, 1), Vector3(rad.call(y5) + 0.35, y5 + 0.4, 0), Vector3(rad.call(y5 + 6.0) + 0.35, y5 + 5.6, 0), Vector3(rad.call(y5 + 6.0) + 0.05, y5 + 6.0, 1)])
-			b.add("leaves", KitMesh.lathe(gp, 36), tt)
+			b.add("planting", KitMesh.lathe(gp, 36), tt)
 	# Caged ladder on standoffs, from the plinth to the top gallery.
 	var ly: float = h * 0.72
 	KitProps.ladder(b, tt * x(Vector3(0, 0, r + 0.25)), ly)
@@ -316,6 +316,61 @@ static func i_beam(b: KitMesh.Builder, a: Vector3, c: Vector3, w: float, key: St
 	b.box(key, Vector3(w * 0.18, l, w), tb * x(Vector3(0, l * 0.5, 0)), 0.03)
 	for sx: float in [-1.0, 1.0]:
 		b.box(key, Vector3(w, l, w * 0.14), tb * x(Vector3(0, l * 0.5, sx * w * 0.5)), 0.03)
+
+
+## A bed of planting on a roof or a wall: a box of `size` round t, swollen unevenly, that
+## kit_planting.gdshader cuts into separate leaves with a ragged edge.
+static func planting(b: KitMesh.Builder, size: Vector3, t: Transform3D) -> void:
+	b.add("planting", KitMesh._prim("planting:%s" % size, func() -> Array: return _planting_bed(size)), t)
+
+
+static func _planting_bed(size: Vector3) -> Array:
+	var h: Vector3 = size * 0.5
+	var r: float = minf(h.x, minf(h.y, h.z)) * 0.9
+	var inner: Vector3 = h - Vector3(r, r, r)
+	var nz := FastNoiseLite.new()
+	nz.seed = 61
+	nz.frequency = 0.45
+	var v := PackedVector3Array()
+	var nn := PackedVector3Array()
+	var cc := PackedColorArray()
+	var uv := PackedVector2Array()
+	var idx := PackedInt32Array()
+	# The thinnest way through is the depth of the bed; the outline is measured in the other two.
+	var deep: int = size.min_axis_index()
+	for na: int in 3:
+		var ua: int = (na + 1) % 3
+		var va: int = (na + 2) % 3
+		var nu: int = clampi(ceili(size[ua] / 0.45), 2, 22)
+		var nv: int = clampi(ceili(size[va] / 0.45), 2, 22)
+		for sg: float in [1.0, -1.0]:
+			var base: int = v.size()
+			for j: int in nv + 1:
+				for i: int in nu + 1:
+					var p := Vector3.ZERO
+					p[na] = h[na] * sg
+					p[ua] = lerpf(-h[ua], h[ua], float(i) / nu)
+					p[va] = lerpf(-h[va], h[va], float(j) / nv)
+					var c: Vector3 = p.clamp(-inner, inner)
+					var n: Vector3 = (p - c).normalized()
+					var q: Vector3 = c + n * r
+					q += n * nz.get_noise_3dv(q * 3.0) * minf(0.16, r * 0.8)
+					var rim: float = INF
+					for ax: int in 3:
+						if ax != deep:
+							rim = minf(rim, h[ax] - absf(p[ax]))
+					v.append(q)
+					nn.append(n)
+					cc.append(Color(1.0 - clampf(rim / 0.4, 0.0, 1.0), 1.0, 0.5, 1.0))
+					uv.append(Vector2(p[ua], p[va]))
+			for j: int in nv:
+				for i: int in nu:
+					var a: int = base + j * (nu + 1) + i
+					var quad: Array[int] = [a, a + 1, a + nu + 2, a + nu + 1]
+					if sg > 0.0:
+						quad.reverse()
+					idx.append_array(PackedInt32Array([quad[0], quad[1], quad[2], quad[0], quad[2], quad[3]]))
+	return [v, nn, cc, uv, idx]
 
 
 ## A column's foot: base plate on the footing, stiffeners against the web, four anchor bolts.
