@@ -67,6 +67,9 @@ func _plain(t: String, what: String) -> void:
 
 
 func _stat_ok(key: String, id: String) -> void:
+	if key.begins_with("ochre_m_"):  # a side moment counts its own parts
+		assert_true(FileAccess.file_exists("res://planet/planets/ochre/moments/ochre_moment_%s.gd" % key.trim_prefix("ochre_m_")), "%s: %s" % [id, key])
+		return
 	var src: String = str(GoalAudit.SOURCES.get(key, OWN_STATS.get(key, LAMPS if key.begins_with("ochre_road_") or key == OchreLampLine.TOTAL else (HAUL if key.begins_with("ochre_haul_") or key.begins_with("ochre_load_") or key == "ochre_garden" else ""))))
 	assert_ne(src, "", "%s: the stat %s has a writer" % [id, key])
 	assert_false(src.begins_with("closed"), "%s: the stat %s is still written (%s)" % [id, key, src])
@@ -203,6 +206,22 @@ func test_cleaning_milestones_only_go_up() -> void:
 		if str(d2.get("key", "")) == "hexes_cleaned":
 			assert_gt(float(d2["target"]), hexes)
 			hexes = float(d2["target"])
+
+
+func test_the_card_asks_for_every_side_moment_with_its_own_number_of_parts() -> void:
+	var asked: Array = []
+	for g: Dictionary in _goals():
+		if g.get("trail") == "moment":
+			var id: String = g["moment"]
+			var m: OchreMoment = autofree((load(OchreMoments.DIR + "ochre_moment_%s.gd" % id) as GDScript).new())
+			m.id = id
+			assert_eq(str(g["key"]), m.stat(), id)
+			assert_eq(int(g["target"]), m.parts(), "%s: all its parts, no more than it has" % id)
+			asked.append(id)
+	asked.sort()
+	var all: Array = Array(OchreMoments.ALL).duplicate()
+	all.sort()
+	assert_eq(asked, all)
 
 
 func test_capped_marks_name_the_tool_they_wait_for() -> void:

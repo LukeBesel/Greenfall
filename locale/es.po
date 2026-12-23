@@ -1074,59 +1074,59 @@ msgstr "Esa es la canción entera. Sam nunca le puso nombre. Ahora el viento se 
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:136
 msgid "The silo, full to the top."
-msgstr ""
+msgstr "El silo, lleno hasta arriba."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:137
 msgid "The big wheel. We heard it all night."
-msgstr ""
+msgstr "La gran rueda. La oíamos toda la noche."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:138
 msgid "First green under the glass."
-msgstr ""
+msgstr "El primer verde bajo el cristal."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:139
 msgid "The wind pump. It gave us tea."
-msgstr ""
+msgstr "La bomba de viento. Gracias a ella teníamos té."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:140
 msgid "The stack, on a clear morning."
-msgstr ""
+msgstr "La chimenea, una mañana despejada."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:141
 msgid "The mast. I climbed it once."
-msgstr ""
+msgstr "El mástil. Una vez lo escalé."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:208
 msgid "SAM'S PHOTOGRAPHS"
-msgstr ""
+msgstr "LAS FOTOS DE SAM"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:228
 msgid "%s   open the tin box"
-msgstr ""
+msgstr "%s   abrir la caja de lata"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:229
 msgid "%s   look at the next photograph"
-msgstr ""
+msgstr "%s   mirar la siguiente foto"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:243
 msgid "Sam took these. His cameras may still be standing where he left them."
-msgstr ""
+msgstr "Estas las hizo Sam. Puede que sus cámaras sigan donde las dejó."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:346
 msgid "%s   look through Sam's camera"
-msgstr ""
+msgstr "%s   mirar por la cámara de Sam"
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:371
 msgid "Sam's photographs hang at the truck stop."
-msgstr ""
+msgstr "Las fotos de Sam cuelgan en la parada de camiones."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:375
 msgid "Half of the board is full. Sam had a good eye."
-msgstr ""
+msgstr "Medio tablero lleno. Sam tenía buen ojo."
 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:377
 msgid "Then and now, side by side. I like now."
-msgstr ""
+msgstr "Antes y ahora, lado a lado. Me gusta el ahora."
 
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."
@@ -25667,6 +25667,18 @@ msgstr "Ochre al 20%"
 msgid "Crews at every step of the pit. They clean while you are away."
 msgstr "Equipos en cada escalón de la mina. Limpian mientras no estás."
 
+#: data/planets/ochre/route.json:goals[ochre_side_mirrors].text
+msgid "Light Sam's old sun line"
+msgstr "Enciende la línea de luz de Sam"
+
+#: data/planets/ochre/route.json:goals[ochre_side_mirrors].short
+msgid "Sam's sun line"
+msgstr "La línea de luz de Sam"
+
+#: data/planets/ochre/route.json:goals[ochre_side_mirrors].why
+msgid "At Mirror Field. Turn the hand mirrors and lead the sunbeam on."
+msgstr "En el Campo de Espejos. Gira los espejos de mano y guía el rayo de sol."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_25].text
 msgid "Clean 25% of Ochre"
 msgstr "Limpia el 25% de Ochre"
@@ -25678,6 +25690,18 @@ msgstr "Ochre al 25%"
 #: data/planets/ochre/route.json:goals[ochre_pct_25].why
 msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
 msgstr "Al 25%, el Taladro profundo de los mineros será nuestro. Verdance lo necesita."
+
+#: data/planets/ochre/route.json:goals[ochre_side_gates].text
+msgid "Water the six dry gardens"
+msgstr "Riega los seis jardines secos"
+
+#: data/planets/ochre/route.json:goals[ochre_side_gates].short
+msgid "Water the gardens"
+msgstr "Riega los jardines"
+
+#: data/planets/ochre/route.json:goals[ochre_side_gates].why
+msgid "At Spring Terraces. Raise and lower the gates to share the water."
+msgstr "En las Terrazas del Manantial. Sube y baja las compuertas para repartir el agua."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_30].text
 msgid "Clean 30% of Ochre"
@@ -25691,6 +25715,18 @@ msgstr "Ochre al 30%"
 msgid "The dust is thinner now. You can see the far rim of the pit."
 msgstr "Ahora hay menos polvo. Se ve el borde opuesto de la mina."
 
+#: data/planets/ochre/route.json:goals[ochre_side_organ].text
+msgid "Bring back the wind organ"
+msgstr "Haz sonar otra vez el órgano de viento"
+
+#: data/planets/ochre/route.json:goals[ochre_side_organ].short
+msgid "The wind organ"
+msgstr "El órgano de viento"
+
+#: data/planets/ochre/route.json:goals[ochre_side_organ].why
+msgid "At Bench Cut. Put up the pipes, then play back what you hear."
+msgstr "En Corte en Terrazas. Levanta los tubos y repite lo que oigas."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_35].text
 msgid "Clean 35% of Ochre"
 msgstr "Limpia el 35% de Ochre"
@@ -25702,6 +25738,18 @@ msgstr "Ochre al 35%"
 #: data/planets/ochre/route.json:goals[ochre_pct_35].why
 msgid "Grass is holding on the pit's first step. It is the hardest one."
 msgstr "La hierba resiste en el primer escalón de la mina. Es el más difícil."
+
+#: data/planets/ochre/route.json:goals[ochre_side_camps].text
+msgid "Wake B shift's five camps"
+msgstr "Despierta los cinco campamentos del turno B"
+
+#: data/planets/ochre/route.json:goals[ochre_side_camps].short
+msgid "B shift's camps"
+msgstr "Campamentos del turno B"
+
+#: data/planets/ochre/route.json:goals[ochre_side_camps].why
+msgid "Along the haul roads. Each camp has one thing you can bring back."
+msgstr "Junto a los caminos de acarreo. En cada campamento hay algo que puedes recuperar."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_40].text
 msgid "Clean 40% of Ochre"
@@ -25715,6 +25763,14 @@ msgstr "Ochre al 40%"
 msgid "Eight crews at work. Ochre has not been this busy since the mine."
 msgstr "Ocho equipos trabajando. Ochre no tenía tanto movimiento desde los tiempos de la mina."
 
+#: data/planets/ochre/route.json:goals[ochre_side_bells].text
+msgid "Hang six glass bells"
+msgstr "Cuelga seis campanas de vidrio"
+
+#: data/planets/ochre/route.json:goals[ochre_side_bells].why
+msgid "At Slag Dunes. Scoop coloured sand, blow a bell and hang it."
+msgstr "En las Dunas de Escoria. Recoge arena de color, sopla una campana y cuélgala."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_45].text
 msgid "Clean 45% of Ochre"
 msgstr "Limpia el 45% de Ochre"
@@ -25726,6 +25782,18 @@ msgstr "Ochre al 45%"
 #: data/planets/ochre/route.json:goals[ochre_pct_45].why
 msgid "The spring has reached the second terrace. Keep the hexes round it clean."
 msgstr "El manantial ha llegado a la segunda terraza. Mantén limpios los hexágonos de alrededor."
+
+#: data/planets/ochre/route.json:goals[ochre_side_photos].text
+msgid "Find where Sam took his pictures"
+msgstr "Busca dónde hizo Sam sus fotos"
+
+#: data/planets/ochre/route.json:goals[ochre_side_photos].short
+msgid "Sam's pictures"
+msgstr "Las fotos de Sam"
+
+#: data/planets/ochre/route.json:goals[ochre_side_photos].why
+msgid "His tin box is at Truck Stop OH-7, next to the diner."
+msgstr "Su caja de lata está en la Parada de Camiones OH-7, junto a la cafetería."
 
 #: data/planets/ochre/route.json:goals[ochre_cd_1].text
 msgid "Find a CD on Ochre"
