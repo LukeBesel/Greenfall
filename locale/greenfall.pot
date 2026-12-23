@@ -11251,7 +11251,7 @@ msgid "Green Shoots"
 msgstr ""
 
 #: data/bloom.json:milestones[green_shoots].desc
-msgid "Reclaim 0.25% of the planet, as the hologram counts it."
+msgid "The first bases are turning green."
 msgstr ""
 
 #: data/bloom.json:milestones[wide_bloom].name
@@ -11259,11 +11259,11 @@ msgid "Wide Bloom"
 msgstr ""
 
 #: data/bloom.json:milestones[wide_bloom].desc
-msgid "Six bases in bloom, or 3% of the planet clean."
+msgid "The green is spreading from base to base."
 msgstr ""
 
 #: data/bloom.json:milestones[evergreen].desc
-msgid "Twelve bases in bloom, or 5% of the planet clean."
+msgid "The planet is turning green again."
 msgstr ""
 
 #: data/camp.json:builds.shack.name data/hub.json:levels[0].name

@@ -11344,20 +11344,20 @@ msgid "Green Shoots"
 msgstr "[Ĝŕééñ Šĥôôţš ~]"
 
 #: data/bloom.json:milestones[green_shoots].desc
-msgid "Reclaim 0.25% of the planet, as the hologram counts it."
-msgstr "[Ŕéçļàîm 0.25% oƒ ţĥé þļàñéţ, àš ţĥé ĥôļôĝŕàm çôûñţš îţ. ~~~~~~~~~~~~~~~~]"
+msgid "The first bases are turning green."
+msgstr "[Ţĥé ƒîŕšţ bàšéš àŕé ţûŕñîñĝ ĝŕééñ. ~~~~~~~~~]"
 
 #: data/bloom.json:milestones[wide_bloom].name
 msgid "Wide Bloom"
 msgstr "[Ŵîðé Bļôôm ~]"
 
 #: data/bloom.json:milestones[wide_bloom].desc
-msgid "Six bases in bloom, or 3% of the planet clean."
-msgstr "[Šîx bàšéš îñ bļôôm, ôŕ 3% oƒ ţĥé þļàñéţ çļéàñ. ~~~~~~~~~~~~~]"
+msgid "The green is spreading from base to base."
+msgstr "[Ţĥé ĝŕééñ îš šþŕéàðîñĝ ƒŕôm bàšé ţô bàšé. ~~~~~~~~~~~]"
 
 #: data/bloom.json:milestones[evergreen].desc
-msgid "Twelve bases in bloom, or 5% of the planet clean."
-msgstr "[Ţŵéļvé bàšéš îñ bļôôm, ôŕ 5% oƒ ţĥé þļàñéţ çļéàñ. ~~~~~~~~~~~~~~]"
+msgid "The planet is turning green again."
+msgstr "[Ţĥé þļàñéţ îš ţûŕñîñĝ ĝŕééñ àĝàîñ. ~~~~~~~~~]"
 
 #: data/camp.json:builds.shack.name data/hub.json:levels[0].name
 msgid "Lean-to"
