@@ -1095,7 +1095,10 @@ func _animal_leave(an: Node3D) -> void:
 	_props.erase(an)
 	if world.get("interactables") != null:
 		world.interactables.unregister(an)
-	var away: Vector3 = an.global_position + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * 6.0
+	var off: Vector3 = Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * 6.0
+	if OrbitUp.on_globe():  # along the ground there, not up into the air or down into it
+		off = SphereGrid.frame(an.global_position.normalized()) * off
+	var away: Vector3 = _gp(an.global_position + off)
 	var tw := an.create_tween()
 	tw.tween_property(an, "global_position", away, 2.5)
 	tw.parallel().tween_property(an, "scale", Vector3.ONE * 0.01, 2.5).set_ease(Tween.EASE_IN)
