@@ -90,17 +90,19 @@ func turn_by(i: int, off: float, rate: float, delta: float) -> void:
 	b.look_turn = move_toward(b.look_turn, to, rate * 4.0 * delta)
 
 
-## Whether a robot may drive to `p`, a few metres off: dry, and clear of walls the whole way. Only
+## Whether a robot may drive to `p`, a few metres off: dry, and clear of walls and big heaps the whole way. Only
 ## lookups in lists the crew keeps.
 func open_ground(u: Dictionary, p: Vector3) -> bool:
 	var crew: SphereCrew = stage.crew
 	var b: SphereBot = u["bot"] as SphereBot
 	var to: Vector3 = b.surface.up_at(p)
 	var hint: int = int((u["rec"] as Dictionary).get("cell", 0))
-	for k: float in [0.5, 1.0]:
+	for k: float in [0.25, 0.5, 0.75, 1.0]:
 		var d: Vector3 = b.dir.slerp(to, k).normalized()
-		if crew.cells != null and crew.grid != null and crew.cells.state[crew.grid.cell_at_from(d, hint)] == 5:
-			return false
+		if crew.cells != null and crew.grid != null:
+			var cell: int = crew.grid.cell_at_from(d, hint)
+			if crew.cells.state[cell] == 5 or in_heap(d, cell, b.body_radius + 0.3):
+				return false
 		if b.swarm != null and not b.swarm.obstacles_near(d, b.body_radius + 0.4).is_empty():
 			return false
 	return true
@@ -161,3 +163,22 @@ func up_and_doing(i: int, on: bool) -> void:
 	var badge: BotBadge = body(i).get_node_or_null(^"Badge") as BotBadge
 	if badge != null:
 		badge.up = on
+
+
+## Whether `d` lies in a trash heap or a wreck of hex `cell`, or nearer than `room` metres to it. The
+## crew works its way through them; one that only strolls would stand in it to the eyes.
+func in_heap(d: Vector3, cell: int, room: float) -> bool:
+	var field: SphereField = stage.crew.field
+	if field == null:
+		return false
+	var r: float = stage.crew.surface.radius
+	if field._cell_landmark.has(cell):
+		var wreck: Dictionary = field.landmarks[field._cell_landmark[cell]]
+		if d.angle_to(wreck["pos"]) * r < float(wreck["clear"]) + room:
+			return true
+	if (field.hex_piles[cell] as Array).is_empty():
+		return false
+	var ctr: Vector3 = stage.crew.grid.centers[cell]
+	var f: Basis = SphereGrid.frame(ctr)
+	var at := Vector2((d - ctr).dot(f.x), (d - ctr).dot(f.z)) * r
+	return (field.hex_piles[cell] as Array).any(func(p: Vector4) -> bool: return at.distance_to(Vector2(p.x, p.y)) < p.z + room)
