@@ -242,8 +242,7 @@ In `data/planets/<id>/route.json`:
 - a `planet_pct` step with bases still to come after it also offers the flight to the next one.
 
 `data/planets/<id>/chapters.json` is `{"chapters": [{id, title, starts_at, line, done}]}`. `starts_at` is
-a step or goal id of that route, or `hub_fly_N` / `hub_wake_N`. A save keeps its place in the route by
-number, so moving or inserting a step in a shipped route needs a save migration.
+a step or goal id of that route, or `hub_fly_N` / `hub_wake_N`.
 
 ### Step 8. Translations
 
