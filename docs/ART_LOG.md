@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check both branches for review changes. Confirm the helmet and ear mounting instructions across worker finishes while all ten spaces are occupied. When a place opens, test pavement 54 at the kerb, 15.8 m ahead of the doorway on seed 4041482507.
+**Next step** — Fetch both team branches and check the review count. Once below ten, test pavement 54 at the kerb 15.8 m ahead of the shop entrance on seed 4041482507. If full, audit the Low and far transitions of existing assets before any new submission.
 
 ## Art handoff · after slot 53
 
@@ -15,6 +15,10 @@ I inspected [all 27 litter pieces](bakeoff/codex/production/import53_litter.jpg)
 **Remaining** — After 54–57, work through young and grown vegetation, the remaining stations, ground materials and decals, then icons from the approved models. Check each against the game camera before submitting. The [source index](bakeoff/codex/checkpoint/README.md) links to the working files.
 
 ## Laptop meshes · slots 38–45
+
+**Helmet check · 39M–45M** — On a themed worker, retain `ThemeFitting` and its enamel. Put the light rim on the same helmet parent as the eyes. The [mounting notes](bakeoff/codex/checkpoint/mid/README.md) include the two land offsets. In a separate Godot test, seven jobs × four finishes × six fittings retained their themed guards through the face mesh switch and restore. Open, happy, focus and sleepy selected the expected mesh for each eye in all 168 combinations.
+
+[Six land workers](bakeoff/codex/production/crew53_helmets.jpg) · [Expression rows](bakeoff/codex/production/crew53_eyes.jpg). The first comparison is Near on the left, Mid on the right in Verdance at 7.25 m and 62°. The upper trio is Scoopie, Haul Bug and Seedling. The lower trio is Drip, Parts Finder and Multibot. With these fittings, Mid used 2,550 / 2,348 / 2,910 and 2,546 / 2,506 / 2,562 triangles respectively. Seedling with the sprout is the heaviest of these six examples. These tests attach existing fittings directly. Locker unlocks, live distance switching and frame rate remain outside this test.
 
 ### 38M · Scrap beetle · READY FOR REVIEW
 

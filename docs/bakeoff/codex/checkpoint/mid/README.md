@@ -10,7 +10,11 @@ Count each visible mesh instance in the working rig, including all selected driv
 
 ## Face and eyes
 
-Use worker_faces_mid for the land jobs. Keep one r3_neck and one set of four face pieces, 400 triangles combined. The 520 mm head is shared by Scoopie, Seedling, Drip, Parts Finder and Multibot. Haul Bug uses 560 mm. For each width, match r3_face_0.520_0_vc, _1, _3_vc and _4, replacing 0.520 with 0.560 where appropriate. Godot can sanitize the decimal point into an underscore. Assign the _4 ear light mesh directly on the head. The live combined ArrayMesh can bypass a cache lookup. Retain its material override.
+Use worker_faces_mid for the land jobs. The bare assembly is one r3_neck and one set of four face pieces, 400 triangles combined. The 520 mm head is shared by Scoopie, Seedling, Drip, Parts Finder and Multibot. Haul Bug uses 560 mm. For each width, match r3_face_0.520_0_vc, _1, _3_vc and _4, replacing 0.520 with 0.560 where appropriate. Godot can sanitize the decimal point into an underscore.
+
+- Keep the existing helmet parent, `_eye.get_parent()`. The light rim is its child at zero offset. Swap that child’s mesh to `_4` and preserve its glow override. Mounting the rim under `_head` would lose 175 mm in height for the 520 mm set and 170 mm for the 560 mm set.
+- Only bare `EarGuards` take `_3_vc`. On any job, including Skimmer, leave a merged `ThemeFitting` in place with its enamel override and transform. Its mesh already includes the guards. Build that fitting once on the original head. The theme cache key uses the theme ID, width and height, so it cannot keep separate versions for different distances.
+- When returning to the Near level, restore the original mesh and eye choices on the same nodes. Keep the existing hat or theme selection. Do not reroll the look during the switch.
 
 [Eye keys](bindings.json) map each existing cache key to one of 21 named meshes in worker_eyes_mid. Use the eye_0520_, eye_0560_ or eye_0500_ prefix. The 500 mm set is for Skimmer. Select open on both sides or happy, focus and sleepy with suffix _l for negative local X and _r for positive local X. Save the original shapes dictionary. Change the shapes metadata per eye instance and set its mesh to the current state when switching in either direction. Leave the global arc cache and the other characters alone. Preserve the material override, yaw, roll, gaze, blink and expression state. Both land sizes use 128 / 112 / 128 / 96 triangles per pair for open / happy / focus / sleepy.
 
