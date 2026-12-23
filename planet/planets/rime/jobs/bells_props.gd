@@ -28,7 +28,7 @@ const CAGE_H := 1.86
 
 ## What the bells' ropes and their chalk marks share: red, white, blue; large, middle, small.
 const TINT: Array[Color] = [Color(0.93, 0.47, 0.34), Color(0.95, 0.94, 0.88), Color(0.5, 0.74, 0.96)]
-const SALLY: PackedStringArray = ["paint:#a8412f", "paint:#e2dccb", "paint:#3f75ab"]
+const SALLY: PackedStringArray = ["paint:#d4553a", "paint:#f2ecdc", "paint:#4c92dc"]
 const DOT: Array[float] = [1.0, 0.76, 0.54]
 const WHITE := Color(0.93, 0.93, 0.88)
 
@@ -113,8 +113,8 @@ static func _framed(b: KitMesh.Builder, w: Transform3D, mid: Vector2, size: Vect
 static func brass(bright: bool) -> StandardMaterial3D:
 	if not _brass.has(bright):
 		var m := StandardMaterial3D.new()
-		m.albedo_color = Color(0.86, 0.6, 0.24) if bright else Color(0.55, 0.42, 0.22)
-		m.metallic = 0.62
+		m.albedo_color = Color(0.86, 0.6, 0.24) if bright else Color(0.68, 0.5, 0.25)
+		m.metallic = 0.5 if bright else 0.25
 		m.roughness = 0.3 if bright else 0.44
 		m.metallic_specular = 0.6
 		_brass[bright] = m
@@ -155,11 +155,12 @@ static func bell(r: float, bright: bool, lever: bool) -> Node3D:
 ## One rope with its woollen grip, hanging from the lever at the shelter's axle height.
 static func rope(k: int) -> MeshInstance3D:
 	var b: KitMesh.Builder = _kit(20 + k)
+	b.state = "restored"  # clean wool: its colour is what tells the bells apart
 	b.rod("paint:#a08a60", Vector3(0, 0.82, 0), Vector3(0, AXLE_Y + 0.12, 0), 0.02, 6)
 	var y: float = 1.12
 	for j: int in 7:
-		var fat: float = [0.036, 0.052, 0.058, 0.058, 0.055, 0.046, 0.034][j]
-		TideProps.pipe(b, Vector3.ZERO, Basis(), Vector3(0, y, 0), Vector3(0, y + 0.1, 0), fat, SALLY[k] if j % 3 != 1 else "paint:#3b3230", 9)
+		var fat: float = [0.05, 0.074, 0.084, 0.084, 0.08, 0.066, 0.046][j]
+		TideProps.pipe(b, Vector3.ZERO, Basis(), Vector3(0, y, 0), Vector3(0, y + 0.1, 0), fat, SALLY[k] if j != 3 else "paint:#3b3230", 9)
 		y += 0.093
 	TideProps.pipe(b, Vector3.ZERO, Basis(), Vector3(0, 0.78, 0), Vector3(0, 0.88, 0), 0.05, "paint:#a08a60", 8)
 	return _done(b, "Rope%d" % k)
@@ -355,11 +356,11 @@ static var _clear: StandardMaterial3D
 static func clear_ice() -> StandardMaterial3D:
 	if _clear == null:
 		_clear = StandardMaterial3D.new()
-		_clear.albedo_color = Color(0.42, 0.7, 0.84)
+		_clear.albedo_color = Color(0.2, 0.42, 0.53)
 		_clear.roughness = 0.12
 		_clear.metallic_specular = 0.8
 		_clear.rim_enabled = true
-		_clear.rim = 0.5
+		_clear.rim = 0.25
 		_clear.rim_tint = 0.3
 	return _clear
 
