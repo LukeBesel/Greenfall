@@ -10494,5 +10494,93 @@
   "ja": "セーブファイルが見つかりませんでした。ひとつ前の控えを読み込みました。",
   "pt_BR": "Um arquivo de salvamento estava faltando. A cópia anterior foi carregada.",
   "zh_CN": "缺少一个存档文件。已载入之前保存的副本。"
+ },
+ "Keep this version": {
+  "de": "Diese Version behalten",
+  "es": "Conservar esta versión",
+  "fr": "Garder cette version",
+  "ja": "このバージョンを続ける",
+  "pt_BR": "Manter esta versão",
+  "zh_CN": "保留这个版本"
+ },
+ "Open the backup": {
+  "de": "Sicherung öffnen",
+  "es": "Abrir la copia",
+  "fr": "Ouvrir la sauvegarde de secours",
+  "ja": "バックアップを開く",
+  "pt_BR": "Abrir a cópia",
+  "zh_CN": "打开备份"
+ },
+ "This profile was played on two computers. Which version do you want to play? The other one stays as a backup under Profiles.": {
+  "de": "Dieses Profil wurde auf zwei Computern gespielt. Welche Version möchtest du spielen? Die andere bleibt als Sicherung unter „Profile“.",
+  "es": "Este perfil se ha jugado en dos ordenadores. ¿Con qué versión quieres jugar? La otra se guarda como copia en Perfiles.",
+  "fr": "Ce profil a été joué sur deux ordinateurs. Quelle version veux-tu jouer ? L'autre reste en secours dans Profils.",
+  "ja": "このプロフィールは2台のパソコンでプレイされています。どちらのバージョンで遊びますか？もう一方は「プロフィール」にバックアップとして残ります。",
+  "pt_BR": "Este perfil foi jogado em dois computadores. Com qual versão você quer jogar? A outra fica como cópia em Perfis.",
+  "zh_CN": "这个存档在两台电脑上都玩过。你想玩哪个版本？另一个会作为备份留在“存档”里。"
+ },
+ "Nothing is lost: the version you don't play stays as a backup here.": {
+  "de": "Nichts geht verloren: Die Version, die du nicht spielst, bleibt hier als Sicherung.",
+  "es": "No se pierde nada: la versión que no juegues se guarda aquí como copia.",
+  "fr": "Rien n'est perdu : la version que tu ne joues pas reste ici en secours.",
+  "ja": "何も失われません。選ばなかったバージョンは、ここにバックアップとして残ります。",
+  "pt_BR": "Nada se perde: a versão que você não jogar fica aqui como cópia.",
+  "zh_CN": "什么都不会丢失：你没玩的版本会作为备份留在这里。"
+ },
+ "Two versions of %s": {
+  "de": "Zwei Versionen von %s",
+  "es": "Dos versiones de %s",
+  "fr": "Deux versions de %s",
+  "ja": "%s：2つのバージョン",
+  "pt_BR": "Duas versões de %s",
+  "zh_CN": "%s有两个版本"
+ },
+ "This computer": {
+  "de": "Dieser Computer",
+  "es": "Este ordenador",
+  "fr": "Cet ordinateur",
+  "ja": "このパソコン",
+  "pt_BR": "Este computador",
+  "zh_CN": "这台电脑"
+ },
+ "Steam Cloud": {
+  "de": "Steam Cloud",
+  "es": "Steam Cloud",
+  "fr": "Steam Cloud",
+  "ja": "Steam Cloud",
+  "pt_BR": "Steam Cloud",
+  "zh_CN": "Steam Cloud"
+ },
+ "Other version": {
+  "de": "Andere Version",
+  "es": "Otra versión",
+  "fr": "Autre version",
+  "ja": "別のバージョン",
+  "pt_BR": "Outra versão",
+  "zh_CN": "另一个版本"
+ },
+ "%s %d%% clean": {
+  "de": "%s %d %% sauber",
+  "es": "%s %d%% limpio",
+  "fr": "%s %d %% propre",
+  "ja": "%s 清掃率 %d%%",
+  "pt_BR": "%s %d%% limpo",
+  "zh_CN": "%s已清理 %d%%"
+ },
+ "Your profile file was lost. Restored from your planets: %s.": {
+  "de": "Deine Profildatei war verloren. Aus deinen Planeten wiederhergestellt: %s.",
+  "es": "Se perdió el archivo de tu perfil. Recuperado de tus planetas: %s.",
+  "fr": "Le fichier de ton profil était perdu. Récupéré depuis tes planètes : %s.",
+  "ja": "プロフィールのファイルが失われていました。惑星のデータから復元：%s。",
+  "pt_BR": "O arquivo do seu perfil se perdeu. Recuperado dos seus planetas: %s.",
+  "zh_CN": "你的存档资料文件丢失了。已从你的星球恢复：%s。"
+ },
+ "Your name was not in them. You can set it again under Profiles.": {
+  "de": "Dein Name stand nicht darin. Du kannst ihn unter „Profile“ neu eingeben.",
+  "es": "Tu nombre no estaba en ellos. Puedes volver a ponerlo en Perfiles.",
+  "fr": "Ton nom n'y était pas. Tu peux le remettre dans Profils.",
+  "ja": "名前は残っていませんでした。「プロフィール」でもう一度付けられます。",
+  "pt_BR": "Seu nome não estava neles. Você pode colocá-lo de novo em Perfis.",
+  "zh_CN": "里面没有你的名字。你可以在“存档”里重新设置。"
  }
 }
