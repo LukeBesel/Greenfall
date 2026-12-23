@@ -194,6 +194,7 @@ static func build(groups: Dictionary, xf: Transform3D, mats: Dictionary, kind: S
 		if kind == "fallen" and woken:
 			for mi: Node in wheel.get_children():
 				mi.set_meta("no_collide", true)  # it turns: a still collider would not match it
+			(nodes[g] as Node3D).add_child(_wheel_block(wheel.position))
 		if g == "up":
 			(out["wheels"] as Array).append(wheel)
 			_wheel_future(wheel, mats, true)
@@ -241,6 +242,48 @@ static func _cradle(node: Node3D, hub: Vector3, mats: Dictionary) -> void:
 		b.add(OchreProps.kcyl(0.75, 0.75, 1.6, 12), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), top), mats["dark"])
 	b.add(OchreProps.kcyl(0.5, 0.5, 6.4, 12), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), hub), mats["dark"])
 	b.flush(node, true, 1600.0)
+
+
+## What stops Lumi and the robots at the turning wheel (its own meshes turn, so they carry no
+## collider): a still slab the wheel's size and thickness, square below the axle so there is no
+## wedge to roll into under the rim, and a block over the cradle's feet and ties so nothing can
+## get in between the wheel and its frames. Solid from both sides; never drawn (no render layer).
+static func _wheel_block(hub: Vector3) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var r: float = WHEEL_R + 2.3
+	var half: float = 1.9
+	var ring := PackedVector2Array([Vector2(hub.x + r, -1.5)])
+	for k: int in 13:
+		var a: float = PI * k / 12.0
+		ring.append(Vector2(hub.x + cos(a) * r, hub.y + sin(a) * r))
+	ring.append(Vector2(hub.x - r, -1.5))
+	var tri := func(a: Vector3, b: Vector3, c: Vector3) -> void:
+		for v: Vector3 in [a, b, c, a, c, b]:
+			st.add_vertex(v)
+	for k: int in ring.size():
+		var p: Vector2 = ring[k]
+		var q: Vector2 = ring[(k + 1) % ring.size()]
+		for sz: float in [-half, half]:
+			tri.call(Vector3(hub.x, hub.y, hub.z + sz), Vector3(p.x, p.y, hub.z + sz), Vector3(q.x, q.y, hub.z + sz))
+		tri.call(Vector3(p.x, p.y, hub.z - half), Vector3(q.x, q.y, hub.z - half), Vector3(q.x, q.y, hub.z + half))
+		tri.call(Vector3(p.x, p.y, hub.z - half), Vector3(q.x, q.y, hub.z + half), Vector3(p.x, p.y, hub.z + half))
+	# The block over the cradle's feet.
+	var lo := Vector3(hub.x - 6.5, -1.5, hub.z - 5.7)
+	var hi := Vector3(hub.x + 6.5, 1.5, hub.z + 5.7)
+	var c8: Array[Vector3] = []
+	for i: int in 8:
+		c8.append(Vector3(hi.x if i & 1 else lo.x, hi.y if i & 2 else lo.y, hi.z if i & 4 else lo.z))
+	for f: Array in [[0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]]:
+		tri.call(c8[f[0]], c8[f[1]], c8[f[2]])
+		tri.call(c8[f[0]], c8[f[2]], c8[f[3]])
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.name = "WheelBlock"
+	mi.mesh = st.commit()
+	mi.layers = 0
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
 
 
 ## The wheel: two rims, spokes, a hub and the buckets (a few lost while ruined).

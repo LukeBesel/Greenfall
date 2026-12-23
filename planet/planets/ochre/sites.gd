@@ -60,7 +60,7 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 	tmat.set_shader_parameter("local_origin", frame.origin)
 	_avoid.clear()
 	_tmat = tmat
-	_green = {"glass": 0.5, "slag": 0.45, "mirrors": 0.6}.get(variant, 1.0)
+	_green = {"glass": 0.36, "slag": 0.45, "mirrors": 0.6}.get(variant, 1.0)
 	_palms = variant != "glass"
 	_gv = PackedVector3Array()
 	ground_look(tmat, id, variant, st, r)
@@ -107,8 +107,13 @@ static func ground_look(m: ShaderMaterial, id: String, variant: String, stage: i
 		"slag":
 			m.set_shader_parameter("slag_amt", lerpf(0.95, 0.55, restore) if stage <= 3 else 0.5)
 		"glass":
-			m.set_shader_parameter("glass_amt", 1.0)
+			# Ruined: sheets of dull glass in a salt crust. Cleaned: the crust gives way to pale
+			# swept ground (never the pit's red gravel), the sheets stay.
+			m.set_shader_parameter("glass_amt", lerpf(0.8, 0.42, clampf(restore * 1.6, 0.0, 1.0)))
 			m.set_shader_parameter("crop_amt", 0.0)
+			m.set_shader_parameter("salt_floor", clampf(restore * 1.6, 0.0, 1.0))
+			m.set_shader_parameter("c_salt", Vector3(0.74, 0.7, 0.62).lerp(Vector3(0.86, 0.74, 0.58), clampf(restore * 1.6, 0.0, 1.0)))
+			m.set_shader_parameter("ground_tint", Vector3(1.0, 1.0, 1.0).lerp(Vector3(1.06, 1.0, 0.92), restore))
 		"truck":
 			m.set_shader_parameter("ground_tint", Vector3(0.9, 0.86, 0.82))
 		_:
@@ -598,7 +603,7 @@ static func _plants(site: Node3D, radius: float, clear_r: float, restore: float,
 		var d: float = lerpf(clear_r + 1.0, radius * 0.95, sqrt(rng.randf()))
 		if _avoided(Vector2(cos(a) * d, sin(a) * d)):
 			continue
-		var r: float = rng.randf()
+		var r: float = rng.randf() if _palms else rng.randf_range(0.23, 1.0)
 		var k: int = 0
 		var acc: float = 0.0
 		for j: int in kinds.size():
@@ -1164,9 +1169,10 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 	var wm: ShaderMaterial = (mat("water") as ShaderMaterial).duplicate()
 	wm.set_shader_parameter("clean", clampf(restore * 2.0, 0.0, 1.0) if stage >= 2 else 0.05)
 	pond.material_override = wm
-	if variant == "glass":  # Sun-Glass Flats: the pan is one sheet of fused glass, not water
-		pond.material_override = mat("glass_lake")
-	site.add_child(pond)
+	if variant == "glass":  # Sun-Glass Flats: the pan is one sheet of fused glass, not water (OchreHubs.glass_works)
+		pond.free()
+	else:
+		site.add_child(pond)
 	var ost: String = kit_state(stage)
 	var okb := KitMesh.Builder.new(6100 + stage, KIT_PALETTE, ost)
 	# Rim stones and three low terrace rings of bevelled block walls (garden beds when restored).
@@ -1185,7 +1191,7 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 			if i in TERRACE_PATHS or i + 1 in TERRACE_PATHS or (i + k * 3) % 13 == 0:
 				openings.append(Vector2.from_angle(a) * r0)
 				continue
-			okb.box("concrete" if stage >= 2 else "rusty", Vector3(TAU * r0 / segs + 0.02, 0.7 + k * 1.0, 0.6), KitMesh.xf(Vector3(cos(a) * r0, 0.35 + k * 0.5, sin(a) * r0), Vector3(0, -rad_to_deg(a) + 90.0, 0)))
+			okb.box(("paint:#cdb994" if variant == "glass" else "concrete") if stage >= 2 else "rusty", Vector3(TAU * r0 / segs + 0.02, 0.7 + k * 1.0, 0.6), KitMesh.xf(Vector3(cos(a) * r0, 0.35 + k * 0.5, sin(a) * r0), Vector3(0, -rad_to_deg(a) + 90.0, 0)))
 			if restore > 0.3 and (i + k) % 2 == 0 and variant != "glass":
 				b.add(ProcMesh.sphere(0.9, 8, 4), ProcMesh.xf(Vector3(cos(a) * (r0 + 1.6), 0.45 + k * 0.5, sin(a) * (r0 + 1.6)), Vector3.ZERO, Vector3(1.3, 0.6, 1.3)), mat("leaf"))
 	# The projection follows these same gaps, including the second oasis.
@@ -1221,7 +1227,7 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 		var mp := Vector3(-27.0, 0, 13.0)
 		lm = OchreLandmarks.survey_mast(site, mp, atan2(-mp.x, -mp.z), stage)
 		_avoid.append([Vector2(mp.x, mp.z), 14.0])
-		OchreHubs.glass_shards(site, stage, restore, rng)
+		OchreHubs.glass_works(site, okb, stage, restore, rng)
 	else:
 		greenhouse(okb, KitMesh.xf(Vector3(-27.0, 0, 13.0), Vector3(0, 60, 0)) * Transform3D(Basis.from_scale(Vector3.ONE * 1.45), Vector3.ZERO), stage, site)  # the hero
 		_avoid.append([Vector2(-27.0, 13.0), 14.0])
@@ -1238,7 +1244,7 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 		for k: int in 3:
 			var a: float = TAU * k / 3.0 + 1.2
 			KitProps.lamp_post(okb, KitMesh.xf(Vector3(cos(a) * 32.0, 0, sin(a) * 32.0)), 4.5, ost)
-	if stage >= 4:
+	if stage >= 4 and variant != "glass":  # the flats have no beds to water
 		for k: int in 3:
 			var a: float = TAU * k / 3.0 + 0.2
 			KitProps.pipe_run(okb, Transform3D.IDENTITY, PackedVector3Array([Vector3(25.0, 0.4, 2.0), Vector3(cos(a) * 22.0, 0.4, sin(a) * 22.0), Vector3(cos(a) * 12.5, 0.4, sin(a) * 12.5)]), 0.12, "paint:pipe")

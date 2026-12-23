@@ -10,7 +10,8 @@ extends RefCounted
 ##                  Ochre's colours (data/landmarks.json planets.ochre), facing the site centre
 ##   bench_wall     Bench Cut: the stepped wall of the first pit rising behind the yard
 ##   slag_heaps     Slag Dunes: dark heaps of waste rock round the yard
-##   glass_shards   Sun-Glass Flats: sand melted to glass, glinting in the pan
+##   glass_works    Sun-Glass Flats: the fused pan, sheets on the flats, the cutters' racks
+##   depot_works    Old Haul Depot: the gate and name board, the rail spur and carts, the shed frame
 ## Ruined (stage 1): dust, tilted and fallen parts, no lights. Woken (2+): clean, lit, turning.
 ## Futuristic (4+): planters and fresh paint, like the rest of OchreSites.
 
@@ -970,24 +971,176 @@ static func slag_heaps(site: Node3D, stage: int, rng: RandomNumberGenerator) -> 
 	OchreSites._avoid.append([Vector2(0, 30.0), 6.0])
 
 
-## Shards of sun-glass in the pan: thin glinting plates in the sand (fewer as it is cleaned).
-static func glass_shards(site: Node3D, _stage: int, restore: float, rng: RandomNumberGenerator) -> void:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.55, 0.78, 0.74, 0.8)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.metallic = 0.2
-	m.roughness = 0.05
-	m.emission_enabled = true
-	m.emission = Color(0.3, 0.55, 0.5)
-	m.emission_energy_multiplier = 0.25
+## Fused sun-glass: sand the two suns melted, bottle-green in the body, nearly black where it is
+## deep, amber in streaks. It is smooth enough to throw the suns back as a soft highlight (never
+## a mirror), and at a low angle it takes the colour of the sky. `dust` sands it over (ruined).
+static func sunglass_mat(dust: float) -> ShaderMaterial:
+	var key: String = "ochre_sunglass_%.2f" % dust
+	if OchreProps._cache.has(key):
+		return OchreProps._cache[key]
+	if not OchreProps._cache.has("ochre_sunglass_shader"):
+		var sh := Shader.new()
+		sh.code = """shader_type spatial;
+render_mode cull_disabled;
+uniform vec3 deep : source_color = vec3(0.006, 0.035, 0.028);
+uniform vec3 body : source_color = vec3(0.025, 0.15, 0.11);
+uniform vec3 warm : source_color = vec3(0.26, 0.17, 0.05);
+uniform vec3 sky : source_color = vec3(0.95, 0.8, 0.6);
+uniform vec3 sand : source_color = vec3(0.74, 0.56, 0.4);
+uniform float dust = 0.0;
+varying vec3 wp;
+float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vn(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void fragment() {
+	vec2 p = wp.xz + wp.y * 0.37;
+	float n = vn(p * 0.2) * 0.6 + vn(p * 0.85 + 3.0) * 0.4;
+	float streak = vn(vec2(p.x * 0.11 + p.y * 0.06, p.y * 1.3 - p.x * 0.4));
+	vec3 c = mix(deep, body, smoothstep(0.22, 0.78, n));
+	c = mix(c, warm, smoothstep(0.64, 0.92, streak) * 0.4);
+	vec3 nn = normalize(FRONT_FACING ? NORMAL : -NORMAL);
+	float f = pow(1.0 - clamp(dot(nn, normalize(VIEW)), 0.0, 1.0), 4.0);
+	c = mix(c, sky * 0.7, f * 0.42);
+	float d = dust * smoothstep(0.3, 0.7, vn(p * 0.45 + 7.0) * 0.7 + vn(p * 2.3) * 0.3);
+	ALBEDO = mix(c, sand, d);
+	ROUGHNESS = mix(mix(0.1, 0.19, n), 0.9, d);
+	SPECULAR = mix(0.6, 0.3, d);
+	NORMAL = nn;
+}
+"""
+		OchreProps._cache["ochre_sunglass_shader"] = sh
+	var m := ShaderMaterial.new()
+	m.shader = OchreProps._cache["ochre_sunglass_shader"]
+	m.set_shader_parameter("dust", dust)
+	OchreProps._cache[key] = m
+	return m
+
+
+## Sun-Glass Flats, all its glass in one mesh: the pan in the middle (one great sheet, cracked into
+## plates that each lie a hair differently, so the suns catch them one after another as Lumi
+## moves), smaller sheets out across the swept ground, loose shards, and the cut sheets standing
+## in the glass-cutters' racks. Ruined: sanded over, the racks down and their sheets broken.
+static func glass_works(site: Node3D, b: KitMesh.Builder, stage: int, restore: float, rng: RandomNumberGenerator) -> void:
+	var ruined: bool = stage <= 1
+	var m: ShaderMaterial = sunglass_mat(0.6 if ruined else lerpf(0.22, 0.03, clampf(restore * 1.5, 0.0, 1.0)))
 	var bt := OchreProps.Batch.new()
-	for i: int in int(90 * (1.0 - restore * 0.6)):
+	var st: SurfaceTool = bt.st_for(m)
+	# The pan: rings of plates, each a flat facet tipped by a few centimetres.
+	var rings: Array = [0.0, 3.4, 6.6, 9.2, 11.1]
+	var segs: int = 18
+	var grid: Array = []
+	for i: int in rings.size():
+		var row := PackedVector3Array()
+		for j: int in segs:
+			var a: float = TAU * j / segs + (0.09 if i % 2 == 1 else 0.0) + rng.randf_range(-0.05, 0.05)
+			var r: float = float(rings[i]) * (rng.randf_range(0.93, 1.07) if i < rings.size() - 1 and i > 0 else 1.0)
+			var dy: float = rng.randf_range(-0.055, 0.055) if i > 0 and i < rings.size() - 1 else (0.0 if i == 0 else -0.06)
+			row.append(Vector3(cos(a) * r, 0.085 + dy, sin(a) * r))
+		grid.append(row)
+	for i: int in rings.size() - 1:
+		for j: int in segs:
+			var a0: Vector3 = grid[i][j]
+			var a1: Vector3 = grid[i][(j + 1) % segs]
+			var b0: Vector3 = grid[i + 1][j]
+			var b1: Vector3 = grid[i + 1][(j + 1) % segs]
+			if i == 0:
+				_glass_tri(st, a0, b0, b1)
+			else:
+				_glass_tri(st, a0, b0, b1)
+				_glass_tri(st, a0, b1, a1)
+	# Sheets out on the flats, lying on the ground as it runs.
+	var n_sheets: int = 9 if ruined else 15
+	for k: int in n_sheets:
+		var a: float = TAU * k / n_sheets + rng.randf_range(-0.15, 0.15)
+		var r: float = rng.randf_range(13.5, 35.0)
+		var c := Vector2(cos(a), sin(a)) * r
+		if OchreSites._avoided(c):
+			continue
+		var rad: float = rng.randf_range(1.6, 3.9)
+		var nv: int = rng.randi_range(5, 7)
+		var yaw: float = rng.randf() * TAU
+		var stretch: float = rng.randf_range(0.6, 1.0)
+		var cv := Vector3(c.x, OchreSites.ground_y(c.x, c.y) + 0.09, c.y)
+		var rim: Array[Vector3] = []
+		for v: int in nv:
+			var va: float = TAU * v / nv
+			var q := c + Vector2(cos(va) * rad * rng.randf_range(0.75, 1.1), sin(va) * rad * stretch * rng.randf_range(0.75, 1.1)).rotated(yaw)
+			rim.append(Vector3(q.x, OchreSites.ground_y(q.x, q.y) + 0.035, q.y))
+		for v: int in nv:
+			_glass_tri(st, cv, rim[v], rim[(v + 1) % nv])
+	# Loose shards (fewer as the flats are cleaned).
+	for i: int in int(70 * (1.0 - restore * 0.7)):
 		var a: float = rng.randf() * TAU
 		var r: float = rng.randf_range(12.0, 36.0)
-		var s := Vector3(rng.randf_range(0.4, 1.4), 0.05, rng.randf_range(0.3, 0.9))
-		bt.box(Vector3(cos(a) * r, 0.05, sin(a) * r), s, m, Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, rng.randf_range(-0.4, 0.4)))
-	for mi: MeshInstance3D in bt.flush(site, false, 250.0):
+		var s := Vector3(rng.randf_range(0.4, 1.3), 0.05, rng.randf_range(0.3, 0.8))
+		bt.box(Vector3(cos(a) * r, OchreSites.ground_y(cos(a) * r, sin(a) * r) + 0.06, sin(a) * r), s, m, Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, rng.randf_range(-0.35, 0.35)))
+	# The cutters' racks, in the first bed, their long side to the pan.
+	var k_rack: int = 0
+	for deg: float in [22.0, 76.0, 182.0, 262.0, 338.0]:
+		var a: float = deg_to_rad(deg)
+		var at := Vector3(cos(a) * 17.7, 0, sin(a) * 17.7)
+		at.y = OchreSites.ground_y(at.x, at.z)
+		_glass_rack(b, bt, m, Transform3D(Basis(Vector3.UP, -a + PI * 0.5), at), stage, k_rack)
+		OchreSites._avoid.append([Vector2(at.x, at.z), 3.2])
+		k_rack += 1
+	# The cutting table by the pump hut: a sheet laid flat on trestles, a straightedge across it.
+	var tt: Transform3D = KitMesh.xf(Vector3(27.5, OchreSites.ground_y(27.5, -5.0), -5.0), Vector3(0, 28.0, 0))
+	for sx: float in [-1.1, 1.1]:
+		b.box(TIMBER, Vector3(0.12, 0.84, 1.5), tt * KitMesh.xf(Vector3(sx, 0.42, 0)), 0.02)
+		b.box(TIMBER, Vector3(0.2, 0.1, 1.8), tt * KitMesh.xf(Vector3(sx, 0.05, 0)), 0.02)
+	b.box("dark_steel", Vector3(2.9, 0.06, 1.7), tt * KitMesh.xf(Vector3(0, 0.87, 0)), 0.01)
+	if not ruined:
+		bt.box(tt * Vector3(0, 0.93, 0), Vector3(2.6, 0.05, 1.5), m, tt.basis)
+		b.box("paint:rail", Vector3(0.08, 0.03, 1.8), tt * KitMesh.xf(Vector3(0.4, 0.97, 0), Vector3(0, 6.0, 0)), 0.005)
+	for mi: MeshInstance3D in bt.flush(site, false, 600.0):
+		mi.name = "SunGlass"
 		mi.set_meta("no_collide", true)
+
+
+static func _glass_tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> void:
+	var flip: bool = (b - a).cross(c - a).y > 0.0
+	for v: Vector3 in ([a, c, b] if flip else [a, b, c]):
+		st.set_color(Color.WHITE)
+		st.add_vertex(v)
+
+
+## A glass rack at `t` (long side along X): two skids, an A-frame at each end, a ridge bar and a
+## rail each side, timber bearers; three cut sheets leaning on each side. Ruined: every other
+## rack is on its side, and the sheets are in pieces on the ground.
+static func _glass_rack(b: KitMesh.Builder, bt: OchreProps.Batch, m: Material, t: Transform3D, stage: int, k: int) -> void:
+	var ruined: bool = stage <= 1
+	var f: Transform3D = t
+	if ruined and k % 2 == 0:
+		f = t * Transform3D(Basis(Vector3.RIGHT, deg_to_rad(84.0)), Vector3(0, 0.55, 0.3))
+	var frame: String = "paint:pole" if not ruined else "rusty"
+	for sz: float in [-0.75, 0.75]:
+		b.box("dark_steel", Vector3(3.4, 0.12, 0.16), f * KitMesh.xf(Vector3(0, 0.06, sz)), 0.02)
+		b.box(TIMBER, Vector3(3.0, 0.1, 0.3), f * KitMesh.xf(Vector3(0, 0.17, sz * 0.72)), 0.02)
+		b.rod(frame, f * Vector3(-1.55, 1.3, sz * 0.42), f * Vector3(1.55, 1.3, sz * 0.42), 0.035, 5)
+	for sx: float in [-1.55, 1.55]:
+		for sz: float in [-0.75, 0.75]:
+			b.rod(frame, f * Vector3(sx, 0.1, sz), f * Vector3(sx, 2.35, 0), 0.05, 6)
+		b.rod(frame, f * Vector3(sx, 0.75, -0.5), f * Vector3(sx, 0.75, 0.5), 0.035, 5)
+	b.rod(frame, f * Vector3(-1.7, 2.35, 0), f * Vector3(1.7, 2.35, 0), 0.05, 6)
+	if ruined:
+		# What is left of the load: a few big pieces flat in the sand beside it.
+		for j: int in 4:
+			var p: Vector3 = t * Vector3(-1.4 + j * 0.95, 0.05, 1.5 + (j % 2) * 0.7)
+			bt.box(Vector3(p.x, OchreSites.ground_y(p.x, p.z) + 0.05, p.z), Vector3(0.9 - 0.12 * j, 0.04, 0.6 + 0.1 * j), m, t.basis * Basis(Vector3.UP, j * 0.9) * Basis(Vector3.RIGHT, 0.06 * (j - 1.5)))
+		return
+	for sz: float in [-1.0, 1.0]:
+		for j: int in 3:
+			var lean: float = deg_to_rad(15.5 + j * 0.8) * sz
+			var wd: float = [2.7, 2.5, 2.1][j]
+			var ht: float = [1.95, 1.8, 1.55][j]
+			var foot: Vector3 = Vector3((j - 1) * 0.12, 0.23, sz * (0.62 + j * 0.075))
+			var bs: Basis = Basis(Vector3.RIGHT, -lean)
+			bt.box(f * (foot + bs * Vector3(0, ht * 0.5, 0)), Vector3(wd, ht, 0.045), m, f.basis * bs)
 
 
 static func _avoid_add(p: Vector2, r: float) -> void:
