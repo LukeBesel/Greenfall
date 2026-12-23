@@ -860,14 +860,14 @@ func _process(delta: float) -> void:
 	if objectives.situation_price:  # [v9d] a price is shown as cost chips, never as a sentence
 		raw = ""
 	raw = one_direction(def, raw, str(objectives.situation_kind))
-	# A context-specific Parts hint can be deliberately empty when no live
-	# signal or salvage is available. Let the price chips stand on their own.
+	# A context-specific Parts hint can be deliberately empty when no
+	# salvage is available. Let the price chips stand on their own.
 	var showing_parts := objectives.situation_kind == "part"
 	var price := objectives.step_price(def) if substep.is_empty() else {}
 	if raw == "" and not showing_parts and not def.has("_bay_action") and not def.has("_tool_trip") and parts_short(price):
 		raw = tr("Scoop electronics and metal to find Parts.")
 		showing_parts = true
-	# Don't hold a stale signal over the dig prompt or a paid-up step.
+	# Don't hold a stale Parts hint over a paid-up step.
 	if _parts_hint and (raw.is_empty() or not showing_parts):
 		_hint_now = ""
 	_parts_hint = showing_parts

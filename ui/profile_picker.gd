@@ -166,9 +166,8 @@ static func summary_text(s: Dictionary) -> Array[String]:
 		parts.append(str(s["district"]))
 	# TRANSLATORS: Save profile summary: how far the Bloom (restoration milestones) has come.
 	parts.append(TranslationServer.translate("Bloom %d%%") % int(s["bloom_pct"]))
-	# Only the game's three currencies: Cubes, Seeds, Parts.
+	# Only the game's two currencies: Cubes and Parts.
 	parts.append(L10nFmt.amount("cubes", float(s.get("cubes", 0.0)), false, str(s.get("planet", Currencies.VERDANCE))))  # [planets-money] that world's money
-	parts.append(TranslationServer.translate("%s seeds") % Settings.fmt(BigNum.from_float(float(s.get("seeds", 0.0)))))
 	# "%s part" / "%s parts" is the counted pattern every catalogue has (the "%d part" msgid is in none).
 	parts.append(L10nFmt.amount("parts", float(s.get("parts", 0.0))))
 	return [a, "  ·  ".join(parts)]

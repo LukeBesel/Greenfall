@@ -60,10 +60,6 @@ var prompt_override: String = "":
 		prompt_override = v
 		_refresh_prompt()
 var _context: Label
-var _finder: Control
-var _find_ink := Color.WHITE
-var _find_fill := 0.0
-var _find_digging := false
 var _notify: NotifyStack
 var _hints: KeyHints  # [onboard] was a 12 px muted label
 var _goals_panel: GoalsPanel  # legacy name (same node as `goals`)
@@ -71,9 +67,6 @@ var _district_sig: String = ""
 var _district_idle: float = 0.0
 var _context_sig: String = ""
 var _context_idle: float = 99.0
-var _signal_text: String = ""
-var _signal_color: Color = Color.WHITE
-var _signal_strength: float = 0.0
 var _top_left: MarginContainer
 var _top_right: MarginContainer
 var _hints_give: float = 1.0  # [v7look] 0 while WREN's bar overlaps the key-hint pill
@@ -338,14 +331,6 @@ func _build_bottom() -> void:
 	_context.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_context.modulate.a = 0.0
 	vb.add_child(_context)
-	_finder = Control.new()
-	_finder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_finder.show_behind_parent = true
-	_finder.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_finder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_finder.draw.connect(_draw_finder)
-	_finder.hide()
-	_context.add_child(_finder)
 
 
 func _build_notify() -> void:
@@ -608,8 +593,6 @@ func _process(delta: float) -> void:
 		_hints_mc.modulate.a = minf(_bottom.modulate.a, _hints_give)
 		_hints_mc.visible = not in_cmd  # [v8bot]
 	if patch:
-		if patch.detector and not patch.detector.readout_changed.is_connected(_on_signal):
-			patch.detector.readout_changed.connect(_on_signal)
 		hotbar.set_hopper(patch.compartment.reserved_fill(), patch.capacity())
 		_refresh_prompt()
 		_update_context(delta, minimal)
@@ -639,44 +622,23 @@ func _ground_line() -> String:
 	return ""
 
 
-## Use the card's displayed price. Rebuilding the route every frame would
-## repeat the planet search and could disagree with the visible instruction.
-func _needs_part(target: int) -> bool:
-	var card := goals.objective if goals else null
-	if not card or target < 0:
-		return false
-	var cost := float(card._price.get("parts", 0.0))
-	return cost > 0.0 and Currencies.missing("parts", cost) > 0.0
-
-
-## One context line. A carried bale comes first, followed by a part lead
-## and the ground under the scoop. Keep cleaning progress in the dock.
+## One context line: a carried bale first, then the ground under the scoop.
+## Keep cleaning progress in the dock.
 func _update_context(delta: float, minimal: bool) -> void:
 	var text: String = ""
 	var h: int = patch.focus_hex()
 	var at_base: bool = h >= 0 and world != null and world.field.hex_hub[h] != 0
-	# Let the scoop, bin and bale pickup take priority over incidental leads
-	# and the base name. Use actual work so toggle-scoop can still find Parts.
+	# Let the scoop, bin and bale pickup take priority over the base name.
 	var working: bool = minimal and (patch._scoop_busy > 0.0 or patch.compartment.pending > 0.0 \
 		or patch._cubing > 0.0 or patch.prompt == "pick_up" or (patch.compartment.fill > 0.0 and Pace.dump_allowed()))
-	var strong: bool = _signal_text != "" and (_signal_strength >= 0.5 or not minimal)
-	var color := _signal_color
-	var det := patch.detector
-	if strong and det and not det.identified and det.digging <= 0.0 and patch.carried.is_empty():
-		if _needs_part(det.target):
-			color = UITheme.GOLD
-		elif working:
-			strong = false
 	# Use the space just above the single-tool dock for local progress.
-	# The world-space line stays available for a find or a carried bale.
+	# The world-space line stays available for a carried bale.
 	var docked: bool = h >= 0 and world != null and not at_base and AutoGrow.on()
 	var hex_text := "" if docked or (working and at_base) else _ground_line()
 	hotbar.ground_status = ""
 	hotbar.ground_clean = false
 	if not patch.carried.is_empty():
 		text = tr("CARRYING %d/%d") % [patch.carried.size(), patch.carry_cap()]
-	elif strong:
-		text = _signal_text
 	elif docked:
 		if not world.field.is_clean(h):
 			hotbar.ground_status = _ground_line()
@@ -693,47 +655,24 @@ func _update_context(delta: float, minimal: bool) -> void:
 		_context_sig = sig
 		_context_idle = 0.0
 	_context_idle += delta
-	var finding := strong and patch.carried.is_empty()
-	var digging := finding and det != null and det.digging > 0.0
-	var fill := det.dig_progress() if digging else _signal_strength
-	if finding and (text != _context.text or color != _find_ink or _find_digging != digging or absf(fill - _find_fill) >= 0.005):
-		_find_ink = color
-		_find_fill = fill
-		_find_digging = digging
-		_finder.queue_redraw()
-	_finder.visible = finding
 	_context.text = text
-	_context.add_theme_color_override("font_color", finder_ink(color) if finding else CONTEXT_COLOR)
 	# [onboard] Always on (playtest 2: "always show the % of the hex I'm standing in"); it only
 	# brightens for a few seconds after a change.
-	var want: float = (1.0 if (_context_idle < CONTEXT_HOLD_S or strong or not patch.carried.is_empty()) else 0.8) if text != "" else 0.0
+	var want: float = (1.0 if (_context_idle < CONTEXT_HOLD_S or not patch.carried.is_empty()) else 0.8) if text != "" else 0.0
 	if hotbar.celebrating():
 		want = 0.0
 	# [v10base] Play-tester item 22: by the rocket the prompt, the base's name and a WREN line sat
 	# on one spot. On the base's ground the name gives way while there is something to press.
 	if text == hex_text and at_base and _prompt.text.strip_edges() != "":
 		want = 0.0
-	# Keep the detector visible during its explanation if there's room.
-	# Actual interactions always take priority over a signal.
 	var bar_up: Subtitles = Subtitles.current if is_instance_valid(Subtitles.current) else null
-	var showing_signal := strong and PartDetector.strong_signal(patch)
-	var lane := _context.get_global_rect().grow(4.0)
-	var clear_signal := showing_signal and _prompt.text.strip_edges().is_empty() \
-		and (not bar_up or not bar_up.pill() or not bar_up.pill().is_visible_in_tree() or not lane.intersects(bar_up.pill().get_global_rect()))
-	if bar_up and bar_up.current_text() != "" and not clear_signal:
+	if bar_up and bar_up.current_text() != "":
 		want = 0.0
 	_context.modulate.a = move_toward(_context.modulate.a, want, delta * (4.0 if want > 0.0 else 1.2))
 	# [g7] The message bar and this line share the spot under Lumi: the line fades over 0.8 s but
 	# the bar is up in 0.15 s, so WREN's words lay across "LANDING YARD  BASE". It goes at once
 	# while the bar is drawn (and between a line's chunks, when current_text() is briefly empty).
-	if not clear_signal and bar_up and bar_up.pill() and bar_up.pill().is_visible_in_tree() and bar_up.pill().modulate.a > 0.02 and not bar_up.hushed():
-		_context.modulate.a = 0.0
-	if showing_signal and now_playing.is_visible_in_tree() and lane.intersects(now_playing.get_global_rect()):
-		_context.modulate.a = 0.0
-	# The Perfect window and a new crewmate's wave are brief. Keep time
-	# already spent on this signal when it gives way to either.
-	var hold_signal := strong and patch.carried.is_empty() and (hotbar.press_on_screen() or _watching_wave())
-	if hold_signal:
+	if bar_up and bar_up.pill() and bar_up.pill().is_visible_in_tree() and bar_up.pill().modulate.a > 0.02 and not bar_up.hushed():
 		_context.modulate.a = 0.0
 	# [v9d] The interact prompt is the one thing to press: it never hides under the subtitle bar.
 	# It rises above the bar while they would overlap (measured where it would sit unlifted).
@@ -804,39 +743,6 @@ func _short_level(h: int) -> String:
 	return s
 
 
-## Keep rarity on the gauge. Lift darker lettering off the pavement.
-static func finder_ink(c: Color) -> Color:
-	return c.lerp(Color.WHITE, 0.46) if c.get_luminance() < 0.62 else c
-
-
-func _draw_finder() -> void:
-	var font := _context.get_theme_font("font")
-	var w := ceilf(font.get_string_size(_context.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _context.get_theme_font_size("font_size")).x)
-	var width := minf(_finder.size.x, w + 68.0)
-	var panel := Rect2(roundf((_finder.size.x - width) * 0.5), 1, width, _finder.size.y - 2)
-	var ink := finder_ink(_find_ink)
-	Hotbar.draw_plate(_finder, panel, 6.0, Hotbar.PANEL, Color(ink, 0.55))
-	var y := panel.get_center().y
-	# A long translated name may need the entire row. Never draw over it.
-	if width >= w + 56:
-		CurrencyIcon.draw_token(_finder, "parts", Vector2(panel.position.x + 16, y), 7.5, Color.WHITE)
-		var at := Vector2(panel.end.x - 16, y)
-		if not _find_digging:
-			for i: int in 4:
-				var h := 4.0 + 3.0 * i
-				var lit := _find_fill > i * 0.25
-				_finder.draw_rect(Rect2(at.x - 7 + i * 4, y + 6 - h, 2, h), ink if lit else Color(ink, 0.25))
-	if _find_digging:
-		var left := Vector2(panel.position.x + 10, panel.end.y - 1)
-		_finder.draw_line(left, left + Vector2.RIGHT * (width - 20.0) * _find_fill, UITheme.GOLD, 2.5)
-
-
-func _on_signal(text: String, color: Color, strength: float) -> void:
-	_signal_text = text
-	_signal_color = color
-	_signal_strength = strength
-
-
 ## [v5text] Shared with the survey map (ui/globe_view.gd), so both print the planet % the same way.
 ## One cleared block should register even in a yard with thousands of cells.
 ## Keep room for the yard name and never round an unfinished street up to 100%.
@@ -874,14 +780,6 @@ func _refresh_prompt() -> void:
 func _on_hire(_name: String) -> void:
 	if patch and _bay_rollout(world, patch.prompt):
 		_currency.acknowledge_spend("parts")
-		if _signal_text != "" and patch.carried.is_empty() and _watching_wave():
-			_context.modulate.a = 0.0
-
-
-## Stepping away or starting a real dig returns the detector immediately.
-func _watching_wave() -> bool:
-	return _bay_rollout(world, patch.prompt) and patch.detector != null \
-		and patch.detector.digging <= 0.0 and not patch.detector.can_dig()
 
 
 static func _bay_rollout(yard: Node, kind: String) -> bool:
@@ -930,7 +828,6 @@ func _prompt_text(kind: String) -> String:
 	match kind:
 		# TRANSLATORS: %s is the interact key or pad button glyph (E / A).
 		"pick_up": return tr("%s   pick up bale") % g
-		"dig": return tr("%s   collect part") % g
 		"shard": return tr("%s   read memory shard") % g
 		"seed": return tr("%s   pick up the seed tin") % g
 		"place": return tr("%s   set bale down") % g

@@ -334,13 +334,6 @@ func test_landing_yard_obstacles_follow_built_machines_and_leave_the_scale_clear
 	GameState.world = old[1]
 
 
-class BayDetector extends PartDetector:
-	var reachable := false
-
-	func can_dig() -> bool:
-		return reachable
-
-
 func test_the_wave_uses_the_clear_side_of_the_view_without_moving_the_camera() -> void:
 	var bay := BotBay.new()
 	var lumi := Node3D.new()
@@ -513,9 +506,6 @@ func test_paid_first_hire_leaves_the_real_bay_and_its_prompt_stays_clear(side: f
 	hud.world = yard
 	hud.patch = autofree(Patch.new())
 	hud.patch.prompt = opening
-	var detector: BayDetector = autofree(BayDetector.new())
-	hud.patch.detector = detector
-	hud._on_signal("Buried part", Color.RED, 0.7)
 	hud._currency._warm = 0.0
 	hud._on_modal(false)
 	assert_ne(hud._prompt.text, "")
@@ -540,20 +530,6 @@ func test_paid_first_hire_leaves_the_real_bay_and_its_prompt_stays_clear(side: f
 		assert_eq(hud._prompt.text, "", "no stale button even before the HUD ticks")
 		assert_eq(hud.patch.prompt, opening, "interact still works")
 		assert_eq(HUD._field_prompt(yard, "pick_up"), "pick_up")
-		hud._update_context(0.5, true)
-		assert_eq(hud._context.modulate.a, 0.0, "the passive signal yields to the wave")
-		detector.reachable = true
-		hud._update_context(0.5, true)
-		assert_gt(hud._context.modulate.a, 0.9, "a dig in reach keeps its readout")
-		detector.reachable = false
-		detector.digging = 0.6
-		hud._update_context(0.5, true)
-		assert_gt(hud._context.modulate.a, 0.9, "digging keeps its readout")
-		detector.digging = 0.0
-		hud.patch.prompt = ""
-		hud._update_context(0.5, true)
-		assert_gt(hud._context.modulate.a, 0.9, "the detector returns on stepping away")
-		hud.patch.prompt = opening
 		assert_eq(GameState.get_currency("parts").to_float(), 14.0)
 		var chip: Dictionary = hud._currency._chip_map.parts
 		assert_string_contains(chip.label.text, "14")

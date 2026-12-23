@@ -174,20 +174,9 @@ static func _on_foot() -> bool:
 
 static func _work() -> void:
 	var jobs: Array = []
-	var digs := 0
 	for slot: Dictionary in Contracts.slots():
 		jobs.append(slot.get("tpl"))
-		if slot.get("tpl") == "dig_parts":
-			digs = int(slot["n"])
 	print("%s board %s" % [TAG, str(jobs)])
-	# A board of only specialist jobs can include buried Parts. Use the
-	# detector and E there, otherwise follow the regular cleanup marker.
-	if digs > 0 and "clean_hexes" not in jobs and "scoop" not in jobs:
-		for attempt: int in digs:
-			if Contracts.count_state("done") > 0 or not WalkOpening._fails.is_empty():
-				return
-			if not await WalkOpening._dig_part(100.0):
-				break
 	if WalkOpening._fails.is_empty():
 		await Towns._clean_until(func() -> bool: return Contracts.count_state("done") > 0, "a posted request")
 

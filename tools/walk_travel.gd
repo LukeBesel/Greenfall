@@ -1914,8 +1914,8 @@ static func _outpost_repair(so: SliceOrbit, site: int) -> void:
 	print("%s   by the outpost: '%s'" % [TAG, so.interact_prompt(w.get("patch"))])
 	# [v9a] What E meets (a travel run: the prompt named the repair and E left it at level 0).
 	var pt: Patch = w.get("patch") as Patch
-	var before: String = "block '%s', Lumi's prompt '%s', cine_hold %s, cubing %.2f, can dig %s, carrying %d, levels %s" % [ops.repair_block(k), str(pt.prompt), str(pt.cine_hold),
-		float(pt.get("_cubing")), str((pt.get("detector") as PartDetector).can_dig()), pt.carried.size(), str(ops.levels())]
+	var before: String = "block '%s', Lumi's prompt '%s', cine_hold %s, cubing %.2f, carrying %d, levels %s" % [ops.repair_block(k), str(pt.prompt), str(pt.cine_hold),
+		float(pt.get("_cubing")), pt.carried.size(), str(ops.levels())]
 	_check(str(pt.prompt).contains("Repair outpost"), "by the cleared outpost Lumi's own prompt names the repair (%s)" % str(pt.prompt))
 	_toasts.clear()
 	await _tap(w.get_tree(), "interact")
