@@ -158,7 +158,7 @@ func test_goal_tracker_compact_and_expandable() -> void:
 	var gp := GoalsPanel.new()
 	add_child_autofree(gp)
 	assert_false(gp.expanded)
-	gp.toggle()
+	gp.set_expanded(true)
 	assert_true(gp.expanded)
 	gp.set_checklist("Hold  LMB  to scoop   2/8")
 	assert_true(gp.checklist.visible)

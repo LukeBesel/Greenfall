@@ -38,7 +38,7 @@ func test_cradle_answer_after_a_return_points_to_the_map_instead_of_an_owned_dri
 	for tier: int in [5, 6, 7]:
 		Homeward.state()["drive"] = tier
 		assert_ne(c._next_step(), build)
-		assert_string_contains(c._next_step(), "{open_juno}")
+		assert_string_contains(c._next_step(), "{open_globe}")
 	CradleMode.profile = old
 
 

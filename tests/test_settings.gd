@@ -393,7 +393,7 @@ func test_clicking_the_left_arrow_of_a_choice_goes_back() -> void:
 func test_juno_opens_on_j_and_the_job_change_on_n() -> void:
 	assert_true(InputMap.action_has_event("open_juno", _key(KEY_J)))
 	assert_true(InputMap.action_has_event("open_juno", Settings._joy(JOY_BUTTON_BACK)))
-	for gone: String in ["open_radio", "open_globe", "open_command", "open_codex", "toggle_goals", "photo_mode", "garden_mode"]:
+	for gone: String in ["open_radio", "open_command", "open_codex", "toggle_goals", "photo_mode", "garden_mode"]:
 		assert_false(InputMap.has_action(gone), gone)
 		assert_false(Settings.REBINDABLE.any(func(e: Array) -> bool: return e[0] == gone), gone)
 	assert_eq(Settings.event_label(SphereCommand.job_binding(false)), "N")
@@ -412,7 +412,7 @@ func test_a_key_the_player_chose_never_doubles_with_juno() -> void:
 	Settings.reset_bindings()
 	_old_file({"jump": [{"t": "key", "code": KEY_J}], "boost": [{"t": "key", "code": KEY_N}]})
 	Settings.load_settings()
-	assert_true(InputMap.action_has_event("open_juno", _key(KEY_M)))
+	assert_true(InputMap.action_has_event("open_juno", _key(KEY_K)))
 	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
 	# Juno's own key, chosen by the player: kept, and the job change takes another.
 	Settings.reset_bindings()
@@ -424,10 +424,10 @@ func test_a_key_the_player_chose_never_doubles_with_juno() -> void:
 	assert_null(_job_clash())
 
 
-## A file from before the one button: the key and the button the player chose for the music or the map
+## A file from before the one button: the key and the button the player chose for the music player
 ## become Juno's; the other old screen keys are free again.
 func test_old_screen_keys_become_junos_one_button() -> void:
-	_old_file({"open_globe": [{"t": "key", "code": KEY_L}, {"t": "joy", "button": JOY_BUTTON_MISC1}], "open_codex": [{"t": "key", "code": KEY_O}]})
+	_old_file({"open_radio": [{"t": "key", "code": KEY_L}, {"t": "joy", "button": JOY_BUTTON_MISC1}], "open_codex": [{"t": "key", "code": KEY_O}]})
 	Settings.load_settings()
 	assert_true(InputMap.action_has_event("open_juno", _key(KEY_L)))
 	assert_true(InputMap.action_has_event("open_juno", Settings._joy(JOY_BUTTON_MISC1)))
@@ -438,11 +438,11 @@ func test_old_screen_keys_become_junos_one_button() -> void:
 	Settings.reset_bindings()
 	Settings.load_settings()
 	assert_true(InputMap.action_has_event("open_juno", _key(KEY_L)), "kept after the next save")
-	# The music key wins over the map's, and a key already in use elsewhere is passed over.
+	# A key already in use elsewhere is passed over.
 	Settings.reset_bindings()
-	_old_file({"open_radio": [{"t": "key", "code": KEY_O}], "open_globe": [{"t": "key", "code": KEY_L}], "jump": [{"t": "key", "code": KEY_O}]})
+	_old_file({"open_radio": [{"t": "key", "code": KEY_O}], "jump": [{"t": "key", "code": KEY_O}]})
 	Settings.load_settings()
-	assert_true(InputMap.action_has_event("open_juno", _key(KEY_L)))
+	assert_true(InputMap.action_has_event("open_juno", _key(KEY_J)))
 	assert_true(Settings.conflicts().is_empty(), str(Settings.conflicts()))
 
 

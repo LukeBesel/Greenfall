@@ -351,10 +351,9 @@ func _process(delta: float) -> void:
 			_growth_s = 0.0
 		elif _growth_s > 0.0 and _room_for_moment():
 			_growth_s = 0.0
-			if _growth_map_ready() and Settings.binding("open_juno", Settings.last_input_pad):
+			if _growth_map_ready() and Settings.binding("open_globe", Settings.last_input_pad):
 				GameState.flags["wren_growth_map"] = true
-				JunoHub.ask("map")
-				speak(tr("Remember that first blade of grass, Lumi? Look at your map now [%s].") % Settings.glyph("open_juno"), stage())
+				speak(tr("Remember that first blade of grass, Lumi? Look at your map now [%s].") % Settings.glyph("open_globe"), stage())
 	if _cooldown <= 0.0 and not _queue.is_empty() and not modal and not _bar_busy():  # [v2guide] nothing during modals
 		var l: Dictionary = _queue.pop_front()
 		if not l.has("once") or Once.take(str(l["once"])):  # [O196] a once line is spent as it is spoken

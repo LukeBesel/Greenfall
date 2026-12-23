@@ -316,7 +316,7 @@ func _ready() -> void:
 	_first_hint.align_center = true
 	_first_hint.visible = false
 	tv.add_child(_first_hint)
-	var hint := PromptLabel.new(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_juno}  close"), 13)  # [deck]
+	var hint := PromptLabel.new(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"), 13)  # [deck]
 	hint.align_center = true
 	tv.add_child(hint)
 	_hint = hint
@@ -1273,13 +1273,13 @@ func _sync_hint() -> void:
 	_first_hint.set_template(controls if keys else "[k]" + tr("Drag to turn the planet. Scroll to zoom.") + "[/k][p]" + controls + "[/p]")
 	if travel_in_map:
 		return
-	var close_key := tr("%s  close") % "{open_juno}"
+	var close_key := tr("%s  close") % "{open_globe}"
 	if _first_hint.visible:
 		_hint.set_template(close_key)
 	elif keys:
 		_hint.set_template(controls + "     " + close_key)
 	else:
-		_hint.set_template(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_juno}  close"))
+		_hint.set_template(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"))
 	_find_btn.text = "%s   %s" % [tr("Find Lumi"), Settings.glyph("lens_view")]
 
 
@@ -1314,7 +1314,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("lens_view"):
 		find_lumi()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("open_juno") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	elif event.is_action_pressed("open_globe") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		if _flight_locked or _fly_t >= 0.0:
 			get_viewport().set_input_as_handled()
 			return

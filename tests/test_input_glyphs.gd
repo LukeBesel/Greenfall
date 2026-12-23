@@ -368,7 +368,7 @@ func test_the_strip_names_one_button_for_everything_through_juno() -> void:
 	var strip := KeyHints.new()
 	add_child_autofree(strip)
 	strip.set_process(false)
-	assert_eq(strip.item_count(), 2)
+	assert_eq(strip.item_count(), 3)
 	for width: float in [853.0, 960.0, 1280.0]:
 		strip.cap_w = width * 0.5 - Hotbar.BAND_HALF_W - HudReadable.SAFE - 8.0
 		await wait_process_frames(3)
@@ -377,7 +377,7 @@ func test_the_strip_names_one_button_for_everything_through_juno() -> void:
 	GameState.flags = {}
 	strip._on_settings()
 	await wait_process_frames(2)
-	assert_eq(_strip_label(strip, "open_juno").text, tr("map"), "nobody has met Juno yet")
+	assert_eq(_strip_label(strip, "open_juno").text, tr("goals"), "nobody has met Juno yet")
 	Glim.set_found()
 	strip._on_settings()
 	await wait_process_frames(2)

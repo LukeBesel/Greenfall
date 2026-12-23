@@ -88,9 +88,9 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	await _shot("hud")
 	var pos0: Vector3 = p.global_position
 	# 1. Open.
-	await _tap(JunoHub.ask("map"))
+	await _tap("open_globe")
 	await _until(func() -> bool: return gv.is_open, 4.0)
-	_check(gv.is_open, "%s opens the map" % Settings.glyph("open_juno"))
+	_check(gv.is_open, "%s opens the map" % Settings.glyph("open_globe"))
 	if not gv.is_open:
 		_done()
 		return
@@ -100,7 +100,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	_check(bool(st["hint"]) and _hint_text().contains("Drag") or TranslationServer.get_locale() != "en" and bool(st["hint"]), "the first time, one line says how (%s)" % _hint_text())
 	_check(_near(st["yaw"], st["home_yaw"]) and _near(st["pitch"], st["home_pitch"]) and is_equal_approx(float(st["zoom"]), GlobeView.ZOOM_HOME), "it opens at the view that looks at Lumi")
 	# Said once: while the first-time line is up the small key line does not repeat "drag" and "zoom".
-	_check(not gv.hint_text().contains("{zoom_in}") and gv.hint_text().contains("{open_juno}"), "the small key line does not say drag and zoom a second time (%s)" % gv.hint_text())
+	_check(not gv.hint_text().contains("{zoom_in}") and gv.hint_text().contains("{open_globe}"), "the small key line does not say drag and zoom a second time (%s)" % gv.hint_text())
 	# A base Lumi has not found is a "?" in the list: the globe does not write its name either.
 	var named: Array = _globe_names()
 	var known: Array = []
@@ -254,10 +254,10 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	_check(not p.model.sleeping and float(p.get("_idle_time")) < 1.0, "Lumi does not doze off with the map in his hands (idle %.1f s)" % float(p.get("_idle_time")))
 
 	# 7. Close; play is back.
-	await _tap(JunoHub.ask("map"))
+	await _tap("open_globe")
 	await _until(func() -> bool: return not gv.is_open, 4.0)
 	await _pframes(4)
-	_check(not gv.is_open, "%s closes it" % Settings.glyph("open_juno"))
+	_check(not gv.is_open, "%s closes it" % Settings.glyph("open_globe"))
 	_check(tree.root.get_camera_3d() == cam0, "the game's camera is back")
 	_check((p.input as PlayerInput).enabled and so.cam.input_enabled, "Lumi and the camera take input again")
 	var hud: Node = so.w.get("hud")
@@ -271,13 +271,13 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	_check(p.global_position.distance_to(pos0) > 0.3, "the move key walks Lumi again (%.1f m)" % p.global_position.distance_to(pos0))
 	await _shot("closed")
 	# Open again: at Lumi, no first-time line.
-	await _tap(JunoHub.ask("map"))
+	await _tap("open_globe")
 	await _until(func() -> bool: return gv.is_open, 4.0)
 	await _settle()
 	_check(gv.is_open and _at_home(), "opened again, it looks at Lumi again")
 	_check(not bool(gv.view_state()["hint"]), "and the first-time line does not come back")
 	await _shot("reopened")
-	await _tap(JunoHub.ask("map"))
+	await _tap("open_globe")
 	await _until(func() -> bool: return not gv.is_open, 4.0)
 	if not DevHooks.has("walk-map-no-spots"):
 		await _spots_step()
@@ -438,7 +438,7 @@ static func _spots_at(pf: SitePrefab, hub: int, cap: int) -> int:
 		if DevHooks.has("walk-map-debug"):
 			var mf: Vector3 = -p.model.global_basis.z
 			print("[walk-map] debug %s: Lumi %.2f m from its spot, %.2f m from the solid's middle, facing it %.2f (model %.2f)" % [e["name"], p.global_position.distance_to(gp), p.global_position.distance_to(e["look"]), p.forward().dot(fwd), mf.normalized().dot(fwd)])
-		await _tap(JunoHub.ask("map"))
+		await _tap("open_globe")
 		await _until(func() -> bool: return gv.is_open, 4.0)
 		if not gv.is_open:
 			_check(false, "the map opens by %s" % e["name"])
@@ -451,7 +451,7 @@ static func _spots_at(pf: SitePrefab, hub: int, cap: int) -> int:
 		_check(_cam_clear(), "and the camera is clear of the globe and of Lumi's head there (%.2f m from the globe)" % _cam_dist())
 		done += 1
 		await _shot("spot%d_%s" % [hub, str(e["name"]).replace("/", "_").replace(" ", "_").replace(",", "").replace("@", "")])
-		await _tap(JunoHub.ask("map"))
+		await _tap("open_globe")
 		await _until(func() -> bool: return not gv.is_open, 4.0)
 		await _pframes(3)
 	return done

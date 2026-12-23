@@ -1,7 +1,7 @@
 class_name JunoHub
 extends CanvasLayer
-## Juno's one button (J, View on a controller): the only way into the map, the robots' orders,
-## the goals, the music, the Codex and Juno's upgrades. The button opens the page used last; a bar
+## Juno's one button (J, View on a controller): the only way into the robots' orders, the goals, the
+## music, the Codex and Juno's upgrades. The map has a key of its own and a tab here as well. The button opens the page used last; a bar
 ## of tabs along the top changes page (click, 1 to 8, or LT / RT) and the button closes them all.
 ## Each page is its own screen, in its own file. This only opens, swaps and closes them, and keeps
 ## the bar over them. A screen opened at its machine (the radio, the Locker) comes without the bar.
@@ -10,8 +10,8 @@ extends CanvasLayer
 const ACTION: String = "open_juno"
 # l10n:begin
 const PAGES: Array[Array] = [
-	["map", "Map"], ["robots", "Robots"], ["goals", "Goals"], ["music", "Music"],
-	["codex", "Codex"], ["upgrades", "Upgrades"], ["photo", "Photo"], ["garden", "Garden"],
+	["robots", "Robots"], ["goals", "Goals"], ["music", "Music"], ["codex", "Codex"],
+	["upgrades", "Upgrades"], ["map", "Map"], ["photo", "Photo"], ["garden", "Garden"],
 ]
 # l10n:end
 ## Tabs that hand the screen over; never the page the button comes back to.
@@ -20,7 +20,7 @@ const BAR_TOP: float = 12.0
 const BAR_H: float = 44.0
 const TRIGGER_ON: float = 0.5
 const TRIGGER_OFF: float = 0.3
-## A hint that names a page ("press J to see how much is clean") leads there for this long.
+## A hint that names a page ("press J for my upgrades") leads there for this long.
 const ASK_MS: int = 90000
 
 ## Room the bar takes from the top of the screen now (0 while it is away). The pages lay out below it.
@@ -110,7 +110,7 @@ func _goals() -> GoalsPanel:
 
 
 func _music() -> TunesPicker:
-	return world.get_node_or_null("TunesPicker") as TunesPicker
+	return world.get_node_or_null("TunesPicker") as TunesPicker if is_instance_valid(world) else null
 
 
 func _upgrades() -> GlimPanel:
@@ -120,7 +120,7 @@ func _upgrades() -> GlimPanel:
 
 # --- Which pages there are ----------------------------------------------------------------------
 
-## The tabs shown now. The map, the goals and the Codex are there from the start; the others come
+## The tabs shown now. The goals, the Codex and the map are there from the start; the others come
 ## with what they are for.
 func pages() -> Array[String]:
 	var out: Array[String] = []
@@ -147,14 +147,15 @@ func _has(id: String) -> bool:
 	return true
 
 
-## The page the button opens: the one a hint just named, else the last one used, else the map.
+## The page the button opens: the one a hint just named, else the last one used, else the
+## first.
 func _first_page() -> String:
 	var id := _asked if Time.get_ticks_msec() - _asked_ms < ASK_MS else ""
 	_asked = ""
 	if id == "":
-		id = str(GameState.flags.get("juno_page", "map"))
-		if not _has(id):
-			id = "map"
+		id = str(GameState.flags.get("juno_page", ""))
+		if id not in pages():
+			id = pages()[0]
 	return id
 
 
@@ -201,7 +202,8 @@ func go(id: String) -> bool:
 		if not _showing(before):
 			_set_bar(false)
 		return false
-	GameState.flags["juno_page"] = id
+	if id != "map":  # it has its own key: Juno's button comes back to what only he has
+		GameState.flags["juno_page"] = id
 	_refresh()
 	return true
 
@@ -355,6 +357,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Esc, a page's own close button, or a film that starts from a page: the bar goes with the page.
 func _process(_delta: float) -> void:
+	if is_open and page == "robots" and _showing("map"):  # the map's own key, over the robots' map
+		_so().cam.view = "follow"
+		page = "map"
+		_refresh()
 	if is_open and not _showing(page):
 		var gone := page
 		_set_bar(false)

@@ -197,6 +197,8 @@ static func _strip() -> void:
 	_check(hints != null and hints.visible, "key strip: it shows in the first minutes")
 	for it: Array in KeyHints.SHORT:
 		var a: String = str(it[0])
+		if a == "open_globe":
+			continue  # a tab of Juno's on a controller
 		var pad_ev: InputEvent = Settings.binding(a, true)
 		var g: String = Settings.glyph(a)
 		_check(pad_ev != null and g != "?" and g != Settings.event_label(Settings.binding(a, false)), "key strip: '%s %s' is a pad button" % [g, str(it[1])])
@@ -204,7 +206,8 @@ static func _strip() -> void:
 		var caps: Array[String] = _caps(hints)
 		var want: Array[String] = []
 		for it: Array in KeyHints.SHORT:
-			want.append(str(it[0]))
+			if PromptGlyph.has_binding(str(it[0]), true):
+				want.append(str(it[0]))
 		_check(caps == want, "key strip: it draws a badge for each of %s (%s)" % [str(want), str(caps)])
 	var cam: Node = WalkOpening._p.get("sphere_cam")
 	if cam and "lens_view" in cam:

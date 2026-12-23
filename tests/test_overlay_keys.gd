@@ -88,12 +88,11 @@ func test_the_world_is_up() -> void:
 	assert_true(_world.get("patch") is Patch, "Lumi exists")
 
 
-func test_one_button_opens_the_map_and_closes_it() -> void:
+func test_one_button_opens_the_map_tab_and_closes_it() -> void:
 	await _close_all()
 	var so: SliceOrbit = _so()
-	GameState.flags.erase("juno_page")
-	await _tap(JunoHub.ACTION)
-	assert_true(so.layers.survey.is_open, "the map is the first page")
+	await _tap(JunoHub.ask("map"))
+	assert_true(so.layers.survey.is_open)
 	assert_true(_hub()._bar.visible)
 	assert_false(((_world.get("patch") as Patch).input as PlayerInput).enabled, "Lumi's controls stay off while the map is open")
 	await _tap("open_upgrades")
@@ -114,7 +113,7 @@ func test_every_page_opens_alone_and_gives_play_back() -> void:
 	var flags := GameState.flags.duplicate(true)
 	_everything()
 	var hub := _hub()
-	assert_eq(hub.pages(), ["map", "robots", "goals", "music", "codex", "upgrades"] as Array[String])
+	assert_eq(hub.pages(), ["robots", "goals", "music", "codex", "upgrades", "map"] as Array[String])
 	assert_true(hub.open("map"))
 	for from: String in hub.pages():
 		for to: String in hub.pages():
@@ -133,7 +132,7 @@ func test_every_page_opens_alone_and_gives_play_back() -> void:
 		assert_eq(_so().cam.view, "follow", id)
 		assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled, "%s: Lumi walks again" % id)
 		await _tap(JunoHub.ACTION)
-		assert_eq(hub.page, id, "the button comes back to the page used last")
+		assert_eq(hub.page, id if id != "map" else "upgrades", "the button comes back to the last page only it has")
 	hub.close()
 	GameState.flags = flags
 	await get_tree().process_frame
@@ -162,23 +161,37 @@ func test_numbers_and_triggers_change_the_page() -> void:
 	var three := Settings._key(KEY_3)
 	three.pressed = true
 	get_viewport().push_input(three, true)
-	assert_eq(hub.page, "goals")
-	for pull: Array in [[JOY_AXIS_TRIGGER_RIGHT, "music"], [JOY_AXIS_TRIGGER_LEFT, "goals"], [JOY_AXIS_TRIGGER_LEFT, "robots"]]:
+	assert_eq(hub.page, "music")
+	for pull: Array in [[JOY_AXIS_TRIGGER_RIGHT, "codex"], [JOY_AXIS_TRIGGER_LEFT, "music"], [JOY_AXIS_TRIGGER_LEFT, "goals"]]:
 		for v: float in [0.6, 0.9, 1.0, 0.0]:
 			var m := InputEventJoypadMotion.new()
 			m.axis = pull[0]
 			m.axis_value = v
 			get_viewport().push_input(m, true)
 		assert_eq(hub.page, str(pull[1]), "one page for one pull")
-	hub.go("map")
+	hub.go("robots")
 	hub.step(-1)
-	assert_eq(hub.page, "upgrades", "round the end")
+	assert_eq(hub.page, "map", "round the end")
 	hub.close()
 	GameState.flags = flags
 	await get_tree().process_frame
 
 
-func test_before_juno_the_button_has_the_map_the_goals_and_the_codex() -> void:
+## The map's own key works over the robots' map as before, and the tabs then say Map.
+func test_the_map_key_over_the_robots_page() -> void:
+	await _close_all()
+	assert_true(_hub().open("robots"))
+	_so().layers.open_survey()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_eq(_hub().page, "map")
+	assert_eq(_so().cam.view, "follow")
+	await _tap(JunoHub.ACTION)
+	assert_false(_hub().is_open or _so().any_screen_open())
+	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled)
+
+
+func test_before_juno_the_button_has_the_goals_the_codex_and_the_map() -> void:
 	await _close_all()
 	var flags := GameState.flags.duplicate(true)
 	var stats := GameState.stats.duplicate(true)
@@ -186,7 +199,7 @@ func test_before_juno_the_button_has_the_map_the_goals_and_the_codex() -> void:
 	GameState.flags.erase("glim_found")
 	GameState.stats["robots_built"] = 0
 	if not Glim.is_found():
-		assert_eq(_hub().pages(), ["map", "goals", "codex"] as Array[String])
+		assert_eq(_hub().pages(), ["goals", "codex", "map"] as Array[String])
 		_hub().open("map")
 		assert_string_contains(_hub()._title.text, tr("Lumi").to_upper())
 		_hub().close()
@@ -256,7 +269,8 @@ func test_command_owns_job_shortcuts_and_drops_a_held_brush_on_map_open() -> voi
 	assert_eq(cmd._pad_paint, 1)
 	assert_true(_hub().go("map"))
 	assert_true(so.layers.survey.is_open)
-	await get_tree().physics_frame
+	for k: int in 3:
+		await get_tree().process_frame
 	assert_eq(cmd._pad_paint, 0, "opening the map ends the held brush")
 	assert_false(cmd.overlay.visible)
 	var zone_before := cmd.crew.zone_cells().duplicate()

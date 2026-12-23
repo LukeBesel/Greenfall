@@ -326,8 +326,7 @@ func _map_hint(_hex: int, _pos: Vector3, _bonus: BigNum) -> void:
 	if int(GameState.stats.get("hexes_cleaned", 0)) < 2:
 		return
 	GameState.flags["map_hint"] = true
-	JunoHub.ask("map")
-	EventBus.toast.emit(Tutorial.glyphs(tr("Press  {open_juno}  to see how much of the planet is clean")), "info")
+	EventBus.toast.emit(Tutorial.glyphs(tr("Press  {open_globe}  to see how much of the planet is clean")), "info")
 
 
 func open_survey() -> void:
@@ -338,6 +337,12 @@ func open_survey() -> void:
 	so.set_input(false)
 	GameState.flags["map_seen"] = true  # [v10pace] the card's "Look at the map" step (item 109; v10ui's map sets it too)
 	survey.open_view()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("open_globe") and not survey.is_open:
+		open_survey()
+		get_viewport().set_input_as_handled()
 
 
 ## [v1yard] GlimDirector's Glim (once found) lights by this sky; Lumi's own lamp goes then.

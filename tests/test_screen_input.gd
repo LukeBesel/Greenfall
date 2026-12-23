@@ -113,13 +113,13 @@ func test_lumi_walks_in_play() -> void:
 ## The first minutes of the game: E fixes the bench, the map key right after it.
 func test_the_bench_repair_ends_under_the_map() -> void:
 	_fix_bench_starts()
-	await _tap(JunoHub.ask("map"))
+	await _tap("open_globe")
 	assert_true(_so().layers.survey.is_open, "the map opens during the repair")
 	await _repair_over()
 	assert_true(_so().layers.survey.is_open)
 	_key("move_forward", true)
 	assert_lt(await _moved(), 0.1, "Lumi stands still under the map")
-	await _tap(JunoHub.ask("map"))
+	await _tap("open_globe")
 	assert_false(_so().layers.survey.is_open)
 	assert_gt(await _moved(), 0.5, "the key is really held: he walks once the map is shut")
 	_key("move_forward", false)

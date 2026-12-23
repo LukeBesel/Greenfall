@@ -138,6 +138,10 @@ msgstr "アップグレード"
 msgid "Open Juno"
 msgstr "Junoを開く"
 
+#: autoload/Settings.gd:19 ui/globe_view.gd:218 ui/juno_hub.gd:14
+msgid "Map"
+msgstr "マップ"
+
 #: autoload/Settings.gd:20
 msgid "Lens view"
 msgstr "レンズビュー"
@@ -218,75 +222,75 @@ msgstr "タッチパッド"
 msgid "Paddle 1"
 msgstr "パドル 1"
 
-#: autoload/Settings.gd:825
+#: autoload/Settings.gd:823
 msgid "LMB"
 msgstr "左クリック"
 
-#: autoload/Settings.gd:826
+#: autoload/Settings.gd:824
 msgid "RMB"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:827
+#: autoload/Settings.gd:825
 msgid "MMB"
 msgstr "中クリック"
 
-#: autoload/Settings.gd:828
+#: autoload/Settings.gd:826
 msgid "Wheel up"
 msgstr "ホイール上"
 
-#: autoload/Settings.gd:829
+#: autoload/Settings.gd:827
 msgid "Wheel down"
 msgstr "ホイール下"
 
-#: autoload/Settings.gd:830
+#: autoload/Settings.gd:828
 msgid "Mouse %d"
 msgstr "マウス %d"
 
-#: autoload/Settings.gd:832 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:830 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "ボタン %d"
 
-#: autoload/Settings.gd:837
+#: autoload/Settings.gd:835
 msgid "LS left"
 msgstr "Lスティック左"
 
-#: autoload/Settings.gd:837
+#: autoload/Settings.gd:835
 msgid "LS right"
 msgstr "Lスティック右"
 
-#: autoload/Settings.gd:838
+#: autoload/Settings.gd:836
 msgid "LS up"
 msgstr "Lスティック上"
 
-#: autoload/Settings.gd:838
+#: autoload/Settings.gd:836
 msgid "LS down"
 msgstr "Lスティック下"
 
-#: autoload/Settings.gd:839
+#: autoload/Settings.gd:837
 msgid "RS left"
 msgstr "Rスティック左"
 
-#: autoload/Settings.gd:839
+#: autoload/Settings.gd:837
 msgid "RS right"
 msgstr "Rスティック右"
 
-#: autoload/Settings.gd:840
+#: autoload/Settings.gd:838
 msgid "RS up"
 msgstr "Rスティック上"
 
-#: autoload/Settings.gd:840
+#: autoload/Settings.gd:838
 msgid "RS down"
 msgstr "Rスティック下"
 
-#: autoload/Settings.gd:877
+#: autoload/Settings.gd:875
 msgid "Right-click"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:881
+#: autoload/Settings.gd:879
 msgid "Bale"
 msgstr "圧縮"
 
-#: autoload/Settings.gd:882
+#: autoload/Settings.gd:880
 msgid "%s or %s"
 msgstr "%s または %s"
 
@@ -538,7 +542,7 @@ msgstr "もう入らない。[%s] を押してベールを作ろう。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "ベーラーがまだない。収納のゴミをゴミ箱へ運ぼう。"
 
-#: core/pace.gd:401 tools/walk_opening.gd:514
+#: core/pace.gd:401 tools/walk_opening.gd:517
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "もうバラのゴミは入れられないよ。[%s] でベールを作って、はかりにのせよう。"
 
@@ -712,9 +716,9 @@ msgstr "光  水  いのち"
 msgid "Base %d"
 msgstr "基地 %d"
 
-#: planet/orbit_layers.gd:330
-msgid "Press  {open_juno}  to see how much of the planet is clean"
-msgstr "{open_juno}  を押すと、星がどれだけきれいか見られるよ"
+#: planet/orbit_layers.gd:329
+msgid "Press  {open_globe}  to see how much of the planet is clean"
+msgstr "{open_globe}  を押すと、星がどれだけきれいか見られるよ"
 
 #: planet/planet_data.gd:16
 msgid "Sprawl"
@@ -2231,8 +2235,8 @@ msgid "Thank you, {name}. We are home."
 msgstr "ありがとう、{name}。ここがわたしたちの家だよ。"
 
 #: story/bloom_finale.gd:234
-msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_juno})."
-msgstr "Cradle号が帰還した。シードアークが開いた。Verdanceで咲く花は、すべて次の波の力になる。進み具合はホログラム（{open_juno}）で見られる。"
+msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
+msgstr "Cradle号が帰還した。シードアークが開いた。Verdanceで咲く花は、すべて次の波の力になる。進み具合はホログラム（{open_globe}）で見られる。"
 
 #: story/chapters.gd:123
 msgid "Chapter %d · %s"
@@ -2327,12 +2331,12 @@ msgid "Cradle Returns  ·  the ark answers"
 msgstr "Cradle号の帰還  ·  箱舟の応答"
 
 #: story/cradle_answers.gd:128
-msgid "The Cradle is holding orbit. Check the solar map ({open_juno}) to see which worlds still need you."
-msgstr "Cradle号は軌道上で待機中。星系マップ（{open_juno}）で、まだ助けが必要な星を確認しよう。"
+msgid "The Cradle is holding orbit. Check the solar map ({open_globe}) to see which worlds still need you."
+msgstr "Cradle号は軌道上で待機中。星系マップ（{open_globe}）で、まだ助けが必要な星を確認しよう。"
 
 #: story/cradle_answers.gd:129
-msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_juno}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
-msgstr "Cradle号は軌道上で待機中。星系をまるごと再生しよう。星系マップはホログラム（{open_juno}）にある。Mk Vオービタルドライブを造ればOchreとTidewellに行ける。"
+msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+msgstr "Cradle号は軌道上で待機中。星系をまるごと再生しよう。星系マップはホログラム（{open_globe}）にある。Mk Vオービタルドライブを造ればOchreとTidewellに行ける。"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -2993,7 +2997,7 @@ msgstr "風力ポンプに予備の浮上コイルがある。ここの作業は
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "ベーラーを取り付けた。収納をいっぱいにして、[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:3262 story/objectives.gd:3771 tools/walk_opening.gd:1357
+#: story/objectives.gd:3262 story/objectives.gd:3771 tools/walk_opening.gd:1360
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "収納がいっぱい。[%s] を押してベールを作ろう。"
 
@@ -3186,7 +3190,7 @@ msgstr "作業台に向かう"
 msgid "Tap to start or stop scooping  {scoop}"
 msgstr "短く押すとゴミ拾いを開始・停止  {scoop}"
 
-#: story/tutorial.gd:128 tools/walk_opening.gd:368 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:128 tools/walk_opening.gd:371 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr "もっと大きな収納を買う"
 
@@ -3342,7 +3346,7 @@ msgstr "軌道に乗るには強化フレーム、誘導システム、燃料電
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "軌道上まで仲間の音が届いたよ、Lumi。今、ヤードのはかりが鳴った。"
 
-#: story/wren.gd:357
+#: story/wren.gd:356
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi、最初の草の芽を覚えてる？ 今のマップを見てみて [%s]。"
 
@@ -4638,7 +4642,7 @@ msgid "Scan %d times with Juno"
 msgstr "Junoで %d 回スキャンする"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:371 ui/key_hints.gd:17 ui/key_hints.gd:21
+#: ui/juno_hub.gd:377 ui/key_hints.gd:17 ui/key_hints.gd:21
 #: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
@@ -4990,7 +4994,7 @@ msgid "Machines"
 msgstr "機械"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:176
-#: tools/walk_opening.gd:1163 tools/walk_pad.gd:576 ui/main_menu.gd:459
+#: tools/walk_opening.gd:1166 tools/walk_pad.gd:579 ui/main_menu.gd:459
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "終了"
@@ -5057,11 +5061,11 @@ msgstr "ドライブを建造"
 msgid "%s  BASE"
 msgstr "%s  基地"
 
-#: tools/walk_opening.gd:384 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:387 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr "ここに運ぶたび、ベーラーの費用が貯まるよ。"
 
-#: tools/walk_opening.gd:538 ui/objective_card.gd:482
+#: tools/walk_opening.gd:541 ui/objective_card.gd:482
 msgid "Optional bench upgrades"
 msgstr "作業台で追加強化も可能"
 
@@ -5419,7 +5423,7 @@ msgstr "強化後は備蓄が%s不足します。"
 msgid "This base"
 msgstr "この基地"
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:371 ui/photo_mode.gd:389
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:377 ui/photo_mode.gd:389
 #: ui/photo_mode.gd:416 ui/settings_panel.gd:989 ui/tunes_picker.gd:327
 #: ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -5807,7 +5811,7 @@ msgstr "%sのゴミの下で、このアーティストのCDを探そう。"
 msgid "Your CDs (%d / %d): %s"
 msgstr "持っているCD（%d / %d）：%s"
 
-#: ui/codex_screen.gd:18 ui/juno_hub.gd:14 ui/pause_menu.gd:94
+#: ui/codex_screen.gd:18 ui/juno_hub.gd:13 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "図鑑"
 
@@ -6628,7 +6632,7 @@ msgstr "ランタンのロボット"
 msgid "Music"
 msgstr "ミュージック"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1276 ui/juno_hub.gd:374
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1276 ui/juno_hub.gd:380
 msgid "%s  close"
 msgstr "%s  閉じる"
 
@@ -6735,10 +6739,6 @@ msgstr "Lumiとおそろい"
 msgid "Drag to turn  ·  Wheel to zoom"
 msgstr "ドラッグで回転  ·  ホイールでズーム"
 
-#: ui/globe_view.gd:218 ui/juno_hub.gd:13
-msgid "Map"
-msgstr "マップ"
-
 #: ui/globe_view.gd:246 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
 #: data/hex_levels.json:levels[0].name
 msgid "Trash"
@@ -6794,8 +6794,8 @@ msgid "Travel between bases"
 msgstr "基地間を移動"
 
 #: ui/globe_view.gd:319
-msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_juno}  close"
-msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     {@dpad}  発射リスト     [/p]{open_juno}  閉じる"
+msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
+msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     {@dpad}  発射リスト     [/p]{open_globe}  閉じる"
 
 #: ui/globe_view.gd:326 ui/globe_view.gd:1283
 msgid "Find Lumi"
@@ -6850,8 +6850,8 @@ msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "ドラッグで星を回す。スクロールでズーム。"
 
 #: ui/globe_view.gd:1282
-msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_juno}  close"
-msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_juno}  閉じる"
+msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
+msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
 #: ui/goals_panel.gd:254 ui/list_detail.gd:585 ui/objective_card.gd:798
 msgid "DONE"
@@ -7038,13 +7038,17 @@ msgstr "ガーデン"
 msgid "press bale"
 msgstr "ベールを圧縮"
 
-#: ui/key_hints.gd:29 ui/key_hints.gd:138
+#: ui/key_hints.gd:29
 msgid "map"
 msgstr "マップ"
 
 #: ui/key_hints.gd:29
 msgid "lens"
 msgstr "レンズ"
+
+#: ui/key_hints.gd:29 ui/key_hints.gd:138
+msgid "goals"
+msgstr "目標"
 
 #: ui/key_hints.gd:29
 msgid "scoop"
@@ -20827,9 +20831,6 @@ msgstr "Tidewellを30%に"
 #~ msgid "Photo mode  [%s]"
 #~ msgstr "フォトモード  [%s]"
 
-#~ msgid "goals"
-#~ msgstr "目標"
-
 #~ msgid "photo"
 #~ msgstr "フォト"
 
@@ -24093,6 +24094,9 @@ msgstr "Tidewellを30%に"
 
 #~ msgid "Look at the map"
 #~ msgstr "マップを見る"
+
+#~ msgid "Press {open_globe}. See how much of Verdance is clean."
+#~ msgstr "{open_globe} を押す。Verdance がどれだけきれいになったか見よう。"
 
 #~ msgid "Open the map, Lumi. It shows how much of Verdance is still buried."
 #~ msgstr "マップを開いて、Lumi。Verdance がまだどれだけ埋もれているかわかるよ。"
@@ -27644,6 +27648,24 @@ msgstr "Tidewellを30%に"
 
 #~ msgid "Rime. That ice was a lake once. I remember the sound of water under it."
 #~ msgstr "Rime。この氷は昔、湖だった。氷の下の水音を覚えているよ。"
+
+#~ msgid "Press  {open_juno}  to see how much of the planet is clean"
+#~ msgstr "{open_juno}  を押すと、星がどれだけきれいか見られるよ"
+
+#~ msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_juno})."
+#~ msgstr "Cradle号が帰還した。シードアークが開いた。Verdanceで咲く花は、すべて次の波の力になる。進み具合はホログラム（{open_juno}）で見られる。"
+
+#~ msgid "The Cradle is holding orbit. Check the solar map ({open_juno}) to see which worlds still need you."
+#~ msgstr "Cradle号は軌道上で待機中。星系マップ（{open_juno}）で、まだ助けが必要な星を確認しよう。"
+
+#~ msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_juno}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+#~ msgstr "Cradle号は軌道上で待機中。星系をまるごと再生しよう。星系マップはホログラム（{open_juno}）にある。Mk Vオービタルドライブを造ればOchreとTidewellに行ける。"
+
+#~ msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_juno}  close"
+#~ msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     {@dpad}  発射リスト     [/p]{open_juno}  閉じる"
+
+#~ msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_juno}  close"
+#~ msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_juno}  閉じる"
 
 #~ msgid "Juno: music player"
 #~ msgstr "Juno：音楽プレーヤー"

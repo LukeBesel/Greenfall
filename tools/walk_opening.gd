@@ -288,6 +288,8 @@ static func _key_strip() -> void:
 		_check(Settings.last_input_pad, "controller input switches the prompts")
 	for it: Array in KeyHints.SHORT:
 		var action := str(it[0])
+		if _pad and not PromptGlyph.has_binding(action, true):
+			continue  # the strip leaves it out: the map is a tab of Juno's there
 		var ev := _event(action)
 		var key := ""
 		if _pad and ev != null:
@@ -317,10 +319,11 @@ static func _key_strip() -> void:
 		_check(gp.expanded == ex, "key strip: the second input restores the goal list")
 	var sv: Variant = _so.layers.get("survey") if _so.layers else null
 	if sv is Object:
-		await _tap(JunoHub.ask("map"))
+		var map_key := func() -> String: return JunoHub.ask("map") if _pad else "open_globe"
+		await _tap(map_key.call())
 		await _secs(0.5)
-		_check(bool((sv as Object).get("is_open")), "key strip: %s opens the map" % Settings.glyph("open_juno"))
-		await _tap(JunoHub.ask("map"))
+		_check(bool((sv as Object).get("is_open")), "key strip: %s opens the map" % Settings.glyph(map_key.call()))
+		await _tap(map_key.call())
 		await _secs(1.0)
 		if not _pad and bool((sv as Object).get("is_open")):
 			await _key_tap(KEY_ESCAPE)

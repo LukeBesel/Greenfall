@@ -138,6 +138,10 @@ msgstr "Melhorias"
 msgid "Open Juno"
 msgstr "Abrir o Juno"
 
+#: autoload/Settings.gd:19 ui/globe_view.gd:218 ui/juno_hub.gd:14
+msgid "Map"
+msgstr "Mapa"
+
 #: autoload/Settings.gd:20
 msgid "Lens view"
 msgstr "Visão de lente"
@@ -218,75 +222,75 @@ msgstr "Touchpad"
 msgid "Paddle 1"
 msgstr "Paddle 1"
 
-#: autoload/Settings.gd:825
+#: autoload/Settings.gd:823
 msgid "LMB"
 msgstr "Botão esq."
 
-#: autoload/Settings.gd:826
+#: autoload/Settings.gd:824
 msgid "RMB"
 msgstr "Botão dir."
 
-#: autoload/Settings.gd:827
+#: autoload/Settings.gd:825
 msgid "MMB"
 msgstr "Botão do meio"
 
-#: autoload/Settings.gd:828
+#: autoload/Settings.gd:826
 msgid "Wheel up"
 msgstr "Roda p/ cima"
 
-#: autoload/Settings.gd:829
+#: autoload/Settings.gd:827
 msgid "Wheel down"
 msgstr "Roda p/ baixo"
 
-#: autoload/Settings.gd:830
+#: autoload/Settings.gd:828
 msgid "Mouse %d"
 msgstr "Mouse %d"
 
-#: autoload/Settings.gd:832 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:830 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "Botão %d"
 
-#: autoload/Settings.gd:837
+#: autoload/Settings.gd:835
 msgid "LS left"
 msgstr "LS esquerda"
 
-#: autoload/Settings.gd:837
+#: autoload/Settings.gd:835
 msgid "LS right"
 msgstr "LS direita"
 
-#: autoload/Settings.gd:838
+#: autoload/Settings.gd:836
 msgid "LS up"
 msgstr "LS cima"
 
-#: autoload/Settings.gd:838
+#: autoload/Settings.gd:836
 msgid "LS down"
 msgstr "LS baixo"
 
-#: autoload/Settings.gd:839
+#: autoload/Settings.gd:837
 msgid "RS left"
 msgstr "RS esquerda"
 
-#: autoload/Settings.gd:839
+#: autoload/Settings.gd:837
 msgid "RS right"
 msgstr "RS direita"
 
-#: autoload/Settings.gd:840
+#: autoload/Settings.gd:838
 msgid "RS up"
 msgstr "RS cima"
 
-#: autoload/Settings.gd:840
+#: autoload/Settings.gd:838
 msgid "RS down"
 msgstr "RS baixo"
 
-#: autoload/Settings.gd:877
+#: autoload/Settings.gd:875
 msgid "Right-click"
 msgstr "Clique direito"
 
-#: autoload/Settings.gd:881
+#: autoload/Settings.gd:879
 msgid "Bale"
 msgstr "Prensar"
 
-#: autoload/Settings.gd:882
+#: autoload/Settings.gd:880
 msgid "%s or %s"
 msgstr "%s ou %s"
 
@@ -538,7 +542,7 @@ msgstr "Não cabe mais nada. Aperte [%s] para fazer um fardo."
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Ainda sem enfardadeira. Leve seu baú até a lixeira."
 
-#: core/pace.gd:401 tools/walk_opening.gd:514
+#: core/pace.gd:401 tools/walk_opening.gd:517
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "Nada de lixo solto agora. Aperte [%s] para fazer um fardo e coloque na balança."
 
@@ -712,9 +716,9 @@ msgstr "LUZ  ÁGUA  VIDA"
 msgid "Base %d"
 msgstr "Base %d"
 
-#: planet/orbit_layers.gd:330
-msgid "Press  {open_juno}  to see how much of the planet is clean"
-msgstr "Aperte  {open_juno}  para ver quanto do planeta está limpo"
+#: planet/orbit_layers.gd:329
+msgid "Press  {open_globe}  to see how much of the planet is clean"
+msgstr "Aperte  {open_globe}  para ver quanto do planeta está limpo"
 
 #: planet/planet_data.gd:16
 msgid "Sprawl"
@@ -2240,8 +2244,8 @@ msgid "Thank you, {name}. We are home."
 msgstr "Obrigado, {name}. Estamos em casa."
 
 #: story/bloom_finale.gd:234
-msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_juno})."
-msgstr "A Cradle está em casa. A Arca de Sementes está aberta: cada flor em Verdance conta para a próxima onda. O progresso aparece no holograma ({open_juno})."
+msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."
+msgstr "A Cradle está em casa. A Arca de Sementes está aberta: cada flor em Verdance conta para a próxima onda. O progresso aparece no holograma ({open_globe})."
 
 #: story/chapters.gd:123
 msgid "Chapter %d · %s"
@@ -2336,12 +2340,12 @@ msgid "Cradle Returns  ·  the ark answers"
 msgstr "Retorno da Cradle  ·  a arca responde"
 
 #: story/cradle_answers.gd:128
-msgid "The Cradle is holding orbit. Check the solar map ({open_juno}) to see which worlds still need you."
-msgstr "A Cradle está mantendo a órbita. Consulte o mapa do sistema solar ({open_juno}) para ver quais mundos ainda precisam de você."
+msgid "The Cradle is holding orbit. Check the solar map ({open_globe}) to see which worlds still need you."
+msgstr "A Cradle está mantendo a órbita. Consulte o mapa do sistema solar ({open_globe}) para ver quais mundos ainda precisam de você."
 
 #: story/cradle_answers.gd:129
-msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_juno}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
-msgstr "A Cradle está mantendo a órbita. Restaure o sistema inteiro: o mapa do sistema solar fica no holograma ({open_juno}). Construa o propulsor Mk V Orbital para chegar a Ochre e Tidewell."
+msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+msgstr "A Cradle está mantendo a órbita. Restaure o sistema inteiro: o mapa do sistema solar fica no holograma ({open_globe}). Construa o propulsor Mk V Orbital para chegar a Ochre e Tidewell."
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -3002,7 +3006,7 @@ msgstr "A bomba de vento tem uma bobina de elevação reserva. Sua equipe pode c
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Enfardadeira instalada. Encha seu baú e aperte [%s] para fazer um fardo."
 
-#: story/objectives.gd:3262 story/objectives.gd:3771 tools/walk_opening.gd:1357
+#: story/objectives.gd:3262 story/objectives.gd:3771 tools/walk_opening.gd:1360
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Seu baú está cheio. Aperte [%s] para fazer um fardo."
 
@@ -3195,7 +3199,7 @@ msgstr "Vá até a bancada"
 msgid "Tap to start or stop scooping  {scoop}"
 msgstr "Toque para iniciar ou parar a coleta  {scoop}"
 
-#: story/tutorial.gd:128 tools/walk_opening.gd:368 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:128 tools/walk_opening.gd:371 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr "Compre um baú maior"
 
@@ -3351,7 +3355,7 @@ msgstr "Para entrar em órbita, precisamos de uma estrutura reforçada, um siste
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "Ouço sua equipe daqui da órbita, Lumi. A balança do pátio acabou de tocar."
 
-#: story/wren.gd:357
+#: story/wren.gd:356
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lembra daquela primeira folhinha de grama, Lumi? Olha o mapa agora [%s]."
 
@@ -4661,7 +4665,7 @@ msgid "Scan %d times with Juno"
 msgstr "Escaneie %d vezes com o Juno"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:371 ui/key_hints.gd:17 ui/key_hints.gd:21
+#: ui/juno_hub.gd:377 ui/key_hints.gd:17 ui/key_hints.gd:21
 #: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
@@ -5013,7 +5017,7 @@ msgid "Machines"
 msgstr "Máquinas"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:176
-#: tools/walk_opening.gd:1163 tools/walk_pad.gd:576 ui/main_menu.gd:459
+#: tools/walk_opening.gd:1166 tools/walk_pad.gd:579 ui/main_menu.gd:459
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "Sair"
@@ -5080,11 +5084,11 @@ msgstr "Construa o propulsor"
 msgid "%s  BASE"
 msgstr "BASE %s"
 
-#: tools/walk_opening.gd:384 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:387 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr "Cada carga aqui ajuda a pagar a enfardadeira."
 
-#: tools/walk_opening.gd:538 ui/objective_card.gd:482
+#: tools/walk_opening.gd:541 ui/objective_card.gd:482
 msgid "Optional bench upgrades"
 msgstr "Bancada · Melhorias opcionais"
 
@@ -5443,7 +5447,7 @@ msgstr "Após a melhoria, faltarão %s para completar a reserva."
 msgid "This base"
 msgstr "Esta base"
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:371 ui/photo_mode.gd:389
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:377 ui/photo_mode.gd:389
 #: ui/photo_mode.gd:416 ui/settings_panel.gd:989 ui/tunes_picker.gd:327
 #: ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -5832,7 +5836,7 @@ msgstr "Encontre um dos CDs deles debaixo do lixo de %s."
 msgid "Your CDs (%d / %d): %s"
 msgstr "Seus CDs (%d / %d): %s"
 
-#: ui/codex_screen.gd:18 ui/juno_hub.gd:14 ui/pause_menu.gd:94
+#: ui/codex_screen.gd:18 ui/juno_hub.gd:13 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "Códice"
 
@@ -6655,7 +6659,7 @@ msgstr "robô lanterna"
 msgid "Music"
 msgstr "Música"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1276 ui/juno_hub.gd:374
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1276 ui/juno_hub.gd:380
 msgid "%s  close"
 msgstr "%s  fechar"
 
@@ -6762,10 +6766,6 @@ msgstr "Igual ao Lumi"
 msgid "Drag to turn  ·  Wheel to zoom"
 msgstr "Arraste para girar  ·  Roda para zoom"
 
-#: ui/globe_view.gd:218 ui/juno_hub.gd:13
-msgid "Map"
-msgstr "Mapa"
-
 #: ui/globe_view.gd:246 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
 #: data/hex_levels.json:levels[0].name
 msgid "Trash"
@@ -6821,8 +6821,8 @@ msgid "Travel between bases"
 msgstr "Viajar entre bases"
 
 #: ui/globe_view.gd:319
-msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_juno}  close"
-msgstr "[k]Arraste para girar   ·   Role para dar zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     {@dpad}  lista de voos     [/p]{open_juno}  fechar"
+msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
+msgstr "[k]Arraste para girar   ·   Role para dar zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     {@dpad}  lista de voos     [/p]{open_globe}  fechar"
 
 #: ui/globe_view.gd:326 ui/globe_view.gd:1283
 msgid "Find Lumi"
@@ -6877,8 +6877,8 @@ msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "Arraste para girar o planeta. Role para dar zoom."
 
 #: ui/globe_view.gd:1282
-msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_juno}  close"
-msgstr "[k]Arraste para girar   ·   Role para dar zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     [/p]{open_juno}  fechar"
+msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
+msgstr "[k]Arraste para girar   ·   Role para dar zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  fechar"
 
 #: ui/goals_panel.gd:254 ui/list_detail.gd:585 ui/objective_card.gd:798
 msgid "DONE"
@@ -7065,13 +7065,17 @@ msgstr "Jardim"
 msgid "press bale"
 msgstr "prensar fardo"
 
-#: ui/key_hints.gd:29 ui/key_hints.gd:138
+#: ui/key_hints.gd:29
 msgid "map"
 msgstr "mapa"
 
 #: ui/key_hints.gd:29
 msgid "lens"
 msgstr "lente"
+
+#: ui/key_hints.gd:29 ui/key_hints.gd:138
+msgid "goals"
+msgstr "objetivos"
 
 #: ui/key_hints.gd:29
 msgid "scoop"
@@ -20855,9 +20859,6 @@ msgstr "Tidewell a 30%"
 #~ msgid "Photo mode  [%s]"
 #~ msgstr "Modo foto  [%s]"
 
-#~ msgid "goals"
-#~ msgstr "objetivos"
-
 #~ msgid "photo"
 #~ msgstr "foto"
 
@@ -24127,6 +24128,9 @@ msgstr "Tidewell a 30%"
 #~ msgid "Look at the map"
 #~ msgstr "Olhe o mapa"
 
+#~ msgid "Press {open_globe}. See how much of Verdance is clean."
+#~ msgstr "Aperte {open_globe}. Veja quanto de Verdance está limpo."
+
 #~ msgid "Open the map, Lumi. It shows how much of Verdance is still buried."
 #~ msgstr "Abra o mapa, Lumi. Ele mostra quanto de Verdance ainda está enterrado."
 
@@ -27390,6 +27394,24 @@ msgstr "Tidewell a 30%"
 
 #~ msgid "Rime. That ice was a lake once. I remember the sound of water under it."
 #~ msgstr "Rime. Esse gelo já foi um lago. Lembro do som da água lá embaixo."
+
+#~ msgid "Press  {open_juno}  to see how much of the planet is clean"
+#~ msgstr "Aperte  {open_juno}  para ver quanto do planeta está limpo"
+
+#~ msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_juno})."
+#~ msgstr "A Cradle está em casa. A Arca de Sementes está aberta: cada flor em Verdance conta para a próxima onda. O progresso aparece no holograma ({open_juno})."
+
+#~ msgid "The Cradle is holding orbit. Check the solar map ({open_juno}) to see which worlds still need you."
+#~ msgstr "A Cradle está mantendo a órbita. Consulte o mapa do sistema solar ({open_juno}) para ver quais mundos ainda precisam de você."
+
+#~ msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_juno}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
+#~ msgstr "A Cradle está mantendo a órbita. Restaure o sistema inteiro: o mapa do sistema solar fica no holograma ({open_juno}). Construa o propulsor Mk V Orbital para chegar a Ochre e Tidewell."
+
+#~ msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_juno}  close"
+#~ msgstr "[k]Arraste para girar   ·   Role para dar zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     {@dpad}  lista de voos     [/p]{open_juno}  fechar"
+
+#~ msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_juno}  close"
+#~ msgstr "[k]Arraste para girar   ·   Role para dar zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     [/p]{open_juno}  fechar"
 
 #~ msgid "Juno: music player"
 #~ msgstr "Juno: tocador de música"

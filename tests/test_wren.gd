@@ -164,7 +164,7 @@ func test_first_grass_callback_needs_fresh_thriving_land_and_the_live_green_map(
 	wren._process(0.1)
 	assert_eq(heard.size(), 1)
 	assert_string_contains(str(heard), "first blade of grass")
-	assert_string_contains(str(heard), "[%s]" % Settings.glyph("open_juno"))
+	assert_string_contains(str(heard), "[%s]" % Settings.glyph("open_globe"))
 	assert_eq(wren._growth_s, 0.0, "one invitation per save")
 	assert_false(map.is_open, "Lumi decides whether to look")
 	GameState.stats = previous[0]

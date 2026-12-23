@@ -485,7 +485,7 @@ static func _part_hex2() -> void:
 	c = _card()
 	_check(_step_id() == "hex3" and c[0] == "Clean 3 hexes" and c[3] == "2 / 3", "hex2 done: the card counts it, Clean 3 hexes 2 / 3 (%s, %s)" % [_step_id(), str(c)])
 	# [v10ui] Owner #109: the map (M) is the planet's progress view, pointed at on the second clean hex (the first already brings "Hex clean!" and WREN's next step).
-	_check(_said("how much of the planet is clean"), "map: the second clean hex points at the map key (%s)" % Settings.glyph("open_juno"))
+	_check(_said("how much of the planet is clean"), "map: the second clean hex points at the map key (%s)" % Settings.glyph("open_globe"))
 	var before: Dictionary = await _map_look("after a clean hex")
 	await _reload("hex2 done, the map looked at")
 	var after: Dictionary = await _map_look("after a reload")
@@ -502,12 +502,12 @@ static func _part_hex2() -> void:
 static func _map_look(tag: String) -> Dictionary:
 	var gv: GlobeView = so.layers.survey
 	var sm: SiteManager = so.globe.site_manager
-	await _tap(JunoHub.ask("map"))
+	await _tap("open_globe")
 	for k: int in 40:
 		if gv.is_open:
 			break
 		await tree.create_timer(0.1).timeout
-	_check(gv.is_open, "map %s: %s opens it" % [tag, Settings.glyph("open_juno")])
+	_check(gv.is_open, "map %s: %s opens it" % [tag, Settings.glyph("open_globe")])
 	if not gv.is_open:
 		return {}
 	await tree.create_timer(0.8).timeout
@@ -545,7 +545,7 @@ static func _map_look(tag: String) -> Dictionary:
 	_check(bool(GameState.flags.get("map_seen", false)), "map %s: opening it sets map_seen" % tag)
 	_check(not gv._resurvey.visible, "map %s: nothing to pay" % tag)
 	await _shot("map_" + tag.replace(" ", "_"))
-	await _tap(JunoHub.ask("map"))
+	await _tap("open_globe")
 	for k: int in 40:
 		if not gv.is_open:
 			break

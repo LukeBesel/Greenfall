@@ -16,7 +16,7 @@ const REBINDABLE: Array = [
 	["move_left", "Move left"], ["move_right", "Move right"],
 	["scoop", "Pick up trash"], ["cube", "Make a bale"], ["interact", "Interact"], ["drop", "Drop"],
 	["tool_scoop", "Tool: scoop"], ["tool_plant", "Tool: plant"], ["tool_water", "Tool: water"],
-	["open_upgrades", "Upgrades"], ["open_juno", "Open Juno"],
+	["open_upgrades", "Upgrades"], ["open_juno", "Open Juno"], ["open_globe", "Map"],
 	["lens_view", "Lens view"], ["pause", "Pause"],
 	["zoom_in", "Zoom in"], ["zoom_out", "Zoom out"],
 	["glim_scan", "Juno: scan"],  # [buddy]
@@ -309,7 +309,8 @@ func _register_default_actions() -> void:
 		"zoom_in": [_mouse(MOUSE_BUTTON_WHEEL_UP), _joy(JOY_BUTTON_RIGHT_SHOULDER)],
 		"zoom_out": [_mouse(MOUSE_BUTTON_WHEEL_DOWN), _joy(JOY_BUTTON_LEFT_SHOULDER)],
 		"lens_view": [_key(KEY_V), _joy(JOY_BUTTON_RIGHT_STICK)],
-		"open_juno": [_key(KEY_J), _joy(JOY_BUTTON_BACK)],  # the one way into the map, robots, goals, music, Codex and upgrades (ui/juno_hub.gd)
+		"open_globe": [_key(KEY_M)],  # (a controller has it on Juno's Map tab)
+		"open_juno": [_key(KEY_J), _joy(JOY_BUTTON_BACK)],  # the one way into the robots, goals, music, Codex and upgrades (ui/juno_hub.gd)
 		"tool_scoop": [_key(KEY_1), _joy(JOY_BUTTON_DPAD_UP)],
 		"tool_plant": [_key(KEY_2), _joy(JOY_BUTTON_DPAD_LEFT)],
 		"tool_water": [_key(KEY_3), _joy(JOY_BUTTON_DPAD_RIGHT)],
@@ -650,24 +651,21 @@ func _drop_space_from_old_scoop() -> void:
 
 
 ## Settings saved before Juno had the one button. A key or controller button the player chose for
-## the map or the music player becomes Juno's. A default another action already uses is skipped, so
-## one key never does two things. The other saved screen keys are dropped, and so are free again.
+## the music player becomes Juno's. A default another action already uses is skipped, so one
+## key never does two things. The other saved screen keys are dropped, and so are free again.
 func _move_keys_to_juno(cfg: ConfigFile) -> void:
 	if _overrides.has("open_juno"):
 		return
 	var keys: Array[InputEvent] = []
 	var pads: Array[InputEvent] = []
-	for old: Array in [["open_radio", KEY_N], ["open_globe", KEY_M]]:
-		var stored: Variant = cfg.get_value("bindings", str(old[0]), [])
-		for d: Variant in (stored as Array) if stored is Array else []:
-			var ev: InputEvent = event_from_dict(d) if d is Dictionary else null
-			if ev == null:
-				continue
-			if is_pad_event(ev):
-				pads.append(ev)
-			elif not same_event(ev, _key(old[1])):
-				keys.append(ev)
-	for key: Key in [KEY_J, KEY_N, KEY_M, KEY_K, KEY_I, KEY_O, KEY_L, KEY_Y]:
+	var stored: Variant = cfg.get_value("bindings", "open_radio", [])
+	for d: Variant in (stored as Array) if stored is Array else []:
+		var ev: InputEvent = event_from_dict(d) if d is Dictionary else null
+		if ev and is_pad_event(ev):
+			pads.append(ev)
+		elif ev and not same_event(ev, _key(KEY_N)):
+			keys.append(ev)
+	for key: Key in [KEY_J, KEY_N, KEY_K, KEY_I, KEY_O, KEY_L, KEY_Y]:
 		keys.append(_key(key))
 	for button: JoyButton in [JOY_BUTTON_BACK, JOY_BUTTON_MISC1, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_TOUCHPAD]:
 		pads.append(_joy(button))

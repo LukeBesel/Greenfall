@@ -1,6 +1,6 @@
 class_name KeyHints
 extends PanelContainer
-## [onboard] The key-hint strip: a soft dark pill with key caps ("J  Juno   V  lens ..."), large
+## [onboard] The key-hint strip: a soft dark pill with key caps ("M  map   J  Juno ..."), large
 ## enough to read over any scene. Visible by default. Hold Tab away from the
 ## workbench to peek even when disabled. Pause also shows the full list.
 ## [prompts] The caps are PromptGlyphs, the same badges as every other prompt (keycaps, the mouse,
@@ -14,10 +14,10 @@ const NAME_PX: int = 14
 const KEY_PX: int = 13
 
 # l10n:begin
-const SHORT: Array = [["open_juno", "Juno"], ["lens_view", "lens"]]
+const SHORT: Array = [["open_globe", "map"], ["open_juno", "Juno"], ["lens_view", "lens"]]
 const FULL: Array = [
 	["scoop", "scoop"], ["cube", "press bale"], ["interact", "use"], ["drop", "drop"], ["jump", "jump"],
-	["tool_scoop", "tools"], ["open_upgrades", "workbench"],
+	["tool_scoop", "tools"], ["open_upgrades", "workbench"], ["open_globe", "map"],
 	["open_juno", "Juno"], ["lens_view", "lens"],
 ]
 # l10n:end
@@ -26,7 +26,7 @@ const FULL: Array = [
 ## [v5text] One-word lowercase names look like ids to tools/extract_strings.py and were skipped,
 ## so the HUD key strip stayed English. Naming them in tr() calls puts them in the catalog.
 func _catalog_names() -> Array:
-	return [tr("map"), tr("Juno"), tr("lens"), tr("scoop"), tr("use"), tr("drop"),
+	return [tr("map"), tr("Juno"), tr("lens"), tr("goals"), tr("scoop"), tr("use"), tr("drop"),
 		tr("workbench"), tr("jump")]
 
 var mode: int = Mode.HUD
@@ -135,7 +135,7 @@ func _glyph_actions(action: String) -> Array[String]:
 
 func _name_of(it: Array) -> String:
 	if str(it[0]) == "open_juno" and not Glim.is_found():
-		return tr("map")  # before Lumi has found Juno, the button is known for the map
+		return tr("goals")  # nobody has met Juno yet
 	return tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))
 
 

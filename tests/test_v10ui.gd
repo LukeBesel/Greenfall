@@ -482,7 +482,7 @@ func test_globe_shows_and_consumes_rebound_zoom_keys() -> void:
 		var line := g._first_hint if first else g._hint
 		assert_has(line._parts, ["glyph", "zoom_in"])
 		assert_has(line._parts, ["glyph", "zoom_out"])
-		assert_has(g._hint._parts, ["glyph", "open_juno"])
+		assert_has(g._hint._parts, ["glyph", "open_globe"])
 	for code: Key in [KEY_EQUAL, KEY_MINUS]:
 		var before := g._zoom_to
 		for down: bool in [true, false]:
