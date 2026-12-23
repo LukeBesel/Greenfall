@@ -102,7 +102,9 @@ func test_the_base_list_holds_the_builds() -> void:
 	assert_does_not_have(ids, "camera_bot", "Blink stays a surprise")
 	assert_gt(ids.find("locker"), ids.find("lamps"), "after what can be built now")
 	GameState.world["hub_level"] = 2
-	assert_has(_base_ids(), "radio")
+	assert_has(_base_ids(), "camera_bot")
+	assert_does_not_have(_base_ids(), "radio", "the start radio is the CD player here: nothing to buy")
+	assert_does_not_have(HubBuilds.opens(null, 2), "CD Player", "nor announced")
 
 
 ## A save from before the levels: what stands above the base's level stays, and is not sold again.
