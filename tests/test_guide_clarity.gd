@@ -1926,8 +1926,8 @@ func test_recent_heavy_piece_does_not_steer_a_ready_flight_back_to_the_bench() -
 	o.world = w
 	o.revealed = true
 	o.chain = PlanetSteps.objectives([], "ochre")
-	o.step = 2
-	assert_eq(o.current().id, "hub_fly_2")
+	while o.current().id != "hub_fly_2":  # wherever the route has its first flight
+		o.step += 1
 	o.situation = o.situation_hint()
 	assert_eq(o.situation_to, "")
 	assert_eq(o.guide_target(), Vector3(11, 0, 0))
