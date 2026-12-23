@@ -756,7 +756,7 @@ func _process(delta: float) -> void:
 	var rx: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
 	var ry: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)
 	if absf(rx) > 0.2:
-		_yaw -= rx * delta * 1.2
+		_yaw -= rx * delta * 1.2 * Settings.stick_sensitivity * SphereInput.look_signs().x
 	if absf(ry) > 0.2:
 		_dist += ry * delta * 30.0
 	if mode == "system":
@@ -843,6 +843,17 @@ func _draw_reticle() -> void:
 		_reticle.draw_line(Vector2(x, y - 3.0), Vector2(x, y + 3.0), Color(col.r, col.g, col.b, 0.35), 1.0, true)
 
 
+## How far a drag turns the view (radians), read as the walk's look is: in screen pixels, so the same
+## at any interface scale, with the mouse speed and Invert look X. DRAG_TURN at the default speed.
+const DRAG_TURN: float = 0.005
+const DEFAULT_SPEED: float = 0.0035
+
+
+static func drag_turn(mm: InputEventMouseMotion) -> float:
+	var signs: Vector2 = SphereInput.look_signs()
+	return SphereInput.mouse_look(mm, signs.y, signs.x).x * DRAG_TURN * Settings.mouse_sensitivity / DEFAULT_SPEED
+
+
 func _on_view_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton:
 		var mb: InputEventMouseButton = ev
@@ -853,7 +864,7 @@ func _on_view_input(ev: InputEvent) -> void:
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
 			_dist = minf(_dist + 4.0, _dist_range().y)  # [camp]
 	elif ev is InputEventMouseMotion and _drag:
-		_yaw -= (ev as InputEventMouseMotion).relative.x * 0.005
+		_yaw -= drag_turn(ev as InputEventMouseMotion)
 
 
 func _unhandled_input(ev: InputEvent) -> void:
