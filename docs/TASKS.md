@@ -31,7 +31,10 @@
 - Lucas's Mac app is e2ab43ff1 (batches 17 to 19) unless docs/BUILDS.md or the lead says that batch twenty-three went in after its first start.
 - **The loading screen stays as it is** (Lucas, 23 Dec: "I liked how it has been"). `team/screens` changes its bar and words: take `ui/loading_screen.gd` from team/lead when that branch is merged.
 - Ready to test: `team/looks-three` (Verdance: soft shade under street furniture on Low, fuller tubs, no pot on a road that is still being built).
-- Unfinished work of this Mac's helpers, saved as it was, nothing proven: branches `team/wip-*`. `wip-ground` (ground of all planets, horizon line; its `tools/h2_*` files are trials to delete), `wip-hitches` (faster models, robot command view; delete `h7_old_procmesh.gd`), others named by their work.
+- Work of this Mac's helpers, saved when the account ran out. What is proven and what is not stands in each commit's text. Nearly finished, best first:
+  `team/wip-trash-piles` (faded, dusty pieces, nothing hangs in the air), `team/wip-robot-ways` (robots no longer stuck on Rime's snow; measure Anvil and Verdance again),
+  `team/wip-first-arrival` (first minutes on planets 2 to 5), `team/wip-late-verdance` (25% film, Locker sign, ending), `team/wip-base-round-three` (Ochre and Tidewell bases).
+  Half done: `team/wip-fireflies`, `team/wip-ground` (`tools/h2_*` are trials to delete), `team/wip-hitches` (delete `h7_old_procmesh.gd`).
 
 **Exact next step:** finish the play-throughs of batch twenty-three that were still running (the other Planet 1 groups, planet_music, walk_museum) and fix what fails. Then looks-three, then the wip branches one at a time: read, finish, test, look at pictures, merge. After that `team/screens` with the point above, PRs 269 and 274 (first start; one old Mac got slower with them, so time a true first start), then the frame rate at 1080p in the busiest place.
 
