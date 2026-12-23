@@ -113,6 +113,8 @@ func _setup() -> void:
 		StepShots.run_dev(so)
 	if DevHooks.has("walk-jump"):  # [v11jump] dev: Lumi's hop played with real keys (tools/walk_jump.gd)
 		WalkJump.run_dev(so)
+	if DevHooks.has("walk-islet"):  # [bughunt] dev: off the sled over a lake, onto an islet and back (tools/walk_islet.gd)
+		WalkIslet.run_dev(so)
 	if DevHooks.has("walk-screens"):  # dev: screens stacked with real keys and a controller (tools/walk_screens.gd)
 		WalkScreens.run_dev(so)
 	if DevHooks.has("walk-input"):  # dev: input edge cases with real keys, wheel, trackpad (tools/walk_input.gd)
@@ -1023,28 +1025,36 @@ var unstrand_us: int = 0  # cost of the last check (dev probes read it)
 
 
 func _unstrand_on_load() -> void:
+	unstrand()
+
+
+## [bughunt] Also in play (Patch._pocket_watch, after seconds of pushing with no way on): Lumi got
+## off the sled over a lake, waded onto an islet and the sled stayed out over the water, past the
+## shore the lake rule stops him at. True when it moved the sled or him.
+func unstrand() -> bool:
 	var patch: Patch = so.w.get("patch") as Patch
 	if patch == null or sm == null or so.globe.field == null or patch.can_hover_water():
-		return
+		return false
 	if sled != null and (sled.mounted or sled.global_position.distance_to(patch.global_position) < HoverSled.REACH):
-		return
+		return false
 	var t0: int = Time.get_ticks_usec()
 	var n: int = stranded_land(patch.global_position)
 	unstrand_us = Time.get_ticks_usec() - t0
 	if n <= 0:
-		return
+		return false
 	if sled != null and HoverSled.owned_tier() > 0:
 		sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * HoverSled.RIDE_LIFT)
-		print("[unstrand] Lumi loaded on %d cells of land cut off by water: the sled is parked under him (%d us)" % [n, unstrand_us])
+		print("[unstrand] Lumi on %d cells of land cut off by water: the sled is parked under him (%d us)" % [n, unstrand_us])
 	else:
 		var p: SitePrefab = sm.prefab(0)
 		if p == null:
-			return
+			return false
 		var at: Vector3 = (p.global_transform * Transform3D(Basis(), p.anchor_local("rocket_pad").origin + Vector3(7.0, 0, -2.0))).origin
 		patch.place_on_sphere(so.globe.terrain.ground(at.normalized()), patch.forward())
 		so.cam.reset_frame(patch.forward())
 		so.cam.snap()
-		print("[unstrand] Lumi loaded on %d cells of land cut off by water, no sled: back at the start pad (%d us)" % [n, unstrand_us])
+		print("[unstrand] Lumi on %d cells of land cut off by water, no sled: back at the start pad (%d us)" % [n, unstrand_us])
+	return true
 
 
 ## [X001] Cells of the dry land under `at` when it is cut off: closed inside water within
