@@ -134,7 +134,7 @@ func ensure_hex(hid: int) -> void:
 			var sl: int = ids[k]
 			slot_species[sl] = int(sp[k]) - 1
 			slot_stage[sl] = st[k]
-			slot_water[sl] = wa[k] if k < wa.size() else (AUTO_WATER if wa.is_empty() and sp[k] > 0 and AutoGrow.on() else 0.0)
+			slot_water[sl] = wa[k] if k < wa.size() else 0.0
 			slot_progress[sl] = pr[k] if k < pr.size() else 0.0
 			if slot_species[sl] >= 0:
 				_update_inst(sl)
@@ -652,25 +652,6 @@ func _update_inst(s: int) -> void:
 
 # --- Persistence -----------------------------------------------------------------------
 
-## One cell of the save, as a load reads it: [species, stage, water] and, when a plant is part way through
-## its stage, [.., progress]. What a load fills in by itself is left out, or every hex that ever came clean
-## costs 675 characters for good (5.6 MB of a 22 MB save after two and a half hours on Anvil): no progress
-## list when all are at 0 (as in saves from before it), and an empty water list when every plant holds the
-## water of one that never gets thirsty. (An older build reads that as dry, and its first tick waters them.)
-static func encode_cell(raw: PackedByteArray, st: PackedByteArray, wa: PackedByteArray, pr: PackedByteArray) -> Array:
-	var wet: bool = AutoGrow.on() or wa.is_empty()
-	if wet and not wa.is_empty():
-		var each := wa.to_float32_array()
-		for i: int in raw.size():
-			if each[i] != (AUTO_WATER if raw[i] > 0 else 0.0):
-				wet = false
-				break
-	var out := [Marshalls.raw_to_base64(raw), Marshalls.raw_to_base64(st), "" if wet else Marshalls.raw_to_base64(wa)]
-	if pr.count(0) < pr.size():
-		out.append(Marshalls.raw_to_base64(pr))
-	return out
-
-
 ## [orbB] Sparse save: per planted cell, its slots' species / stage / water, and (owner item 110:
 ## a save loads as exactly the world that was saved) how far each plant is into its stage. Saves
 ## from before that have three arrays per cell and load with the stage's progress at 0, as they did.
@@ -699,13 +680,15 @@ func persist_sparse() -> Dictionary:
 		raw.resize(sp.size())
 		for i: int in sp.size():
 			raw[i] = sp[i] + 1
-		var encoded := encode_cell(raw, st, wa, pr)
+		var encoded := [Marshalls.raw_to_base64(raw), Marshalls.raw_to_base64(st),
+			Marshalls.raw_to_base64(wa), Marshalls.raw_to_base64(pr)]
 		_encoded_cells[h] = [sp, st, wa, pr, encoded]
 		out[str(h)] = encoded.duplicate()  # only immutable strings are shared
 	for h: int in _saved_cells:  # planted cells this run never came near: keep them
 		var e: Array = _saved_cells[h]
-		out[str(h)] = encode_cell(e[0], e[1], (e[2] as PackedFloat32Array).to_byte_array(),
-			(e[3] as PackedFloat32Array).to_byte_array() if e.size() > 3 else PackedByteArray())
+		out[str(h)] = [Marshalls.raw_to_base64(e[0]), Marshalls.raw_to_base64(e[1]), Marshalls.raw_to_base64((e[2] as PackedFloat32Array).to_byte_array())]
+		if e.size() > 3:
+			(out[str(h)] as Array).append(Marshalls.raw_to_base64((e[3] as PackedFloat32Array).to_byte_array()))
 	var r: Dictionary = {"cells": out}
 	if _sow_at < _sow_cells.size():
 		# Level dictionaries can load in a different order. Save the

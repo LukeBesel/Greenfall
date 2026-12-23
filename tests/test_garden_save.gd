@@ -212,8 +212,7 @@ func test_each_slot_column_and_raised_bed_remain_independent_on_repeat_saves() -
 	assert_eq(saved.cells["3"], latest.cells["3"])
 	assert_eq(saved.beds, first.beds)
 	assert_eq(saved.cells["1"].slice(0, 3), latest.cells["1"])
-	assert_eq((saved.cells["1"] as Array).size(), 3, "nothing part grown: nothing to write down")
-	assert_eq(loaded.slot_progress.count(0.0), loaded.slot_progress.size())
+	assert_eq(Marshalls.base64_to_raw(saved.cells["1"][3]).to_float32_array()[0], 0.0)
 
 
 func test_saved_slot_order_matches_original_seeded_grid_walk() -> void:
