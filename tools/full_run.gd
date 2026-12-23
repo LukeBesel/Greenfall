@@ -803,12 +803,12 @@ static func _ending() -> void:
 	await _after_film()
 
 
-static func _after_film() -> void:
-	await WalkOpening._wait(func() -> bool: return _find(EndingStats) != null, 400.0)
+## The ending's numbers: they wait for a press. False when the run cannot go on from here.
+static func _numbers() -> bool:
 	var stats := _find(EndingStats) as EndingStats
 	WalkOpening._check(stats != null, "the numbers follow the film")
 	if stats == null:
-		return
+		return false
 	await _real(6.0)
 	var said: PackedStringArray = []
 	for l: Node in stats.find_children("*", "Label", true, false):
@@ -818,8 +818,16 @@ static func _after_film() -> void:
 	if DevHooks.has("full-run-quit-at-numbers"):  # the game is killed here; the next start must go on with the numbers
 		print("%s killed at the numbers, step '%s'" % [TAG, VerdanceEnding.step()])
 		OS.kill(OS.get_process_id())
-		return
+		return false
 	await WalkOpening._key_tap(KEY_ENTER)
+	return true
+
+
+static func _after_film() -> void:
+	await WalkOpening._wait(func() -> bool: return _find(EndingStats) != null or _find(CreditsRoll) != null, 400.0)
+	if _find(EndingStats) != null or _find(CreditsRoll) == null:  # else the save was left at the credits
+		if not await _numbers():
+			return
 	await _until(func() -> bool: return _find(CreditsRoll) != null, 20.0)
 	WalkOpening._check(_find(CreditsRoll) != null, "the credits follow the numbers")
 	if not WalkOpening._fails.is_empty():

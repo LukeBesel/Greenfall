@@ -1876,6 +1876,8 @@ static func _open_bay(site: int = -1) -> void:
 	_check("Bot Bay" in prompt and prompt.begins_with(Settings.glyph("interact") + " "), "Bot Bay: the prompt names it and the interact button (%s)" % prompt)
 	await _tap("interact")
 	await _secs(0.8)
+	if not bay.is_open():
+		print("%s debug Bot Bay: %s did not open it, prompt was '%s', now '%s', %s" % [TAG, Settings.glyph("interact"), prompt, _shown_prompt(), PadOnly.screens(_w)])
 	await _linger("menu")
 
 
@@ -2165,7 +2167,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			# Leave time for every translated line of the Cradle film.
 			await _wait(_input_on, 150.0 if CradleAnswers.playing else 45.0)
 			if not _input_on():
-				_check(false, "walk: controls never returned on the way to %s" % what)
+				_check(false, "walk: controls never returned on the way to %s (%s)" % [what, PadOnly.screens(_w)])
 				if not DevHooks.has("full-run"):  # tools/full_run.gd notes a slip and tries again
 					_tree.quit(1)
 				return

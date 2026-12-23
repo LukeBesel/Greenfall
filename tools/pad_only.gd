@@ -54,9 +54,6 @@ static func start(tree: SceneTree) -> void:
 	_tree = tree
 	device = maxi(0, int(DevHooks.get_f("pad-device", 0.0)))
 	WalkOpening._pad = true
-	DevHooks.args["walk-travel-pad"] = "1"  # the walk to Garden Row (tools/walk_journey.gd) by stick and L3
-	if DevHooks.has("hurry"):
-		DevHooks.args["walk-journey-boost"] = "1"
 	_re = RegEx.new()
 	# "Wheel" is also on finds and at the fairground: the mouse's own only with its verb or side.
 	_re.compile(WalkPad.KEY_WORDS.replace("|Wheel|wheel)", ")") + "|[Ww]heel (?:up|down)|[Ss]croll")
@@ -135,6 +132,22 @@ static func read_screen() -> void:
 			if not _named.has(k):
 				_named[k] = "a keyboard badge for '%s' (%s)" % [g.action, g.get_path()]
 				print("%s NAMES A KEY: %s" % [TAG, _named[k]])
+
+
+## What holds the screen now, for a report: the pause, an open page and every shown layer over the HUD.
+static func screens(w: Node) -> String:
+	var out: PackedStringArray = ["paused" if w.get_tree().paused else "running"]
+	var doc := w.get("doc_view") as DocumentView
+	if doc and doc.is_open:
+		out.append("the page '%s' is open" % doc._title.text)
+	for n: Node in w.get_tree().root.find_children("*", "CanvasLayer", true, false):
+		if "is_open" in n and bool(n.get("is_open")):
+			out.append("%s is open" % n.name)
+	if StoryScene.busy(w):
+		out.append("a story scene plays")
+	var f := w.get_viewport().gui_get_focus_owner()
+	out.append("focus %s" % _name(f))
+	return ", ".join(out)
 
 
 # --- Sending ------------------------------------------------------------------------------------

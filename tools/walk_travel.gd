@@ -2195,7 +2195,7 @@ static func _frames(tree: SceneTree, n: int) -> void:
 
 
 static func _event(action: String) -> InputEvent:
-	var pad: bool = DevHooks.has("walk-travel-pad")  # [controller pass] the joypad events of the same input map
+	var pad: bool = PadOnly.on or DevHooks.has("walk-travel-pad")  # [controller pass] the joypad events of the same input map
 	for ev: InputEvent in InputMap.action_get_events(action):
 		if pad and (ev is InputEventJoypadButton or ev is InputEventJoypadMotion):
 			var e: InputEvent = ev.duplicate()

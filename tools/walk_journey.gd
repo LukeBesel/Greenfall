@@ -168,7 +168,7 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var t0: int = Time.get_ticks_msec()
 	var gt: float = 0.0
 	var walked: float = 0.0
-	var use_boost := DevHooks.has("walk-journey-boost")
+	var use_boost := DevHooks.has("walk-journey-boost") or (PadOnly.on and DevHooks.has("hurry"))
 	var follow_compass := DevHooks.has("walk-journey-compass")
 	var compass_steps := 0
 	var boosted_s := 0.0
@@ -269,7 +269,7 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 			hopping -= dt
 			if hopping <= 0.0:
 				WalkTravel._send("jump", false)
-		elif still > 0.6 and p.can_hop() and _solid_trash_ahead(p, dir):
+		elif still > 0.6 and p.can_hop() and not (PadOnly.on and p.has_use_target()) and _solid_trash_ahead(p, dir):
 			hopping = 0.4
 			hops += 1
 			WalkTravel._send("jump", true)
@@ -283,7 +283,9 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 				# kerb or out of a gap between street props (CI: 494 snags at one spot by StreetProps).
 				same = same + 1 if _flat(p, p.global_position - last_snag).length() < 2.0 else 0
 				last_snag = p.global_position
-				if same >= 1:
+				if PadOnly.on and p.has_use_target():  # A would lift the bale or open the bench instead
+					PadOnly.hops_refused += 1
+				elif same >= 1:
 					print("%s   held at %.0f m left (%d times here): hop, by %s" % [TAG, left, same + 1, _what_near(p)])
 					WalkTravel._send("jump", true)
 					await WalkTravel._frames(tree, 8)
@@ -491,7 +493,7 @@ static func _keys(p: Patch, dir: Vector3) -> void:
 	var fr: Basis = cam.get("frame") if cam and "frame" in cam else p.global_basis
 	var x: float = dir.dot(fr.x)
 	var z: float = dir.dot(fr.z)
-	if DevHooks.has("walk-travel-pad"):
+	if PadOnly.on or DevHooks.has("walk-travel-pad"):
 		_stick(Vector2(x, z).normalized())
 		return
 	var n: float = maxf(absf(x), absf(z))
@@ -524,7 +526,7 @@ static func _hold(action: String, on: bool) -> void:
 
 
 static func _release() -> void:
-	if DevHooks.has("walk-travel-pad"):
+	if PadOnly.on or DevHooks.has("walk-travel-pad"):
 		_stick(Vector2.ZERO)
 	for a: String in ["move_right", "move_left", "move_back", "move_forward", "boost"]:
 		_hold(a, false)
