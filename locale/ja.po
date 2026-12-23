@@ -53,7 +53,7 @@ msgstr "Ochreに着陸する"
 msgid "Needs %s Lv %d"
 msgstr "%s Lv %dが必要"
 
-#: autoload/Economy.gd:282 ui/list_detail.gd:730
+#: autoload/Economy.gd:282 ui/list_detail.gd:735
 msgid "Needs research: %s"
 msgstr "研究が必要：%s"
 
@@ -725,7 +725,7 @@ msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
 #: planet/orbit_layers.gd:319 planet/sites/orbit_sites.gd:501 robots/sphere/command_overlay.gd:292
-#: robots/sphere/command_overlay.gd:373 story/treasures.gd:242 ui/bench_bots.gd:237
+#: robots/sphere/command_overlay.gd:373 story/treasures.gd:257 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "基地 %d"
@@ -1827,6 +1827,166 @@ msgstr "ほら、聞こえる？Lumi、これが湖の音だよ。"
 #: planet/planets/rime/rime_finish.gd:51
 msgid "And look up. The sky came out to listen."
 msgstr "上も見て。空が聞きに来てくれたよ。"
+
+#: planet/planets/rime/fun/ice_blocks.gd:230
+msgid "lean on it again"
+msgstr "もう一度、氷にもたれる"
+
+#: planet/planets/rime/fun/ice_blocks.gd:230
+msgid "lean on the ice"
+msgstr "氷にもたれる"
+
+#: planet/planets/rime/fun/ice_blocks.gd:372
+msgid "All those years in the air, and it still landed on the plate."
+msgstr "何年も宙に浮いていたのに、ちゃんとお皿に着地したね。"
+
+#: planet/planets/rime/fun/ice_blocks.gd:374
+msgid "Somebody here was not a morning person."
+msgstr "ここには、朝が苦手な人がいたみたい。"
+
+#: planet/planets/rime/fun/ice_blocks.gd:376
+msgid "Mostly bills, I expect."
+msgstr "ほとんど請求書だろうね。"
+
+#: planet/planets/rime/fun/ice_blocks.gd:378
+msgid "I think he was better off before we helped."
+msgstr "助ける前のほうが、元気だった気がする。"
+
+#: planet/planets/rime/fun/ice_blocks.gd:380
+msgid "It held longer than most things on Rime."
+msgstr "Rimeのたいていのものより長持ちしたね。"
+
+#: planet/planets/rime/fun/iced_bot.gd:161
+msgid "thaw it out"
+msgstr "溶かしてあげる"
+
+#: planet/planets/rime/fun/iced_bot.gd:408
+msgid "Juno: I thought it was waving."
+msgstr "Juno: 手を振ってるのかと思った。"
+
+#: planet/planets/rime/fun/iced_bot.gd:408
+msgid "Juno: It says it was only resting."
+msgstr "Juno: 休んでただけだって。"
+
+#: planet/planets/rime/fun/iced_bot.gd:409
+msgid "Juno: It asks us not to tell the others."
+msgstr "Juno: みんなには内緒にして、だって。"
+
+#: planet/planets/rime/fun/iced_bot.gd:409
+msgid "Juno: Frozen solid, and still on duty."
+msgstr "Juno: カチカチに凍っても、まだ勤務中。"
+
+#: planet/planets/rime/fun/iced_bot.gd:410
+msgid "Juno: They never look at the weather first."
+msgstr "Juno: みんな、先に天気を見ないんだから。"
+
+#: planet/planets/rime/fun/lights.gd:28
+msgid "Nobody told them to stop. They just did."
+msgstr "止まれなんて誰も言ってない。みんな、自分から止まったんだ。"
+
+#: planet/planets/rime/fun/lights.gd:29
+msgid "I have a word for this somewhere. It'll come to me."
+msgstr "ぴったりの言葉があったはず。そのうち思い出すよ。"
+
+#: planet/planets/rime/fun/lights.gd:30
+msgid "Work can wait a minute. I've checked with work."
+msgstr "仕事は少し待ってくれる。仕事に聞いておいた。"
+
+#: planet/planets/rime/fun/lights.gd:31
+msgid "Nothing to scan. It's only pretty."
+msgstr "調べるものはないよ。ただ、きれいなだけ。"
+
+#: planet/planets/rime/fun/sky_finds.gd:8
+msgid "One item left. It wants exact change."
+msgstr "残りは1つ。おつりは出ないって。"
+
+#: planet/planets/rime/fun/sky_finds.gd:9
+msgid "It's red. There's nobody coming. I'm still going to wait."
+msgstr "赤だ。誰も来ない。それでも待つよ。"
+
+#: planet/planets/rime/fun/sky_finds.gd:10
+msgid "Whoever launched the bath also launched the duck. On purpose."
+msgstr "お風呂を打ち上げた人は、アヒルも打ち上げた。わざとだね。"
+
+#: planet/planets/rime/fun/sky_finds.gd:11
+msgid "A lawn chair. The nearest lawn is on another planet."
+msgstr "庭用の椅子。いちばん近い庭は、別の星にある。"
+
+#: planet/planets/rime/fun/sky_finds.gd:12
+msgid "Forty-one minutes left on it. We should be back by then."
+msgstr "残り41分。それまでには戻れるね。"
+
+#: planet/planets/rime/fun/sky_finds.gd:13
+msgid "He packed a blanket. He knew where he was going."
+msgstr "毛布を持ってきてる。行き先を知っていたんだ。"
+
+#: planet/planets/rime/fun/sky_finds.gd:14
+msgid "It's locked. You can walk around it, though. I checked."
+msgstr "鍵がかかってる。でも横を通れるよ。確かめた。"
+
+#: planet/planets/rime/fun/sky_finds.gd:15
+msgid "They shot a fridge into space. From an ice moon."
+msgstr "冷蔵庫を宇宙に打ち上げたんだ。氷の月から。"
+
+#: planet/planets/rime/fun/sky_finds.gd:16
+msgid "We can do that."
+msgstr "それならできるね。"
+
+#: planet/planets/rime/fun/sky_finds.gd:17
+msgid "One letter inside. \"Please stop sending things up here.\""
+msgstr "手紙が1通。「ここに物を送るのは、もうやめてください。」"
+
+#: planet/planets/rime/fun/sky_finds.gd:18
+msgid "All those years in orbit, and it still pulls to the left."
+msgstr "何年も軌道を回っていたのに、まだ左に曲がっていく。"
+
+#: planet/planets/rime/fun/sky_finds.gd:19
+msgid "It'll be right one day. We're working on it."
+msgstr "いつか本当になるよ。いま頑張ってるところ。"
+
+#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:474
+msgid "FIZZ"
+msgstr "FIZZ"
+
+#: planet/planets/rime/fun/sky_finds.gd:277
+msgid "Keep off the grass"
+msgstr "芝生に入らないでください"
+
+#: planet/planets/rime/fun/sky_ice.gd:35
+msgid "No meteor, Lumi. The first crew shot their trash into orbit. Up was easier."
+msgstr "流れ星ではないよ、Lumi。最初の作業班は、ゴミを軌道に打ち上げた。上のほうが楽だったんだ。"
+
+#: planet/planets/rime/fun/sky_ice.gd:514
+msgid "Crack the ice"
+msgstr "氷を割る"
+
+#: planet/planets/rime/fun/snow_bots.gd:289
+msgid "give it a hat"
+msgstr "帽子をかぶせる"
+
+#: planet/planets/rime/fun/snow_bots.gd:291
+msgid "give it a scarf"
+msgstr "マフラーを巻く"
+
+#: planet/planets/rime/fun/snow_bots.gd:293
+msgid "give it a flag"
+msgstr "旗を持たせる"
+
+#: planet/planets/rime/fun/snow_bots.gd:294
+msgid "give it a button"
+msgstr "ボタンをつける"
+
+#: planet/planets/rime/fun/snow_bots.gd:365
+msgid "Juno: Somebody put me on a stick."
+msgstr "Juno: 誰かがぼくを棒に刺した。"
+
+#: planet/planets/rime/fun/snow_bots.gd:365
+msgid "Juno: That one is you, Lumi. They were generous."
+msgstr "Juno: あれは君だよ、Lumi。ずいぶん気前がいいね。"
+
+#: planet/planets/rime/fun/snow_bots.gd:366
+msgid "Juno: I hope that one is not me."
+msgstr "Juno: あれがぼくじゃないといいな。"
 
 #: planet/planets/rime/jobs/baths.gd:148
 msgid "HOT"
@@ -3355,8 +3515,8 @@ msgstr "しるしの場所に建てよう：%s (%s)"
 msgid "Build a %s at the Bot Bay"
 msgstr "ボットベイで%sを作ろう"
 
-#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:413
-#: ui/extras_panel.gd:440 ui/locker_panel.gd:310
+#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:414
+#: ui/extras_panel.gd:441 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "ボットベイでロボットを作ろう"
 
@@ -3588,75 +3748,75 @@ msgstr "種 +1"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "殻に包まれたままの、古くて乾いた種。ゴミの中には、こんな種も隠れている。"
 
-#: player/patch.gd:566
+#: player/patch.gd:510
 msgid "Lumi is back in the yard."
 msgstr "Lumiは基地に戻った。"
 
-#: player/patch.gd:789
+#: player/patch.gd:733
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumiは泳げない。作業台のホバージェットがあれば湖の上を浮いて進める。"
 
-#: player/patch.gd:1014
+#: player/patch.gd:958
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "まずは種の缶を取ろう：光の柱をたどって温室へ。"
 
-#: player/patch.gd:1015
+#: player/patch.gd:959
 msgid "No seeds yet. Keep cleaning."
 msgstr "まだ種がない。片づけを続けよう。"
 
-#: player/patch.gd:1062 player/patch.gd:1090
+#: player/patch.gd:1006 player/patch.gd:1034
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "種がなくなった。咲いた植物がまた落としてくれる。"
 
-#: player/patch.gd:1069
+#: player/patch.gd:1013
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "まず植えよう：{tool_plant}  で種を持つ"
 
-#: player/patch.gd:1073
+#: player/patch.gd:1017
 msgid "Watering can is empty. Refill at the base."
 msgstr "じょうろが空っぽ。基地で補給しよう。"
 
-#: player/patch.gd:1092
+#: player/patch.gd:1036
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "まずこのヘックスをきれいにしよう。種にはきれいな地面が必要だよ。"
 
-#: player/patch.gd:1094
+#: player/patch.gd:1038
 msgid "Something is growing here already. Try a free spot."
 msgstr "ここにはもう何か育っているよ。空いている場所を探そう。"
 
-#: player/patch.gd:1095
+#: player/patch.gd:1039
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "種は土に植えよう。道路や着陸パッドはだめ。温室の苗床で試してみて。"
 
-#: player/patch.gd:1096
+#: player/patch.gd:1040
 msgid "Seeds need soil, not road or the pad."
 msgstr "種は土に植えよう。道路や着陸パッドはだめ。"
 
-#: player/patch.gd:1467
+#: player/patch.gd:1411
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1529 ui/objective_card.gd:865
+#: player/patch.gd:1473 ui/objective_card.gd:865
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
-#: player/patch.gd:1531
+#: player/patch.gd:1475
 msgid "OVERSTUFFED  %s"
 msgstr "詰め込みすぎ  %s"
 
-#: player/patch.gd:1533
+#: player/patch.gd:1477
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:1537 ui/event_hud.gd:217 ui/event_hud.gd:380
+#: player/patch.gd:1481 ui/event_hud.gd:218 ui/event_hud.gd:381
 msgid "STREAK"
 msgstr "コンボ"
 
-#: player/patch.gd:1538 ui/lens_overlay.gd:72
+#: player/patch.gd:1482 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1774
+#: player/patch.gd:1718
 msgid "Found: %s"
 msgstr "見つけた：%s"
 
@@ -4007,7 +4167,7 @@ msgstr "まだだめ。"
 msgid "Crew shuttle"
 msgstr "クルーシャトル"
 
-#: robots/fabricator/bot_fabricator.gd:582 robots/sphere/crew_talk.gd:123 robots/sphere/sphere_command.gd:797
+#: robots/fabricator/bot_fabricator.gd:582 robots/sphere/crew_talk.gd:124 robots/sphere/sphere_command.gd:797
 #: tools/ui_audit_run.gd:843
 msgid "On my way to work."
 msgstr "仕事に向かっている。"
@@ -4046,7 +4206,7 @@ msgstr "ロボット %d / %d"
 msgid "PAUSED"
 msgstr "一時停止中"
 
-#: robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115 robots/sphere/crew_talk.gd:73
+#: robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115 robots/sphere/crew_talk.gd:74
 #: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:349
 #: ui/bench_bots.gd:436 ui/bench_bots.gd:733 ui/bench_bots.gd:767
 msgid "Full"
@@ -4071,7 +4231,7 @@ msgstr "積立中"
 
 #: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:506
 #: ui/bench_bots.gd:694 ui/bench_bots.gd:735 ui/bench_lists.gd:78
-#: ui/bench_lists.gd:244 ui/holo_frame.gd:299 ui/list_detail.gd:1094
+#: ui/bench_lists.gd:244 ui/holo_frame.gd:299 ui/list_detail.gd:1099
 #: ui/rockets_panel.gd:157 ui/stations_panel.gd:139 ui/tunes_picker.gd:219
 msgid "Next"
 msgstr "次"
@@ -4081,7 +4241,7 @@ msgstr "次"
 msgid "Cleaners"
 msgstr "清掃係"
 
-#: robots/sphere/command_overlay.gd:18 robots/sphere/command_overlay.gd:376 robots/sphere/crew_talk.gd:73
+#: robots/sphere/command_overlay.gd:18 robots/sphere/command_overlay.gd:376 robots/sphere/crew_talk.gd:74
 #: ui/bench_bots.gd:409 ui/bench_bots.gd:780 ui/coin_flight.gd:171
 #: ui/crew_board.gd:11 ui/currency_cluster.gd:354
 msgid "Haulers"
@@ -4187,7 +4347,7 @@ msgstr "- か + をクリックして呼ぶ台数を選ぶ"
 msgid "OTHER BASES"
 msgstr "ほかの基地"
 
-#: robots/sphere/command_overlay.gd:381 robots/sphere/crew_talk.gd:104
+#: robots/sphere/command_overlay.gd:381 robots/sphere/crew_talk.gd:105
 msgid "%d working"
 msgstr "%d台が作業中"
 
@@ -4311,149 +4471,153 @@ msgid "Taking trash off the lake."
 msgstr "湖のゴミを取っている。"
 
 #: robots/sphere/crew_talk.gd:23
+msgid "Looking at the lights."
+msgstr "光を眺めている。"
+
+#: robots/sphere/crew_talk.gd:24
 msgid "No dirty ground left around this base."
 msgstr "この基地のまわりはもうきれい。"
 
-#: robots/sphere/crew_talk.gd:24
+#: robots/sphere/crew_talk.gd:25
 msgid "Use Hover Jets to clean the islands."
 msgstr "ホバージェットで島を掃除しよう。"
 
-#: robots/sphere/crew_talk.gd:25
+#: robots/sphere/crew_talk.gd:26
 msgid "My zone is done. Paint more ground for me."
 msgstr "ゾーンは終わったよ。もっと地面を塗ってほしいな。"
 
-#: robots/sphere/crew_talk.gd:26
+#: robots/sphere/crew_talk.gd:27
 msgid "No bales to carry right now."
 msgstr "いまは運ぶベールがない。"
 
-#: robots/sphere/crew_talk.gd:27
+#: robots/sphere/crew_talk.gd:28
 msgid "No clean ground to plant."
 msgstr "植えられるきれいな地面がない。"
 
-#: robots/sphere/crew_talk.gd:28
+#: robots/sphere/crew_talk.gd:29
 msgid "Out of seeds."
 msgstr "種がなくなった。"
 
-#: robots/sphere/crew_talk.gd:29
+#: robots/sphere/crew_talk.gd:30
 msgid "Nothing to water yet."
 msgstr "まだ水をやる場所がない。"
 
-#: robots/sphere/crew_talk.gd:30
+#: robots/sphere/crew_talk.gd:31
 msgid "No water nearby to fill my tank."
 msgstr "タンクに入れる水が近くにない。"
 
-#: robots/sphere/crew_talk.gd:31
+#: robots/sphere/crew_talk.gd:32
 msgid "No trash on the lakes here."
 msgstr "このあたりの湖にゴミはない。"
 
-#: robots/sphere/crew_talk.gd:32
+#: robots/sphere/crew_talk.gd:33
 msgid "The shore is full. A Haul Bug must clear it."
 msgstr "岸がいっぱい。Haul Bugに運んでもらわないと。"
 
-#: robots/sphere/crew_talk.gd:33
+#: robots/sphere/crew_talk.gd:34
 msgid "I can't find a way there. Trying another spot."
 msgstr "そこへ行く道がない。別の場所をためすよ。"
 
-#: robots/sphere/crew_talk.gd:35
+#: robots/sphere/crew_talk.gd:36
 msgid "Nothing to plant yet. I am helping clean up."
 msgstr "まだ植える場所がない。掃除を手伝うよ。"
 
-#: robots/sphere/crew_talk.gd:35
+#: robots/sphere/crew_talk.gd:36
 msgid "Nothing to water yet. I am helping clean up."
 msgstr "まだ水をやる場所がない。掃除を手伝うよ。"
 
-#: robots/sphere/crew_talk.gd:61
+#: robots/sphere/crew_talk.gd:62
 msgid "%d bale waiting"
 msgid_plural "%d bales waiting"
 msgstr[0] "回収待ちのベール%d個"
 
-#: robots/sphere/crew_talk.gd:75
+#: robots/sphere/crew_talk.gd:76
 msgid "Bales are piling up. One more Haul Bug would help."
 msgstr "ベールがたまっている。Haul Bugがもう1台いると助かる。"
 
-#: robots/sphere/crew_talk.gd:76
+#: robots/sphere/crew_talk.gd:77
 msgid "Bales are piling up. Build a Haul Bug."
 msgstr "ベールがたまっている。Haul Bugを作ろう。"
 
-#: robots/sphere/crew_talk.gd:106
+#: robots/sphere/crew_talk.gd:107
 msgid "%d waiting"
 msgstr "%d台が待機中"
 
-#: robots/sphere/crew_talk.gd:107
+#: robots/sphere/crew_talk.gd:108
 msgid "%d working, %d waiting"
 msgstr "%d台が作業中、%d台が待機中"
 
-#: robots/sphere/crew_talk.gd:113
+#: robots/sphere/crew_talk.gd:114
 msgid "Stuck! Walk up to free me."
 msgstr "動けないよ！近くに来て助けて。"
 
-#: robots/sphere/crew_talk.gd:119
+#: robots/sphere/crew_talk.gd:120
 msgid "Just built. Looking around."
 msgstr "できたばかり。まわりを見ている。"
 
-#: robots/sphere/crew_talk.gd:131
+#: robots/sphere/crew_talk.gd:132
 msgid "Fetching a bale."
 msgstr "ベールを取りに行く。"
 
-#: robots/sphere/crew_talk.gd:132
+#: robots/sphere/crew_talk.gd:133
 msgid "Carrying bales home."
 msgstr "ベールを持ち帰っている。"
 
-#: robots/sphere/crew_talk.gd:139
+#: robots/sphere/crew_talk.gd:140
 msgid "Tipping trash into the baler."
 msgstr "ゴミをベーラーに入れている。"
 
-#: robots/sphere/crew_talk.gd:141
+#: robots/sphere/crew_talk.gd:142
 msgid "Filling my water tank."
 msgstr "水タンクを満たしている。"
 
-#: robots/sphere/crew_talk.gd:145
+#: robots/sphere/crew_talk.gd:146
 msgid "Looking for work."
 msgstr "仕事を探している。"
 
 #. a robot kind and its Mk tier, e.g. "Scoopie (Mk II)".
-#: robots/sphere/crew_talk.gd:153
+#: robots/sphere/crew_talk.gd:154
 msgid "%s (%s)"
 msgstr "%s（%s）"
 
-#: robots/sphere/crew_talk.gd:154
+#: robots/sphere/crew_talk.gd:155
 msgid "%s the %s: %s"
 msgstr "%s（%s）：%s"
 
-#: robots/sphere/crew_talk.gd:190
+#: robots/sphere/crew_talk.gd:191
 msgid "No robots here yet"
 msgstr "ここにはまだロボットがいない"
 
-#: robots/sphere/crew_talk.gd:195
+#: robots/sphere/crew_talk.gd:196
 msgid "%d robot working here"
 msgid_plural "%d robots working here"
 msgstr[0] "ロボット%d台がここで作業中"
 
-#: robots/sphere/crew_talk.gd:204
+#: robots/sphere/crew_talk.gd:205
 msgid "%d bale · no Haul Bug"
 msgid_plural "%d bales · no Haul Bug"
 msgstr[0] "ベール%d個 · Haul Bugなし"
 
-#: robots/sphere/crew_talk.gd:212
+#: robots/sphere/crew_talk.gd:213
 msgid "%s, about %d hexes an hour"
 msgstr "%s、1時間に約%dヘックス"
 
-#: robots/sphere/crew_talk.gd:226
+#: robots/sphere/crew_talk.gd:227
 msgid "%d cleared"
 msgstr "%dヘックス清掃"
 
-#: robots/sphere/crew_talk.gd:241
+#: robots/sphere/crew_talk.gd:242
 msgid "Your robots here cleaned %d hex."
 msgid_plural "Your robots here cleaned %d hexes."
 msgstr[0] "ここのロボットが%dヘックスを片づけた。"
 
 #. %s is an amount of the planet's money with its word ("320 cubes", "320 glass").
-#: robots/sphere/crew_talk.gd:244
+#: robots/sphere/crew_talk.gd:245
 msgid "Your robots here earned %s."
 msgstr "ここのロボットが%sをかせいだ。"
 
 #. %d is a number of hexes; %s an amount of the planet's money with its word ("320 cubes").
-#: robots/sphere/crew_talk.gd:246
+#: robots/sphere/crew_talk.gd:247
 msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "ここのロボットが%dヘックスを片づけ、%sをかせいだ。"
@@ -4587,11 +4751,11 @@ msgstr "E   作業台を開く"
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:1288
+#: scenes/slice_orbit.gd:1297
 msgid "The radio is by the workbench now, out of the way."
 msgstr "ラジオを作業台のそばに移した。もう邪魔にならない。"
 
-#: scenes/slice_orbit.gd:1437 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1446 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"
 
@@ -4793,6 +4957,18 @@ msgstr "Cradle号は軌道上で待機中。まだきみの助けが必要な星
 msgid "The Cradle is holding orbit. All five worlds must be green. Build the Mk V Orbital drive to reach Ochre and Tidewell, then pick one on the map ({open_globe})."
 msgstr "Cradle号は軌道上で待機中。五つの星すべてを緑にしよう。Mk Vオービタルドライブを作ればOchreとTidewellに行ける。行き先はマップ（{open_globe}）で選ぼう。"
 
+#: story/crew_finds.gd:142
+msgid "The crew turned something up."
+msgstr "作業班が何か見つけた。"
+
+#: story/crew_finds.gd:143
+msgid "Look for the orange flag, %s of you."
+msgstr "オレンジの旗が目印。%sの方向。"
+
+#: story/crew_finds.gd:320
+msgid "%d m %s"
+msgstr "%d m、%s"
+
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
 msgstr "セレクト  A1  ·  B4  ·  C7"
@@ -4824,10 +5000,6 @@ msgstr "スイープ・オ・トロン"
 #: story/egg_props.gd:446
 msgid "BISCUIT"
 msgstr "ビスケット"
-
-#: story/egg_props.gd:474
-msgid "FIZZ"
-msgstr "FIZZ"
 
 #: story/egg_props.gd:620
 msgid "(it is not wet)"
@@ -5545,7 +5717,7 @@ msgstr "収納がいっぱい。オレンジ色のマーカーをたどって、
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "収納がいっぱい。ホームへ帰ろう。ゴミ箱は、高く上がる煙の下だよ。"
 
-#: story/objectives.gd:4280 ui/list_detail.gd:1175 ui/objective_card.gd:554
+#: story/objectives.gd:4280 ui/list_detail.gd:1180 ui/objective_card.gd:554
 #: ui/objective_card.gd:958
 msgid "Scoop electronics and metal to find Parts."
 msgstr "電子機器や金属を拾ってパーツを探そう。"
@@ -5646,15 +5818,15 @@ msgstr "スペース  一時停止   ·   Esc  スキップ"
 msgid "Fly to %s for more trash to burn."
 msgstr "%sへ飛んで、燃やせるゴミをもっと集めよう。"
 
-#: story/treasures.gd:336 tools/walk_treasures.gd:182
+#: story/treasures.gd:351 tools/walk_treasures.gd:182
 msgid "E   Pick up the CD"
 msgstr "E   CDを拾う"
 
-#: story/treasures.gd:337
+#: story/treasures.gd:352
 msgid "E   Pick up the %s"
 msgstr "E   %sを拾う"
 
-#: story/treasures.gd:492 systems/collection.gd:53 tools/walk_treasures.gd:111
+#: story/treasures.gd:507 systems/collection.gd:53 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "コレクションに追加：%s。図鑑（{open_juno}）で見られます。"
 
@@ -6041,7 +6213,7 @@ msgid "Unlocks after %d requests"
 msgstr "依頼%d件で解放"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:510 ui/glim_panel.gd:802
-#: ui/holo_frame.gd:145 ui/list_detail.gd:968 ui/locker_tab.gd:17
+#: ui/holo_frame.gd:145 ui/list_detail.gd:973 ui/locker_tab.gd:17
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:912
 msgid "Locked"
 msgstr "ロック中"
@@ -7476,7 +7648,7 @@ msgstr "%sはこっちだよ。[%s]を長押しで加速！"
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "ほかの街にも物資が必要だね。作業台でロケットを強化しよう。"
 
-#: systems/glim/glim_guide.gd:519 ui/list_detail.gd:1017
+#: systems/glim/glim_guide.gd:519 ui/list_detail.gd:1022
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "スコップサイズIIなら一度に最大3個拾えるよ。"
 
@@ -7668,7 +7840,7 @@ msgstr "段階"
 #: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
-#: ui/bench_lists.gd:470 ui/list_detail.gd:1095 ui/objective_card.gd:564
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1100 ui/objective_card.gd:564
 #: ui/objective_card.gd:594 ui/objective_card.gd:600
 msgid "Cost"
 msgstr "コスト"
@@ -7852,8 +8024,8 @@ msgid "%s  BASE"
 msgstr "%s  基地"
 
 #: tools/walk_museum.gd:91 ui/codex_screen.gd:784 ui/codex_screen.gd:839
-#: ui/codex_screen.gd:956 ui/codex_screen.gd:978 ui/treasure_shelf.gd:134
-#: ui/treasure_shelf.gd:250
+#: ui/codex_screen.gd:956 ui/codex_screen.gd:978 ui/treasure_shelf.gd:143
+#: ui/treasure_shelf.gd:272
 msgid "Not found yet"
 msgstr "まだ見つかっていない"
 
@@ -8010,7 +8182,7 @@ msgid "Take  (%d picks)"
 msgstr "受け取る  （あと%d回）"
 
 #: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:466
-#: ui/list_detail.gd:1082 ui/upgrade_card.gd:83
+#: ui/list_detail.gd:1087 ui/upgrade_card.gd:83
 msgid "Buy"
 msgstr "買う"
 
@@ -8150,8 +8322,8 @@ msgstr "引き継いだレベル"
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
 #: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
-#: ui/bench_lists.gd:398 ui/hotbar.gd:408 ui/list_detail.gd:961
-#: ui/list_detail.gd:1092
+#: ui/bench_lists.gd:398 ui/hotbar.gd:408 ui/list_detail.gd:966
+#: ui/list_detail.gd:1097
 msgid "Level"
 msgstr "レベル"
 
@@ -8182,7 +8354,7 @@ msgid "Off"
 msgstr "オフ"
 
 #: ui/bench_bots.gd:724 ui/bench_lists.gd:77 ui/bench_lists.gd:243
-#: ui/crew_board.gd:63 ui/list_detail.gd:1093 ui/list_detail.gd:1118
+#: ui/crew_board.gd:63 ui/list_detail.gd:1098 ui/list_detail.gd:1123
 msgid "Now"
 msgstr "現在"
 
@@ -9044,27 +9216,27 @@ msgstr "集めた曲"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet}の{pct}%がきれいになった。ロボットたちは作業を続ける。"
 
-#: ui/event_hud.gd:334
+#: ui/event_hud.gd:335
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "依頼達成  ·  作業台で受け取ろう"
 
-#: ui/event_hud.gd:334
+#: ui/event_hud.gd:335
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "依頼%d件達成  ·  作業台で受け取ろう"
 
-#: ui/event_hud.gd:351
+#: ui/event_hud.gd:352
 msgid "Rain  ·  %s× growth"
 msgstr "雨  ·  成長速度%s倍"
 
-#: ui/event_hud.gd:351
+#: ui/event_hud.gd:352
 msgid "Every plant is drinking"
 msgstr "すべての植物が水を飲んでいる"
 
-#: ui/event_hud.gd:380
+#: ui/event_hud.gd:381
 msgid "BALE"
 msgstr "ベール"
 
-#: ui/event_hud.gd:380
+#: ui/event_hud.gd:381
 msgid "NEXT"
 msgstr "次"
 
@@ -9196,7 +9368,7 @@ msgstr "フォトモード"
 msgid "PHOTO MODE"
 msgstr "フォトモード"
 
-#: ui/extras_panel.gd:341 ui/extras_panel.gd:525
+#: ui/extras_panel.gd:341 ui/extras_panel.gd:526
 msgid "No picture yet"
 msgstr "まだ写真がない"
 
@@ -9212,51 +9384,51 @@ msgstr "ビフォー"
 msgid "This picture is missing. You can still take your own in photo mode."
 msgstr "この写真は見つかりません。フォトモードで自分の写真を撮ることはできます。"
 
-#: ui/extras_panel.gd:378
+#: ui/extras_panel.gd:379
 msgid "not yet"
 msgstr "まだ"
 
-#: ui/extras_panel.gd:390
+#: ui/extras_panel.gd:391
 msgid "The \"after\" picture comes when the land round the base is half clean."
 msgstr "基地のまわりの土地が半分きれいになると「アフター」写真が撮れる。"
 
-#: ui/extras_panel.gd:407
+#: ui/extras_panel.gd:408
 msgid "RETIRE A ROBOT"
 msgstr "ロボットを引退させる"
 
-#: ui/extras_panel.gd:409 ui/extras_panel.gd:437
+#: ui/extras_panel.gd:410 ui/extras_panel.gd:438
 msgid "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."
 msgstr "引退させるとパーツが少し戻る。ロボットは名前も性格もそのままに、苗床で暮らす。"
 
-#: ui/extras_panel.gd:412 ui/extras_panel.gd:440
+#: ui/extras_panel.gd:413 ui/extras_panel.gd:441
 msgid "No robots at this base."
 msgstr "この基地にロボットはいない。"
 
-#: ui/extras_panel.gd:432
+#: ui/extras_panel.gd:433
 msgid "The garden is waiting for its first caretaker"
 msgstr "ガーデンは最初の世話係を待っている"
 
-#: ui/extras_panel.gd:436
+#: ui/extras_panel.gd:437
 msgid "Old or Mk I-II robots can retire here and look after the nursery garden."
 msgstr "古いロボットやMk I-IIのロボットはここで引退して、苗床ガーデンの世話をしてくれる。"
 
-#: ui/extras_panel.gd:438
+#: ui/extras_panel.gd:439
 msgid "Each caretaker makes plants grow %d%% faster, up to %d%%."
 msgstr "世話係1体につき植物の成長が%d%%速くなる（最大%d%%）。"
 
-#: ui/extras_panel.gd:452
+#: ui/extras_panel.gd:453
 msgid "CARETAKERS  ·  %d"
 msgstr "世話係  ·  %d"
 
-#: ui/extras_panel.gd:453
+#: ui/extras_panel.gd:454
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "ガーデンボーナス：植物の成長が%d%%速い（最大%d%%）。"
 
-#: ui/extras_panel.gd:472
+#: ui/extras_panel.gd:473
 msgid "Press again to retire (+%d Parts)"
 msgstr "もう一度押すと引退（パーツ +%d）"
 
-#: ui/extras_panel.gd:472
+#: ui/extras_panel.gd:473
 msgid "Retire  (+%d Parts)"
 msgstr "引退  （パーツ +%d）"
 
@@ -10054,31 +10226,31 @@ msgstr "まだ何もない。プレイを続けよう。"
 msgid "FREE"
 msgstr "無料"
 
-#: ui/list_detail.gd:1012 ui/list_detail.gd:1059
+#: ui/list_detail.gd:1017 ui/list_detail.gd:1064
 msgid "To unlock: %s"
 msgstr "解放するには：%s"
 
-#: ui/list_detail.gd:1012 ui/list_detail.gd:1059
+#: ui/list_detail.gd:1017 ui/list_detail.gd:1064
 msgid "Locked. Keep playing to unlock it."
 msgstr "ロック中。プレイを続けると解放されるよ。"
 
-#: ui/list_detail.gd:1020
+#: ui/list_detail.gd:1025
 msgid "REQUIRES   %s"
 msgstr "必要条件   %s"
 
-#: ui/list_detail.gd:1031 ui/list_detail.gd:1034
+#: ui/list_detail.gd:1036 ui/list_detail.gd:1039
 msgid "You can buy this now."
 msgstr "いま買えるよ。"
 
-#: ui/list_detail.gd:1134
+#: ui/list_detail.gd:1139
 msgid "After buying"
 msgstr "購入後"
 
-#: ui/list_detail.gd:1175
+#: ui/list_detail.gd:1180
 msgid "Pick up trash to earn more."
 msgstr "ゴミを拾ってもっと稼ごう。"
 
-#: ui/list_detail.gd:1178
+#: ui/list_detail.gd:1183
 msgid "You still need %s. %s"
 msgstr "あと%sが必要だよ。%s"
 
@@ -11827,7 +11999,7 @@ msgstr "%sの持ち物"
 msgid "TREASURES"
 msgstr "宝物"
 
-#: ui/treasure_shelf.gd:106 ui/treasure_shelf.gd:116
+#: ui/treasure_shelf.gd:106 ui/treasure_shelf.gd:116 ui/treasure_shelf.gd:125
 msgid "%d of %d found"
 msgstr "%d / %d 見つけた"
 
@@ -11835,19 +12007,23 @@ msgstr "%d / %d 見つけた"
 msgid "Left behind by others"
 msgstr "ほかの人たちの忘れもの"
 
-#: ui/treasure_shelf.gd:130
+#: ui/treasure_shelf.gd:122
+msgid "Turned up by the crew"
+msgstr "作業班が見つけたもの"
+
+#: ui/treasure_shelf.gd:139
 msgid "Nothing to show yet."
 msgstr "まだ何もない。"
 
-#: ui/treasure_shelf.gd:139
+#: ui/treasure_shelf.gd:149
 msgid "Found in %s"
 msgstr "%sで見つけた"
 
-#: ui/treasure_shelf.gd:158
+#: ui/treasure_shelf.gd:168
 msgid "Read the letter"
 msgstr "手紙を読む"
 
-#: ui/treasure_shelf.gd:211
+#: ui/treasure_shelf.gd:233
 msgid "%s, base %d"
 msgstr "%s、基地%d"
 
@@ -16589,7 +16765,7 @@ msgstr "種のペンダント"
 msgid "A locket with a seed where the photo should be. It's a tomato. Somebody must have been very fond of it."
 msgstr "写真の場所に種が入ったロケットペンダント。トマトの種だ。よほど好きだったにちがいない。"
 
-#: data/events.json:trinkets[snow_globe].name data/songs.json:songs[snow_globe].title
+#: data/events.json:trinkets[snow_globe].name data/songs.json:songs[snow_globe].title data/planets/rime/finds.json:finds[ri_snow_globe].name
 msgid "Snow Globe"
 msgstr "スノードーム"
 
@@ -17100,18 +17276,6 @@ msgstr "スコップの音が、ここまで聞こえるよ。"
 #: data/events.json:wren
 msgid "That was fast."
 msgstr "早かったね。"
-
-#: data/events.json:wren
-msgid "One old work order done. Thank you."
-msgstr "古い作業指示がひとつ片づいた。ありがとう。"
-
-#: data/events.json:wren
-msgid "That one was on the list a long time."
-msgstr "それは、ずいぶん長くリストに残っていたんだ。"
-
-#: data/events.json:wren
-msgid "Another one off the board."
-msgstr "ボードの依頼が、またひとつ減ったね。"
 
 #: data/fabricator.json:verdance.desc
 msgid "Builds robots by itself. Start and upgrade it in Bot Bay → Fabricator. It uses only spare funds."
@@ -19589,6 +19753,18 @@ msgstr "みなとヤード"
 #: data/planet_words.json:rime
 msgid "Thaw Yard"
 msgstr "雪どけヤード"
+
+#: data/planet_words.json:rime
+msgid "The ice is clear here, Lumi. I can see all the way down."
+msgstr "ここの氷は澄んでいるね、Lumi。底まで見える。"
+
+#: data/planet_words.json:rime
+msgid "The lakes have open water too, Lumi. I found plans for a Skimmer. It nets what floats."
+msgstr "湖にも凍っていない水があるよ、Lumi。Skimmerの設計図を見つけた。浮いているものを網ですくうんだ。"
+
+#: data/planet_words.json:rime
+msgid "First Thawed Ground"
+msgstr "はじめての雪どけ"
 
 #: data/planet_words.json:anvil
 msgid "Forge Yard"
@@ -30711,6 +30887,186 @@ msgstr "夕暮れに、トラックは一台また一台とOchreを去ってい�
 msgid "He kept his lights on for them. Of course he did."
 msgstr "彼はみんなのために、ライトをつけたままにしていたんだ。そうだよね、彼なら。"
 
+#: data/planets/rime/base_lines.json:1.bin
+msgid "Everything's wet here. The trash bin first, before we slip."
+msgstr "ここはびしょびしょだね。滑る前に、まずゴミ箱。"
+
+#: data/planets/rime/base_lines.json:1.clear
+msgid "Clear the hexes round the Spring Tank. Mind the puddles."
+msgstr "温泉タンクの周りのヘックスを片づけよう。水たまりに気をつけて。"
+
+#: data/planets/rime/base_lines.json:1.wake
+msgid "The Spring Tank gurgles already. Come and wake it!"
+msgstr "温泉タンクがもうゴボゴボいってる。起こしに行こう！"
+
+#: data/planets/rime/base_lines.json:2.bin
+msgid "The sledges are still loaded. We'll need a trash bin."
+msgstr "そりが荷物を積んだままだ。ゴミ箱がいるね。"
+
+#: data/planets/rime/base_lines.json:2.clear
+msgid "Clear the hexes round the Drill Derrick. It wants room to swing."
+msgstr "掘削やぐらの周りのヘックスを片づけよう。回る場所がほしいんだって。"
+
+#: data/planets/rime/base_lines.json:2.wake
+msgid "The Drill Derrick can lift again. Do you want to wake it?"
+msgstr "掘削やぐらがまた持ち上げられるよ。起こしてみる？"
+
+#: data/planets/rime/base_lines.json:3.bin
+msgid "Fishing huts! Let's put the trash bin down, off the ice."
+msgstr "釣り小屋だ！ゴミ箱は氷の外に置こう。"
+
+#: data/planets/rime/base_lines.json:3.clear
+msgid "Clear the hexes round the Lantern Tower. It wants to be seen."
+msgstr "ランタン塔の周りのヘックスを片づけよう。見てほしいんだって。"
+
+#: data/planets/rime/base_lines.json:3.wake
+msgid "Let's light the Lantern Tower. Somebody always did."
+msgstr "ランタン塔に灯りをともそう。いつも誰かがそうしていたんだ。"
+
+#: data/planets/rime/base_lines.json:4.bin
+msgid "All the pipes end here. So does our trash. Bin first!"
+msgstr "配管はみんなここで終わり。ゴミもここまで。まずゴミ箱！"
+
+#: data/planets/rime/base_lines.json:4.clear
+msgid "Clear the hexes round the Melt Stack. It's going to get warm."
+msgstr "融氷炉の煙突の周りのヘックスを片づけよう。暖かくなるよ。"
+
+#: data/planets/rime/base_lines.json:4.wake
+msgid "The Melt Stack is ready. I'm not cold, I just like warm."
+msgstr "融氷炉の煙突は準備できたよ。寒くはないけど、暖かいのが好きなんだ。"
+
+#: data/planets/rime/base_lines.json:5.bin
+msgid "It's a very deep hole. Let's build the trash bin away from it."
+msgstr "とても深い穴だね。ゴミ箱は離れたところに建てよう。"
+
+#: data/planets/rime/base_lines.json:5.clear
+msgid "Clear the hexes round the Headframe. Nothing goes down the hole, please."
+msgstr "巻き上げやぐらの周りのヘックスを片づけよう。穴には何も落とさないでね。"
+
+#: data/planets/rime/base_lines.json:5.wake
+msgid "The Headframe is ready to wake. I'll stay up here."
+msgstr "巻き上げやぐらを起こせるよ。ぼくは上で待ってる。"
+
+#: data/planets/rime/base_lines.json:6.bin
+msgid "Glass everywhere, and most of it whole! The trash bin first."
+msgstr "ガラスだらけ、しかもほとんど割れてない！まずゴミ箱だね。"
+
+#: data/planets/rime/base_lines.json:6.clear
+msgid "Clear the hexes round the Ridge Tank. The domes want their water."
+msgstr "尾根のタンクの周りのヘックスを片づけよう。温室が水を待ってる。"
+
+#: data/planets/rime/base_lines.json:6.wake
+msgid "The Ridge Tank can fill the domes again. Shall we?"
+msgstr "尾根のタンクで、また温室に水を送れるよ。やろうか？"
+
+#: data/planets/rime/base_lines.json:7.bin
+msgid "So many snowcats, and no bin. Let's fix that."
+msgstr "雪上車はこんなにあるのに、ゴミ箱がない。なんとかしよう。"
+
+#: data/planets/rime/base_lines.json:7.clear
+msgid "Clear the hexes round the Last Snowcat. It would like to see out."
+msgstr "最後の雪上車の周りのヘックスを片づけよう。外が見たいんだって。"
+
+#: data/planets/rime/base_lines.json:7.wake
+msgid "The Last Snowcat has waited long enough. Wake it!"
+msgstr "最後の雪上車は、もう十分待ったよ。起こしてあげて！"
+
+#: data/planets/rime/base_lines.json:8.bin
+msgid "I can hear every other base from up here. Bin first, then we listen."
+msgstr "ここからは、ほかの拠点の声が全部聞こえる。まずゴミ箱、それから聞こう。"
+
+#: data/planets/rime/base_lines.json:8.clear
+msgid "Clear the hexes round the Relay Mast. I want to hear more."
+msgstr "中継マストの周りのヘックスを片づけよう。もっと聞きたいな。"
+
+#: data/planets/rime/base_lines.json:8.wake
+msgid "The Relay Mast is ready. Say something nice when it wakes."
+msgstr "中継マストは準備できたよ。起きたら、やさしい言葉をかけてね。"
+
+#: data/planets/rime/base_lines.json:9.bin
+msgid "It's colder inside the Cold Store than out here. Trash bin first."
+msgstr "冷蔵倉庫の中は、外より寒いよ。まずゴミ箱。"
+
+#: data/planets/rime/base_lines.json:9.clear
+msgid "Clear the hexes round the Store Stack. Somebody labelled everything."
+msgstr "倉庫の煙突の周りのヘックスを片づけよう。何にでもラベルが貼ってあるね。"
+
+#: data/planets/rime/base_lines.json:9.wake
+msgid "The Store Stack is ready. It keeps things cold. On this moon."
+msgstr "倉庫の煙突は準備できたよ。ものを冷やすためのもの。この月で。"
+
+#: data/planets/rime/base_lines.json:10.bin
+msgid "The menu says soup. Let's start with the trash bin."
+msgstr "メニューはスープだって。まずはゴミ箱から。"
+
+#: data/planets/rime/base_lines.json:10.clear
+msgid "Clear the hexes round the Hall Tank. People ate here, so it's a mess."
+msgstr "食堂のタンクの周りのヘックスを片づけよう。みんなが食べた場所だから、散らかってるね。"
+
+#: data/planets/rime/base_lines.json:10.wake
+msgid "Hot water for the kitchen! Let's wake the Hall Tank."
+msgstr "台所にお湯を！食堂のタンクを起こそう。"
+
+#: data/planets/rime/base_lines.json:11.bin
+msgid "Halfway to somewhere. Good place for a trash bin."
+msgstr "どこかへ行く途中の、ちょうど真ん中。ゴミ箱にいい場所だね。"
+
+#: data/planets/rime/base_lines.json:11.clear
+msgid "Clear the hexes round the Road Snowcat. It's parked very neatly."
+msgstr "街道の雪上車の周りのヘックスを片づけよう。きちんと停めてあるね。"
+
+#: data/planets/rime/base_lines.json:11.wake
+msgid "The Road Snowcat is ready. It knows the way better than I do."
+msgstr "街道の雪上車は準備できたよ。道はぼくより詳しいんだ。"
+
+#: data/planets/rime/base_lines.json:12.bin
+msgid "Another shaft. They really liked holes. Trash bin first."
+msgstr "また縦穴だ。穴がほんとに好きだったんだね。まずゴミ箱。"
+
+#: data/planets/rime/base_lines.json:12.clear
+msgid "Clear the hexes round the North Headframe. The wall has chalk on it."
+msgstr "北の巻き上げやぐらの周りのヘックスを片づけよう。壁にチョークの跡があるよ。"
+
+#: data/planets/rime/base_lines.json:12.wake
+msgid "The North Headframe is ready. That's the last of the holes, I hope."
+msgstr "北の巻き上げやぐらは準備できたよ。穴はこれで最後だといいな。"
+
+#: data/planets/rime/base_lines.json:13.bin
+msgid "A ferry, stuck in the ice. We'll do the trash bin, then the rest."
+msgstr "渡し船が氷に閉じこめられてる。まずゴミ箱、それから残りだね。"
+
+#: data/planets/rime/base_lines.json:13.clear
+msgid "Clear the hexes round the Ferry Lantern. The ferry will want to see it."
+msgstr "渡し場のランタンの周りのヘックスを片づけよう。船から見えるようにね。"
+
+#: data/planets/rime/base_lines.json:13.wake
+msgid "Let's light the Ferry Lantern. The ferry's only a little late."
+msgstr "渡し場のランタンをともそう。船はちょっと遅れてるだけだよ。"
+
+#: data/planets/rime/base_lines.json:14.bin
+msgid "I can tell you today's weather: cold. Trash bin first."
+msgstr "今日の天気ならわかるよ。寒い。まずゴミ箱。"
+
+#: data/planets/rime/base_lines.json:14.clear
+msgid "Clear the hexes round the Weather Mast. The wind helps a bit."
+msgstr "気象観測マストの周りのヘックスを片づけよう。風も少し手伝ってくれるよ。"
+
+#: data/planets/rime/base_lines.json:14.wake
+msgid "The Weather Mast is ready. I think it will say cold."
+msgstr "気象観測マストは準備できたよ。たぶん「寒い」って言うね。"
+
+#: data/planets/rime/base_lines.json:15.bin
+msgid "The pipe turns left here. We don't. Trash bin first."
+msgstr "配管はここで左に曲がる。ぼくたちは曲がらない。まずゴミ箱。"
+
+#: data/planets/rime/base_lines.json:15.clear
+msgid "Clear the hexes round the Pipe Derrick. Don't trip on the bend."
+msgstr "配管やぐらの周りのヘックスを片づけよう。曲がり角でつまずかないでね。"
+
+#: data/planets/rime/base_lines.json:15.wake
+msgid "The Pipe Derrick is ready to wake. Straight ahead, then stop."
+msgstr "配管やぐらを起こせるよ。まっすぐ行って、止まって。"
+
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
 msgstr "凍てついたキャンプ"
@@ -30854,6 +31210,278 @@ msgstr "この月の通達には、どれも同じ印が押してある。誰の
 #: data/planets/rime/chapters.json:chapters[rime_office].done
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr "Rimeは暖まりはじめ、Anvilへの道が開いた。"
+
+#: data/planets/rime/finds.json:set.title
+msgid "To the hut, and whoever finds it"
+msgstr "小屋と、見つけてくれた人へ"
+
+#: data/planets/rime/finds.json:set.body
+msgid ""
+"Hello, hut. This comes from the shuttle.\n"
+"\n"
+"We shared you for ten years, twelve hours each, and never once met awake. Then the last ship came a day before the party, and we all sat on one bench. Everybody forgot the presents.\n"
+"\n"
+"Nobody slept. We sang the song with both verses. It turns out we were friends already.\n"
+"\n"
+"Keep what you like, and please water the cactus. Only once. We checked.\n"
+"\n"
+"The day shift and the night shift\n"
+"\n"
+"P.S. The spoon is ours.\n"
+"P.P.S. It is not."
+msgstr ""
+"小屋へ。シャトルの中から書いています。\n"
+"\n"
+"私たちは10年間、12時間ずつあなたを分けあって使い、起きている相手には一度も会いませんでした。ところがパーティーの前の日に最後の船が来て、みんなで1つのベンチに座ったのです。プレゼントは全員が忘れてきました。\n"
+"\n"
+"誰も眠りませんでした。あの歌を1番も2番も歌いました。私たちは、とっくに友だちだったようです。\n"
+"\n"
+"気に入ったものは持っていてください。それから、サボテンに水をお願いします。1回だけ。確認しました。\n"
+"\n"
+"日勤と夜勤より\n"
+"\n"
+"追伸 スプーンは私たちのです。\n"
+"追追伸 ちがいます。"
+
+#: data/planets/rime/finds.json:set.done
+msgid "Both shifts' things are safe now, all on one shelf."
+msgstr "日勤と夜勤のものは、みんな1つの棚に無事そろった。"
+
+#: data/planets/rime/finds.json:finds[ri_iced_spoon].name
+msgid "Frozen Spoon"
+msgstr "凍ったスプーン"
+
+#: data/planets/rime/finds.json:finds[ri_iced_spoon].note
+msgid "Two shifts shared one hut and never met. The night shift began it, with the day shift's best spoon."
+msgstr "日勤と夜勤は同じ小屋を使い、一度も会わなかった。始めたのは夜勤。日勤のいちばんいいスプーンで。"
+
+#: data/planets/rime/finds.json:finds[ri_iced_spoon].hint
+msgid "Something shiny in a lump of ice. The crew wants a second opinion."
+msgstr "氷のかたまりの中に光るもの。作業班が意見を聞きたいって。"
+
+#: data/planets/rime/finds.json:finds[ri_nailed_boot].name
+msgid "Left Boot"
+msgstr "左の長靴"
+
+#: data/planets/rime/finds.json:finds[ri_nailed_boot].note
+msgid "The day shift's answer. The label points left, in case the night shift wasn't sure which one it was."
+msgstr "日勤の返事。どっちの足か夜勤が迷わないように、札が左を指している。"
+
+#: data/planets/rime/finds.json:finds[ri_nailed_boot].hint
+msgid "One boot. It isn't going anywhere, the crew says."
+msgstr "長靴が片方。どこにも行きそうにない、と作業班。"
+
+#: data/planets/rime/finds.json:finds[ri_complaint_form].name
+msgid "Complaint Form"
+msgstr "苦情届"
+
+#: data/planets/rime/finds.json:finds[ri_complaint_form].note
+msgid "The night shift reports one boot, nailed down. Turned down by the day shift. Reason given: good nails."
+msgstr "夜勤より、長靴がくぎで打ちつけられた件。日勤が却下。理由は「いいくぎだから」。"
+
+#: data/planets/rime/finds.json:finds[ri_complaint_form].hint
+msgid "Paperwork. Somebody was very upset, and very neat about it."
+msgstr "書類だ。とても怒っていて、とても字がきれいな人のもの。"
+
+#: data/planets/rime/finds.json:finds[ri_locked_kettle].name
+msgid "Locked Kettle"
+msgstr "鎖つきのやかん"
+
+#: data/planets/rime/finds.json:finds[ri_locked_kettle].note
+msgid "The night shift locked up the kettle at six in the morning. The key was in the tea. Nobody could make tea."
+msgstr "朝6時、夜勤がやかんに鍵をかけた。鍵はお茶の葉の中。誰もお茶をいれられなかった。"
+
+#: data/planets/rime/finds.json:finds[ri_locked_kettle].hint
+msgid "A kettle, with more chain on it than it needs."
+msgstr "やかん。鎖が多すぎる気がする。"
+
+#: data/planets/rime/finds.json:finds[ri_short_chair].name
+msgid "Short Chair"
+msgstr "低くなった椅子"
+
+#: data/planets/rime/finds.json:finds[ri_short_chair].note
+msgid "It wobbled, so every shift sawed a bit off one leg. It used to be a tall chair. It still wobbles."
+msgstr "ぐらつくので、交代のたびに脚を少し切った。もとは高い椅子だった。まだぐらつく。"
+
+#: data/planets/rime/finds.json:finds[ri_short_chair].hint
+msgid "It's furniture. The crew can't agree on how much of it."
+msgstr "家具だ。どれくらい家具なのかで、作業班の意見が割れている。"
+
+#: data/planets/rime/finds.json:finds[ri_muffled_bell].name
+msgid "Quiet Bell"
+msgstr "静かなベル"
+
+#: data/planets/rime/finds.json:finds[ri_muffled_bell].note
+msgid "The wake-up bell, with a sock in it. The day shift slept until noon and called it a very good morning."
+msgstr "靴下が詰まった起床ベル。日勤は昼まで眠り、とてもいい朝だったと言った。"
+
+#: data/planets/rime/finds.json:finds[ri_muffled_bell].hint
+msgid "The crew rang it. Nothing happened. They're still puzzled."
+msgstr "作業班が鳴らしてみた。何も起きなかった。まだ首をかしげている。"
+
+#: data/planets/rime/finds.json:finds[ri_line_tape].name
+msgid "Roll of Tape"
+msgstr "テープ"
+
+#: data/planets/rime/finds.json:finds[ri_line_tape].note
+msgid "The day shift taped a line down the middle of the hut. The stove turned out to be on the other side."
+msgstr "日勤が小屋の真ん中にテープで線を引いた。ストーブは向こう側だった。"
+
+#: data/planets/rime/finds.json:finds[ri_line_tape].hint
+msgid "Something round and stripy. One end of it got away."
+msgstr "丸くてしましまのもの。片方の端が逃げている。"
+
+#: data/planets/rime/finds.json:finds[ri_warm_trophy].name
+msgid "Warmest Hands Cup"
+msgstr "あったかい手の優勝杯"
+
+#: data/planets/rime/finds.json:finds[ri_warm_trophy].note
+msgid "Tomas held the thermometer. The night shift won by half a degree and polished the cup for a week."
+msgstr "温度計を持ったのはTomas。夜勤が0.5度差で勝ち、1週間カップを磨いていた。"
+
+#: data/planets/rime/finds.json:finds[ri_warm_trophy].hint
+msgid "A prize of some kind. The crew is standing up straight beside it."
+msgstr "何かの賞らしい。作業班が横で背筋をのばしている。"
+
+#: data/planets/rime/finds.json:finds[ri_soup_tin].name
+msgid "Soup Tin"
+msgstr "スープの缶"
+
+#: data/planets/rime/finds.json:finds[ri_soup_tin].note
+msgid "The day shift found out how the night shift got such warm hands. They kept the tin. They also kept the cup."
+msgstr "夜勤の手があんなに温かかったわけを、日勤が突き止めた。缶は没収。カップも没収。"
+
+#: data/planets/rime/finds.json:finds[ri_soup_tin].hint
+msgid "A tin with a tag on it. The crew thinks it's evidence."
+msgstr "札のついた缶。作業班は証拠品だと思っている。"
+
+#: data/planets/rime/finds.json:finds[ri_slate_game].name
+msgid "Noughts and Crosses"
+msgstr "まるばつゲーム"
+
+#: data/planets/rime/finds.json:finds[ri_slate_game].note
+msgid "One move a shift, chalked up on the way to bed. This game took five days. Nobody won, so they played again."
+msgstr "寝る前に、チョークで1手ずつ。この勝負は5日かかった。引き分けだったので、もう1回。"
+
+#: data/planets/rime/finds.json:finds[ri_slate_game].hint
+msgid "A game, left out. It looks like nobody is winning."
+msgstr "置きっぱなしのゲーム。誰も勝っていないみたい。"
+
+#: data/planets/rime/finds.json:finds[ri_hat_cactus].name
+msgid "Cactus with Hat"
+msgstr "帽子のサボテン"
+
+#: data/planets/rime/finds.json:finds[ri_hat_cactus].note
+msgid "Each shift watered it in secret, sure that the other one forgot. The hat was there one cold morning."
+msgstr "相手は忘れているはずと、どちらもこっそり水をやっていた。帽子は、ある寒い朝にのっていた。"
+
+#: data/planets/rime/finds.json:finds[ri_hat_cactus].hint
+msgid "It's green, and it's dressed for the weather."
+msgstr "緑色で、天気に合った格好をしている。"
+
+#: data/planets/rime/finds.json:finds[ri_snow_globe].note
+msgid "Both shifts paid half. It came all the way by ship to show them what snow looks like."
+msgstr "代金は半分ずつ。雪がどんなものか見せるために、はるばる船で運ばれてきた。"
+
+#: data/planets/rime/finds.json:finds[ri_snow_globe].hint
+msgid "Glass, and not broken. The crew carried it with four hands."
+msgstr "ガラスなのに割れていない。作業班が4本の手で運んできた。"
+
+#: data/planets/rime/finds.json:finds[ri_shared_mug].name
+msgid "Mug for Two"
+msgstr "ふたりのマグカップ"
+
+#: data/planets/rime/finds.json:finds[ri_shared_mug].note
+msgid "There was one good mug. The night shift gave it a second handle, so now each shift has its own."
+msgstr "いいマグカップは1つだけ。夜勤が取っ手をもう1つ付けたので、いまは1つずつある。"
+
+#: data/planets/rime/finds.json:finds[ri_shared_mug].hint
+msgid "A mug. The crew counted the handles twice."
+msgstr "マグカップ。作業班は取っ手を2回数えた。"
+
+#: data/planets/rime/finds.json:finds[ri_hot_bottle].name
+msgid "Hot-Water Bottle"
+msgstr "湯たんぽ"
+
+#: data/planets/rime/finds.json:finds[ri_hot_bottle].note
+msgid "At every change of shift it was in the bunk, already warm. Both shifts said they knew nothing about it."
+msgstr "交代のたびに、寝床にはもう温かい湯たんぽがあった。どちらも、何も知らないと言った。"
+
+#: data/planets/rime/finds.json:finds[ri_hot_bottle].hint
+msgid "Something soft in a knitted jacket. They laid it on its pillow."
+msgstr "編んだ上着を着た、やわらかいもの。枕の上に寝かせてあげたみたい。"
+
+#: data/planets/rime/finds.json:finds[ri_ukulele].name
+msgid "Little Ukulele"
+msgstr "小さなウクレレ"
+
+#: data/planets/rime/finds.json:finds[ri_ukulele].note
+msgid "The day shift wrote the first verse, the night shift the second. Nobody ever heard both in one go."
+msgstr "1番を日勤が、2番を夜勤が書いた。続けて聞いた人は、誰もいない。"
+
+#: data/planets/rime/finds.json:finds[ri_ukulele].hint
+msgid "It has three strings and a nice voice. The crew was careful."
+msgstr "弦は3本、いい音がする。作業班は大事に扱った。"
+
+#: data/planets/rime/finds.json:finds[ri_ringed_calendar].name
+msgid "Calendar"
+msgstr "カレンダー"
+
+#: data/planets/rime/finds.json:finds[ri_ringed_calendar].note
+msgid "The hut turns ten. The day shift put a ring round the date. So did the night shift, a bit bigger."
+msgstr "小屋の10周年。日勤がその日に丸をつけた。夜勤も、少し大きい丸をつけた。"
+
+#: data/planets/rime/finds.json:finds[ri_ringed_calendar].hint
+msgid "A calendar. One day on it mattered to somebody. Maybe to two."
+msgstr "カレンダー。誰かにとって大事な日がある。ふたりかもしれない。"
+
+#: data/planets/rime/finds.json:finds[ri_party_hats].name
+msgid "Fourteen Hats"
+msgstr "14個の帽子"
+
+#: data/planets/rime/finds.json:finds[ri_party_hats].note
+msgid "Seven for each shift. It was the first time anyone had asked how many of the others there were."
+msgstr "それぞれ7個ずつ。相手が何人いるのか、誰かが初めて聞いた。"
+
+#: data/planets/rime/finds.json:finds[ri_party_hats].hint
+msgid "Paper hats, still in their stacks. The crew tried one on."
+msgstr "重なったままの紙の帽子。作業班が1つかぶってみた。"
+
+#: data/planets/rime/finds.json:finds[ri_sawn_cake].name
+msgid "Birthday Cake"
+msgstr "誕生日ケーキ"
+
+#: data/planets/rime/finds.json:finds[ri_sawn_cake].note
+msgid "Each shift iced its half. At forty below you cut cake with a saw. They used the one from the chair."
+msgstr "半分ずつ飾りつけた。氷点下40度では、ケーキはのこぎりで切る。使ったのは、椅子を切ったあれ。"
+
+#: data/planets/rime/finds.json:finds[ri_sawn_cake].hint
+msgid "It's a cake. It's very hard. There's a tool in it."
+msgstr "ケーキだ。とても硬い。道具が刺さっている。"
+
+#: data/planets/rime/finds.json:finds[ri_brass_sun].name
+msgid "Small Brass Sun"
+msgstr "小さな真ちゅうの太陽"
+
+#: data/planets/rime/finds.json:finds[ri_brass_sun].note
+msgid "To the night shift, from the day shift. You always miss it, so here is one to keep by the bunk."
+msgstr "日勤から夜勤へ。いつも見られないだろうから、枕もとに1つどうぞ。"
+
+#: data/planets/rime/finds.json:finds[ri_brass_sun].hint
+msgid "It's warm and bright and somebody made it by hand."
+msgstr "温かくて明るい。誰かの手作りだ。"
+
+#: data/planets/rime/finds.json:finds[ri_star_present].name
+msgid "Last Present"
+msgstr "最後のプレゼント"
+
+#: data/planets/rime/finds.json:finds[ri_star_present].note
+msgid "To the day shift, from the night shift: a lamp full of tiny holes. Switch it on in the dark and look up."
+msgstr "夜勤から日勤へ。小さな穴がたくさんあいたランプ。暗いところでつけて、上を見て。"
+
+#: data/planets/rime/finds.json:finds[ri_star_present].hint
+msgid "One parcel, still tied. The crew didn't even shake it."
+msgstr "まだひもで結んだままの包み。作業班は振ってもいない。"
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
@@ -33409,6 +34037,15 @@ msgstr ""
 
 #~ msgid "Clean 8% of Rime"
 #~ msgstr "Rimeの8%をきれいにする"
+
+#~ msgid "One old work order done. Thank you."
+#~ msgstr "古い作業指示がひとつ片づいた。ありがとう。"
+
+#~ msgid "That one was on the list a long time."
+#~ msgstr "それは、ずいぶん長くリストに残っていたんだ。"
+
+#~ msgid "Another one off the board."
+#~ msgstr "ボードの依頼が、またひとつ減ったね。"
 
 #~ msgid "%s is awake. %s keeps cleaning when you fly on."
 #~ msgstr "%sが目を覚ました。旅立ったあとも、%sは掃除を続ける。"

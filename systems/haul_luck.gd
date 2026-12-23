@@ -13,7 +13,7 @@ static var _cfg: Dictionary = {}
 
 static func cfg() -> Dictionary:
 	if _cfg.is_empty():
-		_cfg = Economy.parts.get("haul_luck", {"first_s": 130.0, "again_s": 50.0, "least": 2})
+		_cfg = Economy.parts.get("haul_luck", {"first_s": 110.0, "again_s": 40.0, "least": 2})
 	return _cfg
 
 

@@ -18,6 +18,7 @@ const WORLD_SCALE: float = 1.35
 
 static var _cfg: Dictionary = {}
 static var _others: Dictionary = {}
+static var _crew: Dictionary = {}
 
 var world: Node
 var hub_index: int = 0
@@ -62,8 +63,22 @@ static func others(pid: String) -> Array:
 	return _others[pid]
 
 
+## What the robots turn up while they clean, from the first bases to 100% (data/planets/<id>/finds.json,
+## story/crew_finds.gd). They have no base of their own and count for no set and no step.
+static func crew(pid: String) -> Array:
+	if not _crew.has(pid):
+		_crew[pid] = PlanetFiles.read(pid, "finds.json").get("finds", [])
+	return _crew[pid]
+
+
+## [found, total] of the crew's finds.
+static func crew_tally(pid: String) -> Vector2i:
+	var have: Array = found_ids()
+	return Vector2i(crew(pid).filter(func(d: Dictionary) -> bool: return str(d["id"]) in have).size(), crew(pid).size())
+
+
 static func all(pid: String) -> Array:
-	return list(pid) + others(pid)
+	return list(pid) + others(pid) + crew(pid)
 
 
 static func def(id: String) -> Dictionary:

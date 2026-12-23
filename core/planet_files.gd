@@ -10,6 +10,8 @@ extends RefCounted
 ##   data/planets/<id>/life.json      its block of data/life.json "planets" (core/life_cfg.gd)
 ##   data/planets/<id>/visions.json   its old TVs and what they show (story/vision_tvs.gd)
 ##   data/planets/<id>/treasures.json what people left at its later bases (story/treasures.gd others)
+##   data/planets/<id>/finds.json     what the robots turn up while they clean (story/crew_finds.gd)
+##   data/planets/<id>/base_lines.json  what Juno says at each base (systems/glim/base_lines.gd)
 ##   data/planets/<id>/preload.json   {"models": [...], "shaders": [...], "materials": [...]}: what only
 ##                                    this planet's first load needs (planet/orbit_preload.gd,
 ##                                    systems/shader_preheat.gd), as in the shared lists

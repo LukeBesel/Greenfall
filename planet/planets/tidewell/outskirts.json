@@ -2,6 +2,7 @@
   "_doc": "[tw-sea] What lies between Tidewell's bases (planet/planets/tidewell/outskirts_*.gd, entered through hooks.gd outskirts()). Distances in metres, chances 0..1 per hex (hexes are about 17 m apart). Land or water is read per hex from the globe at run time, so these numbers hold for any sea share.",
   "view_m": 440,
   "small_m": 230,
+  "tiny_m": 110,
   "near_m": 60,
   "collide_m": 60,
   "rebuild_m": 25,
@@ -36,5 +37,8 @@
     "shallow": {"boat": 0.05, "floats": 0.05, "sunk": 0.03, "dolphin": 0.02},
     "open": {"rig": 0.012, "floats": 0.02, "sunk": 0.014, "boat": 0.008, "buoy": 0.01}
   },
+  "sea": {"_doc": "Shares of water hexes that try for a rock or a work out at sea; stack_rings / marks.rings: hexes round one where no second starts. Nothing stands within lane_free_m of a buoyed channel or of the straight way between two of the first lane_bases bases.", "lane_bases": 9, "lane_free_m": 32, "stacks": 0.016, "stack_rings": 5, "arch": 0.3, "seamarks": 0.006, "pontoons": 0.005, "skerries": 0.022},
+  "marks": {"_doc": "The one big thing of a stretch of land.", "share": 0.022, "rings": 4, "max_slope_m": 1.3},
+  "extras": {"_doc": "Small things beside the rest, chance per land hex (pots: per shack or shed; marram: tried twice).", "rocks": 0.07, "rocks_shore": 0.13, "pots": 0.45, "drift": 0.34, "fence": 0.025, "fence_shore": 0.1, "marram": 0.22, "marram_shore": 0.4},
   "max_slope_m": 1.6
 }
