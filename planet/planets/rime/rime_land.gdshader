@@ -15,7 +15,7 @@ uniform vec3 ice_deep : source_color = vec3(0.13, 0.31, 0.44);
 uniform vec3 ice_pale : source_color = vec3(0.6, 0.74, 0.82);
 uniform vec3 snow_tint : source_color = vec3(0.86, 0.92, 0.98);
 uniform vec3 soot_tint : source_color = vec3(0.36, 0.35, 0.36);
-uniform vec3 clean_tint : source_color = vec3(0.74, 0.77, 0.77);
+uniform vec3 clean_tint : source_color = vec3(0.7, 0.77, 0.74);
 uniform sampler2D rock_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rock_nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D snow_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
