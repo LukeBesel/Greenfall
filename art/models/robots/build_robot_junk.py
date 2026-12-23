@@ -102,7 +102,7 @@ class Part:
 			for v in verts:
 				v.co = Vector(about) + r @ (v.co - Vector(about)) + Vector(by)
 
-	def dent(self, at, radius, push, fine=0.045):
+	def dent(self, at, radius, push, fine=0.06):
 		"""A blow: everything near `at` moves by `push`, most in the middle."""
 		at, push = Vector(at), Vector(push)
 		if not self.low:
@@ -219,9 +219,9 @@ class Part:
 			return
 		n = Vector(normal).normalized()
 		q = n.to_track_quat('Z', 'Y').to_matrix()
-		ring = [(math.cos(a) * r, math.sin(a) * r) for a in [k * math.pi / 3 for k in range(6)]]
+		ring = [(math.cos(a) * r, math.sin(a) * r) for a in [k * math.pi / 2 for k in range(4)]]
 		vs = [Vector(at) + q @ Vector((x, y, -0.002)) for x, y in ring] + [Vector(at) + q @ Vector((x * 0.6, y * 0.6, r * 0.6)) for x, y in ring]
-		self.add(vs, [list(range(6, 12))] + [[k, (k + 1) % 6, 6 + (k + 1) % 6, 6 + k] for k in range(6)], GREY, tint, 0.45)
+		self.add(vs, [list(range(4, 8))] + [[k, (k + 1) % 4, 4 + (k + 1) % 4, 4 + k] for k in range(4)], GREY, tint, 0.45)
 
 	def hit(self, origin, direction):
 		p, n, _i, _d = self.bvh.ray_cast(Vector(origin), Vector(direction).normalized())
@@ -248,7 +248,7 @@ class Part:
 		if self.low:
 			return
 		a, b, n = Vector(a), Vector(b), Vector(normal).normalized()
-		count = max(3, int((b - a).length / 0.012))
+		count = max(3, int((b - a).length / 0.022))
 		pts = [a.lerp(b, i / count) + n * 0.001 + (b - a).normalized().cross(n) * self.rng.uniform(-0.003, 0.003) for i in range(count + 1)]
 		self.tube(pts, [width * self.rng.uniform(0.6, 1.1) for _ in pts], GREY, (0.3, 0.26, 0.24), 0.3, sides=5)
 
@@ -324,12 +324,13 @@ def sc_body(p, kit=""):
 	# Hanging loose: the other mudguard, the left front louvre and a headlight ring.
 	p.knock((-0.43, -0.5, 0.2), (-0.28, -0.12, 0.4), (-0.3, -0.2, 0.36), (7, -13, 5))
 	p.knock((-0.2, 0.27, 0.44), (-0.09, 0.33, 0.57), (-0.19, 0.3, 0.55), (0, 16, 0), (0, 0.004, -0.006))
-	# Blows: the front corner, the cheek, the brow and the back.
-	p.dent((0.29, 0.27, 0.6), 0.2, (-0.06, -0.055, -0.02))
-	p.dent((-0.31, 0.02, 0.4), 0.17, (0.045, 0, 0))
-	p.dent((-0.12, 0.3, 0.36), 0.13, (0, -0.04, 0))
-	p.dent((0.24, -0.4, 0.62), 0.17, (-0.04, 0.05, -0.02))
-	p.dent((-0.23, -0.2, 0.7), 0.12, (0.03, 0, -0.02))
+	# Blows: the front corner, the cheek, the brow and the back. (Drip carries the most fittings: coarser.)
+	fine = 0.1 if kit == "drip" else 0.06
+	p.dent((0.29, 0.27, 0.6), 0.2, (-0.06, -0.055, -0.02), fine)
+	p.dent((-0.31, 0.02, 0.4), 0.17, (0.045, 0, 0), fine)
+	p.dent((-0.12, 0.3, 0.36), 0.13, (0, -0.04, 0), fine)
+	p.dent((0.24, -0.4, 0.62), 0.17, (-0.04, 0.05, -0.02), fine)
+	p.dent((-0.23, -0.2, 0.7), 0.12, (0.03, 0, -0.02), fine)
 	# Where the cheek vent was: a torn black hole with wires.
 	at, n = Vector((-0.292, 0.185, 0.53)), Vector((-1, 0, 0))
 	p.patch(at, n, (0.105, 0.13), 4, LACQUER, BLACK, 0.05, lift=-0.002, thick=0.006, rivets=0, twist=0)
@@ -464,9 +465,9 @@ def sc_boom(p):
 	p.box((0.008, 0.3, 0.045), frame(mid + Vector((0.024, 0, -0.02)), (ang, 0, 1)), CREAM, TIN, 0.5)
 	for t in (0.16, 0.5, 0.84):
 		c = a.lerp(b, t) - Vector((0, 0, 0.032))
-		p.wrap(c - d * 0.016, c + d * 0.016, 0.047, 3, 0.0045, GREY, BARE)
+		p.wrap(c - d * 0.016, c + d * 0.016, 0.047, 2, 0.0055, GREY, BARE)
 	# A rag tied round the left elbow.
-	p.wrap((-0.352, 0.265, -0.09), (-0.35, 0.335, -0.128), 0.036, 3, 0.014, CREAM, RAG)
+	p.wrap((-0.352, 0.265, -0.09), (-0.35, 0.335, -0.128), 0.036, 2, 0.02, CREAM, RAG)
 	p.box((0.035, 0.005, 0.075), frame((-0.392, 0.31, -0.15), (14, 24, 20)), CREAM, RAG, 0.1, 0.012)
 
 
@@ -492,7 +493,7 @@ def sc_bucket(p):
 def wheel(p, r, half, plain=False):
 	"""A bald tyre with a glued patch on a plain steel rim that lost two of its five nuts."""
 	plain = plain or p.low  # a fender, or the lighter version
-	seg = 9 if p.low else 12 if plain else 18
+	seg = 9 if p.low else 12 if plain else 14
 	outline = [(half * 0.55, r * 0.62), (half * 0.95, r * 0.7), (half, r * 0.88), (half * 0.62, r * 0.99), (0, r)] if not plain else [(half * 0.8, r * 0.6), (half * 0.8, r)]
 	outline = outline + [(-x, y) for (x, y) in outline[::-1] if x > 0]
 	n = len(outline)

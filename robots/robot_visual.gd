@@ -768,6 +768,9 @@ static func load_next_mid() -> void:
 	if _mids_read >= MID_PATHS.size() or _wparts.is_empty():
 		return
 	var path: String = MID_PATHS[_mids_read]
+	if not BuildBudget.threads_ok():
+		_keep_mids(load(path) as PackedScene)
+		return
 	match ResourceLoader.load_threaded_get_status(path):
 		ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			return
