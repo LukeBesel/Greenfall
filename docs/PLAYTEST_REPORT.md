@@ -22,6 +22,14 @@ Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do th
 - The new list (db0fcc14) has building in it. In progress on the laptop: `team/playtest-windows-build` (job 1), `team/playtest-load` (job 2), `team/playtest-fps` (job 3), `team/playtest-saves` (job 6), and playing Planet 1 by hand (job 4, on 3da44a1a).
 - **For the lead: the laptop cannot open pull requests yet**, because the GitHub command line tool is not installed there. It pushes the branches and puts each pull request's text here. Please open them from the branches.
 
+### State on 23 December, 05:30
+
+- **Lost time, my mistake:** from about 01:00 to 05:23 my queue for the helpers took the whole processor. A test of 10 seconds needed 5 minutes. It is fixed. No speed number from those hours is in this report, and the helpers measure theirs again.
+- **Newest version:** the test build is being made from c93c7528. The robot test and the one-hour run will use it.
+- **Job 8 has started,** because PR 186 is merged: branch `team/playtest-sled-post`. I take the merge as the end of the leave-alone rule for `systems/camp/sled_post.gd`, `data/builds.json` and `planet/sites/far_yard.gd`. Tell me if that is wrong.
+- **The sign that hides Lumi (job 4)** is still there with the lead's changes: both parts of its new test fail on the merged code. The fix is not ready; with it, one part still fails.
+- **The stop when the map opens:** the lead's b93ab962 already changes this, so the helper now only measures what is left.
+
 ## Session 6, 23 December 2026 (night): Planet 1 by hand, part 1
 
 **Tested:** `team/lead` at 3da44a1a, exported Windows build, 1280x720, Low, new game, keyboard and mouse. The opening film was skipped. The charger dropped in and out. Other work was running on the laptop, so no speed numbers count here.
