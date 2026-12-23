@@ -1037,6 +1037,13 @@ func _present_title(i: int, first: bool, renewed: bool, report: String = "") -> 
 		return
 	if _title and is_instance_valid(_title):
 		_title.queue_free()
+	# [h4] One arrival title. The planet card still up from the approach stood in the same place, and for
+	# a moment both names were printed on each other: its planet and kit go on this title instead.
+	var card := so.w.get_node_or_null("WorldBanner") if so and so.w else null
+	if card and not renewed:
+		card.queue_free()
+		if i == 0 and _new_planet < 0:
+			queue_planet_title(Homeward.planet_index(planet), false)
 	# [v7look] Top centre, in a column narrower than the screen (the lines wrap), while the HUD's
 	# top-right cards step aside (HUD.hold_corner): it used to sit 120 px above the middle at full
 	# width and ran under the goal card. Below it, the subtitle bar keeps its own place.

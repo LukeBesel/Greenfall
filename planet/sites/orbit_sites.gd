@@ -108,6 +108,8 @@ func _setup() -> void:
 		DevHooks.tool("walk_journey").run_dev(so)
 	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)
 		DevHooks.tool("base_shots").run_dev(so)
+	if DevHooks.has("cam-sight"):  # dev: is Lumi in the picture beside every machine and big prop (tools/cam_sight.gd)
+		DevHooks.tool("cam_sight").run_dev(so)
 	if DevHooks.has("yard-spots"):  # dev: every machine of the start yard on its own ground (tools/yard_spots.gd)
 		(load("res://tools/yard_spots.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-planets"):  # [planets] dev: Verdance to Ochre and back with real input (tools/walk_planets.gd)
