@@ -17,7 +17,68 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do the first job not marked done here.
 
 - Done on 76c06353: jobs 1, 2 and 3 of the list as it was then.
-- The list changed at 9ad22c41. Next: its new job 1 (ten starts), then 2, 3, 4 and 5 on 01e4c5ca or newer.
+- The list changed at 9ad22c41. Done on 01e4c5ca: its jobs 1 (ten starts) and 2 (closing).
+- Next: job 3 (speed), 4 (opening film) and 5 (play Planet 1 past the rocket repair).
+
+## Session 4, 22 December 2026 (late night): the loading screen fix
+
+**Tested:** `team/lead` at 01e4c5ca (holds 9ad22c41), merged into `team/playtest` as db7219b0. Low graphics, 1280x720 window, from source with Godot 4.7.2 (debug build).
+
+**Conditions:** the charger read as disconnected in 5 of 10 checks during the ten starts, and the battery stayed near 63%. Still open: the Claude app that runs these tests, Edge background pages, sync and security software.
+
+### The count: 0 of 10 starts stood still
+
+Ten starts in a row with `--fresh --orbit --no-intro`. Every one got past the loading screen, and the game was still drawing about 6 seconds later.
+
+| Start | Playing after | Scripts ready | Load | Longest frame in the load |
+|---|---|---|---|---|
+| 1, first of this version | 124.8 s | 76.2 s | 43.4 s | 1.0 s |
+| 2 | 109.7 s | 71.5 s | 33.3 s | 1.0 s |
+| 3 | 113.3 s | 73.3 s | 35.8 s | 1.2 s |
+| 4 | 110.8 s | 72.1 s | 33.6 s | 1.1 s |
+| 5 | 109.0 s | 73.2 s | 31.3 s | 0.9 s |
+| 6 | 110.0 s | 72.9 s | 32.7 s | 1.2 s |
+| 7 | 116.2 s | 75.3 s | 36.9 s | 1.2 s |
+| 8 | 110.1 s | 69.9 s | 35.7 s | 1.2 s |
+| 9 | 114.2 s | 74.2 s | 35.2 s | 1.0 s |
+| 10 | 116.8 s | 78.1 s | 34.0 s | 0.9 s |
+
+This computer never stood still on 76c06353 either (0 of 10). It has 12 processor threads, so **it cannot show that the fix works** for computers with few.
+
+### Problems, worst first
+
+1. **It still takes about 90 s to reach the title.** 80 to 82 s of that is before "scripts ready". Steps: start the game, read the log.
+2. **The "Old Town" sign can hide Lumi completely.** Steps: walk left from the trash bin, past the sign, with the camera facing the street. The camera stays behind the sign.
+
+![The sign fills the view and Lumi is gone](playtest/s4_sign_hides_lumi.jpg)
+
+3. **Saving for the Baler is still slow.** Full chests of 17 paid about 5 cubes. After 5 minutes I had 47 of 80.
+4. **"Fill the bin 3 times" counts any load, even one or two pieces.** I walked past the bin with a few pieces and it was done after one full chest. The code counts visits, not full loads (`junk_dumps` in `core/pace.gd`).
+5. **The first import after the merge crashed** after 123 s with an access violation (exit code -1073741819) and no error message. The last line in the log was `source_code_pro.fnt`. The second try worked in 266 s. Seen once.
+
+### Starts from the title
+
+| | New game | Continue | Continue |
+|---|---|---|---|
+| **Title** | **about 91 s** | **about 94 s** | **about 90 s** |
+| Longest frame before the title | 0.7 s | 0.9 s | 0.8 s |
+| **To playing** | **41.7 s** | **35.9 s** | **34.2 s** |
+| Longest frame in that load | 4.2 s | 0.9 s | 1.0 s |
+
+- **The long stop just before the title is gone.** It was 6 to 8 s on 76c06353.
+- A new game still has one frame of 4.2 s while it loads.
+- No black, white or flashing picture in the screenshots. I did not record video, so short flashes are UNTESTED.
+- The title now shows only Continue, Profiles, Settings and Quit. Start over asks first, with Cancel selected.
+- These ran after the ten starts, so none of them is the first start of this version.
+
+### Closing
+
+| | After about 20 s | After 5 minutes |
+|---|---|---|
+| Close to process gone | **0.24 s** | **0.25 s** |
+| Continue brought it back | yes: same place, 14 m from the goal | yes: 47 cubes, 12 Parts, chest 14 / 17, area 11% clean, same place |
+
+As in session 3, I sent the close message that the X sends, from the pause menu. These were not mouse clicks.
 
 ## Session 3, 22 December 2026 (night): the lead's job list
 
