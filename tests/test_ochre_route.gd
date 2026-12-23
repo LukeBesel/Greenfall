@@ -1,0 +1,335 @@
+extends GutTest
+## [ochre-story] Ochre's guided play (data/ochre_route.json, docs/planets/OCHRE.md "Guided play"):
+## the card from the landing to 15% and the goals from there to 100%. Data checks only: every id
+## is unique, every base, stat, robot and build a step names exists, only step types the card can
+## read, every step says what to do and why in a short line, and the chapters start at real steps.
+## The shared text (chapters, wake reasons, goal reasons) is checked where it has been merged
+## (/workspace/shared_patches/story.patch) and in data/planets/ochre/ either way.
+
+const ROUTE: String = "res://data/ochre_route.json"
+const OWN: String = "res://data/planets/ochre/"
+## Step types story/objectives.gd value_of reads for a story step.
+const STEP_TYPES: Array[String] = ["stat", "robot", "hub_level", "flag", "tower", "upgrade", "bench", "build", "planet_pct"]
+## Stats a step or goal here may count that tools/goal_audit.gd does not list (written on every planet).
+const OWN_STATS: Dictionary = {"treasures_found": "story/treasures.gd collect"}
+const TEXT_MAX: int = 40
+const SHORT_MAX: int = 24
+const WHY_MAX: int = 80
+const DESC_MAX: int = 62
+const LINE_MAX: int = 100
+const CHAPTER_LINE_MAX: int = 70
+
+var _planet: String
+
+
+func before_each() -> void:
+	_planet = PlanetCfg.current
+	PlanetCfg.current = "ochre"
+
+
+func after_each() -> void:
+	PlanetCfg.current = _planet
+
+
+func _route() -> Dictionary:
+	return Economy.read_json(ROUTE)
+
+
+func _own_steps() -> Array:
+	return (_route().get("objectives", []) as Array).filter(func(d: Variant) -> bool: return (d as Dictionary).has("id"))
+
+
+func _chain() -> Array:
+	return PlanetSteps.objectives([], "ochre")
+
+
+func _goals() -> Array:
+	return PlanetSteps.goals([], "ochre")
+
+
+func _ids(list: Array) -> Array:
+	return list.map(func(d: Variant) -> String: return str((d as Dictionary).get("id", "")))
+
+
+func _hub_orders() -> Array:
+	return HubPlan.entries("ochre").map(func(e: Variant) -> int: return int((e as Dictionary)["order"]))
+
+
+func _hub_levels() -> int:
+	return (Economy.read_json("res://data/hub.json").get("levels", []) as Array).size()
+
+
+func _plain(t: String, what: String) -> void:
+	assert_false(t.contains("—") or t.contains("–") or t.contains(" - "), "%s: no dashes: %s" % [what, t])
+	assert_eq(t, t.strip_edges(), "%s: no stray spaces" % what)
+	assert_false(t.contains("  "), "%s: no double spaces: %s" % [what, t])
+
+
+func _stat_ok(key: String, id: String) -> void:
+	var src: String = str(GoalAudit.SOURCES.get(key, OWN_STATS.get(key, "")))
+	assert_ne(src, "", "%s: the stat %s has a writer" % [id, key])
+	assert_false(src.begins_with("closed"), "%s: the stat %s is still written (%s)" % [id, key, src])
+
+
+func _target_ok(d: Dictionary) -> void:
+	var id: String = str(d["id"])
+	var key: String = str(d.get("key", ""))
+	var target: float = float(d.get("target", 1))
+	assert_gt(target, 0.0, "%s has a target" % id)
+	match str(d.get("type", "stat")):
+		"stat":
+			_stat_ok(key, id)
+			if key in ["hubs_seen", "hubs_woken"]:
+				var order: int = int(id.get_slice("_", 2))
+				assert_true(id.begins_with("hub_fly_") or id.begins_with("hub_wake_"), "%s: a base step is named for its base" % id)
+				assert_has(_hub_orders(), order, "%s: Ochre has a base %d" % [id, order])
+				assert_eq(int(target), order - 1, "%s counts the bases before it" % id)
+			if key == "rocket_tier":
+				assert_lte(int(target), RocketTiers.max_tier(), "%s: the rocket has that tier" % id)
+			if key == "treasures_found":
+				assert_lte(int(target), (Treasures.planet_cfg("ochre").get("treasures", []) as Array).size(), "%s: Ochre hides that many" % id)
+			if key == "cds_found":
+				assert_lte(int(target), Treasures.cds("ochre").size(), "%s: Ochre hides that many CDs" % id)
+		"robot":
+			assert_true(key == "any" or Economy.robots.has(key), "%s: the robot %s exists" % [id, key])
+			if key != "any":
+				assert_true(PlanetRobots.allowed_here(key, 0, "ochre"), "%s: %s can be built on Ochre" % [id, key])
+				assert_eq(Research.robot_requirement(key), "", "%s: %s needs no research first" % [id, key])
+				var role: String = Fleet.crew_of_type(key)
+				assert_lte(int(target), Fleet.crew_cap_at(_hub_levels()), "%s: the %s crew can grow that big" % [id, role])
+		"hub_level":
+			assert_lte(int(target), _hub_levels(), "%s: the base has that level" % id)
+		"tower":
+			assert_lte(int(target), SignalTower.max_tier(), "%s: the tower has that tier" % id)
+		"bench":
+			assert_lte(int(target), BenchTiers.max_tier(), "%s: the workbench has that tier" % id)
+		"build":
+			assert_false(YardBuilds.def(key).is_empty(), "%s: the build %s exists" % [id, key])
+		"upgrade":
+			assert_true(Economy.upgrade_defs.has(key), "%s: the upgrade %s exists" % [id, key])
+		"planet_pct":
+			assert_true(target > 0.0 and target <= 1.0, "%s: a share of the planet" % id)
+
+
+# --- The chain ------------------------------------------------------------------------------------
+
+func test_ochre_uses_this_route() -> void:
+	assert_eq(str(PlanetCfg.value("ochre", "chain", "")), ROUTE)
+	assert_gte(_chain().size(), 20, "a full card, not a stub")
+	assert_gte(_goals().size(), 20, "goals all the way to 100%")
+
+
+func test_every_id_is_unique() -> void:
+	var seen: Dictionary = {}
+	for id: String in _ids(_chain()) + _ids(_goals()):
+		assert_ne(id, "", "every step has an id")
+		assert_false(seen.has(id), "%s appears once" % id)
+		seen[id] = true
+
+
+func test_only_step_types_the_card_reads() -> void:
+	for d: Dictionary in _chain():
+		assert_has(STEP_TYPES, str(d.get("type", "stat")), "%s: a story step type" % str(d["id"]))
+	for g: Dictionary in _goals():
+		assert_has(GoalAudit.TYPES, str(g.get("type", "stat")), "%s: a goal type" % str(g["id"]))
+	for d: Variant in _route().get("objectives", []):
+		var e: Dictionary = d
+		if e.has("id"):
+			continue
+		assert_true(e.has("hub") or str(e.get("hubs", "")) == "rest", "a marker is {hub: k} or {hubs: rest}: %s" % str(e))
+		if e.has("hub"):
+			assert_has(_hub_orders(), int(e["hub"]), "base %d exists" % int(e["hub"]))
+			assert_true(HubPlan.is_main("ochre", int(HubPlan.entries("ochre")[int(e["hub"]) - 1]["site"])), "base %d is on the main path" % int(e["hub"]))
+
+
+func test_every_step_points_at_something_real() -> void:
+	for d: Dictionary in _chain():
+		_target_ok(d)
+	for g: Dictionary in _goals():
+		_target_ok(g)
+
+
+func test_every_main_base_is_woken_in_order_before_the_exit() -> void:
+	var ids: Array = _ids(_chain())
+	var at: int = -1
+	for k: int in range(2, HubPlan.main_total("ochre") + 1):
+		var fly: int = ids.find("hub_fly_%d" % k)
+		var wake: int = ids.find("hub_wake_%d" % k)
+		assert_gt(fly, at, "base %d: fly after base %d" % [k, k - 1])
+		assert_eq(wake, fly + 1, "base %d: wake follows the flight" % k)
+		at = wake
+	assert_gt(ids.find("ochre_exit"), at, "the exit comes after the last main base")
+	var goal_ids: Array = _ids(_goals())
+	for e: Dictionary in HubPlan.entries("ochre"):
+		if not HubPlan.is_main("ochre", int(e["site"])):
+			assert_has(goal_ids, "hub_wake_%d" % int(e["order"]), "%s is a goal past 15%%" % str(e["name"]))
+			assert_ne(str(e.get("reason", e.get("desc", ""))), "", "%s says why to go" % str(e["name"]))
+
+
+func test_the_order_other_parts_of_the_game_lean_on() -> void:
+	var ids: Array = _ids(_chain())
+	assert_eq(ids[0], "ochre_depot", "the landing job is first (the crew's away work counts for it)")
+	assert_eq(ids[1], "tower", "WREN's tower is second: she is silent until it stands")
+	assert_eq(ids[2], "hub_fly_2")
+	assert_eq(ids.back(), "ochre_exit", "the story ends where the way onward opens")
+	assert_eq(float(_chain().back()["target"]), Homeward.leave_pct(Homeward.planet_index("ochre")), "at the planet's leave share")
+	assert_true(Objectives.offers_survey_flight(_chain()[ids.find("ochre_power")]))
+	assert_eq(ids.slice(ids.find("ochre_power") + 1, ids.find("hub_wake_5") + 1), ["rocket_tier_2", "hub_fly_4", "hub_wake_4", "hub_fly_5", "hub_wake_5"],
+		"flights taken ahead during the 10% step are skipped in one go")
+	assert_string_contains(Objectives.step_why(_chain()[ids.find("ochre_power")]), "Fly")
+
+
+func test_cleaning_milestones_only_go_up() -> void:
+	var last: float = 0.0
+	for d: Dictionary in _chain() + _goals():
+		if str(d.get("type", "")) == "planet_pct":
+			assert_gt(float(d["target"]), last, "%s is further than the one before" % str(d["id"]))
+			assert_lte(float(d["target"]) - last, 0.051, "%s: never more than 5%% to the next mark" % str(d["id"]))
+			last = float(d["target"])
+	assert_eq(last, 1.0, "the last mark is the whole planet")
+	var hexes: float = 0.0
+	for d2: Dictionary in _chain():
+		if str(d2.get("key", "")) == "hexes_cleaned":
+			assert_gt(float(d2["target"]), hexes)
+			hexes = float(d2["target"])
+
+
+func test_capped_marks_name_the_tool_they_wait_for() -> void:
+	var st: Dictionary = (Economy.read_json(OWN + "story.json")["goal_reasons"] as Dictionary)["by_id"]
+	var k: int = Homeward.planet_index("ochre")
+	for pair: Variant in Homeward.planet_def(k).get("needs_tech", []):
+		var cap: float = float((pair as Array)[1])
+		var tool_name: String = str(Homeward.tech_def(str((pair as Array)[0])).get("name", ""))
+		var hit: bool = false
+		for g: Dictionary in _goals():
+			if str(g.get("type", "")) == "planet_pct" and float(g["target"]) > cap + 0.001:
+				assert_string_contains(str(st.get(str(g["id"]), "")), tool_name, "%s is the first mark past %d%%" % [str(g["id"]), roundi(cap * 100.0)])
+				hit = true
+				break
+		assert_true(hit, "a mark waits past %d%%" % roundi(cap * 100.0))
+
+
+# --- The words ------------------------------------------------------------------------------------
+
+func test_every_story_step_says_what_and_why_in_a_short_line() -> void:
+	for d: Dictionary in _chain():
+		var id: String = str(d["id"])
+		var title: String = str(d.get("text", ""))
+		assert_gt(title.length(), 8, "%s has a title" % id)
+		assert_lte(title.length(), TEXT_MAX, "%s: a short title (%d)" % [id, title.length()])
+		_plain(title, id)
+		if d.has("short"):
+			assert_lte(str(d["short"]).length(), SHORT_MAX, "%s: the short title fits the small card" % id)
+		var why: String = Objectives.step_why(d)
+		assert_gt(why.length(), 12, "%s says why" % id)
+		# hub_fly_6's reason in data/planets.json is 85 long until story.patch shortens it.
+		assert_lte(why.length(), DESC_MAX if d.has("desc") else (WHY_MAX if id != "hub_fly_6" else 86), "%s: the why is one line (%d): %s" % [id, why.length(), why])
+		_plain(why, id)
+		assert_false(why.contains("Tidewell"), "%s: the next world is named only at the exit" % id)
+		var lines: Array = Objectives.step_lines(d)
+		assert_false(lines.is_empty(), "%s: WREN has a line" % id)
+		for l: Variant in lines:
+			assert_true(str(l).length() > 12 and str(l).length() <= LINE_MAX, "%s: WREN's line is short (%d)" % [id, str(l).length()])
+			_plain(str(l), id)
+
+
+func test_own_steps_are_written_here_not_borrowed() -> void:
+	var whys: Dictionary = {}
+	for d: Dictionary in _own_steps():
+		var id: String = str(d["id"])
+		assert_true(d.has("desc") and d.has("lines"), "%s carries its own desc and line" % id)
+		assert_false(whys.has(str(d["desc"])), "%s: no two steps share a why" % id)
+		whys[str(d["desc"])] = true
+
+
+func test_every_goal_has_a_title_a_reward_and_its_own_reason() -> void:
+	var st: Dictionary = (Economy.read_json(OWN + "story.json")["goal_reasons"] as Dictionary)["by_id"]
+	var seen: Dictionary = {}
+	for g: Dictionary in _goals():
+		var id: String = str(g["id"])
+		assert_lte(str(g.get("text", "")).length(), TEXT_MAX, "%s: a short title" % id)
+		assert_gt(str(g.get("text", "")).length(), 8, "%s has a title" % id)
+		_plain(str(g["text"]), id)
+		if g.has("short"):
+			assert_lte(str(g["short"]).length(), SHORT_MAX, "%s: the short title fits" % id)
+		assert_false((g.get("reward", {}) as Dictionary).is_empty(), "%s pays something" % id)
+		for cur: String in g["reward"]:
+			assert_has(["cubes", "parts"], cur, "%s pays in Glass or Parts" % id)
+		var why: String = str(st.get(id, ""))
+		assert_gt(why.length(), 12, "%s has its own reason" % id)
+		assert_lte(why.length(), WHY_MAX, "%s: the reason fits the card (%d)" % [id, why.length()])
+		_plain(why, id)
+		assert_false(seen.has(why), "%s: no two goals share a reason" % id)
+		seen[why] = true
+	for id2: String in st:
+		assert_has(_ids(_goals()), id2, "the reason %s belongs to a goal" % id2)
+
+
+func test_wake_and_rocket_steps_have_ochres_own_reason() -> void:
+	var by_planet: Dictionary = (Economy.read_json(OWN + "story.json")["goal_reasons"] as Dictionary)["by_planet"]
+	var ids: Array = _ids(_chain())
+	for id: String in by_planet:
+		assert_has(ids, id, "the reason %s belongs to a generated step" % id)
+		assert_lte(str(by_planet[id]).length(), WHY_MAX, "%s fits the card" % id)
+		_plain(str(by_planet[id]), id)
+	for id2: String in ids:
+		if id2.begins_with("hub_wake_") or id2.begins_with("rocket_tier_"):
+			assert_true(by_planet.has(id2), "%s has a reason written for Ochre" % id2)
+	for e: Dictionary in HubPlan.entries("ochre"):
+		if not HubPlan.is_home("ochre", int(e["site"])) and HubPlan.is_main("ochre", int(e["site"])):
+			assert_gt(str(e.get("reason", "")).length(), 12, "%s says why to fly there" % str(e["name"]))
+
+
+func test_the_two_far_bases_have_a_reason() -> void:
+	var texts: Array = Economy.read_json(OWN + "hubs_text.json").get("hubs", [])
+	var extra: int = 0
+	for t: Dictionary in texts:
+		var found: Dictionary = {}
+		for e: Dictionary in HubPlan.entries("ochre"):
+			if str(e.get("id", "")) == str(t["id"]):
+				found = e
+		assert_false(found.is_empty(), "%s is one of Ochre's bases" % str(t["id"]))
+		extra += 0 if HubPlan.is_main("ochre", int(found["site"])) else 1
+		assert_true(str(t["reason"]).length() > 12 and str(t["reason"]).length() <= WHY_MAX)
+		_plain(str(t["reason"]), str(t["id"]))
+		assert_eq(str(t["hint"]), str(found.get("hint", "")), "the hint is the one in the game")
+		if not HubPlan.is_main("ochre", int(found["site"])) and found.has("reason"):  # merged
+			assert_eq(str(found["reason"]), str(t["reason"]))
+	assert_eq(extra, 2, "both bases past the main path are covered")
+
+
+# --- Chapters -------------------------------------------------------------------------------------
+
+func test_chapters_start_at_real_steps_in_order() -> void:
+	var chapters: Array = Economy.read_json(OWN + "chapters.json").get("chapters", [])
+	assert_true(chapters.size() >= 5 and chapters.size() <= 7, "five to seven chapters")
+	var steps: Array = _ids(_chain())
+	var goals: Array = _ids(_goals())
+	assert_eq(str(chapters[0]["starts_at"]), steps[0], "the first chapter starts with the first step")
+	var last: int = -1
+	var seen: Dictionary = {}
+	for ch: Dictionary in chapters:
+		var at: String = str(ch["starts_at"])
+		var pos: int = steps.find(at) if steps.has(at) else (steps.size() + goals.find(at) if goals.has(at) else -1)
+		assert_gt(pos, last, "%s starts at %s, after the chapter before" % [str(ch["id"]), at])
+		last = pos
+		assert_false(seen.has(str(ch["id"])), "chapter ids are unique")
+		seen[str(ch["id"])] = true
+		assert_true(str(ch["title"]).length() > 3 and str(ch["title"]).length() <= 28, "%s: a short title" % str(ch["id"]))
+		assert_true(str(ch["line"]).length() > 12 and str(ch["line"]).length() < CHAPTER_LINE_MAX, "%s: WREN's line is under 70 (%d)" % [str(ch["id"]), str(ch["line"]).length()])
+		assert_true(str(ch["done"]).length() > 12 and str(ch["done"]).length() <= CHAPTER_LINE_MAX, "%s has a done line" % str(ch["id"]))
+		for t: String in [str(ch["title"]), str(ch["line"]), str(ch["done"])]:
+			_plain(t, str(ch["id"]))
+
+
+func test_merged_chapters_put_every_step_in_the_right_one() -> void:
+	if Chapters.list("ochre").is_empty():
+		pass_test("data/chapters.json has no Ochre block yet (story.patch not merged)")
+		return
+	assert_eq(Chapters.list("ochre"), Economy.read_json(OWN + "chapters.json")["chapters"], "the merged block is the one written here")
+	var steps: Array = _ids(_chain())
+	var want: Dictionary = {"ochre_depot": 0, "tower": 0, "hub_wake_2": 1, "ochre_sifter": 2, "ochre_hex20": 2, "hub_wake_3": 3,
+		"ochre_green": 3, "ochre_power": 3, "hub_fly_4": 4, "ochre_charge": 4, "hub_wake_6": 5, "ochre_exit": 5}
+	for id: String in want:
+		assert_eq(Chapters.of_step(steps.find(id), steps, "ochre"), int(want[id]), "%s is in chapter %d" % [id, int(want[id]) + 1])
+	assert_eq(Chapters.label(1, "ochre"), "Chapter 2 · The Fallen Wheel")

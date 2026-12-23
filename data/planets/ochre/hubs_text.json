@@ -1,0 +1,20 @@
+{
+  "_doc": "[ochre-story] Base text for ochre.hubs[] in data/planets.json, by base id. The two bases past the main path (slag_dunes, glass_flats) get the `reason` they lacked (their `hint` is unchanged); truck_stop's reason is shortened to fit the card's 80 characters for the entries with these ids under ochre.hubs[] in data/planets.json (HubPlan.reason: the arrival title's third line and the rocket's list; merged by /workspace/shared_patches/story.patch). reason: one line, at most 80 characters.",
+  "hubs": [
+    {
+      "id": "truck_stop",
+      "reason": "The truck's tank is still full. That fuel is for our last flight home.",
+      "hint": "Truck Stop OH-7. Clear the trash off the truck. Mind the lizard."
+    },
+    {
+      "id": "slag_dunes",
+      "reason": "The old smelter made every brick of Glass. Light it and the dunes get a crew.",
+      "hint": "Slag Dunes. Light the old smelter stack again."
+    },
+    {
+      "id": "glass_flats",
+      "reason": "The survey mast saw the whole mine once. Raise it and it sees all eight bases.",
+      "hint": "Sun-Glass Flats. Wake the survey mast. The glass here is what Ochre trades in."
+    }
+  ]
+}

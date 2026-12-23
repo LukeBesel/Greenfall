@@ -1,0 +1,44 @@
+{
+  "_doc": "[ochre-story] Ochre's reasons in the shape of data/story_reasons.json, which they merge into (/workspace/shared_patches/story.patch). goal_reasons.by_planet: the block under goal_reasons.by_planet.ochre (the why of the generated wake and rocket steps; story/planet_steps.gd _by_planet; WREN also says it as the step starts). goal_reasons.by_id: added to goal_reasons.by_id (the why of each goal in data/ochre_route.json). At most 80 characters each. WREN's arrive, half and leave lines stay one each in data/story_arc.json (the welcome and the halfway record speak exactly one line: tests/test_story_arc.gd), so Ochre's new story lines are the steps' `lines` in data/ochre_route.json and the chapters' lines.",
+  "goal_reasons": {
+    "by_planet": {
+      "hub_wake_2": "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean.",
+      "hub_wake_3": "Open the Spring Dome. The first green on Ochre starts at the water.",
+      "rocket_tier_2": "Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim.",
+      "hub_wake_4": "Wake the Wind Pump on the top bench. It is the first of our power for home.",
+      "hub_wake_5": "Turn the Sun Mirrors back to the suns. They fill the rest of our power.",
+      "rocket_tier_3": "Fit Mk III Halo at the workbench. Truck Stop OH-7 is a long way out.",
+      "hub_wake_6": "Clear haul truck OH-7 and tap its tank. Mind the lizard under the bumper."
+    },
+    "by_id": {
+      "ochre_sam_1": "Sam Okafor worked B shift here. His lunch tin is under the trash by the depot.",
+      "ochre_pct_20": "One fifth of the pit. The crews keep cleaning while you are away.",
+      "ochre_pct_25": "At 25% the miners' Deep Drill is ours. Verdance needs it.",
+      "hub_fly_7": "Slag Dunes, at the rocket. The old smelter there made every brick of Glass.",
+      "hub_wake_7": "Light the Smelter Stack. Its crew can clear the dunes of waste rock.",
+      "ochre_pct_30": "The dust is thinner now. You can see the far rim of the pit.",
+      "ochre_sam_2": "Sam's shift tally is under the trash at the Fallen Wheel.",
+      "ochre_base4": "Workbench, Upgrades tab. Sun panels for the depot's roof.",
+      "ochre_sifters5": "Five drums turning. The dunes between the bases are theirs.",
+      "ochre_pct_35": "Grass is holding on the pit's first step. It is the hardest one.",
+      "hub_fly_8": "Sun-Glass Flats, at the rocket. The suns melted the sand there to glass.",
+      "hub_wake_8": "Raise the Survey Mast. From the flats it can see all eight bases.",
+      "ochre_pct_40": "Eight crews at work. Ochre has not been this busy since the mine.",
+      "ochre_sam_3": "Sam's dust goggles are under the trash at Spring Terraces.",
+      "ochre_pct_45": "The spring has reached the second terrace. Keep the hexes round it clean.",
+      "ochre_cd_1": "The miners left their music too. CDs hide under trash near the bases.",
+      "ochre_pct_50": "Half the pit. WREN has kept a truck log to read you at the halfway mark.",
+      "ochre_base5": "Workbench, Upgrades tab. A garden yard, here where nothing grew.",
+      "ochre_pct_55": "More green than dust now. The lizards are out on the warm stones.",
+      "ochre_pct_60": "The mirrors run clean all day. The rocket's cells are nearly full.",
+      "ochre_pct_65": "The ramps are clear, top to bottom. You can walk the whole pit.",
+      "ochre_pct_70": "The wind carries seed now, not dust. Follow the marker.",
+      "ochre_pct_75": "Three quarters. The last of it lies deeper than these tools reach.",
+      "ochre_pct_80": "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell.",
+      "ochre_pct_85": "The pump lifts the spring to the dry benches. Clean where it runs.",
+      "ochre_pct_90": "Nine tenths. Only the baked ground round the smelter is left.",
+      "ochre_pct_95": "Past 90%, Ochre needs the Heat Core. It is found on Anvil.",
+      "ochre_pct_100": "The last ground. Then the spring breaks through and runs across the pit."
+    }
+  }
+}
