@@ -1,7 +1,7 @@
 class_name PixSplit
 extends Node
 ## Dev (`--pix-split[=DIR]`, rendered): what a frame costs and whether it is pixels, triangles, draw
-## calls or scripts. From a fixed camera (`--pix-view=yard|street`), vsync off, it switches one
+## calls or scripts. From a fixed camera (`--pix-view=yard|street|map`), vsync off, it switches one
 ## thing at a time: off, on, off, on, and prints the median frame of each state with the frame's
 ## triangles and draw calls, and the graphics chip's own time where the driver reports it.
 ##   --pix-scale=F      3D scale while measuring (default: what the game set). 2.0 draws four times
@@ -12,6 +12,7 @@ extends Node
 ## At the end it fits the "hide" cases: ms a 100k triangles and ms a 100 draw calls.
 
 const SETTLE_S: float = 6.0
+const DEPTH_FIRST := "rendering/driver/depth_prepass/enable"
 
 var so: SliceOrbit = null
 var _seg: float = 0.9
@@ -130,6 +131,13 @@ func _run() -> void:
 		cam.make_current()
 		cam.global_transform = frame * Transform3D(Basis.IDENTITY, eye)
 		cam.look_at(frame * Vector3(10.0, 1.6, 0.0), frame.basis.y)
+	if DevHooks.get_s("pix-view", "yard") == "map" and so and so.layers and so.layers.survey:
+		so.layers.survey.open_view()
+		await DevHooks.wait_wall_for(1.0)
+		var own: SubViewport = so.layers.survey.get("_vp")
+		RenderingServer.viewport_set_measure_render_time(own.get_viewport_rid(), true)
+		await DevHooks.wait_wall_for(1.0)
+		print("[pix] map open: in Lumi's hands %s, its own stage drawn %s (%.2f ms on the chip)" % [so.layers.survey.get("_handheld"), (own.get_parent() as Control).is_visible_in_tree(), RenderingServer.viewport_get_measured_render_time_gpu(own.get_viewport_rid())])
 	await DevHooks.wait_wall_for(2.0)
 	var dir: String = DevHooks.get_s("pix-split", "1")
 	if dir != "1":
@@ -151,6 +159,12 @@ func _run() -> void:
 	await _case("no screen AA (FXAA off)", "pixel", _with(vp, &"screen_space_aa", Viewport.SCREEN_SPACE_AA_DISABLED))
 	if vp.msaa_3d != Viewport.MSAA_DISABLED:
 		await _case("no MSAA", "pixel", _with(vp, &"msaa_3d", Viewport.MSAA_DISABLED))
+	# Every solid thing is drawn twice: first its depth alone, then its colour where it is in front.
+	await _case("no depth pass first", "vert", func() -> Callable:
+		ProjectSettings.set_setting(DEPTH_FIRST, false)
+		return func() -> void: ProjectSettings.set_setting(DEPTH_FIRST, true))
+	for k: float in [2.0, 4.0]:
+		await _case("simpler shapes: LOD threshold x%d" % int(k), "vert", _with(vp, &"mesh_lod_threshold", vp.mesh_lod_threshold * k))
 	await _case("no 3D at all", "all", _with(vp, &"disable_3d", true))
 	await _case("game paused (scripts, physics)", "script", _with(tree, &"paused", true))
 	await _case("unshaded (no lights, no shadows read)", "pixel", _with(vp, &"debug_draw", Viewport.DEBUG_DRAW_UNSHADED))
@@ -174,6 +188,15 @@ func _run() -> void:
 			return func() -> void:
 				env.ambient_light_source = a as Environment.AmbientSource
 				env.reflected_light_source = r as Environment.ReflectionSource)
+	if env and env.sky:
+		# A sky whose values change is drawn again into its light map: whole in each frame, or a layer at a time.
+		await _case("sky light a layer at a time", "pixel", _with(env.sky, &"process_mode", Sky.PROCESS_MODE_INCREMENTAL))
+		await _case("sky not drawn behind it all", "pixel", _with(env, &"background_mode", Environment.BG_COLOR))
+		for d: Node in w.find_children("*", "Node", true, false):
+			if d is SkyDirector:
+				await _case("sky and lights stand still", "pixel", _with(d, &"process_mode", Node.PROCESS_MODE_DISABLED))
+	var clear: Array[Node] = _see_through(w)
+	await _case("hide see-through things (%d)" % clear.size(), "pixel", _all(clear, &"visible", false))
 	await _case("no decals (%d)" % decals.size(), "pixel", _all(decals, &"visible", false))
 	await _case("no particles (%d nodes)" % parts.size(), "pixel", _all(parts, &"visible", false))
 	var small: Array[Node] = []
@@ -184,7 +207,7 @@ func _run() -> void:
 	# --- surfaces: every thing a shader draws, drawn plain instead
 	await _shaders(w)
 	# --- groups: hidden, and with their scripts stopped
-	for path: String in ["Globe/Sites", "Globe/Junk", "Litter", "Globe/Streamer", "Hinterland", "HubFrame", "CrashSite", "Patch", "CellVerdure"]:
+	for path: String in ["Globe/Sites", "Globe/Junk", "Litter", "Globe/Streamer", "Hinterland", "HubFrame", "CrashSite", "Patch", "CellVerdure", "SurveyHologram", "MapShade"]:
 		var n := w.get_node_or_null(path) as Node3D
 		if n:
 			await _case("hide " + path, "vert+dc", _with(n, &"visible", false), true)
@@ -230,6 +253,31 @@ func _run() -> void:
 	_solve()
 	print("[pix] done, load %s" % _load())
 	tree.quit()
+
+
+## Things drawn with a blend: they are never hidden by what stands behind them, and each layer is paid.
+static func _see_through(w: Node) -> Array[Node]:
+	var out: Array[Node] = []
+	var known: Dictionary = {}  # shader -> whether it blends
+	var blend := RegEx.create_from_string("\\bALPHA\\s*[*+-]?=")
+	for n: Node in w.find_children("*", "GeometryInstance3D", true, false):
+		var g := n as GeometryInstance3D
+		if not g.is_visible_in_tree():
+			continue
+		var mat: Material = g.material_override
+		if mat == null and g is MeshInstance3D and (g as MeshInstance3D).mesh and (g as MeshInstance3D).mesh.get_surface_count() > 0:
+			mat = (g as MeshInstance3D).get_active_material(0)
+		elif mat == null and g is MultiMeshInstance3D and (g as MultiMeshInstance3D).multimesh and (g as MultiMeshInstance3D).multimesh.mesh and (g as MultiMeshInstance3D).multimesh.mesh.get_surface_count() > 0:
+			mat = (g as MultiMeshInstance3D).multimesh.mesh.surface_get_material(0)
+		if mat is BaseMaterial3D and (mat as BaseMaterial3D).transparency == BaseMaterial3D.TRANSPARENCY_ALPHA:
+			out.append(g)
+		elif mat is ShaderMaterial and (mat as ShaderMaterial).shader:
+			var s: Shader = (mat as ShaderMaterial).shader
+			if not known.has(s):
+				known[s] = blend.search(s.code) != null and not s.code.contains("ALPHA_SCISSOR_THRESHOLD")
+			if known[s]:
+				out.append(g)
+	return out
 
 
 static func _all(nodes: Array[Node], p: StringName, v: Variant) -> Callable:
