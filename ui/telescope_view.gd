@@ -48,6 +48,7 @@ var _dist: float = 62.0
 var _focus := Vector3.ZERO
 var _focus_goal := Vector3.ZERO
 var _look_i: int = 0
+var _zoom: Tween
 var _spot_t: Dictionary = {}
 var _drag: bool = false
 
@@ -97,6 +98,7 @@ func close_view() -> void:
 	if not is_open:
 		return
 	is_open = false
+	_stop_zoom()
 	_root.visible = false
 	for c: Node in _root.get_children():
 		c.queue_free()
@@ -534,10 +536,19 @@ func _zoom_to(i: int, instant: bool = false) -> void:
 		_show_remote(i)
 		return
 	Audio.play("whoosh", 1.2, -10.0)
-	var tw := create_tween()
-	tw.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 0.0, 1.0, 0.35)
-	tw.tween_callback(_show_remote.bind(i))
-	tw.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 1.0, 0.0, 0.5)
+	_stop_zoom()
+	_zoom = create_tween()
+	_zoom.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 0.0, 1.0, 0.35)
+	_zoom.tween_callback(_show_remote.bind(i))
+	_zoom.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 1.0, 0.0, 0.5)
+
+
+## The fade to a picked world ends with the telescope, and with the next pick: it still built its
+## picture after closing, in a view that was gone, and two picks in a row built two.
+func _stop_zoom() -> void:
+	if _zoom:
+		_zoom.kill()
+	_zoom = null
 
 
 func _suns_for(planet_id: String, au: float) -> Dictionary:
