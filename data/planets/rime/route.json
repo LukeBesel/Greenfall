@@ -228,7 +228,7 @@
      "type": "tower", "target": 4,
      "lines": ["Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."]},
     {"hubs": "rest"},
-    {"id": "rime_exit", "text": "Clean 15% of Rime", "type": "planet_pct", "target": 0.15,
+    {"id": "rime_exit", "text": "Clean 10% of Rime", "type": "planet_pct", "target": 0.10,
      "desc": "Clear the marked hexes. Then we can fly to Anvil.",
      "lines": ["The domes are fogging up again, Lumi. And look at the heat bill. Anvil bought enough for a whole city."]}
   ],

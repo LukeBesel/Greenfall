@@ -459,7 +459,7 @@ msgstr "Bau die Rakete"
 msgid "Needs the Rocket Cargo research"
 msgstr "Benötigt die Forschung Raketenfracht"
 
-#: automation/rocket_tiers.gd:70 systems/homeward.gd:884
+#: automation/rocket_tiers.gd:70 systems/homeward.gd:893
 msgid "Not enough %s or Parts"
 msgstr "Nicht genug %s oder Teile"
 
@@ -579,11 +579,11 @@ msgstr "Die Vögel finden dich jetzt ganz in Ordnung. Krümeltüte zu deiner Sam
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "Die Katze hat beschlossen, dass du zu ihr gehörst. Darf ich vorstellen: %s. Sie wohnt jetzt an dieser Basis."
 
-#: fauna/fauna.gd:3093 ui/subtitles.gd:865
+#: fauna/fauna.gd:3100 ui/subtitles.gd:865
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Neue Sichtung: %s. Steht jetzt im Kodex."
 
-#: fauna/fauna.gd:3182
+#: fauna/fauna.gd:3189
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto gemacht: %s. Es ist in deiner Sammlung."
 
@@ -723,8 +723,8 @@ msgstr "ZUSAMMEN BLÜHEN WIR AUF"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LICHT  WASSER  LEBEN"
 
-#: planet/orbit_layers.gd:319 planet/sites/orbit_sites.gd:499 robots/sphere/command_overlay.gd:215
-#: robots/sphere/command_overlay.gd:296 story/treasures.gd:257 ui/bench_bots.gd:237
+#: planet/orbit_layers.gd:319 planet/sites/orbit_sites.gd:499 robots/sphere/command_overlay.gd:292
+#: robots/sphere/command_overlay.gd:373 story/treasures.gd:257 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "Basis %d"
@@ -769,7 +769,7 @@ msgstr "Repariere die Wendbrücke"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Drück am Westende der Brücke {interact}."
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4404
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4409
 msgid "Find Parts in trash on the west bank."
 msgstr "Such am Westufer im Müll nach Teilen."
 
@@ -833,177 +833,177 @@ msgstr "E   Mit dem Lift hoch und mit dem Gleiter fliegen"
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
 msgstr "%s ist sauber, also fahren die Roboter weiter nach %s. Ab jetzt ziehen fertige Teams dorthin, wo noch Müll liegt."
 
-#: planet/orbit/orbit_crews.gd:267
+#: planet/orbit/orbit_crews.gd:288
 msgid "Since your last visit to %s"
 msgstr "Seit deinem letzten Besuch (%s)"
 
-#: planet/orbit/orbit_crews.gd:314
+#: planet/orbit/orbit_crews.gd:335
 msgid "Your robot cleaned a hex."
 msgstr "Dein Roboter hat ein Hexfeld geräumt."
 
-#: planet/orbit/orbit_crews.gd:327
+#: planet/orbit/orbit_crews.gd:348
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "Gebiet sauber! Markiere ein neues Ziel in der Roboterzentrale oder lass dein Team weitermachen."
 
 #: planet/planets/anvil/cast_crane.gd:359 planet/planets/anvil/cast_furnace.gd:141 planet/planets/anvil/cast_ladle.gd:310
 msgid "Step off"
-msgstr ""
+msgstr "Absteigen"
 
 #: planet/planets/anvil/cast_crane.gd:561
 msgid "~ We have enough of that one. It goes back."
-msgstr ""
+msgstr "~ Davon haben wir genug. Das kommt zurück."
 
 #: planet/planets/anvil/cast_crane.gd:561
 msgid "~ Not for this ring. It goes back to its place."
-msgstr ""
+msgstr "~ Nicht für diesen Ring. Das kommt zurück an seinen Platz."
 
 #: planet/planets/anvil/cast_crane.gd:862
 msgid "Hold: wind it on"
-msgstr ""
+msgstr "Halten: aufdrehen"
 
 #: planet/planets/anvil/cast_crane.gd:863
 msgid "Drive the crane"
-msgstr ""
+msgstr "Den Kran fahren"
 
 #: planet/planets/anvil/cast_crane.gd:863
 msgid "Hold: lower"
-msgstr ""
+msgstr "Halten: senken"
 
 #: planet/planets/anvil/cast_crane.gd:863
 msgid "Hold: set down"
-msgstr ""
+msgstr "Halten: absetzen"
 
 #: planet/planets/anvil/cast_crane.gd:872
 msgid "~ The derrick by the mast takes it from here"
-msgstr ""
+msgstr "~ Ab hier übernimmt der Derrick am Mast"
 
 #: planet/planets/anvil/cast_crane.gd:874
 msgid "E   Hold to wind the ring onto the mast"
-msgstr ""
+msgstr "E   Halten, um den Ring auf den Mast zu drehen"
 
 #: planet/planets/anvil/cast_crane.gd:874
 msgid "E   Hold to wind the lamp onto the mast"
-msgstr ""
+msgstr "E   Halten, um die Lampe auf den Mast zu drehen"
 
 #: planet/planets/anvil/cast_crane.gd:880
 msgid "E   Hold to set it down"
-msgstr ""
+msgstr "E   Halten, um es abzusetzen"
 
 #: planet/planets/anvil/cast_crane.gd:882
 msgid "~ Bring it over the furnace"
-msgstr ""
+msgstr "~ Bring es über den Ofen"
 
 #: planet/planets/anvil/cast_crane.gd:883
 msgid "~ Bring it to the mast"
-msgstr ""
+msgstr "~ Bring es zum Mast"
 
 #: planet/planets/anvil/cast_crane.gd:883
 msgid "~ Bring it to its place"
-msgstr ""
+msgstr "~ Bring es an seinen Platz"
 
 #: planet/planets/anvil/cast_crane.gd:885
 msgid "E   Hold to lower the hook"
-msgstr ""
+msgstr "E   Halten, um den Haken zu senken"
 
 #: planet/planets/anvil/cast_crane.gd:885
 msgid "~ Drive the hook over the casting"
-msgstr ""
+msgstr "~ Fahr den Haken über das Gussstück"
 
 #: planet/planets/anvil/cast_crane.gd:887
 msgid "E   Hold to lower the magnet"
-msgstr ""
+msgstr "E   Halten, um den Magneten zu senken"
 
 #: planet/planets/anvil/cast_crane.gd:888
 msgid "~ Drive the magnet over a crate"
-msgstr ""
+msgstr "~ Fahr den Magneten über eine Kiste"
 
 #: planet/planets/anvil/cast_furnace.gd:222
 msgid "More air"
-msgstr ""
+msgstr "Mehr Luft"
 
 #: planet/planets/anvil/cast_furnace.gd:222
 msgid "Less air"
-msgstr ""
+msgstr "Weniger Luft"
 
 #: planet/planets/anvil/cast_furnace.gd:229
 msgid "~ Just right. Melted: %d of 100"
-msgstr ""
+msgstr "~ Genau richtig. Geschmolzen: %d von 100"
 
 #: planet/planets/anvil/cast_furnace.gd:232
 msgid "~ Good. The needle is on its way"
-msgstr ""
+msgstr "~ Gut. Der Zeiger ist unterwegs"
 
 #: planet/planets/anvil/cast_furnace.gd:233
 msgid "~ Too cold. Give it more air"
-msgstr ""
+msgstr "~ Zu kalt. Gib mehr Luft"
 
 #: planet/planets/anvil/cast_furnace.gd:233
 msgid "~ Too hot. Give it less air"
-msgstr ""
+msgstr "~ Zu heiß. Gib weniger Luft"
 
 #: planet/planets/anvil/cast_ladle.gd:618
 msgid "Choose a vent"
-msgstr ""
+msgstr "Klappe wählen"
 
 #: planet/planets/anvil/cast_ladle.gd:618
 msgid "Hold: let the air in"
-msgstr ""
+msgstr "Halten: Luft einlassen"
 
 #: planet/planets/anvil/cast_ladle.gd:620
 msgid "Turn the mould"
-msgstr ""
+msgstr "Die Form drehen"
 
 #: planet/planets/anvil/cast_ladle.gd:620 planet/planets/anvil/cast_ladle.gd:621
 msgid "Hold: pour"
-msgstr ""
+msgstr "Halten: gießen"
 
 #: planet/planets/anvil/cast_ladle.gd:621
 msgid "Roll the ladle"
-msgstr ""
+msgstr "Die Pfanne rollen"
 
 #: planet/planets/anvil/cast_ladle.gd:629
 msgid "~ This side is cool enough for now. Go to the brightest"
-msgstr ""
+msgstr "~ Diese Seite ist erst mal kühl genug. Nimm die hellste"
 
 #: planet/planets/anvil/cast_ladle.gd:630
 msgid "~ Good. It is losing its glow"
-msgstr ""
+msgstr "~ Gut. Das Glühen lässt nach"
 
 #: planet/planets/anvil/cast_ladle.gd:630
 msgid "E   Hold to let the air in"
-msgstr ""
+msgstr "E   Halten, um Luft einzulassen"
 
 #: planet/planets/anvil/cast_ladle.gd:632
 msgid "~ The furnace fills the ladle"
-msgstr ""
+msgstr "~ Der Ofen füllt die Pfanne"
 
 #: planet/planets/anvil/cast_ladle.gd:635
 msgid "~ Roll the ladle to the cup"
-msgstr ""
+msgstr "~ Roll die Pfanne zum Trichter"
 
 #: planet/planets/anvil/cast_ladle.gd:637
 msgid "~ This half is ahead. Let it settle and roll to the other cup"
-msgstr ""
+msgstr "~ Diese Hälfte ist voraus. Lass sie ruhen und roll zum anderen Trichter"
 
 #: planet/planets/anvil/cast_ladle.gd:639
 msgid "~ Too much, it spits. Let it sink back a little"
-msgstr ""
+msgstr "~ Zu viel, es spritzt. Lass es etwas absinken"
 
 #: planet/planets/anvil/cast_ladle.gd:642
 msgid "~ This side is full. Turn the mould"
-msgstr ""
+msgstr "~ Diese Seite ist voll. Dreh die Form"
 
 #: planet/planets/anvil/cast_ladle.gd:643
 msgid "~ A good stream. Filled: %d of 100"
-msgstr ""
+msgstr "~ Ein guter Strahl. Gefüllt: %d von 100"
 
 #: planet/planets/anvil/cast_ladle.gd:644
 msgid "~ A little more"
-msgstr ""
+msgstr "~ Noch ein bisschen"
 
 #: planet/planets/anvil/cast_ladle.gd:644
 msgid "~ Hold it tipped until it runs"
-msgstr ""
+msgstr "~ Halt sie gekippt, bis es läuft"
 
 #: planet/planets/anvil/finish_scene.gd:53
 msgid "The last furnace is out. The sky over Anvil clears."
@@ -1011,27 +1011,27 @@ msgstr "Der letzte Ofen ist aus. Der Himmel über Anvil klart auf."
 
 #: planet/planets/anvil/light_words.gd:7
 msgid "%s   pull the cover off"
-msgstr ""
+msgstr "%s   die Plane abziehen"
 
 #: planet/planets/anvil/light_words.gd:8
 msgid "%s   climb up to the crane"
-msgstr ""
+msgstr "%s   zum Kran hinaufklettern"
 
 #: planet/planets/anvil/light_words.gd:9
 msgid "%s   tend the furnace"
-msgstr ""
+msgstr "%s   den Ofen hüten"
 
 #: planet/planets/anvil/light_words.gd:10
 msgid "%s   take the ladle"
-msgstr ""
+msgstr "%s   die Pfanne nehmen"
 
 #: planet/planets/anvil/light_words.gd:11
 msgid "%s   cool the ring"
-msgstr ""
+msgstr "%s   den Ring kühlen"
 
 #: planet/planets/anvil/light_words.gd:12
 msgid "%s   open the mould"
-msgstr ""
+msgstr "%s   die Form öffnen"
 
 #: planet/planets/anvil/light_words.gd:13 planet/planets/ochre/moments/ochre_moment_camps.gd:472
 msgid "%s   throw the switch"
@@ -1039,275 +1039,275 @@ msgstr "%s   den Schalter umlegen"
 
 #: planet/planets/anvil/light_words.gd:15
 msgid "Somebody has greased these machines every spring, Lumi. I think I know who."
-msgstr ""
+msgstr "Jemand hat diese Maschinen jeden Frühling geschmiert, Lumi. Ich glaube, ich weiß, wer."
 
 #: planet/planets/anvil/light_words.gd:18
 msgid "Bellford has lit every lamp on the bridge. It is noon there, Lumi."
-msgstr ""
+msgstr "Bellford hat alle Lampen auf der Brücke angemacht. Dort ist gerade Mittag, Lumi."
 
 #: planet/planets/anvil/light_words.gd:18
 msgid "They say you should see it anyway."
-msgstr ""
+msgstr "Sie sagen, du sollst es trotzdem sehen."
 
 #: planet/planets/anvil/light_words.gd:19
 msgid "That was OH-7's horn. Once to say thank you, and once because he likes the horn."
-msgstr ""
+msgstr "Das war die Hupe von OH-7. Einmal zum Dank, und einmal, weil er die Hupe mag."
 
 #: planet/planets/anvil/light_words.gd:20
 msgid "Tidewell is ringing the harbour bell. They kept one back, just for this."
-msgstr ""
+msgstr "Tidewell läutet die Hafenglocke. Eine haben sie behalten, nur für das hier."
 
 #: planet/planets/anvil/light_words.gd:21
 msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
-msgstr ""
+msgstr "Rime hat keine Glocke und keine Hupe. Dafür steht dort jetzt in jedem Fenster eine Lampe."
 
 #: planet/planets/anvil/light_words.gd:21
 msgid "It looks warm down there. I never thought I would say that."
-msgstr ""
+msgstr "Da unten sieht es warm aus. Ich hätte nie gedacht, dass ich das mal sage."
 
 #: planet/planets/anvil/light_words.gd:22
 msgid "The window in the head office has gone dark, and nobody is counting."
-msgstr ""
+msgstr "Das Fenster in der Zentrale ist dunkel geworden, und niemand zählt."
 
 #: planet/planets/anvil/light_words.gd:22
 msgid "It's all right. He has only gone outside to look."
-msgstr ""
+msgstr "Alles gut. Er ist nur rausgegangen, um zu schauen."
 
 #: planet/planets/anvil/light_words.gd:25
 msgid "One from each of them."
-msgstr ""
+msgstr "Einer von jedem."
 
 #: planet/planets/anvil/light_words.gd:26
 msgid "Five colours, and together they come out white."
-msgstr ""
+msgstr "Fünf Farben, und zusammen werden sie weiß."
 
 #: planet/planets/anvil/light_words.gd:27
 msgid "I can see it from the Cradle, Lumi. I don't even need the good telescope."
-msgstr ""
+msgstr "Ich sehe es von der Cradle aus, Lumi. Ich brauche nicht mal das gute Teleskop."
 
 #: planet/planets/anvil/light_words.gd:28
 msgid "Leave it on, please."
-msgstr ""
+msgstr "Lass es bitte an."
 
 #: planet/planets/anvil/light_words.gd:30
 msgid "The home light is lit."
-msgstr ""
+msgstr "Das Heimatlicht brennt."
 
 #: planet/planets/anvil/nine_words.gd:20
 msgid "slide the shed doors open"
-msgstr ""
+msgstr "die Schuppentore aufschieben"
 
 #: planet/planets/anvil/nine_words.gd:21
 msgid "put the fuse in"
-msgstr ""
+msgstr "die Sicherung einsetzen"
 
 #: planet/planets/anvil/nine_words.gd:22
 msgid "let the brake off"
-msgstr ""
+msgstr "die Bremse lösen"
 
 #: planet/planets/anvil/nine_words.gd:23
 msgid "climb into Engine Nine"
-msgstr ""
+msgstr "in Lok Neun steigen"
 
 #: planet/planets/anvil/nine_words.gd:24 planet/planets/anvil/nine_words.gd:80
 msgid "climb down"
-msgstr ""
+msgstr "hinunterklettern"
 
 #: planet/planets/anvil/nine_words.gd:25
 msgid "read the waybill"
-msgstr ""
+msgstr "den Frachtbrief lesen"
 
 #: planet/planets/anvil/nine_words.gd:26
 msgid "read the potters' order"
-msgstr ""
+msgstr "die Bestellung der Töpferei lesen"
 
 #: planet/planets/anvil/nine_words.gd:27
 msgid "read the driver's book"
-msgstr ""
+msgstr "das Buch des Lokführers lesen"
 
 #: planet/planets/anvil/nine_words.gd:28
 msgid "let the last wagons go"
-msgstr ""
+msgstr "die letzten Wagen abkuppeln"
 
 #: planet/planets/anvil/nine_words.gd:29
 msgid "hook the chain onto the pipe"
-msgstr ""
+msgstr "die Kette ans Rohr haken"
 
 #: planet/planets/anvil/nine_words.gd:30
 msgid "sound the horn"
-msgstr ""
+msgstr "die Hupe betätigen"
 
 #: planet/planets/anvil/nine_words.gd:31
 msgid "load the pots"
-msgstr ""
+msgstr "die Töpfe verladen"
 
 #: planet/planets/anvil/nine_words.gd:32
 msgid "hold to fill the water wagon"
-msgstr ""
+msgstr "halten, um den Wasserwagen zu füllen"
 
 #: planet/planets/anvil/nine_words.gd:33
 msgid "leave the wagon here"
-msgstr ""
+msgstr "den Wagen hier abstellen"
 
 #: planet/planets/anvil/nine_words.gd:34
 msgid "leave the coal wagon here"
-msgstr ""
+msgstr "den Kohlewagen hier abstellen"
 
 #: planet/planets/anvil/nine_words.gd:41
 msgid "Hold forward to drive."
-msgstr ""
+msgstr "Halte vorwärts, um zu fahren."
 
 #: planet/planets/anvil/nine_words.gd:42
 msgid "The line is clear. Drive on."
-msgstr ""
+msgstr "Die Strecke ist frei. Fahr weiter."
 
 #: planet/planets/anvil/nine_words.gd:43
 msgid "Set the points, then back up to the wagon."
-msgstr ""
+msgstr "Stell die Weiche und setz dann zum Wagen zurück."
 
 #: planet/planets/anvil/nine_words.gd:44
 msgid "Back up gently until it couples."
-msgstr ""
+msgstr "Setz sachte zurück, bis er einkuppelt."
 
 #: planet/planets/anvil/nine_words.gd:45
 msgid "Back into the siding, to the white mark."
-msgstr ""
+msgstr "Setz ins Abstellgleis zurück, bis zur weißen Marke."
 
 #: planet/planets/anvil/nine_words.gd:46
 msgid "Set the points to the empty siding."
-msgstr ""
+msgstr "Stell die Weiche auf das leere Abstellgleis."
 
 #: planet/planets/anvil/nine_words.gd:47
 msgid "Pull forward, past the points."
-msgstr ""
+msgstr "Zieh vor, bis hinter die Weiche."
 
 #: planet/planets/anvil/nine_words.gd:48
 msgid "Stop on the white mark."
-msgstr ""
+msgstr "Halt an der weißen Marke."
 
 #: planet/planets/anvil/nine_words.gd:49
 msgid "A little too far. Back up to the white mark."
-msgstr ""
+msgstr "Etwas zu weit. Setz zur weißen Marke zurück."
 
 #: planet/planets/anvil/nine_words.gd:50
 msgid "Good. Climb down and hook the chain onto the pipe."
-msgstr ""
+msgstr "Gut. Steig ab und hak die Kette ans Rohr."
 
 #: planet/planets/anvil/nine_words.gd:51
 msgid "Back up. The chain pulls the pipe off the rails."
-msgstr ""
+msgstr "Setz zurück. Die Kette zieht das Rohr von den Schienen."
 
 #: planet/planets/anvil/nine_words.gd:52
 msgid "The signal is red. Set the points straight on."
-msgstr ""
+msgstr "Das Signal ist rot. Stell die Weiche geradeaus."
 
 #: planet/planets/anvil/nine_words.gd:53
 msgid "A coal wagon has rolled out onto the line. Push it along, gently."
-msgstr ""
+msgstr "Ein Kohlewagen ist auf die Strecke gerollt. Schieb ihn sachte vor dir her."
 
 #: planet/planets/anvil/nine_words.gd:54
 msgid "Set the points to the side track for the coal wagon."
-msgstr ""
+msgstr "Stell die Weiche für den Kohlewagen auf das Nebengleis."
 
 #: planet/planets/anvil/nine_words.gd:55
 msgid "Push the coal wagon into the side track."
-msgstr ""
+msgstr "Schieb den Kohlewagen auf das Nebengleis."
 
 #: planet/planets/anvil/nine_words.gd:56
 msgid "Back out, past the points."
-msgstr ""
+msgstr "Setz wieder heraus, bis hinter die Weiche."
 
 #: planet/planets/anvil/nine_words.gd:57
 msgid "Set the points straight on."
-msgstr ""
+msgstr "Stell die Weiche geradeaus."
 
 #: planet/planets/anvil/nine_words.gd:58
 msgid "Bring an empty bay under the loader."
-msgstr ""
+msgstr "Bring ein leeres Fach unter den Lader."
 
 #: planet/planets/anvil/nine_words.gd:59
 msgid "Bring the water wagon under the crane."
-msgstr ""
+msgstr "Bring den Wasserwagen unter den Kran."
 
 #: planet/planets/anvil/nine_words.gd:60
 msgid "Pull forward, over the points."
-msgstr ""
+msgstr "Zieh vor, über die Weiche."
 
 #: planet/planets/anvil/nine_words.gd:61
 msgid "Turn the table to the garden with the wagon's sign."
-msgstr ""
+msgstr "Dreh die Scheibe zum Garten mit dem Zeichen des Wagens."
 
 #: planet/planets/anvil/nine_words.gd:62
 msgid "Set the points to the turntable."
-msgstr ""
+msgstr "Stell die Weiche zur Drehscheibe."
 
 #: planet/planets/anvil/nine_words.gd:63
 msgid "Back the last wagon into its garden."
-msgstr ""
+msgstr "Setz den letzten Wagen in seinen Garten zurück."
 
 #: planet/planets/anvil/nine_words.gd:64
 msgid "That is far enough. The work is behind you."
-msgstr ""
+msgstr "Das ist weit genug. Die Arbeit liegt hinter dir."
 
 #: planet/planets/anvil/nine_words.gd:70
 msgid "%s  %d m"
-msgstr ""
+msgstr "%s  %d m"
 
 #: planet/planets/anvil/nine_words.gd:76
 msgid "drive, forward and back"
-msgstr ""
+msgstr "fahren, vor und zurück"
 
 #: planet/planets/anvil/nine_words.gd:77
 msgid "points ahead: left or right"
-msgstr ""
+msgstr "Weiche voraus: links oder rechts"
 
 #: planet/planets/anvil/nine_words.gd:78
 msgid "turn the table"
-msgstr ""
+msgstr "die Scheibe drehen"
 
 #: planet/planets/anvil/nine_words.gd:79
 msgid "choose the coupling"
-msgstr ""
+msgstr "die Kupplung wählen"
 
 #: planet/planets/anvil/nine_words.gd:86
 msgid "A bit fast. No harm done."
-msgstr ""
+msgstr "Etwas schnell. Nichts passiert."
 
 #: planet/planets/anvil/nine_words.gd:87
 msgid "The rails are clear."
-msgstr ""
+msgstr "Die Schienen sind frei."
 
 #: planet/planets/anvil/nine_words.gd:88
 msgid "A bell answers from the garden."
-msgstr ""
+msgstr "Aus dem Garten antwortet eine Glocke."
 
 #: planet/planets/anvil/nine_words.gd:89
 msgid "The water wagon is full."
-msgstr ""
+msgstr "Der Wasserwagen ist voll."
 
 #: planet/planets/anvil/nine_words.gd:90
 msgid "All three bays are full."
-msgstr ""
+msgstr "Alle drei Fächer sind voll."
 
 #: planet/planets/anvil/nine_words.gd:91
 msgid "The coal wagon is out of the way."
-msgstr ""
+msgstr "Der Kohlewagen ist aus dem Weg."
 
 #: planet/planets/anvil/nine_words.gd:92
 msgid "Engine Nine: every wagon delivered."
-msgstr ""
+msgstr "Lok Neun: alle Wagen ausgeliefert."
 
 #: planet/planets/anvil/nine_words.gd:98
 msgid "soil"
-msgstr ""
+msgstr "Erde"
 
 #: planet/planets/anvil/nine_words.gd:99
 msgid "water"
-msgstr ""
+msgstr "Wasser"
 
 #: planet/planets/anvil/nine_words.gd:100
 msgid "saplings"
-msgstr ""
+msgstr "Setzlinge"
 
 #: planet/planets/anvil/nine_words.gd:101 data/currencies.json:local.ochre.unit
 msgid "glass"
@@ -1315,123 +1315,123 @@ msgstr "Glas"
 
 #: planet/planets/anvil/nine_words.gd:102
 msgid "pots"
-msgstr ""
+msgstr "Töpfe"
 
 #: planet/planets/anvil/nine_words.gd:107
 msgid "Delivered: %s."
-msgstr ""
+msgstr "Ausgeliefert: %s."
 
 #: planet/planets/anvil/nine_words.gd:112
 msgid "Coupled: %s."
-msgstr ""
+msgstr "Angekuppelt: %s."
 
 #: planet/planets/anvil/nine_words.gd:119
 msgid "There it is. Swept floor, oiled wheels. Somebody looked after this engine."
-msgstr ""
+msgstr "Da ist sie. Gefegter Boden, geölte Räder. Um diese Lok hat sich jemand gekümmert."
 
 #: planet/planets/anvil/nine_words.gd:120
 msgid "It starts at the first try. I have not said that about many things on Anvil."
-msgstr ""
+msgstr "Sie springt beim ersten Versuch an. Das habe ich auf Anvil noch nicht oft gesagt."
 
 #: planet/planets/anvil/nine_words.gd:121
 msgid "The sidings are a puzzle, Lumi. One of them is empty. I would use it."
-msgstr ""
+msgstr "Die Abstellgleise sind ein Rätsel, Lumi. Eins davon ist leer. Das würde ich nutzen."
 
 #: planet/planets/anvil/nine_words.gd:122
 msgid "That's the whole list. Off you go, garden train."
-msgstr ""
+msgstr "Das ist die ganze Liste. Ab mit dir, Gartenzug."
 
 #: planet/planets/anvil/nine_words.gd:123
 msgid "A pipe across the rails. There is a chain on the front of the engine."
-msgstr ""
+msgstr "Ein Rohr quer über den Schienen. Vorn an der Lok hängt eine Kette."
 
 #: planet/planets/anvil/nine_words.gd:124
 msgid "Red again. There is a side track behind it. That will do for a coal wagon."
-msgstr ""
+msgstr "Wieder rot. Dahinter liegt ein Nebengleis. Für einen Kohlewagen reicht das."
 
 #: planet/planets/anvil/nine_words.gd:125
 msgid "Red. He stopped here every night, for nobody at all. Rules are rules."
-msgstr ""
+msgstr "Rot. Hier hat er jede Nacht gehalten, für gar niemanden. Vorschrift ist Vorschrift."
 
 #: planet/planets/anvil/nine_words.gd:126
 msgid "That coal wagon has gone for a walk. Take it with you to the next side track."
-msgstr ""
+msgstr "Der Kohlewagen da hat einen Spaziergang gemacht. Nimm ihn mit bis zum nächsten Nebengleis."
 
 #: planet/planets/anvil/nine_words.gd:127
 msgid "Look at that. Every light out there used to be a furnace. Now some of them are windows."
-msgstr ""
+msgstr "Sieh dir das an. Jedes Licht da draußen war mal ein Ofen. Jetzt sind manche davon Fenster."
 
 #: planet/planets/anvil/nine_words.gd:128
 msgid "A gate, and nobody to open it. He must have had a way of asking."
-msgstr ""
+msgstr "Ein Tor, und niemand, der es öffnet. Irgendwie muss er sich gemeldet haben."
 
 #: planet/planets/anvil/nine_words.gd:129
 msgid "Did you hear that? Somebody hung a bell in that garden, just to answer him."
-msgstr ""
+msgstr "Hast du das gehört? Jemand hat in dem Garten eine Glocke aufgehängt, nur um ihm zu antworten."
 
 #: planet/planets/anvil/nine_words.gd:130
 msgid "Three hundred pots, all fired and never collected. They were waiting for a train."
-msgstr ""
+msgstr "Dreihundert Töpfe, fertig gebrannt und nie abgeholt. Sie haben auf einen Zug gewartet."
 
 #: planet/planets/anvil/nine_words.gd:131
 msgid "I would like to see what grows in those."
-msgstr ""
+msgstr "Ich möchte gern sehen, was darin wächst."
 
 #: planet/planets/anvil/nine_words.gd:132
 msgid "The crane still has water. It has been running all this time, one drip a minute."
-msgstr ""
+msgstr "Der Kran hat noch Wasser. Er lief die ganze Zeit, ein Tropfen pro Minute."
 
 #: planet/planets/anvil/nine_words.gd:133
 msgid "Full. That is a lot of watering cans."
-msgstr ""
+msgstr "Voll. Das sind eine Menge Gießkannen."
 
 #: planet/planets/anvil/nine_words.gd:134
 msgid "The dust is thinner here. I can almost see your wheels from up here, Lumi."
-msgstr ""
+msgstr "Hier ist der Staub dünner. Ich kann von hier oben fast deine Räder sehen, Lumi."
 
 #: planet/planets/anvil/nine_words.gd:135
 msgid "Another bell. There must be one in every garden along this line."
-msgstr ""
+msgstr "Noch eine Glocke. An dieser Strecke muss es in jedem Garten eine geben."
 
 #: planet/planets/anvil/nine_words.gd:136
 msgid "A little downhill from here. Heavy trains take their time to stop, so give it some."
-msgstr ""
+msgstr "Ab hier geht es leicht bergab. Schwere Züge bremsen langsam, also lass dir Platz."
 
 #: planet/planets/anvil/nine_words.gd:137
 msgid "Five tracks, five gardens. He built himself a railway station for vegetables."
-msgstr ""
+msgstr "Fünf Gleise, fünf Gärten. Er hat sich einen Bahnhof für Gemüse gebaut."
 
 #: planet/planets/anvil/nine_words.gd:138
 msgid "One home. The bed was already dug. It was only waiting for the soil."
-msgstr ""
+msgstr "Einer ist zu Hause. Das Beet war schon umgegraben. Es hat nur auf die Erde gewartet."
 
 #: planet/planets/anvil/nine_words.gd:139
 msgid "That was the last one. It is very quiet down there now. Nice quiet."
-msgstr ""
+msgstr "Das war der letzte. Da unten ist es jetzt ganz still. Schön still."
 
 #: planet/planets/anvil/nine_words.gd:146
 msgid "Look up, Lumi. The terraces."
-msgstr ""
+msgstr "Schau nach oben, Lumi. Die Terrassen."
 
 #: planet/planets/anvil/nine_words.gd:147
 msgid "They must have waited for the train to come in. Now they are all putting their lights on."
-msgstr ""
+msgstr "Sie haben wohl auf den Zug gewartet. Jetzt machen sie alle ihre Lichter an."
 
 #: planet/planets/anvil/nine_words.gd:148
 msgid "One line a night, for years. He never wrote down why. I think he didn't know it was kindness."
-msgstr ""
+msgstr "Eine Zeile pro Nacht, jahrelang. Er hat nie aufgeschrieben, warum. Ich glaube, er wusste nicht, dass es Güte war."
 
 #: planet/planets/anvil/nine_words.gd:149
 msgid "There are more pots than gardens on that list. So there are more gardens. Let's find them."
-msgstr ""
+msgstr "Auf der Liste stehen mehr Töpfe als Gärten. Also gibt es noch mehr Gärten. Suchen wir sie."
 
 #: planet/planets/anvil/nine_words.gd:157
 msgid "W A Y B I L L"
-msgstr ""
+msgstr "F R A C H T B R I E F"
 
 #: planet/planets/anvil/nine_words.gd:157
 msgid "Night train, Engine Nine"
-msgstr ""
+msgstr "Nachtzug, Lok Neun"
 
 #: planet/planets/anvil/nine_words.gd:158
 msgid ""
@@ -1448,14 +1448,26 @@ msgid ""
 "Authorised by: none entered.\n"
 "Weight checked twice."
 msgstr ""
+"Hinter der Lok, in dieser Reihenfolge:\n"
+"\n"
+"1. Erde\n"
+"2. Wasser\n"
+"3. Setzlinge\n"
+"4. Glas\n"
+"\n"
+"In der Ziegelgasse dazu: Töpfe.\n"
+"\n"
+"Zweck der Fahrt: nicht eingetragen.\n"
+"Genehmigt von: nicht eingetragen.\n"
+"Gewicht doppelt geprüft."
 
 #: planet/planets/anvil/nine_words.gd:159
 msgid "K I L N   S T R E E T   P O T T E R S"
-msgstr ""
+msgstr "T Ö P F E R E I   Z I E G E L G A S S E"
 
 #: planet/planets/anvil/nine_words.gd:159
 msgid "Order, three hundred pots"
-msgstr ""
+msgstr "Bestellung, dreihundert Töpfe"
 
 #: planet/planets/anvil/nine_words.gd:160
 msgid ""
@@ -1468,14 +1480,22 @@ msgid ""
 "\n"
 "Note for the night shift: leave them on the platform. He comes just after midnight. He does not like to be thanked."
 msgstr ""
+"Dreihundert Blumentöpfe, schlicht, mit einem Loch im Boden.\n"
+"\n"
+"Bitte in jeden eine Nummer drücken, angefangen bei 1.\n"
+"\n"
+"Wofür: wollte der Kunde nicht sagen.\n"
+"Bezahlt: vollständig, in sehr kleinen Münzen, alle abgezählt.\n"
+"\n"
+"Hinweis für die Nachtschicht: auf dem Bahnsteig stehen lassen. Er kommt kurz nach Mitternacht. Er mag es nicht, wenn man sich bedankt."
 
 #: planet/planets/anvil/nine_words.gd:161
 msgid "E N G I N E   N I N E"
-msgstr ""
+msgstr "L O K   N E U N"
 
 #: planet/planets/anvil/nine_words.gd:161
 msgid "The driver's book"
-msgstr ""
+msgstr "Das Buch des Lokführers"
 
 #: planet/planets/anvil/nine_words.gd:162
 msgid ""
@@ -1493,6 +1513,19 @@ msgid ""
 "\n"
 "Night 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it."
 msgstr ""
+"Nacht 1. Einen Garten am Steinbruch gefunden. Zu melden. Er sah trocken aus. Erst Wasser gebracht.\n"
+"\n"
+"Nacht 2. Garten noch trocken. Mehr Wasser gebracht. Melde es morgen.\n"
+"\n"
+"Nacht 40. Vier Gärten. Erde gebracht. Lok steht nicht in den Büchern, also steht die Fahrt nicht in den Büchern.\n"
+"\n"
+"Nacht 212. Zwei Minuten Verspätung. Jemand hatte eine Lampe für mich angelassen. Lampe nicht gezählt.\n"
+"\n"
+"Nacht 900. Nach der Zahl der Gärten gefragt worden. Gesagt, ich zähle noch. Das stimmt.\n"
+"\n"
+"Nacht 1.306. Dreihundert Töpfe bestellt. Es wird mehr Gärten geben, als ich Nummern habe. Gut.\n"
+"\n"
+"Nacht 1.307. Zug halb zusammengestellt. Soll am Schreibtisch bleiben und zählen. Falls das jemand findet: Erde, Wasser, Setzlinge, Glas. Sie wissen, was damit zu tun ist."
 
 #: planet/planets/ochre/hubs.gd:359 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
@@ -2213,8 +2246,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "N"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:777 story/objectives.gd:4470
-#: story/objectives.gd:4542 story/waypoint_badge.gd:121
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4503
+#: story/objectives.gd:4575 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 
@@ -2274,71 +2307,71 @@ msgstr "Sinkt: ausruhen"
 msgid "FERRY"
 msgstr "FÄHRE"
 
-#: planet/planets/tidewell/lost_run.gd:465
+#: planet/planets/tidewell/lost_run.gd:467
 msgid "%s   read the ferry's log"
 msgstr "%s   das Logbuch der Fähre lesen"
 
-#: planet/planets/tidewell/lost_run.gd:466
+#: planet/planets/tidewell/lost_run.gd:468
 msgid "%s   hang up the Marigold's bell"
 msgstr "%s   die Glocke der Marigold aufhängen"
 
-#: planet/planets/tidewell/lost_run.gd:480
+#: planet/planets/tidewell/lost_run.gd:482
 msgid "The Marigold's bell hangs at the dock again. Everyone on her list got home."
 msgstr "Die Glocke der Marigold hängt wieder am Anleger. Alle auf ihrer Liste sind heil angekommen."
 
-#: planet/planets/tidewell/lost_run.gd:532
+#: planet/planets/tidewell/lost_run.gd:534
 msgid "%s   look through the spyglass"
 msgstr "%s   durch das Fernrohr schauen"
 
-#: planet/planets/tidewell/lost_run.gd:533
+#: planet/planets/tidewell/lost_run.gd:535
 msgid "%s   spread out the sea chart"
 msgstr "%s   die Seekarte ausbreiten"
 
-#: planet/planets/tidewell/lost_run.gd:692
+#: planet/planets/tidewell/lost_run.gd:694
 msgid "Sail into the ring."
 msgstr "Fahr in den Ring."
 
-#: planet/planets/tidewell/lost_run.gd:694
+#: planet/planets/tidewell/lost_run.gd:696
 msgid "Stop to lower the line."
 msgstr "Halt an und lass das Lot ab."
 
-#: planet/planets/tidewell/lost_run.gd:697
+#: planet/planets/tidewell/lost_run.gd:699
 msgid "Lower the line here."
 msgstr "Lass das Lot hier ab."
 
-#: planet/planets/tidewell/lost_run.gd:697
+#: planet/planets/tidewell/lost_run.gd:699
 msgid "Try another place."
 msgstr "Versuch es woanders."
 
-#: planet/planets/tidewell/lost_run.gd:699
+#: planet/planets/tidewell/lost_run.gd:701
 msgid "Shallower. Getting closer."
 msgstr "Flacher. Du kommst näher."
 
-#: planet/planets/tidewell/lost_run.gd:699
+#: planet/planets/tidewell/lost_run.gd:701
 msgid "Deeper. Wrong way."
 msgstr "Tiefer. Falsche Richtung."
 
-#: planet/planets/tidewell/lost_run.gd:699
+#: planet/planets/tidewell/lost_run.gd:701
 msgid "As deep as the last one."
 msgstr "So tief wie beim letzten Mal."
 
-#: planet/planets/tidewell/lost_run.gd:721
+#: planet/planets/tidewell/lost_run.gd:723
 msgid "%s   lower the sounding line"
 msgstr "%s   das Lot ablassen"
 
-#: planet/planets/tidewell/lost_run.gd:723
+#: planet/planets/tidewell/lost_run.gd:725
 msgid "%s   look down through the water glass"
 msgstr "%s   durch den Sichtkasten ins Wasser schauen"
 
-#: planet/planets/tidewell/lost_run.gd:797
+#: planet/planets/tidewell/lost_run.gd:799
 msgid "%d m, and a knock on wood. That is her deck."
 msgstr "%d m, und es klopft auf Holz. Das ist ihr Deck."
 
-#: planet/planets/tidewell/lost_run.gd:799
+#: planet/planets/tidewell/lost_run.gd:801
 msgid "%d m. On the lead: %s"
 msgstr "%d m. Am Lot: %s"
 
-#: planet/planets/tidewell/lost_run.gd:801
+#: planet/planets/tidewell/lost_run.gd:803
 msgid "A shoal of fish stands still over one spot. The marker shows it."
 msgstr "Ein Fischschwarm steht still über einer Stelle. Die Markierung zeigt sie dir."
 
@@ -2487,35 +2520,35 @@ msgstr ""
 "\n"
 "Alle von Bord. Zweimal gezählt. Sie haben uns direkt zum großen Schiff gebracht. Gönnt der alten Dame ihre Ruhe."
 
-#: planet/planets/tidewell/mail_run.gd:348
+#: planet/planets/tidewell/mail_run.gd:357
 msgid "%s   step off"
 msgstr "%s   aussteigen"
 
-#: planet/planets/tidewell/mail_run.gd:349
+#: planet/planets/tidewell/mail_run.gd:358
 msgid "%s   get the mail boat going"
 msgstr "%s   das Postboot in Gang bringen"
 
-#: planet/planets/tidewell/mail_run.gd:349
+#: planet/planets/tidewell/mail_run.gd:358
 msgid "%s   take the wheel"
 msgstr "%s   das Steuer übernehmen"
 
-#: planet/planets/tidewell/mail_run.gd:435
+#: planet/planets/tidewell/mail_run.gd:444
 msgid "%s   haul the sack aboard"
 msgstr "%s   den Sack an Bord ziehen"
 
-#: planet/planets/tidewell/mail_run.gd:440
+#: planet/planets/tidewell/mail_run.gd:449
 msgid "%s   raise the bell buoy"
 msgstr "%s   die Glockentonne aufrichten"
 
-#: planet/planets/tidewell/mail_run.gd:451
+#: planet/planets/tidewell/mail_run.gd:460
 msgid "%s   open the letter box"
 msgstr "%s   den Briefkasten öffnen"
 
-#: planet/planets/tidewell/mail_run.gd:451
+#: planet/planets/tidewell/mail_run.gd:460
 msgid "%s   post the letter"
 msgstr "%s   den Brief einwerfen"
 
-#: planet/planets/tidewell/mail_run.gd:520
+#: planet/planets/tidewell/mail_run.gd:529
 msgid "A postcard: %s"
 msgstr "Eine Postkarte: %s"
 
@@ -2729,212 +2762,212 @@ msgstr "„Sag dem Leuchtturm Gute Nacht von mir.“"
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr "„Wenn du das findest, schreib zurück. Ich habe alle Zeit der Welt.“"
 
-#: planet/planets/tidewell/song_run.gd:440
+#: planet/planets/tidewell/song_run.gd:452
 msgid "%s   read the page in the buoy"
 msgstr "%s   die Seite in der Boje lesen"
 
-#: planet/planets/tidewell/song_run.gd:446
+#: planet/planets/tidewell/song_run.gd:458
 msgid "%s   tie the clapper of the bell"
 msgstr "%s   den Klöppel der Glocke festbinden"
 
-#: planet/planets/tidewell/song_run.gd:467
+#: planet/planets/tidewell/song_run.gd:479
 msgid "%s   put the whale log in the box"
 msgstr "%s   das Waltagebuch in den Kasten legen"
 
-#: planet/planets/tidewell/song_run.gd:535
+#: planet/planets/tidewell/song_run.gd:547
 msgid "Something dark, bigger than the boat. It breathed, and now it is gone."
 msgstr "Etwas Dunkles, größer als das Boot. Es hat geatmet, und jetzt ist es weg."
 
-#: planet/planets/tidewell/song_run.gd:536
+#: planet/planets/tidewell/song_run.gd:548
 msgid "There it is again. It pulls something behind it."
 msgstr "Da ist er wieder. Er zieht etwas hinter sich her."
 
-#: planet/planets/tidewell/song_run.gd:536
+#: planet/planets/tidewell/song_run.gd:548
 msgid "It is tired. It hardly comes up any more."
 msgstr "Er ist müde. Er taucht kaum noch auf."
 
-#: planet/planets/tidewell/song_run.gd:616
+#: planet/planets/tidewell/song_run.gd:628
 msgid "Take the wheel of the mail boat."
 msgstr "Geh ans Steuer des Postboots."
 
-#: planet/planets/tidewell/song_run.gd:619
+#: planet/planets/tidewell/song_run.gd:631
 msgid "An old buoy from the school. There is a page in it."
 msgstr "Eine alte Boje von der Schule. Darin steckt eine Seite."
 
-#: planet/planets/tidewell/song_run.gd:621
+#: planet/planets/tidewell/song_run.gd:633
 msgid "It has to be over there. Follow the marker."
 msgstr "Es muss da drüben sein. Folge der Markierung."
 
-#: planet/planets/tidewell/song_run.gd:623
+#: planet/planets/tidewell/song_run.gd:635
 msgid "Very loud now. It is right here somewhere."
 msgstr "Jetzt ganz laut. Es muss hier irgendwo sein."
 
-#: planet/planets/tidewell/song_run.gd:625
+#: planet/planets/tidewell/song_run.gd:637
 msgid "The song is getting louder."
 msgstr "Das Lied wird lauter."
 
-#: planet/planets/tidewell/song_run.gd:626
+#: planet/planets/tidewell/song_run.gd:638
 msgid "The song is getting quieter. Turn the boat."
 msgstr "Das Lied wird leiser. Dreh das Boot."
 
-#: planet/planets/tidewell/song_run.gd:627 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
+#: planet/planets/tidewell/song_run.gd:639 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
 #: data/planets/tidewell/route.json:objectives[tw_song_3].desc
 msgid "Sail and listen. The rings on the water come from the song's side."
 msgstr "Fahr und lausche. Die Ringe auf dem Wasser kommen von da, wo das Lied ist."
 
-#: planet/planets/tidewell/song_run.gd:630
+#: planet/planets/tidewell/song_run.gd:642
 msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
 msgstr "Er hat Angst vor dem Boot. Warte, bis er wieder auftaucht, und fahr dann langsam."
 
-#: planet/planets/tidewell/song_run.gd:632
+#: planet/planets/tidewell/song_run.gd:644
 msgid "It is dragging the nets. Stay beside it."
 msgstr "Er schleppt die Netze weiter. Bleib neben ihm."
 
-#: planet/planets/tidewell/song_run.gd:633
+#: planet/planets/tidewell/song_run.gd:645
 msgid "Bring the boat slowly alongside and cut the net."
 msgstr "Fahr mit dem Boot langsam längsseits und schneide das Netz durch."
 
-#: planet/planets/tidewell/song_run.gd:636
+#: planet/planets/tidewell/song_run.gd:648
 msgid "It lies there all alone. Go back to it."
 msgstr "Er liegt dort ganz allein. Fahr zu ihm zurück."
 
-#: planet/planets/tidewell/song_run.gd:638
+#: planet/planets/tidewell/song_run.gd:650
 msgid "It breathes. Stay close."
 msgstr "Er atmet. Bleib nah bei ihm."
 
-#: planet/planets/tidewell/song_run.gd:639
+#: planet/planets/tidewell/song_run.gd:651
 msgid "Trash is drifting toward the whale. Catch it with the bow."
 msgstr "Müll treibt auf den Wal zu. Fang ihn mit dem Bug ab."
 
-#: planet/planets/tidewell/song_run.gd:642
+#: planet/planets/tidewell/song_run.gd:654
 msgid "Look at the water."
 msgstr "Sieh dir das Wasser an."
 
-#: planet/planets/tidewell/song_run.gd:644
+#: planet/planets/tidewell/song_run.gd:656
 msgid "Fish! Sail to the shoal and go round it."
 msgstr "Fische! Fahr zum Schwarm und dann um ihn herum."
 
-#: planet/planets/tidewell/song_run.gd:645
+#: planet/planets/tidewell/song_run.gd:657
 msgid "Sail round and round the fish, so that they bunch up."
 msgstr "Fahr immer wieder um die Fische herum, damit sie sich zusammendrängen."
 
-#: planet/planets/tidewell/song_run.gd:648
+#: planet/planets/tidewell/song_run.gd:660
 msgid "It can't hear where you are. Go back to it."
 msgstr "Er hört nicht, wo du bist. Fahr zu ihm zurück."
 
-#: planet/planets/tidewell/song_run.gd:650
+#: planet/planets/tidewell/song_run.gd:662
 msgid "It won't swim through trash. Clear the way with the bow."
 msgstr "Durch Müll schwimmt er nicht. Mach den Weg mit dem Bug frei."
 
-#: planet/planets/tidewell/song_run.gd:653 planet/planets/tidewell/song_run.gd:661 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
+#: planet/planets/tidewell/song_run.gd:665 planet/planets/tidewell/song_run.gd:673 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
 msgid "Sail slowly ahead. It follows the boat."
 msgstr "Fahr langsam voraus. Er folgt dem Boot."
 
-#: planet/planets/tidewell/song_run.gd:655 planet/planets/tidewell/song_run.gd:663
+#: planet/planets/tidewell/song_run.gd:667 planet/planets/tidewell/song_run.gd:675
 msgid "Listen."
 msgstr "Lausche."
 
-#: planet/planets/tidewell/song_run.gd:657
+#: planet/planets/tidewell/song_run.gd:669
 msgid "That is where it calls from. Sound the horn."
 msgstr "Von dort kommt der Ruf. Lass das Horn ertönen."
 
-#: planet/planets/tidewell/song_run.gd:658
+#: planet/planets/tidewell/song_run.gd:670
 msgid "It has to be over there. Point the bow at the marker."
 msgstr "Es muss dort drüben sein. Richte den Bug auf die Markierung."
 
-#: planet/planets/tidewell/song_run.gd:658
+#: planet/planets/tidewell/song_run.gd:670
 msgid "Something calls back. Turn the bow until the dial is full."
 msgstr "Etwas ruft zurück. Dreh den Bug, bis die Anzeige voll ist."
 
-#: planet/planets/tidewell/song_run.gd:660
+#: planet/planets/tidewell/song_run.gd:672
 msgid "The bell frightens it. Tie the clapper."
 msgstr "Die Glocke macht ihm Angst. Binde den Klöppel fest."
 
-#: planet/planets/tidewell/song_run.gd:663 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
+#: planet/planets/tidewell/song_run.gd:675 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
 msgid "The last stretch, out to deep water. It is right behind you."
 msgstr "Das letzte Stück, hinaus ins tiefe Wasser. Er ist direkt hinter dir."
 
-#: planet/planets/tidewell/song_run.gd:727
+#: planet/planets/tidewell/song_run.gd:739
 msgid "Too fast. It hides under the water when the boat rushes at it."
 msgstr "Zu schnell. Er versteckt sich unter Wasser, wenn das Boot auf ihn zurast."
 
-#: planet/planets/tidewell/song_run.gd:785
+#: planet/planets/tidewell/song_run.gd:797
 msgid "Wait until it comes up."
 msgstr "Warte, bis er auftaucht."
 
-#: planet/planets/tidewell/song_run.gd:787
+#: planet/planets/tidewell/song_run.gd:799
 msgid "Stay beside it."
 msgstr "Bleib neben ihm."
 
-#: planet/planets/tidewell/song_run.gd:788
+#: planet/planets/tidewell/song_run.gd:800
 msgid "%s   cut the net"
 msgstr "%s   das Netz durchschneiden"
 
-#: planet/planets/tidewell/song_run.gd:788
+#: planet/planets/tidewell/song_run.gd:800
 msgid "Slowly."
 msgstr "Langsam."
 
-#: planet/planets/tidewell/song_run.gd:813
+#: planet/planets/tidewell/song_run.gd:825
 msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
 msgstr "Das letzte Netz ist ab. Er könnte jetzt überallhin schwimmen, aber er bleibt beim Boot."
 
-#: planet/planets/tidewell/song_run.gd:889
+#: planet/planets/tidewell/song_run.gd:901
 msgid "The last bell is quiet. Listen to how still it is now."
 msgstr "Die letzte Glocke schweigt. Hör mal, wie still es jetzt ist."
 
-#: planet/planets/tidewell/song_run.gd:941
+#: planet/planets/tidewell/song_run.gd:953
 msgid "It ducks away from the trash. Catch the next one before it gets there."
 msgstr "Er taucht vor dem Müll weg. Fang den nächsten ab, bevor er ankommt."
 
-#: planet/planets/tidewell/song_run.gd:960
+#: planet/planets/tidewell/song_run.gd:972
 msgid "Its breath gets slower. More trash comes in with the current."
 msgstr "Sein Atem wird ruhiger. Die Strömung bringt noch mehr Müll."
 
-#: planet/planets/tidewell/song_run.gd:960
+#: planet/planets/tidewell/song_run.gd:972
 msgid "Nearly there. It has opened its eye and looks at the boat."
 msgstr "Fast geschafft. Er hat ein Auge geöffnet und sieht das Boot an."
 
-#: planet/planets/tidewell/song_run.gd:987
+#: planet/planets/tidewell/song_run.gd:999
 msgid "It takes one long breath and lifts its head. It is ready to go."
 msgstr "Er holt einmal tief Luft und hebt den Kopf. Er ist bereit."
 
-#: planet/planets/tidewell/song_run.gd:1025
+#: planet/planets/tidewell/song_run.gd:1037
 msgid "Not through them. Go round them, a little further out."
 msgstr "Nicht mitten hindurch. Fahr außen herum, mit etwas mehr Abstand."
 
-#: planet/planets/tidewell/song_run.gd:1066
+#: planet/planets/tidewell/song_run.gd:1078
 msgid "A whole mouthful. There is another shoal further on."
 msgstr "Ein ganzes Maul voll. Weiter vorn ist noch ein Schwarm."
 
-#: planet/planets/tidewell/song_run.gd:1066
+#: planet/planets/tidewell/song_run.gd:1078
 msgid "That was good. It swims like a different whale now."
 msgstr "Das tat gut. Er schwimmt wie ein ganz anderer Wal."
 
-#: planet/planets/tidewell/song_run.gd:1105
+#: planet/planets/tidewell/song_run.gd:1117
 msgid "%s   sound the horn"
 msgstr "%s   das Horn ertönen lassen"
 
-#: planet/planets/tidewell/song_run.gd:1105
+#: planet/planets/tidewell/song_run.gd:1117
 msgid "Turn the bow to the song."
 msgstr "Dreh den Bug zum Gesang."
 
-#: planet/planets/tidewell/song_run.gd:1155
+#: planet/planets/tidewell/song_run.gd:1167
 msgid "It heard you. It is still far away."
 msgstr "Er hat dich gehört. Er ist noch weit weg."
 
-#: planet/planets/tidewell/song_run.gd:1155
+#: planet/planets/tidewell/song_run.gd:1167
 msgid "It has moved. It is much nearer now."
 msgstr "Er hat sich bewegt. Er ist jetzt viel näher."
 
-#: planet/planets/tidewell/song_run.gd:1155
+#: planet/planets/tidewell/song_run.gd:1167
 msgid "It is coming. Our whale can hardly wait."
 msgstr "Er kommt. Unser Wal kann es kaum erwarten."
 
-#: planet/planets/tidewell/song_run.gd:1315
+#: planet/planets/tidewell/song_run.gd:1327
 msgid "The small one turns round. The others are calling it."
 msgstr "Der Kleine kehrt um. Die anderen rufen ihn."
 
-#: planet/planets/tidewell/song_run.gd:1393
+#: planet/planets/tidewell/song_run.gd:1405
 msgid "There they are. They know the boat now."
 msgstr "Da sind sie. Sie kennen das Boot jetzt."
 
@@ -3119,36 +3152,36 @@ msgstr "Hafenstadt"
 msgid "Dredging rig"
 msgstr "Baggerplattform"
 
-#: planet/sites/hub_plan.gd:157
+#: planet/sites/hub_plan.gd:164
 msgid "landmark"
 msgstr "Wahrzeichen"
 
-#: planet/sites/hub_plan.gd:395
+#: planet/sites/hub_plan.gd:402
 msgid "Every bale makes x%s money now."
 msgstr "Jeder Ballen bringt jetzt x%s Geld."
 
-#: planet/sites/hub_plan.gd:450
+#: planet/sites/hub_plan.gd:457
 msgid "Signal: %d of %d bases"
 msgstr "Signal: %d von %d Basen"
 
 #. a gift of the planet's money: {amount} is a number, {money} the money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: planet/sites/hub_plan.gd:477
+#: planet/sites/hub_plan.gd:484
 msgid "+{amount} {money}"
 msgstr "+{amount} {money}"
 
-#: planet/sites/hub_plan.gd:486
+#: planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d Teile"
 
-#: planet/sites/hub_plan.gd:488
+#: planet/sites/hub_plan.gd:495
 msgid "+%d Seeds"
 msgstr "+%d Samen"
 
-#: planet/sites/hub_plan.gd:492
+#: planet/sites/hub_plan.gd:499
 msgid "New: %s"
 msgstr "Neu: %s"
 
-#: planet/sites/hub_plan.gd:496
+#: planet/sites/hub_plan.gd:503
 msgid "New Lumi design: %s"
 msgstr "Neues Lumi-Design: %s"
 
@@ -3178,7 +3211,7 @@ msgstr "Bau an der markierten Stelle: %s (%s)"
 msgid "Build a %s at the Bot Bay"
 msgstr "Bau in der Bot-Bucht: %s"
 
-#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:147 ui/locker_panel.gd:313
+#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/locker_panel.gd:313
 msgid "Build a robot at the Bot Bay"
 msgstr "Bau einen Roboter in der Bot-Bucht"
 
@@ -3218,66 +3251,66 @@ msgstr "%s ist wach. %s räumt weiter auf, wenn du weiterfliegst."
 msgid "%s grows: level %d."
 msgstr "%s wächst: Stufe %d."
 
-#: planet/sites/hub_purpose.gd:511
+#: planet/sites/hub_purpose.gd:520
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "Putzt von selbst · %.1f Hexfelder/min"
 
-#: planet/sites/hub_purpose.gd:514
+#: planet/sites/hub_purpose.gd:523
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · insgesamt ca. %.1f Hexfelder/min"
 
-#: planet/sites/hub_purpose.gd:519
+#: planet/sites/hub_purpose.gd:528
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d Roboter arbeitet"
 msgstr[1] "%d Roboter arbeiten"
 
-#: planet/sites/hub_purpose.gd:541
+#: planet/sites/hub_purpose.gd:550
 msgid "Home: %s%% clean"
 msgstr "Zuhause: %s %% sauber"
 
-#: planet/sites/hub_purpose.gd:543
+#: planet/sites/hub_purpose.gd:552
 msgid "Awake: %s%% clean"
 msgstr "Wach: %s %% sauber"
 
-#: planet/sites/hub_purpose.gd:545 ui/rocket_picker.gd:213
+#: planet/sites/hub_purpose.gd:554 ui/rocket_picker.gd:213
 msgid "New"
 msgstr "Neu"
 
-#: planet/sites/hub_purpose.gd:548
+#: planet/sites/hub_purpose.gd:557
 msgid "Asleep: %d of %d hexes clean"
 msgstr "Schläft: %d von %d Hexfeldern sauber"
 
-#: planet/sites/hub_purpose.gd:569 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
+#: planet/sites/hub_purpose.gd:578 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
 #: ui/globe_view.gd:887 ui/system_map.gd:942
 msgid "%d of %d bases clean"
 msgstr "%d von %d Basen sauber"
 
-#: planet/sites/hub_purpose.gd:572
+#: planet/sites/hub_purpose.gd:581
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASEN %d/%d"
 
-#: planet/sites/hub_purpose.gd:574 ui/hud.gd:510
+#: planet/sites/hub_purpose.gd:583 ui/hud.gd:510
 msgid "%s   %s%% CLEAN"
 msgstr "%s   %s %% SAUBER"
 
-#: planet/sites/hub_purpose.gd:708
+#: planet/sites/hub_purpose.gd:717
 msgid "This base is awake. Next: fly to %s."
 msgstr "Diese Basis ist wach. Nächstes Flugziel: %s."
 
-#: planet/sites/hub_purpose.gd:715
+#: planet/sites/hub_purpose.gd:724
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr "Alle %d Basen sind wach. Bau den Antrieb an der Rakete."
 
-#: planet/sites/hub_purpose.gd:1061
+#: planet/sites/hub_purpose.gd:1070
 msgid "100% restored"
 msgstr "100 % wiederhergestellt"
 
-#: planet/sites/hub_purpose.gd:1068
+#: planet/sites/hub_purpose.gd:1077
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · Basisgebiete · %s %% sauber"
 
-#: planet/sites/hub_purpose.gd:1078
+#: planet/sites/hub_purpose.gd:1087
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -3479,7 +3512,7 @@ msgstr "SERIE"
 msgid "BALE READY"
 msgstr "BALLEN FERTIG"
 
-#: player/patch.gd:1678
+#: player/patch.gd:1679
 msgid "Found: %s"
 msgstr "Gefunden: %s"
 
@@ -3909,7 +3942,7 @@ msgstr "Nächste"
 msgid "Cleaners"
 msgstr "Putzer"
 
-#: robots/sphere/command_overlay.gd:18 robots/sphere/command_overlay.gd:299 robots/sphere/crew_talk.gd:73
+#: robots/sphere/command_overlay.gd:18 robots/sphere/command_overlay.gd:376 robots/sphere/crew_talk.gd:73
 #: ui/bench_bots.gd:409 ui/bench_bots.gd:780 ui/coin_flight.gd:171
 #: ui/crew_board.gd:11 ui/currency_cluster.gd:354
 msgid "Haulers"
@@ -3947,170 +3980,170 @@ msgstr "Wo soll gegossen werden?"
 msgid "Pick water to skim first."
 msgstr "Wähl zuerst eine Wasserfläche."
 
-#: robots/sphere/command_overlay.gd:129
+#: robots/sphere/command_overlay.gd:206
 msgid "ROBOT COMMAND"
 msgstr "ROBOTERZENTRALE"
 
-#: robots/sphere/command_overlay.gd:139
+#: robots/sphere/command_overlay.gd:216
 msgid "Signal %d%%"
 msgstr "Signal %d %%"
 
-#: robots/sphere/command_overlay.gd:144
+#: robots/sphere/command_overlay.gd:221
 msgid "No robots here yet."
 msgstr "Hier gibt es noch keine Roboter."
 
-#: robots/sphere/command_overlay.gd:147 story/objectives.gd:762 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:224 story/objectives.gd:762 data/objectives.json:objectives[bench2].text
 #: data/planets/anvil/route.json:objectives[anvil_bay].text data/planets/ochre/route.json:objectives[ochre_bay].text
 msgid "Build the Bot Bay"
 msgstr "Bau die Bot-Bucht"
 
-#: robots/sphere/command_overlay.gd:151 robots/sphere/command_overlay.gd:303 story/launch_jobs.gd:156
+#: robots/sphere/command_overlay.gd:228 robots/sphere/command_overlay.gd:380 story/launch_jobs.gd:156
 #: ui/crew_board.gd:61
 msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "%d Roboter"
 msgstr[1] "%d Roboter"
 
-#: robots/sphere/command_overlay.gd:155 ui/bench_bots.gd:792
+#: robots/sphere/command_overlay.gd:232 ui/bench_bots.gd:792
 msgid "About %d hexes an hour"
 msgstr "Etwa %d Hexfelder pro Stunde"
 
-#: robots/sphere/command_overlay.gd:179
+#: robots/sphere/command_overlay.gd:256
 msgid "Bales in transit"
 msgstr "Ballen unterwegs"
 
-#: robots/sphere/command_overlay.gd:183
+#: robots/sphere/command_overlay.gd:260
 msgid "1 stuck · Walk to Help"
 msgstr "1 steckt fest · Geh zu „Hilfe“"
 
-#: robots/sphere/command_overlay.gd:183
+#: robots/sphere/command_overlay.gd:260
 msgid "1 stuck · Outside signal"
 msgstr "1 steckt fest · Außer Reichweite"
 
-#: robots/sphere/command_overlay.gd:218 ui/bench_bots.gd:507 ui/bench_bots.gd:538
+#: robots/sphere/command_overlay.gd:295 ui/bench_bots.gd:507 ui/bench_bots.gd:538
 #: ui/bench_bots.gd:731 data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "Bot-Fabrikator"
 
-#: robots/sphere/command_overlay.gd:255
+#: robots/sphere/command_overlay.gd:332
 msgid "Robots here: all %d"
 msgstr "Roboter hier: alle %d"
 
-#: robots/sphere/command_overlay.gd:256
+#: robots/sphere/command_overlay.gd:333
 msgid "Robots here: %d of %d"
 msgstr "Roboter hier: %d von %d"
 
-#: robots/sphere/command_overlay.gd:259
+#: robots/sphere/command_overlay.gd:336
 msgid "%d on the way, %d working here"
 msgstr "%d unterwegs, %d arbeiten hier"
 
-#: robots/sphere/command_overlay.gd:262
+#: robots/sphere/command_overlay.gd:339
 msgid "D-pad left / right: how many come"
 msgstr "Steuerkreuz links / rechts: wie viele kommen"
 
-#: robots/sphere/command_overlay.gd:263
+#: robots/sphere/command_overlay.gd:340
 msgid "Click - or + to choose how many come"
 msgstr "Klick auf - oder +: wie viele kommen"
 
-#: robots/sphere/command_overlay.gd:292
+#: robots/sphere/command_overlay.gd:369
 msgid "OTHER BASES"
 msgstr "ANDERE BASEN"
 
-#: robots/sphere/command_overlay.gd:304 robots/sphere/crew_talk.gd:104
+#: robots/sphere/command_overlay.gd:381 robots/sphere/crew_talk.gd:104
 msgid "%d working"
 msgstr "%d arbeiten"
 
-#: robots/sphere/command_overlay.gd:314
+#: robots/sphere/command_overlay.gd:397
 msgid "Your robots will work here first."
 msgstr "Deine Roboter arbeiten zuerst hier."
 
-#: robots/sphere/command_overlay.gd:318
+#: robots/sphere/command_overlay.gd:401
 msgid "Release here to work the selection, or drag to a hex."
 msgstr "Hier für die Auswahl loslassen oder auf ein Hexfeld ziehen."
 
-#: robots/sphere/command_overlay.gd:320 robots/sphere/command_overlay.gd:709
+#: robots/sphere/command_overlay.gd:403 robots/sphere/command_overlay.gd:796
 msgid "Drag to a hex with work."
 msgstr "Auf ein Hexfeld mit Arbeit ziehen."
 
-#: robots/sphere/command_overlay.gd:322
+#: robots/sphere/command_overlay.gd:405
 msgid "Release to mark my spot. Walk up to free me."
 msgstr "Loslassen, um mich zu markieren. Komm zu mir und hilf mir."
 
-#: robots/sphere/command_overlay.gd:324 robots/sphere/sphere_command.gd:764 robots/sphere/sphere_command.gd:789
+#: robots/sphere/command_overlay.gd:407 robots/sphere/sphere_command.gd:764 robots/sphere/sphere_command.gd:789
 msgid "This robot is busy."
 msgstr "Dieser Roboter ist beschäftigt."
 
-#: robots/sphere/command_overlay.gd:332
+#: robots/sphere/command_overlay.gd:415
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr "%s halten: markieren   %s halten: löschen   %s: zurück"
 
-#: robots/sphere/command_overlay.gd:335
+#: robots/sphere/command_overlay.gd:418
 msgid "Click to select   ·   Right-click to undo   ·   Drag to pan   ·   %s to go back"
 msgstr "Klick zum Auswählen   ·   Rechtsklick zum Abwählen   ·   Ziehen zum Verschieben   ·   %s zurück"
 
-#: robots/sphere/command_overlay.gd:340
+#: robots/sphere/command_overlay.gd:423
 msgid "Drag a robot to a hex to send it there"
 msgstr "Zieh einen Roboter auf ein Hexfeld, um ihn hinzuschicken"
 
-#: robots/sphere/command_overlay.gd:344
+#: robots/sphere/command_overlay.gd:427
 msgid "Click %s to send the nearest robot"
 msgstr "%s drücken, um den nächsten Roboter zu schicken"
 
-#: robots/sphere/command_overlay.gd:346
+#: robots/sphere/command_overlay.gd:429
 msgid "%s · Send nearest robot"
 msgstr "%s · Nächsten Roboter schicken"
 
-#: robots/sphere/command_overlay.gd:349
+#: robots/sphere/command_overlay.gd:432
 msgid "%s · Next job"
 msgstr "%s · Nächste Aufgabe"
 
-#: robots/sphere/command_overlay.gd:426 ui/globe_view.gd:859 ui/globe_view.gd:870
+#: robots/sphere/command_overlay.gd:509 ui/globe_view.gd:859 ui/globe_view.gd:870
 #: ui/globe_view.gd:880 ui/system_map.gd:733
 msgid "%s%% clean"
 msgstr "%s %% sauber"
 
-#: robots/sphere/command_overlay.gd:427 ui/globe_view.gd:871
+#: robots/sphere/command_overlay.gd:510 ui/globe_view.gd:871
 msgid "%s of %s hexes"
 msgstr "%s von %s Hexfeldern"
 
-#: robots/sphere/command_overlay.gd:440
+#: robots/sphere/command_overlay.gd:523
 msgid "%s · Goal %d%% clean"
 msgstr "%s · Ziel: %d %% sauber"
 
-#: robots/sphere/command_overlay.gd:608 robots/sphere/command_overlay.gd:639
+#: robots/sphere/command_overlay.gd:693 robots/sphere/command_overlay.gd:724
 msgid "Goal area"
 msgstr "Zielgebiet"
 
-#: robots/sphere/command_overlay.gd:610 ui/globe_view.gd:886
+#: robots/sphere/command_overlay.gd:695 ui/globe_view.gd:886
 msgid "Base areas"
 msgstr "Basisgebiete"
 
-#: robots/sphere/command_overlay.gd:636 ui/globe_view.gd:288
+#: robots/sphere/command_overlay.gd:721 ui/globe_view.gd:288
 msgid "Dirty"
 msgstr "Schmutzig"
 
-#: robots/sphere/command_overlay.gd:637 ui/globe_view.gd:281 ui/hud.gd:677
+#: robots/sphere/command_overlay.gd:722 ui/globe_view.gd:281 ui/hud.gd:677
 #: ui/settings_panel.gd:1179 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Sauber"
 
-#: robots/sphere/command_overlay.gd:713
+#: robots/sphere/command_overlay.gd:800
 msgid "Click to change its job."
 msgstr "Klicken, um die Aufgabe zu wechseln."
 
-#: robots/sphere/command_overlay.gd:715
+#: robots/sphere/command_overlay.gd:802
 msgid "%s to change its job."
 msgstr "%s: Aufgabe wechseln."
 
-#: robots/sphere/command_overlay.gd:750
+#: robots/sphere/command_overlay.gd:837
 msgid "Help"
 msgstr "Hilfe"
 
-#: robots/sphere/command_overlay.gd:965
+#: robots/sphere/command_overlay.gd:1053
 msgid "%s  ·  Set waypoint"
 msgstr "%s  ·  Wegpunkt setzen"
 
-#: robots/sphere/command_overlay.gd:967
+#: robots/sphere/command_overlay.gd:1055
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr "%s  ·  Wegpunkt verschieben oder erneut markieren, um ihn zu entfernen"
 
@@ -4355,15 +4388,15 @@ msgstr "Kein freier Roboter kommt dorthin. Versuch es mit einem näheren Hexfeld
 msgid "Robots heading there or working: %d"
 msgstr "Roboter unterwegs oder im Einsatz: %d"
 
-#: robots/sphere/sphere_crew.gd:2500
+#: robots/sphere/sphere_crew.gd:2524
 msgid "%s is free! Back to work."
 msgstr "%s ist frei! Weiter geht’s."
 
-#: robots/sphere/sphere_crew.gd:2522
+#: robots/sphere/sphere_crew.gd:2546
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s steckt im Sand fest! Drücke {open_juno}, wähle „Roboter“ und geh zu „Hilfe“."
 
-#: robots/sphere/sphere_crew.gd:2522
+#: robots/sphere/sphere_crew.gd:2546
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s steckt im Schlamm fest! Drücke {open_juno}, wähle „Roboter“ und geh zu „Hilfe“."
 
@@ -4420,15 +4453,15 @@ msgstr "E   Werkbank öffnen"
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:1290
+#: scenes/slice_orbit.gd:1292
 msgid "The radio is by the workbench now, out of the way."
 msgstr "Das Radio steht jetzt neben der Werkbank, da stört es nicht."
 
-#: scenes/slice_orbit.gd:1439 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1441 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:331
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:332
 msgid "Setting the scene"
 msgstr "Die Bühne wird bereitet"
 
@@ -5061,7 +5094,7 @@ msgid "Other planets"
 msgstr "Andere Planeten"
 
 #: story/objectives.gd:560 story/objectives.gd:825 story/objectives.gd:1755
-#: story/objectives.gd:4253 ui/ark_bridge.gd:184 ui/ark_bridge.gd:297
+#: story/objectives.gd:4256 ui/ark_bridge.gd:184 ui/ark_bridge.gd:297
 msgid "Back to %s"
 msgstr "Zurück nach %s"
 
@@ -5132,11 +5165,11 @@ msgstr "Die Forschung läuft. Hilf beim Säubern des nächsten Hexfelds."
 msgid "Reward: %s"
 msgstr "Belohnung: %s"
 
-#: story/objectives.gd:825 story/objectives.gd:4251
+#: story/objectives.gd:825 story/objectives.gd:4254
 msgid "Go to the rocket on the pad. Home is first on its list."
 msgstr "Geh zur Rakete auf der Startrampe. Zuhause steht ganz oben auf ihrer Liste."
 
-#: story/objectives.gd:870 story/vision_tvs.gd:452 tools/walk_visions.gd:61
+#: story/objectives.gd:870 story/vision_tvs.gd:472 tools/walk_visions.gd:61
 msgid "E   Tune in the old TV"
 msgstr "E   Alten Fernseher einstellen"
 
@@ -5166,7 +5199,7 @@ msgid "need %s"
 msgstr "noch %s"
 
 #: story/objectives.gd:1022 story/objectives.gd:1083 story/objectives.gd:1120
-#: story/objectives.gd:1774 story/objectives.gd:4080 story/survey_route.gd:203
+#: story/objectives.gd:1774 story/objectives.gd:4083 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:217 ui/objective_card.gd:556
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "Trag Ballen zur Waage neben der Tonne. Das bringt Würfel."
@@ -5176,7 +5209,7 @@ msgid "Your crew can clean and burn bales without you."
 msgstr "Dein Team kann auch ohne dich aufräumen und Ballen verbrennen."
 
 #: story/objectives.gd:1044 story/objectives.gd:1173 story/objectives.gd:1242
-#: story/objectives.gd:4401 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4406 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can carry your bales too."
 msgstr "Ein Haul Bug aus der Bot-Bucht kann auch deine Ballen tragen."
 
@@ -5190,7 +5223,7 @@ msgstr "Säubere neue Hexfelder für Teile. Verbrenn Ballen für Würfel."
 
 #: story/objectives.gd:1059 story/objectives.gd:1062 story/objectives.gd:1067
 #: story/objectives.gd:1085 story/objectives.gd:1124 story/objectives.gd:1210
-#: story/objectives.gd:3986 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
+#: story/objectives.gd:3989 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
 #: ui/objective_card.gd:458
 msgid "Clean new hexes for Parts."
 msgstr "Säubere neue Hexfelder für Teile."
@@ -5208,7 +5241,7 @@ msgstr "In der Bot-Bucht kannst du jetzt einen zweiten Scoopie bauen."
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1122 story/objectives.gd:3984 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1122 story/objectives.gd:3987 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr "Sammle Altmetall für Teile."
 
@@ -5216,7 +5249,7 @@ msgstr "Sammle Altmetall für Teile."
 msgid "Scoop metal for Parts. Burn bales for cubes."
 msgstr "Sammle Metall für Teile. Verbrenn Ballen für Würfel."
 
-#: story/objectives.gd:1154 story/objectives.gd:4392
+#: story/objectives.gd:1154 story/objectives.gd:4395
 msgid "Keep cleaning."
 msgstr "Mach weiter."
 
@@ -5224,7 +5257,7 @@ msgstr "Mach weiter."
 msgid "The drive is covered. Help your crew clean the next hex."
 msgstr "Das Geld für den Antrieb reicht. Hilf deinem Team beim nächsten Hexfeld."
 
-#: story/objectives.gd:1177 story/objectives.gd:4402
+#: story/objectives.gd:1177 story/objectives.gd:4407
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "Bau in der Bot-Bucht von %s einen Scoopie."
 
@@ -5310,120 +5343,120 @@ msgstr "Säubere %d Hexfelder bei %s."
 msgid "Goal complete  ·  %s"
 msgstr "Ziel erreicht  ·  %s"
 
-#: story/objectives.gd:2665 story/objectives.gd:4170 story/objectives.gd:4217
+#: story/objectives.gd:2665 story/objectives.gd:4173 story/objectives.gd:4220
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Zu schwer. Kauf Hebekraft an der Werkbank."
 
-#: story/objectives.gd:3402
+#: story/objectives.gd:3405
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "Die Windpumpe hat eine Ersatz-Hubspule. Dein Team kann hier weiterarbeiten."
 
-#: story/objectives.gd:3497
+#: story/objectives.gd:3500
 msgid "The way on opens at %d%% clean (%d%% now) and chapter %d of the story."
 msgstr "Der Weg weiter öffnet sich bei %d %% sauber (jetzt %d %%) und mit Kapitel %d der Geschichte."
 
-#: story/objectives.gd:3569
+#: story/objectives.gd:3572
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse montiert. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:3606 story/objectives.gd:4131 tools/walk_opening.gd:1386
+#: story/objectives.gd:3609 story/objectives.gd:4134 tools/walk_opening.gd:1386
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
-#: story/objectives.gd:3981
+#: story/objectives.gd:3984
 msgid "Scoop metal for Parts while the crew burns bales."
 msgstr "Sammle Metall für Teile, während dein Team Ballen verbrennt."
 
-#: story/objectives.gd:4086
+#: story/objectives.gd:4089
 msgid "Stack another bale or take this one to the scale."
 msgstr "Stapel noch einen Ballen oder trag diesen zur Waage."
 
-#: story/objectives.gd:4087 ui/settings_panel.gd:1154
+#: story/objectives.gd:4090 ui/settings_panel.gd:1154
 msgid "Carry your bale to the scale by the bin."
 msgstr "Trag deinen Ballen zur Waage neben der Tonne."
 
-#: story/objectives.gd:4102
+#: story/objectives.gd:4105
 msgid "Build the trash bin first. Its scale takes your bales."
 msgstr "Bau zuerst die Mülltonne. Ihre Waage nimmt deine Ballen an."
 
-#: story/objectives.gd:4104
+#: story/objectives.gd:4107
 msgid "Carry your bale onto the outpost scale."
 msgstr "Trag deinen Ballen auf die Waage am Außenposten."
 
-#: story/objectives.gd:4106 tools/walk_travel.gd:492
+#: story/objectives.gd:4109 tools/walk_travel.gd:492
 msgid "Carry your bale to the scale by this base's bin."
 msgstr "Trag deinen Ballen zur Waage neben der Tonne dieser Basis."
 
-#: story/objectives.gd:4109 story/objectives.gd:4185
+#: story/objectives.gd:4112 story/objectives.gd:4188
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Trag deinen Ballen weiter nach %s. Dort gibt es eine Waage."
 
-#: story/objectives.gd:4110
+#: story/objectives.gd:4113
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Trag deinen Ballen nach Hause: Die Waage steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:4132
+#: story/objectives.gd:4135
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "Dein Brustfach ist voll. Bau die Mülltonne, um es zu leeren."
 
-#: story/objectives.gd:4133
+#: story/objectives.gd:4136
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Dein Brustfach ist voll. Bring es zur Tonne."
 
-#: story/objectives.gd:4169 story/objectives.gd:4203 story/objectives.gd:4216
+#: story/objectives.gd:4172 story/objectives.gd:4206 story/objectives.gd:4219
 msgid "Build the workbench on its marked spot first."
 msgstr "Bau zuerst die Werkbank an der markierten Stelle."
 
-#: story/objectives.gd:4181
+#: story/objectives.gd:4184
 msgid "Your chest is full. %s has a bin too."
 msgstr "Dein Brustfach ist voll. %s hat auch eine Tonne."
 
-#: story/objectives.gd:4189
+#: story/objectives.gd:4192
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "Brustfach voll. Folge der gelben Markierung zur Tonne dieser Basis."
 
-#: story/objectives.gd:4189
+#: story/objectives.gd:4192
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Dein Brustfach ist voll. Ab nach Hause: Die Tonne steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:4242 ui/list_detail.gd:1139 ui/objective_card.gd:554
+#: story/objectives.gd:4245 ui/list_detail.gd:1139 ui/objective_card.gd:554
 #: ui/objective_card.gd:958
 msgid "Scoop electronics and metal to find Parts."
 msgstr "Sammle Elektronik und Metall, um Teile zu finden."
 
-#: story/objectives.gd:4254
+#: story/objectives.gd:4257
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "Folge der gelben Markierung nach Hause zur hohen Rauchsäule."
 
-#: story/objectives.gd:4262
+#: story/objectives.gd:4265
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Hier gibt es nichts aufzuheben. Lauf dorthin, wo mehr Müll liegt."
 
-#: story/objectives.gd:4348
+#: story/objectives.gd:4351
 msgid "Fly to Garden Row"
 msgstr "Zur Gartenzeile fliegen"
 
-#: story/objectives.gd:4349
+#: story/objectives.gd:4352
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "Flieg mit deiner Rakete zur Gartenzeile. In der Windpumpe steckt eine Ersatz-Hubspule."
 
-#: story/objectives.gd:4359
+#: story/objectives.gd:4362
 msgid "Clean here or fly to %s to wake another base."
 msgstr "Räum hier auf oder flieg nach %s und weck eine weitere Basis."
 
-#: story/objectives.gd:4492
+#: story/objectives.gd:4525
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "Folge dem goldenen Licht. Ziel: %s. Die anderen Lichter sind kein Muss."
 
-#: story/objectives.gd:4531
+#: story/objectives.gd:4564
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "Die Hälfte ist geschafft, Lumi. Dein Team hat zu Hause eine Ladung verbrannt."
 
-#: story/objectives.gd:4535
+#: story/objectives.gd:4568
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Die Hälfte ist geschafft, Lumi. Ich kann dich noch hören."
 
-#: story/objectives.gd:4541 ui/rocket_picker.gd:189
+#: story/objectives.gd:4574 ui/rocket_picker.gd:189
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -5643,11 +5676,11 @@ msgstr "Ruh dich etwas aus, Lumi. Der nächste Garten kann warten."
 msgid "Verdance is growing again"
 msgstr "Verdance wächst wieder"
 
-#: story/vision_tvs.gd:452 tools/walk_visions.gd:84
+#: story/vision_tvs.gd:472 tools/walk_visions.gd:84
 msgid "E   Watch it again"
 msgstr "E   Noch einmal ansehen"
 
-#: story/vision_tvs.gd:554
+#: story/vision_tvs.gd:574
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "Vision gespeichert: %s (%d von %d). Im Kodex ({open_juno}) kannst du sie noch einmal ansehen."
 
@@ -5719,7 +5752,12 @@ msgstr "Wildnis: %s."
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "Saatarche-Welle %d auf ganz Verdance gepflanzt. Die Cradle wirft ein Geschenk ab. Nächste Welle: %d Blüten."
 
-#: systems/bloom.gd:335
+#: systems/bloom.gd:323 ui/bench_bots.gd:537 ui/globe_view.gd:231
+#: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
+msgid "Verdance"
+msgstr "Verdance"
+
+#: systems/bloom.gd:341
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance-Blüte: %s. %s"
 
@@ -6053,63 +6091,63 @@ msgstr "westlich"
 msgid "north-west"
 msgstr "nordwestlich"
 
-#: systems/events.gd:648 systems/lumi_level.gd:251
+#: systems/events.gd:651 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "+%d Samen"
 
-#: systems/events.gd:798
+#: systems/events.gd:801
 msgid "%d pieces of trash left around the crate"
 msgstr "Noch %d Stück Müll um die Kiste"
 
-#: systems/events.gd:823
+#: systems/events.gd:826
 msgid "Supply crate opened: %s"
 msgstr "Versorgungskiste geöffnet: %s"
 
-#: systems/events.gd:825
+#: systems/events.gd:828
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "Das Leuchtfeuer der Versorgungskiste ist erloschen, und eine Drohne hat sie wieder hochgezogen. Es kommt eine neue."
 
-#: systems/events.gd:912
+#: systems/events.gd:915
 msgid "The rain moves on. It washed up: %s"
 msgstr "Der Regen zieht weiter. Er hat etwas freigespült: %s"
 
-#: systems/events.gd:940
+#: systems/events.gd:945 systems/events.gd:994
 msgid "E   fix %s's hiccup"
 msgstr "E   %s vom Schluckauf befreien"
 
-#: systems/events.gd:967
+#: systems/events.gd:1036 systems/events.gd:1067
 msgid "%s is %d m away"
 msgstr "%s ist %d m entfernt"
 
-#: systems/events.gd:969
+#: systems/events.gd:1038 systems/events.gd:1069
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s hat den Schluckauf selbst abgeschüttelt. Er wirkt verlegen."
 
-#: systems/events.gd:983
+#: systems/events.gd:1079 systems/events.gd:1091
 msgid "%s is fixed and back to work. %s"
 msgstr "%s ist repariert und wieder bei der Arbeit. %s"
 
-#: systems/events.gd:1051
+#: systems/events.gd:1159
 msgid "Wildlife Visit: %s"
 msgstr "Tierbesuch: %s"
 
-#: systems/events.gd:1052
+#: systems/events.gd:1160
 msgid "E   take a photo of the %s"
 msgstr "E   %s fotografieren"
 
-#: systems/events.gd:1093
+#: systems/events.gd:1201
 msgid "%s, %d m away"
 msgstr "%s, %d m entfernt"
 
-#: systems/events.gd:1096
+#: systems/events.gd:1204
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s ist weitergezogen. Taucht irgendwo im Grünen wieder auf."
 
-#: systems/events.gd:1126
+#: systems/events.gd:1234
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Klick! %s ist jetzt in deiner Sammlung. %s"
 
-#: systems/events.gd:1126
+#: systems/events.gd:1234
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Klick! Noch ein schönes Foto: %s. %s"
 
@@ -6217,47 +6255,47 @@ msgstr "Säubere %d %% der Basisgebiete (jetzt %d %%)"
 msgid "Needs %s: found on %s"
 msgstr "Braucht %s: zu finden auf %s"
 
-#: systems/homeward.gd:670
+#: systems/homeward.gd:679
 msgid "New tech: %s. %s"
 msgstr "Neue Technik: %s. %s"
 
-#: systems/homeward.gd:737
+#: systems/homeward.gd:746
 msgid "Needs the %s drive"
 msgstr "Braucht den Antrieb %s"
 
-#: systems/homeward.gd:741
+#: systems/homeward.gd:750
 msgid "No chart yet: restore %s to %d%%"
 msgstr "Noch keine Karte: Stell %s zu %d %% wieder her"
 
-#: systems/homeward.gd:764
+#: systems/homeward.gd:773
 msgid "A save of %s is still on this computer but is not linked to this profile"
 msgstr "Ein Spielstand von %s liegt noch auf diesem Computer, ist aber nicht mit diesem Profil verknüpft"
 
-#: systems/homeward.gd:861
+#: systems/homeward.gd:870
 msgid "The Homeward rocket is built"
 msgstr "Die Heimkehr-Rakete ist gebaut"
 
-#: systems/homeward.gd:864
+#: systems/homeward.gd:873
 msgid "The Cradle has to answer first (Cradle Returns)"
 msgstr "Die Cradle muss zuerst antworten (Cradle-Rückkehr)"
 
-#: systems/homeward.gd:869
+#: systems/homeward.gd:878
 msgid "Needs full fuel and power. %s"
 msgstr "Treibstoff und Energie müssen voll sein. %s"
 
-#: systems/homeward.gd:871
+#: systems/homeward.gd:880
 msgid "Needs %d planet relics (%d)"
 msgstr "Braucht %d Planetenrelikte (%d)"
 
-#: systems/homeward.gd:877
+#: systems/homeward.gd:886
 msgid "Restore every planet first (%d%%)"
 msgstr "Stell zuerst jeden Planeten wieder her (%d %%)"
 
-#: systems/homeward.gd:879
+#: systems/homeward.gd:888
 msgid "Build it at Verdance's Landing Yard"
 msgstr "Bau sie im Landehof auf Verdance"
 
-#: systems/homeward.gd:904
+#: systems/homeward.gd:913
 msgid "Rocket drive built: %s."
 msgstr "Raketenantrieb gebaut: %s."
 
@@ -6293,15 +6331,15 @@ msgstr "%s ist wiederhergestellt. System: %d %%."
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Relikt: %s. Ein Erbstück mehr wählbar (Archenbrücke)."
 
-#: systems/homeward_director.gd:1123
+#: systems/homeward_director.gd:1125
 msgid "E   launch home"
 msgstr "E   nach Hause starten"
 
-#: systems/homeward_director.gd:1123
+#: systems/homeward_director.gd:1125
 msgid "E   plant the last seed"
 msgstr "E   den letzten Samen pflanzen"
 
-#: systems/homeward_director.gd:1144
+#: systems/homeward_director.gd:1147
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "Der letzte Samen ist in der Erde. Alles ist bereit. Drück hier noch einmal {interact}, um nach Hause zu starten."
 
@@ -7861,7 +7899,7 @@ msgstr "Bauzeit"
 msgid "%s is ready."
 msgstr "%s ist bereit."
 
-#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:333
+#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:334
 msgid "Ready"
 msgstr "Bereit"
 
@@ -7944,11 +7982,6 @@ msgstr "Stufe"
 #: ui/bench_bots.gd:523
 msgid "Build next"
 msgstr "Als Nächstes"
-
-#: ui/bench_bots.gd:537 ui/globe_view.gd:231 data/homeward.json:planets[verdance].name
-#: data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
-msgid "Verdance"
-msgstr "Verdance"
 
 #: ui/bench_bots.gd:539
 msgid "Start automatic orders at any Bot Bay on Verdance."
@@ -9857,31 +9890,31 @@ msgstr "Sammle Müll, um mehr zu verdienen."
 msgid "You still need %s. %s"
 msgstr "Du brauchst noch %s. %s"
 
-#: ui/loading_screen.gd:326
+#: ui/loading_screen.gd:327
 msgid "Engines steady"
 msgstr "Triebwerke stabil"
 
-#: ui/loading_screen.gd:327
+#: ui/loading_screen.gd:328
 msgid "In transit"
 msgstr "Unterwegs"
 
-#: ui/loading_screen.gd:328
+#: ui/loading_screen.gd:329
 msgid "Approaching the landing pad"
 msgstr "Im Landeanflug"
 
-#: ui/loading_screen.gd:330
+#: ui/loading_screen.gd:331
 msgid "Loading"
 msgstr "Lädt"
 
-#: ui/loading_screen.gd:332
+#: ui/loading_screen.gd:333
 msgid "Warming up"
 msgstr "Wärmt auf"
 
-#: ui/loading_screen.gd:718
+#: ui/loading_screen.gd:721
 msgid "The first start takes longer. After that it is quick."
 msgstr "Der erste Start dauert länger. Danach geht es schnell."
 
-#: ui/loading_screen.gd:747 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:750 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "Erster Orbit"
 
@@ -23612,35 +23645,35 @@ msgstr "Die Endstation Lokschuppen ist das Ende der Strecke."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Doors, fuse, brake. Then climb into the cab."
-msgstr ""
+msgstr "Tore, Sicherung, Bremse. Dann steig ins Führerhaus."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The board by the points shows the order. Take your time."
-msgstr ""
+msgstr "Die Tafel an der Weiche zeigt die Reihenfolge. Lass dir Zeit."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Hold forward and let the plough do the work."
-msgstr ""
+msgstr "Halte vorwärts und lass den Pflug die Arbeit machen."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Slowly, Lumi. One bay at a time under the loader."
-msgstr ""
+msgstr "Langsam, Lumi. Ein Fach nach dem anderen unter den Lader."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The water crane is halfway. Roll up to it gently."
-msgstr ""
+msgstr "Der Wasserkran steht auf halbem Weg. Roll sachte heran."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "A heavy train takes a while to stop. Let go early."
-msgstr ""
+msgstr "Ein schwerer Zug braucht lange zum Halten. Lass früh los."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Every wagon has a sign, and so has every garden."
-msgstr ""
+msgstr "Jeder Wagen hat ein Zeichen, und jeder Garten auch."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "There's a book on the seat in the cab."
-msgstr ""
+msgstr "Auf dem Sitz im Führerhaus liegt ein Buch."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Six Scrap Cutters. Any Bot Bay can build them."
@@ -23692,31 +23725,31 @@ msgstr "Der Zählroboter steht an seinem Fenster. Wink mal, Lumi."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Three covers to pull off. The yard is right beside The Pour."
-msgstr ""
+msgstr "Drei Planen sind abzuziehen. Der Hof liegt gleich neben dem Abstich."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Crane first, then the furnace, then the ladle."
-msgstr ""
+msgstr "Erst der Kran, dann der Ofen, dann die Pfanne."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Glass likes it low and steady."
-msgstr ""
+msgstr "Glas mag es niedrig und gleichmäßig."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Three of copper, one of tin. I'll count with you."
-msgstr ""
+msgstr "Dreimal Kupfer, einmal Zinn. Ich zähle mit."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Watch the colours. Cool the bright side first."
-msgstr ""
+msgstr "Achte auf die Farben. Kühl die helle Seite zuerst."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The big one. Follow the mould round."
-msgstr ""
+msgstr "Der große. Geh mit der Form mit, wenn sie sich dreht."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The lamp goes on top. The switch is at the foot of the mast."
-msgstr ""
+msgstr "Die Lampe kommt obendrauf. Der Schalter ist unten am Mast."
 
 #: data/story_arc.json:cradle.reason
 msgid "Once every world is clean, build the Homeward rocket at Landing Yard on Verdance."
@@ -26205,15 +26238,15 @@ msgstr "Die Erzbahn ist von Anfang bis Ende frei."
 
 #: data/planets/anvil/chapters.json:chapters[engine_nine].title
 msgid "Engine Nine"
-msgstr ""
+msgstr "Lok Neun"
 
 #: data/planets/anvil/chapters.json:chapters[engine_nine].line
 msgid "Eight engines in the book, and tracks from a ninth."
-msgstr ""
+msgstr "Acht Loks im Buch, und Spuren von einer neunten."
 
 #: data/planets/anvil/chapters.json:chapters[engine_nine].done
 msgid "The garden train has made its last delivery."
-msgstr ""
+msgstr "Der Gartenzug hat seine letzte Lieferung gemacht."
 
 #: data/planets/anvil/chapters.json:chapters[gardens].title
 msgid "Unauthorised gardens"
@@ -26253,15 +26286,15 @@ msgstr "Der letzte Ofen brennt auf kleiner Flamme. Der Zählroboter kann sich au
 
 #: data/planets/anvil/chapters.json:chapters[home_light].title
 msgid "The home light"
-msgstr ""
+msgstr "Das Heimatlicht"
 
 #: data/planets/anvil/chapters.json:chapters[home_light].line
 msgid "Five metals from five planets, for one light."
-msgstr ""
+msgstr "Fünf Metalle von fünf Planeten, für ein Licht."
 
 #: data/planets/anvil/chapters.json:chapters[home_light].done
 msgid "The Cradle has a light to steer by."
-msgstr ""
+msgstr "Die Cradle hat ein Licht, nach dem sie steuern kann."
 
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
@@ -26501,111 +26534,111 @@ msgstr "Unsere Teams sind dünn gesät, Lumi. Wir brauchen mehr Hände."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_wake].text
 msgid "Wake the ninth engine"
-msgstr ""
+msgstr "Weck die neunte Lok"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_wake].desc
 msgid "It stands in the shed past Roundhouse End. Follow the marker."
-msgstr ""
+msgstr "Sie steht im Schuppen hinter Endstation Lokschuppen. Folge der Markierung."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_wake].lines
 msgid "The rail office lists eight engines. Those fresh wheel tracks belong to a ninth."
-msgstr ""
+msgstr "Das Bahnbüro führt acht Loks. Diese frischen Radspuren gehören zu einer neunten."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_shunt].text
 msgid "Make up the garden train"
-msgstr ""
+msgstr "Stell den Gartenzug zusammen"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_shunt].desc
 msgid "Couple the wagons in the order on the board by the points."
-msgstr ""
+msgstr "Kupple die Wagen in der Reihenfolge an, die auf der Tafel an der Weiche steht."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_shunt].lines
 msgid "Soil, water, saplings, glass. That is not a coal train, Lumi."
-msgstr ""
+msgstr "Erde, Wasser, Setzlinge, Glas. Das ist kein Kohlenzug, Lumi."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run1].text
 msgid "Drive the train to Kiln Street"
-msgstr ""
+msgstr "Fahr den Zug zur Ziegelgasse"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run1].short
 msgid "Drive to Kiln Street"
-msgstr ""
+msgstr "Zur Ziegelgasse"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run1].desc
 msgid "Hold forward to drive. The plough pushes the trash aside."
-msgstr ""
+msgstr "Halte vorwärts, um zu fahren. Der Pflug schiebt den Müll beiseite."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run1].lines
 msgid "His timetable says Kiln Street, just after midnight. Every night."
-msgstr ""
+msgstr "In seinem Fahrplan steht Ziegelgasse, kurz nach Mitternacht. Jede Nacht."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_pots].text
 msgid "Load the potters' pots"
-msgstr ""
+msgstr "Lade die Töpfe der Töpferei"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_pots].desc
 msgid "Stop with an empty bay of the flat wagon under the loader."
-msgstr ""
+msgstr "Halt mit einem leeren Fach des Flachwagens unter dem Lader."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_pots].lines
 msgid "Somebody ordered three hundred pots there and never said what for."
-msgstr ""
+msgstr "Dort hat jemand dreihundert Töpfe bestellt und nie gesagt, wofür."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_water].text
 msgid "Fill the water wagon"
-msgstr ""
+msgstr "Füll den Wasserwagen"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_water].desc
 msgid "Stop with the water wagon under the crane, halfway to the quarry."
-msgstr ""
+msgstr "Halt mit dem Wasserwagen unter dem Kran, auf halbem Weg zur Grube."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_water].lines
 msgid "Dry gardens are no use to anyone. There is a water crane on the way."
-msgstr ""
+msgstr "Trockene Gärten nützen keinem. Unterwegs steht ein Wasserkran."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run2].text
 msgid "Drive on to Slagback Quarry"
-msgstr ""
+msgstr "Fahr weiter zur Schlackengrube"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run2].short
 msgid "Drive to Slagback Quarry"
-msgstr ""
+msgstr "Zur Schlackengrube"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run2].desc
 msgid "A heavy train rolls on for a while. Let go early."
-msgstr ""
+msgstr "Ein schwerer Zug rollt noch eine Weile weiter. Lass früh los."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run2].lines
 msgid "The quarry next. That is where you found the first numbered pots."
-msgstr ""
+msgstr "Als Nächstes die Grube. Dort hast du die ersten nummerierten Töpfe gefunden."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_deliver].text
 msgid "Bring each wagon to its garden"
-msgstr ""
+msgstr "Bring jeden Wagen in seinen Garten"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_deliver].short
 msgid "Wagons to the gardens"
-msgstr ""
+msgstr "Wagen in die Gärten"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_deliver].desc
 msgid "Turn the turntable to the garden with the wagon's sign."
-msgstr ""
+msgstr "Dreh die Drehscheibe zum Garten mit dem Zeichen des Wagens."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_deliver].lines
 msgid "Five wagons and five gardens. Someone planned this very carefully."
-msgstr ""
+msgstr "Fünf Wagen und fünf Gärten. Das hat jemand sehr sorgfältig geplant."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_book].text
 msgid "Read the driver's book"
-msgstr ""
+msgstr "Lies das Buch des Lokführers"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_book].desc
 msgid "It lies in the cab of Engine Nine."
-msgstr ""
+msgstr "Es liegt im Führerhaus von Lok Neun."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_book].lines
 msgid "He must have kept a book. He counts everything else."
-msgstr ""
+msgstr "Er muss Buch geführt haben. Alles andere zählt er ja auch."
 
 #: data/planets/anvil/route.json:objectives[anvil_cutters6].text
 msgid "Run 6 Scrap Cutters"
@@ -26677,87 +26710,87 @@ msgstr "Der Ofen brennt auf kleiner Flamme, und seine Energie gehört uns. Gib d
 
 #: data/planets/anvil/route.json:objectives[anvil_light_yard].text
 msgid "Open the casting yard"
-msgstr ""
+msgstr "Öffne den Gießhof"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_yard].desc
 msgid "It lies beside The Pour. Pull the covers off the three machines."
-msgstr ""
+msgstr "Er liegt neben dem Abstich. Zieh die Planen von den drei Maschinen."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_yard].lines
 msgid "He can rest now. There is one more thing I would like to build, Lumi. A light the Cradle can steer by."
-msgstr ""
+msgstr "Er kann sich jetzt ausruhen. Eins würde ich gern noch bauen, Lumi. Ein Licht, nach dem die Cradle steuern kann."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_copper].text
 msgid "Cast the copper ring"
-msgstr ""
+msgstr "Gieß den Kupferring"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_copper].desc
 msgid "Lift the copper into the furnace, melt it, pour it, set the ring."
-msgstr ""
+msgstr "Heb das Kupfer in den Ofen, schmilz es, gieß es, setz den Ring auf."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_copper].lines
 msgid "Five planets, five rings. Verdance sent copper from the old bridge in Bellford."
-msgstr ""
+msgstr "Fünf Planeten, fünf Ringe. Verdance hat Kupfer von der alten Brücke in Bellford geschickt."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_glass].text
 msgid "Cast the glass ring"
-msgstr ""
+msgstr "Gieß den Glasring"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_glass].desc
 msgid "Pick only the crates with the sun on them. Keep the heat low."
-msgstr ""
+msgstr "Nimm nur die Kisten mit der Sonne darauf. Halt die Hitze niedrig."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_glass].lines
 msgid "Ochre sent broken mirrors. OH-7 brought them to the pad himself, he says."
-msgstr ""
+msgstr "Ochre hat zerbrochene Spiegel geschickt. OH-7 hat sie selbst zum Startplatz gebracht, sagt er."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_bronze].text
 msgid "Cast the bronze ring"
-msgstr ""
+msgstr "Gieß den Bronzering"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_bronze].desc
 msgid "Three crates of copper and one of tin make bronze."
-msgstr ""
+msgstr "Drei Kisten Kupfer und eine Kiste Zinn ergeben Bronze."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_bronze].lines
 msgid "This one is from Tidewell. It was a bell once. It can be heard again, in a way."
-msgstr ""
+msgstr "Der hier ist aus Tidewell. Er war mal eine Glocke. Jetzt kann man sie wieder hören, gewissermaßen."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_cold].text
 msgid "Cast the ring from Rime"
-msgstr ""
+msgstr "Gieß den Ring von Rime"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_cold].desc
 msgid "Open the vents where the ring still glows, so it cools evenly."
-msgstr ""
+msgstr "Öffne die Klappen dort, wo der Ring noch glüht, damit er gleichmäßig abkühlt."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_cold].lines
 msgid "Rime sent a length of cold pipe. Anvil took their heat for years. They sent it anyway."
-msgstr ""
+msgstr "Rime hat ein Stück kaltes Rohr geschickt. Anvil hat jahrelang ihre Wärme genommen. Sie haben es trotzdem geschickt."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_steel].text
 msgid "Cast the steel ring"
-msgstr ""
+msgstr "Gieß den Stahlring"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_steel].desc
 msgid "The big mould turns while you pour. Follow it round."
-msgstr ""
+msgstr "Die große Form dreht sich, während du gießt. Geh mit."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_steel].lines
 msgid "The last ring is Anvil's own. The furnace that never went out can do some good."
-msgstr ""
+msgstr "Der letzte Ring ist von Anvil selbst. Der Ofen, der nie ausging, kann mal etwas Gutes tun."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_on].text
 msgid "Light the home light"
-msgstr ""
+msgstr "Zünde das Heimatlicht an"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_on].desc
 msgid "Set the lamp on the mast, then throw the switch."
-msgstr ""
+msgstr "Setz die Lampe auf den Mast und leg dann den Schalter um."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_on].lines
 msgid "Five rings on one mast. All it needs is a lamp."
-msgstr ""
+msgstr "Fünf Ringe an einem Mast. Jetzt fehlt nur noch eine Lampe."
 
 #: data/planets/anvil/route.json:goals[anvil_g_scoop].text
 msgid "Pick up 50 pieces of trash"
@@ -29368,8 +29401,8 @@ msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hund
 msgstr "Der Funkkamm sendet immer noch, Lumi. Seit dreihundert Jahren hat ihm niemand geantwortet."
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
-msgid "Clean 15% of Rime"
-msgstr "Säubere 15 % von Rime"
+msgid "Clean 10% of Rime"
+msgstr "Säubere 10 % von Rime"
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
 msgid "Clear the marked hexes. Then we can fly to Anvil."
@@ -31484,6 +31517,9 @@ msgstr ""
 #~ msgid "Lumi Level 30. A little brass bell. It jingles on every bump."
 #~ msgstr "Lumi-Stufe 30. Ein Messingglöckchen. Es bimmelt bei jedem Hopser."
 
+#~ msgid "Clean 15% of Rime"
+#~ msgstr "Säubere 15 % von Rime"
+
 #~ msgid "Five plows could have that channel open by summer. I should check if Rime has one."
 #~ msgstr "Fünf Plows hätten den Kanal bis zum Sommer frei. Ich sollte prüfen, ob Rime einen hat."
 
@@ -31750,9 +31786,6 @@ msgstr ""
 
 #~ msgid "Clean 3% of Rime"
 #~ msgstr "Säubere 3 % von Rime"
-
-#~ msgid "Clean 10% of Rime"
-#~ msgstr "Säubere 10 % von Rime"
 
 #~ msgid "Nearly a tenth of a moon, Lumi. The nights are long here. I count hexes."
 #~ msgstr "Fast ein Zehntel Mond, Lumi. Die Nächte sind lang hier. Ich zähle Hexfelder."

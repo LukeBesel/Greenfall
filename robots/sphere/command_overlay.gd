@@ -20,11 +20,12 @@ const PAINT_WHAT: Dictionary = {"clean": "Pick a dirty hex to clean first.", "pl
 	"water": "Pick where to water.", "skim": "Pick water to skim first."}
 # l10n:end
 const LEGEND_ORDER: Array[String] = ["clean", "haul", "plant", "water", "skim", "find"]
-const HINT_PX: int = 19
+const TITLE_PX: int = 19  ## what a click does, the first line
 const CLUSTER_PX: float = 26.0
 ## [v8bot] The - / + buttons beside "Robots here" (width with its gap, height).
 const BTN_W: float = 36.0
 const BTN_H: float = 26.0
+const HINT_PX: int = 16  ## the two key lines under the hint
 const PIP_R: float = 8.0  # [v7look] was 6: robots read as specks on the pale ground
 
 # Hit-test the same single dots that were drawn. A cluster never picks an arbitrary worker.
@@ -114,12 +115,88 @@ func _process(_d: float) -> void:
 
 ## The key or button that opens and closes this view, as text ("B").
 static func back_key(pad: bool) -> String:
+	return key_name(back_event(pad), pad)
+
+
+static func back_event(pad: bool) -> InputEvent:
 	for ev: InputEvent in InputMap.action_get_events("open_juno") if InputMap.has_action("open_juno") else []:
 		if pad and (ev is InputEventJoypadButton or ev is InputEventJoypadMotion):
-			return PadGlyphs.event_name(ev)
+			return ev
 		if not pad and (ev is InputEventKey or ev is InputEventMouseButton):
-			return Settings.event_label(ev)
-	return "J"
+			return ev
+	return null
+
+
+static func key_name(ev: InputEvent, pad: bool) -> String:
+	if ev == null:
+		return "J"
+	return PadGlyphs.event_name(ev) if pad else Settings.event_label(ev)
+
+
+## The hints are drawn, not made of Controls, so a key in them is held by one private-use
+## character (KEY_MARK + its place in `keys`). _draw_line_keys draws its badge there, as
+## PromptLabel does elsewhere; name_keys writes its name instead.
+const KEY_MARK: int = 0xE000
+const KEY_GAP: float = 2.0  ## clear of the words on each side of a badge
+
+
+static func _mark(keys: Array[InputEvent], ev: InputEvent) -> String:
+	keys.append(ev)
+	return String.chr(KEY_MARK + keys.size() - 1)
+
+
+static func name_keys(text: String, keys: Array[InputEvent], pad: bool) -> String:
+	for i: int in keys.size():
+		text = text.replace(String.chr(KEY_MARK + i), key_name(keys[i], pad))
+	return text
+
+
+## [text or InputEvent] pieces of a line, left to right.
+static func _pieces(text: String, keys: Array[InputEvent]) -> Array:
+	var out: Array = []
+	var from := 0
+	for i: int in text.length():
+		var k := text.unicode_at(i) - KEY_MARK
+		if k < 0 or k >= keys.size():
+			continue
+		if i > from:
+			out.append(text.substr(from, i - from))
+		out.append(keys[k])
+		from = i + 1
+	if from < text.length():
+		out.append(text.substr(from))
+	return out
+
+
+static func _key_badge(ev: InputEvent) -> Dictionary:
+	return PadGlyphs.badge(ev) if ev else {"shape": "key", "text": "J", "color": UITheme.CREAM, "dir": Vector2.ZERO}
+
+
+static func line_width(face: Font, text: String, keys: Array[InputEvent], fs: int) -> float:
+	var w := 0.0
+	for piece: Variant in _pieces(text, keys):
+		w += face.get_string_size(piece, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x if piece is String \
+			else PromptGlyph.badge_w(_key_badge(piece), fs) + KEY_GAP * 2.0
+	return w
+
+
+func _draw_line_keys(at: Vector2, face: Font, text: String, keys: Array[InputEvent], fs: int, col: Color) -> void:
+	for piece: Variant in _pieces(text, keys):
+		if piece is String:
+			draw_string(face, at, piece, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+			at.x += face.get_string_size(piece, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			continue
+		var spec := _key_badge(piece)
+		var w := PromptGlyph.badge_w(spec, fs)
+		var h := float(PromptGlyph.badge_h(fs))
+		var mid := at.y - fs * PromptGlyph.CAP * 0.5
+		PromptGlyph.draw_badge(self, Rect2(Vector2(roundf(at.x + KEY_GAP), roundf(mid - h * 0.5)), Vector2(w, h)), spec, UITheme.CREAM, PromptGlyph.inner_px(fs))
+		at.x += w + KEY_GAP * 2.0
+
+
+## Wider than 16:9 the HUD's corners sit in a centred 16:9 frame (HUD._fit_safe): so do these boxes.
+static func side_inset(view: Vector2) -> float:
+	return floorf(maxf(0.0, (view.x - view.y * HudReadable.MAX_ASPECT) * 0.5))
 
 
 ## The card's lines for the hub in view: [{text, col, size, dot?}] (tests read it too).
@@ -307,6 +384,12 @@ static func other_bases(crew: SphereCrew, here: int) -> Array:
 
 ## How to paint and direct one robot, for the device in use.
 static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macOS") -> Array:
+	var keys: Array[InputEvent] = []
+	return marked_hints(p_cmd, keys).map(func(line: String) -> String: return name_keys(line, keys, p_cmd.using_pad))
+
+
+## The same lines with a mark for each key, which is added to `keys`.
+static func marked_hints(p_cmd: SphereCommand, keys: Array[InputEvent]) -> Array:
 	var pad: bool = p_cmd.using_pad
 	var what: String = TranslationServer.translate(str(PAINT_WHAT.get(p_cmd.role, PAINT_WHAT["clean"])))
 	# The zone can survive Continue or disappear in a single erase.
@@ -330,22 +413,22 @@ static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macO
 	var how: String
 	if pad:
 		how = TranslationServer.translate("Hold %s to paint   Hold %s to erase   %s to go back") % [
-			PadGlyphs.event_name(Settings._joy(JOY_BUTTON_A)), PadGlyphs.event_name(Settings._joy(JOY_BUTTON_X)), back_key(true)]
+			_mark(keys, Settings._joy(JOY_BUTTON_A)), _mark(keys, Settings._joy(JOY_BUTTON_X)), _mark(keys, back_event(true))]
 	else:  # only the mouse and the key that opened the view: no other key is ever named on screen
-		how = TranslationServer.translate("Click to select   ·   Right-click to undo   ·   Drag to pan   ·   %s to go back") % back_key(false)
+		how = TranslationServer.translate("Click to select   ·   Right-click to undo   ·   Drag to pan   ·   %s to go back") % _mark(keys, back_event(false))
 	var controls := PackedStringArray()
 	var binding := SphereCommand.dispatch_binding(pad)
 	if not pad:
 		if p_cmd.crew and not p_cmd.crew.hub_robots(p_cmd.view_hub()).is_empty():
 			controls.append(TranslationServer.translate("Drag a robot to a hex to send it there"))
 	elif binding:
-		var label := PadGlyphs.event_name(binding)
+		var label := _mark(keys, binding)
 		if binding is InputEventJoypadButton and binding.button_index in [JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK]:
 			controls.append(TranslationServer.translate("Click %s to send the nearest robot") % label)
 		else:
 			controls.append(TranslationServer.translate("%s · Send nearest robot") % label)
 	if p_cmd.roles().size() > 1:
-		var next := PadGlyphs.event_name(Settings._joy(JOY_BUTTON_Y)) if pad else KeyNames.label(Settings._key(KEY_TAB))
+		var next := _mark(keys, Settings._joy(JOY_BUTTON_Y) if pad else Settings._key(KEY_TAB))
 		controls.append(TranslationServer.translate("%s · Next job") % next)
 	return [what, how, "   ".join(controls)]
 
@@ -580,26 +663,28 @@ func _draw() -> void:
 	# The card (left, under the cube counter) and the paint hints (top centre, clear of the HUD).
 	var hud := crew.world.get("hud") as HUD if is_instance_valid(crew.world) else null
 	var wallet := hud.top_left_rect() if hud else Rect2()
-	var hints: Array = hint_lines(cmd)
+	var keys: Array[InputEvent] = []
+	var hints: Array = marked_hints(cmd, keys)
+	var side := side_inset(size)
 	var left := wallet.end.x + 12.0
-	var room := size.x - left - 48.0
+	var room := size.x - side - left - 48.0
 	var face := _font
-	var w0 := face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, HINT_PX).x
-	var w1 := face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-	var w2 := face.get_string_size(hints[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	var w0 := face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_PX).x
+	var w1 := line_width(face, hints[1], keys, HINT_PX)
+	var w2 := line_width(face, hints[2], keys, HINT_PX)
 	if maxf(maxf(w0, w1), w2) > room:
 		face = UITheme.face("cond_semibold")
-		w0 = face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, HINT_PX).x
-		w1 = face.get_string_size(hints[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-		w2 = face.get_string_size(hints[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+		w0 = face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_PX).x
+		w1 = line_width(face, hints[1], keys, HINT_PX)
+		w2 = line_width(face, hints[2], keys, HINT_PX)
 	var hint_width := maxf(maxf(w0, w1), w2)
 	var bw := hint_width + 36.0
 	var mid_x := maxf(size.x * 0.5, left + bw * 0.5)
 	var top := JunoHub.inset  # under Juno's tabs
-	var hint_box := Rect2(Vector2(mid_x - bw * 0.5, 16 + top), Vector2(bw, 83 if w2 > 0 else 62))
+	var hint_box := Rect2(Vector2(mid_x - bw * 0.5, 16 + top), Vector2(bw, 90 if w2 > 0 else 64))
 	# Reserve both wallet rows so a Parts payment won't move the controls.
 	# Keep a strip below the card for hover text on narrow displays.
-	var origin := Vector2(22, maxf(112.0, wallet.end.y + 8.0))
+	var origin := Vector2(22 + side, maxf(112.0, wallet.end.y + 8.0))
 	if JunoHub.inset > 0.0 and hint_box.position.x < origin.x + CARD_W:  # his tabs push the hints down to the card
 		origin.y = maxf(origin.y, hint_box.end.y + 8.0)
 	var progress: Array = []
@@ -694,10 +779,11 @@ func _draw() -> void:
 	_plate(hint_box)
 	panels.append({"name": "hints", "rect": hint_box, "text_w": hint_width})
 	draw_circle(Vector2(mid_x - w0 * 0.5 - 4.0, 36 + top), 7.0, zcol)
-	draw_string(face, Vector2(mid_x - w0 * 0.5 + 10.0, 43 + top), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, HINT_PX, UITheme.CREAM)
-	draw_string(face, Vector2(mid_x - w1 * 0.5, 67 + top), str(hints[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
+	draw_string(face, Vector2(mid_x - w0 * 0.5 + 10.0, 43 + top), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_PX, UITheme.CREAM)
+	var quiet := Color(UITheme.CREAM, 0.86)
+	_draw_line_keys(Vector2(mid_x - w1 * 0.5, 68 + top), face, hints[1], keys, HINT_PX, quiet)
 	if w2 > 0:
-		draw_string(face, Vector2(mid_x - w2 * 0.5, 88 + top), str(hints[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UITheme.MUTED)
+		_draw_line_keys(Vector2(mid_x - w2 * 0.5, 94 + top), face, hints[2], keys, HINT_PX, quiet)
 	# The robot under the cursor says what it is doing.
 	if cmd.drag_role == "" and cmd.drag_worker.is_empty() and not cmd.hover_unit.is_empty():
 		var hu: Dictionary = cmd.hover_unit
@@ -705,6 +791,7 @@ func _draw() -> void:
 		var hs: Variant = screen_of(cam, surf, hp3 + surf.up_at(hp3) * 0.8)
 		if hs != null:
 			var line: String = CrewTalk.look_text(crew, hu)
+			var job_keys: Array[InputEvent] = []
 			if not is_same(hu, crew.rescue) and hu.role != "haul" and hu.mode in ["go", "work", "idle"] and not cmd.centered() and is_same(worker_at(hs), hu):
 				line += "  ·  " + tr("Drag to a hex with work.")
 			if hu.type == "multibot" and not is_same(hu, crew.rescue):
@@ -712,12 +799,12 @@ func _draw() -> void:
 				if not cmd.centered():
 					line += "  ·  " + tr("Click to change its job.")
 				elif job_key and cmd.using_pad:
-					line += "  ·  " + tr("%s to change its job.") % PadGlyphs.event_name(job_key)
-			var w: float = _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+					line += "  ·  " + tr("%s to change its job.") % _mark(job_keys, job_key)
+			var w: float = line_width(_font, line, job_keys, 16)
 			var box := _look_rect(hs, w, size, card)
 			_plate(box)
 			panels.append({"name": "look", "rect": box, "text_w": w})
-			draw_string(_font, box.position + Vector2(8, 19), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.CREAM)
+			_draw_line_keys(box.position + Vector2(8, 19), _font, line, job_keys, 16, UITheme.CREAM)
 
 	_draw_flag_controls()
 	_draw_navigation(cam, surf, crew)
@@ -961,14 +1048,15 @@ func _draw_flag_controls() -> void:
 	var binding := cmd.pin_control(true) if cmd.using_pad else null  # the keyboard's key is not one of the few we show
 	if not binding:
 		return
-	var key := PadGlyphs.event_name(binding)
+	var keys: Array[InputEvent] = []
+	var key := _mark(keys, binding)
 	var label := tr("%s  ·  Set waypoint") % key
 	if Waypoint.personal_point() != Vector3.ZERO:
 		label = tr("%s  ·  Move waypoint or mark it again to clear") % key
-	var width := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 28
-	var box := Rect2(Vector2(size.x - width - 20, size.y - 56), Vector2(width, 34))
+	var width := line_width(_font, label, keys, 15) + 28
+	var box := Rect2(Vector2(size.x - side_inset(size) - width - 20, size.y - 56), Vector2(width, 34))
 	_plate(box)
-	_text(box.get_center() + Vector2(0,5), label, 15, FLAG, true)
+	_draw_line_keys(box.position + Vector2(14, 22), _font, label, keys, 15, FLAG)
 	panels.append({"name": "flag", "rect": box, "text_w": width - 28})
 
 

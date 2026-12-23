@@ -13,7 +13,7 @@
       "hud": "Clean ground greens faster in the rain",
       "reward": {"income_s": 30, "trinket_chance": 0.25}},
     {"id": "robot_hiccup", "name": "Robot Hiccup", "weight": 2, "duration_s": 300, "color": "#ff9a3c",
-      "requires": {"robots": 1},
+      "requires": {"robots": 5},
       "toast": "%s has the hiccups. Walk over and press {interact}.",
       "hud": "Walk to the stuck robot and press {interact}",
       "reward": {"income_s": 50, "parts": [40, 90], "trinket_chance": 0.3}},

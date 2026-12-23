@@ -73,6 +73,9 @@ class LocalCrew extends HubPurpose:
 	func crew_summary(_i: int) -> Dictionary:
 		return {"robots": robots}
 
+	func robots_at(_i: int) -> int:
+		return robots
+
 	func _outposts_here(_i: int) -> int:
 		return repairs
 

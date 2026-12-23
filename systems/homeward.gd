@@ -523,6 +523,15 @@ static func mark_beat(key: String) -> void:
 		save()
 
 
+## The last seed is in the ground. Verdance's own save knows (flags.home_last_seed); the beat tells
+## the other planets, whose flags are their own.
+const SEED_BEAT := "home_last_seed"
+
+
+static func seed_planted() -> bool:
+	return bool(GameState.flags.get("home_last_seed", false)) if current_planet() == 0 else beat_done(SEED_BEAT)
+
+
 static func stored_pct(k: int) -> float:
 	return float((state()["pct"] as Dictionary).get(str(planet_def(k).get("id", "")), 0.0))
 

@@ -15,6 +15,11 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
+## True while a screen that takes a while is being played: nobody should close it.
+func at_work() -> bool:
+	return _run_ != null and _run_.dive != null and _run_.dive.is_open
+
+
 func _process(delta: float) -> void:
 	if _run_ == null:
 		_run_ = get_parent().get_node_or_null("LostRun")

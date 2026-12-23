@@ -23,6 +23,7 @@ const Card := preload("res://planet/planets/tidewell/lost_chart_card.gd")
 const Dive := preload("res://planet/planets/tidewell/lost_dive.gd")
 const Bell := preload("res://planet/planets/tidewell/lost_bell.gd")
 const Guide := preload("res://planet/planets/tidewell/sea_guide.gd")
+const MailRun := preload("res://planet/planets/tidewell/mail_run.gd")
 const PATH: String = "res://planet/planets/tidewell/lost_run.json"
 const STATE: String = "tw_lost"
 const LOG_STEP: String = "tw_lost_log"
@@ -151,6 +152,7 @@ func boat_stop() -> int:
 func _skip() -> void:
 	for key: String in FULL:
 		GameState.stats[key] = FULL[key]
+	MailRun.pass_by(get_parent())
 	set_process(false)
 
 

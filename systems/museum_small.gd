@@ -76,7 +76,11 @@ const VISITORS: Dictionary = {
 const SKIES: Array[Color] = [Color(0.38, 0.45, 0.48), Color(0.5, 0.44, 0.34), Color(0.35, 0.42, 0.36), Color(0.44, 0.39, 0.37)]
 const FLYERS: Array[String] = ["glasswing", "gull"]
 
+## The printed covers of the receiver's records.
+const Art := preload("res://ui/album_art.gd")
+
 static var _made: Dictionary = {}
+static var _prints: Dictionary = {}  # a sheet of covers -> its material
 
 
 static func is_photo(id: String) -> bool:
@@ -166,6 +170,8 @@ static func record(song: String, have: bool) -> MuseumHall.Baked:
 	if not have:
 		MuseumHall.add_to(sets, MATTE, ProcMesh.box(Vector3(0.29, 0.29, 0.012)).get_mesh_arrays(), Transform3D.IDENTITY, Color(0.52, 0.5, 0.46), false)
 		MuseumHall.add_to(sets, METAL, ProcMesh.cyl(0.012, 0.012, 0.05, 8).get_mesh_arrays(), ProcMesh.xf(Vector3(0, 0.08, 0.02), Vector3(90, 0, 0)), DARK, false)
+	elif Art.sleeve(song) != null:
+		return _printed(key, Art.sleeve(song))
 	else:
 		# One muted ink per artist on plain card, laid out four ways, so a singer's records belong together.
 		var a: int = absi(str(Tunes.song(song).get("artist", "")).hash())
@@ -186,3 +192,35 @@ static func record(song: String, have: bool) -> MuseumHall.Baked:
 		MuseumHall.add_to(sets, MATTE, ProcMesh.cyl(0.026, 0.026, 0.028, 12).get_mesh_arrays(), ProcMesh.xf(Vector3(0.03, 0.03, 0), Vector3(90, 0, 0)), ink, false)
 	_made[key] = MuseumHall.finish(sets)
 	return _made[key]
+
+
+## A record with a printed cover: the picture on its card, the disc looking out at the side. All
+## covers of a sheet share one material, so the whole wall adds two surfaces.
+static func _printed(key: String, cover: AtlasTexture) -> MuseumHall.Baked:
+	var sets: Dictionary = {}
+	MuseumHall.add_to(sets, MATTE, ProcMesh.box(Vector3(0.29, 0.29, 0.02)).get_mesh_arrays(), Transform3D.IDENTITY, WHITE, false)
+	MuseumHall.add_to(sets, METAL, ProcMesh.cyl(0.13, 0.13, 0.008, 24).get_mesh_arrays(), ProcMesh.xf(Vector3(0.042, 0, 0), Vector3(90, 0, 0)), Color(0.42, 0.44, 0.46), false)
+	var out: MuseumHall.Baked = MuseumHall.finish(sets)
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.278, 0.278)
+	quad.center_offset = Vector3(0, 0, 0.0125)
+	var arr: Array = quad.get_mesh_arrays()
+	var sheet: Vector2 = cover.atlas.get_size()
+	var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+	for i: int in uv.size():
+		uv[i] = (cover.region.position + uv[i] * cover.region.size) / sheet
+	arr[Mesh.ARRAY_TEX_UV] = uv
+	out.surfaces.append([_print_mat(cover.atlas), arr])
+	_made[key] = out
+	return out
+
+
+static func _print_mat(sheet: Texture2D) -> StandardMaterial3D:
+	if not _prints.has(sheet):
+		var m := StandardMaterial3D.new()
+		m.albedo_texture = sheet
+		m.albedo_color = Color(0.86, 0.86, 0.86)
+		m.roughness = 0.6
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		_prints[sheet] = m
+	return _prints[sheet]

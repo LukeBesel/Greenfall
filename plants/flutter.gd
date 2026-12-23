@@ -70,14 +70,18 @@ void vertex() {
 	vec3 centre = (MODEL_MATRIX * vec4(off, 1.0)).xyz;
 	vec3 right = INV_VIEW_MATRIX[0].xyz;
 	vec3 upv = INV_VIEW_MATRIX[1].xyz;
-	vec3 wp = centre + (right * VERTEX.x + upv * VERTEX.y) * (0.6 + 0.4 * glow);
+	// Close to the lens one would fill the view as a ball: it dims away there. Across the street it
+	// must still be a point, not less than a pixel.
+	float off_m = distance(centre, INV_VIEW_MATRIX[3].xyz);
+	vec3 wp = centre + (right * VERTEX.x + upv * VERTEX.y) * (0.6 + 0.4 * glow) * clamp(off_m / 7.0, 1.0, 2.3);
+	glow *= smoothstep(0.9, 3.2, off_m);
 	// An instance with no size has no inverse: its corners would be NaN.
 	VERTEX = abs(determinant(mat3(MODEL_MATRIX))) > 1e-18 ? (inverse(MODEL_MATRIX) * vec4(wp, 1.0)).xyz : vec3(0.0);
 }
 void fragment() {
 	float d = length(UV - 0.5) * 2.0;
-	float core = smoothstep(1.0, 0.0, d);
-	ALBEDO = vec3(0.85, 1.0, 0.35) * core * core * glow * 2.2;
+	float halo = max(1.0 - d, 0.0);
+	ALBEDO = vec3(0.85, 1.0, 0.35) * (halo * halo * halo * 0.5 + 2.4 * smoothstep(0.24, 0.05, d)) * glow;  // a small bright point in a faint halo
 }
 """
 
@@ -112,7 +116,7 @@ func setup(p_world: Node, globe: OrbitPlanet) -> void:
 	fs.code = FIREFLY
 	_fmat.shader = fs
 	var q := QuadMesh.new()
-	q.size = Vector2(0.16, 0.16)
+	q.size = Vector2(0.1, 0.1)
 	_ffly = _mmi("Fireflies", q, _fmat)
 	_ffly.visible = false
 	EventBus.hex_level_changed.connect(func(_h: int, _l: int) -> void: _dirty = true)
