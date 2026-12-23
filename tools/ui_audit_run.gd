@@ -35,7 +35,7 @@ const SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1920, 1080), Vecto
 const SCALES: Array[float] = [0.8, 1.0, 1.25, 1.5]
 const LOCALES: Array[String] = ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja", "pseudo"]
 const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "botbay", "pad", "juno", "numbers", "toasts"]
-const TITLE_SCREENS: Array[String] = ["title", "title_settings", "pad"]
+const TITLE_SCREENS: Array[String] = ["title", "title_settings", "title_name", "pad"]
 ## A long line, about the longest chunk the bar shows (Subtitles.MAX_CHARS).
 const LONG_LINE: String = "Bring every cube you scoop to the bench by the pod, and we can fix the old beacon"
 
@@ -1056,6 +1056,25 @@ func _run_title() -> void:
 				await _wait_s(0.1)
 				await _each_size("title_settings/" + SettingsPanel.TABS[i], func(cfg: String) -> void: _audit(cfg, "settings", [sp], true, tabs))
 			sp.close_panel()
+		if _want("title_name"):  # a new game asks for a name: letters typed one by one, as a keyboard sends them
+			mm.call("_open_profiles")
+			var pp: Node = mm.get("_picker")
+			for typed: String in ["Zoë Ñandú Çağ", "さくら ゆき"]:
+				pp.call("_ask_name", 1)
+				await _wait_s(0.4)
+				var entry: LineEdit = pp.find_children("PilotName", "LineEdit", true, false)[0]
+				entry.grab_focus()
+				for ch: String in typed:
+					var key := InputEventKey.new()
+					key.unicode = ch.unicode_at(0)
+					key.pressed = true
+					get_viewport().push_input(key)
+				await _frames(2)
+				if entry.text != typed:
+					_report("title_name " + str(loc), "missing", "typed name", "\"%s\" became \"%s\"" % [typed, entry.text])
+				await _each_size("title_name/" + ("latin" if typed.begins_with("Z") else "kana"), func(cfg: String) -> void: _audit(cfg, "name", [pp]))
+				pp.call("_close_dialog")
+				await _frames(2)
 	if _want("pad"):
 		_set_locale("en")
 		get_tree().reload_current_scene()
