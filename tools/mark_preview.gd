@@ -137,8 +137,8 @@ func _leave_and_return() -> void:
 func _until(ok: Callable, most_s: float) -> void:
 	var t: float = 0.0
 	while t < most_s and not bool(ok.call()):
-		await wait(0.1)
-		t += 0.1
+		await get_tree().process_frame
+		t += get_process_delta_time()
 
 
 ## The middle of what it has put up.
