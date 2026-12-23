@@ -92,6 +92,10 @@ static func _choose(so: SliceOrbit, d: Dictionary) -> SliceOrbit:
 					var x: Transform3D = w._offers[t].global_transform.orthonormalized()
 					await picture(so, "2_offer_%d" % t, x * Vector3(3.5, 2.2, 5.0), x.origin + x.basis.y * 0.8)
 		await press_there(so)
+		if w._held < 0:  # a parcel may have him look at a piece first
+			await WalkPlanets._wait(tree, 1.5)
+			await shot(tree, "2_first_press_%d" % k)
+			await press_there(so)
 		WalkPlanets._check(w._held >= 0, "piece %d is in his arms" % (k + 1))
 		await shot(tree, "3_carried_%d" % k)
 		if stuck():
