@@ -479,6 +479,104 @@
       ]
     },
     {
+      "id": "tw_grove_load",
+      "text": "Load the young mangroves at North Quay",
+      "short": "Young mangroves",
+      "desc": "A tray of them waits on the landing at North Quay. The mail boat comes along.",
+      "type": "stat",
+      "key": "tw_grove_load",
+      "target": 1,
+      "trail": "mail",
+      "part": "grove",
+      "lines": [
+        "There are islets out there that no crew can reach, Lumi. Too small for a shuttle, and still full of trash. Somebody left a tray of young mangroves on the quay. Their roots can hold a shore together."
+      ]
+    },
+    {
+      "id": "tw_grove_1",
+      "text": "Plant the mangroves on Chair Islet",
+      "short": "Chair Islet",
+      "desc": "Follow the floats and step ashore. Clear each marked hex, plant a mangrove there, and look at the deck chair.",
+      "type": "stat",
+      "key": "tw_grove_1",
+      "target": 5,
+      "trail": "mail",
+      "part": "grove",
+      "lines": [
+        "The farthest one first, then we work our way back. The chart calls it Chair Islet. I don't know why. It is a very small chart."
+      ]
+    },
+    {
+      "id": "tw_grove_2",
+      "text": "Plant the mangroves on Sign Islet",
+      "short": "Sign Islet",
+      "desc": "Sail on, clear the marked hexes and plant. Somebody left a sign there.",
+      "type": "stat",
+      "key": "tw_grove_2",
+      "target": 5,
+      "trail": "mail",
+      "part": "grove",
+      "lines": [
+        "A. Haddow. That is the man who complained about the seagulls. The next islet has his handwriting on it, in very large letters."
+      ]
+    },
+    {
+      "id": "tw_grove_3",
+      "text": "Plant the mangroves on Kettle Islet",
+      "short": "Kettle Islet",
+      "desc": "It lies close by. Clear the marked hexes, plant, and see to the stove.",
+      "type": "stat",
+      "key": "tw_grove_3",
+      "target": 6,
+      "trail": "mail",
+      "part": "grove",
+      "lines": [
+        "It is only a short way to the next one. He did not get far from those gulls."
+      ]
+    },
+    {
+      "id": "tw_grove_4",
+      "text": "Plant the mangroves on Turtle Islet",
+      "short": "Turtle Islet",
+      "desc": "Sail on, clear the marked hexes and plant. Something is caught in a net there.",
+      "type": "stat",
+      "key": "tw_grove_4",
+      "target": 6,
+      "trail": "mail",
+      "part": "grove",
+      "lines": [
+        "Something is moving on the next islet, Lumi. Slowly. I think it needs you."
+      ]
+    },
+    {
+      "id": "tw_grove_5",
+      "text": "Plant the mangroves on Hat Islet",
+      "short": "Hat Islet",
+      "desc": "The last one, close to the quay. Clear the marked hexes, plant, and find what is left of Mr. Haddow.",
+      "type": "stat",
+      "key": "tw_grove_5",
+      "target": 7,
+      "trail": "mail",
+      "part": "grove",
+      "lines": [
+        "One islet left. From up here I can see six stakes and one hat."
+      ]
+    },
+    {
+      "id": "tw_grove_quay",
+      "text": "Bring Mr. Haddow's hat back to North Quay",
+      "short": "The hat",
+      "desc": "It belongs on the landing at the quay, by the trees he planted.",
+      "type": "stat",
+      "key": "tw_grove_quay",
+      "target": 1,
+      "trail": "mail",
+      "part": "grove",
+      "lines": [
+        "So those are his trees on the quay. All that quiet, and he planted a home for the gulls. Take him his hat back, Lumi."
+      ]
+    },
+    {
       "id": "tw_answer",
       "text": "Answer the harbour radio from the signal tower",
       "short": "Answer the harbour radio",

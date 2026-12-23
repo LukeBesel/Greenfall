@@ -24,7 +24,7 @@ func after_each() -> void:
 
 func _steps() -> Array:
 	var route: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/planets/tidewell/route.json"))
-	return (route["objectives"] as Array).filter(func(d: Dictionary) -> bool: return d.get("trail", "") == "mail")
+	return (route["objectives"] as Array).filter(func(d: Dictionary) -> bool: return d.get("trail", "") == "mail" and d.get("part", "") != "grove")
 
 
 ## A small globe that is all sea but for a wall of land with one gap.
@@ -132,7 +132,7 @@ func test_the_round_is_looked_for_before_the_card_asks_for_the_boat() -> void:
 	run._world = world
 	for at: Array in [[0, 9, false], [4, 5, false], [9, 0, true], [11, -2, true]]:
 		world.objectives.step = at[0]
-		assert_eq(run._steps_to_go(), at[1])
+		assert_eq(run.steps_to(Run.BOAT_STEP), at[1])
 		assert_eq(run.open(), at[2], "nothing of it is seen before its step")
 	assert_gte(run.AHEAD_STEPS, 2, "the lanes are ready when the boat is asked for")
 
