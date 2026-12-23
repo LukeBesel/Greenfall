@@ -12,6 +12,30 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
+### Robot crews and first starts, 23 December, 15:06 to 15:42 (in progress)
+
+**1,000 robots survive a save and Continue, but the game runs at 12 frames a second. With 300 robots one frame took over 20 seconds and the run was stopped.** Scripted runs, nobody at the keyboard and the screen locked. No other game or test ran.
+
+| Robots (job 16) | Average | Slowest 1% | Longest frame | Peak memory | Saving | After Continue |
+|---|---|---|---|---|---|---|
+| 300 | no result | | **over 20 s, run stopped** | 4.3 GB | | not counted |
+| 1,000 | **12.4** | 0.9 | 2.9 s | 4.3 GB | 0.24 s | all 1,000 there, none changed |
+| 1,000, map open | 15.0 | 1.0 | 1.2 s | 4.2 GB | 0.24 s | all 1,000 there, none changed |
+| 3,000 | no result | | | 4.0 GB | | not counted |
+
+- Commit c93c7528, exported build, 1280x720, Vulkan. This is an older version: again on the newest one later.
+- The two runs that finished were cut at their time limit, after 246 s with 3,027 and 3,687 frames.
+- **300:** I don't know yet what the long frame was. The first start on Light below also had one, of 38 s, in another part of the game. The run gets repeated.
+- **3,000:** my script stopped it because only 475 MB of the laptop's 16 GB were free (its limit is 500). That is no proof that the game can't do it.
+- The laptop was not restarted right before, as the job asks. 5.8 to 6.0 GB were free at each start. The charger was plugged in, but Windows saw it drop out in 10 to 25% of the checks.
+- For the limits on robots: on this laptop 1,000 is far below a playable frame rate.
+
+**First starts on Light without the fix (job 17): 5 of 5 reached play, none stood still for good.** Commit c93c7528, Light chosen in the settings, `--no-intro --fresh --load-report`, `shader_cache` empty each time. **But the first one had a single frame of 38 seconds:** 117 s from start to play, `[loader] ready` at 87.4 s, longest frame in the stage "build". The other four took 71 to 73 s, with `[loader] ready` at 46.8 to 48.1 s and a longest frame of 1.1 to 1.8 s. The five with the fix and the five on Standard are next in line.
+
+**Next:** the newest `team/lead`, 4d873be9, is being built for job 0. Measuring it by hand has to wait: the laptop has been locked since about noon. A script for the start times is being written.
+
+**Building, not pushed yet:** about 60 small bug fixes from reading the code (controller, windows, settings, movement, sound, map, hints, story, workbench, flights, plants, base building). Each has a test that has to fail on the old code first. Only the three sound fixes have been through that so far: 3 of 5 tests fail on the old code, all 5 pass on the new one (the other two pass on both, as planned). As you ask, each bug gets a branch of its own.
+
 ### Job 0: version 418a4040f, played on 23 December, 11:22 to 11:55
 
 **A first start takes 80 seconds instead of 406, and the frame rate is up on both settings. Loading is not at the goal yet, and the game stays below 30 frames a second.** Exported Windows build, 1280x720 in a window, Standard (Forward+, Vulkan), charger connected at every start. Real mouse and keyboard.
