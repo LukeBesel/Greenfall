@@ -1572,6 +1572,7 @@ func route(from: int, to: int, role: String = "clean") -> PackedInt32Array:
 ## short distance before flooding an entire yard to check connectivity.
 const LOCAL_ROUTE_M: float = 125.0
 const LOCAL_EXPANSIONS: int = 32
+const EARLY_EXPANSIONS: int = 400
 
 
 func _strict_path(from: int, to: int, pass_fn: Callable, budget: int) -> PackedInt32Array:
@@ -1600,6 +1601,14 @@ func _land_route(from: int, to: int, role: String) -> PackedInt32Array:
 			var local := _strict_path(from, to, pass_fn, LOCAL_EXPANSIONS)
 			if not local.is_empty():
 				return local
+		# Surveying the pocket of a yard reads thousands of hexes in one frame (17 ms, after every change to
+		# the buildings), and most ways are found long before that. So the survey waits for one that is not.
+		if role != "skim":
+			_fresh_pockets()
+			if not _pocket.has(from):
+				var early := _strict_path(from, to, pass_fn, EARLY_EXPANSIONS)
+				if not early.is_empty():
+					return early
 		# A short search can run out of budget in front of a wall. Only a
 		# full search may mark the route as needing a looser path.
 		if role == "skim" or _strict_way(from, to):
@@ -1625,10 +1634,14 @@ var _pocket_n: int = 0
 var _pocket_blocked: int = -1
 
 
-func _pocket_of(c: int) -> int:
+func _fresh_pockets() -> void:
 	if _pocket_blocked != blocked.size():
 		_pocket.clear()
 		_pocket_blocked = blocked.size()
+
+
+func _pocket_of(c: int) -> int:
+	_fresh_pockets()
 	if cells.state[c] == 5 or blocked.has(c):
 		return -1
 	if _pocket.has(c):
@@ -1636,7 +1649,7 @@ func _pocket_of(c: int) -> int:
 	_pocket_n += 1
 	_pocket[c] = _pocket_n
 	var o: Vector3 = grid.centers[nearest_hub(grid.centers[c])]
-	var lim: float = (maxf(region_m(), 600.0) + 600.0) / surface.radius
+	var near: float = cos((maxf(region_m(), 600.0) + 600.0) / surface.radius)
 	var q: PackedInt32Array = PackedInt32Array([c])
 	var i: int = 0
 	while i < q.size():
@@ -1644,7 +1657,7 @@ func _pocket_of(c: int) -> int:
 		i += 1
 		for k: int in grid.nbr_count[cur]:
 			var nb: int = grid.nbr[cur * SphereGrid.MAX_N + k]
-			if _pocket.has(nb) or cells.state[nb] == 5 or blocked.has(nb) or o.angle_to(grid.centers[nb]) > lim:
+			if _pocket.has(nb) or cells.state[nb] == 5 or blocked.has(nb) or o.dot(grid.centers[nb]) < near:
 				continue
 			_pocket[nb] = _pocket_n
 			q.append(nb)
