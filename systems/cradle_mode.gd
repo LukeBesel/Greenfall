@@ -75,6 +75,8 @@ static func boot() -> void:
 			profile["unlocked"] = true
 			apply_current()
 			prepare_new_world_state(carry)
+			GameState.orbit["rocket_owned"] = true  # as OrbitSites.prepare_arrival
+			GameState.orbit["rocket_site"] = 0
 
 
 # --- Profile ---------------------------------------------------------------------------
