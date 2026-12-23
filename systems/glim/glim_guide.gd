@@ -509,6 +509,7 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 	var id := str(d.get("id", ""))
 	var key := str(d.get("key", ""))
 	var cue := {"id": id, "text": Objectives.texts(d)[0]}
+	var own := _planet_line(d)
 	if d.get("_supply_upgrade", false):
 		return {"id": id + "/supply", "text": tr("More towns need supplies. Let's upgrade the rocket at the workbench.")}
 	if d.get("type") == "river":
@@ -543,7 +544,7 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 				# Juno clung to the outside of the pod on the way down.
 				cue["text"] = tr("Pick %s at the rocket. I'm riding inside this time!") % town
 			else:
-				cue["text"] = _flight_line(planet, site, town)
+				cue["text"] = own if own != "" else _flight_line(planet, site, town)
 		return cue
 	if key == "hubs_woken":
 		if d.has("_yard_price") and target.get("to") == "":
@@ -651,11 +652,22 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 		"base_4", "base_5", "rocket_tier_3", "tier_1", "home_drive_5", "home_land_1":
 			cue["text"] = tr(Objectives.goal_reason(d))
 		_:
-			if not d.has("_goal") and not d.has("_planet"):
+			if own != "":
+				cue["text"] = own
+			elif not d.has("_goal") and not d.has("_planet"):
 				var lines := Objectives.step_lines(d)
 				if not lines.is_empty():
 					cue["text"] = Objectives.glyphs(tr(str(lines[0])))
 	return cue
+
+
+## Juno's own words for a step of the planet's route: "juno": {"<step id>": "..."} in
+## data/planets/<id>/story.json. "" when there are none.
+static func _planet_line(d: Dictionary) -> String:
+	if not d.has("_planet"):
+		return ""
+	var lines: Dictionary = PlanetFiles.read(str(d["_planet"]), "story.json").get("juno", {})
+	return Objectives.glyphs(TranslationServer.translate(str(lines[d["id"]]))) if lines.has(d.get("id", "")) else ""
 
 
 ## Every wake raises sale prices (Ochre's pump and mirrors say so themselves). Show a useful local action

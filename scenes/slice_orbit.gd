@@ -66,8 +66,12 @@ func build(p_world: Node3D) -> void:
 	var calls_task := -1
 	if BuildBudget.active() and not Audio.has_sound("glasswing_call"):
 		calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
+	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
+	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
+	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
+	OrbitPreload.planet = pid
 	if BuildBudget.active():
-		await ShaderPreheat.run()
+		await ShaderPreheat.run(pid)
 	if not OrbitPreload.one_at_a_time():
 		var files := JunkLooks.files()
 		for m: String in ["diff", "nor_gl", "arm"]:
@@ -76,12 +80,10 @@ func build(p_world: Node3D) -> void:
 			files.append(AssetLib.MODEL_DIR % [id, id])
 		for t: String in ["litter_atlas", "litter_normal"]:
 			files.append("res://art/models/junk/%s.png" % t)
+		files.append(FaunaModels.BAKED)
 		BuildBudget.ahead(files)
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	OrbitPreload.snapshot_ahead()  # beside the planet's survey, which this thread only waits for
-	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
-	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
-	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
 	var spec: Dictionary = GlobeSpec.of(pid)
 	PlanetCfg.use_planet(pid)  # [v7planet] life, hub plan, sky and sound follow the globe's planet (core/planet_cfg.gd)
 	var snd_out: Dictionary = {}
@@ -267,6 +269,7 @@ func build(p_world: Node3D) -> void:
 		Audio.adopt_planet_sound(snd_out)
 	BuildBudget.sub(0.2)
 	if BuildBudget.active():
+		await RobotVisual.fetch_parts()
 		await FaunaModels.prewarm()  # [v5load] the animals' procedural meshes, before the hub frame makes the wildlife
 		StorySfx.ensure()  # [v6qa] the eggs' synthesised sounds (40 ms): behind the loader, not at the first hub switch (a save loaded between hubs)
 		await BuildBudget.check("story sfx")
@@ -288,7 +291,7 @@ func build(p_world: Node3D) -> void:
 	var juno := JunoHub.new()  # the one button for the map, the robots, the goals, the music and the rest
 	juno.world = w
 	w.add_child(juno)
-	layers = OrbitLayers.attach(self)  # [orbE] sky + day/night, Glim, future layer, survey, system map, photo mode
+	layers = await OrbitLayers.attach(self)  # [orbE] sky + day/night, Glim, future layer, survey, system map, photo mode
 	globe.stats["layers_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("orbit layers")
 	await BuildBudget.check("orbit layers")  # [orbE]
@@ -333,6 +336,10 @@ func build(p_world: Node3D) -> void:
 		var ts := TriSplit.new()
 		ts.so = self
 		w.add_child(ts)
+	if DevHooks.has("pix-split"):  # dev: what a frame costs, pixels or triangles or draws (tools/pix_split.gd)
+		var ps := PixSplit.new()
+		ps.so = self
+		w.add_child(ps)
 	if DevHooks.has("motion-shots"):
 		w.add_child(load("res://tools/motion_shots.gd").new())
 	if not w.get("bot") and DisplayServer.get_name() != "headless":
@@ -670,7 +677,10 @@ func any_modal_open() -> bool:
 	for b: Node in w.get_tree().get_nodes_in_group("bot_bay"):  # [v10pace] a Bot Bay's own screen
 		if b is BotBay and (b as BotBay).is_open():
 			return true
-	return false
+	# Garden Mode has Lumi's keys and the camera without pausing: the map opened over it, and a
+	# story film's end gave the keys and the HUD back under it.
+	var late := LateDirector.of(w)
+	return late != null and late.placer != null and late.placer.is_open
 
 
 ## A screen is up, counting the ones any_modal_open() leaves out for the story's sake (the map,

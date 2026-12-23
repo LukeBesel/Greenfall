@@ -33,6 +33,14 @@ const SITES: Dictionary = {
 	"hub_glasshouse": {"kind": "hub", "radius": 44.0, "pad": 12.0},
 	"hub_depot": {"kind": "hub", "radius": 44.0, "pad": 12.0},
 	"hub_relay": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	# The seven bases that used to repeat a prefab (rime_more_bases.gd; RimeBases.BY_HUB).
+	"hub_coldstore": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_mess": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_halt": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_shaft": {"kind": "hub", "radius": 46.0, "pad": 12.0},
+	"hub_ferry": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_weather": {"kind": "hub", "radius": 44.0, "pad": 12.0},
+	"hub_bend": {"kind": "hub", "radius": 44.0, "pad": 12.0},
 }
 const ICE_SHADER := preload("res://planet/planets/rime/rime_ice.gdshader")
 const PROP_ICE_SHADER := preload("res://planet/planets/rime/rime_prop_ice.gdshader")
@@ -52,6 +60,12 @@ var _ice_b: Dictionary = {}  # group -> PropBatch.Batch of glassy ice (custom ma
 ## Per-hub re-dress (opts.hub.variant): 1 mirrors and turns the feature layout, swaps paints/props.
 var variant: int = 0
 var _landmark: Dictionary = {}  # landmark_info()
+## The base's hubs[] entry (opts.hub): its id picks the base's own look, its landmark.kind names
+## the landmark the builder marks.
+var hub: Dictionary = {}
+## The seven newer bases lay their feature out in plain site space (RimeBases.L does not mirror
+## or turn it); the yard keeps the variant's mirror.
+var layout_plain: bool = false
 ## Flattened discs (x, z, radius) under structures: the drift noise fades out over them.
 var _flat: Array[Vector3] = []
 ## Keep-clear discs (x, z, radius) round the anchors: no clutter, no props.
@@ -61,9 +75,14 @@ var _anchor_d: Dictionary = {}
 
 static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration: float = 0.0, opts: Dictionary = {}) -> RimeHubSite:
 	var s := RimeHubSite.new()
-	s.name = "RimeSite_" + p_site
 	var hub: Variant = opts.get("hub", {})
+	if hub is Dictionary:
+		s.hub = hub
+	p_site = RimeBases.resolve(p_site, s.hub)
+	s.name = "RimeSite_" + p_site
 	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
+	if RimeBases.is_more(p_site):
+		s.variant = 1  # these seven are laid out round the mirrored yard only
 	s.set_notify_transform(true)
 	root.add_child(s)
 	s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))))
@@ -75,9 +94,14 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
 ## its build steps behind the loading screen (and in play under the hub's play budget).
 static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoration: float, opts: Dictionary = {}) -> void:
 	var s := RimeHubSite.new()
-	s.name = "RimeSite_" + p_site
 	var hub: Variant = opts.get("hub", {})
+	if hub is Dictionary:
+		s.hub = hub
+	p_site = RimeBases.resolve(p_site, s.hub)
+	s.name = "RimeSite_" + p_site
 	s.variant = int((hub as Dictionary).get("variant", opts.get("variant", 0))) if hub is Dictionary else int(opts.get("variant", 0))
+	if RimeBases.is_more(p_site):
+		s.variant = 1  # these seven are laid out round the mirrored yard only
 	s.set_notify_transform(true)
 	root.add_child(s)
 	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))), true)
@@ -730,6 +754,9 @@ func _ice_add(group: String, mesh: Mesh, xf: Transform3D, mat: Material) -> void
 func mark_landmark(lk: String, p: Vector3, h: float, out: float) -> void:
 	var at: Vector3 = p + Vector3(-p.x, 0, -p.z).normalized() * out
 	at.y = ground_y(at.x, at.z)
+	var named: Variant = hub.get("landmark")
+	if named is Dictionary and str((named as Dictionary).get("kind", "")) != "":
+		lk = str((named as Dictionary)["kind"])  # the data names the kind; the builder made the thing
 	_landmark = {"kind": lk, "pos": at, "top": Vector3(p.x, ground_y(p.x, p.z) + h, p.z)}
 
 

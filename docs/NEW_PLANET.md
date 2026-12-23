@@ -257,8 +257,12 @@ the extractor, so Testworld's strings stay English and out of the catalog.
 ### Step 8b. The planet's own folder and scenes
 
 - **Data**: a planet's blocks may live in its own folder, `data/planets/<id>/` (`planet.json`,
-  `homeward.json`, `story.json`, `chapters.json`, `route.json`), which go on top of the shared files
-  named in the steps above. The shared file still needs the planet's empty block, which sets the
+  `homeward.json`, `story.json`, `chapters.json`, `route.json`, `life.json`), which go on top of the shared files
+  named in the steps above. `life.json` has the shape of one planet's block in `data/life.json`.
+  `preload.json` (`models`, `shaders`, `materials`) lists what only this planet's first load needs;
+  a start on the planet with `--record-preload` prints the models.
+- **Juno**: `"juno": {"<step id>": "..."}` in `story.json` is what he says for the route's own steps
+  and for `hub_fly_N`. At a base's repair (`hub_wake_N`) he reads the live job instead. The shared file still needs the planet's empty block, which sets the
   order. Read them through `PlanetFiles` (core/planet_files.gd) only.
 - **Museum**: every planet has one at its home base. `museum.json` in the same folder (or the planet's
   entry in `data/museum.json`) says where it stands, what it costs and which finds stand in which

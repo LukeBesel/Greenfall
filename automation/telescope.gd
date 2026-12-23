@@ -142,7 +142,17 @@ func open_view(pick: int = -1) -> void:
 	if delay <= 0.0:
 		view.open_view(pick)
 	else:
-		get_tree().create_timer(delay).timeout.connect(func() -> void: view.open_view(pick))
+		get_tree().create_timer(delay).timeout.connect(_open_after_dome.bind(pick))
+
+
+## The dome has parted. A screen opened meanwhile (Esc: the pause menu; the map) keeps the screen:
+## the view came up on top of it, and closing the view unpaused the game under it. That screen
+## gives Lumi's keys back when it closes.
+func _open_after_dome(pick: int) -> void:
+	if world and world.has_method("any_screen_open") and bool(world.call("any_screen_open")):
+		_open_target = 0.0
+		return
+	view.open_view(pick)
 
 
 func _on_view_closed() -> void:
