@@ -281,15 +281,15 @@ msgstr "JD haut"
 msgid "RS down"
 msgstr "JD bas"
 
-#: autoload/Settings.gd:913
+#: autoload/Settings.gd:906
 msgid "Right-click"
 msgstr "Clic droit"
 
-#: autoload/Settings.gd:917
+#: autoload/Settings.gd:910
 msgid "Bale"
 msgstr "Presser"
 
-#: autoload/Settings.gd:918
+#: autoload/Settings.gd:911
 msgid "%s or %s"
 msgstr "%s ou %s"
 
@@ -513,11 +513,11 @@ msgstr "Matériaux insuffisants."
 msgid "Telescope built. Walk up to it and press {interact} to look across the system."
 msgstr "Télescope construit. Approche-toi et appuie sur {interact} pour observer le système."
 
-#: automation/telescope.gd:268 ui/telescope_panel.gd:11
+#: automation/telescope.gd:278 ui/telescope_panel.gd:11
 msgid "OBSERVATORY"
 msgstr "OBSERVATOIRE"
 
-#: automation/telescope.gd:322
+#: automation/telescope.gd:332
 msgid "E   Telescope: look across the system"
 msgstr "E   Télescope : observer le système"
 
@@ -709,13 +709,13 @@ msgstr "ENSEMBLE, FLEURISSONS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUMIÈRE  EAU  VIE"
 
-#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:489 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:314 planet/sites/orbit_sites.gd:489 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "Base %d"
 
-#: planet/orbit_layers.gd:334
+#: planet/orbit_layers.gd:356
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "Appuie sur  {open_globe}  pour voir la part propre de la planète"
 
@@ -810,6 +810,14 @@ msgstr "Ton robot a nettoyé un hexagone."
 #: planet/orbit/orbit_crews.gd:302
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "Zone propre ! Marque un autre endroit dans la commande des robots ou laisse ton équipe continuer."
+
+#: planet/planets/rime/rime_finish.gd:50
+msgid "There. Hear that, Lumi? That is what a lake sounds like."
+msgstr "Voilà. Tu entends, Lumi ? C'est le bruit que fait un lac."
+
+#: planet/planets/rime/rime_finish.gd:51
+msgid "And look up. The sky came out to listen."
+msgstr "Et lève les yeux. Le ciel est sorti pour écouter."
 
 #: planet/sites/far_yard.gd:125 ui/bench_bots.gd:521 ui/bench_bots.gd:523
 #: ui/objective_card.gd:518 ui/objective_card.gd:523 ui/objective_card.gd:538
@@ -2149,27 +2157,27 @@ msgstr "Va jusqu'à la fusée sur l'aire de lancement et appuie sur [%s] pour ch
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Cellules d'énergie en recharge : %s. Les améliorations de fusée les remplissent plus vite."
 
-#: scenes/slice_orbit.gd:552
+#: scenes/slice_orbit.gd:558
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "Peinture %s trouvée ! Essaie-la au casier près de l'établi."
 
-#: scenes/slice_orbit.gd:574 ui/objective_card.gd:843
+#: scenes/slice_orbit.gd:580 ui/objective_card.gd:843
 msgid "Milestone: %d hexes clean!"
 msgstr "Étape : %d hexagones propres !"
 
-#: scenes/slice_orbit.gd:654 systems/camp/camp.gd:212 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:660 systems/camp/camp.gd:212 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   Réparer l'établi"
 
-#: scenes/slice_orbit.gd:654 systems/camp/camp.gd:213 ui/hud.gd:810
+#: scenes/slice_orbit.gd:660 systems/camp/camp.gd:213 ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   Ouvrir l'établi"
 
-#: scenes/slice_orbit.gd:1256
+#: scenes/slice_orbit.gd:1265
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio est maintenant près de l'établi, elle ne gêne plus."
 
-#: scenes/slice_orbit.gd:1390 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1399 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
@@ -3642,96 +3650,96 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE · RAVITAILLEMENT"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:325
+#: systems/events.gd:327
 msgid "north"
 msgstr "au nord"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:325
+#: systems/events.gd:327
 msgid "north-east"
 msgstr "au nord-est"
 
-#: systems/events.gd:326
+#: systems/events.gd:328
 msgid "east"
 msgstr "à l'est"
 
-#: systems/events.gd:326
+#: systems/events.gd:328
 msgid "south-east"
 msgstr "au sud-est"
 
-#: systems/events.gd:327
+#: systems/events.gd:329
 msgid "south"
 msgstr "au sud"
 
-#: systems/events.gd:327
+#: systems/events.gd:329
 msgid "south-west"
 msgstr "au sud-ouest"
 
-#: systems/events.gd:328
+#: systems/events.gd:330
 msgid "west"
 msgstr "à l'ouest"
 
-#: systems/events.gd:328
+#: systems/events.gd:330
 msgid "north-west"
 msgstr "au nord-ouest"
 
-#: systems/events.gd:644 systems/lumi_level.gd:251
+#: systems/events.gd:646 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "+%d graines"
 
-#: systems/events.gd:794
+#: systems/events.gd:796
 msgid "%d pieces of trash left around the crate"
 msgstr "Encore %d morceaux de déchets autour de la caisse"
 
-#: systems/events.gd:819
+#: systems/events.gd:821
 msgid "Supply crate opened: %s"
 msgstr "Caisse de ravitaillement ouverte : %s"
 
-#: systems/events.gd:821
+#: systems/events.gd:823
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "La balise de la caisse a expiré et un drone l'a remontée. Une autre viendra."
 
-#: systems/events.gd:886
+#: systems/events.gd:888
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "La pluie s'éloigne. Le sol l'a absorbée : %s"
 
-#: systems/events.gd:914
+#: systems/events.gd:916
 msgid "E   fix %s's hiccup"
 msgstr "E   soigner le hoquet de %s"
 
-#: systems/events.gd:941
+#: systems/events.gd:943
 msgid "%s is %d m away"
 msgstr "%s est à %d m"
 
-#: systems/events.gd:943
+#: systems/events.gd:945
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s s'est débarrassé de son hoquet tout seul. Il a l'air gêné."
 
-#: systems/events.gd:957
+#: systems/events.gd:959
 msgid "%s is fixed and back to work. %s"
 msgstr "%s est réparé et se remet au travail. %s"
 
-#: systems/events.gd:1020
+#: systems/events.gd:1022
 msgid "Wildlife Visit: %s"
 msgstr "Visite animale : %s"
 
-#: systems/events.gd:1021
+#: systems/events.gd:1023
 msgid "E   take a photo of the %s"
 msgstr "E   photographier : %s"
 
-#: systems/events.gd:1062
+#: systems/events.gd:1064
 msgid "%s, %d m away"
 msgstr "%s, à %d m"
 
-#: systems/events.gd:1065
+#: systems/events.gd:1067
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "L'animal (%s) s'est éloigné. Il reviendra quelque part où c'est vert."
 
-#: systems/events.gd:1095
+#: systems/events.gd:1097
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Clic ! %s rejoint ta collection. %s"
 
-#: systems/events.gd:1095
+#: systems/events.gd:1097
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Clic ! Encore une jolie photo : %s. %s"
 
@@ -4149,20 +4157,20 @@ msgstr "Profil %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d h"
 
-#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "Bas"
 
-#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 #: ui/settings_panel.gd:762
 msgid "Medium"
 msgstr "Moyen"
 
-#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "Élevé"
 
-#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "Ultra"
 
@@ -4174,27 +4182,27 @@ msgstr "abaissé après un test de fluidité"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Graphismes réglés sur %s pour garder la fluidité. Tu peux changer ça dans les paramètres."
 
-#: systems/remote_progress.gd:632
+#: systems/remote_progress.gd:652
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Tes robots ont continué à travailler sur %s pendant notre absence. %s."
 
-#: systems/remote_progress.gd:634
+#: systems/remote_progress.gd:654
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Tes robots ont nettoyé %s %% de %s pendant notre absence. %s."
 
-#: systems/remote_progress.gd:657 systems/remote_progress.gd:663
+#: systems/remote_progress.gd:677 systems/remote_progress.gd:683
 msgid "No world in view."
 msgstr "Aucun monde en vue."
 
-#: systems/remote_progress.gd:659
+#: systems/remote_progress.gd:679
 msgid "A care package is already on its way."
 msgstr "Un colis de soutien est déjà en route."
 
-#: systems/remote_progress.gd:665
+#: systems/remote_progress.gd:685
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Un colis de soutien n'accélérera pas le nettoyage de cette équipe."
 
-#: systems/remote_progress.gd:667
+#: systems/remote_progress.gd:687
 msgid "Needs %s."
 msgstr "Il faut %s."
 
@@ -6688,27 +6696,27 @@ msgstr "FRONTIÈRES"
 msgid "Unexplored  ·  bales sell x%d here"
 msgstr "Inexploré  ·  les balles valent x%d ici"
 
-#: ui/garden_placer.gd:114
+#: ui/garden_placer.gd:116
 msgid "Garden Mode opens when this base reaches level 5, or once the Cradle comes home."
 msgstr "Le mode jardin s'ouvre quand cette base atteint le niveau 5, ou une fois le Cradle rentré."
 
-#: ui/garden_placer.gd:237
+#: ui/garden_placer.gd:245
 msgid "charm +%.1f"
 msgstr "charme +%.1f"
 
-#: ui/garden_placer.gd:240
+#: ui/garden_placer.gd:248
 msgid "%s here: %s to pick it up"
 msgstr "%s ici : %s pour le ramasser"
 
-#: ui/garden_placer.gd:243
+#: ui/garden_placer.gd:251
 msgid "GARDEN MODE   ·   Charm %.1f   ·   +%.1f%% plant growth here"
 msgstr "MODE JARDIN   ·   Charme %.1f   ·   +%.1f %% de croissance des plantes ici"
 
-#: ui/garden_placer.gd:244
+#: ui/garden_placer.gd:252
 msgid "[%s] place   [%s] rotate   [%s / %s] item   [%s] pick up   [%s] done"
 msgstr "[%s] placer   [%s] tourner   [%s / %s] objet   [%s] ramasser   [%s] terminé"
 
-#: ui/garden_placer.gd:301
+#: ui/garden_placer.gd:309
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "Ramassé : %s. Pose-le ailleurs, ou laisse-le en réserve."
 
