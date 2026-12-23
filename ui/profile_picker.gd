@@ -292,8 +292,10 @@ func _ask_name(n: int) -> void:
 	var launch := func() -> void:
 		if _dialog != prompt:
 			return
+		var was := SaveManager.profile_slot
 		_use(n)
 		if not start_new_game(entry.text):
+			_use(was)  # nothing was written: the title goes on showing the game that was there
 			error.show()
 			entry.grab_focus()
 			return

@@ -656,6 +656,7 @@ func _process(delta: float) -> void:
 func _begin_launch() -> bool:
 	if grounded():
 		return false
+	SaveManager._fail_quiet_until = 0  # a refused launch always says why
 	if not SaveManager.save_game() and CradleMode.persist:
 		return false
 	so.w.set("launching", true)
