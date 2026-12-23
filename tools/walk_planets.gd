@@ -72,6 +72,10 @@ static func run_dev(so: SliceOrbit) -> void:
 	await tree.create_timer(DevHooks.get_f("walk-planets", 8.0)).timeout
 	await _ready(so)
 	EventBus.toast.connect(func(t: String, _k: String) -> void: _toasts.append(t))
+	if DevHooks.has("walk-planets-loop"):
+		await _loop(so, int(DevHooks.get_f("walk-planets-loop", 24.0)))
+		_end(tree)
+		return
 	if DevHooks.has("walk-planets-return"):
 		await _return_route(so)
 		_end(tree)
@@ -275,7 +279,7 @@ static func _choose_flight(so: SliceOrbit, to: int) -> bool:
 	for k: int in 6:
 		if sm_.selected == to:
 			break
-		await _tap(tree, "ui_left" if sm_.selected > to else "ui_right")
+		await _tap(tree, "ui_left")  # round by the planets' orbits (Ochre, Verdance, Tidewell), not their numbers
 		await _frames(tree, 4)
 	_check(sm_.selected == to, "the arrow keys pick %s (%s)" % [target, Homeward.planet_name(sm_.selected)])
 	var go: Button = _launch_button(sm_)
@@ -285,6 +289,29 @@ static func _choose_flight(so: SliceOrbit, to: int) -> bool:
 	_reborn = null
 	await _click(tree, go)
 	return true
+
+
+## --walk-planets --walk-planets-loop=N, on the save --walk-planets-return leaves: N flights round
+## Ochre, Verdance and Tidewell in one session. A [flights] line after each landing (memory, objects,
+## nodes): what a flight leaves behind shows as a number that keeps rising at the same planet.
+static func _loop(so: SliceOrbit, flights: int) -> void:
+	var tree := so.get_tree()
+	_check(SaveManager.dev_dir != "" and Homeward.current_planet() == 0 and Homeward.world_of(2) >= 0, "start on Verdance from a scratch save that knows Tidewell")
+	_skip_approach = true
+	var route := [1, 0, 2, 0]
+	for n: int in flights:
+		if not _fails.is_empty():
+			return
+		var dest: int = route[n % route.size()]
+		if not await _choose_flight(so, dest):
+			return
+		so = await _next_world(tree, Homeward.planet_name(dest))
+		if so == null:
+			return
+		await _wait(tree, 8.0)
+		print("[flights] %d %s: static %.0f MB, objects %d, nodes %d, orphans %d, resources %d" % [n + 1, Homeward.planet_name(dest),
+			Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0, Performance.get_monitor(Performance.OBJECT_COUNT), Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+			Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)])
 
 
 static func _skip_inbound(hop: HubHop) -> void:
@@ -565,7 +592,7 @@ static func _next_world(tree: SceneTree, what: String) -> SliceOrbit:
 		return null
 	var so: SliceOrbit = _reborn
 	await _ready(so)
-	if DevHooks.has("walk-planets-return"):
+	if DevHooks.has("walk-planets-return") or DevHooks.has("walk-planets-loop"):
 		var deadline := Time.get_ticks_msec() + 90000
 		while Time.get_ticks_msec() < deadline and (so.sites.hop.flying or so.sites.hop._veil or not so.w.get_meta("saw_approach", false)):
 			await tree.process_frame
