@@ -25,19 +25,18 @@ var _entry: Button
 
 ## The paid price comes from the saved order. The destination is only a
 ## forecast until the worker leaves the table and appears in Deliveries.
-class Receipt extends HBoxContainer:
+class Receipt extends HFlowContainer:  # large text: the destination goes on its own line
 	var paid := UITheme.label(tr("Paid"), BenchKit.SMALL_SIZE, ObjectiveCard.ICE)
 	var price := BenchKit.CostRow.new(17, BenchKit.SMALL_SIZE)
 	var route := BenchKit.body("", UITheme.MUTED, BenchKit.SMALL_SIZE)
 
 	func _init() -> void:
-		add_theme_constant_override("separation", 7)
+		add_theme_constant_override("h_separation", 7)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		paid.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		price.settled = true
 		price.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		route.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		route.custom_minimum_size.x = 0
 		add_child(paid)
 		add_child(price)
 		add_child(route)
