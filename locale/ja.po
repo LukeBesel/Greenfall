@@ -759,7 +759,7 @@ msgstr "Wend橋を修理"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "橋の西端で{interact}を使おう。"
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4202
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4255
 msgid "Find Parts in trash on the west bank."
 msgstr "西岸のゴミからパーツを探そう。"
 
@@ -791,7 +791,7 @@ msgstr "川の両岸にロケットの部品があるよ。まずはWend川の�
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "橋を渡って、Lumi。ベールは仲間が運んでくれるよ。"
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2574 systems/glim/glim_guide.gd:517
+#: planet/bellford/bellford.gd:360 story/objectives.gd:2625 systems/glim/glim_guide.gd:517
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "重いゴミはクルーに任せるか、作業台でリフト力IIを買おう。"
 
@@ -829,7 +829,7 @@ msgstr "作業台"
 msgid "Locker"
 msgstr "ロッカー"
 
-#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1774
+#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1775
 #: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "ボットベイ"
@@ -931,7 +931,7 @@ msgstr "新しい：%s"
 msgid "New Lumi design: %s"
 msgstr "Lumiの新デザイン：%s"
 
-#: planet/sites/hub_purpose.gd:285 story/objectives.gd:1781 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:285 story/objectives.gd:1782 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "まずヘックスを%d個片づけよう。"
@@ -1082,7 +1082,7 @@ msgstr "ホーム"
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:416 story/objectives.gd:1688
+#: planet/sites/orbit_sites.gd:416 story/objectives.gd:1689
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
@@ -2140,7 +2140,7 @@ msgstr "パーツ探査機は注文済み。"
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "組み立てに1分かかるよ。その間も掃除できるよ。"
 
-#: robots/sphere/sphere_fleet.gd:151 story/objectives.gd:1664
+#: robots/sphere/sphere_fleet.gd:151 story/objectives.gd:1665
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%sが完成！ボットベイに戻って出発させよう。"
 
@@ -2599,7 +2599,7 @@ msgstr "{tool_plant}  で種を持って、温室の苗床の上で  {scoop}  �
 msgid "Clean Verdance to %d%%"
 msgstr "Verdanceを%d%%きれいにする"
 
-#: story/goals.gd:113 story/objectives.gd:1416
+#: story/goals.gd:113 story/objectives.gd:1417
 msgid "Clean %d%% of base areas"
 msgstr "基地周辺を%d%%掃除しよう"
 
@@ -2769,7 +2769,7 @@ msgstr "ゴミの中に信号塔の部品があるよ。帰り道を[glitch]案�
 msgid "Fly to %s"
 msgstr "%sへ飛ぶ"
 
-#: story/objectives.gd:415 story/objectives.gd:723 story/objectives.gd:1626
+#: story/objectives.gd:415 story/objectives.gd:723 story/objectives.gd:1627
 #: ui/bench_lists.gd:15 ui/globe_view.gd:310 ui/locker_editors.gd:321
 #: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
@@ -2780,7 +2780,7 @@ msgstr "ロケット"
 msgid "Other planets"
 msgstr "ほかの惑星"
 
-#: story/objectives.gd:536 story/objectives.gd:802 story/objectives.gd:1721
+#: story/objectives.gd:536 story/objectives.gd:802 story/objectives.gd:1722
 #: ui/ark_bridge.gd:167 ui/ark_bridge.gd:276
 msgid "Back to %s"
 msgstr "%s に戻る"
@@ -2814,7 +2814,7 @@ msgstr "目標%d%%：%sをきれいにしよう（いま%d%%）"
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "%s を %d%% まで再生（%d%%）"
 
-#: story/objectives.gd:689 story/objectives.gd:1764
+#: story/objectives.gd:689 story/objectives.gd:1765
 msgid "Wake %s"
 msgstr "%sを目覚めさせよう"
 
@@ -2830,7 +2830,7 @@ msgstr "印の場所にボットベイを建てよう。"
 msgid "Find Parts in junk to build the Bot Bay."
 msgstr "ゴミからボットベイを建てるパーツを見つけよう。"
 
-#: story/objectives.gd:714 story/objectives.gd:996 story/objectives.gd:1738
+#: story/objectives.gd:714 story/objectives.gd:996 story/objectives.gd:1739
 #: systems/glim/glim_guide.gd:216
 msgid "Sell bales at the scale for %s."
 msgstr "はかりでベールを売って%sを稼ごう。"
@@ -2852,7 +2852,7 @@ msgstr "研究中だよ。次のヘックスの片付けを手伝おう。"
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
-#: story/objectives.gd:802 story/objectives.gd:4053
+#: story/objectives.gd:802 story/objectives.gd:4106
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "ロケットは発着場で待っている。リストの一番上がホームだ。"
 
@@ -2886,7 +2886,7 @@ msgid "need %s"
 msgstr "あと%s"
 
 #: story/objectives.gd:995 story/objectives.gd:1056 story/objectives.gd:1093
-#: story/objectives.gd:1740 story/objectives.gd:3889 story/survey_route.gd:203
+#: story/objectives.gd:1741 story/objectives.gd:3940 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:217 ui/objective_card.gd:531
 msgid "Sell bales at the scale for cubes."
 msgstr "はかりでベールを売ってキューブを稼ごう。"
@@ -2896,7 +2896,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "クルーは自分たちだけで掃除してベールを売れるよ。"
 
 #: story/objectives.gd:1017 story/objectives.gd:1146 story/objectives.gd:1215
-#: story/objectives.gd:4199 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4252 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "ボットベイで作ったHaul Bugは、Lumiのベールも売ってくれるよ。"
 
@@ -2910,7 +2910,7 @@ msgstr "新しいヘックスを片付けてパーツを、ベールを売って
 
 #: story/objectives.gd:1032 story/objectives.gd:1035 story/objectives.gd:1040
 #: story/objectives.gd:1058 story/objectives.gd:1097 story/objectives.gd:1183
-#: story/objectives.gd:3795 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
+#: story/objectives.gd:3846 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
 #: ui/objective_card.gd:438
 msgid "Clean new hexes for Parts."
 msgstr "新しいヘックスを片付けてパーツを手に入れよう。"
@@ -2928,7 +2928,7 @@ msgstr "ボットベイでもう1台Scoopieを作れるよ。"
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1095 story/objectives.gd:3793 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1095 story/objectives.gd:3844 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr "金属くずを集めてパーツを手に入れよう。"
 
@@ -2936,7 +2936,7 @@ msgstr "金属くずを集めてパーツを手に入れよう。"
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "金属を集めてパーツを入手。ベールを売ってキューブを稼ごう。"
 
-#: story/objectives.gd:1127 story/objectives.gd:4190
+#: story/objectives.gd:1127 story/objectives.gd:4243
 msgid "Keep cleaning."
 msgstr "掃除を続けよう。"
 
@@ -2944,7 +2944,7 @@ msgstr "掃除を続けよう。"
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "ドライブの資金が貯まったよ。クルーと次のヘックスを片付けよう。"
 
-#: story/objectives.gd:1150 story/objectives.gd:4200
+#: story/objectives.gd:1150 story/objectives.gd:4253
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "%sのボットベイでScoopieを追加しよう。"
 
@@ -2976,178 +2976,178 @@ msgstr "クルーは見ておくよ。作業台で「%s」を強化できるよ�
 msgid "Keep the drive fund. Earn a little more for Mk II."
 msgstr "ドライブの資金は残そう。Mk II用にもう少し稼ごう。"
 
-#: story/objectives.gd:1542 ui/research_node_card.gd:178 ui/research_panel.gd:202
+#: story/objectives.gd:1543 ui/research_node_card.gd:178 ui/research_panel.gd:202
 msgid "%s left"
 msgstr "残り %s"
 
-#: story/objectives.gd:1661 ui/bench_bots.gd:359
+#: story/objectives.gd:1662 ui/bench_bots.gd:359
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "掃除を続けよう。ロボットが完成したら戻ってきてね。"
 
-#: story/objectives.gd:1663 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:364
+#: story/objectives.gd:1664 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:364
 msgid "Release %s"
 msgstr "%sを出発させる"
 
-#: story/objectives.gd:1720 story/survey_route.gd:220 story/survey_route.gd:227
+#: story/objectives.gd:1721 story/survey_route.gd:220 story/survey_route.gd:227
 #: systems/glim/glim_guide.gd:719 ui/system_map.gd:919
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "次は%sだよ。ロケットで行き先を選んでね。"
 
-#: story/objectives.gd:1732 story/objectives.gd:1759
+#: story/objectives.gd:1733 story/objectives.gd:1760
 msgid "Save up for %s."
 msgstr "%sを作る資材を貯めよう。"
 
-#: story/objectives.gd:1747
+#: story/objectives.gd:1748
 msgid "Clear the outpost hex."
 msgstr "前哨基地のあるヘックスを片付けよう。"
 
-#: story/objectives.gd:1749 data/achievements.json:achievements[outpost_1].desc
+#: story/objectives.gd:1750 data/achievements.json:achievements[outpost_1].desc
 msgid "Repair a ruined outpost."
 msgstr "廃墟の前哨基地を修理しよう。"
 
-#: story/objectives.gd:1750
+#: story/objectives.gd:1751
 msgid "Save up to repair the outpost."
 msgstr "前哨基地の修理に必要な資材を貯めよう。"
 
-#: story/objectives.gd:1752
+#: story/objectives.gd:1753
 msgid "Repair outpost"
 msgstr "前哨基地を修理"
 
-#: story/objectives.gd:1761 ui/objective_card.gd:537 ui/telescope_panel.gd:46
+#: story/objectives.gd:1762 ui/objective_card.gd:537 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "%s を建てる"
 
-#: story/objectives.gd:1772
+#: story/objectives.gd:1773
 msgid "Save up for a local robot."
 msgstr "ここのロボットを作る資材を貯めよう。"
 
-#: story/objectives.gd:1779
+#: story/objectives.gd:1780
 msgid "Clean %d hexes near %s."
 msgstr "ヘックスを%d個きれいにしよう。場所は%sの近くだよ。"
 
-#: story/objectives.gd:2040
+#: story/objectives.gd:2041
 msgid "Goal complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
-#: story/objectives.gd:2575 story/objectives.gd:3977 story/objectives.gd:4019
+#: story/objectives.gd:2626 story/objectives.gd:4028 story/objectives.gd:4072
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "重すぎる。作業台でリフト力を買おう。"
 
-#: story/objectives.gd:3230
+#: story/objectives.gd:3281
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "風力ポンプに予備の浮上コイルがある。ここの作業は仲間に任せてね。"
 
-#: story/objectives.gd:3380
+#: story/objectives.gd:3431
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "ベーラーを取り付けた。収納をいっぱいにして、[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:3417 story/objectives.gd:3938 tools/walk_opening.gd:1382
+#: story/objectives.gd:3468 story/objectives.gd:3989 tools/walk_opening.gd:1382
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "収納がいっぱい。[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:3790
+#: story/objectives.gd:3841
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "仲間がベールを売る間に、金属を集めてパーツを手に入れよう。"
 
-#: story/objectives.gd:3895
+#: story/objectives.gd:3946
 msgid "Stack another bale or sell at the scale."
 msgstr "もう1個積むか、はかりで売ろう。"
 
-#: story/objectives.gd:3896 ui/settings_panel.gd:974
+#: story/objectives.gd:3947 ui/settings_panel.gd:974
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:3911
+#: story/objectives.gd:3962
 msgid "Build the trash bin first. Its scale buys your bales."
 msgstr "先にゴミ箱を建てよう。となりのはかりでベールが売れる。"
 
-#: story/objectives.gd:3913
+#: story/objectives.gd:3964
 msgid "Walk onto the outpost scale to sell."
 msgstr "前哨基地のはかりに乗って売ろう。"
 
-#: story/objectives.gd:3915 tools/walk_travel.gd:490
+#: story/objectives.gd:3966 tools/walk_travel.gd:490
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ベールを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
-#: story/objectives.gd:3917
+#: story/objectives.gd:3968
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。"
 
-#: story/objectives.gd:3939
+#: story/objectives.gd:3990
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "収納がいっぱい。ゴミ箱を建てて空にしよう。"
 
-#: story/objectives.gd:3940
+#: story/objectives.gd:3991
 msgid "Your chest is full. Bring it to the bin."
 msgstr "収納がいっぱい。ゴミ箱へ運ぼう。"
 
-#: story/objectives.gd:3976 story/objectives.gd:4010
+#: story/objectives.gd:4027 story/objectives.gd:4061
 msgid "Build the workbench on its marked spot first."
 msgstr "まず印のある場所に作業台を建てよう。"
 
-#: story/objectives.gd:3988
+#: story/objectives.gd:4039
 msgid "Your chest is full. %s has a bin too."
 msgstr "収納がいっぱい。%s にもゴミ箱があるよ。"
 
-#: story/objectives.gd:3992
+#: story/objectives.gd:4043
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "ベールを %s まで運ぼう。はかりがあるよ。"
 
-#: story/objectives.gd:3996
+#: story/objectives.gd:4047
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "収納がいっぱい。オレンジ色のマーカーをたどって、この基地のゴミ箱へ。"
 
-#: story/objectives.gd:3996
+#: story/objectives.gd:4047
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "収納がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:4044 ui/list_detail.gd:1053 ui/objective_card.gd:529
+#: story/objectives.gd:4097 ui/list_detail.gd:1053 ui/objective_card.gd:529
 #: ui/objective_card.gd:908
 msgid "Scoop electronics and metal to find Parts."
 msgstr "電子機器や金属を拾ってパーツを探そう。"
 
-#: story/objectives.gd:4054
+#: story/objectives.gd:4107
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "オレンジ色のマーカーをたどって、煙が高く上がるおうちに帰ろう。"
 
-#: story/objectives.gd:4062
+#: story/objectives.gd:4115
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
-#: story/objectives.gd:4146
+#: story/objectives.gd:4199
 msgid "Fly to Garden Row"
 msgstr "ガーデン通りへ飛ぼう"
 
-#: story/objectives.gd:4147
+#: story/objectives.gd:4200
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "ロケットでガーデン通りへ。風力ポンプに予備の浮上コイルがあるよ。"
 
-#: story/objectives.gd:4157
+#: story/objectives.gd:4210
 msgid "Clean here or fly to %s to wake another base."
 msgstr "ここを掃除するか、%sへ飛んで別の基地を起動しよう。"
 
-#: story/objectives.gd:4268 story/objectives.gd:4340 story/waypoint_badge.gd:121
+#: story/objectives.gd:4321 story/objectives.gd:4393 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 
-#: story/objectives.gd:4290
+#: story/objectives.gd:4343
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "金色の目印は%sへの道しるべ。薄緑の歯車とピンクのCDのヒントは後回しでも大丈夫。"
 
-#: story/objectives.gd:4329
+#: story/objectives.gd:4382
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "半分まで来たね、Lumi。仲間が基地でひと荷分売ったよ。"
 
-#: story/objectives.gd:4333
+#: story/objectives.gd:4386
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "半分まで来たね、Lumi。まだ声が聞こえるよ。"
 
-#: story/objectives.gd:4339 ui/rocket_picker.gd:179
+#: story/objectives.gd:4392 ui/rocket_picker.gd:179
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/planet_steps.gd:64
+#: story/planet_steps.gd:79
 msgid "Wake base %d of %d"
 msgstr "基地%d/%dを目覚めさせよう"
 

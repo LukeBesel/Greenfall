@@ -1354,7 +1354,8 @@ func value_of(def: Dictionary) -> float:
 			# An early Baler closes the loose bin. Keep the lifetime stats honest.
 			if def.get("id", "") == "dump3" and not Pace.dump_allowed():
 				return target_of(def)
-			var v: Variant = GameState.stats.get(key, 0.0)
+			var here := PlanetSteps.finds_here(key)
+			var v: Variant = here if here >= 0 else GameState.stats.get(key, 0.0)
 			var live := float(v) if (v is float or v is int) else 0.0
 			return _cleanup_progress(def, live) if key == "hexes_cleaned" else live
 		"robot":
