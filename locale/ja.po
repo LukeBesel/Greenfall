@@ -133,7 +133,11 @@ msgstr "ツール：水やり"
 msgid "Open Juno"
 msgstr "Junoを開く"
 
-#: autoload/Settings.gd:19 ui/globe_view.gd:223 ui/juno_hub.gd:15
+#: autoload/Settings.gd:19 ui/juno_hub.gd:16
+msgid "Goals"
+msgstr "目標"
+
+#: autoload/Settings.gd:19 ui/globe_view.gd:223 ui/juno_hub.gd:17
 msgid "Map"
 msgstr "マップ"
 
@@ -165,127 +169,127 @@ msgstr "ホバーブースト"
 msgid "Jump"
 msgstr "ジャンプ"
 
-#: autoload/Settings.gd:33
+#: autoload/Settings.gd:36
 msgid "View"
 msgstr "ビュー"
 
-#: autoload/Settings.gd:33
+#: autoload/Settings.gd:36
 msgid "Menu"
 msgstr "メニュー"
 
-#: autoload/Settings.gd:33
+#: autoload/Settings.gd:36
 msgid "LS"
 msgstr "Lスティック"
 
-#: autoload/Settings.gd:34
+#: autoload/Settings.gd:37
 msgid "RS"
 msgstr "Rスティック"
 
-#: autoload/Settings.gd:34
+#: autoload/Settings.gd:37
 msgid "LB"
 msgstr "LB"
 
-#: autoload/Settings.gd:34
+#: autoload/Settings.gd:37
 msgid "RB"
 msgstr "RB"
 
-#: autoload/Settings.gd:35
+#: autoload/Settings.gd:38
 msgid "D-pad up"
 msgstr "十字キー上"
 
-#: autoload/Settings.gd:35
+#: autoload/Settings.gd:38
 msgid "D-pad down"
 msgstr "十字キー下"
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:39
 msgid "D-pad left"
 msgstr "十字キー左"
 
-#: autoload/Settings.gd:36
+#: autoload/Settings.gd:39
 msgid "D-pad right"
 msgstr "十字キー右"
 
-#: autoload/Settings.gd:37
+#: autoload/Settings.gd:40
 msgid "Share"
 msgstr "シェア"
 
-#: autoload/Settings.gd:38
+#: autoload/Settings.gd:41
 msgid "Touchpad"
 msgstr "タッチパッド"
 
-#: autoload/Settings.gd:38
+#: autoload/Settings.gd:41
 msgid "Paddle 1"
 msgstr "パドル 1"
 
-#: autoload/Settings.gd:841
+#: autoload/Settings.gd:861
 msgid "LMB"
 msgstr "左クリック"
 
-#: autoload/Settings.gd:842
+#: autoload/Settings.gd:862
 msgid "RMB"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:843
+#: autoload/Settings.gd:863
 msgid "MMB"
 msgstr "中クリック"
 
-#: autoload/Settings.gd:844
+#: autoload/Settings.gd:864
 msgid "Wheel up"
 msgstr "ホイール上"
 
-#: autoload/Settings.gd:845
+#: autoload/Settings.gd:865
 msgid "Wheel down"
 msgstr "ホイール下"
 
-#: autoload/Settings.gd:846
+#: autoload/Settings.gd:866
 msgid "Mouse %d"
 msgstr "マウス %d"
 
-#: autoload/Settings.gd:848 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:868 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "ボタン %d"
 
-#: autoload/Settings.gd:853
+#: autoload/Settings.gd:873
 msgid "LS left"
 msgstr "Lスティック左"
 
-#: autoload/Settings.gd:853
+#: autoload/Settings.gd:873
 msgid "LS right"
 msgstr "Lスティック右"
 
-#: autoload/Settings.gd:854
+#: autoload/Settings.gd:874
 msgid "LS up"
 msgstr "Lスティック上"
 
-#: autoload/Settings.gd:854
+#: autoload/Settings.gd:874
 msgid "LS down"
 msgstr "Lスティック下"
 
-#: autoload/Settings.gd:855
+#: autoload/Settings.gd:875
 msgid "RS left"
 msgstr "Rスティック左"
 
-#: autoload/Settings.gd:855
+#: autoload/Settings.gd:875
 msgid "RS right"
 msgstr "Rスティック右"
 
-#: autoload/Settings.gd:856
+#: autoload/Settings.gd:876
 msgid "RS up"
 msgstr "Rスティック上"
 
-#: autoload/Settings.gd:856
+#: autoload/Settings.gd:876
 msgid "RS down"
 msgstr "Rスティック下"
 
-#: autoload/Settings.gd:893
+#: autoload/Settings.gd:913
 msgid "Right-click"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:897
+#: autoload/Settings.gd:917
 msgid "Bale"
 msgstr "圧縮"
 
-#: autoload/Settings.gd:898
+#: autoload/Settings.gd:918
 msgid "%s or %s"
 msgstr "%s または %s"
 
@@ -537,7 +541,7 @@ msgstr "もう入らない。[%s] を押してベールを作ろう。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "ベーラーがまだない。収納のゴミをゴミ箱へ運ぼう。"
 
-#: core/pace.gd:401 tools/walk_opening.gd:515
+#: core/pace.gd:401 tools/walk_opening.gd:517
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "もうバラのゴミは入れられないよ。[%s] でベールを作って、はかりにのせよう。"
 
@@ -783,7 +787,7 @@ msgstr "川の両岸にロケットの部品があるよ。まずはWend川の�
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "橋を渡って、Lumi。ベールは仲間が運んでくれるよ。"
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2470 systems/glim/glim_guide.gd:506
+#: planet/bellford/bellford.gd:360 story/objectives.gd:2470 systems/glim/glim_guide.gd:508
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "重いゴミはクルーに任せるか、作業台でリフト力IIを買おう。"
 
@@ -994,7 +998,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "眠っている：%d / %d ヘックス清掃済み"
 
 #: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1075 ui/bench_bots.gd:689
-#: ui/globe_view.gd:815 ui/system_map.gd:917
+#: ui/globe_view.gd:820 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d / %d 基地が清掃済み"
 
@@ -1216,7 +1220,7 @@ msgstr "ピュア  %s"
 msgid "STREAK"
 msgstr "コンボ"
 
-#: player/patch.gd:1406 ui/lens_overlay.gd:64
+#: player/patch.gd:1406 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "ベール完成"
 
@@ -1391,7 +1395,7 @@ msgstr "パーツが足りない"
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
-#: ui/bench_bots.gd:398 ui/globe_view.gd:693
+#: ui/bench_bots.gd:398 ui/globe_view.gd:698
 msgid "Not enough %s"
 msgstr "%sが足りない"
 
@@ -1794,12 +1798,12 @@ msgstr "%sを押し込んで最寄りのロボットを送る"
 msgid "%s · Next job"
 msgstr "%s · 次の仕事"
 
-#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:787 ui/globe_view.gd:798
-#: ui/globe_view.gd:808 ui/system_map.gd:721
+#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:792 ui/globe_view.gd:803
+#: ui/globe_view.gd:813 ui/system_map.gd:721
 msgid "%s%% clean"
 msgstr "清掃率 %s%%"
 
-#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:799
+#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:804
 msgid "%s of %s hexes"
 msgstr "%s / %s ヘックス"
 
@@ -1811,7 +1815,7 @@ msgstr "%s · 目標：清掃率%d%%"
 msgid "Goal area"
 msgstr "目標エリア"
 
-#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:814
+#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:819
 msgid "Base areas"
 msgstr "基地周辺"
 
@@ -2213,7 +2217,7 @@ msgstr "プレイを続ける：最初の地区は基地レベル %d のまま�
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:980 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:985 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr "%d 分"
 
@@ -2702,11 +2706,11 @@ msgstr " m/s"
 msgid "Bales carried"
 msgstr "ベール積載数"
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:922 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:924 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "拾う速度"
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:939
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:941
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "ボットベイで「%s」を試そう。Scoopieがみんな速くなるよ。"
 
@@ -2802,8 +2806,8 @@ msgstr "はかりでベールを売って%sを稼ごう。"
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "%sに飛んで、作業台で「アップグレード」を開こう。"
 
-#: story/objectives.gd:731 systems/glim/glim_guide.gd:419 systems/glim/glim_guide.gd:719
-#: systems/glim/glim_guide.gd:911
+#: story/objectives.gd:731 systems/glim/glim_guide.gd:419 systems/glim/glim_guide.gd:721
+#: systems/glim/glim_guide.gd:913
 msgid "Add a Haul Bug here to sell the crew’s bales."
 msgstr "ここでHaul Bugを作って仲間のベールを売ろう。"
 
@@ -2926,7 +2930,7 @@ msgstr "満杯のベールを売ってオービタルドライブの資金を貯
 msgid "Build the Request Board to earn cubes."
 msgstr "依頼ボードを作ってキューブを稼ごう。"
 
-#: story/objectives.gd:1138 systems/glim/glim_guide.gd:751
+#: story/objectives.gd:1138 systems/glim/glim_guide.gd:753
 msgid "I'll watch the crew. You can upgrade %s at the bench."
 msgstr "クルーは見ておくよ。作業台で「%s」を強化できるよ。"
 
@@ -2951,7 +2955,7 @@ msgid "Release %s"
 msgstr "%sを出発させる"
 
 #: story/objectives.gd:1633 story/survey_route.gd:203 story/survey_route.gd:210
-#: systems/glim/glim_guide.gd:694 ui/system_map.gd:919
+#: systems/glim/glim_guide.gd:696 ui/system_map.gd:919
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "次は%sだよ。ロケットで行き先を選んでね。"
 
@@ -3004,7 +3008,7 @@ msgstr "風力ポンプに予備の浮上コイルがある。ここの作業は
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "ベーラーを取り付けた。収納をいっぱいにして、[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:3278 story/objectives.gd:3787 tools/walk_opening.gd:1358
+#: story/objectives.gd:3278 story/objectives.gd:3787 tools/walk_opening.gd:1360
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "収納がいっぱい。[%s] を押してベールを作ろう。"
 
@@ -3197,7 +3201,7 @@ msgstr "作業台に向かう"
 msgid "Tap to start or stop scooping  {scoop}"
 msgstr "短く押すとゴミ拾いを開始・停止  {scoop}"
 
-#: story/tutorial.gd:128 tools/walk_opening.gd:369 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:128 tools/walk_opening.gd:371 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr "もっと大きな収納を買う"
 
@@ -3544,7 +3548,7 @@ msgid "Unlocks after %d requests"
 msgstr "依頼 %d 件で解放"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
-#: ui/globe_view.gd:933 ui/holo_frame.gd:132 ui/locker_panel.gd:288
+#: ui/globe_view.gd:938 ui/holo_frame.gd:132 ui/locker_panel.gd:288
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:857
 msgid "Locked"
 msgstr "ロック中"
@@ -4664,8 +4668,8 @@ msgid "Scan %d times with Juno"
 msgstr "Junoで %d 回スキャンする"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:401 ui/key_hints.gd:16 ui/key_hints.gd:20
-#: ui/key_hints.gd:28 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
+#: ui/juno_hub.gd:446 ui/key_hints.gd:18 ui/key_hints.gd:21
+#: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
 
@@ -4689,7 +4693,7 @@ msgstr "ここにはもう何もない。"
 msgid "Only big pieces left"
 msgstr "大きいものだけ残っている"
 
-#: systems/glim/glim_director.gd:508
+#: systems/glim/glim_director.gd:515
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "Junoはまだスキャン中。少し待ってからもう一度。"
 
@@ -4714,16 +4718,16 @@ msgid "Your builder is ready. Start it at the Bot Bay."
 msgstr "組み立てロボの準備ができたよ。ボットベイで起動しよう。"
 
 #: systems/glim/glim_guide.gd:158
-msgid "Tap %s and I'll light up the last scraps. Press %s for my upgrades."
-msgstr "%sを押すと残ったゴミを照らすよ。%sで僕の強化だよ。"
+msgid "Press %s and choose Scan. I'll light up the last scraps. My upgrades are there too."
+msgstr "%sを押してスキャンを選ぶと、残ったゴミを照らすよ。僕の強化もそこだよ。"
 
 #: systems/glim/glim_guide.gd:164
 msgid "Press %s for my map. Pick a dirty hex to send Scoopie there first."
 msgstr "%sで僕のマップを開いてね。汚れたヘックスを選ぶとScoopieがそこから始めるよ。"
 
 #: systems/glim/glim_guide.gd:183
-msgid "Tap %s. Diamonds mark metal for Parts."
-msgstr "%sを押そう。ひし形の印が付いた金属くずからパーツを集めよう。"
+msgid "Press %s and choose Scan. Diamonds mark metal for Parts."
+msgstr "%sを押してスキャンを選ぼう。ひし形の印が付いた金属くずからパーツを集めよう。"
 
 #: systems/glim/glim_guide.gd:196
 msgid "Save Parts for the Workshop. Your bales will sell for more."
@@ -4761,179 +4765,183 @@ msgstr "Scoopieがベールを作ったよ！ そばで[%s]を押して、はか
 msgid "This way to %s. I'll stay close."
 msgstr "%sはこっちだよ。そばにいるからね。"
 
-#: systems/glim/glim_guide.gd:494
+#: systems/glim/glim_guide.gd:493
+msgid "This way to %s. Double-tap [%s] to boost."
+msgstr "%sはこっちだよ。[%s]をすばやく2回押すと加速！"
+
+#: systems/glim/glim_guide.gd:496
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr "%sはこっちだよ。[%s]を押し込んだままで加速！"
 
-#: systems/glim/glim_guide.gd:495
+#: systems/glim/glim_guide.gd:497
 msgid "This way to %s. Hold [%s] to boost."
 msgstr "%sはこっちだよ。[%s]を長押しで加速！"
 
-#: systems/glim/glim_guide.gd:503
+#: systems/glim/glim_guide.gd:505
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "ほかの街にも物資が必要だね。作業台でロケットを強化しよう。"
 
-#: systems/glim/glim_guide.gd:508 ui/list_detail.gd:916
+#: systems/glim/glim_guide.gd:510 ui/list_detail.gd:916
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "スコップサイズIIなら一度に最大3個拾えるよ。"
 
-#: systems/glim/glim_guide.gd:515
+#: systems/glim/glim_guide.gd:517
 msgid "Follow my light to the east bank."
 msgstr "僕の光について東岸へ行こう。"
 
-#: systems/glim/glim_guide.gd:517
+#: systems/glim/glim_guide.gd:519
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr "クルーと東岸を片付けてロケットの部品を探そう。"
 
-#: systems/glim/glim_guide.gd:519
+#: systems/glim/glim_guide.gd:521
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr "%s でこの前哨基地を修理すると、運搬距離が短くなるよ。"
 
-#: systems/glim/glim_guide.gd:521
+#: systems/glim/glim_guide.gd:523
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr "この岸を片付けてロケットの部品を探そう。僕が道を照らすよ。"
 
-#: systems/glim/glim_guide.gd:534
+#: systems/glim/glim_guide.gd:536
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr "ロケットで%sを選んでね。今度は僕も中に乗るよ！"
 
-#: systems/glim/glim_guide.gd:554
+#: systems/glim/glim_guide.gd:556
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
 msgstr "ここで掃除を続ける？ {base}へ飛んで基地を起こすと{reward}がもらえるよ。"
 
-#: systems/glim/glim_guide.gd:568
+#: systems/glim/glim_guide.gd:570
 msgid "I checked twice, Lumi. We cleared the streets in all ten towns!"
 msgstr "二度も確かめたよ、Lumi。10の町の通りが全部きれいになった！"
 
-#: systems/glim/glim_guide.gd:570
+#: systems/glim/glim_guide.gd:572
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr "10の町が全部きれいになったよ、Lumi！ Ochreのドリルがあれば68%を超えられるよ。"
 
-#: systems/glim/glim_guide.gd:610
+#: systems/glim/glim_guide.gd:612
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr "作業台でボットベイを作ろう。僕も仲間がほしいな。"
 
-#: systems/glim/glim_guide.gd:612
+#: systems/glim/glim_guide.gd:614
 msgid "The Bot Bay is ready. Let's make our first helper!"
 msgstr "ボットベイができたね。最初の仲間を作ろう！"
 
-#: systems/glim/glim_guide.gd:614
+#: systems/glim/glim_guide.gd:616
 msgid "Look at it go! Let's clear three hexes together."
 msgstr "見て、もう働いてる！ 一緒にヘックスを3個片付けよう。"
 
-#: systems/glim/glim_guide.gd:614
+#: systems/glim/glim_guide.gd:616
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr "ヘックスを3個片付けよう。Scoopieが片付けた分も数に入るよ。"
 
-#: systems/glim/glim_guide.gd:619
+#: systems/glim/glim_guide.gd:621
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr "仲間が次のヘックスを片付ける間に、ベールを運ぼう。"
 
-#: systems/glim/glim_guide.gd:621 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:623 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear five hexes. I'll count the crew's, too."
 msgstr "ヘックスを5個片付けよう。仲間の分も僕が数えるよ。"
 
-#: systems/glim/glim_guide.gd:631
+#: systems/glim/glim_guide.gd:633
 msgid "Your tools came along. Sell bales at the scale for %d%% more %s."
 msgstr "道具も持ってきたよ。はかりでベールを売ると%d%%多く%sがもらえるよ。"
 
-#: systems/glim/glim_guide.gd:633
+#: systems/glim/glim_guide.gd:635
 msgid "Your tools came along, Lumi. Sell bales at the scale for %s."
 msgstr "Lumi、道具も持ってきたよ。はかりでベールを売って%sを手に入れよう。"
 
-#: systems/glim/glim_guide.gd:635
+#: systems/glim/glim_guide.gd:637
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr "ヘックスは3個だよ、Lumi。あの跡をたどろう。"
 
-#: systems/glim/glim_guide.gd:638
+#: systems/glim/glim_guide.gd:640
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr "コイルが見つかったよ！ ガーデン通りの発射台でロケットを作ろう。"
 
-#: systems/glim/glim_guide.gd:640
+#: systems/glim/glim_guide.gd:642
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr "ガーデン通りの印のある発射台で僕らのロケットを作ろう。"
 
-#: systems/glim/glim_guide.gd:676
+#: systems/glim/glim_guide.gd:678
 msgid "Press bales for our Haul Bug. Its sales will help fund %s."
 msgstr "Haul Bugにベールを作ってあげよう。売上が%sの資金になるよ。"
 
-#: systems/glim/glim_guide.gd:680 systems/glim/glim_guide.gd:746
+#: systems/glim/glim_guide.gd:682 systems/glim/glim_guide.gd:748
 msgid "For %s, a Bot Bay and Haul Bug can sell our bales here."
 msgstr "%sでボットベイとHaul Bugを作れば、ここでベールを売ってくれるよ。"
 
-#: systems/glim/glim_guide.gd:681
+#: systems/glim/glim_guide.gd:683
 msgid "Bales pay more now! Scoop the marked hex and sell at the scale to fund %s."
 msgstr "ベールが高く売れるよ！ 印の付いたヘックスを片付けて、はかりで売ろう。%sの資金になるよ。"
 
-#: systems/glim/glim_guide.gd:689
+#: systems/glim/glim_guide.gd:691
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr "ロケットで%sを選んで。あの星図が必要だよ。"
 
-#: systems/glim/glim_guide.gd:691
+#: systems/glim/glim_guide.gd:693
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr "%sに飛ぼう。観覧車に燃料電池があるよ。"
 
-#: systems/glim/glim_guide.gd:693
+#: systems/glim/glim_guide.gd:695
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "%sにスラスターを取りに行こう。重力に勝つぞ！"
 
-#: systems/glim/glim_guide.gd:731
+#: systems/glim/glim_guide.gd:733
 msgid "Help the crew clear the yard for the crane."
 msgstr "クルーと一緒にクレーン用の広場を片付けよう。"
 
-#: systems/glim/glim_guide.gd:733
+#: systems/glim/glim_guide.gd:735
 msgid "Help the crew clear the streets below the mast."
 msgstr "クルーと一緒にマストの下の通りを片付けよう。"
 
-#: systems/glim/glim_guide.gd:735
+#: systems/glim/glim_guide.gd:737
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "仲間を手伝おう。あの観覧車が回るところを見たいな！"
 
-#: systems/glim/glim_guide.gd:737
+#: systems/glim/glim_guide.gd:739
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "これで6クルー！残りのヘックスを片付けてスラスターを手に入れよう。"
 
-#: systems/glim/glim_guide.gd:747
+#: systems/glim/glim_guide.gd:749
 msgid "Clear the hexes around the %s."
 msgstr "%sの周りのヘックスを片付けよう。"
 
-#: systems/glim/glim_guide.gd:749
+#: systems/glim/glim_guide.gd:751
 msgid "The crew can help us clear the rest of this patch."
 msgstr "残りは仲間と一緒に片付けよう。"
 
-#: systems/glim/glim_guide.gd:753
+#: systems/glim/glim_guide.gd:755
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "ガーデン通りの風力ポンプが見えた！ 仲間のためにヘックスを1個片付けよう。"
 
-#: systems/glim/glim_guide.gd:755
+#: systems/glim/glim_guide.gd:757
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "僕はここにいるよ、Lumi。修理クルーのためにヘックスを1個片付けよう。"
 
-#: systems/glim/glim_guide.gd:757
+#: systems/glim/glim_guide.gd:759
 msgid "Let's clear a spot for our crew at %s."
 msgstr "%sに仲間のための場所を作ろう。"
 
-#: systems/glim/glim_guide.gd:763
+#: systems/glim/glim_guide.gd:765
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "印をつけたヘックスを片付ければ、前哨基地を修理できるよ。"
 
-#: systems/glim/glim_guide.gd:765
+#: systems/glim/glim_guide.gd:767
 msgid "This outpost needs repairs. Follow me!"
 msgstr "この前哨基地は修理が必要だよ。ついてきて！"
 
-#: systems/glim/glim_guide.gd:767
+#: systems/glim/glim_guide.gd:769
 msgid "I've marked a spot for the %s."
 msgstr "%sを建てる場所に印をつけたよ。"
 
-#: systems/glim/glim_guide.gd:771
+#: systems/glim/glim_guide.gd:773
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "クレーンを動かそう。あの船体プレートをロケットに取り付けるよ。"
 
-#: systems/glim/glim_guide.gd:776
+#: systems/glim/glim_guide.gd:778
 msgid "Wake the Windpump and every bale sells for %s× as much!"
 msgstr "風力ポンプを動かすと、どのベールも今の%s倍で売れるよ！"
 
-#: systems/glim/glim_guide.gd:778
+#: systems/glim/glim_guide.gd:780
 msgid "Time to wake the %s. Right this way!"
 msgstr "%sを目覚めさせよう。こっちだよ！"
 
@@ -5016,7 +5024,7 @@ msgid "Machines"
 msgstr "機械"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1164 tools/walk_pad.gd:579 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1166 tools/walk_pad.gd:577 ui/main_menu.gd:450
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "終了"
@@ -5087,11 +5095,11 @@ msgstr "%s  基地"
 msgid "Duck on Duty"
 msgstr "勤務中のアヒル"
 
-#: tools/walk_opening.gd:385 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:387 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr "ここに運ぶたび、ベーラーの費用が貯まるよ。"
 
-#: tools/walk_opening.gd:539 ui/objective_card.gd:519
+#: tools/walk_opening.gd:541 ui/objective_card.gd:519
 msgid "Optional bench upgrades"
 msgstr "作業台で追加強化も可能"
 
@@ -5289,7 +5297,7 @@ msgid "Models"
 msgstr "モデル"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:441 ui/bench_bots.gd:715
-#: ui/codex_screen.gd:1086 ui/juno_hub.gd:14 ui/locker_panel.gd:273
+#: ui/codex_screen.gd:1086 ui/juno_hub.gd:16 ui/locker_panel.gd:273
 #: ui/upgrades_screen.gd:15 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "ロボット"
@@ -5450,13 +5458,13 @@ msgstr "%sの残り時間"
 msgid "You’ll need %s to refill the reserve."
 msgstr "強化後は備蓄が%s不足します。"
 
-#: ui/bench_bots.gd:761 ui/globe_view.gd:804
+#: ui/bench_bots.gd:761 ui/globe_view.gd:809
 msgid "This base"
 msgstr "この基地"
 
-#: ui/bench_lists.gd:15 ui/juno_hub.gd:401 ui/photo_mode.gd:389
-#: ui/photo_mode.gd:416 ui/settings_panel.gd:991 ui/tunes_picker.gd:327
-#: ui/upgrades_panel.gd:32
+#: ui/bench_lists.gd:15 ui/juno_hub.gd:446 ui/key_hints.gd:124
+#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:991
+#: ui/tunes_picker.gd:327 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -5655,7 +5663,8 @@ msgid "Bale quality"
 msgstr "ベールの品質"
 
 #: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/builder_panel.gd:16
-#: ui/builder_panel.gd:17 ui/builder_panel.gd:18 data/robot_parts.json:stats[scan].name
+#: ui/builder_panel.gd:17 ui/builder_panel.gd:18 ui/juno_hub.gd:17
+#: data/robot_parts.json:stats[scan].name
 msgid "Scan"
 msgstr "スキャン"
 
@@ -5842,7 +5851,7 @@ msgstr "%sのゴミの下で、このアーティストのCDを探そう。"
 msgid "Your CDs (%d / %d): %s"
 msgstr "持っているCD（%d / %d）：%s"
 
-#: ui/codex_screen.gd:18 ui/juno_hub.gd:14 ui/pause_menu.gd:94
+#: ui/codex_screen.gd:18 ui/juno_hub.gd:16 ui/pause_menu.gd:94
 msgid "Codex"
 msgstr "図鑑"
 
@@ -6153,8 +6162,8 @@ msgid "Tritanopia (blue-weak)"
 msgstr "T型色覚（青）"
 
 #: ui/contracts_panel.gd:91
-msgid "With an empty chest, tap {glim_scan}. Face a metal diamond up close and press {cube}."
-msgstr "収納が空の状態で{glim_scan}を押そう。ひし形の印が付いた金属くずに近づき、そちらを向いて{cube}を押そう。"
+msgid "With an empty chest, press {open_juno} and choose Scan. Face a metal diamond up close and press {cube}."
+msgstr "収納が空の状態で{open_juno}を押してスキャンを選ぼう。ひし形の印が付いた金属くずに近づき、そちらを向いて{cube}を押そう。"
 
 #: ui/contracts_panel.gd:100
 msgid "%d done"
@@ -6502,7 +6511,7 @@ msgstr "ビフォーのみ"
 msgid "PHOTOS  ·  %d"
 msgstr "写真  ·  %d"
 
-#: ui/extras_panel.gd:273 ui/juno_hub.gd:16
+#: ui/extras_panel.gd:273 ui/juno_hub.gd:18
 msgid "Photo"
 msgstr "写真"
 
@@ -6654,12 +6663,13 @@ msgstr "JUNO"
 msgid "lantern robot"
 msgstr "ランタンのロボット"
 
-#: ui/glim_panel.gd:67 ui/juno_hub.gd:14 ui/pause_menu.gd:125
+#: ui/glim_panel.gd:67 ui/juno_hub.gd:16 ui/pause_menu.gd:125
 #: data/glim.json:tracks[music].name
 msgid "Music"
 msgstr "ミュージック"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1300 ui/juno_hub.gd:404
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1305 ui/juno_hub.gd:449
+#: ui/lens_overlay.gd:34
 msgid "%s  close"
 msgstr "%s  閉じる"
 
@@ -6824,7 +6834,7 @@ msgstr "基地間を移動"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     {@dpad}  発射リスト     [/p]{open_globe}  閉じる"
 
-#: ui/globe_view.gd:342 ui/globe_view.gd:1307
+#: ui/globe_view.gd:342 ui/globe_view.gd:1312
 msgid "Find Lumi"
 msgstr "Lumiをさがす"
 
@@ -6832,56 +6842,56 @@ msgstr "Lumiをさがす"
 msgid "%d sectors away"
 msgstr "%d セクター先"
 
-#: ui/globe_view.gd:727
+#: ui/globe_view.gd:732
 msgid "%s HEXES CLEAN"
 msgstr "きれいなヘックス %s"
 
-#: ui/globe_view.gd:729
+#: ui/globe_view.gd:734
 msgid "Map made %s ago%s"
 msgstr "%s前にマップ作成%s"
 
-#: ui/globe_view.gd:729
+#: ui/globe_view.gd:734
 msgid "   ·   OUTDATED"
 msgstr "   ·   古い情報"
 
-#: ui/globe_view.gd:730
+#: ui/globe_view.gd:735
 msgid "New map      %s"
 msgstr "新しいマップ      %s"
 
-#: ui/globe_view.gd:752
+#: ui/globe_view.gd:757
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "清掃済み %d%%  ·  %sの再生率 %d%%"
 
-#: ui/globe_view.gd:788
+#: ui/globe_view.gd:793
 msgid "%s hex left"
 msgid_plural "%s hexes left"
 msgstr[0] "残り%sヘックス"
 
-#: ui/globe_view.gd:789 ui/globe_view.gd:809 ui/system_map.gd:925
+#: ui/globe_view.gd:794 ui/globe_view.gd:814 ui/system_map.gd:925
 msgid "%s of %s hexes around the bases"
 msgstr "基地のまわり %s / %s ヘックス"
 
-#: ui/globe_view.gd:835
+#: ui/globe_view.gd:840
 msgid "%s   %d%% CLEAN"
 msgstr "%s   清掃率 %d%%"
 
-#: ui/globe_view.gd:962
+#: ui/globe_view.gd:967
 msgid "of the ground around your bases is clean"
 msgstr "基地のまわりの地面がきれい"
 
-#: ui/globe_view.gd:964
+#: ui/globe_view.gd:969
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "この星で取り戻した土地  ·  陸のヘックス %s / %s"
 
-#: ui/globe_view.gd:1294
+#: ui/globe_view.gd:1299
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  星を回す     {zoom_out}{zoom_in}  ズーム"
 
-#: ui/globe_view.gd:1295
+#: ui/globe_view.gd:1300
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "ドラッグで星を回す。スクロールでズーム。"
 
-#: ui/globe_view.gd:1306
+#: ui/globe_view.gd:1311
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][p]{@look}  回転     {zoom_out}{zoom_in}  ズーム     [/p]{open_globe}  閉じる"
 
@@ -7062,62 +7072,58 @@ msgstr "%s   ベールを置く"
 msgid "%s   workbench"
 msgstr "%s   作業台"
 
-#: ui/juno_hub.gd:14
-msgid "Goals"
-msgstr "目標"
-
-#: ui/juno_hub.gd:15 ui/objective_card.gd:522 ui/objective_card.gd:537
+#: ui/juno_hub.gd:17 ui/objective_card.gd:522 ui/objective_card.gd:537
 #: ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "アップグレード"
 
-#: ui/juno_hub.gd:15
+#: ui/juno_hub.gd:17
 msgid "Call vehicle"
 msgstr "乗り物を呼ぶ"
 
-#: ui/juno_hub.gd:16
+#: ui/juno_hub.gd:17 ui/photo_mode.gd:370 ui/photo_mode.gd:416
+msgid "Lens"
+msgstr "レンズ"
+
+#: ui/juno_hub.gd:18
 msgid "Garden"
 msgstr "ガーデン"
 
-#: ui/juno_hub.gd:314
+#: ui/juno_hub.gd:319
 msgid "Juno called the hover-sled."
 msgstr "Junoがホバーそりを呼びました。"
 
-#: ui/key_hints.gd:18
+#: ui/key_hints.gd:20
 msgid "press bale"
 msgstr "ベールを圧縮"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "map"
 msgstr "マップ"
 
-#: ui/key_hints.gd:28
-msgid "lens"
-msgstr "レンズ"
-
-#: ui/key_hints.gd:28 ui/key_hints.gd:132
+#: ui/key_hints.gd:29
 msgid "goals"
 msgstr "目標"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "scoop"
 msgstr "すくう"
 
-#: ui/key_hints.gd:28
+#: ui/key_hints.gd:29
 msgid "use"
 msgstr "使う"
 
-#: ui/key_hints.gd:28
-msgid "drop"
-msgstr "置く"
+#: ui/key_hints.gd:29
+msgid "move"
+msgstr "移動"
 
 #: ui/key_hints.gd:29
+msgid "boost"
+msgstr "加速"
+
+#: ui/key_hints.gd:30
 msgid "jump"
 msgstr "ジャンプ"
-
-#: ui/key_hints.gd:133
-msgid "tools"
-msgstr "ツール"
 
 #: ui/key_names.gd:14 ui/settings_panel.gd:247
 msgid "Confirm"
@@ -7258,7 +7264,7 @@ msgstr "右矢印"
 msgid "Ark Bridge"
 msgstr "アークブリッジ"
 
-#: ui/lens_overlay.gd:61
+#: ui/lens_overlay.gd:65
 msgid ""
 "LM-1  OPTICAL   %s\n"
 "IRIS  f/%.1f      CHEST  %d%%\n"
@@ -7268,39 +7274,39 @@ msgstr ""
 "絞り  f/%.1f      収納  %d%%\n"
 "%s"
 
-#: ui/lens_overlay.gd:62
+#: ui/lens_overlay.gd:66
 msgid "REC"
 msgstr "REC"
 
-#: ui/lens_overlay.gd:102
+#: ui/lens_overlay.gd:106
 msgid "Block repaired"
 msgstr "区画の修復完了"
 
-#: ui/lens_overlay.gd:105
+#: ui/lens_overlay.gd:109
 msgid "Block repair · 1 hex left"
 msgstr "区画の修復 · 残り1ヘックス"
 
-#: ui/lens_overlay.gd:109
+#: ui/lens_overlay.gd:113
 msgid "Last hex · Here"
 msgstr "最後のヘックス · 足元"
 
-#: ui/lens_overlay.gd:111
+#: ui/lens_overlay.gd:115
 msgid "Last hex · %d m right"
 msgstr "最後のヘックス · 右に%d m"
 
-#: ui/lens_overlay.gd:111
+#: ui/lens_overlay.gd:115
 msgid "Last hex · %d m left"
 msgstr "最後のヘックス · 左に%d m"
 
-#: ui/lens_overlay.gd:112
+#: ui/lens_overlay.gd:116
 msgid "Last hex · %d m ahead"
 msgstr "最後のヘックス · 前に%d m"
 
-#: ui/lens_overlay.gd:112
+#: ui/lens_overlay.gd:116
 msgid "Last hex · %d m behind"
 msgstr "最後のヘックス · 後ろに%d m"
 
-#: ui/lens_overlay.gd:113
+#: ui/lens_overlay.gd:117
 msgid "Block repair · %d hexes left"
 msgstr "区画の修復 · 残り%dヘックス"
 
@@ -7894,10 +7900,6 @@ msgstr "高さ"
 msgid "Reset camera"
 msgstr "カメラをリセット"
 
-#: ui/photo_mode.gd:370 ui/photo_mode.gd:416
-msgid "Lens"
-msgstr "レンズ"
-
 #: ui/photo_mode.gd:371
 msgid "Auto-focus Lumi"
 msgstr "Lumiにオートフォーカス"
@@ -8143,10 +8145,15 @@ msgstr "プロフィール名を変更"
 msgid "Save"
 msgstr "保存"
 
-#: ui/prompt_glyph.gd:74
+#: ui/prompt_glyph.gd:78
 msgctxt "key"
 msgid "Arrows"
 msgstr "矢印キー"
+
+#: ui/prompt_glyph.gd:91
+msgctxt "key"
+msgid "double-tap %s"
+msgstr "%s2回"
 
 #: ui/record_controls.gd:38
 msgid "Previous track"
@@ -21633,6 +21640,24 @@ msgstr "Tidewellの30%を片づける"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
+
+#~ msgid "Tap %s and I'll light up the last scraps. Press %s for my upgrades."
+#~ msgstr "%sを押すと残ったゴミを照らすよ。%sで僕の強化だよ。"
+
+#~ msgid "Tap %s. Diamonds mark metal for Parts."
+#~ msgstr "%sを押そう。ひし形の印が付いた金属くずからパーツを集めよう。"
+
+#~ msgid "With an empty chest, tap {glim_scan}. Face a metal diamond up close and press {cube}."
+#~ msgstr "収納が空の状態で{glim_scan}を押そう。ひし形の印が付いた金属くずに近づき、そちらを向いて{cube}を押そう。"
+
+#~ msgid "lens"
+#~ msgstr "レンズ"
+
+#~ msgid "drop"
+#~ msgstr "置く"
+
+#~ msgid "tools"
+#~ msgstr "ツール"
 
 #~ msgid "Move closer to the workbench."
 #~ msgstr "作業台にもっと近づこう。"
