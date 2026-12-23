@@ -45,13 +45,16 @@ func _crew() -> OrbitCrews:
 	return crews
 
 
-func _trip(types: Array, away_s: float) -> Array:
+func _trip(types: Array, away_s: float, flags: Dictionary = {}, balance: float = 0.0) -> Array:
+	CradleMode.profile = CradleMode.default_profile()  # each trip is its own stay
+	GameState.flags = flags.duplicate(true)
+	GameState.currencies = {"cubes": BigNum.from_float(balance)}
 	var crews := _crew()
 	for t: String in types:
 		crews.crew.spawn(t, 0, 100)
 	# What the departure save holds, and what another planet reads from it.
 	var od := {"schema": 1, "planet_id": "verdance", "robots": crews.save_crew(), "crew_regions": crews.region_summary(null)}
-	var snap := RemoteProgress.globe_snapshot({}, od)
+	var snap := RemoteProgress.globe_snapshot({"flags": flags, "currencies": {"cubes": BigNum.from_float(balance).serialize()}}, od)
 	var stay := {"away_s": away_s}
 	var est := RemoteProgress.estimate(snap, stay)
 	CradleMode.current_world()["away_s"] = away_s
@@ -75,3 +78,22 @@ func test_planters_and_waterers_are_paid_what_the_estimate_said() -> void:
 	var est_pay: float = (float(est["cubes"]) + float(est["waiting_value"])) / float(r[2])
 	var got_pay: float = (float(got["cubes"]) + float(got["waiting_value"])) / float(got["trade_mult"])
 	assert_almost_eq(got_pay, est_pay, 0.01, "and pays what the map said")
+
+
+## A player who flew on before Verdance's ending film leaves no ending step in Verdance's save: the
+## away estimate and the landing both read that same save, so both pay in full; once the step is
+## there, both are eased by the same balance.
+func test_estimate_and_landing_agree_before_and_after_the_ending_step() -> void:
+	var keep := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	var full: float = float(Currencies.cfg()["after_ending"]["full_until"])
+	var pays: Array = []
+	for flags: Dictionary in [{}, {VerdanceEnding.STEP: "done"}]:
+		var r := _trip(["scoopie", "haulbug"], 3600.0, flags, full * 2.0)
+		var est_pay: float = (float(r[0]["cubes"]) + float(r[0]["waiting_value"])) / float(r[2])
+		var got_pay: float = (float(r[1]["cubes"]) + float(r[1]["waiting_value"])) / float(r[1]["trade_mult"])
+		assert_gt(est_pay, 0.0)
+		assert_almost_eq(got_pay, est_pay, est_pay * 0.001, "flags %s" % str(flags))
+		pays.append(got_pay)
+	assert_lt(pays[1], pays[0] * 0.5, "the ending step eases a full wallet's away pay")
+	PlanetCfg.current = keep
