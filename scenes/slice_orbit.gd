@@ -1530,6 +1530,7 @@ func persist_save() -> void:
 	pd.erase("pos")
 	pd.erase("yaw")
 	var keep: Dictionary = kept_keys(GameState.orbit)  # [v5play] the rocket's keys live in the old dict (OrbitSites sets them on a hop)
+	var was: Dictionary = GameState.orbit
 	GameState.orbit = {
 		"schema": SCHEMA,
 		"planet_id": str(g.spec.get("id", "verdance")),
@@ -1557,6 +1558,7 @@ func persist_save() -> void:
 		"site_state": sites.save_state() if sites else {},  # [orbD] built hubs, levels, growth (main: renamed from "sites", which orbB uses for site geometry)
 	}
 	GameState.orbit.merge(keep)
+	GameState.orbit.merge(was)  # [oldsaves] and what only a later build knows: it stays in the save
 
 
 ## [v14travel] Where a save puts Lumi. In a rocket flight he rides the ship (hidden, 45 m up, and

@@ -117,9 +117,10 @@ func _ready() -> void:
 ## ids beside the step number, so its steps can be added, moved or dropped freely. When the route has
 ## changed since the save, the card goes back to the first step that is neither met nor done before
 ## (_catch_up, without rewards). A save from before the ids knows only what it has met.
+## [oldsaves] Verdance's list keeps its ids too: a later build can change it, and this one reads a save
+## of a later build, by the ids. Its saves from before that (no ids) stand where their number says.
 func _follow_route() -> void:
-	if not PlanetSteps.own_chain(PlanetSteps.planet()).get("objectives") is Array:
-		return
+	var own: bool = PlanetSteps.own_chain(PlanetSteps.planet()).get("objectives") is Array
 	var ids: Array = chain.map(func(d: Dictionary) -> String: return str(d.get("id", "")))
 	var old: Array = GameState.flags.get("route_ids", [])
 	# [oldsaves] The bases can change places without any step changing its id ("hub_wake_8" is another base then).
@@ -127,6 +128,9 @@ func _follow_route() -> void:
 	if old == ids and str(GameState.flags.get("route_sites", "")) == sites:
 		return
 	GameState.flags["route_sites"] = sites
+	if old.is_empty() and not own:
+		GameState.flags["route_ids"] = ids
+		return
 	var passed: Array = GameState.flags.get("route_done", [])
 	for id: Variant in old.slice(0, step):
 		if id not in passed:

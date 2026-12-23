@@ -30,6 +30,11 @@ var orbit: Dictionary = {}
 var flat_world: Variant = null
 ## Set while switching districts: the next scene load uses the in-memory state (not saved).
 var reload_in_memory: bool = false
+## [oldsaves] Top-level keys of the loaded save this build does not know (a later build wrote them,
+## then the save came back here through Steam Cloud). Written back as they were, never read.
+var unknown_keys: Dictionary = {}
+const KNOWN_KEYS: Array[String] = ["version", "created_unix", "saved_unix", "currencies", "income_ticks", "crew_sale_ticks",
+	"upgrades", "stats", "flags", "world", "parts", "districts", "current_hub", "planet_state", "orbit", "campaign_parts"]  # the last: CampaignParts.stamp
 ## When this save was made and last written, by the system clock. For display and for picking the
 ## newer file only (the title's "last played", Steam Cloud). The game NEVER works out what
 ## happened "since" them: a save loads as it was saved, whatever the clock says (owner item 110).
@@ -65,6 +70,7 @@ func new_game() -> void:
 	planet_state = {}
 	orbit = {}  # [orbB]
 	flat_world = null  # [orbB]
+	unknown_keys = {}
 	created_unix = Time.get_unix_time_from_system()
 	saved_unix = 0.0
 	_income_log.clear()
@@ -457,7 +463,7 @@ func to_dict() -> Dictionary:
 
 
 func _to_dict(cur: Dictionary) -> Dictionary:
-	return {
+	return {  # (a later build's own keys ride along: they never replace one of these)
 		"version": SAVE_VERSION,
 		"created_unix": created_unix,
 		"saved_unix": saved_unix,
@@ -473,13 +479,37 @@ func _to_dict(cur: Dictionary) -> Dictionary:
 		"current_hub": current_hub,
 		"planet_state": planet_state.duplicate(true),
 		"orbit": orbit.duplicate(true),  # [orbB]
-	}
+	}.merged(unknown_keys.duplicate(true))
+
+
+## [oldsaves] Levels above today's maximum were paid for in a build that sells more of them (a later
+## one, or one from before a balance pass). They work as the maximum here and are remembered
+## (flags.levels_over), so a build that knows them again gives them back.
+func _keep_levels(saved: Dictionary) -> void:
+	var over: Dictionary = flags["levels_over"] if flags.get("levels_over") is Dictionary else {}
+	for k: String in upgrades:
+		var most: int = Economy.upgrade_max(k) if Economy.upgrade_defs.has(k) else -1
+		var paid: int = maxi(int(saved.get(k, 0)), int(over.get(k, 0)))
+		if most < 0 or (paid <= most and not over.has(k)):
+			continue
+		upgrades[k] = mini(paid, most)
+		if paid > most:
+			over[k] = paid
+		else:
+			over.erase(k)
+	if over.is_empty():
+		flags.erase("levels_over")
+	else:
+		flags["levels_over"] = over
 
 
 func from_dict(d: Dictionary) -> void:
 	new_game()
 	created_unix = float(d.get("created_unix", created_unix))
 	saved_unix = float(d.get("saved_unix", 0.0))
+	for k: Variant in d:
+		if not (k in KNOWN_KEYS):
+			unknown_keys[k] = d[k]
 	var cur: Dictionary = d.get("currencies", {})
 	for k: String in cur:
 		if Currencies.is_currency(k):  # [money] migrate() already folded legacy ids
@@ -498,6 +528,7 @@ func from_dict(d: Dictionary) -> void:
 		stats[k] = st[k]
 	_load_income(d)
 	flags = (d.get("flags", {}) as Dictionary).duplicate(true)
+	_keep_levels(ups)
 	if flags.get("cat_friend", false) and not flags.has("pet_friends"):
 		flags["legacy_cats"] = true
 	world = (d.get("world", {}) as Dictionary).duplicate(true)

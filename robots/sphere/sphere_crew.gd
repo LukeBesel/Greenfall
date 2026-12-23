@@ -4450,6 +4450,8 @@ func to_dict() -> Dictionary:
 			list[-1]["manual_raw"] = (u["manual_raw"] as Dictionary).duplicate()
 			if u.has("manual_info"):
 				list[-1]["manual_info"] = (u["manual_info"] as Dictionary).duplicate(true)
+		if u.has("later_type"):
+			list[-1]["later_type"] = u["later_type"]
 	var bl: Array = []
 	for b: Dictionary in bales:
 		if bale_view != null and not bale_view.still_owned(int(b["id"])):
@@ -4508,10 +4510,14 @@ func from_dict(d: Dictionary) -> void:
 	for r: Dictionary in d.get("robots", []):
 		var dv: Array = r.get("dir", [0, 1, 0])
 		var dir := Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized()
-		var rtype: String = str(r["type"]) if Economy.robots.has(str(r["type"])) else "scoopie"  # [v13goals] a retired type (Seedling, Drip) cleans
+		# [oldsaves] A type only a later build knows works as a Scoopie here and is itself again there.
+		var stype: String = str(r.get("later_type", r["type"]))
+		var rtype: String = stype if Economy.robots.has(stype) else "scoopie"  # [v13goals] a retired type (Seedling, Drip) cleans
 		var u: Dictionary = spawn(rtype, int(r.get("tier", 0)), grid.cell_at(dir), int(r.get("hub", hub_cell)),
 			str(r.get("name", "")), SphereRobotKinds.saved_role(r))
 		var hv: Array = r.get("heading", [0, 0, 0])
+		if rtype != stype:
+			u["later_type"] = stype
 		var rec: Dictionary = u["rec"]
 		rec["dir"] = dir
 		rec["heading"] = SphereMath.tangent_dir(Vector3(float(hv[0]), float(hv[1]), float(hv[2])), dir)
