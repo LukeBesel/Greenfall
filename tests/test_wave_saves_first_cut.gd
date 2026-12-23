@@ -116,15 +116,61 @@ func test_the_new_game_starts_again_and_the_half_file_is_kept() -> void:
 	assert_almost_eq(_cubes(), 33.0, 0.01)
 
 
-func test_a_second_cut_keeps_both_half_files() -> void:
+## The half file must stay where it is, and nothing be said of a new game.
+func _refused(what: String, bytes: PackedByteArray) -> void:
+	assert_false(CradleMode.set_aside_cut_landing(0), what)
+	assert_false(CradleMode.select_world(0), what)
+	assert_true(_bytes(SaveManager.slot_path() + ".tmp") == bytes, what + ": the file is unchanged")
+	assert_eq(SaveManager.damage_notice, "", what)
+
+
+func test_only_a_file_that_was_surely_cut_off_is_moved() -> void:
+	_cut_first_save()
+	var path := SaveManager.slot_path()
+	DirAccess.remove_absolute(path + ".tmp")
+	assert_true(SaveManager.write_dict(path + ".tmp", {"flags": "bad"}))
+	_refused("a whole file of a shape this build does not know", _bytes(path + ".tmp"))
+	var plain := JSON.stringify({"flags": {"intro_done": true}}).to_utf8_buffer()
+	_raw(path + ".tmp", plain)
+	_refused("a file that is not compressed", plain)
+	assert_false(FileAccess.file_exists(path + SaveManager.BROKEN_EXT))
+
+	var zeros := PackedByteArray()
+	zeros.resize(4096)
+	zeros.fill(0)
+	_raw(path + ".tmp", zeros)
+	assert_true(CradleMode.select_world(0), "only the zeros a power cut leaves")
+	assert_true(_bytes(path + SaveManager.BROKEN_EXT) == zeros)
+
+
+## A newer version's copy, the other window's copy, or a file kept before can hold a real game.
+func test_a_side_copy_keeps_the_half_file_where_it_is() -> void:
 	var half := _cut_first_save()
 	var path := SaveManager.slot_path()
-	assert_true(CradleMode.select_world(0))
-	var second := _half(0.25)
-	_raw(path + ".tmp", second)
-	assert_true(CradleMode.select_world(0))
-	assert_true(_bytes(path + SaveManager.BROKEN_EXT) == half)
-	assert_true(_bytes(path + SaveManager.BROKEN_EXT + ".2") == second)
+	for ext: String in [".v8", ".other", ".other.2", SaveManager.BROKEN_EXT, SaveManager.BROKEN_EXT + ".2"]:
+		_raw(path + ext, half)
+		_refused(ext + " beside it", half)
+		assert_true(_bytes(path + ext) == half, ext)
+		DirAccess.remove_absolute(path + ext)
+	assert_true(CradleMode.select_world(0), "alone it is a first save again")
+
+
+## A scanner or a sync program can hold the file: then it is not kept as .broken, and no game may start.
+func test_a_file_that_cannot_be_moved_starts_nothing() -> void:
+	var half := _cut_first_save()
+	var path := SaveManager.slot_path()
+	DirAccess.make_dir_absolute(path + SaveManager.BROKEN_EXT)  # the rename is refused on every system
+	_refused("the rename refused", half)
+	DirAccess.remove_absolute(path + SaveManager.BROKEN_EXT)
+
+	var held := FileAccess.open(path + ".tmp", FileAccess.READ)  # Windows refuses to move an open file
+	var moved := CradleMode.set_aside_cut_landing(0)
+	held.close()
+	assert_eq(moved, not FileAccess.file_exists(path + ".tmp"), "true only when the file is out of the way")
+	assert_eq(SaveManager.damage_notice != "", moved)
+	assert_true(_bytes(path + (SaveManager.BROKEN_EXT if moved else ".tmp")) == half)
+	for e: Variant in get_errors():  # the engine may name a refused rename
+		e.handled = true
 
 
 func test_another_profile_with_a_cut_first_save_starts_too() -> void:
@@ -142,7 +188,7 @@ func test_another_profile_with_a_cut_first_save_starts_too() -> void:
 
 
 func test_continue_on_the_title_starts_it() -> void:
-	_cut_first_save()
+	var half := _cut_first_save()
 	DevHooks.args["menu"] = "1"  # the title stays, whatever this run was started with
 	var title: Node = (load("res://scenes/main_menu.tscn") as PackedScene).instantiate()
 	add_child(title)
@@ -153,6 +199,7 @@ func test_continue_on_the_title_starts_it() -> void:
 	assert_not_null(button, "the title shows CONTINUE")
 	if button != null:
 		button.pressed.emit()
+		button.pressed.emit()  # Enter and pad A together: the second asked for a name and a New Game
 	var leaving := bool(title.get("_leaving"))
 	var page := title.get("_picker") as Control
 	var page_open := page != null and page.visible
@@ -160,6 +207,40 @@ func test_continue_on_the_title_starts_it() -> void:
 	assert_true(leaving, "the game starts")
 	assert_false(page_open, "instead of the Profiles page")
 	assert_false(SaveManager.has_save())
+	assert_true(_bytes(SaveManager.slot_path() + SaveManager.BROKEN_EXT) == half, "the half file is kept")
+
+
+class Stage extends Node:
+	var intro: Intro
+
+
+## The film's captions stand where the message comes, and the film marks itself as done (intro_done)
+## while the pod still falls.
+func test_the_message_waits_until_the_opening_film_is_over() -> void:
+	var old: Node = get_tree().current_scene
+	var stage := Stage.new()
+	stage.intro = Intro.new()
+	get_tree().root.add_child(stage)
+	get_tree().current_scene = stage
+	watch_signals(EventBus)
+	GameState.new_game()
+	SaveManager.damage_notice = tr(HELD)
+	SaveManager._notice_wait = SaveManager.NOTICE_DELAY
+	SaveManager._tell_damage(5.0)
+	assert_signal_not_emitted(EventBus, "toast", "before the film")
+	GameState.flags["intro_done"] = true
+	stage.intro.running = true
+	SaveManager._tell_damage(5.0)
+	assert_signal_not_emitted(EventBus, "toast", "while the pod falls")
+	stage.intro.running = false
+	SaveManager._tell_damage(1.0)
+	assert_signal_not_emitted(EventBus, "toast", "nor at once after it")
+	SaveManager._tell_damage(1.5)
+	assert_signal_emitted(EventBus, "toast", "then the player is told")
+	assert_eq(SaveManager.damage_notice, "", "once")
+	get_tree().current_scene = old
+	stage.intro.free()
+	stage.free()
 
 
 ## A backup means a whole save was there once: it is loaded, and never pushed aside for a new game.

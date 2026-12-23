@@ -794,6 +794,8 @@ static func _played(n: int) -> bool:
 ## CONTINUE or PLAY on the title: continue profile n, or start a new game in it if it is empty
 ## (the opening film plays as for any new game). Other profiles are never touched.
 func _play_profile(n: int) -> void:
+	if _leaving:
+		return  # Enter and pad A together: a game is starting already
 	if not _played(n):
 		_open_profiles()
 		_picker._new(n, true)

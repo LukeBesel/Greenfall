@@ -859,7 +859,8 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
 ## refusing (tests/test_profiles.gd test_unreadable_destination_...).
 ## The same for a profile's only world: that is the very first save of a new game, and Continue
 ## refused the profile for good. The player is told. Not beside other worlds (their file was
-## whole when Lumi left), and not in a profile whose index was lost (index_hold).
+## whole when Lumi left), not in a profile whose index was lost (index_hold), and not beside an
+## older .broken: that one can hold a real game, and the next New Game erases them all unasked.
 static func set_aside_cut_landing(i: int) -> bool:
 	if i < 0 or i >= worlds().size() or (i == 0 and (worlds().size() > 1 or _p().has("index_hold"))):
 		return false
@@ -872,12 +873,38 @@ static func set_aside_cut_landing(i: int) -> bool:
 	if FileAccess.file_exists(path) or FileAccess.file_exists(path + SaveManager.BACKUP_EXT) \
 			or not FileAccess.file_exists(path + ".tmp") or not SaveManager.read_world(path).is_empty():
 		return false
+	# A side copy (a newer version's .v8, the .other of a second window) means a whole save was there.
+	for nm: String in DirAccess.get_files_at(path.get_base_dir()):
+		var ext := nm.to_lower().trim_prefix(path.get_file())
+		if ext.begins_with(".other") or ext.begins_with(".v") or (i == 0 and ext.begins_with(SaveManager.BROKEN_EXT)):
+			return false
+	if not _cut_off(path + ".tmp"):
+		return false
 	var kept := SaveManager.set_aside(path + ".tmp", path)  # [O126] keeps an older .broken
+	if FileAccess.file_exists(path + ".tmp"):
+		return false  # another program holds it open, so it could not be moved
 	push_warning("[save] %s: a first landing cut off mid-write, kept as %s; the landing starts again" % [path.get_file(), kept.get_file()])
 	if i == 0:
 		SaveManager.damage_notice = SaveManager.tr("A save file was damaged and could not be opened. It is kept, and a new game has started.")
 		SaveManager._notice_wait = SaveManager.NOTICE_DELAY
 	return true
+
+
+## True only for a save whose writing surely stopped half-way: nothing in the file (or just the zeros
+## a power cut leaves), or the magic word Godot starts a compressed file with, but not the same word
+## it ends one with. Never for a file that cannot be read now (a scanner or sync program holds it),
+## a whole one of a shape this build does not know, or one written any other way.
+static func _cut_off(file: String) -> bool:
+	var f := FileAccess.open(file, FileAccess.READ)
+	if f == null:
+		return false
+	var bytes := f.get_buffer(f.get_length())
+	if bytes.size() < f.get_length():
+		return false
+	if bytes.count(0) == bytes.size():
+		return true
+	return bytes.slice(0, 4).get_string_from_ascii() == "GCPF" \
+		and (bytes.size() < 8 or bytes.slice(-4).get_string_from_ascii() != "GCPF")
 
 
 ## Leaves the district: its nodes stop processing first (no stray physics frames on old state).

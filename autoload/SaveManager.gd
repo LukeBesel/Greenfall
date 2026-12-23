@@ -311,6 +311,10 @@ const NOTICE_DELAY: float = 2.0
 func _tell_damage(delta: float) -> void:
 	if damage_notice == "" or loading():
 		return
+	# Nor over the opening film, whose captions stand in the same place. intro_done is already set
+	# while the pod still falls, so the film itself is asked too.
+	if not GameState.flags.get("intro_done", false) or StoryScene.busy(get_tree().current_scene):
+		return
 	_notice_wait -= delta
 	if _notice_wait <= 0.0:
 		EventBus.toast.emit(damage_notice, "story")
