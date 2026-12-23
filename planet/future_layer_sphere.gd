@@ -19,6 +19,7 @@ var terrain: SphereTerrain
 var cells: SphereCells
 var streamer: SphereStreamer
 var eye_fn: Callable  # () -> Vector3 camera position
+var sites: SiteManager  # the towns: a piece planned onto one of their roads stands on the pavement (_off_road)
 var sky: Node  # SkyDirector: clear_bonus / night_tint hooks, like the flat layer
 var range_m: float = 320.0  # chunks farther than this from the camera drop their pieces (OrbitQuality)
 var hex_r: float = 5.8  # centre-to-corner (m), measured from the grid
@@ -46,6 +47,116 @@ func setup(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p
 	_make_resources()
 	streamer.chunk_ready.connect(_on_chunk_ready)
 	cells.cell_changed.connect(_on_cell_changed)
+
+
+## The built towns near a cell, for _off_road: [{inv, radius, blocks, foot}].
+var _towns: Dictionary = {}  # site -> street grid
+
+
+## A town came or went: the pieces laid before its streets were known are laid again.
+func watch_sites(p_sites: SiteManager) -> void:
+	sites = p_sites
+	if sites == null:
+		return
+	sites.site_built.connect(_on_site_built)
+	for i: int in sites.prefabs.size():
+		if sites.prefabs[i] != null and (sites.prefabs[i] as SitePrefab).is_built:
+			_on_site_built(i, sites.prefabs[i])
+
+
+func _on_site_built(i: int, p: SitePrefab) -> void:
+	if p == null or p.content == null:
+		return
+	for child: Node in p.content.get_children():
+		var town := child as VerdanceSite
+		if town == null or town.layout == null:
+			continue
+		var g: Dictionary = SphereLitter.street_grid(town)
+		var foot: Array[Rect2] = town.footprints()
+		foot.append_array(town.prop_rects())
+		g["foot"] = foot
+		g["at"] = town.global_position
+		_towns[i] = g
+		for c: int in _chunks:
+			var mid: Vector3 = grid.centers[grid.chunk_cells[grid.chunk_start[c]]]
+			if grid.great_circle_m(town.global_position, mid) < town.town_r + grid.chunk_radius[c] * grid.radius_m:
+				_queue[c] = true
+		return
+
+
+func _town_at(p: Vector3) -> Dictionary:
+	for i: int in _towns:
+		var g: Dictionary = _towns[i]
+		if p.distance_to(g["at"]) < float(g["radius"]) + hex_r:
+			return g
+	return {}
+
+
+## How far inside the kerb a piece is put: by the lot's edge, clear of the lamp posts and trees.
+const PAVE_IN_M: float = 1.85
+const PAVE_ROOM_M: float = 0.75
+
+
+## Where a piece planned at town-local q stands: q itself off the roads, else the nearest pavement
+## (stepping along it past a parked car or a wall). INF when there is no room for it.
+static func off_road(q: Vector2, radius: float, blocks: Dictionary, foot: Array) -> Vector2:
+	if q.length() > radius:
+		return q
+	var k := Vector2i((q / CityLayout.PITCH).round())
+	var mid := Vector2(k) * CityLayout.PITCH
+	var half := (CityLayout.PITCH - CityLayout.ROAD_W) * 0.5
+	var l := q - mid
+	if maxf(absf(l.x), absf(l.y)) < half - PAVE_ROOM_M:
+		return q  # on a lot or its pavement
+	if not blocks.has(k):
+		return Vector2.INF
+	# A junction's corner goes to the block's corner; a road between two blocks to its own side.
+	var line := half - PAVE_IN_M
+	var along_x := absf(l.y) >= absf(l.x)
+	for step: int in 9:
+		var d := (step + 1) / 2 * 1.4 * (1.0 if step % 2 == 0 else -1.0)
+		var s := Vector2(clampf(l.x, -line, line), signf(l.y) * line) if along_x else Vector2(signf(l.x) * line, clampf(l.y, -line, line))
+		if along_x:
+			s.x = clampf(s.x + d, -line, line)
+		else:
+			s.y = clampf(s.y + d, -line, line)
+		s += mid
+		var free := true
+		for f: Rect2 in foot:
+			if f.grow(PAVE_ROOM_M).has_point(s):
+				free = false
+				break
+		if free:
+			return s
+	return Vector2.INF
+
+
+## Moves a cell's planned pieces off the town's roads. The parts of one thing share their ground
+## point, so they move together.
+func _off_road(plan: Dictionary, plane: Array) -> void:
+	var town: Dictionary = _town_at(plane[1])
+	if town.is_empty():
+		return
+	var inv: Transform3D = town["inv"]
+	var back: Transform3D = inv.affine_inverse()
+	var f: Basis = plane[0]
+	for ch: String in CHANNELS:
+		var d: Dictionary = plan[ch]
+		var xfs: Array = d["xf"]
+		for k: int in range(xfs.size() - 1, -1, -1):
+			var t: Transform3D = xfs[k]
+			var foot_at: Vector3 = to_world(plane, Transform3D(Basis.IDENTITY, Vector3(t.origin.x, 0.0, t.origin.z))).origin
+			var l: Vector3 = inv * foot_at
+			var q := Vector2(l.x, l.z)
+			var to: Vector2 = off_road(q, float(town["radius"]), town["blocks"], town["foot"])
+			if to == Vector2.INF:
+				for list: String in ["xf", "col", "cus", "key"]:
+					(d[list] as Array).remove_at(k)
+			elif to != q:
+				var o: Vector3 = f.transposed() * (back * Vector3(to.x, l.y, to.y) - (plane[1] as Vector3))
+				t.origin.x = o.x
+				t.origin.z = o.z
+				xfs[k] = t
 
 
 func _make_resources() -> void:
@@ -268,6 +379,8 @@ func _step_job(job: Dictionary, budget_us: int) -> bool:
 		var p: Dictionary = plan_cell(i, lv, hex_r)
 		var tb: int = Time.get_ticks_usec()
 		var plane: Array = cell_plane(i)
+		if not _towns.is_empty():
+			_off_road(p, plane)
 		var tc: int = Time.get_ticks_usec()
 		stats["plan_us"] = int(stats.get("plan_us", 0)) + tb - ta
 		stats["plane_us"] = int(stats.get("plane_us", 0)) + tc - tb

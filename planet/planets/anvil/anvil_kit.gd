@@ -34,8 +34,17 @@ static func node(b: KitMesh.Builder, root: Node3D, nm: String, powered: bool) ->
 			o.omni_range = float(l.get("range", 6.0))
 			o.light_energy = float(l.get("energy", 1.0))
 			o.shadow_enabled = false
+			_lamp_reach(o)
 			root.add_child(o)
 	return mi
+
+
+## A lamp post's light (9 m in the kit) dies before it reaches the ground from 5.5 m up under Anvil's
+## bright night: the head glowed over dark ground.
+static func _lamp_reach(o: OmniLight3D) -> void:
+	if is_equal_approx(o.omni_range, 9.0) and is_equal_approx(o.light_energy, 2.0):
+		o.omni_range = 13.0
+		o.light_energy = 6.0
 
 
 ## A ready-made kit building placed on the site (it brings its own ground patch and clutter).
@@ -45,6 +54,8 @@ static func building(root: Node3D, kind: String, stage: int, seed_v: int, palett
 	k.rotation_degrees.y = yaw_deg
 	k.scale = Vector3.ONE * scl
 	root.add_child(k)
+	for o: Node in k.find_children("*", "OmniLight3D", true, false):
+		_lamp_reach(o as OmniLight3D)
 	return k
 
 

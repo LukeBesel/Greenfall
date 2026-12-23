@@ -200,11 +200,16 @@ static func mat(key: String) -> Material:
 		"oxide_soot":
 			m = AssetLib.pbr_material("rusty_metal_02", 0.5, Color(0.5, 0.25, 0.17), true)
 		"blackglass", "blackglass_soot":
-			# Slag cooled to glass: near black, a hard clear shine once the soot is off it.
-			var g := StandardMaterial3D.new()
-			g.albedo_color = Color(0.018, 0.018, 0.028) if key == "blackglass" else Color(0.06, 0.045, 0.04)
-			g.roughness = 0.2 if key == "blackglass" else 0.5
-			g.metallic_specular = 0.4
+			# Slag cooled to glass: dark, a hard clear shine once the soot is off it, with the ripples and
+			# bands it froze in (one plain colour read as a cut-out against the bank).
+			var g := AssetLib.pbr_material("quarry_wall", 0.22, Color(0.2, 0.18, 0.26) if key == "blackglass" else Color(0.34, 0.26, 0.23), true)
+			g.metallic = 0.0
+			g.metallic_texture = null
+			g.roughness_texture = null
+			g.roughness = 0.34 if key == "blackglass" else 0.55
+			g.normal_scale = 0.55 if key == "blackglass" else 0.9
+			g.metallic_specular = 0.45
+			g.vertex_color_use_as_albedo = true
 			g.cull_mode = BaseMaterial3D.CULL_DISABLED
 			m = g
 		"water", "water_soot":
@@ -337,14 +342,19 @@ static func _prism(poly: PackedVector2Array, depth: float) -> Array:
 		var nrm3 := Vector3(n2.x, n2.y, 0)
 		var base2: int = v.size()
 		var l: float = e.length()
-		for q: Array in [[a, -hz, 0.0], [c, -hz, l], [c, hz, l], [a, hz, 0.0]]:
-			var p2: Vector2 = q[0]
-			v.append(Vector3(p2.x, p2.y, q[1]))
-			nn.append(nrm3)
-			cc.append(Color(1.0 if absf(float(q[1])) > hz - 0.001 else 0.0, ao.call(p2.y), 0.5))
-			uv.append(Vector2(float(q[2]) + float(q[1]), p2.y))
-		KitMesh._emit_tri(idx, base2, base2 + 1, base2 + 2, v[base2], v[base2 + 1], v[base2 + 2], nrm3)
-		KitMesh._emit_tri(idx, base2, base2 + 2, base2 + 3, v[base2], v[base2 + 2], v[base2 + 3], nrm3)
+		# The worn edge is a strip at each end. With only the four corners every point of a side was "edge",
+		# so a ruined wagon lost all its paint and stood there black.
+		var rim: float = minf(0.12, hz * 0.4)
+		for zz: float in [-hz, -hz + rim, hz - rim, hz]:
+			for p2: Vector2 in [a, c]:
+				v.append(Vector3(p2.x, p2.y, zz))
+				nn.append(nrm3)
+				cc.append(Color(1.0 if absf(zz) > hz - 0.001 else 0.0, ao.call(p2.y), 0.5))
+				uv.append(Vector2((l if p2 == c else 0.0) + zz, p2.y))
+		for q: int in [0, 2, 4]:
+			var i0: int = base2 + q
+			KitMesh._emit_tri(idx, i0, i0 + 1, i0 + 3, v[i0], v[i0 + 1], v[i0 + 3], nrm3)
+			KitMesh._emit_tri(idx, i0, i0 + 3, i0 + 2, v[i0], v[i0 + 3], v[i0 + 2], nrm3)
 	return [v, nn, cc, uv, idx]
 
 
@@ -1224,7 +1234,7 @@ static func _rail_depot(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 	steps.append(func() -> void:
 		var b := _b(stage, 334 + v.seed_v, pal)
 		var bb := Batch.new()
-		bb.add(AnvilProps.bevel_box(Vector3(1, 1, 1)), Transform3D(Basis.from_scale(Vector3(80.0, 0.3, 18.0)), Vector3(0, -0.05, -23.75)), kit.mat("gravel"))
+		AnvilProps.add_box(bb, Vector3(0, -0.05, -23.75), Vector3(80.0, 0.3, 18.0), kit.mat("ballast"))
 		bb.flush(root)
 		for k: int in tracks.size():
 			var x0: float = -26.0 + k * 3.5
@@ -3326,8 +3336,8 @@ static func bank_mesh(l: float, prof: Array, seed_v: int) -> ArrayMesh:
 static func glass_face_mesh(l: float, h: float, lean: float, seed_v: int) -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v
-	var nx: int = int(l / 2.4)
-	var ny: int = 4
+	var nx: int = int(l / 1.5)
+	var ny: int = 8
 	var grid: Array[Vector3] = []
 	for j: int in nx + 1:
 		var u: float = float(j) / nx
@@ -3336,8 +3346,10 @@ static func glass_face_mesh(l: float, h: float, lean: float, seed_v: int) -> Arr
 		for i: int in ny + 1:
 			var f: float = float(i) / ny
 			var y: float = top * f
-			var out: float = rng.randf_range(0.0, 0.75) * (1.0 if i > 0 and i < ny else 0.3)
-			grid.append(Vector3(-l * 0.5 + l * u + rng.randf_range(-0.5, 0.5) * (1.0 if j > 0 and j < nx else 0.0), y - 0.2, lean * f + out))
+			# Broad plates that step in and out, with small breaks across them.
+			var plate: float = absf(sin(j * 0.71 + floorf(i / 3.0) * 2.3)) * 0.75
+			var out: float = (plate + rng.randf_range(0.0, 0.38)) * (1.0 if i > 0 and i < ny else 0.3)
+			grid.append(Vector3(-l * 0.5 + l * u + rng.randf_range(-0.42, 0.42) * (1.0 if j > 0 and j < nx else 0.0), y - 0.2, lean * f + out))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	st.set_smooth_group(-1)  # glass breaks in flat faces: without this Godot rounds every edge
@@ -3348,8 +3360,11 @@ static func glass_face_mesh(l: float, h: float, lean: float, seed_v: int) -> Arr
 			var d: Vector3 = grid[(j + 1) * (ny + 1) + i + 1]
 			var e: Vector3 = grid[j * (ny + 1) + i + 1]
 			var tris: Array = [a, c, d, a, d, e] if (i + j) % 2 == 0 else [a, c, e, c, d, e]
-			for p: Vector3 in tris:
-				st.add_vertex(p)
+			for k: int in 6:
+				if k % 3 == 0:  # every break its own shade: smoke, a little violet, a little rust
+					var sh: float = rng.randf_range(0.42, 1.0)
+					st.set_color(Color(sh, sh * rng.randf_range(0.82, 1.0), sh * rng.randf_range(0.78, 1.0)))
+				st.add_vertex(tris[k])
 	st.generate_normals()
 	return st.commit()
 

@@ -163,7 +163,14 @@ void light() {
 	float leaf = step(0.25, vc.a);
 	float wrap = clamp((ndl + 0.35) / 1.35, 0.0, 1.0);
 	float through = (max(-ndl, 0.0) * 0.45 + pow(max(dot(VIEW, -LIGHT), 0.0), 3.0) * 1.1) * leaf * (0.35 + 0.65 * vc.g);
-	// a crown is not a wall: a third of the light finds its way through the leaves above
-	float att = mix(ATTENUATION, 1.0, 0.34 * leaf * vc.g);
-	DIFFUSE_LIGHT += LIGHT_COLOR * att * (vec3(wrap) + through * vec3(1.25, 1.2, 0.42)) / PI;
+	// Sunlight turns yellow-green on its way through a leaf. Moonlight is too weak for that: under
+	// it (the one cool light in the sky) leaves stay dark and grey-green instead of glowing.
+	float moon = 1.0 - smoothstep(0.76, 0.92, LIGHT_COLOR.r / max(LIGHT_COLOR.b, 0.0001));
+	through *= 1.0 - 0.8 * moon;
+	vec3 seen = mix(vec3(1.0), vec3(0.50, 0.60, 0.80), moon * leaf);
+	// a crown is not a wall: a third of the sun or moon finds its way through the leaves above. Only
+	// theirs: a lamp's attenuation is its distance too, and a third of every street lamp in reach
+	// lit whole crowns and hedges yellow, however far away it stood.
+	float att = LIGHT_IS_DIRECTIONAL ? mix(ATTENUATION, 1.0, 0.34 * leaf * vc.g) : ATTENUATION;
+	DIFFUSE_LIGHT += LIGHT_COLOR * seen * att * (vec3(wrap) + through * vec3(1.25, 1.2, 0.42)) / PI;
 }
