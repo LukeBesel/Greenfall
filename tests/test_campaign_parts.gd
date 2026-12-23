@@ -261,7 +261,7 @@ func test_auto_bale_flies_home_but_paid_projects_and_notes_stay_with_their_plane
 	GameState.add_currency("cubes", BigNum.from_float(50000.0))
 	assert_eq(Economy.buy_upgrade("baler"), 1)
 	assert_eq(Economy.buy_upgrade("compartment_size", 6), 6)
-	GameState.world.hub_level = 2
+	GameState.world.hub_level = 3
 	Research.grant("salvage_logic")
 	Research.grant("scoop_beam")
 	for id: String in ["wide_beam", "field_notebook", "conveyor", "auto_baler"]:
