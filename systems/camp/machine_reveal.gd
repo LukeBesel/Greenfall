@@ -17,6 +17,7 @@ var target := Vector3.ZERO
 var from := Vector3.ZERO
 var _t: float = 0.0
 var _held: bool = false  # built from an open screen: not shown yet
+var _quiet: bool = false
 var _pillar: MeshInstance3D
 var _pillar_mat: StandardMaterial3D
 var _label: Label3D
@@ -50,6 +51,16 @@ static func reveal(world: Node, name_: String, at: Vector3, toast: bool = true) 
 	if not toast:
 		return
 	EventBus.toast.emit(TranslationServer.translate("%s built.") % name_, "info")  # [v9c] no "follow the light": the light may be gone by the time a modal closes
+
+
+## [h4] Only the soft pillar, silent: one more changed place of a new base level (BaseReveal).
+static func light(world: Node, at: Vector3) -> void:
+	var r := MachineReveal.new()
+	r.name = "BaseLight"
+	r.target = at
+	r.from = at
+	r._quiet = true
+	world.add_child(r)
 
 
 func _ready() -> void:
@@ -97,8 +108,9 @@ func _ready() -> void:
 		d.global_transform = Transform3D(dot_basis, a.lerp(b, (float(i) + 0.5) / float(n)) + _up * 0.05)
 		d.scale = Vector3.ZERO
 		_dots.append(d)
-	Audio.play("confirm", 1.0, -3.0)
-	Audio.play("whoosh", 0.8, -8.0)
+	if not _quiet:
+		Audio.play("confirm", 1.0, -3.0)
+		Audio.play("whoosh", 0.8, -8.0)
 
 
 ## [h4] A thing bought at the workbench had its seven seconds behind the workbench: by the time the
@@ -125,7 +137,7 @@ func _process(delta: float) -> void:
 	var fade_in: float = clampf(_t / 0.4, 0.0, 1.0)
 	var fade_out: float = clampf((LIFE - _t) / 1.2, 0.0, 1.0)
 	var a: float = fade_in * fade_out
-	_pillar_mat.albedo_color.a = 0.4 * a
+	_pillar_mat.albedo_color.a = (0.16 if _quiet else 0.4) * a
 	_pillar.scale = Vector3(1.0, fade_in, 1.0)
 	_label.modulate.a = a
 	_label.outline_modulate.a = a

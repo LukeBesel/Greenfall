@@ -32,10 +32,12 @@ command). The whole way to a built hall: `--fresh --orbit --no-intro --open-plan
 | To change | Where |
 |---|---|
 | Which bases have a TV, how far from the pad, which vision it shows | `slots` in `data/planets/<id>/visions.json` (Verdance: `data/visions.json`, which also explains every key) |
+| Ground near a base where no TV may stand | `free` in that slot: boxes `[x, z, x, z]` in metres, in the base's own frame. A TV already placed in a save stays where it is |
 | A vision's name, text and WREN's line | `visions` in the same file |
 | What is seen and heard | `story/visions/<scene>.gd`, one file each: `make()`, `files()`, `BEDS`, `bed()`. Verdance's are in `story/vision_scenes.gd` |
 | A new vision | An entry in `visions`, a slot for it, and its scene file. The Codex, the Museums and the counts follow |
 | How it is watched | `story/vision_player.gd` |
+| Recorded sounds | Names in `data/sound_files.json`: `tv_on`, `tv_hiss` (loops), `tv_slip`, `tv_off`, and `tv_bed_<scene>` (loops) for one vision's background. Without a file the made sound plays |
 
 ## Hubs: what each town is for (v6hubs)
 

@@ -529,7 +529,13 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 		var lp := Vector3(-hx + 2.0 + k * 5.2, top + 1.15, hz - 0.3)
 		lamp(a, grn, o, bs, lp, Vector3(0, 0, 1), m(env, "steel"), m(env, "lamp_warm"))
 	# Future: white cladding on the quarters, thin light trims, solar on the containers.
-	box(fut, o, bs, qc + Vector3(0, ty * 0.5, 0), Vector3(10.4, ty + 0.1, 8.4), m(env, "white"))
+	# (one skin per tier, thin enough that the window frames still stand proud of it: a single box
+	# over all three tiers walled the crew in behind a blank white slab)
+	var cy: float = 0.0
+	for tier: Array in tiers:
+		var cs: Vector3 = tier[0]
+		box(fut, o, bs, qc + Vector3(0, cy + cs.y * 0.5, 0), Vector3(cs.x + 0.06, cs.y - 0.1, cs.z + 0.06), m(env, "white"))
+		cy += cs.y + 0.2
 	box(fut, o, bs, Vector3(0, top - 0.05, 0), Vector3(hx * 2.0 + 0.1, 0.06, hz * 2.0 + 0.1), m(env, "lamp_cool"), Vector3.ZERO, 0.01)
 	for k: int in 4:
 		box(fut, o, bs, Vector3(-1.0 + (k % 2) * 6.4, top + 5.3, 8.6 + (k / 2) * 0.1), Vector3(5.6, 0.08, 2.2), m(env, "solar"), Vector3(-8, 0, 0))

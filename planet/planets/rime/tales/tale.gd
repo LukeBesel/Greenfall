@@ -157,7 +157,7 @@ func ice(id: String, site: int, radius: float) -> Ice:
 	if not places.has(id):
 		if not land.call("is_settled"):
 			return null
-		var at: Vector3 = Ice.find_place(self, site, radius, places)
+		var at: Vector3 = Ice.find_place(self, site, radius, _all_places())
 		places[id] = [at.x, at.y, at.z, radius]
 		keep()
 	var p: Array = places[id]
@@ -179,6 +179,17 @@ func ice(id: String, site: int, radius: float) -> Ice:
 	_ices[id] = it
 	_dress(it, id)
 	return it
+
+
+## Every ice of all the chapters: two of them play at Lantern Lake, and one must not lie on the other's.
+func _all_places() -> Dictionary:
+	var out: Dictionary = {}
+	for flag: String in GameState.flags:
+		if flag.begins_with("rime_") and GameState.flags[flag] is Dictionary:
+			var theirs: Variant = (GameState.flags[flag] as Dictionary).get("ice")
+			for id: String in (theirs if theirs is Dictionary else {}):
+				out["%s/%s" % [flag, id]] = theirs[id]
+	return out
 
 
 ## The ice standing now under that name, or null.

@@ -5,15 +5,18 @@ extends Node
 ##   godot --headless --path . -- --fresh --save-dir=rime_tale --planet-start=rime \
 ##       --orbit-planet=rime --no-intro --hop-skip --rocket-tier=9 --rime-tale=hall
 ## --rime-tale-from=STEP_ID    begins at that step (the ones before count as done)
-## --rime-tale-save=N          saves after N moves and quits; then the same line without --fresh and
-##                             with --rime-tale-resume plays on from the save
+## --rime-tale-save=N          saves after N moves (an E, or the card counting up) and quits; then the same line without --fresh
+##                             and --planet-start (that one lands on a new Rime), with
+##                             --rime-tale-resume, plays on from the save
 ## --rime-tale-shots=DIR       (rendered, xvfb) sets him down at each move instead of walking and
 ##                             takes a picture at every step and every 6th move; with
 ##                             --rime-tale-moves=N it stops after N moves
+## with --autoplay             the soak's own bot (tools/autoplay.gd) plays the steps; this only watches
 ## `[rime-tale] ok / FAIL` lines are its checks, one line a step tells the minutes; quits when done, 1
 ## after a FAIL. Game time counts, so a slow computer gives the same minutes.
 
 const LOST_S: float = 60.0
+const DULL_S: float = 240.0  # a mark that moves with Lumi never looks stuck: then the card's count must move
 
 var _fails: int = 0
 var _world: Node
@@ -22,9 +25,11 @@ var _tale: Node
 var _lumi: Patch
 var _clock: float = 0.0
 var _shots: int = 0
+var _pressed: bool = false  # the last move was an E
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS  # an open page pauses the game: its clock stood, and no page was ever closed
 	_go.call_deferred()
 
 
@@ -79,6 +84,8 @@ func _play(trail: String, card: Objectives) -> void:
 	var best: float = INF
 	var still: float = _clock
 	var no_mark: float = 0.0
+	var had: String = ""
+	var had_t: float = _clock
 	while true:
 		await get_tree().physics_frame
 		var def: Dictionary = card.current()
@@ -93,19 +100,32 @@ func _play(trail: String, card: Objectives) -> void:
 		if _busy():
 			_steer(Vector3.ZERO)
 			still = _clock
+			if not get_tree().get_nodes_in_group(StoryScene.FILMS).is_empty():
+				await _picture("film")
 			if _clock - no_mark > 6.0 and _viewer_open():
 				await _picture("page")
 				(_world.get("doc_view") as DocumentView).close_doc()
 				no_mark = _clock
 			continue
 		var stop: int = _tales.trail_site(def)
-		if stop >= 0:
+		if stop >= 0 and not DevHooks.has("autoplay"):
 			_steer(Vector3.ZERO)
 			_say("flown to base %d" % stop, await OrbitSites.of(_world).hop_to(stop))
 			await _seconds(4.0)
 			still = _clock
 			continue
-		if _clock - still > LOST_S:
+		var has: String = "%s %s" % [def.get("id"), GameState.stats.get(str(def.get("key")), 0)]
+		if has != had:  # work that needs no E (skating a line) is a move too
+			moves += 1 if had != "" and not _pressed else 0
+			had = has
+			had_t = _clock
+			still = _clock
+			if _saved_after(moves, card):
+				return
+		_pressed = false
+		if DevHooks.has("autoplay") and _clock - had_t <= DULL_S:
+			continue
+		if _clock - still > LOST_S or _clock - had_t > DULL_S:
 			_say("%s: stuck for %.0f s, %.1f m from %s; Lumi at %s; state %s" % [def.get("id"), LOST_S, _lumi.global_position.distance_to(goal), goal, _lumi.global_position, str(_tale.state).left(600)], false)
 			return
 		var next: Dictionary = _tales.trail_bot(def)
@@ -134,7 +154,7 @@ func _play(trail: String, card: Objectives) -> void:
 				((_world.get("orbit") as SliceOrbit).cam as SphereCam).reset_frame(way.normalized())
 				await _seconds(0.5)
 			else:
-				_steer(way.normalized() * clampf(way.length() / 2.5, 0.35, 1.0))
+				_steer(way.normalized() * clampf(way.length() / 2.5, 0.35, 1.0) * float(next.get("speed", 1.0)))
 			continue
 		if not bool(next.get("press", false)):
 			_steer(way.normalized() * 0.4 if way.length() > 0.4 else Vector3.ZERO)
@@ -147,20 +167,27 @@ func _play(trail: String, card: Objectives) -> void:
 		await _seconds(0.5)
 		if str(_tale.state) + str(GameState.stats.get(str(def.get("key")), 0)) != before:
 			moves += 1
+			_pressed = true
 			still = _clock
 			if moves % 6 == 1:
 				await _picture("move_%03d" % moves)
 		else:
 			print("[rime-tale] E changed nothing at %s (prompt '%s')" % [to, prompt])
 			await _seconds(1.0)
-		if DevHooks.has("rime-tale-save") and moves >= int(DevHooks.get_f("rime-tale-save", 5.0)):
-			SaveManager.save_game(true, true)
-			print("[rime-tale] saved after %d moves on %s, %s" % [moves, card.current().get("id"), str(_tale.state).left(900)])
+		if _saved_after(moves, card):
 			return
 		if DevHooks.has("rime-tale-moves") and moves >= int(DevHooks.get_f("rime-tale-moves", 50.0)):
 			return
 	_steer(Vector3.ZERO)
 	_say("the chapter is played to its end: %.1f minutes, %d moves, then the card asks for %s" % [(_clock - t0) / 60.0, moves, card.current().get("id")], true)
+
+
+func _saved_after(moves: int, card: Objectives) -> bool:
+	if not DevHooks.has("rime-tale-save") or moves < int(DevHooks.get_f("rime-tale-save", 5.0)):
+		return false
+	SaveManager.save_game(true, true)
+	print("[rime-tale] saved after %d moves on %s, %s" % [moves, card.current().get("id"), str(_tale.state).left(900)])
+	return true
 
 
 func _busy() -> bool:

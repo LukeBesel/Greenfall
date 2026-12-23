@@ -45,4 +45,16 @@ Branch `team/side-content`, on `de6110de` (batch fifteen). Checked against the d
 - Goals after 100%: the finished save, each goal on the card marked done in turn, 16 deep.
 - Tests: the whole set, 503 files: 4,748 pass, 1 failed. It expected the Recycler goal to open the Build list before its study is done, when the list has no such row; it now checks both cases, and passes with the other guide tests.
 
-UNTESTED: how the clearer lakes and the new animals look on a screen; earning all of it in one save by play; play in a seeded new world.
+UNTESTED: how the clearer lakes and the new animals look on a screen; earning all of it in one save by play.
+
+## Is "Seed a new world" good enough to bring back? No (23 December 2026)
+
+Played on a copy of the finished save (`--new-worlds`, then `--new-world=5` and `--full-run`), about 10 game minutes. The test player then
+stopped because no Bot Bay was built there, which is a limit of that player, so everything after minute 10 is UNTESTED.
+
+- It starts without errors, but it is Verdance again: the same start town, the same Bellford, the same treasure places. The world's seed is
+  not used for the round planet (`scenes/slice_orbit.gd`, `globe.mix`). Only the name, the colours and two modifiers differ.
+- The first goals and WREN's memories are Verdance's too, for a player who has just finished them.
+- Some modifiers change things the round planet no longer has, such as supply drops.
+
+Keep it hidden for launch. To bring it back it needs its own ground and towns from the seed, no repeated story, and only modifiers that do something.

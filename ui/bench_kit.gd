@@ -178,6 +178,7 @@ class CostRow extends HBoxContainer:
 			add_child(CurrencyIcon.new(id, px))
 			var l: Label = UITheme.label(Currencies.exact_text(Currencies.price_units(v)), font_size, BenchKit.OK if ok else BenchKit.SHORT)
 			l.add_theme_constant_override("outline_size", 0)
+			l.add_theme_font_override("font", UITheme.face("semibold"))
 			l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			add_child(l)
 			if not ok and show_missing:  # [ui2] say what's missing, not just "red"
@@ -197,9 +198,10 @@ class Pips extends Control:
 	var col: Color = UITheme.GOLD
 	var bars: bool = false
 	var pip: float = 14.0
-	## [g7] One compact level readout for any ladder length: the level's number and a short bar.
+	## One compact level readout for any ladder length: "3 / 25" with a bar under it.
 	var meter: bool = false
-	const METER_W: float = 22.0
+	const METER_W: float = 46.0
+	const METER_PX: int = 14
 
 	func _init(p_total: int = 3, p_bars: bool = false, p_col: Color = UITheme.GOLD) -> void:
 		bars = p_bars
@@ -215,19 +217,20 @@ class Pips extends Control:
 		total = maxi(p_total, 0)
 		var w: float = (pip * (2.2 if bars else 1.0) + 7.0) * total
 		if meter:
-			w = METER_W + 20.0
-		custom_minimum_size = Vector2(maxf(w, 1.0), pip + 4.0)
+			w = maxf(METER_W, ceilf(UITheme.face("medium").get_string_size(_count(), HORIZONTAL_ALIGNMENT_LEFT, -1, METER_PX).x))
+		custom_minimum_size = Vector2(maxf(w, 1.0), 26.0 if meter else pip + 4.0)
 		queue_redraw()
+
+	func _count() -> String:
+		return "%d / %d" % [filled, total]
 
 	func _draw() -> void:
 		if meter:
-			var font: Font = get_theme_default_font()
-			var cy: float = size.y * 0.5
-			draw_string(font, Vector2(0, cy + 5.0), str(filled), HORIZONTAL_ALIGNMENT_RIGHT, 15.0, 14, col)
-			var track := Rect2(20.0, cy - 2.0, METER_W, 4.0)
-			draw_rect(track, Color(col, 0.22))
+			draw_string(UITheme.face("medium"), Vector2(0, 15.0), _count(), HORIZONTAL_ALIGNMENT_CENTER, size.x, METER_PX, col)
+			var track := Rect2(0.0, 21.0, size.x, 4.0)
+			draw_rect(track, Color(UITheme.ICE, 0.22))
 			if total > 0 and filled > 0:
-				draw_rect(Rect2(track.position, Vector2(METER_W * clampf(float(filled) / float(total), 0.0, 1.0), 4.0)), col)
+				draw_rect(Rect2(track.position, Vector2(size.x * clampf(float(filled) / float(total), 0.0, 1.0), 4.0)), UITheme.ICE)
 			return
 		var step: float = pip * (2.2 if bars else 1.0) + 7.0
 		for i: int in total:

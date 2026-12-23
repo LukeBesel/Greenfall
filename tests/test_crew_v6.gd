@@ -1024,26 +1024,22 @@ func test_hover_label_avoids_command_card_and_paint_hints() -> void:
 		assert_true(Rect2(Vector2.ZERO, screen).encloses(box))
 
 
-func test_command_teaches_the_keys_for_trackpad_and_keyboard_aim() -> void:
+func test_command_names_only_the_mouse_and_the_key_that_opened_it() -> void:
 	var w := _world()
 	var cmd: SphereCommand = autofree(SphereCommand.new())
 	cmd.crew = w["crew"]
 	cmd.grid = _g
 	cmd.surface = w["surface"]
 	var original := InputMap.action_get_events("cube")
-	var line := tr("Hold %s to paint   Hold %s to erase   %s to go back")
-	var back := CommandOverlay.back_key(false)
-	var x := Settings.event_label(Settings._key(KEY_X))
-	var c := Settings.event_label(Settings._key(KEY_C))
-	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Shift-click")
+	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Right-click")
 	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], CommandOverlay.hint_lines(cmd, false)[1])
+	# Painting with keys works, but the screen only ever names the mouse and Juno's key.
+	var mouse_line := str(CommandOverlay.hint_lines(cmd)[1])
 	cmd._keyboard_aim = true
 	cmd._paint_key = KEY_X
-	assert_eq(CommandOverlay.hint_lines(cmd, false)[1], line % [x, c, back])
+	assert_eq(CommandOverlay.hint_lines(cmd)[1], mouse_line)
 	Settings.set_binding("cube", Settings._key(KEY_I))
-	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, Settings.event_label(Settings._key(KEY_I)), back])
-	Settings._set_events("cube", [Settings._mouse(MOUSE_BUTTON_RIGHT)])
-	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, tr("RMB"), back])
+	assert_eq(CommandOverlay.hint_lines(cmd)[1], mouse_line)
 	Settings._set_events("cube", original)
 	cmd.using_pad = true
 	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], CommandOverlay.hint_lines(cmd, false)[1])
@@ -1181,6 +1177,53 @@ func test_only_one_finder_can_be_ordered_across_two_bays() -> void:
 	assert_false(fleet.start_order(far, "finder"))
 	assert_false(fleet.release_order(home, "finder"))
 	assert_almost_eq(GameState.get_currency("parts").to_float(), 485.0, 0.001)
+	GameState.flags = old[0]
+	GameState.currencies = old[1]
+	GameState.stats = old[2]
+	GameState.orbit = old[3]
+	PlanetCfg.current = old[4]
+	await get_tree().process_frame  # Flush the queued rollout receipt before GUT counts orphans.
+
+
+## Two Bays sold the same robot at the first one's price while both were being put together.
+func test_a_robot_on_order_at_one_bay_raises_the_price_at_the_next() -> void:
+	var old := [GameState.flags, GameState.currencies, GameState.stats, GameState.orbit, PlanetCfg.current]
+	PlanetCfg.current = "verdance"
+	GameState.orbit = {"bot_bays": {"1": true}}
+	GameState.flags = {"bench_tier": 2, "research": {"done": ["salvage_logic"]}}
+	GameState.stats = {}
+	GameState.currencies = {"cubes": BigNum.from_float(5000), "parts": BigNum.from_float(500)}
+	var yard := RolloutYard.new()
+	add_child_autofree(yard)
+	var fleet := SphereFleet.new()
+	yard.fleet = fleet
+	fleet.world = yard
+	fleet.crew = _world().crew
+	yard.add_child(fleet)
+	var home := BotBay.new()
+	var far := BotBay.new()
+	yard.add_child(home)
+	yard.add_child(far)
+	home.setup(yard)
+	far.setup(yard, "1")
+	home.global_position = fleet.crew.focus.global_position
+	var first := fleet.build_cost("scoopie").to_float()
+	var first_parts := fleet.build_parts("scoopie").to_float()
+	var second := fleet.build_cost("scoopie", 1).to_float()
+	var second_parts := fleet.build_parts("scoopie", 1).to_float()
+	var driver := fleet.build_cost("haulbug").to_float()
+	assert_gt(second, first)
+	assert_true(fleet.start_order(home, "scoopie"), fleet.build_block_reason("scoopie"))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 5000.0 - first, 0.001)
+	assert_eq(fleet.build_cost("scoopie").to_float(), second, "as if the first had rolled out already")
+	assert_eq(fleet.build_cost("haulbug").to_float(), driver, "another kind keeps its price")
+	assert_true(fleet.start_order(far, "scoopie"), fleet.build_block_reason("scoopie"))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 5000.0 - first - second, 0.001)
+	assert_almost_eq(GameState.get_currency("parts").to_float(), 500.0 - first_parts - second_parts, 0.001)
+	var third := fleet.build_cost("scoopie").to_float()
+	fleet.advance_orders(60.0)
+	assert_true(fleet.release_order(home, "scoopie"))
+	assert_eq(fleet.build_cost("scoopie").to_float(), third, "the release does not change it")
 	GameState.flags = old[0]
 	GameState.currencies = old[1]
 	GameState.stats = old[2]

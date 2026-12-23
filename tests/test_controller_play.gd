@@ -43,7 +43,7 @@ func test_the_dpad_walks_the_locker_builder_footer() -> void:
 	await wait_process_frames(3)
 	var first: Button = null
 	for n: Node in lumi.find_children("*", "Button", true, false):
-		if (n as Button).text.begins_with(tr("Randomize")):
+		if (n as Button).text.begins_with(tr("Randomise")):
 			first = n
 	assert_not_null(first)
 	first.grab_focus()
@@ -58,3 +58,83 @@ func test_the_dpad_walks_the_locker_builder_footer() -> void:
 func test_the_ark_bridge_hint_follows_the_device() -> void:
 	var src: String = FileAccess.get_file_as_string("res://ui/ark_bridge.gd")
 	assert_false("Enter / A" in src, "no typed key names: glyphs only")
+
+
+## A drag of the photo with the mouse lets the focus go; the D-pad then found nothing to move from.
+func test_photo_mode_takes_the_dpad_again_after_the_mouse() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 40
+	add_child_autofree(layer)
+	var pm := PhotoMode.new()
+	add_child_autofree(pm)
+	var pp := PhotoPanel.new()
+	pp.owner_mode = pm
+	layer.add_child(pp)
+	await get_tree().process_frame
+	pp.toggle(pp.section("Test"), "Thirds", "thirds")
+	pm._panel = pp
+	pm.is_open = true
+	await get_tree().process_frame
+	assert_null(get_viewport().gui_get_focus_owner())
+	for down: bool in [true, false]:
+		var e := InputEventJoypadButton.new()
+		e.button_index = JOY_BUTTON_DPAD_DOWN
+		e.pressed = down
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await get_tree().process_frame
+	var f := get_viewport().gui_get_focus_owner()
+	assert_true(f != null and pp.is_ancestor_of(f), "the D-pad is back on the panel (%s)" % str(f))
+	pm.is_open = false
+	pm._panel = null
+
+
+## A screen that takes a press in _input() (the workbench's tabs, Juno's, a film) kept it from the
+## watch on the device: the prompts went on naming keys.
+func test_a_press_a_screen_takes_still_switches_the_prompts() -> void:
+	var was := Settings.last_input_pad
+	add_child_autofree(Taker.new())
+	Settings.last_input_pad = false
+	for ev: InputEvent in [InputEventJoypadButton.new(), InputEventKey.new()]:
+		if ev is InputEventKey:
+			(ev as InputEventKey).physical_keycode = KEY_F13
+		ev.pressed = true
+		Input.parse_input_event(ev)
+		Input.flush_buffered_events()
+		await get_tree().process_frame
+		assert_eq(Settings.last_input_pad, ev is InputEventJoypadButton, ev.as_text())
+		ev = ev.duplicate()
+		ev.pressed = false
+		Input.parse_input_event(ev)
+		Input.flush_buffered_events()
+	Settings.last_input_pad = was
+	Settings.input_device_changed.emit(was)
+
+
+class Taker extends Node:
+	func _input(_e: InputEvent) -> void:
+		get_viewport().set_input_as_handled()
+
+
+## The music player's hints named Esc and the keys [ and ] to a player who holds a controller.
+func test_the_music_players_tips_follow_the_device() -> void:
+	var was := Settings.last_input_pad
+	var tp := TunesPicker.new()
+	add_child_autofree(tp)
+	await get_tree().process_frame
+	tp._remote.sync(autofree(FakeDeck.new()), true)
+	for pad: bool in [false, true]:
+		Settings.last_input_pad = pad
+		Settings.input_device_changed.emit(pad)
+		assert_eq("Esc" in tp._hint.tooltip_text, not pad, tp._hint.tooltip_text)
+		assert_eq("]" in tp._remote.buttons[2].tooltip_text, not pad, tp._remote.buttons[2].tooltip_text)
+	Settings.last_input_pad = was
+	Settings.input_device_changed.emit(was)
+
+
+class FakeDeck extends Node:
+	var listening_paused: bool = false
+	func scratch_busy() -> bool:
+		return false
+	func current() -> String:
+		return ""

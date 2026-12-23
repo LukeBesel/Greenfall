@@ -6,9 +6,16 @@ extends RefCounted
 ## hides in. Right, the chosen one: larger, its name, where it was found and its note. When a
 ## planet's set is complete its letter can be read again here.
 
-const CARD := Vector2(196, 176)
+const CARD := Vector2(192, 180)
 const BIG := Vector2(300, 230)
-const LABEL_COL := Color(0.62, 0.64, 0.64)
+const LABEL_COL := UITheme.MUTED
+## The small pictures of the Codex, drawn once from the models (tools/treasure_pictures.gd).
+const PICTURES: Array[String] = ["tin_rocket", "seed_tin", "work_whistle", "hand_radio", "ride_token", "harmonica",
+	"lunch_tin", "shift_tally", "dust_goggles", "keeper_log", "oil_can", "headset",
+	"thermos", "mitten", "pocket_thermometer", "approved_stamp", "adding_roll", "name_plate"]
+const PICTURE_PX: int = 192
+const PICTURE_COLS: int = 6
+const PICTURE_SHEET: String = "res://ui/treasure_pictures.png"
 
 static var selected: String = ""
 static var shown: String = ""  # the planet on the shelf ("": where Lumi is)
@@ -18,8 +25,40 @@ static func _t(s: String) -> String:
 	return TranslationServer.translate(s)
 
 
+## A treasure's picture; a plain shape in one dim colour while it is missing.
+static func picture(kind: String, have: bool, px: float) -> Control:
+	var i: int = PICTURES.find(kind)
+	if i < 0 or not ResourceLoader.exists(PICTURE_SHEET):
+		return CollectIcon.new("box", have, UITheme.ICE, px)
+	var at := AtlasTexture.new()
+	at.atlas = load(PICTURE_SHEET)
+	at.region = Rect2(Vector2(i % PICTURE_COLS, floori(float(i) / PICTURE_COLS)) * PICTURE_PX, Vector2.ONE * PICTURE_PX).grow(-16.0)
+	var view := TextureRect.new()
+	view.texture = at
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	view.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	view.custom_minimum_size = Vector2(px, px)
+	view.size = Vector2(px, px)
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not have:
+		if _shape == null:
+			var code := Shader.new()
+			code.code = "shader_type canvas_item;\nuniform vec4 ink : source_color;\nvoid fragment() { COLOR = vec4(ink.rgb, ink.a * texture(TEXTURE, UV).a); }"
+			_shape = ShaderMaterial.new()
+			_shape.shader = code
+			_shape.set_shader_parameter("ink", Color(0.27, 0.36, 0.42, 0.95))
+		view.material = _shape
+	return view
+
+
+static var _shape: ShaderMaterial
+
+
 static func build(panel: Node, body: Control, set_first: Callable, rebuild: Callable) -> void:
 	var here: String = _shown_planet()
+	var view: Vector2 = body.get_viewport_rect().size
+	var roomy: bool = view.x >= ExtrasPanel.PANEL.x
 	var tabs: Array[String] = shelf_planets(here)
 	var pid: String = shown if shown in tabs else here
 	var items: Array = Treasures.list(pid)
@@ -33,24 +72,24 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 			selected = str(items[0]["id"])
 	# Left: the shelf.
 	var left := PanelContainer.new()
-	left.add_theme_stylebox_override("panel", UITheme.box(UITheme.CARD_BG, Color(1, 1, 1, 0.06), 1, 8, 16))
+	left.add_theme_stylebox_override("panel", _glass(16))
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(left)
 	var lv := VBoxContainer.new()
 	lv.add_theme_constant_override("separation", 12)
-	left.add_child(lv)
+	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.add_child(_scrolled(lv))
 	if tabs.size() > 1:  # a row of worlds once Lumi has finds on more than one
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 6)
+		var row := HFlowContainer.new()
+		row.add_theme_constant_override("h_separation", 8)
+		row.add_theme_constant_override("v_separation", 8)
 		lv.add_child(row)
 		for t_pid: String in tabs:
 			var pb := Button.new()
 			pb.text = "%s  %d/%d" % [Tunes.planet_name(t_pid), Treasures.found_on(t_pid) + Treasures.others_tally(t_pid).x, Treasures.all(t_pid).size()]
 			pb.custom_minimum_size = Vector2(0, 30)
 			pb.add_theme_font_size_override("font_size", 13)
-			var on: bool = t_pid == pid
-			pb.add_theme_stylebox_override("normal", UITheme.box(Color(0.2, 0.15, 0.07, 0.9) if on else UITheme.TEAL, UITheme.GOLD if on else Color(1, 1, 1, 0.08), 1, 5, 8))
-			pb.add_theme_color_override("font_color", UITheme.GOLD if on else UITheme.CREAM)
+			Inst.tab(pb, t_pid == pid)
 			pb.pressed.connect(func() -> void:
 				Audio.play("click", 1.0, -8.0)
 				shown = t_pid
@@ -63,58 +102,48 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 	var t: Label = UITheme.label((_t("%s's things") % owner_.get_slice(" ", 0)).to_upper() if owner_ != "" else _t("TREASURES"), 13, LABEL_COL)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(t)
-	head.add_child(UITheme.label(_t("%d of %d found") % [Treasures.found_on(pid), Treasures.total_on(pid)], 13, UITheme.GOLD if Treasures.set_done(pid) else LABEL_COL))
-	var into: VBoxContainer = lv
-	if not others.is_empty():  # one to every later base: more than fits
-		var scroll := ScrollContainer.new()
-		scroll.follow_focus = true
-		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		lv.add_child(scroll)
-		into = VBoxContainer.new()
-		into.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		into.add_theme_constant_override("separation", 12)
-		scroll.add_child(into)
-	_grid(into, pid, items, set_first, rebuild)
+	head.add_child(UITheme.label(_t("%d of %d found") % [Treasures.found_on(pid), Treasures.total_on(pid)], 13, UITheme.GREEN if Treasures.set_done(pid) else LABEL_COL))
+	_grid(lv, pid, items, 3 if roomy else 2, set_first, rebuild)
 	if not others.is_empty():
 		var tally: Vector2i = Treasures.others_tally(pid)
 		var row2 := HBoxContainer.new()
-		into.add_child(row2)
+		lv.add_child(row2)
 		var t2: Label = UITheme.label(_t("Left behind by others").to_upper(), 13, LABEL_COL)
 		t2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row2.add_child(t2)
-		row2.add_child(UITheme.label(_t("%d of %d found") % [tally.x, tally.y], 13, UITheme.GOLD if tally.x >= tally.y else LABEL_COL))
-		_grid(into, pid, others, set_first, rebuild)
-	var by_crew: Array = Treasures.crew(pid)
-	if Treasures.crew_tally(pid).x > 0:  # the row opens with the crew's first find
-		var turned_up: Vector2i = Treasures.crew_tally(pid)
+		row2.add_child(UITheme.label(_t("%d of %d found") % [tally.x, tally.y], 13, UITheme.GREEN if tally.x >= tally.y else LABEL_COL))
+		_grid(lv, pid, others, 3 if roomy else 2, set_first, rebuild)
+	var turned_up: Vector2i = Treasures.crew_tally(pid)
+	if turned_up.x > 0:  # the row opens with the crew's first find
 		var row3 := HBoxContainer.new()
-		into.add_child(row3)
+		lv.add_child(row3)
 		var t3: Label = UITheme.label(_t("Turned up by the crew").to_upper(), 13, LABEL_COL)
 		t3.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row3.add_child(t3)
-		row3.add_child(UITheme.label(_t("%d of %d found") % [turned_up.x, turned_up.y], 13, UITheme.GOLD if turned_up.x >= turned_up.y else LABEL_COL))
-		_grid(into, pid, by_crew, set_first, rebuild)
+		row3.add_child(UITheme.label(_t("%d of %d found") % [turned_up.x, turned_up.y], 13, UITheme.GREEN if turned_up.x >= turned_up.y else LABEL_COL))
+		_grid(lv, pid, Treasures.crew(pid), 3 if roomy else 2, set_first, rebuild)
 	# Right: the chosen treasure.
 	var right := PanelContainer.new()
-	right.add_theme_stylebox_override("panel", UITheme.box(Color(0.07, 0.075, 0.08, 0.96), Color(1, 1, 1, 0.06), 1, 8, 16))
-	right.custom_minimum_size = Vector2(340, 0)
+	right.add_theme_stylebox_override("panel", _glass(16))
+	right.custom_minimum_size = Vector2(332 if roomy else 272, 0)
 	body.add_child(right)
 	var rv := VBoxContainer.new()
 	rv.add_theme_constant_override("separation", 10)
-	right.add_child(rv)
+	rv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rv.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right.add_child(_scrolled(rv))
 	var d0: Dictionary = Treasures.def(selected)
 	if d0.is_empty():
 		rv.add_child(_wrap(_t("Nothing to show yet."), 14, UITheme.MUTED))
 		return
 	var have: bool = Treasures.is_found(selected)
-	rv.add_child(_turntable(str(d0.get("kind", "")), BIG, have, 0.22))
+	rv.add_child(_turntable(str(d0.get("kind", "")), BIG if roomy and view.y >= ExtrasPanel.PANEL.y else Vector2(240, 130), have, 0.22))
 	rv.add_child(UITheme.label(_t(str(d0.get("name", ""))) if have else _t("Not found yet"), 20, UITheme.CREAM if have else UITheme.MUTED))
 	var base: String = base_label(pid, int(d0.get("site", 0)), selected)
 	if have:
 		if d0.has("owner"):
 			rv.add_child(UITheme.label(_t(str(d0["owner"])), 13, UITheme.CREAM))
-		rv.add_child(UITheme.label(_t("Found in %s") % base, 12, LABEL_COL))
+		rv.add_child(UITheme.label(_t("Found in %s") % base, 13, LABEL_COL))
 		var note := PanelContainer.new()
 		note.add_theme_stylebox_override("panel", UITheme.box(Color(0.93, 0.9, 0.82, 0.92), Color(0, 0, 0, 0), 0, 2, 12))
 		rv.add_child(note)
@@ -125,13 +154,13 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 		nl.add_theme_constant_override("line_spacing", 3)
 		note.add_child(nl)
 	else:
-		rv.add_child(_wrap(_t(str(d0.get("hint", ""))), 14, UITheme.MUTED))
+		rv.add_child(_wrap(_t(str(d0.get("hint", ""))), 15, UITheme.MUTED))
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	rv.add_child(spacer)
 	if Treasures.set_done(pid):
 		var s: Dictionary = Treasures.planet_cfg(pid).get("set", {})
-		rv.add_child(_wrap(_t(str(s.get("done", ""))), 13, UITheme.GOLD))
+		rv.add_child(_wrap(_t(str(s.get("done", ""))), 15, UITheme.GREEN))
 		var rb := Button.new()
 		rb.text = _t("Read the letter")
 		rb.custom_minimum_size = Vector2(0, 40)
@@ -144,11 +173,12 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 		rv.add_child(rb)
 
 
-static func _grid(into: Control, pid: String, items: Array, set_first: Callable, rebuild: Callable) -> void:
+static func _grid(into: Control, pid: String, items: Array, cols: int, set_first: Callable, rebuild: Callable) -> void:
 	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
+	grid.columns = cols  # (the panel builds again when the window changes)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
 	into.add_child(grid)
 	for d: Dictionary in items:
 		var b: Button = _card(pid, d, rebuild)
@@ -188,19 +218,30 @@ static func base_label(pid: String, site: int, id: String = "") -> String:
 	return n if n != "" else _t("%s, base %d") % [Tunes.planet_name(pid), site + 1]
 
 
+static func _scrolled(c: Control) -> ScrollContainer:
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.follow_focus = true
+	sc.add_child(c)
+	return sc
+
+
+static func _glass(pad: int) -> StyleBoxFlat:
+	var sb: StyleBoxFlat = UITheme.row_box()
+	sb.set_content_margin_all(pad)
+	return sb
+
+
 static func _card(pid: String, d: Dictionary, rebuild: Callable) -> Button:
 	var id: String = str(d["id"])
 	var have: bool = Treasures.is_found(id)
 	var on: bool = id == selected
 	var b := Button.new()
 	b.custom_minimum_size = CARD
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.focus_mode = Control.FOCUS_ALL
-	var bg: Color = Color(0.11, 0.115, 0.12, 0.95) if have else Color(0.075, 0.08, 0.085, 0.95)
-	var edge: Color = UITheme.GOLD if on else Color(1, 1, 1, 0.07)
-	b.add_theme_stylebox_override("normal", UITheme.box(bg, edge, 1, 6, 8))
-	b.add_theme_stylebox_override("hover", UITheme.box(bg.lightened(0.06), UITheme.GOLD if on else Color(1, 1, 1, 0.2), 1, 6, 8))
-	b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), UITheme.GOLD, 1, 6, 8))
-	b.add_theme_stylebox_override("pressed", UITheme.box(bg, UITheme.GOLD, 1, 6, 8))
+	b.set_meta("got", have)
+	CodexScreen.dress(b, on)
 	var vb := VBoxContainer.new()
 	vb.set_anchors_preset(Control.PRESET_FULL_RECT)
 	vb.offset_left = 8
@@ -210,14 +251,14 @@ static func _card(pid: String, d: Dictionary, rebuild: Callable) -> Button:
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_theme_constant_override("separation", 2)
 	b.add_child(vb)
-	var view: Control = _view(d, Vector2(CARD.x - 16, 118), have, on)
+	var view: Control = _view(d, Vector2(CARD.x - 16, 96), have)
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(view)
-	var name_l: Label = UITheme.label(_t(str(d.get("name", ""))) if have else "?", 14, UITheme.CREAM if have else UITheme.MUTED)
+	var name_l: Label = UITheme.label(_t(str(d.get("name", ""))) if have else _t("Not found yet"), 15, UITheme.CREAM if have else UITheme.MUTED)
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(name_l)
-	var where: Label = UITheme.label(base_label(pid, int(d.get("site", 0)), id), 11, LABEL_COL)
+	var where: Label = UITheme.label(base_label(pid, int(d.get("site", 0)), id), 13, LABEL_COL)
 	where.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	where.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(where)
@@ -231,18 +272,16 @@ static func _card(pid: String, d: Dictionary, rebuild: Callable) -> Button:
 	return b
 
 
-## What a card shows. The set stands there as models; the many things of others are photographs,
-## and a plain card while they are missing.
-static func _view(d: Dictionary, size: Vector2, have: bool, on: bool) -> Control:
+## What a card shows: the find's photograph, or its dark shape while it is missing.
+static func _view(d: Dictionary, size: Vector2, have: bool) -> Control:
 	var key: String = "treasure:" + str(d["id"])
-	if not d.has("owner") or not CodexArt.has(key):
-		return _turntable(str(d.get("kind", "")), size, have, 0.16 if on else 0.0)
+	if not have or not CodexArt.has(key):
+		return picture(str(d.get("kind", "")), have, size.y)
 	var pic := TextureRect.new()
+	pic.texture = CodexArt.picture(key)
 	pic.custom_minimum_size = size
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	if have:
-		pic.texture = CodexArt.picture(key)
 	return pic
 
 
@@ -289,7 +328,7 @@ static func _turntable(kind: String, size: Vector2, have: bool, spin: float) -> 
 	if not have:
 		var dark := StandardMaterial3D.new()
 		dark.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		dark.albedo_color = Color(0.17, 0.18, 0.19)
+		dark.albedo_color = Color(0.2, 0.28, 0.33)
 		for c: Node in m.find_children("*", "MeshInstance3D", true, false):
 			(c as MeshInstance3D).material_override = dark
 	var cam := Camera3D.new()
