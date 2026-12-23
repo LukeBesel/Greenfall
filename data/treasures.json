@@ -94,7 +94,7 @@
       "treasures": [
         {
           "id": "lunch_tin",
-          "max_m": 100.0,
+          "max_m": 80.0,
           "site": 0,
           "kind": "lunch_tin",
           "reveal": "clean",
