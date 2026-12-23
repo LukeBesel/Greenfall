@@ -525,7 +525,7 @@ msgstr "E   望遠鏡：星系を見わたす"
 msgid "Requires base level %d."
 msgstr "基地レベル %d が必要。"
 
-#: core/currencies.gd:340 robots/fabricator/bot_fabricator.gd:1142
+#: core/currencies.gd:345 robots/fabricator/bot_fabricator.gd:1142
 msgid "You still need %s."
 msgstr "あと%sが必要だよ。"
 
@@ -827,7 +827,7 @@ msgstr "最後の炉が消えた。Anvilはまた息ができる。"
 msgid "Load 42"
 msgstr "積み荷42"
 
-#: planet/planets/ochre/ochre_lamp_line.gd:279
+#: planet/planets/ochre/ochre_lamp_line.gd:283
 msgid "Road lit: %s to %s"
 msgstr "道に明かりがついた：%s〜%s"
 
@@ -838,6 +838,42 @@ msgstr "%s   すべての道を照らす"
 #: planet/planets/ochre/ochre_lamp_switch.gd:79
 msgid "Sam's lamp line is whole."
 msgstr "サムのランプの道が、ひとつにつながった。"
+
+#: planet/planets/ochre/ochre_last_haul.gd:331
+msgid "A crate fell off the truck."
+msgstr "トラックから箱がひとつ落ちた。"
+
+#: planet/planets/ochre/ochre_last_haul.gd:365
+msgid "%s   answer OH-7"
+msgstr "%s   OH-7に応答する"
+
+#: planet/planets/ochre/ochre_last_haul.gd:376
+msgid "%s   load the crate"
+msgstr "%s   箱を積む"
+
+#: planet/planets/ochre/ochre_last_haul.gd:376
+msgid "%s   load the plant"
+msgstr "%s   苗を積む"
+
+#: planet/planets/ochre/ochre_last_haul.gd:427
+msgid "%s   roll the stone aside"
+msgstr "%s   石を転がしてどかす"
+
+#: planet/planets/ochre/ochre_last_haul.gd:427
+msgid "%s   open the gate"
+msgstr "%s   門を開ける"
+
+#: planet/planets/ochre/ochre_last_haul.gd:459
+msgid "%s   put the crate back"
+msgstr "%s   箱を積み直す"
+
+#: planet/planets/ochre/ochre_last_haul.gd:524
+msgid "%s   plant it here"
+msgstr "%s   ここに植える"
+
+#: planet/planets/ochre/ochre_last_haul.gd:591
+msgid "Load 42: delivered."
+msgstr "積み荷42、配達完了。"
 
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."
@@ -4253,27 +4289,27 @@ msgstr "フレームレート確認の結果、下げました"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "なめらかに動くようグラフィックを%sに設定しました。設定で変更できます。"
 
-#: systems/remote_progress.gd:677
+#: systems/remote_progress.gd:694
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "わたしたちが留守の間も、ロボットたちは%sで働き続けていたよ。%s。"
 
-#: systems/remote_progress.gd:679
+#: systems/remote_progress.gd:696
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "わたしたちの留守に、ロボットたちが%s%%ぶん、%sをきれいにしたよ。%s。"
 
-#: systems/remote_progress.gd:702 systems/remote_progress.gd:708
+#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
 msgid "No world in view."
 msgstr "視界に世界がない。"
 
-#: systems/remote_progress.gd:704
+#: systems/remote_progress.gd:721
 msgid "A care package is already on its way."
 msgstr "支援物資はもう向かっている。"
 
-#: systems/remote_progress.gd:710
+#: systems/remote_progress.gd:727
 msgid "A care package won’t help this crew clean any faster."
 msgstr "このクルーに支援物資を送っても、清掃はこれ以上速くならない。"
 
-#: systems/remote_progress.gd:712
+#: systems/remote_progress.gd:729
 msgid "Needs %s."
 msgstr "%s が必要。"
 
@@ -19813,6 +19849,30 @@ msgstr "Ochreには太陽が二つ。庭には十分な光だね。この発着�
 msgid "That call for help is from Tidewell. You heard it before I did."
 msgstr "救難信号はTidewellから。きみのほうが先に聞きつけたね。"
 
+#: data/story_arc.json:planets.ochre.lamps
+msgid "Here it comes."
+msgstr "さあ、来るよ。"
+
+#: data/story_arc.json:planets.ochre.lamps
+msgid "Every road on Ochre, Sam. You can stop counting now."
+msgstr "Ochreの道、ぜんぶだよ、サム。もう数えなくていいんだ。"
+
+#: data/story_arc.json:planets.ochre.lamps
+msgid "Whoever is out there in the dust, there is a light to walk to."
+msgstr "砂ぼこりの中にいる誰かへ。ここに、目指して歩ける灯りがあるよ。"
+
+#: data/story_arc.json:planets.ochre.load_42
+msgid "New page in his log. Load 42: delivered."
+msgstr "記録に新しいページができたよ。積み荷42、配達完了。"
+
+#: data/story_arc.json:planets.ochre.load_42
+msgid "Signed for by one lizard."
+msgstr "受け取りのサインは、トカゲ1匹。"
+
+#: data/story_arc.json:planets.ochre.load_42
+msgid "No more orders, OH-7. You can rest now. We'll leave the lights on."
+msgstr "もう注文はないよ、OH-7。ゆっくり休んで。灯りはつけておくからね。"
+
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
 msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
 msgstr "バケットホイールを片づけて起こそう。鉱さいを砂にひいて、Sifterが掃除できるようにしてくれる。"
@@ -23354,6 +23414,18 @@ msgstr "半分に明かりがついた。残りの半分は、ぐるっと遠回
 msgid "Every road on Ochre is lit. Nobody gets lost here again."
 msgstr "Ochreのすべての道に明かりがついた。もう誰もここで迷わない。"
 
+#: data/planets/ochre/chapters.json:chapters[last_order].title
+msgid "The last order"
+msgstr "最後の注文"
+
+#: data/planets/ochre/chapters.json:chapters[last_order].line
+msgid "Somebody saw the lights, Lumi. He is calling from the truck stop."
+msgstr "誰かが灯りを見つけたよ、Lumi。トラック休憩所から呼んでる。"
+
+#: data/planets/ochre/chapters.json:chapters[last_order].done
+msgid "Load 42 is delivered. OH-7 has a garden, and no more orders."
+msgstr "積み荷42は届いた。OH-7には庭ができて、もう注文は残っていない。"
+
 #: data/planets/ochre/chapters.json:chapters[whole_pit].title
 msgid "The whole pit"
 msgstr "採掘場のすべて"
@@ -23837,6 +23909,134 @@ msgstr "資材置き場の信号塔でEを押そう。"
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
 msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
 msgstr "今ので最後のランプだ。スイッチは資材置き場の塔にあるよ。さあ、帰ろう。"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].text
+msgid "Answer the call from OH-7"
+msgstr "OH-7の呼びかけに応えよう"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].short
+msgid "Answer OH-7"
+msgstr "OH-7に応答"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
+msgid "At Truck Stop OH-7, press E in front of the old truck."
+msgstr "トラック休憩所OH-7で、古いトラックの前に立ってEを押そう。"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
+msgid "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot."
+msgstr "Lumi、OH-7が灯りを見つけたよ。何年もたった今、あの古いトラックが資材置き場を呼んでる。"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].text
+msgid "Load six crates of Glass"
+msgstr "ガラスを6箱積もう"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].short
+msgid "Load the Glass"
+msgstr "ガラスを積む"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
+msgid "At Slag Dunes, press E at each crate beside the little truck."
+msgstr "鉱さいの砂丘で、小さなトラックの横にある箱の前に立って、ひとつずつEを押そう。"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
+msgid "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can."
+msgstr "注文がひとつ残ってる。積み荷42。OH-7はもう走れないけど、弟のOH-3なら走れるよ。"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].text
+msgid "Bring OH-3 to Spring Terraces"
+msgstr "OH-3を泉の段々畑まで連れていこう"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].short
+msgid "To Spring Terraces"
+msgstr "泉の段々畑へ"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].desc
+msgid "Go ahead and clear his road. He waits if you fall far behind."
+msgstr "先に行って道をあけてあげよう。大きく遅れても、待っていてくれるよ。"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].lines
+msgid "Glass bricks, for a wall. The rest is at the spring. Walk ahead, Lumi, and he won't have to stop."
+msgstr "ガラスのれんが。壁に使うんだね。残りは泉にあるよ。先を歩いて、Lumi。そうすれば止まらずにすむから。"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].text
+msgid "Load six young plants"
+msgstr "苗を6つ積もう"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].short
+msgid "Load the plants"
+msgstr "苗を積む"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].desc
+msgid "At Spring Terraces, press E at each pot beside the truck."
+msgstr "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつEを押そう。"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].lines
+msgid "So that is load 42. A garden! The truck stop's cook ordered it, for the shade."
+msgstr "積み荷42って、これだったんだ。庭だよ！休憩所の料理人が、日陰がほしくて注文したんだね。"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].text
+msgid "Bring OH-3 to Sun-Glass Flats"
+msgstr "OH-3を太陽ガラスの平原まで連れていこう"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].short
+msgid "To Sun-Glass Flats"
+msgstr "太陽ガラスの平原へ"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].desc
+msgid "Roll the stones aside and open the gates."
+msgstr "石を転がしてどかし、門を開けよう。"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].lines
+msgid "Gently now, OH-3. The palms have never been on a truck before."
+msgstr "そっとね、OH-3。ヤシの木はトラックに乗るのが初めてなんだ。"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].text
+msgid "Bring OH-3 to Mirror Field"
+msgstr "OH-3を鏡の原まで連れていこう"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].short
+msgid "To Mirror Field"
+msgstr "鏡の原へ"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].desc
+msgid "The long way round. Go ahead and clear his road."
+msgstr "ぐるりと遠回りの道。先に行って道をあけてあげよう。"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].lines
+msgid "OH-7 keeps asking where his load is. I told him: under the lights, and on its way."
+msgstr "OH-7が、積み荷はどこだって何度も聞いてくるんだ。灯りの下を、そっちへ向かってるよって伝えておいた。"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].text
+msgid "Bring OH-3 to OH-7"
+msgstr "OH-3をOH-7のところへ連れていこう"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].short
+msgid "To Truck Stop OH-7"
+msgstr "トラック休憩所OH-7へ"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].desc
+msgid "The last stretch. The truck stop is at the end of the lights."
+msgstr "最後の道のり。灯りの終わりに、トラック休憩所があるよ。"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].lines
+msgid "Last stretch, Lumi. OH-7 has switched on his headlights. One of them still works."
+msgstr "あと少しだよ、Lumi。OH-7がヘッドライトをつけてくれた。片方はまだ光るんだ。"
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].text
+msgid "Plant the garden at OH-7"
+msgstr "OH-7のそばに庭を作ろう"
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].short
+msgid "Plant the garden"
+msgstr "庭を作る"
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].desc
+msgid "Press E at each round bed in front of the old truck."
+msgstr "古いトラックの前にある丸い花壇で、ひとつずつEを押そう。"
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].lines
+msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
+msgstr "ここだよ、バンパーのそば。真ん中はあけておいてね。誰かが住んでるから。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_20].text
 msgid "Clean 20% of Ochre"

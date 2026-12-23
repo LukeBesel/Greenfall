@@ -525,7 +525,7 @@ msgstr "E   Telescópio: observar o sistema"
 msgid "Requires base level %d."
 msgstr "Requer base nível %d."
 
-#: core/currencies.gd:340 robots/fabricator/bot_fabricator.gd:1142
+#: core/currencies.gd:345 robots/fabricator/bot_fabricator.gd:1142
 msgid "You still need %s."
 msgstr "Você ainda precisa de %s."
 
@@ -827,7 +827,7 @@ msgstr "O último forno se apagou. Anvil pode respirar de novo."
 msgid "Load 42"
 msgstr "Carga 42"
 
-#: planet/planets/ochre/ochre_lamp_line.gd:279
+#: planet/planets/ochre/ochre_lamp_line.gd:283
 msgid "Road lit: %s to %s"
 msgstr "Estrada iluminada: %s até %s"
 
@@ -838,6 +838,42 @@ msgstr "%s   iluminar todas as estradas"
 #: planet/planets/ochre/ochre_lamp_switch.gd:79
 msgid "Sam's lamp line is whole."
 msgstr "A linha de lâmpadas do Sam está completa."
+
+#: planet/planets/ochre/ochre_last_haul.gd:331
+msgid "A crate fell off the truck."
+msgstr "Uma caixa caiu do caminhão."
+
+#: planet/planets/ochre/ochre_last_haul.gd:365
+msgid "%s   answer OH-7"
+msgstr "%s   responder ao OH-7"
+
+#: planet/planets/ochre/ochre_last_haul.gd:376
+msgid "%s   load the crate"
+msgstr "%s   carregar a caixa"
+
+#: planet/planets/ochre/ochre_last_haul.gd:376
+msgid "%s   load the plant"
+msgstr "%s   carregar a planta"
+
+#: planet/planets/ochre/ochre_last_haul.gd:427
+msgid "%s   roll the stone aside"
+msgstr "%s   rolar a pedra para o lado"
+
+#: planet/planets/ochre/ochre_last_haul.gd:427
+msgid "%s   open the gate"
+msgstr "%s   abrir o portão"
+
+#: planet/planets/ochre/ochre_last_haul.gd:459
+msgid "%s   put the crate back"
+msgstr "%s   pôr a caixa de volta"
+
+#: planet/planets/ochre/ochre_last_haul.gd:524
+msgid "%s   plant it here"
+msgstr "%s   plantar aqui"
+
+#: planet/planets/ochre/ochre_last_haul.gd:591
+msgid "Load 42: delivered."
+msgstr "Carga 42: entregue."
 
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."
@@ -4276,27 +4312,27 @@ msgstr "reduzido após checar a taxa de quadros"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos em %s para manter tudo fluido. Dá para mudar nas Configurações."
 
-#: systems/remote_progress.gd:677
+#: systems/remote_progress.gd:694
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Seus robôs continuaram trabalhando em %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:679
+#: systems/remote_progress.gd:696
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Seus robôs limparam %s%% de %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:702 systems/remote_progress.gd:708
+#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
 msgid "No world in view."
 msgstr "Nenhum mundo à vista."
 
-#: systems/remote_progress.gd:704
+#: systems/remote_progress.gd:721
 msgid "A care package is already on its way."
 msgstr "Um pacote de ajuda já está a caminho."
 
-#: systems/remote_progress.gd:710
+#: systems/remote_progress.gd:727
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Um pacote de ajuda não vai acelerar a limpeza desta equipe."
 
-#: systems/remote_progress.gd:712
+#: systems/remote_progress.gd:729
 msgid "Needs %s."
 msgstr "Precisa de %s."
 
@@ -19842,6 +19878,30 @@ msgstr "Dois sóis em Ochre. Luz de sobra para um jardim. Daqui você pode volta
 msgid "That call for help is from Tidewell. You heard it before I did."
 msgstr "Esse pedido de ajuda vem de Tidewell. Você ouviu antes de mim."
 
+#: data/story_arc.json:planets.ochre.lamps
+msgid "Here it comes."
+msgstr "Lá vem."
+
+#: data/story_arc.json:planets.ochre.lamps
+msgid "Every road on Ochre, Sam. You can stop counting now."
+msgstr "Todas as estradas de Ochre, Sam. Já pode parar de contar."
+
+#: data/story_arc.json:planets.ochre.lamps
+msgid "Whoever is out there in the dust, there is a light to walk to."
+msgstr "Para quem estiver lá fora, na poeira: há uma luz para seguir."
+
+#: data/story_arc.json:planets.ochre.load_42
+msgid "New page in his log. Load 42: delivered."
+msgstr "Página nova no diário dele. Carga 42: entregue."
+
+#: data/story_arc.json:planets.ochre.load_42
+msgid "Signed for by one lizard."
+msgstr "Recebida e assinada por um lagarto."
+
+#: data/story_arc.json:planets.ochre.load_42
+msgid "No more orders, OH-7. You can rest now. We'll leave the lights on."
+msgstr "Não há mais encomendas, OH-7. Agora você pode descansar. Vamos deixar as luzes acesas."
+
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
 msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
 msgstr "Limpe a Roda de caçambas e desperte-a. Ela mói a escória até virar areia que um Sifter consegue limpar."
@@ -23383,6 +23443,18 @@ msgstr "Metade da linha está acesa. A outra metade dá a volta mais longa."
 msgid "Every road on Ochre is lit. Nobody gets lost here again."
 msgstr "Todas as estradas de Ochre estão iluminadas. Ninguém mais se perde aqui."
 
+#: data/planets/ochre/chapters.json:chapters[last_order].title
+msgid "The last order"
+msgstr "A última encomenda"
+
+#: data/planets/ochre/chapters.json:chapters[last_order].line
+msgid "Somebody saw the lights, Lumi. He is calling from the truck stop."
+msgstr "Alguém viu as luzes, Lumi. Ele está chamando da parada de caminhões."
+
+#: data/planets/ochre/chapters.json:chapters[last_order].done
+msgid "Load 42 is delivered. OH-7 has a garden, and no more orders."
+msgstr "A carga 42 foi entregue. O OH-7 tem um jardim e nenhuma encomenda pendente."
+
 #: data/planets/ochre/chapters.json:chapters[whole_pit].title
 msgid "The whole pit"
 msgstr "A mina inteira"
@@ -23866,6 +23938,134 @@ msgstr "Na torre de sinal do depósito, aperte E."
 #: data/planets/ochre/route.json:objectives[ochre_switch].lines
 msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
 msgstr "Essa foi a última lâmpada. O interruptor da linha fica na torre do depósito. Vamos para casa."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].text
+msgid "Answer the call from OH-7"
+msgstr "Atenda ao chamado do OH-7"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].short
+msgid "Answer OH-7"
+msgstr "Responda ao OH-7"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].desc
+msgid "At Truck Stop OH-7, press E in front of the old truck."
+msgstr "Na Parada de Caminhões OH-7, aperte E na frente do caminhão velho."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_call].lines
+msgid "Lumi, OH-7 has seen the lights. After all these years, the old truck is calling the depot."
+msgstr "Lumi, o OH-7 viu as luzes. Depois de tantos anos, o velho caminhão está chamando o depósito."
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].text
+msgid "Load six crates of Glass"
+msgstr "Carregue seis caixas de Vidro"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].short
+msgid "Load the Glass"
+msgstr "Carregue o Vidro"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].desc
+msgid "At Slag Dunes, press E at each crate beside the little truck."
+msgstr "Nas Dunas de Escória, aperte E em cada caixa ao lado do caminhãozinho."
+
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
+msgid "One order left: load 42. OH-7 can't roll any more, but his little brother OH-3 can."
+msgstr "Falta uma encomenda: a carga 42. O OH-7 não roda mais, mas o irmãozinho dele, o OH-3, roda."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].text
+msgid "Bring OH-3 to Spring Terraces"
+msgstr "Leve o OH-3 até os Terraços da nascente"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].short
+msgid "To Spring Terraces"
+msgstr "Para os Terraços da nascente"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].desc
+msgid "Go ahead and clear his road. He waits if you fall far behind."
+msgstr "Vá na frente e libere o caminho dele. Ele espera se você ficar muito para trás."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].lines
+msgid "Glass bricks, for a wall. The rest is at the spring. Walk ahead, Lumi, and he won't have to stop."
+msgstr "Tijolos de vidro, para um muro. O resto está na nascente. Vá na frente, Lumi, e ele não vai precisar parar."
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].text
+msgid "Load six young plants"
+msgstr "Carregue seis mudas"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].short
+msgid "Load the plants"
+msgstr "Carregue as mudas"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].desc
+msgid "At Spring Terraces, press E at each pot beside the truck."
+msgstr "Nos Terraços da nascente, aperte E em cada vaso ao lado do caminhão."
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].lines
+msgid "So that is load 42. A garden! The truck stop's cook ordered it, for the shade."
+msgstr "Então é isso a carga 42. Um jardim! Quem cozinhava na parada de caminhões encomendou, para ter sombra."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].text
+msgid "Bring OH-3 to Sun-Glass Flats"
+msgstr "Leve o OH-3 até a Planície de Vidro Solar"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].short
+msgid "To Sun-Glass Flats"
+msgstr "Para a Planície de Vidro Solar"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].desc
+msgid "Roll the stones aside and open the gates."
+msgstr "Role as pedras para o lado e abra os portões."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].lines
+msgid "Gently now, OH-3. The palms have never been on a truck before."
+msgstr "Devagar, OH-3. As palmeiras nunca andaram de caminhão."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].text
+msgid "Bring OH-3 to Mirror Field"
+msgstr "Leve o OH-3 até o Campo de Espelhos"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].short
+msgid "To Mirror Field"
+msgstr "Para o Campo de Espelhos"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].desc
+msgid "The long way round. Go ahead and clear his road."
+msgstr "O caminho mais longo. Vá na frente e libere a estrada dele."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].lines
+msgid "OH-7 keeps asking where his load is. I told him: under the lights, and on its way."
+msgstr "O OH-7 não para de perguntar onde está a carga dele. Eu disse: embaixo das luzes, e a caminho."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].text
+msgid "Bring OH-3 to OH-7"
+msgstr "Leve o OH-3 até o OH-7"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].short
+msgid "To Truck Stop OH-7"
+msgstr "Para a Parada de Caminhões OH-7"
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].desc
+msgid "The last stretch. The truck stop is at the end of the lights."
+msgstr "O último trecho. A parada de caminhões fica no fim das luzes."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].lines
+msgid "Last stretch, Lumi. OH-7 has switched on his headlights. One of them still works."
+msgstr "Último trecho, Lumi. O OH-7 acendeu os faróis. Um deles ainda funciona."
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].text
+msgid "Plant the garden at OH-7"
+msgstr "Plante o jardim ao lado do OH-7"
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].short
+msgid "Plant the garden"
+msgstr "Plante o jardim"
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].desc
+msgid "Press E at each round bed in front of the old truck."
+msgstr "Aperte E em cada canteiro redondo na frente do caminhão velho."
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].lines
+msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
+msgstr "Bem aqui, perto do para-choque dele. Deixe o meio livre. Alguém mora ali."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_20].text
 msgid "Clean 20% of Ochre"
