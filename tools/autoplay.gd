@@ -2112,11 +2112,26 @@ func _job_fly(os_: OrbitSites, to: int) -> bool:
 ## only know the home base's ground: they walked the bot off to the far side of the planet.
 func _far_work(p: Patch, os_: OrbitSites) -> bool:
 	_far_focus(p, os_)
-	if _focus_hex >= 0 and world.field.hex_center(_focus_hex).distance_to(p.global_position) > 12.0:
-		_set_task("far_walk")
-		_go(p, world.field.hex_center(_focus_hex), 3.0)
+	if _focus_hex < 0:
+		return false
+	var off: float = world.field.hex_center(_focus_hex).distance_to(p.global_position)
+	if off <= 12.0:
+		_far_walk_hex = -1
+		return false
+	# No nearer for a minute (a quarry wall in between): another cell, as in the "clean" step.
+	if _focus_hex != _far_walk_hex or off < _far_walk_left - 2.0:
+		_far_walk_hex = _focus_hex
+		_far_walk_left = off
+		_far_walk_t = _now()
+	elif _now() - _far_walk_t > 60.0:
+		print("[arc] %.1f min  another cell: %d stays %.0f m away" % [_now() / 60.0, _focus_hex, off])
+		_far_given_up[_focus_hex] = true
+		_focus_hex = -1
+		_far_walk_hex = -1
 		return true
-	return false
+	_set_task("far_walk")
+	_go(p, world.field.hex_center(_focus_hex), 3.0)
+	return true
 
 
 ## [v6pace] Aim the cleaning at the nearest dirty cell the station counts (its region, not water,
@@ -2152,6 +2167,9 @@ var _far_given_up: Dictionary = {}
 var _far_prog_hex: int = -1
 var _far_prog_rf: float = 0.0
 var _far_prog_t: float = 0.0
+var _far_walk_hex: int = -1  # the cell _far_work walks to, the least metres left to it and when that was
+var _far_walk_left: float = 0.0
+var _far_walk_t: float = 0.0
 
 
 const BASE_CREW: Array[String] = ["scoopie", "haulbug", "scoopie", "scoopie"]

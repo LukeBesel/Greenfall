@@ -14,6 +14,10 @@ const SITES: Array[String] = ["hub_base", "toppled_excavator", "pit_fragment", "
 
 # Radial paths in fortieths of a turn. The western path skirts the dome.
 const TERRACE_PATHS := [5, 12, 25, 35]
+## A base's sand lies this far above the globe's level ground, under everything laid on it.
+const GROUND_LIFT_M: float = 0.012
+const RUBBLE: String = "ochre_rubble"  # the big heaps of broken rock in _scatter
+const SANDSTONE: Array[Color] = [Color(0.84, 0.7, 0.54), Color(0.78, 0.62, 0.47), Color(0.88, 0.76, 0.61), Color(0.76, 0.58, 0.44)]
 
 
 static func _path_angle(a: float) -> float:
@@ -187,6 +191,15 @@ static func mat(key: String) -> Material:
 			m = Mats.glass(Color(0.1, 0.1, 0.1, 0.35), 0.6)
 		"concrete":
 			m = AssetLib.pbr_material("concrete_wall_008", 0.25, Color(0.85, 0.78, 0.68), true)
+		"sandstone":  # the quarry rock, cut fresh: the raw texture is far darker than the blocks
+			var ss: StandardMaterial3D = OchreHubs.rock_mat().duplicate()
+			ss.albedo_color = Color(1.75, 1.6, 1.45)
+			m = ss
+		"stump":
+			var sm: StandardMaterial3D = OchreHubs.rock_mat().duplicate()  # grey-brown dead palm wood
+			sm.albedo_color = Color(1.0, 0.82, 0.64)
+			sm.uv1_scale = Vector3(1.6, 0.25, 1.6)
+			m = sm
 		"slab":
 			m = AssetLib.pbr_material("dirty_concrete", 0.2, Color(0.9, 0.8, 0.7), true)
 		"terra":
@@ -327,8 +340,9 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 			var rr: float = radius * f * (1.0 + 0.08 * nz.get_noise_1d(a * 30.0) * f)
 			var p := Vector3(cos(a) * rr, 0.0, sin(a) * rr)
 			var drift: float = (nz.get_noise_2d(p.x, p.z) * 0.5 + 0.5) * 0.9 * smoothstep(0.45, 0.85, f)
-			var ripple: float = sin((p.x * 0.8 + p.z * 0.6) * 0.9 + nz.get_noise_2d(p.x * 3.0, p.z * 3.0) * 3.0) * 0.06 * smoothstep(0.3, 0.6, f)
-			p.y = bank * (drift + ripple) - 0.6 * smoothstep(0.85, 1.0, f)
+			# The troughs stay above 0: the globe's own ground lies there and would show through them.
+			var ripple: float = (1.0 + sin((p.x * 0.8 + p.z * 0.6) * 0.9 + nz.get_noise_2d(p.x * 3.0, p.z * 3.0) * 3.0)) * 0.05 * smoothstep(0.3, 0.6, f)
+			p.y = GROUND_LIFT_M + bank * (drift + ripple) - 0.6 * smoothstep(0.85, 1.0, f)
 			st.set_color(Color(0.0 if in_mine > 0.5 else 0.3, 1.0, 0.5, in_mine))
 			st.set_uv(Vector2(a * rr, rr))
 			st.add_vertex(p)
@@ -558,7 +572,7 @@ static func _scatter(site: Node3D, radius: float, clear_r: float, stage: int, re
 		var id: String = ids[0] if rng.randf() < 0.3 else ids[rng.randi() % ids.size()]
 		var big: float = rng.randf_range(1.0, 2.4) if str(id).begins_with("ochre_tailings") else rng.randf_range(0.9, 1.4)
 		if rng.randf() < 0.05:
-			id = ids[0]
+			id = RUBBLE
 			big = rng.randf_range(4.0, 9.0)
 		var lie: Basis = Basis(Vector3.FORWARD, PI * 0.5) if id == "ochre_drill_rod" else Basis()
 		if stage >= 2 and _avoided(Vector2(cos(a) * d, sin(a) * d)):
@@ -567,7 +581,7 @@ static func _scatter(site: Node3D, radius: float, clear_r: float, stage: int, re
 			lists[id] = []
 		(lists[id] as Array).append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * lie * Basis.from_scale(Vector3(big, big * (0.6 if big > 3.0 else 1.0), big)), Vector3(cos(a) * d, -0.05, sin(a) * d)))
 	for id: String in lists:
-		_mm(site, junk[id], lists[id], 300.0, false)
+		_mm(site, OchreProps.rubble() if id == RUBBLE else junk[id], lists[id], 300.0, id == RUBBLE)
 	# Boulders stay (natural); a ring of them where the patch meets the land.
 	var rocks: Array = [[], [], []]
 	for i: int in 90:
@@ -1119,6 +1133,30 @@ static func _pit(site: Node3D, tmat: ShaderMaterial, stage: int, restore: float,
 	_kit_commit(site, kb, stage, "PitKit")
 
 
+## One length of terrace wall, along X from the ground up: courses of cut sandstone, two blocks to a
+## course with the joints staggered. Ruined: the blocks have shifted and some along the top are
+## broken down. The stones stay inside a plain wall 0.6 m thick, which is what walks were tested on.
+static func _terrace_wall(b: OchreProps.Batch, t: Transform3D, length: float, height: float, courses: int, stage: int, seed_v: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	var rise: float = height / courses
+	var rock: Material = mat("sandstone")
+	var ruined: bool = stage <= 1
+	for c: int in courses:
+		var split: float = length * ((0.36 if c % 2 == 0 else 0.62) + rng.randf_range(-0.06, 0.06))
+		for side: int in 2:
+			var from: float = 0.0 if side == 0 else split
+			var wide: float = (split if side == 0 else length - split) - 0.008
+			var tall: float = rise
+			if ruined and c == courses - 1 and rng.randf() < 0.3:
+				tall *= rng.randf_range(0.62, 0.85)
+			var deep: float = 0.6 - (rng.randf_range(0.02, 0.12) if ruined else rng.randf_range(0.0, 0.04))
+			var shift: float = rng.randf_range(-1.0, 1.0) * (0.6 - deep) * 0.5
+			var turn: float = rng.randf_range(-1.6, 1.6) if ruined else 0.0
+			var tint: Color = SANDSTONE[rng.randi() % SANDSTONE.size()].darkened(rng.randf_range(0.0, 0.16) + (0.1 if ruined else 0.0))
+			b.add(OchreProps.cut_stone(rng.randi() % 4), t * Transform3D(Basis.from_euler(Vector3(0, deg_to_rad(turn), 0)) * Basis.from_scale(Vector3(wide, tall, deep)), Vector3(from + wide * 0.5 - length * 0.5, c * rise, shift)), rock, tint)
+
+
 ## The oasis: a spring pool ringed with flat stones, terraced garden beds stepping up round it,
 ## shade sails. Ruined: a salt-crusted sludge pan, palm stumps, scrap in the beds.
 static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGenerator, variant: String = "") -> Dictionary:
@@ -1144,7 +1182,7 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 	for i: int in 44:
 		var a: float = TAU * i / 44.0 + rng.randf_range(-0.03, 0.03)
 		var s: float = rng.randf_range(0.6, 1.1)
-		b.add(OchreProps.boulder(7), Transform3D(Basis(Vector3.UP, a) * Basis.from_scale(Vector3(s * 1.3, s * 0.5, s)), Vector3(cos(a) * 11.4, -0.1, sin(a) * 11.4)), mat("concrete"))
+		b.add(OchreProps.boulder(7), Transform3D(Basis(Vector3.UP, a) * Basis.from_scale(Vector3(s * 1.3, s * 0.5, s)), Vector3(cos(a) * 11.4, -0.1, sin(a) * 11.4)), mat("sandstone"), SANDSTONE[i % SANDSTONE.size()])
 	var openings := PackedVector2Array()
 	for k: int in 3:
 		var r0: float = 15.0 + k * 5.5
@@ -1156,7 +1194,8 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 			if i in TERRACE_PATHS or i + 1 in TERRACE_PATHS or (i + k * 3) % 13 == 0:
 				openings.append(Vector2.from_angle(a) * r0)
 				continue
-			okb.box(("paint:#cdb994" if variant == "glass" else "concrete") if stage >= 2 else "rusty", Vector3(TAU * r0 / segs + 0.02, 0.7 + k * 1.0, 0.6), KitMesh.xf(Vector3(cos(a) * r0, 0.35 + k * 0.5, sin(a) * r0), Vector3(0, -rad_to_deg(a) + 90.0, 0)))
+			okb.rng.randf()  # the wall used to be one kit box; its dice decide where the scrap below lies
+			_terrace_wall(b, KitMesh.xf(Vector3(cos(a) * r0, 0.0, sin(a) * r0), Vector3(0, -rad_to_deg(a) + 90.0, 0)), TAU * r0 / segs + 0.02, 0.7 + k * 1.0, k + 1, stage, hash(Vector2i(k, i)))
 			if restore > 0.3 and (i + k) % 2 == 0 and variant != "glass":
 				b.add(ProcMesh.sphere(0.9, 8, 4), ProcMesh.xf(Vector3(cos(a) * (r0 + 1.6), 0.45 + k * 0.5, sin(a) * (r0 + 1.6)), Vector3.ZERO, Vector3(1.3, 0.6, 1.3)), mat("leaf"))
 	# The projection follows these same gaps, including the second oasis.
@@ -1169,7 +1208,7 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 		if variant == "glass":
 			continue
 		if restore < 0.15 or stage <= 1:
-			b.add(OchreProps.kcyl(0.2, 0.3, rng.randf_range(0.6, 2.6), 7), ProcMesh.xf(p + Vector3(0, 0.6, 0), Vector3(rng.randf_range(-12, 12), 0, rng.randf_range(-12, 12))), mat("dark"))
+			b.add(OchreProps.kcyl(0.2, 0.3, rng.randf_range(0.6, 2.6), 7), ProcMesh.xf(p + Vector3(0, 0.6, 0), Vector3(rng.randf_range(-12, 12), 0, rng.randf_range(-12, 12))), mat("stump"))
 		else:
 			palms.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * rng.randf_range(0.9, 1.25)), p))
 	_mm(site, OchreProps.palm(3), palms, 400.0, true)

@@ -534,7 +534,7 @@ func catch_up(play_s: float, pace: float = 1.0) -> Dictionary:
 		var h: int = int(u["hub"])
 		if not by_hub.has(h):
 			by_hub[h] = []
-		(by_hub[h] as Array).append(CrewRate.away_robot(u["type"], u["tier"], u["role"]))
+		(by_hub[h] as Array).append(crew.away_robot(u))
 	var hubs: Array = []
 	for h: int in by_hub:
 		hubs.append({"cell": h, "robots": by_hub[h], "rings": crew.rings, "land_cells": _region_lists(h)[0]})

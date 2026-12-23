@@ -21,12 +21,14 @@
 | Intel MacBook, Low | | 24 FPS; the processor is the limit | older version |
 
 **Who does what now**
-- Lead (this Mac): merging, Planet 1, builds. Helper: script time of Lumi on slow processors.
-- Windows laptop: docs/PLAYTEST_TASKS.md, building and testing.
-- Two Intel MacBooks: the graphics hang (**open launch blocker**; PRs 180 and 211) and long runs.
-- Cloud threads: base upgrades (PR 186), trash piles made of single pieces, planets 2 to 5, museums, bug hunt, QA.
+- Lead (this Mac): merging in batches, Planet 1, builds.
+- Windows laptop (Dell): docs/PLAYTEST_TASKS.md, building and testing.
+- Intel MacBooks: the graphics hang (**open launch blocker**; PRs 180, 258 and 269) and long runs.
+- Cloud threads: planets 2 to 5, their texts, looks, bug hunt, the whole-game play, QA.
 
-**Exact next step:** merge the batch that is in its long tests, then PR 186 (nothing stands after a landing), then Rime's story (193) and finish (218), then trash piles. After that a new Mac app and Windows zip, and the Steam pictures (docs/steam/SCREENSHOTS.md).
+**Exact next step:** batch 13 (texts of planets 2 to 5, robots that ease off after 15% there, Ochre's ground) finishes its tests, then a new Mac app and Windows zip from it with a true first start of each. After that Ochre's second act (PR 224, needs pictures and a full test run), then PRs 258 and 269 once their cold starts are reported, then the Steam pictures (docs/steam/SCREENSHOTS.md).
+
+**A batch, step by step:** merge the ready PRs onto team/lead in a snapshot, import, run the whole unit suite and `tools/check_exit.sh`, look at pictures of what changed, then fast-forward team/lead. Never push main or a claude/ branch: that publishes a release.
 
 **Done on 23 Dec**
 1. Limited boost on double-tap W with an upgrade, a faster hover-sled that comes when called, a short key list (left and right click, E, Tab, J, G).
@@ -35,6 +37,9 @@
 4. New models for the baler, conveyor, recycler, Locker, Bot Fabricator, generator, lamp and scale. Two shops to walk into. A museum on every planet.
 5. Four stops of up to 1.7 s on the first walk are gone. Crews of thousands cost less than half.
 6. About 20 bugs from the bug hunt. Shared work for planets 2 to 5, Rime's land and sixteen bases.
+7. Every base starts empty after the crash and the player builds all of it. Trash piles are single pieces to pick up. Machines in a yard no longer overlap (`--yard-spots`).
+8. Batches 9 to 12: Ochre, Tidewell and Anvil with their own stories and bases, robots that ride to where trash is left, saves that keep going when a story step meets a full planet, less memory near trash piles, lighter graphics on Low.
+9. The Light setting starts with 24 worker threads. With fewer, Godot can freeze for good while shaders are built (its fix is #123312).
 
 **Done on 22 Dec**
 1. About 150 fixes from old branches; docs and folders tidied; Lumi and Juno stay as they are in the game (Lucas chose option A).
@@ -66,6 +71,7 @@
 5. Junk far away: 667k triangles, once trash piles are merged.
 6. Money after the ending; a beat between base 6 and the ending (QA requests 13 and 14).
 7. Two Bot Bays price the same robot equally while both orders wait (fleet.gd `_priced_count`); a landmark takes E while Lumi carries a bale (hub_purpose.gd).
+8. "Roll 1 km." and "Roll 10 km." stay English on achievement cards; grass grows in Rime's opened water.
 
 **UNTESTED:** a real save played to 15% and through the ending; the Ultra preset; the newest version on the Intel MacBooks and on Windows; whether 75% picture size helps the laptop; buying planting robots after real research; controller play of the Crew page; how the new sounds sound to a person.
 
