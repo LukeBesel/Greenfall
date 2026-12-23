@@ -25,6 +25,7 @@ const LockerItems := preload("res://systems/locker_items.gd")
 const CampaignParts := preload("res://systems/campaign_parts.gd")
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
 const IndexRecovery := preload("res://systems/profile_index_recovery.gd")
+const History := preload("res://systems/save_history.gd")  # [ss-damage]
 
 ## The profile in memory (see the class doc). Static so pure helpers and tests can reach it.
 static var profile: Dictionary = {}
@@ -97,10 +98,19 @@ static func profile_path() -> String:
 
 
 static func load_profile() -> void:
+	SaveManager.damage_notice = ""  # [ss-damage] another profile's
+	if persist:
+		History.clear_folders(profile_path())
 	var d: Dictionary = read_profile_copy(profile_path())
+	SaveManager.tell_later(SaveManager.damage_text(profile_path()))
+	History.loaded(profile_path(), d)
 	if not d.get("worlds") is Array:
+		var had: bool = not d.is_empty() or History.source(profile_path())["damaged"]
 		d = recover_index(d)
+		if d.has("worlds") and had:
+			SaveManager.tell_later(TranslationServer.translate("Your profile was damaged and was put together again from your planets."))
 	profile = from_dict(d)
+	_bring_back_worlds()
 	# The game may have stopped after paying for a drive but before publishing
 	# its tier. Only the matching world checkpoint confirms this purchase.
 	# The temporary token is deliberately absent from from_dict and new games.
@@ -113,6 +123,28 @@ static func load_profile() -> void:
 				and paid.get("stats", {}).get("drive_tier") == tier:
 			Homeward.state()["drive"] = tier
 	adopt_paid_drive()
+
+
+## [ss-damage] A world this profile has played whose save file is gone, though nobody erased it, gets
+## the copy saved before it back (or the newest dated one). It used to count as never played: the
+## planet started again from nothing and its second save deleted that copy. A first landing that never
+## reached the disk has no such copy and no sign of having been played: it is left as it is.
+static func _bring_back_worlds() -> void:
+	if not persist or path_override != "":
+		return
+	var counted: Array = CampaignParts.receipt(_p()).get("slots", [])
+	for w: Dictionary in worlds():
+		var s := int(w.get("slot", -1))
+		if s < 0 or s == LEGACY_CHALLENGE_SLOT:
+			continue
+		var path := SaveManager.slot_path(s)
+		History.clear_folders(path)
+		if not (w.has("last_unix") or s in counted or worlds().size() == 1):
+			continue
+		var t := History.bring_back(path)
+		if t > 0.0:
+			push_warning("[save] %s was gone: the copy saved before it is back in its place" % path.get_file())
+			SaveManager.tell_later(TranslationServer.translate("Your save file was missing. A copy from {age} was loaded.").format({"age": History.age(t)}))
 
 
 ## [O124] A profile restored from an older copy (a cloud sync, a backup or a
@@ -163,8 +195,13 @@ static func read_continue_save() -> Dictionary:
 			saved = candidate
 			best = i
 	if best >= 0:
+		var lost := str(current_world().get("name", ""))
+		var src := History.source(SaveManager.slot_path())
 		profile["current"] = best
 		apply_current()
+		if src["from"] == "none" and src["damaged"]:  # [ss-damage]
+			SaveManager.tell_later(TranslationServer.translate("The save on {planet} is damaged and could not be opened. It is kept. You continue on {other}.").format({
+				"planet": TranslationServer.translate(lost), "other": TranslationServer.translate(world_name())}))
 	return saved
 
 
@@ -175,9 +212,18 @@ static func read_continue_save() -> Dictionary:
 ## so the next flight cannot make a second Ochre with a second arrival kit. Writes nothing.
 static func recover_index(lost: Dictionary) -> Dictionary:
 	var dir := SaveManager.save_dir()
-	if not persist or path_override != "" or IndexRecovery.slot_files(dir).is_empty():
+	if not persist or path_override != "":
 		return lost
+	var there := IndexRecovery.slot_files(dir)
+	if there.is_empty():
+		return lost
+	for s: int in there:  # [ss-damage] a slot with only its backup left (not one the player erased)
+		if s not in IndexRecovery.NOT_WORLD_SLOTS:
+			History.check_planets = false
+			History.bring_back(SaveManager.slot_path(s))
+	History.check_planets = false  # the list to check against is what is lost
 	var r := IndexRecovery.reconstruct(dir)
+	History.check_planets = true
 	if r["ok"]:
 		if (r["worlds"] as Array).size() > 1:
 			push_warning("[save] %s could not be read: %d worlds were relinked from their saves" % [PROFILE_FILE, (r["worlds"] as Array).size()])
@@ -251,6 +297,7 @@ static func read_profile_copy(path: String) -> Dictionary:
 	if not newer.is_empty() and profile_well_formed(newer) \
 			and float(newer.get("saved_unix", 0.0)) > float(SaveManager.read_dict(path).get("saved_unix", 0.0)):
 		return newer
+	var damaged := false
 	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
 		if not FileAccess.file_exists(path + ext):
 			continue
@@ -258,8 +305,35 @@ static func read_profile_copy(path: String) -> Dictionary:
 		if not d.is_empty() and profile_well_formed(d):
 			if ext != "":
 				push_warning("[save] %s could not be used: the profile from %s was loaded" % [path.get_file(), (path + ext).get_file()])
+			History.note(path, ext, damaged, d)
 			return d
+		damaged = true
+	# [ss-damage] The newest dated copy, then a profile whose checksum alone is wrong.
+	var old := History.newest(path)
+	if not old.is_empty():
+		push_warning("[save] %s could not be used: the profile from %s was loaded" % [path.get_file(), str(old["file"]).get_file()])
+		History.note(path, "history", damaged, old["data"])
+		return old["data"]
+	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
+		var d := SaveManager.read_dict(path + ext, true) if FileAccess.file_exists(path + ext) else {}
+		if not d.is_empty() and profile_well_formed(d):
+			History.note(path, "loose", true, d)
+			return d
+	History.note(path, "none", damaged, {})
 	return {}
+
+
+## [ss-damage] The profile files that could not be read when this profile was loaded go aside before
+## the first write: it used to turn the damaged file into the backup and delete the good one.
+static func _set_aside_damaged(path: String) -> void:
+	if not History.source(path)["damaged"]:
+		return
+	for ext: String in ["", SaveManager.BACKUP_EXT]:
+		if FileAccess.file_exists(path + ext):
+			var d := SaveManager.read_dict(path + ext)
+			if d.is_empty() or not profile_well_formed(d):
+				SaveManager.set_aside(path + ext, path)
+	History.note(path, "", false, {})
 
 
 static func save_profile() -> bool:
@@ -271,8 +345,11 @@ static func save_profile() -> bool:
 	if is_finite(was):  # [X016] a profile made after a deletion of this file is stamped after its record
 		was = maxf(was, SaveManager.erased_at(profile_path().get_base_dir(), PROFILE_FILE) - 1.0)
 	_p()["saved_unix"] = Time.get_unix_time_from_system() if not is_finite(was) else maxf(Time.get_unix_time_from_system(), was + 1.0)
+	_set_aside_damaged(profile_path())
+	History.before_write(profile_path(), History.take(profile_path()))
 	var ok: bool = SaveManager.write_dict(profile_path(), to_dict())
 	if ok:
+		History.after_write(profile_path(), float(_p()["saved_unix"]), "planets%d" % worlds().size())
 		SteamService.on_saved(profile_path())  # [worlds2] the profile syncs with the world slots
 	return ok
 
@@ -990,6 +1067,7 @@ static func reset_all(pilot_name: String = "") -> bool:
 			var slot := int(w.get("slot", 0))
 			if slot != LEGACY_CHALLENGE_SLOT:
 				SaveManager.delete_save(slot)
+		History.forget(path)  # [ss-damage] nor from a dated copy of the old profile
 		# Reuse the usual starting slot once it is empty. If the extra
 		# write fails the verified empty slot remains safe to use.
 		var start: Dictionary = fresh["worlds"][0]

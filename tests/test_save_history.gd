@@ -1,0 +1,314 @@
+extends GutTest
+## [ss-damage] systems/save_history.gd: a save with a flipped bit never loads as another game, and when
+## the save and its backup are both gone or damaged an older dated copy loads, said in plain words.
+
+const History := preload("res://systems/save_history.gd")
+
+var _keep: Array
+var _before: Dictionary
+
+
+func before_each() -> void:
+	_before = GameState.to_dict()
+	_keep = [SaveManager.dev_dir, SaveManager.profile_slot, SaveManager.slot, SaveManager.enabled, CradleMode.profile.duplicate(true),
+		CradleMode.persist, CradleMode.path_override]
+	SaveManager.dev_dir = "history_test"
+	SaveManager.remove_tree(SaveManager.root_dir())
+	CradleMode.path_override = ""
+	CradleMode.persist = true
+	SaveManager.set_profile(1)
+	SaveManager.slot = 0
+	SaveManager.enabled = true
+	SaveManager.damage_notice = ""
+	CradleMode.profile = CradleMode.default_profile()
+	History._loaded.clear()
+	History._source.clear()
+	History._failed.clear()
+
+
+func after_each() -> void:
+	SaveManager.finish_write()
+	SaveManager.remove_tree(SaveManager.root_dir())
+	SaveManager.damage_notice = ""
+	SaveManager.dev_dir = _keep[0]
+	SaveManager.profile_slot = _keep[1]
+	SaveManager.slot = _keep[2]
+	SaveManager.enabled = _keep[3]
+	CradleMode.profile = _keep[4]
+	CradleMode.persist = _keep[5]
+	CradleMode.path_override = _keep[6]
+	History._loaded.clear()
+	History._source.clear()
+	History._failed.clear()
+	GameState.from_dict(_before)
+	SteamService.detach()
+
+
+func _raw(path: String, bytes: PackedByteArray) -> void:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_buffer(bytes)
+	f.close()
+
+
+## The engine names a corrupt file or bad JSON on the console: expected here.
+func _engine_errors_expected() -> void:
+	for e: Variant in get_errors():
+		e.handled = true
+
+
+func _play(cubes: float) -> void:
+	GameState.new_game()
+	GameState.currencies["cubes"] = BigNum.from_float(cubes)
+	var filler: Array = []
+	for i: int in 3000:
+		filler.append("%d:%d" % [i, hash(i)])
+	GameState.world["filler"] = filler
+
+
+func _cubes() -> float:
+	return GameState.get_currency("cubes").to_float()
+
+
+func _zero(path: String) -> void:
+	_raw(path, PackedByteArray())
+
+
+# --- Checksum --------------------------------------------------------------------------------------
+
+func test_a_flipped_bit_never_loads_another_game() -> void:
+	_play(1234.0)
+	var p := SaveManager.save_dir().path_join("flip.save")
+	assert_true(SaveManager.write_dict(p, GameState.to_dict()))
+	var whole := FileAccess.get_file_as_bytes(p)
+	var truth := JSON.stringify(SaveManager.read_dict(p))
+	seed(3)
+	var silent := 0
+	for i: int in 150:
+		var b := whole.duplicate()
+		var at := randi() % b.size()
+		b[at] = b[at] ^ (1 << (randi() % 8))
+		_raw(p, b)
+		var d := SaveManager.read_dict(p)
+		assert_true(d.is_empty() or JSON.stringify(d) == truth, "bit flip at byte %d loaded other numbers" % at)
+		var any := SaveManager.read_dict(p, true)
+		silent += int(not any.is_empty() and JSON.stringify(any) != truth)
+	assert_gt(silent, 20, "the engine's own reader lets such files through: the checksum is what stops them")
+	_engine_errors_expected()
+
+
+func test_files_without_a_checksum_still_load() -> void:
+	var d := {"version": 1.0, "flags": {"m": "old"}, "saved_unix": 5.0}
+	var p := SaveManager.save_dir().path_join("old.save")
+	var f := FileAccess.open_compressed(p, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+	f.store_buffer(JSON.stringify(d).to_utf8_buffer())
+	f.close()
+	assert_eq(SaveManager.read_dict(p), d)
+	# An older build read a new file and wrote it back with the key it does not know, sorted to the front.
+	var back: Dictionary = JSON.parse_string(History.seal(SaveManager.json_bytes(d)).get_string_from_utf8())
+	assert_true(back.has(History.SUM_KEY), "a last key older builds skip over")
+	back["flags"]["m"] = "older build"
+	f = FileAccess.open_compressed(p, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+	f.store_buffer(JSON.stringify(back).to_utf8_buffer())
+	f.close()
+	assert_eq(str(SaveManager.read_dict(p).get("flags", {}).get("m", "")), "older build")
+	assert_false(SaveManager.read_dict(p).has(History.SUM_KEY), "the game never sees the key")
+
+
+func test_a_wrong_checksum_is_the_last_resort_not_a_new_game() -> void:
+	_play(50.0)
+	var b := History.seal(SaveManager.json_bytes(GameState.to_dict()))
+	b[b.size() - 5] = 0x30 if b[b.size() - 5] != 0x30 else 0x31
+	var f := FileAccess.open_compressed(SaveManager.slot_path(), FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+	f.store_buffer(b)
+	f.close()
+	assert_true(SaveManager.read_dict(SaveManager.slot_path()).is_empty())
+	GameState.new_game()
+	assert_false(SaveManager.read_world(SaveManager.slot_path()).is_empty(), "the title shows it")
+	assert_true(SaveManager.load_game())
+	assert_almost_eq(_cubes(), 50.0, 0.01)
+	assert_ne(SaveManager.damage_notice, "")
+	assert_true(FileAccess.file_exists(SaveManager.slot_path() + SaveManager.BROKEN_EXT))
+
+
+# --- Dated copies ----------------------------------------------------------------------------------
+
+func test_save_and_backup_damaged_loads_the_dated_copy_and_says_so() -> void:
+	_play(100.0)
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.load_game())
+	GameState.currencies["cubes"] = BigNum.from_float(200.0)
+	assert_true(SaveManager.save_game(false))  # keeps the file the session started from
+	assert_true(SaveManager.save_game(false))
+	assert_eq(History.copies(SaveManager.slot_path()).size(), 1)
+	_zero(SaveManager.slot_path())
+	_zero(SaveManager.slot_path() + SaveManager.BACKUP_EXT)
+	var title := SaveManager.read_world(SaveManager.slot_path())
+	assert_string_contains(SaveManager.title_damage(), "Continue loads a copy from")
+	GameState.new_game()
+	assert_true(SaveManager.load_game())
+	assert_almost_eq(_cubes(), 100.0, 0.01)
+	assert_almost_eq(GameState.saved_unix, float(title["saved_unix"]), 0.01, "Continue loads what the title showed")
+	assert_string_contains(SaveManager.damage_notice, "ago was loaded. The damaged file is kept.")
+	assert_true(FileAccess.file_exists(SaveManager.slot_path() + SaveManager.BROKEN_EXT))
+	assert_true(SaveManager.save_game(false))
+	assert_false(SaveManager.read_dict(SaveManager.slot_path()).is_empty())
+	_engine_errors_expected()
+
+
+func test_copies_thin_out_with_age() -> void:
+	var have: Array[Dictionary] = []
+	var t := 1000000000.0
+	for i: int in 3 * 144:  # three days of play, a copy every ten minutes
+		t += 600.0
+		have.push_front({"file": str(int(t)), "stamp": t, "tag": "start" if i % 40 == 0 else "play"})
+		var stay := History.keepers(have)
+		have = have.filter(func(c: Dictionary) -> bool: return stay.has(c["file"]))
+		assert_lte(have.size(), 9)
+	var ages := have.map(func(c: Dictionary) -> float: return t - float(c["stamp"]))
+	assert_eq(ages[0], 0.0)
+	assert_true(ages.any(func(a: float) -> bool: return a >= 600.0 and a <= 7200.0), "one within two hours: %s" % str(ages))
+	assert_true(ages.any(func(a: float) -> bool: return a > 43200.0), "one from an earlier day: %s" % str(ages))
+
+
+func test_autosaves_make_a_copy_every_ten_minutes_only() -> void:
+	_play(1.0)
+	assert_true(SaveManager.save_game(false, true))
+	SaveManager.finish_write()
+	assert_true(SaveManager.save_game(false, true))
+	SaveManager.finish_write()
+	assert_eq(History.copies(SaveManager.slot_path()).size(), 1)
+	GameState.saved_unix += History.EVERY_S
+	assert_true(SaveManager.save_game(false, true))
+	SaveManager.finish_write()
+	assert_eq(History.copies(SaveManager.slot_path()).size(), 2)
+
+
+func test_an_erased_game_has_no_copies_left() -> void:
+	for how: String in ["slot", "profile", "new game"]:
+		_play(9.0)
+		assert_true(CradleMode.save_profile())
+		assert_true(SaveManager.save_game(false, true))
+		SaveManager.finish_write()
+		assert_gt(History.copies(SaveManager.slot_path()).size(), 0, how)
+		assert_gt(History.copies(CradleMode.profile_path()).size(), 0, how)
+		var copy := FileAccess.get_file_as_bytes(History.copies(SaveManager.slot_path())[0]["file"])
+		var at: String = History.copies(SaveManager.slot_path())[0]["file"]
+		match how:
+			"slot": SaveManager.delete_save()
+			"profile": SaveManager.delete_profile(1)
+			"new game": CradleMode.reset_all()
+		assert_eq(History.copies(SaveManager.slot_path()).size(), 0, how)
+		if how != "slot":
+			assert_eq(History.copies(CradleMode.profile_path()).size(), 0, how)
+		# Even a copy that would not go (held open by another program) stays dead.
+		DirAccess.make_dir_recursive_absolute(at.get_base_dir())
+		_raw(at, copy)
+		CradleMode.load_profile()
+		CradleMode.apply_current()
+		assert_true(CradleMode.read_continue_save().is_empty(), how)
+		assert_false(SaveManager.has_save(), how)
+		SaveManager.remove_tree(SaveManager.save_dir().path_join(History.DIR))
+
+
+# --- The profile -----------------------------------------------------------------------------------
+
+func test_a_damaged_profile_never_becomes_the_backup() -> void:
+	CradleMode.profile["name"] = "Mika"
+	assert_true(CradleMode.save_profile())
+	assert_true(CradleMode.save_profile())
+	SaveManager.remove_tree(SaveManager.save_dir().path_join(History.DIR))
+	_zero(CradleMode.profile_path())
+	CradleMode.load_profile()
+	assert_string_contains(SaveManager.damage_notice, "Your profile was damaged. A copy from")
+	assert_true(CradleMode.save_profile())
+	assert_eq(str(SaveManager.read_dict(CradleMode.profile_path() + SaveManager.BACKUP_EXT).get("name", "")), "Mika", "the good copy is still there")
+	assert_true(FileAccess.file_exists(CradleMode.profile_path() + SaveManager.BROKEN_EXT))
+
+
+func test_both_profile_files_damaged_loads_the_dated_one() -> void:
+	CradleMode.profile["starseeds"] = 7.0
+	assert_true(CradleMode.save_profile())
+	assert_true(CradleMode.save_profile())
+	_zero(CradleMode.profile_path())
+	_zero(CradleMode.profile_path() + SaveManager.BACKUP_EXT)
+	CradleMode.load_profile()
+	assert_eq(float(CradleMode.profile["starseeds"]), 7.0)
+	assert_string_contains(SaveManager.damage_notice, "Your profile was damaged. A copy from")
+
+
+# --- Files that are gone, swapped or folders ------------------------------------------------------
+
+func test_a_lost_save_comes_back_from_its_backup() -> void:
+	_play(100.0)
+	assert_true(CradleMode.save_profile())
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.save_game(false))
+	DirAccess.remove_absolute(SaveManager.slot_path())
+	CradleMode.load_profile()
+	assert_true(SaveManager.has_save(), "nobody erased it")
+	assert_string_contains(SaveManager.damage_notice, "missing")
+	GameState.new_game()
+	assert_true(SaveManager.load_game())
+	assert_almost_eq(_cubes(), 100.0, 0.01)
+
+
+func test_another_planets_file_is_set_aside_not_written_over() -> void:
+	_play(100.0)
+	GameState.orbit = {"planet_id": "verdance"}
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.load_game())
+	assert_true(SaveManager.save_game(false))
+	_play(999.0)
+	GameState.orbit = {"planet_id": "ochre"}
+	assert_true(SaveManager.write_dict(SaveManager.slot_path(), GameState.to_dict()))
+	assert_true(SaveManager.load_game())
+	assert_almost_eq(_cubes(), 100.0, 0.01, "Verdance's own save")
+	assert_eq(str(SaveManager.read_dict(SaveManager.slot_path() + SaveManager.BROKEN_EXT)["orbit"]["planet_id"]), "ochre")
+
+
+func test_a_folder_under_the_saves_name_does_not_stop_saving() -> void:
+	assert_true(CradleMode.save_profile())
+	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
+		DirAccess.make_dir_recursive_absolute(SaveManager.slot_path() + ext + "/x")
+	CradleMode.load_profile()
+	_play(5.0)
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.save_game(false))
+	assert_false(SaveManager.read_dict(SaveManager.slot_path()).is_empty())
+	assert_false(SaveManager.read_dict(SaveManager.slot_path() + SaveManager.BACKUP_EXT).is_empty())
+
+
+# --- Values no script expects ---------------------------------------------------------------------
+
+func test_a_half_built_world_is_never_saved() -> void:
+	_play(100.0)
+	assert_true(SaveManager.save_game(false))
+	var whole := FileAccess.get_file_as_bytes(SaveManager.slot_path())
+	SaveManager.build_begins(true)
+	SaveManager._half_built = true  # as build_over, without waiting for a frame that would load the older copy
+	GameState.new_game()
+	assert_false(SaveManager.save_game(false))
+	assert_eq(FileAccess.get_file_as_bytes(SaveManager.slot_path()), whole)
+	SaveManager.build_begins(false)
+	assert_true(SaveManager.save_game(false))
+
+
+func test_a_load_that_lost_something_keeps_the_file_and_says_so() -> void:
+	_play(100.0)
+	var crew := {}
+	for i: int in 60:
+		crew["r%d" % i] = {"type": "scoopie", "tier": 1}
+	GameState.orbit = {"planet_id": "verdance", "robots": crew}
+	assert_true(SaveManager.save_game(false))
+	assert_true(SaveManager.load_game())
+	assert_true(SaveManager.save_game(false))  # the first run of this build: an update
+	assert_true(SaveManager.load_game())
+	assert_true(SaveManager.save_game(false))
+	assert_eq(SaveManager.damage_notice, "", "nothing lost, nothing said")
+	assert_true(SaveManager.load_game())
+	GameState.orbit["robots"] = {}
+	assert_true(SaveManager.save_game(false))
+	assert_string_contains(SaveManager.damage_notice, "Part of your save could not be read")
+	var kept := History.copies(SaveManager.slot_path()).filter(func(c: Dictionary) -> bool: return c["tag"] == "kept")
+	assert_eq(kept.size(), 1)
+	assert_eq((SaveManager.read_dict(kept[0]["file"])["orbit"]["robots"] as Dictionary).size(), 60)

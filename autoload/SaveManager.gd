@@ -4,6 +4,7 @@ extends Node
 ## their state into GameState.world.
 
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
+const History := preload("res://systems/save_history.gd")  # [ss-damage] checksum, dated older copies
 const SAVE_DIR: String = "user://saves"
 const AUTOSAVE_INTERVAL: float = 60.0
 
@@ -158,6 +159,7 @@ func delete_profile(n: int) -> void:
 			gone.append(nm)
 			SteamService.on_deleted(dir.path_join(nm))
 	record_erased(dir, gone, newest)
+	remove_tree(dir.path_join(History.DIR))  # [ss-damage] or the erased game comes back from a dated copy
 	remove_tree(dir.path_join("album"))  # [o170] the profile's album pictures (PhotoAlbum.dir) go with it
 
 
@@ -278,7 +280,7 @@ const NOTICE_DELAY: float = 2.0
 
 
 func _tell_damage(delta: float) -> void:
-	if damage_notice == "" or loading():
+	if damage_notice == "" or loading() or _on_title():
 		return
 	_notice_wait -= delta
 	if _notice_wait <= 0.0:
@@ -286,7 +288,101 @@ func _tell_damage(delta: float) -> void:
 		damage_notice = ""
 
 
+## [ss-damage] The title has no HUD to show a toast: it says it beside Continue (ui/main_menu.gd),
+## and the game says it again once it is on screen.
+func _on_title() -> bool:
+	var sc: Node = get_tree().current_scene
+	return sc != null and sc.scene_file_path.ends_with("main_menu.tscn")
+
+
+## [ss-damage] Adds a line to what the player is told once the game is on screen.
+func tell_later(text: String) -> void:
+	if text != "" and not text in damage_notice:
+		damage_notice = text if damage_notice == "" else damage_notice + "\n" + text
+	_notice_wait = NOTICE_DELAY
+
+
+## [ss-damage] What the title says beside Continue, after CradleMode.read_continue_save chose the save.
+func title_damage() -> String:
+	var lines: Array[String] = []
+	var src := History.source(slot_path())
+	for t: String in [damage_notice, damage_text(slot_path(), true),
+			tr("Couldn’t read this save. Your files are unchanged.") if src["from"] == "none" and src["damaged"] else ""]:
+		if t != "":
+			lines.append(t)
+	return "\n".join(lines)
+
+
+## [ss-damage] What happened to the save or profile at `path` when it was last read, "" when nothing
+## did. `ahead`: on the title, before Continue loads it.
+func damage_text(path: String, ahead: bool = false) -> String:
+	var src := History.source(path)
+	var when := History.age(src["stamp"])
+	var prof: bool = path.get_file() == CradleMode.PROFILE_FILE
+	match str(src["from"]):
+		"none":
+			return tr("A save file was damaged and could not be opened. It is kept, and a new game has started.") if not ahead and not prof else ""
+		"loose":
+			return tr("Your profile was damaged and there was no older copy. It was loaded as it is, and some of it may be wrong.") if prof \
+				else tr("Your save was damaged and there was no older copy. It was loaded as it is, and some of it may be wrong. The damaged file is kept.")
+	if not src["damaged"] and str(src["from"]) != "history":
+		return ""
+	if not src["damaged"]:
+		return (tr("Your profile file was missing. A copy from {age} was loaded.") if prof \
+			else tr("Your save file was missing. A copy from {age} was loaded.")).format({"age": when})
+	if prof:
+		return tr("Your profile was damaged. A copy from {age} was loaded. The damaged file is kept.").format({"age": when})
+	if ahead:
+		return tr("Your save was damaged. Continue loads a copy from {age}. The damaged file is kept.").format({"age": when})
+	if str(src["from"]) == "history":
+		return tr("Your save was damaged. A copy from {age} was loaded. The damaged file is kept.").format({"age": when})
+	return tr("A save file was damaged. The copy saved before it was loaded, and the damaged file is kept.")
+
+
+## [ss-damage] A world that stopped half way while it was built from a save (a script error on a
+## value inside it) has only part of the game in it. It is never saved: the older copy is loaded.
+var _building: String = ""  # the save the scene is building from (scenes/slice_orbit.gd)
+var _half_built: bool = false
+
+
+func build_begins(from_save: bool) -> void:
+	_building = slot_path() if from_save and has_save() else ""
+	_half_built = false
+
+
+func build_done() -> void:
+	_building = ""
+
+
+## scenes/slice.gd, once the build has returned, whether it reached its end or not.
+func build_over() -> void:
+	_half_built = _building != ""
+
+
+func _load_older() -> void:
+	var path := _building
+	_building = ""
+	_half_built = false
+	finish_write()
+	History.failed(path, GameState.saved_unix)
+	var kept := set_aside(path, path)
+	push_warning("[save] the world in %s could not be built: kept as %s" % [path.get_file(), kept.get_file()])
+	if FileAccess.file_exists(path + ".tmp"):
+		set_aside(path + ".tmp", path)
+	var t := History.bring_back(path)
+	if t > 0.0:
+		tell_later(tr("Your save could not be opened fully. A copy from {age} was loaded instead. The save is kept.").format({"age": History.age(t)}))
+		Loader.goto("res://scenes/slice.tscn")
+	else:
+		DirAccess.rename_absolute(kept, path)
+		tell_later(tr("Your save could not be opened fully, and there was no older copy. Nothing in it was changed."))
+		Loader.goto("res://scenes/main_menu.tscn")
+
+
 func _process(delta: float) -> void:
+	if _half_built and not loading():
+		_load_older()
+		return
 	_tell_damage(delta)
 	if _write_task >= 0 and WorkerThreadPool.is_task_completed(_write_task):
 		finish_write()
@@ -304,6 +400,7 @@ var _write_task: int = -1
 var _write_box: Array = [false]
 var _write_path: String = ""
 var _write_parts: Dictionary = {}
+var _write_first: Dictionary = {}  # [ss-damage] History.take
 ## [x004] While true (the autosave's gather), a large section may be handed to the save thread:
 ## persist_save puts a GardenSaveJob's shell in GameState and registers the job with
 ## defer_to_worker(); the worker builds the real section and splices it in before the JSON.
@@ -329,7 +426,7 @@ func finish_write() -> void:
 		j.land()
 	_write_jobs = []
 	if bool(_write_box[0]):
-		_saved(_write_path, parts)
+		_saved(_write_path, parts, _write_first)
 	else:
 		_failed()
 
@@ -351,7 +448,9 @@ func _failed() -> void:
 	EventBus.toast.emit(tr("The game could not be saved. Check for free disk space."), "warn")
 
 
-func _saved(path: String, parts: Dictionary) -> void:
+func _saved(path: String, parts: Dictionary, first: Dictionary = {}) -> void:
+	if first.has("lost"):  # [ss-damage]
+		tell_later(tr("Part of your save could not be read, and the game went on without it. The save from before is kept."))
 	_fail_quiet_until = 0
 	write_failed = false
 	RemoteProgress.forget(path)  # [O180] the forecast cache's mtime key has 1 s resolution
@@ -432,6 +531,8 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		return false
 	if loading():
 		return false
+	if _half_built:  # [ss-damage] never over the file the world could not be built from
+		return false
 	if PerfBench.active:  # [perf] the speed test plays a route and puts the game back: nothing of it is saved
 		return false
 	finish_write()
@@ -455,6 +556,8 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 	var d: Dictionary = GameState.to_dict()
 	var path: String = slot_path()
 	var parts := CradleMode.CampaignParts.stamp(d)
+	var first := History.take(path)  # [ss-damage] the file this session loaded: its first rewrite keeps a copy
+	var at: float = GameState.saved_unix
 	if background:
 		var box: Array = [false]
 		var jobs: Array = _gather_jobs
@@ -462,19 +565,24 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		_write_box = box
 		_write_path = path
 		_write_parts = parts
+		_write_first = first
 		_write_jobs = jobs
 		# [x004] The garden is built here, off the main thread, from copies taken in this frame;
 		# the dictionary is emptied here too, so its 80 MB are not freed on the main thread.
 		_write_task = WorkerThreadPool.add_task(func() -> void:
 			GardenSaveJob.finish(d, jobs)
+			History.before_write(path, first, d)
 			box[0] = SaveManager.write_dict(path, d)
+			if box[0]:
+				History.after_write(path, at)
 			d.clear(), true, "autosave")  # high: a low one waits behind every shader still compiling
 		Hitch.mark("autosave gather", h)
 		return true
+	History.before_write(path, first, d)
 	var ok: bool = write_dict(path, d)
 	Hitch.mark("save", h)
 	if ok:
-		_saved(path, parts)
+		_saved(path, parts, first)
 	else:
 		_failed()
 	return ok
@@ -495,26 +603,44 @@ func load_game() -> bool:
 		DirAccess.remove_absolute(path + BACKUP_EXT)
 		if DirAccess.rename_absolute(path, path + BACKUP_EXT) == OK:
 			DirAccess.rename_absolute(path + ".tmp", path)
+	var from := ""
+	var loose := {}  # [ss-damage] parses, but its checksum is wrong: better than nothing
 	for ext: String in ["", ".tmp", BACKUP_EXT] if d.is_empty() else []:
 		if FileAccess.file_exists(path + ext):
 			d = read_dict(path + ext)
-			if not d.is_empty() and well_formed(d):
+			if not d.is_empty() and well_formed(d) and not History.stray(path, d):
 				if ext != "":  # back under the save's own name: has_save() and the title look for that
 					DirAccess.rename_absolute(path + ext, path)
+				from = ext
 				break
 			d = {}
 			damaged = true
+			if loose.is_empty():
+				loose = _loose(path + ext)
 			# Out of the way, so no later save rotates over the good backup, or deletes an unreadable
 			# backup that may be partly recoverable. A half-written .tmp is left where it is.
 			if ext != ".tmp":
 				var kept := set_aside(path + ext, path)  # [O126] never over an older .broken
 				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path + ext, kept.get_file()])
+	if d.is_empty():
+		# [ss-damage] Neither the save nor its backup reads: the newest dated copy, back in place as the save.
+		var old := History.newest(path)
+		if not old.is_empty():
+			d = old["data"]
+			from = "history"
+			if not History.put(old["file"], path):
+				write_dict(path, d)
+			push_warning("[save] %s: loaded the dated copy %s" % [path.get_file(), str(old["file"]).get_file()])
+		elif not loose.is_empty():
+			d = loose
+			from = "loose"
+			write_dict(path, d)
+	History.note(path, from if not d.is_empty() else "none", damaged, d)
 	if damaged:
-		damage_notice = tr("A save file was damaged and could not be opened. It is kept, and a new game has started.") if d.is_empty() \
-			else tr("A save file was damaged. The copy saved before it was loaded, and the damaged file is kept.")
-		_notice_wait = NOTICE_DELAY
+		tell_later(damage_text(path))
 	if d.is_empty():
 		return false
+	History.loaded(path, d)
 	if int(d.get("version", 0)) > GameState.SAVE_VERSION:
 		# A save from a newer build (Steam Cloud, a second machine): this build loads what it knows
 		# and its next save would drop the rest for good. The newer file stays next to the slot.
@@ -522,7 +648,9 @@ func load_game() -> bool:
 		if not FileAccess.file_exists(newer):
 			DirAccess.copy_absolute(path, newer)
 		push_warning("[save] %s is from a newer version (%d > %d): a copy stays as %s" % [path, int(d["version"]), GameState.SAVE_VERSION, newer.get_file()])
-	GameState.from_dict(migrate(d))
+	d = migrate(d)
+	History.weigh_loaded(path, d)  # [ss-damage] the first save compares itself with this
+	GameState.from_dict(d)
 	# [x007] A world file and its profile can be of different ages (.bak fallback, cloud copy):
 	# apply the other half of every settlement only one of them recorded. Before the shared Parts
 	# wallet is restored, which then replaces the world's Parts with the newer receipt.
@@ -549,6 +677,9 @@ func delete_save(s: int = -1) -> void:
 			if ext != nm.to_lower() and (ext in [".tmp", BACKUP_EXT] or ext.begins_with(BROKEN_EXT) or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):  # [O126] .broken, .broken.2, ...
 				newest = maxf(newest, _stamp_of(dir.path_join(nm)))
 				removed = DirAccess.remove_absolute(dir.path_join(nm)) == OK or removed
+	var older := History.forget(path)  # [ss-damage] the dated copies
+	newest = maxf(newest, older)
+	removed = removed or older > 0.0
 	if FileAccess.file_exists(path):
 		newest = maxf(newest, _stamp_of(path))
 		DirAccess.remove_absolute(path)
@@ -619,7 +750,7 @@ const BROKEN_EXT: String = ".broken"
 static func set_aside(from: String, save_path: String) -> String:
 	var to := save_path + BROKEN_EXT
 	var n := 2
-	while FileAccess.file_exists(to):
+	while FileAccess.file_exists(to) or DirAccess.dir_exists_absolute(to):
 		to = "%s%s.%d" % [save_path, BROKEN_EXT, n]
 		n += 1
 	DirAccess.rename_absolute(from, to)
@@ -631,7 +762,7 @@ static func write_dict(path: String, d: Dictionary) -> bool:
 	if GardenSaveJob.holds_shell(d):  # [x004] a garden left unbuilt: never write that file
 		push_error("Save still holds a garden placeholder, the last save is kept: %s" % path)
 		return false
-	var bytes: PackedByteArray = json_bytes(d)
+	var bytes: PackedByteArray = History.seal(json_bytes(d))  # [ss-damage]
 	var f := FileAccess.open_compressed(tmp, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
 	if f == null:
 		push_error("Could not open save for writing: %s" % tmp)
@@ -702,17 +833,40 @@ static func _read_copy(path: String, world: bool) -> Dictionary:
 	if not newer.is_empty():
 		if world:
 			mend(newer)
+		History.note(path, ".tmp", false, newer)
 		return newer
+	var damaged := false
 	for ext: String in ["", ".tmp", BACKUP_EXT]:
 		if not FileAccess.file_exists(path + ext):
 			continue
 		var d := read_dict(path + ext)
-		if d.is_empty() or (world and not well_formed(d)):
+		if d.is_empty() or (world and (not well_formed(d) or History.stray(path, d))):
+			damaged = true
 			continue
 		if world:
 			mend(d)
+		History.note(path, ext, damaged, d)
 		return d
-	return {}
+	# [ss-damage] As load_game: the newest dated copy, then a file whose checksum alone is wrong.
+	var from := "history"
+	var last: Dictionary = History.newest(path).get("data", {})
+	if last.is_empty():
+		from = "loose"
+		for ext: String in ["", ".tmp", BACKUP_EXT]:
+			if last.is_empty():
+				last = _loose(path + ext)
+	if last.is_empty():
+		from = "none"
+	elif world:
+		mend(last)
+	History.note(path, from, damaged, last)
+	return last
+
+
+## [ss-damage] A save that reads and has a save's shape, whatever its checksum says.
+static func _loose(path: String) -> Dictionary:
+	var d := read_dict(path, true) if FileAccess.file_exists(path) else {}
+	return d if well_formed(d) and not History.stray(path.trim_suffix(BACKUP_EXT).trim_suffix(".tmp"), d) else {}
 
 
 ## A save whose last rename was refused (the slot file held open by a virus scanner or a sync
@@ -742,14 +896,22 @@ static func whole_file(path: String) -> bool:
 	return f.get_buffer(4).get_string_from_ascii() == "GCPF"
 
 
-static func read_dict(path: String) -> Dictionary:
+## [ss-damage] `any`: also a file whose checksum does not fit (systems/save_history.gd seal).
+static func read_dict(path: String, any: bool = false) -> Dictionary:
 	if not whole_file(path):
 		return {}
 	var f := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
 	if f == null:
 		return {}
-	var parsed: Variant = JSON.parse_string(f.get_as_text())
-	return parsed if parsed is Dictionary else {}
+	var n := f.get_length()
+	var raw := f.get_buffer(n)
+	if raw.size() != n or (not any and History.broken_seal(raw)):
+		return {}
+	var parsed: Variant = JSON.parse_string(raw.get_string_from_utf8())
+	if not parsed is Dictionary:
+		return {}
+	(parsed as Dictionary).erase(History.SUM_KEY)
+	return parsed
 
 
 ## What each top-level key of a save must be (JSON numbers come back as floats). A file that
