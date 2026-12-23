@@ -585,7 +585,7 @@ func _show_entry(e: Dictionary) -> void:
 				extra = "\n\n" + WorldBanner.planet_notes(k)
 		_d_desc.text = tr(str(e["desc"])) + extra
 	else:
-		_d_desc.text = ("" if vision else "Hint: ") + tr(str(e["hint"]))
+		_d_desc.text = tr(str(e["hint"])) if vision else tr("Hint: %s") % tr(str(e["hint"]))
 	_d_desc.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
 
 
