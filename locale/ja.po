@@ -3759,10 +3759,6 @@ msgstr "図鑑：新しい項目 %d 件。"
 msgid "Codex entry: %s"
 msgstr "図鑑の項目：%s"
 
-#: systems/behind_film.gd:80 ui/loading_screen.gd:718
-msgid "The first start takes longer. After that it is quick."
-msgstr "初回の起動は時間がかかります。次回からはすぐに始まります。"
-
 #: systems/bloom.gd:211
 msgid "Verdance Bloom %d / %d  ·  next: %s"
 msgstr "Verdanceブルーム %d / %d  ·  次：%s"
@@ -7799,6 +7795,10 @@ msgstr "読み込み中"
 #: ui/loading_screen.gd:332
 msgid "Warming up"
 msgstr "ウォームアップ中"
+
+#: ui/loading_screen.gd:718
+msgid "The first start takes longer. After that it is quick."
+msgstr "初回の起動は時間がかかります。次回からはすぐに始まります。"
 
 #: ui/loading_screen.gd:747 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"

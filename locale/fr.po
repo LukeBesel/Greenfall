@@ -3768,10 +3768,6 @@ msgstr "Codex : %d nouvelles entrées."
 msgid "Codex entry: %s"
 msgstr "Entrée du Codex : %s"
 
-#: systems/behind_film.gd:80 ui/loading_screen.gd:718
-msgid "The first start takes longer. After that it is quick."
-msgstr "Le premier démarrage est plus long. Ensuite, c'est rapide."
-
 #: systems/bloom.gd:211
 msgid "Verdance Bloom %d / %d  ·  next: %s"
 msgstr "Floraison de Verdance %d / %d  ·  suivante : %s"
@@ -7827,6 +7823,10 @@ msgstr "Chargement"
 #: ui/loading_screen.gd:332
 msgid "Warming up"
 msgstr "Préchauffage"
+
+#: ui/loading_screen.gd:718
+msgid "The first start takes longer. After that it is quick."
+msgstr "Le premier démarrage est plus long. Ensuite, c'est rapide."
 
 #: ui/loading_screen.gd:747 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
