@@ -449,7 +449,7 @@
   {
    "id": "distance_1k",
    "name": "Long Way Round",
-   "desc": "Roll 1 km.",
+   "desc": "Travel 1 km.",
    "icon": "map",
    "cond": {
     "type": "stat",
@@ -459,8 +459,8 @@
   },
   {
    "id": "distance_10k",
-   "name": "Marathon Treads",
-   "desc": "Roll 10 km.",
+   "name": "Marathon Robot",
+   "desc": "Travel 10 km.",
    "icon": "map",
    "cond": {
     "type": "stat",

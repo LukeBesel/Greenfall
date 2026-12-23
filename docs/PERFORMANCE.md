@@ -2,6 +2,22 @@
 
 Targets, presets, how to measure, and what the draw-call pass changed.
 
+## First starts and freezes (23 Dec 2026)
+
+| Computer | What | Measured |
+|---|---|---|
+| M5, app 8f02ad6e, true first start | loader ready | 70 s, longest frame 0.9 s, 45 s of it waiting for shaders |
+| M5, Light setting, from source | loader ready | 21 s, then 11 s |
+| Intel MacBook, 6b86aa3c, true first start | loader ready | 357 s, about 7 minutes in all, one frame of 96 s |
+| Intel MacBook, later starts | loader ready | about 40 s |
+
+- **Shaders are nearly all of it.** Built one at a time on the M5, the 120 entries take 103 s. Almost every lit shader costs 1 to 1.5 s, so only fewer different shaders make a first start much shorter (PR 269).
+- **Light can freeze for good** when Godot's worker threads all wait for each other while shaders are built. 24 worker threads avoid it (PR 263). On a 4-core machine they make the longest frame worse (about 10 s against 4 s). The cure is Godot's own fix, #123312.
+- **Freezes in play, fixed by PR 246** and checked on a second MacBook: the scene at 25% clean, 2,000 ms to 265 ms; finding a hat, 600 ms to nothing.
+- **Still there:** building a skimmer costs 35 to 50 ms and a recycler 45 ms. The interface is the largest group of draw calls early on Low.
+- **Open:** the graphics chip of an Intel MacBook can hang. No cause found yet.
+- When you count long frames, leave out the ones that save a picture: each costs about 350 ms.
+
 ## Triangles on Low (22 Dec 2026)
 
 M5, 1920x1080, Low, 3D at 67%, `--fresh --orbit --no-intro --quality=0 --tri-split=DIR`.
@@ -25,6 +41,9 @@ Where the 3.41M of the start yard were (picture + shadows, thousands):
 | Litter 110, terrain 108, hinterland 93, crash site 78 + 24, weeds 78, Lumi 26 + 49 | | same |
 | **All passes, yard** | **3.41M, 1126 draws** | **2.98M, 1148 draws** |
 | **All passes, street** | **3.54M, 1159 draws** | **3.13M, 1188 draws** |
+
+23 Dec 2026: junk past 26 m draws from lighter shapes on Low (`JunkLod.lighter`, `FAR_OFF_M`): 680,000
+triangles became about 490,000 in the start yard (counted headless, copies x triangles). No more draw calls.
 
 What changed, on Low only:
 - **Parked vehicles** (`planet/street_vehicles.gd`): a batch has no culling of its own, so all 84
@@ -158,7 +177,8 @@ then travel or reload to see them).
 Renderer: Forward+ everywhere (Metal on macOS, MoltenVK fallback, OpenGL 3 if no RD driver
 works). Graphics > Renderer > "Light (Mobile)" writes `user://renderer_override.cfg` (wired
 through `application/config/project_settings_override`) and uses Godot's Mobile renderer after
-a restart; it always uses the Low look.
+a restart; it always uses the Low look. The same file gives Light at least 24 worker threads, because
+Godot 4.7 can otherwise stand still for good on a first launch (`LIGHT_WORKERS` in `autoload/Settings.gd`).
 
 ## Auto-detection (systems/quality_detect.gd, systems/quality_probe.gd)
 
@@ -1243,3 +1263,27 @@ What follows:
 - Parts with many draw calls and few triangles: Lumi (94), the landing pod (99), the hub frame (43),
   street power (26 for 240 triangles), town green (42 for 7k), cell plants (52 for 10k).
 
+## What the triangles of a Low frame are (23 Dec 2026)
+
+`--tri-split --tri-census` (tools/tri_split.gd) lists everything in view by group and distance, in
+the simpler version the engine picks for it, picture and shadow apart. Count at 1920x1080: a smaller
+window makes the engine pick simpler versions than a player gets.
+
+About 40% of the start yard's 2.57 million triangles is trash, most of it 40 to 80 m away. Of the rest
+the dearest part was detail nobody can see: every mesh the game builds in code (street furniture,
+lots, ruins, the landmark, merged batches) was drawn in full at any distance, because only imported
+files got simpler versions. `AutoLod.later(mesh, arrays)` (art/auto_lod.gd) now makes them on worker
+threads and puts them into the same mesh. Call it after building any mesh over 600 triangles that is
+not changed again and does not meet a neighbour edge to edge. `--no-auto-lod` leaves it out.
+
+With it: shadow twins on Low may stray 3.5 cm (LowDetail.SHADOW_STRAY_M), weeds are merged in squares
+of 24 m instead of one mesh a town, and pebbles on lots stop 35 m past the lot's edge.
+
+| Low, 1920x1080, 3D at 67%, all passes | Before | After | Draw calls |
+|---|---|---|---|
+| Start yard | 2,567,000 | 2,209,000 (-14%) | 981, now 992 |
+| Street with parked cars | 2,184,000 | 1,831,000 (-16%) | 770, now 769 |
+| Open street in Bellford | 2,748,000 | 2,203,000 (-20%) | 996, now 1,005 |
+
+By the fit above (0.08 ms a 100k triangles on an M5) this is 0.3 to 0.4 ms a frame there. It has not
+been timed on the Intel laptops.

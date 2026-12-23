@@ -181,7 +181,7 @@ static func hub_summary(crew: SphereCrew, hub: int) -> Dictionary:
 		# A Multibot can deliver between sweeps even while assigned to clean.
 		if u["role"] == "haul" or u["mode"] in ["to_bale", "to_depot"] or not (u.get("carry", []) as Array).is_empty():
 			delivers = true
-		var per_hour: float = hexes_per_hour(u)
+		var per_hour: float = hexes_per_hour(u) * crew.ground_pace(str(u["type"])) * crew.late_pace()
 		rate += per_hour
 		if busy(u):  # [v8bot] a robot cleaning while bales pile up is working, not waiting
 			working += 1

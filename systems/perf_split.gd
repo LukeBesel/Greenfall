@@ -197,9 +197,9 @@ static func _groups(w: Node) -> Array[Node]:
 
 static func _tris(n: Node) -> int:
 	if n is MeshInstance3D and (n as MeshInstance3D).is_visible_in_tree():
-		return SceneStats._tris((n as MeshInstance3D).mesh)
+		return DevHooks.tool("scene_stats")._tris((n as MeshInstance3D).mesh)
 	if n is MultiMeshInstance3D and (n as MultiMeshInstance3D).is_visible_in_tree():
 		var mm: MultiMesh = (n as MultiMeshInstance3D).multimesh
 		if mm and mm.mesh:
-			return (mm.visible_instance_count if mm.visible_instance_count >= 0 else mm.instance_count) * SceneStats._tris(mm.mesh)
+			return (mm.visible_instance_count if mm.visible_instance_count >= 0 else mm.instance_count) * DevHooks.tool("scene_stats")._tris(mm.mesh)
 	return 0

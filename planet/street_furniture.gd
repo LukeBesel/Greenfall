@@ -341,6 +341,7 @@ func _bench(p: Vector2, o: Vector2, reserve_only: bool = false) -> void:
 ## placements. A closed recycling box fits the fallen can's original body.
 var _litter: Array[Dictionary] = []
 var _bags: MultiMesh
+var _bin_views: Dictionary[MultiMesh, MultiMeshInstance3D] = {}
 var _fallen: MultiMesh
 var _boxes: MultiMesh
 
@@ -357,6 +358,7 @@ func _bin_batch(label: String, b: KitMesh.Builder, n: int) -> MultiMesh:
 	var view := MultiMeshInstance3D.new()
 	view.name = label
 	view.multimesh = mm
+	_bin_views[mm] = view
 	# A town-wide batch must not cull a nearby bin on an outer street
 	# just because the last spill on the other bank moved its centre.
 	var radius := town_r + 2.0
@@ -402,7 +404,7 @@ func show_bin_repairs(life: TownLife) -> void:
 			if life and life.repair_mix(seat.key) >= 0.5:
 				_slats[wood].set_instance_transform(fitted, seat.xf)
 				fitted += 1
-		_slats[wood].visible_instance_count = fitted
+		_show_count(_slats[wood], fitted)
 	if not _bags:
 		return
 	var bags := 0
@@ -419,10 +421,16 @@ func show_bin_repairs(life: TownLife) -> void:
 		if item.has("bin"):
 			_fallen.set_instance_transform(fallen, item.bin)
 			fallen += 1
-	_bags.visible_instance_count = bags
+	_show_count(_bags, bags)
 	if _fallen:
-		_fallen.visible_instance_count = fallen
-		_boxes.visible_instance_count = boxes
+		_show_count(_fallen, fallen)
+		_show_count(_boxes, boxes)
+
+
+## A batch with nothing in it still costs its draws, so it is hidden.
+func _show_count(mm: MultiMesh, n: int) -> void:
+	mm.visible_instance_count = n
+	_bin_views[mm].visible = n > 0
 
 
 func _bin(p: Vector2, _o: Vector2) -> void:

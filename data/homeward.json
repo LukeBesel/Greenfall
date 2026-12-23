@@ -4,7 +4,7 @@
   "start_ratio": 0.6,
   "chart_at": 0.5, "discover_at": 0.15,
   "planets": [
-    {"id": "verdance", "name": "Verdance", "type": "verdance", "seed": 4471, "mods": [], "nav": 0, "needs_tech": [["deep_drill", 0.68], ["tide_pump", 0.8], ["heat_core", 0.9], ["cryo_beacon", 0.97]],
+    {"id": "verdance", "name": "Verdance", "type": "verdance", "seed": 4471, "mods": [], "nav": 0, "needs_tech": [["deep_drill", 0.68], ["tide_pump", 0.8], ["cryo_beacon", 0.9], ["heat_core", 0.97]],
       "far_hub": {"keep": {"cells_per_min": 1.4, "per_level": 0.5, "per_robot": 0.6, "home": false}},
       "leave": {"pct": 0.15, "toast": "Your robots can keep working while we're away, Lumi.",
         "closed": {"hubs": 6, "hub_level": 2, "chart": "leave", "pct_opens": false, "toast": "Six bases awake, Lumi. Their robots can look after Verdance now."}},
@@ -35,8 +35,8 @@
   "tech": [
     {"id": "deep_drill", "name": "Deep Drill", "planet": "ochre", "at": 0.25, "desc": "Verdance needs Ochre's drill to recover beyond 68%."},
     {"id": "tide_pump", "name": "Tide Pump", "planet": "tidewell", "at": 0.25, "desc": "Verdance needs Tidewell's pump to recover beyond 80%."},
-    {"id": "cryo_beacon", "name": "Cryo Beacon", "planet": "rime", "at": 0.25, "desc": "Verdance needs this beacon from Rime for its final 3%."},
-    {"id": "heat_core", "name": "Heat Core", "planet": "anvil", "at": 0.25, "desc": "Verdance needs Anvil's forge heat to recover beyond 90%."}
+    {"id": "cryo_beacon", "name": "Cryo Beacon", "planet": "rime", "at": 0.25, "desc": "Verdance needs Rime's beacon to recover beyond 90%."},
+    {"id": "heat_core", "name": "Heat Core", "planet": "anvil", "at": 0.25, "desc": "Verdance needs Anvil's forge heat for its final 3%."}
   ],
   "relics": {
     "ochre_glass": {"name": "Ochre Sun-Glass", "desc": "Slag fused clear by the dune winds. It holds a little of Ochre's light."},

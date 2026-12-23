@@ -228,6 +228,10 @@ var _shut_try: float = 0.0
 var rescues: int = 0
 var _stalled_at := Vector3.INF
 var _stalled_for := 0.0
+var _hung_at := Vector3.INF
+var _hung_for := 0.0
+var _hung_way := Vector3.ZERO  # the first way he tried from there
+var _hung_back := false        # and he has tried the other way too
 
 
 ## A site can close around a walker without a hop, including on load.
@@ -246,7 +250,24 @@ func _stall_due(delta: float, trying: bool, at: Vector3) -> bool:
 	return true
 
 
-func _pocket_watch(delta: float, trying: bool) -> void:
+## Off the ground, and no nearer to anywhere after RESCUE_AFTER_S of trying, one way and then back
+## the other: he hangs between two walls or in a notch. Pushing at one wall from a crate is not that.
+func _hang_due(delta: float, wish: Vector3, at: Vector3) -> bool:
+	if at.distance_squared_to(_hung_at) > 0.25 or sphere.altitude(at) - sphere_motor.ride_height < 0.45:
+		_hung_at = at
+		_hung_for = 0.0
+		_hung_way = Vector3.ZERO
+		_hung_back = false
+	if wish.length() < 0.3:
+		return false
+	if _hung_way == Vector3.ZERO:
+		_hung_way = wish.normalized()
+	_hung_back = _hung_back or wish.normalized().dot(_hung_way) < -0.3
+	_hung_for += delta
+	return _hung_back and _hung_for >= RESCUE_AFTER_S
+
+
+func _pocket_watch(delta: float, trying: bool, wish: Vector3 = Vector3.ZERO) -> void:
 	if sphere_motor == null or world == null or not (world.get("field") is SphereField):
 		return
 	if _stall_due(delta, trying and not _shut and sphere_motor.grounded and not cine_hold, global_position):
@@ -257,6 +278,10 @@ func _pocket_watch(delta: float, trying: bool) -> void:
 		var os_: OrbitSites = OrbitSites.of(world)
 		if os_ != null and (os_.unstrand() or os_.fetch_wet_sled()):
 			return
+	# Hung up in a notch on top of something: he is not on the ground, so neither look sees it.
+	if not cine_hold and _hang_due(delta, wish, global_position) and can_hop():
+		_rescue()
+		return
 	if _shut_check > 0.0:
 		_shut_check -= delta
 		if _shut_check <= 0.0 and not sphere_motor.grounded:
@@ -295,6 +320,7 @@ func _rescue() -> void:
 	_shut = false
 	_shut_try = 0.0
 	_shut_check = 0.0
+	_hung_at = Vector3.INF
 	var t: TargetReach = TargetReach.for_world(world, true, self)
 	if t == null:
 		return
@@ -739,6 +765,9 @@ func _move(delta: float) -> void:
 		var cell_s: float = stat("boost_seconds")
 		if not is_equal_approx(sphere_motor.speed_mult, 1.0):
 			cell_s *= float(BoostCharge.cfg().get("sled_mult", 2.0))
+		# Frost or heat has stopped the booster (systems/thermal_control.gd): a held key runs nothing,
+		# so it costs no charge and the charge refills meanwhile.
+		boost = boost and thermal.reset_left <= 0.0
 		boost = boost_charge.tick(delta, boost and wish.length_squared() > 0.01, cell_s) and boost
 		if not cine_hold and input.get("enabled") != false:
 			var pushing := boost and wish.length_squared() > 0.01
@@ -753,7 +782,7 @@ func _move(delta: float) -> void:
 		sphere_motor.jump_hold = input.has_method("jump_held") and bool(input.call("jump_held"))
 		sphere_motor.step(self, wish, delta, boost, jump)
 		_aim_scoop(delta, wish)
-		_pocket_watch(delta, maxf(wish.length(), raw.length()) > 0.3 or sphere_motor.jump_hold)
+		_pocket_watch(delta, maxf(wish.length(), raw.length()) > 0.3 or sphere_motor.jump_hold, raw)
 	else:
 		var target: Vector3 = wish * speed
 		var hv := Vector3(velocity.x, 0.0, velocity.z)
@@ -1530,11 +1559,16 @@ func _at_controls() -> bool:
 	return _at_bay_controls() or Bellford.at_repair_controls(self) or Outposts.at_repair_controls(self) or _at_build_spot()
 
 
-## A marked build spot (a far base's Workbench, Locker, Bot Bay, the first rocket) that can be paid
-## for now. From its rim a bale can still be handled, as at the outposts.
+## A marked build spot (the trash bin, a far base's Workbench, Locker, Bot Bay, the first rocket, a
+## later planet's landing workbench) that can be paid for now: wherever its prompt shows, E builds.
 func _at_build_spot() -> bool:
 	var ia := world.get("interactables") as Interactables if world else null
-	return ia != null and ia.at_build(global_position, up(), PICKUP_RANGE - 0.25)
+	if ia == null:
+		return false
+	if ia.at_build(global_position, up()):
+		return true
+	var so := world.get("orbit") as SliceOrbit
+	return so != null and so.at_bench_spot() and ia.nearest(global_position).is_empty()
 
 
 ## Input and Juno share one choice, including when a bale is under the bench.
@@ -1543,6 +1577,8 @@ func pickup_target() -> JunkCube:
 		return null
 	if _cubing > 0.0:
 		# Only the bale that just came out may interrupt the closing hatch.
+		if _at_build_spot():
+			return null
 		if _cube_spawned and is_instance_valid(_ejected_bale) and _pickup_score(_ejected_bale) < PICKUP_RANGE and not _bench_first(_ejected_bale):
 			return _ejected_bale
 		return null
@@ -1563,6 +1599,8 @@ func _handle_interact() -> void:
 			var fresh := pickup_target()
 			if fresh:
 				pick_up(fresh)
+			elif _at_build_spot():
+				world.try_interact(self)
 		return
 	if input.interact_pressed():
 		# [v9a] The same order as the prompt (_update_hints): a bale in reach first.
@@ -1947,7 +1985,7 @@ func _update_hints(delta: float) -> void:
 			look = world.field.piece_pos[_look_pid]
 	if world and world.has_method("interact_prompt") and prompt == "":
 		prompt = world.interact_prompt(self)
-	if _cubing > 0.0 and near_cube == null:
+	if _cubing > 0.0 and near_cube == null and not _at_build_spot():
 		prompt = ""
 	model.look_toward(look)
 	_update_aim(delta)

@@ -38,10 +38,11 @@ func _draw() -> void:
 		"scoop":
 			draw_arc(c + Vector2(0, -r * 0.1), r * 0.6, 0.2, PI - 0.2, 16, color, r * 0.25)
 			draw_line(c + Vector2(-r * 0.7, -r * 0.6), c + Vector2(r * 0.7, -r * 0.6), color.lightened(0.3), r * 0.12)
-		"tread":
-			draw_rect(Rect2(c - Vector2(r * 0.75, r * 0.3), Vector2(r * 1.5, r * 0.6)), color.darkened(0.2))
-			for k: int in 3:
-				draw_circle(c + Vector2((k - 1) * r * 0.48, 0), r * 0.2, color.lightened(0.3))
+		"jets":  # a hovering body on two streams of air
+			draw_rect(Rect2(c + Vector2(-r * 0.6, -r * 0.6), Vector2(r * 1.2, r * 0.45)), color)
+			for k: int in 2:
+				var x: float = (k - 0.5) * r * 0.75
+				draw_colored_polygon(PackedVector2Array([c + Vector2(x - r * 0.2, -r * 0.05), c + Vector2(x + r * 0.2, -r * 0.05), c + Vector2(x, r * 0.7)]), color.lightened(0.3))
 		"stack":
 			for k: int in 3:
 				draw_rect(Rect2(c + Vector2(-r * 0.32 + (k % 2) * r * 0.06, r * 0.35 - k * r * 0.42), Vector2(r * 0.64, r * 0.38)), color.lightened(k * 0.12))

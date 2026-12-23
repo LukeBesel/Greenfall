@@ -92,11 +92,12 @@ func add_bulbs(list: Array) -> void:
 		pmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		pmi.visibility_range_end = 120.0
 		pmi.visibility_range_end_margin = StreetDressing.VIS_MARGIN
+		pmi.visible = false
 		add_child(pmi)
 		_pool_mats.append(pmat)
-		_pools.append(pmi)
 		_last_sheen = -1.0
-		add_groups([{"at": c / float(items.size()), "hex": h, "mats": [m, pmat], "lights": [], "lamps": spots}])
+		add_groups([{"at": c / float(items.size()), "hex": h, "mats": [m, pmat], "lights": [], "lamps": spots, "heads": mmi, "pool": pmi, "bulbs": items}])
+	_split_heads()
 
 
 const POOL_R: float = 9.0   # metres across (the art-light track's night: a lamp reaches 8-10 m)
@@ -105,8 +106,9 @@ const POOL_Y: float = 0.037  # 7 mm above the asphalt, below flattened packets a
 ## street lamps (all tracks together 16 on High, 4 on Low; engine limits, not yet measured on a Mac).
 const OMNIS_Q: Array[int] = [2, 6, 12, 12]
 const OMNI_ENERGY: float = 2.4
+var _dead: MultiMeshInstance3D = null
+var _dead_groups := PackedInt32Array()  # the groups whose heads it holds
 var _pool_mats: Array[ShaderMaterial] = []
-var _pools: Array[MultiMeshInstance3D] = []
 var _last_sheen: float = -1.0
 var _omnis: Array[OmniLight3D] = []
 var _omni_t: float = 0.0
@@ -153,8 +155,7 @@ func _process(delta: float) -> void:
 		_last_sheen = sheen
 		for m: ShaderMaterial in _pool_mats:
 			m.set_shader_parameter("night", sheen)
-		for p: MultiMeshInstance3D in _pools:
-			p.visible = sheen > 0.0  # by day they add black to the ground: a draw call each for nothing
+		_show_pools()
 	var omnis: int = OMNIS_Q[clampi(Settings.quality, 0, 3)]
 	_omni_t -= delta
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
@@ -204,10 +205,57 @@ func _process(delta: float) -> void:
 		l.visible = l.light_energy > 0.01
 
 
+## By day, and under a dead lamp, a pool adds black to the ground: a draw call each for nothing.
+func _show_pools() -> void:
+	for g: Dictionary in _groups:
+		if g.has("pool"):
+			(g["pool"] as MultiMeshInstance3D).visible = g["on"] and _last_sheen > 0.0
+
+
+## Low: the dead heads of all hexes in one batch, since cold glass is the same everywhere. A hex's
+## own batch shows once its lamps have power. The other presets keep a batch a hex.
+func _split_heads() -> void:
+	var low: bool = Settings.quality == Settings.Quality.LOW
+	var dead: Array = []
+	var which := PackedInt32Array()
+	for i: int in _groups.size():
+		var g: Dictionary = _groups[i]
+		if g.has("heads"):
+			(g["heads"] as MultiMeshInstance3D).visible = g["on"] or not low
+			if low and not g["on"]:
+				dead.append_array(g["bulbs"])
+				which.append(i)
+	if which == _dead_groups:
+		return
+	_dead_groups = which
+	if _dead == null:
+		_dead = MultiMeshInstance3D.new()
+		_dead.name = "DeadHeads"
+		_dead.multimesh = MultiMesh.new()
+		_dead.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+		_dead.multimesh.use_colors = true
+		_dead.multimesh.mesh = StreetLantern.panes()
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://art/shaders/street_glass.gdshader")
+		m.set_shader_parameter("energy", 3.0)
+		m.set_shader_parameter("power", 0.0)
+		_dead.material_override = m
+		_dead.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_dead.set_meta("street_power", true)
+		add_child(_dead)
+	_dead.visible = not dead.is_empty()
+	_dead.multimesh.instance_count = dead.size()
+	for i: int in dead.size():
+		_dead.multimesh.set_instance_transform(i, dead[i][0])
+		_dead.multimesh.set_instance_color(i, dead[i][1])
+
+
 func setup(p_field: HexField, p_levels: HexLevels, p_hub_level: int) -> void:
 	field = p_field
 	hex_levels = p_levels
 	hub_level = p_hub_level
+	if not Settings.changed.is_connected(_split_heads):
+		Settings.changed.connect(_split_heads)
 	if not EventBus.hex_level_changed.is_connected(_on_hex_level):
 		EventBus.hex_level_changed.connect(_on_hex_level)
 
@@ -259,3 +307,5 @@ func apply(animate: bool) -> void:
 			var n: Variant = g.get("node")
 			if n is Node3D and is_instance_valid(n):
 				(n as Node3D).transform = g["home"] if want else g.get("tilt", g["home"])
+	_split_heads()
+	_show_pools()

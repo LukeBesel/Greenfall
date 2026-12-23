@@ -535,9 +535,10 @@ func test_ochres_full_landing_bay_offers_one_affordable_level_for_the_existing_c
 	assert_eq(fleet.crew_size("clean"), fleet.crew_cap())
 	assert_eq(_build_row(fleet, "build_scoopie").state, "busy")
 	var price := Economy.upgrade_cost(ID).to_float()
-	var reserve := float(HubPlan.wake_cost("ochre").cubes) + float(FarYard.cost("ochre", "bench").cubes)
+	var reserve := float(HubPlan.wake_cost("ochre").cubes) + float(FarYard.cost("ochre", "bench").cubes) \
+			+ float(FarYard.cost("ochre", "bot_bay").cubes)
 	GameState.currencies.cubes = BigNum.from_float(reserve + price - 1)
-	assert_eq(BenchBots.opening_row(fleet, []), [], "keep the field bench and the Wheel funded")
+	assert_eq(BenchBots.opening_row(fleet, []), [], "keep the bench, the robot bay and the Wheel funded")
 	GameState.currencies.cubes = BigNum.from_float(reserve + price)
 	var order := ["bots", "build_sand_sifter"]
 	assert_eq(BenchBots.opening_row(fleet, order), order)

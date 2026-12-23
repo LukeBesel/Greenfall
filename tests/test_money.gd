@@ -133,6 +133,15 @@ func test_data_files_use_only_the_three() -> void:
 	assert_eq(bad, [] as Array[String], "legacy currency keys in data: %s" % ", ".join(bad))
 
 
+## WREN promised tokens for a finished request long after they had turned into Parts.
+func test_wren_names_requests_and_no_dropped_money() -> void:
+	var said: Array = (Economy.read_json("res://data/events.json") as Dictionary).get("wren", {}).get("contract_done", [])
+	assert_gt(said.size(), 0)
+	for line: Array in said:
+		var low := str(line[0]).to_lower()
+		assert_false("token" in low or "contract" in low, str(line[0]))
+
+
 func _scan(v: Variant, where: String, legacy: Dictionary, bad: Array[String]) -> void:
 	if v is Dictionary:
 		for k: Variant in v:
