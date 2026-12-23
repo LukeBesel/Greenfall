@@ -200,11 +200,11 @@ var dressing: Node3D  # holds the stand-in YardSlab (StreetDressing's)
 func _build_yard() -> void:
 	_board(BOARD_POS + Vector3(-1.3, 0, 0), true, true)
 	_board(Vector3(20.0, 0, 0.0), false, false)
-	var lk: MeshInstance3D = YardArt.locker().mi(0.12, "Locker")  # systems/camp/locker_cabinet.gd
+	var lk := Node3D.new()  # systems/camp/locker_cabinet.gd
 	lk.position = Vector3(-6.4, 0, 4.6)
 	lk.rotation.y = deg_to_rad(90.0)
 	add_child(lk)
-	YardArt.set_powered(lk, true)
+	YardModels.locker(lk)
 
 
 ## Batch 2: compost press, CD player stand, robot nursery (models only, no gameplay nodes).
@@ -339,7 +339,7 @@ func _build_bases() -> void:
 	bay.position = Vector3(140, 0, -12)
 	add_child(bay)
 	YardArt.set_powered(YardModels.bot_bay(bay)[1], DevHooks.has("bay-busy"))
-	var lk: MeshInstance3D = YardArt.locker().mi(0.12, "LockerBody")
+	var lk := Node3D.new()
 	lk.position = Vector3(146, 0, -12)
 	add_child(lk)
-	YardArt.set_powered(lk, true)
+	YardModels.locker(lk)

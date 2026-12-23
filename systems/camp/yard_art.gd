@@ -479,6 +479,9 @@ static func set_powered(root: Node, on: bool) -> void:
 	elif root is MeshInstance3D and root.has_meta("yard_part"):
 		root.set_meta("yard_on", on)
 		YardModels.show_state(root as MeshInstance3D)
+	elif root is MeshInstance3D and root.has_meta("yard_lamps"):
+		root.set_meta("yard_on", on)
+		YardModels.show_lamps(root as MeshInstance3D)
 	if root is Light3D and root.has_meta("yard_light"):
 		(root as Light3D).visible = on
 	if root is Node3D and root.has_meta("yard_shaft"):  # [art4b] a lit lantern's shaft of light
