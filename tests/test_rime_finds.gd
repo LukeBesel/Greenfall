@@ -128,3 +128,19 @@ func test_models_are_shared_and_leave_nothing() -> void:
 	var odd: Node3D = Props.build("no_such_thing")
 	assert_gt(Props.height("no_such_thing"), 0.0, "an unknown kind is a plain box, not a crash")
 	odd.free()
+
+
+func test_a_model_can_be_made_ahead_on_another_thread() -> void:
+	var plain: ArrayMesh = Props.mesh("sawn_cake")
+	Props._meshes.erase("sawn_cake")
+	var turns: int = 0
+	while not Props.prepare("sawn_cake") and turns < 600:
+		turns += 1
+		await get_tree().process_frame
+	assert_gt(turns, 0, "it is not made on the spot")
+	assert_lt(turns, 600, "it gets done")
+	assert_eq(Props.mesh("sawn_cake").get_aabb(), plain.get_aabb(), "the same model")
+	Props._meshes.erase("sawn_cake")
+	Props.prepare("sawn_cake")
+	assert_eq(Props.mesh("sawn_cake").get_aabb(), plain.get_aabb(), "asked for too early: it waits for the thread")
+	assert_true(Props._jobs.is_empty(), "no job left over")

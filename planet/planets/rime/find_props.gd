@@ -30,6 +30,7 @@ const KINDS: Array[String] = ["iced_spoon", "nailed_boot", "complaint_form", "lo
 	"shared_mug", "hot_bottle", "ukulele", "ringed_calendar", "party_hats", "sawn_cake", "brass_sun", "star_present"]
 
 static var _meshes: Dictionary = {}
+static var _jobs: Dictionary = {}  # kind -> [task, [its mesh]], while another thread makes it
 
 
 static func build(kind: String) -> Node3D:
@@ -49,31 +50,59 @@ static func height(kind: String) -> float:
 
 static func mesh(kind: String) -> ArrayMesh:
 	if not _meshes.has(kind):
-		var s := Sculpt.new()
-		match kind:
-			"iced_spoon": _iced_spoon(s)
-			"nailed_boot": _nailed_boot(s)
-			"complaint_form": _complaint_form(s)
-			"locked_kettle": _locked_kettle(s)
-			"short_chair": _short_chair(s)
-			"muffled_bell": _muffled_bell(s)
-			"line_tape": _line_tape(s)
-			"warm_trophy": _warm_trophy(s)
-			"soup_tin": _soup_tin(s)
-			"slate_game": _slate_game(s)
-			"hat_cactus": _hat_cactus(s)
-			"snow_globe": _snow_globe(s)
-			"shared_mug": _shared_mug(s)
-			"hot_bottle": _hot_bottle(s)
-			"ukulele": _ukulele(s)
-			"ringed_calendar": _ringed_calendar(s)
-			"party_hats": _party_hats(s)
-			"sawn_cake": _sawn_cake(s)
-			"brass_sun": _brass_sun(s)
-			"star_present": _star_present(s)
-			_: s.box(WOOL, CREAM, Vector3(0.24, 0.24, 0.24), _at(0, 0.12, 0))
-		_meshes[kind] = s.mesh()
+		if _jobs.has(kind):
+			_take(kind)
+		else:
+			_meshes[kind] = _make(kind)
 	return _meshes[kind]
+
+
+## Making a model takes 5 to 50 ms, a hitch in play. Ask for it some seconds ahead, again and again until
+## it says true: it is made on another thread, and build() then costs nothing.
+static func prepare(kind: String) -> bool:
+	if _meshes.has(kind):
+		return true
+	if not _jobs.has(kind):
+		for k: int in [WOOL, PAINT, METAL, ICE, GLOW]:
+			Sculpt.stuff(k)  # the shared materials are made here, not over there
+		var out: Array = []
+		_jobs[kind] = [WorkerThreadPool.add_task(func() -> void: out.append(_make(kind)), false, "Rime find"), out]
+	elif WorkerThreadPool.is_task_completed(_jobs[kind][0]):
+		_take(kind)
+	return _meshes.has(kind)
+
+
+static func _take(kind: String) -> void:
+	WorkerThreadPool.wait_for_task_completion(_jobs[kind][0])
+	_meshes[kind] = _jobs[kind][1][0]
+	_jobs.erase(kind)
+
+
+static func _make(kind: String) -> ArrayMesh:
+	var s := Sculpt.new()
+	match kind:
+		"iced_spoon": _iced_spoon(s)
+		"nailed_boot": _nailed_boot(s)
+		"complaint_form": _complaint_form(s)
+		"locked_kettle": _locked_kettle(s)
+		"short_chair": _short_chair(s)
+		"muffled_bell": _muffled_bell(s)
+		"line_tape": _line_tape(s)
+		"warm_trophy": _warm_trophy(s)
+		"soup_tin": _soup_tin(s)
+		"slate_game": _slate_game(s)
+		"hat_cactus": _hat_cactus(s)
+		"snow_globe": _snow_globe(s)
+		"shared_mug": _shared_mug(s)
+		"hot_bottle": _hot_bottle(s)
+		"ukulele": _ukulele(s)
+		"ringed_calendar": _ringed_calendar(s)
+		"party_hats": _party_hats(s)
+		"sawn_cake": _sawn_cake(s)
+		"brass_sun": _brass_sun(s)
+		"star_present": _star_present(s)
+		_: s.box(WOOL, CREAM, Vector3(0.24, 0.24, 0.24), _at(0, 0.12, 0))
+	return s.mesh()
 
 
 static func _at(x: float, y: float, z: float, deg := Vector3.ZERO, size := Vector3.ONE) -> Transform3D:
