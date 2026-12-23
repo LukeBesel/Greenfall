@@ -459,10 +459,15 @@ func _draw_marker() -> void:
 	_dist_text(at - dir * 24.0 + Vector2(0, 4.0), dist)
 
 
+## [a11y] The caption size at the Text size setting (a text drawn here is no Label: ReadableUI misses it).
+static func dist_px() -> int:
+	return ReadableUI.size_for(HudReadable.PX_CAPTION)
+
+
 ## "12 m" centred on a point, in the HUD's caption size with its halo.
 func _dist_text(at: Vector2, dist: float) -> void:
 	var f: Font = HudReadable.font()
-	var px: int = HudReadable.PX_CAPTION
+	var px: int = dist_px()
 	var t := Waypoint.Badge.distance_text(dist)
 	var w: float = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var p := Vector2(at.x - w * 0.5, at.y)

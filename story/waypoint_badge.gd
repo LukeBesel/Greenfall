@@ -121,10 +121,20 @@ static func distance_text(metres: float) -> String:
 	return Objectives.dist_text(metres) if metres >= 100.0 else TranslationServer.translate("%d m") % roundi(metres)
 
 
+## [a11y] The distance at the Text size setting (a text drawn here is no Label: ReadableUI misses it),
+## as far as its 84 px allow.
+static func distance_px(font: Font, caption: String) -> int:
+	var px := ReadableUI.size_for(16)
+	while px > 16 and font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 84.0:
+		px -= 1
+	return px
+
+
 static func draw_distance(item: CanvasItem, font: Font, caption: String) -> void:
-	var at := Vector2(-42, 35)
-	item.draw_string_outline(font, at, caption, HORIZONTAL_ALIGNMENT_CENTER, 84, 16, 5, INK)
-	item.draw_string(font, at, caption, HORIZONTAL_ALIGNMENT_CENTER, 84, 16, LIGHT)
+	var px := distance_px(font, caption)
+	var at := Vector2(-42, 35.0 + roundf((px - 16) * 0.7))  # larger digits grow away from the badge
+	item.draw_string_outline(font, at, caption, HORIZONTAL_ALIGNMENT_CENTER, 84, px, 5, INK)
+	item.draw_string(font, at, caption, HORIZONTAL_ALIGNMENT_CENTER, 84, px, LIGHT)
 
 
 ## A hollow diamond distinguishes a side signal from the solid mission badge
