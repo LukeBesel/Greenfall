@@ -85,6 +85,7 @@ static func end() -> void:
 			parts.append("%s %d frames %d ms" % [r[2], r[1], int(r[0] / 1000.0)])
 		print("[budget] frames handed back, by yield (label: frames, time in those frames): " + "; ".join(parts))
 		_by_label.clear()
+		_step_seen.clear()
 	MeshData.clear()
 	current = null
 
@@ -153,6 +154,31 @@ static func pause(at: String = "") -> void:
 	b._slice_us = loading_slice_us(b._frame_us, OS.get_name() == "macOS")
 	if b.play_slice_us > 0:
 		b._slice_us = b.play_slice_us  # [v3city] in play: a fixed few ms a frame
+
+
+## Waits, drawing frames, while `busy` says so: for a file on a loader thread or a worker's task.
+## Between two pictures it serves the renderer. A thread that makes a mesh, a material or a picture
+## stands still until the main thread takes its order, and with one turn a frame the 115 files of a
+## start took 11 s; on one thread they are read in 1.2 s.
+const SERVE_US: int = 12000  # a frame, of all who wait together
+static var _served_frame: int = -1
+static var _served_us: int = 0
+
+
+static func wait_while(busy_now: Callable, at: String) -> void:
+	while current != null and busy_now.call():
+		var frame: int = Engine.get_process_frames()
+		if frame != _served_frame:
+			_served_frame = frame
+			_served_us = 0
+		var t0: int = Time.get_ticks_usec()
+		while busy_now.call() and _served_us + Time.get_ticks_usec() - t0 < SERVE_US:
+			RenderingServer.force_sync()
+			FileLine.move()
+			OS.delay_usec(100)
+		_served_us += Time.get_ticks_usec() - t0
+		if busy_now.call():
+			await pause(at)
 
 
 ## Yield only if this frame's slice is used up.
@@ -254,8 +280,7 @@ static func running(task_id: int) -> bool:
 static func join(task_id: int) -> void:
 	if task_id < 0:
 		return
-	while current != null and _tasks.has(task_id) and not WorkerThreadPool.is_task_completed(task_id):  # [v6qa] _prune may have waited it already
-		await pause("join")
+	await wait_while(running.bind(task_id), "join")  # [v6qa] _prune may have waited it already
 	if not _tasks.has(task_id):  # [v6qa] waited already (_prune)
 		return
 	while not WorkerThreadPool.is_task_completed(task_id):  # [v10quit] blocking (no budget): see finish_pending
@@ -271,10 +296,12 @@ static func join_group(group_id: int, elements: int = 0) -> void:
 	if group_id < 0:
 		return
 	var start := current._sub if current else 0.0
-	while current != null and _groups.has(group_id) and not WorkerThreadPool.is_group_task_completed(group_id):  # [v6qa]
+	await wait_while(func() -> bool:
+		if not _groups.has(group_id) or WorkerThreadPool.is_group_task_completed(group_id):  # [v6qa]
+			return false
 		if elements > 0:
 			sub(lerpf(start, 1.0, float(WorkerThreadPool.get_group_processed_element_count(group_id)) / elements))
-		await pause("join")
+		return true, "join")
 	if not _groups.has(group_id):  # [v6qa]
 		return
 	while not WorkerThreadPool.is_group_task_completed(group_id):  # [v10quit] see finish_pending
@@ -305,9 +332,6 @@ static func finish_pending() -> void:
 	_groups.clear()
 	_task_refs.clear()
 	_group_refs.clear()
-	for path: String in _fetching:  # [v6qa]
-		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			ResourceLoader.load_threaded_get(path)
 	_fetching.clear()
 	FileLine.drop()
 
@@ -357,8 +381,10 @@ static func fetch(path: String) -> Resource:
 		return null
 	if not _fetching.has(path) and not _request(path):
 		return null
-	while current != null and FileLine.busy(path):
-		await pause("load " + path.get_file())
+	var t0: int = Time.get_ticks_msec()
+	await wait_while(FileLine.busy.bind(path), "load " + path.get_file())
+	if lap_on and Time.get_ticks_msec() - t0 > 60:
+		print("[file] waited %d ms for %s" % [Time.get_ticks_msec() - t0, path])
 	if not _fetching.erase(path):  # another fetch() took it
 		return load(path)
 	return FileLine.take(path)
@@ -378,9 +404,10 @@ static func ahead(paths: PackedStringArray) -> void:
 ## thread that needs one of them sleeps without serving the renderer, and a loader thread may be
 ## waiting for just that: neither would ever go on.
 static func files_in(more: PackedStringArray = []) -> void:
+	FileLine.nothing_else = true
 	for path: String in PackedStringArray(_fetching.keys()) + more:
-		while current != null and FileLine.busy(path):
-			await pause("files")
+		await wait_while(FileLine.busy.bind(path), "files")
+	FileLine.nothing_else = false
 
 
 static func _request(path: String) -> bool:
@@ -412,6 +439,31 @@ static func lap(label: String) -> void:
 		print("[lap] %.0f ms (cpu %.0f): %s" % [(now - _lap_us) / 1000.0, (cpu - _lap_cpu) / 1000.0, label])
 	_lap_us = now
 	_lap_cpu = cpu
+
+
+## --load-report: one line for each big step of a load, "[step] ms since the last one, ms since the engine
+## started: name". Together they are the whole way from the start to play.
+static var _step_ms: int = 0
+static var _step_seen: Dictionary = {}  # yield label -> usec counted already
+
+
+static func step(label: String) -> void:
+	if not DevHooks.has("load-report"):
+		return
+	var now: int = Time.get_ticks_msec()
+	var waited: Dictionary = {}  # what the frames handed back since the last step waited for
+	var sum: float = 0.0
+	for k: String in _by_label:
+		var ms: float = (_by_label[k][1] - _step_seen.get(k, 0)) / 1000.0
+		if ms > 0.0:
+			waited[k] = ms
+			sum += ms
+		_step_seen[k] = _by_label[k][1]
+	var names: Array = waited.keys()
+	names.sort_custom(func(x: String, y: String) -> bool: return waited[x] > waited[y])
+	var most: String = ", ".join(names.slice(0, 4).map(func(k: String) -> String: return "%s %d" % [k, waited[k]]))
+	print("[step] %6d ms, at %6d: %s (work %d, frames between %d: %s)" % [now - _step_ms, now, label, now - _step_ms - sum, sum, most])
+	_step_ms = now
 
 
 ## [v5load] This thread's CPU time (Linux: /proc/thread-self/schedstat), or 0. Wall-clock slices on

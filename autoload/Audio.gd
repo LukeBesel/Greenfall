@@ -93,10 +93,9 @@ static var _early: Dictionary = {}
 ## autoload/FirstPicture.gd while the window shows its first picture. No autoload exists then:
 ## nothing here may ask one. Without this call _ready() makes the same sounds itself.
 static func make_early() -> void:
-	var a: Node = (load("res://autoload/Audio.gd") as GDScript).new()
-	var rng: RandomNumberGenerator = a.get("_rng")
-	rng.seed = 1234
-	a.call("_generate_all")
+	_early = MadeSounds.group("start")
+	if _early.is_empty():
+		_early = _make_start()
 	# The recorded effects too: held here, _load_recorded() finds them in memory.
 	var files: Array = []
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sound_files.json"))
@@ -104,8 +103,17 @@ static func make_early() -> void:
 		for file: String in takes:
 			if ResourceLoader.exists("res://audio/sfx/" + file):
 				files.append(load("res://audio/sfx/" + file))
-	_early = {"sounds": a.get("_sounds"), "loops": a.get("_loops"), "rng": rng.state, "music": _music_set(), "files": files}
+	_early["files"] = files
+
+
+static func _make_start() -> Dictionary:
+	var a: Node = (load("res://autoload/Audio.gd") as GDScript).new()
+	var rng: RandomNumberGenerator = a.get("_rng")
+	rng.seed = 1234
+	a.call("_generate_all")
+	var out: Dictionary = {"sounds": a.get("_sounds"), "loops": a.get("_loops"), "rng": rng.state, "music": _music_set()}
 	a.free()
+	return out
 
 
 static func _music_set() -> Dictionary:

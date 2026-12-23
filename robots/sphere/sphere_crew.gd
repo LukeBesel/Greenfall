@@ -235,6 +235,7 @@ var _ground: float = 1.0
 var _late_for: String = "?"
 var _late_frame: int = -1
 var _late: float = 1.0
+var _late_unseen: float = 1.0
 static var _late_cfg: Dictionary = {}
 
 
@@ -250,24 +251,40 @@ func ground_pace(type_id: String) -> float:
 
 ## What is left of a crew's speed by how clean its planet is (data/crew_pace.json): 1 on Verdance and
 ## through the first 15%, then less, since the trash that is left lies deeper. One more robot helps
-## in full at any time.
+## in full at any time. This is the pace of robots in sight, of the bases and of trips away.
 func late_pace() -> float:
-	var frame := Engine.get_process_frames()
-	if _late_frame != frame or _late_for != planet_id:
-		_late_frame = frame
-		_late_for = planet_id
-		_late = late_pace_at(planet_id, Homeward.stored_pct(Homeward.planet_index(planet_id)))
+	_read_late()
 	return _late
 
 
-static func late_pace_at(pid: String, clean: float) -> float:
+## The pace of one robot. Out of Lumi's sight it is lower: most of a robot's time goes into the way
+## from hex to hex, which no pace slows, and robots that slow would look broken up close.
+func late_pace_of(u: Dictionary) -> float:
+	_read_late()
+	return _late if u.get("bot") != null else _late_unseen
+
+
+func _read_late() -> void:
+	var frame := Engine.get_process_frames()
+	if _late_frame == frame and _late_for == planet_id:
+		return
+	_late_frame = frame
+	_late_for = planet_id
+	var clean := Homeward.stored_pct(Homeward.planet_index(planet_id))
+	_late = late_pace_at(planet_id, clean)
+	_late_unseen = late_pace_at(planet_id, clean, "unseen")
+
+
+## `key`: "pace" (in sight, bases, trips away) or "unseen".
+static func late_pace_at(pid: String, clean: float, key: String = "pace") -> float:
 	if pid == "verdance" or not PlanetCfg.has(pid):
 		return 1.0
 	if _late_cfg.is_empty():
-		_late_cfg = (Economy.read_json("res://data/crew_pace.json") as Dictionary)["late_work"]
-	var c: Dictionary = _late_cfg.merged(PlanetCfg.value(pid, "late_work", {}) as Dictionary, true)
+		_late_cfg = Economy.read_json("res://data/crew_pace.json")
+	var c: Dictionary = (_late_cfg["late_work"] as Dictionary).merged((_late_cfg["planets"] as Dictionary).get(pid, {}) as Dictionary, true)
+	c.merge(PlanetCfg.value(pid, "late_work", {}) as Dictionary, true)
 	var from: float = float(c["from"])
-	return lerpf(1.0, clampf(float(c["pace"]), 0.1, 1.0), clampf((clean - from) / maxf(float(c["full"]) - from, 0.001), 0.0, 1.0))
+	return lerpf(1.0, clampf(float(c[key]), 0.05, 1.0), clampf((clean - from) / maxf(float(c["full"]) - from, 0.001), 0.0, 1.0))
 
 
 func work_rate(type_id: String, tier: int) -> float:
@@ -2504,7 +2521,7 @@ func _stat(type_id: String, stat_id: String, tier: int) -> float:
 
 ## CrewRate.unit_rate and SphereRobotKinds.stat_speed, by way of _stat.
 func _unit_rate(u: Dictionary) -> float:
-	return _stat(str(u["type"]), "scoop_rate", int(u["tier"])) * 0.35 * 0.9 * ground_pace(str(u["type"])) * late_pace()
+	return _stat(str(u["type"]), "scoop_rate", int(u["tier"])) * 0.35 * 0.9 * ground_pace(str(u["type"])) * late_pace_of(u)
 
 
 func _stat_speed(u: Dictionary) -> float:

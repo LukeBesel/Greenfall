@@ -1,8 +1,17 @@
 {
-  "_doc": "How the crews of planets 2 to 5 slow down once a planet's story is on its way (robots/sphere/sphere_crew.gd late_pace). Up to 'from' of the planet clean they work at full speed, then ease down to 'pace' of it at 'full' and stay there: the trash that is left lies deeper. It follows the planet, not the crew, so one more robot always helps in full. Without it about 75 robots finished Ochre three hours of play before Lucas's goal for 100%. A planet.json can carry its own \"late_work\" block; Verdance has none and never slows.",
+  "_doc": "How the crews of planets 2 to 5 slow down once a planet's story is on its way (robots/sphere/sphere_crew.gd late_pace_at). Up to 'from' of the planet clean they work at full speed, then ease down until 'full' and stay there: the trash that is left lies deeper. 'pace' is for robots in Lumi's sight, the bases' own cleaning and trips away; 'unseen' for robots out of sight, which spend most of their time driving from hex to hex. It follows the planet, not the crew, so one more robot always helps in full. With pace 0.35 for all, 75 robots still finished Ochre at about minute 230 of a test play (goal 360). 'planets' has what differs per planet; a planet.json can carry its own \"late_work\" block on top. Verdance never slows.",
   "late_work": {
     "from": 0.15,
     "full": 0.3,
-    "pace": 0.35
+    "pace": 0.35,
+    "unseen": 0.15
+  },
+  "planets": {
+    "ochre": {
+      "unseen": 0.12
+    },
+    "tidewell": {
+      "unseen": 0.2
+    }
   }
 }

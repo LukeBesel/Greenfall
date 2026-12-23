@@ -553,7 +553,7 @@ static func _steer(p: Patch, dir: Vector3, ahead: float, prefer: int) -> Vector3
 ## A way round from Lumi toward `target` over a 0.5 m map (41 m across) of what stands from knee to
 ## chest height, his body's width clear, on land: waypoints to the free cell nearest the target
 ## (WalkOpening._plan_path, wider).
-static func _plan_path(so: SliceOrbit, p: Patch, target: Vector3) -> Array[Vector3]:
+static func _plan_path(so: SliceOrbit, p: Patch, target: Vector3, N: int = 41) -> Array[Vector3]:
 	var out: Array[Vector3] = []
 	var space: PhysicsDirectSpaceState3D = p.get_world_3d().direct_space_state
 	var u: Vector3 = p.global_position.normalized()
@@ -564,7 +564,6 @@ static func _plan_path(so: SliceOrbit, p: Patch, target: Vector3) -> Array[Vecto
 	q.shape = box
 	q.collision_mask = p.collision_mask
 	q.exclude = [p.get_rid()]
-	const N: int = 41
 	var w: int = 2 * N + 1
 	var at: Callable = func(i: int) -> Vector3:
 		return p.global_position + fr.x * ((i % w - N) * 0.5) + fr.z * ((i / w - N) * 0.5)

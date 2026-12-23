@@ -87,12 +87,12 @@ static func run(tree: SceneTree) -> void:
 			await DevHooks.wait_wall_for(wait)  # the yard's own checks (--faryard-reach) run a few seconds after landing
 			continue
 		if sky:
-			var lt: float = LightTour.local_time_for("noon", sky.sky_frame.transposed() * core) - 0.1
+			var lt: float = DevHooks.tool("light_tour").local_time_for("noon", sky.sky_frame.transposed() * core) - 0.1
 			sky.time_of_day = lt
 			sky.spin = sky.phase_for(lt, core)
 			sky.frozen = true
 			sky.weather_frozen = true
-		LightTour._hud(w, false)
+		DevHooks.tool("light_tour")._hud(w, false)
 		for st: String in stages:
 			sm.set_level(i, int(st))
 			await DevHooks.wait_wall_for(wait)

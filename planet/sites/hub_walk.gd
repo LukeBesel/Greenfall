@@ -83,7 +83,7 @@ static func run_dev(hp: HubPurpose) -> void:
 		DevHooks.args["rocket-tier"] = str(RocketTiers.max_tier())
 	await tree.create_timer(DevHooks.get_f("hub-walkthrough", 3.0)).timeout
 	if DevHooks.has("fresh") and not Hub.rocket_built():
-		WalkBellford.stage_route()
+		DevHooks.tool("walk_bellford").stage_route()
 	var errs := ErrCount.new()
 	OS.add_logger(errs)
 	var fw := FrameWatch.new()
