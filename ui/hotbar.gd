@@ -397,7 +397,24 @@ static func readout_face(text: String, px: int) -> Font:
 	return face
 
 
+## [a11y] The Text size setting for a text drawn here (ReadableUI reaches Labels only): as much of it
+## as `room` allows, and never less than the size of 100%. `face` null: the condensed one, for a text
+## that changes to it when it is long.
+static func text_px(text: String, asked: int, room: float, face: Font = null) -> int:
+	var narrow: Font = face if face else UITheme.face("cond_semibold")
+	var px := ReadableUI.size_for(asked)
+	while px > asked and narrow.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room:
+		px -= 1
+	return px
+
+
+## The baseline that keeps a line in the middle of its 24 px plate: 17 at 14 px, capitals are 0.7 high.
+static func _plate_line(px: int) -> float:
+	return 17.0 + roundf((px - HudReadable.PX_BODY) * 0.35)
+
+
 func _readout(x: float, y: float, text: String, px: int, color: Color) -> void:
+	px = text_px(text, px, READOUT_W)
 	var face := readout_face(text, px)
 	draw_string(face, Vector2(x - READOUT_W * 0.5, y), text, HORIZONTAL_ALIGNMENT_CENTER, READOUT_W, px, color)
 
@@ -453,8 +470,8 @@ func _draw_level(cx: float, y: float, top: float) -> void:
 ## A small tab attached to the dock. The hexagon distinguishes this local
 ## reading from the whole district in the corner. Clear ground gets a tick.
 func _draw_ground(cx: float, top: float) -> void:
-	var px := HudReadable.PX_BODY
 	var face := UITheme.face("semibold", 1)
+	var px := text_px(ground_status, HudReadable.PX_BODY, LEVEL_W - 16.0 - 49.0, face)
 	var w := ceilf(face.get_string_size(ground_status, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
 	var width := minf(LEVEL_W - 16.0, maxf(132.0, w + 49.0))
 	var plate := _beside_music(Rect2(roundf(cx - width * 0.5), top - 26.0, width, 26.0))
@@ -513,23 +530,32 @@ static func reward_items(paid: Dictionary) -> Array[Dictionary]:
 	return items
 
 
-func _reward_width(face: Font) -> float:
+func _reward_width(face: Font, px: int = ReadableUI.size_for(HudReadable.PX_BODY)) -> float:
 	var width := 0.0
 	for item: Dictionary in _reward:
 		if item.id != "":
 			width += 21.0
-		width += ceilf(face.get_string_size(item.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + 12.0
+		width += ceilf(face.get_string_size(item.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x) + 12.0
 	return width + 12.0  # 12 px on each end and between pairs
+
+
+## The largest size, up to the Text size setting, at which the whole reward fits.
+func _reward_px(room: float) -> int:
+	var px := ReadableUI.size_for(HudReadable.PX_BODY)
+	while px > HudReadable.PX_BODY and _reward_width(UITheme.face("cond_semibold"), px) > room:
+		px -= 1
+	return px
 
 
 func _draw_reward(cx: float, top: float, alpha: float) -> void:
 	var face := _font
 	var w := minf(size.x, _reward_width(face))
 	var plate := _beside_music(Rect2(roundf(cx - w * 0.5), top - 28.0, w, 24.0))
-	if _reward_width(face) > plate.size.x:
+	var px := _reward_px(plate.size.x)
+	if _reward_width(face, px) > plate.size.x:
 		face = UITheme.face("cond_semibold")
 	draw_plate(self, plate, 6.0, Color(PANEL, PANEL.a * alpha), Color(EDGE, EDGE.a * alpha))
-	var x := plate.position.x + 12.0 + maxf(0.0, floorf((plate.size.x - _reward_width(face)) * 0.5))
+	var x := plate.position.x + 12.0 + maxf(0.0, floorf((plate.size.x - _reward_width(face, px)) * 0.5))
 	for item: Dictionary in _reward:
 		var ink := UITheme.CREAM
 		if item.id != "":
@@ -539,18 +565,20 @@ func _draw_reward(cx: float, top: float, alpha: float) -> void:
 		var room := plate.end.x - x - 8.0
 		if room <= 0.0:
 			break
-		draw_string(face, Vector2(x, plate.position.y + 17.0), item.text, HORIZONTAL_ALIGNMENT_LEFT, room, 14, Color(ink, alpha))
-		x += ceilf(face.get_string_size(item.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + 12.0
+		draw_string(face, Vector2(x, plate.position.y + _plate_line(px)), item.text, HORIZONTAL_ALIGNMENT_LEFT, room, px, Color(ink, alpha))
+		x += ceilf(face.get_string_size(item.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x) + 12.0
 
 
 func _feedback(cx: float, top: float, message: String, alpha: float) -> void:
-	var w := minf(size.x, ceilf(_font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + 26.0)
+	var px := text_px(message, HudReadable.PX_BODY, size.x - 16.0)
+	var w := minf(size.x, ceilf(_font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x) + 26.0)
 	var plate := _beside_music(Rect2(cx - w * 0.5, top - 28.0, w, 24.0))
+	px = text_px(message, HudReadable.PX_BODY, plate.size.x - 16.0)
 	var face := _font
-	if face.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 16.0 > plate.size.x:
+	if face.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 16.0 > plate.size.x:
 		face = UITheme.face("cond_semibold")
 	draw_plate(self, plate, 6.0, Color(PANEL, PANEL.a * alpha), Color(EDGE, EDGE.a * alpha))
-	draw_string(face, plate.position + Vector2(8, 17), message, HORIZONTAL_ALIGNMENT_CENTER, plate.size.x - 16.0, 14, Color(CYAN, alpha))
+	draw_string(face, plate.position + Vector2(8, _plate_line(px)), message, HORIZONTAL_ALIGNMENT_CENTER, plate.size.x - 16.0, px, Color(CYAN, alpha))
 
 
 func _draw_slots(cx: float, y: float) -> void:
@@ -813,7 +841,8 @@ func _draw_press_cue(canvas: Control, center: Vector2, left: float) -> void:
 
 func _draw_hopper(cx: float, y: float) -> void:
 	var count := chest_text(patch.compartment.reserved_fill(), patch.capacity()) if patch else ""
-	var count_w := _font.get_string_size(count, HORIZONTAL_ALIGNMENT_LEFT, -1, HudReadable.PX_BODY).x
+	var px := ReadableUI.size_for(HudReadable.PX_BODY)  # the gauge beside it gives way (gauge_width)
+	var count_w := _font.get_string_size(count, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var width := gauge_width(count_w)
 	var x0: float = cx - LEVEL_W * 0.5 + 18.0
 	var band: Array = Economy.cube_rules.get("perfect_band", [0.9, 1.0])
@@ -844,4 +873,4 @@ func _draw_hopper(cx: float, y: float) -> void:
 			_draw_press_cue(self, center, x0)
 	if patch:
 		var text_ink: Color = _hopper_color() if scoring else Color.WHITE
-		_text(Vector2(cx + LEVEL_W * 0.5 - 18.0, y + 6.0), count, HudReadable.PX_BODY, text_ink, HORIZONTAL_ALIGNMENT_RIGHT, false)
+		_text(Vector2(cx + LEVEL_W * 0.5 - 18.0, y + 6.0), count, px, text_ink, HORIZONTAL_ALIGNMENT_RIGHT, false)
