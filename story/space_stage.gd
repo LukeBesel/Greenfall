@@ -1180,18 +1180,56 @@ func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35
 	tw.tween_property(light, "light_energy", 0.0, 0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tw.chain().tween_interval(0.3)
 	tw.chain().tween_callback(n.queue_free)
-	sparks(pos, int(16 * clampf(scale_k, 0.5, 2.0)), 14.0 * scale_k)
+	# Small hits throw short, thin sparks. From full size up they stay one metre streaks.
+	sparks(pos, int(16 * clampf(scale_k, 0.5, 2.0)), 14.0 * scale_k, Vector3.ZERO, minf(scale_k, 1.0))
 	if chunks:
 		debris(pos, 5, 5.0 * scale_k, 0.5 * scale_k)
 	shake = maxf(shake, 0.4 * scale_k)
 
 
+## Something gentle happens here (the seedlings are home): a soft glow that swells and fades over
+## `dur` seconds with its light on what stands around it, and a few small leaves lifting out of it.
+func soft_glow(pos: Vector3, radius: float, col: Color, leaves: int = 0, dur: float = 2.6) -> void:
+	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
+	var n := Node3D.new()
+	n.name = "SoftGlow"
+	holder.add_child(n)
+	n.global_position = pos
+	var ball := MeshInstance3D.new()
+	ball.mesh = ProcMesh.sphere(1.0, 24, 14)
+	var m: ShaderMaterial = glow_mat(col, 2.6, 0.0)
+	ball.material_override = m
+	ball.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ball.scale = Vector3.ONE * radius * 0.7
+	n.add_child(ball)
+	var light := OmniLight3D.new()
+	light.light_color = col
+	light.light_energy = 0.0
+	light.omni_range = radius * 5.0
+	light.light_specular = 0.0  # no green dot in Lumi's visor
+	light.shadow_enabled = false
+	n.add_child(light)
+	var rise := dur * 0.3
+	var tw := n.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(ball, "scale", Vector3.ONE * radius, dur).set_ease(Tween.EASE_OUT)
+	tw.tween_property(m, "shader_parameter/strength", 0.4, rise).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(light, "light_energy", 1.1, rise).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(m, "shader_parameter/strength", 0.0, dur - rise).set_ease(Tween.EASE_IN_OUT).set_delay(rise)
+	tw.tween_property(light, "light_energy", 0.0, dur - rise).set_ease(Tween.EASE_IN_OUT).set_delay(rise)
+	tw.chain().tween_callback(n.queue_free)
+	for i: int in leaves:
+		var a := TAU * (i + randf() * 0.6) / leaves
+		var out := Vector3(cos(a), 0.0, sin(a))
+		leaf(pos + out * radius * randf_range(0.15, 0.4), out * randf_range(0.02, 0.07) + Vector3.UP * randf_range(0.16, 0.34), 0.28, 0.25)
+
+
 ## [g9film] Sparks: short white-hot streaks flying straight out and dying in under a second.
+## `size_` scales their length and thickness (1 = about a metre long, for a hit on the ark).
 var _spark_mat: StandardMaterial3D
 var _spark_mesh: BoxMesh
 
 
-func sparks(pos: Vector3, count: int, speed: float, dir := Vector3.ZERO) -> void:
+func sparks(pos: Vector3, count: int, speed: float, dir := Vector3.ZERO, size_: float = 1.0) -> void:
 	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
 	if _spark_mat == null:
 		_spark_mat = Mats.lamp(Color(1.0, 0.72, 0.4), 5.0)
@@ -1206,7 +1244,7 @@ func sparks(pos: Vector3, count: int, speed: float, dir := Vector3.ZERO) -> void
 		holder.add_child(d)
 		var v: Vector3 = (Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)).normalized() + dir).normalized() * speed * randf_range(0.4, 1.1)
 		var up: Vector3 = Vector3.UP if absf(v.normalized().y) < 0.95 else Vector3.RIGHT
-		d.global_transform = Transform3D(Basis.looking_at(v, up).scaled(Vector3(1, 1, randf_range(0.6, 1.6))), pos)
+		d.global_transform = Transform3D(Basis.looking_at(v, up).scaled_local(Vector3(1, 1, randf_range(0.6, 1.6)) * size_), pos)
 		var life: float = randf_range(0.45, 1.0)
 		_fx.append({"node": d, "vel": v, "spin": Vector3.ZERO, "life": life, "life0": life})
 
@@ -1307,8 +1345,9 @@ func glass_burst(pos: Vector3, dir: Vector3, count: int, speed: float, size_: fl
 		_fx.append({"node": d, "vel": v, "spin": Vector3(randf_range(-5, 5), randf_range(-5, 5), randf_range(-5, 5)), "life": life, "life0": life})
 
 
-## [v11film] A torn leaf tumbling away (the garden pouring out of the broken dome).
-func leaf(pos: Vector3, vel: Vector3) -> void:
+## [v11film] A torn leaf tumbling away (the garden pouring out of the broken dome). A leaf lifting
+## in still air is smaller (`size_`) and turns slowly (`tumble`).
+func leaf(pos: Vector3, vel: Vector3, size_: float = 1.0, tumble: float = 1.0) -> void:
 	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
 	if _leaf_mat == null:
 		_leaf_mat = Mats.lamp(Color(0.35, 0.8, 0.4), 0.08)  # [g8film] was 1.3: the leaves glowed like lamps
@@ -1318,13 +1357,13 @@ func leaf(pos: Vector3, vel: Vector3) -> void:
 	if _leaf_mesh == null:
 		_leaf_mesh = torn_leaf_mesh(1.0)
 	d.mesh = _leaf_mesh
-	d.scale = Vector3.ONE * randf_range(0.14, 0.26)
+	d.scale = Vector3.ONE * randf_range(0.14, 0.26) * size_
 	d.material_override = _leaf_mat
 	d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	holder.add_child(d)
 	d.global_position = pos
 	var life: float = randf_range(2.2, 3.6)
-	_fx.append({"node": d, "vel": vel, "spin": Vector3(randf_range(-7, 7), randf_range(-7, 7), randf_range(-7, 7)), "life": life, "life0": life})
+	_fx.append({"node": d, "vel": vel, "spin": Vector3(randf_range(-7, 7), randf_range(-7, 7), randf_range(-7, 7)) * tumble, "life": life, "life0": life})
 
 
 ## Soft puffs (venting air, smoke, heat) drifting along vel. They swell from small, and fade.
@@ -1465,5 +1504,9 @@ func _process(delta: float) -> void:
 			col.a *= clampf(age / 0.18, 0.0, 1.0) * clampf(life / (float(f["life0"]) * 0.7), 0.0, 1.0)
 			fm.set_shader_parameter("tint", col)
 		elif life < 0.4:
-			n.scale = Vector3.ONE * (life / 0.4)
+			# Shrink from its own size: this set every scale to 1 first, so a small spark, leaf or
+			# shard jumped to a metre long just before it went.
+			if not f.has("scale0"):
+				f["scale0"] = n.scale
+			n.scale = (f["scale0"] as Vector3) * (life / 0.4)
 		i -= 1
