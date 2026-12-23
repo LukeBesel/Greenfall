@@ -3,7 +3,7 @@ extends RefCounted
 ## the next planet needs, fly there by clicking through the rocket's list and the map, clean it with the
 ## pacing bot (tools/autoplay.gd) until its tool is found at 25%, fly back the same way, and see Verdance's
 ## limit rise. Then the next planet, until --tool-trip-last=K (1 Ochre, the default, to 4 Anvil). Nothing is
-## handed over. A save from another planet goes on from there.
+## handed over. A save from another planet goes on from there (add --autoplay --no-travel --past-exit for its bot).
 ##   --orbit --no-intro --save-dir=NAME --walk-planets --walk-planets-tool [--tool-trip-last=4] [--tool-trip-speed=8]
 ## The flights are clicks on the real buttons; standing beside the rocket is set by the walk.
 
@@ -73,6 +73,31 @@ static func _trip(so: SliceOrbit) -> SliceOrbit:
 		so.w.set("bot", null)
 	_bot(false)
 	return await _home(so, k, physical, crew)
+
+
+## The bot only knows the ground round the start pad and stood there for hours once it was clean. It flies
+## to the base in the flight list with the most ground left and works there.
+static func _fly_on(so: SliceOrbit, bot: RefCounted) -> void:
+	var sm: SiteManager = so.sites.sm
+	var to := -1
+	var most := 3
+	for e: Dictionary in so.sites.destinations():
+		var i := int(e["site"])
+		if i == so.sites.purpose.site or not (HubPlan.woken(i) or i == HubPlan.next_site(sm.planet_id)):
+			continue
+		var count: Vector2i = sm.region_counts(i)
+		if count.y - count.x > most:
+			most = count.y - count.x
+			to = i
+	if to < 0:
+		return
+	print("%s %.1f min  nothing left in reach: flies on to site %d (%d hexes left)" % [TAG, _min(), to, most])
+	if not await so.sites.hop_to(to):
+		return
+	bot.set("_play_area", so.globe.grid.cells_around(so.globe.grid.cell_at(sm.pad_xf(to).origin), SiteManager.REGION_RINGS))
+	(bot.get("_skip_hex") as Dictionary).clear()
+	bot.set("_focus_hex", -1)
+	bot.set("_target_piece", -1)
 
 
 static func _bot(on: bool) -> void:
@@ -157,8 +182,14 @@ static func _clean_until(so: SliceOrbit, tool: String) -> bool:
 	var best := -1.0
 	var best_at := _min()
 	var next_log := _min()
+	var idle := 0
 	while not Homeward.has_tech(tool):
 		await tree.create_timer(5.0).timeout
+		var bot: RefCounted = so.w.get("bot")
+		idle = idle + 1 if bot != null and bot.get("_task") == "idle" and int(bot.get("_hop_state")) == 0 else 0
+		if idle > 20 and not so.sites.hop.flying:  # over 100 s with nothing in reach: a player flies on
+			idle = 0
+			await _fly_on(so, bot)
 		var share := so.sites.sm.planet_fraction()
 		if share > best + 0.0005:
 			best = share

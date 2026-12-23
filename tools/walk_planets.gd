@@ -654,16 +654,21 @@ static func _reload(so: SliceOrbit) -> SliceOrbit:
 	return await _next_world(tree, "Continue")
 
 
+## What the screen offers here: a sled parked on this side, or a bale in reach, has E before the rocket.
+static func _rocket_has_e(so: SliceOrbit, p: Patch) -> bool:
+	return so.interact_prompt(p) == so.sites.rocket_prompt() and p.pickup_target() == null
+
+
 static func _open_rocket(so: SliceOrbit) -> void:
 	var os_: OrbitSites = so.sites
 	var p: Patch = so.w.get("patch") as Patch
 	var xf: Transform3D = os_.sm.pad_xf(os_.rocket_site())
 	for off: Vector3 in [Vector3(4.5, 0, 3.0), Vector3(-4.5, 0, 3.0), Vector3(4.5, 0, -3.0), Vector3(-4.5, 0, -3.0)]:
-		if so.interact_prompt(p) == os_.rocket_prompt():
+		if _rocket_has_e(so, p):
 			break
 		_stand(so, p, xf * off, xf.origin)
 		await _frames(so.w.get_tree(), 6)
-		if so.interact_prompt(p) == os_.rocket_prompt():  # what the screen offers: a sled parked on this side has E
+		if _rocket_has_e(so, p):
 			break
 	await _tap(so.w.get_tree(), "interact")
 	await _frames(so.w.get_tree(), 6)
