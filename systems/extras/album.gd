@@ -155,6 +155,8 @@ func _notification(what: int) -> void:
 		_finish()
 
 
+## The pictures are written ahead of other work: behind the pipelines that compile on the same worker
+## threads after a first start, this wait held the closing window for 30 s.
 func _finish() -> void:
 	for id: int in _tasks:
 		WorkerThreadPool.wait_for_task_completion(id)
@@ -333,7 +335,7 @@ func _save_async(img: Image, path: String) -> void:
 	_tasks.append(WorkerThreadPool.add_task(func() -> void:
 		if img.get_format() != Image.FORMAT_RGB8:
 			img.convert(Image.FORMAT_RGB8)
-		img.save_jpg(abs_path, 0.82)))
+		img.save_jpg(abs_path, 0.82), true, "album picture"))
 
 
 func _reap() -> void:
@@ -367,7 +369,7 @@ func add_photo(src: String) -> Dictionary:
 			return
 		img.convert(Image.FORMAT_RGB8)
 		img.resize(THUMB_SIZE.x, THUMB_SIZE.y, Image.INTERPOLATE_BILINEAR)
-		img.save_jpg(dst_abs, 0.8)))
+		img.save_jpg(dst_abs, 0.8), true, "album thumbnail"))
 	return rec
 
 

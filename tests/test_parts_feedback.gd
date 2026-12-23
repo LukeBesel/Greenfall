@@ -75,63 +75,28 @@ func test_only_lumis_legendary_scoop_shows_its_own_parts_gain(still: bool = use_
 	tw.custom_step(1.0)
 
 
-func test_dig_reveals_the_find_then_returns_the_gear_to_the_moving_chest() -> void:
-	var item := BoxMesh.new()
-	var at := Vector3(1, 0, -1)
-	var spot := at + Vector3.UP * 0.6
-	var tw := FeelFx.parts_paid(_patch, 12.0, item, at)
-	var prop := _patch.get_child(-1) as MeshInstance3D
-	tw.custom_step(0.7)
-	assert_same(prop.mesh, item)
-	assert_true(prop.global_position.is_equal_approx(spot))
-	_patch.position.x += 1.0
-	tw.custom_step(0.4)
-	assert_same(prop.mesh, FeelFx._parts_gear())
-	_patch.rotate_y(PI * 0.5)
-	_patch.position.x += 2.0
-	tw.custom_step(0.1)
-	assert_true(prop.global_position.is_equal_approx(spot), "the gear waits over the dig site through a turn")
-	tw.custom_step(0.25)
-	var chest := _patch.to_global(_patch.model.chest_point)
-	assert_true(prop.global_position.distance_to(chest) < spot.distance_to(chest))
-	assert_false(prop.global_position.is_equal_approx(chest))
-	_patch.rotate_y(PI * 0.5)
-	_patch.position.x += 1.0
-	tw.custom_step(0.3)
-	assert_true(prop.global_position.is_equal_approx(_patch.to_global(_patch.model.chest_point)))
-	assert_true(prop.is_queued_for_deletion())
-
-
-func test_leaving_during_the_return_cancels_the_effect_without_touching_the_wallet() -> void:
+func test_leaving_cancels_the_effect_without_touching_the_wallet() -> void:
 	var balance := GameState.get_currency("parts").to_float()
-	var tw := FeelFx.parts_paid(_patch, 200.0, BoxMesh.new(), Vector3.LEFT)
-	var prop := _patch.get_child(-1) as MeshInstance3D
-	tw.custom_step(1.4)
-	assert_same(prop.mesh, FeelFx._parts_gear())
+	var tw := FeelFx.parts_paid(_patch, 200.0)
+	var gear := _patch.get_node("SalvagePayment") as MeshInstance3D
+	tw.custom_step(0.4)
 	_patch.free()
-	assert_false(is_instance_valid(prop))
+	assert_false(is_instance_valid(gear))
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_false(tw.is_valid())
 	assert_eq(GameState.get_currency("parts").to_float(), balance)
 
 
-func test_reduced_motion_shows_the_find_and_payment_in_place() -> void:
+func test_reduced_motion_shows_the_gear_in_place() -> void:
 	Settings.reduced_motion = true
-	var item := BoxMesh.new()
-	var tw := FeelFx.parts_paid(_patch, 12.0, item, Vector3.LEFT)
-	var prop := _patch.get_child(-1) as MeshInstance3D
-	var spot := prop.global_position
+	var tw := FeelFx.parts_paid(_patch, 12.0)
+	var gear := _patch.get_node("SalvagePayment") as MeshInstance3D
+	var spot := gear.position
 	tw.custom_step(0.6)
-	assert_same(prop.mesh, item)
-	assert_true(prop.global_position.is_equal_approx(spot))
-	_patch.rotate_y(PI)
-	_patch.position.x += 1.0
-	tw.custom_step(0.6)
-	assert_same(prop.mesh, FeelFx._parts_gear())
-	assert_true(prop.global_position.is_equal_approx(spot))
-	tw.custom_step(0.3)
-	assert_true(prop.is_queued_for_deletion())
+	assert_true(gear.position.is_equal_approx(spot))
+	tw.custom_step(0.1)
+	assert_true(gear.is_queued_for_deletion())
 
 
 func test_regular_metal_shows_the_first_spendable_part_and_keeps_the_fraction() -> void:

@@ -84,54 +84,26 @@ static func hex_done(center: Vector3, radius: float, gain: BigNum) -> void:
 		Vfx.float_text(center + u * 1.2, "+" + Settings.fmt(gain), CurrencyCluster.gain_color(), 0.7, 1.0)
 
 
-## A dig shows the actual find before the payment. Loose salvage is already at the chest.
+## A gear over the chest for Parts Lumi's scoop earned.
 ## The player owns the effect so leaving the world also cancels its tween.
-static func parts_paid(patch: Patch, paid: float, find: Mesh = null, at: Vector3 = Vector3.ZERO) -> Tween:
-	var gear := paid > 0.0 and Currencies.planet_id() == Currencies.VERDANCE
+static func parts_paid(patch: Patch, paid: float) -> Tween:
 	if not patch.is_inside_tree() or not patch.model:
 		return null
-	if not find and (not gear or patch.has_node("SalvagePayment")):
+	if paid <= 0.0 or Currencies.planet_id() != Currencies.VERDANCE or patch.has_node("SalvagePayment"):
 		return null  # one gear for a burst of finds, each still credited separately
 	var mi := MeshInstance3D.new()
-	if not find:
-		mi.name = "SalvagePayment"
+	mi.name = "SalvagePayment"
 	patch.add_child(mi)
 	var tw := mi.create_tween()
-	var still := gear and Settings.reduced_motion
-	if find:
-		mi.top_level = true
-		mi.mesh = find
-		mi.global_basis = patch.global_basis.orthonormalized()
-		var up := patch.up()
-		var spot := at + up * 0.6
-		mi.global_position = spot if still else at - up * 0.3
-		if not still:
-			tw.tween_property(mi, "global_position", spot, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		if not gear:
-			tw.tween_interval(0.8)
-			tw.tween_property(mi, "global_position", patch.to_global(patch.model.chest_point), 0.35)
-			tw.tween_callback(mi.queue_free)
-			return tw
-		tw.tween_interval(0.8 if still else 0.5)
-		tw.tween_callback(func() -> void:
-			mi.mesh = _parts_gear()
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		)
-		tw.tween_interval(0.65 if still else 0.3)
-		if not still:
-			# Hold the dig site fixed through a turn. Only the destination follows Lumi.
-			tw.tween_method(func(t: float) -> void:
-				mi.global_position = spot.lerp(patch.to_global(patch.model.chest_point), t)
-				, 0.0, 1.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	else:
-		mi.mesh = _parts_gear()
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var cam := patch.get_viewport().get_camera_3d()
-		var right := cam.global_basis.x if cam else patch.global_basis.x
-		mi.global_position = patch.global_position + patch.up() * 1.35 + right * 0.5
-		tw.tween_interval(0.65 if still else 0.3)
-		if not still:
-			tw.tween_property(mi, "position", patch.model.chest_point, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	var still := Settings.reduced_motion
+	mi.mesh = _parts_gear()
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var cam := patch.get_viewport().get_camera_3d()
+	var right := cam.global_basis.x if cam else patch.global_basis.x
+	mi.global_position = patch.global_position + patch.up() * 1.35 + right * 0.5
+	tw.tween_interval(0.65 if still else 0.3)
+	if not still:
+		tw.tween_property(mi, "position", patch.model.chest_point, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(mi.queue_free)
 	return tw
 
