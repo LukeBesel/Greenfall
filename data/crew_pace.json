@@ -11,6 +11,17 @@
     ]
   },
   "planets": {
+    "ochre": {
+      "_doc": "Measured with 0.25 and 0.35 after the story: 25% at minute 204, 74% at 273, so 100% near 310 instead of 360.",
+      "way": [
+        {"at": 0, "pace": 1, "unseen": 0.3, "away": 0.3},
+        {"at": 0.02, "pace": 1, "unseen": 0.1, "away": 0.12},
+        {"at": 0.06, "pace": 1, "unseen": 0.05, "away": 0.06}
+      ],
+      "after": [
+        {"at": 0, "pace": 1, "unseen": 0.16, "away": 0.23}
+      ]
+    },
     "rime": {
       "way": [
         {"at": 0, "pace": 1, "unseen": 0.35, "away": 0.35},
