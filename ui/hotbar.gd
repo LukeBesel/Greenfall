@@ -806,7 +806,7 @@ func _draw_press_cue(canvas: Control, center: Vector2, left: float) -> void:
 			pos.x += width
 	# Letting go freezes the load. Only a running scoop has a next bite.
 	if not Settings.reduced_motion and patch._scoop_timer > 0.0 and patch.compartment.can_accept(patch.capacity()):
-		var window := float(Economy.cube_rules.get("perfect_window_s", 0.74))
+		var window := PuzzleHelp.wider(float(Economy.cube_rules.get("perfect_window_s", 0.74)))
 		var fraction := clampf(patch._scoop_timer / maxf(window, 0.001), 0.0, 1.0)
 		canvas.draw_arc(center, 10.5, -PI * 0.5, -PI * 0.5 + TAU * fraction, 32, Color.WHITE, 2.0, true)
 
