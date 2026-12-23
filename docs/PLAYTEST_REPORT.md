@@ -12,9 +12,39 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
+### Read this before any number from this laptop (23 December, 16:00)
+
+**The charger's contact is loose, and that spoils measurements.** Windows' own log shows the power changing 16 to 60 times a minute, all day. While the screen is off, Windows also goes into standby and back each time: 585 times between 15:00 and 15:50.
+
+- **Correction to the robot test and the first starts below:** the run with 1,000 robots was in standby 91 times, 72 of its 409 seconds. So its averages come out too low, and its longest frames of 1 to 3 s may be the standby and not the game. The frames of over 20 s and of 38 s are not explained by it: no single standby lasted longer than 3.3 s.
+- **Also the speed test of job 0** (418a4040f): the screen was on, so there was no standby, but the power changed 175 times between 11:40 and 11:54. What that did to the 24.6 frames a second is unknown.
+- What is not affected: whether a start reaches play, and whether all robots are there after Continue.
+- The robot test, the first starts and the speed test get repeated when the charger holds and the screen stays on. Only a person at the laptop can see to that. I change no power settings.
+
+### Job 4: frame rate, the list of costs (in progress)
+
+**The graphics chip alone does not allow 30 frames a second on Low yet.** Low, 1280x720, Vulkan. In the speed test of 418a4040f (24.6 on average) the chip needed 33.1 ms a frame on average (25 to 43), over 33 ms in four of its seven parts. The processor needed 40.6 ms: drawing 12.9 (about half of it waiting for the chip), scripts 12.4, physics 5.4, between frames 5.1, engine 4.9.
+
+What the chip spends its time on: b5526428 from source, start yard, one thing switched off at a time. The rows overlap. With nothing switched, the check itself came out at up to 5 ms, so the small values prove nothing yet.
+
+| Part of the picture | ms a frame |
+|---|---|
+| The whole 3D picture | 18.0 |
+| Drawing solid things twice, depth first | 10.1 |
+| Start town | 7.9 |
+| Sky and lights changing every frame (one pair only) | 7.1 |
+| Trash lying about (one pair only), of it the far ring 6.3 | 6.8 |
+| Full instead of 75% 3D size | 6.7 |
+| Street furniture | 4.0 |
+| Light and shade on surfaces | 3.9 |
+| Light from the sky | 3.8 |
+| Sky behind it all | 2.8 |
+
+No gain to be seen from sun shadow, FXAA, fog, decals, lamps, particles and near trash. **Not measured yet:** scripts one by one, d3d12 and opengl3 (d3d12 starts, but its first load took 151 s against 45 s and the run ended before a result), before and after PRs 260 and 262, 1920x1080, many robots. The full list with its conditions is `docs/playtest/fps_costs.md` on `team/playtest-fps`.
+
 ### Robot crews and first starts, 23 December, 15:06 to 15:42 (in progress)
 
-**1,000 robots survive a save and Continue, but the game runs at 12 frames a second. With 300 robots one frame took over 20 seconds and the run was stopped.** Scripted runs, nobody at the keyboard and the screen locked. No other game or test ran.
+**1,000 robots survive a save and Continue. The frame rate was 12, but the laptop kept dropping into standby (see above), so that number is too low. With 300 robots one frame took over 20 seconds and the run was stopped.** Scripted runs, nobody at the keyboard and the screen locked. No other game or test ran.
 
 | Robots (job 16) | Average | Slowest 1% | Longest frame | Peak memory | Saving | After Continue |
 |---|---|---|---|---|---|---|
@@ -28,7 +58,7 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 - **300:** I don't know yet what the long frame was. The first start on Light below also had one, of 38 s, in another part of the game. The run gets repeated.
 - **3,000:** my script stopped it because only 475 MB of the laptop's 16 GB were free (its limit is 500). That is no proof that the game can't do it.
 - The laptop was not restarted right before, as the job asks. 5.8 to 6.0 GB were free at each start. The charger was plugged in, but Windows saw it drop out in 10 to 25% of the checks.
-- For the limits on robots: on this laptop 1,000 is far below a playable frame rate.
+- For the limits on robots: please wait for the repeated run.
 
 **First starts on Light without the fix (job 17): 5 of 5 reached play, none stood still for good.** Commit c93c7528, Light chosen in the settings, `--no-intro --fresh --load-report`, `shader_cache` empty each time. **But the first one had a single frame of 38 seconds:** 117 s from start to play, `[loader] ready` at 87.4 s, longest frame in the stage "build". The other four took 71 to 73 s, with `[loader] ready` at 46.8 to 48.1 s and a longest frame of 1.1 to 1.8 s. The five with the fix and the five on Standard are next in line.
 
