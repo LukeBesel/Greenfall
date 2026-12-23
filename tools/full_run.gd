@@ -171,6 +171,7 @@ static func _towns() -> bool:
 			for scr: Array in [["upgrades", "bench"]]:  # a list left open by the step that gave up
 				if (WalkOpening._w.get(scr[0]) as UpgradesScreen).is_open:
 					await WalkOpening._close_bench()
+			await WalkOpening._close_bay(site)
 			WalkOpening._fails.clear()
 		if not HubPlan.woken(site):
 			WalkOpening._check(false, "base %d did not wake in 4 tries" % order)

@@ -1834,6 +1834,8 @@ static func _open_bay(site: int = -1) -> void:
 		return
 	await _walk_to(func() -> Vector3: return bay.stand_point(), func() -> bool: return _p.global_position.distance_to(bay.stand_point()) < 1.6, "the Bot Bay", 1.2)
 	await _secs(0.4)
+	for i: int in 3:  # fast-forwarded, one drawn frame can be longer than that wait: let the HUD catch up
+		await _tree.process_frame
 	var prompt := _shown_prompt()
 	_check("Bot Bay" in prompt and prompt.begins_with(Settings.glyph("interact") + " "), "Bot Bay: the prompt names it and the interact button (%s)" % prompt)
 	await _tap("interact")
