@@ -77,6 +77,33 @@ func findable(pid: int) -> bool:
 	return why(pid, field.small_only.has(field.piece_hex[pid])) == ""
 
 
+## Whether anything solid but the ground stands in or over cell c. One look for the whole cell: where
+## there is nothing, no spot in it can be covered. True when it can't tell.
+func anything_in(c: int) -> bool:
+	if space == null:
+		return false
+	var up: Vector3 = field.grid.centers[c]
+	var half: float = field.hex_size + BOX_M + 0.5
+	var box := BoxShape3D.new()
+	box.size = Vector3(half, half, half) * 2.0  # as high as it is wide: ground up to 45 degrees steep
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = box
+	q.collision_mask = PhysLayers.SOLID
+	q.transform = Transform3D(SphereGrid.frame(up), field.terrain.ground(up))
+	var ground: Array[RID] = []
+	for t: int in 8:  # a chunk of the ground at a time out of the way
+		q.exclude = ground
+		var hits: Array[Dictionary] = space.intersect_shape(q, 8)
+		if hits.is_empty():
+			return false
+		for h: Dictionary in hits:
+			if not is_terrain(h.get("collider")):
+				return true
+			if not ground.has(h["rid"]):
+				ground.append(h["rid"])
+	return true
+
+
 ## Whether a world point (a piece's spot) lies under or inside a collider (false without colliders).
 func covered(p: Vector3) -> bool:
 	return space != null and _covered(p, p.normalized()) != ""
