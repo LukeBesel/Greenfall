@@ -72,6 +72,9 @@ func test_last_cell_counts_for_discovery_chart_and_departure_across_saves() -> v
 func test_a_way_that_was_open_before_the_story_rule_stays_open() -> void:
 	CradleMode.profile = CradleMode.from_dict({"homeward": {"pct": {"verdance": 0.3, "ochre": 0.15}, "drive": 5, "whole_cells": true}})
 	assert_true(Homeward.leave_ready(1), "charted under the old rule, not flown to yet")
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	assert_eq(Objectives.way_label(), "", "the card asks for nothing more")
 	assert_eq(SystemMap.launch_blocker(null, 2), "")
 	CradleMode.profile = CradleMode.from_dict({"homeward": {"pct": {"verdance": 0.3, "ochre": 0.14}, "drive": 5, "whole_cells": true}})
 	Homeward.state()["pct"]["ochre"] = Homeward.leave_pct(1) + 0.01
@@ -1271,6 +1274,33 @@ func test_a_way_that_was_open_before_stays_open() -> void:
 	assert_true(Homeward.leave_ready(1))
 	assert_true(Homeward.charted(2, Homeward.pct_list()))
 	assert_eq(Objectives.way_label(), "")
+
+
+## A planet left before the rule, its card already on the last step: its crews reach the share while Lumi is
+## away. Its save tells how far its story is, so the way opens there and then, as it did before the rule.
+func test_a_story_told_before_the_rule_counts_while_lumi_is_away() -> void:
+	for k: int in [1, 2, 3]:
+		CradleMode.profile = CradleMode.from_dict({"homeward": {"pct": {}, "drive": 7, "whole_cells": true}})
+		var pid := str(Homeward.planet_def(k)["id"])
+		var w: Dictionary
+		for j: int in range(1, k + 1):  # he flew on from planet to planet, and is back on Verdance
+			w = Homeward.make_planet_world(j)
+		var ids: Array = Chapters.story_ids(pid)
+		var last: int = ids.find(str(Homeward.leave_def(k)["story"]))
+		assert_gt(last, 0)
+		var need: int = roundi(Homeward.leave_pct(k) * 100.0)
+		for row: Array in [[last, [], need, true], [last - 1, [], need, false], [last, [], need - 1, false], [last - 1, [ids[last - 1]], need, true]]:
+			var flags := {"route_ids": ids, "objective_step": float(row[0]), "route_done": row[1]}  # numbers as JSON brings them back
+			RemoteProgress.sample = {"world": w, "snap": RemoteProgress.globe_snapshot({"flags": flags},
+				{"planet_id": pid, "robots": {}, "crew_regions": {"pct": [row[2], 100], "hubs": {}}}, w)}
+			assert_eq(Homeward.leave_ready(k), row[3], "%s at step %d of %d, %d%%" % [pid, row[0], last, row[2]])
+			assert_eq(Homeward.charted(k + 1, Homeward.pct_list()), row[3])
+			assert_eq(SystemMap.launch_blocker(null, k + 1) == "", row[3])
+		# An older order of the steps: the landing would go back to those never done.
+		RemoteProgress.sample["snap"] = RemoteProgress.globe_snapshot({"flags": {"route_ids": [ids[0], ids[last]], "objective_step": 1.0}},
+			{"planet_id": pid, "robots": {}, "crew_regions": {"pct": [need, 100], "hubs": {}}}, w)
+		assert_false(Homeward.leave_ready(k), "%s: chapters added since are still to come" % pid)
+	RemoteProgress.sample = {}
 
 
 ## Robots of a later planet slow down past 15%. Unexplained, that looks like a fault.
