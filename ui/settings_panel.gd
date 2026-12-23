@@ -334,7 +334,7 @@ static func _look_speed() -> float:
 ## [ui2] The few settings most players want, then a way to everything else.
 func _build_basics(p: VBoxContainer) -> void:
 	# [ui5] No "Basics" caption (the tab says it), so the last row fits above the footer.
-	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
+	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
 		Audio.apply_volumes())
 	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
@@ -437,7 +437,7 @@ func _mix_sliders(p: VBoxContainer, with_sfx: bool) -> void:
 
 func _build_audio(p: VBoxContainer) -> void:
 	_section(p, tr("Volume"))
-	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
+	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
 		Audio.apply_volumes())
 	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:

@@ -121,3 +121,21 @@ func count() -> int:
 	for pid: int in _pid:
 		n += 1 if pid >= 0 else 0
 	return n
+
+
+## Whether junk he can hop onto (a trash heap, a big loose piece) is what stands right in front of
+## `body` when it wants to go `way`. For the test players (SphereAutoInput, tools/autoplay.gd):
+## a person sees it and hops.
+static func ahead(body: CharacterBody3D, way: Vector3) -> bool:
+	var up: Vector3 = body.up_direction
+	var flat: Vector3 = way - up * way.dot(up)
+	if flat.length() < 0.05:
+		return false
+	var shape := SphereShape3D.new()
+	shape.radius = 0.5
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = shape
+	q.transform = Transform3D(Basis.IDENTITY, body.global_position + up * 0.7 + flat.normalized() * 0.55)
+	q.collision_mask = PhysLayers.MOUND
+	q.exclude = [body.get_rid()]
+	return not body.get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty()

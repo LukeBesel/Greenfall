@@ -190,6 +190,12 @@ static func run_dev(so: SliceOrbit) -> void:
 		sled.mount()
 		_p.boost_charge.refill()
 		var c: Array = await _hold(5.0, false)
+		for turn: int in (3 if tier == 1 else 0):  # a heap can lie across the lane: another way then
+			if float(c[1]) > walk * 2.0:
+				break
+			lane_fwd = lane_fwd.rotated(lane_at.normalized(), PI * 0.5)
+			_p.place_on_sphere(lane_at, lane_fwd)
+			c = await _hold(5.0, false)
 		# Its cruise is what the motor is asked for: the ground run to it is measured at level 1
 		# only (junk and kerbs on the way make 5 s of the heavier levels read differently each run).
 		cruises.append(_p.sphere_motor.speed * _p.sphere_motor.speed_mult)

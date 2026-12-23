@@ -69,7 +69,8 @@ func drop_cell(cell: int) -> void:
 
 
 ## Pieces left or came: the heaps of the cell stand as high as what is left of them.
-func refresh(cell: int) -> void:
+## again: they were stacked anew with nothing taken (HeapSettle), so their bodies are out of date.
+func refresh(cell: int, again: bool = false) -> void:
 	if not _cells.has(cell):
 		return
 	var standing: Array[TrashPiles.Pile] = field.piles_of(cell)
@@ -77,7 +78,7 @@ func refresh(cell: int) -> void:
 	for s: Shown in _cells[cell]:
 		if s.pile.left > 0.0 and standing.has(s.pile):
 			var was: float = s.drawn_left
-			_stand(s)
+			_stand(s, again)
 			for at: float in SLUMP_AT:
 				if was > at and s.pile.left <= at and s.pile.reach > 1.8:
 					_slump(s)
@@ -219,15 +220,21 @@ func rare_near(look: String, at: Vector3) -> bool:
 ## The heap as it stands now: its solid body is the shape of the pieces still stacked there
 ## (TrashPiles.hull), so Lumi walks against it, hops onto it and stands on it, and it is gone where
 ## the pieces are gone.
-func _stand(s: Shown) -> void:
+func _stand(s: Shown, again: bool = false) -> void:
 	var p: TrashPiles.Pile = s.pile
-	if is_equal_approx(s.drawn_left, p.left) and not p.dirty:
+	if not again and is_equal_approx(s.drawn_left, p.left) and not p.dirty:
 		return
 	s.drawn_left = p.left
 	for f: Fill in s.fill:
 		if f.wreck and f.handle < 0:
 			f.handle = _pool.add(_fill_group(f, s.near), f.place)
-	var hull: PackedVector3Array = TrashPiles.hull(p)
+	# A heap about to be set down for the first time gets its body then, not twice.
+	if not again and not p.spread and field.heap_settle.is_valid():
+		MoundColliders.update(s.body, Vector3.ONE, false)
+		s.stain.modulate.a = clampf(0.35 + p.left, 0.0, 1.0)
+		return
+	# A copy: it is turned below, and the outline may be asked for again.
+	var hull: PackedVector3Array = p.outline.duplicate() if not p.outline.is_empty() else TrashPiles.hull(p)
 	# The heap's map lies in its cell's frame; the body in the heap's own (the two differ by a turn).
 	var turn: Basis = s.root.global_basis.inverse() * SphereGrid.frame(field.grid.centers[p.cell])
 	for k: int in hull.size():

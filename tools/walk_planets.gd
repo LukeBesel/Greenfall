@@ -16,6 +16,8 @@ extends RefCounted
 ## the moments a player sees (the map, the lift-off, the landing on Ochre, the flight home), for clips.
 ## --walk-planets-all: after Verdance, on through every planet (Ochre, Tidewell with its Mk VI drive,
 ## Rime, Anvil), each landing checked (money, crew, card, input, departures saved at each threshold).
+## --walk-planets-tool: nothing staged, the real trip for Ochre's tool from a save after the ending (tools/tool_trip.gd).
+## --walk-planets-crews: STAGED, finished crews move on by themselves (tools/crews_move_check.gd).
 ## This is a staged integration check, not a measurement of human play time.
 ## Give the player the first six stations, crew and drive money, then mark
 ## counted land clean on the actual globe. No HUD override on Verdance.
@@ -74,6 +76,14 @@ static func run_dev(so: SliceOrbit) -> void:
 	EventBus.toast.connect(func(t: String, _k: String) -> void: _toasts.append(t))
 	if DevHooks.has("walk-planets-loop"):
 		await _loop(so, int(DevHooks.get_f("walk-planets-loop", 24.0)))
+		_end(tree)
+		return
+	if DevHooks.has("walk-planets-tool"):  # the real trip for the Deep Drill (tools/tool_trip.gd)
+		await (load("res://tools/tool_trip.gd") as GDScript).call("run", so)
+		_end(tree)
+		return
+	if DevHooks.has("walk-planets-crews"):  # finished crews move on, on any planet (tools/crews_move_check.gd)
+		await (load("res://tools/crews_move_check.gd") as GDScript).call("run", so)
 		_end(tree)
 		return
 	if DevHooks.has("walk-planets-return"):
@@ -674,13 +684,12 @@ static func _open_rocket(so: SliceOrbit) -> void:
 	var os_: OrbitSites = so.sites
 	var p: Patch = so.w.get("patch") as Patch
 	var xf: Transform3D = os_.sm.pad_xf(os_.rocket_site())
-	var ia: Interactables = so.w.get("interactables") as Interactables
 	for off: Vector3 in [Vector3(4.5, 0, 3.0), Vector3(-4.5, 0, 3.0), Vector3(4.5, 0, -3.0), Vector3(-4.5, 0, -3.0)]:
-		if ia and ia.prompt(p.global_position) == os_.rocket_prompt():
+		if so.interact_prompt(p) == os_.rocket_prompt():
 			break
 		_stand(so, p, xf * off, xf.origin)
 		await _frames(so.w.get_tree(), 6)
-		if ia == null or ia.prompt(p.global_position) == os_.rocket_prompt():
+		if so.interact_prompt(p) == os_.rocket_prompt():  # what the screen offers: a sled parked on this side has E
 			break
 	await _tap(so.w.get_tree(), "interact")
 	await _frames(so.w.get_tree(), 6)

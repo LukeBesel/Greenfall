@@ -244,6 +244,12 @@ static func _prune() -> void:
 			_group_refs.erase(id)
 
 
+## Is this task of add_task() still at work? For play, where there is no budget to join() with: wait frame by
+## frame while it says yes.
+static func running(task_id: int) -> bool:
+	return _tasks.has(task_id) and not WorkerThreadPool.is_task_completed(task_id)
+
+
 ## Waits for a task from add_task(), yielding frames meanwhile (blocks when synchronous).
 static func join(task_id: int) -> void:
 	if task_id < 0:

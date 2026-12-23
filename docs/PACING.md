@@ -1,5 +1,11 @@
 # Pacing sheet · 13 December 2026
 
+## The last tenth takes 30 minutes instead of 101, 23 December 2026
+
+From 90% of a planet on, the crews of clean bases ride to where trash is left (data/robots.json `move_on`).
+100% of Verdance's ground came at minute 275.8 instead of 363.4, about 6.9 hours for a person at 1.5 times.
+Table and runs in [QA_LOG.md](QA_LOG.md).
+
 ## A shorter west bank gains nothing, 23 December 2026
 
 Tried because the west bank is the longest single chore of the first hour: `west_blocks` 35 instead of 50 in

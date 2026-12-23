@@ -95,6 +95,65 @@ static func _beam(b: KitMesh.Builder, key: String, a: Vector3, e: Vector3, w: fl
 	b.box(key, Vector3(w, l, d), Transform3D(Basis(x, y, z), (a + e) * 0.5))
 
 
+## A process line: the pipe, a bolted flange pair on both sides of every bend, and the straps of its
+## lagging along the straights.
+static func _pipe(b: KitMesh.Builder, key: String, pts: PackedVector3Array, r: float, bend: float) -> void:
+	b.tube(key, pts, r, 14, bend)
+	for i: int in pts.size() - 1:
+		var d: Vector3 = pts[i + 1] - pts[i]
+		var l: float = d.length()
+		var dir: Vector3 = d / l
+		var from: float = 0.12 if i == 0 else bend + 0.12
+		var to: float = l - (0.12 if i == pts.size() - 2 else bend + 0.12)
+		if to - from < 0.3:
+			continue
+		if i > 0:
+			_flanges(b, pts[i] + dir * from, dir, r)
+		if i < pts.size() - 2:
+			_flanges(b, pts[i] + dir * to, dir, r)
+		var n: int = int((to - from) / 1.5)
+		for k: int in range(1, n):
+			var at: Vector3 = pts[i] + dir * lerpf(from, to, float(k) / n)
+			b.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(r, -0.03, 0), Vector3(r + 0.012, -0.03, 0), Vector3(r + 0.012, 0.03, 0), Vector3(r, 0.03, 0)]), 14), KitMesh.look_y(at, dir))
+
+
+## Two flanges bolted face to face round a pipe of radius r at `at`, along `dir`.
+static func _flanges(b: KitMesh.Builder, at: Vector3, dir: Vector3, r: float) -> void:
+	var t: Transform3D = KitMesh.look_y(at, dir)
+	var o: float = r * 1.32 + 0.05
+	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(r, -0.07, 0), Vector3(o, -0.07, 0), Vector3(o, -0.01, 0), Vector3(o - 0.03, -0.008, 0),
+		Vector3(o - 0.03, 0.008, 0), Vector3(o, 0.01, 0), Vector3(o, 0.07, 0), Vector3(r, 0.07, 0)]), 16), t)
+	for k: int in 8:
+		var a: float = TAU * k / 8.0
+		b.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(0.018, -0.1, 0), Vector3(0.018, 0.1, 0), Vector3(0, 0.1, 0)]), 5), t * KitMesh.xf(Vector3(cos(a) * (o - 0.035), 0, sin(a) * (o - 0.035))))
+
+
+## A gate valve on a rising line at `at`: body, bonnet, stem and a handwheel facing `out`.
+static func _valve(b: KitMesh.Builder, at: Vector3, out: Vector3, r: float, wheel: String) -> void:
+	_flanges(b, at + Vector3(0, r + 0.14, 0), Vector3.UP, r)
+	_flanges(b, at - Vector3(0, r + 0.14, 0), Vector3.UP, r)
+	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(r, -r - 0.1, 0), Vector3(r + 0.07, -r * 0.6, 0), Vector3(r + 0.07, r * 0.6, 0), Vector3(r, r + 0.1, 0)]), 14), KitMesh.xf(at))
+	var t: Transform3D = KitMesh.look_y(at, out)
+	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(r * 0.62, 0, 0), Vector3(r * 0.62, r + 0.12, 0), Vector3(r * 0.85, r + 0.12, 0), Vector3(r * 0.85, r + 0.18, 0),
+		Vector3(0.05, r + 0.3, 0), Vector3(0.028, r + 0.32, 0), Vector3(0.028, r + 0.62, 0), Vector3(0, r + 0.62, 0)]), 12), t)
+	var w: float = 0.2 + r * 0.35
+	b.add(wheel, KitMesh.lathe(PackedVector3Array([Vector3(w - 0.022, 0, 0), Vector3(w, -0.022, 0), Vector3(w + 0.022, 0, 0), Vector3(w, 0.022, 0), Vector3(w - 0.022, 0, 0)]), 18), t * KitMesh.xf(Vector3(0, r + 0.55, 0)))
+	for k: int in 2:
+		b.box(wheel, Vector3(w * 2.0, 0.02, 0.03), t * KitMesh.xf(Vector3(0, r + 0.55, 0), Vector3(0, 90.0 * k + 45.0, 0)), 0.0)
+
+
+## A rolled H column or beam from a to e, `w` across the flanges and `d` deep along `face`.
+static func _h_beam(b: KitMesh.Builder, a: Vector3, e: Vector3, face: Vector3, w: float, d: float) -> void:
+	var y: Vector3 = (e - a).normalized()
+	var z: Vector3 = (face - y * face.dot(y)).normalized()
+	var bas := Basis(y.cross(z), y, z)
+	var l: float = a.distance_to(e)
+	var mid: Vector3 = (a + e) * 0.5
+	for sg: float in [-1.0, 1.0]:
+		b.box("dark_steel", Vector3(w, l, 0.035), Transform3D(bas, mid + z * sg * (d * 0.5 - 0.0175)), 0.0)
+	b.box("dark_steel", Vector3(0.03, l, d - 0.07), Transform3D(bas, mid), 0.0)
+
+
 func build(c: BaseCharacter) -> void:
 	if _proc.x == 99:
 		return
@@ -159,6 +218,9 @@ func _process(c: BaseCharacter, pr: Rect2) -> void:
 		b.add("paint:brick", KitMesh.lathe(prof, 18), Transform3D(Basis(), Vector3(sp.x, 1.6, sp.y)))
 		b.cyl("dark_steel", 1.08, 0.5, Transform3D(Basis(), Vector3(sp.x, 1.6 + h - 0.6, sp.y)), 0.05, 18)
 		b.cyl("dark_steel", 1.4, 0.18, Transform3D(Basis(), Vector3(sp.x, 1.6 + h * 0.62, sp.y)), 0.03, 18)
+		for k: int in 9:  # the steel hoops that hold the brick
+			var hf: float = (k + 0.7) / 10.0
+			b.add("dark_steel", _ring(lerpf(1.45, 0.95, hf), 0.025, 0.09), Transform3D(Basis(), Vector3(sp.x, 1.6 + h * hf, sp.y)))
 		for rr: float in [-0.22, 0.22]:
 			var o: Vector3 = Vector3(side.x, 0, side.y) * rr
 			var out: Vector3 = Vector3(-away.x, 0, -away.y)
@@ -179,7 +241,10 @@ func _process(c: BaseCharacter, pr: Rect2) -> void:
 	for i2: int in 2:
 		var sp2: Vector2 = stack_at[i2]
 		var a := Vector3(fh.x, 4.6, fh.y) + Vector3(sp2.x - fh.x, 0, sp2.y - fh.y).normalized() * 2.6
-		b.tube("dark_steel", PackedVector3Array([a, Vector3(sp2.x, 4.6, sp2.y) - Vector3(sp2.x - fh.x, 0, sp2.y - fh.y).normalized() * 1.3]), 0.55, 12)
+		b.tube("dark_steel", PackedVector3Array([a, Vector3(sp2.x, 4.6, sp2.y) - Vector3(sp2.x - fh.x, 0, sp2.y - fh.y).normalized() * 1.3]), 0.55, 16)
+		var fd: Vector3 = Vector3(sp2.x - fh.x, 0, sp2.y - fh.y).normalized()
+		for q: float in [0.15, 0.85]:
+			_flanges(b, a.lerp(Vector3(sp2.x, 4.6, sp2.y) - fd * 1.3, q), fd, 0.55)
 	soot.box("rubber", Vector3(6.5, 0.06, 5.1), Transform3D(fbas, Vector3(fh.x, 5.53, fh.y)), 0.0)
 	c.solid(Vector3(fh.x + pc.x, 0, fh.y + pc.y), Vector3(6.4, 5.5, 6.4), atan2(side.x, side.y))
 	# Cracking tower: a tall column on a plinth with platforms, a caged ladder and nozzles.
@@ -203,9 +268,18 @@ func _process(c: BaseCharacter, pr: Rect2) -> void:
 		b.rod("steel", t0 + Vector3(-1.45, hy, -0.4), t0 + Vector3(-1.95, hy, 0.0), 0.025)
 		b.rod("steel", t0 + Vector3(-1.95, hy, 0.0), t0 + Vector3(-1.45, hy, 0.4), 0.025)
 	# Overhead line from the tower top down to the rack side, and a nozzle at each platform.
-	b.tube("paint:pipe_b", PackedVector3Array([t0 + Vector3(0.6, TOWER_H + 0.6, 0.6), t0 + Vector3(1.6, TOWER_H + 0.2, 1.6), t0 + Vector3(1.6, RACK_Y + 0.6, 1.6), t0 + Vector3(3.2, RACK_Y + 0.6, 1.6)]), 0.22, 8, 0.6)
+	_pipe(b, "paint:pipe_b", PackedVector3Array([t0 + Vector3(0.3, TOWER_H + 0.7, 0.3), t0 + Vector3(0.3, TOWER_H + 1.5, 0.3), t0 + Vector3(1.6, TOWER_H + 1.5, 1.6), t0 + Vector3(1.6, RACK_Y + 0.6, 1.6), t0 + Vector3(3.2, RACK_Y + 0.6, 1.6)]), 0.22, 0.4)
+	_flanges(b, t0 + Vector3(3.1, RACK_Y + 0.6, 1.6), Vector3.RIGHT, 0.22)
+	for by: float in [8.2, 11.6, 14.2, 18.0, 21.0, 24.5]:  # its brackets to the shell
+		b.box("dark_steel", Vector3(1.3, 0.1, 0.12), Transform3D(Basis(Vector3.UP, -PI * 0.25), t0 + Vector3(1.05, by, 1.05)), 0.0)
+	# The shell's plate seams and stiffening rings, and a manway at the foot.
+	for ry: float in [2.4, 4.2, 5.9]:
+		b.add("paint:tower", _ring(1.45, 0.02, 0.05), Transform3D(Basis(), t0 + Vector3(0, ry, 0)))
+	for ry: float in [10.6, 12.8, 17.2, 19.8, 23.6, 25.4]:
+		b.add("paint:tower", _ring(1.1, 0.03, 0.07), Transform3D(Basis(), t0 + Vector3(0, ry, 0)))
+	_nozzle(b, "paint:tower", t0 + Vector3(0, 2.0, -1.4), Vector3(0, 0, -1), 0.42, 0.35)
 	for ny: float in [5.0, 12.0, 19.0]:
-		b.cyl("paint:tower", 0.25, 0.8, Transform3D(Basis(Vector3.FORWARD, PI * 0.5), t0 + Vector3(1.4 + 0.4, ny, 0)), 0.02, 10)
+		_nozzle(b, "paint:tower", t0 + Vector3(1.4 if ny < 7.0 else 1.05, ny, 0), Vector3.RIGHT, 0.2, 0.5)
 	c.solid(Vector3(tp.x + pc.x, 0, tp.y + pc.y), Vector3(3.2, TOWER_H + 1.0, 3.2))
 	_avoid.append(Vector3(tp.x + pc.x, tp.y + pc.y, 2.4))
 	# A catwalk from the tower's second platform over to the nearer stack's ladder.
@@ -239,6 +313,18 @@ func _process(c: BaseCharacter, pr: Rect2) -> void:
 	_lights.append(l)
 
 
+## A band of width w, `out` proud of a cylinder of radius r.
+static func _ring(r: float, out: float, w: float) -> Array:
+	return KitMesh.lathe(PackedVector3Array([Vector3(r - 0.02, -w * 0.5, 0), Vector3(r + out, -w * 0.5, 0), Vector3(r + out, w * 0.5, 0), Vector3(r - 0.02, w * 0.5, 0)]), 24)
+
+
+## A stub on a shell, closed by a bolted blind flange.
+static func _nozzle(b: KitMesh.Builder, key: String, at: Vector3, dir: Vector3, r: float, l: float) -> void:
+	b.add(key, KitMesh.lathe(PackedVector3Array([Vector3(r, 0, 0), Vector3(r, l, 0)]), 14), KitMesh.look_y(at, dir))
+	_flanges(b, at + dir * l, dir, r)
+	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(r + 0.02, 0.07, 0), Vector3(0, 0.085, 0)]), 14), KitMesh.look_y(at + dir * l, dir))
+
+
 func _ring_rail_at(b: KitMesh.Builder, at: Vector3, r: float, y: float, n: int) -> void:
 	for i: int in n:
 		var a0: float = TAU * float(i) / float(n)
@@ -254,6 +340,10 @@ func _ring_rail_at(b: KitMesh.Builder, at: Vector3, r: float, y: float, n: int) 
 func _tank(b: KitMesh.Builder, p: Vector3, r: float, h: float) -> void:
 	b.cyl("concrete", r + 0.35, 0.3, Transform3D(Basis(), p), 0.04, 24)
 	b.cyl("paint:main", r, h, Transform3D(Basis(), p + Vector3(0, 0.3, 0)), 0.06, 24)
+	for k: int in range(1, 4):
+		b.add("paint:main", _ring(r, 0.02, 0.05), Transform3D(Basis(), p + Vector3(0, 0.3 + h * k / 4.0, 0)))
+	b.add("paint:main", _ring(r, 0.07, 0.1), Transform3D(Basis(), p + Vector3(0, 0.3 + h - 0.06, 0)))
+	_nozzle(b, "paint:main", p + Vector3(cos(2.4) * (r - 0.05), 1.15, sin(2.4) * (r - 0.05)), Vector3(cos(2.4), 0, sin(2.4)), 0.36, 0.28)
 	b.cyl("paint:accent", r + 0.03, 0.7, Transform3D(Basis(), p + Vector3(0, 0.3 + h * 0.62, 0)), 0.02, 24)
 	var roof := PackedVector3Array([Vector3(r, 0, 1), Vector3(r * 0.15, 0.9, 1), Vector3(0, 0.95, 1)])
 	b.add("paint:main", KitMesh.lathe(roof, 24), Transform3D(Basis(), p + Vector3(0, 0.3 + h, 0)))
@@ -316,7 +406,14 @@ func _bullet_row(c: BaseCharacter, br: Rect2) -> void:
 			var sp: Vector3 = mid + axis * e * (L * 0.3)
 			_beam(b, "concrete", Vector3(sp.x, 0.0, sp.z), Vector3(sp.x, 1.3, sp.z), 0.7, 3.0)
 		b.rod("paint:accent", mid - axis * 0.3, mid + axis * 0.3, R + 0.03, 20)
-		b.cyl("dark_steel", 0.25, 0.5, Transform3D(Basis(), mid + Vector3(0, R - 0.05, 0)), 0.03, 10)
+		for q: float in [-0.42, -0.21, 0.21, 0.42]:
+			b.add("paint:main", _ring(R, 0.018, 0.05), KitMesh.look_y(mid + axis * L * q, axis))
+		_nozzle(b, "paint:main", mid + Vector3(0, R - 0.05, 0), Vector3.UP, 0.25, 0.32)
+		# The relief valve on top, and the outlet at the end nearest the plant with its valve.
+		b.tube("paint:pipe_b", PackedVector3Array([mid - axis * 1.6 + Vector3(0, R - 0.05, 0), mid - axis * 1.6 + Vector3(0, R + 0.9, 0), mid - axis * 2.0 + Vector3(0, R + 0.9, 0)]), 0.06, 8, 0.1)
+		var end: Vector3 = mid - axis * (L * 0.5 + 1.0)
+		_pipe(b, "paint:pipe_a", PackedVector3Array([mid - axis * (L * 0.5) - Vector3(0, 0.6, 0), end - Vector3(0, 0.6, 0), end - Vector3(0, 2.3, 0)]), 0.11, 0.2)
+		_valve(b, end - Vector3(0, 1.5, 0), -axis, 0.11, "paint:brick")
 		var w: Vector3 = axis * (L + 1.4) + across * (2.0 * R + 0.2)
 		c.solid(Vector3(bc.x + mid.x, 0, bc.y + mid.z), Vector3(absf(w.x), 4.0, absf(w.z)))
 	_kit(c, b, BaseCharacter.at(bc))
@@ -361,22 +458,41 @@ func _rack(c: BaseCharacter, pr: Rect2, nr: Rect2) -> void:
 	var bas := Basis(Vector3.UP, yaw)
 	for bt: float in [0.0, l]:
 		for s: float in [-1.1, 1.1]:
-			b.box("dark_steel", Vector3(0.3, RACK_Y, 0.3), Transform3D(bas, bas * Vector3(s, RACK_Y * 0.5, bt)), 0.02)
-		b.box("dark_steel", Vector3(2.6, 0.3, 0.3), Transform3D(bas, bas * Vector3(0, RACK_Y - 0.15, bt)), 0.02)
-		b.box("dark_steel", Vector3(2.6, 0.22, 0.22), Transform3D(bas, bas * Vector3(0, RACK_Y - 2.4, bt)), 0.02)
+			_h_beam(b, bas * Vector3(s, 0.34, bt), bas * Vector3(s, RACK_Y, bt), bas.z, 0.3, 0.3)
+			b.box("dark_steel", Vector3(0.52, 0.04, 0.52), Transform3D(bas, bas * Vector3(s, 0.32, bt)), 0.0)
+			for q: int in 4:
+				b.add("steel", KitMesh.bolt(0.03, 0.06), Transform3D(bas, bas * Vector3(s + (0.2 if q % 2 == 0 else -0.2), 0.34, bt + (0.2 if q < 2 else -0.2))))
+			# Knee braces from the column to the span above it, and to the cross beam.
+			var inward: float = 1.0 if bt == 0.0 else -1.0
+			b.rod("dark_steel", bas * Vector3(s, RACK_Y - 1.5, bt), bas * Vector3(s, RACK_Y - 0.2, bt + inward * 1.3), 0.055, 6)
+		_h_beam(b, bas * Vector3(-1.3, RACK_Y - 0.15, bt), bas * Vector3(1.3, RACK_Y - 0.15, bt), Vector3.UP, 0.26, 0.3)
+		_h_beam(b, bas * Vector3(-1.1, RACK_Y - 2.4, bt), bas * Vector3(1.1, RACK_Y - 2.4, bt), Vector3.UP, 0.2, 0.22)
+		b.rod("dark_steel", bas * Vector3(-1.05, 0.7, bt), bas * Vector3(1.05, RACK_Y - 2.5, bt), 0.05, 6)
+		b.rod("dark_steel", bas * Vector3(1.05, 0.7, bt), bas * Vector3(-1.05, RACK_Y - 2.5, bt), 0.05, 6)
 		b.box("concrete", Vector3(3.0, 0.3, 0.7), Transform3D(bas, bas * Vector3(0, 0.15, bt)), 0.03)
 		c.solid(Vector3(p0.x, 0, p0.y) + Vector3(d.x, 0, d.y) * bt, Vector3(2.6, RACK_Y, 0.5), yaw)
 	# The street span: two lattice girders (chords and diagonals).
 	for s2: float in [-1.15, 1.15]:
 		for yy: float in [RACK_Y - 0.15, RACK_Y + 1.3]:
-			b.box("dark_steel", Vector3(0.22, 0.22, l), Transform3D(bas, bas * Vector3(s2, yy, l * 0.5)), 0.01)
+			_h_beam(b, bas * Vector3(s2, yy, 0), bas * Vector3(s2, yy, l), Vector3.UP, 0.2, 0.2)
 		var nd: int = int(l / 1.6)
 		for k: int in nd:
 			var z0: float = float(k) * l / float(nd)
 			var z1: float = float(k + 1) * l / float(nd)
 			var lo: float = RACK_Y - 0.15
 			var hi: float = RACK_Y + 1.3
-			b.rod("steel", bas * Vector3(s2, lo if k % 2 == 0 else hi, z0), bas * Vector3(s2, hi if k % 2 == 0 else lo, z1), 0.06)
+			b.rod("dark_steel", bas * Vector3(s2, lo if k % 2 == 0 else hi, z0), bas * Vector3(s2, hi if k % 2 == 0 else lo, z1), 0.05, 6)
+			b.box("dark_steel", Vector3(0.03, 0.34, 0.4), Transform3D(bas, bas * Vector3(s2, (hi if k % 2 == 0 else lo) + (-0.18 if k % 2 == 0 else 0.18), z1)), 0.0)
+	# Sleepers across the span carry the lines; a cable tray hangs along one girder.
+	var ns: int = maxi(2, int(l / 3.2))
+	for k: int in range(1, ns):
+		var zc: float = l * float(k) / ns
+		_h_beam(b, bas * Vector3(-1.15, RACK_Y - 0.1, zc), bas * Vector3(1.15, RACK_Y - 0.1, zc), Vector3.UP, 0.14, 0.18)
+		_h_beam(b, bas * Vector3(-1.15, RACK_Y + 1.3, zc), bas * Vector3(1.15, RACK_Y + 1.3, zc), Vector3.UP, 0.1, 0.12)
+	for tray: Array in [[Vector3(1.38, RACK_Y + 0.55, l * 0.5), Vector3(0.3, 0.02, l)], [Vector3(1.24, RACK_Y + 0.6, l * 0.5), Vector3(0.02, 0.1, l)], [Vector3(1.52, RACK_Y + 0.6, l * 0.5), Vector3(0.02, 0.1, l)]]:
+		b.box("steel", tray[1], Transform3D(bas, bas * (tray[0] as Vector3)), 0.0)
+	for k: int in 3:
+		b.rod("rubber", bas * Vector3(1.3 + k * 0.08, RACK_Y + 0.585, 0.05), bas * Vector3(1.3 + k * 0.08, RACK_Y + 0.585, l - 0.05), 0.025, 5)
 	# The lines: four pipes along the rack, dropping to valves at grade at both ends.
 	var cols: Array[String] = ["paint:pipe_a", "paint:pipe_b", "paint:pipe_c", "paint:pipe_a"]
 	var radii: Array[float] = [0.3, 0.22, 0.26, 0.16]
@@ -385,12 +501,19 @@ func _rack(c: BaseCharacter, pr: Rect2, nr: Rect2) -> void:
 		var r: float = radii[i]
 		var y: float = RACK_Y + r
 		if i < 2:
-			b.tube(cols[i], PackedVector3Array([bas * Vector3(x, 0.5, -1.4), bas * Vector3(x, y, -1.4), bas * Vector3(x, y, l + 1.4), bas * Vector3(x, 0.5, l + 1.4)]), r, 10, 0.45)
+			# Down to grade at both ends: a valve at hand height, then an elbow foot on its plinth.
+			_pipe(b, cols[i], PackedVector3Array([bas * Vector3(x, 0.5, -1.4), bas * Vector3(x, y, -1.4), bas * Vector3(x, y, l + 1.4), bas * Vector3(x, 0.5, l + 1.4)]), r, r * 1.6)
 			for zz: float in [-1.4, l + 1.4]:
-				b.cyl("dark_steel", r + 0.12, 0.25, Transform3D(Basis(), bas * Vector3(x, 1.1, zz)), 0.02, 10)
-				b.cyl("concrete", r + 0.25, 0.5, Transform3D(Basis(), bas * Vector3(x, 0.0, zz)), 0.03, 10)
+				var out: Vector3 = bas.z * (-1.0 if zz < 0.0 else 1.0)
+				_valve(b, bas * Vector3(x, 1.45 + 0.5 * i, zz), out, r, "paint:brick")
+				_flanges(b, bas * Vector3(x, 0.58, zz), Vector3.UP, r)
+				b.cyl("concrete", r + 0.2, 0.5, Transform3D(Basis(), bas * Vector3(x, 0.0, zz)), 0.03, 12)
 		else:
-			b.tube(cols[i], PackedVector3Array([bas * Vector3(x, y, -0.6), bas * Vector3(x, y, l + 0.6)]), r, 10)
+			# The other two turn down behind the bents into the block's own lines.
+			_pipe(b, cols[i], PackedVector3Array([bas * Vector3(x, 3.0, -0.75), bas * Vector3(x, y, -0.75), bas * Vector3(x, y, l + 0.75), bas * Vector3(x, 3.0, l + 0.75)]), r, r * 1.6)
+			for zz: float in [-0.75, l + 0.75]:
+				_flanges(b, bas * Vector3(x, 3.0, zz), Vector3.UP, r)
+				b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(r * 1.35, -0.08, 0), Vector3(r * 1.1, -0.14, 0), Vector3(0, -0.16, 0)]), 14), Transform3D(Basis(Vector3.RIGHT, 0), bas * Vector3(x, 3.0, zz)))
 	_kit(c, b, BaseCharacter.at(p0))
 	for zz2: float in [-1.4, l + 1.4]:
 		var vp: Vector2 = p0 + d * zz2
