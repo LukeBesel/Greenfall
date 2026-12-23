@@ -48,6 +48,11 @@ const SHOTS: Dictionary = {
 	"lm_tower_crane": [Vector3(376.0, 10.0, 234.0), Vector3(361.0, 12.0, 200.0)],
 	"lm_old_bus": [Vector3(427.0, 4.5, 213.0), Vector3(420.0, 1.6, 200.5)],
 	"lm_lighthouse": [Vector3(492.0, 7.0, 226.0), Vector3(480.0, 9.5, 200.0)],
+	# the CD player stand (front +X turned toward the camera), close, and its back
+	"radio": [Vector3(42.2, 1.75, 4.1), Vector3(41.0, 0.62, 1.5)],
+	"radio_back": [Vector3(39.7, 1.7, -1.0), Vector3(41.0, 0.6, 1.5)],
+	"radio_close": [Vector3(41.75, 1.05, 3.1), Vector3(41.05, 0.5, 1.6)],
+	"radio_far": [Vector3(44.0, 4.6, 9.0), Vector3(41.0, 0.5, 1.5)],
 	"recycler": [Vector3(75.5, 3.6, 6.5), Vector3(71.3, 1.2, 0.0)],
 	"recycler_back": [Vector3(66.6, 3.0, -4.6), Vector3(71.2, 1.1, -0.2)],
 	"recycler_top": [Vector3(72.6, 3.4, 2.6), Vector3(72.0, 1.0, 0.2)],
@@ -233,10 +238,11 @@ func _build_builds() -> void:
 		var m: MeshInstance3D = (cp[pair[0]] as YardArt.Kit).mi(0.2)
 		m.position = pair[1]
 		c.add_child(m)
-	var st: MeshInstance3D = YardArt.radio_stand().mi(0.15)
-	st.position = Vector3(41.0, 0, 1.5)
-	st.rotation_degrees = Vector3(0, -60, 0)  # front (+X) toward the camera
-	add_child(st)
+	var rs := Node3D.new()
+	rs.position = Vector3(41.0, 0, 1.5)
+	rs.rotation_degrees = Vector3(0, -60, 0)  # front (+X) toward the camera
+	add_child(rs)
+	var st: MeshInstance3D = RadioStandModel.mount(rs)
 	YardArt.set_powered(st, true)
 	var n := Node3D.new()
 	n.position = Vector3(44.0, 0, -1.5)

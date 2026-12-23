@@ -291,8 +291,7 @@ func _note_here() -> void:
 func _build() -> void:
 	# [camp] Its own spot by the fence: a wooden crate with the radio on top (scaled up a little so
 	# it reads from the camera), facing into the yard.
-	var stand: MeshInstance3D = YardArt.radio_stand().mi(0.15, "Stand")  # [yard] kit console + speaker stacks
-	add_child(stand)
+	var stand: MeshInstance3D = RadioStandModel.mount(self)  # [yard] console + two speakers ("Stand")
 	YardArt.set_powered(stand, true)  # only shows once built
 	_set = Node3D.new()
 	_set.position = Vector3(0, 0.7, 0)
