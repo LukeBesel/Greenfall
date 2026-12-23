@@ -10,6 +10,7 @@ extends Node
 ## --rime-tale-shots=DIR       (rendered, xvfb) sets him down at each move instead of walking and
 ##                             takes a picture at every step and every 6th move; with
 ##                             --rime-tale-moves=N it stops after N moves
+## with --autoplay             the soak's own bot (tools/autoplay.gd) plays the steps; this only watches
 ## `[rime-tale] ok / FAIL` lines are its checks, one line a step tells the minutes; quits when done, 1
 ## after a FAIL. Game time counts, so a slow computer gives the same minutes.
 
@@ -103,7 +104,7 @@ func _play(trail: String, card: Objectives) -> void:
 				no_mark = _clock
 			continue
 		var stop: int = _tales.trail_site(def)
-		if stop >= 0:
+		if stop >= 0 and not DevHooks.has("autoplay"):
 			_steer(Vector3.ZERO)
 			_say("flown to base %d" % stop, await OrbitSites.of(_world).hop_to(stop))
 			await _seconds(4.0)
@@ -118,6 +119,8 @@ func _play(trail: String, card: Objectives) -> void:
 			if _saved_after(moves, card):
 				return
 		_pressed = false
+		if DevHooks.has("autoplay") and _clock - had_t <= DULL_S:
+			continue
 		if _clock - still > LOST_S or _clock - had_t > DULL_S:
 			_say("%s: stuck for %.0f s, %.1f m from %s; Lumi at %s; state %s" % [def.get("id"), LOST_S, _lumi.global_position.distance_to(goal), goal, _lumi.global_position, str(_tale.state).left(600)], false)
 			return
