@@ -78,10 +78,15 @@ func planet_cap() -> int:
 
 
 ## Lumi stands at a far base with no robot of its own yet. The base cannot be woken without one, and
-## no robot can be sent to a base that is not awake: a full planet must not stop that hire.
+## no robot can be sent to a base that is not awake: a full planet must not stop that hire. Once the
+## base is awake robots can be sent there and away, so an emptied one is not new: the limit holds.
+## One robot only: a paid order waiting in this base's Bay is already its first.
 func first_here() -> bool:
 	var here := here_hub()
-	return here >= 0 and here != crew.hub_cell and crew.hub_robots(here).is_empty()
+	if here < 0 or here == crew.hub_cell or not crew.hub_robots(here).is_empty():
+		return false
+	var site := crew.hubs.find(here)
+	return not HubPlan.woken(site) and not bay_orders().has(str(site))
 
 
 func build_block_reason(type_id: String) -> String:

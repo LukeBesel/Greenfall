@@ -237,6 +237,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_pauser.set_paused(false)
 		skipped = true
+		Audio.stop_film_cues()
 	else:
 		_swallow(event)
 

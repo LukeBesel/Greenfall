@@ -952,8 +952,20 @@ func test_full_planet_still_lets_a_new_base_hire_its_first_robot() -> void:
 	lumi.global_position = fleet.crew.surface.center_fn.call(FAR) * _g5.radius_m
 	assert_eq(fleet.here_hub(), FAR)
 	assert_eq(fleet.build_block_reason("scoopie"), "", "the first robot here")
-	fleet.crew.spawn("scoopie", 0, FAR, FAR)
+	var plan: Variant = GameState.orbit.get("hub_plan")
+	GameState.flags["bay_orders_" + PlanetSteps.planet()] = {"1": {"type": "scoopie", "left": 60.0}}
+	assert_eq(fleet.build_block_reason("scoopie"), tr("No room for more robots."), "its first is already on order")
+	GameState.flags.erase("bay_orders_" + PlanetSteps.planet())
+	var first := fleet.crew.spawn("scoopie", 0, FAR, FAR)
 	assert_eq(fleet.build_block_reason("scoopie"), tr("No room for more robots."), "only the first")
+	GameState.orbit["hub_plan"] = {"1": {"woken": true}}
+	fleet.crew.transfer(first, 100)
+	assert_true(fleet.crew.hub_robots(FAR).is_empty())
+	assert_eq(fleet.build_block_reason("scoopie"), tr("No room for more robots."), "an emptied base is not a new one")
+	if plan == null:
+		GameState.orbit.erase("hub_plan")
+	else:
+		GameState.orbit["hub_plan"] = plan
 
 
 func test_verdance_manual_last_hire_refunds_only_the_paid_order_once() -> void:
