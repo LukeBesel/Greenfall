@@ -43,6 +43,10 @@ static func run_dev(so: SliceOrbit) -> void:
 		WalkOpening._tree.quit(1)
 		return
 	await WalkOpening._wait(func() -> bool: return WalkOpening._input_on() and WalkOpening._ob.revealed, 60.0)
+	if DevHooks.has("shore-escape") or DevHooks.has("shore-sweep") or DevHooks.has("shore-walk-home"):
+		await ShoreEscape.run()
+		WalkOpening._tree.quit(0)
+		return
 	await _play()
 	WalkOpening._release_all()
 	WalkOpening._check(VerdanceEnding.onward_done() or DevHooks.has("full-run-stop") or DevHooks.has("full-run-towns"), "the run reached free play after the ending")

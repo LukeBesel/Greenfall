@@ -2486,7 +2486,23 @@ static func _check(ok: bool, what: String) -> void:
 static func _wait(cond: Callable, secs: float) -> void:
 	var t0: float = _gt()
 	while not bool(cond.call()) and _gt() - t0 < secs:
+		_close_cd_prompt()
 		await _frames(6)
+
+
+## A scratched CD he walks over opens its own question and pauses the game. The driver closes it
+## with Esc, as a player can (it goes into the CD case), or the walk waits for ever.
+static func _close_cd_prompt() -> void:
+	var ui: Node = _w.get_node_or_null("ScratchedCdUI") if is_instance_valid(_w) else null
+	if ui == null or str(ui.get("_ask_id")) == "":
+		return
+	print("%s a scratched CD asks: Esc keeps it" % TAG)
+	for down: bool in [true, false]:
+		var esc := InputEventKey.new()
+		esc.keycode = KEY_ESCAPE
+		esc.physical_keycode = KEY_ESCAPE
+		esc.pressed = down
+		Input.parse_input_event(esc)
 
 
 ## Game seconds waited by physics frames (a slow or busy machine runs the same game time; a
