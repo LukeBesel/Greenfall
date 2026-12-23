@@ -401,7 +401,7 @@ func _on_settings() -> void:
 	GroundShade.follow(_shade, _shade_yard)
 	for bed: MultiMeshInstance3D in _tub_beds:
 		if is_instance_valid(bed):
-			bed.visibility_range_end = _tub_range()
+			bed.visibility_range_end = _tub_range()  # its margin is set where the bed is made
 
 
 static func _tub_range() -> float:
