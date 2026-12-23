@@ -59,7 +59,9 @@ JSON_RULES: dict[str, dict] = {
     # sites is the prefab registry for SiteBuilders. Only hubs have the
     # names, descriptions, landmarks and recovery lines shown in the game.
     "fabricator.json": {"pools": {"name", "desc"}},
-    "planets.json": {"keys": COMMON_KEYS | {"line", "reason", "clear_text", "fetch_text", "carry_text", "prompt", "take_prompt", "done", "page_title", "pages"}, "skip_fields": {"sites"}},
+    "planets.json": {"keys": COMMON_KEYS | {"line", "reason", "clear_text", "fetch_text", "carry_text", "prompt", "take_prompt", "done", "page_title", "pages",
+                                "home_text", "lost_text", "way_text", "read_text", "board_title", "board", "set_text",
+                                "girder_text", "aside_text", "lens_clear", "lens_text", "door_text", "lever_text"}, "skip_fields": {"sites"}},
     "route.json": {"keys": COMMON_KEYS | {"why"}},  # a planet's own steps and goals: "why" is the reason on the card
     "planet_words.json": {"pools": {"all", "ochre", "tidewell", "rime", "anvil"}},  # Verdance's sentence: the planet's
     "chapters.json": {"keys": COMMON_KEYS | {"line", "done"}},  # [chapters] WREN's chapter line, the done line
