@@ -107,6 +107,20 @@ func test_getting_off_at_full_speed_he_stays_by_the_sled() -> void:
 	assert_true(_sled.takes_e(), "and E takes him on again")
 
 
+func test_getting_off_at_speed_in_the_air_he_lands_by_the_sled() -> void:
+	_sled.mount()
+	_keys.stick = Vector3.RIGHT
+	_keys.boost = true
+	_run(5.0)
+	_lumi.global_position += _lumi.up() * 4.0  # over a crest
+	_lumi.sphere_motor.grounded = false
+	_keys.stick = Vector3.ZERO
+	_keys.boost = false
+	_sled.dismount()
+	_run(3.0)
+	assert_lt(_lumi.global_position.distance_to(_sled.global_position), HoverSled.REACH, "E still reaches the sled")
+
+
 func test_getting_off_in_the_air_leaves_the_sled_on_the_ground() -> void:
 	_sled.mount()
 	_run(1.0)

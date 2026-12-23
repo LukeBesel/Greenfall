@@ -285,8 +285,9 @@ func dismount() -> void:
 	m.turn_rate = float(_saved.get("turn", 9.0))
 	m.ride_height = float(_saved.get("ride", 0.0))
 	# The ride's speed stays with the sled: kept, it threw him 20 m on from a boost at level 1 and over
-	# 50 m at level 3, past the spot chosen above and far out of reach of the sled.
-	m.hv = m.hv.limit_length(m.speed)
+	# 50 m at level 3, past the spot chosen above and far out of reach of the sled. Walking pace was still
+	# too much from a boost's height: 3.4 m from it on one of six rides in the start town.
+	m.hv = Vector3.ZERO
 	var at: Vector3 = _under_him()
 	var root: Node = lumi.get_parent()
 	lumi.remove_child(self)
