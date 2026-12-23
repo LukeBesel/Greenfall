@@ -836,39 +836,39 @@ msgstr "[%s   ļîĝĥţ évéŕý ŕôàð ~~~~]"
 msgid "Sam's lamp line is whole."
 msgstr "[Šàm'š ļàmþ ļîñé îš ŵĥôļé. ~~~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:331
+#: planet/planets/ochre/ochre_last_haul.gd:341
 msgid "A crate fell off the truck."
 msgstr "[À çŕàţé ƒéļļ ôƒƒ ţĥé ţŕûçķ. ~~~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:365
+#: planet/planets/ochre/ochre_last_haul.gd:375
 msgid "%s   answer OH-7"
 msgstr "[%s   àñšŵéŕ ÔĤ-7 ~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:376
+#: planet/planets/ochre/ochre_last_haul.gd:386
 msgid "%s   load the crate"
 msgstr "[%s   ļôàð ţĥé çŕàţé ~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:376
+#: planet/planets/ochre/ochre_last_haul.gd:386
 msgid "%s   load the plant"
 msgstr "[%s   ļôàð ţĥé þļàñţ ~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:427
+#: planet/planets/ochre/ochre_last_haul.gd:437
 msgid "%s   roll the stone aside"
 msgstr "[%s   ŕôļļ ţĥé šţôñé àšîðé ~~~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:427
+#: planet/planets/ochre/ochre_last_haul.gd:437
 msgid "%s   open the gate"
 msgstr "[%s   ôþéñ ţĥé ĝàţé ~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:459
+#: planet/planets/ochre/ochre_last_haul.gd:469
 msgid "%s   put the crate back"
 msgstr "[%s   þûţ ţĥé çŕàţé bàçķ ~~~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:524
+#: planet/planets/ochre/ochre_last_haul.gd:534
 msgid "%s   plant it here"
 msgstr "[%s   þļàñţ îţ ĥéŕé ~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:591
+#: planet/planets/ochre/ochre_last_haul.gd:604
 msgid "Load 42: delivered."
 msgstr "[Ļôàð 42: ðéļîvéŕéð. ~~~~]"
 

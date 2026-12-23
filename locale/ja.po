@@ -839,39 +839,39 @@ msgstr "%s   すべての道を照らす"
 msgid "Sam's lamp line is whole."
 msgstr "サムのランプの道が、ひとつにつながった。"
 
-#: planet/planets/ochre/ochre_last_haul.gd:331
+#: planet/planets/ochre/ochre_last_haul.gd:341
 msgid "A crate fell off the truck."
 msgstr "トラックから箱がひとつ落ちた。"
 
-#: planet/planets/ochre/ochre_last_haul.gd:365
+#: planet/planets/ochre/ochre_last_haul.gd:375
 msgid "%s   answer OH-7"
 msgstr "%s   OH-7に応答する"
 
-#: planet/planets/ochre/ochre_last_haul.gd:376
+#: planet/planets/ochre/ochre_last_haul.gd:386
 msgid "%s   load the crate"
 msgstr "%s   箱を積む"
 
-#: planet/planets/ochre/ochre_last_haul.gd:376
+#: planet/planets/ochre/ochre_last_haul.gd:386
 msgid "%s   load the plant"
 msgstr "%s   苗を積む"
 
-#: planet/planets/ochre/ochre_last_haul.gd:427
+#: planet/planets/ochre/ochre_last_haul.gd:437
 msgid "%s   roll the stone aside"
 msgstr "%s   石を転がしてどかす"
 
-#: planet/planets/ochre/ochre_last_haul.gd:427
+#: planet/planets/ochre/ochre_last_haul.gd:437
 msgid "%s   open the gate"
 msgstr "%s   門を開ける"
 
-#: planet/planets/ochre/ochre_last_haul.gd:459
+#: planet/planets/ochre/ochre_last_haul.gd:469
 msgid "%s   put the crate back"
 msgstr "%s   箱を積み直す"
 
-#: planet/planets/ochre/ochre_last_haul.gd:524
+#: planet/planets/ochre/ochre_last_haul.gd:534
 msgid "%s   plant it here"
 msgstr "%s   ここに植える"
 
-#: planet/planets/ochre/ochre_last_haul.gd:591
+#: planet/planets/ochre/ochre_last_haul.gd:604
 msgid "Load 42: delivered."
 msgstr "積み荷42、配達完了。"
 
