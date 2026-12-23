@@ -12,7 +12,7 @@ const RED := "paint:#b8402f"
 const CREAM := "paint:#e6dfcd"
 const TALL: Array[float] = [0.50, 0.52, 0.40, 0.44, 0.36]  # each thing's height, where the magnet holds it
 ## Where each stands on the shelf, and its turn.
-const PLACE: Array = [[Vector3(-0.72, 1.27, 0.03), 0.5], [Vector3(0.62, 0.62, 0.05), -0.9], [Vector3(-0.42, 0.62, 0.03), 0.12],
+const PLACE: Array = [[Vector3(-0.72, 1.27, 0.03), 0.5], [Vector3(0.55, 0.62, 0.03), 0.25], [Vector3(-0.42, 0.62, 0.03), 0.12],
 	[Vector3(1.42, 1.32, 0.2), 0.0], [Vector3(0.28, 1.27, 0.04), -0.2]]
 
 
@@ -235,6 +235,7 @@ static func shelf(root: Node3D) -> void:
 static func flame() -> MeshInstance3D:
 	var b := _kit()
 	b.add("trim:warm", KitMesh.lathe(PackedVector3Array([Vector3(0.05, 0, 0), Vector3(0.09, 0.08, 0), Vector3(0.06, 0.2, 0), Vector3(0, 0.3, 0)]), 12))
+	b.add("trim:warm", KitMesh.lathe(PackedVector3Array([Vector3(0, 0, 0), Vector3(0.14, 0, 0), Vector3(0.14, 0.012, 0), Vector3(0, 0.012, 0)]), 20), Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0, 0.2, 0.012)))
 	return _done(b, "Flame", false)
 
 
@@ -365,12 +366,23 @@ static func lantern(ice: Material) -> Node3D:
 	return out
 
 
+## The bases' ice with the flame's light in it.
+static func lit_ice(ice: ShaderMaterial) -> ShaderMaterial:
+	var m := ice.duplicate() as ShaderMaterial
+	m.set_shader_parameter("site_local", false)
+	m.set_shader_parameter("snow_top", 0.15)
+	m.set_shader_parameter("ice_deep", Color(0.35, 0.3, 0.28))
+	m.set_shader_parameter("glow", 0.85)
+	m.set_shader_parameter("glow_col", Color(1.0, 0.56, 0.2))
+	return m
+
+
 ## The dark of a thing that slides along under the ice.
 static func shade() -> MeshInstance3D:
 	var q := PlaneMesh.new()
-	q.size = Vector2(1.5, 1.0)
+	q.size = Vector2(1.9, 1.3)
 	var g := Gradient.new()
-	g.set_color(0, Color(0.01, 0.04, 0.08, 0.75))
+	g.set_color(0, Color(0.0, 0.015, 0.035, 0.95))
 	g.set_color(1, Color(0.01, 0.04, 0.08, 0.0))
 	var t := GradientTexture2D.new()
 	t.gradient = g

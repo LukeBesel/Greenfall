@@ -24,10 +24,11 @@ const TIP_Y: float = 1.75        # the rod's tip over the hole
 const HANG_M: float = 0.95       # the magnet under the tip when it is carried
 const DEEP_M: float = 3.0        # and when it is down
 const FLOAT_M: float = 0.72      # the float over the magnet
+const BIG: float = 1.4            # the float is drawn so much bigger at a hole: it is what he reads
 const SINK_S: float = 1.3
 const READ_S: float = 0.9        # so long the float settles before the ribbon is laid
 const SEE_M: float = 60.0
-const VIEW := Vector2(-0.74, 6.8)  # the view's pitch and distance at a hole: over Lumi's head into it
+const VIEW := Vector2(-0.98, 6.4)  # the view's pitch and distance at a hole: over Lumi's head into it
 const HANDS := Vector3(0.3, 0.55, 0.2)  # the stand-in's, where there is no claw to ask
 
 var _lake: Node3D                # the base's own space
@@ -129,6 +130,7 @@ func _build_shelf() -> void:
 func _build_holes() -> void:
 	var ice: Material = base().call("_ice_mat", "clear")
 	Props.rims(_lake, Rules.HOLES, ICE_Y, ice, range(4).map(func(i: int) -> Mesh: return base().call("_lumpy", i, 0.35, 1.6)))
+	var warm: ShaderMaterial = Props.lit_ice(ice as ShaderMaterial)
 	var disc: Mesh = Props.water()
 	var wet: ShaderMaterial = Props.water_mat()
 	for h: int in Rules.HOLES.size():
@@ -146,7 +148,7 @@ func _build_holes() -> void:
 		_lake.add_child(w)
 		w.position = at + Vector3(0, WATER_Y, 0)
 		_water.append(w)
-		var lamp: Node3D = Props.lantern(ice)
+		var lamp: Node3D = Props.lantern(warm)
 		_lake.add_child(lamp)
 		lamp.position = at + _lamp_side(h) * 1.12 + Vector3(0, ICE_Y, 0)
 		_lanterns.append(lamp)
@@ -197,7 +199,7 @@ func _dress() -> void:
 	if not over:
 		for t: Array in s.get("tried", []):
 			_lay_ribbon(int(t[0]), int(t[1]), false)
-	_hold(int(s.get("hand", -1)))
+	_hold(_in_hand())
 	_place_rod()
 
 
@@ -679,7 +681,9 @@ func _place_rod(delta: float = 0.0) -> void:
 	var hand: Vector3 = _hand_at()
 	var ahead: Vector3 = (_lake.global_basis.inverse() * -lumi().global_basis.z) * Vector3(1, 0, 1)
 	ahead = ahead.normalized() if ahead.length() > 0.1 else Vector3.FORWARD
-	var tip: Vector3 = hand + (ahead * 0.72 + Vector3.UP * 0.7).normalized() * Props.ROD_M
+	var right: Vector3 = ahead.cross(Vector3.UP)
+	var out_way: Vector3 = (ahead * 0.75 + right * 0.66).normalized()  # beside him, where the view from behind sees it
+	var tip: Vector3 = hand + (out_way * 0.72 + Vector3.UP * 0.7).normalized() * Props.ROD_M
 	var bend: float = 0.0
 	if _hole >= 0 or _out > 0.0:
 		var hole: Vector2 = Rules.HOLES[_hole] if _hole >= 0 else Vector2(_was_at.x, _was_at.z)
@@ -705,11 +709,11 @@ func _place_rod(delta: float = 0.0) -> void:
 	if down:
 		bob.y += _duck()
 	var tilt: float = 0.75 * over
-	_bob.transform = Transform3D(_tilted(lean * tilt), bob)
+	_bob.transform = Transform3D(_tilted(lean * tilt).scaled_local(Vector3.ONE * lerpf(1.0, BIG, over)), bob)
 	_bob.visible = not down or _phase == SINK or _phase == READ
 	_magnet.visible = not down or _load != null
 	_low.visible = not down
-	_magnet.transform = Transform3D(Basis(Vector3.UP, atan2(ahead.x, ahead.z)), foot)
+	_magnet.transform = Transform3D(Basis(Vector3.UP, atan2(ahead.x, ahead.z) + 0.9), foot)
 	_string(_line, _bob.transform * Vector3(0, 0.42, 0) if _bob.visible else Vector3(tip.x, WATER_Y, tip.z) + lean * 0.4, tip)
 	if _low.visible:
 		_string(_low, foot, bob if _bob.visible else tip)
@@ -812,10 +816,10 @@ func stage_shots() -> Array:
 	return [
 		{"name": "shelf", "eye": at.call(14.0, 2.3, 3.7), "look": at.call(11.8, 1.05, -1.1), "wait": 0.1},
 		{"name": "read", "set": _shot_at.bind(4), "eye": at.call(8.2, 4.4, 7.4), "look": at.call(15.0, 0.6, 3.0), "wait": 0.1},
-		{"name": "play_view", "eye": at.call(9.6, 5.6, 8.2), "look": at.call(13.05, 1.0, 4.6), "wait": 0.1},
-		{"name": "lift", "set": _shot_lift, "eye": at.call(13.4, 3.4, 11.2), "look": at.call(16.6, 0.7, 7.0), "wait": 0.1},
+		{"name": "play_view", "set": _shot_at.bind(4), "eye": at.call(10.6, 6.3, 7.16), "look": at.call(13.05, 1.0, 4.6), "wait": 0.1},
+		{"name": "lift", "set": _shot_lift, "eye": at.call(11.0, 4.2, 10.2), "look": at.call(15.6, 0.9, 8.3), "wait": 0.1},
 		{"name": "wide", "set": _shot_ribbons, "eye": at.call(9.0, 12.0, 17.0), "look": at.call(22.0, 0.0, 3.0), "wait": 0.1},
-		{"name": "slide", "set": _shot_slide, "eye": at.call(24.0, 4.4, 5.0), "look": at.call(26.6, 0.4, -1.6), "wait": 0.1},
+		{"name": "slide", "set": _shot_slide, "eye": at.call(21.0, 4.6, 2.6), "look": at.call(25.2, 0.3, -1.4), "wait": 0.1},
 		{"name": "end", "set": _shot_end, "eye": at.call(7.5, 5.0, 9.0), "look": at.call(20.0, 0.8, 1.5), "wait": 0.1},
 		{"name": "finds", "eye": at.call(13.1, 1.7, 1.6), "look": at.call(11.75, 1.0, -1.1), "wait": 0.1},
 		{"name": "night", "eye": at.call(7.5, 5.0, 9.0), "look": at.call(20.0, 0.8, 1.5), "night": true, "wait": 0.1},
@@ -829,6 +833,7 @@ func _run(seconds: float) -> void:
 
 
 func _shot_stand(h: int, away: Vector2) -> void:
+	state()["rod"] = true
 	var p: Vector2 = Rules.HOLES[h] + away
 	var here: Vector3 = _lake.to_global(Vector3(p.x, 0.05, p.y))
 	var to: Vector3 = _lake.global_basis * Vector3(-away.x, 0, -away.y)
@@ -836,7 +841,7 @@ func _shot_stand(h: int, away: Vector2) -> void:
 
 
 func _shot_at(h: int) -> void:
-	state()["rod"] = true
+	_wind_in()
 	_shot_stand(h, Vector2(-1.15, 1.2))
 	_lower(h)
 	_run(4.3)
@@ -852,11 +857,11 @@ func _shot_lift() -> void:
 	_phase = BUSY
 	_hold(_thing)
 	_drop = HANG_M + 0.1
-	_run(0.04)
+	_landed()
+	_run(1.5)
 
 
 func _shot_ribbons() -> void:
-	_landed()
 	_put_down(0)
 	_dress()
 	_tune = -1
@@ -866,6 +871,8 @@ func _shot_ribbons() -> void:
 
 
 func _shot_slide() -> void:
+	_wind_in()
+	state()["hand"] = -1
 	state()["done"] = [0, 1, 3]
 	state()["tried"] = []
 	_dress()
@@ -876,6 +883,8 @@ func _shot_slide() -> void:
 
 func _shot_end() -> void:
 	_wind_in()
+	state()["hand"] = -1
 	state()["done"] = range(Rules.THINGS)
 	_dress()
 	_shot_stand(4, Vector2(-2.6, 1.4))
+	_rack_rod()

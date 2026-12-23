@@ -30,7 +30,7 @@ func _go() -> void:
 	_say("E lets the magnet down", down)
 	await _wait(4.0)
 	_say("the float is read (phase %d)" % int(job.get("_phase")), int(job.get("_phase")) == 2)
-	_say("the view looks into the hole (%.2f, %.1f m)" % [cam.pitch, cam.distance], cam.pitch < -0.7 and cam.distance < 6.9)
+	_say("the view looks into the hole (%.2f, %.1f m)" % [cam.pitch, cam.distance], cam.pitch < -0.95 and cam.distance < 6.5)
 	var free: bool = false
 	for way: String in ["move_back", "move_left", "move_right", "move_forward", "move_back", "move_left"]:
 		var from: Vector3 = lumi.global_position
