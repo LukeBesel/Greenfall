@@ -1,5 +1,5 @@
 {
-  "_doc": "Anvil's chapters (story/chapters.gd). starts_at is a route step id, hub_fly_N or hub_wake_N.",
+  "_doc": "Anvil's chapters (story/chapters.gd). starts_at is a step id of the card: one of route.json's, or a generated hub_fly_N.",
   "chapters": [
     {
       "id": "cinder_gate",
@@ -27,7 +27,7 @@
       "title": "Where the rails meet",
       "starts_at": "anvil_cutter",
       "line": "Big scrap blocks the rails. A Scrap Cutter can clear them.",
-      "done": "Four bases are awake, and Anvil is 15% clean."
+      "done": "Four bases are awake, and the rails are clear."
     },
     {
       "id": "borrowed_heat",

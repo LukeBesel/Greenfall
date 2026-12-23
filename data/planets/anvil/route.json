@@ -1,5 +1,5 @@
 {
-  "_doc": "Anvil's own card (story/planet_steps.gd own_chain; data/planets.json anvil.chain). Same entry shape as data/objectives.json; goals is the list after the story steps (data/goals.json shape), and a goal that already holds is paid quietly as each story step finishes. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); their why lines are each base's reason in data/planets.json. Step and goal ids are permanent save keys. The code names four steps: anvil_gate (the first job), anvil_trail (the 15% mark, where Juno offers the flight to Slagback Quarry), anvil_power (50%) and anvil_restore (100%). A new planet_pct step after anvil_trail must first be added to Objectives.yard_survey (tests/test_hub_plan.gd). lines: WREN says lines[0] as the step starts when the step has radio true and her tower stands; she is silent on Anvil until anvil_tower is built. anvil_cutter comes after base level 3 because the crew that lands with Lumi fills the cleaning crew until then (data/robots.json crew_cap). Juno's line for each step, the goal reasons and the story notes are in data/planets/anvil/story.json; the chapters in data/planets/anvil/chapters.json. Money here is shown as Ingots. Data stays English; tr() at display.",
+  "_doc": "Anvil's own card (story/planet_steps.gd own_chain). Same entry shape as data/objectives.json; goals is the list after the story steps (data/goals.json shape), and a goal that already holds is paid quietly as each story step finishes. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); hub_fly_k says the base's reason from planet.json, hub_wake_k and rocket_tier_k their why from story.json steps. Step and goal ids are permanent save keys. No goal may use the keys hubs_seen, hubs_woken or rocket_tier: those are the generated base steps (tools/planet_smoke.sh fails on one). The code names four steps: anvil_gate (the first job), anvil_trail (the 15% mark, after the eighth base is awake, where Juno offers the flight to the next old works; it stood after base 4 at first, where four bases took half an hour to reach it), anvil_power (50%) and anvil_restore (100%). A new planet_pct step after anvil_trail must first be added to Objectives.yard_survey (tests/test_hub_plan.gd). lines: WREN says lines[0] as the step starts when the step has radio true and her tower stands; she is silent on Anvil until anvil_tower is built. anvil_cutter comes after base level 3 because the crew that lands with Lumi fills the cleaning crew until then (data/robots.json crew_cap). Juno's line for each step, the goal reasons and the story notes are in data/planets/anvil/story.json; the chapters in data/planets/anvil/chapters.json. Money here is shown as Ingots. Data stays English; tr() at display.",
   "objectives": [
     {
       "id": "anvil_gate",
@@ -95,17 +95,6 @@
       "hub": 4
     },
     {
-      "id": "anvil_trail",
-      "text": "Clean 15% of Anvil",
-      "type": "planet_pct",
-      "target": 0.15,
-      "radio": true,
-      "desc": "Clean marked hexes near any base. Your robots help too.",
-      "lines": [
-        "This is where they sent the heat from Rime. The cooling towers need clean water."
-      ]
-    },
-    {
       "hub": 5
     },
     {
@@ -158,6 +147,17 @@
       "hubs": "rest"
     },
     {
+      "id": "anvil_trail",
+      "text": "Clean 15% of Anvil",
+      "type": "planet_pct",
+      "target": 0.15,
+      "radio": true,
+      "desc": "Clean marked hexes near any base. Your robots help too.",
+      "lines": [
+        "Eight bases awake, Lumi. Twelve more old works are on the rocket's list."
+      ]
+    },
+    {
       "id": "anvil_power",
       "text": "Clean 50% of Anvil",
       "type": "planet_pct",
@@ -165,7 +165,7 @@
       "radio": true,
       "desc": "Fly to more bases on the rocket's list. Every base you wake cleans too.",
       "lines": [
-        "The last furnace is quiet. Half of Anvil will power our drive. The rocket lists twelve more bases."
+        "The dust is settling, Lumi. Clean half of Anvil and the last furnace can power our drive."
       ]
     },
     {
@@ -495,25 +495,13 @@
       }
     },
     {
-      "id": "anvil_g_bases12",
-      "text": "Wake 12 bases on Anvil",
-      "short": "Wake 12 bases",
-      "type": "stat",
-      "key": "hubs_woken",
-      "target": 11,
-      "reward": {
-        "cubes": 40000,
-        "parts": 100
-      }
-    },
-    {
       "id": "anvil_g_pct25",
       "text": "Clean Anvil to 25%",
       "type": "planet_pct",
       "target": 0.25,
       "reward": {
         "cubes": 40000,
-        "parts": 100
+        "parts": 200
       }
     },
     {
@@ -589,25 +577,13 @@
       }
     },
     {
-      "id": "anvil_g_bases16",
-      "text": "Wake 16 bases on Anvil",
-      "short": "Wake 16 bases",
-      "type": "stat",
-      "key": "hubs_woken",
-      "target": 15,
-      "reward": {
-        "cubes": 80000,
-        "parts": 150
-      }
-    },
-    {
       "id": "anvil_g_pct65",
       "text": "Clean Anvil to 65%",
       "type": "planet_pct",
       "target": 0.65,
       "reward": {
         "cubes": 100000,
-        "parts": 150
+        "parts": 300
       }
     },
     {
@@ -622,25 +598,13 @@
       }
     },
     {
-      "id": "anvil_g_bases20",
-      "text": "Wake every base on Anvil",
-      "short": "Wake every base",
-      "type": "stat",
-      "key": "hubs_woken",
-      "target": 19,
-      "reward": {
-        "cubes": 150000,
-        "parts": 250
-      }
-    },
-    {
       "id": "anvil_g_pct80",
       "text": "Clean Anvil to 80%",
       "type": "planet_pct",
       "target": 0.8,
       "reward": {
         "cubes": 150000,
-        "parts": 200
+        "parts": 450
       }
     },
     {
