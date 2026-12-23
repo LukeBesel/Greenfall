@@ -731,7 +731,10 @@ const MOOD_WAIT: int = 2
 var attend := Vector3.ZERO
 var mood: int = MOOD_READY
 var pace: float = 1.0
-var salute: float = 0.0       # 0..1 during the Bay's hello, before the first job, and in small scenes
+## 0..1 during the Bay's hello, before the first job, and in small scenes; there up to SALUTE_HIGH,
+## a scoop held up over the head (at about 2 it would hide the face, so a wave passes that quickly).
+var salute: float = 0.0
+const SALUTE_HIGH: float = 3.6
 ## A small scene (robots/sphere/scenes/) lets a free robot go through the motions of its work. Only
 ## the picture: the crew's own `working` stays false.
 var act_work: bool = false
@@ -1889,6 +1892,8 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 			# [quirks] Two taps of the clamps, as if testing them.
 			var tap: float = _qk_env(qk, 0.3, 0.36, 0.4, 0.46) + _qk_env(qk, 0.48, 0.54, 0.58, 0.64)
 			c_to = lerpf(c_to, CLAMP_SHUT, clampf(tap, 0.0, 1.0))
+		if _load <= 0 and not Settings.reduced_motion:
+			c_to = lerpf(c_to, CLAMP_SHUT, clampf(salute, 0.0, 1.0))  # its two arms swing in and out
 		_clamp_v += ((c_to - _clamp) * 140.0 - _clamp_v * 11.0) * dt
 		_clamp = clampf(_clamp + _clamp_v * dt, -0.8, 0.22)
 		for c: Node3D in _clamps:
@@ -1936,7 +1941,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		_head_yaw = clampf(_head_yaw + _head_yaw_v * dt, -1.0, 1.0)
 		_head_pitch_v += ((pit_to - _head_pitch) * 60.0 - _head_pitch_v * 8.0) * dt
 		_head_pitch = clampf(_head_pitch + _head_pitch_v * dt, -0.6, 0.5)
-		_head.rotation = Vector3(_head_pitch, _head_yaw, -_roll * 0.6 + 0.12 * salute)
+		_head.rotation = Vector3(_head_pitch, _head_yaw, -_roll * 0.6 + 0.12 * minf(salute, 1.3))
 		if _bucket != null:
 			_head.position = (SC["head"] as Vector3) + Vector3(0, -0.15, 0.07) * duck
 	# Antenna and feelers whip against the motion.
