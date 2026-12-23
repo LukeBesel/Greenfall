@@ -308,7 +308,8 @@ func _process(delta: float) -> void:
 	var pt := anchor + OrbitUp.up(anchor) * Badge.LIFT_M
 	var metres := OrbitUp.ground_dist(p.global_position, anchor)
 	if OrbitUp.on_globe() and metres > 80.0:
-		pt = bearing_point(p.global_position, anchor)
+		var lane: Variant = lane_point(goal)
+		pt = bearing_point(p.global_position, lane if lane is Vector3 else anchor)
 	# The long-range strip owns this bearing. Keep Juno's world beam,
 	# then hand over to the exact interaction pin on approach.
 	if _up.has(_route):
@@ -421,7 +422,12 @@ var _walk_until := 0
 ## Match Juno's feet-level guidance between flashes. Keep the real pad
 ## for distance, arrival and map pins. Never divert a delivery onto the road.
 func walk_heading(here: Vector3, goal: Vector3) -> Vector3:
-	if not world or here.distance_to(goal) < 150.0:
+	if not world:
+		return goal
+	var lane: Variant = lane_point(goal)
+	if lane is Vector3:
+		return lane
+	if here.distance_to(goal) < 150.0:
 		return goal
 	var field := world.get("field") as SphereField
 	if not field or not field.terrain or field.terrain.service_clear_m <= 0.0:
@@ -443,6 +449,38 @@ func walk_heading(here: Vector3, goal: Vector3) -> Vector3:
 			_walk.space = get_world_3d().direct_space_state
 			_walk_aim = road_heading(_walk, here, pad, goal)
 	return _walk_aim
+
+
+var _lane_goal := Vector3.INF
+var _lane_aim: Variant = null
+var _lane_until := 0
+
+
+## Aboard Tidewell's mail boat the way follows the lane between the islands (MailRun.trail_way): the
+## point to steer for now. Null when the step has no such way, or the marker stands on something else.
+func lane_point(goal: Vector3) -> Variant:
+	var now := Time.get_ticks_msec()
+	if now < _lane_until and goal == _lane_goal:
+		return _lane_aim
+	_lane_goal = goal
+	_lane_until = now + 220
+	_lane_aim = null
+	var ob := world.get("objectives") as Objectives
+	if not ob or ob.waypoint != self:
+		return null
+	var task := ob.current()
+	if not task.has("trail"):
+		return null
+	var job: Node = PlanetSteps.trail(world)
+	if job == null or not job.has_method("trail_way"):
+		return null
+	var mark: Variant = job.call("trail_target", task)
+	if not mark is Vector3 or not points_to(mark):
+		return null
+	var way: Variant = job.call("trail_way", task)
+	if way is Vector3 and way != mark:
+		_lane_aim = way
+	return _lane_aim
 
 
 static func road_heading(route: WalkRoute, here: Vector3, pad: Vector3, goal: Vector3) -> Vector3:
