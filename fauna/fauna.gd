@@ -3021,7 +3021,7 @@ func _put_glow(p: Vector3, a: float) -> void:
 	if a > 0.02 and is_instance_valid(_cam):  # close to the lens one would fill the view: it dims away there
 		var off: float = _l(_cam.global_position).distance_to(p)
 		a *= smoothstep(0.9, 3.2, off)
-		far = clampf(off / 7.0, 1.0, 3.5)  # and across the street it must still be a point, not less than a pixel
+		far = clampf(off / 7.0, 1.0, 2.3)  # and across the street it must still be a point, not less than a pixel
 	if a <= 0.02:
 		return
 	if _glow == null:
