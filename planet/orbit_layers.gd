@@ -142,6 +142,11 @@ func _build() -> void:
 			print("[orbit-load] lumi lod: %d rig surfaces -> %d far, no shadow, %d triangles, built in %.1f ms" % [lumi_lod.stats["surfaces_in"], lumi_lod.stats["surfaces_out"], int(lumi_lod.stats.get("tris", 0)), float(lumi_lod.stats.get("build_ms", 0.0))])
 	if TickRate.wanted():
 		add_child(TickRate.new())
+	if DisplayServer.get_name() != "headless":
+		var low := LowDetail.new()
+		low.sites = g.site_manager
+		low.world = w
+		add_child(low)
 	place_intro.call_deferred()  # [orbE] if the slice made an Intro (orbB ports the pod onto the "pod" anchor)
 	if DevHooks.has("orbit-tour"):
 		var tour := OrbitSkyTour.new()

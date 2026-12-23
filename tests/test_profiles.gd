@@ -467,6 +467,44 @@ func test_picker_cards_and_focus_grid() -> void:
 	Settings.last_input_pad = was_pad
 
 
+## The title has no new profile button, so the Profiles page must offer one on every slot nobody has
+## played, also one that was only given a name; never on a played one or one that lists planets.
+func test_a_slot_with_only_a_name_still_takes_a_new_profile() -> void:
+	assert_true(ProfileSlots.is_free(2))
+	assert_true(ProfileSlots.rename(2, "Mira"))
+	assert_true(ProfileSlots.is_free(2), "a name alone is not a game")
+	var d := CradleMode.default_profile()
+	d["worlds"] = [{"name": "Verdance", "slot": 0}, {"name": "Ochre", "slot": 1}]
+	_save(ProfileSlots.profile_file(3), d)
+	assert_false(ProfileSlots.is_free(3), "two planets with their saves missing: never offered")
+	var p := ProfilePicker.new()
+	add_child_autofree(p)
+	assert_eq(((p._grid[1] as Array)[0] as Button).text, tr("New profile"))
+	assert_ne(((p._grid[2] as Array)[0] as Button).text, tr("New profile"))
+	_save(SaveManager.profile_dir(2).path_join("slot_0.save"), GameState.to_dict())
+	assert_false(ProfileSlots.is_free(2), "played now")
+
+
+func test_the_arrow_keys_and_enter_reach_new_profile() -> void:
+	CradleMode.save_profile()
+	SaveManager.write_dict(SaveManager.slot_path(0), GameState.to_dict())
+	var p := ProfilePicker.new()
+	add_child_autofree(p)
+	p.open_picker()
+	await wait_process_frames(3)
+	for key: Key in [KEY_DOWN, KEY_ENTER]:
+		for down: bool in [true, false]:
+			var e := InputEventKey.new()
+			e.keycode = key
+			e.physical_keycode = key
+			e.pressed = down
+			Input.parse_input_event(e)
+			await wait_process_frames(2)
+	assert_not_null(p._dialog, "Down, then Enter, asks for the new profile's name")
+	if p._dialog:
+		assert_not_null(p._dialog.find_child("PilotName", true, false))
+
+
 # --- Steam Cloud -----------------------------------------------------------------------------
 
 class FakeCloud:

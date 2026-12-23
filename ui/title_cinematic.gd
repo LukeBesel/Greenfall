@@ -58,9 +58,11 @@ func setup(menu_: Node3D, cam_: Camera3D, pivot_: Node3D, model_: PatchModel) ->
 	_t = DevHooks.get_f("title-t", CLOSE if Settings.reduced_motion else OPEN_AT)
 	# The crash site, damaged (smoke, sparks), its door open toward the clearing.
 	var pod: Node3D = EscapePod.build()
+	await BuildBudget.pause("title pod")
 	_site = CrashSite.attach(menu, pod, POD_AT, -2.3)
 	_site.set_stage(0)
 	EscapePod.set_open(pod, true, CrashSite.LEAN.x)
+	await BuildBudget.pause("title crash site")
 	# Pieces for Lumi to clean, in a loose ring round the clearing.
 	var ids: Array[String] = ["can_rusted", "plastic_bottle_gallon", "trashbag", "cardboard_box_01", "old_tyre", "can_rusted", "plastic_bottle_gallon"]
 	var n: int = 4 if Settings.quality <= 0 else ids.size()
@@ -82,6 +84,7 @@ func setup(menu_: Node3D, cam_: Camera3D, pivot_: Node3D, model_: PatchModel) ->
 	_home = pivot.position
 	pivot.position.y = _home.y + 0.32
 	pivot.rotation.y = FACE
+	await BuildBudget.pause("title Juno")
 	# Juno at Lumi's shoulder, following him as in play.
 	juno = GlimBot.new()
 	juno.target = pivot

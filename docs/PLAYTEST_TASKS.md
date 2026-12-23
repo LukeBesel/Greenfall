@@ -4,12 +4,16 @@ From the lead to the playtester. Pull `team/lead`, work from the top, and write 
 `docs/PLAYTEST_REPORT.md` on `team/playtest`, worst problems first, with the commit you tested.
 Commit and push after each job. Never push to `main` or a `claude/` branch.
 
-**Test:** the newest `team/lead`, `ffae1da6c` or later. If a newer one appears while you are in a
+**Test:** the newest `team/lead`, `9ad22c418` or later. If a newer one appears while you are in a
 job, finish the job first.
 **Before you time anything:** plug the laptop in, close other programs, and say what was still open.
 Use `--no-intro` in every job except 4.
 
-1. **Three starts.** Close the game fully between them. For each: seconds to the title, and seconds
+1. **Ten starts.** Versions before `9ad22c418` could stand still for good on the loading screen. Start
+   the game ten times with `--fresh --orbit --no-intro` and count the starts that never get past the
+   loading screen (give each five minutes). For one that stands still, note the processor use in Task
+   Manager and keep the log. This count is the most important number of the session.
+   For three of the starts, close the game fully between them. For each: seconds to the title, and seconds
    from New Game to playing. Note any black, white or flashing picture. Delete no caches first: the
    first start of a new version is the slow one players meet, so say which start was which.
 2. **Closing.** Start a new game and close the window after 20 seconds of play. Time how long it
@@ -23,6 +27,8 @@ Use `--no-intro` in every job except 4.
    Works and the repair of the rocket. Report anything that blocks you, confuses you or looks wrong,
    with a picture.
 
-What changed since your last session: the start picks graphics more carefully, loading is shorter,
+What changed since your last session: the loading screen no longer freezes for good, the title keeps
+only Continue, Profiles, Settings and Quit, the Museum can be built, robots further away are lighter,
+the money shows the grey and blue cube and the red gear, the start picks graphics more carefully, loading is shorter,
 the film draws its shots once behind the loading screen, closing no longer waits for compiling
 shaders, flights cost a few cubes, and the wrecked rocket stays down until it is repaired.

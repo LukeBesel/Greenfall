@@ -116,16 +116,16 @@ func test_each_robot_shows_exactly_one_body() -> void:
 		assert_eq(d >= v._far.visibility_range_begin, not v.full_body, "far mesh of %s" % v.type_id)
 		var left: int = _tris(v, d)
 		if v.full_body:
-			assert_gt(left, 4000, "%s has its body" % v.type_id)
+			assert_gt(left, 2000 if v.middle else 4000, "%s has its body" % v.type_id)
 		else:
 			assert_lt(left, 1500, "%s: nothing of the full body or its kit is left over" % v.type_id)
 
 
 func test_a_robot_gets_its_body_back() -> void:
 	Settings.quality = 0
-	var bots := _crew(6)
+	var bots := _crew(8)
 	NearCrew.rank()
-	var v: RobotVisual = bots[5]
+	var v: RobotVisual = bots[7]
 	assert_false(v.full_body)
 	v.position = Vector3(0, 0, -1.0)
 	NearCrew.rank()
@@ -137,12 +137,12 @@ func test_a_robot_gets_its_body_back() -> void:
 
 func test_two_robots_side_by_side_do_not_trade_places() -> void:
 	Settings.quality = 0
-	var bots := _crew(3, 0.1)
+	var bots := _crew(7, 0.1)
 	NearCrew.rank()
-	assert_false(bots[2].full_body)
-	bots[2].position.z = -3.9  # a hand nearer than the others: not enough
+	assert_false(bots[6].full_body)
+	bots[6].position.z = -3.9  # a hand nearer than the others: not enough
 	NearCrew.rank()
-	assert_false(bots[2].full_body)
+	assert_false(bots[6].full_body)
 
 
 ## Robots behind the camera move only every third frame (SphereBot): when the camera turns to them

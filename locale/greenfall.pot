@@ -132,7 +132,7 @@ msgstr ""
 msgid "Command view"
 msgstr ""
 
-#: autoload/Settings.gd:19 ui/globe_view.gd:224
+#: autoload/Settings.gd:19 ui/globe_view.gd:223
 msgid "Map"
 msgstr ""
 
@@ -360,7 +360,7 @@ msgstr ""
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:135
-#: systems/museum.gd:136 systems/camp/hub_builds.gd:73 ui/glim_bench.gd:44
+#: systems/museum.gd:173 systems/camp/hub_builds.gd:73 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or parts."
 msgstr ""
@@ -722,13 +722,13 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:287 planet/sites/orbit_sites.gd:472 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:472 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr ""
 
-#: planet/orbit_layers.gd:329
+#: planet/orbit_layers.gd:334
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr ""
 
@@ -800,7 +800,7 @@ msgstr ""
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr ""
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2456 systems/glim/glim_guide.gd:505
+#: planet/bellford/bellford.gd:360 story/objectives.gd:2458 systems/glim/glim_guide.gd:505
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr ""
 
@@ -834,7 +834,7 @@ msgstr ""
 msgid "Locker"
 msgstr ""
 
-#: planet/sites/far_yard.gd:129 story/launch_jobs.gd:157 story/objectives.gd:1671
+#: planet/sites/far_yard.gd:129 story/launch_jobs.gd:157 story/objectives.gd:1673
 #: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr ""
@@ -924,7 +924,7 @@ msgstr ""
 msgid "New Lumi design: %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:285 story/objectives.gd:1678 ui/bench_tiers.gd:98
+#: planet/sites/hub_purpose.gd:285 story/objectives.gd:1680 ui/bench_tiers.gd:98
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] ""
@@ -1013,7 +1013,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr ""
 
 #: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1075 ui/bench_bots.gd:689
-#: ui/globe_view.gd:822 ui/system_map.gd:917
+#: ui/globe_view.gd:815 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr ""
 
@@ -1073,11 +1073,11 @@ msgstr ""
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:398 story/objectives.gd:1587
+#: planet/sites/orbit_sites.gd:398 story/objectives.gd:1589
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:471 ui/globe_view.gd:551 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:471 ui/globe_view.gd:546 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr ""
 
@@ -1386,7 +1386,7 @@ msgstr ""
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
-#: ui/bench_bots.gd:398 ui/globe_view.gd:698
+#: ui/bench_bots.gd:398 ui/globe_view.gd:693
 msgid "Not enough %s"
 msgstr ""
 
@@ -1586,7 +1586,7 @@ msgstr ""
 msgid "Waiting for cubes and parts."
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:1021 story/objectives.gd:674
+#: robots/fabricator/bot_fabricator.gd:1021 story/objectives.gd:676
 msgid "Building."
 msgstr ""
 
@@ -1609,7 +1609,7 @@ msgid "Full"
 msgstr ""
 
 #: robots/fabricator/bot_fabricator.gd:1071 robots/fabricator/bot_fabricator.gd:1077 robots/fabricator/bot_fabricator.gd:1094
-#: ui/list_detail.gd:587 ui/profile_picker.gd:115
+#: ui/list_detail.gd:587 ui/profile_picker.gd:118
 msgid "ACTIVE"
 msgstr ""
 
@@ -1639,7 +1639,7 @@ msgstr ""
 
 #: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:303 robots/sphere/crew_talk.gd:73
 #: ui/bench_bots.gd:402 ui/bench_bots.gd:763 ui/coin_flight.gd:155
-#: ui/crew_board.gd:11 ui/currency_cluster.gd:331
+#: ui/crew_board.gd:11 ui/currency_cluster.gd:334
 msgid "Haulers"
 msgstr ""
 
@@ -1687,7 +1687,7 @@ msgstr ""
 msgid "No robots here yet."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:154 story/objectives.gd:689 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:154 story/objectives.gd:691 data/objectives.json:objectives[bench2].text
 msgid "Build the Bot Bay"
 msgstr ""
 
@@ -1791,12 +1791,12 @@ msgstr ""
 msgid "%s · Next job"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:793 ui/globe_view.gd:805
-#: ui/globe_view.gd:815 ui/system_map.gd:721
+#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:787 ui/globe_view.gd:798
+#: ui/globe_view.gd:808 ui/system_map.gd:721
 msgid "%s%% clean"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:806
+#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:799
 msgid "%s of %s hexes"
 msgstr ""
 
@@ -1808,15 +1808,15 @@ msgstr ""
 msgid "Goal area"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:821
+#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:814
 msgid "Base areas"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:631 ui/globe_view.gd:272
+#: robots/sphere/command_overlay.gd:631 ui/globe_view.gd:267
 msgid "Dirty"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:267 ui/hud.gd:644
+#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:262 ui/hud.gd:644
 #: ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr ""
@@ -2110,7 +2110,7 @@ msgstr ""
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:134 story/objectives.gd:1563
+#: robots/sphere/sphere_fleet.gd:134 story/objectives.gd:1565
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr ""
 
@@ -2134,23 +2134,23 @@ msgstr ""
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr ""
 
-#: scenes/slice_orbit.gd:526
+#: scenes/slice_orbit.gd:540
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr ""
 
-#: scenes/slice_orbit.gd:548 ui/objective_card.gd:803
+#: scenes/slice_orbit.gd:562 ui/objective_card.gd:803
 msgid "Milestone: %d hexes clean!"
 msgstr ""
 
-#: scenes/slice_orbit.gd:628 systems/camp/camp.gd:212 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:642 systems/camp/camp.gd:212 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:628 systems/camp/camp.gd:213 ui/hud.gd:790
+#: scenes/slice_orbit.gd:642 systems/camp/camp.gd:213 ui/hud.gd:790
 msgid "E   Open the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1351 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1365 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
@@ -2178,7 +2178,7 @@ msgstr ""
 msgid "In the full game Lumi builds the base up to level 5, plants whole districts until they thrive, grows them into a bright future city, and flies rockets to dozens of bases across the planet. Your demo progress carries over."
 msgstr ""
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1057
+#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1062
 msgid "Hexes cleaned"
 msgstr ""
 
@@ -2187,15 +2187,15 @@ msgid "Bales made"
 msgstr ""
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:484 ui/codex_screen.gd:1073 ui/ending_stats.gd:38
+#: ui/bench_bots.gd:484 ui/codex_screen.gd:1078 ui/ending_stats.gd:38
 msgid "Robots built"
 msgstr ""
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1082 ui/ending_stats.gd:33
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1087 ui/ending_stats.gd:33
 msgid "Time played"
 msgstr ""
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:456
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:447
 msgid "Wishlist on Steam"
 msgstr ""
 
@@ -2207,11 +2207,11 @@ msgstr ""
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr ""
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1154 ui/main_menu.gd:730
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1159 ui/main_menu.gd:684
 msgid "%dh %02dm"
 msgstr ""
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:987 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:980 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr ""
 
@@ -2701,7 +2701,7 @@ msgstr ""
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:349
 #: ui/bench_bots.gd:358 ui/bench_bots.gd:366 ui/bench_bots.gd:700
-#: ui/bench_lists.gd:354 ui/codex_screen.gd:1158
+#: ui/bench_lists.gd:354 ui/codex_screen.gd:1163
 msgid "%ds"
 msgstr ""
 
@@ -2722,8 +2722,8 @@ msgstr ""
 msgid "Fly to %s"
 msgstr ""
 
-#: story/objectives.gd:387 story/objectives.gd:673 story/objectives.gd:1525
-#: ui/bench_lists.gd:15 ui/globe_view.gd:315 ui/locker_editors.gd:318
+#: story/objectives.gd:387 story/objectives.gd:675 story/objectives.gd:1527
+#: ui/bench_lists.gd:15 ui/globe_view.gd:310 ui/locker_editors.gd:318
 #: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr ""
@@ -2733,7 +2733,7 @@ msgstr ""
 msgid "Other planets"
 msgstr ""
 
-#: story/objectives.gd:494 story/objectives.gd:752 story/objectives.gd:1620
+#: story/objectives.gd:494 story/objectives.gd:754 story/objectives.gd:1622
 #: ui/ark_bridge.gd:162 ui/ark_bridge.gd:271
 msgid "Back to %s"
 msgstr ""
@@ -2767,322 +2767,322 @@ msgstr ""
 msgid "Plant the last seed"
 msgstr ""
 
-#: story/objectives.gd:639 story/objectives.gd:1661
+#: story/objectives.gd:641 story/objectives.gd:1663
 msgid "Wake %s"
 msgstr ""
 
-#: story/objectives.gd:655 story/objectives.gd:666
+#: story/objectives.gd:657 story/objectives.gd:668
 msgid "Build a robot at the Bot Bay. Come back to release it."
 msgstr ""
 
-#: story/objectives.gd:660
+#: story/objectives.gd:662
 msgid "Build the Bot Bay on the marked spot."
 msgstr ""
 
-#: story/objectives.gd:662
+#: story/objectives.gd:664
 msgid "Find Parts in junk to build the Bot Bay."
 msgstr ""
 
-#: story/objectives.gd:664 story/objectives.gd:1637 systems/glim/glim_guide.gd:215
+#: story/objectives.gd:666 story/objectives.gd:1639 systems/glim/glim_guide.gd:215
 msgid "Sell bales at the scale for %s."
 msgstr ""
 
-#: story/objectives.gd:681
+#: story/objectives.gd:683
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr ""
 
-#: story/objectives.gd:717 systems/glim/glim_guide.gd:418 systems/glim/glim_guide.gd:718
+#: story/objectives.gd:719 systems/glim/glim_guide.gd:418 systems/glim/glim_guide.gd:718
 #: systems/glim/glim_guide.gd:910
 msgid "Add a Haul Bug here to sell the crew’s bales."
 msgstr ""
 
-#: story/objectives.gd:724
+#: story/objectives.gd:726
 msgid "Research is running. Help clear the next hex."
 msgstr ""
 
-#: story/objectives.gd:746 ui/objective_card.gd:598 ui/objective_card.gd:814
+#: story/objectives.gd:748 ui/objective_card.gd:598 ui/objective_card.gd:814
 msgid "Reward: %s"
 msgstr ""
 
-#: story/objectives.gd:752 story/objectives.gd:3873
+#: story/objectives.gd:754 story/objectives.gd:3877
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr ""
 
-#: story/objectives.gd:869
+#: story/objectives.gd:871
 msgid "Perfect! {interact} to pick up. Finish selling for +%d cubes."
 msgstr ""
 
-#: story/objectives.gd:870
+#: story/objectives.gd:872
 msgid "Pick up with {interact}. Carry the bale to the scale."
 msgstr ""
 
-#: story/objectives.gd:872
+#: story/objectives.gd:874
 msgid "Press {cube} on the check. One Perfect adds %d cubes after %d sales."
 msgstr ""
 
-#: story/objectives.gd:874
+#: story/objectives.gd:876
 msgid "Perfect! {cube} to bale. Sell one more for +%d cubes."
 msgstr ""
 
-#: story/objectives.gd:876
+#: story/objectives.gd:878
 msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr ""
 
-#: story/objectives.gd:893 ui/bench_kit.gd:184 ui/objective_card.gd:603
+#: story/objectives.gd:895 ui/bench_kit.gd:184 ui/objective_card.gd:603
 #: ui/objective_card.gd:1064 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr ""
 
-#: story/objectives.gd:907 data/chapters.json:verdance[first_crew].done
+#: story/objectives.gd:909 data/chapters.json:verdance[first_crew].done
 msgid "Your crew can clean and sell bales without you."
 msgstr ""
 
-#: story/objectives.gd:916 story/objectives.gd:1044 story/objectives.gd:1113
+#: story/objectives.gd:918 story/objectives.gd:1046 story/objectives.gd:1115
 #: data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr ""
 
-#: story/objectives.gd:928 story/objectives.gd:940 story/objectives.gd:944
+#: story/objectives.gd:930 story/objectives.gd:942 story/objectives.gd:946
 msgid "Sell bales at the scale while your crew cleans."
 msgstr ""
 
-#: story/objectives.gd:930 story/objectives.gd:995 ui/objective_card.gd:400
+#: story/objectives.gd:932 story/objectives.gd:997 ui/objective_card.gd:400
 msgid "Clean new hexes for Parts. Sell bales for cubes."
 msgstr ""
 
-#: story/objectives.gd:931 story/objectives.gd:934 tools/audit_fabricator.gd:545
+#: story/objectives.gd:933 story/objectives.gd:936 tools/audit_fabricator.gd:545
 #: data/robots.json:types[haulbug].name
 msgid "Haul Bug"
 msgstr ""
 
-#: story/objectives.gd:933 story/objectives.gd:938 story/objectives.gd:956
-#: story/objectives.gd:995 story/objectives.gd:1081 story/objectives.gd:3640
+#: story/objectives.gd:935 story/objectives.gd:940 story/objectives.gd:958
+#: story/objectives.gd:997 story/objectives.gd:1083 story/objectives.gd:3644
 #: story/survey_route.gd:205 systems/glim/glim_guide.gd:200
 msgid "Clean new hexes for Parts."
 msgstr ""
 
-#: story/objectives.gd:948
+#: story/objectives.gd:950
 msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr ""
 
-#: story/objectives.gd:954 story/objectives.gd:991 story/objectives.gd:1639
-#: story/objectives.gd:3733 story/survey_route.gd:186 systems/glim/glim_guide.gd:216
+#: story/objectives.gd:956 story/objectives.gd:993 story/objectives.gd:1641
+#: story/objectives.gd:3737 story/survey_route.gd:186 systems/glim/glim_guide.gd:216
 #: ui/objective_card.gd:401 ui/objective_card.gd:493
 msgid "Sell bales at the scale for cubes."
 msgstr ""
 
-#: story/objectives.gd:957 data/robots.json:types[scoopie].name
+#: story/objectives.gd:959 data/robots.json:types[scoopie].name
 msgid "Scoopie"
 msgstr ""
 
-#: story/objectives.gd:993 story/objectives.gd:3638 systems/glim/glim_guide.gd:198
+#: story/objectives.gd:995 story/objectives.gd:3642 systems/glim/glim_guide.gd:198
 msgid "Scoop up scrap metal for Parts."
 msgstr ""
 
-#: story/objectives.gd:993
+#: story/objectives.gd:995
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr ""
 
-#: story/objectives.gd:1025
+#: story/objectives.gd:1027
 msgid "Keep cleaning."
 msgstr ""
 
-#: story/objectives.gd:1034
+#: story/objectives.gd:1036
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr ""
 
-#: story/objectives.gd:1048
+#: story/objectives.gd:1050
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr ""
 
-#: story/objectives.gd:1056
+#: story/objectives.gd:1058
 msgid "Upgrade every Scoopie to clean faster."
 msgstr ""
 
-#: story/objectives.gd:1056
+#: story/objectives.gd:1058
 msgid "Upgrade every Haul Bug for faster deliveries."
 msgstr ""
 
-#: story/objectives.gd:1059
+#: story/objectives.gd:1061
 msgid "Press at 90–100% full for a better price."
 msgstr ""
 
-#: story/objectives.gd:1082 story/survey_route.gd:186
+#: story/objectives.gd:1084 story/survey_route.gd:186
 msgid "Sell full bales to pay for the Orbital drive."
 msgstr ""
 
-#: story/objectives.gd:1119
+#: story/objectives.gd:1121
 msgid "Build the Request Board to earn cubes."
 msgstr ""
 
-#: story/objectives.gd:1124 systems/glim/glim_guide.gd:750
+#: story/objectives.gd:1126 systems/glim/glim_guide.gd:750
 msgid "I'll watch the crew. You can upgrade %s at the bench."
 msgstr ""
 
-#: story/objectives.gd:1133
+#: story/objectives.gd:1135
 msgid "Keep the drive fund. Earn a little more for Mk II."
 msgstr ""
 
-#: story/objectives.gd:1314
+#: story/objectives.gd:1316
 msgid "Clean %d%% of base areas"
 msgstr ""
 
-#: story/objectives.gd:1441 ui/research_node_card.gd:178 ui/research_panel.gd:202
+#: story/objectives.gd:1443 ui/research_node_card.gd:178 ui/research_panel.gd:202
 msgid "%s left"
 msgstr ""
 
-#: story/objectives.gd:1560 ui/bench_bots.gd:357
+#: story/objectives.gd:1562 ui/bench_bots.gd:357
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr ""
 
-#: story/objectives.gd:1562 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:362
+#: story/objectives.gd:1564 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:362
 msgid "Release %s"
 msgstr ""
 
-#: story/objectives.gd:1619 story/survey_route.gd:203 story/survey_route.gd:210
+#: story/objectives.gd:1621 story/survey_route.gd:203 story/survey_route.gd:210
 #: systems/glim/glim_guide.gd:693 ui/system_map.gd:919
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr ""
 
-#: story/objectives.gd:1631 story/objectives.gd:1656
+#: story/objectives.gd:1633 story/objectives.gd:1658
 msgid "Save up for %s."
 msgstr ""
 
-#: story/objectives.gd:1646
+#: story/objectives.gd:1648
 msgid "Clear the outpost hex."
 msgstr ""
 
-#: story/objectives.gd:1648 data/achievements.json:achievements[outpost_1].desc
+#: story/objectives.gd:1650 data/achievements.json:achievements[outpost_1].desc
 msgid "Repair a ruined outpost."
 msgstr ""
 
-#: story/objectives.gd:1649
+#: story/objectives.gd:1651
 msgid "Save up to repair the outpost."
 msgstr ""
 
-#: story/objectives.gd:1651
+#: story/objectives.gd:1653
 msgid "Repair outpost"
 msgstr ""
 
-#: story/objectives.gd:1658 ui/objective_card.gd:499 ui/telescope_panel.gd:46
+#: story/objectives.gd:1660 ui/objective_card.gd:499 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr ""
 
-#: story/objectives.gd:1669
+#: story/objectives.gd:1671
 msgid "Save up for a local robot."
 msgstr ""
 
-#: story/objectives.gd:1676
+#: story/objectives.gd:1678
 msgid "Clean %d hexes near %s."
 msgstr ""
 
-#: story/objectives.gd:1931
+#: story/objectives.gd:1933
 msgid "Goal complete  ·  %s"
 msgstr ""
 
-#: story/objectives.gd:2457 story/objectives.gd:3807 story/objectives.gd:3844
+#: story/objectives.gd:2459 story/objectives.gd:3811 story/objectives.gd:3848
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr ""
 
-#: story/objectives.gd:3091
+#: story/objectives.gd:3095
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr ""
 
-#: story/objectives.gd:3225
+#: story/objectives.gd:3229
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3262 story/objectives.gd:3771 tools/walk_opening.gd:1373
+#: story/objectives.gd:3266 story/objectives.gd:3775 tools/walk_opening.gd:1373
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3635
+#: story/objectives.gd:3639
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr ""
 
-#: story/objectives.gd:3739
+#: story/objectives.gd:3743
 msgid "Stack another bale or sell at the scale."
 msgstr ""
 
-#: story/objectives.gd:3740 ui/settings_panel.gd:964
+#: story/objectives.gd:3744 ui/settings_panel.gd:964
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
-#: story/objectives.gd:3746
+#: story/objectives.gd:3750
 msgid "Walk onto the outpost scale to sell."
 msgstr ""
 
-#: story/objectives.gd:3748 tools/walk_travel.gd:445
+#: story/objectives.gd:3752 tools/walk_travel.gd:445
 msgid "Carry your bale to this base's scale by its bin."
 msgstr ""
 
-#: story/objectives.gd:3750
+#: story/objectives.gd:3754
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3772
+#: story/objectives.gd:3776
 msgid "Your chest is full. Bring it to the bin."
 msgstr ""
 
-#: story/objectives.gd:3818
+#: story/objectives.gd:3822
 msgid "Your chest is full. %s has a bin too."
 msgstr ""
 
-#: story/objectives.gd:3822
+#: story/objectives.gd:3826
 msgid "Carry your bale on to %s. It has a scale."
 msgstr ""
 
-#: story/objectives.gd:3826
+#: story/objectives.gd:3830
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr ""
 
-#: story/objectives.gd:3826
+#: story/objectives.gd:3830
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3864 ui/list_detail.gd:1053 ui/objective_card.gd:491
+#: story/objectives.gd:3868 ui/list_detail.gd:1053 ui/objective_card.gd:491
 #: ui/objective_card.gd:868
 msgid "Scoop electronics and metal to find Parts."
 msgstr ""
 
-#: story/objectives.gd:3874
+#: story/objectives.gd:3878
 msgid "Follow the amber marker home to the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3882
+#: story/objectives.gd:3886
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr ""
 
-#: story/objectives.gd:3966
+#: story/objectives.gd:3970
 msgid "Fly to Garden Row"
 msgstr ""
 
-#: story/objectives.gd:3967
+#: story/objectives.gd:3971
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr ""
 
-#: story/objectives.gd:3977
+#: story/objectives.gd:3981
 msgid "Clean here or fly to %s to wake another base."
 msgstr ""
 
-#: story/objectives.gd:4043 story/objectives.gd:4115 story/waypoint_badge.gd:121
+#: story/objectives.gd:4047 story/objectives.gd:4119 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr ""
 
-#: story/objectives.gd:4065
+#: story/objectives.gd:4069
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr ""
 
-#: story/objectives.gd:4104
+#: story/objectives.gd:4108
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr ""
 
-#: story/objectives.gd:4108
+#: story/objectives.gd:4112
 msgid "Halfway, Lumi. I can still hear you."
 msgstr ""
 
-#: story/objectives.gd:4114 ui/rocket_picker.gd:179
+#: story/objectives.gd:4118 ui/rocket_picker.gd:179
 msgid "%.1f km"
 msgstr ""
 
@@ -3394,11 +3394,11 @@ msgstr ""
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr ""
 
-#: systems/codex.gd:245 ui/codex_screen.gd:608
+#: systems/codex.gd:245 ui/codex_screen.gd:612
 msgid "Old Town"
 msgstr ""
 
-#: systems/codex.gd:249 ui/codex_screen.gd:608
+#: systems/codex.gd:249 ui/codex_screen.gd:612
 msgid "Wilderness bases"
 msgstr ""
 
@@ -3407,7 +3407,7 @@ msgid " · often %s"
 msgstr ""
 
 #: systems/codex.gd:257 systems/codex.gd:258 systems/codex.gd:259
-#: ui/codex_screen.gd:608 data/codex.json:categories[frontiers].name
+#: ui/codex_screen.gd:612 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr ""
 
@@ -3415,11 +3415,11 @@ msgstr ""
 msgid " · %s"
 msgstr ""
 
-#: systems/codex.gd:261 ui/codex_screen.gd:608
+#: systems/codex.gd:261 ui/codex_screen.gd:612
 msgid "Other worlds"
 msgstr ""
 
-#: systems/codex.gd:262 ui/codex_screen.gd:608
+#: systems/codex.gd:262 ui/codex_screen.gd:612
 msgid "Anywhere"
 msgstr ""
 
@@ -3533,7 +3533,7 @@ msgid "Unlocks after %d requests"
 msgstr ""
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:437 ui/glim_panel.gd:734
-#: ui/globe_view.gd:940 ui/holo_frame.gd:132 ui/locker_panel.gd:288
+#: ui/globe_view.gd:933 ui/holo_frame.gd:132 ui/locker_panel.gd:288
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:848
 msgid "Locked"
 msgstr ""
@@ -4023,49 +4023,60 @@ msgstr ""
 msgid "Buy for %s"
 msgstr ""
 
-#: systems/museum.gd:134
+#: systems/museum.gd:171
 msgid "Wake all six bases and reach Verdance's departure goal."
 msgstr ""
 
-#: systems/museum.gd:216
-msgid "FUTURE MUSEUM"
-msgstr ""
-
-#: systems/museum.gd:217
-msgid "for whoever comes next"
-msgstr ""
-
-#: systems/museum.gd:229
-msgid "E   build the Museum   %s"
-msgstr ""
-
-#: systems/museum.gd:229
-msgid "Museum   %s   (%s)"
-msgstr ""
-
-#: systems/museum.gd:255
+#: systems/museum.gd:310
 msgid "The Museum is built. Everything Lumi found has a place now, for whoever comes next."
 msgstr ""
 
-#: systems/museum.gd:293
+#: systems/museum.gd:332
 msgid "THE MUSEUM OF COMING BACK"
 msgstr ""
 
-#: systems/museum.gd:294
+#: systems/museum.gd:333
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr ""
 
-#: systems/museum.gd:295 systems/museum.gd:380 ui/codex_screen.gd:278
-#: ui/codex_screen.gd:721
+#: systems/museum.gd:383 ui/codex_screen.gd:282 ui/codex_screen.gd:725
 msgid "%d / %d complete"
 msgstr ""
 
-#: systems/museum.gd:340
+#: systems/museum.gd:394 ui/codex_screen.gd:889
+msgid "EVERY PLANET"
+msgstr ""
+
+#: systems/museum.gd:456
 msgid "E   salute the Gnome Patrol"
 msgstr ""
 
-#: systems/museum.gd:545
+#: systems/museum.gd:456 tools/walk_museum.gd:73
+msgid "E   read the plaque"
+msgstr ""
+
+#: systems/museum.gd:565
+msgid "Everything Lumi found on Verdance has its place in the Museum."
+msgstr ""
+
+#: systems/museum.gd:815
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
+msgstr ""
+
+#: systems/museum_guide.gd:18
+msgid "There is room for a museum by the pad, Lumi."
+msgstr ""
+
+#: systems/museum_guide.gd:18
+msgid "Somewhere for all the things you kept."
+msgstr ""
+
+#: systems/museum_guide.gd:19
+msgid "Build the Museum"
+msgstr ""
+
+#: systems/museum_guide.gd:20
+msgid "A place by the pad for everything Lumi found."
 msgstr ""
 
 #: systems/perf_bench.gd:647 ui/pause_menu.gd:169
@@ -4076,7 +4087,7 @@ msgstr ""
 msgid "Profile %d"
 msgstr ""
 
-#: systems/profile_slots.gd:150
+#: systems/profile_slots.gd:170
 msgid "%d:%02d h"
 msgstr ""
 
@@ -4537,7 +4548,7 @@ msgstr ""
 msgid "%d of %d built"
 msgstr ""
 
-#: systems/camp/hub_builds.gd:179 ui/codex_screen.gd:720
+#: systems/camp/hub_builds.gd:179 ui/codex_screen.gd:724
 msgid "Museum"
 msgstr ""
 
@@ -4943,11 +4954,11 @@ msgstr ""
 msgid "Queue"
 msgstr ""
 
-#: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
-#: tools/title_walk.gd:234 tools/walk_opening_drive.gd:1108 tools/walk_pad_title.gd:115
-#: ui/bench_lists.gd:480 ui/fabricator_panel.gd:456 ui/lumi_builder.gd:206
-#: ui/profile_picker.gd:299 ui/profile_picker.gd:363 ui/profile_picker.gd:389
-#: ui/profile_picker.gd:406 ui/settings_panel.gd:248
+#: tools/audit_fabricator.gd:240 tools/title_walk.gd:96 tools/title_walk.gd:105
+#: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
+#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:480 ui/fabricator_panel.gd:456
+#: ui/lumi_builder.gd:206 ui/profile_picker.gd:302 ui/profile_picker.gd:366
+#: ui/profile_picker.gd:392 ui/profile_picker.gd:409 ui/settings_panel.gd:248
 msgid "Cancel"
 msgstr ""
 
@@ -5003,8 +5014,8 @@ msgstr ""
 msgid "Machines"
 msgstr ""
 
-#: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:176
-#: tools/walk_opening.gd:1179 tools/walk_pad.gd:573 ui/main_menu.gd:459
+#: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:191
+#: tools/walk_opening.gd:1179 tools/walk_pad.gd:573 ui/main_menu.gd:450
 #: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr ""
@@ -5018,47 +5029,47 @@ msgstr ""
 msgid "Watch the opening again"
 msgstr ""
 
-#: tools/title_walk.gd:90 ui/ending_stats.gd:99 ui/main_menu.gd:427
-#: ui/profile_picker.gd:132
+#: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
+#: ui/ending_stats.gd:99 ui/main_menu.gd:430 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr ""
 
-#: tools/title_walk.gd:90 tools/title_walk.gd:101 tools/title_walk.gd:106
-#: ui/profile_picker.gd:136
+#: tools/title_walk.gd:91 tools/title_walk.gd:102 tools/title_walk.gd:107
+#: ui/profile_picker.gd:139
 msgid "Start over"
 msgstr ""
 
-#: tools/title_walk.gd:90 tools/title_walk.gd:100 tools/walk_pad_title.gd:136
-#: ui/profile_picker.gd:140
+#: tools/title_walk.gd:91 tools/title_walk.gd:101 tools/walk_pad_title.gd:148
+#: ui/profile_picker.gd:143
 msgid "Rename"
 msgstr ""
 
-#: tools/title_walk.gd:90 tools/title_walk.gd:92 tools/title_walk.gd:97
-#: tools/title_walk.gd:98 tools/walk_pad_title.gd:107 tools/walk_pad_title.gd:122
-#: tools/walk_pad_title.gd:125 ui/profile_picker.gd:142 ui/profile_picker.gd:324
+#: tools/title_walk.gd:91 tools/title_walk.gd:93 tools/title_walk.gd:98
+#: tools/title_walk.gd:99 tools/walk_pad_title.gd:106 tools/walk_pad_title.gd:121
+#: tools/walk_pad_title.gd:124 ui/profile_picker.gd:145 ui/profile_picker.gd:327
 msgid "Delete"
 msgstr ""
 
-#: tools/title_walk.gd:100 ui/main_menu.gd:439 ui/profile_picker.gd:134
-#: ui/profile_picker.gd:299 ui/tunes_picker.gd:558
-msgid "Play"
+#: tools/title_walk.gd:101 tools/title_walk.gd:131 tools/title_walk.gd:134
+#: tools/walk_pad_title.gd:135 ui/profile_picker.gd:137
+msgid "New profile"
 msgstr ""
 
-#: tools/title_walk.gd:107 ui/profile_picker.gd:262
+#: tools/title_walk.gd:108 ui/profile_picker.gd:265
 msgid "Erase and start"
 msgstr ""
 
-#: tools/title_walk.gd:176 tools/walk_pad_title.gd:78 ui/main_menu.gd:457
-#: ui/main_menu.gd:864 ui/pause_menu.gd:142
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
+#: ui/main_menu.gd:808 ui/pause_menu.gd:142
 msgid "Settings"
 msgstr ""
 
-#: tools/title_walk.gd:234 ui/key_names.gd:14 ui/main_menu.gd:905
+#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:849
 #: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
 msgid "Back"
 msgstr ""
 
-#: tools/ui_audit_run.gd:368 ui/locker_panel.gd:81 ui/profile_picker.gd:363
+#: tools/ui_audit_run.gd:368 ui/locker_panel.gd:81 ui/profile_picker.gd:366
 #: ui/telescope_view.gd:387 ui/tunes_picker.gd:328
 msgid "Close"
 msgstr ""
@@ -5071,6 +5082,10 @@ msgstr ""
 msgid "%s  BASE"
 msgstr ""
 
+#: tools/walk_museum.gd:77 data/eggs.json:eggs[duck].name data/museum.json:exhibits[duck].name
+msgid "Duck on Duty"
+msgstr ""
+
 #: tools/walk_opening.gd:400 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr ""
@@ -5081,6 +5096,11 @@ msgstr ""
 
 #: tools/walk_opening_drive.gd:502 ui/rocket_picker.gd:213
 msgid "Fly"
+msgstr ""
+
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
+#: ui/profile_picker.gd:302 ui/tunes_picker.gd:558
+msgid "Play"
 msgstr ""
 
 #: tools/walk_travel.gd:1435 ui/system_map.gd:1041
@@ -5196,7 +5216,7 @@ msgstr ""
 msgid "The Cradle has to come home first."
 msgstr ""
 
-#: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:564
+#: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:559
 #: ui/rockets_panel.gd:107 ui/system_map.gd:858
 msgid "Launch"
 msgstr ""
@@ -5268,7 +5288,7 @@ msgid "Models"
 msgstr ""
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:441 ui/bench_bots.gd:715
-#: ui/codex_screen.gd:1072 ui/locker_panel.gd:273 ui/upgrades_screen.gd:15
+#: ui/codex_screen.gd:1077 ui/locker_panel.gd:273 ui/upgrades_screen.gd:15
 #: data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr ""
@@ -5382,7 +5402,7 @@ msgstr ""
 msgid "Build next"
 msgstr ""
 
-#: ui/bench_bots.gd:520 ui/globe_view.gd:224 data/homeward.json:planets[verdance].name
+#: ui/bench_bots.gd:520 ui/globe_view.gd:223 data/homeward.json:planets[verdance].name
 #: data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr ""
@@ -5430,7 +5450,7 @@ msgstr ""
 msgid "You’ll need %s to refill the reserve."
 msgstr ""
 
-#: ui/bench_bots.gd:761 ui/globe_view.gd:811
+#: ui/bench_bots.gd:761 ui/globe_view.gd:804
 msgid "This base"
 msgstr ""
 
@@ -5575,7 +5595,7 @@ msgstr ""
 msgid "Queued #%d"
 msgstr ""
 
-#: ui/bench_lists.gd:481 ui/bench_lists.gd:482 ui/currency_cluster.gd:218
+#: ui/bench_lists.gd:481 ui/bench_lists.gd:482 ui/currency_cluster.gd:221
 msgid "Refund"
 msgstr ""
 
@@ -5786,15 +5806,15 @@ msgstr ""
 msgid "Retire? +%d parts"
 msgstr ""
 
-#: ui/checklist_card.gd:153
+#: ui/checklist_card.gd:154
 msgid "FIRST STEPS"
 msgstr ""
 
-#: ui/checklist_card.gd:153
+#: ui/checklist_card.gd:154
 msgid "NEXT STEP"
 msgstr ""
 
-#: ui/checklist_card.gd:197
+#: ui/checklist_card.gd:198
 msgid "FIRST STEPS  ·  DONE"
 msgstr ""
 
@@ -5822,7 +5842,7 @@ msgstr ""
 msgid "Your CDs (%d / %d): %s"
 msgstr ""
 
-#: ui/codex_screen.gd:19 ui/codex_screen.gd:1090
+#: ui/codex_screen.gd:19 ui/codex_screen.gd:1095
 msgid "Achievements"
 msgstr ""
 
@@ -5851,269 +5871,265 @@ msgstr ""
 msgid "Go back to your pod to watch it."
 msgstr ""
 
-#: ui/codex_screen.gd:188 ui/upgrades_screen.gd:548
+#: ui/codex_screen.gd:192 ui/upgrades_screen.gd:548
 msgid "Close  [%s]"
 msgstr ""
 
-#: ui/codex_screen.gd:276
+#: ui/codex_screen.gd:280
 msgid "%d / %d curiosities"
 msgstr ""
 
-#: ui/codex_screen.gd:280
+#: ui/codex_screen.gd:284
 msgid "%d / %d achievements"
 msgstr ""
 
-#: ui/codex_screen.gd:283
+#: ui/codex_screen.gd:287
 msgid "%d / %d entries"
 msgstr ""
 
-#: ui/codex_screen.gd:420
+#: ui/codex_screen.gd:424
 msgid "Watch it again"
 msgstr ""
 
-#: ui/codex_screen.gd:439
+#: ui/codex_screen.gd:443
 msgid "Somewhere in the junk, an old TV still flickers."
 msgstr ""
 
-#: ui/codex_screen.gd:453 ui/codex_screen.gd:559
+#: ui/codex_screen.gd:457 ui/codex_screen.gd:563
 msgid "Visions on old TVs"
 msgstr ""
 
-#: ui/codex_screen.gd:564 ui/codex_screen.gd:690 ui/codex_screen.gd:885
-#: ui/codex_screen.gd:908 ui/treasure_shelf.gd:90
+#: ui/codex_screen.gd:568 ui/codex_screen.gd:694 ui/codex_screen.gd:890
+#: ui/codex_screen.gd:913 ui/treasure_shelf.gd:90
 msgid "Not found yet"
 msgstr ""
 
-#: ui/codex_screen.gd:568
+#: ui/codex_screen.gd:572
 msgid ""
 "\n"
 "\n"
 "Cleared so far: %s"
 msgstr ""
 
-#: ui/codex_screen.gd:597
+#: ui/codex_screen.gd:601
 msgid "CURIOSITIES"
 msgstr ""
 
-#: ui/codex_screen.gd:598 ui/codex_screen.gd:818
+#: ui/codex_screen.gd:602 ui/codex_screen.gd:822
 msgid "%d / %d found"
 msgstr ""
 
-#: ui/codex_screen.gd:694
+#: ui/codex_screen.gd:698
 msgid "Found  ·  %s"
 msgstr ""
 
-#: ui/codex_screen.gd:696 ui/codex_screen.gd:889
+#: ui/codex_screen.gd:700 ui/codex_screen.gd:894
 msgid "Hint: %s"
 msgstr ""
 
-#: ui/codex_screen.gd:697
+#: ui/codex_screen.gd:701
 msgid "Parts found: %d / %d"
 msgstr ""
 
-#: ui/codex_screen.gd:698
+#: ui/codex_screen.gd:702
 msgid "Reward: a small surprise"
 msgstr ""
 
-#: ui/codex_screen.gd:815 ui/extras_panel.gd:9
+#: ui/codex_screen.gd:819 ui/extras_panel.gd:9
 msgid "Treasures"
 msgstr ""
 
-#: ui/codex_screen.gd:827
+#: ui/codex_screen.gd:831
 msgid "LUMI'S COLLECTION"
 msgstr ""
 
-#: ui/codex_screen.gd:870
+#: ui/codex_screen.gd:875
 msgid "TRINKETS AND CURIOS"
 msgstr ""
 
-#: ui/codex_screen.gd:884
-msgid "EVERY PLANET"
-msgstr ""
-
-#: ui/codex_screen.gd:887
+#: ui/codex_screen.gd:892
 msgid "In Lumi's collection."
 msgstr ""
 
-#: ui/codex_screen.gd:892
+#: ui/codex_screen.gd:897
 msgid "Keep exploring."
 msgstr ""
 
-#: ui/codex_screen.gd:897
+#: ui/codex_screen.gd:902
 msgid "The Museum: built"
 msgstr ""
 
-#: ui/codex_screen.gd:897 data/planets.json:verdance.hubs[landing_yard].name
+#: ui/codex_screen.gd:902 data/planets.json:verdance.hubs[landing_yard].name
 msgid "Landing Yard"
 msgstr ""
 
-#: ui/codex_screen.gd:899
+#: ui/codex_screen.gd:904
 msgid "Build the Museum at Landing Yard when Verdance is ready for departure."
 msgstr ""
 
-#: ui/codex_screen.gd:911
+#: ui/codex_screen.gd:916
 msgid "In your collection"
 msgstr ""
 
-#: ui/codex_screen.gd:916
+#: ui/codex_screen.gd:921
 msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
 msgstr ""
 
-#: ui/codex_screen.gd:917
+#: ui/codex_screen.gd:922
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({photo_mode})."
 msgstr ""
 
-#: ui/codex_screen.gd:918
+#: ui/codex_screen.gd:923
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr ""
 
-#: ui/codex_screen.gd:919
+#: ui/codex_screen.gd:924
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr ""
 
-#: ui/codex_screen.gd:920
+#: ui/codex_screen.gd:925
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr ""
 
-#: ui/codex_screen.gd:921
+#: ui/codex_screen.gd:926
 msgid "Hint: turns up during %s."
 msgstr ""
 
-#: ui/codex_screen.gd:1003
+#: ui/codex_screen.gd:1008
 msgid "Unlocked  ·  %s"
 msgstr ""
 
-#: ui/codex_screen.gd:1003 ui/cosmetics_panel.gd:145
+#: ui/codex_screen.gd:1008 ui/cosmetics_panel.gd:145
 msgid "Unlocked"
 msgstr ""
 
-#: ui/codex_screen.gd:1054
+#: ui/codex_screen.gd:1059
 msgid "Total"
 msgstr ""
 
-#: ui/codex_screen.gd:1055
+#: ui/codex_screen.gd:1060
 msgid "Trash removed"
 msgstr ""
 
-#: ui/codex_screen.gd:1055
+#: ui/codex_screen.gd:1060
 msgid "by type"
 msgstr ""
 
-#: ui/codex_screen.gd:1056 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:1061 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr ""
 
-#: ui/codex_screen.gd:1058 ui/ending_stats.gd:35
+#: ui/codex_screen.gd:1063 ui/ending_stats.gd:35
 msgid "Hexes restored"
 msgstr ""
 
-#: ui/codex_screen.gd:1059
+#: ui/codex_screen.gd:1064
 msgid "Bales pressed"
 msgstr ""
 
-#: ui/codex_screen.gd:1060
+#: ui/codex_screen.gd:1065
 msgid "Pure bales"
 msgstr ""
 
-#: ui/codex_screen.gd:1061
+#: ui/codex_screen.gd:1066
 msgid "Perfect bales"
 msgstr ""
 
-#: ui/codex_screen.gd:1062
+#: ui/codex_screen.gd:1067
 msgid "Lumpy bales"
 msgstr ""
 
-#: ui/codex_screen.gd:1063
+#: ui/codex_screen.gd:1068
 msgid "Bales cashed in"
 msgstr ""
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:1065
+#: ui/codex_screen.gd:1070
 msgid "{money} earned"
 msgstr ""
 
-#: ui/codex_screen.gd:1067
+#: ui/codex_screen.gd:1072
 msgctxt "stats heading"
 msgid "Growing"
 msgstr ""
 
-#: ui/codex_screen.gd:1068 ui/ending_stats.gd:39
+#: ui/codex_screen.gd:1073 ui/ending_stats.gd:39
 msgid "Plants grown"
 msgstr ""
 
-#: ui/codex_screen.gd:1068
+#: ui/codex_screen.gd:1073
 msgid "Seeds planted"
 msgstr ""
 
-#: ui/codex_screen.gd:1069
+#: ui/codex_screen.gd:1074
 msgid "Plants bloomed"
 msgstr ""
 
-#: ui/codex_screen.gd:1070
+#: ui/codex_screen.gd:1075
 msgid "Air filtered"
 msgstr ""
 
-#: ui/codex_screen.gd:1074
+#: ui/codex_screen.gd:1079
 msgid "Bales by robots"
 msgstr ""
 
-#: ui/codex_screen.gd:1075
+#: ui/codex_screen.gd:1080
 msgid "Parts found"
 msgstr ""
 
-#: ui/codex_screen.gd:1078
+#: ui/codex_screen.gd:1083
 msgid "Exploring"
 msgstr ""
 
-#: ui/codex_screen.gd:1079
+#: ui/codex_screen.gd:1084
 msgid "Distance rolled"
 msgstr ""
 
-#: ui/codex_screen.gd:1080
+#: ui/codex_screen.gd:1085
 msgid "Memory shards read"
 msgstr ""
 
-#: ui/codex_screen.gd:1081
+#: ui/codex_screen.gd:1086
 msgid "Codex entries"
 msgstr ""
 
-#: ui/codex_screen.gd:1085
+#: ui/codex_screen.gd:1090
 msgid "Progress"
 msgstr ""
 
-#: ui/codex_screen.gd:1086
+#: ui/codex_screen.gd:1091
 msgid "Upgrades bought"
 msgstr ""
 
-#: ui/codex_screen.gd:1087
+#: ui/codex_screen.gd:1092
 msgid "Field notes logged"
 msgstr ""
 
-#: ui/codex_screen.gd:1088
+#: ui/codex_screen.gd:1093
 msgid "Projects known"
 msgstr ""
 
-#: ui/codex_screen.gd:1089
+#: ui/codex_screen.gd:1094
 msgid "Paid projects finished"
 msgstr ""
 
-#: ui/codex_screen.gd:1091
+#: ui/codex_screen.gd:1096
 msgid "Best base level"
 msgstr ""
 
-#: ui/codex_screen.gd:1142
+#: ui/codex_screen.gd:1147
 msgid "%s kg"
 msgstr ""
 
-#: ui/codex_screen.gd:1143
+#: ui/codex_screen.gd:1148
 msgid "%.1f kg"
 msgstr ""
 
-#: ui/codex_screen.gd:1147
+#: ui/codex_screen.gd:1152
 msgid "%.2f km"
 msgstr ""
 
-#: ui/codex_screen.gd:1157
+#: ui/codex_screen.gd:1162
 msgid "%dm %02ds"
 msgstr ""
 
@@ -6218,7 +6234,7 @@ msgstr ""
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr ""
 
-#: ui/credits_roll.gd:152 ui/main_menu.gd:919
+#: ui/credits_roll.gd:152 ui/main_menu.gd:863
 msgid "Music by Lucas"
 msgstr ""
 
@@ -6292,11 +6308,11 @@ msgid "Send"
 msgstr ""
 
 #. {name} is a research; {money} the planet's money by name: Cubes, Glass, Salt, Ice or Ingots.
-#: ui/currency_cluster.gd:225 ui/research_panel.gd:220
+#: ui/currency_cluster.gd:228 ui/research_panel.gd:220
 msgid "{name} cancelled. {money} refunded."
 msgstr ""
 
-#: ui/currency_cluster.gd:342
+#: ui/currency_cluster.gd:345
 msgid "Bale bonus"
 msgstr ""
 
@@ -6637,7 +6653,7 @@ msgstr ""
 msgid "Music"
 msgstr ""
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1305
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1298
 msgid "%s  close"
 msgstr ""
 
@@ -6744,123 +6760,123 @@ msgstr ""
 msgid "Drag to turn  ·  Wheel to zoom"
 msgstr ""
 
-#: ui/globe_view.gd:267 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
+#: ui/globe_view.gd:262 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
 #: data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr ""
 
-#: ui/globe_view.gd:267
+#: ui/globe_view.gd:262
 msgid "Green"
 msgstr ""
 
-#: ui/globe_view.gd:272
+#: ui/globe_view.gd:267
 msgid "In progress"
 msgstr ""
 
-#: ui/globe_view.gd:272 ui/globe_view.gd:284 ui/system_map.gd:806
+#: ui/globe_view.gd:267 ui/globe_view.gd:279 ui/system_map.gd:806
 #: data/parts.json:rarities[restored].name
 msgid "Restored"
 msgstr ""
 
-#: ui/globe_view.gd:282
+#: ui/globe_view.gd:277
 msgid "Not cleaned yet"
 msgstr ""
 
-#: ui/globe_view.gd:282
+#: ui/globe_view.gd:277
 msgid "Cleaned"
 msgstr ""
 
-#: ui/globe_view.gd:283
+#: ui/globe_view.gd:278
 msgid "Greening"
 msgstr ""
 
-#: ui/globe_view.gd:283 data/hex_levels.json:levels[2].name
+#: ui/globe_view.gd:278 data/hex_levels.json:levels[2].name
 msgid "Planted"
 msgstr ""
 
-#: ui/globe_view.gd:283 data/hex_levels.json:levels[3].name
+#: ui/globe_view.gd:278 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr ""
 
-#: ui/globe_view.gd:284
+#: ui/globe_view.gd:279
 msgid "Cities"
 msgstr ""
 
-#: ui/globe_view.gd:285
+#: ui/globe_view.gd:280
 msgid "Bases"
 msgstr ""
 
-#: ui/globe_view.gd:300 ui/late_menu.gd:22
+#: ui/globe_view.gd:295 ui/late_menu.gd:22
 msgid "Solar system"
 msgstr ""
 
-#: ui/globe_view.gd:315
+#: ui/globe_view.gd:310
 msgid "Travel between bases"
 msgstr ""
 
-#: ui/globe_view.gd:340
+#: ui/globe_view.gd:335
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr ""
 
-#: ui/globe_view.gd:347 ui/globe_view.gd:1312
+#: ui/globe_view.gd:342 ui/globe_view.gd:1305
 msgid "Find Lumi"
 msgstr ""
 
-#: ui/globe_view.gd:561
+#: ui/globe_view.gd:556
 msgid "%d sectors away"
 msgstr ""
 
-#: ui/globe_view.gd:732
+#: ui/globe_view.gd:727
 msgid "%s HEXES CLEAN"
 msgstr ""
 
-#: ui/globe_view.gd:734
+#: ui/globe_view.gd:729
 msgid "Map made %s ago%s"
 msgstr ""
 
-#: ui/globe_view.gd:734
+#: ui/globe_view.gd:729
 msgid "   ·   OUTDATED"
 msgstr ""
 
-#: ui/globe_view.gd:735
+#: ui/globe_view.gd:730
 msgid "New map      %s"
 msgstr ""
 
-#: ui/globe_view.gd:757
+#: ui/globe_view.gd:752
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr ""
 
-#: ui/globe_view.gd:795
+#: ui/globe_view.gd:788
 msgid "%s hex left"
 msgid_plural "%s hexes left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/globe_view.gd:796 ui/globe_view.gd:816 ui/system_map.gd:925
+#: ui/globe_view.gd:789 ui/globe_view.gd:809 ui/system_map.gd:925
 msgid "%s of %s hexes around the bases"
 msgstr ""
 
-#: ui/globe_view.gd:842
+#: ui/globe_view.gd:835
 msgid "%s   %d%% CLEAN"
 msgstr ""
 
-#: ui/globe_view.gd:969
+#: ui/globe_view.gd:962
 msgid "of the ground around your bases is clean"
 msgstr ""
 
-#: ui/globe_view.gd:971
+#: ui/globe_view.gd:964
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr ""
 
-#: ui/globe_view.gd:1301
+#: ui/globe_view.gd:1294
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr ""
 
-#: ui/globe_view.gd:1302
+#: ui/globe_view.gd:1295
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr ""
 
-#: ui/globe_view.gd:1311
+#: ui/globe_view.gd:1304
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr ""
 
@@ -7325,11 +7341,11 @@ msgstr ""
 msgid "Warming up"
 msgstr ""
 
-#: ui/loading_screen.gd:698
+#: ui/loading_screen.gd:696
 msgid "The first start takes longer. After that it is quick."
 msgstr ""
 
-#: ui/loading_screen.gd:727 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:725 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr ""
 
@@ -7565,118 +7581,118 @@ msgstr ""
 msgid "Unsaved changes"
 msgstr ""
 
-#: ui/main_menu.gd:81 ui/settings_panel.gd:12
+#: ui/main_menu.gd:82 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr ""
 
-#: ui/main_menu.gd:82
+#: ui/main_menu.gd:83
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr ""
 
-#: ui/main_menu.gd:83
+#: ui/main_menu.gd:84
 msgid "Keep {preset}"
 msgstr ""
 
-#: ui/main_menu.gd:83
+#: ui/main_menu.gd:84
 msgid "Use {preset}"
 msgstr ""
 
-#: ui/main_menu.gd:377
+#: ui/main_menu.gd:382
 msgid "One small robot. One very big cleanup."
 msgstr ""
 
-#: ui/main_menu.gd:381
+#: ui/main_menu.gd:386
 msgid "DEMO  ·  the first district"
 msgstr ""
 
-#: ui/main_menu.gd:448
-msgid "New profile"
+#: ui/main_menu.gd:441
+msgid "Add new, rename, start over, delete"
 msgstr ""
 
-#: ui/main_menu.gd:451
-msgid "Profiles"
-msgstr ""
-
-#: ui/main_menu.gd:451
+#: ui/main_menu.gd:441
 msgid "Rename, start over, delete"
 msgstr ""
 
-#: ui/main_menu.gd:467
+#: ui/main_menu.gd:442
+msgid "Profiles"
+msgstr ""
+
+#: ui/main_menu.gd:457
 msgid "Made with Godot"
 msgstr ""
 
-#: ui/main_menu.gd:730
+#: ui/main_menu.gd:684
 msgid "%dm"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "Jan"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "Feb"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "Mar"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "Apr"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "May"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "Jun"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "Jul"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "Aug"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "Sep"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "Oct"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "Nov"
 msgstr ""
 
-#: ui/main_menu.gd:741
+#: ui/main_menu.gd:695
 msgid "Dec"
 msgstr ""
 
-#: ui/main_menu.gd:864
+#: ui/main_menu.gd:808
 msgid "Credits"
 msgstr ""
 
-#: ui/main_menu.gd:890
+#: ui/main_menu.gd:834
 msgid "CREDITS"
 msgstr ""
 
-#: ui/main_menu.gd:918
+#: ui/main_menu.gd:862
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
 "\n"
 msgstr ""
 
-#: ui/main_menu.gd:922
+#: ui/main_menu.gd:866
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr ""
 
-#: ui/main_menu.gd:940
+#: ui/main_menu.gd:884
 msgid "%s [color=#%s]by %s[/color]"
 msgstr ""
 
@@ -8013,100 +8029,100 @@ msgstr ""
 msgid "Each profile has its own progress. Settings are shared."
 msgstr ""
 
-#: ui/profile_picker.gd:146
+#: ui/profile_picker.gd:149
 msgid "Recover a planet"
 msgstr ""
 
-#: ui/profile_picker.gd:154 ui/profile_picker.gd:252
+#: ui/profile_picker.gd:157 ui/profile_picker.gd:255
 msgid "Couldn’t read this save. Your files are unchanged."
 msgstr ""
 
-#: ui/profile_picker.gd:156
+#: ui/profile_picker.gd:159
 msgid "Empty slot"
 msgstr ""
 
 #. Save profile summary: play time, number of planets, the current planet's name.
-#: ui/profile_picker.gd:159
+#: ui/profile_picker.gd:162
 msgid "%s  ·  %s  ·  on %s"
 msgstr ""
 
-#: ui/profile_picker.gd:160
+#: ui/profile_picker.gd:163
 msgid "%d planet"
 msgid_plural "%d planets"
 msgstr[0] ""
 msgstr[1] ""
 
 #. Save profile summary: play time and the planet's name.
-#: ui/profile_picker.gd:163
+#: ui/profile_picker.gd:166
 msgid "%s  ·  on %s"
 msgstr ""
 
 #. Save profile summary: how far the Bloom (restoration milestones) has come.
-#: ui/profile_picker.gd:168
+#: ui/profile_picker.gd:171
 msgid "Bloom %d%%"
 msgstr ""
 
-#: ui/profile_picker.gd:260
+#: ui/profile_picker.gd:263
 msgid "START OVER IN %s?"
 msgstr ""
 
-#: ui/profile_picker.gd:261
+#: ui/profile_picker.gd:264
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr ""
 
-#: ui/profile_picker.gd:278
+#: ui/profile_picker.gd:281
 msgid "Choose your name"
 msgstr ""
 
-#: ui/profile_picker.gd:285
+#: ui/profile_picker.gd:288
 msgid "Couldn’t save your name. Try again."
 msgstr ""
 
-#: ui/profile_picker.gd:322
+#: ui/profile_picker.gd:325
 msgid "DELETE %s?"
 msgstr ""
 
-#: ui/profile_picker.gd:323
+#: ui/profile_picker.gd:326
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr ""
 
-#: ui/profile_picker.gd:339
+#: ui/profile_picker.gd:342
 msgid "RECOVER A PLANET"
 msgstr ""
 
-#: ui/profile_picker.gd:340
+#: ui/profile_picker.gd:343
 msgid "These saves are on this computer but not on this profile's world list. Nothing is added until you choose one."
 msgstr ""
 
-#: ui/profile_picker.gd:348
+#: ui/profile_picker.gd:351
 msgid "%s · saved %s · played %s"
 msgstr ""
 
-#: ui/profile_picker.gd:350
+#: ui/profile_picker.gd:353
 msgid "(another save claims this planet too)"
 msgstr ""
 
-#: ui/profile_picker.gd:353
+#: ui/profile_picker.gd:356
 msgid "RECOVER %s?"
 msgstr ""
 
-#: ui/profile_picker.gd:354
+#: ui/profile_picker.gd:357
 msgid "This adds that save back to the world list as it was. No items, Parts or Heirlooms are added. Your current world does not change."
 msgstr ""
 
-#: ui/profile_picker.gd:355
+#: ui/profile_picker.gd:358
 msgid "Recover"
 msgstr ""
 
-#: ui/profile_picker.gd:359
+#: ui/profile_picker.gd:362
 msgid "Couldn’t recover this save. Your files are unchanged."
 msgstr ""
 
-#: ui/profile_picker.gd:375
+#: ui/profile_picker.gd:378
 msgid "RENAME PROFILE"
 msgstr ""
 
-#: ui/profile_picker.gd:389
+#: ui/profile_picker.gd:392
 msgid "Save"
 msgstr ""
 
@@ -11880,10 +11896,6 @@ msgstr ""
 msgid "Mk"
 msgstr ""
 
-#: data/eggs.json:eggs[duck].name data/museum.json:exhibits[duck].name
-msgid "Duck on Duty"
-msgstr ""
-
 #: data/eggs.json:eggs[duck].prompt
 msgid "E   squeeze the duck"
 msgstr ""
@@ -14754,6 +14766,30 @@ msgstr ""
 
 #: data/museum.json:exhibits[trinkets].hint
 msgid "World events, requests, streaks and Curio Capsules."
+msgstr ""
+
+#: data/museum.json:exhibits[visions].name
+msgid "Old TV Visions"
+msgstr ""
+
+#: data/museum.json:exhibits[visions].hint
+msgid "Some old TVs still flicker in Verdance's towns. Tune them in."
+msgstr ""
+
+#: data/museum.json:exhibits[ferry].name
+msgid "Night Ferry Kit"
+msgstr ""
+
+#: data/museum.json:exhibits[ferry].hint
+msgid "Look for mint lights along the Garden Row road."
+msgstr ""
+
+#: data/museum.json:exhibits[cds].name
+msgid "The CD Wall"
+msgstr ""
+
+#: data/museum.json:exhibits[cds].hint
+msgid "CDs turn up in the rubble as the ground is cleaned."
 msgstr ""
 
 #: data/museum.json:exhibits[ochre_glass].hint

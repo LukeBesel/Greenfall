@@ -152,7 +152,7 @@ static func local_color(planet: String = "") -> Color:
 	return Color.html(str(local_def(planet).get("color", "#f4ecd8")))
 
 
-## True where the money is Verdance's Cubes (blue glass on the HUD).
+## True where the money is Verdance's Cubes (the metal cube on the HUD).
 static func local_is_cubes(planet: String = "") -> bool:
 	return local_money(planet) == CUBES
 

@@ -506,6 +506,15 @@ func test_title_has_no_new_game_button() -> void:
 	assert_true(src.contains("tr(\"Start over\")"), "starting over is per profile")
 
 
+func test_a_new_profile_is_added_on_the_profiles_page_only() -> void:
+	assert_false(FileAccess.get_file_as_string("res://ui/main_menu.gd").contains("tr(\"New profile\")"), "not on the title")
+	var picker := ProfilePicker.new()
+	add_child_autofree(picker)
+	for n: int in range(1, SaveManager.PROFILES + 1):
+		var texts: Array = (picker._grid[n - 1] as Array).map(func(b: Button) -> String: return b.text)
+		assert_eq(tr("New profile") in texts, ProfileSlots.is_free(n), "New profile on an empty slot only (%d: %s)" % [n, texts])
+
+
 ## The fault: the map's full-screen root took every mouse press, and the drag code sat in
 ## _unhandled_input where it never saw one. The root's own mouse handler turns the globe now
 ## (tools/walk_map.gd sends the events through the window; here: what the handler does with them).
