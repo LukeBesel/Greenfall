@@ -4,7 +4,16 @@
 
 **From 90% of a planet on, finished crews go where trash is left.** Before, robots only worked round their own base, and a clean base's cleaners swept streets that do not count. Now its cleaners, and its haulers once no bale waits there, ride to the base with the most ground left per cleaner (`move_on` in `data/robots.json`, `CrewRide.move_on`). Water robots, planters, waterers, finders, robots Lumi can see and robots called to painted ground stay. Nothing changes before 90%, so the 15% ending cannot move.
 
-@@TABLE@@
+| Clean | Before (minute) | Now (minute) |
+|---|---:|---:|
+| 50% | 172.2 | 170.5 |
+| 75% | 213.1 | 205.2 |
+| 90% | 262.8 | 246.0 |
+| 95% | 295.8 | 253.1 |
+| 100% | 363.4 | 275.8 |
+| **90 to 100%** | **100.6** | **29.8** |
+
+Same normal player from the same save after the ending, one run each, game minutes. The 17 minutes up to 90% are chance between two runs, because the rule is off until then: the fair number is the last tenth. Times 1.5, 100% comes at about 6.9 hours for a person (target 7). Both runs start after the ending, so they do not measure the 15%; nothing in this change acts before 90% or before the ending.
 
 **The game says why the number stops.** Once for each limit: "Verdance counts as 68% clean for now. The rest needs Deep Drill from Ochre. Trash you clear still counts later." Any planet with a limit gets it.
 
@@ -16,7 +25,7 @@
 
 **Bug found on that trip and fixed:** with the hover-sled parked beside the rocket, the screen offered the flight list but E rode the sled. Prompt and key now ask the same question: the nearer one has E, and after a ride the rocket or machine has it.
 
-**UNTESTED:** the trips for the other three tools, crews moving on in a long run on planets 2 to 5 (their rule and robots are covered by unit tests only), screen sizes, a real person.
+**UNTESTED:** the trips for the other three tools, crews moving on in a long run on planets 2 to 5 (checked STAGED on each real globe: 40 blocks left at the last base, clean 3 to 4 minutes later), screen sizes, a real person.
 
 Commands: `--full-run --full-clean` as below, `--walk-planets --walk-planets-tool` on a save after the ending.
 
