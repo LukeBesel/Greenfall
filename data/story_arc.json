@@ -21,46 +21,10 @@
       "arrive": ["There's your first garden, Lumi. I can see it from the window now."],
       "leave": ["The children can wake when four more worlds have a garden like this. Ochre next, Lumi?"]
     },
-    "ochre": {
-      "gives": {"fuel": 1, "power": 3},
-      "from": "Power from the old sun mirrors and wind pumps at the pits (two suns, steady wind). Fuel from a parked haul truck's tank.",
-      "reason": "Its mirrors can turn two suns into power for the trip home.",
-      "answers": "Miners dug Ochre first. When the digging stopped paying, they left everything where it fell.",
-      "question": "A radio on Tidewell is still calling for help. Is anyone there?",
-      "half": ["Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."],
-      "arrive": ["Two suns over Ochre. Enough light for a garden. You can fly back to Verdance from this pad."],
-      "leave": ["That call for help is from Tidewell. You heard it before I did."]
-    },
-    "tidewell": {
-      "gives": {"fuel": 3, "power": 1},
-      "from": "Fuel from sea water, split at the harbour's fuel works. Power from the tide pumps.",
-      "reason": "Its sea water can be made into fuel. And someone is calling.",
-      "answers": "The people left long ago, but they planted mangroves and asked someone to look after them. They are still alive.",
-      "question": "The dredger logs say the miners sold the heat of Rime. How do you sell heat?",
-      "half": ["I recorded your song beside the mangroves. I’ll send it back on their radio channel."],
-      "arrive": ["Tidewell. You kept a seed safe for 300 years, Lumi. Hear that radio? The gardeners left a message."],
-      "leave": ["The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."]
-    },
-    "rime": {
-      "gives": {"fuel": 3, "power": 1},
-      "from": "Fuel from the ice: frozen water makes good rocket fuel. Power from the warm springs under the lakes.",
-      "reason": "Its ice is frozen fuel, and there is lots of it.",
-      "answers": "The miners drilled out the moon's warm heart and sold it. So the lakes froze.",
-      "question": "Every mine memo is signed by a head office. Where is it?",
-      "half": ["Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."],
-      "arrive": ["Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it."],
-      "leave": ["I found the order to drain the heat. It came from the head office on Anvil."]
-    },
-    "anvil": {
-      "gives": {"fuel": 1, "power": 3},
-      "from": "Power from the old foundry reactor, switched back on. Fuel from its last tank.",
-      "reason": "The miners' head office. Its big reactor has the last power we need.",
-      "answers": "The head office is on Anvil. Nobody works there now: only one old counting robot, still counting.",
-      "question": "Will Lumi make it back to WREN aboard the Cradle?",
-      "half": ["The counting robot found 215 gardens. He wants to stop counting and sit in one."],
-      "arrive": ["Anvil. One light in the whole office. Someone else has been keeping watch."],
-      "leave": ["There’s my light, Lumi. You can see home from here. I’ll wait for you to finish."]
-    }
+    "ochre": {},
+    "tidewell": {},
+    "rime": {},
+    "anvil": {}
   },
   "cradle": {
     "reason": "Once every world is clean, build the Homeward rocket at Landing Yard on Verdance.",
