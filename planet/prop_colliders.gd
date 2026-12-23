@@ -127,12 +127,13 @@ static func set_active(root: Node, on: bool) -> void:
 ## 0.6 m of `root`'s base and not paper-thin gets a box of its own bounds (x0.92). Merged meshes
 ## wider than `max_w` are skipped (a whole frame in one mesh would wall the area in): give those
 ## hand-placed colliders. Returns how many boxes were added.
+## A mesh with the meta "no_solid" gets no collider: its builder gives that part a shape of its own.
 static func fit(b: StaticBody3D, root: Node3D, min_h: float = 0.35, max_w: float = 3.5) -> int:
 	var n: int = 0
 	var base_y: float = root.global_position.y
 	for c: Node in root.find_children("*", "MeshInstance3D", true, false):
 		var mi := c as MeshInstance3D
-		if mi.mesh == null or mi.has_meta("yard_far_m"):  # YardModels: the far copy of parts fitted here
+		if mi.mesh == null or mi.has_meta("yard_far_m") or mi.has_meta("no_solid"):  # YardModels: the far copy of parts fitted here
 			continue
 		var ab: AABB = mi.mesh.get_aabb()
 		var xf: Transform3D = mi.global_transform
