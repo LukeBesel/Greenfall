@@ -1,5 +1,5 @@
 {
-  "_doc": "Post-game (M11): Verdance Bloom milestones and the Seed Ark loop (systems/bloom.gd). A milestone unlocks when ANY of its conditions is met. Condition types: thriving_hexes (Thriving hexes summed over every district), thriving_districts (districts with at least thriving_district_ratio of their land hexes Thriving), planet_pct (percent of the planet's land cells reclaimed, as on the hologram), cradle_returned (1 once the Cradle Returns frontier is complete: flags.cradle_returned). The Verdance Bloom is the true ending: the Cradle path, so the finale never plays early in an ordinary district. finale: plays the Cradle cinematic (story/bloom_finale.gd) once. The Seed Ark opens after its unlock milestone: every bloom anywhere counts toward the next wave; wave n needs round(base * growth^n) blooms and pays reward * reward_growth^n. Nothing ever resets or is taken away.",
+  "_doc": "Post-game (M11): Verdance Bloom milestones and the Seed Ark loop (systems/bloom.gd). A milestone unlocks when ANY of its conditions is met. Condition types: thriving_hexes (Thriving hexes summed over every district), thriving_districts (districts with at least thriving_district_ratio of their land hexes Thriving), planet_pct (percent of the planet's land cells reclaimed, as on the hologram), cradle_returned (1 once the Cradle Returns frontier is complete: flags.cradle_returned). The Verdance Bloom is the true ending: the Cradle path, so the finale never plays early in an ordinary district. finale: plays the Cradle cinematic (story/bloom_finale.gd) once. The Seed Ark opens after its unlock milestone: every bloom anywhere counts toward the next wave; wave n needs round(base * growth^n) blooms and pays reward * reward_growth^n. Nothing ever resets or is taken away. desc is the toast when it is reached: no percent and no count of bases there, planet_pct is a share of ALL land while the map and the card count base areas (3% here is about 30% there).",
   "thriving_district_ratio": 0.6,
   "default_land_hexes": 230,
   "milestones": [
@@ -7,14 +7,14 @@
      "any": [{"type": "thriving_hexes", "target": 25}], "reward": {"cubes": 1800}},
     {"id": "thriving_district", "name": "A District in Bloom", "desc": "60% of the land round one base is fully green.",
      "any": [{"type": "thriving_districts", "target": 1}], "reward": {"cubes": 4600}},
-    {"id": "green_shoots", "name": "Green Shoots", "desc": "Reclaim 0.25% of the planet, as the hologram counts it.",
+    {"id": "green_shoots", "name": "Green Shoots", "desc": "The first bases are turning green.",
      "any": [{"type": "planet_pct", "target": 0.25}, {"type": "thriving_hexes", "target": 150}], "reward": {"cubes": 6600}},
     {"id": "verdance_bloom", "name": "Verdance Bloom", "desc": "The Cradle picked up Lumi's signal.",
      "any": [{"type": "cradle_returned", "target": 1}, {"type": "planet_pct", "target": 2.0}], "finale": true,
      "reward": {"cubes": 21500}},
-    {"id": "wide_bloom", "name": "Wide Bloom", "desc": "Six bases in bloom, or 3% of the planet clean.",
+    {"id": "wide_bloom", "name": "Wide Bloom", "desc": "The green is spreading from base to base.",
      "any": [{"type": "thriving_districts", "target": 6}, {"type": "planet_pct", "target": 3.0}], "reward": {"cubes": 61800}},
-    {"id": "evergreen", "name": "Evergreen", "desc": "Twelve bases in bloom, or 5% of the planet clean.",
+    {"id": "evergreen", "name": "Evergreen", "desc": "The planet is turning green again.",
      "any": [{"type": "thriving_districts", "target": 12}, {"type": "planet_pct", "target": 5.0}], "reward": {"cubes": 253000}}
   ],
   "seed_ark": {"unlock": "verdance_bloom", "base": 120, "growth": 1.5, "reward_growth": 1.35,

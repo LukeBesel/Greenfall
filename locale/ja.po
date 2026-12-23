@@ -11072,20 +11072,20 @@ msgid "Green Shoots"
 msgstr "緑の芽ばえ"
 
 #: data/bloom.json:milestones[green_shoots].desc
-msgid "Reclaim 0.25% of the planet, as the hologram counts it."
-msgstr "ホログラムの集計で星の0.25%を取り戻す。"
+msgid "The first bases are turning green."
+msgstr "最初の基地が緑になってきた。"
 
 #: data/bloom.json:milestones[wide_bloom].name
 msgid "Wide Bloom"
 msgstr "広がる花"
 
 #: data/bloom.json:milestones[wide_bloom].desc
-msgid "Six bases in bloom, or 3% of the planet clean."
-msgstr "6つの基地を花でいっぱいにするか、星の3%をきれいにする。"
+msgid "The green is spreading from base to base."
+msgstr "緑が基地から基地へ広がっている。"
 
 #: data/bloom.json:milestones[evergreen].desc
-msgid "Twelve bases in bloom, or 5% of the planet clean."
-msgstr "12の基地を花でいっぱいにするか、星の5%をきれいにする。"
+msgid "The planet is turning green again."
+msgstr "惑星がまた緑に戻ってきた。"
 
 #: data/camp.json:builds.shack.name data/hub.json:levels[0].name
 msgid "Lean-to"
@@ -25125,6 +25125,15 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "Reclaim 0.25% of the planet, as the hologram counts it."
+#~ msgstr "ホログラムの集計で星の0.25%を取り戻す。"
+
+#~ msgid "Six bases in bloom, or 3% of the planet clean."
+#~ msgstr "6つの基地を花でいっぱいにするか、星の3%をきれいにする。"
+
+#~ msgid "Twelve bases in bloom, or 5% of the planet clean."
+#~ msgstr "12の基地を花でいっぱいにするか、星の5%をきれいにする。"
 
 #~ msgid "Find all 29 curiosities on Verdance."
 #~ msgstr "Verdanceの珍品29個をすべて見つける。"

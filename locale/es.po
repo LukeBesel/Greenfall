@@ -11101,20 +11101,20 @@ msgid "Green Shoots"
 msgstr "Brotes verdes"
 
 #: data/bloom.json:milestones[green_shoots].desc
-msgid "Reclaim 0.25% of the planet, as the hologram counts it."
-msgstr "Recupera el 0,25% del planeta, según el holograma."
+msgid "The first bases are turning green."
+msgstr "Las primeras bases se están volviendo verdes."
 
 #: data/bloom.json:milestones[wide_bloom].name
 msgid "Wide Bloom"
 msgstr "Gran floración"
 
 #: data/bloom.json:milestones[wide_bloom].desc
-msgid "Six bases in bloom, or 3% of the planet clean."
-msgstr "Seis bases en flor, o el 3% del planeta limpio."
+msgid "The green is spreading from base to base."
+msgstr "El verde se extiende de base en base."
 
 #: data/bloom.json:milestones[evergreen].desc
-msgid "Twelve bases in bloom, or 5% of the planet clean."
-msgstr "Doce bases en flor, o el 5% del planeta limpio."
+msgid "The planet is turning green again."
+msgstr "El planeta vuelve a ser verde."
 
 #: data/camp.json:builds.shack.name data/hub.json:levels[0].name
 msgid "Lean-to"
@@ -25154,6 +25154,15 @@ msgstr "Limpia hasta el último hexágono. Y luego mira cómo sube la marea."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "Ya casi está. Quiero ver cómo es este mar sin nada dentro."
+
+#~ msgid "Reclaim 0.25% of the planet, as the hologram counts it."
+#~ msgstr "Recupera el 0,25% del planeta, según el holograma."
+
+#~ msgid "Six bases in bloom, or 3% of the planet clean."
+#~ msgstr "Seis bases en flor, o el 3% del planeta limpio."
+
+#~ msgid "Twelve bases in bloom, or 5% of the planet clean."
+#~ msgstr "Doce bases en flor, o el 5% del planeta limpio."
 
 #~ msgid "Find all 29 curiosities on Verdance."
 #~ msgstr "Encuentra las 29 curiosidades de Verdance."

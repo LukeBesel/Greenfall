@@ -8390,5 +8390,29 @@
   "ja": "ポーズ > アークブリッジで、再生で解放した家宝を見られる。ガーデンモード（{open_juno}）も使える。",
   "pt_BR": "Pausa > Ponte da Arca mostra as relíquias que sua restauração liberou. O Modo jardim ({open_juno}) também está aberto.",
   "zh_CN": "暂停 > 方舟舰桥可以查看你的恢复度解锁的传家宝。花园模式（{open_juno}）也已开放。"
+ },
+ "The first bases are turning green.": {
+  "de": "Die ersten Basen werden grün.",
+  "es": "Las primeras bases se están volviendo verdes.",
+  "fr": "Les premières bases verdissent.",
+  "ja": "最初の基地が緑になってきた。",
+  "pt_BR": "As primeiras bases estão ficando verdes.",
+  "zh_CN": "第一批基地正在变绿。"
+ },
+ "The green is spreading from base to base.": {
+  "de": "Das Grün breitet sich von Basis zu Basis aus.",
+  "es": "El verde se extiende de base en base.",
+  "fr": "La verdure s'étend de base en base.",
+  "ja": "緑が基地から基地へ広がっている。",
+  "pt_BR": "O verde está se espalhando de base em base.",
+  "zh_CN": "绿意正从一座基地蔓延到另一座基地。"
+ },
+ "The planet is turning green again.": {
+  "de": "Der Planet wird wieder grün.",
+  "es": "El planeta vuelve a ser verde.",
+  "fr": "La planète redevient verte.",
+  "ja": "惑星がまた緑に戻ってきた。",
+  "pt_BR": "O planeta está ficando verde de novo.",
+  "zh_CN": "这颗星球又变绿了。"
  }
 }
