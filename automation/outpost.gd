@@ -10,6 +10,9 @@ extends Node3D
 
 const PAD := Vector3(0.0, 0.0, 0.9)
 const KIOSK := Vector3(3.3, 0.0, -0.6)
+## The wrecked kiosk as one solid block, from the middle of its footing.
+const HUT := Vector3(2.4, 1.9, 2.3)
+const HUT_AT := Vector3(-0.1, 0.88, -0.05)
 const DRUM := Vector3(-3.0, 0.0, -0.8)
 const SIGN := Vector3(-3.0, 0.0, 2.5)
 const CHARGER := Vector3(3.4, 0.0, 2.7)
@@ -329,6 +332,12 @@ func _concrete(tint: Color) -> StandardMaterial3D:
 
 # --- Ruin ------------------------------------------------------------------------------
 
+## A leaning part that gets no collider of its own (see the end of _build_ruin).
+static func _not_solid(m: MeshInstance3D) -> MeshInstance3D:
+	m.set_meta("no_solid", true)
+	return m
+
+
 func _build_ruin() -> void:
 	_ruin = Node3D.new()
 	_ruin.name = "Ruin"
@@ -345,7 +354,8 @@ func _build_ruin() -> void:
 	# The skip, tipped on its side and half spilled.
 	var skip_mat: ShaderMaterial = Mats.worn_paint(Color(0.22, 0.38, 0.28), 0.35, 0.9, 62.0 + index, 0.8)
 	var sk: Vector3 = _skip_size(1)
-	_ruin.add_child(EggProps.mesh(skip_mesh(sk), skip_mat, _skip_pos(1) + Vector3(-0.2, sk.z * 0.5, -0.2), Vector3(-84, 14, 0)))
+	var skip: MeshInstance3D = _not_solid(EggProps.mesh(skip_mesh(sk), skip_mat, _skip_pos(1) + Vector3(-0.2, sk.z * 0.5, -0.2), Vector3(-84, 14, 0)))
+	_ruin.add_child(skip)
 	var spill := MeshInstance3D.new()
 	spill.mesh = FieldView._mound_mesh()
 	spill.material_override = AssetLib.pbr_material("rubble", 1.0, Color(0.55, 0.5, 0.45), true)
@@ -355,9 +365,10 @@ func _build_ruin() -> void:
 	# Collapsed kiosk: footing, a leaning back wall, a fallen side, the roof sheet slid off.
 	var wall_mat: ShaderMaterial = Mats.worn_paint(Color(0.82, 0.8, 0.74), 0.35, 0.85, 63.0 + index, 0.9)
 	var roof_mat: StandardMaterial3D = AssetLib.pbr_material("corrugated_iron", 0.6, Color(0.62, 0.48, 0.38), true)
-	_ruin.add_child(EggProps.mesh(ProcMesh.box(Vector3(2.4, 0.14, 2.2)), _concrete(Color(0.7, 0.68, 0.64)), KIOSK + Vector3(0, 0.07, 0)))
-	_ruin.add_child(EggProps.mesh(ProcMesh.box(Vector3(2.0, 2.1, 0.08)), wall_mat, KIOSK + Vector3(0, 1.0, -0.95), Vector3(-11, 0, 3)))
-	_ruin.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.08, 1.9, 1.9)), wall_mat, KIOSK + Vector3(-1.05, 0.9, -0.05), Vector3(0, 0, 21)))
+	var footing: MeshInstance3D = EggProps.mesh(ProcMesh.box(Vector3(2.4, 0.14, 2.2)), _concrete(Color(0.7, 0.68, 0.64)), KIOSK + Vector3(0, 0.07, 0))
+	_ruin.add_child(footing)
+	_ruin.add_child(_not_solid(EggProps.mesh(ProcMesh.box(Vector3(2.0, 2.1, 0.08)), wall_mat, KIOSK + Vector3(0, 1.0, -0.95), Vector3(-11, 0, 3))))
+	_ruin.add_child(_not_solid(EggProps.mesh(ProcMesh.box(Vector3(0.08, 1.9, 1.9)), wall_mat, KIOSK + Vector3(-1.05, 0.9, -0.05), Vector3(0, 0, 21))))
 	_ruin.add_child(EggProps.mesh(ProcMesh.box(Vector3(1.9, 0.08, 2.0)), wall_mat, KIOSK + Vector3(1.9, 0.18, 0.1), Vector3(0, 6, -4)))
 	_ruin.add_child(EggProps.mesh(ProcMesh.box(Vector3(2.5, 0.05, 2.3)), roof_mat, KIOSK + Vector3(0.45, 0.95, 0.35), Vector3(14, 8, -30)))
 	# Broken window frame lying in front, a few glass shards.
@@ -395,7 +406,7 @@ func _build_ruin() -> void:
 	lamp_n.position = LAMP
 	lamp_n.rotation_degrees = Vector3(18, 0, -24)
 	_ruin.add_child(lamp_n)
-	lamp_n.add_child(EggProps.mesh(ProcMesh.cyl(0.05, 0.08, 3.6, 10), Mats.worn_paint(Color(0.3, 0.32, 0.3), 0.3, 0.9, 66.0, 0.7), Vector3(0, 1.8, 0)))
+	lamp_n.add_child(_not_solid(EggProps.mesh(ProcMesh.cyl(0.05, 0.08, 3.6, 10), Mats.worn_paint(Color(0.3, 0.32, 0.3), 0.3, 0.9, 66.0, 0.7), Vector3(0, 1.8, 0))))
 	lamp_n.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.5, 0.14, 0.26)), frame_mat, Vector3(0.25, 3.55, 0)))
 	lamp_n.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.36, 0.02, 0.18)), Mats.glass(Color(0.1, 0.1, 0.1, 0.9), 0.3), Vector3(0.25, 3.47, 0)))
 	# Water drum on its side, the dial post snapped off.
@@ -418,7 +429,13 @@ func _build_ruin() -> void:
 	_model(_ruin, "plastic_crate_01", KIOSK + Vector3(1.4, 0.0, 1.6), 64.0, 0.35, Vector3(0, 0, 0))
 	_model(_ruin, "rusted_wheel_rim_01", Vector3(1.2, 0.05, -1.0), 10.0, 0.12)
 	_conform(_ruin)  # [v3qa]
-	PropColliders.fit(PropColliders.body(_ruin, "Props"), _ruin)  # [world2] the wreck is solid
+	var props: StaticBody3D = PropColliders.body(_ruin, "Props")
+	PropColliders.fit(props, _ruin)  # [world2] the wreck is solid
+	# The leaning walls, the roof sheet and the bent lamp met in a notch on top: Lumi hopped into it
+	# and could neither walk nor hop out again. The hut is one block with a flat top instead, and the
+	# tipped skip beside it stands straight, so nothing leans over the gap between them.
+	PropColliders.add_box(props, footing.global_transform * Transform3D(Basis(), HUT_AT), HUT)
+	PropColliders.add_box(props, _ruin.global_transform * Transform3D(Basis(Vector3.UP, deg_to_rad(14.0)), skip.position), Vector3(sk.x, sk.z, sk.y) * 0.92)
 	# [perf] The wreck never moves until it is repaired: its 30 loose meshes (23 casting shadows)
 	# draw as one mesh per material (after the colliders are made from the pieces). Three outposts
 	# stand round every base from a new game on: 90 meshes, about 250 draws a frame with shadows. _clear_ruin takes the batch apart again first.

@@ -37,6 +37,8 @@ static var sample: Dictionary = {}
 static var _snaps: Dictionary = {}
 ## [away] estimate_gain per slot: {"away", "boost", "snap", "gain"}, recomputed when the count moves.
 static var _gains: Dictionary = {}
+## eased_seconds per planet id: {"snap", "start", "sums", "paces"}, one entry per step already worked out.
+static var _eased: Dictionary = {}
 ## Seconds of play per step of eased_seconds(). A fixed length: more time away can then never give less.
 const EASE_STEP_S: float = 300.0
 ## Cells per picture hex of the telescope's district model for a globe save (radius 3: 36 land hexes).
@@ -509,15 +511,23 @@ static func eased_seconds(snap: Dictionary, t: float) -> float:
 	var start := Homeward.stored_pct(Homeward.planet_index(pid))  # what late_pace() read at leaving
 	var pace := SphereCrew.late_pace_at(pid, start)
 	var lowest := SphereCrew.late_pace_at(pid, 1.0)
-	var left := t
-	var eased := 0.0
-	var now := pace
-	while left > 0.0 and now > lowest:
-		var step := minf(left, EASE_STEP_S)
-		eased += step * now / pace
-		left -= step
-		now = SphereCrew.late_pace_at(pid, start + float(SphereWork.estimate(snap.get("hubs", []), eased, factor())["cells"]) / n)
-	return eased + left * now / pace
+	# The steps before `t` never change while Lumi stays away, so they are worked out once per save: a
+	# map or goal card asks every second, and hours away took it 50 ms a planet each time.
+	var c: Dictionary = _eased.get(pid, {})
+	if c.is_empty() or not is_same(c["snap"], snap) or float(c["start"]) != start:
+		c = {"snap": snap, "start": start, "sums": PackedFloat64Array([0.0]), "paces": PackedFloat64Array([pace])}
+		_eased[pid] = c
+	var sums: PackedFloat64Array = c["sums"]
+	var paces: PackedFloat64Array = c["paces"]
+	var k := int(t / EASE_STEP_S)
+	while sums.size() <= k and paces[-1] > lowest:
+		var eased := sums[-1] + EASE_STEP_S * paces[-1] / pace
+		sums.append(eased)
+		paces.append(SphereCrew.late_pace_at(pid, start + float(SphereWork.estimate(snap.get("hubs", []), eased, factor())["cells"]) / n))
+	c["sums"] = sums  # a packed array is a copy
+	c["paces"] = paces
+	k = mini(k, sums.size() - 1)
+	return sums[k] + (t - k * EASE_STEP_S) * paces[k] / pace
 
 
 ## What a trip away pays of `due` on planets 2 to 5: all of it up to a balance of a few times the
@@ -625,7 +635,9 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	var t: float = float(claim.get("seconds", 0.0))
 	var bo: float = float(claim.get("boost", 0.0))
 	# What the other planets showed for this one (the loaded save's numbers), for the [away] line.
-	var left_as: Dictionary = globe_snapshot({}, GameState.orbit, w) if GameState.orbit.has("crew_regions") and t > 0.0 else {}
+	# With the money in it: a fuller wallet is paid less, on the map as here.
+	var loaded: Dictionary = {"flags": GameState.flags, "currencies": {"cubes": GameState.get_currency("cubes").serialize()}}
+	var left_as: Dictionary = globe_snapshot(loaded, GameState.orbit, w) if GameState.orbit.has("crew_regions") and t > 0.0 else {}
 	var est: Dictionary = estimate(left_as, w) if not left_as.is_empty() else {}
 	var had: bool = w.has("away_s") or w.has("boost_left_s") or w.has("boost_used_s") or w.has("landing_claim")
 	w.erase("landing_claim")
