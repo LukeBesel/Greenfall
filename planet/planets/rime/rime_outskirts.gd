@@ -52,10 +52,10 @@ const ROUTE_STEPS: int = 20        # steps either side: a detour of up to 120 m
 
 enum {K_TRESTLE, K_PIPE, K_TRESTLE_FAR, K_PIPE_FAR, K_PIER, K_VALVE, K_RISER, K_POLE, K_LAMP, K_LENS_OFF, K_LENS_ON,
 	K_HUT_A, K_HUT_B, K_FIRE, K_SLEDGE_FUEL, K_SLEDGE_CARGO, K_SNOWCAT, K_DRUMS, K_PYLON,
-	K_SPIRE_A, K_SPIRE_B, K_SPIRE_C, K_SLAB_A, K_SLAB_B, K_SLAB_C, K_COUNT}
+	K_SPIRE_A, K_SPIRE_B, K_SPIRE_C, K_SLAB_A, K_SLAB_B, K_SLAB_C, K_DRIFT, K_POND, K_COUNT}
 const NAMES: PackedStringArray = ["Trestle", "Pipe", "TrestleFar", "PipeFar", "Pier", "Valve", "Riser", "Pole", "Lamp", "LensOff", "LensOn",
 	"HutA", "HutB", "FireRing", "SledgeFuel", "SledgeCargo", "Snowcat", "Drums", "Pylon",
-	"SpireA", "SpireB", "SpireC", "SlabA", "SlabB", "SlabC"]
+	"SpireA", "SpireB", "SpireC", "SlabA", "SlabB", "SlabC", "Drift", "Pond"]
 const HUT_SIZE := Vector3(4.4, 2.3, 3.0)
 
 signal keep_out_late(cells: PackedInt32Array)
@@ -77,6 +77,8 @@ var _planned: bool = false
 var _mesh_jobs: Array[Callable] = []
 var _meshes_done: bool = false
 var _mm: Array[MultiMeshInstance3D] = []
+var _shadow: Dictionary = {}       # kind -> MultiMeshInstance3D: its shadow caster (one surface, near Lumi only)
+var _dev_warm: bool = false
 var _col: Dictionary = {}          # kind -> Array of [offset: Vector3, size: Vector3]
 var _line: Dictionary = {}         # chunk -> Array of [kind, Transform3D, cell]
 var _scat: Dictionary = {}         # chunk -> Array of [kind, Transform3D, cell]
@@ -136,6 +138,7 @@ func setup(ctx: Dictionary) -> void:
 	_queue_meshes()
 	if not cells.cell_changed.is_connected(_on_cell_changed):
 		cells.cell_changed.connect(_on_cell_changed)
+	_dev_warm = DevHooks.has("rimeout-warm")  # dev: every lamp lit and every valve steaming (to look at them)
 	if DevHooks.has("rimeout-report"):  # dev: --rimeout-report prints the stats and where things are, each time the land is redrawn
 		rebuilt.connect(_dev_report)
 
@@ -505,7 +508,7 @@ func _roadside(e: Dictionary, s: float, rng: RandomNumberGenerator) -> void:
 	elif roll < 0.7:
 		_put(e, K_SLEDGE_CARGO, s, lat, rng.randf_range(-0.4, 0.4), 0.08)
 		if rng.randf() < 0.5:
-			_put(e, K_DRUMS, s + 5.5, lat + 1.0, rng.randf() * TAU)
+			_put(e, K_DRUMS, s + 7.6, lat + 1.0, rng.randf() * TAU)  # (a clear walk between it and the sledge)
 	elif roll < 0.88:
 		_put(e, K_DRUMS, s, lat, rng.randf() * TAU)
 	else:
@@ -570,11 +573,61 @@ func _set_mesh(k: int, mesh: Mesh, mat: Material, shadow: bool) -> void:
 	mi.multimesh = mm
 	if mat != null:
 		mi.material_override = mat
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.set_meta("no_collide", true)
 	mi.visible = false
 	add_child(mi)
 	_mm[k] = mi
+	if shadow:
+		# The shadow is cast by a copy with every surface joined into one, holding only what stands
+		# within the sun's shadow range of Lumi: one draw per kind, not one per surface per split
+		# for everything in view.
+		var sm := MultiMesh.new()
+		sm.transform_format = MultiMesh.TRANSFORM_3D
+		sm.mesh = _joined(mesh)
+		var si := MultiMeshInstance3D.new()
+		si.name = NAMES[k] + "Shadow"
+		si.multimesh = sm
+		si.material_override = _shadow_mat()
+		si.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		si.set_meta("no_collide", true)
+		si.visible = false
+		add_child(si)
+		_shadow[k] = si
+
+
+var _sh_mat: StandardMaterial3D
+
+
+func _shadow_mat() -> StandardMaterial3D:
+	if _sh_mat == null:
+		_sh_mat = StandardMaterial3D.new()
+		_sh_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	return _sh_mat
+
+
+## Every surface of `mesh` as one surface: positions and triangles only.
+static func _joined(mesh: Mesh) -> ArrayMesh:
+	var pts := PackedVector3Array()
+	var idx := PackedInt32Array()
+	for s: int in mesh.get_surface_count():
+		var arr: Array = mesh.surface_get_arrays(s)
+		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var base: int = pts.size()
+		pts.append_array(v)
+		if arr[Mesh.ARRAY_INDEX] != null:
+			for i: int in (arr[Mesh.ARRAY_INDEX] as PackedInt32Array):
+				idx.append(base + i)
+		else:
+			for i: int in v.size():
+				idx.append(base + i)
+	var out := ArrayMesh.new()
+	var a: Array = []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = pts
+	a[Mesh.ARRAY_INDEX] = idx
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	return out
 
 
 ## A strip of an arc over the top of a pipe along +Z (0..1): the snow that lies on it.
@@ -838,11 +891,53 @@ func _m_ice() -> void:
 	var frost := ShaderMaterial.new()
 	frost.shader = ICE_SHADER
 	frost.set_shader_parameter("rough_add", 0.3)
+	for m: ShaderMaterial in [deep, frost]:
+		m.set_shader_parameter("tone", 0.6)  # (toward the bases' own ice: paler and greyer in daylight)
+	# A snow drift: a long low hump with a tail, lying along the wind. Soft: nothing to walk round.
+	var dr := _b()
+	TideProps.add_mesh(dr, M("snow"), s._lumpy(1, 0.3, 1.5), Transform3D(Basis.from_scale(Vector3(1.5, 0.42, 3.4)), Vector3(0, -0.12, 0)))
+	TideProps.add_mesh(dr, M("snow"), s._lumpy(3, 0.3, 1.4), Transform3D(Basis(Vector3.UP, 0.25) * Basis.from_scale(Vector3(1.0, 0.27, 2.6)), Vector3(0.9, -0.09, 3.3)))
+	_bake(K_DRIFT, dr, false)
+	# A frozen pond: a pale sheet of cracked ice lying in the snow (walked over like the ground).
+	var pond := ShaderMaterial.new()
+	pond.shader = ICE_SHADER
+	pond.set_shader_parameter("ice_col", Color(0.6, 0.78, 0.88))
+	pond.set_shader_parameter("ice_deep", Color(0.2, 0.42, 0.6))
+	pond.set_shader_parameter("snow_top", 0.0)
+	pond.set_shader_parameter("rough_add", 0.06)
+	pond.set_shader_parameter("tone", 0.25)
+	pond.set_shader_parameter("flat_cracks", 1.0)
+	_set_mesh(K_POND, _pond_mesh(), pond, false)
 	for v: int in 3:
 		_set_mesh(K_SPIRE_A + v, _spire(v), deep if v != 1 else frost, true)
 		_col[K_SPIRE_A + v] = [[Vector3(0, 0.42, 0), Vector3(0.36, 1.0, 0.36)]]
 		_set_mesh(K_SLAB_A + v, s._floe(v * 2 + 1), frost if v == 0 else deep, v == 0)
 		_col[K_SLAB_A + v] = [[Vector3(0, -0.05, 0), Vector3(0.86, 0.8, 0.86)]]
+
+
+## A pond's sheet, radius about 1: an uneven outline, flat on top, a skirt down into the snow.
+static func _pond_mesh() -> ArrayMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8123
+	const N := 18
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rim := PackedVector3Array()
+	for k: int in N:
+		var a: float = TAU * k / N
+		var r: float = 0.82 + 0.16 * sin(a * 2.0 + 0.7) + 0.07 * sin(a * 5.0) + rng.randf_range(-0.04, 0.04)
+		rim.append(Vector3(cos(a) * r, 0.0, sin(a) * r))
+	for k: int in N:
+		var a: Vector3 = rim[k]
+		var b: Vector3 = rim[(k + 1) % N]
+		st.set_normal(Vector3.UP)
+		for p: Vector3 in [Vector3.ZERO, b, a]:
+			st.add_vertex(p)
+		var nrm: Vector3 = ((a + b) * 0.5).normalized()
+		st.set_normal((nrm + Vector3.UP * 0.6).normalized())
+		for p: Vector3 in [a, b, b * 1.04 + Vector3.DOWN, a, b * 1.04 + Vector3.DOWN, a * 1.04 + Vector3.DOWN]:
+			st.add_vertex(p)
+	return st.commit()
 
 
 ## A faceted ice spire one unit tall (its base a little under the ground), flat shaded.
@@ -941,6 +1036,35 @@ func _decide_cell(c: int, out: Array) -> void:
 		out.append([K_SLEDGE_CARGO if roll < 0.135 else K_SLEDGE_FUEL, Transform3D(f.rotated(d, rng.randf() * TAU), _ground(d, -0.08)), c])
 	elif roll < 0.24:
 		_spires(c, d, f, rng, out, true)
+	elif roll < 0.5:
+		_drifts(c, d, f, rng, out)
+	elif roll < 0.62:
+		_pond(c, d, f, rng, out)
+
+
+## Two to four drifts lying one way (the wind's), staggered.
+func _drifts(c: int, d: Vector3, f: Basis, rng: RandomNumberGenerator, out: Array) -> void:
+	var yaw: float = _angle.get_noise_3dv(d * R * 0.5) * PI
+	var along: Vector3 = f.x * cos(yaw) + f.z * sin(yaw)
+	for k: int in rng.randi_range(2, 4):
+		var dd: Vector3 = (d + (along * rng.randf_range(-9.0, 9.0) + d.cross(along) * (k * 4.5 - 6.0 + rng.randf_range(-1.0, 1.0))) / R).normalized()
+		if _wet(dd, c):
+			continue
+		var sc: float = rng.randf_range(0.8, 1.5)
+		out.append([K_DRIFT, Transform3D(_frame(dd, along, rng.randf_range(-0.15, 0.15)) * Basis.from_scale(Vector3(sc, sc * rng.randf_range(0.8, 1.2), sc * rng.randf_range(0.9, 1.3))), _ground(dd)), c])
+
+
+## A frozen pond, laid to the lie of the ground it is on and a little under it, so the snow
+## laps over its edge.
+func _pond(c: int, d: Vector3, f: Basis, rng: RandomNumberGenerator, out: Array) -> void:
+	var r: float = rng.randf_range(3.5, 6.0)
+	var hx: float = terrain.height((d + f.x * (r / R)).normalized()) - terrain.height((d - f.x * (r / R)).normalized())
+	var hz: float = terrain.height((d + f.z * (r / R)).normalized()) - terrain.height((d - f.z * (r / R)).normalized())
+	if absf(hx) > r * 0.16 or absf(hz) > r * 0.16:
+		return  # (a pond lies on level ground)
+	var up: Vector3 = (d - f.x * (hx / (2.0 * r)) - f.z * (hz / (2.0 * r))).normalized()
+	var b: Basis = _frame(up, f.z, rng.randf() * TAU) * Basis.from_scale(Vector3(r, 0.6, r * rng.randf_range(0.75, 1.0)))
+	out.append([K_POND, Transform3D(b, _ground(d, -0.04)), c])
 
 
 ## A stand of spires: one tall core with shorter ones leaning out of its foot (they touch, so
@@ -1059,8 +1183,9 @@ func entries_near(dir: Vector3, r_m: float) -> Array:
 	return out
 
 
-## Dev: the nearest thing of each kind within r_m of `from`, as start-site metres (x east,
-## z south; --orbit-spawn=x,z) from the unit direction `origin`.
+## Dev: the nearest thing of each kind within r_m of `from`: its distance, its place as start-site
+## metres (x east, z south; --orbit-spawn=x,z) from the unit direction `origin`, and its world
+## point (--spot-probe=x,y,z).
 func debug_nearest(origin: Vector3, from: Vector3, r_m: float = 700.0) -> String:
 	var f: Basis = SphereGrid.frame(origin)
 	var best: Dictionary = {}
@@ -1069,7 +1194,7 @@ func debug_nearest(origin: Vector3, from: Vector3, r_m: float = 700.0) -> String
 		var d: float = p.distance_to(from)
 		var nm: String = NAMES[int(e[0])]
 		if not best.has(nm) or d < float(best[nm][0]):
-			best[nm] = [int(d), "%d,%d" % [int(p.dot(f.x)), int(p.dot(f.z))]]
+			best[nm] = [int(d), "%d,%d" % [int(p.dot(f.x)), int(p.dot(f.z))], "%.1f,%.1f,%.1f" % [p.x, p.y, p.z]]
 	return str(best)
 
 
@@ -1136,6 +1261,8 @@ func _on_cell_changed(c: int) -> void:
 
 ## Most of the ground round cell c is clean: its lamp is lit, its valve steams.
 func _warm(c: int) -> bool:
+	if _dev_warm:
+		return true
 	var clean: int = 0 if cells.is_dirty(c) else 1
 	var nb: PackedInt32Array = grid.neighbors(c)
 	for o: int in nb:
@@ -1185,6 +1312,8 @@ func _rebuild(pos: Vector3) -> void:
 	var drawn: int = 0
 	var surfaces: int = 0
 	var per_kind: Dictionary = {}
+	var sh_m: float = float([35.0, 55.0, 80.0, 120.0][clampi(int(Settings.quality), 0, 3)]) + REBUILD_M + 12.0
+	var shadows: int = 0
 	for k2: int in K_COUNT:
 		var mi: MultiMeshInstance3D = _mm[k2]
 		if mi == null:
@@ -1198,10 +1327,22 @@ func _rebuild(pos: Vector3) -> void:
 		drawn += xfs.size()
 		if not xfs.is_empty():
 			surfaces += mm.mesh.get_surface_count()
-			per_kind[NAMES[k2]] = "%dx%d%s" % [xfs.size(), mm.mesh.get_surface_count(), "s" if mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF else ""]
+			per_kind[NAMES[k2]] = "%dx%d" % [xfs.size(), mm.mesh.get_surface_count()]
+		if _shadow.has(k2):
+			var si: MultiMeshInstance3D = _shadow[k2]
+			var near: Array = []
+			for xf2: Transform3D in xfs:
+				if xf2.origin.distance_squared_to(pos) < sh_m * sh_m:
+					near.append(xf2)
+			si.multimesh.instance_count = near.size()
+			for i: int in near.size():
+				si.multimesh.set_instance_transform(i, near[i])
+			si.visible = not near.is_empty()
+			shadows += 1 if not near.is_empty() else 0
 	_place_steam()
 	stats["drawn"] = drawn
 	stats["surfaces"] = surfaces
+	stats["shadow_draws"] = shadows
 	stats["kinds"] = per_kind
 	stats["rebuilds"] += 1
 	stats["last_ms"] = Time.get_ticks_msec() - t0
@@ -1228,18 +1369,18 @@ func _place_steam() -> void:
 func _new_steam() -> CPUParticles3D:
 	var st := CPUParticles3D.new()
 	st.name = "ValveSteam"
-	st.amount = 8
-	st.lifetime = 4.5
+	st.amount = 14
+	st.lifetime = 5.5
 	st.local_coords = true
 	st.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
 	st.emission_sphere_radius = 0.08
 	st.direction = Vector3.UP
 	st.spread = 10.0
 	st.gravity = Vector3(0.12, 0.2, 0)
-	st.initial_velocity_min = 0.35
-	st.initial_velocity_max = 0.6
-	st.scale_amount_min = 0.9
-	st.scale_amount_max = 1.8
+	st.initial_velocity_min = 0.45
+	st.initial_velocity_max = 0.75
+	st.scale_amount_min = 1.3
+	st.scale_amount_max = 2.6
 	st.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var q := QuadMesh.new()
 	q.size = Vector2.ONE
@@ -1249,7 +1390,7 @@ func _new_steam() -> CPUParticles3D:
 	m.vertex_color_use_as_albedo = true
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	var g := Gradient.new()
-	g.set_color(0, Color(1, 1, 1, 0.5))
+	g.set_color(0, Color(1, 1, 1, 0.75))
 	g.set_color(1, Color(1, 1, 1, 0))
 	var gt := GradientTexture2D.new()
 	gt.gradient = g
@@ -1257,7 +1398,7 @@ func _new_steam() -> CPUParticles3D:
 	gt.fill_from = Vector2(0.5, 0.5)
 	gt.fill_to = Vector2(1.0, 0.5)
 	m.albedo_texture = gt
-	m.albedo_color = Color(0.95, 0.97, 1.0, 0.42)
+	m.albedo_color = Color(0.96, 0.98, 1.0, 0.6)
 	q.material = m
 	st.mesh = q
 	var fade := Gradient.new()

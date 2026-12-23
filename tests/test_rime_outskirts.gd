@@ -135,3 +135,86 @@ func test_a_wide_water_is_crossed_on_piers() -> void:
 	assert_gt(int(on.get("Pier", 0)), 3)
 	for nm: String in on:
 		assert_true(nm in ["Pier", "Pipe"], "only piers and pipe over water, not %s" % nm)
+
+
+## Free ground round `at` on a 0.5 m grid, `half` metres each way, with every collider box near
+## it grown by Lumi's radius. Returns [free cells, free cells a flood from the border reaches].
+func _flood(n: Node3D, at: Vector3, half: float) -> Array:
+	const STEP := 0.5
+	const LUMI_R := 0.45
+	var up: Vector3 = at.normalized()
+	var f: Basis = SphereGrid.frame(up)
+	var w: int = int(half * 2.0 / STEP)
+	var solid := PackedByteArray()
+	solid.resize(w * w)
+	for e: Array in n.call("entries_near", up, half * 2.0 + 40.0):
+		for bx: Array in n.call("collider_boxes", e):
+			var xf: Transform3D = bx[0]
+			var sz: Vector3 = bx[1]
+			if xf.origin.distance_to(at) > half * 1.5 + sz.length():
+				continue
+			var inv: Transform3D = xf.affine_inverse()
+			for iz: int in w:
+				for ix: int in w:
+					# (Lumi's body from the knee to the head, at the ground's height here)
+					var gp: Vector3 = at + f.x * ((ix + 0.5) * STEP - half) + f.z * ((iz + 0.5) * STEP - half)
+					var gd: Vector3 = gp.normalized()
+					var base: Vector3 = gd * (terrain.R + terrain.height(gd))
+					for hgt: float in [0.4, 1.0, 1.6]:
+						var q: Vector3 = inv * (base + gd * hgt)
+						if absf(q.x) < sz.x * 0.5 + LUMI_R and absf(q.z) < sz.z * 0.5 + LUMI_R and absf(q.y) < sz.y * 0.5:
+							solid[iz * w + ix] = 1
+	var free: int = 0
+	for v: int in solid:
+		free += 1 - v
+	var seen := PackedByteArray()
+	seen.resize(w * w)
+	var stack: Array[int] = []
+	for i: int in w * w:  # (from every free cell of the border)
+		if solid[i] == 0 and (i < w or i >= w * (w - 1) or i % w == 0 or i % w == w - 1):
+			seen[i] = 1
+			stack.append(i)
+	var reached: int = 0
+	while not stack.is_empty():
+		var i: int = stack.pop_back()
+		reached += 1
+		for o: int in [i - 1, i + 1, i - w, i + w]:
+			if o < 0 or o >= w * w or seen[o] == 1 or solid[o] == 1:
+				continue
+			if (o == i - 1 and i % w == 0) or (o == i + 1 and o % w == 0):
+				continue
+			seen[o] = 1
+			stack.append(o)
+	return [free, reached]
+
+
+func test_lumi_can_walk_round_everything_solid_and_under_the_pipe() -> void:
+	var wet: SphereCells = _lake(60.0, 400.0)  # (so the land has piers too)
+	var n: Node3D = _make(wet)
+	for ch: int in grid.chunk_count():
+		n.call("_decide_chunk", ch)
+	for job: Callable in n.get("_mesh_jobs"):  # (the collider boxes are set as each mesh is made)
+		job.call()
+	var names: PackedStringArray = n.get("NAMES")
+	var seen: Dictionary = {}
+	var checked: int = 0
+	for e: Array in _all(n):
+		var nm: String = names[int(e[0])]
+		var cap: int = 6 if nm in ["HutA", "HutB", "Valve", "Riser", "Pier", "Trestle"] else 2
+		if int(seen.get(nm, 0)) >= cap or not (n.get("_col") as Dictionary).has(e[0]):
+			continue
+		seen[nm] = int(seen.get(nm, 0)) + 1
+		var p: Vector3 = (e[1] as Transform3D).origin
+		var r: Array = _flood(n, p.normalized() * (terrain.R + terrain.height(p.normalized())), 22.0)
+		checked += 1
+		assert_eq(int(r[1]), int(r[0]), "no shut-in pocket near a %s (free %d, reached %d)" % [nm, r[0], r[1]])
+	assert_gt(checked, 20)
+	# Under the pipe: the gap between a trestle's legs and the headroom below its beam.
+	var col: Dictionary = n.get("_col")
+	var legs: Array = col[names.find("Trestle")]
+	var gap: float = absf((legs[0][0] as Vector3).x - (legs[1][0] as Vector3).x) - (legs[0][1] as Vector3).x
+	assert_gt(gap, 2.4, "room between a trestle's legs")
+	assert_gt(float(n.get("PIPE_H")) - 0.66, 2.6, "headroom under the crossbeam")
+	assert_false(col.has(names.find("Pipe")), "the pipe itself is overhead, not a wall")
+	var pier: Array = col[names.find("Pier")]
+	assert_gt(absf((pier[0][0] as Vector3).x - (pier[1][0] as Vector3).x) - (pier[0][1] as Vector3).x, 1.5, "room between a pier's caissons")

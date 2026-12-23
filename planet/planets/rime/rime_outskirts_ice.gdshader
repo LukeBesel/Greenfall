@@ -14,6 +14,8 @@ uniform float rough_add = 0.0;     // frosted surfaces (round shapes glint less)
 uniform float glow = 0.0;          // faint inner light (night crevasse blue / restored warmth)
 uniform vec3 glow_col : source_color = vec3(0.3, 0.7, 1.0);
 
+uniform float tone = 0.0;          // 0..1: paler and greyer, as the bases' ice reads in daylight
+uniform float flat_cracks = 0.0;   // 1: a sheet seen from above (a pond): more and longer cracks
 uniform bool site_local = false;
 uniform mat4 site_from_world;
 varying vec3 wpos;
@@ -52,6 +54,14 @@ void fragment() {
 	float fault = fract(shear + grain * 0.028) - 0.5;
 	float width = max(0.008, fwidth(shear));
 	float crack = (1.0 - smoothstep(0.0, width, abs(fault))) * (0.008 / width) * smoothstep(0.23, 0.62, b);
+	if (flat_cracks > 0.0) {
+		// A second set of seams across the first, and both a little wider: a sheet's crazing.
+		float shear2 = dot(wpos, vec3(-0.17, 0.11, 0.41)) + abs(a - 0.5) * 0.5;
+		float w2 = max(0.012, fwidth(shear2));
+		float c2 = (1.0 - smoothstep(0.0, w2, abs(fract(shear2 + grain * 0.03) - 0.5))) * (0.012 / w2) * smoothstep(0.3, 0.6, a);
+		crack = min(1.0, crack * 1.6 + c2) * flat_cracks;
+		fres *= 0.4;
+	}
 	vec3 col = mix(ice_deep, ice_col, 0.21 + 0.46 * a + 0.14 * b);
 	col = mix(col, frost, min(1.0, fres * 0.53 + crack * 0.26));
 	float top = smoothstep(0.49, 0.93, n.y + (b - 0.5) * 0.51) * snow_top;
@@ -62,6 +72,10 @@ void fragment() {
 		float grey = dot(col, vec3(0.21, 0.72, 0.07));
 		float shelter = smoothstep(-0.45, 0.65, n.y + (grain - 0.5) * 0.2);
 		col = mix(vec3(grey), col, 0.54) * (0.33 + 0.26 * shelter + 0.1 * top);
+	}
+	if (tone > 0.0) {
+		float grey2 = dot(col, vec3(0.21, 0.72, 0.07));
+		col = mix(col, mix(mix(vec3(grey2), col, 0.5), frost, 0.22), tone);
 	}
 	ALBEDO = col * (0.74 + 0.26 * grain + 0.16 * b);
 	ROUGHNESS = mix(0.19 + 0.18 * grain + rough_add + crack * 0.2, 0.78, top);
