@@ -29,7 +29,7 @@ static func merge(root: Node3D) -> Dictionary:
 			continue
 		var xf: Transform3D = _relative(mi, root)
 		var mesh: Mesh = mi.mesh
-		for s: int in mesh.get_surface_count():
+		for s: int in MeshData.count(mesh):
 			var mat: Material = mi.get_active_material(s)
 			var key: Array = [mat.get_instance_id() if mat else 0, mesh.surface_get_format(s)]
 			var g: Dictionary = groups.get(key, {})
@@ -38,7 +38,7 @@ static func merge(root: Node3D) -> Dictionary:
 				g = {"st": st, "mat": mat}
 				groups[key] = g
 				order.append(key)
-			(g["st"] as SurfaceTool).append_from(mesh, s, xf)
+			(g["st"] as SurfaceTool).append_from(MeshData.source(mesh), s, xf)
 			n_in += 1
 		mi.visible = false
 		n_bld += 1

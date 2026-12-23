@@ -214,7 +214,7 @@ static func _large_mesh(name: String, tris: int) -> Mesh:
 	var key: String = "%s@%d" % [name, tris]
 	if _large.has(key):
 		return _large[key]
-	var arr: Array = AssetLib.lite(_litter_full(name), tris).surface_get_arrays(0)
+	var arr: Array = MeshData.arrays(AssetLib.lite(_litter_full(name), tris), 0)
 	var index: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
 	var place: Dictionary = {}  # old point -> new point
 	var keep := PackedInt32Array()
@@ -242,6 +242,7 @@ static func _large_mesh(name: String, tris: int) -> Mesh:
 	out[Mesh.ARRAY_TEX_UV] = uvs
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out)
+	MeshData.note(mesh, [out])
 	_large[key] = mesh
 	return mesh
 
@@ -327,7 +328,7 @@ static func look_mesh(look: String, lod: int) -> Mesh:
 	_fit_box[look] = AABB(fb.position + xf.origin, fb.size)
 	if large and lod == 1:  # a tipped car's reductions rest on other corners: seat each on its own
 		xf.origin.y = hb.position.y - _turned_box(src, b, true).position.y * s
-	var arr: Array = src.surface_get_arrays(0)
+	var arr: Array = MeshData.arrays(src, 0)
 	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 	for i: int in v.size():
 		v[i] = xf * v[i]
@@ -347,6 +348,7 @@ static func look_mesh(look: String, lod: int) -> Mesh:
 		arr[Mesh.ARRAY_TANGENT] = tg
 	var out := ArrayMesh.new()
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	MeshData.note(out, [arr])
 	var piece: String = sp["mesh"]
 	if Salvage.has_item(piece):
 		out.surface_set_material(0, src.surface_get_material(0))
@@ -413,7 +415,7 @@ static func on_slope(xf: Transform3D, box: AABB, ground: Callable) -> Transform3
 static func _turned_box(mesh: Mesh, b: Basis, slanted: bool) -> AABB:
 	if not slanted:
 		return Transform3D(b, Vector3.ZERO) * mesh.get_aabb()
-	var points: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var points: PackedVector3Array = MeshData.arrays(mesh, 0)[Mesh.ARRAY_VERTEX]
 	var out := AABB(b * points[0], Vector3.ZERO)
 	for v: Vector3 in points:
 		out = out.expand(b * v)
@@ -437,7 +439,7 @@ static func feet(model: String, look: String) -> PackedVector3Array:
 	var mesh: Mesh = look_mesh(look, 0) if look != "" else AssetLib.model_mesh_lite(model, 320)
 	var points := PackedVector3Array()
 	for s: int in mesh.get_surface_count() if mesh else 0:
-		points.append_array(mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX])
+		points.append_array(MeshData.arrays(mesh, s)[Mesh.ARRAY_VERTEX])
 	var out := PackedVector3Array()
 	for k: int in 64 if not points.is_empty() else 0:
 		var y: float = 1.0 - (k + 0.5) / 32.0
@@ -675,7 +677,7 @@ static func kit_item(name: String, lod: int) -> Mesh:
 	var out: Mesh = src
 	if src != null:
 		out = ArrayMesh.new()
-		var arrays := src.surface_get_arrays(0)
+		var arrays := MeshData.arrays(src, 0)
 		if lod == 0 and QuayProps.PROFILES.has(name):
 			QuayProps.dress(name, arrays)
 		(out as ArrayMesh).add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

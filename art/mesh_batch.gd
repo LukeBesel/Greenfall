@@ -36,7 +36,7 @@ func merge(mesh: Mesh, xf: Transform3D, mat: Material = null, shadow: bool = tru
 	if mesh == null:
 		return
 	var c: Vector2i = _cell_of(xf.origin if at == Vector3.INF else at)
-	for s: int in mesh.get_surface_count():
+	for s: int in MeshData.count(mesh):
 		var m: Material = mat if mat else mesh.surface_get_material(s)
 		var key: String = "%d|%d|%d,%d" % [m.get_rid().get_id() if m else 0, int(shadow), c.x, c.y]
 		if not _merge.has(key):
@@ -132,7 +132,7 @@ static func merged_mesh(parts: Array) -> ArrayMesh:
 	var all_col: bool = true
 	var datas: Array = []
 	for p: Array in parts:
-		var arr: Array = (p[0] as Mesh).surface_get_arrays(int(p[1]))
+		var arr: Array = MeshData.arrays(p[0] as Mesh, int(p[1]))
 		if arr.size() <= Mesh.ARRAY_INDEX or arr[Mesh.ARRAY_VERTEX] == null:  # [main] empty or unreadable surface (dummy renderer on reload): merge nothing for it
 			arr = []
 			arr.resize(Mesh.ARRAY_MAX)

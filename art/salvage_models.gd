@@ -131,7 +131,7 @@ func _box(p: Vector3, size: Vector3, tint: Color, finish: int = PAINT, bevel: fl
 		var convex := KitMesh.bevel_box(size, bevel)
 		_part(convex[0], convex[1], convex[4], xf, tint, finish, -1, 1.0, convex[2])
 	else:
-		var a := ProcMesh.box(size).surface_get_arrays(0)
+		var a := MeshData.arrays(ProcMesh.box(size), 0)
 		_part(a[0], a[1], a[Mesh.ARRAY_INDEX], xf, tint, finish)
 
 
@@ -139,7 +139,7 @@ func _drum(p: Vector3, radius: float, height: float, tint: Color, finish: int = 
 		label: int = -1, sides: int = 16, top: float = -1.0) -> void:
 	var cylinder := ProcMesh.cyl(radius if top < 0.0 else top, radius, height, sides if _grade == 2 else 8 if _grade == 1 else 5)
 	cylinder.rings = 0
-	var a := cylinder.surface_get_arrays(0)
+	var a := MeshData.arrays(cylinder, 0)
 	_part(a[0], a[1], a[Mesh.ARRAY_INDEX], KitMesh.xf(p, rot), tint, finish, label, radius)
 
 

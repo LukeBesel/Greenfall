@@ -115,7 +115,7 @@ static func _gather(host: Node3D, keep: Dictionary, skip: Array[String]) -> Dict
 			if c is MeshInstance3D:
 				var mi: MeshInstance3D = c
 				if mi.mesh != null and mi.material_overlay == null and mi.skin == null and mi.get_child_count() == 0:
-					for s: int in mi.mesh.get_surface_count():
+					for s: int in MeshData.count(mi.mesh):
 						var mat: Material = mi.get_active_material(s)
 						var key: Array = [mat.get_instance_id() if mat else 0, PropBatch._format(mi.mesh, s), mi.cast_shadow]
 						var g: Dictionary = groups.get(key, {})
@@ -123,7 +123,7 @@ static func _gather(host: Node3D, keep: Dictionary, skip: Array[String]) -> Dict
 							g = {"st": SurfaceTool.new(), "mat": mat, "shadow": mi.cast_shadow}
 							groups[key] = g
 							order.append(key)
-						(g["st"] as SurfaceTool).append_from(mi.mesh, s, cx)
+						(g["st"] as SurfaceTool).append_from(MeshData.source(mi.mesh), s, cx)
 					hidden.append(mi)
 					continue
 			stack.append([c, cx])
