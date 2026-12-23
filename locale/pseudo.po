@@ -522,7 +522,7 @@ msgstr "E   [Ţéļéšçôþé: ļôôķ àçŕôšš ţĥé šýšţém ~~~~~~
 msgid "Requires base level %d."
 msgstr "[Ŕéqûîŕéš bàšé ļévéļ %d. ~~~~~]"
 
-#: core/currencies.gd:340 robots/fabricator/bot_fabricator.gd:1142
+#: core/currencies.gd:345 robots/fabricator/bot_fabricator.gd:1142
 msgid "You still need %s."
 msgstr "[Ýôû šţîļļ ñééð %s. ~~~]"
 
@@ -2147,15 +2147,15 @@ msgstr "[Ñô ƒŕéé ŕôbôţ çàñ ŕéàçĥ ţĥàţ ŵôŕķ. Ţŕý à 
 msgid "Robots heading there or working: %d"
 msgstr "[Ŕôbôţš ĥéàðîñĝ ţĥéŕé ôŕ ŵôŕķîñĝ: %d ~~~~~~~~~]"
 
-#: robots/sphere/sphere_crew.gd:2440
+#: robots/sphere/sphere_crew.gd:2449
 msgid "%s is free! Back to work."
 msgstr "[%s îš ƒŕéé! Bàçķ ţô ŵôŕķ. ~~~~~~]"
 
-#: robots/sphere/sphere_crew.gd:2462
+#: robots/sphere/sphere_crew.gd:2471
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "[%s îš šţûçķ îñ šàñð! Ôþéñ Ĵûñô’š màþ àñð ŵàļķ ţô Ĥéļþ. ~~~~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_crew.gd:2462
+#: robots/sphere/sphere_crew.gd:2471
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "[%s îš šţûçķ îñ mûð! Ôþéñ Ĵûñô’š màþ àñð ŵàļķ ţô Ĥéļþ. ~~~~~~~~~~~~~~~~]"
 
@@ -4261,27 +4261,27 @@ msgstr "[šţéþþéð ðôŵñ àƒţéŕ à ƒŕàmé-ŕàţé çĥéçķ ~~~
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "[Ĝŕàþĥîçš šéţ ţô %s ţô ķééþ ţĥîñĝš šmôôţĥ. Ýôû çàñ çĥàñĝé îţ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:677
+#: systems/remote_progress.gd:694
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "[Ýôûŕ ŕôbôţš ķéþţ ŵôŕķîñĝ ôñ %s ŵĥîļé ŵé ŵéŕé àŵàý. %s. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:679
+#: systems/remote_progress.gd:696
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "[Ýôûŕ ŕôbôţš çļéàñéð %s%% ôƒ %s ŵĥîļé ŵé ŵéŕé àŵàý. %s. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:702 systems/remote_progress.gd:708
+#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
 msgid "No world in view."
 msgstr "[Ñô ŵôŕļð îñ vîéŵ. ~~~]"
 
-#: systems/remote_progress.gd:704
+#: systems/remote_progress.gd:721
 msgid "A care package is already on its way."
 msgstr "[À çàŕé þàçķàĝé îš àļŕéàðý ôñ îţš ŵàý. ~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:710
+#: systems/remote_progress.gd:727
 msgid "A care package won’t help this crew clean any faster."
 msgstr "[À çàŕé þàçķàĝé ŵôñ’ţ ĥéļþ ţĥîš çŕéŵ çļéàñ àñý ƒàšţéŕ. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:712
+#: systems/remote_progress.gd:729
 msgid "Needs %s."
 msgstr "[Ñééðš %s. ~]"
 
@@ -17551,6 +17551,30 @@ msgstr "[Çļéàŕ ţĥé qûàý, ţĥéñ ŵàķé ţĥé Šĥîþ Ļôàðé
 msgid "The canal ran dry when the pumps stopped. Stillwater can fill it again."
 msgstr "[Ţĥé çàñàļ ŕàñ ðŕý ŵĥéñ ţĥé þûmþš šţôþþéð. Šţîļļŵàţéŕ çàñ ƒîļļ îţ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].text
+msgid "Find the wheel's lost buckets: %d / %d"
+msgstr "[Fîñð ţĥé ŵĥééļ'š ļôšţ bûçķéţš: %d / %d ~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].clear_text
+msgid "Clear the marked hex. One of the wheel's buckets is under it."
+msgstr "[Çļéàŕ ţĥé màŕķéð ĥéx. Ôñé ôƒ ţĥé ŵĥééļ'š bûçķéţš îš ûñðéŕ îţ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].carry_text
+msgid "Take the bucket to the rack by the wheel: %d / %d"
+msgstr "[Ţàķé ţĥé bûçķéţ ţô ţĥé ŕàçķ bý ţĥé ŵĥééļ: %d / %d ~~~~~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].prompt
+msgid "pick up the bucket"
+msgstr "[þîçķ ûþ ţĥé bûçķéţ ~~~]"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].take_prompt
+msgid "hang the bucket on the rack"
+msgstr "[ĥàñĝ ţĥé bûçķéţ ôñ ţĥé ŕàçķ ~~~~~~]"
+
+#: data/planets.json:anvil.hubs[bucket_bend].chain[buckets].done
+msgid "Five buckets, all back in a row. The wheel can dig again."
+msgstr "[Fîvé bûçķéţš, àļļ bàçķ îñ à ŕôŵ. Ţĥé ŵĥééļ çàñ ðîĝ àĝàîñ. ~~~~~~~~~~~~~~~~~]"
+
 #: data/planets.json:anvil.hubs[bucket_bend].name
 msgid "Bucket Bend"
 msgstr "[Bûçķéţ Béñð ~]"
@@ -17566,6 +17590,18 @@ msgstr "[Šţàŕţ ŵĥéŕé ţĥé Bûçķéţ Ŵĥééļ ŕéàçĥéš ôv�
 #: data/planets.json:anvil.hubs[bucket_bend].reason
 msgid "The barges are stuck nose to tail in the bend. Clear the canal for them."
 msgstr "[Ţĥé bàŕĝéš àŕé šţûçķ ñôšé ţô ţàîļ îñ ţĥé béñð. Çļéàŕ ţĥé çàñàļ ƒôŕ ţĥém. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[raincatch].chain[funnels].text
+msgid "Set the small rain funnels upright: %d / %d"
+msgstr "[Šéţ ţĥé šmàļļ ŕàîñ ƒûññéļš ûþŕîĝĥţ: %d / %d ~~~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[raincatch].chain[funnels].prompt
+msgid "set the funnel upright"
+msgstr "[šéţ ţĥé ƒûññéļ ûþŕîĝĥţ ~~~~~]"
+
+#: data/planets.json:anvil.hubs[raincatch].chain[funnels].done
+msgid "Seven funnels are up again. Now it only has to rain."
+msgstr "[Šévéñ ƒûññéļš àŕé ûþ àĝàîñ. Ñôŵ îţ ôñļý ĥàš ţô ŕàîñ. ~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:anvil.hubs[raincatch].name
 msgid "Raincatch"
@@ -17586,6 +17622,22 @@ msgstr "[Fôļļôŵ ţĥé þîþéš ƒŕôm ţĥé bàšîñš, ţĥéñ ŵà
 #: data/planets.json:anvil.hubs[raincatch].reason
 msgid "These funnels caught rain for the whole works. The canal needs that water."
 msgstr "[Ţĥéšé ƒûññéļš çàûĝĥţ ŕàîñ ƒôŕ ţĥé ŵĥôļé ŵôŕķš. Ţĥé çàñàļ ñééðš ţĥàţ ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].text
+msgid "Stack the potters' bricks: %d / %d"
+msgstr "[Šţàçķ ţĥé þôţţéŕš' bŕîçķš: %d / %d ~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].clear_text
+msgid "Clear the marked hex. The potters left bricks under it."
+msgstr "[Çļéàŕ ţĥé màŕķéð ĥéx. Ţĥé þôţţéŕš ļéƒţ bŕîçķš ûñðéŕ îţ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].prompt
+msgid "stack the bricks"
+msgstr "[šţàçķ ţĥé bŕîçķš ~~~]"
+
+#: data/planets.json:anvil.hubs[kiln_street].chain[bricks].done
+msgid "Seven neat stacks. The potters could start again tomorrow."
+msgstr "[Šévéñ ñéàţ šţàçķš. Ţĥé þôţţéŕš çôûļð šţàŕţ àĝàîñ ţômôŕŕôŵ. ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:anvil.hubs[kiln_street].name
 msgid "Kiln Street"
@@ -17638,6 +17690,18 @@ msgstr "[Çļéàŕ ţĥé ƒôôţ ôƒ ţĥé bàñķ, ţĥéñ ŵàķé ţĥ�
 #: data/planets.json:anvil.hubs[switchback_yard].reason
 msgid "Loaded wagons still sit on the climb. Clear the bank and they can roll down."
 msgstr "[Ļôàðéð ŵàĝôñš šţîļļ šîţ ôñ ţĥé çļîmb. Çļéàŕ ţĥé bàñķ àñð ţĥéý çàñ ŕôļļ ðôŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].text
+msgid "Oil the engine wheels: %d / %d"
+msgstr "[Ôîļ ţĥé éñĝîñé ŵĥééļš: %d / %d ~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].prompt
+msgid "oil the wheels"
+msgstr "[ôîļ ţĥé ŵĥééļš ~~]"
+
+#: data/planets.json:anvil.hubs[roundhouse_end].chain[wheels].done
+msgid "Not one squeak left. The engines can roll out now."
+msgstr "[Ñôţ ôñé šqûéàķ ļéƒţ. Ţĥé éñĝîñéš çàñ ŕôļļ ôûţ ñôŵ. ~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:anvil.hubs[roundhouse_end].name
 msgid "Roundhouse End"
@@ -17734,6 +17798,30 @@ msgstr "[Šţàŕţ àţ ţĥé Màñîƒôļð Ţŕéé àñð ŵôŕķ ôûţ 
 #: data/planets.json:anvil.hubs[pipe_orchard].reason
 msgid "Someone has planted a fruit tree between the pipes. Give it clean water."
 msgstr "[Šôméôñé ĥàš þļàñţéð à ƒŕûîţ ţŕéé béţŵééñ ţĥé þîþéš. Ĝîvé îţ çļéàñ ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].text
+msgid "Find the bridge's steel beams: %d / %d"
+msgstr "[Fîñð ţĥé bŕîðĝé'š šţééļ béàmš: %d / %d ~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].clear_text
+msgid "Clear the marked hex. A beam from the bridge is under it."
+msgstr "[Çļéàŕ ţĥé màŕķéð ĥéx. À béàm ƒŕôm ţĥé bŕîðĝé îš ûñðéŕ îţ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].carry_text
+msgid "Take the beam to the trestles by the stacks: %d / %d"
+msgstr "[Ţàķé ţĥé béàm ţô ţĥé ţŕéšţļéš bý ţĥé šţàçķš: %d / %d ~~~~~~~~~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].prompt
+msgid "pick up the beam"
+msgstr "[þîçķ ûþ ţĥé béàm ~~~]"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].take_prompt
+msgid "lay the beam on the trestles"
+msgstr "[ļàý ţĥé béàm ôñ ţĥé ţŕéšţļéš ~~~~~~~]"
+
+#: data/planets.json:anvil.hubs[twin_flues].chain[beams].done
+msgid "That's every beam. The bridge can be whole again."
+msgstr "[Ţĥàţ'š évéŕý béàm. Ţĥé bŕîðĝé çàñ bé ŵĥôļé àĝàîñ. ~~~~~~~~~~~~~~]"
 
 #: data/planets.json:anvil.hubs[twin_flues].name
 msgid "Twin Flues"
