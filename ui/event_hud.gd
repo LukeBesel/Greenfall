@@ -287,7 +287,7 @@ func _process(delta: float) -> void:
 	# [g7] A base's arrival title is shown top centre, where the banner is: the banner waits out
 	# the title like the goal card and the hotbar do.
 	var hud: HUD = events.world.get("hud") as HUD if events.world else null
-	_root.visible = not _screen_up and not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
+	_root.visible = not _screen_up and not (hud is HUD and (hud as HUD).covered()) and not _modal() and not SphereCommand.open_in(events.world) and not (hud != null and hud.has_method("all_held") and hud.all_held())  # [v8bot] the Command view's hint sits where the banner does
 	# On a narrow canvas the event banner and radio both use the space below
 	# currency. Wait to present event text until the channel is clear.
 	# Crew work continues through dialogue and films. The streak belongs

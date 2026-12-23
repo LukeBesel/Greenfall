@@ -11,7 +11,7 @@ extends RefCounted
 
 const CFG: String = "pad en 1280x720@1.00"
 ## Screens without a control on purpose: a camera, a cursor in the world, or a page to read.
-const BARE: Array[String] = ["juno/robots", "juno/goals", "garden", "tbc", "document",
+const BARE: Array[String] = ["juno/robots", "juno/goals", "garden", "tbc", "document", "lens", "survey_far", "playing",
 	"keepsakes/nursery"]  # (its buttons are the robots that can retire: none in this run)
 
 static var _r: UIAuditRun

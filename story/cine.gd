@@ -264,6 +264,13 @@ func _exit_tree() -> void:
 		_restore()
 
 
+## Keys and buttons come here before any screen's _unhandled_input. A film made by a node that is older
+## than the world's screens heard them last: the map opened over it. A screen that is up keeps its own.
+func _shortcut_input(event: InputEvent) -> void:
+	if not StoryScene.screen_over(world):
+		_unhandled_input(event)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not running or skipped:
 		# Skipped or fading out, the film still owns the screen until _restore: a second Esc opened

@@ -90,8 +90,19 @@ static func is_photo(id: String) -> bool:
 ## A trinket's own small model.
 static func trinket(id: String) -> MuseumHall.Baked:
 	if not _made.has(id):
+		var own: Node3D = TreasureProps.build(id)  # story/things: the full model, at its own size
+		if own.has_meta("made"):
+			_made[id] = MuseumHall.bake(own, true)
+			own.free()
+			return _made[id]
+		own.free()
 		_made[id] = _shapes(SHAPES.get(id, [["b", Vector3(1.2, 0.8, 0.8), Vector3(0, 0.4, 0), Vector3.ZERO, WOOD, MATTE], ["b", Vector3(1.24, 0.1, 0.84), Vector3(0, 0.55, 0), Vector3.ZERO, BRASS, METAL]]))
 	return _made[id]
+
+
+## How much larger than life a trinket may stand on its shelf. SHAPES are drawn six times too large.
+static func most(id: String) -> float:
+	return 1.4 if trinket(id).box.size.length() < 0.9 else 0.17
 
 
 static func _shapes(parts: Array) -> MuseumHall.Baked:

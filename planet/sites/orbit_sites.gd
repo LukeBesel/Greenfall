@@ -144,6 +144,8 @@ func _setup() -> void:
 		DevHooks.tool("walk_radio").run_dev(so)
 	if DevHooks.has("walk-treasures"):  # [treasures] dev: a treasure and a hidden CD found and kept, real input (tools/walk_treasures.gd)
 		DevHooks.tool("walk_treasures").run_dev(so)
+	if DevHooks.has("find-proof"):  # dev: every find of the planet, base by base (tools/find_proof.gd)
+		(so.get("w") as Node).add_child.call_deferred((load("res://tools/find_proof.gd") as GDScript).new())
 	if DevHooks.has("baler-spot"):  # dev: the auto-baler never lands in a house or on a prop (tools/baler_spot.gd)
 		(load("res://tools/baler_spot.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("bale-spots"):  # [v15qa] dev: a bale at every station's E spot can be picked up (tools/bale_spots.gd)

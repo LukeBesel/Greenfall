@@ -13,6 +13,9 @@ const TIN := Color(0.6, 0.62, 0.6)
 const WOOD := Color(0.42, 0.29, 0.18)
 const SEED_GREEN := Color(0.36, 0.42, 0.24)  # olive, never lime
 
+## The models, one file to a planet, and the small trinkets. (load: they use this file.)
+static var THINGS: Array = ["verdance", "ochre", "tidewell", "rime", "anvil", "trinkets_a", "trinkets_b"].map(func(p: String) -> GDScript: return load("res://story/things/%s.gd" % p))
+
 static var _mats: Dictionary = {}
 
 
@@ -33,6 +36,9 @@ static func build(kind: String) -> Node3D:
 	var body := Node3D.new()
 	body.name = "Body"
 	root.add_child(body)
+	if THINGS.any(func(t: GDScript) -> bool: return t.call("build", kind, body)):
+		root.set_meta("made", true)
+		return root
 	match kind:
 		"tin_rocket": _tin_rocket(body)
 		"seed_tin": _seed_tin(body)
@@ -60,6 +66,10 @@ static func build(kind: String) -> Node3D:
 
 ## The model's rough height (m), for the glint and the shelf's framing.
 static func height(kind: String) -> float:
+	for t: GDScript in THINGS:
+		var h: float = t.call("height", kind)
+		if h > 0.0:
+			return h
 	match kind:
 		"tin_rocket": return 0.5
 		"hand_radio": return 0.42

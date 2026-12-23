@@ -1999,6 +1999,11 @@ func complete() -> void:
 		# Resume at the first unpaid step, just as Continue would.
 		while step < chain.size() and PlanetSteps.is_hub_step(chain[step]) and value_of(chain[step]) >= target_of(chain[step]):
 			step += 1
+	if step < chain.size() and chain[step].has("trail") and value_of(chain[step]) >= target_of(chain[step]):
+		# A chapter that is left out (a save from before it, a sea no boat can sail) counts as done long
+		# before the card comes to it: it is passed at once, its steps don't come up one after the other.
+		while step < chain.size() and value_of(chain[step]) >= target_of(chain[step]):
+			step += 1
 	GameState.flags["objective_step"] = step
 	if DevHooks.has("autoplay"):  # pacing log
 		print("[onboard] objective %s done at %.1f min" % [str(chain[i].get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
@@ -3520,7 +3525,7 @@ func chapter_label() -> String:
 static func way_label() -> String:
 	var k := Homeward.current_planet()
 	var step_id := str(Homeward.leave_def(k).get("story", "")) if k > 0 else ""
-	if step_id == "" or Homeward.beat_done(StoryArc.exit_beat(k)):
+	if step_id == "" or Homeward.leave_ready(k):  # open already on an older save: the map says so too
 		return ""
 	var pid := str(Homeward.planet_def(k)["id"])
 	var ids := Chapters.story_ids(pid)

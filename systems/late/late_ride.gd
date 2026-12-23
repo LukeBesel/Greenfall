@@ -259,6 +259,7 @@ func start(from_top: bool = false) -> bool:
 	for n: Node in model.find_children("*", "CollisionObject3D", true, false):
 		_own.append((n as CollisionObject3D).get_rid())
 	process_mode = Node.PROCESS_MODE_PAUSABLE  # even if the model is switched off around it
+	add_to_group(StoryScene.FILMS)  # every story picture and letter waits until he is down (StoryScene.busy)
 	s = 0.0
 	speed = 0.0
 	clock = 0.0
@@ -733,6 +734,8 @@ func _release(place: bool, at_end: bool = false) -> void:
 	if state == IDLE:
 		return
 	state = IDLE
+	if is_in_group(StoryScene.FILMS):
+		remove_from_group(StoryScene.FILMS)
 	_skip = false
 	_show_hint(false)
 	_sound(false)
