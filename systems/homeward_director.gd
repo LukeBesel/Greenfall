@@ -109,7 +109,8 @@ func _restore_arrival() -> void:
 		_schedule_arrival(k)
 	elif ARRIVAL_DUE.has(_pid()) and Homeward.beat_done(ARRIVAL_DUE[_pid()]):
 		_arrival_beat.call_deferred(Homeward.current_planet())
-	elif Homeward.current_planet() > 0 and not Homeward.beat_done("%s_arrive" % _pid()):
+	elif Homeward.current_planet() > 0 and (not Homeward.beat_done("%s_arrive" % _pid()) \
+			or SignalTower.tier() > 0 and not Homeward.beat_done("%s_arc_arrive" % _pid())):
 		get_tree().create_timer(8.0, false).timeout.connect(func() -> void: _arrival_beat(Homeward.current_planet()))
 
 
@@ -624,10 +625,12 @@ func _arrival_beat(k: int) -> void:
 	var akey := "%s_arc_arrive" % pid
 	if not arc.is_empty() and not Homeward.beat_done(akey) and _welcoming.is_empty():
 		# Only a first touchdown, never a retry of a queued radio line.
-		if not ARRIVAL_DUE.has(pid) or not Homeward.beat_done(ARRIVAL_DUE[pid]):
+		if not (Homeward.beat_done("%s_arrive" % pid) if k > 0 else Homeward.beat_done(ARRIVAL_DUE[pid])):
 			PatchModel.sing_at(world)
 		var wr := world.get("wren") as Wren
-		if ARRIVAL_DUE.has(pid) and wr and wr.awake() and Settings.subtitles_enabled and is_instance_valid(Subtitles.current):
+		if k > 0 and wr and not wr.awake():
+			pass  # silent on a new planet until its signal tower stands: signal_up says them then
+		elif ARRIVAL_DUE.has(pid) and wr and wr.awake() and Settings.subtitles_enabled and is_instance_valid(Subtitles.current):
 			_welcoming = pid
 			Homeward.mark_beat(ARRIVAL_DUE[pid])
 			for n: int in arc.size():
@@ -643,6 +646,13 @@ func _arrival_beat(k: int) -> void:
 		if arc.is_empty():
 			EventBus.toast.emit(tr("%s: %s") % [Homeward.planet_name(k), tr(str(d.get("twist", "")))], "story")
 		_doc_beat(arrival, "" if not arc.is_empty() else "home_arrive")
+
+
+## This planet's signal tower stands: WREN's welcome, if she still owes it (Wren.on_signal_raised).
+func signal_up() -> void:
+	var k := Homeward.current_planet()
+	if k > 0 and Homeward.beat_done("%s_arrive" % _pid(k)):
+		_arrival_beat(k)
 
 
 ## An arrival title can pause the radio for several seconds. Credit the

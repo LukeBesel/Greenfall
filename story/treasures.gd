@@ -136,7 +136,8 @@ static func cds(pid: String) -> Array[Dictionary]:
 		if s.has("secret") or str(s.get("unlock", "cd")) != "cd" or Tunes.found_on(sid) != pid or sid == first or sid == bonus or not Tunes.has_file(sid):
 			continue
 		out.append({"id": "cd:" + sid, "cd": sid, "kind": "cd", "reveal": "clean", "site": int(sites[i]),
-			"name": Tunes.title(sid)})
+			"name": Tunes.title(sid),
+			"max_m": float(planet_cfg(pid).get("cd_max_m", 0.0))})  # how far from the pad it may lie (0: anywhere at the base)
 		i += 1
 		if i >= sites.size():
 			break  # one CD per base at most: the rest stay rubble finds
