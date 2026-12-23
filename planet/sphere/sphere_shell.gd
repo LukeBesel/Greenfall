@@ -338,6 +338,7 @@ func make_material(ground: ShaderMaterial) -> ShaderMaterial:
 	m.set_shader_parameter("shell_b", tex_b)
 	m.set_shader_parameter("shell_c", tex_c)  # [water]
 	m.set_shader_parameter("shell_w", TEX_W)
+	SphereStreamer.far_look(m, PlanetCfg.current_or("verdance"))  # [planet-world]
 	if ground:
 		m.set_shader_parameter("tex_noise", ground.get_shader_parameter("tex_rubble"))
 	return m

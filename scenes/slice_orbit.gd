@@ -117,6 +117,7 @@ func build(p_world: Node3D) -> void:
 	globe.bellford_v = BellfordRiver.VERSION if od.is_empty() else int(od.get("bellford", 0))  # [bellford] a save keeps its river (or none)
 	if DevHooks.has("no-river"):  # dev: the start city without the Wend (before/after frames)
 		globe.bellford_v = 0
+	globe.mix = PlanetCfg.block(pid, "mix") if od.is_empty() else (od.get("mix", {}) as Dictionary)  # [planet-world] a save keeps its seas
 	globe.refill_old_pads = not od.is_empty() and int(od.get("pads", 1)) < OrbitPlanet.PADS_V  # [v10base] an older save: junk back round the far pads
 	await globe.build(seed_v, spec, int(DevHooks.get_f("orbit-hubs", -1.0)), od.get("planet", {}), od.get("cells", {}), OrbitSave.site_cells(od), hook)
 	BuildBudget.span(0.13, 0.15)
@@ -1508,6 +1509,7 @@ func persist_save() -> void:
 		"cells": g.cells.to_dict(),
 		"pads": OrbitPlanet.PADS_V,  # [v10base]
 		"shore": g.shore_v,
+		"mix": g.mix,
 		"bellford": g.bellford_v,  # [bellford] the Wend and the bridge (BellfordRiver)  # [journey] JourneyGround: the start town's dry ground, the second base on the shore
 		"field": g.field.to_dict(),  # found parts, unlocked cells
 		"sites": OrbitSave.sites_to_array(g.sites),
