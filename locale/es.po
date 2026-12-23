@@ -755,7 +755,7 @@ msgstr "Repara el puente del Wend"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Pulsa {interact} en el extremo oeste del puente."
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4172
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4173
 msgid "Find Parts in trash on the west bank."
 msgstr "Busca piezas en la basura de la orilla oeste."
 
@@ -787,7 +787,7 @@ msgstr "Hay piezas del cohete en ambas orillas. Empieza en este lado del Wend."
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "Cruza el puente, Lumi. Tu equipo puede traer las pacas de vuelta."
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2565 systems/glim/glim_guide.gd:517
+#: planet/bellford/bellford.gd:360 story/objectives.gd:2566 systems/glim/glim_guide.gd:517
 msgid "Let your crew handle heavy junk or buy Lift Strength II at the workbench."
 msgstr "Deja la basura pesada al equipo o compra Fuerza de elevación II en el banco de trabajo."
 
@@ -821,7 +821,7 @@ msgstr "Banco de trabajo"
 msgid "Locker"
 msgstr "Taquilla"
 
-#: planet/sites/far_yard.gd:129 story/launch_jobs.gd:157 story/objectives.gd:1771
+#: planet/sites/far_yard.gd:129 story/launch_jobs.gd:157 story/objectives.gd:1772
 #: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "Bahía de robots"
@@ -915,7 +915,7 @@ msgstr "Nuevo: %s"
 msgid "New Lumi design: %s"
 msgstr "Nuevo diseño de Lumi: %s"
 
-#: planet/sites/hub_purpose.gd:285 story/objectives.gd:1778 ui/bench_tiers.gd:98
+#: planet/sites/hub_purpose.gd:285 story/objectives.gd:1779 ui/bench_tiers.gd:98
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "Limpia primero %d hexágono."
@@ -1064,7 +1064,7 @@ msgstr "CASA"
 msgid "NEXT STOP"
 msgstr "PRÓXIMA PARADA"
 
-#: planet/sites/orbit_sites.gd:414 story/objectives.gd:1687
+#: planet/sites/orbit_sites.gd:414 story/objectives.gd:1688
 msgid "Upgrade the rocket first"
 msgstr "Primero mejora el cohete"
 
@@ -2129,7 +2129,7 @@ msgstr "Ya has pedido un Buscapiezas."
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "Tardará 1 min. Puedes seguir limpiando."
 
-#: robots/sphere/sphere_fleet.gd:151 story/objectives.gd:1663
+#: robots/sphere/sphere_fleet.gd:151 story/objectives.gd:1664
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "¡%s listo! Vuelve a la bahía de robots para sacarlo."
 
@@ -2588,7 +2588,7 @@ msgstr "Pulsa  {tool_plant}  para la semilla. Luego mantén  {scoop}  sobre un b
 msgid "Clean Verdance to %d%%"
 msgstr "Limpia el %d%% de Verdance"
 
-#: story/goals.gd:113 story/objectives.gd:1415
+#: story/goals.gd:113 story/objectives.gd:1416
 msgid "Clean %d%% of base areas"
 msgstr "Limpia el %d%% de las zonas de bases"
 
@@ -2758,7 +2758,7 @@ msgstr "Esa basura tiene piezas para una torre de señal. Te guiaré a [glitch]c
 msgid "Fly to %s"
 msgstr "Vuela a %s"
 
-#: story/objectives.gd:414 story/objectives.gd:722 story/objectives.gd:1625
+#: story/objectives.gd:414 story/objectives.gd:722 story/objectives.gd:1626
 #: ui/bench_lists.gd:15 ui/globe_view.gd:310 ui/locker_editors.gd:321
 #: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
@@ -2769,7 +2769,7 @@ msgstr "Cohete"
 msgid "Other planets"
 msgstr "Otros planetas"
 
-#: story/objectives.gd:535 story/objectives.gd:801 story/objectives.gd:1720
+#: story/objectives.gd:535 story/objectives.gd:801 story/objectives.gd:1721
 #: ui/ark_bridge.gd:167 ui/ark_bridge.gd:276
 msgid "Back to %s"
 msgstr "Volver a %s"
@@ -2803,7 +2803,7 @@ msgstr "Limpia el %d%% de %s (ahora %d%%)"
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "Restaura %s al %d%% (%d%%)"
 
-#: story/objectives.gd:688 story/objectives.gd:1761
+#: story/objectives.gd:688 story/objectives.gd:1762
 msgid "Wake %s"
 msgstr "Despierta la base %s"
 
@@ -2819,7 +2819,7 @@ msgstr "Construye la bahía de robots en el lugar marcado."
 msgid "Find Parts in junk to build the Bot Bay."
 msgstr "Busca piezas en la basura para construir la bahía de robots."
 
-#: story/objectives.gd:713 story/objectives.gd:995 story/objectives.gd:1737
+#: story/objectives.gd:713 story/objectives.gd:995 story/objectives.gd:1738
 #: systems/glim/glim_guide.gd:216
 msgid "Sell bales at the scale for %s."
 msgstr "Vende pacas en la báscula para ganar %s."
@@ -2841,7 +2841,7 @@ msgstr "Investigación en curso. Ayuda a limpiar el siguiente hexágono."
 msgid "Reward: %s"
 msgstr "Recompensa: %s"
 
-#: story/objectives.gd:801 story/objectives.gd:4023
+#: story/objectives.gd:801 story/objectives.gd:4024
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "El cohete espera en la plataforma. Casa es lo primero de su lista."
 
@@ -2875,7 +2875,7 @@ msgid "need %s"
 msgstr "faltan %s"
 
 #: story/objectives.gd:994 story/objectives.gd:1055 story/objectives.gd:1092
-#: story/objectives.gd:1739 story/objectives.gd:3878 story/survey_route.gd:203
+#: story/objectives.gd:1740 story/objectives.gd:3879 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:217 ui/objective_card.gd:531
 msgid "Sell bales at the scale for cubes."
 msgstr "Vende pacas en la báscula para ganar cubos."
@@ -2885,7 +2885,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "Tu equipo ya puede limpiar y vender pacas sin ti."
 
 #: story/objectives.gd:1016 story/objectives.gd:1145 story/objectives.gd:1214
-#: story/objectives.gd:4169 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4170 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "Un Haul Bug de la Bahía de robots también puede vender tus pacas."
 
@@ -2899,7 +2899,7 @@ msgstr "Limpia nuevos hexágonos para conseguir piezas y vende pacas para ganar 
 
 #: story/objectives.gd:1031 story/objectives.gd:1034 story/objectives.gd:1039
 #: story/objectives.gd:1057 story/objectives.gd:1096 story/objectives.gd:1182
-#: story/objectives.gd:3784 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
+#: story/objectives.gd:3785 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
 #: ui/objective_card.gd:438
 msgid "Clean new hexes for Parts."
 msgstr "Limpia nuevos hexágonos para conseguir piezas."
@@ -2917,7 +2917,7 @@ msgstr "Ya puedes construir un segundo Scoopie en la Bahía de robots."
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1094 story/objectives.gd:3782 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1094 story/objectives.gd:3783 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr "Recoge metal para conseguir piezas."
 
@@ -2925,7 +2925,7 @@ msgstr "Recoge metal para conseguir piezas."
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "Recoge metal para conseguir piezas y vende pacas para ganar cubos."
 
-#: story/objectives.gd:1126 story/objectives.gd:4160
+#: story/objectives.gd:1126 story/objectives.gd:4161
 msgid "Keep cleaning."
 msgstr "Sigue limpiando."
 
@@ -2933,7 +2933,7 @@ msgstr "Sigue limpiando."
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "Ya tienes para el motor. Ayuda al equipo a limpiar el siguiente hexágono."
 
-#: story/objectives.gd:1149 story/objectives.gd:4170
+#: story/objectives.gd:1149 story/objectives.gd:4171
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "Construye un Scoopie en la Bahía de robots de %s."
 
@@ -2965,166 +2965,166 @@ msgstr "Yo vigilo al equipo. Puedes mejorar «%s» en el banco de trabajo."
 msgid "Keep the drive fund. Earn a little more for Mk II."
 msgstr "Reserva el dinero del motor. Gana un poco más para el Mk II."
 
-#: story/objectives.gd:1541 ui/research_node_card.gd:178 ui/research_panel.gd:202
+#: story/objectives.gd:1542 ui/research_node_card.gd:178 ui/research_panel.gd:202
 msgid "%s left"
 msgstr "Quedan %s"
 
-#: story/objectives.gd:1660 ui/bench_bots.gd:359
+#: story/objectives.gd:1661 ui/bench_bots.gd:359
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "Sigue limpiando. Vuelve cuando tu robot esté listo."
 
-#: story/objectives.gd:1662 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:364
+#: story/objectives.gd:1663 systems/camp/bot_bay.gd:263 ui/bench_bots.gd:364
 msgid "Release %s"
 msgstr "Activar %s"
 
-#: story/objectives.gd:1719 story/survey_route.gd:220 story/survey_route.gd:227
+#: story/objectives.gd:1720 story/survey_route.gd:220 story/survey_route.gd:227
 #: systems/glim/glim_guide.gd:719 ui/system_map.gd:919
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "Próxima parada, %s. Elige el destino en el cohete."
 
-#: story/objectives.gd:1731 story/objectives.gd:1756
+#: story/objectives.gd:1732 story/objectives.gd:1757
 msgid "Save up for %s."
 msgstr "Ahorra para %s."
 
-#: story/objectives.gd:1746
+#: story/objectives.gd:1747
 msgid "Clear the outpost hex."
 msgstr "Limpia el hexágono del puesto avanzado."
 
-#: story/objectives.gd:1748 data/achievements.json:achievements[outpost_1].desc
+#: story/objectives.gd:1749 data/achievements.json:achievements[outpost_1].desc
 msgid "Repair a ruined outpost."
 msgstr "Repara un puesto avanzado en ruinas."
 
-#: story/objectives.gd:1749
+#: story/objectives.gd:1750
 msgid "Save up to repair the outpost."
 msgstr "Ahorra para reparar el puesto avanzado."
 
-#: story/objectives.gd:1751
+#: story/objectives.gd:1752
 msgid "Repair outpost"
 msgstr "Repara el puesto"
 
-#: story/objectives.gd:1758 ui/objective_card.gd:537 ui/telescope_panel.gd:46
+#: story/objectives.gd:1759 ui/objective_card.gd:537 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "Construir: %s"
 
-#: story/objectives.gd:1769
+#: story/objectives.gd:1770
 msgid "Save up for a local robot."
 msgstr "Ahorra para construir un robot aquí."
 
-#: story/objectives.gd:1776
+#: story/objectives.gd:1777
 msgid "Clean %d hexes near %s."
 msgstr "Limpia %d hexágonos cerca de %s."
 
-#: story/objectives.gd:2037
+#: story/objectives.gd:2038
 msgid "Goal complete  ·  %s"
 msgstr "Objetivo cumplido  ·  %s"
 
-#: story/objectives.gd:2566 story/objectives.gd:3952 story/objectives.gd:3989
+#: story/objectives.gd:2567 story/objectives.gd:3953 story/objectives.gd:3990
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Pesa demasiado. Compra Fuerza de elevación en el banco de trabajo."
 
-#: story/objectives.gd:3219
+#: story/objectives.gd:3220
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "La bomba de viento tiene una bobina de elevación de repuesto. Tu equipo puede seguir aquí."
 
-#: story/objectives.gd:3369
+#: story/objectives.gd:3370
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Empacadora instalada. Llena tu cofre y pulsa [%s] para hacer una paca."
 
-#: story/objectives.gd:3406 story/objectives.gd:3916 tools/walk_opening.gd:1360
+#: story/objectives.gd:3407 story/objectives.gd:3917 tools/walk_opening.gd:1360
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Tu cofre está lleno. Pulsa [%s] para hacer una paca."
 
-#: story/objectives.gd:3779
+#: story/objectives.gd:3780
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "Recoge metal para conseguir piezas mientras tu equipo vende pacas."
 
-#: story/objectives.gd:3884
+#: story/objectives.gd:3885
 msgid "Stack another bale or sell at the scale."
 msgstr "Apila otra paca o vende en la báscula."
 
-#: story/objectives.gd:3885 ui/settings_panel.gd:974
+#: story/objectives.gd:3886 ui/settings_panel.gd:974
 msgid "Carry your bale to the scale by the bin."
 msgstr "Lleva tu paca a la báscula, junto al contenedor."
 
-#: story/objectives.gd:3891
+#: story/objectives.gd:3892
 msgid "Walk onto the outpost scale to sell."
 msgstr "Sube a la báscula del puesto para vender."
 
-#: story/objectives.gd:3893 tools/walk_travel.gd:445
+#: story/objectives.gd:3894 tools/walk_travel.gd:445
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "Lleva tu paca a la báscula, junto al contenedor de esta base."
 
-#: story/objectives.gd:3895
+#: story/objectives.gd:3896
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Lleva tu paca a casa: la báscula está bajo el humo alto."
 
-#: story/objectives.gd:3917
+#: story/objectives.gd:3918
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Tu cofre está lleno. Llévalo al contenedor."
 
-#: story/objectives.gd:3963
+#: story/objectives.gd:3964
 msgid "Your chest is full. %s has a bin too."
 msgstr "Tu cofre está lleno. %s también tiene un contenedor."
 
-#: story/objectives.gd:3967
+#: story/objectives.gd:3968
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Lleva tu paca hasta %s. Allí hay una báscula."
 
-#: story/objectives.gd:3971
+#: story/objectives.gd:3972
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "Cofre lleno. Sigue el marcador ámbar hasta el contenedor de esta base."
 
-#: story/objectives.gd:3971
+#: story/objectives.gd:3972
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Tu cofre está lleno. Vuelve a casa: el contenedor está bajo el humo alto."
 
-#: story/objectives.gd:4014 ui/list_detail.gd:1053 ui/objective_card.gd:529
+#: story/objectives.gd:4015 ui/list_detail.gd:1053 ui/objective_card.gd:529
 #: ui/objective_card.gd:908
 msgid "Scoop electronics and metal to find Parts."
 msgstr "Recoge aparatos electrónicos y metal para encontrar piezas."
 
-#: story/objectives.gd:4024
+#: story/objectives.gd:4025
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "Sigue el marcador ámbar de vuelta a casa, junto a la columna de humo."
 
-#: story/objectives.gd:4032
+#: story/objectives.gd:4033
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Aquí no hay nada que recoger. Camina hasta donde haya más basura."
 
-#: story/objectives.gd:4116
+#: story/objectives.gd:4117
 msgid "Fly to Garden Row"
 msgstr "Vuela a la Calle de los Jardines"
 
-#: story/objectives.gd:4117
+#: story/objectives.gd:4118
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "Vuela a la Calle de los Jardines. La bomba de viento tiene una bobina de elevación de repuesto."
 
-#: story/objectives.gd:4127
+#: story/objectives.gd:4128
 msgid "Clean here or fly to %s to wake another base."
 msgstr "Limpia aquí o vuela a %s para despertar otra base."
 
-#: story/objectives.gd:4238 story/objectives.gd:4310 story/waypoint_badge.gd:121
+#: story/objectives.gd:4239 story/objectives.gd:4311 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 
-#: story/objectives.gd:4260
+#: story/objectives.gd:4261
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "El dorado te guía a %s. Las pistas verde menta (equipo) y rosas (CD) son opcionales."
 
-#: story/objectives.gd:4299
+#: story/objectives.gd:4300
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "Ya vas por la mitad, Lumi. Tu equipo vendió una carga en casa."
 
-#: story/objectives.gd:4303
+#: story/objectives.gd:4304
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Ya vas por la mitad, Lumi. Todavía te oigo."
 
-#: story/objectives.gd:4309 ui/rocket_picker.gd:179
+#: story/objectives.gd:4310 ui/rocket_picker.gd:179
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/planet_steps.gd:64
+#: story/planet_steps.gd:79
 msgid "Wake base %d of %d"
 msgstr "Despierta la base %d de %d"
 
@@ -21910,7 +21910,7 @@ msgstr "La torre está en la pestaña Construir del banco de trabajo."
 
 #: data/planets/tidewell/route.json:objectives[tower].lines
 msgid "Raise a tower by the salt pans, Lumi. Then I can stay with you."
-msgstr ""
+msgstr "Levanta una torre junto a las salinas, Lumi. Así podré quedarme contigo."
 
 #: data/planets/tidewell/route.json:objectives[tw_salt].text
 msgid "Sell three bales for Salt"
@@ -21962,23 +21962,23 @@ msgstr "Si amplías la base, las salinas podrán dar energía a más robots."
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake].text
 msgid "Find a keepsake on Tidewell"
-msgstr ""
+msgstr "Encuentra un recuerdo en Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake].short
 msgid "Find a keepsake"
-msgstr ""
+msgstr "Encuentra un recuerdo"
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake].desc
 msgid "Someone left their things behind here. The first is under the trash near Saltpan Landing."
-msgstr ""
+msgstr "Alguien dejó aquí sus cosas. La primera está bajo la basura, cerca de Aterrizaje de las Salinas."
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake].hint
 msgid "Clear the hexes round your base. Keepsakes lie under the trash."
-msgstr ""
+msgstr "Limpia los hexágonos alrededor de tu base. Los recuerdos están bajo la basura."
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake].lines
 msgid "Someone kept that radio going, Lumi. I'd like to know who they were."
-msgstr ""
+msgstr "Alguien mantuvo esa radio encendida, Lumi. Me gustaría saber quién fue."
 
 #: data/planets/tidewell/route.json:objectives[tw_tower2].short
 msgid "Boost the tower"
@@ -22022,19 +22022,19 @@ msgstr "Alguien se quedó para que esta radio siguiera encendida. Vamos a limpia
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].text
 msgid "Find a CD on Tidewell"
-msgstr ""
+msgstr "Encuentra un CD en Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].desc
 msgid "Islanders kept music at every quay. Look round the bases you have visited."
-msgstr ""
+msgstr "Los isleños tenían música en cada muelle. Busca en las bases que ya has visitado."
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].hint
 msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
-msgstr ""
+msgstr "Hay CD escondidos en el Muelle Norte, la Plataforma de Corran y la Barcaza de Mineral."
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].lines
 msgid "It was a long shift out on the rigs. They must have had something to listen to."
-msgstr ""
+msgstr "Los turnos en las plataformas eran largos. Algo tenían que escuchar."
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger2].text
 msgid "Run two Dredgers"
@@ -22058,7 +22058,7 @@ msgstr "Despierta la Colina de Pim"
 
 #: data/planets/tidewell/route.json:objectives[tw_pims_hill].desc
 msgid "Fly to Pim's Hill and wake the Hill Pump. You can see the whole harbour from the top."
-msgstr ""
+msgstr "Vuela a la Colina de Pim y despierta la Bomba de la colina. Desde arriba se ve todo el puerto."
 
 #: data/planets/tidewell/route.json:objectives[tw_pims_hill].lines
 msgid "A letter in a bottle came from that hill. The writer was nine. Let's see what Pim could see."
@@ -22066,23 +22066,23 @@ msgstr "De esa colina llegó una carta en una botella. Pim tenía nueve años. V
 
 #: data/planets/tidewell/route.json:objectives[tw_hex100].text
 msgid "Clean 100 hexes on Tidewell"
-msgstr ""
+msgstr "Limpia 100 hexágonos en Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_hex100].desc
 msgid "Work outward from any base. The Dredgers take the water, the crew takes the shore."
-msgstr ""
+msgstr "Avanza hacia fuera desde cualquier base. Los Dredger se encargan del agua y el equipo, de la orilla."
 
 #: data/planets/tidewell/route.json:objectives[tw_hex100].lines
 msgid "The barge's log says the tide used to bring driftwood. Now it brings drums. Let's change what it carries."
-msgstr ""
+msgstr "El diario de la barcaza dice que la marea traía madera a la deriva. Ahora trae bidones. Vamos a cambiar eso."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
 msgid "Clean 5% of Tidewell"
-msgstr ""
+msgstr "Limpia el 5% de Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].short
 msgid "Tidewell to 5%"
-msgstr ""
+msgstr "Tidewell al 5%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
@@ -22090,7 +22090,7 @@ msgstr "Despeja el hexágono marcado. Los robots de todas las bases también ayu
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].lines
 msgid "One twentieth of the islands. You can see the shallows going green from the barge."
-msgstr ""
+msgstr "Una vigésima parte de las islas. Desde la barcaza se ve cómo los bajíos se vuelven verdes."
 
 #: data/planets/tidewell/route.json:objectives[tw_ferry_dock].text
 msgid "Wake the Old Ferry Dock"
@@ -22126,11 +22126,11 @@ msgstr "Tres Dredger pueden trabajar en el canal profundo entre las islas."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
 msgid "Clean 9% of Tidewell"
-msgstr ""
+msgstr "Limpia el 9% de Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].short
 msgid "Tidewell to 9%"
-msgstr ""
+msgstr "Tidewell al 9%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].desc
 msgid "Follow the marker to more trash. Each clean hex helps the reef."
@@ -22154,31 +22154,31 @@ msgstr "El plan de dragado llamaba estéril a los bosques de algas. Yo los llamo
 
 #: data/planets/tidewell/route.json:objectives[tw_base4].text
 msgid "Rebuild Saltpan Landing to level 4"
-msgstr ""
+msgstr "Sube Aterrizaje de las Salinas al nivel 4"
 
 #: data/planets/tidewell/route.json:objectives[tw_base4].desc
 msgid "Workbench, Upgrades tab. Level 4 opens more to build at the pans."
-msgstr ""
+msgstr "Banco de trabajo, pestaña Mejoras. El nivel 4 permite construir más cosas en las salinas."
 
 #: data/planets/tidewell/route.json:objectives[tw_base4].lines
 msgid "The salt works ran three shifts once. Build it up and it can run ours."
-msgstr ""
+msgstr "Las salinas llegaron a tener tres turnos. Si las ampliamos, servirán para nuestro equipo."
 
 #: data/planets/tidewell/route.json:objectives[tw_crew15].text
 msgid "Grow the crew to fifteen robots"
-msgstr ""
+msgstr "Amplía el equipo a quince robots"
 
 #: data/planets/tidewell/route.json:objectives[tw_crew15].short
 msgid "Fifteen robots"
-msgstr ""
+msgstr "Quince robots"
 
 #: data/planets/tidewell/route.json:objectives[tw_crew15].desc
 msgid "Build robots at any Bot Bay. Each base keeps its own crew working when you fly on."
-msgstr ""
+msgstr "Construye robots en cualquier Bahía de robots. El equipo de cada base sigue trabajando cuando te vas."
 
 #: data/planets/tidewell/route.json:objectives[tw_crew15].lines
 msgid "Fifteen robots and one of you. The harbour had four hundred people and still lost the sea. We are doing better than they did."
-msgstr ""
+msgstr "Quince robots y tú. En el puerto había cuatrocientas personas y aun así perdieron el mar. Nosotros lo estamos haciendo mejor."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
 msgid "Clean 12% of Tidewell"
