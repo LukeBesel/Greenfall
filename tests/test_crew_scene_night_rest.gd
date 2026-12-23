@@ -41,6 +41,7 @@ func before_each() -> void:
 	_crew = SphereCrew.new()
 	add_child_autofree(_crew)
 	_crew.setup(_grid, SphereCells.new(_grid.cell_count()), null, sf, SphereSwarm.new(sf))
+	_crew.cells.junk.fill(0.0)
 	_crew.world = world
 	_crew.focus = _lumi
 	_crew.hub_cell = 100
@@ -128,6 +129,12 @@ func test_only_at_night_and_only_free_robots() -> void:
 		assert_eq(s.who.size(), 2)
 		assert_false(_stage.in_scene(_crew.units[0]))
 		assert_false(s.takes_place())
+
+
+func test_nobody_rests_where_a_cleaner_has_work() -> void:
+	_robots(4)
+	_crew.cells.junk.fill(1.0)
+	assert_null(_cast())
 
 
 func test_they_come_together_and_fall_asleep_one_after_another() -> void:

@@ -21,7 +21,7 @@ const LANE_M: float = 5.0           # nobody drives past this close to the spot 
 const COME_M: float = 4.5           # Lumi this close is looked up at (BotLife.WAKE_M)
 const GONE_M: float = 6.5
 const HEAD_M: float = 0.6
-const LONG_FORK_M: float = 0.75     # a Haul Bug's fork reaches this much further ahead
+const LONG_FORK_M: float = 0.4     # a Haul Bug's fork reaches this much further ahead
 
 enum { DRIVE, TURN, TALK, SLEEP, STIR, LOOK_UP, WAKE, STRETCH, LEAVE }
 
@@ -82,7 +82,7 @@ func cast(near: Array[Dictionary], _lumi: Vector3) -> Array[Dictionary]:
 		if d < GATHER_M:
 			mates.append([d, u])
 	mates.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
-	mates.resize(mini(mates.size(), randi_range(2, 5)))
+	mates.resize(mini(mates.size(), [2, 3, 3, 4, 4, 5].pick_random() as int))
 	if mates.size() < 2:
 		return []
 	var group: Array[Dictionary] = []
@@ -160,7 +160,8 @@ func _clear(walls: Array, others: Array[SphereBot]) -> bool:
 	var crew: SphereCrew = stage.crew
 	var mid: Vector3 = crew.surface.up_at(_hearth)
 	var cell: int = crew.surface.cell_at(_hearth, maxi(crew.hub_cell, 0))
-	if cell >= 0 and (crew.cells.state[cell] == 5 or crew.blocked.has(cell)):
+	# Not on a lake, and not on dirty ground: a cleaner may have to sweep there.
+	if cell >= 0 and (crew.cells.state[cell] == 5 or crew.blocked.has(cell) or crew.cells.is_dirty(cell)):
 		return false
 	for d: Vector3 in crew.depot_points.values():
 		if d.distance_to(mid) * crew.surface.radius < DEPOT_M:
