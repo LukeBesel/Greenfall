@@ -847,163 +847,163 @@ msgstr "Zone propre ! Marque un autre endroit dans la commande des robots ou la
 
 #: planet/planets/anvil/cast_crane.gd:359 planet/planets/anvil/cast_furnace.gd:141 planet/planets/anvil/cast_ladle.gd:310
 msgid "Step off"
-msgstr ""
+msgstr "Descendre"
 
 #: planet/planets/anvil/cast_crane.gd:561
 msgid "~ We have enough of that one. It goes back."
-msgstr ""
+msgstr "~ On en a assez de celui-là. Il retourne à sa place."
 
 #: planet/planets/anvil/cast_crane.gd:561
 msgid "~ Not for this ring. It goes back to its place."
-msgstr ""
+msgstr "~ Pas pour cet anneau. Il retourne à sa place."
 
 #: planet/planets/anvil/cast_crane.gd:862
 msgid "Hold: wind it on"
-msgstr ""
+msgstr "Maintenir : visser"
 
 #: planet/planets/anvil/cast_crane.gd:863
 msgid "Drive the crane"
-msgstr ""
+msgstr "Conduire la grue"
 
 #: planet/planets/anvil/cast_crane.gd:863
 msgid "Hold: lower"
-msgstr ""
+msgstr "Maintenir : descendre"
 
 #: planet/planets/anvil/cast_crane.gd:863
 msgid "Hold: set down"
-msgstr ""
+msgstr "Maintenir : poser"
 
 #: planet/planets/anvil/cast_crane.gd:872
 msgid "~ The derrick by the mast takes it from here"
-msgstr ""
+msgstr "~ Le derrick du mât prend le relais"
 
 #: planet/planets/anvil/cast_crane.gd:874
 msgid "E   Hold to wind the ring onto the mast"
-msgstr ""
+msgstr "E   Maintiens pour visser l'anneau sur le mât"
 
 #: planet/planets/anvil/cast_crane.gd:874
 msgid "E   Hold to wind the lamp onto the mast"
-msgstr ""
+msgstr "E   Maintiens pour visser la lampe sur le mât"
 
 #: planet/planets/anvil/cast_crane.gd:880
 msgid "E   Hold to set it down"
-msgstr ""
+msgstr "E   Maintiens pour le poser"
 
 #: planet/planets/anvil/cast_crane.gd:882
 msgid "~ Bring it over the furnace"
-msgstr ""
+msgstr "~ Amène-le au-dessus du four"
 
 #: planet/planets/anvil/cast_crane.gd:883
 msgid "~ Bring it to the mast"
-msgstr ""
+msgstr "~ Amène-le au mât"
 
 #: planet/planets/anvil/cast_crane.gd:883
 msgid "~ Bring it to its place"
-msgstr ""
+msgstr "~ Amène-le à sa place"
 
 #: planet/planets/anvil/cast_crane.gd:885
 msgid "E   Hold to lower the hook"
-msgstr ""
+msgstr "E   Maintiens pour descendre le crochet"
 
 #: planet/planets/anvil/cast_crane.gd:885
 msgid "~ Drive the hook over the casting"
-msgstr ""
+msgstr "~ Amène le crochet au-dessus de la pièce"
 
 #: planet/planets/anvil/cast_crane.gd:887
 msgid "E   Hold to lower the magnet"
-msgstr ""
+msgstr "E   Maintiens pour descendre l'aimant"
 
 #: planet/planets/anvil/cast_crane.gd:888
 msgid "~ Drive the magnet over a crate"
-msgstr ""
+msgstr "~ Amène l'aimant au-dessus d'une caisse"
 
 #: planet/planets/anvil/cast_furnace.gd:222
 msgid "More air"
-msgstr ""
+msgstr "Plus d'air"
 
 #: planet/planets/anvil/cast_furnace.gd:222
 msgid "Less air"
-msgstr ""
+msgstr "Moins d'air"
 
 #: planet/planets/anvil/cast_furnace.gd:229
 msgid "~ Just right. Melted: %d of 100"
-msgstr ""
+msgstr "~ Parfait. Fondu : %d sur 100"
 
 #: planet/planets/anvil/cast_furnace.gd:232
 msgid "~ Good. The needle is on its way"
-msgstr ""
+msgstr "~ Bien. L'aiguille arrive"
 
 #: planet/planets/anvil/cast_furnace.gd:233
 msgid "~ Too cold. Give it more air"
-msgstr ""
+msgstr "~ Trop froid. Donne plus d'air"
 
 #: planet/planets/anvil/cast_furnace.gd:233
 msgid "~ Too hot. Give it less air"
-msgstr ""
+msgstr "~ Trop chaud. Donne moins d'air"
 
 #: planet/planets/anvil/cast_ladle.gd:618
 msgid "Choose a vent"
-msgstr ""
+msgstr "Choisir un évent"
 
 #: planet/planets/anvil/cast_ladle.gd:618
 msgid "Hold: let the air in"
-msgstr ""
+msgstr "Maintenir : faire entrer l'air"
 
 #: planet/planets/anvil/cast_ladle.gd:620
 msgid "Turn the mould"
-msgstr ""
+msgstr "Tourner le moule"
 
 #: planet/planets/anvil/cast_ladle.gd:620 planet/planets/anvil/cast_ladle.gd:621
 msgid "Hold: pour"
-msgstr ""
+msgstr "Maintenir : verser"
 
 #: planet/planets/anvil/cast_ladle.gd:621
 msgid "Roll the ladle"
-msgstr ""
+msgstr "Déplacer la poche"
 
 #: planet/planets/anvil/cast_ladle.gd:629
 msgid "~ This side is cool enough for now. Go to the brightest"
-msgstr ""
+msgstr "~ Ce côté est assez froid pour l'instant. Va au plus brillant"
 
 #: planet/planets/anvil/cast_ladle.gd:630
 msgid "~ Good. It is losing its glow"
-msgstr ""
+msgstr "~ Bien. Il perd son éclat"
 
 #: planet/planets/anvil/cast_ladle.gd:630
 msgid "E   Hold to let the air in"
-msgstr ""
+msgstr "E   Maintiens pour faire entrer l'air"
 
 #: planet/planets/anvil/cast_ladle.gd:632
 msgid "~ The furnace fills the ladle"
-msgstr ""
+msgstr "~ Le four remplit la poche"
 
 #: planet/planets/anvil/cast_ladle.gd:635
 msgid "~ Roll the ladle to the cup"
-msgstr ""
+msgstr "~ Amène la poche jusqu'au godet"
 
 #: planet/planets/anvil/cast_ladle.gd:637
 msgid "~ This half is ahead. Let it settle and roll to the other cup"
-msgstr ""
+msgstr "~ Cette moitié est en avance. Laisse-la reposer et va à l'autre godet"
 
 #: planet/planets/anvil/cast_ladle.gd:639
 msgid "~ Too much, it spits. Let it sink back a little"
-msgstr ""
+msgstr "~ Trop, ça crache. Laisse redescendre un peu"
 
 #: planet/planets/anvil/cast_ladle.gd:642
 msgid "~ This side is full. Turn the mould"
-msgstr ""
+msgstr "~ Ce côté est plein. Tourne le moule"
 
 #: planet/planets/anvil/cast_ladle.gd:643
 msgid "~ A good stream. Filled: %d of 100"
-msgstr ""
+msgstr "~ Beau jet. Rempli : %d sur 100"
 
 #: planet/planets/anvil/cast_ladle.gd:644
 msgid "~ A little more"
-msgstr ""
+msgstr "~ Encore un peu"
 
 #: planet/planets/anvil/cast_ladle.gd:644
 msgid "~ Hold it tipped until it runs"
-msgstr ""
+msgstr "~ Garde-la penchée jusqu'à ce que ça coule"
 
 #: planet/planets/anvil/finish_scene.gd:53
 msgid "The last furnace is out. The sky over Anvil clears."
@@ -1011,27 +1011,27 @@ msgstr "Le dernier fourneau est éteint. Le ciel d'Anvil s'éclaircit."
 
 #: planet/planets/anvil/light_words.gd:7
 msgid "%s   pull the cover off"
-msgstr ""
+msgstr "%s   retirer la bâche"
 
 #: planet/planets/anvil/light_words.gd:8
 msgid "%s   climb up to the crane"
-msgstr ""
+msgstr "%s   monter à la grue"
 
 #: planet/planets/anvil/light_words.gd:9
 msgid "%s   tend the furnace"
-msgstr ""
+msgstr "%s   surveiller le four"
 
 #: planet/planets/anvil/light_words.gd:10
 msgid "%s   take the ladle"
-msgstr ""
+msgstr "%s   prendre la poche"
 
 #: planet/planets/anvil/light_words.gd:11
 msgid "%s   cool the ring"
-msgstr ""
+msgstr "%s   refroidir l'anneau"
 
 #: planet/planets/anvil/light_words.gd:12
 msgid "%s   open the mould"
-msgstr ""
+msgstr "%s   ouvrir le moule"
 
 #: planet/planets/anvil/light_words.gd:13 planet/planets/ochre/moments/ochre_moment_camps.gd:472
 msgid "%s   throw the switch"
@@ -1039,275 +1039,275 @@ msgstr "%s   actionner l'interrupteur"
 
 #: planet/planets/anvil/light_words.gd:15
 msgid "Somebody has greased these machines every spring, Lumi. I think I know who."
-msgstr ""
+msgstr "Quelqu'un a graissé ces machines chaque printemps, Lumi. Je crois savoir qui."
 
 #: planet/planets/anvil/light_words.gd:18
 msgid "Bellford has lit every lamp on the bridge. It is noon there, Lumi."
-msgstr ""
+msgstr "Bellford a allumé toutes les lampes du pont. Il est midi là-bas, Lumi."
 
 #: planet/planets/anvil/light_words.gd:18
 msgid "They say you should see it anyway."
-msgstr ""
+msgstr "Ils disent que tu dois voir ça quand même."
 
 #: planet/planets/anvil/light_words.gd:19
 msgid "That was OH-7's horn. Once to say thank you, and once because he likes the horn."
-msgstr ""
+msgstr "C'était le klaxon d'OH-7. Une fois pour dire merci, et une fois parce qu'il aime son klaxon."
 
 #: planet/planets/anvil/light_words.gd:20
 msgid "Tidewell is ringing the harbour bell. They kept one back, just for this."
-msgstr ""
+msgstr "Tidewell sonne la cloche du port. Ils en ont gardé une, rien que pour ça."
 
 #: planet/planets/anvil/light_words.gd:21
 msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
-msgstr ""
+msgstr "Rime n'a ni cloche ni klaxon. Ils ont mis une lampe à chaque fenêtre à la place."
 
 #: planet/planets/anvil/light_words.gd:21
 msgid "It looks warm down there. I never thought I would say that."
-msgstr ""
+msgstr "Il a l'air de faire bon, en bas. Je n'aurais jamais cru dire ça."
 
 #: planet/planets/anvil/light_words.gd:22
 msgid "The window in the head office has gone dark, and nobody is counting."
-msgstr ""
+msgstr "La fenêtre du siège s'est éteinte, et personne ne compte."
 
 #: planet/planets/anvil/light_words.gd:22
 msgid "It's all right. He has only gone outside to look."
-msgstr ""
+msgstr "Tout va bien. Il est juste sorti regarder."
 
 #: planet/planets/anvil/light_words.gd:25
 msgid "One from each of them."
-msgstr ""
+msgstr "Un de chacun d'eux."
 
 #: planet/planets/anvil/light_words.gd:26
 msgid "Five colours, and together they come out white."
-msgstr ""
+msgstr "Cinq couleurs, et ensemble elles donnent du blanc."
 
 #: planet/planets/anvil/light_words.gd:27
 msgid "I can see it from the Cradle, Lumi. I don't even need the good telescope."
-msgstr ""
+msgstr "Je la vois depuis le Cradle, Lumi. Je n'ai même pas besoin du bon télescope."
 
 #: planet/planets/anvil/light_words.gd:28
 msgid "Leave it on, please."
-msgstr ""
+msgstr "Laisse-la allumée, s'il te plaît."
 
 #: planet/planets/anvil/light_words.gd:30
 msgid "The home light is lit."
-msgstr ""
+msgstr "La lumière du retour est allumée."
 
 #: planet/planets/anvil/nine_words.gd:20
 msgid "slide the shed doors open"
-msgstr ""
+msgstr "ouvrir les portes du hangar"
 
 #: planet/planets/anvil/nine_words.gd:21
 msgid "put the fuse in"
-msgstr ""
+msgstr "mettre le fusible"
 
 #: planet/planets/anvil/nine_words.gd:22
 msgid "let the brake off"
-msgstr ""
+msgstr "desserrer le frein"
 
 #: planet/planets/anvil/nine_words.gd:23
 msgid "climb into Engine Nine"
-msgstr ""
+msgstr "monter dans la Locomotive Neuf"
 
 #: planet/planets/anvil/nine_words.gd:24 planet/planets/anvil/nine_words.gd:80
 msgid "climb down"
-msgstr ""
+msgstr "descendre"
 
 #: planet/planets/anvil/nine_words.gd:25
 msgid "read the waybill"
-msgstr ""
+msgstr "lire la lettre de voiture"
 
 #: planet/planets/anvil/nine_words.gd:26
 msgid "read the potters' order"
-msgstr ""
+msgstr "lire la commande des potiers"
 
 #: planet/planets/anvil/nine_words.gd:27
 msgid "read the driver's book"
-msgstr ""
+msgstr "lire le carnet du conducteur"
 
 #: planet/planets/anvil/nine_words.gd:28
 msgid "let the last wagons go"
-msgstr ""
+msgstr "détacher les derniers wagons"
 
 #: planet/planets/anvil/nine_words.gd:29
 msgid "hook the chain onto the pipe"
-msgstr ""
+msgstr "accrocher la chaîne au tuyau"
 
 #: planet/planets/anvil/nine_words.gd:30
 msgid "sound the horn"
-msgstr ""
+msgstr "faire sonner le klaxon"
 
 #: planet/planets/anvil/nine_words.gd:31
 msgid "load the pots"
-msgstr ""
+msgstr "charger les pots"
 
 #: planet/planets/anvil/nine_words.gd:32
 msgid "hold to fill the water wagon"
-msgstr ""
+msgstr "maintiens pour remplir le wagon-citerne"
 
 #: planet/planets/anvil/nine_words.gd:33
 msgid "leave the wagon here"
-msgstr ""
+msgstr "laisser le wagon ici"
 
 #: planet/planets/anvil/nine_words.gd:34
 msgid "leave the coal wagon here"
-msgstr ""
+msgstr "laisser le wagon de charbon ici"
 
 #: planet/planets/anvil/nine_words.gd:41
 msgid "Hold forward to drive."
-msgstr ""
+msgstr "Maintiens avant pour rouler."
 
 #: planet/planets/anvil/nine_words.gd:42
 msgid "The line is clear. Drive on."
-msgstr ""
+msgstr "La voie est libre. Continue."
 
 #: planet/planets/anvil/nine_words.gd:43
 msgid "Set the points, then back up to the wagon."
-msgstr ""
+msgstr "Règle l'aiguillage, puis recule jusqu'au wagon."
 
 #: planet/planets/anvil/nine_words.gd:44
 msgid "Back up gently until it couples."
-msgstr ""
+msgstr "Recule doucement jusqu'à l'accrochage."
 
 #: planet/planets/anvil/nine_words.gd:45
 msgid "Back into the siding, to the white mark."
-msgstr ""
+msgstr "Recule sur la voie de garage, jusqu'au repère blanc."
 
 #: planet/planets/anvil/nine_words.gd:46
 msgid "Set the points to the empty siding."
-msgstr ""
+msgstr "Règle l'aiguillage vers la voie de garage vide."
 
 #: planet/planets/anvil/nine_words.gd:47
 msgid "Pull forward, past the points."
-msgstr ""
+msgstr "Avance au-delà de l'aiguillage."
 
 #: planet/planets/anvil/nine_words.gd:48
 msgid "Stop on the white mark."
-msgstr ""
+msgstr "Arrête-toi au repère blanc."
 
 #: planet/planets/anvil/nine_words.gd:49
 msgid "A little too far. Back up to the white mark."
-msgstr ""
+msgstr "Un peu trop loin. Recule jusqu'au repère blanc."
 
 #: planet/planets/anvil/nine_words.gd:50
 msgid "Good. Climb down and hook the chain onto the pipe."
-msgstr ""
+msgstr "Bien. Descends et accroche la chaîne au tuyau."
 
 #: planet/planets/anvil/nine_words.gd:51
 msgid "Back up. The chain pulls the pipe off the rails."
-msgstr ""
+msgstr "Recule. La chaîne tire le tuyau hors des rails."
 
 #: planet/planets/anvil/nine_words.gd:52
 msgid "The signal is red. Set the points straight on."
-msgstr ""
+msgstr "Le signal est rouge. Règle l'aiguillage tout droit."
 
 #: planet/planets/anvil/nine_words.gd:53
 msgid "A coal wagon has rolled out onto the line. Push it along, gently."
-msgstr ""
+msgstr "Un wagon de charbon a roulé sur la voie. Pousse-le, doucement."
 
 #: planet/planets/anvil/nine_words.gd:54
 msgid "Set the points to the side track for the coal wagon."
-msgstr ""
+msgstr "Règle l'aiguillage vers la voie latérale pour le wagon de charbon."
 
 #: planet/planets/anvil/nine_words.gd:55
 msgid "Push the coal wagon into the side track."
-msgstr ""
+msgstr "Pousse le wagon de charbon sur la voie latérale."
 
 #: planet/planets/anvil/nine_words.gd:56
 msgid "Back out, past the points."
-msgstr ""
+msgstr "Ressors en marche arrière, au-delà de l'aiguillage."
 
 #: planet/planets/anvil/nine_words.gd:57
 msgid "Set the points straight on."
-msgstr ""
+msgstr "Règle l'aiguillage tout droit."
 
 #: planet/planets/anvil/nine_words.gd:58
 msgid "Bring an empty bay under the loader."
-msgstr ""
+msgstr "Amène un emplacement vide sous le chargeur."
 
 #: planet/planets/anvil/nine_words.gd:59
 msgid "Bring the water wagon under the crane."
-msgstr ""
+msgstr "Amène le wagon-citerne sous la grue."
 
 #: planet/planets/anvil/nine_words.gd:60
 msgid "Pull forward, over the points."
-msgstr ""
+msgstr "Avance, passe l'aiguillage."
 
 #: planet/planets/anvil/nine_words.gd:61
 msgid "Turn the table to the garden with the wagon's sign."
-msgstr ""
+msgstr "Tourne la plaque vers le jardin qui porte le signe du wagon."
 
 #: planet/planets/anvil/nine_words.gd:62
 msgid "Set the points to the turntable."
-msgstr ""
+msgstr "Règle l'aiguillage vers la plaque tournante."
 
 #: planet/planets/anvil/nine_words.gd:63
 msgid "Back the last wagon into its garden."
-msgstr ""
+msgstr "Recule le dernier wagon dans son jardin."
 
 #: planet/planets/anvil/nine_words.gd:64
 msgid "That is far enough. The work is behind you."
-msgstr ""
+msgstr "C'est assez loin. Le travail est derrière toi."
 
 #: planet/planets/anvil/nine_words.gd:70
 msgid "%s  %d m"
-msgstr ""
+msgstr "%s  %d m"
 
 #: planet/planets/anvil/nine_words.gd:76
 msgid "drive, forward and back"
-msgstr ""
+msgstr "rouler, avant et arrière"
 
 #: planet/planets/anvil/nine_words.gd:77
 msgid "points ahead: left or right"
-msgstr ""
+msgstr "aiguillage devant : gauche ou droite"
 
 #: planet/planets/anvil/nine_words.gd:78
 msgid "turn the table"
-msgstr ""
+msgstr "tourner la plaque"
 
 #: planet/planets/anvil/nine_words.gd:79
 msgid "choose the coupling"
-msgstr ""
+msgstr "choisir l'attelage"
 
 #: planet/planets/anvil/nine_words.gd:86
 msgid "A bit fast. No harm done."
-msgstr ""
+msgstr "Un peu vite. Pas de mal."
 
 #: planet/planets/anvil/nine_words.gd:87
 msgid "The rails are clear."
-msgstr ""
+msgstr "Les rails sont dégagés."
 
 #: planet/planets/anvil/nine_words.gd:88
 msgid "A bell answers from the garden."
-msgstr ""
+msgstr "Une cloche répond depuis le jardin."
 
 #: planet/planets/anvil/nine_words.gd:89
 msgid "The water wagon is full."
-msgstr ""
+msgstr "Le wagon-citerne est plein."
 
 #: planet/planets/anvil/nine_words.gd:90
 msgid "All three bays are full."
-msgstr ""
+msgstr "Les trois emplacements sont pleins."
 
 #: planet/planets/anvil/nine_words.gd:91
 msgid "The coal wagon is out of the way."
-msgstr ""
+msgstr "Le wagon de charbon ne gêne plus."
 
 #: planet/planets/anvil/nine_words.gd:92
 msgid "Engine Nine: every wagon delivered."
-msgstr ""
+msgstr "Locomotive Neuf : tous les wagons livrés."
 
 #: planet/planets/anvil/nine_words.gd:98
 msgid "soil"
-msgstr ""
+msgstr "terre"
 
 #: planet/planets/anvil/nine_words.gd:99
 msgid "water"
-msgstr ""
+msgstr "eau"
 
 #: planet/planets/anvil/nine_words.gd:100
 msgid "saplings"
-msgstr ""
+msgstr "jeunes arbres"
 
 #: planet/planets/anvil/nine_words.gd:101 data/currencies.json:local.ochre.unit
 msgid "glass"
@@ -1315,123 +1315,123 @@ msgstr "verre"
 
 #: planet/planets/anvil/nine_words.gd:102
 msgid "pots"
-msgstr ""
+msgstr "pots"
 
 #: planet/planets/anvil/nine_words.gd:107
 msgid "Delivered: %s."
-msgstr ""
+msgstr "Livré : %s."
 
 #: planet/planets/anvil/nine_words.gd:112
 msgid "Coupled: %s."
-msgstr ""
+msgstr "Attelé : %s."
 
 #: planet/planets/anvil/nine_words.gd:119
 msgid "There it is. Swept floor, oiled wheels. Somebody looked after this engine."
-msgstr ""
+msgstr "La voilà. Sol balayé, roues huilées. Quelqu'un a pris soin de cette locomotive."
 
 #: planet/planets/anvil/nine_words.gd:120
 msgid "It starts at the first try. I have not said that about many things on Anvil."
-msgstr ""
+msgstr "Elle démarre du premier coup. Je n'ai pas dit ça de beaucoup de choses sur Anvil."
 
 #: planet/planets/anvil/nine_words.gd:121
 msgid "The sidings are a puzzle, Lumi. One of them is empty. I would use it."
-msgstr ""
+msgstr "Les voies de garage sont un casse-tête, Lumi. L'une d'elles est vide. À ta place, je m'en servirais."
 
 #: planet/planets/anvil/nine_words.gd:122
 msgid "That's the whole list. Off you go, garden train."
-msgstr ""
+msgstr "La liste est complète. En route, train des jardins."
 
 #: planet/planets/anvil/nine_words.gd:123
 msgid "A pipe across the rails. There is a chain on the front of the engine."
-msgstr ""
+msgstr "Un tuyau en travers des rails. Il y a une chaîne à l'avant de la locomotive."
 
 #: planet/planets/anvil/nine_words.gd:124
 msgid "Red again. There is a side track behind it. That will do for a coal wagon."
-msgstr ""
+msgstr "Encore rouge. Il y a une voie latérale derrière. Ça ira pour un wagon de charbon."
 
 #: planet/planets/anvil/nine_words.gd:125
 msgid "Red. He stopped here every night, for nobody at all. Rules are rules."
-msgstr ""
+msgstr "Rouge. Il s'arrêtait ici chaque nuit, pour personne. Le règlement, c'est le règlement."
 
 #: planet/planets/anvil/nine_words.gd:126
 msgid "That coal wagon has gone for a walk. Take it with you to the next side track."
-msgstr ""
+msgstr "Ce wagon de charbon est parti se promener. Emmène-le jusqu'à la prochaine voie latérale."
 
 #: planet/planets/anvil/nine_words.gd:127
 msgid "Look at that. Every light out there used to be a furnace. Now some of them are windows."
-msgstr ""
+msgstr "Regarde ça. Chaque lumière, là-bas, était un four. Maintenant, certaines sont des fenêtres."
 
 #: planet/planets/anvil/nine_words.gd:128
 msgid "A gate, and nobody to open it. He must have had a way of asking."
-msgstr ""
+msgstr "Une barrière, et personne pour l'ouvrir. Il devait avoir une façon de demander."
 
 #: planet/planets/anvil/nine_words.gd:129
 msgid "Did you hear that? Somebody hung a bell in that garden, just to answer him."
-msgstr ""
+msgstr "Tu as entendu ? Quelqu'un a accroché une cloche dans ce jardin, juste pour lui répondre."
 
 #: planet/planets/anvil/nine_words.gd:130
 msgid "Three hundred pots, all fired and never collected. They were waiting for a train."
-msgstr ""
+msgstr "Trois cents pots, cuits et jamais récupérés. Ils attendaient un train."
 
 #: planet/planets/anvil/nine_words.gd:131
 msgid "I would like to see what grows in those."
-msgstr ""
+msgstr "J'aimerais bien voir ce qui va pousser dedans."
 
 #: planet/planets/anvil/nine_words.gd:132
 msgid "The crane still has water. It has been running all this time, one drip a minute."
-msgstr ""
+msgstr "La grue a encore de l'eau. Elle a coulé tout ce temps, une goutte par minute."
 
 #: planet/planets/anvil/nine_words.gd:133
 msgid "Full. That is a lot of watering cans."
-msgstr ""
+msgstr "Plein. Ça en fait, des arrosoirs."
 
 #: planet/planets/anvil/nine_words.gd:134
 msgid "The dust is thinner here. I can almost see your wheels from up here, Lumi."
-msgstr ""
+msgstr "La poussière est plus légère ici. D'en haut, je vois presque tes roues, Lumi."
 
 #: planet/planets/anvil/nine_words.gd:135
 msgid "Another bell. There must be one in every garden along this line."
-msgstr ""
+msgstr "Encore une cloche. Il doit y en avoir une dans chaque jardin de la ligne."
 
 #: planet/planets/anvil/nine_words.gd:136
 msgid "A little downhill from here. Heavy trains take their time to stop, so give it some."
-msgstr ""
+msgstr "Ça descend un peu à partir d'ici. Un train lourd met du temps à s'arrêter, alors prévois large."
 
 #: planet/planets/anvil/nine_words.gd:137
 msgid "Five tracks, five gardens. He built himself a railway station for vegetables."
-msgstr ""
+msgstr "Cinq voies, cinq jardins. Il s'est construit une gare pour légumes."
 
 #: planet/planets/anvil/nine_words.gd:138
 msgid "One home. The bed was already dug. It was only waiting for the soil."
-msgstr ""
+msgstr "Un de rentré. Le carré était déjà creusé. Il n'attendait plus que la terre."
 
 #: planet/planets/anvil/nine_words.gd:139
 msgid "That was the last one. It is very quiet down there now. Nice quiet."
-msgstr ""
+msgstr "C'était le dernier. C'est très calme en bas, maintenant. Un calme agréable."
 
 #: planet/planets/anvil/nine_words.gd:146
 msgid "Look up, Lumi. The terraces."
-msgstr ""
+msgstr "Lève les yeux, Lumi. Les terrasses."
 
 #: planet/planets/anvil/nine_words.gd:147
 msgid "They must have waited for the train to come in. Now they are all putting their lights on."
-msgstr ""
+msgstr "Ils devaient attendre l'arrivée du train. Maintenant, ils allument tous leurs lumières."
 
 #: planet/planets/anvil/nine_words.gd:148
 msgid "One line a night, for years. He never wrote down why. I think he didn't know it was kindness."
-msgstr ""
+msgstr "Une ligne par nuit, pendant des années. Il n'a jamais écrit pourquoi. Je crois qu'il ne savait pas que c'était de la gentillesse."
 
 #: planet/planets/anvil/nine_words.gd:149
 msgid "There are more pots than gardens on that list. So there are more gardens. Let's find them."
-msgstr ""
+msgstr "Il y a plus de pots que de jardins sur cette liste. Il y a donc d'autres jardins. Trouvons-les."
 
 #: planet/planets/anvil/nine_words.gd:157
 msgid "W A Y B I L L"
-msgstr ""
+msgstr "L E T T R E   D E   V O I T U R E"
 
 #: planet/planets/anvil/nine_words.gd:157
 msgid "Night train, Engine Nine"
-msgstr ""
+msgstr "Train de nuit, Locomotive Neuf"
 
 #: planet/planets/anvil/nine_words.gd:158
 msgid ""
@@ -1448,14 +1448,26 @@ msgid ""
 "Authorised by: none entered.\n"
 "Weight checked twice."
 msgstr ""
+"Derrière la locomotive, dans cet ordre :\n"
+"\n"
+"1. Terre\n"
+"2. Eau\n"
+"3. Jeunes arbres\n"
+"4. Verre\n"
+"\n"
+"Rue des Fours, ajouter : pots.\n"
+"\n"
+"Motif du trajet : non renseigné.\n"
+"Autorisé par : non renseigné.\n"
+"Poids vérifié deux fois."
 
 #: planet/planets/anvil/nine_words.gd:159
 msgid "K I L N   S T R E E T   P O T T E R S"
-msgstr ""
+msgstr "P O T I E R S   D E   L A   R U E   D E S   F O U R S"
 
 #: planet/planets/anvil/nine_words.gd:159
 msgid "Order, three hundred pots"
-msgstr ""
+msgstr "Commande, trois cents pots"
 
 #: planet/planets/anvil/nine_words.gd:160
 msgid ""
@@ -1468,14 +1480,22 @@ msgid ""
 "\n"
 "Note for the night shift: leave them on the platform. He comes just after midnight. He does not like to be thanked."
 msgstr ""
+"Trois cents pots de fleurs, simples, avec un trou au fond.\n"
+"\n"
+"Merci d'imprimer un numéro dans chacun, en commençant par 1.\n"
+"\n"
+"Pour quoi faire : le client n'a pas voulu le dire.\n"
+"Payé : en totalité, en très petites pièces, toutes comptées.\n"
+"\n"
+"Note pour l'équipe de nuit : laissez-les sur le quai. Il passe juste après minuit. Il n'aime pas qu'on le remercie."
 
 #: planet/planets/anvil/nine_words.gd:161
 msgid "E N G I N E   N I N E"
-msgstr ""
+msgstr "L O C O M O T I V E   N E U F"
 
 #: planet/planets/anvil/nine_words.gd:161
 msgid "The driver's book"
-msgstr ""
+msgstr "Le carnet du conducteur"
 
 #: planet/planets/anvil/nine_words.gd:162
 msgid ""
@@ -1493,6 +1513,19 @@ msgid ""
 "\n"
 "Night 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it."
 msgstr ""
+"Nuit 1. Un jardin trouvé à la carrière. À signaler. Il avait l'air sec. J'ai d'abord apporté de l'eau.\n"
+"\n"
+"Nuit 2. Jardin toujours sec. Apporté plus d'eau. Je signalerai demain.\n"
+"\n"
+"Nuit 40. Quatre jardins. Apporté de la terre. La locomotive n'est pas dans les registres, donc le trajet non plus.\n"
+"\n"
+"Nuit 212. Deux minutes de retard. Quelqu'un m'avait laissé une lampe allumée. Pas compté la lampe.\n"
+"\n"
+"Nuit 900. On m'a demandé le nombre de jardins. J'ai dit que je comptais encore. C'est vrai.\n"
+"\n"
+"Nuit 1 306. Trois cents pots commandés. Il y aura plus de jardins que je n'ai de numéros. Bien.\n"
+"\n"
+"Nuit 1 307. Train à moitié formé. Ordre de rester à mon bureau et de compter. Si quelqu'un trouve ceci : terre, eau, jeunes arbres, verre. Ils savent quoi en faire."
 
 #: planet/planets/ochre/hubs.gd:359 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
@@ -23560,35 +23593,35 @@ msgstr "Le Terminus de la Rotonde est le bout de la ligne."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Doors, fuse, brake. Then climb into the cab."
-msgstr ""
+msgstr "Portes, fusible, frein. Puis monte dans la cabine."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The board by the points shows the order. Take your time."
-msgstr ""
+msgstr "Le panneau près de l'aiguillage montre l'ordre. Prends ton temps."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Hold forward and let the plough do the work."
-msgstr ""
+msgstr "Maintiens avant et laisse la lame faire le travail."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Slowly, Lumi. One bay at a time under the loader."
-msgstr ""
+msgstr "Doucement, Lumi. Un emplacement à la fois sous le chargeur."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The water crane is halfway. Roll up to it gently."
-msgstr ""
+msgstr "La grue à eau est à mi-chemin. Approche doucement."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "A heavy train takes a while to stop. Let go early."
-msgstr ""
+msgstr "Un train lourd met du temps à s'arrêter. Relâche tôt."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Every wagon has a sign, and so has every garden."
-msgstr ""
+msgstr "Chaque wagon a un signe, et chaque jardin aussi."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "There's a book on the seat in the cab."
-msgstr ""
+msgstr "Il y a un carnet sur le siège de la cabine."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Six Scrap Cutters. Any Bot Bay can build them."
@@ -23640,31 +23673,31 @@ msgstr "Le robot compteur est à sa fenêtre. Fais-lui signe, Lumi."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Three covers to pull off. The yard is right beside The Pour."
-msgstr ""
+msgstr "Trois bâches à retirer. La cour est juste à côté de La Coulée."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Crane first, then the furnace, then the ladle."
-msgstr ""
+msgstr "D'abord la grue, puis le four, puis la poche."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Glass likes it low and steady."
-msgstr ""
+msgstr "Le verre aime une chaleur douce et régulière."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Three of copper, one of tin. I'll count with you."
-msgstr ""
+msgstr "Trois de cuivre, une d'étain. Je compte avec toi."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Watch the colours. Cool the bright side first."
-msgstr ""
+msgstr "Surveille les couleurs. Refroidis d'abord le côté brillant."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The big one. Follow the mould round."
-msgstr ""
+msgstr "Le grand. Suis le moule dans son tour."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The lamp goes on top. The switch is at the foot of the mast."
-msgstr ""
+msgstr "La lampe va tout en haut. L'interrupteur est au pied du mât."
 
 #: data/story_arc.json:cradle.reason
 msgid "Once every world is clean, build the Homeward rocket at Landing Yard on Verdance."
@@ -26133,15 +26166,15 @@ msgstr "La ligne minière est ouverte d'un bout à l'autre."
 
 #: data/planets/anvil/chapters.json:chapters[engine_nine].title
 msgid "Engine Nine"
-msgstr ""
+msgstr "Locomotive Neuf"
 
 #: data/planets/anvil/chapters.json:chapters[engine_nine].line
 msgid "Eight engines in the book, and tracks from a ninth."
-msgstr ""
+msgstr "Huit locomotives dans le registre, et les traces d'une neuvième."
 
 #: data/planets/anvil/chapters.json:chapters[engine_nine].done
 msgid "The garden train has made its last delivery."
-msgstr ""
+msgstr "Le train des jardins a fait sa dernière livraison."
 
 #: data/planets/anvil/chapters.json:chapters[gardens].title
 msgid "Unauthorised gardens"
@@ -26181,15 +26214,15 @@ msgstr "Le dernier fourneau est au ralenti. Le robot compteur peut se reposer."
 
 #: data/planets/anvil/chapters.json:chapters[home_light].title
 msgid "The home light"
-msgstr ""
+msgstr "La lumière du retour"
 
 #: data/planets/anvil/chapters.json:chapters[home_light].line
 msgid "Five metals from five planets, for one light."
-msgstr ""
+msgstr "Cinq métaux de cinq planètes, pour une seule lumière."
 
 #: data/planets/anvil/chapters.json:chapters[home_light].done
 msgid "The Cradle has a light to steer by."
-msgstr ""
+msgstr "Le Cradle a une lumière pour se guider."
 
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
@@ -26429,111 +26462,111 @@ msgstr "Les équipes sont trop dispersées, Lumi. Il nous faut plus de bras."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_wake].text
 msgid "Wake the ninth engine"
-msgstr ""
+msgstr "Réveille la neuvième locomotive"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_wake].desc
 msgid "It stands in the shed past Roundhouse End. Follow the marker."
-msgstr ""
+msgstr "Elle est dans le hangar, après le Terminus de la Rotonde. Suis le repère."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_wake].lines
 msgid "The rail office lists eight engines. Those fresh wheel tracks belong to a ninth."
-msgstr ""
+msgstr "Le bureau du rail recense huit locomotives. Ces traces de roues toutes fraîches sont celles d'une neuvième."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_shunt].text
 msgid "Make up the garden train"
-msgstr ""
+msgstr "Forme le train des jardins"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_shunt].desc
 msgid "Couple the wagons in the order on the board by the points."
-msgstr ""
+msgstr "Attelle les wagons dans l'ordre du panneau, près de l'aiguillage."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_shunt].lines
 msgid "Soil, water, saplings, glass. That is not a coal train, Lumi."
-msgstr ""
+msgstr "Terre, eau, jeunes arbres, verre. Ce n'est pas un train de charbon, Lumi."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run1].text
 msgid "Drive the train to Kiln Street"
-msgstr ""
+msgstr "Conduis le train à la Rue des Fours"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run1].short
 msgid "Drive to Kiln Street"
-msgstr ""
+msgstr "Vers la Rue des Fours"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run1].desc
 msgid "Hold forward to drive. The plough pushes the trash aside."
-msgstr ""
+msgstr "Maintiens avant pour rouler. La lame écarte les déchets."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run1].lines
 msgid "His timetable says Kiln Street, just after midnight. Every night."
-msgstr ""
+msgstr "Son horaire dit Rue des Fours, juste après minuit. Chaque nuit."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_pots].text
 msgid "Load the potters' pots"
-msgstr ""
+msgstr "Charge les pots des potiers"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_pots].desc
 msgid "Stop with an empty bay of the flat wagon under the loader."
-msgstr ""
+msgstr "Arrête-toi avec un emplacement vide du wagon plat sous le chargeur."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_pots].lines
 msgid "Somebody ordered three hundred pots there and never said what for."
-msgstr ""
+msgstr "Quelqu'un y a commandé trois cents pots sans jamais dire pourquoi."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_water].text
 msgid "Fill the water wagon"
-msgstr ""
+msgstr "Remplis le wagon-citerne"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_water].desc
 msgid "Stop with the water wagon under the crane, halfway to the quarry."
-msgstr ""
+msgstr "Arrête-toi avec le wagon-citerne sous la grue, à mi-chemin de la carrière."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_water].lines
 msgid "Dry gardens are no use to anyone. There is a water crane on the way."
-msgstr ""
+msgstr "Des jardins secs ne servent à personne. Il y a une grue à eau en chemin."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run2].text
 msgid "Drive on to Slagback Quarry"
-msgstr ""
+msgstr "Continue jusqu'à la Carrière de Scories"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run2].short
 msgid "Drive to Slagback Quarry"
-msgstr ""
+msgstr "Vers la Carrière de Scories"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run2].desc
 msgid "A heavy train rolls on for a while. Let go early."
-msgstr ""
+msgstr "Un train lourd continue de rouler un moment. Relâche tôt."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run2].lines
 msgid "The quarry next. That is where you found the first numbered pots."
-msgstr ""
+msgstr "Ensuite, la carrière. C'est là que tu as trouvé les premiers pots numérotés."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_deliver].text
 msgid "Bring each wagon to its garden"
-msgstr ""
+msgstr "Amène chaque wagon à son jardin"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_deliver].short
 msgid "Wagons to the gardens"
-msgstr ""
+msgstr "Wagons aux jardins"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_deliver].desc
 msgid "Turn the turntable to the garden with the wagon's sign."
-msgstr ""
+msgstr "Tourne la plaque tournante vers le jardin qui porte le signe du wagon."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_deliver].lines
 msgid "Five wagons and five gardens. Someone planned this very carefully."
-msgstr ""
+msgstr "Cinq wagons et cinq jardins. Quelqu'un a préparé ça avec beaucoup de soin."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_book].text
 msgid "Read the driver's book"
-msgstr ""
+msgstr "Lis le carnet du conducteur"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_book].desc
 msgid "It lies in the cab of Engine Nine."
-msgstr ""
+msgstr "Il est dans la cabine de la Locomotive Neuf."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_book].lines
 msgid "He must have kept a book. He counts everything else."
-msgstr ""
+msgstr "Il a forcément tenu un carnet. Il compte tout le reste."
 
 #: data/planets/anvil/route.json:objectives[anvil_cutters6].text
 msgid "Run 6 Scrap Cutters"
@@ -26605,87 +26638,87 @@ msgstr "Le fourneau est au ralenti, et son énergie est à nous. Offre au robot 
 
 #: data/planets/anvil/route.json:objectives[anvil_light_yard].text
 msgid "Open the casting yard"
-msgstr ""
+msgstr "Ouvre la cour de fonderie"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_yard].desc
 msgid "It lies beside The Pour. Pull the covers off the three machines."
-msgstr ""
+msgstr "Elle est à côté de La Coulée. Retire les bâches des trois machines."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_yard].lines
 msgid "He can rest now. There is one more thing I would like to build, Lumi. A light the Cradle can steer by."
-msgstr ""
+msgstr "Il peut se reposer, maintenant. Il y a encore une chose que j'aimerais construire, Lumi. Une lumière pour guider le Cradle."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_copper].text
 msgid "Cast the copper ring"
-msgstr ""
+msgstr "Coule l'anneau de cuivre"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_copper].desc
 msgid "Lift the copper into the furnace, melt it, pour it, set the ring."
-msgstr ""
+msgstr "Mets le cuivre dans le four, fais-le fondre, coule-le, pose l'anneau."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_copper].lines
 msgid "Five planets, five rings. Verdance sent copper from the old bridge in Bellford."
-msgstr ""
+msgstr "Cinq planètes, cinq anneaux. Verdance a envoyé du cuivre du vieux pont de Bellford."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_glass].text
 msgid "Cast the glass ring"
-msgstr ""
+msgstr "Coule l'anneau de verre"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_glass].desc
 msgid "Pick only the crates with the sun on them. Keep the heat low."
-msgstr ""
+msgstr "Prends seulement les caisses marquées d'un soleil. Garde un feu doux."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_glass].lines
 msgid "Ochre sent broken mirrors. OH-7 brought them to the pad himself, he says."
-msgstr ""
+msgstr "Ochre a envoyé des miroirs brisés. OH-7 les a apportés lui-même à l'aire de lancement, à ce qu'il dit."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_bronze].text
 msgid "Cast the bronze ring"
-msgstr ""
+msgstr "Coule l'anneau de bronze"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_bronze].desc
 msgid "Three crates of copper and one of tin make bronze."
-msgstr ""
+msgstr "Trois caisses de cuivre et une d'étain font du bronze."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_bronze].lines
 msgid "This one is from Tidewell. It was a bell once. It can be heard again, in a way."
-msgstr ""
+msgstr "Celui-ci vient de Tidewell. C'était une cloche. On pourra de nouveau l'entendre, d'une certaine façon."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_cold].text
 msgid "Cast the ring from Rime"
-msgstr ""
+msgstr "Coule l'anneau de Rime"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_cold].desc
 msgid "Open the vents where the ring still glows, so it cools evenly."
-msgstr ""
+msgstr "Ouvre les évents là où l'anneau rougeoie encore, pour qu'il refroidisse partout pareil."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_cold].lines
 msgid "Rime sent a length of cold pipe. Anvil took their heat for years. They sent it anyway."
-msgstr ""
+msgstr "Rime a envoyé un bout de tuyau froid. Anvil leur a pris leur chaleur pendant des années. Ils l'ont envoyé quand même."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_steel].text
 msgid "Cast the steel ring"
-msgstr ""
+msgstr "Coule l'anneau d'acier"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_steel].desc
 msgid "The big mould turns while you pour. Follow it round."
-msgstr ""
+msgstr "Le grand moule tourne pendant que tu verses. Suis-le."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_steel].lines
 msgid "The last ring is Anvil's own. The furnace that never went out can do some good."
-msgstr ""
+msgstr "Le dernier anneau est celui d'Anvil. Le four qui ne s'est jamais éteint peut enfin faire du bien."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_on].text
 msgid "Light the home light"
-msgstr ""
+msgstr "Allume la lumière du retour"
 
 #: data/planets/anvil/route.json:objectives[anvil_light_on].desc
 msgid "Set the lamp on the mast, then throw the switch."
-msgstr ""
+msgstr "Pose la lampe sur le mât, puis actionne l'interrupteur."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_on].lines
 msgid "Five rings on one mast. All it needs is a lamp."
-msgstr ""
+msgstr "Cinq anneaux sur un mât. Il ne manque plus qu'une lampe."
 
 #: data/planets/anvil/route.json:goals[anvil_g_scoop].text
 msgid "Pick up 50 pieces of trash"
@@ -28944,8 +28977,8 @@ msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hund
 msgstr "La Crête du Relais émet encore, Lumi. Personne ne lui a répondu depuis trois cents ans."
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
-msgid "Clean 15% of Rime"
-msgstr "Nettoie 15 % de Rime"
+msgid "Clean 10% of Rime"
+msgstr "Nettoie 10 % de Rime"
 
 #: data/planets/rime/route.json:objectives[rime_exit].desc
 msgid "Clear the marked hexes. Then we can fly to Anvil."
@@ -30303,6 +30336,9 @@ msgstr ""
 "Et de la place pour quelqu'un d'autre :\n"
 "______________________"
 
+#~ msgid "Clean 15% of Rime"
+#~ msgstr "Nettoie 15 % de Rime"
+
 #~ msgid "Five plows could have that channel open by summer. I should check if Rime has one."
 #~ msgstr "Cinq Plows ouvriraient ce chenal d'ici l'été. Il faudrait que je vérifie si Rime en a un."
 
@@ -30569,9 +30605,6 @@ msgstr ""
 
 #~ msgid "Clean 3% of Rime"
 #~ msgstr "Nettoie 3 % de Rime"
-
-#~ msgid "Clean 10% of Rime"
-#~ msgstr "Nettoie 10 % de Rime"
 
 #~ msgid "Nearly a tenth of a moon, Lumi. The nights are long here. I count hexes."
 #~ msgstr "Presque un dixième de lune, Lumi. Les nuits sont longues ici. Je compte les hexagones."
