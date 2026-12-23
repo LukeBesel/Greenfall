@@ -96,3 +96,22 @@ func test_every_base_frames_its_showpiece_on_arrival() -> void:
 			h[2], sp.x, sp.z, sp.y, d, str((pts.get("landmark", Vector3.ZERO) as Vector3).snapped(Vector3.ONE)),
 			rad_to_deg(atan2(f.x, -f.z)), rad_to_deg(f.angle_to(to_sp.normalized()))])
 		assert_lt(rad_to_deg(f.angle_to(to_sp.normalized())), 55.0, "%s: Lumi faces toward the showpiece" % h[2])
+
+
+# [h4] At Crane Court the camera stood over the ship and its hull filled the picture.
+func test_no_base_opens_on_the_ships_hull() -> void:
+	for h: Array in HUBS:
+		var p: SitePrefab = await _site(int(h[0]), str(h[1]))
+		var pts: Dictionary = BaseCharacter.arrival_points(p)
+		var lift := Vector3(0, 20000.0, 0)
+		var pad: Transform3D = p.anchor_xf("rocket_pad").translated(lift)
+		var aims: Array = [[(pts["showpiece"] as Vector3) + lift, 1.2], [(pts["landmark"] as Vector3) + lift, 1.0]]
+		var faces: Array[Vector3] = []
+		for off: Vector3 in [HubHop.STEP_OFF, HubHop.STEP_OFF * Vector3(-1, 1, 1)]:
+			faces.append(BaseCharacter.frame_heading(pad * off, pad.origin, aims, Vector3(0, 0, -1), 8.6, -0.34))
+		var back: float = 8.6 * cos(0.34)
+		var side: Vector3 = HubHop.clear_side(pad, faces[0], faces[1], back)
+		var face: Vector3 = faces[0] if side == HubHop.STEP_OFF else faces[1]
+		var cam: Vector3 = pad * side - face * back
+		assert_gt(cam.distance_to(pad.origin), HubHop.VIEW_CLEAR_M, "%s: the camera stands clear of the ship" % h[2])
+		assert_eq(side == HubHop.STEP_OFF, h[2] != "crane_court", "%s: the side he climbs out on" % h[2])

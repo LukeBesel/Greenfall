@@ -67,7 +67,7 @@ func _setup() -> void:
 	_build_outskirts()  # [planet-hooks]
 	_build_water()
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
-	VisionTvs.attach(so)  # [visions] five rare old TVs that show the planet's past (Verdance only)
+	VisionTvs.attach(so)  # [visions] the rare old TVs that show the planet's past
 	if DevHooks.has("base-tour"):  # dev: every base side by side (tools/base_tour.gd)
 		DevHooks.tool("base_tour").run.call_deferred(self)
 	if DevHooks.has("fh-tour"):  # [first-hour] dev: the first hour's looks from one load (tools/first_hour_tour.gd)
@@ -92,6 +92,8 @@ func _setup() -> void:
 		DevHooks.tool("walk_opening").run_dev(so)
 	if DevHooks.has("full-run") or DevHooks.has("full-run-log"):  # dev: a timeline of a long run (tools/full_run_log.gd)
 		DevHooks.tool("full_run_log").attach(so)
+	if DevHooks.has("quit-points") or DevHooks.has("quit-check"):  # dev: quitting and continuing at every story step (tools/quit_points.gd)
+		(load("res://tools/quit_points.gd") as GDScript).call("attach", so)
 	if DevHooks.has("full-run"):  # dev: from an earned save to the end of Planet 1 with real input (tools/full_run.gd)
 		(load("res://tools/full_run.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("save-storm"):  # [g4] dev: no save may drop live state (tools/save_storm.gd)
@@ -635,10 +637,19 @@ func _register_rocket() -> bool:
 		return _rocket_registered
 	var ia: Variant = so.w.get("interactables")
 	if ia is Interactables:
-		var e := (ia as Interactables).register(rocket_spot, BOARDING_RADIUS, rocket_prompt, open_rocket, func() -> bool: return rocket_spot.visible and not hop.flying and not ShuttleBuild.building)  # [v10pace] not while it is being put together
+		var e := (ia as Interactables).register(rocket_spot, BOARDING_RADIUS, rocket_prompt, open_rocket, func() -> bool: return rocket_spot.visible and not hop.flying and not ShuttleBuild.building and not _bench_nearer())  # [v10pace] not while it is being put together
 		e["over_sled"] = true  # a sled parked here leaves E to the flight list (HoverSled.takes_e)
 		_rocket_registered = true
 	return _rocket_registered
+
+
+## [h4] The ship's long reach covers a workbench beside the pad (Rime: E at the marked spot opened the
+## flight list, so the bench could not be built there). What Lumi stands closer to has E.
+func _bench_nearer() -> bool:
+	var p := so.w.get("patch") as Node3D
+	if p == null or so.globe == null or not so.near_bench():
+		return false
+	return p.global_position.distance_squared_to(so.bench_position()) < p.global_position.distance_squared_to(rocket_spot.global_position)
 
 
 func _process(delta: float) -> void:

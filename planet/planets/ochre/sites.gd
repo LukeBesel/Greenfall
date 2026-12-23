@@ -42,6 +42,22 @@ static var _gv := PackedVector3Array()
 static var _g_rings: int = 0
 static var _g_spokes: int = 0
 static var _g_radius: float = 1.0
+## Level ground (x, z, radius) under the big things that stand at height 0: the drifts ran up to a
+## metre deep through houses and trucks.
+static var _flats: Array[Vector3] = []
+## The cordon round the fallen digger (its two half widths) runs along a swept lane: its boards stand
+## on level ground, low enough for the crew to walk over as before.
+const CORDON := Vector2(34.0, 30.0)
+static var _cordon: bool = false
+const FLATS: Dictionary = {
+	"start": [Vector3(17.0, -18.0, 7.0), Vector3(25.0, -21.0, 7.0), Vector3(-16.0, -19.0, 8.0), Vector3(-19.0, 1.0, 8.0), Vector3(-31.0, -5.0, 13.0), Vector3(26.0, 17.0, 11.0), Vector3(4.0, -26.0, 9.0), Vector3(-26.0, 19.0, 10.0), Vector3(24.0, 4.5, 8.0)],
+	"hub_base": [Vector3(19.0, -12.0, 8.0), Vector3(-7.0, -21.0, 8.0), Vector3(-19.0, 1.0, 8.0), Vector3(-22.0, -15.0, 14.0), Vector3(22.0, 16.0, 11.0), Vector3(-23.0, 16.0, 10.0), Vector3(24.0, 4.5, 8.0)],
+	"hub_base:slag": [Vector3(21.0, -17.0, 10.0), Vector3(-19.0, 1.0, 8.0), Vector3(-22.0, -14.0, 11.0), Vector3(22.0, 16.0, 11.0), Vector3(-23.0, 16.0, 10.0)],
+	"hub_base:mirrors": [Vector3(21.0, -17.0, 7.0), Vector3(-22.0, -15.0, 15.0), Vector3(-23.0, 16.0, 9.0)],
+	"toppled_excavator": [Vector3(-25.0, 11.0, 6.0)],
+	"toppled_excavator:truck": [Vector3(-19.0, -18.0, 12.0), Vector3(2.0, -27.0, 6.0), Vector3(30.0, 8.0, 3.0)],
+	"oasis": [Vector3(-27.0, 13.0, 12.0), Vector3(30.0, -12.0, 5.5), Vector3(25.0, 2.0, 3.0)],
+}
 
 
 static func build(id: String, root: Node3D, stage: int, restoration: float, opts: Dictionary = {}) -> Node3D:
@@ -67,6 +83,8 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 	_green = {"glass": 0.36, "slag": 0.45, "mirrors": 0.6}.get(variant, 1.0)
 	_palms = variant != "glass"
 	_gv = PackedVector3Array()
+	_flats.assign(FLATS.get("start" if start else "%s:%s" % [id, variant], FLATS.get(id, [])))
+	_cordon = id == "toppled_excavator" and variant != "truck"
 	ground_look(tmat, id, variant, st, r)
 	if start:
 		site.set_meta("keep_clear", Museum.ground("ochre"))  # built later: no boulder or crate on its floor
@@ -109,7 +127,7 @@ static func ground_look(m: ShaderMaterial, id: String, variant: String, stage: i
 			m.set_shader_parameter("ground_tint", Vector3(1.0, 0.8, 0.7))
 		"mirrors":
 			m.set_shader_parameter("salt_floor", 0.8)
-			m.set_shader_parameter("c_salt", Vector3(0.66, 0.6, 0.5))
+			m.set_shader_parameter("c_salt", Vector3(0.42, 0.37, 0.295))
 		"slag":
 			m.set_shader_parameter("slag_amt", lerpf(0.95, 0.55, restore) if stage <= 3 else 0.5)
 		"glass":
@@ -118,7 +136,7 @@ static func ground_look(m: ShaderMaterial, id: String, variant: String, stage: i
 			m.set_shader_parameter("glass_amt", lerpf(0.8, 0.42, clampf(restore * 1.6, 0.0, 1.0)))
 			m.set_shader_parameter("crop_amt", 0.0)
 			m.set_shader_parameter("salt_floor", clampf(restore * 1.6, 0.0, 1.0))
-			m.set_shader_parameter("c_salt", Vector3(0.74, 0.7, 0.62).lerp(Vector3(0.86, 0.74, 0.58), clampf(restore * 1.6, 0.0, 1.0)))
+			m.set_shader_parameter("c_salt", Vector3(0.42, 0.385, 0.33).lerp(Vector3(0.48, 0.4, 0.31), clampf(restore * 1.6, 0.0, 1.0)))
 			m.set_shader_parameter("ground_tint", Vector3(1.0, 1.0, 1.0).lerp(Vector3(1.06, 1.0, 0.92), restore))
 		"truck":
 			m.set_shader_parameter("ground_tint", Vector3(0.9, 0.86, 0.82))
@@ -150,8 +168,9 @@ static func terrain_mat(restore: float, stage: int) -> ShaderMaterial:
 		m.set_shader_parameter(u, Vector3(c.r, c.g, c.b))
 	m.set_shader_parameter("restore", restore)
 	m.set_shader_parameter("stage", float(stage))
-	# Salt crust reads as crust, not a white glare (it was overbright under the closest suns).
-	m.set_shader_parameter("c_salt", Vector3(0.74, 0.7, 0.62))
+	# Salt crust reads as crust, not a white glare (it was overbright under the closest suns; at 0.74 it
+	# still came out pure white on a graphics card, its cracks and texture gone).
+	m.set_shader_parameter("c_salt", Vector3(0.42, 0.375, 0.305))
 	m.set_shader_parameter("pan_amt", 0.0)
 	return m
 
@@ -271,8 +290,8 @@ static func mat(key: String) -> Material:
 			gk.uv1_triplanar = true
 			gk.uv1_scale = Vector3.ONE * 0.12
 			gk.metallic = 0.35
-			gk.roughness = 0.07
-			gk.metallic_specular = 0.9
+			gk.roughness = 0.18  # (0.07 threw both suns back as one white blaze)
+			gk.metallic_specular = 0.5
 			gk.emission_enabled = true
 			gk.emission = Color(0.1, 0.3, 0.26)
 			gk.emission_energy_multiplier = 0.2
@@ -283,6 +302,8 @@ static func mat(key: String) -> Material:
 			var oa: Color = _pal("oasis", Color(0.1, 0.55, 0.54))
 			wm.set_shader_parameter("oasis_deep", Vector3(oa.r, oa.g, oa.b) * 0.45)
 			wm.set_shader_parameter("oasis_shallow", Vector3(oa.r, oa.g, oa.b) * 1.3 + Vector3(0.1, 0.1, 0.1))
+			wm.set_shader_parameter("sludge", Vector3(0.2, 0.15, 0.09))
+			wm.set_shader_parameter("salt", Vector3(0.46, 0.42, 0.34))  # as the salt floor: paler came out pure white
 			m = wm
 		_:
 			m = StandardMaterial3D.new()
@@ -332,6 +353,7 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 	_g_rings = rings
 	_g_spokes = spokes
 	_g_radius = radius
+	tmat.set_shader_parameter("rim_m", radius)
 	for j: int in spokes + 1:
 		var a: float = TAU * float(j % spokes) / spokes
 		var bank := smoothstep(0.10, 0.24, _path_angle(a)) if in_mine > 0.5 else 1.0
@@ -342,9 +364,10 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 			var drift: float = (nz.get_noise_2d(p.x, p.z) * 0.5 + 0.5) * 0.9 * smoothstep(0.45, 0.85, f)
 			# The troughs stay above 0: the globe's own ground lies there and would show through them.
 			var ripple: float = (1.0 + sin((p.x * 0.8 + p.z * 0.6) * 0.9 + nz.get_noise_2d(p.x * 3.0, p.z * 3.0) * 3.0)) * 0.05 * smoothstep(0.3, 0.6, f)
-			p.y = GROUND_LIFT_M + bank * (drift + ripple) - 0.6 * smoothstep(0.85, 1.0, f)
+			p.y = GROUND_LIFT_M + bank * _level(p) * (drift + ripple) - 0.6 * smoothstep(0.85, 1.0, f)
 			st.set_color(Color(0.0 if in_mine > 0.5 else 0.3, 1.0, 0.5, in_mine))
 			st.set_uv(Vector2(a * rr, rr))
+			st.set_uv2(Vector2(radius * f, 0.0))
 			st.add_vertex(p)
 			_gv.append(p)
 	for j: int in spokes:
@@ -359,6 +382,21 @@ static func _ground(site: Node3D, tmat: ShaderMaterial, radius: float, in_mine: 
 	mi.mesh = st.commit()
 	mi.material_override = tmat
 	site.add_child(mi)
+
+
+## 0 on the level ground under a big thing, 1 out in the drifts.
+static func _level(p: Vector3) -> float:
+	var k: float = 1.0
+	for f: Vector3 in _flats:
+		k = minf(k, smoothstep(f.z, f.z + 4.0, Vector2(p.x - f.x, p.z - f.y).length()))
+	if _cordon:
+		k = minf(k, smoothstep(1.2, 4.0, absf(Vector2(p.x / CORDON.x, p.z / CORDON.y).length() - 1.0) * CORDON.y))
+	return k
+
+
+## A place on the sand itself, for what stands or lies out in the drifts.
+static func on_sand(p: Vector3) -> Vector3:
+	return Vector3(p.x, p.y + ground_y(p.x, p.z), p.z)
 
 
 ## The height of the site's ground patch at a site-local (x, z): the same triangles the patch
@@ -579,7 +617,7 @@ static func _scatter(site: Node3D, radius: float, clear_r: float, stage: int, re
 			continue
 		if not lists.has(id):
 			lists[id] = []
-		(lists[id] as Array).append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * lie * Basis.from_scale(Vector3(big, big * (0.6 if big > 3.0 else 1.0), big)), Vector3(cos(a) * d, -0.05, sin(a) * d)))
+		(lists[id] as Array).append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * lie * Basis.from_scale(Vector3(big, big * (0.6 if big > 3.0 else 1.0), big)), on_sand(Vector3(cos(a) * d, -0.05, sin(a) * d))))
 	for id: String in lists:
 		_mm(site, OchreProps.rubble() if id == RUBBLE else junk[id], lists[id], 300.0, id == RUBBLE)
 	# Boulders stay (natural); a ring of them where the patch meets the land.
@@ -593,7 +631,7 @@ static func _scatter(site: Node3D, radius: float, clear_r: float, stage: int, re
 			continue
 		if _avoided(Vector2(cos(a) * d, sin(a) * d)):
 			continue  # no boulder in a building, on a lane or on the rails
-		(rocks[i % 3] as Array).append(Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3.ONE * s), Vector3(cos(a) * d, -s * 0.15, sin(a) * d)))
+		(rocks[i % 3] as Array).append(Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3.ONE * s), on_sand(Vector3(cos(a) * d, -s * 0.15, sin(a) * d))))
 	for k: int in 3:
 		_mm(site, OchreProps.boulder(k + 1), rocks[k], 500.0, true, _pal(["ochre", "terracotta", "cream"][k], Color(0.8, 0.5, 0.3)).lerp(Color(0.8, 0.6, 0.42), 0.25))
 	_plants(site, radius, clear_r, restore, rng)
@@ -628,7 +666,7 @@ static func _plants(site: Node3D, radius: float, clear_r: float, restore: float,
 				k = j
 				break
 		var s: float = rng.randf_range(0.8, 1.25) * (1.0 if k < 2 else 1.4)
-		(lists[k] as Array).append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * s), Vector3(cos(a) * d, -0.05, sin(a) * d)))
+		(lists[k] as Array).append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * s), on_sand(Vector3(cos(a) * d, -0.05, sin(a) * d))))
 	for k: int in kinds.size():
 		_mm(site, kinds[k][0], lists[k], 400.0, k < 2)
 
@@ -656,7 +694,7 @@ static func _mm(site: Node3D, mesh: Mesh, xfs: Array, vis: float, shadows: bool,
 # --- Kit helpers (art/kit, Moon Sweepers bar) -------------------------------------------------------------
 
 ## Ochre's kit palette: sand-white shells, oxide-red accents, ledger-yellow rails.
-const KIT_PALETTE: Dictionary = {"main": "white", "accent": "red", "pipe": "orange", "rail": "yellow", "pole": "slate",
+const KIT_PALETTE: Dictionary = {"main": "#c4b8a2", "accent": "red", "pipe": "orange", "rail": "yellow", "pole": "slate",
 	"crate": "#c8743a", "barrel": "red", "broken_main": "#8a7a64", "broken_accent": "#5e3426", "flower_a": "#e86a3a", "flower_b": "#f2d8a0"}
 
 
@@ -725,9 +763,9 @@ static func ore_silo(b: KitMesh.Builder, t: Transform3D, stage: int) -> void:
 		b.add("paint:accent", KitMesh.lathe(PackedVector3Array([Vector3(4.4, 0, 0), Vector3(4.4, 0.3, 1), Vector3(1.0, 1.9, 1), Vector3(0.6, 2.1, 0)]), 28), X.call(Vector3(0, 17.2, 0)))
 		KitProps.vent(b, X.call(Vector3(0, 19.3, 0.6), Vector3(-90, 0, 0)), Vector2(0.9, 0.6))
 	KitProps.ladder(b, X.call(Vector3(0, 0.7, 4.35)), 16.4)
-	for k: int in 6:
-		b.rod("paint:rail", t * Vector3(-0.5, 3.0 + k * 2.6, 4.35), t * Vector3(-0.5, 3.0 + k * 2.6, 5.0), 0.04)
-		b.rod("paint:rail", t * Vector3(0.5, 3.0 + k * 2.6, 4.35), t * Vector3(0.5, 3.0 + k * 2.6, 5.0), 0.04)
+	for k: int in range(1, 6):  # the lowest pair held on to the air beside the hopper
+		b.rod("paint:rail", t * Vector3(-0.5, 3.0 + k * 2.6, 4.1), t * Vector3(-0.5, 3.0 + k * 2.6, 5.0), 0.04)
+		b.rod("paint:rail", t * Vector3(0.5, 3.0 + k * 2.6, 4.1), t * Vector3(0.5, 3.0 + k * 2.6, 5.0), 0.04)
 	b.decal("label_scrap", Vector2(3.0, 0.75), X.call(Vector3(0, 13.5, 4.33)))
 	b.decal("num_01", Vector2(1.2, 1.2), X.call(Vector3(-2.2, 10.5, 3.7), Vector3(0, -30, 0)))
 	# Conveyor gallery: a boxed truss with a walkway, down to a transfer tower by the yard.
@@ -869,22 +907,22 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 	_avoid.append([Vector2(2.0, -7.0), 7.0])
 	# Yard clutter: crate stacks, barrels, lamp posts, a hazard barrier line.
 	var crates: Array = [Vector3(-11.0, 0, 8.5), Vector3(9.0, 0, 9.0)] if not start else [Vector3(-14.5, 0, 12.5), Vector3(13.5, 0, 13.0)]
-	KitProps.crate_stack(b, KitMesh.xf(crates[0], Vector3(0, 20, 0)), 5, st)
-	KitProps.crate_stack(b, KitMesh.xf(crates[1], Vector3(0, -15, 0)), 3, st)
+	KitProps.crate_stack(b, KitMesh.xf(on_sand(crates[0]), Vector3(0, 20, 0)), 5, st)
+	KitProps.crate_stack(b, KitMesh.xf(on_sand(crates[1]), Vector3(0, -15, 0)), 3, st)
 	var bz: float = -9.5 if not start else -13.5
 	for k: int in 5:
-		KitProps.barrel(b, KitMesh.xf(Vector3(-13.5 + k * 0.75, 0, bz)), "paint:barrel", stage <= 1 and k % 2 == 1)
+		KitProps.barrel(b, KitMesh.xf(on_sand(Vector3(-13.5 + k * 0.75, 0, bz))), "paint:barrel", stage <= 1 and k % 2 == 1)
 	if not start:  # the start yard has its own corner lamps (lamps_0..3)
 		for p: Vector3 in [Vector3(-14.5, 0, 11.5), Vector3(14.5, 0, -11.0) if variant == "" else Vector3(-14.5, 0, -11.0), Vector3(14.0, 0, 11.5)]:
-			KitProps.lamp_post(b, KitMesh.xf(p), 4.5, st)
+			KitProps.lamp_post(b, KitMesh.xf(on_sand(p)), 4.5, st)
 	var hz: float = 12.6 if not start else 14.2
 	for k: int in 6:
-		b.box("hazard", Vector3(1.6, 0.8, 0.35), KitMesh.xf(Vector3(-6.0 + k * 1.9, 0.4, hz), Vector3(0, 0, (8.0 if stage <= 1 and k % 3 == 0 else 0.0))))
+		b.box("hazard", Vector3(1.6, 0.8, 0.35), KitMesh.xf(on_sand(Vector3(-6.0 + k * 1.9, 0.4, hz)), Vector3(0, 0, (8.0 if stage <= 1 and k % 3 == 0 else 0.0))))
 	if stage <= 1 and not start:
 		KitProps.debris(b, KitMesh.xf(Vector3(0, 0, 0)), 13.0, 40)
 	if stage >= 4:
 		for k: int in 4:
-			KitProps.planter(b, KitMesh.xf(Vector3(-9.0 + k * 3.0, 0, 11.0 if not start else 15.5)), 2.2, st)
+			KitProps.planter(b, KitMesh.xf(on_sand(Vector3(-9.0 + k * 3.0, 0, 11.0 if not start else 15.5))), 2.2, st)
 		if variant == "" or variant == "bench":
 			for k: int in 6:
 				KitProps.solar_panel(b, KitMesh.xf(Vector3(24.0, 0, -2.0 + k * 2.6), Vector3(0, 90, 0)), Vector2(2.4, 1.4), st, 1.2)
@@ -965,21 +1003,21 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 	var b := KitMesh.Builder.new(3100 + stage, KIT_PALETTE, st)
 	for k: int in 18:
 		var a: float = TAU * k / 18.0
-		var p := Vector3(cos(a) * 34.0, 0, sin(a) * 30.0)
+		var p := Vector3(cos(a) * CORDON.x, 0, sin(a) * CORDON.y)
 		var tilt: float = (_rng.randf_range(-35.0, 35.0) if stage <= 1 and k % 3 == 0 else 0.0)
 		b.box("hazard", Vector3(1.8, 0.75, 0.3), KitMesh.xf(p + Vector3(0, 0.38, 0), Vector3(tilt, -rad_to_deg(a) + 90.0, 0)))
-	KitProps.crate_stack(b, KitMesh.xf(Vector3(16.0, 0, -5.0), Vector3(0, 30, 0)), 5, st)
+	KitProps.crate_stack(b, KitMesh.xf(on_sand(Vector3(16.0, 0, -5.0)), Vector3(0, 30, 0)), 5, st)
 	for k: int in 4:
-		KitProps.barrel(b, KitMesh.xf(Vector3(18.0 + k * 0.8, 0, -1.5)), "paint:barrel", stage <= 1 and k % 2 == 0)
+		KitProps.barrel(b, KitMesh.xf(on_sand(Vector3(18.0 + k * 0.8, 0, -1.5))), "paint:barrel", stage <= 1 and k % 2 == 0)
 	if stage <= 1:
 		KitProps.debris(b, KitMesh.xf(Vector3(4.0, 0, 6.0)), 18.0, 50)
 	else:
 		for p: Vector3 in [Vector3(26.0, 0, -6.0), Vector3(-24.0, 0, 16.0), Vector3(6.0, 0, 27.0)]:
-			KitProps.lamp_post(b, KitMesh.xf(p), 4.5, st)
+			KitProps.lamp_post(b, KitMesh.xf(on_sand(p)), 4.5, st)
 		_kb(site, "module_small", Vector3(-25.0, 0, 11.0), 60.0, stage, 61)
 	if stage >= 4:
 		for k: int in 5:
-			KitProps.planter(b, KitMesh.xf(Vector3(-14.0 + k * 3.0, 0, 22.0), Vector3(0, 10, 0)), 2.2, st)
+			KitProps.planter(b, KitMesh.xf(on_sand(Vector3(-14.0 + k * 3.0, 0, 22.0)), Vector3(0, 10, 0)), 2.2, st)
 	_kit_commit(site, b, stage, "Cordon")
 
 
@@ -1090,6 +1128,7 @@ static func _pit(site: Node3D, tmat: ShaderMaterial, stage: int, restore: float,
 	pond.mesh = disc
 	pond.position = Vector3(0, -steps * step_h + 0.15, 0)
 	var wm: ShaderMaterial = (mat("water") as ShaderMaterial).duplicate()
+	wm.set_shader_parameter("pond_r", disc.top_radius)
 	wm.set_shader_parameter("clean", clampf(restore * 2.5, 0.0, 1.0) if stage >= 2 else 0.0)
 	pond.material_override = wm
 	site.add_child(pond)
@@ -1170,6 +1209,7 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 	pond.mesh = disc
 	pond.position = Vector3(0, 0.05, 0)
 	var wm: ShaderMaterial = (mat("water") as ShaderMaterial).duplicate()
+	wm.set_shader_parameter("pond_r", disc.top_radius)
 	wm.set_shader_parameter("clean", clampf(restore * 2.0, 0.0, 1.0) if stage >= 2 else 0.05)
 	pond.material_override = wm
 	if variant == "glass":  # Sun-Glass Flats: the pan is one sheet of fused glass, not water (OchreHubs.glass_works)
@@ -1251,12 +1291,12 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 		KitProps.tank(okb, KitMesh.xf(Vector3(25.0, 0, 2.0)), 1.6, 4.0, "paint:main", ost)
 		for k: int in 3:
 			var a: float = TAU * k / 3.0 + 1.2
-			KitProps.lamp_post(okb, KitMesh.xf(Vector3(cos(a) * 32.0, 0, sin(a) * 32.0)), 4.5, ost)
+			KitProps.lamp_post(okb, KitMesh.xf(on_sand(Vector3(cos(a) * 32.0, 0, sin(a) * 32.0))), 4.5, ost)
 	if stage >= 4 and variant != "glass":  # the flats have no beds to water
 		for k: int in 3:
 			var a: float = TAU * k / 3.0 + 0.2
-			KitProps.pipe_run(okb, Transform3D.IDENTITY, PackedVector3Array([Vector3(25.0, 0.4, 2.0), Vector3(cos(a) * 22.0, 0.4, sin(a) * 22.0), Vector3(cos(a) * 12.5, 0.4, sin(a) * 12.5)]), 0.12, "paint:pipe")
-			KitProps.planter(okb, KitMesh.xf(Vector3(cos(a + 0.5) * 27.0, 0, sin(a + 0.5) * 27.0), Vector3(0, -rad_to_deg(a + 0.5), 0)), 2.4, ost)
+			KitProps.pipe_run(okb, Transform3D.IDENTITY, PackedVector3Array([on_sand(Vector3(25.0, 0.14, 2.0)), on_sand(Vector3(cos(a) * 22.0, 0.14, sin(a) * 22.0)), on_sand(Vector3(cos(a) * 12.5, 0.14, sin(a) * 12.5))]), 0.12, "paint:pipe")
+			KitProps.planter(okb, KitMesh.xf(on_sand(Vector3(cos(a + 0.5) * 27.0, 0, sin(a + 0.5) * 27.0)), Vector3(0, -rad_to_deg(a + 0.5), 0)), 2.4, ost)
 	if stage <= 1:
 		KitProps.debris(okb, KitMesh.xf(Vector3(0, 0.05, 0)), 9.0, 22)
 		for k: int in 3:

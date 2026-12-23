@@ -4,6 +4,7 @@ extends RefCounted
 ## puts Lumi at that world point and reports what is around it: TargetReach's verdict there
 ## (with colliders), a flood over free ground (colliders counted) out to 20 m, and every solid
 ## collider within 7 m with its node path. For checking a spot the autoplay bot logged as a trap.
+## (--spot-probe-step=M: other steps than half a metre; --spot-probe-foot: he walks only, no hops)
 ## --spot-probe-drop=R: then drops Lumi on every half metre within R m and tries to walk and hop away
 ## with the player's own keys; prints each place he can't leave.
 ## --spot-probe-wait=S: seconds before the probe (default 4 + 40 a hop). Prints [spot] lines and quits.
@@ -164,14 +165,17 @@ static func _drop_test(patch: CharacterBody3D, p: Vector3, r: float) -> void:
 	var f: Basis = SphereGrid.frame(p.normalized())
 	var tried: int = 0
 	var shut: int = 0
-	var n: int = int(r / 0.5)
+	var netted: int = 0
+	var step: float = maxf(DevHooks.get_f("spot-probe-step", 0.5), 0.05)
+	var hops: bool = not DevHooks.has("spot-probe-foot")
+	var n: int = int(r / step)
 	for zi: int in range(-n, n + 1):
 		for xi: int in range(-n, n + 1):
 			if Vector2(xi, zi).length() > n:
 				continue
 			tried += 1
-			var q: Vector3 = p + (f.x * xi + f.z * zi) * 0.5
-			patch.global_position = q + q.normalized() * 3.0
+			var q: Vector3 = p + (f.x * xi + f.z * zi) * step
+			patch.global_position = q + q.normalized() * (3.0 if xi != 0 or zi != 0 else 0.0)  # the spot itself as given
 			patch.velocity = Vector3.ZERO
 			for k: int in 70:
 				await tree.physics_frame
@@ -182,11 +186,15 @@ static func _drop_test(patch: CharacterBody3D, p: Vector3, r: float) -> void:
 				for a: String in keys:
 					Input.action_press(a)
 				for k: int in 60:
-					if k == 8 or k == 38:
+					if hops and (k == 8 or k == 38):
 						Input.action_press("jump")
 					elif k == 20 or k == 50:
 						Input.action_release("jump")
+					var before: Vector3 = patch.global_position
 					await tree.physics_frame
+					if patch.global_position.distance_to(before) > 1.5:
+						netted += 1
+						print("[spot] drop: only the safety net freed him, at %s%s" % [before.snappedf(0.01), _on_outpost(patch, before)])
 					var off: Vector3 = patch.global_position - at
 					if (off - at.normalized() * off.dot(at.normalized())).length() > 2.5:
 						free = true
@@ -198,9 +206,17 @@ static func _drop_test(patch: CharacterBody3D, p: Vector3, r: float) -> void:
 					break
 			if not free:
 				shut += 1
-				print("[spot] drop: can't leave (%.1f, %.1f), stands at %s, %s" % [xi * 0.5, zi * 0.5, at, _held_by(patch)])
+				print("[spot] drop: can't leave (%.1f, %.1f), stands at %s, %s" % [xi * step, zi * step, at, _held_by(patch)])
 	Engine.time_scale = scale_was
-	print("[spot] drop: %d places tried, %d can't be left  %s" % [tried, shut, "PASS" if shut == 0 else "FAIL"])
+	print("[spot] drop: %d places tried, %d can't be left, %d only with the safety net  %s" % [tried, shut, netted, "PASS" if shut == 0 else "FAIL"])
+
+
+## The place in the frame of the outpost it is on, "" away from any.
+static func _on_outpost(patch: Node3D, at: Vector3) -> String:
+	for n: Node in patch.get_tree().root.find_children("Outpost*", "Node3D", true, false):
+		if n is Outpost and (n as Node3D).global_position.distance_to(at) < 9.0:
+			return ", %s in %s's frame" % [(n as Node3D).to_local(at).snappedf(0.01), n.name]
+	return ""
 
 
 ## What keeps him where he is, for the report of a place he can't leave.

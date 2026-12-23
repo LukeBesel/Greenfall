@@ -19,7 +19,7 @@ const STATIC_S: float = 0.35
 const FRAMES: Array[Dictionary] = [
 	{"kind": "green", "caption": "OLD TOWN IN BLOOM: SEED SWAP THIS SATURDAY"},
 	{"kind": "rigs", "caption": "MINING RIGS LAND ON EVERY WORLD"},
-	{"kind": "trash", "caption": "THE SYSTEM IS STRIP-MINED. THE WASTE STAYS HERE"},
+	{"kind": "trash", "caption": "ALL FIVE WORLDS MINED OUT. THE WASTE STAYS HERE"},
 	{"kind": "evac", "caption": "EVACUATION: ALL RESIDENTS TO THE CRADLE"},
 	{"kind": "empty", "caption": "OLD TOWN, TONIGHT. A SIGN ON THE TOWN HALL"},
 	{"kind": "static", "caption": "SIGNAL LOST"},
@@ -144,6 +144,8 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if StoryScene.screen_over(world):
+		return
 	if _t > 0.5 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel")):
 		get_viewport().set_input_as_handled()
 		close()
@@ -153,6 +155,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if _done:
+		return
+	if StoryScene.screen_over(world):
 		return
 	_t += delta
 	_lock(true)  # a pause menu closed over it gave the controls back

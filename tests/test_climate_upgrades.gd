@@ -2,6 +2,8 @@ extends GutTest
 ## Fit weather gear at a workbench, fly with it and revisit older local saves.
 ## Travel with a null tree runs the actual arrival kit without loading a scene.
 
+const Ways := preload("res://tests/support/ways.gd")
+
 const AC := "air_conditioner"
 const HEAT := "heater"
 var _state: Dictionary
@@ -91,6 +93,7 @@ func test_both_levels_have_real_local_prices_and_travel_with_lumi() -> void:
 	assert_eq(GameState.level_of("belt_speed"), 0, "the conveyor stays at its yard")
 	assert_true(_row(HEAT).is_empty())
 	Homeward.hud_override = Homeward.leave_pct(2)
+	Ways.told()
 	assert_eq(_row(HEAT)["state"], "ready")
 	assert_eq(Economy.buy_upgrade(HEAT, 0), 1, "only the first level before the first Rime wake")
 	_arrive("rime")
