@@ -235,7 +235,8 @@ func _count_drive() -> void:
 		return
 	var len_m: float = _stop_m[leg + 1] - _leave_m[leg]
 	var k: float = (float(_state["at"]) - _leave_m[leg]) / len_m
-	var n: int = TENTHS if k > 0.999 else clampi(int(k * TENTHS), 0, TENTHS - 1)
+	var there: bool = float(_state["at"]) > _stop_m[leg + 1] - 14.0  # Lumi may be standing on his last metres
+	var n: int = TENTHS if there else clampi(int(k * TENTHS), 0, TENTHS - 1)
 	if n > int(GameState.stats.get(DRIVES[leg], 0)):
 		GameState.stats[DRIVES[leg]] = n
 		_save()
@@ -737,7 +738,7 @@ func _mark(def: Dictionary) -> Array:
 	var next: int = _next_snag()
 	if next >= 0 and float(_snags[next]["m"]) < minf(at + 260.0, _limit()):
 		return [_frame_at(float(_snags[next]["m"])).origin, true]
-	return [_frame_at(minf(ceilf((at + 40.0) / 60.0) * 60.0, _limit())).origin, false]
+	return [_beside(minf(ceilf((at + 40.0) / 60.0) * 60.0, _limit()), Vector2(6.0, 0.0)).origin, false]  # out of his way
 
 
 func _pad(site: int) -> Vector3:

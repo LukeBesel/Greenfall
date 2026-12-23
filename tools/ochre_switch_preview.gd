@@ -3,6 +3,7 @@ extends Node
 ##   --ochre-lamp-walk[=roads]  from the act's first step: Lumi walks the card's marker and lights the
 ##                              roads (default 2), then stops; --autoplay does the walking.
 ##   --ochre-haul=60 (minutes)  every road lit and the switch thrown: the last order (ochre_last_haul.gd).
+##   --ochre-haul-shots=DIR     pictures of the last order: a gate, a loading place, the last scene.
 ##   --ochre-lamp-shots=DIR     every road lit, at dusk: Lumi stands on four of them, a picture of each.
 ##   --ochre-switch[=DIR]       every road lit: Lumi stands at the tower and throws the switch; DIR
 ##                              (absolute) gets a picture a second.
@@ -40,6 +41,8 @@ func _run() -> void:
 		_say("%s: %d lamps, the card asks for %s" % [r["key"], r["n"], step.get("target")], int(step.get("target", 0)) == int(r["n"]))
 	if DevHooks.has("ochre-lamp-walk"):
 		await _walk(w, steps)
+	elif DevHooks.has("ochre-haul-shots"):
+		await _haul_shots(w, steps)
 	elif DevHooks.has("ochre-haul"):
 		await _haul(w, steps)
 	elif DevHooks.has("ochre-lamp-shots"):
@@ -97,6 +100,68 @@ func _haul(_w: Node, steps: Objectives) -> void:
 			last = at
 			print("[ochre-lamps] %.0f s  card %s  truck %.0f m, %.0f m from Lumi, speed %.1f, snag %d, fallen %.0f" % [t, at, haul._state["at"], haul.truck.global_position.distance_to(line.land.focus.global_position) if haul.truck != null else -1.0, haul._speed, haul._next_snag(), haul._state["off"]])
 	_say("load 42 is delivered in %.1f minutes" % (t / 60.0), GameState.flags.get(OchreLastHaul.DONE, false))
+
+
+func _haul_shots(w: Node, steps: Objectives) -> void:
+	_light_all()
+	GameState.flags[OchreLampLine.DONE] = true
+	var haul: OchreLastHaul = line._haul
+	var lumi: Patch = w.get("patch") as Patch
+	var gate: int = 1
+	haul._state["load_glass"] = "111111"
+	# [step, metres on his road, camera from him (left, up, ahead), what it looks at]
+	for shot: Array in [["ochre_haul_spring", float(haul._snags[gate]["m"]) - 14.0, Vector3(9, 4.5, -13), Vector3(0, 1.5, 12)], ["ochre_load_green", haul._leave_m[1], Vector3(13, 5.0, 12), Vector3(0, 1.5, 0)]]:
+		_to_step(steps, shot[0])
+		haul._state["at"] = shot[1]
+		(haul._state["done"] as Array).clear()
+		for i: int in haul._snags.size():
+			if float(haul._snags[i]["m"]) < float(shot[1]):
+				(haul._state["done"] as Array).append(i)
+		_dusk(w, haul._frame_at(shot[1]).origin)
+		var at: Transform3D = haul._beside(shot[1], Vector2(4.5, 8.0))
+		lumi.place_on_sphere(at.origin + at.basis.y * 0.5, at.basis.z)
+		haul._tend()
+		haul.truck.global_transform = haul._frame_at(shot[1])
+		haul._show_cargo()
+		haul.set_process(false)
+		for i: int in 4:
+			await get_tree().create_timer(1.0).timeout
+			haul._tend()
+		await _shoot(w, haul._frame_at(shot[1]), shot[2], shot[3])
+		haul.set_process(true)
+	_to_step(steps, "ochre_garden")
+	haul._state["load_green"] = "111111"
+	haul._state["at"] = haul._along[-1]
+	haul._state["garden"] = "111110"
+	haul.truck.global_transform = haul._frame_at(haul._along[-1])
+	OrbitSites.of(w).hop_to(5)
+	for i: int in 90:
+		await get_tree().create_timer(1.0).timeout
+		if haul._things.has("garden:5") and not OrbitSites.of(w).hop.flying:
+			break
+	await get_tree().create_timer(4.0).timeout
+	haul._plant(5)
+	for i: int in 26:
+		await _picture("ochre-haul-shots")
+
+
+func _dusk(w: Node, at: Vector3) -> void:
+	var sky: SkyDirector = w.get("sky_director") as SkyDirector
+	sky.time_of_day = OchreLampSwitch.DUSK
+	sky.spin = sky.phase_for(OchreLampSwitch.DUSK, at)
+	sky.frozen = true
+
+
+func _shoot(w: Node, f: Transform3D, from: Vector3, to: Vector3) -> void:
+	var cam := Camera3D.new()
+	w.add_child(cam)
+	cam.fov = 58.0
+	cam.far = 7000.0
+	cam.look_at_from_position(f * from, f * to, f.origin.normalized())
+	cam.make_current()
+	await get_tree().create_timer(1.0).timeout
+	await _picture("ochre-haul-shots")
+	cam.queue_free()
 
 
 func _stand(w: Node) -> void:
