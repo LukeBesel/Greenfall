@@ -387,6 +387,10 @@ void fragment() {
 		float el = clamp(dot(rv, up) + sl * 2.0, 0.0, 1.0);
 		vec3 sky = mix(sky_hor, sky_zen, mix(0.3, 0.05, sky_low) + mix(0.7, 0.95, sky_low) * smoothstep(0.0, mix(0.45, 0.85, sky_low), el));  // [first-hour] low sun: the warm band reaches higher in the mirror
 		fres = min(1.0, fres + 0.16 * sky_low);
+		// Where the lake surface ends it mirrors as that surface does (river_surface.gdshaderinc), and
+		// takes its own calmer mirror farther out: the last near cells stood out as pale hexagons.
+		float meet = 1.0 - far_m;
+		fres = mix(fres, min(1.0, 0.16 + 0.14 * sky_low + 0.83 * pow(1.0 - ndv, 2.8)), meet);
 		sky = mix(sky, vec3(dot(sky, vec3(0.3, 0.5, 0.2))) * vec3(0.9, 0.96, 1.0), 0.35 * (1.0 - c) * (1.0 - sky_low));  // dirty water: a greyed sky, as the near surface
 		vec3 rvh = rv - up * dot(rv, up);  // [first-hour] the low sun's glow in the water (as sphere_water.gdshader)
 		vec3 sdh = sun_dir - up * dot(sun_dir, up);
@@ -398,7 +402,7 @@ void fragment() {
 		sky = mix(sky, sun_col * vec3(1.0, 0.88, 0.72), toward * 0.62);
 		sky *= mix(0.64, 1.46, facet);
 		float matte = (1.0 - foam * 0.8) * (1.0 - scum_w * 0.6);
-		wem = sky * min(fres, mix(0.9, mix(0.8, 0.88, sky_low), sky_day)) * mix(0.5, mix(0.72, 0.82, sea), c) * matte * mix(1.5, 1.0, sky_day);
+		wem = sky * min(fres, mix(0.9, mix(0.8, 0.88, sky_low), sky_day)) * mix(mix(0.5, mix(0.72, 0.82, sea), c), mix(0.78, 0.82, c), meet) * matte * mix(1.5, 1.0, sky_day);
 		vec3 hv = normalize(sun_dir + vw);
 		float nh = clamp(dot(nw, hv), 0.0, 1.0);
 		float es = mix(140.0, 600.0, c);
