@@ -18,7 +18,56 @@ Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do th
 
 - Done on 76c06353: jobs 1, 2 and 3 of the list as it was then.
 - The list changed at 9ad22c41. Done on 01e4c5ca: its jobs 1 (ten starts), 2 (closing) and 3 (speed).
-- Next: job 0 (the real Windows build) on 3876a68a or newer, then 4 (opening film) and 5 (play Planet 1 past the rocket repair).
+- Done on 3876a68a: job 0 (the real Windows build).
+- Next: job 4 (opening film), then 5 (play Planet 1 past the rocket repair).
+
+## Session 5, 22 December 2026 (late night): the real Windows build
+
+**Tested:** `team/lead` at 3876a68a, merged into `team/playtest` as 98017bfb. Exported "Windows Desktop", release, Godot 4.7.2: `Greenfall.exe` 104 MB and `Greenfall.pck` 823 MB. 1280x720 window. Charger read as connected each time I checked.
+
+**It opens, reaches the title, starts a new game, plays, saves and closes.** Three starts, no error in the logs.
+
+![The Windows build on Low, after about a minute of play](playtest/s5_windows_build.jpg)
+
+### Problems, worst first
+
+1. **`tools/make_builds.sh` cannot make the Windows build on Windows.** It stopped after 13 minutes with `tools/check_export.sh: line 10: ditto: command not found` (exit code 127). `ditto` exists only on a Mac, and the Mac app is made first, so the script never reaches Windows. Further down it also needs `zip`, which Git Bash here does not have. I exported the preset directly instead: 153 s, exit code 0.
+2. **About 22 FPS on Low.** See below.
+3. **A new game stops for about 3 s while it loads.** The longest frame was 3.3 s and 3.1 s, and Windows marked the window as not responding for a moment in the second one.
+4. **The import crashed again**, inside the build script (`Segmentation fault`). The script tried again by itself and got through. That is twice tonight.
+
+### Times
+
+| | First start | Second start | From source, 01e4c5ca |
+|---|---|---|---|
+| First picture | 3.6 s | 3.1 s | about 3 s |
+| Scripts ready | 24.2 s | 29.7 s | 79 to 82 s |
+| **Title** | **about 35 s** | **about 39 s** | about 90 to 94 s |
+| **New Game to the film** | **47.2 s** | **35.2 s** | 41.7 s |
+| Longest frame in that load | 3.3 s | 3.1 s | 4.2 s |
+
+- **The slow start is mostly a matter of running from source.** The build reaches the title in well under half the time.
+- "New Game to the film" is the load in the log. I skipped the film with Esc, and play began right after.
+- The first start had a black window for up to 2.7 s before the first picture.
+- This laptop has run the game from source many times and both share one user folder, so **a player's very first start may be slower: UNTESTED**.
+
+### Speed and options
+
+Third start, with `--print-fps -- --no-intro --quality=0`: it went straight into the last save, 61 s after I started it. I walked and scooped with the keyboard.
+
+| | Average FPS | Lowest second |
+|---|---|---|
+| First minute | 20.6 | 13 |
+| After a minute (48 s) | **22.4** | 18 |
+
+Closing took 0.42 s, 0.21 s and 0.19 s, by close message from the pause menu.
+
+### Windows warning and docs/BUILDS.md
+
+- No Windows warning. But I started it from a script, on the computer that made it. **A downloaded zip opened by double-click is UNTESTED**, and `Greenfall.exe` is not signed, so expect "Windows protected your PC".
+- docs/BUILDS.md says the builds are made with `tools/make_builds.sh`. It should say that this needs a Mac.
+- Right in docs/BUILDS.md: the save folder, and the options after a lone `--`.
+- Not tried: joining the parts, the checksum, Extract All, `--rendering-driver opengl3`.
 
 ## Session 4, 22 December 2026 (late night): the loading screen fix
 
