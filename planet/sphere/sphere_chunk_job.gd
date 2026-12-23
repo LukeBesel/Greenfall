@@ -1,8 +1,8 @@
 class_name SphereChunkJob
 extends RefCounted
 ## [sgrid] Builds one ground chunk's arrays (mesh, collision faces, hex outlines) off the main
-## thread. Reads only immutable data: the grid, the terrain (sites are copy-on-write) and a
-## copy-on-write reference to the per-cell state array taken when the job was made.
+## thread. Reads only data nobody changes: the grid, the terrain (its site list is replaced, never edited) and
+## its own copy of the per-cell state array, taken when the job was made.
 ##
 ## LOD 0: each hex is a 24-triangle fan (centre, spoke mids, corners, edge mids); every vertex
 ##        carries its noise-warped owner cell in UV2.x, so ground borders wander instead of
