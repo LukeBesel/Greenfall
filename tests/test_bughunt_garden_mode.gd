@@ -276,3 +276,14 @@ func test_no_garden_mode_in_a_rocket_flight() -> void:
 		_placer().close()
 		assert_false(_input_on(), "and leaving it does not give Lumi the keys in the air (%s)" % _state())
 	_world.set("launching", false)
+
+
+func test_a_story_film_waits_for_garden_mode() -> void:
+	var cc: CoreCharge = _world.get("core_charge")
+	assert_true(bool(cc.call("_quiet")), "in play a Bloom Core beat may start")
+	assert_true(await _open_garden(), "Garden Mode opens")
+	assert_true(_world.any_modal_open(), "Garden Mode holds story beats back like any screen that takes Lumi's keys")
+	assert_false(bool(cc.call("_quiet")), "a Bloom Core beat's film does not start over Garden Mode (its end showed the HUD and gave Lumi the keys under the placer)")
+	await _tap("pause")
+	_play_is_back("Esc")
+	assert_true(bool(cc.call("_quiet")), "and may again once Garden Mode is left")
