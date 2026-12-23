@@ -46,7 +46,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		"museum":
 			await _museum(so)
 		"crews":
-			_crews()
+			_crews(so)
 		"visit":
 			await _visit(so, int(DevHooks.get_f("whole-game-to", 0.0)))
 		_:
@@ -251,7 +251,14 @@ static func _visited(k: int) -> void:
 		WalkPlanets._check(Museum.unlocked(str(Homeward.planet_def(j).get("id", ""))), "%s's Museum is unlocked" % pn)
 
 
-static func _crews() -> void:
+static func _crews(so: SliceOrbit) -> void:
+	var sm: SiteManager = so.sites.sm
+	for i: int in sm.sites.size():
+		if sm.built[i] != 0:
+			var c: Vector2i = sm.region_counts(i)
+			print("%s here, %s: %d of %d cells clean round it, %d robots" % [TAG, so.sites.site_name(i), c.x, c.y,
+				WalkBases._staff(so).filter(func(n: String) -> bool: return n.begins_with("%d/" % int(sm.sites[i]["cell"]))).size()])
+	print("%s the card: %s" % [TAG, str((so.w.get("objectives") as Objectives).current().get("text", ""))])
 	for w: Dictionary in RemoteProgress.visited_worlds():
 		if RemoteProgress.is_current_world(w):
 			continue

@@ -657,6 +657,9 @@ static func _open_rocket(so: SliceOrbit) -> void:
 			break
 	await _tap(so.w.get_tree(), "interact")
 	await _frames(so.w.get_tree(), 6)
+	if not os_.picker.is_open:
+		print("%s   at the rocket: prompt '%s', wanted '%s', %.1f m from the pad, input %s, paused %s, a screen open %s" % [TAG, ia.prompt(p.global_position) if ia else "", os_.rocket_prompt(),
+			p.global_position.distance_to(xf.origin), (p.input as PlayerInput).enabled, so.w.get_tree().paused, so.w.call("any_modal_open")])
 	_check(os_.picker.is_open, "E at the rocket opens its list")
 
 

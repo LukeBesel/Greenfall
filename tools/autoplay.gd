@@ -1185,8 +1185,11 @@ func _arc(p: Patch) -> bool:
 			_hop_state = 2
 			_hop_t = _now()
 			print("[arc] %.1f min  landed at site %d" % [_now() / 60.0, _hop_to])
-			_mark("landed_%d_s" % (_far_restored(os_) + 2))  # [v7play] --stop-at=landed_N_s: at a far hub, not woken yet
+			if not _crew_trip:
+				_mark("landed_%d_s" % (_far_restored(os_) + 2))  # [v7play] --stop-at=landed_N_s: at a far hub, not woken yet
 			return true
+		2 when _crew_trip:
+			return _man_base(p, os_)
 		2:
 			# [v6pace] The station's own chain (v6hubs: clean N hexes here, repair an outpost, wake the
 			# landmark), done the way a player does it, so the time per station is measured. Capped at
@@ -1341,6 +1344,17 @@ func _arc(p: Patch) -> bool:
 			_focus_hex = -1
 			_target_piece = -1
 			print("[arc] %.1f min  walking to site %d (%.0f m)" % [_now() / 60.0, _hop_to, ob.walk_left_m(d)])
+			return true
+	if not want_hub and os_.sm.planet_id != "verdance" and _hop_state == 0 and not ShuttleBuild.building and os_.rocket_unlocked() and _at_base(p):
+		var idle: int = _base_without_crew(os_)
+		if idle > 0:
+			_crew_trip = true
+			_hop_state = 1
+			_hop_t = _now()
+			_hop_to = idle
+			_focus_hex = -1
+			_event("launch", {"to": idle, "why": "home is clean, this base has no crew"})
+			os_.hop_to(idle)
 			return true
 	if want_hub and os_.rocket_unlocked() and not ShuttleBuild.building and p_ok(p) and _at_base(p) and Hub.can_pay(fc) \
 			and arc_turn:  # [v10pace] not while the shuttle is still going up on the pad (a player's E is off then)
@@ -1852,6 +1866,79 @@ var _far_given_up: Dictionary = {}
 var _far_prog_hex: int = -1
 var _far_prog_rf: float = 0.0
 var _far_prog_t: float = 0.0
+
+
+const BASE_CREW: Array[String] = ["scoopie", "haulbug", "scoopie", "scoopie"]
+var _crew_trip: bool = false  # flying to, or working at, a woken base to give it a crew
+var _crew_done: Dictionary = {}
+
+
+func _crew_at(os_: OrbitSites, i: int) -> int:
+	var n: int = 0
+	for u: Dictionary in os_.so.crews.crew.units:
+		n += 1 if int(u["hub"]) == int(os_.sm.sites[i]["cell"]) else 0
+	return n
+
+
+## Once the ground round the home base is clean: the first woken base with work left and no full crew,
+## or -1. A player goes where there is still trash; the bot stood idle at home instead.
+func _base_without_crew(os_: OrbitSites) -> int:
+	var home: Vector2i = os_.sm.region_counts(0)
+	if home.x < home.y * 0.98:
+		return -1
+	for i: int in range(1, os_.sm.built.size()):
+		if os_.sm.built[i] == 0 or _crew_done.has(i) or _crew_at(os_, i) >= BASE_CREW.size():
+			continue
+		var c: Vector2i = os_.sm.region_counts(i)
+		if c.x < c.y:
+			return i
+	return -1
+
+
+## At a woken base: its Bot Bay, then its robots one after the other, each paid with what is there, and
+## clean its ground while they are built. Home again once the crew stands or its ground is clean.
+func _man_base(p: Patch, os_: OrbitSites) -> bool:
+	var c: Vector2i = os_.sm.region_counts(_hop_to)
+	var n: int = _crew_at(os_, _hop_to)
+	if n >= BASE_CREW.size() or c.x >= c.y:
+		print("[arc] %.1f min  base %d: a crew of %d, %d of %d cells clean, %.1f min there" % [_now() / 60.0, _hop_to, n, c.x, c.y, (_now() - _hop_t) / 60.0])
+		_crew_done[_hop_to] = true
+		_crew_trip = false
+		_hop_state = 3
+		_hop_t = _now()
+		os_.hop_to(0)
+		return true
+	var fy: FarYard = FarYard.of(world)
+	for id: String in ["bench", "bot_bay"]:
+		if fy == null or FarYard.is_built(_hop_to, id):
+			continue
+		var at: Variant = fy.spot_point(_hop_to, id)
+		if at is Vector3 and GameState.can_afford_all(FarYard.cost(os_.sm.planet_id, id)):
+			if p.global_position.distance_to(at) > 2.0 and _task_t < 60.0:
+				_set_task("far_build")
+				_go(p, at, 1.0)
+				return true
+			fy.build(_hop_to, id)
+			return true
+		break  # earn its price here first
+	var bay: BotBay = BotBay.of(world, str(_hop_to)) if FarYard.is_built(_hop_to, "bot_bay") else null
+	var fl := world.get("fleet") as SphereFleet
+	if bay != null and fl != null:
+		var order: Dictionary = fl.bay_orders().get(str(_hop_to), {})
+		var rid: String = str(order.get("type", BASE_CREW[n]))
+		if (order.is_empty() and fl.build_block_reason(rid) == "") or (not order.is_empty() and float(order["left"]) <= 0.0):
+			if p.global_position.distance_to(bay.stand_point()) > 2.5 and _task_t < 60.0:
+				_set_task("far_robot")
+				_go(p, bay.stand_point(), 1.0)
+				return true
+			if hire(fl, bay, rid):
+				return true
+	_far_focus(p, os_)
+	if _focus_hex >= 0 and world.field.hex_center(_focus_hex).distance_to(p.global_position) > 12.0:
+		_set_task("far_walk")
+		_go(p, world.field.hex_center(_focus_hex), 3.0)
+		return true
+	return false
 
 
 ## True while the bot is at a far station (its tasks that lead home are off there).
