@@ -6,6 +6,7 @@ const WATER: int = 5
 const SHORE_COST: int = 26
 const CLEAR_M: float = 8.0     # between the lane's middle and anything solid
 const TRIES: int = 6
+const LOOK_USEC: int = 4000    # a frame's share of looking for solid things
 const SEA_CELLS: int = 2500    # water smaller than this is a lagoon
 
 var grid: SphereGrid
@@ -90,9 +91,11 @@ func _shut_solids(lane: PackedInt32Array, a: int, b: int, tree: SceneTree) -> bo
 	if not solids.is_valid():
 		return false
 	var more: bool = false
+	var t0: int = Time.get_ticks_usec()
 	for i: int in range(0, lane.size(), 2):
-		if i % 8 == 0:
+		if Time.get_ticks_usec() - t0 > LOOK_USEC:
 			await tree.process_frame
+			t0 = Time.get_ticks_usec()
 		for s: Array in solids.call(grid.centers[lane[i]], 45.0):
 			for c: int in lane.slice(maxi(i - 2, 0), i + 3):
 				if c != a and c != b and not _shut.has(c) and grid.centers[c].angle_to(s[0]) * radius < float(s[1]) + CLEAR_M:

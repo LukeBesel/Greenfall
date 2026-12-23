@@ -37,7 +37,7 @@ func _go() -> void:
 	card.step = ids.find("tw_mail_boat")
 	GameState.flags["objective_step"] = card.step
 	var t0: int = Time.get_ticks_msec()
-	while not _run_.ready_ and Time.get_ticks_msec() - t0 < 60000:
+	while not _run_.ready_ and Time.get_ticks_msec() - t0 < (60000 if not _pictures() else 900000):
 		await get_tree().process_frame
 	_say("the round is laid out (%.1f s)" % ((Time.get_ticks_msec() - t0) / 1000.0), _run_.ready_ and _run_.boat != null)
 	if not _run_.ready_ or _run_.boat == null:
@@ -78,6 +78,7 @@ func _go() -> void:
 		if not await _sail(leg, card):
 			return _end()
 	if legs >= _run_.legs():
+		await _ram_the_shore()
 		await _press()
 		await _seconds(1.0)
 		_say("he steps off", not boat.aboard)
@@ -135,6 +136,25 @@ func _sail(leg: int, card: Objectives) -> bool:
 	_say("leg %d: never ashore (%d ticks)" % [leg + 1, dry], dry == 0)
 	await _seconds(0.8)
 	return true
+
+
+## Straight at the island with the keys held: the boat must stay on the water and come away again.
+func _ram_the_shore() -> void:
+	var land: Vector3 = (_run_.hubs[0] as Vector3) * _lumi.global_position.length()
+	var dry: int = 0
+	var t0: float = _now()
+	while _now() - t0 < 25.0:
+		_steer((land - _lumi.global_position).slide(_lumi.up()).normalized())
+		dry += 0 if _run_.lane.open(_run_.lane.grid.cell_at_exact(_lumi.global_position)) else 1
+		await get_tree().physics_frame
+	var from: Vector3 = _lumi.global_position
+	t0 = _now()
+	while _now() - t0 < 6.0:
+		_steer((from - land).slide(_lumi.up()).normalized())
+		await get_tree().physics_frame
+	_steer(Vector3.ZERO)
+	_say("steered at the island he stays afloat (%d ticks ashore) and gets away again (%.0f m)" % [dry, from.distance_to(_lumi.global_position)], dry == 0 and from.distance_to(_lumi.global_position) > 15.0)
+	await _seconds(4.0)
 
 
 ## The walking keys, held toward a direction on the ground: what Lumi's own input would say.
