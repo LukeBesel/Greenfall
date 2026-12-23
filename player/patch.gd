@@ -1689,8 +1689,15 @@ func _pickup_score(c: JunkCube) -> float:
 func nearest_loose_cube() -> JunkCube:
 	var best: JunkCube = null
 	var best_d: float = PICKUP_RANGE
+	# Asked several times a frame, with hundreds of bales about: the far ones are passed over first.
+	# The score is never under half the distance less 0.4.
+	var here := global_position
+	var far := (PICKUP_RANGE + 0.4) * 2.0 + 0.01
+	far *= far
 	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
 		var c: JunkCube = n
+		if c.global_position.distance_squared_to(here) > far:
+			continue
 		var score := _pickup_score(c)
 		if score < best_d:
 			best_d = score

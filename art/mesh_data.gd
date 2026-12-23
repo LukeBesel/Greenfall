@@ -25,6 +25,10 @@ static func _shared(mesh: Mesh, s: int) -> Array:
 	if mesh is Source:
 		return (mesh as Source)._surface_get_arrays(s)
 	if BuildBudget.current == null:
+		# In play too, a simple shape is worked out here instead of being read back from the chip.
+		var simple := mesh as PrimitiveMesh
+		if simple and not simple.flip_faces and not simple.add_uv2:
+			return simple.get_mesh_arrays()
 		return mesh.surface_get_arrays(s)
 	if not _main():  # a worker task: AssetLib has copies for those
 		return mesh.surface_get_arrays(s)
