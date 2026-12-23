@@ -677,7 +677,9 @@ func interact_prompt(p: Patch) -> String:
 		if _repairing:
 			return ""
 		return tr("E   Fix the workbench") if not Camp.bench_ok() else tr("E   Open the workbench")  # [v3clear]
-	return crews.robot_prompt(p) if crews else ""  # [v6crew] standing by a robot: what it is doing, or why it can't work
+	if crews:
+		crews.speak(p)  # [v6crew] standing by a robot: it says what it is doing, or why it can't work
+	return ""
 
 
 func any_modal_open() -> bool:

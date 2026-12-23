@@ -1314,3 +1314,74 @@ func test_shore_help_requires_spare_and_resume_on_arrival_or_timeout() -> void:
 	assert_eq(cmd.count_now()[1], 2)
 	assert_eq(float(GameState.stats.get("robots_rescued", 0)), float(saved.get("robots_rescued", 0)) + 1)
 	GameState.stats = saved
+
+
+## The robot's words stood across the robot itself, on the key prompt's line.
+func test_a_robots_words_are_never_over_it_or_over_lumi() -> void:
+	var view := Vector2(1920, 1080)
+	var box := Vector2(300, 90)
+	var bot_px := Rect2(0, 0, 150, 170)
+	var lumi := Rect2(860, 480, 200, 260)
+	for x: int in range(-60, 1960, 70):
+		for y: int in range(200, 800, 60):
+			bot_px.position = Vector2(x, y)
+			var at: Vector2 = BotSpeech.spot(bot_px, lumi, box, view)
+			if at.x < 0.0:
+				continue
+			var r := Rect2(at, box)
+			assert_false(r.intersects(lumi), "over Lumi with the robot at %d, %d" % [x, y])
+			assert_false(r.intersects(bot_px), "over the robot at %d, %d" % [x, y])
+			assert_true(Rect2(Vector2.ZERO, view).encloses(r), "on the screen")
+	bot_px.position = Vector2(500, 500)
+	assert_lt(BotSpeech.spot(bot_px, lumi, box, view).y, 500.0 - 90.0, "with room it is over the robot's head")
+
+
+class HiccupWorld extends Node3D:
+	var patch: Node3D
+	var fleet: SphereFleet
+	var interactables: Interactables
+	var launching: bool = false
+
+
+## [late] The hiccup looked for Robot nodes, and a round planet's crew has none, so all 108 events in the
+## logged full games were rain. The robot stands still until Lumi presses {interact}, then works again.
+func test_a_robot_with_the_hiccups_waits_for_lumi_and_then_works_again() -> void:
+	var w: Dictionary = _world()
+	var crew: SphereCrew = w["crew"]
+	var u: Dictionary = crew.spawn("scoopie", 0, _g.cells_around(100, 3)[30])
+	_run(crew, 8.0)
+	assert_ne(u["bot"], null)
+	var world := HiccupWorld.new()
+	add_child_autofree(world)
+	world.patch = w["lumi"]
+	world.interactables = Interactables.new()
+	world.add_child(world.interactables)
+	world.fleet = SphereFleet.new()
+	world.fleet.crew = crew
+	autofree(world.fleet)
+	var ev := WorldEvents.new()
+	ev.world = world
+	world.add_child(ev)
+	ev.set_process(false)
+	var town := Bellford.inst
+	Bellford.inst = null
+	var flags := GameState.flags.duplicate(true)
+	assert_true(ev.start("robot_hiccup"), "a round planet's robot can have the hiccups")
+	assert_true(crew.waits(u))
+	var at: Vector3 = crew.unit_dir(u)
+	_run(crew, 10.0)
+	assert_lt(crew.unit_dir(u).angle_to(at) * _g.radius_m, 0.5, "it stands still")
+	ev._process(0.1)
+	ev._update_active(0.1)
+	(w["lumi"] as Node3D).global_position = ev.active["pos"]
+	assert_false(world.interactables.nearest(ev.active["pos"]).is_empty(), "Lumi can help it there")
+	var parts: float = GameState.get_currency("parts").to_float()
+	ev._fix_hiccup()
+	assert_gt(GameState.get_currency("parts").to_float(), parts, "it pays")
+	assert_true(ev.active.is_empty())
+	assert_false(crew.waits(u))
+	assert_true(world.interactables.nearest(world.patch.global_position).is_empty(), "the spot is gone")
+	_run(crew, 20.0)
+	assert_gt(crew.unit_dir(u).angle_to(at) * _g.radius_m + float(u["log"]["junk"]), 0.5, "back to work")
+	GameState.flags = flags
+	Bellford.inst = town
