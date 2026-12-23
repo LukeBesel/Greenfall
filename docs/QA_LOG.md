@@ -42,6 +42,19 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 
 Before PR 272 the landing left out the planet's own pace and gave more than the map said (Ochre left at 40.6%: 16.8 and 11.5). The pay is far more than Tidewell costs; the planets thread is lowering it. An older save whose robots all stand at a finished home base still gains nothing.
 
+**Ochre's whole story from an earned landing (`0a27d995`, one run of the pacing bot, no graphics card):**
+
+| Milestone | Game minute on Ochre |
+|---|---:|
+| 15%, Tidewell opens | about 67 |
+| All eight bases awake | 87 |
+| The switch is thrown | 152.9 |
+| The garden stands, the story ends | 179.2, about 9 of them standing still |
+
+The planet was 87.7% clean then, with 71 robots and 1.6 billion Glass in the wallet. In the last chapter a bale beside the stone on OH-3's road took E: up, down, up again, and the stone was never rolled aside. A person could have carried the bale away. Fixed: the stones, gates, crates and beds of "The last order", and the switch, now have E before a bale. The run went on from its save at that spot, with the fix.
+
+**Three hours away with the lower pay (`0a27d995`, STAGED hours):** Tidewell left at 15.0% gave 30.5 points and 19.5 million Salt (372 million before). Ochre left at 17.1% with 2.0 million Glass gave 22.0 points and 327,000 Glass (10.0 million before). The map had promised the same.
+
 **The credits to their own end:** with no key pressed they run 101 s and give the game back by themselves.
 
 **The real ending, same save (STAGED ground, on `c93c7528` with the sled fix, and the way home and the ending again on `8f02ad6e`).** All counted hexes were handed over except one per planet, which Lumi cleaned with the scoop key, the very last one on Anvil:
