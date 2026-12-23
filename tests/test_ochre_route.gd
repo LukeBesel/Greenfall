@@ -300,14 +300,15 @@ func test_the_two_far_bases_have_a_reason() -> void:
 		assert_eq(str(t["hint"]), str(found.get("hint", "")), "the hint is the one in the game")
 		if not HubPlan.is_main("ochre", int(found["site"])) and found.has("reason"):  # merged
 			assert_eq(str(found["reason"]), str(t["reason"]))
-	assert_eq(extra, 2, "both bases past the main path are covered")
+	assert_eq(texts.size(), 3)
+	assert_eq(extra, 0, "all eight bases are on the way to 15%")
 
 
 # --- Chapters -------------------------------------------------------------------------------------
 
 func test_chapters_start_at_real_steps_in_order() -> void:
 	var chapters: Array = Economy.read_json(OWN + "chapters.json").get("chapters", [])
-	assert_true(chapters.size() >= 5 and chapters.size() <= 7, "five to seven chapters")
+	assert_true(chapters.size() >= 5 and chapters.size() <= 8, "five to eight chapters")
 	var steps: Array = _ids(_chain())
 	var goals: Array = _ids(_goals())
 	assert_eq(str(chapters[0]["starts_at"]), steps[0], "the first chapter starts with the first step")
