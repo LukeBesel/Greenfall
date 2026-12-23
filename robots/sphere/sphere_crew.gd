@@ -278,15 +278,16 @@ func _read_late() -> void:
 	_late_unseen = late_pace_at(planet_id, clean, "unseen")
 
 
-## The points of a later planet's pace, by share clean: its planet.json "late_work", or
-## data/crew_pace.json "planets", or the shared ones.
+## The points of a later planet's pace, by share clean: "way" until its way onward is open, "after"
+## from then on. From its planet.json "late_work", or data/crew_pace.json "planets", or the shared ones.
 static func late_points(pid: String) -> Array:
 	if pid == "verdance" or not PlanetCfg.has(pid):
 		return []
 	if _late_cfg.is_empty():
 		_late_cfg = Economy.read_json("res://data/crew_pace.json")
-	var own: Array = (_late_cfg["planets"] as Dictionary).get(pid, _late_cfg["late_work"])
-	return PlanetCfg.value(pid, "late_work", own)
+	var own: Dictionary = (_late_cfg["planets"] as Dictionary).get(pid, _late_cfg["late_work"])
+	own = PlanetCfg.value(pid, "late_work", own)
+	return own["after" if Homeward.beat_done("%s_exit" % pid) else "way"]
 
 
 ## `key`: "pace" (robots in sight), "unseen" (robots out of sight) or "away" (bases and trips away).

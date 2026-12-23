@@ -663,6 +663,14 @@
   "pt_BR": "As oito bases estão despertas, e o WREN localizou o chamado.",
   "zh_CN": "八个基地全部唤醒，WREN 也找到了呼叫的位置。"
  },
+ "All eight bases are awake, and WREN hears a call in the static.": {
+  "de": "Alle acht Basen sind wach, und WREN hört im Rauschen einen Ruf.",
+  "es": "Las ocho bases están despiertas y WREN oye una llamada entre la estática.",
+  "fr": "Les huit bases sont réveillées, et WREN entend un appel dans les parasites.",
+  "ja": "8つの拠点がすべて目を覚ました。WRENには、雑音の中の呼び声が聞こえている。",
+  "pt_BR": "As oito bases estão despertas, e WREN ouve um chamado na estática.",
+  "zh_CN": "八座基地都醒来了，WREN 在杂音里听到了呼叫。"
+ },
  "All five islets are planted. The roots keep them clean from now on.": {
   "de": "Alle fünf kleinen Inseln sind bepflanzt. Ab jetzt halten die Wurzeln sie sauber.",
   "es": "Los cinco islotes están plantados. A partir de ahora, las raíces los mantienen limpios.",
@@ -1487,6 +1495,14 @@
   "pt_BR": "O Portão das Cinzas tem sua própria equipe.",
   "zh_CN": "煤渣门有了自己的队伍。"
  },
+ "Clean 1% of Ochre": {
+  "de": "Säubere 1 % von Ochre",
+  "es": "Limpia el 1% de Ochre",
+  "fr": "Nettoie 1 % de Ochre",
+  "ja": "Ochreの1%をきれいにする",
+  "pt_BR": "Limpe 1% de Ochre",
+  "zh_CN": "把 Ochre 清理到 1%"
+ },
  "Clean 10 hexes on Anvil": {
   "de": "Säubere 10 Hexfelder auf Anvil",
   "es": "Limpia 10 hexágonos en Anvil",
@@ -1607,6 +1623,14 @@
   "pt_BR": "Limpe 3 hexágonos em Rime",
   "zh_CN": "在 Rime 上清理 3 个六角格"
  },
+ "Clean 3% of Ochre": {
+  "de": "Säubere 3 % von Ochre",
+  "es": "Limpia el 3% de Ochre",
+  "fr": "Nettoie 3 % de Ochre",
+  "ja": "Ochreの3%をきれいにする",
+  "pt_BR": "Limpe 3% de Ochre",
+  "zh_CN": "把 Ochre 清理到 3%"
+ },
  "Clean 30 hexes": {
   "de": "Säubere 30 Hexfelder",
   "es": "Limpia 30 hexágonos",
@@ -1654,6 +1678,14 @@
   "ja": "Ochreの35%をきれいにする",
   "pt_BR": "Limpe 35% de Ochre",
   "zh_CN": "把 Ochre 清理到 35%"
+ },
+ "Clean 4% of Ochre": {
+  "de": "Säubere 4 % von Ochre",
+  "es": "Limpia el 4% de Ochre",
+  "fr": "Nettoie 4 % de Ochre",
+  "ja": "Ochreの4%をきれいにする",
+  "pt_BR": "Limpe 4% de Ochre",
+  "zh_CN": "把 Ochre 清理到 4%"
  },
  "Clean 40 hexes": {
   "de": "Säubere 40 Hexfelder",
@@ -1926,6 +1958,14 @@
   "ja": "Ochreをすべてきれいにする",
   "pt_BR": "Limpe Ochre inteiro",
   "zh_CN": "把 Ochre 全部清理干净"
+ },
+ "Clean enough. Follow the card to find the way on.": {
+  "de": "Sauber genug. Folge der Karte, dann findest du den Weg weiter.",
+  "es": "Ya está bastante limpio. Sigue la tarjeta para encontrar el camino.",
+  "fr": "C'est assez propre. Suis la carte pour trouver la suite du chemin.",
+  "ja": "もうじゅうぶんきれいだよ。カードをたどって、先へ進む道を見つけよう。",
+  "pt_BR": "Já está limpo o bastante. Siga o cartão para achar o caminho adiante.",
+  "zh_CN": "已经够干净了。跟着卡片找到前进的路吧。"
  },
  "Clean ground keeps each base's crew busy when you fly on.": {
   "de": "Sauberer Boden hält das Team jeder Basis beschäftigt, wenn du weiterfliegst.",
@@ -4775,6 +4815,14 @@
   "pt_BR": "Ochre está limpo. A nascente atravessa a mina.",
   "zh_CN": "Ochre 干净了。泉水流过整座矿坑。"
  },
+ "Ochre to 1%": {
+  "de": "Ochre zu 1 %",
+  "es": "Ochre al 1%",
+  "fr": "Ochre à 1 %",
+  "ja": "Ochre 1%",
+  "pt_BR": "Ochre até 1%",
+  "zh_CN": "Ochre 到 1%"
+ },
  "Ochre to 10%": {
   "de": "Ochre zu 10 %",
   "es": "Ochre al 10%",
@@ -4839,6 +4887,14 @@
   "pt_BR": "Ochre até 25%",
   "zh_CN": "Ochre 到 25%"
  },
+ "Ochre to 3%": {
+  "de": "Ochre zu 3 %",
+  "es": "Ochre al 3%",
+  "fr": "Ochre à 3 %",
+  "ja": "Ochre 3%",
+  "pt_BR": "Ochre até 3%",
+  "zh_CN": "Ochre 到 3%"
+ },
  "Ochre to 30%": {
   "de": "Ochre zu 30 %",
   "es": "Ochre al 30%",
@@ -4854,6 +4910,14 @@
   "ja": "Ochre 35%",
   "pt_BR": "Ochre até 35%",
   "zh_CN": "Ochre 到 35%"
+ },
+ "Ochre to 4%": {
+  "de": "Ochre zu 4 %",
+  "es": "Ochre al 4%",
+  "fr": "Ochre à 4 %",
+  "ja": "Ochre 4%",
+  "pt_BR": "Ochre até 4%",
+  "zh_CN": "Ochre 到 4%"
  },
  "Ochre to 40%": {
   "de": "Ochre zu 40 %",
@@ -7911,6 +7975,14 @@
   "pt_BR": "A água voltou a correr. O Portão das Cinzas pode crescer.",
   "zh_CN": "水又流起来了。煤渣门可以扩建了。"
  },
+ "The way on opens with %d%% clean (%d%% now) and chapter %d of the story.": {
+  "de": "Der Weg weiter öffnet sich bei %d %% sauber (jetzt %d %%) und mit Kapitel %d der Geschichte.",
+  "es": "El camino se abre con un %d %% limpio (ahora %d %%) y el capítulo %d de la historia.",
+  "fr": "La suite s'ouvre à %d %% propre (%d %% maintenant) et au chapitre %d de l'histoire.",
+  "ja": "先へ進む道は、きれいな場所が%d%%（今は%d%%）になり、物語が第%d章まで進むと開くよ。",
+  "pt_BR": "O caminho adiante abre com %d%% limpo (%d%% agora) e no capítulo %d da história.",
+  "zh_CN": "清理到 %d%%（现在 %d%%），并且故事进行到第 %d 章，前进的路就会打开。"
+ },
  "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest.": {
   "de": "Das Rad hat die Schlacke fein gemahlen. Überlass dem Sifter den Sand und nimm du den Rest.",
   "es": "La rueda ha molido fina la escoria. Que el Sifter se ocupe de la arena y tú del resto.",
@@ -9558,53 +9630,5 @@
   "ja": "植木鉢に水をやる",
   "pt_BR": "regar o vaso",
   "zh_CN": "给花盆浇水"
- },
- "Clean 1% of Ochre": {
-  "de": "Säubere 1 % von Ochre",
-  "es": "Limpia el 1% de Ochre",
-  "fr": "Nettoie 1 % de Ochre",
-  "ja": "Ochreの1%をきれいにする",
-  "pt_BR": "Limpe 1% de Ochre",
-  "zh_CN": "把 Ochre 清理到 1%"
- },
- "Clean 3% of Ochre": {
-  "de": "Säubere 3 % von Ochre",
-  "es": "Limpia el 3% de Ochre",
-  "fr": "Nettoie 3 % de Ochre",
-  "ja": "Ochreの3%をきれいにする",
-  "pt_BR": "Limpe 3% de Ochre",
-  "zh_CN": "把 Ochre 清理到 3%"
- },
- "Clean 4% of Ochre": {
-  "de": "Säubere 4 % von Ochre",
-  "es": "Limpia el 4% de Ochre",
-  "fr": "Nettoie 4 % de Ochre",
-  "ja": "Ochreの4%をきれいにする",
-  "pt_BR": "Limpe 4% de Ochre",
-  "zh_CN": "把 Ochre 清理到 4%"
- },
- "Ochre to 1%": {
-  "de": "Ochre zu 1 %",
-  "es": "Ochre al 1%",
-  "fr": "Ochre à 1 %",
-  "ja": "Ochre 1%",
-  "pt_BR": "Ochre até 1%",
-  "zh_CN": "Ochre 到 1%"
- },
- "Ochre to 3%": {
-  "de": "Ochre zu 3 %",
-  "es": "Ochre al 3%",
-  "fr": "Ochre à 3 %",
-  "ja": "Ochre 3%",
-  "pt_BR": "Ochre até 3%",
-  "zh_CN": "Ochre 到 3%"
- },
- "Ochre to 4%": {
-  "de": "Ochre zu 4 %",
-  "es": "Ochre al 4%",
-  "fr": "Ochre à 4 %",
-  "ja": "Ochre 4%",
-  "pt_BR": "Ochre até 4%",
-  "zh_CN": "Ochre 到 4%"
  }
 }

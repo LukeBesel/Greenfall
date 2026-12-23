@@ -305,7 +305,18 @@ static func leave_ready(k: int) -> bool:
 	var need: float = leave_pct(k)
 	if need <= 0.0:
 		return false
-	return clean_share(k) >= need - SHARE_EPS or (k > 0 and beat_done(StoryArc.exit_beat(k)))
+	return (clean_share(k) >= need - SHARE_EPS and leave_story_told(k)) or (k > 0 and beat_done(StoryArc.exit_beat(k)))
+
+
+## A later planet can name the card's step its way onward belongs to (planets[k].leave.story), as
+## Verdance waits for its bases and the rocket's repair: its clean share opens the way once the card
+## has come that far. HomewardDirector marks it, so it also holds while Lumi is on another planet.
+static func leave_story_told(k: int) -> bool:
+	return str(leave_def(k).get("story", "")) == "" or beat_done(leave_story_beat(k)) or beat_done(StoryArc.exit_beat(k))
+
+
+static func leave_story_beat(k: int) -> String:
+	return "%s_way" % str(planet_def(k).get("id", ""))
 
 
 ## Fresh Verdance globes require the five workshop receipts. Older saves may
@@ -362,6 +373,8 @@ static func projected(k: int) -> bool:
 
 ## [planets] "Clean 15% of base areas (13% now)": the one line the gate shows while it is shut.
 static func leave_text(k: int) -> String:
+	if clean_share(k) >= leave_pct(k) - SHARE_EPS and not leave_story_told(k):
+		return planet_name(k) + " · " + TranslationServer.translate("Clean enough. Follow the card to find the way on.")
 	# Match leave_ready even when a saved share is just below the threshold.
 	var progress := floori((clean_share(k) + SHARE_EPS) * 100.0)
 	return planet_name(k) + " · " + TranslationServer.translate("Clean %d%% of base areas (%d%% now)") % [roundi(leave_pct(k) * 100.0), progress]
@@ -684,7 +697,7 @@ static func charted(k: int, pcts: Array) -> bool:
 	# chart_at. Verdance's % is its Bloom Core charge, which is not tied to the stations.
 	if leave_pct(k - 1) > 0.0:  # [planets] the previous planet's clean share charts the way (pcts = planet_clean)
 		# A chart earned under an older, lower gate stays earned (leave_ready).
-		return float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS or (k > 1 and beat_done(StoryArc.exit_beat(k - 1)))
+		return (float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS and leave_story_told(k - 1)) or (k > 1 and beat_done(StoryArc.exit_beat(k - 1)))
 	var lv: Variant = leave_def(k - 1)
 	if lv is Dictionary and str((lv as Dictionary).get("chart", "")) == "leave" and beat_done(StoryArc.exit_beat(k - 1)):
 		return true

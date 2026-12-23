@@ -1222,6 +1222,35 @@ func test_crew_after_boarding_cannot_open_departure() -> void:
 	assert_eq(Homeward.stored_pct(0), 0.0)
 
 
+## A later planet can wait for its story too, as Verdance does for its bases and the rocket's repair.
+func test_ochres_way_onward_needs_its_share_and_its_story() -> void:
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	Homeward.state()["drive"] = 7
+	Homeward.state()["pct"]["ochre"] = 0.2
+	assert_false(Homeward.leave_ready(1), "clean enough, the story isn't there yet")
+	assert_false(Homeward.charted(2, Homeward.pct_list()))
+	assert_string_contains(Homeward.departure_blocker(1), tr("Clean enough. Follow the card to find the way on."))
+	assert_string_contains(Objectives.way_label(), "15%", "the card names both parts")
+	assert_string_contains(Objectives.way_label(), "20%")
+	Homeward.mark_beat(Homeward.leave_story_beat(1))
+	assert_true(Homeward.leave_ready(1))
+	assert_true(Homeward.charted(2, Homeward.pct_list()))
+	Homeward.state()["pct"]["ochre"] = 0.1
+	assert_false(Homeward.leave_ready(1), "the story alone is not enough")
+	assert_eq(Homeward.leave_text(1), Homeward.planet_name(1) + " · " + tr("Clean %d%% of base areas (%d%% now)") % [15, 10])
+
+
+func test_a_way_that_was_open_before_stays_open() -> void:
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	Homeward.state()["pct"]["ochre"] = 0.16
+	Homeward.mark_beat(StoryArc.exit_beat(1))
+	assert_true(Homeward.leave_ready(1))
+	assert_true(Homeward.charted(2, Homeward.pct_list()))
+	assert_eq(Objectives.way_label(), "")
+
+
 ## Robots of a later planet slow down past 15%. Unexplained, that looks like a fault.
 func test_wren_says_once_why_a_later_planets_robots_slow_down() -> void:
 	Homeward.make_planet_world(1)

@@ -290,7 +290,23 @@ func _process(delta: float) -> void:
 	# Only their work up to the boarding checkpoint belongs to this slot.
 	if world and world.get("launching") == true:
 		return
+	_mark_leave_story(Homeward.current_planet())
 	record_survey(Homeward.measure_current())
+
+
+## The card has come to the step this planet's way onward belongs to (Homeward.leave_story_told).
+func _mark_leave_story(k: int) -> void:
+	if k < 1 or Homeward.leave_story_told(k):
+		return
+	var card: Objectives = world.get("objectives") as Objectives if world else null
+	if card == null:
+		return
+	var step := str(Homeward.leave_def(k)["story"])
+	for i: int in card.chain.size():
+		if str(card.chain[i]["id"]) == step:
+			if card.step >= i:
+				Homeward.mark_beat(Homeward.leave_story_beat(k))
+			return
 
 
 func record_survey(share: float) -> void:
