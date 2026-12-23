@@ -260,8 +260,7 @@ func _build_stations() -> void:
 ## Signal tower tiers 1-4, an air scrubber.
 func _build_towers() -> void:
 	for t: int in range(1, 5):
-		var d: Dictionary = YardArt.signal_tower(t)
-		var m: MeshInstance3D = (d["kit"] as YardArt.Kit).mi(0.12)
+		var m: Node3D = YardModels.signal_tower(t)[0]
 		m.position = Vector3(84.0 + (t - 1) * 2.6, 0, 0)
 		add_child(m)
 		YardArt.set_powered(m, true)

@@ -160,6 +160,7 @@ func _setup() -> void:
 	locker.setup(world)
 	await _slice("camp:locker")
 	await YardModels.fetch(YardModels.BAY)
+	await YardModels.join_ahead()
 	var bay := BotBay.new()  # [v10pace] the Bot Bay is its own machine: E opens its own screen
 	world.add_child(bay)
 	bay.setup(world)

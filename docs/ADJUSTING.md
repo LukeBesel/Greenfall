@@ -126,7 +126,7 @@ street lights (`lights:`) got gaps too; they only show up later in a run.
 
 | To change | Edit (`data/sound.json`) |
 |---|---|
-| A sound's fast repeats come softer (scooping is a patter, not a hammer) | `variety.soften`: `"scoop:clink": [window s, dB per repeat, max dB]` |
+| A sound's fast repeats come softer (scooping is a patter, not a hammer) | `variety.soften`: `"scoop:pop": [window s, dB per repeat, max dB]` (`scoop:clink` has a row too, but `sound_db` mutes it at -80) |
 | At most N of one sound at once | `variety.max_voices` (chime 2, sparkle 3, fanfare 1, ding 2; `_default` for every other sound, none now) |
 | The least random pitch spread of a sound | `variety.pitch_spread` (0.05 = +-5%) |
 | Roots the scoop's rising combo ladder starts on (one per combo) | `variety.ladder_roots` (semitones) |

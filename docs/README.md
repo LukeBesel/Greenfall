@@ -8,7 +8,7 @@ Everything in this folder is current unless a note says otherwise. Older plans, 
 | What has Lucas asked for? | [LUCAS_PLAN.md](LUCAS_PLAN.md) (189 source requirements), [OWNER_FEEDBACK.md](OWNER_FEEDBACK.md) |
 | Why was it done this way? | [DECISIONS.md](DECISIONS.md) |
 | What is the game? | [GAME_DESIGN.md](GAME_DESIGN.md) (original brief; AGENTS.md and LUCAS_PLAN.md win where they differ) |
-| How is the code put together? | [ARCHITECTURE.md](ARCHITECTURE.md) (written in November, before the flat world was removed: check it against the code) |
+| How is the code put together? | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | How do I change a number or behaviour? | [ADJUSTING.md](ADJUSTING.md) |
 | How do I test or take a screenshot? | [TOOLS.md](TOOLS.md) |
 | **Team requests and logs** | [ART_REQUESTS.md](ART_REQUESTS.md), [ART_LOG.md](ART_LOG.md), [QA_REQUESTS.md](QA_REQUESTS.md), [QA_LOG.md](QA_LOG.md) |

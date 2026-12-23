@@ -66,7 +66,7 @@ const LARGE_VOL: float = 2.5
 static func size_class(base_vol: float) -> int:
 	return SIZE_LARGE if base_vol >= LARGE_VOL else (SIZE_MEDIUM if base_vol >= 1.5 else SIZE_SMALL)
 var layout: CityLayout
-## Buried robot parts (found with the detector).
+## Robot parts lying in the field. Nothing buries them any more (no digging); saves still carry them.
 var part_pos := PackedVector3Array()
 var part_type := PackedInt32Array()
 var part_rarity := PackedInt32Array()
@@ -500,67 +500,10 @@ func _pick_model(rng: RandomNumberGenerator, models: Array) -> Dictionary:
 	return models[-1]
 
 
-## Buries robot parts in some junk hexes (deterministic). parts_def = data/parts.json.
-func bury_parts(parts_def: Dictionary) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_value + 21
-	part_pos = PackedVector3Array()
-	part_type = PackedInt32Array()
-	part_rarity = PackedInt32Array()
-	part_found = PackedByteArray()
-	var rar: Array = parts_def.get("rarities", [])
-	var types: Array = parts_def.get("types", [])
-	if rar.is_empty() or types.is_empty():
-		return
-	var wsum: float = 0.0
-	for r: Dictionary in rar:
-		wsum += float(r["weight"])
-	var chance: float = float(parts_def.get("chance_per_hex", 0.14))
-	for id: int in hex_count():
-		if hex_hub[id] != 0 or rng.randf() > chance:
-			continue
-		var c: Vector3 = hex_center(id)
-		var p: Vector3 = c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * hex_size * 0.6
-		if layout:
-			if layout.surface_at(p.x, p.z) == CityLayout.Surface.BUILDING:
-				continue
-			p.y = layout.height_at(p.x, p.z)
-		var roll: float = rng.randf() * wsum
-		var ri: int = 0
-		for i: int in rar.size():
-			roll -= float(rar[i]["weight"])
-			if roll <= 0.0:
-				ri = i
-				break
-		part_pos.append(p)
-		part_type.append(rng.randi() % types.size())
-		part_rarity.append(ri)
-		part_found.append(0)
-
-
 ## [orbB] How big a piece looks (its model's volume). On the flat game that is its volume; the
 ## globe's pieces carry more ledger volume than they show (SphereField pacing).
 func visual_vol(pid: int) -> float:
 	return piece_vol[pid]
-
-
-## [orbB] Distance from a world point to part i along the ground (SphereField measures on the globe).
-func part_distance(i: int, pos: Vector3) -> float:
-	return Vector2(pos.x - part_pos[i].x, pos.z - part_pos[i].z).length()
-
-
-## Nearest unfound part within range (or -1).
-func nearest_part(pos: Vector3, max_dist: float) -> int:
-	var best: int = -1
-	var best_d: float = max_dist
-	for i: int in part_pos.size():
-		if part_found[i] == 1:
-			continue
-		var d: float = Vector2(pos.x - part_pos[i].x, pos.z - part_pos[i].z).length()
-		if d < best_d:
-			best_d = d
-			best = i
-	return best
 
 
 ## Places big wreck props on outer junk hexes (deterministic).

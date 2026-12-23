@@ -431,7 +431,8 @@ func test_summary_from_profile_and_save() -> void:
 	assert_string_contains(lines[0], "Quinaris")
 	assert_string_contains(lines[1], "Upton Ferry")
 	assert_almost_eq(float(s["cubes"]), 3400.0, 0.01)
-	assert_almost_eq(float(s["seeds"]), 120.0, 0.01)
+	assert_false(s.has("seeds"), "seeds are no longer a currency")
+	assert_false(lines[1].contains(TranslationServer.translate("%s seeds") % ""), lines[1])
 	assert_eq(int(s["parts"]), 3)
 
 

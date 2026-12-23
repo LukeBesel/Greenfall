@@ -191,7 +191,7 @@ func _ready() -> void:
 		gap.custom_minimum_size = Vector2(12, 0)
 		header.add_child(gap)
 	var close := Button.new()
-	Settings.bind_text(close, func() -> String: return tr("Close  [%s]") % Settings.glyph("open_upgrades"))  # [deck]
+	Settings.bind_text(close, _close_text)  # [deck]
 	close.custom_minimum_size = Vector2(136, 34)
 	BenchKit.style_action(close, BenchKit.HOLO)
 	close.pressed.connect(close_screen)
@@ -536,6 +536,16 @@ func _crew_tool_row(obj: Objectives) -> Array:
 	if GameState.level_of(id) != 0 or not Economy.is_unlocked(id) or not GameState.can_afford("cubes", Economy.upgrade_cost(id)):
 		return []
 	return ["patch", id] if tab_visible("patch", fleet.world) else []
+
+
+## The key in the label makes it a formatted text, which Godot does not re-translate by itself.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_instance_valid(_close_btn):
+		_close_btn.text = _close_text()
+
+
+func _close_text() -> String:
+	return tr("Close  [%s]") % Settings.glyph("open_upgrades")
 
 
 func open_screen() -> void:

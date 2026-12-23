@@ -147,15 +147,6 @@ func test_automation_waits_for_the_base() -> void:
 	assert_false(Economy.is_unlocked("magnet_arm"))
 
 
-func test_events_gated_on_unlocks() -> void:
-	var ctx: Dictionary = {"junk_hexes": 5, "parts_left": 3, "flags": {}}
-	var ok: Dictionary = WorldEvents.eligible_ids(ctx)
-	assert_false(bool(ok.get("rare_part_signal", true)), "no violet beam without the Signal Finder")
-	ctx["flags"] = {"has_signal_finder": true, "has_baler": true}
-	ok = WorldEvents.eligible_ids(ctx)
-	assert_false(bool(ok.get("rare_part_signal", true)))
-
-
 func test_old_saves_keep_their_tools() -> void:
 	var d: Dictionary = {"version": 2, "upgrades": {"compartment_size": 2}, "flags": {}, "currencies": {}}
 	d = SaveManager.migrate(d)
