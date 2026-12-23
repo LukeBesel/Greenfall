@@ -6,6 +6,10 @@ Measured 23 December 2026 on build `76c06353`, headless, the autoplay bot (`tool
 minutes at `--time-scale=8`. One run per row unless it says otherwise. Rerun with
 `tools/ochre_pace.sh` (below).
 
+> Newer: Lucas's hours mean the time until the next planet opens (23 December). The thread for all planets sets
+> Ochre's pace now. The last full play before that: 15% at minute 77, all bases awake at 90, the lamp line done at
+> 177, the story over at about 197, 100% at about 229.
+
 ### What was asked
 
 A 45 minute `--autoplay` run on Ochre was reported at 27 tiles and 17,300 Glass, against 901 on
@@ -347,6 +351,25 @@ Each case is the real game, headless. The game keeps running under the film and 
 
 Planet 2: a desert strip mine under two suns. Money is Glass. Each worker on Ochre adds a section
 to this file for their piece.
+
+## Side moments
+
+Six small places to play at once the next planet is open, never needed for the story and without prices.
+`planet/planets/ochre/moments/`: `ochre_moments.gd` (owner), `ochre_moment.gd` (base class and tools), one
+`ochre_moment_<id>.gd` each, and `tests/test_ochre_moment_<id>.gd`. Places are in each base's own frame (x, z).
+
+| Id | Where | What Lumi does | Parts |
+|---|---|---|---|
+| `mirrors` | Mirror Field, x 46 to 94, z -36 to 44 | turns hand mirrors until the sunbeam reaches a lantern, a boiler, a pump and a coloured window | 4 |
+| `gates` | Spring Terraces, x -86 to -38, z -33 to 34 | shares the spring between eight gates until six dry gardens are full | 6 |
+| `organ` | Bench Cut, round (-13, 21) | puts up three drill pipes and plays back the shift's song | 7 |
+| `photos` | box at the truck stop (23.6, -25.3), cameras at six bases | finds where Sam stood and sees then and now | 6 |
+| `camps` | five camps along the roads, by a rule from the plan | a kettle, a flag, a radio, a name board, a string of lamps | 5 |
+| `bells` | Slag Dunes, x 15 to 55, z -58 to -26 | mixes coloured sand, blows glass bells and hangs them | 6 |
+
+Play or show one: `--fresh --save-dir=mo --planet-start=ochre --orbit-planet=ochre --orbit --no-intro --rocket
+--ochre-moment=<id>` (more flags at the top of `tools/ochre_moment_preview.gd`). Saved in
+`GameState.flags.ochre_moments`, counted in `GameState.stats.ochre_m_<id>`. The card has no goals for them yet.
 
 ## Guided play
 
