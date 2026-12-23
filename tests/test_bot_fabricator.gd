@@ -125,6 +125,7 @@ func test_no_line_on_any_planet_builds_faster_than_one_a_minute() -> void:
 	var crew: SphereCrew = _crew()
 	var f: BotFabricator = _fab(crew, [{"cell": 100}])
 	f.cap = 50
+	BotFabricator.state("test_planet")["level"] = f.max_level()
 	_give(1e12, 1e9)
 	for i: int in 605:
 		f.tick(1.0)
@@ -148,7 +149,7 @@ func test_waits_for_money_and_pauses() -> void:
 	assert_eq(f.status, "Paused.")
 	f.set_paused(false)
 	f.tick(1.0)
-	f.tick(100.0)
+	f.tick(f.build_seconds())
 	assert_eq(crew.robots().size(), 1)
 
 
@@ -485,10 +486,13 @@ func test_build_next_checks_the_local_table_roster_and_current_work() -> void:
 	assert_true(f.priority_options().is_empty())
 	assert_false(f.prioritize("haulbug"))
 	st.built = true
-	f.planet_id = "ochre"
+	f.planet_id = "test_planet"  # no planet data, so the older campaign line
 	BotFabricator.state(f.planet_id).built = true
 	assert_true(f.priority_options().is_empty())
 	assert_false(f.prioritize("haulbug"))
+	f.planet_id = "ochre"  # [planet-features] Verdance's orders on every planet
+	BotFabricator.state(f.planet_id).built = true
+	assert_eq(f.priority_options(), ["scoopie", "haulbug"])
 	f.planet_id = "verdance"
 	var jobs := ["haulbug", "skimmer"]
 	f.work_fn = func(id: String) -> bool: return jobs.has(id)

@@ -17,6 +17,7 @@ const TOWN_NAMES: Dictionary = {
 	"suburb": "Suburb",
 	"harbour": "Harbour town",
 	"start": "Old town",
+	"rig": "Dredging rig",
 }
 # l10n:end
 const FALLBACK_COST: Array = [1200.0, 2000.0, 3000.0, 4000.0, 5000.0]
@@ -269,14 +270,14 @@ static func restored_main(planet: String) -> int:
 	return n
 
 
-## Keep the first six repairs as the flight goal. Once Lumi returns or
-## wakes a side town, count the whole network without changing story gates.
+## Keep the main path's repairs as the flight goal. Once Lumi has flown on to
+## the next planet, or wakes a side town, count the whole network without changing story gates.
 static func awake_progress(planet: String) -> Vector2i:
 	var main := Vector2i(restored_main(planet), main_total(planet))
-	if planet != "verdance" or main.x < main.y:
+	if main.x < main.y or not PlanetSteps.guided(planet):
 		return main
 	var awake := 1 + woken_count(planet)
-	if awake > main.y or Homeward.world_of(1) >= 0:
+	if awake > main.y or Homeward.world_of(Homeward.planet_index(planet) + 1) >= 0:
 		return Vector2i(awake, entries(planet).size())
 	return main
 

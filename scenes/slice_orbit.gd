@@ -66,8 +66,12 @@ func build(p_world: Node3D) -> void:
 	var calls_task := -1
 	if BuildBudget.active() and not Audio.has_sound("glasswing_call"):
 		calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
+	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
+	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
+	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
+	OrbitPreload.planet = pid
 	if BuildBudget.active():
-		await ShaderPreheat.run()
+		await ShaderPreheat.run(pid)
 	if not OrbitPreload.one_at_a_time():
 		var files := JunkLooks.files()
 		for m: String in ["diff", "nor_gl", "arm"]:
@@ -79,9 +83,6 @@ func build(p_world: Node3D) -> void:
 		BuildBudget.ahead(files)
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	OrbitPreload.snapshot_ahead()  # beside the planet's survey, which this thread only waits for
-	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
-	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
-	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
 	var spec: Dictionary = GlobeSpec.of(pid)
 	PlanetCfg.use_planet(pid)  # [v7planet] life, hub plan, sky and sound follow the globe's planet (core/planet_cfg.gd)
 	var snd_out: Dictionary = {}
@@ -117,6 +118,7 @@ func build(p_world: Node3D) -> void:
 	globe.bellford_v = BellfordRiver.VERSION if od.is_empty() else int(od.get("bellford", 0))  # [bellford] a save keeps its river (or none)
 	if DevHooks.has("no-river"):  # dev: the start city without the Wend (before/after frames)
 		globe.bellford_v = 0
+	globe.mix = PlanetCfg.block(pid, "mix") if od.is_empty() else (od.get("mix", {}) as Dictionary)  # [planet-world] a save keeps its seas
 	globe.refill_old_pads = not od.is_empty() and int(od.get("pads", 1)) < OrbitPlanet.PADS_V  # [v10base] an older save: junk back round the far pads
 	await globe.build(seed_v, spec, int(DevHooks.get_f("orbit-hubs", -1.0)), od.get("planet", {}), od.get("cells", {}), OrbitSave.site_cells(od), hook)
 	BuildBudget.span(0.13, 0.15)
@@ -1141,7 +1143,7 @@ func _seat_builds() -> void:
 ## The home machines and crash site live on the slice, outside OrbitCrews' site prefabs.
 ## Collect once next frame so the Locker's deferred collision change has taken effect.
 func _queue_home_obstacles() -> void:
-	if not is_inside_tree() or not is_instance_valid(crews) or not is_instance_valid(crews.crew) or crews.crew.planet_id != "verdance":
+	if not is_inside_tree() or not is_instance_valid(crews) or not is_instance_valid(crews.crew) or not crews.crew.smart():
 		return
 	if not get_tree().process_frame.is_connected(_refresh_home_obstacles):
 		get_tree().process_frame.connect(_refresh_home_obstacles, CONNECT_ONE_SHOT)
@@ -1499,6 +1501,7 @@ func persist_save() -> void:
 		"cells": g.cells.to_dict(),
 		"pads": OrbitPlanet.PADS_V,  # [v10base]
 		"shore": g.shore_v,
+		"mix": g.mix,
 		"bellford": g.bellford_v,  # [bellford] the Wend and the bridge (BellfordRiver)  # [journey] JourneyGround: the start town's dry ground, the second base on the shore
 		"field": g.field.to_dict(),  # found parts, unlocked cells
 		"sites": OrbitSave.sites_to_array(g.sites),

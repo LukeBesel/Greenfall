@@ -269,7 +269,8 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 				continue
 			if rolling:
 				var h: float = _surface_h(qd, soft)
-				if absf(h - float(high[at])) > step * MAX_RISE or _solid(qd, soft, h):
+				# A step down is a way out (he drops off a slab). His body then clears the edge he comes from.
+				if h - float(high[at]) > step * MAX_RISE or _solid(qd, soft, maxf(h, float(high[at]))):
 					seen.erase(q)  # too steep from this side, maybe not from another
 					continue
 				high[q] = h

@@ -1737,6 +1737,10 @@ static func _fabricator_mix(world: Node) -> void:
 		want["scoopie"] = 2
 	if fab.mix() != want:
 		fab.set_mix(want)
+	if fab.paused() and BotFabricator.local_orders(fab.planet_id):
+		fab.set_paused(false)  # [planet-features] a new table starts paused on every planet
+	if GameState.can_afford_all(fab.upgrade_cost(), 1.5):
+		fab.upgrade()
 
 
 ## Materials the next base level still needs (cubes ignored).
@@ -2131,6 +2135,12 @@ func _next_robot() -> String:
 	# Nearly all land junk gone: no more cleaners or haulers (the lake still wants a Skimmer).
 	var late: bool = _land_left_frac() < 0.12
 	var saving: bool = not _hub_need().is_empty() and not _hub_mats_short()
+	# A planet's own robot (Ochre's Dune Roller, Rime's Frost Plow...) when the card asks for it by name:
+	# without this the bot never built one and the planet's card stood on that step for the rest of the run.
+	var ob_r: Objectives = world.get("objectives") as Objectives
+	var od_r: Dictionary = ob_r.current() if ob_r else {}
+	if str(od_r.get("type", "")) == "robot" and str(od_r.get("key", "any")) != "any" and fleet.count(str(od_r["key"])) < int(od_r.get("target", 1)):
+		order.append(str(od_r["key"]))
 	if AutoplayCampaign.frontier_kid(world) == "sunken_city" and _lake_dirty() and fleet.count("skimmer") < 14:
 		order.append("skimmer")  # [beat] the flooded city is skimmed, not scooped
 	if seeds_on and _drips() < maxi(1, gardens):
