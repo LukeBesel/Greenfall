@@ -1955,6 +1955,7 @@ static func _at_outpost(so: SliceOrbit, site: int) -> int:
 	var o3: Vector3 = (ops.items[k].anchor if ops.items[k].anchor else ops.items[k]).global_position
 	_stand(so, p, o3 + SphereGrid.frame(o3.normalized()).x * 1.2, o3)
 	await _frames(w.get_tree(), 6)
+	await _wait(w.get_tree(), 0.2)  # his prompt is kept for 0.05 s (Patch.ANSWER_EVERY_S): the last place's would still show
 	return k
 
 
