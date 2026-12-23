@@ -5154,7 +5154,7 @@ msgstr "[Ŕéŵàŕð: %s ~]"
 msgid "Go to the rocket on the pad. Home is first on its list."
 msgstr "[Ĝô ţô ţĥé ŕôçķéţ ôñ ţĥé þàð. Ĥômé îš ƒîŕšţ ôñ îţš ļîšţ. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:870 story/vision_tvs.gd:452 tools/walk_visions.gd:61
+#: story/objectives.gd:870 story/vision_tvs.gd:472 tools/walk_visions.gd:61
 msgid "E   Tune in the old TV"
 msgstr "E   [Ţûñé îñ ţĥé ôļð ŢV ~~~]"
 
@@ -5661,11 +5661,11 @@ msgstr "[Ŕéšţ à ļîţţļé, Ļûmî. Ţĥé ñéxţ ĝàŕðéñ çàñ �
 msgid "Verdance is growing again"
 msgstr "[Véŕðàñçé îš ĝŕôŵîñĝ àĝàîñ ~~~~~~]"
 
-#: story/vision_tvs.gd:452 tools/walk_visions.gd:84
+#: story/vision_tvs.gd:472 tools/walk_visions.gd:84
 msgid "E   Watch it again"
 msgstr "E   [Ŵàţçĥ îţ àĝàîñ ~~]"
 
-#: story/vision_tvs.gd:554
+#: story/vision_tvs.gd:574
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "[Vîšîôñ ķéþţ: %s (%d ôƒ %d). Ŵàţçĥ îţ àĝàîñ îñ ţĥé Çôðéx ({open_juno}). ~~~~~~~~~~~~~~~~~~~~~]"
 
