@@ -828,7 +828,7 @@ static func migrate(d: Dictionary) -> Dictionary:
 	if v < 5:
 		d = drop_ledger(d)  # owner item 105: the Ledger is gone
 		v = 5
-	if v < 6:
+	if v < 6 or (v == 6 and on_system_clock(d)):
 		d = drop_offline(d)  # owner item 110: nothing happens while the game is closed
 		v = 6
 	if v < 7:
@@ -937,6 +937,21 @@ static func drop_offline(d: Dictionary) -> Dictionary:
 		if left > 0.0:
 			flags["rocket_ready_at"] = played + left  # RocketTiers caps it at one full recharge
 	return d
+
+
+## [oldsaves] For two weeks (26 November to 9 December) a second line of builds also wrote version 6, but for
+## the step without planting: its research and rocket cells still ran on the system clock. Read as
+## play time, a project it had started would never have finished.
+const PLAY_CLOCK_MAX: float = 1.0e9  # seconds: no play clock gets near it, every system clock is past it
+static func on_system_clock(d: Dictionary) -> bool:
+	var flags: Variant = d.get("flags")
+	if not (flags is Dictionary):
+		return false
+	if (flags as Dictionary).has("rocket_ready_unix"):
+		return true
+	var rs: Variant = (flags as Dictionary).get("research")
+	var a: Variant = (rs as Dictionary).get("active") if rs is Dictionary else null
+	return a is Dictionary and _number((a as Dictionary).get("start")) and float(a["start"]) > PLAY_CLOCK_MAX
 
 
 ## Erases `keys` from every dictionary inside `v` (a base's dict sits at different depths in the
