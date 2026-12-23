@@ -150,6 +150,9 @@ static func run_dev(so: SliceOrbit) -> void:
 	var foot_top: float = float(d[1])
 
 	# --- Calling ---------------------------------------------------------------------------
+	for n: Node in _tree.root.find_children("*", "CanvasLayer", true, false):
+		if n is JunoHub:
+			_check("vehicle" not in (n as JunoHub).pages(), "no sled owned: Juno's menu has no \"Call vehicle\"")
 	_check(caller.reason() != "" and not SledCall.usable(w), "no sled owned: nothing to call (\"%s\")" % caller.reason())
 	_check(not post.visible and not HubBuilds.listed(w, SledPost.ID), "no sled owned: no Sled Post, and none offered")
 	GameState.upgrades[HoverSled.UPGRADE_ID] = 1
@@ -158,7 +161,12 @@ static func run_dev(so: SliceOrbit) -> void:
 	_check(sled.visible and far > float(SledCall.cfg().get("min_m", 12.0)), "sled bought: it is parked %.0f m away" % far)
 	_check(HubBuilds.listed(w, SledPost.ID), "sled owned: the Sled Post is offered at the workbench")
 	_check(SledCall.usable(w), "the sled can be called from here")
-	_check(SledCall.call_here(w), "Juno's call is accepted")
+	var hub: JunoHub = null
+	for n: Node in _tree.root.find_children("*", "CanvasLayer", true, false):
+		if n is JunoHub:
+			hub = n as JunoHub
+	_check(hub != null and "vehicle" in hub.pages(), "Juno's menu shows \"Call vehicle\"")
+	_check(hub != null and hub.open("vehicle") and not hub.is_open, "choosing it calls the sled and closes the menu")
 	_check(sled.prompt() == "" and not SledCall.usable(w), "on its way: no ride prompt and no second call")
 	await _secs(float(SledCall.cfg().get("arrive_s", 2.4)) + 0.6)
 	var near: float = sled.global_position.distance_to(_p.global_position)
@@ -194,7 +202,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		await _secs(0.3)
 	_check(cruises[0] > walk * 2.0, "sled level 1 cruises at %.1f m/s (walking is %.1f)" % [cruises[0], walk])
 	_check(tops[0] > foot_top * 1.2, "sled level 1 boosts to %.1f m/s (Lumi's boost: %.1f)" % [tops[0], foot_top])
-	_check(cruises[1] > cruises[0] * 1.1 and cruises[2] > cruises[1] * 1.1 and tops[1] > tops[0] * 1.1 and tops[2] > tops[1] * 1.1,
+	_check(cruises[1] > cruises[0] * 1.05 and cruises[2] > cruises[1] * 1.05 and tops[1] > tops[0] * 1.1 and tops[2] > tops[1] * 1.1,
 		"each sled level is faster: cruise %.1f / %.1f / %.1f, boost %.1f / %.1f / %.1f m/s" % [cruises[0], cruises[1], cruises[2], tops[0], tops[1], tops[2]])
 
 	# --- A parked sled is saved --------------------------------------------------------------

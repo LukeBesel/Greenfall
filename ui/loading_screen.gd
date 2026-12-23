@@ -127,7 +127,6 @@ var planet_id: String = ""
 var flight_destination: String = ""
 var first_orbit := false
 var _flight: Flight
-static var _planets_json: Dictionary = {}
 var _stall_stage: int = 0
 var _last_frame_us: int = 0
 var _build_frames: int = -1
@@ -276,8 +275,7 @@ static func opening_flight(id: String, destination: String, flags: Dictionary) -
 
 # The new world processes hotkeys before the loading curtain releases
 # mouse input. Keep its overlays shut until both input paths are usable.
-const COVERED_ACTIONS := [&"pause", &"open_command", &"open_globe", &"open_codex",
-	&"open_upgrades", &"toggle_goals", &"photo_mode", &"lens_view"]
+const COVERED_ACTIONS := [&"pause", &"open_juno", &"open_globe", &"open_upgrades", &"lens_view"]
 
 
 func blocks_shortcut(event: InputEvent) -> bool:
@@ -639,11 +637,7 @@ func set_planet(id: String) -> void:
 
 ## data/planets.json "<id>"."look"."loader", or {} (the key is optional; any shape is tolerated).
 static func _data_look(id: String) -> Dictionary:
-	if _planets_json.is_empty():
-		_planets_json = Economy.read_json("res://data/planets.json")
-		if _planets_json.is_empty():
-			_planets_json = {"_": {}}
-	var p: Variant = _planets_json.get(id)
+	var p: Variant = PlanetFiles.planets().get(id)
 	var look: Variant = (p as Dictionary).get("look") if p is Dictionary else null
 	var ld: Variant = (look as Dictionary).get("loader") if look is Dictionary else null
 	return ld if ld is Dictionary else {}

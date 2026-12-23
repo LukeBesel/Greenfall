@@ -275,14 +275,9 @@ static func _intro() -> void:
 	_check(pm == null or not bool(pm.get("is_open")), "intro: the Esc that skipped did not also open the pause menu")
 
 
-## Check the hold shown on every controller, including pads without a touchpad.
+## Juno's Goals page unfolds the goal card; the same button folds it again.
 static func _toggle_goals() -> void:
-	if not _pad:
-		await _tap("toggle_goals")
-		return
-	_send(PadHold.SHORT_ACTION, true)
-	await _secs(PadHold.HOLD_S + 0.25)
-	_send(PadHold.SHORT_ACTION, false)
+	await _tap(JunoHub.ask("goals"))
 	await _frames(6)
 
 
@@ -293,15 +288,13 @@ static func _key_strip() -> void:
 		_check(Settings.last_input_pad, "controller input switches the prompts")
 	for it: Array in KeyHints.SHORT:
 		var action := str(it[0])
-		var hold := _pad and action == PadHold.LONG_ACTION
-		var ev := _event(PadHold.SHORT_ACTION if hold else action)
+		if _pad and not PromptGlyph.has_binding(action, true):
+			continue  # the strip leaves it out: the map is a tab of Juno's there
+		var ev := _event(action)
 		var key := ""
 		if _pad and ev != null:
 			key = PadGlyphs.event_name(ev)
 			var expected := PadGlyphs.badge(ev)
-			if hold:
-				key = TranslationServer.translate("hold %s") % key
-				expected["hold"] = true
 			_check(PromptGlyph.spec_for(action, true) == expected, "pad: %s badge matches its button" % it[1])
 		elif ev is InputEventKey:
 			key = OS.get_keycode_string((ev as InputEventKey).physical_keycode)
@@ -321,15 +314,16 @@ static func _key_strip() -> void:
 	if gp:
 		var ex: bool = gp.expanded
 		await _toggle_goals()
-		_check(gp.expanded != ex, "key strip: %s opens the goal list" % Settings.glyph("toggle_goals"))
+		_check(gp.expanded != ex, "key strip: %s opens the goal list" % Settings.glyph("open_juno"))
 		await _toggle_goals()
 		_check(gp.expanded == ex, "key strip: the second input restores the goal list")
 	var sv: Variant = _so.layers.get("survey") if _so.layers else null
 	if sv is Object:
-		await _tap("open_globe")
+		var map_key := func() -> String: return JunoHub.ask("map") if _pad else "open_globe"
+		await _tap(map_key.call())
 		await _secs(0.5)
-		_check(bool((sv as Object).get("is_open")), "key strip: %s opens the map" % Settings.glyph("open_globe"))
-		await _tap("open_globe")
+		_check(bool((sv as Object).get("is_open")), "key strip: %s opens the map" % Settings.glyph(map_key.call()))
+		await _tap(map_key.call())
 		await _secs(1.0)
 		if not _pad and bool((sv as Object).get("is_open")):
 			await _key_tap(KEY_ESCAPE)

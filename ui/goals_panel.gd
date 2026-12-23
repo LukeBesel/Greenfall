@@ -1,7 +1,7 @@
 class_name GoalsPanel
 extends VBoxContainer
 ## Compact goal tracker (top-right, under the district line). No card: right-aligned text over a
-## hairline progress line. Shows the current goal; the toggle_goals key (G, or hold View on a pad) expands it to
+## hairline progress line. Shows the current goal; the Goals page of Juno's button expands it to
 ## the next three with their rewards. The restart checklist (tutorial steps) uses the same style
 ## above the goal and fades away once the tutorial is done. A finished goal flashes green, sends
 ## an elegant toast to the notification stack, then the next one fades in.
@@ -106,7 +106,7 @@ func _checklist_running() -> bool:
 	return checklist.tutorial != null and not checklist.tutorial.done()
 
 
-## [onboard] While a story objective is on the card, the goal rows stay folded (G shows them).
+## [onboard] While a story objective is on the card, the goal rows stay folded (the Goals page shows them).
 func _objective_running() -> bool:
 	return objective.objectives != null and not objective.objectives.current().is_empty()
 
@@ -141,20 +141,10 @@ static func _strip_count(t: String) -> String:
 	return t.substr(0, i) if i > 0 and t.substr(i).strip_edges().contains("/") else t
 
 
-func toggle() -> void:
-	expanded = not expanded
+func set_expanded(on: bool) -> void:
+	expanded = on
 	_idle = 0.0
 	Audio.play("click", 1.1 if expanded else 0.95, -12.0)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or not event.is_action_pressed("toggle_goals"):
-		return
-	var w: Node = hud.get("world") if hud else null
-	if w and w.has_method("any_modal_open") and bool(w.call("any_modal_open")):
-		return
-	toggle()
-	get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:

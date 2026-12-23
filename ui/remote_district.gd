@@ -68,7 +68,7 @@ func setup(p_snap: Dictionary, p_world: Dictionary) -> void:
 	_build_spots()
 
 
-## Ground colours: data/planets.json env hints when that file exists, else the world type.
+## Ground colours: the planet data's env hints (core/planet_files.gd), else the world type.
 static func terrain_palette(type_id: String, planet_id: String = "") -> Dictionary:
 	var p: Dictionary = {"junk": Color(0.42, 0.36, 0.3), "clean": Color(0.62, 0.58, 0.5), "green": Color(0.3, 0.5, 0.26),
 		"far": Color(0.46, 0.42, 0.36), "base": Color(0.78, 0.79, 0.8), "sky": Color(0.55, 0.68, 0.82), "fog": Color(0.7, 0.72, 0.74)}
@@ -83,32 +83,22 @@ static func terrain_palette(type_id: String, planet_id: String = "") -> Dictiona
 			p.merge({"junk": Color(0.32, 0.3, 0.28), "clean": Color(0.48, 0.44, 0.4), "green": Color(0.36, 0.46, 0.34), "far": Color(0.34, 0.36, 0.32), "sky": Color(0.56, 0.58, 0.62)}, true)
 		"rust_world":
 			p.merge({"junk": Color(0.46, 0.3, 0.22), "clean": Color(0.62, 0.5, 0.42), "far": Color(0.5, 0.36, 0.28), "sky": Color(0.68, 0.6, 0.56)}, true)
-	var path: String = "res://data/planets.json"
-	if planet_id != "" and FileAccess.file_exists(path):
-		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-		var pl: Variant = null
-		if d is Dictionary:
-			var dd: Dictionary = d
-			pl = dd.get(planet_id, (dd.get("planets", {}) as Dictionary).get(planet_id) if dd.get("planets") is Dictionary else null)
-			if pl == null and dd.get("planets") is Array:
-				for e: Variant in dd["planets"]:
-					if e is Dictionary and str((e as Dictionary).get("id", "")) == planet_id:
-						pl = e
-		if pl is Dictionary:
-			var ev: Variant = (pl as Dictionary).get("env", pl)  # [away] a system planet's env is its script's path: its colours sit on the planet
-			var env: Dictionary = ev if ev is Dictionary else pl
-			for k: String in ["ground_color", "ground", "soil"]:
-				if env.get(k) is Array and (env[k] as Array).size() >= 3:
-					var c: Array = env[k]
-					p["clean"] = Color(float(c[0]), float(c[1]), float(c[2]))
-					p["far"] = p["clean"].darkened(0.1)
-					p["junk"] = p["clean"].darkened(0.38)
-					break
-			for k: String in ["sky_color", "sky"]:
-				if env.get(k) is Array and (env[k] as Array).size() >= 3:
-					var c2: Array = env[k]
-					p["sky"] = Color(float(c2[0]), float(c2[1]), float(c2[2]))
-					break
+	var pl: Variant = PlanetFiles.planets().get(planet_id)
+	if pl is Dictionary:
+		var ev: Variant = (pl as Dictionary).get("env", pl)  # [away] a system planet's env is its script's path: its colours sit on the planet
+		var env: Dictionary = ev if ev is Dictionary else pl
+		for k: String in ["ground_color", "ground", "soil"]:
+			if env.get(k) is Array and (env[k] as Array).size() >= 3:
+				var c: Array = env[k]
+				p["clean"] = Color(float(c[0]), float(c[1]), float(c[2]))
+				p["far"] = p["clean"].darkened(0.1)
+				p["junk"] = p["clean"].darkened(0.38)
+				break
+		for k: String in ["sky_color", "sky"]:
+			if env.get(k) is Array and (env[k] as Array).size() >= 3:
+				var c2: Array = env[k]
+				p["sky"] = Color(float(c2[0]), float(c2[1]), float(c2[2]))
+				break
 	return p
 
 

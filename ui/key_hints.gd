@@ -1,11 +1,10 @@
 class_name KeyHints
 extends PanelContainer
-## [onboard] The key-hint strip: a soft dark pill with key caps ("M  map   B  command ..."), large
+## [onboard] The key-hint strip: a soft dark pill with key caps ("M  map   J  Juno ..."), large
 ## enough to read over any scene. Visible by default. Hold Tab away from the
 ## workbench to peek even when disabled. Pause also shows the full list.
 ## [prompts] The caps are PromptGlyphs, the same badges as every other prompt (keycaps, the mouse,
-## the pad family's buttons; the goals on a pad are "hold View" with a fill). An action with no
-## binding on the device in use is left out (photo mode on a pad: it is in the pause menu). It
+## the pad family's buttons). An action with no binding on the device in use is left out. It
 ## rebuilds at once on a device switch or a rebind, and fades in and out, never pops.
 
 enum Mode { HUD, PAUSE }
@@ -15,12 +14,11 @@ const NAME_PX: int = 14
 const KEY_PX: int = 13
 
 # l10n:begin
-# Show Juno's map beside the world map once the companion wakes.
-const SHORT: Array = [["open_globe", "map"], ["lens_view", "lens"], ["toggle_goals", "goals"]]
+const SHORT: Array = [["open_globe", "map"], ["open_juno", "Juno"], ["lens_view", "lens"]]
 const FULL: Array = [
 	["scoop", "scoop"], ["cube", "press bale"], ["interact", "use"], ["drop", "drop"], ["jump", "jump"],
 	["tool_scoop", "tools"], ["open_upgrades", "workbench"], ["open_globe", "map"],
-	["open_command", "Juno"], ["lens_view", "lens"], ["toggle_goals", "goals"], ["photo_mode", "photo"],
+	["open_juno", "Juno"], ["lens_view", "lens"],
 ]
 # l10n:end
 
@@ -29,7 +27,7 @@ const FULL: Array = [
 ## so the HUD key strip stayed English. Naming them in tr() calls puts them in the catalog.
 func _catalog_names() -> Array:
 	return [tr("map"), tr("Juno"), tr("lens"), tr("goals"), tr("scoop"), tr("use"), tr("drop"),
-		tr("workbench"), tr("photo"), tr("jump")]
+		tr("workbench"), tr("jump")]
 
 var mode: int = Mode.HUD
 var world: Node
@@ -114,16 +112,12 @@ func _items() -> Array:
 ## [onboard2] QA P2: "press bale" only once Lumi has the Baler.
 static func items_for(full: bool, baler: bool) -> Array:
 	if not full:
-		if Glim.is_found():
-			var items := SHORT.duplicate()
-			items.insert(1, ["open_command", "Juno"])
-			return items
 		return SHORT
-	return FULL.filter(func(it: Array) -> bool: return (baler or str(it[0]) != "cube") and (str(it[0]) != "photo_mode" or CameraBot.available()))  # [camp3]
+	return FULL.filter(func(it: Array) -> bool: return baler or str(it[0]) != "cube")
 
 
 func _signature() -> String:
-	var s: String = str(_full) + str(Pace.baler_unlocked()) + str(CameraBot.available()) + TranslationServer.get_locale()
+	var s: String = str(_full) + str(Pace.baler_unlocked()) + str(Glim.is_found()) + TranslationServer.get_locale()
 	s += str(Settings.last_input_pad)
 	for it: Array in _items():
 		s += str(it[0]) + ","
@@ -140,12 +134,9 @@ func _glyph_actions(action: String) -> Array[String]:
 
 
 func _name_of(it: Array) -> String:
-	var label := tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))
-	# Map and Goals share one button on a pad. Make the distinction
-	# legible before the player presses it, including in the pause menu.
-	if it[0] == PadHold.LONG_ACTION and Settings.last_input_pad:
-		return "%s (%s)" % [label, tr("Hold").to_lower()]
-	return label
+	if str(it[0]) == "open_juno" and not Glim.is_found():
+		return tr("goals")  # nobody has met Juno yet
+	return tr("tools") if str(it[0]) == "tool_scoop" else tr(str(it[1]))
 
 
 func _level() -> Array:

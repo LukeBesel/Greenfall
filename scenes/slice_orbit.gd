@@ -284,6 +284,9 @@ func build(p_world: Node3D) -> void:
 	tq = Time.get_ticks_msec()
 	if BuildBudget.active():
 		await BuildBudget.pause("orbit before layers")
+	var juno := JunoHub.new()  # the one button for the map, the robots, the goals, the music and the rest
+	juno.world = w
+	w.add_child(juno)
 	layers = OrbitLayers.attach(self)  # [orbE] sky + day/night, Glim, future layer, survey, system map, photo mode
 	globe.stats["layers_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("orbit layers")
@@ -672,6 +675,9 @@ func any_screen_open() -> bool:
 	if not w.is_inside_tree():
 		return false
 	if any_modal_open() or w.get_tree().paused:
+		return true
+	var juno := JunoHub.of(w)
+	if juno and juno.holds_play():
 		return true
 	var film: Variant = w.get("intro")
 	if film is Intro and (film as Intro).busy():  # the opening film: Esc skips it, nothing opens over it
@@ -1410,12 +1416,18 @@ func set_input(on: bool) -> void:
 			cmd.cancel_stroke()
 
 
+## The robots' map: the camera high over the yard, or back behind Lumi.
+func set_command_view(on: bool) -> void:
+	cam.view = "command" if on else "follow"
+	crews.on_view(self)  # [orbC]
+
+
 func on_modal_closed() -> void:
 	set_input(true)
 	crews.on_view(self)  # Return to the free pointer when the map was opened over Command.
 
 
-## A screen that leaves the game running is up: the map (M), the system map, the rocket's list.
+## A screen that leaves the game running is up: the map, the system map, the rocket's list.
 ## They are not in any_modal_open() (story beats and the card keep going behind them), but the
 ## world's hotkeys must not act underneath: the Codex or the workbench opened on top of the map,
 ## the Command view switched behind it, and closing one screen gave the controls back while the
@@ -1433,24 +1445,15 @@ func unhandled_input(event: InputEvent) -> void:
 	# Keep pause and the flight's own skip available. Opening Command
 	# mid-hop took the chase camera and left movement off on landing.
 	if (sites and sites.hop and sites.hop.flying) or bool(w.get("launching")):
-		if event.is_action_pressed("open_command") or event.is_action_pressed("open_codex") or event.is_action_pressed("open_upgrades"):
+		if event.is_action_pressed("open_upgrades"):
 			w.get_viewport().set_input_as_handled()
 			return
-	if event.is_action_pressed("open_codex") and w.get("codex"):
-		open_codex()
-		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("open_upgrades"):
+	if event.is_action_pressed("open_upgrades"):
 		open_upgrades()
 		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("open_command"):
-		cam.view = "follow" if cam.view == "command" else "command"
-		crews.on_view(self)  # [orbC]
-		w.get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_cancel") and cam.view == "command":
-		# [g4pad] B / Esc leaves the Command view (a child opens it by accident with D-pad down
-		# and tried B first; only the same button closed it).
-		cam.view = "follow"
-		crews.on_view(self)
+		# [g4pad] B / Esc leaves the Command view, not only the button that opened it.
+		set_command_view(false)
 		w.get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause"):
 		pm.open_menu()
