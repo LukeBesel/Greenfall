@@ -150,6 +150,7 @@ var _report_done: bool = false
 var _names: int = 0
 var _near_n: int = 0
 var _near_list: Array[Dictionary] = []  # the robots with a body, in roster order (_promote, _demote)
+var _trade_at: float = 0.0  # when to look again whether a robot without a body is closer (_trade_bodies)
 var _far_groups: Array[Array] = []  # this round's far groups: the roster by slot % _far_k
 var _far_groups_n: int = 0
 ## Site buildings (SphereObstacles): key -> circles [[dir, radius_m], ...]; cells under them.
@@ -330,7 +331,7 @@ func spawn(type_id: String, tier: int, cell: int, hub: int = -1, p_name: String 
 	units.append(u)
 	_first_jobs[u.slot] = true
 	_assign_dirty = true  # [v8bot] a new robot may be one of a zone's nearest
-	if _focus_dist(d) < PROMOTE_M and near_count() < max_near:
+	if _room_for(_focus_dist(d)):
 		_promote(u)
 	return u
 
@@ -1167,7 +1168,7 @@ func transfer(u: Dictionary, hub: int) -> void:
 	rec["cell"] = grid.cell_at(at)
 	rec["goal"] = Vector3.ZERO
 	rec["path"] = []
-	if _focus_dist(at) < PROMOTE_M and near_count() < max_near:
+	if _room_for(_focus_dist(at)):
 		_promote(u)
 	greet(u)
 
@@ -2542,11 +2543,12 @@ func _tick(delta: float) -> void:
 		_assign_t = _t + ASSIGN_EVERY_S
 		_assign_zones()
 	_refresh_swarm_obstacles(delta)
+	_trade_bodies(delta)
 	_far_turn(delta)
 	# The robot waiting for Lumi's help does nothing but come into view and leave it.
 	if not rescue.is_empty():
 		var with_body: bool = rescue["bot"] != null
-		if not with_body and _focus_dist(unit_dir(rescue)) < PROMOTE_M and near_count() < max_near:
+		if not with_body and _room_for(_focus_dist(unit_dir(rescue))):
 			_promote(rescue)
 		elif with_body and _focus_dist(unit_dir(rescue)) > DEMOTE_M:
 			_demote(rescue)
@@ -2646,6 +2648,65 @@ func _enforce_budget() -> void:
 	near.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _focus_dist(unit_dir(a)) > _focus_dist(unit_dir(b)))
 	for i: int in near.size() - max_near:
 		_demote(near[i])
+
+
+## How much closer (m) a robot must be to take a body over from another one. Without it two robots
+## at the same distance would trade for ever.
+const TRADE_M: float = 20.0
+const TRADE_EVERY_S: float = 1.0
+
+
+## Whether a robot `dist` m from Lumi gets a body. With every body taken the farthest robot gives
+## its own up for one clearly closer. They went to whoever came first and stayed there: in a crew
+## past max_near a robot just hired, or stuck and waiting for Lumi's help, could not be seen.
+func _room_for(dist: float) -> bool:
+	if dist >= PROMOTE_M:
+		return false
+	if near_count() < max_near:
+		return true
+	var far: Dictionary = {}
+	var most: float = dist + TRADE_M
+	for u: Dictionary in _near_list:
+		if is_same(u, rescue) or str(u["mode"]) in ["hello", "passenger"]:
+			continue
+		var d: float = _focus_dist(unit_dir(u))
+		if d > most:
+			most = d
+			far = u
+	if far.is_empty():
+		return false
+	_demote(far)
+	return true
+
+
+## Lumi walks and robots drive, so with every body taken look now and then whether the closest
+## robot without one is closer than the farthest with one. One trade at a time (a body costs about
+## 2 ms); while there are more to make, the next look comes sooner.
+func _trade_bodies(delta: float) -> void:
+	if _t < _trade_at or _near_list.is_empty() or _near_n < max_near or _near_n >= units.size() \
+			or focus == null or not is_instance_valid(focus):
+		return
+	_trade_at = _t + TRADE_EVERY_S
+	var here: Vector3 = surface.up_at(focus.global_position)
+	var best: Dictionary = {}
+	var closest: float = cos(minf(PROMOTE_M / surface.radius, PI))
+	for u: Dictionary in units:
+		if u["bot"] != null or is_same(u, rescue):
+			continue
+		var d: float = here.dot((u["rec"] as Dictionary)["dir"])
+		if d > closest:
+			closest = d
+			best = u
+	if best.is_empty() or not _room_for(_focus_dist(unit_dir(best))):
+		return
+	_trade_at = _t + 0.1
+	# The time since its last far step is still its own (_far_work_wait: up to 8 s). This frame's
+	# share comes with the near robots right after.
+	var dt: float = _t - delta - float(best.get("far_t", _t))
+	if dt > 0.0:
+		SphereCrewSim.advance(best["rec"], dt, surface.radius)
+		_think(best, dt)
+	_promote(best)
 
 
 func _focus_dist(d: Vector3) -> float:
