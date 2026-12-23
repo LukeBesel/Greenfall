@@ -87,6 +87,7 @@ const WARN_STALE_S: float = 45.0
 const SPEAKERS: Dictionary = {
 	"": {"tag": "", "tag_col": Color(1, 1, 1), "col": Color(0.95, 0.94, 0.9)},
 	"wren": {"tag": "WREN", "tag_col": TransmissionPanel.SIGNAL, "col": Color(0.93, 0.96, 1.0)},
+	"tv": {"tag": "TV", "tag_col": Color("#ffcf7a"), "col": Color(0.98, 0.96, 0.9)},
 	"glim": {"tag": "Juno", "tag_col": Color("#8af3ce"), "col": Color("#ecfff6")},
 }
 
@@ -927,6 +928,25 @@ func show_now(text: String, speaker: String = "") -> void:
 	_pill.visible = false
 	if text != "":
 		queue_line(text, speaker)
+
+
+## A broadcast takes the bar: hands over what was being said and what waits, for give_back().
+func lend() -> Array[Dictionary]:
+	film_hold(true)
+	var kept: Array[Dictionary] = []
+	if _phase in [1, 2] and not _cur.is_empty():
+		kept.append(_cur.duplicate())
+	kept.append_array(_queue)
+	show_now("")
+	return kept
+
+
+func give_back(kept: Array[Dictionary]) -> void:
+	show_now("")
+	_queue.append_array(kept)
+	film_hold(false)
+	if not _queue.is_empty():
+		_next()
 
 
 ## [v6screens] The pill on screen (the layout audit measures it).

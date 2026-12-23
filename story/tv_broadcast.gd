@@ -41,6 +41,9 @@ var _layer: CanvasLayer
 var _caption: Label
 var _old_mat: Material
 var _done: bool = false
+var _bar: Subtitles  # the message bar carries the captions while it plays (subtitles on)
+var _waiting: Array[Dictionary] = []
+var _frame_s: float = FRAME_S
 
 
 static func caption(i: int) -> String:
@@ -71,6 +74,13 @@ func start() -> void:
 		screen.material_override = m
 	_build_overlay(tex)
 	_lock(true)
+	if Settings.subtitles_enabled and is_instance_valid(Subtitles.current):
+		_bar = Subtitles.current
+		_waiting = _bar.lend()
+		Subtitles.force_low(true)
+		_caption.visible = false  # said once
+		for i: int in FRAMES.size():
+			_frame_s = maxf(_frame_s, Subtitles.film_slot(tr(caption(i)), FRAME_S))
 	frame = maxi(_hold, 0)
 	_static_t = STATIC_S
 	_update_caption()
@@ -122,6 +132,19 @@ func _build_overlay(tex: Texture2D) -> void:
 func _update_caption() -> void:
 	if _caption:
 		_caption.text = tr(caption(frame))
+	if is_instance_valid(_bar):
+		_bar.show_now(tr(caption(frame)), "tv")
+
+
+func _release_bar() -> void:
+	if _bar == null:
+		return
+	Subtitles.force_low(false)
+	if is_instance_valid(_bar):
+		_bar.give_back(_waiting)
+	else:
+		Subtitles.film_hold(false)
+	_bar = null
 
 
 func close() -> void:
@@ -131,6 +154,7 @@ func close() -> void:
 	if is_instance_valid(screen):
 		screen.material_override = _old_mat
 	_lock(false)
+	_release_bar()
 	finished.emit()
 	queue_free()
 
@@ -141,6 +165,7 @@ func _exit_tree() -> void:
 		if is_instance_valid(screen):
 			screen.material_override = _old_mat
 		_lock(false)
+		_release_bar()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -164,7 +189,7 @@ func _process(delta: float) -> void:
 		want = _hold
 	elif _wall_step > 0.0:
 		want = mini(int((Time.get_ticks_msec() - _wall0) / 1000.0 / _wall_step), FRAMES.size() - 1)
-	elif _t >= FRAME_S * (frame + 1):
+	elif _t >= _frame_s * (frame + 1):
 		want = frame + 1
 	if want != frame:
 		if want >= FRAMES.size():

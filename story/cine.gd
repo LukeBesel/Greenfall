@@ -85,6 +85,7 @@ func begin() -> void:
 	skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	skip.offset_left = -260
 	skip.offset_top = 24
+	StoryPause.dress(skip, 0.45)
 	root.add_child(skip)
 	_fade = ColorRect.new()
 	_fade.color = Color(0, 0, 0, 0)

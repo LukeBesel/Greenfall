@@ -60,7 +60,7 @@ var _under: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  # ground under each s
 var _legs: Array[Node3D] = []
 var _feelers: Array[Node3D] = []
 var _eyes: Array[StandardMaterial3D] = []
-var _tip: Label3D
+var tip := ""  # how to toss, for the HUD's prompt line (HUD._field_prompt); "" when out of reach
 var _tin: Node3D
 var _flight := -1.0
 var _from := Vector3.ZERO
@@ -135,8 +135,7 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(lumi) or not lumi.is_inside_tree():
 		return
 	if not _awake():
-		if _tip:
-			_tip.hide()
+		tip = ""
 		return
 	if not _spills.is_empty():
 		_tend_spills(delta)
@@ -426,8 +425,8 @@ func lowest_shoe() -> float:
 func _toss(delta: float) -> void:
 	var up := global_basis.y
 	var aim := _beetle.global_position
+	tip = ""
 	if _flight >= 0.0:
-		_tip.hide()
 		_flight = minf(1.0, _flight + delta / num("toss_s"))
 		_tin.global_position = arc(_from, aim, up, _flight)
 		_tin.rotation.x = _flight * TAU
@@ -440,9 +439,8 @@ func _toss(delta: float) -> void:
 	if ready:
 		var ray := PhysicsRayQueryParameters3D.create(start, aim, PhysLayers.SOLID, [lumi.get_rid()])
 		ready = get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
-	_tip.visible = ready
 	if ready:
-		_tip.text = tr("Hold %s to toss scrap  ·  %d/%d") % [Settings.glyph("scoop"), hits, int(num("hits"))]
+		tip = "~ " + tr("Hold %s to toss scrap  ·  %d/%d") % ["{scoop}", hits, int(num("hits"))]
 		if _recover <= 0.0 and lumi.input and lumi.input.scoop_held():
 			_from = start
 			_flight = 0.0
@@ -489,7 +487,7 @@ func _clear() -> void:
 	_wait = num("missed_wait_s")
 	if _tin:
 		_tin.hide()
-		_tip.hide()
+	tip = ""
 	hide()
 
 
@@ -755,15 +753,6 @@ func _model() -> void:
 	for i: int in 6:
 		_legs.append(parts["Leg%d" % (i + 1)])
 	_feelers.assign([parts["FeelerL"], parts["FeelerR"]])
-	_tip = Label3D.new()
-	_tip.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_tip.fixed_size = true
-	_tip.font_size = 32
-	_tip.pixel_size = 0.0014
-	_tip.outline_size = 10
-	_tip.position.y = 2.0
-	_tip.hide()
-	add_child(_tip)
 	_tin = Node3D.new()
 	add_child(_tin)
 	_tin.hide()
