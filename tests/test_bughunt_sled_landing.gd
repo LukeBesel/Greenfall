@@ -149,3 +149,38 @@ func test_with_the_way_clear_it_comes_from_where_it_was_left() -> void:
 	var from: Vector3 = _fr.affine_inverse() * _sled.global_position
 	assert_gt(from.x, 20.0, "it was left on this side")
 	assert_almost_eq(from.z, 0.0, 1.0)
+
+
+## The globe's own cells know nothing of decks: a base's deck reaching out over a lake cell was "water",
+## and the sled went to the nearest dry ground, up to 64 m away.
+func test_on_a_deck_over_a_lake_it_lands_beside_him() -> void:
+	var water: PackedByteArray = _field.hex_water.duplicate()
+	for c: int in _grid.cells_within(_dir, 16.0, _grid.cell_at(_dir)):
+		_field.hex_water[c] = 1
+	_block(Vector3(0, DECK - 0.6, 0), Vector3(14, 1.2, 14))
+	await wait_physics_frames(2)
+	assert_true(_field.is_water(_grid.cell_at(_dir)), "(set-up) a lake cell")
+	assert_true(_call._send(_fr.origin, _fr.basis.z))
+	var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
+	assert_almost_eq(at.y, DECK, 0.05, "on the boards")
+	assert_lt(Vector2(at.x, at.z).length(), 0.1, "where it was wanted")
+	_field.hex_water = water
+	TargetReach._out.clear()
+
+
+func test_on_the_repaired_wend_bridge_it_lands_on_the_deck() -> void:
+	var previous := Bellford.inst
+	var yard := WendYard.new()
+	yard.build(self)
+	Bellford.inst = yard.town
+	yard.set_bridge(true)
+	_world.field = SphereField.new(yard.globe.grid, yard.globe.terrain, yard.globe.cells, 4471)
+	await wait_physics_frames(2)
+	var b: BellfordBridge = yard.town.bridge
+	var mid: Vector3 = b.to_global(Vector3((b.water_a + b.water_b) * 0.5, b.deck_y, 0.0))
+	assert_true(_call._send(mid, b.global_basis.x))
+	var at: Vector3 = b.to_local(_call.landing().origin)
+	assert_between(at.x, b.water_a, b.water_b, "over the river")
+	assert_almost_eq(at.y, b.deck_y, 0.1, "on the deck, not on the river bed (%.1f m under it)" % (b.deck_y - b.to_local(yard.globe.terrain.ground(mid.normalized())).y))
+	Bellford.inst = previous
+	yard.free_all()

@@ -65,9 +65,10 @@ func why(d: Vector3) -> String:
 	var g: String = why_ground(d)
 	if g != "":
 		return g
-	if space and _solid(d):
-		var h: float = _deck_h(d)
-		if h <= 0.0 or _solid(d, null, h):
+	if space:
+		var low: bool = _solid(d)
+		var h: float = _deck_h(d) if low or Bellford.deck_at(terrain.ground(d)) else 0.0
+		if low and h <= 0.0 or h > 0.0 and _solid(d, null, h):
 			return "solid"
 	return ""
 
@@ -98,6 +99,18 @@ func on_deck(p: Vector3) -> Vector3:
 	var d: Vector3 = p.normalized()
 	var h: float = _deck_h(d)
 	return p if h <= 0.0 or _solid(d, null, h) else terrain.ground(d) + d * h
+
+
+## Where something is set down for Lumi at p: open ground near it, or the deck there. why_ground knows
+## the globe's own ground only and says "water" on a deck over a lake: one right at p still counts.
+func set_down(p: Vector3) -> Vector3:
+	var d: Vector3 = p.normalized()
+	var g: Vector3 = terrain.ground(d)
+	if why_ground(d) == "water" and not (keep_out and keep_out.in_building(d)):
+		var deck: Vector3 = on_deck(g)
+		if deck != g:
+			return deck
+	return on_deck(open_spot(p))
 
 
 ## why() without the collider probe (footprints, water, slope only): the walk out uses this.
@@ -265,11 +278,13 @@ var last_shut: Array[Vector2i] = []  # the last pockets() call's shut-in points 
 ## Metres from the globe's ground up to the lowest surface Lumi could stand on at d, 0 where nothing
 ## lies on it. Looks no higher than SURFACE_M, so a roof or a crane overhead is not the floor.
 const SURFACE_M: float = 1.6
+const BRIDGE_M: float = 12.0  # the Wend Bridge's deck is higher over the river bed, with nothing above it
 
 
 func _surface_h(d: Vector3, soft: Node) -> float:
 	var g: Vector3 = terrain.ground(d)
-	var ray := PhysicsRayQueryParameters3D.create(g + d * SURFACE_M, g, PhysLayers.SOLID)
+	var top: float = BRIDGE_M if Bellford.deck_at(g) else SURFACE_M
+	var ray := PhysicsRayQueryParameters3D.create(g + d * top, g, PhysLayers.SOLID)
 	if ignore is CollisionObject3D:
 		ray.exclude = [(ignore as CollisionObject3D).get_rid()]
 	var hit: Dictionary = space.intersect_ray(ray)

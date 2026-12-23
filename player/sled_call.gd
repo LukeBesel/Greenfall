@@ -87,7 +87,7 @@ func _send(want: Vector3, fwd: Vector3) -> bool:
 	var spot: Vector3 = want
 	var reach: TargetReach = TargetReach.for_world(sites.so.w, true, lumi)
 	if reach != null:
-		spot = reach.on_deck(reach.open_spot(want))  # Tidewell's bases: under the boards it was half hidden
+		spot = reach.set_down(want)  # Tidewell's bases: under the boards it was half hidden
 	else:
 		spot = sites.so.globe.terrain.ground(want.normalized())
 	var up: Vector3 = spot.normalized()
