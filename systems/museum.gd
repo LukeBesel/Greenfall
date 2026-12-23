@@ -226,17 +226,22 @@ static func rows() -> Array:
 
 ## Dev (--museum-sample): a partly filled collection, for screenshots.
 static func dev_sample() -> void:
-	for id: String in ["tv", "duck", "time_capsule", "stars"]:
+	for id: String in ["tv", "duck", "time_capsule", "stars", "lost_cat"]:
 		GameState.flags["egg_" + id] = true
 	for i: int in 3:
 		EggCollect.add("gnomes", i)
-	var sh: Array = []
-	for d: Dictionary in Economy.read_json("res://data/shards.json").get("shards", []).slice(0, 3):
-		sh.append(str(d["id"]))
-	GameState.flags["shards_found"] = sh
-	var rl: Variant = Homeward.state().get("relics", [])
-	if rl is Array and not ("ochre_glass" in rl):
-		(rl as Array).append("ochre_glass")
+	var two_in_three := func(ids: Array) -> Array: return range(ids.size()).filter(func(i: int) -> bool: return i % 3 < 2).map(func(i: int) -> String: return str(ids[i]))
+	var ids_of := func(defs: Array) -> Array: return defs.map(func(d: Dictionary) -> String: return str(d["id"]))
+	GameState.flags["museum_eggs"] = two_in_three.call(ids_of.call(Codex.egg_defs()))
+	GameState.flags["trinkets"] = two_in_three.call(ids_of.call(Collection.defs()))
+	GameState.flags["shards_found"] = two_in_three.call(ids_of.call(Economy.read_json("res://data/shards.json").get("shards", [])))
+	GameState.flags["visions_found"] = two_in_three.call(ids_of.call(VisionTvs.visions()))
+	for id: String in two_in_three.call(Tunes.listed()):
+		if not Tunes.is_found(id):
+			(Tunes.st()["found"] as Array).append(id)
+	for d: Dictionary in FieldRelics.catalog().slice(0, 3):
+		Codex.unlock("relics:" + str(d["id"]))
+	GameState.flags["treasures"] = ids_of.call(Treasures.list("verdance").slice(0, 5))
 
 
 # --- In the world -----------------------------------------------------------------------

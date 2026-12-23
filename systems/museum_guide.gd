@@ -35,6 +35,8 @@ static func attach(w: Node) -> void:
 	n.name = "MuseumGuide"
 	n.world = w
 	w.add_child(n)
+	if DevHooks.has("walk-museum"):
+		w.add_child((load("res://tools/walk_museum.gd") as GDScript).new())
 
 
 func _exit_tree() -> void:

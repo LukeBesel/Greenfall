@@ -1,0 +1,146 @@
+extends Node
+## Plays the Museum from the end of Verdance's ending on the real globe (systems/museum_guide.gd loads it):
+##   godot [--headless] --path . -- --fresh --orbit --no-intro --walk-museum --museum-guide --save-dir=walk_museum
+## Sets up a save just past the ending, with a part of the collection and the money for it. Then: WREN's
+## lines, the goal card, its row at the workbench, the purchase, the walk in through the door on the
+## real keys, E at a plaque, a find that comes in later, and the save. Prints [walk-museum] lines and
+## exits 1 on a failure. Rendered with --walk-museum-shots=/abs/dir it saves a picture at each step.
+
+var _w: Node
+var _fails: Array[String] = []
+var _dir: String
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_w = get_parent()
+	_dir = DevHooks.get_s("walk-museum-shots", "")
+	_run()
+
+
+func _run() -> void:
+	while Loader.busy() or _w.get("patch") == null or _w.get("objectives") == null:
+		await get_tree().process_frame
+	await _wait(3.0)
+	var ob: Objectives = _w.get("objectives")
+	var orbit: SliceOrbit = _w.get("orbit")
+	var guide: MuseumGuide = _w.get_node_or_null("MuseumGuide")
+	_check(guide != null, "the guide is in the world")
+	_stage(ob)
+	_check(not Museum.built() and HubBuilds.listed(_w, "museum"), "after the ending the Build list offers the Museum")
+	_check(await _until(func() -> bool: return bool(GameState.flags.get(MuseumGuide.TOLD, false)), 120.0), "WREN speaks of it in a quiet moment")
+	_check(await _until(func() -> bool: return MuseumGuide.offer and str(ob.current().get("id", "")) == "museum", 20.0), "the goal card offers it")
+	var to: Dictionary = ob.step_target(ob.current())
+	_check(to.get("row") == ["build", "museum"] and to.get("pos") is Vector3, "the beam stands on the workbench: %s" % str(to))
+	await _shot("card", 6.0)
+	_check(HubBuilds.build(_w, "museum"), "bought from the Build list")
+	_check(not HubBuilds.listed(_w, "museum"), "and only once")
+	_check(await _until(func() -> bool: return str(ob.current().get("id", "")) != "museum", 5.0), "the card moves on")
+	var m: Museum = _w.get_node_or_null("Museum")
+	_check(m != null, "the hall stands")
+	if m == null:
+		_done()
+		return
+	_place(m, orbit, Vector3(0, 0, 7.0))
+	_check(await _until(func() -> bool: return m._jobs.is_empty(), 90.0), "every find is set out")
+	await _shot("front", 4.0)
+	# In through the door on the real keys.
+	Input.action_press("move_forward")
+	var inside: bool = await _until(func() -> bool: return _at(m).z < -4.0, 30.0)
+	_check(inside, "Lumi walks in through the door, now at %s" % str(_at(m)))
+	_check(not m._roof.visible, "the roof is out of the camera's way")
+	await _until(func() -> bool: return _at(m).z < -m._depth, 6.0)
+	Input.action_release("move_forward")
+	await _wait(0.6)
+	var p: Vector3 = _at(m)
+	_check(p.z > -m._depth + 0.2, "the back wall holds, at %s" % str(p))
+	_check(p.y > -0.1 and p.y < 0.6, "the floor holds, %.2f m over the yard" % p.y)
+	await _shot("wall", 1.0)
+	_place(m, orbit, Vector3(0, 0, -0.6))
+	await _shot("inside", 2.0)
+	_place(m, orbit, (m.plinths["duck"] as Node3D).position + Vector3(0, 0, 1.1))
+	_check(await _until(func() -> bool: return m._focus_id == "duck", 5.0), "the plaque in front of Lumi: %s" % m._focus_id)
+	await _shot("duck", 2.0)
+	var items: Interactables = _w.get("interactables")
+	_check(items.prompt((_w.get("patch") as Node3D).global_position) == tr("E   read the plaque"), "E reads it")
+	items.try_use((_w.get("patch") as Node3D).global_position)
+	await _wait(0.5)
+	var codex: CodexScreen = _w.get("codex")
+	_check(codex.is_open and codex._c_name.text == tr("Duck on Duty"), "its page opens: %s" % codex._c_name.text)
+	await _shot("page", 1.0)
+	codex.close_screen()
+	var before: String = m._count.text
+	Treasures.keep("harmonica")
+	_check(await _until(func() -> bool: return (m.plinths["harmonica"].get_node("Top") as Node).get_child_count() == 1, 5.0), "a new find takes its place by itself")
+	_check(m._count.text != before, "and the board counts it: %s" % m._count.text)
+	_check(bool(GameState.flags.get("museum_built", false)), "the save knows")
+	_done()
+
+
+func _stage(ob: Objectives) -> void:
+	GameState.flags["onboard_brief"] = true
+	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	var tut: Tutorial = _w.get("tutorial") as Tutorial
+	if tut:
+		tut.step = Tutorial.STEPS.size()
+		EventBus.tutorial_changed.emit(tut.current_text())
+	YardBuilds.state()["bench"] = true
+	Tunes.st()["first_cd"] = true
+	ob.revealed = true
+	ob.step = ob.chain.size()
+	GameState.flags["objective_step"] = ob.step
+	GameState.flags["signal_tower"] = 1
+	for beat: String in [StoryArc.exit_beat(0)]:
+		Homeward.mark_beat(beat)
+	GameState.flags[VerdanceEnding.FLAG] = true
+	GameState.flags[VerdanceEnding.STEP] = VerdanceEnding.STEPS[-1]
+	GameState.currencies["cubes"] = BigNum.from_float(2000000.0)
+	GameState.currencies["parts"] = BigNum.from_float(900.0)
+	EventBus.currency_changed.emit("cubes", GameState.currencies["cubes"])
+	Museum.dev_sample()
+	ob.changed.emit(ob.step)
+
+
+func _at(m: Museum) -> Vector3:
+	return m.to_local((_w.get("patch") as Node3D).global_position)
+
+
+## Puts Lumi at a hall-local point, facing the back wall, the camera behind him.
+func _place(m: Museum, orbit: SliceOrbit, at: Vector3) -> void:
+	var face: Vector3 = -m.global_basis.z
+	(_w.get("patch") as Patch).place_on_sphere(m.to_global(at) + m.global_basis.y * 0.3, face)
+	orbit.cam.reset_frame(face)
+
+
+func _until(ok: Callable, most_s: float) -> bool:
+	var t: float = 0.0
+	while t < most_s:
+		if ok.call():
+			return true
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	return bool(ok.call())
+
+
+func _wait(s: float) -> void:
+	await get_tree().create_timer(s).timeout
+
+
+func _check(ok: bool, what: String) -> void:
+	print("[walk-museum] %s %s" % ["ok  " if ok else "FAIL", what])
+	if not ok:
+		_fails.append(what)
+
+
+func _shot(id: String, settle_s: float) -> void:
+	if _dir == "" or DisplayServer.get_name() == "headless":
+		return
+	await _wait(settle_s)
+	await RenderingServer.frame_post_draw
+	DirAccess.make_dir_recursive_absolute(_dir)
+	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [_dir, id])
+
+
+func _done() -> void:
+	print("[walk-museum] %s" % ("PASS" if _fails.is_empty() else "FAIL: " + "; ".join(_fails)))
+	get_tree().quit(0 if _fails.is_empty() else 1)
