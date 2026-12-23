@@ -3443,75 +3443,75 @@ msgstr "[+1 ŠÉÉÐ ~]"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "[À ðŕý ôļð šééð, šţîļļ šéàļéð îñ îţš ĥûšķ. Ţŕàšĥ ĥîðéš šômé ôƒ ţĥéšé. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:566
+#: player/patch.gd:510
 msgid "Lumi is back in the yard."
 msgstr "[Ļûmî îš bàçķ îñ ţĥé ýàŕð. ~~~~~~]"
 
-#: player/patch.gd:789
+#: player/patch.gd:733
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "[Ļûmî çàñ'ţ šŵîm. Ĥôvéŕ Ĵéţš àţ ţĥé ŵôŕķbéñçĥ ļéţ ĥîm ƒļôàţ ôvéŕ ļàķéš. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1014
+#: player/patch.gd:958
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "[Ĝéţ ţĥé šééð ţîñ ƒîŕšţ: ƒôļļôŵ ţĥé béàm ţô ţĥé ĝŕééñĥôûšé. ~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1015
+#: player/patch.gd:959
 msgid "No seeds yet. Keep cleaning."
 msgstr "[Ñô šééðš ýéţ. Ķééþ çļéàñîñĝ. ~~~~~~~]"
 
-#: player/patch.gd:1062 player/patch.gd:1090
+#: player/patch.gd:1006 player/patch.gd:1034
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "[Ôûţ ôƒ šééðš. Bļôômîñĝ þļàñţš ðŕôþ môŕé. ~~~~~~~~~~~]"
 
-#: player/patch.gd:1069
+#: player/patch.gd:1013
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "[Þļàñţ ƒîŕšţ: þŕéšš  {tool_plant}  ƒôŕ ţĥé šééð ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1073
+#: player/patch.gd:1017
 msgid "Watering can is empty. Refill at the base."
 msgstr "[Ŵàţéŕîñĝ çàñ îš émþţý. Ŕéƒîļļ àţ ţĥé bàšé. ~~~~~~~~~~~~]"
 
-#: player/patch.gd:1092
+#: player/patch.gd:1036
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "[Çļéàñ ţĥîš ĥéx ƒîŕšţ. Šééðš ñééð çļéàñ ĝŕôûñð. ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1094
+#: player/patch.gd:1038
 msgid "Something is growing here already. Try a free spot."
 msgstr "[Šôméţĥîñĝ îš ĝŕôŵîñĝ ĥéŕé àļŕéàðý. Ţŕý à ƒŕéé šþôţ. ~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1095
+#: player/patch.gd:1039
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "[Šééðš ñééð šôîļ, ñôţ ŕôàð ôŕ ţĥé þàð. Ţŕý ţĥé ĝŕééñĥôûšé béðš. ~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1096
+#: player/patch.gd:1040
 msgid "Seeds need soil, not road or the pad."
 msgstr "[Šééðš ñééð šôîļ, ñôţ ŕôàð ôŕ ţĥé þàð. ~~~~~~~~~~]"
 
-#: player/patch.gd:1467
+#: player/patch.gd:1411
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "[Ýôûŕ çĥéšţ îš émþţý. Þîçķ ûþ šômé ţŕàšĥ ƒîŕšţ. ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1529 ui/objective_card.gd:865
+#: player/patch.gd:1473 ui/objective_card.gd:865
 msgid "PERFECT BALE  %s"
 msgstr "[ÞÉŔFÉÇŢ BÀĻÉ  %s ~~~]"
 
-#: player/patch.gd:1531
+#: player/patch.gd:1475
 msgid "OVERSTUFFED  %s"
 msgstr "[ÔVÉŔŠŢÛFFÉÐ  %s ~~]"
 
-#: player/patch.gd:1533
+#: player/patch.gd:1477
 msgid "PURE  %s"
 msgstr "[ÞÛŔÉ  %s ~]"
 
-#: player/patch.gd:1537 ui/event_hud.gd:217 ui/event_hud.gd:380
+#: player/patch.gd:1481 ui/event_hud.gd:217 ui/event_hud.gd:380
 msgid "STREAK"
 msgstr "[ŠŢŔÉÀĶ ~]"
 
-#: player/patch.gd:1538 ui/lens_overlay.gd:72
+#: player/patch.gd:1482 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "[BÀĻÉ ŔÉÀÐÝ ~]"
 
-#: player/patch.gd:1774
+#: player/patch.gd:1718
 msgid "Found: %s"
 msgstr "[Fôûñð: %s ~]"
 

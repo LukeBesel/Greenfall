@@ -3256,75 +3256,75 @@ msgstr ""
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr ""
 
-#: player/patch.gd:566
+#: player/patch.gd:510
 msgid "Lumi is back in the yard."
 msgstr ""
 
-#: player/patch.gd:789
+#: player/patch.gd:733
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr ""
 
-#: player/patch.gd:1014
+#: player/patch.gd:958
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr ""
 
-#: player/patch.gd:1015
+#: player/patch.gd:959
 msgid "No seeds yet. Keep cleaning."
 msgstr ""
 
-#: player/patch.gd:1062 player/patch.gd:1090
+#: player/patch.gd:1006 player/patch.gd:1034
 msgid "Out of seeds. Blooming plants drop more."
 msgstr ""
 
-#: player/patch.gd:1069
+#: player/patch.gd:1013
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr ""
 
-#: player/patch.gd:1073
+#: player/patch.gd:1017
 msgid "Watering can is empty. Refill at the base."
 msgstr ""
 
-#: player/patch.gd:1092
+#: player/patch.gd:1036
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr ""
 
-#: player/patch.gd:1094
+#: player/patch.gd:1038
 msgid "Something is growing here already. Try a free spot."
 msgstr ""
 
-#: player/patch.gd:1095
+#: player/patch.gd:1039
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr ""
 
-#: player/patch.gd:1096
+#: player/patch.gd:1040
 msgid "Seeds need soil, not road or the pad."
 msgstr ""
 
-#: player/patch.gd:1467
+#: player/patch.gd:1411
 msgid "Your chest is empty. Pick up some trash first."
 msgstr ""
 
-#: player/patch.gd:1529 ui/objective_card.gd:865
+#: player/patch.gd:1473 ui/objective_card.gd:865
 msgid "PERFECT BALE  %s"
 msgstr ""
 
-#: player/patch.gd:1531
+#: player/patch.gd:1475
 msgid "OVERSTUFFED  %s"
 msgstr ""
 
-#: player/patch.gd:1533
+#: player/patch.gd:1477
 msgid "PURE  %s"
 msgstr ""
 
-#: player/patch.gd:1537 ui/event_hud.gd:217 ui/event_hud.gd:380
+#: player/patch.gd:1481 ui/event_hud.gd:217 ui/event_hud.gd:380
 msgid "STREAK"
 msgstr ""
 
-#: player/patch.gd:1538 ui/lens_overlay.gd:72
+#: player/patch.gd:1482 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr ""
 
-#: player/patch.gd:1774
+#: player/patch.gd:1718
 msgid "Found: %s"
 msgstr ""
 

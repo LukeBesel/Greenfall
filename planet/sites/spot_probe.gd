@@ -206,8 +206,7 @@ static func _drop_test(patch: CharacterBody3D, p: Vector3, r: float) -> void:
 					break
 			if not free:
 				shut += 1
-				print("[spot] drop: can't leave (%.1f, %.1f), stands at %s, %s%s" % [xi * step, zi * step, at, _held_by(patch),
-					", wedged: the lift would come" if patch is Patch and (patch as Patch)._is_wedged() else ""])
+				print("[spot] drop: can't leave (%.1f, %.1f), stands at %s, %s" % [xi * step, zi * step, at, _held_by(patch)])
 	Engine.time_scale = scale_was
 	print("[spot] drop: %d places tried, %d can't be left, %d only with the safety net  %s" % [tried, shut, netted, "PASS" if shut == 0 else "FAIL"])
 
