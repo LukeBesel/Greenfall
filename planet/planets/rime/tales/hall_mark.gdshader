@@ -108,9 +108,9 @@ void fragment() {
 	} else {
 		float d = rect(p, UV2, 1.0);
 		a = 0.0;
-		float l = d < 0.0 ? 1.0 : exp(-d * 0.75) * smoothstep(3.6, 1.6, d);
+		float l = d < 0.0 ? smoothstep(-0.7, -0.3, d) : exp(-d * 0.75) * smoothstep(3.6, 1.6, d);  // round the walls, not on the floor inside
 		ALPHA = l * l * lamp_k * strength * 0.2 * (0.7 + 0.4 * big);
-		EMISSION = tint * 2.4;
+		EMISSION = tint * (OUTPUT_IS_SRGB ? 2.4 : 0.9);  // Forward+ keeps what Compatibility clips
 	}
 	ALBEDO = mode == 6 ? vec3(0.0) : col;
 	if (mode != 6) {

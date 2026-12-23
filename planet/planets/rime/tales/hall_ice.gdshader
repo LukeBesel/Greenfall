@@ -13,7 +13,7 @@ uniform vec3 body : source_color = vec3(0.27, 0.53, 0.74);
 uniform vec3 milk : source_color = vec3(0.62, 0.78, 0.9);
 uniform vec3 frost : source_color = vec3(0.86, 0.93, 1.0);
 uniform vec3 warm : source_color = vec3(1.0, 0.66, 0.32);
-uniform vec3 ember : source_color = vec3(1.0, 0.46, 0.11);
+uniform vec3 ember : source_color = vec3(1.0, 0.5, 0.17);
 uniform vec3 lamp_at[5];
 uniform float saw = 1.0;
 uniform float inner = 0.2;  // the ice's own faint light at night
@@ -140,14 +140,15 @@ void fragment() {
 	vec3 bump = vec3(0.0, (fract(stroke) - 0.5) * 0.2 * sawn, 0.0);
 	bump += (vec3(bend, cloud2, grit) - 0.5) * vec3(0.12, 0.08, 0.12) * fine;
 	NORMAL = normalize((VIEW_MATRIX * vec4(MODEL_NORMAL_MATRIX * normalize(n + bump), 0.0)).xyz);
-	vec3 skin = col * mix(0.64, 0.22, room);
-	ROUGHNESS = clamp(mix(0.13 + 0.16 * grit + sawn * 0.25 + milky * 0.12, 0.85, max(top, edge * 0.6)), hall ? 0.3 : 0.08, 1.0);  // (the hall's own glints come from its lamps, below)
-	SPECULAR = 0.5;
+	vec3 skin = col * mix(hall ? 0.64 : 0.82, 0.22, room);
+	ROUGHNESS = clamp(mix(0.13 + 0.16 * grit + sawn * 0.25 + milky * 0.12, 0.85, max(top, edge * 0.6)), hall ? 0.38 : 0.08, 1.0);  // (the hall's own glints come from its lamps, below)
+	SPECULAR = hall ? 0.12 : 0.5;
 	// Night light gathered in the ice: blue, stronger towards the head of a loose block.
 	float gather = hall ? 0.95 + 0.6 * seed3 : (upright > 0.5 ? 0.9 + 2.4 * UV.y * UV.y : 1.0) * (1.0 + clear * 1.3);
 	vec3 e = mix(deep, body, 0.2 + 0.6 * body_m) * inner * gather * (1.0 - fres * 0.6) * (0.35 + 1.3 * body_m) * (1.0 - top) * (1.0 + 0.9 * room);
+	e += hall ? vec3(0.02, 0.05, 0.075) * edge : vec3(0.0);
 	e += room * (vec3(0.05, 0.13, 0.19) * fres + vec3(0.03, 0.075, 0.1) * edge);
-	e += frost * (cut * (hall ? 0.45 : 0.16) + cr * 0.03 + top * (hall ? 0.02 : 0.05));
+	e += frost * (cut * (hall ? 0.45 : 0.16) + cr * (hall ? 0.03 : 0.12) + top * (hall ? 0.02 : 0.1));
 
 	// The lamps: straight on the faces that look at them, through the ice on those that look away.
 	if (lamps_a.x + lamps_a.y + lamps_a.z + lamps_a.w + lamp_e > 0.001) {
@@ -166,23 +167,27 @@ void fragment() {
 			// Seen from the room the ice keeps its blue and only glows round each lamp.
 			float far = 1.0 / (1.0 + d2 * mix(0.13, 0.3, room));
 			far *= sqrt(far);
-			vec3 tone = mix(mix(vec3(0.6, 0.2, 0.04), ember, smoothstep(0.02, 0.14, far)), warm, smoothstep(0.08, 0.5, far));
-			tone = mix(tone, vec3(1.0, 0.71, 0.38), room);
+			vec3 tone = mix(mix(vec3(0.62, 0.25, 0.08), ember, smoothstep(0.02, 0.14, far)), warm, smoothstep(0.08, 0.5, far));
+			tone = mix(tone, vec3(1.0, 0.68, 0.34), room);
 			through += on_k * tone * far * mix(smoothstep(0.3, -0.4, nl), 0.45 + 0.55 * abs(nl), room);
 		}
 		// A block lights up from its heart: clouds hold the light, seams catch it, the edges stay dark.
 		float heart = mix(0.42, 1.0, smoothstep(0.0, 0.24, in_m)) * (1.0 - 0.55 * COLOR.r);
-		float glow = COLOR.a * heart * (0.25 + 2.4 * body_m * body_m + cr * 0.7) * mix(0.3, 1.4, seed2) * (1.0 - 0.85 * top) * mix(0.7, 1.0, nv);
+		float glow = COLOR.a * heart * (mix(0.25, 0.6, room) + mix(2.4, 1.1, room) * body_m * body_m + cr * 0.7) * mix(0.3, 1.4, seed2) * (1.0 - 0.85 * top) * mix(0.7, 1.0, nv);
 		if (kind.z > 2.5) {
 			glow = mix(1.0 + 0.5 * cloud, 0.12, room);  // a window shows the lit room itself
 		}
 		vec3 lit = through * glow * mix(4.4, 2.0, room);
+		lit *= 1.0 + 0.9 * smoothstep(5.7, 6.1, abs(op.z)) * (1.0 - room);  // the end walls stand furthest from the lamps
 		lit += direct * (0.06 + 0.7 * rime + 0.4 * milky * cloud + 0.8 * top) * mix(0.9, 0.5, room);
 		lit += glint * (1.0 - 0.8 * top) * (0.6 + 0.8 * grit);
+		lit *= OUTPUT_IS_SRGB ? 1.0 : 0.5;  // Forward+ keeps the brightness that Compatibility clips
 		float lum = dot(lit, vec3(0.33));
 		// Where the flame shines through, the night's blue is lost in it.
 		float drown = clamp(lum * mix(1.25, 0.9, room), 0.0, 0.85);
 		skin *= 1.0 - drown * 0.8;
+		lit = mix(lit, vec3(2.6, 2.1, 1.5) * clamp(lum, 0.0, 1.0), cut);  // the star lets more through
+		lit *= 1.0 - 0.5 * float(kind.z > 1.5 && kind.z < 2.5) * (1.0 - cut);
 		e = e * (1.0 - drown) + lit / (1.0 + lum * 0.45) * COLOR.g;
 	}
 	ALBEDO = skin;

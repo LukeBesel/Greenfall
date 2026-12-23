@@ -656,7 +656,7 @@ static func _gable(y: float) -> float:
 
 ## Courses k0..k1 of a wall. put(u, y, d) places a point: u along the wall, d through it (0 inside, 1 out).
 static func _courses(ice: IceMesh, k0: int, k1: int, half: Callable, holes: Array, put: Callable, thick: float, shift: float) -> void:
-	const LONG: float = 1.12
+	const LONG: float = 1.25
 	for k: int in range(k0, k1):
 		var ya: float = _y(k)
 		var yb: float = _y(k + 1)
@@ -1320,7 +1320,7 @@ static func dress(ice_radius: float, seed: int) -> Node3D:
 	var turn: float = rng.randf() * TAU
 	for i: int in kinds.size():
 		var a: float = turn + TAU * (i + rng.randf_range(-0.22, 0.22)) / kinds.size()
-		var r: float = ice_radius - (0.35 if kinds[i] in ["flag", "heap"] else 1.35)
+		var r: float = ice_radius - (0.35 if kinds[i] in ["flag", "heap"] else 1.2)
 		# +z looks at the middle of the ice, x runs along its edge
 		plan.append([kinds[i], Transform3D(Basis(Vector3.UP, atan2(-cos(a), -sin(a)) + rng.randf_range(-0.12, 0.12)), Vector3(cos(a) * r, 0, sin(a) * r)), rng.randi() % 1000])
 	for p: Array in plan:

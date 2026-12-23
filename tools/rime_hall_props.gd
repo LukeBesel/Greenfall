@@ -164,6 +164,19 @@ func _count() -> void:
 		"sign": Props.sign_board(), "lamp": Props.lamp(true), "table": Props.table(), "dress": Props.dress(20.0, 3)}
 	for k: String in list:
 		print("[hall-props] tris %s: %d" % [k, Props.triangles(list[k])])
+	# Nothing of the crew's gear may reach further in than 2.5 m from the edge.
+	for r: float in [14.0, 20.0, 26.0]:
+		for sd: int in 6:
+			var near: float = INF
+			for c: Node in Props.dress(r, sd).get_children():
+				var mi := c as MeshInstance3D
+				if mi == null:
+					continue
+				for s: int in mi.mesh.get_surface_count():
+					for v: Vector3 in mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+						var q: Vector3 = mi.transform * v
+						near = minf(near, Vector2(q.x, q.z).length())
+			print("[hall-props] dress %.0f seed %d: nearest %.2f %s" % [r, sd, near, "ok" if near >= r - 2.5 else "TOO NEAR"])
 	for s: int in 10:
 		var h: Node3D = Props.hall(s)
 		print("[hall-props] tris hall %d: %d, solid boxes %d" % [s, Props.triangles(h), (h.get_meta("solid") as Array).size()])
