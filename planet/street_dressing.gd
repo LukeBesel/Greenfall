@@ -1100,15 +1100,7 @@ func _build_billboard(spot: Vector2) -> void:
 		_deco.box(Transform3D(Basis(), Vector3(x + side * (w * 0.5 - 0.08), y0 + h * 0.5, z - 0.32)), Vector3(0.16, h, 0.14), rust)
 	if lm_kind_override == "windpump" and HubPlan.active_planet == "verdance":
 		_garden_rail = Vector3(x, y0 + h, z - 0.3)
-	# [a2] The board itself is gone (review 3: an empty board was a big dark rectangle): the frame's
-	# rails, catwalk and posts stand, with a few planks of the old backing left on them.
-	for k: int in 3:
-		if k == 1 and _garden_rail != Vector3.ZERO:
-			continue  # Leave the top bay free for the seed store's new solar rack.
-		var bw: float = w * [0.16, 0.1, 0.22][k]
-		var bx2: float = x + w * [-0.38, -0.05, 0.3][k]
-		var by: float = y0 + h * [0.3, 0.72, 0.2][k]
-		_deco.box(Transform3D(Basis(Vector3.BACK, [0.03, -0.05, 0.02][k]), Vector3(bx2, by, z - 0.20)), Vector3(bw, h * [0.5, 0.35, 0.3][k], 0.06), Color(0.3, 0.27, 0.24, PAINT))
+	_poster(x, y0, z, w, h)
 	for k: int in 4:
 		var yy: float = y0 + k * h / 3.0
 		_deco.box(Transform3D(Basis(), Vector3(x, yy, z - 0.3)), Vector3(w, 0.18, 0.18), rust if k % 2 == 0 else steel)
@@ -1117,12 +1109,79 @@ func _build_billboard(spot: Vector2) -> void:
 		var px: float = x - w * 0.5 + k * w / 12.0
 		_deco.rod(Vector3(px, y0 - 0.15, z + 1.1), Vector3(px, y0 + 0.85, z + 1.1), 0.025, steel)
 	_deco.rod(Vector3(x - w * 0.5, y0 + 0.85, z + 1.1), Vector3(x + w * 0.5, y0 + 0.85, z + 1.1), 0.03, steel)
+	_deco.rod(Vector3(x - w * 0.5, y0 + 0.4, z + 1.1), Vector3(x + w * 0.5, y0 + 0.4, z + 1.1), 0.02, steel)
+	_deco.box(Transform3D(Basis(), Vector3(x, y0 - 0.04, z + 1.13)), Vector3(w + 0.4, 0.16, 0.03), rust)
+	# Brackets under the catwalk, back to the legs' line, and a ladder down one leg out of reach.
+	for k: int in 7:
+		var bx: float = x - w * 0.48 + k * w * 0.16
+		_deco.box(Transform3D(Basis(), Vector3(bx, y0 - 0.24, z + 0.38)), Vector3(0.08, 0.12, 1.5), steel)
+	var ladder_x: float = x + w * 0.3 + 0.55
+	for side: float in [-0.2, 0.2]:
+		_deco.rod(Vector3(ladder_x + side, 2.7, z), Vector3(ladder_x + side, y0 - 0.1, z), 0.022, steel)
+	for k: int in 10:
+		_deco.rod(Vector3(ladder_x - 0.2, 2.8 + k * 0.32, z), Vector3(ladder_x + 0.2, 2.8 + k * 0.32, z), 0.014, steel)
 	# Gooseneck lamps over the top (dead).
 	for k: int in 4:
 		var px2: float = x - w * 0.375 + k * w * 0.25
 		_deco.rod(Vector3(px2, y0 + h, z - 0.3), Vector3(px2, y0 + h + 0.5, z + 0.3), 0.03, steel)
 		_deco.rod(Vector3(px2, y0 + h + 0.5, z + 0.3), Vector3(px2, y0 + h + 0.35, z + 0.9), 0.03, steel)
-		_deco.box(Transform3D(Basis(), Vector3(px2, y0 + h + 0.3, z + 0.95)), Vector3(0.35, 0.12, 0.25), steel)
+		# A long trough reflector tipped back at the board.
+		_deco.box(Transform3D(Basis(Vector3.RIGHT, 0.5), Vector3(px2, y0 + h + 0.32, z + 0.95)), Vector3(0.95, 0.05, 0.34), rust)
+		_deco.box(Transform3D(Basis(Vector3.RIGHT, 0.5), Vector3(px2, y0 + h + 0.27, z + 0.9)), Vector3(0.8, 0.07, 0.12), Color(0.6, 0.6, 0.56, PAINT))
+
+
+## What the weather left of the last poster: a sun going down over hills, sun-bleached, in steel
+## sheets on the frame's rails. Some sheets have blown off and most have torn edges, so the frame
+## shows through and the board never reads as one dark slab. Boxes only: the sign is one batch.
+func _poster(x: float, y0: float, z: float, w: float, h: float) -> void:
+	var sky := Color(0.62, 0.64, 0.58, PAINT)
+	var haze := Color(0.7, 0.62, 0.5, PAINT)
+	var sun := Color(0.74, 0.5, 0.34, PAINT)
+	var hill := Color(0.4, 0.44, 0.36, PAINT)
+	var near := Color(0.3, 0.35, 0.31, PAINT)
+	var band := Color(0.47, 0.27, 0.22, PAINT)
+	var bare := Color(0.44, 0.42, 0.39, STEEL)
+	var top: float = y0 + h
+	if _garden_rail != Vector3.ZERO:
+		top = y0 + h * 0.62  # Leave the top bay free for the seed store's new solar rack.
+	const SHEETS: int = 10
+	const COLS: int = 4
+	# How much of each sheet is left, from its bottom and from its top (0 = whole, 1 = gone).
+	var low: Array[float] = [0.0, 0.0, 0.12, 1.0, 0.0, 0.0, 0.3, 0.0, 1.0, 0.0]
+	var high: Array[float] = [0.1, 0.0, 0.0, 1.0, 0.38, 0.0, 0.0, 0.05, 1.0, 0.22]
+	var sheet_w: float = w / SHEETS
+	var centre := Vector2(x + w * 0.17, y0 + h * 0.5)
+	for i: int in SHEETS:
+		if low[i] >= 1.0:
+			continue
+		var fade: float = [0.0, 0.05, -0.03, 0.0, 0.08, 0.02, -0.04, 0.06, 0.0, 0.03][i]
+		for j: int in COLS:
+			var cx: float = x - w * 0.5 + (i + (j + 0.5) / COLS) * sheet_w
+			var tear: float = [0.0, 0.05, 0.02, 0.09][(i * 3 + j) % 4]
+			var b0: float = y0 + 0.05 + (h * (low[i] + tear) if low[i] > 0.0 else 0.0)
+			var b1: float = minf(top, y0 + h - 0.05 - (h * (high[i] + tear) if high[i] > 0.0 else 0.0))
+			var u: float = (cx - x) / w
+			var far_y: float = y0 + h * (0.4 + 0.07 * sin(u * 9.0 + 0.6))
+			var near_y: float = y0 + h * (0.27 + 0.05 * sin(u * 6.0 + 2.4))
+			var marks: Array = [[y0, bare], [y0 + 0.12, band], [y0 + h * 0.15, near], [near_y, hill], [far_y, haze]]
+			var dx: float = absf(cx - centre.x)
+			if dx < 1.7:
+				var half: float = sqrt(1.7 * 1.7 - dx * dx)
+				marks.append([maxf(centre.y - half, far_y), sun])
+				marks.append([maxf(centre.y + half, far_y), sky])
+			else:
+				marks.append([y0 + h * 0.62, sky])
+			for k: int in marks.size():
+				var a: float = maxf(float(marks[k][0]), b0)
+				var e: float = minf(float(marks[k + 1][0]) if k + 1 < marks.size() else y0 + h, b1)
+				if e - a < 0.01:
+					continue
+				var col: Color = (marks[k][1] as Color).lightened(maxf(fade, 0.0)).darkened(maxf(-fade, 0.0))
+				col.a = (marks[k][1] as Color).a
+				_deco.box(Transform3D(Basis(), Vector3(cx, (a + e) * 0.5, z - 0.19)), Vector3(sheet_w / COLS, e - a, 0.05), col)
+		# The seam strip that holds the sheet's edge to the rails.
+		var s0: float = y0 + 0.05
+		_deco.box(Transform3D(Basis(), Vector3(x - w * 0.5 + i * sheet_w + 0.02, (s0 + top) * 0.5, z - 0.16)), Vector3(0.05, top - s0 - 0.05, 0.03), bare)
 
 
 ## When Garden Row wakes, reuse the old sign above the seed store.
