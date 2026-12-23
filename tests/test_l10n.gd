@@ -329,3 +329,11 @@ func test_paper_headings_are_translated() -> void:
 		for msg: String in ["A   P O S T E R   ·   %d  O F  %d", "T I M E   C A P S U L E   ·   L E T T E R",
 				"A   C L I P B O A R D   ·   N O T E S", "A   L E T T E R"]:
 			assert_ne(str(t.get_message(msg)), "", "%s: %s" % [l, msg])
+
+
+## The Locker names each pet's coat ("Biscuit   ·   Brown tabby").
+func test_pet_coats_are_translated() -> void:
+	for l: String in FULL:
+		var t: Translation = load("res://locale/%s.po" % l)
+		for coat: String in preload("res://fauna/trail_cat.gd").COATS:
+			assert_ne(str(t.get_message(coat)), "", "%s: %s" % [l, coat])

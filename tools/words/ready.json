@@ -1911,6 +1911,14 @@
   "pt_BR": "Traz de volta o graveto e metade da árvore.",
   "zh_CN": "捡回木棍，还带回半棵树。"
  },
+ "Brown tabby": {
+  "de": "Braun getigert",
+  "es": "Atigrado marrón",
+  "fr": "Tigré brun",
+  "ja": "茶トラ",
+  "pt_BR": "Rajado marrom",
+  "zh_CN": "棕虎斑"
+ },
  "Bucket Bend is just down the canal.": {
   "de": "Die Schaufelkurve liegt ein Stück den Kanal hinunter.",
   "es": "El Recodo del Cangilón está canal abajo.",
@@ -2199,6 +2207,14 @@
   "pt_BR": "Cabanas sobre esquis em volta de um pátio de chapas, uma cúpula de estufa, tanques de combustível, um mastro de rádio e um trator de neve.",
   "zh_CN": "滑橇上的小屋围着一片铺板的院子，还有温室圆顶、燃料罐、通讯桅杆和一辆雪地车。"
  },
+ "Calico": {
+  "de": "Dreifarbig",
+  "es": "Tricolor",
+  "fr": "Tricolore",
+  "ja": "三毛",
+  "pt_BR": "Tricolor",
+  "zh_CN": "三花"
+ },
  "Calm: haul": {
   "de": "Ruhig: ziehen",
   "es": "Calma: tira",
@@ -2270,6 +2286,14 @@
   "ja": "どのポケットも調べる。自分のポケットも。",
   "pt_BR": "Confere todos os bolsos. Até os dele.",
   "zh_CN": "每个口袋都要翻一翻。连自己的也翻。"
+ },
+ "Chestnut": {
+  "de": "Kastanienbraun",
+  "es": "Castaño",
+  "fr": "Châtain",
+  "ja": "栗色",
+  "pt_BR": "Castanho",
+  "zh_CN": "栗色"
  },
  "Cinder Gate can power more robots if you build it up.": {
   "de": "Das Schlackentor kann mehr Roboter versorgen, wenn du es ausbaust.",
@@ -3302,6 +3326,14 @@
   "ja": "下は寒いよ、Lumi。まずはキャンプの近くから始めよう。",
   "pt_BR": "Está frio aí embaixo, Lumi. Comece perto do acampamento.",
   "zh_CN": "下面很冷，Lumi。先从营地附近开始吧。"
+ },
+ "Corgi pup": {
+  "de": "Corgi-Welpe",
+  "es": "Cachorro de corgi",
+  "fr": "Chiot corgi",
+  "ja": "コーギーの子犬",
+  "pt_BR": "Filhote de corgi",
+  "zh_CN": "柯基幼犬"
  },
  "Corran dredged this whole sea. Its rig is still out there.": {
   "de": "Corran hat dieses ganze Meer ausgebaggert. Die Plattform steht noch da draußen.",
@@ -7167,6 +7199,14 @@
   "pt_BR": "Coloque um telhado no velho depósito, Lumi. A equipe vai precisar da sombra.",
   "zh_CN": "给老仓库盖个屋顶吧，Lumi。队伍会需要阴凉的。"
  },
+ "Raccoon": {
+  "de": "Waschbär",
+  "es": "Mapache",
+  "fr": "Raton laveur",
+  "ja": "アライグマ",
+  "pt_BR": "Guaxinim",
+  "zh_CN": "狸猫"
+ },
  "Races the shadow of your antenna.": {
   "de": "Rennt mit dem Schatten deiner Antenne um die Wette.",
   "es": "Echa carreras con la sombra de tu antena.",
@@ -7335,6 +7375,14 @@
   "pt_BR": "Cabo Vermelho",
   "zh_CN": "红角"
  },
+ "Red fox": {
+  "de": "Rotfuchs",
+  "es": "Zorro rojo",
+  "fr": "Renard roux",
+  "ja": "アカギツネ",
+  "pt_BR": "Raposa-vermelha",
+  "zh_CN": "赤狐"
+ },
  "Relay Mast": {
   "de": "Funkmast",
   "es": "Mástil repetidor",
@@ -7398,6 +7446,14 @@
   "ja": "依頼完了。ボードが緑に光った。",
   "pt_BR": "Pedido cumprido. O quadro acendeu verde.",
   "zh_CN": "委托达成。面板亮绿灯了。"
+ },
+ "Retriever pup": {
+  "de": "Retriever-Welpe",
+  "es": "Cachorro de retriever",
+  "fr": "Chiot retriever",
+  "ja": "レトリバーの子犬",
+  "pt_BR": "Filhote de retriever",
+  "zh_CN": "寻回犬幼犬"
  },
  "Ribbon Mill. The steel there is as thin as paper.": {
   "de": "Das Bandwalzwerk. Der Stahl dort ist dünn wie Papier.",
@@ -8118,6 +8174,14 @@
   "ja": "受け取りのサインは、トカゲ1匹。",
   "pt_BR": "Recebida e assinada por um lagarto.",
   "zh_CN": "签收人：一只蜥蜴。"
+ },
+ "Silver tabby": {
+  "de": "Silbern getigert",
+  "es": "Atigrado plateado",
+  "fr": "Tigré argenté",
+  "ja": "サバトラ",
+  "pt_BR": "Rajado prateado",
+  "zh_CN": "银虎斑"
  },
  "Six Scrap Cutters. Any Bot Bay can build them.": {
   "de": "Sechs Scrap Cutter. Jede Bot-Bucht kann sie bauen.",
@@ -11518,6 +11582,14 @@
   "ja": "ウミガメの小島",
   "pt_BR": "Ilhota da Tartaruga",
   "zh_CN": "海龟小岛"
+ },
+ "Tuxedo": {
+  "de": "Schwarz-weiß",
+  "es": "Blanco y negro",
+  "fr": "Noir et blanc",
+  "ja": "白黒",
+  "pt_BR": "Preto e branco",
+  "zh_CN": "黑白"
  },
  "Twenty-five requests. The crown is a bent can. You wear it anyway.": {
   "de": "Fünfundzwanzig Aufträge. Die Krone ist eine verbogene Dose. Du trägst sie trotzdem.",

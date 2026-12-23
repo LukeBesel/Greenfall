@@ -614,6 +614,42 @@ msgstr "Federpfote bereit"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "Du und %s seid jetzt Freunde! Öffne am Spind die Auswahl „Haustiere“."
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "Braun getigert"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "Schwarz-weiß"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "Silbern getigert"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "Kastanienbraun"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "Dreifarbig"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "Waschbär"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "Retriever-Welpe"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "Corgi-Welpe"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "Rotfuchs"
+
 #: planet/cd_finds.gd:441
 msgid "A scratched CD lay under the trash."
 msgstr "Unter dem Müll lag eine zerkratzte CD."

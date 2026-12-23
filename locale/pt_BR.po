@@ -614,6 +614,42 @@ msgstr "Pata com mola pronta"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "Você fez amizade com %s! Escolha seu pet na aba Pets do Armário."
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "Rajado marrom"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "Preto e branco"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "Rajado prateado"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "Castanho"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "Tricolor"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "Guaxinim"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "Filhote de retriever"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "Filhote de corgi"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "Raposa-vermelha"
+
 #: planet/cd_finds.gd:441
 msgid "A scratched CD lay under the trash."
 msgstr "Havia um CD arranhado debaixo do lixo."

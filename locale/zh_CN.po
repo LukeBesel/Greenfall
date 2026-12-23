@@ -614,6 +614,42 @@ msgstr "弹簧爪已就绪"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "%s成为你的朋友了！去储物柜的“宠物”栏里选它吧。"
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "棕虎斑"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "黑白"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "银虎斑"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "栗色"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "三花"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "狸猫"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "寻回犬幼犬"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "柯基幼犬"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "赤狐"
+
 #: planet/cd_finds.gd:441
 msgid "A scratched CD lay under the trash."
 msgstr "垃圾下面有一张刮花的 CD。"

@@ -614,6 +614,42 @@ msgstr "バネ付きの足の準備完了"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "%sと友だちになったよ！ロッカーの「ペット」で選ぼう。"
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "茶トラ"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "白黒"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "サバトラ"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "栗色"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "三毛"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "アライグマ"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "レトリバーの子犬"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "コーギーの子犬"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "アカギツネ"
+
 #: planet/cd_finds.gd:441
 msgid "A scratched CD lay under the trash."
 msgstr "ゴミの下に、傷のついたCDがあった。"

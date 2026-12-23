@@ -613,6 +613,42 @@ msgstr ""
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr ""
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr ""
+
 #: planet/cd_finds.gd:441
 msgid "A scratched CD lay under the trash."
 msgstr ""

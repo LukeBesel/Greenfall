@@ -614,6 +614,42 @@ msgstr "Pata con resorte lista"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "¡%s y tú ya sois amigos! Ve a Mascotas en la Taquilla para que te acompañe."
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "Atigrado marrón"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "Blanco y negro"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "Atigrado plateado"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "Castaño"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "Tricolor"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "Mapache"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "Cachorro de retriever"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "Cachorro de corgi"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "Zorro rojo"
+
 #: planet/cd_finds.gd:441
 msgid "A scratched CD lay under the trash."
 msgstr "Había un CD rayado bajo la basura."

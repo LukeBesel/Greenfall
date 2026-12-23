@@ -611,6 +611,42 @@ msgstr "[Šþŕîñĝ þàŵ ŕéàðý ~~~]"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "[%s îš ýôûŕ ƒŕîéñð! Çĥôôšé ţĥém àţ ţĥé Ļôçķéŕ ûñðéŕ Þéţš. ~~~~~~~~~~~~~~~~~]"
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "[Bŕôŵñ ţàbbý ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "[Ţûxéðô ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "[Šîļvéŕ ţàbbý ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "[Çĥéšţñûţ ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "[Çàļîçô ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "[Ŕàççôôñ ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "[Ŕéţŕîévéŕ þûþ ~~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "[Çôŕĝî þûþ ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "[Ŕéð ƒôx ~]"
+
 #: planet/cd_finds.gd:441
 msgid "A scratched CD lay under the trash."
 msgstr "[À šçŕàţçĥéð ÇÐ ļàý ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~~~~]"
