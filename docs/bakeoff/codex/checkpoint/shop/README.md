@@ -42,3 +42,7 @@ The original `_1` figures above describe an archived draft. The shipped sets bel
 | `shop_window` | 3,297 / 845 / 577 | 4,189 / 1,079 / 593 |
 | `shop_entry` | 3,652 / 932 / 580 | 4,694 / 1,182 / 592 |
 | `shop_flat` | 3,385 / 861 / 549 | 4,276 / 1,088 / 598 |
+
+## Entrance collision update
+
+Use one set for every entrance state and distance. The named hulls are collision-only, in the same coordinates as the wall. DoorLeaf is the fourth convex box, for the part of the fixed leaf projecting into the room. For re-export use opposite corners (−0.650, 0.034, −1.092) and (−0.469, 2.122, −0.2875) m with the name `DoorLeaf-convcolonly`. It overlaps the HingePost by 0.5 mm in depth. The passage remains open along Z. Omit these proxies if the building remains sealed.

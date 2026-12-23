@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Check the latest review on both branches. With ten pending, verify the helper mounting notes and the apartment seams. When a place opens, test pavement 54 at the kerb, 15.8 m ahead of the doorway on seed 4041482507.
+**Next step** — Check both branches for review changes. Confirm the helmet and ear mounting instructions across worker finishes while all ten spaces are occupied. When a place opens, test pavement 54 at the kerb, 15.8 m ahead of the doorway on seed 4041482507.
 
 ## Art handoff · after slot 53
 
@@ -110,7 +110,11 @@ A peeling sash, bent shutter, iron balcony rail, broken panes and a climbing vin
 
 The open leaf, fanlight, inset panel, brass sill, worn letter box and caged wall lamp are part of the bay. Ruined **3,652 / 932 / 580** and Overgrown **4,694 / 1,182 / 592** triangles at full / Low / far. Use EntryRuined or EntryOvergrown with optional Low or Far suffix. Each has the same two surfaces as display 51, using the existing 2048² quay colour, normal and ORM maps. Keep one level active.
 
-**Fit** — The right foot of the opening is the origin. The 3 m bay runs toward −X, street along +Z. Seat the display 3 m to its left. I checked the exported triangles in all six choices and the HingePost, LatchPost and Fanlight proxies against a 1.54 m wide passage at X −2.20 to −0.66 m, Y 0.023 to 2.135 m. All nine cleared it. The door swings inward to Z −1.0902 m. It is fixed open. Keep the runner below the leaf.
+**Fit** — The right foot of the opening is the origin. The 3 m bay runs toward −X, street along +Z. Seat the display 3 m to its left. The fixed open leaf reaches Z −1.0902 m. Keep the runner below it. The six wall choices and four optional shapes clear a 1.54 m passage from X −2.20 to −0.66 m and Y 0.023 to 2.135 m.
+
+**Right turn · revision** — The three original shapes left the back 80 cm of the door exposed. Keep HingePost, LatchPost and Fanlight, then use DoorLeaf if the room can be entered. This fourth convex box adds 12 collision triangles, no visible geometry or material changes. The six visible choices retain their exact vertex and index data. The file stores 11,680 triangles including all four shapes.
+
+[Threshold and right turn](bakeoff/codex/production/entry52_turn.jpg) shows the staged approach in each condition from the 7.25 m camera and two interior angles. I separately tested the imported shapes together with the display and room in Jolt using Verdance’s 0.50 m radius, 0.95 m high cylinder at Y 0.725 m. All 98 inward and outward sweeps across the centre lane passed. Moving right at Z −1.00 m stopped at the leaf, and at −1.80 m cleared it. With DoorLeaf disabled, the first move passed straight through.
 
 **Street check** — The first row shows the two original Verdance frontages, then Ruined and Overgrown. I inspected the 62° chase views with a 7.25 m camera arm, the threshold and a 17.22 m forced comparison of all three levels. The distance check includes the back of the 6 m deep room. A diagonal shop sign in the left example hangs across the arch. Keep signs clear of the fanlight when selecting bays.
 
