@@ -8207,12 +8207,12 @@
   "pt_BR": "Segure %s para jogar lixo  ·  %d/%d",
   "zh_CN": "按住 %s 扔垃圾  ·  %d/%d"
  },
- "Robots need a way through here": {
-  "de": "Roboter brauchen hier einen Durchgang",
-  "es": "Los robots necesitan paso por aquí",
-  "fr": "Les robots doivent pouvoir passer ici",
-  "ja": "ここはロボットの通り道です",
-  "pt_BR": "Os robôs precisam passar por aqui",
-  "zh_CN": "这里要给机器人留出通道"
+ "Build a %s at the Bot Bay": {
+  "de": "Baue in der Bot-Bucht: %s",
+  "es": "Construye en la Bahía de robots: %s",
+  "fr": "Construis à la baie à robots : %s",
+  "ja": "ボットベイで%sを作ろう",
+  "pt_BR": "Construa na Baia de robôs: %s",
+  "zh_CN": "在机器人舱建造一台%s"
  }
 }

@@ -1402,7 +1402,7 @@ func _arc(p: Patch) -> bool:
 					var order: Dictionary = (fl as SphereFleet).bay_orders().get(str(_hop_to), {}) if fl is SphereFleet else {}
 					if not order.is_empty() and float(order["left"]) > 0.0:
 						return _far_work(p, os_)  # paid: clean here while the Bay builds it
-					var rid: String = str(order.get("type", ""))
+					var rid: String = str(order.get("type", os_.purpose.current_step(_hop_to).get("kind", "")))
 					for r: String in Economy.robot_order if rid == "" else []:
 						if Research.robot_unlocked(r):
 							rid = r
@@ -2057,6 +2057,11 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 	if not to is Vector3:
 		return true
 	_set_task("trail")
+	if job.has_method("trail_way"):  # aboard Tidewell's mail boat: along its lane, not across the islands
+		var way: Variant = job.call("trail_way", d)
+		if way is Vector3 and way != to:
+			_go_raw(p, way, 0.5)
+			return true
 	if _trail_go(p, os_, to) < 2.2 and bool(job.call("trail_press", d)) and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 1.0
