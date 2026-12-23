@@ -1,15 +1,15 @@
 # Test builds: how to start one
 
-For testers. What to try in the game is in [PLAYTEST.md](PLAYTEST.md). The builds are made with
-`tools/make_builds.sh GODOT OUT_FOLDER` (it needs Godot 4.7.2 and its export templates).
+For testers. What to try in the game is in [PLAYTEST.md](PLAYTEST.md). How the builds are made is at the end.
 
 ## What you get
 
-- `Greenfall-mac-<commit>.zip`: the Mac app, for Apple and Intel chips.
+- `Greenfall-mac-<commit>.zip`: the Mac app, for Apple and Intel chips (only when made on a Mac).
 - `Greenfall-windows-<commit>.zip`: the Windows game, 64 bit.
 - `SHA256SUMS.txt`: a checksum for every file, to see that a download is whole.
 
-A big file comes in parts: `...zip.partaa`, `...zip.partab`. Get all parts, then join them.
+A big file made on a Mac comes in parts: `...zip.partaa`, `...zip.partab`. Get all parts, then join
+them. A zip made on Windows is whole: go straight to "Start on Windows".
 
 ## Join the parts
 
@@ -72,3 +72,23 @@ Windows:  Greenfall.exe --rendering-driver opengl3 -- --no-intro --quality=0
 - `--rendering-driver opengl3` uses the simple renderer. Try it when the screen stays black, the
   game closes at once or the picture is broken. It goes before the `--`.
 - `--fresh` starts a new game and leaves your saves alone.
+
+## Making the builds
+
+You need Godot 4.7.2 and its export templates, 10 GB of free space, and an output folder that does not
+sync to a cloud. The last commit is built; work that is not committed stays out.
+
+```
+tools/make_builds.sh GODOT OUT_FOLDER
+```
+
+- **On a Mac** it makes the Mac app and the Windows game. The Mac app is started once. Of the Windows game
+  only the pack is started, with the Mac's Godot: `Greenfall.exe` itself is not run.
+- **On Windows** run the same command in Git Bash. It makes the Windows game only, because the Mac app
+  needs a Mac. It needs nothing but Git for Windows and the PowerShell that comes with Windows. The zip is
+  unpacked into `OUT_FOLDER/unpacked`, compared with the export, and `Greenfall.exe` is started from there
+  without a window. It uses its own user folder, so your saves and settings stay untouched. The unpacked
+  game stays there, ready to play.
+
+A script error, a crash or a game that never gets ready stops the run with a line that starts with `FAIL`.
+The logs are in the output folder: `import.log`, `windows.log` and, on Windows, `start/start.log`.
