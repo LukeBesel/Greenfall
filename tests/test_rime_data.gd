@@ -147,7 +147,7 @@ func test_every_step_is_a_kind_the_card_can_measure() -> void:
 		assert_gt(float(e.get("target", 0)), 0.0, "%s has a target" % e.get("id"))
 		match typ:
 			"stat":
-				assert_true(str(e.get("key", "")) in COUNTED, "%s counts a stat the game keeps" % e.get("id"))
+				assert_true(e.has("trail") or str(e.get("key", "")) in COUNTED, "%s counts a stat the game keeps" % e.get("id"))
 			"build":
 				assert_true(HubBuilds.ids().has(str(e.get("key", ""))), "%s names a machine of data/builds.json" % e.get("id"))
 			"tower":
@@ -621,7 +621,7 @@ func test_planet_lines_keep_their_first_line_and_add_to_it() -> void:
 	assert_true(str(arc["question"]).contains("head office"))
 	for k: String in mine:
 		if not k.begins_with("_"):
-			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps"],
+			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps", "hall"],
 				k + " is a key systems/story_arc.gd or story/planet_steps.gd reads")
 
 

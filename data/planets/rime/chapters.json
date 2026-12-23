@@ -25,6 +25,9 @@
     {"id": "rime_sold", "title": "Off the moon", "starts_at": "hub_fly_10",
      "line": "The biggest pipe on Rime turns here. I think I know why.",
      "done": "The heat went up the pipe, onto the ships, and away."},
+    {"id": "rime_hall", "title": "The midwinter hall", "starts_at": "rime_hall_bell",
+     "line": "They never finished their last hall. We could, Lumi.",
+     "done": "A hall of ice stands at Lantern Lake, with its lamps lit."},
     {"id": "rime_office", "title": "Signed by head office", "starts_at": "rime_tower4",
      "line": "Every memo on this moon has the same stamp. Whose is it?",
      "done": "Rime is warming, and the way to Anvil is open."}
