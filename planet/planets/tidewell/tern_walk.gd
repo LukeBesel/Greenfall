@@ -124,7 +124,7 @@ func _call(k: int) -> void:
 	_safe = 0
 	_way.clear()
 	_look = 0.0
-	Audio.play("pop", 1.7, -6.0)
+	Audio.play("tw_mail_chicks")
 
 
 # --- The walk ------------------------------------------------------------------------------------
@@ -228,9 +228,9 @@ func _all_clean(leg: Array[Vector3]) -> bool:
 
 
 func _peeps() -> void:
-	if _t - _peep > 2.5:
-		_peep = _t
-		Audio.play("pop", 1.9, -10.0)
+	if _t > _peep:  # now and then, never a beat
+		_peep = _t + randf_range(8.0, 14.0)
+		Audio.play("tw_mail_chicks")
 
 
 ## Each chick stands on the first one's track, a little behind the one before it, and waddles.
@@ -271,7 +271,7 @@ func _come_home() -> void:
 	_birds.clear()
 	jobs.call("count_done", k)
 	_dress_nest()
-	Audio.play("ding", 1.2 + 0.08 * k, -5.0)
+	Audio.play("tw_mail_chicks_home")
 	Vfx.burst("dust", _nest.global_position + _nest.global_basis.y * 0.7, FxPalette.dust(0.3), 0.7)
 
 

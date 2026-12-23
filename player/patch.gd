@@ -222,6 +222,10 @@ func _on_landed(impact: float) -> void:
 ## on any planet. Walking and loading into a tight space also trigger a check after sustained
 ## movement input without progress. The rescue log records the position for geometry audits.
 const RESCUE_AFTER_S: float = 6.0
+## Where his own round body has a way out, only pushing on without getting anywhere for this many
+## times RESCUE_AFTER_S brings the lift: a gap he fits but does not find.
+const RESCUE_NARROW: int = 3
+var _stalls: int = 0
 var _was_hop: bool = false
 var _shut_check: float = 0.0
 var _shut: bool = false
@@ -239,6 +243,8 @@ var _hung_back := false        # and he has tried the other way too
 ## Measure actual displacement. A motor pressed between two surfaces
 ## can still report full walking speed. Only probe after sustained input.
 func _stall_due(delta: float, trying: bool, at: Vector3) -> bool:
+	if at.distance_squared_to(_stalled_at) > 0.25:
+		_stalls = 0
 	if not trying or at.distance_squared_to(_stalled_at) > 0.25:
 		_stalled_at = at
 		_stalled_for = 0.0
@@ -248,6 +254,7 @@ func _stall_due(delta: float, trying: bool, at: Vector3) -> bool:
 	if _stalled_for < RESCUE_AFTER_S:
 		return false
 	_stalled_for = 0.0
+	_stalls += 1
 	return true
 
 
@@ -272,8 +279,11 @@ func _pocket_watch(delta: float, trying: bool, wish: Vector3 = Vector3.ZERO) -> 
 	if sphere_motor == null or world == null or not (world.get("field") is SphereField):
 		return
 	if _stall_due(delta, trying and not _shut and sphere_motor.grounded and not cine_hold, global_position):
-		if _is_shut():
+		if _is_shut() and (_stalls >= RESCUE_NARROW or _is_shut(true)):
 			_rescue()
+			return
+		if _is_wedged():
+			_rescue(true)
 			return
 		# [bughunt] Not a pocket, but an islet with the sled left out over the lake: it comes to him.
 		var os_: OrbitSites = OrbitSites.of(world)
@@ -298,26 +308,86 @@ func _pocket_watch(delta: float, trying: bool, wish: Vector3 = Vector3.ZERO) -> 
 	if trying:
 		_shut_try += delta
 	if _shut_try >= RESCUE_AFTER_S and sphere_motor.grounded and _is_shut():
-		_rescue()
+		if _is_shut(true):
+			_rescue()
+		else:  # there is a way he fits: the look at a stall (above) goes on from here
+			_shut = false
+			_shut_check = 0.0
+			_shut_try = 0.0
 
 
 ## Standing on the ground (not on a crate, a bale, the sled or in a film) with no walking way out.
-func _is_shut() -> bool:
+## `close`: with his own round body and quarter steps, asked only when the quick look says shut.
+func _is_shut(close: bool = false) -> bool:
 	var m: SphereMotor = sphere_motor
 	if not m.grounded or cine_hold or m._perch > 0.0 or sphere.altitude(global_position) - m.ride_height > 0.45 or not can_hop():
 		return false
 	var t: TargetReach = TargetReach.for_world(world, true, self)
 	if t == null:
 		return false
+	if close:
+		return t.shut_in_close(global_position, _junk_node(), can_hover_water())
 	return t.shut_in(global_position, _junk_node(), can_hover_water())
 
 
+## Held between two props a body's width apart. _is_shut asks for a way on the ground with a box a
+## little slimmer than he is, and that box walks out between them: here his own body is asked. No
+## way of WEDGE_WAYS lets it go WEDGE_M, and not only junk is in the way (that goes as he cleans).
+const WEDGE_WAYS: int = 16
+const WEDGE_M: float = 0.3
+
+
+func _is_wedged() -> bool:
+	var m: SphereMotor = sphere_motor
+	if not m.grounded or m._perch > 0.0 or not can_hop():
+		return false
+	var soft: Node = _junk_node()
+	var hard: bool = false
+	var u: Vector3 = up()
+	var f: Basis = SphereGrid.frame(u)
+	for i: int in WEDGE_WAYS:
+		var xf: Transform3D = global_transform
+		var rest: Vector3 = f.x.rotated(u, TAU * i / WEDGE_WAYS) * WEDGE_M
+		for _slide: int in 3:  # he slides along what he meets, as when he walks
+			var hit := KinematicCollision3D.new()
+			if not test_move(xf, rest, hit, 0.001, true):
+				xf.origin += rest
+				break
+			xf.origin += hit.get_travel()
+			var by: Node = hit.get_collider() as Node
+			hard = hard or not (by is CollisionObject3D and ((by as CollisionObject3D).collision_layer & PhysLayers.MOUND) != 0) \
+				and not (soft != null and by != null and soft.is_ancestor_of(by))
+			var n: Vector3 = hit.get_normal().slide(u)
+			rest = hit.get_remainder().slide(n.normalized()).slide(u) if n.length() > 0.15 else Vector3.ZERO
+			if rest.length() < 0.01:
+				break
+		if (xf.origin - global_position).slide(u).length() > WEDGE_M * 0.5:
+			return false
+	return hard
+
+
+## Whether his whole body, with a hand's width round it, stands clear of everything solid at p.
+func _body_fits(p: Vector3) -> bool:
+	var u: Vector3 = p.normalized()
+	var cyl := CylinderShape3D.new()
+	cyl.radius = BODY_R + 0.15
+	cyl.height = 0.8
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = cyl
+	q.collision_mask = PhysLayers.SOLID
+	q.exclude = [get_rid()]
+	q.transform = Transform3D(SphereGrid.frame(u), p + u * 0.75)
+	return get_world_3d().direct_space_state.intersect_shape(q, 4).all(func(hit: Dictionary) -> bool:
+		return hit.get("collider") is Node and (hit["collider"] as Node).is_in_group("ground"))
+
+
 func _junk_node() -> Node:
-	var g: Variant = world.get("orbit").get("globe") if world.get("orbit") != null else null
+	var g: Variant = world.get("orbit").get("globe") if world != null and world.get("orbit") != null else null
 	return g.get("junk_view") as Node if g is Object else null
 
 
-func _rescue() -> void:
+## `wedged`: this spot passes for open ground, so it is ruled out, and the next one must fit his body.
+func _rescue(wedged: bool = false) -> void:
 	_shut = false
 	_shut_try = 0.0
 	_shut_check = 0.0
@@ -328,7 +398,8 @@ func _rescue() -> void:
 	var soft: Node = _junk_node()
 	var hover: bool = can_hover_water()
 	var from: Vector3 = global_position
-	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool: return t.shut_in(p, soft, hover))
+	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool:
+		return (wedged and (p.distance_to(from) < 1.4 or not _body_fits(p))) or t.shut_in(p, soft, hover))
 	if to.distance_to(from) < 0.6:
 		return  # nowhere better was found
 	Vfx.burst("puff", from + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)
@@ -412,6 +483,14 @@ const STATS_S: float = 0.1
 var _stats_left: float = 0.0
 var _in_tick: bool = false
 
+## The boost: a breath as it catches, then a low rush for as long as it runs.
+func _boost_sound(on: bool, delta: float) -> void:
+	if on and _boost_k <= 0.0:
+		Audio.play("boost_on")
+	_boost_k = move_toward(_boost_k, 1.0 if on else 0.0, delta * 3.0)
+	Audio.loop("boost_loop", _boost_k)
+
+
 func stat(id: String) -> float:
 	if not _in_tick:
 		return Economy.stat(id)
@@ -444,6 +523,9 @@ func _show_chest(cap: float) -> void:
 
 func carry_cap() -> int:
 	return int(round(stat("carry_stack")))
+
+
+var _boost_k: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -792,6 +874,7 @@ func _move(delta: float) -> void:
 		jump = jump and sphere_motor.can_jump and not _use_takes_press()
 		sphere_motor.jump_hold = input.has_method("jump_held") and bool(input.call("jump_held"))
 		sphere_motor.step(self, wish, delta, boost, jump)
+		_boost_sound(boost and wish.length_squared() > 0.01, delta)
 		_aim_scoop(delta, wish)
 		_pocket_watch(delta, maxf(wish.length(), raw.length()) > 0.3 or sphere_motor.jump_hold, raw)
 	else:
@@ -1619,7 +1702,8 @@ func _handle_interact() -> void:
 		if c:
 			pick_up(c)
 		elif not carried.is_empty() and _carry_prompt().is_empty():
-			place_top_cube()
+			if not has_meta("aboard"):  # at a boat's wheel E is the boat's, also while it has no use for it
+				place_top_cube()
 		elif world and world.has_method("try_interact"):
 			world.try_interact(self)
 	elif input.drop_pressed() and not carried.is_empty():
@@ -1651,8 +1735,21 @@ static func scoop_part_chance(type_id: String) -> float:
 
 
 func _maybe_salvage_part(type_id: String) -> void:
-	if randf() >= scoop_part_chance(type_id):
+	var chance := scoop_part_chance(type_id)
+	if chance <= 0.0:
 		return
+	var now := float(GameState.stats.get("time_played", 0.0))
+	var owed := HaulLuck.owed(HaulLuck.short_of_parts(world), now)
+	if not owed and randf() >= chance:
+		return
+	var r := roll_rarity()
+	if owed:
+		r = maxi(r, HaulLuck.least())
+		HaulLuck.paid(now)
+	_pay_scoop_part(randi() % Economy.parts.get("types", [1]).size(), r)
+
+
+static func roll_rarity() -> int:
 	var rar: Array = Economy.parts.get("rarities", [])
 	var roll: float = randf() * 100.0
 	var r: int = 0
@@ -1662,8 +1759,7 @@ func _maybe_salvage_part(type_id: String) -> void:
 		if roll <= acc:
 			r = i
 			break
-	var t: int = randi() % Economy.parts.get("types", [1]).size()
-	_pay_scoop_part(t, r)
+	return r
 
 
 func _pay_scoop_part(t: int, r: int) -> void:
@@ -1691,8 +1787,15 @@ func _pickup_score(c: JunkCube) -> float:
 func nearest_loose_cube() -> JunkCube:
 	var best: JunkCube = null
 	var best_d: float = PICKUP_RANGE
+	# Asked several times a frame, with hundreds of bales about: the far ones are passed over first.
+	# The score is never under half the distance less 0.4.
+	var here := global_position
+	var far := (PICKUP_RANGE + 0.4) * 2.0 + 0.01
+	far *= far
 	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
 		var c: JunkCube = n
+		if c.global_position.distance_squared_to(here) > far:
+			continue
 		var score := _pickup_score(c)
 		if score < best_d:
 			best_d = score
@@ -1998,7 +2101,7 @@ func _update_hints(delta: float, keep: bool = false) -> void:
 			var depot: Node3D = world.depot if world else null
 			if depot:
 				look = depot.global_position
-				prompt = "place" if not (depot as Depot).pad_contains(global_position) else ""
+				prompt = "place" if not has_meta("aboard") and not (depot as Depot).pad_contains(global_position) else ""
 	elif world and world.field:
 		_look_wait -= delta
 		if _look_wait <= 0.0 or not _still_lies(_look_pid):

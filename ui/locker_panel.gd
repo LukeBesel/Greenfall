@@ -83,10 +83,7 @@ static func open_overlay(w: Node) -> CanvasLayer:
 	var rail := HBoxContainer.new()
 	rail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(rail)
-	var close := Button.new()
-	close.text = TranslationServer.translate("Close")
-	close.custom_minimum_size = Vector2(92, 40)
-	Inst.secondary(close)
+	var close := CloseButton.new()
 	var close_box := HBoxContainer.new()
 	close_box.alignment = BoxContainer.ALIGNMENT_END
 	close_box.add_child(close)

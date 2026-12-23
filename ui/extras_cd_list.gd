@@ -8,12 +8,11 @@ static func _t(s: String) -> String:
 	return TranslationServer.translate(s)
 
 
-static func _col(body: Control, width: float, title: String) -> VBoxContainer:
+static func _col(body: Control, share: float, title: String) -> VBoxContainer:
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", TreasureShelf._glass(12))
-	pc.custom_minimum_size = Vector2(width, 0)
-	if width <= 0.0:
-		pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pc.add_theme_stylebox_override("panel", TreasureShelf._glass(16))
+	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pc.size_flags_stretch_ratio = share
 	body.add_child(pc)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -24,7 +23,7 @@ static func _col(body: Control, width: float, title: String) -> VBoxContainer:
 	vb.add_theme_constant_override("separation", 8)
 	sc.add_child(vb)
 	if title != "":
-		vb.add_child(UITheme.label(title, 13, UITheme.MUTED))
+		vb.add_child(UITheme.label(title, 14, UITheme.MUTED))
 	return vb
 
 
@@ -57,7 +56,7 @@ static func _row(parent: Control, text: String, icon: String, icon_col: Color, c
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.clip_text = true
 	b.custom_minimum_size = Vector2(0, h)
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 15)
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -6.0)
 		cb.call())
@@ -81,7 +80,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 	var avail: Array[String] = Tunes.listed()  # [one planet] without the CDs of closed planets
 	var mode: String = Radio.playing()
 	var now: String = Tunes.now_playing()
-	var left: VBoxContainer = _col(body, 460, _t("CDS  ·  %d / %d") % [Tunes.found_count(), avail.size()])
+	var left: VBoxContainer = _col(body, 1.2, _t("CDS  ·  %d / %d") % [Tunes.found_count(), avail.size()])
 	var shuf: Button = _row(left, "%s%s\n%s" % ["▶  " if mode == Tunes.SHUFFLE else "", _t("Shuffle"), _t("All your CDs, at random")],
 		"recycle", UITheme.ICE, func() -> void:
 			if not Tunes.can_play(Tunes.SHUFFLE):
@@ -129,7 +128,10 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 			on_btn.call(sb)
 	if focus:
 		focus.call_deferred("grab_focus")
-	var right: VBoxContainer = _col(body, 0, _t("NOW PLAYING"))
+	var right: VBoxContainer = _col(body, 1.0, _t("NOW PLAYING"))
+	var disc := CollectIcon.new("disc", mode != "", CodexScreen.COLLECT_COLOR, 64.0)
+	disc.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	right.add_child(disc)
 	if mode != "" and (mode == Tunes.SHUFFLE or Tunes.is_found(mode)):
 		var id: String = now if now != "" else (mode if mode != Tunes.SHUFFLE else "")
 		if mode == Tunes.SHUFFLE:
@@ -152,7 +154,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 	if not Tunes.can_play(Tunes.SHUFFLE):
 		right.add_child(_wrap(access_hint(), 14, UITheme.CREAM))
 	elif Tunes.glim_music():
-		right.add_child(_wrap(_t("Press %s anywhere for the radio.") % Settings.glyph(JunoHub.ACTION), 14, UITheme.GREEN))  # [v10snd]
+		right.add_child(PromptLabel.new(_t("Press %s anywhere for the radio.") % "{%s}" % JunoHub.ACTION, 14, UITheme.CREAM))  # [v10snd]
 	else:
 		right.add_child(_wrap(_t("The music comes from the CD player, so it's softer far away from it."), 14, UITheme.MUTED))
-	right.add_child(_wrap(_t("You find new CDs under the trash as you clean.") if OnePlanet.on() else _t("You find new CDs under the trash as you clean. Each planet hides its own."), 14, UITheme.GREEN))
+	right.add_child(_wrap(_t("You find new CDs under the trash as you clean.") if OnePlanet.on() else _t("You find new CDs under the trash as you clean. Each planet hides its own."), 14, UITheme.MUTED))

@@ -55,7 +55,7 @@
       {"site": 7, "order": 3, "id": "gantry_works", "name": "Gantry Works", "town": "industrial",
        "landmark": {"kind": "crane", "name": "Gantry Crane"},
        "desc": "A shipyard with a crane and a stock of hull plates.",
-       "piece": {"id": "plates", "name": "Reinforced Frame", "fit": ["plates"], "line": "Frame repaired. Find the Bot Fabricator at the workbench under Base."},
+       "piece": {"id": "plates", "name": "Reinforced Frame", "fit": ["plates"], "line": "Frame repaired. The Bot Fabricator (workbench, under Base) builds new robots."},
        "gift": {"parts": 150},
        "hint": "The shipyard. Look for the Gantry Crane.",
        "chain": [{"do": "clean", "hexes": 4}, {"do": "build", "id": "bench"}, {"do": "build", "id": "bot_bay"}, {"do": "robot", "count": 1}, {"do": "outposts", "count": 1}, {"do": "wake"}]},

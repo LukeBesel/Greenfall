@@ -281,7 +281,7 @@ func _take_lens() -> void:
 	if not _can_take():
 		return
 	state()["lens"] = true
-	Audio.play("ding", 1.5, -8.0)
+	Audio.play("tw_mail_lens_lift")
 	_dress_lens()
 
 
@@ -295,8 +295,7 @@ func _put_lens() -> void:
 	jobs.call("count_done", LENS)
 	_dress_lens()
 	_set_light()
-	Audio.play("ding", 0.8, -3.0)
-	Audio.play("tidewell_bell", 1.0, -8.0)
+	Audio.play("tw_mail_lens_set")
 
 
 # --- The lever -----------------------------------------------------------------------------------
@@ -363,7 +362,7 @@ func _board() -> void:
 	_place()
 	cam.target = _eye
 	cam.distance = VIEW_M
-	Audio.play("clank", 0.9, -8.0)
+	Audio.play("tw_mail_crane_lever")
 
 
 func _leave() -> void:
@@ -484,7 +483,7 @@ func _pick_up(k: int) -> void:
 		hangs.name = "Load"
 		_hook.add_child(hangs)
 		hangs.position.y = -_load_h(k)
-		Audio.play("clank", 1.0, -5.0)
+		Audio.play("tw_mail_hook")
 		Vfx.burst("puff", lies.global_position, Color(0.8, 0.95, 1.0, 0.7), 1.4))
 	go.tween_property(self, "_down", 0.0, 1.8).set_trans(Tween.TRANS_SINE)
 	go.tween_callback(func() -> void:
@@ -506,7 +505,7 @@ func _put_down() -> void:
 		var stands: Node3D = _aside[k] if k < GIRDERS else _tower[k - GIRDERS]
 		stands.visible = true
 		_held = -1
-		Audio.play("thud", 0.8, -2.0)
+		Audio.play("tw_mail_set_down")
 		Vfx.burst("dust", stands.global_position, FxPalette.dust(0.4), 1.2)
 		jobs.call("count_done", k)
 		_down_y = _hook.position.y)

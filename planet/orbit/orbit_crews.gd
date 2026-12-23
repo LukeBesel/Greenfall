@@ -194,8 +194,14 @@ var _away_quiet: float = 0.0
 ## Pause beside a worker to read its status. Walking through a busy
 ## yard or holding the scoop keeps the interaction slot free.
 func robot_prompt(pilot: Patch) -> String:
+	var u: Dictionary = robot_by(pilot)
+	return "~ " + CrewTalk.look_text(crew, u) if not u.is_empty() else ""
+
+
+## The robot Lumi has stopped beside ({} for none).
+func robot_by(pilot: Patch) -> Dictionary:
 	if crew == null or pilot._idle_time < 0.35 or pilot._scoop_busy > 0.0:
-		return ""
+		return {}
 	var pos := pilot.global_position
 	var best: Dictionary = {}
 	var bd: float = LOOK_M
@@ -206,7 +212,22 @@ func robot_prompt(pilot: Patch) -> String:
 		if d < bd:
 			bd = d
 			best = u
-	return "~ " + CrewTalk.look_text(crew, best) if not best.is_empty() else ""
+	return best
+
+
+## That robot says it itself, in a bubble by its head (robots/sphere/bot_speech.gd).
+func speak(pilot: Patch) -> void:
+	var u: Dictionary = robot_by(pilot)
+	if u.is_empty():
+		return
+	if _speech == null:
+		_speech = BotSpeech.new()
+		_speech.name = "BotSpeech"
+		add_child(_speech)
+	_speech.tell(CrewTalk.look_text(crew, u), u["bot"] as SphereBot, pilot)
+
+
+var _speech: BotSpeech
 
 
 ## Cells ordered outside a robot's home district still belong to its own crew.
