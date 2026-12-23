@@ -83,7 +83,7 @@ void fragment() {
 	vec3 col = mix(ice, snow_c, snow);
 	// Warm light under the ice, before it opens and while it does.
 	float blob = smoothstep(0.5, 0.78, fbm(p * 0.13 + vec2(0.0, t_slow * 0.02)));
-	vec3 em = warm_col * glow * blob * 0.32 * (1.0 - snow) * (1.0 - fault);
+	vec3 em = (ice_hi * 0.45 * blob + warm_col * 0.16 * blob * blob * blob) * glow * (1.0 - snow) * (1.0 - fault);
 	em += ice * 0.2 * (1.0 - snow) * clear;
 	// The crack: it comes along the plates' edges, first the long one, then what leaves it.
 	float to_edge = (1.0 - COLOR.r) * UV.x;
@@ -95,7 +95,7 @@ void fragment() {
 	float first = 1.0 - smoothstep(1.2, 5.0, abs(p.x - line_x));
 	float some = max(first, smoothstep(0.36, 0.52, fbm(p * 0.23 + 60.0)));
 	some = max(some, smoothstep(0.02, 0.1, open));
-	float wide = mix(0.012, 0.04, first) * smoothstep(0.0, 7.0, front - at) + aa * 0.4;
+	float wide = mix(0.012, 0.04, first) * smoothstep(0.0, 7.0, front - at) + min(fwidth(to_edge), 0.12) * 0.7;
 	float hair = 1.0 - smoothstep(wide * 0.4, wide, to_edge);
 	float fr_n = vnoise(p * 6.0) * 0.6 + vnoise(p * 17.0) * 0.4;
 	float frost = pow(1.0 - smoothstep(wide * 0.6, wide + 0.05 + 0.2 * fr_n, to_edge), 1.7) * (1.0 - hair) * fr_n;

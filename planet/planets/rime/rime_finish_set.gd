@@ -173,7 +173,7 @@ func _build() -> void:
 		o.position = Vector3(float(l[0]), float(l[1]), float(l[2]))
 		o.omni_range = float(l[3])
 		o.light_energy = float(l[4])
-		o.light_specular = 0.2
+		o.light_specular = 0.05
 		holder.add_child(o)
 		_lamps.append(o)
 		if l.size() > 6:
@@ -194,6 +194,8 @@ func _bare_site() -> void:
 			m = (g as MeshInstance3D).get_active_material(0)
 		if g.name == "SiteIce" or (m is ShaderMaterial and (m as ShaderMaterial).shader == RimeHubSite.PROP_ICE_SHADER):
 			g.visible = false
+	for l: Node in _site.find_children("*", "OmniLight3D", true, false):
+		(l as OmniLight3D).light_specular = 0.05  # no hot spots on the glasshouse's end wall
 
 
 ## The base before (ruined, dark) or after (restored, lit). Called between two shots.
@@ -762,6 +764,8 @@ func _build_life() -> void:
 		var a: float = rng.randf() * 360.0 if i % 3 != 0 else shot_a + rng.randfn(0.0, 7.0)
 		var d: float = 0.5 + pow(rng.randf(), 1.9) * 11.0
 		var p: Vector3 = shore_point(a, d)
+		if p.z < 8.0 and d > 4.0:
+			continue  # the far banks: only a hem of green, no dark dots up the snow
 		if absf(p.x) < 5.0 and p.z > 22.0 and d > 5.0:
 			continue  # not in front of the lens of the wide picture
 		var delay: float = d / 16.0 + rng.randf() * 0.25
@@ -889,7 +893,7 @@ void fragment() {
 	float worn = vn(lp * 9.0);
 	vec3 c = COLOR.rgb * (0.82 + 0.2 * worn) * mix(1.0, 0.8 + 0.4 * grain, 0.5);
 	c = mix(c, COLOR.rgb * (0.7 + 0.6 * vn(lp * 60.0)), COLOR.a);
-	float frost = smoothstep(0.35, 0.75, worn * 0.7 + vn(lp * 34.0) * 0.4 + 0.35 - warm * 1.1);
+	float frost = smoothstep(0.35, 0.75, worn * 0.7 + vn(lp * 34.0) * 0.4 + 0.1 - warm * 0.95);
 	ALBEDO = mix(c, vec3(0.75, 0.83, 0.9), frost * 0.8);
 	ROUGHNESS = 0.95;
 	SPECULAR = 0.15;
@@ -966,7 +970,7 @@ void fragment() {
 	_house_lamp.omni_range = 7.0
 	_house_lamp.omni_attenuation = 1.2
 	_house_lamp.light_energy = _p("house_lamp", 1.4)
-	_house_lamp.light_specular = 0.1
+	_house_lamp.light_specular = 0.05
 	_house_lamp.position = Vector3(0.6, 2.0, 1.6)
 	hold.add_child(_house_lamp)
 
@@ -1116,6 +1120,7 @@ func _animals(dt: float) -> void:
 				_fox.play("Walk")
 			else:
 				_fox.play("Idle", 1.0, 0.6)
+				_fox.look(_p("fox_look", 0.7), 0.05)
 			_fox.advance(dt)
 	if _seal:
 		var sk: float = float(amounts["seal"])

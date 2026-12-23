@@ -59,7 +59,8 @@ void fragment() {
 	vec3 body = mix(deep_col, shoal_col, shoal * 0.8);
 	body *= 0.85 + 0.3 * vnoise(lp * 0.12 + 3.0);
 	float blob = smoothstep(0.5, 0.95, vnoise(lp * 0.13 + vec2(0.0, t_slow * 0.03)) * 0.65 + vnoise(lp * 0.27 + 8.0) * 0.35);
-	vec3 warm = warm_col * glow * blob * smoothstep(1.0, 7.0, UV.x) * (0.85 + 0.3 * h0) * 0.42;
+	// Light from far down: turquoise round a small warm heart.
+	vec3 warm = (shoal_col * 0.55 * blob + warm_col * 0.2 * blob * blob * blob) * glow * smoothstep(1.0, 7.0, UV.x) * (0.85 + 0.3 * h0);
 	float k = clamp((0.24 + 0.76 * fres) * mirror_amt, 0.0, 1.0);
 	ALBEDO = vec3(0.0);
 	SPECULAR = 0.2;
