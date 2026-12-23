@@ -506,7 +506,7 @@ static func flicker_on(host: Node, node: Node, delay: float = 0.0, quiet: bool =
 		if node is Node3D and (node as Node3D).is_inside_tree():
 			Vfx.burst("sparkle", (node as Node3D).global_position + Vector3(0, 1.0, 0), Color(1.0, 0.85, 0.5), 0.4)
 		Audio.play("clunk", randf_range(1.6, 2.0), -14.0))
-	for s: Array in PowerFx.STUTTER:
+	for s: Array in PowerFx.stutter():
 		var on: bool = float(s[0]) > 0.5
 		tw.tween_callback(func() -> void:
 			if is_instance_valid(node):

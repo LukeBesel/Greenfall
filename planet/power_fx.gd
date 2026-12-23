@@ -9,6 +9,17 @@ const NEON: String = "res://art/shaders/neon.gdshader"
 const STUTTER: Array = [[1.0, 0.06], [0.0, 0.12], [0.7, 0.05], [0.0, 0.3], [1.0, 0.04], [0.15, 0.08], [1.0, 0.0]]
 
 
+## The steps as the player wants them. Reduced motion promises no flicker: the light stays dark
+## for as long and comes on once, at the same moment (sounds are timed to it).
+static func stutter() -> Array:
+	if not Settings.reduced_motion:
+		return STUTTER
+	var dark: float = 0.0
+	for s: Array in STUTTER:
+		dark += float(s[1])
+	return [[0.0, dark], STUTTER[-1]]
+
+
 static func _set_mat(m: Material, p: float) -> void:
 	if m is ShaderMaterial:
 		(m as ShaderMaterial).set_shader_parameter("power", p)
@@ -60,7 +71,7 @@ static func flicker_on(host: Node, mats: Array, lights: Array, delay: float = 0.
 			Vfx.burst("sparkle", at, Color(1.0, 0.85, 0.5), 0.4)
 		if BeepGate.take("power_clunk", 1.2):  # [v6life] a block of lights coming on is a few soft ticks, not a rattle (owner item 50)
 			Audio.play("clunk", randf_range(1.6, 2.0), -17.0, 0.04, "lights"))  # [v6sound] "lights:clunk" in data/sound.json
-	for s: Array in STUTTER:
+	for s: Array in stutter():
 		var p: float = s[0]
 		tw.tween_callback(func() -> void: _step(mats, lights, p))
 		if float(s[1]) > 0.0:
