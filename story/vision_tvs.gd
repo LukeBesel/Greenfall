@@ -453,6 +453,8 @@ func _warm() -> void:
 	StorySfx.prewarm_vision(str(vision(vision_id).get("scene", "")))
 	if not _warm_paths.is_empty() or not _warm_refs.is_empty():
 		return
+	if not BuildBudget.threads_ok():
+		return
 	for p: String in VisionScenes.files(str(vision(vision_id).get("scene", ""))):
 		if ResourceLoader.exists(p) and ResourceLoader.load_threaded_request(p) == OK:
 			_warm_paths.append(p)

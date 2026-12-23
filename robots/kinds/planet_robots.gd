@@ -259,7 +259,7 @@ static func eye_detail(v: RobotVisual, mids: Dictionary) -> void:
 		if not e.has_meta("shapes_full"):
 			e.set_meta("shapes_full", e.get_meta("shapes"))
 		var shapes: Dictionary = e.get_meta("shapes_full")
-		if not mids.is_empty():
+		if mids.has("eye_%s_open" % w):  # the later planets' robots have no lighter eyes yet
 			shapes = {}
 			for ex: String in EXPRESSIONS:
 				shapes[ex] = mids["eye_%s_%s" % [w, ex] + ("" if ex == "open" else ("_l" if e.position.x < 0.0 else "_r"))]

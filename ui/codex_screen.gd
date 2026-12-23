@@ -585,7 +585,7 @@ func _show_entry(e: Dictionary) -> void:
 				extra = "\n\n" + WorldBanner.planet_notes(k)
 		_d_desc.text = tr(str(e["desc"])) + extra
 	else:
-		_d_desc.text = ("" if vision else "Hint: ") + tr(str(e["hint"]))
+		_d_desc.text = tr(str(e["hint"])) if vision else tr("Hint: %s") % tr(str(e["hint"]))
 	_d_desc.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
 
 
@@ -730,7 +730,7 @@ func _build_collection() -> Control:
 	head.add_theme_constant_override("separation", 8)
 	list.add_child(head)
 	head.add_child(ResearchIcons.IconView.new("star", 26, COLLECT_COLOR))
-	head.add_child(UITheme.label(tr("Museum").to_upper(), 15, COLLECT_COLOR))
+	head.add_child(UITheme.label(tr("Collection").to_upper(), 15, COLLECT_COLOR))
 	head.add_child(UITheme.label(tr("%d / %d complete") % [Museum.filled(), Museum.exhibits().size()], 13, UITheme.MUTED))
 	var bar := ProgressBar.new()
 	bar.show_percentage = false
@@ -907,10 +907,10 @@ func _show_exhibit(x: Dictionary) -> void:  # [eggs2]
 	elif x.get("kind") == "treasure":
 		_c_where.text += "   ·   " + TreasureShelf.base_label(planet, int(x["site"]), str(x["id"]))
 	_c_text.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
-	if Museum.built() or GameState.flags.get("museum_established", false):
-		_c_reward.text = tr("The Museum: built") + "   ·   " + tr("Landing Yard")
-	else:
-		_c_reward.text = "" if OnePlanet.on() else tr("Build the Museum at Landing Yard when Verdance is ready for departure.")
+	if Museum.built():
+		_c_reward.text = tr("The Museum: built")
+	else:  # no word of it before it can be built (systems/museum.gd unlocked)
+		_c_reward.text = tr("There is room for a Museum at this planet's home base.") if Museum.unlocked() else ""
 
 
 func _show_trinket(t: Dictionary) -> void:
@@ -932,7 +932,7 @@ static func _trinket_hint(t: Dictionary) -> String:
 		"contracts": return TranslationServer.translate("Hint: finish %d requests (Requests tab at the workbench).") % int(t.get("milestone", 1))
 		"capsule": return TranslationServer.translate("Hint: Curio Capsules, on the Requests reward track at the workbench.")
 		"streak": return TranslationServer.translate("Hint: keep scooping without stopping until the streak meter is full.")
-	return TranslationServer.translate("Hint: turns up during %s.") % Collection.source_name(str(t.get("source", ""))).to_lower()
+	return TranslationServer.translate("Hint: turns up during %s.") % Collection.source_name(str(t.get("source", "")))  # as named: German nouns and "Lumi" keep their capital
 
 
 ## [v6screens] A detail column that scrolls when the screen is short (UI scale 1.5 at 720p), so

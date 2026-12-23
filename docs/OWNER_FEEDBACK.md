@@ -127,7 +127,7 @@ Helper branches: intro2, onboard, world2, ui2, style, fauna2, ship, pace, camp, 
 
 ## Easter eggs (eggs2)
 - [ ] Gnomes and other collectibles are picked up into a Codex Collection page. No display at the base.
-- [x] One Museum is built near the end (the Verdance launch phase), left behind for whoever comes after. It shows every collectible, with empty plinths for missing ones. Filling it is the 100% goal.
+- [x] (Changed 23 December 2026, see the end of this file.) One Museum is built near the end (the Verdance launch phase), left behind for whoever comes after. It shows every collectible, with empty plinths for missing ones. Filling it is the 100% goal.
 - [ ] The jukebox stops the music and plays its own tune.
 - [ ] The brass telescope sits away from spawn and its view doesn't glitch.
 - [ ] The TV shows images that tell what happened to the world.
@@ -401,6 +401,18 @@ Direction: the flat world's vibe is better, so build it into the round world: bu
       43 cards before, 34 after. WREN's briefing at the tower is two lines, not three (the tower was a burst: the brief and the next card's line), and the seed's burst (signal, tin, scene, water hint, sprout) is gone with the seed.
     - **Fast travel and bases:** see the v13goals hand-off in docs/archive/ROADMAP.md (what a base is for, why you fly, what you do there, how you get back, what the rocket screen says; what was fixed in text and what is left for the base helpers).
 
+## 23 December 2026: builds are part of the base upgrades
+
+"the build options shouldnt they just be part of base upgrades? or no?" Done on `team/base-upgrades`: the Build tab is gone, each base level opens its own builds, and each one is still paid for and built on its own. The levels are in [ADJUSTING.md](ADJUSTING.md#what-each-base-level-opens).
+
 ## 22 December 2026: visions on old TVs
 
 "Maybe rare tvs give you visions or flashbacks from history of what the planet use to be. not neccessarily human life either" Planned in docs/TASKS.md, not built yet.
+
+## 23 December 2026: a museum on every planet
+
+"Museum is kind of an end game thing like once you have been to other planets and stuff you unlock different planet museums and the final planet shows an entire museum with all items you found from all planets so you can see if you found them all."
+
+- [x] Each planet has its own Museum for its own finds. It can be built once you have reached a planet after it.
+- [x] Anvil's Museum shows the finds of all five planets, with an empty place for each one still missing.
+- [x] Nothing mentions a Museum on Verdance before you have been to Ochre. A save that built one keeps it.

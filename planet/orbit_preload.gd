@@ -88,12 +88,29 @@ static func _cached_junk(entries: Array) -> Dictionary:
 const LIST: String = "res://data/orbit_preload.json"
 
 
+## The planet that is built (SliceOrbit sets it): its own data/planets/<id>/preload.json counts too.
+static var planet: String = ""
+
+
 static func listed() -> Array:
+	var out: Array = _shared()
+	for id: Variant in PlanetFiles.read(planet, "preload.json").get("models", []):
+		if id not in out:
+			out.append(id)
+	return out
+
+
+static func _shared() -> Array:
 	return Economy.read_json(LIST).get("models", []) if FileAccess.file_exists(LIST) else []
 
 
+## `--record-preload`: what this build loaded one by one. On another planet it goes to the console, for
+## that planet's preload.json: the shared list is every planet's.
 static func record(traced: Array[String]) -> void:
-	var have: Array = listed()
+	var have: Array = _shared()
+	if planet not in ["", "verdance"]:
+		print("[orbit-load] for data/planets/%s/preload.json: %s" % [planet, JSON.stringify(traced.filter(func(id: String) -> bool: return id not in have))])
+		return
 	for id: String in traced:
 		if not have.has(id):
 			have.append(id)

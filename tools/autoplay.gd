@@ -639,6 +639,8 @@ func _do_dump(p: Patch) -> bool:
 	_set_task("dump")
 	var bin: Node3D = Pace.trash_bin(p.get_tree(), world.depot.global_position)
 	_go(p, bin.global_position if bin else world.depot.global_position, 0.6)
+	if not Camp.bin_ok() and Camp.of(world) and p.global_position.distance_to(world.depot.global_position) < Depot.SPOT_REACH:
+		Camp.of(world).build_bin()
 	if _task_t > 60.0:
 		_set_task("")
 		return false
@@ -1226,6 +1228,8 @@ func _arc(p: Patch) -> bool:
 					var fy: FarYard = FarYard.of(world)
 					var bid: String = str(os_.purpose.current_step(_hop_to).get("id", "bench"))
 					var bt: Variant = fy.spot_point(_hop_to, bid) if fy else null
+					if fy and bid == FarYard.BIN and not bt is Vector3:
+						return true  # the yard is still being laid out
 					if bt is Vector3 and GameState.can_afford_all(FarYard.cost(os_.purpose.planet, bid)):
 						if p.global_position.distance_to(bt) > 2.0 and _task_t < 60.0:
 							_set_task("far_build")
@@ -1577,7 +1581,7 @@ func _shop(want: Dictionary) -> void:
 			and HubBuilds.build(world, GlimDirector.BUILD_ID):
 		_event("build", {"id": "glim"})
 		_mark("glim_repair_s")
-	# 2b3) [v10pace] The shuttle (the Build tab) once WREN has asked for it and it is paid for; the
+	# 2b3) [v10pace] The shuttle once WREN has asked for it and it is paid for; the
 	# card's "Look at the map" step (a key press for a person: tools/walk_home.gd plays it).
 	if HubBuilds.listed(world, "shuttle") and str(HubBuilds.entry(world, "shuttle")["reason"]) == "" and HubBuilds.build(world, "shuttle"):
 		_event("build", {"id": "shuttle"})
@@ -1699,7 +1703,7 @@ func _shop(want: Dictionary) -> void:
 	var sd: Dictionary = world.hub.scrubber_def()
 	var sc: float = float(sd.get("cost", {}).get("cubes", 1e9)) * world.hub.scrubber_cost_mult()
 	var air_goal: bool = _stat_goal("air_filtered") and world.hub.scrubbers == 0
-	if world.hub.level >= int(sd.get("requires_level", 2)) and (air_goal or (GameState.get_currency("cubes").to_float() > sc * 3.0 + reserve and _card_spare(sc))):
+	if world.hub.level >= HubBuilds.base_level("air_scrubber") and (air_goal or (GameState.get_currency("cubes").to_float() > sc * 3.0 + reserve and _card_spare(sc))):
 		if world.hub.build_scrubber():
 			_progress()
 			_event("scrubber", {"n": world.hub.scrubbers})
@@ -1737,6 +1741,10 @@ static func _fabricator_mix(world: Node) -> void:
 		want["scoopie"] = 2
 	if fab.mix() != want:
 		fab.set_mix(want)
+	if fab.paused() and BotFabricator.local_orders(fab.planet_id):
+		fab.set_paused(false)  # [planet-features] a new table starts paused on every planet
+	if GameState.can_afford_all(fab.upgrade_cost(), 1.5):
+		fab.upgrade()
 
 
 ## Materials the next base level still needs (cubes ignored).
@@ -2131,6 +2139,12 @@ func _next_robot() -> String:
 	# Nearly all land junk gone: no more cleaners or haulers (the lake still wants a Skimmer).
 	var late: bool = _land_left_frac() < 0.12
 	var saving: bool = not _hub_need().is_empty() and not _hub_mats_short()
+	# A planet's own robot (Ochre's Dune Roller, Rime's Frost Plow...) when the card asks for it by name:
+	# without this the bot never built one and the planet's card stood on that step for the rest of the run.
+	var ob_r: Objectives = world.get("objectives") as Objectives
+	var od_r: Dictionary = ob_r.current() if ob_r else {}
+	if str(od_r.get("type", "")) == "robot" and str(od_r.get("key", "any")) != "any" and fleet.count(str(od_r["key"])) < int(od_r.get("target", 1)):
+		order.append(str(od_r["key"]))
 	if AutoplayCampaign.frontier_kid(world) == "sunken_city" and _lake_dirty() and fleet.count("skimmer") < 14:
 		order.append("skimmer")  # [beat] the flooded city is skimmed, not scooped
 	if seeds_on and _drips() < maxi(1, gardens):

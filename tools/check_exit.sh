@@ -201,10 +201,21 @@ job_walk_goals() {
 	run walk_goals -- --fresh --orbit --no-intro --walk-goals --save-dir=check_exit_goals_$$
 }
 
+job_walk_landing() {
+	# Each later planet landed on with nothing standing: the bin and the workbench are built by hand
+	# from an empty wallet, and both are still there after Continue (tools/walk_landing.gd).
+	local pl
+	for pl in ochre tidewell rime anvil; do
+		run walk_landing_$pl -- --fresh --orbit --no-intro --planet-start=$pl --walk-landing --save-dir=check_exit_landing_${pl}_$$
+		run walk_landing_${pl}_reload -- --orbit --no-intro --walk-landing=reload --save-dir=check_exit_landing_${pl}_$$
+	done
+}
+
 job_walk_museum() {
-	# From the end of Verdance's ending to a plaque in the built Museum (tools/walk_museum.gd).
-	run walk_museum -- --fresh --orbit --no-intro --walk-museum --museum-guide --save-dir=check_exit_museum_$$
-	run walk_museum_reload -- --orbit --no-intro --walk-museum=reload --museum-guide --save-dir=check_exit_museum_$$
+	# From the next planet reached to a plaque in the built Museum: Verdance's, then the last planet's (tools/walk_museum.gd).
+	run walk_museum -- --fresh --orbit --no-intro --open-planets --walk-museum --museum-guide --save-dir=check_exit_museum_$$
+	run walk_museum_reload -- --orbit --no-intro --open-planets --walk-museum=reload --museum-guide --save-dir=check_exit_museum_$$
+	run walk_museum_last -- --fresh --orbit --no-intro --open-planets --orbit-planet=anvil --walk-museum --museum-guide --save-dir=check_exit_museum_last_$$
 }
 
 job_walk_home() {
@@ -236,6 +247,18 @@ job_walk_sled() {
 	# Lucas, 23 Dec: a boost that runs out and a Boost Cell that makes it last longer, a sled that
 	# boosts and gets faster with each level, and calling a sled left behind (Juno, the Sled Post).
 	run walk_sled -- --fresh --orbit --no-intro --walk-sled --save-dir=check_exit_sled_$$
+}
+
+job_walk_islet() {
+	# Getting off the sled over a lake must never leave Lumi stuck: the sled comes to him on an
+	# islet, and on the mainland's shore (tools/walk_islet.gd).
+	run walk_islet -- --fresh --orbit --no-intro --orbit-sled=1 --walk-islet --save-dir=check_exit_islet_$$
+	run walk_islet_main -- --fresh --orbit --no-intro --orbit-sled=1 --walk-islet --walk-islet-main --save-dir=check_exit_islet_main_$$
+}
+
+job_baler_spot() {
+	# The auto-baler never lands in a house, in water or on the workbench (tools/baler_spot.gd).
+	run baler_spot -- --fresh --orbit --no-intro --baler-spot --save-dir=check_exit_balerspot_$$
 }
 
 job_old_ledger() {

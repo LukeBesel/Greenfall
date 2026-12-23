@@ -54,41 +54,63 @@ func load_chain() -> void:
 					_route_start = i
 				"hub_wake_6", "home_drive_5", "home_land_1":
 					_route_end = chain[i].id
-	_return_pending = Homeward.current_planet() == 0 and not OnePlanet.on() \
+	var k := Homeward.current_planet()
+	_return_pending = can_revisit(k) if k > 0 else k == 0 and not OnePlanet.on() \
 		and Homeward.drive() >= 5 and Homeward.world_of(1) >= 0
+
+
+## The survey job of a return visit. The id is the first one's (Verdance's) on every planet: goals and
+## flags belong to one world, so they never meet.
+const RETURN_ID := "verdance_return_"
+
+
+static func is_return(id: String) -> bool:
+	return id.begins_with(RETURN_ID)
+
+
+## Lumi has flown on from planet k, is back, and there is still land to restore.
+static func can_revisit(k: int) -> bool:
+	if k == 0:
+		return StoryArc.can_revisit_verdance()
+	var pid := str(Homeward.planet_def(k).get("id", "")) if k > 0 else ""
+	return pid != "" and pid == PlanetSteps.planet() and PlanetSteps.guided(pid) and not OnePlanet.on() \
+		and Homeward.drive() >= 5 and Homeward.drive() < 7 and Homeward.world_of(k + 1) >= 0 \
+		and not Homeward.restored(k) and not Homeward.done()
 
 
 ## A short job after the first round trip and each newly opened stretch
 ## of land. The flight itself stays available. A pending job keeps its
 ## original finish line across Continue and another trip away.
 func _offer_return_goal(share: float) -> void:
-	var limit := roundi(Homeward.cap_for(0) * 100.0)
-	var id := "verdance_return_%d" % limit
+	var k := maxi(Homeward.current_planet(), 0)
+	var limit := roundi(Homeward.cap_for(k) * 100.0)
+	var id := RETURN_ID + str(limit)
 	var prior: Dictionary = GameState.flags.get("verdance_return_job", {})
 	var target := int(prior.get("target", 0))
 	var previous := str(prior.get("id", ""))
 	# The fuel meters and drive only retire new offers. Restore a job
 	# accepted before flying away so the normal goal pass can pay it.
-	if previous.begins_with("verdance_return_") and not _done.has(previous) and target > 0 and target <= limit:
+	if is_return(previous) and not _done.has(previous) and target > 0 and target <= limit:
 		id = previous
 	else:
-		if _done.has(id) or not StoryArc.can_revisit_verdance() or StoryArc.full():
+		if _done.has(id) or not can_revisit(k) or StoryArc.full():
 			return
-		if Homeward.drive() == 5 and Homeward.progress_blocker(Homeward.drive_def(6)).is_empty():
+		if k == 0 and Homeward.drive() == 5 and Homeward.progress_blocker(Homeward.drive_def(6)).is_empty():
 			return
-		if maxf(share, Homeward.stored_pct(0)) >= limit / 100.0 - Homeward.SHARE_EPS:
+		if maxf(share, Homeward.stored_pct(k)) >= limit / 100.0 - Homeward.SHARE_EPS:
 			return
 		# A whole percentage on the card, with at least a quarter point
 		# left to earn unless the next tool is already within reach.
 		target = mini(limit, ceili(share * 100.0 + 0.25 - 1e-8))
 	# A completed survey can still be on this visit's timeline. Keep its
 	# index stable for the completion notice and put the new job after it.
-	for i: int in range(chain.size() - 1, -1, -1):
-		if chain[i].id == "home_land_1" or str(chain[i].id).begins_with("verdance_return_"):
+	# Another planet's job follows its own goals.
+	for i: int in range(chain.size() - 1, -1, -1) if k == 0 else [chain.size() - 1]:
+		if k > 0 or chain[i].id == "home_land_1" or is_return(str(chain[i].id)):
 			GameState.flags["verdance_return_job"] = {"id": id, "target": target}
 			_route_end = id
 			chain.insert(i + 1, {"id": id, "type": "planet_pct", "target": target / 100.0,
-				"text": tr("Clean Verdance to %d%%") % target, "reward": cfg.verdance_return_reward})
+				"text": (tr("Clean Verdance to %d%%") if k == 0 else tr("Clean %d%% of base areas")) % target, "reward": cfg.verdance_return_reward})
 			return
 
 
@@ -160,7 +182,8 @@ func value_of(i: int) -> float:
 			# recording a sale the player never made.
 			if g.get("id", "") == "dump_1" and not Pace.dump_allowed():
 				return target_of(i)
-			var v: Variant = GameState.stats.get(key, 0.0)
+			var here := PlanetSteps.finds_here(key)
+			var v: Variant = here if here >= 0 else GameState.stats.get(key, 0.0)
 			return float(v) if (v is float or v is int) else 0.0
 		"earned":
 			return BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()
@@ -370,7 +393,7 @@ func complete(i: int) -> void:
 	var arr: Array = GameState.flags.get("goals_done", [])
 	arr.append(id)
 	GameState.flags["goals_done"] = arr
-	if id.begins_with("verdance_return_"):
+	if is_return(id):
 		# A crew may have finished the old job while Lumi earned a tool.
 		# Check for a newly opened stretch at the next live survey, just
 		# as Continue would. _done prevents a second offer at the same cap.

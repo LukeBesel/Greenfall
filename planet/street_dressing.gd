@@ -643,6 +643,7 @@ func _build_shopfronts() -> void:
 		names[k] = names[j]
 		names[j] = t
 	var canopy_ends := {}
+	var doors: Array = ShopBay.doors(layout)
 	for idx: int in order:
 		var s: Dictionary = _shops[idx]
 		var c: Vector2 = s["c"]
@@ -681,21 +682,21 @@ func _build_shopfronts() -> void:
 				_neon_sign(txt, p, al3, 0.42, ncol, 1.0 if txt == "BAR" else 0.0, true)
 				_neon_sign(txt, p, -al3, 0.42, ncol, 0.0, true)
 			else:
-				var p2: Vector3 = base + out3 * 0.42 + Vector3.UP * 3.55
+				var p2: Vector3 = ShopBay.sign_at(doors, base + out3 * 0.42 + Vector3.UP * 3.55)
 				_neon_sign(txt, p2, out3, 0.5, ncol, 1.0 if txt == "LAUNDRY" else 0.0, txt == "OPEN", _neon_count % 3 != 1)
 		elif label_left > 0 and _rng.randf() < 0.75:
 			label_left -= 1
 			var nm: String = names[label_left % names.size()]
-			_painted_sign(nm, front + out3 * 0.36 + Vector3.UP * (3.35 if has_awning else 2.6), al3, out3, minf(exposed - 0.6, 0.32 * nm.length() + 0.6))
+			_painted_sign(nm, ShopBay.sign_at(doors, front + out3 * 0.36 + Vector3.UP * (3.35 if has_awning else 2.6)), al3, out3, minf(exposed - 0.6, 0.32 * nm.length() + 0.6))
 		# Painted pots by the door, the odd crate or barrel against the wall.
 		var n_pots: int = _rng.randi_range(0, 3) if toward else _rng.randi_range(0, 1)
 		for k: int in n_pots:
 			var off: float = _rng.randf_range(-width * 0.45, width * 0.45)
 			var pp: Vector3 = base + al3 * off + out3 * _rng.randf_range(0.32, 0.45)
-			_pot(pp, true)
+			_pot(ShopBay.clear_of(doors, pp), true)
 		if _rng.randf() < 0.35:
 			var off2: float = (_rng.randf_range(0.35, 0.48) * (1.0 if _rng.randf() < 0.5 else -1.0)) * width
-			var cp: Vector3 = base + al3 * off2 + out3 * 0.42
+			var cp: Vector3 = ShopBay.clear_of(doors, base + al3 * off2 + out3 * 0.42, 1.8)
 			var crate: bool = _rng.randf() < 0.5
 			if start_base and StartArea.inside_local(cp.x, cp.z, 2.0):  # [v8hex] no junk-looking crates or barrels round base 1
 				pass
@@ -2652,6 +2653,8 @@ func _build_name_sign(broken: bool) -> void:
 		board_xf = Transform3D(Basis(Vector3.BACK, -0.62).rotated(Vector3.UP, 0.12), pivot) * Transform3D(Basis(), Vector3(2.4, -0.62, 0))
 	if broken:  # [world2] the board hangs down to the ground
 		_solid_box(Transform3D(board_xf.basis.orthonormalized(), board_xf.origin), Vector3(4.8, 1.3, 0.2))
+	else:
+		_view_panel(_cur, board_xf, Vector3(4.8, 1.3, 0.08))
 	var bg: Color = _sign_bg.lerp(Color(0.62, 0.6, 0.55), 0.45 if broken else 0.12)
 	# [v10ui] Owner, playtest 3: the board's face "looks blotchy". The painted-board class of the
 	# deco shader flakes down to the grime texture in hand-sized patches: on a dark 4.8 m face
@@ -2795,6 +2798,21 @@ func _solid_cyl(base: Vector3, r: float, h: float) -> void:
 	PropColliders.add_cyl(_body, base, r, h)
 
 
+## A board up on posts: nothing to bump into, but it stood between the camera and Lumi and filled
+## the view (he walks past behind the yard's name sign). The follow camera comes in front of these
+## as it does for a bus stop's panels (SphereCam._shelter_limit reads the box alone). Not under a
+## body, so no physics; under `parent`, so it is hidden with its hub layer.
+func _view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> void:
+	var cs := CollisionShape3D.new()
+	cs.name = "ViewPanel"
+	var box := BoxShape3D.new()
+	box.size = size
+	cs.shape = box
+	cs.transform = xf
+	cs.add_to_group(&"shelter_panel")
+	parent.add_child(cs)
+
+
 ## Holographic name sign: a white projector pylon pair throwing the district name in cyan.
 func _build_holo_sign() -> void:
 	var z: float = -(CityLayout.YARD_HALF + 0.45)
@@ -2840,6 +2858,7 @@ func _build_holo_sign() -> void:
 	panel.material_override = pm
 	panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	holo.add_child(panel)
+	_view_panel(holo, Transform3D(), Vector3(w, hh, 0.05))
 	var txt: String = district.to_upper()
 	var prev: Node3D = _cur
 	_cur = holo

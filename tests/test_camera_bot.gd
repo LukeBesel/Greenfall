@@ -1,5 +1,5 @@
 extends GutTest
-## [camp3] Blink, the camera bot: a one-time, game-wide Build-tab build that unlocks photo mode.
+## [camp3] Blink, the camera bot: a one-time, game-wide build that unlocks photo mode.
 ## Hidden until hub level 2 or ~25 min of play; costs a chunk of parts; old saves that used photo
 ## mode get him built; photo mode, its pause button and its key hint wait for him.
 
@@ -53,7 +53,7 @@ func test_hidden_until_unlocked_then_a_one_time_build() -> void:
 	GameState.add_currency("parts", BigNum.from_float(500))
 	assert_true(HubBuilds.build(null, CameraBot.ID))
 	assert_true(CameraBot.available(), "photo mode opens")
-	assert_does_not_have(_once(), CameraBot.ID, "built: off the Build tab")
+	assert_does_not_have(_once(), CameraBot.ID, "built: off the list")
 	assert_has(HubBuilds.built_names(null), "Blink")
 	GameState.world = {}  # another base: he is game-wide
 	assert_true(CameraBot.available())

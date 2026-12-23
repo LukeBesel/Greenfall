@@ -98,6 +98,39 @@ func test_fresh_bench_is_broken_old_saves_keep_theirs() -> void:
 	assert_false(YardBuilds.built("radio"), "fresh districts start bare")
 
 
+## The trash bin is the player's to build, at a new yard on any planet. Old saves keep theirs.
+func test_fresh_yard_has_no_bin_old_saves_keep_theirs() -> void:
+	GameState.world = {}
+	assert_false(Camp.bench_ok(), "asking about the bench first must not make the yard look old")
+	assert_false(Camp.bin_ok(), "a fresh yard has no trash bin")
+	GameState.world = {}
+	Camp.set_bench_ok(true)
+	assert_false(Camp.bin_ok(), "a working bench brings no bin")
+	GameState.world = {"camp": {"bench": false}}
+	assert_true(Camp.bin_ok(), "a save from before keeps the bin that stood there, even on its first step")
+	GameState.world = {"field": {}}
+	assert_true(Camp.bin_ok())
+	GameState.world = {"camp": {"bench": true, "bin": false}}
+	assert_false(Camp.bin_ok(), "a new save without the bin stays without it")
+
+
+func test_an_unbuilt_bin_takes_nothing_until_it_stands() -> void:
+	var dep: Depot = add_child_autofree(Depot.new())
+	dep.set_standing(false)
+	assert_false(dep.pad_contains(dep.global_position))
+	assert_false(dep.is_physics_processing())
+	assert_false(dep._chute.visible)
+	assert_true(dep.find_children("*", "CollisionShape3D", true, false).all(func(c: CollisionShape3D) -> bool: return c.disabled), "nothing to bump into")
+	var spot: BuildSpot = dep.get_node("BuildSpot_trash_bin")
+	assert_true(spot.visible and spot.get_node_or_null("Sign") != null)
+	assert_almost_eq(spot.position, dep._chute.position * 0.5, Vector3.ONE * 0.01, "the mark covers the scale and the bin")
+	dep.set_standing(true, true)
+	assert_true(dep.pad_contains(dep.global_position))
+	assert_true(dep._chute.visible and dep.is_physics_processing())
+	spot._refresh()
+	assert_true(spot.is_queued_for_deletion(), "the mark goes once the bin stands")
+
+
 ## Every fixed yard interaction point at least min_gap apart (from the data, no scene needed).
 func test_yard_interactables_are_spaced() -> void:
 	var gap: float = float(YardBuilds.cfg().get("min_gap", 3.0))
@@ -149,25 +182,20 @@ func test_yard_keeps_off_the_crash_site() -> void:
 			assert_gt(Vector2(p.x - c.x, p.z - c.z).length(), r + float(z[1]), "%s clear of the crash site at (%.1f, %.1f)" % [k, c.x, c.z])
 
 
-func test_landing_locker_is_ready_once_without_charging_or_unlocking_the_fleet() -> void:
-	LockerCabinet.provision_landing_yard("ochre")
+func test_the_locker_is_built_at_level_two_not_handed_out_on_landing() -> void:
+	Camp.migrate()
 	assert_false(LockerCabinet.is_built())
-	LockerCabinet.provision_landing_yard("verdance")
-	assert_true(LockerCabinet.is_built())
+	assert_false(LockerCabinet.owned())
+	assert_false(YardBuilds.build("locker", 1), "it waits for the Workshop")
+	YardBuilds.mark_built("locker")
 	assert_true(LockerCabinet.owned())
-	assert_false(YardBuilds.built("bot_bay"))
-	assert_false(YardBuilds.build("locker", 5))
-	var saved := GameState.world.duplicate(true)
-	LockerCabinet.provision_landing_yard("verdance")
-	assert_eq(GameState.world, saved)
-	assert_true(GameState.currencies.is_empty())
 	for id: String in ["pearl", "graphite", "slate", "cyan", "orange"]:
 		assert_true(LumiStyle.swatch_unlocked(id))
 	assert_false(LumiStyle.swatch_unlocked("white"))
 
 
 func test_exploration_paints_skip_owned_colours_and_cannot_charge_again() -> void:
-	LockerCabinet.provision_landing_yard("verdance")
+	YardBuilds.mark_built("locker")
 	GameState.flags.style_bought = ["swatch:copper"]
 	GameState.currencies["parts"] = BigNum.from_float(500)
 	var found: Array[String] = []

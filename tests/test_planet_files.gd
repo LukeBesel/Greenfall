@@ -34,7 +34,7 @@ func test_folders_hold_only_known_files_of_known_planets() -> void:
 	for id: String in DirAccess.get_directories_at(PlanetFiles.DIR):
 		assert_true(PlanetCfg.has(id), "data/planets/%s is a planet in data/planets.json" % id)
 		for f: String in DirAccess.get_files_at(PlanetFiles.DIR + id):
-			assert_has(["planet.json", "homeward.json", "story.json", "chapters.json", "route.json"], f, "%s/%s is read by the game" % [id, f])
+			assert_has(["planet.json", "homeward.json", "story.json", "chapters.json", "route.json", "life.json", "preload.json"], f, "%s/%s is read by the game" % [id, f])
 
 
 func test_every_export_ships_the_planet_folders() -> void:
@@ -56,3 +56,57 @@ func _assert_holds(whole: Dictionary, part: Dictionary, what: String) -> void:
 			_assert_holds(whole[k], part[k], "%s.%s" % [what, k])
 		else:
 			assert_eq(whole.get(k), part[k], "%s.%s" % [what, k])
+
+
+## [planet-world] No planet is a copy of another's map, and each has the sea its story says.
+func test_every_planet_has_its_own_map() -> void:
+	var seeds: Dictionary = {}
+	for id: String in ["verdance"] + NEW_PLANETS:
+		seeds[int(GlobeSpec.of(id).get("seed", 4471))] = id
+	assert_eq(seeds.size(), 5, "five seeds")
+	var wet: Dictionary = {}
+	var grid := GeoSphere.cached(5)
+	for id: String in ["verdance"] + NEW_PLANETS:
+		var p := PlanetData.new(int(GlobeSpec.of(id).get("seed", 4471)), 5, GlobeSpec.HEX_M, grid)
+		p.mix = PlanetCfg.block(id, "mix")
+		p.generate()
+		wet[id] = float(p.state.count(PlanetData.State.WATER)) / p.cell_count()
+		if id == "rime":
+			assert_gt(p.biome.count(PlanetData.BIOMES.find("frostcap")), int(p.land_count() * 0.6), "Rime is frozen from pole to pole, but for its towns")
+	assert_almost_eq(float(wet["verdance"]), 0.25, 0.01, "Verdance as before")
+	assert_gt(float(wet["tidewell"]), 0.5, "Tidewell is mostly sea")
+	assert_lt(float(wet["ochre"]), 0.12, "Ochre is dry")
+
+
+func test_a_planets_preload_list_names_real_files() -> void:
+	for id: String in NEW_PLANETS:
+		var own: Dictionary = PlanetFiles.read(id, "preload.json")
+		for sh: String in own.get("shaders", []):
+			assert_true(ResourceLoader.exists(sh), "%s: %s" % [id, sh])
+		for m: String in own.get("models", []):
+			if m.begins_with("tex:"):
+				assert_true(ResourceLoader.exists(m.substr(4)), "%s: %s" % [id, m])
+			else:
+				assert_true(AssetLib.has_model(m.trim_prefix("lite:").trim_prefix("part:").get_slice("@", 0).get_slice("::", 0)), "%s: %s" % [id, m])
+	var was: String = OrbitPreload.planet
+	OrbitPreload.planet = "verdance"
+	var shared: int = OrbitPreload.listed().size()
+	OrbitPreload.planet = "anvil"
+	assert_gt(OrbitPreload.listed().size(), shared, "Anvil's own models are read ahead on Anvil only")
+	OrbitPreload.planet = was
+
+
+## Every colour a planet gives its ground is one the shaders have (a typo would show Verdance's).
+func test_the_ground_colours_reach_a_shader() -> void:
+	var names: Dictionary = {}
+	for path: String in ["res://planet/sphere/sphere_ground.gdshader", "res://planet/sphere/sphere_shell.gdshader"]:
+		for u: Dictionary in (load(path) as Shader).get_shader_uniform_list():
+			names[path.get_file() + str(u["name"])] = true
+	for id: String in NEW_PLANETS:
+		var lg: Dictionary = PlanetCfg.look(id).get("ground", {})
+		for k: String in lg.get("far", {}):
+			assert_true(names.has("sphere_shell.gdshaderfar_" + k), "%s far.%s" % [id, k])
+		for k: String in lg.get("orbit", {}):
+			assert_true(names.has("sphere_shell.gdshader" + ("far_" if k in SphereStreamer.FAR_KEYS else "orbit_") + k), "%s orbit.%s" % [id, k])
+		for k: String in lg:
+			assert_true(k in ["far", "orbit", "dirt", "clean", "grass"] or k.ends_with("_tex") or names.has("sphere_ground.gdshader" + str({"moss": "moss_col", "drift": "ground_drift", "stain": "ground_stain", "scrub": "ground_scrub"}.get(k, k))), "%s %s" % [id, k])

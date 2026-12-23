@@ -106,12 +106,16 @@ static func is_hub(site_id: String) -> bool:
 	return site_id == "foundry_yard" or AnvilHubs.has(site_id)
 
 
+const HOME_YAW: float = 0.0
+
+
 ## [anvil-bases] A base's own heading: with opts seed / hub_index the whole hub yard turns about
 ## its clear core, so the same prefab at two bases meets the suns and the paths differently.
 static func _vary(root: Node3D, site_id: String, opts: Dictionary) -> void:
 	if not is_hub(site_id) or not (opts.has("seed") or opts.has("hub_index")):
 		return
-	root.rotation.y = AnvilHubs.variation(site_id, opts).yaw
+	# The home base keeps one heading on every map: its machines, landing pad and Museum are placed for it.
+	root.rotation.y = HOME_YAW if int(opts.get("hub_index", -1)) == 0 else AnvilHubs.variation(site_id, opts).yaw
 	root.set_meta("variation", opts.duplicate())
 
 
@@ -208,6 +212,11 @@ static func ground_patch(kit: AnvilEnv, root: Node3D, radius: float, seed_v: int
 	root.add_child(mi)
 
 
+## Whether something `reach` metres wide at p would stand on ground that is kept free.
+static func _in_clear(clear: Rect2, p: Vector3, reach: float) -> bool:
+	return clear.has_area() and clear.grow(reach).has_point(Vector2(p.x, p.z))
+
+
 ## A low, broken ring of slag ridges and junk round the site, so its edge never ends in a line.
 static func edge_ring(kit: AnvilEnv, root: Node3D, radius: float, restoration: float, seed_v: int) -> void:
 	var rng := RandomNumberGenerator.new()
@@ -222,7 +231,9 @@ static func edge_ring(kit: AnvilEnv, root: Node3D, radius: float, restoration: f
 		var len_: float = rng.randf_range(5.0, 11.0)
 		var hgt: float = rng.randf_range(0.6, 2.2)
 		var bs := Basis(Vector3.UP, -a) * Basis.from_scale(Vector3(rng.randf_range(2.0, 3.5), hgt, len_ * 0.5))
-		b.add(AnvilProps.slag_mesh(seed_v + k), Transform3D(bs, Vector3(cos(a) * r, -0.35, sin(a) * r)), kit.mat("ridge"))
+		var at := Vector3(cos(a) * r, -0.35, sin(a) * r)
+		if not _in_clear(root.get_meta("keep_clear", Rect2()), at, 4.0):
+			b.add(AnvilProps.slag_mesh(seed_v + k), Transform3D(bs, at), kit.mat("ridge"))
 		if rng.randf() < 0.35:
 			var r2: float = r + rng.randf_range(4.0, 9.0)
 			b.add(AnvilProps.slag_mesh(seed_v + 400 + k), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * rng.randf_range(1.2, 3.0) * Vector3(1.0, 0.45, 1.0)), Vector3(cos(a + 0.05) * r2, -0.3, sin(a + 0.05) * r2)), kit.mat("rust") if k % 2 else kit.mat("ridge"))
@@ -260,8 +271,9 @@ static func ground_cover(kit: AnvilEnv, root: Node3D, radius: float, keep_r: flo
 		paths.append(pts)
 		path_ribbon(kit, root, pts, 1.8, seed_v + p)
 	var yard: Vector3 = root.get_meta("yard_centre", Vector3.INF)
+	var clear: Rect2 = root.get_meta("keep_clear", Rect2())
 	var near_path := func(x: float, z: float, w: float) -> bool:
-		if yard.is_finite() and yard.distance_to(Vector3(x, 0, z)) < 13.0:
+		if (yard.is_finite() and yard.distance_to(Vector3(x, 0, z)) < 13.0) or _in_clear(clear, Vector3(x, 0, z), 0.5):
 			return true
 		for pts: PackedVector3Array in paths:
 			for k: int in range(0, pts.size(), 1):
@@ -417,6 +429,7 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 	var left: float = 1.0 - clampf(restoration * 1.1, 0.0, 1.0)
 	var per: int = int(float(count) / TRASH.size())
 	var yard: Vector3 = root.get_meta("yard_centre", Vector3.INF)
+	var clear: Rect2 = root.get_meta("keep_clear", Rect2())
 	for id: String in TRASH:
 		if not AssetLib.has_model(id):
 			continue
@@ -433,7 +446,7 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 			var p := Vector3(cos(a) * r, 0, sin(a) * r)
 			var tilt := Basis(Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized(), rng.randf_range(0.0, 1.4)) if rng.randf() < 0.55 else Basis()
 			var bs: Basis = Basis(Vector3.UP, rng.randf() * TAU) * tilt * Basis.from_scale(Vector3.ONE * rng.randf_range(1.1, 1.8))
-			if yard.is_finite() and p.distance_to(yard) < 14.0:
+			if (yard.is_finite() and p.distance_to(yard) < 14.0) or _in_clear(clear, p, 1.0):
 				continue
 			p.y = -aabb.position.y * 0.6 - 0.05 + y0
 			mm.set_instance_transform(used, Transform3D(bs, p))
@@ -453,7 +466,7 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 		var r: float = rng.randf_range(keep_r + 4.0, radius * 0.85)
 		var w: float = rng.randf_range(2.0, 5.0)
 		var xf := Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(w, w * rng.randf_range(0.35, 0.6), w * 0.8)), Vector3(cos(a) * r, -0.15, sin(a) * r))
-		if not yard.is_finite() or xf.origin.distance_to(yard) >= 12.0 + w:
+		if (not yard.is_finite() or xf.origin.distance_to(yard) >= 12.0 + w) and not _in_clear(clear, xf.origin, w):
 			b.add(AnvilProps.slag_mesh(seed_v + k), xf, kit.mat("rust") if k % 2 == 0 else kit.mat("ore"))
 	b.flush(root)
 
@@ -616,6 +629,7 @@ static func _foundry_yard_steps(kit: AnvilEnv, root: Node3D, stage: int, restora
 	var r: float = eff(stage, restoration)
 	var pw: bool = stage >= 2
 	var steps: Array[Callable] = []
+	root.set_meta("keep_clear", Museum.ground("anvil"))  # built later: no slag or trash on its floor
 	steps.append(func() -> void:
 		ground_patch(kit, root, 48.0, 101)
 		_kit_patch(root, Vector2(26, 22), stage, 5, Vector3(0, 0, -2)))

@@ -5,15 +5,18 @@ extends Node3D
 ## When Lumi comes near it rears up, walks at him across hexes, bumps him (a small shove, a little
 ## loose junk out of the chest), backs off, and goes home at the end of its leash, at a yard, a road
 ## or water. Two tossed tins end it and it pays once, whatever happened to its hex meanwhile.
+## It only picks on a Lumi who can answer (scoop out, hands free), Juno names it the first time, and
+## one that was sent home a few times without a tin thrown loses interest and folds away.
 ## There is one node and so at most one beetle at a time. Numbers: data/scrap_beetles.json.
 ## Saved in GameState.flags: scrap_beetle_<cell> (paid), beetle_fight (a fight under way, so
-## Continue brings it back) and beetle_spill (loose junk lying about).
+## Continue brings it back), beetle_spill (loose junk lying about) and beetle_met (Juno's line was said).
 
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
 const ACCENT := Color("#ffbd48")
 const CYAN := Color("#50ffdf")
 const FIGHT := "beetle_fight"
 const SPILL := "beetle_spill"
+const MET := "beetle_met"
 const SCAN_S := 0.75
 const STEER_S := 0.2
 const TURNS: Array[float] = [0.0, 0.55, -0.55, 1.1, -1.1, 1.7, -1.7]
@@ -32,6 +35,7 @@ var cell := -1
 var hits := 0
 var mood := Mood.REST
 var bumps := 0
+var trips := 0         # times it went home since it turned up or was last hit
 var home := Vector3.ZERO
 var _clock := 0.0
 var _scan := 0.0
@@ -92,6 +96,12 @@ static func claim(flags: Dictionary, id: int) -> bool:
 	return true
 
 
+## What a beetle pays, in cubes (Lucas: money, never Parts). It follows trade_mult like a flight's
+## price, so it stays a small treat early and late.
+static func reward() -> float:
+	return Hub.nice(num("reward_cubes") * Hub.trade_mult())
+
+
 static func arc(a: Vector3, b: Vector3, up: Vector3, t: float) -> Vector3:
 	return a.lerp(b, t) + up * (4.0 * t * (1.0 - t) * clampf(a.distance_to(b) * 0.14, 0.7, 2.0))
 
@@ -104,7 +114,8 @@ func _ready() -> void:
 	_wait = num("first_wait_s")
 	# Read in the background, so the first beetle does not stop the game. The far body wears the same
 	# pictures and is quick after it (both at once would wait on each other's).
-	ResourceLoader.load_threaded_request(RIGS[0])
+	if BuildBudget.threads_ok():
+		ResourceLoader.load_threaded_request(RIGS[0])
 	_restore_spills()
 
 
@@ -164,7 +175,7 @@ func _live(delta: float) -> void:
 		GameState.flags.erase(FIGHT)  # Lumi walked away from it
 		_clear()
 		return
-	_leaving = not _engaged() and not sites.so.globe.cells.is_dirty(cell)
+	_leaving = (not _engaged() and not sites.so.globe.cells.is_dirty(cell)) or _bored()
 	_size = move_toward(_size, 0.0 if _leaving else 1.0, delta * 1.6)
 	if _leaving and _size <= 0.0:
 		_clear()
@@ -193,7 +204,7 @@ func _think(delta: float) -> void:
 	match mood:
 		Mood.REST:
 			_turn(to_lumi, 2.0, delta)
-			if not _leaving and _calm <= 0.0 and to_lumi.length() < num("notice_m") and _may_hunt() and not Hotbar.radio_active():
+			if not _leaving and _calm <= 0.0 and to_lumi.length() < num("notice_m") and _may_hunt() and _fair_game() and not Hotbar.radio_active():
 				_notice()
 		Mood.NOTICE:
 			_turn(to_lumi, 7.0, delta)
@@ -221,7 +232,7 @@ func _think(delta: float) -> void:
 			if way.length() < 0.5 or _stuck > STUCK_S * 2.0:  # boxed in: it rests where it is
 				bumps = 0
 				_set_mood(Mood.REST)
-			elif _calm <= 0.0 and to_lumi.length() < num("notice_m") * 0.7 and _may_hunt() and not Hotbar.radio_active():
+			elif _calm <= 0.0 and to_lumi.length() < num("notice_m") * 0.7 and _may_hunt() and _fair_game() and not Hotbar.radio_active():
 				bumps = 0
 				_notice()
 			else:
@@ -234,13 +245,28 @@ func _may_hunt() -> bool:
 	return at.distance_to(home) < num("leash_m") and global_position.distance_to(home) < num("leash_m") and not off_limits(at)
 
 
+## Lumi could toss scrap at it: the scoop is out and he carries nothing. A beetle never starts on a
+## Lumi who is planting, watering or hauling bales (one already after him carries on).
+func _fair_game() -> bool:
+	return lumi.tool == Patch.Tool.SCOOP and lumi.carried.is_empty()
+
+
+## Sent home a few times and no tin ever thrown: it is back at rest and folds away for this outing.
+func _bored() -> bool:
+	return mood == Mood.REST and hits == 0 and _flight < 0.0 and trips >= int(num("trips"))
+
+
 func _notice() -> void:
 	_set_mood(Mood.NOTICE)
+	if not GameState.flags.has(MET):  # once per save: what it is, and that it is optional
+		GameState.flags[MET] = true
+		Subtitles.say(tr("A scrap beetle. Toss some scrap at it for cubes, or just walk away."), "glim")
 	Audio.play_at("squeak", global_position, 1.5, -12.0)
 	Audio.play_at("servo", global_position, 1.25, -14.0)
 
 
 func _go_home() -> void:
+	trips += 1
 	_calm = num("rest_s")
 	_set_mood(Mood.HOME)
 
@@ -425,6 +451,7 @@ func _impact(at: Vector3) -> void:
 	_flight = -1.0
 	_recover = 0.32
 	hits += 1
+	trips = 0
 	Vfx.burst("sparkle", at, ACCENT, 0.55)
 	Audio.play("clunk", 1.5 if hits == 1 else 1.2, -10.0)
 	if hits < int(num("hits")):
@@ -432,10 +459,12 @@ func _impact(at: Vector3) -> void:
 		return
 	GameState.flags.erase(FIGHT)
 	if claim(GameState.flags, cell):
-		var pay := int(num("reward_parts"))
-		GameState.add_currency("parts", BigNum.from_float(pay))
-		CoinFlight.fly_parts(at, pay)
-		EventBus.toast.emit(tr("Scrap beetle cleared! +%d parts") % pay, "info")
+		var pay := reward()
+		GameState.add_currency(Currencies.CUBES, BigNum.from_float(pay))
+		Audio.play("coin", 1.15, -5.0, 0.0)
+		CoinFlight.receipt(at, pay)
+		CoinFlight.fly(at, pay)
+		EventBus.toast.emit(tr("Scrap beetle cleared!"), "info")
 		Vfx.ring(at, 1.8, CYAN)
 	_clear()
 	var wait: Array = _cfg()["wait_s"]
@@ -446,6 +475,7 @@ func _clear() -> void:
 	cell = -1
 	hits = 0
 	bumps = 0
+	trips = 0
 	_set_mood(Mood.REST)
 	_recover = 0.0
 	_calm = 0.0

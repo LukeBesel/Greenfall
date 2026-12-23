@@ -277,7 +277,7 @@ static func _intro() -> void:
 
 ## Juno's Goals page unfolds the goal card; the same button folds it again.
 static func _toggle_goals() -> void:
-	await _tap(JunoHub.ask("goals"))
+	await _tap(JunoHub.ask("goals") if _pad else JunoHub.GOALS)
 	await _frames(6)
 
 
@@ -288,6 +288,8 @@ static func _key_strip() -> void:
 		_check(Settings.last_input_pad, "controller input switches the prompts")
 	for it: Array in KeyHints.SHORT:
 		var action := str(it[0])
+		if _pad and action == JunoHub.GOALS:
+			continue  # a tab of Juno's on a controller
 		var ev := _event(action)
 		var key := ""
 		if _pad and ev != null:
@@ -305,14 +307,14 @@ static func _key_strip() -> void:
 			var vp: Viewport = _p.get_viewport()
 			print("%s debug V: focus %s, paused %s, modal %s, ts %.2f, view %s, input %s, scene %s" % [TAG, str(vp.gui_get_focus_owner()), str(_tree.paused),
 				str(_w.call("any_modal_open")), Engine.time_scale, str(cam.get("view")), str(Input.is_action_pressed("lens_view")), str(_tree.current_scene)])
-		_check(bool(cam.get("lens_view")) != was, "key strip: %s switches the lens view" % Settings.glyph("lens_view"))
+		_check(bool(cam.get("lens_view")) != was, "the old lens key still switches the lens view")
 		await _tap("lens_view")
 	var hud: Node = _w.get("hud")
 	var gp: GoalsPanel = hud.get("goals") as GoalsPanel if hud else null
 	if gp:
 		var ex: bool = gp.expanded
 		await _toggle_goals()
-		_check(gp.expanded != ex, "key strip: %s opens the goal list" % Settings.glyph("open_juno"))
+		_check(gp.expanded != ex, "key strip: %s opens the goal list" % Settings.glyph("open_juno" if _pad else JunoHub.GOALS))
 		await _toggle_goals()
 		_check(gp.expanded == ex, "key strip: the second input restores the goal list")
 	var sv: Variant = _so.layers.get("survey") if _so.layers else null
@@ -327,6 +329,26 @@ static func _key_strip() -> void:
 			await _key_tap(KEY_ESCAPE)
 			await _secs(1.0)
 		_check(not bool((sv as Object).get("is_open")) and _input_on(), "key strip: map closes and Lumi moves again")
+
+
+## The start yard has no trash bin: the full chest leads to its marked spot, and E builds it for free.
+static func _build_bin(tut: Tutorial) -> void:
+	var dep: Depot = _w.get("depot") as Depot
+	_check(not Camp.bin_ok() and not dep.standing and "trash_bin" not in Camp.of(_w).standing(), "checklist 3: no trash bin stands after the crash landing")
+	_check(not LockerCabinet.is_built(), "checklist 3: no Locker stands either (base level 2 opens it)")
+	_check(Settings.glyph("interact") in tut.current_text(), "checklist 3: the card says build the bin with %s (%s)" % [Settings.glyph("interact"), tut.current_text()])
+	_check(_beam_at(Objectives.bin_point(_w)), "checklist 3: the beam stands on the bin's marked spot")
+	var dumps: int = int(GameState.stats.get("junk_dumps", 0))
+	var cubes: float = GameState.get_currency("cubes").to_float()
+	await _walk_to(func() -> Vector3: return dep.global_position, func() -> bool: return _p.global_position.distance_to(dep.global_position) < Depot.SPOT_REACH - 0.4, "the bin's spot")
+	await _frames(3)
+	_check(int(GameState.stats.get("junk_dumps", 0)) == dumps, "checklist 3: the empty spot takes no trash")
+	var pr: String = _shown_prompt()
+	_check(pr.begins_with(Settings.glyph("interact") + " "), "checklist 3: the prompt offers the bin (%s)" % pr)
+	await _tap("interact")
+	await _wait(func() -> bool: return dep.standing, 5.0)
+	_check(dep.standing and Camp.bin_ok() and GameState.get_currency("cubes").to_float() >= cubes, "checklist 3: E built the trash bin, for free")
+	await _secs(0.8)
 
 
 ## The restart checklist: fix the bench (E), pick up 8 pieces (hold LMB), the bin, buy an upgrade.
@@ -358,10 +380,12 @@ static func _checklist() -> void:
 	await _reload("checklist 3, a full chest")
 	tut = _w.get("tutorial") as Tutorial
 	await _secs(0.6)
-	_check(_beam_at(Objectives.bin_point(_w)), "checklist 3: the beam stands on the bin (beam %s, card '%s')" % [_yard(_beam()) if _beam() is Vector3 else "none", tut.current_text()])
 	var d0: int = int(GameState.stats.get("junk_dumps", 0))
-	await _to_bin()
-	_check(int(GameState.stats.get("junk_dumps", 0)) > d0 and tut.step_id() == "upgrade", "checklist 3: walking into the bin emptied the chest")
+	await _build_bin(tut)
+	_check(int(GameState.stats.get("junk_dumps", 0)) > d0 or _beam_at(Objectives.bin_point(_w)), "checklist 3: the new bin took the chest at once, or the beam stands on the bin (beam %s, card '%s')" % [_yard(_beam()) if _beam() is Vector3 else "none", tut.current_text()])
+	if int(GameState.stats.get("junk_dumps", 0)) == d0:
+		await _to_bin()
+	_check(int(GameState.stats.get("junk_dumps", 0)) > d0 and tut.step_id() == "upgrade", "checklist 3: the bin emptied the chest")
 	if d0 == 0 and GameState.level_of("compartment_size") == 0:
 		var price := Economy.upgrade_cost("compartment_size")
 		_check(GameState.get_currency("cubes").gte(price), "checklist 4: the first load covers Chest Size")
@@ -564,7 +588,7 @@ static func _tower() -> void:
 	await _reload("tower, price in hand")
 	await _open_bench()
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
-	_check(str(scr.get("_tab")) == "build" and _sel(_ld()) == "signal_tower", "tower: the bench opens on Build, Signal Tower (%s %s)" % [str(scr.get("_tab")), _sel(_ld())])
+	_check(str(scr.get("_tab")) == "patch" and _sel(_ld()) == "signal_tower", "tower: the bench opens on Upgrades, Signal Tower (%s %s)" % [str(scr.get("_tab")), _sel(_ld())])
 	await _click_tag("signal_tower")
 	_check(SignalTower.tier() >= 1, "tower: confirming builds the signal tower")
 	await _close_bench()
@@ -644,14 +668,14 @@ static func _bench2() -> void:
 		return
 	await _earn_parts(BenchTiers.next_cost())
 	await _reload("bench2, price in hand")
-	# [v10pace] The Bot Bay is its own machine: a build (Build tab) that then stands in the yard.
+	# [v10pace] The Bot Bay is its own machine: a build that then stands in the yard.
 	var bay: BotBay = BotBay.of(_w)
 	_check(bay != null and not bay.visible, "bench2: no Bot Bay stands before it is built")
 	var spot: Node3D = _w.get_node_or_null("BuildSpot_bot_bay") as Node3D
 	_check(spot != null and spot.visible, "bench2: its spot in the yard is marked")
 	await _open_bench()
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
-	_check(str(scr.get("_tab")) == "build" and _sel(_ld()) == "bot_bay", "bench2: the bench opens on the Bot Bay in the Build tab (%s / %s)" % [str(scr.get("_tab")), _sel(_ld())])
+	_check(str(scr.get("_tab")) == "patch" and _sel(_ld()) == "bot_bay", "bench2: the bench opens on the Bot Bay under Base (%s / %s)" % [str(scr.get("_tab")), _sel(_ld())])
 	var balances := {"parts": GameState.get_currency("parts").to_float(), "cubes": GameState.get_currency("cubes").to_float()}
 	await _click_tag("bot_bay")
 	_check(BenchTiers.tier() >= 2 and BotBay.built(), "bench2: confirming builds the Bot Bay")
@@ -1610,6 +1634,7 @@ static func _scoop_load(frac: float, max_s: float) -> void:
 	_check(_p.compartment.fill >= _p.capacity() * frac * 0.9, "scoop: holding over the junk fills the chest (%.1f / %.1f, Lumi at %s)" % [_p.compartment.fill, _p.capacity(), _yard(_p.global_position)])
 
 
+const BACK_OUT := "where he came from (backing out)"
 static var _unstick: bool = false
 static var _unstick_to: Vector3
 
@@ -1642,7 +1667,7 @@ static func _scoop_piece(f: HexField, pid: int) -> void:
 	if _unstick:  # wedged (the lakeside by the bin bay): go back the way he came, as a player turns round
 		_unstick = false
 		var c: Vector3 = _unstick_to
-		await _walk_to(func() -> Vector3: return c, func() -> bool: return _flat(c - _p.global_position).length() < 1.5, "where he came from (backing out)", 0.0, 30.0)
+		await _walk_to(func() -> Vector3: return c, func() -> bool: return _flat(c - _p.global_position).length() < 1.5, BACK_OUT, 0.0, 30.0)
 		return
 	_hold_action("scoop", true)
 	var t0: float = _gt()
@@ -1826,6 +1851,8 @@ static func _open_bay(site: int = -1) -> void:
 		return
 	await _walk_to(func() -> Vector3: return bay.stand_point(), func() -> bool: return _p.global_position.distance_to(bay.stand_point()) < 1.6, "the Bot Bay", 1.2)
 	await _secs(0.4)
+	for i: int in 3:  # fast-forwarded, one drawn frame can be longer than that wait: let the HUD catch up
+		await _tree.process_frame
 	var prompt := _shown_prompt()
 	_check("Bot Bay" in prompt and prompt.begins_with(Settings.glyph("interact") + " "), "Bot Bay: the prompt names it and the interact button (%s)" % prompt)
 	await _tap("interact")
@@ -2068,6 +2095,9 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 					_skip[pid] = true
 				_unstick = true
 				_unstick_to = from_pos
+				return
+			if _full and what == BACK_OUT:  # only a way to get clear of a mound: from wherever he is now he goes on
+				print("%s note: did not get back to where he came from in %.0f s, goes on from %s" % [TAG, max_s, _yard(_p.global_position)])
 				return
 			_stuck_report(what, at)
 			if _full:
@@ -2478,7 +2508,25 @@ static func _check(ok: bool, what: String) -> void:
 static func _wait(cond: Callable, secs: float) -> void:
 	var t0: float = _gt()
 	while not bool(cond.call()) and _gt() - t0 < secs:
+		await _close_cd_prompt()
 		await _frames(6)
+
+
+## A scratched CD he walks over opens its own question and pauses the game. The driver closes it
+## with Esc, as a player can (it goes into the CD case), or the walk waits for ever.
+static func _close_cd_prompt() -> void:
+	var ui: Node = _w.get_node_or_null("ScratchedCdUI") if is_instance_valid(_w) else null
+	if ui == null or str(ui.get("_ask_id")) == "":
+		return
+	print("%s a scratched CD asks: Esc keeps it" % TAG)
+	for down: bool in [true, false]:
+		var esc := InputEventKey.new()
+		esc.keycode = KEY_ESCAPE
+		esc.physical_keycode = KEY_ESCAPE
+		esc.pressed = down
+		Input.parse_input_event(esc)
+	for i: int in 3:  # read on a drawn frame: a second Esc before that would open the pause menu
+		await _tree.process_frame
 
 
 ## Game seconds waited by physics frames (a slow or busy machine runs the same game time; a

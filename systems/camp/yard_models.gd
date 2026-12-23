@@ -12,7 +12,12 @@ const BAY: String = "res://assets/yard/bot_bay.glb"
 const BIN: String = "res://assets/yard/incinerator.glb"
 const CHARGER: String = "res://assets/yard/charger.glb"
 const SIGNAL: String = "res://assets/yard/signal.glb"
-const PATHS: Array[String] = [BENCH, BAY, BIN, CHARGER, SIGNAL]
+const LOCKER: String = "res://assets/yard/locker.glb"
+const PATHS: Array[String] = [BENCH, BAY, BIN, CHARGER, SIGNAL, LOCKER, "res://assets/yard/shelter.glb",
+	"res://assets/yard/baler.glb", "res://assets/yard/conveyor.glb", "res://assets/yard/conveyor_belt.glb", "res://assets/yard/recycler.glb", "res://assets/yard/fabricator.glb",
+	"res://assets/yard/generator.glb", "res://assets/yard/yard_lamp.glb", "res://assets/yard/depot_pad.glb",
+	"res://assets/yard/signs.glb", "res://assets/yard/radio_stand.glb", "res://assets/yard/nursery.glb",
+	"res://assets/yard/telescope.glb", "res://assets/yard/scrubber.glb", "res://assets/yard/museum.glb"]
 ## How far away (m) the near parts are drawn: about 70 pixels across on a 1080p screen. On Low
 ## LOW_K of that.
 const BENCH_NEAR_M: float = 30.0
@@ -20,6 +25,7 @@ const BAY_NEAR_M: float = 40.0
 const BIN_NEAR_M: float = 30.0
 const CHARGER_NEAR_M: float = 28.0
 const SIGNAL_NEAR_M: float = 40.0
+const MACHINE_NEAR_M: float = 30.0
 const LOW_K: float = 0.55
 const MARGIN_M: float = 1.5
 const LOD_GROUP: StringName = &"yard_model_lod"
@@ -158,6 +164,8 @@ static func _show_lod(node: MeshInstance3D, low: bool) -> void:
 	node.mesh = m if m else mesh(of[0], str(of[1]) + "Low")  # the light sign has no other mesh
 	for s: int in node.mesh.get_surface_count():
 		node.set_surface_override_material(s, (of[2] as Dictionary).get(node.mesh.surface_get_material(s).resource_name) as Material)
+	if node.has_meta("yard_lamps"):
+		show_lamps(node)
 
 
 ## Several parts of one file as one mesh, a surface for each material. `rows`: [part, where].
@@ -180,6 +188,51 @@ static func _join(key: String, path: String, rows: Array) -> Mesh:
 		(tools[mat] as SurfaceTool).commit(out, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 	_joined[key] = out
 	return out
+
+
+# --- Machines made with tools/yard_build (docs/ART_PIPELINE.md) --------------------------------------
+
+## Part `part` of the file `path` under `parent`: its Low mesh on Low and, where the file has one,
+## its Far mesh at distance (a child, so it follows a part that moves). YardArt.set_powered lights
+## its "Lamp" and "Pilot" surfaces; they start dark.
+static func machine(parent: Node3D, path: String, part: String, near_m: float = MACHINE_NEAR_M) -> MeshInstance3D:
+	var node := _part(parent, part, path, part, near_m)
+	node.set_meta("yard_lamps", true)
+	show_lamps(node)
+	var far: Mesh = mesh(path, part + "Far")
+	if far:
+		var f := _far(node, part + "Far", far, near_m)
+		f.set_meta("yard_lamps", true)
+		show_lamps(f)
+	return node
+
+
+## Lamps and pilot lights follow the meta "yard_on"; without power they are the lens, unlit.
+static func show_lamps(node: MeshInstance3D) -> void:
+	var on: bool = bool(node.get_meta("yard_on", false))
+	for s: int in node.mesh.get_surface_count():
+		var mat := node.mesh.surface_get_material(s) as BaseMaterial3D
+		if mat.resource_name == "Lamp" or mat.resource_name == "Pilot":
+			node.set_surface_override_material(s, null if on else _unlit(mat))
+
+
+static func _unlit(lit: BaseMaterial3D) -> Material:
+	var key: String = "unlit " + lit.resource_name
+	if not _mats.has(key):
+		var m := lit.duplicate() as BaseMaterial3D
+		m.emission_enabled = false
+		m.albedo_color = Color(0.22, 0.2, 0.18)
+		_mats[key] = m
+	return _mats[key]
+
+
+## The Locker (systems/camp/locker_cabinet.gd, far yards): built by the player, so always lit.
+static func locker(parent: Node3D) -> MeshInstance3D:
+	var body := machine(parent, LOCKER, "Locker")
+	body.name = "LockerBody"
+	YardArt.kit_light(body, Vector3(0, 1.4, 0.7), YardArt.WARM, 0.25, 1.8)
+	YardArt.set_powered(body, true)
+	return body
 
 
 # --- The workbench ---------------------------------------------------------------------------------

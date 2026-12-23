@@ -59,6 +59,9 @@ var _saved_taken: Dictionary = {}  # [o167] cell -> base64 bitmask of slots alre
 ## [v1yard] func(dir: Vector3) -> bool: ground where no piece may lie (the start yard's pad, the
 ## pod, building footprints; YardKeepOut). Pieces that land there are re-rolled, then dropped.
 var keep_out: Callable
+## (dir) -> bool: ground under a building the player placed. Trash there goes with the building instead of
+## being pushed out round it (a wide hall would heap it all up before its own door).
+var bare: Callable
 var pile_block: Callable  # [v5look] (cell) -> bool: no junk mounds on this cell (the hinterland's road hexes)
 ## [v8fix] Ground kept clear of junk mounds: [dir (unit), radius m] pairs (an outpost's ruin). A
 ## heap there wedged its colliders in between the ruin's and boxed Lumi in (clear_piles_near).
@@ -348,6 +351,8 @@ func _mz_run(budget_us: int) -> PackedInt32Array:
 			var lv: Vector3 = (d - ctr) * grid.radius_m
 			if (Vector2(lv.dot(f.x), lv.dot(f.z)) - lm_at).length() < lm_clear:
 				continue
+		if bare.is_valid() and bool(bare.call(d)):
+			continue
 		if keep_out.is_valid() and bool(keep_out.call(d)):  # [v1yard] off the pad: another spot in the cell, else none
 			var tries: int = 0
 			while tries < KEEP_OUT_TRIES and bool(keep_out.call(d)):
@@ -670,7 +675,8 @@ func relocate_blocked(cell: int, hidden: Callable = Callable()) -> Array:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = hash([seed_value, pid, 6071])
 		var d: Vector3 = d0
-		for t: int in KEEP_OUT_TRIES * 2:
+		var stays: bool = not (bare.is_valid() and bool(bare.call(d0)))
+		for t: int in KEEP_OUT_TRIES * 2 if stays else 0:
 			var r: float = sqrt(rng.randf()) * hex_size * 0.92
 			var a: float = rng.randf() * TAU
 			d = into_cell(cell, (ctr + (f.x * cos(a) * r + f.z * sin(a) * r) / grid.radius_m).normalized())  # [v14qa]

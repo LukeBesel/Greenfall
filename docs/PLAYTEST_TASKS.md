@@ -1,41 +1,160 @@
-# Playtest jobs for the Windows laptop
+# Jobs for the Windows laptop: building and testing
 
-From the lead to the playtester. Pull `team/lead`, work from the top, and write results in
-`docs/PLAYTEST_REPORT.md` on `team/playtest`, worst problems first, with the commit you tested.
-Commit and push after each job. Never push to `main` or a `claude/` branch.
+From the lead to the Claude on the Dell laptop. Lucas wants this laptop to do much more, so this list
+is long on purpose and has building in it as well as testing. Work from the top. When a job is
+finished, start the next one at once. Do not wait for an answer from the lead or from Lucas. If a job is stuck
+or says "after ...", write why in the report, take the next one, and come back to it.
 
-**Test:** the newest `team/lead`, `966cd5704` or later (not `0ac4bfeb0`: E at the workbench could open the radio). If a newer one appears while you are in a
-job, finish the job first.
-**Before you time anything:** plug the laptop in, close other programs, and say what was still open.
-Use `--no-intro` in every job except 4.
+## How to work
 
-0. **The real Windows build.** Nobody has started one yet. Make it with `tools/make_builds.sh GODOT
-   OUT_FOLDER` (Git Bash; it needs Godot 4.7.2, its export templates and 10 GB free; if the script
-   does not run there, export the "Windows Desktop" preset from Godot and say what went wrong). Start
-   `Greenfall.exe` with no options, then once with `-- --no-intro --quality=0`. Report: does it open,
-   seconds to the first picture, to the title and from New Game to playing, for the first and the
-   second start, FPS on Low after a minute of play, and any Windows warning. docs/BUILDS.md has the
-   start steps; say where it is wrong.
-1. **Ten starts.** Versions before `9ad22c418` could stand still for good on the loading screen. Start
-   the game ten times with `--fresh --orbit --no-intro` and count the starts that never get past the
-   loading screen (give each five minutes). For one that stands still, note the processor use in Task
-   Manager and keep the log. This count is the most important number of the session.
-   For three of the starts, close the game fully between them. For each: seconds to the title, and seconds
-   from New Game to playing. Note any black, white or flashing picture. Delete no caches first: the
-   first start of a new version is the slow one players meet, so say which start was which.
-2. **Closing.** Start a new game and close the window after 20 seconds of play. Time how long it
-   takes to go. Do it again after 5 minutes. Each time, start again and press Continue: is
-   everything where it was?
-3. **Speed at 1920x1080.** Four runs, with average FPS, slowest 1%, longest frame and memory used:
-   `--fresh --orbit --no-intro --quality=0 --bench`, the same with `--quality=2`, and both again
-   with `--bench-late` added.
-4. **The opening film, once, on Low.** Note every place where it stops, with the second and how long.
-5. **Play Planet 1 from the start** with keyboard and mouse, on Low. Play past the crash at Gantry
-   Works and the repair of the rocket. Report anything that blocks you, confuses you or looks wrong,
-   with a picture.
+1. `git fetch` before every job, and read this file again from `team/lead`: it changes.
+2. **Building:** make a branch `team/playtest-<job>` from the newest `team/lead`, one per job. Push it
+   and open a **draft** pull request into `team/lead`. Begin its text with "Requested by Lucas", then what was wrong,
+   what you changed, how you tested it, and what is UNTESTED. The lead reviews and merges. Mark it
+   ready when the job's "Done when" is true, then go on to the next job without waiting.
+3. **Testing:** write results in `docs/PLAYTEST_REPORT.md` on `team/playtest`, newest session on top, worst
+   problem first, with the commit, the graphics setting and whether the charger was connected. Push after every job.
+4. Never push to `main`, to any `claude/` branch or to `team/lead`, never force push, never delete a
+   branch, never publish a release or touch Steam. Spend no money and sign up for nothing.
+5. This repository is public. No names, addresses, account names, folder paths with a user name,
+   or pictures of anything but the game.
+6. Never write that something works unless you ran it. Say UNTESTED for the rest.
+7. Before a pull request is ready: the tests of the files you touched pass
+   (`godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_x.gd -gexit`), the
+   game starts and plays, and the log has no new error. A bug fix gets a test that failed before it.
+8. After adding or changing words a player sees: `python3 tools/extract_strings.py`, and fill all six
+   languages in `locale/` (docs/LOCALIZATION.md).
+9. Lumi and Juno keep their looks. Keep docs/ADJUSTING.md right when you move a number.
 
-What changed since your last session: the loading screen no longer freezes for good, the title keeps
-only Continue, Profiles, Settings and Quit, the Museum can be built, robots further away are lighter,
-the money shows the grey and blue cube and the red gear, the start picks graphics more carefully, loading is shorter,
-the film draws its shots once behind the loading screen, closing no longer waits for compiling
-shaders, flights cost a few cubes, and the wrecked rocket stays down until it is repaired.
+## Who owns what now
+
+Do not change these files. If a bug is in one of them, write it in the report with the steps and the
+cause, and the owner fixes it.
+
+| Work | Branch or owner | Files to leave alone |
+|---|---|---|
+| Next version: fewer keys, robot levels, 11 bug fixes | lead, already merged there, pushed soon | `project.godot` keys, `player/`, `robots/`, `ui/settings_panel.gd`, `planet/sky_director.gd` |
+| Building everything yourself, base upgrades | `team/base-upgrades` (PR 186) | `systems/camp/`, `data/builds.json`, `data/camp.json`, `planet/sites/far_yard.gd`, `automation/`, `ui/bench_*`, `ui/build_panel.gd`, `ui/hub_panel.gd`, `ui/locker_*` |
+| Machine models | `team/machine-looks-2` (PR 212) | `systems/camp/machines/`, `assets/yard/`, `tools/yard_build/` |
+| Trash piles made of single pieces | `team/trash-piles` | `planet/junk*`, `planet/orbit/sphere_junk_view.gd`, `planet/sites/sphere_litter.gd` |
+| Guidance, chapters, goals | PRs 206 and 209 | `story/`, `systems/glim/` |
+| Museums | PR 208 | `systems/museum*` |
+| Planets 2 to 5 | `team/ochre`, `tidewell`, `rime`, `anvil` | `data/planets/`, `planet/planets/` |
+| Graphics hang on Intel Macs | PRs 180 and 211, two MacBooks | renderer choice on macOS |
+| Speed on Low: triangles and how far things are drawn; first-use stops and shader warm-up; script time on Macs | the lead's helpers | `systems/shader_preheat.gd`, `systems/shader_warmup.gd`, `planet/sphere/`, `scenes/slice_orbit.gd` |
+
+## The jobs
+
+### 1. Build the Windows game yourself (30 minutes, then again for every new version)
+
+`tools/make_builds.sh` stops on Windows because it makes the Mac app first and needs `ditto` and `zip`. Your
+direct export worked in 153 s, so keep doing that for your tests. Export to a folder that does
+not sync to the cloud.
+**Build:** branch `team/playtest-windows-build`. Give the script a Windows-only way that runs in Git
+Bash with what Windows has (PowerShell's `Compress-Archive` for the zip), keep the Mac way as it is, and correct docs/BUILDS.md.
+**Files:** `tools/make_builds.sh`, `tools/check_export.sh`, `docs/BUILDS.md`.
+**Done when** one command on this laptop gives a zip that you unpacked somewhere else and played.
+
+### 2. Loading time on Windows, measured and fixed (the biggest job)
+
+Your numbers: 24 to 30 s before "scripts ready" in the real build, title at 35 to 39 s, then 35 to 47 s from New Game to
+playing, with one frame of about 3 s. Lucas asked for at least 50% less.
+**Aim:** title in 15 s or less, and New Game to playing in 25 s or less, on this laptop on Low.
+- Always measure the exported build, three starts each, and give the middle one.
+- Measure a player's very first start too: rename the game's `shader_cache` folder in its user folder (do not
+  delete it), start, note the time, then put it back. Use `--save-dir=NAME` so no real save is touched.
+- Find what the 24 s before "scripts ready" is: reading the big `.pck`, loading scripts, or autoloads. The security
+  software may scan the file on each start: compare the first and second start in a row.
+- Then fix the largest part first. Moving work off the start, loading on a thread, and loading later what the title does not
+  show are all fine.
+**Files:** `autoload/` (not Settings' key list), `scenes/main_menu.tscn`, `ui/main_menu.gd`, `systems/build_budget.gd`,
+`art/asset_lib.gd`, the Windows parts of `export_presets.cfg`. Branch `team/playtest-load`.
+**Already being done elsewhere:** warming up shaders, and stops of a second or more on the first walk. Report those, do not fix them.
+**Done when** the report has a before and after table and every start still reaches play ten times out of ten.
+
+### 3. Frame rate on Windows, measured and fixed
+
+18 to 22 FPS on Low. The graphics chip is only half to two thirds busy there, so the processor side is
+the limit. That makes this laptop the best place to find it.
+- Set the charger firmly, close other programs, and take 1280x720 and 1920x1080.
+- Compare the three ways Windows can draw, same place, same minute: Vulkan (default),
+  `--rendering-driver d3d12` and `--rendering-driver opengl3`. Say if one is not in the build or does not start.
+- Use `--perf-split` (docs/PERFORMANCE.md) and the `[orbit-perf]` lines in the log to list what each part costs: robots, junk, streets,
+  interface, sounds, scripts. Write the ten most expensive in the report **before** you change anything.
+- Fix what is in files nobody owns, one cost at a time, with the number before and after. Interface that is redrawn or measured every frame is a good place to begin.
+**Files:** `systems/quality_detect.gd` for what Windows chips start with, `ui/hud*`, and whatever your list shows
+outside the table above. Branch `team/playtest-fps`.
+**Done when** the list is in the report and Low is at least 30 FPS at 1280x720, or the report says what stands in the way.
+
+### 4. Play Planet 1 from the start, by hand
+
+Keyboard and mouse, on Low, a new game, no shortcuts. Play past the crash at Gantry Works and the
+repair of the rocket, then on to the ending over as many sessions as it takes. Save and come back between sessions.
+Write down, with the minute and a picture: where you did not know what to do, where nothing happened for five
+minutes, where you waited for money, what looked wrong, and what was fun. Nobody has played it by hand at a person's
+pace yet, so this is worth more than any scripted run.
+**Then fix what you find** on `team/playtest-fixes`, one commit for each bug, unless the table gives the file to somebody else.
+
+**Real minutes.** Play this one at a normal person's pace: read the messages, look around, no skips,
+no `--` test flags and no autoplay. Write the clock time in the report at each of these, counted from
+New Game: the first robot, each base when it is claimed, the crash landing, and 15% clean (Ochre
+opens). Leave out breaks. The targets are 2.5 to 3 hours to 15% and about 7 hours to 100%. We guess
+that a person takes twice as long as the test player, and these minutes are how we find out.
+
+### 5. The new things, with a real keyboard and mouse
+
+- **On `team/lead` now (`3da44a1a8`):** double-tap W to boost, the boost running out and filling again, the Boost Cell
+  upgrade, the faster hover-sled and its boost, and calling a sled you left behind.
+- **After the next push** (its first line in `git log` will name simple keys, PR 195): the short key list (left and right
+  click, Tab for the map, J for Juno, G for goals), robots that start as rusty scrap and look better with every upgrade, one colour
+  for all robots of a kind from the Locker, beetles that take cubes' worth of junk, the red fire in the trash
+  bin, and shadows that no longer flicker at the edges.
+- Try to break them: double-tap while jumping, while a menu closes, while carrying a full chest, on the sled over water.
+- With a controller, if one is there. If not, write "no controller".
+
+### 6. Quitting, forced closing and Continue
+
+Ten times, each at another moment: on the loading screen, during the opening film, with the workbench open, while
+carrying a bale, on the sled, in a rocket flight, while a robot is being built, seconds after buying something, with Alt+F4,
+and by ending the process in Task Manager. Continue each time. Is everything there: cubes, Parts, robots, machines, place, goals?
+A lost save is the worst bug this game can have: report it at once and fix it if you can (`team/playtest-saves`; `core/save*`, `autoload/SaveManager.gd`).
+
+### 7. Menus and words at every size and in every language
+
+**Build:** branch `team/playtest-menus`. After the next push, because PR 195 changes the key texts.
+Sizes 1280x720, 1366x768, 1920x1080, 1920x1200, 2560x1440 and 3440x1440 where the screen allows it. English, German, Spanish, French,
+Japanese, Brazilian Portuguese and Simplified Chinese. Look at the title, Settings, pause menu, map, workbench, Bot Bay, Locker, Juno's
+tabs, goals, Codex and the end card. Find cut-off words, words on top of each other, English in another language,
+missing letters shown as boxes, and buttons off the screen.
+**Files:** `ui/` except the files in the table, `locale/*.po`. For files in the table, report with a picture.
+**Done when** there is a table of screens by language and size with each one checked or fixed.
+
+### 8. A Sled Post at the far bases
+
+**Build:** branch `team/playtest-sled-post`, **after PR 186 is merged** (it changes the same yards).
+The Sled Post is the place where a player calls the hover-sled. It can be built only at the start yard
+(`systems/camp/sled_post.gd`, entry `sled_post` in `data/builds.json`). Let the player build one at every far base too, built by
+the player and never there after a landing. Test: build one, leave the sled far away, call it, save, continue, call it again.
+
+### 9. Landing on the other four planets
+
+After PRs 205, 206 and 207 are in `team/lead`. For each planet:
+`-- --fresh --orbit --no-intro --quality=0 --orbit-planet=ochre` (then `tidewell`, `rime`, `anvil`). Does it load, how
+long, what FPS, can you walk, clean, build a robot and follow the first goals for 15 minutes? A picture of
+each. Report only: threads are building these planets.
+
+### 10. A thousand robots
+
+After PR 210 is in. `tools/big_crews/run.sh 1000 OUT 240` (docs/TOOLS.md, "Big crews"), then the same crew with the map open. Then
+300 and 3,000. FPS, slowest 1%, memory, how long saving takes, and whether Continue brings them all back.
+The game's limits on robots wait for this result.
+
+### 11. An hour without stopping
+
+Leave the game playing for 60 minutes on Low with `--autoplay --no-intro`. Every ten minutes: FPS, memory, longest
+frame. On an Intel MacBook the FPS fell from 30 to 13 in 40 minutes. Does it fall here? If it does, find what grows (robots,
+junk, nodes, memory) and report it.
+
+### When everything is done
+
+Start again at job 4 on the newest version, and at job 3 with the next cost on your list.

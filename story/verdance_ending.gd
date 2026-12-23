@@ -104,7 +104,7 @@ const PARTS: Array[Array] = [
 	["rest", 11.0, false],
 ]
 const WIPE_S: float = 3.4  ## the old yard is wiped away in the first seconds of "now"
-const STILL := "res://ui/pictures/ending_before.jpg"
+const STILL := "res://ui/pictures/ending_before.png"
 ## The camera both yards are seen from, in the home pad's own metres: where it stands, what it
 ## looks at, and where it drifts to once the old yard is gone. The picture was rendered from here.
 const YARD_CAM := Vector3(17.0, 7.5, 17.0)

@@ -141,7 +141,7 @@ func next_cue(ob: Objectives) -> Dictionary:
 			and not str(d.get("id", "")).begins_with("hub_wake_") and target.get("to") != "rocket":
 		return {"id": "builder_start", "text": tr("Your builder is ready. Start it at the Bot Bay.")}
 	if ob.return_invite_until_ms > Time.get_ticks_msec() and not said.has("return_yard") and d.has("_goal") \
-			and not str(d.get("id", "")).begins_with("verdance_return_"):
+			and not Goals.is_return(str(d.get("id", ""))):
 		var town := _return_destination(ob.world)
 		if town != "":
 			return {"id": "return_yard", "stop": town, "goal": d._goal,
@@ -155,7 +155,7 @@ func next_cue(ob: Objectives) -> Dictionary:
 	# Lumi can finish the first hex before repairing Juno. Offer the control
 	# hints on the next cleanup instead, unless the player has already scanned.
 	if said.has("hello") and not said.has("scan") and target.get("to") == "hex" and GameState.stats.get("glim_scans", 0) == 0:
-		return {"id": "scan", "text": tr("Tap %s and I'll light up the last scraps. Press %s for my upgrades.") % [Settings.glyph("glim_scan"), Settings.glyph("open_juno")]}
+		return {"id": "scan", "text": tr("Press %s and choose Scan. I'll light up the last scraps. My upgrades are there too.") % Settings.glyph("open_juno")}
 	# The robot works on its own. Introduce steering without blocking the mission.
 	if d.get("id") in ["hex3", "hex10", "wend_west"] and target.get("to") == "hex" \
 			and not said.has("command_map") and GameState.stats.get("robots_built", 0) > 0:
@@ -178,9 +178,9 @@ func next_cue(ob: Objectives) -> Dictionary:
 	if Objectives.parts_scan_job(d) and target.get("to") == "hex" and not said.has("base2/metal"):
 		var juno := GlimDirector.of(ob.world)
 		if juno and juno.parts_scan_ready(ob):
-			var button := Settings.glyph("glim_scan")
+			var button := Settings.glyph("open_juno")
 			if button != "—":
-				return {"id": "base2/metal", "text": tr("Tap %s. Diamonds mark metal for Parts.") % button}
+				return {"id": "base2/metal", "text": tr("Press %s and choose Scan. Diamonds mark metal for Parts.") % button}
 	if d.has("_bay_action"):
 		return {"id": "bench2/" + str(d["_bay_action"]), "text": str(d["desc"])}
 	var price := ob.step_price()
@@ -200,7 +200,7 @@ func next_cue(ob: Objectives) -> Dictionary:
 			if target.get("to") == "hex" and HexSalvage.per_hex() > 0.0:
 				return {"id": "parts", "text": tr("Clean new hexes for Parts.")}
 			return {}
-		if d.get("id") in ["base_4", "rocket_tier_3", "base_5"] and target.get("to") == "hex":
+		if (d.get("id") in ["base_4", "rocket_tier_3", "base_5"] or Objectives.base_bill(d)) and target.get("to") == "hex":
 			if said.has("fleet/backlog"):
 				return {}
 			var tip := _backlog_tip(ob, price)
@@ -225,30 +225,36 @@ func next_cue(ob: Objectives) -> Dictionary:
 	# at a usable bench, after the current directions have had their turn.
 	if not said.has("builder_plans") and target.get("to") in ["bench", "hex"] \
 			and not d.has("_visit") and d.get("key") != "hubs_woken" and _builder_ready(ob.world, price):
-		return {"id": "builder_plans", "text": tr("Want a bot that builds bots? Look in Build → Machines.")}
+		return {"id": "builder_plans", "text": tr("Want a bot that builds bots? Look under Base.")}
 	return task
 
 
 func _builder_ready(world: Node, price: Dictionary) -> bool:
-	if not GameState.flags.get("rocket_piece_plates", false) or GameState.flags.get("rocket_piece_fuel", false) \
-			or not world or world.get("launching") == true or BotFabricator.planet_of(world) != "verdance":
+	if not world or world.get("launching") == true:
+		return false
+	var planet := BotFabricator.planet_of(world)
+	# On Verdance the plans come with the crane's plates. Elsewhere they came along.
+	if planet == "verdance":
+		if not GameState.flags.get("rocket_piece_plates", false) or GameState.flags.get("rocket_piece_fuel", false):
+			return false
+	elif not PlanetSteps.guided(planet) or not BotFabricator.unlocked(world) or BotFabricator.built(world):
 		return false
 	if not world.has_method("near_bench") or not world.call("near_bench") or not Camp.bench_ok() \
-			or not HubBuilds.listed(world, "bot_fabricator") or not UpgradesScreen.tab_visible("build", world):
+			or not HubBuilds.listed(world, "bot_fabricator") or not UpgradesScreen.tab_visible("patch", world):
 		return false
-	# Budget for the same first order as Build → Machines. Savings can
+	# Budget for the same first order as the workbench row. Savings can
 	# cover the current objective, so don't count the Depot bill twice.
-	var config := BotFabricator.settings("verdance")
+	var config := BotFabricator.settings(planet)
 	var first := BotFabricator.next_type(config.default_mix, {}, BotFabricator.types())
 	if first.is_empty():
 		return false
-	var keep := BotFabricator.reserve_for(world, "verdance")
+	var keep := BotFabricator.reserve_for(world, planet)
 	for key: String in price:
 		keep[key] = maxf(float(keep.get(key, 0)), float(price[key]))
-	var order := BotFabricator.robot_cost(first, "verdance")
+	var order := BotFabricator.robot_cost(first, planet)
 	for key: String in order:
 		keep[key] = float(keep.get(key, 0)) + float(order[key])
-	return Objectives.LaunchJobs.spare(keep, BotFabricator.cost("verdance"))
+	return Objectives.LaunchJobs.spare(keep, BotFabricator.cost(planet))
 
 
 ## Only highlight a town Juno actually named. Landing there or losing
@@ -268,23 +274,25 @@ func _return_destination(world: Node) -> String:
 
 
 func return_stop(world: Node, resume: bool = false) -> Dictionary:
-	if not StoryArc.can_revisit_verdance() or Homeward.current_planet() != 0 or StoryArc.full() \
-			or Homeward.clean_share(0) >= Homeward.cap_for(0) - Homeward.SHARE_EPS:
+	var k := Homeward.current_planet()
+	if k < 0 or not Goals.can_revisit(k) or StoryArc.full() \
+			or Homeward.clean_share(k) >= Homeward.cap_for(k) - Homeward.SHARE_EPS:
 		return {}
-	if Homeward.drive() == 5 and Homeward.progress_blocker(Homeward.drive_def(6)).is_empty():
+	var planet := PlanetSteps.planet()
+	if k == 0 and Homeward.drive() == 5 and Homeward.progress_blocker(Homeward.drive_def(6)).is_empty():
 		return {}
 	var sites := OrbitSites.of(world)
 	if not sites or not sites.purpose or not sites.rocket_spot or not sites.rocket_unlocked():
 		return {}
 	var here := sites.purpose.site
-	if here != sites.rocket_site() or HubPlan.at_limit("verdance"):
+	if here != sites.rocket_site() or HubPlan.at_limit(planet):
 		return {}
-	if not HubPlan.is_main("verdance", here) and not HubPlan.woken(here):
+	if not HubPlan.is_main(planet, here) and not HubPlan.woken(here):
 		return {}
 	var unfinished := {}
 	for row: Dictionary in sites.destinations():
 		var site := int(row.site)
-		if row.has("locked") or HubPlan.is_main("verdance", site) or HubPlan.woken(site):
+		if row.has("locked") or HubPlan.is_main(planet, site) or HubPlan.woken(site):
 			continue
 		if not HubPlan.seen(site):
 			return row
@@ -294,9 +302,9 @@ func return_stop(world: Node, resume: bool = false) -> Dictionary:
 		return {}
 	# The last visit need not have finished its landmark. Check the whole
 	# plan before falling back, including towns not listed at this pad.
-	for entry: Dictionary in HubPlan.entries("verdance"):
+	for entry: Dictionary in HubPlan.entries(planet):
 		var site := int(entry.site)
-		if not HubPlan.is_main("verdance", site) and not HubPlan.seen(site) and not HubPlan.woken(site):
+		if not HubPlan.is_main(planet, site) and not HubPlan.seen(site) and not HubPlan.woken(site):
 			return {}
 	return unfinished
 
@@ -394,7 +402,7 @@ static func _crossing_budget(fleet: SphereFleet) -> Dictionary:
 ## pile to work. Leave the card, marker and workbench on the original job.
 func _backlog_tip(ob: Objectives, price: Dictionary) -> String:
 	var sites := OrbitSites.of(ob.world) if ob.world else null
-	if not sites or not sites.purpose or not sites.sm or sites.sm.planet_id != "verdance":
+	if not sites or not sites.purpose or not sites.sm or not PlanetSteps.guided(sites.sm.planet_id):
 		return ""
 	var site := sites.purpose.site
 	if site <= 0 or site >= sites.sm.sites.size() or not HubPlan.woken(site) or not FarYard.is_built(site, "bot_bay"):
@@ -489,6 +497,8 @@ func _walk_line(ob: Objectives, d: Dictionary, town: String, touch: bool) -> Str
 			or p.sphere_motor.boost_mult <= 1.0 or p.thermal.reset_left > 0.0 or p._cubing > 0.0 \
 			or ob.walk_left_m(d) <= float(JourneyGround.cfg().get("sea_seen_m", 420.0)):
 		return usual
+	if not pad and PromptGlyph.double_tap() != "":
+		return tr("This way to %s. Double-tap [%s] to boost.") % [town, Settings.glyph("move_forward")]
 	var key := Settings.glyph("boost")
 	if action is InputEventJoypadButton and action.button_index in [JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK]:
 		return tr("This way to %s. Click and hold [%s] to boost.") % [town, key]
@@ -499,6 +509,7 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 	var id := str(d.get("id", ""))
 	var key := str(d.get("key", ""))
 	var cue := {"id": id, "text": Objectives.texts(d)[0]}
+	var own := _planet_line(d)
 	if d.get("_supply_upgrade", false):
 		return {"id": id + "/supply", "text": tr("More towns need supplies. Let's upgrade the rocket at the workbench.")}
 	if d.get("type") == "river":
@@ -533,13 +544,13 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 				# Juno clung to the outside of the pod on the way down.
 				cue["text"] = tr("Pick %s at the rocket. I'm riding inside this time!") % town
 			else:
-				cue["text"] = _flight_line(planet, site, town)
+				cue["text"] = own if own != "" else _flight_line(planet, site, town)
 		return cue
 	if key == "hubs_woken":
 		if d.has("_yard_price") and target.get("to") == "":
 			return {}  # Wait until the building spot actually has a marker.
 		return town_cue(ob, d)
-	if Objectives.offers_survey_flight(d):
+	if Objectives.offers_survey_flight(d) and not d.has("_survey_stop"):
 		var next := ob.survey_stop()
 		if next < 0:
 			return {}
@@ -550,7 +561,7 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 			return {}
 		cue["id"] = "%s/%d" % [id, next]
 		var town := HubPlan.hub_name(region, next)
-		var work := _trade_tip(ob, sites.purpose, next, town) if region == "ochre" and target.get("to") == "hex" else ""
+		var work := _trade_tip(ob, id, sites.purpose, next, town) if target.get("to") == "hex" else ""
 		cue["text"] = work if work != "" else tr("Keep cleaning or fly to {base}. Wake it to earn {reward}.").format({"base": town, "reward": reward})
 		return cue
 	if d.has("_drill_option") and target.get("to") == "hex":
@@ -571,7 +582,7 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 			return {"id": "home_restore/streets", "text": line}
 		if drill:
 			return {"id": "home_restore/drill_limit", "text": tr(str(Homeward.tech_def("deep_drill").desc))}
-	if id.begins_with("verdance_return_"):
+	if Goals.is_return(id):
 		# The rocket marker already names the next yard. Save the cleanup
 		# instruction for a landing with a marked hex.
 		if d.has("_survey_stop"):
@@ -641,23 +652,37 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 		"base_4", "base_5", "rocket_tier_3", "tier_1", "home_drive_5", "home_land_1":
 			cue["text"] = tr(Objectives.goal_reason(d))
 		_:
-			if not d.has("_goal") and not d.has("_planet"):
+			if own != "":
+				cue["text"] = own
+			elif not d.has("_goal") and not d.has("_planet"):
 				var lines := Objectives.step_lines(d)
 				if not lines.is_empty():
 					cue["text"] = Objectives.glyphs(tr(str(lines[0])))
 	return cue
 
 
-## The pump and mirrors each raise sale prices. Show a useful local action
+## Juno's own words for a step of the planet's route: "juno": {"<step id>": "..."} in
+## data/planets/<id>/story.json. "" when there are none.
+static func _planet_line(d: Dictionary) -> String:
+	if not d.has("_planet"):
+		return ""
+	var lines: Dictionary = PlanetFiles.read(str(d["_planet"]), "story.json").get("juno", {})
+	return Objectives.glyphs(TranslationServer.translate(str(lines[d["id"]]))) if lines.has(d.get("id", "")) else ""
+
+
+## Every wake raises sale prices (Ochre's pump and mirrors say so themselves). Show a useful local action
 ## until the next bench and repair are covered. Flights are always free.
-func _trade_tip(ob: Objectives, hp: HubPurpose, next: int, town: String) -> String:
+func _trade_tip(ob: Objectives, step_id: String, hp: HubPurpose, next: int, town: String) -> String:
 	var here := hp.site
 	if ob.target_hex < 0 or here <= 0 or not Pace.baler_unlocked():
 		return ""
-	var stop := str(HubPlan.entry("ochre", next).get("id", ""))
-	var from_site := str(HubPlan.entry("ochre", here).get("id", ""))
-	if not ((from_site == "bench_cut" and stop == "mirror_field") or (from_site == "mirror_field" and stop == "truck_stop")):
+	if not PlanetSteps.guided(hp.planet) or not HubPlan.woken(here) or not HubPlan.is_main(hp.planet, next):
 		return ""
+	if hp.planet == "ochre":
+		var stop := str(HubPlan.entry("ochre", next).get("id", ""))
+		var from_site := str(HubPlan.entry("ochre", here).get("id", ""))
+		if not ((from_site == "bench_cut" and stop == "mirror_field") or (from_site == "mirror_field" and stop == "truck_stop")):
+			return ""
 	var fleet := ob.world.get("fleet") as SphereFleet
 	if not fleet or not fleet.crew or fleet.here_hub() < 0:
 		return ""
@@ -666,15 +691,15 @@ func _trade_tip(ob: Objectives, hp: HubPurpose, next: int, town: String) -> Stri
 	if not is_instance_valid(scale) or not scale.is_visible_in_tree() or not scale.is_physics_processing() \
 			or float(Hub.far_cfg().get("sell_growth", 1)) <= 1.0:
 		return ""
-	var bill := float(HubPlan.wake_cost("ochre").get("cubes", 0.0))
+	var bill := float(HubPlan.wake_cost(hp.planet).get("cubes", 0.0))
 	if not FarYard.is_built(next, "bench"):
-		bill += float(FarYard.cost("ochre", "bench").get("cubes", 0.0))
+		bill += float(FarYard.cost(hp.planet, "bench").get("cubes", 0.0))
 	var short := bill - GameState.get_currency("cubes").to_float()
 	if short <= 0:
 		return ""
 	if fleet.crew_size("haul") > 0:
 		return tr("Press bales for our Haul Bug. Its sales will help fund %s.") % town
-	if not GameState.flags.get("glim_guide", {}).has("ochre_power/%d" % next):
+	if not GameState.flags.get("glim_guide", {}).has("%s/%d" % [step_id, next]):
 		var cost := _haul_cost(ob.world, hp, next, short)
 		if not cost.is_empty():
 			return tr("For %s, a Bot Bay and Haul Bug can sell our bales here.") % Currencies.cost_text(cost)
@@ -715,9 +740,9 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 	match action:
 		"clean":
 			if int(job["need"]) > 1:
-				if d.has("_visit") and hp.planet == "verdance" and _can_pair_crew(ob.world, hp):
+				if d.has("_visit") and PlanetSteps.guided(hp.planet) and _can_pair_crew(ob.world, hp):
 					return {"id": cue_id, "hire_role": "haul", "text": tr("Add a Haul Bug here to sell the crew’s bales.")}
-				if town in ["gantry_works", "signal_heights", "fairground"]:
+				if town in ["gantry_works", "signal_heights", "fairground"] or (hp.planet != "verdance" and PlanetSteps.guided(hp.planet)):
 					var tip := _fleet_tip(ob.world, hp, town)
 					# The recent hires can leave the wallet short. Give the
 					# crew a chance to sell while the clean marker stays up.
@@ -738,7 +763,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 					"":
 						# Other planets can ask for a cleanup before there is a Bot Bay.
 						var have := int(job.get("have", 0))
-						if hp.planet == "ochre" and have > 0 and have + 1 < int(job["need"]):
+						if PlanetSteps.guided(hp.planet) and have > 0 and have + 1 < int(job["need"]):
 							var said: Dictionary = GameState.flags.get("glim_guide", {})
 							if said.has(cue_id) and not said.has("wheel_haul"):
 								var cost := _haul_cost(ob.world, hp, hp.site)
@@ -756,7 +781,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 			else:
 				line = tr("Let's clear a spot for our crew at %s.") % HubPlan.hub_name(hp.planet, hp.site)
 		"robot":
-			if hp.planet == "verdance" and int(job.get("need", 1)) == 1:
+			if PlanetSteps.guided(hp.planet) and int(job.get("need", 1)) == 1:
 				return {"id": cue_id, "hire_role": "", "text": line}
 		"outposts":
 			if d.get("_outpost", {}).has("hex"):
@@ -764,7 +789,8 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 			else:
 				line = tr("This outpost needs repairs. Follow me!")
 		"build":
-			line = tr("I've marked a spot for the %s.") % FarYard.title(str(job["id"]))
+			line = tr("Nothing is set up here. Let's build the trash bin first.") if str(job["id"]) == FarYard.BIN \
+				else tr("I've marked a spot for the %s.") % FarYard.title(str(job["id"]))
 		"wake":
 			var growth := float(Hub.far_cfg().get("sell_growth", 1.0)) if town == "garden_row" else 1.0
 			if repairing:
@@ -793,10 +819,10 @@ func _can_pair_crew(world: Node, hp: HubPurpose) -> bool:
 	return GameState.can_afford_all(bill)
 
 
-## Reserve the first bench and wheel in full. At a later, already awake
+## Reserve the first far base's bench and repair in full. At a later, already awake
 ## yard, only offer the hire when reachable stock can repay it twice.
 func _haul_cost(world: Node, hp: HubPurpose, goal: int, short := 0.0) -> Dictionary:
-	if short <= 0.0 and HubPlan.entry(hp.planet, hp.site).get("id") != "fallen_wheel":
+	if short <= 0.0 and int(HubPlan.entry(hp.planet, hp.site).get("order", 0)) != 2:
 		return {}
 	if FarYard.is_built(hp.site, "bot_bay"):
 		return {}
@@ -891,7 +917,7 @@ func _fleet_tip(world: Node, hp: HubPurpose, town: String) -> Dictionary:
 	if fleet.crew_size("haul") < 1:
 		# The builder cannot send a driver until the mast wakes. Keep its
 		# Parts safe and only dip into its cubes for a load that repays us.
-		if town != "signal_heights" or fleet.bay_orders().has(str(hp.site)) or GameState.flags.get("glim_guide", {}).has("fleet/backlog"):
+		if town not in ["signal_heights", ""] or fleet.bay_orders().has(str(hp.site)) or GameState.flags.get("glim_guide", {}).has("fleet/backlog"):
 			return {}
 		if not fleet.crew or not fleet.can_build("haulbug"):
 			return {}

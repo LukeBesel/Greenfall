@@ -4,7 +4,7 @@ extends Node
 ##       the numbers, the credits, the next-planet card, play again after it), then quits
 ##       (--ending-skip: skips the film after its first seconds)
 ##   --ending-still=/abs/PREFIX   the home yard as a new game has it, from the film's camera
-##       (PREFIX_film.jpg is the source of ui/pictures/ending_before.jpg); add
+##       (PREFIX_film.jpg is the source of ui/pictures/ending_before.png); add
 ##       --ending-yaws=8 for that many views round the pad
 
 ##   --ending-stage   first makes the save one that has earned it: 15% clean, WREN's exit lines said

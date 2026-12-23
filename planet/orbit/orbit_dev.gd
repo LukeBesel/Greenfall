@@ -79,6 +79,7 @@ func _exit_tree() -> void:
 	if Hitch.on:
 		print("[hitch] run: " + Hitch.summary())
 		print("[hitch] marks, " + Hitch.totals_line())
+		Hitch.stop()
 
 
 func _process(delta: float) -> void:

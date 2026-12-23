@@ -155,6 +155,19 @@ static func _snap() -> Dictionary:
 		"_pos": p.global_position if p else Vector3.ZERO, "_hub": GameState.current_hub, "_price": ob._step_price()}
 
 
+## True while the card's hex picker still has ground to lay before it can say "no hex here": a
+## dirty hex within its 6 rings whose pieces aren't made yet (the rule of Objectives._pick_hex).
+static func _outline_streaming() -> bool:
+	var f: HexField = so.globe.field as HexField
+	var mz: Variant = f.get("materialized") if f else null
+	if p == null or not (mz is PackedByteArray) or str(ob.step_target(ob.current()).get("to", "")) != "hex":
+		return false
+	for hid: int in f.hexes_near(p.global_position, 6):
+		if (mz as PackedByteArray)[hid] == 0 and ob._bank_allows(hid) and not f.is_clean(hid) and f.hex_hub[hid] == 0 and not f.is_water(hid) and not f.locked.has(hid):
+			return true
+	return false
+
+
 ## Saves and loads the game the way a player does, then checks the step came back the same.
 ## `extra` returns part-specific values to compare too (floats within 5%, keys ending in "_s" within
 ## 3 minutes, as a clock moves on). Returns false if the world did not come back.
@@ -248,12 +261,23 @@ static func _reload(tag: String, extra: Callable = Callable()) -> bool:
 	await tree.create_timer(3.0).timeout  # the card fades in
 	# [main] The new card shows a step's reason first and its hint a few seconds later (ui/objective_card.gd):
 	# give the loaded card that long to show the same lines before comparing.
-	for k: int in 40:
+	var waited: float = 0.0
+	for k: int in 400:
 		# The outline is picked from pieces already laid: at a far base they stream in for a few
 		# seconds after the load (Objectives._pick_hex lays the nearest hex a little each refresh).
-		if str(_card().slice(0, 3)) == str((a["card"] as Array).slice(0, 3)) and (int(a["hex"]) < 0 or ob.target_hex >= 0):
+		# Where every hex near Lumi is too heavy for his Lift, the hexes further out are laid and
+		# judged one by one on a wall-clock budget (2.5 ms a refresh): 18 s on a busy runner for the
+		# third one (Garden Row's town, walk_treasures), which 12 s of waiting called "outline gone".
+		# So: 12 s as before, then on for as long as the picker still has a hex to lay (2 minutes at most).
+		var same_card: bool = str(_card().slice(0, 3)) == str((a["card"] as Array).slice(0, 3))
+		if same_card and (int(a["hex"]) < 0 or ob.target_hex >= 0):
+			break
+		if k >= 40 and not (same_card and _outline_streaming()):
 			break
 		await tree.create_timer(0.3).timeout
+		waited += 0.3
+	if waited > 12.0:
+		print("[walk-home] note: %s: the outline came after %.0f s (hexes near Lumi were laid first); now hex %d" % [tag, waited + 3.0, ob.target_hex])
 	var b: Dictionary = _snap()
 	print("[walk-home] trace %s: load: step %s card %s count %s cubes %.1f on load, %.1f compared" % [tag, str(b["step"]), str(b["card"]), str(b["pr"]), cubes_loaded, float(b["_cubes"])])
 	if GameState.current_hub != hub0 or (w.get_node_or_null("SignalTower") != null) != tower0:
@@ -392,6 +416,7 @@ static func _shot(name: String) -> void:
 static func _base_state() -> void:
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	var tut: Tutorial = w.get("tutorial") as Tutorial
 	if tut:
 		tut.step = Tutorial.STEPS.size()  # the restart checklist is long done by now
@@ -470,6 +495,10 @@ static func _part_hex2() -> void:
 		return
 	var c: Array[String] = _card()
 	_check(c[0] == "Clean 3 hexes" and c[3] == "1 / 3", "hex2: the card says Clean 3 hexes, 1 / 3 (%s)" % str(c))
+	for k: int in 8:  # the pick can come a moment after the step changes (a busy computer): 2 s at most
+		if ob.target_hex >= 0:
+			break
+		await tree.create_timer(0.25).timeout
 	_check(ob.target_hex >= 0, "hex2: a hex is outlined on the ground (%d)" % ob.target_hex)
 	await _face_target()
 	await _shot("hex2_start")
@@ -1164,7 +1193,7 @@ static func _part_shuttle() -> void:
 	GameState.flags.erase("shuttle_plans")
 	await tree.create_timer(1.0).timeout
 	_check(not Hub.rocket_built() and not os_.rocket_unlocked() and not os_.rocket_spot.visible, "shuttle: no rocket stands on the pad")
-	_check(not HubBuilds.listed(w, "shuttle"), "shuttle: the Build tab does not list it")
+	_check(not HubBuilds.listed(w, "shuttle"), "shuttle: the workbench does not list it")
 	var spot: Node3D = w.get_node_or_null("BuildSpot_shuttle") as Node3D
 	_check(spot == null or not spot.visible, "shuttle: no spot is marked on the home pad")
 	var ids: Array = ob.chain.map(func(d: Dictionary) -> String: return str(d["id"]))
@@ -1313,6 +1342,7 @@ static func _part_base3() -> void:
 	_check(moved, "base3 done: the card moves on (%s)" % _step_id())
 	await tree.create_timer(1.5).timeout
 	# (13 Dec) Contracts._bench_hint waits until the board can be paid: base 3 takes the whole purse.
+	_toasts.assign(_toasts.filter(func(t: String) -> bool: return not t.begins_with("Base upgraded: ")))  # that one lists what the level opens
 	_check(not _said("New at the workbench") and not _said("Request Board"), "base3: no Requests line while the Request Board can't be paid (%s)" % str(_toasts))
 	cost = BenchTiers.next_cost()
 	_set_money(float(cost.get("cubes", 0.0)), float(cost.get("parts", 0.0)))

@@ -66,8 +66,12 @@ func build(p_world: Node3D) -> void:
 	var calls_task := -1
 	if BuildBudget.active() and not Audio.has_sound("glasswing_call"):
 		calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
+	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
+	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
+	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
+	OrbitPreload.planet = pid
 	if BuildBudget.active():
-		await ShaderPreheat.run()
+		await ShaderPreheat.run(pid)
 	if not OrbitPreload.one_at_a_time():
 		var files := JunkLooks.files()
 		for m: String in ["diff", "nor_gl", "arm"]:
@@ -76,12 +80,10 @@ func build(p_world: Node3D) -> void:
 			files.append(AssetLib.MODEL_DIR % [id, id])
 		for t: String in ["litter_atlas", "litter_normal"]:
 			files.append("res://art/models/junk/%s.png" % t)
+		files.append(FaunaModels.BAKED)
 		BuildBudget.ahead(files)
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	OrbitPreload.snapshot_ahead()  # beside the planet's survey, which this thread only waits for
-	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
-	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
-	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
 	var spec: Dictionary = GlobeSpec.of(pid)
 	PlanetCfg.use_planet(pid)  # [v7planet] life, hub plan, sky and sound follow the globe's planet (core/planet_cfg.gd)
 	var snd_out: Dictionary = {}
@@ -117,6 +119,7 @@ func build(p_world: Node3D) -> void:
 	globe.bellford_v = BellfordRiver.VERSION if od.is_empty() else int(od.get("bellford", 0))  # [bellford] a save keeps its river (or none)
 	if DevHooks.has("no-river"):  # dev: the start city without the Wend (before/after frames)
 		globe.bellford_v = 0
+	globe.mix = PlanetCfg.block(pid, "mix") if od.is_empty() else (od.get("mix", {}) as Dictionary)  # [planet-world] a save keeps its seas
 	globe.refill_old_pads = not od.is_empty() and int(od.get("pads", 1)) < OrbitPlanet.PADS_V  # [v10base] an older save: junk back round the far pads
 	await globe.build(seed_v, spec, int(DevHooks.get_f("orbit-hubs", -1.0)), od.get("planet", {}), od.get("cells", {}), OrbitSave.site_cells(od), hook)
 	BuildBudget.span(0.13, 0.15)
@@ -266,6 +269,7 @@ func build(p_world: Node3D) -> void:
 		Audio.adopt_planet_sound(snd_out)
 	BuildBudget.sub(0.2)
 	if BuildBudget.active():
+		await RobotVisual.fetch_parts()
 		await FaunaModels.prewarm()  # [v5load] the animals' procedural meshes, before the hub frame makes the wildlife
 		StorySfx.ensure()  # [v6qa] the eggs' synthesised sounds (40 ms): behind the loader, not at the first hub switch (a save loaded between hubs)
 		await BuildBudget.check("story sfx")
@@ -287,7 +291,7 @@ func build(p_world: Node3D) -> void:
 	var juno := JunoHub.new()  # the one button for the map, the robots, the goals, the music and the rest
 	juno.world = w
 	w.add_child(juno)
-	layers = OrbitLayers.attach(self)  # [orbE] sky + day/night, Glim, future layer, survey, system map, photo mode
+	layers = await OrbitLayers.attach(self)  # [orbE] sky + day/night, Glim, future layer, survey, system map, photo mode
 	globe.stats["layers_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("orbit layers")
 	await BuildBudget.check("orbit layers")  # [orbE]
@@ -332,6 +336,10 @@ func build(p_world: Node3D) -> void:
 		var ts := TriSplit.new()
 		ts.so = self
 		w.add_child(ts)
+	if DevHooks.has("pix-split"):  # dev: what a frame costs, pixels or triangles or draws (tools/pix_split.gd)
+		var ps := PixSplit.new()
+		ps.so = self
+		w.add_child(ps)
 	if DevHooks.has("motion-shots"):
 		w.add_child(load("res://tools/motion_shots.gd").new())
 	if not w.get("bot") and DisplayServer.get_name() != "headless":
@@ -669,7 +677,10 @@ func any_modal_open() -> bool:
 	for b: Node in w.get_tree().get_nodes_in_group("bot_bay"):  # [v10pace] a Bot Bay's own screen
 		if b is BotBay and (b as BotBay).is_open():
 			return true
-	return false
+	# Garden Mode has Lumi's keys and the camera without pausing: the map opened over it, and a
+	# story film's end gave the keys and the HUD back under it.
+	var late := LateDirector.of(w)
+	return late != null and late.placer != null and late.placer.is_open
 
 
 ## A screen is up, counting the ones any_modal_open() leaves out for the story's sake (the map,
@@ -1089,7 +1100,6 @@ static func pod_body(pod: Node3D) -> StaticBody3D:
 ## built state in the hub's dict, and the bin's reach is the start site's "bin" anchor. The
 ## yard models on the anchors are orbD's / yard's; Camp shows and hides what exists.
 func _attach_camp() -> void:
-	LockerCabinet.provision_landing_yard(str(globe.spec.get("id", "")))
 	var sp0: SitePrefab = globe.site_manager.prefab(0) if globe.site_manager else null  # [orbD] the yard's models on the anchors
 	if sp0:
 		var ys: YardSite = YardSite.build(w, sp0, bench)
@@ -1141,7 +1151,7 @@ func _seat_builds() -> void:
 ## The home machines and crash site live on the slice, outside OrbitCrews' site prefabs.
 ## Collect once next frame so the Locker's deferred collision change has taken effect.
 func _queue_home_obstacles() -> void:
-	if not is_inside_tree() or not is_instance_valid(crews) or not is_instance_valid(crews.crew) or crews.crew.planet_id != "verdance":
+	if not is_inside_tree() or not is_instance_valid(crews) or not is_instance_valid(crews.crew) or not crews.crew.smart():
 		return
 	if not get_tree().process_frame.is_connected(_refresh_home_obstacles):
 		get_tree().process_frame.connect(_refresh_home_obstacles, CONNECT_ONE_SHOT)
@@ -1440,6 +1450,9 @@ func unhandled_input(event: InputEvent) -> void:
 		# [g4pad] B / Esc leaves the Command view, not only the button that opened it.
 		set_command_view(false)
 		w.get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel") and cam.lens_view:
+		cam.lens_view = false
+		w.get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause"):
 		pm.open_menu()
 		set_input(false)
@@ -1496,6 +1509,7 @@ func persist_save() -> void:
 		"cells": g.cells.to_dict(),
 		"pads": OrbitPlanet.PADS_V,  # [v10base]
 		"shore": g.shore_v,
+		"mix": g.mix,
 		"bellford": g.bellford_v,  # [bellford] the Wend and the bridge (BellfordRiver)  # [journey] JourneyGround: the start town's dry ground, the second base on the shore
 		"field": g.field.to_dict(),  # found parts, unlocked cells
 		"sites": OrbitSave.sites_to_array(g.sites),
@@ -1531,7 +1545,7 @@ func _lumi_save_pos(patch: Patch) -> Vector3:
 ## [playtest] + "bot_bays" (BotBay.mark_built for a far base): dropped by every autosave, a far
 ## base's Bot Bay was unbuilt again a minute after it was paid for, the card asked for it again
 ## and each new payment went the same way.
-const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan", "bot_bays", "salvage_acc", "keep_acc", "keep_t"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
+const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan", "bot_bays", FarYard.BINS_KEPT, "salvage_acc", "keep_acc", "keep_t"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
 
 
 ## What save_world carries over from the old GameState.orbit (the keys it does not rebuild).

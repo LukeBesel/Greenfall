@@ -2,7 +2,9 @@ class_name BotFabricator
 extends Node
 ## The Bot Fabricator builds workers from the proceeds of their cleanup.
 ## The Gantry Crane opens a local line on Verdance. Legacy campaign access
-## and in-flight orders survive. A lost final slot on Verdance returns the payment.
+## and in-flight orders survive. A lost final slot returns the payment.
+## [planet-features] Every planet runs Verdance's line ("robot_orders", local_orders()) and its
+## crew shuttle ("crew_shuttle") unless its planet.json switches the feature off.
 ## The fleet cap scales with the planet's size (data/fabricator.json cap_per_kcell x hexes), so
 ## fleets reach the hundreds; on the round planet only near robots are real (SphereCrew far
 ## records and its near budget keep that cheap).
@@ -61,6 +63,27 @@ static func settings(pid: String) -> Dictionary:
 	return cfg().get(pid, cfg())
 
 
+static var _features: Dictionary = {}
+
+
+## [planet-features] PlanetCfg.has_feature, remembered (the line and the crew ask every frame).
+## Planet data is read once per run, so the answer cannot change under it.
+static func feature(pid: String, key: String) -> bool:
+	var k := pid + "/" + key
+	if not _features.has(k):
+		_features[k] = PlanetCfg.has_feature(pid, key)
+	return _features[k]
+
+
+## [planet-features] "robot_orders": the player's own line, first made for Verdance. A new table
+## starts paused with protected funds and a reserve, every order keeps a receipt, a lost last slot
+## is refunded, one request can go ahead of the mix, and deliveries go only to open Bot Bays.
+## A planet whose data says "features": {"robot_orders": false} (or an unknown id) keeps the
+## older campaign line.
+static func local_orders(pid: String) -> bool:
+	return feature(pid, "robot_orders")
+
+
 static func state(pid: String) -> Dictionary:
 	if not (GameState.flags.get("fabricator") is Dictionary):
 		GameState.flags["fabricator"] = {}
@@ -69,7 +92,7 @@ static func state(pid: String) -> Dictionary:
 		all[pid] = {"built": false, "paused": false, "mix": (settings(pid).get("default_mix", {"scoopie": 3, "haulbug": 1}) as Dictionary).duplicate(),
 			"queue": [], "made": {}, "cur": "", "t": 0.0}
 	var st: Dictionary = all[pid]
-	if pid == "verdance" and st.get("cur", "") != "" and not st.has("paid"):
+	if local_orders(pid) and st.get("cur", "") != "" and not st.has("paid"):
 		# Older orders predate receipts. Resolve their price before a
 		# player can change the reserve setting introduced with local plans.
 		st["paid"] = robot_cost(str(st.cur), pid if st.has("protected") else "")
@@ -97,12 +120,16 @@ static func unlocked(w: Node) -> bool:
 			if site.id == settings("verdance").unlock_site:
 				return HubPlan.woken(int(site.site))
 		return false
+	var pid := planet_of(w)
 	var need: int = Homeward.planet_index(str(cfg().get("unlock_planet", "tidewell")))
-	var here: int = Homeward.planet_index(planet_of(w))
+	var here: int = Homeward.planet_index(pid)
 	if need >= 0 and here >= need:
 		GameState.flags["fabricator_unlocked"] = true
 		return true
-	return false
+	# [planet-features] A planet before that one (Ochre) opens its own plans once enough of its
+	# far bases are awake. Like Verdance's, that is local: the campaign flag stays off.
+	var bases := int((cfg().get("unlock_bases", {}) as Dictionary).get(pid, 0))
+	return bases > 0 and local_orders(pid) and HubPlan.woken_count(pid) >= bases
 
 
 static func built(w: Node) -> bool:
@@ -130,7 +157,7 @@ static func build(w: Node) -> bool:
 	var pid := planet_of(w)
 	var st := state(pid)
 	st["built"] = true
-	if pid == "verdance":
+	if local_orders(pid):
 		# Visiting a yard on an older build could put the campaign recipe in
 		# the save before the player had a table. Only seed it on purchase.
 		st["mix"] = (settings(pid).default_mix as Dictionary).duplicate()
@@ -176,7 +203,7 @@ func upgrade_cost() -> Dictionary:
 ## Only the globe size sets this limit. Neither a faster arm nor a higher
 ## base level can make room for another automatic delivery on Verdance.
 func at_verdance_limit() -> bool:
-	return planet_id == "verdance" and cap > 0 and fleet_size() >= cap
+	return local_orders(planet_id) and cap > 0 and fleet_size() >= cap
 
 
 ## Buying an arm never resets the paid unit, starts the line or orders a robot.
@@ -203,7 +230,7 @@ func reserve() -> Dictionary:
 	return reserve_for(world, planet_id)
 
 
-## The Build tab can show the actual savings rule before the table exists.
+## The workbench can show the actual savings rule before the table exists.
 static func reserve_for(w: Node, pid: String) -> Dictionary:
 	var keep: Dictionary = settings(pid).get("reserve", {}).duplicate()
 	var bill: Dictionary = {}
@@ -222,7 +249,7 @@ static func reserve_for(w: Node, pid: String) -> Dictionary:
 	# From the fourth far base on, a wake costs more than the usual reserve. Once the wallet covers
 	# it, automatic orders may not take it back below. Before that they go on: each new robot earns,
 	# so holding the line back while the player saves would only delay the wake (F191).
-	if pid == "verdance" and HubPlan.next_site(pid) >= 0:
+	if local_orders(pid) and HubPlan.next_site(pid) >= 0:
 		var wake := HubPlan.wake_cost(pid)
 		if GameState.can_afford_all(wake):
 			for key: String in wake:
@@ -251,15 +278,17 @@ func _required(type_id: String) -> Dictionary:
 
 
 ## Off Verdance the line has no reserve and no protect switch, and it spends shared
-## Parts the next drive needs. Once the wallet already holds the drive's money, keep the
-## whole drive bill so the line stops before it takes those Parts (O171).
+## Parts the next drive needs. Once the wallet holds the drive's money it keeps the
+## whole bill (O171), and before that it keeps the drive's Parts once they are saved up. An early
+## yard with fewer Parts than that still gets its robots.
 static func drive_hold(pid: String) -> Dictionary:
 	if pid == "verdance":
 		return {}
 	var cost: Dictionary = Homeward.next_drive().get("cost", {})
-	if cost.is_empty() or Currencies.missing("cubes", float(cost.get("cubes", 0.0))) > 0.0:
-		return {}
-	return cost.duplicate()
+	if not cost.is_empty() and Currencies.missing("cubes", float(cost.get("cubes", 0.0))) <= 0.0:
+		return cost.duplicate()  # saved up: the last Parts are for the drive too
+	var parts := float(cost.get("parts", 0.0))
+	return {"parts": parts} if parts > 0.0 and Currencies.missing("parts", parts) <= 0.0 else {}
 
 
 ## Stage the receipt and queue together before a wallet listener can
@@ -270,7 +299,7 @@ func _pay_robot(nt: String) -> bool:
 	var price := robot_cost(nt, planet_id)
 	var st := state(planet_id)
 	var q: Array = st.get("queue", [])
-	if planet_id == "verdance":
+	if local_orders(planet_id):
 		st["paid"] = price
 	if not q.is_empty() and str(q[0]) == nt:
 		q.pop_front()
@@ -382,7 +411,7 @@ func _wire() -> void:
 		var g: Object = so.get("globe")
 		cap = cap_for_cells((g.get("grid") as SphereGrid).cell_count())
 		count_fn = func() -> int: return crew.robots().size()
-		if planet_id == "verdance":
+		if local_orders(planet_id):
 			_survey_crew = crew
 			shuttle_fn = _send_worker
 			route_fn = func(type_id: String) -> int:
@@ -409,7 +438,7 @@ func _wire() -> void:
 
 ## A robot must not complete a future town's first hire before Lumi gets there.
 func delivery_sites(sites: Array) -> Array:
-	if planet_id != "verdance":
+	if not local_orders(planet_id) or not HubPlan.has_plan(planet_id):
 		return sites
 	var ready := []
 	for i: int in sites.size():
@@ -421,13 +450,20 @@ func delivery_sites(sites: Array) -> Array:
 ## Once every town is open, the player can switch the line from buying
 ## new bots to shipping existing workers. Never infer consent from a full
 ## fleet or an empty mix, including when loading a pre-shuttle save.
+## [planet-features] "crew_shuttle". Verdance offers it once every town is awake. A planet whose
+## data gives shuttle_bases offers it as soon as that many bases have an open Bot Bay: on
+## Tidewell's islands no crew can walk to the next base.
 func shuttle_available() -> bool:
-	return planet_id == "verdance" and shuttle_fn.is_valid() and state(planet_id).built \
-		and HubPlan.next_site(planet_id) < 0
+	if not feature(planet_id, "crew_shuttle") or not shuttle_fn.is_valid() or not state(planet_id).built:
+		return false
+	if HubPlan.next_site(planet_id) < 0:
+		return true
+	var need := int(settings(planet_id).get("shuttle_bases", 0))
+	return need > 0 and CrewRide.open_bases(OrbitSites.of(world)) >= need
 
 
 func shuttle_on() -> bool:
-	return planet_id == "verdance" and state(planet_id).get("shuttle", false)
+	return feature(planet_id, "crew_shuttle") and state(planet_id).get("shuttle", false)
 
 
 func toggle_shuttle() -> bool:
@@ -468,7 +504,7 @@ func _tick_shuttle(st: Dictionary, delta: float) -> void:
 	# Keep this trip due until each worker has had a chance to claim a job.
 	if _survey_crew and _survey_crew.claims_pending():
 		return
-	st.shuttle_s = float(settings(planet_id).shuttle_s)
+	st.shuttle_s = float(settings(planet_id).get("shuttle_s", 60.0))
 	if _shuttle_clear_bases(sites) > 0:
 		return
 	var moved: Dictionary = shuttle_fn.call()
@@ -483,7 +519,7 @@ func _tick_shuttle(st: Dictionary, delta: float) -> void:
 ## The dispatch slip describes the original assignment, even after a transfer.
 ## Keep only IDs and the worker's name so the log can change languages.
 func _record_delivery(worker: Dictionary, sites: Array) -> void:
-	if planet_id != "verdance":
+	if not local_orders(planet_id):
 		return
 	for i: int in sites.size():
 		if int(sites[i].cell) == int(worker.hub):
@@ -497,7 +533,7 @@ func _record_delivery(worker: Dictionary, sites: Array) -> void:
 
 
 func _delivery_crew() -> SphereCrew:
-	if planet_id != "verdance" or not is_instance_valid(world):
+	if not local_orders(planet_id) or not is_instance_valid(world):
 		return null
 	var fleet := world.get("fleet") as SphereFleet
 	return fleet.crew if fleet and fleet.crew and fleet.crew.planet_id == planet_id else null
@@ -560,7 +596,7 @@ static func _log_delivery(st: Dictionary, entry: Dictionary) -> void:
 static func dispatch_target(crew: SphereCrew, sites: Array, type_id: String) -> Dictionary:
 	const OPEN_WORK := 6
 	var role := SphereRobotKinds.role_of(type_id)
-	var check_coverage := role == "haul" and crew.planet_id == "verdance" and sites.size() > 1 and not crew.bales.is_empty()
+	var check_coverage := role == "haul" and crew.smart() and sites.size() > 1 and not crew.bales.is_empty()
 	var available := {}
 	var searched := {}
 	var alternatives: Array[int] = []
@@ -591,7 +627,7 @@ static func dispatch_target(crew: SphereCrew, sites: Array, type_id: String) -> 
 		# A partnerless crew comes first. Otherwise send the next driver to
 		# a busy yard before adding an extra driver to a quiet, smaller one.
 		# Check reachable, unclaimed bales using the same rule as the Bay.
-		var backlog := crew.planet_id == "verdance" and team.x > 0 and team.y > 0 \
+		var backlog := crew.smart() and team.x > 0 and team.y > 0 \
 			and (role == "haul" or multi) and CrewTalk.needs_hauler(crew, h)
 		var job := "haul" if multi and (needs_haul or backlog) else role
 		var pairs := needs_haul if job == "haul" else team.x == 0 and team.y > 0
@@ -599,7 +635,7 @@ static func dispatch_target(crew: SphereCrew, sites: Array, type_id: String) -> 
 		# Use the hiring check first. A driver already here may cover the
 		# last bale or partial load. Keep that yard ahead of an empty one
 		# for a paid delivery, including a Multibot between cleaning jobs.
-		if crew.planet_id == "verdance" and per_hub.size() > 1 and urgency + OPEN_WORK >= priority:
+		if crew.smart() and per_hub.size() > 1 and urgency + OPEN_WORK >= priority:
 			if backlog or crew.can_employ_at(h, job, multi, true):
 				urgency += OPEN_WORK
 			elif urgency + 3 >= priority and team.y > 0 and (job == "haul" or multi) \
@@ -735,7 +771,7 @@ func clear_queue() -> void:
 
 
 func _local_builder() -> bool:
-	return planet_id == "verdance" and (world == null or planet_of(world) == planet_id) and state(planet_id).built
+	return local_orders(planet_id) and (world == null or planet_of(world) == planet_id) and state(planet_id).built
 
 
 ## A paid robot already owns one delivery slot. Keep any older queue intact
@@ -776,7 +812,7 @@ func route_now(crew: SphereCrew, sites: Array, type_id: String) -> int:
 ## Both open Fabricator panels share the two-second survey with the order
 ## controls. The actual worker always gets a fresh decision.
 func projected_site(type_id: String) -> int:
-	if planet_id != "verdance" or not route_fn.is_valid():
+	if not local_orders(planet_id) or not route_fn.is_valid():
 		return -1
 	if not _routes.has(type_id):
 		_routes[type_id] = route_fn.call(type_id)
@@ -872,7 +908,7 @@ func built_count() -> int:
 ## The Bay at Gantry has already been opened to hire its first worker.
 static func pending_intro(w: Node) -> BotFabricator:
 	var fab := of(w)
-	if not fab or fab.planet_id != "verdance" or planet_of(w) != fab.planet_id:
+	if not fab or not local_orders(fab.planet_id) or planet_of(w) != fab.planet_id:
 		return null
 	var st := state(fab.planet_id)
 	return fab if st.get("show_controls", false) and st.built and st.paused else null
@@ -901,7 +937,7 @@ func _process(delta: float) -> void:
 	# Continue enables nodes during warm-up. The outgoing planet also
 	# remains visible after its last save. Neither interval is work time.
 	# A flight between two yards keeps the same planet and its live crew.
-	if planet_id == "verdance" and (Loader.active or (world and world.get("launching") == true)):
+	if local_orders(planet_id) and (Loader.active or (world and world.get("launching") == true)):
 		return
 	tick(delta)
 
@@ -944,7 +980,7 @@ func tick(delta: float) -> void:
 ## Settle before the Bay refreshes or saves. A previous save may still have
 ## a stranded order, so also check the first tick after Continue.
 func refund_full_order() -> bool:
-	if planet_id != "verdance" or _delivering or not count_fn.is_valid() or fleet_size() < cap:
+	if not local_orders(planet_id) or _delivering or not count_fn.is_valid() or fleet_size() < cap:
 		return false
 	var st := state(planet_id)
 	var robot := str(st.get("cur", ""))
@@ -1013,7 +1049,7 @@ func _tick_line(delta: float) -> void:
 		if st.get("cur", "") != nt:
 			return  # Already refunded during the balance notification.
 		cur = nt
-		if planet_id == "verdance":
+		if local_orders(planet_id):
 			EventBus.fabricator_order_paid.emit(nt, st.paid.duplicate())
 			if st.get("cur", "") != nt:
 				return
@@ -1025,7 +1061,7 @@ func _tick_line(delta: float) -> void:
 	if float(st["t"]) < 1.0 - 1.0e-10:
 		return
 	st["t"] = 1.0  # Snap accumulated roundoff at the paid deadline.
-	# On other planets a slot can reopen, so keep the finished order.
+	# On the older campaign line a slot can reopen, so keep the finished order.
 	if fleet_size() >= cap:
 		status = "No room for more robots."  # l10n
 		return
