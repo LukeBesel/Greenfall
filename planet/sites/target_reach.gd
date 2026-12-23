@@ -90,6 +90,16 @@ func _deck_h(d: Vector3) -> float:
 	return h if level >= 3 else 0.0
 
 
+## A ground point (open_spot gives those) raised onto the deck over it, for what is to stand there. The
+## point itself where no deck is, or where something stands on it. Needs `space`.
+func on_deck(p: Vector3) -> Vector3:
+	if space == null:
+		return p
+	var d: Vector3 = p.normalized()
+	var h: float = _deck_h(d)
+	return p if h <= 0.0 or _solid(d, null, h) else terrain.ground(d) + d * h
+
+
 ## why() without the collider probe (footprints, water, slope only): the walk out uses this.
 func why_ground(d: Vector3) -> String:
 	var c: int = field.grid.cell_at(d)

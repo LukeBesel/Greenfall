@@ -1,0 +1,125 @@
+extends GutTest
+## Bug hunt, 23 Dec: where a called hover-sled lands and how it gets there (player/sled_call.gd), on a
+## real globe field with real colliders.
+## - On a raised deck (Tidewell's bases, 0.75 m) it was set down at the globe's ground, in the boards.
+
+const DECK: float = 0.75
+
+
+class Yard:
+	extends Node3D
+	var field: SphereField
+	var patch: Patch
+	var launching: bool = false
+
+
+var _grid: SphereGrid
+var _terrain: SphereTerrain
+var _field: SphereField
+var _dir: Vector3  # an open, dry, level spot
+var _fr: Transform3D
+var _world: Yard
+var _call: SledCall
+var _sled: HoverSled
+
+
+func before_all() -> void:
+	_grid = SphereGrid.for_hex_size(7, 10.0)
+	_terrain = SphereTerrain.new(_grid, 4471)
+	_field = SphereField.new(_grid, _terrain, SphereCells.new(_grid.cell_count()), 4471)
+	var t := TargetReach.for_field(_field)
+	var base: Vector3 = Vector3(0.3, 0.8, 0.2).normalized()
+	for k: int in 200:
+		var d: Vector3 = (base + Vector3(sin(k * 1.7), cos(k * 2.3), sin(k * 0.9)) * 0.01 * k).normalized()
+		if t.escapes(d) and _level(d):
+			_dir = d
+			break
+	_fr = Transform3D(SphereGrid.frame(_dir), _terrain.ground(_dir))
+
+
+func _level(d: Vector3) -> bool:
+	var f: Basis = SphereGrid.frame(d)
+	for k: int in 16:
+		var a: float = TAU * k / 16.0
+		if absf(_terrain.height((d * _terrain.R + (f.x * cos(a) + f.z * sin(a)) * 12.0).normalized()) - _terrain.height(d)) > 0.5:
+			return false
+	return true
+
+
+func before_each() -> void:
+	_world = Yard.new()
+	_world.field = _field
+	add_child_autofree(_world)
+	_world.patch = Patch.new()
+	_world.patch.enable_sphere(SphereSurface.new(_terrain.R), null)
+	_world.add_child(_world.patch)
+	_world.patch.set_physics_process(false)
+	_world.patch.global_transform = _fr
+	_sled = HoverSled.new()
+	_sled.lumi = _world.patch
+	_world.add_child(_sled)
+	_sled.set_process(false)
+	_sled.global_position = _fr * Vector3(200, 0, 0)
+	var sites: OrbitSites = autofree(OrbitSites.new())
+	sites.so = autofree(SliceOrbit.new())
+	sites.so.w = _world
+	sites.sled = _sled
+	_call = autofree(SledCall.new())
+	_call.sites = sites
+
+
+func _block(at: Vector3, size: Vector3) -> void:
+	var b := StaticBody3D.new()
+	b.collision_layer = PhysLayers.WORLD
+	var cs := CollisionShape3D.new()
+	cs.shape = BoxShape3D.new()
+	(cs.shape as BoxShape3D).size = size
+	b.add_child(cs)
+	_world.add_child(b)
+	b.global_transform = Transform3D(_fr.basis, _fr * at)
+
+
+## Flies the call to its end. How many of its steps had the sled inside something solid.
+func _fly() -> int:
+	var inside: int = 0
+	var q := PhysicsShapeQueryParameters3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.9, 0.5, 1.6)
+	q.shape = box
+	q.collision_mask = PhysLayers.SOLID
+	for i: int in 200:
+		_call._process(1.0 / 60.0)
+		q.transform = _sled.global_transform.translated_local(Vector3(0, 0.5, 0))
+		inside += 1 if not _world.get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty() else 0
+		if not _call.flying:
+			break
+	assert_false(_call.flying, "(set-up) it has landed")
+	return inside
+
+
+func test_open_ground() -> void:
+	assert_ne(_dir, Vector3.ZERO, "the test needs open ground")
+	assert_true(_call._send(_fr.origin, _fr.basis.z))
+	_fly()
+	assert_almost_eq(_sled.global_position.distance_to(_fr.origin), 0.0, 0.05, "on open ground it lands where it was wanted")
+
+
+func test_on_a_raised_deck_it_lands_on_the_boards() -> void:
+	_block(Vector3(0, DECK - 0.6, 0), Vector3(14, 1.2, 14))
+	await wait_physics_frames(2)
+	assert_true(_call._send(_fr.origin, _fr.basis.z))
+	assert_almost_eq((_fr.affine_inverse() * _call.landing().origin).y, DECK, 0.05, "a save made now keeps the deck")
+	_fly()
+	var at: Vector3 = _fr.affine_inverse() * _sled.global_position
+	assert_almost_eq(at.y, DECK, 0.05, "on the boards, not in them")
+	assert_lt(Vector2(at.x, at.z).length(), 0.1, "where it was wanted")
+
+
+func test_a_crate_on_the_deck_is_not_landed_on() -> void:
+	_block(Vector3(0, DECK - 0.6, 0), Vector3(14, 1.2, 14))
+	_block(Vector3(0, DECK + 0.4, 0), Vector3(1.6, 0.8, 1.6))
+	await wait_physics_frames(2)
+	assert_true(_call._send(_fr.origin, _fr.basis.z))
+	var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
+	assert_almost_eq(at.y, DECK, 0.05, "on the boards beside it")
+	assert_between(Vector2(at.x, at.z).length(), 1.0, 5.0)

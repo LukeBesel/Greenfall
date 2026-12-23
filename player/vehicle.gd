@@ -177,7 +177,7 @@ func _unbury() -> void:
 		var t: TargetReach = TargetReach.for_world(lumi.world, true, lumi)
 		if t == null:
 			return
-		var to: Vector3 = t.open_spot(global_position)
+		var to: Vector3 = t.on_deck(t.open_spot(global_position))
 		global_transform = Transform3D(SphereMath.basis_from_up_fwd(to.normalized(), -global_basis.z), to)
 		return
 
