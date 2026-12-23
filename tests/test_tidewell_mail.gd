@@ -24,7 +24,7 @@ func after_each() -> void:
 
 func _steps() -> Array:
 	var route: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/planets/tidewell/route.json"))
-	return (route["objectives"] as Array).filter(func(d: Dictionary) -> bool: return d.get("trail", "") == "mail" and d.get("part") == "leg")
+	return (route["objectives"] as Array).filter(func(d: Dictionary) -> bool: return d.get("trail", "") == "mail" and d.get("part") in ["boat", "leg"])
 
 
 ## A small globe that is all sea but for a wall of land with one gap.
