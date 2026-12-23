@@ -28,7 +28,19 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 
 **Not fixed here, with the planet threads:** robots left on Ochre and Tidewell soon run out of work. All of them stand at the home base, because the other bases ask for a bench only. By the game's own estimate Ochre gained 1.0 point in 86 minutes away; Verdance, with a crew at each of six bases, gained 21.1 in 82. For the same reason Rime stood still at 13.4%: home ground clean, 67 robots idle. The card named the next base, but the bot did not go; it now hires four robots at another base then.
 
-**Ochre again with its new base crews (`8f02ad6e`):** 37 robots at five bases when Lumi leaves at 15%. The game's estimate is 18.4, 29.6, 37.4 and 39.9 points after 1, 2, 3 and 4 hours away (it was 1.0 and then nothing). A real trip of 290 s paid what was estimated: 1.67 points. Tidewell is to be measured again when its new steps are in.
+**Ochre again with its new base crews (`8f02ad6e`):** 37 robots at five bases when Lumi leaves at 15%. The game's estimate is 18.4, 29.6, 37.4 and 39.9 points after 1, 2, 3 and 4 hours away (it was 1.0 and then nothing). A real trip of 290 s paid what was estimated: 1.67 points. This was before the slowdown after 15%.
+
+**Tidewell again with its new base crews (`06a5573b`):** 15% after 66.8 game minutes, 45 robots at seven bases (83.8 minutes and 58 robots with the old steps). By the game's estimate it then gains 23.6, 37.1, 42.8 and 43.1 points after 1 to 4 hours away; it was 0.7 and then nothing.
+
+**Three hours away, with the slowdown after 15% (`418a4040`, STAGED: the hours were set, the landing is real).** The first number is the landing, the second what the map had said.
+
+| Left at | Points cleaned | Paid |
+|---|---:|---:|
+| Ochre, 17.1% | 21.953 / 21.953 | 10.0 million Glass |
+| Tidewell, 15.0% | 30.536 / 30.547 | 372 million Salt |
+| Tidewell, 45.7% | 10.058 / 10.058 | 145 million Salt |
+
+Before PR 272 the landing left out the planet's own pace and gave more than the map said (Ochre left at 40.6%: 16.8 and 11.5). The pay is far more than Tidewell costs; the planets thread is lowering it. An older save whose robots all stand at a finished home base still gains nothing.
 
 **The credits to their own end:** with no key pressed they run 101 s and give the game back by themselves.
 
