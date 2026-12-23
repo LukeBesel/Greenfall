@@ -28,7 +28,7 @@ const GLOW := Color(0.3, 0.88, 1.0)
 var lumi: Patch
 var tier: int = 1
 var mounted: bool = false
-var _got_off: bool = false  # until Lumi has walked out of REACH, or has had the workbench open
+var _got_off: bool = false  # until Lumi has walked out of REACH, or has had a screen open
 var _saved: Dictionary = {}
 var _model: Node3D
 var _mesh: MeshInstance3D
@@ -80,7 +80,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _got_off and lumi and is_inside_tree() and (global_position.distance_to(lumi.global_position) > REACH and (lumi.sphere_motor == null or lumi.sphere_motor.grounded) or _bench_open()):
+	if _got_off and lumi and is_inside_tree() and (global_position.distance_to(lumi.global_position) > REACH and (lumi.sphere_motor == null or lumi.sphere_motor.grounded) or _screen_open()):
 		_got_off = false
 	_own_t -= delta
 	if _own_t <= 0.0:  # [v1yard] no vehicle at the start: the parked sled shows once it is bought
@@ -238,8 +238,9 @@ func _rocket_first() -> bool:
 
 
 ## The workbench right after a ride: whoever rides up to it wants to open it. The screen offered it
-## while he rode, the first E got him off and every E after that put him back on the sled. Once it has
-## been open E is the sled's again, so he can ride on.
+## while he rode, the first E got him off and every E after that put him back on the sled. Once a screen
+## has been open E is the sled's again, so he can ride on. (Any screen: beside the radio, which has E
+## before the bench does, he could neither open the bench nor ride.)
 func _bench_first() -> bool:
 	return _got_off and _at_bench()
 
@@ -248,9 +249,8 @@ func _at_bench() -> bool:
 	return lumi.world != null and lumi.world.has_method("near_bench") and bool(lumi.world.call("near_bench"))
 
 
-func _bench_open() -> bool:
-	var screen: Variant = lumi.world.get("upgrades") if lumi.world else null
-	return screen is Node and bool((screen as Node).get("is_open"))
+func _screen_open() -> bool:
+	return lumi.world != null and lumi.world.has_method("any_screen_open") and bool(lumi.world.call("any_screen_open"))
 
 
 ## [O081] A bale Lumi pressed while riding keeps E once he is off: getting off to collect it

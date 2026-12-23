@@ -21,11 +21,16 @@ class Yard:
 	var orbit: SliceOrbit
 	var bench: Vector3 = Vector3.INF
 	var upgrades := Screen.new()
+	var radio := Screen.new()
 	var depot: Depot = null
 	var interactables: Interactables = null
 
 	func _ready() -> void:
 		add_child(upgrades)
+		add_child(radio)
+
+	func any_screen_open() -> bool:
+		return upgrades.is_open or radio.is_open
 
 	func near_bench() -> bool:
 		return bench != Vector3.INF and _lumi().global_position.distance_to(bench) < 3.2
@@ -276,3 +281,15 @@ func test_off_in_the_air_he_comes_down_beside_the_sled_and_the_bench_keeps_e() -
 	assert_between(_lumi.global_position.distance_to(_sled.global_position), 1.0, HoverSled.REACH, "beside the sled, not on top of it")
 	assert_true(_world.near_bench())
 	assert_false(_sled.takes_e(), "the way down is no walk away: the workbench still has E")
+
+
+func test_beside_the_radio_e_is_the_sleds_again_once_that_has_been_open() -> void:
+	_world.bench = _lumi.global_position + Vector3(0, 0, -2)
+	_sled.mount()
+	_run(0.5)
+	_sled.dismount()
+	assert_false(_sled.takes_e(), "(set-up) the workbench has E")
+	_world.radio.is_open = true
+	_sled._process(0.1)
+	_world.radio.is_open = false
+	assert_true(_sled.takes_e(), "a screen has been open: he can ride on")
