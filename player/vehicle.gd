@@ -301,16 +301,25 @@ func dismount() -> void:
 
 
 ## Where the sled is left: on the ground, deck or roof under it, however high it was. On the boost's
-## lift, over a crest or off a ledge it stayed parked in the air, now and then out of E's reach.
+## lift, over a crest or off a ledge it stayed parked in the air, now and then out of E's reach. Trash
+## does not count: it goes as he cleans and would leave the sled in the air (_unbury moves it aside).
 func _under_him() -> Vector3:
 	var p: Vector3 = lumi.global_position
 	var u: Vector3 = lumi.up()
 	if not lumi.is_inside_tree() or lumi.sphere == null:
 		return p - u * RIDE_LIFT
 	var gnd: Vector3 = p - u * lumi.sphere.altitude(p)
-	var hit := lumi.get_world_3d().direct_space_state.intersect_ray(
-		PhysicsRayQueryParameters3D.create(p, gnd, lumi.sphere_motor.ray_mask, [lumi.get_rid()]))
-	return hit["position"] if not hit.is_empty() else gnd
+	var skip: Array[RID] = [lumi.get_rid()]
+	for i: int in 8:
+		var hit := lumi.get_world_3d().direct_space_state.intersect_ray(
+			PhysicsRayQueryParameters3D.create(p, gnd, lumi.sphere_motor.ray_mask, skip))
+		if hit.is_empty():
+			break
+		var on := hit["collider"] as CollisionObject3D
+		if on == null or on.collision_layer & PhysLayers.MOUND == 0:
+			return hit["position"]
+		skip.append(hit["rid"])
+	return gnd
 
 
 ## [O088] Where he steps off: 1.6 m to his right as before, else left, back, forward (then the

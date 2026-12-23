@@ -216,3 +216,19 @@ func test_he_steps_off_within_reach_of_the_rocket() -> void:
 	_run(1.0)
 	assert_false(_sled.takes_e(), "he rode up to the rocket: it has E")
 	assert_eq(_world.interactables.nearest(_lumi.global_position).get("node"), rocket)
+
+
+func test_on_trash_the_sled_is_left_on_the_ground_under_it() -> void:
+	var piece := StaticBody3D.new()
+	piece.collision_layer = PhysLayers.MOUND | PhysLayers.PROP
+	var cs := CollisionShape3D.new()
+	cs.shape = BoxShape3D.new()
+	(cs.shape as BoxShape3D).size = Vector3(1.5, 0.8, 1.5)
+	piece.add_child(cs)
+	_world.add_child(piece)
+	piece.global_position = Vector3.UP * (R + 0.4)
+	await wait_physics_frames(2)
+	_sled.mount()
+	_lumi.global_position = Vector3.UP * (R + 0.8 + HoverSled.RIDE_LIFT)
+	_sled.dismount()
+	assert_almost_eq(_high(), 0.0, 0.1, "trash is scooped away: the sled would hang where it lay")
