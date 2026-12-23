@@ -291,7 +291,12 @@ static func _others_slide(fa: Fauna, a: Fauna.Animal) -> void:
 static func _slide(fa: Fauna, a: Fauna.Animal, dt: float) -> void:
 	a.base += dt
 	var down: float = smoothstep(0.0, DOWN_S, a.base)
-	_lie_forward(a, down)
+	var on := Vector3(a.target.x - a.pos.x, 0.0, a.target.z - a.pos.z)
+	var rise: float = 0.0
+	if on.length() > 0.3:  # the belly lies along the slope
+		on = on.normalized() * 0.3
+		rise = atan((fa._ground_y(a.pos + on) - fa._ground_y(a.pos - on)) / 0.6)
+	_lie_forward(a, down, rise)
 	a.roll = move_toward(a.roll, 0.0, dt)
 	a.gait = lerpf(a.gait, 0.10, minf(dt * 5.0, 1.0))
 	a.phase += dt * 9.0  # paddling with feet and flippers
@@ -305,9 +310,10 @@ static func _slide(fa: Fauna, a: Fauna.Animal, dt: float) -> void:
 		a.home = a.pos
 
 
-static func _lie_forward(a: Fauna.Animal, down: float) -> void:
+static func _lie_forward(a: Fauna.Animal, down: float, rise: float = 0.0) -> void:
 	a.pitch = 1.46 * down
 	a.bob = (CHICK_BELLY if is_chick(a) else BELLY) * a.size * sin(a.pitch)
+	a.pitch -= clampf(rise, -0.6, 0.6) * down
 	a.head_pitch = -0.95 * down
 
 
