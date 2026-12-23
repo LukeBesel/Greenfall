@@ -459,7 +459,7 @@ func region_summary(sm: SiteManager) -> Dictionary:
 		var h: int = int(u["hub"])
 		if hubs.has(str(h)) or h < 0:
 			continue
-		var reg: Array = _region_lists(h)
+		var reg: Array = _region_lists(h, true)
 		var land := SphereWork.land_summary(cells, reg[0], counts)
 		hubs[str(h)] = [snappedf(land["land_units"], 0.01), snappedf(SphereWork.units_left(cells, reg[1]), 0.01),
 			land["dirty"], snappedf(land["dirty_units"], 0.01), land["steps"], land["runs"]]
@@ -483,7 +483,9 @@ func _land_rings(h: int) -> int:
 var _regions: Dictionary = {}
 
 
-func _region_lists(h: int) -> Array:
+## dirty_only: the land without its clean cells, for a summary that leaves them out anyway. Asking of
+## each clean cell whether a road leads there was 36 ms of every save on a finished Anvil.
+func _region_lists(h: int, dirty_only: bool = false) -> Array:
 	var rings := _land_rings(h)
 	if not _regions.has(h) or _regions[h][2] != rings:
 		_regions[h] = [SphereWork.region(globe.grid, globe.cells, h, rings),
@@ -491,6 +493,12 @@ func _region_lists(h: int) -> Array:
 	var land: PackedInt32Array = _regions[h][0]
 	if crew.crossing != null and h == crew.hub_cell:
 		land = crew.crossing.region(land)
+	if dirty_only:
+		var dirty := PackedInt32Array()
+		for c: int in land:
+			if globe.cells.is_dirty(c):
+				dirty.append(c)
+		land = dirty
 	# The saved estimate and the actual landing use the same connected land.
 	# haul_land refreshes on a bridge repair. Skimmers still get every lake.
 	return [_order_first(h, crew.filter_land(h, land)), _regions[h][1]]

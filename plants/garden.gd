@@ -47,7 +47,7 @@ var sparse: bool = false
 var _saved_cells: Dictionary = {}  # cell -> [species bytes, stage bytes, water floats] not made yet
 ## One prior snapshot per planted cell, local to this garden. Keep the raw columns for
 ## exact comparisons, including partial growth, even if a writer is still using the last save.
-var _encoded_cells: Dictionary = {}  # cell -> [species, stage, water bytes, progress bytes, strings]
+var _encoded_cells: Dictionary = {}  # cell -> [species, stage, water, progress, strings]
 ## [v13goals] Automatic greening (plants/auto_grow.gd): hex id -> its greening speed (neighbourhood).
 var auto_rate: Dictionary = {}
 ## [v13goals] A rain shower (systems/events.gd) speeds the greening up while it lasts.
@@ -707,6 +707,29 @@ func _update_inst(s: int) -> void:
 ## [orbB] Sparse save: per planted cell, its slots' species / stage / water, and (owner item 110:
 ## a save loads as exactly the world that was saved) how far each plant is into its stage. Saves
 ## from before that have three arrays per cell and load with the stage's progress at 0, as they did.
+## One hex as it is saved: species + 1, stage, water, growth, each as base64. Of a grown hex (every
+## plant has the water that never runs out, none is on its way to a next stage) the last two say
+## nothing: they are 500 of its 650 characters, 9 MB of a finished Anvil's save. It is written as
+## [species, stage, ""]. A game from before this reads that too: its garden fills the water up again.
+static func row(sp: PackedByteArray, st: PackedByteArray, wa: PackedFloat32Array, pr: PackedFloat32Array) -> Array:
+	var empty := sp.count(0)
+	if wa.count(AUTO_WATER) == sp.size() - empty and wa.count(0.0) == empty and pr.count(0.0) == pr.size():
+		return [Marshalls.raw_to_base64(sp), Marshalls.raw_to_base64(st), ""]
+	var out := [Marshalls.raw_to_base64(sp), Marshalls.raw_to_base64(st), Marshalls.raw_to_base64(wa.to_byte_array())]
+	if not pr.is_empty():
+		out.append(Marshalls.raw_to_base64(pr.to_byte_array()))
+	return out
+
+
+## The water of a row() written without it.
+static func _full_water(sp: PackedByteArray) -> PackedFloat32Array:
+	var wa := PackedFloat32Array()
+	wa.resize(sp.size())
+	for i: int in sp.size():
+		wa[i] = AUTO_WATER if sp[i] > 0 else 0.0
+	return wa
+
+
 func persist_sparse() -> Dictionary:
 	var out: Dictionary = {}
 	for h: int in hex_slots:
@@ -722,8 +745,8 @@ func persist_sparse() -> Dictionary:
 			_encoded_cells.erase(h)
 			continue
 		var st := slot_stage.slice(start, stop)
-		var wa := slot_water.slice(start, stop).to_byte_array()
-		var pr := slot_progress.slice(start, stop).to_byte_array()
+		var wa := slot_water.slice(start, stop)
+		var pr := slot_progress.slice(start, stop)
 		var prev: Array = _encoded_cells.get(h, [])
 		if not prev.is_empty() and prev[0] == sp and prev[1] == st and prev[2] == wa and prev[3] == pr:
 			out[str(h)] = prev[4].duplicate()
@@ -732,15 +755,12 @@ func persist_sparse() -> Dictionary:
 		raw.resize(sp.size())
 		for i: int in sp.size():
 			raw[i] = sp[i] + 1
-		var encoded := [Marshalls.raw_to_base64(raw), Marshalls.raw_to_base64(st),
-			Marshalls.raw_to_base64(wa), Marshalls.raw_to_base64(pr)]
+		var encoded := row(raw, st, wa, pr)
 		_encoded_cells[h] = [sp, st, wa, pr, encoded]
 		out[str(h)] = encoded.duplicate()  # only immutable strings are shared
 	for h: int in _saved_cells:  # planted cells this run never came near: keep them
 		var e: Array = _saved_cells[h]
-		out[str(h)] = [Marshalls.raw_to_base64(e[0]), Marshalls.raw_to_base64(e[1]), Marshalls.raw_to_base64((e[2] as PackedFloat32Array).to_byte_array())]
-		if e.size() > 3:
-			(out[str(h)] as Array).append(Marshalls.raw_to_base64((e[3] as PackedFloat32Array).to_byte_array()))
+		out[str(h)] = row(e[0], e[1], e[2], e[3] if e.size() > 3 else PackedFloat32Array())
 	var r: Dictionary = {"cells": out}
 	if _sow_at < _sow_cells.size():
 		# Level dictionaries can load in a different order. Save the
@@ -795,7 +815,8 @@ func _load_sparse(sliced: bool) -> void:
 		var e: Array = cells[k]
 		if e.size() < 3:
 			continue
-		_saved_cells[int(str(k))] = [Marshalls.base64_to_raw(str(e[0])), Marshalls.base64_to_raw(str(e[1])), Marshalls.base64_to_raw(str(e[2])).to_float32_array()]
+		var sp := Marshalls.base64_to_raw(str(e[0]))
+		_saved_cells[int(str(k))] = [sp, Marshalls.base64_to_raw(str(e[1])), _full_water(sp) if str(e[2]) == "" else Marshalls.base64_to_raw(str(e[2])).to_float32_array()]
 		if e.size() > 3:
 			(_saved_cells[int(str(k))] as Array).append(Marshalls.base64_to_raw(str(e[3])).to_float32_array())
 	# A returning player can have thousands of planted cells. Restore

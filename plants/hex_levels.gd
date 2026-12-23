@@ -446,25 +446,48 @@ func persist_save() -> void:
 
 
 func persist() -> Dictionary:
+	return encode.callv(persist_args(false))
+
+
+## What encode() needs. `own`: copies that later samples on this thread cannot reach.
+func persist_args(own: bool) -> Array:
+	var all: Array = [world.field.hex_count(), levels, _ring, _ring_i, _ring_n, _rest, _samples, _window]
+	return all.map(func(v: Variant) -> Variant: return (v as Dictionary).duplicate(true) if v is Dictionary else v) if own else all
+
+
+## The saved form, from plain data only (the save thread runs it too, plants/hex_save_job.gd).
+## A Thriving hex watered all through its window is written as ["", cursor, samples]: 560 characters
+## a hex, 10 MB of a finished Anvil's save. A game from before this leaves such a history out, and
+## the hex, at the top level already, simply fills a new one.
+static func encode(count: int, p_levels: Dictionary, ring: Dictionary, ring_i: Dictionary, ring_n: Dictionary, rest: Dictionary, samples_now: int, window: int) -> Dictionary:
 	var raw := PackedByteArray()
-	raw.resize(world.field.hex_count())
+	raw.resize(count)
 	raw.fill(0)
-	for id: int in levels:
-		raw[id] = int(levels[id])
+	for id: int in p_levels:
+		raw[id] = int(p_levels[id])
 	var rings: Dictionary = {}
 	# Mature cells often have identical histories. Encode each distinct buffer
 	# once for this save, keeping every cell's cursor and sample count independent.
 	var encoded: Dictionary = {}
-	for id: int in _ring:
-		var samples: PackedByteArray = _ring[id]
+	for id: int in ring:
+		var cursor := int(ring_i[id])
+		if rest.has(id):
+			cursor = (cursor + samples_now - int(rest[id])) % window
+		var samples: PackedByteArray = ring[id]
+		if raw[id] >= MAX_LEVEL and (rest.has(id) or (int(ring_n[id]) >= window and samples.count(100) == window)):
+			rings[str(id)] = ["", cursor, int(ring_n[id])]
+			continue
 		if not encoded.has(samples):
 			encoded[samples] = Marshalls.raw_to_base64(samples)
-		rings[str(id)] = [encoded[samples], _cursor(id), int(_ring_n[id])]
-	return {"levels": Marshalls.raw_to_base64(raw), "rings": rings, "window": _window}
+		rings[str(id)] = [encoded[samples], cursor, int(ring_n[id])]
+	return {"levels": Marshalls.raw_to_base64(raw), "rings": rings, "window": window}
 
 
 func _load() -> void:
 	var d: Dictionary = GameState.world.get("hex_levels", {}) if not sparse else GameState.orbit.get("hex_levels", {})  # [orbB]
+	if d.has(GardenSaveJob.MARK):  # an autosave still writing: take its levels back first
+		SaveManager.finish_write()
+		d = GameState.orbit.get("hex_levels", {})
 	var raw: PackedByteArray = Marshalls.base64_to_raw(str(d.get("levels", ""))) if d.has("levels") else PackedByteArray()
 	if sparse and raw.size() == world.field.hex_count():  # [orbB] cleaned cells come back tracked
 		for id: int in raw.size():
@@ -495,7 +518,12 @@ func _load() -> void:
 	for k: Variant in rings:
 		var id: int = int(str(k))
 		var e: Array = rings[k]
-		var b: PackedByteArray = Marshalls.base64_to_raw(str(e[0]))
+		var b := PackedByteArray()
+		if str(e[0]) == "":  # watered all through (encode)
+			b.resize(_window)
+			b.fill(100)
+		else:
+			b = Marshalls.base64_to_raw(str(e[0]))
 		if b.size() != _window or not levels.has(id):
 			continue
 		_ring[id] = b

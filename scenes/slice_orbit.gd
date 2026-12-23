@@ -1529,6 +1529,16 @@ func persist_save() -> void:
 	var pd: Dictionary = patch.to_dict()
 	pd.erase("pos")
 	pd.erase("yaw")
+	var levels_job: HexSaveJob = null
+	var levels: Dictionary = {}
+	if SaveManager.gathering_for_worker:  # built on the save thread, like the garden above
+		levels_job = HexSaveJob.take_levels(w.get("hex_levels") as HexLevels)
+		SaveManager.defer_to_worker(levels_job)
+	else:
+		levels = (w.get("hex_levels") as HexLevels).persist()
+		levels.make_read_only()
+	var robots: Dictionary = crews.save_crew()  # [orbC]
+	robots.make_read_only()  # made for this save and never changed: GameState.to_dict shares it
 	var keep: Dictionary = kept_keys(GameState.orbit)  # [v5play] the rocket's keys live in the old dict (OrbitSites sets them on a hop)
 	GameState.orbit = {
 		"schema": SCHEMA,
@@ -1548,15 +1558,17 @@ func persist_save() -> void:
 		"hub_worlds": {"0": GameState.world},
 		"migrated": str(GameState.orbit.get("migrated", "")),
 		"hexes_paid": GameState.orbit.get("hexes_paid", {}),
-		"hex_levels": (w.get("hex_levels") as HexLevels).persist(),
+		"hex_levels": levels,
 		"day_t": day.elapsed(),
 		"lumi": {"at": g.to_dirh(_lumi_save_pos(patch)), "fwd": _v_arr(patch.forward()), "cargo": pd},
 		"cubes": cubes,
-		"robots": crews.save_crew(),  # [orbC]
+		"robots": robots,
 		"crew_regions": crews.region_summary(globe.site_manager),  # [away] read from another planet (RemoteProgress.snapshot_from_save)
 		"site_state": sites.save_state() if sites else {},  # [orbD] built hubs, levels, growth (main: renamed from "sites", which orbB uses for site geometry)
 	}
 	GameState.orbit.merge(keep)
+	if levels_job != null:
+		levels_job.stand_in(GameState.orbit)
 
 
 ## [v14travel] Where a save puts Lumi. In a rocket flight he rides the ship (hidden, 45 m up, and
