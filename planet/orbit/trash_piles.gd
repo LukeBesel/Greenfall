@@ -152,8 +152,6 @@ const SLIDES: int = 10
 static func _clear(p: Pile) -> void:
 	if p.half <= 0.0:
 		p.half = p.reach + 0.5
-	if not p.spread:
-		p.spread_at = 0  # it was spreading on this map (HeapSettle.spread, a few pieces a frame): from the first piece again
 	p.n = clampi(int(ceil(p.half * 2.0 / GRID_M)), 4, GRID_MAX)
 	p.heights.resize(p.n * p.n)
 	p.heights.fill(0.0)

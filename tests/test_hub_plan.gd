@@ -1990,7 +1990,8 @@ func test_offworld_flight_matches_card_and_return(planet: String = use_parameter
 	assert_ne(town, "")
 	assert_eq(card.flight_destination(trip), town)
 	assert_eq(card.progress(false, trip), [-1.0, town])
-	var side: int = HubPlan.entries(planet).filter(func(e: Dictionary) -> bool: return not HubPlan.is_main(planet, int(e.site)))[0].site
+	var sides: Array = HubPlan.entries(planet).filter(func(e: Dictionary) -> bool: return not HubPlan.is_main(planet, int(e.site)))
+	var side: int = 8 if sides.is_empty() else int(sides[0].site)  # Ochre has every base in its story
 	var rows := [{"site": 0, "name": "Home", "home": true}, {"site": side, "name": "Other"}, {"site": site, "name": town}]
 	OrbitSites._return_offers(rows, town, planet)
 	assert_eq(rows[1].name, town)

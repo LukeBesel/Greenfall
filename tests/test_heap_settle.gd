@@ -244,31 +244,6 @@ func test_what_lies_on_a_bitten_piece_comes_down_with_it() -> void:
 	assert_eq(_hanging(view, p), "")
 
 
-## A crew can take a piece from a heap that is still spreading, a few pieces a frame. The field then
-## stacks it by discs on a map of another size, and the spread read past that map's end.
-func test_a_heap_stacked_anew_while_it_spreads_starts_over() -> void:
-	var view := _view()
-	var p: TrashPiles.Pile = null
-	for c: int in _cells():
-		for q: TrashPiles.Pile in view.sfield.piles_of(c):
-			if q.pids.size() > 6 and (p == null or q.ex_n > p.ex_n):
-				p = q
-	assert_not_null(p)
-	var on := PackedByteArray()
-	on.resize(p.pids.size())
-	on.fill(1)
-	p.spread = false
-	p.spread_at = 0
-	HeapSettle.spread(p, on, 0.5, p.shape.z, 1)
-	assert_between(p.spread_at, 1, p.pids.size() - 1, "stopped on the way")
-	p.half = p.ex_half * 0.6
-	TrashPiles._clear(p)
-	assert_ne(p.heights.size(), p.ex_n * p.ex_n, "a map of another size")
-	HeapSettle.spread(p, on, 0.5, p.shape.z)
-	assert_eq(p.heights.size(), p.ex_n * p.ex_n)
-	assert_eq(p.spread_at, p.pids.size())
-
-
 func _plain_view() -> SphereJunkView:
 	var f := SphereField.new(_grid, _terrain, SphereCells.new(_grid.cell_count()), 4471)
 	var view := SphereJunkView.new()

@@ -17679,7 +17679,7 @@ msgstr "管道树"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].desc
 msgid "Rows of old standpipes that branch like trees."
-msgstr "一排排旧水管，像树一样分出枝杈。"
+msgstr "一排排旧水管，像树一样分出枝条。"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].hint
 msgid "Start at the Manifold Tree and work out along the rows."
