@@ -922,7 +922,7 @@ static func _melt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	# Ice heap the hopper eats from.
 	for k: int in 6:
 		var q: Vector3 = hp + Vector3(s._rng.randf_range(-3.5, -1.5), -0.3, s._rng.randf_range(-2.0, 2.0))
-		s._ice_add("always", s._lumpy(k % 5, 0.4, 1.8), TidewellEnv._lxf(q, Vector3(0, s._rng.randf() * 360.0, 0), Vector3(1.2, 0.9, 1.0)), s._ice_mat("clear" if k % 2 else "ice"))
+		s.lay_ice(s._lumpy(k % 5, 0.4, 1.8), TidewellEnv._lxf(q, Vector3(0, s._rng.randf() * 360.0, 0), Vector3(1.2, 0.9, 1.0)), s._ice_mat("clear" if k % 2 else "ice"), true)
 	# Boiler house with a guyed stack, pipe gallery on trestles to the tanks.
 	_shed(s, a, g, f, 17.0, -6.0, -1.2, Vector3(6.5, 3.6, 4.5), P(s, "#6d7d86", "#7a5038"), P(s, "orange", "cream"))
 	var st: Vector3 = G(s, 20.5, -9.5)
@@ -1409,7 +1409,7 @@ static func _relay(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 		var ang: float = TAU * k / 9.0 + s._rng.randf_range(-0.2, 0.2)
 		var q: Vector3 = dk + Vector3(cos(ang), 0, sin(ang)) * s._rng.randf_range(5.8, 7.0)
 		var sc: float = s._rng.randf_range(1.0, 2.0)
-		s._ice_add("always", s._lumpy(k % 5, 0.4, 1.8), TidewellEnv._lxf(q + Vector3(0, -0.3, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 1.3, sc * 0.8, sc)), s._ice_mat("frost" if k % 2 else "ice"))
+		s.lay_ice(s._lumpy(k % 5, 0.4, 1.8), TidewellEnv._lxf(q + Vector3(0, -0.3, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 1.3, sc * 0.8, sc)), s._ice_mat("frost" if k % 2 else "ice"), true)
 	var dt := Transform3D(Basis(Vector3.UP, Y(s, 2.4)), dk + Vector3(0, 1.8, 0))
 	KitProps.dish(a, dt, 4.2, "repaired", true)
 	var deck := Basis(Vector3.UP, Y(s, 0.3))

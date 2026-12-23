@@ -180,3 +180,134 @@ func test_nothing_of_the_camp_stands_where_the_pod_lands() -> void:
 		var near := Vector2(clampf(pod.x, box.position.x, box.end.x), clampf(pod.z, box.position.z, box.end.z))
 		assert_gt(near.distance_to(Vector2(pod.x, pod.z)), 3.5, "%s at %s leaves the pod room" % [c.get_parent().name, box.get_center()])
 	assert_gt(seen, 10, "the camp's walls were looked at")
+
+
+# --- The ice lying round a base ---------------------------------------------------------------------
+
+func _rime_site(p: SitePrefab) -> RimeHubSite:
+	for c: Node in p.content.get_children():
+		if c is RimeHubSite:
+			return c
+	return null
+
+
+## The open ground (0.5 m squares) out of Lumi's reach from the pad with these walls standing: he can't
+## stand within 1.5 m of it (SiteReach.REACH_M is 2). A chink between three floes is not.
+func _shut_in(walls: Array) -> PackedVector2Array:
+	const S := 0.5
+	const LUMI := 0.55
+	const OUT := 44.0
+	var blocked: Dictionary = {}
+	for w: Array in walls:
+		var line: PackedVector2Array = w[0]
+		var mid: Vector2 = w[1]
+		var r: float = float(w[2]) + LUMI
+		for x: int in range(floori((mid.x - r) / S), ceili((mid.x + r) / S) + 1):
+			for y: int in range(floori((mid.y - r) / S), ceili((mid.y + r) / S) + 1):
+				var c := Vector2i(x, y)
+				if not blocked.has(c) and RimeHubSite._gap(line, PackedVector2Array([Vector2(c) * S])) < LUMI:
+					blocked[c] = true
+	var at := Vector2i(0, roundi(12.5 / S))
+	var seen := {at: true}
+	var todo: Array[Vector2i] = [at]
+	while not todo.is_empty():
+		var c: Vector2i = todo.pop_back()
+		for s: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			if not blocked.has(c + s) and not seen.has(c + s) and Vector2(c + s).length() * S < OUT:
+				seen[c + s] = true
+				todo.append(c + s)
+	var shut := PackedVector2Array()
+	var n: int = ceili(OUT / S)
+	for x: int in range(-n, n + 1):
+		for y: int in range(-n, n + 1):
+			var c := Vector2i(x, y)
+			if Vector2(c).length() * S >= OUT - 1.0 or blocked.has(c) or seen.has(c):
+				continue
+			var near: bool = false
+			for dx: int in range(-3, 4):
+				for dy: int in range(-3, 4):
+					near = near or (Vector2(dx, dy).length() <= 3.0 and seen.has(c + Vector2i(dx, dy)))
+			if not near:
+				shut.append(Vector2(c) * S)
+	return shut
+
+
+## Lumi and the robots walked through ice as big as a cabin. What Lumi can't hover over is solid now,
+## and none of it stands in a ploughed lane, at a machine, on the pad, against a building or at the
+## landmark's foot.
+func test_big_ice_is_solid_and_stands_in_nobodys_way() -> void:
+	PlanetCfg.use_planet("rime")
+	var surface := SphereSurface.new(2000.0)
+	for e: Dictionary in HubPlan.entries("rime"):
+		var p := await _hub_site(int(e["site"]), surface)
+		var s := _rime_site(p)
+		var ice := s.find_child("SolidIce", true, false) as StaticBody3D
+		assert_not_null(ice, "%s: solid ice" % e["id"])
+		if ice == null:
+			p.free()
+			continue
+		assert_eq(ice.collision_layer, PhysLayers.PROP)
+		var walls: Array = s._wall_outlines()
+		var held: Node = ice.get_parent()
+		held.remove_child(ice)
+		var built: Array = s._wall_outlines()
+		held.add_child(ice)
+		var corners: int = 0
+		for cs: CollisionShape3D in ice.get_children():
+			var line := PackedVector2Array()
+			for q: Vector3 in cs.transform * (cs.shape as ConvexPolygonShape3D).points:
+				line.append(Vector2(q.x, q.z))
+				corners += 1
+			line = Geometry2D.convex_hull(line)
+			for q: Vector2 in line:
+				assert_gte(RimeHubSite._off_lane(q.x, q.y), RimeHubSite.LANE_M - 0.01, "%s: the lanes stay open" % e["id"])
+			for d: Vector3 in s._keep:
+				assert_gt(RimeHubSite._gap(line, PackedVector2Array([Vector2(d.x, d.y)])), d.z + 1.0, "%s: room at the machines" % e["id"])
+			for w: Array in built:
+				if not bool(cs.get_meta("banked")) and (w[1] as Vector2).distance_to(line[0]) < float(w[2]) + 8.0:
+					assert_gt(RimeHubSite._gap(line, w[0]), 1.4, "%s: room between ice and walls" % e["id"])
+			if s._landmark.has("pos"):
+				var foot: Vector3 = s._landmark["pos"]
+				assert_gt(RimeHubSite._gap(line, PackedVector2Array([Vector2(foot.x, foot.z)])), 2.5, "%s: the landmark's foot" % e["id"])
+		var before: PackedVector2Array = _shut_in(built)
+		var traps := PackedVector2Array()
+		for q: Vector2 in _shut_in(walls):
+			if not q in before:
+				traps.append(q)
+		gut.p("%s: %d solid floes (%d corners), %.1f m2 shut in by them, %d robot circles of it" % [
+			e["id"], ice.get_child_count(), corners, traps.size() * 0.25, SphereObstacles.for_bodies(p, surface, [ice] as Array[Node]).size()])
+		assert_eq(traps.size(), 0, "%s: the ice shuts no ground in: %s" % [e["id"], traps])
+		p.free()
+
+
+## No trash is laid in the solid ice: its ground joins the planet's keep-out, and only that ground.
+func test_no_trash_is_laid_in_solid_ice() -> void:
+	PlanetCfg.use_planet("rime")
+	var surface := SphereSurface.new(2000.0)
+	var globe := Globe.new()
+	add_child_autofree(globe)
+	var up := Vector3(0.4, 0.8, -0.3).normalized()
+	var at := Transform3D(SphereGrid.frame(up), surface.ground(up))
+	globe.clear.xf_inv = at.affine_inverse()
+	globe.clear.radius = 2000.0
+	var p := SitePrefab.new()
+	p.planet_id = "rime"
+	p.site_id = SiteBuilders.hub_prefab("rime", 4)
+	SiteBuilders.configure(p, {"hub_index": 4, "seed": 4471})
+	globe.add_child(p)
+	p.global_transform = at
+	await p.build()
+	var ice := _rime_site(p).find_child("SolidIce", true, false) as StaticBody3D
+	for cs: CollisionShape3D in ice.get_children():
+		for q: Vector3 in (cs.shape as ConvexPolygonShape3D).points:
+			assert_true(globe.clear.blocks((cs.global_transform * q).normalized()), "inside a floe")
+	assert_false(globe.clear.blocks((at * Vector3(0, 0, 12.0)).normalized()), "the yard's edge keeps its trash")
+
+
+class Globe:
+	extends Node3D
+	var field: Variant = RefCounted.new()
+	var clear := YardKeepOut.new()
+
+	func outskirts_keep_out() -> YardKeepOut:
+		return clear
