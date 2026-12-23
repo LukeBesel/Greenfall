@@ -17,6 +17,8 @@ const PILE_M: float = 1.9          # ahead of the worker: what both work at
 const STRIP_M: float = 1.75        # half as wide as what the worker needs free ahead of it
 const STRIP_LONG_M: float = 6.5
 const LOST_M: float = 5.5          # the worker went on: that was all the help it needed
+const CALM_MPS: float = 0.5        # a worker in the middle of a pile, not one that sweeps along
+const FOLLOW_S: float = 0.8        # how often the one that comes looks where the worker is by now
 const HELP_S: Vector2 = Vector2(5.0, 7.5)
 const HEAVE_S: float = 2.5
 const TURN_RATE: float = 1.8
@@ -26,6 +28,7 @@ var _part_t: float = 0.0
 var _home := Vector3.ZERO
 var _front := Vector3.ZERO         # which way it looked there
 var _pile := Vector3.ZERO
+var _aimed: float = 0.0
 var _help_s: float = 6.0
 var _nods: int = 0
 var _off: bool = false             # on its way home
@@ -39,7 +42,7 @@ func cast(near: Array[Dictionary], lumi: Vector3) -> Array[Dictionary]:
 	var best_d: float = INF
 	for w: Dictionary in near:
 		var wb: SphereBot = w["bot"]
-		if str(w["mode"]) != "work" or wb.moving_speed > 0.7 or SphereCrew.task(w) not in ["clean", "plant"]:
+		if str(w["mode"]) != "work" or wb.moving_speed > CALM_MPS or SphereCrew.task(w) not in ["clean", "plant"]:
 			continue
 		# The nearest free one that need not cross in front of it; only for that one the ground is checked.
 		var here: Vector3 = wb.global_position
@@ -100,19 +103,21 @@ func step(delta: float) -> bool:
 			rv.attend = _face(1)
 		if str(who[1]["mode"]) != "work" or b.global_position.distance_to(wb.global_position) > (LOST_M if _part > COME else FAR_M + 3.0) \
 				or (_part > NOTICE and _in_its_way()):
-			# Early thanks if it came to help at all, else it just turns back.
-			_next(THANKS if _part >= TURN else BACK)
+			# Thanks if it has helped at all, else it just turns back.
+			_next(THANKS if _part == HELP and _part_t > 1.5 else BACK)
 	match _part:
 		NOTICE:
 			if turn_to(0, body(1).global_position, TURN_RATE, delta) < 0.4 or _part_t > 1.6:
 				b.look_turn = 0.0
-				go_near(0, _spot(body(1), signf(seen_from(body(1), b.global_position, body(1).heading).y)))
+				_go_beside()
 				_next(COME)
 		COME:
 			if not b.has_goal():
 				_next(TURN)
 			elif _part_t > 9.0:
 				_next(BACK)
+			elif _part_t - _aimed > FOLLOW_S:
+				_go_beside()
 		TURN:
 			rv.attend = _pile
 			if turn_to(0, _pile, TURN_RATE, delta) < 0.12 or _part_t > 2.0:
@@ -148,6 +153,14 @@ func end() -> void:
 	let_go(0)
 	if has_body(0):
 		look(0).heave = 0.0
+
+
+## To the worker's flank on the side it comes from.
+func _go_beside() -> void:
+	_aimed = _part_t if _part == COME else 0.0
+	var p: Vector3 = _spot(body(1), signf(seen_from(body(1), body(0).global_position, body(1).heading).y))
+	if open_ground(who[0], p):
+		go_near(0, p)
 
 
 func _next(part: int) -> void:

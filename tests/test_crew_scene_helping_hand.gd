@@ -146,6 +146,25 @@ func test_it_does_not_cross_in_front_of_the_worker() -> void:
 	assert_null(_cast(Helping))
 
 
+func test_it_does_not_stand_in_a_heap() -> void:
+	_robot("scoopie", 6.0, -1.0)
+	_robot("scoopie", 0.0, 0.0, "work")
+	var field := SphereField.new(_grid, SphereTerrain.new(_grid, 4471), _crew.cells)
+	_crew.field = field
+	var s: CrewScene = Helping.new()
+	s.stage = _stage
+	var spot := _p(2.7, 0.4)
+	var cell := _grid.cell_at(_dir(2.7, 0.4))
+	var ctr := _grid.centers[cell]
+	var off := (spot.normalized() - ctr) * _grid.radius_m
+	var f := SphereGrid.frame(ctr)
+	field.hex_piles[cell] = [Vector4(off.dot(f.x), off.dot(f.z), 1.5, 1.2)]
+	assert_true(s.in_heap(_dir(2.7, 0.4), cell, 1.0))
+	assert_null(_cast(Helping))
+	field.hex_piles[cell] = []
+	assert_not_null(_cast(Helping))
+
+
 func test_it_helps_beside_the_worker_goes_home_and_the_worker_never_feels_it() -> void:
 	var w := _robot("scoopie", 0.0, 0.0, "work")
 	var alone: Array[Vector3] = []
