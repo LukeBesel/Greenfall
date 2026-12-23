@@ -9466,7 +9466,7 @@ msgstr "ここの目標はすべて達成した。"
 #: ui/goals_page.gd:437
 msgid "%d more step in this chapter"
 msgid_plural "%d more steps in this chapter"
-msgstr[0] ""
+msgstr[0] "この章はあと%dステップ"
 
 #: ui/goals_page.gd:439
 msgid "This chapter"
