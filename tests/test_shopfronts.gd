@@ -76,6 +76,10 @@ func test_kit_bays_face_outward_without_mirroring_their_normals() -> void:
 
 
 func test_kit_glazing_is_translucent_without_changing_the_cached_lod() -> void:
+	# On Low the batches are joined into one mesh more (LowMerge): this test counts the batches alone,
+	# whatever graphics setting the computer it runs on has picked.
+	var was: int = Settings.quality
+	Settings.quality = Settings.Quality.HIGH
 	var cv := CityView.new()
 	autofree(cv)
 	for kit: String in [CityView.APT, CityView.FAC]:
@@ -83,6 +87,7 @@ func test_kit_glazing_is_translucent_without_changing_the_cached_lod() -> void:
 		for part: String in ["wall_window_centered_large_01", "window_centered_large_01"]:
 			cv._place(Vector2i.ZERO, kit, part, Transform3D.IDENTITY)
 	await cv._flush_batches()
+	Settings.quality = was as Settings.Quality
 	assert_eq(cv.get_child_count(), 4)
 	var panes: int = 0
 	var plaster: int = 0
