@@ -139,6 +139,7 @@ func _process(delta: float) -> void:
 	if mail != null and mail.left_out:
 		_skip()
 		return
+	_fill_in()
 	if mail == null or not mail.ready_:
 		return
 	if not ready_:
@@ -217,6 +218,17 @@ func _skip() -> void:
 	GameState.stats[LOG_STEP] = 1
 	MailRun.pass_by(get_parent())
 	set_process(false)
+
+
+## A save from before the breath, the shoals and the horn: what came before the part it had reached
+## counts as done, or the card would ask for it for good once the whale is gone.
+func _fill_in() -> void:
+	var gone: bool = _stat(DEEP_STEP) > 0 or _stat(LOG_STEP) > 0
+	if gone or _stat(BELLS_STEP) > 0:
+		GameState.stats[BREATH_STEP] = waves_to((cfg["waves"] as Array).size())
+		GameState.stats[FEED_STEP] = (cfg["feed_m"] as Array).size()
+	if gone:
+		GameState.stats[HORN_STEP] = (cfg["horn_m"] as Array).size()
 
 
 func _keep() -> void:
