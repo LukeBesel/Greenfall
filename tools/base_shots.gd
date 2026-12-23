@@ -7,7 +7,8 @@ extends RefCounted
 ##   --base-shots-stages=0,5   which stages (default all)
 ##   --base-shots-start=S      wall seconds before the first frame (default 105)
 ##   --base-shots-views=wide,bench  only these views
-##   --base-shots-also=nursery     more yard builds at stage 2 (the view "nursery" looks at the plot)
+##   --base-shots-also=nursery     more yard builds at stage 2 (the view "nursery" looks at the plot);
+##                                 also scrubbers (all six), scope, fabricator, stations, each with its view
 ## Frames: PREFIX_s<stage>_<view>_<time>.png. tools/base_shots.sh runs it inside the render lock.
 
 const TIMES: Dictionary = {"day": 0.5, "morning": 0.33, "dusk": 0.735, "night": 0.0}
@@ -26,6 +27,11 @@ const VIEWS: Dictionary = {
 	"tower": [Vector3(4.0, 0, -3.0), Vector3(9.4, 0, -7.5), 6.5, 0.02],
 	"ship": [Vector3(4.4, 0, -2.4), Vector3(0.0, 0, -6.5), 5.0, -0.16],
 	"nursery": [Vector3(-8.6, 0, -5.6), Vector3(-12.6, 0, -6.8), 5.0, -0.34],  # with --base-shots-also=nursery
+	# with --base-shots-also=scrubbers,scope,fabricator,stations (dev: stood as built, not bought)
+	"scrubbers": [Vector3(4.6, 0, -2.2), Vector3(8.8, 0, -3.3), 4.2, -0.2],
+	"scope": [Vector3(3.4, 0, -3.4), Vector3(4.8, 0, -9.0), 5.5, -0.2],
+	"fabricator": [Vector3(-3.6, 0, -4.4), Vector3(-6.0, 0, -9.6), 4.6, -0.2],
+	"stations": [Vector3(10.6, 0, 1.5), Vector3(16.5, 0, 1.5), 7.0, -0.26],
 	"shipwide": [Vector3(-5.0, 0, 3.0), Vector3(0.0, 0, -6.5), 9.5, -0.26],
 }
 const STAGE_VIEWS: Array = [
@@ -127,8 +133,18 @@ static func _stage(w: Node, os_: OrbitSites, st: int) -> void:
 				camp.call("_apply_bench", true, false)
 		2:
 			for id: String in ["shack", "generator", "lamps"] + Array(DevHooks.get_s("base-shots-also", "").split(",", false)):
-				YardBuilds.mark_built(id)
-				YardBuilds.events.built.emit(id)
+				match id:
+					"scrubbers":
+						GameState.world["hub_scrubbers"] = 6
+					"scope":
+						GameState.world["telescope"] = {"built": true}
+					"fabricator":
+						BotFabricator.state(BotFabricator.planet_of(w))["built"] = true
+					"stations":
+						GameState.world["stations"] = {"conveyor": true, "recycler": true, "baler": {"pos": [0.0, 0.0]}}
+					_:
+						YardBuilds.mark_built(id)
+						YardBuilds.events.built.emit(id)
 		3:
 			for id: String in ["bot_bay", "locker"]:
 				YardBuilds.mark_built(id)
