@@ -2774,6 +2774,8 @@ func step_target(def: Dictionary) -> Dictionary:
 	match typ:
 		"upgrade":
 			out = {"to": "bench", "row": ["patch", key]}
+		"tower":  # another planet's own first mast: the workbench, as on Verdance ("bench" with a short purse goes out to earn)
+			out = {"to": "bench", "row": ["patch", "signal_tower" if SignalTower.tier() == 0 else "hb_signal_tower"]}
 		"robot":
 			# The step that asks for the planet's own robot (Tidewell's Dredger, Rime's Frost Plow).
 			var own: String = key if PlanetRobots.planet_of(key) == PlanetSteps.planet() else ""
@@ -2788,6 +2790,10 @@ func step_target(def: Dictionary) -> Dictionary:
 			out = {"to": "hex" if offer.get("saving", false) else "bench", "row": offer.get("row", ["bots", ""])}
 		"research":
 			out = {"to": "bench", "row": ["research", key]}
+		"bench":  # a later planet's own bench tier, and a machine its card names (Rime's telescope)
+			out = {"to": "bench", "row": ["patch", "bench_tier"]}
+		"build":
+			out = {"to": "bench", "row": ["patch", key]}
 		"hub_level", "bases_l5", "frontier_base":
 			out = {"to": "bench", "row": ["patch", "hub_level"]}
 			if str(def.get("hub", "")) == "second":
@@ -2829,6 +2835,10 @@ func step_target(def: Dictionary) -> Dictionary:
 					out = {"to": "place", "pos": stn.recycler.to_global(Recycler.PAD_LOCAL), "row": []}
 				else:
 					out = {"to": "bench", "row": ["patch", "recycler"]}
+			elif key in ["research_done", "contracts_done"] and bench_short(def) and PlanetSteps.planet() != "verdance":  # the desk or the board first
+				out = {"to": "bench", "row": ["patch", "bench_tier"]}
+			elif key == "contracts_done" and PlanetSteps.planet() != "verdance":  # filled by cleaning, claimed on the board
+				out = {"to": "bench" if _request_ready() else "hex", "row": ["contracts", "claim"]}
 			elif key in DEPOT_STATS:
 				out["to"] = "depot" if key != "cubes_cashed" or (p and not p.carried.is_empty()) else "hex"
 			elif key in BENCH_STATS:
@@ -2849,6 +2859,12 @@ func step_target(def: Dictionary) -> Dictionary:
 		_:
 			out["to"] = "hex"
 	return _resolve(_earn_first(def, out))
+
+
+## A finished request waits on the board.
+static func _request_ready() -> bool:
+	return Contracts.slots().any(func(slot: Variant) -> bool:
+		return slot is Dictionary and str((slot as Dictionary).get("state", "")) == "done")
 
 
 ## [beam] A step paid at the bench (or the Bot Bay) whose price can't be paid yet: the beam goes out
