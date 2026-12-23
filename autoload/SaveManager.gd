@@ -393,7 +393,7 @@ func _hold_quit() -> bool:
 		[tr("Keep playing"), tr("Quit without saving")], true)
 	_quit_box.chosen.connect(func(i: int) -> void:
 		if i == 1:
-			get_tree().quit())
+			FirstPicture.quit_game())
 	return true
 
 
@@ -468,7 +468,7 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		_write_task = WorkerThreadPool.add_task(func() -> void:
 			GardenSaveJob.finish(d, jobs)
 			box[0] = SaveManager.write_dict(path, d)
-			d.clear(), false, "autosave")
+			d.clear(), true, "autosave")  # high: a low one waits behind every shader still compiling
 		Hitch.mark("autosave gather", h)
 		return true
 	var ok: bool = write_dict(path, d)

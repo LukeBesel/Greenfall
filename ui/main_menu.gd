@@ -456,7 +456,7 @@ func _build_ui() -> void:
 		buttons.append(_menu_button(tr("Wishlist on Steam"), SteamService.open_store_page))
 	buttons.append(_menu_button(tr("Settings"), _open_settings))
 	# [v1menu] No Credits button (owner, 2026-11-08); the panel stays for --menu=credits.
-	buttons.append(_menu_button(tr("Quit"), func() -> void: get_tree().quit()))
+	buttons.append(_menu_button(tr("Quit"), func() -> void: FirstPicture.quit_game()))
 	_all_buttons = buttons
 	_chain_focus(buttons)
 	var spacer2 := Control.new()

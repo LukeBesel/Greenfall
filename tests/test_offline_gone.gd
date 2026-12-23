@@ -77,6 +77,7 @@ const CLOCK_READERS: Dictionary = {
 	"res://systems/achievements.gd": "the date an achievement was unlocked (shown in the Codex)",
 	"res://systems/extras/album.gd": "the date on a photo",
 	"res://systems/extras/nursery.gd": "the date a robot retired",
+	"res://systems/pipeline_file.gd": "is the shader file on disk newer than the moment it was asked for",
 	"res://systems/remote_progress.gd": "the screenshot sample's 'last visit' stamp",
 	"res://ui/main_menu.gd": "'last played' on the title screen",
 	"res://ui/photo_mode.gd": "a photo's file name",
