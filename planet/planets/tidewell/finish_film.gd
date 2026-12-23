@@ -33,6 +33,7 @@ const BELL := "amb_buoy"  ## the bell buoy's toll (audio/ambience.gd, Tidewell's
 const SEA_NODE := "SiteSea"
 const SEA_REACH_M: float = 130.0  ## a sea patch counts as Lumi's base within this of its middle
 const SIDE_CLEAR_M: float = 0.2  ## a close camera stands over water or beach: ground no higher than this over the sea
+const SUNSET_M: float = 14.0  # what facing the sunset is worth, in metres of open water
 const SHORE_MAX_M: float = 34.0  # a shore farther off than this is not moved to in full
 const SIDE_HIGH_M: float = 3.0
 const BUSY_WAIT_S: float = 12.0  ## how long the film waits for another story picture to end
@@ -62,6 +63,7 @@ var _sea_inv := Transform3D()
 var _sea_r: float = 48.0
 var _reach: float = 40.0    # metres of water in front of the shore
 var _yard := false           # the base stands on land inside its sea, not on decks
+var _sunset := Vector2.ZERO    # where the sun goes down in the film, in the sea's plane
 var _out: float = 0.0       # metres from Lumi to the shot's own ground: 0 on a deck over the water, more on a yard
 var _bed: Image             # the sea's own bed map (R = metres of ground, in the site's plane)
 var _bed_size: float = 1.0
@@ -299,6 +301,11 @@ func _frame_of_film() -> void:
 				_sea_y = sea_mat.get_shader_parameter("sea_y")
 		var at3: Vector3 = _sea_inv * _c
 		var f3: Vector3 = _sea_inv.basis * ahead
+		var sd: Variant = world.get("sky_director")
+		if sd is SkyDirector:
+			var hour: float = float((_d.get("sky", {}) as Dictionary).get("hour_from", 0.682))
+			var s3: Vector3 = _sea_inv.basis * ((sd as SkyDirector).sky_frame * SkyDirector.sphere_sun_dir((sd as SkyDirector).phase_for(hour, _c)))
+			_sunset = Vector2(s3.x, s3.z).normalized()
 		var pick: Array = pick_seaward(Vector2(at3.x, at3.z), _sea_r, Vector2(f3.x, f3.z).normalized(), _view_m)
 		var u: Vector2 = pick[0]
 		_out = shore_shift(_shore(u))
@@ -306,7 +313,7 @@ func _frame_of_film() -> void:
 			var runs: Array[int] = []
 			for k: int in 16:
 				runs.append(int(_open_m(Vector2(cos(TAU * k / 16.0), sin(TAU * k / 16.0)))))
-			print("[tw-finish] open water by heading %s, Lumi at %s facing %s, picked %s" % [runs, Vector2(at3.x, at3.z), Vector2(f3.x, f3.z), u])
+			print("[tw-finish] sunset %s, open water by heading %s, Lumi at %s facing %s, picked %s" % [_sunset, runs, Vector2(at3.x, at3.z), Vector2(f3.x, f3.z), u])
 		_reach = clampf((_open_m(u) + _shore(u) if _yard else float(pick[1])) - _out, 14.0, 90.0)
 		sea_dir = (_sea.global_basis * Vector3(u.x, 0.0, u.y)).slide(up).normalized()
 	_fb = Basis.looking_at(sea_dir, up)
@@ -339,9 +346,10 @@ static func shore_shift(shore_m: float) -> float:
 
 
 ## What a heading is worth to the film: its open water, less where the rocket's pad stands in it
-## (a low deck the rays below take for water).
+## (a low deck the rays below take for water). A yard has water on every side: the film looks
+## toward the sunset there.
 func _view_m(u: Vector2) -> float:
-	var open: float = _open_m(u)
+	var open: float = _open_m(u) + (SUNSET_M * maxf(0.0, u.dot(_sunset)) if _yard else 0.0)
 	var site: Node = _sea.get_parent()
 	while site != null and not site.has_method("anchors"):
 		site = site.get_parent()
