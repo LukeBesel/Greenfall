@@ -149,3 +149,17 @@ func test_repaired_hedge_preserves_placement_seeds_and_limits_geometry() -> void
 	assert_eq(live.order, PackedStringArray(["hedge_leaf"]))
 	assert_gt(live.tri_count(), 0)
 	assert_lte(base.tri_count() + live.tri_count(), 360)
+
+
+func test_a_dead_hedge_is_twigs_and_leaves_the_placement_alone() -> void:
+	const K := preload("res://planet/sites/character/green_kit.gd")
+	var alive := KitMesh.Builder.new(93)
+	var dead := KitMesh.Builder.new(93)
+	K.hedge(alive, KitMesh.Builder.new(94), Vector3.ZERO, Vector3.RIGHT * 7.5)
+	K.hedge(dead, KitMesh.Builder.new(94), Vector3.ZERO, Vector3.RIGHT * 7.5, 1.1, 0.8, true)
+	assert_eq(dead.rng.state, alive.rng.state)
+	assert_true(dead.surf.has(K.DEAD_HEDGE))
+	assert_false(dead.surf.has("leaves"))
+	assert_true(dead.surf.has(K.DEAD_TWIGS))
+	assert_lte(dead.tri_count(), 360)
+	assert_not_null((K.finish(K.DEAD_HEDGE, "broken") as StandardMaterial3D).albedo_texture)

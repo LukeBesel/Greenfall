@@ -696,7 +696,7 @@ func play() -> void:
 	_rumble = 0.0
 	_flicker = 0.0
 	if DevHooks.has("intro-frames"):  # dev: the film as a frame sequence (tools/intro_capture.gd)
-		var cap := IntroCapture.new()
+		var cap: Node = DevHooks.tool("intro_capture").new()
 		cap.intro = self
 		add_child(cap)
 	var patch: Node3D = world.patch

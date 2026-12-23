@@ -19,11 +19,12 @@ static func ensure() -> void:
 	# [v1menu] The synthesis is pure maths: behind the loading screen it runs on a worker thread
 	# (one task, so the rng order and the sounds are unchanged) and the loader keeps animating;
 	# the streams are registered on the main thread afterwards. Synchronous without a budget.
-	var bufs: Dictionary = {}
-	if BuildBudget.active():
+	var bufs: Dictionary = MadeSounds.group("animals")
+	if not bufs.is_empty():
+		pass  # made ahead
+	elif BuildBudget.active():
 		var task: int = WorkerThreadPool.add_task(_synth_all.bind(bufs), false, "fauna sounds")
-		while not WorkerThreadPool.is_task_completed(task):
-			await BuildBudget.pause("sounds (thread)")
+		await BuildBudget.wait_while(func() -> bool: return not WorkerThreadPool.is_task_completed(task), "sounds (thread)")
 		WorkerThreadPool.wait_for_task_completion(task)
 	else:
 		_synth_all(bufs)
@@ -63,10 +64,16 @@ static func _synth_all(out: Dictionary) -> void:
 
 static func crickets_loop() -> AudioStreamWAV:
 	if _crickets == null:
-		var rng := RandomNumberGenerator.new()
-		rng.seed = 4242
-		_crickets = wav(crickets(rng), true)
+		_crickets = MadeSounds.group("crickets").get("loop")
+	if _crickets == null:
+		_crickets = make_crickets()
 	return _crickets
+
+
+static func make_crickets() -> AudioStreamWAV:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4242
+	return wav(crickets(rng), true)
 
 
 static func wav(samples: PackedFloat32Array, loop: bool = false) -> AudioStreamWAV:

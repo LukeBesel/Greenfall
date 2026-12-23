@@ -272,3 +272,30 @@ func test_field_cases_have_a_real_cavity_and_stay_within_lite_budget() -> void:
 				assert_lt(height, 0.1, "the opening reaches the floor of the case")
 			else:
 				assert_gt(height, 0.61, "the closed lid covers the opening")
+
+
+func test_base_sand_covers_the_globes_ground() -> void:
+	# The globe is level at 0 under a base. Sand at or under that lets it show through in patches.
+	for h: Dictionary in [{"id": "hub_base", "r": 46.0}, {"id": "toppled_excavator", "r": 48.0}, {"id": "oasis", "r": 40.0}]:
+		var root := Node3D.new()
+		add_child_autofree(root)
+		OchreSites.build(str(h["id"]), root, 1, 0.0)
+		var low: float = INF
+		for i: int in 40:
+			for k: int in 1 + i:
+				var p: Vector2 = Vector2.from_angle(TAU * k / (1 + i) + 0.01) * (float(h["r"]) * 0.8 * i / 39.0)
+				low = minf(low, OchreSites.ground_y(p.x, p.y))
+		assert_gt(low, 0.008, "%s: the sand stays above the globe's own ground" % h["id"])
+
+
+func test_terrace_stones_stay_inside_the_wall_walks_were_tested_on() -> void:
+	for stage: int in [1, 3]:
+		for i: int in 12:
+			var b := OchreProps.Batch.new()
+			OchreSites._terrace_wall(b, Transform3D.IDENTITY, 3.0, 1.7, 2, stage, i)
+			var root := Node3D.new()
+			add_child_autofree(root)
+			var box: AABB = b.flush(root)[0].mesh.get_aabb()
+			assert_lt(maxf(-box.position.z, box.end.z), 0.35, "no block sticks out into the path")
+			assert_lt(maxf(-box.position.x, box.end.x), 1.53, "no block reaches into a gate")
+			assert_lt(box.end.y, 1.71, "no higher than the wall")

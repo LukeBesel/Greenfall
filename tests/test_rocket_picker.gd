@@ -153,3 +153,24 @@ func test_onward_card_selects_the_unlocked_world_until_the_player_chooses() -> v
 	m._rocket_choice = -1
 	Homeward.state().pct.ochre = 0.10
 	assert_ne(m._rocket_destination(1), 2, "stale card cannot bypass the chart")
+
+
+func test_a_long_list_refits_when_the_screen_gets_smaller_under_it() -> void:
+	var root := get_tree().root
+	var size0 := root.size
+	var scale0 := Settings.ui_scale
+	root.size = Vector2i(1500, 1000)
+	var p := RocketPicker.new()
+	add_child_autofree(p)
+	p.entries_fn = func() -> Array: return range(9).map(func(i: int) -> Dictionary: return {"site": i, "name": "Base", "km": 1.0, "offer": "Something", "state": "Awake"})
+	p.open()
+	await wait_process_frames(3)
+	root.size = Vector2i(1280, 720)
+	Settings.ui_scale = 1.25
+	Settings.apply_ui_scale()
+	await wait_process_frames(4)
+	assert_true(root.get_visible_rect().encloses((p._hint.get_parent() as Control).get_global_rect()), "title to key strip on screen: %s in %s" % [(p._hint.get_parent() as Control).get_global_rect(), root.get_visible_rect()])
+	p.close()
+	Settings.ui_scale = scale0
+	Settings.apply_ui_scale()
+	root.size = size0

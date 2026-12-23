@@ -37,7 +37,10 @@ static func attach(so: Node) -> void:
 				print("[life] land at %d,%d: %d of %d cells (%d site)" % [int(x), int(z), land, around.size(), site])
 	if DevHooks.has("life-tour"):
 		tour(so)
-	GreenPace.attach(so)  # --green-pace: how long cleaned ground takes to green (tools/green_pace.gd)
+	for f: String in ["green-pace", "green-pace-lone", "green-pace-area", "flora-regions", "verdure-bench"]:
+		if DevHooks.has(f):  # how long cleaned ground takes to green (tools/green_pace.gd)
+			DevHooks.tool("green_pace").attach(so)
+			break
 	if DevHooks.has("life-report"):
 		var t := Timer.new()
 		t.wait_time = 5.0
@@ -160,7 +163,7 @@ static func tour(so: Node) -> void:
 	var prefix: String = DevHooks.get_s("life-tour", "screenshots/life")
 	await DevHooks.wait_wall(DevHooks.get_f("life-tour-start", 6.0))  # [v7look] wall clock: game time crawls on software renders
 	if DevHooks.has("town-sweep"):  # [a2] a swept strip for the frames (tools/town/sweep_dev.gd)
-		TownSweepDev.run(so)
+		DevHooks.tool("town/sweep_dev").run(so)
 	var k: int = 0
 	for stop: String in DevHooks.get_s("life-tour-stops", "0,0,0,0.5,4").split(";", false):
 		var a: PackedStringArray = stop.split(",")

@@ -707,8 +707,8 @@ func build_rocket(i: int, free: bool = false) -> bool:
 	return true
 
 
-## The E entry of base i's build spot `id` at its E point. A build: while it can be paid, E in the
-## middle of the spot is the spot's, not a bale's (Interactables.at_build).
+## The E entry of base i's build spot `id` at its E point. A build: while it can be paid, E there
+## is the spot's, not a bale's (Interactables.at_build).
 func _register_spot(ia: Interactables, e: Node3D, i: int, id: String) -> void:
 	ia.mark_build(ia.register(e, float((SPOTS[id] as Array)[4]),
 		func() -> String: return _prompt(i, id),

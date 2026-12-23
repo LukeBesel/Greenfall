@@ -37,6 +37,7 @@ Everything about a planet's hubs is in `data/planets.json`, under the planet's i
 | Hexes to clean at a far hub before its landmark can be woken | `hub_defaults.clean_hexes`, or that hub's own `chain` |
 | First cleanup before building the crew | `hub_defaults.clean_before_crew`. Split the first cleanup at this many hexes, then finish the original total after the first robot. Omit to keep the full cleanup first. |
 | Outposts to repair first | `hub_defaults.outposts`, or `{"do": "outposts", "count": N}` in a hub's `chain` |
+| Work only one base has | `{"do": "job", "id": .., "count": N, "near": m, "far": m, ..}` in a hub's `chain`; Tidewell's are in `planet/planets/tidewell/island_jobs.gd` |
 | When a woken hub rises to level 3, 4, 5 (share of its region clean) | `hub_defaults.level_at` |
 | A hub's name, the picker's "why go" line, its arrival line | `hubs[].name`, `desc`, `hint` |
 | The order of the hubs | `hubs[].order` (1 = the start hub) |
@@ -337,7 +338,7 @@ Run `tests/test_hub_builds.gd` and `tests/test_far_yard.gd` after a change.
 
 `godot --headless --path . -- --fresh --orbit --no-intro --open-planets --orbit-planet=verdance --yard-spots --save-dir=spots`
 
-It prints a map of the yard and every overlap, blocked machine or machine that can't be reached. `--yard-spots-inside` also stands Lumi inside each machine, as an older save can, and checks he gets out. Rime and Tidewell keep their older spots (`CAMP_YARD_ANCHORS`), because their own camp buildings stand where this plan puts machines; they still need a plan of their own.
+It prints a map of the yard and every overlap, blocked machine or machine that can't be reached. `--yard-spots-inside` also stands Lumi inside each machine, as an older save can, and checks he gets out. Rime keeps its older spots (`CAMP_YARD_ANCHORS`), because its own camp buildings stand where this plan puts machines; it still needs a plan of its own.
 
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).
@@ -476,6 +477,7 @@ A pile is the hex's own pieces lying on each other: nothing is drawn that cannot
 - `piece_scale` (1.6) and `fill_room` (0.85): a pile's whole stack is drawn larger, up to `piece_scale` times, until it fills this part of the ground kept for it (`sizes.*.radius`). This is what makes a pile big. Looks only.
 - `slide` (0.8): when a pile is first drawn its pieces slide sideways wherever they could lie lower by more than this per metre, so no thin towers stand. Lower = flatter piles.
 - What is drawn decides how pieces lie (`planet/orbit/heap_settle.gd`): each comes down until its real mesh rests on the real meshes under it. `tests/test_heap_settle.gd` measures every piece and fails when one hangs over 10 cm.
+- `climb` (`rim_m` 0.5, `side_deg` 36): the solid body's edge stands at most this high and its side rises at most this steeply, so one hop gets Lumi up. Where the pieces stand steeper his feet go a little into them (0.1 m on average, 0.5 m at worst). Higher values: closer to the drawn pile, more hops. Check with `--pile-walk` (docs/TOOLS.md).
 - `skirt_pull` (2.2): how tightly the loose litter round a pile lies to its foot.
 - Pieces above settle when one under them goes, only near Lumi; far piles are settled when he comes near.
 - Big loose junk (a machine, a set, a full bag) is solid near Lumi too: `planet/orbit/junk_solids.gd`, `MIN_WIDE_M` and `MIN_BULK_M3` decide what counts as big, `BODIES` (12) how many at once.

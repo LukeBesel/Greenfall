@@ -15,9 +15,11 @@ const MOVES: Array[String] = ["move_forward", "move_back", "move_left", "move_ri
 
 static var _rng := RandomNumberGenerator.new()
 static var _spell: int = 0
+static var settings_too: bool = false  ## tools/random_soak.gd: the Settings pages, less keys, language and reset
+static var speed: float = 1.0
 
 
-static func run(seconds: float, label: String) -> void:
+static func run(seconds: float, label: String, settle: bool = true) -> void:
 	_spell += 1
 	_rng.seed = int(DevHooks.get_f("full-run-random-seed", 1.0)) * 1000 + _spell
 	var cubes: float = GameState.get_currency("cubes").to_float()
@@ -27,8 +29,8 @@ static func run(seconds: float, label: String) -> void:
 	var clicked: Dictionary = {}
 	# At real speed: a menu or a press lasts as long as it does for a person.
 	var fast: float = WalkOpening._ts
-	Engine.time_scale = 1.0
-	WalkOpening._ts = 1.0
+	Engine.time_scale = speed
+	WalkOpening._ts = speed
 	var t0: float = WalkOpening._gt()
 	var far: float = 0.0
 	while WalkOpening._gt() - t0 < seconds:
@@ -57,7 +59,8 @@ static func run(seconds: float, label: String) -> void:
 			else:
 				await _click_at(Vector2(_rng.randf(), _rng.randf()) * WalkOpening._tree.root.get_visible_rect().size)
 		did[what] = int(did.get(what, 0)) + 1
-	await _settle(label)
+	if settle:
+		await _settle(label)
 	Engine.time_scale = fast
 	WalkOpening._ts = fast
 	if not WalkOpening._fails.is_empty():
@@ -108,9 +111,16 @@ static func _name(b: BaseButton) -> String:
 static func _left_alone(b: BaseButton) -> bool:
 	var t: String = (b as Button).text if b is Button else ""
 	for s: String in LEAVE:
-		if t == TranslationServer.translate(s):
+		if t == TranslationServer.translate(s) and not (settings_too and s == "Settings"):
 			return true
-	return false
+	if not settings_too:
+		return false
+	var n: Node = b
+	while n != null and not n is SettingsPanel:
+		n = n.get_parent()
+	if n == null:
+		return false
+	return b == n.get("_reset") or b is OptionButton or (n.get("_pages") as Array)[SettingsPanel.TABS.find("Controls")].is_ancestor_of(b)
 
 
 static func _any_button() -> BaseButton:

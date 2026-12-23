@@ -1,0 +1,121 @@
+{
+ "_doc": "How Anvil comes back to life where Lumi cleans: its block of data/life.json (core/life_cfg.gd), on top of _default there, whose _doc texts say what each key does. Anvil grows back low and hardy: sage lichen and short dry grass first, red-flowering scrub next, small birches and pines late and far apart, fruit trees only at Pipe Orchard. No community asks for more plants than the default meadow does.",
+ "ground": {
+  "_doc": "A little under _default at every level, so rust still shows between the drifts of a fully grown cell. flower_share is the default's.",
+  "green_per_level": [0.0, 0.32, 0.49, 0.68, 0.82, 0.95],
+  "petals": ["#c99a86", "#d9b55c", "#efe6cf", "#a79bc4", "#c08a5a"]
+ },
+ "flutter": {
+  "colors": ["#efe6cf", "#d2a052", "#a79bc4", "#b8664a"]
+ },
+ "flora": {
+  "_doc": "Communities by base (data/planets/anvil/planet.json hubs ids). These replace the shared ones, so every name used by hubs is here. biomes is empty on purpose: dust land lies round many of Anvil's bases (Barge Cut's canal too), and with it a base's own plants would give way to one dry mix nearly everywhere.",
+  "default": "works",
+  "towns": {},
+  "biomes": {},
+  "hubs": {
+   "cinder_gate": "works",
+   "coilworks": "works",
+   "furnace_row": "street",
+   "tipple_junction": "works",
+   "slagback": "quarry",
+   "stillwater": "canal",
+   "barge_cut": "canal",
+   "bucket_bend": "canal",
+   "raincatch": "canal",
+   "kiln_street": "street",
+   "switchback_yard": "works",
+   "roundhouse_end": "works",
+   "blackglass_cut": "quarry",
+   "pipe_orchard": "orchard",
+   "lantern_court": "street",
+   "the_pour": "works",
+   "old_smelt": "street",
+   "tallstack": "works",
+   "twin_flues": "works",
+   "ribbon_mill": "works"
+  },
+  "communities": {
+   "works": {
+    "_doc": "Foundries, mills and rail yards: low grass, red scrub, a birch here and there, cream and ochre flowers.",
+    "trees": {"birch": 4, "pine": 2},
+    "bushes": {"bush_b": 4, "bush_c": 1},
+    "bush_petal": "#9c5044",
+    "flowers": [["daisy", "#efe6cf", 3], ["umbel", "#d2a052", 2], ["aster", "#a79bc4", 1], ["lupin", "#9c5f4e", 1]],
+    "tree_k": 0.4,
+    "bush_k": 1.0,
+    "flower_k": 0.8,
+    "grass_h": 0.72,
+    "grass_k": 0.85,
+    "tall_k": 0.8,
+    "fern_k": 0.2,
+    "moss_k": 1.0,
+    "dry": 0.4
+   },
+   "canal": {
+    "_doc": "Canals, basins and rain funnels: the greenest land, longer grass, ferns, more birches, violet by the water.",
+    "trees": {"birch": 5, "pine": 1},
+    "bushes": {"bush_a": 3, "bush_b": 2},
+    "bush_petal": "#a86a58",
+    "flowers": [["lupin", "#a79bc4", 3], ["umbel", "#efe6cf", 3], ["daisy", "#d2a052", 1]],
+    "tree_k": 0.6,
+    "bush_k": 0.9,
+    "flower_k": 1.0,
+    "grass_h": 1.0,
+    "grass_k": 1.0,
+    "tall_k": 1.0,
+    "fern_k": 0.8,
+    "moss_k": 1.0,
+    "dry": 0.1
+   },
+   "quarry": {
+    "_doc": "Slag tips and black glass: thin dry grass in patches, red scrub, a lone pine, few flowers.",
+    "trees": {"pine": 4, "birch": 1},
+    "bushes": {"bush_b": 3, "bush_c": 1},
+    "bush_petal": "#8f4a40",
+    "flowers": [["daisy", "#d2a052", 2], ["aster", "#efe6cf", 2], ["lupin", "#9c5f4e", 1]],
+    "tree_k": 0.25,
+    "bush_k": 0.7,
+    "flower_k": 0.5,
+    "grass_h": 0.6,
+    "grass_k": 0.6,
+    "tall_k": 0.6,
+    "fern_k": 0.0,
+    "moss_k": 1.0,
+    "dry": 0.6
+   },
+   "street": {
+    "_doc": "The workers' streets and the potters' kilns: what spread from the flower pots, low hedges, a small birch.",
+    "trees": {"birch": 4, "pine": 1},
+    "bushes": {"bush_a": 2, "bush_b": 3},
+    "bush_petal": "#ab6a5a",
+    "flowers": [["daisy", "#efe6cf", 3], ["poppy", "#c98a52", 2], ["aster", "#a79bc4", 2], ["umbel", "#efe6cf", 1]],
+    "tree_k": 0.45,
+    "bush_k": 1.0,
+    "flower_k": 1.15,
+    "grass_h": 0.8,
+    "grass_k": 0.9,
+    "tall_k": 0.6,
+    "fern_k": 0.3,
+    "moss_k": 1.0,
+    "dry": 0.25
+   },
+   "orchard": {
+    "_doc": "Pipe Orchard: the only fruit trees on Anvil, in short grass with cream flowers under them.",
+    "trees": {"blossom": 6, "birch": 1},
+    "bushes": {"bush_a": 2, "bush_b": 1},
+    "bush_petal": "#dcc3b4",
+    "flowers": [["daisy", "#efe6cf", 3], ["umbel", "#efe6cf", 1], ["aster", "#a79bc4", 1], ["daisy", "#d9b55c", 1]],
+    "tree_k": 0.75,
+    "bush_k": 0.6,
+    "flower_k": 1.1,
+    "grass_h": 0.85,
+    "grass_k": 1.0,
+    "tall_k": 0.5,
+    "fern_k": 0.3,
+    "moss_k": 1.0,
+    "dry": 0.12
+   }
+  }
+ }
+}

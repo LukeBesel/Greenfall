@@ -193,3 +193,29 @@ func test_models_and_cards_build() -> void:
 	TreasureShelf.build(panel, body, func(_b: Control) -> void: pass, func() -> void: pass)
 	assert_eq(body.get_child_count(), 2, "shelf and detail")
 	assert_eq(TreasureShelf.selected, "tin_rocket", "opens on the newest find")
+
+
+## A card step may wait for a keepsake or a CD, so on planets 2 to 5 each lies close to its pad, and a
+## step never asks for more than the planet hides (only songs that have a file are hidden).
+func test_every_find_a_step_can_wait_for_exists_and_lies_near_its_pad() -> void:
+	for pid: String in ["ochre", "tidewell", "rime", "anvil"]:
+		var finds: Dictionary = {"treasures_found": Treasures.list(pid), "cds_found": Treasures.cds(pid)}
+		for key: String in finds:
+			assert_gt((finds[key] as Array).size(), 0, "%s hides something for %s" % [pid, key])
+			for d: Dictionary in finds[key]:
+				assert_between(float(d.get("max_m", 0.0)), 40.0, 120.0, "%s: %s lies near its pad" % [pid, d["id"]])
+		var path := "res://data/planets/%s/route.json" % pid
+		if FileAccess.file_exists(path):
+			_check_find_steps(pid, JSON.parse_string(FileAccess.get_file_as_string(path)), finds)
+
+
+func _check_find_steps(pid: String, node: Variant, finds: Dictionary) -> void:
+	if node is Array:
+		for v: Variant in node as Array:
+			_check_find_steps(pid, v, finds)
+	elif node is Dictionary:
+		var step := node as Dictionary
+		if finds.has(step.get("key", "")):
+			assert_lte(int(step.get("target", 0)), (finds[step["key"]] as Array).size(), "%s: %s can be done" % [pid, step.get("id", "")])
+		for v: Variant in step.values():
+			_check_find_steps(pid, v, finds)

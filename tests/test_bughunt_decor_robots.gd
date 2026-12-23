@@ -75,8 +75,8 @@ func _decor() -> Decor:
 	return _so().hub_frame.node("Decor") as Decor
 
 
-func _taken() -> String:
-	return TranslationServer.translate("Something is already here")
+func _way() -> String:
+	return TranslationServer.translate("Robots need a way through here")
 
 
 ## The crew's unit direction of the frame-local ground point (x, z).
@@ -237,7 +237,7 @@ func test_no_decoration_goes_down_on_a_robot() -> void:
 	var bot: SphereBot = _unit.bot
 	for off: Vector2 in [Vector2(1.0, 1.0), Vector2(2.3, 1.0), Vector2(1.0, -0.3)]:
 		bot.dir = _dir(d, cell.x + off.x, cell.y + off.y)
-		assert_eq(d.place_block_reason("statue", cell, 0), _taken(), "a statue on a robot standing at %s of it" % str(off))
+		assert_eq(d.place_block_reason("statue", cell, 0), _way(), "a statue on a robot standing at %s of it" % str(off))
 		assert_false(d.place("statue", cell, 0, false, false), "is not placed")
 		assert_eq(d.place_block_reason("path", cell, 0), "", "a path stone under a robot is no trap")
 	bot.dir = away
@@ -262,9 +262,9 @@ func test_a_ring_of_statues_cannot_be_closed() -> void:
 			assert_true(d.place("statue", cell + at, 0, false, false), "statue %d of the ring goes down (a gap is still open)" % (placed.size() + 1))
 			placed.append(cell + at)
 	assert_eq(d.place_block_reason("statue", cell + Vector2i(2, 2), 0), "", "a statue in the middle shuts nothing in")
-	assert_eq(d.place_block_reason("statue", cell + last, 0), _taken(), "the statue that closes the ring is refused")
-	assert_eq(d.place_block_reason("fountain", cell + last, 0), _taken(), "a fountain there too")
-	assert_eq(d.place_block_reason("bench", cell + last, 0), _taken(), "and a bench across the gap")
+	assert_eq(d.place_block_reason("statue", cell + last, 0), _way(), "the statue that closes the ring is refused")
+	assert_eq(d.place_block_reason("fountain", cell + last, 0), _way(), "a fountain there too")
+	assert_eq(d.place_block_reason("bench", cell + last, 0), _way(), "and a bench across the gap")
 	assert_false(d.place("statue", cell + last, 0, false, false), "it is not placed")
 	assert_eq(d.place_block_reason("path", cell + last, 0), "", "a path stone in the gap is fine")
 	assert_eq(d.place_block_reason("lamp", cell + last, 0), "", "a lamp too (no collider)")
@@ -276,7 +276,7 @@ func test_a_ring_of_statues_cannot_be_closed() -> void:
 		placer.move_to(cell + last)
 		_toasts.clear()
 		assert_false(placer.try_place(), "the placer refuses the closing statue")
-		assert_true(_toasts.has(_taken()), "and says why (%s)" % str(_toasts))
+		assert_true(_toasts.has(_way()), "and says why (%s)" % str(_toasts))
 		placer.close()
 	else:
 		fail_test("Garden Mode did not open")

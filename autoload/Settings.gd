@@ -186,6 +186,7 @@ func _ready() -> void:
 		for key: String in fields:
 			_initial[key] = get(key)
 	load_settings()
+	_renew_renderer_override()
 	Input.joy_connection_changed.connect(_on_joy_connection)
 	for a: String in OS.get_cmdline_user_args():  # [l10n] dev hook: --locale=pseudo|de|es|en
 		if a.begins_with("--locale="):
@@ -1130,6 +1131,12 @@ func _detected_quality(d: Dictionary, reset_scale: bool) -> void:
 ## points here). "" = the project's Forward+ (Metal on macOS, Vulkan / D3D12 elsewhere, OpenGL if
 ## neither works); "mobile" = Godot's Mobile renderer for weak GPUs. Applies after a restart.
 const RENDERER_OVERRIDE: String = "user://renderer_override.cfg"
+## Godot 4.7's Mobile renderer can stand still for good on a first launch (godotengine/godot #123060,
+## fixed in 4.8): the main thread holds a lock and waits for a free worker, while each worker builds a
+## pipeline and waits for that lock. With one worker per processor core, four cores froze in 2 to 4 of
+## 5 first launches. More workers than pipelines in the queue leave one free. Delete with Godot 4.8.
+const LIGHT_WORKERS: int = 24
+const _WORKERS_KEY: String = "worker_pool/max_threads"
 
 
 func renderer_override() -> String:
@@ -1145,7 +1152,15 @@ func set_renderer_override(method: String) -> void:
 		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("rendering", "renderer/rendering_method", method)
+	cfg.set_value("threading", _WORKERS_KEY, maxi(LIGHT_WORKERS, OS.get_processor_count() * 2))
 	cfg.save(RENDERER_OVERRIDE)
+
+
+## A player who chose Light before LIGHT_WORKERS existed gets it from the next launch on.
+func _renew_renderer_override() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(RENDERER_OVERRIDE) == OK and not cfg.has_section_key("threading", _WORKERS_KEY):
+		set_renderer_override(renderer_override())
 
 
 ## The player picked a preset in Settings: stop auto-adjusting it.
