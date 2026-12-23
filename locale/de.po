@@ -21973,8 +21973,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr "Bohrköpfe, Kabel, ein halber Ofen. Der Recycler macht aus allem Teile."
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 3% of Rime"
-msgstr "Säubere 3 % von Rime"
+msgid "Clean 2% of Rime"
+msgstr "Säubere 2 % von Rime"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
@@ -22331,6 +22331,9 @@ msgstr "Säubere 30 % von Tidewell"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell auf 30 %"
+
+#~ msgid "Clean 3% of Rime"
+#~ msgstr "Säubere 3 % von Rime"
 
 #~ msgid "Workbench, Build tab. See how your crews are doing on the other planets."
 #~ msgstr "Werkbank, Tab „Bauen“. Sieh nach, wie es deinen Teams auf den anderen Planeten geht."

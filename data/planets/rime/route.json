@@ -50,7 +50,7 @@
      "desc": "Build the Recycler at the workbench. It turns bales into Parts.",
      "type": "stat", "key": "bales_recycled", "target": 12,
      "lines": ["Drill bits, cable, half a stove. The Recycler can make Parts of all of it."]},
-    {"id": "rime_pipes", "text": "Clean 3% of Rime", "type": "planet_pct", "target": 0.03,
+    {"id": "rime_pipes", "text": "Clean 2% of Rime", "type": "planet_pct", "target": 0.02,
      "desc": "Clean marked hexes near any base. Your robots help too.",
      "lines": ["The miners took heat from under the ice. The old pipes lead to Melt Works."]},
     {"hub": 5},

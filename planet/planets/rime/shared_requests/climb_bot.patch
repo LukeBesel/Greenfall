@@ -75,7 +75,7 @@
  		if _go(p, spot, 1.2) < 2.2 and _cooldown <= 0.0:
  			_interact = true
  			_cooldown = 1.0
-@@ -576,7 +616,30 @@
+@@ -576,7 +616,31 @@
  	return false
  
  
@@ -102,11 +102,12 @@
  var _find_t: Dictionary = {}
 +var _find_walk: Dictionary = {}  # hex -> seconds spent walking to it
 +var _find_clean: Dictionary = {}  # hex -> seconds spent clearing it
++var _fly_ready_t: float = 0.0  # seconds with the next base's price in hand
 +var _find_hold: bool = false  # at the find's hex: clear it, no errands
  
  
  func _do_shard(p: Patch) -> bool:
-@@ -646,6 +709,19 @@
+@@ -646,6 +710,19 @@
  		_drop_all(p)  # [v6pace] at a far station: put the stack down and keep working
  		return false
  	var full: bool = p.carried.size() >= p.carry_cap()
@@ -126,7 +127,7 @@
  	if _haulers() > 0:
  		# Haul Bugs take bales; set the stack down and get back to work.
  		_drop_all(p)
-@@ -748,6 +824,17 @@
+@@ -748,6 +825,17 @@
  const PACE_GARDEN_CHAIN: Array[String] = ["soil_survey", "hardy_weeds", "wild_mint", "pollinator_survey"]
  
  
@@ -144,7 +145,7 @@
  func _drop_all(p: Patch) -> void:
  	var guard: int = 0
  	while not p.carried.is_empty() and guard < 12:
-@@ -758,7 +845,7 @@
+@@ -758,7 +846,7 @@
  func _do_pickup(p: Patch) -> bool:
  	if _at_far():
  		return false  # [v6pace] at a far station: nothing to take home to
@@ -153,7 +154,7 @@
  		return false
  	var loose: JunkCube = _nearest_loose(p)
  	if loose == null:
-@@ -1259,7 +1346,7 @@
+@@ -1259,7 +1347,7 @@
  					var fy: FarYard = FarYard.of(world)
  					var bid: String = str(os_.purpose.current_step(_hop_to).get("id", "bench"))
  					var bt: Variant = fy.spot_point(_hop_to, bid) if fy else null
@@ -162,7 +163,19 @@
  						return true  # the yard is still being laid out
  					if bt is Vector3 and GameState.can_afford_all(FarYard.cost(os_.purpose.planet, bid)):
  						if p.global_position.distance_to(bt) > 2.0 and _task_t < 60.0:
-@@ -1621,6 +1708,19 @@
+@@ -1373,7 +1461,10 @@
+ 			_target_piece = -1
+ 			print("[arc] %.1f min  walking to site %d (%.0f m)" % [_now() / 60.0, _hop_to, ob.walk_left_m(d)])
+ 			return true
+-	if want_hub and os_.rocket_unlocked() and not ShuttleBuild.building and p_ok(p) and _at_base(p) and Hub.can_pay(fc) \
++	# [rime] The price in hand for a minute is a person's walk to the rocket. Waiting until it chanced to
++	# stand by its bench, the bot once cleaned on for 80 minutes with the flight paid.
++	_fly_ready_t = _fly_ready_t + _dt if want_hub and Hub.can_pay(fc) else 0.0
++	if want_hub and os_.rocket_unlocked() and not ShuttleBuild.building and p_ok(p) and (_at_base(p) or _fly_ready_t > 60.0) and Hub.can_pay(fc) \
+ 			and arc_turn:  # [v10pace] not while the shuttle is still going up on the pad (a player's E is off then)
+ 		var to: int = HubPlan.next_site(os_.sm.planet_id) if os_.purpose != null else -1
+ 		if to < 0:
+@@ -1621,6 +1712,19 @@
  	var ob_m: Objectives = world.get("objectives") as Objectives
  	if ob_m and str(ob_m.current().get("key", "")) == "map_seen":
  		GameState.flags["map_seen"] = true

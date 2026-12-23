@@ -21944,8 +21944,8 @@ msgid "Drill bits, cable, half a stove. The Recycler can make Parts of all of it
 msgstr "钻头、电缆、半个炉子。回收炉能把它们全变成零件。"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 3% of Rime"
-msgstr "把 Rime 清理到 3%"
+msgid "Clean 2% of Rime"
+msgstr "把 Rime 清理到 2%"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
@@ -22302,6 +22302,9 @@ msgstr "把 Tidewell 清理到 30%"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell 达到 30%"
+
+#~ msgid "Clean 3% of Rime"
+#~ msgstr "把 Rime 清理到 3%"
 
 #~ msgid "Workbench, Build tab. See how your crews are doing on the other planets."
 #~ msgstr "工作台的“建造”页签。看看你的队伍在其他星球上过得怎么样。"
