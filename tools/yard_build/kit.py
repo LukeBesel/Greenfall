@@ -578,13 +578,14 @@ class Kit:
             for c in part.chunks:
                 if c.obb is not None and c.surf == "Yard":
                     obbs.append((c, c.obb))
+        self._reach = (np.array([o[0] for _, o in obbs]).reshape(-1, 3), np.array([np.linalg.norm(o[2]) for _, o in obbs])) if obbs else None
         out = {}
         for name, part in self.parts.items():
             surfs = {}
             for c in part.chunks:
                 shadev = c.ao.copy()
                 if c.surf == "Yard":
-                    shadev *= _occlusion(c, obbs, self.lod)
+                    shadev *= _occlusion(c, obbs, self._reach)
                     if self.ground_ao:
                         y = c.p[:, 1]
                         shadev *= 0.72 + 0.28 * np.clip(y / 0.35, 0.0, 1.0)
@@ -626,10 +627,15 @@ def _rot_to(normal) -> tuple:
     return (pitch, yaw, 0.0)
 
 
-def _occlusion(c: _Chunk, obbs, lod: int) -> np.ndarray:
-    """Contact shading: how much of a small hemisphere above each vertex is inside other pieces."""
+def _occlusion(c: _Chunk, obbs, reach) -> np.ndarray:
+    """Contact shading: how much of a small hemisphere above each vertex is inside other pieces.
+    `reach`: every piece's centre and radius, so only the ones close enough to matter are tried."""
     if not obbs:
         return np.ones(len(c.p))
+    mid = (c.p.min(0) + c.p.max(0)) / 2
+    r = np.linalg.norm(c.p - mid, axis=1).max() + 0.2
+    close = np.nonzero(np.linalg.norm(reach[0] - mid, axis=1) <= reach[1] + r)[0]
+    obbs = [obbs[i] for i in close]
     n = c.n / np.maximum(np.linalg.norm(c.n, axis=1, keepdims=True), 1e-9)
     hits = np.zeros(len(c.p))
     dists = (0.03, 0.08, 0.16)
