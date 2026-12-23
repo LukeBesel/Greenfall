@@ -222,6 +222,10 @@ func _on_landed(impact: float) -> void:
 ## on any planet. Walking and loading into a tight space also trigger a check after sustained
 ## movement input without progress. The rescue log records the position for geometry audits.
 const RESCUE_AFTER_S: float = 6.0
+## Where his own round body has a way out, only pushing on without getting anywhere for this many
+## times RESCUE_AFTER_S brings the lift: a gap he fits but does not find.
+const RESCUE_NARROW: int = 3
+var _stalls: int = 0
 var _was_hop: bool = false
 var _shut_check: float = 0.0
 var _shut: bool = false
@@ -239,6 +243,8 @@ var _hung_back := false        # and he has tried the other way too
 ## Measure actual displacement. A motor pressed between two surfaces
 ## can still report full walking speed. Only probe after sustained input.
 func _stall_due(delta: float, trying: bool, at: Vector3) -> bool:
+	if at.distance_squared_to(_stalled_at) > 0.25:
+		_stalls = 0
 	if not trying or at.distance_squared_to(_stalled_at) > 0.25:
 		_stalled_at = at
 		_stalled_for = 0.0
@@ -248,6 +254,7 @@ func _stall_due(delta: float, trying: bool, at: Vector3) -> bool:
 	if _stalled_for < RESCUE_AFTER_S:
 		return false
 	_stalled_for = 0.0
+	_stalls += 1
 	return true
 
 
@@ -272,7 +279,7 @@ func _pocket_watch(delta: float, trying: bool, wish: Vector3 = Vector3.ZERO) -> 
 	if sphere_motor == null or world == null or not (world.get("field") is SphereField):
 		return
 	if _stall_due(delta, trying and not _shut and sphere_motor.grounded and not cine_hold, global_position):
-		if _is_shut():
+		if _is_shut() and (_stalls >= RESCUE_NARROW or _is_shut(true)):
 			_rescue()
 			return
 		# [bughunt] Not a pocket, but an islet with the sled left out over the lake: it comes to him.
@@ -298,17 +305,25 @@ func _pocket_watch(delta: float, trying: bool, wish: Vector3 = Vector3.ZERO) -> 
 	if trying:
 		_shut_try += delta
 	if _shut_try >= RESCUE_AFTER_S and sphere_motor.grounded and _is_shut():
-		_rescue()
+		if _is_shut(true):
+			_rescue()
+		else:  # there is a way he fits: the look at a stall (above) goes on from here
+			_shut = false
+			_shut_check = 0.0
+			_shut_try = 0.0
 
 
 ## Standing on the ground (not on a crate, a bale, the sled or in a film) with no walking way out.
-func _is_shut() -> bool:
+## `close`: with his own round body and quarter steps, asked only when the quick look says shut.
+func _is_shut(close: bool = false) -> bool:
 	var m: SphereMotor = sphere_motor
 	if not m.grounded or cine_hold or m._perch > 0.0 or sphere.altitude(global_position) - m.ride_height > 0.45 or not can_hop():
 		return false
 	var t: TargetReach = TargetReach.for_world(world, true, self)
 	if t == null:
 		return false
+	if close:
+		return t.shut_in_close(global_position, _junk_node(), can_hover_water())
 	return t.shut_in(global_position, _junk_node(), can_hover_water())
 
 

@@ -96,6 +96,8 @@ func _setup() -> void:
 		(load("res://tools/quit_points.gd") as GDScript).call("attach", so)
 	if DevHooks.has("full-run"):  # dev: from an earned save to the end of Planet 1 with real input (tools/full_run.gd)
 		(load("res://tools/full_run.gd") as GDScript).call("run_dev", so)
+	if DevHooks.has("explore"):  # dev: a player who leaves the path, at every base (tools/explore.gd)
+		(load("res://tools/explore.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("save-storm"):  # [g4] dev: no save may drop live state (tools/save_storm.gd)
 		(load("res://tools/save_storm.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-pad"):  # [g4pad] dev: the opening on a controller alone (tools/walk_pad.gd)

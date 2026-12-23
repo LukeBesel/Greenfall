@@ -656,6 +656,44 @@ func test_walk_stall_probes_only_after_sustained_stationary_input() -> void:
 	assert_false(lumi._stall_due(0.1, true, beyond), "no flood check on every tick")
 
 
+## A nook the quick look calls shut and his body fits out of is no reason to lift him, however long he
+## leans on its wall; only after three such waits on one spot is it (he does not find the gap).
+class NookLumi extends Patch:
+	var fits_out := true
+	var lifts := 0
+	func _is_shut(close: bool = false) -> bool:
+		return not (close and fits_out)
+	func _rescue() -> void:
+		lifts += 1
+
+
+class FieldWorld extends Node3D:
+	var field: SphereField
+	var orbit: Object
+
+
+func test_the_lift_waits_where_his_body_fits_out() -> void:
+	var grid := SphereGrid.for_hex_size(5, 40.0)
+	var w := FieldWorld.new()
+	w.field = SphereField.new(grid, SphereTerrain.new(grid, 4471), SphereCells.new(grid.cell_count()), 4471)
+	add_child_autofree(w)
+	for fits: bool in [true, false]:
+		var nook := NookLumi.new()
+		nook.fits_out = fits
+		nook.input = FeelProbe.FeelInput.new()
+		nook.enable_sphere(lumi.sphere, null)
+		add_child(nook)
+		nook.set_physics_process(false)
+		nook.world = w
+		for k: int in 7:
+			nook._pocket_watch(1.0, true, Vector3.FORWARD)
+		assert_eq(nook.lifts, 0 if fits else 1, "after 7 s, fits out %s" % fits)
+		for k: int in 12:
+			nook._pocket_watch(1.0, true, Vector3.FORWARD)
+		assert_gt(nook.lifts, 0, "after 19 s on one spot he is lifted all the same")
+		nook.free()
+
+
 ## Off the ground in a notch he is neither walking nor shut in, and hung there for good (a wrecked
 ## outpost, 23 Dec 2026). Tried one way and then the other for a while, and he is lifted out.
 func test_hung_up_off_the_ground_he_is_freed_after_trying_both_ways() -> void:
