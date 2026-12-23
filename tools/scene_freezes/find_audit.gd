@@ -42,7 +42,7 @@ static func everything(host: Node) -> Dictionary:
 		out["poster %d" % i] = EggProps.poster.bind(i)
 	var planets: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/treasures.json"))["planets"]
 	for pid: String in planets:
-		for t: Dictionary in planets[pid]["treasures"]:
+		for t: Dictionary in planets[pid]["treasures"] + Treasures.others(pid):
 			out["keepsake " + str(t["kind"])] = TreasureProps.build.bind(str(t["kind"]))
 	for id: String in ["ferry_blue", "lenses", "fare", "radio"]:
 		out["relic " + id] = Relics.model.bind(id)

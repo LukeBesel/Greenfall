@@ -45,6 +45,12 @@ static func empty_box() -> StyleBoxEmpty:
 	return _empty
 
 
+## Amber, but cyan round an amber button (Resume, Buy): amber on amber did not show.
+static func _ink_for(c: Control) -> Color:
+	var sb: StyleBoxFlat = c.get_theme_stylebox("normal") as StyleBoxFlat if c is Button else null
+	return UITheme.ICE if sb != null and sb.draw_center and sb.bg_color.a > 0.8 and sb.bg_color.r > 0.8 and sb.bg_color.b < 0.5 else UITheme.GOLD
+
+
 ## The control the ring is on now (null when hidden).
 func target() -> Control:
 	return _owner_c if is_instance_valid(_owner_c) and _alpha > 0.01 else null
@@ -65,6 +71,8 @@ func _process(delta: float) -> void:
 			_from = _mark.rect if glide else r
 			_t = 0.0 if glide else 1.0
 			_owner_c = f
+			_mark.ink = _ink_for(f)
+			_mark.queue_redraw()
 		_to = r
 		layer = clampi(UIFeel.layer_of(f) + 1, -127, 127)
 		visible = true
@@ -86,6 +94,7 @@ func _process(delta: float) -> void:
 class _Mark extends Node2D:
 	var rect: Rect2
 	var alpha: float = 0.0
+	var ink: Color = UITheme.GOLD
 	var _sb: StyleBoxFlat
 
 	func _init() -> void:
@@ -99,7 +108,7 @@ class _Mark extends Node2D:
 		if alpha <= 0.01 or rect.size.x <= 1.0:
 			return
 		var r: Rect2 = rect.grow(FocusRing.PAD)
-		_sb.border_color = Color(UITheme.GOLD, 0.5 * alpha)
+		_sb.border_color = Color(ink, 0.7 * alpha)
 		_sb.draw(get_canvas_item(), r)
 		# The underline: a solid 2 px line along the bottom edge (inside the rounded corners).
-		draw_rect(Rect2(r.position.x + 3.0, r.end.y - 2.0, maxf(0.0, r.size.x - 6.0), 2.0), Color(UITheme.GOLD, 0.95 * alpha))
+		draw_rect(Rect2(r.position.x + 3.0, r.end.y - 2.0, maxf(0.0, r.size.x - 6.0), 2.0), Color(ink, 0.95 * alpha))

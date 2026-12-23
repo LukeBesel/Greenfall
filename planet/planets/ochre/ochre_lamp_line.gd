@@ -50,6 +50,7 @@ var _t: float = 0.0
 var _built: int = 0
 var _switch: OchreLampSwitch
 var _haul: OchreLastHaul           # the chapter after the switch
+var moments: OchreMoments          # the side moments: "trail": "moment" goals go to them
 
 
 func _init() -> void:
@@ -394,6 +395,8 @@ func next_lamp(def: Dictionary) -> int:
 func trail_site(def: Dictionary) -> int:
 	if not ready_:
 		return -1
+	if str(def.get("trail")) == "moment":
+		return moments.trail_site(def) if moments != null else -1
 	if str(def.get("trail")) == "haul":
 		return _haul.trail_site(def)
 	var site: int = int(def.get("from", 0))
@@ -432,6 +435,8 @@ func trail_target(def: Dictionary) -> Variant:
 		var sites: OrbitSites = OrbitSites.of(get_parent())
 		if sites.rocket_spot.visible:
 			return sites.rocket_spot.global_position
+	if str(def.get("trail")) == "moment":
+		return moments.trail_target(def) if moments != null else null
 	if str(def.get("trail")) == "haul":
 		return _haul.trail_target(def)
 	if str(def.get("trail")) == "switch":
@@ -442,7 +447,7 @@ func trail_target(def: Dictionary) -> Variant:
 
 ## The hex to clean when the next lamp is under the trash and Lumi stands by it (-1: none).
 func trail_hex(def: Dictionary) -> int:
-	if str(def.get("trail")) == "haul":
+	if str(def.get("trail")) in ["haul", "moment"]:
 		return -1
 	var k: int = next_lamp(def)
 	return _hex[k] if k >= 0 and buried(k) and _xf[k].origin.distance_to(land.focus.global_position) < 20.0 else -1
@@ -457,4 +462,6 @@ func skip_hex(def: Dictionary) -> void:
 
 ## For the test player: whether E is wanted at the marker (tools/autoplay.gd).
 func trail_press(def: Dictionary) -> bool:
+	if str(def.get("trail")) == "moment":
+		return moments != null and moments.trail_press(def)
 	return str(def.get("trail")) == "switch" or (str(def.get("trail")) == "haul" and _haul.trail_press(def))

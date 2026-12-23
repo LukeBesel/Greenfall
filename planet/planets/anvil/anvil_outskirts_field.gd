@@ -12,6 +12,10 @@ extends Node3D
 ## meet near a shared base). Line pieces (rail, main, road) tilt with the ground; the rest stand
 ## nearly upright on footings.
 ##
+## [anvil-ways] Round every base lies more of it (AnvilOutskirts.round_plan): tall works and wild rock in
+## every direction, out to ROUND_M. A round is a Link too, `around` its base (ia = ib), after all the
+## ways in the list; what it wants yields to every way's pieces.
+##
 ## When: the ways out of the base Lumi is at are worked out while the planet loads. The rest of
 ## the globe follows a little each frame (15% of the frame, at least PLAN_US), the nearest first:
 ## about ten seconds of play. A way is also finished at once when the junk field is about to lay a
@@ -42,8 +46,10 @@ const NEAR_M: float = 170.0
 const SMALL_VIEW_M: float = 300.0  # pieces under SMALL_M across are not drawn past this
 const SMALL_M: float = 8.0
 const COLLIDE_M: float = 70.0
+const TALL_VIEW_M: float = 900.0   # what stands over the bend of the ground (AnvilLandmarks.TALL)
 const REBUILD_M: float = 40.0
 const CORRIDOR_M: float = 95.0     # how far from its straight way a plan reaches
+const ROUND_GAP_M: float = 14.0    # a round's pieces stand well apart
 const PLAN_US: int = 1500
 const REST_R_M: float = 40.0
 const REST_PER_FRAME: int = 6
@@ -67,12 +73,15 @@ class Piece:
 	var around := PackedInt32Array()  # the land cells its recovery reads
 	var around_set: bool = false
 	var link: int = 0
+	var slot: int = -1  # a round's: only one piece for each slot
 
 
 class Link:
 	extends RefCounted
 	var ia: int = 0
 	var ib: int = 0
+	var around: bool = false
+	var filled: Dictionary = {}  # a round's slots that have their piece
 	var a: Vector3
 	var b: Vector3
 	var axis: Vector3
@@ -146,6 +155,22 @@ func setup(ctx: Dictionary) -> void:
 		l.dist = l.a.angle_to(l.b) * terrain.R
 		l.seed_v = int(hash([seed_value, pr.x, pr.y]) & 0x7fffffff)
 		links.append(l)
+	for h4: int in hub_dirs.size():
+		if hub_dirs.size() < 2:
+			break
+		var nb: int = -1  # its nearest base gives the round its bearings
+		for h5: int in hub_dirs.size():
+			if h5 != h4 and (nb < 0 or hub_dirs[h5].dot(hub_dirs[h4]) > hub_dirs[nb].dot(hub_dirs[h4])):
+				nb = h5
+		var o := Link.new()
+		o.around = true
+		o.ia = h4
+		o.ib = h4
+		o.a = hub_dirs[h4]
+		o.b = hub_dirs[nb]
+		o.axis = o.a.cross(o.b).normalized()
+		o.seed_v = int(hash([seed_value, "round", h4]) & 0x7fffffff)
+		links.append(o)
 	for i: int in links.size():
 		for j: int in i:
 			if _links_near(links[i], links[j]):
@@ -181,9 +206,11 @@ func setup(ctx: Dictionary) -> void:
 func prewarm() -> void:
 	var t0: int = Time.get_ticks_msec()
 	for piece: String in AnvilOutskirts.PIECES:
-		for v: int in AnvilOutskirts.VARIANTS:
+		var big: bool = piece in AnvilLandmarks.PIECES
+		for v: int in AnvilLandmarks.VARIANTS if big else AnvilOutskirts.VARIANTS:
 			AnvilOutskirts.built(piece, v, 0.0, true)
-			AnvilOutskirts.built(piece, v, 0.0, false)
+			if v < 2 or not piece in TWO_VARIANTS:
+				AnvilOutskirts.built(piece, v, 0.0, false)
 	stats["prewarm_ms"] = Time.get_ticks_msec() - t0
 
 
@@ -193,7 +220,7 @@ const FAR_VARIANTS: Array[String] = ["derailed_wagon", "chimney_stump", "cottage
 
 
 static func far_seed(p: Piece) -> int:
-	return p.seed_v if p.piece in FAR_VARIANTS else 0
+	return p.seed_v if p.piece in FAR_VARIANTS or p.piece in AnvilLandmarks.PIECES else 0
 
 
 ## The lengths of rail, main and road and the pylons repeat most: two full-detail variants of each, not four.
@@ -208,8 +235,11 @@ static func near_seed(p: Piece) -> int:
 
 # --- Geometry of a way ----------------------------------------------------------------------
 
-## Metres from a direction to the way of link l (the arc between its two bases).
+## Metres from a direction to the way of link l (the arc between its two bases). A round's reach is
+## counted off, so that CORRIDOR_M from it means the same as beside a way: the last of its pieces.
 func link_m(l: Link, d: Vector3) -> float:
+	if l.around:
+		return maxf(l.a.angle_to(d) * terrain.R - (AnvilOutskirts.ROUND_M - CORRIDOR_M), 0.0)
 	var off: float = d.dot(l.axis)
 	var p: Vector3 = d - l.axis * off
 	var t: float = atan2(l.axis.cross(l.a).dot(p), l.a.dot(p)) * terrain.R
@@ -225,6 +255,10 @@ func _links_near(p: Link, q: Link) -> bool:
 	if p.ia == q.ia or p.ia == q.ib or p.ib == q.ia or p.ib == q.ib:
 		return true
 	var lim: float = CORRIDOR_M * 2.0 + 20.0
+	if p.around and q.around:
+		return link_m(p, q.a) < AnvilOutskirts.ROUND_M + 20.0 + CORRIDOR_M
+	if p.around or q.around:
+		return link_m(q if p.around else p, (p if p.around else q).a) < AnvilOutskirts.ROUND_M + CORRIDOR_M + 20.0
 	for pair: Array in [[p, q], [q, p]]:
 		var u: Link = pair[0]
 		var v: Link = pair[1]
@@ -301,6 +335,9 @@ func _stand(l: Link, e: Dictionary) -> Piece:
 	p.size = size
 	p.reach = reach
 	p.seed_v = int(e["seed"])
+	if piece in AnvilLandmarks.PIECES:
+		p.seed_v %= AnvilLandmarks.VARIANTS
+	p.slot = int(e.get("slot", -1))
 	p.xf = Transform3D(Basis(bx, by, bz), up * (terrain.R + h0 + maxf(hi - GROUND_OVER_M, 0.0)))
 	return p
 
@@ -331,8 +368,11 @@ func _work(i: int, budget_us: int) -> bool:
 	while l.res_at < l.cands.size():
 		var p: Piece = l.cands[l.res_at]
 		l.res_at += 1
-		if _clear_of_lower(l, p):
+		if l.around and l.filled.has(p.slot):
+			continue
+		if _clear_of_lower(l, p) and (not l.around or _clear_of_own(l, p)):
 			p.link = i
+			l.filled[p.slot] = true
 			l.pieces.append(p)
 			_register(p)
 		else:
@@ -342,7 +382,7 @@ func _work(i: int, budget_us: int) -> bool:
 	l.done = true
 	stats["links_done"] += 1
 	stats["pieces"] += l.pieces.size()
-	if _last_pos == Vector3.INF or link_m(l, _last_pos.normalized()) < VIEW_M + CORRIDOR_M:
+	if _last_pos == Vector3.INF or link_m(l, _last_pos.normalized()) < TALL_VIEW_M + CORRIDOR_M:
 		_dirty = true
 	return true
 
@@ -353,7 +393,7 @@ func _candidates(j: int, budget_us: int, t0: int) -> bool:
 	if l.cand_done:
 		return true
 	if not l.planned:
-		l.plan = AnvilOutskirts.plan(l.dist, l.seed_v, hub_r[l.ia], hub_r[l.ib])
+		l.plan = AnvilOutskirts.round_plan(l.seed_v, hub_r[l.ia]) if l.around else AnvilOutskirts.plan(l.dist, l.seed_v, hub_r[l.ia], hub_r[l.ib])
 		l.planned = true
 	while l.at < l.plan.size():
 		var p: Piece = _stand(l, l.plan[l.at])
@@ -389,6 +429,18 @@ func _clear_of_lower(l: Link, p: Piece) -> bool:
 					for q: Piece in lst:
 						if p.xf.origin.distance_to(q.xf.origin) < p.reach + q.reach + AnvilOutskirts.PLAN_GAP_M and gap(p, q) < AnvilOutskirts.PLAN_GAP_M:
 							return false
+	return true
+
+
+## A round's places are only tried here: a way's plan has kept its own pieces apart already. Two of a
+## kind never stand side by side either. (Taken pieces only: `cands` holds every try.)
+func _clear_of_own(l: Link, p: Piece) -> bool:
+	for q: Piece in l.pieces:
+		var d: float = p.xf.origin.distance_to(q.xf.origin)
+		if d < p.reach + q.reach + ROUND_GAP_M and gap(p, q) < ROUND_GAP_M:
+			return false
+		if p.piece == q.piece and d < 90.0:
+			return false
 	return true
 
 
@@ -568,11 +620,11 @@ func _rebuild(pos: Vector3) -> void:
 	var n_far: int = 0
 	var tris: int = 0
 	for l: Link in links:
-		if l.pieces.is_empty() or link_m(l, d) > VIEW_M + CORRIDOR_M:
+		if l.pieces.is_empty() or link_m(l, d) > TALL_VIEW_M + CORRIDOR_M:
 			continue
 		for p: Piece in l.pieces:
 			var dist: float = p.xf.origin.distance_to(pos)
-			if dist > VIEW_M or (dist > SMALL_VIEW_M and p.size.x < SMALL_M):
+			if dist > TALL_VIEW_M or (dist > VIEW_M and not p.piece in AnvilLandmarks.TALL) or (dist > SMALL_VIEW_M and p.size.x < SMALL_M):
 				continue
 			_in_view.append(p)
 			var far: bool = dist > NEAR_M

@@ -321,12 +321,26 @@ static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) ->
 		"name": str(w.get("name", pid.capitalize())), "type": str(w.get("type", "")), "index": int(w.get("index", 0)),
 		"planet_id": pid, "globe": true, "guessed": guessed, "trade_mult": away_trade_mult(pid, built), "built": built,
 		"ended": VerdanceEnding.over(d.get("flags", {}) as Dictionary),
+		"way_told": _way_told(d.get("flags", {}) as Dictionary, pid),
 		"balance": BigNum.from_serialized((d.get("currencies", {}) as Dictionary).get("cubes", [0.0, 0])).to_float(),
 		"saved_unix": float(d.get("saved_unix", 0.0)), "hub": 0, "hub_level": int(h0.get("hub_level", 1)),
 		"robots": robots, "hubs": hubs, "pct_ok": ok, "pct_n": n, "share": share,
 		"radius": PICTURE_RADIUS, "clean": clean, "levels": levels, "junk_hexes": land - done,
 		"hex_units": maxf(1.0, per_cell * float(n) / float(land)),
 	}
+
+
+## The saved card had come to the step its planet's way onward belongs to (planets[k].leave.story), with every
+## step of today's story before it passed: the landing would find it there too.
+static func _way_told(flags: Dictionary, pid: String) -> bool:
+	var step_id := str(Homeward.leave_def(Homeward.planet_index(pid)).get("story", ""))
+	if step_id == "" or not flags.get("route_ids") is Array:
+		return false
+	var passed: Array = (flags["route_ids"] as Array).slice(0, int(flags.get("objective_step", 0)))
+	if flags.get("route_done") is Array:
+		passed.append_array(flags["route_done"])
+	var ids := Chapters.story_ids(pid)
+	return ids.slice(0, ids.find(step_id)).all(func(id: String) -> bool: return id in passed)
 
 
 ## An older globe save (no crew_regions): its cells (SphereCells.to_dict) give the planet's dirty

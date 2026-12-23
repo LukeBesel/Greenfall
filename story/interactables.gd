@@ -62,6 +62,13 @@ func unregister(anchor: Node3D) -> void:
 			_items.remove_at(i)
 
 
+## Whether something to use with E stands within `metres` of a place, usable at the moment or not.
+func crowds(pos: Vector3, metres: float) -> bool:
+	return _items.any(func(e: Dictionary) -> bool:
+		var n: Variant = e["node"]
+		return is_instance_valid(n) and (n as Node3D).is_inside_tree() and (n as Node3D).global_position.distance_to(pos) < metres)
+
+
 func count() -> int:
 	return _items.size()
 
@@ -80,15 +87,15 @@ func nearest(pos: Vector3) -> Dictionary:
 		var n: Node3D = nv
 		if not n.is_inside_tree() or not n.is_visible_in_tree():  # [camp] hidden parents (unbuilt yard builds) too
 			continue
-		var en: Callable = e["enabled"]
-		if en.is_valid() and not bool(en.call()):
-			continue
 		var d: float = Vector2(n.global_position.x - pos.x, n.global_position.z - pos.z).length()
 		if JunkCube.planet_radius > 0.0:  # [orbB] round planet: distance along the ground
 			var dv: Vector3 = n.global_position - pos
 			var u: Vector3 = pos.normalized()
 			d = (dv - u * dv.dot(u)).length()
 		if d >= float(e["r"]):
+			continue
+		var en: Callable = e["enabled"]  # after the distance: some of them count a whole base's hexes
+		if en.is_valid() and not bool(en.call()):
 			continue
 		# An entry marked "low" (an animal to pet) never takes E from a thing of the job in reach:
 		# a cat sitting by the rocket had the prompt and the key, and the rocket's list did not open.

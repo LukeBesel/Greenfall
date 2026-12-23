@@ -14,7 +14,6 @@ func _ready() -> void:
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_DRAG
-	tooltip_text = tr("Drag to turn  ·  Wheel to zoom")
 	for node: Node in _vp.get_children():
 		if node is MeshInstance3D:
 			node.hide()
@@ -86,6 +85,10 @@ func _process(delta: float) -> void:
 	if absf(stick) > 0.2:
 		_manual = true
 		_angle += stick * delta * 2.4
+	var triggers := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_LEFT)
+	if absf(triggers) > 0.15:
+		_zoom = clampf(_zoom + triggers * delta * 0.6, -0.16, 0.43)
+		_fit()
 	if not _manual and not Settings.reduced_motion:
 		_t += delta
 		_angle = -0.20 + 0.45 * sin(_t * 0.55)

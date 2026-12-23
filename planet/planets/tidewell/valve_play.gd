@@ -48,6 +48,7 @@ func _valve_of(line: int) -> int:
 
 func _dress(k: int) -> void:
 	for old: Node in _valves[k].get_children():
+		_valves[k].remove_child(old)  # _turn looks for the new one's wheel at once
 		old.queue_free()
 	_valves[k].add_child(Props.valve(SIGNS[sign_of(k, count())], done(k)))
 
@@ -94,7 +95,7 @@ func _turn(k: int) -> void:
 	if sign_of(k, count()) != _line():
 		_wrong += 1
 		_shown = _shown or _wrong >= WRONG_SHOWS
-		Audio.play("clank", 0.7, -4.0)
+		Audio.play("tw_mail_valve_stiff")
 		if wheel != null:
 			var back: Tween = wheel.create_tween()
 			back.tween_property(wheel, "rotation:z", 0.9, 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
@@ -104,8 +105,7 @@ func _turn(k: int) -> void:
 	_wrong = 0
 	_shown = false
 	jobs.call("count_done", k)
-	Audio.play("clank", 1.0, -4.0)
-	Audio.play("sweep", 0.8, -4.0)
+	Audio.play("tw_mail_valve_turn")
 	_dress(k)
 	wheel = _valves[k].find_child("Wheel", true, false) as Node3D
 	if wheel != null:

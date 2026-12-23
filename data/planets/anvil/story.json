@@ -61,6 +61,14 @@
     "anvil_disc": "A music disc is under the trash at Tipple Junction.",
     "hub_fly_11": "Switchback Yard. The track zigzags up the bank.",
     "hub_fly_12": "Roundhouse End is the end of the line.",
+    "anvil_nine_wake": "Doors, fuse, brake. Then climb into the cab.",
+    "anvil_nine_shunt": "The board by the points shows the order. Take your time.",
+    "anvil_nine_run1": "Hold forward and let the plough do the work.",
+    "anvil_nine_pots": "Slowly, Lumi. One bay at a time under the loader.",
+    "anvil_nine_water": "The water crane is halfway. Roll up to it gently.",
+    "anvil_nine_run2": "A heavy train takes a while to stop. Let go early.",
+    "anvil_nine_deliver": "Every wagon has a sign, and so has every garden.",
+    "anvil_nine_book": "There's a book on the seat in the cab.",
     "anvil_cutters6": "Six Scrap Cutters. Any Bot Bay can build them.",
     "hub_fly_13": "Blackglass Cut. It shines from a long way off.",
     "hub_fly_14": "Pipe Orchard. I want to see that fruit tree.",
@@ -72,7 +80,14 @@
     "hub_fly_18": "Lantern Court. Let's light it up.",
     "anvil_base5": "Level 5. That's as big as Cinder Gate gets.",
     "hub_fly_19": "The Pour. I can feel the heat from here.",
-    "anvil_count": "The counting robot is at his window. Wave, Lumi."
+    "anvil_count": "The counting robot is at his window. Wave, Lumi.",
+    "anvil_light_yard": "Three covers to pull off. The yard is right beside The Pour.",
+    "anvil_light_copper": "Crane first, then the furnace, then the ladle.",
+    "anvil_light_glass": "Glass likes it low and steady.",
+    "anvil_light_bronze": "Three of copper, one of tin. I'll count with you.",
+    "anvil_light_cold": "Watch the colours. Cool the bright side first.",
+    "anvil_light_steel": "The big one. Follow the mould round.",
+    "anvil_light_on": "The lamp goes on top. The switch is at the foot of the mast."
   },
   "_counting_robot": {"_doc": "The counting robot (COUNTING ROBOT 0001, 'he'). Never seen: no model, no voice, no new character. The player meets him through documents and places only. Each entry: where, what the player finds there, and which text carries it today.", "who": "The mine's last counting robot. Nobody told him the company closed, so he still walks his round and counts. Long ago he found a garden he was meant to report. He counted it and left it alone. Now there are 215.", "trail": [{"at": "Cinder Gate", "sign": "One window is lit in the head office."}, {"at": "Cinder Gate, Coilworks, Furnace Row", "sign": "Edwin Marsh's things. His letter asks someone to tell the counting robot it can stop."}, {"at": "Furnace Row", "sign": "The canteen steps are swept every morning."}, {"at": "Slagback Quarry, Blackglass Cut", "sign": "Flower pots along the slag, each with a number."}, {"at": "The signal tower, level 2", "sign": "WREN hears a second signal: counting."}, {"at": "Roundhouse End", "sign": "Fresh wheel tracks up to the last stop."}, {"at": "Pipe Orchard", "sign": "A fruit tree between the pipes."}, {"at": "Lantern Court", "sign": "Lanterns nobody lit. When they shine, the counting stops for a minute."}, {"at": "The Pour", "sign": "The last furnace, kept burning because nobody told him to stop."}, {"at": "100% clean", "sign": "The furnace goes out (the finish moment) and the clerk's letter comes."}], "props_wanted": ["Numbered clay pots on the Slagback terraces (art request, not built)", "A swept patch and a broom by the Furnace Row canteen (art request, not built)", "One lit window in the Cinder Gate office (art request, not built)"]}
 }

@@ -10,6 +10,7 @@ extends Node
 ## Added by AutoplayBot; never in a normal game.
 
 const STALL_S: float = 3.0
+const HANDS_S: float = 240.0  # a screen the test player's own hands are playing (tools/tw_lost_hands.gd)
 
 var world: Node
 var stalls: int = 0
@@ -35,12 +36,18 @@ func _process(_delta: float) -> void:
 		_was = p
 		_paused_ms = Time.get_ticks_msec()
 		print("[pause-watch] tree %s at %.1f min: %s" % ["PAUSED" if p else "running", _min(), ", ".join(open_screens())])
-	if p and Time.get_ticks_msec() - _paused_ms > int(STALL_S * 1000.0):
+	if p and Time.get_ticks_msec() - _paused_ms > int((HANDS_S if _hands_at_work() else STALL_S) * 1000.0):
 		stalls += 1
 		var what: Array[String] = open_screens()
 		print("[pause-watch] stall %d at %.1f min, closing: %s" % [stalls, _min(), ", ".join(what)])
 		resolve()
 		_paused_ms = Time.get_ticks_msec()
+
+
+## Tidewell's water glass pauses the game and takes longer than STALL_S to play.
+func _hands_at_work() -> bool:
+	var hands: Node = world.find_child("LostHands", true, false) if world != null else null
+	return hands != null and hands.at_work()
 
 
 func _min() -> float:

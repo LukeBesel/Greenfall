@@ -15,6 +15,8 @@ extends RefCounted
 ##   --whole-game=visit --whole-game-to=0
 ##       flies to a planet Lumi has been to, by the map, and checks its crew and pay. STAGED with
 ##       --whole-game-away=SECONDS: that much more time away is counted before the flight.
+##   --whole-game=parcel --parcels [--parcel=ID] [--parcel-shots=/abs/dir] [--parcel-anew]
+##       a parcel between worlds from a save that has opened the way on (tools/parcels/play.gd).
 ##   --whole-game=clean [--whole-game-share=0.5]
 ##       STAGED: every hex that counts on this planet is handed over except one. Lumi clears that one with
 ##       the scoop key, then the planet's finish moment, quit and Continue. With a share, only that much
@@ -59,6 +61,8 @@ static func run_dev(so: SliceOrbit) -> void:
 			await _clean(so)
 		"home":
 			await _home(so)
+		"parcel":
+			await (load("res://tools/parcels/play.gd") as GDScript).call("run", so)
 		"visit":
 			await _visit(so, int(DevHooks.get_f("whole-game-to", 0.0)))
 		_:

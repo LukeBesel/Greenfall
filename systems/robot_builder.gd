@@ -564,7 +564,7 @@ func _salvage_find(r: Robot, sc: Dictionary) -> void:
 		GameState.inc_stat("builder_salvage_finds")
 		add_part("lucky_clover")
 		EventBus.toast.emit(tr("%s spotted something green in the trash: a Lucky Clover!") % r.robot_name, "story")
-		Audio.play("detector", 1.4, -10.0)
+		Audio.play("detector", 1.4, -18.0)
 
 
 ## --builder-shot: a fixed camera for screenshots. --bshot-cam=x,y,z camera position,

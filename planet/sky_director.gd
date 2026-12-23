@@ -706,7 +706,7 @@ func _apply_sphere_inner() -> void:
 		companion.light_energy *= 1.0 - 0.35 * rain
 		env.fog_density *= 1.0 + 1.6 * rain
 		env.fog_light_color = env.fog_light_color.lerp(Color(0.62, 0.66, 0.72) * lerpf(0.3, 1.0, day), 0.5 * rain)
-	_apply_planet_light(day, night, clarity)
+	_apply_planet_light(day, night, clarity, maxf(e.length() - planet_radius, 0.0))
 	# At grazing angles both the orange key and its reflected sky light the wet
 	# road. Compress this overlap without changing a planet's night lighting.
 	var light_grade: Dictionary = planet_sky.get("light", {})
@@ -773,7 +773,7 @@ static func _uniform_value(v: Variant) -> Variant:
 
 ## [sky] Per-planet light: "_clean" shader keys ease toward their healed value with clarity;
 ## "light" multiplies the key, fill and fog colours (day and night) and scales fog and exposure.
-func _apply_planet_light(day: float, night: float, k: float) -> void:
+func _apply_planet_light(day: float, night: float, k: float, above: float = 0.0) -> void:
 	if planet_sky.is_empty():
 		return
 	var sh: Dictionary = planet_sky.get("shader", {})
@@ -806,6 +806,10 @@ func _apply_planet_light(day: float, night: float, k: float) -> void:
 	var fog_n: Color = _col(lt.get("fog_night", []), Color.WHITE)
 	env.fog_light_color *= fog_n.lerp(fog_d, day)
 	env.fog_density *= lerpf(float(lt.get("fog_mult", 1.0)), float(lt.get("fog_mult_clean", lt.get("fog_mult", 1.0))), k)
+	# From a roof or a hill the far edge of the land stood dark and hard on the pale band behind it: there
+	# the haze thickens a little (fog_lift), and is back to the usual by the height of a take-off.
+	if lt.has("fog_lift"):
+		env.fog_density *= lerpf(1.0, float(lt["fog_lift"]), smoothstep(6.0, 26.0, above) * (1.0 - smoothstep(60.0, 120.0, above)))
 	env.tonemap_exposure *= lerpf(float(lt.get("exposure_night", 1.0)), float(lt.get("exposure_day", 1.0)), day)
 	moon.light_energy *= float(lt.get("moon_energy", 1.0))
 	moon.light_color = MOON_KEY * _col(lt.get("moon", []), Color.WHITE)  # (set once in setup: never *=)
