@@ -5099,7 +5099,7 @@ msgstr "{interact}で拾って、ベールをはかりまで運ぼう。"
 
 #: story/objectives.gd:973
 msgid "Press {cube} on the check. One Perfect adds %d cubes after %d bales."
-msgstr "チェックで{cube}を押そう。パーフェクトが1回あれば+%dキューブ。もらえるのはベール%d個の後。"
+msgstr "チェックで{cube}を押そう。パーフェクト1回で+%dキューブ（ベール%d個の後）。"
 
 #: story/objectives.gd:975
 msgid "Perfect! {cube} to bale. Burn one more for +%d cubes."
