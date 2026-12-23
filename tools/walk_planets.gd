@@ -17,6 +17,7 @@ extends RefCounted
 ## --walk-planets-all: after Verdance, on through every planet (Ochre, Tidewell with its Mk VI drive,
 ## Rime, Anvil), each landing checked (money, crew, card, input, departures saved at each threshold).
 ## --walk-planets-tool: nothing staged, the real trip for Ochre's tool from a save after the ending (tools/tool_trip.gd).
+## --walk-planets-crews: STAGED, finished crews move on by themselves (tools/crews_move_check.gd).
 ## This is a staged integration check, not a measurement of human play time.
 ## Give the player the first six stations, crew and drive money, then mark
 ## counted land clean on the actual globe. No HUD override on Verdance.
@@ -75,6 +76,10 @@ static func run_dev(so: SliceOrbit) -> void:
 	EventBus.toast.connect(func(t: String, _k: String) -> void: _toasts.append(t))
 	if DevHooks.has("walk-planets-tool"):  # the real trip for the Deep Drill (tools/tool_trip.gd)
 		await (load("res://tools/tool_trip.gd") as GDScript).call("run", so)
+		_end(tree)
+		return
+	if DevHooks.has("walk-planets-crews"):  # finished crews move on, on any planet (tools/crews_move_check.gd)
+		await (load("res://tools/crews_move_check.gd") as GDScript).call("run", so)
 		_end(tree)
 		return
 	if DevHooks.has("walk-planets-return"):

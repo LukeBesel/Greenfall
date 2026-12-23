@@ -32,7 +32,8 @@ func test_the_sled_leaves_e_to_a_nearer_rocket_and_to_the_rocket_after_the_ride(
 	w.add_child(w.interactables)
 	var rocket := Node3D.new()
 	w.add_child(rocket)
-	w.interactables.register(rocket, 6.0, "E   Rocket", func() -> void: pass)
+	var entry := w.interactables.register(rocket, 6.0, "E   Rocket", func() -> void: pass)
+	entry["over_sled"] = true
 	var p := Patch.new()
 	p.sphere_motor = SphereMotor.new()
 	p.world = w
@@ -54,6 +55,9 @@ func test_the_sled_leaves_e_to_a_nearer_rocket_and_to_the_rocket_after_the_ride(
 	s._process(0.1)
 	p.global_position = s.global_position + Vector3(-1, 0, 0)
 	assert_true(s.takes_e(), "back at the sled, he rides again")
+	entry.erase("over_sled")
+	rocket.global_position = p.global_position
+	assert_true(s.takes_e(), "any other machine leaves E to the sled, and the screen says so")
 	if had:
 		GameState.upgrades[HoverSled.UPGRADE_ID] = saved
 	else:
