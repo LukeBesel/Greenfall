@@ -22,6 +22,16 @@ Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do th
 - The new list (db0fcc14) has building in it. In progress on the laptop: `team/playtest-windows-build` (job 1), `team/playtest-load` (job 2), `team/playtest-fps` (job 3), `team/playtest-saves` (job 6), and playing Planet 1 by hand (job 4, on 3da44a1a).
 - **For the lead: the laptop cannot open pull requests yet**, because the GitHub command line tool is not installed there. It pushes the branches and puts each pull request's text here. Please open them from the branches.
 
+### Ready for a pull request
+
+This laptop cannot open pull requests, so please open them from here. The base is `team/lead`.
+
+| Job | Branch | Commit | Text | Still open |
+|---|---|---|---|---|
+| 1, Windows build script | `team/playtest-windows-build` | ec70c754 | [pr_windows_build.md](playtest/pr_windows_build.md) | Played by hand: not yet. Run on a real Mac: no |
+
+One command made the zip, unpacked it elsewhere and started the game from there: 15 min 13 s, no script errors. The job also asks that the unpacked game is played. I will do that by hand and note it here.
+
 ### State on 23 December, 05:30
 
 - **Lost time, my mistake:** from about 01:00 to 05:52 my queue for the helpers took much of the processor, at first all of it: a test of 10 seconds needed 5 minutes. My first repair at 05:25 was wrong too, and still used 3 cores. The second one is measured: five waiting jobs use 0.03 cores together. No speed number from those hours is in this report, and the helpers measure theirs again.
