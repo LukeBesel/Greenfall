@@ -27350,11 +27350,29 @@ msgstr "种红树的那天下着雨。最后一条船一直等到他们种完。
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}。"
 
-#~ msgid "Clean 15% of Ochre"
-#~ msgstr "把 Ochre 清理到 15%"
+#~ msgid "Five buckets, all back in a row. The wheel can dig again."
+#~ msgstr "五个矿斗，又排成一排了。斗轮可以重新挖掘了。"
 
-#~ msgid "Ochre to 15%"
-#~ msgstr "Ochre 到 15%"
+#~ msgid "The points are set. The wagons can roll down now."
+#~ msgstr "道岔都扳好了。货车现在可以滑下去了。"
+
+#~ msgid "Not one squeak left. The engines can roll out now."
+#~ msgstr "一点吱嘎声都没有了。机车可以开出去了。"
+
+#~ msgid "Nine fruit trees in a row. It's a real orchard now."
+#~ msgstr "九棵果树排成一行。现在这里是真正的果园了。"
+
+#~ msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
+#~ msgstr "这座工厂把钢轧得像丝带一样薄。这里的钢卷能压出好捆包。"
+
+#~ msgid "Find Edwin's logbooks: %d / %d"
+#~ msgstr "找到埃德温的账簿：%d / %d"
+
+#~ msgid "Clear the marked hex. One of Edwin's logbooks is under it."
+#~ msgstr "清理标记的六角格。下面有一本埃德温的账簿。"
+
+#~ msgid "All six logbooks have gone up. He can stop counting from memory."
+#~ msgstr "六本账簿都送上去了。他不用再凭记忆数数了。"
 
 #~ msgid "Clean 3% of Rime"
 #~ msgstr "把 Rime 清理到 3%"
@@ -27407,29 +27425,11 @@ msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}
 #~ msgid "A little more, and the crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
 #~ msgstr "再清理一点，剩下的就能交给队伍了。我在挖泥船的日志里发现了点东西，Lumi。关于 Rime。"
 
-#~ msgid "Five buckets, all back in a row. The wheel can dig again."
-#~ msgstr "五个矿斗，又排成一排了。斗轮可以重新挖掘了。"
+#~ msgid "Clean 15% of Ochre"
+#~ msgstr "把 Ochre 清理到 15%"
 
-#~ msgid "The points are set. The wagons can roll down now."
-#~ msgstr "道岔都扳好了。货车现在可以滑下去了。"
-
-#~ msgid "Not one squeak left. The engines can roll out now."
-#~ msgstr "一点吱嘎声都没有了。机车可以开出去了。"
-
-#~ msgid "Nine fruit trees in a row. It's a real orchard now."
-#~ msgstr "九棵果树排成一行。现在这里是真正的果园了。"
-
-#~ msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
-#~ msgstr "这座工厂把钢轧得像丝带一样薄。这里的钢卷能压出好捆包。"
-
-#~ msgid "Find Edwin's logbooks: %d / %d"
-#~ msgstr "找到埃德温的账簿：%d / %d"
-
-#~ msgid "Clear the marked hex. One of Edwin's logbooks is under it."
-#~ msgstr "清理标记的六角格。下面有一本埃德温的账簿。"
-
-#~ msgid "All six logbooks have gone up. He can stop counting from memory."
-#~ msgstr "六本账簿都送上去了。他不用再凭记忆数数了。"
+#~ msgid "Ochre to 15%"
+#~ msgstr "Ochre 到 15%"
 
 #~ msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
 #~ msgstr "地上画好了路线。Haul Bug 跑得更快，还能多运一个捆包。"

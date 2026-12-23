@@ -27379,11 +27379,29 @@ msgstr "An dem Tag, als sie die Mangroven pflanzten, regnete es. Das letzte Boot
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "Sie wussten, dass sie sie nie groß sehen würden. Du hast sie gesehen, {name}."
 
-#~ msgid "Clean 15% of Ochre"
-#~ msgstr "Säubere 15 % von Ochre"
+#~ msgid "Five buckets, all back in a row. The wheel can dig again."
+#~ msgstr "Fünf Schaufeln, alle wieder in einer Reihe. Das Rad kann wieder graben."
 
-#~ msgid "Ochre to 15%"
-#~ msgstr "Ochre zu 15 %"
+#~ msgid "The points are set. The wagons can roll down now."
+#~ msgstr "Die Weichen sind gestellt. Jetzt können die Wagen hinunterrollen."
+
+#~ msgid "Not one squeak left. The engines can roll out now."
+#~ msgstr "Kein Quietschen mehr. Die Loks können jetzt hinausrollen."
+
+#~ msgid "Nine fruit trees in a row. It's a real orchard now."
+#~ msgstr "Neun Obstbäume in einer Reihe. Jetzt ist es ein richtiger Obstgarten."
+
+#~ msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
+#~ msgstr "Dieses Werk walzte Stahl so dünn wie Geschenkband. Aus den Rollen werden gute Ballen."
+
+#~ msgid "Find Edwin's logbooks: %d / %d"
+#~ msgstr "Finde Edwins Kontobücher: %d / %d"
+
+#~ msgid "Clear the marked hex. One of Edwin's logbooks is under it."
+#~ msgstr "Mach das markierte Hexfeld sauber. Darunter liegt eins von Edwins Kontobüchern."
+
+#~ msgid "All six logbooks have gone up. He can stop counting from memory."
+#~ msgstr "Alle sechs Kontobücher sind oben. Er muss nicht mehr aus dem Kopf zählen."
 
 #~ msgid "Clean 3% of Rime"
 #~ msgstr "Säubere 3 % von Rime"
@@ -27436,29 +27454,11 @@ msgstr "Sie wussten, dass sie sie nie groß sehen würden. Du hast sie gesehen, 
 #~ msgid "A little more, and the crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
 #~ msgstr "Noch ein bisschen, dann schaffen es die Teams allein. Ich habe etwas in den Logbüchern der Bagger gefunden, Lumi. Über Rime."
 
-#~ msgid "Five buckets, all back in a row. The wheel can dig again."
-#~ msgstr "Fünf Schaufeln, alle wieder in einer Reihe. Das Rad kann wieder graben."
+#~ msgid "Clean 15% of Ochre"
+#~ msgstr "Säubere 15 % von Ochre"
 
-#~ msgid "The points are set. The wagons can roll down now."
-#~ msgstr "Die Weichen sind gestellt. Jetzt können die Wagen hinunterrollen."
-
-#~ msgid "Not one squeak left. The engines can roll out now."
-#~ msgstr "Kein Quietschen mehr. Die Loks können jetzt hinausrollen."
-
-#~ msgid "Nine fruit trees in a row. It's a real orchard now."
-#~ msgstr "Neun Obstbäume in einer Reihe. Jetzt ist es ein richtiger Obstgarten."
-
-#~ msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
-#~ msgstr "Dieses Werk walzte Stahl so dünn wie Geschenkband. Aus den Rollen werden gute Ballen."
-
-#~ msgid "Find Edwin's logbooks: %d / %d"
-#~ msgstr "Finde Edwins Kontobücher: %d / %d"
-
-#~ msgid "Clear the marked hex. One of Edwin's logbooks is under it."
-#~ msgstr "Mach das markierte Hexfeld sauber. Darunter liegt eins von Edwins Kontobüchern."
-
-#~ msgid "All six logbooks have gone up. He can stop counting from memory."
-#~ msgstr "Alle sechs Kontobücher sind oben. Er muss nicht mehr aus dem Kopf zählen."
+#~ msgid "Ochre to 15%"
+#~ msgstr "Ochre zu 15 %"
 
 #~ msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
 #~ msgstr "Aufgemalte Linien weisen den Weg. Haul Bugs fahren schneller und tragen einen Ballen mehr."

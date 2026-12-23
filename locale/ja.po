@@ -27350,11 +27350,29 @@ msgstr "マングローブを植えた日は、雨だった。最後の船は、
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "育った姿は見られないと、みんな知っていたんだ。きみは見たよね、{name}。"
 
-#~ msgid "Clean 15% of Ochre"
-#~ msgstr "Ochreの15%をきれいにする"
+#~ msgid "Five buckets, all back in a row. The wheel can dig again."
+#~ msgstr "バケットが5つ、またきれいに並んだ。これでホイールはまた掘れるね。"
 
-#~ msgid "Ochre to 15%"
-#~ msgstr "Ochreを15%に"
+#~ msgid "The points are set. The wagons can roll down now."
+#~ msgstr "ポイントは全部切り替わった。これで貨車が下りられる。"
+
+#~ msgid "Not one squeak left. The engines can roll out now."
+#~ msgstr "もうどこもきしまない。機関車はいつでも出発できるよ。"
+
+#~ msgid "Nine fruit trees in a row. It's a real orchard now."
+#~ msgstr "果物の木が九本並んだ。これで本物の果樹園だね。"
+
+#~ msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
+#~ msgstr "この工場はリボンのように薄い鋼を作っていた。ここのコイルはいいベールになる。"
+
+#~ msgid "Find Edwin's logbooks: %d / %d"
+#~ msgstr "エドウィンの帳簿を見つけよう：%d / %d"
+
+#~ msgid "Clear the marked hex. One of Edwin's logbooks is under it."
+#~ msgstr "印の付いたヘックスを片づけよう。その下にエドウィンの帳簿が1冊あるよ。"
+
+#~ msgid "All six logbooks have gone up. He can stop counting from memory."
+#~ msgstr "六冊とも上に届いたよ。もう記憶だけで数えなくていいんだ。"
 
 #~ msgid "Clean 3% of Rime"
 #~ msgstr "Rimeの3%をきれいにする"
@@ -27407,29 +27425,11 @@ msgstr "育った姿は見られないと、みんな知っていたんだ。き
 #~ msgid "A little more, and the crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
 #~ msgstr "あと少しで、ここはクルーに任せられる。浚渫船の記録で見つけたものがあるんだ、Lumi。Rimeのことだよ。"
 
-#~ msgid "Five buckets, all back in a row. The wheel can dig again."
-#~ msgstr "バケットが5つ、またきれいに並んだ。これでホイールはまた掘れるね。"
+#~ msgid "Clean 15% of Ochre"
+#~ msgstr "Ochreの15%をきれいにする"
 
-#~ msgid "The points are set. The wagons can roll down now."
-#~ msgstr "ポイントは全部切り替わった。これで貨車が下りられる。"
-
-#~ msgid "Not one squeak left. The engines can roll out now."
-#~ msgstr "もうどこもきしまない。機関車はいつでも出発できるよ。"
-
-#~ msgid "Nine fruit trees in a row. It's a real orchard now."
-#~ msgstr "果物の木が九本並んだ。これで本物の果樹園だね。"
-
-#~ msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
-#~ msgstr "この工場はリボンのように薄い鋼を作っていた。ここのコイルはいいベールになる。"
-
-#~ msgid "Find Edwin's logbooks: %d / %d"
-#~ msgstr "エドウィンの帳簿を見つけよう：%d / %d"
-
-#~ msgid "Clear the marked hex. One of Edwin's logbooks is under it."
-#~ msgstr "印の付いたヘックスを片づけよう。その下にエドウィンの帳簿が1冊あるよ。"
-
-#~ msgid "All six logbooks have gone up. He can stop counting from memory."
-#~ msgstr "六冊とも上に届いたよ。もう記憶だけで数えなくていいんだ。"
+#~ msgid "Ochre to 15%"
+#~ msgstr "Ochreを15%に"
 
 #~ msgid "Painted lines to follow. Haul Bugs drive faster and carry one more."
 #~ msgstr "地面に引いたラインが道しるべ。Haul Bugが速くなり、ベールをもう1つ運べる。"
