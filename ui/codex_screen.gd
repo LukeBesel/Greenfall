@@ -444,43 +444,62 @@ func _build_codex() -> Control:
 
 
 # --- Visions: what the old TVs showed (story/vision_tvs.gd) ------------------------------------
-# Their own list under the entries, numbered by age, not counted with them: five rare finds that
-# nothing asks for. A found one plays again from here.
+# Their own list under the entries, numbered by age, not counted with them: a few rare finds on each
+# planet that nothing asks for. A found one plays again from here, on whatever planet Lumi is.
 
 const VISION_COLOR := Color(0.66, 0.84, 0.95)
 # l10n:begin
-const VISION_HINT: String = "Somewhere in the junk, an old TV still flickers."
+const VISION_HINT: String = "Somewhere in the trash, an old TV flickers."
 # l10n:end
 
 
-## The button and entry to show first ({} on a save that has found none and lists none).
+## The planets whose visions are listed: the first one always, a later one once Lumi has been there
+## or has seen a vision of it.
+static func vision_planets() -> Array[String]:
+	var out: Array[String] = []
+	for pid: String in VisionTvs.planets():
+		var k: int = Homeward.planet_index(pid)
+		if k == 0 or pid == VisionTvs.here():
+			out.append(pid)
+		elif not OnePlanet.planet_closed(pid) and (Homeward.world_of(k) >= 0 or not VisionTvs.found_ids(pid).is_empty()):
+			out.append(pid)
+	return out
+
+
+## The button and entry to show first ({} when no planet has any).
 func _build_visions(list: VBoxContainer, wanted: String) -> Dictionary:
 	var pick: Dictionary = {}
-	var all: Array = VisionTvs.visions()
-	if all.is_empty():
+	var planets: Array[String] = vision_planets()
+	if planets.is_empty():
 		return pick
+	var count := Vector2i.ZERO
+	for pid: String in planets:
+		count += Vector2i(VisionTvs.found_ids(pid).size(), VisionTvs.total(pid))
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
 	list.add_child(head)
 	head.add_child(ResearchIcons.IconView.new("star", 26, VISION_COLOR))
 	head.add_child(UITheme.label(tr("Visions on old TVs").to_upper(), 15, VISION_COLOR))
-	head.add_child(UITheme.label("%d / %d" % [VisionTvs.found_ids().size(), VisionTvs.total()], 13, UITheme.MUTED))
-	var flow := HFlowContainer.new()
-	flow.add_theme_constant_override("h_separation", 8)
-	flow.add_theme_constant_override("v_separation", 8)
-	list.add_child(flow)
-	for v: Dictionary in all:
-		var e: Dictionary = {"key": "vision:" + str(v["id"]), "cat": "visions", "id": str(v["id"]), "name": str(v["name"]), "desc": str(v["desc"]),
-			"age": int(v["age"]), "hint": VISION_HINT}
-		var got: bool = VisionTvs.is_found(str(v["id"]))
-		var b := _entry_button(e, VISION_COLOR)
-		b.pressed.connect(func() -> void:
-			if VisionTvs.is_found(str(e["id"])) and Settings.last_input_pad:
-				_watch_vision(str(e["id"])))
-		flow.add_child(b)
-		if pick.is_empty() or (e["key"] == wanted and got):
-			pick = {"button": b, "entry": e, "wanted": e["key"] == wanted and got}
-	_fit_tiles(flow, 150.0)
+	head.add_child(UITheme.label("%d / %d" % [count.x, count.y], 13, UITheme.MUTED))
+	for pid: String in planets:
+		if planets.size() > 1:
+			list.add_child(UITheme.label(Homeward.planet_name(Homeward.planet_index(pid)).to_upper(), 12, UITheme.MUTED))
+		var flow := HFlowContainer.new()
+		flow.add_theme_constant_override("h_separation", 8)
+		flow.add_theme_constant_override("v_separation", 8)
+		list.add_child(flow)
+		for v: Dictionary in VisionTvs.visions(pid):
+			var e: Dictionary = {"key": "vision:" + str(v["id"]), "cat": "visions", "id": str(v["id"]), "name": str(v["name"]), "desc": str(v["desc"]),
+				"age": int(v["age"]), "hint": VISION_HINT}
+			var got: bool = VisionTvs.is_found(str(v["id"]))
+			var b := _entry_button(e, VISION_COLOR)
+			b.pressed.connect(func() -> void:
+				if VisionTvs.is_found(str(e["id"])) and Settings.last_input_pad:
+					_watch_vision(str(e["id"])))
+			flow.add_child(b)
+			if pick.is_empty() or (e["key"] == wanted and got):
+				pick = {"button": b, "entry": e, "wanted": e["key"] == wanted and got}
+		_fit_tiles(flow, 150.0)
 	return pick
 
 
@@ -1074,7 +1093,7 @@ func _build_stats() -> Control:
 		[Color(0.6, 0.86, 1.0), tr("Pure bales"), _int(st.get("pure_cubes", 0))],
 		[UITheme.GOLD, tr("Perfect bales"), _int(st.get("perfect_cubes", 0))],
 		[UITheme.MUTED, tr("Lumpy bales"), _int(st.get("lumpy_cubes", 0))],
-		[UITheme.GOLD, tr("Bales cashed in"), _int(st.get("cubes_cashed", 0))],
+		[UITheme.GOLD, tr("Bales burned"), _int(st.get("cubes_cashed", 0))],
 		# TRANSLATORS: a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
 		[UITheme.GOLD, tr("{money} earned").format({"money": Currencies.local_name()}), Currencies.have_text(BigNum.from_serialized(st.get("cubes_earned_total", [0.0, 0])).to_float())],  # [planets-money]
 	])
@@ -1090,7 +1109,7 @@ func _build_stats() -> Control:
 	])
 	var entries := _entry_counts()
 	_stat_card(grid, tr("Exploring"), "", [
-		[UITheme.CREAM, tr("Distance traveled"), _dist(float(st.get("distance_m", 0.0)))],
+		[UITheme.CREAM, tr("Distance covered"), _dist(float(st.get("distance_m", 0.0)))],
 		[Color(0.5, 0.85, 1.0), tr("Memory shards read"), _int(st.get("shards_found", 0))],
 		[Color(0.83, 0.61, 1.0), tr("Codex entries"), "%d / %d" % [entries.x, entries.y]],
 		[UITheme.MUTED, tr("Time played"), _time(float(st.get("time_played", 0.0)))],

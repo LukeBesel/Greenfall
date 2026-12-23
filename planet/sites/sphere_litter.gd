@@ -51,7 +51,7 @@ const KINDS: Array = [
 	[0.16, 0.11, 0.9, 0.5], [0.30, 0.30, 0.8, 2.4], [0.11, 0.08, 0.6, 2.6], [0.12, 0.07, 0.8, 0.5],
 	[0.26, 0.26, 1.0, 2.2], [0.36, 0.28, 0.5, 0.08], [0.09, 0.24, 0.8, 0.3], [0.24, 0.22, 0.4, 0.7],  # [junk2] the grit clump was 0.5 m and common in the gaps: dark discs like manhole covers
 ]
-const ITEM_SLOTS: Array[int] = [1, 2, 1, 2, 3, 1, 2, 3, 1]  # the nine tiny-item draws -> bottle, can, tin
+const ITEM_SLOTS: Array[int] = [1, 2, 1, 2, 3, 2, 2, 3, 1]  # the nine tiny-item draws -> bottle, can, tin
 const LOGIC_MESHES: int = 13  # the piece stream still draws among 4 sheets + 9 items
 # The four triangles of a sheet meet at a fold. Receipts lie flat, scrunched
 # paper and packaging have volume. In the same order as the painted atlas.
@@ -477,7 +477,7 @@ func _compute_cell(c: int) -> Dictionary:
 			m = 0
 		elif _art:
 			m = ITEM_SLOTS[m - 4]
-			var upright := tilt < -0.19 and street.y >= 0.0
+			var upright := tilt < -0.244 and street.y >= 0.0  # about one in a hundred still stands
 			if not upright:
 				bas *= Basis(Vector3.RIGHT, PI * 0.5)
 			scl *= 1.0 + street.y * 0.23

@@ -85,7 +85,7 @@ func test_fold_and_cost_dicts() -> void:
 	assert_true(GameState.can_afford_all({"cubes": 10, "sheet_metal": 5}))
 	assert_true(GameState.spend_all({"cubes": 10, "sheet_metal": 5}))
 	assert_almost_eq(_f("cubes") + _f("parts"), 0.0, 0.001)
-	assert_eq(Currencies.cost_text({"parts": 40, "cubes": 1500}), "1,500 cubes  ·  40 parts".replace("1,500", Settings.fmt(BigNum.from_float(1500))))
+	assert_eq(Currencies.cost_text({"parts": 40, "cubes": 1500}), "1,500 cubes  ·  40 Parts".replace("1,500", Settings.fmt(BigNum.from_float(1500))))
 
 
 func test_migrate_v1_save_to_three_currencies() -> void:

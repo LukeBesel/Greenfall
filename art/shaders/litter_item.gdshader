@@ -16,6 +16,8 @@ varying vec3 paint;
 varying float contact;
 varying float haze;
 varying flat float is_bottle;
+varying flat vec4 make;  // one of several kinds: 0 PET, 1 glass, 2 detergent, 3 jar / 0 drink, 1 flat, 2 rusted; its seed; its grime
+varying flat vec3 body;
 
 void vertex() {
 	is_bottle = pair ? 1.0 - step(0.5, INSTANCE_CUSTOM.x) : (bottle ? 1.0 : 0.0);
@@ -31,8 +33,48 @@ void vertex() {
 	} else if (key > 0.83) {
 		paint = vec3(0.49, 0.31, 0.10);
 	}
+	// The same mesh as other things people throw away. All of it by scale about the ground it
+	// lies on: no more draws, no more triangles.
+	bool stands = abs(dot(MODEL_MATRIX[1].xyz, origin)) > abs(dot(MODEL_MATRIX[2].xyz, origin));
+	float kind = fract(key * 23.7);
+	make = vec4(0.0, key, 0.55 + 0.45 * fract(key * 61.3), 0.0);
+	vec3 form = vec3(1.0);  // across, along, off the ground
+	body = vec3(0.20, 0.235, 0.215);
+	if (is_bottle > 0.5) {
+		if (kind < 0.34) {
+			form = vec3(1.22, 0.92, 0.55);  // a trodden water bottle
+		} else if (kind < 0.62) {
+			make.x = 1.0;
+			body = fract(key * 97.0) < 0.6 ? vec3(0.10, 0.048, 0.018) : vec3(0.04, 0.088, 0.045);
+			paint = mix(paint, vec3(0.42, 0.37, 0.27), 0.7);
+			form = vec3(0.94, 1.08, 0.94);
+		} else if (kind < 0.82) {
+			make.x = 2.0;
+			body = mix(paint, vec3(0.40, 0.37, 0.30), 0.45);
+			form = vec3(1.38, 1.0, 0.86);
+		} else {
+			make.x = 3.0;
+			body = vec3(0.17, 0.165, 0.13);
+			paint = vec3(0.21, 0.11, 0.05);
+			form = vec3(1.28, 0.56, 1.28);
+		}
+	} else if (kind < 0.3) {
+		make.x = 1.0;
+		form = vec3(1.2, 0.95, 0.42);
+	} else if (kind < 0.55) {
+		make.x = 2.0;
+		paint = vec3(0.20, 0.095, 0.045);
+		form = vec3(1.16, 0.8, 1.16);
+	}
 	local = VERTEX;
-	local.y = (VERTEX.y - box.x) / max(0.01, box.y - box.x);
+	if (stands) {
+		VERTEX = vec3(VERTEX.x * form.x, box.x + (VERTEX.y - box.x) * form.y, VERTEX.z * form.x);
+		NORMAL = normalize(NORMAL / form.xyx);
+	} else {
+		VERTEX = vec3(VERTEX.x * form.x, VERTEX.y * form.y, box.z - (box.z - VERTEX.z) * form.z);
+		NORMAL = normalize(NORMAL / form);
+	}
+	local.y = (local.y - box.x) / max(0.01, box.y - box.x);
 	float metres = distance(origin, CAMERA_POSITION_WORLD);
 	float d = metres / fade_to;
 	// At a few pixels across, a bottle's rim or a tin's label can fill
@@ -42,7 +84,7 @@ void vertex() {
 	float tiny = (1.0 - smoothstep(1.8, 5.4, pixels)) * smoothstep(7.0, 14.0, metres);
 	haze = max(smoothstep(0.25, 0.82, d), 0.86 * tiny);
 	// Compare both axes, so a rolled can stays rolled on a sloping bank.
-	bool upright = abs(dot(MODEL_MATRIX[1].xyz, origin)) > abs(dot(MODEL_MATRIX[2].xyz, origin));
+	bool upright = stands;
 	float floor_z = upright ? box.x : box.z;
 	contact = upright ? VERTEX.y - box.x : box.z - VERTEX.z;
 	// Keep the bottom planted as a subpixel item disappears.
@@ -63,14 +105,21 @@ void fragment() {
 	vec3 label = mix(paint, vec3(0.73, 0.675, 0.53), seam);
 	vec3 col = mix(label, vec3(0.46, 0.45, 0.405), rim);
 	if (glass) {
-		col = mix(vec3(0.29, 0.39, 0.41), label, panel);
+		col = mix(body, label, panel * (make.x > 2.5 ? 0.0 : (make.x > 1.5 ? 0.8 : 1.0)));
 		col = mix(col, paint, smoothstep(0.91 - aa, 0.91 + aa, local.y));
+	} else if (make.x > 1.5) {
+		col = mix(paint, vec3(0.27, 0.225, 0.18), 0.5 * rim);
 	}
 	float seat = smoothstep(0.0, 0.062, contact);
 	col = mix(col, baked, 0.34) * (0.38 + 0.62 * seat);
+	// Street mud: caked on in patches, thickest where it lies on the ground.
+	float cake = sin(local.x * 88.0 + make.y * 40.0) * sin(local.y * 8.0 + make.y * 71.0) + 0.6 * sin(local.z * 131.0 + local.y * 17.0 + make.y * 23.0);
+	float mud = make.z * (0.34 + 0.5 * smoothstep(-0.15, 0.75, cake)) + 0.3 * (1.0 - smoothstep(0.0, 0.045, contact));
+	mud = clamp(mud, 0.0, 0.9);
+	col = mix(col, vec3(0.135, 0.112, 0.085) * (0.5 + 0.5 * seat), mud);
 	ALBEDO = mix(col, vec3(0.16, 0.14, 0.115), haze * 0.85);
-	ROUGHNESS = mix(glass ? 0.36 : 0.43, 0.94, haze);
-	SPECULAR = mix(0.37, 0.08, haze) * (0.3 + 0.7 * seat);
-	METALLIC = glass ? 0.0 : (0.15 + 0.45 * rim) * (1.0 - haze) * seat;
+	ROUGHNESS = mix(glass ? 0.36 : 0.43, 0.94, max(haze, mud));
+	SPECULAR = mix(0.37, 0.08, max(haze, mud * 0.8)) * (0.3 + 0.7 * seat);
+	METALLIC = glass ? 0.0 : (0.15 + 0.45 * rim) * (1.0 - haze) * (1.0 - mud) * (make.x > 1.5 ? 0.3 : 1.0) * seat;
 	AO = 0.46 + seat * 0.54;
 }

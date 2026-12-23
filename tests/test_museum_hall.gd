@@ -66,7 +66,7 @@ func _find_everything() -> void:
 	GameState.flags["museum_eggs"] = Codex.egg_defs().map(func(e: Dictionary) -> String: return str(e["id"]))
 	GameState.flags["trinkets"] = Collection.defs().map(func(d: Dictionary) -> String: return str(d["id"]))
 	GameState.flags["shards_found"] = (Economy.read_json("res://data/shards.json")["shards"] as Array).map(func(d: Dictionary) -> String: return str(d["id"]))
-	GameState.flags["visions_found"] = VisionTvs.visions().map(func(d: Dictionary) -> String: return str(d["id"]))
+	GameState.flags["visions_found"] = Museum.vision_ids()
 	for id: String in Tunes.listed():
 		if not Tunes.is_found(id):
 			(Tunes.st()["found"] as Array).append(id)
