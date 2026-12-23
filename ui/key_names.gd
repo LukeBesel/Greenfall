@@ -20,6 +20,9 @@ const ACTION_NAMES: Dictionary = {
 ## Display servers that can map a physical key to the layout's key.
 const LAYOUT_SERVERS: Array[String] = ["Windows", "macOS", "X11", "Wayland"]
 
+## Tests: physical key -> the key a made-up keyboard has there.
+static var pretend: Dictionary = {}
+
 
 static func code_of(k: InputEventKey) -> Key:
 	return k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
@@ -29,10 +32,27 @@ static func code_of(k: InputEventKey) -> Key:
 static func layout_key(k: InputEventKey) -> Key:
 	if k.physical_keycode == KEY_NONE:
 		return k.keycode
-	if not DisplayServer.get_name() in LAYOUT_SERVERS:
+	if pretend.has(k.physical_keycode):
+		return pretend[k.physical_keycode]
+	var server := DisplayServer.get_name()
+	if not server in LAYOUT_SERVERS:
 		return k.physical_keycode
 	var lk: Key = DisplayServer.keyboard_get_keycode_from_physical(k.physical_keycode)
+	if server == "Windows":
+		lk = windows_key(k.physical_keycode, lk, DisplayServer.keyboard_get_label_from_physical(k.physical_keycode))
 	return lk if lk != KEY_NONE else k.physical_keycode
+
+
+## On Windows the engine's answer (`by_code`) is wrong for three kinds of keys: the keypad reads as the
+## arrow or editing key on the same spot (Num 8 was "Up"), a letter English does not have as the sign an
+## American keyboard has there (Ö was "`"), and [ as {. `printed` is the character the key types. Only Latin
+## letters: a Cyrillic or Arabic keyboard has the English ones on its keys too, and `by_code` finds those.
+static func windows_key(physical: Key, by_code: Key, printed: Key) -> Key:
+	if (physical & KEY_SPECIAL) != 0:
+		return physical  # no layout moves these
+	var latin: bool = printed > 127 and printed < 0x250
+	var brace: bool = by_code in [KEY_BRACELEFT, KEY_BRACERIGHT] and printed > KEY_SPACE and printed <= 127
+	return printed if latin or brace else by_code
 
 
 ## Short, player-facing name of a keyboard binding ("E", "Esc", "Space", "Num 4", "Return").
