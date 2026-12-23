@@ -125,10 +125,15 @@ static func due() -> Dictionary:
 	for d: Dictionary in all():
 		var k: int = Homeward.planet_index(str(d["to"]))
 		if at(d) == "" and str(d["to"]) == pid and int(state(str(d["id"])).get("no", 0)) < ASK_MAX \
-				and _way_on(k) and HubPlan.woken(int(d["base"])) \
+				and _way_on(k) and _base_awake(d) \
 				and Homeward.world_of(Homeward.planet_index(str(d["from"]))) >= 0:
 			return d
 	return {}
+
+
+## A planet's home base is awake from the first landing and never marked as woken.
+static func _base_awake(d: Dictionary) -> bool:
+	return HubPlan.is_home(str(d["to"]), int(d["base"])) or HubPlan.woken(int(d["base"]))
 
 
 ## The way to the next planet is open. The last planet has none: as much of it is clean.

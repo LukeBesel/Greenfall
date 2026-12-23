@@ -181,18 +181,24 @@ func set_out() -> void:
 		if (s.get("taken", []) as Array).has(i) or i >= (s["spots"] as Array).size():
 			_offers.append(null)
 			continue
-		var v: Array = s["spots"][i]
-		var n := Node3D.new()
-		n.add_child(piece(i, "field"))
-		n.add_child(_ribbon())
-		add_child(n)
-		n.global_transform = upright(Vector3(v[0], v[1], v[2]), mid)
-		own_thing(n, 2.8, func() -> String: return "E   " + tr(str(def["pick_prompt"])), _lift.bind(i), func() -> bool: return _held < 0 and not busy)
-		_offers.append(n)
+		_offers.append(null)
+		lay(i)
 	_send_packers(mid, side)
 	if (s.get("taken", []) as Array).is_empty() and not s.has("met"):
 		s["met"] = true
 		say(def["arrive"])
+
+
+## Piece `i` stands at its spot, to be picked up.
+func lay(i: int) -> void:
+	var v: Array = WorldParcels.state(str(def["id"]))["spots"][i]
+	var n := Node3D.new()
+	n.add_child(piece(i, "field"))
+	n.add_child(_ribbon())
+	add_child(n)
+	n.global_transform = upright(Vector3(v[0], v[1], v[2]), pad())
+	own_thing(n, 2.8, func() -> String: return "E   " + tr(str(def["pick_prompt"])), _lift.bind(i), func() -> bool: return _held < 0 and not busy)
+	_offers[i] = n
 
 
 func old_card() -> Dictionary:
