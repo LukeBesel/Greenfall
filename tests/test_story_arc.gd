@@ -812,7 +812,7 @@ func test_map_shows_the_tool_for_current_return_work_and_retires_it_after_paymen
 	map.survey_fn = func() -> Dictionary: return survey
 	add_child_autofree(map)
 	Homeward.hud_override = 6570.0 / 8726.0
-	for id: String in ["deep_drill", "tide_pump", "heat_core", "cryo_beacon"]:
+	for id: String in ["deep_drill", "tide_pump", "cryo_beacon", "heat_core"]:
 		Homeward.techs().append(id)
 		var yard := _arrival(Homeward.hud_override)
 		var g := yard.goals
@@ -1476,7 +1476,7 @@ func test_verdance_return_follows_legacy_unlock_order_and_never_promises_blocked
 	assert_string_contains(StoryArc.verdance_return_hint(), "Finish restoring")
 	Homeward.techs().erase("heat_core")
 	Homeward.hud_override = 0.81
-	assert_string_contains(StoryArc.verdance_return_hint(), "90%", "Rime alone cannot open the frozen ground")
+	assert_string_contains(StoryArc.verdance_return_hint(), "97%", "the last ground waits for Anvil")
 	Homeward.techs().append("heat_core")
 	assert_string_contains(StoryArc.verdance_return_hint(), "Finish restoring")
 

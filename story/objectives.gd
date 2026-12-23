@@ -541,8 +541,7 @@ func _return_flight(gi: int) -> Dictionary:
 
 
 ## A full land survey can still be capped. Follow the order in which the
-## planets open: Rime supplies the chart for Anvil even though the Heat
-## Core raises Verdance's limit before the Cryo Beacon does.
+## planets open: each planet's tool raises Verdance's limit in turn.
 static func _return_trip() -> Dictionary:
 	var trip := StoryArc.verdance_trip()
 	if trip.is_empty():
