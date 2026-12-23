@@ -837,7 +837,7 @@ msgstr "O último forno se apagou. O céu de Anvil se abre."
 msgid "Load 42"
 msgstr "Carga 42"
 
-#: planet/planets/ochre/ochre_lamp_line.gd:283
+#: planet/planets/ochre/ochre_lamp_line.gd:284
 msgid "Road lit: %s to %s"
 msgstr "Estrada iluminada: %s até %s"
 
@@ -884,6 +884,250 @@ msgstr "%s   plantar aqui"
 #: planet/planets/ochre/ochre_last_haul.gd:628
 msgid "Load 42: delivered."
 msgstr "Carga 42: entregue."
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:200
+msgid "B shift had a glass oven here. Four sands, and any colour you like."
+msgstr "O turno B tinha um forno de vidro aqui. Quatro areias, e a cor que você quiser."
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:620
+msgid "%s   scoop red iron sand"
+msgstr "%s   pegar areia vermelha de ferro"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:621
+msgid "%s   scoop green copper sand"
+msgstr "%s   pegar areia verde de cobre"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:622
+msgid "%s   scoop blue cobalt sand"
+msgstr "%s   pegar areia azul de cobalto"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:623
+msgid "%s   scoop white salt"
+msgstr "%s   pegar sal branco"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:641
+msgid "%s   melt this bell"
+msgstr "%s   derreter este sino"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:643
+msgid "%s   tip the sand in"
+msgstr "%s   despejar a areia"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:644
+msgid "%s   blow a bell"
+msgstr "%s   soprar um sino"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:714
+msgid "%s   hang the bell here"
+msgstr "%s   pendurar o sino aqui"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:714
+msgid "%s   swap the bells"
+msgstr "%s   trocar os sinos"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:715
+msgid "%s   ring the bell"
+msgstr "%s   tocar o sino"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:736
+msgid "Six glass bells hang in the wind."
+msgstr "Seis sinos de vidro balançam ao vento."
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:738
+msgid "What a clear note. Touch it again if you like. I will listen."
+msgstr "Que nota limpa. Toque de novo, se quiser. Eu fico ouvindo."
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:741
+msgid "Six bells, all your own colours. You can always blow another and swap it in."
+msgstr "Seis sinos, todos com as suas cores. Você sempre pode soprar outro e trocar."
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:250
+msgid "All five camps of B shift work again."
+msgstr "Os cinco acampamentos do turno B voltaram a funcionar."
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:252
+msgid "Somebody of B shift left that behind. It works again. There are more camps along the roads."
+msgstr "Alguém do turno B deixou isso para trás. Agora funciona de novo. Há mais acampamentos ao longo das estradas."
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:254
+msgid "Five camps, and each one looks lived in. B shift would like that."
+msgstr "Cinco acampamentos, e todos parecem habitados. O turno B ia gostar."
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:447
+msgid "%s   let the kettle whistle"
+msgstr "%s   fazer a chaleira apitar"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:449
+msgid "%s   put the wood in the stove"
+msgstr "%s   pôr a lenha no fogão"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:453
+msgid "%s   pick up the firewood"
+msgstr "%s   pegar a lenha"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:458
+msgid "%s   turn the winch"
+msgstr "%s   girar o guincho"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:460
+msgid "%s   free the rope"
+msgstr "%s   soltar a corda"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:463
+msgid "%s   switch the radio on"
+msgstr "%s   ligar o rádio"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:463
+msgid "%s   switch the radio off"
+msgstr "%s   desligar o rádio"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:465
+msgid "%s   turn the dial"
+msgstr "%s   girar o botão"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:466
+msgid "%s   turn the antenna"
+msgstr "%s   girar a antena"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:469
+msgid "%s   swap these two names"
+msgstr "%s   trocar estes dois nomes"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:472
+msgid "%s   throw the switch"
+msgstr "%s   acionar o interruptor"
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:118
+msgid "%s   lower the gate"
+msgstr "%s   baixar a comporta"
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:118
+msgid "%s   raise the gate"
+msgstr "%s   levantar a comporta"
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:137
+msgid "Six dry gardens, one spring. It can't fill them all at once. Try the gates."
+msgstr "Seis jardins secos, uma nascente. Ela não consegue encher todos de uma vez. Experimente as comportas."
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:273
+msgid "The gardens are green again."
+msgstr "Os jardins estão verdes de novo."
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:275
+msgid "All six. The ditches are wet through now, so open what you like."
+msgstr "Todos os seis. As valas já estão bem encharcadas, então abra o que quiser."
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:277
+msgid "That one is full, and it stays full. Now send the water on."
+msgstr "Esse está cheio, e vai continuar cheio. Agora mande a água adiante."
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:294
+msgid "Sam's light line. He sent the sun around the field by hand. Turn the mirrors and see where it goes."
+msgstr "A linha de luz do Sam. Ele levava o sol pelo campo com as próprias mãos. Gire os espelhos e veja aonde ele vai."
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:432
+msgid "%s   turn the mirror"
+msgstr "%s   girar o espelho"
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:486
+msgid "Sam's light line shines again."
+msgstr "A linha de luz do Sam voltou a brilhar."
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:491
+msgid "Tea, a garden and a coloured window. B shift knew how to take a break."
+msgstr "Chá, um jardim e uma janela colorida. O turno B sabia fazer uma pausa."
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:507
+msgid "The glass in the middle lets half the light through. Both halves need a place to land."
+msgstr "O vidro do meio deixa passar metade da luz. As duas metades precisam de um lugar para chegar."
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:824
+msgid "%s   turn the coloured glass"
+msgstr "%s   girar o vidro colorido"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:284
+msgid "%s   put the pipe up"
+msgstr "%s   levantar o tubo"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:289
+msgid "%s   play the pipe"
+msgstr "%s   tocar o tubo"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:361
+msgid "%s   let the wind play"
+msgstr "%s   deixar o vento tocar"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:361
+msgid "%s   play it again"
+msgstr "%s   ouvir de novo"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:472
+msgid "B shift built this for the wind. It plays a line. Watch the cloths, then play it back."
+msgstr "O turno B construiu isto para o vento. Ele toca uma frase. Observe os panos e depois repita."
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:527
+msgid "The wind organ plays again."
+msgstr "O órgão de vento voltou a tocar."
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:531
+msgid "That is the whole song. Sam never gave it a name. The wind knows it now."
+msgstr "Essa é a música inteira. O Sam nunca deu um nome a ela. Agora o vento sabe tocar."
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:136
+msgid "The silo, full to the top."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:137
+msgid "The big wheel. We heard it all night."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:138
+msgid "First green under the glass."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:139
+msgid "The wind pump. It gave us tea."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:140
+msgid "The stack, on a clear morning."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:141
+msgid "The mast. I climbed it once."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:208
+msgid "SAM'S PHOTOGRAPHS"
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:228
+msgid "%s   open the tin box"
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:229
+msgid "%s   look at the next photograph"
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:243
+msgid "Sam took these. His cameras may still be standing where he left them."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:346
+msgid "%s   look through Sam's camera"
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:371
+msgid "Sam's photographs hang at the truck stop."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:375
+msgid "Half of the board is full. Sam had a good eye."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:377
+msgid "Then and now, side by side. I like now."
+msgstr ""
 
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."

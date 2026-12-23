@@ -837,7 +837,7 @@ msgstr "最後の炉が消えた。Anvilの空が晴れていく。"
 msgid "Load 42"
 msgstr "積み荷42"
 
-#: planet/planets/ochre/ochre_lamp_line.gd:283
+#: planet/planets/ochre/ochre_lamp_line.gd:284
 msgid "Road lit: %s to %s"
 msgstr "道に明かりがついた：%s〜%s"
 
@@ -884,6 +884,250 @@ msgstr "%s   ここに植える"
 #: planet/planets/ochre/ochre_last_haul.gd:628
 msgid "Load 42: delivered."
 msgstr "積み荷42、配達完了。"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:200
+msgid "B shift had a glass oven here. Four sands, and any colour you like."
+msgstr "ここにはB班のガラス窯があったんだ。砂は四種類。好きな色が作れるよ。"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:620
+msgid "%s   scoop red iron sand"
+msgstr "%s   赤い鉄の砂をすくう"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:621
+msgid "%s   scoop green copper sand"
+msgstr "%s   緑の銅の砂をすくう"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:622
+msgid "%s   scoop blue cobalt sand"
+msgstr "%s   青いコバルトの砂をすくう"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:623
+msgid "%s   scoop white salt"
+msgstr "%s   白い塩をすくう"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:641
+msgid "%s   melt this bell"
+msgstr "%s   この鐘を溶かす"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:643
+msgid "%s   tip the sand in"
+msgstr "%s   砂を入れる"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:644
+msgid "%s   blow a bell"
+msgstr "%s   鐘を吹いて作る"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:714
+msgid "%s   hang the bell here"
+msgstr "%s   ここに鐘をつるす"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:714
+msgid "%s   swap the bells"
+msgstr "%s   鐘を取りかえる"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:715
+msgid "%s   ring the bell"
+msgstr "%s   鐘を鳴らす"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:736
+msgid "Six glass bells hang in the wind."
+msgstr "六つのガラスの鐘が、風にゆれている。"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:738
+msgid "What a clear note. Touch it again if you like. I will listen."
+msgstr "すんだ音だね。よかったら、もう一度さわってみて。聞いているよ。"
+
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:741
+msgid "Six bells, all your own colours. You can always blow another and swap it in."
+msgstr "六つの鐘、ぜんぶきみの色だね。いつでも新しく作って、取りかえられるよ。"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:250
+msgid "All five camps of B shift work again."
+msgstr "B班のキャンプが、五つともまた動きだした。"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:252
+msgid "Somebody of B shift left that behind. It works again. There are more camps along the roads."
+msgstr "B班の誰かが残していったものだよ。また動くようになったね。道ぞいには、ほかにもキャンプがあるよ。"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:254
+msgid "Five camps, and each one looks lived in. B shift would like that."
+msgstr "五つのキャンプ、どこも誰かが暮らしているみたいだ。B班のみんなも喜ぶよ。"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:447
+msgid "%s   let the kettle whistle"
+msgstr "%s   やかんを鳴らす"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:449
+msgid "%s   put the wood in the stove"
+msgstr "%s   まきをストーブに入れる"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:453
+msgid "%s   pick up the firewood"
+msgstr "%s   まきを拾う"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:458
+msgid "%s   turn the winch"
+msgstr "%s   巻き上げ機を回す"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:460
+msgid "%s   free the rope"
+msgstr "%s   ロープをほどく"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:463
+msgid "%s   switch the radio on"
+msgstr "%s   ラジオをつける"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:463
+msgid "%s   switch the radio off"
+msgstr "%s   ラジオを消す"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:465
+msgid "%s   turn the dial"
+msgstr "%s   ダイヤルを回す"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:466
+msgid "%s   turn the antenna"
+msgstr "%s   アンテナを回す"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:469
+msgid "%s   swap these two names"
+msgstr "%s   このふたつの名前を入れかえる"
+
+#: planet/planets/ochre/moments/ochre_moment_camps.gd:472
+msgid "%s   throw the switch"
+msgstr "%s   スイッチを切りかえる"
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:118
+msgid "%s   lower the gate"
+msgstr "%s   水門を下げる"
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:118
+msgid "%s   raise the gate"
+msgstr "%s   水門を上げる"
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:137
+msgid "Six dry gardens, one spring. It can't fill them all at once. Try the gates."
+msgstr "乾いた庭が六つに、泉はひとつ。いっぺんに全部は満たせない。水門を動かしてみて。"
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:273
+msgid "The gardens are green again."
+msgstr "庭に緑が戻ってきた。"
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:275
+msgid "All six. The ditches are wet through now, so open what you like."
+msgstr "六つともだね。水路はもうすっかりうるおったから、好きなところを開けていいよ。"
+
+#: planet/planets/ochre/moments/ochre_moment_gates.gd:277
+msgid "That one is full, and it stays full. Now send the water on."
+msgstr "そこはいっぱいになったよ。もう減らないからね。次へ水を送ろう。"
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:294
+msgid "Sam's light line. He sent the sun around the field by hand. Turn the mirrors and see where it goes."
+msgstr "サムの光の道だ。手で鏡を動かして、日の光を原のあちこちへ送っていたんだ。鏡を回して、光の行き先を見てみよう。"
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:432
+msgid "%s   turn the mirror"
+msgstr "%s   鏡を回す"
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:486
+msgid "Sam's light line shines again."
+msgstr "サムの光の道が、また輝きだした。"
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:491
+msgid "Tea, a garden and a coloured window. B shift knew how to take a break."
+msgstr "お茶に、庭に、色ガラスの窓。B班は休憩の達人だったんだね。"
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:507
+msgid "The glass in the middle lets half the light through. Both halves need a place to land."
+msgstr "まんなかのガラスは、光を半分だけ通すんだ。どちらの半分にも、行き先がいるよ。"
+
+#: planet/planets/ochre/moments/ochre_moment_mirrors.gd:824
+msgid "%s   turn the coloured glass"
+msgstr "%s   色ガラスを回す"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:284
+msgid "%s   put the pipe up"
+msgstr "%s   パイプを立てる"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:289
+msgid "%s   play the pipe"
+msgstr "%s   パイプを鳴らす"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:361
+msgid "%s   let the wind play"
+msgstr "%s   風に演奏してもらう"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:361
+msgid "%s   play it again"
+msgstr "%s   もう一度聞く"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:472
+msgid "B shift built this for the wind. It plays a line. Watch the cloths, then play it back."
+msgstr "B班が風のために作ったんだ。短いメロディーが流れるよ。布の動きを見て、同じように鳴らしてみて。"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:527
+msgid "The wind organ plays again."
+msgstr "風のオルガンが、また鳴りだした。"
+
+#: planet/planets/ochre/moments/ochre_moment_organ.gd:531
+msgid "That is the whole song. Sam never gave it a name. The wind knows it now."
+msgstr "これで一曲ぜんぶだよ。サムは名前をつけなかったんだ。もう風が覚えているね。"
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:136
+msgid "The silo, full to the top."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:137
+msgid "The big wheel. We heard it all night."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:138
+msgid "First green under the glass."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:139
+msgid "The wind pump. It gave us tea."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:140
+msgid "The stack, on a clear morning."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:141
+msgid "The mast. I climbed it once."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:208
+msgid "SAM'S PHOTOGRAPHS"
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:228
+msgid "%s   open the tin box"
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:229
+msgid "%s   look at the next photograph"
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:243
+msgid "Sam took these. His cameras may still be standing where he left them."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:346
+msgid "%s   look through Sam's camera"
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:371
+msgid "Sam's photographs hang at the truck stop."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:375
+msgid "Half of the board is full. Sam had a good eye."
+msgstr ""
+
+#: planet/planets/ochre/moments/ochre_moment_photos.gd:377
+msgid "Then and now, side by side. I like now."
+msgstr ""
 
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."
