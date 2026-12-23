@@ -83,3 +83,25 @@ func test_restored_land_is_sparse_and_calm() -> void:
 	assert_gt(empty, 240, "most Thriving cells get nothing (%d of 400 empty)" % empty)
 	assert_between(with_planter, 40, 140)
 	assert_between(with_lens, 20, 110)
+
+
+## A pot planned onto a town's road stands on the pavement beside it, past anything in the way.
+func test_pieces_planned_on_a_road_stand_on_the_pavement() -> void:
+	var blocks := {}
+	for x: int in range(-3, 4):
+		for z: int in range(-3, 4):
+			blocks[Vector2i(x, z)] = true
+	var kerb := (CityLayout.PITCH - CityLayout.ROAD_W) * 0.5
+	for q: Vector2 in [Vector2(18, 18), Vector2(17.2, 19), Vector2(-18.4, 2), Vector2(3, 17), Vector2(13.4, 0), Vector2(-20, -54.5)]:
+		var s := FutureLayerSphere.off_road(q, 120.0, blocks, [])
+		var l := (s - (s / CityLayout.PITCH).round() * CityLayout.PITCH).abs()
+		var edge := maxf(l.x, l.y)
+		assert_lt(edge, kerb - 0.65, "%s is clear of the carriageway" % q)
+		assert_gt(edge, kerb - CityLayout.WALK_W, "%s is on the pavement" % q)
+		assert_lt(s.distance_to(q), 10.0, "%s stays near its own cell" % q)
+	assert_eq(FutureLayerSphere.off_road(Vector2(5, 3), 120.0, blocks, []), Vector2(5, 3), "a lot's pot stays")
+	assert_eq(FutureLayerSphere.off_road(Vector2(200, 18), 120.0, blocks, []), Vector2(200, 18), "outside the town too")
+	var car := Rect2(10.0, -1.5, 3.0, 3.0)
+	var past := FutureLayerSphere.off_road(Vector2(15, 0), 120.0, blocks, [car])
+	assert_false(car.grow(0.7).has_point(past), "past a wall")
+	assert_eq(FutureLayerSphere.off_road(Vector2(15, 0), 120.0, blocks, [Rect2(0, -30, 20, 60)]), Vector2.INF, "no room: none")
