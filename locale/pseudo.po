@@ -3628,6 +3628,14 @@ msgstr "[Ļôôķš ôñļý ~]"
 msgid "+2% speed stat"
 msgstr "[+2% sþééð šţàţ ~~]"
 
+#: systems/designs.gd:258
+msgid "Robot design"
+msgstr "[Ŕôbôţ ðéšîĝñ ~]"
+
+#: systems/designs.gd:258
+msgid "Pet"
+msgstr "[Þéţ ~]"
+
 #: systems/designs.gd:261
 msgid "Design: %s"
 msgstr "[Ðéšîĝñ: %s ~]"
@@ -4694,6 +4702,7 @@ msgstr "[Šçàñ %d ţîméš ŵîţĥ Ĵûñô ~~~~~]"
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
 #: ui/juno_hub.gd:446 ui/key_hints.gd:18 ui/key_hints.gd:21
 #: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
+#: data/glim.json:name
 msgid "Juno"
 msgstr "[Ĵûñô ~]"
 
@@ -5605,7 +5614,7 @@ msgstr "[Bàļé šţàţîôñš ~~]"
 msgid "Controls"
 msgstr "[Çôñţŕôļš ~]"
 
-#: ui/bench_lists.gd:415
+#: ui/bench_lists.gd:415 data/telescope.json:name
 msgid "Telescope"
 msgstr "[Ţéļéšçôþé ~]"
 
@@ -19767,6 +19776,10 @@ msgstr "[Fûšîôñ Îñçîñéŕàţôŕ ~~~]"
 #: data/trash_bin.json:levels[4].desc
 msgid "A fusion core turns each bale into the most cubes."
 msgstr "[À ƒûšîôñ çôŕé ţûŕñš éàçĥ bàļé îñţô ţĥé môšţ çûbéš. ~~~~~~~~~~~~~~~]"
+
+#: data/telescope.json:desc
+msgid "A small observatory dome with a long-range optical array. Look across the system at the other worlds you have visited and watch your crews there at work."
+msgstr "[À šmàļļ ôbšéŕvàţôŕý ðômé ŵîţĥ à ļôñĝ-ŕàñĝé ôþţîçàļ àŕŕàý. Ļôôķ àçŕôšš ţĥé šýšţém àţ ţĥé ôţĥéŕ ŵôŕļðš ýôû ĥàvé vîšîţéð àñð ŵàţçĥ ýôûŕ çŕéŵš ţĥéŕé àţ ŵôŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/treasures.json:planets.verdance.set.title
 msgid "To whoever finds my things"

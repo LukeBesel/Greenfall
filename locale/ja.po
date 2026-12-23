@@ -3622,6 +3622,14 @@ msgstr "見た目のみ"
 msgid "+2% speed stat"
 msgstr "速度値 +2%"
 
+#: systems/designs.gd:258
+msgid "Robot design"
+msgstr "ロボットのデザイン"
+
+#: systems/designs.gd:258
+msgid "Pet"
+msgstr "ペット"
+
 #: systems/designs.gd:261
 msgid "Design: %s"
 msgstr "デザイン：%s"
@@ -4674,6 +4682,7 @@ msgstr "Junoで %d 回スキャンする"
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
 #: ui/juno_hub.gd:446 ui/key_hints.gd:18 ui/key_hints.gd:21
 #: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
+#: data/glim.json:name
 msgid "Juno"
 msgstr "Juno"
 
@@ -5584,7 +5593,7 @@ msgstr "ベールステーション"
 msgid "Controls"
 msgstr "操作"
 
-#: ui/bench_lists.gd:415
+#: ui/bench_lists.gd:415 data/telescope.json:name
 msgid "Telescope"
 msgstr "望遠鏡"
 
@@ -19741,6 +19750,10 @@ msgstr "核融合焼却炉"
 #: data/trash_bin.json:levels[4].desc
 msgid "A fusion core turns each bale into the most cubes."
 msgstr "核融合コアで、ベール1個から最大数のキューブを作る。"
+
+#: data/telescope.json:desc
+msgid "A small observatory dome with a long-range optical array. Look across the system at the other worlds you have visited and watch your crews there at work."
+msgstr "遠くまで見える光学装置をそなえた小さな天文ドーム。訪れたほかの星をながめて、そこで働くロボットたちを見守ろう。"
 
 #: data/treasures.json:planets.verdance.set.title
 msgid "To whoever finds my things"

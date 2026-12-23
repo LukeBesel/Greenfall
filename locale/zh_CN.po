@@ -3622,6 +3622,14 @@ msgstr "仅改变外观"
 msgid "+2% speed stat"
 msgstr "速度属性 +2%"
 
+#: systems/designs.gd:258
+msgid "Robot design"
+msgstr "机器人造型"
+
+#: systems/designs.gd:258
+msgid "Pet"
+msgstr "宠物"
+
 #: systems/designs.gd:261
 msgid "Design: %s"
 msgstr "外观：%s"
@@ -4674,6 +4682,7 @@ msgstr "用 Juno 扫描 %d 次"
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
 #: ui/juno_hub.gd:446 ui/key_hints.gd:18 ui/key_hints.gd:21
 #: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
+#: data/glim.json:name
 msgid "Juno"
 msgstr "Juno"
 
@@ -5584,7 +5593,7 @@ msgstr "捆包站"
 msgid "Controls"
 msgstr "操作"
 
-#: ui/bench_lists.gd:415
+#: ui/bench_lists.gd:415 data/telescope.json:name
 msgid "Telescope"
 msgstr "望远镜"
 
@@ -19741,6 +19750,10 @@ msgstr "聚变焚烧炉"
 #: data/trash_bin.json:levels[4].desc
 msgid "A fusion core turns each bale into the most cubes."
 msgstr "聚变核心能让每个捆包变出最多的方块。"
+
+#: data/telescope.json:desc
+msgid "A small observatory dome with a long-range optical array. Look across the system at the other worlds you have visited and watch your crews there at work."
+msgstr "一座小小的天文台圆顶，装有远距离光学镜组。眺望你去过的其他世界，看看那里的机器人工作。"
 
 #: data/treasures.json:planets.verdance.set.title
 msgid "To whoever finds my things"

@@ -255,7 +255,7 @@ static func breakdown(stat_id: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var extra := companion_mult(stat_id)
 	if extra != 1.0:
-		out.append({"source": TranslationServer.translate("Robot design" if "." in stat_id else "Pet"), "text": "x%.2f" % extra})
+		out.append({"source": TranslationServer.translate("Robot design") if "." in stat_id else TranslationServer.translate("Pet"), "text": "x%.2f" % extra})
 	var m: float = mult(stat_id)
 	if m != 1.0:
 		out.append({"source": TranslationServer.translate("Design: %s") % TranslationServer.translate(str(def(current()).get("name", ""))), "text": "x%.2f" % m})

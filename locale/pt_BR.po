@@ -3631,6 +3631,14 @@ msgstr "Apenas visual"
 msgid "+2% speed stat"
 msgstr "+2% de velocidade"
 
+#: systems/designs.gd:258
+msgid "Robot design"
+msgstr "Visual do robô"
+
+#: systems/designs.gd:258
+msgid "Pet"
+msgstr "Pet"
+
 #: systems/designs.gd:261
 msgid "Design: %s"
 msgstr "Visual: %s"
@@ -4697,6 +4705,7 @@ msgstr "Escaneie %d vezes com o Juno"
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
 #: ui/juno_hub.gd:446 ui/key_hints.gd:18 ui/key_hints.gd:21
 #: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
+#: data/glim.json:name
 msgid "Juno"
 msgstr "Juno"
 
@@ -5608,7 +5617,7 @@ msgstr "Estações de fardos"
 msgid "Controls"
 msgstr "Controles"
 
-#: ui/bench_lists.gd:415
+#: ui/bench_lists.gd:415 data/telescope.json:name
 msgid "Telescope"
 msgstr "Telescópio"
 
@@ -19770,6 +19779,10 @@ msgstr "Incinerador de fusão"
 #: data/trash_bin.json:levels[4].desc
 msgid "A fusion core turns each bale into the most cubes."
 msgstr "O núcleo de fusão gera o máximo de cubos por fardo."
+
+#: data/telescope.json:desc
+msgid "A small observatory dome with a long-range optical array. Look across the system at the other worlds you have visited and watch your crews there at work."
+msgstr "Uma pequena cúpula de observatório com óptica de longo alcance. Olhe os outros mundos que você visitou e veja suas equipes trabalhando lá."
 
 #: data/treasures.json:planets.verdance.set.title
 msgid "To whoever finds my things"
