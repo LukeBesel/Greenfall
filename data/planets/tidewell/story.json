@@ -53,6 +53,15 @@
     },
     "hub_wake_9": {
       "why": "Wake the Kelp Mast so the crews can find the old kelp beds."
+    },
+    "hub_wake_10": {
+      "why": "Wake the Tern Light so the terns can find their rocks at night."
+    },
+    "hub_wake_11": {
+      "why": "Wake the Pier Stack and nothing more washes off the pier into the bay."
+    },
+    "hub_wake_12": {
+      "why": "Wake the Far Crane so the furthest shallows get a crew."
     }
   },
   "juno": {
