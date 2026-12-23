@@ -177,13 +177,14 @@ func _pick_spot() -> Vector3:
 func _build_garden() -> void:
 	var hx: float = SIZE.x * 0.5
 	var hz: float = SIZE.y * 0.5
-	# [yard] Soil bed with dense grass, segmented kerbs (gap on the yard side), a charging shelter.
-	var hard: MeshInstance3D = YardArt.nursery(SIZE).mi(0.15, "Garden")
-	add_child(hard)
+	# [yard] The plot's model: soil, timber edging, the fence and its open gate, the charging hutch.
+	if world.get("orbit") != null:
+		await YardModels.fetch(NurseryModel.GLB)
+	var hard: MeshInstance3D = NurseryModel.garden(self, SIZE)
 	YardArt.set_powered(hard, true)  # only shows once built
 	if world.get("orbit") != null:  # [v5load] behind the globe's loader (ExtrasDirector waits)
 		await BuildBudget.check("nursery:bed")
-	add_child(YardArt.nursery_grass(SIZE))
+	add_child(NurseryModel.grass(SIZE))
 	if world.get("orbit") != null:
 		await BuildBudget.check("nursery:grass")
 	# Flower beds the caretakers tend.

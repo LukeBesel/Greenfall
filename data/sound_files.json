@@ -236,6 +236,30 @@
   ],
   "lake_lap": [
    "lake_lap_1.wav"
+  ],
+  "ochre_seep": [
+   "ochre_seep_1.ogg"
+  ],
+  "ochre_well": [
+   "ochre_well_1.ogg"
+  ],
+  "ochre_fall": [
+   "ochre_fall_1.ogg"
+  ],
+  "ochre_stream": [
+   "ochre_stream_1.ogg"
+  ],
+  "ochre_pond": [
+   "ochre_pond_1.ogg"
+  ],
+  "ochre_pump": [
+   "ochre_pump_1.ogg"
+  ],
+  "ochre_glint": [
+   "ochre_glint_1.ogg"
+  ],
+  "ochre_swell": [
+   "ochre_swell_1.ogg"
   ]
  },
  "loops": [

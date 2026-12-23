@@ -5,6 +5,7 @@
     "orbit": {"land": [0.5, 0.2, 0.1, 0.85], "dark": [0.07, 0.06, 0.055], "mid": [0.45, 0.18, 0.09], "pale": [0.6, 0.54, 0.48], "rust": [0.6, 0.22, 0.1], "clean": [0.42, 0.26, 0.18],
       "grass_lo": [0.42, 0.5, 0.28], "grass_hi": [0.2, 0.44, 0.18]}}},
   "climate": {"module": "air_conditioner", "exposure_s": 34, "night_heat": 0.68},
+  "crew_work": 0.7,
   "mix": {"water_fraction": 0.1, "city_count": 28, "frost_lat": 2.0, "dust_m": -0.15, "dust_lat": 2.0, "marsh_m": 2.0},
   "globe": {"seed": 88019, "radius": 2.0, "frequency": 256, "hub_count": 20},
   "id": "anvil",

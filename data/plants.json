@@ -5,6 +5,13 @@
     "tick_s": 2.0, "sow_s": 44.0, "max_fill": 0.9, "neighbour_boost": 1.6, "growth": 1.15},
   "crew": {"_doc": "Planter and waterer robots (robots/sphere/crew_tending.gd). A hex takes 4 planting and 4 watering steps of step_s seconds of work each (divided by the robot's work_rate); far robots add walk_s a step for the walking the near ones really do. fill = share of the soil planted when the planter is done. water_stages = stages each plant grows when watered. lush_share = part of the wait for Lush (hex_levels.json auto_sustain_window_s) that watering saves. plant_max_level = highest hex level still worth planting (3 Blooming). min_soil = plant spots a hex needs: a bare street greens with its neighbours instead. plant_cubes, water_cubes = paid once per hex, a third of what cleaning it pays (hex_levels.json Clean: 25). rest_s = wait after a search that found nothing. The ground still greens without them, at the auto_grow pace.",
     "step_s": 4.0, "walk_s": 2.5, "fill": 0.6, "water_stages": 2, "lush_share": 0.75, "plant_max_level": 3, "min_soil": 6, "plant_cubes": 8, "water_cubes": 8, "rest_s": 3.0},
+  "planets": {
+    "_doc": "What seeds itself on the other planets (planet/frontiers.gd planet_mult): the plants of the Verdance land in `as`, without `never`. Meadow grass is Verdance's own.",
+    "ochre": {"as": "dust_flats", "never": ["grass", "grass2", "mint"]},
+    "tidewell": {"as": "sunken_city", "never": ["grass", "grass2"]},
+    "rime": {"as": "frozen_port", "never": ["grass", "grass2"]},
+    "anvil": {"as": "dust_flats", "never": ["grass", "grass2", "mint"]}
+  },
   "slot_spacing": 2.3,
   "plant_scale": 1.4,
   "globe_heights": [0.0, 0.0, 0.55, 0.8, 1.05],
