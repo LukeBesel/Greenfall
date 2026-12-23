@@ -24,9 +24,32 @@ static func add(to: Node, text: String, on_press: Callable, over_pause: bool = f
 	return c
 
 
-## A plain Close button among a screen's own controls, only there when the mouse plays alone: for a
+## A plain Close button among a screen's own controls, only there while the mouse plays alone: for a
 ## screen whose key line is all it has (the map, the solar system, the rocket's list).
-static func inline(to: Node, text: String, on_press: Callable) -> Button:
+static func inline(to: Node, text: String, on_press: Callable) -> void:
+	var made: Array[Button] = []
+	var row: WeakRef = weakref(to)  # a screen can go without ever having been in the tree
+	var follow := func() -> void:
+		var here := row.get_ref() as Node
+		if here == null:
+			return
+		if Settings.mouse_only and made.is_empty():
+			made.append(_plain(text, on_press))
+			here.add_child(made[0])
+		elif not Settings.mouse_only and not made.is_empty():
+			(made.pop_back() as Button).queue_free()
+	var enter := func() -> void:
+		follow.call()
+		if not Settings.changed.is_connected(follow):
+			Settings.changed.connect(follow)
+	enter.call()
+	to.tree_entered.connect(enter)
+	to.tree_exiting.connect(func() -> void:
+		if Settings.changed.is_connected(follow):
+			Settings.changed.disconnect(follow))
+
+
+static func _plain(text: String, on_press: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
@@ -36,13 +59,6 @@ static func inline(to: Node, text: String, on_press: Callable) -> Button:
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	Inst.secondary(b)
 	b.pressed.connect(on_press)
-	b.visible = Settings.mouse_only
-	var follow := func() -> void: b.visible = Settings.mouse_only
-	Settings.changed.connect(follow)
-	b.tree_exiting.connect(func() -> void:
-		if Settings.changed.is_connected(follow):
-			Settings.changed.disconnect(follow))
-	to.add_child(b)
 	return b
 
 
