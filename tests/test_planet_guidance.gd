@@ -167,10 +167,10 @@ func test_chapters_follow_the_planets_own_route(planet: String = use_parameters(
 
 
 func test_a_chapter_can_start_at_the_planets_own_goal() -> void:
-	Chapters._cfg = {"tidewell": [{"id": "a", "title": "A", "starts_at": "tw_pad"}, {"id": "b", "title": "B", "starts_at": "tw_dredger_3"}]}
+	Chapters._cfg = {"tidewell": [{"id": "a", "title": "A", "starts_at": "tw_pad"}, {"id": "b", "title": "B", "starts_at": "tw_sea20"}]}
 	assert_eq(Chapters.of_step(_ids("tidewell").size() - 1, [], "tidewell"), 0)
 	assert_eq(Chapters.of_goal("tw_drive_6", [], "tidewell"), 0)
-	assert_eq(Chapters.of_goal("tw_dredger_3", [], "tidewell"), 1)
+	assert_eq(Chapters.of_goal("tw_sea20", [], "tidewell"), 1)
 	assert_eq(Chapters.of_goal("tw_pct30", [], "tidewell"), 1)
 	assert_eq(Chapters.start_pos({"starts_at": "home_drive_5"}, [], "tidewell"), -1, "Verdance's goals are not on this list")
 
@@ -179,7 +179,7 @@ func test_the_card_and_wren_mark_a_chapter_on_a_real_route() -> void:
 	_land("ochre")
 	var ids := _ids("ochre")
 	Chapters._cfg = {"ochre": _fixture(ids)}
-	GameState.flags["objective_step"] = ids.find("tower")
+	GameState.flags["objective_step"] = ids.find("hub_fly_2") - 1
 	GameState.flags["route_ids"] = Array(ids)
 	var w := _world()
 	var o := _card(w)
@@ -233,7 +233,7 @@ func test_a_route_step_shows_its_own_hint_once_the_player_is_stuck() -> void:
 # --- Percent steps, side bases and markers -------------------------------------------------------------
 
 func test_the_route_itself_says_where_a_flight_or_a_visit_is_offered() -> void:
-	var offers := {"ochre": ["ochre_power"], "tidewell": ["tw_pct10", "tw_pct15"], "rime": ["rime_pipes", "rime_pct10"], "anvil": ["anvil_trail"]}
+	var offers := {"ochre": ["ochre_green", "ochre_seed", "ochre_power", "ochre_charge"], "tidewell": ["tw_pct10", "tw_pct15", "tw_pct20", "tw_pct25"], "rime": ["rime_pipes", "rime_pct10"], "anvil": ["anvil_trail"]}
 	for planet: String in OTHERS:
 		var chain := PlanetSteps.objectives([], planet)
 		assert_eq(chain.filter(Objectives.offers_survey_flight).map(func(d: Dictionary) -> String: return d.id), offers[planet])
@@ -296,6 +296,8 @@ func test_side_bases_join_the_count_after_the_main_path(planet: String = use_par
 		if HubPlan.is_main(planet, e.site) and e.site != 0:
 			HubPlan.state(e.site)["woken"] = true
 	assert_eq(HubPlan.awake_progress(planet), Vector2i(main, main), "the ending of this planet's route")
+	if main == total:
+		return  # every base is on this planet's main path
 	HubPlan.state(HubPlan.next_site(planet))["woken"] = true
 	assert_eq(HubPlan.awake_progress(planet), Vector2i(main + 1, total))
 
@@ -360,13 +362,14 @@ func test_back_on_ochre_the_card_never_goes_blank() -> void:
 	o._refresh_route()
 	assert_eq(o.current().get("id"), "home_restore")
 	assert_eq(o.current().get("target"), 0.25)
-	# Landing at an unfinished side base puts its own steps on the card.
-	var side := -1
+	# Landing at an unfinished side base puts its own steps on the card. (All of Ochre's bases are on
+	# its main path: two are taken off it here.)
+	var plan: Dictionary = HubPlan.planet_data("ochre")["hub_defaults"]
+	var was: Variant = plan["main_path"]
+	plan["main_path"] = 6
+	var side: int = HubPlan.entries("ochre")[-1].site
 	for e: Dictionary in HubPlan.entries("ochre"):
-		if HubPlan.is_main("ochre", e.site):
-			HubPlan.state(e.site)["woken"] = e.site != 0
-		elif side < 0:
-			side = e.site
+		HubPlan.state(e.site)["woken"] = e.site != 0 and e.site != side
 	HubPlan.state(side)["seen"] = true
 	hp.site = side
 	hp.task = {"do": "clean", "have": 0, "need": 6}
@@ -375,6 +378,7 @@ func test_back_on_ochre_the_card_never_goes_blank() -> void:
 	hp.site = 0
 	o._refresh_route()
 	assert_eq(o.current().get("id"), "home_restore")
+	plan["main_path"] = was
 
 
 func test_a_percent_goal_shows_its_pay_on_the_card() -> void:

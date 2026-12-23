@@ -17,6 +17,7 @@ const TOWN_NAMES: Dictionary = {
 	"suburb": "Suburb",
 	"harbour": "Harbour town",
 	"start": "Old town",
+	"rig": "Dredging rig",
 }
 # l10n:end
 const FALLBACK_COST: Array = [1200.0, 2000.0, 3000.0, 4000.0, 5000.0]
@@ -157,8 +158,9 @@ static func landmark_name(planet: String, site: int) -> String:
 
 
 ## The local steps of a far hub: [{do: "clean", hexes}, {do: "build", id}, {do: "robot", count},
-## {do: "outposts", count}, {do: "wake"}].
-## Always ends in the wake. The home hub has none.
+## {do: "outposts", count}, {do: "job", id, count, text, ..}, {do: "wake"}]. A "job" is work only this
+## base has (HubPurpose.jobs does it; Tidewell: planet/planets/tidewell/island_jobs.gd).
+## Always starts with the base's trash bin and ends in the wake. The home hub has none.
 static func chain(planet: String, site: int) -> Array:
 	var e: Dictionary = entry(planet, site)
 	if e.is_empty() or is_home(planet, site):
@@ -168,7 +170,7 @@ static func chain(planet: String, site: int) -> Array:
 	var own: Variant = e.get("chain", null)
 	if own is Array:
 		for s: Variant in own:
-			if s is Dictionary and str((s as Dictionary).get("do", "")) in ["clean", "outposts", "build", "robot"]:
+			if s is Dictionary and str((s as Dictionary).get("do", "")) in ["clean", "outposts", "build", "robot", "job"]:
 				out.append(s)
 	else:
 		if int(df.get("clean_hexes", 8)) > 0:
@@ -190,6 +192,7 @@ static func chain(planet: String, site: int) -> Array:
 				out.insert(i + 1, out[0])
 				out[0] = {"do": "clean", "hexes": early}
 				break
+	out.push_front({"do": "build", "id": FarYard.BIN})  # nothing can be emptied or sold at a base before this
 	out.append({"do": "wake"})
 	return out
 
@@ -217,6 +220,37 @@ static func peek(site: int) -> Dictionary:
 	var d: Variant = GameState.orbit.get("hub_plan", null)
 	var s: Variant = (d as Dictionary).get(str(site), null) if d is Dictionary else null
 	return s if s is Dictionary else {}
+
+
+## A base's own job in the save (job_id: the chain step's id): {spots, done}. Never created here.
+static func job_peek(site: int, job_id: String) -> Dictionary:
+	var jobs: Variant = peek(site).get("jobs", null)
+	var job: Variant = (jobs as Dictionary).get(job_id, null) if jobs is Dictionary else null
+	return job if job is Dictionary else {}
+
+
+static func job_state(site: int, job_id: String) -> Dictionary:
+	var own: Dictionary = state(site)
+	if not own.get("jobs") is Dictionary:
+		own["jobs"] = {}
+	var jobs: Dictionary = own["jobs"]
+	if not jobs.get(job_id) is Dictionary:
+		jobs[job_id] = {}
+	return jobs[job_id]
+
+
+## (done, asked): a base with room for fewer spots than its step asks for only asks for those.
+static func job_count(site: int, step: Dictionary) -> Vector2i:
+	var job: Dictionary = job_peek(site, str(step.get("id", "")))
+	var need: int = int(step.get("count", 1))
+	if job.get("spots") is Array:
+		need = mini(need, (job["spots"] as Array).size())
+	return Vector2i(mini((job.get("done", []) as Array).size(), need), need)
+
+
+## Every spot of the job finished (tools and tests that skip the work).
+static func finish_job(site: int, step: Dictionary) -> void:
+	job_state(site, str(step.get("id", "")))["done"] = range(int(step.get("count", 1)))
 
 
 static func woken(site: int) -> bool:
@@ -396,7 +430,7 @@ static func wake(planet: String, site: int) -> Array[String]:
 	# The base's yard record starts here if nothing was built first, so FarYard.is_built's
 	# fallback for saves from before the build spots (a free bench) never applies to a new wake.
 	if not (state(site).get("yard") is Dictionary):
-		state(site)["yard"] = {"bench": false}
+		state(site)["yard"] = {"bench": false, FarYard.BIN: FarYard.is_built(site, FarYard.BIN)}
 	state(site)["woken"] = true
 	GameState.flags["hub_woken_%d" % site] = true
 	GameState.inc_stat("hubs_woken")

@@ -19,8 +19,15 @@ const SHOTS: Dictionary = {
 	"bench": [Vector3(23.2, 2.2, 2.6), Vector3(20.0, 0.8, 0.0)],
 	"locker": [Vector3(-4.0, 1.9, 7.4), Vector3(-6.4, 1.1, 4.6)],
 	"builds": [Vector3(40.5, 3.6, 6.8), Vector3(40.5, 0.6, 0.0)],
+	"nursery": [Vector3(47.6, 3.4, 4.3), Vector3(44.0, 0.45, -1.6)],  # the Robot Nursery's plot, gate toward +Z
+	"nursery_back": [Vector3(40.2, 2.6, -6.4), Vector3(44.3, 0.4, -1.6)],
+	"nursery_hutch": [Vector3(43.3, 1.5, -0.2), Vector3(45.9, 0.6, -1.1)],
+	"nursery_gate": [Vector3(42.6, 1.7, 3.0), Vector3(43.4, 0.4, 0.2)],
+	"nursery_top": [Vector3(44.0, 7.5, -1.2), Vector3(44.0, 0.0, -1.5)],
 	"stations": [Vector3(66.0, 6.0, 13.0), Vector3(66.0, 0.8, 0.0)],
 	"tower": [Vector3(90.0, 4.5, 15.0), Vector3(90.0, 3.0, 0.0)],
+	"scrubber": [Vector3(97.9, 2.3, 4.2), Vector3(95.5, 1.15, 0.5)],  # the air scrubber, three-quarter and from behind
+	"scrubber_back": [Vector3(93.4, 2.3, -3.2), Vector3(95.5, 1.15, 0.5)],
 	"fabricator": [Vector3(115.5, 3.6, 6.5), Vector3(114.0, 1.1, -0.3)],
 	"botbay": [Vector3(142.6, 2.3, -6.6), Vector3(140.0, 1.25, -12.0)],  # [art-bases] the Bot Bay, three-quarter and into its mouth
 	"botbay_in": [Vector3(140.0, 1.5, -7.2), Vector3(140.0, 1.2, -12.0)],
@@ -42,20 +49,37 @@ const SHOTS: Dictionary = {
 	"belt_close": [Vector3(59.6, 1.7, 2.6), Vector3(56.6, 0.5, -0.9)],
 	"belt_far": [Vector3(78.0, 9.0, 24.0), Vector3(55.0, 0.5, -1.0)],
 	"signs": [Vector3(130.0, 2.6, 7.5), Vector3(130.0, 1.6, 0.0)],
+	"signs_close": [Vector3(128.0, 1.9, 2.5), Vector3(128.7, 1.45, 0.0)],  # two posts from the front
+	"signs_back": [Vector3(132.6, 2.3, -2.6), Vector3(131.4, 1.1, 0.0)],
+	"signs_play": [Vector3(130.0, 9.5, 10.5), Vector3(130.0, 1.0, 0.0)],  # about the play camera's height and distance
+	"signs_far": [Vector3(130.0, 4.0, 40.0), Vector3(130.0, 1.6, 0.0)],  # past the near meshes' range: the Far stand-ins
+	"signs_other": [Vector3(135.6, 1.5, 2.4), Vector3(135.2, 0.75, 0.0)],  # on a stalk, and a one-sided sign on a pole
 	"pod": [Vector3(152.5, 2.4, 5.5), Vector3(150.0, 1.3, 0.0)],
 	"lm_water_tower": [Vector3(16.0, 9.0, 232.0), Vector3(0.0, 9.0, 200.0)],
 	"lm_windpump": [Vector3(74.0, 7.0, 226.0), Vector3(60.0, 7.0, 200.0)],
 	"lm_crane": [Vector3(136.0, 9.0, 230.0), Vector3(120.0, 7.5, 200.0)],
 	"lm_radio_mast": [Vector3(200.0, 12.0, 244.0), Vector3(180.0, 14.0, 200.0)],
 	"lm_ferris_wheel": [Vector3(255.0, 8.0, 234.0), Vector3(240.0, 10.5, 200.0)],
+	"lm_ferris_near": [Vector3(246.5, 13.5, 214.0), Vector3(241.5, 15.0, 200.0)],
+	"lm_ferris_deck": [Vector3(236.0, 3.4, 212.0), Vector3(241.0, 3.6, 200.0)],
 	"lm_smokestack": [Vector3(320.0, 10.0, 243.0), Vector3(300.0, 13.0, 200.0)],
 	"lm_kiosk": [Vector3(6.5, 2.2, 211.0), Vector3(4.4, 1.2, 204.0)],
 	"lm_tower_crane": [Vector3(376.0, 10.0, 234.0), Vector3(361.0, 12.0, 200.0)],
 	"lm_old_bus": [Vector3(427.0, 4.5, 213.0), Vector3(420.0, 1.6, 200.5)],
 	"lm_lighthouse": [Vector3(492.0, 7.0, 226.0), Vector3(480.0, 9.5, 200.0)],
+	# the CD player stand (front +X turned toward the camera), close, and its back
+	"radio": [Vector3(42.2, 1.75, 4.1), Vector3(41.0, 0.62, 1.5)],
+	"radio_back": [Vector3(39.7, 1.7, -1.0), Vector3(41.0, 0.6, 1.5)],
+	"radio_close": [Vector3(41.75, 1.05, 3.1), Vector3(41.05, 0.5, 1.6)],
+	"radio_far": [Vector3(44.0, 4.6, 9.0), Vector3(41.0, 0.5, 1.5)],
+	"radio_set": [Vector3(42.2, 1.75, -27.4), Vector3(41.0, 0.7, -30.0)],
+	"radio_set_far": [Vector3(44.0, 4.6, -22.5), Vector3(41.0, 0.5, -30.0)],
 	"recycler": [Vector3(75.5, 3.6, 6.5), Vector3(71.3, 1.2, 0.0)],
 	"recycler_back": [Vector3(66.6, 3.0, -4.6), Vector3(71.2, 1.1, -0.2)],
 	"recycler_top": [Vector3(72.6, 3.4, 2.6), Vector3(72.0, 1.0, 0.2)],
+	"scope": [Vector3(70.6, 3.3, -2.2), Vector3(66.0, 1.6, -9.0)],  # the observatory, door side
+	"scope_back": [Vector3(60.6, 3.6, -14.6), Vector3(66.0, 1.5, -9.0)],
+	"scope_close": [Vector3(68.4, 1.7, -4.6), Vector3(66.3, 1.2, -8.2)],
 	# [v7pod] the crashed pod at each repair stage, in its crash pose (CrashSite), door toward +Z:
 	# pod_in<N> looks straight into the open hatch, pod_q<N> from a three-quarter angle.
 	"pod_in0": [Vector3(200.0, 1.25, 3.3), Vector3(200.0, 0.85, 0.0)],
@@ -238,18 +262,30 @@ func _build_builds() -> void:
 		var m: MeshInstance3D = (cp[pair[0]] as YardArt.Kit).mi(0.2)
 		m.position = pair[1]
 		c.add_child(m)
-	var st: MeshInstance3D = YardArt.radio_stand().mi(0.15)
-	st.position = Vector3(41.0, 0, 1.5)
-	st.rotation_degrees = Vector3(0, -60, 0)  # front (+X) toward the camera
-	add_child(st)
+	var rs := Node3D.new()
+	rs.position = Vector3(41.0, 0, 1.5)
+	rs.rotation_degrees = Vector3(0, -60, 0)  # front (+X) toward the camera
+	add_child(rs)
+	var st: MeshInstance3D = RadioStandModel.mount(rs)
+	var set_ := Radio.new()  # the whole set as the game builds it (the player on the stand), away from the row
+	set_.position = Vector3(41.0, 0, -30.0)
+	set_.rotation_degrees = Vector3(0, -60, 0)
+	set_.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(set_)
+	set_.call("_build")
 	YardArt.set_powered(st, true)
 	var n := Node3D.new()
 	n.position = Vector3(44.0, 0, -1.5)
 	add_child(n)
-	var g: MeshInstance3D = YardArt.nursery(Vector2(5.0, 3.4)).mi(0.15)
-	n.add_child(g)
+	# As Nursery._build_garden lays it out: the plot, its flower beds and its name. --nursery-old: the code-built plot.
+	var g: MeshInstance3D = NurseryModel.garden(n, Vector2(5.0, 3.4) if not DevHooks.has("nursery-old") else Vector2(5.0, 3.4001))
+	for p: Vector3 in [Vector3(-1.25, 0, -0.85), Vector3(1.25, 0, -0.85), Vector3(-0.4, 0, 0.75)]:
+		var bed: Node3D = DecorProps.flower_bed()
+		bed.position = p
+		n.add_child(bed)
+	n.add_child(EggProps.label(tr("NURSERY"), 46, Color(0.24, 0.42, 0.26), Vector3(2.05, 1.0, 1.535)))
 	YardArt.set_powered(g, true)
-	n.add_child(YardArt.nursery_grass(Vector2(5.0, 3.4)))
+	n.add_child(NurseryModel.grass(Vector2(5.0, 3.4) if not DevHooks.has("nursery-old") else Vector2(5.0, 3.4001)))
 
 
 ## Batch 3: conveyor, auto-baler, recycler (real nodes, kitified), observatory (its model only).
@@ -277,6 +313,9 @@ func _build_stations() -> void:
 	sc.remove_child(model)
 	add_child(model)
 	model.position = Vector3(66.0, 0, -9.0)
+	if DevHooks.has("scope-open"):  # the dome parted and the tube up, as while the telescope is in use
+		sc.set("_open", 1.0)
+		sc.call("_pose")
 	sc.free()
 
 
@@ -287,10 +326,9 @@ func _build_towers() -> void:
 		m.position = Vector3(84.0 + (t - 1) * 2.6, 0, 0)
 		add_child(m)
 		YardArt.set_powered(m, true)
-	var su: MeshInstance3D = YardArt.scrubber().mi(0.15)
+	var su: Node3D = ScrubberModel.standalone()
 	su.position = Vector3(95.5, 0, 0.5)
 	add_child(su)
-	YardArt.set_powered(su, true)
 	var fab := FabricatorModel.new()  # building: bay lit, arm posed mid-work
 	fab.position = Vector3(114.0, 0, 0)
 	add_child(fab)
@@ -315,6 +353,16 @@ func _build_v6() -> void:
 		var sp: MeshInstance3D = MachineArt.sign_post(ids[i], 1.7).mi(0.15)
 		sp.position = Vector3(130.0 + (i - 3) * 1.1, 0, 0)
 		add_child(sp)
+	var stalk: MeshInstance3D = MachineArt.sign_stalk("workbench").mi(0.15)  # as on the bench top and the roof edge
+	stalk.position = Vector3(134.6, 0, 0)
+	add_child(stalk)
+	var pole := YardArt.Kit.new()  # a one-sided sign, as on the bin bay's lamp post
+	pole.cyl(0.06, 1.6, Vector3(0, 0.8, 0), YardArt.TEAL_D)
+	MachineArt.put_sign(pole, "trash_bin", Vector3(0, 1.2, 0.14))
+	var pole_mi: MeshInstance3D = pole.mi(0.15)
+	pole_mi.position = Vector3(135.8, 0, 0)
+	pole_mi.rotation.y = 0.5
+	add_child(pole_mi)
 	var pod: Node3D = EscapePod.build()
 	pod.position = Vector3(150.0, 0, 0)
 	pod.rotation.y = PI * 0.8

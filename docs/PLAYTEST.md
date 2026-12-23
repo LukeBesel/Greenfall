@@ -8,35 +8,20 @@ Use the ZIP shared with the playtest. The `codex/planet-one` branch does not pub
 
 ### On Mac
 
-1. Double-click `Greenfall-Mac-eac1c823.zip` in Finder. Inside the Greenfall folder, drag **Greenfall.app** to Applications. If an older copy is installed, keep both by naming the new copy **Greenfall Playtest.app**.
+1. Double-click the newest `Greenfall-mac-<commit>.zip` in Finder. Drag **Greenfall.app** to Applications. If an older copy is installed, keep both by naming the new copy **Greenfall Playtest.app**.
 2. Open the app. It supports Apple silicon and Intel. The app has an ad hoc signature and has not been notarized by Apple. If macOS blocks the first launch and you trust this copy, use **System Settings → Privacy & Security → Open Anyway** after trying to open it.
 3. Choose **Play** on first launch or **Continue** to resume. To make a backup, quit first. In Finder, press **Shift-Command-G**, enter `~/Library/Application Support/Godot/app_userdata/Greenfall/` and copy the `saves_round` folder somewhere safe.
-4. Move with WASD. Hold **X** to scoop. Walk onto the bin to unload. Once the Baler is installed, press **C** on the check mark. Press **E** to pick up your bale and walk onto the scale to sell it.
-
-**Optional Mac update for the eac1c823 app.** Quit Greenfall. Extract
-`Greenfall-Mac-eac1c823-to-87d63ab9.zip` in a writable folder with 2 GB
-free. Keep the Data folder beside `Update.command`. Inspect the command
-before running it. Double-click it, then select the original app in the
-picker. It verifies the app, builds a separate copy and uses macOS
-`codesign` to sign and check that copy locally. Finder reveals
-`Greenfall 87d63ab9.app` on success. You can keep the original.
-The two copies share saves. If signing or approval fails, keep playing
-the original. The pack passed scripted Linux release tests. Native Mac
-launch, the file picker and local signing still need hardware verification.
-
-This small private update includes the Bot Bay plans, first-sale feedback,
-improved driver assignments, Mac control hints, parked car changes and a fix for the Cradle interrupting shuttle flights. Use this update directly on the original app even if you previously applied the 2de891e2 update.
-Check [the handoff](archive/HANDOFF.md) for any newer source changes.
+4. Move with WASD. Hold the **left mouse button** to scoop. Double-tap **W** to boost. Walk onto the bin to unload. Once the Baler is installed, press **C** on the check mark. Press **E** to pick up your bale and walk onto the scale to sell it.
 
 **Keyboard navigation.** Use **Q / E** for workbench tabs. With a row selected, use **← / →** for categories like Machines or Fabricator and **↑ / ↓** for rows. The D-pad works the same way. **Return** or controller **A** confirms a purchase. On the built Fabricator, confirm once to focus Start and again to start automatic orders. Esc returns to the list.
 
-**First automated order.** Wake the Gantry Crane and look for the Bot Fabricator under **Workbench → Build → Machines**. The green estimate means you can cover the table, the example Scoopie and your reserve. The table price alone gets you the machine. Go to **Bot Bay → Fabricator → Start building** to begin funding workers from cleanup earnings.
+**First automated order.** Wake the Gantry Crane and look for the Bot Fabricator under **Workbench → Upgrades → Base**. The green estimate means you can cover the table, the example Scoopie and your reserve. The table price alone gets you the machine. Go to **Bot Bay → Fabricator → Start building** to begin funding workers from cleanup earnings.
 
 **First flight.** Wake all six main bases, finish the repairs and clean 15% of Verdance. Save 1,200,000 cubes and 300 Parts. Press **E** at the rocket. With the drive ready to buy, **Return** opens **Other planets**. Confirm Ochre to zoom in, then choose **Build the drive**. **Launch** is a separate action. To return immediately, use the rocket on Ochre and choose Verdance.
 
 ### On Windows or Linux
 
-Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside the programs. On Windows open `Greenfall.exe`. On Linux run `chmod +x Greenfall.x86_64 && ./Greenfall.x86_64` in the extracted folder.
+Extract the whole `Greenfall-windows-<commit>.zip` folder. Keep `Greenfall.pck` beside the programs. On Windows open `Greenfall.exe`. On Linux run `chmod +x Greenfall.x86_64 && ./Greenfall.x86_64` in the extracted folder.
 
 ## Run the latest branch in Godot
 

@@ -69,29 +69,29 @@ func _setup() -> void:
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
 	VisionTvs.attach(so)  # [visions] five rare old TVs that show the planet's past (Verdance only)
 	if DevHooks.has("base-tour"):  # dev: every base side by side (tools/base_tour.gd)
-		BaseTour.run.call_deferred(self)
+		DevHooks.tool("base_tour").run.call_deferred(self)
 	if DevHooks.has("fh-tour"):  # [first-hour] dev: the first hour's looks from one load (tools/first_hour_tour.gd)
-		FirstHourTour.run.call_deferred(so)
+		DevHooks.tool("first_hour_tour").run.call_deferred(so)
 	if DevHooks.has("soak"):  # dev QA soak (planet/sites/soak_watch.gd)
 		SoakWatch.attach(so)
 	if DevHooks.has("soak") or DevHooks.has("bale-watch"):  # [v10pace] bales heaped on the pad (tools/bale_watch.gd)
-		BaleWatch.attach(so)
+		DevHooks.tool("bale_watch").attach(so)
 	if DevHooks.has("site-reach"):
 		_reach_audit.call_deferred()
 	if DevHooks.has("city-walk"):  # [v3city] dev: walk check of the start town (planet/sites/city_walk.gd)
 		CityWalk.run_dev(so)
 	if DevHooks.has("spot-probe"):  # [v8fix] dev: what encloses a spot (planet/sites/spot_probe.gd)
 		SpotProbe.run_dev.call_deferred(so)
-	if ClockCheck.wanted():  # dev: a save loads as it was saved whatever the clock says; who works where (tools/clock_check.gd)
-		ClockCheck.run_dev(so)
+	if DevHooks.has("clock-check") or DevHooks.has("work-watch"):  # dev: a save loads as it was saved whatever the clock says; who works where (tools/clock_check.gd)
+		DevHooks.tool("clock_check").run_dev(so)
 	if DevHooks.has("rewatch-check"):  # [v11film] dev: watching the opening film again changes nothing (tools/rewatch_check.gd)
 		(load("res://tools/rewatch_check.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("rewatch-at"):  # [v11film] dev: start a rewatch S seconds in (to render it)
 		(load("res://tools/rewatch_check.gd") as GDScript).call("run_at", so)
 	if DevHooks.has("walk-opening"):  # [v9a] dev: New Game to the first robot with real input (tools/walk_opening.gd)
-		WalkOpening.run_dev(so)
+		DevHooks.tool("walk_opening").run_dev(so)
 	if DevHooks.has("full-run") or DevHooks.has("full-run-log"):  # dev: a timeline of a long run (tools/full_run_log.gd)
-		FullRunLog.attach(so)
+		DevHooks.tool("full_run_log").attach(so)
 	if DevHooks.has("full-run"):  # dev: from an earned save to the end of Planet 1 with real input (tools/full_run.gd)
 		(load("res://tools/full_run.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("save-storm"):  # [g4] dev: no save may drop live state (tools/save_storm.gd)
@@ -99,59 +99,65 @@ func _setup() -> void:
 	if DevHooks.has("walk-pad"):  # [g4pad] dev: the opening on a controller alone (tools/walk_pad.gd)
 		(load("res://tools/walk_pad.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-travel"):  # [v9c] dev: the travel steps played with real input (tools/walk_travel.gd)
-		WalkTravel.run_dev(so)
+		DevHooks.tool("walk_travel").run_dev(so)
 	if DevHooks.has("walk-bellford"):  # [bellford] dev: the Wend Bridge broken, repaired and crossed with real input (tools/walk_bellford.gd)
-		WalkBellford.run_dev(so)
+		DevHooks.tool("walk_bellford").run_dev(so)
 	if DevHooks.has("walk-journey"):  # [journey] dev: the walk to the second base and its rocket, real input (tools/walk_journey.gd)
-		WalkJourney.run_dev(so)
+		DevHooks.tool("walk_journey").run_dev(so)
 	if DevHooks.has("base-shots"):  # [art-bases] dev: the start yard at each build stage (tools/base_shots.gd)
-		BaseShots.run_dev(so)
+		DevHooks.tool("base_shots").run_dev(so)
+	if DevHooks.has("yard-spots"):  # dev: every machine of the start yard on its own ground (tools/yard_spots.gd)
+		(load("res://tools/yard_spots.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-planets"):  # [planets] dev: Verdance to Ochre and back with real input (tools/walk_planets.gd)
-		WalkPlanets.run_dev(so)
+		DevHooks.tool("walk_planets").run_dev(so)
+	if DevHooks.has("whole-game"):  # dev: one earned save through all five planets (tools/whole_game.gd)
+		(load("res://tools/whole_game.gd") as GDScript).call("run_dev", so)
+	if DevHooks.has("walk-landing"):  # dev: a new planet landed on with nothing standing (tools/walk_landing.gd)
+		DevHooks.tool("walk_landing").run_dev(so)
 	if DevHooks.has("shuttle-shots"):  # [art5] dev: frames of the shuttle and its hops (tools/shuttle_shots.gd)
-		ShuttleShots.run_dev(so)
+		DevHooks.tool("shuttle_shots").run_dev(so)
 	if DevHooks.has("walk-goals"):  # [v9d] dev: every goal can complete, one of each kind played with real input (tools/walk_goals.gd)
-		WalkGoals.run_dev(so)
+		DevHooks.tool("walk_goals").run_dev(so)
 	if DevHooks.has("walk-stations"):  # dev: every far base's machines built and its robots at work (tools/walk_stations.gd)
-		WalkStations.run_dev(so)
+		DevHooks.tool("walk_stations").run_dev(so)
 	if DevHooks.has("walk-fabricator"):
 		(load("res://tools/walk_fabricator.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-map"):  # [v10ui] dev: the map turned, zoomed and closed with a real mouse (tools/walk_map.gd)
-		WalkMap.run_dev(so)
+		DevHooks.tool("walk_map").run_dev(so)
 	if DevHooks.has("step-shots"):  # [v9d] dev: a rendered frame as each story step starts (tools/step_shots.gd)
-		StepShots.run_dev(so)
+		DevHooks.tool("step_shots").run_dev(so)
 	if DevHooks.has("walk-sled"):  # dev: the boost charge, the sled's levels and calling it (tools/walk_sled.gd)
-		WalkSled.run_dev(so)
+		DevHooks.tool("walk_sled").run_dev(so)
 	if DevHooks.has("walk-jump"):  # [v11jump] dev: Lumi's hop played with real keys (tools/walk_jump.gd)
-		WalkJump.run_dev(so)
+		DevHooks.tool("walk_jump").run_dev(so)
 	if DevHooks.has("walk-islet"):  # [bughunt] dev: off the sled over a lake, onto an islet and back (tools/walk_islet.gd)
-		WalkIslet.run_dev(so)
+		DevHooks.tool("walk_islet").run_dev(so)
 	if DevHooks.has("walk-screens"):  # dev: screens stacked with real keys and a controller (tools/walk_screens.gd)
-		WalkScreens.run_dev(so)
+		DevHooks.tool("walk_screens").run_dev(so)
 	if DevHooks.has("walk-input"):  # dev: input edge cases with real keys, wheel, trackpad (tools/walk_input.gd)
-		WalkInput.run_dev(so)
+		DevHooks.tool("walk_input").run_dev(so)
 	if DevHooks.has("walk-radio"):  # [v10snd] dev: the first CD and the radio, real input (tools/walk_radio.gd)
-		WalkRadio.run_dev(so)
+		DevHooks.tool("walk_radio").run_dev(so)
 	if DevHooks.has("walk-treasures"):  # [treasures] dev: a treasure and a hidden CD found and kept, real input (tools/walk_treasures.gd)
-		WalkTreasures.run_dev(so)
+		DevHooks.tool("walk_treasures").run_dev(so)
 	if DevHooks.has("baler-spot"):  # dev: the auto-baler never lands in a house or on a prop (tools/baler_spot.gd)
 		(load("res://tools/baler_spot.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("bale-spots"):  # [v15qa] dev: a bale at every station's E spot can be picked up (tools/bale_spots.gd)
-		BaleSpots.run_dev(so)
+		DevHooks.tool("bale_spots").run_dev(so)
 	if DevHooks.has("mesh-at"):  # [v15qa] dev: what is drawn and what is solid at a spot (tools/mesh_at.gd)
-		MeshAt.run_dev(so)
+		DevHooks.tool("mesh_at").run_dev(so)
 	if DevHooks.has("cam-wall"):  # [v15qa] dev: the play camera never in or behind a wall where Lumi can stand (tools/cam_wall.gd)
-		CamWall.run_dev(so)
+		DevHooks.tool("cam_wall").run_dev(so)
 	if DevHooks.has("beam-audit"):  # dev: the purple mission beam at every step of the game (tools/beam_audit.gd)
-		BeamAudit.run_dev(so)
+		DevHooks.tool("beam_audit").run_dev(so)
 	if DevHooks.has("walk-home"):  # [v9b] dev: the home steps after the first robot, real input (tools/walk_home.gd)
-		WalkHome.run_dev(so)
+		DevHooks.tool("walk_home").run_dev(so)
 	if DevHooks.has("fx-burst"):  # [fx] dev: rendered frame bursts of the core loop (tools/fx_burst.gd)
-		FxBurst.run_dev(so)
+		DevHooks.tool("fx_burst").run_dev(so)
 	if DevHooks.has("fx-outline-probe"):  # [fx] dev: where the goal hex's outline is drawn (tools/fx_burst.gd)
-		FxBurst.run_outline_probe(so)
+		DevHooks.tool("fx_burst").run_outline_probe(so)
 	if DevHooks.has("fx-walk"):  # [fx] dev: the clean trail and the hex's wipe with real keys (tools/fx_burst.gd)
-		FxBurst.run_walk(so)
+		DevHooks.tool("fx_burst").run_walk(so)
 	if DevHooks.has("art-guard"):  # [artguard] dev: what new art can break (tools/art_guard.gd, tools/art_guard.sh)
 		(load("res://tools/art_guard.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("art-guard-views"):  # [artguard] rendered: four fixed views, draw calls and memory
@@ -629,7 +635,8 @@ func _register_rocket() -> bool:
 		return _rocket_registered
 	var ia: Variant = so.w.get("interactables")
 	if ia is Interactables:
-		(ia as Interactables).register(rocket_spot, BOARDING_RADIUS, rocket_prompt, open_rocket, func() -> bool: return rocket_spot.visible and not hop.flying and not ShuttleBuild.building)  # [v10pace] not while it is being put together
+		var e := (ia as Interactables).register(rocket_spot, BOARDING_RADIUS, rocket_prompt, open_rocket, func() -> bool: return rocket_spot.visible and not hop.flying and not ShuttleBuild.building)  # [v10pace] not while it is being put together
+		e["over_sled"] = true  # a sled parked here leaves E to the flight list (HoverSled.takes_e)
 		_rocket_registered = true
 	return _rocket_registered
 
@@ -747,7 +754,7 @@ func _on_anchors_fixed(i: int, p: SitePrefab) -> void:
 		if d is Depot:
 			(d as Depot).seat_bin(p)  # [v3clear]
 		if stations:
-			stations.transform = (d as Node3D).transform * Transform3D(Basis(), Vector3(0, 0, 1.8))
+			_seat_stations(d as Node3D)
 
 
 ## Ground litter on junk cells near Lumi (planet/sites/sphere_litter.gd, the flat LitterView's
@@ -858,6 +865,12 @@ func _sweep_late_keep_out(late: PackedInt32Array) -> void:
 				_late_q.append(c2)
 
 
+## A building the player just placed (the Museum) joined the keep-out: junk already laid within r_m
+## of p goes, or moves off it, the same way.
+func sweep_ground(p: Vector3, r_m: float) -> void:
+	_sweep_late_keep_out(sm.grid.cells_within(p.normalized(), r_m))
+
+
 ## [opus O034] A hub town's buildings and outskirts join the junk keep-out only when the town is
 ## built. Junk already laid round it (Lumi there first: a fast sled ride in, a second town still
 ## building ahead of it) lay inside them, out of Lumi's reach yet counted. Sweep it off as the
@@ -890,6 +903,10 @@ func _sweep_late_step() -> void:
 			for pid: int in r[1]:
 				jv.hide_piece(pid)
 		so.globe.call("write_cell", c)
+		if jv and not (r[1] as PackedInt32Array).is_empty() and fld.check_clean(c):
+			so.globe.call("write_cell", c)  # a building took the last of this hex: it counts as cleaned
+			jv.refresh_hex(c, true)
+			so.on_hex_clean(c, true)
 		moved_off_roads += (r[0] as PackedInt32Array).size() + (r[1] as PackedInt32Array).size()
 	Hitch.mark("late keep-out sweep", t0 if Hitch.on else 0)
 
@@ -945,10 +962,22 @@ func _build_stations() -> void:
 	stations.world = so.w
 	# _ready restores belt cargo into the world's Cubes node at the hopper.
 	# Set the feeder frame first or the bales stay behind at the site origin.
-	stations.transform = dep.transform * Transform3D(Basis(), Vector3(0, 0, 1.8))
+	_seat_stations(dep)
 	dep.get_parent().add_child(stations)
 	if "stations" in so.w:
 		so.w.set("stations", stations)
+
+
+## The stations' frame puts their scale spot on the site's depot; the hopper and the recycler stand
+## on the site's "stations" and "recycler" anchors.
+func _seat_stations(dep: Node3D) -> void:
+	stations.transform = dep.transform * Transform3D(Basis(), -Stations.SCALE_POS)
+	var p: SitePrefab = sm.prefab(0) if sm else null
+	if p and p.anchor("stations") and p.anchor("recycler"):
+		var inv: Transform3D = (p.anchor_local("depot") * Transform3D(Basis(), -Stations.SCALE_POS)).affine_inverse()
+		stations.seat(inv * p.anchor_local("stations").origin, inv * p.anchor_local("recycler").origin)
+	else:
+		stations.seat(Stations.CAMP_HOPPER_POS, Stations.CAMP_RECYCLER_POS)
 
 
 func interact_prompt() -> String:
@@ -1014,8 +1043,17 @@ func save_state() -> Dictionary:
 	elif sled != null and sled.is_inside_tree() and HoverSled.owned_tier() > 0:
 		# Where he left it: Continue put a sled parked out in the hills back on the start pad, a
 		# long walk from where he got off (direction + height above the ground, then its basis).
-		d["sled_at"] = so.globe.to_dirh(sled.global_position) + SliceOrbit._basis_arr(sled.global_basis)
+		var at: Transform3D = sled_rest()
+		d["sled_at"] = so.globe.to_dirh(at.origin) + SliceOrbit._basis_arr(at.basis)
 	return d
+
+
+## Where the parked sled is, for a save. Called (player/sled_call.gd) and still in the air, that is
+## where it is going to land: a save made in those seconds left it hanging in the sky after
+## Continue, out of E's reach.
+func sled_rest() -> Transform3D:
+	var c: SledCall = get_node_or_null("SledCall") as SledCall
+	return c.landing() if c != null and c.flying else sled.global_transform
 
 
 func load_state(d: Dictionary) -> void:

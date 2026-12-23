@@ -11,12 +11,12 @@ extends Node3D
 ## Saved in GameState.flags: scrap_beetle_<cell> (paid), beetle_fight (a fight under way, so
 ## Continue brings it back), beetle_spill (loose junk lying about) and beetle_met (Juno's line was said).
 
-const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
 const ACCENT := Color("#ffbd48")
 const CYAN := Color("#50ffdf")
 const FIGHT := "beetle_fight"
 const SPILL := "beetle_spill"
 const MET := "beetle_met"
+const WAIT := "beetle_wait"
 const SCAN_S := 0.75
 const STEER_S := 0.2
 const TURNS: Array[float] = [0.0, 0.55, -0.55, 1.1, -1.1, 1.7, -1.7]
@@ -39,7 +39,10 @@ var trips := 0         # times it went home since it turned up or was last hit
 var home := Vector3.ZERO
 var _clock := 0.0
 var _scan := 0.0
-var _wait := 0.0       # play time before the next beetle may turn up
+var _wait := 0.0:      # play time before the next beetle may turn up, kept in the save
+	set(v):
+		_wait = v
+		GameState.flags[WAIT] = maxf(v, 0.0)
 var _recover := 0.0
 var _mood_t := 0.0
 var _calm := 0.0       # leaves Lumi alone for this long
@@ -90,9 +93,9 @@ static func claim(flags: Dictionary, id: int) -> bool:
 	var key := "scrap_beetle_%d" % id
 	if id < 0 or flags.has(key):
 		return false
+	# No settlement receipt: it pays cubes, which are this world's own like the flag. (When it paid
+	# Parts it wrote one, and an older world file then found its beetle marked paid, cubes unpaid.)
 	flags[key] = true
-	if is_same(flags, GameState.flags):
-		Settlement.note_once(key)  # [x007] the Parts go to the shared wallet, the flag stays in the world
 	return true
 
 
@@ -111,10 +114,11 @@ static func in_reach(offset: Vector3, forward: Vector3) -> bool:
 
 
 func _ready() -> void:
-	_wait = num("first_wait_s")
+	_wait = maxf(num("first_wait_s"), float(GameState.flags.get(WAIT, 0.0)))
 	# Read in the background, so the first beetle does not stop the game. The far body wears the same
 	# pictures and is quick after it (both at once would wait on each other's).
-	ResourceLoader.load_threaded_request(RIGS[0])
+	if BuildBudget.threads_ok():
+		ResourceLoader.load_threaded_request(RIGS[0])
 	_restore_spills()
 
 
@@ -148,10 +152,12 @@ func _physics_process(delta: float) -> void:
 	_live(delta)
 
 
-## False during films, titles, menus and screens, and while Lumi drives or flies.
+## False during films, titles, menus and screens, while Lumi drives or flies, and whenever his keys are taken.
 func _awake() -> bool:
 	var so := sites.so
 	if not so.cam or so.cam.view != "follow" or lumi.cine_hold or lumi.process_mode == Node.PROCESS_MODE_DISABLED:
+		return false
+	if lumi.input and lumi.input.get("enabled") == false:  # Garden Mode, the telescope, a repair: his keys are taken
 		return false
 	var hud := so.w.get("hud") as HUD
 	if hud and (not hud.visible or hud.all_held()):
@@ -436,7 +442,7 @@ func _toss(delta: float) -> void:
 		ready = get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 	_tip.visible = ready
 	if ready:
-		_tip.text = tr("Hold %s to toss scrap  ·  %d/2") % [Settings.glyph("scoop"), hits]
+		_tip.text = tr("Hold %s to toss scrap  ·  %d/%d") % [Settings.glyph("scoop"), hits, int(num("hits"))]
 		if _recover <= 0.0 and lumi.input and lumi.input.scoop_held():
 			_from = start
 			_flight = 0.0
@@ -459,7 +465,7 @@ func _impact(at: Vector3) -> void:
 	GameState.flags.erase(FIGHT)
 	if claim(GameState.flags, cell):
 		var pay := reward()
-		GameState.add_currency(Currencies.CUBES, BigNum.from_float(pay))
+		GameState.award_scaled_cubes(pay)  # a find's reward, not production: it must not raise the next Request's pay
 		Audio.play("coin", 1.15, -5.0, 0.0)
 		CoinFlight.receipt(at, pay)
 		CoinFlight.fly(at, pay)

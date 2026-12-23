@@ -81,10 +81,11 @@ func play() -> void:
 	add_child(_c)
 	_c.begin()
 	_c.fade_to(1.0, 0.3)
+	_c.prepare_stage()  # the ark and its sky in the dark, the vault while the rocket docks
 	await get_tree().create_timer(0.35).timeout
-	if not _c.skipped:
+	if not await _c.stage_built("space"):
 		await _space()
-	if not _c.skipped:
+	if not _c.skipped and not await _c.stage_built("vault"):
 		await _vault()
 	Homeward.state()["done"] = true
 	CradleMode.profile["unlocked"] = true
@@ -228,6 +229,7 @@ func _space() -> void:
 	if Settings.reduced_motion:
 		# Keep both ends of the approach inside the fixed letterbox.
 		st.aim(Vector3(40, -22, 109), start.lerp(dock, 0.5), 46.0)
+	await _c.settle()
 	_c.fade_to(0.0, 1.2)
 	_c.caption(tr("Homecoming"))
 	Audio.film_cue("fanfare", 0.8, -8.0)
@@ -269,9 +271,7 @@ static func tray_position(hand: Vector3, table: Vector3, t: float) -> Vector3:
 
 
 func _vault() -> void:
-	var st: SpaceStage = _c.stage
-	if st == null:
-		st = _c.open_stage()
+	var st: SpaceStage = _c.open_stage()
 	st.show_set("vault")
 	var v: Vector3 = SpaceStage.VAULT_AT
 	var lumi: PatchModel = st.lumi
@@ -286,6 +286,7 @@ func _vault() -> void:
 	else:
 		st.shot(v + Vector3(2.6, 1.9, 3.2), v + Vector3(0.2, 0.95, -1.3),
 			v + Vector3(1.55, 1.45, 2.0), v + Vector3(0.18, 0.95, -0.55), 12.0, 46.0, 40.0)
+	await _c.settle()
 	_c.fade_to(0.0, 1.0)
 	var placed: Array[bool] = [false]
 	var first_reply := 1.2

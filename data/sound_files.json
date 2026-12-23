@@ -236,6 +236,75 @@
   ],
   "lake_lap": [
    "lake_lap_1.wav"
+  ],
+  "ochre_seep": [
+   "ochre_seep_1.ogg"
+  ],
+  "ochre_well": [
+   "ochre_well_1.ogg"
+  ],
+  "ochre_fall": [
+   "ochre_fall_1.ogg"
+  ],
+  "ochre_stream": [
+   "ochre_stream_1.ogg"
+  ],
+  "ochre_pond": [
+   "ochre_pond_1.ogg"
+  ],
+  "ochre_pump": [
+   "ochre_pump_1.ogg"
+  ],
+  "ochre_glint": [
+   "ochre_glint_1.ogg"
+  ],
+  "ochre_swell": [
+   "ochre_swell_1.ogg"
+  ],
+  "anvil_furnace": [
+   "anvil_furnace_1.ogg"
+  ],
+  "anvil_pour": [
+   "anvil_pour_1.ogg"
+  ],
+  "anvil_quench": [
+   "anvil_quench_1.ogg"
+  ],
+  "anvil_cooling": [
+   "anvil_cooling_1.ogg"
+  ],
+  "anvil_shoots": [
+   "anvil_shoots_1.ogg"
+  ],
+  "anvil_air": [
+   "anvil_air_1.ogg"
+  ],
+  "anvil_birds": [
+   "anvil_birds_1.ogg"
+  ],
+  "anvil_ring": [
+   "anvil_ring_1.ogg"
+  ],
+  "tidewell_still": [
+   "tidewell_still_1.ogg"
+  ],
+  "tidewell_tide": [
+   "tidewell_tide_1.ogg"
+  ],
+  "tidewell_reef": [
+   "tidewell_reef_1.ogg"
+  ],
+  "tidewell_fish": [
+   "tidewell_fish_1.ogg"
+  ],
+  "tidewell_bell": [
+   "tidewell_bell_1.ogg"
+  ],
+  "tidewell_lamps": [
+   "tidewell_lamps_1.ogg"
+  ],
+  "tidewell_watch": [
+   "tidewell_watch_1.ogg"
   ]
  },
  "loops": [

@@ -24,6 +24,77 @@ static func planet() -> String:
 	return PlanetCfg.current_or("verdance")
 
 
+## Keepsakes and CDs found on this planet, for a step or goal of its own that counts them ("Find
+## Sam's lunch tin", "Find a CD on Ochre"). The stats count the whole collection, which travels with
+## Lumi (LockerItems), so those steps were met on landing. -1: read the stat (Verdance, other keys).
+static func finds_here(key: String) -> int:
+	var p := planet()
+	if p == "verdance" or not PlanetCfg.has(p):
+		return -1
+	match key:
+		"treasures_found":
+			return Treasures.found_on(p)
+		"cds_found":
+			if not Tunes.first_cd_found():
+				return 1000  # the hidden CDs only show once Lumi owns the first one (Verdance's): never wait for them
+			return Tunes.found().filter(func(id: Variant) -> bool: return Tunes.found_on(str(id)) == p).size()
+	return -1
+
+
+## [tw-finds] Where the nearest keepsake or CD of this base still lies, for a card step that asks
+## for one: null when nothing is left here. The step waits for the find, so the beam shows it.
+static func find_spot(world: Node, key: String) -> Variant:
+	var sites: OrbitSites = OrbitSites.of(world)
+	var patch: Node3D = world.get("patch") as Node3D
+	if sites == null or patch == null or not is_instance_valid(sites.so.hub_frame):
+		return null
+	var finds: Treasures = sites.so.hub_frame.node("Treasures") as Treasures
+	if finds == null:
+		return null
+	var best: Variant = null
+	var best_d: float = INF
+	for e: Dictionary in finds.placed:
+		if (e["def"] as Dictionary).has("cd") != (key == "cds_found") or bool(e.get("taken", false)) \
+				or not is_instance_valid(e["node"]) or Treasures.is_kept(str(e["id"])):
+			continue
+		var at: Vector3 = (e["node"] as Node3D).global_position
+		var d: float = patch.global_position.distance_to(at)
+		if d < best_d:
+			best_d = d
+			best = at
+	return best
+
+
+## The base where the next missing keepsake or CD of this planet lies, for a step that asks for one while
+## Lumi is somewhere else: the first in list order at a base she has been to. -1: none.
+static func find_site(key: String) -> int:
+	var p := planet()
+	var all: Array = Treasures.cds(p) if key == "cds_found" else Treasures.list(p)
+	for d: Dictionary in all:
+		var site: int = int(d.get("site", 0))
+		if not Treasures.is_kept(str(d["id"])) and (HubPlan.is_home(p, site) or HubPlan.woken(site) or HubPlan.seen(site)):
+			return site
+	return -1
+
+
+## Work of the planet's own on the card (a route step with "trail": Ochre's lamp roads). The node that
+## runs it is in the group "planet_trail" and answers for the step: trail_target(def), where the marker
+## stands (null: nowhere), and trail_site(def), the base to fly to first (-1: none).
+static func trail(world: Node) -> Node:
+	return world.get_tree().get_first_node_in_group("planet_trail") if world != null and world.is_inside_tree() else null
+
+
+static func trail_target(world: Node, def: Dictionary) -> Dictionary:
+	var node: Node = trail(world)
+	var at: Variant = node.call("trail_target", def) if node != null else null
+	return {"to": "place" if at is Vector3 else "", "pos": at, "row": []}
+
+
+static func trail_site(world: Node, def: Dictionary) -> int:
+	var node: Node = trail(world) if def.has("trail") else null
+	return int(node.call("trail_site", def)) if node != null else -1
+
+
 ## [planet-guide] The card's extra help (crew tips, planet-wide markers, side bases, return offers,
 ## funded actions, pay shown on the card). On for every planet unless its planet.json says
 ## "features": {"guidance": false}. What only belongs to Verdance's own story asks for its id.

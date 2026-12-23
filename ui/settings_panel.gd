@@ -334,7 +334,7 @@ static func _look_speed() -> float:
 ## [ui2] The few settings most players want, then a way to everything else.
 func _build_basics(p: VBoxContainer) -> void:
 	# [ui5] No "Basics" caption (the tab says it), so the last row fits above the footer.
-	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
+	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
 		Audio.apply_volumes())
 	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
@@ -437,7 +437,7 @@ func _mix_sliders(p: VBoxContainer, with_sfx: bool) -> void:
 
 func _build_audio(p: VBoxContainer) -> void:
 	_section(p, tr("Volume"))
-	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
+	_slider(p, "Master", Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
 		Audio.apply_volumes())
 	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
@@ -457,7 +457,8 @@ func _build_graphics(p: VBoxContainer) -> void:
 	if Settings.quality_note != "":  # [deck] auto-detected preset
 		hint = (tr("Detected: %s for %s. ") % [QualityDetect.preset_name(Settings.quality), Settings.quality_note]) if Settings.quality_auto \
 			else (tr("Your choice (hardware: %s). ") % Settings.quality_note)
-		hint += tr("Low runs fastest. Ultra looks best and needs a strong graphics card.")
+		# Some translations end without the space of the English line.
+		hint = hint.strip_edges() + " " + tr("Low runs fastest. Ultra looks best and needs a strong graphics card.")
 	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality, hint)  # [deck] a manual choice turns auto-detection off
 	# [deck] Renderer: Mobile is lighter on old integrated GPUs (always the Low look). Restart needed.
 	var methods: Array[String] = ["forward_plus", "mobile"]

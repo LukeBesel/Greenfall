@@ -23,6 +23,8 @@ func before_each() -> void:
 	_research = Research.state().duplicate(true)
 	_active = HubPlan.active_planet
 	GameState.orbit = {"schema": 1}
+	for site: int in range(1, 16):  # these are about the steps after the base's bin (test_far_yard.gd has that one)
+		FarYard.mark_built(site, FarYard.BIN)
 	HubPlan.active_planet = "verdance"
 
 
@@ -37,7 +39,23 @@ func after_each() -> void:
 	st.merge(_research)
 	Research.reload()
 	HubPlan.active_planet = _active
+	for site: int in _own_chains:
+		if _own_chains[site] == null:
+			HubPlan.entry("ochre", site).erase("chain")
+		else:
+			HubPlan.entry("ochre", site)["chain"] = _own_chains[site]
+	_own_chains.clear()
 	HubPlan.reload()
+
+
+## Ochre's own job list at a base is its planet's business and may change; these tests need the
+## planet's plain list (clean, workbench, wake) and get it here. after_each puts the real one back.
+var _own_chains: Dictionary = {}
+
+func _plain_jobs(site: int) -> void:
+	var e: Dictionary = HubPlan.entry("ochre", site)
+	_own_chains[site] = e.get("chain")
+	e["chain"] = [{"do": "clean", "hexes": 6}, {"do": "build", "id": "bench"}]  # HubPlan.chain adds the bin and the wake
 
 
 class LocalCrew extends HubPurpose:
@@ -390,6 +408,7 @@ func test_return_to_the_wheel_quotes_the_next_local_bill_after_the_last_hex() ->
 	CradleMode.profile.current = 1
 	PlanetCfg.current = "ochre"
 	HubPlan.active_planet = "ochre"
+	_plain_jobs(1)
 	GameState.flags = {"rocket_tier": 3}
 	var yard := _garden_row()
 	yard.planet = "ochre"
@@ -534,8 +553,9 @@ func test_campaign_sites_have_a_plan_including_optional_stops() -> void:
 		assert_eq(HubPlan.entries(planet).size(), count, planet)
 		for site: int in count:
 			assert_false(HubPlan.entry(planet, site).is_empty(), "%s site %d" % [planet, site])
-	assert_eq(HubPlan.main_total("anvil"), 8)
-	for site: int in range(10, 20):
+	assert_eq(HubPlan.main_total("anvil"), 19)
+	for e: Dictionary in HubPlan.entries("anvil").slice(19):
+		var site: int = e["site"]
 		assert_false(HubPlan.is_main("anvil", site))
 		assert_ne(SiteBuilders.hub_prefab("anvil", site), "")
 
@@ -545,7 +565,7 @@ func test_missing_optional_site_is_reported() -> void:
 	var last: Variant = hubs.pop_back()
 	var issues := PlanetCfg.problems("anvil")
 	hubs.append(last)
-	assert_true(issues.has("anvil: site 19 has no planned hub in hubs[]"))
+	assert_true(issues.has("anvil: site %d has no planned hub in hubs[]" % int(last["site"])))
 
 
 class TravelWorld extends Node3D:
@@ -616,18 +636,18 @@ func test_gantry_wake_points_to_an_optional_purchase_at_the_local_workbench() ->
 	assert_eq(captions.size(), 2, "keep the repair and the plans together in the existing reward caption")
 	assert_string_contains(captions[-1], "Frame repaired")
 	assert_string_contains(captions[-1], "Bot Fabricator")
-	assert_string_contains(captions[-1], "Build → Machines")
+	assert_string_contains(captions[-1], "under Base")
 	assert_false(BotFabricator.built(w), "the wake leaves the purchase to the player")
 	assert_false(Homeward.at_home_site(w))
-	assert_true(UpgradesScreen.tab_visible("build", w))
+	assert_true(UpgradesScreen.tab_visible("patch", w))
 	var price := BotFabricator.cost("verdance")
 	for currency: String in price:
 		GameState.currencies[currency] = BigNum.from_float(price[currency])
-	var rows := BenchLists.builds(w).filter(func(row: Dictionary) -> bool: return row.id == "bot_fabricator")
+	var rows := BenchLists.upgrades(w).filter(func(row: Dictionary) -> bool: return row.id == "bot_fabricator")
 	assert_eq(rows.size(), 1)
 	if rows.is_empty():
 		return
-	assert_eq(rows[0].cat, "machines")
+	assert_eq(rows[0].cat, "base")
 	assert_eq(rows[0].state, "ready")
 	assert_string_contains(rows[0].desc, "Bot Bay → Fabricator")
 	BotFabricator.state("verdance")["mix"] = {"scoopie": 3, "haulbug": 1}  # older visit, no purchase
@@ -698,6 +718,14 @@ func test_woken_main_yards_leave_the_next_milestone_to_the_objective_card() -> v
 	assert_false(yard._card_says_it(), "an unfinished base keeps its own instructions")
 
 
+## A planet's 10% survey with bases still to come after it: flights may be taken ahead during it.
+## The tests below use this chain of their own, so a planet may lay out its story as it likes.
+const SURVEY_ROUTE: Array = [{"hub": 2}, {"hub": 3},
+	{"id": "ochre_power", "text": "Clean 10% of Ochre", "type": "planet_pct", "target": 0.1, "radio": true,
+		"desc": "Fly to new bases. Each one you wake cleans while you’re away."},
+	{"hubs": "rest"}]
+
+
 func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_jobs() -> void:
 	var planet := PlanetCfg.current
 	PlanetCfg.current = "ochre"
@@ -707,6 +735,7 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	GameState.orbit["rocket_owned"] = true
 	var yard := _garden_row()
 	yard.planet = "ochre"
+	_plain_jobs(3)
 	yard.sm.planet_id = "ochre"
 	yard.sm.cells = SphereCells.new(100)
 	yard.sm.built.resize(10)
@@ -722,7 +751,7 @@ func test_ochre_places_an_early_crew_without_losing_the_survey_or_its_earned_job
 	yard.site = 2
 	for i: int in [1, 2]:
 		HubPlan.state(i).merge({"seen": true, "woken": true}, true)
-	o.chain = PlanetSteps.objectives([], "ochre")
+	o.chain = PlanetSteps.expand_own(SURVEY_ROUTE, "ochre")
 	while o.chain[o.step].id != "ochre_power":
 		o.step += 1
 	var survey := o.step
@@ -859,6 +888,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	GameState.orbit["rocket_owned"] = true
 	var yard := _garden_row()
 	yard.planet = "ochre"
+	_plain_jobs(6)
 	yard.sm.planet_id = "ochre"
 	yard.sm.cells = SphereCells.new(100)
 	yard.sm.built.resize(8)
@@ -876,7 +906,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	o.world.objectives = o
 	yard.so = o.world.orbit
 	o.chain = PlanetSteps.objectives([], "ochre")
-	o.step = o.chain.size() - 1
+	o.step = o.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("ochre_exit")
 	GameState.flags["objective_step"] = o.step
 	var survey := o.step
 	yard.site = 6
@@ -899,7 +929,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	yard.site = 5
 	o._refresh_route()
 	assert_eq(o.current().id, "ochre_exit")
-	assert_eq(card.chapter_text(), "", "the survey is the title again")
+	assert_eq(card.chapter_text(), "Chapter 7 · Slag and glass", "Ochre has chapters now: the last one titles the survey")
 	assert_true(o.step_price().is_empty())
 	yard.site = 6
 	o._refresh_route()
@@ -1511,6 +1541,7 @@ func test_ochre_truck_funding_survives_a_sale_trip_to_the_mirrors() -> void:
 	GameState.orbit.merge({"rocket_owned": true, "rocket_site": 5})
 	var yard := _garden_row(6)
 	yard.planet = "ochre"
+	_plain_jobs(5)
 	yard.sm.planet_id = "ochre"
 	yard.sm.built.resize(8)
 	yard.sm.regions[5] = yard.sm.regions[9]
@@ -1959,7 +1990,8 @@ func test_offworld_flight_matches_card_and_return(planet: String = use_parameter
 	assert_ne(town, "")
 	assert_eq(card.flight_destination(trip), town)
 	assert_eq(card.progress(false, trip), [-1.0, town])
-	var side: int = HubPlan.entries(planet).filter(func(e: Dictionary) -> bool: return not HubPlan.is_main(planet, int(e.site)))[0].site
+	var sides: Array = HubPlan.entries(planet).filter(func(e: Dictionary) -> bool: return not HubPlan.is_main(planet, int(e.site)))
+	var side: int = 8 if sides.is_empty() else int(sides[0].site)  # Ochre has every base in its story
 	var rows := [{"site": 0, "name": "Home", "home": true}, {"site": side, "name": "Other"}, {"site": site, "name": town}]
 	OrbitSites._return_offers(rows, town, planet)
 	assert_eq(rows[1].name, town)
@@ -1999,6 +2031,9 @@ func test_tidewell_pump_routes_to_salt_until_funded() -> void:
 	yard.site = 1
 	yard.landmark_pos = Vector3(23, 4, 40)
 	HubPlan.state(1).merge({"seen": true, "base": 0})
+	for id: String in ["bench", "bot_bay"]:
+		FarYard.mark_built(1, id)
+	yard.robots = 1
 	var local := FairgroundScale.new()
 	local.current_site = 1
 	local.name = "FarYard"
@@ -2023,7 +2058,7 @@ func test_tidewell_pump_routes_to_salt_until_funded() -> void:
 	w.objectives = o
 	yard.so = w.orbit
 	HubPlan.state(1)["woken"] = true
-	for next_id: String in ["tw_hex25", "tw_base3"]:
+	for next_id: String in ["tw_keepsake2", "tw_haulbug", "tw_hex25", "tw_base3"]:
 		o.step += 1
 		assert_eq(o.current().id, next_id)
 		assert_true(yard._card_says_it(), "do not suggest Corran Rig during " + next_id)

@@ -37,6 +37,7 @@ Everything about a planet's hubs is in `data/planets.json`, under the planet's i
 | Hexes to clean at a far hub before its landmark can be woken | `hub_defaults.clean_hexes`, or that hub's own `chain` |
 | First cleanup before building the crew | `hub_defaults.clean_before_crew`. Split the first cleanup at this many hexes, then finish the original total after the first robot. Omit to keep the full cleanup first. |
 | Outposts to repair first | `hub_defaults.outposts`, or `{"do": "outposts", "count": N}` in a hub's `chain` |
+| Work only one base has | `{"do": "job", "id": .., "count": N, "near": m, "far": m, ..}` in a hub's `chain`; Tidewell's are in `planet/planets/tidewell/island_jobs.gd` |
 | When a woken hub rises to level 3, 4, 5 (share of its region clean) | `hub_defaults.level_at` |
 | A hub's name, the picker's "why go" line, its arrival line | `hubs[].name`, `desc`, `hint` |
 | The order of the hubs | `hubs[].order` (1 = the start hub) |
@@ -305,6 +306,39 @@ current targets, shorter GUT checks and timing a fresh player run.
 | Hexes to clean at a station before its wake | `data/planets.json` `verdance.hub_defaults.clean_hexes`, `clean_before_crew` | Clean 1, build the bench, Bot Bay and robot, then reach 4 total | Each local clear counts once, even when a save already has 4. Gantry Works also needs its outpost. |
 | Goal rewards | `data/goals.json` goal `reward` | | Paid when the step completes. |
 
+## What each base level opens
+
+The home base has one list at the workbench, **Upgrades → Base**: what can be built at this level, the next base level with what it opens, then a look at two of the things it opens. Everything is still paid for and built one at a time.
+
+| Base level | Opens at the workbench | Research it opens |
+|---|---|---|
+| 1 Lean-to | Signal Tower and its Mk II, Juno's repair, Bot Bay, Lean-to, Generator, Yard Lamps, Sled Post (once a hover-sled is owned), Twin Incinerator | |
+| 2 Workshop | Locker, CD Player (not on Verdance, where the start radio moves to the workbench by itself), Blink (or after 25 minutes of play), Air Scrubbers, Research Desk, Plasma Incinerator | Conveyor |
+| 3 Depot | Request Board, Core Press, Signal Tower Mk III | Auto-Baler |
+| 4 Solar Yard | Fusion Incinerator, Telescope (or its research) | Recycler |
+| 5 Garden Yard | Signal Tower Mk IV | |
+| Story, no level | the rocket (Garden Row's pad), the Bot Fabricator (Gantry Works awake), the Museum (after Verdance's ending) | |
+
+A far base is level 1 on arrival (Workbench, Bot Bay) and level 2 once its landmark is woken, which opens its Locker.
+
+Nothing stands after a landing. The start yard has the crashed pod, a broken workbench (E repairs it, free) and a marked spot for the trash bin. Every far base has marked spots only: the trash bin first (it is the first step of every base's chain, `HubPlan.chain`), then the Workbench and the Bot Bay. The Locker is not handed out either: base level 2 opens it. The landing yard on Ochre, Tidewell, Rime and Anvil has marked spots for the trash bin and the workbench, and both are free (`Camp.bench_missing`, played by `--planet-start=ochre --walk-landing`). The trash bin and its scale are free everywhere, because nothing can be earned before they stand. A save from before keeps its workbench, its Locker, and the bin at its start yard and at every base already visited (`Camp.bin_ok`, `FarYard._keep_old_bins`).
+
+| What | Where | Note |
+|---|---|---|
+| The level that opens a build | `data/builds.json` `base_level`, or `base_levels` with one entry per tier | The only place for it. The systems read it through `HubBuilds.base_level()`. What already stands stays, whatever the level. |
+| The level that opens a machine's research | `data/research.json` `min_base_level` | A researched machine can be built at any level. |
+| The Research Desk and Request Board | `data/workbench.json` `tiers[].requires` | |
+| A far base's spots | `data/builds.json` `far` | 1 on arrival, 2 after the wake. |
+| Order in the list | the order of `data/builds.json` | At most two locked rows show per group. |
+
+Run `tests/test_hub_builds.gd` and `tests/test_far_yard.gd` after a change.
+
+**Where each machine of the start yard stands: `VerdanceSite.START_YARD_ANCHORS`** (metres from the pad's middle, north is -z; used by the start yard of every planet unless its own builder says otherwise). Every machine has ground of its own with room to walk round it. The feeder pad and the recycler have anchors too (`stations`, `recycler`), and the belts are built to fit between them. After moving anything, run `tests/test_yard_spots.gd`, `tests/test_hub_sites.gd`, and the check that builds everything and measures the real models:
+
+`godot --headless --path . -- --fresh --orbit --no-intro --open-planets --orbit-planet=verdance --yard-spots --save-dir=spots`
+
+It prints a map of the yard and every overlap, blocked machine or machine that can't be reached. `--yard-spots-inside` also stands Lumi inside each machine, as an older save can, and checks he gets out. Rime keeps its older spots (`CAMP_YARD_ANCHORS`), because its own camp buildings stand where this plan puts machines; it still needs a plan of its own.
+
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).
 
@@ -432,6 +466,21 @@ Rules the code keeps (planet/sphere/sphere_motor.gd, player/patch.gd):
 - No hop while pressing a bale, in a film, on the hover-sled, wading, or with a menu, the map or the Command view open. Carrying bales, a full chest and the scoop do not stop it.
 - The safety net: a moment after a hop lands, the game checks for a walking way out. If there is none and the player keeps trying to move for 6 s (`Patch.RESCUE_AFTER_S`), his thrusters lift him to the nearest open ground. Junk never counts as a wall for this.
 - The camera leaves out most of the rise (planet/sphere/sphere_cam.gd `HOP_KEEP_OUT`).
+- `onto_heaps` (true): a trash heap stops him on foot, and a hop puts him on it, where he walks and hops higher (Lucas, 23 Dec). false makes heaps walls in the air again.
+
+### Trash piles (data/trash_piles.json, 23 Dec)
+A pile is the hex's own pieces lying on each other: nothing is drawn that cannot be scooped, and what a hex holds and pays is the same with or without piles.
+- `sizes.*.share`: the part of the hex's pieces a pile takes. Changing it reshuffles what lies where in every hex (the piece draws shift), so check `tests/test_opening_pace.gd` after.
+- `repose` (0.7): the steepest a pile's side stands, rise per metre. Higher = taller, narrower piles.
+- `aspect` (2.0) and `bunch` (1.0): how narrow the pieces are dropped before they slide, and how much they are drawn to the middle.
+- `piece_scale` (1.6) and `fill_room` (0.85): a pile's whole stack is drawn larger, up to `piece_scale` times, until it fills this part of the ground kept for it (`sizes.*.radius`). This is what makes a pile big. Looks only.
+- `slide` (0.8): when a pile is first drawn its pieces slide sideways wherever they could lie lower by more than this per metre, so no thin towers stand. Lower = flatter piles.
+- What is drawn decides how pieces lie (`planet/orbit/heap_settle.gd`): each comes down until its real mesh rests on the real meshes under it. `tests/test_heap_settle.gd` measures every piece and fails when one hangs over 10 cm.
+- `climb` (`rim_m` 0.5, `side_deg` 36): the solid body's edge stands at most this high and its side rises at most this steeply, so one hop gets Lumi up. Where the pieces stand steeper his feet go a little into them (0.1 m on average, 0.5 m at worst). Higher values: closer to the drawn pile, more hops. Check with `--pile-walk` (docs/TOOLS.md).
+- `skirt_pull` (2.2): how tightly the loose litter round a pile lies to its foot.
+- Pieces above settle when one under them goes, only near Lumi; far piles are settled when he comes near.
+- Big loose junk (a machine, a set, a full bag) is solid near Lumi too: `planet/orbit/junk_solids.gd`, `MIN_WIDE_M` and `MIN_BULK_M3` decide what counts as big, `BODIES` (12) how many at once.
+- Pictures of piles from the game: `-- --fresh --orbit --no-intro --pile-shots=/abs/folder [--pile-cam] [--pile-clear] [--pile-kinds=street,bags or cell numbers]` (tools/pile_shots.gd).
 
 After changing `height_m`, rerun `godot --headless --path . -- --fresh --orbit --no-intro --city-walk` and `--target-reach`. Both print what the hop adds (ground it opens, what he can get onto, what is just out of reach) and fail on any spot he could hop into and not out of, except small pockets on the ground (up to 6 m2, `JumpReach.POCKET_MAX_M2`) that the rescue lift covers (planet/sites/jump_reach.gd). A pocket they print in town coordinates can be looked at with `--orbit-hop=K --hop-skip --spot-probe=hubK:x,z`. `--jump-reach-h=0.8` tries a height without editing the file. Then `--walk-jump` (real keys) and `tests/test_jump.gd`.
 
@@ -464,6 +513,10 @@ sign with one pictogram and no words, so a small child can tell what it does.
 Machines: `workbench`, `trash_bin`, `baler`, `belt`, `composter`, `signal_tower`, `fabricator`, `recycler`.
 Code: `systems/camp/machine_art.gd` (signs, baler, belt drive, pod cart), `systems/camp/yard_art.gd`
 (the other machines). A new pictogram is a new case in `MachineArt._icon`.
+The data colours the picture: the face, the ink, the accent and the thin `rim` line round the face.
+The ring, hood, post and stalk that hold it are a model (`assets/yard/signs.glb`, built by
+`tools/yard_build/machines/signs.py`; `MachineArt.dress` hangs it under every sign and scales it
+to `size`). Look: `res://tools/yard_lineup.tscn -- --shots=signs,signs_close,signs_other,signs_far`.
 
 **Hub landmarks: `data/landmarks.json`.** Which hub has which landmark stays in
 `data/planets.json` (`hubs[].landmark.kind`, see "Hubs" above). This file is how each kind looks.

@@ -310,6 +310,79 @@ def recipes():
     R["aurora_shimmer"] = (-25, True, [[
         L(fs(396293), 6.0, 10.0, lo=500, fin=3.5, fout=4.5), L(fs(616335), 0.3, 6.5, speed=2.0, db=-9, at=2.0, lo=600, fin=1.5, fout=2.5),
         L(fs(396293), 8.0, 9.0, speed=1.5, db=-7, at=3.0, lo=700, fin=3.0, fout=3.0), L(fs(521820), 36.0, 10.0, lo=2500, db=-13, fin=4.0, fout=4.0)]])
+    # Ochre, water comes back to the pit (story/finish/ochre_finish.gd, cues in
+    # data/planets/ochre/finish_shots.json). One sound per shot, each fading in and out on its own.
+    # Dry ground darkening and beading: a seep among stones, a few drips.
+    R["ochre_seep"] = (-29, True, [[
+        L(fs(454336), 24.0, 6.0, lo=300, hi=4500, fin=2.0, fout=1.5), L(fs(514967), 1.0, 4.3, lo=600, hi=4500, db=-6, at=1.5, fin=1.0, fout=1.5)]])
+    # The spring wells up and fills its pool.
+    R["ochre_well"] = (-24, True, [[
+        L(fs(438841), 12.5, 6.5, hi=3500, fin=1.5, fout=1.5), L(fs(394304), 5.5, 6.0, hi=3500, db=-8, at=0.5, fin=2.5, fout=1.5)]])
+    # Over the rim: a thin fall on rock.
+    R["ochre_fall"] = (-23, True, [[L(fs(727804), 39.0, 6.0, lo=150, hi=5000, fin=0.8, fout=1.5)]])
+    # A small stream down the stone benches.
+    R["ochre_stream"] = (-24, True, [[
+        L(fs(446019), 26.0, 5.5, hi=4000, fin=0.8, fout=1.5), L(fs(242184), 6.0, 5.5, hi=4000, db=-6, fin=0.8, fout=1.5)]])
+    # The pond fills: calm lapping.
+    R["ochre_pond"] = (-26, True, [[
+        L(fs(464801), 8.0, 6.0, hi=3500, fin=1.2, fout=2.0), L(fs(518467), 27.0, 6.0, db=-10, hi=3000, fin=1.5, fout=2.0)]])
+    # The wind pump starts to turn: a real windmill starting, on a soft wind.
+    R["ochre_pump"] = (-24, True, [[
+        L(fs(611148), 1.0, 6.0, hi=5000, fin=0.8, fout=2.0), L(fs(718973), 45.0, 6.5, db=-10, lo=150, fin=2.0, fout=2.5)]])
+    # One soft glint as the mirrors flash: a struck bowl and a singing glass, raised.
+    R["ochre_glint"] = (-27, True, [[
+        L(fs(616335), 0.3, 6.2, speed=2.5, lo=900, fin=0.15, fout=1.6), L(fs(396293), 6.0, 4.0, speed=2.0, db=-10, lo=900, fin=0.5, fout=0.8)]])
+    # From the air: one wide calm swell of wind over the green pit.
+    R["ochre_swell"] = (-24, True, [[
+        L(fs(718973), 20.0, 7.0, lo=180, hi=2500, fin=3.0, fout=3.0), L(fs(825860), 85.0, 7.0, db=-8, lo=400, fin=3.0, fout=3.0),
+        L(fs(616335), 0.3, 3.4, speed=0.5, lo=160, db=-12, at=0.3, fin=2.5, fout=3.0)]])
+    # Anvil, the last furnace goes out (planet/planets/anvil/finish_scene.gd, its CUES).
+    # A real gas forge roaring with a fire's hiss, falling away from 6 s and gone by 12.
+    R["anvil_furnace"] = (-23, True, [[
+        L(fs(765947), 2.0, 12.0, speed=0.98, lo=60, hi=3500, fin=0.8, fout=6.2), L(fs(382616), 19.0, 11.0, db=-9, lo=200, hi=5000, fin=0.8, fout=5.5)]])
+    # The tap opens: thick, slow metal running down the channel, spitting a little.
+    R["anvil_pour"] = (-24, True, [[
+        L(fs(438841), 20.0, 5.2, speed=0.65, hi=1800, fin=0.8, fout=2.5), L(fs(382616), 59.0, 7.6, db=-6, lo=500, hi=6000, fin=0.6, fout=2.5)]])
+    # The pour reaches the pool: a soft quench, not a blast.
+    R["anvil_quench"] = (-25, True, [[
+        L(fs(395864), 2.0, 5.0, lo=200, hi=4500, fin=0.6, fout=3.2), L(fs(542585), 13.2, 4.0, db=-9, hi=3500, fin=0.8, fout=2.4)]])
+    # The channel cools: slow ticks of cooling metal, a little deeper than an engine's.
+    R["anvil_cooling"] = (-27, True, [[
+        L(fs(539514), 26.0, 6.4, speed=0.72, lo=250, hi=5000, fin=0.3, fout=3.0)]])
+    # The first shoots along the channel: one light rustle.
+    R["anvil_shoots"] = (-31, True, [[
+        L(fs(350699), 15.5, 4.5, lo=300, hi=3000, fin=1.2, fout=1.8)]])
+    # The last smoke drifts off: open air over a high chimney.
+    R["anvil_air"] = (-26, True, [[
+        L(fs(718973), 44.0, 8.0, lo=150, hi=3000, fin=2.0, fout=3.5), L(fs(829000), 78.0, 8.0, db=-8, lo=150, fin=2.5, fout=3.0)]])
+    # The haze thins to blue: the first birds, far off, two calls with room between them.
+    R["anvil_birds"] = (-29, True, [[
+        L(fs(188370), 0.4, 1.6, lo=500, hi=6000, fout=0.4), L(fs(855953), 11.1, 2.4, at=2.6, db=-5, lo=700, hi=6500, fout=0.5)]])
+    # The foundry's last ring, cooling in its mould: one soft ring-out.
+    R["anvil_ring"] = (-26, True, [[
+        L(fs(424982), 0.98, 5.0, speed=0.8, lo=150, hi=4000, fin=0.03, fout=4.0)]])
+    # Tidewell, the tide comes in clean (planet/planets/tidewell/finish_film.gd, finish.json).
+    # Grey, still water: hardly a lap.
+    R["tidewell_still"] = (-31, True, [[
+        L(fs(464801), 26.0, 7.0, hi=1800, fin=1.5, fout=2.0), L(fs(824106), 33.0, 7.0, db=-10, lo=90, hi=900, fin=2.0, fout=2.0)]])
+    # The tide line comes in: one long wave, slowed, that builds for seven seconds and runs past.
+    R["tidewell_tide"] = (-21, True, [[
+        L(fs(578524), 2.0, 6.4, speed=0.6, at=1.4, hi=5000, fin=2.0, fout=3.0), L(fs(824106), 34.0, 11.5, db=-10, lo=90, fin=6.0, fout=4.0)]])
+    # The reef lights up: a glow under the surface, water close round the ears and a glass singing.
+    R["tidewell_reef"] = (-26, True, [[
+        L(fs(567347), 25.0, 7.5, db=-2, lo=160, hi=900, fin=1.8, fout=3.0), L(fs(396293), 6.0, 7.0, speed=1.0, db=-7, lo=500, hi=4000, fin=2.5, fout=3.0)]])
+    # The fish come back: small bubbles going by.
+    R["tidewell_fish"] = (-31, True, [[
+        L(fs(464187), 4.0, 2.2, lo=250, hi=2800, fin=0.5, fout=1.0), L(fs(464187), 11.0, 2.4, at=2.4, db=-4, lo=250, hi=2800, fin=0.6, fout=1.2)]])
+    # The bell buoy: a real one, one toll across the water.
+    R["tidewell_bell"] = (-23, True, [[
+        L(fs(675693), 7.40, 3.4, lo=120, hi=3500, fin=0.01, fout=2.6)]])
+    # Lamps waking one after another along the horizon: soft single notes, far apart, going quiet.
+    lamps = ((0.0, D5, 0), (0.9, A4, -3), (1.9, F5, -3), (3.0, D5, -6), (4.2, A5, -8))
+    R["tidewell_lamps"] = (-29, True, [[note(KALIMBA, f, t, d, 1.8, 1.4) for t, f, d in lamps]])
+    # Lumi watching over the lit water: calm lapping to the end.
+    R["tidewell_watch"] = (-28, True, [[
+        L(fs(464801), 8.0, 7.0, hi=3000, fin=1.5, fout=2.8), L(fs(824106), 40.0, 7.0, db=-9, lo=90, hi=1500, fin=2.0, fout=2.8)]])
     return R
 
 

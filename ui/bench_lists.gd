@@ -13,14 +13,7 @@ static var amount: int = 1
 
 # l10n:begin
 const UPGRADE_CATS: Array = [["lumi", "Lumi"], ["base", "Base"], ["machines", "Machines"], ["glim", "Juno"], ["rocket", "Rocket"]]
-const BUILD_CATS: Array = [["story", "Story"], ["yard", "Yard"], ["machines", "Machines"]]  # [v1guide] the signal tower first: it's the first build the story asks for
 # l10n:end
-const BUILD_CAT_OF: Dictionary = {
-	"conveyor": "machines", "auto_baler": "machines", "recycler": "machines", "telescope": "machines", "air_scrubber": "machines",
-	"signal_tower": "story", "museum": "story", "bot_bay": "story", "shuttle": "story",  # [v10pace]
-	"bot_fabricator": "machines",  # [orbC]
-}
-
 
 static func _tr(s: String) -> String:
 	return TranslationServer.translate(s)
@@ -177,6 +170,7 @@ static func upgrades(world: Node) -> Array:
 	out.append_array(_trim(lumi))
 	out.append_array(_base(world))
 	out.append_array(_trim(machines))
+	out.append_array(_machine_controls(world))
 	out.append_array(_glim())
 	out.append_array(_rocket(world))
 	_first_hire_budget(world, out)
@@ -210,12 +204,26 @@ static func _first_hire_budget(world: Node, rows: Array) -> void:
 			item["desc"] += "\n" + note % ", ".join(gaps)
 
 
+## The base in one list: what can be built at this base level, the next base level with what it
+## opens, then a look at the first things that level opens. Things further off stay out.
 static func _base(world: Node) -> Array:
-	var out: Array = []
-	var bt: Dictionary = _bench_tier(world)  # [v1guide] the workbench's own tiers come first
-	if not bt.is_empty():
-		out.append(bt)
+	var now: Array = []
+	var ahead: Array = []
 	var hub: Hub = world.get("hub") as Hub if world else null
+	var level: int = hub.level if hub else int(GameState.world.get("hub_level", 1))
+	for e: Dictionary in HubBuilds.available(world):
+		var id: String = str(e["id"])
+		if not HubBuilds.level_locked(world, id):
+			now.append(_build_item(world, e))
+		elif HubBuilds.next_level(id) == level + 1:
+			ahead.append(_build_item(world, e))
+	var bench: Dictionary = _bench_tier(world)  # the workbench's own next tier leads its group
+	if not bench.is_empty():
+		if str(bench["state"]) != "locked":
+			now.push_front(bench)
+		elif BenchTiers.base_level(BenchTiers.tier() + 1) <= level + 1:
+			ahead.push_front(bench)
+	var out: Array = _trim(now)
 	if hub:
 		var nxt: Dictionary = hub.level_def(hub.level + 1)
 		if not nxt.is_empty():
@@ -230,28 +238,26 @@ static func _base(world: Node) -> Array:
 			var next_cap := Fleet.crew_cap_at(hub.level + 1)
 			if next_cap > cap:
 				table.append([_tr("Robots per crew"), "%d → %d" % [cap, next_cap]])
+			var opens := HubBuilds.opens(world, hub.level + 1)
+			if not opens.is_empty():
+				table.append([_tr("Opens"), ", ".join(opens)])
+			var plans := HubBuilds.opens_research(hub.level + 1)
+			if not plans.is_empty():
+				table.append([_tr("Research"), ", ".join(plans)])
 			table.append([_tr("Cost"), _price_text(cost)])
 			# [v9b] The card says "Rebuild the base to level 2"; the row said only "Workshop". Both now.
 			out.append({"id": "hub_level", "cat": "base", "icon": "hex", "icon_set": "ui", "name": "%s  ·  %s" % [TranslationServer.translate("Base level %d") % (hub.level + 1), _tr(str(nxt.get("name", "")))],
 				"desc": _tr(str(nxt.get("desc", ""))), "lv": hub.level, "max": (hub.data.get("levels", []) as Array).size(),
 				"price": cost, "state": _state(cost), "table": table, "requires": "",
 				"action": TranslationServer.translate("Build base level %d") % (hub.level + 1), "act": func() -> bool: return hub.upgrade()})
-	for e: Dictionary in HubBuilds.available(world, "tiered"):
-		var id: String = str(e["id"])
-		var reason: String = str(e.get("reason", ""))
-		var short: bool = reason != "" and HubBuilds.not_enough(reason)
-		out.append({"id": "hb_" + id, "cat": "base", "icon": "star", "name": _tr(str(e.get("name", id))), "desc": _tr(str(e.get("desc", ""))),
-			"price": e.get("cost", {}), "state": "ready" if reason == "" else ("short" if short else "locked"),
-			"table": [[_tr("Level"), str(e.get("tier", ""))], [_tr("Cost"), _price_text(e.get("cost", {}))]] if str(e.get("tier", "")) != "" else [[_tr("Cost"), _price_text(e.get("cost", {}))]],
-			"requires": "" if reason == "" or short else reason, "action": _tr("Upgrade"),
-			"act": func() -> bool: return HubBuilds.build(world, id)})
+	out.append_array(_trim(ahead))
 	return out
 
 
 ## [v1guide] The next workbench tier (ui/bench_tiers.gd): it opens the next tab(s).
 static func _bench_tier(world: Node) -> Dictionary:
 	var nd: Dictionary = BenchTiers.next_def()
-	if nd.is_empty() or str(nd.get("build", "")) != "":  # [v10pace] the Bot Bay is a build of its own (Build tab), not a bench upgrade
+	if nd.is_empty() or str(nd.get("build", "")) != "":  # [v10pace] the Bot Bay is a build of its own, not a bench upgrade
 		return {}
 	var cost: Dictionary = nd.get("cost", {})
 	var why: String = BenchTiers.block_reason(world)
@@ -337,7 +343,7 @@ static func upgrades_counter() -> String:
 	return _tr("BOUGHT  %d / %d") % [have, total]
 
 
-# --- Build --------------------------------------------------------------------------------
+# --- Base builds --------------------------------------------------------------------------
 
 ## The Bay shows the same example as the workbench before the machine is built.
 static func fabricator_quote(world: Node, price: Dictionary, show_balance: bool, pid: String = "verdance") -> Dictionary:
@@ -370,39 +376,38 @@ static func fabricator_quote(world: Node, price: Dictionary, show_balance: bool,
 	return {"rows": table, "warning": warning, "ready": ready_note}
 
 
-static func builds(world: Node) -> Array:
+## One row for a build or a further tier of one (HubBuilds.entry).
+static func _build_item(world: Node, e: Dictionary) -> Dictionary:
+	var id: String = str(e["id"])
+	var cost: Dictionary = e.get("cost", {})
+	var reason: String = str(e.get("reason", ""))
+	var short: bool = reason != "" and HubBuilds.not_enough(reason)
+	var tiered: bool = str(e["kind"]) == "tiered"
+	var table: Array = [[_tr("Cost"), _price_text(cost)]]
+	if tiered and str(e.get("tier", "")) != "":
+		table.push_front([_tr("Level"), str(e["tier"])])
+	var out: Dictionary = {"id": "hb_" + id if tiered else id, "cat": "base", "icon": "star" if tiered else "hex",
+		"name": _tr(str(e.get("name", id))), "desc": _tr(str(e.get("desc", ""))), "price": cost,
+		"state": "ready" if reason == "" else ("short" if short else "locked"), "table": table,
+		"requires": "" if reason == "" or short else reason, "action": _tr("Upgrade") if tiered else _tr("Build"),
+		"act": func() -> bool: return HubBuilds.build(world, id)}
+	if not tiered:
+		out["icon_set"] = "ui"
+	if id == "bot_fabricator" and BotFabricator.local_orders(BotFabricator.planet_of(world)):
+		var quote := fabricator_quote(world, cost, reason == "", BotFabricator.planet_of(world))
+		table.append_array(quote.rows)
+		if quote.warning != "":
+			out["spend_warning"] = quote.warning
+		elif quote.ready != "":
+			out["ready_note"] = quote.ready
+	if e.has("grants") and not e["grants"].is_empty():
+		table.append([_tr("Reward"), L10nFmt.rewards(e["grants"]), e["grants"]])
+	return out
+
+
+## Machines that stand keep their few controls (route, move, the telescope view).
+static func _machine_controls(world: Node) -> Array:
 	var out: Array = []
-	for e: Dictionary in HubBuilds.available(world, "one_time"):
-		var id: String = str(e["id"])
-		var reason: String = str(e.get("reason", ""))
-		var short: bool = reason != "" and HubBuilds.not_enough(reason)
-		var table := [[_tr("Cost"), _price_text(e.get("cost", {}))]]
-		var warning := ""
-		var ready_note := ""
-		if id == "bot_fabricator" and BotFabricator.local_orders(BotFabricator.planet_of(world)):
-			var quote := fabricator_quote(world, e.cost, reason == "", BotFabricator.planet_of(world))
-			table.append_array(quote.rows)
-			warning = quote.warning
-			ready_note = quote.ready
-		if e.has("grants") and not e["grants"].is_empty():
-			table.append([_tr("Reward"), L10nFmt.rewards(e["grants"]), e["grants"]])
-		out.append({"id": id, "cat": str(BUILD_CAT_OF.get(id, "yard")), "icon": "hex", "icon_set": "ui",
-			"name": _tr(str(e.get("name", id))), "desc": _tr(str(e.get("desc", ""))), "price": e.get("cost", {}),
-			"state": "ready" if reason == "" else ("short" if short else "locked"),
-			"table": table,
-			"requires": "" if reason == "" or short else reason, "action": _tr("Build"),
-			"act": func() -> bool: return HubBuilds.build(world, id)})
-		if not warning.is_empty():
-			out[-1]["spend_warning"] = warning
-		elif not ready_note.is_empty():
-			out[-1]["ready_note"] = ready_note
-	_first_hire_budget(world, out)
-	# [v1guide] Per category, at most LOCKED_SHOWN "? ?" rows (five locked yard rows hid the tower).
-	var kept: Array = []
-	for c: Array in BUILD_CATS:
-		kept.append_array(_trim(out.filter(func(r: Dictionary) -> bool: return str(r["cat"]) == str(c[0]))))
-	out = kept
-	# Machines that stand keep their few controls (route, move, the telescope view).
 	var st: Stations = Stations.of(world) if world else null
 	if st and (st.conveyor != null or st.baler != null or st.recycler != null):
 		out.append({"id": "stations_ctl", "cat": "machines", "icon": "auto", "icon_set": "ui", "name": _tr("Bale stations"), "desc": "",
@@ -415,10 +420,6 @@ static func builds(world: Node) -> Array:
 		out.append({"id": "telescope_ctl", "cat": "machines", "icon": "star", "name": _tr("Telescope"), "desc": "",
 			"state": "done", "table": [], "action": "", "custom": func(_w: Node) -> Control: return TelescopePanel.new()})
 	return out
-
-
-static func builds_counter(world: Node) -> String:
-	return _tr("BUILT  %d") % HubBuilds.built_names(world).size()
 
 
 # --- Research -----------------------------------------------------------------------------

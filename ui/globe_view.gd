@@ -25,6 +25,7 @@ var cells: SphereCells
 var shell: SphereShell
 var sphere_grid: SphereGrid
 var _shell_snap: Image
+var _survey_globe: SurveyGlobe
 var patch_cell_provider: Callable = func() -> int: return -1
 var is_open: bool = false
 
@@ -444,6 +445,11 @@ func _holo_button(b: Button) -> void:
 	b.add_theme_color_override("font_disabled_color", Color(HOLO, 0.35))
 
 
+func _exit_tree() -> void:
+	if _survey_globe:
+		_survey_globe.finish()
+
+
 func survey_cost() -> BigNum:
 	return BigNum.from_float(40.0 + 3.0 * float(planet.restored_count()))
 
@@ -774,8 +780,10 @@ func _survey_tool() -> String:
 ## Keep the local rows in whole percentages. The planet uses the same precision as the HUD.
 func _refresh_progress() -> void:
 	# The first visit can be long before WREN names the next yard.
-	if _glyphs and hub_names.is_valid() and _placed_names != hub_names.call():
+	var by_base: Array = left_fn.call() if left_fn.is_valid() else []
+	if _glyphs and ((hub_names.is_valid() and _placed_names != hub_names.call()) or _placed_left != by_base):
 		_place_glyphs()
+	_place_spots()
 	var pr := survey_progress()
 	var areas: Array = pr["rows"]
 	# [v15qa] Play-test: a new player's first look said "0% clean, 1 of 4,955 hexes" after he had
@@ -855,6 +863,38 @@ func _refresh_progress() -> void:
 		_area_rows.add_child(_area_row(a))
 	if _pin:  # the globe shows the same states
 		_place_glyphs()
+
+
+## [last-tenth] Near the end of a planet the odd dirty tile is a few pixels on the globe, in the same
+## brown as the land outside the bases. Each base's name says how many hexes it has left, and a bright
+## dot sits on every patch (FreePlay.last_spots), to zoom in on.
+var spots_fn: Callable = Callable()  # -> [{"dir": unit vector, "n": hexes}]
+var left_fn: Callable = Callable()  # -> hexes left by site, in hub_dirs' order ([] before the last tenth)
+var _spots: Array = []
+var _spot_marks: Node3D = null
+var _placed_left: Array = []
+const SPOT_PX: float = GLYPH_PX * 0.3
+
+
+func _place_spots() -> void:
+	var now: Array = spots_fn.call() if spots_fn.is_valid() and progress_mode() else []
+	if now == _spots and (_spot_marks != null or now.is_empty()):
+		return
+	_spots = now.duplicate()
+	if _spot_marks:
+		_spot_marks.queue_free()
+		_spot_marks = null
+	if now.is_empty() or _pivot == null:
+		return
+	_spot_marks = Node3D.new()
+	_spot_marks.name = "LastSpots"
+	_pivot.add_child(_spot_marks)
+	for s: Dictionary in now:
+		var g: Sprite3D = MapGlyphs.sprite("spot", SPOT_PX)
+		g.offset = Vector2.ZERO
+		g.render_priority = 4  # over the base's own glyph
+		g.position = (s["dir"] as Vector3) * 1.006
+		_spot_marks.add_child(g)
 
 
 ## [v15qa] The area the card leads with: where Lumi is, else home; {} if neither has ground.
@@ -971,9 +1011,11 @@ func headline(cleaned: int, land: int) -> Array:
 
 static func _num(n: int) -> String:
 	var s: String = str(n)
+	# A comma is a decimal point in most of the other languages.
+	var sep: String = "," if TranslationServer.get_locale().begins_with("en") else "\u00a0"
 	var out: String = ""
 	while s.length() > 3:
-		out = "," + s.substr(s.length() - 3) + out
+		out = sep + s.substr(s.length() - 3) + out
 		s = s.substr(0, s.length() - 3)
 	return s + out
 
@@ -988,9 +1030,9 @@ func _fmt_age(s: float) -> String:
 
 func _build_mesh() -> void:
 	if shell and _shell_snap:  # [orbE] the big hexes of the far shell, coloured from the snapshot
-		var snap: Image = _shell_snap
-		# [v2map] no gaps between the big hexes: at hand-held size they were sub-pixel and stippled
-		_globe.mesh = SphereMapMesh.build(shell.coarse, func(c: int) -> Color: return SphereMapMesh.survey_color(SphereMapMesh.shares(snap, c)).srgb_to_linear(), 1.004, 1.0)
+		if _survey_globe == null:
+			_survey_globe = SurveyGlobe.new(shell.coarse)
+		_globe.mesh = _survey_globe.mesh(_shell_snap)
 		if _holo_mat == null:
 			_holo_mat = _hologram_material()
 		_globe.mesh.surface_set_material(0, _holo_mat)
@@ -1085,6 +1127,9 @@ func _lat_long_mesh() -> ArrayMesh:
 
 func _process(delta: float) -> void:
 	if not is_open:
+		if _survey_globe == null and shell and progress_mode():  # ready before the map is first opened
+			_survey_globe = SurveyGlobe.new(shell.coarse)
+			_survey_globe.prepare(SphereMapMesh.snapshot(shell))
 		return
 	var free: bool = not _flight_locked and _fly_t < 0.0
 	if _drag and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):  # let go outside the window
@@ -1812,6 +1857,7 @@ func _place_glyphs() -> void:
 	if hub_dirs.is_valid():
 		_hub_dirs = hub_dirs.call()
 		_placed_names = hub_names.call() if hub_names.is_valid() else []
+		_placed_left = left_fn.call() if left_fn.is_valid() else []
 		for hi: int in _hub_dirs.size():
 			var d: Vector3 = _hub_dirs[hi]
 			var label := str(_placed_names[hi]) if hi < _placed_names.size() else ""
@@ -1829,6 +1875,10 @@ func _place_glyphs() -> void:
 				l.no_depth_test = true
 				l.pixel_size = GLYPH_PX * 1.0  # [v7look] was 0.55: about 8 px tall at 1280x720, unreadable
 				l.offset = Vector2(0, -62)
+				var left := int(_placed_left[hi]) if hi < _placed_left.size() else 0
+				if left > 0:
+					l.text += "\n" + tr_n("%s hex left", "%s hexes left", left) % _num(left)
+					l.offset.y = -82
 				l.render_priority = 3
 				l.outline_render_priority = 2  # the default (-1) drew the outline under the globe, so names had none
 				g.add_child(l)

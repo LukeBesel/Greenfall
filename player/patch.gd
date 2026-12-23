@@ -184,7 +184,7 @@ func apply_jump_cfg(j: Dictionary) -> void:
 	m.coyote_s = float(j.get("coyote_s", 0.12))
 	m.jump_buffer_s = float(j.get("buffer_s", 0.14))
 	m.air_control = float(j.get("air_control", 0.6))
-	m.mound_mask = PhysLayers.MOUND
+	m.mound_mask = 0 if bool(j.get("onto_heaps", true)) else PhysLayers.MOUND
 	m.wall_from_above = true
 	_hop_fx = j
 
@@ -374,8 +374,10 @@ func place_on_sphere(pos: Vector3, fwd: Vector3, keep_height: bool = false) -> v
 	_prev_vel = Vector3.ZERO
 
 
-## During his own physics tick each stat is worked out once: a tick asks for about 16.
+## During his own physics ticks each stat is worked out once for each drawn frame: a tick asks for
+## about 16, and a slow computer runs several ticks before each picture.
 var _tick_stats: Dictionary = {}
+var _stats_frame: int = -1
 var _in_tick: bool = false
 
 func stat(id: String) -> float:
@@ -412,10 +414,12 @@ func _physics_process(delta: float) -> void:
 	var keys := input as SphereInput
 	if keys:
 		keys.hold_screens(true)
+	if _stats_frame != Engine.get_process_frames():
+		_stats_frame = Engine.get_process_frames()
+		_tick_stats.clear()
 	_in_tick = true
 	_tick(delta)
 	_in_tick = false
-	_tick_stats.clear()
 	if keys:
 		keys.hold_screens(false)
 
@@ -735,6 +739,9 @@ func _move(delta: float) -> void:
 		var cell_s: float = stat("boost_seconds")
 		if not is_equal_approx(sphere_motor.speed_mult, 1.0):
 			cell_s *= float(BoostCharge.cfg().get("sled_mult", 2.0))
+		# Frost or heat has stopped the booster (systems/thermal_control.gd): a held key runs nothing,
+		# so it costs no charge and the charge refills meanwhile.
+		boost = boost and thermal.reset_left <= 0.0
 		boost = boost_charge.tick(delta, boost and wish.length_squared() > 0.01, cell_s) and boost
 		if not cine_hold and input.get("enabled") != false:
 			var pushing := boost and wish.length_squared() > 0.01
@@ -1526,11 +1533,16 @@ func _at_controls() -> bool:
 	return _at_bay_controls() or Bellford.at_repair_controls(self) or Outposts.at_repair_controls(self) or _at_build_spot()
 
 
-## A marked build spot (a far base's Workbench, Locker, Bot Bay, the first rocket) that can be paid
-## for now. From its rim a bale can still be handled, as at the outposts.
+## A marked build spot (the trash bin, a far base's Workbench, Locker, Bot Bay, the first rocket, a
+## later planet's landing workbench) that can be paid for now: wherever its prompt shows, E builds.
 func _at_build_spot() -> bool:
 	var ia := world.get("interactables") as Interactables if world else null
-	return ia != null and ia.at_build(global_position, up(), PICKUP_RANGE - 0.25)
+	if ia == null:
+		return false
+	if ia.at_build(global_position, up()):
+		return true
+	var so := world.get("orbit") as SliceOrbit
+	return so != null and so.at_bench_spot() and ia.nearest(global_position).is_empty()
 
 
 ## Input and Juno share one choice, including when a bale is under the bench.
@@ -1539,6 +1551,8 @@ func pickup_target() -> JunkCube:
 		return null
 	if _cubing > 0.0:
 		# Only the bale that just came out may interrupt the closing hatch.
+		if _at_build_spot():
+			return null
 		if _cube_spawned and is_instance_valid(_ejected_bale) and _pickup_score(_ejected_bale) < PICKUP_RANGE and not _bench_first(_ejected_bale):
 			return _ejected_bale
 		return null
@@ -1559,6 +1573,8 @@ func _handle_interact() -> void:
 			var fresh := pickup_target()
 			if fresh:
 				pick_up(fresh)
+			elif _at_build_spot():
+				world.try_interact(self)
 		return
 	if input.interact_pressed():
 		# [v9a] The same order as the prompt (_update_hints): a bale in reach first.
@@ -1893,6 +1909,15 @@ func _update_stack(delta: float) -> void:
 
 var _hint_frame: int = -1
 var _hint_dt: float = 0.0
+## Finding a piece costs more than the rest of these hints together, so it is not done for every
+## picture. The head turns slowly anyway; the ring keeps to its piece in between and moves on at
+## once when that is gone.
+const LOOK_EVERY_S: float = 0.12
+const AIM_EVERY_S: float = 0.05
+var _look_wait: float = 0.0
+var _look_pid: int = -1
+var _aim_wait: float = 0.0
+var _aim_pid: int = -1
 
 
 ## What only the picture shows (the prompt, the aim ring, where he looks). A slow computer runs
@@ -1926,15 +1951,18 @@ func _update_hints(delta: float) -> void:
 				look = depot.global_position
 				prompt = "place" if not (depot as Depot).pad_contains(global_position) else ""
 	elif world and world.field:
-		var pid: int = world.field.find_scoop_target(scoop_origin(), forward(), stat("scoop_reach") + 2.0, stat("scoop_width") + 1.5)
-		if pid >= 0:
-			look = world.field.piece_pos[pid]
+		_look_wait -= delta
+		if _look_wait <= 0.0 or not _still_lies(_look_pid):
+			_look_wait = LOOK_EVERY_S
+			_look_pid = world.field.find_scoop_target(scoop_origin(), forward(), stat("scoop_reach") + 2.0, stat("scoop_width") + 1.5)
+		if _look_pid >= 0:
+			look = world.field.piece_pos[_look_pid]
 	if world and world.has_method("interact_prompt") and prompt == "":
 		prompt = world.interact_prompt(self)
-	if _cubing > 0.0 and near_cube == null:
+	if _cubing > 0.0 and near_cube == null and not _at_build_spot():
 		prompt = ""
 	model.look_toward(look)
-	_update_aim()
+	_update_aim(delta)
 	# Idle: he settles, looks about, now and then fidgets; much later he dozes off (player/lumi_idle.gd).
 	if model.holding:  # [v10ui] the map in his hands: the player is turning it, not away (a snore's "z" floated over the globe)
 		_idle_time = 0.0
@@ -1952,9 +1980,15 @@ func _update_hints(delta: float) -> void:
 			world.view.set_focus_hex(h if h >= 0 and world.field.hex_hub[h] == 0 else -1)
 
 
+## True for no piece at all (-1): that answer stands until the next search too.
+func _still_lies(pid: int) -> bool:
+	return pid < 0 or (pid < world.field.piece_alive.size() and world.field.piece_alive[pid] != 0)
+
+
 ## The ring marks the next scoop pulse. As in _handle_scoop, a field
 ## piece takes priority over the loose salvage on the landing deck.
-func _update_aim() -> void:
+## `delta` counts down to the next search; without it this call searches.
+func _update_aim(delta: float = INF) -> void:
 	pickup_fx.aim = null
 	if not world or tool != Tool.SCOOP or not _scoop_ready() or not compartment.can_accept(capacity()):
 		return
@@ -1965,7 +1999,11 @@ func _update_aim() -> void:
 	var dir := forward()
 	var reach := stat("scoop_reach")
 	var width := stat("scoop_width")
-	var pid := Pace.find_scoop_target(world.field, origin, dir, reach, width, Pace.lift_class())
+	_aim_wait -= delta
+	if _aim_wait <= 0.0 or not _still_lies(_aim_pid):
+		_aim_wait = AIM_EVERY_S
+		_aim_pid = Pace.find_scoop_target(world.field, origin, dir, reach, width, Pace.lift_class())
+	var pid: int = _aim_pid
 	if pid < 0:
 		source = get_tree().get_first_node_in_group(&"local_salvage")
 		if not source:

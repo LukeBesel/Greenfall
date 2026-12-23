@@ -112,6 +112,8 @@ static func eligible_ids(ctx: Dictionary) -> Dictionary:
 			ok = false
 		if not bool(e.get("enabled", true)):
 			ok = false  # [pace] no spontaneous reward crates (owner playtest #2): supplies are found, never dropped
+		if PlanetCfg.current_or() in (e.get("not_on", []) as Array):
+			ok = false  # no rain on a frozen moon or in a foundry
 		out[id] = ok
 	return out
 
@@ -841,29 +843,51 @@ func _start_rain(_d: Dictionary, _force: bool) -> bool:
 		var p: Vector3 = pp + frame * Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * rng.randf_range(2.5, 14.0)
 		if world.field.layout and world.field.layout.surface_at(p.x, p.z) == CityLayout.Surface.BUILDING:
 			continue
-		var pd: MeshInstance3D = EventProps.puddle(rng.randf_range(0.5, 1.3))
+		if puddles.any(func(o: MeshInstance3D) -> bool: return o.global_position.distance_to(_gp(p)) < 2.6):
+			continue  # two that overlap would show their outlines
+		var radius: float = rng.randf_range(0.5, 1.3)
+		var pd: MeshInstance3D = EventProps.puddle(radius)
 		add_child(pd)
 		pd.global_position = _gp(p) + OrbitUp.up(p) * 0.03
 		pd.rotation.y = rng.randf() * TAU
 		_upright(pd)  # [orbB]
 		pd.scale = Vector3(0.01, 1, 0.01)
-		pd.create_tween().tween_property(pd, "scale", Vector3(1, 1, randf_range(0.55, 0.9)), 6.0)
+		pd.create_tween().tween_property(pd, "scale", Vector3(radius, 1, radius * randf_range(0.55, 0.9)), 6.0)
 		puddles.append(pd)
 	active["puddles"] = puddles
+	active["rain_at"] = world.patch.global_position
+	_light_puddles()
 	hud.set_rain(true)
 	return true
 
 
 ## [v13goals] How much faster clean ground greens while it rains.
 const RAIN_GROW: float = 2.0
-func _update_rain(_delta: float) -> void:
+## The shower covers 22 m each way: it only has to follow Lumi in steps.
+const RAIN_STEP_M: float = 1.0
+const RAIN_SKY_S: float = 2.0  # how often the puddles take the sky's colours
+var _rain_sky_t: float = 0.0
+
+
+func _light_puddles() -> void:
+	_rain_sky_t = 0.0
+	var dir := world.get("sky_director") as SkyDirector
+	var sky: Sky = dir.env.sky if dir and dir.env else null
+	if sky:
+		EventProps.light_puddles(SphereWater.sky_params(sky.sky_material as ShaderMaterial, get_viewport().get_camera_3d()))
+	else:
+		EventProps.light_puddles({})
+
+
+func _update_rain(delta: float) -> void:
 	var rain: Node3D = active.get("rain")
-	if is_instance_valid(rain):
-		EventProps.place_rain(rain, world.patch.global_position)
-	for pd: Variant in active.get("puddles", []):
-		if is_instance_valid(pd):
-			var m: StandardMaterial3D = (pd as MeshInstance3D).material_override
-			m.emission_energy_multiplier = 0.22 + 0.14 * sin(_anim_t * 2.3 + (pd as Node3D).position.x)
+	var at: Vector3 = world.patch.global_position
+	if is_instance_valid(rain) and at.distance_to(active.get("rain_at", Vector3.INF)) > RAIN_STEP_M:
+		active["rain_at"] = at
+		EventProps.place_rain(rain, at)
+	_rain_sky_t += delta
+	if _rain_sky_t > RAIN_SKY_S:
+		_light_puddles()
 	if AutoGrow.on():  # [v13goals] nothing gets thirsty: the rain makes the green come up faster
 		var ga: Garden = world.get("garden") as Garden
 		if ga:

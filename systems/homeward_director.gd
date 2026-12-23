@@ -42,6 +42,8 @@ var _busy: bool = false
 ## [planet-hooks] The planet whose finish moment is playing (-1: none), and the longest it may take.
 var _finishing: int = -1
 const FINISH_MAX_S: float = 60.0
+## WREN explains the slower crews of a later planet once they are down to this share of their speed.
+const LATE_TOLD: float = 0.85
 var _opening_letter := false
 var _welcoming := ""
 var _arrival_notice := ""
@@ -109,7 +111,8 @@ func _restore_arrival() -> void:
 		_schedule_arrival(k)
 	elif ARRIVAL_DUE.has(_pid()) and Homeward.beat_done(ARRIVAL_DUE[_pid()]):
 		_arrival_beat.call_deferred(Homeward.current_planet())
-	elif Homeward.current_planet() > 0 and not Homeward.beat_done("%s_arrive" % _pid()):
+	elif Homeward.current_planet() > 0 and (not Homeward.beat_done("%s_arrive" % _pid()) \
+			or SignalTower.tier() > 0 and not Homeward.beat_done("%s_arc_arrive" % _pid())):
 		get_tree().create_timer(8.0, false).timeout.connect(func() -> void: _arrival_beat(Homeward.current_planet()))
 
 
@@ -296,6 +299,9 @@ func record_survey(share: float) -> void:
 	var before: float = Homeward.stored_pct(Homeward.current_planet())
 	var got: Array[int] = Homeward.store_current(share)
 	var now: float = Homeward.stored_pct(Homeward.current_planet())
+	var limit := FreePlay.limit_line(Homeward.current_planet())  # [last-tenth] the count has stopped: say why
+	if limit != "":
+		EventBus.toast.emit(limit, "story")
 	if Audio.has_method("set_restoration"):
 		Audio.call("set_restoration", now)
 	var chart: float = float(Homeward.cfg().get("chart_at", 0.5))
@@ -329,8 +335,18 @@ func record_survey(share: float) -> void:
 		else:
 			_queue.append("exit")
 	_owed_exits(k)
+	_late_word(k, now)
 	_on_restored(got)
 	_pump()
+
+
+## Past the first 15% the crews of planets 2 to 5 slow down (SphereCrew.late_pace). WREN says why,
+## once per planet and after the way onward, so nobody takes it for a fault.
+func _late_word(k: int, clean: float) -> void:
+	if k <= 0 or clean > 0.9 or "late" in _queue or Homeward.beat_done("%s_late" % _pid(k)):
+		return
+	if SphereCrew.late_pace_at(_pid(k), clean) < LATE_TOLD and SignalTower.tier() > 0:
+		_queue.append("late")
 
 
 ## [O063] A later planet's way onward can open while Lumi is elsewhere: its crews' away work
@@ -523,6 +539,10 @@ func _pump() -> void:
 	_busy = true
 	if b == "half":
 		_doc_beat("%s_half" % _pid(), "home_half")
+	elif b == "late":
+		Homeward.mark_beat("%s_late" % _pid())
+		var why: Array[String] = [tr("The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps.")]
+		StoryArc.speak(world, why)
 	elif b == "exit":  # [v6story]
 		_exit_beat(Homeward.current_planet())
 	elif b.begins_with("exit:"):  # [O063] an owed exit from another planet
@@ -624,10 +644,12 @@ func _arrival_beat(k: int) -> void:
 	var akey := "%s_arc_arrive" % pid
 	if not arc.is_empty() and not Homeward.beat_done(akey) and _welcoming.is_empty():
 		# Only a first touchdown, never a retry of a queued radio line.
-		if not ARRIVAL_DUE.has(pid) or not Homeward.beat_done(ARRIVAL_DUE[pid]):
+		if not (Homeward.beat_done("%s_arrive" % pid) if k > 0 else Homeward.beat_done(ARRIVAL_DUE[pid])):
 			PatchModel.sing_at(world)
 		var wr := world.get("wren") as Wren
-		if ARRIVAL_DUE.has(pid) and wr and wr.awake() and Settings.subtitles_enabled and is_instance_valid(Subtitles.current):
+		if k > 0 and wr and not wr.awake():
+			pass  # silent on a new planet until its signal tower stands: signal_up says them then
+		elif ARRIVAL_DUE.has(pid) and wr and wr.awake() and Settings.subtitles_enabled and is_instance_valid(Subtitles.current):
 			_welcoming = pid
 			Homeward.mark_beat(ARRIVAL_DUE[pid])
 			for n: int in arc.size():
@@ -643,6 +665,13 @@ func _arrival_beat(k: int) -> void:
 		if arc.is_empty():
 			EventBus.toast.emit(tr("%s: %s") % [Homeward.planet_name(k), tr(str(d.get("twist", "")))], "story")
 		_doc_beat(arrival, "" if not arc.is_empty() else "home_arrive")
+
+
+## This planet's signal tower stands: WREN's welcome, if she still owes it (Wren.on_signal_raised).
+func signal_up() -> void:
+	var k := Homeward.current_planet()
+	if k > 0 and Homeward.beat_done("%s_arrive" % _pid(k)):
+		_arrival_beat(k)
 
 
 ## An arrival title can pause the radio for several seconds. Credit the

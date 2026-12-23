@@ -10,11 +10,11 @@ extends RefCounted
 ## `--record-shaders` adds what the loaded scene uses to that list; run it after new materials land.
 
 const LIST: String = "res://data/shader_preheat.json"
-const CACHE: String = "user://shader_cache/SceneForwardClusteredShaderRD"
-## The same folder out of a first launch of this build, packed with it (tools/pack_shader_cache.sh):
+const CACHE: String = "user://shader_cache"
+## The same folders out of a first launch of this build, packed with it (tools/pack_shader_cache.sh):
 ## it saves the first half of the work. Without it, or on a graphics chip it does not fit, Godot
 ## compiles as usual.
-const PACKED: String = "res://shader_cache/SceneForwardClusteredShaderRD"
+const PACKED: String = "res://shader_cache"
 const BATCH: int = 4
 const EFFECTS: Array[StringName] = [&"ssao_enabled", &"ssil_enabled", &"ssr_enabled", &"volumetric_fog_enabled", &"glow_enabled"]
 const OUT_OF_SIGHT := Vector3(3000.0, 0.0, 0.0)
@@ -47,7 +47,7 @@ static var _hold: bool = false  # files are being read: see release()
 ## Before the title screen builds, on a first launch: what the title itself draws. The loading
 ## picture keeps moving meanwhile; the title's first frame would stand still for it (15-20 s).
 static func title() -> void:
-	if DisplayServer.get_name() == "headless" or not BuildBudget.active() or _begun or not _is_first():
+	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active() or _begun or not _is_first():
 		return
 	_title = true
 	_work()
@@ -59,7 +59,7 @@ static func title() -> void:
 ## main thread with them (frames of 3-4 s).
 ## p_planet: the planet that is built; what only it draws (its preload.json) is compiled with the rest.
 static func run(p_planet: String = "") -> void:
-	if DisplayServer.get_name() == "headless" or not BuildBudget.active():
+	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active():
 		return
 	_planet = p_planet
 	if _ready:
@@ -127,7 +127,13 @@ static func _work() -> void:
 	var first: Array = (_listed("") + _of_planet(_planet)).filter(func(item: Variant) -> bool: return not known.has(JSON.stringify(item, "", true)))
 	while _hold and BuildBudget.active():
 		await _tree().process_frame
-	await _compile(vp, first)
+	# The wait may end before the work does (MAX_MS), so what the first picture shows comes first, shader and
+	# pipelines both, and then what is hidden or still away at the start ("last" in the list).
+	var last: Array = _last_of(first)
+	first = first.filter(func(item: Variant) -> bool: return item not in last)
+	var split: float = float(first.size()) / maxi(1, first.size() + last.size())
+	await _compile(vp, first, _layouts(), 0.0, split)
+	await _compile(vp, last, _layouts(), split, 1.0)
 	_ready = true
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # a mesh put in it still compiles; nothing of it is drawn in play
 	await _tree().create_timer(LATER_S, true, false, true).timeout
@@ -135,6 +141,11 @@ static func _work() -> void:
 		while BuildBudget.active():  # a load comes first
 			await _tree().process_frame
 		await _compile(vp, [item])
+	var late: Dictionary = _layouts("later_layouts")
+	for key: String in late:
+		while BuildBudget.active():
+			await _tree().process_frame
+		await _compile(vp, [key if key.begins_with("res://") else JSON.parse_string(key)], late)
 	await RobotsAhead.draw(vp)
 	vp.queue_free()
 	first_time = false
@@ -142,11 +153,10 @@ static func _work() -> void:
 
 ## First the shaders (the main thread waits on one as soon as something is made with it), then their
 ## pipelines, BATCH at a time.
-static func _compile(vp: SubViewport, items: Array) -> void:
+static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layouts(), from: float = 0.0, to: float = 1.0) -> void:
 	var t0: int = Time.get_ticks_msec()
 	var made: Array[Resource] = []
 	var forms: Dictionary = {}  # what was made -> its vertex layouts
-	var layouts: Dictionary = _layouts()
 	for i: int in range(0, items.size(), BATCH):
 		for item: Variant in items.slice(i, i + BATCH):
 			var r: Resource = _start(item)
@@ -154,7 +164,7 @@ static func _compile(vp: SubViewport, items: Array) -> void:
 				made.append(r)
 				forms[r] = layouts.get(_key(item), [])
 		await _next_turn()
-		_share = minf(0.2, 0.2 * (i + BATCH) / items.size())
+		_share = lerpf(from, to, minf(0.2, 0.2 * (i + BATCH) / items.size()))
 	await _settled()
 	var t1: int = Time.get_ticks_msec()
 	for i: int in range(0, made.size(), BATCH):
@@ -165,7 +175,7 @@ static func _compile(vp: SubViewport, items: Array) -> void:
 				_place(vp, m, OUT_OF_SIGHT, box_of(layout.hex_to_int()))
 		await _tree().process_frame
 		await _next_turn()
-		_share = minf(1.0, 0.2 + 0.8 * (i + BATCH) / made.size())
+		_share = lerpf(from, to, minf(1.0, 0.2 + 0.8 * (i + BATCH) / made.size()))
 	await _settled()
 	if DevHooks.has("load-report") and items.size() > 1:
 		print("[preheat] %d shaders in %d ms, their pipelines in %d ms" % [made.size(), t1 - t0, Time.get_ticks_msec() - t1])
@@ -190,6 +200,12 @@ static func _listed(part: String) -> Array:
 		else:
 			out.erase(idle)
 	return out
+
+
+## Those of `items` that the start of the game makes but doesn't show.
+static func _last_of(items: Array) -> Array:
+	var last: Array = (JSON.parse_string(FileAccess.get_file_as_string(LIST)) as Dictionary).get("last", [])
+	return items.filter(func(item: Variant) -> bool: return _key(item) in last)
 
 
 ## What only planet `id` draws: "shaders" and "materials" of data/planets/<id>/preload.json, without
@@ -218,6 +234,11 @@ static func _next_planet() -> void:
 
 static func _is_first() -> bool:
 	return _cached() < _listed("").size() + _listed("later_").size()
+
+
+## The scene shaders' folder in the cache: the Mobile renderer has its own shaders.
+static func _folder() -> String:
+	return "SceneForwardMobileShaderRD" if RenderingServer.get_current_rendering_method() == "mobile" else "SceneForwardClusteredShaderRD"
 
 
 static func _tree() -> SceneTree:
@@ -267,9 +288,11 @@ static func _hidden_view(host: Node) -> SubViewport:
 ## A pipeline is made for a shader and for the kind of vertices it is given (skin weights, colours, packed
 ## models): one that a box alone does not get ready froze the first frame an animal or a wreck was seen.
 ## "layouts" in the list: shader file or material settings -> the mesh formats the game draws it with,
-## in hex, as `--hitch` prints them behind "first seen" without the leading 8.
-static func _layouts() -> Dictionary:
-	return (JSON.parse_string(FileAccess.get_file_as_string(LIST)) as Dictionary).get("layouts", {})
+## in hex, as `--hitch` prints them behind "first seen" without the leading 8. "later_layouts" is the same for
+## what only a find or a cosmetic draws (tools/scene_freezes/find_audit.gd fills it): made in play, so the
+## loading screen doesn't wait for it, also where the shader itself is made behind it.
+static func _layouts(part: String = "layouts") -> Dictionary:
+	return (JSON.parse_string(FileAccess.get_file_as_string(LIST)) as Dictionary).get(part, {})
 
 
 static func _key(item: Variant) -> String:
@@ -345,22 +368,27 @@ static func _material_of(r: Resource) -> Material:
 
 
 static func _unpack() -> void:
-	if DirAccess.open(PACKED) == null:  # a source copy has none; open() says so without an error
+	var from: String = PACKED.path_join(_folder())
+	var cache: String = CACHE.path_join(_folder())
+	if DirAccess.open(from) == null:  # a source copy has none; open() says so without an error
 		return
-	for d: String in DirAccess.get_directories_at(PACKED):
-		DirAccess.make_dir_recursive_absolute(CACHE.path_join(d))
-		for f: String in DirAccess.get_files_at(PACKED.path_join(d)):
-			var to: String = CACHE.path_join(d).path_join(f)
+	for d: String in DirAccess.get_directories_at(from):
+		DirAccess.make_dir_recursive_absolute(cache.path_join(d))
+		for f: String in DirAccess.get_files_at(from.path_join(d)):
+			var to: String = cache.path_join(d).path_join(f)
 			if not FileAccess.file_exists(to):
-				DirAccess.copy_absolute(PACKED.path_join(d).path_join(f), to)
+				DirAccess.copy_absolute(from.path_join(d).path_join(f), to)
 			await BuildBudget.check("shader cache")
 
 
 ## How many scene shaders the cache on disk holds (each has up to two files).
 static func _cached() -> int:
-	var n: int = DirAccess.get_files_at(CACHE).size()
-	for d: String in DirAccess.get_directories_at(CACHE):
-		n += DirAccess.get_files_at(CACHE.path_join(d)).size()
+	var cache: String = CACHE.path_join(_folder())
+	if not DirAccess.dir_exists_absolute(cache):
+		return 0
+	var n: int = DirAccess.get_files_at(cache).size()
+	for d: String in DirAccess.get_directories_at(cache):
+		n += DirAccess.get_files_at(cache.path_join(d)).size()
 	return n
 
 
@@ -470,7 +498,7 @@ static func record(mats: Array[Material], later: bool = false) -> void:
 	for text: String in keys:
 		(out["later_materials" if kinds[text][1] else "materials"] as Array).append(kinds[text][0])
 	for key: String in list:
-		if key.begins_with("title_") or key == "layouts":
+		if key.begins_with("title_") or key.ends_with("layouts") or key == "last":
 			out[key] = list[key]
 	var f := FileAccess.open(LIST, FileAccess.WRITE)
 	f.store_string(JSON.stringify(out, "\t") + "\n")

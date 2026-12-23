@@ -8,7 +8,7 @@
       "toast": "A supply crate landed %s of you. Clear the trash around it.",
       "hud": "Clear the trash around the crate",
       "reward": {"income_s": 80, "parts": [30, 70], "part_items": 1, "part_min_rarity": 1, "trinket_chance": 0.4}},
-    {"id": "rain_shower", "name": "Rain Shower", "weight": 2, "duration_s": 120, "color": "#7fb8ff",
+    {"id": "rain_shower", "name": "Rain Shower", "not_on": ["rime", "anvil"], "weight": 2, "duration_s": 120, "color": "#7fb8ff",
       "requires": {"planted": 4},
       "hud": "Clean ground greens faster in the rain",
       "reward": {"income_s": 30, "trinket_chance": 0.25}},
@@ -120,7 +120,7 @@
     {"id": "streak_medal", "name": "Streak Medal", "source": "streak", "desc": "Earned for a max-tier cleaning streak. Scoop scoop scoop."},
     {"id": "lumi_lens_cap", "name": "Lumi's First Lens Cap", "source": "lumi_level", "desc": "Lumi Level 10. The cap Lumi wore on the ark, scuffed and kept anyway."},
     {"id": "lumi_seed_pin", "name": "Seed-Keeper Pin", "source": "lumi_level", "desc": "Lumi Level 20. A little enamel sprout. The ark gave these to the Settlers who tended its seeds."},
-    {"id": "lumi_tread_charm", "name": "Tread Charm", "source": "lumi_level", "desc": "Lumi Level 30. A brass bell for the treads. It jingles on every bump."},
+    {"id": "lumi_tread_charm", "name": "Brass Bell", "source": "lumi_level", "desc": "Lumi Level 30. A little brass bell. It jingles on every bump."},
     {"id": "lumi_star_chart", "name": "Pocket Star Chart", "source": "lumi_level", "desc": "Lumi Level 40. The ark's route home, folded small. One star is circled."},
     {"id": "lumi_glow_ribbon", "name": "Glow Ribbon", "source": "lumi_level", "desc": "Lumi Level 50. A ribbon that holds a little light. Lumi ties it to the antenna."},
     {"id": "contract_pen", "name": "Contract Pen", "source": "contracts", "desc": "Your first contract signed. The pen has a tiny leaf on top.", "milestone": 1},
@@ -138,6 +138,6 @@
     "event_wildlife_visit": [["Something alive is moving out there. Not a robot."], ["A visitor! Go slowly. Take a picture, it lasts longer."], ["The thriving hexes are calling things home. Look."]],
     "event_won": [["Well done. That's going in my log."], ["Nicely handled."], ["You make this look easy."]],
     "streak_max": [["You're on a roll!"], ["Max streak. The scoop is singing."], ["Look at you go."]],
-    "contract_done": [["Contract complete. Collect at the workbench."], ["Another contract done. Tokens are waiting."], ["Contract fulfilled. The board's lit up green."]]
+    "contract_done": [["Request complete. Collect at the workbench."], ["Another request done. Your reward is waiting."], ["Request done. The board's lit up green."]]
   }
 }

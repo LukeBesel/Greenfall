@@ -154,6 +154,7 @@ var _far_groups: Array[Array] = []  # this round's far groups: the roster by slo
 var _far_groups_n: int = 0
 ## Site buildings (SphereObstacles): key -> circles [[dir, radius_m], ...]; cells under them.
 var _site_obs: Dictionary = {}
+var _steer_only: Dictionary = {}  # keys of _site_obs that close no hex (set_obstacles close_hexes false)
 var _yard_walls := {}  # hub cell -> obstacle lookup independent of Lumi's position
 var blocked: Dictionary = {}  # cell -> true
 ## Near bales as real JunkCubes (only with visuals).
@@ -227,6 +228,76 @@ func set_banks(shore_version: int, town: Bellford) -> void:
 
 var _smart_for: String = "?"
 var _smart: bool = false
+
+
+var _ground_for: String = "?"
+var _ground: float = 1.0
+var _late_for: String = "?"
+var _late_frame: int = -1
+var _late: float = 1.0
+var _late_unseen: float = 1.0
+static var _late_cfg: Dictionary = {}
+
+
+## How fast a cleaner works on this planet's ground, of its own rate: a planet's "crew_work" (1 when
+## it names none, as on Verdance and Ochre). Frost, deep water and heavy scrap slow the robots made
+## elsewhere; the planet's own robot (Frost Plow, Dredger, Scrap Cutter) is built for it and is not.
+func ground_pace(type_id: String) -> float:
+	if _ground_for != planet_id:
+		_ground_for = planet_id
+		_ground = clampf(float(PlanetCfg.value(planet_id, "crew_work", 1.0)), 0.1, 1.0)
+	return 1.0 if _ground == 1.0 or PlanetRobots.planet_of(type_id) == planet_id else _ground
+
+
+## What is left of a crew's speed by how clean its planet is (data/crew_pace.json): 1 on Verdance and
+## through the first 15%, then less, since the trash that is left lies deeper. One more robot helps
+## in full at any time. This is the pace of robots in sight, of the bases and of trips away.
+func late_pace() -> float:
+	_read_late()
+	return _late
+
+
+## The pace of one robot. Out of Lumi's sight it is lower: most of a robot's time goes into the way
+## from hex to hex, which no pace slows, and robots that slow would look broken up close.
+func late_pace_of(u: Dictionary) -> float:
+	_read_late()
+	return _late if u.get("bot") != null else _late_unseen
+
+
+func _read_late() -> void:
+	var frame := Engine.get_process_frames()
+	if _late_frame == frame and _late_for == planet_id:
+		return
+	_late_frame = frame
+	_late_for = planet_id
+	var clean := Homeward.stored_pct(Homeward.planet_index(planet_id))
+	_late = late_pace_at(planet_id, clean)
+	_late_unseen = late_pace_at(planet_id, clean, "unseen")
+
+
+## `key`: "pace" (in sight, bases, trips away) or "unseen".
+static func late_pace_at(pid: String, clean: float, key: String = "pace") -> float:
+	if pid == "verdance" or not PlanetCfg.has(pid):
+		return 1.0
+	if _late_cfg.is_empty():
+		_late_cfg = Economy.read_json("res://data/crew_pace.json")
+	var c: Dictionary = (_late_cfg["late_work"] as Dictionary).merged((_late_cfg["planets"] as Dictionary).get(pid, {}) as Dictionary, true)
+	c.merge(PlanetCfg.value(pid, "late_work", {}) as Dictionary, true)
+	var from: float = float(c["from"])
+	return lerpf(1.0, clampf(float(c[key]), 0.05, 1.0), clampf((clean - from) / maxf(float(c["full"]) - from, 0.001), 0.0, 1.0))
+
+
+func work_rate(type_id: String, tier: int) -> float:
+	return CrewRate.unit_rate(type_id, tier) * ground_pace(type_id) * late_pace()
+
+
+## A robot as the landing counts its time away: at the same rate to_dict() saves for the map, with this
+## planet's pace in it. At its bare rate the landing paid more than the map had promised.
+func away_robot(u: Dictionary) -> Dictionary:
+	var r := CrewRate.away_robot(u["type"], u["tier"], u["role"])
+	if not r.has("unit_rate"):
+		r["unit_rate"] = work_rate(u["type"], u["tier"])
+	return r
 
 
 ## [planet-features] "crew_smarts": the crew habits first made for Verdance (names that never
@@ -546,7 +617,7 @@ var world: Node
 
 
 func _tank(u: Dictionary) -> float:
-	var t: float = Economy.robot_stat(str(u["type"]), "tank", int(u["tier"]))
+	var t: float = _stat(str(u["type"]), "tank", int(u["tier"]))
 	return t if t > 0.0 else 20.0
 
 
@@ -645,7 +716,8 @@ func _yard_scale(hub: int) -> Depot:
 	if not world:
 		return null
 	if hub == hub_cell:
-		return world.get("depot") as Depot
+		var home := world.get("depot") as Depot
+		return home if home and home.standing else null
 	var yard := FarYard.of(world)
 	return yard.depot(hubs.find(hub)) if yard else null
 
@@ -1728,16 +1800,25 @@ func release(c: int) -> void:
 
 ## The solid shapes of a site (or any building group) under `key`: routes and claims avoid the
 ## cells under them, near robots steer round them. Pass [] to clear.
-func set_obstacles(key: Variant, circles: Array) -> void:
+## `close_hexes` false: small things in open ground (a garden statue). Robots steer round them the
+## same, but they close no hex to routes: one statue near a hex's middle shut the whole 17 m hex.
+func set_obstacles(key: Variant, circles: Array, close_hexes: bool = true) -> void:
 	_yard_drive.invalidate()
 	_yard_walls.clear()
 	if circles.is_empty():
 		_site_obs.erase(key)
+		_steer_only.erase(key)
 	else:
 		_site_obs[key] = circles
+		if close_hexes:
+			_steer_only.erase(key)
+		else:
+			_steer_only[key] = true
 	var before := blocked.duplicate()
 	blocked.clear()
 	for k: Variant in _site_obs:
+		if _steer_only.has(k):
+			continue
 		for c: int in SphereObstacles.blocked_cells(grid, _site_obs[k], -2.0):  # inflated: routes keep 2 m off walls
 			blocked[c] = true
 	for shore: ShoreField in _shores.values():
@@ -2417,6 +2498,37 @@ const FINDS_PER_TICK: int = 4
 var _finds_left: int = FINDS_PER_TICK
 
 
+## A robot stat for this tick. Economy.robot_stat builds the stat's name and runs it through the
+## upgrades, research, designs, heirlooms and base boosts every time, and a cleaner at work asked
+## five times a frame: half of what a robot near Lumi cost. Nothing changes a stat in the middle
+## of a tick, so inside one each (type, stat, tier) is worked out once. Outside a tick (tests,
+## screens) every call asks Economy, as before.
+var _stat_memo: Dictionary = {}
+var _stat_tick: bool = false
+
+
+func _stat(type_id: String, stat_id: String, tier: int) -> float:
+	if not _stat_tick:
+		return Economy.robot_stat(type_id, stat_id, tier)
+	var row: Dictionary = _stat_memo.get_or_add(stat_id, {})
+	var key: Variant = [type_id, tier]
+	var v: Variant = row.get(key)
+	if v == null:
+		v = Economy.robot_stat(type_id, stat_id, tier)
+		row[key] = v
+	return v
+
+
+## CrewRate.unit_rate and SphereRobotKinds.stat_speed, by way of _stat.
+func _unit_rate(u: Dictionary) -> float:
+	return _stat(str(u["type"]), "scoop_rate", int(u["tier"])) * 0.35 * 0.9 * ground_pace(str(u["type"])) * late_pace_of(u)
+
+
+func _stat_speed(u: Dictionary) -> float:
+	var v: float = _stat(str(u["type"]), "speed", int(u["tier"]))
+	return v if v > 0.0 else 1.6
+
+
 ## One crew step: near robots think every frame (their SphereBots move themselves), far robots
 ## are stepped every far_every seconds; demotion and promotion with hysteresis.
 func tick(delta: float) -> void:
@@ -2425,6 +2537,13 @@ func tick(delta: float) -> void:
 	if Loader.active or (world and world.get("launching") == true):
 		return
 	_t += delta
+	_stat_memo.clear()
+	_stat_tick = true
+	_tick(delta)
+	_stat_tick = false
+
+
+func _tick(delta: float) -> void:
 	_finds_left = FINDS_PER_TICK
 	_talk_t -= delta
 	if _talk_t <= 0.0:  # [v6crew]
@@ -2722,7 +2841,7 @@ func _think(u: Dictionary, dt: float) -> void:
 		"refill":
 			u["work_t"] = float(u["work_t"]) + dt
 			var tank: float = _tank(u)
-			if float(u["work_t"]) * maxf(Economy.robot_stat(str(u["type"]), "refill_rate", int(u["tier"])), 1.0) >= tank:
+			if float(u["work_t"]) * maxf(_stat(str(u["type"]), "refill_rate", int(u["tier"])), 1.0) >= tank:
 				u["water"] = tank
 				u["log"]["refills"] = float(u["log"].get("refills", 0.0)) + 1.0
 				u["mode"] = "idle"
@@ -3015,7 +3134,7 @@ func _work(u: Dictionary, dt: float) -> void:
 		if not wants(role, c):
 			_finish_job(u)
 			return
-		u.work_t += dt * Economy.robot_stat("finder", "work_rate", int(u.tier))
+		u.work_t += dt * _stat("finder", "work_rate", int(u.tier))
 		if u.work_t >= 15.0:
 			# Mark before wallet signals. A synchronous save must not repeat this find.
 			searched[c] = true
@@ -3027,7 +3146,7 @@ func _work(u: Dictionary, dt: float) -> void:
 			Settlement.pay_parts_once("finder:%d" % c, yield_parts)  # [x018] one receipt per searched cell
 		return
 	if role == "plant" or role == "water":
-		var rate: float = maxf(Economy.robot_stat(str(u["type"]), "work_rate", int(u["tier"])), 0.1)
+		var rate: float = maxf(_stat(str(u["type"]), "work_rate", int(u["tier"])), 0.1)
 		u["work_t"] = float(u["work_t"]) + dt * rate
 		if float(u["work_t"]) < 3.0:
 			return
@@ -3047,7 +3166,7 @@ func _work(u: Dictionary, dt: float) -> void:
 		return
 	var upc: float = units_per(c)
 	var have: float = junk_left(c) * upc
-	var take: float = minf(have, CrewRate.unit_rate(str(u["type"]), int(u["tier"])) * dt)
+	var take: float = minf(have, _unit_rate(u) * dt)
 	var swept := work_cell(c, (have - take) / upc)
 	if swept >= 0.0:
 		# A large final piece can finish the hex ahead of the fractional
@@ -3076,7 +3195,7 @@ func _far_work_wait(u: Dictionary, c: int) -> void:
 		return
 	if field != null and field.materialized[c] == 1:
 		return  # real pieces lie here (Lumi is near): they go one by one, as before
-	var rate: float = CrewRate.unit_rate(str(u["type"]), int(u["tier"]))
+	var rate: float = _unit_rate(u)
 	if rate <= 0.0:
 		return
 	# The tile is done once only a crumb is left (SphereCells.CLEAN_LEFT), not at zero.
@@ -3140,7 +3259,7 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 		b.go_to_point(u["reach_at"])
 	var per_unit: float = units_per(c) / maxf(field.hex_total[c], 0.001)
 	var units: float = field.piece_vol[pid] * per_unit
-	u["acc"] = minf(float(u.get("acc", 0.0)) + CrewRate.unit_rate(str(u["type"]), int(u["tier"])) * dt, units * 2.0)
+	u["acc"] = minf(float(u.get("acc", 0.0)) + _unit_rate(u) * dt, units * 2.0)
 	u["piece_t"] = float(u.get("piece_t", 0.0)) + dt
 	var at: Vector3 = u.get("reach_at", field.piece_pos[pid])
 	var near: bool = b.global_position.distance_to(at) <= REACH_M + 0.4
@@ -3148,10 +3267,10 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	# ready for it (it used to dash to each piece at full speed and stand there waiting).
 	if not u.has("spd0"):
 		u["spd0"] = b.speed
-	var ready_s: float = maxf(units - float(u["acc"]), 0.0) / maxf(CrewRate.unit_rate(str(u["type"]), int(u["tier"])), 0.001)
+	var ready_s: float = maxf(units - float(u["acc"]), 0.0) / maxf(_unit_rate(u), 0.001)
 	# On the lane the pace is the scoop's (an upgraded scoop takes pieces faster), not the calm top
 	# speed of the drive between hexes: capped there too, a Mk IV crew cleaned 18 hexes for 23.
-	b.speed = clampf(b.global_position.distance_to(at) / maxf(ready_s, 0.2), SWEEP_MIN_SPEED, maxf(float(u["spd0"]), SphereRobotKinds.stat_speed(str(u["type"]), int(u["tier"]))))
+	b.speed = clampf(b.global_position.distance_to(at) / maxf(ready_s, 0.2), SWEEP_MIN_SPEED, maxf(float(u["spd0"]), _stat_speed(u)))
 	if not near and float(u["piece_t"]) < PIECE_GIVEUP_S:
 		if not b.has_goal():
 			b.go_to_point(at)
@@ -3482,7 +3601,7 @@ func _check_stall(u: Dictionary, dt: float) -> void:
 # --- Bales and hauling ---------------------------------------------------------------------
 
 func _capacity(u: Dictionary) -> float:
-	var c: float = Economy.robot_stat(str(u["type"]), "capacity", int(u["tier"]))
+	var c: float = _stat(str(u["type"]), "capacity", int(u["tier"]))
 	return c if c > 0.0 else 12.0
 
 
@@ -4281,7 +4400,7 @@ func to_dict() -> Dictionary:
 		# Store each planet's effective rates for the telescope. Live robots
 		# recalculate them after loading the planet's own research.
 		list.append({"name": u["name"], "type": u["type"], "tier": u["tier"], "hub": u["hub"], "dir": [d.x, d.y, d.z],
-			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else CrewRate.unit_rate(u["type"], u["tier"]),
+			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else work_rate(u["type"], u["tier"]),
 			"efficiency": Economy.robot_stat(u["type"], "efficiency", u["tier"]),
 			"heading": [h.x, h.y, h.z], "hopper": u["hopper"], "carry": (u["carry"] as Array).duplicate(), "log": (u["log"] as Dictionary).duplicate()})
 		if u.has("water"):

@@ -28,6 +28,10 @@ var _mouth_y: float = 0.0  # [v3clear] the bin body's mouth height (follows seat
 var _needle: MeshInstance3D
 var _needle_t: float = 0.0
 var _t: float = 0.0
+## False until the player has built the bin and its scale (Camp.build_bin at home, FarYard.build at a
+## far base): only the marked spot shows, and nothing is weighed or emptied here.
+var standing: bool = true
+var _spot: BuildSpot
 
 
 func _ready() -> void:
@@ -75,6 +79,8 @@ func _build() -> void:
 			YardArt.flicker_on(self, _scale_post, 1.0))  # [yard] the scale lamp's glow and light
 
 func pad_contains(world_pos: Vector3) -> bool:
+	if not standing:
+		return false
 	var d: Vector3 = _local(world_pos)  # [orbit] the pad's own up (a depot on a round planet is tilted)
 	return _at_pad_height(d) and _over_plate(d)
 
@@ -86,6 +92,11 @@ func _at_pad_height(d: Vector3) -> bool:
 
 func _over_plate(d: Vector3) -> bool:
 	return d.x * d.x + d.z * d.z <= pad_radius * pad_radius
+
+
+## [grow] No point pad_contains takes is farther off than this (squared metres).
+func _reach_sq() -> float:
+	return pad_radius * pad_radius + INTAKE_HEIGHT * INTAKE_HEIGHT if JunkCube.planet_radius > 0.0 else INF
 
 
 ## A world point in the depot's frame (unscaled): y is height above the pad.
@@ -109,11 +120,60 @@ func sell_factor() -> float:
 
 ## [v2guide] The bin body on the ground (where the beacon stands for "empty your chest").
 func bin_world() -> Vector3:
+	if not standing:
+		return global_position  # where Lumi stands to build it
 	return to_global(_chute.position) if _chute else global_position
 
 
 func mouth_world() -> Vector3:
 	return to_global(_chute_mouth)
+
+
+# --- Built by the player ------------------------------------------------------------------------
+
+const SPOT_SIZE := Vector2(6.2, 3.8)  # m, across (scale and bin side by side) and deep
+const SPOT_REACH: float = 2.4  # E, from the middle of the scale's place
+
+
+## Shows the bin and its scale, or only the marked spot where the player builds them.
+func set_standing(on: bool, animate: bool = false) -> void:
+	standing = on
+	set_physics_process(on)
+	for c: Node in get_children():
+		if c is Node3D and c != _spot:
+			(c as Node3D).visible = on
+	_set_solid(on)
+	if not on and _spot == null and not bare:
+		_spot = BuildSpot.mark(self, "trash_bin", SPOT_SIZE, func() -> bool: return standing, Callable(), "trash_bin")
+		_seat_spot()
+	if not on or not animate or not is_inside_tree():
+		return
+	Vfx.burst("dust", mouth_world(), Color(0.7, 0.65, 0.6, 0.6), 1.4)
+	Vfx.burst("sparkle", mouth_world() + global_basis.y * 0.4, Color(1.0, 0.8, 0.4), 0.6)
+	Audio.play("hydraulic", 1.0, -6.0)
+	Audio.play_turn("chime", 1.0, -4.0)
+	var rise := create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for n: Node3D in [_chute, _scale_post]:
+		if n:
+			n.scale = Vector3(1, 0.05, 1)
+			rise.tween_property(n, "scale", Vector3.ONE, 0.6)
+	power_up()
+
+
+func _set_solid(on: bool) -> void:
+	for c: Node in find_children("*", "CollisionShape3D", true, false):
+		(c as CollisionShape3D).disabled = not on
+
+
+## The marked spot covers the scale's place and the bin's, and faces the way the scale does.
+func _seat_spot() -> void:
+	if not is_instance_valid(_spot) or _chute == null:
+		return
+	var to_bin := Vector3(_chute.position.x, 0, _chute.position.z)
+	var along: Vector3 = to_bin.normalized() if to_bin.length() > 0.1 else Vector3.RIGHT
+	if (absf(along.x) >= absf(along.z) and along.x < 0.0) or (absf(along.x) < absf(along.z) and along.z > 0.0):
+		along = -along
+	_spot.transform = Transform3D(Basis(along, Vector3.UP, along.cross(Vector3.UP)), to_bin * 0.5)
 
 
 func _physics_process(delta: float) -> void:
@@ -135,9 +195,13 @@ func _physics_process(delta: float) -> void:
 		if _at_pad_height(d):
 			_feed_player(d)
 	# Ground deliveries still run while the pilot is away.
+	# [grow] Every bale in the world is looked at each tick, and most lie nowhere near this scale: one
+	# distance rules those out before pad_contains turns the point into the pad's frame.
+	var at: Vector3 = global_position
+	var reach2: float = _reach_sq()
 	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
 		var c: JunkCube = n
-		if c.carried or c.claimed:
+		if c.global_position.distance_squared_to(at) > reach2 or c.carried or c.claimed:
 			continue
 		if pad_contains(c.global_position) and (JunkCube.planet_radius > 0.0 or c.global_position.y < INTAKE_HEIGHT):
 			_swallow(c)
@@ -192,6 +256,7 @@ func _swallow(cube: JunkCube) -> void:
 	var q0: Quaternion = cube.global_basis.get_rotation_quaternion()
 	var q1: Quaternion = global_basis.get_rotation_quaternion()
 	var tw := create_tween()
+	cube.tree_exiting.connect(tw.kill)  # it can go first (a base put away under it)
 	tw.tween_method(func(t: float) -> void:
 		if not bare:
 			cube.global_position = to_global(lift_path(from, _chute_mouth, t))
@@ -277,6 +342,9 @@ func _on_bin_changed(l: int) -> void:
 	if bare or not is_inside_tree() or l == _body_level:
 		return
 	_build_body(l)
+	if not standing:  # still a marked spot: the new body waits, unseen and not solid, until it is built
+		_set_solid(false)
+		return
 	Vfx.burst("dust", mouth_world(), Color(0.7, 0.65, 0.6, 0.6), 1.4)
 	Vfx.burst("sparkle", mouth_world() + Vector3(0, 0.4, 0), Color(1.0, 0.85, 0.5), 0.8)
 	Audio.play_machine("clunk", self, 0.7, -2.0)
@@ -337,3 +405,4 @@ func seat_bin(prefab: Node) -> void:
 	at.y = 0.0
 	_chute.position = at
 	_chute_mouth = at + Vector3(0, _mouth_y, 0)
+	_seat_spot()

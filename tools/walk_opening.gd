@@ -197,6 +197,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		_finish()
 		return
 	await _intro()
+	await Loader.wait_done()  # its curtain lifts by the wall clock and holds Tab and V back: at --time-scale=6 the walk was faster
 	await _brief_reload()
 	# WREN's brief plays first after a skip (its lines run on the subtitle clock): wait on the
 	# condition, long, not a tight time.
@@ -331,6 +332,27 @@ static func _key_strip() -> void:
 		_check(not bool((sv as Object).get("is_open")) and _input_on(), "key strip: map closes and Lumi moves again")
 
 
+## The start yard has no trash bin: the full chest leads to its marked spot, and E builds it for free.
+static func _build_bin(tut: Tutorial) -> void:
+	var dep: Depot = _w.get("depot") as Depot
+	_check(not Camp.bin_ok() and not dep.standing and "trash_bin" not in Camp.of(_w).standing(), "checklist 3: no trash bin stands after the crash landing")
+	_check(not LockerCabinet.is_built(), "checklist 3: no Locker stands either (base level 2 opens it)")
+	_check(Settings.glyph("interact") in tut.current_text(), "checklist 3: the card says build the bin with %s (%s)" % [Settings.glyph("interact"), tut.current_text()])
+	_check(_beam_at(Objectives.bin_point(_w)), "checklist 3: the beam stands on the bin's marked spot")
+	var dumps: int = int(GameState.stats.get("junk_dumps", 0))
+	var cubes: float = GameState.get_currency("cubes").to_float()
+	await _walk_to(func() -> Vector3: return dep.global_position, func() -> bool: return _p.global_position.distance_to(dep.global_position) < Depot.SPOT_REACH - 0.4, "the bin's spot")
+	await _frames(3)
+	_check(int(GameState.stats.get("junk_dumps", 0)) == dumps, "checklist 3: the empty spot takes no trash")
+	await _wait(func() -> bool: return _shown_prompt() != "", 1.0)  # a busy machine draws it a few frames later
+	var pr: String = _shown_prompt()
+	_check(pr.begins_with(Settings.glyph("interact") + " "), "checklist 3: the prompt offers the bin (%s)" % pr)
+	await _tap("interact")
+	await _wait(func() -> bool: return dep.standing, 5.0)
+	_check(dep.standing and Camp.bin_ok() and GameState.get_currency("cubes").to_float() >= cubes, "checklist 3: E built the trash bin, for free")
+	await _secs(0.8)
+
+
 ## The restart checklist: fix the bench (E), pick up 8 pieces (hold LMB), the bin, buy an upgrade.
 static func _checklist() -> void:
 	var tut: Tutorial = _w.get("tutorial") as Tutorial
@@ -346,6 +368,7 @@ static func _checklist() -> void:
 	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), func() -> bool: return bool(_w.call("near_bench")), "the bench")
 	await _frames(3)
 	_check(tut.step_id() == "repair" and Settings.glyph("interact") in tut.current_text(), "checklist 1: the card says fix the bench with %s (%s)" % [Settings.glyph("interact"), tut.current_text()])
+	await _wait(func() -> bool: return _shown_prompt() != "", 1.0)  # a busy machine draws it a few frames later
 	var pr: String = _shown_prompt()
 	_check(pr.begins_with(Settings.glyph("interact") + " "), "checklist 1: at the bench the prompt names %s (%s)" % [Settings.glyph("interact"), pr])
 	await _tap("interact")
@@ -360,10 +383,12 @@ static func _checklist() -> void:
 	await _reload("checklist 3, a full chest")
 	tut = _w.get("tutorial") as Tutorial
 	await _secs(0.6)
-	_check(_beam_at(Objectives.bin_point(_w)), "checklist 3: the beam stands on the bin (beam %s, card '%s')" % [_yard(_beam()) if _beam() is Vector3 else "none", tut.current_text()])
 	var d0: int = int(GameState.stats.get("junk_dumps", 0))
-	await _to_bin()
-	_check(int(GameState.stats.get("junk_dumps", 0)) > d0 and tut.step_id() == "upgrade", "checklist 3: walking into the bin emptied the chest")
+	await _build_bin(tut)
+	_check(int(GameState.stats.get("junk_dumps", 0)) > d0 or _beam_at(Objectives.bin_point(_w)), "checklist 3: the new bin took the chest at once, or the beam stands on the bin (beam %s, card '%s')" % [_yard(_beam()) if _beam() is Vector3 else "none", tut.current_text()])
+	if int(GameState.stats.get("junk_dumps", 0)) == d0:
+		await _to_bin()
+	_check(int(GameState.stats.get("junk_dumps", 0)) > d0 and tut.step_id() == "upgrade", "checklist 3: the bin emptied the chest")
 	if d0 == 0 and GameState.level_of("compartment_size") == 0:
 		var price := Economy.upgrade_cost("compartment_size")
 		_check(GameState.get_currency("cubes").gte(price), "checklist 4: the first load covers Chest Size")
@@ -509,6 +534,7 @@ static func _power() -> void:
 	await _walk_to(func() -> Vector3: return bin0, func() -> bool: return _flat(_p.global_position - bin0).length() < 1.5, "near the bin")
 	var fl0: int = _float_idx()
 	_toasts.clear()
+	Pace._hint_t = -5000  # the line waits 5 real seconds between showings: at 6x an earlier pass by the bin hid it
 	var f0: float = _p.compartment.fill
 	await _to_bin()
 	await _secs(1.5)
@@ -566,7 +592,7 @@ static func _tower() -> void:
 	await _reload("tower, price in hand")
 	await _open_bench()
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
-	_check(str(scr.get("_tab")) == "build" and _sel(_ld()) == "signal_tower", "tower: the bench opens on Build, Signal Tower (%s %s)" % [str(scr.get("_tab")), _sel(_ld())])
+	_check(str(scr.get("_tab")) == "patch" and _sel(_ld()) == "signal_tower", "tower: the bench opens on Upgrades, Signal Tower (%s %s)" % [str(scr.get("_tab")), _sel(_ld())])
 	await _click_tag("signal_tower")
 	_check(SignalTower.tier() >= 1, "tower: confirming builds the signal tower")
 	await _close_bench()
@@ -646,14 +672,14 @@ static func _bench2() -> void:
 		return
 	await _earn_parts(BenchTiers.next_cost())
 	await _reload("bench2, price in hand")
-	# [v10pace] The Bot Bay is its own machine: a build (Build tab) that then stands in the yard.
+	# [v10pace] The Bot Bay is its own machine: a build that then stands in the yard.
 	var bay: BotBay = BotBay.of(_w)
 	_check(bay != null and not bay.visible, "bench2: no Bot Bay stands before it is built")
 	var spot: Node3D = _w.get_node_or_null("BuildSpot_bot_bay") as Node3D
 	_check(spot != null and spot.visible, "bench2: its spot in the yard is marked")
 	await _open_bench()
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
-	_check(str(scr.get("_tab")) == "build" and _sel(_ld()) == "bot_bay", "bench2: the bench opens on the Bot Bay in the Build tab (%s / %s)" % [str(scr.get("_tab")), _sel(_ld())])
+	_check(str(scr.get("_tab")) == "patch" and _sel(_ld()) == "bot_bay", "bench2: the bench opens on the Bot Bay under Base (%s / %s)" % [str(scr.get("_tab")), _sel(_ld())])
 	var balances := {"parts": GameState.get_currency("parts").to_float(), "cubes": GameState.get_currency("cubes").to_float()}
 	await _click_tag("bot_bay")
 	_check(BenchTiers.tier() >= 2 and BotBay.built(), "bench2: confirming builds the Bot Bay")
@@ -1626,6 +1652,9 @@ static func _town_route() -> bool:
 
 
 static func _scoop_piece(f: HexField, pid: int) -> void:
+	await _linger("piece")
+	if f.piece_alive[pid] != 1:  # a robot took it while he looked
+		return
 	var at: Vector3 = f.piece_pos[pid]
 	# A marked block can be behind a row of shops. Give the route around
 	# them time to finish before backing out and trying another piece.
@@ -1773,6 +1802,11 @@ static func _open_bench() -> void:
 	for i: int in _p.carried.size():
 		await _tap("drop")
 	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), _bench_action, "the bench")
+	for again: int in 3:  # a fast arrival slides past into the CD player's reach: look at the prompt once he stands still
+		await _secs(0.5)
+		if _bench_action():
+			break
+		await _walk_to(func() -> Vector3: return _w.call("bench_pos"), _bench_action, "back to the bench")
 	if not Camp.bench_ok():  # only on a dev jump (--objective): the checklist fixes it in a real game
 		await _tap("interact")
 		var camp: Node = _w.get("camp")
@@ -1795,6 +1829,7 @@ static func _open_bench() -> void:
 		await _secs(0.8)
 		print("%s debug second E: open %s" % [TAG, str(scr.is_open)])
 	_check(scr.is_open, "bench: interacting at the bench opens the workbench")
+	await _linger("menu")
 
 
 ## [g4pad] The prompt line as the HUD shows it: the world's prompts are written "E   ..." and
@@ -1835,6 +1870,7 @@ static func _open_bay(site: int = -1) -> void:
 	_check("Bot Bay" in prompt and prompt.begins_with(Settings.glyph("interact") + " "), "Bot Bay: the prompt names it and the interact button (%s)" % prompt)
 	await _tap("interact")
 	await _secs(0.8)
+	await _linger("menu")
 
 
 ## Let the actual fleet clock finish the paid order. Closing the screen
@@ -1988,6 +2024,11 @@ static func _click(c: Control) -> void:
 	if hov == null or not (hov == c or c.is_ancestor_of(hov)):
 		_check(false, "click: pointer aimed at %s at %s in window %s hit %s" % [c.name, pos, vp.get_window().position, str(hov)])
 		return
+	if _slow() > 0.0:
+		await _linger("click")
+		if not is_instance_valid(c) or not c.is_visible_in_tree():
+			_check(false, "click: the control went away while the player read")
+			return
 	for down: bool in [true, false]:
 		var mb := InputEventMouseButton.new()
 		mb.button_index = MOUSE_BUTTON_LEFT
@@ -2008,9 +2049,63 @@ static func _click(c: Control) -> void:
 
 # --- Walking with the keys --------------------------------------------------------------------
 
+## --slow-player[=1.0]: a person rather than a script. They read each new card, look around now and then,
+## read a menu before a click, press a moment late, stop on the way and set off the wrong way one time in
+## four. The number stretches every pause (2 = twice as slow). Times are guesses at a first-time player.
+static var _rng := RandomNumberGenerator.new()
+static var _read_card: String = ""
+static var _lingered: float = 0.0  ## game seconds spent on all of it
+
+
+static func _slow() -> float:
+	return DevHooks.get_f("slow-player", 1.0) if DevHooks.has("slow-player") else 0.0
+
+
+static func _linger(why: String) -> void:
+	var k: float = _slow()
+	if k <= 0.0 or not is_instance_valid(_ob):
+		return
+	var s: float = 0.0
+	match why:
+		"piece":  # find the next piece and aim
+			s = _rng.randf_range(0.3, 1.0)
+			if _rng.randf() < 0.04:
+				s += _rng.randf_range(4.0, 10.0)
+		"use":
+			s = _rng.randf_range(0.4, 1.2)
+		"click":
+			s = _rng.randf_range(1.0, 2.5)
+		"menu":
+			s = _rng.randf_range(3.0, 7.0)
+		"walk":
+			s = _rng.randf_range(0.5, 2.0)
+	var card: String = str(_ob.current().get("id", ""))
+	if card != _read_card:
+		_read_card = card
+		s += _rng.randf_range(4.0, 7.0)
+	_lingered += s * k
+	_release_all()
+	await _secs(s * k)
+
+
+## The wrong way for a few seconds, then the marker again.
+static func _wrong_turn() -> void:
+	var s: float = _rng.randf_range(3.0, 7.0) * _slow()
+	var way: String = ["move_left", "move_right", "move_back"][_rng.randi() % 3]
+	_lingered += s
+	_hold_action(way, true)
+	await _secs(s)
+	_hold_action(way, false)
+
+
 ## Walks Lumi with W/A/S/D (camera frame) toward `to` until `arrived`. Sidesteps when blocked;
 ## after `max_s` he is put there (a FAIL: the walker could not get there).
 static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: float = 0.0, max_s: float = 40.0, scoop: bool = false) -> void:
+	if _slow() > 0.0 and not scoop and what != BACK_OUT and _flat(to.call() - _p.global_position).length() > 15.0:
+		await _linger("walk")
+		if _rng.randf() < 0.25 and not _across_water(to.call()):
+			await _wrong_turn()
+	var stop_in: float = _rng.randf_range(5.0, 12.0)  # --slow-player: seconds of walking until the next short stop
 	var t0: float = _gt()
 	var last: Vector3 = _p.global_position
 	var still: float = 0.0
@@ -2057,7 +2152,8 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			await _wait(_input_on, 150.0 if CradleAnswers.playing else 45.0)
 			if not _input_on():
 				_check(false, "walk: controls never returned on the way to %s" % what)
-				_tree.quit(1)
+				if not DevHooks.has("full-run"):  # tools/full_run.gd notes a slip and tries again
+					_tree.quit(1)
 				return
 			t0 += _gt() - held
 			print("%s controls returned after %.1f game s" % [TAG, _gt() - held])
@@ -2080,12 +2176,20 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			_stuck_report(what, at)
 			if _full:
 				_check(false, "walk: stuck trying to reach %s in %.0f s with the keys (%.1f m left)" % [what, max_s, _flat(at - _p.global_position).length()])
-				_tree.quit(1)
+				if not DevHooks.has("full-run"):  # tools/full_run.gd notes a slip and tries again
+					_tree.quit(1)
 				return
 			_check(false, "walk: could not get to %s in %.0f s with the keys (%.1f m left, stuck at %s, target %s; put there)" % [what, max_s, _flat(at - _p.global_position).length(), _yard(_p.global_position), _yard(at)])
 			_stand(at - _flat(at - _p.global_position).normalized() * maxf(stop_m, 1.0), at)
 			await _frames(4)
 			return
+		if _slow() > 0.0 and not scoop:
+			stop_in -= dt
+			if stop_in <= 0.0:
+				stop_in = _rng.randf_range(5.0, 12.0)
+				var stood: float = _gt()
+				await _linger("walk")
+				t0 += _gt() - stood
 		var tgt: Vector3 = to.call()
 		# The first search on a long trip ends before the yard loads.
 		# Plan again on open ground once the whole landing site fits.
@@ -2159,6 +2263,8 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		_hold_action("move_back", z > n * 0.4)
 		_hold_action("move_forward", z < -n * 0.4)
 		_hold_action("scoop", scoop and d.length() < 3.0)
+		if DevHooks.has("hurry"):  # a player in a hurry: boost held on open stretches, let go near things
+			_hold_action("boost", d.length() > 10.0 and side <= 0.0)
 		if _full:
 			_hold_action("jump", _gt() < hop_until)
 		if scoop:
@@ -2181,7 +2287,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		if _full and still > 0.6 and _gt() > hop_until + 0.6 and _p.can_hop():
 			# A cleaner can leave a rigid bale on an already planned path.
 			for hit: KinematicCollision3D in _p.sphere_motor.hits:
-				if hit.get_collider() is JunkCube:
+				if hit.get_collider() is JunkCube or _is_solid_trash(hit):
 					# With shared A, Use wins. Let the normal side-step and
 					# path planner go around rather than lifting or dropping a
 					# bale, digging, or opening a station with a jump attempt.
@@ -2189,7 +2295,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 						break
 					hop_until = _gt() + 0.4
 					still = 0.0
-					print("%s hop over a loose bale on the way to %s" % [TAG, what])
+					print("%s hop over %s on the way to %s at %s" % [TAG, "a loose bale" if hit.get_collider() is JunkCube else "solid trash", what, _yard(_p.global_position)])
 					break
 		if still > 2.0 and not path.is_empty():
 			# At the Fairground bench, planning from the same corner kept
@@ -2212,6 +2318,14 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			still = 0.0
 	_release_all()
 	await _frames(3)
+
+
+## A piece or pile of trash in his way (solid since PR 223): a person hops onto it.
+static func _is_solid_trash(hit: KinematicCollision3D) -> bool:
+	var body := hit.get_collider() as Node
+	if body == null or not str(body.get_path()).contains("/Junk/"):
+		return false
+	return absf(hit.get_normal().dot(_p.global_position.normalized())) < 0.8
 
 
 static var _steer_log: bool = false
@@ -2434,6 +2548,8 @@ static func _release_all() -> void:
 
 
 static func _tap(action: String) -> void:
+	if action == "interact":
+		await _linger("use")
 	await _tree.physics_frame
 	_send(action, true)
 	await _frames(6)

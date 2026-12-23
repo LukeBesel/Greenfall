@@ -39,6 +39,18 @@ func test_planet_line_counts_toward_the_goal_until_it_is_met() -> void:
 		["Anvil", "10% clean  ·  1 of 10 hexes"] as Array[String])
 
 
+## 1,000 reads as one in French, German, Spanish and Portuguese.
+func test_large_counts_have_no_comma_outside_english() -> void:
+	var was: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("fr")
+	assert_eq(GlobeView._num(12345), "12\u00a0345")
+	assert_eq(CodexScreen._group(-1234567), "-1\u00a0234\u00a0567")
+	TranslationServer.set_locale("en")
+	assert_eq(GlobeView._num(12345), "12,345")
+	assert_eq(CodexScreen._group(-1234567), "-1,234,567")
+	TranslationServer.set_locale(was)
+
+
 func test_world_counts_include_wilderness_and_track_land_changes_and_reload() -> void:
 	var cells := SphereCells.new(6)
 	assert_eq(cells.world_counts, Vector2i(0, 6))
@@ -198,14 +210,14 @@ func test_world_finish_expires_and_ignores_distant_clears() -> void:
 	assert_eq(stage.get_child_count(), 1)
 
 
-class SurveyGlobe extends Node3D:
+class FakeGlobe extends Node3D:
 	var grid := SphereGrid.new()
 	var terrain: SphereTerrain
 	var cells: SphereCells
 
 
 func test_shared_hex_tracks_the_active_yard_without_double_counting_the_planet() -> void:
-	var globe := SurveyGlobe.new()
+	var globe := FakeGlobe.new()
 	add_child_autofree(globe)
 	globe.grid.generate(4)
 	globe.cells = SphereCells.new(globe.grid.cell_count())

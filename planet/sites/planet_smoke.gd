@@ -71,6 +71,11 @@ static func _write(so: SliceOrbit, pid: String, bad: Array[String]) -> void:
 	var g: OrbitPlanet = so.globe
 	var sm: SiteManager = g.site_manager
 	var patch: Patch = so.w.get("patch")
+	# Behind the loading screen he stands still (scenes/slice.gd): the walk starts once it is gone.
+	var held: float = 0.0
+	while held < SITE_WAIT_S and not patch.can_process():
+		await tree.create_timer(0.1).timeout
+		held += 0.1
 	# Walk: Lumi's own input straight ahead (with the lap test's detour round props).
 	var keep: InputSource = patch.input
 	var auto := SphereAutoInput.new(Vector3(0, 0, -1), false)
@@ -191,7 +196,10 @@ static func _check_card(so: SliceOrbit, pid: String, bad: Array[String]) -> void
 	var ids: PackedStringArray = []
 	for d: Dictionary in hub_steps:
 		ids.append("%s(%s)" % [d["id"], "held" if ob.value_of(d) >= ob.target_of(d) else "open"])
-	var goal_hubs: int = gl.chain.filter(func(d: Dictionary) -> bool: return PlanetSteps.is_hub_step(d)).size() if gl else -1
+	# A planet's own route may count its woken bases in a goal; only the shared (Verdance) ones are left over.
+	var own_goals: Array = Economy.read_json("res://data/planets/%s/route.json" % pid).get("goals", []).map(func(d: Dictionary) -> String: return str(d.get("id", ""))) \
+		if FileAccess.file_exists("res://data/planets/%s/route.json" % pid) else []
+	var goal_hubs: int = gl.chain.filter(func(d: Dictionary) -> bool: return PlanetSteps.is_hub_step(d) and not str(d.get("id", "")) in own_goals).size() if gl else -1
 	print("[smoke] write card %s hub steps: %s; hub goals left %d" % [str(PlanetCfg.value(pid, "hub_steps", "generated")), ", ".join(ids), goal_hubs])
 	if not PlanetSteps.generated(pid):
 		return

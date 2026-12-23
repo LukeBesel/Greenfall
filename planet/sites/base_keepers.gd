@@ -4,6 +4,7 @@ extends Node
 ## station keeps cleaning"; story_reasons hub_wake_). Each woken far hub clears whole cells of its
 ## region, nearest its centre first, at
 ##     cells/min = keep.cells_per_min + keep.per_level x (level - 1) + keep.per_robot x robots there
+## times late_pace(), as for the crews
 ## (data/hub.json far_hub.keep; a planet overrides it in data/homeward.json planets[k].far_hub).
 ## Only while Lumi's nearest hub is another one, so nothing pops away in front of her; on the next
 ## visit HubPurpose says "N% clean, up M% while you were away". A cell cleared here counts and pays
@@ -52,6 +53,11 @@ static func rate(level: int, robots: int, c: Dictionary = {}) -> float:
 		+ float(c.get("per_robot", 0.0)) * float(robots))
 
 
+## The trash left late on planets 2 to 5 takes a base longer too, like its robots.
+static func late_pace(planet_id: String) -> float:
+	return SphereCrew.late_pace_at(planet_id, Homeward.stored_pct(Homeward.planet_index(planet_id)))
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if _t < TICK_S:
@@ -67,11 +73,12 @@ func _process(delta: float) -> void:
 	if c.is_empty():
 		return
 	var home_too: bool = bool(c.get("home", false))
+	var late := late_pace(sm.planet_id)
 	for i: int in sm.sites.size():
 		if sm.built[i] == 0 or i == sm.nearest or (i == 0 and not home_too) or i >= sm.regions.size():
 			continue
 		var robots: int = int(sites.purpose.crew_summary(i).get("robots", 0)) if sites.purpose else 0
-		var owed: float = float(_acc.get(i, 0.0)) + rate(sm.levels[i] if i < sm.levels.size() else 1, robots, c) * dt / 60.0
+		var owed: float = float(_acc.get(i, 0.0)) + rate(sm.levels[i] if i < sm.levels.size() else 1, robots, c) * late * dt / 60.0
 		var n: int = int(owed)
 		_acc[i] = owed - float(n)
 		if n > 0:

@@ -1,7 +1,7 @@
 class_name Camp
 extends Node
 ## [camp] The landing yard (owner playtest #2, "Landing site / start area"). A fresh base starts
-## with only the escape pod (story/crash_site.gd, intro2), a BROKEN workbench and the trash bin;
+## with only the escape pod (story/crash_site.gd, intro2) and a BROKEN workbench;
 ## the rest of the yard is clear and the world beyond is fully trashed.
 ##   - The workbench starts broken (tilted on a buckled leg, tools in the dirt, sparking). The first
 ##     E there plays a short repair: Lumi turns to it and welds it back together with the claw
@@ -10,6 +10,8 @@ extends Node
 ##     (planet/street_dressing.gd "Yard" layer) arrive with hub level 2.
 ##   - The composter stays hidden until something has grown (it only works then anyway).
 ##   - The radio and the robot nursery are Hub-tab builds (systems/camp/yard_builds.gd).
+##   - The trash bin and its scale are a marked spot until the player builds them there with E, for
+##     free (nothing can be earned without them). State: GameState.world.camp.bin.
 ##   - The trash bin (automation/trash_bin.gd) upgrades with E at the bin.
 ##   - Every yard interactable sits at least data/camp.json min_gap metres from the next one, and
 ##     every prompt names the thing it opens. `--camp-report` prints the yard's interactables.
@@ -62,26 +64,62 @@ static func cfg() -> Dictionary:
 ## Whether this base's workbench works. Saves from before the camp rework (a district that was
 ## already played) count as repaired, and so does any base where something was bought already.
 static func bench_ok() -> bool:
+	bin_ok()  # reads whether this yard is new before the bench's key says it isn't
 	var st: Dictionary = YardBuilds.state()
 	if not st.has("bench"):
 		st["bench"] = GameState.world.has("field") or int(GameState.stats.get("upgrades_bought", 0)) > 0 or int(GameState.world.get("hub_level", 1)) > 1
 	return bool(st["bench"])
 
 
+## The start yard has a broken workbench to repair. On every later planet there is none at all until
+## Lumi builds it on its marked spot (free, like the trash bin: everything else is bought there).
+static func bench_missing() -> bool:
+	return Homeward.current_planet() > 0 and not bench_ok()
+
+
 static func set_bench_ok(on: bool) -> void:
+	bin_ok()
 	YardBuilds.state()["bench"] = on
+
+
+## Whether this base's trash bin stands. A yard starts without one. A save from before the player
+## built it (its workbench is already recorded, or its field) keeps the bin that stood there.
+static func bin_ok() -> bool:
+	var st: Dictionary = YardBuilds.state()
+	if not st.has("bin"):
+		st["bin"] = st.has("bench") or GameState.world.has("field") or int(GameState.world.get("hub_level", 1)) > 1
+		# The oldest saves reach the globe with an empty yard record: bales were sold on Verdance, so its bin stood.
+		if not st["bin"] and Homeward.current_planet() == 0 and int(GameState.stats.get("cubes_cashed", 0)) > 0:
+			st["bin"] = true
+	return bool(st["bin"])
+
+
+static func set_bin_ok(on: bool) -> void:
+	YardBuilds.state()["bin"] = on
+
+
+## Dev: a test that starts past the checklist has the bin the checklist builds.
+static func stage_bin(at: Node) -> void:
+	var camp: Camp = of(at)
+	if camp:
+		camp.build_bin(false)
+	else:
+		set_bin_ok(true)
 
 
 ## Old saves keep what they had: the radio and nursery count as built where the player could
 ## already use them (the radio was always on the bench; a nursery with caretakers in it).
 static func migrate() -> void:
+	bin_ok()
 	var st: Dictionary = YardBuilds.state()
-	# CradleMode grants the working bench before the globe selects its own
-	# landing yard. Earlier visits saved a broken one there even after migration.
+	# A planet world saved before Lumi built his own bench there came with a working one, which
+	# CradleMode recorded before the globe selected its landing yard. That world keeps it.
 	if GameState.flat_world is Dictionary and GameState.current_hub == 0 and Homeward.current_planet() > 0:
 		var kit: Variant = GameState.flat_world.get("camp")
 		if kit is Dictionary and is_same(kit.get("bench"), true):
 			st["bench"] = true
+		elif kit is Dictionary and is_same(kit.get("bench"), false) and not st.has("bench"):
+			st["bench"] = false  # a new world: Lumi's upgrades from earlier planets don't mean a bench stands here
 	if st.has("migrated"):
 		return
 	st["migrated"] = true
@@ -122,6 +160,9 @@ func _setup() -> void:
 		set_bench_ok(false)
 	elif DevHooks.has("camp-fixed"):
 		set_bench_ok(true)
+		set_bin_ok(true)
+	if DevHooks.has("objective"):  # a jump past the checklist: its bin stands
+		set_bin_ok(true)
 	if DevHooks.has("camp-built"):
 		for id: String in DevHooks.get_s("camp-built", "radio+nursery").split("+", false):
 			YardBuilds.mark_built(id)
@@ -149,11 +190,15 @@ func _setup() -> void:
 						Vector3(-0.9 + i * 0.55, 0.08 if i % 2 == 0 else 0.05, 0.75 + (i % 2) * 0.15))
 					broken = BROKEN_DELTA.affine_inverse() * rest
 				_tools.append([n, n.transform, broken])
+	if _bench and bench_missing():
+		var spot: Array = FarYard.SPOTS["bench"]
+		BuildSpot.mark(_bench.get_parent(), "bench", spot[2], func() -> bool: return bench_ok(),
+			func() -> bool: return not repairing, str(spot[3])).transform = _bench_xf
 	_apply_bench(bench_ok(), false)
 	var hub: Hub = world.get("hub") as Hub
 	BuildBudget.busy += 1  # [v5load]
 	await _slice("camp:bench")
-	_apply_builds()  # [camp2] everything but the bench and the bin is a Hub build
+	_apply_builds()  # [camp2] everything but the bench is a build
 	await _slice("camp:builds")
 	var locker := LockerCabinet.new()  # [ui6] the Locker is a yard build: E opens the character builder
 	world.add_child(locker)
@@ -209,7 +254,7 @@ func bench_prompt() -> String:
 	if repairing:
 		return ""
 	if not bench_ok():
-		return tr("E   Fix the workbench")  # [v3clear] verbs first, plain words
+		return tr("E   Build the workbench") if bench_missing() else tr("E   Fix the workbench")  # [v3clear] verbs first, plain words
 	return tr("E   Open the workbench")
 
 
@@ -217,6 +262,7 @@ func repair_bench() -> void:
 	if repairing or bench_ok():
 		return
 	repairing = true
+	var fresh: bool = bench_missing()
 	var patch: Node3D = world.get("patch") as Node3D
 	var p_in: Variant = patch.get("input") if patch else null
 	if p_in is PlayerInput:
@@ -254,13 +300,15 @@ func repair_bench() -> void:
 		repairing = false
 		if p_in is PlayerInput:
 			(p_in as PlayerInput).enabled = true
-		GameState.inc_stat("bench_repaired")
-		EventBus.toast.emit(tr("Workbench fixed! Press %s at it to buy upgrades.") % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph
+		if not fresh:
+			GameState.inc_stat("bench_repaired")
+		EventBus.toast.emit((tr("Workbench built! Press %s at it to buy upgrades.") if fresh else tr("Workbench fixed! Press %s at it to buy upgrades.")) % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph
 
 
-## Instant repair (autoplay, tests).
+## Instant repair, and the trash bin with it (autoplay, tests).
 func repair_now() -> void:
 	set_bench_ok(true)
+	build_bin(false)
 	_apply_bench(true, false)
 
 
@@ -283,16 +331,28 @@ static func tool_path(from: Transform3D, to: Transform3D, over: Vector3, u: floa
 func _apply_bench(ok: bool, animate: bool) -> void:
 	if _bench == null:
 		return
+	if not ok and bench_missing():  # nothing stands there yet, only the marked spot
+		_bench.visible = false
+		_set_solid(_bench, false)
+		return
+	var rises: bool = not _bench.visible
+	if rises:
+		_bench.visible = true
+		_set_solid(_bench, true)
+		if animate:
+			var rise := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			rise.tween_method(func(k: float) -> void: _bench.transform = _bench_xf.scaled_local(Vector3(1, k, 1)), 0.05, 1.0, 0.7)
+			Vfx.burst("dust", _bench.global_position + OrbitUp.up(_bench.global_position) * 0.3, Color(0.7, 0.65, 0.6, 0.6), 1.2)
 	var bxf: Transform3D = _bench_xf if ok else _bench_xf * BROKEN_DELTA
 	if not animate:
 		_bench.transform = bxf
-	else:
+	elif not rises:
 		create_tween().tween_property(_bench, "transform", bxf, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	var i: int = 0
 	for t: Array in _tools:
 		var n: Node3D = t[0]
 		var xf: Transform3D = t[1] if ok else t[2]
-		if not animate:
+		if not animate or rises:
 			n.transform = xf
 		else:
 			var tw := create_tween()
@@ -305,7 +365,7 @@ func _apply_bench(ok: bool, animate: bool) -> void:
 
 
 func _process(delta: float) -> void:
-	if bench_ok() or repairing or _bench == null:
+	if bench_ok() or repairing or _bench == null or not _bench.visible:
 		return
 	# Broken: now and then a short spits sparks from under the top.
 	_spark_t -= delta
@@ -435,7 +495,27 @@ func _register_bin() -> void:
 	var so: Node = world.get("orbit")
 	if so:  # [orbB] the globe: the start site's "bin" anchor (orbD)
 		_bin_anchor.global_position = so.call("yard_point", "bin")
-	ia.register(_bin_anchor, BIN_REACH, bin_prompt, use_bin)
+	ia.register(_bin_anchor, BIN_REACH, bin_prompt, use_bin, func() -> bool: return bin_ok())
+	if depot is Depot:
+		(depot as Depot).set_standing(bin_ok())
+		ia.mark_build(ia.register(depot, Depot.SPOT_REACH, func() -> String: return tr("E   Build the trash bin"),
+			func() -> void: build_bin(), func() -> bool: return not bin_ok()), true)
+
+
+## Builds the trash bin and its scale on their marked spot. Free: it is what earns the first cubes.
+func build_bin(animate: bool = true) -> void:
+	if bin_ok():
+		return
+	set_bin_ok(true)
+	var depot: Depot = world.get("depot") as Depot if world else null
+	if depot:
+		depot.set_standing(true, animate)
+	TrashBin.events.built.emit()
+	var so: SliceOrbit = world.get("orbit") as SliceOrbit if world else null
+	if so and is_instance_valid(so.crews) and so.globe and so.globe.site_manager:  # robots go round the bay's lamp post now
+		so.crews.refresh_site(so.globe.site_manager.prefab(0))
+	if animate:
+		EventBus.toast.emit(tr("Trash bin built. Walk up to it to empty your chest."), "info")
 
 
 func hub_level() -> int:
@@ -490,10 +570,14 @@ func points() -> Array:
 	return out
 
 
-## [camp2] What visibly stands in the yard right now (the bench and the bin always; every
-## other structure only once built). A fresh base lists exactly ["workbench", "trash_bin"].
+## [camp2] What visibly stands in the yard right now (the bench always; every other structure only
+## once built). A fresh base lists exactly ["workbench"].
 func standing() -> Array[String]:
-	var out: Array[String] = ["workbench", "trash_bin"]
+	var out: Array[String] = []
+	if not bench_missing():
+		out.append("workbench")
+	if bin_ok():
+		out.append("trash_bin")
 	var bits: Dictionary = world.get("_ruin_bits")
 	var checks: Dictionary = {"lean-to": bits.get("frame"), "generator": bits.get("generator"), "lamps": bits.get("street_lamp"),
 		"composter": world.get("composter"), "signal_tower": world.get_node_or_null("SignalTower")}

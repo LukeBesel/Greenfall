@@ -56,6 +56,9 @@ var _roof_revision := -1
 class StreetTile:
 	var walls: MeshInstance3D
 	var trim: MeshInstance3D
+	var cap: MeshInstance3D = null  # the damaged roofline
+	var plain: Mesh = null    # Low: the walls alone, and with the damaged roofline in the same mesh
+	var joined: Mesh = null
 	var streets: Dictionary[int, PackedInt32Array] = {}
 	var repairs := 0
 
@@ -197,8 +200,27 @@ func _process(_delta: float) -> void:
 	_roof_revision = cells.survey_revision
 	for tile: StreetTile in _repair_tiles:
 		_repair_streets(tile)
-	for cap: MeshInstance3D in _roof_cells:
-		cap.visible = _show_damage(_roof_cells[cap])
+		_fit_roof(tile)
+
+
+## Low draws a damaged roofline with its walls, as long as they share a material: one draw a tile.
+func _fit_roof(tile: StreetTile) -> void:
+	if tile.cap == null:
+		return
+	var damaged: bool = _show_damage(_roof_cells[tile.cap])
+	var join: bool = damaged and tile.joined != null and tile.repairs == 0 and LowMerge.wanted()
+	tile.cap.visible = damaged and not join
+	if tile.joined:
+		tile.walls.mesh = tile.joined if join else tile.plain
+
+
+func _ready() -> void:
+	Settings.changed.connect(_on_settings)
+
+
+func _on_settings() -> void:
+	for tile: StreetTile in _repair_tiles:
+		_fit_roof(tile)
 
 
 # --- Build ------------------------------------------------------------------------------------
@@ -576,8 +598,18 @@ func _build_tile(tk: Vector2i, blds: Array, cleared: Dictionary) -> void:
 			cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		cap.set_meta("no_collide", true)
 		_roof_cells[cap] = street
-		cap.visible = _show_damage(street)
 		node.add_child(cap)
+		tile.cap = cap
+		if broken_top and LowMerge.wanted():
+			var both := BuildingDetail.Geo.new()
+			both.v = body.v + damage.v
+			both.n = body.n + damage.n
+			both.c = body.c + damage.c
+			both.u = body.u + damage.u
+			both.u2 = body.u2 + damage.u2
+			tile.plain = mi.mesh
+			tile.joined = both.mesh()
+		_fit_roof(tile)
 	node.move_child(sb, -1)  # [v6qa] (the body last, as before)
 
 

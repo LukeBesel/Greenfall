@@ -402,6 +402,7 @@ const TITLE_LINES: int = 2
 
 
 func set_title(t: String) -> void:
+	t = t.replace("Mk ", "Mk\u00a0")  # "Mk V" never breaks over two lines
 	if t != _title.text:
 		_title.text = t
 		_fit_key = ""
@@ -567,7 +568,9 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		# Carry the flight bill through the walk to the rocket. Expanded
 		# Goals still shows the completion bonus.
 		offer = tr("Cost")
-		t[1] = t[1].get_slice("\n", 0) + "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
+		var meanwhile := str(def.get("_meanwhile", ""))
+		t[1] = t[1].get_slice("\n", 0) + ("\n" + Objectives.glyphs(meanwhile) if meanwhile != "" else "") \
+			+ "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
 	elif not big and not brief and pr.is_empty() and job.has("upgrade_cost"):
 		pr = job.upgrade_cost
 		offer = tr("Cost")

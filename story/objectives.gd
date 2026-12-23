@@ -67,6 +67,7 @@ func _ready() -> void:
 	brief_lines = (cfg.get("brief", {}) as Dictionary).get("lines", [])
 	wren_brief = (cfg.get("wren_brief", {}) as Dictionary).get("lines", [])  # [v2guide]
 	step = int(GameState.flags.get("objective_step", 0))
+	_saved_hex = int(GameState.flags.get("outlined_hex", -1))
 	# [onboard2] Four early objectives (bin, Scoop Size, Compartment, Baler) were put in front: a save
 	# from before keeps its place in the chain; a save that never sold a bale starts at them.
 	if not GameState.flags.has("objectives_v2"):
@@ -456,6 +457,14 @@ func _refresh_route() -> void:
 				and HubPlan.listed(hp.planet, hp.site) and not hp.current_step(hp.site).is_empty() \
 				and value_of(chain[step]) < target_of(chain[step]):
 			visit = hp.site
+	elif settled and not back and pending_drive(gi):
+		# [last-tenth] The card named this town as something to do before the drive (FreePlay.meanwhile).
+		var sites := OrbitSites.of(world)
+		var hp := sites.purpose if sites else null
+		if hp and hp.site > 0 and hp.site == FreePlay.next_town(hp.planet) and not hp.current_step(hp.site).is_empty():
+			visit = hp.site
+			if not hp.woke.is_connected(_on_yard_woken):
+				hp.woke.connect(_on_yard_woken)
 	if route != _home_route or visit != _visiting_yard:
 		# The crew can move the next restoration mark while Lumi is
 		# mid-block. Let _pick_hex recheck the existing outline.
@@ -465,6 +474,10 @@ func _refresh_route() -> void:
 		if not same_survey:
 			_set_hex(-1)
 		changed.emit(step)
+
+
+func pending_drive(gi: int) -> bool:
+	return gi >= 0 and str(goals().chain[gi].get("id", "")) == "home_drive_5"
 
 
 ## The local step disappears on payment. Switch the card and beam together
@@ -540,8 +553,7 @@ func _return_flight(gi: int) -> Dictionary:
 
 
 ## A full land survey can still be capped. Follow the order in which the
-## planets open: Rime supplies the chart for Anvil even though the Heat
-## Core raises Verdance's limit before the Cryo Beacon does.
+## planets open: each planet's tool raises Verdance's limit in turn.
 static func _return_trip() -> Dictionary:
 	var trip := StoryArc.verdance_trip()
 	if trip.is_empty():
@@ -807,6 +819,10 @@ func current() -> Dictionary:
 			# The completion bonus belongs to the drive, not the request.
 			if job.has("price") and job.get("cue", "") in ["request", "claim"]:
 				d["desc"] = ""
+	if d["id"] in ["home_drive_5", "home_land_1"] and not d.has("_launch_work"):  # [last-tenth] what to do while the drive waits
+		d["_meanwhile"] = FreePlay.meanwhile(world)
+		if d["_meanwhile"] != "":
+			why = TranslationServer.translate(why) + "\n" + d["_meanwhile"]
 	if why != "":
 		d["desc"] = TranslationServer.translate(why) + ("\n" + str(d["desc"]) if str(d["desc"]) != "" else "")
 	var route := _survey_route.task(d, world)
@@ -1353,7 +1369,8 @@ func value_of(def: Dictionary) -> float:
 			# An early Baler closes the loose bin. Keep the lifetime stats honest.
 			if def.get("id", "") == "dump3" and not Pace.dump_allowed():
 				return target_of(def)
-			var v: Variant = GameState.stats.get(key, 0.0)
+			var here := PlanetSteps.finds_here(key)
+			var v: Variant = here if here >= 0 else GameState.stats.get(key, 0.0)
 			var live := float(v) if (v is float or v is int) else 0.0
 			return _cleanup_progress(def, live) if key == "hexes_cleaned" else live
 		"robot":
@@ -1505,6 +1522,9 @@ func flight_destination(def: Dictionary) -> String:
 	if offers_survey_flight(def):
 		var stop := survey_stop()
 		return HubPlan.hub_name(PlanetSteps.planet(), stop) if stop > 0 else ""
+	if def.has("trail"):
+		var stop := PlanetSteps.trail_site(world, def)
+		return HubPlan.hub_name(PlanetSteps.planet(), stop) if stop >= 0 else ""
 	var sid := str(def.get("id", ""))
 	var repair: bool = sid.begins_with("hub_wake_") and def.get("key") == "hubs_woken"
 	var planet := PlanetSteps.planet()
@@ -1689,6 +1709,9 @@ func _far_card(def: Dictionary, task: Dictionary) -> Dictionary:
 	return def
 
 
+static var _count_tail := RegEx.create_from_string("\\s*[:：]\\s*\\d+ / \\d+$")  # ": 3 / 8" at the end of a line
+
+
 ## [v13goals] Far-bases helper: "Wake base N of 6" said nothing while its hexes were cleaned. On a
 ## wake step, standing at that far base before it is woken: {text, have, need} of the base's current
 ## step (HubPurpose.step_text: "Dig the landmark out. Clean hexes here: 3 / 8", the outpost, the
@@ -1750,6 +1773,14 @@ func _far_step(def: Dictionary) -> Dictionary:
 			if PlanetSteps.guided(hp.planet) and need == 1:
 				repair["offer"] = tr("Repair outpost")
 			return repair
+	if st["do"] == "job":  # the marker goes from spot to spot; a hex in the way is cleared first
+		var spot := hp.job_focus()
+		var in_way := spot.has("hex")
+		var said := _count_tail.sub(str(spot.get("text", txt)), "")  # the bar has the count
+		return {"text": said, "outpost": spot,
+			"have": int(spot["have"] if in_way else st["have"]), "need": int(spot["need"] if in_way else st["need"])}
+	if st["do"] == "build" and st["id"] == FarYard.BIN:  # free: no bill, no saving up
+		return {"text": txt}
 	if st["do"] == "build":
 		var machine := str(st["id"])
 		var build := {"text": txt, "price": FarYard.cost(hp.planet, machine),
@@ -2167,6 +2198,11 @@ func _hex_ok(h: int, lift: int = -1) -> bool:
 ## Moves to the hex Lumi is working on once that one is clearly further along, or when Lumi has
 ## wandered off; otherwise the most-cleared unfinished hex near him.
 var _none_near: bool = false  # [v9c] _pick_hex looked 6 rings out and found no finishable hex
+## Laid blocks within 6 rings that only a stronger Lift can finish, counted while none can be outlined.
+## A walk into Garden Row with Lift level 1 stops at such ground, 200 m short of the pad's light blocks
+## (data/start_area.json station_radius_m): "Clean 1 hex first" stood there with no outline.
+var _heavy_near: int = 0
+const HEAVY_BLOCKS := 12
 
 
 ## When a crew reaches 10% or 13% elsewhere, keep Lumi's unfinished block
@@ -2281,10 +2317,13 @@ func _scale_on_return(at: Vector3, reach: float) -> Dictionary:
 
 
 var _depot_blocked := false
+## The hex outlined when the game was saved: Continue outlines it again, not a neighbour. -1 once used.
+var _saved_hex: int = -1
 
 
 func _pick_hex(check_depot: bool = false) -> int:
 	_depot_blocked = false
+	_heavy_near = 0
 	var f: HexField = world.field
 	var p: Patch = world.patch
 	if f == null or p == null:
@@ -2292,6 +2331,9 @@ func _pick_hex(check_depot: bool = false) -> int:
 	var at: Vector3 = p.global_position
 	var fh: int = p.focus_hex()
 	var h: int = target_hex
+	if h < 0 and _saved_hex >= 0:
+		h = _saved_hex
+		_saved_hex = -1
 	if _hex_ok(h):
 		if fh != h and _hex_ok(fh) and f.removed_fraction(fh) > f.removed_fraction(h) + 0.15:
 			h = fh
@@ -2329,6 +2371,8 @@ func _pick_hex(check_depot: bool = false) -> int:
 						# A block still streaming is not evidence for buying a tool.
 						if check_depot and not _depot_blocked and _hex_ok(hid, Pace.SIZE_LARGE) and not Pace.hex_clearable(f, hid, Pace.SIZE_MEDIUM):
 							_depot_blocked = true
+						if h < 0 and _heavy_near < HEAVY_BLOCKS and _hex_ok(hid, Pace.SIZE_LARGE):
+							_heavy_near += 1
 						continue
 					bd = dd
 					h = hid
@@ -2422,6 +2466,10 @@ func trash_beam() -> Variant:
 	if p == null or f == null:
 		return null
 	var survey := _survey if not _funding else null
+	if _all_heavy():  # loose scrap here is no way on: the town's light blocks are
+		var light := _light_near(f, p.global_position)
+		if light >= 0:
+			return f.hex_center(light)
 	if ((not survey and _yard_cells.is_empty()) or _beam_cell_active(f, target_hex)) and Pace.liftable_near(f, p.global_position, EMPTY_R):
 		_trash_h = -1
 		_trash_t = -100000
@@ -2440,6 +2488,43 @@ func trash_beam() -> Variant:
 		# remaining work without streaming distant pieces just for a beam.
 		_trash_h = _trash_in(f, p.global_position, _yard_cells.keys(), survey, _yard_cells, false)
 	return f.hex_center(_trash_h) if _trash_h >= 0 else null
+
+
+func _all_heavy() -> bool:
+	return target_hex < 0 and _heavy_near >= HEAVY_BLOCKS and not _survey and not _funding
+
+
+## The nearest dirty block that is laid without anything heavy (the start's and every pad's), if it is in
+## the same town. Known from its cell alone, so it can be named before its pieces are there.
+const LIGHT_REACH_M := 500.0
+var _light_h: int = -1
+var _light_t: int = -100000
+
+
+## _light_hex, looked up twice a second: the beam asks every frame.
+func _light_near(f: HexField, at: Vector3) -> int:
+	var now := Time.get_ticks_msec()
+	if now - _light_t >= 500 or (_light_h >= 0 and f.is_clean(_light_h)):
+		_light_t = now
+		_light_h = _light_hex(f, at)
+	return _light_h
+
+
+func _light_hex(f: HexField, at: Vector3) -> int:
+	var best := -1
+	var near := LIGHT_REACH_M
+	for list: String in ["small_only", "lift1_only"]:
+		var cells: Variant = f.get(list)
+		if not cells is Dictionary or (list == "lift1_only" and Pace.lift_class() < Pace.SIZE_MEDIUM):
+			continue
+		for h: int in cells:
+			if f.is_clean(h) or f.hex_hub[h] != 0 or f.is_water(h) or f.locked.has(h) or not _bank_allows(h):
+				continue
+			var d := OrbitUp.ground_dist(at, f.hex_center(h))
+			if d < near:
+				near = d
+				best = h
+	return best
 
 
 ## The nearest dirty land hex within `rings` of `at` that holds a piece Lumi can lift now (-1: none).
@@ -2481,10 +2566,12 @@ static func _trash_in(f: HexField, at: Vector3, candidates: Array, survey: SiteM
 
 func _set_hex(h: int) -> void:
 	target_hex = h
+	GameState.flags["outlined_hex"] = h
 	if not _west_scale.is_empty() and h != _west_scale.hex:
 		_west_scale = {}
 	if h >= 0:
 		_none_near = false
+		_heavy_near = 0
 	if outline:
 		outline.set_hex(-1 if _checklist_active() else h)
 
@@ -2632,6 +2719,8 @@ func step_target(def: Dictionary) -> Dictionary:
 	var p: Patch = world.get("patch") as Patch if world else null
 	var key: String = str(def.get("key", ""))
 	var typ: String = str(def.get("type", "stat"))
+	if def.has("trail"):  # the planet's own node knows where (Ochre's lamp roads)
+		return PlanetSteps.trail_target(world, def)
 	if def.get("_supply_upgrade", false):
 		return _resolve(_earn_first(def, {"to": "bench", "row": ["patch", "rocket_tier"]}))
 	# An optional stop preselects one affordable row. Keep the ground
@@ -2668,22 +2757,22 @@ func step_target(def: Dictionary) -> Dictionary:
 			"power":
 				out["to"] = "depot" if p and not p.carried.is_empty() else "hex"
 			"tower", "tower2":
-				out["row"] = ["build", "signal_tower"] if SignalTower.tier() == 0 else ["patch", "hb_signal_tower"]
+				out["row"] = ["patch", "signal_tower"] if SignalTower.tier() == 0 else ["patch", "hb_signal_tower"]
 				var aff2: bool = GameState.can_afford_all(SignalTower.next_cost())
 				out["to"] = "bench" if aff2 else ("depot" if p and not p.carried.is_empty() else "hex")
 			"glim":  # [v4calm] item 43: the Repair Glim build once it's affordable; else earn
 				var aff3: bool = GameState.can_afford_all(YardBuilds.def("glim").get("cost", {}))
-				out = {"to": "bench" if aff3 else ("depot" if p and not p.carried.is_empty() else "hex"), "row": ["build", "glim"]}
+				out = {"to": "bench" if aff3 else ("depot" if p and not p.carried.is_empty() else "hex"), "row": ["patch", "glim"]}
 			"hex", "hex2", "hex3", "hex10", "hex20":  # [v3clear] hex2, hex10, hex20 [v8bot] no "zone" step
 				out["to"] = "hex"
-			"bench2":  # [v10pace] the Bot Bay is a build of its own (Build tab)
-				out = {"to": "bench" if BenchTiers.block_reason(world) == "" and GameState.can_afford_all(BenchTiers.next_cost()) else "hex", "row": ["build", "bot_bay"]}
+			"bench2":  # [v10pace] the Bot Bay is a build of its own
+				out = {"to": "bench" if BenchTiers.block_reason(world) == "" and GameState.can_afford_all(BenchTiers.next_cost()) else "hex", "row": ["patch", "bot_bay"]}
 			"robot", "robot2":
 				out = {"to": "bench", "row": ["bots", "build_" + str(def._partner) if def.has("_partner") else ""]}
 			"map":  # [v10pace] item 109: a key press, nothing to walk to
 				out["to"] = ""
 			"shuttle":  # [v10pace] to the bench once it can be paid; else earn
-				out = {"to": "bench" if GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})) else "hex", "row": ["build", "shuttle"]}
+				out = {"to": "bench" if GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})) else "hex", "row": ["patch", "shuttle"]}
 				var pad_at: Variant = far_pad_point(def)  # [journey] built on a far base's pad: its marked spot
 				if pad_at is Vector3:
 					out = {"to": "place", "pos": pad_at, "row": []} if GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})) else {"to": "hex", "row": []}
@@ -2715,13 +2804,15 @@ func step_target(def: Dictionary) -> Dictionary:
 	match typ:
 		"upgrade":
 			out = {"to": "bench", "row": ["patch", key]}
+		"tower":  # another planet's own first mast: the workbench, as on Verdance ("bench" with a short purse goes out to earn)
+			out = {"to": "bench", "row": ["patch", "signal_tower" if SignalTower.tier() == 0 else "hb_signal_tower"]}
 		"robot":
 			# The step that asks for the planet's own robot (Tidewell's Dredger, Rime's Frost Plow).
 			var own: String = key if PlanetRobots.planet_of(key) == PlanetSteps.planet() else ""
 			if own != "" and bench_short(def):
 				# A new planet has no tower yet: the Bay's first blocker is bought at the bench too.
 				var no_tower := SignalTower.tier() < 1
-				out = {"to": "bench" if no_tower or BenchTiers.block_reason(world).is_empty() else "hex", "row": ["build", "signal_tower" if no_tower else "bot_bay"]}
+				out = {"to": "bench" if no_tower or BenchTiers.block_reason(world).is_empty() else "hex", "row": ["patch", "signal_tower" if no_tower else "bot_bay"]}
 			else:
 				out = {"to": "bench", "row": ["bots", "build_" + own if own != "" else ""]}
 		"tier":
@@ -2729,6 +2820,10 @@ func step_target(def: Dictionary) -> Dictionary:
 			out = {"to": "hex" if offer.get("saving", false) else "bench", "row": offer.get("row", ["bots", ""])}
 		"research":
 			out = {"to": "bench", "row": ["research", key]}
+		"bench":  # a later planet's own bench tier, and a machine its card names (Rime's telescope)
+			out = {"to": "bench", "row": ["patch", "bench_tier"]}
+		"build":
+			out = {"to": "bench", "row": ["patch", key]}
 		"hub_level", "bases_l5", "frontier_base":
 			out = {"to": "bench", "row": ["patch", "hub_level"]}
 			if str(def.get("hub", "")) == "second":
@@ -2751,6 +2846,8 @@ func step_target(def: Dictionary) -> Dictionary:
 				out = {"to": "place", "pos": (world.first_seed as FirstSeed).greenhouse_point(), "row": []}
 			elif key == "seen_deer":  # [clarity] a deer is met, not walked to
 				out["to"] = ""
+			elif def.get("at", "") == "tower":  # done with E at the home base's signal tower (Tidewell's last step)
+				out = _tower_target()
 			else:
 				out["to"] = "hex"
 		"stat":
@@ -2769,7 +2866,11 @@ func step_target(def: Dictionary) -> Dictionary:
 				if stn and stn.recycler and stn.recycler.is_inside_tree():
 					out = {"to": "place", "pos": stn.recycler.to_global(Recycler.PAD_LOCAL), "row": []}
 				else:
-					out = {"to": "bench", "row": ["build", "recycler"]}
+					out = {"to": "bench", "row": ["patch", "recycler"]}
+			elif key in ["research_done", "contracts_done"] and bench_short(def) and PlanetSteps.planet() != "verdance":  # the desk or the board first
+				out = {"to": "bench", "row": ["patch", "bench_tier"]}
+			elif key == "contracts_done" and PlanetSteps.planet() != "verdance":  # filled by cleaning, claimed on the board
+				out = {"to": "bench" if _request_ready() else "hex", "row": ["contracts", "claim"]}
 			elif key in DEPOT_STATS:
 				out["to"] = "depot" if key != "cubes_cashed" or (p and not p.carried.is_empty()) else "hex"
 			elif key in BENCH_STATS:
@@ -2781,12 +2882,23 @@ func step_target(def: Dictionary) -> Dictionary:
 				var sh: Variant = world.get("shards")
 				var wp: Variant = (sh as ShardSystem).waypoint(p.global_position).get("pos", null) if sh is ShardSystem and p else null
 				out = {"to": "place" if wp is Vector3 else "hex", "pos": wp, "row": []}
+			elif key in ["treasures_found", "cds_found"] and PlanetSteps.finds_here(key) >= 0:  # [tw-finds]
+				var find: Variant = PlanetSteps.find_spot(world, key)
+				if find == null:
+					find = _find_rocket(key)
+				out = {"to": "place", "pos": find, "row": []} if find is Vector3 else {"to": "", "pos": null, "row": []}
 			# [v2guide] #37: no beam on parts (they turn up in the junk)
 			else:
 				out["to"] = "hex"
 		_:
 			out["to"] = "hex"
 	return _resolve(_earn_first(def, out))
+
+
+## A finished request waits on the board.
+static func _request_ready() -> bool:
+	return Contracts.slots().any(func(slot: Variant) -> bool:
+		return slot is Dictionary and str((slot as Dictionary).get("state", "")) == "done")
 
 
 ## [beam] A step paid at the bench (or the Bot Bay) whose price can't be paid yet: the beam goes out
@@ -3028,9 +3140,10 @@ func guide_off() -> bool:
 	var hd: HomewardDirector = HomewardDirector.of(world)
 	if hd and hd.tbc and hd.tbc.is_open:
 		return true
-	for n: Node in world.get_children():
-		if n is CreditsRoll:
-			return true
+	if CreditsRoll.playing > 0:
+		for n: Node in world.get_children():
+			if n is CreditsRoll:
+				return true
 	return false
 
 
@@ -3057,6 +3170,8 @@ func situation_target() -> Array:
 				if scale:
 					return [scale.global_position]
 			var fi: int = fy.site() if fy else -1
+			if fi > 0 and fy.bin_waits(fi):
+				return [fy.spot_point(fi, FarYard.BIN)]
 			if fi > 0 and fy.depot(fi) != null and fy.depot(fi).is_inside_tree():
 				return [fy.depot(fi).bin_world() if situation_to == "bin" else fy.depot(fi).global_position]
 			if away_rocket() is Vector3:
@@ -3100,6 +3215,16 @@ func away_rocket() -> Variant:
 	return os_.rocket_spot.global_position
 
 
+## The home base's signal tower; from another base the rocket, which flies there.
+func _tower_target() -> Dictionary:
+	var at: Variant = away_rocket()
+	var sites := OrbitSites.of(world)
+	if at == null and (sites == null or sites.purpose == null or sites.purpose.site == 0):
+		var tower: Node3D = world.get_node_or_null("SignalTower") as Node3D
+		at = tower.global_position if tower else null
+	return {"to": "place" if at is Vector3 else "", "pos": at, "row": []}
+
+
 ## The recorders are all near the starting yard. Only recommend a hop
 ## when the ship is actually here; Lumi can walk to another site too.
 func _shard_rocket() -> Variant:
@@ -3107,6 +3232,17 @@ func _shard_rocket() -> Variant:
 	if sites and sites.purpose and sites.rocket_site() == sites.purpose.site:
 		return away_rocket()
 	return null
+
+
+## The rocket, for a find the card asks for that lies at another base than this one, else null.
+func _find_rocket(key: String) -> Variant:
+	var sites := OrbitSites.of(world)
+	if sites == null or sites.purpose == null or sites.rocket_spot == null or not sites.rocket_spot.visible:
+		return null
+	var site := PlanetSteps.find_site(key)
+	if site < 0 or site == sites.purpose.site or sites.rocket_site() != sites.purpose.site or OrbitSites.grounded():
+		return null
+	return sites.rocket_spot.global_position
 
 
 func _bench_pos() -> Variant:
@@ -3397,10 +3533,10 @@ var _bale_nag_t: float = 0.0
 ## Until the first bale is pressed: a full chest with the Baler gets the key over Lumi's head.
 func _bale_reminder(delta: float) -> void:
 	_bale_nag_t -= delta
-	if _bale_nag_t > 0.0 or not Pace.baler_unlocked() or int(GameState.stats.get("cubes_made", 0)) > 0:
+	if _bale_nag_t > 0.0 or int(GameState.stats.get("cubes_made", 0)) > 0:
 		return
 	var p: Patch = world.get("patch") as Patch
-	if p == null or p.compartment == null or p.compartment.fill < p.capacity() * 0.95:
+	if p == null or p.compartment == null or p.compartment.fill < p.capacity() * 0.95 or not Pace.baler_unlocked():
 		return
 	_bale_nag_t = 9.0
 	_float_full(p, tr("Your chest is full. Press [%s] to make a bale.") % Settings.bale_prompt())
@@ -3558,7 +3694,7 @@ func _price_for(def: Dictionary) -> Dictionary:
 	if typ == "build" and value_of(def) < 1.0:  # [v10pace] the shuttle's price on the card
 		return (HubBuilds.entry(world, key).get("cost", {}) as Dictionary).duplicate()
 	# [v9a] "Repair Glim" (80 cubes, 10 Parts) is a flag step: it showed no price, no count and no
-	# "Need N more parts" while the player saved up, only "Build tab" and the hex outline.
+	# "Need N more parts" while the player saved up, only where to buy it and the hex outline.
 	if typ == "flag" and key == "glim_repaired" and not GameState.flags.get(key, false):
 		return (YardBuilds.def("glim").get("cost", {}) as Dictionary).duplicate()
 	# [v5play] Base levels and robots cost cubes and parts: say what is still missing for them too
@@ -3575,7 +3711,7 @@ func _price_for(def: Dictionary) -> Dictionary:
 			return {}
 		if os2 and os2.purpose and os2.purpose.site > 0:  # [v10base] its build step: the machine's price
 			var bst: Dictionary = os2.purpose.current_step(os2.purpose.site)
-			if bst.get("do") in ["clean", "outposts"]:  # the repair bill appears as a yard price once the hex is clear
+			if bst.get("do") in ["clean", "outposts", "job"] or bst.get("id") == FarYard.BIN:  # the repair bill appears as a yard price once the hex is clear
 				return {}
 			if bst.get("do") == "wake":
 				return HubPlan.wake_cost(os2.purpose.planet)
@@ -3705,6 +3841,8 @@ func _arc_beam(def: Dictionary, key: String) -> Variant:
 		var st: String = str(os_.purpose.current_step(os_.purpose.site).get("do", "")) if os_.purpose.site > 0 else ""
 		if st == "clean":
 			return "hex"
+		if st == "job":
+			return def.get("_outpost", {}).get("pos", "")
 		if st in ["outposts", "build", "robot"]:
 			if def.has("_yard_price") and not GameState.can_afford_all(def["_yard_price"]):
 				return "hex"
@@ -3885,8 +4023,19 @@ func home_delivery(count: int) -> String:
 	return tr("Carry your bale to the scale by the bin.")
 
 
+## Whether the yard Lumi is at (the home one between bases) still needs its trash bin built.
+func bin_waits() -> bool:
+	var yard: FarYard = FarYard.of(world)
+	if yard and yard.site() > 0:
+		return yard.bin_waits(yard.site())
+	var d: Depot = world.get("depot") as Depot if world else null
+	return d != null and not d.standing
+
+
 func _carry_line(yard: FarYard, far: bool) -> String:
 	situation_to = "depot"
+	if bin_waits():
+		return tr("Build the trash bin first. Its scale buys your bales.")
 	if Outposts.nearer_player_scale(world, yard):
 		return tr("Walk onto the outpost scale to sell.")
 	if yard and yard.site() > 0:
@@ -3914,6 +4063,7 @@ func situation_hint(dt: float = 0.0) -> String:
 	var full: bool = p.compartment.fill >= cap * 0.98 and cap > 0.0
 	var press: bool = Pace.baler_unlocked() and not Pace.dump_allowed()
 	var full_line: String = (tr("Your chest is full. Press [%s] to make a bale.") % Settings.bale_prompt()) if press \
+		else tr("Your chest is full. Build the trash bin to empty it.") if bin_waits() \
 		else tr("Your chest is full. Bring it to the bin.")
 	if full and not _was_full:  # the moment it fills: say it over Lumi too, with a sound
 		_bale_nag_t = maxf(_bale_nag_t, 9.0)
@@ -3949,6 +4099,8 @@ func situation_hint(dt: float = 0.0) -> String:
 		# on a ready trip, including the walk and the funded launch pad.
 		elif not keep_job and not (trip and step_target(active).get("to") == "place"):
 			situation_to = "bench"
+			if Camp.bench_missing() and not field_bench() is Vector3:
+				return tr("Build the workbench on its marked spot first.")
 			return Pace.heavy_line() if Pace.heavy_need > 0 else tr("Too heavy. Buy Lift Strength at the workbench.")
 	var price: Dictionary = _step_price()
 	var short: bool = not price.is_empty() and not GameState.can_afford_all(price)
@@ -3967,7 +4119,7 @@ func situation_hint(dt: float = 0.0) -> String:
 		return tr("Carry your bale on to %s. It has a scale.") % walk_to
 	if full:
 		situation_to = "" if press else "bin"  # pressing a bale is done where Lumi stands: the step's target holds
-		if far and not press:
+		if far and not press and not bin_waits():
 			return tr("Chest full. Follow the amber marker to this base's bin.") if far_base else tr("Your chest is full. Head home: the bin is under the tall smoke.")
 		return full_line
 	situation_kind = "bale"
@@ -3978,12 +4130,19 @@ func situation_hint(dt: float = 0.0) -> String:
 		if far_base or far or float(GameState.stats.get("cubes_cashed", 0.0)) < BALE_LINE_SALES:
 			return _carry_line(fy, far)
 		situation_kind = ""
+	# A later planet's workbench is not built yet: the step that needs it says so first.
+	if not far and Camp.bench_missing() and str(step_target(current()).get("to", "")) == "bench":
+		situation_kind = "house"
+		situation_to = "bench"
+		return tr("Build the workbench on its marked spot first.")
 	# [v9c] At a far station with no hex the card can outline (none finishable with this Lift): say so.
 	# [o145] _none_near only means no finishable hex within 6 rings. Dirty ground further out (the
 	# last block of a far base the crew nearly cleaned, often not laid yet) is a walk, not a Lift
 	# problem: while trash_beam() still has a place with trash, keep that beam and say nothing.
-	if target_hex < 0 and _none_near and str(step_target(current()).get("to", "")) == "hex" and Pace.lift_class() < Pace.SIZE_LARGE \
-			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0 and trash_beam() == null:
+	# Unless a whole neighbourhood is laid and none of it can be finished, nor any light block of this town.
+	var all_heavy: bool = _all_heavy() and _light_near(f, p.global_position) < 0
+	if target_hex < 0 and (_none_near or all_heavy) and str(step_target(current()).get("to", "")) == "hex" and Pace.lift_class() < Pace.SIZE_LARGE \
+			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0 and (all_heavy or trash_beam() == null):
 		situation_kind = "lock"
 		situation_to = "bench"
 		return tr("Too heavy. Buy Lift Strength at the workbench.")

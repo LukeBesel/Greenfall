@@ -220,11 +220,11 @@ func test_dredger_job_opens_the_bay_purchase_first_then_the_real_robot_without_a
 	GameState.currencies.parts = BigNum.from_float(34)
 	assert_eq(obj.step_target(obj.current()).to, "hex", "the workshop still needs one Part")
 	GameState.currencies.parts = funds
-	assert_eq(obj.bench_row(), ["build", "bot_bay"])
+	assert_eq(obj.bench_row(), ["patch", "bot_bay"])
 	assert_eq(obj.step_target(obj.current()).pos, yard.bench_pos())
 	assert_eq(obj.step_price(), BenchTiers.next_cost())
 	var juno := preload("res://systems/glim/glim_guide.gd").new()
-	assert_eq(juno.task_cue(obj.current(), obj.step_target(obj.current()), obj).text, tr("At the workbench, choose Bot Bay in the Build tab."))
+	assert_eq(juno.task_cue(obj.current(), obj.step_target(obj.current()), obj).text, tr("At the workbench, choose Bot Bay under Base."))
 	assert_true(BenchTiers.buy(yard))
 	obj._catch_up()
 	assert_eq(obj.step, saved_step, "a Bay is not a Dredger")
@@ -234,7 +234,7 @@ func test_dredger_job_opens_the_bay_purchase_first_then_the_real_robot_without_a
 	assert_eq(obj.step_price(), {"cubes": 1100.0, "parts": 80.0})
 	yard.fleet.crew.units.append({"type": "dredger", "role": "skim", "hub": 0})
 	obj._catch_up()
-	assert_eq(obj.current().id, "hub_fly_2")
+	assert_eq(obj.current().id, "tw_keepsake")
 
 
 func test_away_clears_do_not_skip_the_first_local_bay_requirement_or_hide_a_far_bay() -> void:

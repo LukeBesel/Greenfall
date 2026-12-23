@@ -105,6 +105,9 @@ func _reloaded(ob: Objectives) -> void:
 	_check(m != null and Museum.built(), "after a restart the hall stands")
 	if m != null:
 		_check(await _until(func() -> bool: return m._jobs.is_empty(), 90.0), "its finds are set out again")
+		await _wait(2.0)
+		var there: String = _intruders(m)
+		_check(there == "", "the hall is still clear %s" % there)
 		_check((m.plinths[_late()].get_node("Top") as Node).get_child_count() == 1, "the late find too")
 	_check(not HubBuilds.listed(_w, "museum"), "it is not for sale again")
 	_check(str(ob.current().get("id", "")) != "museum" and not MuseumGuide.offer, "and the card does not ask for it again")
@@ -123,6 +126,7 @@ func _stage(ob: Objectives) -> void:
 			CradleMode.worlds().append({"index": CradleMode.worlds().size(), "planet": str(Homeward.planet_def(k)["id"])})
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(_w)
 	var tut: Tutorial = _w.get("tutorial") as Tutorial
 	if tut:
 		tut.step = Tutorial.STEPS.size()
@@ -142,6 +146,9 @@ func _stage(ob: Objectives) -> void:
 	EventBus.currency_changed.emit("cubes", GameState.currencies["cubes"])
 	Museum.dev_sample()
 	ob.changed.emit(ob.step)
+
+
+const MOST_BEFORE_DOOR: int = 30  # loose pieces on the 8 x 6 m before the door: untouched ground has about 1 per m2, and half of this is kept clear
 
 
 ## The first piece of the yard or heap of junk standing between the hall's walls, "" for none.
@@ -175,6 +182,42 @@ func _intruders(m: Museum) -> String:
 		var h: float = f.ground_height(f.grid.cell_at(at.normalized()), at)
 		if h > 0.1:
 			return "a heap %.1f m high at %s" % [h, m.to_local(at)]
+	# Scenery drawn in batches: only a run with graphics can read where its pieces stand.
+	if DisplayServer.get_name() != "headless":
+		for n: Node in _w.get_node("Globe/Sites/StartSite").find_children("*", "MultiMeshInstance3D", true, false):
+			var mmi := n as MultiMeshInstance3D
+			if mmi.multimesh == null or mmi.multimesh.mesh == null or not mmi.is_visible_in_tree():
+				continue
+			for i: int in mmi.multimesh.instance_count:
+				var xf: Transform3D = to_hall * mmi.global_transform * mmi.multimesh.get_instance_transform(i)
+				var at: Vector3 = xf.origin
+				var top: float = (xf * mmi.multimesh.mesh.get_aabb()).end.y  # what stays under the terrace is not seen
+				if absf(at.x) < m._w * 0.5 and at.z > -m._depth and at.z < 2.0 and top > MuseumHall.FLOOR + 0.05 and at.y < 3.0:
+					return "a scattered piece of %s at %s" % [_w.get_path_to(mmi), at]
+	# Loose pieces are drawn in batches without a collider: ask the field where each one lies.
+	var loose: int = 0
+	var first: String = ""
+	for c: int in f.grid.cells_within(m.global_position.normalized(), m._depth + m._w):
+		if f.materialized[c] == 0:
+			continue
+		for pid: int in f.pieces_in(c):
+			var at: Vector3 = m.to_local(f.piece_pos[pid])
+			if f.piece_alive[pid] == 1 and absf(at.x) < m._w * 0.5 and at.z > -m._depth and at.z < 2.0:
+				loose += 1
+				first = str(at)
+		if f.pieces_in(c).is_empty() and not f.is_clean(c) and f.hex_water[c] == 0 and f.hex_hub[c] == 0:
+			return "hex %d has nothing left to pick up and is not clean" % c
+	var crowd: int = 0  # nor heaped up before the door
+	for c: int in f.grid.cells_within(m.to_global(Vector3(0, 0, 5.0)).normalized(), 8.0):
+		for pid: int in f.pieces_in(c) if f.materialized[c] == 1 else PackedInt32Array():
+			var at: Vector3 = m.to_local(f.piece_pos[pid])
+			if f.piece_alive[pid] == 1 and absf(at.x) < 4.0 and at.z >= 2.0 and at.z < 8.0:
+				crowd += 1
+	print("[walk-museum] %d loose pieces in the 8 x 6 m before the door" % crowd)
+	if crowd > MOST_BEFORE_DOOR:
+		return "%d loose pieces heaped up before the door" % crowd
+	if loose > 0:
+		return "%d loose pieces of trash, one at %s" % [loose, first]
 	return ""
 
 

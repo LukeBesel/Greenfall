@@ -9,6 +9,8 @@ extends Node
 var globe: OrbitPlanet
 var bots: Array[SphereBot] = []
 var crews: Array[Dictionary] = []
+## How often on_view() ran: headless has no mouse mode, so the tests count the calls instead.
+var view_syncs: int = 0
 var _claimed: Dictionary = {}
 signal cell_worked(cell: int, left: float)
 
@@ -134,6 +136,28 @@ func _process(delta: float) -> void:
 	if _away_t >= 1.0:  # [v6crew]
 		_away_tick(_away_t)
 		_away_t = 0.0
+	_move_t += delta
+	if _move_t >= float(Economy.robot_cfg.get("move_on", {}).get("every_s", 3.0)):  # [last-tenth]
+		_move_t = 0.0
+		_move_on()
+
+
+## [last-tenth] Finished crews go where trash is left (CrewRide.move_on). Said once per planet: near
+## the end several bases are clean at the same time, and one line explains them all.
+func _move_on() -> void:
+	if crew == null or _sm == null or crew.focus == null or not is_instance_valid(crew.focus):
+		return
+	var sites := OrbitSites.of(crew.world) if crew.world else null
+	if sites == null or sites.sm != _sm or (is_instance_valid(local_hop) and local_hop.flying):
+		return
+	var moved := OrbitSites.CrewRide.move_on(sites)
+	var said: Dictionary = GameState.flags.get("crews_move_on", {})
+	if moved.is_empty() or said.has(_sm.planet_id):
+		return
+	said[_sm.planet_id] = true
+	GameState.flags["crews_move_on"] = said
+	EventBus.toast.emit(tr("%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.")
+		% [sites.site_name(int(moved[0].from)), sites.site_name(int(moved[0].to))], "crew_clean")
 
 
 func cleaned_by_bots() -> int:
@@ -163,6 +187,7 @@ const HERE_M: float = 150.0
 const GONE_M: float = 330.0
 const AWAY_S: float = 180.0
 var _away_t: float = 0.0
+var _move_t: float = 0.0
 var _away_quiet: float = 0.0
 
 
@@ -509,7 +534,7 @@ func catch_up(play_s: float, pace: float = 1.0) -> Dictionary:
 		var h: int = int(u["hub"])
 		if not by_hub.has(h):
 			by_hub[h] = []
-		(by_hub[h] as Array).append(CrewRate.away_robot(u["type"], u["tier"], u["role"]))
+		(by_hub[h] as Array).append(crew.away_robot(u))
 	var hubs: Array = []
 	for h: int in by_hub:
 		hubs.append({"cell": h, "robots": by_hub[h], "rings": crew.rings, "land_cells": _region_lists(h)[0]})
@@ -536,6 +561,7 @@ func catch_up(play_s: float, pace: float = 1.0) -> Dictionary:
 
 ## Command view on: free the mouse to paint zones and pick hexes; off: capture it again.
 func on_view(so: Node) -> void:
+	view_syncs += 1
 	var cam: SphereCam = so.get("cam")
 	var w: Node = so.get("w")
 	if cam == null or w.get("bot") or DisplayServer.get_name() == "headless":

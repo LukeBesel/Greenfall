@@ -102,6 +102,37 @@ func test_keep_out_version_bumps() -> void:
 	assert_gt(_ko.version, v, "callers can tell footprints were added")
 
 
+
+## A solid block of the planet's site, its foot at the ground at (x, z).
+func _block(host: Node3D, x: float, z: float, size: Vector3) -> void:
+	var b := StaticBody3D.new()
+	b.collision_layer = PhysLayers.SOLID
+	var cs := CollisionShape3D.new()
+	cs.shape = BoxShape3D.new()
+	(cs.shape as BoxShape3D).size = size
+	b.add_child(cs)
+	host.add_child(b)
+	b.global_transform = Transform3D(_fr.basis, _terrain.ground(_at(x, z).normalized())).translated_local(Vector3(0, size.y * 0.5 - 0.3, 0))
+
+
+## [planet-shared] Anvil: the rescue moved Lumi off raised slabs he could simply step down from.
+func test_a_slab_is_no_pocket_and_a_walled_pit_is_one() -> void:
+	var was: String = PlanetCfg.current
+	PlanetCfg.current = "anvil"
+	var host := Node3D.new()
+	add_child_autofree(host)
+	_block(host, 0.0, 22.0, Vector3(6, 1.1, 6))  # 0.8 m up
+	for w: Array in [[-25.0, 2.5, 6.0, 1.0], [-25.0, -2.5, 6.0, 1.0], [-22.5, 0.0, 1.0, 6.0], [-27.5, 0.0, 1.0, 6.0]]:
+		_block(host, w[0], w[1], Vector3(w[2], 2.6, w[3]))
+	for i: int in 3:
+		await get_tree().physics_frame
+	var t: TargetReach = TargetReach.for_field(_field, host.get_world_3d().direct_space_state)
+	assert_false(t.shut_in(_at(0.0, 22.0).normalized()), "he steps down off the slab")
+	assert_false(t.shut_in(_at(0.0, 27.0).normalized()), "beside it he walks away")
+	assert_true(t.shut_in(_at(-25.0, 0.0).normalized()), "four walls hold him")
+	PlanetCfg.current = was
+
+
 ## [walkfreeze] The walk out looks at ground later and remembers its answers. This is the plain walk
 ## it replaced: every answer, and so every beacon, must be the same.
 func _plain_escapes(d: Vector3) -> bool:
@@ -152,31 +183,32 @@ func test_a_new_building_is_noticed() -> void:
 	assert_false(_t.escapes(c.normalized()), "walled in now, whatever was remembered")
 
 
-## A solid block of the planet's site, its foot at the ground at (x, z).
-func _block(host: Node3D, x: float, z: float, size: Vector3) -> void:
-	var b := StaticBody3D.new()
-	b.collision_layer = PhysLayers.SOLID
+## A base on stilts (Tidewell): its deck is ground to stand on. The guide beam for the Workbench stood
+## 6 m beside its marked spot, because the probe at the globe's ground was inside the deck.
+func test_a_deck_is_ground_and_a_bench_on_it_is_not() -> void:
+	var fr := Transform3D(SphereGrid.frame(_dir), _terrain.ground(_dir)) * Transform3D(Basis.IDENTITY, Vector3(0, 0, 25))
+	var d: Vector3 = fr.origin.normalized()
+	fr = Transform3D(SphereGrid.frame(d), _terrain.ground(d))
+	_body(fr * Vector3(0, 0.4, 0), fr.basis, Vector3(12, 0.8, 12))
+	_body(fr * Vector3(3.5, 1.3, 0), fr.basis, Vector3(2.2, 1.0, 0.8))
+	await wait_physics_frames(2)
+	var t := TargetReach.for_field(_field, get_viewport().world_3d.direct_space_state)
+	assert_eq(t.why(d), "", "the deck's middle is free ground")
+	assert_eq(t.why(fr * Vector3(0, 0, 5.2)), "", "so is a spot by its edge")
+	assert_eq(t.why(fr * Vector3(3.5, 0, 0)), "solid", "a bench on the deck is not")
+	var alone := fr * Vector3(0, 0, -14)
+	_body(alone + d * 0.5, fr.basis, Vector3(2.2, 1.0, 0.8))
+	await wait_physics_frames(2)
+	assert_eq(t.why(alone), "solid", "nor is a bench on the ground")
+
+
+func _body(at: Vector3, b: Basis, size: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.collision_layer = PhysLayers.WORLD
 	var cs := CollisionShape3D.new()
-	cs.shape = BoxShape3D.new()
-	(cs.shape as BoxShape3D).size = size
-	b.add_child(cs)
-	host.add_child(b)
-	b.global_transform = Transform3D(_fr.basis, _terrain.ground(_at(x, z).normalized())).translated_local(Vector3(0, size.y * 0.5 - 0.3, 0))
-
-
-## [planet-shared] Anvil: the rescue moved Lumi off raised slabs he could simply step down from.
-func test_a_slab_is_no_pocket_and_a_walled_pit_is_one() -> void:
-	var was: String = PlanetCfg.current
-	PlanetCfg.current = "anvil"
-	var host := Node3D.new()
-	add_child_autofree(host)
-	_block(host, 0.0, 22.0, Vector3(6, 1.1, 6))  # 0.8 m up
-	for w: Array in [[-25.0, 2.5, 6.0, 1.0], [-25.0, -2.5, 6.0, 1.0], [-22.5, 0.0, 1.0, 6.0], [-27.5, 0.0, 1.0, 6.0]]:
-		_block(host, w[0], w[1], Vector3(w[2], 2.6, w[3]))
-	for i: int in 3:
-		await get_tree().physics_frame
-	var t: TargetReach = TargetReach.for_field(_field, host.get_world_3d().direct_space_state)
-	assert_false(t.shut_in(_at(0.0, 22.0).normalized()), "he steps down off the slab")
-	assert_false(t.shut_in(_at(0.0, 27.0).normalized()), "beside it he walks away")
-	assert_true(t.shut_in(_at(-25.0, 0.0).normalized()), "four walls hold him")
-	PlanetCfg.current = was
+	var box := BoxShape3D.new()
+	box.size = size
+	cs.shape = box
+	body.add_child(cs)
+	add_child_autofree(body)
+	body.global_transform = Transform3D(b, at)
