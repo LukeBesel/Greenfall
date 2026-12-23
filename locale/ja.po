@@ -420,23 +420,23 @@ msgstr "ベール +%d%%"
 msgid "E   Upgrade outpost: %s · %s%s"
 msgstr "E   前哨基地をアップグレード：%s · %s%s"
 
-#: automation/outposts.gd:503
+#: automation/outposts.gd:521
 msgid "Outpost %d: %s"
 msgstr "前哨基地 %d：%s"
 
-#: automation/outposts.gd:510
+#: automation/outposts.gd:528
 msgid "Outpost %d upgrade: %s"
 msgstr "前哨基地 %d のアップグレード：%s"
 
-#: automation/outposts.gd:513
+#: automation/outposts.gd:531
 msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 msgstr "前哨基地 %d：%s。ここではベールが +%d%% で売れる。パッドを通るロボットはスピードがチャージされる。"
 
-#: automation/outposts.gd:649
+#: automation/outposts.gd:667
 msgid "OUTPOST %d  RUINED · repair at %d%% clear"
 msgstr "前哨基地 %d  廃墟 · きれいさ %d%% で修理可能"
 
-#: automation/outposts.gd:650
+#: automation/outposts.gd:668
 msgid "OUTPOST %d  %s"
 msgstr "前哨基地 %d  %s"
 
@@ -540,7 +540,7 @@ msgstr "天文台"
 msgid "E   Telescope: look across the system"
 msgstr "E   望遠鏡：星系を見わたす"
 
-#: core/currencies.gd:314 robots/fabricator/bot_fabricator.gd:1106
+#: core/currencies.gd:336 robots/fabricator/bot_fabricator.gd:1106
 msgid "You still need %s."
 msgstr "あと%sが必要だよ。"
 
@@ -738,6 +738,18 @@ msgstr "基地 %d"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "{open_globe}  を押すと、星がどれだけきれいか見られるよ"
 
+#: planet/planet_data.gd:16
+msgid "Sprawl"
+msgstr "郊外"
+
+#: planet/planet_data.gd:16
+msgid "Old Capital"
+msgstr "旧首都"
+
+#: planet/planet_data.gd:16
+msgid "Lake"
+msgstr "湖"
+
 #: planet/bellford/bellford.gd:167
 msgid "West Bank"
 msgstr "西岸"
@@ -841,7 +853,7 @@ msgstr "E   ここでロケットを作る（%s）"
 msgid "The rocket needs %s."
 msgstr "ロケットには %s が必要です。"
 
-#: planet/sites/far_yard.gd:674 systems/camp/locker_cabinet.gd:52 tools/ui_audit_run.gd:240
+#: planet/sites/far_yard.gd:674 systems/camp/locker_cabinet.gd:52 tools/ui_audit_run.gd:241
 msgid "E   open locker"
 msgstr "E   ロッカーを開く"
 
@@ -857,11 +869,11 @@ msgstr "建てるには %s が必要です。"
 msgid "Built: %s. It belongs to this base."
 msgstr "完成：%s。この基地のものです。"
 
-#: planet/sites/hub_hop.gd:119
+#: planet/sites/hub_hop.gd:127
 msgid "{interact}  skip"
 msgstr "{interact}  スキップ"
 
-#: planet/sites/hub_hop.gd:938
+#: planet/sites/hub_hop.gd:1009
 msgid "Losing height. Set down at Gantry Works."
 msgstr "高度が落ちてる。ガントリー工場に降りて。"
 
@@ -951,7 +963,7 @@ msgstr "ロケットを強化してから%sを起こそう"
 msgid "Wake the %s (%s)"
 msgstr "%sを起こそう（%s）"
 
-#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:730
+#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:749
 msgid "E   Wake the %s  (%s)"
 msgstr "E   %sを起こす  （%s）"
 
@@ -1065,7 +1077,7 @@ msgstr "次の目的地"
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:450
+#: planet/sites/orbit_sites.gd:450 ui/globe_view.gd:530 ui/rockets_panel.gd:85
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -1227,7 +1239,7 @@ msgstr "コンボ"
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1603 player/patch.gd:1624
+#: player/patch.gd:1608 player/patch.gd:1629
 msgid "Found: %s"
 msgstr "見つけた：%s"
 
@@ -1555,7 +1567,7 @@ msgid "Crew shuttle"
 msgstr "シャトル"
 
 #: robots/fabricator/bot_fabricator.gd:546 robots/sphere/crew_talk.gd:123 robots/sphere/sphere_command.gd:797
-#: tools/ui_audit_run.gd:514
+#: tools/ui_audit_run.gd:517
 msgid "On my way to work."
 msgstr "仕事に向かっている。"
 
@@ -1596,7 +1608,6 @@ msgstr "一時停止中"
 #: robots/fabricator/bot_fabricator.gd:1068 robots/fabricator/bot_fabricator.gd:1079 robots/sphere/crew_talk.gd:73
 #: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:317
 #: ui/bench_bots.gd:422 ui/bench_bots.gd:716 ui/bench_bots.gd:750
-#: ui/settings_panel.gd:726
 msgid "Full"
 msgstr "いっぱい"
 
@@ -1807,9 +1818,8 @@ msgstr "基地周辺"
 msgid "Dirty"
 msgstr "汚れあり"
 
-#: robots/sphere/command_overlay.gd:632 ui/builder_panel.gd:21 ui/globe_view.gd:246
-#: ui/hud.gd:650 ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name
-#: data/hex_levels.json:levels[1].name
+#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:246 ui/hud.gd:650
+#: ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "きれい"
 
@@ -2424,6 +2434,10 @@ msgstr ""
 "5分で\n"
 "戻ります"
 
+#: story/egg_props_late.gd:222
+msgid "CROSSWORD"
+msgstr "クロスワード"
+
 #: story/eggs.gd:546
 msgid "Something metal lay under the trash."
 msgstr "ゴミの下に、何か金属のものがあった。"
@@ -2487,6 +2501,10 @@ msgstr "晴れ（屋内）"
 #: story/eggs.gd:1011
 msgid "FOG OF NOODLES"
 msgstr "ヌードルの霧"
+
+#: story/eggs.gd:1012
+msgid "FORECAST: %s"
+msgstr "予報：%s"
 
 #: story/eggs.gd:1016
 msgid "1ST PLACE"
@@ -2720,7 +2738,7 @@ msgstr "%sへ飛ぶ"
 
 #: story/objectives.gd:387 story/objectives.gd:675 story/objectives.gd:1527
 #: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:318
-#: ui/locker_panel.gd:254 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
+#: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "ロケット"
 
@@ -3529,7 +3547,7 @@ msgid "Unlocks after %d requests"
 msgstr "依頼 %d 件で解放"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:437 ui/glim_panel.gd:734
-#: ui/globe_view.gd:911 ui/holo_frame.gd:132 ui/locker_panel.gd:268
+#: ui/globe_view.gd:911 ui/holo_frame.gd:132 ui/locker_panel.gd:288
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:848
 msgid "Locked"
 msgstr "ロック中"
@@ -3591,7 +3609,7 @@ msgstr "デフォルト"
 msgid "Best robot tier %s"
 msgstr "ロボットの最高ランク %s"
 
-#: systems/designs.gd:233 ui/lumi_builder.gd:436
+#: systems/designs.gd:233 ui/lumi_builder.gd:439
 msgid "Looks only"
 msgstr "見た目のみ"
 
@@ -4009,39 +4027,39 @@ msgstr "%sで購入"
 msgid "Wake all six bases and reach Verdance's departure goal."
 msgstr "6つの基地すべてを目覚めさせ、Verdanceの出発条件を満たそう。"
 
-#: systems/museum.gd:301
+#: systems/museum.gd:310
 msgid "The Museum is built. Everything Lumi found has a place now, for whoever comes next."
 msgstr "博物館が完成した。Lumiが見つけたものすべてに、あとから来る誰かのための居場所ができた。"
 
-#: systems/museum.gd:323
+#: systems/museum.gd:332
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "帰還の博物館"
 
-#: systems/museum.gd:324
+#: systems/museum.gd:333
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "Lumiが見つけたすべてを、あとから来る誰かのために"
 
-#: systems/museum.gd:374 ui/codex_screen.gd:282 ui/codex_screen.gd:725
+#: systems/museum.gd:383 ui/codex_screen.gd:282 ui/codex_screen.gd:725
 msgid "%d / %d complete"
 msgstr "%d / %d 完成"
 
-#: systems/museum.gd:385 ui/codex_screen.gd:889
+#: systems/museum.gd:394 ui/codex_screen.gd:889
 msgid "EVERY PLANET"
 msgstr "すべての惑星"
 
-#: systems/museum.gd:442
+#: systems/museum.gd:456
 msgid "E   salute the Gnome Patrol"
 msgstr "E   ノーム・パトロールに敬礼"
 
-#: systems/museum.gd:442 tools/walk_museum.gd:65
+#: systems/museum.gd:456 tools/walk_museum.gd:73
 msgid "E   read the plaque"
 msgstr "E   銘板を読む"
 
-#: systems/museum.gd:551
+#: systems/museum.gd:565
 msgid "Everything Lumi found on Verdance has its place in the Museum."
 msgstr "LumiがVerdanceで見つけたものすべてが、博物館に収まった。"
 
-#: systems/museum.gd:801
+#: systems/museum.gd:815
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "すべての台座が埋まった。博物館は完成：Lumiが見つけたすべてを、あとから来る誰かのために。"
 
@@ -4073,20 +4091,20 @@ msgstr "プロフィール %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d 時間"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "低"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 #: ui/settings_panel.gd:752
 msgid "Medium"
 msgstr "中"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "高"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "最高"
 
@@ -4098,27 +4116,27 @@ msgstr "フレームレート確認の結果、下げました"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "なめらかに動くようグラフィックを%sに設定しました。設定で変更できます。"
 
-#: systems/remote_progress.gd:619
+#: systems/remote_progress.gd:632
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "わたしたちが留守の間も、ロボットたちは%sで働き続けていたよ。%s。"
 
-#: systems/remote_progress.gd:621
+#: systems/remote_progress.gd:634
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "わたしたちの留守に、ロボットたちが%s%%ぶん、%sをきれいにしたよ。%s。"
 
-#: systems/remote_progress.gd:644 systems/remote_progress.gd:650
+#: systems/remote_progress.gd:657 systems/remote_progress.gd:663
 msgid "No world in view."
 msgstr "視界に世界がない。"
 
-#: systems/remote_progress.gd:646
+#: systems/remote_progress.gd:659
 msgid "A care package is already on its way."
 msgstr "支援物資はもう向かっている。"
 
-#: systems/remote_progress.gd:652
+#: systems/remote_progress.gd:665
 msgid "A care package won’t help this crew clean any faster."
 msgstr "このクルーに支援物資を送っても、清掃はこれ以上速くならない。"
 
-#: systems/remote_progress.gd:654
+#: systems/remote_progress.gd:667
 msgid "Needs %s."
 msgstr "%s が必要。"
 
@@ -4450,7 +4468,7 @@ msgstr "%s（%s出身）"
 
 #: systems/tunes.gd:749 systems/glim/glim.gd:23 ui/bench_lists.gd:15
 #: ui/glim_bench.gd:13 ui/key_hints.gd:23 ui/key_hints.gd:31
-#: ui/locker_panel.gd:248 ui/pause_menu.gd:286 ui/tunes_picker.gd:326
+#: ui/locker_panel.gd:268 ui/pause_menu.gd:286 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr "Juno"
 
@@ -4519,7 +4537,7 @@ msgid "Trash bin, level %d of %d"
 msgstr "ゴミ箱 レベル%d / %d"
 
 #: systems/camp/hub_builds.gd:150
-msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+msgid "WREN reaches you through the signal tower. Each level makes him clearer."
 msgstr "WRENの声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。"
 
 #: systems/camp/hub_builds.gd:154
@@ -4938,7 +4956,7 @@ msgstr "予約する"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
 #: tools/title_walk.gd:234 tools/walk_opening_drive.gd:1108 tools/walk_pad_title.gd:115
-#: ui/bench_lists.gd:480 ui/fabricator_panel.gd:456 ui/lumi_builder.gd:202
+#: ui/bench_lists.gd:480 ui/fabricator_panel.gd:456 ui/lumi_builder.gd:206
 #: ui/profile_picker.gd:299 ui/profile_picker.gd:363 ui/profile_picker.gd:389
 #: ui/profile_picker.gd:406 ui/settings_panel.gd:248
 msgid "Cancel"
@@ -5051,7 +5069,7 @@ msgstr "設定"
 msgid "Back"
 msgstr "戻る"
 
-#: tools/ui_audit_run.gd:365 ui/locker_panel.gd:81 ui/profile_picker.gd:363
+#: tools/ui_audit_run.gd:368 ui/locker_panel.gd:81 ui/profile_picker.gd:363
 #: ui/telescope_view.gd:387 ui/tunes_picker.gd:328
 msgid "Close"
 msgstr "閉じる"
@@ -5064,7 +5082,7 @@ msgstr "ドライブを建造"
 msgid "%s  BASE"
 msgstr "%s  基地"
 
-#: tools/walk_museum.gd:69 data/eggs.json:eggs[duck].name data/museum.json:exhibits[duck].name
+#: tools/walk_museum.gd:77 data/eggs.json:eggs[duck].name data/museum.json:exhibits[duck].name
 msgid "Duck on Duty"
 msgstr "勤務中のアヒル"
 
@@ -5222,8 +5240,7 @@ msgstr "受け取る  （あと%d回）"
 msgid "Milestone"
 msgstr "マイルストーン"
 
-#: ui/bench_amount.gd:36 ui/robot_card.gd:193 ui/upgrade_card.gd:92
-#: ui/upgrade_card.gd:247
+#: ui/bench_amount.gd:36 ui/upgrade_card.gd:92 ui/upgrade_card.gd:247
 msgid "Max"
 msgstr "最大"
 
@@ -5262,7 +5279,7 @@ msgid "Models"
 msgstr "モデル"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:441 ui/bench_bots.gd:715
-#: ui/codex_screen.gd:1077 ui/locker_panel.gd:253 ui/upgrades_screen.gd:15
+#: ui/codex_screen.gd:1077 ui/locker_panel.gd:273 ui/upgrades_screen.gd:15
 #: data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "ロボット"
@@ -5556,9 +5573,9 @@ msgstr "建造済み  %d"
 msgid "Effect"
 msgstr "効果"
 
-#: ui/bench_lists.gd:453 ui/photo_mode.gd:384
+#: ui/bench_lists.gd:453
 msgid "Time"
-msgstr "時刻"
+msgstr "時間"
 
 #: ui/bench_lists.gd:467
 msgid "Left"
@@ -5616,9 +5633,8 @@ msgstr "建設済み：  %s"
 msgid "Scoop rate"
 msgstr "すくう速さ"
 
-#: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/lumi_builder.gd:680
-#: data/robot_parts.json:stats[load].name data/robots.json:types[scoopie].upgrades[2].name data/robots.json:types[frost_plow].upgrades[2].name
-#: data/robots.json:types[scrap_cutter].upgrades[2].name
+#: ui/builder_panel.gd:14 ui/builder_panel.gd:15 data/robot_parts.json:stats[load].name
+#: data/robots.json:types[scoopie].upgrades[2].name data/robots.json:types[frost_plow].upgrades[2].name data/robots.json:types[scrap_cutter].upgrades[2].name
 msgid "Load"
 msgstr "積載"
 
@@ -5664,112 +5680,118 @@ msgstr "散水範囲"
 msgid "Refill"
 msgstr "補給"
 
-#: ui/builder_panel.gd:21
+#: ui/builder_panel.gd:63
+msgctxt "robot job"
+msgid "Clean"
+msgstr "清掃"
+
+#: ui/builder_panel.gd:64
 msgid "Haul"
 msgstr "運搬"
 
-#: ui/builder_panel.gd:21
+#: ui/builder_panel.gd:65
 msgid "Plant"
 msgstr "植える"
 
-#: ui/builder_panel.gd:21 data/research.json:branches[hydrology].name
+#: ui/builder_panel.gd:66
+msgctxt "robot job"
 msgid "Water"
 msgstr "水やり"
 
-#: ui/builder_panel.gd:21
+#: ui/builder_panel.gd:67
 msgid "Skim"
 msgstr "すくう"
 
-#: ui/builder_panel.gd:113
+#: ui/builder_panel.gd:123
 msgid "YOUR ROBOTS"
 msgstr "ロボット一覧"
 
-#: ui/builder_panel.gd:154
+#: ui/builder_panel.gd:164
 msgid "New name"
 msgstr "新しい名前"
 
-#: ui/builder_panel.gd:162 ui/builder_panel.gd:317
+#: ui/builder_panel.gd:172 ui/builder_panel.gd:327
 msgid "Retire"
 msgstr "引退"
 
-#: ui/builder_panel.gd:172
+#: ui/builder_panel.gd:182
 msgid "No robots yet. Build one at the Bot Bay, then style it here."
 msgstr "ロボットはまだいない。ボットベイで1台作ってから、ここで飾ろう。"
 
-#: ui/builder_panel.gd:227
+#: ui/builder_panel.gd:237
 msgid "PART SLOTS"
 msgstr "パーツスロット"
 
-#: ui/builder_panel.gd:239
+#: ui/builder_panel.gd:249
 msgid "PARTS THAT FIT"
 msgstr "合うパーツ"
 
-#: ui/builder_panel.gd:310
+#: ui/builder_panel.gd:320
 msgid "ROBOT BUILDER"
 msgstr "ロボットビルダー"
 
-#: ui/builder_panel.gd:326 ui/locker_editors.gd:185 ui/locker_editors.gd:241
+#: ui/builder_panel.gd:336 ui/locker_editors.gd:185 ui/locker_editors.gd:241
 msgid "Stock"
 msgstr "標準"
 
-#: ui/builder_panel.gd:362
+#: ui/builder_panel.gd:372
 msgid "Stock  ·  the %s look%s"
 msgstr "標準  ·  %s の外見%s"
 
-#: ui/builder_panel.gd:362
+#: ui/builder_panel.gd:372
 msgid "   (fitted)"
 msgstr "   （装着中）"
 
-#: ui/builder_panel.gd:370
+#: ui/builder_panel.gd:380
 msgid "Unlocked  ·  press to fit"
 msgstr "解放済み  ·  押して装着"
 
-#: ui/builder_panel.gd:379
+#: ui/builder_panel.gd:389
 msgid "  ·  press to unlock + fit"
 msgstr "  ·  押して解放＋装着"
 
-#: ui/builder_panel.gd:381
+#: ui/builder_panel.gd:391
 msgid "  (Settler set)"
 msgstr "  （入植者セット）"
 
-#: ui/builder_panel.gd:401
+#: ui/builder_panel.gd:411
 msgid "Save as %s preset"
 msgstr "%s のプリセットとして保存"
 
-#: ui/builder_panel.gd:403
+#: ui/builder_panel.gd:413
 msgid "Fit preset on crew (%d)"
 msgstr "クルーにプリセットを適用（%d）"
 
-#: ui/builder_panel.gd:409
+#: ui/builder_panel.gd:419
 msgid "%s crew preset: %s"
 msgstr "%s クルーのプリセット：%s"
 
-#: ui/builder_panel.gd:409
+#: ui/builder_panel.gd:419
 msgid "none saved"
 msgstr "保存なし"
 
-#: ui/builder_panel.gd:413
+#: ui/builder_panel.gd:423
 msgid "%d styles unlocked   ·   Parts %s"
 msgstr "スタイル%d個解放   ·   パーツ %s"
 
-#: ui/builder_panel.gd:435
+#: ui/builder_panel.gd:445
 msgid "Stock part: no changes. The %s look of this robot type."
 msgstr "標準パーツ：変更なし。このロボットタイプの %s の外見。"
 
-#: ui/builder_panel.gd:590
+#: ui/builder_panel.gd:600
 msgid "Saved %s's build as the %s crew preset."
 msgstr "%s の構成を %s クルーのプリセットとして保存した。"
 
-#: ui/builder_panel.gd:598
+#: ui/builder_panel.gd:608
 msgid "Fitted %d part across the %s crew."
 msgid_plural "Fitted %d parts across the %s crew."
 msgstr[0] "%d 個のパーツを %s クルーに装着した。"
 
-#: ui/builder_panel.gd:598
+#: ui/builder_panel.gd:608
 msgid "Nothing to fit: the bin is short of those parts, or the crew already has them."
 msgstr "装着できるものがない：パーツの在庫が足りないか、クルーがすでに装着済み。"
 
-#: ui/builder_panel.gd:613
+#: ui/builder_panel.gd:623
 msgid "Retire? +%d parts"
 msgstr "引退？ +%d パーツ"
 
@@ -6018,9 +6040,10 @@ msgstr "換金したベール"
 msgid "{money} earned"
 msgstr "稼いだ{money}"
 
-#: ui/codex_screen.gd:1072 ui/globe_view.gd:262 data/hex_levels.json:levels[3].name
+#: ui/codex_screen.gd:1072
+msgctxt "stats heading"
 msgid "Growing"
-msgstr "成長中"
+msgstr "栽培"
 
 #: ui/codex_screen.gd:1073 ui/ending_stats.gd:39
 msgid "Plants grown"
@@ -6148,7 +6171,7 @@ msgstr "受け取る"
 msgid "DESIGNS"
 msgstr "デザイン"
 
-#: ui/cosmetics_panel.gd:39 ui/lumi_builder.gd:651
+#: ui/cosmetics_panel.gd:39 ui/lumi_builder.gd:654
 msgid "Looks only (no bonuses)"
 msgstr "見た目だけ（ボーナスなし）"
 
@@ -6164,11 +6187,11 @@ msgstr "着用中"
 msgid "Locked  %d%%"
 msgstr "ロック中  %d%%"
 
-#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:760
+#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:771
 msgid "Bonus: %s"
 msgstr "ボーナス：%s"
 
-#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:760
+#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:771
 msgid "(off: looks only)"
 msgstr "（オフ：見た目だけ）"
 
@@ -6180,8 +6203,8 @@ msgstr "このボーナスでカスタム外見を着用中"
 msgid "Unlocked. Press to wear."
 msgstr "解放済み。押すと着替える。"
 
-#: ui/cosmetics_panel.gd:182 ui/lumi_builder.gd:604 ui/lumi_builder.gd:642
-#: ui/lumi_builder.gd:714 ui/lumi_builder.gd:715
+#: ui/cosmetics_panel.gd:182 ui/lumi_builder.gd:607 ui/lumi_builder.gd:645
+#: ui/lumi_builder.gd:725 ui/lumi_builder.gd:726
 msgid "Locked: %s"
 msgstr "ロック中：%s"
 
@@ -6628,11 +6651,11 @@ msgstr "%s  閉じる"
 msgid "UPGRADES"
 msgstr "アップグレード"
 
-#: ui/glim_panel.gd:297 ui/locker_list.gd:29 ui/lumi_builder.gd:458
+#: ui/glim_panel.gd:297 ui/locker_list.gd:29 ui/lumi_builder.gd:461
 msgid "Previous design"
 msgstr "前のデザイン"
 
-#: ui/glim_panel.gd:304 ui/locker_list.gd:34 ui/lumi_builder.gd:460
+#: ui/glim_panel.gd:304 ui/locker_list.gd:34 ui/lumi_builder.gd:463
 msgid "Next design"
 msgstr "次のデザイン"
 
@@ -6648,7 +6671,7 @@ msgstr "適用"
 msgid "Design %d / %d"
 msgstr "デザイン %d / %d"
 
-#: ui/glim_panel.gd:437 ui/glim_panel.gd:611 ui/lumi_builder.gd:604
+#: ui/glim_panel.gd:437 ui/glim_panel.gd:611 ui/lumi_builder.gd:607
 #: ui/tunes_picker.gd:895
 msgid "Equipped"
 msgstr "装備中"
@@ -6722,8 +6745,8 @@ msgstr "頭飾り"
 msgid "Match Lumi"
 msgstr "Lumiとおそろい"
 
-#: ui/glim_studio.gd:17 ui/locker_studio.gd:18 ui/lumi_builder.gd:156
-#: ui/lumi_builder.gd:158
+#: ui/glim_studio.gd:17 ui/locker_studio.gd:18 ui/lumi_builder.gd:162
+#: ui/lumi_builder.gd:164
 msgid "Drag to turn  ·  Wheel to zoom"
 msgstr "ドラッグで回転  ·  ホイールでズーム"
 
@@ -6760,6 +6783,10 @@ msgstr "緑化中"
 #: ui/globe_view.gd:262 data/hex_levels.json:levels[2].name
 msgid "Planted"
 msgstr "植え付け済み"
+
+#: ui/globe_view.gd:262 data/hex_levels.json:levels[3].name
+msgid "Growing"
+msgstr "成長中"
 
 #: ui/globe_view.gd:263
 msgid "Cities"
@@ -7384,7 +7411,7 @@ msgstr "トリム"
 msgid "Every %s wears this"
 msgstr "すべての%sがこの見た目になる"
 
-#: ui/locker_editors.gd:136 ui/locker_panel.gd:205
+#: ui/locker_editors.gd:136 ui/locker_panel.gd:225
 msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "「建造」タブでロッカーを建て、庭で開こう。"
 
@@ -7413,131 +7440,137 @@ msgstr "解放して着る"
 msgid "Plain"
 msgstr "無地"
 
-#: ui/locker_panel.gd:155
+#: ui/locker_panel.gd:165
 msgid "Previous category"
 msgstr "前のカテゴリー"
 
-#: ui/locker_panel.gd:155
+#: ui/locker_panel.gd:165
 msgid "Next category"
 msgstr "次のカテゴリー"
 
-#: ui/locker_panel.gd:204
+#: ui/locker_panel.gd:224
 msgid "The Locker"
 msgstr "ロッカー"
 
-#: ui/locker_panel.gd:206
+#: ui/locker_panel.gd:226
 msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
 msgstr "Lumiとすべてのロボットを着せ替え：色、目、頭パーツ、飾り、ロボットの塗装。新しいパーツは遊ぶうちに増えるよ。"
 
-#: ui/locker_panel.gd:255
+#: ui/locker_panel.gd:275
 msgid "Pets"
 msgstr "ペット"
 
-#: ui/lumi_builder.gd:117
+#: ui/lumi_builder.gd:125
 msgid "CHARACTER BUILDER"
 msgstr "キャラクターエディター"
 
-#: ui/lumi_builder.gd:158
+#: ui/lumi_builder.gd:164
 msgid "Right stick to turn  ·  Triggers to zoom"
 msgstr "右スティックで回転  ·  トリガーでズーム"
 
-#: ui/lumi_builder.gd:196
+#: ui/lumi_builder.gd:200
 msgid "Randomize"
 msgstr "ランダム"
 
-#: ui/lumi_builder.gd:197
+#: ui/lumi_builder.gd:201
 msgid "Reset to preset"
 msgstr "プリセットに戻す"
 
-#: ui/lumi_builder.gd:198
+#: ui/lumi_builder.gd:202
 msgid "Test laser"
 msgstr "レーザーをテスト"
 
-#: ui/lumi_builder.gd:203
+#: ui/lumi_builder.gd:207
 msgid "Done"
 msgstr "完了"
 
-#: ui/lumi_builder.gd:203
+#: ui/lumi_builder.gd:207
 msgid "Wear look"
 msgstr "この外見を着る"
 
-#: ui/lumi_builder.gd:226 ui/lumi_builder.gd:362
+#: ui/lumi_builder.gd:230 ui/lumi_builder.gd:366
 msgid "Presets"
 msgstr "プリセット"
 
-#: ui/lumi_builder.gd:237
+#: ui/lumi_builder.gd:241
 msgid "Saved"
 msgstr "保存済み"
 
-#: ui/lumi_builder.gd:241 ui/lumi_builder.gd:366
+#: ui/lumi_builder.gd:245 ui/lumi_builder.gd:370
 msgid "Saved looks"
 msgstr "保存した外見"
 
-#: ui/lumi_builder.gd:504
+#: ui/lumi_builder.gd:507
 msgid "Custom colour"
 msgstr "カスタムカラー"
 
-#: ui/lumi_builder.gd:548 data/style_parts.json:advanced.name
+#: ui/lumi_builder.gd:551 data/style_parts.json:advanced.name
 msgid "Advanced colour picker"
 msgstr "詳細カラーピッカー"
 
-#: ui/lumi_builder.gd:558
+#: ui/lumi_builder.gd:561
 msgid "Advanced (hue, saturation, brightness)"
 msgstr "詳細（色相・彩度・明るさ）"
 
-#: ui/lumi_builder.gd:567
+#: ui/lumi_builder.gd:570
 msgid "Hue"
 msgstr "色相"
 
-#: ui/lumi_builder.gd:567 ui/photo_mode.gd:378
+#: ui/lumi_builder.gd:570 ui/photo_mode.gd:378
 msgid "Saturation"
 msgstr "彩度"
 
-#: ui/lumi_builder.gd:567
+#: ui/lumi_builder.gd:570
 msgid "Brightness"
 msgstr "明るさ"
 
-#: ui/lumi_builder.gd:620
+#: ui/lumi_builder.gd:623
 msgid "How weathered the paint looks: fresh from the ark, or three hundred years of dust."
 msgstr "塗装の傷み具合：箱舟から出たばかりか、三百年分のほこりか。"
 
-#: ui/lumi_builder.gd:623
+#: ui/lumi_builder.gd:626
 msgid "Fresh"
 msgstr "新品"
 
-#: ui/lumi_builder.gd:632
+#: ui/lumi_builder.gd:635
 msgid "Weathered"
 msgstr "使い込み"
 
-#: ui/lumi_builder.gd:638
+#: ui/lumi_builder.gd:641
 msgid "A custom look can use the bonus of any design you have unlocked."
 msgstr "カスタム外見は、解放済みのどのデザインのボーナスでも使えます。"
 
-#: ui/lumi_builder.gd:662
+#: ui/lumi_builder.gd:665
 msgid "Keep up to %d looks. Load one to edit it, then press Done to wear it."
 msgstr "外見は%d個まで保存できます。読み込んで編集し、「完了」で着用します。"
 
-#: ui/lumi_builder.gd:667 ui/lumi_builder.gd:695
+#: ui/lumi_builder.gd:670 ui/lumi_builder.gd:706
 msgid "Look %d"
 msgstr "外見%d"
 
-#: ui/lumi_builder.gd:675
+#: ui/lumi_builder.gd:687
 msgid "Empty"
 msgstr "空き"
 
-#: ui/lumi_builder.gd:686 ui/lumi_builder.gd:779
+#: ui/lumi_builder.gd:691
+msgctxt "saved look"
+msgid "Load"
+msgstr "読み込む"
+
+#: ui/lumi_builder.gd:697 ui/lumi_builder.gd:790
 msgid "Part of this look is still locked."
 msgstr "この外見の一部はまだロック中です。"
 
-#: ui/lumi_builder.gd:692
+#: ui/lumi_builder.gd:703
 msgid "Save here"
 msgstr "ここに保存"
 
-#: ui/lumi_builder.gd:700 ui/photo_mode.gd:26
+#: ui/lumi_builder.gd:711
+msgctxt "saved look"
 msgid "Clear"
 msgstr "クリア"
 
-#: ui/lumi_builder.gd:762
+#: ui/lumi_builder.gd:773
 msgid "Unsaved changes"
 msgstr "未保存の変更"
 
@@ -7772,6 +7805,10 @@ msgid "Live"
 msgstr "そのまま"
 
 #: ui/photo_mode.gd:26
+msgid "Clear"
+msgstr "晴れ"
+
+#: ui/photo_mode.gd:26
 msgid "Haze"
 msgstr "かすみ"
 
@@ -7882,6 +7919,11 @@ msgstr "ワールド"
 #: ui/photo_mode.gd:383
 msgid "Set time of day"
 msgstr "時刻を設定"
+
+#: ui/photo_mode.gd:384
+msgctxt "time of day"
+msgid "Time"
+msgstr "時刻"
 
 #: ui/photo_mode.gd:388
 msgid "Weather"
@@ -8164,6 +8206,11 @@ msgstr "研究を開く"
 #: ui/robot_card.gd:192
 msgid "Lv %d  ·  %s%s (max)"
 msgstr "Lv %d  ·  %s%s（最大）"
+
+#: ui/robot_card.gd:193
+msgctxt "fully upgraded"
+msgid "Max"
+msgstr "最大"
 
 #: ui/robot_card.gd:227
 msgid "Unlock with research: %s"
@@ -8556,6 +8603,11 @@ msgstr "操作ヒントを表示"
 #: ui/settings_panel.gd:726
 msgid "HUD"
 msgstr "HUD"
+
+#: ui/settings_panel.gd:726
+msgctxt "HUD mode"
+msgid "Full"
+msgstr "すべて"
 
 #: ui/settings_panel.gd:726
 msgid "Minimal"
@@ -13763,7 +13815,7 @@ msgstr "外装と同じ色"
 
 #: data/glim.json:glows[ember].name data/solar_system.json:star_b.name
 msgid "Ember"
-msgstr "Ember"
+msgstr "残り火"
 
 #: data/glim.json:glows[leaf].name data/style_parts.json:options.chest[leaf].name
 msgid "Leaf"
@@ -16448,6 +16500,10 @@ msgstr "ロボット工学"
 msgid "Nature"
 msgstr "自然"
 
+#: data/research.json:branches[hydrology].name
+msgid "Water"
+msgstr "水"
+
 #: data/research.json:branches[logistics].name
 msgid "Hauling"
 msgstr "運搬"
@@ -18544,6 +18600,11 @@ msgstr "きれいな地面はひとりでに緑になり、緑の地面は緑の
 msgid "Ochre's Deep Drill can reach the landfill buried under Verdance."
 msgstr "Ochreのディープドリルなら、Verdanceの地中に埋まったゴミまで届くよ。"
 
+#: data/style_parts.json:slots[paint].group data/style_parts.json:slots[trim].group data/style_parts.json:slots[accent].group
+#: data/style_parts.json:slots[side].group data/style_parts.json:slots[wear].group data/style_parts.json:slots[pattern].group
+msgid "Colours"
+msgstr "色"
+
 #: data/style_parts.json:slots[accent].name
 msgid "Accent"
 msgstr "アクセント"
@@ -18560,6 +18621,10 @@ msgstr "使用感"
 msgid "Pattern"
 msgstr "模様"
 
+#: data/style_parts.json:slots[eye_shape].group data/style_parts.json:slots[eyes].group data/style_parts.json:slots[glow].group
+msgid "Face"
+msgstr "顔"
+
 #: data/style_parts.json:slots[eyes].name
 msgid "Eye colour"
 msgstr "目の色"
@@ -18571,6 +18636,11 @@ msgstr "ライトライン"
 #: data/style_parts.json:slots[head].name
 msgid "Head piece"
 msgstr "頭パーツ"
+
+#: data/style_parts.json:slots[head].group data/style_parts.json:slots[chest].group data/style_parts.json:slots[shoulders].group
+#: data/style_parts.json:slots[held].group data/style_parts.json:slots[companion].group
+msgid "Add-ons"
+msgstr "追加パーツ"
 
 #: data/style_parts.json:slots[chest].name
 msgid "Chest icon"
@@ -18592,11 +18662,15 @@ msgstr "おとも"
 msgid "Hover glow"
 msgstr "ホバーの光"
 
+#: data/style_parts.json:slots[hover].group data/style_parts.json:slots[laser].group
+msgid "Lights"
+msgstr "ライト"
+
 #: data/style_parts.json:slots[laser].name
 msgid "Pickup laser"
 msgstr "回収レーザー"
 
-#: data/style_parts.json:slots[bonus].name
+#: data/style_parts.json:slots[bonus].name data/style_parts.json:slots[bonus].group
 msgid "Bonus"
 msgstr "ボーナス"
 
@@ -20778,6 +20852,9 @@ msgstr "Tidewellを30%に"
 
 #~ msgid "Museum   %s   (%s)"
 #~ msgstr "博物館   %s   (%s)"
+
+#~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+#~ msgstr "WRENの声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。"
 
 #~ msgid "BURIED PART  %s  ·  %.1f m"
 #~ msgstr "埋もれたパーツ  %s  ·  %.1f m"

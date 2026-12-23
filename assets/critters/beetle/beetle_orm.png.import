@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://blh6aj8rymxlm"
-path.bptc="res://.godot/imported/beetle_orm.png-47d9430af86632a0135e60ba0a1142b6.bptc.ctex"
-path.astc="res://.godot/imported/beetle_orm.png-47d9430af86632a0135e60ba0a1142b6.astc.ctex"
+path.s3tc="res://.godot/imported/beetle_orm.png-47d9430af86632a0135e60ba0a1142b6.s3tc.ctex"
+path.etc2="res://.godot/imported/beetle_orm.png-47d9430af86632a0135e60ba0a1142b6.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/critters/beetle/beetle_orm.png"
-dest_files=["res://.godot/imported/beetle_orm.png-47d9430af86632a0135e60ba0a1142b6.bptc.ctex", "res://.godot/imported/beetle_orm.png-47d9430af86632a0135e60ba0a1142b6.astc.ctex"]
+dest_files=["res://.godot/imported/beetle_orm.png-47d9430af86632a0135e60ba0a1142b6.s3tc.ctex", "res://.godot/imported/beetle_orm.png-47d9430af86632a0135e60ba0a1142b6.etc2.ctex"]
 
 [params]
 

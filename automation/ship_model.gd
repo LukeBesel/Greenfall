@@ -43,6 +43,12 @@ const PIECES: Array[String] = ["thrusters", "plates", "cell", "fuel", "chart"]
 const COND_SOUND: int = 0
 const COND_WRECK: int = 1
 const COND_PATCHED: int = 2
+## How the wreck lies after the crash landing: nose down, over on the bent right wing, sunk onto
+## its folded gear (radians and metres). The longer wings of later looks reach the ground sooner.
+const LEAN_PITCH: float = 0.11
+const LEAN_ROLL: float = -0.11
+const LEAN_ROLL_LONG: float = -0.02
+const LEAN_DROP: float = 0.2
 
 static var _parts: Dictionary = {}
 static var _subs: Dictionary = {}  # part -> its moving pieces' names
@@ -102,6 +108,8 @@ var _guide_dish: Node3D
 var _cell_power := 0.0
 var _leg_bias: Dictionary = {}  # leg pivot -> extra fold (a wreck's collapsed gear)
 var _canopy_bias: Vector3 = Vector3.ZERO  # a wreck's canopy, popped and skewed
+var _lean: Node3D  # holds the whole hull of a wreck, so the ship's own frame stays the pad's
+var _wreck_smoke: CPUParticles3D
 
 
 static func _load() -> void:
@@ -132,6 +140,18 @@ static func front_shift(t: int) -> float:
 static func seat(t: int) -> Vector3:
 	var h: Array = points().get("canopy_hinge_b" if t >= 3 else "canopy_hinge_a", [0, 1.5, 0])
 	return Vector3(0.0, float(h[1]) - 0.42, float(h[2]) + 0.45 + front_shift(t))
+
+
+## Where a ship of this look and condition lies in its own frame: a wreck leans, the rest stand level.
+static func lean_of(t: int, cond: int) -> Transform3D:
+	if cond != COND_WRECK:
+		return Transform3D.IDENTITY
+	var roll := LEAN_ROLL if t < 2 else LEAN_ROLL_LONG
+	return Transform3D(Basis(Vector3.BACK, roll) * Basis(Vector3.RIGHT, LEAN_PITCH), Vector3.DOWN * LEAN_DROP)
+
+
+func lean() -> Transform3D:
+	return lean_of(tier, condition)
 
 
 ## Length / half-span (local, unscaled) of look t: for the pad, cameras and colliders.
@@ -251,6 +271,8 @@ func build(p_tier: int) -> void:
 	_cell_power = 0.0
 	_leg_bias.clear()
 	_canopy_bias = Vector3.ZERO
+	_lean = null
+	_wreck_smoke = null
 	if condition != COND_SOUND or not pieces.is_empty():
 		ShipPieces.dress(self)
 	if tier >= 7:
@@ -265,7 +287,9 @@ func build(p_tier: int) -> void:
 		_belly.light_specular = 0.15  # no hot glint on a wet pad
 		_belly.position = Vector3(0, 0.62, 0.3 + _front * 0.5)
 		add_child(_belly)
-	for c: Node in get_children():
+	if condition == COND_WRECK:
+		_lay_down()
+	for c: Node in (_lean if _lean else self).get_children():
 		if c is Node3D:
 			_kids.append(c as Node3D)
 	_kid_y.resize(_kids.size())
@@ -278,6 +302,31 @@ func build(p_tier: int) -> void:
 	set_canopy(_canopy_k)
 	_apply_squat()
 	_apply_heat()
+
+
+## The wreck lies where it slid to a stop. Everything moves under one leaning node: the parts keep
+## their own local poses (canopy, bells, fans), and the pad, the prompt and the save see no change.
+func _lay_down() -> void:
+	_lean = Node3D.new()
+	_lean.name = "Lean"
+	for c: Node in get_children():
+		remove_child(c)
+		_lean.add_child(c)
+	_lean.transform = lean()
+	add_child(_lean)
+	# The slide tore the skids up flat under the belly: nothing holds the nose off the ground.
+	for leg: Node3D in _legs:
+		_leg_bias[leg] = float(leg.get_meta("angle", 1.45)) * 1.3
+	# The bad fan is what burned: thicker, darker smoke from its duct instead of the engine's wisp.
+	_wreck_smoke = _lean.get_node_or_null("Smoke") as CPUParticles3D
+	if _wreck_smoke:
+		_wreck_smoke.position = right_fan() + Vector3(0.0, 0.2, 0.0)
+		_wreck_smoke.amount = 18
+		_wreck_smoke.initial_velocity_min = 0.35
+		_wreck_smoke.initial_velocity_max = 0.6
+		_wreck_smoke.scale_amount_min = 1.1
+		_wreck_smoke.scale_amount_max = 1.9
+		_wreck_smoke.color = Color(0.5, 0.5, 0.5, 1.7)
 
 
 ## [ship] Per-tier finish: each Mk is better kept, not just bigger. [art5] The Mk I is a worn
@@ -678,6 +727,20 @@ func set_boosters(power: float = 1.0, length: float = 1.0) -> void:
 			jet.scale.y = length  # the plume extends down local -Y from the bell
 
 
+## 0..1: the smoke of a burning fan settles on the paint in flight, up to the shade the wreck has
+## (art/ship_pieces/ship_pieces.gd), so the crash itself does not change the ship's colour.
+func set_soot(k: float) -> void:
+	for key: String in ["paint", "panel", "accent", "patch"]:
+		var m := _mats.get(key) as ShaderMaterial
+		if m == null or condition == COND_WRECK:
+			continue
+		if not m.has_meta("clean"):
+			m.set_meta("clean", [m.get_shader_parameter("paint_color"), m.get_shader_parameter("grime")])
+		var clean: Array = m.get_meta("clean")
+		m.set_shader_parameter("paint_color", (clean[0] as Color).darkened(0.38 * k))
+		m.set_shader_parameter("grime", lerpf(float(clean[1]), 1.5, k))
+
+
 func right_fan() -> Vector3:
 	for fan: RocketPlume in _fans:
 		if fan.position.x > 0.0:
@@ -767,6 +830,8 @@ func _process(delta: float) -> void:
 			var b: Node3D = _bells[i]
 			b.rotation.x = lerpf(b.rotation.x, tilt + 0.012 * run * sin(_t * 31.0 + float(i) * 1.7), clampf(delta * 7.0, 0.0, 1.0))
 			b.rotation.y = 0.01 * run * sin(_t * 27.0 + float(i) * 2.9)
+	if _wreck_smoke:  # up is away from the globe, wherever the wreck lies on it
+		_wreck_smoke.gravity = global_basis.y * 0.2
 	# The gear: a spring and damper toward where the weight puts it.
 	var target: float = SQUAT_HANG if _airborne else SQUAT_REST * (1.0 - 0.7 * lift)
 	if absf(target - _squat) > 0.0002 or absf(_squat_v) > 0.002:

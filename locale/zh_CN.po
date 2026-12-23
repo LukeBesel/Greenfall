@@ -420,23 +420,23 @@ msgstr "捆包 +%d%%"
 msgid "E   Upgrade outpost: %s · %s%s"
 msgstr "E   升级前哨站：%s · %s%s"
 
-#: automation/outposts.gd:503
+#: automation/outposts.gd:521
 msgid "Outpost %d: %s"
 msgstr "前哨站 %d：%s"
 
-#: automation/outposts.gd:510
+#: automation/outposts.gd:528
 msgid "Outpost %d upgrade: %s"
 msgstr "前哨站 %d 升级：%s"
 
-#: automation/outposts.gd:513
+#: automation/outposts.gd:531
 msgid "Outpost %d: %s. Bales sell for +%d%% here; robots crossing the pad get a speed charge."
 msgstr "前哨站 %d：%s。在这里捆包售价 +%d%%；经过平台的机器人会获得加速。"
 
-#: automation/outposts.gd:649
+#: automation/outposts.gd:667
 msgid "OUTPOST %d  RUINED · repair at %d%% clear"
 msgstr "前哨站 %d  废墟 · 清理到 %d%% 即可修复"
 
-#: automation/outposts.gd:650
+#: automation/outposts.gd:668
 msgid "OUTPOST %d  %s"
 msgstr "前哨站 %d  %s"
 
@@ -540,7 +540,7 @@ msgstr "天文台"
 msgid "E   Telescope: look across the system"
 msgstr "E   望远镜：眺望整个星系"
 
-#: core/currencies.gd:314 robots/fabricator/bot_fabricator.gd:1106
+#: core/currencies.gd:336 robots/fabricator/bot_fabricator.gd:1106
 msgid "You still need %s."
 msgstr "还需要%s。"
 
@@ -738,6 +738,18 @@ msgstr "基地 %d"
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "按  {open_globe}  看看星球有多少已经干净"
 
+#: planet/planet_data.gd:16
+msgid "Sprawl"
+msgstr "城郊"
+
+#: planet/planet_data.gd:16
+msgid "Old Capital"
+msgstr "旧都"
+
+#: planet/planet_data.gd:16
+msgid "Lake"
+msgstr "湖泊"
+
 #: planet/bellford/bellford.gd:167
 msgid "West Bank"
 msgstr "西岸"
@@ -841,7 +853,7 @@ msgstr "E   在这里建造火箭（%s）"
 msgid "The rocket needs %s."
 msgstr "火箭需要 %s。"
 
-#: planet/sites/far_yard.gd:674 systems/camp/locker_cabinet.gd:52 tools/ui_audit_run.gd:240
+#: planet/sites/far_yard.gd:674 systems/camp/locker_cabinet.gd:52 tools/ui_audit_run.gd:241
 msgid "E   open locker"
 msgstr "E   打开储物柜"
 
@@ -857,11 +869,11 @@ msgstr "建造它需要 %s。"
 msgid "Built: %s. It belongs to this base."
 msgstr "建好了：%s。它属于这座基地。"
 
-#: planet/sites/hub_hop.gd:119
+#: planet/sites/hub_hop.gd:127
 msgid "{interact}  skip"
 msgstr "{interact}  跳过"
 
-#: planet/sites/hub_hop.gd:938
+#: planet/sites/hub_hop.gd:1009
 msgid "Losing height. Set down at Gantry Works."
 msgstr "高度在下降。降落在龙门工厂。"
 
@@ -951,7 +963,7 @@ msgstr "先升级火箭，再唤醒：%s"
 msgid "Wake the %s (%s)"
 msgstr "唤醒：%s（%s）"
 
-#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:730
+#: planet/sites/hub_purpose.gd:351 tools/ui_audit_run.gd:749
 msgid "E   Wake the %s  (%s)"
 msgstr "E   唤醒：%s  （%s）"
 
@@ -1065,7 +1077,7 @@ msgstr "下一站"
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:450
+#: planet/sites/orbit_sites.gd:450 ui/globe_view.gd:530 ui/rockets_panel.gd:85
 msgid "%s site"
 msgstr "%s地点"
 
@@ -1227,7 +1239,7 @@ msgstr "连击"
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1603 player/patch.gd:1624
+#: player/patch.gd:1608 player/patch.gd:1629
 msgid "Found: %s"
 msgstr "找到：%s"
 
@@ -1555,7 +1567,7 @@ msgid "Crew shuttle"
 msgstr "班车"
 
 #: robots/fabricator/bot_fabricator.gd:546 robots/sphere/crew_talk.gd:123 robots/sphere/sphere_command.gd:797
-#: tools/ui_audit_run.gd:514
+#: tools/ui_audit_run.gd:517
 msgid "On my way to work."
 msgstr "正在去干活的路上。"
 
@@ -1596,7 +1608,6 @@ msgstr "已暂停"
 #: robots/fabricator/bot_fabricator.gd:1068 robots/fabricator/bot_fabricator.gd:1079 robots/sphere/crew_talk.gd:73
 #: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:317
 #: ui/bench_bots.gd:422 ui/bench_bots.gd:716 ui/bench_bots.gd:750
-#: ui/settings_panel.gd:726
 msgid "Full"
 msgstr "已满"
 
@@ -1807,9 +1818,8 @@ msgstr "基地周边"
 msgid "Dirty"
 msgstr "未清理"
 
-#: robots/sphere/command_overlay.gd:632 ui/builder_panel.gd:21 ui/globe_view.gd:246
-#: ui/hud.gd:650 ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name
-#: data/hex_levels.json:levels[1].name
+#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:246 ui/hud.gd:650
+#: ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清洁"
 
@@ -2424,6 +2434,10 @@ msgstr ""
 "5 分钟后\n"
 "回来"
 
+#: story/egg_props_late.gd:222
+msgid "CROSSWORD"
+msgstr "填字游戏"
+
 #: story/eggs.gd:546
 msgid "Something metal lay under the trash."
 msgstr "垃圾下面有个金属的东西。"
@@ -2487,6 +2501,10 @@ msgstr "晴（室内）"
 #: story/eggs.gd:1011
 msgid "FOG OF NOODLES"
 msgstr "面条雾"
+
+#: story/eggs.gd:1012
+msgid "FORECAST: %s"
+msgstr "预报：%s"
 
 #: story/eggs.gd:1016
 msgid "1ST PLACE"
@@ -2720,7 +2738,7 @@ msgstr "飞往%s"
 
 #: story/objectives.gd:387 story/objectives.gd:675 story/objectives.gd:1527
 #: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:318
-#: ui/locker_panel.gd:254 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
+#: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "火箭"
 
@@ -3529,7 +3547,7 @@ msgid "Unlocks after %d requests"
 msgstr "完成 %d 个委托后解锁"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:437 ui/glim_panel.gd:734
-#: ui/globe_view.gd:911 ui/holo_frame.gd:132 ui/locker_panel.gd:268
+#: ui/globe_view.gd:911 ui/holo_frame.gd:132 ui/locker_panel.gd:288
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:848
 msgid "Locked"
 msgstr "未解锁"
@@ -3591,7 +3609,7 @@ msgstr "默认"
 msgid "Best robot tier %s"
 msgstr "机器人最高阶 %s"
 
-#: systems/designs.gd:233 ui/lumi_builder.gd:436
+#: systems/designs.gd:233 ui/lumi_builder.gd:439
 msgid "Looks only"
 msgstr "仅改变外观"
 
@@ -4009,39 +4027,39 @@ msgstr "花费%s购买"
 msgid "Wake all six bases and reach Verdance's departure goal."
 msgstr "唤醒全部六座基地，达成离开 Verdance 的目标。"
 
-#: systems/museum.gd:301
+#: systems/museum.gd:310
 msgid "The Museum is built. Everything Lumi found has a place now, for whoever comes next."
 msgstr "博物馆建好了。Lumi 找到的一切都有了归处，留给后来的人。"
 
-#: systems/museum.gd:323
+#: systems/museum.gd:332
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "归来博物馆"
 
-#: systems/museum.gd:324
+#: systems/museum.gd:333
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "Lumi 找到的一切，为后来的人保存"
 
-#: systems/museum.gd:374 ui/codex_screen.gd:282 ui/codex_screen.gd:725
+#: systems/museum.gd:383 ui/codex_screen.gd:282 ui/codex_screen.gd:725
 msgid "%d / %d complete"
 msgstr "%d / %d 已完成"
 
-#: systems/museum.gd:385 ui/codex_screen.gd:889
+#: systems/museum.gd:394 ui/codex_screen.gd:889
 msgid "EVERY PLANET"
 msgstr "所有星球"
 
-#: systems/museum.gd:442
+#: systems/museum.gd:456
 msgid "E   salute the Gnome Patrol"
 msgstr "E   向地精巡逻队敬礼"
 
-#: systems/museum.gd:442 tools/walk_museum.gd:65
+#: systems/museum.gd:456 tools/walk_museum.gd:73
 msgid "E   read the plaque"
 msgstr "E   阅读铭牌"
 
-#: systems/museum.gd:551
+#: systems/museum.gd:565
 msgid "Everything Lumi found on Verdance has its place in the Museum."
 msgstr "Lumi 在 Verdance 找到的一切，都在博物馆里有了位置。"
 
-#: systems/museum.gd:801
+#: systems/museum.gd:815
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "所有展台都已摆满。博物馆完成了：Lumi 找到的一切，为后来的人保存。"
 
@@ -4073,20 +4091,20 @@ msgstr "存档 %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d 小时"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Low"
 msgstr "低"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 #: ui/settings_panel.gd:752
 msgid "Medium"
 msgstr "中"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "High"
 msgstr "高"
 
-#: systems/quality_detect.gd:149 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Ultra"
 msgstr "超高"
 
@@ -4098,27 +4116,27 @@ msgstr "经帧率检测后降低"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "画质已设为%s，以保持流畅。你可以在设置中更改。"
 
-#: systems/remote_progress.gd:619
+#: systems/remote_progress.gd:632
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "我们离开期间，你的机器人一直在%s上工作。%s。"
 
-#: systems/remote_progress.gd:621
+#: systems/remote_progress.gd:634
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "我们离开期间，你的机器人清理了%s%%的%s。%s。"
 
-#: systems/remote_progress.gd:644 systems/remote_progress.gd:650
+#: systems/remote_progress.gd:657 systems/remote_progress.gd:663
 msgid "No world in view."
 msgstr "视野中没有世界。"
 
-#: systems/remote_progress.gd:646
+#: systems/remote_progress.gd:659
 msgid "A care package is already on its way."
 msgstr "补给包已经在路上了。"
 
-#: systems/remote_progress.gd:652
+#: systems/remote_progress.gd:665
 msgid "A care package won’t help this crew clean any faster."
 msgstr "送补给包也无法让这支队伍清理得更快。"
 
-#: systems/remote_progress.gd:654
+#: systems/remote_progress.gd:667
 msgid "Needs %s."
 msgstr "需要 %s。"
 
@@ -4450,7 +4468,7 @@ msgstr "演奏：%s，来自%s"
 
 #: systems/tunes.gd:749 systems/glim/glim.gd:23 ui/bench_lists.gd:15
 #: ui/glim_bench.gd:13 ui/key_hints.gd:23 ui/key_hints.gd:31
-#: ui/locker_panel.gd:248 ui/pause_menu.gd:286 ui/tunes_picker.gd:326
+#: ui/locker_panel.gd:268 ui/pause_menu.gd:286 ui/tunes_picker.gd:326
 msgid "Juno"
 msgstr "Juno"
 
@@ -4519,7 +4537,7 @@ msgid "Trash bin, level %d of %d"
 msgstr "垃圾桶，%d / %d级"
 
 #: systems/camp/hub_builds.gd:150
-msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+msgid "WREN reaches you through the signal tower. Each level makes him clearer."
 msgstr "WREN 通过信号塔联系你。每升一级，他的声音就更清楚。"
 
 #: systems/camp/hub_builds.gd:154
@@ -4938,7 +4956,7 @@ msgstr "加入队列"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:95 tools/title_walk.gd:104
 #: tools/title_walk.gd:234 tools/walk_opening_drive.gd:1108 tools/walk_pad_title.gd:115
-#: ui/bench_lists.gd:480 ui/fabricator_panel.gd:456 ui/lumi_builder.gd:202
+#: ui/bench_lists.gd:480 ui/fabricator_panel.gd:456 ui/lumi_builder.gd:206
 #: ui/profile_picker.gd:299 ui/profile_picker.gd:363 ui/profile_picker.gd:389
 #: ui/profile_picker.gd:406 ui/settings_panel.gd:248
 msgid "Cancel"
@@ -5051,7 +5069,7 @@ msgstr "设置"
 msgid "Back"
 msgstr "返回"
 
-#: tools/ui_audit_run.gd:365 ui/locker_panel.gd:81 ui/profile_picker.gd:363
+#: tools/ui_audit_run.gd:368 ui/locker_panel.gd:81 ui/profile_picker.gd:363
 #: ui/telescope_view.gd:387 ui/tunes_picker.gd:328
 msgid "Close"
 msgstr "关闭"
@@ -5064,7 +5082,7 @@ msgstr "建造推进器"
 msgid "%s  BASE"
 msgstr "%s  基地"
 
-#: tools/walk_museum.gd:69 data/eggs.json:eggs[duck].name data/museum.json:exhibits[duck].name
+#: tools/walk_museum.gd:77 data/eggs.json:eggs[duck].name data/museum.json:exhibits[duck].name
 msgid "Duck on Duty"
 msgstr "值班的鸭子"
 
@@ -5222,8 +5240,7 @@ msgstr "领取（%d 次选择）"
 msgid "Milestone"
 msgstr "里程碑"
 
-#: ui/bench_amount.gd:36 ui/robot_card.gd:193 ui/upgrade_card.gd:92
-#: ui/upgrade_card.gd:247
+#: ui/bench_amount.gd:36 ui/upgrade_card.gd:92 ui/upgrade_card.gd:247
 msgid "Max"
 msgstr "最大"
 
@@ -5262,7 +5279,7 @@ msgid "Models"
 msgstr "型号"
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:441 ui/bench_bots.gd:715
-#: ui/codex_screen.gd:1077 ui/locker_panel.gd:253 ui/upgrades_screen.gd:15
+#: ui/codex_screen.gd:1077 ui/locker_panel.gd:273 ui/upgrades_screen.gd:15
 #: data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "机器人"
@@ -5556,7 +5573,7 @@ msgstr "已建造  %d"
 msgid "Effect"
 msgstr "效果"
 
-#: ui/bench_lists.gd:453 ui/photo_mode.gd:384
+#: ui/bench_lists.gd:453
 msgid "Time"
 msgstr "时间"
 
@@ -5616,9 +5633,8 @@ msgstr "已建成：  %s"
 msgid "Scoop rate"
 msgstr "铲取速度"
 
-#: ui/builder_panel.gd:14 ui/builder_panel.gd:15 ui/lumi_builder.gd:680
-#: data/robot_parts.json:stats[load].name data/robots.json:types[scoopie].upgrades[2].name data/robots.json:types[frost_plow].upgrades[2].name
-#: data/robots.json:types[scrap_cutter].upgrades[2].name
+#: ui/builder_panel.gd:14 ui/builder_panel.gd:15 data/robot_parts.json:stats[load].name
+#: data/robots.json:types[scoopie].upgrades[2].name data/robots.json:types[frost_plow].upgrades[2].name data/robots.json:types[scrap_cutter].upgrades[2].name
 msgid "Load"
 msgstr "载重"
 
@@ -5664,112 +5680,118 @@ msgstr "喷洒范围"
 msgid "Refill"
 msgstr "补水"
 
-#: ui/builder_panel.gd:21
+#: ui/builder_panel.gd:63
+msgctxt "robot job"
+msgid "Clean"
+msgstr "清理"
+
+#: ui/builder_panel.gd:64
 msgid "Haul"
 msgstr "运输"
 
-#: ui/builder_panel.gd:21
+#: ui/builder_panel.gd:65
 msgid "Plant"
 msgstr "种植"
 
-#: ui/builder_panel.gd:21 data/research.json:branches[hydrology].name
+#: ui/builder_panel.gd:66
+msgctxt "robot job"
 msgid "Water"
 msgstr "浇水"
 
-#: ui/builder_panel.gd:21
+#: ui/builder_panel.gd:67
 msgid "Skim"
 msgstr "打捞"
 
-#: ui/builder_panel.gd:113
+#: ui/builder_panel.gd:123
 msgid "YOUR ROBOTS"
 msgstr "你的机器人"
 
-#: ui/builder_panel.gd:154
+#: ui/builder_panel.gd:164
 msgid "New name"
 msgstr "新名字"
 
-#: ui/builder_panel.gd:162 ui/builder_panel.gd:317
+#: ui/builder_panel.gd:172 ui/builder_panel.gd:327
 msgid "Retire"
 msgstr "退休"
 
-#: ui/builder_panel.gd:172
+#: ui/builder_panel.gd:182
 msgid "No robots yet. Build one at the Bot Bay, then style it here."
 msgstr "还没有机器人。先在机器人舱造一个，再来这里打扮它。"
 
-#: ui/builder_panel.gd:227
+#: ui/builder_panel.gd:237
 msgid "PART SLOTS"
 msgstr "零件槽"
 
-#: ui/builder_panel.gd:239
+#: ui/builder_panel.gd:249
 msgid "PARTS THAT FIT"
 msgstr "适配零件"
 
-#: ui/builder_panel.gd:310
+#: ui/builder_panel.gd:320
 msgid "ROBOT BUILDER"
 msgstr "机器人组装台"
 
-#: ui/builder_panel.gd:326 ui/locker_editors.gd:185 ui/locker_editors.gd:241
+#: ui/builder_panel.gd:336 ui/locker_editors.gd:185 ui/locker_editors.gd:241
 msgid "Stock"
 msgstr "原装"
 
-#: ui/builder_panel.gd:362
+#: ui/builder_panel.gd:372
 msgid "Stock  ·  the %s look%s"
 msgstr "原装  ·  %s 外观%s"
 
-#: ui/builder_panel.gd:362
+#: ui/builder_panel.gd:372
 msgid "   (fitted)"
 msgstr "   （已装备）"
 
-#: ui/builder_panel.gd:370
+#: ui/builder_panel.gd:380
 msgid "Unlocked  ·  press to fit"
 msgstr "已解锁  ·  按下装上"
 
-#: ui/builder_panel.gd:379
+#: ui/builder_panel.gd:389
 msgid "  ·  press to unlock + fit"
 msgstr "  ·  按下解锁并装上"
 
-#: ui/builder_panel.gd:381
+#: ui/builder_panel.gd:391
 msgid "  (Settler set)"
 msgstr "  （定居者套装）"
 
-#: ui/builder_panel.gd:401
+#: ui/builder_panel.gd:411
 msgid "Save as %s preset"
 msgstr "保存为%s预设"
 
-#: ui/builder_panel.gd:403
+#: ui/builder_panel.gd:413
 msgid "Fit preset on crew (%d)"
 msgstr "为队伍套用预设（%d）"
 
-#: ui/builder_panel.gd:409
+#: ui/builder_panel.gd:419
 msgid "%s crew preset: %s"
 msgstr "%s队伍预设：%s"
 
-#: ui/builder_panel.gd:409
+#: ui/builder_panel.gd:419
 msgid "none saved"
 msgstr "未保存"
 
-#: ui/builder_panel.gd:413
+#: ui/builder_panel.gd:423
 msgid "%d styles unlocked   ·   Parts %s"
 msgstr "已解锁%d种外观   ·   零件 %s"
 
-#: ui/builder_panel.gd:435
+#: ui/builder_panel.gd:445
 msgid "Stock part: no changes. The %s look of this robot type."
 msgstr "原装零件：无改动。这种机器人的%s外观。"
 
-#: ui/builder_panel.gd:590
+#: ui/builder_panel.gd:600
 msgid "Saved %s's build as the %s crew preset."
 msgstr "已将 %s 的配置保存为%s队伍预设。"
 
-#: ui/builder_panel.gd:598
+#: ui/builder_panel.gd:608
 msgid "Fitted %d part across the %s crew."
 msgid_plural "Fitted %d parts across the %s crew."
 msgstr[0] "已装配 %d 个零件到 %s 队伍。"
 
-#: ui/builder_panel.gd:598
+#: ui/builder_panel.gd:608
 msgid "Nothing to fit: the bin is short of those parts, or the crew already has them."
 msgstr "没有可装备的：零件箱里缺这些零件，或者队伍已经装上了。"
 
-#: ui/builder_panel.gd:613
+#: ui/builder_panel.gd:623
 msgid "Retire? +%d parts"
 msgstr "退休？+%d 零件"
 
@@ -6018,9 +6040,10 @@ msgstr "兑现的捆包"
 msgid "{money} earned"
 msgstr "赚到的{money}"
 
-#: ui/codex_screen.gd:1072 ui/globe_view.gd:262 data/hex_levels.json:levels[3].name
+#: ui/codex_screen.gd:1072
+msgctxt "stats heading"
 msgid "Growing"
-msgstr "生长中"
+msgstr "种植"
 
 #: ui/codex_screen.gd:1073 ui/ending_stats.gd:39
 msgid "Plants grown"
@@ -6148,7 +6171,7 @@ msgstr "领取"
 msgid "DESIGNS"
 msgstr "外观"
 
-#: ui/cosmetics_panel.gd:39 ui/lumi_builder.gd:651
+#: ui/cosmetics_panel.gd:39 ui/lumi_builder.gd:654
 msgid "Looks only (no bonuses)"
 msgstr "仅外观（无加成）"
 
@@ -6164,11 +6187,11 @@ msgstr "穿戴中"
 msgid "Locked  %d%%"
 msgstr "未解锁  %d%%"
 
-#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:760
+#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:771
 msgid "Bonus: %s"
 msgstr "加成：%s"
 
-#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:760
+#: ui/cosmetics_panel.gd:175 ui/lumi_builder.gd:771
 msgid "(off: looks only)"
 msgstr "（已关闭：仅外观）"
 
@@ -6180,8 +6203,8 @@ msgstr "正在使用带此加成的自定义外观"
 msgid "Unlocked. Press to wear."
 msgstr "已解锁。按下即可穿戴。"
 
-#: ui/cosmetics_panel.gd:182 ui/lumi_builder.gd:604 ui/lumi_builder.gd:642
-#: ui/lumi_builder.gd:714 ui/lumi_builder.gd:715
+#: ui/cosmetics_panel.gd:182 ui/lumi_builder.gd:607 ui/lumi_builder.gd:645
+#: ui/lumi_builder.gd:725 ui/lumi_builder.gd:726
 msgid "Locked: %s"
 msgstr "未解锁：%s"
 
@@ -6628,11 +6651,11 @@ msgstr "%s  关闭"
 msgid "UPGRADES"
 msgstr "升级"
 
-#: ui/glim_panel.gd:297 ui/locker_list.gd:29 ui/lumi_builder.gd:458
+#: ui/glim_panel.gd:297 ui/locker_list.gd:29 ui/lumi_builder.gd:461
 msgid "Previous design"
 msgstr "上一个造型"
 
-#: ui/glim_panel.gd:304 ui/locker_list.gd:34 ui/lumi_builder.gd:460
+#: ui/glim_panel.gd:304 ui/locker_list.gd:34 ui/lumi_builder.gd:463
 msgid "Next design"
 msgstr "下一个造型"
 
@@ -6648,7 +6671,7 @@ msgstr "应用"
 msgid "Design %d / %d"
 msgstr "造型 %d / %d"
 
-#: ui/glim_panel.gd:437 ui/glim_panel.gd:611 ui/lumi_builder.gd:604
+#: ui/glim_panel.gd:437 ui/glim_panel.gd:611 ui/lumi_builder.gd:607
 #: ui/tunes_picker.gd:895
 msgid "Equipped"
 msgstr "已装备"
@@ -6722,8 +6745,8 @@ msgstr "头饰"
 msgid "Match Lumi"
 msgstr "和 Lumi 同款"
 
-#: ui/glim_studio.gd:17 ui/locker_studio.gd:18 ui/lumi_builder.gd:156
-#: ui/lumi_builder.gd:158
+#: ui/glim_studio.gd:17 ui/locker_studio.gd:18 ui/lumi_builder.gd:162
+#: ui/lumi_builder.gd:164
 msgid "Drag to turn  ·  Wheel to zoom"
 msgstr "拖动旋转  ·  滚轮缩放"
 
@@ -6760,6 +6783,10 @@ msgstr "正在变绿"
 #: ui/globe_view.gd:262 data/hex_levels.json:levels[2].name
 msgid "Planted"
 msgstr "已种植"
+
+#: ui/globe_view.gd:262 data/hex_levels.json:levels[3].name
+msgid "Growing"
+msgstr "生长中"
 
 #: ui/globe_view.gd:263
 msgid "Cities"
@@ -7384,7 +7411,7 @@ msgstr "饰边"
 msgid "Every %s wears this"
 msgstr "每台%s都会换上"
 
-#: ui/locker_editors.gd:136 ui/locker_panel.gd:205
+#: ui/locker_editors.gd:136 ui/locker_panel.gd:225
 msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "在“建造”页签建好储物柜，然后在院子里打开它。"
 
@@ -7413,131 +7440,137 @@ msgstr "解锁并穿上"
 msgid "Plain"
 msgstr "纯色"
 
-#: ui/locker_panel.gd:155
+#: ui/locker_panel.gd:165
 msgid "Previous category"
 msgstr "上一类别"
 
-#: ui/locker_panel.gd:155
+#: ui/locker_panel.gd:165
 msgid "Next category"
 msgstr "下一类别"
 
-#: ui/locker_panel.gd:204
+#: ui/locker_panel.gd:224
 msgid "The Locker"
 msgstr "储物柜"
 
-#: ui/locker_panel.gd:206
+#: ui/locker_panel.gd:226
 msgid "Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play."
 msgstr "装扮 Lumi 和每台机器人：颜色、眼睛、头饰、顶饰、机器人涂装。新部件会在游戏中逐步解锁。"
 
-#: ui/locker_panel.gd:255
+#: ui/locker_panel.gd:275
 msgid "Pets"
 msgstr "宠物"
 
-#: ui/lumi_builder.gd:117
+#: ui/lumi_builder.gd:125
 msgid "CHARACTER BUILDER"
 msgstr "角色编辑器"
 
-#: ui/lumi_builder.gd:158
+#: ui/lumi_builder.gd:164
 msgid "Right stick to turn  ·  Triggers to zoom"
 msgstr "右摇杆旋转  ·  扳机键缩放"
 
-#: ui/lumi_builder.gd:196
+#: ui/lumi_builder.gd:200
 msgid "Randomize"
 msgstr "随机"
 
-#: ui/lumi_builder.gd:197
+#: ui/lumi_builder.gd:201
 msgid "Reset to preset"
 msgstr "恢复预设"
 
-#: ui/lumi_builder.gd:198
+#: ui/lumi_builder.gd:202
 msgid "Test laser"
 msgstr "测试激光"
 
-#: ui/lumi_builder.gd:203
+#: ui/lumi_builder.gd:207
 msgid "Done"
 msgstr "完成"
 
-#: ui/lumi_builder.gd:203
+#: ui/lumi_builder.gd:207
 msgid "Wear look"
 msgstr "穿上外观"
 
-#: ui/lumi_builder.gd:226 ui/lumi_builder.gd:362
+#: ui/lumi_builder.gd:230 ui/lumi_builder.gd:366
 msgid "Presets"
 msgstr "预设"
 
-#: ui/lumi_builder.gd:237
+#: ui/lumi_builder.gd:241
 msgid "Saved"
 msgstr "已保存"
 
-#: ui/lumi_builder.gd:241 ui/lumi_builder.gd:366
+#: ui/lumi_builder.gd:245 ui/lumi_builder.gd:370
 msgid "Saved looks"
 msgstr "已保存的外观"
 
-#: ui/lumi_builder.gd:504
+#: ui/lumi_builder.gd:507
 msgid "Custom colour"
 msgstr "自定义颜色"
 
-#: ui/lumi_builder.gd:548 data/style_parts.json:advanced.name
+#: ui/lumi_builder.gd:551 data/style_parts.json:advanced.name
 msgid "Advanced colour picker"
 msgstr "高级取色器"
 
-#: ui/lumi_builder.gd:558
+#: ui/lumi_builder.gd:561
 msgid "Advanced (hue, saturation, brightness)"
 msgstr "高级（色相、饱和度、亮度）"
 
-#: ui/lumi_builder.gd:567
+#: ui/lumi_builder.gd:570
 msgid "Hue"
 msgstr "色相"
 
-#: ui/lumi_builder.gd:567 ui/photo_mode.gd:378
+#: ui/lumi_builder.gd:570 ui/photo_mode.gd:378
 msgid "Saturation"
 msgstr "饱和度"
 
-#: ui/lumi_builder.gd:567
+#: ui/lumi_builder.gd:570
 msgid "Brightness"
 msgstr "亮度"
 
-#: ui/lumi_builder.gd:620
+#: ui/lumi_builder.gd:623
 msgid "How weathered the paint looks: fresh from the ark, or three hundred years of dust."
 msgstr "漆面的磨损程度：刚从方舟出来，还是积了三百年的灰。"
 
-#: ui/lumi_builder.gd:623
+#: ui/lumi_builder.gd:626
 msgid "Fresh"
 msgstr "崭新"
 
-#: ui/lumi_builder.gd:632
+#: ui/lumi_builder.gd:635
 msgid "Weathered"
 msgstr "斑驳"
 
-#: ui/lumi_builder.gd:638
+#: ui/lumi_builder.gd:641
 msgid "A custom look can use the bonus of any design you have unlocked."
 msgstr "自定义外观可以使用任何已解锁外观的加成。"
 
-#: ui/lumi_builder.gd:662
+#: ui/lumi_builder.gd:665
 msgid "Keep up to %d looks. Load one to edit it, then press Done to wear it."
 msgstr "最多保存%d套外观。载入后可编辑，按“完成”即可穿上。"
 
-#: ui/lumi_builder.gd:667 ui/lumi_builder.gd:695
+#: ui/lumi_builder.gd:670 ui/lumi_builder.gd:706
 msgid "Look %d"
 msgstr "外观%d"
 
-#: ui/lumi_builder.gd:675
+#: ui/lumi_builder.gd:687
 msgid "Empty"
 msgstr "空"
 
-#: ui/lumi_builder.gd:686 ui/lumi_builder.gd:779
+#: ui/lumi_builder.gd:691
+msgctxt "saved look"
+msgid "Load"
+msgstr "载入"
+
+#: ui/lumi_builder.gd:697 ui/lumi_builder.gd:790
 msgid "Part of this look is still locked."
 msgstr "此外观的部分内容尚未解锁。"
 
-#: ui/lumi_builder.gd:692
+#: ui/lumi_builder.gd:703
 msgid "Save here"
 msgstr "保存到此"
 
-#: ui/lumi_builder.gd:700 ui/photo_mode.gd:26
+#: ui/lumi_builder.gd:711
+msgctxt "saved look"
 msgid "Clear"
 msgstr "清除"
 
-#: ui/lumi_builder.gd:762
+#: ui/lumi_builder.gd:773
 msgid "Unsaved changes"
 msgstr "有未保存的修改"
 
@@ -7772,6 +7805,10 @@ msgid "Live"
 msgstr "实时"
 
 #: ui/photo_mode.gd:26
+msgid "Clear"
+msgstr "晴朗"
+
+#: ui/photo_mode.gd:26
 msgid "Haze"
 msgstr "薄霾"
 
@@ -7882,6 +7919,11 @@ msgstr "世界"
 #: ui/photo_mode.gd:383
 msgid "Set time of day"
 msgstr "设定时间"
+
+#: ui/photo_mode.gd:384
+msgctxt "time of day"
+msgid "Time"
+msgstr "时刻"
 
 #: ui/photo_mode.gd:388
 msgid "Weather"
@@ -8164,6 +8206,11 @@ msgstr "打开研究"
 #: ui/robot_card.gd:192
 msgid "Lv %d  ·  %s%s (max)"
 msgstr "%d级  ·  %s%s（满级）"
+
+#: ui/robot_card.gd:193
+msgctxt "fully upgraded"
+msgid "Max"
+msgstr "已满级"
 
 #: ui/robot_card.gd:227
 msgid "Unlock with research: %s"
@@ -8556,6 +8603,11 @@ msgstr "显示操作提示"
 #: ui/settings_panel.gd:726
 msgid "HUD"
 msgstr "HUD"
+
+#: ui/settings_panel.gd:726
+msgctxt "HUD mode"
+msgid "Full"
+msgstr "完整"
 
 #: ui/settings_panel.gd:726
 msgid "Minimal"
@@ -13763,7 +13815,7 @@ msgstr "与外壳同色"
 
 #: data/glim.json:glows[ember].name data/solar_system.json:star_b.name
 msgid "Ember"
-msgstr "Ember"
+msgstr "余烬"
 
 #: data/glim.json:glows[leaf].name data/style_parts.json:options.chest[leaf].name
 msgid "Leaf"
@@ -16448,6 +16500,10 @@ msgstr "机器人学"
 msgid "Nature"
 msgstr "自然"
 
+#: data/research.json:branches[hydrology].name
+msgid "Water"
+msgstr "水"
+
 #: data/research.json:branches[logistics].name
 msgid "Hauling"
 msgstr "搬运"
@@ -18544,6 +18600,11 @@ msgstr "干净的土地会自己变绿，绿色的土地会发出绿光。"
 msgid "Ochre's Deep Drill can reach the landfill buried under Verdance."
 msgstr "用 Ochre 的深层钻机就能钻到 Verdance 地下的垃圾填埋场。"
 
+#: data/style_parts.json:slots[paint].group data/style_parts.json:slots[trim].group data/style_parts.json:slots[accent].group
+#: data/style_parts.json:slots[side].group data/style_parts.json:slots[wear].group data/style_parts.json:slots[pattern].group
+msgid "Colours"
+msgstr "颜色"
+
 #: data/style_parts.json:slots[accent].name
 msgid "Accent"
 msgstr "点缀"
@@ -18560,6 +18621,10 @@ msgstr "磨损"
 msgid "Pattern"
 msgstr "图案"
 
+#: data/style_parts.json:slots[eye_shape].group data/style_parts.json:slots[eyes].group data/style_parts.json:slots[glow].group
+msgid "Face"
+msgstr "面部"
+
 #: data/style_parts.json:slots[eyes].name
 msgid "Eye colour"
 msgstr "眼睛颜色"
@@ -18571,6 +18636,11 @@ msgstr "灯带"
 #: data/style_parts.json:slots[head].name
 msgid "Head piece"
 msgstr "头饰"
+
+#: data/style_parts.json:slots[head].group data/style_parts.json:slots[chest].group data/style_parts.json:slots[shoulders].group
+#: data/style_parts.json:slots[held].group data/style_parts.json:slots[companion].group
+msgid "Add-ons"
+msgstr "配件"
 
 #: data/style_parts.json:slots[chest].name
 msgid "Chest icon"
@@ -18592,11 +18662,15 @@ msgstr "伙伴"
 msgid "Hover glow"
 msgstr "悬浮光"
 
+#: data/style_parts.json:slots[hover].group data/style_parts.json:slots[laser].group
+msgid "Lights"
+msgstr "灯光"
+
 #: data/style_parts.json:slots[laser].name
 msgid "Pickup laser"
 msgstr "拾取激光"
 
-#: data/style_parts.json:slots[bonus].name
+#: data/style_parts.json:slots[bonus].name data/style_parts.json:slots[bonus].group
 msgid "Bonus"
 msgstr "加成"
 
@@ -20778,6 +20852,9 @@ msgstr "Tidewell 达到 30%"
 
 #~ msgid "Museum   %s   (%s)"
 #~ msgstr "博物馆   %s   (%s)"
+
+#~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+#~ msgstr "WREN 通过信号塔联系你。每升一级，他的声音就更清楚。"
 
 #~ msgid "BURIED PART  %s  ·  %.1f m"
 #~ msgstr "埋藏零件  %s  ·  %.1f 米"
