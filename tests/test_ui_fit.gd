@@ -198,7 +198,7 @@ func test_glim_panel_gives_a_pad_every_reason() -> void:
 	gear.pressed.emit()
 	await wait_physics_frames(3)
 	assert_false(gp.is_open)
-	assert_true(player.is_open, "the upgrade panel leads straight to the same Juno player as N")
+	assert_true(player.is_open, "the upgrade panel leads straight to the same Juno player as J")
 	assert_false(get_tree().paused, "the world runs behind Juno")
 	player.close()
 	await get_tree().process_frame

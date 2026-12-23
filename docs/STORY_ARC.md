@@ -119,10 +119,10 @@ objectives in the files below and WREN’s interplanetary messages in `data/stor
 | World | Route files |
 |---|---|
 | Verdance | `data/objectives.json` and `data/goals.json` |
-| Ochre | `data/ochre_route.json` |
-| Tidewell | `data/chains/tidewell.json` |
-| Rime | `data/rime_route.json` |
-| Anvil | `data/anvil_route.json` |
+| Ochre | `data/planets/ochre/route.json` |
+| Tidewell | `data/planets/tidewell/route.json` |
+| Rime | `data/planets/rime/route.json` |
+| Anvil | `data/planets/anvil/route.json` |
 
 **Travel.** Each of the first four worlds contributes fuel and power and charts the next world
 at 15% clean. A player can reach that mark before waking every base. Save references to specific

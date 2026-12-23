@@ -111,19 +111,14 @@ static func _fly_why(p: String, e: Dictionary, k: int) -> String:
 
 
 # --- [planet-tidewell] A planet's own card chain ------------------------------------------------
-## A planet whose data/planets.json block names "chain": "res://data/chains/<id>.json" gets its own
-## card instead of Verdance's (whose first steps teach the bin, the scoop and the bench again).
+## A planet with a data/planets/<id>/route.json gets its own card instead of Verdance's (whose first steps teach the bin, the scoop and the bench again).
 ## The file holds "objectives" (the story steps, same shape as data/objectives.json) and optionally
 ## "goals" (the goal card after them, same shape as data/goals.json; left out = the shared goals
 ## minus the shared hub steps). In "objectives" an entry {"hub": k} stands for hub k's generated
 ## steps (a rocket upgrade when the rocket cannot keep k hubs, hub_fly_k, hub_wake_k); {"hubs":
-## "rest"} for every main-path hub not placed yet. Without a "chain" key nothing changes.
+## "rest"} for every main-path hub not placed yet. Without the file nothing changes.
 static func own_chain(p: String) -> Dictionary:
-	var path: String = str(PlanetCfg.value(p, "chain", "")) if PlanetCfg.has(p) else ""
-	if path == "" or not FileAccess.file_exists(path):
-		return {}
-	var d: Variant = Economy.read_json(path)
-	return d if d is Dictionary else {}
+	return PlanetFiles.read(p, "route.json")
 
 
 ## The own chain's objectives with the {"hub": k} / {"hubs": "rest"} markers filled in.

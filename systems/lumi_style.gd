@@ -772,6 +772,16 @@ static func laser_of(model: Node) -> Color:
 	return model.get_meta("lumi_laser", PatchModel.glow_of(str(model.get("variant"))))
 
 
+## The light of the worn look for the play screen's plates: light blue on a normal Lumi.
+## A white or grey light falls back to that blue, a dark one is lifted.
+static func hud_light() -> Color:
+	var c := col(current(), "glow")
+	if c.s < 0.25:
+		c = PatchModel.glow_of("aurora")
+	c.v = maxf(c.v, 0.8)
+	return Color(c, 1.0)
+
+
 static func eyes_of(model: Node) -> Color:
 	if model == null:
 		return Color(0.3, 0.88, 1.0)

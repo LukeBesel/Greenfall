@@ -234,6 +234,15 @@ landmark `name`, toasts) needs the six languages:
 `tools/l10n_merge_draft.py` (docs/LOCALIZATION.md). Blocks with `"dev": true` are skipped by
 the extractor, so Testworld's strings stay English and out of the catalog.
 
+### Step 8b. The planet's own folder and scenes
+
+- **Data**: a planet's blocks may live in its own folder, `data/planets/<id>/` (`planet.json`,
+  `homeward.json`, `story.json`, `chapters.json`, `route.json`), which go on top of the shared files
+  named in the steps above. The shared file still needs the planet's empty block, which sets the
+  order. Read them through `PlanetFiles` (core/planet_files.gd) only.
+- **Scenes**: `planet/planets/<id>/hooks.gd` plugs in the land between the bases (`outskirts`) and
+  the moment at 100% (`finish`). What each receives is at the top of `core/planet_hooks.gd`.
+
 ### Step 9. Checks
 
 Run them one at a time (one godot process at a time on this box):

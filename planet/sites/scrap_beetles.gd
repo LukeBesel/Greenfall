@@ -434,7 +434,7 @@ func _impact(at: Vector3) -> void:
 	if claim(GameState.flags, cell):
 		var pay := int(num("reward_parts"))
 		GameState.add_currency("parts", BigNum.from_float(pay))
-		FeelFx.parts_paid(lumi, pay)
+		CoinFlight.fly_parts(at, pay)
 		EventBus.toast.emit(tr("Scrap beetle cleared! +%d parts") % pay, "info")
 		Vfx.ring(at, 1.8, CYAN)
 	_clear()
@@ -518,7 +518,7 @@ func _spot(id: int) -> Vector3:
 	var globe := sites.so.globe
 	if globe.field and globe.field.materialized[id] == 0:
 		return Vector3.ZERO
-	if sites.hinterland and sites.hinterland.is_track_cell(id):
+	if sites.is_track_cell(id):
 		return Vector3.ZERO
 	var centre := globe.terrain.ground(globe.grid.centers[id])
 	var frame := SphereGrid.frame(globe.grid.centers[id])
