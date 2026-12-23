@@ -2568,6 +2568,18 @@ msgstr ""
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr ""
 
+#: story/eggs.gd:851
+msgid "A   P O S T E R   ·   %d  O F  %d"
+msgstr ""
+
+#: story/eggs.gd:858
+msgid "T I M E   C A P S U L E   ·   L E T T E R"
+msgstr ""
+
+#: story/eggs.gd:858
+msgid "A   C L I P B O A R D   ·   N O T E S"
+msgstr ""
+
 #: story/eggs.gd:870
 msgid "SOLD OUT"
 msgstr ""
@@ -2674,6 +2686,22 @@ msgstr ""
 
 #: story/free_play.gd:27
 msgid "Or first start a crew at %s. The rocket goes there."
+msgstr ""
+
+#: story/free_play.gd:33
+msgid "Or clean on. It counts once you have %s from %s."
+msgstr ""
+
+#: story/free_play.gd:34
+msgid "All clean here. Next, get %s on %s."
+msgstr ""
+
+#: story/free_play.gd:36
+msgid "Or clean on. The map marks what is still dirty."
+msgstr ""
+
+#: story/free_play.gd:37
+msgid "Or clean on. Your crews go where trash is left."
 msgstr ""
 
 #: story/free_play.gd:62
@@ -3290,6 +3318,10 @@ msgstr ""
 
 #: story/survey_route.gd:219
 msgid "Fly to %s for scrap to sell."
+msgstr ""
+
+#: story/treasures.gd:104
+msgid "A   L E T T E R"
 msgstr ""
 
 #: story/treasures.gd:314 tools/walk_treasures.gd:182

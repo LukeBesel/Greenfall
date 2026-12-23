@@ -330,3 +330,35 @@ func test_telescope_and_design_bonus_are_translated() -> void:
 		var t: Translation = load("res://locale/%s.po" % l)
 		for msg: String in [str(scope["name"]), str(scope["desc"]), "Robot design", "Pet"]:
 			assert_ne(str(t.get_message(msg)), "", "%s: %s" % [l, msg.left(30)])
+
+
+## The collector (tools/extract_strings.py) reads the one text of a tr() call. With two texts and an
+## "if" inside the call it finds neither, and both stay English in every language.
+func test_no_tr_call_holds_two_texts() -> void:
+	var two := RegEx.create_from_string("(?<!\\w)(?:tr|_t|_tr|translate)\\(\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s+if\\s(?:[^\"]|\"[^\"\\s]*\")*?\\selse\\s+\"(?:[^\"\\\\]|\\\\.)*\"\\s*\\)")
+	assert_not_null(two.search("x = tr(\"One here\" if a[\"b\"] else \"Two\")"), "the pattern sees the shape")
+	assert_null(two.search("x = tr(\"One here\") if a else tr(\"Two\")"))
+	var files: Array[String] = []
+	_game_scripts("res://", files)
+	assert_gt(files.size(), 200, "the scan found the game's scripts")
+	for path: String in files:
+		for m: RegExMatch in two.search_all(FileAccess.get_file_as_string(path)):
+			fail_test("%s: %s" % [path, m.get_string().left(80)])
+
+
+## The small capitals over a paper (ui/document_view.gd), for the papers which are not memory shards.
+func test_paper_headers_are_translated() -> void:
+	for l: String in FULL:
+		var t: Translation = load("res://locale/%s.po" % l)
+		for msg: String in ["A   P O S T E R   ·   %d  O F  %d", "T I M E   C A P S U L E   ·   L E T T E R",
+				"A   C L I P B O A R D   ·   N O T E S", "A   L E T T E R"]:
+			assert_ne(str(t.get_message(msg)), "", "%s: %s" % [l, msg])
+
+
+func _game_scripts(dir: String, out: Array[String]) -> void:
+	for f: String in DirAccess.get_files_at(dir):
+		if f.ends_with(".gd"):
+			out.append(dir.path_join(f))
+	for d: String in DirAccess.get_directories_at(dir):
+		if not d.begins_with(".") and not (dir == "res://" and d in ["addons", "tests", "tools", "build"]):
+			_game_scripts(dir.path_join(d), out)

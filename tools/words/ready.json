@@ -167,6 +167,30 @@
   "pt_BR": "8 projetos de pesquisa",
   "zh_CN": "8 个研究项目"
  },
+ "A   C L I P B O A R D   ·   N O T E S": {
+  "de": "E I N   K L E M M B R E T T   ·   N O T I Z E N",
+  "es": "U N   P O R T A P A P E L E S   ·   N O T A S",
+  "fr": "U N   P O R T E - B L O C   ·   N O T E S",
+  "ja": "ク リ ッ プ ボ ー ド   ·   メ モ",
+  "pt_BR": "U M A   P R A N C H E T A   ·   A N O T A Ç Õ E S",
+  "zh_CN": "写 字 板   ·   笔 记"
+ },
+ "A   L E T T E R": {
+  "de": "E I N   B R I E F",
+  "es": "U N A   C A R T A",
+  "fr": "U N E   L E T T R E",
+  "ja": "手 紙",
+  "pt_BR": "U M A   C A R T A",
+  "zh_CN": "一 封 信"
+ },
+ "A   P O S T E R   ·   %d  O F  %d": {
+  "de": "E I N   P L A K A T   ·   %d  V O N  %d",
+  "es": "U N   C A R T E L   ·   %d  D E  %d",
+  "fr": "U N E   A F F I C H E   ·   %d  S U R  %d",
+  "ja": "ポ ス タ ー   ·   %d / %d",
+  "pt_BR": "U M   C A R T A Z   ·   %d  D E  %d",
+  "zh_CN": "海 报   ·   %d / %d"
+ },
  "A Bot Bay next. Workbench, Build tab.": {
   "de": "Als Nächstes eine Bot-Bucht. Werkbank, Tab „Bauen“.",
   "es": "Ahora, una Bahía de robots. Banco de trabajo, pestaña Construir.",
@@ -5582,6 +5606,14 @@
   "ja": "折り返し操車場。線路がジグザグに斜面を登っているよ。",
   "pt_BR": "O Pátio das Curvas. O trilho sobe a encosta em zigue-zague.",
   "zh_CN": "折返车场。轨道沿着坡道之字形往上爬。"
+ },
+ "T I M E   C A P S U L E   ·   L E T T E R": {
+  "de": "Z E I T K A P S E L   ·   B R I E F",
+  "es": "C Á P S U L A   D E L   T I E M P O   ·   C A R T A",
+  "fr": "C A P S U L E   T E M P O R E L L E   ·   L E T T R E",
+  "ja": "タ イ ム カ プ セ ル   ·   手 紙",
+  "pt_BR": "C Á P S U L A   D O   T E M P O   ·   C A R T A",
+  "zh_CN": "时 间 胶 囊   ·   信"
  },
  "Take the crate to the Ferry Crane: %d / %d": {
   "de": "Bring die Kiste zum Fährkran: %d / %d",

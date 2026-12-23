@@ -101,7 +101,7 @@ static func set_doc(pid: String) -> Dictionary:
 	var s: Dictionary = planet_cfg(pid).get("set", {})
 	if s.is_empty() or not set_done(pid):
 		return {}
-	return {"kind": "letter", "header": "A   L E T T E R", "title": TranslationServer.translate(str(s.get("title", ""))),
+	return {"kind": "letter", "header": TranslationServer.translate("A   L E T T E R"), "title": TranslationServer.translate(str(s.get("title", ""))),
 		"body": TranslationServer.translate(str(s.get("body", "")))}
 
 
