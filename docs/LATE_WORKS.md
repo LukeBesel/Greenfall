@@ -62,3 +62,11 @@ triangles and build time. Flags: `--night=1`, `--low=1`, `--planet=ochre`.
 `tools/walk_late_works.gd` buys everything in the real game; its head lists the commands (every purchase, reload,
 a crash in a purchase film, a trip to another planet, the rides, pictures and clips). `tools/late_ride_test.tscn`
 runs a ride on round test ground. `tests/test_late_works.gd` checks the data and the rules.
+
+## Tidewell, Rime, Anvil
+Built like Ochre's, nine works, all in `data/late_works.json`; models in `planet/late/<planet>/`.
+
+- Several of them use Ochre's helpers (`night_sun_geo.gd`, `palm_house_geo.gd`, `palm_house_plants.gd`, `palm_house_leaf.gdshader`): keep those.
+- Bases stand on a flat plateau about 130 m wide, then the globe curves away. A model that reaches further asks `opts.ground` for the real height (see `kite_flight.gd`).
+- Keep free on Tidewell: `Museum.ground("tidewell")`, the Pan Light, the mail boat's landing and lane, the bund of the home yard.
+- Rime's prices rest on a provisional income (1M Ice a minute). Set them again once the planet's pace is final.
