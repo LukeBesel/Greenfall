@@ -317,23 +317,23 @@ msgstr "Base melhorada: %s. Novo para construir: %s."
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Purificador de Ar construído. Agora o céu limpa mais rápido."
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "BALANÇA"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "POSTO %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  CONTÊINER GRANDE"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "POSTO %d  ·  ONLINE"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "RECARGA"
 
@@ -1258,75 +1258,75 @@ msgstr "+1 SEMENTE"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "Uma semente velha e seca, ainda lacrada na casca. O lixo esconde algumas dessas."
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumi está de volta no pátio."
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi não sabe nadar. Com os Jatos de flutuação da bancada ele flutua sobre os lagos."
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Pegue a lata de sementes primeiro: siga o feixe até a estufa."
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "Ainda sem sementes. Continue limpando."
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Sem sementes. Plantas florindo dão mais."
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Plante primeiro: aperte  {tool_plant}  para a semente"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "Regador vazio. Reabasteça na base."
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Limpe este hexágono primeiro. Sementes precisam de chão limpo."
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "Já tem algo crescendo aqui. Tente um lugar livre."
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma. Tente os canteiros da estufa."
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma."
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Seu baú está vazio. Pegue um pouco de lixo primeiro."
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "FARDO PERFEITO  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "ABARROTADO  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "PURO  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "SEQUÊNCIA"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "FARDO PRONTO"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -19965,6 +19965,30 @@ msgstr "Tidewell. Você guardou uma semente em segurança por 300 anos, Lumi. Ou
 #: data/story_arc.json:planets.tidewell.leave
 msgid "The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."
 msgstr "O mangue tem folhas novas. Achei algo nos registros. Os mineradores venderam o calor de Rime."
+
+#: data/story_arc.json:planets.tidewell.letter
+msgid "Pim's grandad said the sea would come back if someone gave it a reason. He was right about that."
+msgstr "O avô do Pim dizia que o mar voltaria se alguém desse um motivo a ele. Ele tinha razão."
+
+#: data/story_arc.json:planets.tidewell.three_quarters
+msgid "The water is clear down to the sand. I can see the old boat lanes from up here."
+msgstr "A água está clara até a areia. Daqui de cima dá para ver as antigas rotas dos barcos."
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "Here comes the tide, Lumi. Nothing in it but water."
+msgstr "Lá vem a maré, Lumi. Só com água, mais nada."
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "Look at the reef. Every light down there is something alive."
+msgstr "Olhe o recife. Cada luz lá embaixo é algo vivo."
+
+#: data/story_arc.json:planets.tidewell.finish
+msgid "The harbour radio can stop calling now. Someone came."
+msgstr "O rádio do porto já pode parar de chamar. Alguém veio."
+
+#: data/story_arc.json:planets.tidewell.finish_toast
+msgid "Tidewell is clean. The tide comes in clear and the reef is lit."
+msgstr "Tidewell está limpo. A maré chega clara e o recife está iluminado."
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_2.why
 msgid "Wake the Quay Pump to push clean water through the mangroves."
