@@ -1,8 +1,8 @@
 # QA log (second Claude owns this file)
 
-## Update, 23 December 2026 (cloud, `team/qa` on top of `team/lead` 7139f6ab1)
+## Update, 23 December 2026 (cloud, `team/qa` 127b7a467, with `team/lead` 3115194cf merged)
 
-- **Requests 8 and 11, the empty stretch: much better.** One new run from minute 15: the west bank was done at 43.9, Juno offered the Depot at 50.6 and it was bought at 51.3. The gap is 8.1 minutes (43.3 to 51.3), down from 14.3. The next one, the walk to Garden Row, is 5.7 minutes.
+- **Requests 8 and 11, the empty stretch: much better.** One new run from minute 15 on `127b7a467`: the west bank was done at 43.6, Juno offered the Depot at 50.3 and it was bought at 51.3. The gap is 8.1 minutes (43.2 to 51.3), down from 14.3. The next one, the walk to Garden Row, is 5.7 minutes.
 - **Request 12, the unpaid outpost: a player can hit it (QA-007).** Fixed. That it is what happened in the lead's run is likely, not proven.
 - **Request 13, money after the ending: fixed (QA-008).** See the table. The cleaning is the same, block for block.
 - **Memory during idle play: not a leak.** With robots and base keepers frozen for 409 seconds, static memory rose 0.2 MB. It grows about 22 KB for each block cleaned, plus about 4 MB when a song plays for the first time. A fully clean planet should add very roughly 100 MB (estimate). Not measured: graphics memory, travel, menus. The largest part, `Garden._paving`, could be packed to save about 24 MB in this save if memory gets tight.
@@ -14,7 +14,7 @@
 | Minute 155.2 | 2,816 | 19.45 million | 8.75 million |
 | Minute 191.5 | 4,291 | 41.7 million (minute 192) | 12.70 million |
 
-Unit tests on this build: 3,873, none failing in the end, 2 retired and 1 without a check. 40 failed at first because the textures in my checkout were not imported; the eight files they were in passed after a new import. The full suite was not repeated.
+Full unit suite on `127b7a467`, after merging the lead's newest code: 3,906 tests, 3,904 passed, 0 failed, 2 retired. The idle runs are one each, before (`2b6534dc6`) and after the fix, on slightly different code.
 
 ## Summary, 22 December 2026, second pass (cloud run, no graphics card)
 
