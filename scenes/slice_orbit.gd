@@ -65,7 +65,9 @@ func build(p_world: Node3D) -> void:
 	var calls := {}
 	var calls_task := -1
 	if BuildBudget.active() and not Audio.has_sound("glasswing_call"):
-		calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
+		calls = MadeSounds.group("native")
+		if calls.is_empty():
+			calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
 	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
 	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
 	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
@@ -75,15 +77,7 @@ func build(p_world: Node3D) -> void:
 		await ShaderPreheat.run(pid)
 		BuildBudget.step("graphics preparation")
 	if not OrbitPreload.one_at_a_time():
-		var files := JunkLooks.files()
-		for m: String in ["diff", "nor_gl", "arm"]:
-			files.append(AssetLib.TEX_DIR % ["dirt", "dirt", m])
-		for id: String in [CityView.APT, CityView.FAC, "modular_fire_escape"]:
-			files.append(AssetLib.MODEL_DIR % [id, id])
-		for t: String in ["litter_atlas", "litter_normal"]:
-			files.append("res://art/models/junk/%s.png" % t)
-		files.append(FaunaModels.BAKED)
-		BuildBudget.ahead(files)
+		BuildBudget.ahead(OrbitPreload.build_files())
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	OrbitPreload.snapshot_ahead()  # beside the planet's survey, which this thread only waits for
 	var spec: Dictionary = GlobeSpec.of(pid)
@@ -270,6 +264,7 @@ func build(p_world: Node3D) -> void:
 	await BuildBudget.join(ck_task)  # [v5load]
 	if calls_task >= 0:
 		await BuildBudget.join(calls_task)
+	if not calls.is_empty():
 		FaunaNativeSounds.ensure(calls)
 	if snd_task >= 0:
 		await BuildBudget.join(snd_task)
@@ -327,6 +322,7 @@ func build(p_world: Node3D) -> void:
 	await globe.refresh_junk_async()
 	BuildBudget.sub(0.95)
 	OrbitPreload.done()  # [v5load] the surface copies the worker mesh tasks read
+	FirstPicture.let_go()
 	globe.stats["junk_fill_ms"] = Time.get_ticks_msec() - t3
 	BuildBudget.lap("orbit junk fill")
 	BuildBudget.step("junk")

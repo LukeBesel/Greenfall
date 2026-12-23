@@ -332,9 +332,6 @@ static func finish_pending() -> void:
 	_groups.clear()
 	_task_refs.clear()
 	_group_refs.clear()
-	for path: String in _fetching:  # [v6qa]
-		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			ResourceLoader.load_threaded_get(path)
 	_fetching.clear()
 	FileLine.drop()
 

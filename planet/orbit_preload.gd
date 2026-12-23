@@ -295,6 +295,48 @@ static func start() -> int:
 	return _paths.size() + _serial.size()
 
 
+## Every file the title and the first world ask for, for data/first_files.json (tools/first_start/files.gd):
+## autoload/FirstPicture.gd reads them while the scripts compile.
+static func first_files() -> PackedStringArray:
+	var out := PackedStringArray()
+	var ids := PackedStringArray(TitleModels.PLACED)
+	ids.append_array(_junk_ids())
+	var pictures := PackedStringArray()
+	for e: Variant in _shared():
+		if str(e).begins_with("tex:"):
+			pictures.append(str(e).substr(4))
+		else:
+			ids.append(_model_of(str(e)))
+	ids.append_array(model_ids())
+	for id: String in ids:
+		out.append(AssetLib.MODEL_DIR % [id, id])
+	out.append_array(build_files())
+	out.append_array(YardModels.PATHS)
+	out.append_array(pictures)
+	var once := PackedStringArray()
+	for path: String in out:
+		if not once.has(path) and ResourceLoader.exists(path):
+			once.append(path)
+	return once
+
+
+## What the build fetches one by one: asked for all together at its start.
+static func build_files() -> PackedStringArray:
+	var files := JunkLooks.files()
+	for m: String in ["diff", "nor_gl", "arm"]:
+		files.append(AssetLib.TEX_DIR % ["dirt", "dirt", m])
+	for id: String in [CityView.APT, CityView.FAC, "modular_fire_escape"]:
+		files.append(AssetLib.MODEL_DIR % [id, id])
+	for t: String in ["litter_atlas", "litter_normal"]:
+		files.append("res://art/models/junk/%s.png" % t)
+	files.append(FaunaModels.BAKED)
+	for f: String in ShopBay.FILES:
+		files.append(ShopBay.FILE % f)
+	files.append(RobotVisual.WORKERS_PATH)
+	files.append_array(RobotVisual.CREW_PATHS)
+	return files
+
+
 ## Wait for the requests (normally long done) and hold the results.
 static func finish() -> void:
 	await _open_serial()  # recording or an abbreviated build can skip warm()

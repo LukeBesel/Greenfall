@@ -1,28 +1,31 @@
 class_name FileLine
-## The files a loading screen asks for all at once, a few at a time. A model's file makes its shaders
-## as it loads, and Godot compiles each on another worker thread while the loader thread waits for it.
-## With every model asked for at once all the workers were loader threads, each waiting for a free one:
-## the game stood still for good (seen on 10 cores; sampled 22 Dec 2026). At most half load here.
+## The files a loading screen asks for all at once, a few at a time, each on a thread of its own.
+## Not on Godot's worker threads (ResourceLoader.load_threaded_request): a model's file makes its shaders
+## and pipelines as it loads, on other workers, and waits for them. With every model asked for at once all
+## the workers were loader threads, each waiting for a free one: the game stood still for good (seen on 10
+## cores; sampled 22 Dec 2026). And Godot lets a third of the workers load at most, one on a small
+## computer, so a start's files came in one after another.
+## Names nothing of the game: autoload/FirstPicture.gd uses it before the scripts are compiled.
 
 static var _next: PackedStringArray = []  # not asked for yet
-static var _now: PackedStringArray = []  # loading
+static var _now: Dictionary = {}  # path -> its Thread
+static var _done: Dictionary = {}  # path -> Resource, until it is taken
 
 
 static func most() -> int:
-	var workers: int = ProjectSettings.get_setting("threading/worker_pool/max_threads", -1)
-	return clampi((workers if workers > 0 else OS.get_processor_count()) / 2, 1, 5)
+	return clampi(OS.get_processor_count() / 2, 1, 5)
 
 
 ## False where there is nothing to wait for: it is in memory already, or missing.
 static func ask(path: String) -> bool:
-	if _next.has(path):
+	if _next.has(path) or _now.has(path) or _done.has(path):
 		return true
 	if ResourceLoader.has_cached(path) or not ResourceLoader.exists(path):
 		return false
 	_next.append(path)
 	move()
-	var tree: SceneTree = Engine.get_main_loop()
-	if not _next.is_empty() and not tree.process_frame.is_connected(move):
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree and not tree.process_frame.is_connected(move):
 		tree.process_frame.connect(move)
 	return true
 
@@ -33,9 +36,8 @@ static func busy(path: String) -> bool:
 	if at > 0:
 		_next.remove_at(at)
 		_next.insert(0, path)
-	if at >= 0:
-		move()
-	return _next.has(path) or ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS
+	move()
+	return _next.has(path) or _now.has(path)
 
 
 ## The file, once: waits here if it is still on its way.
@@ -43,28 +45,58 @@ static func take(path: String) -> Resource:
 	var at: int = _next.find(path)
 	if at >= 0:
 		_next.remove_at(at)
-	if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-		return load(path)
-	return ResourceLoader.load_threaded_get(path)
+	if _now.has(path):
+		_finish(path)
+	var r: Resource = _done.get(path)
+	_done.erase(path)
+	return r if r else load(path)
 
 
-## Nobody wants what has not started (the game quits).
-static func drop() -> void:
+## Every file that is in and that nobody has taken: path -> Resource.
+static func take_all() -> Dictionary:
+	var out: Dictionary = _done
+	_done = {}
+	return out
+
+
+## What has not started stays unread.
+static func forget_next() -> void:
 	_next.clear()
 
 
-## The next ones start as the ones before them come in.
+## Nobody wants what has not started; what has is waited for (the game quits: a thread left alone crashes it).
+static func drop() -> void:
+	_next.clear()
+	for path: String in _now.keys():
+		_finish(path)
+	_done.clear()
+
+
+## Main thread, while it waits: the next ones start as the ones before them come in.
 static func move() -> void:
-	if _now.is_empty() and _next.is_empty():
-		return
-	for i: int in range(_now.size() - 1, -1, -1):
-		if ResourceLoader.load_threaded_get_status(_now[i]) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			_now.remove_at(i)
+	for path: String in _now.keys():
+		if not (_now[path] as Thread).is_alive():
+			_finish(path)
 	while not _next.is_empty() and _now.size() < most():
 		var path: String = _next[0]
 		_next.remove_at(0)
-		if ResourceLoader.load_threaded_request(path, "", false) == OK:
-			_now.append(path)
-	var tree: SceneTree = Engine.get_main_loop()
-	if _next.is_empty() and tree.process_frame.is_connected(move):
+		var thread := Thread.new()
+		if thread.start(_read.bind(path)) == OK:
+			_now[path] = thread
+	var tree := Engine.get_main_loop() as SceneTree
+	if _next.is_empty() and _now.is_empty() and tree and tree.process_frame.is_connected(move):
 		tree.process_frame.disconnect(move)
+
+
+static func _read(path: String) -> Resource:
+	return load(path)
+
+
+## The renderer goes on taking the thread's orders: it waits for the answers.
+static func _finish(path: String) -> void:
+	var thread: Thread = _now[path]
+	while thread.is_alive():
+		RenderingServer.force_sync()
+		OS.delay_usec(200)
+	_done[path] = thread.wait_to_finish()
+	_now.erase(path)
