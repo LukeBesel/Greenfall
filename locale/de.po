@@ -4744,7 +4744,7 @@ msgstr "%s summt den Setzlingen etwas vor. Der Ruhestand steht ihm."
 msgid "%s points proudly at a new bud."
 msgstr "%s zeigt stolz auf eine neue Knospe."
 
-#: systems/extras/radio.gd:238 tools/orbit_roundtrip.gd:590
+#: systems/extras/radio.gd:238 tools/orbit_roundtrip.gd:591
 msgid "E   Play the CD in the radio"
 msgstr "E   CD im Radio abspielen"
 
