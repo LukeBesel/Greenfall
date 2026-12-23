@@ -107,7 +107,7 @@ static func boulders(variant: int, restored: bool, far: bool) -> ArrayMesh:
 		var a: float = TAU * i / n + rng.randf() * 0.8
 		var r: float = big * (1.0 if i == 0 else rng.randf_range(0.28, 0.62))
 		var d: float = 0.0 if i == 0 else big * rng.randf_range(0.95, 1.35)
-		_block(s, Vector3(cos(a) * d, r * 0.12, sin(a) * d), Vector3(r * rng.randf_range(0.95, 1.2), r * rng.randf_range(0.7, 0.95), r), 900 + variant * 50 + i, far, Vector3(rng.randf_range(-0.2, 0.2), 0, rng.randf_range(-0.2, 0.2)))
+		_block(s, Vector3(cos(a) * d, -r * 0.08, sin(a) * d), Vector3(r * rng.randf_range(0.95, 1.2), r * rng.randf_range(0.7, 0.95), r), 900 + variant * 50 + i, far, Vector3(rng.randf_range(-0.2, 0.2), 0, rng.randf_range(-0.2, 0.2)), true)
 	return s.mesh(material(0.0, 0.0, 0.5 if restored else 0.0, 0.9))
 
 
@@ -233,7 +233,7 @@ static func _loft(s: Stone, path: Array, sides: int, seed_: int, rough: float, f
 
 
 ## A block of stone: a ball cut by flat joints, its corners a little worn.
-static func _block(s: Stone, at: Vector3, size: Vector3, seed_: int, far: bool, tip: Vector3 = Vector3.ZERO) -> void:
+static func _block(s: Stone, at: Vector3, size: Vector3, seed_: int, far: bool, tip: Vector3 = Vector3.ZERO, bedded: bool = false) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_ * 7 + 3
 	var planes: Array[Vector3] = []
@@ -259,6 +259,9 @@ static func _block(s: Stone, at: Vector3, size: Vector3, seed_: int, far: bool, 
 					p -= planes[i] * over
 			var nz: float = n.get_noise_3dv(p * 1.4)
 			p *= 1.0 + nz * 0.09
+			if bedded and p.y < 0.0:  # lies IN the sand: no underside to look under
+				var wide: float = 1.0 - p.y * 0.55
+				p = Vector3(p.x * wide, p.y, p.z * wide)
 			var w: Vector3 = at + bs * (p * size)
 			s.v.append(w)
 			s.c.append(Color(clampf(p.length() * 1.6 - 1.1 + nz, 0.0, 1.0), clampf(0.45 + (w.y - at.y) / size.y * 0.5 + 0.3, 0.2, 1.0), sd))

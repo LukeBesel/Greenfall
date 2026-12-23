@@ -101,6 +101,16 @@ void fragment() {
 		col = mix(col, vec3(0.07, 0.085, 0.03), weed * 0.8);
 		rough = mix(rough, 0.38, wet);
 	}
+	else {
+		// A boulder ashore: pits and pale scars, lichen in rounds, sand and damp drawn up its foot.
+		float pit = n3(opos * 6.0) * 0.6 + n3(opos * 15.0) * 0.4;
+		col *= 0.7 + 0.45 * pit;
+		float spot = n3(opos * 4.3 + vcol.b * 31.0) + (n3(opos * 17.0) - 0.5) * 0.4;
+		float lichen = smoothstep(0.72, 0.8, spot) * smoothstep(-0.1, 0.5, n.y);
+		col = mix(col, mix(vec3(0.42, 0.42, 0.33), vec3(0.33, 0.26, 0.1), step(0.5, n3(opos * 0.9 + 17.0))) * (0.7 + 0.5 * pit), lichen * 0.7 * (1.0 - grown));
+		float foot = 1.0 - smoothstep(0.05, 0.55, opos.y + (n3(opos * 3.0) - 0.5) * 0.35);
+		col = mix(col, vec3(0.085, 0.068, 0.048) * (0.7 + 0.6 * pit), foot * 0.85);
+	}
 	ALBEDO = col;
 	ROUGHNESS = rough;
 	SPECULAR = 0.35;
