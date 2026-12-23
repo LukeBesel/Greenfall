@@ -214,9 +214,7 @@ func _add_line(u: Dictionary) -> void:
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(words)
 	var kind := tr(str(Economy.robots.get(u.type, {}).get("name", u.type)))
-	var who := UITheme.label("%s  ·  %s" % [u.name, kind], 16, UITheme.CREAM)
-	who.clip_text = true
-	who.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var who := BenchKit.body("%s  ·  %s" % [u.name, kind], UITheme.CREAM, 16)
 	words.add_child(who)
 	var doing := BenchKit.body("", UITheme.MUTED, 15)
 	words.add_child(doing)

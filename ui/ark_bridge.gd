@@ -94,7 +94,7 @@ func _rebuild(gain: int = 0) -> void:
 	_root.add_child(margin)
 	# On a very wide screen the page stays in the middle.
 	var fit := func() -> void:
-		var side: int = maxi(48, int((_root.size.x - MAX_W) * 0.5))
+		var side: int = maxi(48 if _root.size.x >= 1000.0 else 24, int((_root.size.x - MAX_W) * 0.5))
 		margin.add_theme_constant_override("margin_left", side)
 		margin.add_theme_constant_override("margin_right", side)
 	margin.resized.connect(fit)
@@ -129,7 +129,7 @@ func _rebuild(gain: int = 0) -> void:
 	var wl := VBoxContainer.new()
 	wl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	wl.size_flags_stretch_ratio = 1.25
-	wl.custom_minimum_size = Vector2(420, 0)
+	wl.custom_minimum_size = Vector2(380, 0)
 	wl.add_theme_constant_override("separation", 8)
 	cols.add_child(wl)
 	wl.add_child(UITheme.label(tr("WORLDS"), 13, UITheme.MUTED))
@@ -148,7 +148,7 @@ func _rebuild(gain: int = 0) -> void:
 	# Heirlooms
 	var hl := VBoxContainer.new()
 	hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hl.custom_minimum_size = Vector2(340, 0)
+	hl.custom_minimum_size = Vector2(300, 0)
 	hl.add_theme_constant_override("separation", 8)
 	cols.add_child(hl)
 	hl.add_child(UITheme.label(tr("HEIRLOOMS  ·  KEPT ON EVERY WORLD"), 13, UITheme.MUTED))
