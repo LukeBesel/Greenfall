@@ -376,6 +376,7 @@ const E_POINT_M: float = 1.0
 ## any heading).
 const SLED_POST_SIZE := Vector2(0.7, 0.7)
 const SLED_PARK_SIZE := Vector2(1.8, 1.8)
+const SCRUBBER_SIZE := Vector2(1.45, 1.6)  # YardSite's body for one Air Scrubber
 
 
 ## A base's machines, the marked spots they are built on, their E points and the rocket's pad take
@@ -400,7 +401,7 @@ func _near_anchor(p: Vector3) -> bool:
 			var a: Vector3 = to_local(so.call("yard_point", nm))
 			if Vector2(a.x - p.x, a.z - p.z).length() < ANCHOR_M:
 				return true
-		return false
+		return orbit != null and _later_machine(orbit, sm, p)
 	var fy: FarYard = FarYard.of(world)
 	if fy == null:
 		return false
@@ -415,6 +416,25 @@ func _near_anchor(p: Vector3) -> bool:
 	if dep and dep.is_inside_tree():
 		if _flat_m(to_local(dep.global_position), p) < ANCHOR_M or _flat_m(to_local(dep.bin_world()), p) < ANCHOR_M:
 			return true
+	return false
+
+
+## Machines of the home yard that can still be bought when Garden Mode is open, on spots nothing
+## marks: the next Air Scrubbers, the recycler, the generator and the Bot Fabricator. They went up
+## inside a statue that stood there.
+func _later_machine(orbit: SliceOrbit, sm: SiteManager, p: Vector3) -> bool:
+	for nm: String in ["generator", "fabricator"]:
+		if _flat_m(to_local(orbit.yard_point(nm)), p) < ANCHOR_M:
+			return true
+	var st: Stations = Stations.of(world)
+	if st and _flat_m(to_local(st.to_global(st.recycler_at)), p) < ANCHOR_M:
+		return true
+	var yard: SitePrefab = sm.prefab(0) if sm else null
+	var hub := world.get("hub") as Hub
+	if yard and hub:
+		for i: int in int(hub.scrubber_def().get("max", 0)):
+			if _in_spot(yard.global_transform * YardSite.scrubber_xf(i), SCRUBBER_SIZE, p):
+				return true
 	return false
 
 

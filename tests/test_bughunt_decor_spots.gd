@@ -79,6 +79,32 @@ func test_home_rocket_pad_and_bot_bay_spot_take_no_decor() -> void:
 		assert_eq(_why(t, bay), _machines(), "%s on the home Bot Bay spot" % t)
 
 
+## Bought after Garden Mode has opened, on spots nothing marks: the machine stood inside the statue.
+func test_home_spots_of_machines_still_to_be_bought_take_no_decor() -> void:
+	var so: SliceOrbit = _so()
+	var yard: Transform3D = so.sites.sm.prefab(0).global_transform
+	var st: Stations = Stations.of(_world)
+	assert_not_null(st, "the home base has its stations")
+	if st == null or _decor() == null:
+		return
+	var spots: Dictionary = {"generator": so.yard_point("generator"), "Bot Fabricator": so.yard_point("fabricator"),
+		"recycler": st.to_global(st.recycler_at)}
+	for i: int in 6:
+		spots["Air Scrubber %d" % (i + 1)] = yard * YardSite.scrubber_xf(i).origin
+	assert_eq(int((_world.get("hub") as Hub).scrubber_def()["max"]), 6)
+	for nm: String in spots:
+		for t: String in SOLID:
+			assert_eq(_why(t, spots[nm]), _machines(), "%s on the %s's spot" % [t, nm])
+	# The yard itself still takes some.
+	var d: Decor = _decor()
+	var free_cells: int = 0
+	for x: int in range(-9, 10):
+		for z: int in range(-9, 10):
+			if not d._near_anchor(Vector3(x + 0.5, 0.0, z + 0.5)):
+				free_cells += 1
+	assert_gt(free_cells, 40, "room is left on the pad")
+
+
 func test_far_base_build_spots_and_pad_take_no_decor() -> void:
 	var sites: OrbitSites = _so().sites
 	assert_true(await sites.hop_to(FAR), "the hop to base %d" % FAR)
