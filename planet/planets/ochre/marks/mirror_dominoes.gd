@@ -100,10 +100,10 @@ func _process(delta: float) -> void:
 		_mm.set_instance_transform(k, tile_xf(_path[k], lean(_t - _down[k], _t - _up[k])))
 		if before < _down[k] + FALL_S and _t >= _down[k] + FALL_S:
 			_landed(k)
+	for i: int in _letters.size():
+		_letters[i].visible = _t >= _down[n - _letters.size() + i] + FALL_S and _up[n - 1] == NEVER
 	if _t > _over + LIE_S and _up[n - 1] == NEVER:
 		P.sound("oc_domino_rise", "servo", _xf.origin, 0.8, -14.0)
-		for l3: Label3D in _letters:
-			l3.visible = false
 		for k: int in n:
 			_up[k] = _t + 0.05 * (n - 1 - k)  # the last one first, or they would lean on each other
 	elif _up[0] != NEVER and _t > _up[0] + RISE_S:
@@ -121,9 +121,6 @@ func _touch(l: Vector2) -> void:
 
 
 func _landed(k: int) -> void:
-	var first: int = _path.size() - _letters.size()
-	if k >= first:
-		_letters[k - first].visible = true
 	if k % 2 == 0:
 		P.sound("oc_domino", "tick", _xf * _path[k].origin, 0.7 + 0.5 * k / _path.size(), -12.0)
 	if k == _path.size() - 1:
@@ -178,7 +175,7 @@ static func tiles(at: Array[Transform3D]) -> MultiMeshInstance3D:
 	var coats: Array[Color] = [Color("#a3372a"), Color("#2f7f7c"), Color("#d99a1c"), Color("#3b5f8a"), Color("#5d7a35")]
 	for k: int in at.size():
 		mm.set_instance_transform(k, at[k])
-		mm.set_instance_color(k, (coats[floori(k / 11.0) % 5] if k < at.size() - LAST_ROW else Color("#e6d9bd")).srgb_to_linear())
+		mm.set_instance_color(k, (coats[floori(k / 11.0) % 5].lightened(0.15) if k < at.size() - LAST_ROW else Color("#e6d9bd")).srgb_to_linear())
 	var mi := MultiMeshInstance3D.new()
 	mi.multimesh = mm
 	mi.custom_aabb = AABB(Vector3(-9, -1, -7), Vector3(18, 3, 14))
