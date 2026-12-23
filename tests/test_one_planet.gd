@@ -252,8 +252,9 @@ func test_with_the_planets_open_everything_is_back() -> void:
 		Tunes.listed_artists().size(), Research.shown_ids().size(), Codex.curiosities().size(), Achievements.shown_defs().size()]
 	_open_planets()
 	assert_false(OnePlanet.on())
-	assert_eq(Codex.total(), Codex.entries().size())
-	assert_eq(Codex.shown().size(), Codex.entries().size())
+	var there: Array = Codex.entries().filter(func(e: Dictionary) -> bool: return not Codex.gone(str(e["key"])))
+	assert_eq(Codex.total(), there.size(), "all but the wrecks no planet places")
+	assert_eq(Codex.shown().size(), there.size())
 	assert_eq(Codex.categories().size(), (Codex.cfg()["categories"] as Array).size())
 	assert_gt(Codex.total("homeward"), 0)
 	GameState.flags["codex"] = ["homeward:charter", "junk:metal"]

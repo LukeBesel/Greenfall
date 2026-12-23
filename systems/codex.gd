@@ -27,16 +27,24 @@ static func categories() -> Array:
 	return all.filter(func(c: Dictionary) -> bool: return not OnePlanet.codex_hidden(str(c["id"])))
 
 
-## [one planet] The entries the Codex lists, in display order: entries() without the hidden ones.
-## entries() itself stays whole, so a save that holds a hidden entry still loads and unlocks.
+## The entries the Codex lists, in display order: entries() without the hidden ones ([one planet])
+## and the wrecks nobody can find any more (gone()). entries() itself stays whole, so a save that
+## holds such an entry still loads and unlocks.
 static func shown() -> Array[Dictionary]:
-	if not OnePlanet.on():
-		return entries()
+	var closed: bool = OnePlanet.on()
 	var out: Array[Dictionary] = []
 	for e: Dictionary in entries():
-		if not OnePlanet.codex_hidden(str(e["key"])):
+		var key: String = str(e["key"])
+		if not gone(key) and not (closed and OnePlanet.codex_hidden(key)):
 			out.append(e)
 	return out
+
+
+## A wreck of the old flat districts that no planet places (data/codex.json "gone"). Listed, its page
+## and the count could never fill. A save that found it long ago keeps it.
+static func gone(key: String) -> bool:
+	var e: Variant = (cfg().get(key.get_slice(":", 0), {}) as Dictionary).get(key.get_slice(":", 1), {})
+	return e is Dictionary and bool((e as Dictionary).get("gone", false)) and not is_unlocked(key)
 
 
 ## All entries in display order: {key, cat, id, name, desc, hint}.
