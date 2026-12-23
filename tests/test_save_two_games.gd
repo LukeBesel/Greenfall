@@ -418,6 +418,26 @@ func test_a_new_game_begins_with_nothing_to_choose() -> void:
 	assert_almost_eq(_on_disk(), 1.0, 0.01)
 
 
+## A write of the title (a new name) that went to a side copy: what is opened next has nothing to do with it.
+func test_a_profile_opened_from_the_title_is_not_asked_about() -> void:
+	SaveManager.enabled = false
+	_other_profile()
+	CradleMode.profile["name"] = "Mine"
+	assert_false(CradleMode.save_profile())
+	assert_true(CradleMode.refresh_profile(), "Continue reads what the other window saved")
+	assert_eq(str(CradleMode.profile.get("name")), "Other")
+	SaveManager.enabled = true
+	assert_true(SaveManager.load_game())
+	assert_true(CradleMode.save_profile())
+	assert_true(SaveManager.save_game(false), "and it is simply the save")
+	assert_false(SaveManager.get("apart"))
+	_other_profile()
+	assert_false(CradleMode.save_profile())
+	SaveManager.set_profile(2)
+	CradleMode.reload_for_profile()
+	assert_true(CradleMode.save_profile(), "another profile has its own file")
+
+
 func test_the_demo_end_screen_goes_with_the_game() -> void:
 	assert_true("_to_title" in SaveManager)
 	if not "_to_title" in SaveManager:

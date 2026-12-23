@@ -597,7 +597,7 @@ func use_other_game() -> bool:
 	return true
 
 
-## The side copies are settled, or a new game begins (CradleMode.reset_all). The files stay.
+## The side copies are settled: answered, read again from the files, or a new game. The files stay.
 func drop_sides() -> void:
 	apart = false
 	_sides = {}
@@ -610,7 +610,7 @@ func rejoin() -> void:
 	finish_write()
 	if not apart:
 		return
-	drop_sides()
+	# Also forgets the side copies (drop_sides).
 	CradleMode.reload_for_profile()
 
 

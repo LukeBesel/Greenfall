@@ -948,6 +948,7 @@ static func restore_orphan(slot: int, picked_from_tie: bool = false) -> bool:
 ## [worlds2] After SaveManager.set_profile: read that save profile's Cradle profile and point the
 ## save slot at its current world.
 static func reload_for_profile() -> void:
+	SaveManager.drop_sides()  # memory follows the files again
 	if persist:
 		load_profile()
 	else:
