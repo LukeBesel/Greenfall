@@ -40,6 +40,11 @@ var _weather: FakeWeather
 var _sky: FakeSky
 
 
+func before_each() -> void:
+	get_tree().paused = false
+	await wait_process_frames(2)  # a pause another test left is let go by Audio a frame later
+
+
 func _start(planet: String, with_weather: bool = true) -> WeatherSounds:
 	_world = FakeWorld.new()
 	add_child_autofree(_world)

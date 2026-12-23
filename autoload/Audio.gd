@@ -430,7 +430,7 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	_next_player = (_next_player + 1) % _players.size()
 	_claim_player(p, tag == "film" or film_plays)
 	p.stream_paused = false
-	p.stream = list[pick_take(sound, list.size())]
+	p.stream = list[pick_take(key, list.size())]  # by tag: Lumi's own crunch must not make a robot's repeat itself
 	p.pitch_scale = maxf(0.05, pitch * (1.0 + _rng.randf_range(-jitter, jitter)))
 	p.volume_db = volume_db + trim + AreaSounds.gain_db(sound, tag)
 	p.bus = SoundCfg.bus_of(sound)  # UI sounds and animal calls have their own sliders

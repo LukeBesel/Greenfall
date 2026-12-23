@@ -50,7 +50,9 @@
   "ding": "Jingles", "hex_done": "Jingles",
   "coin": "Jingles",
   "sparkle": "Jingles",
-  "confirm": "UI",
+  "confirm": "Jingles",
+  "upgrade": "Jingles",
+  "bench_on": "Jingles",
   "buzz": "UI",
   "error": "UI",
   "song": "Ambience",
@@ -85,6 +87,10 @@
  "junk": {"voices": 6, "same_voices": 2, "slump_voices": 2, "gap_s": 0.05, "run_window_s": 0.5, "soften_db": 1.0, "soften_max_db": 5.0, "pitch_spread": 0.07, "level_spread_db": 1.5, "scoop_db": -7.0, "small_db": -12.0, "big_db": -7.0, "slump_small_db": -13.0, "slump_big_db": -6.0, "near_m": 12.0, "far_m": 36.0, "combo_pitch": 0.3,
   "aliases": {"cardboard": "paper", "bags": "cloth", "bag": "cloth", "fabric": "cloth", "textile": "cloth", "scrap": "metal", "tin": "metal", "tyre": "rubber", "tire": "rubber", "timber": "wood", "green": "organic", "food": "organic", "e_waste": "electronics", "appliance": "metal"}},
  "sound_db": {
+  "confirm": -8.0,
+  "upgrade": -9.0,
+  "bench_on": -7.0,
+  "hex_done": -5.0,
   "find": -6.0,
   "find_rare": -6.0,
   "scoop:blip": -80.0,
@@ -157,7 +163,7 @@
  },
  "_doc_variety": "[v9s] Repetition (owner 2026-11-13: \"super annoying to hear the same bird chirp so many times over and over ... lively but just peaceful\"). Every sound with more than one take never plays the same take twice running. Keys are \"sound\" or \"tag:sound\" (the tag wins), else \"_default\". max_voices: at most this many of the sound sounding at once (a new play is dropped). soften: [window s, dB, max dB]: a play within window s of the last one of the same key is dB softer per play in the run, at most max dB, so fast repeats are a patter, not a hammer; a pause longer than the window resets it. pitch_spread: the least random pitch spread (+- share, 0.05 = 5%). ladder_roots: semitones a new scoop combo's rising ladder starts on (one picked per combo, never the same twice running). Check: tools/check_audio.py --repeat (docs/ADJUSTING.md, Listen by numbers).",
  "variety": {
-  "chance": {"lumi:squeak": 0.45},
+  "chance": {"lumi:squeak": 0.45, "groan": 0.35},
   "once_until": {"chest:buzz": "chest"},
   "max_voices": {"find_rare": 1, "find": 2, "hex_done": 2, "chime": 2, "sparkle": 3, "fanfare": 1, "ding": 2, "click": 1, "coin": 2, "bin_spill": 1, "robot_start": 1, "roar": 3, "glasswing_call": 1, "skipper_click": 1, "mossback_tuck": 1, "longback_breath": 1},
   "soften": {

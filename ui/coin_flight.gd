@@ -296,7 +296,7 @@ func _process(delta: float) -> void:
 			if is_instance_valid(cluster):
 				cluster.land_parts(float(g["share"]))
 			if not skip:
-				Audio.play("tick", 0.85, -16.0, 0.0)
+				Audio.play("tick", 0.85, -16.0, 0.08)
 	queue_redraw()
 
 
