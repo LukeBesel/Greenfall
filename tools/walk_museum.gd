@@ -188,8 +188,10 @@ func _intruders(m: Museum) -> String:
 			if mmi.multimesh == null or mmi.multimesh.mesh == null or not mmi.is_visible_in_tree():
 				continue
 			for i: int in mmi.multimesh.instance_count:
-				var at: Vector3 = to_hall * mmi.global_transform * mmi.multimesh.get_instance_transform(i).origin
-				if absf(at.x) < m._w * 0.5 and at.z > -m._depth and at.z < 2.0 and at.y > -1.0 and at.y < 3.0:
+				var xf: Transform3D = to_hall * mmi.global_transform * mmi.multimesh.get_instance_transform(i)
+				var at: Vector3 = xf.origin
+				var top: float = (xf * mmi.multimesh.mesh.get_aabb()).end.y  # what stays under the terrace is not seen
+				if absf(at.x) < m._w * 0.5 and at.z > -m._depth and at.z < 2.0 and top > MuseumHall.FLOOR + 0.05 and at.y < 3.0:
 					return "a scattered piece of %s at %s" % [_w.get_path_to(mmi), at]
 	# Loose pieces are drawn in batches without a collider: ask the field where each one lies.
 	var loose: int = 0
