@@ -2,7 +2,7 @@
 """Mixes the recorded sound beds of Ochre, Tidewell, Rime and Anvil (audio/planets/<planet>/)
 from their CC0 source recordings.
 
-  python3 tools/build_planet_sounds.py --src DIR [--only=rime] [--demo=OUT.wav]
+  python3 tools/build_planet_sounds.py --src DIR [--only=rime]
 
 The mixed files are in the repo, so this is only needed to change one. DIR holds the recordings
 listed in docs/ASSET_SOURCES.md ("Planet sound beds") as fs/<freesound id>.ogg. Needs ffmpeg,
@@ -16,7 +16,6 @@ Three kinds of recipe, per planet:
           grains of real footfalls on that ground are laid over each other into a steady brush.
   SHOTS   name -> (peak dBFS, far Hz, takes): calls and creaks; each take is a list of layers.
           far Hz low-passes the take, as from a distance. Files: name.ogg, name_2.ogg ...
---demo writes a listening sampler: per planet its ruined bed, then its restored bed with wildlife.
 """
 import argparse, os, subprocess, sys
 import numpy as np
@@ -208,16 +207,12 @@ def main():
                 made[planet][name if k == 0 else "%s_%d" % (name, k + 1)] = x
                 print("%-34s shot %.1f s  peak %.1f dB  rms %.1f" % (
                     write(planet, name if k == 0 else "%s_%d" % (name, k + 1), x), len(x) / SR, 20 * np.log10(np.abs(x).max()), rms_db(x)))
-    if ARGS.demo:
-        import planet_sound_demo
-        planet_sound_demo.render(made, ARGS.demo)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
     ap.add_argument("--only", default="")
-    ap.add_argument("--demo", default="")
     ARGS = ap.parse_args()
     bs.ARGS = ARGS
     main()
