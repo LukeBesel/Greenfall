@@ -32,7 +32,7 @@ static func summary_from(prof: Dictionary, save: Dictionary, n: int) -> Dictiona
 	out["planet"] = Currencies.world_planet(ws[cur]) if not ws.is_empty() and ws[cur] is Dictionary else Currencies.VERDANCE  # [planets-money] whose money
 	var flags: Dictionary = save.get("flags", {})
 	out["district"] = str(flags.get("last_district", "")) if flags.get("last_district", "") != "<null>" else ""
-	var total: int = maxi(Bloom.milestones().size(), 1)
+	var total: int = maxi((Economy.read_json("res://data/bloom.json").get("milestones", []) as Array).size(), 1)
 	out["bloom_pct"] = int(round(100.0 * float((flags.get("bloom_done", []) as Array).size()) / float(total)))
 	# The two currencies (Cubes and Parts), as numbers for the card.
 	var money: Dictionary = save.get("currencies", {})

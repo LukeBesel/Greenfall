@@ -2,6 +2,7 @@ extends GutTest
 ## Scratched discs have one listen per physical copy. The inventory changes
 ## when the stream starts, even if the player leaves before the break sound.
 
+const LockerItems := preload("res://systems/locker_items.gd")
 const Director := preload("res://audio/tunes_director.gd")
 const ID := "dune_caravan"
 const KEY := "s:" + ID
@@ -176,10 +177,10 @@ func test_departure_and_loading_never_spend_a_second_copy() -> void:
 func _travel_with_case() -> void:
 	var source := Tunes.st()
 	var profile := {"current": 0}
-	CradleMode.LockerItems.archive(profile, GameState.flags)
+	LockerItems.archive(profile, GameState.flags)
 	profile["current"] = 1
 	GameState.flags = {}
-	CradleMode.LockerItems.restore(profile, GameState.flags, GameState.stats)
+	LockerItems.restore(profile, GameState.flags, GameState.stats)
 	_deck.carry_case_request(source)
 	_deck.tick(0.1)  # the scene change is deferred
 	_deck.loading = true

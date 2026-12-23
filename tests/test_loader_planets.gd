@@ -2,6 +2,7 @@ extends GutTest
 ## [loader2] The loading screen's picture has colours for every planet of the system, and any
 ## planet without them (or a bad data override) still paints a valid picture.
 
+const Flight := preload("res://ui/loading_flight.gd")
 const KEYS: Array[String] = ["land_a", "land_b", "land_dark", "sea_shallow", "sea_deep", "sea_level",
 	"green_sea", "cloud", "cloud_amt", "haze", "sun_col", "sky_low"]
 
@@ -85,7 +86,7 @@ func test_loader_teardown_only_restores_the_view_it_suspended() -> void:
 
 
 func test_shuttle_stays_on_actual_progress_and_holds_still_in_reduced_motion() -> void:
-	var pilot := LoadingScreen.Flight
+	var pilot := Flight
 	var start := pilot.shuttle_pose(0.0, 0.0, false)
 	var cruise := pilot.shuttle_pose(0.45, 0.7, false)
 	var waiting := pilot.shuttle_pose(0.45, 1.8, false)
@@ -207,8 +208,8 @@ func test_orbital_transfer_carries_the_paid_ship_and_clears_it_before_landing() 
 		assert_null(layer._flight, "ordinary loading has no second 3D world")
 		layer.flight_destination = "Ochre"
 		layer.first_orbit = true
-		layer._flight = LoadingScreen.Flight.new()
-		var view := layer._flight
+		var view := Flight.new()
+		layer._flight = view
 		layer.add_child(view)
 		assert_true(view.own_world_3d)
 		assert_eq(view.ship.tier, tier)
@@ -248,7 +249,7 @@ func test_localized_transfer_captions_clear_the_wing_and_exhaust() -> void:
 		CJKFallback.apply(code)
 		for screen: Vector2 in [Vector2(854, 480), Vector2(1024, 768), Vector2(1920, 1080)]:
 			var k := minf(screen.y / 720.0, screen.x / 1110.0)
-			var width := screen.x * (LoadingScreen.Flight.CAPTION_END - 0.09)
+			var width := screen.x * (Flight.CAPTION_END - 0.09)
 			var title := UITheme.face("semibold", roundi(5 * k))
 			var detail := UITheme.face("cond", roundi(3 * k))
 			for k_planet: int in Homeward.planets().size():

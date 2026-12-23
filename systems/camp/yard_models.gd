@@ -61,7 +61,7 @@ static func join_ahead() -> void:
 	for path: String in [BIN, CHARGER, SIGNAL]:
 		await fetch(path)
 	var low: bool = _on_low()
-	for l: int in range(TrashBin.level(), 6):
+	for l: int in range(int(Later.of("res://automation/trash_bin.gd").level()), 6):
 		_bin_body(low, l)
 		await BuildBudget.check("yard join")
 		_bin_far(l)

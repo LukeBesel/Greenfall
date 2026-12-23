@@ -42,6 +42,8 @@ func after_each() -> void:
 	GameState.currencies = _keep[10]
 	Economy.planet["name"] = _keep[11]
 	GameState.reload_in_memory = _keep[12]
+	Later.pretend = Later.NO
+	Later.asked.clear()
 	SteamService.detach()
 
 
@@ -405,6 +407,74 @@ func test_damaged_only_slot_cannot_start_over_via_the_profile_picker() -> void:
 	assert_eq(picker._subtitle.text, ProfilePicker.summary_text(ProfileSlots.summary(1))[0])
 	assert_eq(SaveManager.read_dict(path), {"flags": "bad"})
 	assert_false(FileAccess.file_exists(CradleMode.profile_path()))
+
+
+## [loading] Ochre is on the list, nobody has landed on it.
+func _page_with_a_new_planet() -> ProfilePicker:
+	CradleMode.apply_current()
+	_save(SaveManager.slot_path(0), GameState.to_dict())
+	Homeward.make_planet_world(1)
+	assert_true(CradleMode.save_profile())
+	assert_true(CradleMode.lands_anew(1))
+	var p := ProfilePicker.new()
+	add_child_autofree(p)
+	p.open_picker()
+	watch_signals(p)
+	return p
+
+
+## In the title's first seconds the game's scripts still compile, and a first landing needs them.
+func test_a_first_landing_asked_for_early_waits_with_the_page_locked() -> void:
+	var p := _page_with_a_new_planet()
+	Later.pretend = Later.COMPILING
+	p._continue_world(1)
+	assert_eq(p._subtitle.text, tr("Loading"))
+	assert_eq(p.mouse_behavior_recursive, Control.MOUSE_BEHAVIOR_DISABLED, "nothing else to press")
+	await wait_process_frames(3)
+	assert_signal_not_emitted(p, "go")
+	assert_eq(CradleMode.current_index(), 0)
+	Later.pretend = Later.NO
+	await wait_process_frames(3)
+	assert_signal_emit_count(p, "go", 1)
+	assert_eq(CradleMode.current_index(), 1)
+
+
+func test_a_landing_given_up_while_it_waited_does_not_come_back() -> void:
+	var p := _page_with_a_new_planet()
+	Later.pretend = Later.COMPILING
+	p._continue_world(1)
+	p.close_picker()
+	p.open_picker()
+	assert_ne(p._subtitle.text, tr("Loading"))
+	Later.pretend = Later.NO
+	await wait_process_frames(3)
+	assert_signal_not_emitted(p, "go", "given up")
+	assert_eq(CradleMode.current_index(), 0)
+	Later.pretend = Later.COMPILING
+	p._continue_world(1)
+	p._use(2)
+	Later.pretend = Later.NO
+	await wait_process_frames(3)
+	assert_signal_not_emitted(p, "go", "another profile by then")
+	assert_eq(CradleMode.current_index(), 0)
+
+
+## What a landing cut off mid-write leaves is no save: it is prepared again, and waits like a new one.
+func test_a_cut_landing_waits_for_the_scripts_too() -> void:
+	var p := _page_with_a_new_planet()
+	var cut: String = SaveManager.slot_path(int(CradleMode.worlds()[1]["slot"])) + ".tmp"
+	var f := FileAccess.open(cut, FileAccess.WRITE)
+	f.store_string("cut")
+	f.close()
+	assert_false(CradleMode.lands_anew(1), "it looks like a save")
+	Later.pretend = Later.COMPILING
+	Later.asked.clear()
+	p._continue_world(1)
+	assert_eq(p._subtitle.text, tr("Loading"))
+	assert_eq(Later.asked, PackedStringArray())
+	Later.pretend = Later.NO
+	await wait_process_frames(3)
+	assert_signal_emit_count(p, "go", 1)
 
 
 # --- Summaries, names -----------------------------------------------------------------------

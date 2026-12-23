@@ -325,7 +325,7 @@ static func dump_value(contents: Dictionary) -> float:
 	var v: float = 0.0
 	for t: String in contents:
 		v += float(contents[t]) * float(Economy.junk_types.get(t, {}).get("value", 1.0))
-	return v * float(cfg.get("mult", 0.5)) * Economy.stat("cube_value_mult") * Hub.trade_mult()  # [v6pace] restored far hubs
+	return v * float(cfg.get("mult", 0.5)) * Economy.stat("cube_value_mult") * Later.of("res://automation/hub.gd").trade_mult()  # [v6pace] restored far hubs
 
 static var _dump_cfg: Dictionary = {}
 
@@ -352,7 +352,7 @@ static func _finish_dump(paid: float, full: float = 1.0) -> float:
 	GameState.inc_stat("junk_dumps")
 	if GameState.stats["junk_dumps"] != 1.0 or Homeward.current_planet() != 0:
 		return paid
-	if int(GameState.flags.get("tutorial_step", 0)) >= Tutorial.STEPS.size() or int(GameState.stats.get("upgrades_bought", 0)) > 0:
+	if int(GameState.flags.get("tutorial_step", 0)) >= Later.of("res://story/tutorial.gd").STEPS.size() or int(GameState.stats.get("upgrades_bought", 0)) > 0:
 		return paid
 	if GameState.level_of("compartment_size") > 0:
 		return paid
@@ -373,9 +373,9 @@ static func dump_compartment(patch: Node3D, at: Vector3, into: Object = null) ->
 		return 0.0
 	var vol: float = comp.fill
 	var contents: Dictionary = comp.take_all()
-	if patch is Patch and patch.world:
-		var events := patch.world.get("events") as WorldEvents
-		if events and events.streak:
+	if Later.is_a(patch, &"Patch") and patch.get("world"):
+		var events: Variant = patch.get("world").get("events")
+		if Later.is_a(events, &"WorldEvents") and events.streak:
 			events.finish_load()
 	var paid: float = 0.0
 	if into != null and into.has_method("deposit"):
@@ -389,7 +389,7 @@ static func dump_compartment(patch: Node3D, at: Vector3, into: Object = null) ->
 	var model: Node = patch.get("model")
 	if model and model.has_method("set_fill"):
 		model.call("set_fill", 0.0, [0.9, 1.0])
-	FeelFx.loose_sold(patch as Patch, at, contents, paid)
+	Later.of("res://art/feel_fx.gd").loose_sold(patch if Later.is_a(patch, &"Patch") else null, at, contents, paid)
 	return paid
 
 

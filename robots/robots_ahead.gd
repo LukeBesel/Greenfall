@@ -5,7 +5,9 @@ extends RefCounted
 ## once in a tiny view a while after the game has started, in about the order it is met: the first clean
 ## hex and bale, the robots as they are first built, what waits hidden in the scene, machines and
 ## effects, the robots' upgraded looks.
+## It names the robots and machines through Later: ShaderPreheat names this, and the title names that.
 
+const VISUAL: String = "res://robots/robot_visual.gd"
 const AT := Vector3(3000.0, 0.0, 0.0)
 const FAR_OFF := Vector3(60000.0, 0.0, 0.0)  # three times as far as the player's camera draws
 const SCAN_US: int = 1000  # a frame, looking through the scene
@@ -19,7 +21,7 @@ static var _kinds_of: Dictionary = {}  # material -> its part of the key
 static func kinds() -> Array[String]:
 	var out: Array[String] = []
 	for id: Variant in Economy.robot_order:
-		if PlanetRobots.allowed_here(str(id)):
+		if Later.of("res://robots/kinds/planet_robots.gd").allowed_here(str(id)):
 			out.append(str(id))
 	return out
 
@@ -28,9 +30,10 @@ static func draw(vp: SubViewport) -> void:
 	var t0: int = Time.get_ticks_msec()
 	var real: SubViewport = _real_view()
 	await _hex_finish(real)
-	RobotVisual._load_wparts()
-	while RobotVisual._mids_read < RobotVisual.MID_PATHS.size():  # what a robot is drawn with from a few steps away
-		RobotVisual.load_next_mid()
+	var visual: Variant = Later.of(VISUAL)
+	visual._load_wparts()
+	while visual._mids_read < visual.MID_PATHS.size():  # what a robot is drawn with from a few steps away
+		visual.load_next_mid()
 		await ShaderPreheat._tree().process_frame
 	await _stand(vp, real, bale)
 	for id: String in kinds():
@@ -62,8 +65,8 @@ static func _stand(vp: SubViewport, real: SubViewport, make: Callable) -> void:
 	await ShaderPreheat._settled()
 	await _draw_all(real, shown)
 	for n: Node in shown.get_children():
-		if n is RobotVisual:
-			(n as RobotVisual).show_middle(true)
+		if Later.is_a(n, &"RobotVisual"):
+			n.call("show_middle", true)
 			await _draw_all(real, n)
 	shown.queue_free()
 
@@ -232,24 +235,24 @@ static func _real_view() -> SubViewport:
 static func stand(id: String, tier: int = 0) -> Node3D:
 	var root := Node3D.new()
 	root.process_mode = Node.PROCESS_MODE_DISABLED
-	var body := RobotVisual.new()
+	var body: Node3D = Later.of(VISUAL).new()
 	root.add_child(body)
-	body.build(id, str(Economy.robot_tiers[tier].get("look", "salvage")))
-	var badge := BotBadge.new()
+	body.call("build", id, str(Economy.robot_tiers[tier].get("look", "salvage")))
+	var badge: Node3D = Later.of("res://robots/sphere/bot_badge.gd").new()
 	root.add_child(badge)
-	badge.setup(SphereRobotKinds.role_of(id, ""), 1.2, tier)
-	badge.set_state(CrewTalk.IDLE)
+	badge.call("setup", Later.of("res://robots/sphere/sphere_robot_kinds.gd").role_of(id, ""), 1.2, tier)
+	badge.call("set_state", Later.of("res://robots/sphere/crew_talk.gd").IDLE)
 	return root
 
 
 ## What is made only when it is bought or repaired, each as the game makes it.
 static func machines() -> Array[Callable]:
 	var out: Array[Callable] = [reveal_parts]
-	for e: Array in [["conveyor", Conveyor], ["auto_baler", AutoBaler], ["recycler", Recycler]]:
-		if not Stations.built_in_state(e[0]):
-			out.append(func() -> Node3D: return _idle(e[1].new()))
+	for id: String in ["conveyor", "auto_baler", "recycler"]:
+		if not Later.of("res://automation/stations.gd").built_in_state(id):
+			out.append(func() -> Node3D: return _idle(Later.of("res://automation/%s.gd" % id).new()))
 	out.append(func() -> Node3D: return _idle(FabricatorModel.new()))
-	if SkyDirector.current_planet_id() == "verdance":
+	if Later.of("res://planet/sky_director.gd").current_planet_id() == "verdance":
 		out.append(bridge)
 	return out
 
@@ -275,11 +278,12 @@ static func reveal_parts() -> Node3D:
 
 ## The Wend Bridge as it stands once repaired.
 static func bridge() -> Node3D:
-	var b := BellfordBridge.new()
-	b.repair_anchor = Node3D.new()
-	b.add_child(b.repair_anchor)
-	b.control_bay = Rect2(0.0, 0.0, 1.0, 1.0)
-	b.ready.connect(func() -> void: b.set_fixed(true, false))
+	var b: Node3D = Later.of("res://planet/bellford/bellford_bridge.gd").new()
+	var anchor := Node3D.new()
+	b.set("repair_anchor", anchor)
+	b.add_child(anchor)
+	b.set("control_bay", Rect2(0.0, 0.0, 1.0, 1.0))
+	b.ready.connect(func() -> void: b.call("set_fixed", true, false))
 	return b
 
 
@@ -298,7 +302,7 @@ static func bale() -> Node3D:
 ## The light round a hex that has just been finished, on the first hex, for the tiny view's camera.
 static func _hex_finish(real: SubViewport) -> void:
 	var orbit: Variant = ShaderPreheat._tree().current_scene.get("orbit") if ShaderPreheat._tree().current_scene else null
-	var globe: OrbitPlanet = orbit.globe if orbit is Object else null
+	var globe: Variant = orbit.globe if orbit is Object else null
 	if globe == null:
 		return
 	var host := Node3D.new()

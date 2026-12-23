@@ -162,7 +162,7 @@ static func eligible(n: Node) -> bool:
 		return false
 	var p: Node = n
 	while p != null:
-		if p is GlobeView or p.has_meta(&"a11y_own_palette"):
+		if Later.is_a(p, &"GlobeView") or p.has_meta(&"a11y_own_palette"):
 			return false
 		p = p.get_parent()
 	return true

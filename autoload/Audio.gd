@@ -996,7 +996,7 @@ func play_turn_at(sound: String, at: Vector3, pitch: float = 1.0, volume_db: flo
 ## reserves the subtitle bar, keep their reward sounds out of the scene
 ## too. WREN's blips, the engines and the world's ambience stay.
 func film_quiet_now() -> bool:
-	return VerdanceEnding.playing or Subtitles.film_holds_toasts
+	return bool(Later.peek("res://story/verdance_ending.gd", &"playing")) or Subtitles.film_holds_toasts
 
 
 func film_holds(sound: String) -> bool:

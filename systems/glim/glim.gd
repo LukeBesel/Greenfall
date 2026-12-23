@@ -230,7 +230,7 @@ static func key_of(slot: String, id: String) -> String:
 
 
 static func can_style() -> bool:
-	return is_found() and LockerCabinet.owned()
+	return is_found() and Later.of("res://systems/camp/locker_cabinet.gd").owned()
 
 
 static func _target_met(u: Dictionary) -> bool:

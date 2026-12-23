@@ -75,7 +75,7 @@ static func reason(planet: String, site: int) -> String:
 		var gr: Variant = (Economy.read_json("res://data/story_reasons.json") as Dictionary).get("goal_reasons", {})
 		var bid: Variant = (gr as Dictionary).get("by_id", {}) if gr is Dictionary else {}
 		_reasons = bid if bid is Dictionary else {"_": ""}
-	var r: String = str(_reasons.get("hub_fly_%d" % int(e.get("order", 0)), "")) if str(PlanetCfg.value(planet, "hub_steps", "generated")) == "shared" else PlanetSteps._by_planet(planet, "hub_fly_%d" % int(e.get("order", 0)))  # [v7planet] the shared lines are Verdance's
+	var r: String = str(_reasons.get("hub_fly_%d" % int(e.get("order", 0)), "")) if str(PlanetCfg.value(planet, "hub_steps", "generated")) == "shared" else Later.of("res://story/planet_steps.gd")._by_planet(planet, "hub_fly_%d" % int(e.get("order", 0)))  # [v7planet] the shared lines are Verdance's
 	return r if r != "" else str(e.get("desc", ""))
 
 
@@ -192,7 +192,7 @@ static func chain(planet: String, site: int) -> Array:
 				out.insert(i + 1, out[0])
 				out[0] = {"do": "clean", "hexes": early}
 				break
-	out.push_front({"do": "build", "id": FarYard.BIN})  # nothing can be emptied or sold at a base before this
+	out.push_front({"do": "build", "id": Later.of("res://planet/sites/far_yard.gd").BIN})  # nothing can be emptied or sold at a base before this
 	out.append({"do": "wake"})
 	return out
 
@@ -271,7 +271,7 @@ static func story_progress(job: Dictionary) -> int:
 		return -1
 	if not GameState.orbit.get("hub_plan") is Dictionary:
 		return -1
-	var planet := PlanetSteps.planet()
+	var planet: String = Later.of("res://story/planet_steps.gd").planet()
 	var order := int(sid.get_slice("_", 2))
 	var visit := sid.begins_with("hub_fly_")
 	var recorded := false
@@ -307,7 +307,7 @@ static func restored_main(planet: String) -> int:
 ## the next planet, or wakes a side town, count the whole network without changing story gates.
 static func awake_progress(planet: String) -> Vector2i:
 	var main := Vector2i(restored_main(planet), main_total(planet))
-	if main.x < main.y or not PlanetSteps.guided(planet):
+	if main.x < main.y or not Later.of("res://story/planet_steps.gd").guided(planet):
 		return main
 	var awake := 1 + woken_count(planet)
 	if awake > main.y or Homeward.world_of(Homeward.planet_index(planet) + 1) >= 0:
@@ -430,7 +430,8 @@ static func wake(planet: String, site: int) -> Array[String]:
 	# The base's yard record starts here if nothing was built first, so FarYard.is_built's
 	# fallback for saves from before the build spots (a free bench) never applies to a new wake.
 	if not (state(site).get("yard") is Dictionary):
-		state(site)["yard"] = {"bench": false, FarYard.BIN: FarYard.is_built(site, FarYard.BIN)}
+		var far: Variant = Later.of("res://planet/sites/far_yard.gd")
+		state(site)["yard"] = {"bench": false, far.BIN: far.is_built(site, far.BIN)}
 	state(site)["woken"] = true
 	GameState.flags["hub_woken_%d" % site] = true
 	GameState.inc_stat("hubs_woken")
@@ -491,7 +492,7 @@ static func grant(gift: Dictionary, key: String = "") -> Array[String]:
 		Research.grant(rid)
 		out.append(TranslationServer.translate("New: %s") % TranslationServer.translate(str(Research.def(rid).get("name", rid))))
 	var did: String = str(gift.get("design", ""))
-	if did != "" and LockerCabinet.owned() and not Designs.def(did).is_empty() and not Designs.is_unlocked(did):
+	if did != "" and Later.of("res://systems/camp/locker_cabinet.gd").owned() and not Designs.def(did).is_empty() and not Designs.is_unlocked(did):
 		Designs.unlocked().append(did)
 		out.append(TranslationServer.translate("New Lumi design: %s") % TranslationServer.translate(str(Designs.def(did).get("name", did))))
 	var fl: String = str(gift.get("flag", ""))

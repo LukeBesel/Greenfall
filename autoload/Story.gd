@@ -25,6 +25,6 @@ func _on_hex_level_changed(_hex_id: int, level: int) -> void:
 	# Level 2 is Grassy in automatic growth. A catch-up tick can skip past it.
 	if level < 2 or GameState.flags.get("beat_first_hex", false) or not _watch_grass():
 		return
-	if SignalTower.tier() > 0:
+	if int(GameState.flags.get("signal_tower", 0)) > 0 or Later.of("res://story/signal_tower.gd").tier() > 0:
 		GameState.flags["beat_first_hex"] = true
 		grass_returned.emit()

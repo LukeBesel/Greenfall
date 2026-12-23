@@ -17,6 +17,7 @@ var _dialog: Control           # confirm / rename overlay (one at a time)
 var _worlds: WorldPicker
 var _changed: bool = false
 var _focus_after: Vector2i = Vector2i(-1, 0)
+var _asked: int = 0  # the latest planet asked for that has to wait
 
 
 func _ready() -> void:
@@ -64,9 +65,13 @@ func _lock_after_go() -> void:
 	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 
 
-func open_picker() -> void:
+func _unlock() -> void:
 	focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
+
+
+func open_picker() -> void:
+	_unlock()
 	_subtitle.text = tr("Each profile has its own progress. Settings are shared.")
 	visible = true
 	modulate.a = 0.0
@@ -76,6 +81,7 @@ func open_picker() -> void:
 
 func close_picker() -> void:
 	visible = false
+	_asked += 1  # whoever waits in _game_is_in() was given up
 	closed.emit(_changed)
 
 
@@ -215,7 +221,8 @@ func _focus(at: Vector2i) -> void:
 ## Deferred: a question may have come up over the page meanwhile (PLAY opens the page and the name
 ## box at once), and its cards take no focus then.
 func _grab(b: Variant) -> void:
-	if _dialog == null and is_instance_valid(b) and (b as Button).is_inside_tree():
+	if _dialog == null and is_instance_valid(b) and (b as Button).is_inside_tree() \
+			and focus_behavior_recursive != Control.FOCUS_BEHAVIOR_DISABLED:
 		(b as Button).grab_focus()
 
 
@@ -245,6 +252,12 @@ func _continue(n: int) -> void:
 
 
 func _continue_world(i: int) -> void:
+	SaveManager.finish_write()
+	CradleMode.set_aside_cut_landing(i)  # first: lands_anew() would take what is left of it for a save
+	if CradleMode.lands_anew(i):
+		var go_on: bool = await _game_is_in()
+		if not go_on:
+			return
 	if CradleMode.select_world(i):
 		go.emit()
 		return
@@ -253,6 +266,30 @@ func _continue_world(i: int) -> void:
 	if not visible:
 		open_picker()
 	_subtitle.text = tr("Couldn’t read this save. Your files are unchanged.")
+
+
+## The first landing on a planet is prepared with the game's own scripts, and those still compile in the
+## title's first seconds. The page then says so and takes nothing but "back". False when the player went
+## back, or the profile is another one, by the time they are in.
+func _game_is_in() -> bool:
+	Later.start_game()
+	if Later.ready(Later.GAME):
+		return true
+	if is_instance_valid(_worlds) and _worlds.visible:
+		_worlds.close_picker()
+	if not visible:
+		open_picker()
+	_subtitle.text = tr("Loading")
+	_lock_after_go()
+	_asked += 1
+	var mine: int = _asked
+	var slot: int = SaveManager.profile_slot
+	await Later.all_in()
+	if mine != _asked:
+		return false
+	_unlock()
+	_focus(Vector2i(slot - 1, 0))
+	return slot == SaveManager.profile_slot
 
 
 func _new(n: int, empty: bool) -> void:

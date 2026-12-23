@@ -43,7 +43,7 @@ var _old: Variant = null
 
 
 ## Main thread, in the save's frame. Cost: a few C++ copies (see the class comment).
-static func take(g: Garden, hub: Dictionary) -> GardenSaveJob:
+static func take(g: Node, hub: Dictionary) -> GardenSaveJob:
 	var j := GardenSaveJob.new()
 	j.token = j.get_instance_id()
 	j.home = hub

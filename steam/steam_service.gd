@@ -15,6 +15,7 @@ extends Node
 ## The real app ids go in project.godot [greenfall] (see docs/steam/README.md).
 
 const CONFIG_PATH: String = "res://data/steam.json"
+const ACHIEVEMENTS: String = "res://systems/achievements.gd"
 const SETTING_APP_ID: String = "greenfall/steam/app_id"
 const SETTING_DEMO_APP_ID: String = "greenfall/steam/demo_app_id"
 const SETTING_CLOUD_MODE: String = "greenfall/steam/cloud_mode"
@@ -110,7 +111,8 @@ func attach(s: Object, init: bool = true) -> bool:
 			var res2: Dictionary = cloud.sync_dir(SaveManager.profile_dir(n), SteamCloud.profile_prefix(n, true))
 			if not res2.is_empty():
 				print("[steam] cloud sync round p%d: " % n, res2)
-	sync_achievements()
+	if Later.ready(ACHIEVEMENTS):  # else the title is not even up, and no save is loaded: its game_loaded syncs
+		sync_achievements()
 	print("[steam] ", status)
 	return true
 
@@ -179,7 +181,7 @@ static func api_name(achievement_id: String) -> String:
 
 
 func _on_achievement(id: String) -> void:
-	if not active or PerfBench.active:  # [perf] the speed test's route unlocks nothing (its state is thrown away)
+	if not active or Later.peek("res://systems/perf_bench.gd", &"active"):  # [perf] the speed test's route unlocks nothing (its state is thrown away)
 		return
 	_set_ach(api_name(id))
 	_store_soon()
@@ -198,8 +200,8 @@ func sync_achievements() -> void:
 		return
 	var n: int = 0
 	# An older save may retain timestamps for achievements retired from the catalog.
-	var unlocked := Achievements.unlocked_map()
-	for achievement: Dictionary in Achievements.shown_defs():
+	var unlocked: Dictionary = Later.of("res://systems/achievements.gd").unlocked_map()
+	for achievement: Dictionary in Later.of("res://systems/achievements.gd").shown_defs():
 		var id := str(achievement["id"])
 		if not unlocked.has(id):
 			continue
@@ -226,7 +228,7 @@ func stat_values() -> Dictionary:
 
 
 func push_stats() -> void:
-	if PerfBench.active:  # [perf] not the speed test's numbers
+	if Later.peek("res://systems/perf_bench.gd", &"active"):  # [perf] not the speed test's numbers
 		return
 	if not active:
 		return
@@ -261,7 +263,7 @@ func store_now() -> void:
 	_store_t = 0.0
 	if not (active and api.has_method("storeStats")):
 		return
-	if _resync:
+	if _resync and Later.ready(ACHIEVEMENTS):
 		_resync = false
 		sync_achievements()  # queues the store again: this one carries the replay
 	var ok: Variant = api.call("storeStats")

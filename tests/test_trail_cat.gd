@@ -1,5 +1,6 @@
 extends GutTest
 
+const LockerItems := preload("res://systems/locker_items.gd")
 const Cat := preload("res://fauna/trail_cat.gd")
 var flags: Dictionary
 var stats: Dictionary
@@ -76,17 +77,17 @@ func test_round_trip_does_not_restore_an_old_cat() -> void:
 	Glim.st()["owned"] = [Glim.key_of("hats", "cap_red")]
 	Cat.select(4)
 	Cat.dress("cap_red")
-	CradleMode.LockerItems.archive(profile, GameState.flags)
+	LockerItems.archive(profile, GameState.flags)
 	var home := GameState.flags
 	GameState.flags = {}
-	CradleMode.LockerItems.restore(profile, GameState.flags, GameState.stats)
+	LockerItems.restore(profile, GameState.flags, GameState.stats)
 	assert_eq(Cat.chosen(), 4)
 	assert_eq(Cat.current_hat(), "cap_red")
 	Cat.dress("")
 	Cat.select(-1)
-	CradleMode.LockerItems.archive(profile, GameState.flags)
+	LockerItems.archive(profile, GameState.flags)
 	GameState.flags = home
-	CradleMode.LockerItems.restore(profile, GameState.flags, GameState.stats)
+	LockerItems.restore(profile, GameState.flags, GameState.stats)
 	assert_eq(Cat.chosen(), -1)
 	Cat.select(4)
 	assert_eq(Cat.current_hat(), "")
@@ -133,9 +134,9 @@ func test_feed_once_in_person_and_retain_friend_and_hat_when_travelling() -> voi
 	Cat.select(6)
 	Cat.dress("cap_red")
 	var profile := {}
-	CradleMode.LockerItems.archive(profile,GameState.flags)
+	LockerItems.archive(profile,GameState.flags)
 	GameState.flags = {}
-	CradleMode.LockerItems.restore(profile,GameState.flags,GameState.stats)
+	LockerItems.restore(profile,GameState.flags,GameState.stats)
 	assert_eq(Cat.current_hat(),"cap_red")
 	Cat.select(-1)
 	assert_true(Cat.owned(6))

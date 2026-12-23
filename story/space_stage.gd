@@ -325,7 +325,7 @@ func _build_space() -> void:
 		await ark.build()
 	if orbit_only:
 		return
-	pod = Intro.build_pod()
+	pod = Later.of("res://story/intro.gd").build_pod()
 	(pod.get_node("Scorch") as Node3D).visible = false
 	pod.visible = false
 	root.add_child(pod)
@@ -532,8 +532,8 @@ func _build_vault() -> void:
 	var bay_rim := _mesh(root, ProcMesh.torus(1.42, 1.56, 40, 6), Mats.lamp(Color(1.0, 0.7, 0.26), 0.35), Vector3(0, 0.03, 3.95))
 	bay_rim.scale = Vector3(1, 0.3, 0.86)
 	await _piece()
-	vault_pod = Intro.build_pod()
-	var gv: GlimBot = vault_pod.get_node_or_null(GlimDirector.STUCK_NAME) as GlimBot
+	vault_pod = Later.of("res://story/intro.gd").build_pod()
+	var gv: GlimBot = vault_pod.get_node_or_null(NodePath(Later.of("res://systems/glim/glim_director.gd").STUCK_NAME)) as GlimBot
 	if gv:  # [v4calm] in the ark he's awake, perched on Lumi's pod; dark only after the fall
 		gv.broken = false
 		_matte(gv)

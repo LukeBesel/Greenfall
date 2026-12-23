@@ -88,9 +88,9 @@ static func _merge(shared: Dictionary, local: Dictionary, world: String) -> Dict
 	for source: Dictionary in ([shared, local] if recent else [local, shared]):
 		if source.has("trail_cat"):
 			out["trail_cat"] = int(source["trail_cat"])
-		for i in preload("res://fauna/trail_cat.gd").NAMES.size():
-			var key := "cat_hat_" + str(i)
-			if source.get(key) is String:
+		for key: Variant in source:
+			# TrailCat's flag for each cat's hat, by its number (none is chosen: -1).
+			if str(key).begins_with("cat_hat_") and str(key) != "cat_hat_-1" and source[key] is String:
 				out[key] = source[key]
 	out["design_best"] = _best(shared, local, "design_best")
 	out["achievements"] = _achievements(shared, local)

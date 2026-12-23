@@ -560,7 +560,7 @@ static func hold(id: String) -> bool:
 	if case_full() or is_found(id) or is_secret(id) or song(id).is_empty():
 		return false
 	held().append(id)
-	CdFinds.pending().erase("s:" + id)
+	Later.of("res://planet/cd_finds.gd").pending().erase("s:" + id)
 	return true
 
 
@@ -609,7 +609,7 @@ static func can_play_scratched(id: String, in_rubble: bool = false) -> bool:
 	if not first_cd_found() or is_secret(id) or is_found(id) or not has_file(id):
 		return false
 	if in_rubble:
-		var spot: Variant = CdFinds.pending().get("s:" + id)
+		var spot: Variant = Later.of("res://planet/cd_finds.gd").pending().get("s:" + id)
 		return spot is Dictionary and bool(spot.get("scratched", false))
 	return id in held()
 
@@ -625,7 +625,7 @@ static func spend_scratched(id: String, in_rubble: bool) -> bool:
 	if not can_play_scratched(id, in_rubble):
 		return false
 	if in_rubble:
-		CdFinds.pending().erase("s:" + id)
+		Later.of("res://planet/cd_finds.gd").pending().erase("s:" + id)
 	else:
 		held().erase(id)
 	note_play(id)
@@ -715,7 +715,7 @@ static func radio_disc() -> String:
 ## The radio's own CD can be played now: Lumi stands at the radio, or Juno is close enough to work it.
 static func radio_disc_ready() -> bool:
 	var d := director()
-	var deck: Radio = d.get("radio_source") as Radio if d else null
+	var deck: Variant = d.get("radio_source") if d else null
 	return radio_disc() != "" and is_instance_valid(deck) and deck.starter and (deck.in_reach() or (glim_built() and deck.in_earshot()))
 
 
@@ -746,7 +746,7 @@ static func _first_disc_bonus() -> void:
 	if not is_found(bonus):
 		(st()["found"] as Array).append(bonus)
 		_drop_owned_previews()
-	var pending := CdFinds.pending()
+	var pending: Dictionary = Later.of("res://planet/cd_finds.gd").pending()
 	pending.erase(bonus)
 	pending.erase("s:" + bonus)
 
@@ -895,7 +895,7 @@ static func glim_music() -> bool:
 		_glim_checked = true
 		for c: Dictionary in ProjectSettings.get_global_class_list():
 			if str(c.get("class", "")) == "Glim":
-				_glim = load(str(c["path"])) as GDScript
+				_glim = Later.of(str(c["path"])) as GDScript
 	if _glim == null:
 		return false
 	return bool(_glim.call("has_music"))
@@ -937,7 +937,7 @@ static func skip_track(step: int) -> bool:
 	if not deck or not deck.on_air() or deck.scratch_busy():
 		return false
 	var choice := adjacent(now_playing(), step)
-	return not choice.is_empty() and Radio.play(choice)
+	return not choice.is_empty() and Later.of("res://systems/extras/radio.gd").play(choice)
 
 
 ## Tempo of the song playing now (Glim bobs to it). 100 when none.
@@ -1001,7 +1001,7 @@ static func can_play(id: String) -> bool:
 	if not first_cd_found() or (id != SHUFFLE and (not is_found(id) or not has_file(id))):
 		return false
 	var d := director()
-	var deck: Radio = d.get("radio_source") as Radio if d else null
+	var deck: Variant = d.get("radio_source") if d else null
 	return is_instance_valid(deck) and deck.in_reach() and (id != SHUFFLE or not found().is_empty())
 
 
@@ -1040,7 +1040,7 @@ static func glim_built() -> bool:
 		_glim_checked = true
 		for c: Dictionary in ProjectSettings.get_global_class_list():
 			if str(c.get("class", "")) == "Glim":
-				_glim = load(str(c["path"])) as GDScript
+				_glim = Later.of(str(c["path"])) as GDScript
 	return _glim != null and bool(_glim.call("is_found"))
 
 

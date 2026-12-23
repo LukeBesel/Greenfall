@@ -32,7 +32,7 @@ static func one_at_a_time() -> bool:
 
 
 static func _queue(path: String, serial: bool) -> void:
-	if ResourceLoader.has_cached(path) or not ResourceLoader.exists(path):
+	if _paths.has(path) or ResourceLoader.has_cached(path) or not ResourceLoader.exists(path):
 		return
 	if serial:
 		if not _serial.has(path):
@@ -168,17 +168,7 @@ static func warm() -> void:
 		await snapshot(sid)
 		BuildBudget.sub(0.4 * (i + 1) / todo.size())
 	BuildBudget.step("surface copies")
-	var one := func(i: int) -> void:
-		var id: String = todo[i]
-		if id.begins_with("lite:"):
-			var spec: String = id.substr(5)
-			if AssetLib.has_model(spec.get_slice("@", 0)):
-				AssetLib.model_mesh_lite(spec.get_slice("@", 0), int(spec.get_slice("@", 1)))
-		elif id.begins_with("part:"):
-			if AssetLib.has_model(id.substr(5).get_slice("::", 0)):
-				AssetLib.model_part(id.substr(5).get_slice("::", 0), id.substr(5).get_slice("::", 1))
-		elif AssetLib.has_model(id):
-			AssetLib.model_mesh(id)
+	var one := func(i: int) -> void: make(todo[i])
 	AssetLib.tracing = false  # fetched: not blocking loads
 	if BuildBudget.threads_ok():
 		# One writer, as before. The pool reports completed entries while
@@ -197,6 +187,19 @@ static func warm() -> void:
 	BuildBudget.step("%d meshes" % todo.size())
 
 
+## The mesh of one entry of the list, on one worker at a time.
+static func make(id: String) -> void:
+	if id.begins_with("lite:"):
+		var spec: String = id.substr(5)
+		if AssetLib.has_model(spec.get_slice("@", 0)):
+			AssetLib.model_mesh_lite(spec.get_slice("@", 0), int(spec.get_slice("@", 1)))
+	elif id.begins_with("part:"):
+		if AssetLib.has_model(id.substr(5).get_slice("::", 0)):
+			AssetLib.model_part(id.substr(5).get_slice("::", 0), id.substr(5).get_slice("::", 1))
+	elif AssetLib.has_model(id):
+		AssetLib.model_mesh(id)
+
+
 ## Main thread: waits (yielding) for a model's file, then copies its surfaces for worker use.
 static var _snapped: Dictionary = {}
 static var _waiting: Dictionary = {}  # ids whose file snapshot() waits for
@@ -205,7 +208,7 @@ static var _waiting: Dictionary = {}  # ids whose file snapshot() waits for
 ## Before the main thread builds beside them: every file start() and BuildBudget.ahead() asked for.
 static func files_in() -> void:
 	await BuildBudget.files_in(_paths)
-	ShaderPreheat.release()
+	Later.of("res://systems/shader_preheat.gd").release()
 
 
 ## Not awaited: the surface copies warm() and the junk need, as their files come in.
@@ -260,8 +263,8 @@ static func done() -> void:
 	AssetLib.surf_clear()
 
 
+## The loading screen may have asked already (TitleAhead.files()): what is still to come stays in _paths.
 static func start() -> int:
-	_paths.clear()
 	_waiting.clear()
 	_serial.clear()
 	if DevHooks.has("orbit-no-preload"):  # A/B for load timing
@@ -269,7 +272,8 @@ static func start() -> int:
 	if not BuildBudget.threads_ok():  # [v12load] headless: loader threads must not make meshes beside the build's
 		return 0
 	var serial := one_at_a_time()
-	for path: String in YardModels.PATHS + Array(YardModels.PLANET_PATHS.get(planet, []), TYPE_STRING, "", null):
+	var yard: Variant = Later.of("res://systems/camp/yard_models.gd")
+	for path: String in yard.PATHS + Array(yard.PLANET_PATHS.get(planet, []), TYPE_STRING, "", null):
 		_queue(path, serial)
 	var ids: PackedStringArray = PackedStringArray()
 	var entries := listed()
@@ -310,31 +314,14 @@ static func first_files() -> PackedStringArray:
 	ids.append_array(model_ids())
 	for id: String in ids:
 		out.append(AssetLib.MODEL_DIR % [id, id])
-	out.append_array(build_files())
-	out.append_array(YardModels.PATHS)
+	out.append_array(Later.of("res://scenes/slice_orbit.gd").build_files())
+	out.append_array(Later.of("res://systems/camp/yard_models.gd").PATHS)
 	out.append_array(pictures)
 	var once := PackedStringArray()
 	for path: String in out:
 		if not once.has(path) and ResourceLoader.exists(path):
 			once.append(path)
 	return once
-
-
-## What the build fetches one by one: asked for all together at its start.
-static func build_files() -> PackedStringArray:
-	var files := JunkLooks.files()
-	for m: String in ["diff", "nor_gl", "arm"]:
-		files.append(AssetLib.TEX_DIR % ["dirt", "dirt", m])
-	for id: String in [CityView.APT, CityView.FAC, "modular_fire_escape"]:
-		files.append(AssetLib.MODEL_DIR % [id, id])
-	for t: String in ["litter_atlas", "litter_normal"]:
-		files.append("res://art/models/junk/%s.png" % t)
-	files.append(FaunaModels.BAKED)
-	for f: String in ShopBay.FILES:
-		files.append(ShopBay.FILE % f)
-	files.append(RobotVisual.WORKERS_PATH)
-	files.append_array(RobotVisual.CREW_PATHS)
-	return files
 
 
 ## Wait for the requests (normally long done) and hold the results.

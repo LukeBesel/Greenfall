@@ -75,7 +75,7 @@ static func clean_share(field: HexField, hid: int) -> float:
 
 ## One automatic step over the clean hexes `hexes` (ids): each may sprout one plant. Returns the
 ## number sown. `rng01` is a Callable() -> float in 0..1 (tests pass a fixed one).
-static func sow_step(garden: Garden, hexes: Array, dt: float, rng01: Callable = Callable()) -> int:
+static func sow_step(garden: Node, hexes: Array, dt: float, rng01: Callable = Callable()) -> int:
 	if garden == null or garden.world == null:
 		return 0
 	var field: HexField = garden.world.field

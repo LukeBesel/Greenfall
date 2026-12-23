@@ -318,7 +318,7 @@ static func arrive_lines(k: int) -> Array[String]:
 
 ## Play the first departure line during the last cleanup stretch. If the
 ## radio is busy until launch, keep that line in the exit scene.
-static func preview_leave(k: int, wr: Wren) -> void:
+static func preview_leave(k: int, wr: Node) -> void:
 	if not wr or not wr.awake() or Homeward.ends_here() or Homeward.current_planet() != k:
 		return
 	var key := exit_beat(k) + "_preview"
@@ -368,7 +368,7 @@ static func leave_open(k: int) -> bool:
 ## when she is not there. Returns how many were queued.
 static func speak(w: Node, lines: Array[String]) -> int:
 	var wv: Variant = w.get("wren") if w else null
-	var wr: Wren = wv as Wren if wv is Wren else null
+	var wr: Variant = wv if Later.is_a(wv, &"Wren") else null
 	for l: String in lines:
 		if wr != null:
 			wr.speak(l, wr.stage(), true)

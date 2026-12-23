@@ -72,7 +72,7 @@ static func ends_here() -> bool:
 ## and the end card has not been closed yet. From here the card says "Go home", the finale plays at
 ## the home base and the end card follows; after it, free play.
 static func ending_open() -> bool:
-	return ends_here() and StoryArc.leave_open(current_planet()) and not GameState.flags.get(ToBeContinued.seen_flag(), false)
+	return ends_here() and StoryArc.leave_open(current_planet()) and not GameState.flags.get(Later.of("res://ui/to_be_continued.gd").seen_flag(), false)
 
 
 ## [v7play] data/homeward.json "closed": the map line, WREN's lines and the goals hidden meanwhile.
@@ -361,7 +361,7 @@ static func repair_blocker() -> String:
 		if not HubPlan.woken(site) or (piece != "" and not GameState.flags.get("rocket_piece_" + piece, false)) \
 				or (piece == "plates" and GameState.flags.get("rocket_frame_bent", false)):
 			return TranslationServer.translate("Wake the %s (%s)") % [HubPlan.landmark_name("verdance", site), HubPlan.hub_name("verdance", site)]
-		if piece == "repair" and not Hub.rocket_built():
+		if piece == "repair" and not Later.of("res://automation/hub.gd").rocket_built():
 			return TranslationServer.translate("Build the rocket") + " · " + HubPlan.hub_name("verdance", site)
 	return ""
 
@@ -387,9 +387,9 @@ static func projected(k: int) -> bool:
 	if wi < 0:
 		return false
 	var w: Dictionary = CradleMode.worlds()[wi]
-	if RemoteProgress.estimate_gain(w) <= 0.0:
+	if Later.of("res://systems/remote_progress.gd").estimate_gain(w) <= 0.0:
 		return false
-	var base := maxf(stored_pct(k), minf(cap_for(k), RemoteProgress.saved_pct(w)))
+	var base := maxf(stored_pct(k), minf(cap_for(k), Later.of("res://systems/remote_progress.gd").saved_pct(w)))
 	return clean_share(k) > base + SHARE_EPS
 
 
@@ -402,11 +402,17 @@ static func leave_text(k: int) -> String:
 	return planet_name(k) + " · " + TranslationServer.translate("Clean %d%% of base areas (%d%% now)") % [roundi(leave_pct(k) * 100.0), progress]
 
 
+## OrbitSites.of(world), by hand: null with no globe up.
+static func _sites(world: Node) -> Variant:
+	var o: Variant = world.get("orbit") if world else null
+	return o.sites if o is Object and Later.is_a(o, &"SliceOrbit") else null
+
+
 ## Hubs of the world Lumi is on at base level `l` or better: the round planet's sites
 ## (SiteManager.levels, the start hub's from its Hub), else the flat districts.
 static func hubs_at_level(l: int) -> int:
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
-	var os_: OrbitSites = OrbitSites.of(tree.current_scene) if tree and tree.current_scene else null
+	var os_: Variant = _sites(tree.current_scene if tree else null)
 	if os_ == null or os_.sm == null:
 		return Frontiers.bases_at_level(l)
 	var n: int = 0
@@ -620,7 +626,7 @@ static func hud_fraction(cached: bool = true) -> float:
 	if hud_override >= 0.0:
 		return hud_override
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
-	var os_: OrbitSites = OrbitSites.of(tree.current_scene) if tree and tree.current_scene else null
+	var os_: Variant = _sites(tree.current_scene if tree else null)
 	if os_ == null or os_.sm == null:
 		return -1.0
 	var now: int = Time.get_ticks_msec()
@@ -648,10 +654,10 @@ static func planet_clean(k: int) -> float:
 	if wi < 0:
 		return 0.0
 	var w: Dictionary = CradleMode.worlds()[wi]
-	var base: float = RemoteProgress.saved_pct(w)
+	var base: float = Later.of("res://systems/remote_progress.gd").saved_pct(w)
 	if base < 0.0:
 		base = stored_pct(k)
-	return clampf(base + RemoteProgress.estimate_gain(w), 0.0, 1.0)
+	return clampf(base + Later.of("res://systems/remote_progress.gd").estimate_gain(w), 0.0, 1.0)
 
 
 ## Raises the stored value of the current planet (never lowers). Returns planets newly restored.
@@ -1148,9 +1154,9 @@ static func travel_to_planet(k: int, tree: SceneTree) -> bool:
 static func queue_rocket_arrival(k: int, debut: bool = false) -> void:
 	GameState.flags["arrived_from_rocket"] = true
 	GameState.flags["home_arrived_planet"] = k
-	var pending := k == 1 and CradleMode.persist and beat_done(ORBIT_LOG) \
+	var pending: bool = k == 1 and CradleMode.persist and beat_done(ORBIT_LOG) \
 		and not CradleMode.current_world().has("last_unix") and not SaveManager.has_save() \
-		and not beat_done("ochre_arrive") and not Achievements.is_unlocked("home_landed")
+		and not beat_done("ochre_arrive") and not Later.of("res://systems/achievements.gd").is_unlocked("home_landed")
 	if debut or pending:
 		GameState.flags["home_first_orbit"] = true
 	else:
@@ -1172,7 +1178,7 @@ static func first_launch_allowed(k: int) -> bool:
 static func at_home_site(world: Node) -> bool:
 	if current_planet() != 0 or world == null:
 		return false
-	var sites: OrbitSites = OrbitSites.of(world)
+	var sites: Variant = _sites(world)
 	if sites:
 		return sites.sm != null and sites.sm.nearest == 0 and sites.sm.planet_id == str(planet_def(0)["id"])
 	return Frontiers.world_kind(world) == str(cfg().get("homeward_frontier", "cradle_returns"))
@@ -1198,10 +1204,10 @@ static func redirect_finale(world: Node, force: bool) -> bool:
 		print("[home] the Cradle's answer waits: the next planet is closed in this release")
 		return true
 	if not answered() and current_planet() == 0:
-		var c := CradleAnswers.new()
-		c.world = world
+		var c: Node = Later.of("res://story/cradle_answers.gd").new()
+		c.set("world", world)
 		world.add_child(c)
-		c.play()
+		c.call("play")
 	return true
 
 

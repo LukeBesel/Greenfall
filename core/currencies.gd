@@ -31,7 +31,7 @@ static func cfg() -> Dictionary:
 ## What a robot crew's sale of `value` pays on `planet` ("" = the one Lumi
 ## is on): all of it before the ending, less on a full wallet after it (after_ending in the data).
 static func crew_pay(value: float, planet: String = "") -> float:
-	if not VerdanceEnding.over():
+	if not Later.of("res://story/verdance_ending.gd").over():
 		return value
 	if planet == "":
 		planet = planet_id()

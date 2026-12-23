@@ -2,6 +2,8 @@ extends GutTest
 ## Every planet has a hall for its own finds, the last one a hall for all of them.
 ## Give it a real site manager and a tilted yard without generating a planet.
 
+const LockerItems := preload("res://systems/locker_items.gd")
+
 class YardOrbit extends SliceOrbit:
 	var site: Node3D
 
@@ -154,7 +156,7 @@ func test_codex_shows_kept_notes_local_clues_and_no_unvisited_spoilers() -> void
 func test_profile_preserves_finds_without_copying_hall_puzzles_or_spots() -> void:
 	GameState.flags = {"treasures": ["tin_rocket"], "treasure_spots": {"tin_rocket": 11},
 		"museum_built": true, "eggs_found": ["duck"], "egg_duck": true, "egg_gnomes_parts": [1, 2]}
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	GameState.flags = {"treasures": ["lunch_tin"], "treasure_spots": {"lunch_tin": 76}}
 	CradleMode.restore_locker()
 	CradleMode.restore_locker()

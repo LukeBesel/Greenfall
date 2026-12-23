@@ -89,6 +89,7 @@ var _perf_t: float = 0.0
 var _start_ms: int = Time.get_ticks_msec()
 ## [v7look] Flags that make a run leave user://settings.cfg alone (Settings.no_write).
 const NO_SETTINGS_WRITE: Array[String] = ["fresh", "nosave", "ui-scale", "locale", "quality", "ui-audit", "colorblind", "no-subs", "menu"]
+var _last_ms: int = _start_ms
 var _frames: int = 0
 var _perf_frames: int = 0
 var _perf_wall: float = 0.0
@@ -163,6 +164,11 @@ func tool(file: String) -> Variant:
 	return load("res://tools/%s.gd" % file)
 
 
+## Time that the flags with a time (--shot-delay, --quit-after) leave out.
+func not_counted(ms: int) -> void:
+	_start_ms += ms
+
+
 func has(flag: String) -> bool:
 	return args.has(flag)
 
@@ -181,18 +187,25 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var k: InputEventKey = event as InputEventKey
 	if k and k.pressed and not k.echo and k.keycode == KEY_F9:
 		get_viewport().set_input_as_handled()
-		PerfBench.toggle(get_tree(), false, k.shift_pressed)  # Shift+F9: the late-game case
+		if not Later.ready("res://systems/perf_bench.gd"):
+			return  # the game is not loaded yet: nothing to measure
+		Later.of("res://systems/perf_bench.gd").toggle(get_tree(), false, k.shift_pressed)  # Shift+F9: the late-game case
 
 
 var _bench_t: float = -1.0  # [perf] --bench: when the game was first seen ready
 
 
 func _process(delta: float) -> void:
-	# Wall-clock time (frame delta is clamped by the engine on very slow frames).
+	# Wall-clock time (frame delta is clamped by the engine on very slow frames), without the wait for scripts
+	# behind the loading screen.
+	var now: int = Time.get_ticks_msec()
+	if Loader.busy() and not Later.done():
+		not_counted(now - _last_ms)
+	_last_ms = now
 	_elapsed = (Time.get_ticks_msec() - _start_ms) / 1000.0
 	_frames += 1
-	if (has("bench") or has("bench-shot")) and _bench_t > -2.0:  # [perf] once, 2 s after the game is up
-		if PerfBench.blocked(get_tree()) != "":
+	if (has("bench") or has("bench-shot")) and _bench_t > -2.0 and Later.ready("res://systems/perf_bench.gd"):  # [perf] once, 2 s after the game is up
+		if Later.of("res://systems/perf_bench.gd").blocked(get_tree()) != "":
 			_bench_t = -1.0
 		elif _bench_t < 0.0:
 			_bench_t = _elapsed
@@ -207,7 +220,7 @@ func _process(delta: float) -> void:
 					ev.shift_pressed = has("bench-late")
 					Input.parse_input_event(ev)
 			else:
-				PerfBench.toggle(get_tree(), has("bench"))
+				Later.of("res://systems/perf_bench.gd").toggle(get_tree(), has("bench"))
 	if has("shot"):
 		var count: int = int(get_f("shots", 1.0))
 		var delay: float = get_f("shot-delay", 2.0)
@@ -243,7 +256,7 @@ func _process(delta: float) -> void:
 	if has("garden-report") and _elapsed >= get_f("garden-report", 4.0) and not _garden_done:  # [green]
 		_garden_done = true
 		if get_tree().current_scene and get_tree().current_scene.get("garden") != null:
-			GardenDev.report(get_tree().current_scene)
+			Later.of("res://plants/garden_dev.gd").report(get_tree().current_scene)
 	if has("nan-probe") and _elapsed >= get_f("nan-probe", 30.0) and _elapsed - _nan_t >= 10.0:  # [v7play] nodes placed at NaN/inf
 		_nan_t = _elapsed
 		_nan_probe(get_tree().root)

@@ -352,7 +352,7 @@ static func key_of(slot: String, id: String) -> String:
 ## Remember non-purchase awards before the source counters reset on another
 ## world. A design brings its own parts and paid items keep their own receipts.
 static func remember_earned() -> void:
-	if dev_all or not LockerCabinet.owned():
+	if dev_all or not Later.of("res://systems/camp/locker_cabinet.gd").owned():
 		return
 	var earned: Array = GameState.flags.get("style_earned", [])
 	for slot: String in PART_SLOTS + ["swatch"]:
@@ -378,17 +378,17 @@ static func unlock_met(u: Dictionary, key: String = "") -> bool:
 	if key != "" and key in GameState.flags.get("style_earned", []):
 		return true
 	if u.has("relic"):
-		return Codex.is_unlocked("relics:" + str(u.relic))
+		return Later.of("res://systems/codex.gd").is_unlocked("relics:" + str(u.relic))
 	if u.has("design"):
 		return Designs.is_unlocked(str(u["design"]))
 	if u.has("cost"):
 		return key != "" and key in bought()
-	if not LockerCabinet.owned():
+	if not Later.of("res://systems/camp/locker_cabinet.gd").owned():
 		return false
 	if u.has("lumi_level"):
-		return LumiLevel.level() >= int(u["lumi_level"])
+		return Later.of("res://systems/lumi_level.gd").level() >= int(u["lumi_level"])
 	if u.has("achievement"):
-		return Achievements.is_unlocked(str(u["achievement"]))
+		return Later.of("res://systems/achievements.gd").is_unlocked(str(u["achievement"]))
 	if u.has("all"):
 		for c: Dictionary in u["all"]:
 			if Designs.cond_value(c) < float(c.get("target", 1.0)):
@@ -407,9 +407,9 @@ static func unlock_progress(u: Dictionary, key: String = "") -> float:
 	if u.has("design"):
 		return Designs.progress(str(u["design"]))
 	if u.has("lumi_level"):
-		return clampf(float(LumiLevel.level()) / maxf(float(u["lumi_level"]), 1.0), 0.0, 1.0)
+		return clampf(float(Later.of("res://systems/lumi_level.gd").level()) / maxf(float(u["lumi_level"]), 1.0), 0.0, 1.0)
 	if u.has("achievement"):
-		return Achievements.progress(str(u["achievement"]))
+		return Later.of("res://systems/achievements.gd").progress(str(u["achievement"]))
 	if u.has("all"):
 		var sum := 0.0
 		for c: Dictionary in u["all"]:
@@ -436,7 +436,7 @@ static func unlock_text(u: Dictionary) -> String:
 	if u.has("lumi_level"):
 		return TranslationServer.translate("Reach Lumi Level %d") % int(u["lumi_level"])
 	if u.has("achievement"):
-		var an: String = TranslationServer.translate(str(Achievements.def(str(u["achievement"])).get("name", u["achievement"])))
+		var an: String = TranslationServer.translate(str(Later.of("res://systems/achievements.gd").def(str(u["achievement"])).get("name", u["achievement"])))
 		return TranslationServer.translate("Achievement: %s") % an
 	if u.has("cond") or u.has("all") or u.has("relic"):
 		return TranslationServer.translate(str(u.get("text", "")))
@@ -463,7 +463,7 @@ static func advanced_unlocked() -> bool:
 ## Called only on a first clear near Lumi. Give a physical discovery
 ## priority over a purchase, and never offer the same paint twice.
 static func find_paint() -> String:
-	if dev_all or not LockerCabinet.owned():
+	if dev_all or not Later.of("res://systems/camp/locker_cabinet.gd").owned():
 		return ""
 	var steps := [3, 14, 40]
 	var count := int(GameState.flags.get("paint_search", 0))
@@ -485,7 +485,7 @@ static func find_paint() -> String:
 
 ## Pay a cost unlock once. `slot` = "swatch", a part slot, or "" for the advanced picker.
 static func buy(slot: String, id: String) -> bool:
-	if not LockerCabinet.owned():
+	if not Later.of("res://systems/camp/locker_cabinet.gd").owned():
 		return false
 	var u: Dictionary
 	if slot == "":
@@ -845,7 +845,7 @@ static func _dev_builder_tick(world: Node) -> void:
 	if _dev_builder_ms < 0 or Time.get_ticks_msec() < _dev_builder_ms or not is_instance_valid(world):
 		return
 	_dev_builder_ms = -1
-	var b: LumiBuilder = LumiBuilder.open(world, world)
+	var b: Node = Later.of("res://ui/lumi_builder.gd").open(world, world)
 	var sel: String = DevHooks.get_s("lumi-builder-slot", "")
 	if sel != "":
 		b.call_deferred("_select", sel)

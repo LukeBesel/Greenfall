@@ -21,7 +21,6 @@ const PROFILE_VERSION: int = 1
 ## Retired challenge runs saved separately here. Never adopt this slot as
 ## a world or reuse it, even when only a backup remains on disk.
 const LEGACY_CHALLENGE_SLOT := 9
-const LockerItems := preload("res://systems/locker_items.gd")
 const CampaignParts := preload("res://systems/campaign_parts.gd")
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
 const IndexRecovery := preload("res://systems/profile_index_recovery.gd")
@@ -322,7 +321,7 @@ static func from_dict(d: Dictionary) -> Dictionary:
 	if d.get("index_hold") is Dictionary:  # [O123] see recover_index
 		p["index_hold"] = d["index_hold"].duplicate(true)
 	if d.has("wren_relay"):
-		p["wren_relay"] = clampi(int(d["wren_relay"]), 0, SignalTower.max_tier())
+		p["wren_relay"] = clampi(int(d["wren_relay"]), 0, _tiers("signal_tower"))
 	var hl: Dictionary = {}
 	for k: Variant in (d.get("heirlooms", {}) as Dictionary):
 		hl[str(k)] = int(d["heirlooms"][k])
@@ -348,6 +347,12 @@ static func from_dict(d: Dictionary) -> Dictionary:
 	p["worlds"] = ws
 	p["homeward"] = Homeward.sanitize(d.get("homeward", {}))  # [home] the system campaign (systems/homeward.gd)
 	return p
+
+
+## max_tier() of SignalTower and RocketTiers, from their data: the title reads a profile before those
+## scripts are there.
+static func _tiers(file: String) -> int:
+	return (Economy.read_json("res://data/%s.json" % file).get("tiers", []) as Array).size()
 
 
 static func _p() -> Dictionary:
@@ -401,15 +406,6 @@ static func apply_current() -> void:
 
 
 
-## A new world's ground look on the district's FieldView (data/cradle.json world_types
-## ground_layers / fx, the same knobs the frontiers use). Call before FieldView.setup.
-static func dress_view(view: FieldView) -> void:
-	var t: Dictionary = WorldGen.world_type(str(current_world().get("type", "")))
-	view.layer_swap = t.get("ground_layers", {})
-	var fx: Array = t.get("fx", [0, 0, 0, 0])
-	view.ground_fx = Vector4(float(fx[0]), float(fx[1]), float(fx[2]), float(fx[3]))
-
-
 ## Cradle Mode is open once any world's finale has played.
 static func unlocked() -> bool:
 	return bool(_p().get("unlocked", false)) or bool(GameState.flags.get("bloom_finale_seen", false))
@@ -450,10 +446,10 @@ static func world_summary() -> Dictionary:
 	for k: Variant in GameState.districts:
 		var d: Variant = GameState.world if int(k) == GameState.current_hub else GameState.districts[k]
 		if d is Dictionary:
-			thriving += Bloom.district_summary(d).x
+			thriving += Later.of("res://systems/bloom.gd").district_summary(d).x
 			if int((d as Dictionary).get("hub_level", 1)) >= 5:
 				l5 += 1
-	return {"ark_waves": int(GameState.stats.get("ark_waves", 0)), "bloom_milestones": Bloom.done_list().size(),
+	return {"ark_waves": int(GameState.stats.get("ark_waves", 0)), "bloom_milestones": Later.of("res://systems/bloom.gd").done_list().size(),
 		"hubs_woken": int(GameState.stats.get("hubs_woken", 0)),
 		"thriving": thriving, "cradle": bool(GameState.flags.get("cradle_returned", false)), "bases_l5": l5,
 		"time_played": float(GameState.stats.get("time_played", 0.0)), "hexes_cleaned": int(GameState.stats.get("hexes_cleaned", 0)),
@@ -466,12 +462,12 @@ static func bank() -> int:
 	if SaveManager.slot == LEGACY_CHALLENGE_SLOT:
 		return 0
 	SaveManager.finish_write()  # keep the departure snapshot with its own world
-	RemoteProgress.credit_elapsed()  # ascent continues after the pad save
+	Later.of("res://systems/remote_progress.gd").credit_elapsed()  # ascent continues after the pad save
 	Designs.remember_progress()
-	LumiStyle.remember_earned()
-	if LockerCabinet.owned() and GameState.flags.has("glim"):
-		Glim.remember_designs()
-	LockerItems.archive(_p(), GameState.flags)
+	Later.of("res://systems/lumi_style.gd").remember_earned()
+	if Later.of("res://systems/camp/locker_cabinet.gd").owned() and GameState.flags.has("glim"):
+		Later.of("res://systems/glim/glim.gd").remember_designs()
+	Later.of("res://systems/locker_items.gd").archive(_p(), GameState.flags)
 	_archive_gear(GameState.flags, GameState.upgrades)
 	var w: Dictionary = current_world()
 	var s: Dictionary = world_summary()
@@ -586,11 +582,19 @@ static func mod_mult(stat_id: String, mods: Array) -> float:
 	return m
 
 
+## Decorations and nursery caretakers only help plants. Economy.stat is asked on the title too, where
+## neither script is loaded.
+static func _plant_help(stat_id: String) -> float:
+	if stat_id != "plant_growth":
+		return 1.0
+	return Later.of("res://systems/decor.gd").stat_mult(stat_id) * Later.of("res://systems/extras/nursery.gd").stat_mult(stat_id)
+
+
 ## Economy.stat hook: Heirlooms x this world's modifiers x this district's decor charm.
 static func stat_mod(stat_id: String, value: float) -> float:
 	if profile.is_empty():
-		return value * Decor.stat_mult(stat_id) * Nursery.stat_mult(stat_id)  # [extras] nursery caretakers
-	return value * heirloom_mult(stat_id, _p().get("heirlooms", {})) * mod_mult(stat_id, modifiers()) * Decor.stat_mult(stat_id) * Nursery.stat_mult(stat_id)  # [extras]
+		return value * _plant_help(stat_id)  # [extras] nursery caretakers
+	return value * heirloom_mult(stat_id, _p().get("heirlooms", {})) * mod_mult(stat_id, modifiers()) * _plant_help(stat_id)  # [extras]
 
 
 ## World event weight multiplier (systems/events.gd).
@@ -697,14 +701,15 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 		# once with the planet's own steps. Nothing stands at the landing yard: Lumi builds the bin
 		# and the workbench there, both free (systems/camp/camp.gd).
 		GameState.flags["onboard_brief"] = true
-		GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+		GameState.flags["tutorial_step"] = Later.of("res://story/tutorial.gd").STEPS.size()
 		# No mast stands here yet, and WREN is silent until Lumi builds one. Without the flag
 		# SignalTower.migrate took the finished checklist for an old save and gave the tower away.
 		GameState.flags["signal_tower"] = 0
 		GameState.flags["wren_briefed"] = true  # WREN's "who I am, make Verdance green" lines
 		GameState.flags["signal_explained"] = true  # the detector's first-part line
-		YardBuilds.state()["bin"] = false
-		YardBuilds.state()["bench"] = false
+		var yard: Dictionary = Later.of("res://systems/camp/yard_builds.gd").state()
+		yard["bin"] = false
+		yard["bench"] = false
 	mirror_stats()
 
 
@@ -727,7 +732,7 @@ static func _keep_travel_upgrades(source: Dictionary, target: Dictionary) -> boo
 static func _archive_gear(flags: Dictionary, upgrades: Dictionary) -> void:
 	archive_rocket(current_world(), flags)
 	# Only the best relay travels. Each yard still owns its own mast.
-	var relay := clampi(int(flags.get("signal_tower", 0)), 0, SignalTower.max_tier())
+	var relay := clampi(int(flags.get("signal_tower", 0)), 0, _tiers("signal_tower"))
 	if Homeward.current_planet() >= 0 and relay > int(_p().get("wren_relay", 0)):
 		_p()["wren_relay"] = relay
 	archive_tools(current_world(), upgrades)
@@ -749,7 +754,7 @@ static func archive_rocket(w: Dictionary, flags: Dictionary) -> void:
 		return
 	w["rocket_checked"] = true
 	var tier: Variant = flags.get("rocket_tier", 1)
-	if not SaveManager._number(tier) or tier < 1 or tier > RocketTiers.max_tier() or tier != int(tier):
+	if not SaveManager._number(tier) or tier < 1 or tier > _tiers("rockets") or tier != int(tier):
 		return
 	if int(tier) > int(_p().get("homeward", {}).get("rocket_tier", 1)):
 		Homeward.state()["rocket_tier"] = int(tier)
@@ -763,7 +768,7 @@ static func restore_rocket() -> void:
 		return
 	archive_rocket(w, GameState.flags)
 	var best := int(profile.get("homeward", {}).get("rocket_tier", 1))
-	if best > int(GameState.flags.get("rocket_tier", 1)) and best <= RocketTiers.max_tier():
+	if best > int(GameState.flags.get("rocket_tier", 1)) and best <= _tiers("rockets"):
 		GameState.flags["rocket_tier"] = best
 		GameState.flags.erase("rocket_ready_at")  # a new hull comes with full cells
 
@@ -774,7 +779,7 @@ static func restore_locker() -> void:
 	if SaveManager.slot == LEGACY_CHALLENGE_SLOT:
 		return
 	restore_rocket()
-	LockerItems.restore(profile, GameState.flags, GameState.stats)
+	Later.of("res://systems/locker_items.gd").restore(profile, GameState.flags, GameState.stats)
 	if _keep_travel_upgrades(profile.get("travel_upgrades", {}), GameState.upgrades):
 		Pace.sync_flags()  # a parked save's flags predate the fitted Baler or lift
 
@@ -828,7 +833,7 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
 			_p()["current"] = origin
 			apply_current()
 			return false
-		Banter.keep(carry)
+		Later.of("res://story/banter.gd").keep(carry)
 		GameState.reload_in_memory = true  # the slice uses what we just loaded (even under --fresh)
 	else:
 		prepare_new_world_state(carry)
@@ -874,6 +879,11 @@ static func _change_scene(tree: SceneTree) -> void:
 	(tree.root.get_node("/root/Loader") as LoadingScreen).goto.call_deferred("res://scenes/slice.tscn")  # [intro2] loading screen
 
 
+## True for a world without a save: select_world() prepares its landing with the game's own scripts.
+static func lands_anew(i: int) -> bool:
+	return i > 0 and i < worlds().size() and not SaveManager.has_save(int(worlds()[i].get("slot", 0)))
+
+
 ## [worlds2] Title screen world picker: make world `i` the current one without changing scenes, so
 ## Continue loads it. A world with no save yet is prepared fresh (with the carried-over meta flags
 ## read from the save of the world that was current). Returns false for a bad index.
@@ -908,7 +918,7 @@ static func select_world(i: int) -> bool:
 		if not source.is_empty():
 			_archive_gear(fl, source.get("upgrades", {}))
 			if not fl.is_empty():
-				LockerItems.archive(_p(), fl)
+				Later.of("res://systems/locker_items.gd").archive(_p(), fl)
 		for k: Variant in WorldGen.cfg().get("carry_flags", []):
 			if fl.has(str(k)):
 				carry[str(k)] = fl[str(k)]

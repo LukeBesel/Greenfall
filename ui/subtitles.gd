@@ -267,10 +267,14 @@ static func is_warning(q: Dictionary) -> bool:
 	return str(q.get("speaker", "")) == "toast:warn"
 
 
+static func _with_keys(text: String) -> String:
+	return Later.of("res://story/tutorial.gd").glyphs(text) if "{" in text else text
+
+
 ## The check for a known warning ("" for any other line), whatever the language and the robot's name.
 static func warning_check(text: String) -> String:
 	for source: String in WARNINGS:
-		var parts: PackedStringArray = Tutorial.glyphs(TranslationServer.translate(source)).split("%s")
+		var parts: PackedStringArray = _with_keys(TranslationServer.translate(source)).split("%s")
 		if text == parts[0] or (parts.size() == 2 and text.length() > parts[0].length() + parts[1].length() \
 				and text.begins_with(parts[0]) and text.ends_with(parts[1])):
 			return WARNINGS[source]
@@ -646,8 +650,8 @@ func _on_modal(open: bool) -> void:
 
 
 func _live_radio() -> bool:
-	var picker := world.get_node_or_null("TunesPicker") as TunesPicker if world else null
-	return picker != null and picker.is_open
+	var picker: Node = world.get_node_or_null("TunesPicker") if world else null
+	return picker != null and bool(picker.get("is_open"))
 
 
 func _check_under_screen(open: bool) -> void:
@@ -999,7 +1003,7 @@ func _next() -> void:
 	# The Cradle's eight scripted lines wait for one another in
 	# _advance_transmission. They do not spend the player's radio slots.
 	# A held gameplay message and the failed climb warning still count.
-	var transmission := CradleAnswers.playing and _is_low() and bool(_cur.get("film_cue", false))
+	var transmission := bool(Later.peek("res://story/cradle_answers.gd", &"playing")) and _is_low() and bool(_cur.get("film_cue", false))
 	if transmission and is_start(_cur):
 		cradle_starts += 1
 	elif is_start(_cur) and is_paced(_cur):
@@ -1185,14 +1189,14 @@ var _cinema := false
 
 
 static func radio_width(canvas_w: float) -> float:
-	var lane := canvas_w * 0.5 - Hotbar.LEVEL_W * 0.5 - HudReadable.SAFE - RADIO_GAP
+	var lane := canvas_w * 0.5 - float(Later.of("res://ui/hotbar.gd").LEVEL_W) * 0.5 - HudReadable.SAFE - RADIO_GAP
 	if lane >= RADIO_MIN:
 		return minf(RADIO_MAX, lane)
 	return minf(RADIO_MAX, maxf(180.0, canvas_w * 0.5 - HudReadable.SAFE - 68.0))
 
 
 static func radio_origin(view: Vector2, panel: Vector2) -> Vector2:
-	var gap := view.x * 0.5 - Hotbar.LEVEL_W * 0.5 - HudReadable.SAFE - panel.x
+	var gap := view.x * 0.5 - float(Later.of("res://ui/hotbar.gd").LEVEL_W) * 0.5 - HudReadable.SAFE - panel.x
 	var y := view.y - HudReadable.SAFE - panel.y
 	if gap < RADIO_GAP - 1.0 or DisplayServer.is_touchscreen_available():
 		y = minf(112.0, y)
@@ -1214,8 +1218,8 @@ func _place(_delta: float) -> void:
 		_mc.position = Vector2((view.size.x - sz.x) * 0.5, view.size.y - 16.0 - sz.y).round()
 	else:
 		var receiver := radio_origin(view.size, sz)
-		var hud := world.get("hud") as HUD if world else null
-		if hud and hud.now_playing.is_visible_in_tree():
+		var hud: Variant = world.get("hud") if world else null
+		if Later.is_a(hud, &"HUD") and hud.now_playing.is_visible_in_tree():
 			receiver = message_with_music(view.size,receiver,sz,hud.now_playing.get_global_rect())
 		_mc.position = receiver.round()
 
@@ -1244,7 +1248,7 @@ static func scene_up() -> bool:
 
 func _is_low() -> bool:
 	# The preview and replay own their captions, even without a gameplay HUD.
-	if get_parent() is Intro and (get_parent() as Intro).busy():
+	if Later.is_a(get_parent(), &"Intro") and get_parent().call("busy"):
 		return true
 	if _forced_low > 0:
 		return true

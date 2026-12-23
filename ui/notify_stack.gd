@@ -74,7 +74,9 @@ func push(text: String, kind: String = "info") -> void:
 	if text.strip_edges() == "":
 		return
 	var src: String = text
-	text = Objectives.glyphs(tr(text))  # [l10n] plain data toasts (formatted ones arrive translated); [v9d] key names follow the binding
+	text = tr(text)  # [l10n] plain data toasts (formatted ones arrive translated); [v9d] key names follow the binding
+	if "{" in text:
+		text = Later.of("res://story/objectives.gd").glyphs(text)
 	for r: Dictionary in _rows:
 		if str(r["text"]) == text and is_instance_valid(r["node"]):
 			r["count"] = int(r["count"]) + 1

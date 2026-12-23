@@ -382,7 +382,7 @@ func _failed() -> void:
 func _saved(path: String, parts: Dictionary) -> void:
 	_fail_quiet_until = 0
 	write_failed = false
-	RemoteProgress.forget(path)  # [O180] the forecast cache's mtime key has 1 s resolution
+	_forget_forecast(path)  # [O180] the forecast cache's mtime key has 1 s resolution
 	if not parts.is_empty() and path == slot_path():
 		# Publish only a completed checkpoint. A surviving world receipt
 		# can repair a missed profile write on the next load.
@@ -460,7 +460,7 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		return false
 	if loading():
 		return false
-	if PerfBench.active:  # [perf] the speed test plays a route and puts the game back: nothing of it is saved
+	if Later.peek("res://systems/perf_bench.gd", &"active"):  # [perf] the speed test plays a route and puts the game back: nothing of it is saved
 		return false
 	finish_write()
 	var h: int = Hitch.t()
@@ -571,10 +571,16 @@ func load_game() -> bool:
 	return true
 
 
+func _forget_forecast(path: String) -> void:
+	var remote: Variant = Later.loaded("res://systems/remote_progress.gd")
+	if remote:
+		remote.forget(path)
+
+
 func delete_save(s: int = -1) -> void:
 	finish_write()  # [v5load]
 	var path: String = slot_path(s)
-	RemoteProgress.forget(path)  # [O180] a slot reused by a new campaign is read again
+	_forget_forecast(path)  # [O180] a slot reused by a new campaign is read again
 	var dir: String = path.get_base_dir()
 	var removed := false
 	var newest := 0.0  # [X016] the erased copies' own newest stamp (see record_erased)

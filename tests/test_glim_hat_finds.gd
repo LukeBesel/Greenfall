@@ -1,6 +1,7 @@
 extends GutTest
 ## Real first-clean ledger, earned headwear, travel and the in-world reveal.
 
+const LockerItems := preload("res://systems/locker_items.gd")
 const Finds := preload("res://systems/glim/glim_hat_finds.gd")
 
 var _flags: Dictionary
@@ -175,7 +176,7 @@ func test_discovery_stows_without_equipping_and_survives_both_legs_of_travel() -
 	assert_true(Glim.equip_hat(other_color))
 	assert_true(Glim.equip_hat(other_color))
 	assert_signal_emit_count(Glim.hat_events, "changed", 1)
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	var home := GameState.flags
 	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
 	GameState.flags = {}
@@ -187,7 +188,7 @@ func test_discovery_stows_without_equipping_and_survives_both_legs_of_travel() -
 	assert_eq(Glim.worn("tops"), "halo")
 	assert_signal_emit_count(Glim.hat_events, "changed", 2)
 	assert_eq(Finds.on_clean(71, Vector3.ZERO), "")
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	GameState.flags = home
 	PlanetCfg.current = "verdance"
 	CradleMode.restore_locker()
@@ -232,7 +233,7 @@ func test_one_cap_find_covers_both_directions_and_saves_the_selected_color() -> 
 		assert_eq(Glim.look("hats", front)["color"], Glim.look("hats", back)["color"])
 		assert_true(Glim.equip_hat(front))
 		assert_true(Glim.equip_hat(back))
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
 	GameState.flags = {}
 	PlanetCfg.current = "ochre"
@@ -286,7 +287,7 @@ func test_initial_survives_color_changes_save_and_travel_and_can_be_removed_perm
 	assert_true(Glim.equip_hat("cap_back_mint"))
 	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
 	assert_eq(Glim.hat_initial(), "X")
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	var home := GameState.flags
 	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
 	GameState.flags = {}
@@ -295,7 +296,7 @@ func test_initial_survives_color_changes_save_and_travel_and_can_be_removed_perm
 	assert_eq(Glim.hat_initial(), "X")
 	assert_eq(Glim.equipped_hat(), "cap_back_mint")
 	assert_true(Glim.set_hat_initial(""))
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	GameState.flags = home
 	PlanetCfg.current = "verdance"
 	CradleMode.restore_locker()

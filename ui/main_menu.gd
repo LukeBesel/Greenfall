@@ -10,8 +10,8 @@ const GAME_SCENE: String = "res://scenes/slice.tscn"
 
 var _cam: Camera3D
 var _pivot: Node3D
-var _model: PatchModel
-var _cine: TitleCinematic  # [pod2]
+var _model: Node3D  # PatchModel, and TitleCinematic below: they come with ui/title_cast.gd
+var _cine: Node  # [pod2]
 var _t: float = 0.0
 var _ui: Control
 var _menu_box: VBoxContainer
@@ -46,7 +46,10 @@ func _ready() -> void:
 	# Nothing to save on the title screen: keep the autosave timer and focus-loss saves from
 	# overwriting the player's slot with the blank in-memory state.
 	SaveManager.enabled = false
-	DesignToast.clear()
+	Designs.pending_toasts.clear()
+	var cards: Variant = Later.loaded("res://ui/design_toast.gd")  # never used: no card stands
+	if cards:
+		cards.clear()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
@@ -55,8 +58,13 @@ func _ready() -> void:
 		_save = long_save()
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
 	building = true
+	Later.start(Later.TITLE)  # started long ago (autoload/FirstPicture.gd), unless the player comes back from a game
 	process_mode = Node.PROCESS_MODE_DISABLED  # nothing to move or press yet
-	await ShaderPreheat.title()
+	# The scripts of who is on the title still compile now. A first launch waits for them here: its
+	# shaders come before any model. Otherwise the models and the litter are made meanwhile.
+	if DisplayServer.get_name() != "headless" and TitleAhead.no_shaders():
+		await TitleAhead.first_launch()
+		await Later.of(Later.TITLE).shaders()
 	await TitleModels.fetch()
 	await _build_stage()
 	await BuildBudget.pause("title stage")
@@ -197,9 +205,9 @@ func _build_stage() -> void:
 
 	_pivot = Node3D.new()
 	add_child(_pivot)
-	_model = PatchModel.new()
+	await TitleAhead.while_waiting(str((_save.get("orbit", {}) as Dictionary).get("planet_id", "verdance")), Later.TITLE)
+	_model = Later.of(Later.TITLE).lumi(_save)
 	var skin: String = str((_save.get("flags", {}) as Dictionary).get("patch_skin", ""))
-	_model.set_meta("lumi_style", LumiStyle.from_save_flags(_save.get("flags", {}), skin))  # [style] the save's look
 	_pivot.add_child(_model)
 	if skin != "":
 		_model.set_variant(skin)
@@ -214,7 +222,7 @@ func _build_stage() -> void:
 	_cam.current = true
 	_place_camera()
 	# [pod2] The slow title cinematic: high over the district, the crash site, down to Lumi cleaning.
-	_cine = TitleCinematic.new()
+	_cine = Later.of(Later.TITLE).film()
 	add_child(_cine)
 	await _cine.setup(self, _cam, _pivot, _model)
 

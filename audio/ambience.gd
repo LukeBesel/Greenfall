@@ -261,10 +261,10 @@ func _fire(snd: String, db: float, pitch: float) -> void:
 		return
 	if snd.begins_with("res://") and not BeepGate.take("bed_" + snd, _min_gap):
 		return  # a recorded call or creak stays rare (ambience.min_gap_s)
-	var category: String = str(Fauna.SND_CAT.get(snd, ""))
+	var category: String = str(Later.of("res://fauna/fauna.gd").SND_CAT.get(snd, ""))
 	if category in ["call", "gull", "quack"]:
 		var night: float = 1.0 if Audio.get_music_mood() == "night" else 0.0
-		if not Fauna.bird_call_ok(night, snd):
+		if not Later.of("res://fauna/fauna.gd").bird_call_ok(night, snd):
 			return
 	var p: AudioStreamPlayer = _shots[_next_shot]
 	_next_shot = (_next_shot + 1) % _shots.size()

@@ -142,7 +142,7 @@ static func _first_seen(n: GeometryInstance3D) -> PackedStringArray:
 	for i: int in (mesh.get_surface_count() if mesh else 1):
 		var m: Material = n.material_override
 		if n is Label3D or n is SpriteBase3D:
-			m = ShaderWarmup._flat_material(n)
+			m = Later.of("res://systems/shader_warmup.gd")._flat_material(n)
 		if m == null and n is MeshInstance3D and mesh:
 			m = (n as MeshInstance3D).get_active_material(i)
 		elif m == null and mesh:
@@ -152,7 +152,7 @@ static func _first_seen(n: GeometryInstance3D) -> PackedStringArray:
 			var sh: Shader = (m as ShaderMaterial).shader
 			key = sh.resource_path.get_file() if sh.resource_path != "" else "code %d" % hash(sh.code)
 		elif m is BaseMaterial3D:
-			key = JSON.stringify(ShaderPreheat.settings_of(m), "", true)
+			key = JSON.stringify(Later.of("res://systems/shader_preheat.gd").settings_of(m), "", true)
 		elif m:
 			key = m.get_class()
 		key += " %x%s" % [(mesh as ArrayMesh).surface_get_format(i) if mesh is ArrayMesh else 0, many]

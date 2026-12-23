@@ -2,6 +2,7 @@ extends GutTest
 ## The wardrobe belongs to the profile. Builds, local salvage and quest state
 ## must not follow it. No disk access, including during the JSON round trip.
 
+const LockerItems := preload("res://systems/locker_items.gd")
 var _flags: Dictionary
 var _stats: Dictionary
 var _world: Dictionary
@@ -54,7 +55,7 @@ func test_locker_is_required_even_if_the_crew_mural_was_already_found() -> void:
 	YardBuilds.mark_built("locker")
 	assert_eq(Designs.check_unlocks(true), ["bolt"] as Array[String])
 	assert_false(LumiStyle.swatch_unlocked("mural_rose"))
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	GameState.flags = {}
 	CradleMode.restore_locker()
 	assert_false(GameState.flags.has("egg_mural"))
@@ -71,7 +72,7 @@ func test_ordinary_first_jobs_show_progress_toward_rare_designs() -> void:
 	assert_eq(Designs.progress_text("bolt"), "3 / 15 robots")
 	assert_almost_eq(Designs.progress("sprout"), 0.1, 0.001)
 	Designs.remember_progress()
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	GameState.stats = {}
 	GameState.flags = {}
 	CradleMode.restore_locker()
@@ -90,7 +91,7 @@ func test_travel_keeps_owned_and_worn_looks_without_buying_twice() -> void:
 	LumiStyle.save_look(1, draft, "Garden")
 	Designs.set_looks_only(true)
 	GameState.flags["robot_designs"] = {"scoopie": {"theme": "sprout", "parts": {"arm": "old"}}}
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
 	GameState.flags = {"skins_unlocked": ["aurora", "bolt"], "patch_skin": "bolt",
 		"robot_designs": {"scoopie": {"glow": "cyan", "parts": {"arm": "new"}}}}
@@ -121,7 +122,7 @@ func test_job_paint_and_glow_keep_independent_resets_when_an_older_world_returns
 	assert_true(RobotDesign.set_theme(null, "scoopie", "bolt"))
 	assert_true(RobotDesign.set_field(null, "scoopie", "glow", "mint"))
 	assert_true(RobotDesign.set_field(null, "haulbug", "glow", "violet"))
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	var first := GameState.flags.duplicate(true)
 	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
 	GameState.flags = {"robot_designs": {"scoopie": {"glow": "cyan", "livery": "livery_neon"}}}
@@ -133,7 +134,7 @@ func test_job_paint_and_glow_keep_independent_resets_when_an_older_world_returns
 	assert_eq(RobotDesign.theme_for("haulbug"), "")
 	assert_true(RobotDesign.set_field(null, "scoopie", "glow", ""))
 	assert_true(RobotDesign.set_theme(null, "haulbug", "sprout"))
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	GameState.flags = first
 	CradleMode.restore_locker()
 	assert_eq(RobotDesign.theme_for("scoopie"), "bolt")
@@ -149,9 +150,9 @@ func test_glim_and_music_cross_worlds_without_local_pickups_or_double_grants() -
 		"radio": {"song": "b"}, "egg_lost_cat": true}
 	var local := {"glim": {"found": false, "tiers": {"light": 2}, "owned": ["shells:sunset"]},
 		"songs": {"found": ["b", "c"], "plays": {"b": 1}, "pending": [22]}}
-	CradleMode.LockerItems.archive(CradleMode.profile, flags)
+	LockerItems.archive(CradleMode.profile, flags)
 	for i: int in 2:
-		CradleMode.LockerItems.restore(CradleMode.profile, local, GameState.stats)
+		LockerItems.restore(CradleMode.profile, local, GameState.stats)
 	assert_true(local["glim"]["found"])
 	assert_eq(local["glim"]["designs"], "bumble")
 	assert_eq(local["glim"]["owned"], ["designs:bumble", "shells:sunset"])
@@ -179,7 +180,7 @@ func test_lunar_paint_needs_the_orbital_drive_and_a_locker() -> void:
 func test_ship_keeps_fitted_parts_and_paint_but_not_local_wake_receipts() -> void:
 	GameState.flags = {"rocket_piece_plates": true, "rocket_piece_chart": true, "rocket_piece_fuel": true,
 		"ship_style": {"paint": "coral", "owned": ["paints:coral"]}}
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	GameState.flags = {"ship_style": {"paint": "sunset", "owned": ["glows:violet"]}}
 	CradleMode.restore_locker()
 	assert_false(GameState.flags.has("rocket_piece_plates"))
@@ -232,14 +233,14 @@ func test_every_eye_style_uses_one_visor_and_keeps_the_red_beacon() -> void:
 
 func test_found_visions_travel_with_the_codex() -> void:
 	GameState.flags = {"codex": ["a:b"], "visions_found": ["sea", "town"], "vision_spots": {"3": {"hex": 5}}}
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	CradleMode.profile = JSON.parse_string(JSON.stringify(CradleMode.profile))
 	GameState.flags = {}  # the next planet's own save
 	CradleMode.restore_locker()
 	assert_eq(VisionTvs.found_ids(), ["sea", "town"] as Array[String], "the Codex still has them there")
 	assert_false(GameState.flags.has("vision_spots"), "where this world's TVs stood stays here")
 	assert_true(VisionTvs.keep("birds"), "one more found there")
-	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	LockerItems.archive(CradleMode.profile, GameState.flags)
 	GameState.flags = {"visions_found": ["sea", "town"]}  # back home: the older save there
 	CradleMode.restore_locker()
 	assert_eq(VisionTvs.found_ids().size(), 3)

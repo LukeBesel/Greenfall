@@ -87,7 +87,7 @@ static func _local_value(c: Dictionary) -> float:
 		for rid: String in Economy.robot_order:
 			best = maxi(best, int(GameState.flags.get("tier_" + rid, 0)))
 		return float(best)
-	return Achievements.value_of(c)
+	return Later.of("res://systems/achievements.gd").value_of(c)
 
 
 static func cond_key(c: Dictionary) -> String:
@@ -169,9 +169,9 @@ static func progress_text(id: String) -> String:
 static func check_unlocks(quiet: bool = false) -> Array[String]:
 	var out: Array[String] = []
 	_dev_tick()
-	if not LockerCabinet.owned():  # [v10pace] no look before there is a Locker to wear it at
+	if not Later.of("res://systems/camp/locker_cabinet.gd").owned():  # [v10pace] no look before there is a Locker to wear it at
 		return out
-	LumiStyle.remember_earned()
+	Later.of("res://systems/lumi_style.gd").remember_earned()
 	var have: Array = unlocked()
 	for id: String in ids():
 		if id in have or not met(id):
@@ -181,7 +181,7 @@ static func check_unlocks(quiet: bool = false) -> Array[String]:
 		if not quiet:
 			pending_toasts.append(id)
 	if not out.is_empty() and not quiet:
-		DesignToast.show_next()
+		Later.of("res://ui/design_toast.gd").show_next()
 	return out
 
 
@@ -244,7 +244,7 @@ static func companion_mult(stat_id: String) -> float:
 	if stat_id.ends_with(".speed"):
 		# Only once it shows: a Mk I is too rusty to paint, so its chosen design waits for Mk II.
 		var kind := stat_id.get_slice(".", 0)
-		if RobotDesign.theme_for(kind) != "" and int(GameState.flags.get("tier_" + kind, 0)) > 0:
+		if Later.of("res://systems/robot_design.gd").theme_for(kind) != "" and int(GameState.flags.get("tier_" + kind, 0)) > 0:
 			return 1.02
 	return 1.0
 
@@ -280,7 +280,7 @@ static func dev_hooks(world: Node) -> void:
 			unlocked().append(want)
 		select(want)
 		if world and world.get("patch") and world.patch.get("model"):
-			(world.patch.model as PatchModel).set_variant(want)
+			world.patch.model.set_variant(want)
 	var show: String = DevHooks.get_s("design-unlock", "")
 	if show != "" and not def(show).is_empty():
 		unlocked().erase(show)
@@ -302,4 +302,4 @@ static func _dev_tick() -> void:
 		unlocked().append(_dev_show)
 	pending_toasts.append(_dev_show)
 	_dev_show = ""
-	DesignToast.show_next()
+	Later.of("res://ui/design_toast.gd").show_next()

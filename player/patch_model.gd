@@ -1079,8 +1079,8 @@ func _process(delta: float) -> void:
 
 
 func set_motion(speed: float, speed_ratio: float, local_accel: Vector2, delta: float) -> void:
-	if get_parent() is Patch:
-		_motor = (get_parent() as Patch).sphere_motor
+	if Later.is_a(get_parent(), &"Patch"):
+		_motor = get_parent().get("sphere_motor")
 	# [v6feel] The run lean stops growing past twice walking speed: a boost leaned him 30 degrees.
 	# [a1] A run tilts him 8 degrees (was under 5: from the play camera he slid along upright).
 	var target := Vector2(clampf(-local_accel.y * 0.02, -0.24, 0.24) - minf(speed_ratio, 2.0) * 0.14, clampf(local_accel.x * 0.014, -0.18, 0.18))

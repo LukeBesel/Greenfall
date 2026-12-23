@@ -47,7 +47,7 @@ const LAND := Color(0.36, 0.6, 0.3)
 const ATMO := Color(0.55, 0.85, 1.0)
 const PLANET_SHADER := preload("res://ui/loading_planet.gdshader")
 const Scoop := preload("res://ui/loading_scoop.gd")
-const Flight := preload("res://ui/loading_flight.gd")
+const FLIGHT: String = "res://ui/loading_flight.gd"
 ## [opening] Title, status line and progress bar (warm white on the golden-hour picture).
 const INK := Color(0.96, 0.92, 0.85)
 ## [loader2] Hand-over fades (seconds, eased): in over the title's own 0.45 s fade to black (or
@@ -99,10 +99,11 @@ var _alpha: float = 0.0
 var _fading_out: bool = false
 var _path: String = ""
 var _stage: int = 0  # 0 idle, 1 threaded load, 2 instancing, 3 warm-up, 4 fade out
+var _ahead: bool = false  # _make_ahead() is not done yet
 var _threaded: bool = false  # [v12load] the scene file loads on loader threads (not headless: BuildBudget.threads_ok)
 var _t: float = 0.0
 var _shown_ms: int = 0
-var _warm: ShaderWarmup
+var _warm: Node  # ShaderWarmup
 var _holders: Dictionary = {}  # instance id -> true
 var _stars: PackedVector3Array = PackedVector3Array()  # x, y in 0..1 of the screen; z = phase
 var _orbit_a: float = 0.0
@@ -113,7 +114,7 @@ var _scene_changed: bool = false
 var fallback: String = TITLE_SCENE
 var _old_mode: int = Node.PROCESS_MODE_INHERIT
 var _tip: int = 0
-var _vignette: LoadingVignette
+var _vignette: Control  # LoadingVignette
 var _sky: ColorRect
 var _sky_mat: ShaderMaterial
 ## Longest gap between two loader frames during this load (ms), and when the last frame ran.
@@ -130,7 +131,7 @@ var planet_id: String = ""
 ## Capture the route before OrbitSites consumes the one-shot arrival flag.
 var flight_destination: String = ""
 var first_orbit := false
-var _flight: Flight
+var _flight: Node
 var _stall_stage: int = 0
 var _last_frame_us: int = 0
 var _build_frames: int = -1
@@ -209,6 +210,8 @@ func reload() -> void:
 func goto(path: String) -> void:
 	if active and _stage in [1, 2]:
 		return
+	if path.ends_with("slice.tscn"):
+		Later.start_game()
 	_restore_view()
 	_slow_draws = 0
 	_path = path
@@ -242,7 +245,7 @@ func goto(path: String) -> void:
 	if not flight_destination.is_empty():
 		_sky_mat.set_shader_parameter("in_flight", true)
 		if DisplayServer.get_name() != "headless":
-			_flight = Flight.new()
+			_flight = Later.of(FLIGHT).new()
 			add_child(_flight)
 	_status.text = _status_text(0)
 	set_process_input(true)
@@ -261,8 +264,20 @@ func goto(path: String) -> void:
 		_threaded = false
 	if not _threaded:
 		_stage = 2
+	elif path.ends_with("slice.tscn") and not Later.done():
+		_make_ahead()
 	print("[loader] loading %s" % path)
 	BuildBudget.step("before this load")
+
+
+## Play pressed soon after the title came up: the rest of the game still compiles. Its shaders, files and
+## meshes need no script of it, so they are made meanwhile.
+func _make_ahead() -> void:
+	_ahead = true
+	BuildBudget.begin(get_tree())
+	await TitleAhead.while_waiting(planet_id)
+	BuildBudget.end()
+	_ahead = false
 
 
 ## [O118] The scene would not open (a damaged install): the cover used to wait for it for good,
@@ -339,7 +354,7 @@ func _ensure_vignette() -> void:
 	if DisplayServer.get_name() == "headless" or DevHooks.has("loader-2d") or not DevHooks.has("loader-3d"):
 		return  # [v1menu] dormant: the 2D orbit picture is the loading screen (--loader-3d for the old one)
 	if _vignette == null:
-		_vignette = LoadingVignette.new()
+		_vignette = Later.of("res://ui/loading_vignette.gd").new()
 		_vignette.set_anchors_preset(Control.PRESET_CENTER)
 		_vignette.offset_left = -560
 		_vignette.offset_right = 560
@@ -394,6 +409,10 @@ func _fade_out(real: float, frame_us: int) -> void:
 		flight_destination = ""
 		first_orbit = false
 		set_process_input(false)
+		if _path.ends_with("slice.tscn"):
+			TitleAhead.let_go()
+		else:
+			Later.start_game()  # the title is up: the rest of the game compiles meanwhile
 		done.emit()
 
 
@@ -404,6 +423,7 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	if _hc_prefix != "":
 		_handover_capture(delta)
+	Later.done()
 	# Only goto starts a transition. A busy flag alone at stage 0 must
 	# never raise the input shield, which has no fade-out until stage 4.
 	if _stage == 0 or (not visible and not active):
@@ -442,7 +462,9 @@ func _process(delta: float) -> void:
 			var st: int = ResourceLoader.load_threaded_get_status(_path, prog)
 			if prog.size() > 0:
 				target = maxf(target, 0.04 + 0.14 * float(prog[0]))
-			if st == ResourceLoader.THREAD_LOAD_LOADED and _alpha >= 1.0:
+			if _ahead:
+				pass
+			elif st == ResourceLoader.THREAD_LOAD_LOADED and _alpha >= 1.0:
 				_stage = 2
 				target = maxf(target, 0.18)
 			elif st == ResourceLoader.THREAD_LOAD_FAILED or st == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
@@ -466,6 +488,8 @@ func _process(delta: float) -> void:
 			_build_t0 = Time.get_ticks_msec()
 			_build_frames = -1
 			_build_still = 0
+			if ps and _path.ends_with("slice.tscn"):
+				TitleAhead.files(planet_id)
 			var err: int = tree.change_scene_to_packed(ps) if ps else ERR_CANT_OPEN
 			if err != OK:
 				_load_failed(err)
@@ -479,14 +503,14 @@ func _process(delta: float) -> void:
 				_warm_max_ms = 0.0
 				target = maxf(target, 0.86)
 				_status.text = _status_text(2)
-				_warm = ShaderWarmup.new()
+				_warm = Later.of(Later.TITLE).warm_up()
 				add_child(_warm)
 				_warm.start(get_tree().current_scene)
 		3:
 			var wk: float = _warm.progress() if _warm else 1.0
 			target = maxf(target, 0.86 + 0.12 * wk)
 			var min_ok: bool = (Time.get_ticks_msec() - _shown_ms) / 1000.0 >= (0.0 if _headless() else MIN_SHOW_S)
-			var warmed := (_warm == null or _warm.finished()) and _holders.is_empty()
+			var warmed: bool = (_warm == null or _warm.finished()) and _holders.is_empty()
 			_skip_covered_draw(frame_us, warmed)
 			if warmed and min_ok:
 				target = 1.0
@@ -676,7 +700,7 @@ func _update_lumi(dt: float) -> void:
 	if not Settings.reduced_motion:
 		_orbit_a += dt
 	if _flight:
-		_flight.track(shown, Settings.reduced_motion or _slow_draws >= 2)
+		_flight.call("track", shown, Settings.reduced_motion or _slow_draws >= 2)
 	if _sky_mat:
 		_sky_mat.set_shader_parameter("t", _orbit_a)
 		_sky_mat.set_shader_parameter("progress", shown)
@@ -714,7 +738,7 @@ func _draw_bar() -> void:
 	var ss := flight_text_size(small_font, st, 15.0 * k, bw)
 	var sw: float = small_font.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x
 	c.draw_string(small_font, Vector2((sz.x - sw) * 0.5 + 1.5 * k, by + 31.0 * k), st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss, Color(CREAM, 0.8))
-	if ShaderPreheat.first_time:
+	if Later.peek("res://systems/shader_preheat.gd", &"first_time"):
 		var first := tr("The first start takes longer. After that it is quick.")
 		var fs := flight_text_size(small_font, first, 15.0 * k, sz.x * 0.9)
 		var fw: float = small_font.get_string_size(first, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
@@ -736,13 +760,13 @@ func _clear_flight() -> void:
 
 func _draw_flight(c: Control) -> void:
 	if _flight:
-		_flight.draw_ship(c, Flight.shuttle_pose(shown, _orbit_a, Settings.reduced_motion), _orbit_a)
+		_flight.call("draw_ship", c, Later.of(FLIGHT).shuttle_pose(shown, _orbit_a, Settings.reduced_motion), _orbit_a)
 	var k := minf(c.size.y / 720.0, c.size.x / 1110.0)
 	var anchor := c.size * Vector2(0.09, 0.44)
 	var gold := Color("ffca79")
 	var face := UITheme.face("semibold", roundi(5 * k))
 	var small := UITheme.face("cond", roundi(3 * k))
-	var available := c.size.x * Flight.CAPTION_END - anchor.x
+	var available := c.size.x * float(Later.of(FLIGHT).CAPTION_END) - anchor.x
 	if first_orbit:
 		_flight_line(c, small, anchor - Vector2(0, 70) * k, tr("First orbit"), 17 * k, gold, available)
 	_flight_line(c, face, anchor, flight_destination, 62 * k, INK, available)

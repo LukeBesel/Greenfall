@@ -239,7 +239,7 @@ static func problems(id: String) -> Array[String]:
 
 ## Landmark kinds a hub may name: the art-kit models plus StreetDressing's older ones.
 static func landmark_kinds() -> Array[String]:
-	var out: Array[String] = HubLandmarks.kinds().duplicate()
+	var out: Array[String] = Later.of("res://planet/sites/hub_landmarks.gd").kinds().duplicate()
 	for k: String in ["old_bus", "lighthouse"]:
 		if not out.has(k):
 			out.append(k)

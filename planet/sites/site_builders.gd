@@ -129,12 +129,12 @@ static func configure(p: SitePrefab, opts: Dictionary = {}) -> bool:
 	match "towns" if PlanetCfg.uses_towns(p.planet_id) else "prefab":  # [v7planet] site_kit
 		"towns":
 			p.builder = func(parent: Node3D, st: int, r: float) -> Variant:
-				return VerdanceSite.start(parent, sid, st, r, opts)  # [v6qa] no await here: SitePrefab waits on the site's `made`
+				return Later.of("res://planet/sites/verdance_site.gd").start(parent, sid, st, r, opts)  # [v6qa] no await here: SitePrefab waits on the site's `made`
 			p.restyler = func(content: Node3D, st: int, r: float) -> bool:
-				var vs: VerdanceSite = _first(content, "VerdanceSite") as VerdanceSite
+				var vs: Node = _first(content, "VerdanceSite")
 				if vs == null:
 					return false
-				vs.set_level(st)
+				vs.call("set_level", st)
 				vs.set_restoration(r)
 				return true
 		_:

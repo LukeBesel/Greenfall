@@ -42,6 +42,23 @@ var sites: OrbitSites  # [orbD]
 var hub_states: Dictionary = {}  # site index (str) -> {level} (core/save_orbit.gd); the Hub port fills it
 
 
+## What the build fetches one by one: asked for all together at its start.
+static func build_files() -> PackedStringArray:
+	var files := JunkLooks.files()
+	for m: String in ["diff", "nor_gl", "arm"]:
+		files.append(AssetLib.TEX_DIR % ["dirt", "dirt", m])
+	for id: String in [CityView.APT, CityView.FAC, "modular_fire_escape"]:
+		files.append(AssetLib.MODEL_DIR % [id, id])
+	for t: String in ["litter_atlas", "litter_normal"]:
+		files.append("res://art/models/junk/%s.png" % t)
+	files.append(FaunaModels.BAKED)
+	for f: String in ShopBay.FILES:
+		files.append(ShopBay.FILE % f)
+	files.append(RobotVisual.WORKERS_PATH)
+	files.append_array(RobotVisual.CREW_PATHS)
+	return files
+
+
 ## Builds the whole orbit slice into `p_world`. [orbE] Behind the loading screen (a BuildBudget is
 ## open, scenes/slice.gd `building`) it yields between steps and runs the survey on a thread, so
 ## the first frame no longer freezes for the whole build; synchronous otherwise (tests, tools).
@@ -77,7 +94,7 @@ func build(p_world: Node3D) -> void:
 		await ShaderPreheat.run(pid)
 		BuildBudget.step("graphics preparation")
 	if not OrbitPreload.one_at_a_time():
-		BuildBudget.ahead(OrbitPreload.build_files())
+		BuildBudget.ahead(build_files())
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
 	OrbitPreload.snapshot_ahead()  # beside the planet's survey, which this thread only waits for
 	var spec: Dictionary = GlobeSpec.of(pid)

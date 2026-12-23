@@ -157,8 +157,8 @@ func _stand_on_floor(body: CharacterBody3D, u: Vector3) -> bool:
 	if space == null:
 		return false
 	var foot := surface.ground(u)
-	var keep: bool = _keep_top > SiteReach.FLOOR_UP_M
-	var ray := PhysicsRayQueryParameters3D.create(foot + u * (_keep_top if keep else SiteReach.FLOOR_UP_M), foot, PhysLayers.WORLD, [body.get_rid()])
+	var keep: bool = _keep_top > Later.of("res://planet/sites/site_reach.gd").FLOOR_UP_M
+	var ray := PhysicsRayQueryParameters3D.create(foot + u * (_keep_top if keep else Later.of("res://planet/sites/site_reach.gd").FLOOR_UP_M), foot, PhysLayers.WORLD, [body.get_rid()])
 	var hit := space.intersect_ray(ray)
 	if hit.is_empty() or not hit["collider"] is StaticBody3D or (hit["normal"] as Vector3).dot(u) < cos(max_slope):
 		return false

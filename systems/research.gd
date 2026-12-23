@@ -518,7 +518,7 @@ static func effect_lines(id: String) -> Array[String]:
 		elif e.has("unlock_robot"):
 			out.append(TranslationServer.translate("Unlocks the %s robot") % TranslationServer.translate(str(Economy.robots.get(str(e["unlock_robot"]), {}).get("name", e["unlock_robot"]))))
 		elif e.has("unlock_plant"):
-			out.append(TranslationServer.translate("Unlocks %s seeds") % TranslationServer.translate(str((Codex.cfg().get("plants", {}) as Dictionary).get(str(e["unlock_plant"]), {}).get("name", str(e["unlock_plant"]).capitalize()))))
+			out.append(TranslationServer.translate("Unlocks %s seeds") % TranslationServer.translate(str((Later.of("res://systems/codex.gd").cfg().get("plants", {}) as Dictionary).get(str(e["unlock_plant"]), {}).get("name", str(e["unlock_plant"]).capitalize()))))
 		elif e.has("flag"):
 			out.append(TranslationServer.translate("Unlocks: %s") % TranslationServer.translate(str(project.get("name", id))))
 	return out
@@ -564,13 +564,13 @@ static func story_cond(c: Array, w: Node = null) -> bool:
 			# Two working cleaners can fill the yard before the usual radio
 			# timer. Count the same reachable, unclaimed bales as the Bot Bay.
 			if not is_instance_valid(w) or PlanetCfg.current_or("verdance") != "verdance" \
-					or GameState.stats.get("hexes_cleaned", 0) < int(c[1]) or not BotBay.built():
+					or GameState.stats.get("hexes_cleaned", 0) < int(c[1]) or not Later.of("res://systems/camp/bot_bay.gd").built():
 				return false
-			var fleet := w.get("fleet") as SphereFleet
+			var fleet: Variant = w.get("fleet") if Later.is_a(w.get("fleet"), &"SphereFleet") else null
 			if not fleet or not fleet.crew or fleet.here_hub() != fleet.crew.hub_cell \
 					or fleet.crew_size("clean") < int(c[2]) or fleet.crew_size("haul") > 0:
 				return false
-			var need := CrewTalk.PILE_NO_HAULER
+			var need: int = Later.of("res://robots/sphere/crew_talk.gd").PILE_NO_HAULER
 			return fleet.crew.first_driver_waiting(fleet.crew.hub_cell, need) >= need
 		"since_first_robot":
 			if not GameState.flags.has("first_robot_t"):
@@ -579,7 +579,7 @@ static func story_cond(c: Array, w: Node = null) -> bool:
 		"owned":
 			var f: Variant = w.get("fleet") if w != null and is_instance_valid(w) else null
 			return f != null and is_instance_valid(f) and (f as Object).has_method("count") and int((f as Object).call("count", str(c[1]))) >= int(c[2])
-	return UpgradesScreen.cond_ok(c, w)
+	return Later.of("res://ui/upgrades_screen.gd").cond_ok(c, w)
 
 
 static func story_ready(id: String, w: Node = null) -> bool:
@@ -775,13 +775,13 @@ func _announce_story(id: String) -> void:
 	if Loader.active and not Loader.flight_destination.is_empty() and GameState.flags.has("arrival_crew_levels"):
 		for effect: Dictionary in def(id).get("effects", []):
 			var model := str(effect.get("unlock_robot", ""))
-			if model in Economy.robot_order and PlanetRobots.allowed_here(model) and robot_unlocked(model):
+			if model in Economy.robot_order and Later.of("res://robots/kinds/planet_robots.gd").allowed_here(model) and robot_unlocked(model):
 				return
 	Audio.play("chime", 1.2, -3.0)
 	var line: String = tr(str(def(id).get("line", "")))
 	var w: Variant = world.get("wren") if world != null and is_instance_valid(world) else null
-	if w != null and is_instance_valid(w) and w is Wren and (w as Wren).awake() and line != "":
-		(w as Wren).speak(line, (w as Wren).stage())
+	if w != null and is_instance_valid(w) and Later.is_a(w, &"Wren") and w.awake() and line != "":
+		w.speak(line, w.stage())
 	else:
 		EventBus.toast.emit(tr("New robot plans: %s. %s") % [tr(str(def(id).get("name", id))), ". ".join(effect_lines(id))], "story")
 

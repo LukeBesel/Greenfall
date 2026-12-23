@@ -55,6 +55,11 @@ static func _owned() -> Array:
 	return v
 
 
+## The profile's locker names this script, and the title reads it (systems/locker_items.gd): hence Later.
+static func _locker() -> bool:
+	return Later.of("res://systems/camp/locker_cabinet.gd").owned()
+
+
 ## Unlocked: free, the ship's Mk reached, or bought.
 static func unlocked(slot: String, id: String) -> bool:
 	var choice := item(slot, id)
@@ -65,7 +70,7 @@ static func unlocked(slot: String, id: String) -> bool:
 		return true
 	if u.has("tier"):
 		# Mk V and later are orbital drives, beyond the four local rocket tiers.
-		return LockerCabinet.owned() and ShipTiers.look() >= int(u["tier"])
+		return _locker() and Later.of("res://automation/ship_tiers.gd").look() >= int(u["tier"])
 	return false
 
 
@@ -80,7 +85,7 @@ static func price(slot: String, id: String) -> Dictionary:
 
 
 static func buy(slot: String, id: String) -> bool:
-	if not LockerCabinet.owned():
+	if not _locker():
 		return false
 	var p: Dictionary = price(slot, id)
 	if p.is_empty() or not GameState.spend_all(p):
@@ -90,7 +95,7 @@ static func buy(slot: String, id: String) -> bool:
 
 
 static func wear(slot: String, id: String) -> bool:
-	if not LockerCabinet.owned() or not unlocked(slot, id):
+	if not _locker() or not unlocked(slot, id):
 		return false
 	st()[KEY[slot]] = id
 	return true

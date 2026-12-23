@@ -30,6 +30,11 @@ const KEEP_FRAMES: int = 3
 const FILES: String = "res://data/first_files.json"
 const FILE_LINE: String = "res://systems/file_line.gd"
 const PIPELINE_FILE: String = "res://systems/pipeline_file.gd"
+## Loaded right after the autoloads, for the same reason: whatever the first frames need. After that
+## another script loads on a thread, and Godot compiles one at a time: a plain load() would wait for it.
+const FIRST_SCRIPTS: Array[String] = [PIPELINE_FILE, "res://scenes/boot.gd", "res://ui/main_menu.gd", LATER]
+const LATER: String = "res://core/later.gd"
+const TITLE_CAST: String = "res://ui/title_cast.gd"
 
 var _vp := RID()
 var _canvas := RID()
@@ -46,6 +51,7 @@ var _held: Array[Resource] = []
 ## it in memory.
 var early: Dictionary = {}
 var _line: GDScript
+var _kept: Array[Resource] = []  # FIRST_SCRIPTS: let go, they would have to be compiled again
 
 
 func _init() -> void:
@@ -62,11 +68,13 @@ func _init() -> void:
 	_open()
 	_frame()
 	print("[first-picture] drawn %d ms after the engine started" % Time.get_ticks_msec())
-	if not "--no-first-files" in OS.get_cmdline_user_args():
+	# Not with two processor threads: reading one file and compiling a script can take both, each with work for others.
+	if OS.get_processor_count() > 2 and not "--no-first-files" in OS.get_cmdline_user_args():
 		_line = load(FILE_LINE)
 		for path: String in _files():
 			_line.call("ask", path)
 	var paths := _autoloads()
+	paths.append_array(FIRST_SCRIPTS)
 	paths.append(_language_file(str(cfg.get_value("ui", "language", ""))))
 	for path: String in paths:
 		if path == "" or ResourceLoader.has_cached(path) or ResourceLoader.load_threaded_request(path, "", false) != OK:
@@ -75,10 +83,11 @@ func _init() -> void:
 			_wait()
 		var r: Resource = ResourceLoader.load_threaded_get(path)
 		if r:
-			_held.append(r)
+			(_kept if path in FIRST_SCRIPTS else _held).append(r)
 	var scripts_ms: int = Time.get_ticks_msec()
+	(load(LATER) as GDScript).call("start", TITLE_CAST, true)  # who is on the title: beside the sounds and the menu's models
 	if _line:
-		_line.call("forget_next")  # the rest loads where it is used
+		_line.call("forget_next")  # the rest while the title waits (ui/title_ahead.gd), or where it is used
 		while not (_line.get("_now") as Dictionary).is_empty():
 			_wait()
 		early = _line.call("take_all")
