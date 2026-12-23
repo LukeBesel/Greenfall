@@ -223,6 +223,11 @@ static func first_diversion(planet: String, from_i: int, to_i: int) -> bool:
 	return launch_base >= 0 and HubPlan.woken(launch_base) and HubPlan.entry(planet, to_i).get("id", "") == "gantry_works"
 
 
+## Cubes for this flight. The first climb ends in a crash, so it is free.
+static func fare(planet: String, from_i: int, to_i: int) -> float:
+	return 0.0 if from_i == to_i or first_diversion(planet, from_i, to_i) else Hub.flight_cost()
+
+
 ## Handles coincident and antipodal anchors without normalizing a zero axis.
 static func flight_axis(origin: Vector3, destination: Vector3) -> Vector3:
 	var axis := origin.cross(destination)
@@ -905,10 +910,12 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 	_lift0 = ship.lift if outbound else 0.0
 	_cues.clear()
 	if outbound:  # the ship leaves the pad: one burn for the whole leg, never retriggered
-		Audio.play("lift_off", 1.0, -8.0, 0.03, "hop")
+		# The flight that fails has its own take: the burn chokes with a bang at FAN_FAIL.
+		Audio.play("lift_off_fails" if _divert and not Settings.reduced_motion else "lift_off", 1.0, -8.0, 0.0 if _divert else 0.03, "hop")
 		_feel(cam, 0.3, 0.25, 0.6, 0.9)
 	else:
-		Audio.play("roar", 0.85, -11.0, 0.03, "hop")
+		# On the way down to the crash only a weak burn is left under the coughs.
+		Audio.play("roar", 0.85, -19.0 if hard_landing else -11.0, 0.03, "hop")
 	while true:
 		if not can_process():  # the pause menu: the flight waits under it (it flew on and landed unseen)
 			await get_tree().process_frame
@@ -920,7 +927,10 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 		var e: float = smoothstep(RISE_K, 1.0, k) if outbound else smoothstep(0.0, land_k, k)
 		if hard_landing:
 			e = crash_run(k, span, _skid, leg_t)
+		var was := _cough
 		_cough = sputter(t) if not Settings.reduced_motion else 0.5
+		if _divert and not Settings.reduced_motion and k > (FAN_FAIL + 0.06 if outbound else 0.0) and was < COUGH_AT and _cough >= COUGH_AT:
+			Audio.play("engine_cough", 1.0, linear_to_db(sputter(t + 0.12)) - 5.0, 0.05, "hop")
 		var d: Vector3 = dir_a.rotated(axis, lerpf(a0, a1, e))
 		var forced := _divert and not Settings.reduced_motion
 		var long_range := orbital and not Settings.reduced_motion
@@ -1178,6 +1188,7 @@ var _gouges: Array[MeshInstance3D] = []
 var _pall_tw: Tween
 var _trail_at := Vector3.ZERO
 var _cough := 0.0
+const COUGH_AT := 0.1  # the engine catches: the flame and the cough start here
 var _skid := SKID_M
 
 
@@ -1791,6 +1802,7 @@ func _impact(pad: Transform3D, cam: SphereCam) -> void:
 	# swap to the broken hull would show as a jolt before the slide starts.
 	var from := Transform3D(ship.global_basis * ship.lean().basis.inverse(), ship.global_position)
 	_touch_down(pad, false, cam)
+	Audio.play("hull_scrape", 1.0, -2.0 if _skid > 1.0 else -9.0, 0.02, "hop")  # its length is the slide's (IMPACT_S)
 	if _bits:
 		_bits.global_transform = Transform3D(nose_along(pad.origin - from.origin, pad.basis.y) if _skid > 1.0 else pad.basis, from.origin + pad.basis.y * 0.2)
 		_bits.direction = Vector3(0.0, 0.8, 1.0).normalized()

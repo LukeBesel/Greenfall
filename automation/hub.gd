@@ -153,6 +153,12 @@ static func trade_mult() -> float:
 	return pow(float(far_cfg().get("sell_growth", 1.0)), float(far_restored())) / pace
 
 
+## What one rocket flight between two bases costs, in cubes. It follows trade_mult, so it stays a
+## small part of what a load of bales pays, early and late.
+static func flight_cost() -> float:
+	return nice(float(far_cfg().get("flight", 0.0)) * trade_mult())
+
+
 static func can_pay(cost: Dictionary, mult: float = 1.0) -> bool:
 	return GameState.can_afford_all(cost, mult)  # [money] legacy keys folded into the three
 

@@ -2,6 +2,9 @@
 
 ## Back to the crane after a supply trip
 
+History: since 23 December 2026 the wreck cannot fly before the repair, and
+`--walk-opening-gantry-supply` is gone.
+
 The Windpump save came from the [second driver route](verdance_opening.md#a-second-driver-on-the-return-crossing).
 Launch with `--walk-opening-gantry` on a copy of that save. The pilot
 paid 2,000 cubes and 100 Parts for the rocket. The first climb failed
