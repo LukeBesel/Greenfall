@@ -1272,7 +1272,10 @@ func _stage_cam(eye: Vector3, look: Vector3) -> void:
 
 
 func _stage_film(shot: int) -> void:
-	(func() -> void:
-		var bench: Node3D = _nodes["big"]["bench"]
-		lumi().global_transform = bench.global_transform * Transform3D(Basis(Vector3.UP, PI), Vector3(-1.7, 0.0, 0.6))
-		_frame(get_viewport().get_camera_3d(), bench, shot)).call_deferred()
+	_stage_film_now.call_deferred(shot)
+
+
+func _stage_film_now(shot: int) -> void:
+	var bench: Node3D = _nodes["big"]["bench"]
+	lumi().global_transform = bench.global_transform * Transform3D(Basis(Vector3.UP, PI), Vector3(-1.7, 0.0, 0.6))
+	_frame(get_viewport().get_camera_3d(), bench, shot)

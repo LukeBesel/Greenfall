@@ -75,7 +75,7 @@
      "lines": ["They drilled down to this moon's warm heart and sold it by the tanker. So the lakes froze."]},
     {"hub": 7},
     {"id": "rime_light_lamp", "text": "Light the old lantern", "short": "Light the lantern",
-     "desc": "A lantern stands on the ice near Glasshouse Ridge. Press {interact} at it.",
+     "desc": "An old lantern stands on the ice. Press {interact} at it.",
      "hint": "Follow the marker out onto the ice. The lantern is at the near end of it.",
      "type": "stat", "key": "rime_light_lamp", "target": 1, "trail": "light", "from": 6,
      "lines": ["The seedlings are warm now, Lumi. But there is no sun out here until spring."]},
