@@ -5,7 +5,9 @@ extends RefCounted
 ##   DIR/<id>_s<stage>_air.png     the flying view (55 m up, 85 m back, the landmark beyond the pad)
 ##   DIR/<id>_s<stage>_ground.png  from Lumi's height on the pad, looking at the landmark
 ## Rendered run: add --no-hud. Headless: no pictures; with --anvil-tour-wake=N,N the base's
-## landmark is woken the way the player does it (HubWalk's visit: reach, prompt, E, flags) and
+## landmark is woken the way the player does it (the spot can be reached, the chain done, the
+## price given, Lumi by the spot sees the prompt, E wakes it: HubWalk's checks, which itself only
+## knows Verdance's town landmarks) and
 ## the result printed. A [anvil-tour] line per base; quits when done.
 ##   --anvil-tour-start=S  wall seconds before the first flight (default 30 after the loader)
 ##   --anvil-tour-wait=S   wall seconds a base settles before its pictures (default 6)
@@ -57,14 +59,7 @@ static func run(tree: SceneTree) -> void:
 		var i: int = int(s)
 		var e: Dictionary = HubPlan.entry(hp.planet, i)
 		var id: String = str(e.get("id", i))
-		if s in wake:
-			var errs := HubWalk.ErrCount.new()
-			OS.add_logger(errs)
-			var bad: Array[String] = await HubWalk._visit(hp, e, errs)
-			OS.remove_logger(errs)
-			fails += 1 if not bad.is_empty() else 0
-			print("[anvil-tour] wake %s: %s" % [id, "PASS" if bad.is_empty() else "FAIL " + str(bad)])
-		elif not await hp.sites.hop_to(i):
+		if not await hp.sites.hop_to(i):
 			print("[anvil-tour] %s: hop refused" % id)
 			fails += 1
 			continue
@@ -84,7 +79,12 @@ static func run(tree: SceneTree) -> void:
 		var to_lm: Vector3 = (foot - core).slide(up).normalized()
 		print("[anvil-tour] %s (site %d): built in %d s, landmark %.1f m from the pad, %.1f m tall" % [id, i,
 			(Time.get_ticks_msec() - t0) / 1000, (foot - core).slide(up).length(), (top - foot).dot(up)])
+		if s in wake:
+			var bad: Array[String] = await _wake(hp, i, lm)
+			fails += 1 if not bad.is_empty() else 0
+			print("[anvil-tour] wake %s: %s" % [id, "PASS (the %s woke by E at its spot)" % HubPlan.landmark_name(hp.planet, i) if bad.is_empty() else "FAIL " + str(bad)])
 		if not shots:
+			await DevHooks.wait_wall_for(wait)  # the yard's own checks (--faryard-reach) run a few seconds after landing
 			continue
 		if sky:
 			var lt: float = LightTour.local_time_for("noon", sky.sky_frame.transposed() * core) - 0.1
@@ -113,3 +113,43 @@ static func run(tree: SceneTree) -> void:
 	print("[anvil-tour] %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))
 	await tree.create_timer(1.0).timeout
 	tree.quit(0 if fails == 0 else 1)
+
+
+## Wakes base i's landmark as the player does. Returns what failed ([] when all is well).
+static func _wake(hp: HubPurpose, i: int, lm: Dictionary) -> Array[String]:
+	var tree: SceneTree = hp.get_tree()
+	var bad: Array[String] = []
+	for k: int in 4:
+		await tree.physics_frame
+	var foot: Vector3 = lm["pos"]
+	var tr_: TargetReach = TargetReach.for_world(hp.so.w, true)
+	var why: String = tr_.reach(foot) if tr_ else "no TargetReach"
+	var open_at: Vector3 = tr_.open_spot(foot) if tr_ else foot
+	var open_d: float = HubWalk._ground_d(open_at, foot)
+	if why != "" and (not (tr_ and tr_.escapes(open_at.normalized())) or open_d < 0.01):
+		bad.append("reach: landmark spot cut off (%s), no open ground near it" % why)
+	if open_d > HubPurpose.LANDMARK_REACH_M - 1.0:
+		bad.append("reach: nearest open ground %.1f m from the spot, prompt radius %.0f m" % [open_d, HubPurpose.LANDMARK_REACH_M])
+	hp._refresh()
+	var asleep: String = hp.landmark_prompt()
+	HubWalk._fill_chain(hp, i)
+	GameState.add_all(HubPlan.wake_cost(hp.planet))
+	hp._refresh()
+	if not hp.can_wake(i):
+		bad.append("chain: still on step '%s' after the chain was filled" % str(hp.current_step(i).get("do", "")))
+	var patch: Node3D = hp.so.w.get("patch")
+	var ia: Variant = hp.so.w.get("interactables")
+	patch.global_position = open_at + open_at.normalized() * 0.3
+	for k: int in 3:
+		await tree.physics_frame
+	await tree.process_frame
+	var seen: String = (ia as Interactables).prompt(patch.global_position) if ia is Interactables else ""
+	var want: String = hp.landmark_prompt()
+	if seen != want or not want.begins_with("E"):
+		bad.append("prompt: Lumi by the spot sees '%s', the landmark says '%s'" % [seen, want])
+	var used: bool = (ia as Interactables).try_use(patch.global_position) if ia is Interactables and seen == want else false
+	if not used or not HubPlan.woken(i):
+		bad.append("wake: E by the spot did not wake it (used %s)" % used)
+	print("[anvil-tour] wake site %d: spot %s, open ground %.1f m off; asleep prompt '%s'; prompt '%s'; woken %s, level %d" % [i,
+		"free" if why == "" else why, open_d, asleep, seen, HubPlan.woken(i), hp.sm.levels[i]])
+	return bad
