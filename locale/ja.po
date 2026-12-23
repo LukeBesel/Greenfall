@@ -1796,119 +1796,119 @@ msgstr "上も見て。空が聞きに来てくれたよ。"
 
 #: planet/planets/rime/fun/ice_blocks.gd:230
 msgid "lean on it again"
-msgstr ""
+msgstr "もう一度、氷にもたれる"
 
 #: planet/planets/rime/fun/ice_blocks.gd:230
 msgid "lean on the ice"
-msgstr ""
+msgstr "氷にもたれる"
 
 #: planet/planets/rime/fun/ice_blocks.gd:372
 msgid "All those years in the air, and it still landed on the plate."
-msgstr ""
+msgstr "何年も宙に浮いていたのに、ちゃんとお皿に着地したね。"
 
 #: planet/planets/rime/fun/ice_blocks.gd:374
 msgid "Somebody here was not a morning person."
-msgstr ""
+msgstr "ここには、朝が苦手な人がいたみたい。"
 
 #: planet/planets/rime/fun/ice_blocks.gd:376
 msgid "Mostly bills, I expect."
-msgstr ""
+msgstr "ほとんど請求書だろうね。"
 
 #: planet/planets/rime/fun/ice_blocks.gd:378
 msgid "I think he was better off before we helped."
-msgstr ""
+msgstr "助ける前のほうが、元気だった気がする。"
 
 #: planet/planets/rime/fun/ice_blocks.gd:380
 msgid "It held longer than most things on Rime."
-msgstr ""
+msgstr "Rimeのたいていのものより長持ちしたね。"
 
 #: planet/planets/rime/fun/iced_bot.gd:161
 msgid "thaw it out"
-msgstr ""
+msgstr "溶かしてあげる"
 
 #: planet/planets/rime/fun/iced_bot.gd:408
 msgid "Juno: I thought it was waving."
-msgstr ""
+msgstr "Juno: 手を振ってるのかと思った。"
 
 #: planet/planets/rime/fun/iced_bot.gd:408
 msgid "Juno: It says it was only resting."
-msgstr ""
+msgstr "Juno: 休んでただけだって。"
 
 #: planet/planets/rime/fun/iced_bot.gd:409
 msgid "Juno: It asks us not to tell the others."
-msgstr ""
+msgstr "Juno: みんなには内緒にして、だって。"
 
 #: planet/planets/rime/fun/iced_bot.gd:409
 msgid "Juno: Frozen solid, and still on duty."
-msgstr ""
+msgstr "Juno: カチカチに凍っても、まだ勤務中。"
 
 #: planet/planets/rime/fun/iced_bot.gd:410
 msgid "Juno: They never look at the weather first."
-msgstr ""
+msgstr "Juno: みんな、先に天気を見ないんだから。"
 
 #: planet/planets/rime/fun/lights.gd:28
 msgid "Nobody told them to stop. They just did."
-msgstr ""
+msgstr "止まれなんて誰も言ってない。みんな、自分から止まったんだ。"
 
 #: planet/planets/rime/fun/lights.gd:29
 msgid "I have a word for this somewhere. It'll come to me."
-msgstr ""
+msgstr "ぴったりの言葉があったはず。そのうち思い出すよ。"
 
 #: planet/planets/rime/fun/lights.gd:30
 msgid "Work can wait a minute. I've checked with work."
-msgstr ""
+msgstr "仕事は少し待ってくれる。仕事に聞いておいた。"
 
 #: planet/planets/rime/fun/lights.gd:31
 msgid "Nothing to scan. It's only pretty."
-msgstr ""
+msgstr "調べるものはないよ。ただ、きれいなだけ。"
 
 #: planet/planets/rime/fun/sky_finds.gd:8
 msgid "One item left. It wants exact change."
-msgstr ""
+msgstr "残りは1つ。おつりは出ないって。"
 
 #: planet/planets/rime/fun/sky_finds.gd:9
 msgid "It's red. There's nobody coming. I'm still going to wait."
-msgstr ""
+msgstr "赤だ。誰も来ない。それでも待つよ。"
 
 #: planet/planets/rime/fun/sky_finds.gd:10
 msgid "Whoever launched the bath also launched the duck. On purpose."
-msgstr ""
+msgstr "お風呂を打ち上げた人は、アヒルも打ち上げた。わざとだね。"
 
 #: planet/planets/rime/fun/sky_finds.gd:11
 msgid "A lawn chair. The nearest lawn is on another planet."
-msgstr ""
+msgstr "庭用の椅子。いちばん近い庭は、別の星にある。"
 
 #: planet/planets/rime/fun/sky_finds.gd:12
 msgid "Forty-one minutes left on it. We should be back by then."
-msgstr ""
+msgstr "残り41分。それまでには戻れるね。"
 
 #: planet/planets/rime/fun/sky_finds.gd:13
 msgid "He packed a blanket. He knew where he was going."
-msgstr ""
+msgstr "毛布を持ってきてる。行き先を知っていたんだ。"
 
 #: planet/planets/rime/fun/sky_finds.gd:14
 msgid "It's locked. You can walk around it, though. I checked."
-msgstr ""
+msgstr "鍵がかかってる。でも横を通れるよ。確かめた。"
 
 #: planet/planets/rime/fun/sky_finds.gd:15
 msgid "They shot a fridge into space. From an ice moon."
-msgstr ""
+msgstr "冷蔵庫を宇宙に打ち上げたんだ。氷の月から。"
 
 #: planet/planets/rime/fun/sky_finds.gd:16
 msgid "We can do that."
-msgstr ""
+msgstr "それならできるね。"
 
 #: planet/planets/rime/fun/sky_finds.gd:17
 msgid "One letter inside. \"Please stop sending things up here.\""
-msgstr ""
+msgstr "手紙が1通。「ここに物を送るのは、もうやめてください。」"
 
 #: planet/planets/rime/fun/sky_finds.gd:18
 msgid "All those years in orbit, and it still pulls to the left."
-msgstr ""
+msgstr "何年も軌道を回っていたのに、まだ左に曲がっていく。"
 
 #: planet/planets/rime/fun/sky_finds.gd:19
 msgid "It'll be right one day. We're working on it."
-msgstr ""
+msgstr "いつか本当になるよ。いま頑張ってるところ。"
 
 #: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:474
 msgid "FIZZ"
@@ -1916,43 +1916,43 @@ msgstr "FIZZ"
 
 #: planet/planets/rime/fun/sky_finds.gd:277
 msgid "Keep off the grass"
-msgstr ""
+msgstr "芝生に入らないでください"
 
 #: planet/planets/rime/fun/sky_ice.gd:35
 msgid "No meteor, Lumi. The first crew shot their trash into orbit. Up was easier."
-msgstr ""
+msgstr "流れ星ではないよ、Lumi。最初の作業班は、ゴミを軌道に打ち上げた。上のほうが楽だったんだ。"
 
 #: planet/planets/rime/fun/sky_ice.gd:514
 msgid "Crack the ice"
-msgstr ""
+msgstr "氷を割る"
 
 #: planet/planets/rime/fun/snow_bots.gd:289
 msgid "give it a hat"
-msgstr ""
+msgstr "帽子をかぶせる"
 
 #: planet/planets/rime/fun/snow_bots.gd:291
 msgid "give it a scarf"
-msgstr ""
+msgstr "マフラーを巻く"
 
 #: planet/planets/rime/fun/snow_bots.gd:293
 msgid "give it a flag"
-msgstr ""
+msgstr "旗を持たせる"
 
 #: planet/planets/rime/fun/snow_bots.gd:294
 msgid "give it a button"
-msgstr ""
+msgstr "ボタンをつける"
 
 #: planet/planets/rime/fun/snow_bots.gd:365
 msgid "Juno: Somebody put me on a stick."
-msgstr ""
+msgstr "Juno: 誰かがぼくを棒に刺した。"
 
 #: planet/planets/rime/fun/snow_bots.gd:365
 msgid "Juno: That one is you, Lumi. They were generous."
-msgstr ""
+msgstr "Juno: あれは君だよ、Lumi。ずいぶん気前がいいね。"
 
 #: planet/planets/rime/fun/snow_bots.gd:366
 msgid "Juno: I hope that one is not me."
-msgstr ""
+msgstr "Juno: あれがぼくじゃないといいな。"
 
 #: planet/planets/rime/tales/hall.gd:131
 msgid "start this board again"
@@ -4296,7 +4296,7 @@ msgstr "湖のゴミを取っている。"
 
 #: robots/sphere/crew_talk.gd:23
 msgid "Looking at the lights."
-msgstr ""
+msgstr "光を眺めている。"
 
 #: robots/sphere/crew_talk.gd:24
 msgid "No dirty ground left around this base."
@@ -19518,15 +19518,15 @@ msgstr "雪どけヤード"
 
 #: data/planet_words.json:rime
 msgid "The ice is clear here, Lumi. I can see all the way down."
-msgstr ""
+msgstr "ここの氷は澄んでいるね、Lumi。底まで見える。"
 
 #: data/planet_words.json:rime
 msgid "The lakes have open water too, Lumi. I found plans for a Skimmer. It nets what floats."
-msgstr ""
+msgstr "湖にも凍っていない水があるよ、Lumi。Skimmerの設計図を見つけた。浮いているものを網ですくうんだ。"
 
 #: data/planet_words.json:rime
 msgid "First Thawed Ground"
-msgstr ""
+msgstr "はじめての雪どけ"
 
 #: data/planet_words.json:anvil
 msgid "Forge Yard"
@@ -28527,183 +28527,183 @@ msgstr "彼はみんなのために、ライトをつけたままにしていた
 
 #: data/planets/rime/base_lines.json:1.bin
 msgid "Everything's wet here. The trash bin first, before we slip."
-msgstr ""
+msgstr "ここはびしょびしょだね。滑る前に、まずゴミ箱。"
 
 #: data/planets/rime/base_lines.json:1.clear
 msgid "Clear the hexes round the Spring Tank. Mind the puddles."
-msgstr ""
+msgstr "温泉タンクの周りのヘックスを片づけよう。水たまりに気をつけて。"
 
 #: data/planets/rime/base_lines.json:1.wake
 msgid "The Spring Tank gurgles already. Come and wake it!"
-msgstr ""
+msgstr "温泉タンクがもうゴボゴボいってる。起こしに行こう！"
 
 #: data/planets/rime/base_lines.json:2.bin
 msgid "The sledges are still loaded. We'll need a trash bin."
-msgstr ""
+msgstr "そりが荷物を積んだままだ。ゴミ箱がいるね。"
 
 #: data/planets/rime/base_lines.json:2.clear
 msgid "Clear the hexes round the Drill Derrick. It wants room to swing."
-msgstr ""
+msgstr "掘削やぐらの周りのヘックスを片づけよう。回る場所がほしいんだって。"
 
 #: data/planets/rime/base_lines.json:2.wake
 msgid "The Drill Derrick can lift again. Do you want to wake it?"
-msgstr ""
+msgstr "掘削やぐらがまた持ち上げられるよ。起こしてみる？"
 
 #: data/planets/rime/base_lines.json:3.bin
 msgid "Fishing huts! Let's put the trash bin down, off the ice."
-msgstr ""
+msgstr "釣り小屋だ！ゴミ箱は氷の外に置こう。"
 
 #: data/planets/rime/base_lines.json:3.clear
 msgid "Clear the hexes round the Lantern Tower. It wants to be seen."
-msgstr ""
+msgstr "ランタン塔の周りのヘックスを片づけよう。見てほしいんだって。"
 
 #: data/planets/rime/base_lines.json:3.wake
 msgid "Let's light the Lantern Tower. Somebody always did."
-msgstr ""
+msgstr "ランタン塔に灯りをともそう。いつも誰かがそうしていたんだ。"
 
 #: data/planets/rime/base_lines.json:4.bin
 msgid "All the pipes end here. So does our trash. Bin first!"
-msgstr ""
+msgstr "配管はみんなここで終わり。ゴミもここまで。まずゴミ箱！"
 
 #: data/planets/rime/base_lines.json:4.clear
 msgid "Clear the hexes round the Melt Stack. It's going to get warm."
-msgstr ""
+msgstr "融氷炉の煙突の周りのヘックスを片づけよう。暖かくなるよ。"
 
 #: data/planets/rime/base_lines.json:4.wake
 msgid "The Melt Stack is ready. I'm not cold, I just like warm."
-msgstr ""
+msgstr "融氷炉の煙突は準備できたよ。寒くはないけど、暖かいのが好きなんだ。"
 
 #: data/planets/rime/base_lines.json:5.bin
 msgid "It's a very deep hole. Let's build the trash bin away from it."
-msgstr ""
+msgstr "とても深い穴だね。ゴミ箱は離れたところに建てよう。"
 
 #: data/planets/rime/base_lines.json:5.clear
 msgid "Clear the hexes round the Headframe. Nothing goes down the hole, please."
-msgstr ""
+msgstr "巻き上げやぐらの周りのヘックスを片づけよう。穴には何も落とさないでね。"
 
 #: data/planets/rime/base_lines.json:5.wake
 msgid "The Headframe is ready to wake. I'll stay up here."
-msgstr ""
+msgstr "巻き上げやぐらを起こせるよ。ぼくは上で待ってる。"
 
 #: data/planets/rime/base_lines.json:6.bin
 msgid "Glass everywhere, and most of it whole! The trash bin first."
-msgstr ""
+msgstr "ガラスだらけ、しかもほとんど割れてない！まずゴミ箱だね。"
 
 #: data/planets/rime/base_lines.json:6.clear
 msgid "Clear the hexes round the Ridge Tank. The domes want their water."
-msgstr ""
+msgstr "尾根のタンクの周りのヘックスを片づけよう。温室が水を待ってる。"
 
 #: data/planets/rime/base_lines.json:6.wake
 msgid "The Ridge Tank can fill the domes again. Shall we?"
-msgstr ""
+msgstr "尾根のタンクで、また温室に水を送れるよ。やろうか？"
 
 #: data/planets/rime/base_lines.json:7.bin
 msgid "So many snowcats, and no bin. Let's fix that."
-msgstr ""
+msgstr "雪上車はこんなにあるのに、ゴミ箱がない。なんとかしよう。"
 
 #: data/planets/rime/base_lines.json:7.clear
 msgid "Clear the hexes round the Last Snowcat. It would like to see out."
-msgstr ""
+msgstr "最後の雪上車の周りのヘックスを片づけよう。外が見たいんだって。"
 
 #: data/planets/rime/base_lines.json:7.wake
 msgid "The Last Snowcat has waited long enough. Wake it!"
-msgstr ""
+msgstr "最後の雪上車は、もう十分待ったよ。起こしてあげて！"
 
 #: data/planets/rime/base_lines.json:8.bin
 msgid "I can hear every other base from up here. Bin first, then we listen."
-msgstr ""
+msgstr "ここからは、ほかの拠点の声が全部聞こえる。まずゴミ箱、それから聞こう。"
 
 #: data/planets/rime/base_lines.json:8.clear
 msgid "Clear the hexes round the Relay Mast. I want to hear more."
-msgstr ""
+msgstr "中継マストの周りのヘックスを片づけよう。もっと聞きたいな。"
 
 #: data/planets/rime/base_lines.json:8.wake
 msgid "The Relay Mast is ready. Say something nice when it wakes."
-msgstr ""
+msgstr "中継マストは準備できたよ。起きたら、やさしい言葉をかけてね。"
 
 #: data/planets/rime/base_lines.json:9.bin
 msgid "It's colder inside the Cold Store than out here. Trash bin first."
-msgstr ""
+msgstr "冷蔵倉庫の中は、外より寒いよ。まずゴミ箱。"
 
 #: data/planets/rime/base_lines.json:9.clear
 msgid "Clear the hexes round the Store Stack. Somebody labelled everything."
-msgstr ""
+msgstr "倉庫の煙突の周りのヘックスを片づけよう。何にでもラベルが貼ってあるね。"
 
 #: data/planets/rime/base_lines.json:9.wake
 msgid "The Store Stack is ready. It keeps things cold. On this moon."
-msgstr ""
+msgstr "倉庫の煙突は準備できたよ。ものを冷やすためのもの。この月で。"
 
 #: data/planets/rime/base_lines.json:10.bin
 msgid "The menu says soup. Let's start with the trash bin."
-msgstr ""
+msgstr "メニューはスープだって。まずはゴミ箱から。"
 
 #: data/planets/rime/base_lines.json:10.clear
 msgid "Clear the hexes round the Hall Tank. People ate here, so it's a mess."
-msgstr ""
+msgstr "食堂のタンクの周りのヘックスを片づけよう。みんなが食べた場所だから、散らかってるね。"
 
 #: data/planets/rime/base_lines.json:10.wake
 msgid "Hot water for the kitchen! Let's wake the Hall Tank."
-msgstr ""
+msgstr "台所にお湯を！食堂のタンクを起こそう。"
 
 #: data/planets/rime/base_lines.json:11.bin
 msgid "Halfway to somewhere. Good place for a trash bin."
-msgstr ""
+msgstr "どこかへ行く途中の、ちょうど真ん中。ゴミ箱にいい場所だね。"
 
 #: data/planets/rime/base_lines.json:11.clear
 msgid "Clear the hexes round the Road Snowcat. It's parked very neatly."
-msgstr ""
+msgstr "街道の雪上車の周りのヘックスを片づけよう。きちんと停めてあるね。"
 
 #: data/planets/rime/base_lines.json:11.wake
 msgid "The Road Snowcat is ready. It knows the way better than I do."
-msgstr ""
+msgstr "街道の雪上車は準備できたよ。道はぼくより詳しいんだ。"
 
 #: data/planets/rime/base_lines.json:12.bin
 msgid "Another shaft. They really liked holes. Trash bin first."
-msgstr ""
+msgstr "また縦穴だ。穴がほんとに好きだったんだね。まずゴミ箱。"
 
 #: data/planets/rime/base_lines.json:12.clear
 msgid "Clear the hexes round the North Headframe. The wall has chalk on it."
-msgstr ""
+msgstr "北の巻き上げやぐらの周りのヘックスを片づけよう。壁にチョークの跡があるよ。"
 
 #: data/planets/rime/base_lines.json:12.wake
 msgid "The North Headframe is ready. That's the last of the holes, I hope."
-msgstr ""
+msgstr "北の巻き上げやぐらは準備できたよ。穴はこれで最後だといいな。"
 
 #: data/planets/rime/base_lines.json:13.bin
 msgid "A ferry, stuck in the ice. We'll do the trash bin, then the rest."
-msgstr ""
+msgstr "渡し船が氷に閉じこめられてる。まずゴミ箱、それから残りだね。"
 
 #: data/planets/rime/base_lines.json:13.clear
 msgid "Clear the hexes round the Ferry Lantern. The ferry will want to see it."
-msgstr ""
+msgstr "渡し場のランタンの周りのヘックスを片づけよう。船から見えるようにね。"
 
 #: data/planets/rime/base_lines.json:13.wake
 msgid "Let's light the Ferry Lantern. The ferry's only a little late."
-msgstr ""
+msgstr "渡し場のランタンをともそう。船はちょっと遅れてるだけだよ。"
 
 #: data/planets/rime/base_lines.json:14.bin
 msgid "I can tell you today's weather: cold. Trash bin first."
-msgstr ""
+msgstr "今日の天気ならわかるよ。寒い。まずゴミ箱。"
 
 #: data/planets/rime/base_lines.json:14.clear
 msgid "Clear the hexes round the Weather Mast. The wind helps a bit."
-msgstr ""
+msgstr "気象観測マストの周りのヘックスを片づけよう。風も少し手伝ってくれるよ。"
 
 #: data/planets/rime/base_lines.json:14.wake
 msgid "The Weather Mast is ready. I think it will say cold."
-msgstr ""
+msgstr "気象観測マストは準備できたよ。たぶん「寒い」って言うね。"
 
 #: data/planets/rime/base_lines.json:15.bin
 msgid "The pipe turns left here. We don't. Trash bin first."
-msgstr ""
+msgstr "配管はここで左に曲がる。ぼくたちは曲がらない。まずゴミ箱。"
 
 #: data/planets/rime/base_lines.json:15.clear
 msgid "Clear the hexes round the Pipe Derrick. Don't trip on the bend."
-msgstr ""
+msgstr "配管やぐらの周りのヘックスを片づけよう。曲がり角でつまずかないでね。"
 
 #: data/planets/rime/base_lines.json:15.wake
 msgid "The Pipe Derrick is ready to wake. Straight ahead, then stop."
-msgstr ""
+msgstr "配管やぐらを起こせるよ。まっすぐ行って、止まって。"
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
@@ -28851,7 +28851,7 @@ msgstr "Rimeは暖まりはじめ、Anvilへの道が開いた。"
 
 #: data/planets/rime/finds.json:set.title
 msgid "To the hut, and whoever finds it"
-msgstr ""
+msgstr "小屋と、見つけてくれた人へ"
 
 #: data/planets/rime/finds.json:set.body
 msgid ""
@@ -28868,246 +28868,258 @@ msgid ""
 "P.S. The spoon is ours.\n"
 "P.P.S. It is not."
 msgstr ""
+"小屋へ。シャトルの中から書いています。\n"
+"\n"
+"私たちは10年間、12時間ずつあなたを分けあって使い、起きている相手には一度も会いませんでした。ところがパーティーの前の日に最後の船が来て、みんなで1つのベンチに座ったのです。プレゼントは全員が忘れてきました。\n"
+"\n"
+"誰も眠りませんでした。あの歌を1番も2番も歌いました。私たちは、とっくに友だちだったようです。\n"
+"\n"
+"気に入ったものは持っていてください。それから、サボテンに水をお願いします。1回だけ。確認しました。\n"
+"\n"
+"日勤と夜勤より\n"
+"\n"
+"追伸 スプーンは私たちのです。\n"
+"追追伸 ちがいます。"
 
 #: data/planets/rime/finds.json:set.done
 msgid "Both shifts' things are safe now, all on one shelf."
-msgstr ""
+msgstr "日勤と夜勤のものは、みんな1つの棚に無事そろった。"
 
 #: data/planets/rime/finds.json:finds[ri_iced_spoon].name
 msgid "Frozen Spoon"
-msgstr ""
+msgstr "凍ったスプーン"
 
 #: data/planets/rime/finds.json:finds[ri_iced_spoon].note
 msgid "Two shifts shared one hut and never met. The night shift began it, with the day shift's best spoon."
-msgstr ""
+msgstr "日勤と夜勤は同じ小屋を使い、一度も会わなかった。始めたのは夜勤。日勤のいちばんいいスプーンで。"
 
 #: data/planets/rime/finds.json:finds[ri_iced_spoon].hint
 msgid "Something shiny in a lump of ice. The crew wants a second opinion."
-msgstr ""
+msgstr "氷のかたまりの中に光るもの。作業班が意見を聞きたいって。"
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].name
 msgid "Left Boot"
-msgstr ""
+msgstr "左の長靴"
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].note
 msgid "The day shift's answer. The label points left, in case the night shift wasn't sure which one it was."
-msgstr ""
+msgstr "日勤の返事。どっちの足か夜勤が迷わないように、札が左を指している。"
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].hint
 msgid "One boot. It isn't going anywhere, the crew says."
-msgstr ""
+msgstr "長靴が片方。どこにも行きそうにない、と作業班。"
 
 #: data/planets/rime/finds.json:finds[ri_complaint_form].name
 msgid "Complaint Form"
-msgstr ""
+msgstr "苦情届"
 
 #: data/planets/rime/finds.json:finds[ri_complaint_form].note
 msgid "The night shift reports one boot, nailed down. Turned down by the day shift. Reason given: good nails."
-msgstr ""
+msgstr "夜勤より、長靴がくぎで打ちつけられた件。日勤が却下。理由は「いいくぎだから」。"
 
 #: data/planets/rime/finds.json:finds[ri_complaint_form].hint
 msgid "Paperwork. Somebody was very upset, and very neat about it."
-msgstr ""
+msgstr "書類だ。とても怒っていて、とても字がきれいな人のもの。"
 
 #: data/planets/rime/finds.json:finds[ri_locked_kettle].name
 msgid "Locked Kettle"
-msgstr ""
+msgstr "鎖つきのやかん"
 
 #: data/planets/rime/finds.json:finds[ri_locked_kettle].note
 msgid "The night shift locked up the kettle at six in the morning. The key was in the tea. Nobody could make tea."
-msgstr ""
+msgstr "朝6時、夜勤がやかんに鍵をかけた。鍵はお茶の葉の中。誰もお茶をいれられなかった。"
 
 #: data/planets/rime/finds.json:finds[ri_locked_kettle].hint
 msgid "A kettle, with more chain on it than it needs."
-msgstr ""
+msgstr "やかん。鎖が多すぎる気がする。"
 
 #: data/planets/rime/finds.json:finds[ri_short_chair].name
 msgid "Short Chair"
-msgstr ""
+msgstr "低くなった椅子"
 
 #: data/planets/rime/finds.json:finds[ri_short_chair].note
 msgid "It wobbled, so every shift sawed a bit off one leg. It used to be a tall chair. It still wobbles."
-msgstr ""
+msgstr "ぐらつくので、交代のたびに脚を少し切った。もとは高い椅子だった。まだぐらつく。"
 
 #: data/planets/rime/finds.json:finds[ri_short_chair].hint
 msgid "It's furniture. The crew can't agree on how much of it."
-msgstr ""
+msgstr "家具だ。どれくらい家具なのかで、作業班の意見が割れている。"
 
 #: data/planets/rime/finds.json:finds[ri_muffled_bell].name
 msgid "Quiet Bell"
-msgstr ""
+msgstr "静かなベル"
 
 #: data/planets/rime/finds.json:finds[ri_muffled_bell].note
 msgid "The wake-up bell, with a sock in it. The day shift slept until noon and called it a very good morning."
-msgstr ""
+msgstr "靴下が詰まった起床ベル。日勤は昼まで眠り、とてもいい朝だったと言った。"
 
 #: data/planets/rime/finds.json:finds[ri_muffled_bell].hint
 msgid "The crew rang it. Nothing happened. They're still puzzled."
-msgstr ""
+msgstr "作業班が鳴らしてみた。何も起きなかった。まだ首をかしげている。"
 
 #: data/planets/rime/finds.json:finds[ri_line_tape].name
 msgid "Roll of Tape"
-msgstr ""
+msgstr "テープ"
 
 #: data/planets/rime/finds.json:finds[ri_line_tape].note
 msgid "The day shift taped a line down the middle of the hut. The stove turned out to be on the other side."
-msgstr ""
+msgstr "日勤が小屋の真ん中にテープで線を引いた。ストーブは向こう側だった。"
 
 #: data/planets/rime/finds.json:finds[ri_line_tape].hint
 msgid "Something round and stripy. One end of it got away."
-msgstr ""
+msgstr "丸くてしましまのもの。片方の端が逃げている。"
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].name
 msgid "Warmest Hands Cup"
-msgstr ""
+msgstr "あったかい手の優勝杯"
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].note
 msgid "Tomas held the thermometer. The night shift won by half a degree and polished the cup for a week."
-msgstr ""
+msgstr "温度計を持ったのはTomas。夜勤が0.5度差で勝ち、1週間カップを磨いていた。"
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].hint
 msgid "A prize of some kind. The crew is standing up straight beside it."
-msgstr ""
+msgstr "何かの賞らしい。作業班が横で背筋をのばしている。"
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].name
 msgid "Soup Tin"
-msgstr ""
+msgstr "スープの缶"
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].note
 msgid "The day shift found out how the night shift got such warm hands. They kept the tin. They also kept the cup."
-msgstr ""
+msgstr "夜勤の手があんなに温かかったわけを、日勤が突き止めた。缶は没収。カップも没収。"
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].hint
 msgid "A tin with a tag on it. The crew thinks it's evidence."
-msgstr ""
+msgstr "札のついた缶。作業班は証拠品だと思っている。"
 
 #: data/planets/rime/finds.json:finds[ri_slate_game].name
 msgid "Noughts and Crosses"
-msgstr ""
+msgstr "まるばつゲーム"
 
 #: data/planets/rime/finds.json:finds[ri_slate_game].note
 msgid "One move a shift, chalked up on the way to bed. This game took five days. Nobody won, so they played again."
-msgstr ""
+msgstr "寝る前に、チョークで1手ずつ。この勝負は5日かかった。引き分けだったので、もう1回。"
 
 #: data/planets/rime/finds.json:finds[ri_slate_game].hint
 msgid "A game, left out. It looks like nobody is winning."
-msgstr ""
+msgstr "置きっぱなしのゲーム。誰も勝っていないみたい。"
 
 #: data/planets/rime/finds.json:finds[ri_hat_cactus].name
 msgid "Cactus with Hat"
-msgstr ""
+msgstr "帽子のサボテン"
 
 #: data/planets/rime/finds.json:finds[ri_hat_cactus].note
 msgid "Each shift watered it in secret, sure that the other one forgot. The hat was there one cold morning."
-msgstr ""
+msgstr "相手は忘れているはずと、どちらもこっそり水をやっていた。帽子は、ある寒い朝にのっていた。"
 
 #: data/planets/rime/finds.json:finds[ri_hat_cactus].hint
 msgid "It's green, and it's dressed for the weather."
-msgstr ""
+msgstr "緑色で、天気に合った格好をしている。"
 
 #: data/planets/rime/finds.json:finds[ri_snow_globe].note
 msgid "Both shifts paid half. It came all the way by ship to show them what snow looks like."
-msgstr ""
+msgstr "代金は半分ずつ。雪がどんなものか見せるために、はるばる船で運ばれてきた。"
 
 #: data/planets/rime/finds.json:finds[ri_snow_globe].hint
 msgid "Glass, and not broken. The crew carried it with four hands."
-msgstr ""
+msgstr "ガラスなのに割れていない。作業班が4本の手で運んできた。"
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].name
 msgid "Mug for Two"
-msgstr ""
+msgstr "ふたりのマグカップ"
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].note
 msgid "There was one good mug. The night shift gave it a second handle, so now each shift has its own."
-msgstr ""
+msgstr "いいマグカップは1つだけ。夜勤が取っ手をもう1つ付けたので、いまは1つずつある。"
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].hint
 msgid "A mug. The crew counted the handles twice."
-msgstr ""
+msgstr "マグカップ。作業班は取っ手を2回数えた。"
 
 #: data/planets/rime/finds.json:finds[ri_hot_bottle].name
 msgid "Hot-Water Bottle"
-msgstr ""
+msgstr "湯たんぽ"
 
 #: data/planets/rime/finds.json:finds[ri_hot_bottle].note
 msgid "At every change of shift it was in the bunk, already warm. Both shifts said they knew nothing about it."
-msgstr ""
+msgstr "交代のたびに、寝床にはもう温かい湯たんぽがあった。どちらも、何も知らないと言った。"
 
 #: data/planets/rime/finds.json:finds[ri_hot_bottle].hint
 msgid "Something soft in a knitted jacket. They laid it on its pillow."
-msgstr ""
+msgstr "編んだ上着を着た、やわらかいもの。枕の上に寝かせてあげたみたい。"
 
 #: data/planets/rime/finds.json:finds[ri_ukulele].name
 msgid "Little Ukulele"
-msgstr ""
+msgstr "小さなウクレレ"
 
 #: data/planets/rime/finds.json:finds[ri_ukulele].note
 msgid "The day shift wrote the first verse, the night shift the second. Nobody ever heard both in one go."
-msgstr ""
+msgstr "1番を日勤が、2番を夜勤が書いた。続けて聞いた人は、誰もいない。"
 
 #: data/planets/rime/finds.json:finds[ri_ukulele].hint
 msgid "It has three strings and a nice voice. The crew was careful."
-msgstr ""
+msgstr "弦は3本、いい音がする。作業班は大事に扱った。"
 
 #: data/planets/rime/finds.json:finds[ri_ringed_calendar].name
 msgid "Calendar"
-msgstr ""
+msgstr "カレンダー"
 
 #: data/planets/rime/finds.json:finds[ri_ringed_calendar].note
 msgid "The hut turns ten. The day shift put a ring round the date. So did the night shift, a bit bigger."
-msgstr ""
+msgstr "小屋の10周年。日勤がその日に丸をつけた。夜勤も、少し大きい丸をつけた。"
 
 #: data/planets/rime/finds.json:finds[ri_ringed_calendar].hint
 msgid "A calendar. One day on it mattered to somebody. Maybe to two."
-msgstr ""
+msgstr "カレンダー。誰かにとって大事な日がある。ふたりかもしれない。"
 
 #: data/planets/rime/finds.json:finds[ri_party_hats].name
 msgid "Fourteen Hats"
-msgstr ""
+msgstr "14個の帽子"
 
 #: data/planets/rime/finds.json:finds[ri_party_hats].note
 msgid "Seven for each shift. It was the first time anyone had asked how many of the others there were."
-msgstr ""
+msgstr "それぞれ7個ずつ。相手が何人いるのか、誰かが初めて聞いた。"
 
 #: data/planets/rime/finds.json:finds[ri_party_hats].hint
 msgid "Paper hats, still in their stacks. The crew tried one on."
-msgstr ""
+msgstr "重なったままの紙の帽子。作業班が1つかぶってみた。"
 
 #: data/planets/rime/finds.json:finds[ri_sawn_cake].name
 msgid "Birthday Cake"
-msgstr ""
+msgstr "誕生日ケーキ"
 
 #: data/planets/rime/finds.json:finds[ri_sawn_cake].note
 msgid "Each shift iced its half. At forty below you cut cake with a saw. They used the one from the chair."
-msgstr ""
+msgstr "半分ずつ飾りつけた。氷点下40度では、ケーキはのこぎりで切る。使ったのは、椅子を切ったあれ。"
 
 #: data/planets/rime/finds.json:finds[ri_sawn_cake].hint
 msgid "It's a cake. It's very hard. There's a tool in it."
-msgstr ""
+msgstr "ケーキだ。とても硬い。道具が刺さっている。"
 
 #: data/planets/rime/finds.json:finds[ri_brass_sun].name
 msgid "Small Brass Sun"
-msgstr ""
+msgstr "小さな真ちゅうの太陽"
 
 #: data/planets/rime/finds.json:finds[ri_brass_sun].note
 msgid "To the night shift, from the day shift. You always miss it, so here is one to keep by the bunk."
-msgstr ""
+msgstr "日勤から夜勤へ。いつも見られないだろうから、枕もとに1つどうぞ。"
 
 #: data/planets/rime/finds.json:finds[ri_brass_sun].hint
 msgid "It's warm and bright and somebody made it by hand."
-msgstr ""
+msgstr "温かくて明るい。誰かの手作りだ。"
 
 #: data/planets/rime/finds.json:finds[ri_star_present].name
 msgid "Last Present"
-msgstr ""
+msgstr "最後のプレゼント"
 
 #: data/planets/rime/finds.json:finds[ri_star_present].note
 msgid "To the day shift, from the night shift: a lamp full of tiny holes. Switch it on in the dark and look up."
-msgstr ""
+msgstr "夜勤から日勤へ。小さな穴がたくさんあいたランプ。暗いところでつけて、上を見て。"
 
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
-msgstr ""
+msgstr "まだひもで結んだままの包み。作業班は振ってもいない。"
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"

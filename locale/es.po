@@ -1796,119 +1796,119 @@ msgstr "Y mira hacia arriba. El cielo ha salido a escuchar."
 
 #: planet/planets/rime/fun/ice_blocks.gd:230
 msgid "lean on it again"
-msgstr ""
+msgstr "apoyarse otra vez en el hielo"
 
 #: planet/planets/rime/fun/ice_blocks.gd:230
 msgid "lean on the ice"
-msgstr ""
+msgstr "apoyarse en el hielo"
 
 #: planet/planets/rime/fun/ice_blocks.gd:372
 msgid "All those years in the air, and it still landed on the plate."
-msgstr ""
+msgstr "Tantos años en el aire, y al final ha caído en el plato."
 
 #: planet/planets/rime/fun/ice_blocks.gd:374
 msgid "Somebody here was not a morning person."
-msgstr ""
+msgstr "Aquí alguien no era de madrugar."
 
 #: planet/planets/rime/fun/ice_blocks.gd:376
 msgid "Mostly bills, I expect."
-msgstr ""
+msgstr "Casi todo facturas, me imagino."
 
 #: planet/planets/rime/fun/ice_blocks.gd:378
 msgid "I think he was better off before we helped."
-msgstr ""
+msgstr "Creo que estaba mejor antes de que lo ayudáramos."
 
 #: planet/planets/rime/fun/ice_blocks.gd:380
 msgid "It held longer than most things on Rime."
-msgstr ""
+msgstr "Ha aguantado más que casi todo en Rime."
 
 #: planet/planets/rime/fun/iced_bot.gd:161
 msgid "thaw it out"
-msgstr ""
+msgstr "descongelarlo"
 
 #: planet/planets/rime/fun/iced_bot.gd:408
 msgid "Juno: I thought it was waving."
-msgstr ""
+msgstr "Juno: Creía que estaba saludando."
 
 #: planet/planets/rime/fun/iced_bot.gd:408
 msgid "Juno: It says it was only resting."
-msgstr ""
+msgstr "Juno: Dice que solo estaba descansando."
 
 #: planet/planets/rime/fun/iced_bot.gd:409
 msgid "Juno: It asks us not to tell the others."
-msgstr ""
+msgstr "Juno: Nos pide que no se lo contemos a los demás."
 
 #: planet/planets/rime/fun/iced_bot.gd:409
 msgid "Juno: Frozen solid, and still on duty."
-msgstr ""
+msgstr "Juno: Congelado del todo, y aún de servicio."
 
 #: planet/planets/rime/fun/iced_bot.gd:410
 msgid "Juno: They never look at the weather first."
-msgstr ""
+msgstr "Juno: Nunca miran antes el tiempo."
 
 #: planet/planets/rime/fun/lights.gd:28
 msgid "Nobody told them to stop. They just did."
-msgstr ""
+msgstr "Nadie les ha dicho que paren. Han parado sin más."
 
 #: planet/planets/rime/fun/lights.gd:29
 msgid "I have a word for this somewhere. It'll come to me."
-msgstr ""
+msgstr "Tengo una palabra para esto en alguna parte. Ya me saldrá."
 
 #: planet/planets/rime/fun/lights.gd:30
 msgid "Work can wait a minute. I've checked with work."
-msgstr ""
+msgstr "El trabajo puede esperar un minuto. Se lo he preguntado."
 
 #: planet/planets/rime/fun/lights.gd:31
 msgid "Nothing to scan. It's only pretty."
-msgstr ""
+msgstr "No hay nada que escanear. Solo es bonito."
 
 #: planet/planets/rime/fun/sky_finds.gd:8
 msgid "One item left. It wants exact change."
-msgstr ""
+msgstr "Queda un artículo. Quiere el importe exacto."
 
 #: planet/planets/rime/fun/sky_finds.gd:9
 msgid "It's red. There's nobody coming. I'm still going to wait."
-msgstr ""
+msgstr "Está en rojo. No viene nadie. Voy a esperar igual."
 
 #: planet/planets/rime/fun/sky_finds.gd:10
 msgid "Whoever launched the bath also launched the duck. On purpose."
-msgstr ""
+msgstr "Quien lanzó la bañera también lanzó el pato. A propósito."
 
 #: planet/planets/rime/fun/sky_finds.gd:11
 msgid "A lawn chair. The nearest lawn is on another planet."
-msgstr ""
+msgstr "Una silla de jardín. El jardín más cercano está en otro planeta."
 
 #: planet/planets/rime/fun/sky_finds.gd:12
 msgid "Forty-one minutes left on it. We should be back by then."
-msgstr ""
+msgstr "Le quedan cuarenta y un minutos. Para entonces ya habremos vuelto."
 
 #: planet/planets/rime/fun/sky_finds.gd:13
 msgid "He packed a blanket. He knew where he was going."
-msgstr ""
+msgstr "Se trajo una manta. Sabía adónde iba."
 
 #: planet/planets/rime/fun/sky_finds.gd:14
 msgid "It's locked. You can walk around it, though. I checked."
-msgstr ""
+msgstr "Está cerrada con llave. Pero se puede rodear. Lo he comprobado."
 
 #: planet/planets/rime/fun/sky_finds.gd:15
 msgid "They shot a fridge into space. From an ice moon."
-msgstr ""
+msgstr "Lanzaron una nevera al espacio. Desde una luna de hielo."
 
 #: planet/planets/rime/fun/sky_finds.gd:16
 msgid "We can do that."
-msgstr ""
+msgstr "Eso podemos hacerlo."
 
 #: planet/planets/rime/fun/sky_finds.gd:17
 msgid "One letter inside. \"Please stop sending things up here.\""
-msgstr ""
+msgstr "Dentro hay una carta. «Por favor, dejad de mandar cosas aquí arriba»."
 
 #: planet/planets/rime/fun/sky_finds.gd:18
 msgid "All those years in orbit, and it still pulls to the left."
-msgstr ""
+msgstr "Tantos años en órbita, y todavía se va hacia la izquierda."
 
 #: planet/planets/rime/fun/sky_finds.gd:19
 msgid "It'll be right one day. We're working on it."
-msgstr ""
+msgstr "Algún día tendrá razón. Estamos en ello."
 
 #: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:474
 msgid "FIZZ"
@@ -1916,43 +1916,43 @@ msgstr "FIZZ"
 
 #: planet/planets/rime/fun/sky_finds.gd:277
 msgid "Keep off the grass"
-msgstr ""
+msgstr "No pisar el césped"
 
 #: planet/planets/rime/fun/sky_ice.gd:35
 msgid "No meteor, Lumi. The first crew shot their trash into orbit. Up was easier."
-msgstr ""
+msgstr "No es un meteorito, Lumi. La primera cuadrilla lanzó su basura a la órbita. Arriba era más fácil."
 
 #: planet/planets/rime/fun/sky_ice.gd:514
 msgid "Crack the ice"
-msgstr ""
+msgstr "Romper el hielo"
 
 #: planet/planets/rime/fun/snow_bots.gd:289
 msgid "give it a hat"
-msgstr ""
+msgstr "ponerle un sombrero"
 
 #: planet/planets/rime/fun/snow_bots.gd:291
 msgid "give it a scarf"
-msgstr ""
+msgstr "ponerle una bufanda"
 
 #: planet/planets/rime/fun/snow_bots.gd:293
 msgid "give it a flag"
-msgstr ""
+msgstr "darle una bandera"
 
 #: planet/planets/rime/fun/snow_bots.gd:294
 msgid "give it a button"
-msgstr ""
+msgstr "ponerle un botón"
 
 #: planet/planets/rime/fun/snow_bots.gd:365
 msgid "Juno: Somebody put me on a stick."
-msgstr ""
+msgstr "Juno: Alguien me ha puesto en un palo."
 
 #: planet/planets/rime/fun/snow_bots.gd:365
 msgid "Juno: That one is you, Lumi. They were generous."
-msgstr ""
+msgstr "Juno: Ese eres tú, Lumi. Han sido generosos."
 
 #: planet/planets/rime/fun/snow_bots.gd:366
 msgid "Juno: I hope that one is not me."
-msgstr ""
+msgstr "Juno: Espero que ese no sea yo."
 
 #: planet/planets/rime/tales/hall.gd:131
 msgid "start this board again"
@@ -4300,7 +4300,7 @@ msgstr "Sacando basura del lago."
 
 #: robots/sphere/crew_talk.gd:23
 msgid "Looking at the lights."
-msgstr ""
+msgstr "Mirando las luces."
 
 #: robots/sphere/crew_talk.gd:24
 msgid "No dirty ground left around this base."
@@ -19548,15 +19548,15 @@ msgstr "Patio del deshielo"
 
 #: data/planet_words.json:rime
 msgid "The ice is clear here, Lumi. I can see all the way down."
-msgstr ""
+msgstr "Aquí el hielo es transparente, Lumi. Se ve hasta el fondo."
 
 #: data/planet_words.json:rime
 msgid "The lakes have open water too, Lumi. I found plans for a Skimmer. It nets what floats."
-msgstr ""
+msgstr "Los lagos también tienen agua sin helar, Lumi. He encontrado los planos de un Skimmer. Pesca con su red lo que flota."
 
 #: data/planet_words.json:rime
 msgid "First Thawed Ground"
-msgstr ""
+msgstr "Primer suelo deshelado"
 
 #: data/planet_words.json:anvil
 msgid "Forge Yard"
@@ -28557,183 +28557,183 @@ msgstr "Dejó sus luces encendidas para ellos. Claro que sí."
 
 #: data/planets/rime/base_lines.json:1.bin
 msgid "Everything's wet here. The trash bin first, before we slip."
-msgstr ""
+msgstr "Aquí está todo mojado. Primero el contenedor, antes de que resbalemos."
 
 #: data/planets/rime/base_lines.json:1.clear
 msgid "Clear the hexes round the Spring Tank. Mind the puddles."
-msgstr ""
+msgstr "Limpia los hexágonos del Tanque del manantial. Cuidado con los charcos."
 
 #: data/planets/rime/base_lines.json:1.wake
 msgid "The Spring Tank gurgles already. Come and wake it!"
-msgstr ""
+msgstr "El Tanque del manantial ya hace gluglú. ¡Ven a despertarlo!"
 
 #: data/planets/rime/base_lines.json:2.bin
 msgid "The sledges are still loaded. We'll need a trash bin."
-msgstr ""
+msgstr "Los trineos siguen cargados. Vamos a necesitar un contenedor."
 
 #: data/planets/rime/base_lines.json:2.clear
 msgid "Clear the hexes round the Drill Derrick. It wants room to swing."
-msgstr ""
+msgstr "Limpia los hexágonos de la Torre de perforación. Necesita sitio para girar."
 
 #: data/planets/rime/base_lines.json:2.wake
 msgid "The Drill Derrick can lift again. Do you want to wake it?"
-msgstr ""
+msgstr "La Torre de perforación ya puede levantar peso. ¿La despiertas tú?"
 
 #: data/planets/rime/base_lines.json:3.bin
 msgid "Fishing huts! Let's put the trash bin down, off the ice."
-msgstr ""
+msgstr "¡Cabañas de pesca! Pongamos el contenedor fuera del hielo."
 
 #: data/planets/rime/base_lines.json:3.clear
 msgid "Clear the hexes round the Lantern Tower. It wants to be seen."
-msgstr ""
+msgstr "Limpia los hexágonos de la Torre de los faroles. Quiere que la vean."
 
 #: data/planets/rime/base_lines.json:3.wake
 msgid "Let's light the Lantern Tower. Somebody always did."
-msgstr ""
+msgstr "Encendamos la Torre de los faroles. Siempre lo hacía alguien."
 
 #: data/planets/rime/base_lines.json:4.bin
 msgid "All the pipes end here. So does our trash. Bin first!"
-msgstr ""
+msgstr "Aquí acaban todas las tuberías. Y nuestra basura. ¡Primero el contenedor!"
 
 #: data/planets/rime/base_lines.json:4.clear
 msgid "Clear the hexes round the Melt Stack. It's going to get warm."
-msgstr ""
+msgstr "Limpia los hexágonos de la Chimenea de deshielo. Va a hacer calor."
 
 #: data/planets/rime/base_lines.json:4.wake
 msgid "The Melt Stack is ready. I'm not cold, I just like warm."
-msgstr ""
+msgstr "La Chimenea de deshielo está lista. No tengo frío, es que me gusta el calor."
 
 #: data/planets/rime/base_lines.json:5.bin
 msgid "It's a very deep hole. Let's build the trash bin away from it."
-msgstr ""
+msgstr "Es un agujero muy hondo. Pongamos el contenedor lejos de él."
 
 #: data/planets/rime/base_lines.json:5.clear
 msgid "Clear the hexes round the Headframe. Nothing goes down the hole, please."
-msgstr ""
+msgstr "Limpia los hexágonos del Castillete. Que no caiga nada por el agujero, por favor."
 
 #: data/planets/rime/base_lines.json:5.wake
 msgid "The Headframe is ready to wake. I'll stay up here."
-msgstr ""
+msgstr "El Castillete está listo para despertar. Yo me quedo aquí arriba."
 
 #: data/planets/rime/base_lines.json:6.bin
 msgid "Glass everywhere, and most of it whole! The trash bin first."
-msgstr ""
+msgstr "Cristal por todas partes, ¡y casi todo entero! Primero el contenedor."
 
 #: data/planets/rime/base_lines.json:6.clear
 msgid "Clear the hexes round the Ridge Tank. The domes want their water."
-msgstr ""
+msgstr "Limpia los hexágonos del Tanque de la loma. Las cúpulas quieren su agua."
 
 #: data/planets/rime/base_lines.json:6.wake
 msgid "The Ridge Tank can fill the domes again. Shall we?"
-msgstr ""
+msgstr "El Tanque de la loma ya puede llenar las cúpulas. ¿Vamos?"
 
 #: data/planets/rime/base_lines.json:7.bin
 msgid "So many snowcats, and no bin. Let's fix that."
-msgstr ""
+msgstr "Tantas orugas de nieve y ningún contenedor. Vamos a arreglarlo."
 
 #: data/planets/rime/base_lines.json:7.clear
 msgid "Clear the hexes round the Last Snowcat. It would like to see out."
-msgstr ""
+msgstr "Limpia los hexágonos de la Última oruga de nieve. Le gustaría ver algo."
 
 #: data/planets/rime/base_lines.json:7.wake
 msgid "The Last Snowcat has waited long enough. Wake it!"
-msgstr ""
+msgstr "La Última oruga de nieve ya ha esperado bastante. ¡Despiértala!"
 
 #: data/planets/rime/base_lines.json:8.bin
 msgid "I can hear every other base from up here. Bin first, then we listen."
-msgstr ""
+msgstr "Desde aquí oigo todas las demás bases. Primero el contenedor, luego escuchamos."
 
 #: data/planets/rime/base_lines.json:8.clear
 msgid "Clear the hexes round the Relay Mast. I want to hear more."
-msgstr ""
+msgstr "Limpia los hexágonos del Mástil repetidor. Quiero oír más."
 
 #: data/planets/rime/base_lines.json:8.wake
 msgid "The Relay Mast is ready. Say something nice when it wakes."
-msgstr ""
+msgstr "El Mástil repetidor está listo. Dile algo bonito cuando despierte."
 
 #: data/planets/rime/base_lines.json:9.bin
 msgid "It's colder inside the Cold Store than out here. Trash bin first."
-msgstr ""
+msgstr "En la Cámara Fría hace más frío que aquí fuera. Primero el contenedor."
 
 #: data/planets/rime/base_lines.json:9.clear
 msgid "Clear the hexes round the Store Stack. Somebody labelled everything."
-msgstr ""
+msgstr "Limpia los hexágonos de la Chimenea del almacén. Alguien le puso etiqueta a todo."
 
 #: data/planets/rime/base_lines.json:9.wake
 msgid "The Store Stack is ready. It keeps things cold. On this moon."
-msgstr ""
+msgstr "La Chimenea del almacén está lista. Mantiene las cosas frías. En esta luna."
 
 #: data/planets/rime/base_lines.json:10.bin
 msgid "The menu says soup. Let's start with the trash bin."
-msgstr ""
+msgstr "En el menú pone sopa. Empecemos por el contenedor."
 
 #: data/planets/rime/base_lines.json:10.clear
 msgid "Clear the hexes round the Hall Tank. People ate here, so it's a mess."
-msgstr ""
+msgstr "Limpia los hexágonos del Tanque del comedor. Aquí comía gente, y se nota."
 
 #: data/planets/rime/base_lines.json:10.wake
 msgid "Hot water for the kitchen! Let's wake the Hall Tank."
-msgstr ""
+msgstr "¡Agua caliente para la cocina! Despertemos el Tanque del comedor."
 
 #: data/planets/rime/base_lines.json:11.bin
 msgid "Halfway to somewhere. Good place for a trash bin."
-msgstr ""
+msgstr "A medio camino de alguna parte. Buen sitio para un contenedor."
 
 #: data/planets/rime/base_lines.json:11.clear
 msgid "Clear the hexes round the Road Snowcat. It's parked very neatly."
-msgstr ""
+msgstr "Limpia los hexágonos de la Oruga del camino. Está muy bien aparcada."
 
 #: data/planets/rime/base_lines.json:11.wake
 msgid "The Road Snowcat is ready. It knows the way better than I do."
-msgstr ""
+msgstr "La Oruga del camino está lista. Conoce el camino mejor que yo."
 
 #: data/planets/rime/base_lines.json:12.bin
 msgid "Another shaft. They really liked holes. Trash bin first."
-msgstr ""
+msgstr "Otro pozo. Sí que les gustaban los agujeros. Primero el contenedor."
 
 #: data/planets/rime/base_lines.json:12.clear
 msgid "Clear the hexes round the North Headframe. The wall has chalk on it."
-msgstr ""
+msgstr "Limpia los hexágonos del Castillete norte. Hay tiza en la pared."
 
 #: data/planets/rime/base_lines.json:12.wake
 msgid "The North Headframe is ready. That's the last of the holes, I hope."
-msgstr ""
+msgstr "El Castillete norte está listo. Espero que sea el último agujero."
 
 #: data/planets/rime/base_lines.json:13.bin
 msgid "A ferry, stuck in the ice. We'll do the trash bin, then the rest."
-msgstr ""
+msgstr "Un transbordador atrapado en el hielo. Primero el contenedor, luego lo demás."
 
 #: data/planets/rime/base_lines.json:13.clear
 msgid "Clear the hexes round the Ferry Lantern. The ferry will want to see it."
-msgstr ""
+msgstr "Limpia los hexágonos del Farol del transbordador. El barco querrá verlo."
 
 #: data/planets/rime/base_lines.json:13.wake
 msgid "Let's light the Ferry Lantern. The ferry's only a little late."
-msgstr ""
+msgstr "Encendamos el Farol del transbordador. El barco solo llega un poco tarde."
 
 #: data/planets/rime/base_lines.json:14.bin
 msgid "I can tell you today's weather: cold. Trash bin first."
-msgstr ""
+msgstr "El tiempo de hoy: frío. Primero el contenedor."
 
 #: data/planets/rime/base_lines.json:14.clear
 msgid "Clear the hexes round the Weather Mast. The wind helps a bit."
-msgstr ""
+msgstr "Limpia los hexágonos del Mástil meteorológico. El viento ayuda un poco."
 
 #: data/planets/rime/base_lines.json:14.wake
 msgid "The Weather Mast is ready. I think it will say cold."
-msgstr ""
+msgstr "El Mástil meteorológico está listo. Creo que dirá que hace frío."
 
 #: data/planets/rime/base_lines.json:15.bin
 msgid "The pipe turns left here. We don't. Trash bin first."
-msgstr ""
+msgstr "Aquí la tubería gira a la izquierda. Nosotros no. Primero el contenedor."
 
 #: data/planets/rime/base_lines.json:15.clear
 msgid "Clear the hexes round the Pipe Derrick. Don't trip on the bend."
-msgstr ""
+msgstr "Limpia los hexágonos de la Torre de tuberías. No tropieces con el codo."
 
 #: data/planets/rime/base_lines.json:15.wake
 msgid "The Pipe Derrick is ready to wake. Straight ahead, then stop."
-msgstr ""
+msgstr "La Torre de tuberías está lista para despertar. Todo recto y para."
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
@@ -28881,7 +28881,7 @@ msgstr "Rime se está calentando y el camino a Anvil está abierto."
 
 #: data/planets/rime/finds.json:set.title
 msgid "To the hut, and whoever finds it"
-msgstr ""
+msgstr "Para la cabaña y para quien la encuentre"
 
 #: data/planets/rime/finds.json:set.body
 msgid ""
@@ -28898,246 +28898,258 @@ msgid ""
 "P.S. The spoon is ours.\n"
 "P.P.S. It is not."
 msgstr ""
+"Hola, cabaña. Te escribimos desde la lanzadera.\n"
+"\n"
+"Te compartimos diez años, doce horas cada turno, y nunca nos vimos despiertos. Luego la última nave llegó un día antes de la fiesta y nos sentamos todos en un mismo banco. A todos se nos olvidaron los regalos.\n"
+"\n"
+"Nadie durmió. Cantamos la canción con las dos estrofas. Resulta que ya éramos amigos.\n"
+"\n"
+"Quédate con lo que te guste y riega el cactus, por favor. Solo una vez. Lo hemos preguntado.\n"
+"\n"
+"El turno de día y el turno de noche\n"
+"\n"
+"P. D.: La cuchara es nuestra.\n"
+"P. P. D.: No lo es."
 
 #: data/planets/rime/finds.json:set.done
 msgid "Both shifts' things are safe now, all on one shelf."
-msgstr ""
+msgstr "Las cosas de los dos turnos ya están a salvo, todas en un mismo estante."
 
 #: data/planets/rime/finds.json:finds[ri_iced_spoon].name
 msgid "Frozen Spoon"
-msgstr ""
+msgstr "Cuchara congelada"
 
 #: data/planets/rime/finds.json:finds[ri_iced_spoon].note
 msgid "Two shifts shared one hut and never met. The night shift began it, with the day shift's best spoon."
-msgstr ""
+msgstr "Dos turnos compartían cabaña y nunca se vieron. Empezó el de noche, con la mejor cuchara del de día."
 
 #: data/planets/rime/finds.json:finds[ri_iced_spoon].hint
 msgid "Something shiny in a lump of ice. The crew wants a second opinion."
-msgstr ""
+msgstr "Algo brillante en un trozo de hielo. La cuadrilla quiere una segunda opinión."
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].name
 msgid "Left Boot"
-msgstr ""
+msgstr "Bota izquierda"
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].note
 msgid "The day shift's answer. The label points left, in case the night shift wasn't sure which one it was."
-msgstr ""
+msgstr "La respuesta del turno de día. El cartel señala a la izquierda, por si el de noche no sabía cuál era."
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].hint
 msgid "One boot. It isn't going anywhere, the crew says."
-msgstr ""
+msgstr "Una bota. La cuadrilla dice que no se va a ninguna parte."
 
 #: data/planets/rime/finds.json:finds[ri_complaint_form].name
 msgid "Complaint Form"
-msgstr ""
+msgstr "Hoja de quejas"
 
 #: data/planets/rime/finds.json:finds[ri_complaint_form].note
 msgid "The night shift reports one boot, nailed down. Turned down by the day shift. Reason given: good nails."
-msgstr ""
+msgstr "El turno de noche denuncia una bota clavada. Rechazado por el de día. Motivo: buenos clavos."
 
 #: data/planets/rime/finds.json:finds[ri_complaint_form].hint
 msgid "Paperwork. Somebody was very upset, and very neat about it."
-msgstr ""
+msgstr "Papeleo. Alguien estaba muy enfadado y lo escribió con muy buena letra."
 
 #: data/planets/rime/finds.json:finds[ri_locked_kettle].name
 msgid "Locked Kettle"
-msgstr ""
+msgstr "Tetera encadenada"
 
 #: data/planets/rime/finds.json:finds[ri_locked_kettle].note
 msgid "The night shift locked up the kettle at six in the morning. The key was in the tea. Nobody could make tea."
-msgstr ""
+msgstr "A las seis de la mañana, el turno de noche encadenó la tetera. La llave estaba en el té. Nadie pudo hacer té."
 
 #: data/planets/rime/finds.json:finds[ri_locked_kettle].hint
 msgid "A kettle, with more chain on it than it needs."
-msgstr ""
+msgstr "Una tetera, con más cadena de la que necesita."
 
 #: data/planets/rime/finds.json:finds[ri_short_chair].name
 msgid "Short Chair"
-msgstr ""
+msgstr "Silla corta"
 
 #: data/planets/rime/finds.json:finds[ri_short_chair].note
 msgid "It wobbled, so every shift sawed a bit off one leg. It used to be a tall chair. It still wobbles."
-msgstr ""
+msgstr "Cojeaba, y cada turno le serraba un poco a una pata. Antes era una silla alta. Aún cojea."
 
 #: data/planets/rime/finds.json:finds[ri_short_chair].hint
 msgid "It's furniture. The crew can't agree on how much of it."
-msgstr ""
+msgstr "Es un mueble. La cuadrilla no se pone de acuerdo en cuánto."
 
 #: data/planets/rime/finds.json:finds[ri_muffled_bell].name
 msgid "Quiet Bell"
-msgstr ""
+msgstr "Campana silenciosa"
 
 #: data/planets/rime/finds.json:finds[ri_muffled_bell].note
 msgid "The wake-up bell, with a sock in it. The day shift slept until noon and called it a very good morning."
-msgstr ""
+msgstr "La campana de despertar, con un calcetín dentro. El turno de día durmió hasta las doce. Una mañana estupenda, dijeron."
 
 #: data/planets/rime/finds.json:finds[ri_muffled_bell].hint
 msgid "The crew rang it. Nothing happened. They're still puzzled."
-msgstr ""
+msgstr "La cuadrilla la tocó. No pasó nada. Aún le dan vueltas."
 
 #: data/planets/rime/finds.json:finds[ri_line_tape].name
 msgid "Roll of Tape"
-msgstr ""
+msgstr "Rollo de cinta"
 
 #: data/planets/rime/finds.json:finds[ri_line_tape].note
 msgid "The day shift taped a line down the middle of the hut. The stove turned out to be on the other side."
-msgstr ""
+msgstr "El turno de día puso una línea de cinta en medio de la cabaña. La estufa quedó al otro lado."
 
 #: data/planets/rime/finds.json:finds[ri_line_tape].hint
 msgid "Something round and stripy. One end of it got away."
-msgstr ""
+msgstr "Algo redondo y a rayas. Un extremo se ha escapado."
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].name
 msgid "Warmest Hands Cup"
-msgstr ""
+msgstr "Copa a las manos más calientes"
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].note
 msgid "Tomas held the thermometer. The night shift won by half a degree and polished the cup for a week."
-msgstr ""
+msgstr "Tomas sostenía el termómetro. El turno de noche ganó por medio grado y pasó una semana puliendo la copa."
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].hint
 msgid "A prize of some kind. The crew is standing up straight beside it."
-msgstr ""
+msgstr "Una especie de premio. La cuadrilla está muy tiesa a su lado."
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].name
 msgid "Soup Tin"
-msgstr ""
+msgstr "Lata de sopa"
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].note
 msgid "The day shift found out how the night shift got such warm hands. They kept the tin. They also kept the cup."
-msgstr ""
+msgstr "El turno de día descubrió por qué el de noche tenía las manos tan calientes. Se quedó la lata. Y también la copa."
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].hint
 msgid "A tin with a tag on it. The crew thinks it's evidence."
-msgstr ""
+msgstr "Una lata con una etiqueta. La cuadrilla cree que es una prueba."
 
 #: data/planets/rime/finds.json:finds[ri_slate_game].name
 msgid "Noughts and Crosses"
-msgstr ""
+msgstr "Tres en raya"
 
 #: data/planets/rime/finds.json:finds[ri_slate_game].note
 msgid "One move a shift, chalked up on the way to bed. This game took five days. Nobody won, so they played again."
-msgstr ""
+msgstr "Una jugada por turno, con tiza, antes de acostarse. Duró cinco días. No ganó nadie y volvieron a jugar."
 
 #: data/planets/rime/finds.json:finds[ri_slate_game].hint
 msgid "A game, left out. It looks like nobody is winning."
-msgstr ""
+msgstr "Un juego a medias. Parece que no gana nadie."
 
 #: data/planets/rime/finds.json:finds[ri_hat_cactus].name
 msgid "Cactus with Hat"
-msgstr ""
+msgstr "Cactus con gorro"
 
 #: data/planets/rime/finds.json:finds[ri_hat_cactus].note
 msgid "Each shift watered it in secret, sure that the other one forgot. The hat was there one cold morning."
-msgstr ""
+msgstr "Cada turno lo regaba en secreto, seguro de que el otro se olvidaba. El gorro apareció una mañana fría."
 
 #: data/planets/rime/finds.json:finds[ri_hat_cactus].hint
 msgid "It's green, and it's dressed for the weather."
-msgstr ""
+msgstr "Es verde y va vestido para el tiempo que hace."
 
 #: data/planets/rime/finds.json:finds[ri_snow_globe].note
 msgid "Both shifts paid half. It came all the way by ship to show them what snow looks like."
-msgstr ""
+msgstr "Cada turno pagó la mitad. Vino en nave desde muy lejos para enseñarles cómo es la nieve."
 
 #: data/planets/rime/finds.json:finds[ri_snow_globe].hint
 msgid "Glass, and not broken. The crew carried it with four hands."
-msgstr ""
+msgstr "Cristal, y sin romper. La cuadrilla lo trajo con cuatro manos."
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].name
 msgid "Mug for Two"
-msgstr ""
+msgstr "Taza para dos"
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].note
 msgid "There was one good mug. The night shift gave it a second handle, so now each shift has its own."
-msgstr ""
+msgstr "Solo había una taza buena. El turno de noche le puso otra asa, y así cada turno tiene la suya."
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].hint
 msgid "A mug. The crew counted the handles twice."
-msgstr ""
+msgstr "Una taza. La cuadrilla contó las asas dos veces."
 
 #: data/planets/rime/finds.json:finds[ri_hot_bottle].name
 msgid "Hot-Water Bottle"
-msgstr ""
+msgstr "Bolsa de agua caliente"
 
 #: data/planets/rime/finds.json:finds[ri_hot_bottle].note
 msgid "At every change of shift it was in the bunk, already warm. Both shifts said they knew nothing about it."
-msgstr ""
+msgstr "En cada cambio de turno estaba ya caliente en la litera. Los dos turnos decían no saber nada."
 
 #: data/planets/rime/finds.json:finds[ri_hot_bottle].hint
 msgid "Something soft in a knitted jacket. They laid it on its pillow."
-msgstr ""
+msgstr "Algo blandito con una funda de punto. Lo han puesto sobre su almohada."
 
 #: data/planets/rime/finds.json:finds[ri_ukulele].name
 msgid "Little Ukulele"
-msgstr ""
+msgstr "Pequeño ukelele"
 
 #: data/planets/rime/finds.json:finds[ri_ukulele].note
 msgid "The day shift wrote the first verse, the night shift the second. Nobody ever heard both in one go."
-msgstr ""
+msgstr "El turno de día escribió la primera estrofa y el de noche la segunda. Nadie oyó nunca las dos seguidas."
 
 #: data/planets/rime/finds.json:finds[ri_ukulele].hint
 msgid "It has three strings and a nice voice. The crew was careful."
-msgstr ""
+msgstr "Tiene tres cuerdas y una voz bonita. La cuadrilla fue con cuidado."
 
 #: data/planets/rime/finds.json:finds[ri_ringed_calendar].name
 msgid "Calendar"
-msgstr ""
+msgstr "Calendario"
 
 #: data/planets/rime/finds.json:finds[ri_ringed_calendar].note
 msgid "The hut turns ten. The day shift put a ring round the date. So did the night shift, a bit bigger."
-msgstr ""
+msgstr "La cabaña cumple diez años. El turno de día rodeó la fecha. El de noche también, un poco más grande."
 
 #: data/planets/rime/finds.json:finds[ri_ringed_calendar].hint
 msgid "A calendar. One day on it mattered to somebody. Maybe to two."
-msgstr ""
+msgstr "Un calendario. Un día le importaba a alguien. Puede que a dos."
 
 #: data/planets/rime/finds.json:finds[ri_party_hats].name
 msgid "Fourteen Hats"
-msgstr ""
+msgstr "Catorce gorros"
 
 #: data/planets/rime/finds.json:finds[ri_party_hats].note
 msgid "Seven for each shift. It was the first time anyone had asked how many of the others there were."
-msgstr ""
+msgstr "Siete para cada turno. Era la primera vez que alguien preguntaba cuántos eran los otros."
 
 #: data/planets/rime/finds.json:finds[ri_party_hats].hint
 msgid "Paper hats, still in their stacks. The crew tried one on."
-msgstr ""
+msgstr "Gorros de papel, aún apilados. La cuadrilla se probó uno."
 
 #: data/planets/rime/finds.json:finds[ri_sawn_cake].name
 msgid "Birthday Cake"
-msgstr ""
+msgstr "Tarta de cumpleaños"
 
 #: data/planets/rime/finds.json:finds[ri_sawn_cake].note
 msgid "Each shift iced its half. At forty below you cut cake with a saw. They used the one from the chair."
-msgstr ""
+msgstr "Cada turno decoró su mitad. A cuarenta bajo cero, la tarta se corta con sierra. Usaron la de la silla."
 
 #: data/planets/rime/finds.json:finds[ri_sawn_cake].hint
 msgid "It's a cake. It's very hard. There's a tool in it."
-msgstr ""
+msgstr "Es una tarta. Está muy dura. Tiene una herramienta dentro."
 
 #: data/planets/rime/finds.json:finds[ri_brass_sun].name
 msgid "Small Brass Sun"
-msgstr ""
+msgstr "Pequeño sol de latón"
 
 #: data/planets/rime/finds.json:finds[ri_brass_sun].note
 msgid "To the night shift, from the day shift. You always miss it, so here is one to keep by the bunk."
-msgstr ""
+msgstr "Para el turno de noche, del turno de día. Siempre os lo perdéis, así que aquí tenéis uno para la litera."
 
 #: data/planets/rime/finds.json:finds[ri_brass_sun].hint
 msgid "It's warm and bright and somebody made it by hand."
-msgstr ""
+msgstr "Es cálido y brillante, y alguien lo hizo a mano."
 
 #: data/planets/rime/finds.json:finds[ri_star_present].name
 msgid "Last Present"
-msgstr ""
+msgstr "Último regalo"
 
 #: data/planets/rime/finds.json:finds[ri_star_present].note
 msgid "To the day shift, from the night shift: a lamp full of tiny holes. Switch it on in the dark and look up."
-msgstr ""
+msgstr "Para el turno de día, del de noche: una lámpara llena de agujeritos. Encendedla a oscuras y mirad arriba."
 
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
-msgstr ""
+msgstr "Un paquete, aún atado. La cuadrilla ni siquiera lo ha agitado."
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
