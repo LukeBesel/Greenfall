@@ -909,7 +909,7 @@ func _update_rain(delta: float) -> void:
 				tw.tween_property(pd, "scale", Vector3(0.01, 1, 0.01), 12.0)
 				tw.tween_callback((pd as Node).queue_free)
 		var got: String = _pay(def("rain_shower").get("reward", {}), world.patch.global_position, "rain_shower")
-		_finish(true, tr("The rain moves on. The ground soaked it up: %s") % got)
+		_finish(true, tr("The rain moves on. It washed up: %s") % got)
 
 
 # --- Robot hiccup ------------------------------------------------------------------------------

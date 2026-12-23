@@ -24,7 +24,7 @@ signal captured(path: String)
 const SHOT_DIR: String = "user://screenshots"
 const FREE_RADIUS: float = 25.0
 const WEATHER: Array[String] = ["Live", "Clear", "Haze", "Mist"]  # l10n
-const RES: Array[String] = ["1x  (window)", "2x  (supersampled)"]  # l10n
+const RES: Array[String] = ["1x  (window)", "2x  (sharper)"]  # l10n
 const CAM_MODES: Array[String] = ["Orbit Lumi", "Free fly"]  # l10n
 
 var world: Node
@@ -117,13 +117,13 @@ func block_reason(from_menu: bool = false) -> String:
 	if world == null or world.get("patch") == null:
 		return "unavailable"
 	if bool(world.get("launching")):
-		return tr("Photo mode isn't available during a rocket flight.")
+		return tr("Photo mode opens again after you land.")
 	var intro: Variant = world.get("intro")
 	if intro is Node and (intro as Node).has_method("busy") and bool((intro as Node).call("busy")):
-		return tr("Photo mode isn't available during a cinematic.")
+		return tr("Photo mode opens again after this scene.")
 	var hud: Variant = world.get("hud")
 	if hud is CanvasLayer and not (hud as CanvasLayer).visible:
-		return tr("Photo mode isn't available during a cinematic.")
+		return tr("Photo mode opens again after this scene.")
 	if not from_menu:
 		if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 			return "modal"
@@ -131,7 +131,7 @@ func block_reason(from_menu: bool = false) -> String:
 			return "modal"  # the map, the radio: one screen at a time
 		var cam: Variant = world.get("cam")
 		if cam is Object and not bool((cam as Object).get("input_enabled")):
-			return tr("Photo mode isn't available during a cinematic.")
+			return tr("Photo mode opens again after this scene.")
 	return ""
 
 
@@ -883,7 +883,7 @@ func capture() -> String:
 		_sv.size = base
 	if img == null or img.is_empty():  # e.g. headless (no renderer)
 		_capturing = false
-		toast(tr("Couldn't capture the photo."))
+		toast(tr("Photo failed. Try again."))
 		print("[photo] capture skipped (no image)")
 		return ""
 	var path: String = next_shot_path()

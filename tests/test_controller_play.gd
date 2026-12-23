@@ -43,7 +43,7 @@ func test_the_dpad_walks_the_locker_builder_footer() -> void:
 	await wait_process_frames(3)
 	var first: Button = null
 	for n: Node in lumi.find_children("*", "Button", true, false):
-		if (n as Button).text.begins_with(tr("Randomize")):
+		if (n as Button).text.begins_with(tr("Randomise")):
 			first = n
 	assert_not_null(first)
 	first.grab_focus()

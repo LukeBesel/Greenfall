@@ -511,7 +511,7 @@ func load_game() -> bool:
 				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path + ext, kept.get_file()])
 	if damaged:
 		damage_notice = tr("A save file was damaged and could not be opened. It is kept, and a new game has started.") if d.is_empty() \
-			else tr("A save file was damaged. The copy saved before it was loaded, and the damaged file is kept.")
+			else tr("A save file was damaged, so the save before it was loaded. The damaged file is kept.")
 		_notice_wait = NOTICE_DELAY
 	if d.is_empty():
 		return false

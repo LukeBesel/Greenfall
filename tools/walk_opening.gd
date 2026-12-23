@@ -540,7 +540,7 @@ static func _power() -> void:
 	await _secs(1.5)
 	_check(_p.compartment.fill >= f0 - 0.01, "power: the bin takes no loose junk after the Baler")
 	var said: String = ", ".join(_floats_since(fl0)) + " | " + ", ".join(_toasts)
-	_check(said.contains(TranslationServer.translate("No loose trash now. Press [%s] for a bale, then put it on the scale.") % Settings.bale_prompt()), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
+	_check(said.contains(TranslationServer.translate("The bin only takes bales now. Press [%s] to make one for the scale.") % Settings.bale_prompt()), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
 	for k: int in 4:
 		if int(GameState.stats.get("cubes_cashed", 0)) >= 3:
 			break

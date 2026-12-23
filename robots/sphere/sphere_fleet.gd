@@ -165,7 +165,7 @@ func start_order(bay: BotBay, rid: String) -> bool:
 	var hub := crew.nearest_hub(crew.grid.centers[crew.grid.cell_at(bay.build_point())])
 	order_paid.emit(hub, crew_of_type(rid))
 	bay.flash_build()
-	EventBus.toast.emit(tr("Building for 1 min. Keep cleaning while you wait."), "reward")
+	EventBus.toast.emit(tr("Ready in 1 min. Keep cleaning while you wait."), "reward")
 	return true
 
 

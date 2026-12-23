@@ -402,7 +402,7 @@ static func rows(fleet: Fleet, build_at: Callable) -> Array:
 		else:
 			var cost: Dictionary = {"cubes": fleet.build_cost(rid).to_float(), "parts": fleet.build_parts(rid).to_float()}
 			var why: String = fleet.build_block_reason(rid)
-			var short: bool = why == _tr("Not enough parts") or why == _tr("Not enough %s") % Currencies.local_unit()
+			var short: bool = why == _tr("Not enough Parts") or why == _tr("Not enough %s") % Currencies.local_unit()
 			if rid == "finder":
 				cap = 1
 				in_crew = n
@@ -667,7 +667,7 @@ static func _shuttle_row(fab: BotFabricator) -> Dictionary:
 	var on := fab.shuttle_on()
 	var seconds := int(BotFabricator.settings(fab.planet_id).get("shuttle_s", 60.0))
 	var action := _tr("Use shuttle")
-	var desc := _tr("Check every %ds for a spare bot to move for free. Paid work finishes first. New orders wait.") % seconds
+	var desc := _tr("Check every %ds for a spare robot to move for free. Paid work ends first. New orders wait.") % seconds
 	if on:
 		action = _tr("Resume hiring")
 		desc = _tr("The Fabricator charges for each new robot as soon as work starts.")

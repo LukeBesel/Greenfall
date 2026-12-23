@@ -449,7 +449,7 @@ func _build_codex() -> Control:
 
 const VISION_COLOR := Color(0.66, 0.84, 0.95)
 # l10n:begin
-const VISION_HINT: String = "Somewhere in the junk, an old TV still flickers."
+const VISION_HINT: String = "Somewhere in the trash, an old TV flickers."
 # l10n:end
 
 
@@ -1093,7 +1093,7 @@ func _build_stats() -> Control:
 		[Color(0.6, 0.86, 1.0), tr("Pure bales"), _int(st.get("pure_cubes", 0))],
 		[UITheme.GOLD, tr("Perfect bales"), _int(st.get("perfect_cubes", 0))],
 		[UITheme.MUTED, tr("Lumpy bales"), _int(st.get("lumpy_cubes", 0))],
-		[UITheme.GOLD, tr("Bales cashed in"), _int(st.get("cubes_cashed", 0))],
+		[UITheme.GOLD, tr("Bales burned"), _int(st.get("cubes_cashed", 0))],
 		# TRANSLATORS: a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
 		[UITheme.GOLD, tr("{money} earned").format({"money": Currencies.local_name()}), Currencies.have_text(BigNum.from_serialized(st.get("cubes_earned_total", [0.0, 0])).to_float())],  # [planets-money]
 	])
@@ -1109,7 +1109,7 @@ func _build_stats() -> Control:
 	])
 	var entries := _entry_counts()
 	_stat_card(grid, tr("Exploring"), "", [
-		[UITheme.CREAM, tr("Distance traveled"), _dist(float(st.get("distance_m", 0.0)))],
+		[UITheme.CREAM, tr("Distance covered"), _dist(float(st.get("distance_m", 0.0)))],
 		[Color(0.5, 0.85, 1.0), tr("Memory shards read"), _int(st.get("shards_found", 0))],
 		[Color(0.83, 0.61, 1.0), tr("Codex entries"), "%d / %d" % [entries.x, entries.y]],
 		[UITheme.MUTED, tr("Time played"), _time(float(st.get("time_played", 0.0)))],

@@ -25,6 +25,8 @@ import re
 import sys
 from collections import OrderedDict
 
+import polish_words
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCALE_DIR = os.path.join(ROOT, "locale")
 POT_PATH = os.path.join(LOCALE_DIR, "greenfall.pot")
@@ -574,6 +576,7 @@ def main() -> int:
         for k in cat.entries:
             if not tr.get(k) and not k[0] and lang in ready.get(k[1], {}):
                 tr[k] = ready[k[1]][lang]
+        polish_words.apply_translations(lang, tr)  # tools/words/polish/: edits win over the text they name
         obsolete = {k: v for k, v in tr.items() if k not in cat.entries}
         pre = []
         with open(p, encoding="utf-8") as fh:

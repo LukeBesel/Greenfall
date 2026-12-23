@@ -57,7 +57,7 @@
        "desc": "A shipyard with a crane and a stock of hull plates.",
        "piece": {"id": "plates", "name": "Reinforced Frame", "fit": ["plates"], "line": "Frame repaired. Find the Bot Fabricator at the workbench under Base."},
        "gift": {"parts": 150},
-       "hint": "The shipyard. The Gantry Crane still stands.",
+       "hint": "The shipyard. Look for the Gantry Crane.",
        "chain": [{"do": "clean", "hexes": 4}, {"do": "build", "id": "bench"}, {"do": "build", "id": "bot_bay"}, {"do": "robot", "count": 1}, {"do": "outposts", "count": 1}, {"do": "wake"}]},
       {"site": 8, "order": 4, "id": "signal_heights", "name": "Signal Heights", "town": "downtown",
        "landmark": {"kind": "radio_mast", "name": "Signal Mast"},

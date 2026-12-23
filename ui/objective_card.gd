@@ -270,7 +270,7 @@ func _ready() -> void:
 func show_scale_hint(eligible: bool) -> void:
 	scale_hint.visible = eligible and not _busy and substep.is_empty()
 	if scale_hint.visible:
-		scale_hint.text = tr("Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count.")
+		scale_hint.text = tr("Optional 9/10 · Carry one bale to the scale. Haul Bugs don’t count.")
 
 
 func bind(o: Objectives) -> void:
@@ -443,7 +443,7 @@ func _yard_sale_hint() -> String:
 	if not is_instance_valid(scale) or not scale.is_visible_in_tree() or not scale.is_physics_processing():
 		return ""
 	if Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0 and HexSalvage.per_hex() > 0.0:
-		return tr("Clean new hexes for Parts. Sell bales for cubes.") if Currencies.local_is_cubes() \
+		return tr("Clean new hexes for Parts. Burn bales for cubes.") if Currencies.local_is_cubes() \
 			else tr("Clean new hexes for Parts.") + " " + Objectives.sell_tip()
 	return Objectives.sell_tip()
 
@@ -462,7 +462,7 @@ func _bridge_preview() -> String:
 	var crossing := town.crossing_task()
 	match crossing.get("id"):
 		"wend_approach":
-			return tr("Next · Wend Bridge (%d / %d west bank blocks)") % [crossing.have, crossing.need]
+			return tr("Next · Wend Bridge (%d / %d west bank hexes)") % [crossing.have, crossing.need]
 		"wend_repair":
 			return tr("Next · Wend Bridge repair (%s)") % Outposts.cost_text(town.cost())
 	return ""
@@ -542,7 +542,7 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		elif Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0:
 			t[1] = tr("Scoop electronics and metal to find Parts.")
 		else:
-			t[1] = tr("Sell bales at the scale for cubes.")
+			t[1] = tr("Carry bales to the scale by the bin for cubes.")
 	elif def.get("id") in ["base2", "wend_repair"] and not pr.is_empty() and _price.is_empty():
 		# Both are one payment. Retain the actual cost when the last
 		# sale arrives, even on a long walk to the breaker. Let the

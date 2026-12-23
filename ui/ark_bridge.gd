@@ -104,7 +104,7 @@ func _rebuild(gain: int = 0) -> void:
 	head.add_child(tb)
 	tb.add_child(UITheme.label(tr("THE CRADLE  ·  SEED VAULT DECK"), 11, UITheme.MUTED))
 	tb.add_child(UITheme.label(tr("ARK BRIDGE"), 30, Color.WHITE))
-	var intro := UITheme.label(tr("The vault holds seeds for every world in the system. Take what Lumi learned somewhere new; nothing here is ever undone."), 13, UITheme.MUTED)
+	var intro := UITheme.label(tr("Pick heirlooms that help Lumi on every world. The worlds you have cleaned stay clean."), 13, UITheme.MUTED)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tb.add_child(intro)
 	var seeds := VBoxContainer.new()

@@ -373,7 +373,7 @@ func landmark_prompt() -> String:
 
 ## Why one more base can't be restored yet (the rocket's tier).
 func limit_text() -> String:
-	return tr("The rocket can carry supplies to %d bases. Upgrade it at the workbench.") % HubPlan.rocket_limit()
+	return tr("The rocket can supply only %d bases. Upgrade it at the workbench.") % HubPlan.rocket_limit()
 
 
 func use_landmark() -> void:
@@ -713,7 +713,7 @@ func _refresh() -> void:
 				if Homeward.drive() < 5 and Homeward.current_planet() == 0 and not Homeward.ends_here():
 					body = Homeward.departure_blocker(0)
 					if body == "":
-						body = tr("All %d bases stand. Build the drive at the rocket.") % HubPlan.main_total(planet)
+						body = tr("All %d bases are awake. Build the drive at the rocket.") % HubPlan.main_total(planet)
 				else:
 					body = status_text(site)
 	card_text = (title + ": " + body) if body != "" else ""

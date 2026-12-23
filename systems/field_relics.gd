@@ -26,7 +26,7 @@ static func catalog() -> Array[Dictionary]:
 		"hint": TranslationServer.translate("Look for mint lights about 110 m from Landing Yard on the Garden Row road."),
 		"desc": TranslationServer.translate("The pilot watched for falling stars between sailings. Juno fitted the lenses and gained 40 m of signal. Follow the road to the 285 m mark for the pilot’s fare box.")},
 		{"id": "fare", "name": TranslationServer.translate("Last fare box"),
-		"hint": TranslationServer.translate("About 285 m from Landing Yard, on the other side of the Garden Row road."),
+		"hint": TranslationServer.translate("Look for a fare box across the Garden Row road, 285 m out."),
 		"desc": TranslationServer.translate("The last passenger paid with 30 spare Parts. They’re yours now. The pilot left a radio 475 m from Landing Yard, back on the binoculars’ side.")},
 		{"id": "echo", "name": TranslationServer.translate("Fog radio"),
 		"hint": TranslationServer.translate("Look beside the Garden Row road about 475 m from Landing Yard."),
@@ -90,7 +90,7 @@ func _place(e: Dictionary) -> void:
 	add_child(node)
 	node.global_transform = Transform3D(SphereGrid.frame(pos), pos)
 	e.node = node
-	var prompt := tr("E   Recover %s") % str(e.info.name)
+	var prompt := tr("E   pick up %s") % str(e.info.name)
 	registry.register(node, 3.0, prompt, _recover.bind(e), func() -> bool: return node.visible)
 
 
@@ -128,7 +128,7 @@ func recovery_line(i: int) -> String:
 	var lines := [
 		tr("Juno fitted the lenses! +40 m of signal. Find the fare box 285 m from home."),
 		tr("+30 Parts! Look for the fog radio 475 m from home on the Garden Row road."),
-		tr("Echo coil fitted! Scoop electronics and metal for a 20% better chance of finding Parts."),
+		tr("Echo coil fitted! Electronics and metal are 20% more likely to hold Parts."),
 		tr("Ferry blue paint found! Try it on Lumi at the Locker.")]
 	if i >= 2 or not Codex.is_unlocked("relics:" + str(catalog()[i + 1].id)):
 		return lines[i]

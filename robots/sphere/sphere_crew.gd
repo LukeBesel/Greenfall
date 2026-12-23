@@ -2519,7 +2519,7 @@ func _check_rescue() -> void:
 		_rescue_until = _t + 240.0
 		_drop_job(u)
 		_assign_dirty = true
-		var message := tr("%s is stuck in sand! Open Juno’s map and walk to Help.") if ground == "sand" else tr("%s is stuck in mud! Open Juno’s map and walk to Help.")
+		var message := tr("%s is stuck in sand! Follow Help on Juno’s map.") if ground == "sand" else tr("%s is stuck in mud! Follow Help on Juno’s map.")
 		EventBus.toast.emit(message % u.name, "info")
 		return
 
@@ -4334,7 +4334,7 @@ func depot_of(hub: int) -> int:
 	return hub
 
 
-## [O061] The card asks Lumi to sell bales (Tidewell "Sell three bales for Salt", which lands with
+## [O061] The card asks Lumi to sell bales (Tidewell "Burn three bales for Salt", which lands with
 ## two Haul Bugs that adopt his bales after 3 s): his own bales a Haul Bug weighs for him count
 ## for it. Any other time an automatic sale stays out of the manual count (stats.cubes_cashed).
 func _card_sells_bales() -> bool:

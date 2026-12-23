@@ -536,7 +536,7 @@ class GlimLooksEditor extends HBoxContainer:
 			b.add_theme_color_override("font_pressed_color", UITheme.GOLD)
 			_direction_row.add_child(b)
 			_direction_buttons.append(b)
-		_hint = UITheme.label(tr("Find hats in the rubble."), 14, UITheme.MUTED)
+		_hint = UITheme.label(tr("Find hats in the trash."), 14, UITheme.MUTED)
 		right.add_child(_hint)
 		right.add_child(HSeparator.new())
 

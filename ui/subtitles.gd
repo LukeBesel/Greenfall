@@ -75,11 +75,11 @@ const TOAST_KINDS: Dictionary = {
 ## (_still_true). They arrive as info, hint or story like any other line, and used to wait behind the
 ## rest of a burst until they were dropped. A sender may also use the kind "warn" itself.
 const WARNINGS: Dictionary = {
-	"%s is stuck in sand! Open Juno’s map and walk to Help.": "stuck",
-	"%s is stuck in mud! Open Juno’s map and walk to Help.": "stuck",
+	"%s is stuck in sand! Follow Help on Juno’s map.": "stuck",
+	"%s is stuck in mud! Follow Help on Juno’s map.": "stuck",
 	"%s has the hiccups. Walk over and press {interact}.": "hiccup",
-	"Hot casing. Ease off boost or cross clean ground. Fit an Air Conditioner at the workbench.": "climate",
-	"Frost building. Boost to warm up or cross clean ground. Fit a Heater at the workbench.": "climate",
+	"Too hot. Ease off boost or cross clean ground. Fit an Air Conditioner at the workbench.": "climate",
+	"Too cold. Boost to warm up or cross clean ground. Fit a Heater at the workbench.": "climate",
 }
 ## A warning without a check of its own is dropped after this long.
 const WARN_STALE_S: float = 45.0

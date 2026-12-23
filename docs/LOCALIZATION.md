@@ -191,12 +191,12 @@ lines, instead of joining English words in code.
 The owner's direction: a professional sci-fi game that does not sound generated; few messages;
 plain words a child can read. Rules for every string, in English and in every translation:
 
-- Short and concrete. Say the one fact. No filler, no jokes, no exclamation mark unless something
-  really happened. Never say what the screen already shows, and never say a thing twice (a WREN
+- Short and concrete. Say the one fact. No filler, no exclamation mark unless something
+  really happened. Dry humour belongs in finds, letters, signs and small talk, never in instructions. Never say what the screen already shows, and never say a thing twice (a WREN
   line must not repeat its card).
 - **WREN** is the ark's mind: three hundred years awake, tired, kind. Short whole sentences to
-  Lumi (informal address). She says what she sees from up there and what it means to her. She is
-  not a mascot: no jokes about herself, no stammering dots (the subtitle's glitch shows the weak
+  Lumi (informal address). He says what he sees from up there and what it means to him. He is
+  not a mascot: no jokes about himself, no stammering dots (the subtitle's glitch shows the weak
   signal).
 - **One name per thing**, and one word for it in each language:
 
@@ -209,18 +209,23 @@ plain words a child can read. Rules for every string, in English and in every tr
 | workbench | bench | Werkbank | établi | (as the .po has it) | 工作台 | 作業台 |
 | robot, crew | bot, helper, fleet | Roboter | robot | robot / robô | 机器人 | ロボット |
 | map | globe, survey | Karte | carte | mapa | 地图 | マップ |
-| chest (Lumi's) | compartment, hopper | Brustfach | coffre | (as the .po has it) | 胸舱 | 胸 |
+| chest (Lumi's) | compartment, hopper | Brustfach | coffre | (as the .po has it) | 胸舱 | 収納 |
 | bale | cube (old mechanic) | Ballen | balle | (as the .po has it) | 捆包 | ベール |
 | hex | tile, field | Hexfeld | hexagone | (as the .po has it) | 六角格 | ヘックス |
 | pick up (verb) | scoop, grab, salvage | | | | | |
 
   The drafts still hold the second word in older strings (de Schrott, Hex/Feld, Signalturm; fr
-  ferraille, ballot, tour de signal; zh 六边形, 储物舱, 磅秤; ja ガラクタ, マス): bring a string over
+  ferraille, ballot, tour de signal; zh 六边形, 储物舱; ja ガラクタ, マス): bring a string over
   when it is touched.
-- **Japanese address.** WREN calls Lumi きみ in the lines rewritten since 8 Dec; older lines and the
-  ending film's use あなた (about half of each in ja.po). A reviewer should settle one.
+- **Japanese address.** WREN calls Lumi きみ and himself わたし; Juno says ぼく.
+- **Burned, not sold.** The bin and the scale burn trash and bales for money. No text says that a
+  bale is sold.
 - **Merging two branches' translations.** On a `locale/*.po` conflict run `python3 tools/l10n_union.py`
   (our side, plus every translation only their side has), then the extractor.
+- **Polishing words.** `tools/words/polish/*.json` holds edits of English sentences and of
+  translations, each with the old and the new text; `python3 tools/polish_words.py` applies them.
+  An edit is made only where the old text still stands, so it is safe to run again after a merge.
+  `tools/extract_strings.py` also puts the translations from that folder in by itself.
 - **Rewording English.** Put `old ==> new` lines in a table and run `python3 tools/reword.py TABLE`
   (whole string literals only, in *.gd, *.tscn and data/*.json), then `tools/extract_strings.py`
   and fill the six languages as in "Filling a content drop". The old translations stay at the end

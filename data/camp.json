@@ -39,7 +39,7 @@
       "requires_flag": "first_sprout"
     },
     "radio": {
-      "name": "CD Player",
+      "name": "CD player",
       "desc": "An old CD player on a crate by the fence. It plays the discs you find.",
       "cost": {
         "cubes": 1200
@@ -52,7 +52,7 @@
     },
     "locker": {
       "name": "Locker",
-      "desc": "A tall steel locker by the workbench. Open it to change Lumi's look, Juno's and your robots'.",
+      "desc": "A tall steel locker by the workbench. Open it to change how Lumi, Juno and your robots look.",
       "cost": {"cubes": 600, "parts": 120},
       "pos": [-6.4, 4.6],
       "yaw_deg": 90.0

@@ -231,7 +231,7 @@ static func companion_text(id: int) -> String:
 static func crew_text() -> String:
 	if looks_only():
 		return TranslationServer.translate("Looks only")
-	return TranslationServer.translate("+2% speed stat")
+	return TranslationServer.translate("+2% speed")
 
 static func companion_mult(stat_id: String) -> float:
 	if looks_only():
