@@ -4,6 +4,7 @@ extends Node
 ## their state into GameState.world.
 
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
+const SaveNumbers := preload("res://core/save_numbers.gd")
 const SAVE_DIR: String = "user://saves"
 const AUTOSAVE_INTERVAL: float = 60.0
 
@@ -631,6 +632,7 @@ static func write_dict(path: String, d: Dictionary) -> bool:
 	if GardenSaveJob.holds_shell(d):  # [x004] a garden left unbuilt: never write that file
 		push_error("Save still holds a garden placeholder, the last save is kept: %s" % path)
 		return false
+	SaveNumbers.clean(d)
 	var bytes: PackedByteArray = json_bytes(d)
 	var f := FileAccess.open_compressed(tmp, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
 	if f == null:
