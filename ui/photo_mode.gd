@@ -24,7 +24,7 @@ signal captured(path: String)
 const SHOT_DIR: String = "user://screenshots"
 const FREE_RADIUS: float = 25.0
 const WEATHER: Array[String] = ["Live", "Clear", "Haze", "Mist"]  # l10n
-const RES: Array[String] = ["1x  (window)", "2x  (supersampled)"]  # l10n
+const RES: Array[String] = ["Normal", "Double"]  # l10n
 const CAM_MODES: Array[String] = ["Orbit Lumi", "Free fly"]  # l10n
 
 var world: Node
@@ -367,18 +367,23 @@ func _build_ui() -> void:
 	_panel.slider(s, tr("Distance"), "distance", 1.0, 12.0, 0.1, func(v: float) -> String: return "%.1f m" % v)
 	_panel.slider(s, tr("Height"), "height", -0.3, 2.5, 0.05, func(v: float) -> String: return "%.2f m" % v)
 	_panel.action(s, tr("Reset camera"), reset_camera)
-	s = _panel.section(tr("Lens"))
-	_panel.toggle(s, tr("Auto-focus Lumi"), "autofocus")
-	_panel.slider(s, tr("Focus distance"), "focus", 0.5, 30.0, 0.1, func(v: float) -> String: return "%.1f m" % v)
-	_panel.slider(s, tr("Blur"), "blur", 0.0, 1.0, 0.01, func(v: float) -> String: return tr("Off") if v < 0.01 else "%d%%" % int(v * 100.0))
-	_panel.slider(s, tr("Exposure"), "exposure", 0.4, 2.2, 0.01, func(v: float) -> String: return tr("%+.1f EV") % (log(v) / log(2.0)))
-	s = _panel.section(tr("Look"))
+	s = _panel.section(tr("Lumi"))
+	_panel.cycler(s, tr("Pose"), "pose", PhotoPoser.pose_names())
+	_panel.cycler(s, tr("Eyes"), "eyes", PhotoPoser.eye_names())
+	_panel.slider(s, tr("Turn"), "turn", -180.0, 180.0, 1.0, func(v: float) -> String: return "%d°" % int(v))
+	_panel.toggle(s, tr("Show robots"), "robots")
+	s = _panel.section(tr("Look"), false)
 	_panel.cycler(s, tr("Filter"), "filter", PhotoFilters.names())
 	_panel.slider(s, tr("Contrast"), "contrast", 0.6, 1.5, 0.01, func(v: float) -> String: return "%d" % int(round((v - 1.0) * 100.0)))
 	_panel.slider(s, tr("Saturation"), "saturation", 0.0, 1.6, 0.01, func(v: float) -> String: return "%d" % int(round((v - 1.0) * 100.0)))
 	_panel.slider(s, tr("Warmth"), "warmth", -1.0, 1.0, 0.01, func(v: float) -> String: return "%d" % int(round(v * 100.0)))
 	_panel.slider(s, tr("Vignette"), "vignette", 0.0, 1.0, 0.01, func(v: float) -> String: return "%d%%" % int(v * 100.0))
 	_panel.slider(s, tr("Grain"), "grain", 0.0, 1.0, 0.01, func(v: float) -> String: return "%d%%" % int(v * 100.0))
+	s = _panel.section(tr("Lens"), false)
+	_panel.toggle(s, tr("Auto-focus Lumi"), "autofocus")
+	_panel.slider(s, tr("Focus distance"), "focus", 0.5, 30.0, 0.1, func(v: float) -> String: return "%.1f m" % v)
+	_panel.slider(s, tr("Blur"), "blur", 0.0, 1.0, 0.01, func(v: float) -> String: return tr("Off") if v < 0.01 else "%d%%" % int(v * 100.0))
+	_panel.slider(s, tr("Exposure"), "exposure", 0.4, 2.2, 0.01, func(v: float) -> String: return tr("%+.1f EV") % (log(v) / log(2.0)))
 	s = _panel.section(tr("World"), false)
 	_panel.toggle(s, tr("Set time of day"), "time_override")
 	_panel.slider(s, tr("Time", "time of day"), "time", 0.0, 1.0, 0.005, func(v: float) -> String:
@@ -386,11 +391,6 @@ func _build_ui() -> void:
 		@warning_ignore("integer_division")
 		return "%02d:%02d" % [mins / 60, mins % 60])
 	_panel.cycler(s, tr("Weather"), "weather", WEATHER)
-	s = _panel.section(tr("Lumi"))
-	_panel.cycler(s, tr("Pose"), "pose", PhotoPoser.pose_names())
-	_panel.cycler(s, tr("Eyes"), "eyes", PhotoPoser.eye_names())
-	_panel.slider(s, tr("Turn"), "turn", -180.0, 180.0, 1.0, func(v: float) -> String: return "%d°" % int(v))
-	_panel.toggle(s, tr("Show robots"), "robots")
 	s = _panel.section(tr("Frame"), false)
 	_panel.toggle(s, tr("Hide HUD"), "hide_hud")
 	_panel.toggle(s, tr("Rule of thirds"), "thirds")
@@ -401,13 +401,13 @@ func _build_ui() -> void:
 	_toast.add_theme_stylebox_override("panel", Inst.panel(10))
 	_toast.anchor_top = 1.0
 	_toast.anchor_bottom = 1.0
-	_toast.offset_left = 20.0
-	_toast.offset_top = -64.0
-	_toast.offset_bottom = -20.0
+	_toast.offset_left = 24.0
+	_toast.offset_top = -68.0
+	_toast.offset_bottom = -24.0
 	_toast.modulate.a = 0.0
 	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(_toast)
-	_toast_label = UITheme.label("", 14, UITheme.CREAM)
+	_toast_label = UITheme.label("", 15, UITheme.CREAM)
 	_toast.add_child(_toast_label)
 	_panel._update_hints()
 	var dev_open: String = DevHooks.get_s("photo-open", "")
@@ -483,6 +483,8 @@ func _on_value(key: String) -> void:
 				_c_pitch = _t_pitch
 			elif _cam:
 				reset_camera(false)
+			if _panel:
+				_panel._update_hints()
 
 
 func _apply_grade() -> void:
@@ -901,7 +903,7 @@ func capture() -> String:
 	print("[photo] saved %s (%dx%d)" % [abs_path, img.get_width(), img.get_height()])
 	Audio.play("click", 0.55, -4.0)
 	if _flash:
-		_flash.color.a = 0.35
+		_flash.color.a = 0.18
 		create_tween().tween_property(_flash, "color:a", 0.0, 0.35)
 	if _panel:
 		_panel.flash_capture()

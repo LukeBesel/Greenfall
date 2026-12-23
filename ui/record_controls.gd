@@ -3,15 +3,14 @@ extends Control
 ## build a second shuffle list, and never seek or restart a one-use CD.
 
 signal activated(step: int)
-const ICE := Color("58f3ff")
-const HONEY := Color("ffc06a")
+const ICE := UITheme.ICE
+const HONEY := UITheme.GOLD
 const WIDTH := 132.0
 const HEIGHT := 48.0
 
 var latched := false
 var scratched := false
 var buttons: Array[Button] = []
-var keys := ["[", "\\", "]"]
 
 
 func _ready() -> void:
@@ -41,7 +40,7 @@ func sync(deck: Node, interactive: bool) -> void:
 		b.disabled = i != 1 and not can_step
 		b.focus_mode = FOCUS_ALL if interactive else FOCUS_NONE
 		b.accessibility_name = labels[i]
-		b.tooltip_text = labels[i] + "  " + keys[i]
+		b.tooltip_text = labels[i]
 		b.queue_redraw()
 
 

@@ -557,7 +557,7 @@ func _extra_screens() -> Array[Dictionary]:
 			"other": func() -> Array: return _buttons_named(cx, "Tab")})
 	var jh := JunoHub.of(w)  # Juno's pages with his bar of tabs over them
 	if jh:
-		out.append({"name": "juno", "root": func() -> Node: return w,
+		out.append({"name": "juno", "root": func() -> Node: return {"music": w.get_node_or_null("TunesPicker"), "upgrades": w.get_node_or_null("GlimPanel")}.get(jh.page, w),
 			"open": func() -> void: jh.open("robots"), "close": func() -> void: jh.close(), "is_open": func() -> bool: return jh.is_open,
 			"tabs": func() -> Array: return ["robots", "goals", "music", "codex", "upgrades", "map"],
 			"set_tab": func(t: Variant) -> void: jh.go(str(t)),
@@ -663,6 +663,32 @@ func _extra_screens() -> Array[Dictionary]:
 	if gpl and Decor.unlocked():  # needs base level 5, the Cradle, or --garden
 		out.append({"name": "garden", "root": func() -> Node: return gpl,
 			"open": func() -> void: gpl.open(), "close": func() -> void: gpl.close(), "is_open": func() -> bool: return gpl.is_open})
+	var hud: HUD = w.get("hud") as HUD
+	if hud:  # the small music player on the HUD
+		out.append({"name": "playing", "root": func() -> Node: return hud,
+			"open": func() -> void:
+				# By hand: without a sound device nothing is on the air.
+				var row: Control = hud.now_playing
+				row.set_process(false)
+				row.song = "sunbaked"
+				row._cover.texture = preload("res://ui/album_art.gd").sleeve(row.song)
+				row._name.text = tr(Tunes.title(row.song))
+				row._fraction = 0.4
+				for b: Button in row.remote.buttons:  # as remote.sync() has them on the HUD
+					b.focus_mode = Control.FOCUS_NONE
+				var refit := func() -> void: row._fit((row.get_parent() as Control).size)
+				refit.call()
+				(row.get_parent() as Control).resized.connect(refit)
+				row.show(),
+			"close": func() -> void: hud.now_playing.set_process(true), "is_open": func() -> bool: return hud.now_playing.visible})
+	var lens: Array[Node] = w.find_children("*", "LensOverlay", true, false)
+	if not lens.is_empty():
+		out.append({"name": "lens", "root": func() -> Node: return lens[0],
+			"open": func() -> void: so.cam.lens_view = true, "close": func() -> void: so.cam.lens_view = false, "is_open": func() -> bool: return so.cam.lens_view})
+	var cd := w.get_node_or_null("ScratchedCdUI") as ScratchedCdUI  # a scratched CD found: play it now or keep it
+	if cd:
+		out.append({"name": "cdask", "root": func() -> Node: return cd,
+			"open": func() -> void: cd.ask("dune_caravan"), "close": func() -> void: cd.call("_answer", "keep"), "is_open": func() -> bool: return cd._ask.visible})
 	var hd: HomewardDirector = HomewardDirector.of(w)  # [v7play] the "to be continued" card
 	if hd and hd.tbc:
 		var tc: ToBeContinued = hd.tbc

@@ -650,9 +650,16 @@ func _live_radio() -> bool:
 	return picker != null and picker.is_open
 
 
+## The Codex hides the layers under it itself, but not one that a page before it (Juno's music) had
+## hidden already: that one came back over the open page.
+func _codex_up() -> bool:
+	var book := world.get("codex") as CodexScreen if world else null
+	return book != null and book.is_open
+
+
 func _check_under_screen(open: bool) -> void:
 	var was: bool = _under_screen
-	_under_screen = is_inside_tree() and ((open and get_tree().paused) or _live_radio())
+	_under_screen = is_inside_tree() and ((open and get_tree().paused) or _live_radio() or _codex_up())
 	if _under_screen:
 		visible = false
 	elif was:
