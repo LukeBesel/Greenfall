@@ -1714,27 +1714,27 @@ msgstr "船をゆっくり横につけて、網を切ろう。"
 
 #: planet/planets/tidewell/song_run.gd:636
 msgid "It lies there all alone. Go back to it."
-msgstr ""
+msgstr "クジラがひとりぼっちで待っている。戻ってあげよう。"
 
 #: planet/planets/tidewell/song_run.gd:638
 msgid "It breathes. Stay close."
-msgstr ""
+msgstr "息をしている。そばにいよう。"
 
 #: planet/planets/tidewell/song_run.gd:639
 msgid "Trash is drifting toward the whale. Catch it with the bow."
-msgstr ""
+msgstr "ゴミがクジラのほうへ流れてくる。船首で受け止めよう。"
 
 #: planet/planets/tidewell/song_run.gd:642
 msgid "Look at the water."
-msgstr ""
+msgstr "海を見て。"
 
 #: planet/planets/tidewell/song_run.gd:644
 msgid "Fish! Sail to the shoal and go round it."
-msgstr ""
+msgstr "魚だ！群れまで行って、まわりを回ろう。"
 
 #: planet/planets/tidewell/song_run.gd:645
 msgid "Sail round and round the fish, so that they bunch up."
-msgstr ""
+msgstr "魚のまわりをぐるぐる回って、ひとかたまりにしよう。"
 
 #: planet/planets/tidewell/song_run.gd:648
 msgid "It can't hear where you are. Go back to it."
@@ -1754,15 +1754,15 @@ msgstr "耳をすまそう。"
 
 #: planet/planets/tidewell/song_run.gd:657
 msgid "That is where it calls from. Sound the horn."
-msgstr ""
+msgstr "呼び声はそこから聞こえる。汽笛を鳴らそう。"
 
 #: planet/planets/tidewell/song_run.gd:658
 msgid "It has to be over there. Point the bow at the marker."
-msgstr ""
+msgstr "きっとあっちだ。船首を目印に向けよう。"
 
 #: planet/planets/tidewell/song_run.gd:658
 msgid "Something calls back. Turn the bow until the dial is full."
-msgstr ""
+msgstr "何かが呼び返している。目盛りがいっぱいになるまで船首を回そう。"
 
 #: planet/planets/tidewell/song_run.gd:660
 msgid "The bell frightens it. Tie the clapper."
@@ -1802,59 +1802,59 @@ msgstr "最後の鐘が静かになった。ほら、こんなにしんとして
 
 #: planet/planets/tidewell/song_run.gd:941
 msgid "It ducks away from the trash. Catch the next one before it gets there."
-msgstr ""
+msgstr "クジラがゴミをよけてもぐってしまった。次は届く前に受け止めよう。"
 
 #: planet/planets/tidewell/song_run.gd:960
 msgid "Its breath gets slower. More trash comes in with the current."
-msgstr ""
+msgstr "息がゆっくりになってきた。潮がまたゴミを運んでくる。"
 
 #: planet/planets/tidewell/song_run.gd:960
 msgid "Nearly there. It has opened its eye and looks at the boat."
-msgstr ""
+msgstr "もう少し。クジラが目を開けて、ボートを見ている。"
 
 #: planet/planets/tidewell/song_run.gd:987
 msgid "It takes one long breath and lifts its head. It is ready to go."
-msgstr ""
+msgstr "大きく息を吸って、頭を上げた。もう出発できる。"
 
 #: planet/planets/tidewell/song_run.gd:1025
 msgid "Not through them. Go round them, a little further out."
-msgstr ""
+msgstr "突っ切らないで。もう少し外側を回ろう。"
 
 #: planet/planets/tidewell/song_run.gd:1066
 msgid "A whole mouthful. There is another shoal further on."
-msgstr ""
+msgstr "口いっぱいに食べた。この先にもう一つ群れがいる。"
 
 #: planet/planets/tidewell/song_run.gd:1066
 msgid "That was good. It swims like a different whale now."
-msgstr ""
+msgstr "おいしかったみたい。まるで別のクジラのように泳いでいる。"
 
 #: planet/planets/tidewell/song_run.gd:1105
 msgid "%s   sound the horn"
-msgstr ""
+msgstr "%s   汽笛を鳴らす"
 
 #: planet/planets/tidewell/song_run.gd:1105
 msgid "Turn the bow to the song."
-msgstr ""
+msgstr "船首を歌のほうへ向けよう。"
 
 #: planet/planets/tidewell/song_run.gd:1155
 msgid "It heard you. It is still far away."
-msgstr ""
+msgstr "聞こえたみたい。まだ遠くにいる。"
 
 #: planet/planets/tidewell/song_run.gd:1155
 msgid "It has moved. It is much nearer now."
-msgstr ""
+msgstr "動いたみたい。ずっと近くなった。"
 
 #: planet/planets/tidewell/song_run.gd:1155
 msgid "It is coming. Our whale can hardly wait."
-msgstr ""
+msgstr "こっちへ来る。わたしたちのクジラも待ちきれないみたい。"
 
 #: planet/planets/tidewell/song_run.gd:1315
 msgid "The small one turns round. The others are calling it."
-msgstr ""
+msgstr "小さいのが向きを変えた。ほかのクジラが呼んでいる。"
 
 #: planet/planets/tidewell/song_run.gd:1393
 msgid "There they are. They know the boat now."
-msgstr ""
+msgstr "いたいた。もうボートを覚えてくれている。"
 
 #: planet/planets/tidewell/song_words.gd:11
 msgid "Whale log of class two"
@@ -1932,6 +1932,15 @@ msgid ""
 "\n"
 "Under it, in fresh ink: three. One of them is small."
 msgstr ""
+"学校、最後の日。\n"
+"\n"
+"あした、みんなでフェリーに乗ります。ブイはここに残って、耳をすまし続けます。だれかがやらなくちゃ。\n"
+"\n"
+"このページには、あと一行だけ残っています。わたしたちのクジラを見かけたら、書いてください。\n"
+"\n"
+"見たクジラ：                    \n"
+"\n"
+"その下に、新しいインクで：三頭。一頭は小さい。"
 
 #: planet/planets/tidewell/valve_play.gd:65
 msgid "read the foreman's board"
@@ -26319,7 +26328,7 @@ msgstr "無線を聞いて、Lumi。何かが歌ってる。わたしたちじ�
 
 #: data/planets/tidewell/chapters.json:chapters[tw_song].done
 msgid "Three whales are out in deep water, and they are not quiet about it."
-msgstr ""
+msgstr "深い海に三頭のクジラがいる。それも、とてもにぎやかに。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].title
 msgid "The walking forest"
@@ -26919,35 +26928,35 @@ msgstr "あれはCorranの網だ。ここにつるして、そのまま帰った
 
 #: data/planets/tidewell/route.json:objectives[tw_song_breath].text
 msgid "Keep the water clear while the whale breathes"
-msgstr ""
+msgstr "クジラが息をするあいだ、海をきれいに保とう"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_breath].short
 msgid "Let it breathe"
-msgstr ""
+msgstr "息をさせてあげよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_breath].desc
 msgid "Push the drifting trash away from the whale with the bow."
-msgstr ""
+msgstr "流れてくるゴミを船首で押して、クジラから遠ざけよう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_breath].lines
 msgid "It's worn out, Lumi. It has to lie still at the top and just breathe for a while. And look what the current is bringing, right at it. Can you keep the water clear?"
-msgstr ""
+msgstr "Lumi、クジラはもうくたくただよ。しばらく水面でじっとして、息をするだけにしないと。なのに見て、潮が何か運んでくる。まっすぐクジラのほうへ。海をきれいにしておいてくれる？"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_feed].text
 msgid "Herd the fish together for the whale"
-msgstr ""
+msgstr "クジラのために魚を集めよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_feed].short
 msgid "A meal"
-msgstr ""
+msgstr "ごはん"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_feed].desc
 msgid "Sail round and round the shoal, so that the fish bunch up."
-msgstr ""
+msgstr "群れのまわりをぐるぐる回って、魚をひとかたまりにしよう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_feed].lines
 msgid "Fish, Lumi. A whole shoal! I bet it hasn't had a proper meal since the nets. It's too tired to chase them. But if you sail round them in circles, they'll bunch up."
-msgstr ""
+msgstr "魚だよ、Lumi。群れがまるごと！ 網にかかってから、ちゃんと食べてないんじゃないかな。疲れていて追いかけられないんだ。でも、まわりをぐるぐる回れば、魚はひとかたまりになるよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_bells].text
 msgid "Lead the whale past the old bells"
@@ -26963,19 +26972,19 @@ msgstr "クジラは音で道を探すのに、聞こえるのはガラクタの
 
 #: data/planets/tidewell/route.json:objectives[tw_song_horn].text
 msgid "Answer the song with the boat's horn"
-msgstr ""
+msgstr "ボートの汽笛で歌に答えよう"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_horn].short
 msgid "Sing back"
-msgstr ""
+msgstr "歌を返そう"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_horn].desc
 msgid "Turn the bow to where the answer comes from and sound the horn."
-msgstr ""
+msgstr "返事が聞こえるほうへ船首を向けて、汽笛を鳴らそう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_horn].lines
 msgid "That was the last bell. I can hear waves, Lumi. Only waves. And... did you hear that? Something called back! Point the boat at it and sound the horn, so it knows where we are."
-msgstr ""
+msgstr "今のが最後の鐘だよ。波の音が聞こえるね、Lumi。波だけ。それから……今の、聞こえた？ 何かが呼び返したよ！ ボートをそっちに向けて汽笛を鳴らして。わたしたちの居場所を教えてあげよう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_deep].text
 msgid "Bring the whale to deep water"
@@ -26987,7 +26996,7 @@ msgstr "深い海"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_deep].lines
 msgid "It's coming, Lumi. It's really coming. Take our whale out to where it's deep."
-msgstr ""
+msgstr "来るよ、Lumi。本当に来るよ。わたしたちのクジラを深いところへ連れていこう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_log].text
 msgid "Take the whale log to North Quay"
@@ -27003,7 +27012,7 @@ msgstr "学校の箱は、今も北の岸壁の着陸パッドにかかってい
 
 #: data/planets/tidewell/route.json:objectives[tw_song_log].lines
 msgid "All that time one was calling, and the other one was calling back. And look, Lumi. The small one wants to race you."
-msgstr ""
+msgstr "ずっと、一頭が呼んで、もう一頭が呼び返していたんだね。ほら見て、Lumi。小さい子がきみと競争したいって。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_load].text
 msgid "Load the young mangroves at North Quay"

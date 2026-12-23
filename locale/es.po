@@ -1714,27 +1714,27 @@ msgstr "Acerca el barco despacio a su costado y corta la red."
 
 #: planet/planets/tidewell/song_run.gd:636
 msgid "It lies there all alone. Go back to it."
-msgstr ""
+msgstr "Está ahí sola del todo. Vuelve con ella."
 
 #: planet/planets/tidewell/song_run.gd:638
 msgid "It breathes. Stay close."
-msgstr ""
+msgstr "Respira. Quédate cerca."
 
 #: planet/planets/tidewell/song_run.gd:639
 msgid "Trash is drifting toward the whale. Catch it with the bow."
-msgstr ""
+msgstr "La basura va a la deriva hacia la ballena. Atrápala con la proa."
 
 #: planet/planets/tidewell/song_run.gd:642
 msgid "Look at the water."
-msgstr ""
+msgstr "Mira el agua."
 
 #: planet/planets/tidewell/song_run.gd:644
 msgid "Fish! Sail to the shoal and go round it."
-msgstr ""
+msgstr "¡Peces! Navega hasta el banco y rodéalo."
 
 #: planet/planets/tidewell/song_run.gd:645
 msgid "Sail round and round the fish, so that they bunch up."
-msgstr ""
+msgstr "Da vueltas y más vueltas alrededor de los peces para que se junten."
 
 #: planet/planets/tidewell/song_run.gd:648
 msgid "It can't hear where you are. Go back to it."
@@ -1754,15 +1754,15 @@ msgstr "Escucha."
 
 #: planet/planets/tidewell/song_run.gd:657
 msgid "That is where it calls from. Sound the horn."
-msgstr ""
+msgstr "De ahí viene la llamada. Haz sonar la bocina."
 
 #: planet/planets/tidewell/song_run.gd:658
 msgid "It has to be over there. Point the bow at the marker."
-msgstr ""
+msgstr "Tiene que estar por allí. Apunta la proa a la marca."
 
 #: planet/planets/tidewell/song_run.gd:658
 msgid "Something calls back. Turn the bow until the dial is full."
-msgstr ""
+msgstr "Algo responde a la llamada. Gira la proa hasta que el indicador esté lleno."
 
 #: planet/planets/tidewell/song_run.gd:660
 msgid "The bell frightens it. Tie the clapper."
@@ -1802,59 +1802,59 @@ msgstr "La última campana calla. Escucha qué silencio hay ahora."
 
 #: planet/planets/tidewell/song_run.gd:941
 msgid "It ducks away from the trash. Catch the next one before it gets there."
-msgstr ""
+msgstr "Se sumerge para esquivar la basura. Atrapa la próxima antes de que llegue."
 
 #: planet/planets/tidewell/song_run.gd:960
 msgid "Its breath gets slower. More trash comes in with the current."
-msgstr ""
+msgstr "Su respiración se calma. La corriente trae más basura."
 
 #: planet/planets/tidewell/song_run.gd:960
 msgid "Nearly there. It has opened its eye and looks at the boat."
-msgstr ""
+msgstr "Ya casi está. Ha abierto un ojo y miral barco."
 
 #: planet/planets/tidewell/song_run.gd:987
 msgid "It takes one long breath and lifts its head. It is ready to go."
-msgstr ""
+msgstr "Respira hondo una vez y levanta la cabeza. Está lista para seguir."
 
 #: planet/planets/tidewell/song_run.gd:1025
 msgid "Not through them. Go round them, a little further out."
-msgstr ""
+msgstr "Por en medio no. Rodéalos, un poco más por fuera."
 
 #: planet/planets/tidewell/song_run.gd:1066
 msgid "A whole mouthful. There is another shoal further on."
-msgstr ""
+msgstr "Un buen bocado. Más adelante hay otro banco."
 
 #: planet/planets/tidewell/song_run.gd:1066
 msgid "That was good. It swims like a different whale now."
-msgstr ""
+msgstr "Qué bien le ha sentado. Ahora nada como si fuera otra ballena."
 
 #: planet/planets/tidewell/song_run.gd:1105
 msgid "%s   sound the horn"
-msgstr ""
+msgstr "%s   hacer sonar la bocina"
 
 #: planet/planets/tidewell/song_run.gd:1105
 msgid "Turn the bow to the song."
-msgstr ""
+msgstr "Gira la proa hacia el canto."
 
 #: planet/planets/tidewell/song_run.gd:1155
 msgid "It heard you. It is still far away."
-msgstr ""
+msgstr "Te ha oído. Todavía está lejos."
 
 #: planet/planets/tidewell/song_run.gd:1155
 msgid "It has moved. It is much nearer now."
-msgstr ""
+msgstr "Se ha movido. Ahora está mucho más cerca."
 
 #: planet/planets/tidewell/song_run.gd:1155
 msgid "It is coming. Our whale can hardly wait."
-msgstr ""
+msgstr "Ya viene. Nuestra ballena está impaciente."
 
 #: planet/planets/tidewell/song_run.gd:1315
 msgid "The small one turns round. The others are calling it."
-msgstr ""
+msgstr "La pequeña da la vuelta. Las otras la llaman."
 
 #: planet/planets/tidewell/song_run.gd:1393
 msgid "There they are. They know the boat now."
-msgstr ""
+msgstr "Ahí están. Ya conocen el barco."
 
 #: planet/planets/tidewell/song_words.gd:11
 msgid "Whale log of class two"
@@ -1932,6 +1932,15 @@ msgid ""
 "\n"
 "Under it, in fresh ink: three. One of them is small."
 msgstr ""
+"Último día de clase.\n"
+"\n"
+"Mañana nos vamos en el ferri. Las boyas se quedan aquí y siguen escuchando. Alguien tiene que hacerlo.\n"
+"\n"
+"Queda una línea en esta página. Si ves a nuestra ballena, rellénala, por favor.\n"
+"\n"
+"Ballenas vistas:                    \n"
+"\n"
+"Debajo, con tinta fresca: tres. Una de ellas es pequeña."
 
 #: planet/planets/tidewell/valve_play.gd:65
 msgid "read the foreman's board"
@@ -26348,7 +26357,7 @@ msgstr "Escucha la radio, Lumi. Algo canta, y no somos nosotros."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_song].done
 msgid "Three whales are out in deep water, and they are not quiet about it."
-msgstr ""
+msgstr "Hay tres ballenas en aguas profundas, y no son nada discretas."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].title
 msgid "The walking forest"
@@ -26948,35 +26957,35 @@ msgstr "Son las redes de Corran. Las colgaron aquí y se fueron a casa. Con cuid
 
 #: data/planets/tidewell/route.json:objectives[tw_song_breath].text
 msgid "Keep the water clear while the whale breathes"
-msgstr ""
+msgstr "Mantén el agua limpia mientras la ballena respira"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_breath].short
 msgid "Let it breathe"
-msgstr ""
+msgstr "Déjala respirar"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_breath].desc
 msgid "Push the drifting trash away from the whale with the bow."
-msgstr ""
+msgstr "Aparta con la proa la basura que va a la deriva hacia la ballena."
 
 #: data/planets/tidewell/route.json:objectives[tw_song_breath].lines
 msgid "It's worn out, Lumi. It has to lie still at the top and just breathe for a while. And look what the current is bringing, right at it. Can you keep the water clear?"
-msgstr ""
+msgstr "Está agotada, Lumi. Tiene que quedarse quieta arriba y solo respirar un rato. Y mira lo que trae la corriente, justo hacia ella. ¿Puedes mantener el agua limpia?"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_feed].text
 msgid "Herd the fish together for the whale"
-msgstr ""
+msgstr "Reúne los peces para la ballena"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_feed].short
 msgid "A meal"
-msgstr ""
+msgstr "Una comida"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_feed].desc
 msgid "Sail round and round the shoal, so that the fish bunch up."
-msgstr ""
+msgstr "Da vueltas y más vueltas alrededor del banco para que los peces se junten."
 
 #: data/planets/tidewell/route.json:objectives[tw_song_feed].lines
 msgid "Fish, Lumi. A whole shoal! I bet it hasn't had a proper meal since the nets. It's too tired to chase them. But if you sail round them in circles, they'll bunch up."
-msgstr ""
+msgstr "Peces, Lumi. ¡Un banco entero! Seguro que no ha comido bien desde lo de las redes. Está demasiado cansada para perseguirlos. Pero si navegas en círculos a su alrededor, se juntarán."
 
 #: data/planets/tidewell/route.json:objectives[tw_song_bells].text
 msgid "Lead the whale past the old bells"
@@ -26992,19 +27001,19 @@ msgstr "Se guía por el oído, y solo oye chatarra. Todas esas campanas de naufr
 
 #: data/planets/tidewell/route.json:objectives[tw_song_horn].text
 msgid "Answer the song with the boat's horn"
-msgstr ""
+msgstr "Responde al canto con la bocina del barco"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_horn].short
 msgid "Sing back"
-msgstr ""
+msgstr "Responde cantando"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_horn].desc
 msgid "Turn the bow to where the answer comes from and sound the horn."
-msgstr ""
+msgstr "Gira la proa hacia donde viene la respuesta y haz sonar la bocina."
 
 #: data/planets/tidewell/route.json:objectives[tw_song_horn].lines
 msgid "That was the last bell. I can hear waves, Lumi. Only waves. And... did you hear that? Something called back! Point the boat at it and sound the horn, so it knows where we are."
-msgstr ""
+msgstr "Esa era la última campana. Oigo olas, Lumi. Solo olas. Y... ¿has oído eso? ¡Algo ha respondido! Apuntal barco hacia allí y haz sonar la bocina, para que sepa dónde estamos."
 
 #: data/planets/tidewell/route.json:objectives[tw_song_deep].text
 msgid "Bring the whale to deep water"
@@ -27016,7 +27025,7 @@ msgstr "Aguas profundas"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_deep].lines
 msgid "It's coming, Lumi. It's really coming. Take our whale out to where it's deep."
-msgstr ""
+msgstr "Ya viene, Lumi. Viene de verdad. Lleva a nuestra ballena a donde el agua es profunda."
 
 #: data/planets/tidewell/route.json:objectives[tw_song_log].text
 msgid "Take the whale log to North Quay"
@@ -27032,7 +27041,7 @@ msgstr "El buzón de la escuela sigue colgado en la plataforma del Muelle Norte.
 
 #: data/planets/tidewell/route.json:objectives[tw_song_log].lines
 msgid "All that time one was calling, and the other one was calling back. And look, Lumi. The small one wants to race you."
-msgstr ""
+msgstr "Todo este tiempo una llamaba y la otra le respondía. Y mira, Lumi. La pequeña quiere echarte una carrera."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_load].text
 msgid "Load the young mangroves at North Quay"
