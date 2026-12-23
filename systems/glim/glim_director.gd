@@ -390,6 +390,12 @@ func _blocked() -> bool:
 	return bool(world.get("launching")) if world.get("launching") != null else false
 
 
+## A film, an old TV's picture or a map has the screen: Juno's own pings wait. Their ring ran
+## through the picture and the whoosh played over it.
+func _picture_up() -> bool:
+	return StoryScene.busy(world) or (world.has_method("any_screen_open") and bool(world.call("any_screen_open")))
+
+
 ## The hexes a pulse covers: Lumi's own (ring 0) or the rings around it.
 static func scan_hexes(f: HexField, pos: Vector3, ring: int) -> Array[int]:
 	var hexes: Array[int] = []
@@ -472,7 +478,7 @@ func _process(delta: float) -> void:
 			_auto_t = 0.0
 			var f: HexField = scan.field
 			var patch: Node3D = world.get("patch") as Node3D
-			if f and patch:
+			if f and patch and not _picture_up():
 				var h: int = f.hex_at(patch.global_position)
 				if h >= 0 and not f.is_clean(h) and f.hex_hub[h] == 0:
 					do_scan(false)

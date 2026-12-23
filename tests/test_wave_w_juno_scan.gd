@@ -122,3 +122,20 @@ func test_only_an_asked_scan_puts_the_guide_light_out() -> void:
 	assert_eq(director.do_scan(true), 1)
 	light._process(0.02)
 	assert_false(light.visible)
+
+
+func test_auto_scan_waits_for_a_film_and_for_the_map() -> void:
+	Glim.st()["tiers"] = {"auto": 1}
+	var every := Glim.value("auto", "every") + 0.1
+	var film := Node.new()
+	film.add_to_group(StoryScene.FILMS)
+	yard.add_child(film)
+	director._process(every)
+	assert_false(director.scan.active(), "no ring through a film")
+	film.free()
+	yard.menu = true
+	director._process(every)
+	assert_false(director.scan.active(), "nor under the map")
+	yard.menu = false
+	director._process(every)
+	assert_true(director.scan.active(), "and he goes on afterwards")
