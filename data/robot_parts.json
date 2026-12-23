@@ -50,7 +50,7 @@
     {"id": "bobble_plant", "slot": "topper", "name": "Bobble Plant", "desc": "A sprout on a spring. Boings when it brakes.", "source": {"kind": "drop", "hint": "Comes with the Locker"}},
     {"id": "traffic_cone", "slot": "topper", "name": "Traffic Cone", "desc": "Found it, kept it, wears it.", "source": {"kind": "haggle", "cubes": 200, "parts": 5}},
     {"id": "propeller_cap", "slot": "topper", "name": "Propeller Cap", "desc": "Spins when it hurries. Does not help.", "source": {"kind": "request", "requests": 3}},
-    {"id": "lucky_clover", "slot": "topper", "name": "Lucky Clover", "desc": "A four-leaf clover that floats. Rare: a robot has to spot one.", "source": {"kind": "drop", "hint": "Rare salvage find (robots with a good Scan)"}},
+    {"id": "lucky_clover", "slot": "topper", "name": "Lucky Clover", "desc": "A four-leaf clover that floats.", "source": {"kind": "request", "requests": 18}},
     {"id": "maker_crest", "slot": "topper", "name": "Settler Crest", "desc": "A floating gold ring. Purely for show; the Settlers loved a show.", "source": {"kind": "set", "parts": 100, "part": "", "min_rarity": 0}}
   ],
   "traits": [

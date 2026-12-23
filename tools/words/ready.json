@@ -247,6 +247,14 @@
   "pt_BR": "%s: acorde esta base primeiro.",
   "zh_CN": "%s：先唤醒这座基地。"
  },
+ "+{amount}% {stat} for all robots": {
+  "de": "+{amount} % {stat} für alle Roboter",
+  "es": "+{amount} % de {stat} para todos los robots",
+  "fr": "+{amount} % de {stat} pour tous les robots",
+  "ja": "全ロボットの{stat} +{amount}%",
+  "pt_BR": "+{amount}% de {stat} para todos os robôs",
+  "zh_CN": "所有机器人的{stat} +{amount}%"
+ },
  "14 robots": {
   "de": "14 Roboter",
   "es": "14 robots",
@@ -414,6 +422,14 @@
   "ja": "崩れた製錬所の建物。骨組みにはもうつるが伸びている。",
   "pt_BR": "Um galpão de fundição caído, já com trepadeiras na estrutura.",
   "zh_CN": "一座倒塌的冶炼车间，藤蔓已经爬上了框架。"
+ },
+ "A four-leaf clover that floats.": {
+  "de": "Ein schwebendes vierblättriges Kleeblatt.",
+  "es": "Un trébol de cuatro hojas que flota.",
+  "fr": "Un trèfle à quatre feuilles qui flotte.",
+  "ja": "ふわふわ浮かぶ四つ葉のクローバー。",
+  "pt_BR": "Um trevo de quatro folhas que flutua.",
+  "zh_CN": "一片漂浮的四叶草。"
  },
  "A halt on the snowcat road across the ice. Fuel drums and a waiting hut.": {
   "de": "Ein Halt an der Raupenstraße über das Eis. Treibstofffässer und eine Wartehütte.",
@@ -2903,6 +2919,22 @@
   "pt_BR": "Encontre as três coisas do Sam",
   "zh_CN": "找到萨姆的全部三件东西"
  },
+ "Find every curiosity on Verdance.": {
+  "de": "Finde alle Kuriositäten auf Verdance.",
+  "es": "Encuentra todas las curiosidades de Verdance.",
+  "fr": "Trouve toutes les curiosités de Verdance.",
+  "ja": "Verdanceの珍品をすべて見つける。",
+  "pt_BR": "Encontre todas as curiosidades de Verdance.",
+  "zh_CN": "找到 Verdance 上的全部奇物。"
+ },
+ "Find every wilderness curiosity.": {
+  "de": "Finde alle Wildnis-Kuriositäten.",
+  "es": "Encuentra todas las curiosidades de las tierras salvajes.",
+  "fr": "Trouve toutes les curiosités sauvages.",
+  "ja": "荒野の珍品をすべて見つける。",
+  "pt_BR": "Encontre todas as curiosidades selvagens.",
+  "zh_CN": "找到全部荒野奇物。"
+ },
  "Find one of Edwin's things": {
   "de": "Finde eine von Edwins Sachen",
   "es": "Encuentra una de las cosas de Edwin",
@@ -3910,6 +3942,14 @@
   "ja": "そばを通るとランプがともる。埋もれているランプは、そのヘックスをきれいにしよう。",
   "pt_BR": "As lâmpadas acendem quando você passa. Se uma estiver soterrada, limpe o hexágono dela.",
   "zh_CN": "你经过时灯就会亮。被埋住的灯，要先清理它所在的六角格。"
+ },
+ "Land on three planets beyond Verdance.": {
+  "de": "Lande auf drei Planeten außer Verdance.",
+  "es": "Aterriza en tres planetas además de Verdance.",
+  "fr": "Pose-toi sur trois planètes autres que Verdance.",
+  "ja": "Verdance以外の3つの惑星に着陸する。",
+  "pt_BR": "Pouse em três planetas além de Verdance.",
+  "zh_CN": "降落在 Verdance 以外的三个星球上。"
  },
  "Lantern Court. Let's light it up.": {
   "de": "Der Laternenhof. Bringen wir ihn zum Leuchten.",
@@ -6207,6 +6247,14 @@
   "pt_BR": "Dez hexágonos. Os da equipe também contam.",
   "zh_CN": "十个六角格。队伍清理的也算。"
  },
+ "Ten requests done. Every box ticked, every box green.": {
+  "de": "Zehn Aufträge erledigt. Jedes Kästchen abgehakt, jedes Kästchen grün.",
+  "es": "Diez encargos hechos. Cada casilla marcada, cada casilla en verde.",
+  "fr": "Dix demandes remplies. Chaque case cochée, chaque case verte.",
+  "ja": "依頼を10件達成。どの項目もチェック済み、どの項目も緑。",
+  "pt_BR": "Dez pedidos feitos. Cada caixa marcada, cada caixa verde.",
+  "zh_CN": "完成了十个委托。每个格子都打了勾，每个格子都是绿的。"
+ },
  "Terns nested on these rocks. They won't land while the nets are here.": {
   "de": "Auf diesen Felsen brüteten Seeschwalben. Solange die Netze hier liegen, landen sie nicht.",
   "es": "En estas rocas anidaban charranes. No se posarán mientras las redes sigan aquí.",
@@ -8023,6 +8071,14 @@
   "pt_BR": "Vire os Espelhos solares para os sóis. Eles dão o resto da nossa energia.",
   "zh_CN": "把聚光镜重新转向太阳。它们会补足剩下的能量。"
  },
+ "Twenty-five requests. The crown is a bent can. You wear it anyway.": {
+  "de": "Fünfundzwanzig Aufträge. Die Krone ist eine verbogene Dose. Du trägst sie trotzdem.",
+  "es": "Veinticinco encargos. La corona es una lata doblada. Te la pones igualmente.",
+  "fr": "Vingt-cinq demandes. La couronne est une canette tordue. Tu la portes quand même.",
+  "ja": "依頼25件。王冠は曲がった缶。それでもかぶる。",
+  "pt_BR": "Vinte e cinco pedidos. A coroa é uma lata torta. Você usa mesmo assim.",
+  "zh_CN": "二十五个委托。王冠是一个压弯的罐头。你还是戴上了。"
+ },
  "Twin Flues. Two chimneys and one broken bridge.": {
   "de": "Die Zwillingsschlote. Zwei Schornsteine und eine kaputte Brücke.",
   "es": "Chimeneas Gemelas. Dos chimeneas y un puente roto.",
@@ -8599,6 +8655,14 @@
   "pt_BR": "Mastro meteorológico",
   "zh_CN": "气象桅杆"
  },
+ "Well Read": {
+  "de": "Belesen",
+  "es": "Gran lector",
+  "fr": "Grand lecteur",
+  "ja": "読書家",
+  "pt_BR": "Leitor voraz",
+  "zh_CN": "博览群书"
+ },
  "When the last hex is clean, the last furnace can go out.": {
   "de": "Wenn das letzte Hexfeld sauber ist, kann der letzte Ofen ausgehen.",
   "es": "Cuando el último hexágono esté limpio, el último horno podrá apagarse.",
@@ -8934,6 +8998,14 @@
   "ja": "Lumi、きみのクルーは草地向けに作られている。キャンプにもう1体ぶんの場所を空けよう。",
   "pt_BR": "Sua equipe foi feita para a grama, Lumi. Abra espaço no acampamento para mais um.",
   "zh_CN": "Lumi，你的队伍是为草地造的。在营地里再腾一个位置吧。"
+ },
+ "Your first request signed off. The pen has a tiny leaf on top.": {
+  "de": "Dein erster abgezeichneter Auftrag. Der Stift hat ein winziges Blatt obendrauf.",
+  "es": "Tu primer encargo firmado. El bolígrafo tiene una hojita en la punta.",
+  "fr": "Ta première demande signée. Le stylo a une minuscule feuille au bout.",
+  "ja": "はじめてサインした依頼。ペンの頭に小さな葉っぱがついている。",
+  "pt_BR": "Seu primeiro pedido assinado. A caneta tem uma folhinha na ponta.",
+  "zh_CN": "你签下的第一份委托。笔顶有一片小小的叶子。"
  },
  "Your signal clears every chimney on Anvil now. I can hear the office, and somebody counting.": {
   "de": "Dein Signal reicht jetzt über alle Schornsteine von Anvil. Ich höre die Zentrale, und jemand zählt.",
