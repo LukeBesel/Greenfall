@@ -75,6 +75,7 @@ class FacadeBatch:
 		mesh.visible_instance_count = shown.size()
 
 
+var _merged: LowMerge = null  # the facade batches as one mesh a material, on Low
 var _facades: Dictionary = {}  # kit|piece -> FacadeBatch
 var _pieces: Dictionary = {}  # block -> set of batches containing repairs
 var _caps: Dictionary = {}  # block -> {node, broken, clean} for non-solid roof damage
@@ -153,6 +154,8 @@ func _apply_repairs() -> void:
 			node.mesh = roof
 	for batch: FacadeBatch in touched:
 		batch.refresh(_done)
+	if _merged and not touched.is_empty():
+		_merged.refresh()
 	set_process(not _changing.is_empty())
 
 
@@ -263,6 +266,10 @@ func _reserve(batch: FacadeBatch, block: Vector2i, clean: Transform3D, broken: V
 
 func _flush_batches() -> void:
 	var finishes: Dictionary = {}
+	if LowMerge.wanted():
+		_merged = LowMerge.new()
+		_merged.name = "Merged"
+		add_child(_merged)
 	for key: String in _batches:
 		await BuildBudget.check("city:batch")
 		var parts: PackedStringArray = key.split("|")
@@ -312,7 +319,12 @@ func _flush_batches() -> void:
 		if minf(bb.x, minf(bb.y, bb.z)) < FLAT_PIECE_M and not DevHooks.has("no-shadow-trim"):
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mmi)
+		if _merged:
+			_merged.add(mmi)
 	_batches.clear()
+	if _merged:
+		await BuildBudget.check("city:merge")
+		_merged.build()
 
 
 ## Both facade kits use a colour JPEG on the glazing. Without an explicit

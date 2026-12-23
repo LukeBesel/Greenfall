@@ -1,0 +1,5 @@
+{"id": "anvil", "name": "Anvil", "type": "rust_world", "seed": 88019, "mods": ["heavy_junk", "long_nights"], "nav": 6, "needs_tech": [],
+  "arrival": {"research_tier": 5, "robots": ["scoopie", "scoopie", "scoopie", "haulbug", "scoopie", "scoopie", "scoopie", "haulbug", "haulbug", "multibot"], "robot_tier": {"scoopie": 3, "haulbug": 3}, "cubes": 15000, "parts": 1500},
+  "thriving": 200, "bases": 3, "relic": "anvil_ingot",
+  "twist": "The miners' foundry world and head office. Pole-to-pole rust, the heaviest scrap in the system, and a hollow core.",
+  "color": [0.55, 0.34, 0.22], "orbit": 3.7}

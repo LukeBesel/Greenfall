@@ -29,12 +29,18 @@ var rects: Array[Rect2] = []
 var discs: Array[Vector3] = []  # (x, z, radius), site-local
 
 
-## The keep-out for a reserved site (SphereTerrain.reserve_site result) on a terrain.
-static func for_site(site: Dictionary, terrain: SphereTerrain) -> YardKeepOut:
+## An empty keep-out measured from a site: it blocks only what is added to it later.
+static func for_ground(site: Dictionary, terrain: SphereTerrain) -> YardKeepOut:
 	var k := YardKeepOut.new()
 	var xf: Transform3D = site["transform"] if site.has("transform") else terrain.site_transform(site)
 	k.xf_inv = xf.affine_inverse()
 	k.radius = terrain.R + float(site.get("h0", 0.0))
+	return k
+
+
+## The keep-out for a reserved site (SphereTerrain.reserve_site result) on a terrain.
+static func for_site(site: Dictionary, terrain: SphereTerrain) -> YardKeepOut:
+	var k := for_ground(site, terrain)
 	var h: float = PAD_HALF_M + PAD_MARGIN_M
 	k.rects.append(Rect2(-h, -h, h * 2.0, h * 2.0))
 	var pod: Array = VerdanceSite.START_YARD_ANCHORS["pod"]

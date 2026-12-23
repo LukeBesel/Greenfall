@@ -1,0 +1,10 @@
+{
+  "gives": {"fuel": 1, "power": 3},
+  "from": "Power from the old sun mirrors and wind pumps at the pits (two suns, steady wind). Fuel from a parked haul truck's tank.",
+  "reason": "Its mirrors can turn two suns into power for the trip home.",
+  "answers": "Miners dug Ochre first. When the digging stopped paying, they left everything where it fell.",
+  "question": "A radio on Tidewell is still calling for help. Is anyone there?",
+  "half": ["Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."],
+  "arrive": ["Two suns over Ochre. Enough light for a garden. You can fly back to Verdance from this pad."],
+  "leave": ["That call for help is from Tidewell. You heard it before I did."]
+}

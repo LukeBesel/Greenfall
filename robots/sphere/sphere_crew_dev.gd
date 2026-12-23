@@ -142,7 +142,7 @@ static func install(src: Object, parent: Node, lumi: Node3D, cam: SphereCam, wri
 		var open_cmd: Callable = func() -> void:
 			await DevHooks.wait_wall(DevHooks.get_f("crew-command", 20.0))  # [v7look] wall clock, as --shot-delay
 			var ev := InputEventAction.new()
-			ev.action = "open_command"
+			ev.action = JunoHub.ask("robots")
 			ev.pressed = true
 			Input.parse_input_event(ev)
 			await parent.get_tree().create_timer(1.0, false).timeout

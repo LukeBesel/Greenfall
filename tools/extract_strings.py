@@ -10,7 +10,7 @@ Sources:
     on it extracted: use that for const tables that are translated where they are shown.
     A `# TRANSLATORS: ...` comment on the line(s) just above a call becomes a translator note.
   * Scenes (.tscn): text / tooltip_text / placeholder_text / title properties.
-  * data/*.json and data/chains/*.json: player-facing fields listed in JSON_RULES below.
+  * data/*.json and data/planets/<id>/*.json: player-facing fields listed in JSON_RULES below.
 
 Usage:  python3 tools/extract_strings.py [--check]
   --check  exit 1 if the POT on disk is out of date (for CI), write nothing.
@@ -70,6 +70,9 @@ JSON_RULES: dict[str, dict] = {
     "machine_art.json": {"skip": True},  # [v6yard] colours and sizes only ("body" is a paint colour there)
     "landmarks.json": {"skip": True},  # [v6yard] landmark model sizes and colours only
 }
+# The shared files a planet's own file goes on top of (core/planet_files.gd). The planet's text is
+# listed under the shared file, where its block was before the planets had folders.
+PLANET_FILES = {"planets.json": "planet.json", "homeward.json": "homeward.json", "story_arc.json": "story.json"}
 # Strings that look like ids, colours, paths or speaker tags are never extracted from pools.
 ID_KEYS = {"id", "icon", "ears", "shape", "style", "pattern", "action", "mode", "kind", "type", "body", "anim", "set", "source", "stat", "look"}
 SPEAKERS = {"wren", "lumi", "patch", "narrator", "sys"}
@@ -228,6 +231,24 @@ def scan_tscn(cat: Catalog, path: str) -> None:
                 cat.add(gd_unescape(m.group(2)), "%s:%d" % (r, no))
 
 
+def merge_planet_files(data: dict, name: str) -> None:
+    """Puts each data/planets/<id>/ file on top of its block, as core/planet_files.gd does."""
+    def merge(into: dict, over: dict) -> None:
+        for k, v in over.items():
+            if isinstance(v, dict) and isinstance(into.get(k), dict):
+                merge(into[k], v)
+            else:
+                into[k] = v
+
+    blocks = data if name == "planets.json" else data["planets"]
+    pairs = [(b["id"], b) for b in blocks] if isinstance(blocks, list) else list(blocks.items())
+    for pid, block in pairs:
+        path = os.path.join(ROOT, "data", "planets", pid, PLANET_FILES[name])
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                merge(block, json.load(fh))
+
+
 def scan_json(cat: Catalog, path: str) -> None:
     name = os.path.basename(path)
     rule = JSON_RULES.get(name, JSON_RULES["*"])
@@ -239,6 +260,8 @@ def scan_json(cat: Catalog, path: str) -> None:
     r = rel(path)
     with open(path, encoding="utf-8") as fh:
         data = json.load(fh)
+    if name in PLANET_FILES:
+        merge_planet_files(data, name)
 
     def take_all(v, ref, field=False):
         if isinstance(v, str):
@@ -455,9 +478,11 @@ def build() -> Catalog:
     for p in walk_files(".tscn"):
         scan_tscn(cat, p)
     data_dir = os.path.join(ROOT, "data")
-    for folder in (data_dir, os.path.join(data_dir, "chains")):
+    planets_dir = os.path.join(data_dir, "planets")
+    planet_dirs = [os.path.join(planets_dir, d) for d in sorted(os.listdir(planets_dir))]
+    for folder in (data_dir, *planet_dirs):
         for f in sorted(os.listdir(folder)):
-            if f.endswith(".json"):
+            if f.endswith(".json") and (folder == data_dir or f not in PLANET_FILES.values()):
                 scan_json(cat, os.path.join(folder, f))
     return cat
 

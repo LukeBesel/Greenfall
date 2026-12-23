@@ -252,7 +252,7 @@ func test_shift_and_g_or_the_pads_x_drive_the_strip() -> void:
 	x.pressed = true
 	strip.call("_input", x)
 	assert_true(PinnedGoal.is_pinned("patch", ID))
-	var g := InputMap.action_get_events("toggle_goals").filter(func(e: InputEvent) -> bool: return e is InputEventKey)[0].duplicate() as InputEventKey
+	var g := InputMap.action_get_events("pin_goal").filter(func(e: InputEvent) -> bool: return e is InputEventKey)[0].duplicate() as InputEventKey
 	g.pressed = true
 	strip.call("_input", g)
 	assert_false(PinnedGoal.is_pinned("patch", ID))
