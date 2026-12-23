@@ -709,7 +709,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:486 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:292 planet/sites/orbit_sites.gd:488 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -1030,39 +1030,39 @@ msgstr "%s · 基地周边 · 已清理%s%%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:226
+#: planet/sites/orbit_sites.gd:228
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:258 tools/walk_opening_garden.gd:740
+#: planet/sites/orbit_sites.gd:260 tools/walk_opening_garden.gd:740
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:261
+#: planet/sites/orbit_sites.gd:263
 msgid "You can fly with what you have."
 msgstr "用现有的就能飞。"
 
-#: planet/sites/orbit_sites.gd:317
+#: planet/sites/orbit_sites.gd:319
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "火箭：已损毁。唤醒%s来修好它。"
 
-#: planet/sites/orbit_sites.gd:322
+#: planet/sites/orbit_sites.gd:324
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:410
+#: planet/sites/orbit_sites.gd:412
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:410 planet/sites/orbit_sites.gd:465 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:412 planet/sites/orbit_sites.gd:467 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:412 story/objectives.gd:1601
+#: planet/sites/orbit_sites.gd:414 story/objectives.gd:1601
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:485 ui/globe_view.gd:546 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:487 ui/globe_view.gd:546 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr "%s地点"
 
@@ -1156,75 +1156,75 @@ msgstr "+1 种子"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "一颗干燥的老种子，还好好地封在壳里。垃圾里藏着几颗这样的种子。"
 
-#: player/patch.gd:438
+#: player/patch.gd:443
 msgid "Lumi is back in the yard."
 msgstr "Lumi 回到了院子里。"
 
-#: player/patch.gd:661
+#: player/patch.gd:666
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:882
+#: player/patch.gd:887
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:883
+#: player/patch.gd:888
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:930 player/patch.gd:958
+#: player/patch.gd:935 player/patch.gd:963
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:937
+#: player/patch.gd:942
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先种下：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:941
+#: player/patch.gd:946
 msgid "Watering can is empty. Refill at the base."
 msgstr "水壶空了。回基地补水。"
 
-#: player/patch.gd:960
+#: player/patch.gd:965
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六角格清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:962
+#: player/patch.gd:967
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:963
+#: player/patch.gd:968
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:964
+#: player/patch.gd:969
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1335
+#: player/patch.gd:1340
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1397 ui/objective_card.gd:835
+#: player/patch.gd:1402 ui/objective_card.gd:835
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1399
+#: player/patch.gd:1404
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1401
+#: player/patch.gd:1406
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1405 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1410 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1406 ui/lens_overlay.gd:68
+#: player/patch.gd:1411 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1620
+#: player/patch.gd:1625
 msgid "Found: %s"
 msgstr "找到：%s"
 
@@ -2738,7 +2738,7 @@ msgid "Fly to %s"
 msgstr "飞往%s"
 
 #: story/objectives.gd:399 story/objectives.gd:687 story/objectives.gd:1539
-#: ui/bench_lists.gd:15 ui/globe_view.gd:310 ui/locker_editors.gd:318
+#: ui/bench_lists.gd:15 ui/globe_view.gd:310 ui/locker_editors.gd:321
 #: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "火箭"
@@ -5750,7 +5750,7 @@ msgstr "适配零件"
 msgid "ROBOT BUILDER"
 msgstr "机器人组装台"
 
-#: ui/builder_panel.gd:336 ui/locker_editors.gd:185 ui/locker_editors.gd:241
+#: ui/builder_panel.gd:336 ui/locker_editors.gd:188 ui/locker_editors.gd:244
 msgid "Stock"
 msgstr "原装"
 
@@ -7447,36 +7447,36 @@ msgstr "饰边"
 msgid "Too rusty to paint until %s"
 msgstr "锈得太重，%s起才能上色"
 
-#: ui/locker_editors.gd:70
+#: ui/locker_editors.gd:72
 msgid "Every %s wears this"
 msgstr "每台%s都会换上"
 
-#: ui/locker_editors.gd:136 ui/locker_panel.gd:225
+#: ui/locker_editors.gd:138 ui/locker_panel.gd:225
 msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "在“建造”页签建好储物柜，然后在院子里打开它。"
 
-#: ui/locker_editors.gd:158 ui/locker_editors.gd:214 ui/locker_editors.gd:286
+#: ui/locker_editors.gd:161 ui/locker_editors.gd:217 ui/locker_editors.gd:289
 #: ui/locker_list.gd:103
 msgid "WORN"
 msgstr "穿戴中"
 
-#: ui/locker_editors.gd:158 ui/locker_editors.gd:219 ui/locker_editors.gd:286
+#: ui/locker_editors.gd:161 ui/locker_editors.gd:222 ui/locker_editors.gd:289
 msgid "OWNED"
 msgstr "已拥有"
 
-#: ui/locker_editors.gd:168 ui/locker_editors.gd:220 ui/locker_editors.gd:287
+#: ui/locker_editors.gd:171 ui/locker_editors.gd:223 ui/locker_editors.gd:290
 msgid "Wear it"
 msgstr "穿上"
 
-#: ui/locker_editors.gd:215
+#: ui/locker_editors.gd:218
 msgid "Take it off"
 msgstr "脱下"
 
-#: ui/locker_editors.gd:224 ui/locker_editors.gd:287
+#: ui/locker_editors.gd:227 ui/locker_editors.gd:290
 msgid "Unlock and wear"
 msgstr "解锁并穿上"
 
-#: ui/locker_editors.gd:229 data/style_parts.json:options.pattern[plain].name
+#: ui/locker_editors.gd:232 data/style_parts.json:options.pattern[plain].name
 msgid "Plain"
 msgstr "纯色"
 
