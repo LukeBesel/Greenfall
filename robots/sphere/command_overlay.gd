@@ -320,9 +320,9 @@ static func hint_lines(p_cmd: SphereCommand, _mac: bool = OS.get_name() == "macO
 	if p_cmd.beyond_signal or not p_cmd.focus_in_signal():
 		what = p_cmd.signal_hint()
 	if p_cmd.drag_role != "":
-		return [TranslationServer.translate(str(ROLE_NAME[p_cmd.drag_role])), TranslationServer.translate("Release here for the selection, or drag to a block."), ""]
+		return [TranslationServer.translate(str(ROLE_NAME[p_cmd.drag_role])), TranslationServer.translate("Release here to work the selection, or drag to a hex."), ""]
 	if not p_cmd.drag_worker.is_empty():
-		var action := TranslationServer.translate("Drag to a work hex.")
+		var action := TranslationServer.translate("Drag to a hex with work.")
 		if p_cmd.crew and is_same(p_cmd.drag_worker, p_cmd.crew.rescue):
 			action = TranslationServer.translate("Release to mark my spot. Walk up to free me.")
 		elif p_cmd.drag_worker.role == "haul" or p_cmd.drag_worker.mode not in ["go", "work", "idle"]:
@@ -721,7 +721,7 @@ func _draw() -> void:
 		if hs != null:
 			var line: String = CrewTalk.look_text(crew, hu)
 			if not is_same(hu, crew.rescue) and hu.role != "haul" and hu.mode in ["go", "work", "idle"] and not cmd.centered() and is_same(worker_at(hs), hu):
-				line += "  ·  " + tr("Drag to a work hex.")
+				line += "  ·  " + tr("Drag to a hex with work.")
 			if hu.type == "multibot" and not is_same(hu, crew.rescue):
 				var job_key := SphereCommand.job_binding(cmd.using_pad)
 				if not cmd.centered():
@@ -980,7 +980,7 @@ func _draw_flag_controls() -> void:
 	var label := tr("%s  ·  Set waypoint") % key
 	if Waypoint.personal_point() != Vector3.ZERO:
 		if cmd.using_pad:
-			label = tr("%s  ·  Move flag or mark it again to clear") % key
+			label = tr("%s  ·  Move waypoint or mark it again to clear") % key
 		else:
 			label = tr("%s  ·  Move waypoint     Shift + %s  ·  Clear") % [key, key]
 	var width := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 28

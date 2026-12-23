@@ -1022,7 +1022,8 @@ func _build_murals() -> void:
 		var r: Rect2 = bd["rect"]
 		var blk: Rect2 = layout.blocks[f["block"]]["rect"]
 		var face: Vector2 = f["face"]
-		var h: float = minf(int(bd["floors"]) * FLOOR_H, 10.5)
+		# Whole storeys: a taller sheet cut the next row of windows in half.
+		var h: float = mini(int(bd["floors"]), 3) * FLOOR_H
 		if h < 6.0:
 			continue
 		# End walls perpendicular to the facade, on the block edge.
@@ -3025,19 +3026,29 @@ func _build_planters() -> void:
 	var spots: Array[Vector3] = [Vector3(-front_x, 0, 7.8), Vector3(front_x, 0, 7.8), Vector3(_sign_x - 3.1, 0, -7.75), Vector3(_sign_x + 3.1, 0, -7.75), Vector3(7.8, 0, 1.8)]
 	if start_base and kit_yard:  # on the first pad's rim, between its machines (VerdanceSite.START_YARD_ANCHORS)
 		spots = [Vector3(-9.9, 0, 9.3), Vector3(6.1, 0, 10.0), Vector3(-8.6, 0, -10.0), Vector3(8.3, 0, -9.9), Vector3(10.0, 0, 5.2)]
-	var flowers: Array[String] = ["flower_gazania", "flower_heliophila", "celandine_01", "dandelion_01"]
+	# The regrowth kit's own plants (plants/flora_kit.gd): a leafy cushion, low asters round the rim
+	# and small poppies out of the middle, one colour pair a tub. A draw for each of the three.
+	var beds: Dictionary = {"bush_a": [], "flower_aster": [], "flower_poppy": []}
+	var petals: Array[Color] = [Color(0.80, 0.24, 0.42), Color(0.90, 0.86, 0.74), Color(0.92, 0.50, 0.07), Color(0.38, 0.27, 0.72), Color(0.74, 0.10, 0.06)]
+	var tub: int = 0
 	for sp: Vector3 in spots:
 		_deco.cyl(sp, sp + Vector3(0, 0.55, 0), 0.38, 0.46, GLOSS, 16)
 		_solid_cyl(sp, 0.46, 0.55)  # [world2]
-		_deco.cyl(sp + Vector3(0, 0.5, 0), sp + Vector3(0, 0.52, 0), 0.42, 0.42, Color(0.16, 0.12, 0.09, PAINT), 16)
+		# The tub is a closed cylinder: soil below its rim was hidden, and the plants stood on white.
+		_deco.cyl(sp + Vector3(0, 0.54, 0), sp + Vector3(0, 0.565, 0), 0.405, 0.39, Color(0.16, 0.12, 0.09, PAINT), 16)
 		_tubes.cyl(sp + Vector3(0, 0.12, 0), sp + Vector3(0, 0.16, 0), 0.4, 0.4, CYAN, 16, false, Vector2(18.0, 0.0))
-		for k: int in 6:
-			var a: float = TAU * k / 6.0 + _rng.randf()
-			var fp: Vector3 = sp + Vector3(cos(a), 0, sin(a)) * _rng.randf_range(0.0, 0.28) + Vector3(0, 0.52, 0)
-			var id: String = flowers[_rng.randi() % flowers.size()]
-			if not _weeds.has(id):
-				_weeds[id] = []
-			(_weeds[id] as Array).append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * _rng.randf_range(0.9, 1.4)), fp))
+		var soil: Vector3 = sp + Vector3(0, 0.555, 0)
+		(beds["bush_a"] as Array).append([_tub_plant(soil, 0.44, 0.30), Color(1, 1, 1, _rng.randf() * 0.98)])
+		for k: int in 15:
+			var low: bool = k < 7
+			var a: float = TAU * k / (7.0 if low else 8.0) + _rng.randf_range(-0.3, 0.3)
+			var fp: Vector3 = soil + Vector3(cos(a), 0, sin(a)) * (_rng.randf_range(0.24, 0.31) if low else _rng.randf_range(0.04, 0.23))
+			var tint: Color = petals[(tub * 2 + (0 if low else 1)) % petals.size()].lerp(Color.WHITE, _rng.randf_range(0.0, 0.14))
+			tint.a = _rng.randf() * 0.98
+			(beds["flower_aster" if low else "flower_poppy"] as Array).append([_tub_plant(fp, _rng.randf_range(0.34, 0.44) if low else _rng.randf_range(0.22, 0.36), 0.0 if low else -0.22), tint])
+		tub += 1
+	for id: String in beds:
+		_tub_bed(id, beds[id])
 	var wind: Vector3 = Vector3(1.0, 0, 0.35).normalized()
 	var fb := Basis(Vector3.UP, -wind, Vector3.UP.cross(-wind))
 	var tops: Array[Vector3] = _pole_tops()
@@ -3046,6 +3057,31 @@ func _build_planters() -> void:
 		_deco.rod(t, t + Vector3(0, 1.6, 0), 0.025, GLOSS)
 		var fc: Color = _pennant[i % _pennant.size()] if i % 2 == 0 else _accent
 		_flags.append([Transform3D(fb, t + Vector3(0, 1.55, 0) + wind * 0.02), fc])
+
+
+func _tub_plant(at: Vector3, size: float, sink: float) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(size, size * _rng.randf_range(0.9, 1.1), size)), at - Vector3(0, sink * size, 0))
+
+
+## One kind of plant in all the tubs. The flora shader takes the petals' colour and the plant's own
+## random number from the instance's custom data.
+func _tub_bed(id: String, plants: Array) -> void:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = FloraKit.mesh(id)
+	mm.instance_count = plants.size()
+	for i: int in plants.size():
+		mm.set_instance_transform(i, plants[i][0])
+		mm.set_instance_custom_data(i, plants[i][1])
+	var bed := MultiMeshInstance3D.new()
+	bed.name = "Tubs_" + id
+	bed.multimesh = mm
+	bed.material_override = FloraKit.material()
+	bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bed.visibility_range_end = 70.0
+	bed.visibility_range_end_margin = VIS_MARGIN_NEAR
+	_cur.add_child(bed)
 
 
 ## Little hover drones circling the yard (level 4+): white shells, dark glass eye, cyan ring.

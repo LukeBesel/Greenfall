@@ -573,7 +573,7 @@
           {"type": "flag", "key": "egg_mural", "target": 1},
           {"type": "stat", "key": "plants_bloomed", "target": 40}
         ],
-        "text": "Find the Old Town crew mural and see 40 blooms"
+        "text": "Find the Old Town crew mural and see 40 plants bloom"
       }
     },
     {

@@ -197,7 +197,7 @@ func _build() -> void:
 	var foot := HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 10)
 	vb.add_child(foot)
-	foot.add_child(_foot_btn(tr("Randomize"), "Y", _randomize))
+	foot.add_child(_foot_btn(tr("Randomise"), "Y", _randomize))
 	foot.add_child(_foot_btn(tr("Reset to preset"), "", _reset))
 	foot.add_child(_foot_btn(tr("Test laser"), "X", func() -> void: _preview.demo_beam()))
 	var sp2 := Control.new()

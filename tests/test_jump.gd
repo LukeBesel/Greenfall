@@ -656,6 +656,37 @@ func test_walk_stall_probes_only_after_sustained_stationary_input() -> void:
 	assert_false(lumi._stall_due(0.1, true, beyond), "no flood check on every tick")
 
 
+## Off the ground in a notch he is neither walking nor shut in, and hung there for good (a wrecked
+## outpost, 23 Dec 2026). Tried one way and then the other for a while, and he is lifted out.
+func test_hung_up_off_the_ground_he_is_freed_after_trying_both_ways() -> void:
+	var high: Vector3 = Vector3.UP * (R + lumi.sphere_motor.ride_height + 1.6)
+	var ground: Vector3 = Vector3.UP * (R + lumi.sphere_motor.ride_height)
+	assert_false(lumi._hang_due(10.0, Vector3.FORWARD, high), "pushing at one wall from a crate is no notch")
+	assert_false(lumi._hang_due(3.0, Vector3.ZERO, high), "standing there is fine")
+	assert_true(lumi._hang_due(0.1, Vector3.BACK, high), "both ways, and still there")
+	assert_false(lumi._hang_due(3.0, Vector3.FORWARD, high + Vector3.RIGHT), "he got away: from the start")
+	assert_false(lumi._hang_due(2.0, Vector3.BACK, high + Vector3.RIGHT))
+	assert_false(lumi._hang_due(10.0, Vector3.FORWARD, ground), "on the ground the other look has him")
+	assert_false(lumi._hang_due(10.0, Vector3.BACK, ground))
+
+
+## Lumi on the very edge of a hut's roof (Gantry Works' third outpost, 23 Dec 2026): his middle is right
+## over the hut's side, and every way was shut, also the one off the roof. He walks off, on foot.
+func test_he_walks_off_the_edge_of_a_roof_higher_than_a_hop() -> void:
+	_box(Vector3(4.0, 1.9, 4.0), Vector3(0, 0.95, 0))
+	for k: int in 9:
+		var side: float = 2.0 + (k - 4) * 0.05
+		_place(Vector3.UP)
+		lumi.global_position = Vector3(0, R + lumi.sphere_motor.ride_height + 3.0, side)
+		lumi.sphere_motor.grounded = false
+		await _ticks(90)
+		inp.stick = Vector3(0, 0, 1)
+		await _ticks(75)
+		inp.stick = Vector3.ZERO
+		assert_gt(lumi.global_position.z, 3.5, "off the roof from %.2f m" % side)
+		assert_lt(_alt() - lumi.sphere_motor.ride_height, 0.5, "and down from %.2f m" % side)
+
+
 ## A test player goes at a heap as a person does: it hops on and over. On foot it stayed there, and
 ## pace runs came out far too slow (the Ochre thread, 23 Dec 2026).
 func test_a_test_player_hops_over_a_heap_in_its_way() -> void:

@@ -109,7 +109,7 @@ func refresh(force: bool = false) -> void:
 		_sort_hint.text = Tutorial.glyphs(hint)
 	var nt: Dictionary = Contracts.next_track_step(Contracts.done_total())
 	if nt.is_empty():
-		_next.text = tr("Every reward unlocked. Each %d more requests pay a Vintage part's worth of parts.") % int(Contracts.cfg().get("repeat_every", 5))
+		_next.text = tr("Every reward unlocked. You get extra Parts for every %d more requests.") % int(Contracts.cfg().get("repeat_every", 5))
 	else:
 		var left: int = int(nt.get("n", 0)) - Contracts.done_total()
 		_next.text = tr_n("Next unlock in %d request:  %s", "Next unlock in %d requests:  %s", left) % [left, Contracts.track_name(nt)]

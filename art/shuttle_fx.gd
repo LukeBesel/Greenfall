@@ -267,6 +267,10 @@ func _billboard(tex: Texture2D, additive: bool, size: float) -> QuadMesh:
 	m.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
 	m.disable_receive_shadows = true
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# [h4] The puffs lie low: without this the pad cut each one along a straight line, and the
+	# landing dust read as a stack of flat slabs.
+	m.proximity_fade_enabled = true
+	m.proximity_fade_distance = 1.1
 	var q := QuadMesh.new()
 	q.size = Vector2(size, size)
 	q.material = m

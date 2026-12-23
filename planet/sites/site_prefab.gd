@@ -40,6 +40,8 @@ var anchors_root: Node3D
 var body: StaticBody3D
 var build_ms: int = 0
 var is_built: bool = false
+var _busy: bool = false
+var _again: bool = false
 ## [orbD] A start site: the yard's anchors (VerdanceSite.START_YARD_ANCHORS) fill in where the
 ## planet's own prefab has none.
 var start_yard: bool = false
@@ -55,6 +57,10 @@ func _init() -> void:
 
 ## Builds (or rebuilds) the content and its collision.
 func build() -> void:
+	if _busy:  # still going up in slices: dressed once more when it stands, or two towns stood in one place
+		_again = true
+		return
+	_busy = true
 	var t0: int = Time.get_ticks_msec()
 	is_built = false
 	designed = PackedStringArray()
@@ -81,6 +87,12 @@ func build() -> void:
 		if made is Node and is_instance_valid(made) and (made as Node).has_signal("made") and not bool((made as Node).get("_made")):
 			await (made as Node).made  # [v6qa] the site's own signal: dropped cleanly if the town is freed mid-build
 	content = holder
+	_busy = false
+	if _again:
+		_again = false
+		if not (restyler.is_valid() and bool(restyler.call(content, stage, restoration))):
+			build()
+			return
 	if not _has_own_bodies(holder):
 		body = collision_for(holder, self, previous, true)
 	_default_anchors()

@@ -77,9 +77,11 @@ static func districts() -> Array[int]:
 ## The newest "after" kind a district has ("" = none yet).
 static func latest_after(hub: int) -> String:
 	var best: String = ""
+	var at: float = 0.0
 	for m: String in MILESTONES:
-		if has_shot(hub, m):
+		if has_shot(hub, m) and float(entry(hub).get(m + "_unix", 0.0)) >= at:
 			best = m
+			at = float(entry(hub).get(m + "_unix", 0.0))
 	return best
 
 
@@ -195,7 +197,17 @@ func _can_shoot() -> bool:
 	return true
 
 
+## The hexes the map's percent counts (clean, all), or zero off the globe. All the globe's trash was
+## counted before, also outside the bases: "Half clean" came when the map said 99%, or never.
+func _counted() -> Vector2i:
+	var orbit := world.get("orbit") as SliceOrbit
+	return orbit.sites.sm.live_counts() if orbit and orbit.sites and orbit.sites.sm else Vector2i.ZERO
+
+
 func _clean_share() -> float:
+	var n := _counted()
+	if n.y > 0:
+		return float(n.x) / float(n.y)
 	var f: HexField = world.field
 	return float(f.junk_hexes_cleaned()) / float(f.junk_hex_count) if f.junk_hex_count > 0 else 0.0
 
@@ -224,6 +236,7 @@ func _thriving_share() -> float:
 			var hi: int = int(h)
 			if int(hl.levels[h]) >= HexLevels.MAX_LEVEL and not f.is_water(hi) and f.hex_hub[hi] == 0:
 				thr += 1
+		land = _counted().y if _counted().y > 0 else land
 		return float(thr) / float(land) if land > 0 else 0.0
 	for h: int in f.hex_count():
 		if f.is_water(h) or f.hex_hub[h] != 0:

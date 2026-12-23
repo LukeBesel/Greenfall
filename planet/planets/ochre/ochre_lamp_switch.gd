@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 	var use: Interactables = world.get("interactables") as Interactables
 	if tower != null and use != null:  # built after the land, and again when the yard changes
 		_tower = tower
-		use.register(tower, 2.2, _prompt, throw_switch, open)
+		use.mark_build(use.register(tower, 2.2, _prompt, throw_switch, open), true)  # before a bale at its foot
 
 
 func spot() -> Variant:

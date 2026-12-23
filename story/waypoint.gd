@@ -171,6 +171,7 @@ func _ready() -> void:
 	layer.layer = 1
 	add_child(layer)
 	_badge = Badge.new()
+	_badge.add_to_group("guide_badge")  # [h4] a sentence over Lumi keeps clear of it (art/vfx.gd)
 	layer.add_child(_badge.edge)
 	layer.add_child(_badge)
 	arrow = _badge.edge
@@ -272,9 +273,7 @@ func _process(delta: float) -> void:
 	var has: bool = _settle(delta) and p != null and hud_on and not modal and not yields() and not off
 	var orb: Variant = world.get("orbit") if world else null
 	if _home:
-		_nav.hide()
-		_route.hide()
-		_home.hide()
+		_up.clear()
 		if p and hud_on and not modal and not off and orb is SliceOrbit and orb.cam and orb.cam.view == "follow":
 			var panels: Array[Rect2] = []
 			if hud is HUD:
@@ -285,6 +284,7 @@ func _process(delta: float) -> void:
 			_track_home(orb, p.global_position, hud as HUD)
 			if space.has_area():
 				_track_nav(orb, p.global_position, space, has, delta)
+		_show_marks()
 	if orb is SliceOrbit and (orb as SliceOrbit).cam != null and (orb as SliceOrbit).cam.view == "command":
 		has = false  # the map owns guidance at command height
 	if has:
@@ -312,7 +312,7 @@ func _process(delta: float) -> void:
 		pt = bearing_point(p.global_position, anchor)
 	# The long-range strip owns this bearing. Keep Juno's world beam,
 	# then hand over to the exact interaction pin on approach.
-	if _route and _route.visible:
+	if _up.has(_route):
 		_badge.clear()
 		return
 	var reserved := home_rect() if _home else Rect2()
@@ -365,13 +365,13 @@ static func home_goal(target: Variant, home: Vector3) -> bool:
 
 ## [home-badge] The home badge's box on screen while it shows (HUD.guide_panels lists it), else empty.
 func home_rect() -> Rect2:
-	if _nav and _nav.visible:
+	if _up.has(_nav):
 		return Rect2()
 	return Rect2(_home.position - Vector2(68, 22), Vector2(136, 44)) if home_visible() else Rect2()
 
 
 func home_visible() -> bool:
-	return _home != null and _home.visible
+	return _up.has(_home)
 
 
 func _track_home(orb: SliceOrbit, here: Vector3, hud: HUD) -> void:
@@ -396,8 +396,7 @@ func _track_home(orb: SliceOrbit, here: Vector3, hud: HUD) -> void:
 	_home.position = at
 	_home_metres = metres
 	_home_label = Badge.distance_text(metres)
-	_home.show()
-	_home.queue_redraw()
+	_put_up(_home, [at, _home_dir, _home_label])
 
 
 func _draw_home() -> void:
@@ -407,9 +406,9 @@ func _draw_home() -> void:
 
 
 func route_rect() -> Rect2:
-	if _nav and _nav.visible:
+	if _up.has(_nav):
 		return _nav.get_global_rect()
-	return Rect2(_route.position - _route_size * 0.5, _route_size) if _route and _route.visible else Rect2()
+	return Rect2(_route.position - _route_size * 0.5, _route_size) if _up.has(_route) else Rect2()
 
 
 const WalkRoute := preload("res://systems/glim/glim_route.gd")
@@ -495,8 +494,27 @@ func _track_route(here: Vector3, goal: Vector3, hud: HUD) -> void:
 	_route.position = at
 	_route_metres = metres
 	_route_label = Badge.distance_text(metres)
-	_route.show()
-	_route.queue_redraw()
+	_put_up(_route, [at, _route_dir, _route_label, _route_title, _route_size])
+
+
+var _up: Dictionary = {}     # the strips in use in this picture
+var _drawn: Dictionary = {}  # what each shows already
+
+## `item` is in use, and is drawn again only when `shows` has changed. Hiding and showing it in every
+## picture drew it every time too, so _show_marks() does that once, at the end.
+func _put_up(item: CanvasItem, shows: Array) -> void:
+	_up[item] = true
+	if _drawn.get(item) != shows:
+		_drawn[item] = shows
+		item.queue_redraw()
+
+
+func _show_marks() -> void:
+	if _nav.visible != _up.has(_nav):  # the other two draw nothing while the tape is up
+		_route.queue_redraw()
+		_home.queue_redraw()
+	for item: Control in [_nav, _route, _home]:
+		item.visible = _up.has(item)
 
 
 func _draw_route() -> void:
@@ -513,12 +531,12 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 	_nav.size = space.size
 	var north := -SphereGrid.frame(here).z
 	_nav.heading = -Badge.Navigator.angle(home_direction(here, north, cam.global_basis))
-	_nav.home = _home_label if _home.visible else ""
+	_nav.home = _home_label if _up.has(_home) else ""
 	_nav.home_m = _home_metres
 	_nav.goal_m = _route_metres
 	_nav.home_angle = Badge.Navigator.angle(_home_dir)
 	_nav.destination = ""
-	if _route.visible:
+	if _up.has(_route):
 		_nav.route_angle = Badge.Navigator.angle(_route_dir)
 		_nav.destination = _route_label
 		if _route_title != "" and _route_size == Badge.NAMED:
@@ -547,8 +565,10 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 			_nav.personal = (pet + "  " if pet != "" else "") + Badge.distance_text(metres)
 			_nav.pin_yields = personal_pet() == "" and pet != ""  # an automatic CD clue, not a choice
 	_nav.scan(orb.crews.crew if orb.crews else null, here, cam.global_basis, delta)
-	_nav.show()
-	_nav.queue_redraw()
+	# The tape is the largest drawing of the HUD. Standing still nothing on it moves.
+	_put_up(_nav, [_nav.size, snappedf(_nav.heading, 0.02), _nav.home, snappedf(_nav.home_angle, 0.1), _nav.destination,
+		snappedf(_nav.route_angle, 0.1), _nav.personal, snappedf(_nav.personal_angle, 0.1), _nav.pin_yields,
+		_nav.home_m < _nav.goal_m, _nav.contacts.duplicate(), _nav.roles.duplicate()])
 
 
 static func compass_turn(here: Vector3, goal: Vector3) -> Vector3:

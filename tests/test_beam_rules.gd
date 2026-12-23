@@ -46,7 +46,16 @@ func test_recycling_goes_to_the_recycler_not_the_scale() -> void:
 	var o: Objectives = _objectives(_world(), [])
 	var t: Dictionary = o.step_target({"id": "recycle_5", "type": "stat", "key": "bales_recycled", "target": 5, "_goal": 0})
 	assert_ne(str(t.get("to", "")), "depot", "not the scale")
+	assert_eq(t.get("row", []), ["research", "recycler"], "no plans yet: the bench has no row for it, the study comes first")
+	var was: Variant = GameState.flags.get("research")
+	GameState.flags["research"] = {"done": ["recycler"]}
+	t = o.step_target({"id": "recycle_5", "type": "stat", "key": "bales_recycled", "target": 5, "_goal": 0})
+	assert_ne(str(t.get("to", "")), "depot", "not the scale")
 	assert_eq(t.get("row", []), ["patch", "recycler"], "no Recycler yet: the bench's row for it")
+	if was == null:
+		GameState.flags.erase("research")
+	else:
+		GameState.flags["research"] = was
 
 
 func test_the_second_base_grows_by_cleaning_it_not_at_the_bench() -> void:

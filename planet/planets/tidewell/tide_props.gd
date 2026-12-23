@@ -27,7 +27,7 @@ const KEYS: Dictionary = {
 	"hull": "paint:" + NAVY, "navy": "paint:" + NAVY, "antifoul": "paint:" + ANTIFOUL,
 	"ledger": "paint:" + LEDGER, "cream": "paint:main", "teal": "paint:accent",
 	"orange": "paint:" + ORANGE, "main": "paint:main", "accent": "paint:accent", "red": "paint:red", "white": "paint:white", "sky": "paint:sky",
-	"timber": "paint:" + TIMBER, "timber2": "paint:" + TIMBER2, "rope": "paint:#a08a60",
+	"timber": "wood:" + TIMBER, "timber2": "wood:" + TIMBER2, "rope": "paint:#a08a60",
 	"rope_line": "paint:#8a7752", "snow": "snow", "solar": "paint:#1a2a55",
 	"steel": "steel", "steel_plain": "steel", "dark": "dark_steel", "dark_rubber": "rubber",
 	"ore": "dirt", "soil": "dirt", "leaf": "leaves", "concrete": "concrete", "hazard": "hazard",
@@ -355,18 +355,9 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	_salt_grass(env, plants)
 	for k: int in 3:
 		box(grn, o, bs, Vector3(-3.0 + k * 3.0, wy + 6.45, wz - 0.4), Vector3(2.6, 0.08, 3.4), m(env, "solar"), Vector3(-10, 0, 0))
-	var bulb := SphereMesh.new()
-	bulb.radius = 0.09
-	bulb.height = 0.18
-	bulb.radial_segments = 8
-	bulb.rings = 4
 	var top_m: Vector3 = mb + Vector3(0, 4.4, 0)
 	for end: Vector3 in [Vector3(0, deck.call(24.0) + 1.0, 24.5), Vector3(0, deck.call(-25.0) + 0.8, -25.5)]:
-		for k: int in 16:
-			var t: float = (float(k) + 0.5) / 16.0
-			var lp: Vector3 = top_m.lerp(end, t) - Vector3(0, sin(t * PI) * 1.2, 0)
-			add_mesh(grn, m(env, "bulb"), bulb, Transform3D(bs, o + bs * lp))
-		pipe(grn, o, bs, top_m, end, 0.012, m(env, "dark"), 4)
+		light_string(env, grn, o, bs, top_m, end, 16, 1.2)
 	# Future: white cladding over the wheelhouse and a thin light line at the deck edge.
 	# Refit the bridge fascia without covering the windows, roof or mast.
 	box(fut, o, bs, Vector3(0, wy + 3.62, wz + 0.4), Vector3(10.94, 0.42, 4.92), m(env, "white"))
@@ -417,8 +408,9 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 	var top: float = dy + 3.4     # main deck
 	# Hull: plated box with a chamfer, strakes, hazard band, deck rail.
 	box(a, o, bs, Vector3(0, dy + 1.7, 0), Vector3(hx * 2.0, 3.4, hz * 2.0), m(env, "hull"), Vector3.ZERO, 0.45)
-	box(a, o, bs, Vector3(0, dy + 0.14, 0), Vector3(hx * 2.0 - 0.8, 0.3, hz * 2.0 - 0.8), m(env, "dark"), Vector3.ZERO, 0.08)
+	box(a, o, bs, Vector3(0, dy + 0.14, 0), Vector3(hx * 2.0 - 0.8, 0.3, hz * 2.0 - 0.8), "paint:#6f787d", Vector3.ZERO, 0.08)
 	striped_edge(a, o, bs, Vector3(0, dy + 0.12, 0), Vector3(hx * 2.0 - 0.6, 0.3, hz * 2.0 - 0.6), 0.6, m(env, "hazard"))
+	_rig_underside(env, a, o, bs, dy, hx, hz)
 	for sd: float in [-1.0, 1.0]:
 		side_wall(a, o, bs, Vector3(0, dy + 0.3, sd * (hz + 0.05)), Vector3(0, 0, sd), hx * 2.0 - 1.0, 2.8, m(env, "hull"), {"panel": Vector2(2.4, 1.4), "hazard": true})
 		side_wall(a, o, bs, Vector3(sd * (hx + 0.05), dy + 0.3, 0), Vector3(sd, 0, 0), hz * 2.0 - 1.0, 2.8, m(env, "hull"), {"panel": Vector2(2.4, 1.4), "hazard": true})
@@ -448,9 +440,9 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 		for w: int in nw:
 			var wx: float = -sz.x * 0.5 + 0.9 + w * (sz.x - 1.8) / maxf(1.0, nw - 1)
 			for sd: float in [-1.0, 1.0]:
-				box(a, o, bs, qc + Vector3(wx, ty + sz.y * 0.58, sd * sz.z * 0.5), Vector3(0.9, 0.75, 0.12), m(env, "glass"), Vector3.ZERO, 0.03)
-				if (w + k) % 3 != 1:
-					box(grn, o, bs, qc + Vector3(wx, ty + sz.y * 0.58, sd * (sz.z * 0.5 + 0.05)), Vector3(0.8, 0.65, 0.04), m(env, "glass_lit"), Vector3.ZERO, 0.01)
+				var pane := qc + Vector3(wx, ty + sz.y * 0.58, sd * sz.z * 0.5)
+				box(a, o, bs, pane, Vector3(1.0, 0.85, 0.12), m(env, "steel"), Vector3.ZERO, 0.03)
+				a.add("sash", KitMesh.quad(Vector2(0.84, 0.69)), Transform3D(bs * Basis(Vector3.UP, 0.0 if sd > 0.0 else PI), o + bs * (pane + Vector3(0, 0, sd * 0.065))))
 		box(a, o, bs, qc + Vector3(sz.x * 0.5 + 0.35, ty + sz.y * 0.4, sz.z * 0.2), Vector3(0.7, 0.9, 1.3), m(env, "steel"))
 		ladder(a, o, bs, qc + Vector3(sz.x * 0.5 + 0.2, ty, -sz.z * 0.3), qc + Vector3(sz.x * 0.5 + 0.2, ty + sz.y + 0.2, -sz.z * 0.3), 0.6, Vector3(1, 0, 0), m(env, "steel"))
 		ty += sz.y + 0.2
@@ -549,6 +541,91 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 	flush(env, ruin, "ruin")
 
 
+## What you look up at from a boat below the rig: girders under the bottom plate, the drill well with
+## its casing, drain and mud lines on hangers, a sump and two inspection walks. Looks only, no solids;
+## nothing hangs lower than 0.9 m under the hull except the drill casing.
+static func _rig_underside(env: Node, a: KitMesh.Builder, o: Vector3, bs: Basis, dy: float, hx: float, hz: float) -> void:
+	var beam: String = "paint:#8b9499"  # grey primer: navy steel in the hull's own shade went black
+	# Two long girders between the legs, cross girders over them (bottom flange and web).
+	for z: float in [-5.4, 5.4]:
+		box(a, o, bs, Vector3(0, dy - 0.32, z), Vector3(hx * 2.0 - 1.6, 0.64, 0.14), beam, Vector3.ZERO, 0.02)
+		box(a, o, bs, Vector3(0, dy - 0.66, z), Vector3(hx * 2.0 - 1.6, 0.08, 0.6), beam, Vector3.ZERO, 0.02)
+	for k: int in 9:
+		var x: float = -hx + 2.4 + k * (hx * 2.0 - 4.8) / 8.0
+		var reach: float = hz * 2.0 - 1.6 if absf(x) < hx - 5.0 else 10.0  # the outer ones stop short of the legs
+		box(a, o, bs, Vector3(x, dy - 0.2, 0), Vector3(0.12, 0.4, reach), beam, Vector3.ZERO, 0.02)
+		box(a, o, bs, Vector3(x, dy - 0.42, 0), Vector3(0.42, 0.06, reach), beam, Vector3.ZERO, 0.015)
+	# The drill well under the derrick: a collar, a dark mouth and the casing down into the sea.
+	var well := Vector3(hx - 6.5, dy, hz - 5.0)
+	pipe(a, o, bs, well + Vector3(0, 0.1, 0), well + Vector3(0, -0.75, 0), 1.7, m(env, "steel"), 20)
+	pipe(a, o, bs, well + Vector3(0, -0.7, 0), well + Vector3(0, -0.79, 0), 1.35, m(env, "dark_rubber"), 20)
+	pipe(a, o, bs, well + Vector3(0, -0.7, 0), well + Vector3(0, -dy - 3.0, 0), 0.42, m(env, "steel"), 14)
+	for y: float in [-2.6, -5.2, -7.8]:
+		pipe(a, o, bs, well + Vector3(0, y, 0), well + Vector3(0, y - 0.22, 0), 0.56, m(env, "steel"), 14)
+	# Drain and mud lines side by side under the girders, on hangers, down into the sump.
+	for k: int in 3:
+		var z: float = -1.5 + k * 0.62
+		var r: float = [0.2, 0.13, 0.16][k]
+		var y: float = dy - 0.66
+		pipe(a, o, bs, Vector3(-hx + 1.6, y, z), Vector3(hx - 3.2, y, z), r, m(env, ["teal", "red", "steel"][k]), 10)
+		for j: int in 6:
+			var px: float = -hx + 3.0 + j * 4.2
+			pipe(a, o, bs, Vector3(px - 0.05, y, z), Vector3(px + 0.05, y, z), r + 0.05, m(env, "steel"), 10)
+	box(a, o, bs, Vector3(-5.6, dy - 0.45, 2.4), Vector3(3.2, 0.8, 2.6), m(env, "teal"), Vector3.ZERO, 0.08)
+	pipe(a, o, bs, Vector3(-5.6, dy - 0.85, 2.4), Vector3(-5.6, dy - 1.5, 2.4), 0.16, m(env, "steel"), 10)
+	pipe(a, o, bs, Vector3(-4.6, dy - 0.6, -0.9), Vector3(-4.6, dy - 0.6, 1.2), 0.13, m(env, "steel"), 10)
+	# Inspection walks: gratings slung under the long girders.
+	for sd: float in [-1.0, 1.0]:
+		box(a, o, bs, Vector3(0, dy - 0.86, sd * 6.4), Vector3(hx * 2.0 - 9.0, 0.05, 0.9), m(env, "steel"), Vector3.ZERO, 0.01)
+		for j: int in 7:
+			var px: float = -hx + 4.8 + j * (hx * 2.0 - 9.6) / 6.0
+			for e: float in [-0.42, 0.42]:
+				pipe(a, o, bs, Vector3(px, dy, sd * 6.4 + e), Vector3(px, dy - 0.86, sd * 6.4 + e), 0.03, m(env, "steel"), 6)
+
+
+## A bell buoy standing in frame t (0.5 m under the sea line): a riveted steel float with a rubbing
+## band and a weedy waterline, a four-legged cage with braces, a bronze bell with its clappers, a
+## lantern in a guard and a topmark. The same size as the solid round it (radius 1, topmark at 3.2 m).
+static func bell_buoy(a: KitMesh.Builder, t: Transform3D, col: String, band: String) -> void:
+	a.add(col, KitMesh.lathe(PackedVector3Array([Vector3(0, -0.45, 0), Vector3(0.62, -0.36, 0.16), Vector3(0.9, -0.05, 0.08), Vector3(0.95, 0.12, 0.24), Vector3(0.95, 0.86, 0.32), Vector3(0.88, 0.95, 0.36), Vector3(0.5, 1.02, 0.16), Vector3(0, 1.04, 0)]), 24), t)
+	a.add(band, KitMesh.lathe(PackedVector3Array([Vector3(0.94, 0.66, 0), Vector3(0.965, 0.67, 0.24), Vector3(0.965, 0.83, 0.24), Vector3(0.94, 0.84, 0)]), 24), t)
+	a.add("rubber", KitMesh.lathe(PackedVector3Array([Vector3(0.93, 0.5, 0), Vector3(1.0, 0.52, 0.40), Vector3(1.0, 0.6, 0.40), Vector3(0.93, 0.62, 0)]), 24), t)
+	a.add("paint:#4a5236", KitMesh.lathe(PackedVector3Array([Vector3(0.94, 0.22, 0), Vector3(0.962, 0.24, 0), Vector3(0.958, 0.42, 0), Vector3(0.94, 0.46, 0)]), 24), t)
+	# Deck ring the cage is bolted to, two lifting eyes.
+	a.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(0.44, 1.0, 0), Vector3(0.66, 0.99, 0.24), Vector3(0.66, 1.05, 0.36), Vector3(0.44, 1.06, 0.20)]), 20), t)
+	for k: int in 12:
+		var ba: float = TAU * k / 12.0
+		a.add("steel", KitMesh.bolt(0.022, 0.025), t * Transform3D(Basis(), Vector3(cos(ba) * 0.6, 1.05, sin(ba) * 0.6)))
+	for sd: float in [-1.0, 1.0]:
+		a.tube("steel", PackedVector3Array([t * Vector3(sd * 0.78, 0.94, -0.09), t * Vector3(sd * 0.8, 1.1, -0.06), t * Vector3(sd * 0.8, 1.1, 0.06), t * Vector3(sd * 0.78, 0.94, 0.09)]), 0.022, 6, 0.04)
+	# The cage: four legs, two hoops, a brace on each face.
+	var leg := func(k: int, y: float) -> Vector3:
+		var ang: float = TAU * (k % 4) / 4.0 + PI * 0.25
+		var r: float = lerpf(0.54, 0.24, (y - 1.03) / 1.47)
+		return t * Vector3(cos(ang) * r, y, sin(ang) * r)
+	for k: int in 4:
+		a.rod(col, leg.call(k, 1.03), leg.call(k, 2.5), 0.034, 6)
+		a.rod(col, leg.call(k, 1.72), leg.call(k + 1, 1.72), 0.022, 5)
+		a.rod(col, leg.call(k, 2.44), leg.call(k + 1, 2.44), 0.022, 5)
+		a.rod(col, leg.call(k, 1.08), leg.call(k + 1, 1.7), 0.016, 5)
+	# The bell and its four clappers, hung in the lower half of the cage.
+	a.add("paint:#8a6a34", KitMesh.lathe(PackedVector3Array([Vector3(0.21, 1.28, 0.36), Vector3(0.235, 1.27, 0.40), Vector3(0.19, 1.36, 0.08), Vector3(0.145, 1.5, 0), Vector3(0.12, 1.6, 0.08), Vector3(0.05, 1.66, 0.12), Vector3(0, 1.67, 0)]), 16), t)
+	a.rod("dark_steel", t * Vector3(0, 1.66, 0), t * Vector3(0, 1.74, 0), 0.03, 6)
+	a.rod("dark_steel", leg.call(0, 1.72), leg.call(2, 1.72), 0.024, 5)
+	for k: int in 4:
+		var ca: float = TAU * k / 4.0
+		a.rod("dark_steel", t * Vector3(cos(ca) * 0.27, 1.7, sin(ca) * 0.27), t * Vector3(cos(ca) * 0.285, 1.36, sin(ca) * 0.285), 0.01, 4)
+		a.add("dark_steel", KitMesh.bevel_cylinder(0.034, 0.05, 0.01, 6), t * Transform3D(Basis(), Vector3(cos(ca) * 0.285, 1.31, sin(ca) * 0.285)))
+	# Top plate, lantern base and guard (the lens is the caller's: dark or lit), topmark on a stalk.
+	a.add("steel", KitMesh.bevel_cylinder(0.3, 0.05, 0.015, 16), t * Transform3D(Basis(), Vector3(0, 2.5, 0)))
+	a.add("glass", KitMesh.bevel_cylinder(0.105, 0.18, 0.02, 12), t * Transform3D(Basis(), Vector3(0, 2.56, 0)))
+	for k: int in 4:
+		var ga: float = TAU * k / 4.0
+		a.rod("dark_steel", t * Vector3(cos(ga) * 0.16, 2.54, sin(ga) * 0.16), t * Vector3(cos(ga) * 0.13, 2.8, sin(ga) * 0.13), 0.01, 4)
+	a.add("dark_steel", KitMesh.bevel_cylinder(0.15, 0.03, 0.01, 12), t * Transform3D(Basis(), Vector3(0, 2.78, 0)))
+	a.add(col, KitMesh.lathe(PackedVector3Array([Vector3(0, 2.84, 0), Vector3(0.24, 2.84, 0.40), Vector3(0.24, 2.87, 0.40), Vector3(0.02, 3.24, 0.24), Vector3(0, 3.25, 0)]), 16), t)
+
+
 # --- Raft hub ------------------------------------------------------------------------------------------
 
 ## A lived-in shack on a deck: bevelled walls with corrugation ribs, a pitched roof with overhang
@@ -592,8 +669,8 @@ static func shack(env: Node, a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitM
 		var wn: Vector3 = w[1]
 		var yaw_d: float = rad_to_deg(atan2(wn.x, wn.z))
 		box(a, o, bs, wp + wn * 0.05, Vector3(1.2, 1.0, 0.12), m(env, trim), Vector3(0, yaw_d, 0))
-		box(a, o, bs, wp + wn * 0.1, Vector3(0.95, 0.75, 0.06), m(env, "glass"), Vector3(0, yaw_d, 0), 0.01)
-		box(grn, o, bs, wp + wn * 0.13, Vector3(0.9, 0.7, 0.03), m(env, "glass_lit"), Vector3(0, yaw_d, 0), 0.01)
+		# The kit's sash pane: a room behind it once there is power, dust and cracks before.
+		a.add("sash", KitMesh.quad(Vector2(0.95, 0.75)), Transform3D(bs * Basis(Vector3.UP, atan2(wn.x, wn.z)), o + bs * (wp + wn * 0.125)))
 		box(a, o, bs, wp + wn * 0.18 + Vector3(0, -0.56, 0), Vector3(1.4, 0.1, 0.28), m(env, trim), Vector3(0, yaw_d, 0))
 		var side: Vector3 = wn.cross(Vector3.UP)
 		for s2: float in [-1.0, 1.0]:
@@ -630,9 +707,9 @@ static func platform(env: Node, a: KitMesh.Builder, o: Vector3, bs: Basis, c: Ve
 		x += w
 		i += 1
 	box(a, o, bs, c + Vector3(0, y - 0.3, 0), Vector3(sx - 0.4, 0.3, sz - 0.4), m(env, "dark"), Vector3.ZERO, 0.05)
-	# The Mk V nose gear stands directly over the centre float. Sink
-	# its 85 cm steel collars below the boards on the three landing pads.
-	var float_y := y - 0.9 if landing else TidewellEnv.SEA_Y + 0.15
+	# The floats' 85 cm steel collars stay under the boards: riding at sea level they came up
+	# through every deck, and the Mk V's nose gear stands right over the middle one.
+	var float_y: float = minf(TidewellEnv.SEA_Y + 0.15, y - 0.9)
 	for sd: float in [-1.0, 1.0]:
 		side_wall(a, o, bs, c + Vector3(0, y - 0.45, sd * (sz * 0.5 - 0.05)), Vector3(0, 0, sd), sx, 0.5, m(env, "timber2"), {"panel": Vector2(2.0, 0.5), "depth": 0.1})
 		side_wall(a, o, bs, c + Vector3(sd * (sx * 0.5 - 0.05), y - 0.45, 0), Vector3(sd, 0, 0), sz, 0.5, m(env, "timber2"), {"panel": Vector2(2.0, 0.5), "depth": 0.1})
@@ -710,7 +787,7 @@ static func raft(env: Node) -> void:
 	for sd: float in [-1.0, 1.0]:
 		box(a, o, bs, bw_c + Vector3(sd * 1.0, y - 0.22, 0), Vector3(0.18, 0.2, bw_len), m(env, "timber2"))
 		rail(a, o, bs, [bw_a + Vector3(sd * 1.25, y, -0.2), bw_a + Vector3(sd * 1.25, y, bw_len - 0.2)] as Array[Vector3], 0.95, m(env, "ledger"), 0.035)
-	pipe(a, o, bs, bw_c + Vector3(-1.3, TidewellEnv.SEA_Y + 0.15, 0), bw_c + Vector3(1.3, TidewellEnv.SEA_Y + 0.15, 0), 0.6, m(env, "orange"), 14)
+	pipe(a, o, bs, bw_c + Vector3(-1.3, y - 0.75, 0), bw_c + Vector3(1.3, y - 0.75, 0), 0.6, m(env, "orange"), 14)
 	solid_box(always, o, bs, bw_c + Vector3(0, y - 0.6, 0), Vector3(2.6, 1.2, bw_len), Vector3.ZERO, PhysLayers.WORLD)
 	# Slipway off the small module into the sea (Lumi and bots can get up here).
 	var sp := Vector3(-14.0, 0, 7.5)
@@ -804,24 +881,95 @@ static func raft(env: Node) -> void:
 			var s: float = rng.randf_range(0.3, 0.5)
 			_plant(plants, bs, o + bs * (pp + Vector3(-0.5 + j * 0.5, 0.60, 0)), 1.12, s * 2.0)
 	_salt_grass(env, plants)
-	var bulb := SphereMesh.new()
-	bulb.radius = 0.08
-	bulb.height = 0.16
-	bulb.radial_segments = 8
-	bulb.rings = 4
 	for seg: Array in [[Vector3(-9.0, y + 3.3, 6.0), Vector3(0.0, y + 3.3, 6.0)], [Vector3(0.0, y + 3.3, 6.0), Vector3(9.0, y + 3.3, 6.0)], [Vector3(9.0, y + 3.3, 6.0), Vector3(12.0, y + 3.3, -9.0)]]:
-		for k: int in 10:
-			var t: float = (float(k) + 0.5) / 10.0
-			add_mesh(grn, m(env, "lamp_warm"), bulb, Transform3D(bs, o + bs * ((seg[0] as Vector3).lerp(seg[1], t) - Vector3(0, sin(t * PI) * 0.6, 0))))
-	# Future: a white canopy sail on slim masts over the main deck.
+		light_string(env, grn, o, bs, seg[0], seg[1], 10, 0.6)
+	# Future: a white shade sail between three slim masts over the main deck.
+	var tops: Array[Vector3] = []
 	for k: int in 3:
 		var ang: float = TAU * k / 3.0
-		pipe(fut, o, bs, Vector3(cos(ang) * 8.0, y, sin(ang) * 5.5), Vector3(cos(ang) * 8.0, y + 6.5, sin(ang) * 5.5), 0.12, m(env, "white"), 10)
-	add_mesh(fut, m(env, "white"), env.call("_blob_slab", 12, 0.12, 1.0, 3), Transform3D(bs * Basis.from_euler(Vector3(4, 30, 0) * (PI / 180.0)) * Basis.from_scale(Vector3(10.0, 0.08, 7.5)), o + bs * Vector3(0, y + 6.6, 0)))
+		var foot := Vector3(cos(ang) * 8.0, y, sin(ang) * 5.5)
+		tops.append(foot + Vector3(0, 6.9 if k == 0 else 5.9, 0))
+		pipe(fut, o, bs, foot, tops[k], 0.1, m(env, "white"), 12)
+	shade_sail(fut, o, bs, tops)
 	flush(env, a, "always")
 	flush(env, ruin, "ruin")
 	flush(env, grn, "green")
 	flush(env, fut, "future")
+
+
+## A string of warm bulbs from p to q (local): a sagging wire, a socket and a round bulb each step.
+static func light_string(env: Node, grn: KitMesh.Builder, o: Vector3, bs: Basis, p: Vector3, q: Vector3, n: int, sag: float) -> void:
+	var hang := func(t: float) -> Vector3:
+		return o + bs * (p.lerp(q, t) - Vector3(0, sin(t * PI) * sag, 0))
+	var wire := PackedVector3Array()
+	for k: int in 13:
+		wire.append(hang.call(k / 12.0))
+	grn.tube("rubber", wire, 0.012, 4)
+	for k: int in n:
+		hung_bulb(env, grn, hang.call((float(k) + 0.5) / n))
+
+
+## One socket and round bulb hanging from `at` on a wire.
+static func hung_bulb(env: Node, grn: KitMesh.Builder, at: Vector3) -> void:
+	grn.add("rubber", KitMesh.bevel_cylinder(0.026, 0.07, 0.006, 8), Transform3D(Basis(), at - Vector3(0, 0.075, 0)))
+	grn.add(m(env, "bulb"), KitMesh.lathe(PackedVector3Array([Vector3(0, -0.2, 0), Vector3(0.036, -0.19, 0), Vector3(0.057, -0.15, 0), Vector3(0.05, -0.11, 0), Vector3(0.024, -0.07, 0)]), 10), Transform3D(Basis(), at))
+
+
+## A cloth shade sail stretched between three mast tops (local): hollow edges with a rope sewn in,
+## a little belly, and a line from each corner to its mast.
+static func shade_sail(bt: KitMesh.Builder, o: Vector3, bs: Basis, tops: Array[Vector3]) -> void:
+	var mid: Vector3 = (tops[0] + tops[1] + tops[2]) / 3.0
+	var c: Array[Vector3] = []
+	for t: Vector3 in tops:
+		c.append(t.lerp(mid, 0.09) - Vector3(0, 0.12, 0))
+		bt.rod("steel", o + bs * (t - Vector3(0, 0.06, 0)), o + bs * c[-1], 0.016, 5)
+	var at := func(a: float, b: float) -> Vector3:
+		var w: Array[float] = [1.0 - a - b, a, b]
+		var p: Vector3 = c[0] * w[0] + c[1] * w[1] + c[2] * w[2]
+		for i: int in 3:
+			var hollow: float = 4.0 * w[(i + 1) % 3] * w[(i + 2) % 3] * pow(1.0 - w[i], 3.0)
+			p += (c[i] - (c[(i + 1) % 3] + c[(i + 2) % 3]) * 0.5) * Vector3(1, 0.3, 1) * 0.2 * hollow
+		return p - Vector3(0, w[0] * w[1] * w[2] * 12.0, 0)
+	const N: int = 14
+	var v := PackedVector3Array()
+	var nn := PackedVector3Array()
+	var cc := PackedColorArray()
+	var uv := PackedVector2Array()
+	var idx := PackedInt32Array()
+	for face: int in 2:
+		var row: Array[int] = []
+		for i: int in N + 1:
+			row.append(v.size())
+			for j: int in N + 1 - i:
+				var a: float = float(i) / N
+				var b: float = float(j) / N
+				var du: Vector3 = at.call(a + 0.01, b) - at.call(a - 0.01, b)
+				var dv: Vector3 = at.call(a, b + 0.01) - at.call(a, b - 0.01)
+				var n: Vector3 = du.cross(dv).normalized()
+				if n.y < 0.0:
+					n = -n
+				n = n if face == 0 else -n
+				v.append(at.call(a, b) as Vector3 + n * 0.006)
+				nn.append(n)
+				cc.append(Color(0, 1, 0.5))
+				uv.append(Vector2(a, b))
+		for i: int in N:
+			for j: int in N - i:
+				var tris: Array = [[row[i] + j, row[i + 1] + j, row[i] + j + 1]]
+				if j < N - i - 1:
+					tris.append([row[i + 1] + j, row[i + 1] + j + 1, row[i] + j + 1])
+				for t: Array in tris:
+					# Godot's front faces run clockwise.
+					var out: Vector3 = (v[t[1]] - v[t[0]]).cross(v[t[2]] - v[t[0]])
+					idx.append_array([t[0], t[1], t[2]] if out.dot(nn[t[0]]) < 0.0 else [t[0], t[2], t[1]])
+	bt.add("pad:#e6e3da", [v, nn, cc, uv, idx], Transform3D(bs, o), 0.5, 0.0)
+	for i: int in 3:
+		var hem := PackedVector3Array()
+		for k: int in N + 1:
+			var f: float = float(k) / N
+			var ab: Vector2 = [Vector2(f, 0), Vector2(1.0 - f, f), Vector2(0, 1.0 - f)][i]
+			hem.append(o + bs * (at.call(ab.x, ab.y) as Vector3))
+		bt.tube("pad:#c9c3b4", hem, 0.022, 5)
 
 
 # === Seas building helpers (on top of KitMesh / KitProps; the kit has no hulls, trusses or
