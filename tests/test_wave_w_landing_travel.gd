@@ -84,3 +84,20 @@ func test_blink_built_on_the_second_planet_is_there_on_the_way_back() -> void:
 	YardBuilds.mark_built(CameraBot.ID)
 	_fly(0)
 	assert_true(CameraBot.available())
+
+
+func test_a_new_planet_does_not_teach_the_first_lessons_again() -> void:
+	for id: String in ["map_seen", "map_hint", "map_turned", "bale_howto"]:
+		GameState.flags[id] = true
+	Codex.unlock("junk:glass")
+	assert_ne(Codex.introduce(["junk:glass"] as Array[String]), "", "the Codex is explained at the first find")
+	GameState.flags["codex_lesson"] = ""  # the player has opened the book
+	_fly(1)
+	assert_eq(Codex.introduce(["junk:glass"] as Array[String]), "", "and never again")
+	assert_true(GameState.flags.get("map_turned", false), "nor how the map turns")
+	assert_true(GameState.flags.get("bale_howto", false), "nor how a bale is made")
+	GameState.stats["hexes_cleaned"] = 2
+	_said.clear()
+	var layers: OrbitLayers = autofree(OrbitLayers.new())
+	layers._map_hint(0, Vector3.ZERO, BigNum.zero())
+	assert_eq(_said, [] as Array[String], "nor which key opens the map")
