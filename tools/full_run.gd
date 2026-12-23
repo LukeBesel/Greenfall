@@ -295,9 +295,17 @@ static func _play() -> void:
 			SaveManager.finish_write()
 			return
 		var goal: float = minf(_pct() + 0.0025, gate)
-		await Towns._clean_until(func() -> bool: return _pct() >= goal or not _next_buy().is_empty(), "to %.2f%%" % (goal * 100.0))
+		await Towns._clean_until(func() -> bool: return _pct() >= goal or not _next_buy().is_empty() or _card_tv() != null or _card_robot() != "", "to %.2f%%" % (goal * 100.0))
 		if not _ok("cleaning"):
 			return
+		if _card_tv() != null:
+			await _watch_tv()
+			if not _ok("the old TV"):
+				return
+		if _card_robot() != "":
+			await _release(_card_robot())
+			if not _ok("the finished robot"):
+				return
 		var n: int = 0
 		while not _next_buy().is_empty() and n < 6:
 			n += 1
@@ -316,6 +324,46 @@ static func _play() -> void:
 			if not _ok("reload"):
 				return
 	await _ending()
+
+
+## What the goal card asks for beside its own meter.
+static func _card() -> Dictionary:
+	return WalkOpening._ob.current().get("_launch_work", {})
+
+
+## The old TV the goal card leads to now, or null.
+static func _card_tv() -> VisionTvs:
+	if _card().get("cue", "") != "vision":
+		return null
+	return WalkOpening._so.hub_frame.node(VisionTvs.HOST_KEY) as VisionTvs
+
+
+## The finished robot the goal card asks Lumi to let out at the local Bot Bay, or "".
+static func _card_robot() -> String:
+	var order: Dictionary = _fleet().bay_orders().get(str(_at()), {})
+	if order.is_empty() or float(order.get("left", 0.0)) > 0.0:
+		return ""
+	return str(order.type)
+
+
+static func _release(model: String) -> void:
+	var at: int = _at() if _at() > 0 else -1
+	await Towns._walk(BotBay.of(WalkOpening._w, str(_at()) if _at() > 0 else BotBay.HOME).stand_point(), "the Bot Bay", 4.0)
+	await WalkOpening._open_bay(at)
+	if WalkOpening._fails.is_empty():
+		await WalkOpening._click_tag("build_" + model, at)
+		WalkOpening._check(_card_robot() == "", "the finished %s is out of the Bay at %.1f min" % [model, FullRunLog.now_min()])
+	await WalkOpening._close_bay(at)
+
+
+static func _watch_tv() -> void:
+	var host := _card_tv()
+	var id: String = host.vision_id
+	await Towns._walk(host.tv.global_position, "the old TV", 2.0)
+	if WalkOpening._fails.is_empty():
+		await WalkOpening._tap("interact")
+		await WalkOpening._wait(func() -> bool: return VisionTvs.is_found(id) and not StoryScene.busy(WalkOpening._w), 90.0)
+	WalkOpening._check(VisionTvs.is_found(id), "watched the old TV '%s' at %.2f%%, %.1f min" % [id, _pct() * 100.0, FullRunLog.now_min()])
 
 
 # --- Buying ------------------------------------------------------------------------------------
@@ -352,6 +400,9 @@ static func _next_buy() -> Dictionary:
 	if bay != null and not fleet.bay_orders().has(bay.key):
 		var want: Dictionary = WANT_HOME if _at() == 0 else WANT
 		for model: String in want:
+			# --full-run-card-robots: at the river, only a robot the goal card asks for (a player who hires nobody unasked).
+			if DevHooks.has("full-run-card-robots") and _at() == 0 and not Bellford.bridge_fixed() and _card().get("bay", "") != "build_" + model:
+				continue
 			if fleet.can_build(model) and _local(model) < int(want[model]):
 				out.append({"kind": "robot", "id": "build_" + model, "price": {"cubes": fleet.build_cost(model).to_float(), "parts": fleet.build_parts(model).to_float()}})
 	if bay != null:
