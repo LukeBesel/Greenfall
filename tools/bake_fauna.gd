@@ -12,7 +12,7 @@ func _initialize() -> void:
 	var only: PackedStringArray = OS.get_cmdline_user_args()
 	if only.is_empty() or "shared" in only:
 		_write(models, models.IDS, models.BAKED)
-	for pid: String in PlanetCfg.ids(true):
+	for pid: String in load("res://core/planet_cfg.gd").ids(true):  # loaded now: named in the script it would compile before the autoloads are in
 		var ids: Array = models.own_ids(pid)
 		if not ids.is_empty() and (only.is_empty() or pid in only):
 			_write(models, ids, models.OWN_BAKED % pid)
