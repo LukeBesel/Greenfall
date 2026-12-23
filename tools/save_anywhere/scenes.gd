@@ -1,12 +1,12 @@
 extends RefCounted
 ## The scripted moments of tools/save_anywhere/save_anywhere.gd (--save-anywhere=scenes): each scene
 ## brings the game to one, and takes a save there. STAGED: the money is given and Lumi is set down.
-## --sa-only=a,b picks scenes by name; "switch" (Ochre), "answer" (Tidewell), "finish" (with
+## --sa-only=a,b picks scenes by name; "switch" (Ochre), "answer" (Tidewell), "bridge" (Verdance), "finish" (with
 ## --planet-restore=5), "planet" (a flight to another planet and back) and "ending" are only played
 ## when named.
 
 const Main := preload("res://tools/save_anywhere/save_anywhere.gd")
-const SCENES: Array[String] = ["screens", "buy", "carry", "heap", "lake", "jump", "sled", "belt", "hop", "vision"]
+const SCENES: Array[String] = ["screens", "buy", "carry", "heap", "lake", "jump", "sled", "belt", "hop", "vision", "inside"]
 
 
 static func run() -> void:
@@ -142,18 +142,41 @@ func _carry() -> void:
 	Main.snap("putting bales down")
 
 
+## On the highest trash pile near Lumi, on its slope, and in the middle of it.
 func _heap() -> void:
-	var f: SphereField = Main.so.globe.field
-	var at: int = f.hex_at_exact(lumi().global_position)
-	var best: int = -1
-	for c: int in Main.so.globe.grid.cells_within(Main.so.globe.grid.centers[at], 180.0):
-		if not f.is_water(c) and not f.is_clean(c) and (best < 0 or f.removed_fraction(c) < f.removed_fraction(best)):
-			best = c
-	if best < 0:
+	var g: OrbitPlanet = Main.so.globe
+	await _to_piles()
+	var top: TrashPiles.Pile = null
+	for p: TrashPiles.Pile in g.field.all_piles:
+		if p != null and not g.field.piles_of(p.cell).is_empty() and p in g.field.piles_of(p.cell) and (top == null or p.top > top.top) \
+				and g.grid.centers[p.cell].distance_to(lumi().global_position.normalized()) * 1500.0 < 160.0:
+			top = p
+	if top == null:
+		print("%s no pile here" % Main.TAG)
 		return
-	put(best, 5.0)
-	await _s(2.5)
-	Main.snap("on top of a heap (%.2f m)" % Main.so.globe.surface.altitude(lumi().global_position))
+	var c: Vector3 = g.field.pile_transform(top.cell, top.shape).origin
+	var up: Vector3 = c.normalized()
+	for e: Array in [["top", up * (top.top + 0.8)], ["slope", up * (top.top + 0.8) + up.cross(Vector3.RIGHT).normalized() * top.reach * 0.5], ["middle", up * 0.1]]:
+		lumi().place_on_sphere(c + (e[1] as Vector3), lumi().forward(), true)
+		await _s(0.3 if e[0] == "middle" else 2.0)
+		var alt: float = g.surface.altitude(lumi().global_position)
+		Main.snap("on a pile of %.1f m, %s (he stands %.2f m high)" % [top.top, e[0], alt])
+
+
+## Lumi to the nearest dirty ground, so that its piles are built.
+func _to_piles() -> void:
+	var g: OrbitPlanet = Main.so.globe
+	var best: int = -1
+	var d: float = 1.0e9
+	for c: int in g.grid.cell_count():
+		if not g.field.is_water(c) and not g.field.is_clean(c):
+			var m: float = g.grid.centers[c].distance_squared_to(lumi().global_position.normalized())
+			if m < d:
+				d = m
+				best = c
+	if best >= 0:
+		put(best, 3.0)
+		await _s(5.0)
 
 
 func _lake() -> void:
@@ -247,6 +270,7 @@ func _planet() -> void:
 	var from: int = Homeward.current_planet()
 	var to: int = from - 1 if from > 0 else 1
 	Main.snap("before the flight to planet %d" % to)
+	var before: Dictionary = Main.Books.live(Main.so)
 	for k: int in [to, from]:
 		var old: SliceOrbit = Main.so
 		old.sites.launch_planet(Homeward.PLANET_BASE - k)
@@ -260,6 +284,8 @@ func _planet() -> void:
 		await _quiet()
 		await _s(3.0)
 		Main.snap("landed on planet %d" % k)
+	for d: String in Main.Books.differs(before, Main.Books.live(Main.so)):
+		print("%s   there and back: %s" % [Main.TAG, d])
 
 
 func _ending() -> void:
@@ -303,3 +329,51 @@ func _finish() -> void:
 	for i: int in 14:
 		await _s(3.0)
 		Main.snap("planet's finish, %d s in" % (i * 3 + 3))
+
+
+## Lumi set down where he should not be able to stand: in the middle of the yard's machines and of
+## the base, under the ground, and on the smallest dry spot in a lake.
+func _inside() -> void:
+	var st: Stations = w().get("stations") as Stations
+	var g: OrbitPlanet = Main.so.globe
+	var spots: Dictionary = {}
+	for k: String in ["conveyor", "recycler", "baler", "depot"]:
+		if st != null and st.get(k) is Node3D:
+			spots["inside the " + k] = (st.get(k) as Node3D).global_position
+	if w().get("hub") is Node3D:
+		spots["inside the base"] = (w().get("hub") as Node3D).global_position
+	spots["2 m under the ground"] = lumi().global_position - lumi().global_position.normalized() * 2.0
+	var best: int = -1
+	var least: int = 7
+	for c: int in g.grid.cell_count():
+		if g.field.is_water(c):
+			continue
+		var dry: int = 0
+		for n: int in g.grid.cells_within(g.grid.centers[c], 24.0):
+			dry += 0 if g.field.is_water(n) else 1
+		if dry < least:
+			least = dry
+			best = c
+	if best >= 0 and least < 4:
+		spots["on an islet"] = g.terrain.ground(g.grid.centers[best])
+	for k: String in spots:
+		lumi().place_on_sphere(spots[k], lumi().forward(), true)
+		await _f(2)
+		Main.snap(k)
+		await _s(0.5)
+
+
+## Bellford's bridge: repaired in this frame with Lumi at its controls, then Lumi on the deck.
+func _bridge() -> void:
+	if not Bellford.active() or Bellford.inst.bridge == null:
+		print("%s no bridge here" % Main.TAG)
+		return
+	var br: BellfordBridge = Bellford.inst.bridge
+	lumi().place_on_sphere(Bellford.repair_spot(), lumi().forward())
+	await _s(0.5)
+	if not Bellford.bridge_fixed():
+		Bellford.inst._fix(false)
+	Main.snap("the bridge repaired, same frame")
+	lumi().place_on_sphere(br.to_global(Vector3(br.length * 0.5, br.deck_h(br.length * 0.5) + 0.3, 0.0)), lumi().forward(), true)
+	await _s(0.4)
+	Main.snap("in the middle of the bridge (%s)" % ("on deck" if br.on_deck(lumi().global_position) else "beside it"))

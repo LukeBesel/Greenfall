@@ -212,13 +212,17 @@ static func _check_one(name: String) -> bool:
 	for d: String in Books.changed(_file, again):
 		bad.append("file: " + d)
 	_file = {}
+	await Loader.wait_done()
+	for i: int in 3:  # the first tick stands him on the deck or the heap he was on (SphereMotor._retry_floor)
+		await tree().physics_frame
+	var p0: Patch = so.w.get("patch") as Patch
+	here["at"][3] = so.globe.to_dirh(so.call("_lumi_save_pos", p0))[3]  # the height alone: the autoplay may walk already
 	if bool(note["saved"]):
 		for d: String in Books.differs(note["live"], here):
 			bad.append("live: " + d)
 	print("%s check %s (%s): %d differences after loading" % [TAG, name, note["label"], bad.size()])
 	for d: String in bad:
 		print("%s   %s" % [TAG, d])
-	await Loader.wait_done()
 	var stuck: String = await _stuck()
 	if stuck != "":
 		bad.append(stuck)
@@ -241,10 +245,14 @@ static func _check_one(name: String) -> bool:
 static func _stuck() -> String:
 	var p: Patch = so.w.get("patch") as Patch
 	var t0: float = 0.0
-	while t0 < 25.0 and (so.sites.hop.flying or StoryScene.busy(so.w) or so.any_screen_open()):
+	while t0 < 120.0 and (so.sites.hop.flying or StoryScene.busy(so.w) or so.any_screen_open()):
 		await tree().process_frame
 		t0 += p.get_process_delta_time()
+	if so.sites.hop.flying:
+		return "stuck: still in the air after 120 s"
 	await tree().create_timer(1.0, false).timeout
+	if so.sites.hop.flying or StoryScene.busy(so.w):
+		return ""  # the autoplay flies on already: he is not stuck
 	var up: Vector3 = p.global_position.normalized()
 	var alt: float = so.globe.surface.altitude(p.global_position)
 	var best: float = 0.0

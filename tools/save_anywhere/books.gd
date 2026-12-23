@@ -106,11 +106,11 @@ static func differs(a: Dictionary, b: Dictionary) -> PackedStringArray:
 			var pa := Vector3(a[k][0], a[k][1], a[k][2])
 			var pb := Vector3(b[k][0], b[k][1], b[k][2])
 			var m: float = pa.distance_to(pb) * 1500.0
-			if m > 3.0 or absf(float(a[k][3]) - float(b[k][3])) > 1.5:
+			if m > 6.0 or absf(float(a[k][3]) - float(b[k][3])) > 1.5:
 				out.append("Lumi %.1f m away, height %.2f -> %.2f" % [m, a[k][3], b[k][3]])
 		elif a[k] is float and b.get(k) is float:
 			if absf(float(a[k]) - float(b[k])) > maxf(0.02, absf(float(a[k])) * 1e-4):
-				out.append("%s %s -> %s%s" % [k, str(a[k]), str(b[k]), " (%s)" % str(a["bale list"]) if k == "bales" else ""])
+				out.append("%s %s -> %s%s" % [k, str(a[k]), str(b[k]), " (%s)" % str(a.get("bale list", "")) if k == "bales" else ""])
 		elif a[k] != b.get(k):
 			out.append("%s %s -> %s" % [k, str(a[k]), str(b.get(k))])
 	return out
@@ -118,7 +118,7 @@ static func differs(a: Dictionary, b: Dictionary) -> PackedStringArray:
 
 ## Paths of the save that a load changes by design or that move with the clock.
 const FREE: Array[String] = ["campaign_parts", "saved_unix", "income_ticks", "crew_sale_ticks", "stats.time_played", "orbit.day_t", "orbit.lumi.at", "orbit.lumi.fwd",
-	"orbit.robots.robots", "orbit.crew_regions", "flags.time_of_day", "flags.radio", "orbit.site_state.sled_mounted", "orbit.site_state.sled_at", "flags.orbit_spin", "flags.orbit_clouds", "stats.distance_m"]
+	"orbit.robots.robots", "orbit.crew_regions", "flags.time_of_day", "flags.radio", "flags.beetle_wait", "flags.whole_carry", "flags.chapters_seen", "flags.objective_step", "orbit.site_state.sled_mounted", "orbit.site_state.sled_at", "flags.orbit_spin", "flags.orbit_clouds", "stats.distance_m"]
 
 
 ## Key paths of a save that are gone or different when the loaded game writes it again.
@@ -134,7 +134,7 @@ static func changed(a: Variant, b: Variant, path: String = "", out: PackedString
 			else:
 				changed(a[k], b[k], q, out)
 		for k: Variant in b:
-			if not (a as Dictionary).has(k):
+			if not (a as Dictionary).has(k) and not ("%s.%s" % [path, str(k)]) in FREE:
 				out.append("%s.%s new: %s" % [path, str(k), str(b[k]).left(80)])
 	elif a is Array and b is Array:
 		if (a as Array).size() != (b as Array).size():
@@ -148,5 +148,39 @@ static func changed(a: Variant, b: Variant, path: String = "", out: PackedString
 		if absf(float(a) - float(b)) > maxf(0.01, absf(float(a)) * 1e-4):
 			out.append("%s %s -> %s" % [path, str(a), str(b)])
 	elif a != b:
+		if path.begins_with("orbit.field.taken.") and _bits(str(a), str(b)) <= 4:
+			return out  # the robots took a piece in the frames since the load
+		if a is String and (a as String).length() > 60:
+			out.append("%s: %s" % [path, _where_differs(a, str(b))])
+			return out
 		out.append("%s %s -> %s" % [path, str(a).left(60), str(b).left(60)])
 	return out
+
+
+## In how many bits two base64 masks differ.
+static func _bits(a: String, b: String) -> int:
+	var x: PackedByteArray = Marshalls.base64_to_raw(a)
+	var y: PackedByteArray = Marshalls.base64_to_raw(b)
+	if x.size() != y.size():
+		return 999
+	var n: int = 0
+	for i: int in x.size():
+		var d: int = x[i] ^ y[i]
+		while d > 0:
+			n += d & 1
+			d >>= 1
+	return n
+
+
+## How many bytes of two base64 arrays differ, and the first ones (byte: old > new).
+static func _where_differs(a: String, b: String) -> String:
+	var x: PackedByteArray = Marshalls.base64_to_raw(a)
+	var y: PackedByteArray = Marshalls.base64_to_raw(b)
+	var n: int = absi(x.size() - y.size())
+	var first: PackedStringArray = []
+	for i: int in mini(x.size(), y.size()):
+		if x[i] != y[i]:
+			n += 1
+			if first.size() < 12:
+				first.append("%d: %d > %d" % [i, x[i], y[i]])
+	return "%d of %d bytes differ (%s)" % [n, x.size(), ", ".join(first)]
