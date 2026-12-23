@@ -833,6 +833,32 @@ func _move_to(pid: int, d: Vector3) -> void:
 	_seat(pid, d)
 
 
+## Set by the view: Callable(pile, on) -> each piece's rest height by the meshes it draws, or an
+## empty array where it does not draw the heap (SphereJunkView.settle_pile).
+var heap_settle: Callable
+
+
+## A heap's piece moves `by` m along the ground (cell frame) as the heap spreads (HeapSettle.spread).
+func shift_heap_piece(p: TrashPiles.Pile, i: int, by: Vector2) -> void:
+	var pid: int = p.pids[i]
+	p.at[i] += by
+	var ctr: Vector3 = grid.centers[p.cell]
+	var f: Basis = SphereGrid.frame(ctr)
+	var to: Vector2 = Vector2(p.shape.x, p.shape.y) + p.at[i]
+	_move_to(pid, (ctr + (f.x * to.x + f.z * to.y) / grid.radius_m).normalized())
+
+
+## Every heap of the cell stacked again (the view has just shown it: by the drawn shapes now).
+func restack_cell(cell: int) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	if (hex_piles[cell] as Array).is_empty():
+		return out
+	for p: TrashPiles.Pile in piles_of(cell):
+		if not p.pids.is_empty():
+			out.append_array(_restack(p))
+	return out
+
+
 ## Stacks a heap's pieces again (TrashPiles.stack) and seats the ones whose height changed.
 ## lean: a new heap, its pieces also tip with the side they lie on. Returns the pieces that moved.
 func _restack(p: TrashPiles.Pile, lean: bool = false) -> PackedInt32Array:
@@ -843,7 +869,11 @@ func _restack(p: TrashPiles.Pile, lean: bool = false) -> PackedInt32Array:
 	for i: int in p.pids.size():
 		var pid: int = p.pids[i]
 		on[i] = 1 if piece_alive[pid] == 1 and piece_embed[pid] > 0.0 and _piece_pile.get(pid) == p else 0
-	var rest: PackedFloat32Array = TrashPiles.stack(p, on)
+	# By the shapes that are drawn where the view shows the heap (HeapSettle), else by discs.
+	var rest: PackedFloat32Array = heap_settle.call(p, on) if heap_settle.is_valid() and not lean else PackedFloat32Array()
+	p.exact = rest.size() == on.size()
+	if not p.exact:
+		rest = TrashPiles.stack(p, on)
 	var f: Basis = SphereGrid.frame(grid.centers[p.cell])
 	for i: int in p.pids.size():
 		if on[i] == 0:

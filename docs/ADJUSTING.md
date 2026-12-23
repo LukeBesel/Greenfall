@@ -426,8 +426,10 @@ Rules the code keeps (planet/sphere/sphere_motor.gd, player/patch.gd):
 A pile is the hex's own pieces lying on each other: nothing is drawn that cannot be scooped, and what a hex holds and pays is the same with or without piles.
 - `sizes.*.share`: the part of the hex's pieces a pile takes. Changing it reshuffles what lies where in every hex (the piece draws shift), so check `tests/test_opening_pace.gd` after.
 - `repose` (0.7): the steepest a pile's side stands, rise per metre. Higher = taller, narrower piles.
-- `aspect` (0.45) and `bunch` (1.0): how narrow the pieces are dropped before they slide, and how much they are drawn to the middle.
-- `piece_scale` (1.6) and `fill_room` (0.92): a pile's whole stack is drawn larger, up to `piece_scale` times, until it fills this part of the ground kept for it (`sizes.*.radius`). This is what makes a pile big. Looks only.
+- `aspect` (2.0) and `bunch` (1.0): how narrow the pieces are dropped before they slide, and how much they are drawn to the middle.
+- `piece_scale` (1.6) and `fill_room` (0.85): a pile's whole stack is drawn larger, up to `piece_scale` times, until it fills this part of the ground kept for it (`sizes.*.radius`). This is what makes a pile big. Looks only.
+- `slide` (0.8): when a pile is first drawn its pieces slide sideways wherever they could lie lower by more than this per metre, so no thin towers stand. Lower = flatter piles.
+- What is drawn decides how pieces lie (`planet/orbit/heap_settle.gd`): each comes down until its real mesh rests on the real meshes under it. `tests/test_heap_settle.gd` measures every piece and fails when one hangs over 10 cm.
 - `skirt_pull` (2.2): how tightly the loose litter round a pile lies to its foot.
 - Pieces above settle when one under them goes, only near Lumi; far piles are settled when he comes near.
 - Big loose junk (a machine, a set, a full bag) is solid near Lumi too: `planet/orbit/junk_solids.gd`, `MIN_WIDE_M` and `MIN_BULK_M3` decide what counts as big, `BODIES` (12) how many at once.

@@ -12,7 +12,7 @@ const CLEAR_M: float = 0.5  # free ground kept between a heap's foot and walls, 
 const TRIES: int = 10
 const GRID_M: float = 0.2     # the height map a heap is stacked on: one cell
 const GRID_MAX: int = 56
-const PRESS: float = 0.8      # the share of its thickness a piece adds to the heap: they bed into each other
+const PRESS: float = 0.35      # the share of its thickness a piece adds to the heap: they bed into each other
 const SINK_M: float = 0.02    # and it is pressed this far into what it lies on
 const REST_K: float = 0.6     # a piece rests on the highest thing under this share of its footprint
 const COVER_K: float = 0.9    # and carries what lands on this share of it
@@ -39,6 +39,12 @@ class Pile:
 	var half: float = 0.0
 	var heights := PackedFloat32Array()
 	var dirty: bool = false             # pieces went since it was stacked (SphereField.resettle)
+	var shapes: Array = []              # per piece: its drawn shape on the map (HeapSettle.Shape), null until looked at
+	var exact: bool = false             # stacked by the drawn shapes (HeapSettle), not by discs
+	var spread: bool = false            # its pieces have slid to where they lie (HeapSettle.spread, once)
+	var spread_at: int = 0              # the piece that goes on with (a few a frame)
+	var ex_n: int = 0                   # the map the shapes are laid on (HeapSettle.size)
+	var ex_half: float = 0.0
 
 	func spec() -> Dictionary:
 		return TrashPiles.kind_of(kind)
