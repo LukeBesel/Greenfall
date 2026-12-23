@@ -738,6 +738,7 @@ static func _tank(s: RimeHubSite, a: KitMesh.Builder, x: float, z: float, yaw: f
 ## lanterns on poles across the ice; a little timber lantern tower at the shore.
 static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: KitMesh.Builder, f: KitMesh.Builder) -> void:
 	var lc: Vector3 = G(s, 22.0, 3.0)
+	lc.y = 0.0  # the ice keeps its own height over the globe: a hand above the snow it would hide feet
 	var lr: float = 14.0
 	# The ice sheet: the pool surface frozen over (thaw stays 0: the lake never opens), big and
 	# flat just proud of the snow, with a frosted, snow-banked rim.
