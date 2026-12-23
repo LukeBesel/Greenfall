@@ -194,7 +194,7 @@ func _build() -> void:
 		c.queue_free()
 	_planet_nodes.clear()
 	_spot_t.clear()
-	_drag = false  # a new look never starts turning, whatever became of the last one's button (see _notification)
+	_drag = false  # closed with the button still down: its release never came (see _notification)
 	_gather()
 	var size: Vector2 = _root.get_viewport_rect().size
 	_vp = SubViewport.new()
@@ -869,8 +869,8 @@ func _on_view_input(ev: InputEvent) -> void:
 		_yaw -= (ev as InputEventMouseMotion).relative.x * 0.005
 
 
-## A button let go in another window turns nothing here. The engine lets go for a control that is hidden
-## or whose window loses the focus (Viewport._drop_mouse_focus); this does not depend on it.
+## A button let go in another window: its release never comes here. The engine lets go for a control that
+## is hidden or whose window loses the focus, but keeps that event from scripts (Control._call_gui_input).
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
 		_drag = false
