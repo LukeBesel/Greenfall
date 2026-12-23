@@ -43,8 +43,8 @@ const FLATS: Dictionary = {
 	"hub_lake": [[22.0, 3.0, 16.0], [9.5, -13.0, 2.6], [-15.0, -10.0, 5.0], [-14.0, 11.0, 4.5], [12.0, 17.5, 2.0]],
 	"hub_melt": [[0.0, -21.0, 11.0], [17.0, -6.0, 6.0], [-17.0, 2.0, 5.0], [-13.0, 15.0, 5.0], [15.0, 12.0, 4.0], [-13.5, -16.0, 2.6], [14.0, 16.5, 3.0]],
 	"hub_borehole": [[2.0, -23.0, 10.5], [-17.0, -6.0, 5.5], [15.0, 8.0, 5.0], [16.0, -9.0, 4.0], [-15.0, 6.5, 1.5], [-12.5, -14.5, 2.2]],
-	"hub_glasshouse": [[-16.0, -9.0, 8.0], [3.0, -20.0, 6.0], [17.0, -5.0, 5.0], [-15.0, 12.0, 6.5], [14.0, 12.0, 4.5], [20.5, -9.5, 5.5], [16.5, 4.0, 2.4], [-18.5, 3.0, 2.8], [6.5, -20.0, 5.0]],
-	"hub_depot": [[0.0, -21.0, 12.0], [17.0, 6.0, 5.0], [-16.0, 6.0, 5.5], [-12.0, 16.0, 4.0], [-19.5, 10.5, 2.8], [15.4, -9.8, 3.4]],
+	"hub_glasshouse": [[-16.0, -9.0, 8.0], [3.0, -20.0, 6.0], [17.0, -5.0, 5.0], [-15.0, 12.0, 6.5], [14.0, 12.0, 4.5], [20.5, -9.5, 5.5], [16.5, 4.0, 2.4], [-18.5, 3.0, 2.8], [6.5, -20.0, 5.0], [-1.0, -20.0, 5.0]],
+	"hub_depot": [[0.0, -21.0, 12.0], [17.0, 6.0, 5.0], [-16.0, 6.0, 5.5], [-12.0, 16.0, 4.0], [-19.5, 10.5, 2.8], [15.4, -9.8, 3.4], [-15.4, 11.9, 2.0]],
 	"hub_relay": [[-16.0, -15.0, 8.0], [16.0, -11.0, 5.0], [16.0, 8.0, 5.0], [-15.0, 10.0, 5.0], [9.5, -14.5, 1.6], [12.0, -16.0, 1.4], [-9.0, 15.0, 1.7], [-13.5, 16.5, 2.2], [13.5, 15.0, 1.5]],
 	# The seven newer bases: plain site space (x east, z south), the yard mirrored (variant 1).
 	"hub_coldstore": [[-7.0, -22.0, 10.0], [7.0, -22.0, 10.0], [16.0, -17.5, 4.5], [17.0, 6.5, 6.5], [-17.0, 6.5, 6.5], [-14.0, 12.2, 2.3]],
@@ -117,6 +117,9 @@ static func plan(s: RimeHubSite) -> void:
 		var p: Vector3 = L(s, float(f[0]), float(f[1]))
 		s._flat.append(Vector3(p.x, p.z, float(f[2])))
 	s.layout_plain = false
+	for k: int in 2:  # the crate stacks _yard puts out: half of each stood in a drift
+		var c: Vector3 = L(s, 12.5 - k * 25.0, -10.5 + k * 3.0)
+		s._flat.append(Vector3(c.x, c.z, 1.8))
 
 
 ## The yard's steel deck plates laid as walks, not strewn: from the way in to the launch plate,
@@ -1184,7 +1187,10 @@ static func _glasshouse(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, 
 		for k: int in 7:
 			TideProps.box(a, gh, bs, Vector3(end + 0.23, 1.15 + k * 0.16, side * 1.44), Vector3(0.13, 0.06, 0.86), M("cream"), Vector3(0, 0, -18), 0.01)
 	TideProps.lamp(a, g, gh, bs, Vector3(end + 0.1, 2.93, 0), Vector3.RIGHT, steel, M("lamp_warm"))
-	_light(g, gh + Vector3(0, 2.0, 0), 10.0, 1.6)
+	# Grow lamps over both beds: at night the house glows from inside, not only from the moon.
+	for sd: float in [-1.0, 1.0]:
+		TideProps.box(g, gh, bs, Vector3(0, 2.62, sd * 1.4), Vector3(ln - 2.0, 0.07, 0.16), M("lamp_warm"), Vector3.ZERO, 0.02)
+	_light(g, gh + Vector3(0, 2.2, 0), 12.0, 4.0)
 	TideProps.solid_box(s._groups["always"], gh, bs, Vector3(0, w * 0.5 + 0.5, 0), Vector3(ln + 0.6, w + 1.0, w * 2.0))
 	foot(s, gh, ln * 0.55)
 	# Spring wellhead and its lagged heat main to the domes, on trestles.
