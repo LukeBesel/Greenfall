@@ -883,19 +883,19 @@ msgstr "Voilà. Tu entends, Lumi ? C'est le bruit que fait un lac."
 msgid "And look up. The sky came out to listen."
 msgstr "Et lève les yeux. Le ciel est sorti pour écouter."
 
-#: planet/planets/tidewell/grove_run.gd:325
+#: planet/planets/tidewell/grove_run.gd:330
 msgid "%s   plant the mangrove"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:444
+#: planet/planets/tidewell/grove_run.gd:449
 msgid "%s   load the young mangroves"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:445
+#: planet/planets/tidewell/grove_run.gd:450
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:456
+#: planet/planets/tidewell/grove_run.gd:461
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr ""
 
@@ -1016,35 +1016,35 @@ msgstr ""
 msgid "%s   answer the harbour radio"
 msgstr "%s   répondre à la radio du port"
 
-#: planet/planets/tidewell/mail_run.gd:335
+#: planet/planets/tidewell/mail_run.gd:338
 msgid "%s   step off"
 msgstr "%s   descendre du bateau"
 
-#: planet/planets/tidewell/mail_run.gd:336
+#: planet/planets/tidewell/mail_run.gd:339
 msgid "%s   get the mail boat going"
 msgstr "%s   remettre le bateau postal en marche"
 
-#: planet/planets/tidewell/mail_run.gd:336
+#: planet/planets/tidewell/mail_run.gd:339
 msgid "%s   take the wheel"
 msgstr "%s   prendre la barre"
 
-#: planet/planets/tidewell/mail_run.gd:420
+#: planet/planets/tidewell/mail_run.gd:425
 msgid "%s   haul the sack aboard"
 msgstr "%s   hisser le sac à bord"
 
-#: planet/planets/tidewell/mail_run.gd:425
+#: planet/planets/tidewell/mail_run.gd:430
 msgid "%s   right the bell buoy"
 msgstr "%s   redresser la bouée à cloche"
 
-#: planet/planets/tidewell/mail_run.gd:436
+#: planet/planets/tidewell/mail_run.gd:441
 msgid "%s   open the letter box"
 msgstr "%s   ouvrir la boîte aux lettres"
 
-#: planet/planets/tidewell/mail_run.gd:436
+#: planet/planets/tidewell/mail_run.gd:441
 msgid "%s   post the letter"
 msgstr "%s   poster la lettre"
 
-#: planet/planets/tidewell/mail_run.gd:505
+#: planet/planets/tidewell/mail_run.gd:510
 msgid "A postcard: %s"
 msgstr "Une carte postale : %s"
 

@@ -21,7 +21,7 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	host.add_child(mail)
 	var grove: Node3D = (load("res://planet/planets/tidewell/grove_run.gd") as GDScript).new()
 	grove.set("mail", mail)
-	mail.set("grove", grove)
+	(mail.get("parts") as Dictionary)["grove"] = grove
 	host.add_child(grove)
 	if DevHooks.has("tw-finish"):  # dev: plays the 100% film (tools/tw_finish_preview.gd)
 		host.add_child((load("res://tools/tw_finish_preview.gd") as GDScript).new())
