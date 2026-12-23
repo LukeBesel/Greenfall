@@ -46,6 +46,14 @@ func test_half_the_ticks_that_help_nothing_are_given_back() -> void:
 	assert_gt(rates.count(120), rates.size() * 0.9, "the graphics card holds it back: smoother with all of them")
 
 
+## On the second MacBook the picture slowed further during a trial, and it went back up to 120 ticks at 29 frames a second.
+func test_a_trial_that_ends_too_slow_for_120_keeps_60() -> void:
+	var t: TickRate = autofree(TickRate.new())
+	assert_eq(t.pick(120, 38.0, 1.5), 60)
+	assert_eq(t.pick(60, 29.0, 1.5), 60)
+	assert_eq(t.pick(60, 29.0, 1.5), 60)
+
+
 func test_a_slow_moment_does_not_cost_a_fast_computer_its_ticks() -> void:
 	var t: TickRate = autofree(TickRate.new())
 	assert_eq(_play(t, 20.0, 40.0, 6.0)[-1], 60)

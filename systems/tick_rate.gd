@@ -60,7 +60,7 @@ func pick(hz: int, fps: float, seconds: float) -> int:
 	if _before > 0.0:
 		var worth: bool = fps >= _before * WORTH
 		_before = 0.0
-		if not worth:
+		if not worth and fps >= SLOW_UNDER_FPS:  # slower than that, 60 is the rate anyway
 			_no_try = TRY_AGAIN_S
 			return _change(FULL_HZ, false)
 	if fps > FULL_OVER_FPS and _since_change >= _stay:
