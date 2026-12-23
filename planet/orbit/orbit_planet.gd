@@ -82,6 +82,7 @@ func build(p_seed: int, p_spec: Dictionary = GlobeSpec.DEFAULT, n_hubs: int = -1
 		terrain.set_cell_elevation(planet.elevation, 14.0, sea)
 	if BuildBudget.active():
 		await BuildBudget.join(BuildBudget.add_task(survey, "globe survey"))
+		await OrbitPreload.files_in()
 	else:
 		survey.call()
 	stats["planet_ms"] = Time.get_ticks_msec() - t0
@@ -676,6 +677,7 @@ func refresh_junk_async() -> void:
 		refresh_junk_now()
 		return
 	update_centres()
+	await junk_view.prepare_async()
 	while not _fill_q.is_empty():
 		var c: int = _fill_q.pop_front()
 		_fill_set.erase(c)
