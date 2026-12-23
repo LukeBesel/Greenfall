@@ -638,9 +638,10 @@ func _cards_pass(w: Node, hud: HUD) -> void:
 	add_child(thought)
 	thought.show_line(tr(LONG_LINE), "lumi", w.get("patch") as Node3D)
 	await _wait_s(1.0)
-	var roots: Array = [hud, thought] + ([ev.hud] if ev and ev.hud else [])
-	await _each_size("cards/event", func(cfg: String) -> void: _audit(cfg, "cards", roots, false))
+	await _each_size("cards/thought", func(cfg: String) -> void: _audit(cfg, "cards", [thought], false))
 	thought.queue_free()
+	var roots: Array = [hud] + ([ev.hud] if ev and ev.hud else [])
+	await _each_size("cards/event", func(cfg: String) -> void: _audit(cfg, "cards", roots, false))
 	var hp: HubPurpose = so.get("sites").get("purpose") as HubPurpose if so.get("sites") else null
 	if hp:  # the base card, on its longest name
 		var card: Control = hp.get("_card")
