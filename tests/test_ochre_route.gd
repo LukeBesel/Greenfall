@@ -3,8 +3,8 @@ extends GutTest
 ## the card from the landing to 15% and the goals from there to 100%. Data checks only: every id
 ## is unique, every base, stat, robot and build a step names exists, only step types the card can
 ## read, every step says what to do and why in a short line, and the chapters start at real steps.
-## The shared text (chapters, wake reasons, goal reasons) is checked where it has been merged
 ## Everything lives in data/planets/ochre/ (chapters, reasons, base text).
+
 const ROUTE: String = "res://data/planets/ochre/route.json"
 const OWN: String = "res://data/planets/ochre/"
 ## Step types story/objectives.gd value_of reads for a story step.
