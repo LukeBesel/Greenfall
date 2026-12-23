@@ -99,18 +99,17 @@ static func build(v: RobotVisual) -> void:
 	var strip: bool = lk == "modern"
 	match lk:
 		"salvage":
-			var c1: Color = CORAL.lerp(Color(0.62, 0.48, 0.42), 0.35)
-			body = v._worn(c1, 0.64, 0.6, 0.55, 0.4)
-			hull = _stained(v, c1, 0.58, 0.7, 0.95, 0.4, -0.07, 0.14)
-			pale = v._worn(CREAM.darkened(0.1), 0.7, 0.55, 0.6, 0.3)
+			body = v._worn(RobotVisual.scrap(CORAL), 0.51, 1.0, 0.8, 0.15)
+			hull = _stained(v, RobotVisual.scrap(CREAM.darkened(0.45)), 0.52, 1.0, 0.95, 0.15, -0.07, 0.14)
+			pale = v._worn(RobotVisual.IRON, 0.5, 1.0, 0.8, 0.2)
 			dark = v._worn(Color(0.17, 0.17, 0.18), 0.6, 0.75, 0.6, 0.2)
 			bottom = v._worn(Color(0.2, 0.2, 0.16), 0.55, 0.85, 0.95, 0.2)
 			hoop_mat = v._worn(Color(0.42, 0.4, 0.37), 0.3, 0.9, 0.5, 0.2)
 			pole = hoop_mat
 		"restored":
-			body = v._worn(CORAL, 0.95, 0.2, 0.3, 0.0)
-			hull = _stained(v, CORAL, 0.93, 0.3, 0.6, 0.02, -0.07, 0.12)
-			pale = v._worn(CREAM, 0.95, 0.25, 0.3, 0.03)
+			body = v._worn(CORAL, 0.56, 0.7, 0.45, 0.05)
+			hull = _stained(v, CORAL, 0.58, 0.7, 0.7, 0.05, -0.07, 0.12)
+			pale = v._worn(CREAM, 0.57, 0.7, 0.45, 0.05)
 			dark = v._worn(Color(0.15, 0.155, 0.165), 0.92, 0.3, 0.4, 0.0)
 			bottom = v._worn(Color(0.13, 0.14, 0.13), 0.9, 0.4, 0.8, 0.0)
 			hoop_mat = pale
@@ -240,8 +239,8 @@ static func fittings(v: RobotVisual) -> void:
 	v._wpart(v._head, "sk_head", Vector3.ZERO, false)
 	v._wpart(d["lift"], "sk_lift", Vector3.ZERO, false)
 	v._wpart(d["hoop"], "sk_hoop", Vector3.ZERO, false)
-	if v._far == null or not v._theme.is_empty():
-		return  # a painted robot keeps the far mesh that was made in its own colours
+	if v._far == null or not v._theme.is_empty() or v.look == "salvage":
+		return  # a painted or a scrap robot keeps the far mesh that was made in its own colours
 	var paint: Material = v._far.mesh.surface_get_material(0)
 	v._far.mesh = RobotVisual._wparts["sk_far_" + kit]
 	v._far.set_surface_override_material(0, paint)

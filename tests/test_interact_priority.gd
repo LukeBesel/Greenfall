@@ -265,3 +265,51 @@ func test_a_bale_does_not_take_e_from_a_payable_outpost_repair(carrying: bool = 
 	GameState.currencies = purse
 	GameState.world = saved_world
 	GameState.stats = stats
+
+
+## QA-007's open half: a repaired outpost whose upgrade can be paid for. The prompt read "Upgrade
+## outpost" for a moment and the press handled the bale; one press, one thing, and the prompt names it.
+func test_a_bale_does_not_take_e_from_a_payable_outpost_upgrade(carrying: bool = use_parameters([true, false])) -> void:
+	var purse := GameState.currencies.duplicate()
+	var saved_world := GameState.world
+	var stats := GameState.stats.duplicate(true)
+	GameState.currencies = {}
+	GameState.world = {}
+	var yard := _outpost_yard()
+	var posts: Outposts = yard.outposts
+	var p := yard.patch
+	var bale: JunkCube = p.carried.front()
+	assert_true(posts.repair(0, false, true), "the outpost starts repaired")
+	p._update_hints(0.01)
+	assert_eq(p.prompt, "place", "too poor to upgrade: E still handles the bale")
+	if not carrying:
+		_press_e(p)
+		await wait_until(func() -> bool: return not bale.carried, 1.0)
+		bale.freeze = true
+		bale.global_position = Vector3(0, 0, 0.8)
+		p._update_hints(0.01)
+		assert_eq(p.prompt, "pick_up", "too poor to upgrade: the loose bale keeps E")
+	for id: String in posts.upgrade_cost(0):
+		GameState.add_currency(id, BigNum.from_float(100000.0))
+	p.position.z = 1.8
+	p._update_hints(0.01)
+	assert_eq(p.prompt, "place" if carrying else "pick_up", "from the rim the bale can still be handled")
+	p.position.z = 1.3
+	p._update_hints(0.01)
+	assert_eq(p.prompt, posts.prompt(0), "at the sign the prompt names the upgrade")
+	assert_true(p.prompt.contains(tr(str(Outposts.level_def(2).get("name", "")))), p.prompt)
+	var before := GameState.get_currency("cubes").to_float()
+	var price := float(posts.upgrade_cost(0)["cubes"])
+	_press_e(p)
+	assert_eq(before - GameState.get_currency("cubes").to_float(), price, "one E pays the upgrade")
+	assert_eq(posts.level_of(0), 2)
+	assert_eq(p.carried.size(), 1 if carrying else 0, "and the bale stays where it was")
+	assert_eq(bale.carried, carrying)
+	# Fully upgraded: nothing left to buy, so the bale has E again.
+	posts.upgrade(0, false, true)
+	assert_eq(posts.level_of(0), Outposts.max_level())
+	p._update_hints(0.01)
+	assert_eq(p.prompt, "place" if carrying else "pick_up", "nothing to buy: E handles the bale")
+	GameState.currencies = purse
+	GameState.world = saved_world
+	GameState.stats = stats

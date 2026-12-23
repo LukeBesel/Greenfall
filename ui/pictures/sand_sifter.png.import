@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lagwafyoylyw"
-path="res://.godot/imported/ending_before.jpg-4bfdb9758b1a9ac618e8e4b439a4bc85.ctex"
+uid="uid://c4oib4vk7381"
+path="res://.godot/imported/sand_sifter.png-6ef283c9a3267c9d2817bf5a584d8a40.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/pictures/ending_before.jpg"
-dest_files=["res://.godot/imported/ending_before.jpg-4bfdb9758b1a9ac618e8e4b439a4bc85.ctex"]
+source_file="res://ui/pictures/sand_sifter.png"
+dest_files=["res://.godot/imported/sand_sifter.png-6ef283c9a3267c9d2817bf5a584d8a40.ctex"]
 
 [params]
 

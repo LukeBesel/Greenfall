@@ -9,9 +9,11 @@ varying float axis;
 
 void vertex() {
 	vec3 center = (VIEW_MATRIX * MODEL_MATRIX[3]).xyz;
-	vec3 up = normalize(mat3(VIEW_MATRIX) * MODEL_MATRIX[1].xyz);
+	// With no size (or the eye exactly on it) there is no up and no way to face: keep the numbers finite.
+	vec3 up = mat3(VIEW_MATRIX) * MODEL_MATRIX[1].xyz;
+	up *= inversesqrt(max(dot(up, up), 1e-12));
 	float scale = length(MODEL_MATRIX[0].xyz);
-	vec3 toward = PROJECTION_MATRIX[3][3] == 1.0 ? vec3(0.0,0.0,1.0) : -normalize(center);
+	vec3 toward = PROJECTION_MATRIX[3][3] == 1.0 ? vec3(0.0,0.0,1.0) : -center * inversesqrt(max(dot(center, center), 1e-12));
 	vec3 across = cross(up, toward);
 	if (dot(across,across)<0.0001) {
 		across = vec3(1.0,0.0,0.0);

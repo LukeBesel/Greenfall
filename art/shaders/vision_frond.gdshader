@@ -25,7 +25,8 @@ void vertex() {
 	w.z += b * sway * 0.6 * COLOR.r;
 	w.y -= abs(a) * sway * 0.18 * COLOR.r;
 	wp = w;
-	VERTEX = (inverse(MODEL_MATRIX) * vec4(w, 1.0)).xyz;
+	// An instance with no size has no inverse: its corners would be NaN.
+	VERTEX = abs(determinant(mat3(MODEL_MATRIX))) > 1e-18 ? (inverse(MODEL_MATRIX) * vec4(w, 1.0)).xyz : vec3(0.0);
 }
 
 void fragment() {

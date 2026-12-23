@@ -115,7 +115,7 @@ func test_bay_turn_has_one_greeting_and_the_tool_is_ready_by_departure() -> void
 	GameState.flags = {"locker_owned": true, "skins_unlocked": designs.duplicate()}
 	var lumi := Vector3(1.7, 0.6, -1.9)
 	for design: String in [""] + designs:
-		var pair: Array = _bot("Pip", "scoopie", "salvage", design)
+		var pair: Array = _bot("Pip", "scoopie", "restored", design)
 		var v: RobotVisual = pair[0]
 		var life: BotLife = pair[1]
 		assert_eq(v.theme_id, design)

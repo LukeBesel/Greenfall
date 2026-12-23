@@ -41,6 +41,7 @@ var _pitch: float = 0.0
 var _prev_fwd := Vector3.ZERO
 var _prev_spd: float = 0.0
 var _own_t: float = 0.0
+var _calling: bool = false  # flying in after a call: no E, no unbury
 var _ride_bales: Array[JunkCube] = []  # [O081] bales Lumi pressed on this ride: E picks them up first
 
 
@@ -81,12 +82,18 @@ func _process(delta: float) -> void:
 	if _own_t <= 0.0:  # [v1yard] no vehicle at the start: the parked sled shows once it is bought
 		_own_t = 0.5
 		visible = mounted or owned_tier() > 0
-		if visible and not mounted:
+		if visible and not mounted and not _calling:
 			_unbury()
 	if not visible:
 		return
-	_set_lit(mounted)
-	if mounted and lumi and lumi.sphere_motor:
+	_set_lit(mounted or _calling)
+	if _calling and not mounted:  # called (player/sled_call.gd): it flies in by itself, engines lit
+		_model.position = Vector3(0, sin(_t * 3.2) * 0.02, 0)
+		_model.rotation = Vector3(-0.1, 0, 0)
+		_glow_mat.albedo_color.a = 0.6
+		for c: MeshInstance3D in _exhaust:
+			c.scale = Vector3(1.2, 1.6 + sin(_t * 31.0) * 0.06, 1.2)
+	elif mounted and lumi and lumi.sphere_motor:
 		_ride(delta)
 	else:
 		_model.position = Vector3(0, sin(_t * 1.6) * 0.02, 0)
@@ -118,6 +125,11 @@ func _ride(delta: float) -> void:
 		c.scale = Vector3(1.0 + boost * 0.4, 0.6 + heat * 1.4 + sin(_t * 31.0) * 0.06, 1.0 + boost * 0.4)
 
 
+## The sled is on its way after a call: it can't be ridden until it has landed.
+func set_calling(on: bool) -> void:
+	_calling = on
+
+
 ## Trims, headlamp and tail lights are lit only while it runs (kit rule: nothing glows when off).
 func _set_lit(on: bool) -> void:
 	if on == _lit or _mesh == null:
@@ -134,7 +146,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return  # a screen has the keys (the map leaves the game running): E there threw Lumi off the sled
 	if mounted:
 		dismount()
-	elif owned_tier() > 0 and global_position.distance_to(lumi.global_position) < REACH and not _bale_first():
+	elif owned_tier() > 0 and not _calling and global_position.distance_to(lumi.global_position) < REACH and not _bale_first():
 		mount()
 	else:
 		return
@@ -169,7 +181,7 @@ func _unbury() -> void:
 
 ## Prompt for the HUD when Lumi is near the parked sled ("" otherwise).
 func prompt() -> String:
-	if lumi == null or mounted or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
+	if lumi == null or mounted or _calling or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
 		return ""  # [v1yard] not there until it is bought
 	if _bale_first():
 		return ""  # [O081] Patch's "pick up" prompt has E

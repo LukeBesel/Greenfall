@@ -184,7 +184,7 @@ func test_type_design_reaches_new_bots_and_saves() -> void:
 	assert_eq(RobotDesign.set_part(f, "scoopie", "mobility", "treads"), "")
 	assert_true(RobotDesign.set_field(f, "scoopie", "glow", "mint"))
 	assert_eq(str(a.build.get("mobility", "")), "treads", "an existing scoopie wears it")
-	var b: Robot = f.spawn("scoopie", 0, Vector3(2, 0, 0), 0.0, "New-02")
+	var b: Robot = f.spawn("scoopie", 1, Vector3(2, 0, 0), 0.0, "New-02")
 	assert_eq(str(b.build.get("mobility", "")), "treads", "a newly built scoopie picks up its type's design")
 	var h: Robot = f.spawn("haulbug", 0, Vector3(4, 0, 0), 0.0, "Hauler-03")
 	assert_true(h.build.is_empty(), "other types keep their own look")
