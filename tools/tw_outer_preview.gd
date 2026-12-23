@@ -173,6 +173,7 @@ func _walk(now: Dictionary) -> bool:
 		while not path.is_empty() and path[0].distance_to(_lumi.global_position) < 1.0:
 			path.pop_front()
 			still = maxf(still, _now() - 5.0)
+			looked = _now()  # it leads on: no other way is looked for
 		var way: Vector3 = goal if path.is_empty() else path[0]
 		_steer((way - _lumi.global_position).slide(_lumi.up()).normalized())
 		await get_tree().physics_frame
