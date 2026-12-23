@@ -2389,15 +2389,23 @@ msgstr "[Ţĥéñ ŵé bûîļð à ŕôçķéţ àñð ƒļý ţĥé ļàšţ �
 msgid "CRADLE: Holding orbit. We'll wait for you, little robot."
 msgstr "[ÇŔÀÐĻÉ: Ĥôļðîñĝ ôŕbîţ. Ŵé'ļļ ŵàîţ ƒôŕ ýôû, ļîţţļé ŕôbôţ. ~~~~~~~~~~~~~~~~~]"
 
-#: story/cradle_answers.gd:110
+#: story/cradle_answers.gd:26
+msgid "CRADLE: Landing denied. Your work out there is not done."
+msgstr "[ÇŔÀÐĻÉ: Ļàñðîñĝ ðéñîéð. Ýôûŕ ŵôŕķ ôûţ ţĥéŕé îš ñôţ ðôñé. ~~~~~~~~~~~~~~~~~]"
+
+#: story/cradle_answers.gd:27
+msgid "You've been out there. You know what's left to do."
+msgstr "[Ýôû'vé bééñ ôûţ ţĥéŕé. Ýôû ķñôŵ ŵĥàţ'š ļéƒţ ţô ðô. ~~~~~~~~~~~~~~~]"
+
+#: story/cradle_answers.gd:128
 msgid "Cradle Returns  ·  the ark answers"
 msgstr "[Çŕàðļé Ŕéţûŕñš  ·  ţĥé àŕķ àñšŵéŕš ~~~~~~~~~]"
 
-#: story/cradle_answers.gd:135
+#: story/cradle_answers.gd:153
 msgid "The Cradle is holding orbit. Check the solar map ({open_globe}) to see which worlds still need you."
 msgstr "[Ţĥé Çŕàðļé îš ĥôļðîñĝ ôŕbîţ. Çĥéçķ ţĥé šôļàŕ màþ ({open_globe}) ţô šéé ŵĥîçĥ ŵôŕļðš šţîļļ ñééð ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/cradle_answers.gd:136
+#: story/cradle_answers.gd:154
 msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
 msgstr "[Ţĥé Çŕàðļé îš ĥôļðîñĝ ôŕbîţ. Ŕéšţôŕé ţĥé ŵĥôļé šýšţém: ţĥé šôļàŕ màþ îš ôñ ţĥé ĥôļôĝŕàm ({open_globe}). Bûîļð ţĥé Mķ V Ôŕbîţàļ ðŕîvé ţô ŕéàçĥ Ôçĥŕé àñð Ţîðéŵéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 

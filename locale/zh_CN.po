@@ -2383,15 +2383,23 @@ msgstr "然后我们造一艘火箭，带最后一粒种子回家。"
 msgid "CRADLE: Holding orbit. We'll wait for you, little robot."
 msgstr "CRADLE：保持轨道。小机器人，我们等你回来。"
 
-#: story/cradle_answers.gd:110
+#: story/cradle_answers.gd:26
+msgid "CRADLE: Landing denied. Your work out there is not done."
+msgstr "CRADLE：拒绝着陆。你在外面的工作还没有完成。"
+
+#: story/cradle_answers.gd:27
+msgid "You've been out there. You know what's left to do."
+msgstr "你已经去过外面了。你知道还剩下什么要做。"
+
+#: story/cradle_answers.gd:128
 msgid "Cradle Returns  ·  the ark answers"
 msgstr "Cradle号归来  ·  方舟的回应"
 
-#: story/cradle_answers.gd:135
+#: story/cradle_answers.gd:153
 msgid "The Cradle is holding orbit. Check the solar map ({open_globe}) to see which worlds still need you."
 msgstr "Cradle号正在轨道上等待。打开太阳系地图（{open_globe}），看看哪些星球还需要你的帮助。"
 
-#: story/cradle_answers.gd:136
+#: story/cradle_answers.gd:154
 msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
 msgstr "Cradle号正在轨道上等待。恢复整个星系：太阳系地图在全息投影（{open_globe}）里。建造 Mk V 轨道推进器，就能前往 Ochre 和 Tidewell。"
 
