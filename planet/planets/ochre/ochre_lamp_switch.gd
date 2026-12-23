@@ -10,7 +10,7 @@ const STEP: String = "ochre_switch"
 const DUSK: float = 0.79        # the hour of the film (SkyDirector.time_of_day)
 const RUN_M: float = 5200.0     # the longest way along the roads, and a little more
 const RUN_S: float = 15.0
-const HIGH_M: float = 2150.0     # the camera at the end: the whole mine in the picture
+const HIGH_M: float = 1700.0     # the camera at the end: the whole mine in the picture
 const BEAM_M: float = 260.0
 const BEAM_R: float = 6.0
 
