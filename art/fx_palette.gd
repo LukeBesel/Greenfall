@@ -25,5 +25,24 @@ static func work_of(model: Node) -> Color:
 	return LUMI
 
 
+## A meaning colour as the world shows it now: the interface is remapped on screen for a colour-blind
+## mode, a colour set on a 3D material or label has to ask here. Off: the colour itself.
+## For the fixed colours of a mark (each answer is kept until the mode changes).
+static func shown(c: Color) -> Color:
+	var mode: int = ColorblindPalette.mode_now()
+	if mode == ColorblindPalette.Mode.OFF:
+		return c
+	if mode != _shown_mode:
+		_shown_mode = mode
+		_shown.clear()
+	if not _shown.has(c):
+		_shown[c] = ColorblindPalette.remap(c, mode)
+	return _shown[c]
+
+
+static var _shown: Dictionary[Color, Color] = {}
+static var _shown_mode: int = ColorblindPalette.Mode.OFF
+
+
 static func dust(a: float = 0.5) -> Color:
 	return Color(DUST, a)
