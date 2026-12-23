@@ -305,12 +305,13 @@ static func _rocket(world: Node) -> Array:
 	var top: int = RocketsPanel.offer_limit()
 	if not nd.is_empty() and int(nd["tier"]) <= top:
 		var cost: Dictionary = nd.get("cost", {})
-		var why: String = RocketTiers.blocker()
+		var why: String = RocketTiers.lock_reason()
+		var short: bool = not GameState.can_afford_all(cost)
 		out.append({"id": "rocket_tier", "cat": "rocket", "icon": "star", "name": _tr(str(nd.get("name", ""))), "desc": _tr(str(nd.get("desc", ""))),
 			"lv": RocketTiers.tier(), "max": top, "price": cost,
-			"state": "ready" if why == "" else ("short" if not GameState.can_afford_all(cost) else "locked"),
+			"state": "short" if short else ("ready" if why == "" else "locked"),
 			"table": [[_tr("Level"), "%d / %d" % [RocketTiers.tier(), top]], [_tr("Cost"), _price_text(cost)]],
-			"requires": why if why != "" and GameState.can_afford_all(cost) else "", "action": _tr("Upgrade the rocket"),
+			"requires": why, "reason": why, "action": _tr("Upgrade the rocket"),
 			"act": func() -> bool:
 				var ok: bool = RocketsPanel.buy_offer(int(nd["tier"]))
 				if ok and world and world.has_method("refresh_rocket"):
