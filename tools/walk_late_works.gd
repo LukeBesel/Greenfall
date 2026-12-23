@@ -129,6 +129,8 @@ func _buy_all(id: String) -> void:
 		_money(float(LateWorks.cost(id)["cubes"]) + 5.0)
 		await _wait(1.0)
 		var by_board: bool = k % 2 == 1
+		var price: float = float(LateWorks.cost(id)["cubes"])
+		var had := 0.0  # read right before the purchase: robots may sell something while this waits
 		if by_board:
 			var b: LateBoard = late.board(id)
 			if b == null:
@@ -138,13 +140,16 @@ func _buy_all(id: String) -> void:
 			await _wait(0.4)
 			var ia: Interactables = _w.get("interactables")
 			_check(ia.prompt(_lumi().global_position) == late._prompt(id), "%s %d: E at the board offers it: %s" % [id, k, ia.prompt(_lumi().global_position)])
+			had = GameState.get_currency("cubes").to_float()
 			ia.try_use(_lumi().global_position)
 		else:
 			var row: Array = LateWorks.rows(_w).filter(func(r: Dictionary) -> bool: return r["id"] == "late_" + id)
 			_check(not row.is_empty() and row[0]["state"] == "ready", "%s %d: a row on the workbench" % [id, k])
+			had = GameState.get_currency("cubes").to_float()
 			if not row.is_empty():
 				(row[0]["act"] as Callable).call()
-		_check(LateWorks.stage(id) == k and absf(GameState.get_currency("cubes").to_float() - 5.0) < 1.0, "%s %d: paid once, and the stage counts before the film" % [id, k])
+		var paid: float = had - GameState.get_currency("cubes").to_float()
+		_check(LateWorks.stage(id) == k and absf(paid - price) < 1.0, "%s %d: paid once, and the stage counts before the film (stage %d, paid %.0f of %.0f)" % [id, k, LateWorks.stage(id), paid, price])
 		_check(not late.buy(id) or k < n and LateWorks.stage(id) == k, "%s %d: not sold twice" % [id, k])
 		_check(await _until(func() -> bool: return late.filming, 20.0), "%s %d: the film starts" % [id, k])
 		if k > 1:  # one whole film a work, the rest skipped
