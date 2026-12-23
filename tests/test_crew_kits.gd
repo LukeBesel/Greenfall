@@ -12,7 +12,9 @@ func _bot(kind: String, look: String) -> RobotVisual:
 	return v
 
 
+## A part under its own name, or the one its level wears in its place (`<part>_<look>`).
 func _part(v: RobotVisual, part: String) -> MeshInstance3D:
+	part = v._part_at(part)
 	for n: Node in v.find_children("*", "MeshInstance3D", true, false):
 		if (n as MeshInstance3D).mesh == RobotVisual._wparts[part]:
 			return n
@@ -59,7 +61,10 @@ func test_the_skimmer_wears_its_fittings_near_and_far() -> void:
 			assert_not_null(mi, "%s has %s" % [look, part])
 			assert_eq(mi.visibility_range_end, RobotVisual.FAR_M)
 			assert_eq(mi.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-		assert_eq(v._far.mesh, RobotVisual._wparts["sk_far_" + kit])
+		if look == "salvage":
+			assert_ne(v._far.mesh, RobotVisual._wparts["sk_far_salvage"], "scrap has a far mesh of its own colours")
+		else:
+			assert_eq(v._far.mesh, RobotVisual._wparts["sk_far_" + kit])
 		var paint := v._far.get_active_material(0) as BaseMaterial3D
 		assert_true(paint.vertex_color_use_as_albedo, "in its own colours, not white")
 		assert_eq(v._far.get_active_material(1), v._eye_mat, "and its own eyes")

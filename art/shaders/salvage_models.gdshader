@@ -38,7 +38,9 @@ void vertex() {
 	near_k = 1.0 - smoothstep(9.0, 23.0, distance(origin, CAMERA_POSITION_WORLD));
 	vec3 up = dot(origin, origin) > 400.0 ? normalize(origin) : vec3(0., 1., 0.);
 	// The same 12 mm seat as the flood litter that shares these pickups.
-	VERTEX -= normalize(up * mat3(MODEL_MATRIX)) * (0.012 / max(0.001, length(MODEL_MATRIX[0].xyz)));
+	// A piece hidden with no size has no up of its own: normalize() of that gave NaN corners.
+	vec3 seat = up * mat3(MODEL_MATRIX);
+	VERTEX -= seat * inversesqrt(max(dot(seat, seat), 1e-12)) * (0.012 / max(0.001, length(MODEL_MATRIX[0].xyz)));
 }
 
 void fragment() {

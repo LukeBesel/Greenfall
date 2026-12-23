@@ -43,6 +43,10 @@
       "kind": "one_time"
     },
     {
+      "id": "sled_post",
+      "kind": "one_time"
+    },
+    {
       "id": "camera_bot",
       "kind": "one_time"
     },

@@ -1105,10 +1105,10 @@ static func bin_body(l: int) -> Dictionary:
 	root.plasma.emission = Color(0.21, 0.415, 0.456)
 	root.plasma.emission_energy_multiplier = 1.4
 	var fire := StandardMaterial3D.new()
-	fire.albedo_color = Color("#fb5813")
+	fire.albedo_color = Color("#2a0503")  # dark metal: a pale one washed the red out
 	fire.emission_enabled = true
-	fire.emission = Color(1.0, 0.21, 0.015)
-	fire.emission_energy_multiplier = 1.65
+	fire.emission = Color(1.0, 0.06, 0.012)
+	fire.emission_energy_multiplier = 0.85
 	var ram: Node3D = YardModels.incinerator(root, l, root.plasma, fire)
 	var size := Vector3(0.96, 1.25, 1.02) if small else Vector3(2.6, 2.8 if l >= 4 else 1.45, 1.6)
 	return {"root": root, "size": size, "mouth_y": root.mouth_y, "ram": ram,

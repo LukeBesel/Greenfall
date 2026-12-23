@@ -522,11 +522,7 @@ func _make(i: int, walk: SiteReach.LandingWalk = null) -> void:
 		e.position = Vector3(0, 0, size.y * 0.5 + 0.9)
 		holder.add_child(e)
 		_e["%d:%s" % [i, id]] = e
-		ia.register(e, float(sp[4]),
-			func() -> String: return _prompt(i, id),
-			func() -> void: _use(i, id),
-			func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)),
-			func() -> Dictionary: return {} if FarYard.is_built(i, id) else FarYard.cost(planet, id))
+		_register_spot(ia, e, i, id)
 		_stand(i, id, holder)
 	_block(i)
 	if i == FarYard.rocket_base(planet):
@@ -589,11 +585,11 @@ func _rocket_spot(i: int, root: Node3D, ia: Interactables) -> void:
 	e.position = Vector3(0, 0, ROCKET_SIZE.y * 0.5 + 0.9)
 	holder.add_child(e)
 	_e["%d:%s" % [i, ROCKET]] = e
-	ia.register(e, ROCKET_REACH,
+	ia.mark_build(ia.register(e, ROCKET_REACH,
 		func() -> String: return tr("E   Build the rocket here  (%s)") % Currencies.cost_text(YardBuilds.def("shuttle").get("cost", {})),
 		func() -> void: build_rocket(i),
 		func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and FarYard.rocket_wanted(planet, i),
-		func() -> Dictionary: return YardBuilds.def("shuttle").get("cost", {}))
+		func() -> Dictionary: return YardBuilds.def("shuttle").get("cost", {})))
 
 
 ## [journey] Pays for the first rocket and raises it on base i's pad (ShuttleBuild, through the
@@ -614,6 +610,16 @@ func build_rocket(i: int, free: bool = false) -> bool:
 	YardBuilds.events.built.emit("shuttle")  # Camp: ShuttleBuild raises it piece by piece
 	built.emit(i, ROCKET)
 	return true
+
+
+## The E entry of base i's build spot `id` at its E point. A build: while it can be paid, E in the
+## middle of the spot is the spot's, not a bale's (Interactables.at_build).
+func _register_spot(ia: Interactables, e: Node3D, i: int, id: String) -> void:
+	ia.mark_build(ia.register(e, float((SPOTS[id] as Array)[4]),
+		func() -> String: return _prompt(i, id),
+		func() -> void: _use(i, id),
+		func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)),
+		func() -> Dictionary: return {} if FarYard.is_built(i, id) else FarYard.cost(planet, id)))
 
 
 ## The machine on its spot (hidden until built; the Bot Bay shows itself).
