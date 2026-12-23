@@ -742,8 +742,8 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 	site.add_child(fut)
 	# The machine lies along the north side, clear of the landing pad and the yard's own spots in
 	# the middle (it used to sit on them: the door spot was cut off).
-	var xf := Transform3D(Basis.from_scale(Vector3.ONE * 0.9), Vector3(0.0, -0.3, -21.0))
-	_avoid.append([Vector2(0.0, -21.0), 16.0])
+	var xf := Transform3D(Basis.from_scale(Vector3.ONE * 0.9), Vector3(0.0, -0.3, -25.0))
+	_avoid.append([Vector2(0.0, -25.0), 16.0])
 	var ex: Dictionary = OchreExcavator.build({"always": site, "future": fut}, xf, machine_mats(stage), "fallen", 31)
 	site.set_meta("wheel_at", ex.get("wheel_at", Vector3(30.0, 10.0, 0.0)))
 	if stage <= 1:
