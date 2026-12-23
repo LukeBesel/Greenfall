@@ -6,7 +6,7 @@ extends GutTest
 const OTHERS: Array = ["ochre", "tidewell", "rime", "anvil"]
 const HOME := 17
 const Route := preload("res://story/survey_route.gd")
-const LOADED: Array[String] = ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey", "research_grant_v9", "onboard_brief", "wren_briefed", "local_route_v2"]
+const LOADED: Array[String] = ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey", "research_grant_v9", "onboard_brief", "wren_briefed"]
 
 class World extends Node3D:
 	var orbit: SliceOrbit
@@ -180,6 +180,7 @@ func test_the_card_and_wren_mark_a_chapter_on_a_real_route() -> void:
 	var ids := _ids("ochre")
 	Chapters._cfg = {"ochre": _fixture(ids)}
 	GameState.flags["objective_step"] = ids.find("tower")
+	GameState.flags["route_ids"] = Array(ids)
 	var w := _world()
 	var o := _card(w)
 	assert_eq(o.chapter_label(), "Chapter 1 · Boots down")

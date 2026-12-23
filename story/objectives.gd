@@ -79,17 +79,7 @@ func _ready() -> void:
 	_drop_planting_steps()  # [v13goals]
 	_journey_steps()  # [journey]
 	_uncount_grant()  # [v9b]
-	# The three new routes replace the shared Verdance tutorial. An old
-	# numeric index has no meaning here. _catch_up restores the first unmet
-	# step from saved hub counts, clean shares and rocket tier, without rewards.
-	# v2: the signal tower became the second step, so the index moved again.
-	if PlanetSteps.planet() in ["ochre", "rime", "anvil"] and not GameState.flags.get("local_route_v2", false):
-		GameState.flags["local_route_v2"] = true
-		step = 0
-	elif PlanetSteps.planet() == "tidewell" and not GameState.flags.get("local_route_v2", false):
-		GameState.flags["local_route_v2"] = true
-		if step >= 1:  # its chain only gained the tower, right after the pad: same place, one further on
-			step += 1
+	_follow_route()  # [planet-guide]
 	if DevHooks.has("objective"):  # dev: jump to objective N (shots)
 		step = clampi(int(DevHooks.get_f("objective", 0.0)), 0, chain.size())
 		GameState.flags["objective_step"] = step
@@ -119,6 +109,31 @@ func _ready() -> void:
 			(intro as Intro).finished.connect(_after_intro.bind(intro))
 		else:
 			_brief_after(2.0)
+
+
+## [planet-guide] A planet with its own route (data/planets/<id>/route.json) saves the route's step
+## ids beside the step number, so its steps can be added, moved or dropped freely. When the route has
+## changed since the save, the card goes back to the first step that is neither met nor done before
+## (_catch_up, without rewards). A save from before the ids knows only what it has met.
+func _follow_route() -> void:
+	if not PlanetSteps.own_chain(PlanetSteps.planet()).get("objectives") is Array:
+		return
+	var ids: Array = chain.map(func(d: Dictionary) -> String: return str(d.get("id", "")))
+	var old: Array = GameState.flags.get("route_ids", [])
+	if old == ids:
+		return
+	var passed: Array = GameState.flags.get("route_done", [])
+	for id: Variant in old.slice(0, step):
+		if id not in passed:
+			passed.append(id)
+	GameState.flags["route_done"] = passed
+	GameState.flags["route_ids"] = ids
+	step = 0
+
+
+## A step the player finished before the route changed. It is not asked for twice.
+func _done_before(def: Dictionary) -> bool:
+	return str(def.get("id", "")) in (GameState.flags.get("route_done", []) as Array)
 
 
 ## [v8bot] Owner: a Scoopie just goes and cleans on its own, so the story no longer asks the
@@ -253,7 +268,7 @@ func _veteran() -> bool:
 ## Completes, silently, every objective that already holds (loading a save).
 ## [chapters] The chapters passed on the way count as seen: a load never plays a chapter's moment.
 func _catch_up() -> void:
-	while step < chain.size() and value_of(chain[step]) >= target_of(chain[step]):
+	while step < chain.size() and (_done_before(chain[step]) or value_of(chain[step]) >= target_of(chain[step])):
 		# The scale banks the third sale before the card's next refresh. If
 		# saved in that interval, finish the active lesson in play so complete()
 		# can pay its Perfect once. Leave older backlogs silent.
@@ -1898,6 +1913,8 @@ func complete() -> void:
 	if step < chain.size() and chain[i].get("id") in ["hex3", "hex10"] \
 			and chain[step].get("id") in ["robot2", "haul"] and value_of(chain[step]) >= target_of(chain[step]):
 		step += 1
+	while step < chain.size() and _done_before(chain[step]):
+		step += 1
 	if offers_survey_flight(chain[i]):
 		# Early flights and repairs already had their moment and their gift.
 		# Resume at the first unpaid step, just as Continue would.
@@ -2656,12 +2673,14 @@ func step_target(def: Dictionary) -> Dictionary:
 		"upgrade":
 			out = {"to": "bench", "row": ["patch", key]}
 		"robot":
-			if def.get("id") == "tw_dredger" and bench_short(def):
+			# The step that asks for the planet's own robot (Tidewell's Dredger, Rime's Frost Plow).
+			var own: String = key if PlanetRobots.planet_of(key) == PlanetSteps.planet() else ""
+			if own != "" and bench_short(def):
 				# A new planet has no tower yet: the Bay's first blocker is bought at the bench too.
 				var no_tower := SignalTower.tier() < 1
 				out = {"to": "bench" if no_tower or BenchTiers.block_reason(world).is_empty() else "hex", "row": ["build", "signal_tower" if no_tower else "bot_bay"]}
 			else:
-				out = {"to": "bench", "row": ["bots", "build_dredger" if def.get("id") == "tw_dredger" else ""]}
+				out = {"to": "bench", "row": ["bots", "build_" + own if own != "" else ""]}
 		"tier":
 			var offer: Dictionary = def.get("_tier_offer", {})
 			out = {"to": "hex" if offer.get("saving", false) else "bench", "row": offer.get("row", ["bots", ""])}

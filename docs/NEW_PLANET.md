@@ -232,6 +232,9 @@ says `"hub_steps": "shared"`. Every other planet gets `"_default".hub_steps`, wh
 off). With it the card and Juno give a new planet what Verdance has: crew and Parts tips in local
 money, funded actions, planet-wide markers on percent steps, side bases, return visits.
 
+Steps can be added, moved or dropped at any time: the save keeps the route's step ids, and an older save
+goes back to the first step it has neither met nor done. Never rename an id or reuse one for another step.
+
 In `data/planets/<id>/route.json`:
 - a step may have a `"hint"`: shown after the player has stood still on it for 50 s, or while it waits
   (`wait_flag`, `needs_bench`);
