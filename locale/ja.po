@@ -30,7 +30,7 @@ msgstr "基本（Mk I、ランクとパーツのレア度を除く）"
 
 #: autoload/Economy.gd:130
 msgid "Base value"
-msgstr ""
+msgstr "基本値"
 
 #: autoload/Economy.gd:138 autoload/Economy.gd:140 ui/bench_lists.gd:95
 #: ui/upgrade_card.gd:221
@@ -311,7 +311,7 @@ msgstr "基地をアップグレード：%s。"
 
 #: automation/hub.gd:191
 msgid "Base upgraded: %s. New to build: %s."
-msgstr ""
+msgstr "基地をアップグレード：%s。新しく建てられるもの：%s。"
 
 #: automation/hub.gd:229
 msgid "Air Scrubber built. The sky clears faster now."
@@ -759,7 +759,7 @@ msgstr "Wend橋を修理"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "橋の西端で{interact}を使おう。"
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4259
+#: planet/bellford/bellford.gd:340 story/objectives.gd:4271
 msgid "Find Parts in trash on the west bank."
 msgstr "西岸のゴミからパーツを探そう。"
 
@@ -817,15 +817,19 @@ msgstr "清掃完了！ロボット指令で次の場所を選ぶか、そのま
 
 #: planet/planets/rime/rime_finish.gd:50
 msgid "There. Hear that, Lumi? That is what a lake sounds like."
-msgstr ""
+msgstr "ほら、聞こえる？Lumi、これが湖の音だよ。"
 
 #: planet/planets/rime/rime_finish.gd:51
 msgid "And look up. The sky came out to listen."
+msgstr "上も見て。空が聞きに来てくれたよ。"
+
+#: planet/planets/tidewell/harbour_answer.gd:48
+msgid "%s   answer the harbour radio"
 msgstr ""
 
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
-msgstr ""
+msgstr "ゴミ箱"
 
 #: planet/sites/far_yard.gd:161 ui/bench_bots.gd:526 ui/bench_bots.gd:528
 #: ui/objective_card.gd:518 ui/objective_card.gd:523 ui/objective_card.gd:538
@@ -844,7 +848,7 @@ msgstr "ボットベイ"
 
 #: planet/sites/far_yard.gd:561 systems/camp/camp.gd:498
 msgid "E   Build the trash bin"
-msgstr ""
+msgstr "E   ゴミ箱を建てる"
 
 #: planet/sites/far_yard.gd:645
 msgid "E   Build the rocket here  (%s)"
@@ -860,7 +864,7 @@ msgstr "E   ロッカーを開く"
 
 #: planet/sites/far_yard.gd:741
 msgid "%s: wake this base first."
-msgstr ""
+msgstr "%s：先にこの基地を起動しよう。"
 
 #: planet/sites/far_yard.gd:743
 msgid "E   Build here: %s  (%s)"
@@ -954,7 +958,7 @@ msgstr "ここの前哨基地を修理：%d / %d"
 
 #: planet/sites/hub_purpose.gd:293
 msgid "Build the trash bin on the marked spot."
-msgstr ""
+msgstr "印のある場所にゴミ箱を建てよう。"
 
 #: planet/sites/hub_purpose.gd:294
 msgid "Build on the marked spot: %s (%s)"
@@ -2860,7 +2864,7 @@ msgstr "研究中だよ。次のヘックスの片付けを手伝おう。"
 msgid "Reward: %s"
 msgstr "報酬：%s"
 
-#: story/objectives.gd:802 story/objectives.gd:4110
+#: story/objectives.gd:802 story/objectives.gd:4122
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "ロケットは発着場で待っている。リストの一番上がホームだ。"
 
@@ -2894,7 +2898,7 @@ msgid "need %s"
 msgstr "あと%s"
 
 #: story/objectives.gd:995 story/objectives.gd:1056 story/objectives.gd:1093
-#: story/objectives.gd:1741 story/objectives.gd:3944 story/survey_route.gd:203
+#: story/objectives.gd:1741 story/objectives.gd:3956 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:217 ui/objective_card.gd:531
 msgid "Sell bales at the scale for cubes."
 msgstr "はかりでベールを売ってキューブを稼ごう。"
@@ -2904,7 +2908,7 @@ msgid "Your crew can clean and sell bales without you."
 msgstr "クルーは自分たちだけで掃除してベールを売れるよ。"
 
 #: story/objectives.gd:1017 story/objectives.gd:1146 story/objectives.gd:1215
-#: story/objectives.gd:4256 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4268 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can sell your bales too."
 msgstr "ボットベイで作ったHaul Bugは、Lumiのベールも売ってくれるよ。"
 
@@ -2918,7 +2922,7 @@ msgstr "新しいヘックスを片付けてパーツを、ベールを売って
 
 #: story/objectives.gd:1032 story/objectives.gd:1035 story/objectives.gd:1040
 #: story/objectives.gd:1058 story/objectives.gd:1097 story/objectives.gd:1183
-#: story/objectives.gd:3850 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
+#: story/objectives.gd:3862 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
 #: ui/objective_card.gd:438
 msgid "Clean new hexes for Parts."
 msgstr "新しいヘックスを片付けてパーツを手に入れよう。"
@@ -2936,7 +2940,7 @@ msgstr "ボットベイでもう1台Scoopieを作れるよ。"
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1095 story/objectives.gd:3848 systems/glim/glim_guide.gd:199
+#: story/objectives.gd:1095 story/objectives.gd:3860 systems/glim/glim_guide.gd:199
 msgid "Scoop up scrap metal for Parts."
 msgstr "金属くずを集めてパーツを手に入れよう。"
 
@@ -2944,7 +2948,7 @@ msgstr "金属くずを集めてパーツを手に入れよう。"
 msgid "Scoop metal for Parts. Sell bales for cubes."
 msgstr "金属を集めてパーツを入手。ベールを売ってキューブを稼ごう。"
 
-#: story/objectives.gd:1127 story/objectives.gd:4247
+#: story/objectives.gd:1127 story/objectives.gd:4259
 msgid "Keep cleaning."
 msgstr "掃除を続けよう。"
 
@@ -2952,7 +2956,7 @@ msgstr "掃除を続けよう。"
 msgid "Drive funded. Help your crew clear the next hex."
 msgstr "ドライブの資金が貯まったよ。クルーと次のヘックスを片付けよう。"
 
-#: story/objectives.gd:1150 story/objectives.gd:4257
+#: story/objectives.gd:1150 story/objectives.gd:4269
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "%sのボットベイでScoopieを追加しよう。"
 
@@ -3038,120 +3042,120 @@ msgstr "ヘックスを%d個きれいにしよう。場所は%sの近くだよ�
 msgid "Goal complete  ·  %s"
 msgstr "目標達成  ·  %s"
 
-#: story/objectives.gd:2626 story/objectives.gd:4032 story/objectives.gd:4076
+#: story/objectives.gd:2626 story/objectives.gd:4044 story/objectives.gd:4088
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "重すぎる。作業台でリフト力を買おう。"
 
-#: story/objectives.gd:3285
+#: story/objectives.gd:3297
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "風力ポンプに予備の浮上コイルがある。ここの作業は仲間に任せてね。"
 
-#: story/objectives.gd:3435
+#: story/objectives.gd:3447
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "ベーラーを取り付けた。収納をいっぱいにして、[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:3472 story/objectives.gd:3993 tools/walk_opening.gd:1384
+#: story/objectives.gd:3484 story/objectives.gd:4005 tools/walk_opening.gd:1384
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "収納がいっぱい。[%s] を押してベールを作ろう。"
 
-#: story/objectives.gd:3845
+#: story/objectives.gd:3857
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr "仲間がベールを売る間に、金属を集めてパーツを手に入れよう。"
 
-#: story/objectives.gd:3950
+#: story/objectives.gd:3962
 msgid "Stack another bale or sell at the scale."
 msgstr "もう1個積むか、はかりで売ろう。"
 
-#: story/objectives.gd:3951 ui/settings_panel.gd:974
+#: story/objectives.gd:3963 ui/settings_panel.gd:974
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
-#: story/objectives.gd:3966
+#: story/objectives.gd:3978
 msgid "Build the trash bin first. Its scale buys your bales."
-msgstr ""
+msgstr "先にゴミ箱を建てよう。となりのはかりでベールが売れる。"
 
-#: story/objectives.gd:3968
+#: story/objectives.gd:3980
 msgid "Walk onto the outpost scale to sell."
 msgstr "前哨基地のはかりに乗って売ろう。"
 
-#: story/objectives.gd:3970 tools/walk_travel.gd:490
+#: story/objectives.gd:3982 tools/walk_travel.gd:490
 msgid "Carry your bale to this base's scale by its bin."
 msgstr "ベールを、この基地のゴミ箱の横のはかりへ運ぼう。"
 
-#: story/objectives.gd:3972
+#: story/objectives.gd:3984
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "ベールをおうちへ運ぼう。はかりは高い煙の下だよ。"
 
-#: story/objectives.gd:3994
+#: story/objectives.gd:4006
 msgid "Your chest is full. Build the trash bin to empty it."
-msgstr ""
+msgstr "収納がいっぱい。ゴミ箱を建てて空にしよう。"
 
-#: story/objectives.gd:3995
+#: story/objectives.gd:4007
 msgid "Your chest is full. Bring it to the bin."
 msgstr "収納がいっぱい。ゴミ箱へ運ぼう。"
 
-#: story/objectives.gd:4031 story/objectives.gd:4065
+#: story/objectives.gd:4043 story/objectives.gd:4077
 msgid "Build the workbench on its marked spot first."
-msgstr ""
+msgstr "まず印のある場所に作業台を建てよう。"
 
-#: story/objectives.gd:4043
+#: story/objectives.gd:4055
 msgid "Your chest is full. %s has a bin too."
 msgstr "収納がいっぱい。%s にもゴミ箱があるよ。"
 
-#: story/objectives.gd:4047
+#: story/objectives.gd:4059
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "ベールを %s まで運ぼう。はかりがあるよ。"
 
-#: story/objectives.gd:4051
+#: story/objectives.gd:4063
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "収納がいっぱい。オレンジ色のマーカーをたどって、この基地のゴミ箱へ。"
 
-#: story/objectives.gd:4051
+#: story/objectives.gd:4063
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "収納がいっぱい。おうちへ帰ろう。ゴミ箱は高い煙の下だよ。"
 
-#: story/objectives.gd:4101 ui/list_detail.gd:1053 ui/objective_card.gd:529
+#: story/objectives.gd:4113 ui/list_detail.gd:1053 ui/objective_card.gd:529
 #: ui/objective_card.gd:908
 msgid "Scoop electronics and metal to find Parts."
 msgstr "電子機器や金属を拾ってパーツを探そう。"
 
-#: story/objectives.gd:4111
+#: story/objectives.gd:4123
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "オレンジ色のマーカーをたどって、煙が高く上がるおうちに帰ろう。"
 
-#: story/objectives.gd:4119
+#: story/objectives.gd:4131
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "ここには拾うものがない。もっとゴミのあるところへ歩こう。"
 
-#: story/objectives.gd:4203
+#: story/objectives.gd:4215
 msgid "Fly to Garden Row"
 msgstr "ガーデン通りへ飛ぼう"
 
-#: story/objectives.gd:4204
+#: story/objectives.gd:4216
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "ロケットでガーデン通りへ。風力ポンプに予備の浮上コイルがあるよ。"
 
-#: story/objectives.gd:4214
+#: story/objectives.gd:4226
 msgid "Clean here or fly to %s to wake another base."
 msgstr "ここを掃除するか、%sへ飛んで別の基地を起動しよう。"
 
-#: story/objectives.gd:4325 story/objectives.gd:4397 story/waypoint_badge.gd:121
+#: story/objectives.gd:4337 story/objectives.gd:4409 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr "%d m"
 
-#: story/objectives.gd:4347
+#: story/objectives.gd:4359
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr "金色の目印は%sへの道しるべ。薄緑の歯車とピンクのCDのヒントは後回しでも大丈夫。"
 
-#: story/objectives.gd:4386
+#: story/objectives.gd:4398
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr "半分まで来たね、Lumi。仲間が基地でひと荷分売ったよ。"
 
-#: story/objectives.gd:4390
+#: story/objectives.gd:4402
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "半分まで来たね、Lumi。まだ声が聞こえるよ。"
 
-#: story/objectives.gd:4396 ui/rocket_picker.gd:179
+#: story/objectives.gd:4408 ui/rocket_picker.gd:179
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -3257,7 +3261,7 @@ msgstr "短く押すとゴミ拾いを開始・停止  {scoop}"
 
 #: story/tutorial.gd:139
 msgid "Build the trash bin  {interact}"
-msgstr ""
+msgstr "ゴミ箱を建てる  {interact}"
 
 #: story/tutorial.gd:141 tools/walk_opening.gd:394 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
@@ -4592,15 +4596,15 @@ msgstr "E   ボットベイを開く"
 
 #: systems/camp/camp.gd:254
 msgid "E   Build the workbench"
-msgstr ""
+msgstr "E   作業台を建てる"
 
 #: systems/camp/camp.gd:302
 msgid "Workbench built! Press %s at it to buy upgrades."
-msgstr ""
+msgstr "作業台が完成！そばで %s を押すとアップグレードを買える。"
 
 #: systems/camp/camp.gd:515
 msgid "Trash bin built. Walk up to it to empty your chest."
-msgstr ""
+msgstr "ゴミ箱ができた。近づくと収納を空にできる。"
 
 #: systems/camp/camp.gd:526
 msgid "E   %s (Lv %d): fully upgraded"
@@ -4684,7 +4688,7 @@ msgstr "アルバム：%s の「アフター」写真（%s）。"
 
 #: systems/extras/nursery.gd:91
 msgid "Build the Robot Nursery at the workbench first."
-msgstr ""
+msgstr "先に作業台でロボットの苗床を建てよう。"
 
 #: systems/extras/nursery.gd:95
 msgid "Only Mk I-II robots retire early. %s can retire in %d min."
@@ -4846,7 +4850,7 @@ msgstr "最初の基地の作業台でデポを買えるよ。ベールが高く
 
 #: systems/glim/glim_guide.gd:228
 msgid "Want a bot that builds bots? Look under Base."
-msgstr ""
+msgstr "ロボットを作るロボットが欲しい？「基地」を見てね。"
 
 #: systems/glim/glim_guide.gd:471
 msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
@@ -5030,7 +5034,7 @@ msgstr "この前哨基地は修理が必要だよ。ついてきて！"
 
 #: systems/glim/glim_guide.gd:792
 msgid "Nothing is set up here. Let's build the trash bin first."
-msgstr ""
+msgstr "ここにはまだ何もないね。まずゴミ箱を建てよう。"
 
 #: systems/glim/glim_guide.gd:793
 msgid "I've marked a spot for the %s."
@@ -7536,7 +7540,7 @@ msgstr "すべての%sがこの見た目になる"
 
 #: ui/locker_editors.gd:138 ui/locker_panel.gd:230
 msgid "Build the Locker at the workbench, then open it in the yard."
-msgstr ""
+msgstr "作業台でロッカーを建て、庭で開こう。"
 
 #: ui/locker_editors.gd:161 ui/locker_editors.gd:217 ui/locker_editors.gd:289
 #: ui/locker_list.gd:103
@@ -9235,7 +9239,7 @@ msgstr "Lv %d%s"
 
 #: ui/upgrade_card.gd:215
 msgid "Build the %s first at the workbench"
-msgstr ""
+msgstr "先に作業台で%sを建てよう"
 
 #: ui/upgrade_card.gd:222
 msgid "Requires %s"
@@ -15873,7 +15877,7 @@ msgstr "信号塔を建てる"
 #: data/objectives.json:objectives[tower].desc data/planets/anvil/route.json:objectives[tower].desc data/planets/ochre/route.json:objectives[tower].desc
 #: data/planets/rime/route.json:objectives[tower].desc
 msgid "Workbench, under Base. Then WREN can talk to you."
-msgstr ""
+msgstr "作業台の「基地」。建てるとWRENと話せるようになる。"
 
 #: data/objectives.json:objectives[tower].lines data/planets/anvil/route.json:objectives[tower].lines data/planets/ochre/route.json:objectives[tower].lines
 #: data/planets/rime/route.json:objectives[tower].lines
@@ -15882,7 +15886,7 @@ msgstr "塔を建てて、Lumi。そうすればずっと一緒にいられる�
 
 #: data/objectives.json:objectives[glim].desc
 msgid "Under Base. He lights the dark and finds missed trash."
-msgstr ""
+msgstr "「基地」の中。暗いところを照らして、見落としたゴミを見つけてくれる。"
 
 #: data/objectives.json:objectives[glim].lines
 msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
@@ -15902,7 +15906,7 @@ msgstr "そこを片づけて。何か生き残ってるかな。"
 
 #: data/objectives.json:objectives[bench2].desc data/planets/rime/route.json:objectives[rime_plow].hint data/planets/tidewell/route.json:objectives[tw_dredger].hint
 msgid "At the workbench, choose Bot Bay under Base."
-msgstr ""
+msgstr "作業台の「基地」でボットベイを選ぼう。"
 
 #: data/objectives.json:objectives[bench2].lines
 msgid "Build a Bot Bay, Lumi. You shouldn't do this alone."
@@ -16362,7 +16366,7 @@ msgstr "強化フレーム"
 
 #: data/planets.json:verdance.hubs[gantry_works].piece.line
 msgid "Frame repaired. Find the Bot Fabricator at the workbench under Base."
-msgstr ""
+msgstr "フレーム修理完了。ボットファブリケーターは作業台の「基地」にあります。"
 
 #: data/planets.json:verdance.hubs[gantry_works].hint
 msgid "The shipyard. The Gantry Crane still stands."
@@ -16506,11 +16510,11 @@ msgstr "Rimeの拠点。キャンプと作業台、そして最初のロボッ�
 
 #: data/planets.json:rime.hubs[drill_camp].reason
 msgid "The rocket's pad on Rime. Every heat pipe on this moon starts at this camp."
-msgstr ""
+msgstr "Rimeでのロケットの発射台。この月の熱パイプは、どれもこのキャンプから始まっている。"
 
 #: data/planets.json:rime.hubs[drill_camp].hint
 msgid "Drill Camp. Home for now. The Camp Mast can carry my voice once you build a tower."
-msgstr ""
+msgstr "ドリルキャンプ。しばらくはここが家だよ。塔を建てれば、キャンプのマストがわたしの声を届けてくれる。"
 
 #: data/planets.json:rime.hubs[thaw_springs].name
 msgid "Thaw Springs"
@@ -16526,11 +16530,11 @@ msgstr "氷の下にはまだ温水が流れている。泉を起こせばキャ
 
 #: data/planets.json:rime.hubs[thaw_springs].reason
 msgid "Steam on the horizon, Lumi. Something under Thaw Springs is still warm."
-msgstr ""
+msgstr "Lumi、地平線に湯気が見える。雪解けの泉の下で、まだ何かが温かいんだ。"
 
 #: data/planets.json:rime.hubs[thaw_springs].hint
 msgid "Thaw Springs. Wake the Spring Tank and warm water runs to the camp again."
-msgstr ""
+msgstr "雪解けの泉。温泉タンクを起こせば、温かい水がまたキャンプへ流れるよ。"
 
 #: data/planets.json:rime.hubs[derrick_nine].name
 msgid "Derrick Nine"
@@ -16546,11 +16550,11 @@ msgstr "9基目の掘削装置だ。そりには燃料にする氷がまだ積�
 
 #: data/planets.json:rime.hubs[derrick_nine].reason
 msgid "Derrick Nine cut ice for the fuel works. Its sledges are still loaded."
-msgstr ""
+msgstr "第九掘削塔は燃料工場のために氷を切り出していた。そりには今も荷が積まれたままだよ。"
 
 #: data/planets.json:rime.hubs[derrick_nine].hint
 msgid "Derrick Nine. Wake the Drill Derrick. This time it lifts ice, not rock."
-msgstr ""
+msgstr "第九掘削塔。掘削やぐらを起こそう。今度持ち上げるのは岩じゃなく、氷だよ。"
 
 #: data/planets.json:rime.hubs[lantern_lake].name
 msgid "Lantern Lake"
@@ -16566,11 +16570,11 @@ msgstr "凍った湖に並ぶ釣り小屋。氷の下では水が動いている
 
 #: data/planets.json:rime.hubs[lantern_lake].reason
 msgid "Someone kept a lamp lit at Lantern Lake. Fishing huts, on a mining moon."
-msgstr ""
+msgstr "ランタン湖では、誰かが灯りをともし続けていた。採掘の月に、釣り小屋があるなんてね。"
 
 #: data/planets.json:rime.hubs[lantern_lake].hint
 msgid "Lantern Lake. Wake the Lantern Tower. Under the huts, the water still moves."
-msgstr ""
+msgstr "ランタン湖。ランタン塔を起こそう。小屋の下では、水がまだ動いている。"
 
 #: data/planets.json:rime.hubs[melt_works].name
 msgid "Melt Works"
@@ -16586,11 +16590,11 @@ msgstr "採掘者たちが氷からロケット燃料を作った場所。工場
 
 #: data/planets.json:rime.hubs[melt_works].reason
 msgid "The old heat pipes all lead to Melt Works. That's where ice becomes fuel."
-msgstr ""
+msgstr "古い熱パイプは、どれも融氷工場へ続いている。氷が燃料に変わる場所だよ。"
 
 #: data/planets.json:rime.hubs[melt_works].hint
 msgid "Melt Works. Wake the Melt Stack and we can fill the rocket from the ice."
-msgstr ""
+msgstr "融氷工場。融氷炉の煙突を起こせば、氷からロケットの燃料を補給できるよ。"
 
 #: data/planets.json:rime.hubs[the_borehole].name
 msgid "The Borehole"
@@ -16606,11 +16610,11 @@ msgstr "月の奥深く、暖かな中心部を目指して掘った縦坑。"
 
 #: data/planets.json:rime.hubs[the_borehole].reason
 msgid "The Borehole goes down to where this moon's warm heart was. I want to see."
-msgstr ""
+msgstr "ボーリング坑は、この月の暖かな中心があった場所まで続いている。見てみたいんだ。"
 
 #: data/planets.json:rime.hubs[the_borehole].hint
 msgid "The Borehole. Wake the Headframe. The drill logs say what they took."
-msgstr ""
+msgstr "ボーリング坑。巻き上げやぐらを起こそう。掘削記録に、彼らが何を持ち去ったか書いてある。"
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].name
 msgid "Glasshouse Ridge"
@@ -16626,11 +16630,11 @@ msgstr "温泉で暖めたドーム。Rimeで最初の緑が芽吹いた場所�
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].reason
 msgid "A keeper's diary says seedlings were left at Glasshouse Ridge. In a coat."
-msgstr ""
+msgstr "守り手の日記によると、温室の尾根に苗が残されたらしい。コートにくるまれてね。"
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].hint
 msgid "Glasshouse Ridge. Wake the Ridge Tank and the domes get warm water again."
-msgstr ""
+msgstr "温室の尾根。尾根のタンクを起こせば、ドームにまた温かい水が届くよ。"
 
 #: data/planets.json:rime.hubs[snowcat_depot].name
 msgid "Snowcat Depot"
@@ -16642,15 +16646,15 @@ msgstr "最後の雪上車"
 
 #: data/planets.json:rime.hubs[snowcat_depot].desc
 msgid "The garage for the camp's snowcats. One never left its bay."
-msgstr ""
+msgstr "キャンプの雪上車の車庫。1台だけ、一度も出ていかなかった。"
 
 #: data/planets.json:rime.hubs[snowcat_depot].reason
 msgid "The crews parked their snowcats at the depot and took the last shuttle out."
-msgstr ""
+msgstr "作業員たちは雪上車を車庫に停めて、最後のシャトルで去っていった。"
 
 #: data/planets.json:rime.hubs[snowcat_depot].hint
 msgid "Snowcat Depot. Wake the Last Snowcat. The sheds are full of spare Parts."
-msgstr ""
+msgstr "雪上車の車庫。最後の雪上車を起こそう。小屋は予備のパーツでいっぱいだよ。"
 
 #: data/planets.json:rime.hubs[relay_ridge].name
 msgid "Relay Ridge"
@@ -16662,15 +16666,15 @@ msgstr "中継マスト"
 
 #: data/planets.json:rime.hubs[relay_ridge].desc
 msgid "A radio mast on the high ridge. Every mine memo passed through it."
-msgstr ""
+msgstr "高い尾根に立つ無線マスト。鉱山の通達はすべてここを通った。"
 
 #: data/planets.json:rime.hubs[relay_ridge].reason
 msgid "Relay Ridge passed on every memo the mine sent. It may have kept copies."
-msgstr ""
+msgstr "中継所の尾根は、鉱山の通達をすべて中継していた。写しが残っているかもしれない。"
 
 #: data/planets.json:rime.hubs[relay_ridge].hint
 msgid "Relay Ridge. Wake the Relay Mast and we can read who signed the orders."
-msgstr ""
+msgstr "中継所の尾根。中継マストを起こせば、誰が指令に署名したのか読めるよ。"
 
 #: data/planets.json:rime.hubs[cold_store].name
 msgid "Cold Store"
@@ -16682,15 +16686,15 @@ msgstr "倉庫の煙突"
 
 #: data/planets.json:rime.hubs[cold_store].desc
 msgid "Sheds cut into the ice, where the camp kept a winter of food."
-msgstr ""
+msgstr "氷をくり抜いた倉庫。キャンプはここにひと冬ぶんの食料を蓄えていた。"
 
 #: data/planets.json:rime.hubs[cold_store].reason
 msgid "The Cold Store fed every crew on Rime. They left the shelves full."
-msgstr ""
+msgstr "冷蔵倉庫はRimeの作業員みんなの食事をまかなっていた。棚はいっぱいのまま残されている。"
 
 #: data/planets.json:rime.hubs[cold_store].hint
 msgid "Cold Store. Wake the Store Stack. The sheds are still stacked with Ice."
-msgstr ""
+msgstr "冷蔵倉庫。倉庫の煙突を起こそう。小屋にはまだ氷が積んであるよ。"
 
 #: data/planets.json:rime.hubs[mess_hall].name
 msgid "Mess Hall"
@@ -16702,15 +16706,15 @@ msgstr "食堂のタンク"
 
 #: data/planets.json:rime.hubs[mess_hall].desc
 msgid "The long hut where every shift ate together. The kettle is still on the stove."
-msgstr ""
+msgstr "どの班もそろって食事をした長い小屋。やかんはまだストーブの上にある。"
 
 #: data/planets.json:rime.hubs[mess_hall].reason
 msgid "Every shift ate at the Mess Hall. The cook's menu is still chalked on the board."
-msgstr ""
+msgstr "どの班も食堂で食事をした。料理人がチョークで書いた献立が、まだ板に残っている。"
 
 #: data/planets.json:rime.hubs[mess_hall].hint
 msgid "Mess Hall. Wake the Hall Tank and the kitchen has hot water again."
-msgstr ""
+msgstr "食堂。食堂のタンクを起こせば、台所でまたお湯が使えるよ。"
 
 #: data/planets.json:rime.hubs[ice_road].name
 msgid "Ice Road Halt"
@@ -16722,15 +16726,15 @@ msgstr "街道の雪上車"
 
 #: data/planets.json:rime.hubs[ice_road].desc
 msgid "A halt on the snowcat road across the ice. Fuel drums and a waiting hut."
-msgstr ""
+msgstr "氷原を横切る雪上車の道にある停留所。燃料のドラム缶と待合小屋がある。"
 
 #: data/planets.json:rime.hubs[ice_road].reason
 msgid "The ice road ran from the drill rigs to the works. There's a halt halfway."
-msgstr ""
+msgstr "氷の道は掘削装置から工場まで続いていた。途中に停留所があるよ。"
 
 #: data/planets.json:rime.hubs[ice_road].hint
 msgid "Ice Road Halt. Wake the Road Snowcat. The road crew left Parts in the hut."
-msgstr ""
+msgstr "氷の道の停留所。街道の雪上車を起こそう。道路班が小屋にパーツを残していったよ。"
 
 #: data/planets.json:rime.hubs[north_shaft].name
 msgid "North Shaft"
@@ -16742,15 +16746,15 @@ msgstr "北の巻き上げやぐら"
 
 #: data/planets.json:rime.hubs[north_shaft].desc
 msgid "A second shaft, sunk when the first ran cold. One was not enough."
-msgstr ""
+msgstr "最初の坑が冷えきったあとに掘られた、2本目の縦坑。1本では足りなかった。"
 
 #: data/planets.json:rime.hubs[north_shaft].reason
 msgid "One shaft wasn't enough for them. They sank another in the north."
-msgstr ""
+msgstr "縦坑1本では満足できなかったんだね。北にもう1本掘っている。"
 
 #: data/planets.json:rime.hubs[north_shaft].hint
 msgid "North Shaft. Wake the North Headframe. They chalked every load on the wall."
-msgstr ""
+msgstr "北の縦坑。北の巻き上げやぐらを起こそう。運び出した荷は、すべて壁にチョークで記してある。"
 
 #: data/planets.json:rime.hubs[ferry_cut].name
 msgid "Ferry Cut"
@@ -16762,15 +16766,15 @@ msgstr "渡し場のランタン"
 
 #: data/planets.json:rime.hubs[ferry_cut].desc
 msgid "A channel sawn through the lake ice, kept open for the supply ferry."
-msgstr ""
+msgstr "湖の氷を切り開いた水路。補給の渡し船のために開けてあった。"
 
 #: data/planets.json:rime.hubs[ferry_cut].reason
 msgid "They sawed a channel through the lake ice for a ferry. Then it froze over."
-msgstr ""
+msgstr "渡し船のために、湖の氷を切って水路を作った。そのあと、また凍ってしまったんだ。"
 
 #: data/planets.json:rime.hubs[ferry_cut].hint
 msgid "Ferry Cut. Wake the Ferry Lantern. One day the ferry can cross again."
-msgstr ""
+msgstr "渡し船の水路。渡し場のランタンを起こそう。いつか、渡し船がまた湖を渡れるようになる。"
 
 #: data/planets.json:rime.hubs[weather_hut].name
 msgid "Weather Hut"
@@ -16782,15 +16786,15 @@ msgstr "気象観測マスト"
 
 #: data/planets.json:rime.hubs[weather_hut].desc
 msgid "A small hut and a mast that logged the cold. Colder every year."
-msgstr ""
+msgstr "寒さを記録していた小さな小屋とマスト。年ごとに寒くなっていった。"
 
 #: data/planets.json:rime.hubs[weather_hut].reason
 msgid "The Weather Hut wrote down the cold every day. I want to see when it began."
-msgstr ""
+msgstr "気象観測小屋は毎日、寒さを書き留めていた。それがいつ始まったのか知りたいんだ。"
 
 #: data/planets.json:rime.hubs[weather_hut].hint
 msgid "Weather Hut. Wake the Weather Mast. The log has the day the lakes froze."
-msgstr ""
+msgstr "気象観測小屋。気象観測マストを起こそう。記録には、湖が凍った日が残っている。"
 
 #: data/planets.json:rime.hubs[pipe_bend].name
 msgid "Pipe Bend"
@@ -16802,15 +16806,15 @@ msgstr "配管やぐら"
 
 #: data/planets.json:rime.hubs[pipe_bend].desc
 msgid "Where the main heat pipe turns toward the launch pads. Valves as big as doors."
-msgstr ""
+msgstr "主熱パイプが発射台のほうへ曲がる場所。バルブは扉ほどの大きさだ。"
 
 #: data/planets.json:rime.hubs[pipe_bend].reason
 msgid "The heat pipe turns at Pipe Bend. Away from the camps, toward the launch pads."
-msgstr ""
+msgstr "熱パイプは配管の曲がり角で向きを変える。キャンプから離れて、発射台のほうへ。"
 
 #: data/planets.json:rime.hubs[pipe_bend].hint
 msgid "Pipe Bend. Wake the Pipe Derrick. The heat went up this pipe and off the moon."
-msgstr ""
+msgstr "配管の曲がり角。配管やぐらを起こそう。熱はこのパイプを上って、月の外へ運ばれていった。"
 
 #: data/planets.json:ochre.tagline
 msgid "The miners' first open-pit strip mine, closest to the twin suns."
@@ -17074,7 +17078,7 @@ msgstr "係留地だ。鐘付きブイを動かせば、Tidewellの船はもう�
 
 #: data/planets.json:tidewell.hubs[bell_moorings].reason
 msgid "Ring the bell buoy and the whole sea hears it. The outer islands steer by it."
-msgstr ""
+msgstr "鐘付きブイを鳴らせば、海じゅうに響き渡る。外の島々はこの鐘を頼りにしているんだ。"
 
 #: data/planets.json:tidewell.hubs[pims_hill].name
 msgid "Pim's Hill"
@@ -19450,15 +19454,15 @@ msgstr "鐘付きブイを鳴らそう。Tidewellのどの島にも聞こえる�
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_7.why
 msgid "Wake the Hill Pump. From the top you can see the whole harbour."
-msgstr ""
+msgstr "丘のポンプを動かそう。てっぺんからは港がすっかり見える。"
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_8.why
 msgid "Wake the Ferry Crane so the raft can carry bales between islands."
-msgstr ""
+msgstr "渡し場のクレーンを動かせば、いかだで島から島へベールを運べる。"
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_9.why
 msgid "Wake the Kelp Mast so the crews can find the old kelp beds."
-msgstr ""
+msgstr "海藻のマストを動かせば、仲間たちが昔の海藻の森を見つけられる。"
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_pad].lines
 msgid "Clear a little ground by the pad, Lumi. Then we listen."
@@ -19467,6 +19471,22 @@ msgstr "Lumi、パッドのそばを少し片づけて。それから耳を澄�
 #: data/story_arc.json:planets.tidewell.juno
 msgid "This radio only plays the harbour's old call. A tower would let WREN through."
 msgstr "この無線からは港の昔の呼びかけしか聞こえない。塔があればWRENの声が届く。"
+
+#: data/story_arc.json:planets.tidewell.answer
+msgid "Sent. Listen, the masts are passing it on, island to island: someone is here."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.answer
+msgid "The gardeners asked for one thing, Lumi. Somebody to look after the mangroves. Now they have you."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.answer
+msgid "The rest of the sea can take its time. So can we."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.answer_toast
+msgid "The harbour radio has its answer. Tidewell's story is complete."
+msgstr ""
 
 #: data/story_arc.json:planets.rime.reason
 msgid "Its ice is frozen fuel, and there is lots of it."
@@ -19482,7 +19502,7 @@ msgstr "Rimeだよ。きみはよく、湖はどんな音がするのと聞い�
 
 #: data/story_arc.json:planets.rime.arrive
 msgid "All that ice is frozen fuel, Lumi. The rocket can drink it once it's melted."
-msgstr ""
+msgstr "Lumi、あの氷はぜんぶ凍った燃料だよ。溶かせば、ロケットが飲める。"
 
 #: data/story_arc.json:planets.rime.leave
 msgid "I found the order to drain the heat. It came from the head office on Anvil."
@@ -19490,39 +19510,39 @@ msgstr "熱を取り出す指令を見つけた。Anvilの本社からだよ。"
 
 #: data/story_arc.json:planets.rime.leave
 msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
-msgstr ""
+msgstr "聞いて、Lumi。氷の下で水が動いている。まだ湖じゃないけれど、もうすぐだよ。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_2.why
 msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
-msgstr ""
+msgstr "ポンプ小屋は予備のパーツでいっぱいだよ。ここにクルーがいれば、泉をきれいに保てる。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_3.why
 msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
-msgstr ""
+msgstr "Lumi、あのそりの氷は使っていいんだよ。ここにクルーがいれば、もっと切り出せる。"
 
 #: data/story_arc.json:planets.rime.steps.rocket_tier_2.why
 msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
-msgstr ""
+msgstr "Lumi、このロケットが補給できる基地は3つまで。ランタン湖は4つ目になるんだ。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_4.why
 msgid "Light the lamp again, Lumi. Then your crew can find the lake in the dark."
-msgstr ""
+msgstr "Lumi、もう一度あの灯りをともして。そうすれば、クルーは暗闇でも湖を見つけられる。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_5.why
 msgid "The works still has its tools, Lumi. Wake it and the Parts are ours."
-msgstr ""
+msgstr "Lumi、工場には道具がまだ残っている。起こせば、パーツはわたしたちのものだよ。"
 
 #: data/story_arc.json:planets.rime.steps.rocket_tier_3.why
 msgid "Five bases is all this rocket can supply. The Borehole needs a bigger one."
-msgstr ""
+msgstr "このロケットが補給できる基地は5つまで。ボーリング坑には、もっと大きいロケットが必要だよ。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_6.why
 msgid "The miners never collected their last pay. It is still in the winder house."
-msgstr ""
+msgstr "採掘者たちは最後の給料を受け取らなかった。まだ巻き上げ機の小屋に置いてあるよ。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_7.why
 msgid "Someone meant to come back for these seedlings. We can keep them warm instead."
-msgstr ""
+msgstr "誰かがこの苗を迎えに戻るつもりだった。代わりに、わたしたちが暖めておこう。"
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its big reactor has the last power we need."
@@ -22003,87 +22023,87 @@ msgstr "雑音にまじって声が聞こえる。どこから届いてるのか
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].title
 msgid "The frozen camp"
-msgstr ""
+msgstr "凍てついたキャンプ"
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].line
 msgid "Cold down there, Lumi. Start close to the camp."
-msgstr ""
+msgstr "下は寒いよ、Lumi。まずはキャンプの近くから始めよう。"
 
 #: data/planets/rime/chapters.json:chapters[rime_frozen_camp].done
 msgid "Drill Camp has a voice, a Heater and a little Ice."
-msgstr ""
+msgstr "ドリルキャンプに、声とヒーターと少しの氷がそろった。"
 
 #: data/planets/rime/chapters.json:chapters[rime_steam].title
 msgid "Steam on the horizon"
-msgstr ""
+msgstr "地平線の湯気"
 
 #: data/planets/rime/chapters.json:chapters[rime_steam].line
 msgid "See that steam? Something at Thaw Springs is still warm."
-msgstr ""
+msgstr "あの湯気が見える？雪解けの泉で、まだ何かが温かいんだ。"
 
 #: data/planets/rime/chapters.json:chapters[rime_steam].done
 msgid "Thaw Springs is awake, and the camp has heat."
-msgstr ""
+msgstr "雪解けの泉が目を覚まし、キャンプに熱が届いた。"
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].title
 msgid "A crew for the cold"
-msgstr ""
+msgstr "寒さに強いクルー"
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].line
 msgid "This frost holds on to its trash. We need a plow."
-msgstr ""
+msgstr "この霜はゴミを離してくれない。Frost Plowが必要だね。"
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].done
 msgid "A Frost Plow is working the ice at Drill Camp."
-msgstr ""
+msgstr "ドリルキャンプで、Frost Plowが氷の上で働いている。"
 
 #: data/planets/rime/chapters.json:chapters[rime_fuel].title
 msgid "Ice for the rocket"
-msgstr ""
+msgstr "ロケットのための氷"
 
 #: data/planets/rime/chapters.json:chapters[rime_fuel].line
 msgid "This ice is frozen fuel, Lumi. Derrick Nine used to cut it."
-msgstr ""
+msgstr "Lumi、この氷は凍った燃料だよ。昔は第九掘削塔が切り出していた。"
 
 #: data/planets/rime/chapters.json:chapters[rime_fuel].done
 msgid "Derrick Nine and Lantern Lake are awake."
-msgstr ""
+msgstr "第九掘削塔とランタン湖が目を覚ました。"
 
 #: data/planets/rime/chapters.json:chapters[rime_follow].title
 msgid "Follow the pipes"
-msgstr ""
+msgstr "パイプをたどって"
 
 #: data/planets/rime/chapters.json:chapters[rime_follow].line
 msgid "Every pipe here runs the same way. Let's see where."
-msgstr ""
+msgstr "ここのパイプは、どれも同じ方向へ伸びている。どこへ続くのか見に行こう。"
 
 #: data/planets/rime/chapters.json:chapters[rime_follow].done
 msgid "Melt Works can turn ice into fuel again."
-msgstr ""
+msgstr "融氷工場が、また氷を燃料に変えられるようになった。"
 
 #: data/planets/rime/chapters.json:chapters[rime_heart].title
 msgid "The warm heart"
-msgstr ""
+msgstr "暖かな中心"
 
 #: data/planets/rime/chapters.json:chapters[rime_heart].line
 msgid "The Borehole goes all the way down. I want to see why."
-msgstr ""
+msgstr "ボーリング坑は一番深いところまで続いている。その理由を知りたい。"
 
 #: data/planets/rime/chapters.json:chapters[rime_heart].done
 msgid "We know what the miners took, and the domes are warm."
-msgstr ""
+msgstr "採掘者たちが何を持ち去ったかがわかり、ドームも暖かくなった。"
 
 #: data/planets/rime/chapters.json:chapters[rime_office].title
 msgid "Signed by head office"
-msgstr ""
+msgstr "本社の署名"
 
 #: data/planets/rime/chapters.json:chapters[rime_office].line
 msgid "Every memo on this moon has the same stamp. Whose is it?"
-msgstr ""
+msgstr "この月の通達には、どれも同じ印が押してある。誰のものだろう？"
 
 #: data/planets/rime/chapters.json:chapters[rime_office].done
 msgid "Rime is warming, and the way to Anvil is open."
-msgstr ""
+msgstr "Rimeは暖まりはじめ、Anvilへの道が開いた。"
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
@@ -22099,47 +22119,47 @@ msgstr "この月はすっかり凍りついたと思ってた。Lumi、あの�
 
 #: data/planets/rime/route.json:objectives[rime_ice].text
 msgid "Sell three bales for Ice"
-msgstr ""
+msgstr "ベールを3個売って氷をもらう"
 
 #: data/planets/rime/route.json:objectives[rime_ice].desc
 msgid "Carry bales to the scale by the bin. On Rime it pays in Ice."
-msgstr ""
+msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。Rimeでは氷で払ってくれる。"
 
 #: data/planets/rime/route.json:objectives[rime_ice].lines
 msgid "The miners paid each other in Ice. Clear bricks, cut from meltwater."
-msgstr ""
+msgstr "採掘者たちは、お互いに氷で支払いをしていた。雪解け水から切り出した透明なブロックだよ。"
 
 #: data/planets/rime/route.json:objectives[rime_heater].text data/planets/rime/route.json:objectives[rime_heater].short
 msgid "Fit the Heater"
-msgstr ""
+msgstr "ヒーターを取り付ける"
 
 #: data/planets/rime/route.json:objectives[rime_heater].desc
 msgid "Workbench, Upgrades tab. It keeps the cold off you for longer."
-msgstr ""
+msgstr "作業台の「アップグレード」タブ。寒さをより長く防いでくれる。"
 
 #: data/planets/rime/route.json:objectives[rime_heater].lines
 msgid "You'll frost over out there, Lumi. Fit a Heater before you go far."
-msgstr ""
+msgstr "Lumi、外では霜だらけになってしまうよ。遠くへ行く前にヒーターを付けて。"
 
 #: data/planets/rime/route.json:objectives[rime_heater2].text
 msgid "Upgrade the Heater to level 2"
-msgstr ""
+msgstr "ヒーターをレベル2にする"
 
 #: data/planets/rime/route.json:objectives[rime_heater2].short
 msgid "Heater level 2"
-msgstr ""
+msgstr "ヒーター レベル2"
 
 #: data/planets/rime/route.json:objectives[rime_heater2].desc
 msgid "Workbench, Upgrades tab. At level 2 the cold can't slow you down."
-msgstr ""
+msgstr "作業台の「アップグレード」タブ。レベル2なら、寒さで遅くなることはない。"
 
 #: data/planets/rime/route.json:objectives[rime_heater2].lines
 msgid "The springs still had a spare coil. Your Heater can take it."
-msgstr ""
+msgstr "泉にはまだ予備のコイルが残っていた。きみのヒーターに付けられるよ。"
 
 #: data/planets/rime/route.json:objectives[rime_base3].text
 msgid "Rebuild Drill Camp to level 3"
-msgstr ""
+msgstr "ドリルキャンプをレベル3に再建する"
 
 #: data/planets/rime/route.json:objectives[rime_base3].desc data/planets/tidewell/route.json:objectives[tw_base3].desc
 msgid "Workbench, Upgrades tab. A bigger base runs a bigger crew."
@@ -22147,23 +22167,23 @@ msgstr "作業台の「アップグレード」タブ。基地が大きくなる
 
 #: data/planets/rime/route.json:objectives[rime_base3].lines
 msgid "Your crew was built for grass, Lumi. Make room at the camp for one more."
-msgstr ""
+msgstr "Lumi、きみのクルーは草地向けに作られている。キャンプにもう1体ぶんの場所を空けよう。"
 
 #: data/planets/rime/route.json:objectives[rime_plow].text data/planets/rime/route.json:objectives[rime_plow].short
 msgid "Build a Frost Plow"
-msgstr ""
+msgstr "Frost Plowを作る"
 
 #: data/planets/rime/route.json:objectives[rime_plow].desc
 msgid "At the Bot Bay, build a Frost Plow to thaw trash out of the ice."
-msgstr ""
+msgstr "ボットベイでFrost Plowを作って、氷の中のゴミを溶かし出そう。"
 
 #: data/planets/rime/route.json:objectives[rime_plow].lines
 msgid "A Frost Plow has a warm blade. It thaws the trash loose and leaves bales behind."
-msgstr ""
+msgstr "Frost Plowには温かい刃がある。凍ったゴミを溶かして外し、あとにベールを残していくよ。"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].text
 msgid "Clean 5% of Rime"
-msgstr ""
+msgstr "Rimeの5%をきれいにする"
 
 #: data/planets/rime/route.json:objectives[rime_pipes].lines
 msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
@@ -22171,31 +22191,31 @@ msgstr "採掘者たちは氷の下から熱を取り出してた。古いパイ
 
 #: data/planets/rime/route.json:objectives[rime_plow2].text
 msgid "Run two Frost Plows"
-msgstr ""
+msgstr "Frost Plowを2台稼働させる"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].short
 msgid "Two Frost Plows"
-msgstr ""
+msgstr "Frost Plow 2台"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].desc
 msgid "Build another at the Bot Bay. Plows keep working when you fly on."
-msgstr ""
+msgstr "ボットベイでもう1台作ろう。旅立ったあとも働きつづけてくれる。"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].lines
 msgid "Melt Works filled a tanker a day from this ice. We only need one rocket's worth."
-msgstr ""
+msgstr "融氷工場は、この氷で毎日タンカー1隻を満たしていた。わたしたちはロケット1機ぶんあればいい。"
 
 #: data/planets/rime/route.json:objectives[rime_base4].text
 msgid "Rebuild Drill Camp to level 4"
-msgstr ""
+msgstr "ドリルキャンプをレベル4に再建する"
 
 #: data/planets/rime/route.json:objectives[rime_base4].desc
 msgid "Workbench, Upgrades tab. The Borehole's Ice helps pay for it."
-msgstr ""
+msgstr "作業台の「アップグレード」タブ。ボーリング坑の氷が支払いの足しになる。"
 
 #: data/planets/rime/route.json:objectives[rime_base4].lines
 msgid "They drilled down to this moon's warm heart and sold it by the tanker. So the lakes froze."
-msgstr ""
+msgstr "彼らはこの月の暖かな中心まで掘り進み、タンカーに積んで売り払った。だから湖は凍ったんだ。"
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
 msgid "Clean 15% of Rime"
@@ -22211,31 +22231,31 @@ msgstr "Lumi、またガラスが曇ってきた。それに熱の請求書を�
 
 #: data/planets/rime/route.json:goals[rime_plow_3].text
 msgid "Run three Frost Plows"
-msgstr ""
+msgstr "Frost Plowを3台稼働させる"
 
 #: data/planets/rime/route.json:goals[rime_plow_3].short
 msgid "Three Frost Plows"
-msgstr ""
+msgstr "Frost Plow 3台"
 
 #: data/planets/rime/route.json:goals[rime_base_5].text
 msgid "Rebuild Drill Camp to level 5"
-msgstr ""
+msgstr "ドリルキャンプをレベル5に再建する"
 
 #: data/planets/rime/route.json:goals[rime_pct30].text
 msgid "Clean 30% of Rime"
-msgstr ""
+msgstr "Rimeの30%をきれいにする"
 
 #: data/planets/rime/route.json:goals[rime_pct30].short
 msgid "Rime to 30%"
-msgstr ""
+msgstr "Rimeを30%に"
 
 #: data/planets/rime/route.json:goals[rime_pct50].text
 msgid "Clean 50% of Rime"
-msgstr ""
+msgstr "Rimeの50%をきれいにする"
 
 #: data/planets/rime/route.json:goals[rime_pct50].short
 msgid "Rime to 50%"
-msgstr ""
+msgstr "Rimeを50%に"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_radio].title
 msgid "The harbour radio"
@@ -22303,23 +22323,23 @@ msgstr "鐘付きブイ"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_bell].line
 msgid "The boats here steered home by a bell. Let's ring it."
-msgstr ""
+msgstr "ここの船は、鐘の音を頼りに帰ってきた。鳴らしてみよう。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_bell].done
 msgid "The bell is ringing. The outer islands can hear it."
-msgstr ""
+msgstr "鐘が鳴っている。外の島々にも届いている。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].title
 msgid "The outer islands"
-msgstr ""
+msgstr "外の島々"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].line
 msgid "Three more islands, Lumi. A child wrote to us from the first one."
-msgstr ""
+msgstr "あと3つの島だよ、Lumi。最初の島からは、子どもが手紙をくれた。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].done
 msgid "The outer islands are awake, and Rime is on the chart."
-msgstr ""
+msgstr "外の島々が目を覚まし、星図にRimeが載った。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
 msgid "The tide comes in"
@@ -22351,11 +22371,11 @@ msgstr "塔を建てる"
 
 #: data/planets/tidewell/route.json:objectives[tower].desc
 msgid "Workbench, under Base. WREN can't reach Tidewell without it."
-msgstr ""
+msgstr "作業台の「基地」。これがないとWRENの声はTidewellに届かない。"
 
 #: data/planets/tidewell/route.json:objectives[tower].hint
 msgid "The tower is at the workbench, under Base."
-msgstr ""
+msgstr "信号塔は作業台の「基地」にある。"
 
 #: data/planets/tidewell/route.json:objectives[tower].lines
 msgid "Raise a tower by the salt pans, Lumi. Then I can stay with you."
@@ -22407,31 +22427,31 @@ msgstr "誰かがあの無線を守り続けていたんだ、Lumi。どんな�
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake2].text
 msgid "Find Ruth's oil can at North Quay"
-msgstr ""
+msgstr "北の岸壁でルースの油の缶を見つける"
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake2].short
 msgid "Find the oil can"
-msgstr ""
+msgstr "油の缶を見つける"
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake2].desc
 msgid "The log belongs to Ruth, who kept the light. Her oil can is under the trash at North Quay."
-msgstr ""
+msgstr "日誌の持ち主はルース、灯台守だ。彼女の油の缶は、北の岸壁のゴミの下にある。"
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake2].hint
 msgid "Clear the hexes round the North Quay pad. It lies close by."
-msgstr ""
+msgstr "北の岸壁の発着場のまわりのヘックスを片づけよう。すぐ近くにある。"
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake2].lines
 msgid "A can a week, two in a storm. That lamp burned for years after the last boat left."
-msgstr ""
+msgstr "週に1缶、嵐の週は2缶。最後の船が出たあとも、あの灯りは何年も燃えていたんだ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_haulbug].desc
 msgid "At the Bot Bay. It carries bales to the scale so you don't have to."
-msgstr ""
+msgstr "ボットベイで作る。ベールをはかりまで代わりに運んでくれる。"
 
 #: data/planets/tidewell/route.json:objectives[tw_haulbug].lines
 msgid "The salt pans had carts for this once. A Haul Bug will do nicely."
-msgstr ""
+msgstr "昔の塩田では、これを荷車でやっていた。Haul Bugならぴったりだ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_hex25].text
 msgid "Clean 25 hexes on Tidewell"
@@ -22467,23 +22487,23 @@ msgstr "塔を強化して、Lumi。港の呼びかけに、同じチャンネ�
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake3].text
 msgid "Find Ruth's headset at Corran Rig"
-msgstr ""
+msgstr "Corranのリグでルースのヘッドセットを見つける"
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake3].short
 msgid "Find the headset"
-msgstr ""
+msgstr "ヘッドセットを見つける"
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake3].desc
 msgid "Ruth called the rig every hour. Her headset is under the trash at Corran Rig."
-msgstr ""
+msgstr "ルースは毎時間、リグに呼びかけていた。彼女のヘッドセットは、Corranのリグのゴミの下にある。"
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake3].hint
 msgid "Clear the hexes round the Corran Rig pad. It lies close by."
-msgstr ""
+msgstr "Corranのリグの発着場のまわりのヘックスを片づけよう。すぐ近くにある。"
 
 #: data/planets/tidewell/route.json:objectives[tw_keepsake3].lines
 msgid "Channel 9, every hour on the hour. She never knew if anyone was listening. We are."
-msgstr ""
+msgstr "9チャンネル、毎時ちょうどに。誰かが聞いているのか、彼女にはわからないままだった。わたしたちが聞いているよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_crew10].text
 msgid "Grow the crew to ten robots"
@@ -22503,19 +22523,19 @@ msgstr "Corranは数年でこの海底を掘り尽くした。わたしたちに
 
 #: data/planets/tidewell/route.json:objectives[tw_research3].text
 msgid "Finish three research projects"
-msgstr ""
+msgstr "研究を3件完了する"
 
 #: data/planets/tidewell/route.json:objectives[tw_research3].short
 msgid "3 research projects"
-msgstr ""
+msgstr "研究3件"
 
 #: data/planets/tidewell/route.json:objectives[tw_research3].desc
 msgid "Workbench, Research tab. Better tools and robots come out of it."
-msgstr ""
+msgstr "作業台の「研究」タブ。もっといい道具やロボットが手に入る。"
 
 #: data/planets/tidewell/route.json:objectives[tw_research3].lines
 msgid "The rig crew wrote down every trick they had for heavy trash. Let's use them for something better."
-msgstr ""
+msgstr "リグの作業員たちは、重いゴミを扱うコツを全部書き残していた。もっといいことに使おう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_hex50].text
 msgid "Clean 50 hexes on Tidewell"
@@ -22535,7 +22555,7 @@ msgstr "TidewellでCDを見つける"
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].desc
 msgid "Islanders kept music at every quay. The Ore Barge still has one on board."
-msgstr ""
+msgstr "島の人たちは、どの岸壁にも音楽を置いていた。鉱石運搬船には、まだCDが1枚残っている。"
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].hint
 msgid "CDs are hidden at North Quay, Corran Rig and the Ore Barge."
@@ -22575,19 +22595,19 @@ msgstr "運搬船の日誌には、昔の潮は流木を運んできたとある
 
 #: data/planets/tidewell/route.json:objectives[tw_tower3].text
 msgid "Boost the signal tower to Mk III"
-msgstr ""
+msgstr "信号塔をMk IIIに強化する"
 
 #: data/planets/tidewell/route.json:objectives[tw_tower3].short
 msgid "Tower to Mk III"
-msgstr ""
+msgstr "信号塔をMk IIIに"
 
 #: data/planets/tidewell/route.json:objectives[tw_tower3].desc
 msgid "Workbench, Upgrades tab. The outer islands are a long way over the water."
-msgstr ""
+msgstr "作業台の「アップグレード」タブ。外の島々は、海のずっと向こうにある。"
 
 #: data/planets/tidewell/route.json:objectives[tw_tower3].lines
 msgid "The far islands only reach me as a crackle. A taller tower would fix that."
-msgstr ""
+msgstr "遠くの島々からは、雑音しか届かない。塔がもっと高ければ聞こえるのに。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
 msgid "Clean 5% of Tidewell"
@@ -22667,35 +22687,19 @@ msgstr "Lumi、サンゴの瀬から連絡だよ。桟橋の下で青い魚を�
 
 #: data/planets/tidewell/route.json:objectives[tw_research8].text
 msgid "Finish eight research projects"
-msgstr ""
+msgstr "研究を8件完了する"
 
 #: data/planets/tidewell/route.json:objectives[tw_research8].short
 msgid "8 research projects"
-msgstr ""
+msgstr "研究8件"
 
 #: data/planets/tidewell/route.json:objectives[tw_research8].desc
 msgid "Workbench, Research tab. Keep a project running while you fly."
-msgstr ""
+msgstr "作業台の「研究」タブ。飛んでいる間も研究を進めておこう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_research8].lines
 msgid "The ferry ran between every island on this sea. Its timetable is still on the wall. We can run one too."
-msgstr ""
-
-#: data/planets/tidewell/route.json:objectives[tw_dredger_4].text
-msgid "Run four Dredgers"
-msgstr ""
-
-#: data/planets/tidewell/route.json:objectives[tw_dredger_4].short
-msgid "Four Dredgers"
-msgstr ""
-
-#: data/planets/tidewell/route.json:objectives[tw_dredger_4].desc
-msgid "Build a fourth Dredger at a Bot Bay. The kelp beds need clear water."
-msgstr ""
-
-#: data/planets/tidewell/route.json:objectives[tw_dredger_4].lines
-msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
-msgstr "浚渫の計画書は海藻の森を「邪魔な土」と呼んでいた。ぼくは「ゆりかご」と呼ぶよ。"
+msgstr "この海のすべての島を、渡し船が結んでいた。時刻表がまだ壁に残っている。わたしたちも走らせよう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
 msgid "Clean 12% of Tidewell"
@@ -22722,12 +22726,44 @@ msgid "Tidewell to 15%"
 msgstr "Tidewellを15%に"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct25].desc
-msgid "Clear the last few marked hexes to open the way to Rime."
-msgstr "残りの目印のヘックスを片づけて、Rimeへの道を開こう。"
+msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
+msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pct25].lines
 msgid "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
 msgstr "15パーセント。あとはクルーに任せられる。Lumi、しゅんせつ船の記録で見つけたものがある。Rimeのことだよ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger_4].text
+msgid "Run four Dredgers"
+msgstr "Dredgerを4台稼働させる"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger_4].short
+msgid "Four Dredgers"
+msgstr "Dredger 4台"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger_4].desc
+msgid "Build a fourth Dredger at a Bot Bay. The kelp beds need clear water."
+msgstr "ボットベイで4台目のDredgerを作ろう。海藻の森には澄んだ水がいる。"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger_4].lines
+msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
+msgstr "浚渫の計画書は海藻の森を「邪魔な土」と呼んでいた。ぼくは「ゆりかご」と呼ぶよ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_answer].text
+msgid "Answer the harbour radio from the signal tower"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_answer].short
+msgid "Answer the harbour radio"
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_answer].desc
+msgid "The radio has been calling all this time. Go to the signal tower at your first base and reply."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_answer].lines
+msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
+msgstr ""
 
 #: data/planets/tidewell/route.json:goals[tw_drive_6].text data/planets/tidewell/route.json:goals[tw_drive_6].short
 msgid "Build the Mk VI drive for Rime"
@@ -22852,6 +22888,9 @@ msgstr "最後のヘックスまで片づけよう。それから、潮が満ち
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "もう少し。何も落ちていないこの海がどう見えるか、見てみたいな。"
+
+#~ msgid "Clear the last few marked hexes to open the way to Rime."
+#~ msgstr "残りの目印のヘックスを片づけて、Rimeへの道を開こう。"
 
 #~ msgid "An old station off the route. Wake it for Parts."
 #~ msgstr "ルートから外れた古い基地。起こすとパーツが手に入る。"
