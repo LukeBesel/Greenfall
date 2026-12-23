@@ -108,6 +108,17 @@ func test_he_stops_before_a_stone_until_it_is_rolled_aside() -> void:
 	assert_eq(int(GameState.stats["ochre_haul_1"]), OchreLastHaul.TENTHS)
 
 
+## A bale lay beside the stone on a played save: E took it up and put it down, and never the stone.
+func test_his_stone_keeps_e_with_a_bale_beside_it() -> void:
+	_road()
+	_drive(20.0)
+	haul._tend_snags(world.interactables)
+	var stone: Vector3 = (haul._snag_nodes[0] as Node3D).global_position
+	assert_true(world.interactables.at_build(stone, stone.normalized()), "Patch asks this before a bale")
+	haul._clear_snag(0)
+	assert_false(world.interactables.at_build(stone, stone.normalized()), "rolled aside, bales can be handled there")
+
+
 func test_he_waits_for_lumi_when_she_is_far_away() -> void:
 	_road()
 	lumi.global_position = haul.truck.global_position * 1.5
