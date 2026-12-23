@@ -51,6 +51,20 @@
       "done": "All eight bases are awake, and WREN has a fix on the call."
     },
     {
+      "id": "lamp_line",
+      "title": "The lamp line",
+      "starts_at": "ochre_lamp_1",
+      "line": "One job left on Sam's list, Lumi. The lamps along the haul roads.",
+      "done": "The high roads are lit, from the depot to Bench Cut."
+    },
+    {
+      "id": "last_road",
+      "title": "The road home",
+      "starts_at": "ochre_base5",
+      "line": "Half the line is lit. The other half goes the long way round.",
+      "done": "Every road on Ochre is lit. Nobody gets lost here again."
+    },
+    {
       "id": "whole_pit",
       "title": "The whole pit",
       "starts_at": "ochre_pct_20",

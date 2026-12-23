@@ -375,7 +375,8 @@ spring breaks through and runs across the pit (the finish film is another piece)
   A goal that already holds when its turn comes is paid quietly.
 - Past 75% Ochre needs the Tide Pump and past 90% the Heat Core (`data/homeward.json`
   `needs_tech`); the 80% and 95% goals say so on the card.
-- Order that other tests lean on: `ochre_depot` first, `tower` second, `ochre_sam_1` third, then base 2, `ochre_exit` last.
+- Order that other tests lean on: `ochre_depot` first, `tower` second, `ochre_sam_1` third, then base 2; `ochre_switch` last.
+- Between `ochre_exit` and the goals comes the second act, Sam's lamp line (below).
 
 ### The story steps
 
@@ -415,8 +416,42 @@ spring breaks through and runs across the pit (the finish film is another piece)
 | 32 | 7. Slag and glass | `hub_fly_8` | Fly to the next base (Sun-Glass Flats) | the rocket | Sun-Glass Flats, at the rocket. The suns melted the sand there to glass. | (the why) |
 | 33 | 7. Slag and glass | `hub_wake_8` | Wake base 8 of 8 | the base's own jobs, then its Survey Mast | Raise the Survey Mast. From the flats it can see all eight bases. | (the why) |
 | 34 | 7. Slag and glass | `ochre_exit` | Clean 15% of Ochre | the outlined hex | Help the crews clear the dust while WREN traces the signal. | There's a voice under the static. Let's see if we can get a fix on it. |
+| 35 | 8. The lamp line | `ochre_lamp_1` | Light the first lamp | the lamp | It stands where the haul road leaves the depot. | I found Sam's map, Lumi. A lamp every forty paces, so nobody got lost in the dust. |
+| 36 | 8. The lamp line | `ochre_road_glass` | Light the road to Sun-Glass Flats | the next dark lamp, or the rocket | Lamps wake as you pass. A buried one needs its hex clean. | It still works! Walk the road and the rest will wake. The rocket will meet you at the far end. |
+| 37 | 8. The lamp line | `ochre_road_spring` | Light the road to Spring Terraces | the next dark lamp, or the rocket | It starts at Sun-Glass Flats. Follow the marker. | Sam wrote inside the last lid. The Flats. Goggles on, even at night. |
+| 38 | 8. The lamp line | `ochre_sifters8` | Run 8 Sand Sifters | the Bot Bay | At the Bot Bay. The next road runs through the dunes. | The spring. Fill every bottle, he wrote. Next is the dune road. Send more drums ahead. |
+| 39 | 8. The lamp line | `ochre_road_slag` | Light the road to Slag Dunes | the next dark lamp, or the rocket | It starts at Spring Terraces. Follow the marker. | The Sifters are out on the dune road. Let's follow them. |
+| 40 | 8. The lamp line | `ochre_road_wheel` | Light the road to the Fallen Wheel | the next dark lamp, or the rocket | It starts at Slag Dunes. The rocket meets you there. | The smelter. Warm your hands, then keep walking. He knew every lamp by heart. |
+| 41 | 8. The lamp line | `ochre_road_bench` | Light the road to Bench Cut | the next dark lamp, or the rocket | It starts at Slag Dunes and climbs to the pit's rim. | Sam brought all of B shift down this road in the big storm. He counted them twice. |
+| 42 | 9. The road home | `ochre_base5` | Rebuild the depot to level 5 | workbench, Upgrades tab | Workbench, Upgrades tab. The long roads need its power. | That is the high side lit. The long roads need more power than the depot has now. |
+| 43 | 9. The road home | `ochre_road_truck` | Light the road to Truck Stop OH-7 | the next dark lamp, or the rocket | The longest road on Ochre. It starts at the depot. | The longest road of all, Lumi. Sam says to bring a song for this one. |
+| 44 | 9. The road home | `ochre_road_far` | Light the road to Mirror Field | the next dark lamp, or the rocket | It starts at Sun-Glass Flats. Take the rocket there. | The truck stop. Say good night to the lizard, he wrote. So it was here all along. |
+| 45 | 9. The road home | `ochre_road_last` | Light the last road | the next dark lamp, or the rocket | From Mirror Field to the lit road by OH-7. | No note in the next one. The mine closed before Sam got this far. It is ours to finish. |
+| 46 | 9. The road home | `ochre_switch` | Switch on Sam's lamp line | the signal tower | At the depot's signal tower, press E. | That was the last lamp. The switch for the line is at the depot's tower. Let's go home. |
 
 Planet-% steps show the engine's own title on the card ("Clean 5% of base areas").
+
+### The lamp line (the second act)
+
+After the last base the card asks for a different kind of work: walking. Sam Okafor kept a line of lamps
+along the haul roads so that nobody got lost in the dust, and the mine closed before he had finished it. A lamp
+stands every 40 m beside each of the eight roads (332 in all). A lamp wakes when Lumi comes within 13 m; every
+eighth one is under the trash and waits until its hex is clean. Past the middle of a road the rocket goes on to
+the base ahead. Each lit road stays lit, and shows from the air. When all eight are lit, the switch at the
+depot's signal tower plays a 25 s film: the evening falls, the light runs out along the roads from the depot,
+and every base answers with a light that stays.
+
+- Code: `planet/planets/ochre/ochre_lamp_line.gd` (lamps, the save, where the card points),
+  `ochre_lamp_switch.gd` (the film and the bases' lights), two shaders beside them. The lamp itself is
+  `OchreHinterProps` kind `lamp`.
+- A step with `"trail"` in route.json is done by this node (`PlanetSteps.trail`): `lamp`, `road` (its `key` is
+  the road, `ochre_road_<base>_<base>`, counted in lamps) or `switch`. `from` is the base to fly to when Lumi is
+  far from the road. `target` is the road's lamp count: if the globe's seed, the bases or `EVERY` change, run the
+  check below, which prints both numbers.
+- Saved: `GameState.flags.ochre_lamps` (a digit a lamp) and `ochre_line_lit`.
+- Check and pictures: `godot --headless --path . -- --fresh --save-dir=lamps --planet-start=ochre
+  --orbit-planet=ochre --orbit --no-intro --rocket --ochre-switch` (rendered, `--ochre-switch=/abs/dir` saves a
+  picture a second). `--ochre-lamp-walk=8 --autoplay --time-scale=8` walks the roads. `tests/test_ochre_lamps.gd`.
 
 ### Chapters
 
@@ -429,9 +464,11 @@ Planet-% steps show the engine's own title on the card ("Clean 5% of base areas"
 | 5 | Wind and mirrors | `rocket_tier_2` | Now the power, Lumi. Wind from the pit and light from two suns. | The wind pump and the mirrors are charging the rocket. |
 | 6 | Load 42 | `rocket_tier_3` | One haul truck never left. Its tank is still full. | OH-7's fuel is aboard, and the depot runs on the suns. |
 | 7 | Slag and glass | `hub_fly_7` | Two bases left, Lumi. The smelter, and the glass past it. | All eight bases are awake, and WREN has a fix on the call. |
-| 8 | The whole pit | `ochre_pct_20` | The crews can hold Ochre now. Every hex from here is a gift. | Ochre is clean. The spring runs across the pit. |
+| 8 | The lamp line | `ochre_lamp_1` | One job left on Sam's list, Lumi. The lamps along the haul roads. | The high roads are lit, from the depot to Bench Cut. |
+| 9 | The road home | `ochre_base5` | Half the line is lit. The other half goes the long way round. | Every road on Ochre is lit. Nobody gets lost here again. |
+| 10 | The whole pit | `ochre_pct_20` | The crews can hold Ochre now. Every hex from here is a gift. | Ochre is clean. The spring runs across the pit. |
 
-Chapter 8 starts at a goal.
+Chapter 10 starts at a goal.
 
 ### Goals, 15% to 100%
 
@@ -445,17 +482,16 @@ Chapter 8 starts at a goal.
 | 6 | `ochre_pct_45` | Clean 45% of Ochre | 45% of base areas clean | The spring has reached the second terrace. Keep the hexes round it clean. | 180,000 Glass, 200 Parts |
 | 7 | `ochre_cd_1` | Find a CD on Ochre | 1 CD found | The miners left their music too. CDs hide under trash near the bases. | 40,000 Glass |
 | 8 | `ochre_pct_50` | Clean 50% of Ochre | 50% of base areas clean | Half the pit. WREN has kept a truck log to read you at the halfway mark. | 250,000 Glass, 300 Parts |
-| 9 | `ochre_base5` | Rebuild the depot to level 5 | home depot at level 5 | Workbench, Upgrades tab. A garden yard, here where nothing grew. | 150,000 Glass |
-| 10 | `ochre_pct_55` | Clean 55% of Ochre | 55% of base areas clean | More green than dust now. The lizards are out on the warm stones. | 250,000 Glass, 200 Parts |
-| 11 | `ochre_pct_60` | Clean 60% of Ochre | 60% of base areas clean | The mirrors run clean all day. The rocket's cells are nearly full. | 300,000 Glass, 200 Parts |
-| 12 | `ochre_pct_65` | Clean 65% of Ochre | 65% of base areas clean | The ramps are clear, top to bottom. You can walk the whole pit. | 300,000 Glass, 200 Parts |
-| 13 | `ochre_pct_70` | Clean 70% of Ochre | 70% of base areas clean | The wind carries seed now, not dust. Follow the marker. | 350,000 Glass, 200 Parts |
-| 14 | `ochre_pct_75` | Clean 75% of Ochre | 75% of base areas clean | Three quarters. The last of it lies deeper than these tools reach. | 400,000 Glass, 300 Parts |
-| 15 | `ochre_pct_80` | Clean 80% of Ochre | 80% of base areas clean | Past 75%, Ochre needs the Tide Pump. It is found on Tidewell. | 400,000 Glass, 300 Parts |
-| 16 | `ochre_pct_85` | Clean 85% of Ochre | 85% of base areas clean | The pump lifts the spring to the dry benches. Clean where it runs. | 450,000 Glass, 300 Parts |
-| 17 | `ochre_pct_90` | Clean 90% of Ochre | 90% of base areas clean | Nine tenths. Only the baked ground round the smelter is left. | 500,000 Glass, 400 Parts |
-| 18 | `ochre_pct_95` | Clean 95% of Ochre | 95% of base areas clean | Past 90%, Ochre needs the Heat Core. It is found on Anvil. | 500,000 Glass, 400 Parts |
-| 19 | `ochre_pct_100` | Clean all of Ochre | 100% of base areas clean | The last ground. Then the spring breaks through and runs across the pit. | 1,000,000 Glass, 500 Parts |
+| 9 | `ochre_pct_55` | Clean 55% of Ochre | 55% of base areas clean | More green than dust now. The lizards are out on the warm stones. | 250,000 Glass, 200 Parts |
+| 10 | `ochre_pct_60` | Clean 60% of Ochre | 60% of base areas clean | The mirrors run clean all day. The rocket's cells are nearly full. | 300,000 Glass, 200 Parts |
+| 11 | `ochre_pct_65` | Clean 65% of Ochre | 65% of base areas clean | The ramps are clear, top to bottom. You can walk the whole pit. | 300,000 Glass, 200 Parts |
+| 12 | `ochre_pct_70` | Clean 70% of Ochre | 70% of base areas clean | The wind carries seed now, not dust. Follow the marker. | 350,000 Glass, 200 Parts |
+| 13 | `ochre_pct_75` | Clean 75% of Ochre | 75% of base areas clean | Three quarters. The last of it lies deeper than these tools reach. | 400,000 Glass, 300 Parts |
+| 14 | `ochre_pct_80` | Clean 80% of Ochre | 80% of base areas clean | Past 75%, Ochre needs the Tide Pump. It is found on Tidewell. | 400,000 Glass, 300 Parts |
+| 15 | `ochre_pct_85` | Clean 85% of Ochre | 85% of base areas clean | The pump lifts the spring to the dry benches. Clean where it runs. | 450,000 Glass, 300 Parts |
+| 16 | `ochre_pct_90` | Clean 90% of Ochre | 90% of base areas clean | Nine tenths. Only the baked ground round the smelter is left. | 500,000 Glass, 400 Parts |
+| 17 | `ochre_pct_95` | Clean 95% of Ochre | 95% of base areas clean | Past 90%, Ochre needs the Heat Core. It is found on Anvil. | 500,000 Glass, 400 Parts |
+| 18 | `ochre_pct_100` | Clean all of Ochre | 100% of base areas clean | The last ground. Then the spring breaks through and runs across the pit. | 1,000,000 Glass, 500 Parts |
 
 Sam's three things are steps of the story, each asked for at the base where it lies: the lunch tin near
 the depot before the first flight, the tally at the Fallen Wheel and the goggles at Spring Terraces right

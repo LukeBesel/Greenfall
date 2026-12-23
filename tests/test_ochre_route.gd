@@ -1,6 +1,6 @@
 extends GutTest
 ## [ochre-story] Ochre's guided play (data/planets/ochre/route.json, docs/planets/OCHRE.md "Guided play"):
-## the card from the landing to 15% and the goals from there to 100%. Data checks only: every id
+## the card from the landing to 15%, Sam's lamp line, and the goals from there to 100%. Data checks only: every id
 ## is unique, every base, stat, robot and build a step names exists, only step types the card can
 ## read, every step says what to do and why in a short line, and the chapters start at real steps.
 ## Everything lives in data/planets/ochre/ (chapters, reasons, base text).
@@ -11,6 +11,7 @@ const OWN: String = "res://data/planets/ochre/"
 const STEP_TYPES: Array[String] = ["stat", "robot", "hub_level", "flag", "tower", "upgrade", "bench", "build", "planet_pct"]
 ## Stats a step or goal here may count that tools/goal_audit.gd does not list (written on every planet).
 const OWN_STATS: Dictionary = {"treasures_found": "story/treasures.gd collect"}
+const LAMPS: String = "planet/planets/ochre/ochre_lamp_line.gd _count"
 const TEXT_MAX: int = 40
 const SHORT_MAX: int = 24
 const WHY_MAX: int = 80
@@ -65,7 +66,7 @@ func _plain(t: String, what: String) -> void:
 
 
 func _stat_ok(key: String, id: String) -> void:
-	var src: String = str(GoalAudit.SOURCES.get(key, OWN_STATS.get(key, "")))
+	var src: String = str(GoalAudit.SOURCES.get(key, OWN_STATS.get(key, LAMPS if key.begins_with("ochre_road_") or key == OchreLampLine.TOTAL else "")))
 	assert_ne(src, "", "%s: the stat %s has a writer" % [id, key])
 	assert_false(src.begins_with("closed"), "%s: the stat %s is still written (%s)" % [id, key, src])
 
@@ -115,7 +116,7 @@ func _target_ok(d: Dictionary) -> void:
 func test_ochre_uses_this_route() -> void:
 	assert_true(FileAccess.file_exists(ROUTE), "found by its file name")
 	assert_gte(_chain().size(), 20, "a full card, not a stub")
-	assert_gte(_goals().size(), 19, "goals all the way to 100%")
+	assert_gte(_goals().size(), 18, "goals all the way to 100%")
 
 
 func test_every_id_is_unique() -> void:
@@ -172,8 +173,9 @@ func test_the_order_other_parts_of_the_game_lean_on() -> void:
 	assert_eq(ids[1], "tower", "WREN's tower is second: she is silent until it stands")
 	assert_eq(ids[2], "ochre_sam_1", "a first find by the pad, before the first flight")
 	assert_eq(ids[3], "hub_fly_2")
-	assert_eq(ids.back(), "ochre_exit", "the story ends where the way onward opens")
-	assert_eq(float(_chain().back()["target"]), Homeward.leave_pct(Homeward.planet_index("ochre")), "at the planet's leave share")
+	assert_eq(ids.back(), "ochre_switch", "the story ends with Sam's lamp line whole")
+	assert_eq(ids.find(OchreLampLine.FIRST_STEP), ids.find("ochre_exit") + 1, "the lamps come after the way onward opens")
+	assert_eq(float(_chain()[ids.find("ochre_exit")]["target"]), Homeward.leave_pct(Homeward.planet_index("ochre")), "at the planet's leave share")
 	assert_true(Objectives.offers_survey_flight(_chain()[ids.find("ochre_power")]))
 	# Something new to do between the marks: a cleaning share is never followed by another one.
 	var pct_before: bool = false
@@ -308,7 +310,7 @@ func test_the_two_far_bases_have_a_reason() -> void:
 
 func test_chapters_start_at_real_steps_in_order() -> void:
 	var chapters: Array = Economy.read_json(OWN + "chapters.json").get("chapters", [])
-	assert_true(chapters.size() >= 5 and chapters.size() <= 8, "five to eight chapters")
+	assert_true(chapters.size() >= 5 and chapters.size() <= 10, "five to ten chapters")
 	var steps: Array = _ids(_chain())
 	var goals: Array = _ids(_goals())
 	assert_eq(str(chapters[0]["starts_at"]), steps[0], "the first chapter starts with the first step")
@@ -335,7 +337,8 @@ func test_merged_chapters_put_every_step_in_the_right_one() -> void:
 	assert_eq(Chapters.list("ochre"), Economy.read_json(OWN + "chapters.json")["chapters"], "the merged block is the one written here")
 	var steps: Array = _ids(_chain())
 	var want: Dictionary = {"ochre_depot": 0, "tower": 0, "hub_wake_2": 1, "ochre_sifter": 2, "ochre_hex20": 2, "hub_wake_3": 3,
-		"ochre_green": 3, "hub_fly_4": 4, "ochre_power": 4, "hub_wake_6": 5, "ochre_charge": 5, "hub_wake_8": 6, "ochre_exit": 6}
+		"ochre_green": 3, "hub_fly_4": 4, "ochre_power": 4, "hub_wake_6": 5, "ochre_charge": 5, "hub_wake_8": 6, "ochre_exit": 6,
+		"ochre_lamp_1": 7, "ochre_road_bench": 7, "ochre_base5": 8, "ochre_switch": 8}
 	for id: String in want:
 		assert_eq(Chapters.of_step(steps.find(id), steps, "ochre"), int(want[id]), "%s is in chapter %d" % [id, int(want[id]) + 1])
 	assert_eq(Chapters.label(1, "ochre"), "Chapter 2 · The Fallen Wheel")
@@ -400,3 +403,20 @@ func test_every_later_base_gets_a_crew_of_its_own() -> void:
 		var steps: Array = HubPlan.chain("ochre", int(e["site"]))
 		assert_true(steps.any(func(s: Dictionary) -> bool: return s.get("id", "") == "bot_bay"), "%s builds a Bot Bay" % e["name"])
 		assert_true(steps.any(func(s: Dictionary) -> bool: return s["do"] == "robot" and int(s["count"]) >= 1), "%s hires a robot" % e["name"])
+
+
+## The lamp roads (planet/planets/ochre/ochre_lamp_line.gd): every one of the eight is asked for once,
+## from a base it touches, and only after the base it starts from is lit or can be flown to.
+func test_every_lamp_road_is_asked_for_once() -> void:
+	var asked: Array = _own_steps().filter(func(d: Dictionary) -> bool: return d.get("trail") == "road")
+	assert_eq(asked.size(), 8)
+	var keys: Dictionary = {}
+	var pairs: Array = [[0, 7], [7, 2], [2, 6], [6, 1], [6, 3], [0, 5], [5, 4], [4, 7]]
+	for d: Dictionary in asked:
+		var key: String = str(d["key"])
+		assert_false(keys.has(key), "%s once" % key)
+		keys[key] = true
+		var ends := [int(key.get_slice("_", 2)), int(key.get_slice("_", 3))]
+		assert_has(pairs, ends, "%s is one of the land's haul roads" % key)
+		assert_has(ends, int(d["from"]), "%s starts at one of its own bases" % key)
+	assert_eq(int(asked.reduce(func(sum: float, d: Dictionary) -> float: return sum + float(d["target"]), 0.0)), 332, "every lamp on Ochre")

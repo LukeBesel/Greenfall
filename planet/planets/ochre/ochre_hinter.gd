@@ -70,6 +70,7 @@ var _by_chunk: Dictionary = {}     # grid chunk -> PackedInt32Array of item ids
 var _solid_by_cell: Dictionary = {}
 # Roads.
 var roads: Array = []              # [PackedVector3Array of unit directions SEG_M apart]
+var road_ends: Array = []          # the two bases each of `roads` was laid between: Vector2i
 var _seg_a := PackedVector3Array()
 var _seg_b := PackedVector3Array()
 var _seg_at := PackedFloat32Array()  # metres along its road
@@ -322,6 +323,7 @@ func _plan_roads() -> void:
 			_road_cells[c] = true
 		for line2: PackedVector3Array in fresh_pts:
 			_add_road(line2)
+			road_ends.append(Vector2i(int(pr[0]), int(pr[1])))
 
 
 ## Where a new road meets an old one in hex c: the old road's own centre line there.
@@ -1365,6 +1367,10 @@ func _tidy_changed(pos: Vector3) -> bool:
 
 
 ## Every hex in view of the focus is drawn.
+func is_planned() -> bool:
+	return _planned
+
+
 func is_settled() -> bool:
 	return _registered and _last_pos != Vector3.INF and _phase == 0 and focus != null and focus.global_position.distance_to(_last_pos) <= REBUILD_M
 
