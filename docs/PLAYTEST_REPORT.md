@@ -85,6 +85,29 @@ From reading `tools/big_crews/run.sh`, not from a run:
 
 A version for this laptop is written, with its own save folder, but has not run yet.
 
+### For job 11: speed over a long run
+
+**The one-hour run on the new version has not been done yet.** Two things are known before it:
+
+**Measured, from a log of 22 December (older build from source, Low, scripted play, 34 minutes, charger not logged):**
+
+| Minutes | FPS, average | Worst frame of each second, average | Triangles |
+|---|---|---|---|
+| 0-10 | 14.5 | 64 ms | 3.87 M |
+| 10-20 | 14.5 | 78 ms | 3.60 M |
+| 20-30 | 12.5 | 101 ms | 3.23 M |
+| 30-34 | 12.2 | 98 ms | 3.14 M |
+
+So it got slower while it drew less. That points to script time and not to drawing, but heat is not ruled out: the processor's clock was not logged. The one-hour run logs it.
+
+**By reading 77efd212, not proven.** What can cost more as the town grows, most likely first:
+
+1. Robots, every frame (`sphere_bot.gd:114`, `sphere_crew.gd:2453`).
+2. Plants: every plant slot ever made is looped over twice a second (`garden.gd:512`), every clean tile once a second (`hex_levels.gd:161`).
+3. Animals, at most 90 (`fauna.gd:1300`).
+4. Bales run on every physics step, also when parked (`junk_cube.gd:124`).
+5. The autosave every 60 seconds loops over all 163,842 tiles (`sphere_field.gd:1043`).
+
 ## Session 5, 22 December 2026 (late night): the real Windows build
 
 **Tested:** `team/lead` at 3876a68a, merged into `team/playtest` as 98017bfb. Exported "Windows Desktop", release, Godot 4.7.2: `Greenfall.exe` 104 MB and `Greenfall.pck` 823 MB. 1280x720 window. Charger read as connected each time I checked.
