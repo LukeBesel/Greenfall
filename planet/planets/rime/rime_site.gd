@@ -51,6 +51,7 @@ var _ice_bounds: Array[AABB] = []
 var _ice_b: Dictionary = {}  # group -> PropBatch.Batch of glassy ice (custom material, not kit)
 ## Per-hub re-dress (opts.hub.variant): 1 mirrors and turns the feature layout, swaps paints/props.
 var variant: int = 0
+var _landmark: Dictionary = {}  # landmark_info()
 ## Flattened discs (x, z, radius) under structures: the drift noise fades out over them.
 var _flat: Array[Vector3] = []
 ## Keep-clear discs (x, z, radius) round the anchors: no clutter, no props.
@@ -722,6 +723,19 @@ func _ice_add(group: String, mesh: Mesh, xf: Transform3D, mat: Material) -> void
 
 
 ## A lattice comms mast with a dish, guy lines and a red beacon (lit when restored).
+## Names what the builder has just put up at p (its foot, h metres tall) as the base's landmark. The
+## wake point is `out` metres from the foot, on the side of the yard.
+func mark_landmark(lk: String, p: Vector3, h: float, out: float) -> void:
+	var at: Vector3 = p + Vector3(-p.x, 0, -p.z).normalized() * out
+	at.y = ground_y(at.x, at.z)
+	_landmark = {"kind": lk, "pos": at, "top": Vector3(p.x, ground_y(p.x, p.z) + h, p.z)}
+
+
+## HubPurpose.landmark(): {kind, pos (where Lumi wakes it), top (the beacon)}, {} without one.
+func landmark_info() -> Dictionary:
+	return _landmark
+
+
 func _mast(a: KitMesh.Builder, grn: KitMesh.Builder, c: Vector3, h: float) -> void:
 	var o: Vector3 = c + Vector3(0, ground_y(c.x, c.z), 0)
 	var bs := Basis()
@@ -813,6 +827,7 @@ func _site_camp() -> void:
 	_tank(a, Vector3(2.0, 0, 11.5), 0.15, 6.0, 1.0, "red")
 	_tank(a, Vector3(5.5, 0, 13.5), 0.25, 5.0, 0.9, "cream")
 	_mast(a, grn, Vector3(15.0, 0, -10.0), 14.0)
+	mark_landmark("radio_mast", Vector3(15.0, 0, -10.0), 14.0, 2.5)
 	_snowcat(a, grn, Vector3(9.5, 0, 8.5), 2.4, "ledger")  # parked off the yard's rocket and bench spots
 	# Covered walkway between the first two cabins.
 	var w0 := Vector3(-3.6, ground_y(-3.6, -7.5) + 1.9, -7.5)

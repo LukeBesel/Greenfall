@@ -9,7 +9,8 @@ extends TidewellEnv
 ##     root         any Node3D; the site is added as a child at its origin (sea level y = 0.14)
 ##     stage        0 ruin, 1 restored, 2 futuristic
 ##     restoration  0..1: water clarity, how much floating junk is left, greenery
-##     opts         {"water_radius": m (default: the site's own), "seed": int}
+##     opts         {"water_radius": m (default: the site's own), "seed": int, "hub": the base's
+##                  entry in data/planets.json (SiteBuilders.site_opts), for its landmark}
 ##   set_state(stage, restoration) re-dresses a built site (groups + sea + junk).
 ## Sites: hub_raft (anchored raft base), hub_stilts (stilt yard on a sandy islet), wreck (the
 ## half-sunk ore barge), dredge_rig (a Ledger jack-up rig), reef_garden, buoy_field.
@@ -26,6 +27,9 @@ const FLOATERS: Array[String] = ["plastic_bottle_gallon", "bleach_bottle", "plas
 
 var site_id: String = ""
 var radius: float = 50.0
+var _hub: Dictionary = {}
+var _landmark: Dictionary = {}  # landmark_info()
+var _landmark_node: HubLandmarkNode
 var _junk: Array[MultiMeshInstance3D] = []
 var _junk_full: Array = []  # per MultiMeshInstance3D: Array[Transform3D]
 
@@ -33,6 +37,7 @@ var _junk_full: Array = []  # per MultiMeshInstance3D: Array[Transform3D]
 static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration: float = 0.0, opts: Dictionary = {}) -> TideSite:
 	var s := TideSite.new()
 	s.name = "TideSite_" + p_site
+	s._hub = opts.get("hub", {})
 	root.add_child(s)
 	s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("water_radius", float(SITES.get(p_site, {}).get("radius", 50.0)))))
 	s.set_state(p_stage, p_restoration)
@@ -44,6 +49,7 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
 static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoration: float, opts: Dictionary = {}) -> void:
 	var s := TideSite.new()
 	s.name = "TideSite_" + p_site
+	s._hub = opts.get("hub", {})
 	root.add_child(s)
 	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("water_radius", float(SITES.get(p_site, {}).get("radius", 50.0)))), true)
 	if is_instance_valid(s):
@@ -101,6 +107,9 @@ func _make(p_site: String, seed_v: int, water_r: float, yielding: bool = false) 
 		_landing_berth()
 	if yielding:
 		await BuildBudget.check("tide:berth")
+	_site_landmark()
+	if yielding:
+		await BuildBudget.check("tide:landmark")
 	_site_water(water_r)
 	if yielding:
 		await BuildBudget.check("tide:water")
@@ -161,6 +170,54 @@ func _landing_berth() -> void:
 	TideProps.flush(self, a, "always").name = "RocketBerth"
 
 
+# The bases' landmarks (data/planets.json, hubs[].landmark). What a site already has is used as it
+# stands: [kind] -> [the wake point beside it, its top], in site space. Any other kind is the shared
+# model (HubLandmarks) on a raft of its own, moored at LANDMARK_RAFTS clear of the base.
+const LANDMARKS_BUILT := {
+	"hub_raft": {"crane": [Vector3(12.6, 0.77, -10.6), Vector3(13.9, 10.0, -12.7)]},
+	"dredge_rig": {"crane": [Vector3(7.0, SEA_Y, -11.7), Vector3(7.0, 20.0, -11.7)]},
+	"wreck": {"smokestack": [Vector3(-7.4, SEA_Y, -21.8), Vector3(-13.9, 14.0, -16.4)]},
+}
+const LANDMARK_RAFTS := {
+	"hub_stilts": Vector3(3, 0, 25),
+	"hub_raft": Vector3(25, 0, 5),
+	"reef_garden": Vector3(17, 0, 18),
+	"buoy_field": Vector3(4, 0, 30),
+}
+
+
+func _site_landmark() -> void:
+	var lk: String = str((_hub.get("landmark", {}) as Dictionary).get("kind", ""))
+	var built: Dictionary = LANDMARKS_BUILT.get(site_id, {})
+	if built.has(lk):
+		_landmark = {"kind": lk, "pos": built[lk][0], "top": built[lk][1]}
+	elif LANDMARK_RAFTS.has(site_id) and HubLandmarks.has(lk):
+		_landmark_raft(lk, LANDMARK_RAFTS[site_id])
+
+
+func _landmark_raft(lk: String, o: Vector3) -> void:
+	var bs := Basis(Vector3.UP, atan2(-o.x, -o.z))  # the ramp and the wake console face the yard
+	var a := TideProps.builder(self, "always")
+	TideProps.platform(self, a, o, bs, Vector3.ZERO, 14.0, 14.0, BERTH_Y)
+	_decks.append(Vector3(o.x, o.z, 10.5))
+	_berth_ramp(a, o, bs, 11.0)
+	TideProps.flush(self, a, "always").name = "LandmarkRaft"
+	_landmark_node = HubLandmarks.create(lk, 1, int(_hub.get("order", 1)), "tidewell")
+	_landmark_node.transform = Transform3D(bs, o + Vector3.UP * BERTH_Y)
+	_groups["always"].add_child(_landmark_node)
+	var d: HubLandmarks.Data = _landmark_node.data
+	_landmark = {
+		"kind": lk,
+		"pos": _landmark_node.transform * (d.kiosk + Vector3(0, 0, 1.1)),
+		"top": _landmark_node.transform * d.top,
+	}
+
+
+## HubPurpose.landmark(): {kind, pos (where Lumi wakes it), top (the beacon)}, {} without one.
+func landmark_info() -> Dictionary:
+	return _landmark
+
+
 func _berth_ramp(a: KitMesh.Builder, o: Vector3, bs: Basis, width: float) -> void:
 	# A broad sloped lip joins the waterline at +Z. Its walkable
 	# surface is the same mesh plane from either direction.
@@ -190,6 +247,8 @@ func set_state(p_stage: int, p_restoration: float) -> void:
 		mm.visible_instance_count = int(round(full.size() * clampf(1.0 - restore * 1.15, 0.0, 1.0)))
 		_junk[i].visible = mm.visible_instance_count > 0
 	TideProps.set_rust(self, stage, restore)  # [p_seas]
+	if _landmark_node:
+		_landmark_node.set_level(stage + 1)
 
 
 # --- Shared site pieces -----------------------------------------------------------------------

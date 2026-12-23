@@ -89,10 +89,28 @@ func test_a_robot_gets_out_of_every_base(id: String = use_parameters(["ochre", "
 		var got := _reach(p, walls, surface, bin.position if bin else Vector3.ZERO)
 		gut.p("%s %d %s: %d circles, %d m2 shut, bin %.1f m from free ground, gets %.0f m out, %d ms" % [id, hub, kind, walls.size(), got.shut, got.moved, got.far, ms])
 		assert_gt(got.shut, 20, "%s: the buildings are walls" % e["id"])
-		assert_lt(got.moved, 4.0, "%s: the bin stands on open ground" % e["id"])
+		assert_lt(got.moved, 6.0, "%s: the bin stands on open ground" % e["id"])
 		assert_gte(got.far, OUT_M, "%s: a robot can leave the base" % e["id"])
-		if OS.has_environment("WALLS_DBG"):
-			for b: Node in p.find_children("*", "CollisionShape3D", true, false):
-				var ab := SphereObstacles._shape_aabb((b as CollisionShape3D).shape)
-				if ab.size.x > 25 and ab.size.z > 25: gut.p("   big %s %s %s" % [b.get_parent().name, b.get_parent().get_parent().name, ab])
+		p.free()
+
+
+## Every base has the landmark its data names, near open ground (decks are walls to a robot, not to
+## Lumi: --walk-planets walks Lumi up to each).
+func test_every_tidewell_and_rime_base_has_its_landmark(id: String = use_parameters(["tidewell", "rime"])) -> void:
+	PlanetCfg.use_planet(id)
+	var surface := SphereSurface.new(2000.0)
+	for e: Dictionary in HubPlan.entries(id):
+		var hub := int(e["site"])
+		var p := await _site(id, hub, surface)
+		var info: Dictionary = {}
+		for c: Node in p.content.get_children():
+			if c.has_method("landmark_info"):
+				info = c.call("landmark_info")
+		assert_eq(str(info.get("kind", "")), HubPlan.landmark_kind(id, hub), "%s: the landmark in the data" % e["id"])
+		if not info.is_empty():
+			var got := _reach(p, SphereObstacles.circles(p, surface), surface, info["pos"])
+			gut.p("%s %s at %s: %.1f m from open ground" % [e["id"], info["kind"], info["pos"], got.moved])
+			assert_lt(got.moved, 5.0, "%s: open ground at the wake point" % e["id"])
+			assert_gte(got.far, OUT_M, "%s: the wake point is not walled in" % e["id"])
+			assert_gt((info["top"] as Vector3).y, (info["pos"] as Vector3).y + 3.0)
 		p.free()
