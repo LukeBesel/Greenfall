@@ -2841,6 +2841,9 @@ func step_target(def: Dictionary) -> Dictionary:
 				var sh: Variant = world.get("shards")
 				var wp: Variant = (sh as ShardSystem).waypoint(p.global_position).get("pos", null) if sh is ShardSystem and p else null
 				out = {"to": "place" if wp is Vector3 else "hex", "pos": wp, "row": []}
+			elif key in ["treasures_found", "cds_found"] and PlanetSteps.finds_here(key) >= 0:  # [tw-finds]
+				var find: Variant = PlanetSteps.find_spot(world, key)
+				out = {"to": "place", "pos": find, "row": []} if find is Vector3 else {"to": "", "pos": null, "row": []}
 			# [v2guide] #37: no beam on parts (they turn up in the junk)
 			else:
 				out["to"] = "hex"
