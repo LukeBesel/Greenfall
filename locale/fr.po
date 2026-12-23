@@ -3260,11 +3260,11 @@ msgstr "Le canard couine un secret : « %s » débloque le design %s."
 msgid "The duck has taught you everything it knows."
 msgstr "Le canard t'a appris tout ce qu'il sait."
 
-#: story/eggs.gd:1321
+#: story/eggs.gd:1322
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "Curiosité trouvée : %s  (%d / %d)   %s"
 
-#: story/eggs.gd:1333
+#: story/eggs.gd:1334
 msgid "Every curiosity on the list is found."
 msgstr "Toutes les curiosités de la liste sont trouvées."
 
@@ -4462,27 +4462,27 @@ msgstr "%s s'est débarrassé de son hoquet tout seul. Il a l'air gêné."
 msgid "%s is fixed and back to work. %s"
 msgstr "%s est réparé et se remet au travail. %s"
 
-#: systems/events.gd:1046
+#: systems/events.gd:1051
 msgid "Wildlife Visit: %s"
 msgstr "Visite animale : %s"
 
-#: systems/events.gd:1047
+#: systems/events.gd:1052
 msgid "E   take a photo of the %s"
 msgstr "E   photographier : %s"
 
-#: systems/events.gd:1088
+#: systems/events.gd:1093
 msgid "%s, %d m away"
 msgstr "%s, à %d m"
 
-#: systems/events.gd:1091
+#: systems/events.gd:1096
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "L'animal (%s) s'est éloigné. Il reviendra quelque part où c'est vert."
 
-#: systems/events.gd:1121
+#: systems/events.gd:1126
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Clic ! %s rejoint ta collection. %s"
 
-#: systems/events.gd:1121
+#: systems/events.gd:1126
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Clic ! Encore une jolie photo : %s. %s"
 
