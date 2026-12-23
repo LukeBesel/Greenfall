@@ -791,16 +791,20 @@ func _build_piles(cell: int, heaps: Array[TrashPiles.Pile], out: PackedInt32Arra
 		# Heaped junk is the big stuff: the whole stack is drawn larger, pieces and places alike (so
 		# it stays a stack), until it fills the ground kept for it. Looks only: volumes stay.
 		var grow: float = clampf(p.shape.z * float(cfg.get("fill_room", 1.0)) / maxf(p.reach, 0.1), 1.0, float(cfg.get("piece_scale", 1.0)))
+		# A bottle, a can, a pair of boots: everyone knows how big those are, they stay so.
 		if grow > 1.001:
+			var known: Array = cfg.get("true_size", [])
+			var least: float = minf(grow, float(cfg.get("true_scale", grow)))
 			for i: int in p.pids.size():
 				var pid: int = p.pids[i]
+				var by: float = least if known.has(piece_model[pid]) else grow
 				p.at[i] *= grow
-				p.foot[i] *= grow
-				p.thick[i] *= grow
-				piece_scale[pid] *= grow
-				piece_lift[pid] = (piece_lift[pid] + 0.02) * grow - 0.02
+				p.foot[i] *= by
+				p.thick[i] *= by
+				piece_scale[pid] *= by
+				piece_lift[pid] = (piece_lift[pid] + 0.02) * by - 0.02
 				var sxf: Transform3D = piece_xf[pid]
-				sxf.basis = sxf.basis.scaled(Vector3.ONE * grow)
+				sxf.basis = sxf.basis.scaled(Vector3.ONE * by)
 				piece_xf[pid] = sxf
 			p.reach *= grow
 			p.half = 0.0  # the height map is laid out again for the larger stack (_restack below)

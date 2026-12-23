@@ -11,6 +11,7 @@ extends Node3D
 ## tw_grove_load, tw_grove_1 to 5 and tw_grove_quay.
 
 const Props := preload("res://planet/planets/tidewell/grove_props.gd")
+const MailRun := preload("res://planet/planets/tidewell/mail_run.gd")
 const MailProps := preload("res://planet/planets/tidewell/mail_props.gd")
 const Words := preload("res://planet/planets/tidewell/grove_words.gd")
 const SeaWay := preload("res://planet/planets/tidewell/sea_way.gd")
@@ -125,6 +126,7 @@ func _skip() -> void:
 	for i: int in count():
 		GameState.stats[key_of(i)] = spots_of(i)
 	GameState.stats[QUAY_STEP] = 1
+	MailRun.pass_by(get_parent())
 	set_process(false)
 
 
@@ -463,7 +465,8 @@ func _use_quay() -> void:
 		Audio.play("gull", 1.0, -6.0)
 		EventBus.toast.emit(tr("Mr. Haddow's hat hangs on the quay. A gull is already looking at it."), "story")
 		_dress_boat()
-		mail.go_ashore()
+		if mail.boat.aboard:  # on foot already: it would throw him off the next time he takes the wheel
+			mail.go_ashore()
 	_dress_quay()
 
 

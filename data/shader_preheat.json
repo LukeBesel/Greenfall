@@ -587,6 +587,7 @@
 		"res://art/shaders/fabric.gdshader",
 		"res://art/shaders/fauna_eye.gdshader",
 		"res://art/shaders/fauna_fur.gdshader",
+		"res://art/shaders/ground_shade.gdshader",
 		"res://art/shaders/hero_paint.gdshader",
 		"res://art/shaders/junk_far.gdshader",
 		"res://art/shaders/junk_piece.gdshader",
