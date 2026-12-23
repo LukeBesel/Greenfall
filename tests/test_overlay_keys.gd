@@ -1,7 +1,6 @@
 extends GutTest
-## A screen that does not pause the game (the map on M, the rocket's list) must keep the world's
-## hotkeys to itself: with one of them open, the Codex key, the workbench key and the Command view
-## key did their usual thing underneath, and closing one screen gave Lumi's controls back (and hid
+## Juno's one button and its pages, and a screen that does not pause the game (the map, the rocket's
+## list), which must keep the world's hotkeys to itself: once, other keys did their usual thing underneath, and closing one screen gave Lumi's controls back (and hid
 ## the mouse) while the other was still up.
 ## Builds the real world once (scenes/slice.tscn, fresh, no film) and presses real keys.
 
@@ -41,10 +40,15 @@ func _so() -> SliceOrbit:
 	return _world.get("orbit") as SliceOrbit
 
 
+func _hub() -> JunoHub:
+	return JunoHub.of(_world)
+
+
 func _key(action: String, down: bool) -> void:
 	for ev: InputEvent in InputMap.action_get_events(action):
 		if ev is InputEventKey:
 			var e: InputEventKey = ev.duplicate()
+			e.keycode = e.physical_keycode  # as a keyboard sends it: ui_cancel matches the key code
 			e.pressed = down
 			Input.parse_input_event(e)
 			Input.flush_buffered_events()
@@ -64,6 +68,7 @@ func _tap(action: String) -> void:
 
 func _close_all() -> void:
 	var so: SliceOrbit = _so()
+	_hub().close()
 	var cx: CodexScreen = _world.get("codex")
 	if cx.is_open:
 		cx.close_screen()
@@ -83,31 +88,254 @@ func test_the_world_is_up() -> void:
 	assert_true(_world.get("patch") is Patch, "Lumi exists")
 
 
-func test_codex_key_does_nothing_under_the_map() -> void:
+func test_one_button_opens_the_map_tab_and_closes_it() -> void:
 	await _close_all()
 	var so: SliceOrbit = _so()
-	var cx: CodexScreen = _world.get("codex")
+	await _tap(JunoHub.ask("map"))
+	assert_true(so.layers.survey.is_open)
+	assert_true(_hub()._bar.visible)
+	assert_false(((_world.get("patch") as Patch).input as PlayerInput).enabled, "Lumi's controls stay off while the map is open")
 	await _tap("open_globe")
-	assert_true(so.layers.survey.is_open, "M opens the map")
-	await _tap("open_codex")
-	assert_false(cx.is_open, "the Codex key does not open the Codex on top of the map")
-	assert_true(so.layers.survey.is_open, "the map is still open")
-	var input: PlayerInput = (_world.get("patch") as Patch).input as PlayerInput
-	assert_false(input.enabled, "Lumi's controls stay off while the map is open")
-	await _close_all()
-
-
-func test_command_view_key_does_nothing_under_the_map() -> void:
-	await _close_all()
-	var so: SliceOrbit = _so()
+	assert_false(so.layers.survey.is_open or _hub()._bar.visible, "the map's own key closes it, tabs and all")
 	await _tap("open_globe")
-	assert_true(so.layers.survey.is_open, "M opens the map")
-	await _tap("open_command")
-	assert_eq(so.cam.view, "follow", "the Command view key does not switch the camera under the map")
+	assert_true(so.layers.survey.is_open, "and opens it")
+	await _tap("open_globe")
+	await _tap(JunoHub.ask("map"))
+	await _tap(JunoHub.ACTION)
+	assert_false(so.layers.survey.is_open or _hub()._bar.visible, "the same button closes it")
+	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled)
+	assert_eq(JunoHub.inset, 0.0)
+
+
+func _everything() -> void:
+	Glim.set_found(true)
+	GameState.flags["songs"] = {"first_cd": true, "found": ["sunbaked"]}
+
+
+## The tabs that are pages, without those that start something.
+func _pages() -> Array:
+	return _hub().pages().filter(func(id: String) -> bool: return id not in JunoHub.MODES)
+
+
+func test_every_page_opens_alone_and_gives_play_back() -> void:
 	await _close_all()
+	var flags := GameState.flags.duplicate(true)
+	_everything()
+	var hub := _hub()
+	assert_eq(_pages(), ["robots", "goals", "music", "codex", "upgrades", "map"])
+	assert_true(hub.open("map"))
+	for from: String in _pages():
+		for to: String in _pages():
+			hub.go(from)
+			hub.go(to)
+			await get_tree().process_frame
+			await get_tree().process_frame
+			assert_eq(hub.page, to, "%s then %s" % [from, to])
+			for id: String in _pages():
+				assert_eq(hub._showing(id), id == to, "%s then %s: %s" % [from, to, id])
+			assert_true(hub.is_open and _so().any_screen_open() or to == "robots", to)
+	for id: String in _pages():
+		hub.go(id)
+		await _tap(JunoHub.ACTION)
+		assert_false(hub.is_open or _so().any_screen_open() or get_tree().paused, "%s: closed" % id)
+		assert_eq(_so().cam.view, "follow", id)
+		assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled, "%s: Lumi walks again" % id)
+		await _tap(JunoHub.ACTION)
+		assert_eq(hub.page, id if id not in ["map", "goals"] else "robots" if id == "goals" else "upgrades", "the button comes back to the last page only it has")
+	hub.close()
+	GameState.flags = flags
+	await get_tree().process_frame
 
 
-func test_codex_key_does_nothing_under_the_rocket_list() -> void:
+func test_g_opens_and_closes_the_goals() -> void:
+	await _close_all()
+	var hub := _hub()
+	GameState.flags["juno_page"] = "codex"
+	await _tap(JunoHub.GOALS)
+	assert_eq(hub.page, "goals")
+	await _tap(JunoHub.GOALS)
+	assert_false(hub.is_open or _so().any_screen_open())
+	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled)
+	await _tap(JunoHub.ACTION)
+	assert_eq(hub.page, "codex", "Juno's button keeps its own last page")
+	await _tap(JunoHub.GOALS)
+	assert_eq(hub.page, "goals", "from another page as well")
+	await _tap(JunoHub.ACTION)
+	assert_false(hub.is_open)
+
+
+func test_the_map_juno_and_the_goals_lead_straight_to_each_other() -> void:
+	await _close_all()
+	var hub := _hub()
+	var map := _so().layers.survey
+	GameState.flags["juno_page"] = "codex"
+	await _tap("open_globe")
+	assert_true(map.is_open and not hub.is_open)
+	await _tap(JunoHub.ACTION)
+	assert_eq(hub.page, "codex", "from the map to Juno")
+	assert_false(map.is_open)
+	await _tap("open_globe")
+	assert_eq(hub.page, "map", "and back")
+	assert_true(map.is_open)
+	await _tap("open_globe")
+	assert_false(map.is_open or hub.is_open, "the map's key closes it here too")
+	await _tap("open_globe")
+	await _tap(JunoHub.GOALS)
+	assert_eq(hub.page, "goals", "from the map to the goals")
+	assert_false(map.is_open)
+	await _tap("open_globe")
+	assert_true(map.is_open)
+	await _tap(JunoHub.ACTION)
+	assert_false(hub.is_open or _so().any_screen_open() or map.is_open)
+	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled)
+	map.open_view()
+	map._flight_locked = true
+	await _tap(JunoHub.ACTION)
+	assert_true(map.is_open and not hub.is_open, "a flight on the map stays")
+	map._flight_locked = false
+	map.close_view()
+	await get_tree().process_frame
+
+
+func test_the_lens_and_a_scan_start_from_juno() -> void:
+	await _close_all()
+	var flags := GameState.flags.duplicate(true)
+	_everything()
+	var hub := _hub()
+	var cam := _so().cam
+	hub.open("map")
+	hub.go("lens")
+	assert_true(cam.lens_view and not hub.is_open)
+	await _tap(JunoHub.ACTION)
+	assert_false(cam.lens_view or hub.is_open, "Juno's button ends the lens")
+	hub.open("lens")
+	await _tap("pause")
+	assert_false(cam.lens_view or (_world.get("pause_menu") as PauseMenu).is_open, "so does Esc")
+	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled)
+	var juno := GlimDirector.of(_world)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	juno._cooldown = 0.0
+	var scans := int(GameState.stats.get("glim_scans", 0))
+	hub.open("codex")
+	hub.go("scan")
+	assert_eq(int(GameState.stats.get("glim_scans", 0)), scans + 1)
+	assert_false(hub.is_open or _so().any_screen_open())
+	GameState.flags = flags
+	await get_tree().process_frame
+
+
+func test_esc_closes_every_page_and_the_tabs_with_it() -> void:
+	await _close_all()
+	var flags := GameState.flags.duplicate(true)
+	_everything()
+	for id: String in _pages():
+		assert_true(_hub().open(id), id)
+		await _tap("pause")
+		assert_false(_hub().is_open or _hub()._bar.visible, "%s: Esc" % id)
+		assert_false(_so().any_screen_open() or (_world.get("pause_menu") as PauseMenu).is_open, "%s: nothing is left up" % id)
+		assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled, id)
+	GameState.flags = flags
+	await get_tree().process_frame
+
+
+func test_numbers_and_triggers_change_the_page() -> void:
+	await _close_all()
+	var flags := GameState.flags.duplicate(true)
+	_everything()
+	var hub := _hub()
+	hub.open("map")
+	var three := Settings._key(KEY_3)
+	three.pressed = true
+	get_viewport().push_input(three, true)
+	assert_eq(hub.page, "music")
+	for pull: Array in [[JOY_AXIS_TRIGGER_RIGHT, "codex"], [JOY_AXIS_TRIGGER_LEFT, "music"], [JOY_AXIS_TRIGGER_LEFT, "goals"]]:
+		for v: float in [0.6, 0.9, 1.0, 0.0]:
+			var m := InputEventJoypadMotion.new()
+			m.axis = pull[0]
+			m.axis_value = v
+			get_viewport().push_input(m, true)
+		assert_eq(hub.page, str(pull[1]), "one page for one pull")
+	hub.go("goals")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_gte(hub._goals().get_global_rect().position.y, JunoHub.inset, "the goal card is under the tabs")
+	hub.go("robots")
+	await get_tree().process_frame
+	hub.go("upgrades")
+	assert_false((_world.get_node("SphereCommand") as SphereCommand).overlay.visible, "nothing of the robots' map stays behind a page that pauses")
+	hub.go("robots")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true((_world.get_node("SphereCommand") as SphereCommand).overlay.visible)
+	hub.step(-1)
+	assert_eq(hub.page, "map", "round the end")
+	hub.close()
+	GameState.flags = flags
+	await get_tree().process_frame
+
+
+## The map's own key works over the robots' map as before, and the tabs then say Map.
+func test_the_map_key_over_the_robots_page() -> void:
+	await _close_all()
+	assert_true(_hub().open("robots"))
+	_so().layers.open_survey()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_eq(_hub().page, "map")
+	assert_eq(_so().cam.view, "follow")
+	await _tap(JunoHub.ACTION)
+	assert_false(_hub().is_open or _so().any_screen_open())
+	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled)
+
+
+func test_before_juno_the_button_has_the_goals_the_codex_and_the_map() -> void:
+	await _close_all()
+	var flags := GameState.flags.duplicate(true)
+	var stats := GameState.stats.duplicate(true)
+	GameState.flags.erase("songs")
+	GameState.flags.erase("glim_found")
+	GameState.stats["robots_built"] = 0
+	if not Glim.is_found():
+		assert_eq(_hub().pages(), ["goals", "codex", "map", "lens"] as Array[String])
+		_hub().open("map")
+		assert_string_contains(_hub()._title.text, tr("Lumi").to_upper())
+		_hub().close()
+	GameState.flags = flags
+	GameState.stats = stats
+
+
+func test_the_tabs_fit_every_window_and_language() -> void:
+	await _close_all()
+	var flags := GameState.flags.duplicate(true)
+	_everything()
+	YardBuilds.mark_built(CameraBot.ID)
+	var hub_level: Variant = GameState.world.get("hub_level", 1)
+	GameState.world["hub_level"] = 5
+	var hub := _hub()
+	assert_eq(hub.pages().size(), JunoHub.PAGES.size() - 1, "every tab but the sled's")
+	var pad := Settings.last_input_pad
+	var language := TranslationServer.get_locale()
+	hub.open("map")
+	for code: String in ["en", "de", "es", "fr", "pt_BR", "ja", "zh_CN"]:
+		TranslationServer.set_locale(code)
+		for on_pad: bool in [false, true]:
+			Settings.last_input_pad = on_pad
+			hub._refresh()
+			hub._tabs["vehicle"].visible = true
+			hub._fit(853.0 - 24.0)
+			await get_tree().process_frame
+			assert_lte(hub._bar.get_combined_minimum_size().x, 853.0 - 24.0, "%s, UI scale 1.5" % code)
+			assert_almost_eq(hub._bar.get_global_rect().get_center().x, hub._bar.get_viewport_rect().size.x * 0.5, 1.0, "%s: in the middle" % code)
+	TranslationServer.set_locale(language)
+	Settings.last_input_pad = pad
+	GameState.world["hub_level"] = hub_level
+	hub.close()
+	GameState.flags = flags
+	await get_tree().process_frame
+
+
+func test_junos_button_does_nothing_under_the_rocket_list() -> void:
 	await _close_all()
 	var so: SliceOrbit = _so()
 	if so.sites == null or so.sites.picker == null:
@@ -117,25 +345,41 @@ func test_codex_key_does_nothing_under_the_rocket_list() -> void:
 	so.sites.open_rocket()
 	await get_tree().physics_frame
 	assert_true(so.sites.picker.is_open, "the rocket's list is open")
-	await _tap("open_codex")
+	await _tap(JunoHub.ask("codex"))
 	assert_false(cx.is_open, "the Codex key does not open the Codex on top of the rocket's list")
-	await _tap("open_globe")
+	await _tap(JunoHub.ask("map"))
 	assert_false(so.layers.survey.is_open, "the map key does not open the map on top of the rocket's list")
 	await _close_all()
 
 
-func test_the_keys_still_work_in_play() -> void:
+## Lucas, 22 Dec: the map is on Tab, and it says how much of the whole planet is left.
+func test_tab_opens_and_shuts_the_map_even_at_the_workbench() -> void:
 	await _close_all()
-	var so: SliceOrbit = _so()
-	var cx: CodexScreen = _world.get("codex")
-	await _tap("open_codex")
-	assert_true(cx.is_open, "the Codex key opens the Codex in play")
-	await _tap("open_codex")
-	assert_false(cx.is_open, "and closes it")
-	await _tap("open_command")
-	assert_eq(so.cam.view, "command", "the Command view key switches the camera in play")
-	await _tap("open_command")
-	assert_eq(so.cam.view, "follow", "and back")
+	var so := _so()
+	var map := so.layers.survey
+	var pilot: Patch = _world.get("patch")
+	var spot := pilot.global_position
+	pilot.global_position = so.bench_position()
+	await get_tree().physics_frame
+	assert_true(so.near_bench())
+	await _tap("open_globe")
+	assert_true(map.is_open, "Tab is the map at the bench too; E is the bench")
+	assert_false(_world.upgrades.is_open)
+	map._find_btn.grab_focus()  # Tab would move on from a focused button
+	var counts := so.globe.site_manager.live_counts()
+	assert_string_contains(map._world_left.text, GlobeView._num(counts.y - counts.x))
+	assert_string_contains(map._world_pct.text, HUD.fmt_small_pct(100.0 * counts.x / counts.y))
+	assert_true(map._world_row.is_visible_in_tree() and map._world_left.is_visible_in_tree())
+	await _tap("open_globe")
+	assert_false(map.is_open)
+	so.open_upgrades()
+	if not _world.upgrades.is_open:  # the first use mends the bench
+		so.open_upgrades()
+	if _world.upgrades.is_open:
+		await _tap("open_globe")
+		assert_false(_world.upgrades.is_open, "Tab still shuts the workbench")
+		assert_false(map.is_open, "and the same press opens nothing else")
+	pilot.global_position = spot
 	await _close_all()
 
 
@@ -143,24 +387,25 @@ func test_command_owns_job_shortcuts_and_drops_a_held_brush_on_map_open() -> voi
 	await _close_all()
 	var so := _so()
 	var cmd := _world.get_node("SphereCommand") as SphereCommand
-	await _tap("open_command")
-	GameState.flags.erase("bench_hint_seen")
-	await _tap("open_upgrades")  # physical Tab, as bound by default
-	assert_false(GameState.flags.get("bench_hint_seen", false), "Tab belongs to the job selector")
+	await _tap(JunoHub.ask("robots"))
+	await _tap("open_globe")  # physical Tab, as bound by default
+	assert_false(so.layers.survey.is_open, "Tab belongs to the job selector")
 	var y := InputEventJoypadButton.new()
 	y.button_index = JOY_BUTTON_Y
 	for down: bool in [true, false]:
 		y.pressed = down
 		get_viewport().push_input(y, true)
-	assert_false(GameState.flags.get("bench_hint_seen", false), "Y does not also ask for a workbench")
+	assert_false(so.layers.survey.is_open, "Y does not also open the map")
 	assert_true(cmd.using_pad)
 	var a := InputEventJoypadButton.new()
 	a.button_index = JOY_BUTTON_A
 	a.pressed = true
 	get_viewport().push_input(a, true)
 	assert_eq(cmd._pad_paint, 1)
-	await _tap("open_globe")
+	assert_true(_hub().go("map"))
 	assert_true(so.layers.survey.is_open)
+	for k: int in 3:
+		await get_tree().process_frame
 	assert_eq(cmd._pad_paint, 0, "opening the map ends the held brush")
 	assert_false(cmd.overlay.visible)
 	var zone_before := cmd.crew.zone_cells().duplicate()
@@ -169,13 +414,13 @@ func test_command_owns_job_shortcuts_and_drops_a_held_brush_on_map_open() -> voi
 	erase.pressed = true
 	cmd._unhandled_input(erase)
 	assert_eq(cmd.crew.zone_cells(), zone_before, "no erasing through the map")
-	so.layers.survey.close_view()
+	assert_true(_hub().go("robots"))
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_true(cmd.is_active() and cmd.overlay.visible)
 	assert_false(cmd.lumi_input.enabled)
 	assert_eq(cmd._pad_paint, 0, "a release swallowed by the map cannot leave a live brush")
-	await _tap("open_command")
+	await _tap(JunoHub.ask("robots"))
 	assert_true(cmd.lumi_input.enabled)
 	await _close_all()
 
@@ -187,22 +432,21 @@ func test_junos_live_receiver_blocks_gameplay_keys_and_releases_the_player() -> 
 	var picker: TunesPicker = _world.get_node("TunesPicker")
 	var player: PlayerInput = (_world.get("patch") as Patch).input
 	var so := _so()
-	await _tap("open_radio")
+	await _tap(JunoHub.ask("music"))
 	assert_true(picker.is_open)
 	assert_true(so.any_screen_open())
 	assert_false(get_tree().paused)
 	assert_false(player.enabled)
 	assert_false(so.cam.input_enabled)
 	var clock := float(_world._t)
-	await _tap("open_codex")
-	await _tap("open_command")
-	await _tap("open_upgrades")
+	await _tap("lens_view")
+	assert_false(so.cam.lens_view)
 	assert_true(picker.is_open)
 	assert_gt(float(_world._t), clock, "The actual world advances behind the settings")
 	assert_false(_world.codex.is_open)
 	assert_false(_world.upgrades.is_open)
 	assert_eq(so.cam.view, "follow")
-	await _tap("open_radio")
+	await _tap(JunoHub.ask("music"))
 	assert_false(picker.is_open)
 	assert_true(player.enabled)
 	assert_true(so.cam.input_enabled)
@@ -217,7 +461,7 @@ func test_receiver_shows_one_juno_and_restores_only_its_own_follower() -> void:
 	guide._spawn(false)
 	var picker: TunesPicker = _world.get_node("TunesPicker")
 	assert_true(guide.bot.is_visible_in_tree())
-	await _tap("open_radio")
+	await _tap(JunoHub.ask("music"))
 	assert_true(picker.is_open)
 	assert_true(picker._hero.is_visible_in_tree())
 	assert_true(picker._hero._juno, "the foreground portrait belongs to Juno")
@@ -226,7 +470,7 @@ func test_receiver_shows_one_juno_and_restores_only_its_own_follower() -> void:
 	assert_false(guide.bot.is_visible_in_tree(), "only the close-up is visible")
 	guide.refresh()
 	assert_false(guide.bot.visible, "refreshing an outfit does not bring back the second model")
-	await _tap("open_radio")
+	await _tap(JunoHub.ask("music"))
 	assert_true(guide.bot.is_visible_in_tree(), "the shoulder companion returns")
 	guide.bot.hide()
 	picker.open()
@@ -256,10 +500,59 @@ func test_first_cleanup_returns_to_the_same_assignment_after_reading_the_find() 
 	assert_eq(GameState.flags.get("codex_lesson", ""), "junk:glass")
 	var goal := str(objectives.current().get("id", ""))
 	assert_ne(goal, "")
-	await _tap("open_codex")
+	await _tap(JunoHub.ask("codex"))
 	assert_true(book.is_open)
 	assert_eq(book._d_name.text, tr(str(Codex.entry("junk:glass")["name"])))
-	await _tap("open_codex")
+	await _tap(JunoHub.ask("codex"))
 	assert_false(book.is_open)
 	assert_eq(str(objectives.current().get("id", "")), goal)
 	assert_true((_world.get("patch") as Patch).input.enabled)
+
+
+## Lucas, 23 Dec: "boost like sprint for minecraft ... double tap w", with the real key and Lumi's
+## own motor. Small steps nudged one after the other at the bench must not set it off.
+func test_double_tap_w_boosts_and_small_steps_do_not() -> void:
+	await _close_all()
+	var pilot: Patch = _world.get("patch")
+	var spot := pilot.global_transform
+	pilot.boost_charge.refill()
+	await _press_w(0.1)
+	await _wait(0.35)
+	for k: int in 4:  # nudging along
+		await _press_w(0.12)
+		assert_false(pilot.input.boost_held(), "step %d" % k)
+		await _wait(0.3)
+	await _press_w(0.6)
+	await _press_w(0.6)
+	assert_eq(pilot.boost_charge.charge, 1.0, "two long steps in a row do not boost either")
+	await _wait(0.4)
+	await _press_w(0.08)
+	await _wait(0.08)
+	_key("move_forward", true)
+	await _wait(0.7)
+	assert_true(pilot.input.boost_held(), "the second quick press boosts while it is held")
+	assert_lt(pilot.boost_charge.charge, 1.0, "and uses the charge")
+	var fast: float = pilot.sphere_motor.hv.length()
+	_key("move_forward", false)
+	await _wait(0.1)
+	assert_false(pilot.input.boost_held(), "letting go ends it")
+	await _wait(0.5)
+	_key("move_forward", true)
+	await _wait(0.7)
+	assert_gt(fast, pilot.sphere_motor.hv.length() * 1.5, "faster than a walk")
+	_key("move_forward", false)
+	pilot.boost_charge.refill()
+	pilot.global_transform = spot
+	await _close_all()
+
+
+func _press_w(s: float) -> void:
+	_key("move_forward", true)
+	await _wait(s)
+	_key("move_forward", false)
+	await get_tree().physics_frame
+
+
+func _wait(s: float) -> void:
+	for k: int in ceili(s * Engine.physics_ticks_per_second):
+		await get_tree().physics_frame

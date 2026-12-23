@@ -16,16 +16,17 @@ const REBINDABLE: Array = [
 	["move_left", "Move left"], ["move_right", "Move right"],
 	["scoop", "Pick up trash"], ["cube", "Make a bale"], ["interact", "Interact"], ["drop", "Drop"],
 	["tool_scoop", "Tool: scoop"], ["tool_plant", "Tool: plant"], ["tool_water", "Tool: water"],
-	["open_upgrades", "Upgrades"], ["open_command", "Command view"], ["open_globe", "Map"],
-	["lens_view", "Lens view"], ["open_codex", "Codex"], ["pause", "Pause"],
-	["toggle_goals", "Show more goals"],  # [hud]
+	["open_juno", "Open Juno"], ["open_goals", "Goals"], ["open_globe", "Map"],
+	["lens_view", "Lens view"], ["pause", "Pause"],
 	["zoom_in", "Zoom in"], ["zoom_out", "Zoom out"],
-	["photo_mode", "Photo mode"],  # [photo]
-	["glim_scan", "Juno: scan (hold: upgrades)"],  # [buddy]
+	["glim_scan", "Juno: scan"],  # [buddy]
 	["boost", "Hover boost"],  # [orbD] hold on the walkable globe (SphereInput)
 	["jump", "Jump"],  # [v11jump] Lumi's hop (SphereInput)
 ]
 # l10n:end
+## Lucas, 23 Dec: few keys, all simple. These old ones still work but are named nowhere (what they do
+## is in Juno's tabs, on E or on the mouse), and give way when the player puts something on their key.
+const QUIET: Array[String] = ["drop", "tool_scoop", "tool_plant", "tool_water", "lens_view", "zoom_in", "zoom_out", "glim_scan"]
 ## [v11jump] Pairs of gameplay actions that share a button on purpose (no conflict shown). A on a
 ## controller is "use" when there is something to use and the hop otherwise (Patch._use_takes_press).
 const SHARED_OK: Array = [["interact", "jump"]]
@@ -67,6 +68,8 @@ const TEXT_SCALES: Array[float] = [1.0, 1.1, 1.2, 1.3]
 ## Text size x interface scale never goes past this (the layout audit's largest interface scale).
 const TEXT_TOTAL_MAX: float = 1.5
 var subtitles_enabled: bool = true
+## Lumi and Juno's small talk now and then (story/banter.gd).
+var companion_chats: bool = true
 var subtitle_size: int = SubtitleSize.MEDIUM
 ## [a11y] SubtitleBacking. Soft by default: a dark band that keeps 4.5:1 on a white sky.
 var subtitle_backing: int = SubtitleBacking.SOFT
@@ -163,7 +166,7 @@ const TAB_FIELDS := {
 	"Audio": ["master_volume", "music_volume", "sfx_volume", "jingle_volume", "ambience_volume", "ui_volume"],
 	"Graphics": ["fullscreen", "vsync", "render_scale"],
 	"Controls": ["glyph_style", "mouse_sensitivity", "stick_sensitivity", "invert_y", "fov", "mouse_smoothing", "hold_to_scoop"],
-	"Gameplay": ["language", "hud_mode", "show_control_hints"],
+	"Gameplay": ["language", "hud_mode", "show_control_hints", "companion_chats"],
 	"Accessibility": ["text_scale", "ui_scale", "subtitles_enabled", "subtitle_size", "subtitle_backing", "colorblind_mode", "reduced_motion", "shake_intensity"],
 }
 var _initial: Dictionary = {}
@@ -183,7 +186,7 @@ func _ready() -> void:
 		for key: String in fields:
 			_initial[key] = get(key)
 	load_settings()
-	PadHold.install(get_tree())  # [orbD] hold the pad's map button (View) for the goal tracker
+	Input.joy_connection_changed.connect(_on_joy_connection)
 	for a: String in OS.get_cmdline_user_args():  # [l10n] dev hook: --locale=pseudo|de|es|en
 		if a.begins_with("--locale="):
 			locale_override = a.substr(9)
@@ -257,6 +260,16 @@ func _input(event: InputEvent) -> void:
 		last_input_pad = now == InputDevice.PAD
 		input_device_changed.emit(last_input_pad)
 
+
+## [prompts] The controller in use went away and no other is connected: back to keyboard prompts.
+func _on_joy_connection(device: int, connected: bool) -> void:
+	if connected or not last_input_pad or device != last_pad_device:
+		return
+	if Input.get_connected_joypads().is_empty():
+		last_input_pad = false
+		input_device_changed.emit(false)
+
+
 func _key(code: Key) -> InputEventKey:
 	var e := InputEventKey.new()
 	e.physical_keycode = code
@@ -296,25 +309,21 @@ func _register_default_actions() -> void:
 		"cube": [_mouse(MOUSE_BUTTON_RIGHT), _key(KEY_C), _joy(JOY_BUTTON_X)],
 		"interact": [_key(KEY_E), _joy(JOY_BUTTON_A)],
 		"drop": [_key(KEY_Q), _joy(JOY_BUTTON_B)],
-		"open_upgrades": [_key(KEY_TAB), _key(KEY_U), _joy(JOY_BUTTON_Y)],
 		"pause": [_key(KEY_ESCAPE), _joy(JOY_BUTTON_START)],
 		"zoom_in": [_mouse(MOUSE_BUTTON_WHEEL_UP), _joy(JOY_BUTTON_RIGHT_SHOULDER)],
 		"zoom_out": [_mouse(MOUSE_BUTTON_WHEEL_DOWN), _joy(JOY_BUTTON_LEFT_SHOULDER)],
 		"lens_view": [_key(KEY_V), _joy(JOY_BUTTON_RIGHT_STICK)],
-		"open_globe": [_key(KEY_M), _joy(JOY_BUTTON_BACK)],
-		"open_command": [_key(KEY_B), _joy(JOY_BUTTON_DPAD_DOWN)],
+		"open_globe": [_key(KEY_TAB), _joy(JOY_BUTTON_Y)],  # Lucas, 22 Dec: the map is on Tab (it was M); the key also shuts the bench screens
+		"open_juno": [_key(KEY_J), _joy(JOY_BUTTON_BACK)],  # the one way into the robots, goals, music, Codex and upgrades (ui/juno_hub.gd)
+		"open_goals": [_key(KEY_G)],  # Juno's Goals page (a controller has it in Juno's tabs)
 		"tool_scoop": [_key(KEY_1), _joy(JOY_BUTTON_DPAD_UP)],
 		"tool_plant": [_key(KEY_2), _joy(JOY_BUTTON_DPAD_LEFT)],
 		"tool_water": [_key(KEY_3), _joy(JOY_BUTTON_DPAD_RIGHT)],
 		"ui_tab_next": [_key(KEY_E), _joy(JOY_BUTTON_RIGHT_SHOULDER)],
 		"ui_tab_prev": [_key(KEY_Q), _joy(JOY_BUTTON_LEFT_SHOULDER)],
 		"buy_max": [_key(KEY_SHIFT), _joy(JOY_BUTTON_LEFT_STICK)],
-		"open_codex": [_key(KEY_K), _joy(JOY_BUTTON_MISC1)],
-		"toggle_goals": [_key(KEY_G), _joy(JOY_BUTTON_TOUCHPAD), _joy(JOY_BUTTON_PADDLE1)],  # [hud] expand the goal tracker; [orbD] pad: hold View (ui/pad_hold.gd), or touchpad / paddle 1
-		"photo_mode": [_key(KEY_P)],  # [photo] pad: via the pause menu
-		"open_radio": [_key(KEY_N)],  # [v10snd] the radio, from the first CD on (ui/tunes_picker.gd); pad: via the pause menu
-		"garden_mode": [_key(KEY_H)],  # [late] Garden Mode (ui/garden_placer.gd); pad: via the pause menu
-		"glim_scan": [_key(KEY_F), _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],  # [buddy] tap: hex scan, hold: Glim panel
+		"pin_goal": [_key(KEY_G)],  # at the workbench: keep this price on screen (ui/bench_amount.gd); pad: X
+		"glim_scan": [_key(KEY_F), _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],  # [buddy] tap: hex scan
 		"boost": [_key(KEY_SHIFT), _joy(JOY_BUTTON_LEFT_STICK)],  # [orbD] hover-boost on the globe (x4), also the sled's boost
 		"jump": [_key(KEY_SPACE), _joy(JOY_BUTTON_A)],  # [v11jump] Lumi's hop; A is shared with "interact" (SHARED_OK)
 	}
@@ -396,6 +405,7 @@ func save_settings() -> void:
 	cfg.set_value("audio", "mix", MIX_VERSION)
 	cfg.set_value("ui", "best_value_tags", best_value_tags)
 	cfg.set_value("ui", "show_control_hints", show_control_hints)
+	cfg.set_value("ui", "companion_chats", companion_chats)
 	cfg.set_value("ui", "hud_mode", hud_mode)  # [hud]
 	cfg.set_value("display", "quality", quality)
 	cfg.set_value("display", "fullscreen", fullscreen)
@@ -450,6 +460,11 @@ func load_settings() -> void:
 			if not evs.is_empty():
 				_set_events(action, evs)
 	_drop_space_from_old_scoop()
+	_move_keys_to_juno(cfg)
+	_yield_map_keys()
+	_quiet_keys_yield()
+	if not _overrides.has("open_goals") and find_conflict("open_goals", _key(KEY_G)) != "":
+		_set_events("open_goals", [] as Array[InputEvent])  # the player's own G stays; the goals are in Juno's tabs
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
 	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
@@ -466,6 +481,7 @@ func load_settings() -> void:
 		ambience_volume = minf(ambience_volume, SoundCfg.volume_default("ambience", ambience_volume))
 	best_value_tags = _flag(cfg, "ui", "best_value_tags", best_value_tags)
 	show_control_hints = _flag(cfg, "ui", "show_control_hints", true)
+	companion_chats = _flag(cfg, "ui", "companion_chats", true)
 	hud_mode = clampi(int(_num(cfg, "ui", "hud_mode", hud_mode)), 0, 2)  # [hud]
 	quality = clampi(int(_num(cfg, "display", "quality", quality)), 0, Quality.size() - 1)
 	fullscreen = _flag(cfg, "display", "fullscreen", fullscreen)
@@ -560,7 +576,7 @@ static func is_pad_event(ev: InputEvent) -> bool:
 
 
 ## [prompts] Player-facing name of an action. Never the raw id: actions outside REBINDABLE have
-## names in KeyNames.ACTION_NAMES, and anything else reads as words ("open_radio" -> "Open radio").
+## names in KeyNames.ACTION_NAMES, and anything else reads as words ("open_map" -> "Open map").
 func display_name(action: String) -> String:
 	for e: Array in REBINDABLE:
 		if e[0] == action:
@@ -598,6 +614,19 @@ func set_binding(action: String, ev: InputEvent) -> void:
 	if not replaced:
 		evs.append(ev)
 	_set_events(action, evs)
+	_quiet_keys_yield()
+
+
+## A key the player gave to something shown leaves the unnamed action that had it.
+func _quiet_keys_yield() -> void:
+	for quiet: String in QUIET:
+		var evs: Array[InputEvent] = []
+		var had := InputMap.action_get_events(quiet)
+		for ev: InputEvent in had:
+			if find_conflict(quiet, ev) in ["", quiet] or find_conflict(quiet, ev) in QUIET:
+				evs.append(ev)
+		if evs.size() < had.size():
+			_set_events(quiet, evs)
 
 
 func _set_events(action: String, evs: Array[InputEvent]) -> void:
@@ -645,21 +674,56 @@ func _drop_space_from_old_scoop() -> void:
 	save_settings()
 
 
+## The map moved from M to Tab, and to Y on a controller. A player who gave either to something else
+## keeps it there: the map's key then stays on M.
+func _yield_map_keys() -> void:
+	if _overrides.has("open_globe"):
+		return
+	var evs: Array[InputEvent] = []
+	for ev: InputEvent in _defaults["open_globe"]:
+		if find_conflict("open_globe", ev) == "":
+			evs.append(ev)
+		elif ev is InputEventKey and find_conflict("open_globe", _key(KEY_M)) == "":
+			evs.append(_key(KEY_M))
+	_set_events("open_globe", evs)
+
+
+## Settings saved before Juno had the one button. A key or controller button the player chose for
+## the music player becomes Juno's. A default another action already uses is skipped, so one
+## key never does two things. The other saved screen keys are dropped, and so are free again.
+func _move_keys_to_juno(cfg: ConfigFile) -> void:
+	if _overrides.has("open_juno"):
+		return
+	var keys: Array[InputEvent] = []
+	var pads: Array[InputEvent] = []
+	var stored: Variant = cfg.get_value("bindings", "open_radio", [])
+	for d: Variant in (stored as Array) if stored is Array else []:
+		var ev: InputEvent = event_from_dict(d) if d is Dictionary else null
+		if ev and is_pad_event(ev):
+			pads.append(ev)
+		elif ev and not same_event(ev, _key(KEY_N)):
+			keys.append(ev)
+	for key: Key in [KEY_J, KEY_N, KEY_K, KEY_I, KEY_O, KEY_L, KEY_Y]:
+		keys.append(_key(key))
+	for button: JoyButton in [JOY_BUTTON_BACK, JOY_BUTTON_MISC1, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_TOUCHPAD]:
+		pads.append(_joy(button))
+	var free := func(ev: InputEvent) -> bool: return find_conflict("open_juno", ev) == ""
+	var evs: Array[InputEvent] = []
+	for list: Array[InputEvent] in [keys, pads]:
+		var left := list.filter(free)
+		evs.append(left[0] if not left.is_empty() else list[0])
+	_set_events("open_juno", evs)
+
+
 func is_rebound(action: String) -> bool:
 	return _overrides.has(action)
 
 
-## [g4] Play actions with a key of their own that is not in the rebind list (the radio's N, Garden
-## Mode's H): a key given to another action must not silently double with them (found by qa/bugs:
-## "Jump" rebound to N also opened the radio, with no conflict shown).
-const FIXED_KEYS: Array[String] = ["open_radio", "garden_mode"]
-
-## Another play action (rebindable, or one of FIXED_KEYS) that already uses an equivalent event, or "".
+## Another play action that already uses an equivalent event, or "".
 func find_conflict(action: String, ev: InputEvent) -> String:
 	var others: Array[String] = []
 	for e: Array in REBINDABLE:
 		others.append(str(e[0]))
-	others.append_array(FIXED_KEYS)
 	for other: String in others:
 		if other == action or not InputMap.has_action(other):
 			continue
@@ -858,10 +922,6 @@ func bale_prompt(touch: bool = DisplayServer.is_touchscreen_available() or OS.ha
 ## [prompts] An action with no binding at all reads "—" (never "?" or an id); one bound only on
 ## the other device shows that binding. Drawn prompts use PromptGlyph (ui/prompt_glyph.gd).
 func glyph(action: String) -> String:
-	if action == PadHold.LONG_ACTION and last_input_pad:  # [orbD] on a pad the goals are "hold View"
-		var mb: InputEvent = binding(PadHold.SHORT_ACTION, true)
-		if mb and is_pad_event(mb):
-			return tr("hold %s") % PadGlyphs.event_name(mb)
 	var ev := prompt_binding(action, last_input_pad)
 	if ev and is_pad_event(ev):
 		return PadGlyphs.event_name(ev)  # [deck] Xbox / PlayStation / Deck / Switch names

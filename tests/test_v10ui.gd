@@ -344,7 +344,8 @@ func test_progress_card_fits_every_language_and_screen() -> void:
 		# The local headline stays whole. The smaller planet line matches the survey on the HUD.
 		assert_true(str(rd["big"]).contains(str(int(rd["here_pct"]))), "%s: the big number is this base's whole %%: %s" % [loc, rd["big"]])
 		assert_false(str(rd["big"]).contains("."), "%s: no decimals: %s" % [loc, rd["big"]])
-		assert_string_contains(rd["planet"], "21.16%", "%s: 127 of 600 blocks" % loc)
+		assert_string_contains(rd["planet"], "21.16", "%s: 127 of 600 blocks" % loc)  # (German and French put a space before the %)
+		assert_string_contains(rd["left"], "473", "%s: the hexes still to clean" % loc)
 		assert_ne(str(rd["title"]), "", "%s: the card names the base" % loc)
 		assert_false(g._resurvey.visible, "%s: no paid re-survey" % loc)
 		var card: Control = g._left_card
@@ -503,6 +504,15 @@ func test_title_has_no_new_game_button() -> void:
 	var src: String = FileAccess.get_file_as_string("res://ui/main_menu.gd") + FileAccess.get_file_as_string("res://ui/profile_picker.gd")
 	assert_false(src.contains("tr(\"New Game\")"), "no New Game button on the title or the Profiles page")
 	assert_true(src.contains("tr(\"Start over\")"), "starting over is per profile")
+
+
+func test_a_new_profile_is_added_on_the_profiles_page_only() -> void:
+	assert_false(FileAccess.get_file_as_string("res://ui/main_menu.gd").contains("tr(\"New profile\")"), "not on the title")
+	var picker := ProfilePicker.new()
+	add_child_autofree(picker)
+	for n: int in range(1, SaveManager.PROFILES + 1):
+		var texts: Array = (picker._grid[n - 1] as Array).map(func(b: Button) -> String: return b.text)
+		assert_eq(tr("New profile") in texts, ProfileSlots.is_free(n), "New profile on an empty slot only (%d: %s)" % [n, texts])
 
 
 ## The fault: the map's full-screen root took every mouse press, and the drag code sat in

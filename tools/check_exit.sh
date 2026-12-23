@@ -201,6 +201,12 @@ job_walk_goals() {
 	run walk_goals -- --fresh --orbit --no-intro --walk-goals --save-dir=check_exit_goals_$$
 }
 
+job_walk_museum() {
+	# From the end of Verdance's ending to a plaque in the built Museum (tools/walk_museum.gd).
+	run walk_museum -- --fresh --orbit --no-intro --walk-museum --museum-guide --save-dir=check_exit_museum_$$
+	run walk_museum_reload -- --orbit --no-intro --walk-museum=reload --museum-guide --save-dir=check_exit_museum_$$
+}
+
 job_walk_home() {
 	# [v9b] The home steps after the first robot (hex2 .. base3, the garden, the Requests board) played
 	# with real keys and mouse clicks on the workbench (tools/walk_home.gd).
@@ -226,6 +232,24 @@ job_walk_jump() {
 	run walk_jump -- --fresh --orbit --no-intro --walk-jump --save-dir=check_exit_jump_$$
 }
 
+job_walk_sled() {
+	# Lucas, 23 Dec: a boost that runs out and a Boost Cell that makes it last longer, a sled that
+	# boosts and gets faster with each level, and calling a sled left behind (Juno, the Sled Post).
+	run walk_sled -- --fresh --orbit --no-intro --walk-sled --save-dir=check_exit_sled_$$
+}
+
+job_walk_islet() {
+	# Getting off the sled over a lake must never leave Lumi stuck: the sled comes to him on an
+	# islet, and on the mainland's shore (tools/walk_islet.gd).
+	run walk_islet -- --fresh --orbit --no-intro --orbit-sled=1 --walk-islet --save-dir=check_exit_islet_$$
+	run walk_islet_main -- --fresh --orbit --no-intro --orbit-sled=1 --walk-islet --walk-islet-main --save-dir=check_exit_islet_main_$$
+}
+
+job_baler_spot() {
+	# The auto-baler never lands in a house, in water or on the workbench (tools/baler_spot.gd).
+	run baler_spot -- --fresh --orbit --no-intro --baler-spot --save-dir=check_exit_balerspot_$$
+}
+
 job_old_ledger() {
 	if tools/check_old_ledger_save.sh >screenshots/check_exit_old_ledger.log 2>&1; then  # owner item 105
 		echo "[check_exit] PASS old_ledger_save (a save from mid Ledger arc loads clean and plays on)"
@@ -247,7 +271,7 @@ job_clock_save() {
 
 job_walk_radio() {
 	# [v10snd] Owner (Nov 15): the first song plays when the CD by the start pad is found, and the radio
-	# (N) plays a found song at will: a new game with real keys and clicks, two reloads (tools/walk_radio.gd).
+	# (J) plays a found song at will: a new game with real keys and clicks, two reloads (tools/walk_radio.gd).
 	run walk_radio -- --fresh --orbit --no-intro --walk-radio --save-dir=check_exit_radio_$$
 }
 
@@ -341,8 +365,8 @@ job_walk_pad_screens() {
 }
 
 job_walk_pad_title() {
-	# [g4pad] The title on a controller alone: PLAY, the profile buttons, Settings, the Profiles page
-	# with Delete behind its question and the Rename box a pad can leave.
+	# [g4pad] The title on a controller alone: PLAY, CONTINUE, Settings, the Profiles page
+	# with a new profile, Delete behind its question and the Rename box a pad can leave.
 	run walk_pad_title -- --menu --walk-pad-title --save-dir=check_exit_padt_$$
 }
 

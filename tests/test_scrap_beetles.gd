@@ -6,6 +6,7 @@ const CLEAN := 1
 
 var _flags: Dictionary
 var _parts: BigNum
+var _cubes: BigNum
 
 
 ## The world the beetle asks about screens and titles.
@@ -25,12 +26,14 @@ class Hands extends InputSource:
 func before_each() -> void:
 	_flags = GameState.flags
 	_parts = GameState.get_currency("parts")
+	_cubes = GameState.get_currency("cubes")
 	GameState.flags = {}
 
 
 func after_each() -> void:
 	GameState.flags = _flags
 	GameState.currencies["parts"] = _parts
+	GameState.currencies["cubes"] = _cubes
 
 
 func test_beetle_reward_is_once_per_cell_even_on_continue() -> void:
@@ -80,20 +83,23 @@ func test_near_and_far_bodies_share_their_hinges_and_each_beetle_has_its_own_lam
 		bugs.set_physics_process(false)
 		bugs._model()
 		assert_eq(bugs._feelers.size(), 2)
-		var tris: Array[int] = [0, 0]
+		var tris: Array[int] = [0, 0, 0]
+		var from: Array[float] = [0.0, Beetles.num("mid_from_m"), Beetles.num("far_from_m"), 0.0]
 		for joint: Node in bugs._rig.get_children():
-			assert_eq(joint.get_child_count(), 2, "%s has a near and a far mesh" % joint.name)
-			for level: int in 2:
+			assert_eq(joint.get_child_count(), 3, "%s has a near, a middle and a far mesh" % joint.name)
+			for level: int in 3:
 				var seen: MeshInstance3D = joint.get_child(level)
 				for i: int in seen.mesh.get_surface_count():
 					tris[level] += seen.mesh.surface_get_array_index_len(i) / 3
-				assert_eq(seen.visibility_range_begin, Beetles.num("far_from_m") if level == 1 else 0.0)
-				assert_eq(seen.visibility_range_end, Beetles.num("far_from_m") if level == 0 else 0.0)
+				assert_eq(seen.visibility_range_begin, from[level])
+				assert_eq(seen.visibility_range_end, from[level + 1])
 		assert_lt(tris[0], 6000)
-		assert_lt(tris[1], 1250)
+		assert_lt(tris[1], 2600)
+		assert_lt(tris[2], 1250)
 		var body: Node = bugs._rig.get_node("Body")
 		assert_same((body.get_child(0) as MeshInstance3D).get_surface_override_material(1), bugs._eyes[0])
 		assert_same((body.get_child(1) as MeshInstance3D).get_surface_override_material(1), bugs._eyes[0])
+		assert_same((body.get_child(2) as MeshInstance3D).get_surface_override_material(1), bugs._eyes[0])
 		glow.append(bugs._eyes[0])
 		# Godot writes one shader per set of material settings: the beetle wears sets the game has.
 		var had: Array = Economy.read_json("res://data/shader_preheat.json")["materials"].map(func(d: Dictionary) -> String: return var_to_str(_plain(d)))
@@ -229,6 +235,10 @@ func _clean(bugs: Node3D) -> void:
 	bugs.sites.so.globe.cells.set_state(bugs.cell, CLEAN)
 
 
+func _cubes_now() -> float:
+	return GameState.get_currency("cubes").to_float()
+
+
 func _parts_now() -> float:
 	return GameState.get_currency("parts").to_float()
 
@@ -238,7 +248,7 @@ func test_pays_once_in_every_order_of_cleaning_and_hits() -> void:
 	for order: String in ["hh", "chh", "hch", "hhc", "htc", "tch", "hct", "cht", "ctt", "hhh"]:
 		var bugs := _scene(9.0)
 		GameState.flags = {}
-		var before := _parts_now()
+		var before := _cubes_now()
 		var id: int = bugs.cell
 		for step: String in order:
 			match step:
@@ -257,7 +267,7 @@ func test_pays_once_in_every_order_of_cleaning_and_hits() -> void:
 		_run(bugs, 0.6)
 		if order in ["tch", "htc", "hct", "cht", "ctt"] and bugs.cell >= 0:
 			bugs._impact(bugs.global_position)
-		assert_eq(_parts_now() - before, Beetles.num("reward_parts"), "order %s pays once" % order)
+		assert_almost_eq(_cubes_now() - before, Beetles.reward(), 0.001, "order %s pays once" % order)
 		assert_eq(bugs.cell, -1, "order %s ends the fight" % order)
 		assert_true(GameState.flags.has("scrap_beetle_%d" % id))
 		assert_false(GameState.flags.has(Beetles.FIGHT))
@@ -265,23 +275,23 @@ func test_pays_once_in_every_order_of_cleaning_and_hits() -> void:
 
 func test_untouched_beetle_leaves_restored_ground_unpaid() -> void:
 	var bugs := _scene(30.0)
-	var before := _parts_now()
+	var before := _cubes_now()
 	_clean(bugs)
 	_run(bugs, 2.0)
 	assert_eq(bugs.cell, -1)
-	assert_eq(_parts_now(), before)
+	assert_eq(_cubes_now(), before)
 	assert_false(GameState.flags.has("scrap_beetle_100"))
 
 
 func test_tin_in_the_air_lands_even_when_lumi_is_far() -> void:
 	var bugs := _scene(9.0)
-	var before := _parts_now()
+	var before := _cubes_now()
 	bugs.hits = 1
 	bugs._flight = 0.1
 	bugs._from = bugs.lumi.global_position
 	_put(bugs, bugs.home, 90.0)
 	_run(bugs, 1.0)
-	assert_eq(_parts_now() - before, Beetles.num("reward_parts"))
+	assert_almost_eq(_cubes_now() - before, Beetles.reward(), 0.001)
 
 
 func test_notices_then_walks_at_lumi_across_hexes_and_bumps() -> void:
@@ -357,12 +367,12 @@ func test_never_enters_water_a_yard_or_a_road() -> void:
 func test_goes_home_after_a_few_bumps_and_never_takes_money() -> void:
 	var bugs := _scene(5.0)
 	var cash := GameState.get_currency("cubes").to_float()
-	var parts := _parts_now()
+	var parts := _cubes_now()
 	var chest: Compartment = bugs.lumi.compartment
 	chest.add("metal", 6.0)
 	chest.add("plastic", 2.0)
 	_run(bugs, 30.0)
-	assert_eq(_parts_now(), parts)
+	assert_eq(_cubes_now(), parts)
 	assert_eq(GameState.get_currency("cubes").to_float(), cash)
 	assert_eq(bugs.bumps, 0, "it went home and calmed down")
 	assert_gt(chest.fill, 5.5, "only a little falls out")
@@ -453,22 +463,22 @@ func test_only_one_beetle_at_a_time() -> void:
 
 func test_saving_mid_fight_keeps_the_fight_and_pays_once() -> void:
 	var bugs := _scene(9.0)
-	var before := _parts_now()
+	var before := _cubes_now()
 	bugs._impact(bugs.global_position)
 	_clean(bugs)
 	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
-	assert_eq(_parts_now(), before, "one hit pays nothing yet")
+	assert_eq(_cubes_now(), before, "one hit pays nothing yet")
 	bugs._clear()
 	bugs._scan = 0.0
 	_run(bugs, 0.1)
 	assert_eq(bugs.cell, 100, "Continue brings it back though its hex is clean now")
 	assert_eq(bugs.hits, 1)
 	bugs._impact(bugs.global_position)
-	assert_eq(_parts_now() - before, Beetles.num("reward_parts"))
+	assert_almost_eq(_cubes_now() - before, Beetles.reward(), 0.001)
 	bugs._scan = 0.0
 	_run(bugs, 1.0)
 	assert_eq(bugs.cell, -1)
-	assert_eq(_parts_now() - before, Beetles.num("reward_parts"))
+	assert_almost_eq(_cubes_now() - before, Beetles.reward(), 0.001)
 
 
 func test_finds_a_free_spot_beside_a_heap() -> void:
@@ -490,3 +500,65 @@ func test_finds_a_free_spot_beside_a_heap() -> void:
 	assert_ne(spot, Vector3.ZERO, "it does not give the hex up")
 	assert_gt(spot.distance_to(centre), 2.0)
 	assert_eq(globe.grid.cell_at(spot.normalized()), 100)
+
+
+func test_leaves_a_lumi_alone_who_cannot_toss() -> void:
+	for what: String in ["planting", "hauling"]:
+		var bugs := _scene(8.0)
+		if what == "planting":
+			bugs.lumi.tool = Patch.Tool.PLANT
+		else:
+			bugs.lumi.carried.append(autofree(JunkCube.new()))
+		_run(bugs, 6.0)
+		assert_eq(bugs.mood, Beetles.Mood.REST, what)
+		assert_eq(bugs.bumps, 0, what)
+		bugs.lumi.tool = Patch.Tool.SCOOP
+		bugs.lumi.carried.clear()
+		_run(bugs, 0.2)
+		assert_eq(bugs.mood, Beetles.Mood.NOTICE, "scoop out and hands free again")
+
+
+func test_juno_names_the_first_beetle_once_per_save() -> void:
+	var bugs := _scene(8.0)
+	assert_false(GameState.flags.has(Beetles.MET))
+	_run(bugs, 0.2)
+	assert_eq(bugs.mood, Beetles.Mood.NOTICE)
+	assert_true(GameState.flags.has(Beetles.MET))
+
+
+func test_loses_interest_after_being_sent_home_with_no_tin_thrown() -> void:
+	var bugs := _scene(5.0)
+	var homes := 0
+	var was: int = bugs.mood
+	for i: int in 60 * 240:
+		bugs._physics_process(TICK)
+		if bugs.cell < 0:
+			break
+		if bugs.mood == Beetles.Mood.HOME and was != Beetles.Mood.HOME:
+			homes += 1
+		was = bugs.mood
+	assert_eq(homes, int(Beetles.num("trips")))
+	assert_eq(bugs.cell, -1, "it folded away")
+	assert_false(bugs.visible)
+	assert_false(GameState.flags.has("scrap_beetle_100"), "unpaid: it can turn up again")
+
+
+func test_a_hit_beetle_never_loses_interest() -> void:
+	var bugs := _scene(5.0)
+	bugs.hits = 1
+	GameState.flags[Beetles.FIGHT] = {"cell": 100, "hits": 1}
+	_run(bugs, 240.0)
+	assert_eq(bugs.cell, 100, "a started fight stays to be finished")
+
+
+## Lucas: a beetle pays money. Parts come only out of junk, from Lumi's scoop and the finder robot.
+func test_pays_cubes_and_never_parts() -> void:
+	var bugs := _scene(30.0)
+	var parts := _parts_now()
+	var cubes := _cubes_now()
+	for i: int in 2:
+		bugs._impact(bugs.global_position)
+	assert_eq(bugs.cell, -1)
+	assert_eq(_parts_now(), parts)
+	assert_gt(Beetles.reward(), 0.0)
+	assert_almost_eq(_cubes_now() - cubes, Beetles.reward(), 0.001)

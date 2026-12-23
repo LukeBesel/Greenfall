@@ -49,7 +49,7 @@ static func set_input(w: Node, on: bool) -> void:
 		(orbit as Object).call("set_input", on)
 
 
-## A press the world must not see behind a picture. Some come as actions (the View button's tap, ui/pad_hold.gd).
+## A press the world must not see behind a picture. Some come as actions.
 static func is_press(event: InputEvent) -> bool:
 	return (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton or event is InputEventAction) and event.is_pressed()
 

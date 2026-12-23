@@ -14,7 +14,7 @@ const LOOP_DB: float = -14.0  # a loop at weight 1.0 (loops are levelled to -20 
 const FADE_S: float = 3.0  # crossfade time for planet / restoration changes
 
 ## [v6sound] The beds are data now: data/sound.json planets.<id>.ambience (core/sound_cfg.gd).
-## loops: id -> [ruined, restored] weight. events: [sound, min_s, max_s, db, pitch_lo, pitch_hi,
+## loops: id -> [ruined, restored] weight; an id is a built-in loop or a res:// sound file. events: [sound, min_s, max_s, db, pitch_lo, pitch_hi,
 ## ruined, restored] (the weight is the chance an event fires when its timer comes up).
 ## level_db trims the whole bed of that planet.
 static func bed(id: String) -> Dictionary:
@@ -36,6 +36,7 @@ var _next_shot: int = 0
 var _rng := RandomNumberGenerator.new()
 var _level_db: float = 0.0
 var _bed: Dictionary = {}  # the current planet's bed (data/sound.json)
+var _min_gap: float = 0.0  # ambience.min_gap_s: a recorded one-shot never twice within this
 
 
 func _ready() -> void:
@@ -63,6 +64,7 @@ func set_planet(id: String) -> bool:
 		return true
 	var b: Dictionary = _bed
 	_level_db = float(b.get("level_db", 0.0))
+	_min_gap = maxf(0.0, float(b.get("min_gap_s", 0.0)))
 	for lid: String in b["loops"]:
 		_loop_stream(lid)  # build now (planet load), not mid-play when restoration brings it in
 	for e: Array in b["events"]:
@@ -118,6 +120,9 @@ static func _loop_stream(lid: String) -> AudioStream:
 	if lid == "crickets":
 		_loop_cache[lid] = FaunaSounds.crickets_loop()
 		return _loop_cache[lid]
+	if lid.begins_with("res://"):  # a recorded loop (audio/planets/, tools/build_planet_sounds.py)
+		_loop_cache[lid] = _file(lid, true)
+		return _loop_cache[lid]
 	var pcm: PackedFloat32Array = Synth.loop_pcm(lid)
 	if pcm.is_empty():
 		return null
@@ -125,7 +130,36 @@ static func _loop_stream(lid: String) -> AudioStream:
 	return _loop_cache[lid]
 
 
+## A recorded sound file (null when it is missing); a loop file plays round.
+static func _file(path: String, loop: bool) -> AudioStream:
+	var s: AudioStream = (ResourceLoader.load(path) as AudioStream) if ResourceLoader.exists(path) else null
+	if s == null:
+		push_error("[ambience] %s is missing" % path)
+	elif loop and s is AudioStreamOggVorbis:
+		(s as AudioStreamOggVorbis).loop = true
+	return s
+
+
+## The takes of a recorded one-shot: "res://dir/name.ogg" also brings name_2.ogg, name_3.ogg ... when they exist.
+static func file_takes(path: String) -> Array:
+	var list: Array = []
+	var first: AudioStream = _file(path, false)
+	if first == null:
+		return list
+	list.append(first)
+	for n: int in range(2, 9):
+		var more: String = "%s_%d.%s" % [path.get_basename(), n, path.get_extension()]
+		if not ResourceLoader.exists(more):
+			break
+		list.append(ResourceLoader.load(more))
+	return list
+
+
 func _ensure_shot(snd: String) -> void:
+	if snd.begins_with("res://"):
+		if not _shot_cache.has(snd):
+			_shot_cache[snd] = file_takes(snd)
+		return
 	if not snd.begins_with("amb_"):
 		FaunaSounds.ensure()  # song / chirp / gull / frog live there
 		return
@@ -158,12 +192,19 @@ static func synth_bed(b: Dictionary, have_loops: Dictionary, have_shots: Diction
 	for lid: String in b["loops"]:
 		if lid == "crickets" or have_loops.has(lid):
 			continue  # crickets come from FaunaSounds (its own task in the build)
+		if lid.begins_with("res://"):
+			var f: AudioStream = _file(lid, true)
+			if f:
+				out["loops"][lid] = f
+			continue
 		var pcm: PackedFloat32Array = Synth.loop_pcm(lid)
 		if not pcm.is_empty():
 			out["loops"][lid] = Synth.MusicSynth.to_wav(pcm, true)
 	for e: Array in b["events"]:
 		var snd: String = str(e[0])
-		if snd.begins_with("amb_") and not have_shots.has(snd):
+		if snd.begins_with("res://") and not have_shots.has(snd):
+			out["shots"][snd] = file_takes(snd)
+		elif snd.begins_with("amb_") and not have_shots.has(snd):
 			out["shots"][snd] = _shot_list(snd)
 	return out
 
@@ -214,9 +255,12 @@ func _process(delta: float) -> void:
 
 
 func _fire(snd: String, db: float, pitch: float) -> void:
-	var list: Array = _shot_cache.get(snd, []) if snd.begins_with("amb_") else Audio.streams_of(snd)
+	var own: bool = snd.begins_with("amb_") or snd.begins_with("res://")
+	var list: Array = _shot_cache.get(snd, []) if own else Audio.streams_of(snd)
 	if list.is_empty():
 		return
+	if snd.begins_with("res://") and not BeepGate.take("bed_" + snd, _min_gap):
+		return  # a recorded call or creak stays rare (ambience.min_gap_s)
 	var category: String = str(Fauna.SND_CAT.get(snd, ""))
 	if category in ["call", "gull", "quack"]:
 		var night: float = 1.0 if Audio.get_music_mood() == "night" else 0.0
@@ -225,6 +269,8 @@ func _fire(snd: String, db: float, pitch: float) -> void:
 	var p: AudioStreamPlayer = _shots[_next_shot]
 	_next_shot = (_next_shot + 1) % _shots.size()
 	p.stream = list[Audio.pick_take(snd, list.size())]
+	if snd.begins_with("res://"):
+		db += _rng.randf_range(-2.0, 2.0) - 1.0  # (the +-3/1 below is kept for the old sounds)
 	p.pitch_scale = pitch
 	p.volume_db = db + _level_db + _rng.randf_range(-3.0, 1.0)
 	p.play()

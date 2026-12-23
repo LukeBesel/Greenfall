@@ -676,6 +676,9 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 		# once with the planet's own steps, and the bench at the landing yard works.
 		GameState.flags["onboard_brief"] = true
 		GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+		# No mast stands here yet, and WREN is silent until Lumi builds one. Without the flag
+		# SignalTower.migrate took the finished checklist for an old save and gave the tower away.
+		GameState.flags["signal_tower"] = 0
 		GameState.flags["wren_briefed"] = true  # WREN's "who I am, make Verdance green" lines
 		GameState.flags["signal_explained"] = true  # the detector's first-part line
 		YardBuilds.state()["bench"] = true
@@ -802,6 +805,7 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
 			_p()["current"] = origin
 			apply_current()
 			return false
+		Banter.keep(carry)
 		GameState.reload_in_memory = true  # the slice uses what we just loaded (even under --fresh)
 	else:
 		prepare_new_world_state(carry)

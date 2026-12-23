@@ -71,7 +71,8 @@ void vertex() {
 	vec3 right = INV_VIEW_MATRIX[0].xyz;
 	vec3 upv = INV_VIEW_MATRIX[1].xyz;
 	vec3 wp = centre + (right * VERTEX.x + upv * VERTEX.y) * (0.6 + 0.4 * glow);
-	VERTEX = (inverse(MODEL_MATRIX) * vec4(wp, 1.0)).xyz;
+	// An instance with no size has no inverse: its corners would be NaN.
+	VERTEX = abs(determinant(mat3(MODEL_MATRIX))) > 1e-18 ? (inverse(MODEL_MATRIX) * vec4(wp, 1.0)).xyz : vec3(0.0);
 }
 void fragment() {
 	float d = length(UV - 0.5) * 2.0;

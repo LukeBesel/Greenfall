@@ -86,9 +86,9 @@ static func _flight(so: SliceOrbit) -> void:
 	var tree := so.w.get_tree()
 	hop.approaching.connect(func() -> void:
 		var command := InputEventAction.new()
-		command.action = &"open_command"
+		command.action = JunoHub.ask("robots")
 		command.pressed = true
-		so.unhandled_input(command)
+		JunoHub.of(so.w)._unhandled_input(command)
 		_check(so.cam.view == "follow", "Command cannot steal the camera during the flight"))
 	var launch := FarYard.rocket_base("verdance")
 	var gantry := 7
