@@ -477,6 +477,8 @@ func _draw_ground(cx: float, top: float) -> void:
 	var plate := _beside_music(Rect2(roundf(cx - width * 0.5), top - 26.0, width, 26.0))
 	var x := plate.position.x
 	width = plate.size.x
+	px = text_px(ground_status, HudReadable.PX_BODY, width - 47.0, face)  # the music player may have narrowed it
+	w = ceilf(face.get_string_size(ground_status, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
 	cx = plate.get_center().x
 	var col := CORE_COL if ground_clean else CYAN
 	var points := PackedVector2Array([
