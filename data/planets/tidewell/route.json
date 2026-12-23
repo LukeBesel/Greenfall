@@ -22,19 +22,19 @@
       "type": "tower",
       "target": 1,
       "lines": [
-        "Raise a tower by the salt pans, Lumi. Then I can stay with you."
+        "Raise a tower by the salt pans, Lumi. I want to hear that radio too."
       ]
     },
     {
       "id": "tw_salt",
-      "text": "Sell three bales for Salt",
+      "text": "Burn three bales for Salt",
       "short": "Burn 3 bales",
-      "desc": "Press trash into bales. Carry them to the scale by the bin to earn Salt.",
+      "desc": "Press trash into bales and carry them to the scale by the bin.",
       "type": "stat",
       "key": "cubes_cashed",
       "target": 3,
       "lines": [
-        "The islanders paid in Salt. The scale still pays for every bale."
+        "The islanders paid each other in Salt. Every bale we burn makes more."
       ]
     },
     {
@@ -96,12 +96,12 @@
       "id": "tw_hex25",
       "text": "Clean 25 hexes on Tidewell",
       "short": "Clean 25 hexes",
-      "desc": "Clean ground near a base keeps its crew busy when you fly on.",
+      "desc": "Clear hexes near a base. Its crew carries on when you fly.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 25,
       "lines": [
-        "The mangroves are alive. Small, but alive. Someone will be glad of that."
+        "The mangroves are alive, Lumi. They are only as tall as your lamp."
       ]
     },
     {
@@ -148,12 +148,12 @@
       "id": "tw_crew10",
       "text": "Grow the crew to ten robots",
       "short": "Ten robots",
-      "desc": "Tidewell is big and mostly water. More hands, and floats.",
+      "desc": "Build more at any Bot Bay. Tidewell is big and mostly water.",
       "type": "robot",
       "key": "any",
       "target": 10,
       "lines": [
-        "Corran dug this seabed bare in a few years. We have more time than they did. Not much more."
+        "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
       ]
     },
     {
@@ -179,7 +179,7 @@
       "target": 50,
       "radio": true,
       "lines": [
-        "Someone stayed behind to keep this radio on. Let's clean up their harbour."
+        "Ruth stayed behind to keep this radio on. Let's clean up her harbour."
       ]
     },
     {
@@ -222,7 +222,7 @@
       "target": 100,
       "radio": true,
       "lines": [
-        "The barge's log says the tide used to bring driftwood. Now it brings drums. Let's change what it carries."
+        "The barge's log says the tide used to bring driftwood. Now it brings drums. I would like the driftwood back."
       ]
     },
     {
@@ -248,7 +248,7 @@
       "type": "planet_pct",
       "target": 0.05,
       "lines": [
-        "One twentieth of the islands. You can see the shallows going green from the barge."
+        "The shallows by the barge are going green. I had to check it was not paint."
       ]
     },
     {
@@ -289,7 +289,7 @@
       "key": "any",
       "target": 15,
       "lines": [
-        "Fifteen robots and one of you. The harbour had four hundred people and still lost the sea. We are doing better than they did."
+        "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
       ]
     },
     {
@@ -300,7 +300,7 @@
       "type": "planet_pct",
       "target": 0.09,
       "lines": [
-        "A message from Coral Reach, Lumi. Someone spotted a blue fish under the pier. The first one back."
+        "The crew at Coral Reach saw a blue fish under the pier, Lumi. The first one back."
       ]
     },
     {
@@ -327,7 +327,7 @@
       "type": "planet_pct",
       "target": 0.12,
       "lines": [
-        "The boats used to follow that bell home in the fog. I wish we could hear ours from here."
+        "The bell buoy rang all night. I kept the channel open. It is good company."
       ]
     },
     {
@@ -338,7 +338,7 @@
       "type": "planet_pct",
       "target": 0.15,
       "lines": [
-        "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
+        "A little more, and the crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
       ]
     },
     {
@@ -370,14 +370,14 @@
       "trail": "mail",
       "part": "boat",
       "lines": [
-        "All nine islands are awake, but nothing goes between them. There is an old mail boat off the landing, Lumi. Its sacks are still full."
+        "There is an old mail boat off the landing, Lumi. Its sacks are still full."
       ]
     },
     {
       "id": "tw_mail_reef",
       "text": "Sail the mail to Coral Reach",
       "short": "Mail to Coral Reach",
-      "desc": "Steer along the cork floats. The bow clears the sea. Right the sunken bells you pass.",
+      "desc": "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells.",
       "type": "stat",
       "key": "tw_mail_leg_1",
       "target": 8,
@@ -392,7 +392,7 @@
       "id": "tw_mail_quay",
       "text": "Sail the mail to North Quay",
       "short": "Mail to North Quay",
-      "desc": "Follow the floats, right the bells and pick up the lost sacks.",
+      "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
       "type": "stat",
       "key": "tw_mail_leg_2",
       "target": 8,
@@ -407,7 +407,7 @@
       "id": "tw_mail_ferry",
       "text": "Sail the mail to the Old Ferry Dock",
       "short": "Mail to the ferry dock",
-      "desc": "Follow the floats, right the bells and pick up the lost sacks.",
+      "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
       "type": "stat",
       "key": "tw_mail_leg_3",
       "target": 7,
@@ -422,7 +422,7 @@
       "id": "tw_mail_barge",
       "text": "Sail the mail to the Ore Barge",
       "short": "Mail to the Ore Barge",
-      "desc": "The longest stretch. Right the bells and pick up the lost sacks.",
+      "desc": "The longest stretch. Raise the bells and pick up the lost sacks.",
       "type": "stat",
       "key": "tw_mail_leg_4",
       "target": 9,
@@ -437,7 +437,7 @@
       "id": "tw_mail_hill",
       "text": "Sail the mail to Pim's Hill",
       "short": "Mail to Pim's Hill",
-      "desc": "Follow the floats, right the bells and pick up the lost sacks.",
+      "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
       "type": "stat",
       "key": "tw_mail_leg_5",
       "target": 6,
@@ -520,7 +520,7 @@
         "parts": 150
       },
       "lines": [
-        "One fifth of the sea. The mangrove roots are holding the mud, the way the radio said they would."
+        "The mangrove roots are holding the mud, the way the radio said they would."
       ]
     },
     {
@@ -552,7 +552,7 @@
       },
       "desc": "Clear marked hexes near any base. Robots at every base help too.",
       "lines": [
-        "The grey is going out of the water. From orbit the shallows look like glass."
+        "The grey is going out of the water. My old harbour charts match it again."
       ]
     },
     {
@@ -586,14 +586,14 @@
         "parts": 200
       },
       "lines": [
-        "Corran's last rig. They left it running and nobody came back to switch it off."
+        "Corran's last rig, out where the chart stops. I had to draw it in myself."
       ]
     },
     {
       "id": "tw_sea50",
       "text": "Clean 50% of Tidewell",
       "short": "Tidewell to 50%",
-      "desc": "Half the sea. Keep a crew and a Dredger at every base.",
+      "desc": "Keep a crew and a Dredger at every base.",
       "type": "planet_pct",
       "target": 0.5,
       "reward": {

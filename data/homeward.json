@@ -41,7 +41,7 @@
   ],
   "relics": {
     "ochre_glass": {"name": "Ochre Sun-Glass", "desc": "Slag fused clear by the two suns. It holds a little of Ochre's light."},
-    "tidewell_pearl": {"name": "Tidewell Pearl", "desc": "The first pearl grown in Tidewell's sea in two hundred years."},
+    "tidewell_pearl": {"name": "Tidewell Pearl", "desc": "The first pearl from Tidewell's sea in three hundred years."},
     "rime_core": {"name": "Rime Heart-Ice", "desc": "A core sample from the thawed lakes, still faintly warm."},
     "anvil_ingot": {"name": "Anvil Ingot", "desc": "The foundry's last ingot, recast as a plain ring with a seed stamped in it."}
   },
@@ -59,7 +59,7 @@
     "ochre_restored": {"kind": "note", "title": "Chalk on a pit wall", "body": "[In big careful letters, on the old benches of the pit:]\n\nTHE GREEN CAME BACK.\n\n[Underneath, smaller, in WREN's handwriting font:] I saw it from here, Lumi."},
     "tidewell_arrive": {"kind": "memo", "header": "M I N E   O F F I C E   ·   I N T E R N A L", "title": "Dredging schedule, final revision", "body": "TIDEWELL SEABED OPERATIONS\n\nNodules recovered: 100%.\nReef and kelp beds: 'overburden', removed.\nSilt plumes: within acceptable limits (limits revised).\nIsland towns: notified by post.\n\nNext quarter: none. Tidewell is closed for business."},
     "tidewell_half": {"kind": "voicemail", "title": "Harbour radio, on a loop", "body": "...this is Tidewell harbour, still broadcasting. The water's gone grey and the fish have gone quiet. If anyone hears this, we planted mangroves along the north quay before we left. Check on them for us? They were only little..."},
-    "tidewell_restored": {"kind": "letter", "title": "A message in a bottle", "body": "To whoever finds this,\n\nThe sea used to be so green you could see it from the hill. Grandad said it would come back if someone gave it a reason.\n\nThank you for being the reason.\n\n— Pim, age 9, Tidewell"},
+    "tidewell_restored": {"kind": "letter", "title": "A message in a bottle", "body": "To whoever finds this,\n\nGrandad says the sea was once so green you could see it from the hill. He says it'll come back if someone gives it a reason.\n\nIf it has, thank you.\n\nPim, age 9, Tidewell"},
     "rime_arrive": {"kind": "memo", "header": "M I N E   O F F I C E   ·   I N T E R N A L", "title": "Core tap report, Rime", "body": "RIME DEEP CORE TAP\n\nHeat extracted and sold: all of it.\nSurface temperature: falling (expected).\nLakes: freezing (expected).\nPopulation: relocated (see invoice).\n\nNote from Finance: the moon was not ours to keep warm."},
     "rime_half": {"kind": "log", "title": "Greenhouse keeper's diary", "body": "Day 1. The heaters are off. Moved the seedlings to the kitchen.\nDay 9. Kitchen's cold too. Wrapped them in my coat.\nDay 30. We're leaving on the last shuttle. I left the coat. And a note: please keep them warm. I know that's silly. You're a frozen moon."},
     "rime_restored": {"kind": "note", "title": "A note pinned in a thawed greenhouse", "body": "[Under the note from Day 30, a new line in bright ink:]\n\nKept them warm. They're fine. They're more than fine.\n\n— LM-1 (and WREN, who wants it known he helped)"},

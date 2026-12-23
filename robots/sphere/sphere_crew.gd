@@ -4317,7 +4317,7 @@ func depot_of(hub: int) -> int:
 	return hub
 
 
-## [O061] The card asks Lumi to sell bales (Tidewell "Sell three bales for Salt", which lands with
+## [O061] The card asks Lumi to sell bales (Tidewell "Burn three bales for Salt", which lands with
 ## two Haul Bugs that adopt his bales after 3 s): his own bales a Haul Bug weighs for him count
 ## for it. Any other time an automatic sale stays out of the manual count (stats.cubes_cashed).
 func _card_sells_bales() -> bool:

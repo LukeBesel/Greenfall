@@ -419,7 +419,7 @@ func _put(id: String, leg: int, k: int) -> void:
 	n.add_child(Props.buoy(leg + k, done))
 	_lean(n, 0.0 if done else 1.0)
 	if not done:
-		_use(n, tr("%s   right the bell buoy") % "E", _right.bind(id, leg, k))
+		_use(n, tr("%s   raise the bell buoy") % "E", _right.bind(id, leg, k))
 
 
 func _put_landing(id: String, stop: int) -> void:
