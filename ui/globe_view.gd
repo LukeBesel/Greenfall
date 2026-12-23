@@ -1817,8 +1817,12 @@ func _declutter_names(cam: Camera3D, lumi_dir: Vector3) -> void:
 static func name_box(cam: Camera3D, at: Vector3, l: Label3D) -> Rect2:
 	var c: Vector2 = cam.unproject_position(at)
 	var px: float = (cam.unproject_position(at + cam.global_basis.x * l.pixel_size) - c).length()  # screen px per font px
-	var w: float = l.text.length() * l.font_size * 0.56 * px
-	var h: float = l.font_size * 1.25 * px
+	var longest: int = 0
+	var lines := l.text.split("\n")  # near the end of a planet the hexes left stand under the name
+	for line: String in lines:
+		longest = maxi(longest, line.length())
+	var w: float = longest * l.font_size * 0.56 * px
+	var h: float = lines.size() * l.font_size * 1.25 * px
 	var mid: Vector2 = c + Vector2(l.offset.x, -l.offset.y) * px
 	return Rect2(mid - Vector2(w, h) * 0.5, Vector2(w, h)).grow(4.0)
 
