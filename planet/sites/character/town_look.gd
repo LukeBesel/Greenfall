@@ -237,6 +237,7 @@ static func _shrub(b: KitMesh.Builder, t: Transform3D, r: float) -> void:
 func tree(c: BaseCharacter, bt: Batch, p: Vector2, h: float = 7.0) -> void:
 	var b: KitMesh.Builder = bt.g("all")
 	var t := Transform3D(_yaw(c.rng.randf() * TAU), Vector3(p.x, 0, p.y))
+	c.trees.append(p)
 	# The grate's continuous folded lip and radial slats share one surface.
 	var rim := PackedVector3Array([Vector3(0.75, 0, 0), Vector3(0.75, 0.04, 0), Vector3(0.73, 0.06, 1), Vector3(0.66, 0.06, 1), Vector3(0.65, 0.04, 0), Vector3(0.65, 0, 0)])
 	var square := t * Transform3D(_yaw(PI * 0.25).scaled(Vector3(sqrt(2.0), 1, sqrt(2.0))), Vector3.ZERO)

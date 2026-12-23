@@ -746,71 +746,71 @@ msgstr "Alte Hauptstadt"
 msgid "Lake"
 msgstr "See"
 
-#: planet/bellford/bellford.gd:167
+#: planet/bellford/bellford.gd:168
 msgid "West Bank"
 msgstr "Westufer"
 
-#: planet/bellford/bellford.gd:168
+#: planet/bellford/bellford.gd:169
 msgid "East Bank"
 msgstr "Ostufer"
 
-#: planet/bellford/bellford.gd:222
+#: planet/bellford/bellford.gd:223
 msgid "Rocket parts recovered from both banks."
 msgstr "Raketenteile an beiden Ufern geborgen."
 
-#: planet/bellford/bellford.gd:237
+#: planet/bellford/bellford.gd:238
 msgid "Halfway to the bridge! The crew found a Settler toolbox: %s."
 msgstr "Halber Weg zur Brücke! Das Team hat eine Siedler-Werkzeugkiste gefunden: %s."
 
-#: planet/bellford/bellford.gd:339
+#: planet/bellford/bellford.gd:340
 msgid "Repair the Wend Bridge"
 msgstr "Repariere die Wendbrücke"
 
-#: planet/bellford/bellford.gd:340
+#: planet/bellford/bellford.gd:341
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Drück am Westende der Brücke {interact}."
 
-#: planet/bellford/bellford.gd:340 story/objectives.gd:4444
+#: planet/bellford/bellford.gd:341 story/objectives.gd:4444
 msgid "Find Parts in trash on the west bank."
 msgstr "Such am Westufer im Müll nach Teilen."
 
-#: planet/bellford/bellford.gd:341
+#: planet/bellford/bellford.gd:342
 msgid "The controls are at the west end. Fix the bridge so your crew can cross."
 msgstr "Die Steuerung ist am Westende. Repariere die Brücke für dein Team."
 
-#: planet/bellford/bellford.gd:349 planet/bellford/bellford.gd:578
+#: planet/bellford/bellford.gd:350 planet/bellford/bellford.gd:579
 msgid "Clean the west bank"
 msgstr "Säubere das Westufer"
 
-#: planet/bellford/bellford.gd:349
+#: planet/bellford/bellford.gd:350
 msgid "Clean the east bank"
 msgstr "Säubere das Ostufer"
 
-#: planet/bellford/bellford.gd:350
+#: planet/bellford/bellford.gd:351
 msgid "Clean hexes with your crew to find rocket parts."
 msgstr "Säubere mit deinem Team Hexfelder und finde Raketenteile."
 
-#: planet/bellford/bellford.gd:355
+#: planet/bellford/bellford.gd:356
 msgid "Clean hexes near your base to reach the bridge controls."
 msgstr "Säubere Hexfelder nahe deiner Basis, um zur Brückensteuerung zu kommen."
 
-#: planet/bellford/bellford.gd:356
+#: planet/bellford/bellford.gd:357
 msgid "There are rocket parts on both banks. Start on this side of the Wend."
 msgstr "An beiden Ufern liegen Raketenteile. Fang auf dieser Seite des Wend an."
 
-#: planet/bellford/bellford.gd:358
+#: planet/bellford/bellford.gd:359
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "Über die Brücke, Lumi. Dein Team kann die Ballen zurückbringen."
 
-#: planet/bellford/bellford.gd:360 story/objectives.gd:2696 systems/glim/glim_guide.gd:517
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2696 systems/glim/glim_guide.gd:517
 msgid "Let your crew lift heavy trash or buy Lift Strength II at the workbench."
 msgstr "Überlass schweren Müll deinem Team oder kauf Hebekraft II an der Werkbank."
 
-#: planet/bellford/bellford.gd:583
+#: planet/bellford/bellford.gd:584
 msgid "E   Repair the Wend Bridge  (%s)"
 msgstr "E   Wendbrücke reparieren  (%s)"
 
-#: planet/bellford/bellford.gd:605
+#: planet/bellford/bellford.gd:606
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wendbrücke offen. Dein Team kann jetzt rüber."
 
@@ -13757,7 +13757,7 @@ msgstr "Du atmest nicht."
 msgid "Well, not now."
 msgstr "Na, jetzt nicht mehr."
 
-#: data/banter.json:moments[bin_burp].beats[0].lumi
+#: data/banter.json:moments[bin_burp].beats[0].lumi data/street_wakes.json:moments[hydrant].lumi
 msgid "Bless you."
 msgstr "Gesundheit."
 
@@ -24517,6 +24517,50 @@ msgstr "Sauberer Boden wird von selbst grün, und grüner Boden gibt grünes Lic
 #: data/story_reasons.json:exit
 msgid "Ochre's Deep Drill can reach the landfill buried under Verdance."
 msgstr "Mit dem Tiefenbohrer von Ochre erreichen wir die vergrabene Deponie auf Verdance."
+
+#: data/street_wakes.json:moments[pigeons].juno
+msgid "It gave me a button. I'm keeping it."
+msgstr "Sie hat mir einen Knopf geschenkt. Den behalte ich."
+
+#: data/street_wakes.json:moments[pigeons].lumi
+msgid "A button. For me?"
+msgstr "Ein Knopf. Für mich?"
+
+#: data/street_wakes.json:moments[light].juno
+msgid "There hasn't been a car in years. He's still waiting."
+msgstr "Hier fährt seit Jahren kein Auto mehr. Er wartet trotzdem."
+
+#: data/street_wakes.json:moments[light].alone.lumi
+msgid "It's red. I suppose I wait."
+msgstr "Rot. Dann warte ich wohl."
+
+#: data/street_wakes.json:moments[tune].juno
+msgid "Nobody lives there. So who closed the curtain?"
+msgstr "Da wohnt niemand. Wer hat dann den Vorhang zugezogen?"
+
+#: data/street_wakes.json:moments[tune].lumi
+msgid "Nobody lives there. Do they?"
+msgstr "Da wohnt niemand. Oder?"
+
+#: data/street_wakes.json:moments[shutter].lumi
+msgid "No need to be sorry."
+msgstr "Wieso leider?"
+
+#: data/street_wakes.json:moments[cat].juno data/street_wakes.json:moments[cat].lumi
+msgid "That spot is taken, then."
+msgstr "Der Platz ist dann wohl besetzt."
+
+#: data/street_wakes.json:moments[washing].lumi
+msgid "One odd sock. I may have the boot for it."
+msgstr "Eine einzelne Socke. Den Stiefel dazu habe ich vielleicht."
+
+#: data/street_wakes.json:sign.label
+msgid "SORRY"
+msgstr "LEIDER"
+
+#: data/street_wakes.json:sign.text
+msgid "WE ARE OPEN"
+msgstr "GEÖFFNET"
 
 #: data/style_parts.json:slots[paint].group data/style_parts.json:slots[trim].group data/style_parts.json:slots[accent].group
 #: data/style_parts.json:slots[side].group data/style_parts.json:slots[wear].group data/style_parts.json:slots[pattern].group
