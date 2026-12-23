@@ -35,6 +35,10 @@ Later starts, the middle of three runs before and of two after:
 
 A very first start (no save folder, no caches): 33.0 and 33.6 s before, 23.4 s after.
 
+**With the graphics preparation on, the whole first start is no shorter in the cloud**: 98 s before (team/lead) and 103 s after, then 87 and 80 s before, 79 and 81 s after. Software Vulkan compiles shaders on the same cores, for most of that time, and team/lead already read the files beside it. A Mac or a Dell takes 24 to 33 s for the scripts instead of 6, so the change should show there, but that is not measured yet.
+
+Reading the last files beside the graphics preparation was tried too: 2.5 s less for the files, 2 s more for the preparation. Left out.
+
 ## What changed
 
 | Change | Where |
