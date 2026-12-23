@@ -317,23 +317,23 @@ msgstr "基地已升级：%s。新增可建造：%s。"
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "空气净化器建好了。天空会更快变清。"
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "磅秤"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "前哨站 %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  大料箱"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "前哨站 %d  ·  运行中"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "充能"
 
@@ -855,23 +855,23 @@ msgstr "%s   装上箱子"
 msgid "%s   load the plant"
 msgstr "%s   装上植物"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   把石头滚到一边"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   打开大门"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   把箱子放回车上"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   种在这里"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "第 42 车：已送达。"
 
@@ -1256,75 +1256,75 @@ msgstr "+1 种子"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "一颗干燥的老种子，还好好地封在壳里。垃圾里藏着几颗这样的种子。"
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumi 回到了院子里。"
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先种下：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "水壶空了。回基地补水。"
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六角格清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:364
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "找到：%s"
 
@@ -2189,15 +2189,15 @@ msgstr "没有空闲机器人能到那里。试试近一点的街区。"
 msgid "Robots heading there or working: %d"
 msgstr "正在前往或已在工作的机器人：%d台"
 
-#: robots/sphere/sphere_crew.gd:2449
+#: robots/sphere/sphere_crew.gd:2473
 msgid "%s is free! Back to work."
 msgstr "%s脱困了！继续工作吧。"
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2495
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%s陷进沙里了！打开 Juno 的地图，走到“救援”标记处。"
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2495
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s陷进泥里了！打开 Juno 的地图，走到“救援”标记处。"
 
@@ -3767,96 +3767,100 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE 号 · 补给"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:329
+#: systems/events.gd:355
 msgid "north"
 msgstr "北方"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:329
+#: systems/events.gd:355
 msgid "north-east"
 msgstr "东北方"
 
-#: systems/events.gd:330
+#: systems/events.gd:356
 msgid "east"
 msgstr "东方"
 
-#: systems/events.gd:330
+#: systems/events.gd:356
 msgid "south-east"
 msgstr "东南方"
 
-#: systems/events.gd:331
+#: systems/events.gd:357
 msgid "south"
 msgstr "南方"
 
-#: systems/events.gd:331
+#: systems/events.gd:357
 msgid "south-west"
 msgstr "西南方"
 
-#: systems/events.gd:332
+#: systems/events.gd:358
 msgid "west"
 msgstr "西方"
 
-#: systems/events.gd:332
+#: systems/events.gd:358
 msgid "north-west"
 msgstr "西北方"
 
-#: systems/events.gd:648 systems/lumi_level.gd:251
+#: systems/events.gd:675 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "+%d 种子"
 
-#: systems/events.gd:798
+#: systems/events.gd:825
 msgid "%d pieces of trash left around the crate"
 msgstr "箱子周围还剩 %d 件垃圾"
 
-#: systems/events.gd:823
+#: systems/events.gd:850
 msgid "Supply crate opened: %s"
 msgstr "补给箱已打开：%s"
 
-#: systems/events.gd:825
+#: systems/events.gd:852
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "补给箱的信标超时了，无人机把它拉回了天上。还会再来的。"
 
-#: systems/events.gd:912
+#: systems/events.gd:939
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "雨过去了。大地把雨水都吸收了：%s"
 
-#: systems/events.gd:940
+#: systems/events.gd:1012
 msgid "E   fix %s's hiccup"
 msgstr "E   治好 %s 的嗝"
 
-#: systems/events.gd:967
+#: systems/events.gd:1049
 msgid "%s is %d m away"
 msgstr "%s 在 %d 米外"
 
-#: systems/events.gd:969
+#: systems/events.gd:1053
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s 自己止住了嗝。它看起来有点不好意思。"
 
-#: systems/events.gd:983
+#: systems/events.gd:1064
+msgid "Hic!"
+msgstr "嗝！"
+
+#: systems/events.gd:1087
 msgid "%s is fixed and back to work. %s"
 msgstr "%s 修好了，回去干活了。%s"
 
-#: systems/events.gd:1046
+#: systems/events.gd:1308
 msgid "Wildlife Visit: %s"
 msgstr "野生动物来访：%s"
 
-#: systems/events.gd:1047
+#: systems/events.gd:1309
 msgid "E   take a photo of the %s"
 msgstr "E   给%s拍张照"
 
-#: systems/events.gd:1088
+#: systems/events.gd:1350
 msgid "%s, %d m away"
 msgstr "%s，%d 米外"
 
-#: systems/events.gd:1091
+#: systems/events.gd:1353
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s走开了。它会在某个绿色的地方再出现。"
 
-#: systems/events.gd:1121
+#: systems/events.gd:1383
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "咔嚓！%s已加入你的收藏。%s"
 
-#: systems/events.gd:1121
+#: systems/events.gd:1383
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "咔嚓！又一张漂亮的%s照片。%s"
 
@@ -4289,27 +4293,27 @@ msgstr "经帧率检测后降低"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "画质已设为%s，以保持流畅。你可以在设置中更改。"
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "我们离开期间，你的机器人一直在%s上工作。%s。"
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "我们离开期间，你的机器人清理了%s%%的%s。%s。"
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "视野中没有世界。"
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "补给包已经在路上了。"
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "送补给包也无法让这支队伍清理得更快。"
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "需要 %s。"
 
@@ -6552,27 +6556,27 @@ msgstr "收集的歌曲"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet} 已清理 {pct}%。你的机器人会继续工作。"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:323
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "委托已就绪  ·  到工作台领取"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:323
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d 个委托已就绪  ·  到工作台领取"
 
-#: ui/event_hud.gd:339
+#: ui/event_hud.gd:340
 msgid "Rain  ·  %s× growth"
 msgstr "降雨  ·  生长速度×%s"
 
-#: ui/event_hud.gd:339
+#: ui/event_hud.gd:340
 msgid "Every plant is drinking"
 msgstr "所有植物都在喝水"
 
-#: ui/event_hud.gd:362
+#: ui/event_hud.gd:364
 msgid "BALE"
 msgstr "本捆"
 
-#: ui/event_hud.gd:362
+#: ui/event_hud.gd:364
 msgid "NEXT"
 msgstr "下捆"
 
@@ -13850,6 +13854,70 @@ msgstr "你的%s来了位访客。悄悄靠近，按 {interact} 拍照。"
 #: data/events.json:events[wildlife_visit].hud
 msgid "Find the visitor and press {interact} for a photo"
 msgstr "找到访客并按 {interact} 拍照"
+
+#: data/events.json:events[runaway_trolley].name
+msgid "Runaway Trolley"
+msgstr "失控的购物车"
+
+#: data/events.json:events[runaway_trolley].toast
+msgid "A shopping trolley is rolling past, %s of you."
+msgstr "一辆购物车正从你的%s滚过。"
+
+#: data/events.json:events[runaway_trolley].hud
+msgid "Press {interact} to give it a push"
+msgstr "按 {interact} 推它一把"
+
+#: data/events.json:events[runaway_trolley].use
+msgid "E   give the trolley a push"
+msgstr "E   推一把购物车"
+
+#: data/events.json:events[duck_parade].name
+msgid "Duck Parade"
+msgstr "鸭子游行"
+
+#: data/events.json:events[duck_parade].toast
+msgid "Ducks crossing, %s of you."
+msgstr "鸭子过路，在你的%s。"
+
+#: data/events.json:events[duck_parade].hud
+msgid "Let them pass, or join the end of the line"
+msgstr "让它们先走，或者跟在队尾"
+
+#: data/events.json:events[lost_balloon].name
+msgid "Lost Balloon"
+msgstr "走失的气球"
+
+#: data/events.json:events[lost_balloon].toast
+msgid "A red balloon is drifting past, %s of you."
+msgstr "一只红气球正从你的%s飘过。"
+
+#: data/events.json:events[lost_balloon].hud
+msgid "Touch it and let it go up"
+msgstr "碰一碰它，让它飞上去"
+
+#: data/events.json:thoughts
+msgid "It knew where it was going. I only helped."
+msgstr "它知道自己要去哪儿。我只是帮了个忙。"
+
+#: data/events.json:thoughts
+msgid "The shop closed three hundred years ago. I didn't tell it."
+msgstr "那家店三百年前就关门了。我没告诉它。"
+
+#: data/events.json:thoughts
+msgid "I was the last duckling. It's a big job."
+msgstr "我当了最后一只小鸭。责任重大。"
+
+#: data/events.json:thoughts
+msgid "Nobody asked me to carry anything."
+msgstr "居然没有谁让我搬东西。"
+
+#: data/events.json:thoughts
+msgid "It was only waiting for someone to let go."
+msgstr "它只是在等一个人放手。"
+
+#: data/events.json:thoughts
+msgid "Up. Good choice."
+msgstr "往上。选得好。"
 
 #: data/events.json:animals[glowtail_fox].name
 msgid "Glowtail Fox"

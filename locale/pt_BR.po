@@ -317,23 +317,23 @@ msgstr "Base melhorada: %s. Novo para construir: %s."
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Purificador de Ar construído. Agora o céu limpa mais rápido."
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "BALANÇA"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "POSTO %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  CONTÊINER GRANDE"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "POSTO %d  ·  ONLINE"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "RECARGA"
 
@@ -855,23 +855,23 @@ msgstr "%s   carregar a caixa"
 msgid "%s   load the plant"
 msgstr "%s   carregar a planta"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   rolar a pedra para o lado"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   abrir o portão"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   pôr a caixa de volta"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   plantar aqui"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "Carga 42: entregue."
 
@@ -1258,75 +1258,75 @@ msgstr "+1 SEMENTE"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "Uma semente velha e seca, ainda lacrada na casca. O lixo esconde algumas dessas."
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumi está de volta no pátio."
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi não sabe nadar. Com os Jatos de flutuação da bancada ele flutua sobre os lagos."
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Pegue a lata de sementes primeiro: siga o feixe até a estufa."
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "Ainda sem sementes. Continue limpando."
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Sem sementes. Plantas florindo dão mais."
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Plante primeiro: aperte  {tool_plant}  para a semente"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "Regador vazio. Reabasteça na base."
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Limpe este hexágono primeiro. Sementes precisam de chão limpo."
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "Já tem algo crescendo aqui. Tente um lugar livre."
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma. Tente os canteiros da estufa."
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma."
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Seu baú está vazio. Pegue um pouco de lixo primeiro."
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "FARDO PERFEITO  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "ABARROTADO  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "PURO  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:364
 msgid "STREAK"
 msgstr "SEQUÊNCIA"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "FARDO PRONTO"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -2198,15 +2198,15 @@ msgstr "Nenhum robô livre consegue chegar lá. Tente um quarteirão mais próxi
 msgid "Robots heading there or working: %d"
 msgstr "Robôs a caminho ou trabalhando lá: %d"
 
-#: robots/sphere/sphere_crew.gd:2449
+#: robots/sphere/sphere_crew.gd:2473
 msgid "%s is free! Back to work."
 msgstr "%s está livre! De volta ao trabalho."
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2495
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%s ficou preso na areia! Abra o mapa de Juno e vá até Ajuda."
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2495
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s ficou preso na lama! Abra o mapa de Juno e vá até Ajuda."
 
@@ -3776,96 +3776,100 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE · SUPRIMENTOS"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:329
+#: systems/events.gd:355
 msgid "north"
 msgstr "ao norte"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:329
+#: systems/events.gd:355
 msgid "north-east"
 msgstr "ao nordeste"
 
-#: systems/events.gd:330
+#: systems/events.gd:356
 msgid "east"
 msgstr "a leste"
 
-#: systems/events.gd:330
+#: systems/events.gd:356
 msgid "south-east"
 msgstr "ao sudeste"
 
-#: systems/events.gd:331
+#: systems/events.gd:357
 msgid "south"
 msgstr "ao sul"
 
-#: systems/events.gd:331
+#: systems/events.gd:357
 msgid "south-west"
 msgstr "ao sudoeste"
 
-#: systems/events.gd:332
+#: systems/events.gd:358
 msgid "west"
 msgstr "a oeste"
 
-#: systems/events.gd:332
+#: systems/events.gd:358
 msgid "north-west"
 msgstr "ao noroeste"
 
-#: systems/events.gd:648 systems/lumi_level.gd:251
+#: systems/events.gd:675 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "+%d sementes"
 
-#: systems/events.gd:798
+#: systems/events.gd:825
 msgid "%d pieces of trash left around the crate"
 msgstr "Restam %d pedaços de lixo em volta da caixa"
 
-#: systems/events.gd:823
+#: systems/events.gd:850
 msgid "Supply crate opened: %s"
 msgstr "Caixa de suprimentos aberta: %s"
 
-#: systems/events.gd:825
+#: systems/events.gd:852
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "O sinalizador da caixa se apagou e um drone a levou de volta para cima. Outra vai chegar."
 
-#: systems/events.gd:912
+#: systems/events.gd:939
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "A chuva foi embora. O chão absorveu tudo: %s"
 
-#: systems/events.gd:940
+#: systems/events.gd:1012
 msgid "E   fix %s's hiccup"
 msgstr "E   curar o soluço de %s"
 
-#: systems/events.gd:967
+#: systems/events.gd:1049
 msgid "%s is %d m away"
 msgstr "%s está a %d m"
 
-#: systems/events.gd:969
+#: systems/events.gd:1053
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s se livrou do soluço sozinho. Parece envergonhado."
 
-#: systems/events.gd:983
+#: systems/events.gd:1064
+msgid "Hic!"
+msgstr "Hic!"
+
+#: systems/events.gd:1087
 msgid "%s is fixed and back to work. %s"
 msgstr "%s foi consertado e voltou ao trabalho. %s"
 
-#: systems/events.gd:1046
+#: systems/events.gd:1308
 msgid "Wildlife Visit: %s"
 msgstr "Visita de animal: %s"
 
-#: systems/events.gd:1047
+#: systems/events.gd:1309
 msgid "E   take a photo of the %s"
 msgstr "E   tirar uma foto: %s"
 
-#: systems/events.gd:1088
+#: systems/events.gd:1350
 msgid "%s, %d m away"
 msgstr "%s, a %d m"
 
-#: systems/events.gd:1091
+#: systems/events.gd:1353
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s foi embora. Vai voltar em algum lugar verde."
 
-#: systems/events.gd:1121
+#: systems/events.gd:1383
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Clique! %s está na sua coleção. %s"
 
-#: systems/events.gd:1121
+#: systems/events.gd:1383
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Clique! Mais uma foto linda: %s. %s"
 
@@ -4312,27 +4316,27 @@ msgstr "reduzido após checar a taxa de quadros"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos em %s para manter tudo fluido. Dá para mudar nas Configurações."
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Seus robôs continuaram trabalhando em %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Seus robôs limparam %s%% de %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "Nenhum mundo à vista."
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "Um pacote de ajuda já está a caminho."
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Um pacote de ajuda não vai acelerar a limpeza desta equipe."
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "Precisa de %s."
 
@@ -6579,27 +6583,27 @@ msgstr "Músicas reunidas"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{pct}% de {planet} está limpo. Seus robôs continuam."
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:323
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "PEDIDO PRONTO  ·  receba na bancada"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:323
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d PEDIDOS PRONTOS  ·  receba na bancada"
 
-#: ui/event_hud.gd:339
+#: ui/event_hud.gd:340
 msgid "Rain  ·  %s× growth"
 msgstr "Chuva  ·  cresce %s×"
 
-#: ui/event_hud.gd:339
+#: ui/event_hud.gd:340
 msgid "Every plant is drinking"
 msgstr "Todas as plantas estão bebendo"
 
-#: ui/event_hud.gd:362
+#: ui/event_hud.gd:364
 msgid "BALE"
 msgstr "FARDO"
 
-#: ui/event_hud.gd:362
+#: ui/event_hud.gd:364
 msgid "NEXT"
 msgstr "PRÓX."
 
@@ -13879,6 +13883,70 @@ msgstr "Um visitante %s de você. Chegue perto em silêncio e aperte {interact} 
 #: data/events.json:events[wildlife_visit].hud
 msgid "Find the visitor and press {interact} for a photo"
 msgstr "Ache o visitante e aperte {interact} para uma foto"
+
+#: data/events.json:events[runaway_trolley].name
+msgid "Runaway Trolley"
+msgstr "Carrinho desgovernado"
+
+#: data/events.json:events[runaway_trolley].toast
+msgid "A shopping trolley is rolling past, %s of you."
+msgstr "Um carrinho de compras está passando, %s de você."
+
+#: data/events.json:events[runaway_trolley].hud
+msgid "Press {interact} to give it a push"
+msgstr "Aperte {interact} para dar um empurrão"
+
+#: data/events.json:events[runaway_trolley].use
+msgid "E   give the trolley a push"
+msgstr "E   empurrar o carrinho"
+
+#: data/events.json:events[duck_parade].name
+msgid "Duck Parade"
+msgstr "Desfile de patos"
+
+#: data/events.json:events[duck_parade].toast
+msgid "Ducks crossing, %s of you."
+msgstr "Patos atravessando, %s de você."
+
+#: data/events.json:events[duck_parade].hud
+msgid "Let them pass, or join the end of the line"
+msgstr "Deixe passar ou entre no fim da fila"
+
+#: data/events.json:events[lost_balloon].name
+msgid "Lost Balloon"
+msgstr "Balão perdido"
+
+#: data/events.json:events[lost_balloon].toast
+msgid "A red balloon is drifting past, %s of you."
+msgstr "Um balão vermelho está passando, %s de você."
+
+#: data/events.json:events[lost_balloon].hud
+msgid "Touch it and let it go up"
+msgstr "Toque nele e deixe subir"
+
+#: data/events.json:thoughts
+msgid "It knew where it was going. I only helped."
+msgstr "Ele sabia aonde ia. Eu só ajudei."
+
+#: data/events.json:thoughts
+msgid "The shop closed three hundred years ago. I didn't tell it."
+msgstr "A loja fechou há trezentos anos. Eu não contei para ele."
+
+#: data/events.json:thoughts
+msgid "I was the last duckling. It's a big job."
+msgstr "Eu fui o último patinho. É um cargo importante."
+
+#: data/events.json:thoughts
+msgid "Nobody asked me to carry anything."
+msgstr "Ninguém me pediu para carregar nada."
+
+#: data/events.json:thoughts
+msgid "It was only waiting for someone to let go."
+msgstr "Só estava esperando alguém soltar."
+
+#: data/events.json:thoughts
+msgid "Up. Good choice."
+msgstr "Para cima. Boa escolha."
 
 #: data/events.json:animals[glowtail_fox].name
 msgid "Glowtail Fox"

@@ -316,23 +316,23 @@ msgstr ""
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr ""
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr ""
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr ""
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr ""
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr ""
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr ""
 
@@ -854,23 +854,23 @@ msgstr ""
 msgid "%s   load the plant"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr ""
 
@@ -1253,75 +1253,75 @@ msgstr ""
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr ""
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr ""
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr ""
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr ""
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr ""
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr ""
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr ""
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr ""
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr ""
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr ""
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr ""
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr ""
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr ""
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr ""
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr ""
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr ""
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:364
 msgid "STREAK"
 msgstr ""
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr ""
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr ""
 
@@ -2193,15 +2193,15 @@ msgstr ""
 msgid "Robots heading there or working: %d"
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2449
+#: robots/sphere/sphere_crew.gd:2473
 msgid "%s is free! Back to work."
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2495
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2495
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr ""
 
@@ -3762,96 +3762,100 @@ msgid "CRADLE · SUPPLY"
 msgstr ""
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:329
+#: systems/events.gd:355
 msgid "north"
 msgstr ""
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:329
+#: systems/events.gd:355
 msgid "north-east"
 msgstr ""
 
-#: systems/events.gd:330
+#: systems/events.gd:356
 msgid "east"
 msgstr ""
 
-#: systems/events.gd:330
+#: systems/events.gd:356
 msgid "south-east"
 msgstr ""
 
-#: systems/events.gd:331
+#: systems/events.gd:357
 msgid "south"
 msgstr ""
 
-#: systems/events.gd:331
+#: systems/events.gd:357
 msgid "south-west"
 msgstr ""
 
-#: systems/events.gd:332
+#: systems/events.gd:358
 msgid "west"
 msgstr ""
 
-#: systems/events.gd:332
+#: systems/events.gd:358
 msgid "north-west"
 msgstr ""
 
-#: systems/events.gd:648 systems/lumi_level.gd:251
+#: systems/events.gd:675 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr ""
 
-#: systems/events.gd:798
+#: systems/events.gd:825
 msgid "%d pieces of trash left around the crate"
 msgstr ""
 
-#: systems/events.gd:823
+#: systems/events.gd:850
 msgid "Supply crate opened: %s"
 msgstr ""
 
-#: systems/events.gd:825
+#: systems/events.gd:852
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr ""
 
-#: systems/events.gd:912
+#: systems/events.gd:939
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr ""
 
-#: systems/events.gd:940
+#: systems/events.gd:1012
 msgid "E   fix %s's hiccup"
 msgstr ""
 
-#: systems/events.gd:967
+#: systems/events.gd:1049
 msgid "%s is %d m away"
 msgstr ""
 
-#: systems/events.gd:969
+#: systems/events.gd:1053
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr ""
 
-#: systems/events.gd:983
+#: systems/events.gd:1064
+msgid "Hic!"
+msgstr ""
+
+#: systems/events.gd:1087
 msgid "%s is fixed and back to work. %s"
 msgstr ""
 
-#: systems/events.gd:1046
+#: systems/events.gd:1308
 msgid "Wildlife Visit: %s"
 msgstr ""
 
-#: systems/events.gd:1047
+#: systems/events.gd:1309
 msgid "E   take a photo of the %s"
 msgstr ""
 
-#: systems/events.gd:1088
+#: systems/events.gd:1350
 msgid "%s, %d m away"
 msgstr ""
 
-#: systems/events.gd:1091
+#: systems/events.gd:1353
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr ""
 
-#: systems/events.gd:1121
+#: systems/events.gd:1383
 msgid "Snap! The %s is in your Collection. %s"
 msgstr ""
 
-#: systems/events.gd:1121
+#: systems/events.gd:1383
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr ""
 
@@ -4298,27 +4302,27 @@ msgstr ""
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr ""
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr ""
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr ""
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr ""
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr ""
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr ""
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr ""
 
@@ -6562,27 +6566,27 @@ msgstr ""
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr ""
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:323
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr ""
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:323
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr ""
 
-#: ui/event_hud.gd:339
+#: ui/event_hud.gd:340
 msgid "Rain  ·  %s× growth"
 msgstr ""
 
-#: ui/event_hud.gd:339
+#: ui/event_hud.gd:340
 msgid "Every plant is drinking"
 msgstr ""
 
-#: ui/event_hud.gd:362
+#: ui/event_hud.gd:364
 msgid "BALE"
 msgstr ""
 
-#: ui/event_hud.gd:362
+#: ui/event_hud.gd:364
 msgid "NEXT"
 msgstr ""
 
@@ -13773,6 +13777,70 @@ msgstr ""
 
 #: data/events.json:events[wildlife_visit].hud
 msgid "Find the visitor and press {interact} for a photo"
+msgstr ""
+
+#: data/events.json:events[runaway_trolley].name
+msgid "Runaway Trolley"
+msgstr ""
+
+#: data/events.json:events[runaway_trolley].toast
+msgid "A shopping trolley is rolling past, %s of you."
+msgstr ""
+
+#: data/events.json:events[runaway_trolley].hud
+msgid "Press {interact} to give it a push"
+msgstr ""
+
+#: data/events.json:events[runaway_trolley].use
+msgid "E   give the trolley a push"
+msgstr ""
+
+#: data/events.json:events[duck_parade].name
+msgid "Duck Parade"
+msgstr ""
+
+#: data/events.json:events[duck_parade].toast
+msgid "Ducks crossing, %s of you."
+msgstr ""
+
+#: data/events.json:events[duck_parade].hud
+msgid "Let them pass, or join the end of the line"
+msgstr ""
+
+#: data/events.json:events[lost_balloon].name
+msgid "Lost Balloon"
+msgstr ""
+
+#: data/events.json:events[lost_balloon].toast
+msgid "A red balloon is drifting past, %s of you."
+msgstr ""
+
+#: data/events.json:events[lost_balloon].hud
+msgid "Touch it and let it go up"
+msgstr ""
+
+#: data/events.json:thoughts
+msgid "It knew where it was going. I only helped."
+msgstr ""
+
+#: data/events.json:thoughts
+msgid "The shop closed three hundred years ago. I didn't tell it."
+msgstr ""
+
+#: data/events.json:thoughts
+msgid "I was the last duckling. It's a big job."
+msgstr ""
+
+#: data/events.json:thoughts
+msgid "Nobody asked me to carry anything."
+msgstr ""
+
+#: data/events.json:thoughts
+msgid "It was only waiting for someone to let go."
+msgstr ""
+
+#: data/events.json:thoughts
+msgid "Up. Good choice."
 msgstr ""
 
 #: data/events.json:animals[glowtail_fox].name

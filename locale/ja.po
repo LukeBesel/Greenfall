@@ -317,23 +317,23 @@ msgstr "基地をアップグレード：%s。新しく建てられるもの：%
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "空気清浄機ができた。空が早くきれいになる。"
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "はかり"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "前哨基地 %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  大型コンテナ"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "前哨基地 %d  ·  稼働中"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "リチャージ"
 
@@ -855,23 +855,23 @@ msgstr "%s   箱を積む"
 msgid "%s   load the plant"
 msgstr "%s   苗を積む"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   石を転がしてどかす"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   門を開ける"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   箱を積み直す"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   ここに植える"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "積み荷42、配達完了。"
 
@@ -1256,75 +1256,75 @@ msgstr "種 +1"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "殻に包まれたままの、古くて乾いた種。ゴミの中にいくつか隠れている。"
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumiは庭に戻った。"
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumiは泳げない。作業台のホバージェットがあれば湖の上を浮いて進める。"
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "まずは種の缶を取ろう：光の柱をたどって温室へ。"
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "まだ種がない。片づけを続けよう。"
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "種がなくなった。咲いた植物がまた落としてくれる。"
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "まず植えよう：{tool_plant}  で種を持つ"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "じょうろが空っぽ。基地で補給しよう。"
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "まずこのヘックスをきれいにしよう。種にはきれいな地面が必要だよ。"
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "ここにはもう何か育っているよ。空いている場所を探そう。"
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "種は土に植えよう。道路や発着場はだめ。温室の苗床で試してみて。"
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "種は土に植えよう。道路や発着場はだめ。"
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "詰め込みすぎ  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:364
 msgid "STREAK"
 msgstr "コンボ"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "見つけた：%s"
 
@@ -2189,15 +2189,15 @@ msgstr "そこまで行ける空きロボットがいない。もっと近くの
 msgid "Robots heading there or working: %d"
 msgstr "移動中・作業中のロボット：%d台"
 
-#: robots/sphere/sphere_crew.gd:2449
+#: robots/sphere/sphere_crew.gd:2473
 msgid "%s is free! Back to work."
 msgstr "%sが動けるようになったよ！作業に戻ろう。"
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2495
 msgid "%s is stuck in sand! Open Juno’s map and walk to Help."
 msgstr "%sが砂にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
 
-#: robots/sphere/sphere_crew.gd:2471
+#: robots/sphere/sphere_crew.gd:2495
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%sが泥にはまったよ！Junoのマップを開いて「救助」まで歩こう。"
 
@@ -3767,96 +3767,100 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE号 · 補給"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:329
+#: systems/events.gd:355
 msgid "north"
 msgstr "北"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:329
+#: systems/events.gd:355
 msgid "north-east"
 msgstr "北東"
 
-#: systems/events.gd:330
+#: systems/events.gd:356
 msgid "east"
 msgstr "東"
 
-#: systems/events.gd:330
+#: systems/events.gd:356
 msgid "south-east"
 msgstr "南東"
 
-#: systems/events.gd:331
+#: systems/events.gd:357
 msgid "south"
 msgstr "南"
 
-#: systems/events.gd:331
+#: systems/events.gd:357
 msgid "south-west"
 msgstr "南西"
 
-#: systems/events.gd:332
+#: systems/events.gd:358
 msgid "west"
 msgstr "西"
 
-#: systems/events.gd:332
+#: systems/events.gd:358
 msgid "north-west"
 msgstr "北西"
 
-#: systems/events.gd:648 systems/lumi_level.gd:251
+#: systems/events.gd:675 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "種 +%d"
 
-#: systems/events.gd:798
+#: systems/events.gd:825
 msgid "%d pieces of trash left around the crate"
 msgstr "箱の周りのゴミ：残り%d個"
 
-#: systems/events.gd:823
+#: systems/events.gd:850
 msgid "Supply crate opened: %s"
 msgstr "補給箱を開けた：%s"
 
-#: systems/events.gd:825
+#: systems/events.gd:852
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "補給箱のビーコンが時間切れになり、ドローンが引き上げていった。また来るよ。"
 
-#: systems/events.gd:912
+#: systems/events.gd:939
 msgid "The rain moves on. The ground soaked it up: %s"
 msgstr "雨が去っていく。大地が吸い込んだ：%s"
 
-#: systems/events.gd:940
+#: systems/events.gd:1012
 msgid "E   fix %s's hiccup"
 msgstr "E   %s のしゃっくりを治す"
 
-#: systems/events.gd:967
+#: systems/events.gd:1049
 msgid "%s is %d m away"
 msgstr "%s まで %d m"
 
-#: systems/events.gd:969
+#: systems/events.gd:1053
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s はひとりでしゃっくりが止まった。ちょっと恥ずかしそう。"
 
-#: systems/events.gd:983
+#: systems/events.gd:1064
+msgid "Hic!"
+msgstr "ヒック！"
+
+#: systems/events.gd:1087
 msgid "%s is fixed and back to work. %s"
 msgstr "%s は直って仕事に戻った。%s"
 
-#: systems/events.gd:1046
+#: systems/events.gd:1308
 msgid "Wildlife Visit: %s"
 msgstr "生き物がやってきた：%s"
 
-#: systems/events.gd:1047
+#: systems/events.gd:1309
 msgid "E   take a photo of the %s"
 msgstr "E   %s の写真を撮る"
 
-#: systems/events.gd:1088
+#: systems/events.gd:1350
 msgid "%s, %d m away"
 msgstr "%s、%d m先"
 
-#: systems/events.gd:1091
+#: systems/events.gd:1353
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s はどこかへ行ってしまった。どこか緑のある場所にまた現れるよ。"
 
-#: systems/events.gd:1121
+#: systems/events.gd:1383
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "パシャ！%s がコレクションに入った。%s"
 
-#: systems/events.gd:1121
+#: systems/events.gd:1383
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "パシャ！%s のすてきな写真がまた撮れた。%s"
 
@@ -4289,27 +4293,27 @@ msgstr "フレームレート確認の結果、下げました"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "なめらかに動くようグラフィックを%sに設定しました。設定で変更できます。"
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "わたしたちが留守の間も、ロボットたちは%sで働き続けていたよ。%s。"
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "わたしたちの留守に、ロボットたちが%s%%ぶん、%sをきれいにしたよ。%s。"
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "視界に世界がない。"
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "支援物資はもう向かっている。"
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "このクルーに支援物資を送っても、清掃はこれ以上速くならない。"
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "%s が必要。"
 
@@ -6552,27 +6556,27 @@ msgstr "集めた曲"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet}の{pct}%がきれいになった。ロボットたちは作業を続ける。"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:323
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "依頼達成  ·  作業台で受け取ろう"
 
-#: ui/event_hud.gd:322
+#: ui/event_hud.gd:323
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "依頼 %d 件達成  ·  作業台で受け取ろう"
 
-#: ui/event_hud.gd:339
+#: ui/event_hud.gd:340
 msgid "Rain  ·  %s× growth"
 msgstr "雨  ·  成長速度%s倍"
 
-#: ui/event_hud.gd:339
+#: ui/event_hud.gd:340
 msgid "Every plant is drinking"
 msgstr "すべての植物が水を飲んでいる"
 
-#: ui/event_hud.gd:362
+#: ui/event_hud.gd:364
 msgid "BALE"
 msgstr "ベール"
 
-#: ui/event_hud.gd:362
+#: ui/event_hud.gd:364
 msgid "NEXT"
 msgstr "次"
 
@@ -13850,6 +13854,70 @@ msgstr "%sの方向にお客さんがいる。そっと近づいて{interact}で
 #: data/events.json:events[wildlife_visit].hud
 msgid "Find the visitor and press {interact} for a photo"
 msgstr "お客さんを見つけて {interact} で写真を撮ろう"
+
+#: data/events.json:events[runaway_trolley].name
+msgid "Runaway Trolley"
+msgstr "ひとりで走るカート"
+
+#: data/events.json:events[runaway_trolley].toast
+msgid "A shopping trolley is rolling past, %s of you."
+msgstr "%sの方向を、買い物カートが転がっていく。"
+
+#: data/events.json:events[runaway_trolley].hud
+msgid "Press {interact} to give it a push"
+msgstr "{interact} を押して、ひと押ししよう"
+
+#: data/events.json:events[runaway_trolley].use
+msgid "E   give the trolley a push"
+msgstr "E   カートを押す"
+
+#: data/events.json:events[duck_parade].name
+msgid "Duck Parade"
+msgstr "カモの行列"
+
+#: data/events.json:events[duck_parade].toast
+msgid "Ducks crossing, %s of you."
+msgstr "%sの方向で、カモが横断中。"
+
+#: data/events.json:events[duck_parade].hud
+msgid "Let them pass, or join the end of the line"
+msgstr "通してあげよう。列の最後に並んでもいい"
+
+#: data/events.json:events[lost_balloon].name
+msgid "Lost Balloon"
+msgstr "まいごの風船"
+
+#: data/events.json:events[lost_balloon].toast
+msgid "A red balloon is drifting past, %s of you."
+msgstr "%sの方向を、赤い風船がただよっている。"
+
+#: data/events.json:events[lost_balloon].hud
+msgid "Touch it and let it go up"
+msgstr "さわって、空へ帰してあげよう"
+
+#: data/events.json:thoughts
+msgid "It knew where it was going. I only helped."
+msgstr "行き先はわかってたみたい。ちょっと手伝っただけ。"
+
+#: data/events.json:thoughts
+msgid "The shop closed three hundred years ago. I didn't tell it."
+msgstr "お店は三百年前に閉まってる。言わないでおいた。"
+
+#: data/events.json:thoughts
+msgid "I was the last duckling. It's a big job."
+msgstr "いちばん後ろの子ガモだった。責任重大。"
+
+#: data/events.json:thoughts
+msgid "Nobody asked me to carry anything."
+msgstr "だれにも荷物をたのまれなかった。"
+
+#: data/events.json:thoughts
+msgid "It was only waiting for someone to let go."
+msgstr "だれかが手を放すのを、待ってただけなんだ。"
+
+#: data/events.json:thoughts
+msgid "Up. Good choice."
+msgstr "上へ。いい選択だ。"
 
 #: data/events.json:animals[glowtail_fox].name
 msgid "Glowtail Fox"
