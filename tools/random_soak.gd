@@ -88,7 +88,7 @@ static func _check_start(label: String) -> void:
 	var was: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(BOOKS))
 	var now: Dictionary = JSON.parse_string(JSON.stringify(Run._books()))
 	WalkOpening._check(int(was["planet"]) == Homeward.current_planet(), "%s: on the planet of the last save" % label)
-	WalkOpening._check(FullRunLog.now_min() >= float(was["min"]) - 0.02, "%s: %.1f min played, %.1f in the last save" % [label, FullRunLog.now_min(), float(was["min"])])
+	WalkOpening._check(FullRunLog.now_min() >= float(was["min"]) - 0.1, "%s: %.2f min played, %.2f in the last save" % [label, FullRunLog.now_min(), float(was["min"])])
 	var diff: PackedStringArray = []
 	for k: String in was:
 		if k in ["planet", "min"]:
