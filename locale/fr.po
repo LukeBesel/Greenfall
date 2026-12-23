@@ -230,75 +230,75 @@ msgstr "Pavé tactile"
 msgid "Paddle 1"
 msgstr "Palette 1"
 
-#: autoload/Settings.gd:914
+#: autoload/Settings.gd:917
 msgid "LMB"
 msgstr "Clic G"
 
-#: autoload/Settings.gd:915
+#: autoload/Settings.gd:918
 msgid "RMB"
 msgstr "Clic D"
 
-#: autoload/Settings.gd:916
+#: autoload/Settings.gd:919
 msgid "MMB"
 msgstr "Clic M"
 
-#: autoload/Settings.gd:917
+#: autoload/Settings.gd:920
 msgid "Wheel up"
 msgstr "Molette haut"
 
-#: autoload/Settings.gd:918
+#: autoload/Settings.gd:921
 msgid "Wheel down"
 msgstr "Molette bas"
 
-#: autoload/Settings.gd:919
+#: autoload/Settings.gd:922
 msgid "Mouse %d"
 msgstr "Souris %d"
 
-#: autoload/Settings.gd:921 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:924 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "Bouton %d"
 
-#: autoload/Settings.gd:926
+#: autoload/Settings.gd:929
 msgid "LS left"
 msgstr "JG gauche"
 
-#: autoload/Settings.gd:926
+#: autoload/Settings.gd:929
 msgid "LS right"
 msgstr "JG droite"
 
-#: autoload/Settings.gd:927
+#: autoload/Settings.gd:930
 msgid "LS up"
 msgstr "JG haut"
 
-#: autoload/Settings.gd:927
+#: autoload/Settings.gd:930
 msgid "LS down"
 msgstr "JG bas"
 
-#: autoload/Settings.gd:928
+#: autoload/Settings.gd:931
 msgid "RS left"
 msgstr "JD gauche"
 
-#: autoload/Settings.gd:928
+#: autoload/Settings.gd:931
 msgid "RS right"
 msgstr "JD droite"
 
-#: autoload/Settings.gd:929
+#: autoload/Settings.gd:932
 msgid "RS up"
 msgstr "JD haut"
 
-#: autoload/Settings.gd:929
+#: autoload/Settings.gd:932
 msgid "RS down"
 msgstr "JD bas"
 
-#: autoload/Settings.gd:959
+#: autoload/Settings.gd:962
 msgid "Right-click"
 msgstr "Clic droit"
 
-#: autoload/Settings.gd:963
+#: autoload/Settings.gd:966
 msgid "Bale"
 msgstr "Presser"
 
-#: autoload/Settings.gd:964
+#: autoload/Settings.gd:967
 msgid "%s or %s"
 msgstr "%s ou %s"
 
@@ -622,7 +622,7 @@ msgstr "Il y avait un CD rayé sous les déchets."
 msgid "An old CD lay under the trash."
 msgstr "Il y avait un vieux CD sous les déchets."
 
-#: planet/cd_finds.gd:535
+#: planet/cd_finds.gd:536
 msgid "Your CD case is full."
 msgstr "Ta boîte à CD est pleine."
 
@@ -3291,15 +3291,15 @@ msgid "Bales made"
 msgstr "Balles pressées"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:498 ui/codex_screen.gd:1106 ui/ending_stats.gd:39
+#: ui/bench_bots.gd:498 ui/codex_screen.gd:1106 ui/ending_stats.gd:43
 msgid "Robots built"
 msgstr "Robots construits"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1115 ui/ending_stats.gd:34
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1115 ui/ending_stats.gd:38
 msgid "Time played"
 msgstr "Temps de jeu"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:447
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:465
 msgid "Wishlist on Steam"
 msgstr "Liste de souhaits Steam"
 
@@ -3311,7 +3311,7 @@ msgstr "Écran titre"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Continuer : le premier quartier reste ouvert, base au niveau %d."
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:685
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:703
 msgid "%dh %02dm"
 msgstr "%d h %02d min"
 
@@ -6322,7 +6322,7 @@ msgid "Base"
 msgstr "Base"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:697 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:468
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "Quitter"
@@ -6337,7 +6337,7 @@ msgid "Watch the opening again"
 msgstr "Revoir le début"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:100 ui/main_menu.gd:430 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:107 ui/main_menu.gd:448 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "Continuer"
 
@@ -6366,8 +6366,8 @@ msgstr "Nouveau profil"
 msgid "Erase and start"
 msgstr "Effacer et commencer"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
-#: ui/main_menu.gd:799 ui/pause_menu.gd:139
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:466
+#: ui/main_menu.gd:819 ui/pause_menu.gd:139
 msgid "Settings"
 msgstr "Paramètres"
 
@@ -6406,7 +6406,7 @@ msgstr "Établi · Bonus facultatifs"
 msgid "Fly"
 msgstr "Voler"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:452
 #: ui/profile_picker.gd:302 ui/tunes_picker.gd:579
 msgid "Play"
 msgstr "Jouer"
@@ -7324,7 +7324,7 @@ msgstr "par type"
 msgid "Cleaning"
 msgstr "Nettoyage"
 
-#: ui/codex_screen.gd:1091 ui/ending_stats.gd:36
+#: ui/codex_screen.gd:1091 ui/ending_stats.gd:40
 msgid "Hexes restored"
 msgstr "Hexagones restaurés"
 
@@ -7358,7 +7358,7 @@ msgctxt "stats heading"
 msgid "Growing"
 msgstr "Croissance"
 
-#: ui/codex_screen.gd:1101 ui/ending_stats.gd:40
+#: ui/codex_screen.gd:1101 ui/ending_stats.gd:44
 msgid "Plants grown"
 msgstr "Plantes cultivées"
 
@@ -7523,7 +7523,7 @@ msgstr "Débloqué. Appuie pour le porter."
 msgid "Locked: %s"
 msgstr "Verrouillé : %s"
 
-#: ui/credits_roll.gd:14 ui/main_menu.gd:382
+#: ui/credits_roll.gd:14 ui/main_menu.gd:400
 msgid "One small robot. One very big cleanup."
 msgstr "Un petit robot. Un très grand ménage."
 
@@ -7604,24 +7604,24 @@ msgstr "1 ÉCOUTE"
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "É C L A T   D E   M É M O I R E   ·   %s"
 
-#: ui/ending_stats.gd:37
+#: ui/ending_stats.gd:41
 msgid "Trash cleaned"
 msgstr "Déchets nettoyés"
 
-#: ui/ending_stats.gd:38
+#: ui/ending_stats.gd:42
 msgid "Cubes earned"
 msgstr "Cubes gagnés"
 
-#: ui/ending_stats.gd:41
+#: ui/ending_stats.gd:45
 msgid "Things found"
 msgstr "Trouvailles"
 
-#: ui/ending_stats.gd:42
+#: ui/ending_stats.gd:46
 msgid "Songs collected"
 msgstr "Chansons trouvées"
 
 #. {pct} is a whole number, {planet} a planet's name.
-#: ui/ending_stats.gd:150
+#: ui/ending_stats.gd:165
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet} est propre à {pct} %. Tes robots continuent."
 
@@ -8905,75 +8905,75 @@ msgstr "Garder « {preset} »"
 msgid "Use {preset}"
 msgstr "Utiliser « {preset} »"
 
-#: ui/main_menu.gd:386
+#: ui/main_menu.gd:404
 msgid "DEMO  ·  the first district"
 msgstr "DÉMO  ·  le premier quartier"
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:459
 msgid "Add new, rename, start over, delete"
 msgstr "Ajouter, renommer, recommencer, supprimer"
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:459
 msgid "Rename, start over, delete"
 msgstr "Renommer, recommencer, supprimer"
 
-#: ui/main_menu.gd:442
+#: ui/main_menu.gd:460
 msgid "Profiles"
 msgstr "Profils"
 
-#: ui/main_menu.gd:457
+#: ui/main_menu.gd:475
 msgid "Made with Godot"
 msgstr "Fait avec Godot"
 
-#: ui/main_menu.gd:685
+#: ui/main_menu.gd:703
 msgid "%dm"
 msgstr "%d min"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Jan"
 msgstr "janv."
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Feb"
 msgstr "févr."
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Mar"
 msgstr "mars"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Apr"
 msgstr "avr."
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "May"
 msgstr "mai"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Jun"
 msgstr "juin"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Jul"
 msgstr "juil."
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Aug"
 msgstr "août"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Sep"
 msgstr "sept."
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Oct"
 msgstr "oct."
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Nov"
 msgstr "nov."
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Dec"
 msgstr "déc."
 

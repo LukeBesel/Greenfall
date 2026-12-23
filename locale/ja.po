@@ -230,75 +230,75 @@ msgstr "タッチパッド"
 msgid "Paddle 1"
 msgstr "パドル 1"
 
-#: autoload/Settings.gd:914
+#: autoload/Settings.gd:917
 msgid "LMB"
 msgstr "左クリック"
 
-#: autoload/Settings.gd:915
+#: autoload/Settings.gd:918
 msgid "RMB"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:916
+#: autoload/Settings.gd:919
 msgid "MMB"
 msgstr "中クリック"
 
-#: autoload/Settings.gd:917
+#: autoload/Settings.gd:920
 msgid "Wheel up"
 msgstr "ホイール上"
 
-#: autoload/Settings.gd:918
+#: autoload/Settings.gd:921
 msgid "Wheel down"
 msgstr "ホイール下"
 
-#: autoload/Settings.gd:919
+#: autoload/Settings.gd:922
 msgid "Mouse %d"
 msgstr "マウス %d"
 
-#: autoload/Settings.gd:921 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:924 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "ボタン %d"
 
-#: autoload/Settings.gd:926
+#: autoload/Settings.gd:929
 msgid "LS left"
 msgstr "Lスティック左"
 
-#: autoload/Settings.gd:926
+#: autoload/Settings.gd:929
 msgid "LS right"
 msgstr "Lスティック右"
 
-#: autoload/Settings.gd:927
+#: autoload/Settings.gd:930
 msgid "LS up"
 msgstr "Lスティック上"
 
-#: autoload/Settings.gd:927
+#: autoload/Settings.gd:930
 msgid "LS down"
 msgstr "Lスティック下"
 
-#: autoload/Settings.gd:928
+#: autoload/Settings.gd:931
 msgid "RS left"
 msgstr "Rスティック左"
 
-#: autoload/Settings.gd:928
+#: autoload/Settings.gd:931
 msgid "RS right"
 msgstr "Rスティック右"
 
-#: autoload/Settings.gd:929
+#: autoload/Settings.gd:932
 msgid "RS up"
 msgstr "Rスティック上"
 
-#: autoload/Settings.gd:929
+#: autoload/Settings.gd:932
 msgid "RS down"
 msgstr "Rスティック下"
 
-#: autoload/Settings.gd:959
+#: autoload/Settings.gd:962
 msgid "Right-click"
 msgstr "右クリック"
 
-#: autoload/Settings.gd:963
+#: autoload/Settings.gd:966
 msgid "Bale"
 msgstr "圧縮"
 
-#: autoload/Settings.gd:964
+#: autoload/Settings.gd:967
 msgid "%s or %s"
 msgstr "%sまたは%s"
 
@@ -622,7 +622,7 @@ msgstr "ゴミの下に、傷のついたCDがあった。"
 msgid "An old CD lay under the trash."
 msgstr "ゴミの下に、古いCDがあった。"
 
-#: planet/cd_finds.gd:535
+#: planet/cd_finds.gd:536
 msgid "Your CD case is full."
 msgstr "CDケースがいっぱいだ。"
 
@@ -3282,15 +3282,15 @@ msgid "Bales made"
 msgstr "作ったベール"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:498 ui/codex_screen.gd:1106 ui/ending_stats.gd:39
+#: ui/bench_bots.gd:498 ui/codex_screen.gd:1106 ui/ending_stats.gd:43
 msgid "Robots built"
 msgstr "作ったロボット"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1115 ui/ending_stats.gd:34
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1115 ui/ending_stats.gd:38
 msgid "Time played"
 msgstr "プレイ時間"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:447
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:465
 msgid "Wishlist on Steam"
 msgstr "Steamでウィッシュリストに追加"
 
@@ -3302,7 +3302,7 @@ msgstr "タイトル画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "プレイを続ける：最初の地区は基地レベル%dのまま遊べます。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:685
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1189 ui/main_menu.gd:703
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
@@ -6299,7 +6299,7 @@ msgid "Base"
 msgstr "基地"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:697 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:468
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "終了"
@@ -6314,7 +6314,7 @@ msgid "Watch the opening again"
 msgstr "オープニングをもう一度見る"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:100 ui/main_menu.gd:430 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:107 ui/main_menu.gd:448 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "つづきから"
 
@@ -6343,8 +6343,8 @@ msgstr "新しいプロフィール"
 msgid "Erase and start"
 msgstr "消去して始める"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
-#: ui/main_menu.gd:799 ui/pause_menu.gd:139
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:466
+#: ui/main_menu.gd:819 ui/pause_menu.gd:139
 msgid "Settings"
 msgstr "設定"
 
@@ -6383,7 +6383,7 @@ msgstr "作業台で追加強化も可能"
 msgid "Fly"
 msgstr "飛ぶ"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:452
 #: ui/profile_picker.gd:302 ui/tunes_picker.gd:579
 msgid "Play"
 msgstr "あそぶ"
@@ -7299,7 +7299,7 @@ msgstr "種類別"
 msgid "Cleaning"
 msgstr "清掃"
 
-#: ui/codex_screen.gd:1091 ui/ending_stats.gd:36
+#: ui/codex_screen.gd:1091 ui/ending_stats.gd:40
 msgid "Hexes restored"
 msgstr "よみがえったヘックス"
 
@@ -7333,7 +7333,7 @@ msgctxt "stats heading"
 msgid "Growing"
 msgstr "栽培"
 
-#: ui/codex_screen.gd:1101 ui/ending_stats.gd:40
+#: ui/codex_screen.gd:1101 ui/ending_stats.gd:44
 msgid "Plants grown"
 msgstr "育った植物"
 
@@ -7496,7 +7496,7 @@ msgstr "解放済み。押すと着替える。"
 msgid "Locked: %s"
 msgstr "ロック中：%s"
 
-#: ui/credits_roll.gd:14 ui/main_menu.gd:382
+#: ui/credits_roll.gd:14 ui/main_menu.gd:400
 msgid "One small robot. One very big cleanup."
 msgstr "小さなロボット。とても大きなお片づけ。"
 
@@ -7577,24 +7577,24 @@ msgstr "残り1回"
 msgid "M E M O R Y   S H A R D   ·   %s"
 msgstr "メ モ リ ー の 破 片   ·   %s"
 
-#: ui/ending_stats.gd:37
+#: ui/ending_stats.gd:41
 msgid "Trash cleaned"
 msgstr "片づけたゴミ"
 
-#: ui/ending_stats.gd:38
+#: ui/ending_stats.gd:42
 msgid "Cubes earned"
 msgstr "手に入れたキューブ"
 
-#: ui/ending_stats.gd:41
+#: ui/ending_stats.gd:45
 msgid "Things found"
 msgstr "見つけたもの"
 
-#: ui/ending_stats.gd:42
+#: ui/ending_stats.gd:46
 msgid "Songs collected"
 msgstr "集めた曲"
 
 #. {pct} is a whole number, {planet} a planet's name.
-#: ui/ending_stats.gd:150
+#: ui/ending_stats.gd:165
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet}の{pct}%がきれいになった。ロボットたちは作業を続ける。"
 
@@ -8877,75 +8877,75 @@ msgstr "「{preset}」のままにする"
 msgid "Use {preset}"
 msgstr "「{preset}」にする"
 
-#: ui/main_menu.gd:386
+#: ui/main_menu.gd:404
 msgid "DEMO  ·  the first district"
 msgstr "体験版  ·  最初の地区"
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:459
 msgid "Add new, rename, start over, delete"
 msgstr "新規作成、名前変更、最初から、削除"
 
-#: ui/main_menu.gd:441
+#: ui/main_menu.gd:459
 msgid "Rename, start over, delete"
 msgstr "名前変更、最初から、削除"
 
-#: ui/main_menu.gd:442
+#: ui/main_menu.gd:460
 msgid "Profiles"
 msgstr "プロフィール"
 
-#: ui/main_menu.gd:457
+#: ui/main_menu.gd:475
 msgid "Made with Godot"
 msgstr "Godotで制作"
 
-#: ui/main_menu.gd:685
+#: ui/main_menu.gd:703
 msgid "%dm"
 msgstr "%d分"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Jan"
 msgstr "1月"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Feb"
 msgstr "2月"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Mar"
 msgstr "3月"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Apr"
 msgstr "4月"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "May"
 msgstr "5月"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Jun"
 msgstr "6月"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Jul"
 msgstr "7月"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Aug"
 msgstr "8月"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Sep"
 msgstr "9月"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Oct"
 msgstr "10月"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Nov"
 msgstr "11月"
 
-#: ui/main_menu.gd:696
+#: ui/main_menu.gd:714
 msgid "Dec"
 msgstr "12月"
 
