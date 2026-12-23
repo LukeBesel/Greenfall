@@ -1,0 +1,40 @@
+{
+  "_doc": "[tw-sea] What lies between Tidewell's bases (planet/planets/tidewell/outskirts_*.gd, entered through hooks.gd outskirts()). Distances in metres, chances 0..1 per hex (hexes are about 17 m apart). Land or water is read per hex from the globe at run time, so these numbers hold for any sea share.",
+  "view_m": 440,
+  "small_m": 230,
+  "near_m": 80,
+  "collide_m": 60,
+  "rebuild_m": 25,
+  "decide_usec": 2500,
+  "hub_clear_m": 175,
+  "home_clear_m": 225,
+  "min_gap_m": 2.4,
+  "restore": {"_doc": "A piece shows its restored look when this share of the hexes within `rings` of it is clean.", "rings": 2, "at": 0.6, "refresh_s": 1.5},
+  "routes": {
+    "_doc": "Each base is joined to its `links` nearest bases along the short arc. On water the arc is a buoyed channel (a buoy every marker_m, alternating sides channel_half_m off the line, every dolphin_every-th a pile marker); on land a shell track of piece_m strips with a way post every post_m.",
+    "links": 2,
+    "piece_m": 6.0,
+    "track_w": 2.6,
+    "marker_m": 48.0,
+    "channel_half_m": 7.0,
+    "dolphin_every": 4,
+    "post_m": 60.0,
+    "post_side_m": 2.6,
+    "clear_m": 13.0,
+    "draw_m": 50.0
+  },
+  "zones": {"_doc": "Low-frequency noise picks where hamlets and salt works stand; near_hub_m past a base's edge and near_route_m beside a route are denser.", "hamlet_m": 260, "hamlet_at": 0.12, "salt_m": 340, "salt_at": 0.34, "near_hub_m": 380, "near_hub_bonus": 0.5, "near_route_m": 48, "near_route_bonus": 0.6},
+  "land": {
+    "shore": {"shack": 0.13, "shed": 0.07, "rack": 0.08, "mangrove": 0.12, "boat": 0.05},
+    "hamlet": {"shack": 0.12, "rack": 0.05, "shed": 0.04, "boat": 0.03},
+    "salt": {"saltpan": 0.38, "rack": 0.05},
+    "open": {"boat": 0.012, "rack": 0.012, "shack": 0.01}
+  },
+  "water": {
+    "strait": {"causeway": 0.6},
+    "shore": {"pier": 0.1, "boat": 0.08, "mangrove": 0.09, "wreck": 0.035, "floats": 0.06},
+    "shallow": {"boat": 0.05, "floats": 0.05, "sunk": 0.03, "dolphin": 0.02},
+    "open": {"rig": 0.012, "floats": 0.02, "sunk": 0.014, "boat": 0.008, "buoy": 0.01}
+  },
+  "max_slope_m": 1.6
+}
