@@ -28,6 +28,7 @@ const COLLIDE_M: float = 70.0
 const REBUILD_M: float = 45.0
 const HUB_CLEAR_M: float = 345.0
 const CELLS_PER_FRAME: int = 600
+const DECIDE_US: int = 4000  # and at most this long
 
 ## Archetypes: [name, width (along X), depth (Z), floors, style].
 const ARCH: Array = [
@@ -679,6 +680,9 @@ func _process(_delta: float) -> void:
 		return
 	var pos: Vector3 = focus.global_position
 	if _pending_at < _pending.size():
+		var share: int = FrameShare.take(&"hinterland", DECIDE_US)
+		if share == 0:
+			return
 		var t0: int = Time.get_ticks_usec()
 		var end: int = mini(_pending.size(), _pending_at + CELLS_PER_FRAME)
 		for i: int in range(_pending_at, end):
@@ -688,7 +692,7 @@ func _process(_delta: float) -> void:
 				_decided[c] = lst
 				stats["cells"] += 1
 				_register(c, lst)
-			if Time.get_ticks_usec() - t0 > 4000:
+			if Time.get_ticks_usec() - t0 > share:
 				end = i + 1
 				break
 		_pending_at = end
@@ -703,6 +707,7 @@ func _process(_delta: float) -> void:
 			var h: int = Hitch.t()
 			_rebuild(pos)
 			Hitch.mark("hinterland rebuild", h)
+		FrameShare.used(&"hinterland", Time.get_ticks_usec() - t0)
 		return
 	if _last_pos == Vector3.INF or pos.distance_to(_last_pos) > REBUILD_M:
 		_last_pos = pos

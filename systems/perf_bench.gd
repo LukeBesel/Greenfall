@@ -640,6 +640,7 @@ func _run() -> void:
 	_sampling = false
 	_watch_parts(false)
 	print("[bench] ended at %d physics ticks a second" % Engine.physics_ticks_per_second)
+	print("[bench] built a little at a time: %s" % FrameShare.report())
 	print("[bench] route played: Lumi moved %.0f m, %d pieces of junk scooped, map opened %s" % [moved, int(_junk_taken() - junk0), str(map_seen)])
 	_release_all()
 	var ran_s: float = (Time.get_ticks_msec() - t0) / 1000.0

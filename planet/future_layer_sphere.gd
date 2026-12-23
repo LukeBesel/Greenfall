@@ -197,12 +197,14 @@ func _process(delta: float) -> void:
 			if streamer.loaded_lod(c) == 0:
 				_job = _start_job(c)
 				break
-	if not _job.is_empty():
+	var share: int = FrameShare.take(&"future", BUDGET_US) if not _job.is_empty() else 0
+	if share > 0:
 		var t0: int = Time.get_ticks_usec()
 		if streamer.loaded_lod(int(_job["c"])) != 0:
 			_job = {}
-		elif _step_job(_job, BUDGET_US):
+		elif _step_job(_job, share):
 			_job = {}
+		FrameShare.used(&"future", Time.get_ticks_usec() - t0)
 		stats["build_us_max"] = maxi(int(stats["build_us_max"]), Time.get_ticks_usec() - t0)
 	if sky:  # a restored neighbourhood clears its own air; the night keeps its own colour
 		sky.set("clear_bonus", smoothstep(0.2, 1.0, _score) * 0.7)

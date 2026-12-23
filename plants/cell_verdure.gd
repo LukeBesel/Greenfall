@@ -498,14 +498,18 @@ func _give_back(ki: int, slots: PackedInt32Array, from: int) -> void:
 
 
 func _drain() -> void:
+	var share: int = FrameShare.take(&"verdure", BUDGET_US)
+	if share == 0:
+		return
 	var ht: int = Hitch.t()
 	var t0: int = Time.get_ticks_usec()
 	for c: int in _todo.keys():
-		if not _write_block(c, t0 + BUDGET_US):
+		if not _write_block(c, t0 + share):
 			break  # stays in _todo; its search goes on next frame
 		_todo.erase(c)
-		if Time.get_ticks_usec() - t0 > BUDGET_US:
+		if Time.get_ticks_usec() - t0 > share:
 			break
+	FrameShare.used(&"verdure", Time.get_ticks_usec() - t0)
 	stats["build_us_max"] = maxi(int(stats["build_us_max"]), Time.get_ticks_usec() - t0)
 	stats["blocks"] = _inst.size()
 	var total: int = 0

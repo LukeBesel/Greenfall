@@ -155,7 +155,10 @@ func _process(delta: float) -> void:
 	if _dir != Vector3.ZERO:
 		_look()
 	if _n_i >= 0 and Time.get_ticks_usec() - started < BUDGET_US:
-		_draw_next(started)
+		_budget_us = FrameShare.take(&"trail", BUDGET_US)
+		if _budget_us > 0:
+			_draw_next(Time.get_ticks_usec())
+	FrameShare.used(&"trail", Time.get_ticks_usec() - started)
 	_dust_t = maxf(0.0, _dust_t - delta)
 	_clock += delta
 	while not _pending.is_empty() and float(_pending[0][0]) <= _clock:
@@ -205,13 +208,16 @@ func _begin(pos: Vector3) -> void:
 	_n_i = 0
 
 
+var _budget_us: int = BUDGET_US  # this frame's part of it (FrameShare)
+
+
 func _draw_next(t0: int) -> void:
 	while _n_i < _n_cells.size():
 		var c: int = _n_cells[_n_i]
 		_stamp_cell(c, _n_data, _n_ax, _n_az, _n_feet)
 		_n_left[c] = _field.hex_left[c] if _field.materialized[c] == 1 else -2.0
 		_n_i += 1
-		if Time.get_ticks_usec() - t0 > BUDGET_US:
+		if Time.get_ticks_usec() - t0 > _budget_us:
 			return
 	# Paint under the same frame budget as the piece discs. Never project
 	# the last street onto the other side of the globe after a pod trip.
@@ -223,7 +229,7 @@ func _draw_next(t0: int) -> void:
 			var local := Vector2(at.dot(_n_ax), at.dot(_n_az))
 			if maxf(absf(local.x), absf(local.y)) <= SIZE_M * 0.5 + mark.w:
 				stamp(_n_data, local, mark.w)
-		if Time.get_ticks_usec() - t0 > BUDGET_US:
+		if Time.get_ticks_usec() - t0 > _budget_us:
 			return
 	_n_path.clear()
 	# Whole: swap it in. Carry the stamp-time snapshot to avoid revisiting
