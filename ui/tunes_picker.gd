@@ -134,6 +134,7 @@ func _ready() -> void:
 	_count = _line(1059,12,105,38,15,ICE,"semibold",false,1)
 	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint = _button(1175,11,45,40,"",close)
+	Settings.input_device_changed.connect(func(_pad: bool) -> void: _close_tip())
 	_hint.draw.connect(func() -> void:
 		for s in [-1,1]:
 			_hint.draw_line(Vector2(22-7,20-s*7),Vector2(22+7,20+s*7),TEXT,1.9,true))
@@ -332,7 +333,7 @@ func open() -> void:
 		so.set_input(false)
 	_fit()
 	_title.text = tr("Juno").to_upper() if Tunes.glim_built() else tr("Lumi").to_upper()
-	_hint.tooltip_text = tr("%s / Esc  close") % Settings.glyph(JunoHub.ACTION)
+	_close_tip()
 	_hint.accessibility_name = tr("Close")
 	_count.text = "CD   %02d / %02d" % [Tunes.found_count(), Tunes.listed().size()]
 	_volume.set_value_no_signal(roundf(Settings.music_volume*100))
@@ -359,6 +360,10 @@ func open() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
 	set_process(true)
+
+
+func _close_tip() -> void:
+	_hint.tooltip_text = (tr("%s  close") if Settings.last_input_pad else tr("%s / Esc  close")) % Settings.glyph(JunoHub.ACTION)
 
 
 func close() -> void:
