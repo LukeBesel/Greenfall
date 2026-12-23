@@ -579,8 +579,6 @@ func _process(delta: float) -> void:
 		if _cell_t <= 0.0:
 			_cell_t = 4.0
 			refresh_cells()
-		if _here:
-			_here.scale = Vector3.ONE * (1.0 + 0.3 * sin(Time.get_ticks_msec() * 0.008))
 	_lod_t -= delta
 	if _lod_t <= 0.0:
 		_lod_t = 0.3

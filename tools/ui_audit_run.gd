@@ -22,6 +22,8 @@ extends Node
 ##                                         the picture (or flat grey) stands behind the screens. By far the
 ##                                         fastest way to look at menus on a machine without a graphics card
 ##   --ui-audit-ring                       title screen: the focus ring shows, as with keys or a controller
+##   --ui-audit-settle=S                   wait at least S seconds after opening a screen (3D views fade in slowly)
+##   --ui-audit-hologram                   with --ui-audit-still: draw the world for the map after all, as in play (slow)
 ##   --ui-audit-stay                       no quit; the long line stays up (for a `--shot` render)
 ## Prints `[ui-audit]` lines and `[ui-audit] done: N issues` and quits (exit 1 on issues). An issue
 ## seen in several configurations is printed once with how many and the first few.
@@ -152,6 +154,7 @@ func _backdrop() -> void:
 	var cl := CanvasLayer.new()
 	cl.layer = -100
 	add_child(cl)
+	_still = cl
 	var img: Image = Image.load_from_file(DevHooks.get_s("ui-audit-still", "")) if FileAccess.file_exists(DevHooks.get_s("ui-audit-still", "")) else null
 	if img == null:
 		img = Image.create(4, 4, false, Image.FORMAT_RGB8)
@@ -438,10 +441,12 @@ func _screens_pass() -> void:
 		var layers: Node = so.get("layers")
 		var gv: GlobeView = layers.get("survey") as GlobeView if layers else null
 		if gv:
+			var hold: Node3D = _flat_map(gv)
 			gv.open_view()
-			await _wait_s(0.8)
+			await _wait_s(maxf(0.8, DevHooks.get_f("ui-audit-settle", 0.0)))
 			await _each_size("survey", func(cfg: String) -> void: _audit(cfg, "survey", [gv]))
 			gv.close_view()
+			gv.holder = hold
 			await _wait_s(0.5)
 			so.call("set_input", true)
 			get_tree().paused = false
@@ -449,7 +454,7 @@ func _screens_pass() -> void:
 		if not _want(str(e["name"])):
 			continue
 		await (e["open"] as Callable).call()
-		await _wait_s(0.6)
+		await _wait_s(maxf(0.6, DevHooks.get_f("ui-audit-settle", 0.0)))
 		var tabs: Array = (e["tabs"] as Callable).call() if e.has("tabs") else [""]
 		for t: Variant in tabs:
 			if e.has("set_tab"):
@@ -496,6 +501,43 @@ func _screens_pass() -> void:
 			ld.call("_apply_alpha")
 
 
+## The map is a hologram in the world. Where the world is not drawn (--ui-audit-still) it opens in
+## its own full-screen view instead, so the pictures show the globe. Returns the holder to put back.
+func _flat_map(gv: GlobeView) -> Node3D:
+	var hold: Node3D = gv.holder
+	if DevHooks.has("ui-audit-hologram"):
+		get_tree().root.disable_3d = false
+		if _still:
+			_still.visible = false
+	elif DevHooks.has("ui-audit-still"):
+		gv.holder = null
+	return hold
+
+
+## A later game for the map, the rocket's list and the planets: three bases awake, a fourth found,
+## Ochre and Tidewell reached. In memory only; `_later(false)` puts the save back.
+var _kept: Array = []
+var _still: CanvasLayer
+
+
+func _later(on: bool) -> void:
+	if on:
+		_kept = [GameState.orbit.duplicate(true), CradleMode.profile.duplicate(true), CradleMode.persist]
+		CradleMode.persist = false
+		var far: Array = HubPlan.entries("verdance").filter(func(d: Dictionary) -> bool: return HubPlan.is_main("verdance", int(d["site"])) and not HubPlan.is_home("verdance", int(d["site"])))
+		for i: int in mini(3, far.size()):
+			HubPlan.state(int(far[i]["site"]))["seen"] = true
+			if i < 2:
+				HubPlan.state(int(far[i]["site"]))["woken"] = true
+		Homeward.state()["drive"] = 5
+		(Homeward.state()["pct"] as Dictionary).merge({"verdance": 0.42, "ochre": 0.16, "tidewell": 0.0}, true)
+	elif not _kept.is_empty():
+		GameState.orbit = _kept[0]
+		CradleMode.profile = _kept[1]
+		CradleMode.persist = _kept[2]
+		_kept = []
+
+
 ## Screens opened from the pause menu, the rocket and the map, and a found document:
 ## {name, open, close, is_open, root, [tabs, set_tab, other]} (callables; open/close may await).
 func _extra_screens() -> Array[Dictionary]:
@@ -540,11 +582,75 @@ func _extra_screens() -> Array[Dictionary]:
 	if pk:
 		out.append({"name": "rockets", "root": func() -> Node: return pk,
 			"open": func() -> void: pk.open(), "close": func() -> void: pk.close(), "is_open": func() -> bool: return pk.is_open})
+		out.append({"name": "rockets_far", "root": func() -> Node: return pk,
+			"open": func() -> void:
+				_later(true)
+				pk.open(),
+			"close": func() -> void:
+				pk.close()
+				_later(false),
+			"is_open": func() -> bool: return pk.is_open})
 	var layers: Node = so.get("layers")
 	var sm: SystemMap = layers.get("system_map") as SystemMap if layers else null
 	if sm:
 		out.append({"name": "system", "root": func() -> Node: return sm,
 			"open": func() -> void: sm.open_map(true), "close": func() -> void: sm.close_map(), "is_open": func() -> bool: return sm.is_open})
+		out.append({"name": "system_far", "root": func() -> Node: return sm,
+			"open": func() -> void:
+				_later(true)
+				sm.open_map(false, true),
+			"close": func() -> void:
+				sm.close_map()
+				_later(false),
+			"is_open": func() -> bool: return sm.is_open,
+			"tabs": func() -> Array: return ["0", "1", "2"],
+			"set_tab": func(t: Variant) -> void:
+				sm.call("_select", int(str(t)))
+				sm.call("_rebuild_cards")
+				await _wait_s(DevHooks.get_f("ui-audit-settle", 0.0))})
+	var gv: GlobeView = layers.get("survey") as GlobeView if layers else null
+	if gv:
+		var hold: Array = [null]
+		out.append({"name": "survey_far", "root": func() -> Node: return gv,
+			"open": func() -> void:
+				_later(true)
+				hold[0] = _flat_map(gv)
+				gv.open_view(),
+			"close": func() -> void:
+				gv.close_view()
+				gv.holder = hold[0]
+				_later(false),
+			"is_open": func() -> bool: return gv.is_open})
+	var worlds: Array = [null]  # the title's list of planets with their own saves
+	out.append({"name": "worlds", "root": func() -> Node: return worlds[0],
+		"open": func() -> void:
+			_kept = [GameState.orbit.duplicate(true), CradleMode.profile.duplicate(true), CradleMode.persist]
+			CradleMode.persist = false
+			WorldPicker.dev_sample(4)
+			var wp := WorldPicker.new()
+			wp.theme = UITheme.get_theme()
+			var cl := CanvasLayer.new()
+			cl.layer = 30
+			w.add_child(cl)
+			cl.add_child(wp)
+			worlds[0] = wp
+			wp.open_picker(),
+		"close": func() -> void:
+			(worlds[0] as Node).get_parent().queue_free()
+			ProfileSlots.dev_summaries.clear()
+			_later(false),
+		"is_open": func() -> bool: return worlds[0] != null})
+	var tv: Array = [null]
+	out.append({"name": "telescope", "root": func() -> Node: return tv[0],
+		"open": func() -> void:
+			var v := TelescopeView.new()
+			w.add_child(v)
+			tv[0] = v
+			v.open_view(),
+		"close": func() -> void:
+			(tv[0] as TelescopeView).close_view()
+			(tv[0] as Node).queue_free(),
+		"is_open": func() -> bool: return tv[0] != null})
 	var ph: PhotoMode = w.get("photo") as PhotoMode
 	if ph:
 		out.append({"name": "photo", "root": func() -> Node: return ph,
@@ -1076,6 +1182,8 @@ func _pad_pass() -> void:
 		so.call("set_input", true)
 		get_tree().paused = false
 	for e: Dictionary in _extra_screens():
+		if str(e["name"]).ends_with("_far"):
+			continue  # the same screens again, only fuller
 		await (e["open"] as Callable).call()
 		await _wait_s(0.6)
 		var nm: String = cfg + " " + str(e["name"])
