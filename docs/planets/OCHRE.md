@@ -257,6 +257,20 @@ More dev flags: `--ochre-land-no-far` (full meshes at any distance), and the tou
 and draw calls at every stop. `tools/ochre_land_preview.tscn` takes `--far` (back row: the far
 mesh), `--lumi` (Lumi beside each prop), `--swap`, `--yaw=DEG`, `--dist=M`.
 
+Skyline and verges (23 Dec, round 3; `ochre_hinter_wide.gd`, planned after everything above and only
+on ground still free):
+
+- Something tall every 90 to 140 m of road (spires, buttes, headframes, draglines, ore bins, spoil
+  heaps, never the same twice running), five arches the road runs under, families of spires further
+  out, and fallen stone, dead trees and dry scrub beside the road. The horizon is only about 70 m
+  away at eye height, so only tall things fill it.
+- Models: `ochre_hinter_rocks.gd` and `ochre_hinter_works.gd`, built with `ochre_hinter_kit.gd`
+  (builder, materials, the rock beds' colours). Their shaders are `ochre_land_*.gdshader`. They mix
+  colours in sRGB and convert at the end (`OUTPUT_IS_SRGB`), so both renderers should agree; only
+  the compatibility renderer has been looked at.
+- The road thins out into the sand at its edge and is drawn 7 m wide (`DRAW_W`).
+- `tests/test_ochre_land.gd` checks the meshes, their far versions and the places.
+
 Dev flags (after `--`):
 
 | Flag | What it does |
