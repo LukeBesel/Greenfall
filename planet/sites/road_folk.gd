@@ -299,7 +299,7 @@ static func turn(n: Node3D, to: Vector3, rate: float) -> void:
 	var flat := to.slide(b.y)
 	if flat.length_squared() > 0.01:
 		var a := b.z.signed_angle_to(flat, b.y)
-		n.global_basis = b.rotated(b.y, clampf(a, -rate, rate)) * Basis.from_scale(n.scale)
+		n.global_basis = b.rotated(b.y, clampf(a, -rate, rate)) * Basis.from_scale(n.global_basis.get_scale())
 
 
 static func _yaw_to(n: Node3D, to: Vector3, most: float) -> float:

@@ -222,6 +222,12 @@ func test_gnome_gets_a_clear_place_on_the_yard() -> void:
 
 
 func test_turning_keeps_their_size() -> void:
+	Settings.reduced_motion = true
+	road._place("gnome")
+	var man: Node3D = road.live["gnome"]["node"].get_node("Gnome")
+	var tall := man.global_basis.get_scale().x
+	_walk("gnome", road.start_m("gnome") - 12.0, road.start_m("gnome") + 8.0)
+	assert_almost_eq(man.global_basis.get_scale().x, tall, 0.001, "the gnome on his crate")
 	road._place("robot")
 	var n: Node3D = road.live["robot"]["node"]
 	var big := n.scale.x
