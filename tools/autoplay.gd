@@ -1242,18 +1242,20 @@ func _arc(p: Patch) -> bool:
 					_set_far_step("robot")
 					var bay: BotBay = BotBay.of(world, str(_hop_to))
 					var fl: Fleet = world.get("fleet") as Fleet
-					var rid: String = ""
-					for r: String in Economy.robot_order:
+					var order: Dictionary = (fl as SphereFleet).bay_orders().get(str(_hop_to), {}) if fl is SphereFleet else {}
+					if not order.is_empty() and float(order["left"]) > 0.0:
+						return false  # paid: clean here while the Bay builds it
+					var rid: String = str(order.get("type", ""))
+					for r: String in Economy.robot_order if rid == "" else []:
 						if Research.robot_unlocked(r):
 							rid = r
 							break
-					if bay != null and fl != null and rid != "" and fl.build_block_reason(rid) == "":
+					if bay != null and fl != null and rid != "" and (not order.is_empty() or fl.build_block_reason(rid) == ""):
 						if p.global_position.distance_to(bay.stand_point()) > 2.5 and _task_t < 60.0:
 							_set_task("far_robot")
 							_go(p, bay.stand_point(), 1.0)
 							return true
-						fl.build(rid, bay.build_point())
-						return true
+						return hire(fl, bay, rid)
 					return false  # earn its price here
 				if stp == "wake":
 					_set_far_step("wake")
@@ -1474,8 +1476,10 @@ func _shopping_list() -> Dictionary:
 		var cost: float = world.fleet.build_cost(robot).to_float()
 		out["robot_cost"] = cost
 		out["reserve"] = cost
-		if cubes >= cost and GameState.can_afford("parts", world.fleet.build_parts(robot)):  # [ui2]
-			out["trip"] = true
+		if _home_order().is_empty() and cubes >= cost and GameState.can_afford("parts", world.fleet.build_parts(robot)):  # [ui2]
+			out["trip"] = true  # not while the Bay is busy: it builds one at a time
+	if _home_order().get("left", 1.0) <= 0.0:
+		out["trip"] = true  # a finished robot waits in the Bay
 	var hub: Hub = world.hub
 	var nxt: Dictionary = hub.level_def(hub.level + 1)
 	if not nxt.is_empty():
@@ -1504,6 +1508,32 @@ func _shopping_list() -> Dictionary:
 	if up != "" and (_goal_upgrade() != "" or Economy.upgrade_cost(up).to_float() * 3.0 < cubes):
 		out["trip"] = true
 	return out
+
+
+## Hires as a player does: pay at the Bot Bay, wait out its minute, come back and release. One robot
+## per Bay at a time. The bot shops every second, so building directly filled a yard in seconds.
+## Only a flat district, which has no Bay orders, still builds at once. True when something happened.
+static func hire(fleet: Fleet, bay: BotBay, type_id: String, at: Vector3 = Vector3.ZERO) -> bool:
+	var sf := fleet as SphereFleet
+	if sf == null:
+		return fleet.build(type_id, at) != null
+	if bay == null:
+		return false
+	var order: Dictionary = sf.bay_orders().get(bay.key, {})
+	if order.is_empty():
+		return sf.start_order(bay, type_id)
+	return float(order["left"]) <= 0.0 and sf.release_order(bay, str(order["type"]))
+
+
+func _home_order() -> Dictionary:
+	var sf := world.get("fleet") as SphereFleet
+	return sf.bay_orders().get(BotBay.HOME, {}) if sf else {}
+
+
+func _release_ready() -> void:
+	var order := _home_order()
+	if not order.is_empty() and float(order["left"]) <= 0.0:
+		hire(world.fleet, BotBay.of(world), str(order["type"]))
 
 
 func _shop(want: Dictionary) -> void:
@@ -1581,6 +1611,7 @@ func _shop(want: Dictionary) -> void:
 		else:
 			fab_wait = pid != "verdance"
 	_fabricator_mix(world)
+	_release_ready()
 	# 3) Robots ([ui2] Parts + cubes; keep the next base level's Parts unless the robot can't wait).
 	var robot: String = str(want.get("robot", "")) if fleet != null and BenchTiers.tab_open("bots") else ""  # [orbB] no Fleet on the globe yet (orbC)  # [v1guide] the Bots tab is open
 	if robot != "":
@@ -1598,7 +1629,7 @@ func _shop(want: Dictionary) -> void:
 			var bay: BotBay = BotBay.of(world)  # [v10pace] robots roll out of the Bot Bay
 			if bay and bay.visible:
 				at = bay.build_point()
-			fleet.build(robot, at)
+			hire(fleet, bay, robot, at)
 	for t: String in (Economy.robot_order if fleet != null and BenchTiers.tab_open("bots") else []):  # [orbB] [v1guide]
 		var treq: Dictionary = fleet.tier_requirements(t)
 		var keep_cubes: float = float(want.get("hub_save", 0.0)) * 0.5  # [ui2] a tier keeps half the base's cubes

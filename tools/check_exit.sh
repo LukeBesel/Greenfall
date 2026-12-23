@@ -253,7 +253,7 @@ job_clock_save() {
 
 job_walk_radio() {
 	# [v10snd] Owner (Nov 15): the first song plays when the CD by the start pad is found, and the radio
-	# (N) plays a found song at will: a new game with real keys and clicks, two reloads (tools/walk_radio.gd).
+	# (J) plays a found song at will: a new game with real keys and clicks, two reloads (tools/walk_radio.gd).
 	run walk_radio -- --fresh --orbit --no-intro --walk-radio --save-dir=check_exit_radio_$$
 }
 

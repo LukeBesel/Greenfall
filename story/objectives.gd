@@ -83,9 +83,14 @@ func _ready() -> void:
 	# The three new routes replace the shared Verdance tutorial. An old
 	# numeric index has no meaning here. _catch_up restores the first unmet
 	# step from saved hub counts, clean shares and rocket tier, without rewards.
-	if PlanetSteps.planet() in ["ochre", "rime", "anvil"] and not GameState.flags.get("local_route_v1", false):
-		GameState.flags["local_route_v1"] = true
+	# v2: the signal tower became the second step, so the index moved again.
+	if PlanetSteps.planet() in ["ochre", "rime", "anvil"] and not GameState.flags.get("local_route_v2", false):
+		GameState.flags["local_route_v2"] = true
 		step = 0
+	elif PlanetSteps.planet() == "tidewell" and not GameState.flags.get("local_route_v2", false):
+		GameState.flags["local_route_v2"] = true
+		if step >= 1:  # its chain only gained the tower, right after the pad: same place, one further on
+			step += 1
 	if DevHooks.has("objective"):  # dev: jump to objective N (shots)
 		step = clampi(int(DevHooks.get_f("objective", 0.0)), 0, chain.size())
 		GameState.flags["objective_step"] = step

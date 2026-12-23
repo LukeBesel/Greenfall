@@ -136,8 +136,11 @@ static func hub_name(planet: String, site: int) -> String:
 
 
 ## The town type's display name. `actual`: the look the town really has when it differs from the
-## data (a harbour where the lake reaches in).
+## data (a harbour where the lake reaches in). Only a planet with streets has one: Rime's camps and
+## Tidewell's rigs read "Industrial town".
 static func town_name(planet: String, site: int, actual: String = "") -> String:
+	if not PlanetCfg.uses_towns(planet):
+		return ""
 	var t: String = actual if actual != "" else str(entry(planet, site).get("town", ""))
 	return TranslationServer.translate(str(TOWN_NAMES[t])) if TOWN_NAMES.has(t) else ""
 

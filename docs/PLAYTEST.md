@@ -2,6 +2,8 @@
 
 ## Play the private Verdance build
 
+Builds named `Greenfall-mac-<commit>.zip` or `Greenfall-windows-<commit>.zip` (some in parts): joining, the first start, saves, logs and test options are in [BUILDS.md](BUILDS.md).
+
 Use the ZIP shared with the playtest. The `codex/planet-one` branch does not publish the rolling GitHub release. The updater for that release can replace your private build with an older version.
 
 ### On Mac

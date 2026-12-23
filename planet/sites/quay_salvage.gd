@@ -123,8 +123,8 @@ func _ready() -> void:
 	var groups := {}
 	var cleared: Dictionary = GameState.flags.get(SWEPT, {})
 	for i: int in SCRAPS.size():
-		if cleared.has(str(i)):
-			continue
+		if cleared.has(str(i)) or SCRAPS[i][0] == "wave_radio":
+			continue  # the radio is not litter: it plays (systems/extras/radio.gd stands it here)
 		var row: Array = SCRAPS[i]
 		if not groups.has(row[0]):
 			groups[row[0]] = []
@@ -149,6 +149,8 @@ func _ready() -> void:
 				TrashBin.events.built.connect(_bin_built)
 			YardArt.events.bench_pose.connect(_bench_pose)
 			TrashBin.events.changed.connect(_bin_changed)
+			# The radio's own contact: it lies here as long as this deck shows (up to the base upgrade).
+			_base(Transform3D(Basis(Vector3.UP, deg_to_rad(Radio.FLOOR_YAW)), Radio.FLOOR), 0, 0, Vector2(0.13, 0.42), 0.2, 200, 1)
 		for id: int in _pieces:
 			_contact(id, 1)
 		_shade = ImageTexture.create_from_image(_shade_map())

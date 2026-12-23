@@ -41,6 +41,8 @@ static func state() -> Dictionary:
 static func built(id: String) -> bool:
 	if id == "bot_bay":  # [v10pace] the start yard's Bot Bay is the old workbench tier 2 (systems/camp/bot_bay.gd)
 		return BenchTiers.tier() >= 2
+	if id == "radio" and Radio.beside_bench():  # the landing radio, tidied away by the first base upgrade
+		return true
 	if id == "shuttle" and bool(GameState.orbit.get("rocket_owned", false)):  # [v10pace] a rocket that has flown is built
 		return true
 	if bool(def(id).get("global", false)):  # [camp3] one build for the whole game (the camera bot)
@@ -107,6 +109,8 @@ static func block_reason(id: String, hub_level: int) -> String:
 
 ## True while it's worth listing in the Hub tab (built, or its flag is met: no spoilers before).
 static func listed(id: String, hub_level: int = -1) -> bool:
+	if id == "radio" and Radio.left_here():
+		return false  # the radio that lies on the deck is the CD player: nothing to buy
 	var flag: String = str(def(id).get("requires_flag", ""))
 	if bool(def(id).get("hidden_until_unlocked", false)) and not built(id):  # [camp3]
 		return unlocked(id, hub_level if hub_level >= 0 else int(GameState.world.get("hub_level", 1)))

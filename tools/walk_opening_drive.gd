@@ -1815,6 +1815,8 @@ static func _depot(step_id := "ochre_depot") -> void:
 	WalkOpening._check(last >= 3 and goal.current().get("id", "") != step_id and WalkOpening._card() != "",
 		"the depot opens a new goal after three clears")
 	print("%s after depot | %s | %s" % [TAG, WalkOpening._card(), WalkOpening._card(true)])
+	if goal.current().get("id", "") == "tower":  # WREN is silent here until the mast stands
+		await WalkOpening._tower()
 	if step_id == "ochre_depot":
 		_save("depot")
 
