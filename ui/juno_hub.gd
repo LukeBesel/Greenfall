@@ -8,6 +8,7 @@ extends CanvasLayer
 ## the bar over them. A screen opened at its machine (the radio, the Locker) comes without the bar.
 ## A scan, the lens, photo mode and Garden Mode need the whole screen: their tabs start them and
 ## the bar goes. The button also ends the lens view. "Call vehicle" brings the hover-sled to Lumi.
+## "Finish this for me" does the puzzle of the current step (systems/puzzle_help.gd, Settings > Puzzles).
 
 const ACTION: String = "open_juno"
 const GOALS: String = "open_goals"
@@ -16,10 +17,11 @@ const PAGES: Array[Array] = [
 	["robots", "Robots"], ["goals", "Goals"], ["music", "Music"], ["codex", "Codex"],
 	["upgrades", "Upgrades"], ["map", "Map"], ["vehicle", "Call vehicle"], ["scan", "Scan"], ["lens", "Lens"],
 	["photo", "Photo"], ["garden", "Garden"],
+	["finish", "Finish this for me"],
 ]
 # l10n:end
 ## Tabs that hand the screen over; never the page the button comes back to.
-const MODES: Array[String] = ["vehicle", "scan", "lens", "photo", "garden"]
+const MODES: Array[String] = ["vehicle", "scan", "lens", "photo", "garden", "finish"]
 const BAR_TOP: float = 12.0
 const BAR_H: float = 44.0
 const TRIGGER_ON: float = 0.5
@@ -163,6 +165,8 @@ func _has(id: String) -> bool:
 			return CameraBot.available() and not StoryScene.busy(world)
 		"garden":
 			return Decor.unlocked()
+		"finish":
+			return PuzzleHelp.offers_skip(world)
 	return true
 
 
@@ -331,6 +335,28 @@ func _start_mode(id: String) -> void:
 			(world.get("photo") as PhotoMode).try_open()
 		"garden":
 			LateDirector.of(world).open_garden()
+		"finish":
+			_ask_finish()
+
+
+## Says what is finished and asks once; the game stands still meanwhile.
+func _ask_finish() -> void:
+	var at := PuzzleHelp.current(world)
+	if at.is_empty():
+		return
+	var box := ChoiceBox.ask(tr("Finish this for me"), "%s\n\n%s" % [at["text"], tr("It counts as done, and you keep every reward.")],
+		[tr("Not now"), tr("Finish it")], true)
+	box.chosen.connect(func(i: int) -> void:
+		if i == 1 and PuzzleHelp.skip_current(world):
+			_say_finished())
+
+
+func _say_finished() -> void:
+	var letter := world.get("doc_view") as DocumentView
+	if letter and letter.is_open:  # some puzzles end with something to read
+		await letter.closed
+	if Glim.is_found():
+		Subtitles.say(tr("There, that one is done. On to the next."), "glim")
 
 
 ## The goals page has no screen of its own, so the world asks here whether it is up.
