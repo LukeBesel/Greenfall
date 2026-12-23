@@ -158,10 +158,19 @@ func _skip() -> void:
 	set_process(false)
 
 
-## A chapter that is left out is passed at once: its cards don't come up one after the other.
+## A chapter that is left out is passed at once: its cards don't come up one after the other. When
+## the card is not there yet, it is passed as soon as the step before it is done.
 static func pass_by(world: Node) -> void:
 	var card: Objectives = world.get("objectives") as Objectives if world != null else null
-	if card != null and card.revealed and card.current().has("trail"):
+	if card == null:
+		return
+	_pass(card)
+	card.completed.connect(func(_i: int) -> void: _pass(card))
+
+
+static func _pass(card: Objectives) -> void:
+	var def: Dictionary = card.current() if card.revealed else {}
+	if def.has("trail") and card.value_of(def) >= card.target_of(def):
 		card._catch_up()
 
 
