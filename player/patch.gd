@@ -1553,13 +1553,19 @@ func _handle_interact() -> void:
 		place_top_cube()
 
 
-## Only Lumi's own scrap shows a gear over the chest. Ordinary workers earn cubes.
+## Only Lumi's own scrap sends a gear to the counter. Ordinary workers earn cubes.
 func _salvage_materials(type_id: String, vol: float) -> void:
 	var before := Currencies.have_units(GameState.get_currency("parts").to_float())
 	world.salvage_materials(type_id, vol)
 	var earned := Currencies.have_units(GameState.get_currency("parts").to_float()) - before
 	if earned > 0.0:
-		FeelFx.parts_paid(self, earned)
+		_show_found_parts(earned)
+
+
+## The gear leaves from just over the hopper the junk went into.
+func _show_found_parts(paid: float) -> void:
+	if model and is_inside_tree():
+		CoinFlight.fly_parts(to_global(model.chest_point) + up() * 0.45, paid)
 
 
 ## Electronics (and rarely metal) junk sometimes yields a usable robot part.
@@ -1590,10 +1596,10 @@ func _maybe_salvage_part(type_id: String) -> void:
 func _pay_scoop_part(t: int, r: int) -> void:
 	GameState.inc_stat("parts_found")  # Count one find, regardless of its Parts value.
 	var paid := RobotParts.salvage(t, r)
-	FeelFx.parts_paid(self, paid)
+	_show_found_parts(paid)
 	var rd: Dictionary = Economy.rarity(r)
 	var gain := RobotParts.gain_text(r)
-	# The wallet merges simultaneous gains. Show the rare scoop's own value above the gear.
+	# The wallet merges simultaneous gains. Show the rare scoop's own value above him.
 	if paid > 0.0 and rd.get("id") == "legendary" and Currencies.planet_id() == Currencies.VERDANCE and is_inside_tree():
 		Vfx.float_text(global_position + up() * 1.8, gain, UITheme.rarity_color(r), 0.55, 0.0 if Settings.reduced_motion else 0.8)
 	EventBus.toast.emit(tr("Found: %s") % L10nFmt.part_label(tr(str(rd.get("name", ""))), tr(str(Economy.part_type(t).get("name", "part")))) + "  " + gain, "reward")  # [v4calm] cut  [i18n2] [ui2]

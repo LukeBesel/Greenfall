@@ -12,6 +12,23 @@ Thank you for the clean delivery: valid GLBs, named parts and studio views. Use 
 Budgets are the ones in Codex's own brief. Sizes are real-world metres.
 **Import setting (22 Dec):** use compress/high_quality=false in every texture's .import file. The slow setting made a fresh copy take 10 minutes to open instead of one, with no visible difference. tests/test_import_time.gd checks it.
 
+**NEXT, START HERE (22 Dec, evening): the yard machines that still have the old look.** The new
+incinerator, workbench, charger, signal tower, shop front and Bot Bay are in the game, and beside
+them these look like they come from another game. Slot numbers go on from the last one in ART_LOG.
+   - **First:** Locker, Bot Fabricator, baler, conveyor, recycler, the roof over the workbench.
+   - **Then:** generator, yard lamps, drop pad and its scale, sign posts, compost press, CD player
+     stand, Robot Nursery, telescope, air scrubber, Museum.
+   - **Same family** as the incinerator and workbench: the shared yard atlas, worn paint over real
+     metal, the same teal, cream and orange. Realistic, never cartoonish.
+   - **Same size, front side, origin and moving parts** as the model each one replaces, so it drops
+     in. Today's are built in code: systems/camp/yard_art.gd, machine_art.gd and fabricator_model.gd.
+   - **Everything starts as scrap.** Lucas, 22 Dec: things start as an old garbage build and look
+     better as they are upgraded. Where a machine has levels, make the first one patched together
+     from junk and the last one clean and well made, on the same pivots.
+   - **Three meshes each:** near, a "Low" mesh with about a quarter of its triangles, and a Far mesh
+     of a few hundred. Slow laptops depend on the Low one.
+   - One finished machine at a time, with its pictures, is better than ten half done.
+
 0. **Lead's review, 22 Dec (sixth):** slots 48 to 51 are all APPROVED and merged: the five incinerators, the recharge pad, the signal tower and the shop window. The tower's four steps and the brick arch on the plaster wall look right beside what is there. No changes asked. The beetle, Scoopie, Haul Bug and slots 21 to 36 are in the game now. Next, without waiting for a review:
    a. **First the light meshes** (this decides whether the game runs on an ordinary laptop): a middle mesh of about 2,500 triangles for each of the seven helpers and for the scrap beetle, same atlas, same pivots, silhouette first. `robots/near_crew.gd` shows how the game switches: today only 2 full models at once on Low, everything else is the old light body.
    b. Then slot 52, the shop entrance, and the rest of the shop and factory modules (53 to 57), always as replacements for wall pieces the game already draws. No extra draws.

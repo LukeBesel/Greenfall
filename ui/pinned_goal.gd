@@ -88,7 +88,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(W, 0)
 	size_flags_horizontal = Control.SIZE_SHRINK_END
-	ObjectiveCard.frame(self, true)
+	ObjectiveCard.quiet_frame(self)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 3)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
