@@ -416,6 +416,38 @@ func test_last_cell_refits_the_kit_and_removes_only_that_blocks_roof_damage() ->
 	assert_false(back.city._caps[FAR].node.visible)
 
 
+func test_low_draws_all_rooflines_in_one_mesh_and_repairs_them_too() -> void:
+	var was: int = Settings.quality
+	Settings.quality = Settings.Quality.LOW
+	var grid := SphereGrid.for_freq(8)
+	var site := await _site(grid)
+	var city := site.city
+	var cells := SphereCells.new(grid.cell_count())
+	var life := TownLife.attach(site, grid, cells, 0)
+	life._process(0.1)
+	city._share_roofs()
+	var far: MeshInstance3D = city._caps[FAR].node
+	assert_eq(far.layers, 0, "drawn by the shared mesh")
+	assert_true(city._roofs.visible)
+	var points: int = _points(city._roofs.mesh)
+	var broken: int = _points(city._caps[FAR].broken)
+	_finish(life, FAR)
+	life._process(3.0)
+	city._process(3.0)
+	assert_false(far.visible)
+	assert_eq(_points(city._roofs.mesh), points - broken, "the repaired block's damage is gone from it")
+	Settings.quality = Settings.Quality.HIGH
+	Settings.changed.emit()
+	assert_false(city._roofs.visible)
+	assert_eq((city._caps[EAST].node as MeshInstance3D).layers, 1)
+	Settings.quality = was as Settings.Quality
+	Settings.changed.emit()
+
+
+func _points(mesh: Mesh) -> int:
+	return (mesh as ArrayMesh).surface_get_array_len(0)
+
+
 func test_traffic_light_hangs_from_arm_and_lenses_face_out_of_housing() -> void:
 	var furniture: StreetFurniture = autofree(StreetFurniture.new())
 	furniture._body = PropColliders.body(furniture)

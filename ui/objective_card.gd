@@ -567,7 +567,9 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		# Carry the flight bill through the walk to the rocket. Expanded
 		# Goals still shows the completion bonus.
 		offer = tr("Cost")
-		t[1] = t[1].get_slice("\n", 0) + "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
+		var meanwhile := str(def.get("_meanwhile", ""))
+		t[1] = t[1].get_slice("\n", 0) + ("\n" + Objectives.glyphs(meanwhile) if meanwhile != "" else "") \
+			+ "\n" + offer + "  ·  " + Currencies.cost_text(pr, 1.0, true)
 	elif not big and not brief and pr.is_empty() and job.has("upgrade_cost"):
 		pr = job.upgrade_cost
 		offer = tr("Cost")
