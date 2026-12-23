@@ -1827,6 +1827,150 @@ msgstr "ほら、聞こえる？Lumi、これが湖の音だよ。"
 msgid "And look up. The sky came out to listen."
 msgstr "上も見て。空が聞きに来てくれたよ。"
 
+#: planet/planets/rime/jobs/baths.gd:148
+msgid "HOT"
+msgstr "お湯"
+
+#: planet/planets/rime/jobs/baths.gd:148
+msgid "COLD"
+msgstr "水"
+
+#: planet/planets/rime/jobs/baths.gd:148
+msgid "HEAT"
+msgstr "熱"
+
+#: planet/planets/rime/jobs/baths.gd:148 robots/water_net.gd:308 ui/hotbar.gd:26
+msgid "WATER"
+msgstr "水"
+
+#: planet/planets/rime/jobs/baths.gd:269
+msgid "let go of the taps"
+msgstr "蛇口を放す"
+
+#: planet/planets/rime/jobs/baths.gd:269
+msgid "take hold of the taps"
+msgstr "蛇口をにぎる"
+
+#: planet/planets/rime/jobs/memos.gd:288
+msgid "TURN %03d   TILT %02d"
+msgstr "向き %03d   角度 %02d"
+
+#: planet/planets/rime/jobs/memos.gd:315
+msgid "RELAY RIDGE"
+msgstr "中継所の尾根"
+
+#: planet/planets/rime/jobs/memos.gd:318
+msgid "CHANNEL %d"
+msgstr "チャンネル %d"
+
+#: planet/planets/rime/jobs/soup.gd:210
+msgid "take a log"
+msgstr "まきを取る"
+
+#: planet/planets/rime/jobs/soup.gd:210
+msgid "put the log back"
+msgstr "まきを戻す"
+
+#: planet/planets/rime/jobs/soup.gd:218
+msgid "read the cook's board"
+msgstr "コックの黒板を読む"
+
+#: planet/planets/rime/jobs/soup.gd:244
+msgid "take the jar of %s"
+msgstr "%sのびんを取る"
+
+#: planet/planets/rime/jobs/soup.gd:247
+msgid "read the note on the shelf"
+msgstr "棚のメモを読む"
+
+#: planet/planets/rime/jobs/soup.gd:427
+msgid "sweep the snow off the table"
+msgstr "テーブルの雪をはらう"
+
+#: planet/planets/rime/jobs/soup.gd:427
+msgid "read what is scratched in the table"
+msgstr "テーブルに彫られた字を読む"
+
+#: planet/planets/rime/jobs/soup.gd:431
+msgid "ring the dinner bell"
+msgstr "食事の鐘を鳴らす"
+
+#: planet/planets/rime/jobs/soup.gd:710
+msgid "hands full"
+msgstr "手がふさがっている"
+
+#: planet/planets/rime/jobs/soup.gd:714
+msgid "open the glass"
+msgstr "ガラスを開ける"
+
+#: planet/planets/rime/jobs/soup.gd:714
+msgid "pull a carrot"
+msgstr "ニンジンを抜く"
+
+#: planet/planets/rime/jobs/soup.gd:716
+msgid "push the frozen onions"
+msgstr "凍ったタマネギを押す"
+
+#: planet/planets/rime/jobs/soup.gd:718
+msgid "work the pump"
+msgstr "ポンプを動かす"
+
+#: planet/planets/rime/jobs/soup.gd:718
+msgid "take the pail"
+msgstr "バケツを取る"
+
+#: planet/planets/rime/jobs/soup.gd:720
+msgid "hit the crack"
+msgstr "ひびをたたく"
+
+#: planet/planets/rime/jobs/soup.gd:720
+msgid "knock on the ice"
+msgstr "氷をたたく"
+
+#: planet/planets/rime/jobs/soup.gd:722
+msgid "open the smokehouse"
+msgstr "くんせい小屋を開ける"
+
+#: planet/planets/rime/jobs/soup.gd:722
+msgid "take the herring"
+msgstr "ニシンを取る"
+
+#: planet/planets/rime/jobs/soup.gd:729
+msgid "One thing at a time. There is room on the bench by the stove."
+msgstr "一度にひとつずつ。ストーブのそばのベンチに置けるよ。"
+
+#: planet/planets/rime/jobs/soup.gd:930
+msgid "put it on the bench"
+msgstr "ベンチに置く"
+
+#: planet/planets/rime/jobs/soup.gd:931
+msgid "take %s"
+msgstr "%sを取る"
+
+#: planet/planets/rime/jobs/soup.gd:963
+msgid "put the log in the stove"
+msgstr "まきをストーブに入れる"
+
+#: planet/planets/rime/jobs/soup.gd:965
+msgid "stir"
+msgstr "かき混ぜる"
+
+#: planet/planets/rime/jobs/soup.gd:967
+msgid "look at the cold stove"
+msgstr "冷えたストーブを見る"
+
+#: planet/planets/rime/jobs/soup.gd:969
+msgid "add a pinch from the jar"
+msgstr "びんからひとつまみ入れる"
+
+#: planet/planets/rime/jobs/soup.gd:970
+msgid "put %s in the pot"
+msgstr "%sを鍋に入れる"
+
+#: planet/planets/rime/jobs/soup.gd:982
+msgid "Stir first, says the board. The bench by the stove has room."
+msgstr "まず混ぜる、と黒板に書いてある。ストーブのそばのベンチに置けるよ。"
+
 #: planet/planets/rime/tales/hall.gd:131
 msgid "start this board again"
 msgstr "この盤をやり直す"
@@ -2023,7 +2167,7 @@ msgstr "クレーンのレバーを握る"
 msgid "set it down"
 msgstr "下ろす"
 
-#: planet/planets/tidewell/crane_play.gd:328
+#: planet/planets/tidewell/crane_play.gd:328 data/planets.json:rime.hubs[the_borehole].chain[shaft].guide.leave.prompt
 msgid "let go of the lever"
 msgstr "レバーを放す"
 
@@ -3851,10 +3995,6 @@ msgstr "ほかのタンクに近すぎる"
 #: robots/water_net.gd:159
 msgid "Water Tank placed. Waterers nearby will refill here."
 msgstr "給水タンクを設置。近くの水やりロボはここで補給する。"
-
-#: robots/water_net.gd:308 ui/hotbar.gd:26
-msgid "WATER"
-msgstr "水"
 
 #: robots/fabricator/bot_fabricator.gd:147 systems/camp/yard_builds.gd:104 data/banter.json:moments[evenings].beats[2].lumi
 msgid "Not yet."
@@ -14984,7 +15124,7 @@ msgstr "塩"
 msgid "SALT"
 msgstr "塩"
 
-#: data/currencies.json:local.tidewell.unit
+#: data/currencies.json:local.tidewell.unit data/planets.json:rime.hubs[mess_hall].chain[soup].jars[salt].name
 msgid "salt"
 msgstr "塩"
 
@@ -19565,6 +19705,70 @@ msgstr "Lumi、地平線に湯気が見える。雪解けの泉の下で、ま�
 msgid "Thaw Springs. Wake the Spring Tank and warm water runs to the camp again."
 msgstr "雪解けの泉。温泉タンクを起こせば、温かい水がまたキャンプへ流れるよ。"
 
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].text
+msgid "Set the baths to the right heat: %d / %d"
+msgstr "お風呂をちょうどいい温度にしよう：%d / %d"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].done
+msgid "Three warm baths and one free duck. Somebody should be in one of them."
+msgstr "あたたかいお風呂が3つと、自由なアヒルが1羽。だれか入ればいいのに。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].hint
+msgid "Forward opens the wheel, back shuts it. Left and right change wheels."
+msgstr "前で開く、後ろで閉まる。左右でハンドルを切りかえる。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].duck.toast
+msgid "The duck is loose. It has waited for that bath for years."
+msgstr "アヒルが自由になった。何年もこのお風呂を待っていたんだ。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[0].text
+msgid "Bring both needles into the green. Hot makes the bath warmer and fuller."
+msgstr "2本の針を緑に入れよう。お湯を足すと、あたたかくなって水も増える。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[0].lines
+msgid "This one only needs more hot. Leave the cold as it is."
+msgstr "ここはお湯が足りないだけ。水はそのままでいいよ。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[0].lines
+msgid "Open the hot tap three clicks and the cold tap one."
+msgstr "お湯を3つ、水を1つ開けよう。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[0].toast
+msgid "Warm, and nothing broke. That is the best bath news in years."
+msgstr "あたたかいし、何もこわれなかった。ここ何年かで一番のお風呂ニュースだよ。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[1].text
+msgid "Both taps fill the bath. Hot warms it, cold cools it."
+msgstr "どちらの蛇口でも水は増える。お湯はあたため、水は冷ます。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[1].hint
+msgid "The big bath drank from this one. Fill it up again."
+msgstr "大きいお風呂がここの水を飲んじゃった。もう一度いっぱいにしよう。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[1].lines
+msgid "Too full? Shut the cold a little. Then there is room for hot."
+msgstr "多すぎる？水を少ししめよう。そうすればお湯が入る。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[1].lines
+msgid "Hot one click more open than cold. Then watch the water."
+msgstr "お湯を水より1つ多く開けて、あとは水面を見よう。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[1].toast
+msgid "Two warm. The big one has no hot pipe. Follow the red one."
+msgstr "2つあたたまった。大きいのにはお湯の管がない。赤い管をたどろう。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[2].text
+msgid "Its hot water comes down the red pipe, out of the middle bath."
+msgstr "お湯は赤い管を通って、真ん中のお風呂から来るんだ。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[2].lines
+msgid "For each click of hot, shut the cold a click too. The water stays level."
+msgstr "お湯を1つ開けたら、水も1つしめよう。水の高さは変わらない。"
+
+#: data/planets.json:rime.hubs[thaw_springs].chain[baths].pools[2].lines
+msgid "Open the hot tap two clicks and the cold tap one."
+msgstr "お湯を2つ、水を1つ開けよう。"
+
 #: data/planets.json:rime.hubs[derrick_nine].name
 msgid "Derrick Nine"
 msgstr "第九掘削塔"
@@ -19584,6 +19788,126 @@ msgstr "第九掘削塔は燃料工場のために氷を切り出していた。
 #: data/planets.json:rime.hubs[derrick_nine].hint
 msgid "Derrick Nine. Wake the Drill Derrick and it can cut ice for us again."
 msgstr "第九掘削塔。掘削やぐらを起こせば、またわたしたちに氷を切り出してくれるよ。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].text
+msgid "Winch the loaded sledges home: %d / %d."
+msgstr "荷物を積んだそりをウインチで引きよせよう：%d / %d。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].done
+msgid "All the sledges are home. That is a winter of ice for the derrick."
+msgstr "そりが全部帰ってきた。やぐらのひと冬分の氷だね。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].caption
+msgid "Take the hook from the winch."
+msgstr "ウインチのフックを取ろう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].caption
+msgid "Walk the cable out to sledge %d and hook it on."
+msgstr "ケーブルをそり%dまで引いて、フックをかけよう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].caption
+msgid "Go back to the winch and pull the lever."
+msgstr "ウインチに戻ってレバーを引こう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].caption
+msgid "Tug the cable twice, or pull the lever at the winch."
+msgstr "ケーブルを2回引くか、ウインチのレバーを引こう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].caption
+msgid "The winch is pulling. Walk along beside it."
+msgstr "ウインチが引いている。横を歩いていこう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].caption
+msgid "The sledge waits for you. Step off its track."
+msgstr "そりが待っているよ。通り道からどこう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].caption
+msgid "The hook lies in the snow. Pick it up."
+msgstr "フックが雪の中に落ちている。拾おう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].caption
+msgid "Lay the cable round this post."
+msgstr "ケーブルをこの柱に回そう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].caption
+msgid "Take the cable off this post."
+msgstr "この柱からケーブルを外そう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].caption
+msgid "The last two belong together. Couple them."
+msgstr "最後の2台はひと組だよ。つなごう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt
+msgid "take the hook"
+msgstr "フックを取る"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt
+msgid "hang the hook back"
+msgstr "フックを戻す"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt
+msgid "reel the hook in and take it"
+msgstr "ケーブルを巻いてフックを取る"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt
+msgid "pick up the hook"
+msgstr "フックを拾う"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt
+msgid "hook the cable on"
+msgstr "ケーブルをかける"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt
+msgid "tug the cable twice"
+msgstr "ケーブルを2回引く"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt data/planets.json:rime.hubs[pipe_bend].chain[pulse].lever.prompt
+msgid "pull the lever"
+msgstr "レバーを引く"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt
+msgid "lay the cable round the post"
+msgstr "ケーブルを柱に回す"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt
+msgid "take the cable off the post"
+msgstr "ケーブルを柱から外す"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt
+msgid "couple the sledges"
+msgstr "そりをつなぐ"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].hint
+msgid "The cable digs into the ridge. Lay it round one of the old posts."
+msgstr "ケーブルが雪の山に食いこんでいる。古い柱に回してみよう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].hint
+msgid "Something stands in the way. Lay the cable another way round."
+msgstr "何かがじゃましている。ケーブルを反対側から回そう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].hint
+msgid "Follow the red flags. The old road goes round a post."
+msgstr "赤い旗をたどろう。古い道は柱を回っているよ。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].hint
+msgid "The sledge behind is still loose. Couple it on first."
+msgstr "後ろのそりがまだつながっていない。先につなごう。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].hint
+msgid "The hook slipped out of your hand. It waits where it fell."
+msgstr "フックが手からすべった。落ちた場所で待っているよ。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].lines
+msgid "One home. From out there, two tugs on the cable start the winch too."
+msgstr "1台帰ってきた。遠くからケーブルを2回引いても、ウインチは動くよ。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].lines
+msgid "That post has not turned a cable in years. It did not complain."
+msgstr "あの柱、ケーブルを回すのは何年ぶりかな。文句ひとつ言わなかった。"
+
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].lines
+msgid "Round two posts without a scratch. The old crew would have clapped."
+msgstr "柱を2本回って、傷ひとつなし。昔の仲間なら拍手したはずだよ。"
 
 #: data/planets.json:rime.hubs[lantern_lake].name
 msgid "Lantern Lake"
@@ -19605,6 +19929,134 @@ msgstr "ランタン湖では、誰かが灯りをともし続けていた。採
 msgid "Lantern Lake. Wake the Lantern Tower and the fishing huts have a light again."
 msgstr "ランタン湖。ランタン塔を起こせば、釣り小屋にまた灯りがともるよ。"
 
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].text
+msgid "Fish the lost things out of the ice: %d / %d"
+msgstr "氷の下の落とし物を釣りあげよう：%d / %d"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].done
+msgid "All five are on the shelf, and the lake has its lanterns back."
+msgstr "5つとも棚にならんだ。湖にはランタンも戻ってきた。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].texts.rod.text
+msgid "Take the magnet rod from the shelf by the lake"
+msgstr "湖のそばの棚から磁石のつりざおを取ろう"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].texts.read.text
+msgid "Watch the float: it leans to where the iron lies, and dips when it is near"
+msgstr "うきを見よう。鉄のある方へかたむいて、近いとしずむ"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].texts.next.text
+msgid "Follow the ribbon to another hole"
+msgstr "リボンをたどって別の穴へ行こう"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].texts.pull.text
+msgid "Something hangs on the magnet. Pull it up"
+msgstr "磁石に何かついている。引きあげよう"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].texts.shelf.text
+msgid "Carry it to the shelf"
+msgstr "棚まで運ぼう"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].texts.far.text
+msgid "Nothing near this hole. Try one further off"
+msgstr "この穴の近くには何もない。もっと遠くをためそう"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].words.take.prompt
+msgid "take the magnet rod"
+msgstr "磁石のつりざおを取る"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].words.lower.prompt
+msgid "let the magnet down"
+msgstr "磁石を下ろす"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].words.wind_in.prompt
+msgid "wind the line in"
+msgstr "糸を巻く"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].words.pull.prompt
+msgid "pull"
+msgstr "引く"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].words.knock.prompt
+msgid "knock the ice open"
+msgstr "氷を割る"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].words.wind.prompt
+msgid "wind the music box"
+msgstr "オルゴールを巻く"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].things[0].prompt
+msgid "put the kettle on the shelf"
+msgstr "やかんを棚に置く"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].things[0].line
+msgid "The cook's kettle. The whole camp drank cold tea that winter, and blamed each other."
+msgstr "コックのやかんだ。あの冬はみんな冷たいお茶を飲んで、おたがいのせいにしていたんだって。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].things[1].prompt
+msgid "put the skate on the shelf"
+msgstr "スケートぐつを棚に置く"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].things[1].line
+msgid "One skate. Somewhere there is a person who got very good at hopping."
+msgstr "スケートぐつが片方。どこかに、片足とびがすごくうまくなった人がいるね。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].things[2].prompt
+msgid "put the toolbox on the shelf"
+msgstr "工具箱を棚に置く"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].things[2].line
+msgid "A toolbox, every tool in its place. Careful hands. A little slippery, though."
+msgstr "工具箱だ。どの道具もきちんと入っている。ていねいな手だね。ちょっとすべりやすいけど。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].things[3].prompt
+msgid "put the lens in its lantern"
+msgstr "レンズをランタンに入れる"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].things[3].line
+msgid "A lantern's lens. So that is why the lamp on the shelf never shone."
+msgstr "ランタンのレンズだ。棚の明かりがつかなかったのは、これのせいか。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].things[4].prompt
+msgid "put the music box on the shelf"
+msgstr "オルゴールを棚に置く"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].things[4].line
+msgid "A music box. All that time down there, and nobody heard it. Let us see if it turns."
+msgstr "オルゴールだ。ずっと水の底にいて、だれにも聞こえなかった。まだ回るかな。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].says.rod.line
+msgid "A magnet on a string. People drop things on ice, Lumi. The lake keeps them."
+msgstr "ひもにつけた磁石。氷の上ではみんな物を落とすんだ、Lumi。湖がとっておいてくれる。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].says.lean.line
+msgid "See it lean? The iron lies that way. The harder it tugs, the nearer it is."
+msgstr "かたむいたでしょ？鉄はそっちだよ。強く引くほど近いんだ。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].says.taut.line
+msgid "It has hold of something. Slowly now, the lake is in no hurry."
+msgstr "何かつかんだ。ゆっくりね、湖は急いでいないから。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].says.two.line
+msgid "There may be two of them down there now. Do not trust ribbons that disagree."
+msgstr "今は下に2つあるのかも。リボンの向きがちがうときは、信じすぎないで。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].says.cross.line
+msgid "Look along two ribbons at once. Where they cross, that is your hole."
+msgstr "リボンを2本いっしょに見てみよう。交わるところが、さがしている穴だよ。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].says.shut.line
+msgid "They point at the hole that froze shut. One good knock should do."
+msgstr "凍ってふさがった穴を指している。強くひとつたたけばだいじょうぶ。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].says.end.line
+msgid "Nine little lights and a tune. Whoever lost these would like it here again."
+msgstr "小さな明かりが9つと、メロディがひとつ。落とし主も、またここが好きになるよ。"
+
+#: data/planets.json:rime.hubs[lantern_lake].chain[fishing].says.still.line
+msgid "The float lies still. Nothing near here, so try a hole further off."
+msgstr "うきが動かない。この近くにはないね。もっと遠くの穴をためそう。"
+
 #: data/planets.json:rime.hubs[melt_works].name
 msgid "Melt Works"
 msgstr "融氷工場"
@@ -19624,6 +20076,58 @@ msgstr "古い熱パイプは、どれも融氷工場へ続いている。氷が
 #: data/planets.json:rime.hubs[melt_works].hint
 msgid "Melt Works. Wake the Melt Stack and we can fill the rocket from the ice."
 msgstr "融氷工場。融氷炉の煙突を起こせば、氷からロケットの燃料を補給できるよ。"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].text
+msgid "Send the ice to the right hopper: %d / %d"
+msgstr "氷を正しいホッパーへ送ろう：%d / %d"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].done
+msgid "Clear, blue and grey, each where it belongs."
+msgstr "透明、青、灰色。みんな自分の場所へ行けた。"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].lines
+msgid "Round ice is fuel, square ice is for drinking, the dirty wedge gets cleaned. Arrows first."
+msgstr "丸い氷は燃料、四角い氷は飲み水、よごれたかけらは洗い場へ。まず矢印を合わせよう。"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].lines
+msgid "The next two come chained. They wait at a gate until you let them through, one by one."
+msgstr "次の2つはくさりでつながっている。ゲートで待っているから、1つずつ通してあげて。"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].lines
+msgid "A rod has joined two of the arrows. Turn one and the other goes too. Take your time."
+msgstr "2つの矢印が棒でつながっている。1つ回すと、もう1つも回るよ。ゆっくりでいい。"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].lever.prompt
+msgid "pull the feed lever"
+msgstr "氷を流すレバーを引く"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].points.prompt
+msgid "turn the arrow"
+msgstr "矢印を回す"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].points.text
+msgid "Turn the arrow to the sign with the same shape as the ice: %d / %d"
+msgstr "氷と同じ形の印へ矢印を向けよう：%d / %d"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].points.hint
+msgid "Try turning this arrow: %d / %d"
+msgstr "この矢印を回してみよう：%d / %d"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].rod.prompt
+msgid "turn both arrows"
+msgstr "両方の矢印を回す"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].gate.prompt
+msgid "open the gate"
+msgstr "ゲートを開ける"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].gate.text
+msgid "Set the arrows, then open the gate: %d / %d"
+msgstr "矢印を合わせてからゲートを開けよう：%d / %d"
+
+#: data/planets.json:rime.hubs[melt_works].chain[belts].wrong.text
+msgid "It doesn't fit that hopper. It rides back to the chute."
+msgstr "そのホッパーには入らない。すべり台へ戻っていくよ。"
 
 #: data/planets.json:rime.hubs[the_borehole].name
 msgid "The Borehole"
@@ -19645,6 +20149,230 @@ msgstr "ボーリング坑は、Rimeでいちばん深い穴。熱はここを�
 msgid "The Borehole. Wake the Headframe. The drill logs say what they took."
 msgstr "ボーリング坑。巻き上げやぐらを起こそう。掘削記録に、彼らが何を持ち去ったか書いてある。"
 
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].text
+msgid "Read the marks down the shaft: %d / %d"
+msgstr "縦坑に残された印を読もう：%d / %d"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].done
+msgid "That's all of them, right down to where the heat was."
+msgstr "これで全部。熱があった一番下まで読んだよ。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].guide.lever.text
+msgid "Take the winder's lever and let the lamp down the shaft: %d / %d"
+msgstr "巻き上げ機のレバーを持って、ランプを縦坑へ下ろそう：%d / %d"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].guide.keys.text
+msgid "Back lets the lamp down, forward winds it up. Left and right turn it."
+msgstr "後ろで下ろし、前で上げる。左右でランプの向きが変わる。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].guide.ice.text
+msgid "Ice has shut the shaft. Rest the light on each lump until it melts."
+msgstr "氷が縦坑をふさいでいる。かたまりがとけるまで光を当てよう。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].guide.take.prompt
+msgid "take the winder's lever"
+msgstr "巻き上げ機のレバーを持つ"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].guide.again.prompt
+msgid "look down the shaft again"
+msgstr "もう一度縦坑を見る"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].guide.back.prompt
+msgid "back to the rail"
+msgstr "手すりに戻る"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].ice.text
+msgid "Through. Watch the drips."
+msgstr "通れた。しずくに気をつけて。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[0].prompt
+msgid "read the brass plate"
+msgstr "真ちゅうの板を読む"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[0].hint
+msgid "Something shines below the number 1, straight ahead."
+msgstr "数字の1の下で何か光っている。まっすぐ前だよ。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[0].header
+msgid "A BRASS PLATE"
+msgstr "真ちゅうの板"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[0].title
+msgid "Our first day"
+msgstr "わたしたちの最初の日"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[0].body
+msgid ""
+"Today we started to dig. Forty of us, one drill and a very large cake.\n"
+"\n"
+"They say this moon has a warm heart, big enough to heat every hut on Rime for a thousand years.\n"
+"\n"
+"We only need a little of it."
+msgstr ""
+"今日、掘りはじめた。40人と、ドリル1台と、とても大きなケーキ。\n"
+"\n"
+"この衛星にはあたたかい心臓があるそうだ。Rimeじゅうの小屋を千年あたためられるくらい大きいらしい。\n"
+"\n"
+"わたしたちに必要なのは、ほんの少しだけ。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[0].text
+msgid "They brought a cake to a hole in the ground. I like them already."
+msgstr "地面の穴にケーキを持ってきたんだ。もう好きになったよ。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[1].prompt
+msgid "read the slate"
+msgstr "石板を読む"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[1].hint
+msgid "Below the number 3 a slate hangs on the wall. Turn the lamp right."
+msgstr "数字の3の下の壁に石板がかかっている。ランプを右へ向けよう。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[1].header
+msgid "CHALK ON A SLATE"
+msgstr "石板のチョークの字"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[1].title
+msgid "First tanker away"
+msgstr "最初のタンカーが出発"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[1].body
+msgid ""
+"We reached the warm rock! You can take your gloves off down here.\n"
+"\n"
+"The first tanker left at noon, full of heat. Head office found people who will buy all we can send.\n"
+"\n"
+"One line for every ship. We will need a bigger slate."
+msgstr ""
+"あたたかい岩に着いた！この下では手袋を外せるよ。\n"
+"\n"
+"最初のタンカーは、熱をいっぱい積んで昼に出た。送れる分は全部買うという人たちを、本社が見つけたそうだ。\n"
+"\n"
+"船1隻に線を1本。もっと大きな石板がいるな。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[1].text
+msgid "They counted every ship. Nobody counted what was left."
+msgstr "船は1隻残らず数えていた。あとどれだけ残っているかは、だれも数えなかった。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[2].prompt
+msgid "read the thermometer"
+msgstr "温度計を読む"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[2].hint
+msgid "Below the number 5, on the left, frost covers something. Warm it with the lamp."
+msgstr "数字の5の下、左側で、何かが霜におおわれている。ランプであたためよう。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[2].header
+msgid "A THERMOMETER"
+msgstr "温度計"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[2].title
+msgid "Same place, same hour"
+msgstr "同じ場所、同じ時刻"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[2].body
+msgid ""
+"The first year: 41 degrees\n"
+"Ten years on: 33 degrees\n"
+"Twenty years on: 21 degrees\n"
+"Thirty years on: 8 degrees\n"
+"This year: 2 degrees\n"
+"\n"
+"And smaller, underneath:\n"
+"It isn't the thermometer. I changed it twice."
+msgstr ""
+"最初の年：41度\n"
+"10年後：33度\n"
+"20年後：21度\n"
+"30年後：8度\n"
+"今年：2度\n"
+"\n"
+"その下に小さな字で：\n"
+"温度計のせいじゃない。2回取りかえた。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[2].text
+msgid "So slowly that you could work here every day and not notice."
+msgstr "あまりにゆっくりで、毎日ここで働いていても気づかないくらいだ。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[3].prompt
+msgid "read the note behind the drawing"
+msgstr "絵の裏のメモを読む"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[3].hint
+msgid "Below the number 7, on the right, someone pinned up a sheet of paper."
+msgstr "数字の7の下、右側に、だれかが紙をとめている。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[3].header
+msgid "A CHILD'S DRAWING, AND A NOTE BEHIND IT"
+msgstr "子どもの絵と、その裏のメモ"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[3].title
+msgid "To head office"
+msgstr "本社へ"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[3].body
+msgid ""
+"My daughter drew our lake. There were fish in it, and she swam there every summer. This summer she walked across it.\n"
+"\n"
+"The heart is nearly cold. If we stop now, I think it can warm up again. Please tell us to stop.\n"
+"\n"
+"I have sent you this four times. I keep my copy here, on the last warm bit of wall."
+msgstr ""
+"娘が、わたしたちの湖の絵をかきました。湖には魚がいて、娘は毎年の夏そこで泳いでいました。今年の夏は、湖の上を歩いてわたりました。\n"
+"\n"
+"心臓はもう冷えかけています。今やめれば、またあたたまると思います。どうか、やめるように言ってください。\n"
+"\n"
+"この手紙は4回送りました。写しはここに、最後のあたたかい壁に残しておきます。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[3].text
+msgid "Four times, Lumi. Somebody should have answered."
+msgstr "4回だよ、Lumi。だれか返事をするべきだった。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[4].prompt
+msgid "read the painted line"
+msgstr "塗られた線を読む"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[4].hint
+msgid "Go right down to the end. A painted line runs round the wall."
+msgstr "一番下まで行こう。塗られた線が壁をぐるりと回っている。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[4].header
+msgid "A PAINTED LINE"
+msgstr "塗られた線"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[4].title
+msgid "The heart began here"
+msgstr "心臓はここから始まっていた"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[4].body
+msgid ""
+"The warm rock came up to this line on the day we found it. Now there is only the empty place it left.\n"
+"\n"
+"The new orders say to dig again, further north. So we are going north.\n"
+"\n"
+"Before I left I put my hand on the floor. It is not quite cold."
+msgstr ""
+"見つけた日、あたたかい岩はこの線まであった。今は、からっぽの場所が残っているだけ。\n"
+"\n"
+"新しい命令は、もっと北でもう一度掘れというものだ。だから北へ行く。\n"
+"\n"
+"出発する前に、床に手を置いてみた。まだ、すっかり冷たくはなかった。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].marks[4].text
+msgid "A few degrees above the ice. Leave the lamp down there, Lumi. For company."
+msgstr "氷より何度かあたたかい。ランプは下に置いていこう、Lumi。さびしくないように。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].finds[0].text
+msgid "A kettle, tied to the heat pipe. Tea from the heart of a moon."
+msgstr "熱パイプに結んだやかん。衛星の心臓でわかしたお茶だ。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].finds[1].text
+msgid "Two lunch tins. One of them still has its spoon."
+msgstr "お弁当箱が2つ。1つにはまだスプーンが入っている。"
+
+#: data/planets.json:rime.hubs[the_borehole].chain[shaft].finds[2].text
+msgid "Five pegs, five helmets. They thought they'd be back on Monday."
+msgstr "フックが5つ、ヘルメットも5つ。月曜にはまた来るつもりだったんだね。"
+
 #: data/planets.json:rime.hubs[glasshouse_ridge].name
 msgid "Glasshouse Ridge"
 msgstr "温室の尾根"
@@ -19664,6 +20392,240 @@ msgstr "温室番の日記によると、温室の尾根に苗が残されたら
 #: data/planets.json:rime.hubs[glasshouse_ridge].hint
 msgid "Glasshouse Ridge. Wake the Ridge Tank and the domes get warm water again."
 msgstr "温室の尾根。尾根のタンクを起こせば、ドームにまた温かい水が届くよ。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].text
+msgid "Plant the keeper's five beds: %d / %d"
+msgstr "栽培係の5つの苗床に植えよう：%d / %d"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].done
+msgid "Five beds, just as the diary has them."
+msgstr "5つの苗床、日記のとおりだね。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].diary.text
+msgid "Read the keeper's diary on the bench"
+msgstr "ベンチの上の栽培日記を読もう"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].diary.prompt
+msgid "read the keeper's diary"
+msgstr "栽培日記を読む"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].diary.header
+msgid "T H E   K E E P E R ' S   D I A R Y"
+msgstr "栽 培 日 記"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].diary.title
+msgid "Five plants, five beds"
+msgstr "5つの苗、5つの苗床"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].diary.body
+msgid ""
+"Day 9. The cress drinks more than I do. Dry soil makes it cross.\n"
+"\n"
+"Day 16. The strawberries want it warm. Lamp or pipe, they are not fussy.\n"
+"\n"
+"Day 21. The sunflower is fussy. It leaned to the lamp all night, until its pot fell over.\n"
+"\n"
+"Day 30. The beans sulked wherever there was a draught. I said sorry. They sulked on.\n"
+"\n"
+"Day 38. I moved the pine away from the pipe. It was grateful in its way.\n"
+"\n"
+"Last day. Plants travel badly, so mine stay here in my coat. It is a good coat. One plant to a bed, please. I drew no map. I was sure I would remember."
+msgstr ""
+"9日目。クレソンはわたしよりよく飲む。土がかわくと、きげんが悪い。\n"
+"\n"
+"16日目。イチゴはあたたかいのが好き。ランプでも管でも、どちらでもいいらしい。\n"
+"\n"
+"21日目。ヒマワリは好みがうるさい。一晩じゅうランプの方へかたむいて、とうとう鉢ごとたおれた。\n"
+"\n"
+"30日目。すきま風があると、豆はすねる。あやまった。まだすねていた。\n"
+"\n"
+"38日目。松を管からはなした。松なりに感謝してくれた。\n"
+"\n"
+"最後の日。植物に旅は向かないので、わたしのコートの中に置いていく。いいコートだ。苗床ひとつに苗ひとつでお願いします。地図はかかなかった。きっとおぼえていると思ったから。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].coat.text
+msgid "Take a seedling out of the coat: %d / %d"
+msgstr "コートから苗を出そう：%d / %d"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].coat.prompt
+msgid "put it back in the coat"
+msgstr "コートに戻す"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].lift.text
+msgid "One plant hangs its head. Lift it out: %d / %d"
+msgstr "しおれている苗がある。抜いてあげよう：%d / %d"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].lift.prompt
+msgid "lift it out again"
+msgstr "もう一度抜く"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].swap.prompt
+msgid "swap the two plants"
+msgstr "2つの苗を入れかえる"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[cress].prompt
+msgid "take the cress"
+msgstr "クレソンを取る"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[cress].label
+msgid "take the cress instead"
+msgstr "代わりにクレソンを取る"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[cress].text
+msgid "Which bed for the cress? %d / %d"
+msgstr "クレソンはどの苗床？%d / %d"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[cress].hint
+msgid "Cress likes wet feet, Lumi. One of those beds is never dry."
+msgstr "クレソンは足がぬれているのが好きなんだ、Lumi。いつもかわかない苗床がひとつあるよ。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[cress].done
+msgid "The cress stands up straight. It was only thirsty."
+msgstr "クレソンがしゃんと立った。のどがかわいていただけだね。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[strawberries].prompt
+msgid "take the strawberries"
+msgstr "イチゴを取る"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[strawberries].label
+msgid "take the strawberries instead"
+msgstr "代わりにイチゴを取る"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[strawberries].text
+msgid "Which bed for the strawberries? %d / %d"
+msgstr "イチゴはどの苗床？%d / %d"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[strawberries].hint
+msgid "Lamp or pipe for the strawberries. But somebody taller needs that lamp."
+msgstr "イチゴにはランプか管。でも、もっと背の高い子があのランプを必要としているよ。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[strawberries].done
+msgid "The strawberries have warm toes. They like that."
+msgstr "イチゴの足もとがぽかぽかだ。うれしそう。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[sunflower].prompt
+msgid "take the sunflower"
+msgstr "ヒマワリを取る"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[sunflower].label
+msgid "take the sunflower instead"
+msgstr "代わりにヒマワリを取る"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[sunflower].text
+msgid "Which bed for the sunflower? %d / %d"
+msgstr "ヒマワリはどの苗床？%d / %d"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[sunflower].hint
+msgid "It is named after the sun, Lumi. I would try the brightest bed."
+msgstr "名前に太陽が入っているんだよ、Lumi。ぼくなら一番明るい苗床にするな。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[sunflower].done
+msgid "The sunflower looks up at the lamp and stays that way."
+msgstr "ヒマワリがランプを見上げて、そのまま動かない。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[beans].prompt
+msgid "take the beans"
+msgstr "豆を取る"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[beans].label
+msgid "take the beans instead"
+msgstr "代わりに豆を取る"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[beans].text
+msgid "Which bed for the beans? %d / %d"
+msgstr "豆はどの苗床？%d / %d"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[beans].hint
+msgid "That is a long pole. It wants the bed with the most soil to stand in."
+msgstr "長い支柱だね。土が一番たくさんある苗床に立てたいな。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[beans].done
+msgid "The bean pole stands firm. The beans stop sulking."
+msgstr "支柱がしっかり立った。豆はもうすねていないよ。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[pine].prompt
+msgid "take the little pine"
+msgstr "小さな松を取る"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[pine].label
+msgid "take the little pine instead"
+msgstr "代わりに小さな松を取る"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[pine].text
+msgid "Which bed for the little pine? %d / %d"
+msgstr "小さな松はどの苗床？%d / %d"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[pine].hint
+msgid "Pines grow on windy mountains. A draught feels like home to them."
+msgstr "松は風の強い山で育つんだ。すきま風は、ふるさとみたいなものだよ。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].plants[pine].done
+msgid "The pine shakes off the snow. It is grateful in its way."
+msgstr "松が雪をふりはらった。松なりに感謝しているよ。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].beds[gutter].prompt
+msgid "plant it under the dripping gutter"
+msgstr "水のたれる雨どいの下に植える"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].beds[gutter].text
+msgid "It hangs its head. Its feet are too wet here."
+msgstr "しおれてしまった。ここでは足もとがぬれすぎる。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].beds[draught].prompt
+msgid "plant it in the draught"
+msgstr "すきま風の中に植える"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].beds[draught].text
+msgid "It shivers. The wind comes right through that broken pane."
+msgstr "ふるえている。割れたガラスから風がまっすぐ入ってくるんだ。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].beds[lamp].prompt
+msgid "plant it under the lamp"
+msgstr "ランプの下に植える"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].beds[lamp].text
+msgid "It turns away from the lamp. Too bright for this one."
+msgstr "ランプから顔をそむけた。この子にはまぶしすぎる。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].beds[deep].prompt
+msgid "plant it in the deep bed"
+msgstr "深い苗床に植える"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].beds[deep].text
+msgid "It looks lost in all that soil."
+msgstr "あんなにたくさんの土の中で、迷子みたいだ。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].beds[pipe].prompt
+msgid "plant it by the warm pipe"
+msgstr "あたたかい管のそばに植える"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].beds[pipe].text
+msgid "It wilts. Too hot and dry by the pipe for this one."
+msgstr "しおれてきた。管のそばは、この子には暑くてかわきすぎる。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].shared.text
+msgid "They do like the lamp. But another plant needs it more."
+msgstr "たしかにランプは好きみたい。でも、もっと必要な苗がいるよ。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].wren.lines
+msgid "Seedlings in a coat. I have seen worse packing, and I have seen mine."
+msgstr "コートに入った苗か。もっとひどい荷づくりも見たことがあるよ。ぼくのとかね。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].wren.lines
+msgid "Five beds in flower on an ice moon. I checked the picture twice, Lumi."
+msgstr "氷の衛星で、5つの苗床に花がさいた。映像を2回たしかめたよ、Lumi。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].sign.lines
+msgid "Five beds, all happy."
+msgstr "5つの苗床、みんな元気。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].sign.lines
+msgid "Please do not move the pine."
+msgstr "松は動かさないでください。"
+
+#: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].sign.lines
+msgid "It likes it there."
+msgstr "そこが気に入っています。"
 
 #: data/planets.json:rime.hubs[snowcat_depot].name
 msgid "Snowcat Depot"
@@ -19685,6 +20647,74 @@ msgstr "作業員たちは雪上車を車庫に停めて、最後のシャトル
 msgid "Snowcat Depot. Wake the Last Snowcat. The sheds are full of spare Parts."
 msgstr "雪上車の車庫。最後の雪上車を起こそう。小屋は予備のパーツでいっぱいだよ。"
 
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].text
+msgid "Drive the snowcat between the flags: %d / %d"
+msgstr "雪上車で旗の間を走ろう：%d / %d"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].done
+msgid "One smooth ring round the whole depot. The snowcat is yours to drive."
+msgstr "車庫をぐるっと一周、なめらかな道ができた。雪上車は自由に使っていいよ。"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].hint
+msgid "Sweep the snow off the snowcat's engine"
+msgstr "雪上車のエンジンの雪をはらおう"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].hint
+msgid "Its battery is frozen: take the warm cable from the shed"
+msgstr "バッテリーが凍っている。小屋からあたたかいケーブルを取ってこよう"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].hint
+msgid "Plug the warm cable into the snowcat's battery"
+msgstr "あたたかいケーブルを雪上車のバッテリーにつなごう"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].hint
+msgid "Pull the snowcat's starter until it runs"
+msgstr "エンジンがかかるまで、雪上車のスターターを引こう"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].hint
+msgid "Climb aboard the snowcat"
+msgstr "雪上車に乗ろう"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].prompt
+msgid "sweep off the snow"
+msgstr "雪をはらう"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].prompt
+msgid "take the warm cable"
+msgstr "あたたかいケーブルを取る"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].prompt
+msgid "plug it in"
+msgstr "つなぐ"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].prompt
+msgid "pull the starter"
+msgstr "スターターを引く"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].prompt
+msgid "climb aboard"
+msgstr "乗りこむ"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].prompt
+msgid "climb off"
+msgstr "降りる"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].lines
+msgid "There it goes. Years asleep, and it only coughed twice."
+msgstr "動いた。何年も眠っていたのに、せきは2回だけだったね。"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].lines
+msgid "Blown snow. Lean on it. That is what the blade is for."
+msgstr "風でつもった雪だ。ぐっと押そう。ブレードはそのためにある。"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].lines
+msgid "Look behind you. It still combs the snow as it goes."
+msgstr "後ろを見て。今でも走りながら雪をくしでとかしている。"
+
+#: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].lines
+msgid "Halfway round. The crews used to race this. Very slowly."
+msgstr "半分来た。昔のクルーはここで競走したんだ。とってもゆっくりね。"
+
 #: data/planets.json:rime.hubs[relay_ridge].name
 msgid "Relay Ridge"
 msgstr "中継所の尾根"
@@ -19704,6 +20734,230 @@ msgstr "中継所の尾根は、鉱山の通達をすべて中継していた。
 #: data/planets.json:rime.hubs[relay_ridge].hint
 msgid "Relay Ridge. Wake the Relay Mast and we can read who signed the orders."
 msgstr "中継所の尾根。中継マストを起こせば、誰が指令に署名したのか読めるよ。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].text
+msgid "Tune in the old memos: %d / %d"
+msgstr "古い通達を受信しよう：%d / %d"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].done
+msgid "Four memos, one name under all of them: Head Office, Anvil."
+msgstr "通達が4つ。どれも最後に同じ名前がある。本社、Anvil。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].dishes[0].text
+msgid "Go to dish one. Turn it until it hears the old buoy."
+msgstr "1番のアンテナへ行こう。古いブイの音が聞こえるまで回そう。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].dishes[1].text
+msgid "Set dish two just like dish one."
+msgstr "2番のアンテナを1番とまったく同じ向きにしよう。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].dishes[2].text
+msgid "Set dish three the way the night note says."
+msgstr "3番のアンテナを、夜勤のメモのとおりに合わせよう。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.grip.prompt
+msgid "take hold of the dish"
+msgstr "アンテナをつかむ"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.let_go_dish.prompt
+msgid "let go   (turn %d, tilt %d)"
+msgstr "放す   （向き %d、角度 %d）"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.turn.text
+msgid "Left and right turn it, forward and back tilt it. Bring the needle up."
+msgstr "左右で回し、前後でかたむける。針を上げよう。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.set.text
+msgid "The needle is up and the lamps are lit. Let go of the dish."
+msgstr "針が上がって、ランプもついた。アンテナを放そう。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.hint.hint
+msgid "Dish %d wants turn %d and tilt %d."
+msgstr "アンテナ%dは、向き%d、角度%d。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.sit.text
+msgid "The lamps lead to the receiver by the hut. Take the dial."
+msgstr "ランプをたどると、小屋のそばの受信機に着く。ダイヤルを持とう。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.tune.text
+msgid "Turn the dial left and right. Stop where words come out of the noise."
+msgstr "ダイヤルを左右に回そう。雑音から言葉が聞こえたら止めて。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.dial.prompt
+msgid "take the dial"
+msgstr "ダイヤルを持つ"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.let_go.prompt
+msgid "let go of the dial"
+msgstr "ダイヤルを放す"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.silent.prompt
+msgid "The receiver is silent. No dish is set."
+msgstr "受信機は静かだ。まだどのアンテナも合っていない。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.note.prompt
+msgid "read the night note again"
+msgstr "夜勤のメモをもう一度読む"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.again.prompt
+msgid "read the memos again"
+msgstr "通達をもう一度読む"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].says.rest.text
+msgid "All memos received. Listening to the sky."
+msgstr "通達をすべて受信。空に耳をすませている。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].half.line
+msgid "That is half a memo, Lumi. The rest is on another channel."
+msgstr "これは通達の半分だよ、Lumi。残りは別のチャンネルにある。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[0].header
+msgid "R I M E   M I N E   ·   M E M O   1 1 8"
+msgstr "R I M E 鉱 山   ・   通 達   1 1 8"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[0].title
+msgid "Warm rooms"
+msgstr "あたたかい部屋"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[0].body
+msgid ""
+"To all crews on Rime.\n"
+"\n"
+"The drill has reached warm rock. Well done, all of you. Every cabin may keep its heating on at night.\n"
+"\n"
+"The lakes are lovely this time of year. Do go and see them.\n"
+"\n"
+"Head Office"
+msgstr ""
+"Rimeの全クルーへ\n"
+"\n"
+"ドリルがあたたかい岩に着いた。みんな、よくやった。どの小屋も、夜の間ずっと暖房をつけておいてよい。\n"
+"\n"
+"この季節の湖はすばらしい。ぜひ見に行ってほしい。\n"
+"\n"
+"本社"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[0].line
+msgid "They liked the lakes once. There's more on this dish, Lumi."
+msgstr "昔は湖が好きだったんだね。このアンテナにはまだ続きがあるよ、Lumi。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[1].header
+msgid "R I M E   M I N E   ·   M E M O   9 0 2"
+msgstr "R I M E 鉱 山   ・   通 達   9 0 2"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[1].title
+msgid "Use less heat"
+msgstr "熱の節約について"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[1].body
+msgid ""
+"To all crews on Rime.\n"
+"\n"
+"Heat now sells better than rock, so please use less of it. Cabins, ten degrees. Mess Hall, twelve.\n"
+"\n"
+"There is thin ice on the lakes. This is normal.\n"
+"\n"
+"Head Office"
+msgstr ""
+"Rimeの全クルーへ\n"
+"\n"
+"今は岩より熱の方がよく売れるので、使う量を減らしてほしい。小屋は10度、食堂は12度。\n"
+"\n"
+"湖にうすい氷がはっている。これは正常だ。\n"
+"\n"
+"本社"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[1].line
+msgid "Colder already. Wait, there's someone else on the dial. A softer voice."
+msgstr "もう寒くなっている。待って、ダイヤルにほかの人がいる。もっとやさしい声だ。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[2].header
+msgid "R E L A Y   H U T   ·   N I G H T   S H I F T"
+msgstr "中 継 小 屋   ・   夜 勤"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[2].title
+msgid "To whoever has this chair next"
+msgstr "次にこのいすに座る人へ"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[2].body
+msgid ""
+"I pass these memos on. I don't write them. I want someone to know that.\n"
+"\n"
+"The last two came in on dishes two and three. Dish two stood just like dish one. Dish three stood at turn 285, tilt 20.\n"
+"\n"
+"My daughter skated on the lake today. It is the middle of summer.\n"
+"\n"
+"There is tea in the tin. It's yours."
+msgstr ""
+"わたしは通達を伝えるだけで、書いてはいません。だれかに知っておいてほしいのです。\n"
+"\n"
+"最後の2つは、2番と3番のアンテナで受けました。2番は1番とまったく同じ向き。3番は向き285、角度20でした。\n"
+"\n"
+"今日、娘が湖でスケートをしました。今は真夏です。\n"
+"\n"
+"缶にお茶があります。どうぞ飲んでください。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[2].line
+msgid "Someone sat in that chair and minded. I'm glad you found them."
+msgstr "あのいすに、心を痛めていた人がいたんだ。きみが見つけてくれてよかった。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[3].header
+msgid "R I M E   M I N E   ·   M E M O   2 2 1 0"
+msgstr "R I M E 鉱 山   ・   通 達   2 2 1 0"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[3].title
+msgid "The lakes"
+msgstr "湖について"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[3].body
+msgid ""
+"To the site manager, Rime.\n"
+"\n"
+"The lakes have frozen. We planned for this. The order stands: take all of the heat.\n"
+"\n"
+"Please stop writing to us about the lakes. Staff who feel cold may buy a coat from their pay.\n"
+"\n"
+"Head Office"
+msgstr ""
+"Rime現場責任者へ\n"
+"\n"
+"湖が凍った。これは予定どおりだ。命令は変わらない。熱はすべて取り出すこと。\n"
+"\n"
+"湖のことで手紙を送るのはやめてほしい。寒い者は、給料でコートを買ってよい。\n"
+"\n"
+"本社"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[3].line
+msgid "They planned for it. I read that line twice."
+msgstr "予定どおり。その行を2回読んだよ。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[4].header data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[5].header
+msgid "R I M E   M I N E   ·   M E M O   2 7 8 6"
+msgstr "R I M E 鉱 山   ・   通 達   2 7 8 6"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[4].title data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[5].title
+msgid "Closing Rime"
+msgstr "Rimeの閉鎖"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[4].body
+msgid ""
+"To the site manager, Rime.\n"
+"\n"
+"The last tanker has left. There is no more heat to sell. Turn off the lights and leave the machines."
+msgstr ""
+"Rime現場責任者へ\n"
+"\n"
+"最後のタンカーが出発した。売る熱はもうない。明かりを消し、機械は置いていくこと。"
+
+#: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[5].body
+msgid ""
+"The heat came through well. It is quite warm here. Do not answer this memo.\n"
+"\n"
+"Head Office, Anvil"
+msgstr ""
+"熱は無事に届いた。こちらはなかなかあたたかい。この通達に返事はいらない。\n"
+"\n"
+"本社、Anvil"
 
 #: data/planets.json:rime.hubs[cold_store].name
 msgid "Cold Store"
@@ -19725,6 +20979,134 @@ msgstr "冷蔵倉庫はRimeの作業員みんなの食事をまかなってい�
 msgid "Cold Store. Wake the Store Stack. There is Ice in the sheds to spend."
 msgstr "冷蔵倉庫。倉庫の煙突を起こそう。小屋には使える氷があるよ。"
 
+#: data/planets.json:rime.hubs[cold_store].chain[scales].text
+msgid "Weigh out the winter crates: %d / %d"
+msgstr "冬の荷物の重さをはかろう：%d / %d"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].done
+msgid "Four loads weighed. The Cold Store delivers again."
+msgstr "荷物を4つはかった。冷蔵倉庫がまた荷物を送り出すよ。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].line
+msgid "The iron weights are long gone. Use the stock. A cheese always weighs a cheese."
+msgstr "鉄のおもりはとっくにない。食べ物を使おう。チーズの重さは、いつだってチーズ1個分だよ。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].title
+msgid "Winter crates"
+msgstr "冬の荷物"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].goods[jars].prompt
+msgid "lift the jars"
+msgstr "びんを持ちあげる"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].goods[tins].prompt
+msgid "lift the tins"
+msgstr "缶づめを持ちあげる"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].goods[flour].prompt
+msgid "lift the flour"
+msgstr "小麦粉を持ちあげる"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].goods[cheese].prompt
+msgid "lift the cheese"
+msgstr "チーズを持ちあげる"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].goods[herring].prompt
+msgid "lift the herring"
+msgstr "ニシンを持ちあげる"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].pan.prompt
+msgid "set it across from the crate"
+msgstr "箱の反対側に置く"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].crate_pan.prompt
+msgid "set it beside the crate"
+msgstr "箱のとなりに置く"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].rack.prompt
+msgid "put it back on the rack"
+msgstr "棚に戻す"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[0].name
+msgid "Drill rigs"
+msgstr "掘削隊"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[0].text
+msgid "Make the beam level. One thing from the rack weighs the same as the crate: %d / %d"
+msgstr "てんびんを水平にしよう。箱と同じ重さの物が棚に1つある：%d / %d"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[0].lines
+msgid "Flour is heavier than tins. Only just."
+msgstr "小麦粉は缶づめより重い。ほんの少しだけ。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[0].lines
+msgid "The cheese is too heavy for this one, and the barrel is worse."
+msgstr "これにはチーズだと重すぎる。たるはもっと重い。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[0].lines
+msgid "The drill crew baked a lot of bread. Try the flour."
+msgstr "掘削隊はパンをたくさん焼いていた。小麦粉をためそう。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[1].name
+msgid "Lake crew"
+msgstr "湖の隊"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[1].text
+msgid "The lake crew's crate is heavier. Two things together will level it: %d / %d"
+msgstr "湖の隊の箱はもっと重い。2つ合わせると水平になる：%d / %d"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[1].lines
+msgid "The barrel is the heaviest thing on that rack. I would start there."
+msgstr "棚で一番重いのは、たるだよ。ぼくならそこから始めるな。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[1].lines
+msgid "With the barrel on, the cheese is too much and the jars are too little."
+msgstr "たるをのせると、チーズでは重すぎるし、びんでは軽すぎる。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[1].lines
+msgid "Barrel and tins. The lake crew never learned to cook."
+msgstr "たると缶づめ。湖の隊は最後まで料理をおぼえなかったんだね。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[2].name
+msgid "Relay"
+msgstr "中継所"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[2].text
+msgid "The relay's crate is the big one. It takes three things: %d / %d"
+msgstr "中継所の箱は大きい。物が3つ必要だ：%d / %d"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[2].lines
+msgid "The barrel is in this one too. It usually is."
+msgstr "これにもたるが入る。だいたいいつもそうだね。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[2].lines
+msgid "The cheese is heavier than the flour, and the flour is heavier than the tins."
+msgstr "チーズは小麦粉より重くて、小麦粉は缶づめより重い。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[2].lines
+msgid "Leave the flour and the tins on the rack."
+msgstr "小麦粉と缶づめは棚に置いておこう。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[3].name
+msgid "Kitchen"
+msgstr "厨房"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[3].text
+msgid "The kitchen's box is lighter than anything on the rack. Level it anyway: %d / %d"
+msgstr "厨房の箱は、棚のどれよりも軽い。それでも水平にしよう：%d / %d"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[3].lines
+msgid "Nobody said the box has to sit alone on its pan."
+msgstr "箱だけで皿にのせなきゃいけない、なんてだれも言ってないよ。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[3].lines
+msgid "Put something beside the box, and something a little heavier across from it."
+msgstr "箱のとなりに何か置いて、反対側に少しだけ重い物を置こう。"
+
+#: data/planets.json:rime.hubs[cold_store].chain[scales].orders[3].lines
+msgid "The cheese is heavier than the tins. By about one small box."
+msgstr "チーズは缶づめより重い。だいたい小さな箱1つ分ね。"
+
 #: data/planets.json:rime.hubs[mess_hall].name
 msgid "Mess Hall"
 msgstr "食堂"
@@ -19744,6 +21126,282 @@ msgstr "どの班も食堂で食事をした。料理人がチョークで書い
 #: data/planets.json:rime.hubs[mess_hall].hint
 msgid "Mess Hall. Wake the Hall Tank and the kitchen has hot water again."
 msgstr "食堂。食堂のタンクを起こせば、台所でまたお湯が使えるよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].text
+msgid "Cook the chalked menu: %d / %d"
+msgstr "黒板のメニューを作ろう：%d / %d"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].done
+msgid "Soup for forty. There are two of us."
+msgstr "40人分のスープ。こっちは2人だけど。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].header
+msgid "T H E   C O O K ' S   B O A R D"
+msgstr "コ ッ ク の 黒 板"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].title
+msgid "Field soup, for forty"
+msgstr "畑のスープ、40人分"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].lines data/planets.json:rime.hubs[mess_hall].chain[soup].food[carrots].text
+msgid "First what grows under the glass."
+msgstr "まず、ガラスの下で育つもの。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].lines data/planets.json:rime.hubs[mess_hall].chain[soup].food[onions].text
+msgid "Then what makes you cry."
+msgstr "つぎに、なみだが出るもの。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].lines
+msgid "Stir until it smells like Sunday. Then drown it."
+msgstr "日曜のにおいがするまで混ぜる。それからおぼれさせる。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].lines data/planets.json:rime.hubs[mess_hall].chain[soup].food[potatoes].text
+msgid "Never the herring before the potatoes."
+msgstr "ジャガイモより先にニシンを入れるな。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].lines
+msgid "And last of all, a pinch of"
+msgstr "そして最後の最後に、ひとつまみの"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].label
+msgid "Served. Seconds for robots."
+msgstr "できあがり。ロボットはおかわり自由。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].cards.board.text
+msgid "The cook's menu is still on the board by the hall door. Read it."
+msgstr "コックのメニューが、食堂のドアのそばの黒板に残っている。読んでみよう。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].cards.pile.text
+msgid "The stove is cold. Bring it a log from the woodpile."
+msgstr "ストーブが冷えている。まきの山から1本持ってこよう。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].cards.stove.text
+msgid "Put the log in the stove."
+msgstr "まきをストーブに入れよう。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].cards.stir.text
+msgid "Stir until it smells like Sunday."
+msgstr "日曜のにおいがするまで混ぜよう。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].cards.shelf.text
+msgid "Last of all, a pinch of something from the spice shelf."
+msgstr "最後の最後に、スパイスの棚から何かをひとつまみ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].cards.bell.text
+msgid "The soup is ready. Ring the dinner bell."
+msgstr "スープができた。食事の鐘を鳴らそう。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[carrots].name
+msgid "the carrots"
+msgstr "ニンジン"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[carrots].line
+msgid "Carrots in a hot pot. That hiss is the best thing I have heard all week."
+msgstr "熱い鍋にニンジン。このジュワッという音、今週聞いた中で一番いいよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[carrots].desc
+msgid "The carrots are fine. The order is not."
+msgstr "ニンジンは合っている。順番がちがうんだ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[carrots].hint
+msgid "Under the glass. That is the garden, on the sunny side of the yard."
+msgstr "ガラスの下。広場の日当たりのいい側にある菜園のことだよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[onions].name
+msgid "the onions"
+msgstr "タマネギ"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[onions].line
+msgid "Onions. I can't cry, so I will take the cook's word for it."
+msgstr "タマネギだ。ぼくは泣けないから、コックの言葉を信じるよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[onions].desc
+msgid "Onions first? The board disagrees. I counted them out again."
+msgstr "タマネギが先？黒板はちがうって。ひとつずつ数えて出しておいたよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[onions].hint
+msgid "What makes a cook cry? A string of it hangs over by the fuel store."
+msgstr "コックがなみだを流すものって？燃料置き場のそばにつるしてあるよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[water].name
+msgid "the water"
+msgstr "水"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[water].text
+msgid "Then drown it."
+msgstr "それからおぼれさせる。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[water].line
+msgid "Now it is a soup. A very orange one. The cold water put the fire out, though."
+msgstr "これでスープになった。すごくオレンジ色のね。でも冷たい水で火が消えちゃった。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[water].desc
+msgid "You ladled all the water back into the pail. I watched. It took a while."
+msgstr "水を全部すくってバケツに戻したね。見ていたよ。けっこうかかった。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[water].hint
+msgid "Drown it, says the cook. There is a pump by the tank."
+msgstr "おぼれさせる、とコックは言っている。タンクのそばにポンプがあるよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[potatoes].name
+msgid "the potatoes"
+msgstr "ジャガイモ"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[potatoes].line
+msgid "Potatoes. It went thick and quiet. That is a good sign in a soup."
+msgstr "ジャガイモだ。とろっとして静かになった。スープにはいいしるしだよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[potatoes].desc
+msgid "Not yet for the potatoes. Out they come, a little warmer than before."
+msgstr "ジャガイモはまだ早い。出しておいたよ。さっきより少しあたたかいけど。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[potatoes].hint
+msgid "So the potatoes go first. I can see some in that block of ice."
+msgstr "つまりジャガイモが先だ。あの氷のかたまりの中に見えるよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[herring].name
+msgid "the herring"
+msgstr "ニシン"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[herring].text
+msgid "Never the herring before the potatoes. The potatoes are in."
+msgstr "ジャガイモより先にニシンを入れるな。ジャガイモはもう入っている。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[herring].line
+msgid "I don't have a nose, and even I know that is smoked herring."
+msgstr "ぼくに鼻はないけど、それがくんせいニシンだってことくらいわかるよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[herring].desc
+msgid "The herring is out again. It looks offended, but it did before."
+msgstr "ニシンがまた出てきた。怒った顔をしているけど、前からそうだったね。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[herring].hint
+msgid "Herring likes smoke. So does that little house by the woodpile."
+msgstr "ニシンはけむりが好き。まきの山のそばの小さな家もね。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[jar].name
+msgid "the jar"
+msgstr "びん"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[jar].text
+msgid "The last line is smudged. Somebody here must have known it."
+msgstr "最後の行はにじんでいる。ここにいただれかは知っていたはずだよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[jar].line
+msgid "Dill. There it is. Forty people just looked up from their work, long ago."
+msgstr "ディルだ。これだよ。ずっと昔、40人が仕事の手を止めて、ふと顔を上げた。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[jar].desc
+msgid "The pinch comes last. Cooks are strict about last."
+msgstr "ひとつまみは最後。コックは「最後」にきびしいんだ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].food[jar].hint
+msgid "The crew ate at that long table every day. Look under the snow on it."
+msgstr "クルーは毎日あの長いテーブルで食べていた。上の雪の下を見てみよう。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].jars[cinnamon].name
+msgid "cinnamon"
+msgstr "シナモン"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].jars[cinnamon].desc
+msgid "Cinnamon. Now it smells like a cake with a fish in it. Out it comes."
+msgstr "シナモンか。魚入りのケーキみたいなにおいになった。取り出そう。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].jars[sugar].name
+msgid "sugar"
+msgstr "砂糖"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].jars[sugar].desc
+msgid "Sugar in fish soup. Even the pot looked away. Out it comes."
+msgstr "魚のスープに砂糖。鍋まで目をそらしたよ。取り出そう。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].jars[raspberry].name
+msgid "dried raspberries"
+msgstr "干しラズベリー"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].jars[raspberry].desc
+msgid "Raspberries. It was pink for a moment. We will not talk about it."
+msgstr "ラズベリー。いっしゅんピンク色になった。この話はもうしないでおこう。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].jars[salt].desc
+msgid "Salt. The herring brought enough of that. You fished it out by the grain."
+msgstr "塩か。ニシンだけで十分しょっぱいよ。ひと粒ずつすくい出したね。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].jars[dill].name
+msgid "dill"
+msgstr "ディル"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].jars[pepper].name
+msgid "pepper"
+msgstr "コショウ"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].jars[pepper].desc
+msgid "Pepper. That smells like a sneeze, not like summer. Out again."
+msgstr "コショウ。夏じゃなくて、くしゃみのにおいだ。また取り出そう。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].note.header
+msgid "A   N O T E"
+msgstr "メ モ"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].note.title
+msgid "Pinned by the spice shelf"
+msgstr "スパイスの棚のそばにとめてある"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].note.body
+msgid ""
+"LEFT side is for baking.\n"
+"RIGHT side is for soup.\n"
+"\n"
+"If you mix them up again I will know, because I will be eating it.\n"
+"\n"
+"The cook"
+msgstr ""
+"左はお菓子用。\n"
+"右はスープ用。\n"
+"\n"
+"また混ぜたらすぐわかる。食べるのはわたしだからだ。\n"
+"\n"
+"コック"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].table.header
+msgid "S C R A T C H E D   I N   T H E   T A B L E"
+msgstr "テ ー ブ ル に 彫 ら れ た 字"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].table.title
+msgid "Under the snow"
+msgstr "雪の下"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].table.body
+msgid ""
+"The cook won't say what goes in last. So we watched.\n"
+"\n"
+"It isn't white and it isn't black.\n"
+"It smells like summer back home.\n"
+"\n"
+"Don't tell the derrick crew."
+msgstr ""
+"コックは最後に何を入れるか教えてくれない。だから見ていた。\n"
+"\n"
+"白くもないし、黒くもない。\n"
+"ふるさとの夏のにおいがする。\n"
+"\n"
+"やぐらの連中には言うなよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].fire_lines.first.text
+msgid "There. Somebody is home. Now, what does the cook want first?"
+msgstr "よし。だれか帰ってきたみたいだ。さて、コックはまず何がほしいって？"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].fire_lines.again.text
+msgid "Better. It is bubbling again, and so would I be."
+msgstr "よくなった。またぐつぐついってる。ぼくでもそうなるよ。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].fire_lines.sunday.text
+msgid "I don't know how Sunday smells. I think I do now."
+msgstr "日曜のにおいなんて知らない。でも今、わかった気がする。"
+
+#: data/planets.json:rime.hubs[mess_hall].chain[soup].fire_lines.served.text
+msgid "The windows are lit. I had forgotten that they could do that."
+msgstr "窓に明かりがついた。こんなふうに光るんだってこと、忘れていたよ。"
 
 #: data/planets.json:rime.hubs[ice_road].name
 msgid "Ice Road Halt"
@@ -19765,6 +21423,150 @@ msgstr "氷の道は掘削装置から工場まで続いていた。途中に停
 msgid "Ice Road Halt. Wake the Road Snowcat. The road crew left Parts in the hut."
 msgstr "氷の道の停留所。街道の雪上車を起こそう。道路班が小屋にパーツを残していったよ。"
 
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].text
+msgid "Build snow markers along the road: %d / %d"
+msgstr "道ぞいに雪だるまを作ろう：%d / %d"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].done
+msgid "Four lamps on the ice road. Nobody will drive past the halt now."
+msgstr "氷の道に明かりが4つ。これでもう、だれも停留所を通りすぎないよ。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].lines
+msgid "The drivers called these road men. No face, no fuss, just a lamp."
+msgstr "運転手たちは「道の男」と呼んでいた。顔もなし、かざりもなし、明かりがひとつだけ。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].lines
+msgid "It leans a little. So did most of the drivers by morning."
+msgstr "少しかたむいている。朝にはたいていの運転手もそうだったよ。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].lines
+msgid "A gate on an empty road. I like it more than I should."
+msgstr "だれもいない道に門がひとつ。なぜかすごく気に入った。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.start.text
+msgid "Start a snowball at the heap with the shovel."
+msgstr "シャベルのささった山で雪玉を作りはじめよう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.start.prompt
+msgid "Start a snowball"
+msgstr "雪玉を作りはじめる"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.again.prompt
+msgid "Start again with a fresh snowball"
+msgstr "新しい雪玉でやり直す"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.roll.text
+msgid "Roll it over fresh snow until it is big enough: %d of %d cm"
+msgstr "新しい雪の上で転がして大きくしよう：%d / %d cm"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.roll.hint
+msgid "Walk into the snowball to roll it. It grows on fresh snow."
+msgstr "雪玉に向かって歩くと転がる。新しい雪の上で大きくなるよ。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.roll.desc
+msgid "This snow is rolled flat already. Try where it is still fresh."
+msgstr "ここの雪はもう平らだ。まだ新しい雪のある場所でためそう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.small.text
+msgid "Still too small for this place. Roll it on: %d of %d cm"
+msgstr "ここにはまだ小さい。もっと転がそう：%d / %d cm"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.push.text
+msgid "Big enough. Push it into the ring of stones."
+msgstr "大きさは十分。石の輪の中へ押していこう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.push.hint
+msgid "That one is big enough. Push it into the ring of stones."
+msgstr "あれは十分大きい。石の輪の中へ押していこう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.lift.text
+msgid "Lift the ball into its place."
+msgstr "雪玉を持ちあげて、のせよう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.lift.prompt
+msgid "Lift the ball into place"
+msgstr "雪玉をのせる"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.bucket.text
+msgid "Fetch the old grit bucket. The lamp can stand in it."
+msgstr "古い砂のバケツを取ってこよう。明かりを中に置けるよ。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.bucket.prompt
+msgid "Pick up the grit bucket"
+msgstr "砂のバケツを拾う"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.bucket.body
+msgid "Set the bucket on top of the marker."
+msgstr "雪だるまの上にバケツを置こう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.bucket.title
+msgid "Set the bucket on top"
+msgstr "バケツをのせる"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.cable.text
+msgid "This one leans. Fetch the cable to hold it."
+msgstr "これはかたむいている。支えるケーブルを取ってこよう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.cable.prompt
+msgid "Pick up the cable"
+msgstr "ケーブルを拾う"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.cable.body
+msgid "Tie the leaning marker down with the cable."
+msgstr "かたむいた雪だるまをケーブルで固定しよう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.cable.title
+msgid "Tie the marker down"
+msgstr "雪だるまを結ぶ"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.beam.text
+msgid "Fetch the plank. It makes the two stacks a gate."
+msgstr "板を取ってこよう。2つの山が門になるよ。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.beam.prompt
+msgid "Pick up the plank"
+msgstr "板を拾う"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.beam.body
+msgid "Lay the plank across both stacks."
+msgstr "2つの山に板をわたそう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.beam.title
+msgid "Lay the plank across"
+msgstr "板をわたす"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.sign.text
+msgid "Fetch the old road sign."
+msgstr "古い道路標識を取ってこよう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.sign.prompt
+msgid "Pick up the road sign"
+msgstr "標識を拾う"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.sign.body
+msgid "Hang the road sign on the pole."
+msgstr "標識を柱にかけよう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.sign.title
+msgid "Hang up the sign"
+msgstr "標識をかける"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.lamp.text
+msgid "Now the lamp. It lies in the snow beside the stand."
+msgstr "次は明かり。台のそばの雪の中にあるよ。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.lamp.prompt
+msgid "Pick up the old lamp"
+msgstr "古いランプを拾う"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.lamp.body
+msgid "Bring the lamp to the marker."
+msgstr "ランプを雪だるまのところへ運ぼう。"
+
+#: data/planets.json:rime.hubs[ice_road].chain[roadmen].words.lamp.title
+msgid "Put the lamp on"
+msgstr "ランプをのせる"
+
 #: data/planets.json:rime.hubs[north_shaft].name
 msgid "North Shaft"
 msgstr "北の縦坑"
@@ -19784,6 +21586,126 @@ msgstr "縦坑1本では満足できなかったんだね。北にもう1本掘�
 #: data/planets.json:rime.hubs[north_shaft].hint
 msgid "North Shaft. Wake the North Headframe. They chalked every load on the wall."
 msgstr "北の縦坑。北の巻き上げやぐらを起こそう。運び出した荷は、すべて壁にチョークで記してある。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].text
+msgid "Ring the shaft's signals: %d / %d"
+msgstr "縦坑の合図を鳴らそう：%d / %d"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].desc
+msgid "Find the slate's sign on the board and ring its marks. Left, forward and right pull a rope, back wipes the slate."
+msgstr "石板の合図を表でさがして、印のとおりに鳴らそう。左・前・右でロープを引き、後ろで石板を消す。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].prompt
+msgid "take the bell ropes"
+msgstr "鐘のロープをにぎる"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].label
+msgid "let go of the ropes"
+msgstr "ロープを放す"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].hint
+msgid "The cage only shrugged. Look at the marks on the board again."
+msgstr "かごは肩をすくめただけ。表の印をもう一度見てみよう。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].done
+msgid "The old code still works. The shaft bell hangs where it can be heard."
+msgstr "昔の合図はまだ通じるんだね。縦坑の鐘が、よく聞こえる場所にかかったよ。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[0].text
+msgid "The slate wants the cage raised. Ring that sign as the board shows it."
+msgstr "石板は、かごを上げろと言っている。表にあるとおりに鳴らそう。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[0].hint
+msgid "The sign you need is underlined on the board. Read its marks from left to right."
+msgstr "必要な合図には、表で下線が引いてある。印を左から右へ読もう。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[0].title
+msgid "The cage is up. See what it brought."
+msgstr "かごが上がった。何を運んできたか見てみよう。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[0].prompt
+msgid "roll the tub out"
+msgstr "トロッコを出す"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[0].lines
+msgid "It moves. I had that shaft down as closed. It never said so."
+msgstr "動くんだ。この縦坑は閉鎖されたと思っていたよ。何も言ってくれなかったから。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[0].lines
+msgid "Clear ice from the very bottom. Older than the mine, and in a better mood."
+msgstr "一番底の透明な氷。鉱山より年上で、鉱山よりきげんがいい。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[1].text
+msgid "Two signs this time: load, then raise. Ring one after the other."
+msgstr "今度は合図が2つ。積む、それから上げる。順番に鳴らそう。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[1].hint
+msgid "Both signs are underlined on the board. The first one first."
+msgstr "どちらの合図も表に下線がある。1つ目からね。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[1].title
+msgid "The cage is up again. Take the crate off."
+msgstr "かごがまた上がった。箱を下ろそう。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[1].prompt
+msgid "slide the crate out"
+msgstr "箱を出す"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[1].lines
+msgid "Lamps. Packed in straw, by someone who meant to come back for them."
+msgstr "ランプだ。だれかが、また取りに来るつもりでわらに包んだんだね。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[1].lines
+msgid "Still charged. They built those to outlast a bad week."
+msgstr "まだ電気が残っている。ひどい1週間でも乗りきれるように作られたんだ。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[2].text
+msgid "Men aboard, slow, raise. Two are rubbed off the board. The wall of loads still knows them."
+msgstr "人が乗る、ゆっくり、上げる。2つは表から消えている。でも積み荷の壁はまだおぼえているよ。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[2].hint
+msgid "Look at the underlined rows on the wall. Take away the signs you know. What is left is the one you want."
+msgstr "壁の下線の行を見よう。知っている合図をのぞくと、残ったのがほしい合図だよ。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[2].title
+msgid "Slowly up, with care. Lift it off."
+msgstr "ゆっくり、気をつけて。下ろしてあげよう。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[2].prompt
+msgid "bring the bench out"
+msgstr "ベンチを出す"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[2].lines
+msgid "The crew's bench. They sent it up as men aboard. I think they were joking. Half."
+msgstr "クルーのベンチだ。「人が乗る」の合図で上げたんだね。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[2].lines
+msgid "Set it where one can see the shaft. That was always its place."
+msgstr "縦坑が見えるところに置こう。ずっとそこが定位置だったんだ。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[3].text
+msgid "The bells below ring the end of the shift. Ring it back. Step back to hear it again."
+msgstr "下の鐘が仕事の終わりを知らせている。同じように鳴らして返そう。一歩下がるともう一度聞けるよ。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[3].hint
+msgid "The marks stay on the slate now. Ring them from left to right."
+msgstr "今度は印が石板に残る。左から右へ鳴らそう。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[3].title
+msgid "That is the shaft bell itself. Hang it in the headframe."
+msgstr "これが縦坑の鐘そのものだ。やぐらにつるそう。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[3].prompt
+msgid "hang the shaft bell"
+msgstr "縦坑の鐘をつるす"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[3].lines
+msgid "That was the end of the shift. It waited a long time for an answer."
+msgstr "今のは仕事の終わりの合図。ずっと返事を待っていたんだね。"
+
+#: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[3].lines
+msgid "There. Now the shaft can say hello when you come by."
+msgstr "よし。これできみが通ると、縦坑があいさつできるよ。"
 
 #: data/planets.json:rime.hubs[ferry_cut].name
 msgid "Ferry Cut"
@@ -19805,6 +21727,46 @@ msgstr "渡し船のために、湖の氷を切って水路を作った。その
 msgid "Ferry Cut. Wake the Ferry Lantern. One day the ferry can cross again."
 msgstr "渡し船の水路。渡し場のランタンを起こそう。いつか、渡し船がまた湖を渡れるようになる。"
 
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].text
+msgid "Jump on the ice until it breaks: %d / %d"
+msgstr "氷が割れるまでジャンプしよう：%d / %d"
+
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].thick_text
+msgid "Jump on the thick, milky ice: %d / %d"
+msgstr "白くにごった厚い氷の上でジャンプしよう：%d / %d"
+
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].prompt
+msgid "Press  {jump}  on the ice. It takes three good landings."
+msgstr "氷の上で  {jump}  を押そう。しっかり3回着地すれば割れる。"
+
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].hint
+msgid "The milky ice is thick. It only breaks next to open water."
+msgstr "白くにごった氷は厚い。水面のとなりでしか割れないよ。"
+
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].lines
+msgid "That groan was the ice. I checked."
+msgstr "今のうめき声は氷だよ。たしかめた。"
+
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].lines
+msgid "Dark water. It was down there the whole time."
+msgstr "暗い水だ。ずっとこの下にあったんだね。"
+
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].lines
+msgid "A lifebelt. It waited years to save somebody. It got you."
+msgstr "救命うきわだ。だれかを助けようと何年も待っていた。そこへ来たのがきみだった。"
+
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].lines
+msgid "A buoy, ringing all by itself. I think it missed that."
+msgstr "ひとりで鳴っているブイ。こうしたかったんだと思うな。"
+
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].lines
+msgid "She floats! Look at her. She will say it was her idea."
+msgstr "うかんだ！見てよ。きっと、自分で思いついたって言うよ。"
+
+#: data/planets.json:rime.hubs[ferry_cut].chain[channel].done
+msgid "She floats again. The lake outside is still shut, though."
+msgstr "またうかんだ。でも外の湖はまだ閉ざされたままだよ。"
+
 #: data/planets.json:rime.hubs[weather_hut].name
 msgid "Weather Hut"
 msgstr "気象観測小屋"
@@ -19825,6 +21787,196 @@ msgstr "気象観測小屋は毎日、寒さを書き留めていた。書きは
 msgid "Weather Hut. Wake the Weather Mast. The log has the day the lakes froze."
 msgstr "気象観測小屋。気象観測マストを起こそう。記録には、湖が凍った日が残っている。"
 
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].text
+msgid "Follow the weather balloons: %d / %d"
+msgstr "気象気球を追いかけよう：%d / %d"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].done
+msgid "Three readings, from very high up."
+msgstr "とても高いところからの記録が3つ。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.fill.text
+msgid "Weather balloons %d / %d. Open the gas valve by the balloon shed."
+msgstr "気象気球 %d / %d。気球小屋のそばのガスバルブを開けよう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.fill.prompt
+msgid "open the gas valve"
+msgstr "ガスバルブを開ける"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.swell.text
+msgid "It's filling. Give it a little room."
+msgstr "ふくらんできた。少しはなれてあげよう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.box.text
+msgid "Take a weather box from the table."
+msgstr "テーブルから気象箱を取ろう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.box.prompt
+msgid "take a weather box"
+msgstr "気象箱を取る"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.tie.text
+msgid "Tie the box under the balloon."
+msgstr "箱を気球の下に結ぼう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.tie.prompt
+msgid "tie on the box"
+msgstr "箱を結ぶ"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.wind.text
+msgid "Look at the streamers. They show where the wind goes."
+msgstr "吹き流しを見よう。風の行き先がわかるよ。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.wind.prompt
+msgid "look at the wind"
+msgstr "風を見る"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.go.text
+msgid "Let the balloon go."
+msgstr "気球を放そう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.go.prompt
+msgid "let it go"
+msgstr "手を放す"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.fly.text
+msgid "Follow the ribbon. The balloon waits for you."
+msgstr "リボンをたどろう。気球は待っていてくれるよ。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.snag.text
+msgid "The ribbon is caught on the pole. Free it."
+msgstr "リボンが柱に引っかかった。外してあげよう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.snag.prompt
+msgid "free the ribbon"
+msgstr "リボンを外す"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.coil.text
+msgid "The ribbon is wound round the pole. Walk round the pole to unwind it."
+msgstr "リボンが柱に巻きついている。柱のまわりを歩いてほどこう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.coil.hint
+msgid "That winds it on. Walk round the other way."
+msgstr "それだともっと巻きつくよ。反対に回ろう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.look.text
+msgid "The balloon has stopped by a bench. Have a look at the view."
+msgstr "気球がベンチのそばで止まった。景色をながめよう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.look.prompt
+msgid "sit and look for a moment"
+msgstr "座って少しながめる"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.fall.text
+msgid "The box is coming down. Go and meet it."
+msgstr "箱が下りてくる。迎えに行こう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.read.text
+msgid "Read the paper in the weather box."
+msgstr "気象箱の紙を読もう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.read.prompt
+msgid "read the weather box"
+msgstr "気象箱を読む"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].page.header
+msgid "W E A T H E R   B O X"
+msgstr "気 象 箱"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[0].lines
+msgid "There it goes. Follow the ribbon, Lumi. It waits if you stop."
+msgstr "飛んだ。リボンをたどろう、Lumi。きみが止まると、待っていてくれるよ。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[0].lines
+msgid "There's the gust. It dances like that until it's bored."
+msgstr "突風が来た。風があきるまで、ああやっておどるんだ。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[0].lines
+msgid "Fog from warm water. Two above zero. It was a different moon."
+msgstr "あたたかい水から立つ霧。プラス2度。まるで別の衛星だね。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[0].title
+msgid "Year 3 of the mine"
+msgstr "鉱山 3年目"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[0].body
+msgid ""
+"Air over the lakes: 2 above zero.\n"
+"\n"
+"Fog from the warm water all morning. We lost sight of the balloon twice, so we followed the ribbon instead.\n"
+"\n"
+"Nobody here owns a proper hat."
+msgstr ""
+"湖の上の気温：プラス2度。\n"
+"\n"
+"朝からずっと、あたたかい水の霧。気球を2回見失ったので、代わりにリボンをたどった。\n"
+"\n"
+"ここには、ちゃんとした帽子を持っている人がいない。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[1].lines
+msgid "This one goes past the old snow poles. Mind the ribbon."
+msgstr "これは古い雪の柱のそばを通るよ。リボンに気をつけて。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[1].lines
+msgid "Free again. Weather is mostly knots, it turns out."
+msgstr "また自由だ。天気って、ほとんど結び目でできているんだね。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[1].lines
+msgid "They saw it coming, and wrote it all down. Somebody should have read it."
+msgstr "こうなるとわかっていて、全部書き残していた。だれか読むべきだったよ。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[1].title
+msgid "Year 17 of the mine"
+msgstr "鉱山 17年目"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[1].body
+msgid ""
+"Air over the lakes: 9 below zero.\n"
+"\n"
+"They have started on a second shaft. Every month the line on this paper begins a little lower.\n"
+"\n"
+"We sent the office our numbers. The office thanked us for the numbers."
+msgstr ""
+"湖の上の気温：マイナス9度。\n"
+"\n"
+"2本目の縦坑を掘りはじめたそうだ。この紙の線は、毎月少しずつ低いところから始まる。\n"
+"\n"
+"本社に数字を送った。本社は、数字をありがとうと言った。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[2].lines
+msgid "There's a lamp in this one. I could watch that all night."
+msgstr "これには明かりが入っている。一晩じゅうでも見ていられるな。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[2].lines
+msgid "They stood right here, Lumi, and watched it get cold."
+msgstr "ちょうどここに立っていたんだよ、Lumi。寒くなっていくのを見ながら。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[2].lines
+msgid "Day 211. So that's when. The log should have that page too."
+msgstr "211日目。この日だったんだ。日誌にもこのページを入れておこう。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[2].title
+msgid "Year 26, day 211"
+msgstr "26年目 211日"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].flights[2].body
+msgid ""
+"Air over the lakes: 24 below zero.\n"
+"\n"
+"The lakes froze last night. All of them, from shore to shore. It is very quiet without the water.\n"
+"\n"
+"We put a lamp in the balloon, so there was something warm to look at."
+msgstr ""
+"湖の上の気温：マイナス24度。\n"
+"\n"
+"ゆうべ湖が凍った。全部の湖が、岸から岸まで。水の音がしないと、とても静かだ。\n"
+"\n"
+"気球に明かりを入れた。何かあたたかいものを見ていられるように。"
+
+#: data/planets.json:rime.hubs[weather_hut].chain[balloons].tether.lines
+msgid "Look back at the hut. I asked your crew to keep one up for good."
+msgstr "小屋の方を見てごらん。ずっと1つ上げておいてって、きみのクルーに頼んだんだ。"
+
 #: data/planets.json:rime.hubs[pipe_bend].name
 msgid "Pipe Bend"
 msgstr "配管の曲がり角"
@@ -19844,6 +21996,118 @@ msgstr "熱パイプは配管の曲がり角で向きを変える。キャンプ
 #: data/planets.json:rime.hubs[pipe_bend].hint
 msgid "Pipe Bend. Wake the Pipe Derrick. The heat went up this pipe and off the moon."
 msgstr "配管の曲がり角。配管やぐらを起こそう。熱はこのパイプを上って、月の外へ運ばれていった。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].text
+msgid "Pull the lever and send warmth down the pipe. Joints mended: %d / %d"
+msgstr "レバーを引いて、パイプに熱を送ろう。直したつぎ目：%d / %d"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].done
+msgid "The warmth runs the whole way. The pipe is alive again."
+msgstr "熱が端まで届いた。パイプが生き返ったよ。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].follow.text
+msgid "Follow the warm glow along the pipe."
+msgstr "パイプにそって、あたたかい光をたどろう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[plug].text
+msgid "A plug of ice stops the warmth. Take the heat lamp."
+msgstr "氷が熱をせき止めている。ヒートランプを取ろう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[plug].prompt
+msgid "take the heat lamp"
+msgstr "ヒートランプを取る"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[plug].text_1
+msgid "Walk under the ice with the lamp until it all falls."
+msgstr "ランプを持って氷の下を歩こう。全部落ちるまでね。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[plug].lines
+msgid "Ice, right through. Warm it from outside. Slowly is fine."
+msgstr "中まで全部氷だ。外からあたためよう。ゆっくりでいいよ。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[flange].text
+msgid "The joint leaks. Walk round it and tighten all six bolts."
+msgstr "つぎ目がもれている。ぐるっと回って、6本のボルトをしめよう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[flange].prompt
+msgid "tighten this bolt"
+msgstr "このボルトをしめる"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[flange].hint
+msgid "One side is tight, so the far side gapes. Tighten the bolt straight across."
+msgstr "片側がしまると、反対側が開く。真向かいのボルトをしめよう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[flange].lines
+msgid "Watch the steam. It comes out where the joint is loosest."
+msgstr "湯気を見て。一番ゆるいところから出てくるよ。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[collar].text
+msgid "Half the collar is gone. Follow the track it left in the snow."
+msgstr "留め輪が半分ない。雪に残ったあとをたどろう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[collar].prompt
+msgid "pick up the collar half"
+msgstr "留め輪の半分を拾う"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[collar].text_1
+msgid "Carry the half back to the open joint."
+msgstr "開いたつぎ目まで持って帰ろう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[collar].label
+msgid "close the collar"
+msgstr "留め輪を閉じる"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[collar].lines
+msgid "Half a collar is no collar. The rest can't have rolled far."
+msgstr "半分だけじゃ留め輪にならない。残りも遠くへは転がっていないはず。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[gate].text
+msgid "The warmth takes the wrong pipe. Shut the big gate."
+msgstr "熱がちがうパイプへ行っている。大きなゲートを閉めよう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[gate].prompt
+msgid "take the big wheel"
+msgstr "大きなハンドルをにぎる"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[gate].text_1
+msgid "Turn the wheel right, then left, until the ice lets go."
+msgstr "氷が外れるまで、ハンドルを右へ、それから左へ回そう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[gate].hint
+msgid "It sticks. Turn it the other way, then back again."
+msgstr "引っかかった。反対に回して、また戻そう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[gate].lines
+msgid "That way is a dead end. Shut the gate, the one as big as a door."
+msgstr "そっちは行き止まりだ。ドアくらい大きいゲートを閉めよう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[gate].label
+msgid "let go of the wheel"
+msgstr "ハンドルを放す"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[gate].caption
+msgid "It turns. Keep going right until the gate is shut."
+msgstr "回った。ゲートが閉まるまで右へ回しつづけよう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[jacks].text
+msgid "The pipe has sunk. Raise it with the two jacks."
+msgstr "パイプがしずんでいる。2つのジャッキで持ちあげよう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[jacks].prompt
+msgid "wind the jack"
+msgstr "ジャッキを回す"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[jacks].hint
+msgid "This end is too far ahead. Go and wind the other jack."
+msgstr "こっちの端が上がりすぎだ。もう1つのジャッキを回しに行こう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[jacks].lines
+msgid "The snow let go under it. Bring it up level, a little at each end."
+msgstr "下の雪がくずれたんだ。両端を少しずつ、水平に上げよう。"
+
+#: data/planets.json:rime.hubs[pipe_bend].chain[pulse].finish.lines
+msgid "All that heat went up this pipe and off the moon. Today it stayed."
+msgstr "あの熱はみんな、このパイプを上って衛星から出ていった。今日は、ここに残ったよ。"
 
 #: data/planets.json:ochre.tagline
 msgid "The miners' first open-pit mine, closest to the twin suns."
