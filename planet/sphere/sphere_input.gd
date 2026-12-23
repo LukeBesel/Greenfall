@@ -36,6 +36,7 @@ var _seen_epoch: int = 0
 var _scoop_trig := InputFeel.Trigger.new()
 var _scoop_on: bool = false       # the scoop's button counts as down for play this frame
 var _scoop_at_off: bool = false   # it was down when a screen took the keys
+var _skip_until: int = -1          # and on to this tick for a click that is over at once (skip_click)
 var _scoop_block: bool = false    # a press that began while the keys were away: not until let go
 var _scoop_press_t: float = 0.0
 var _back_t: float = 0.0          # how long the click that brought the window back is held
@@ -253,7 +254,7 @@ func _update_scoop(delta: float) -> void:
 	_back_t = _back_t + delta if back and down else 0.0
 	if not down:
 		var blocked: bool = _scoop_block  # that click only took hold of the pointer, however short it was
-		_scoop_block = false
+		_scoop_block = Engine.get_physics_frames() <= _skip_until
 		InputGuard.click_back = false
 		# A tap that began and ended between two ticks (a slow computer) still counts as one tick held.
 		down = not blocked and not back and not _scoop_on and raw <= 0.0 and enabled and _fresh() and InputMap.has_action("scoop") and Input.is_action_just_pressed("scoop")
@@ -461,6 +462,7 @@ func clear_toggles() -> void:
 func skip_click() -> void:
 	if Settings.mouse_only:
 		_scoop_block = true
+		_skip_until = Engine.get_physics_frames() + 1  # a short click reads as new one tick later
 
 
 func _scoop_holds() -> bool:

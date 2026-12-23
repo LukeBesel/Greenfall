@@ -417,6 +417,7 @@ func _world() -> bool:
 
 ## The first click in the window takes the pointer, as in every game.
 func _grab() -> void:
+	_check(not _is_scooping(), "the click on Skip or Continue also scooped")
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		_button(MOUSE_BUTTON_LEFT)
 		await _frames(10)
