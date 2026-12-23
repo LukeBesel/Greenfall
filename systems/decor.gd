@@ -282,6 +282,23 @@ func remove(index: int, refund: bool = true) -> Dictionary:
 	return it
 
 
+## A building goes up on `ground` (x, z in this garden's metres): every decoration that reaches onto
+## it is picked up, for its price, as if the player had done it.
+func make_room(ground: Rect2) -> void:
+	var names: Array[String] = []
+	for i: int in range(items.size() - 1, -1, -1):
+		var it: Dictionary = items[i]
+		for c: Vector2i in footprint(str(it["t"]), Vector2i(int(it["x"]), int(it["z"])), int(it.get("r", 0))):
+			if ground.intersects(Rect2(Vector2(c) * grid(), Vector2.ONE * grid())):
+				remove(i)
+				var nm: String = tr(str(def(str(it["t"])).get("name", "")))
+				if not nm in names:
+					names.append(nm)
+				break
+	if not names.is_empty():
+		EventBus.toast.emit(tr("Picked up: %s. Put it down somewhere else, or leave it in storage.") % ", ".join(names), "hint")
+
+
 func _add(it: Dictionary, fx: bool) -> void:
 	var t: String = str(it["t"])
 	var cell := Vector2i(int(it["x"]), int(it["z"]))
