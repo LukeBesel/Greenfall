@@ -60,6 +60,33 @@ func test_built_state_is_per_base_and_saved_in_the_orbit() -> void:
 	assert_true(bool(GameState.flags.get("locker_owned", false)), "a locker at any base counts as owning one")
 
 
+## A far base is level 1 until its landmark is woken, then level 2, which opens its Locker.
+func test_a_far_locker_waits_for_the_wake() -> void:
+	assert_false(FarYard.level_locked("verdance", 9, "bench"))
+	assert_false(FarYard.level_locked("verdance", 9, "bot_bay"))
+	assert_true(FarYard.level_locked("verdance", 9, "locker"))
+	var yard: FarYard = autofree(FarYard.new())
+	yard.planet = "verdance"
+	var currencies := GameState.currencies.duplicate()
+	GameState.currencies = {"cubes": BigNum.from_float(1.0e6), "parts": BigNum.from_float(1.0e4)}
+	assert_false(yard.build(9, "locker"))
+	assert_eq(GameState.get_currency("cubes").to_float(), 1.0e6, "no charge")
+	assert_true(yard._prompt(9, "locker").begins_with("~ "), "a line to read, no key")
+	GameState.currencies = currencies
+	HubPlan.state(9)["woken"] = true
+	assert_false(FarYard.level_locked("verdance", 9, "locker"))
+	assert_true(yard._prompt(9, "locker").begins_with("E "))
+	assert_false(FarYard.level_locked("no_plan_here", 3, "locker"), "a planet without landmarks never locks it")
+
+
+## A Locker from before this rule stays, at a base that still sleeps.
+func test_an_old_far_locker_stays() -> void:
+	FarYard.mark_built(9, "locker")
+	assert_true(FarYard.is_built(9, "locker"))
+	var yard: FarYard = autofree(FarYard.new())
+	assert_string_contains(yard._prompt(9, "locker"), "locker")
+
+
 class LocalYard extends HubPurpose:
 	var workers := 0
 

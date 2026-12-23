@@ -11,7 +11,7 @@
      "lines": ["The islanders paid in Salt. The scale still pays for every bale."]},
     {"id": "tw_dredger", "text": "Build a Dredger", "short": "Build a Dredger",
      "desc": "At the Bot Bay, build a Dredger to clear the seabed.",
-     "hint": "At the workbench, choose Bot Bay in the Build tab.",
+     "hint": "At the workbench, choose Bot Bay under Base.",
      "type": "robot", "key": "dredger", "target": 1,
      "lines": ["A Dredger lifts trash out of the water and leaves bales on the shore."]},
     {"hub": 2},

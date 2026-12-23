@@ -9,7 +9,8 @@ extends Node3D
 ##     a base where nothing can be sold has no way to pay for anything else;
 ##   - marked build spots (BuildSpot: hazard corners, dashed outline, the machine's picture sign)
 ##     for this base's workbench, locker and Bot Bay. E at a spot shows its price and builds it;
-##     the machine then stands there and works like base 1's (the workbench's menu, the Locker,
+##     the machine then stands there and works like base 1's. As at home, the base's level opens
+##     them (data/builds.json "far"): the Locker waits for the wake, which is level 2 (the workbench's menu, the Locker,
 ##     the Bot Bay's own screen: robots built there roll out at this base).
 ## Built-state per base: HubPlan.state(site)["yard"][id] (saved with the orbit); the Bot Bay's is
 ## BotBay's own (GameState.orbit.bot_bays[site]). Prices: data/planets.json hub_defaults.yard.
@@ -111,6 +112,18 @@ static func mark_built(site: int, id: String) -> void:
 		Research.grant("salvage_logic")  # as the home Bot Bay: the first robot can be built here
 	elif id == "locker":
 		GameState.flags["locker_owned"] = true
+
+
+## Far base `site`'s level as the build list counts it: 1 on arrival, 2 once its landmark is woken.
+static func base_level(planet_id: String, site: int) -> int:
+	if HubPlan.entry(planet_id, site).is_empty() or HubPlan.is_home(planet_id, site):
+		return 2  # no landmark to wake here
+	return 2 if HubPlan.woken(site) else 1
+
+
+## Whether base `site`'s spot `id` waits for a higher base level (data/builds.json "far").
+static func level_locked(planet_id: String, site: int, id: String) -> bool:
+	return base_level(planet_id, site) < HubBuilds.far_level(id)
 
 
 static func cost(planet_id: String, id: String) -> Dictionary:
@@ -526,7 +539,7 @@ func _make(i: int, walk: SiteReach.LandingWalk = null) -> void:
 			func() -> String: return _prompt(i, id),
 			func() -> void: _use(i, id),
 			func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)),
-			func() -> Dictionary: return {} if FarYard.is_built(i, id) else FarYard.cost(planet, id))
+			func() -> Dictionary: return {} if FarYard.is_built(i, id) or FarYard.level_locked(planet, i, id) else FarYard.cost(planet, id))
 		_stand(i, id, holder)
 	_block(i)
 	if i == FarYard.rocket_base(planet):
@@ -672,6 +685,8 @@ static func _show(n: Node3D, on: bool) -> void:
 func _prompt(i: int, id: String) -> String:
 	if FarYard.is_built(i, id):
 		return tr("E   open locker") if id == "locker" else ""
+	if FarYard.level_locked(planet, i, id):
+		return "~ " + tr("%s: wake this base first.") % FarYard.title(id)
 	var c: Dictionary = FarYard.cost(planet, id)
 	return tr("E   Build here: %s  (%s)") % [FarYard.title(id), Currencies.cost_text(c)]
 
@@ -690,6 +705,9 @@ func _use(i: int, id: String) -> void:
 ## can't be paid: a short line says what it needs.
 func build(i: int, id: String, free: bool = false) -> bool:
 	if FarYard.is_built(i, id) or not SPOTS.has(id):
+		return false
+	if not free and FarYard.level_locked(planet, i, id):
+		Audio.play("blip", 0.7, -6.0)
 		return false
 	var c: Dictionary = FarYard.cost(planet, id)
 	if not free and not GameState.spend_all(c):

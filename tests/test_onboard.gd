@@ -64,7 +64,7 @@ func test_objective_values_and_progress() -> void:
 	o.free()
 
 
-## [v9a] "Repair Glim" shows its price while the player saves up (it showed only "Build tab").
+## [v9a] "Repair Glim" shows its price while the player saves up (it showed only where to buy it).
 func test_glim_step_shows_its_price() -> void:
 	var o := Objectives.new()
 	o.chain = _cfg()["objectives"]

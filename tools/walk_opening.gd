@@ -572,7 +572,7 @@ static func _tower() -> void:
 	await _reload("tower, price in hand")
 	await _open_bench()
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
-	_check(str(scr.get("_tab")) == "build" and _sel(_ld()) == "signal_tower", "tower: the bench opens on Build, Signal Tower (%s %s)" % [str(scr.get("_tab")), _sel(_ld())])
+	_check(str(scr.get("_tab")) == "patch" and _sel(_ld()) == "signal_tower", "tower: the bench opens on Upgrades, Signal Tower (%s %s)" % [str(scr.get("_tab")), _sel(_ld())])
 	await _click_tag("signal_tower")
 	_check(SignalTower.tier() >= 1, "tower: confirming builds the signal tower")
 	await _close_bench()
@@ -652,14 +652,14 @@ static func _bench2() -> void:
 		return
 	await _earn_parts(BenchTiers.next_cost())
 	await _reload("bench2, price in hand")
-	# [v10pace] The Bot Bay is its own machine: a build (Build tab) that then stands in the yard.
+	# [v10pace] The Bot Bay is its own machine: a build that then stands in the yard.
 	var bay: BotBay = BotBay.of(_w)
 	_check(bay != null and not bay.visible, "bench2: no Bot Bay stands before it is built")
 	var spot: Node3D = _w.get_node_or_null("BuildSpot_bot_bay") as Node3D
 	_check(spot != null and spot.visible, "bench2: its spot in the yard is marked")
 	await _open_bench()
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
-	_check(str(scr.get("_tab")) == "build" and _sel(_ld()) == "bot_bay", "bench2: the bench opens on the Bot Bay in the Build tab (%s / %s)" % [str(scr.get("_tab")), _sel(_ld())])
+	_check(str(scr.get("_tab")) == "patch" and _sel(_ld()) == "bot_bay", "bench2: the bench opens on the Bot Bay under Base (%s / %s)" % [str(scr.get("_tab")), _sel(_ld())])
 	var balances := {"parts": GameState.get_currency("parts").to_float(), "cubes": GameState.get_currency("cubes").to_float()}
 	await _click_tag("bot_bay")
 	_check(BenchTiers.tier() >= 2 and BotBay.built(), "bench2: confirming builds the Bot Bay")

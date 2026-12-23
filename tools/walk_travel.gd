@@ -192,6 +192,8 @@ static func _station_two(so: SliceOrbit) -> void:
 		await _finish_station(so, site, false)
 		return
 	await _finish_station(so, site, true)
+	if HubPlan.woken(site) and not FarYard.is_built(site, "locker"):  # awake is base level 2: its Locker can be built
+		await _build_spot(so, site, "locker", false)
 	# 6. Stranded? No cubes at all: the rocket still flies home.
 	_set_money(0.0, 0.0)
 	await _fly_by_click(so, 0, false)
@@ -232,8 +234,6 @@ static func _prepare_station(so: SliceOrbit, site: int, real_clean: bool, stop_a
 					sold = true
 				var id: String = str(st["id"])
 				await _build_spot(so, site, id)
-				if real_clean and id == "bench" and not FarYard.is_built(site, "locker"):
-					await _build_spot(so, site, "locker", false)
 				await _wait(tree, 1.2)
 			"robot":
 				await _robot_step(so, site)

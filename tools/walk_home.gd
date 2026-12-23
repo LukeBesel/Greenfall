@@ -1164,7 +1164,7 @@ static func _part_shuttle() -> void:
 	GameState.flags.erase("shuttle_plans")
 	await tree.create_timer(1.0).timeout
 	_check(not Hub.rocket_built() and not os_.rocket_unlocked() and not os_.rocket_spot.visible, "shuttle: no rocket stands on the pad")
-	_check(not HubBuilds.listed(w, "shuttle"), "shuttle: the Build tab does not list it")
+	_check(not HubBuilds.listed(w, "shuttle"), "shuttle: the workbench does not list it")
 	var spot: Node3D = w.get_node_or_null("BuildSpot_shuttle") as Node3D
 	_check(spot == null or not spot.visible, "shuttle: no spot is marked on the home pad")
 	var ids: Array = ob.chain.map(func(d: Dictionary) -> String: return str(d["id"]))

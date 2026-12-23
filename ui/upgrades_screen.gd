@@ -10,15 +10,14 @@ signal closed
 
 # l10n:begin
 const TABS: Array[Dictionary] = [
-	{"id": "patch", "name": "Upgrades"},  # [ui3] [ui6] everything with levels or tiers: Lumi, Base, Machines, Glim, Rocket
-	{"id": "build", "name": "Build"},  # [ui3] [ui6] one-time buildings (HubBuilds): Yard, Machines, Story
+	{"id": "patch", "name": "Upgrades"},  # Lumi, Base (its levels and everything it can build), Machines, Glim, Rocket
 	{"id": "bots", "name": "Robots"},
 	{"id": "research", "name": "Research"},
 	{"id": "contracts", "name": "Requests"},  # [money] contracts + world events (onboard gate)
 ]  # [ui6] the Locker is a yard build now (systems/camp/locker_cabinet.gd), not a tab
 # l10n:end
 ## [ui2] Old tab ids (dev hooks, other branches) and where they went.
-const TAB_ALIASES: Dictionary = {"upgrades": "patch", "cosmetics": "patch", "builder": "patch", "locker": "patch", "trade": "bots", "hub": "patch", "rockets": "patch"}  # [ui3] Hub and Rockets folded into Upgrades  # [qafix] "upgrades" is the Upgrades tab (id patch)
+const TAB_ALIASES: Dictionary = {"upgrades": "patch", "cosmetics": "patch", "builder": "patch", "locker": "patch", "trade": "bots", "hub": "patch", "rockets": "patch", "build": "patch"}  # [ui3] Hub and Rockets folded into Upgrades  # [qafix] "upgrades" is the Upgrades tab (id patch)
 const TAB_FONT: int = 19
 const BenchAmount := preload("res://ui/bench_amount.gd")
 const PinnedGoal := preload("res://ui/pinned_goal.gd")
@@ -84,8 +83,6 @@ static func cond_ok(c: Array, w: Node) -> bool:
 			return lv >= int(c[1]) or Achievements.best_hub_level() >= int(c[1])
 		"flag":
 			return bool(GameState.flags.get(str(c[1]), false))
-		"builds":  # [ui3] something to build, or something built (camp2's HubBuilds)
-			return BuildPanel.has_content(w if w else (Engine.get_main_loop() as SceneTree).current_scene)
 	return false
 
 
@@ -127,6 +124,7 @@ var _currency: Label
 var _parts_lbl: Label  # [money] the other two currencies, small, next to cubes
 var _seeds_lbl: Label
 var _tab_buttons: Array[Button] = []
+var _tab_row: Control  # hidden while there is only one tab to choose
 var _tab: String = "patch"
 var _refresh_t: float = 0.0
 var _trade_t: float = 0.0
@@ -199,7 +197,7 @@ func _ready() -> void:
 	header.add_child(close)
 	var tm: PanelContainer = HoloFrame.module(6)
 	vb.add_child(tm)
-	tm.visible = solo == ""  # [v10pace] a machine's own screen has one list and no tabs
+	_tab_row = tm
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 8)
 	tm.add_child(tabs)
@@ -286,14 +284,10 @@ func print_report() -> void:
 			tabs.append(str(t["id"]))
 	print("[bench] t=%.0fs tier=%d cubes=%s parts=%s tabs=%s fleet=%s" % [float(GameState.stats.get("time_played", 0.0)), BenchTiers.tier(),
 		Settings.fmt(GameState.get_currency("cubes")), Settings.fmt(GameState.get_currency("parts")), ",".join(tabs), str(w != null)])
-	for tid: String in ["patch", "build"]:
-		if not (tid in tabs):
-			continue
-		var rows: Array = BenchLists.upgrades(w) if tid == "patch" else BenchLists.builds(w)
-		var names: Array[String] = []
-		for r: Dictionary in rows:
-			names.append("%s:%s(%s)" % [str(r.get("cat", "")), str(r.get("id", "")), str(r.get("state", ""))])
-		print("[bench]   %s: %s" % [tid, "  ".join(names)])
+	var names: Array[String] = []
+	for r: Dictionary in BenchLists.upgrades(w):
+		names.append("%s:%s(%s)" % [str(r.get("cat", "")), str(r.get("id", "")), str(r.get("state", ""))])
+	print("[bench]   patch: %s" % "  ".join(names))
 
 
 ## Adds the buy amount and the "Pin goal" button to every row that can be bought.
@@ -316,7 +310,7 @@ func _populate() -> void:
 		for c: Node in host.get_children():
 			host.remove_child(c)  # [ui2] out of the tree now: no focus neighbours into a dying tab
 			c.queue_free()
-	var listed: bool = tab_open(_tab) and _tab in ["patch", "build", "research", "bots"]
+	var listed: bool = tab_open(_tab) and _tab in ["patch", "research", "bots"]
 	_list_host.visible = listed
 	_page.visible = not listed
 	_cards.clear()
@@ -341,7 +335,7 @@ func _populate() -> void:
 		_grid.add_child(cnp)
 		_panel = cnp
 		return
-	if _tab in ["patch", "build", "research", "bots"]:  # [ui6] [ui7] one list + one detail panel (ui/list_detail.gd)
+	if _tab in ["patch", "research", "bots"]:  # [ui6] [ui7] one list + one detail panel (ui/list_detail.gd)
 		_grid.columns = 1
 		var ld := ListDetail.new()
 		ld.world = w
@@ -351,9 +345,6 @@ func _populate() -> void:
 				ld.categories = BenchLists.UPGRADE_CATS
 				# [v10ui] Critic 18: "INSTALLED 6 / 135" and "BUILT 1" were numbers with no meaning
 				# for a child; each row shows its own level, so the corner stays empty here.
-			"build":
-				ld.provider = func() -> Array: return _with_strips(BenchLists.builds(w))
-				ld.categories = BenchLists.BUILD_CATS
 			"bots":  # [ui7] Build / Tiers / Fleet / Fabricator (ui/bench_bots.gd)
 				var fl: Fleet = fleet
 				var ba: Callable = build_at
@@ -408,14 +399,18 @@ func _set_tab(id: String) -> void:
 
 ## Highlights the active tab button (same amber "on" style as the Codex tabs).
 func _style_tabs() -> void:
+	var shown: int = 0
 	for i: int in mini(TABS.size(), _tab_buttons.size()):
 		var on: bool = TABS[i]["id"] == _tab
 		var b: Button = _tab_buttons[i]
 		var tid: String = str(TABS[i]["id"])
 		b.visible = (on or tab_visible(tid, fleet.world if fleet else null)) and not (tid in SOLO_TABS)  # [ui2] tabs appear once they are open
+		shown += 1 if b.visible else 0
 		b.tooltip_text = tr(str(TABS[i]["name"]))
 		# [ui2] Holo tabs: the active one is a lit glass pill, the rest are quiet text.
 		Inst.tab(b, on)
+	# A machine's own screen has one list and no tabs ([v10pace]); a new workbench has one tab.
+	_tab_row.visible = solo == "" and shown > 1
 
 
 ## Gives controller/keyboard players a focused control on every tab. The old tab's children are

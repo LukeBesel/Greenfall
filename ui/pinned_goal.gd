@@ -30,7 +30,11 @@ static func clear() -> void:
 
 static func current() -> Dictionary:
 	var p: Variant = GameState.flags.get(FLAG)
-	return p if p is Dictionary and p.get("tab") is String and p.get("id") is String else {}
+	if not (p is Dictionary and p.get("tab") is String and p.get("id") is String):
+		return {}
+	if p["tab"] == "build":  # a save from when the workbench had a Build tab: those rows are Upgrades rows now
+		p["tab"] = "patch"
+	return p
 
 
 static func is_pinned(tab: String, id: String) -> bool:
@@ -50,8 +54,6 @@ static func find_row(w: Node) -> Dictionary:
 	match str(p.tab):
 		"patch":
 			rows = BenchLists.upgrades(w)
-		"build":
-			rows = BenchLists.builds(w)
 		"research":
 			rows = BenchLists.research()
 		"bots":

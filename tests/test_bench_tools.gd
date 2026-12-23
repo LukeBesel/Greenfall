@@ -70,11 +70,21 @@ func test_max_stops_at_the_last_level() -> void:
 	assert_true(Economy.is_maxed(ID) or GameState.level_of(ID) == Economy.available_levels(ID))
 
 
+func test_a_pin_from_the_old_build_tab_finds_its_row() -> void:
+	var world := GameState.world
+	GameState.world = {"camp": {"bench": true, "built": {}}}
+	GameState.flags[PinnedGoal.FLAG] = {"tab": "build", "id": "generator", "level": 0}
+	assert_true(PinnedGoal.is_pinned("patch", "generator"))
+	assert_eq(str(PinnedGoal.find_row(null).get("id", "")), "generator")
+	PinnedGoal.clear()
+	GameState.world = world
+
+
 func test_a_pin_finds_its_row_for_one_level_and_ends_when_bought() -> void:
 	assert_true(PinnedGoal.current().is_empty())
 	PinnedGoal.pin("patch", ID)
 	assert_true(PinnedGoal.is_pinned("patch", ID))
-	assert_false(PinnedGoal.is_pinned("build", ID))
+	assert_false(PinnedGoal.is_pinned("research", ID))
 	GameState.add_currency("cubes", BigNum.from_float(1.0e9))
 	BenchLists.amount = 10
 	var row := PinnedGoal.find_row(null)

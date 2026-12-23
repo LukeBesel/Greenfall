@@ -224,7 +224,7 @@ func next_cue(ob: Objectives) -> Dictionary:
 	# at a usable bench, after the current directions have had their turn.
 	if not said.has("builder_plans") and target.get("to") in ["bench", "hex"] \
 			and not d.has("_visit") and d.get("key") != "hubs_woken" and _builder_ready(ob.world, price):
-		return {"id": "builder_plans", "text": tr("Want a bot that builds bots? Look in Build → Machines.")}
+		return {"id": "builder_plans", "text": tr("Want a bot that builds bots? Look under Base.")}
 	return task
 
 
@@ -233,9 +233,9 @@ func _builder_ready(world: Node, price: Dictionary) -> bool:
 			or not world or world.get("launching") == true or BotFabricator.planet_of(world) != "verdance":
 		return false
 	if not world.has_method("near_bench") or not world.call("near_bench") or not Camp.bench_ok() \
-			or not HubBuilds.listed(world, "bot_fabricator") or not UpgradesScreen.tab_visible("build", world):
+			or not HubBuilds.listed(world, "bot_fabricator") or not UpgradesScreen.tab_visible("patch", world):
 		return false
-	# Budget for the same first order as Build → Machines. Savings can
+	# Budget for the same first order as the workbench row. Savings can
 	# cover the current objective, so don't count the Depot bill twice.
 	var config := BotFabricator.settings("verdance")
 	var first := BotFabricator.next_type(config.default_mix, {}, BotFabricator.types())

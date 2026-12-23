@@ -65,7 +65,7 @@ static func rocket_level() -> int:
 
 ## [v10pace] Owner: "The rocket just popped out of nowhere... I didnt even build this shuttle."
 ## The rocket is a build the player makes (data/hub.json rocket.build = a data/camp.json build id,
-## bought in the workbench's Build tab, raised on the pad): nothing stands on the pad before.
+## bought at the workbench, raised on the pad): nothing stands on the pad before.
 ## A rocket that has already flown (GameState.orbit.rocket_owned: older saves, another planet)
 ## counts as built.
 static func rocket_built() -> bool:
@@ -172,9 +172,17 @@ func upgrade() -> bool:
 	GameState.world["hub_level"] = level
 	_build_level(level, true)
 	level_changed.emit(level)
-	EventBus.toast.emit(tr("Base upgraded: %s.") % tr(str(next["name"])), "story")
+	EventBus.toast.emit(_upgrade_line(tr(str(next["name"]))), "story")
 	leveled.emit(level)
 	return true
+
+
+## The message for a new base level: its name and the first things it opens at the workbench.
+func _upgrade_line(level_name: String) -> String:
+	var fresh: Array[String] = HubBuilds.opens(get_parent(), level)
+	if fresh.is_empty():
+		return tr("Base upgraded: %s.") % level_name
+	return tr("Base upgraded: %s. New to build: %s.") % [level_name, ", ".join(fresh.slice(0, 3))]
 
 
 ## [steam] Demo: at the cap and able to pay for the next level (the player has "finished" the demo).
@@ -205,7 +213,7 @@ func scrubber_cost() -> Dictionary:
 
 func build_scrubber() -> bool:
 	var d: Dictionary = scrubber_def()
-	if level < int(d.get("requires_level", 2)) or scrubbers >= int(d.get("max", 6)):
+	if level < HubBuilds.base_level("air_scrubber") or scrubbers >= int(d.get("max", 6)):
 		return false
 	if not pay(scrubber_cost()):
 		return false

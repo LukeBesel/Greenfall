@@ -2550,22 +2550,22 @@ func step_target(def: Dictionary) -> Dictionary:
 			"power":
 				out["to"] = "depot" if p and not p.carried.is_empty() else "hex"
 			"tower", "tower2":
-				out["row"] = ["build", "signal_tower"] if SignalTower.tier() == 0 else ["patch", "hb_signal_tower"]
+				out["row"] = ["patch", "signal_tower"] if SignalTower.tier() == 0 else ["patch", "hb_signal_tower"]
 				var aff2: bool = GameState.can_afford_all(SignalTower.next_cost())
 				out["to"] = "bench" if aff2 else ("depot" if p and not p.carried.is_empty() else "hex")
 			"glim":  # [v4calm] item 43: the Repair Glim build once it's affordable; else earn
 				var aff3: bool = GameState.can_afford_all(YardBuilds.def("glim").get("cost", {}))
-				out = {"to": "bench" if aff3 else ("depot" if p and not p.carried.is_empty() else "hex"), "row": ["build", "glim"]}
+				out = {"to": "bench" if aff3 else ("depot" if p and not p.carried.is_empty() else "hex"), "row": ["patch", "glim"]}
 			"hex", "hex2", "hex3", "hex10", "hex20":  # [v3clear] hex2, hex10, hex20 [v8bot] no "zone" step
 				out["to"] = "hex"
-			"bench2":  # [v10pace] the Bot Bay is a build of its own (Build tab)
-				out = {"to": "bench" if BenchTiers.block_reason(world) == "" and GameState.can_afford_all(BenchTiers.next_cost()) else "hex", "row": ["build", "bot_bay"]}
+			"bench2":  # [v10pace] the Bot Bay is a build of its own
+				out = {"to": "bench" if BenchTiers.block_reason(world) == "" and GameState.can_afford_all(BenchTiers.next_cost()) else "hex", "row": ["patch", "bot_bay"]}
 			"robot", "robot2":
 				out = {"to": "bench", "row": ["bots", "build_" + str(def._partner) if def.has("_partner") else ""]}
 			"map":  # [v10pace] item 109: a key press, nothing to walk to
 				out["to"] = ""
 			"shuttle":  # [v10pace] to the bench once it can be paid; else earn
-				out = {"to": "bench" if GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})) else "hex", "row": ["build", "shuttle"]}
+				out = {"to": "bench" if GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})) else "hex", "row": ["patch", "shuttle"]}
 				var pad_at: Variant = far_pad_point(def)  # [journey] built on a far base's pad: its marked spot
 				if pad_at is Vector3:
 					out = {"to": "place", "pos": pad_at, "row": []} if GameState.can_afford_all(YardBuilds.def("shuttle").get("cost", {})) else {"to": "hex", "row": []}
@@ -2601,7 +2601,7 @@ func step_target(def: Dictionary) -> Dictionary:
 			if def.get("id") == "tw_dredger" and bench_short(def):
 				# A new planet has no tower yet: the Bay's first blocker is bought at the bench too.
 				var no_tower := SignalTower.tier() < 1
-				out = {"to": "bench" if no_tower or BenchTiers.block_reason(world).is_empty() else "hex", "row": ["build", "signal_tower" if no_tower else "bot_bay"]}
+				out = {"to": "bench" if no_tower or BenchTiers.block_reason(world).is_empty() else "hex", "row": ["patch", "signal_tower" if no_tower else "bot_bay"]}
 			else:
 				out = {"to": "bench", "row": ["bots", "build_dredger" if def.get("id") == "tw_dredger" else ""]}
 		"tier":
@@ -2649,7 +2649,7 @@ func step_target(def: Dictionary) -> Dictionary:
 				if stn and stn.recycler and stn.recycler.is_inside_tree():
 					out = {"to": "place", "pos": stn.recycler.to_global(Recycler.PAD_LOCAL), "row": []}
 				else:
-					out = {"to": "bench", "row": ["build", "recycler"]}
+					out = {"to": "bench", "row": ["patch", "recycler"]}
 			elif key in DEPOT_STATS:
 				out["to"] = "depot" if key != "cubes_cashed" or (p and not p.carried.is_empty()) else "hex"
 			elif key in BENCH_STATS:
@@ -3412,7 +3412,7 @@ func _price_for(def: Dictionary) -> Dictionary:
 	if typ == "build" and value_of(def) < 1.0:  # [v10pace] the shuttle's price on the card
 		return (HubBuilds.entry(world, key).get("cost", {}) as Dictionary).duplicate()
 	# [v9a] "Repair Glim" (80 cubes, 10 Parts) is a flag step: it showed no price, no count and no
-	# "Need N more parts" while the player saved up, only "Build tab" and the hex outline.
+	# "Need N more parts" while the player saved up, only where to buy it and the hex outline.
 	if typ == "flag" and key == "glim_repaired" and not GameState.flags.get(key, false):
 		return (YardBuilds.def("glim").get("cost", {}) as Dictionary).duplicate()
 	# [v5play] Base levels and robots cost cubes and parts: say what is still missing for them too

@@ -223,8 +223,8 @@ static func _assist_until(next: String, label: String, ready: Callable = Callabl
 	return WalkOpening._fails.is_empty()
 
 
-## The Bay has its own screen. Walk back to the bench, which can still
-## be on the Build tab after buying the Bay.
+## The Bay has its own screen. Walk back to the bench, which keeps
+## the tab it was left on.
 static func _haul_tools() -> void:
 	await WalkOpening._open_bench()
 	if not WalkOpening._fails.is_empty():

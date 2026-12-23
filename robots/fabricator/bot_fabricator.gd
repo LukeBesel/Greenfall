@@ -203,7 +203,7 @@ func reserve() -> Dictionary:
 	return reserve_for(world, planet_id)
 
 
-## The Build tab can show the actual savings rule before the table exists.
+## The workbench can show the actual savings rule before the table exists.
 static func reserve_for(w: Node, pid: String) -> Dictionary:
 	var keep: Dictionary = settings(pid).get("reserve", {}).duplicate()
 	var bill: Dictionary = {}

@@ -1547,7 +1547,7 @@ func _shop(want: Dictionary) -> void:
 			and HubBuilds.build(world, GlimDirector.BUILD_ID):
 		_event("build", {"id": "glim"})
 		_mark("glim_repair_s")
-	# 2b3) [v10pace] The shuttle (the Build tab) once WREN has asked for it and it is paid for; the
+	# 2b3) [v10pace] The shuttle once WREN has asked for it and it is paid for; the
 	# card's "Look at the map" step (a key press for a person: tools/walk_home.gd plays it).
 	if HubBuilds.listed(world, "shuttle") and str(HubBuilds.entry(world, "shuttle")["reason"]) == "" and HubBuilds.build(world, "shuttle"):
 		_event("build", {"id": "shuttle"})
@@ -1668,7 +1668,7 @@ func _shop(want: Dictionary) -> void:
 	var sd: Dictionary = world.hub.scrubber_def()
 	var sc: float = float(sd.get("cost", {}).get("cubes", 1e9)) * world.hub.scrubber_cost_mult()
 	var air_goal: bool = _stat_goal("air_filtered") and world.hub.scrubbers == 0
-	if world.hub.level >= int(sd.get("requires_level", 2)) and (air_goal or (GameState.get_currency("cubes").to_float() > sc * 3.0 + reserve and _card_spare(sc))):
+	if world.hub.level >= HubBuilds.base_level("air_scrubber") and (air_goal or (GameState.get_currency("cubes").to_float() > sc * 3.0 + reserve and _card_spare(sc))):
 		if world.hub.build_scrubber():
 			_progress()
 			_event("scrubber", {"n": world.hub.scrubbers})

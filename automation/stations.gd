@@ -128,8 +128,6 @@ func block_reason(id: String) -> String:
 	if Research.exists(id) and not Research.has(id):
 		return tr("Requires research: %s.") % tr(str(Research.def(id).get("name", id)))
 	var d: Dictionary = def(id)
-	if hub_level() < int(d.get("requires_level", 1)):
-		return tr("Requires base level %d.") % int(d.get("requires_level", 1))
 	if not Hub.can_pay(d.get("cost", {})):
 		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 		return tr("Not enough %s or parts.") % Currencies.local_unit()  # [money] [planets-money]

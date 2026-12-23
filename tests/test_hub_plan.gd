@@ -616,18 +616,18 @@ func test_gantry_wake_points_to_an_optional_purchase_at_the_local_workbench() ->
 	assert_eq(captions.size(), 2, "keep the repair and the plans together in the existing reward caption")
 	assert_string_contains(captions[-1], "Frame repaired")
 	assert_string_contains(captions[-1], "Bot Fabricator")
-	assert_string_contains(captions[-1], "Build → Machines")
+	assert_string_contains(captions[-1], "under Base")
 	assert_false(BotFabricator.built(w), "the wake leaves the purchase to the player")
 	assert_false(Homeward.at_home_site(w))
-	assert_true(UpgradesScreen.tab_visible("build", w))
+	assert_true(UpgradesScreen.tab_visible("patch", w))
 	var price := BotFabricator.cost("verdance")
 	for currency: String in price:
 		GameState.currencies[currency] = BigNum.from_float(price[currency])
-	var rows := BenchLists.builds(w).filter(func(row: Dictionary) -> bool: return row.id == "bot_fabricator")
+	var rows := BenchLists.upgrades(w).filter(func(row: Dictionary) -> bool: return row.id == "bot_fabricator")
 	assert_eq(rows.size(), 1)
 	if rows.is_empty():
 		return
-	assert_eq(rows[0].cat, "machines")
+	assert_eq(rows[0].cat, "base")
 	assert_eq(rows[0].state, "ready")
 	assert_string_contains(rows[0].desc, "Bot Bay → Fabricator")
 	BotFabricator.state("verdance")["mix"] = {"scoopie": 3, "haulbug": 1}  # older visit, no purchase
