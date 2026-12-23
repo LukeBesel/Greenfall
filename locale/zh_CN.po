@@ -129,16 +129,11 @@ msgstr "工具：种植"
 msgid "Tool: water"
 msgstr "工具：浇水"
 
-#: autoload/Settings.gd:19 ui/juno_hub.gd:14 ui/objective_card.gd:522
-#: ui/objective_card.gd:537 ui/upgrades_screen.gd:13
-msgid "Upgrades"
-msgstr "升级"
-
 #: autoload/Settings.gd:19
 msgid "Open Juno"
 msgstr "打开 Juno"
 
-#: autoload/Settings.gd:19 ui/globe_view.gd:218 ui/juno_hub.gd:14
+#: autoload/Settings.gd:19 ui/globe_view.gd:223 ui/juno_hub.gd:14
 msgid "Map"
 msgstr "地图"
 
@@ -222,75 +217,75 @@ msgstr "触摸板"
 msgid "Paddle 1"
 msgstr "背键 1"
 
-#: autoload/Settings.gd:823
+#: autoload/Settings.gd:837
 msgid "LMB"
 msgstr "左键"
 
-#: autoload/Settings.gd:824
+#: autoload/Settings.gd:838
 msgid "RMB"
 msgstr "右键"
 
-#: autoload/Settings.gd:825
+#: autoload/Settings.gd:839
 msgid "MMB"
 msgstr "中键"
 
-#: autoload/Settings.gd:826
+#: autoload/Settings.gd:840
 msgid "Wheel up"
 msgstr "滚轮上"
 
-#: autoload/Settings.gd:827
+#: autoload/Settings.gd:841
 msgid "Wheel down"
 msgstr "滚轮下"
 
-#: autoload/Settings.gd:828
+#: autoload/Settings.gd:842
 msgid "Mouse %d"
 msgstr "鼠标 %d"
 
-#: autoload/Settings.gd:830 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:844 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "按键 %d"
 
-#: autoload/Settings.gd:835
+#: autoload/Settings.gd:849
 msgid "LS left"
 msgstr "左摇杆左"
 
-#: autoload/Settings.gd:835
+#: autoload/Settings.gd:849
 msgid "LS right"
 msgstr "左摇杆右"
 
-#: autoload/Settings.gd:836
+#: autoload/Settings.gd:850
 msgid "LS up"
 msgstr "左摇杆上"
 
-#: autoload/Settings.gd:836
+#: autoload/Settings.gd:850
 msgid "LS down"
 msgstr "左摇杆下"
 
-#: autoload/Settings.gd:837
+#: autoload/Settings.gd:851
 msgid "RS left"
 msgstr "右摇杆左"
 
-#: autoload/Settings.gd:837
+#: autoload/Settings.gd:851
 msgid "RS right"
 msgstr "右摇杆右"
 
-#: autoload/Settings.gd:838
+#: autoload/Settings.gd:852
 msgid "RS up"
 msgstr "右摇杆上"
 
-#: autoload/Settings.gd:838
+#: autoload/Settings.gd:852
 msgid "RS down"
 msgstr "右摇杆下"
 
-#: autoload/Settings.gd:875
+#: autoload/Settings.gd:889
 msgid "Right-click"
 msgstr "右键"
 
-#: autoload/Settings.gd:879
+#: autoload/Settings.gd:893
 msgid "Bale"
 msgstr "打包"
 
-#: autoload/Settings.gd:880
+#: autoload/Settings.gd:894
 msgid "%s or %s"
 msgstr "%s 或 %s"
 
@@ -542,7 +537,7 @@ msgstr "这里装不下了。按 [%s] 压一个捆包。"
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "还没有打包机。把胸舱带到垃圾桶去。"
 
-#: core/pace.gd:401 tools/walk_opening.gd:517
+#: core/pace.gd:401 tools/walk_opening.gd:515
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "现在没有散落的垃圾了。按 [%s] 压一个捆包，再把它放到磅秤上。"
 
@@ -999,7 +994,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "沉睡中：%d / %d 个六角格已清理"
 
 #: planet/sites/hub_purpose.gd:537 robots/fabricator/bot_fabricator.gd:1075 ui/bench_bots.gd:689
-#: ui/globe_view.gd:793 ui/system_map.gd:917
+#: ui/globe_view.gd:815 ui/system_map.gd:917
 msgid "%d of %d bases clean"
 msgstr "%d / %d 座基地已干净"
 
@@ -1007,7 +1002,7 @@ msgstr "%d / %d 座基地已干净"
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:542 ui/hud.gd:505
+#: planet/sites/hub_purpose.gd:542 ui/hud.gd:499
 msgid "%s   %s%% CLEAN"
 msgstr "%s   已清理 %s%%"
 
@@ -1023,7 +1018,7 @@ msgstr "%d 座基地都建起来了。到火箭那里造推进器吧。"
 msgid "100% restored"
 msgstr "已恢复 100%"
 
-#: planet/sites/hub_purpose.gd:1028 ui/globe_view.gd:784
+#: planet/sites/hub_purpose.gd:1028
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · 基地周边 · 已清理%s%%"
 
@@ -1063,7 +1058,7 @@ msgstr "下一站"
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:472 ui/globe_view.gd:530 ui/rockets_panel.gd:91
+#: planet/sites/orbit_sites.gd:472 ui/globe_view.gd:546 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr "%s地点"
 
@@ -1376,7 +1371,7 @@ msgstr "零件不足"
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
-#: ui/bench_bots.gd:398 ui/globe_view.gd:677
+#: ui/bench_bots.gd:398 ui/globe_view.gd:693
 msgid "Not enough %s"
 msgstr "%s不足"
 
@@ -1779,12 +1774,12 @@ msgstr "按下%s派出最近的机器人"
 msgid "%s · Next job"
 msgstr "%s · 下一项任务"
 
-#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:776 ui/globe_view.gd:786
-#: ui/system_map.gd:721
+#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:787 ui/globe_view.gd:798
+#: ui/globe_view.gd:808 ui/system_map.gd:721
 msgid "%s%% clean"
 msgstr "已清理 %s%%"
 
-#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:777
+#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:799
 msgid "%s of %s hexes"
 msgstr "%s / %s 个六角格"
 
@@ -1796,15 +1791,15 @@ msgstr "%s · 目标：清理 %d%%"
 msgid "Goal area"
 msgstr "目标区域"
 
-#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:792
+#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:814
 msgid "Base areas"
 msgstr "基地周边"
 
-#: robots/sphere/command_overlay.gd:631 ui/globe_view.gd:251
+#: robots/sphere/command_overlay.gd:631 ui/globe_view.gd:267
 msgid "Dirty"
 msgstr "未清理"
 
-#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:246 ui/hud.gd:670
+#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:262 ui/hud.gd:664
 #: ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "清洁"
@@ -2129,23 +2124,15 @@ msgstr "里程碑：%d 个六角格已清理！"
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:648 systems/camp/camp.gd:213 ui/hud.gd:816
+#: scenes/slice_orbit.gd:648 systems/camp/camp.gd:213 ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:1250
+#: scenes/slice_orbit.gd:1249
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1294
-msgid "Move closer to the workbench."
-msgstr "再靠近工作台一些。"
-
-#: scenes/slice_orbit.gd:1294
-msgid "Upgrades need a workbench. Head back to the base."
-msgstr "升级需要工作台。回基地去吧。"
-
-#: scenes/slice_orbit.gd:1394 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1383 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -2206,7 +2193,7 @@ msgstr "继续游戏：第一个区域仍然开放，基地等级 %d。"
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:958 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:980 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr "%d 分钟"
 
@@ -2727,7 +2714,7 @@ msgid "Fly to %s"
 msgstr "飞往%s"
 
 #: story/objectives.gd:399 story/objectives.gd:687 story/objectives.gd:1539
-#: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:318
+#: ui/bench_lists.gd:15 ui/globe_view.gd:310 ui/locker_editors.gd:318
 #: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "火箭"
@@ -2997,7 +2984,7 @@ msgstr "风力水泵里有备用升力线圈。这里的工作可以交给队伍
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "打包机装好了。装满胸舱，然后按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:3278 story/objectives.gd:3787 tools/walk_opening.gd:1360
+#: story/objectives.gd:3278 story/objectives.gd:3787 tools/walk_opening.gd:1358
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
@@ -3098,7 +3085,7 @@ msgstr "唤醒第 %d 座基地（共 %d 座）"
 msgid "A memory shard lay under the trash."
 msgstr "垃圾下面有一块记忆碎片。"
 
-#: story/signal_tower.gd:36 ui/hud.gd:563
+#: story/signal_tower.gd:36 ui/hud.gd:557
 msgid "WREN SIGNAL   %d%%"
 msgstr "WREN 信号   %d%%"
 
@@ -3190,7 +3177,7 @@ msgstr "前往工作台"
 msgid "Tap to start or stop scooping  {scoop}"
 msgstr "轻按开始或停止收集垃圾  {scoop}"
 
-#: story/tutorial.gd:128 tools/walk_opening.gd:371 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:128 tools/walk_opening.gd:369 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr "买一个更大的胸舱"
 
@@ -3537,7 +3524,7 @@ msgid "Unlocks after %d requests"
 msgstr "完成 %d 个委托后解锁"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
-#: ui/globe_view.gd:911 ui/holo_frame.gd:132 ui/locker_panel.gd:288
+#: ui/globe_view.gd:933 ui/holo_frame.gd:132 ui/locker_panel.gd:288
 #: ui/pinned_goal.gd:154 ui/tunes_picker.gd:857
 msgid "Locked"
 msgstr "未解锁"
@@ -4492,7 +4479,7 @@ msgstr "跟着 Juno 的标记走，清理那个街区。"
 msgid "Your map pin stays put."
 msgstr "你的地图路标不会移动。"
 
-#: systems/camp/bot_bay.gd:105 ui/hud.gd:806
+#: systems/camp/bot_bay.gd:105 ui/hud.gd:800
 msgid "E   open the Bot Bay"
 msgstr "E   打开机器人舱"
 
@@ -4653,8 +4640,8 @@ msgid "Scan %d times with Juno"
 msgstr "用 Juno 扫描 %d 次"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:394 ui/key_hints.gd:17 ui/key_hints.gd:21
-#: ui/key_hints.gd:29 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
+#: ui/juno_hub.gd:394 ui/key_hints.gd:16 ui/key_hints.gd:20
+#: ui/key_hints.gd:28 ui/locker_panel.gd:268 ui/tunes_picker.gd:327
 msgid "Juno"
 msgstr "Juno"
 
@@ -5005,7 +4992,7 @@ msgid "Machines"
 msgstr "机器"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1166 tools/walk_pad.gd:579 ui/main_menu.gd:450
+#: tools/walk_opening.gd:1164 tools/walk_pad.gd:579 ui/main_menu.gd:450
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "退出"
@@ -5068,7 +5055,7 @@ msgstr "关闭"
 msgid "Build the drive"
 msgstr "建造推进器"
 
-#: tools/walk_map.gd:80 ui/hud.gd:641
+#: tools/walk_map.gd:80 ui/hud.gd:635
 msgid "%s  BASE"
 msgstr "%s  基地"
 
@@ -5076,11 +5063,11 @@ msgstr "%s  基地"
 msgid "Duck on Duty"
 msgstr "值班的鸭子"
 
-#: tools/walk_opening.gd:387 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:385 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr "每倒一箱垃圾，就能攒下一笔买打包机的钱。"
 
-#: tools/walk_opening.gd:541 ui/objective_card.gd:519
+#: tools/walk_opening.gd:539 ui/objective_card.gd:519
 msgid "Optional bench upgrades"
 msgstr "可在工作台选购升级"
 
@@ -5206,7 +5193,7 @@ msgstr "播种新世界"
 msgid "The Cradle has to come home first."
 msgstr "Cradle号得先回家。"
 
-#: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:543
+#: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:559
 #: ui/rockets_panel.gd:107 ui/system_map.gd:858
 msgid "Launch"
 msgstr "发射"
@@ -5391,7 +5378,7 @@ msgstr "等级"
 msgid "Build next"
 msgstr "优先制造"
 
-#: ui/bench_bots.gd:520 ui/globe_view.gd:218 data/homeward.json:planets[verdance].name
+#: ui/bench_bots.gd:520 ui/globe_view.gd:223 data/homeward.json:planets[verdance].name
 #: data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr "Verdance"
@@ -5439,7 +5426,7 @@ msgstr "%s 剩余时间"
 msgid "You’ll need %s to refill the reserve."
 msgstr "升级后储备金还差 %s。"
 
-#: ui/bench_bots.gd:761 ui/globe_view.gd:782
+#: ui/bench_bots.gd:761 ui/globe_view.gd:804
 msgid "This base"
 msgstr "这个基地"
 
@@ -6648,7 +6635,7 @@ msgstr "灯笼机器人"
 msgid "Music"
 msgstr "音乐"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1278 ui/juno_hub.gd:397
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1300 ui/juno_hub.gd:397
 msgid "%s  close"
 msgstr "%s  关闭"
 
@@ -6755,117 +6742,122 @@ msgstr "和 Lumi 同款"
 msgid "Drag to turn  ·  Wheel to zoom"
 msgstr "拖动旋转  ·  滚轮缩放"
 
-#: ui/globe_view.gd:246 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
+#: ui/globe_view.gd:262 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
 #: data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr "垃圾"
 
-#: ui/globe_view.gd:246
+#: ui/globe_view.gd:262
 msgid "Green"
 msgstr "绿色"
 
-#: ui/globe_view.gd:251
+#: ui/globe_view.gd:267
 msgid "In progress"
 msgstr "进行中"
 
-#: ui/globe_view.gd:251 ui/globe_view.gd:263 ui/system_map.gd:806
+#: ui/globe_view.gd:267 ui/globe_view.gd:279 ui/system_map.gd:806
 #: data/parts.json:rarities[restored].name
 msgid "Restored"
 msgstr "已恢复"
 
-#: ui/globe_view.gd:261
+#: ui/globe_view.gd:277
 msgid "Not cleaned yet"
 msgstr "尚未清理"
 
-#: ui/globe_view.gd:261
+#: ui/globe_view.gd:277
 msgid "Cleaned"
 msgstr "已清理"
 
-#: ui/globe_view.gd:262
+#: ui/globe_view.gd:278
 msgid "Greening"
 msgstr "正在变绿"
 
-#: ui/globe_view.gd:262 data/hex_levels.json:levels[2].name
+#: ui/globe_view.gd:278 data/hex_levels.json:levels[2].name
 msgid "Planted"
 msgstr "已种植"
 
-#: ui/globe_view.gd:262 data/hex_levels.json:levels[3].name
+#: ui/globe_view.gd:278 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "生长中"
 
-#: ui/globe_view.gd:263
+#: ui/globe_view.gd:279
 msgid "Cities"
 msgstr "城市"
 
-#: ui/globe_view.gd:264
+#: ui/globe_view.gd:280
 msgid "Bases"
 msgstr "基地"
 
-#: ui/globe_view.gd:279 ui/late_menu.gd:21
+#: ui/globe_view.gd:295 ui/late_menu.gd:21
 msgid "Solar system"
 msgstr "太阳系"
 
-#: ui/globe_view.gd:294
+#: ui/globe_view.gd:310
 msgid "Travel between bases"
 msgstr "在基地间旅行"
 
-#: ui/globe_view.gd:319
+#: ui/globe_view.gd:335
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     {@dpad}  发射列表     [/p]{open_globe}  关闭"
 
-#: ui/globe_view.gd:326 ui/globe_view.gd:1285
+#: ui/globe_view.gd:342 ui/globe_view.gd:1307
 msgid "Find Lumi"
 msgstr "找到 Lumi"
 
-#: ui/globe_view.gd:540
+#: ui/globe_view.gd:556
 msgid "%d sectors away"
 msgstr "相隔 %d 个扇区"
 
-#: ui/globe_view.gd:711
+#: ui/globe_view.gd:727
 msgid "%s HEXES CLEAN"
 msgstr "%s 个六角格已清理"
 
-#: ui/globe_view.gd:713
+#: ui/globe_view.gd:729
 msgid "Map made %s ago%s"
 msgstr "%s前绘制地图%s"
 
-#: ui/globe_view.gd:713
+#: ui/globe_view.gd:729
 msgid "   ·   OUTDATED"
 msgstr "   ·   已过时"
 
-#: ui/globe_view.gd:714
+#: ui/globe_view.gd:730
 msgid "New map      %s"
 msgstr "新地图      %s"
 
-#: ui/globe_view.gd:736
+#: ui/globe_view.gd:752
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "地表已清理 %d%%  ·  %s已恢复 %d%%"
 
-#: ui/globe_view.gd:767 ui/globe_view.gd:787 ui/system_map.gd:925
+#: ui/globe_view.gd:788
+msgid "%s hex left"
+msgid_plural "%s hexes left"
+msgstr[0] "还剩 %s 个六角格"
+
+#: ui/globe_view.gd:789 ui/globe_view.gd:809 ui/system_map.gd:925
 msgid "%s of %s hexes around the bases"
 msgstr "基地周围 %s / %s 个六角格"
 
-#: ui/globe_view.gd:813
+#: ui/globe_view.gd:835
 msgid "%s   %d%% CLEAN"
 msgstr "%s   已清理 %d%%"
 
-#: ui/globe_view.gd:940
+#: ui/globe_view.gd:962
 msgid "of the ground around your bases is clean"
 msgstr "的基地周边土地已清理"
 
-#: ui/globe_view.gd:942
+#: ui/globe_view.gd:964
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "的星球已收复  ·  %s / %s 个陆地六角格"
 
-#: ui/globe_view.gd:1272
+#: ui/globe_view.gd:1294
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  转动星球     {zoom_out}{zoom_in}  缩放"
 
-#: ui/globe_view.gd:1273
+#: ui/globe_view.gd:1295
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "拖动可以转动星球。滚动可以缩放。"
 
-#: ui/globe_view.gd:1284
+#: ui/globe_view.gd:1306
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {zoom_out}{zoom_in}  缩放     [/p]{open_globe}  关闭"
 
@@ -6989,56 +6981,56 @@ msgstr ""
 msgid "All built"
 msgstr "已全部建成"
 
-#: ui/hud.gd:116
+#: ui/hud.gd:115
 msgid "Lumi reached level %d%s"
 msgstr "Lumi 达到了 %d 级%s"
 
-#: ui/hud.gd:230
+#: ui/hud.gd:229
 msgid "OLD TOWN   0%"
 msgstr "老城区   0%"
 
-#: ui/hud.gd:634
+#: ui/hud.gd:628
 msgid "HEX  %d%% CLEAN"
 msgstr "六角格  已清理 %d%%"
 
-#: ui/hud.gd:661
+#: ui/hud.gd:655
 msgid "CARRYING %d/%d"
 msgstr "携带 %d/%d"
 
-#: ui/hud.gd:753
+#: ui/hud.gd:747
 msgid "HEX  CLEAN"
 msgstr "六角格  已清理"
 
-#: ui/hud.gd:757
+#: ui/hud.gd:751
 msgid "HEX  %s"
 msgstr "六角格  %s"
 
-#: ui/hud.gd:760
+#: ui/hud.gd:754
 msgid "  SUSTAIN %d%%"
 msgstr "  稳定 %d%%"
 
-#: ui/hud.gd:762
+#: ui/hud.gd:756
 msgid "  THIRSTY"
 msgstr "  缺水"
 
 #. %s is the interact key or pad button glyph (E / A).
-#: ui/hud.gd:850
+#: ui/hud.gd:844
 msgid "%s   pick up bale"
 msgstr "%s   拿起捆包"
 
-#: ui/hud.gd:851
+#: ui/hud.gd:845
 msgid "%s   read memory shard"
 msgstr "%s   阅读记忆碎片"
 
-#: ui/hud.gd:852
+#: ui/hud.gd:846
 msgid "%s   pick up the seed tin"
 msgstr "%s   拿起种子罐"
 
-#: ui/hud.gd:853
+#: ui/hud.gd:847
 msgid "%s   set bale down"
 msgstr "%s   放下捆包"
 
-#: ui/hud.gd:854
+#: ui/hud.gd:848
 msgid "%s   workbench"
 msgstr "%s   工作台"
 
@@ -7046,47 +7038,48 @@ msgstr "%s   工作台"
 msgid "Goals"
 msgstr "目标"
 
+#: ui/juno_hub.gd:14 ui/objective_card.gd:522 ui/objective_card.gd:537
+#: ui/upgrades_screen.gd:13
+msgid "Upgrades"
+msgstr "升级"
+
 #: ui/juno_hub.gd:14
 msgid "Garden"
 msgstr "花园"
 
-#: ui/key_hints.gd:19
+#: ui/key_hints.gd:18
 msgid "press bale"
 msgstr "压捆包"
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:28
 msgid "map"
 msgstr "地图"
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:28
 msgid "lens"
 msgstr "镜头"
 
-#: ui/key_hints.gd:29 ui/key_hints.gd:138
+#: ui/key_hints.gd:28 ui/key_hints.gd:132
 msgid "goals"
 msgstr "目标"
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:28
 msgid "scoop"
 msgstr "捡"
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:28
 msgid "use"
 msgstr "使用"
 
-#: ui/key_hints.gd:29
+#: ui/key_hints.gd:28
 msgid "drop"
 msgstr "放下"
 
-#: ui/key_hints.gd:30
-msgid "workbench"
-msgstr "工作台"
-
-#: ui/key_hints.gd:30
+#: ui/key_hints.gd:29
 msgid "jump"
 msgstr "跳"
 
-#: ui/key_hints.gd:139
+#: ui/key_hints.gd:133
 msgid "tools"
 msgstr "工具"
 
@@ -10089,6 +10082,69 @@ msgstr "四爪远行"
 #: data/achievements.json:achievements[trail_cat_walk].desc
 msgid "Walk 1 km together with a pet."
 msgstr "和宠物一起走 1 公里。"
+
+#: data/anvil_route.json:objectives[anvil_gate].text data/planets/anvil/route.json:objectives[anvil_gate].text
+msgid "Clean 3 hexes on Anvil"
+msgstr "在 Anvil 上清理 3 个六角格"
+
+#: data/anvil_route.json:objectives[anvil_gate].desc data/planets/anvil/route.json:objectives[anvil_gate].desc
+msgid "Follow the marker. Clear all the trash from each hex."
+msgstr "跟着标记走。清除每个六角格里的全部垃圾。"
+
+#: data/anvil_route.json:objectives[anvil_gate].lines data/planets/anvil/route.json:objectives[anvil_gate].lines
+msgid "The switchboard at Cinder Gate still has one live wire. It runs to the mill."
+msgstr "煤渣门的配电盘上还有一根线通着电。它一直通到轧钢厂。"
+
+#: data/anvil_route.json:objectives[tower].text data/objectives.json:objectives[tower].text data/ochre_route.json:objectives[tower].text
+#: data/rime_route.json:objectives[tower].text data/planets/anvil/route.json:objectives[tower].text data/planets/ochre/route.json:objectives[tower].text
+#: data/planets/rime/route.json:objectives[tower].text data/planets/tidewell/route.json:objectives[tower].text
+msgid "Build the signal tower"
+msgstr "建造信号塔"
+
+#: data/anvil_route.json:objectives[tower].desc data/objectives.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc
+#: data/rime_route.json:objectives[tower].desc data/planets/anvil/route.json:objectives[tower].desc data/planets/ochre/route.json:objectives[tower].desc
+#: data/planets/rime/route.json:objectives[tower].desc data/planets/tidewell/route.json:objectives[tower].desc
+msgid "Workbench, Build tab. Then WREN can talk to you."
+msgstr "工作台，“建造”页签。这样 WREN 就能和你说话了。"
+
+#: data/anvil_route.json:objectives[tower].lines data/objectives.json:objectives[tower].lines data/ochre_route.json:objectives[tower].lines
+#: data/rime_route.json:objectives[tower].lines data/planets/anvil/route.json:objectives[tower].lines data/planets/ochre/route.json:objectives[tower].lines
+#: data/planets/rime/route.json:objectives[tower].lines data/planets/tidewell/route.json:objectives[tower].lines
+msgid "Build the tower, Lumi. Then I can stay with you."
+msgstr "把塔建起来，Lumi。这样我就能一直陪着你。"
+
+#: data/anvil_route.json:objectives[anvil_trail].text data/planets/anvil/route.json:objectives[anvil_trail].text
+msgid "Clean 15% of Anvil"
+msgstr "把 Anvil 清理到 15%"
+
+#: data/anvil_route.json:objectives[anvil_trail].desc data/rime_route.json:objectives[rime_pipes].desc data/planets/anvil/route.json:objectives[anvil_trail].desc
+#: data/planets/rime/route.json:objectives[rime_pipes].desc
+msgid "Clean marked hexes near any base. Your robots help too."
+msgstr "清理任意基地附近的标记六角格。机器人也会帮忙。"
+
+#: data/anvil_route.json:objectives[anvil_trail].lines data/planets/anvil/route.json:objectives[anvil_trail].lines
+msgid "This is where they sent the heat from Rime. The cooling towers need clean water."
+msgstr "原来他们把 Rime 的热量送到了这里。冷却塔需要干净的水。"
+
+#: data/anvil_route.json:objectives[anvil_power].text data/planets/anvil/route.json:objectives[anvil_power].text
+msgid "Clean 50% of Anvil"
+msgstr "把 Anvil 清理到 50%"
+
+#: data/anvil_route.json:objectives[anvil_power].desc data/planets/anvil/route.json:objectives[anvil_power].desc
+msgid "Clear marked hexes with your crew to power the drive home."
+msgstr "和队伍一起清理标记六角格，为返航推进器供能。"
+
+#: data/anvil_route.json:objectives[anvil_power].lines data/planets/anvil/route.json:objectives[anvil_power].lines
+msgid "The last furnace is quiet. Let's put that power into our drive."
+msgstr "最后一座熔炉也安静了。用这些电给推进器供能吧。"
+
+#: data/anvil_route.json:objectives[anvil_restore].text data/planets/anvil/route.json:objectives[anvil_restore].text
+msgid "Finish cleaning Anvil"
+msgstr "把 Anvil 全部清理干净"
+
+#: data/anvil_route.json:objectives[anvil_restore].desc data/planets/anvil/route.json:objectives[anvil_restore].desc
+msgid "Finish the marked hexes. We need all five worlds clean to fly home."
+msgstr "清理完标记六角格。五个星球都干净了，我们才能飞回家。"
 
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
@@ -14988,21 +15044,6 @@ msgstr "按 {cube} 压捆包。出现对勾时价值提高 50%。"
 msgid "Carry bales to the scale by the bin. Three of them make plenty of cubes."
 msgstr "把捆包搬到垃圾桶旁边的磅秤上。三个捆包就能变出好多方块。"
 
-#: data/objectives.json:objectives[tower].text data/planets/anvil/route.json:objectives[tower].text data/planets/ochre/route.json:objectives[tower].text
-#: data/planets/rime/route.json:objectives[tower].text data/planets/tidewell/route.json:objectives[tower].text
-msgid "Build the signal tower"
-msgstr "建造信号塔"
-
-#: data/objectives.json:objectives[tower].desc data/planets/anvil/route.json:objectives[tower].desc data/planets/ochre/route.json:objectives[tower].desc
-#: data/planets/rime/route.json:objectives[tower].desc data/planets/tidewell/route.json:objectives[tower].desc
-msgid "Workbench, Build tab. Then WREN can talk to you."
-msgstr "工作台，“建造”页签。这样 WREN 就能和你说话了。"
-
-#: data/objectives.json:objectives[tower].lines data/planets/anvil/route.json:objectives[tower].lines data/planets/ochre/route.json:objectives[tower].lines
-#: data/planets/rime/route.json:objectives[tower].lines data/planets/tidewell/route.json:objectives[tower].lines
-msgid "Build the tower, Lumi. Then I can stay with you."
-msgstr "把塔建起来，Lumi。这样我就能一直陪着你。"
-
 #: data/objectives.json:objectives[glim].desc
 msgid "Build tab. He lights the dark and finds missed trash."
 msgstr "“建造”页签。他能照亮黑夜，还能找到漏掉的垃圾。"
@@ -15182,6 +15223,42 @@ msgstr "唤醒第 4 座基地（共 6 座）"
 #: data/objectives.json:objectives[hub_wake_4].short
 msgid "Restore rocket guidance"
 msgstr "修复火箭制导系统"
+
+#: data/ochre_route.json:objectives[ochre_depot].text data/planets/ochre/route.json:objectives[ochre_depot].text
+msgid "Clean 3 hexes on Ochre"
+msgstr "在 Ochre 上清理 3 个六角格"
+
+#: data/ochre_route.json:objectives[ochre_depot].desc data/planets/ochre/route.json:objectives[ochre_depot].desc
+msgid "Clear the old depot so we can trace the miners' tracks."
+msgstr "清理旧运输站，我们就能循着矿工留下的痕迹往前走。"
+
+#: data/ochre_route.json:objectives[ochre_depot].lines data/planets/ochre/route.json:objectives[ochre_depot].lines
+msgid "A trail of slag leads from the depot to a wheel as tall as a house."
+msgstr "矿渣从旧运输站一路散落到巨轮旁。那轮子足有一栋房子那么高。"
+
+#: data/ochre_route.json:objectives[ochre_power].text data/planets/ochre/route.json:objectives[ochre_power].text
+msgid "Clean 10% of Ochre"
+msgstr "把 Ochre 清理到 10%"
+
+#: data/ochre_route.json:objectives[ochre_power].desc data/planets/ochre/route.json:objectives[ochre_power].desc
+msgid "Fly to new bases. Each one you wake cleans while you’re away."
+msgstr "飞往新基地。唤醒的基地会在你离开后继续清理。"
+
+#: data/ochre_route.json:objectives[ochre_power].lines data/planets/ochre/route.json:objectives[ochre_power].lines
+msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
+msgstr "Lumi，泉水又流起来了。那台风力水泵能为我们回家的航程供电。"
+
+#: data/ochre_route.json:objectives[ochre_exit].text data/planets/ochre/route.json:objectives[ochre_exit].text
+msgid "Clean 15% of Ochre"
+msgstr "把 Ochre 清理到 15%"
+
+#: data/ochre_route.json:objectives[ochre_exit].desc data/planets/ochre/route.json:objectives[ochre_exit].desc
+msgid "Help the crews clear the dust while WREN traces the signal."
+msgstr "趁 WREN 追踪信号时，帮各支队伍扫清尘土。"
+
+#: data/ochre_route.json:objectives[ochre_exit].lines data/planets/ochre/route.json:objectives[ochre_exit].lines
+msgid "There's a voice under the static. Let's see if we can get a fix on it."
+msgstr "杂音里有人说话。看看能不能找到信号源。"
 
 #: data/outposts.json:levels[0].name
 msgid "Weigh Station"
@@ -16739,6 +16816,38 @@ msgstr "方舟信标"
 #: data/research.json:nodes[ark_beacon].desc
 msgid "Optional study of the ark's signal. You can fly home without it."
 msgstr "关于方舟信号的可选研究。即使不做这项研究也能回家。"
+
+#: data/rime_route.json:objectives[rime_camp].text data/planets/rime/route.json:objectives[rime_camp].text
+msgid "Clean 3 hexes on Rime"
+msgstr "在 Rime 上清理 3 个六角格"
+
+#: data/rime_route.json:objectives[rime_camp].desc data/planets/rime/route.json:objectives[rime_camp].desc
+msgid "Follow the marker. Pick up all the trash in each hex."
+msgstr "跟着标记走。捡起每个六角格里的全部垃圾。"
+
+#: data/rime_route.json:objectives[rime_camp].lines data/planets/rime/route.json:objectives[rime_camp].lines
+msgid "I thought this moon had frozen solid. Look at that steam, Lumi."
+msgstr "我还以为这颗卫星早就冻透了。Lumi，快看那股蒸汽！"
+
+#: data/rime_route.json:objectives[rime_pipes].text data/planets/rime/route.json:objectives[rime_pipes].text
+msgid "Clean 10% of Rime"
+msgstr "把 Rime 清理到 10%"
+
+#: data/rime_route.json:objectives[rime_pipes].lines data/planets/rime/route.json:objectives[rime_pipes].lines
+msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
+msgstr "矿工们从冰层下取热。这些旧管道通往融冰厂。"
+
+#: data/rime_route.json:objectives[rime_exit].text data/planets/rime/route.json:objectives[rime_exit].text
+msgid "Clean 15% of Rime"
+msgstr "把 Rime 清理到 15%"
+
+#: data/rime_route.json:objectives[rime_exit].desc data/planets/rime/route.json:objectives[rime_exit].desc
+msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
+msgstr "清理标记六角格。达到 15% 后，我们就能飞往 Anvil。"
+
+#: data/rime_route.json:objectives[rime_exit].lines data/planets/rime/route.json:objectives[rime_exit].lines
+msgid "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bought enough heat for a whole city."
+msgstr "Lumi，玻璃又起雾了。再看看供暖账单。Anvil 买的热量够一整座城用。"
 
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"
@@ -20573,118 +20682,6 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀的世界，绿了。老吊车脚下开着花。账本合上了，{name}。这笔账，我们平了。"
 
-#: data/planets/anvil/route.json:objectives[anvil_gate].text
-msgid "Clean 3 hexes on Anvil"
-msgstr "在 Anvil 上清理 3 个六角格"
-
-#: data/planets/anvil/route.json:objectives[anvil_gate].desc
-msgid "Follow the marker. Clear all the trash from each hex."
-msgstr "跟着标记走。清除每个六角格里的全部垃圾。"
-
-#: data/planets/anvil/route.json:objectives[anvil_gate].lines
-msgid "The switchboard at Cinder Gate still has one live wire. It runs to the mill."
-msgstr "煤渣门的配电盘上还有一根线通着电。它一直通到轧钢厂。"
-
-#: data/planets/anvil/route.json:objectives[anvil_trail].text
-msgid "Clean 15% of Anvil"
-msgstr "把 Anvil 清理到 15%"
-
-#: data/planets/anvil/route.json:objectives[anvil_trail].desc data/planets/rime/route.json:objectives[rime_pipes].desc
-msgid "Clean marked hexes near any base. Your robots help too."
-msgstr "清理任意基地附近的标记六角格。机器人也会帮忙。"
-
-#: data/planets/anvil/route.json:objectives[anvil_trail].lines
-msgid "This is where they sent the heat from Rime. The cooling towers need clean water."
-msgstr "原来他们把 Rime 的热量送到了这里。冷却塔需要干净的水。"
-
-#: data/planets/anvil/route.json:objectives[anvil_power].text
-msgid "Clean 50% of Anvil"
-msgstr "把 Anvil 清理到 50%"
-
-#: data/planets/anvil/route.json:objectives[anvil_power].desc
-msgid "Clear marked hexes with your crew to power the drive home."
-msgstr "和队伍一起清理标记六角格，为返航推进器供能。"
-
-#: data/planets/anvil/route.json:objectives[anvil_power].lines
-msgid "The last furnace is quiet. Let's put that power into our drive."
-msgstr "最后一座熔炉也安静了。用这些电给推进器供能吧。"
-
-#: data/planets/anvil/route.json:objectives[anvil_restore].text
-msgid "Finish cleaning Anvil"
-msgstr "把 Anvil 全部清理干净"
-
-#: data/planets/anvil/route.json:objectives[anvil_restore].desc
-msgid "Finish the marked hexes. We need all five worlds clean to fly home."
-msgstr "清理完标记六角格。五个星球都干净了，我们才能飞回家。"
-
-#: data/planets/ochre/route.json:objectives[ochre_depot].text
-msgid "Clean 3 hexes on Ochre"
-msgstr "在 Ochre 上清理 3 个六角格"
-
-#: data/planets/ochre/route.json:objectives[ochre_depot].desc
-msgid "Clear the old depot so we can trace the miners' tracks."
-msgstr "清理旧运输站，我们就能循着矿工留下的痕迹往前走。"
-
-#: data/planets/ochre/route.json:objectives[ochre_depot].lines
-msgid "A trail of slag leads from the depot to a wheel as tall as a house."
-msgstr "矿渣从旧运输站一路散落到巨轮旁。那轮子足有一栋房子那么高。"
-
-#: data/planets/ochre/route.json:objectives[ochre_power].text
-msgid "Clean 10% of Ochre"
-msgstr "把 Ochre 清理到 10%"
-
-#: data/planets/ochre/route.json:objectives[ochre_power].desc
-msgid "Fly to new bases. Each one you wake cleans while you’re away."
-msgstr "飞往新基地。唤醒的基地会在你离开后继续清理。"
-
-#: data/planets/ochre/route.json:objectives[ochre_power].lines
-msgid "The spring’s flowing again, Lumi. That wind pump could help power our flight home."
-msgstr "Lumi，泉水又流起来了。那台风力水泵能为我们回家的航程供电。"
-
-#: data/planets/ochre/route.json:objectives[ochre_exit].text
-msgid "Clean 15% of Ochre"
-msgstr "把 Ochre 清理到 15%"
-
-#: data/planets/ochre/route.json:objectives[ochre_exit].desc
-msgid "Help the crews clear the dust while WREN traces the signal."
-msgstr "趁 WREN 追踪信号时，帮各支队伍扫清尘土。"
-
-#: data/planets/ochre/route.json:objectives[ochre_exit].lines
-msgid "There's a voice under the static. Let's see if we can get a fix on it."
-msgstr "杂音里有人说话。看看能不能找到信号源。"
-
-#: data/planets/rime/route.json:objectives[rime_camp].text
-msgid "Clean 3 hexes on Rime"
-msgstr "在 Rime 上清理 3 个六角格"
-
-#: data/planets/rime/route.json:objectives[rime_camp].desc
-msgid "Follow the marker. Pick up all the trash in each hex."
-msgstr "跟着标记走。捡起每个六角格里的全部垃圾。"
-
-#: data/planets/rime/route.json:objectives[rime_camp].lines
-msgid "I thought this moon had frozen solid. Look at that steam, Lumi."
-msgstr "我还以为这颗卫星早就冻透了。Lumi，快看那股蒸汽！"
-
-#: data/planets/rime/route.json:objectives[rime_pipes].text
-msgid "Clean 10% of Rime"
-msgstr "把 Rime 清理到 10%"
-
-#: data/planets/rime/route.json:objectives[rime_pipes].lines
-msgid "The miners took heat from under the ice. The old pipes lead to Melt Works."
-msgstr "矿工们从冰层下取热。这些旧管道通往融冰厂。"
-
-#: data/planets/rime/route.json:objectives[rime_exit].text
-msgid "Clean 15% of Rime"
-msgstr "把 Rime 清理到 15%"
-
-#: data/planets/rime/route.json:objectives[rime_exit].desc
-msgid "Clear the marked hexes. At 15%, we can fly to Anvil."
-msgstr "清理标记六角格。达到 15% 后，我们就能飞往 Anvil。"
-
-#: data/planets/rime/route.json:objectives[rime_exit].lines
-msgid "The glass is fogging up again, Lumi. And look at the heat bill. Anvil bought enough heat for a whole city."
-msgstr "Lumi，玻璃又起雾了。再看看供暖账单。Anvil 买的热量够一整座城用。"
-
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"
 msgstr "清理着陆平台周围"
@@ -20848,6 +20845,15 @@ msgstr "把 Tidewell 清理到 30%"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell 达到 30%"
+
+#~ msgid "Move closer to the workbench."
+#~ msgstr "再靠近工作台一些。"
+
+#~ msgid "Upgrades need a workbench. Head back to the base."
+#~ msgstr "升级需要工作台。回基地去吧。"
+
+#~ msgid "workbench"
+#~ msgstr "工作台"
 
 #~ msgid "Command view"
 #~ msgstr "指挥视图"

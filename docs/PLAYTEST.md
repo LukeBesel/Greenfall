@@ -63,8 +63,8 @@ Extract the whole `Greenfall-491b38d6.zip` folder. Keep `Greenfall.pck` beside t
 | Zoom | Trackpad pinch or mouse wheel | LB / RB |
 | Juno's scan | F | Left trigger |
 | Juno: robots, goals, music, Codex, upgrades, map | J, then the tabs (click or number keys) | Back / Select, then the triggers |
-| Upgrades (at the workbench) | Tab or U | Y |
-| Survey hologram (planet map) | M | Juno's Map tab |
+| Upgrades (at the workbench) | E | A |
+| Survey hologram (planet map) | Tab | Y |
 | Lens view | V | Right stick click |
 | Photo mode | Juno's Photo tab or the pause menu | Pause menu |
 | Pause / settings | Esc | Start |
@@ -88,7 +88,7 @@ On Mac, try panning with WASD and then sliding one finger slowly across the trac
 - During the intro, **Space** pauses or resumes and **Esc** skips. Clean your first hex, press a bale, and sell it on the scale.
 - Buy an upgrade at the workbench in the shack.
 - Hire a Scoopie and a Haul Bug at the Bot Bay, then press **J** and choose **Robots**. Pick the cleaners and drag over hexes to send them there.
-- Open the map with **M**. Look for the two banks of the Wend and the next yard. Take the service road to Garden Row and hold **Shift** to boost once the road opens up. Your crew keeps selling bales while you travel.
+- Open the map with **Tab**. Look for the two banks of the Wend and the next yard. Take the service road to Garden Row and hold **Shift** to boost once the road opens up. Your crew keeps selling bales while you travel.
 - At the rocket, press **E** to open the flight list. Use the arrow keys to select a stop, then **Return** on Mac or **Enter** on PC to confirm. You can also click **Fly**. On Mac, when Verdance needs the Deep Drill, **Return** opens the planet map. Choose **Bases on this planet** if you want a local flight.
 - Wake the Gantry Crane and check the Fabricator price at the workbench. The table and each worker cost money separately. Buy the table, go to **Bot Bay → Fabricator** and start the line. The reserve starts on. Watch the first automatic worker head to its job.
 - Settings (Esc, then Settings) covers volume, quality, fullscreen, mouse sensitivity and more.

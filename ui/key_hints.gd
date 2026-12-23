@@ -1,8 +1,7 @@
 class_name KeyHints
 extends PanelContainer
-## [onboard] The key-hint strip: a soft dark pill with key caps ("M  map   J  Juno ..."), large
-## enough to read over any scene. Visible by default. Hold Tab away from the
-## workbench to peek even when disabled. Pause also shows the full list.
+## [onboard] The key-hint strip: a soft dark pill with key caps ("Tab  map   J  Juno ..."), large
+## enough to read over any scene. Visible by default. Pause shows the full list.
 ## [prompts] The caps are PromptGlyphs, the same badges as every other prompt (keycaps, the mouse,
 ## the pad family's buttons). An action with no binding on the device in use is left out. It
 ## rebuilds at once on a device switch or a rebind, and fades in and out, never pops.
@@ -17,7 +16,7 @@ const KEY_PX: int = 13
 const SHORT: Array = [["open_globe", "map"], ["open_juno", "Juno"], ["lens_view", "lens"]]
 const FULL: Array = [
 	["scoop", "scoop"], ["cube", "press bale"], ["interact", "use"], ["drop", "drop"], ["jump", "jump"],
-	["tool_scoop", "tools"], ["open_upgrades", "workbench"], ["open_globe", "map"],
+	["tool_scoop", "tools"], ["open_globe", "map"],
 	["open_juno", "Juno"], ["lens_view", "lens"],
 ]
 # l10n:end
@@ -27,7 +26,7 @@ const FULL: Array = [
 ## so the HUD key strip stayed English. Naming them in tr() calls puts them in the catalog.
 func _catalog_names() -> Array:
 	return [tr("map"), tr("Juno"), tr("lens"), tr("goals"), tr("scoop"), tr("use"), tr("drop"),
-		tr("workbench"), tr("jump")]
+		tr("jump")]
 
 var mode: int = Mode.HUD
 var world: Node
@@ -91,11 +90,6 @@ func _on_settings() -> void:
 	_pick_compact()
 	if _signature() != _sig:
 		_rebuild()
-
-
-## Show the full list for a few seconds (Tab tapped away from the workbench).
-func peek(seconds: float = 3.0) -> void:
-	_peek = maxf(_peek, seconds)
 
 
 ## Pure: should the HUD strip show?
@@ -270,10 +264,8 @@ func _process(delta: float) -> void:
 		visible = false
 		return
 	_peek = maxf(0.0, _peek - delta)
-	if DevHooks.has("hints-full"):  # dev: the held-Tab list (shots)
+	if DevHooks.has("hints-full"):  # dev: the full list (shots)
 		_peek = 1.0
-	if Input.is_action_pressed("open_upgrades") and not _bench_or_modal():
-		_peek = maxf(_peek, 0.3)
 	var peeking: bool = _peek > 0.0
 	if peeking != _full:
 		_full = peeking
@@ -289,11 +281,3 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED and mode == Mode.HUD:
 		_alpha = 0.0
 		visible = false
-
-
-func _bench_or_modal() -> bool:
-	if world == null:
-		return true
-	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
-		return true
-	return world.has_method("near_bench") and bool(world.call("near_bench"))

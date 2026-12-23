@@ -9,8 +9,7 @@ extends CanvasLayer
 ##                 above it the interact prompt and a contextual readout (hex %, part signal,
 ##                 carried bales) that only shows while relevant
 ##   bottom-left   one notification stack for toasts, achievements and story lines (ui/notify_stack.gd)
-##   bottom-right  key hints in a readable pill (ui/key_hints.gd): the first minutes, Full mode, or
-##                 while Tab is held away from the workbench [onboard]
+##   bottom-right  key hints in a readable pill (ui/key_hints.gd): the first minutes or Full mode [onboard]
 ## Settings.hud_mode: FULL (no auto-fade), MINIMAL (default: extras fade after a few seconds without
 ## change), HIDDEN (only prompts and notifications).
 ## [hudpro] Every corner keeps HudReadable.SAFE from the screen edge and, on screens wider than
@@ -422,11 +421,6 @@ func guide_panels() -> Array[Rect2]:
 		if home.has_area():
 			panels.append(home)
 	return panels
-
-
-## [onboard] Tab away from the workbench: the full key list for a few seconds (scenes/slice.gd).
-func peek_hints() -> void:
-	_hints.peek(3.0)
 
 
 func _apply_mode() -> void:

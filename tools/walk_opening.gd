@@ -288,8 +288,6 @@ static func _key_strip() -> void:
 		_check(Settings.last_input_pad, "controller input switches the prompts")
 	for it: Array in KeyHints.SHORT:
 		var action := str(it[0])
-		if _pad and not PromptGlyph.has_binding(action, true):
-			continue  # the strip leaves it out: the map is a tab of Juno's there
 		var ev := _event(action)
 		var key := ""
 		if _pad and ev != null:
@@ -1808,9 +1806,9 @@ static func _close_bench() -> void:
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
 	if not scr.is_open:
 		return
-	await _tap("open_upgrades")  # Tab on the keyboard, Y on a pad
+	await _tap("open_globe")  # Tab on the keyboard, Y on a pad
 	await _secs(0.6)
-	_check(not scr.is_open and _input_on(), "bench: %s closes it and Lumi moves again" % Settings.glyph("open_upgrades"))
+	_check(not scr.is_open and _input_on(), "bench: %s closes it and Lumi moves again" % Settings.glyph("open_globe"))
 
 
 static func _ld(site: int = -1) -> ListDetail:
@@ -1883,9 +1881,9 @@ static func _close_bay(site: int = -1) -> void:
 	var bay: BotBay = BotBay.of(_w, str(site)) if site >= 0 else BotBay.of(_w)
 	if bay == null or not bay.is_open():
 		return
-	await _tap("open_upgrades")
+	await _tap("open_globe")
 	await _secs(0.6)
-	_check(not bay.is_open() and _input_on(), "Bot Bay: %s closes it and Lumi moves again" % Settings.glyph("open_upgrades"))
+	_check(not bay.is_open() and _input_on(), "Bot Bay: %s closes it and Lumi moves again" % Settings.glyph("open_globe"))
 
 
 static func _sel(ld: ListDetail) -> String:

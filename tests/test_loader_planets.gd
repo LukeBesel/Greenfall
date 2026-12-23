@@ -323,7 +323,7 @@ func test_continue_and_flight_block_hidden_overlays_only_until_fade_ends() -> vo
 	for destination in ["", "Ochre"]:
 		layer.flight_destination = destination
 		layer.active = true
-		for action in ["open_juno", "open_upgrades", "pause", "lens_view"]:
+		for action in ["open_juno", "open_globe", "pause", "lens_view"]:
 			key.action = action
 			key.pressed = true
 			assert_true(layer.blocks_shortcut(key), action)

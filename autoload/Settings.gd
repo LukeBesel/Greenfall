@@ -16,7 +16,7 @@ const REBINDABLE: Array = [
 	["move_left", "Move left"], ["move_right", "Move right"],
 	["scoop", "Pick up trash"], ["cube", "Make a bale"], ["interact", "Interact"], ["drop", "Drop"],
 	["tool_scoop", "Tool: scoop"], ["tool_plant", "Tool: plant"], ["tool_water", "Tool: water"],
-	["open_upgrades", "Upgrades"], ["open_juno", "Open Juno"], ["open_globe", "Map"],
+	["open_juno", "Open Juno"], ["open_globe", "Map"],
 	["lens_view", "Lens view"], ["pause", "Pause"],
 	["zoom_in", "Zoom in"], ["zoom_out", "Zoom out"],
 	["glim_scan", "Juno: scan"],  # [buddy]
@@ -304,12 +304,11 @@ func _register_default_actions() -> void:
 		"cube": [_mouse(MOUSE_BUTTON_RIGHT), _key(KEY_C), _joy(JOY_BUTTON_X)],
 		"interact": [_key(KEY_E), _joy(JOY_BUTTON_A)],
 		"drop": [_key(KEY_Q), _joy(JOY_BUTTON_B)],
-		"open_upgrades": [_key(KEY_TAB), _key(KEY_U), _joy(JOY_BUTTON_Y)],
 		"pause": [_key(KEY_ESCAPE), _joy(JOY_BUTTON_START)],
 		"zoom_in": [_mouse(MOUSE_BUTTON_WHEEL_UP), _joy(JOY_BUTTON_RIGHT_SHOULDER)],
 		"zoom_out": [_mouse(MOUSE_BUTTON_WHEEL_DOWN), _joy(JOY_BUTTON_LEFT_SHOULDER)],
 		"lens_view": [_key(KEY_V), _joy(JOY_BUTTON_RIGHT_STICK)],
-		"open_globe": [_key(KEY_M)],  # (a controller has it on Juno's Map tab)
+		"open_globe": [_key(KEY_TAB), _joy(JOY_BUTTON_Y)],  # Lucas, 22 Dec: the map is on Tab (it was M); the key also shuts the bench screens
 		"open_juno": [_key(KEY_J), _joy(JOY_BUTTON_BACK)],  # the one way into the robots, goals, music, Codex and upgrades (ui/juno_hub.gd)
 		"tool_scoop": [_key(KEY_1), _joy(JOY_BUTTON_DPAD_UP)],
 		"tool_plant": [_key(KEY_2), _joy(JOY_BUTTON_DPAD_LEFT)],
@@ -455,6 +454,7 @@ func load_settings() -> void:
 				_set_events(action, evs)
 	_drop_space_from_old_scoop()
 	_move_keys_to_juno(cfg)
+	_yield_map_keys()
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
 	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
@@ -648,6 +648,20 @@ func _drop_space_from_old_scoop() -> void:
 	_set_events("scoop", evs)
 	print("[settings] Space left the saved scoop binding (it is the hop now)")
 	save_settings()
+
+
+## The map moved from M to Tab, and to Y on a controller. A player who gave either to something else
+## keeps it there: the map's key then stays on M.
+func _yield_map_keys() -> void:
+	if _overrides.has("open_globe"):
+		return
+	var evs: Array[InputEvent] = []
+	for ev: InputEvent in _defaults["open_globe"]:
+		if find_conflict("open_globe", ev) == "":
+			evs.append(ev)
+		elif ev is InputEventKey and find_conflict("open_globe", _key(KEY_M)) == "":
+			evs.append(_key(KEY_M))
+	_set_events("open_globe", evs)
 
 
 ## Settings saved before Juno had the one button. A key or controller button the player chose for
