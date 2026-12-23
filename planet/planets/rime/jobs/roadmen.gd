@@ -548,6 +548,8 @@ func _dress(s: Stand) -> void:
 		var ball: MeshInstance3D = Props.ball(k + s.k)
 		s.marker.add_child(ball)
 		ball.transform = seats[k]
+		if int(_needs(s)[k][2]) > 0:
+			Props.slate(k + s.k, ball)
 	for f: int in int(kept["on"]):
 		var kind: String = s.of["finds"][f]
 		var on := Node3D.new()
@@ -713,6 +715,11 @@ func _tidy(s: Stand, away: float) -> void:
 				view.call("move_piece", pid, field.piece_pos[pid])
 			for pid: int in r[1]:
 				view.call("hide_piece", pid)
+		var orbit: SliceOrbit = world.get("orbit") as SliceOrbit
+		if orbit != null and not (r[1] as PackedInt32Array).is_empty() and field.check_clean(c):
+			orbit.globe.write_cell(c)  # what had no room was its last, as in StartJunkTidy
+			orbit.globe.junk_view.refresh_hex(c, true)
+			orbit.on_hex_clean(c, true)
 		s.untidy.erase(c)
 		return
 
@@ -933,6 +940,6 @@ func stage_shots() -> Array:
 	var n: Dictionary = see.call(a, Vector3(-9.0, 3.4, 9.0), Vector3(20.0, 0.8, 0.0))
 	n.merge({"name": "night", "night": true})
 	out.append(n)
-	var far: Dictionary = {"name": "night_far", "night": true, "eye": base_point(0.0, -14.0) + pad().normalized() * 14.0, "look": a.root.global_position}
+	var far: Dictionary = {"name": "night_far", "night": true, "eye": base_point(20.0, -8.0) + pad().normalized() * 9.0, "look": a.root.global_position}
 	out.append(far)
 	return out

@@ -13,6 +13,7 @@ const ROLL_GRIP: float = 1.1  # m/s2 a rolling ball loses at once, and more the 
 const GRIP_MORE: float = 1.6
 const DOWNHILL: float = 5.5
 const FLAT_ENOUGH: float = 0.07  # a gentler slope than this moves no ball
+const PRESSED: float = 0.76  # set and patted down, a ball is this flat: a cairn's block of snow
 const TOP_MS: float = 5.6
 
 
@@ -185,13 +186,13 @@ static func seats(radii: Array) -> Array[float]:
 	var y: float = 0.0
 	for k: int in radii.size():
 		var r: float = float(radii[k])
-		y = r * 0.9 if k == 0 else y + float(radii[k - 1]) * 0.8 + r * 0.8
+		y = r * PRESSED * 0.92 if k == 0 else y + (float(radii[k - 1]) + r) * PRESSED * 0.9 + 0.03
 		out.append(y)
 	return out
 
 
 static func top_of(radii: Array) -> float:
-	return 0.0 if radii.is_empty() else seats(radii)[-1] + float(radii[-1]) * 0.93
+	return 0.0 if radii.is_empty() else seats(radii)[-1] + float(radii[-1]) * PRESSED * 0.95
 
 
 ## The place to fill next: [column, place in it], or [] when all are up. The bottoms first.

@@ -23,6 +23,9 @@ static func kit(seed_: int) -> KitMesh.Builder:
 
 static func shown(b: KitMesh.Builder, parent: Node3D, shadow: bool = true) -> MeshInstance3D:
 	var mi: MeshInstance3D = KitMesh.instance(b, "repaired", true)
+	for k: int in mi.mesh.get_surface_count():
+		if (mi.mesh as ArrayMesh).surface_get_name(k) == "snow":
+			mi.set_surface_override_material(k, _bank_mat())
 	if not shadow:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(mi)
@@ -77,7 +80,7 @@ static func lump(k: int, amp: float, segs: int = 14, rings: int = 9) -> ArrayMes
 static func snow_mat() -> StandardMaterial3D:
 	if not _kept.has("snow"):
 		var s := StandardMaterial3D.new()
-		s.albedo_color = Color(0.7, 0.76, 0.85)
+		s.albedo_color = Color(0.78, 0.84, 0.92)
 		s.vertex_color_use_as_albedo = true
 		s.albedo_texture = AssetLib.tex("snow_02", "diff")
 		s.normal_enabled = true
@@ -90,11 +93,28 @@ static func snow_mat() -> StandardMaterial3D:
 	return _kept["snow"]
 
 
+## Banks and heaps: the same snow, without the balls' grey patches.
+static func _bank_mat() -> StandardMaterial3D:
+	if not _kept.has("bank"):
+		var s: StandardMaterial3D = snow_mat().duplicate()
+		s.vertex_color_use_as_albedo = false
+		s.albedo_color = Color(0.66, 0.73, 0.84)
+		_kept["bank"] = s
+	return _kept["bank"]
+
+
 static func ball(k: int) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.mesh = lump(k % 4, 0.13, 26, 16)
 	mi.material_override = snow_mat()
 	return mi
+
+
+## The flat stone under every ball but the lowest, as in a cairn. A child of the ball, in its size.
+static func slate(k: int, under: Node3D) -> void:
+	var b: KitMesh.Builder = kit(60 + k)
+	TideProps.add_mesh(b, "paint:#59636e", lump(k % 5, 0.3, 11, 6), Transform3D(Basis.from_scale(Vector3(0.98, 0.1, 0.86)), Vector3(0.05, -0.95, 0.03)))
+	shown(b, under)
 
 
 static func _lay(b: KitMesh.Builder, key: String, k: int, at: Vector3, size: Vector3, yaw: float = 0.0) -> void:
@@ -163,12 +183,12 @@ static func yard(stand: Dictionary, k: int, snow: Snow, done: bool, parent: Node
 		b.rod(m("orange"), from.lerp(to, 0.8), from.lerp(to, 0.96), 0.08, 6)
 		_lay(b, m("snow"), q + k, from.lerp(to, 0.3), Vector3(0.7, 0.16, 0.42), a)
 	# Low banks where the drifts begin; open to the road.
-	for q: int in 22:
-		var a: float = TAU * q / 22.0 + rng.randf_range(-0.05, 0.05)
+	for q: int in 34:
+		var a: float = TAU * q / 34.0 + rng.randf_range(-0.05, 0.05)
 		var p := Vector2(cos(a), sin(a)) * (11.9 + rng.randf_range(-0.1, 0.3))
 		if p.y > 3.6:
 			continue
-		_lay(b, m("snow"), q + k, Vector3(p.x, snow.height(p) - 0.12, p.y), Vector3(1.9, rng.randf_range(0.4, 0.75), 0.85), -a + PI * 0.5)
+		_lay(b, m("snow"), q + k, Vector3(p.x, snow.height(p) - 0.12, p.y), Vector3(1.9, rng.randf_range(0.45, 0.8), 1.0), -a + PI * 0.5)
 	if not done:
 		var h := Vector3(HEAP.x, snow.height(HEAP), HEAP.y)
 		_lay(b, m("snow"), k, h + Vector3(0, 0.05, 0), Vector3(1.05, 0.62, 0.95), k * 1.1)
@@ -298,7 +318,7 @@ static func find(kind: String, parent: Node3D, lit: bool = false, hung: bool = f
 			b.rod(m("steel"), Vector3(0, 0.1, 0), Vector3(0, -0.13, 0), 0.02, 5)
 		"sign":
 			var up := Basis(Vector3.RIGHT, PI * 0.5)
-			b.cyl(m("cream"), 0.62, 0.05, Transform3D(up, Vector3(0, 0.62, -0.03)), 0.015, 28)
+			b.cyl("paint:#2f4a61", 0.62, 0.05, Transform3D(up, Vector3(0, 0.62, -0.03)), 0.015, 28)
 			b.cyl(m("orange"), 0.66, 0.035, Transform3D(up, Vector3(0, 0.62, -0.045)), 0.01, 28)
 			b.decal("arrow", Vector2(0.78, 0.78), Transform3D(Basis(), Vector3(0, 0.62, 0.022)))
 			b.box(m("steel"), Vector3(0.1, 0.9, 0.04), KitMesh.xf(Vector3(0, 0.62, -0.075)), 0.01)
@@ -336,9 +356,9 @@ static func seats(stand: Dictionary, up: Array, snow: Snow) -> Array[Transform3D
 		var ring: Vector2 = rings[at[0]]
 		var y: float = Snow.seats(by[at[0]])[at[1]]
 		var tilt := Basis(Vector3.BACK, -LEAN if stand.has("lean") else 0.0)
-		var turn := Basis(Vector3(0.3, 1.0, 0.2).normalized(), k * 1.9 + 0.6)
+		var turn := Basis(Vector3.UP, k * 1.9 + 0.6)
 		var sway := Vector3(sin(k * 2.7), 0, cos(k * 3.9)) * 0.03 * float(at[1])
-		out.append(Transform3D(tilt * turn * Basis.from_scale(Vector3.ONE * float(up[k])), Vector3(ring.x, snow.height(ring), ring.y) + tilt * Vector3(0, y, 0) + sway))
+		out.append(Transform3D(tilt * turn * Basis.from_scale(Vector3(1.04, Snow.PRESSED, 1.04) * float(up[k])), Vector3(ring.x, snow.height(ring), ring.y) + tilt * Vector3(0, y, 0) + sway))
 	return out
 
 
@@ -410,7 +430,7 @@ static func glow() -> MeshInstance3D:
 		_kept["glow"] = mat
 	var mi := MeshInstance3D.new()
 	var q := QuadMesh.new()
-	q.size = Vector2(2.4, 2.4)
+	q.size = Vector2(3.0, 3.0)
 	mi.mesh = q
 	mi.material_override = _kept["glow"]
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
