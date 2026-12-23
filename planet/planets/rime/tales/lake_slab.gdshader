@@ -6,8 +6,8 @@ render_mode diffuse_burley, specular_schlick_ggx;
 
 #include "res://planet/planets/rime/tales/lake_noise.gdshaderinc"
 
-uniform vec3 deep : source_color = vec3(0.045, 0.17, 0.29);
-uniform vec3 clear : source_color = vec3(0.24, 0.47, 0.6);
+uniform vec3 deep : source_color = vec3(0.07, 0.23, 0.36);
+uniform vec3 clear : source_color = vec3(0.33, 0.57, 0.7);
 uniform vec3 frost : source_color = vec3(0.82, 0.89, 0.95);
 
 varying vec3 lpos;
@@ -33,7 +33,7 @@ void fragment() {
 	col *= 0.86 + 0.2 * layer * COLOR.r + 0.12 * grit;
 	col = mix(col, frost, crack * 0.4);
 	float worn = smoothstep(0.35, 1.0, COLOR.r + (grit - 0.5) * 0.5 + (big - 0.5) * 0.7);
-	col = mix(col, frost * 0.9, worn * 0.6);
+	col = mix(col, frost * 0.85, worn * (0.25 + 0.4 * vnoise(p * 7.0)));
 	col = mix(col, frost * 0.8, fres * 0.3);
 	float top = smoothstep(0.5, 0.85, n.y + (big - 0.5) * 0.7 + (COLOR.b - 0.5) * 0.4);
 	col = mix(col, vec3(0.86, 0.91, 0.97) * (0.92 + 0.12 * grit), top);
@@ -43,5 +43,5 @@ void fragment() {
 	ROUGHNESS = mix(0.13 + 0.2 * grit + worn * 0.4, 0.88, max(top, foot * 0.6));
 	SPECULAR = 0.5;
 	// Light gathered by the slab leaves again at its broken edges.
-	EMISSION = clear * (0.02 + 0.05 * COLOR.r) * (1.0 - top);
+	EMISSION = clear * (0.035 + 0.07 * COLOR.r) * (1.0 - top);
 }

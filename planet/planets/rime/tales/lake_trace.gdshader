@@ -1,7 +1,7 @@
 shader_type spatial;
 // The marks Lumi's blades leave (lake_props.gd trace(), set_trace()): two thin scratches with a little
 // shaved ice beside them. UV = (metres along, metres across), COLOR.a = how fresh.
-render_mode blend_mix, depth_draw_never, cull_disabled, diffuse_burley, specular_schlick_ggx, shadows_disabled;
+render_mode blend_mix, depth_draw_never, cull_disabled, diffuse_burley, specular_schlick_ggx;
 
 #include "res://planet/planets/rime/tales/lake_noise.gdshaderinc"
 
@@ -18,6 +18,6 @@ void fragment() {
 	ALBEDO = vec3(0.88, 0.95, 1.0);
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.3;
-	EMISSION = vec3(0.1, 0.16, 0.2) * cut * COLOR.a;
-	ALPHA = clamp(cut * 0.85 + shaved * 0.45, 0.0, 1.0) * press * COLOR.a;
+	EMISSION = vec3(0.03, 0.05, 0.065) * COLOR.a;
+	ALPHA = clamp(cut * 0.5 + shaved * 0.4, 0.0, 1.0) * press * COLOR.a;
 }

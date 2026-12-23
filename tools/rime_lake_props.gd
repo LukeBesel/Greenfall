@@ -19,6 +19,7 @@ var _line2: MeshInstance3D
 var _channel: MeshInstance3D
 var _dress: Node3D
 var _lumi: Node3D
+var _sun: DirectionalLight3D
 
 
 func _ready() -> void:
@@ -101,7 +102,8 @@ func _go() -> void:
 	var on := func(a: float, r: float, y: float) -> Vector3: return Vector3(cos(a) * r, y, sin(a) * r)
 	var shots: Array = [
 		["play", Vector3(0, 6.0, 14.5), Vector3(0, 0.3, 0), func() -> void: Props.set_line(_line, done, 0.0)],
-		["line", Vector3(-3.0, 2.0, 7.4), Vector3(-1.4, 0, 3.6), func() -> void: Props.set_line(_line, done, 1.0)],
+		["line", Vector3(-5.4, 1.5, 6.4), Vector3(-6, 0, 4.45), func() -> void: Props.set_line(_line, done, 0.0)],
+		["hint", Vector3(3.4, 3.4, 5.6), Vector3(3.2, 0, 1.2), func() -> void: Props.set_line(_line, done, 1.0)],
 		["fresh", Vector3(1.5, 4.2, 9.0), Vector3(1.5, 0, 2.0), func() -> void: Props.set_line(_line, PackedByteArray([1, 1, 1, 1, 1, 1, 1, 0, 0, 0]), 0.0)],
 		["rack", Vector3(-5.0, 1.7, 13.4), Vector3(-5.9, 1.0, 10), null],
 		["bench", Vector3(-1.3, 1.5, 13.6), Vector3(-2.2, 0.7, 11), null],
@@ -119,6 +121,7 @@ func _go() -> void:
 		["boat", on.call(spots["boat"] + 0.1, R - 5.5, 2.3), on.call(spots["boat"] + 0.03, R, 0.4), null],
 		["break", on.call(spots["windbreak"] + 0.06, R - 4.0, 1.7), on.call(spots["windbreak"], R + 1, 0.9), null],
 		["shore", on.call(spots["boat"] - 0.2, R - 14.0, 5.5), on.call(spots["boat"] - 0.2, R, 0.3), null],
+		["high", Vector3(-2.0, 6.0, 12.5), Vector3(-1.5, 0.3, 0), func() -> void: _sun.rotation_degrees.x = -40.0],
 	]
 	var only: PackedStringArray = DevHooks.get_s("only", "").split(",", false)
 	await get_tree().create_timer(1.0).timeout
@@ -187,11 +190,12 @@ func _light() -> void:
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-38.0, 140.0, 0.0)
+	sun.rotation_degrees = Vector3(-4.0, 140.0, 0.0)  # as low as it stands over the stage's ices
 	sun.light_color = RimeEnv.GIANTSHINE_COLOR
 	sun.light_energy = 1.05
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 220.0
+	_sun = sun
 	add_child(sun)
 	Settings.apply_render_quality(env, get_viewport())
 	Settings.apply_sun_quality(sun)

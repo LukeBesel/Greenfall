@@ -1,7 +1,7 @@
 shader_type spatial;
 // The inside of an old auger hole (lake_props.gd hole()): a disc on the ice through which one looks down
 // a drilled shaft. thaw 0 = frozen over long ago, 1 = dark water with light under it.
-render_mode diffuse_burley, specular_schlick_ggx, shadows_disabled;
+render_mode diffuse_burley, specular_schlick_ggx;
 
 #include "res://planet/planets/rime/tales/lake_noise.gdshaderinc"
 
@@ -37,8 +37,8 @@ void fragment() {
 	float r = length(q) / radius;
 	vec2 slope = (vec2(vnoise(q * 9.0 + TIME * vec2(0.3, 0.1)), vnoise(q * 9.0 - TIME * vec2(0.1, 0.27) + 7.0)) - 0.5) * 0.14;
 	vec3 lid = mix(vec3(0.3, 0.46, 0.57), vec3(0.72, 0.82, 0.89), smoothstep(0.3, 0.75, fbm(q * 7.0) + (r - 0.6) * 0.5));
-	vec4 c = cells(q * 7.0);
-	lid = mix(lid, vec3(0.9, 0.95, 1.0), (1.0 - smoothstep(0.01, 0.05, c.x)) * 0.5);
+	float split = abs(q.x * 0.8 + q.y * 0.6 - (facet(q.y * 14.0) - 0.5) * 0.09);
+	lid = mix(lid, vec3(0.9, 0.95, 1.0), (1.0 - smoothstep(0.003, 0.012, split)) * 0.6);
 	vec3 water = vec3(0.005, 0.02, 0.03);
 	vec3 col = mix(lid, water, thaw);
 	vec3 n = normalize(vec3(slope.x, 1.0, slope.y) * vec3(thaw, 1.0, thaw));

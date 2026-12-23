@@ -87,7 +87,7 @@ static func heap(size: float) -> Node3D:
 	var n: Node3D = _prop("heap%d" % k, _build_heap.bind(k * 0.5, k))
 	n.scale = Vector3.ONE * (size / (k * 0.5))
 	var s: float = k * 0.5
-	return _solid(n, [[Transform3D(Basis(), Vector3(0, s * 0.14, 0)), Vector3(s * 0.72, s * 0.34, s * 0.62)]])
+	return _solid(n, [[Transform3D(Basis(), Vector3(0, s * 0.11, 0)), Vector3(s * 0.72, s * 0.26, s * 0.62)]])
 
 
 ## Tilted slabs of ice shoved up along the points, at most 0.9 m high.
@@ -118,13 +118,14 @@ static func dress(ice_radius: float, seed: int) -> Node3D:
 	n.set_meta("spots", spots)
 	# The boat lies along the shore, half on the bank, its stem a little to the middle.
 	var boat: Node3D = _solid(_prop("boat", _build_boat), [[Transform3D(Basis(), Vector3(0, 0.45, 0)), Vector3(1.5, 0.95, 4.4)]])
-	_cloth(boat, "tarp", Vector3(0.0, 0.98, -0.75), 0.0)
-	_place(n, solids, boat, a0, ice_radius + 0.15, PI * 0.5 + 0.12, Vector3(0.05, 0.0, 0.07))
+	_place(n, solids, boat, a0, ice_radius + 0.15, PI * 0.5 + 0.12, Vector3(0.05, 0.0, 0.07), -0.27)
 	var moor: Node3D = _solid(_prop("mooring", _build_mooring), [[Transform3D(Basis(), Vector3(-1.1, 0.5, 0)), Vector3(0.3, 1.1, 0.3)], [Transform3D(Basis(), Vector3(1.1, 0.5, 0.1)), Vector3(0.3, 1.1, 0.3)]])
 	_place(n, solids, moor, spots["mooring"], ice_radius - 0.6, 0.0)
 	var hut: Node3D = _solid(_prop("windbreak", _build_windbreak), [[Transform3D(Basis(), Vector3(0, 0.95, -0.62)), Vector3(2.6, 2.0, 0.25)],
 		[Transform3D(Basis(), Vector3(-1.2, 0.85, 0)), Vector3(0.22, 1.8, 1.4)], [Transform3D(Basis(), Vector3(1.2, 0.85, 0)), Vector3(0.22, 1.8, 1.4)]])
 	_lamp_glow(hut, Vector3(0.78, 1.36, 0.3), 0.8, 1.9)
+	_pool(hut, Vector3(0.5, 0, 0), 1.0, Color(1.0, 0.56, 0.24), 0.3)
+	(hut.get_child(-1) as Node3D).transform = Transform3D(Basis(Vector3.RIGHT, PI * 0.5) * Basis.from_scale(Vector3(0.95, 1, 0.9)), Vector3(0.3, 1.05, -0.625))
 	_place(n, solids, hut, spots["windbreak"], ice_radius + 1.0, 0.0)
 	var taken: Array[float] = [a0, spots["mooring"], spots["windbreak"]]
 	var room: Array[float] = [3.4, 2.4, 2.4]
@@ -450,12 +451,23 @@ static func _solid(n: Node3D, boxes: Array) -> Node3D:
 static func _bake(b: KitMesh.Builder) -> ArrayMesh:
 	var m: ArrayMesh = b.commit()
 	for s: int in m.get_surface_count():
-		m.surface_set_material(s, _slab_mat() if m.surface_get_name(s) == "slab" else (Ice.snow() if m.surface_get_name(s) == "snow" else KitMat.for_key(m.surface_get_name(s), b.state)))
+		m.surface_set_material(s, _slab_mat() if m.surface_get_name(s) == "slab" else (_snow_mat() if m.surface_get_name(s) == "snow" else KitMat.for_key(m.surface_get_name(s), b.state)))
 	return m
 
 
 static func _b(seed: int, state: String = "repaired") -> KitMesh.Builder:
 	return KitMesh.Builder.new(seed, {}, state)
+
+
+## The bank's snow (ice.gd snow()), laid from all sides: these meshes carry no tangents.
+static func _snow_mat() -> Material:
+	return _mat("snow", func() -> Material:
+		var m: StandardMaterial3D = Ice.snow().duplicate()
+		m.uv1_triplanar = true
+		m.uv1_scale = Vector3.ONE * 0.45
+		m.normal_scale = 0.7
+		m.albedo_color = Color(0.8, 0.9, 1.0)  # (a small heap in shade takes the giant's tan light: cooler)
+		return m)
 
 
 static func _slab_mat() -> Material:
@@ -543,7 +555,7 @@ static func _cloth(n: Node3D, kind: String, at: Vector3, yaw: float) -> void:
 static func _build_cloth(kind: String) -> ArrayMesh:
 	# length, width at the tie, width at the end, how far it droops (m), dye
 	var d: Array = {"strip": [0.62, 0.09, 0.12, 0.42, RUST_RED], "rag": [0.4, 0.1, 0.13, 0.36, FADED_BLUE], "pennant": [0.3, 0.17, 0.02, 0.05, RUST_RED],
-		"flag": [0.46, 0.27, 0.2, 0.12, RUST_RED], "tarp": [0.5, 0.3, 0.3, 0.45, FADED_BLUE]}[kind]
+		"flag": [0.46, 0.27, 0.2, 0.12, RUST_RED]}[kind]
 	const L := 8
 	const W := 3
 	var st := SurfaceTool.new()
@@ -635,7 +647,7 @@ static func _box(b: KitMesh.Builder, key: String, size: Vector3, at: Vector3, ro
 
 
 ## A thin board: 12 triangles.
-static func _slat(b: KitMesh.Builder, key: String, size: Vector3, at: Vector3, rot_deg: Vector3 = Vector3.ZERO) -> void:
+static func _slat(b: KitMesh.Builder, key: String, size: Vector3, at: Vector3, rot_deg: Vector3 = Vector3.ZERO, t: Transform3D = Transform3D.IDENTITY) -> void:
 	var k: String = "slat:%s" % size
 	if not _prims.has(k):
 		var h: Vector3 = size * 0.5
@@ -661,7 +673,14 @@ static func _slat(b: KitMesh.Builder, key: String, size: Vector3, at: Vector3, r
 				KitMesh._emit_tri(idx, base, base + 1, base + 2, v[base], v[base + 1], v[base + 2], nr)
 				KitMesh._emit_tri(idx, base, base + 2, base + 3, v[base], v[base + 2], v[base + 3], nr)
 		_prims[k] = [v, n, c, uv, idx]
-	b.add(key, _prims[k], KitMesh.xf(at, rot_deg))
+	b.add(key, _prims[k], t * KitMesh.xf(at, rot_deg))
+
+
+## A square stick between two points: 12 triangles.
+static func _stick(b: KitMesh.Builder, key: String, a: Vector3, c: Vector3, r: float) -> void:
+	var at: Transform3D = KitMesh.look_y(a, c - a)
+	at.origin = (a + c) * 0.5
+	_slat(b, key, Vector3.ONE, Vector3.ZERO, Vector3.ZERO, at * Transform3D(Basis.from_scale(Vector3(r * 1.8, a.distance_to(c) + r * 0.6, r * 1.8)), Vector3.ZERO))
 
 
 ## A round pole, thinner at the top.
@@ -695,13 +714,13 @@ static func _lantern(b: KitMesh.Builder, at: Vector3, lit: bool, s: float = 1.0)
 	for k: int in 4:
 		var a: float = TAU * (k + 0.5) / 4.0
 		var o := Vector3(cos(a), 0, sin(a)) * 0.064
-		b.rod(IRON, t * (o + Vector3(0, 0.015, 0)), t * (o + Vector3(0, 0.15, 0)), 0.0045 * s, 3)
+		_stick(b, IRON, t * (o + Vector3(0, 0.015, 0)), t * (o + Vector3(0, 0.15, 0)), 0.005 * s)
 	b.add("snow", KitMesh.lathe(PackedVector3Array([Vector3(0.07, 0.165, 0), Vector3(0.05, 0.196, 0), Vector3(0.0, 0.232, 0)]), 7), t)
 
 
 ## A low mound of snow round a foot, r metres.
 static func _mound(b: KitMesh.Builder, at: Vector3, r: float, h: float, seed: int, stretch: Vector3 = Vector3.ONE) -> void:
-	b.add("snow", _dome(seed, 12, 4), Transform3D(Basis(Vector3.UP, seed * 1.3) * Basis.from_scale(Vector3(r, h, r) * stretch), at))
+	b.add("snow", _dome(seed, 18 if r > 0.55 else 12, 6 if r > 0.55 else 4), Transform3D(Basis(Vector3.UP, seed * 1.3) * Basis.from_scale(Vector3(r, h, r) * stretch), at))
 
 
 ## An uneven dome, radius and height 1, its rim a little under y = 0.
@@ -720,7 +739,7 @@ static func _dome(seed: int, sides: int, rings: int) -> Array:
 	var h := func(x: float, z: float) -> float:
 		var a: float = atan2(z, x)
 		var r: float = sqrt(x * x + z * z) / (0.84 + 0.2 * nz.get_noise_2d(cos(a) * 1.4, sin(a) * 1.4 + 5.0))
-		return (0.5 + 0.5 * cos(minf(r, 1.0) * PI)) * (1.0 + 0.5 * nz.get_noise_2d(x * 1.6 + 9.0, z * 1.6)) - 0.05 * smoothstep(0.8, 1.1, r)
+		return pow(maxf(1.0 - r * r, 0.0), 1.45) * (1.0 + 0.3 * nz.get_noise_2d(x * 1.3 + 9.0, z * 1.3)) - 0.05 * smoothstep(0.8, 1.1, r)
 	for j: int in rings + 1:
 		var r: float = pow(float(j) / rings, 0.85) * 1.06
 		for k: int in sides:
@@ -748,12 +767,18 @@ static func _dome(seed: int, sides: int, rings: int) -> Array:
 # --- The props' meshes ------------------------------------------------------------------------------------------
 
 ## One old skate: a wooden sole, an iron blade that curls up in front, leather straps. Blade foot at y = 0.
-static func _skate(b: KitMesh.Builder, t: Transform3D, straps: bool = true) -> void:
-	b.add(PALE, _beam(Vector3(0.072, 0.034, 0.36), 0.01), t * KitMesh.xf(Vector3(0, 0.105, -0.03)))
-	b.add(PALE, _beam(Vector3(0.05, 0.03, 0.08), 0.01), t * KitMesh.xf(Vector3(0, 0.108, 0.18), Vector3(-9, 0, 0)))
+static func _skate(b: KitMesh.Builder, t: Transform3D, fine: bool = true) -> void:
+	if fine:
+		b.add(PALE, _beam(Vector3(0.076, 0.036, 0.37), 0.01), t * KitMesh.xf(Vector3(0, 0.106, -0.03)))
+		b.add(PALE, _beam(Vector3(0.052, 0.032, 0.09), 0.01), t * KitMesh.xf(Vector3(0, 0.11, 0.18), Vector3(-9, 0, 0)))
+	else:
+		_slat(b, PALE, Vector3(0.07, 0.04, 0.42), Vector3(0, 0.106, -0.01), Vector3.ZERO, t)
 	# the blade: its outline from the heel to the curl
-	var low := PackedVector2Array([Vector2(-0.26, 0.012), Vector2(-0.24, 0.0), Vector2(0.18, 0.0), Vector2(0.25, 0.012), Vector2(0.31, 0.045), Vector2(0.345, 0.1), Vector2(0.335, 0.15), Vector2(0.305, 0.17)])
-	var top := PackedVector2Array([Vector2(-0.255, 0.05), Vector2(-0.22, 0.088), Vector2(0.18, 0.09), Vector2(0.235, 0.075), Vector2(0.28, 0.085), Vector2(0.31, 0.112), Vector2(0.313, 0.14), Vector2(0.3, 0.155)])
+	var low := PackedVector2Array([Vector2(-0.26, 0.012), Vector2(-0.24, 0.0), Vector2(0.18, 0.0), Vector2(0.26, 0.014), Vector2(0.325, 0.05), Vector2(0.362, 0.115), Vector2(0.345, 0.175), Vector2(0.3, 0.195)])
+	var top := PackedVector2Array([Vector2(-0.255, 0.05), Vector2(-0.22, 0.088), Vector2(0.18, 0.09), Vector2(0.24, 0.07), Vector2(0.292, 0.088), Vector2(0.322, 0.125), Vector2(0.316, 0.155), Vector2(0.296, 0.172)])
+	if not fine:
+		low = PackedVector2Array([low[0], low[2], low[4], low[5], low[7]])
+		top = PackedVector2Array([top[0], top[2], top[4], top[5], top[7]])
 	var v := PackedVector3Array()
 	var n := PackedVector3Array()
 	var c := PackedColorArray()
@@ -776,14 +801,16 @@ static func _skate(b: KitMesh.Builder, t: Transform3D, straps: bool = true) -> v
 			var l: PackedVector2Array = e[0]
 			var d: Vector2 = (l[i + 1] - l[i]).normalized()
 			quad.call([Vector3(-W, l[i].y, l[i].x), Vector3(W, l[i].y, l[i].x), Vector3(W, l[i + 1].y, l[i + 1].x), Vector3(-W, l[i + 1].y, l[i + 1].x)], Vector3(0, d.x, -d.y) * float(e[1]), 1.0)
-	b.add("steel", [v, n, c, uv, idx], t)
-	if straps:
-		for z: float in [-0.14, 0.09]:
+	b.add("paint:#626d75", [v, n, c, uv, idx], t)  # (bare steel has only the night to mirror)
+	for z: float in [-0.14, 0.09]:
+		if not fine:
+			_slat(b, LEATHER, Vector3(0.082, 0.055, 0.03), Vector3(0, 0.108, z), Vector3.ZERO, t)
+		else:
 			b.add(LEATHER, _beam(Vector3(0.082, 0.045, 0.028), 0.006), t * KitMesh.xf(Vector3(0, 0.108, z)))
 
 
 static func _build_skates() -> ArrayMesh:
-	var b := _b(3)
+	var b := _b(3, "restored")
 	for sd: float in [-1.0, 1.0]:
 		_skate(b, KitMesh.xf(Vector3(sd * 0.14, 0, 0), Vector3(0, sd * 2.0, 0)))
 		# straps drawn up to one bracket under the hull
@@ -811,16 +838,17 @@ static func _build_rack() -> ArrayMesh:
 	# four pairs, by their straps from pegs, toes down
 	for k: int in 7:
 		var up: bool = k < 4
-		var x: float = -0.78 + k * 0.42 if up else -0.6 + (k - 4) * 0.52
+		var x: float = -0.74 + k * 0.47 if up else -0.5 + (k - 4) * 0.52
 		var y: float = 1.27 if up else 0.62
-		b.rod(DARK, Vector3(x, y, 0.07), Vector3(x, y + 0.03, 0.2), 0.014, 5)
-		if k == 2 or k == 5:
+		_stick(b, DARK, Vector3(x, y, 0.07), Vector3(x, y + 0.03, 0.21), 0.014)
+		if k in [2, 4]:
 			continue  # somebody took these
 		for sd: float in [-1.0, 1.0]:
-			var tilt: float = b.rng.randf_range(-7.0, 7.0)
-			var t := KitMesh.xf(Vector3(x + sd * 0.055, y - 0.06 - 0.03 * sd, 0.15), Vector3(0, 0, tilt)) * KitMesh.xf(Vector3(0, -0.3, 0), Vector3(90, 0, 0)) * KitMesh.xf(Vector3(0, -0.05, 0), Vector3(0, 0, 0))
-			_skate(b, t)
-			b.rod(LEATHER, Vector3(x, y + 0.02, 0.17), t * Vector3(0, 0.12, -0.18), 0.008, 4)
+			# toes down, seen from the side: the curl of the iron tells what it is
+			var turn: float = 90.0 * sd + b.rng.randf_range(-16.0, 16.0)
+			var t := KitMesh.xf(Vector3(x + sd * 0.012, y - 0.05 - 0.025 * sd, 0.15 + 0.03 * sd), Vector3(0, turn, 0)) * KitMesh.xf(Vector3(0, -0.36, -0.06), Vector3(90.0 + b.rng.randf_range(-5.0, 5.0), 0, 0))
+			_skate(b, t, false)
+			_stick(b, LEATHER, Vector3(x, y + 0.02, 0.17), t * Vector3(0, 0.12, -0.2), 0.006)
 	# the carved board: a skate, and the line it leaves
 	_box(b, PALE, Vector3(0.94, 0.36, 0.035), Vector3(0.02, 1.62, 0.09), Vector3(-4, 0, -1.2), 0.012)
 	var cut := func(pts: PackedVector2Array, w: float) -> void:
@@ -828,7 +856,7 @@ static func _build_rack() -> ArrayMesh:
 		for i: int in pts.size() - 1:
 			var p: Vector2 = pts[i]
 			var q: Vector2 = pts[i + 1]
-			b.add("wood:#2b1c12", _beam(Vector3(p.distance_to(q) + w * 0.7, w, 0.006), 0.002), t * KitMesh.xf(Vector3((p.x + q.x) * 0.5, (p.y + q.y) * 0.5, 0.0175), Vector3(0, 0, rad_to_deg((q - p).angle()))))
+			_slat(b, "wood:#2b1c12", Vector3(p.distance_to(q) + w * 0.7, w, 0.006), Vector3.ZERO, Vector3.ZERO, t * KitMesh.xf(Vector3((p.x + q.x) * 0.5, (p.y + q.y) * 0.5, 0.0175), Vector3(0, 0, rad_to_deg((q - p).angle()))))
 	cut.call(PackedVector2Array([Vector2(-0.38, -0.055), Vector2(-0.14, -0.055), Vector2(-0.085, -0.03), Vector2(-0.07, 0.015), Vector2(-0.095, 0.035)]), 0.016)
 	cut.call(PackedVector2Array([Vector2(-0.36, -0.01), Vector2(-0.14, -0.01)]), 0.028)
 	cut.call(PackedVector2Array([Vector2(-0.33, -0.05), Vector2(-0.33, -0.01)]), 0.014)
@@ -874,11 +902,11 @@ static func _build_hole() -> ArrayMesh:
 	var rows: Array = [[0.285, -0.03], [0.292, 0.035], [0.33, 0.07], [0.42, 0.05], [0.56, -0.012]]
 	for k: int in N:
 		var a: float = TAU * k / N
-		var f: float = nz.get_noise_2d(cos(a) * 1.7, sin(a) * 1.7)
+		var f: float = nz.get_noise_2d(cos(a) * 0.8, sin(a) * 0.8)
 		var g: float = nz.get_noise_2d(cos(a) * 5.0 + 9.0, sin(a) * 5.0)
 		for r: int in rows.size():
-			var rr: float = float(rows[r][0]) * (1.0 + (0.4 * f + 0.2 * g) * (r - 1) * 0.3 * float(r > 1)) + 0.008 * g
-			var y: float = float(rows[r][1]) * (1.0 + 1.1 * f + 0.7 * g * float(r in [1, 2])) if rows[r][1] > 0.0 else float(rows[r][1])
+			var rr: float = float(rows[r][0]) * (1.0 + (0.32 * f + 0.05 * g) * (r - 1) * 0.3 * float(r > 1)) + 0.004 * g
+			var y: float = float(rows[r][1]) * (1.0 + 0.9 * f + 0.3 * g * float(r in [1, 2])) if rows[r][1] > 0.0 else float(rows[r][1])
 			v.append(Vector3(cos(a) * rr, y, sin(a) * rr))
 			c.append(Color(0, 1, 0.5))
 			uv.append(Vector2(cos(a), sin(a)) * rr * 1.2)
@@ -929,8 +957,9 @@ static func _build_bench() -> ArrayMesh:
 	b.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(0.036, 0.232, 0), Vector3(0.034, 0.25, 1), Vector3(0.026, 0.275, 1), Vector3(0, 0.28, 0)]), 10), t)
 	b.add("steel", KitMesh.lathe(PackedVector3Array([Vector3(0.0, 0.004, 0), Vector3(0.028, 0.004, 0), Vector3(0.036, 0.065, 1), Vector3(0.033, 0.065, 1), Vector3(0.026, 0.012, 0), Vector3(0, 0.012, 0)]), 10), KitMesh.xf(Vector3(0.27, 0.438, 0.09)))
 	# a folded blanket
-	for k: int in 3:
-		_box(b, "paint:%s" % ["#6b3a30", "#7a5a44", "#6b3a30"][k], Vector3(0.36, 0.035, 0.28), Vector3(0.62, 0.457 + k * 0.034, 0), Vector3(0, 4 - k * 3, 0), 0.015)
+	_box(b, "paint:#5b352c", Vector3(0.4, 0.042, 0.29), Vector3(0.62, 0.457, 0), Vector3(0, 4, 0), 0.018)
+	_box(b, "paint:#5b352c", Vector3(0.37, 0.036, 0.27), Vector3(0.625, 0.492, -0.005), Vector3(0, 1, 1.5), 0.016)
+	_slat(b, "paint:#8f7f66", Vector3(0.05, 0.004, 0.272), Vector3(0.74, 0.512, -0.005), Vector3(0, 1, 1.5))
 	# the lantern on its crook
 	_pole(b, DARK, Vector3(1.12, -0.1, -0.12), Vector3(1.1, 1.72, -0.14), 0.036, 0.027)
 	b.tube(IRON, PackedVector3Array([Vector3(1.1, 1.56, -0.13), Vector3(1.11, 1.76, -0.02), Vector3(1.12, 1.8, 0.1), Vector3(1.12, 1.74, 0.19), Vector3(1.12, 1.66, 0.2)]), 0.01, 5)
@@ -942,8 +971,8 @@ static func _build_bench() -> ArrayMesh:
 
 static func _build_heap(size: float, seed: int) -> ArrayMesh:
 	var b := _b(40 + seed)
-	b.add("snow", _dome(seed + 50, 18, 6), Transform3D(Basis.from_scale(Vector3(0.5, 0.36, 0.44) * size), Vector3(0, -0.015, 0)))
-	b.add("snow", _dome(seed + 70, 12, 4), Transform3D(Basis.from_scale(Vector3(0.3, 0.2, 0.26) * size), Vector3(0.3 * size, -0.015, 0.16 * size)))
+	b.add("snow", _dome(seed + 50, 18, 6), Transform3D(Basis.from_scale(Vector3(0.5, 0.25, 0.44) * size), Vector3(0, -0.015, 0)))
+	b.add("snow", _dome(seed + 70, 12, 4), Transform3D(Basis.from_scale(Vector3(0.3, 0.17, 0.26) * size), Vector3(0.3 * size, -0.015, 0.16 * size)))
 	b.add("snow", _dome(seed + 90, 12, 4), Transform3D(Basis.from_scale(Vector3(0.34, 0.15, 0.24) * size), Vector3(-0.32 * size, -0.015, 0.1 * size)))
 	for k: int in 4:
 		var a: float = seed * 2.1 + k * 1.7
@@ -1101,7 +1130,7 @@ static func _build_windbreak() -> ArrayMesh:
 	b.rod(IRON, Vector3(0.78, 1.93, 0.52), Vector3(0.78, 1.5, 0.3), 0.005, 3)
 	_lantern(b, Vector3(0.78, 1.24, 0.3), true, 1.2)
 	_mound(b, Vector3(-1.45, -0.02, -0.2), 0.8, 0.5, 51, Vector3(0.75, 1, 1.3))
-	_mound(b, Vector3(0.3, -0.02, -0.95), 1.5, 0.55, 52, Vector3(1, 1, 0.45))
+	_mound(b, Vector3(0.3, -0.02, -1.35), 1.5, 0.5, 52, Vector3(1, 1, 0.45))
 	_mound(b, Vector3(1.45, -0.02, 0.0), 0.6, 0.32, 53, Vector3(0.7, 1, 1.4))
 	return _bake(b)
 
@@ -1122,15 +1151,15 @@ static func _build_boat() -> ArrayMesh:
 		return Vector3(half, lerpf(0.24 + keel, 0.74 + sheer, t), lerpf(-1.95, 2.0, u) + 0.2 * t * pow(u, 6.0))
 	for sd: float in [-1.0, 1.0]:
 		for inner: int in 2:
-			for j: int in STR:
+			for j: int in (STR if inner == 0 else 2):
 				var v := PackedVector3Array()
 				var n := PackedVector3Array()
 				var c := PackedColorArray()
 				var uv := PackedVector2Array()
 				var idx := PackedInt32Array()
 				for i: int in SEC + 1:
-					var p0: Vector3 = pt.call(i, j)
-					var p1: Vector3 = pt.call(i, j + 1)
+					var p0: Vector3 = pt.call(i, j if inner == 0 else j * 2)
+					var p1: Vector3 = pt.call(i, j + 1 if inner == 0 else [2, STR][j])
 					var side: Vector3 = Vector3(p1.y - p0.y, -(p1.x - p0.x), 0.0).normalized()
 					if inner == 1:  # smooth inside
 						side = -side
@@ -1153,29 +1182,29 @@ static func _build_boat() -> ArrayMesh:
 		for i: int in SEC:
 			var p: Vector3 = pt.call(i, STR)
 			var q: Vector3 = pt.call(i + 1, STR)
-			b.rod(DARK, p * Vector3(sd, 1, 1), q * Vector3(sd, 1, 1), 0.03, 5)
+			_stick(b, DARK, p * Vector3(sd, 1, 1), q * Vector3(sd, 1, 1), 0.03)
 		# runners
 		_box(b, DARK, Vector3(0.07, 0.12, 3.3), Vector3(sd * 0.42, 0.09, -0.15), Vector3.ZERO, 0.014)
-		_box(b, IRON, Vector3(0.05, 0.03, 3.36), Vector3(sd * 0.42, 0.018, -0.15), Vector3.ZERO, 0.006)
+		_slat(b, IRON, Vector3(0.05, 0.03, 3.36), Vector3(sd * 0.42, 0.018, -0.15))
 		_box(b, DARK, Vector3(0.07, 0.1, 0.5), Vector3(sd * 0.42, 0.18, 1.68), Vector3(-32, 0, 0), 0.014)
 		for z: float in [-1.2, -0.1, 1.0]:
-			_box(b, DARK, Vector3(0.06, 0.28, 0.07), Vector3(sd * 0.42, 0.24, z), Vector3(0, 0, sd * 6.0))
+			_slat(b, DARK, Vector3(0.06, 0.28, 0.07), Vector3(sd * 0.42, 0.24, z), Vector3(0, 0, sd * 6.0))
 	# stern board, stem, keel
 	_box(b, OLD, Vector3(0.94, 0.42, 0.04), Vector3(0, 0.58, -1.94), Vector3(-4, 0, 0))
-	_box(b, OLD, Vector3(0.5, 0.2, 0.04), Vector3(0, 0.34, -1.93), Vector3(-4, 0, 0))
+	_slat(b, OLD, Vector3(0.5, 0.2, 0.04), Vector3(0, 0.34, -1.93), Vector3(-4, 0, 0))
 	_box(b, DARK, Vector3(0.07, 0.75, 0.1), Vector3(0, 0.72, 2.1), Vector3(14, 0, 0), 0.016)
-	_box(b, DARK, Vector3(0.06, 0.1, 3.5), Vector3(0, 0.22, -0.2))
+	_slat(b, DARK, Vector3(0.06, 0.1, 3.5), Vector3(0, 0.22, -0.2))
 	for i: int in [2, 4, 6]:  # ribs
 		for sd: float in [-1.0, 1.0]:
 			for j: int in range(1, STR):
 				var p: Vector3 = pt.call(i, j)
 				var q: Vector3 = pt.call(i, j + 1)
-				b.rod(DARK, (p - Vector3(0.035, 0, 0)) * Vector3(sd, 1, 1), (q - Vector3(0.035, 0, 0)) * Vector3(sd, 1, 1), 0.02, 4)
+				_stick(b, DARK, (p - Vector3(0.035, 0, 0)) * Vector3(sd, 1, 1), (q - Vector3(0.035, 0, 0)) * Vector3(sd, 1, 1), 0.02)
 	_box(b, PALE, Vector3(1.24, 0.035, 0.24), Vector3(0, 0.62, -0.75))
 	_box(b, PALE, Vector3(1.18, 0.035, 0.22), Vector3(0, 0.62, 0.55))
 	for sd: float in [-1.0, 1.0]:  # oars laid in her
 		_pole(b, PALE, Vector3(sd * 0.2, 0.67, -1.6), Vector3(sd * 0.3, 0.72, 1.15), 0.021, 0.019, 5)
-		_box(b, PALE, Vector3(0.12, 0.014, 0.52), Vector3(sd * 0.31, 0.725, 1.35), Vector3(-1, 3, sd * 8), 0.005)
+		_slat(b, PALE, Vector3(0.12, 0.014, 0.52), Vector3(sd * 0.31, 0.725, 1.35), Vector3(-1, 3, sd * 8))
 	# snow in her and against her
 	b.add("snow", _dome(131, 14, 5), Transform3D(Basis.from_scale(Vector3(0.62, 0.3, 1.0)), Vector3(0, 0.4, -1.05)))
 	b.add("snow", _dome(133, 12, 4), Transform3D(Basis.from_scale(Vector3(0.45, 0.22, 0.8)), Vector3(0, 0.42, 1.0)))
@@ -1208,10 +1237,10 @@ static func _free_angle(rng: RandomNumberGenerator, taken: Array[float], room: A
 
 
 ## Puts a thing on the shore at angle a, facing the middle (turned by yaw), and adds its boxes to solids.
-static func _place(n: Node3D, solids: Array, what: Node3D, a: float, r: float, yaw: float, tilt: Vector3 = Vector3.ZERO) -> void:
+static func _place(n: Node3D, solids: Array, what: Node3D, a: float, r: float, yaw: float, tilt: Vector3 = Vector3.ZERO, sink: float = 0.0) -> void:
 	var out := Vector3(cos(a), 0, sin(a))
 	var face := Basis(Vector3.UP, atan2(-out.x, -out.z) + yaw) * Basis.from_euler(tilt)
-	what.transform = Transform3D(face * Basis.from_scale(what.scale), out * r + Vector3(0, _bank_y(r, n.get_meta("ice_radius")), 0))
+	what.transform = Transform3D(face * Basis.from_scale(what.scale), out * r + Vector3(0, _bank_y(r, n.get_meta("ice_radius")) + sink, 0))
 	n.add_child(what)
 	for s: Array in what.get_meta("solid", []):
 		var t: Transform3D = what.transform * (s[0] as Transform3D)

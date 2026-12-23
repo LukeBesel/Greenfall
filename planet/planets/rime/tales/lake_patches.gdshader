@@ -29,6 +29,14 @@ float long_crack(vec2 p, vec2 dir, float gap, float seed) {
 	return abs(fract(c) - at) * gap + step(h11(i * 3.7 + seed), 0.3) * 9.0;
 }
 
+// How high white ice stands at p, 0..1: ridged lumps with grit on them.
+float crumbs(vec2 p, float near) {
+	float a = 1.0 - abs(vnoise(p * 3.3) - 0.5) * 2.0;
+	float b = 1.0 - abs(vnoise(p * 7.9 + 5.0) - 0.5) * 2.0;
+	float c = vnoise(p * 19.0 + 2.0);
+	return clamp(vnoise(p * 1.3 + 9.0) * 0.45 + a * b * 0.4 + (c - 0.5) * 0.3 * near, 0.0, 1.0);
+}
+
 void fragment() {
 	vec2 p = lpos.xz;
 	vec2 m = (texture(mask, p / mask_m + 0.5).rg - 0.5) * 2.0 * mask_deep;
@@ -36,8 +44,11 @@ void fragment() {
 	float mid = vnoise(p * 1.9 + 5.0);
 	float fine = vnoise(p * 8.0);
 	float px = length(fwidth(p));
-	float black = smoothstep(-0.12, 0.3, m.r + (wide - 0.5) * 1.1 + (mid - 0.5) * 0.4);
-	float white = smoothstep(-0.2, 0.42, m.g + (wide - 0.5) * 1.1 + (mid - 0.5) * 0.7 + (fine - 0.5) * 0.7);
+	// Edges: black ice runs out in wind-combed tongues with a frosted seam, white ice crumbles away.
+	float comb = vnoise(p * vec2(0.9, 3.4) + 17.0) - 0.5;
+	float in_b = m.r + (wide - 0.5) * 1.3 + comb * 0.7 + (mid - 0.5) * 0.3;
+	float black = smoothstep(-0.25, 0.4, in_b + (fine - 0.5) * 0.25);
+	float white = smoothstep(-0.3, 0.45, m.g + (wide - 0.5) * 1.2 + (mid - 0.5) * 0.7 + (fine - 0.5) * 0.9);
 	black *= 1.0 - white;
 	if (black + white < 0.004) {
 		discard;
@@ -46,12 +57,12 @@ void fragment() {
 	vec3 col = vec3(0.0);
 	vec3 emit = vec3(0.0);
 	float rough = 0.05;
-	float spec = 0.6;
+	float spec = 0.1;
 	if (black > 0.0) {
 		vec3 v = normalize(lpos - leye);
 		vec2 down = v.xz / max(-v.y, 0.16) * 0.7;  // sideways for each metre down, bent by the ice
 		float deep = fbm((p + down * 0.7) * 0.33 + 4.0);
-		vec3 c = mix(vec3(0.004, 0.011, 0.02), vec3(0.012, 0.045, 0.075), smoothstep(0.35, 0.75, deep));
+		vec3 c = mix(vec3(0.005, 0.018, 0.031), vec3(0.026, 0.1, 0.15), smoothstep(0.38, 0.72, deep));
 		// Cracks are thin sheets standing in the ice: pale at the top, fading as they go down.
 		float sheet = 0.0;
 		float top = 0.0;
@@ -67,50 +78,54 @@ void fragment() {
 				sheet = max(sheet, a * (1.0 - z / 0.26) * (0.35 + 0.65 * vnoise(q * vec2(5.0, 5.0) + float(k))));
 			}
 		}
-		c = mix(c, vec3(0.2, 0.42, 0.52), sheet * 0.5);
-		c = mix(c, vec3(0.66, 0.82, 0.9), top * 0.8);
-		// Bubbles: gas let go from the lake bed, caught in flat white coins one above the other.
+		c = mix(c, vec3(0.2, 0.42, 0.52), sheet * 0.38);
+		c = mix(c, vec3(0.5, 0.66, 0.75), top * 0.7);
+		// Bubbles: gas let go from the lake bed, caught as thin white discs one under the other,
+		// many in one spot and none for metres.
 		float bub = 0.0;
-		for (int k = 4; k >= 0; k--) {
-			float z = 0.03 + 0.1 * float(k);
-			vec2 q = (p + down * z) * 1.55;
+		for (int k = 5; k >= 0; k--) {
+			float z = 0.02 + 0.075 * float(k);
+			vec2 q = (p + down * z) * 2.6;
 			vec2 cell = floor(q);
 			float h = h21(cell + 2.7);
-			float many = smoothstep(0.5, 0.66, vnoise(cell * 0.23 + 9.0));
-			vec2 at = 0.3 + 0.4 * vec2(h21(cell + 5.1), h21(cell + 8.9)) + (vec2(h21(cell + float(k) * 3.3), h21(cell - float(k) * 2.1)) - 0.5) * 0.12;
-			float r = (0.05 + 0.13 * h21(cell + float(k) * 1.7)) * step(1.0 - many * 0.8, h);
-			float d = length(fract(q) - at);
-			float e = max(px * 1.55, 0.02);
-			float a = (1.0 - smoothstep(r - e, r + e, d)) * step(0.001, r);
-			a *= 0.55 + 0.45 * smoothstep(r * 0.3, r, d);  // clearer in the middle
-			bub = mix(bub, 1.0 - 0.17 * float(k), a * (0.95 - 0.12 * float(k)));
+			float many = smoothstep(0.52, 0.8, vnoise(cell * 0.21 + 9.0));
+			float here = step(1.0 - many * 0.95, h) * step(0.25, h21(cell + float(k) * 9.1));
+			vec2 at = 0.3 + 0.4 * vec2(h21(cell + 5.1), h21(cell + 8.9)) + (vec2(h21(cell + float(k) * 3.3), h21(cell - float(k) * 2.1)) - 0.5) * 0.16;
+			float size = h21(cell + float(k) * 1.7 + 0.5);
+			float r = 0.035 + 0.17 * size * size;
+			vec2 to = fract(q) - at;
+			float d = length(to) * (1.0 + 0.09 * sin(atan(to.y, to.x) * 2.0 + h * 40.0));
+			float e = max(px * 2.6, 0.03);
+			float a = (1.0 - smoothstep(r - e, r + e, d)) * here * min(1.0, r / e);
+			a *= 0.5 + 0.5 * smoothstep(r * 0.2, r * 0.9, d);
+			bub = mix(bub, 1.0 - 0.16 * float(k), a * (0.8 - 0.1 * float(k)));
 		}
-		c = mix(c, vec3(0.6, 0.77, 0.86), bub * 0.75);
-		float dust = smoothstep(0.62, 0.95, fbm(p * vec2(0.8, 2.4) + 20.0)) * 0.3;
+		c = mix(c, vec3(0.5, 0.68, 0.78), bub * 0.8);
+		c = mix(c, vec3(0.34, 0.47, 0.57), (1.0 - smoothstep(0.1, 0.75, in_b)) * (0.35 + 0.5 * fine));  // the rimed edge
+		float dust = smoothstep(0.62, 0.95, fbm(p * vec2(0.8, 2.4) + 20.0)) * 0.6;
 		c = mix(c, vec3(0.4, 0.5, 0.6), dust * 0.5);
 		col = c;
-		rough = 0.045 + dust * 0.6 + top * 0.3;
+		// The dark sky on glass, by hand: the sky's own picture would lay the giant's tan disc on it.
+		float grazing = pow(1.0 - clamp(-v.y, 0.0, 1.0), 3.0);
+		emit = vec3(0.018, 0.045, 0.075) * grazing * (0.7 + 0.6 * vnoise(p * vec2(0.35, 1.5) + 40.0));
+		rough = 0.11 + dust * 0.6 + top * 0.3;
 		n.xz += (vec2(vnoise(p * 1.1), vnoise(p * 1.1 + 31.0)) - 0.5) * 0.012;
 	}
 	if (white > 0.0) {
-		vec4 g = cells(p * 3.1 + (vec2(fine, mid) - 0.5) * 0.5);
-		vec4 s = cells(p * 11.0 + 3.0);
-		float drift = fbm(p * vec2(0.7, 2.1) + 3.0);
-		float snow = smoothstep(0.42, 0.68, drift + (fine - 0.5) * 0.2);
-		float near = 1.0 - smoothstep(0.03, 0.14, px);
-		float seam = (1.0 - smoothstep(0.03, 0.16 + px * 3.0, g.x)) * mix(0.35, 1.0, near);
-		float pit = (1.0 - smoothstep(0.02, 0.2, s.x)) * near;
-		vec3 c = mix(vec3(0.5, 0.6, 0.7), vec3(0.72, 0.8, 0.87), g.y * 0.6 + 0.4 * mid);
-		c *= 1.0 - seam * 0.42 - pit * 0.14;
-		c = mix(c, vec3(0.86, 0.91, 0.96), snow * 0.85);
-		c *= 0.93 + 0.14 * vnoise(p * 23.0);
-		vec2 tilt = (g.zw * 0.55 + (vec2(h11(g.y * 91.0), h11(g.y * 57.0)) - 0.5) * 0.5 + s.zw * 0.45 * near) * (1.0 - snow * 0.75);
-		tilt += (vec2(vnoise(p * vec2(2.0, 6.0)), vnoise(p * vec2(2.0, 6.0) + 13.0)) - 0.5) * 0.5 * snow;
+		// Old snow-ice: grit and crumbs frozen together, blown snow in long low tongues over it.
+		float near = 1.0 - smoothstep(0.015, 0.09, px);
+		vec3 h = vec3(crumbs(p, near), crumbs(p + vec2(0.03, 0.0), near), crumbs(p + vec2(0.0, 0.03), near));
+		float drift = fbm(p * vec2(0.55, 1.9) + 3.0);
+		float snow = smoothstep(0.4, 0.62, drift + (h.x - 0.4) * 0.35);
+		vec3 c = mix(vec3(0.4, 0.51, 0.62), vec3(0.7, 0.79, 0.86), smoothstep(0.18, 0.6, h.x));
+		c = mix(c, vec3(0.86, 0.91, 0.95), snow * 0.85);
+		vec2 tilt = (h.x - h.yz) / 0.03 * 0.02 * (1.0 - snow * 0.6);
 		col = mix(col, c, white / max(white + black, 0.001));
-		n.xz += tilt * 0.55 * white;
+		n.xz += tilt * white;
 		rough = mix(rough, 0.93, white);
-		spec = mix(spec, 0.25, white);
+		spec = mix(spec, 0.1, white);
 	}
+	EMISSION = emit * black + vec3(0.02, 0.028, 0.036) * white;
 	ALBEDO = col;
 	NORMAL = normalize((VIEW_MATRIX * (MODEL_MATRIX * vec4(normalize(n), 0.0))).xyz);
 	ROUGHNESS = rough;
