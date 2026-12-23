@@ -114,15 +114,14 @@ func _close_text() -> String:
 
 ## One size for every tab; a short or narrow screen (interface scale 1.5) gets what fits.
 func _fit() -> void:
-	var before: float = _pc.custom_minimum_size.x
+	var before: Vector2 = _pc.custom_minimum_size
 	_pc.custom_minimum_size = Vector2(minf(PANEL.x, _root.size.x - 20.0), minf(PANEL.y, _root.size.y - 20.0))
 	for b: Button in _tab_btns.values() + [_close_btn]:  # long words on a narrow screen
 		b.add_theme_font_size_override("font_size", 16 if _root.size.x >= PANEL.x else 14)
-	_view_size = VIEW_SIZE
-	var room: float = _pc.custom_minimum_size.x - 40.0 - 250.0 - 12.0 - 40.0
-	if room < VIEW_SIZE.x:
-		_view_size = Vector2(room, room * VIEW_SIZE.y / VIEW_SIZE.x)
-	if is_open and before > 0.0 and _pc.custom_minimum_size.x != before:
+	# The picture with its slider and buttons fits beside the list and under the tabs.
+	var part: float = minf((_pc.custom_minimum_size.x - 342.0) / VIEW_SIZE.x, (_pc.custom_minimum_size.y - 235.0) / VIEW_SIZE.y)
+	_view_size = (VIEW_SIZE * minf(part, 1.0)).floor()
+	if is_open and before != Vector2.ZERO and _pc.custom_minimum_size != before:
 		_rebuild()
 
 

@@ -57,7 +57,8 @@ static var _shape: ShaderMaterial
 
 static func build(panel: Node, body: Control, set_first: Callable, rebuild: Callable) -> void:
 	var here: String = _shown_planet()
-	var roomy: bool = body.get_viewport_rect().size.x >= ExtrasPanel.PANEL.x
+	var view: Vector2 = body.get_viewport_rect().size
+	var roomy: bool = view.x >= ExtrasPanel.PANEL.x
 	var tabs: Array[String] = shelf_planets(here)
 	var pid: String = shown if shown in tabs else here
 	var items: Array = Treasures.list(pid)
@@ -127,7 +128,7 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 		rv.add_child(_wrap(_t("Nothing to show yet."), 14, UITheme.MUTED))
 		return
 	var have: bool = Treasures.is_found(selected)
-	rv.add_child(_turntable(str(d0.get("kind", "")), BIG if roomy else Vector2(240, 130), have, 0.22))
+	rv.add_child(_turntable(str(d0.get("kind", "")), BIG if roomy and view.y >= ExtrasPanel.PANEL.y else Vector2(240, 130), have, 0.22))
 	rv.add_child(UITheme.label(_t(str(d0.get("name", ""))) if have else _t("Not found yet"), 20, UITheme.CREAM if have else UITheme.MUTED))
 	var base: String = base_label(pid, int(d0.get("site", 0)), selected)
 	if have:
