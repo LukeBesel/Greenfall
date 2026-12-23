@@ -54,7 +54,15 @@ const BOARD_SINK_M: float = 0.45  # how far he settles below the seat point once
 const BOARD_S: float = 1.45       # seconds of the climb, either way
 const CANOPY_OPEN_S: float = 0.3
 const FAN_FAIL := 0.48
-const IMPACT_S := 0.38
+## The crash landing: how long and how far the ship scrapes along the pad after it hits, the room
+## it keeps over a roof on the way down, and how it hits (metres up, nose down, over on the bad
+## right wing).
+const IMPACT_S := 0.66
+const SKID_M := 4.4
+const CRASH_CLEAR_M := 3.0
+const CRASH_SLOPE := 0.9
+const CONTACT := Vector3(0.0, 0.03, -0.24)
+const PALL_S := 16.0  # the thick smoke over the wreck, before the ship's own thin column takes over
 const VEIL := Color(0.66, 0.8, 0.95)
 const NIGHT_VEIL := Color("253851")
 const ORBIT_VEIL := Color("405a75")  # dusk at the edge of the atmosphere
@@ -254,6 +262,8 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	_board(a, lumi, cam)
 	_veil_tint = local_cover(get_parent().get("sky_director") as SkyDirector, dir_b)
 	_divert = first_diversion(sm.planet_id, from_i, to_i)
+	if _divert:
+		_build_crash()
 	if _divert and is_instance_valid(Subtitles.current):
 		Subtitles.current.dismiss_guide("hub_fly_3")
 	cam.reset_frame(axis.cross(dir_a))
@@ -276,6 +286,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	var g: Node = sm.globe
 	if g and g.has_method("update_centres"):
 		g.call("update_centres")
+	_warm_crash(true)
 	var deadline := Time.get_ticks_msec() + 6000
 	var p: SitePrefab = sm.build_hub(to_i, false, true)
 	if not p.is_built:
@@ -285,6 +296,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	await get_tree().process_frame
 	await get_tree().physics_frame
 	await _prepare_pad(sm, to_i, maxi(0, deadline - Time.get_ticks_msec()))
+	_warm_crash(false)
 	approaching.emit()
 	_end_destination()
 	if not _skipped:
@@ -304,6 +316,8 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 		# An emergency hop also lands as a wreck. Refit before opening
 		# the canopy, so the periodic pad refresh can't replace it mid-exit.
 		ship.refit(ship.tier)
+	if _divert:
+		_pour_smoke(sm.pad_xf(to_i))
 	if _divert and not _skipped and not Settings.reduced_motion:
 		await _impact(sm.pad_xf(to_i), cam)
 	_show_skip_hint(false)
@@ -433,6 +447,7 @@ func _board(at: Transform3D, lumi: Patch, cam: SphereCam, skip_ready: bool = tru
 	_skipped = false
 	_divert = false
 	_grounded = false
+	_clear_crash()
 	if skip_ready:
 		_show_skip_hint(true)
 	if not Subtitles.film_holds_toasts:
@@ -551,12 +566,13 @@ func park(xf: Transform3D, tier: int = 1) -> ShipModel:
 ## after a flight, and the biggest ship's wing tips reach past that.
 const SOLID_NAME: String = "ShipSolid"
 const SOLID_REACH_M: float = 4.6
-static var _solid_shapes: Dictionary = {}  # tier -> ConcavePolygonShape3D (built once a tier)
+static var _solid_shapes: Dictionary = {}  # (tier, lying as a wreck) -> ConcavePolygonShape3D, built once
 
 
 static func solid_shape(s: ShipModel) -> ConcavePolygonShape3D:
-	if _solid_shapes.has(s.tier):
-		return _solid_shapes[s.tier]
+	var key := Vector2i(s.tier, int(s.condition == ShipModel.COND_WRECK))
+	if _solid_shapes.has(key):
+		return _solid_shapes[key]
 	var faces := PackedVector3Array()
 	var inv: Transform3D = s.global_transform.affine_inverse() if s.is_inside_tree() else Transform3D.IDENTITY
 	for n: Node in s.find_children("*", "MeshInstance3D", true, false):
@@ -583,7 +599,7 @@ static func solid_shape(s: ShipModel) -> ConcavePolygonShape3D:
 			faces.append(c)
 	var shape := ConcavePolygonShape3D.new()
 	shape.set_faces(faces)
-	_solid_shapes[s.tier] = shape
+	_solid_shapes[key] = shape
 	return shape
 
 
@@ -741,30 +757,27 @@ var _probe_req: PackedFloat32Array = PackedFloat32Array()
 
 ## Continuous transitions from the exact pad elevation into level flight.
 ## "clearance" is the minimum altitude over the ground at this sample.
-static func flight_height(k: float, outbound: bool, land_k: float, pad_alt: float, hover: float, clearance: float, cruise: float, forced: bool = false) -> float:
+static func flight_height(k: float, outbound: bool, land_k: float, pad_alt: float, hover: float, clearance: float, cruise: float) -> float:
 	if outbound:
 		if k <= RISE_K:
 			return lerpf(pad_alt, hover, smoothstep(0.0, RISE_K, k))
 		return maxf(clearance, lerpf(hover, cruise, smoothstep(RISE_K, 0.82, k)))
 	if k >= land_k:
-		if forced:
-			# With the lift frame giving way the pilot can't arrest the
-			# descent. Start from rest, but carry velocity into the struts.
-			var down := clampf((k - land_k) / maxf(0.001, 1.0 - land_k), 0.0, 1.0)
-			return lerpf(hover, pad_alt, down * down * (1.8 - 0.8 * down))
 		return lerpf(hover, pad_alt, smoothstep(land_k, 1.0, k))
 	return maxf(clearance, lerpf(cruise, hover, smoothstep(0.15, land_k, k)))
 
 
 ## Additional height, nose pitch and bank during the one failed launch.
-## The hull pitches down before the arc crests. Losing the right fan
-## drops that wing, then the pilot catches it with a small counter-roll.
+## The hull pitches down before the arc crests. Losing the right fan drops that wing, then the
+## pilot catches it with a small counter-roll. On the way in the wing keeps falling away and being
+## caught, the nose drags lower, and the ship meets the pad on the bad side (CONTACT).
 static func diversion_motion(k: float, outbound: bool, land_k: float) -> Vector3:
 	if not outbound:
-		var brake := smoothstep(0.05, land_k, k)
-		var align := smoothstep(land_k, 1.0, k)
-		return Vector3(0.0, -0.12 * (brake - align),
-			-0.12 * (1.0 - align) + 0.10 * sin(PI * brake))
+		var fall := smoothstep(0.02, 0.3, k)
+		var last := smoothstep(land_k, 1.0, k)
+		var fight := fall * (1.0 - last)
+		return Vector3(0.0, 0.17 * fight + CONTACT.y * last,
+			lerpf(-0.12, CONTACT.z, last) - 0.1 * fight + 0.13 * fight * sin(TAU * 2.6 * k))
 	var up := smoothstep(RISE_K, 0.55, k)
 	var drop := smoothstep(0.55, 0.76, k)
 	var recover := smoothstep(0.76, 1.0, k)
@@ -773,6 +786,46 @@ static func diversion_motion(k: float, outbound: bool, land_k: float) -> Vector3
 	var roll := -0.38 * smoothstep(FAN_FAIL, 0.61, k) + 0.49 * smoothstep(0.61, 0.78, k)
 	roll -= 0.23 * smoothstep(0.78, 0.97, k)
 	return Vector3(27.0 * (up - drop) - 7.0 * (drop - recover), pitch, roll)
+
+
+## How much of its thrust the hurt engine finds `t` seconds into a leg: uneven coughs with dead
+## gaps between them. It catches fewer than two times a second, so the flame never strobes.
+static func sputter(t: float) -> float:
+	var beat := 0.5 + 0.5 * sin(TAU * 1.35 * t + 1.1 * sin(TAU * 0.43 * t))
+	return smoothstep(0.35, 0.95, beat) * (0.55 + 0.45 * pow(sin(TAU * 0.31 * t + 0.6), 2.0))
+
+
+## Share of the in leg covered when it ends in a crash: the ship still has way on when it hits,
+## `skid` metres short of its place on the pad, and that speed is what the scrape then uses up.
+static func crash_run(k: float, span: float, skid: float, leg_t: float) -> float:
+	var end := 1.0 - skid / maxf(1.0, span)
+	var slope := 2.0 * skid / IMPACT_S * leg_t / maxf(1.0, span)
+	var k2 := k * k
+	var k3 := k2 * k
+	return (k3 - 2.0 * k2 + k) * 1.5 + (3.0 * k2 - 2.0 * k3) * end + (k3 - k2) * slope
+
+
+## Height on the way down to the crash: a long low glide just over the roofs, then the lift gives
+## out. `clearance` is what must be passed over here (crash_heights).
+static func crash_height(k: float, pad_alt: float, clearance: float, cruise: float) -> float:
+	var glide := maxf(clearance, lerpf(cruise, pad_alt + 6.0, smoothstep(0.03, 0.74, k)))
+	var down := clampf((k - 0.74) / 0.26, 0.0, 1.0)
+	return lerpf(glide, pad_alt, down * down * (1.8 - 0.8 * down))
+
+
+## The height to hold over each probed sample of the way down: CRASH_CLEAR_M over anything that
+## stands, coming down off it at CRASH_SLOPE. Open ground asks for nothing, unlike a normal leg,
+## so the ship can come in low.
+static func crash_heights(tops: PackedFloat32Array, step: float, floor_alt: float) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	out.resize(tops.size())
+	for i: int in tops.size():
+		var need := floor_alt
+		for j: int in tops.size():
+			if tops[j] > floor_alt + 0.6:
+				need = maxf(need, tops[j] + CRASH_CLEAR_M - CRASH_SLOPE * maxf(0.0, absf(float(j - i)) * step - 5.0))
+		out[i] = need
+	return out
 
 
 ## A three-quarter view exposes the failed fan instead of hiding it
@@ -842,6 +895,11 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 		return
 	var span: float = absf(a1 - a0) * terrain.R
 	var pad_alt := terrain.altitude(land_at)
+	if hard_landing:
+		var step := span / maxf(1.0, _probe_h.size() - 1.0)
+		_probe_req = crash_heights(_probe_h, step, pad_alt)
+		# Something stands on the run-in: hit almost on the spot instead of scraping through it.
+		_skid = SKID_M if _under(1.0 - (SKID_M + 2.0) / span) < pad_alt + 0.6 else 0.6
 	var hover := maxf(_req(0.0 if outbound else 1.0), pad_alt + HOVER_M)
 	var cruise := maxf(cruise_alt(), hover)
 	_lift0 = ship.lift if outbound else 0.0
@@ -860,19 +918,24 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 		var k: float = clampf(t / leg_t, 0.0, 1.0)
 		progress = k * 0.5 + (0.0 if outbound else 0.5)
 		var e: float = smoothstep(RISE_K, 1.0, k) if outbound else smoothstep(0.0, land_k, k)
+		if hard_landing:
+			e = crash_run(k, span, _skid, leg_t)
+		_cough = sputter(t) if not Settings.reduced_motion else 0.5
 		var d: Vector3 = dir_a.rotated(axis, lerpf(a0, a1, e))
 		var forced := _divert and not Settings.reduced_motion
 		var long_range := orbital and not Settings.reduced_motion
 		var motion := diversion_motion(k, outbound, land_k) if forced else Vector3.ZERO
 		if long_range:
 			motion = orbital_motion(k, outbound, land_k)
-		var alt := flight_height(k, outbound, land_k, pad_alt, hover, _req(e), cruise, forced)
+		var alt := flight_height(k, outbound, land_k, pad_alt, hover, _req(e), cruise)
+		if hard_landing:
+			alt = crash_height(k, pad_alt, _req(e), cruise)
 		if not is_zero_approx(motion.x):
 			alt = maxf(_req(e), alt + motion.x)
 		var pos: Vector3 = terrain.ground(d) + d * alt
 		if e * span > 8.0 and (outbound or (1.0 - e) * span > 8.0):  # away from the pads: the clearance kept
 			clear_min = minf(clear_min, alt - _under(e))
-		if not outbound and k >= 1.0:
+		if not outbound and k >= 1.0 and not hard_landing:
 			pos = land_at
 		# The tangent remains stable even when movement per frame falls
 		# below floating-point resolution during the final vertical descent.
@@ -882,6 +945,10 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 		# the pad the ship turns between how it stands parked and its heading while it hovers.
 		var fly: Basis = nose_along(fwd, d)
 		var turn: float = smoothstep(0.05, RISE_K + 0.05, k) if outbound else 1.0 - smoothstep(land_k, land_k + (1.0 - land_k) * 0.75, k)
+		if hard_landing:
+			# It never lines up with the pad: the tail is still coming round as it hits.
+			var left := minf(1.0, 0.45 / maxf(0.01, _pad_basis.get_rotation_quaternion().angle_to(fly.get_rotation_quaternion())))
+			turn = lerpf(1.0, left, smoothstep(land_k - 0.1, 1.0, k))
 		var pose := _pad_basis.slerp(fly, turn).orthonormalized()
 		if forced or long_range:
 			pose *= Basis(Vector3.RIGHT, motion.y) * Basis(Vector3.BACK, motion.z)
@@ -889,6 +956,9 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 		if turn > 0.99:
 			nose_dot_min = minf(nose_dot_min, ship.global_basis.z.normalized().dot(fwd.normalized()))
 		_forward_burn(k, outbound, land_k, orbital)
+		if _divert:
+			_failing_burn(k, outbound)
+			ship.set_soot(0.35 * smoothstep(FAN_FAIL, 1.0, k) if outbound else lerpf(0.35, 1.0, k))
 		_fly_look(pos, land_at, k, outbound, land_k)
 		_cue("gear", k >= (0.12 if outbound else land_k), "servo", 0.9, -13.0)
 		if cam and outbound:  # the view opens out as the ship climbs away from it
@@ -925,7 +995,8 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 			aim = aim.lerp(walk_out, settle * walk_mix)
 			cam.distance = lerpf(cam.distance, lerpf(wide, _saved_cam.x, walk_mix), settle)
 			cam.pitch = lerpf(cam.pitch, _saved_cam.z, settle)
-		_focus.global_position = pos + aim
+		# The view reaches the pad just ahead of the ship, which then slides into its place in it.
+		_focus.global_position = (pos.lerp(land_at, smoothstep(0.88, 1.0, k)) if hard_landing else pos) + aim
 		lumi.global_position = pos
 		# Both ends of the veil move with the ship. The old separate fade
 		# showed an empty approach before snapping the rocket into frame.
@@ -936,8 +1007,6 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 					_vent_hull()
 				_feel(cam, 0.26, 0.32, 0.26, 0.3)
 				Subtitles.say(tr("Losing height. Set down at Gantry Works."), "wren")
-			if _divert:
-				ship.plume.power *= 1.0 - 0.95 * smoothstep(FAN_FAIL, 0.54, k) + 0.95 * smoothstep(0.63, 0.81, k)
 			if t >= leg_t - fade:
 				_veil_now(smoothstep(leg_t - fade, leg_t, t) if fade > 0.0 else 1.0)
 		else:
@@ -951,6 +1020,8 @@ func _leg(dir_a: Vector3, axis: Vector3, a0: float, a1: float, outbound: bool, t
 					_shot_done[key] = true
 					await RenderingServer.frame_post_draw
 					DevHooks.save_viewport("%s_%s.png" % [shot_prefix if shot_prefix != "" else DevHooks.get_s("hop-shots", "screenshots/hop"), key])
+		if _divert and (not outbound or k >= FAN_FAIL):
+			_trail_smoke(d)
 		await get_tree().process_frame
 		if t >= leg_t:
 			break
@@ -1032,6 +1103,15 @@ func _forward_burn(k: float, outbound: bool, land_k: float, orbital: bool) -> vo
 	_cue("mains", outbound and k >= (FAN_FAIL if boost else RISE_K - 0.04), "whoosh", 0.6, -8.0)
 
 
+## From the failure on, the engine never settles again: it coughs all the way down to the pad.
+func _failing_burn(k: float, outbound: bool) -> void:
+	var weak := 0.07 + 0.6 * _cough
+	if outbound:
+		ship.plume.power *= lerpf(1.0, weak, smoothstep(FAN_FAIL, 0.54, k))
+	else:
+		ship.plume.power = weak * (1.0 - smoothstep(0.8, 0.98, k))
+
+
 ## The gear folds once clear of the pad and comes down before landing.
 ## The lift engines blow dust along the ground near the pad.
 func _fly_look(pos: Vector3, pad: Vector3, k: float, outbound: bool, land_k: float = 0.7) -> void:
@@ -1043,7 +1123,8 @@ func _fly_look(pos: Vector3, pad: Vector3, k: float, outbound: bool, land_k: flo
 	var lift := lerpf(_lift0, 1.0, smoothstep(0.0, 0.035, k)) * (1.0 - 0.6 * smoothstep(RISE_K, RISE_K + 0.4, k)) if outbound else 0.4 + 0.6 * smoothstep(land_k - 0.3, land_k, k)
 	var right := 1.0
 	if _divert and not Settings.reduced_motion:
-		right = 1.0 - smoothstep(FAN_FAIL, 0.56, k) + 0.38 * smoothstep(0.65, 0.77, k) if outbound else 0.38
+		right = 1.0 - smoothstep(FAN_FAIL, 0.56, k) if outbound else 0.0
+		right = maxf(right, 0.3 * _cough * float(not outbound or k > FAN_FAIL))
 	ship.set_lift(lift, right)
 	ship.set_legs(1.0 - smoothstep(0.1, 0.32, k) if outbound else smoothstep(land_k, land_k + (1.0 - land_k) * 0.6, k))
 	if alt > 0.04:
@@ -1062,33 +1143,304 @@ func _need_fx() -> void:
 		add_child(fx)
 
 
-## A burst from the bell and a longer trail from the failed lift fan.
+## The fan lets go: a burst of black smoke from its duct and a cough of it from the bell.
 ## Hull space keeps the wisps peeling back past the wing at full speed.
 func _vent_hull() -> void:
 	var bell := ship.plume.position
-	var mist := QuadMesh.new()
-	mist.size = Vector2(1.25, 1.25)
-	mist.material = LaunchPad.vapour_material()
 	for side: float in [-1.0, 1.0]:
-		var vent := CPUParticles3D.new()
+		var vent := _puffs(24 if side > 0.0 else 10, 0.8 if side > 0.0 else 0.45, 1.25, _soot_mat, 0.9)
+		remove_child(vent)
 		vent.one_shot = true
 		vent.local_coords = true
 		vent.position = ship.right_fan() if side > 0.0 else Vector3(-absf(bell.x) - 0.25, bell.y + 0.2, bell.z + 0.4)
 		vent.direction = Vector3(0.25, 0.45, -1.0).normalized() if side > 0.0 else Vector3(side, 0.36, -0.85).normalized()
 		vent.gravity = Vector3(0, 0.8, -9.0)
-		vent.spread = 12.0
-		vent.initial_velocity_min = 9.0
+		vent.spread = 14.0
+		vent.initial_velocity_min = 8.0
 		vent.initial_velocity_max = 13.0
-		vent.amount = 22 if side > 0.0 else 10
-		vent.lifetime = 0.75 if side > 0.0 else 0.4
-		vent.explosiveness = 0.45
-		vent.scale_amount_curve = LaunchPad._grow_curve(0.3, 1.1, 2.2)
-		vent.color_ramp = LaunchPad._fade_ramp(0.8)
-		vent.mesh = mist
-		vent.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		vent.explosiveness = 0.55
 		vent.finished.connect(vent.queue_free)
 		ship.add_child(vent)
 		vent.restart()
+
+
+# --- The crash ------------------------------------------------------------------------------------
+## Built while Lumi climbs in and kept for the one flight that needs it: the smoke behind the bad
+## fan, the pall over the wreck, and what the scrape throws up.
+var _soot_mat: ShaderMaterial
+var _stream: CPUParticles3D  # at flight speed, held in the ship's own space
+var _trail: CPUParticles3D   # once it is slow, left standing in the air
+var _pall: CPUParticles3D
+var _sparks: CPUParticles3D
+var _scrape: CPUParticles3D
+var _bits: CPUParticles3D
+var _gouges: Array[MeshInstance3D] = []
+var _pall_tw: Tween
+var _trail_at := Vector3.ZERO
+var _cough := 0.0
+var _skid := SKID_M
+
+
+## Soft lit-looking puffs (the launch vapour's shader, tinted). One draw each, so Low keeps them.
+func _puffs(amount: int, life: float, size: float, mat: Material, peak: float) -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.emitting = false
+	p.local_coords = false
+	p.amount = amount
+	p.lifetime = life
+	p.scale_amount_min = 0.8
+	p.scale_amount_max = 1.3
+	p.scale_amount_curve = LaunchPad._grow_curve(0.35, 1.2, 2.4)
+	p.color_ramp = LaunchPad._fade_ramp(peak)
+	var q := QuadMesh.new()
+	q.size = Vector2(size, size)
+	q.material = mat
+	p.mesh = q
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(p)
+	return p
+
+
+static func _tinted_vapour(tint: Color, shade: Color) -> ShaderMaterial:
+	var m: ShaderMaterial = LaunchPad.vapour_material().duplicate()
+	m.set_shader_parameter("tint", tint)
+	m.set_shader_parameter("shade", shade)
+	m.set_shader_parameter("brightness", 1.0)
+	return m
+
+
+func _build_crash() -> void:
+	_clear_crash()
+	if _trail:
+		return
+	_soot_mat = _tinted_vapour(Color(0.2, 0.19, 0.18), Color(0.045, 0.042, 0.04))
+	_stream = _puffs(64, 0.75, 1.3, _soot_mat, 0.5)
+	_stream.local_coords = true
+	_stream.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	_stream.emission_sphere_radius = 0.2
+	_stream.direction = Vector3.FORWARD
+	_stream.spread = 5.0
+	_stream.initial_velocity_min = 11.0
+	_stream.initial_velocity_max = 14.0
+	_stream.gravity = Vector3(0.0, 5.0, 0.0)
+	_trail = _puffs(130, 0.9, 1.5, _soot_mat, 0.5)
+	_trail.scale_amount_curve = LaunchPad._grow_curve(0.3, 1.5, 3.4)
+	_trail.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	_trail.spread = 1.6
+	_pall = _puffs(76, 3.0, 1.8, _soot_mat, 0.62)
+	_pall.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	_pall.emission_sphere_radius = 0.35
+	_pall.spread = 11.0
+	_pall.initial_velocity_min = 2.0
+	_pall.initial_velocity_max = 3.4
+	if Settings.reduced_motion:
+		return  # no scrape to dress
+	_scrape = _puffs(130, 1.6, 2.1, _tinted_vapour(Color(0.74, 0.69, 0.61), Color(0.5, 0.46, 0.4)), 0.6)
+	_scrape.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	_scrape.emission_box_extents = Vector3(1.9, 0.1, 1.6)
+	_scrape.direction = Vector3.UP
+	_scrape.spread = 75.0
+	_scrape.initial_velocity_min = 0.8
+	_scrape.initial_velocity_max = 4.6
+	_scrape.damping_min = 1.0
+	_scrape.damping_max = 2.0
+	# Hot metal off the wing tip and the belly: thin short streaks that fly on and drop.
+	var streak := BoxMesh.new()
+	streak.size = Vector3(0.024, 0.32, 0.024)
+	var hot := StandardMaterial3D.new()
+	hot.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	hot.vertex_color_use_as_albedo = true
+	hot.albedo_color = Color(3.2, 2.5, 2.0)
+	streak.material = hot
+	_sparks = _chips(190, 0.55, streak)
+	_sparks.particle_flag_align_y = true
+	_sparks.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	_sparks.emission_box_extents = Vector3(1.3, 0.04, 0.9)
+	_sparks.spread = 24.0
+	_sparks.initial_velocity_min = 3.0
+	_sparks.initial_velocity_max = 11.0
+	var cool := Gradient.new()
+	cool.set_color(0, Color(1.0, 0.8, 0.6))
+	cool.add_point(0.45, Color(0.95, 0.4, 0.13))
+	cool.set_color(cool.get_point_count() - 1, Color(0.35, 0.08, 0.02))
+	_sparks.color_ramp = cool
+	# Broken concrete and a few torn scraps of hull.
+	var chip := BoxMesh.new()
+	chip.size = Vector3(0.13, 0.05, 0.09)
+	var rubble := StandardMaterial3D.new()
+	rubble.vertex_color_use_as_albedo = true
+	rubble.roughness = 0.9
+	chip.material = rubble
+	_bits = _chips(34, 1.1, chip)
+	_bits.one_shot = true
+	_bits.explosiveness = 0.8
+	_bits.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	_bits.emission_box_extents = Vector3(1.8, 0.1, 1.2)
+	_bits.spread = 48.0
+	_bits.initial_velocity_min = 2.5
+	_bits.initial_velocity_max = 7.5
+	_bits.angular_velocity_min = -500.0
+	_bits.angular_velocity_max = 500.0
+	_bits.angle_max = 360.0
+	_bits.scale_amount_min = 0.4
+	_bits.scale_amount_max = 1.7
+	var stuff := Gradient.new()
+	stuff.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	stuff.set_color(0, Color(0.2, 0.19, 0.17))
+	stuff.add_point(0.55, Color(0.4, 0.38, 0.34))
+	stuff.add_point(0.85, Color(0.75, 0.74, 0.7))
+	_bits.color_initial_ramp = stuff
+	# What the slide leaves in the concrete: a thin gouge from the wing tip, a wide scuff from the belly.
+	var soft := Gradient.new()
+	soft.set_color(0, Color(1, 1, 1, 0.0))
+	soft.add_point(0.3, Color(1, 1, 1, 0.9))
+	soft.add_point(0.45, Color(1, 1, 1, 0.45))
+	soft.add_point(0.62, Color(1, 1, 1, 1.0))
+	soft.set_color(soft.get_point_count() - 1, Color(1, 1, 1, 0.0))
+	var across := GradientTexture2D.new()
+	across.gradient = soft
+	across.width = 32
+	across.height = 4
+	for width: float in [0.3, 1.5]:
+		var mark := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2(width, 1.0)
+		q.orientation = PlaneMesh.FACE_Y
+		mark.mesh = q
+		var m := StandardMaterial3D.new()
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_texture = across
+		m.albedo_color = Color(0.05, 0.045, 0.04, 0.8 if width < 1.0 else 0.42)
+		m.roughness = 1.0
+		mark.material_override = m
+		mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mark.visible = false
+		add_child(mark)
+		_gouges.append(mark)
+
+
+func _chips(amount: int, life: float, mesh: Mesh) -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.emitting = false
+	p.local_coords = false
+	p.amount = amount
+	p.lifetime = life
+	p.mesh = mesh
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(p)
+	return p
+
+
+func _crash_emitters() -> Array[CPUParticles3D]:
+	var out: Array[CPUParticles3D] = []
+	for p: CPUParticles3D in [_stream, _trail, _pall, _scrape, _sparks, _bits]:
+		if p:
+			out.append(p)
+	return out
+
+
+## Drawn once behind the full veil, so the first spark of the scrape is not also the first time
+## the driver sees its material.
+func _warm_crash(on: bool) -> void:
+	if not _divert or _focus == null:
+		return
+	for p: CPUParticles3D in _crash_emitters():
+		p.global_position = _focus.global_position
+		p.restart()
+		p.emitting = on
+
+
+func _clear_crash() -> void:
+	if _pall_tw and _pall_tw.is_valid():
+		_pall_tw.kill()
+	for p: CPUParticles3D in _crash_emitters():
+		p.restart()
+		p.emitting = false
+	for mark: MeshInstance3D in _gouges:
+		mark.visible = false
+
+
+## Smoke from the bad fan. At flight speed it streams back past the tail in the ship's own space;
+## as the ship slows it is left standing in the air instead, spread over the ground covered since
+## the last frame so it never breaks into beads.
+func _trail_smoke(up: Vector3) -> void:
+	if _trail == null:
+		return
+	var at := ship.to_global(ship.right_fan())
+	var fresh := not _stream.emitting and not _trail.emitting
+	var went := Vector3.ZERO if fresh else at - _trail_at
+	_trail_at = at
+	var speed := went.length() / maxf(0.001, get_process_delta_time())
+	var along := went.normalized() if went.length() > 0.02 else ship.global_basis.z
+	if absf(along.dot(up)) > 0.98:
+		along = ship.global_basis.z
+	var track := nose_along(along, up)
+	_stream.global_transform = Transform3D(track, at)
+	_stream.emitting = fresh or speed > 32.0
+	_trail.global_transform = Transform3D(track, at - went * 0.5)
+	_trail.emission_box_extents = Vector3(0.22, 0.12, 0.2 + went.length() * 0.5)
+	_trail.direction = Vector3.BACK
+	_trail.initial_velocity_min = speed * 0.72
+	_trail.initial_velocity_max = speed * 0.8
+	_trail.gravity = up * 4.0
+	_trail.emitting = not fresh and speed < 40.0
+	# The column that will stand over the wreck takes over as the ship hits.
+	_pall.global_transform = Transform3D(track, at)
+	_pall.direction = Vector3.UP
+	_pall.gravity = up * 0.8
+	_pall.emitting = not fresh and speed < 15.0
+
+
+## The ship is down: the trail ends and its smoke stands over the wreck, then thins to the
+## wisp the damaged ship keeps until it is repaired.
+func _pour_smoke(pad: Transform3D) -> void:
+	if _pall == null:
+		return
+	_stream.emitting = false
+	_trail.emitting = false
+	_pall.global_transform = pad * ship.lean() * Transform3D(Basis.IDENTITY, ship.right_fan())
+	_pall.gravity = pad.basis.y.normalized() * 0.8
+	_pall.direction = Vector3.UP
+	_pall.emitting = true
+	_pall_tw = create_tween()
+	_pall_tw.tween_interval(PALL_S)
+	_pall_tw.tween_callback(func() -> void: _pall.emitting = false)
+	for mark: MeshInstance3D in _gouges:
+		_pall_tw.parallel().tween_callback(mark.hide).set_delay(60.0)
+
+
+## One frame of the slide: sparks and dust under the ship and the marks drawn out behind it.
+func _scrape_frame(pad: Transform3D, from: Transform3D, u: float) -> void:
+	if _sparks == null:
+		return
+	var up := pad.basis.y.normalized()
+	var run := pad.origin - from.origin
+	run -= up * run.dot(up)
+	if run.length() < 0.05:
+		return
+	var along := run.normalized()
+	var track := nose_along(along, up)
+	var tip := Vector3(3.0, 0.0, -1.0)
+	var hot := ship.global_transform * Vector3(0.3, 0.0, 1.0)  # under the nose and belly
+	hot -= up * (hot - pad.origin).dot(up)
+	_sparks.global_transform = Transform3D(track, hot + up * 0.12)
+	_sparks.direction = Vector3(0.0, 0.24, 1.0).normalized()  # thrown on ahead, as the metal was moving
+	_sparks.gravity = up * -9.8
+	_sparks.emitting = u < 0.72
+	var under := ship.global_position
+	under -= up * (under - pad.origin).dot(up)
+	_scrape.global_transform = Transform3D(track, under + up * 0.25)
+	_scrape.gravity = up * 0.5
+	_scrape.emitting = u < 0.85
+	for i: int in _gouges.size():
+		var a := from * (tip if i == 0 else Vector3(0.0, 0.0, -2.2))  # the tail of the skids touched first
+		var b := ship.global_transform * (tip if i == 0 else Vector3(0.0, 0.0, 0.8))
+		a -= up * ((a - pad.origin).dot(up) - 0.1)
+		b -= up * ((b - pad.origin).dot(up) - 0.1)
+		if a.distance_to(b) < 0.1:
+			continue
+		_gouges[i].global_transform = Transform3D(nose_along((b - a).normalized(), up) * Basis.from_scale(Vector3(1, 1, a.distance_to(b))), (a + b) * 0.5)
+		_gouges[i].visible = true
 
 
 ## The moment before lift-off. The lift engines run up while the ship still stands on its gear:
@@ -1211,7 +1563,7 @@ func _climb_out(lumi: Patch, s: ShipModel, cam: SphereCam = null) -> void:
 	if _pilot_active(lumi, cam):
 		return
 	var m: Node3D = lumi.model
-	var seat_world := s.to_global(ShipModel.seat(s.tier))
+	var seat_world := s.to_global(s.lean() * ShipModel.seat(s.tier))
 	var seat := lumi.to_local(seat_world)
 	if seat.length() > 12.0:  # not beside this ship (a skipped or odd landing): no show
 		return
@@ -1221,7 +1573,7 @@ func _climb_out(lumi: Patch, s: ShipModel, cam: SphereCam = null) -> void:
 	# the empty step-off point until the pilot starts to climb down.
 	if cam and cam.view == "follow" and not cam.lens_view:
 		var wide := maxf(cam.distance, minf(LAND_DIST + extra_arm(s.tier), cam.max_distance))
-		_frame_exit(cam, s.global_position.lerp(seat_world, SEAT_FOCUS) - lumi.global_position, wide)
+		_frame_exit(cam, s.to_global(ShipModel.seat(s.tier) * SEAT_FOCUS) - lumi.global_position, wide)
 	_board_u = 1.0
 	_board_pose(lumi, seat, 1.0, true)
 	m.process_mode = Node.PROCESS_MODE_ALWAYS  # his springs and lean run while the body is parked
@@ -1422,25 +1774,42 @@ func _feel(cam: SphereCam, trauma: float, weak: float, strong: float, secs: floa
 	Input.start_joy_vibration(Settings.last_pad_device, clampf(weak * k, 0.0, 1.0), clampf(strong * k, 0.0, 1.0), secs)
 
 
-## The uneven gear briefly rolls the hull onto its bad side, then
-## rebounds once. Dampen to the exact pad transform before handing back.
-static func impact_pose(pad: Transform3D, u: float) -> Transform3D:
+## The slide, from where the ship hit to the exact pad transform: all its speed goes into the
+## ground, it slews round to rest, and it kicks up twice off the broken gear on the way.
+static func impact_pose(pad: Transform3D, u: float, from: Transform3D) -> Transform3D:
 	var t := clampf(u, 0.0, 1.0)
-	var wave := sin(TAU * t) * (1.0 - t)
-	var bounce := sin(PI * t) * (1.0 - t) * 0.29
-	var tilt := Basis(Vector3.BACK, -0.085 * wave) * Basis(Vector3.RIGHT, 0.038 * wave)
-	return Transform3D(pad.basis * tilt, pad.origin + pad.basis.y * bounce)
+	var slide := 1.0 - (1.0 - t) * (1.0 - t)
+	var kick := absf(sin(TAU * t)) * (1.0 - t) * (1.0 - t) * 0.42
+	var rock := sin(TAU * 1.5 * t) * (1.0 - t) * (1.0 - t)
+	var basis := from.basis.orthonormalized().slerp(pad.basis.orthonormalized(), slide)
+	basis *= Basis(Vector3.BACK, -0.1 * rock) * Basis(Vector3.RIGHT, 0.09 * rock)
+	return Transform3D(basis, from.origin.lerp(pad.origin, slide) + pad.basis.y.normalized() * kick)
 
 
 func _impact(pad: Transform3D, cam: SphereCam) -> void:
+	# The wreck now lies over in its own frame. Take that out of the pose it hit with, or the
+	# swap to the broken hull would show as a jolt before the slide starts.
+	var from := Transform3D(ship.global_basis * ship.lean().basis.inverse(), ship.global_position)
 	_touch_down(pad, false, cam)
+	if _bits:
+		_bits.global_transform = Transform3D(nose_along(pad.origin - from.origin, pad.basis.y) if _skid > 1.0 else pad.basis, from.origin + pad.basis.y * 0.2)
+		_bits.direction = Vector3(0.0, 0.8, 1.0).normalized()
+		_bits.gravity = pad.basis.y * -9.8
+		_bits.restart()
 	var elapsed := 0.0
 	while elapsed < IMPACT_S and not _skipped:
 		if can_process():
-			ship.global_transform = impact_pose(pad, elapsed / IMPACT_S)
+			var u := elapsed / IMPACT_S
+			ship.global_transform = impact_pose(pad, u, from)
+			_scrape_frame(pad, from, u)
+			_pall.global_position = ship.global_transform * (ship.lean() * ship.right_fan())
 			elapsed += get_process_delta_time()
 		await get_tree().process_frame
 	ship.global_transform = pad
+	if _sparks:
+		_sparks.emitting = false
+		_scrape.emitting = false
+	_pall.global_position = pad * (ship.lean() * ship.right_fan())
 
 
 var _grounded := false
