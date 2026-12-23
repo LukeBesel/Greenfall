@@ -4659,15 +4659,15 @@ msgstr "Die Cradle bleibt im Orbit. Die Systemkarte ({open_globe}) zeigt, welche
 msgid "The Cradle is holding orbit. All five worlds must be green. Build the Mk V Orbital drive to reach Ochre and Tidewell, then pick one on the map ({open_globe})."
 msgstr "Die Cradle bleibt im Orbit. Alle fünf Welten müssen grün sein. Bau den Mk-V-Orbitalantrieb, um Ochre und Tidewell zu erreichen, und wähl dann eine der beiden auf der Karte ({open_globe})."
 
-#: story/crew_finds.gd:141
+#: story/crew_finds.gd:142
 msgid "The crew turned something up."
 msgstr "Die Crew hat etwas gefunden."
 
-#: story/crew_finds.gd:142
+#: story/crew_finds.gd:143
 msgid "Look for the orange flag, %s of you."
 msgstr "Such die orange Fahne, %s von dir."
 
-#: story/crew_finds.gd:319
+#: story/crew_finds.gd:320
 msgid "%d m %s"
 msgstr "%d m %s"
 

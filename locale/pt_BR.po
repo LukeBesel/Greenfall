@@ -4659,15 +4659,15 @@ msgstr "A Cradle está em órbita. O mapa do sistema ({open_globe}) mostra quais
 msgid "The Cradle is holding orbit. All five worlds must be green. Build the Mk V Orbital drive to reach Ochre and Tidewell, then pick one on the map ({open_globe})."
 msgstr "A Cradle está em órbita. Os cinco mundos precisam ficar verdes. Construa o propulsor Mk V Orbital para chegar a Ochre e Tidewell e depois escolha um no mapa ({open_globe})."
 
-#: story/crew_finds.gd:141
+#: story/crew_finds.gd:142
 msgid "The crew turned something up."
 msgstr "A equipe achou alguma coisa."
 
-#: story/crew_finds.gd:142
+#: story/crew_finds.gd:143
 msgid "Look for the orange flag, %s of you."
 msgstr "Procure a bandeira laranja, %s de você."
 
-#: story/crew_finds.gd:319
+#: story/crew_finds.gd:320
 msgid "%d m %s"
 msgstr "%d m %s"
 

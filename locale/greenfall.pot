@@ -4469,15 +4469,15 @@ msgstr ""
 msgid "The Cradle is holding orbit. All five worlds must be green. Build the Mk V Orbital drive to reach Ochre and Tidewell, then pick one on the map ({open_globe})."
 msgstr ""
 
-#: story/crew_finds.gd:141
+#: story/crew_finds.gd:142
 msgid "The crew turned something up."
 msgstr ""
 
-#: story/crew_finds.gd:142
+#: story/crew_finds.gd:143
 msgid "Look for the orange flag, %s of you."
 msgstr ""
 
-#: story/crew_finds.gd:319
+#: story/crew_finds.gd:320
 msgid "%d m %s"
 msgstr ""
 
