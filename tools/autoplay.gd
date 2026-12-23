@@ -2229,7 +2229,8 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 		if way is Vector3 and way != to:
 			_go_raw(p, way, 0.5)
 			return true
-	if _trail_go(p, os_, to) < float(hint.get("near", 2.2)) and bool(hint.get("press", job.call("trail_press", d))) and _cooldown <= 0.0:
+	# A side moment has its things close together: right up to the mark, or E means the one beside it.
+	if _trail_go(p, os_, to, 0.4 if str(d["trail"]) == "moment" else 1.2) < float(hint.get("near", 2.2)) and bool(hint.get("press", job.call("trail_press", d))) and _cooldown <= 0.0:
 		_interact = true
 		_cooldown = 1.0
 	return true
@@ -2237,7 +2238,7 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 
 ## Straight to the mark; after three seconds without getting nearer (a building of the base in the
 ## way), look round for the way, as on the walk to the second base.
-func _trail_go(p: Patch, os_: OrbitSites, to: Vector3) -> float:
+func _trail_go(p: Patch, os_: OrbitSites, to: Vector3, stop: float = 1.2) -> float:
 	var left: float = OrbitUp.ground_dist(p.global_position, to)
 	if to != _trail_to or left < _walk_best - 0.3:
 		if to != _trail_to:
@@ -2257,7 +2258,7 @@ func _trail_go(p: Patch, os_: OrbitSites, to: Vector3) -> float:
 		_walk_path.pop_front()
 		_trail_mark_t = _now()
 	if _walk_path.is_empty():
-		_go(p, to, 1.2)
+		_go(p, to, stop)
 	elif _now() - _trail_mark_t > 2.5:  # caught on the way round (a kerb the look missed): look again from here, not that way
 		_trail_shut.append(_walk_path[0])
 		_walk_path.clear()
