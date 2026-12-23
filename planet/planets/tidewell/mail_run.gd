@@ -315,6 +315,7 @@ func _build_boat() -> void:
 		_moor_at(0)
 	var use: Interactables = _world.get("interactables") as Interactables
 	var e: Dictionary = use.register(boat, float(boat.cfg["board_m"]), _boat_prompt, _use_boat, func() -> bool: return not _hopping())
+	use.mark_build(e, true)
 	e["low"] = true  # a buoy or a letter box in reach comes first
 
 
@@ -441,7 +442,8 @@ func _dress_landing(n: Node3D, stop: int) -> void:
 
 
 func _use(n: Node3D, words: String, on_use: Callable, reach: float = float(cfg["use_m"])) -> void:
-	(_world.get("interactables") as Interactables).register(n, reach, words, on_use, func() -> bool: return boat.aboard)
+	var use: Interactables = _world.get("interactables") as Interactables
+	use.mark_build(use.register(n, reach, words, on_use, func() -> bool: return boat.aboard), true)  # E before a bale lying there
 
 
 func _drop(id: String) -> void:
