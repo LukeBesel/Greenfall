@@ -117,6 +117,7 @@ func _build() -> void:
 	survey.areas_fn = map_areas
 	survey.survey_fn = map_survey
 	survey.spots_fn = func() -> Array: return FreePlay.last_spots(g.site_manager)  # [last-tenth]
+	survey.left_fn = func() -> Array: return FreePlay.left_by_base(g.site_manager)
 	w.add_child(survey)
 	EventBus.hex_cleaned.connect(_map_hint)
 	survey.closed.connect(so.on_modal_closed)

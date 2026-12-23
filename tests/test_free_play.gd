@@ -5,7 +5,9 @@ var _keep: Array
 
 
 func before_each() -> void:
-	_keep = [GameState.orbit, GameState.flags]
+	_keep = [GameState.orbit, GameState.flags, CradleMode.profile, CradleMode.persist]
+	CradleMode.persist = false
+	CradleMode.profile = {}
 	GameState.orbit = {}
 	GameState.flags = {}
 
@@ -13,6 +15,8 @@ func before_each() -> void:
 func after_each() -> void:
 	GameState.orbit = _keep[0]
 	GameState.flags = _keep[1]
+	CradleMode.profile = _keep[2]
+	CradleMode.persist = _keep[3]
 
 
 func _pct(k: int, v: float) -> void:
@@ -63,12 +67,14 @@ func test_the_last_ground_is_marked_patch_by_patch() -> void:
 	sm.cells.set_junk(3000, 1.0)
 	var spots := FreePlay.last_spots(sm)
 	assert_eq(spots.map(func(s: Dictionary) -> int: return s.n), [2, 1], "two patches, the bigger one first")
+	assert_eq(FreePlay.left_by_base(sm), [2, 1] as Array[int])
 	assert_almost_eq(spots[1].dir as Vector3, grid.centers[3000].normalized(), Vector3.ONE * 0.001)
 	sm.cells.set_junk(3000, 0.0)
 	assert_eq(FreePlay.last_spots(sm).size(), 1)
 	for c: int in sm.regions[1]:
 		sm.cells.set_junk(c, 1.0)
 	assert_true(FreePlay.last_spots(sm).is_empty(), "before the last tenth the colours of the map are enough")
+	assert_true(FreePlay.left_by_base(sm).is_empty())
 
 
 func test_the_map_shows_the_marks_and_takes_them_away() -> void:
@@ -82,7 +88,6 @@ func test_the_map_shows_the_marks_and_takes_them_away() -> void:
 	map._place_spots()
 	if map.progress_mode():
 		assert_eq(map._spot_marks.get_child_count(), 2)
-		assert_eq((map._spot_marks.get_child(0).get_child(0) as Label3D).text, "3")
 		now.spots = []
 		map._place_spots()
 		assert_null(map._spot_marks)

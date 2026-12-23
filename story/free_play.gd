@@ -24,14 +24,14 @@ static func meanwhile(world: Node) -> String:
 	var pid := PlanetSteps.planet()
 	var town := next_town(pid)
 	if town > 0:
-		return TranslationServer.translate("Or first fly to %s and start a crew there.") % HubPlan.hub_name(pid, town)
+		return TranslationServer.translate("Or first start a crew at %s. The rocket goes there.") % HubPlan.hub_name(pid, town)
 	var tool := waiting_for(k)
 	var counts := sites.sm.live_counts()
 	if counts.y == 0:
 		return ""
 	if not tool.is_empty():
-		return TranslationServer.translate("The count waits for %s from %s. Trash you clear still counts later." if counts.x < counts.y
-			else "All clean here. The count waits for %s from %s.") % tool
+		return TranslationServer.translate("Or clean on. It counts once you have %s from %s." if counts.x < counts.y
+			else "All clean here. Next, get %s on %s.") % tool
 	if counts.x < counts.y:
 		return TranslationServer.translate("Or clean on. The map marks what is still dirty." if counts.x >= MARK_FROM * counts.y
 			else "Or clean on. Your crews go where trash is left.")
@@ -65,9 +65,10 @@ static func limit_line(k: int) -> String:
 
 ## [last-tenth] From this share of a planet on, the map marks the ground still to clean.
 const MARK_FROM := 0.9
-const MARKS_MAX := 16
+const MARKS_MAX := 60
 
 static var _spots: Array[Dictionary] = []
+static var _left: Array[int] = []
 static var _spots_key: Array = []
 
 
@@ -82,14 +83,18 @@ static func last_spots(sm: SiteManager) -> Array[Dictionary]:
 		return _spots
 	_spots_key = key
 	_spots = []
+	_left = []
 	if counts.x >= counts.y or counts.x < MARK_FROM * counts.y:
 		return _spots
 	var all_regions := sm.all_regions_count()
 	var left := {}
-	for region: PackedInt32Array in sm.regions:
-		for c: int in region:
+	for i: int in sm.regions.size():
+		var here := 0
+		for c: int in sm.regions[i]:
 			if sm.cells.is_dirty(c) and sm.counts_for_pct(c, all_regions):
 				left[c] = true
+				here += 1
+		_left.append(here)
 	while not left.is_empty():
 		var first: int = left.keys()[0]
 		left.erase(first)
@@ -113,3 +118,9 @@ static func last_spots(sm: SiteManager) -> Array[Dictionary]:
 	if _spots.size() > MARKS_MAX:
 		_spots.resize(MARKS_MAX)
 	return _spots
+
+
+## Hexes left round each base, by site, from the same moment on ([] before).
+static func left_by_base(sm: SiteManager) -> Array[int]:
+	last_spots(sm)
+	return _left if sm != null else ([] as Array[int])
