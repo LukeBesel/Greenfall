@@ -24,6 +24,9 @@ const SHOTS: Dictionary = {
 	"baler": [Vector3(70.4, 3.4, 6.2), Vector3(66.2, 1.9, -0.8)],
 	"baler_back": [Vector3(62.0, 3.6, -7.0), Vector3(66.0, 1.8, -1.0)],
 	"belt": [Vector3(61.0, 3.6, 5.6), Vector3(56.2, 0.9, -0.6)],
+	"belt_back": [Vector3(50.5, 2.6, -7.2), Vector3(55.6, 0.7, -1.2)],
+	"belt_close": [Vector3(59.6, 1.7, 2.6), Vector3(56.6, 0.5, -0.9)],
+	"belt_far": [Vector3(78.0, 9.0, 24.0), Vector3(55.0, 0.5, -1.0)],
 	"signs": [Vector3(130.0, 2.6, 7.5), Vector3(130.0, 1.6, 0.0)],
 	"pod": [Vector3(152.5, 2.4, 5.5), Vector3(150.0, 1.3, 0.0)],
 	"lm_water_tower": [Vector3(16.0, 9.0, 232.0), Vector3(0.0, 9.0, 200.0)],
@@ -239,6 +242,10 @@ func _build_stations() -> void:
 	cv.position = Vector3(50.0, 0, 0)  # [v6yard] clear of the baler
 	add_child(cv)
 	cv.process_mode = Node.PROCESS_MODE_DISABLED
+	if DevHooks.has("belt-incline"):  # the recycler's steep run and its short head, as Stations lays them
+		var hp: Vector3 = cv.hopper_pos()
+		var up: Array[Vector3] = [hp + Vector3(0, 0.16, -0.95), hp + Vector3(0, 1.45, -2.65), hp + Vector3(0, 1.45, -3.38)]
+		cv.call("_add_line", up, "recycler")
 	var ab := AutoBaler.new()
 	ab.position = Vector3(66.0, 0, -1.0)
 	add_child(ab)
