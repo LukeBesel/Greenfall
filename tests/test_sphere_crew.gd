@@ -485,7 +485,7 @@ func test_far_yard_purchases_block_the_crew_while_both_machines_are_rising() -> 
 	assert_false(crew._inside_building(spots[1]))
 	assert_false(crew._inside_building(spots[1], 0.35, crew._walls_at(crew.hub_cell)))
 	# A second purchase in the same frame must keep the first obstacle.
-	assert_true(yard.build(1, "locker"))
+	assert_true(yard.build(1, "locker", true))
 	crew._refresh_swarm_obstacles(0.0)
 	for d in spots:
 		assert_true(crew._inside_building(d), "nearby robots steer around each machine")

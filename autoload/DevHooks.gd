@@ -75,6 +75,8 @@ extends Node
 ##   [perf] --bench[=1] [--bench-scale=F]  the speed test (F9) once the game is up, then quit; --bench-shot=PNG shows its card and saves it
 ##   [perf] --tri-split[=DIR]  rendered: triangles and draw calls a group, picture and shadows apart, from the
 ##          play camera and a street (tools/tri_split.gd; --tri-views=yard,street --tri-scale=0.67); headless lists the batches
+##   [perf] --pix-split[=DIR]  rendered: what a frame costs and whether by pixels, triangles, draw calls or scripts, one
+##          thing switched at a time, both orders (tools/pix_split.gd; --pix-view=yard|street --pix-scale=F --pix-cases=a,b)
 ##   [kit] --kit-lineup  art kit lineup (docs/ART_KIT.md); with --out=PREFIX it renders every piece and quits
 
 var args: Dictionary = {}

@@ -28,6 +28,10 @@ var _mouth_y: float = 0.0  # [v3clear] the bin body's mouth height (follows seat
 var _needle: MeshInstance3D
 var _needle_t: float = 0.0
 var _t: float = 0.0
+## False until the player has built the bin and its scale (Camp.build_bin at home, FarYard.build at a
+## far base): only the marked spot shows, and nothing is weighed or emptied here.
+var standing: bool = true
+var _spot: BuildSpot
 
 
 func _ready() -> void:
@@ -41,17 +45,16 @@ func _ready() -> void:
 func _build() -> void:
 	# A steel scrap skip on a platform weigh scale. Bales dropped on the scale plate are tipped
 	# into the skip and weighed; the dial swings and the payout is logged.
-	add_child(YardArt.depot_pad(PAD_RADIUS))  # [yard] tread plate, drain, hazard border, bumpers
+	DepotPadModel.plate(self, PAD_RADIUS)  # tread plate, drain, hazard border, bumpers, the green deposit border
 	_chute = Node3D.new()
 	_chute.position = Vector3(0, 0, -2.7)
 	add_child(_chute)
 	_build_body(TrashBin.level())  # [camp] the bin's body follows its level (automation/trash_bin.gd)
 	TrashBin.events.changed.connect(_on_bin_changed)
-	# Scale head: a teal post with a cream dial cabinet facing the plate ([yard] YardArt.depot_scale).
+	# Scale head: a teal post with a round cream dial cabinet facing the plate (DepotPadModel).
 	var post_at := Vector3(PAD_RADIUS * 1.05, 0.0, -PAD_RADIUS * 0.6)
-	_scale_post = YardArt.depot_scale()
+	_scale_post = DepotPadModel.scale_post(self)
 	_scale_post.position = post_at
-	add_child(_scale_post)
 	YardArt.set_powered(_scale_post, YardBuilds.built("generator"))  # [world3] [yard]
 	var pcs := CollisionShape3D.new()  # [world2] the dial post is solid (local frame, shared shape)
 	pcs.shape = PropColliders.cyl_shape(0.12, 1.4)
@@ -68,17 +71,16 @@ func _build() -> void:
 	face.shaded = true
 	face.position = post_at + Vector3(0, YardArt.SCALE_DIAL_Y - 0.08, 0.125)
 	add_child(face)
-	_needle = MeshInstance3D.new()
-	_needle.mesh = YardArt.bbox(Vector3(0.018, 0.16, 0.012), 0.004)
-	_needle.material_override = Mats.rubber(Color(0.75, 0.1, 0.05))  # [world3] painted, not lit
+	_needle = DepotPadModel.needle(self)  # painted, not lit; its origin is the pivot
 	_needle.position = post_at + Vector3(0, YardArt.SCALE_DIAL_Y, 0.13)
-	add_child(_needle)
 	# [world3] A dead bulb (nothing works when you land) until the generator is built (Hub tab).
 	YardBuilds.events.built.connect(func(id: String) -> void:
 		if id == "generator" and is_inside_tree():
 			YardArt.flicker_on(self, _scale_post, 1.0))  # [yard] the scale lamp's glow and light
 
 func pad_contains(world_pos: Vector3) -> bool:
+	if not standing:
+		return false
 	var d: Vector3 = _local(world_pos)  # [orbit] the pad's own up (a depot on a round planet is tilted)
 	return _at_pad_height(d) and _over_plate(d)
 
@@ -113,11 +115,56 @@ func sell_factor() -> float:
 
 ## [v2guide] The bin body on the ground (where the beacon stands for "empty your chest").
 func bin_world() -> Vector3:
+	if not standing:
+		return global_position  # where Lumi stands to build it
 	return to_global(_chute.position) if _chute else global_position
 
 
 func mouth_world() -> Vector3:
 	return to_global(_chute_mouth)
+
+
+# --- Built by the player ------------------------------------------------------------------------
+
+const SPOT_SIZE := Vector2(6.2, 3.8)  # m, across (scale and bin side by side) and deep
+const SPOT_REACH: float = 2.4  # E, from the middle of the scale's place
+
+
+## Shows the bin and its scale, or only the marked spot where the player builds them.
+func set_standing(on: bool, animate: bool = false) -> void:
+	standing = on
+	set_physics_process(on)
+	for c: Node in get_children():
+		if c is Node3D and c != _spot:
+			(c as Node3D).visible = on
+	for c: Node in find_children("*", "CollisionShape3D", true, false):
+		(c as CollisionShape3D).disabled = not on
+	if not on and _spot == null and not bare:
+		_spot = BuildSpot.mark(self, "trash_bin", SPOT_SIZE, func() -> bool: return standing, Callable(), "trash_bin")
+		_seat_spot()
+	if not on or not animate or not is_inside_tree():
+		return
+	Vfx.burst("dust", mouth_world(), Color(0.7, 0.65, 0.6, 0.6), 1.4)
+	Vfx.burst("sparkle", mouth_world() + global_basis.y * 0.4, Color(1.0, 0.8, 0.4), 0.6)
+	Audio.play("hydraulic", 1.0, -6.0)
+	Audio.play_turn("chime", 1.0, -4.0)
+	var rise := create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for n: Node3D in [_chute, _scale_post]:
+		if n:
+			n.scale = Vector3(1, 0.05, 1)
+			rise.tween_property(n, "scale", Vector3.ONE, 0.6)
+	power_up()
+
+
+## The marked spot covers the scale's place and the bin's, and faces the way the scale does.
+func _seat_spot() -> void:
+	if not is_instance_valid(_spot) or _chute == null:
+		return
+	var to_bin := Vector3(_chute.position.x, 0, _chute.position.z)
+	var along: Vector3 = to_bin.normalized() if to_bin.length() > 0.1 else Vector3.RIGHT
+	if (absf(along.x) >= absf(along.z) and along.x < 0.0) or (absf(along.x) < absf(along.z) and along.z > 0.0):
+		along = -along
+	_spot.transform = Transform3D(Basis(along, Vector3.UP, along.cross(Vector3.UP)), to_bin * 0.5)
 
 
 func _physics_process(delta: float) -> void:
@@ -196,6 +243,7 @@ func _swallow(cube: JunkCube) -> void:
 	var q0: Quaternion = cube.global_basis.get_rotation_quaternion()
 	var q1: Quaternion = global_basis.get_rotation_quaternion()
 	var tw := create_tween()
+	cube.tree_exiting.connect(tw.kill)  # it can go first (a base put away under it)
 	tw.tween_method(func(t: float) -> void:
 		if not bare:
 			cube.global_position = to_global(lift_path(from, _chute_mouth, t))
@@ -341,3 +389,4 @@ func seat_bin(prefab: Node) -> void:
 	at.y = 0.0
 	_chute.position = at
 	_chute_mouth = at + Vector3(0, _mouth_y, 0)
+	_seat_spot()

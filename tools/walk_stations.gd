@@ -2,8 +2,8 @@ class_name WalkStations
 extends RefCounted
 ## Every base's own setup, built and put to work (owner, 8 Dec: "Make sure each station in the game
 ## has a full correct setup you build and start to create robot workers").
-## With base 1's crew full, the rocket takes Lumi to each far base in turn. There: the bin and scale
-## stand; the Workbench, Locker and Bot Bay are paid for on their marked spots; the Bot Bay gives
+## With base 1's crew full, the rocket takes Lumi to each far base in turn. There: nothing
+## stands; the bin is built free, then the Workbench and Bot Bay are paid for on their marked spots (the Locker's waits for the wake); the Bot Bay gives
 ## the robot plans; two Scoopies and a Haul Bug are built at the bay although base 1's crew is full;
 ## they belong to this base, unload at this base's scale, stand in no machine, and within the watch
 ## time clean this base's hexes and sell bales here.
@@ -174,8 +174,14 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 	if fy.site() != site:
 		return
 	var hub: int = int(so.sites.sm.sites[site]["cell"])
+	_check(fy.depot(site) == null and fy.bin_waits(site) and FarYard.ORDER.all(func(id: String) -> bool: return not FarYard.is_built(site, id)),
+		"%s: nothing stands on landing, the trash bin included" % nm)
+	_check(hp.current_step(site).get("id", "") == FarYard.BIN, "%s: the first job is the trash bin" % nm)
+	_set_money(0.0, 0.0)
+	_check(fy.build(site, FarYard.BIN), "%s: the bin is built with an empty wallet" % nm)
+	await _wait(tree, 1.0)
 	var dep: Depot = fy.depot(site)
-	_check(dep != null and dep.is_inside_tree() and fy.bin_point() is Vector3, "%s: the bin and scale stand ready" % nm)
+	_check(dep != null and dep.is_inside_tree() and fy.bin_point() is Vector3, "%s: the bin and scale stand" % nm)
 	# Clear the starter hex before paying for the machines. Only work done
 	# after the crew is deployed is counted by the observers below.
 	var diversion: bool = DevHooks.has("station-diversion")
@@ -185,8 +191,14 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 	if diversion:
 		_check(int(first.get("need", 0)) == 1 and hp.cleaned_here(site) == 1,
 			"%s: one clean hex opens the yard" % nm)
-	# The three machines, each for its price.
+	# The machines, each for its price. The Locker's spot waits for the wake (base level 2).
 	for id: String in FarYard.ORDER:
+		if FarYard.level_locked(fy.planet, site, id):
+			var full: Dictionary = FarYard.cost(fy.planet, id)
+			_set_money(float(full.get("cubes", 0)), float(full.get("parts", 0)))
+			_check(not fy.build(site, id) and not FarYard.is_built(site, id) and GameState.can_afford_all(full) and fy._prompt(site, id).begins_with("~ "),
+				"%s: the %s waits for the wake and takes no money ('%s')" % [nm, FarYard.title(id), fy._prompt(site, id)])
+			continue
 		if diversion and id != "locker":
 			_check(hp.current_step(site).get("id", "") == id, "%s: the next build is %s" % [nm, id])
 		var c: Dictionary = FarYard.cost(fy.planet, id)
@@ -278,6 +290,12 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 			WalkTravel._clean_cells(so.sites, site, int(remaining["need"]) - int(remaining["have"]))
 		var next: String = "wake" if site == 9 else "outposts"
 		_check(hp.current_step(site).get("do", "") == next, "%s: the next step is %s" % [nm, next])
+	elif not FarYard.is_built(site, "locker"):
+		HubPlan.state(site)["woken"] = true  # staged: walk_travel and walk_bases do the real wake
+		var price: Dictionary = FarYard.cost(fy.planet, "locker")
+		_set_money(float(price.get("cubes", 0)), float(price.get("parts", 0)))
+		_check(fy.build(site, "locker") and FarYard.is_built(site, "locker") and GameState.get_currency("cubes").to_float() < 0.6,
+			"%s: once awake its Locker is built for its price (%s)" % [nm, Currencies.cost_text(price)])
 
 
 static func _end(tree: SceneTree) -> void:

@@ -119,6 +119,13 @@ static func has_hinterland(id: String) -> bool:
 	return uses_towns(id) and bool(value(id, "hinterland", true))
 
 
+## [planet-features] Whether a planet has one of the features first made for Verdance (the robot
+## factory's orders, the crew shuttle, the card's extra help...). On unless its data says
+## "features": {"<key>": false}. Only what belongs to Verdance's own story asks for its id.
+static func has_feature(id: String, key: String) -> bool:
+	return has(id) and bool(block(id, "features").get(key, true))
+
+
 ## The planet's name as data gives it (English; tr() at display).
 static func name_of(id: String) -> String:
 	return str(value(id, "name", id.capitalize()))

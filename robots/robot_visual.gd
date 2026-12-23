@@ -867,16 +867,38 @@ static func _far_ring_eyes(mesh: Mesh) -> Mesh:
 	return ProcMesh.merge(parts)
 
 
+## Behind the loading screen: every robot's parts, a file at a time. The first robot out of the Bot Bay
+## read all of them in its own frame.
+static func fetch_parts() -> void:
+	for path: String in [WORKERS_PATH] + CREW_PATHS:
+		if not _part_files.has(path):
+			var held: Resource = await BuildBudget.fetch(path)
+			_load_file(path)
+			held = null
+			await BuildBudget.check("robot parts")
+
+
+static var _part_files: Dictionary = {}  # path -> read
+
+
+## Read in one order: a crew file's parts lie over the ones of the same name in WORKERS_PATH.
+static func _load_file(path: String) -> void:
+	if _part_files.has(path):
+		return
+	_part_files[path] = true
+	var inst: Node = (load(path) as PackedScene).instantiate()
+	for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		var part: String = str(mi.name)
+		_wparts[part] = _far_ring_eyes(mi.mesh) if part.contains("_far") and part.left(3) in ["sc_", "hb_"] else mi.mesh
+	inst.free()
+
+
 static func _load_wparts() -> void:
-	if not _wparts.is_empty():
+	if _lamp_mat != null:
 		return
 	for path: String in [WORKERS_PATH] + CREW_PATHS:
-		var inst: Node = (load(path) as PackedScene).instantiate()
-		for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
-			var mi: MeshInstance3D = n
-			var part: String = str(mi.name)
-			_wparts[part] = _far_ring_eyes(mi.mesh) if part.contains("_far") and part.left(3) in ["sc_", "hb_"] else mi.mesh
-		inst.free()
+		_load_file(path)
 	# Fixed lamps (headlights, tail lights): their colour is in the vertex colours.
 	_lamp_mat = StandardMaterial3D.new()
 	_lamp_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

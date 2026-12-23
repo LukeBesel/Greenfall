@@ -600,6 +600,7 @@ func test_gantry_tracks_the_crew_clearing_the_ruin_then_charges_for_the_repair()
 	HubPlan.state(o.plan_site(2))["woken"] = true
 	_visit(site)
 	HubPlan.state(site)["clean_best"] = 4
+	FarYard.mark_built(site, FarYard.BIN)
 	FarYard.mark_built(site, "bench")
 	FarYard.mark_built(site, "bot_bay")
 	_crew.spawn("scoopie", 0, _crew.hubs[site], _crew.hubs[site])
@@ -792,6 +793,7 @@ func _awaiting_drive() -> Node3D:
 	GameState.orbit["rocket_owned"] = true
 	GameState.orbit["rocket_site"] = site
 	GameState.upgrades["compartment_size"] = 1
+	FarYard.mark_built(site, FarYard.BIN)
 	FarYard.mark_built(site, "bench")
 	FarYard.mark_built(site, "bot_bay")
 	Research.grant("haul_rig")
@@ -1089,3 +1091,42 @@ func test_earn_a_flight_from_a_fresh_verdance(active = use_parameters([true, fal
 	if not _equipment(["compartment_size", "carry_stack"]) or not _station():
 		return
 	_drive(active)
+
+
+func test_a_slow_west_bank_brings_back_the_crew_tip_and_follows_the_order() -> void:
+	_attach_sites()
+	_river.so.w = _scene
+	GameState.flags["bench_tier"] = 2  # the start yard's Bot Bay
+	Research.grant("salvage_logic")
+	var o := _world.objectives
+	o.chain = o.chain.filter(func(d: Dictionary) -> bool: return d.id == "hub_fly_2")
+	o.step = 0
+	var price := {"cubes": _fleet.build_cost("scoopie").to_float(), "parts": _fleet.build_parts("scoopie").to_float()}
+	var repair := _river.cost()
+	GameState.currencies.cubes = BigNum.from_float(float(price.cubes) + float(repair.get("cubes", 0)))
+	GameState.currencies.parts = BigNum.from_float(float(price.parts) + float(repair.get("parts", 0)))
+	var task := o.current()
+	assert_eq(task.id, "wend_approach")
+	assert_false(task.has("_launch_work"), "the bank speaks first")
+	o._tip_tick(Objectives.BANK_TIP_S, task)
+	task = o.current()
+	assert_string_contains(task._launch_work.bay, "build_")
+	assert_eq(task.desc, task._launch_work.why)
+	assert_eq(o.step_target(task).row, ["bots", task._launch_work.bay])
+	assert_eq(o.step_target(task).to, "hex", "the beam stays on the cleaning")
+	GameState.currencies.parts = BigNum.from_float(float(price.parts) + float(repair.get("parts", 0)) - 1.0)
+	assert_false(o.current().get("_launch_work", {}).has("bay"), "the bridge's Parts are never offered away")
+	GameState.currencies.parts = BigNum.zero()
+	assert_eq(o.current().get("_launch_work", {}).get("cue"), "parts")
+	GameState.flags["bay_orders_" + PlanetSteps.planet()] = {"0": {"type": "scoopie", "paid": price, "left": 30.0}}
+	task = o.current()
+	assert_eq(task._launch_work.cue, "assembling")
+	assert_string_contains(task.desc, "Keep cleaning")
+	GameState.flags["bay_orders_" + PlanetSteps.planet()]["0"].left = 0.0
+	task = o.current()
+	assert_eq(task._launch_work.cue, "release")
+	assert_eq(o.step_target(task).row, ["bots", "build_scoopie"])
+	assert_ne(o.step_target(task).to, "hex", "a finished robot is worth the walk")
+	GameState.flags.erase("bay_orders_" + PlanetSteps.planet())
+	o._tip_tick(1.0, {"id": "wend_repair", "type": "other"})
+	assert_false(o.current().has("_launch_work"), "a new job starts its own clock")

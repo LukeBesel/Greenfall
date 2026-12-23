@@ -4,16 +4,28 @@ Where to change things without reading the code. One section per area.
 
 ## The Museum
 
+Every planet has a Museum of its own at its home base. It shows what was found on that planet, and it can be
+built once Lumi has reached a planet after it. The last planet's Museum shows every find of every planet, with
+an empty place for each one still missing. Nothing in the game mentions a Museum before it can be built.
+
 | To change | Edit |
 |---|---|
-| What it costs | `data/museum.json` `cost` (Cubes and Parts only) |
-| Which find stands where | `data/museum.json` `rows`: the plinths from the door to the back wall, at most 8 to a row. A find no row names joins the last one |
-| A new collectible | An entry in `exhibits` (see the kinds in `systems/museum.gd` `progress`). A new keepsake in `data/treasures.json`, curiosity, trinket or CD gets its place by itself; a trinket also needs a small model in `systems/museum_small.gd` `SHAPES` |
+| One planet's Museum | Its entry in `data/museum.json` `planets`, or `data/planets/<id>/museum.json`, which goes on top of it. Both take the keys below |
+| Where it stands | `pos` ([x, z] in metres from the middle of the home base, the middle of its door) and `yaw_deg` (0 faces +z). The base must keep `Museum.ground("<id>")` free at every level |
+| Uneven or wet ground | `raise`: how many metres the floor stands over it, on a stone terrace with a ramp |
+| What it costs | `cost` (Cubes and Parts only; the planet's own money) |
+| Which find stands where | `rows`: the plinths from the door to the back wall. Rows of up to 4 make a small hall, up to 8 a wide one. A find no row names joins the last one |
+| A new collectible | An entry in `exhibits` (see the kinds in `systems/museum.gd` `progress`), with its `planet`. In a planet's own `museum.json` the planet is filled in. A new keepsake in `data/treasures.json`, curiosity, trinket or CD gets its place by itself; a trinket also needs a small model in `systems/museum_small.gd` `SHAPES` |
 | The building | `systems/museum_hall.gd` |
+| When it unlocks | `systems/museum.gd` `unlocked` |
 | When WREN mentions it, how long the goal card offers it | `systems/museum_guide.gd` |
 
-Pictures without loading a planet: `tools/museum_preview.tscn` (its header has the command). The whole way from the
-ending to a built hall: `--fresh --orbit --no-intro --walk-museum --museum-guide --save-dir=walk_museum`.
+Curiosities that turn up on every planet count as Verdance's; one that lies on a single planet gets a plinth
+there as `egg_<id>`. Trinkets belong to no planet and only stand in the last one.
+
+Pictures without loading a planet: `tools/museum_preview.tscn` with `--museum-planet=<id>` (its header has the
+command). The whole way to a built hall: `--fresh --orbit --no-intro --open-planets --walk-museum --museum-guide
+--save-dir=walk_museum --orbit-planet=<id>`; it also checks that nothing of the base stands in the hall.
 
 ## Hubs: what each town is for (v6hubs)
 
@@ -292,6 +304,33 @@ current targets, shorter GUT checks and timing a fresh player run.
 | How rare looks are | `data/designs.json` `unlock` targets; `data/robot_parts.json` `salvage.clover_one_in` | Bolt 600 bales or 15 robots; clover 1 in 120 finds | Nothing unlocks or drops before a Locker stands (`LockerCabinet.owned()`). |
 | Hexes to clean at a station before its wake | `data/planets.json` `verdance.hub_defaults.clean_hexes`, `clean_before_crew` | Clean 1, build the bench, Bot Bay and robot, then reach 4 total | Each local clear counts once, even when a save already has 4. Gantry Works also needs its outpost. |
 | Goal rewards | `data/goals.json` goal `reward` | | Paid when the step completes. |
+
+## What each base level opens
+
+The home base has one list at the workbench, **Upgrades → Base**: what can be built at this level, the next base level with what it opens, then a look at two of the things it opens. Everything is still paid for and built one at a time.
+
+| Base level | Opens at the workbench | Research it opens |
+|---|---|---|
+| 1 Lean-to | Signal Tower and its Mk II, Juno's repair, Bot Bay, Lean-to, Generator, Yard Lamps, Sled Post (once a hover-sled is owned), Twin Incinerator | |
+| 2 Workshop | Locker, CD Player (not on Verdance, where the start radio moves to the workbench by itself), Blink (or after 25 minutes of play), Air Scrubbers, Research Desk, Plasma Incinerator | Conveyor |
+| 3 Depot | Request Board, Core Press, Signal Tower Mk III | Auto-Baler |
+| 4 Solar Yard | Fusion Incinerator, Telescope (or its research) | Recycler |
+| 5 Garden Yard | Signal Tower Mk IV | |
+| Story, no level | the rocket (Garden Row's pad), the Bot Fabricator (Gantry Works awake), the Museum (after Verdance's ending) | |
+
+A far base is level 1 on arrival (Workbench, Bot Bay) and level 2 once its landmark is woken, which opens its Locker.
+
+Nothing stands after a landing. The start yard has the crashed pod, a broken workbench (E repairs it, free) and a marked spot for the trash bin. Every far base has marked spots only: the trash bin first (it is the first step of every base's chain, `HubPlan.chain`), then the Workbench and the Bot Bay. The Locker is not handed out either: base level 2 opens it. The landing yard on Ochre, Tidewell, Rime and Anvil has marked spots for the trash bin and the workbench, and both are free (`Camp.bench_missing`, played by `--planet-start=ochre --walk-landing`). The trash bin and its scale are free everywhere, because nothing can be earned before they stand. A save from before keeps its workbench, its Locker, and the bin at its start yard and at every base already visited (`Camp.bin_ok`, `FarYard._keep_old_bins`).
+
+| What | Where | Note |
+|---|---|---|
+| The level that opens a build | `data/builds.json` `base_level`, or `base_levels` with one entry per tier | The only place for it. The systems read it through `HubBuilds.base_level()`. What already stands stays, whatever the level. |
+| The level that opens a machine's research | `data/research.json` `min_base_level` | A researched machine can be built at any level. |
+| The Research Desk and Request Board | `data/workbench.json` `tiers[].requires` | |
+| A far base's spots | `data/builds.json` `far` | 1 on arrival, 2 after the wake. |
+| Order in the list | the order of `data/builds.json` | At most two locked rows show per group. |
+
+Run `tests/test_hub_builds.gd` and `tests/test_far_yard.gd` after a change.
 
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).

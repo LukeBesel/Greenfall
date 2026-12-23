@@ -46,7 +46,7 @@ JSON_RULES: dict[str, dict] = {
     "story_reasons.json": {"all_top": True},  # [v6story] goal reasons and the exit beat
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
-                                "gave_text", "full", "why"}},
+                                "gave_text", "full", "why"}, "maps": {"juno"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
@@ -258,6 +258,7 @@ def scan_json(cat: Catalog, path: str) -> None:
     keys = rule.get("keys", COMMON_KEYS)
     pools = rule.get("pools", set())
     skip_fields = rule.get("skip_fields", set())
+    maps = rule.get("maps", set())
     r = rel(path)
     with open(path, encoding="utf-8") as fh:
         data = json.load(fh)
@@ -287,7 +288,9 @@ def scan_json(cat: Catalog, path: str) -> None:
                 if k.startswith("_") or k in skip_fields:
                     continue
                 p = path_s + "." + k
-                if k in keys and (isinstance(x, str) or isinstance(x, list)):
+                if k in maps and isinstance(x, dict):
+                    take_all(x, r + ":" + p.lstrip("."))
+                elif k in keys and (isinstance(x, str) or isinstance(x, list)):
                     take_all(x, r + ":" + p.lstrip("."), True)
                 else:
                     walk(x, p)
