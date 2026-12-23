@@ -733,7 +733,22 @@
 		{
 			"vertex_color_use_as_albedo": true
 		},
-		{}
+		{},
+		{
+			"ao_enabled": true,
+			"metallic_texture_channel": 2,
+			"normal_enabled": true,
+			"roughness_texture_channel": 1
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 1,
+			"cull_mode": 2,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		}
 	],
 	"shaders": [
 		"res://art/kit/kit_surface.gdshader",
