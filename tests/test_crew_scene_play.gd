@@ -65,6 +65,9 @@ func _unit(u_name: String, x: float, z: float, type_id: String = "scoopie") -> D
 	_crew.swarm.add(b)
 	var u: Dictionary = {"name": u_name, "type": type_id, "role": SphereRobotKinds.role_of(type_id), "bot": b, "mode": "idle",
 		"job": -1, "bale": -1, "carry": [], "rec": {"cell": 0}, "log": {}, "work_t": 0.0}
+	var badge := Node3D.new()
+	badge.name = "Badge"
+	b.add_child(badge)
 	var l := BotLife.new()
 	l.name = "Life"
 	l.set_process(false)
@@ -100,6 +103,7 @@ func _put_back(s: CrewScene) -> void:
 	for i: int in s.who.size():
 		var v: RobotVisual = s.look(i)
 		assert_eq([v.salute, v.attend, v.act_work, s.body(i).look_turn, s.body(i).has_goal(), s.body(i).hover], [0.0, Vector3.ZERO, false, 0.0, false, 0.0])
+		assert_true((s.body(i).get_node("Badge") as Node3D).visible)
 
 
 func test_only_free_robots_near_him() -> void:
@@ -139,6 +143,7 @@ func test_a_tidy_one_sweeps_twice_and_no_work_is_done() -> void:
 	var u: Dictionary = _unit("Pip", 0, -4)
 	var s := _start(Play.SWEEP)
 	assert_eq(s.act, Play.SWEEP)
+	assert_false((s.body(0).get_node("Badge") as Node3D).visible, "no z over one that plays")
 	var sweeps: Array[int] = [0]
 	var was: Array[bool] = [false]
 	_run(14.0, func() -> void:

@@ -154,6 +154,7 @@ func _welcome(i: int, lumi: Vector3, delta: float) -> void:
 	var brisk: float = temper(who[i], "brisk")
 	rv.mood = RobotVisual.MOOD_READY
 	rv.attend = lumi
+	show_badge(i, false)
 	if _come[i] != Vector3.ZERO and _wave_at[i] < 0.0:
 		if not b.has_goal() and t < _see[i] + 0.5:
 			return  # a look first, then it comes

@@ -65,6 +65,9 @@ func _unit(u_name: String, right: float, ahead: float, mode: String = "idle", ty
 	SphereRobotKinds.apply(b, type_id, 0)
 	var u: Dictionary = {"name": u_name, "type": type_id, "role": SphereRobotKinds.role_of(type_id), "bot": b, "mode": mode,
 		"job": -1 if mode == "idle" else 7, "bale": -1, "carry": [], "rec": {"cell": 100}, "log": {}, "work_t": 0.0}
+	var badge := Node3D.new()
+	badge.name = "Badge"
+	b.add_child(badge)
 	var l := BotLife.new()
 	l.name = "Life"
 	l.set_process(false)
@@ -176,6 +179,7 @@ func test_free_robots_wave_in_turn_the_worker_nods_and_all_is_put_back() -> void
 	for i: int in 3:
 		assert_lt(s.body(i).heading.angle_to(SphereMath.tangent_dir(_lumi.global_position - s.body(i).global_position, s.body(i).dir)), 0.5, "turned to him")
 		assert_eq([s.look(i).salute, s.look(i).attend, s.body(i).look_turn, s.body(i).has_goal()], [0.0, Vector3.ZERO, 0.0, false])
+		assert_true((s.body(i).get_node("Badge") as Node3D).visible)
 
 
 func test_one_that_gets_work_drives_off_and_the_rest_go_on() -> void:

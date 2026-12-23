@@ -101,6 +101,13 @@ func open_ground(u: Dictionary, p: Vector3) -> bool:
 	return true
 
 
+## The lamp over robot `i` ("z": nothing to do) off while it plays. let_go() lights it again.
+func show_badge(i: int, on: bool) -> void:
+	var badge: Node3D = body(i).get_node_or_null(^"Badge") as Node3D
+	if badge != null:
+		badge.visible = on
+
+
 ## Everything a scene may have set on robot `i` back to normal. BotLife sets the head, the mood and
 ## the lift again by itself. A robot that has work by now keeps its way there.
 func let_go(i: int) -> void:
@@ -108,6 +115,7 @@ func let_go(i: int) -> void:
 		return
 	var b: SphereBot = body(i)
 	b.look_turn = 0.0
+	show_badge(i, true)
 	if CrewScenes.spare(who[i]):
 		b.goal = Vector3.ZERO
 		b.path.clear()

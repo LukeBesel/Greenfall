@@ -175,6 +175,8 @@ func _count() -> int:
 
 
 func begin() -> void:
+	for i: int in who.size():
+		show_badge(i, false)
 	match act:
 		SWEEP:
 			var b: SphereBot = body(0)
