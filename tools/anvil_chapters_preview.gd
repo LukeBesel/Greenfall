@@ -8,7 +8,7 @@ extends Node
 ## `--chapter-from=ID`, `--chapter-to=ID`: the first and the last step played (steps before it count as
 ## met). `--chapter-save=ID:SECONDS`: saves that long into the step and quits; `--chapter-resume` on the
 ## same save folder, without --fresh and --planet-start (they begin a new game), goes on from there. `--chapter-shots=DIR` (absolute): a picture every
-## `--chapter-shot-every` seconds of play (default 12). `[chapter] ok / FAIL` lines are the checks; it
+## `--chapter-shot-every` seconds of play (default 12), and he is set down there instead of flying. `[chapter] ok / FAIL` lines are the checks; it
 ## quits when they are done, 1 after a FAIL.
 
 const STUCK_S: float = 240.0  # no step may stand still longer than this for a test player who knows the way
@@ -100,11 +100,12 @@ func _play_step() -> bool:
 			continue
 		if not is_instance_valid(_lumi) or get_tree().paused or bool(_world.call("any_screen_open")):
 			continue
-		var to: Variant = _trail.call("trail_target", def)
+		var asked: Node = _trail if not DevHooks.has("chapter-shots") else (_trail.get("chapters") as Dictionary)[str(def["trail"])]
+		var to: Variant = asked.call("trail_target", def)  # the trail itself shows the rocket when it is far
 		if not to is Vector3:
 			continue
 		var site: int = int(_trail.call("trail_site", def))
-		if site >= 0:
+		if site >= 0 and not DevHooks.has("chapter-shots"):  # a flight takes minutes to draw without a graphics card
 			_say("%s: the card sends him to base %d, he flies" % [id, site], await OrbitSites.of(_world).hop_to(site))
 			await _seconds(5.0)
 			continue
