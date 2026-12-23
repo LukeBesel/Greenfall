@@ -5511,6 +5511,14 @@
   "pt_BR": "Para passar de 90%, Ochre precisa do Núcleo térmico. Ele fica em Anvil.",
   "zh_CN": "超过 90% 之后，Ochre 需要热能核心。它在 Anvil 上。"
  },
+ "Pause > Ark Bridge shows the Heirlooms your restoration has unlocked. Garden Mode ({open_juno}) is open too.": {
+  "de": "Pause > Archenbrücke zeigt die Erbstücke, die deine Wiederherstellung freigeschaltet hat. Der Gartenmodus ({open_juno}) ist auch offen.",
+  "es": "Pausa > Puente del Arca muestra las herencias que tu restauración ha desbloqueado. El modo jardín ({open_juno}) también está abierto.",
+  "fr": "Pause > Pont de l'Arche montre les héritages que ta restauration a débloqués. Le mode Jardin ({open_juno}) est ouvert aussi.",
+  "ja": "ポーズ > アークブリッジで、再生で解放した家宝を見られる。ガーデンモード（{open_juno}）も使える。",
+  "pt_BR": "Pausa > Ponte da Arca mostra as relíquias que sua restauração liberou. O Modo jardim ({open_juno}) também está aberto.",
+  "zh_CN": "暂停 > 方舟舰桥可以查看你的恢复度解锁的传家宝。花园模式（{open_juno}）也已开放。"
+ },
  "Pick up 50 pieces of trash": {
   "de": "Heb 50 Stück Müll auf",
   "es": "Recoge 50 trozos de basura",

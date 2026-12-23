@@ -100,6 +100,16 @@ static func time_ok(d: Dictionary, night: bool) -> bool:
 	return true
 
 
+## A junk animal (the rat) that comes out on clean ground after dark ("clean_nights" in the data).
+static func on_clean_night(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> bool:
+	if not night or not d.has("clean_nights") or not bool(ctx.get("clean", false)):
+		return false
+	for k: String in ["water", "hub", "locked"]:
+		if bool(ctx.get(k, false)):
+			return false
+	return (d["clean_nights"]["regions"] as Array).any(func(r: Variant) -> bool: return r in regs)
+
+
 ## Does this hex suit the species at all (ignoring chance and caps)?
 static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> bool:
 	if not in_region(d, regs) or not time_ok(d, night):
@@ -107,6 +117,8 @@ static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> b
 	var where: String = str(d.get("where", "land"))
 	if where == "district":
 		return false  # handled per district
+	if on_clean_night(d, ctx, regs, night):
+		return true
 	var lv: Array = d.get("levels", [0, 5])
 	if where == "sea":  # [wildlife] the sea's own animals: back once its junk is gone or the shore near it is mostly clean
 		if not bool(ctx.get("sea", false)):
@@ -157,6 +169,8 @@ static func count_for(d: Dictionary, ctx: Dictionary, regs: Array, night: bool, 
 		return 0
 	var r := RandomNumberGenerator.new()
 	r.seed = hash([district_seed, int(ctx.get("hex", 0)), str(d["id"])])
+	if on_clean_night(d, ctx, regs, night):
+		return 1 if r.randf() < float(d["clean_nights"]["chance"]) else 0
 	if r.randf() >= float(d.get("chance", 1.0)):
 		return 0
 	var ph: Array = d.get("per_hex", [1, 1])
@@ -203,6 +217,7 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 		if sid == "mossback":
 			cap -= pairs * 2
 		var used: int = 0
+		var strays: int = 0  # of these, the ones out on clean ground
 		if str(d.get("where", "")) == "district":
 			if in_region(d, regs) and time_ok(d, night) and clean_share(contexts) >= float(d.get("min_area", 0.0)):
 				var ph: Array = d.get("per_hex", [1, 1])
@@ -223,6 +238,10 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 				n = mini(n, cap - used)
 			if n <= 0:
 				continue
+			if on_clean_night(d, ctx, regs, night):
+				if strays >= int(d["clean_nights"]["cap"]):
+					continue
+				strays += n
 			out.append({"sp": sid, "hex": int(ctx["hex"]), "n": n})
 			used += 1 if group else n
 			total += 1 if group else n
