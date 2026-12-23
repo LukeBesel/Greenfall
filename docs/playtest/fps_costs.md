@@ -37,15 +37,17 @@ One thing switched off at a time, standing in the start yard of a new game, `b55
 | | Part | Frame gets shorter by | The two pairs | What going without does to the look |
 |---|---|---|---|---|
 | 1 | The whole 3D picture | 18.0 ms | 15.1 / 20.9 | Only the measure: without it a frame takes 7.8 ms |
-| 2 | Drawing all solid things twice, first their depth alone | 10.1 ms | 3.1 / 17.1 | None expected; pictures not compared yet |
-| 3 | The start town: houses, street furniture (734,000 triangles, 262 draws) | 7.9 ms | 7.5 / 8.3 | Can't go, only get simpler far away |
-| 4 | Sky and lights changing in every frame | 7.1 ms | one pair | None if they follow a few times a second; not compared yet |
-| 5 | Trash lying about (792,000 triangles, 140 draws) | 6.8 ms | one pair | Can't go. Nearly all of it is the far ring: 6.3 ms (5.0 / 7.5) for 486,000 triangles |
-| 6 | Full 3D size instead of 75% | 6.7 ms | 9.8 / 3.5 | Visibly softer |
-| 7 | Street furniture, part of 3 (88,000 triangles) | 4.0 ms | 6.3 / 1.7 | Can't go |
+| 2 | The start town: houses, street furniture (734,000 triangles, 262 draws) | 7.9 ms | 7.5 / 8.3 | Can't go, only get simpler far away |
+| 3 | Sky and lights changing in every frame | 7.1 ms | one pair | None if they follow a few times a second; not compared yet |
+| 4 | Trash lying about (792,000 triangles, 140 draws) | 6.8 ms | one pair | Can't go, only get simpler |
+| 5 | Full 3D size instead of 75% | 6.7 ms | 9.8 / 3.5 | Visibly softer |
+| 6 | The far ring of trash, nearly all of 4 (486,000 triangles, 78 draws) | 6.3 ms | 5.0 / 7.5 | Can't go. The part behind the camera is drawn for nothing |
+| 7 | Street furniture, part of 2 (88,000 triangles) | 4.0 ms | 6.3 / 1.7 | Can't go |
 | 8 | Light and shade on every surface | 3.9 ms | 7.1 / 0.7 | Only the measure: flat colours |
 | 9 | Light and reflections taken from the sky | 3.8 ms | 5.2 / 2.5 | Flatter, wet ground loses its shine |
 | 10 | The sky behind it all | 2.8 ms | 4.5 / 1.0 | Can't go, can be simpler |
+
+**Corrected on the same day:** the first version of this list had "drawing solid things twice, first their depth alone" at 10.1 ms. That number is wrong. Godot builds the colour pass for one way or the other when a material is first drawn, so switching it off in a running game leaves solid things out of the picture. It is measured again with the setting off from the start.
 
 **No gain that can be told from chance:** the sun's shadow, a smaller shadow map, FXAA, fog, colour adjustment, decals, lamps, particles, and the near trash.
 
@@ -66,6 +68,6 @@ One earlier run on `c93c7528` (exported build, 07:37, charger off at the start a
 
 ## What stands in the way of 30 FPS
 
-- **Triangles,** drawn twice each, and the far ring of trash and the town are most of them.
+- **Triangles:** the far ring of trash and the town are 60% of them. Godot draws solid things twice; what that costs here is not measured yet.
 - **The processor's 40 ms** a frame. Scripts and physics together are 18 ms of it.
 - **The loose charger contact,** for measuring and for playing: please try another cable or socket.
