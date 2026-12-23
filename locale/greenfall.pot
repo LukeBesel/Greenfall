@@ -15733,7 +15733,7 @@ msgstr ""
 msgid "Clear that patch of ground. I want to see if anything survived."
 msgstr ""
 
-#: data/objectives.json:objectives[bench2].desc data/planets/tidewell/route.json:objectives[tw_dredger].hint
+#: data/objectives.json:objectives[bench2].desc data/planets/rime/route.json:objectives[rime_plow].hint data/planets/tidewell/route.json:objectives[tw_dredger].hint
 msgid "At the workbench, choose Bot Bay under Base."
 msgstr ""
 
@@ -21805,10 +21805,6 @@ msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_plow].desc
 msgid "At the Bot Bay, build a Frost Plow to thaw trash out of the ice."
-msgstr ""
-
-#: data/planets/rime/route.json:objectives[rime_plow].hint
-msgid "At the workbench, choose Bot Bay in the Build tab."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_plow].lines

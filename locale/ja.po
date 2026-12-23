@@ -15893,7 +15893,7 @@ msgstr "わくの中のゴミをひろおう。きれいな地面は緑になる
 msgid "Clear that patch of ground. I want to see if anything survived."
 msgstr "そこを片づけて。何か生き残ってるかな。"
 
-#: data/objectives.json:objectives[bench2].desc data/planets/tidewell/route.json:objectives[tw_dredger].hint
+#: data/objectives.json:objectives[bench2].desc data/planets/rime/route.json:objectives[rime_plow].hint data/planets/tidewell/route.json:objectives[tw_dredger].hint
 msgid "At the workbench, choose Bot Bay under Base."
 msgstr "作業台の「基地」でボットベイを選ぼう。"
 
@@ -22062,10 +22062,6 @@ msgstr "Frost Plowを作る"
 msgid "At the Bot Bay, build a Frost Plow to thaw trash out of the ice."
 msgstr "ボットベイでFrost Plowを作って、氷の中のゴミを溶かし出そう。"
 
-#: data/planets/rime/route.json:objectives[rime_plow].hint
-msgid "At the workbench, choose Bot Bay in the Build tab."
-msgstr "作業台の「建造」タブでボットベイを選ぼう。"
-
 #: data/planets/rime/route.json:objectives[rime_plow].lines
 msgid "A Frost Plow has a warm blade. It thaws the trash loose and leaves bales behind."
 msgstr "Frost Plowには温かい刃がある。凍ったゴミを溶かして外し、あとにベールを残していくよ。"
@@ -22305,6 +22301,9 @@ msgstr "Tidewellの30%を片づける"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
+
+#~ msgid "At the workbench, choose Bot Bay in the Build tab."
+#~ msgstr "作業台の「建造」タブでボットベイを選ぼう。"
 
 #~ msgid "An old station off the route. Wake it for Parts."
 #~ msgstr "ルートから外れた古い基地。起こすとパーツが手に入る。"

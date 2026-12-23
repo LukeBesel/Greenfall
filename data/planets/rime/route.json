@@ -26,7 +26,7 @@
      "lines": ["Your crew was built for grass, Lumi. Make room at the camp for one more."]},
     {"id": "rime_plow", "text": "Build a Frost Plow", "short": "Build a Frost Plow",
      "desc": "At the Bot Bay, build a Frost Plow to thaw trash out of the ice.",
-     "hint": "At the workbench, choose Bot Bay in the Build tab.",
+     "hint": "At the workbench, choose Bot Bay under Base.",
      "type": "robot", "key": "frost_plow", "target": 1, "needs_bench": 2,
      "lines": ["A Frost Plow has a warm blade. It thaws the trash loose and leaves bales behind."]},
     {"hub": 3},

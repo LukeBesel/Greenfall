@@ -15922,7 +15922,7 @@ msgstr "Ramasse les déchets dans le contour. Un sol propre reverdit."
 msgid "Clear that patch of ground. I want to see if anything survived."
 msgstr "Dégage ce terrain. Voyons si quelque chose a survécu."
 
-#: data/objectives.json:objectives[bench2].desc data/planets/tidewell/route.json:objectives[tw_dredger].hint
+#: data/objectives.json:objectives[bench2].desc data/planets/rime/route.json:objectives[rime_plow].hint data/planets/tidewell/route.json:objectives[tw_dredger].hint
 msgid "At the workbench, choose Bot Bay under Base."
 msgstr "À l'établi, choisis la baie à robots sous Base."
 
@@ -22091,10 +22091,6 @@ msgstr "Construis un Frost Plow"
 msgid "At the Bot Bay, build a Frost Plow to thaw trash out of the ice."
 msgstr "Construis un Frost Plow dans la baie à robots pour dégeler les déchets pris dans la glace."
 
-#: data/planets/rime/route.json:objectives[rime_plow].hint
-msgid "At the workbench, choose Bot Bay in the Build tab."
-msgstr "À l'établi, choisis la baie à robots dans l'onglet Construire."
-
 #: data/planets/rime/route.json:objectives[rime_plow].lines
 msgid "A Frost Plow has a warm blade. It thaws the trash loose and leaves bales behind."
 msgstr "Un Frost Plow a une lame chaude. Il dégèle les déchets et laisse des balles derrière lui."
@@ -22334,6 +22330,9 @@ msgstr "Nettoie 30 % de Tidewell"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell à 30 %"
+
+#~ msgid "At the workbench, choose Bot Bay in the Build tab."
+#~ msgstr "À l'établi, choisis la baie à robots dans l'onglet Construire."
 
 #~ msgid "An old station off the route. Wake it for Parts."
 #~ msgstr "Une vieille station à l'écart de la route. Réveille-la pour obtenir des Pièces."

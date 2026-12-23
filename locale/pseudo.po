@@ -15919,7 +15919,7 @@ msgstr "[Þîçķ ûþ ţĥé ţŕàšĥ îñ ţĥé ôûţļîñé. Çļéàñ 
 msgid "Clear that patch of ground. I want to see if anything survived."
 msgstr "[Çļéàŕ ţĥàţ þàţçĥ ôƒ ĝŕôûñð. Î ŵàñţ ţô šéé îƒ àñýţĥîñĝ šûŕvîvéð. ~~~~~~~~~~~~~~~~~~~]"
 
-#: data/objectives.json:objectives[bench2].desc data/planets/tidewell/route.json:objectives[tw_dredger].hint
+#: data/objectives.json:objectives[bench2].desc data/planets/rime/route.json:objectives[rime_plow].hint data/planets/tidewell/route.json:objectives[tw_dredger].hint
 msgid "At the workbench, choose Bot Bay under Base."
 msgstr "[Àţ ţĥé ŵôŕķbéñçĥ, çĥôôšé Bôţ Bàý ûñðéŕ Bàšé. ~~~~~~~~~~~~]"
 
@@ -22087,10 +22087,6 @@ msgstr "[Bûîļð à Fŕôšţ Þļôŵ ~~~]"
 #: data/planets/rime/route.json:objectives[rime_plow].desc
 msgid "At the Bot Bay, build a Frost Plow to thaw trash out of the ice."
 msgstr "[Àţ ţĥé Bôţ Bàý, bûîļð à Fŕôšţ Þļôŵ ţô ţĥàŵ ţŕàšĥ ôûţ ôƒ ţĥé îçé. ~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/rime/route.json:objectives[rime_plow].hint
-msgid "At the workbench, choose Bot Bay in the Build tab."
-msgstr "[Àţ ţĥé ŵôŕķbéñçĥ, çĥôôšé Bôţ Bàý îñ ţĥé Bûîļð ţàb. ~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_plow].lines
 msgid "A Frost Plow has a warm blade. It thaws the trash loose and leaves bales behind."

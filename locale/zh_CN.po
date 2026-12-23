@@ -15893,7 +15893,7 @@ msgstr "捡起轮廓里的垃圾。干净的地面会变绿。"
 msgid "Clear that patch of ground. I want to see if anything survived."
 msgstr "清出那片地。我想看看还有什么活着。"
 
-#: data/objectives.json:objectives[bench2].desc data/planets/tidewell/route.json:objectives[tw_dredger].hint
+#: data/objectives.json:objectives[bench2].desc data/planets/rime/route.json:objectives[rime_plow].hint data/planets/tidewell/route.json:objectives[tw_dredger].hint
 msgid "At the workbench, choose Bot Bay under Base."
 msgstr "在工作台的“基地”分类选择机器人舱。"
 
@@ -22062,10 +22062,6 @@ msgstr "建造一台 Frost Plow"
 msgid "At the Bot Bay, build a Frost Plow to thaw trash out of the ice."
 msgstr "在机器人舱建造 Frost Plow，把垃圾从冰里化出来。"
 
-#: data/planets/rime/route.json:objectives[rime_plow].hint
-msgid "At the workbench, choose Bot Bay in the Build tab."
-msgstr "在工作台的“建造”页签选择机器人舱。"
-
 #: data/planets/rime/route.json:objectives[rime_plow].lines
 msgid "A Frost Plow has a warm blade. It thaws the trash loose and leaves bales behind."
 msgstr "Frost Plow 有一片温热的铲刃。它把垃圾化开，身后留下捆包。"
@@ -22305,6 +22301,9 @@ msgstr "把 Tidewell 清理到 30%"
 #: data/planets/tidewell/route.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell 达到 30%"
+
+#~ msgid "At the workbench, choose Bot Bay in the Build tab."
+#~ msgstr "在工作台的“建造”页签选择机器人舱。"
 
 #~ msgid "An old station off the route. Wake it for Parts."
 #~ msgstr "航线之外的一座旧站点。唤醒它可以获得零件。"
