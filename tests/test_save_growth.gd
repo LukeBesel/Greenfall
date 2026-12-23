@@ -158,3 +158,14 @@ func test_a_crew_forgets_the_hexes_it_may_try_again() -> void:
 	assert_eq(crew._skip, {900: 101.0}, "only the one still waiting")
 	assert_eq(float(crew._empty_work[0]["clean"]), 101.0, "and the search waits for it, as before")
 	crew.free()
+
+
+func test_shapes_of_every_size_do_not_pile_up() -> void:
+	KitMesh.clear_cache()
+	var first: Array = KitMesh.bevel_box(Vector3(1, 1, 1))
+	KitMesh._prim_verts = KitMesh.PRIM_VERTS + 1  # as after a dozen bases
+	KitMesh.bevel_box(Vector3(2, 1, 1))
+	assert_eq(KitMesh._prims.size(), 1, "the old ones are let go")
+	assert_lt(KitMesh._prim_verts, 1000, "and the count starts over")
+	assert_eq(KitMesh.bevel_box(Vector3(1, 1, 1)), first, "a shape asked for again is the same")
+	KitMesh.clear_cache()
