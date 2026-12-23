@@ -12,6 +12,34 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
+### Job 0: version 418a4040f, played on 23 December, 11:22 to 11:55
+
+**A first start takes 80 seconds instead of 406, and the frame rate is up on both settings. Loading is not at the goal yet, and the game stays below 30 frames a second.** Exported Windows build, 1280x720 in a window, Standard (Forward+, Vulkan), charger connected at every start. Real mouse and keyboard.
+
+| | First report | First start | Second start | Third start | Goal |
+|---|---|---|---|---|---|
+| Double click to the title | | 38.6 s (an earlier try: 36.7 s) | **35.0 s** | **33.5 s** | 15 s |
+| New Game to the film | | 40.9 s | **39.4 s** | **35.0 s** | 25 s |
+| Both together | **406 s** | **79.5 s** | 74.4 s | 68.5 s | 40 s |
+| Longest frame during New Game | | 3.0 s | 2.6 s | 2.8 s | |
+
+| Speed test (F9) | First report | Average | Slowest 1% | Longest frame |
+|---|---|---|---|---|
+| Low | 13 to 17 | **24.6** | 8.3 | 196 ms |
+| Medium | | 18.0 | 7.0 | 193 ms |
+| High | 8 to 13 | **16.5** | 6.5 | 198 ms |
+
+- **The old numbers are not measured the same way:** the 406 s were on High and from source, these starts are the exported build on Medium. The old frame rates were read off the screen while playing, not from the speed test.
+- **No ERROR and no WARNING line** in any of the logs.
+- "First start" means an empty `shader_cache` (the old folder was renamed and is back now) and an empty save folder. The graphics driver keeps shaders of its own, which I did not touch, so a truly new computer can be slower.
+- **The laptop was not quiet.** No other game or test ran, but Windows' own services (scan, search index, file sync) kept the processor 67 to 85% busy right before each start, and 1.0 to 2.0 GB of memory were free while playing. On a quiet computer the numbers should be better: UNTESTED.
+- The three speed tests were done in one game, in the order Medium, High, Low. Before Medium I walked for a little under two minutes. After each change of the setting it was only about 25 seconds, not the two minutes you asked for. The chest was full (12 of 12) after a few seconds, so most of it was walking and pushing trash, not scooping.
+- The starts ran on Medium, because the settings saved on this laptop say so. What a new player gets on this graphics chip: UNTESTED in this version.
+- Closing the window took 1.1 to 1.2 s.
+- What went well by hand: the first picture comes 2 to 3 s after the start, the loading screen says that the first start takes longer, Esc skips the film, and the first three hints (workbench, scooping, bin) were clear.
+
+**Not a bug, only for the next tester:** clicks on the Settings page did nothing at first. A window of the program that drives the mouse lay over the right part of the game and took them, as in session 1. Nothing to do in the game.
+
 ### Where to pick up
 
 Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do the first job not marked done here.
@@ -29,7 +57,7 @@ This laptop cannot open pull requests, so please open them from here. The base i
 | Job | Branch | Commit | Text | Still open |
 |---|---|---|---|---|
 | 1, Windows build script | `team/playtest-windows-build` | ec70c754 | [pr_windows_build.md](playtest/pr_windows_build.md) | Played by hand: not yet. Run on a real Mac: no |
-| 6, saves with two windows | `team/playtest-saves` | f812d713 | [pr_saves.md](playtest/pr_saves.md) | **Do not merge yet.** A code review found two things to fix first: with a full disk, "Keep this game" can leave no save file, and one single window can be asked about "another window" after a crash at the wrong moment. Then come 48 more test files and two real windows |
+| 6, saves with two windows | `team/playtest-saves` | 1a8f5f46 | [pr_saves.md](playtest/pr_saves.md) | Both points of the code review are fixed. 48 more test files are running now, then two real windows. **Please wait for those two results** |
 
 One command made the zip, unpacked it elsewhere and started the game from there: 15 min 13 s, no script errors. The job also asks that the unpacked game is played. I will do that by hand and note it here.
 
