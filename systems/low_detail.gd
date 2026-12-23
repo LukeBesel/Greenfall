@@ -152,8 +152,8 @@ func _on_settings() -> void:
 static func join_shadows(root: Node) -> void:
 	if not wanted():
 		return
-	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
-		if join_shadow(n as MeshInstance3D):
+	for n: Variant in root.find_children("*", "MeshInstance3D", true, false):
+		if is_instance_valid(n) and join_shadow(n as MeshInstance3D):  # the film's rehearsal may go meanwhile
 			await BuildBudget.check("low shadows")
 
 

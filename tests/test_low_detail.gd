@@ -70,6 +70,24 @@ func test_one_shadow_for_all_surfaces_and_back() -> void:
 	assert_eq(g.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
 
 
+func test_a_thing_that_goes_while_the_shadows_are_joined_is_left_out() -> void:
+	var was: int = Settings.quality
+	Settings.quality = Settings.Quality.LOW
+	var root := Node3D.new()
+	add_child_autofree(root)
+	for i: int in 3:
+		_two_sided(StandardMaterial3D.new()).reparent(root)
+	BuildBudget.begin(get_tree())
+	BuildBudget.current._slice_us = 0  # it hands the frame back after the first
+	LowDetail.join_shadows(root)
+	root.get_child(1).free()
+	for i: int in 5:
+		await get_tree().process_frame
+	BuildBudget.end()
+	Settings.quality = was as Settings.Quality
+	assert_not_null(root.get_child(1).get_node_or_null(LowDetail.TWIN), "the one after it had its turn")
+
+
 func test_see_through_and_moving_surfaces_keep_their_own() -> void:
 	var leaves := StandardMaterial3D.new()
 	leaves.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS

@@ -37,6 +37,56 @@ func test_the_plan_runs_forward() -> void:
 		last = p
 
 
+func _to_its_end(r: Node) -> void:
+	var t0 := Time.get_ticks_msec()
+	while is_instance_valid(r) and Time.get_ticks_msec() - t0 < 30000:
+		await get_tree().process_frame
+
+
+## The world is built with the game's scene disabled. Played after it, the rehearsal was most of the last
+## stretch before the film.
+func test_it_plays_while_the_world_round_it_is_built() -> void:
+	var game := Node.new()
+	game.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(game)
+	var r := FilmRehearsal.new()
+	r._loader = get_node("/root/Loader")
+	game.add_child(r)
+	await _to_its_end(r)
+	assert_false(is_instance_valid(r), "it ended though the game stands still")
+
+
+func test_the_stage_goes_up_piece_by_piece_and_is_the_same() -> void:
+	var at_once := SpaceStage.new()
+	add_child_autofree(at_once)
+	var pieces := SpaceStage.new()
+	pieces.in_pieces = true
+	pieces.under_cover = true
+	add_child_autofree(pieces)
+	assert_eq(pieces.vp.msaa_3d, at_once.vp.msaa_3d, "the film's own antialiasing")
+	pieces.raise()
+	assert_false(pieces.whole(), "not all in one frame")
+	var t0 := Time.get_ticks_msec()
+	while not pieces.whole() and Time.get_ticks_msec() - t0 < 30000:
+		await get_tree().process_frame
+	assert_true(pieces.whole())
+	assert_eq(pieces._pano.panorama, at_once._pano.panorama, "one sky for both")
+	for id: String in ["space", "vault", "garden"]:
+		assert_eq(_drawn(pieces.root_of(id)), _drawn(at_once.root_of(id)), id)
+		assert_eq(pieces.root_of(id).visible, at_once.root_of(id).visible, id)
+
+
+## What a set is made of: how many things to draw, and their triangles.
+func _drawn(root: Node) -> Vector2i:
+	var out := Vector2i.ZERO
+	for m: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		out.x += 1
+		if m.mesh:
+			for s: int in m.mesh.get_surface_count():
+				out.y += AssetLib.surf_arrays(m.mesh, s)[Mesh.ARRAY_VERTEX].size()
+	return out
+
+
 func test_it_plays_silent_and_lets_the_loading_screen_go() -> void:
 	var ld: LoadingScreen = get_node("/root/Loader")
 	var said: Subtitles = Subtitles.current
@@ -45,10 +95,7 @@ func test_it_plays_silent_and_lets_the_loading_screen_go() -> void:
 	r._loader = ld
 	add_child(r)
 	assert_false(ld._holders.is_empty(), "the cover waits")
-	for i: int in 200:
-		if not is_instance_valid(r):
-			break
-		await get_tree().process_frame
+	await _to_its_end(r)
 	assert_false(is_instance_valid(r), "it ends by itself")
 	assert_true(ld._holders.is_empty(), "and lets go")
 	assert_eq(Subtitles.current, said, "no line was spoken")

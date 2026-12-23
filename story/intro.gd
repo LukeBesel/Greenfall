@@ -228,6 +228,11 @@ static func set_fire(fire: Node3D, k: float, t: float) -> void:
 
 
 func should_play() -> bool:
+	return will_play()
+
+
+## Known as soon as the save is read: the build starts the film's rehearsal long before the film.
+static func will_play() -> bool:
 	if DevHooks.has("intro"):
 		return true
 	if GameState.flags.get("intro_done", false):
@@ -680,9 +685,12 @@ func play() -> void:
 	if ld and ld.busy():
 		_waiting = true
 		_set_player_enabled(false)
-		_prebuild_stage()  # [v11film] behind the loading screen: the film's first frame costs nothing
 		ld.hold(self)
+		_prebuild_stage(true)  # [v11film] behind the loading screen: the film's first frame costs nothing
 		await _prebuild_pod()
+		while not _stage.whole():
+			await get_tree().process_frame
+		await LowDetail.join_shadows(_stage)  # the world's turn may have come before the stage stood
 		ld.release(self)
 		await ld.wait_done()
 		_waiting = false
@@ -3013,8 +3021,8 @@ func _clear_fx() -> void:
 # --- Overlay ------------------------------------------------------------------------------
 
 ## The off-world stage, built but not drawn yet (its sets load a few plant models: done behind
-## the loading screen, not in the film's first frame).
-func _prebuild_stage() -> void:
+## the loading screen, not in the film's first frame). There it goes up `in_pieces`, over many frames.
+func _prebuild_stage(in_pieces := false) -> void:
 	if _stage and is_instance_valid(_stage):
 		return
 	var t0: int = Time.get_ticks_usec()
@@ -3023,8 +3031,12 @@ func _prebuild_stage() -> void:
 	_stage_layer.visible = false
 	add_child(_stage_layer)
 	_stage = SpaceStage.new()
+	_stage.in_pieces = in_pieces
+	_stage.under_cover = in_pieces
 	_stage_layer.add_child(_stage)
 	_stage.set_live(false)
+	if in_pieces:
+		await _stage.raise()
 	if DevHooks.has("intro"):
 		print("[intro] stage built in %.1f ms" % ((Time.get_ticks_usec() - t0) / 1000.0))
 

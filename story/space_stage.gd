@@ -54,6 +54,10 @@ var only := ""
 ## vault's plants). With this on, _ready() makes the empty stage alone and raise() builds the sets over many
 ## frames; has_set() says which stand. Choose before entering the tree (Cine.prepare_stage does).
 var in_pieces := false
+## For a stage in pieces that is drawn for the first time behind the loading screen (the opening film's): it
+## keeps the film's own antialiasing.
+var under_cover := false
+static var _raising: SpaceStage
 var _built: Array[String] = []
 var _pano: PanoramaSkyMaterial
 ## [v9intro] Warm bounce light off the planet (fills the ark's belly, which was black on black).
@@ -85,7 +89,7 @@ func _ready() -> void:
 	# makes each of its own in the frame that first draws it: the film does that behind the loading screen,
 	# but in play it stopped the game for 0.65 s. There FXAA alone smooths the edges, or on the high presets
 	# more pixels do.
-	if not in_pieces:
+	if not in_pieces or under_cover:
 		vp.msaa_3d = Viewport.MSAA_2X
 	elif Settings.quality >= Settings.Quality.HIGH:
 		vp.scaling_3d_scale = PLAY_SCALE
@@ -140,13 +144,19 @@ func _wanted() -> Array[String]:
 
 
 ## Builds the sets over many frames, out of sight; for a stage that is `in_pieces`. The caller goes on
-## meanwhile and looks at has_set(). Freeing the stage ends it.
+## meanwhile and looks at has_set(). Freeing the stage ends it. One stage at a time: the opening film's and its
+## rehearsal's show the same stars and the same plants, and the second then finds them made.
 func raise() -> void:
-	var img: Array[Image] = []
-	var task: int = BuildBudget.add_task(_paint_stars.bind(img), "stars")
-	while BuildBudget.running(task):
+	while is_instance_valid(_raising) and _raising != self:
 		await get_tree().process_frame
-	_pano.panorama = ImageTexture.create_from_image(img[0])
+	_raising = self
+	_pano.panorama = _stars_shown.get_ref() if _stars_shown else null
+	if _pano.panorama == null:
+		var img: Array[Image] = []
+		var task: int = BuildBudget.add_task(_paint_stars.bind(img), "stars")
+		while BuildBudget.running(task):
+			await get_tree().process_frame
+		_pano.panorama = _hang(img[0])
 	await _piece()
 	for id: String in _wanted():
 		if id == "vault":
@@ -157,10 +167,15 @@ func raise() -> void:
 		if _set == "":
 			show_set(id)
 		await _piece()
+	_raising = null
 
 
 func has_set(id: String) -> bool:
 	return id in _built
+
+
+func whole() -> bool:
+	return _built.size() == _wanted().size()
 
 
 func _build(id: String) -> void:
@@ -1078,7 +1093,18 @@ func _mesh(parent: Node3D, mesh: Mesh, mat: Material, pos: Vector3) -> MeshInsta
 ## bright, and they thicken a little along a faint band. (It was nine thousand dots of much the
 ## same brightness at 2.3 times the energy, which read as a printed pattern behind everything.)
 static func _stars() -> ImageTexture:
-	return ImageTexture.create_from_image(_star_image())
+	var t: ImageTexture = _stars_shown.get_ref() if _stars_shown else null
+	return t if t else _hang(_star_image())
+
+
+## The stars of the stages that stand now: let go with the last of them.
+static var _stars_shown: WeakRef
+
+
+static func _hang(img: Image) -> ImageTexture:
+	var t := ImageTexture.create_from_image(img)
+	_stars_shown = weakref(t)
+	return t
 
 
 static func _paint_stars(out: Array[Image]) -> void:

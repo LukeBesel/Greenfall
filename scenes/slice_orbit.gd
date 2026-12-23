@@ -39,6 +39,7 @@ var dev: OrbitDev
 var layers: OrbitLayers  # [orbE]
 var view_mode: String = "follow"
 var sites: OrbitSites  # [orbD]
+var _rehearsed := false  # the opening film's run-through has begun (FilmRehearsal)
 var hub_states: Dictionary = {}  # site index (str) -> {level} (core/save_orbit.gd); the Hub port fills it
 
 
@@ -180,6 +181,8 @@ func build(p_world: Node3D) -> void:
 	BuildBudget.span(0.15, 0.40)
 	await JunkMeshes.over()
 	await OrbitPreload.warm()  # [v5load] the build's own models: files from the loader threads, meshes within budget
+	if Intro.will_play():  # its stage finds every model it shows in memory now
+		_rehearsed = FilmRehearsal.begin(w) != null
 	BuildBudget.span(0.40, 0.60)
 	var site: Node3D = await globe.build_start_site()
 	BuildBudget.sub(0.85)
@@ -1079,7 +1082,8 @@ func _start_intro_or_place_pod() -> void:
 	if hud:
 		hud.visible = false  # no one-frame HUD flash before the deferred intro starts (as the flat slice)
 	intro.cover_now()
-	FilmRehearsal.begin(w)
+	if not _rehearsed:
+		FilmRehearsal.begin(w)
 	intro.play.call_deferred()
 
 

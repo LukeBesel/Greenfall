@@ -4,7 +4,8 @@ extends Intro
 ## screen is up. Everything they show is drawn there for the first time, so its shaders, pipelines and
 ## textures are ready when the film plays. (On two 2019 Intel MacBooks the first minute of the film
 ## ran at 1 to 3 pictures a second while they were being made.)
-## It has a stage of its own, so the film starts from an untouched one. The loading screen waits for it.
+## It has a stage of its own, so the film starts from an untouched one. The loading screen waits for it, so
+## it runs while the world is still being built: played after that, it was most of the wait for the shaders.
 
 ## The stage is drawn at a quarter of the window's width: which shaders it needs does not change.
 const SHRINK: int = 4
@@ -55,14 +56,17 @@ static func plan(shots: Array) -> Array[Vector2]:
 func _ready() -> void:
 	_t0 = Time.get_ticks_msec()
 	silent = true
+	process_mode = Node.PROCESS_MODE_ALWAYS  # the game round it stands still until it is whole
+	set_process(false)
 	_loader.hold(self)
 	_shots = timeline(load_table())
 	_plan = plan(_shots)
 	_build_overlay()
-	_prebuild_stage()
+	await _prebuild_stage(true)
 	_stage.stretch_shrink = SHRINK
 	_stage_layer.visible = true
 	_stage.set_live(true)
+	set_process(true)
 
 
 ## The game's own view is the loading screen's business meanwhile.
