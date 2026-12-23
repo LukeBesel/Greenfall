@@ -9396,7 +9396,7 @@ msgstr "这里的目标都完成了。"
 #: ui/goals_page.gd:437
 msgid "%d more step in this chapter"
 msgid_plural "%d more steps in this chapter"
-msgstr[0] ""
+msgstr[0] "本章还有%d个步骤"
 
 #: ui/goals_page.gd:439
 msgid "This chapter"

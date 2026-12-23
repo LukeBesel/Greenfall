@@ -9425,8 +9425,8 @@ msgstr "Aquí ya has cumplido todos los objetivos."
 #: ui/goals_page.gd:437
 msgid "%d more step in this chapter"
 msgid_plural "%d more steps in this chapter"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Falta %d paso en este capítulo"
+msgstr[1] "Faltan %d pasos en este capítulo"
 
 #: ui/goals_page.gd:439
 msgid "This chapter"
