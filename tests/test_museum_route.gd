@@ -186,7 +186,7 @@ func test_each_keepsake_counts_and_completion_happens_once() -> void:
 		if x["kind"] == "relic":
 			Homeward.relics().append(x["ref"])
 	for planet: String in Treasures.planets():
-		for d: Dictionary in Treasures.list(planet):
+		for d: Dictionary in Treasures.all(planet):
 			var id := str(d["id"])
 			assert_eq(Museum.exhibit(id)["planet"], planet)
 			if id != "harmonica":

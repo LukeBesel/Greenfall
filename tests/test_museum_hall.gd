@@ -73,7 +73,7 @@ func _find_everything() -> void:
 	for d: Dictionary in Museum.FieldRelics.catalog():
 		Codex.unlock("relics:" + str(d["id"]))
 	for planet: String in Treasures.planets():
-		for d: Dictionary in Treasures.list(planet):
+		for d: Dictionary in Treasures.all(planet):
 			Treasures.keep(str(d["id"]))
 	for x: Dictionary in Museum.exhibits():
 		if str(x["kind"]) == "relic":
@@ -185,9 +185,9 @@ func test_each_planet_has_a_hall_of_its_own_finds() -> void:
 		for x: Dictionary in Museum.shown():
 			assert_true(str(x["planet"]) == id or str(x.get("scope", "")) == id, "%s belongs to %s" % [x["id"], id])
 			assert_ne(str(x["kind"]), "trinkets", "trinkets belong to no planet: only the last hall has them")
-			assert_eq(str(x["id"]) in on_plinths, not str(x["kind"]) in Museum.CASES)
+			assert_eq(str(x["id"]) in on_plinths, not Museum.in_case(x, id))
 			assert_true(Museum.hint(x) != "", "%s has a hint" % x["id"])
-			if str(x["kind"]) in Museum.CASES:
+			if Museum.in_case(x, id):
 				var size: Vector2 = Museum.size()
 				var slots: Array = Museum.case_slots(str(x["kind"]), size.x, size.y, id)
 				assert_eq(slots.size(), Museum.progress(x).y, "%s %s: a place for each" % [id, x["id"]])
