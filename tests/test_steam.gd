@@ -17,7 +17,10 @@ class FakeSteam:
 	func isSteamRunning() -> bool: return true
 	func steamInitEx(_app_id: int, _embed: bool) -> Dictionary: return {"status": 0, "verbal": "ok"}
 	func run_callbacks() -> void: pass
+	var refuse := false  # the user's stats have not arrived yet
 	func setAchievement(n: String) -> bool:
+		if refuse:
+			return false
 		achievements[n] = true
 		return true
 	func getAchievement(n: String) -> Dictionary: return {"ret": true, "achieved": achievements.has(n)}
@@ -55,6 +58,7 @@ var _flags: Dictionary
 var _stats: Dictionary
 var _cur: Dictionary
 var _world: Dictionary
+var _profile: Dictionary
 
 
 func before_each() -> void:
@@ -64,6 +68,8 @@ func before_each() -> void:
 	_stats = GameState.stats.duplicate(true)
 	_cur = GameState.currencies.duplicate()
 	_world = GameState.world
+	_profile = CradleMode.profile
+	CradleMode.profile = {}  # no other planets, whose counts would be added
 	GameState.flags = {}
 	GameState.stats = {}
 	GameState.currencies = {}
@@ -77,6 +83,7 @@ func after_each() -> void:
 	GameState.stats = _stats
 	GameState.currencies = _cur
 	GameState.world = _world
+	CradleMode.profile = _profile
 	_fake.free()
 	if DirAccess.dir_exists_absolute(TMP_DIR):
 		for c: String in SteamCloud.conflicts(TMP_DIR):  # [o114] kept losing sets
@@ -136,6 +143,25 @@ func test_stats_mapping() -> void:
 	assert_almost_eq(float(_fake.stats.get("DISTANCE_M", 0.0)), 345.5, 0.01)
 	assert_eq(_fake.stats.get("MINUTES_PLAYED"), 10)
 	assert_eq(_fake.stats.get("ROBOTS_BUILT"), 0)
+
+
+## The retry can come on the title, after another planet was picked there: GameState still holds the
+## planet just left, which is one of the other planets by then. Only the fake is asked here.
+func test_a_refused_achievement_is_tried_again_without_the_numbers() -> void:
+	CradleMode.profile = CradleMode.default_profile()
+	CradleMode.worlds().append({"index": 1, "seed": 1, "slot": 1, "claimed": 0, "stats": {}})
+	GameState.flags["achievements"] = {"hex_1": 1.0}
+	GameState.stats = {"cubes_made": 900.0}
+	_fake.refuse = true
+	SteamService.attach(_fake, false)
+	assert_false(_fake.achievements.has("HEX_1"))
+	assert_eq(_fake.stats.get("CUBES_MADE"), 900)
+	CradleMode.worlds()[0]["counts"] = {"cubes_made": 900.0}  # the save on the way out
+	CradleMode.profile["current"] = 1
+	_fake.refuse = false
+	SteamService.store_now()
+	assert_true(_fake.achievements.has("HEX_1"), "the retry brings the achievement")
+	assert_eq(_fake.stats.get("CUBES_MADE"), 900, "and not the 900 bales twice")
 
 
 func test_every_achievement_has_a_valid_api_name() -> void:
