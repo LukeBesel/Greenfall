@@ -799,18 +799,17 @@ func demo(preview: Node) -> void:
 ## What a player sees: the pipes in the order in which they sound.
 func _watch(preview: Node, shots: bool) -> Array[int]:
 	var seen: Array[int] = []
-	var left: int = -1
+	var coming: Array[Vector2] = []
+	var pictured: bool = not shots
 	for k: int in 900:
 		await preview.call("wait", 0.03)
-		if _queue.size() < left:
-			var last: int = 0
-			for i: int in N:
-				last = i if _since[i] < _since[last] else last
-			seen.append(last)
-			if shots and seen.size() == 2:
-				await preview.call("picture", self)
-		left = _queue.size()
-		if not seen.is_empty() and left == 0:
+		for n: Vector2 in coming.slice(0, maxi(0, coming.size() - _queue.size())):
+			seen.append(int(n.y))
+		coming = _queue.duplicate()
+		if not pictured and seen.size() == 1:
+			pictured = true
+			await preview.call("picture", self)
+		elif not seen.is_empty() and _queue.is_empty():
 			break
 	await preview.call("wait", 0.6)
 	return seen
