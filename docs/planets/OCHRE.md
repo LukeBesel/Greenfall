@@ -372,7 +372,7 @@ spring breaks through and runs across the pit (the finish film is another piece)
   A goal that already holds when its turn comes is paid quietly.
 - Past 75% Ochre needs the Tide Pump and past 90% the Heat Core (`data/homeward.json`
   `needs_tech`); the 80% and 95% goals say so on the card.
-- Order that other tests lean on: `ochre_depot` first, `tower` second, base 2 third, `ochre_exit` last.
+- Order that other tests lean on: `ochre_depot` first, `tower` second, `ochre_sam_1` third, then base 2, `ochre_exit` last.
 
 ### The story steps
 
@@ -383,14 +383,14 @@ spring breaks through and runs across the pit (the finish film is another piece)
 | 3 | 1. Two suns | `ochre_sam_1` | Find one of Sam's things | the find itself | His lunch tin is under the trash near the depot. | Someone left a lunch tin out here, Lumi. There's still a name on the lid. |
 | 4 | 2. The Fallen Wheel | `hub_fly_2` | Fly to the next base (The Fallen Wheel) | the rocket | The big digger's wheel still turns. Clear it and it can grind the slag for us. | (the why) |
 | 5 | 2. The Fallen Wheel | `hub_wake_2` | Wake base 2 of 8 | the base's own jobs, then its Bucket Wheel | Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean. | (the why) |
-| 6 | 2. The Fallen Wheel | `ochre_sam_2` | Find two of Sam's things | the find itself | His shift tally is under the trash here, near the wheel. | Sam Okafor, B shift. He hung his tally by the wheel every morning. |
+| 6 | 2. The Fallen Wheel | `ochre_sam_2` | Find two of Sam's things | the find itself | His shift tally is under the trash at the Fallen Wheel. | Sam Okafor, B shift. He hung his tally by the wheel every morning. |
 | 7 | 3. A depot of our own | `ochre_bay` | Build the Bot Bay | workbench | Workbench, under Base. The depot needs its own workshop. | The miners left their robot workshop in its crate. Let's unpack it. |
 | 8 | 3. A depot of our own | `ochre_base2` | Rebuild the depot to level 2 | workbench, Upgrades tab | Workbench, Upgrades tab. Room for one more robot. | Put a roof on the old depot, Lumi. The crew will need the shade. |
 | 9 | 3. A depot of our own | `ochre_sifter` | Build a Sand Sifter | the Bot Bay | At the Bot Bay. Its drum sifts trash out of the sand. | Ochre has a robot of its own. Soft tyres, so it never sinks in a dune. |
 | 10 | 3. A depot of our own | `ochre_hex20` | Clean 20 hexes on Ochre | the outlined hex | Follow the marker. Your Sand Sifter's hexes count too. | The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest. |
 | 11 | 4. Water under glass | `hub_fly_3` | Fly to the next base (Spring Terraces) | the rocket | There is water under that dome. Water means green, even here. | (the why) |
 | 12 | 4. Water under glass | `hub_wake_3` | Wake base 3 of 8 | the base's own jobs, then its Spring Dome | Open the Spring Dome. The first green on Ochre starts at the water. | (the why) |
-| 13 | 4. Water under glass | `ochre_sam_3` | Find all three of Sam's things | the find itself | His dust goggles are under the trash here, near the spring. | Sam ate his lunch up here, in the shade. I think he left his goggles. |
+| 13 | 4. Water under glass | `ochre_sam_3` | Find all three of Sam's things | the find itself | His dust goggles are under the trash at Spring Terraces. | Sam ate his lunch up here, in the shade. I think he left his goggles. |
 | 14 | 4. Water under glass | `ochre_green` | Clean 2% of Ochre | the outlined hex | Clean the marked hexes. Grass follows the water downhill. | Look at the terraces, Lumi. That is the first green Ochre has grown since the mine closed. |
 | 15 | 4. Water under glass | `ochre_base3` | Rebuild the depot to level 3 | workbench, Upgrades tab | Workbench, Upgrades tab. The spring can water a real depot. | There is water on Ochre now. The depot can grow with it. |
 | 16 | 5. Wind and mirrors | `rocket_tier_2` | Upgrade the rocket to Mk II | workbench, rocket row | Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim. | (the why) |
@@ -456,8 +456,8 @@ Chapter 8 starts at a goal.
 
 Sam's three things are steps of the story, each asked for at the base where it lies: the lunch tin near
 the depot before the first flight, the tally at the Fallen Wheel and the goggles at Spring Terraces right
-after each wakes (`data/treasures.json`; `max_m` keeps them near the yard). A find step points at the find
-only while Lumi is at that base, so don't move one to a point where she is somewhere else. The CD stays a
+after each wakes (`data/treasures.json`; `max_m` keeps them near the yard). A find step points at the find,
+or at the rocket while Lumi is at another base. The CD stays a
 goal: hidden CDs only show once Lumi owns Verdance's first one.
 
 ### Not in the chain yet (needs shared code)
