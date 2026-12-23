@@ -153,6 +153,18 @@ func test_the_trash_bin_with_no_upgrade_to_buy_takes_no_key() -> void:
 	assert_eq(used, ["cat", "bin"] as Array[String])
 
 
+## A marked build says nothing for a moment while its work runs (a line on its way to the sea floor):
+## an impatient E is still its own, and not the next thing's in reach.
+func test_a_marked_build_keeps_e_while_it_says_nothing() -> void:
+	var ia := _yard().interactables
+	var used: Array[String] = []
+	ia.register(_anchor(1.0), 3.0, "E   step off", func() -> void: used.append("boat"))
+	ia.mark_build(ia.register(_anchor(0.5), 2.0, "", func() -> void: used.append("winch")), true)
+	assert_true(ia.at_build(Vector3.ZERO, Vector3.UP), "no bale gets E there")
+	assert_true(ia.try_use(Vector3.ZERO))
+	assert_eq(used, ["winch"] as Array[String])
+
+
 ## However near its anchor: first what the job needs, then an animal, then a line to read.
 func test_a_line_to_read_leaves_e_to_everything_else_in_reach() -> void:
 	var yard := _yard()

@@ -1585,8 +1585,8 @@ func _at_build_spot() -> bool:
 	var so := world.get("orbit") as SliceOrbit
 	if so == null or not so.at_bench_spot():
 		return false
-	var said := ia.prompt(global_position)
-	return said == "" or said.begins_with("~ ")  # a line to read leaves E to the bench (SliceOrbit.try_interact)
+	# A line to read leaves E to the bench (SliceOrbit.try_interact).
+	return ia.nearest(global_position).is_empty() or ia.prompt(global_position).begins_with("~ ")
 
 
 ## Input and Juno share one choice, including when a bale is under the bench.

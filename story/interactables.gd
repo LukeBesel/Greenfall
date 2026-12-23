@@ -91,7 +91,9 @@ func nearest(pos: Vector3) -> Dictionary:
 		if d >= float(e["r"]):
 			continue
 		var words := _words(e)
-		if words == "":  # nothing on the screen, so no E either (the trash bin with no upgrade to buy)
+		# Nothing on the screen, so no E either (the trash bin with no upgrade to buy). A marked build keeps
+		# its spot while it says nothing for a moment (a crane with its load in the air): no bale gets E there.
+		if words == "" and not bool(e.get("build", false)):
 			continue
 		# An entry marked "low" (an animal to pet) never takes E from a thing of the job in reach:
 		# a cat sitting by the rocket had the prompt and the key, and the rocket's list did not open.
