@@ -4,6 +4,43 @@ extends GutTest
 ## window. (Tests have no window, so this asks only for the decision.)
 
 
+## The settings with a window that reports `fake_modes` one after the other (the last one stays).
+class Stub extends "res://autoload/Settings.gd":
+	var fake_modes: Array[int] = []
+	var applied: int = 0
+
+	func _ready() -> void:
+		pass
+
+	func window_mode() -> int:
+		return fake_modes.pop_front() if fake_modes.size() > 1 else fake_modes[0]
+
+	func apply_display() -> void:
+		applied += 1
+
+
+func test_full_screen_switched_while_minimized_is_done_on_return() -> void:
+	var s := Stub.new()
+	add_child_autofree(s)
+	assert_true(s.has_method("_on_return"), "the settings look again when the player is back")
+	if not s.has_method("_on_return"):
+		return
+	var down: int = DisplayServer.WINDOW_MODE_MINIMIZED
+	s.fullscreen = false
+	s.fake_modes = [down, down, down, DisplayServer.WINDOW_MODE_FULLSCREEN]  # the focus comes first
+	s.call("_on_return")
+	assert_eq(s.applied, 0, "the window has not opened yet")
+	for i: int in 6:
+		await get_tree().process_frame
+	assert_eq(s.applied, 1, "back in full screen, which was switched off meanwhile")
+	s.fake_modes = [DisplayServer.WINDOW_MODE_WINDOWED]
+	s.call("_on_return")
+	assert_eq(s.applied, 1, "nothing was switched: nothing is done")
+	s.fullscreen = true
+	s.call("_on_return")
+	assert_eq(s.applied, 2, "switched on meanwhile")
+
+
 func _differs(now: int, want_full: bool) -> bool:
 	return bool(Settings.call("mode_differs", now, want_full))
 

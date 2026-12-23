@@ -252,6 +252,27 @@ func _notification(what: int) -> void:
 		for action: StringName in [&"move_left", &"move_right", &"move_forward", &"move_back"]:
 			if InputMap.has_action(action):
 				Input.action_release(action)
+	elif what in [NOTIFICATION_WM_WINDOW_FOCUS_IN, NOTIFICATION_APPLICATION_FOCUS_IN]:
+		if OS.get_name() == "Windows" and DisplayServer.get_name() != "headless":
+			_on_return.call_deferred()
+
+
+## Full screen switched while the window was minimized (a controller still reaches the game then) is
+## done when the player is back: apply_display() left the window alone. The focus can come before the
+## window has opened, hence the wait. Windows only: on a Mac the window has a full-screen button of its
+## own, and this would undo it.
+func _on_return() -> void:
+	for i: int in 60:
+		if window_mode() != DisplayServer.WINDOW_MODE_MINIMIZED:
+			break
+		await get_tree().process_frame
+	if mode_differs(window_mode(), fullscreen):
+		apply_display()
+
+
+## (Tests have no window and put their own answer here.)
+func window_mode() -> int:
+	return DisplayServer.window_get_mode()
 
 
 ## Autoloads get _input() last, and a press that a screen takes there never came this far: LB / RB at
