@@ -28,7 +28,9 @@ func test_every_far_base_asks_for_its_own_workbench_before_the_wake() -> void:
 		if HubPlan.is_home("verdance", s):
 			continue
 		var does: Array = HubPlan.chain("verdance", s).map(func(d: Dictionary) -> String: return str(d["do"]))
-		assert_eq(does[0], "clean", "base %d starts with its junk" % s)
+		assert_eq(HubPlan.chain("verdance", s)[0], {"do": "build", "id": "bin"}, "base %d starts with its trash bin" % s)
+		does.pop_front()
+		assert_eq(does[0], "clean", "base %d goes on with its junk" % s)
 		assert_true(does.has("build"), "base %d has a build step (%s)" % [s, str(does)])
 		assert_lt(does.find("build"), does.find("wake"), "base %d: the bench before the wake" % s)
 		assert_eq(does[does.size() - 1], "wake")
@@ -493,6 +495,8 @@ func test_covered_approach_sets_out_only_the_saved_yard_once() -> void:
 	watch_signals(yard)
 	HubPlan.state(8)["woken"] = true  # legacy save without a yard dictionary
 	FarYard.mark_built(9, "bench")
+	GameState.orbit.erase(FarYard.BINS_KEPT)  # both saved before the player built the bins
+	FarYard._keep_old_bins()
 	GameState.orbit = {"schema": 1}.merged(SliceOrbit.kept_keys(GameState.orbit))
 	var saved := GameState.orbit.duplicate(true)
 	yard.set_process(false)
@@ -503,7 +507,12 @@ func test_covered_approach_sets_out_only_the_saved_yard_once() -> void:
 		await sites.hop._prepare_pad(sites.sm, i, 0)
 	for i: int in [0, 2, 10]:
 		assert_null(yard.depot(i), "no bonus yard at home, a missing pad or a town without a plan")
-	assert_not_null(yard.depot(7), "a fresh far base has its bin before the reveal")
+	assert_null(yard.depot(7), "nothing stands at a fresh far base")
+	assert_true(yard.bin_waits(7), "its bin is a marked spot")
+	assert_false(yard._bays[7].visible, "no lit bay either")
+	assert_true(yard.spot_point(7, FarYard.BIN) is Vector3)
+	for i: int in [8, 9]:
+		assert_not_null(yard.depot(i), "a base from an older save keeps its bin")
 	for id: String in FarYard.ORDER:
 		assert_false(yard._models["7:" + id].visible, "the first approach gives no free " + id)
 		assert_eq(yard._models["9:" + id].visible, id == "bench", "Continue restores the paid bench only")
@@ -522,6 +531,13 @@ func test_covered_approach_sets_out_only_the_saved_yard_once() -> void:
 	assert_eq(world.interactables.count(), count, "no duplicate controls")
 	assert_signal_not_emitted(yard, "built")
 	assert_eq(GameState.orbit, saved, "the reveal neither wakes a town nor buys equipment")
+	var wallet: float = GameState.get_currency("cubes").to_float()
+	assert_true(yard.build(7, FarYard.BIN), "the bin goes up with any wallet")
+	assert_eq(GameState.get_currency("cubes").to_float(), wallet, "for free")
+	assert_not_null(yard.depot(7))
+	assert_true(yard._bays[7].visible)
+	assert_false(yard.build(7, FarYard.BIN), "once")
+	assert_true(HubPlan.peek(7)["yard"][FarYard.BIN], "kept in the orbit save")
 
 
 func test_a_far_pad_keeps_junk_off_itself_only() -> void:

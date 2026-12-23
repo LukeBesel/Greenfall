@@ -111,6 +111,7 @@ var _overlap := PackedInt32Array()
 var _fixtures: Dictionary
 var _upright: bool
 var _skip: bool
+var _has_bin: bool  # the bin and scale stand (they are built by the player)
 
 
 func _ready() -> void:
@@ -142,10 +143,10 @@ func _ready() -> void:
 			_upright = camp is Dictionary and bool(camp.get("bench", false))
 			_skip = bin is Dictionary and int(bin.get("level", 1)) > 1
 			_workbench(_upright, 1)
-			_bin(_skip, 1)
-			var r := Depot.PAD_RADIUS
-			_base(_fixtures["depot"], 0, 0, Vector2.ONE * (r * 0.95 - 0.095), 0.25, 126, 1)
-			_base(_fixtures["depot"], r * 1.05, -r * 0.6, Vector2(0.09, 0.09), 0.22, 205, 1)
+			if Camp.bin_ok():
+				_bin_stands()
+			else:
+				TrashBin.events.built.connect(_bin_built)
 			YardArt.events.bench_pose.connect(_bench_pose)
 			TrashBin.events.changed.connect(_bin_changed)
 		for id: int in _pieces:
@@ -221,7 +222,24 @@ func _bench_pose(bench: Node3D, upright: bool) -> void:
 	_shade.update(_shade_map())
 
 
+func _bin_stands() -> void:
+	_has_bin = true
+	_bin(_skip, 1)
+	var r := Depot.PAD_RADIUS
+	_base(_fixtures["depot"], 0, 0, Vector2.ONE * (r * 0.95 - 0.095), 0.25, 126, 1)
+	_base(_fixtures["depot"], r * 1.05, -r * 0.6, Vector2(0.09, 0.09), 0.22, 205, 1)
+
+
+func _bin_built() -> void:
+	if not _has_bin:
+		_bin_stands()
+		_shade.update(_shade_map())
+
+
 func _bin_changed(level: int) -> void:
+	if not _has_bin:
+		_skip = level > 1
+		return
 	if _skip == (level > 1):
 		return
 	_bin(_skip, -1)

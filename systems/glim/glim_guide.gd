@@ -763,7 +763,8 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 			else:
 				line = tr("This outpost needs repairs. Follow me!")
 		"build":
-			line = tr("I've marked a spot for the %s.") % FarYard.title(str(job["id"]))
+			line = tr("Nothing is set up here. Let's build the trash bin first.") if str(job["id"]) == FarYard.BIN \
+				else tr("I've marked a spot for the %s.") % FarYard.title(str(job["id"]))
 		"wake":
 			var growth := float(Hub.far_cfg().get("sell_growth", 1.0)) if town == "garden_row" else 1.0
 			if repairing:

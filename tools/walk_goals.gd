@@ -66,6 +66,7 @@ static func _scoop(so: SliceOrbit, w: Node, p: Patch, gl: Goals, quiet: bool = f
 	var f: HexField = w.field
 	var best: int = -1
 	var bd: float = INF
+	Camp.of(w).build_bin(false)  # the checklist's own step: tools/walk_opening.gd builds it by hand
 	var bin_at: Vector3 = (w.depot as Node3D).global_position
 	for pid: int in f.piece_pos.size():
 		if f.piece_alive[pid] == 0 or not Pace.can_lift(f, pid):

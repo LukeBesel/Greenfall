@@ -294,6 +294,8 @@ The home base has one list at the workbench, **Upgrades → Base**: what can be 
 
 A far base is level 1 on arrival (Workbench, Bot Bay) and level 2 once its landmark is woken, which opens its Locker.
 
+Nothing stands after a landing. The start yard has the crashed pod, a broken workbench (E repairs it, free) and a marked spot for the trash bin. Every far base has marked spots only: the trash bin first (it is the first step of every base's chain, `HubPlan.chain`), then the Workbench and the Bot Bay. The trash bin and its scale are free everywhere, because nothing can be earned before they stand. A save from before keeps the bin at its start yard and at every base already visited (`Camp.bin_ok`, `FarYard._keep_old_bins`).
+
 | What | Where | Note |
 |---|---|---|
 | The level that opens a build | `data/builds.json` `base_level`, or `base_levels` with one entry per tier | The only place for it. The systems read it through `HubBuilds.base_level()`. What already stands stays, whatever the level. |

@@ -178,8 +178,8 @@ static func listed(world: Node, id: String) -> bool:
 	if bool(YardBuilds.def(id).get("far_pad", false)) and FarYard.rocket_base(PlanetCfg.current_or("verdance")) > 0:
 		return false  # [journey] built on a far base's pad (FarYard ROCKET), not from this workbench
 	match id:
-		"trash_bin":
-			return true
+		"trash_bin":  # its first level is built on the marked spot in the yard
+			return Camp.bin_ok()
 		"composter":  # [v13goals] no seeds to press: the compost press is only for the planting game
 			if AutoGrow.on():
 				return false

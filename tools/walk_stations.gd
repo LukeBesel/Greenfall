@@ -174,8 +174,14 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 	if fy.site() != site:
 		return
 	var hub: int = int(so.sites.sm.sites[site]["cell"])
+	_check(fy.depot(site) == null and fy.bin_waits(site) and FarYard.ORDER.all(func(id: String) -> bool: return not FarYard.is_built(site, id)),
+		"%s: nothing stands on landing, the trash bin included" % nm)
+	_check(hp.current_step(site).get("id", "") == FarYard.BIN, "%s: the first job is the trash bin" % nm)
+	_set_money(0.0, 0.0)
+	_check(fy.build(site, FarYard.BIN), "%s: the bin is built with an empty wallet" % nm)
+	await _wait(tree, 1.0)
 	var dep: Depot = fy.depot(site)
-	_check(dep != null and dep.is_inside_tree() and fy.bin_point() is Vector3, "%s: the bin and scale stand ready" % nm)
+	_check(dep != null and dep.is_inside_tree() and fy.bin_point() is Vector3, "%s: the bin and scale stand" % nm)
 	# Clear the starter hex before paying for the machines. Only work done
 	# after the crew is deployed is counted by the observers below.
 	var diversion: bool = DevHooks.has("station-diversion")

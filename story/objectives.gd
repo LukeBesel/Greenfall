@@ -1650,6 +1650,8 @@ func _far_step(def: Dictionary) -> Dictionary:
 			if hp.planet == "verdance" and need == 1:
 				repair["offer"] = tr("Repair outpost")
 			return repair
+	if st["do"] == "build" and st["id"] == FarYard.BIN:  # free: no bill, no saving up
+		return {"text": txt}
 	if st["do"] == "build":
 		var machine := str(st["id"])
 		var build := {"text": txt, "price": FarYard.cost(hp.planet, machine),
@@ -2937,6 +2939,8 @@ func situation_target() -> Array:
 				if scale:
 					return [scale.global_position]
 			var fi: int = fy.site() if fy else -1
+			if fi > 0 and fy.bin_waits(fi):
+				return [fy.spot_point(fi, FarYard.BIN)]
 			if fi > 0 and fy.depot(fi) != null and fy.depot(fi).is_inside_tree():
 				return [fy.depot(fi).bin_world() if situation_to == "bin" else fy.depot(fi).global_position]
 			if away_rocket() is Vector3:
@@ -3431,7 +3435,7 @@ func _price_for(def: Dictionary) -> Dictionary:
 			return {}
 		if os2 and os2.purpose and os2.purpose.site > 0:  # [v10base] its build step: the machine's price
 			var bst: Dictionary = os2.purpose.current_step(os2.purpose.site)
-			if bst.get("do") in ["clean", "outposts"]:  # the repair bill appears as a yard price once the hex is clear
+			if bst.get("do") in ["clean", "outposts"] or bst.get("id") == FarYard.BIN:  # the repair bill appears as a yard price once the hex is clear
 				return {}
 			if bst.get("do") == "wake":
 				return HubPlan.wake_cost(os2.purpose.planet)
@@ -3740,8 +3744,19 @@ func home_delivery(count: int) -> String:
 	return tr("Carry your bale to the scale by the bin.")
 
 
+## Whether the yard Lumi is at (the home one between bases) still needs its trash bin built.
+func bin_waits() -> bool:
+	var yard: FarYard = FarYard.of(world)
+	if yard and yard.site() > 0:
+		return yard.bin_waits(yard.site())
+	var d: Depot = world.get("depot") as Depot if world else null
+	return d != null and not d.standing
+
+
 func _carry_line(yard: FarYard, far: bool) -> String:
 	situation_to = "depot"
+	if bin_waits():
+		return tr("Build the trash bin first. Its scale buys your bales.")
 	if Outposts.nearer_player_scale(world, yard):
 		return tr("Walk onto the outpost scale to sell.")
 	if yard and yard.site() > 0:
@@ -3769,6 +3784,7 @@ func situation_hint(dt: float = 0.0) -> String:
 	var full: bool = p.compartment.fill >= cap * 0.98 and cap > 0.0
 	var press: bool = Pace.baler_unlocked() and not Pace.dump_allowed()
 	var full_line: String = (tr("Your chest is full. Press [%s] to make a bale.") % Settings.bale_prompt()) if press \
+		else tr("Your chest is full. Build the trash bin to empty it.") if bin_waits() \
 		else tr("Your chest is full. Bring it to the bin.")
 	if full and not _was_full:  # the moment it fills: say it over Lumi too, with a sound
 		_bale_nag_t = maxf(_bale_nag_t, 9.0)
@@ -3822,7 +3838,7 @@ func situation_hint(dt: float = 0.0) -> String:
 		return tr("Carry your bale on to %s. It has a scale.") % walk_to
 	if full:
 		situation_to = "" if press else "bin"  # pressing a bale is done where Lumi stands: the step's target holds
-		if far and not press:
+		if far and not press and not bin_waits():
 			return tr("Chest full. Follow the amber marker to this base's bin.") if far_base else tr("Your chest is full. Head home: the bin is under the tall smoke.")
 		return full_line
 	situation_kind = "bale"

@@ -1517,7 +1517,7 @@ func _lumi_save_pos(patch: Patch) -> Vector3:
 ## [playtest] + "bot_bays" (BotBay.mark_built for a far base): dropped by every autosave, a far
 ## base's Bot Bay was unbuilt again a minute after it was paid for, the card asked for it again
 ## and each new payment went the same way.
-const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan", "bot_bays", "salvage_acc", "keep_acc", "keep_t"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
+const ROCKET_KEYS: Array[String] = ["rocket_site", "rocket_owned", "hubs_flown", "hub_plan", "bot_bays", FarYard.BINS_KEPT, "salvage_acc", "keep_acc", "keep_t"]  # [v6hubs] + each hub's purpose state (planet/sites/hub_plan.gd)
 
 
 ## What save_world carries over from the old GameState.orbit (the keys it does not rebuild).

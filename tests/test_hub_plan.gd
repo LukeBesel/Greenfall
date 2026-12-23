@@ -23,6 +23,8 @@ func before_each() -> void:
 	_research = Research.state().duplicate(true)
 	_active = HubPlan.active_planet
 	GameState.orbit = {"schema": 1}
+	for site: int in range(1, 16):  # these are about the steps after the base's bin (test_far_yard.gd has that one)
+		FarYard.mark_built(site, FarYard.BIN)
 	HubPlan.active_planet = "verdance"
 
 

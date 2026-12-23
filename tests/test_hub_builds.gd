@@ -50,6 +50,8 @@ func test_fresh_base_offers_only_unlocked_things() -> void:
 		assert_has(once, id)
 	for id: String in ["composter", "nursery", "conveyor", "telescope", "museum"]:
 		assert_does_not_have(once, id, "%s isn't offered before it is unlocked" % id)
+	assert_eq(_ids("tiered"), [], "no upgrade for a bin that isn't built yet")
+	Camp.set_bin_ok(true)
 	assert_eq(_ids("tiered"), ["trash_bin"], "the bin's next level is the only upgrade")
 	GameState.flags["first_sprout"] = true
 	assert_does_not_have(_ids("one_time"), "composter", "[v13goals] no seeds to press: the compost press never opens, even for an old save's flag")
@@ -91,6 +93,7 @@ func test_a_build_above_the_base_level_waits_and_takes_no_money() -> void:
 
 ## One list: what the level allows, then at most two things of the next level, nothing further off.
 func test_the_base_list_holds_the_builds() -> void:
+	Camp.set_bin_ok(true)
 	Camp.set_bench_ok(true)
 	var ids: Array = _base_ids()
 	for id: String in ["shack", "generator", "lamps", "bot_bay", "hb_trash_bin"]:
@@ -140,6 +143,7 @@ func test_one_time_builds_drop_off_and_need_the_bench() -> void:
 
 
 func test_tiered_shows_only_the_next_tier() -> void:
+	Camp.set_bin_ok(true)
 	GameState.add_currency("cubes", BigNum.from_float(1.0e6))
 	var e: Dictionary = HubBuilds.entry(null, "trash_bin")
 	assert_eq(str(e["kind"]), "tiered")

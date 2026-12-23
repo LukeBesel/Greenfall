@@ -623,7 +623,8 @@ func _yard_scale(hub: int) -> Depot:
 	if not world:
 		return null
 	if hub == hub_cell:
-		return world.get("depot") as Depot
+		var home := world.get("depot") as Depot
+		return home if home and home.standing else null
 	var yard := FarYard.of(world)
 	return yard.depot(hubs.find(hub)) if yard else null
 

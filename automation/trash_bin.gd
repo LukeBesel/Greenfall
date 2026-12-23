@@ -28,6 +28,8 @@ class TrashBinEvents:
 	extends RefCounted
 	@warning_ignore("unused_signal")
 	signal changed(level: int)
+	@warning_ignore("unused_signal")
+	signal built()  ## the home yard's bin was built on its marked spot (Camp.build_bin)
 
 
 static func cfg() -> Dictionary:

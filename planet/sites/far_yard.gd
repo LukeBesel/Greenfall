@@ -5,7 +5,8 @@ extends Node3D
 ## bales could not be sold away from home).
 ## A far base's pad is the same 21 m kit yard as base 1's, so its machines stand where base 1's do
 ## (site-local metres, the anchors of VerdanceSite.START_YARD_ANCHORS):
-##   - the trash bin and its scale stand ready on landing, in the same marked, lit bay (west side):
+##   - a marked spot for the trash bin and its scale, where base 1's bay is (west side). Nothing
+##     stands on landing (owner: "you build everything in the bases"). E there builds them for free:
 ##     a base where nothing can be sold has no way to pay for anything else;
 ##   - marked build spots (BuildSpot: hazard corners, dashed outline, the machine's picture sign)
 ##     for this base's workbench, locker and Bot Bay. E at a spot shows its price and builds it;
@@ -54,6 +55,11 @@ const LAND_R: float = 1.2
 ## A spot may go this far past the clear core when the core has no room (reported as "far").
 const PAST_CORE_M: float = 10.0
 
+## The trash bin and its scale: the first thing built at a far base (HubPlan.chain), for free.
+const BIN: String = "bin"
+## GameState.orbit key: this planet's saved bases have their "bin" recorded (_keep_old_bins).
+const BINS_KEPT: String = "yard_bins"
+
 signal built(site: int, id: String)
 
 var sites: OrbitSites
@@ -79,6 +85,7 @@ static func attach(p_sites: OrbitSites) -> FarYard:
 	y.sm = p_sites.sm
 	y.planet = p_sites.sm.planet_id if p_sites.sm else "verdance"
 	p_sites.add_child(y)
+	FarYard._keep_old_bins()
 	if y.sm and not PlanetCfg.uses_towns(y.planet):
 		y.sm.landing_walk_ready.connect(y._on_landing_walk_ready)
 	return y
@@ -98,8 +105,22 @@ static func is_built(site: int, id: String) -> bool:
 	var y: Variant = st.get("yard", null)
 	if y is Dictionary:
 		return bool((y as Dictionary).get(id, false))
+	if id == BIN:
+		return false
 	# A save from before the build spots: a woken base had its field bench for free.
 	return id == "bench" and bool(st.get("woken", false))
+
+
+## Saves from before the player built the bin: every base already visited keeps the one that stood.
+static func _keep_old_bins() -> void:
+	if GameState.orbit.has(BINS_KEPT):
+		return
+	GameState.orbit[BINS_KEPT] = true
+	var all: Dictionary = HubPlan.all_state()
+	for k: String in all:
+		var site: int = int(k)
+		if HubPlan.seen(site) or HubPlan.woken(site) or (all[k] is Dictionary and (all[k] as Dictionary).has("yard")):
+			mark_built(site, BIN)
 
 
 static func mark_built(site: int, id: String) -> void:
@@ -134,6 +155,8 @@ static func cost(planet_id: String, id: String) -> Dictionary:
 
 static func title(id: String) -> String:
 	match id:
+		BIN:
+			return TranslationServer.translate("Trash bin")
 		"bench":
 			return TranslationServer.translate("Workbench")
 		"locker":
@@ -212,8 +235,16 @@ func bin_point() -> Variant:
 	return best
 
 
+## Base i's scale and bin, or null while they aren't built.
 func depot(i: int) -> Depot:
-	return _depots.get(i) as Depot
+	var d: Depot = _depots.get(i) as Depot
+	return d if d and d.standing else null
+
+
+## Whether base i's yard is laid out and its trash bin is still only a marked spot.
+func bin_waits(i: int) -> bool:
+	var d: Depot = _depots.get(i) as Depot
+	return d != null and not d.standing
 
 
 ## The next thing to build at base i that the base's chain asks for ("" when none).
@@ -493,7 +524,7 @@ func _make(i: int, walk: SiteReach.LandingWalk = null) -> void:
 		for id: String in ORDER:
 			at[id] = lay[id]
 		print("[faryard] base %d (%s) prefab layout: %s" % [i, planet, FarYard.layout_text(lay)])
-	# The trash bin and its scale, ready on landing.
+	# The trash bin and its scale, or their marked spot.
 	var dep := Depot.new()
 	dep.name = "Depot"
 	dep.world = so.w
@@ -516,9 +547,15 @@ func _make(i: int, walk: SiteReach.LandingWalk = null) -> void:
 		bay = YardSite.bin_bay(Vector3.ZERO, Vector3(0, 0, -Vector2(to_bin.x, to_bin.z).length()))
 		bay_at.add_child(bay)
 	_bays[i] = bay
+	dep.set_standing(FarYard.is_built(i, BIN))
+	_show(bay, dep.standing)
+	_e["%d:%s" % [i, BIN]] = dep
 	YardSite.bay_power(bay, FarYard.is_built(i, "bench"))  # [art-bases] dark until this base's workbench is awake
 	_pad_lights(i, FarYard.is_built(i, "bench"))
 	var ia: Interactables = so.w.get("interactables") as Interactables
+	ia.register(dep, Depot.SPOT_REACH, func() -> String: return tr("E   Build the trash bin"),
+		func() -> void: build(i, BIN),
+		func() -> bool: return is_instance_valid(dep) and dep.is_inside_tree() and not dep.standing and not sites.hop.flying)
 	for id: String in ORDER:
 		var sp: Array = SPOTS[id]
 		var holder := Node3D.new()
@@ -544,12 +581,13 @@ func _make(i: int, walk: SiteReach.LandingWalk = null) -> void:
 	_block(i)
 	if i == FarYard.rocket_base(planet):
 		_rocket_spot(i, root, ia)
-	print("[faryard] base %d (%s): bin ready; built %s" % [i, HubPlan.hub_name(planet, i) if HubPlan.hub_name(planet, i) != "" else "%s %s" % [planet, sm.prefab(i).site_id if sm.prefab(i) else "?"], str(ORDER.filter(func(id: String) -> bool: return FarYard.is_built(i, id)))])
+	print("[faryard] base %d (%s): bin %s; built %s" % [i, HubPlan.hub_name(planet, i) if HubPlan.hub_name(planet, i) != "" else "%s %s" % [planet, sm.prefab(i).site_id if sm.prefab(i) else "?"], "built" if dep.standing else "not built", str(ORDER.filter(func(id: String) -> bool: return FarYard.is_built(i, id)))])
 	if DevHooks.has("faryard-look"):
 		_dev_look.call_deferred(i)
 	if DevHooks.has("faryard-reach"):
 		_dev_reach.call_deferred(i)
 	if DevHooks.has("faryard-built"):  # dev: this base's machines stand from the start (probes)
+		build(i, BIN, true)
 		for id: String in ORDER:
 			build(i, id, true)
 	if DevHooks.has("faryard-probe"):  # dev: where the landmark stands from the pad, and what TargetReach says there
@@ -701,9 +739,27 @@ func _use(i: int, id: String) -> void:
 	build(i, id)
 
 
+func _build_bin(i: int) -> bool:
+	if FarYard.is_built(i, BIN):
+		return false
+	FarYard.mark_built(i, BIN)
+	var dep: Depot = _depots.get(i) as Depot
+	if dep:
+		dep.set_standing(true, true)
+	if _bays.has(i):
+		_show(_bays[i], true)
+	_block(i)
+	EventBus.toast.emit(tr("Built: %s. It belongs to this base.") % FarYard.title(BIN), "info")
+	print("[faryard] base %d: built %s" % [i, BIN])
+	built.emit(i, BIN)
+	return true
+
+
 ## Pays for and builds base i's machine `id` (free: the dev hooks and old saves). False when it
 ## can't be paid: a short line says what it needs.
 func build(i: int, id: String, free: bool = false) -> bool:
+	if id == BIN:
+		return _build_bin(i)
 	if FarYard.is_built(i, id) or not SPOTS.has(id):
 		return false
 	if not free and FarYard.level_locked(planet, i, id):
@@ -779,6 +835,7 @@ func _dev_look(i: int) -> void:
 		await RenderingServer.frame_post_draw
 		DevHooks.save_viewport("%s_%s.png" % [pre, lk[0]])
 		print("[faryard] look %s: prompt '%s'" % [lk[0], str(p.prompt) if p else "-"])
+	build(i, BIN, true)
 	build(i, "bench", true)  # [art-bases] the same two views once this base's bench is awake (lantern, bin bay lamp)
 	var fb0: Node = (_models.get("%d:bench" % i) as Node).get_node_or_null("Body")
 	for f: int in 600:  # the lamps' warm-up runs in game time: a software render takes many frames for 1.15 s
@@ -821,6 +878,7 @@ func _dev_reach(i: int) -> void:
 	var bad: int = 0
 	for pass_: String in ["spots", "built"]:
 		if pass_ == "built":
+			build(i, BIN, true)
 			for id: String in ORDER:
 				build(i, id, true)
 			for k: int in 4:

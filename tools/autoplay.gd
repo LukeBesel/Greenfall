@@ -639,6 +639,8 @@ func _do_dump(p: Patch) -> bool:
 	_set_task("dump")
 	var bin: Node3D = Pace.trash_bin(p.get_tree(), world.depot.global_position)
 	_go(p, bin.global_position if bin else world.depot.global_position, 0.6)
+	if not Camp.bin_ok() and Camp.of(world) and p.global_position.distance_to(world.depot.global_position) < Depot.SPOT_REACH:
+		Camp.of(world).build_bin()
 	if _task_t > 60.0:
 		_set_task("")
 		return false
@@ -1226,6 +1228,8 @@ func _arc(p: Patch) -> bool:
 					var fy: FarYard = FarYard.of(world)
 					var bid: String = str(os_.purpose.current_step(_hop_to).get("id", "bench"))
 					var bt: Variant = fy.spot_point(_hop_to, bid) if fy else null
+					if fy and bid == FarYard.BIN and not bt is Vector3:
+						return true  # the yard is still being laid out
 					if bt is Vector3 and GameState.can_afford_all(FarYard.cost(os_.purpose.planet, bid)):
 						if p.global_position.distance_to(bt) > 2.0 and _task_t < 60.0:
 							_set_task("far_build")
