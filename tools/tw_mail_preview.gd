@@ -32,6 +32,9 @@ func _go() -> void:
 	if _run_ == null:
 		_run_ = PlanetSteps.trail(_world)
 	var card: Objectives = _world.get("objectives") as Objectives
+	if DevHooks.has("tw-mail-resume"):
+		await _resume(card)
+		return _end()
 	card.revealed = true
 	var ids: Array = card.chain.map(func(d: Dictionary) -> String: return str(d["id"]))
 	card.step = ids.find("tw_mail_boat")
@@ -87,6 +90,33 @@ func _go() -> void:
 	_end()
 
 
+## After a quit in the middle of a leg: what was done is done, the boat is there, and he sails on.
+func _resume(card: Objectives) -> void:
+	for k: int in 600:
+		if _run_.ready_:
+			break
+		await get_tree().process_frame
+	var leg: int = _run_.leg_now()
+	var boat: Node3D = _run_.boat
+	_say("the round is there again: leg %d, %d done, card %s" % [leg + 1, int(GameState.stats.get(_run_.key_of(leg), 0)), card.current().get("id")],
+		_run_.ready_ and int(GameState.stats.get(_run_.key_of(leg), 0)) > 0 and str(card.current().get("trail")) == "mail")
+	print("[tw-mail] Lumi is %.0f m from the boat, trail_site %d, boat on water %s" % [_lumi.global_position.distance_to(boat.global_position), _run_.trail_site({}), _run_.lane.open(_run_.lane.grid.cell_at_exact(boat.global_position))])
+	var site: int = _run_.trail_site({})
+	if site >= 0:
+		_say("flown to site %d" % site, await OrbitSites.of(_world).hop_to(site))
+		await _seconds(6.0)
+		_say("the boat came round to him (%.0f m)" % _lumi.global_position.distance_to(boat.global_position), _lumi.global_position.distance_to(boat.global_position) < 700.0)
+	if _lumi.global_position.distance_to(boat.global_position) > 4.0:
+		_lumi.global_position = boat.global_position + boat.global_basis.x * 3.0 + boat.global_position.normalized() * 0.5
+		await _seconds(1.0)
+	for turn: int in 4:
+		if not boat.aboard:
+			await _press()
+			await _seconds(0.5)
+	_say("Lumi is at the wheel", boat.aboard)
+	await _sail(leg, card)
+
+
 func _sail(leg: int, card: Objectives) -> bool:
 	var t0: float = _now()
 	var hexes: float = float(GameState.stats.get("hexes_cleaned", 0))
@@ -95,6 +125,13 @@ func _sail(leg: int, card: Objectives) -> bool:
 	var goal := Vector3.ZERO
 	var dry: int = 0
 	while _run_.leg_now() == leg:
+		if DevHooks.has("tw-mail-save") and int(GameState.stats.get(_run_.key_of(leg), 0)) >= int(DevHooks.get_f("tw-mail-save", 3.0)):
+			for k: int in 180:  # out in the lane, under way
+				_steer((_run_.trail_way({"trail": "mail"}) - _lumi.global_position).slide(_lumi.up()).normalized())
+				await get_tree().physics_frame
+			SaveManager.save_game(true, true)
+			print("[tw-mail] saved aboard on leg %d with %d done, at %s" % [leg + 1, int(GameState.stats[_run_.key_of(leg)]), _lumi.global_position])
+			return false
 		var def: Dictionary = {"trail": "mail"}
 		var to: Vector3 = _run_.trail_target(def)
 		if to != goal:
