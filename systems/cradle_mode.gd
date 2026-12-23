@@ -95,6 +95,7 @@ static func profile_path() -> String:
 
 
 static func load_profile() -> void:
+	SaveManager.saw(profile_path(), SaveManager.md5_of(profile_path()))  # before it is read
 	var d: Dictionary = read_profile_copy(profile_path())
 	if not d.get("worlds") is Array:
 		d = recover_index(d)
@@ -269,6 +270,10 @@ static func save_profile() -> bool:
 	if is_finite(was):  # [X016] a profile made after a deletion of this file is stamped after its record
 		was = maxf(was, SaveManager.erased_at(profile_path().get_base_dir(), PROFILE_FILE) - 1.0)
 	_p()["saved_unix"] = Time.get_unix_time_from_system() if not is_finite(was) else maxf(Time.get_unix_time_from_system(), was + 1.0)
+	var side := SaveManager.side_for(profile_path())
+	if side != "":  # another game wrote the profile: this one's goes next to it, and the player is asked
+		SaveManager.write_dict(side, to_dict())
+		return false
 	var ok: bool = SaveManager.write_dict(profile_path(), to_dict())
 	if ok:
 		SteamService.on_saved(profile_path())  # [worlds2] the profile syncs with the world slots
@@ -382,6 +387,7 @@ static func has_modifier(id: String) -> bool:
 ## Points SaveManager at the current world's slot and names the planet (HUD, hologram).
 static func apply_current() -> void:
 	SaveManager.slot = int(current_world().get("slot", 0))
+	SaveManager.saw_none(SaveManager.slot_path())
 	Economy.planet["name"] = world_name()
 
 
@@ -945,6 +951,15 @@ static func reload_for_profile() -> void:
 	else:
 		profile = default_profile()
 	apply_current()
+
+
+## The title, before it continues or changes a profile: another window may have played on since this
+## one read it, and its older copy must not come back. True when it was read again.
+static func refresh_profile() -> bool:
+	if not persist or not SaveManager.changed_outside(profile_path()):
+		return false
+	reload_for_profile()
+	return true
 
 
 ## The first reset checkpoint must never point at an old world, even if

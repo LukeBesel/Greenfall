@@ -65,23 +65,35 @@ msgstr "Requiere base de nivel %d"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:351 autoload/SaveManager.gd:392 ui/pause_menu.gd:234
+#: autoload/SaveManager.gd:552 autoload/SaveManager.gd:597 ui/pause_menu.gd:234
 msgid "The game could not be saved. Check for free disk space."
 msgstr "No se pudo guardar la partida. Comprueba que haya espacio libre en el disco."
 
-#: autoload/SaveManager.gd:393 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:463
+msgid "This game was also saved in another window. Which one do you want to keep playing? A copy of the other one stays in the save folder."
+msgstr "Esta partida también se guardó en otra ventana. ¿Con cuál quieres seguir? Una copia de la otra queda en la carpeta de guardado."
+
+#: autoload/SaveManager.gd:464
+msgid "Keep this game"
+msgstr "Conservar esta partida"
+
+#: autoload/SaveManager.gd:464
+msgid "Open the other game"
+msgstr "Abrir la otra partida"
+
+#: autoload/SaveManager.gd:598 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "Seguir jugando"
 
-#: autoload/SaveManager.gd:393 ui/pause_menu.gd:237
+#: autoload/SaveManager.gd:598 ui/pause_menu.gd:237
 msgid "Quit without saving"
 msgstr "Salir sin guardar"
 
-#: autoload/SaveManager.gd:513
+#: autoload/SaveManager.gd:728
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "Un archivo de guardado estaba dañado y no se pudo abrir. Se conserva, y ha empezado una partida nueva."
 
-#: autoload/SaveManager.gd:514
+#: autoload/SaveManager.gd:729
 msgid "A save file was damaged. The copy saved before it was loaded, and the damaged file is kept."
 msgstr "Un archivo de guardado estaba dañado. Se cargó la copia anterior y el archivo dañado se conserva."
 

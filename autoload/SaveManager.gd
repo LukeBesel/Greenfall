@@ -36,6 +36,7 @@ func _ready() -> void:
 	var unit_tests: bool = " ".join(OS.get_cmdline_args()).contains("gut_cmdln")
 	if not unit_tests and (dev_dir != "" or not ("--fresh" in ua or "--nosave" in ua)):  # dev runs and tests leave the player's saves alone
 		import_flat_tree(old_flat_root(), root_dir())  # [v6flat] old flat-world saves, once (before the profile choice: it may come along)
+		heal_profiles()
 	profile_slot = read_profile_choice()
 	DirAccess.make_dir_recursive_absolute(save_dir())
 	import_demo_save()  # [steam]
@@ -288,6 +289,8 @@ func _tell_damage(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_tell_damage(delta)
+	if apart and _can_ask():
+		_ask_apart()
 	if _write_task >= 0 and WorkerThreadPool.is_task_completed(_write_task):
 		finish_write()
 	_timer += delta
@@ -301,8 +304,9 @@ func _process(delta: float) -> void:
 # late save) runs on a worker thread. Every other save (quit, focus loss, travel, the menu) is
 # synchronous as before, and first waits for a background write still in flight.
 var _write_task: int = -1
-var _write_box: Array = [false]
+var _write_box: Array = [false, false]  # written, and written to the side copy (_write_side)
 var _write_path: String = ""
+var _write_side: String = ""
 var _write_parts: Dictionary = {}
 ## [x004] While true (the autosave's gather), a large section may be handed to the save thread:
 ## persist_save puts a GardenSaveJob's shell in GameState and registers the job with
@@ -328,10 +332,207 @@ func finish_write() -> void:
 	for j: GardenSaveJob in _write_jobs:  # [x004] the hub dict gets this frame's real garden back
 		j.land()
 	_write_jobs = []
-	if bool(_write_box[0]):
-		_saved(_write_path, parts)
-	else:
+	_landed(bool(_write_box[0]), _write_path, _write_side if bool(_write_box[1]) else "", parts)
+
+
+## What a finished write means for the game. `side`: the copy it went to instead of `path`.
+## True only when the save itself was written: a purchase or a launch may count on nothing less.
+func _landed(ok: bool, path: String, side: String, parts: Dictionary) -> bool:
+	if side == "":
+		if ok:
+			_saved(path, parts)
+		else:
+			_failed()
+		return ok
+	apart = true
+	_sides[path] = side
+	if not ok:
 		_failed()
+		return false
+	_fail_quiet_until = 0
+	write_failed = false
+	if not parts.is_empty() and path == slot_path():
+		CradleMode.profile[CradleMode.CampaignParts.KEY] = parts
+	CradleMode.save_profile()  # next to its world, in a side copy as well
+	return false
+
+
+# Two games on one save: the player started the game twice, or a sync tool put another computer's
+# save in place while playing. There is no lock file, so a killed game can never lock anybody out.
+# Instead each game remembers which file it last read or wrote. A save that is a different one by
+# now holds progress this game has never seen: it is left alone, this game's own progress goes
+# to a copy next to it (<name>.other), and the player chooses which one goes on. The other one stays
+# on disk as a copy. A world slot and its profile are one set: they are kept apart together.
+
+## The side copies: <save>.other, .other.2, ... An older one is never written over.
+const OTHER_EXT: String = ".other"
+## path -> md5 of the file this game last read or wrote there, "" when there was none. A path that
+## is not in it has never been looked at. The autosave's thread uses it too.
+static var _seen: Dictionary = {}
+static var _seen_lock := Mutex.new()
+## True while this game's progress goes to side copies, until the player has chosen.
+var apart: bool = false
+var _sides: Dictionary = {}  # save path -> its side copy
+var _apart_box: ChoiceBox
+
+
+static func saw(path: String, md5: String) -> void:
+	_seen_lock.lock()
+	_seen[path] = md5
+	_seen_lock.unlock()
+
+
+static func md5_of(path: String) -> String:
+	return FileAccess.get_md5(path) if FileAccess.file_exists(path) else ""
+
+
+## No file is there, and this game is about to start one: one that turns up later is not its own.
+static func saw_none(path: String) -> void:
+	if not FileAccess.file_exists(path):
+		saw(path, "")
+
+
+## True when the file at `path` is not the one this game last read or wrote. A file that cannot be
+## opened just now counts as unchanged (writing keeps it as the backup).
+static func changed_outside(path: String) -> bool:
+	_seen_lock.lock()
+	var known: Variant = _seen.get(path)
+	_seen_lock.unlock()
+	if known == null:
+		return false
+	var now := md5_of(path)
+	return now != "" and now != known
+
+
+## True when another game's save is at `path`. A file damaged since the last save is not one: it is
+## moved out of the way, so it does not push the good backup out.
+static func taken(path: String) -> bool:
+	if path == "":
+		return false
+	if _others_tmp(path):
+		return true
+	if not changed_outside(path):
+		return false
+	if read_dict(path).is_empty():
+		push_warning("[save] %s was damaged while playing: kept as %s" % [path, set_aside(path, path).get_file()])
+		return false
+	return true
+
+
+## True when another game's newer save lies under the temp name because its last rename was refused
+## (newer_tmp). The next write here would go over it.
+static func _others_tmp(path: String) -> bool:
+	var tmp := path + ".tmp"
+	if not FileAccess.file_exists(tmp):
+		return false
+	_seen_lock.lock()
+	var known: Variant = _seen.get(tmp)
+	_seen_lock.unlock()
+	return md5_of(tmp) != str(known) and not newer_tmp(path).is_empty()
+
+
+static func _free_side(path: String) -> String:
+	var to := path + OTHER_EXT
+	var n := 2
+	while FileAccess.file_exists(to):
+		to = "%s%s.%d" % [path, OTHER_EXT, n]
+		n += 1
+	return to
+
+
+func _side_of(path: String) -> String:
+	return str(_sides[path]) if _sides.has(path) else _free_side(path)
+
+
+## For the profile (CradleMode.save_profile): the side copy to write, "" for the profile itself.
+func side_for(path: String) -> String:
+	if not apart and not taken(path):
+		return ""
+	apart = true
+	_sides[path] = _side_of(path)
+	return _sides[path]
+
+
+func _can_ask() -> bool:
+	return (enabled or dev_dir != "") and not loading() and not PerfBench.active \
+		and (not is_instance_valid(_apart_box) or _apart_box.is_queued_for_deletion()) \
+		and (not is_instance_valid(_quit_box) or _quit_box.is_queued_for_deletion())
+
+
+func _ask_apart() -> void:
+	_apart_box = ChoiceBox.ask("", tr("This game was also saved in another window. Which one do you want to keep playing? A copy of the other one stays in the save folder."),
+		[tr("Keep this game"), tr("Open the other game")], true)
+	_apart_box.chosen.connect(func(i: int) -> void:
+		if i == 0:
+			keep_this_game()
+		else:
+			use_other_game()
+			get_tree().paused = false
+			Loader.goto("res://scenes/main_menu.tscn"))
+
+
+## Quit in a menu: true when the player has to choose first (the question is on the screen).
+func ask_before_leaving() -> bool:
+	if not apart:
+		return false
+	if _can_ask():
+		_ask_apart()
+	return true
+
+
+## This game is the save from here on. What the other one wrote moves to a side copy first.
+func keep_this_game() -> bool:
+	finish_write()
+	var paths: Array = _sides.keys()
+	for p: String in [slot_path(), CradleMode.profile_path() if CradleMode.persist else ""]:
+		if p != "" and p not in paths:
+			paths.append(p)
+	for path: String in paths:
+		if _others_tmp(path) and DirAccess.rename_absolute(path + ".tmp", _free_side(path)) != OK:
+			_failed()
+			return false
+		if changed_outside(path):
+			var kept := _free_side(path)
+			if DirAccess.rename_absolute(path, kept) != OK:
+				_failed()  # still apart: asked again
+				return false
+			print("[save] the other game's %s is kept as %s" % [path.get_file(), kept.get_file()])
+		var mine := str(_sides.get(path, ""))
+		if mine != "" and FileAccess.file_exists(mine):
+			if FileAccess.file_exists(path):
+				DirAccess.remove_absolute(path + BACKUP_EXT)
+				DirAccess.rename_absolute(path, path + BACKUP_EXT)
+			var md5 := md5_of(mine)
+			if DirAccess.rename_absolute(mine, path) != OK:
+				_failed()
+				return false
+			saw(path, md5)
+			DirAccess.remove_absolute(mine + BACKUP_EXT)
+			RemoteProgress.forget(path)
+			SteamService.on_saved(path)
+		_sides.erase(path)
+	apart = false
+	CradleMode.save_profile()
+	save_game()  # what happened since the side copy was written
+	return true
+
+
+## The other game is the save. This one's last state stays in its side copy and nothing more of it is
+## written: the caller goes to the title.
+func use_other_game() -> void:
+	save_game()
+	enabled = false
+	rejoin()
+
+
+## The title: no game is running here any more, so memory follows the files again.
+func rejoin() -> void:
+	finish_write()
+	if not apart:
+		return
+	apart = false
+	_sides = {}
+	CradleMode.reload_for_profile()
 
 
 ## Play time (ms) until which a failed save is not announced again.
@@ -383,8 +584,12 @@ var _quit_box: ChoiceBox
 
 
 ## The window's close button and Cmd+Q, with a game that could not be written: say so once and stay,
-## as Quit in the pause menu does (ui/pause_menu.gd). A second close request always leaves.
+## as Quit in the pause menu does (ui/pause_menu.gd). A second close request always leaves. The same
+## for a game that was also saved in another window: the player chooses first.
 func _hold_quit() -> bool:
+	if apart and not write_failed and _can_ask():
+		_ask_apart()
+		return true
 	if not write_failed or loading() or not (enabled or dev_dir != ""):  # the title has nothing to save
 		return false
 	if is_instance_valid(_quit_box) and not _quit_box.is_queued_for_deletion():
@@ -454,39 +659,44 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		GameState.saved_unix = gone
 	var d: Dictionary = GameState.to_dict()
 	var path: String = slot_path()
+	var prof: String = CradleMode.profile_path() if CradleMode.persist else ""
+	var side := _side_of(path)  # used only when another game's save is at `path`
 	var parts := CradleMode.CampaignParts.stamp(d)
 	if background:
-		var box: Array = [false]
+		# The profile is looked at here: the main thread may write it while the save thread runs.
+		var box: Array = [false, apart or taken(prof)]
 		var jobs: Array = _gather_jobs
 		_gather_jobs = []
 		_write_box = box
 		_write_path = path
+		_write_side = side
 		_write_parts = parts
 		_write_jobs = jobs
 		# [x004] The garden is built here, off the main thread, from copies taken in this frame;
 		# the dictionary is emptied here too, so its 80 MB are not freed on the main thread.
 		_write_task = WorkerThreadPool.add_task(func() -> void:
 			GardenSaveJob.finish(d, jobs)
-			box[0] = SaveManager.write_dict(path, d)
+			box[1] = box[1] or SaveManager.taken(path)
+			box[0] = SaveManager.write_dict(side if box[1] else path, d)
 			d.clear(), true, "autosave")  # high: a low one waits behind every shader still compiling
 		Hitch.mark("autosave gather", h)
 		return true
-	var ok: bool = write_dict(path, d)
+	var elsewhere := apart or taken(path) or taken(prof)
+	var ok: bool = write_dict(side if elsewhere else path, d)
 	Hitch.mark("save", h)
-	if ok:
-		_saved(path, parts)
-	else:
-		_failed()
-	return ok
+	return _landed(ok, path, side if elsewhere else "", parts)
 
 
 func load_game() -> bool:
 	finish_write()  # [v5load]
+	var path: String = slot_path()
+	saw_none(path)
 	if not has_save():
 		return false
-	var path: String = slot_path()
 	# The newest copy that reads and has a save's shape: the file, then the .tmp a crash between
 	# the two renames leaves ([beat]), then the save before it (BACKUP_EXT).
+	var old_md5 := md5_of(path)  # before they are read: a save landing in between is then a change
+	var tmp_md5 := md5_of(path + ".tmp")
 	var d: Dictionary = newer_tmp(path)
 	var damaged := false
 	if not d.is_empty():
@@ -495,12 +705,17 @@ func load_game() -> bool:
 		DirAccess.remove_absolute(path + BACKUP_EXT)
 		if DirAccess.rename_absolute(path, path + BACKUP_EXT) == OK:
 			DirAccess.rename_absolute(path + ".tmp", path)
+		var renamed := not FileAccess.file_exists(path + ".tmp")
+		saw(path, tmp_md5 if renamed else old_md5)
+		saw(path + ".tmp", "" if renamed else tmp_md5)
 	for ext: String in ["", ".tmp", BACKUP_EXT] if d.is_empty() else []:
 		if FileAccess.file_exists(path + ext):
+			var md5 := tmp_md5 if ext == ".tmp" else md5_of(path + ext)
 			d = read_dict(path + ext)
 			if not d.is_empty() and well_formed(d):
 				if ext != "":  # back under the save's own name: has_save() and the title look for that
 					DirAccess.rename_absolute(path + ext, path)
+				saw(path, md5)
 				break
 			d = {}
 			damaged = true
@@ -514,6 +729,7 @@ func load_game() -> bool:
 			else tr("A save file was damaged. The copy saved before it was loaded, and the damaged file is kept.")
 		_notice_wait = NOTICE_DELAY
 	if d.is_empty():
+		saw_none(path)
 		return false
 	if int(d.get("version", 0)) > GameState.SAVE_VERSION:
 		# A save from a newer build (Steam Cloud, a second machine): this build loads what it knows
@@ -546,7 +762,7 @@ func delete_save(s: int = -1) -> void:
 	if DirAccess.dir_exists_absolute(dir):
 		for nm: String in DirAccess.get_files_at(dir):  # or the erased game comes back from an older copy
 			var ext: String = nm.to_lower().trim_prefix(path.get_file())  # [O217] a folding disk's other spelling is the same file
-			if ext != nm.to_lower() and (ext in [".tmp", BACKUP_EXT] or ext.begins_with(BROKEN_EXT) or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):  # [O126] .broken, .broken.2, ...
+			if ext != nm.to_lower() and (ext in [".tmp", BACKUP_EXT] or ext.begins_with(BROKEN_EXT) or ext.begins_with(OTHER_EXT) or (ext.begins_with(".v") and ext.substr(2).is_valid_int())):  # [O126] .broken, .broken.2, ...
 				newest = maxf(newest, _stamp_of(dir.path_join(nm)))
 				removed = DirAccess.remove_absolute(dir.path_join(nm)) == OK or removed
 	if FileAccess.file_exists(path):
@@ -612,6 +828,42 @@ const BACKUP_EXT: String = ".bak"
 const BROKEN_EXT: String = ".broken"
 
 
+## Before anything reads a save (the start, the title): see heal_lone_backups.
+func heal_profiles() -> void:
+	for n: int in range(1, PROFILES + 1):
+		heal_lone_backups(profile_dir(n))
+
+
+## A world whose save file is gone while its backup is whole looks like an empty slot everywhere, and
+## a new game there deletes the backup. The backup is copied back to the save's name, unless it is
+## what is left of a game erased on purpose (ERASED_FILE). Returns how many came back.
+static func heal_lone_backups(dir: String) -> int:
+	if not DirAccess.dir_exists_absolute(dir):
+		return 0
+	var n := 0
+	for nm: String in DirAccess.get_files_at(dir):
+		if not nm.begins_with("slot_") or not nm.ends_with(".save" + BACKUP_EXT):
+			continue
+		var main := nm.trim_suffix(BACKUP_EXT)
+		var path := dir.path_join(main)
+		if FileAccess.file_exists(path + ".tmp") or FileAccess.file_exists(path) or main == "slot_%d.save" % CradleMode.LEGACY_CHALLENGE_SLOT:
+			continue
+		var d := read_dict(path + BACKUP_EXT)
+		if d.is_empty() or not well_formed(d):
+			continue
+		var gone := erased_at(dir, main)
+		if gone > 0.0 and _stamp_of(path + BACKUP_EXT) <= gone:
+			continue
+		if FileAccess.file_exists(path):  # another window was between its two renames
+			continue
+		if DirAccess.copy_absolute(path + BACKUP_EXT, path) == OK and md5_of(path) == md5_of(path + BACKUP_EXT):
+			n += 1
+			push_warning("[save] %s was gone: its backup is the save again" % path)
+		else:
+			DirAccess.remove_absolute(path)
+	return n
+
+
 ## [O126] Moves an unreadable file out of the way as <save>.broken, or <save>.broken.2, .3, ...
 ## when an older one is already there: a second damaged write must never delete the first
 ## (it may be the only evidence, or the only partly recoverable copy, of an earlier loss).
@@ -655,7 +907,12 @@ static func write_dict(path: String, d: Dictionary) -> bool:
 			# (a file held open for reading still copies) before it is replaced below.
 			DirAccess.copy_absolute(path, path + BACKUP_EXT)
 			DirAccess.remove_absolute(path)
-	return DirAccess.rename_absolute(tmp, path) == OK
+	var md5 := md5_of(tmp)
+	if DirAccess.rename_absolute(tmp, path) != OK:
+		saw(tmp, md5)  # it stays as the newest save (newer_tmp), and it is this game's own
+		return false
+	saw(path, md5)  # this game's own file (see changed_outside)
+	return true
 
 
 ## [O207] The UTF-8 bytes of JSON.stringify(d), the same bytes, built one value at a time two levels

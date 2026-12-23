@@ -110,6 +110,8 @@ Systems hold a `world` reference to the slice and reach each other through it: `
 ### Saves
 
 - Files are `user://saves_round/p1` to `p3` (three profiles), each with `slot_N.save` per world and `profile.save`. A save is compressed JSON, written to a temporary file, read back, then renamed; the previous one stays as `.bak`.
+- Two games open on one save: there is no lock file. Each game remembers the md5 of the file it last read or wrote (`SaveManager.changed_outside()`). When the slot or its profile is a different file by now, nothing is written over it: this game's progress goes to `<name>.other` (`.other.2`, ...) and the player is asked which one goes on; the one not chosen stays as such a copy. To bring a copy back by hand, close the game and rename `slot_N.save.other` to `slot_N.save`, and the `profile.save.other` of the same time to `profile.save`.
+- A slot with only its `.bak` left gets it back as the save at the start and on the title (`heal_lone_backups()`), unless `erased.save` says that game was erased on purpose.
 - `GameState.SAVE_VERSION` is 7. `SaveManager.migrate()` steps a save up one version at a time. The globe part, `GameState.orbit`, has its own `OrbitSave.SCHEMA` (2), with its layout in the header of `core/save_orbit.gd`. To change a format, raise the number, add a step and test it against `tests/fixtures/old_saves/`.
 - Before a save, every node in the `persist` group gets `persist_save()` and writes its state into `GameState`. `SliceOrbit.persist_save()` rebuilds `GameState.orbit` from scratch: a new key must be added there, or to `ROCKET_KEYS`, or the next save drops it.
 - `GameState.world` is the start base's own dictionary, stored in `orbit.hub_worlds`.
