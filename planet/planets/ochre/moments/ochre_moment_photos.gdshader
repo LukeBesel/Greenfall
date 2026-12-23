@@ -28,7 +28,7 @@ void fragment() {
 		c += (texture(picture, q + vec2(e.x, -e.y)).rgb + texture(picture, q + vec2(-e.x, e.y)).rgb) * 0.15;
 		float l = dot(c, vec3(0.34, 0.52, 0.14));
 		l = smoothstep(-0.08, 1.02, l);
-		vec3 brown = mix(vec3(0.13, 0.075, 0.035), vec3(0.97, 0.88, 0.71), l);
+		vec3 brown = mix(vec3(0.17, 0.085, 0.035), vec3(1.0, 0.87, 0.66), l);
 		brown += (hash(floor(p * 0.9)) - 0.5) * 0.09;
 		float d = length((q - 0.5) * vec2(1.05, 1.0));
 		brown *= 1.0 - 0.55 * smoothstep(0.38, 0.74, d);

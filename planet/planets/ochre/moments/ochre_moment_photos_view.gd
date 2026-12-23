@@ -14,6 +14,8 @@ const FAR_M: float = 3000.0
 const HOLD_S: float = 3.0
 const FADE_S: float = 5.5
 const AFTER_S: float = 3.2
+const DARK: float = 0.6               # SkyDirector.daylight below this counts as night
+const MORNING: float = 0.4
 
 var world: Node
 var film: Cine
@@ -23,6 +25,8 @@ var words: Label
 var _mat: ShaderMaterial
 var _hidden: Dictionary = {}  # geometry -> its layers
 var _tasks: Array[int] = []
+var _held: SkyDirector      # its hour stands still while the film runs
+var _was_frozen: bool = false
 
 
 ## The frame's place on a screen this big: the picture, and the scale of everything on it.
@@ -57,10 +61,24 @@ func play(kind: String, eye: Transform3D, fov: float, text: String, lumi_at: Tra
 	film.cam.fov = from_fov
 	var to_fov: float = screen_fov(fov, screen)
 	Audio.play("servo", 0.8, -10.0)
-	film.cam.create_tween().tween_method(func(k: float) -> void:
-		film.cam.global_transform = from.interpolate_with(eye, k)
-		film.cam.fov = lerpf(from_fov, to_fov, k), 0.0, 1.0, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await film.hold(1.85)
+	var sky: SkyDirector = world.get("sky_director") as SkyDirector
+	if sky != null and sky.daylight < DARK:  # nothing to see at night: the next morning, over black
+		film.fade_to(1.0, 0.6)
+		if not await film.hold(0.7):
+			_held = sky
+			_was_frozen = sky.frozen
+			sky.time_of_day = MORNING
+			sky.spin = sky.phase_for(MORNING, eye.origin)
+			sky.frozen = true
+			film.cam.global_transform = eye
+			film.cam.fov = to_fov
+			await film.hold(0.8)
+			film.fade_to(0.0, 0.8)
+	else:
+		film.cam.create_tween().tween_method(func(k: float) -> void:
+			film.cam.global_transform = from.interpolate_with(eye, k)
+			film.cam.fov = lerpf(from_fov, to_fov, k), 0.0, 1.0, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		await film.hold(1.85)
 	if not film.skipped:
 		_step_behind(lumi_at)
 		await _show(kind, eye, fov, text)
@@ -105,6 +123,9 @@ func _step_behind(at: Transform3D) -> void:
 	var sites: OrbitSites = OrbitSites.of(world)
 	if sites != null and sites.hop != null and sites.hop.parked() != null:
 		_hide(sites.hop.parked())
+	# The game's own marks are not in the picture.
+	for n: Node in world.find_children("LandmarkBeacon", "", true, false) + world.find_children("*", "Waypoint", true, false):
+		_hide(n)
 
 
 func _hide(root: Node) -> void:
@@ -245,6 +266,8 @@ static func hand() -> Font:
 
 
 func _exit_tree() -> void:
+	if is_instance_valid(_held):
+		_held.frozen = _was_frozen
 	_show_again(_hidden)
 	for id: int in _tasks:
 		WorkerThreadPool.wait_for_task_completion(id)

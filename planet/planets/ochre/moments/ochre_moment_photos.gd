@@ -201,11 +201,18 @@ func _show_card(i: int, corner: bool, seconds: float) -> void:
 
 func _build_home() -> void:
 	var at: Transform3D = on_ground(BOARD_AT.x, BOARD_AT.y, YAW, HOME)
-	put(kit(1, _board), at)
+	var b := KitMesh.Builder.new(5201, OchreSites.KIT_PALETTE, "repaired")
+	_board(b)
+	put(KitMesh.instance(b, "repaired", true), at)  # its lamps burn
 	solid(at, Vector3(5.7, 2.7, 0.4))
 	OchreLandmarks.marking(self, tr("SAM'S PHOTOGRAPHS"), Transform3D(Basis(), Vector3.ZERO), 0.2, Color(0.93, 0.86, 0.7), 60.0)
 	(get_child(get_child_count() - 1) as Node3D).global_transform = at.translated_local(Vector3(0, 2.24, 0.08))
 	_hang(at)
+	var lamp := OmniLight3D.new()
+	lamp.light_color = OchreLampLine.WARM.lerp(Color.WHITE, 0.45)
+	lamp.light_energy = 1.3
+	lamp.omni_range = 5.0
+	put(lamp, at.translated_local(Vector3(-0.8, 2.45, 1.5)))
 	var t: Transform3D = on_ground(BOX_AT.x, BOX_AT.y, YAW, HOME)
 	put(kit(2, _table), t)
 	solid(t, Vector3(1.3, TABLE_M, 0.7))
@@ -459,6 +466,10 @@ static func _board(b: KitMesh.Builder) -> void:
 	b.box("paint:accent", Vector3(6.1, 0.05, 0.75), KitMesh.xf(Vector3(0, 2.74, 0.1), Vector3(9.0, 0, 0)), 0.015)
 	for k: int in 9:
 		b.box("paint:accent", Vector3(0.07, 0.05, 0.75), KitMesh.xf(Vector3(-2.9 + k * 0.725, 2.78, 0.1), Vector3(9.0, 0, 0)), 0.012)
+	for x: float in [-1.5, 1.5]:  # two lamps under the roof
+		b.rod("dark_steel", Vector3(x, 2.66, 0.1), Vector3(x, 2.58, 0.4), 0.018, 6)
+		b.cyl("dark_steel", 0.09, 0.07, KitMesh.xf(Vector3(x, 2.57, 0.42)), 0.02, 12)
+		b.cyl("trim:warm", 0.06, 0.03, KitMesh.xf(Vector3(x, 2.525, 0.42)), 0.01, 10)
 	for i: int in N:  # a nail for each picture
 		for row: int in 2:
 			b.cyl("steel", 0.013, 0.05, KitMesh.xf(Vector3((i - 2.5) * (CELL.x + GAP), 1.48 + (0.5 - row) * (CELL.y + GAP) + CELL.y * 0.5 - 0.02, 0.09), Vector3(90, 0, 0)), 0.003, 6)

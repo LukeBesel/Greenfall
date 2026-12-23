@@ -60,6 +60,8 @@ func show_photo(kind: String, words: String, place: String, in_corner: bool, sec
 	_words.text = words
 	_place.text = place
 	_pic.custom_minimum_size = Vector2(Art.SIZE) * (SMALL if small else LARGE)
+	for l: Label in [_words, _place]:
+		l.custom_minimum_size.x = _pic.custom_minimum_size.x  # a wrapped label without a width asks for a tall column
 	_words.visible = not small  # the small one only has to be recognised
 	_words.add_theme_font_size_override("font_size", 19)
 	_place.add_theme_font_size_override("font_size", 13 if small else 15)
@@ -87,8 +89,9 @@ func _process(delta: float) -> void:
 		return
 	var screen: Vector2 = _card.get_viewport_rect().size
 	var size: Vector2 = _card.get_combined_minimum_size()
+	_card.size = size
 	if small:
 		var inset: float = maxf(0.0, (screen.x - screen.y * HudReadable.MAX_ASPECT) * 0.5)
-		_card.position = Vector2(inset + HudReadable.SAFE, 112.0)
+		_card.position = Vector2(inset + HudReadable.SAFE, 128.0)
 	else:
 		_card.position = Vector2((screen.x - size.x) * 0.5, maxf(24.0, screen.y * 0.42 - size.y * 0.5))
