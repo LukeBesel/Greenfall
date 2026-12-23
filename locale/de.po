@@ -317,23 +317,23 @@ msgstr "Basis verbessert: %s. Neu zu bauen: %s."
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Luftwäscher gebaut. Der Himmel wird jetzt schneller klar."
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "WAAGE"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "AUSSENPOSTEN %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  GROSSE MULDE"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "AUSSENPOSTEN %d  ·  AKTIV"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "AUFLADEN"
 
@@ -855,23 +855,23 @@ msgstr "%s   die Kiste aufladen"
 msgid "%s   load the plant"
 msgstr "%s   die Pflanze aufladen"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   den Stein zur Seite rollen"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   das Tor öffnen"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   die Kiste wieder aufladen"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   hier einpflanzen"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "Ladung 42: abgeliefert."
 
@@ -1258,75 +1258,75 @@ msgstr "+1 SAMEN"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "Ein alter, trockener Samen, noch fest in seiner Hülse. Im Müll verstecken sich ein paar davon."
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumi ist zurück auf dem Hof."
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi kann nicht schwimmen. Mit Schwebedüsen von der Werkbank schwebt er über Seen."
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Hol zuerst die Samendose: Folge dem Strahl zum Gewächshaus."
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "Noch keine Samen. Weiter aufräumen."
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Keine Samen mehr. Blühende Pflanzen geben neue."
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Erst pflanzen: Drück  {tool_plant}  für den Samen"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "Gießkanne leer. An der Basis nachfüllen."
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Mach dieses Hexfeld zuerst sauber. Samen brauchen sauberen Boden."
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "Hier wächst schon etwas. Such dir einen freien Platz."
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Samen brauchen Erde, keine Straße und keine Plattform. Versuch es in den Gewächshausbeeten."
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "Samen brauchen Erde, keine Straße und keine Plattform."
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Dein Brustfach ist leer. Sammle zuerst etwas Müll auf."
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "PERFEKTER BALLEN  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "ÜBERSTOPFT  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "REIN  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "SERIE"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "BALLEN FERTIG"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "Gefunden: %s"
 
@@ -2263,11 +2263,11 @@ msgstr "E   Werkbank öffnen"
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:1279
+#: scenes/slice_orbit.gd:1280
 msgid "The radio is by the workbench now, out of the way."
 msgstr "Das Radio steht jetzt neben der Werkbank, da stört es nicht."
 
-#: scenes/slice_orbit.gd:1428 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1429 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -4312,27 +4312,27 @@ msgstr "nach einer Bildraten-Prüfung gesenkt"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Grafik auf %s gestellt, damit alles flüssig läuft. Du kannst das in den Einstellungen ändern."
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Deine Roboter haben auf %s weitergearbeitet, während wir weg waren. %s."
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Deine Roboter haben %s %% von %s gereinigt, während wir weg waren. %s."
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "Keine Welt im Blick."
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "Ein Hilfspaket ist schon unterwegs."
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Mit einem Hilfspaket räumt dieses Team auch nicht schneller auf."
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "Braucht %s."
 
@@ -18465,6 +18465,78 @@ msgstr "Arche-Leuchtfeuer"
 #: data/research.json:nodes[ark_beacon].desc
 msgid "Optional study of the ark's signal. You can fly home without it."
 msgstr "Optionale Studie zum Signal der Arche. Du kannst auch ohne sie nach Hause fliegen."
+
+#: data/road_folk.json:folk.gnome.prompt
+msgid "E   Take the gnome along"
+msgstr "E   Den Zwerg mitnehmen"
+
+#: data/road_folk.json:folk.gnome.take[0].juno
+msgid "He's been waiting since before the roads closed."
+msgstr "Er wartet schon, seit die Straßen noch offen waren."
+
+#: data/road_folk.json:folk.gnome.take[1].lumi
+msgid "Then he must be in a hurry."
+msgstr "Dann hat er es bestimmt eilig."
+
+#: data/road_folk.json:folk.gnome.home[0].juno
+msgid "The gnome says this is his stop."
+msgstr "Der Zwerg sagt, hier muss er raus."
+
+#: data/road_folk.json:folk.gnome.home[1].lumi
+msgid "He never said a word."
+msgstr "Er hat kein Wort gesagt."
+
+#: data/road_folk.json:folk.gnome.home[2].juno
+msgid "He's shy."
+msgstr "Er ist schüchtern."
+
+#: data/road_folk.json:folk.scarecrow.say[0].juno
+msgid "It's supposed to scare the crows."
+msgstr "Die soll die Krähen verscheuchen."
+
+#: data/road_folk.json:folk.scarecrow.say[1].lumi
+msgid "Does it know that?"
+msgstr "Weiß sie das?"
+
+#: data/road_folk.json:folk.scarecrow.say[2].juno
+msgid "Nobody has the heart to tell it."
+msgstr "Keiner bringt es übers Herz, es ihr zu sagen."
+
+#: data/road_folk.json:folk.phone.say[0].lumi
+msgid "It's never for me."
+msgstr "Es ist nie für mich."
+
+#: data/road_folk.json:folk.signs.others[0].front
+msgid ""
+"MORE LIKE\n"
+"{farther}"
+msgstr ""
+"EHER\n"
+"{farther}"
+
+#: data/road_folk.json:folk.signs.others[0].back
+msgid "ROUGHLY"
+msgstr "UNGEFÄHR"
+
+#: data/road_folk.json:folk.signs.others[1].front
+msgid ""
+"THIS SIGN\n"
+"IS NEW HERE"
+msgstr ""
+"DIESES SCHILD\n"
+"IST NEU HIER"
+
+#: data/road_folk.json:folk.signs.others[1].back
+msgid ""
+"I ONLY JUST\n"
+"GOT HERE"
+msgstr ""
+"ICH BIN GERADE\n"
+"ERST GEKOMMEN"
+
+#: data/road_folk.json:folk.robot.say[0].lumi
+msgid "I hope it packed a spare key."
+msgstr "Hoffentlich hat er einen Ersatzschlüssel eingepackt."
 
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"
