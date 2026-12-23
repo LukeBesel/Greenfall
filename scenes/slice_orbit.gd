@@ -336,6 +336,10 @@ func build(p_world: Node3D) -> void:
 		var ts := TriSplit.new()
 		ts.so = self
 		w.add_child(ts)
+	if DevHooks.has("pix-split"):  # dev: what a frame costs, pixels or triangles or draws (tools/pix_split.gd)
+		var ps := PixSplit.new()
+		ps.so = self
+		w.add_child(ps)
 	if DevHooks.has("motion-shots"):
 		w.add_child(load("res://tools/motion_shots.gd").new())
 	if not w.get("bot") and DisplayServer.get_name() != "headless":
