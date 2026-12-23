@@ -72,6 +72,13 @@
       "done": "The cannery is quiet, and the bay is clearing."
     },
     {
+      "id": "tw_song",
+      "title": "The song under the water",
+      "starts_at": "tw_song_boat",
+      "line": "Listen to the radio, Lumi. Something is singing, and it isn't us.",
+      "done": "Two whales are out in deep water, and they are not quiet about it."
+    },
+    {
       "id": "tw_grove",
       "title": "The walking forest",
       "starts_at": "tw_grove_load",

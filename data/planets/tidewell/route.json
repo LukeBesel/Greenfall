@@ -485,6 +485,118 @@
       "hub": 11
     },
     {
+      "id": "tw_song_boat",
+      "text": "Take the mail boat out",
+      "short": "A song",
+      "desc": "Something sings on the harbour radio, and it comes from under the water. The mail boat lies at your first base.",
+      "type": "stat",
+      "key": "tw_song_boat",
+      "target": 1,
+      "trail": "mail",
+      "part": "song",
+      "lines": [
+        "Do you hear that, Lumi? It's on every channel. I thought the radio was broken. It isn't a bell and it isn't a ship. I think something is singing down there."
+      ]
+    },
+    {
+      "id": "tw_song_1",
+      "text": "Follow the song over the sea",
+      "short": "Follow the song",
+      "desc": "Sail and listen. The rings on the water come from the song's side.",
+      "type": "stat",
+      "key": "tw_song_1",
+      "target": 1,
+      "trail": "mail",
+      "part": "song",
+      "lines": [
+        "There is no place on the map for a song, Lumi. Listen, and steer to where it gets louder. I'll listen too."
+      ]
+    },
+    {
+      "id": "tw_song_2",
+      "text": "Follow the song further out",
+      "short": "Further out",
+      "desc": "Sail and listen. The rings on the water come from the song's side.",
+      "type": "stat",
+      "key": "tw_song_2",
+      "target": 1,
+      "trail": "mail",
+      "part": "song",
+      "lines": [
+        "A whale. A real one, Lumi. I have nothing in my files that is still alive and that big. It's calling again, further out."
+      ]
+    },
+    {
+      "id": "tw_song_3",
+      "text": "Find out where the song ends",
+      "short": "Where it ends",
+      "desc": "Sail and listen. The rings on the water come from the song's side.",
+      "type": "stat",
+      "key": "tw_song_3",
+      "target": 1,
+      "trail": "mail",
+      "part": "song",
+      "lines": [
+        "Whales heard: one. That was years ago, and it's still the same one. Why would it stay here?"
+      ]
+    },
+    {
+      "id": "tw_song_free",
+      "text": "Cut the whale out of the nets",
+      "short": "The nets",
+      "desc": "Follow the floats. Bring the boat slowly alongside and cut the net.",
+      "type": "stat",
+      "key": "tw_song_free",
+      "target": 4,
+      "trail": "mail",
+      "part": "song",
+      "lines": [
+        "Those are Corran's nets. They hung them here and went home. Go gently, Lumi. It doesn't know yet that you're different."
+      ]
+    },
+    {
+      "id": "tw_song_bells",
+      "text": "Lead the whale past the old bells",
+      "short": "Lead the whale",
+      "desc": "Sail slowly ahead. It follows the boat.",
+      "type": "stat",
+      "key": "tw_song_bells",
+      "target": 4,
+      "trail": "mail",
+      "part": "song",
+      "lines": [
+        "It listens to find its way, and all it can hear is scrap. Every one of those wreck bells is clanging. Sail ahead, tie them up, and it will follow you out."
+      ]
+    },
+    {
+      "id": "tw_song_deep",
+      "text": "Bring the whale to deep water",
+      "short": "Deep water",
+      "desc": "The last bit, out to deep water. It is right behind you.",
+      "type": "stat",
+      "key": "tw_song_deep",
+      "target": 1,
+      "trail": "mail",
+      "part": "song",
+      "lines": [
+        "That was the last bell. I can hear waves, Lumi. Only waves. Take it out to where it's deep."
+      ]
+    },
+    {
+      "id": "tw_song_log",
+      "text": "Take the whale log to North Quay",
+      "short": "The whale log",
+      "desc": "The school's box still hangs on the landing at North Quay. Follow the floats.",
+      "type": "stat",
+      "key": "tw_song_log",
+      "target": 1,
+      "trail": "mail",
+      "part": "song",
+      "lines": [
+        "There were two of them, Lumi. All that time one was calling, and the other one was calling back."
+      ]
+    },
+    {
       "id": "tw_grove_load",
       "text": "Load the young mangroves at North Quay",
       "short": "Young mangroves",
