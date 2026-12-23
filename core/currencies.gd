@@ -43,9 +43,14 @@ static func eased_pay(value: float, balance: float, planet: String) -> float:
 	var c: Dictionary = cfg().get("after_ending", {})
 	if planet != str(c.get("planet", "")) or value <= 0.0:
 		return value
-	var full: float = clampf(float(c["full_until"]) - balance, 0.0, value)
-	var e: float = float(c["ease"])
-	var over: float = e + maxf(0.0, balance + full - float(c["full_until"]))
+	return ease_over(value, balance, float(c["full_until"]), float(c["ease"]))
+
+
+## `value` in full while the balance is under `full_until`, then less and less above it. At
+## full_until + 3 x `e` a sale pays a quarter.
+static func ease_over(value: float, balance: float, full_until: float, e: float) -> float:
+	var full: float = clampf(full_until - balance, 0.0, value)
+	var over: float = e + maxf(0.0, balance + full - full_until)
 	var rest: float = 2.0 * e * (value - full)
 	return full + rest / (sqrt(over * over + rest) + over)
 

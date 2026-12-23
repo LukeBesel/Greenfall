@@ -525,7 +525,7 @@ msgstr "E   Telescópio: observar o sistema"
 msgid "Requires base level %d."
 msgstr "Requer base nível %d."
 
-#: core/currencies.gd:340 robots/fabricator/bot_fabricator.gd:1142
+#: core/currencies.gd:345 robots/fabricator/bot_fabricator.gd:1142
 msgid "You still need %s."
 msgstr "Você ainda precisa de %s."
 
@@ -3965,43 +3965,47 @@ msgstr "Construa no Pátio de pouso de Verdance"
 msgid "Rocket drive built: %s."
 msgstr "Propulsor construído: %s."
 
-#: systems/homeward_director.gd:557
+#: systems/homeward_director.gd:544
+msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
+msgstr "O lixo solto acabou. O que falta está mais fundo, então todos os robôs demoram mais agora. Cada robô novo ainda ajuda."
+
+#: systems/homeward_director.gd:573
 msgid "Codex  [%s]"
 msgstr "Códice  [%s]"
 
-#: systems/homeward_director.gd:594
+#: systems/homeward_director.gd:610
 msgid "Intercepted: %s"
 msgstr "Interceptado: %s"
 
-#: systems/homeward_director.gd:650
+#: systems/homeward_director.gd:666
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:733
+#: systems/homeward_director.gd:749
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Deixei uma luz acesa para você, Lumi. Você iluminou cinco mundos inteiros."
 
-#: systems/homeward_director.gd:734
+#: systems/homeward_director.gd:750
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Deixei uma luz acesa para você, Lumi. Você iluminou um planeta inteiro."
 
-#: systems/homeward_director.gd:818
+#: systems/homeward_director.gd:834
 msgid "%s is restored. System: %d%%."
 msgstr "%s está restaurado. Sistema: %d%%."
 
-#: systems/homeward_director.gd:821
+#: systems/homeward_director.gd:837
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Artefato: %s. Escolha de relíquia +1 (Ponte da Arca)."
 
-#: systems/homeward_director.gd:1091
+#: systems/homeward_director.gd:1107
 msgid "E   launch home"
 msgstr "E   decolar para casa"
 
-#: systems/homeward_director.gd:1091
+#: systems/homeward_director.gd:1107
 msgid "E   plant the last seed"
 msgstr "E   plantar a última semente"
 
-#: systems/homeward_director.gd:1112
+#: systems/homeward_director.gd:1128
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "A última semente está na terra. Está tudo pronto. Aperte {interact} aqui de novo para decolar para casa."
 
@@ -4260,27 +4264,27 @@ msgstr "reduzido após checar a taxa de quadros"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Gráficos em %s para manter tudo fluido. Dá para mudar nas Configurações."
 
-#: systems/remote_progress.gd:652
+#: systems/remote_progress.gd:694
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Seus robôs continuaram trabalhando em %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:654
+#: systems/remote_progress.gd:696
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Seus robôs limparam %s%% de %s enquanto estávamos fora. %s."
 
-#: systems/remote_progress.gd:677 systems/remote_progress.gd:683
+#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
 msgid "No world in view."
 msgstr "Nenhum mundo à vista."
 
-#: systems/remote_progress.gd:679
+#: systems/remote_progress.gd:721
 msgid "A care package is already on its way."
 msgstr "Um pacote de ajuda já está a caminho."
 
-#: systems/remote_progress.gd:685
+#: systems/remote_progress.gd:727
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Um pacote de ajuda não vai acelerar a limpeza desta equipe."
 
-#: systems/remote_progress.gd:687
+#: systems/remote_progress.gd:729
 msgid "Needs %s."
 msgstr "Precisa de %s."
 
