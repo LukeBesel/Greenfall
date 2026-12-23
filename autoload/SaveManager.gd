@@ -1237,7 +1237,7 @@ static func migrate(d: Dictionary) -> Dictionary:
 	if v < 5:
 		d = drop_ledger(d)  # owner item 105: the Ledger is gone
 		v = 5
-	if v < 6:
+	if v < 6 or (v == 6 and on_system_clock(d)):
 		d = drop_offline(d)  # owner item 110: nothing happens while the game is closed
 		v = 6
 	if v < 7:
@@ -1245,7 +1245,25 @@ static func migrate(d: Dictionary) -> Dictionary:
 		v = 7
 	d["version"] = v
 	unique_finds(d)  # [O190] every load, after the renames above
+	rename_jobs(d)
 	return d
+
+
+## [oldsaves] A base's own job whose id changed while the job stayed the same (data/planets/*/planet.json
+## hubs[].chain): what was already found and carried counts on under the new id. old id -> new id.
+const RENAMED_JOBS: Dictionary = {"ledgers": "logbooks"}  # Anvil's Tallstack, 23 December
+static func rename_jobs(d: Dictionary) -> void:
+	var plan: Variant = (d["orbit"] as Dictionary).get("hub_plan") if d.get("orbit") is Dictionary else null
+	if not (plan is Dictionary):
+		return
+	for site: Variant in (plan as Dictionary).values():
+		var jobs: Variant = (site as Dictionary).get("jobs") if site is Dictionary else null
+		if not (jobs is Dictionary):
+			continue
+		for old: String in RENAMED_JOBS:
+			if jobs.has(old) and not jobs.has(RENAMED_JOBS[old]):
+				jobs[RENAMED_JOBS[old]] = jobs[old]
+				jobs.erase(old)
 
 
 ## [O190] Owned-find lists hold each id once. A legacy save can repeat one (a v4 save with both the
@@ -1346,6 +1364,21 @@ static func drop_offline(d: Dictionary) -> Dictionary:
 		if left > 0.0:
 			flags["rocket_ready_at"] = played + left  # RocketTiers caps it at one full recharge
 	return d
+
+
+## [oldsaves] For two weeks (26 November to 9 December) a second line of builds also wrote version 6, but for
+## the step without planting: its research and rocket cells still ran on the system clock. Read as
+## play time, a project it had started would never have finished.
+const PLAY_CLOCK_MAX: float = 1.0e9  # seconds: no play clock gets near it, every system clock is past it
+static func on_system_clock(d: Dictionary) -> bool:
+	var flags: Variant = d.get("flags")
+	if not (flags is Dictionary):
+		return false
+	if (flags as Dictionary).has("rocket_ready_unix"):
+		return true
+	var rs: Variant = (flags as Dictionary).get("research")
+	var a: Variant = (rs as Dictionary).get("active") if rs is Dictionary else null
+	return a is Dictionary and _number((a as Dictionary).get("start")) and float(a["start"]) > PLAY_CLOCK_MAX
 
 
 ## Erases `keys` from every dictionary inside `v` (a base's dict sits at different depths in the

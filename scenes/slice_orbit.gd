@@ -125,7 +125,8 @@ func build(p_world: Node3D) -> void:
 	if migrate:
 		hub_states = report.get("hubs", {})
 		GameState.orbit = {"migrated": "flat_v%d" % GameState.SAVE_VERSION, "hubs": hub_states}
-		print("[orbit] migrated a flat save: %s" % JSON.stringify(report))
+		var crew_n: int = ((report.get("crew", {}) as Dictionary).get("robots", []) as Array).size()
+		print("[orbit] migrated a flat save: %s, %d robots" % [JSON.stringify({"ok": report.get("ok"), "changed6": report.get("changed6"), "cells": report.get("cells"), "cleaned": report.get("cleaned"), "hubs": hub_states}), crew_n])
 	if od.has("field"):
 		globe.field.apply_dict(od["field"])
 	w.set("planet", globe.planet)
@@ -292,6 +293,7 @@ func build(p_world: Node3D) -> void:
 		await _build_far_hub()
 	elif migrate:
 		(w.get("patch") as Patch).restore_cargo(OrbitMigrate.lumi_cargo())
+		crews.restore_crew(self, {"robots": report.get("crew", {})})  # [oldsaves]
 	globe.stats["site_patch_hud_ms"] = Time.get_ticks_msec() - tq
 	tq = Time.get_ticks_msec()
 	if BuildBudget.active():
@@ -1557,6 +1559,7 @@ func persist_save() -> void:
 	pd.erase("pos")
 	pd.erase("yaw")
 	var keep: Dictionary = kept_keys(GameState.orbit)  # [v5play] the rocket's keys live in the old dict (OrbitSites sets them on a hop)
+	var was: Dictionary = GameState.orbit
 	GameState.orbit = {
 		"schema": SCHEMA,
 		"planet_id": str(g.spec.get("id", "verdance")),
@@ -1584,6 +1587,7 @@ func persist_save() -> void:
 		"site_state": sites.save_state() if sites else {},  # [orbD] built hubs, levels, growth (main: renamed from "sites", which orbB uses for site geometry)
 	}
 	GameState.orbit.merge(keep)
+	GameState.orbit.merge(was)  # [oldsaves] and what only a later build knows: it stays in the save
 
 
 ## [v14travel] Where a save puts Lumi. In a rocket flight he rides the ship (hidden, 45 m up, and

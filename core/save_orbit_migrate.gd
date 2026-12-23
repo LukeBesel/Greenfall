@@ -6,8 +6,8 @@ extends RefCounted
 ## (Verdance, f = 128) and the grid is hierarchical: a level-6 id is the same level-7 id, and
 ## every other level-7 cell is the midpoint of a level-6 edge, so its parent is the nearer of its
 ## two level-6 neighbours. Each changed level-6 cell's junk fraction is spread over the level-7
-## cells it covers; base levels move to the nearest globe hub; Lumi starts on the start site with
-## the cargo he had.
+## cells it covers; base levels and robots move to the nearest globe hub; Lumi starts on the start
+## site with the cargo he had.
 ## Only planets whose globe is level 7 can take a level-6 survey (the other sizes start fresh).
 
 const FROM_LEVEL: int = 6
@@ -94,7 +94,25 @@ static func apply(globe: OrbitPlanet) -> Dictionary:
 				report["cleaned"] = int(report["cleaned"]) + 1
 	cells.refresh_all()
 	report["hubs"] = hub_levels(globe, base)
+	report["crew"] = crew(globe, base)
 	return report
+
+
+## The globe site an old base stands for: the start site for the first one, else the site near it (-1: none).
+static func site_of(globe: OrbitPlanet, base: PlanetData, hi: int) -> int:
+	if hi < 0 or hi >= base.hubs.size():
+		return -1
+	if hi == 0:
+		return 0
+	var dir: Vector3 = base.grid.centers[base.hubs[hi]]
+	var best: int = -1
+	var best_m: float = HUB_MATCH_M
+	for s: Dictionary in globe.sites:
+		var m: float = globe.grid.great_circle_m(dir, globe.grid.centers[int(s["cell"])])
+		if m < best_m:
+			best_m = m
+			best = int(s["index"])
+	return best
 
 
 ## Old bases (GameState.districts by hub index) -> {globe site index: {level}} for the bases that
@@ -102,26 +120,44 @@ static func apply(globe: OrbitPlanet) -> Dictionary:
 static func hub_levels(globe: OrbitPlanet, base: PlanetData) -> Dictionary:
 	var out: Dictionary = {}
 	for k: Variant in GameState.districts:
-		var hi: int = int(str(k))
-		var d: Dictionary = GameState.districts[k]
-		var lvl: int = int(d.get("hub_level", 1))
-		if hi < 0 or hi >= base.hubs.size():
-			continue
-		var dir: Vector3 = base.grid.centers[base.hubs[hi]]
-		var best: int = 0 if hi == 0 else -1
-		var best_m: float = HUB_MATCH_M
-		if hi != 0:
-			for s: Dictionary in globe.sites:
-				var m: float = globe.grid.great_circle_m(dir, globe.grid.centers[int(s["cell"])])
-				if m < best_m:
-					best_m = m
-					best = int(s["index"])
+		var best: int = site_of(globe, base, int(str(k)))
 		if best < 0:
 			continue
+		var lvl: int = int((GameState.districts[k] as Dictionary).get("hub_level", 1))
 		var key: String = str(best)
 		var cur: int = int((out.get(key, {"level": 1}) as Dictionary)["level"])
 		out[key] = {"level": maxi(cur, lvl)}
 	return out
+
+
+## [oldsaves] The robots of every flat district as the globe crew saves them (SphereCrew.from_dict), each at the
+## site its base stands for; those of a base with no site near it join the start site. Their places in the
+## district mean nothing here, so they wait in rings round the base ("placed" false: moved clear of its machines).
+static func crew(globe: OrbitPlanet, base: PlanetData) -> Dictionary:
+	var districts: Dictionary = {}
+	for k: Variant in GameState.districts:
+		districts[int(str(k))] = GameState.districts[k]
+	var here: Dictionary = GameState.world if GameState.flat_world == null else GameState.flat_world
+	if here.has("robots"):
+		districts[GameState.current_hub] = here
+	var out: Array = []
+	var at_site: Dictionary = {}
+	for hi: int in districts:
+		var list: Variant = (districts[hi] as Dictionary).get("robots")
+		if not (list is Array):
+			continue
+		var cell: int = int(globe.sites[maxi(site_of(globe, base, hi), 0)]["cell"])
+		for r: Variant in list:
+			if not (r is Dictionary) or not (r as Dictionary).has("type"):
+				continue
+			var n: int = int(at_site.get(cell, 0))
+			at_site[cell] = n + 1
+			var up: Vector3 = globe.grid.centers[cell]
+			var side: Vector3 = SphereMath.any_perpendicular(up).rotated(up, float(n) * 2.4)
+			var dir: Vector3 = SphereMath.advance(up, side, (9.0 + 1.6 * sqrt(float(n))) / globe.grid.radius_m)[0]
+			out.append({"name": str(r.get("name", "")), "type": str(r["type"]), "tier": int(r.get("tier", 0)), "role": str(r.get("job", "")),
+				"hub": cell, "dir": [dir.x, dir.y, dir.z], "placed": false})
+	return {} if out.is_empty() else {"robots": out}
 
 
 ## The start site's per-hub dict (GameState.world on the globe) from the flat district's: only
