@@ -171,7 +171,7 @@ func _intruders(m: Museum) -> String:
 			return "%s, solid %d at %s" % [_w.get_path_to(n), hit["shape"], m.to_local((n as Node3D).global_transform * at)]
 	var f: SphereField = (_w.get("orbit") as SliceOrbit).globe.field
 	for i: int in 200:
-		var at: Vector3 = m.to_global(Vector3((i % 20 / 19.0 - 0.5) * room.size.x, 0, -m._depth * floorf(i / 20.0) / 9.0))
+		var at: Vector3 = m.to_global(Vector3((i % 20 / 19.0 - 0.5) * room.size.x, 0, 2.0 - (m._depth + 2.0) * floorf(i / 20.0) / 9.0))  # the hall and the ground before its door
 		var h: float = f.ground_height(f.grid.cell_at(at.normalized()), at)
 		if h > 0.1:
 			return "a heap %.1f m high at %s" % [h, m.to_local(at)]
