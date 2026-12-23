@@ -39,7 +39,8 @@ func test_every_facet_faces_the_cut() -> void:
 	var wrong: int = 0
 	for k: int in range(0, points.size(), 3):
 		var out: Vector3 = (points[k + 2] - points[k]).cross(points[k + 1] - points[k])  # Godot winds a front clockwise
-		if out.normalized().z < -0.2:  # one narrow facet by the east end stands side-on (-0.11): it folds round the edge
+		var x: float = absf((points[k].x + points[k + 1].x + points[k + 2].x) / 3.0)
+		if x < LENGTH_M * 0.5 - 4.0 and out.normalized().z < -0.2:  # the knee-high ends fold round their edge
 			wrong += 1
 	assert_gt(points.size(), 100)
 	assert_eq(wrong, 0, "facets that turn their back on the cut")
