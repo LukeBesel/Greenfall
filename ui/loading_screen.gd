@@ -50,6 +50,7 @@ const Scoop := preload("res://ui/loading_scoop.gd")
 const Flight := preload("res://ui/loading_flight.gd")
 ## [opening] Title, status line and progress bar (warm white on the golden-hour picture).
 const INK := Color(0.96, 0.92, 0.85)
+const BAR_BED := Color(0.012, 0.04, 0.06)  # the empty bar and the shadow under the words
 ## [loader2] Hand-over fades (seconds, eased): in over the title's own 0.45 s fade to black (or
 ## over the boot splash's colour at start-up), out to what is under the cover: the film's black
 ## on a new game (its first shot then fades in from black), the world on Continue, the title.
@@ -691,7 +692,7 @@ func _draw_bar() -> void:
 		_draw_flight(c)
 		return
 	var title_font: Font = UITheme.face("semibold", int(round(14.0 * k)))
-	var small_font: Font = UITheme.face("cond", int(round(3.0 * k)))
+	var small_font: Font = UITheme.face("medium", int(round(1.0 * k)))
 	var title := "GREENFALL"
 	var ts: int = int(round(34.0 * k))
 	var tw: float = title_font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts).x
@@ -704,21 +705,27 @@ func _draw_bar() -> void:
 	var bw: float = minf(BAR_W * k, maxf(1.0, sz.x - 110.0 * k))
 	var by: float = ty + 86.0 * k
 	var bx: float = (sz.x - bw) * 0.5
-	var hh: float = maxf(2.0, 3.0 * k)
-	c.draw_rect(Rect2(bx, by, bw, hh), Color(INK, 0.2))
+	var hh: float = maxf(3.0, 4.0 * k)
+	c.draw_rect(Rect2(bx, by, bw, hh), Color(BAR_BED, 0.6))
 	if shown > 0.001:
-		c.draw_rect(Rect2(bx, by, bw * clampf(shown, 0.0, 1.0), hh), Color(INK, 0.92))
+		c.draw_rect(Rect2(bx, by, bw * clampf(shown, 0.0, 1.0), hh), UITheme.ICE)
 	Scoop.draw(c, Vector2(bx, by), bw, k, shown, _orbit_a, Settings.reduced_motion)
-	# Status, small caps under the bar.
-	var st := status_line(_status.text, shown, _stage == 4).to_upper()
-	var ss := flight_text_size(small_font, st, 15.0 * k, bw)
+	# What is happening and how far it is, under the bar.
+	var st := status_line(_status.text, shown, _stage == 4)
+	var ss := flight_text_size(small_font, st, 17.0 * k, bw)
 	var sw: float = small_font.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x
-	c.draw_string(small_font, Vector2((sz.x - sw) * 0.5 + 1.5 * k, by + 31.0 * k), st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss, Color(CREAM, 0.8))
+	_shaded(c, small_font, Vector2((sz.x - sw) * 0.5, by + 33.0 * k), st, ss, Color(CREAM, 0.95))
 	if ShaderPreheat.first_time:
 		var first := tr("The first start takes longer. After that it is quick.")
-		var fs := flight_text_size(small_font, first, 15.0 * k, sz.x * 0.9)
+		var fs := flight_text_size(small_font, first, 16.0 * k, sz.x * 0.9)
 		var fw: float = small_font.get_string_size(first, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		c.draw_string(small_font, Vector2((sz.x - fw) * 0.5, by + 55.0 * k), first, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(CREAM, 0.8))
+		_shaded(c, small_font, Vector2((sz.x - fw) * 0.5, by + 58.0 * k), first, fs, Color(CREAM, 0.85))
+
+
+## Words over the picture: a soft shadow keeps them clear of the bright haze.
+static func _shaded(c: Control, face: Font, pos: Vector2, line: String, fs: int, tint: Color) -> void:
+	c.draw_string(face, pos + Vector2(0, maxf(1.0, fs / 14.0)), line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(BAR_BED, 0.55))
+	c.draw_string(face, pos, line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, tint)
 
 
 static func status_line(caption: String, progress: float, complete: bool) -> String:
@@ -741,16 +748,17 @@ func _draw_flight(c: Control) -> void:
 	var anchor := c.size * Vector2(0.09, 0.44)
 	var gold := Color("ffca79")
 	var face := UITheme.face("semibold", roundi(5 * k))
-	var small := UITheme.face("cond", roundi(3 * k))
+	var small := UITheme.face("medium", roundi(1 * k))
 	var available := c.size.x * Flight.CAPTION_END - anchor.x
 	if first_orbit:
 		_flight_line(c, small, anchor - Vector2(0, 70) * k, tr("First orbit"), 17 * k, gold, available)
 	_flight_line(c, face, anchor, flight_destination, 62 * k, INK, available)
 	var start := anchor + Vector2(0, 27) * k
-	var bar := Vector2(330.0, 2.0) * k
-	c.draw_rect(Rect2(start, bar), Color(INK, 0.2))
-	c.draw_rect(Rect2(start, Vector2(bar.x * clampf(shown, 0, 1), bar.y)), gold)
-	_flight_line(c, small, start + Vector2(0, 32) * k, status_line(_status.text, shown, _stage == 4), 16 * k, Color(CREAM, 0.9), available)
+	var bar := Vector2(330.0, 4.0) * k
+	c.draw_rect(Rect2(start, bar), Color(BAR_BED, 0.6))
+	c.draw_rect(Rect2(start, Vector2(bar.x * clampf(shown, 0, 1), bar.y)), UITheme.ICE)
+	var line := status_line(_status.text, shown, _stage == 4)
+	_shaded(c, small, start + Vector2(0, 34) * k, line, flight_text_size(small, line, 17 * k, available), Color(CREAM, 0.95))
 
 
 ## Longer destination names and localized approach text stay inside the
