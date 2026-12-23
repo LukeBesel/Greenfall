@@ -277,7 +277,31 @@ const PROFILE_SHAPE: Dictionary = {"worlds": TYPE_ARRAY, "current": TYPE_FLOAT, 
 	"starseeds": TYPE_FLOAT, "starseeds_total": TYPE_FLOAT}
 
 
+## [ss-damage] And every value from_dict and Homeward.sanitize turn into a number or a flag can be
+## one. They stopped at the first that could not, the profile came up as a new one with a single
+## planet, and its next write made that the truth.
 static func profile_well_formed(d: Dictionary) -> bool:
+	if not _profile_shallow(d) or not _plain(d, ["saved_unix", "wren_relay", "unlocked"]):
+		return false
+	for w: Variant in d.get("worlds", []):
+		if not w is Dictionary or not _plain(w, ["index", "seed", "slot", "claimed"]) or int(w.get("slot", 0)) < 0:
+			return false
+	var h: Dictionary = d.get("homeward", {})
+	for part: Dictionary in [d.get("heirlooms", {}), h.get("pct", {}) if h.get("pct", {}) is Dictionary else {"": null}]:
+		if not _plain(part, part.keys()):
+			return false
+	for k: String in ["seen", "beats", "relics", "techs"]:
+		if h.has(k) and not h[k] is Array:
+			return false
+	return _plain(h, ["whole_cells", "drive", "rocket_tier", "picks", "flights", "answered", "launched", "done"])
+
+
+## Each of `keys` that `d` has is a number or true/false.
+static func _plain(d: Dictionary, keys: Array) -> bool:
+	return keys.all(func(k: Variant) -> bool: return not d.has(k) or d[k] is bool or SaveManager._number(d[k]))
+
+
+static func _profile_shallow(d: Dictionary) -> bool:
 	for k: String in PROFILE_SHAPE:
 		if d.has(k):
 			var t := typeof(d[k])
@@ -318,7 +342,7 @@ static func read_profile_copy(path: String) -> Dictionary:
 		return old["data"]
 	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
 		var d := SaveManager.read_dict(path + ext, true) if FileAccess.file_exists(path + ext) else {}
-		if not d.is_empty() and profile_well_formed(d):
+		if not d.is_empty() and _profile_shallow(d):
 			History.note(path, "loose", true, d)
 			return d
 	History.note(path, "none", damaged, {})

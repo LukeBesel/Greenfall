@@ -342,11 +342,14 @@ func damage_text(path: String, ahead: bool = false) -> String:
 ## [ss-damage] A world that stopped half way while it was built from a save (a script error on a
 ## value inside it) has only part of the game in it. It is never saved: the older copy is loaded.
 var _building: String = ""  # the save the scene is building from (scenes/slice_orbit.gd)
+var _building_stamp: float = 0.0
 var _half_built: bool = false
+var _went_back: Dictionary = {}  # paths an older copy was loaded for: once each, or it could go on for ever
 
 
 func build_begins(from_save: bool) -> void:
 	_building = slot_path() if from_save and has_save() else ""
+	_building_stamp = GameState.saved_unix
 	_half_built = false
 
 
@@ -359,12 +362,26 @@ func build_over() -> void:
 	_half_built = _building != ""
 
 
+## The first save after a load came out far smaller than what was loaded (History.shrunk): the file is
+## untouched and the copy before it gets its turn.
+func _go_back(path: String, first: Dictionary) -> void:
+	if path != slot_path():  # the save on leaving for another planet: that file stays as it was
+		return
+	_building = path
+	_building_stamp = first["stamp"]
+	_half_built = true
+
+
 func _load_older() -> void:
+	if _building != slot_path():
+		build_begins(false)
+		return
+	_went_back[_building] = true
 	var path := _building
 	_building = ""
 	_half_built = false
 	finish_write()
-	History.failed(path, GameState.saved_unix)
+	History.failed(path, _building_stamp)
 	var kept := set_aside(path, path)
 	push_warning("[save] the world in %s could not be built: kept as %s" % [path.get_file(), kept.get_file()])
 	if FileAccess.file_exists(path + ".tmp"):
@@ -427,6 +444,8 @@ func finish_write() -> void:
 	_write_jobs = []
 	if bool(_write_box[0]):
 		_saved(_write_path, parts, _write_first)
+	elif _write_first.has("go_back"):
+		_go_back(_write_path, _write_first)
 	else:
 		_failed()
 
@@ -557,6 +576,8 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 	var path: String = slot_path()
 	var parts := CradleMode.CampaignParts.stamp(d)
 	var first := History.take(path)  # [ss-damage] the file this session loaded: its first rewrite keeps a copy
+	if not first.is_empty():
+		first["may_go_back"] = not _went_back.has(path)
 	var at: float = GameState.saved_unix
 	if background:
 		var box: Array = [false]
@@ -571,18 +592,18 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 		# the dictionary is emptied here too, so its 80 MB are not freed on the main thread.
 		_write_task = WorkerThreadPool.add_task(func() -> void:
 			GardenSaveJob.finish(d, jobs)
-			History.before_write(path, first, d)
-			box[0] = SaveManager.write_dict(path, d)
+			box[0] = History.before_write(path, first, d) and SaveManager.write_dict(path, d)
 			if box[0]:
 				History.after_write(path, at)
 			d.clear(), true, "autosave")  # high: a low one waits behind every shader still compiling
 		Hitch.mark("autosave gather", h)
 		return true
-	History.before_write(path, first, d)
-	var ok: bool = write_dict(path, d)
+	var ok: bool = History.before_write(path, first, d) and write_dict(path, d)
 	Hitch.mark("save", h)
 	if ok:
 		_saved(path, parts, first)
+	elif first.has("go_back"):
+		_go_back(path, first)
 	else:
 		_failed()
 	return ok

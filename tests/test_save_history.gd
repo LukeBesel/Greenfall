@@ -24,6 +24,8 @@ func before_each() -> void:
 	History._loaded.clear()
 	History._source.clear()
 	History._failed.clear()
+	SaveManager._went_back.clear()
+	SaveManager.build_begins(false)
 
 
 func after_each() -> void:
@@ -40,6 +42,8 @@ func after_each() -> void:
 	History._loaded.clear()
 	History._source.clear()
 	History._failed.clear()
+	SaveManager._went_back.clear()
+	SaveManager.build_begins(false)
 	GameState.from_dict(_before)
 	SteamService.detach()
 
@@ -305,6 +309,14 @@ func test_a_load_that_lost_something_keeps_the_file_and_says_so() -> void:
 	assert_true(SaveManager.load_game())
 	assert_true(SaveManager.save_game(false))
 	assert_eq(SaveManager.damage_notice, "", "nothing lost, nothing said")
+	var file := FileAccess.get_file_as_bytes(SaveManager.slot_path())
+	assert_true(SaveManager.load_game())
+	GameState.orbit["robots"] = {}
+	assert_false(SaveManager.save_game(false), "the copy before it is tried first")
+	assert_eq(FileAccess.get_file_as_bytes(SaveManager.slot_path()), file)
+	assert_true(SaveManager._half_built, "the next frame loads it")
+	SaveManager.build_begins(false)
+	SaveManager._went_back[SaveManager.slot_path()] = true  # it came out the same: now the game goes on
 	assert_true(SaveManager.load_game())
 	GameState.orbit["robots"] = {}
 	assert_true(SaveManager.save_game(false))
@@ -312,6 +324,22 @@ func test_a_load_that_lost_something_keeps_the_file_and_says_so() -> void:
 	var kept := History.copies(SaveManager.slot_path()).filter(func(c: Dictionary) -> bool: return c["tag"] == "kept")
 	assert_eq(kept.size(), 2, "the loaded file and the backup this save replaced")
 	assert_eq((SaveManager.read_dict(kept[0]["file"])["orbit"]["robots"] as Dictionary).size(), 60)
+
+
+func test_a_profile_value_no_script_can_use_loads_the_copy_before_it() -> void:
+	var spoil: Array[Callable] = [func(d: Dictionary) -> void: d["worlds"][0]["claimed"] = null,
+		func(d: Dictionary) -> void: d["unlocked"] = {}, func(d: Dictionary) -> void: d["worlds"][0] = "text",
+		func(d: Dictionary) -> void: d["homeward"] = {"drive": null}, func(d: Dictionary) -> void: d["homeward"] = {"pct": {"ochre": []}}]
+	for i: int in spoil.size():
+		CradleMode.profile["starseeds"] = 7.0
+		assert_true(CradleMode.save_profile())
+		var d := CradleMode.to_dict()
+		d["starseeds"] = 9.0
+		spoil[i].call(d)
+		assert_true(SaveManager.write_dict(CradleMode.profile_path(), d))
+		CradleMode.load_profile()
+		assert_eq(float(CradleMode.profile["starseeds"]), 7.0, "case %d" % i)
+	assert_engine_error_count(0, "no script stopped")
 
 
 func test_an_impossible_save_time_does_not_stick() -> void:

@@ -240,20 +240,35 @@ static func take(path: String) -> Dictionary:
 
 ## `d`: what is about to be written, compared with what was loaded (first.weights). A file that lost
 ## something is kept longer, and first.lost says so.
-static func before_write(path: String, first: Dictionary, d: Dictionary = {}) -> void:
+## False when nothing should be written: the file is fine, the load was not, and an older copy that
+## can be tried is there (SaveManager._load_older).
+static func before_write(path: String, first: Dictionary, d: Dictionary = {}) -> bool:
 	if first.is_empty():
-		return
+		return true
 	var lost: Array[String] = shrunk(first["weights"], weights(d)) if first.has("weights") else ([] as Array[String])
 	if not lost.is_empty():
 		push_warning("[save] %s: smaller than what was loaded: %s. The loaded file is kept" % [path.get_file(), ", ".join(lost)])
-		if first["tag"] == "start":  # after an update a changed layout is expected
-			first["lost"] = lost
+		first["lost"] = lost
+		if first["tag"] == "start":  # after an update a changed layout is possible: only kept and said
+			if first.get("may_go_back", false) and older_ok(path):
+				first["go_back"] = true
+				return false
 			first["tag"] = "kept"
 		var bak := path + SaveManager.BACKUP_EXT  # this write deletes it, and it may be the last whole one
 		if FileAccess.file_exists(bak):
 			keep(path, SaveManager._stamp_of(bak), "kept", bak)
 	if keep(path, first["stamp"], first["tag"]):
 		_write_build(path)
+	return true
+
+
+static func older_ok(path: String) -> bool:
+	var bak := path + SaveManager.BACKUP_EXT
+	if FileAccess.file_exists(bak):
+		var d := SaveManager.read_dict(bak)
+		if not d.is_empty() and shaped(path, d) and not _failed.has("%s@%d" % [path, int(SaveManager._stamp_of(bak))]):
+			return true
+	return not newest(path).is_empty()
 
 
 ## After a write that reached the disk. `tag` forces a copy when the newest one has another tag
