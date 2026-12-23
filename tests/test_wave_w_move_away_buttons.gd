@@ -2,7 +2,8 @@ extends GutTest
 ## A controller goes on sending while another window is in front (InputGuard.away). Its buttons still
 ## worked every screen there: they painted in the Command view, placed decorations, took photos, pressed
 ## menu buttons. InputGuard now keeps the presses from all of them. What asks Input itself (photo mode's
-## sticks, the Garden Mode cursor, Juno's scan) looks at InputGuard.away.
+## sticks, the Garden Mode cursor, Juno's scan) looks at InputGuard.behind(). Both only where the window
+## surely is behind another one: a lost message must not lock out a player with only a controller.
 
 
 ## Counts the controller events that reach a screen.
@@ -89,6 +90,7 @@ func before_each() -> void:
 	_away = InputGuard.away
 	_pad = Settings.last_input_pad
 	_device = Settings.last_pad_device
+	_window(InputGuard.Front.NO)
 
 
 func after_each() -> void:
@@ -98,9 +100,15 @@ func after_each() -> void:
 		_axis(axis, 0.0)
 	Input.action_release("move_right")
 	Input.action_release("glim_scan")
+	InputGuard.front_fn = Callable()
 	InputGuard.away = _away
 	Settings.last_input_pad = _pad
 	Settings.last_pad_device = _device
+
+
+## What the system says about the game's window (a headless run has none).
+func _window(front: int) -> void:
+	InputGuard.front_fn = func() -> int: return front
 
 
 ## The controller's own button, on the way every press of the player takes.
@@ -155,6 +163,67 @@ func test_a_screen_gets_only_the_releases_behind_another_window() -> void:
 	InputGuard.away = false
 	_button(JOY_BUTTON_A, true)
 	assert_eq(screen.presses, 1, "back in the game")
+
+
+func test_only_a_windows_or_macos_window_is_believed() -> void:
+	for server: String in ["Windows", "macOS"]:
+		assert_eq(InputGuard.front(server, false, false), InputGuard.Front.NO, "%s, another window in front" % server)
+		assert_eq(InputGuard.front(server, true, false), InputGuard.Front.YES, "%s, the game in front" % server)
+		assert_eq(InputGuard.front(server, false, true), InputGuard.Front.UNKNOWN, "%s on a handheld with Linux" % server)
+	for server: String in ["X11", "Wayland", "headless"]:
+		for focused: bool in [false, true]:
+			assert_eq(InputGuard.front(server, focused, false), InputGuard.Front.UNKNOWN, server)
+
+
+## The message that the window is back was lost, and the player has no key and no mouse at hand.
+func test_a_press_goes_through_when_the_window_says_it_is_in_front() -> void:
+	var screen := _Screen.new()
+	autofree(screen)
+	get_tree().root.add_child(screen)
+	await wait_process_frames(2)
+	_window(InputGuard.Front.YES)
+	InputGuard.away = true
+	_axis(JOY_AXIS_RIGHT_X, 0.1)
+	_button(JOY_BUTTON_A, false)
+	assert_true(InputGuard.away, "a resting stick and a release say nothing")
+	_button(JOY_BUTTON_A, true)
+	assert_eq(screen.presses, 1, "the very first press counts")
+	assert_false(InputGuard.away, "and the window is back, for Lumi too")
+	InputGuard.away = true
+	_axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)
+	assert_eq(screen.presses, 2, "a trigger as well")
+	assert_false(InputGuard.away)
+
+
+## Linux: nothing is kept from the player, whatever message is missing. Only Lumi waits, as before.
+func test_on_linux_a_controller_works_as_before() -> void:
+	var screen := _Screen.new()
+	autofree(screen)
+	get_tree().root.add_child(screen)
+	await wait_process_frames(2)
+	_window(InputGuard.Front.UNKNOWN)
+	InputGuard.away = true
+	for button: JoyButton in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_START]:
+		_button(button, true)
+		_button(button, false)
+	assert_eq(screen.presses, 3, "every press goes through")
+	assert_true(InputGuard.away, "Lumi waits for the message or a key")
+	var photo: _Photo = autofree(_Photo.new())
+	var yaw: float = photo._t_yaw
+	_axis(JOY_AXIS_RIGHT_X, 1.0)
+	photo._poll_input(0.1)
+	assert_ne(photo._t_yaw, yaw, "photo mode turns")
+	var placer: _Placer = _garden_cursor()
+	Input.action_press("move_right")
+	placer._process(0.05)
+	assert_gt(placer._cursor_pos.x, 0.6, "the Garden Mode cursor moves")
+	var juno: _Juno = autofree(_Juno.new())
+	juno.world = autofree(Node.new())
+	Input.action_press("glim_scan")
+	juno._input_poll(0.1)
+	Input.action_release("glim_scan")
+	juno._input_poll(0.1)
+	assert_eq(juno.scans, 1, "Juno scans")
 
 
 func test_a_menu_button_is_not_pressed_behind_another_window() -> void:
@@ -254,12 +323,17 @@ func test_photo_mode_stays_behind_another_window() -> void:
 	assert_ne(float(photo.values["fov"]), fov, "and zooms")
 
 
-func test_the_garden_cursor_stays_behind_another_window() -> void:
+func _garden_cursor() -> _Placer:
 	var placer: _Placer = autofree(_Placer.new())
 	placer.world = autofree(_Garden.new())
 	placer._cursor = autofree(Node3D.new())
 	placer._cursor_pos = Vector3(0.5, 0, 0.5)
 	placer.is_open = true
+	return placer
+
+
+func test_the_garden_cursor_stays_behind_another_window() -> void:
+	var placer: _Placer = _garden_cursor()
 	Input.action_press("move_right")
 	InputGuard.away = true
 	placer._process(0.05)

@@ -183,7 +183,7 @@ func _process(delta: float) -> void:
 	if not is_open:
 		return
 	var v: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	if v.length() > 0.05 and not InputGuard.away:  # a controller goes on sending behind another window
+	if v.length() > 0.05 and not InputGuard.behind():  # a controller goes on sending behind another window
 		var w: Vector3 = Basis(Vector3.UP, _cam_yaw()) * Vector3(v.x, 0.0, v.y)
 		_cursor_pos += w.limit_length(1.0) * CURSOR_SPEED * delta
 		var lim: float = float(world.field.radius + 1) * world.field.hex_size * 1.75 if not _globe() else 150.0  # [orbB] the hub region
