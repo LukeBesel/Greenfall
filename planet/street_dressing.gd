@@ -545,6 +545,7 @@ class Geo:
 		arr[Mesh.ARRAY_TEX_UV] = u
 		var m := ArrayMesh.new()
 		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		AutoLod.later(m, [arr])
 		return m
 
 
@@ -993,14 +994,23 @@ func _crate(xf: Transform3D, col: Color) -> void:
 
 # --- Murals and billboard --------------------------------------------------------------
 
-func _mural_material(variant: float, size: Vector2, seed_: float, ghost: float = 0.0) -> ShaderMaterial:
+const GHOST_GROUND: Array[Color] = [Color(0.2, 0.29, 0.25), Color(0.33, 0.2, 0.17), Color(0.19, 0.23, 0.3), Color(0.2, 0.19, 0.18)]
+const GHOST_SIGNS: int = 4
+
+
+## An old advert on a brick wall of this size; `n` picks which one, and its colour.
+static func ghost_sign(size: Vector2, n: int) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://art/shaders/mural.gdshader")
-	m.set_shader_parameter("variant", variant)
+	var pick := Vector4.ZERO
+	pick[posmod(n, GHOST_SIGNS)] = 1.0
+	m.set_shader_parameter("pick", pick)
+	m.set_shader_parameter("ground", GHOST_GROUND[posmod(n + floori(n / float(GHOST_SIGNS)), GHOST_GROUND.size())])
 	m.set_shader_parameter("size", size)
-	m.set_shader_parameter("seed", seed_)
-	m.set_shader_parameter("ghost", ghost)
-	m.set_shader_parameter("wall_tex", AssetLib.tex("painted_concrete", "diff"))
+	m.set_shader_parameter("seed", float(n) * 2.3)
+	m.set_shader_parameter("signs", preload("res://art/signs/ghost_signs.png"))
+	m.set_shader_parameter("wall_tex", AssetLib.tex("red_brick", "diff"))
+	m.set_shader_parameter("wall_nrm", AssetLib.tex("red_brick", "nor_gl"))
 	return m
 
 
@@ -1012,7 +1022,8 @@ func _build_murals() -> void:
 		var r: Rect2 = bd["rect"]
 		var blk: Rect2 = layout.blocks[f["block"]]["rect"]
 		var face: Vector2 = f["face"]
-		var h: float = minf(int(bd["floors"]) * FLOOR_H, 10.5)
+		# Whole storeys: a taller sheet cut the next row of windows in half.
+		var h: float = mini(int(bd["floors"]), 3) * FLOOR_H
 		if h < 6.0:
 			continue
 		# End walls perpendicular to the facade, on the block edge.
@@ -1051,7 +1062,7 @@ func _build_murals() -> void:
 		mi.mesh = qm
 		var n3 := Vector3(c["n"].x, 0, c["n"].y)
 		mi.transform = Transform3D(Basis(Vector3.UP.cross(n3), Vector3.UP, n3), _xz((a3 + b3) * 0.5, h2 * 0.5 + 0.02))
-		mi.material_override = _mural_material(0.0, Vector2(w, h2), float(i) * 2.3 + float(layout.seed_value % 7), 0.85)
+		mi.material_override = ghost_sign(Vector2(w, h2), hub_index)
 		mi.visibility_range_end = 220.0
 		mi.visibility_range_end_margin = VIS_MARGIN  # [v8bld] a mural popped on and off its wall as the camera swung round
 		_cur.add_child(mi)
@@ -1811,9 +1822,8 @@ func _flush() -> void:
 		bm.set_shader_parameter("twinkle", 1.0)
 		bm.set_shader_parameter("instance_seed", true)
 		if _cur == _layers.get("Base") or _cur == _layers.get("Ruin"):
-			bm.set_shader_parameter("power", 0.0)  # [world3] dead wires stay dead
-		var bulb := _bulb_mesh()
-		_mm("Bulbs", bulb, _bulbs, bm, false)
+			bm = null  # [world3] dead wires stay dead: plain glass that takes the daylight
+		_mm("Bulbs", _bulb_mesh(), _bulbs, bm if bm else _dead_glass(), false)
 	await BuildBudget.check("dress:flush")
 	var fabric := ShaderMaterial.new()
 	fabric.shader = preload("res://art/shaders/fabric.gdshader")
@@ -1861,6 +1871,7 @@ func _flush() -> void:
 	if LowMerge.wanted() and not _weeds.is_empty():
 		merged = LowMerge.new()
 		merged.name = "WeedsMerged"
+		merged.cell_m = WEED_SQUARE_M
 		_cur.add_child(merged)
 	for id: String in _weeds:
 		var wm: Mesh = AssetLib.model_mesh_lite(id, 400)
@@ -1881,6 +1892,7 @@ func _flush() -> void:
 		merged.build()
 
 
+const WEED_SQUARE_M: float = 24.0
 const WEED_CHUNK: int = 600  # [v6qa]
 
 
@@ -1923,7 +1935,36 @@ func _bulb_mesh() -> ArrayMesh:
 			g.n.append(ns[vi])
 			g.c.append(Color.WHITE)
 			g.u.append(Vector2.ZERO)
+	# The socket it hangs from. UV.y = 2: never lit.
+	for k: int in 6:
+		var a0: float = TAU * k / 6.0
+		var a1: float = TAU * (k + 1) / 6.0
+		var n0 := Vector3(cos(a0), 0, sin(a0))
+		var n1 := Vector3(cos(a1), 0, sin(a1))
+		var top := Vector3.UP * 0.105
+		var low := Vector3.UP * 0.05
+		for q: Array in [[n0 * 0.026 + top, n0], [n1 * 0.026 + top, n1], [n1 * 0.03 + low, n1], [n0 * 0.026 + top, n0], [n1 * 0.03 + low, n1], [n0 * 0.03 + low, n0]]:
+			g.v.append(q[0])
+			g.n.append(q[1])
+			g.c.append(Color(0.1, 0.1, 0.1))
+			g.u.append(Vector2(0.0, 2.0))
 	return g.mesh()
+
+
+static var _dead_glass_mat: StandardMaterial3D
+
+
+## Cold bulbs: dusty glass in the bulb's own colour.
+static func _dead_glass() -> StandardMaterial3D:
+	if _dead_glass_mat == null:
+		_dead_glass_mat = StandardMaterial3D.new()
+		_dead_glass_mat.vertex_color_use_as_albedo = true
+		_dead_glass_mat.vertex_color_is_srgb = true
+		_dead_glass_mat.albedo_color = Color(0.7, 0.7, 0.68)
+		_dead_glass_mat.roughness = 0.22
+		_dead_glass_mat.metallic_specular = 0.8
+		_dead_glass_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return _dead_glass_mat
 
 
 func _pennant_mesh() -> ArrayMesh:
@@ -2717,7 +2758,7 @@ func _dead_wire(a: Vector3, b: Vector3, sag: float) -> void:
 		if _rng.randf() < 0.3:
 			continue
 		var pp: Vector3 = _catenary(a, b, sag, float(i) / n) - Vector3.UP * 0.07
-		_bulbs.append([Transform3D(Basis(Vector3.UP, _rng.randf() * TAU), pp), Color(0.06, 0.06, 0.055)])
+		_bulbs.append([Transform3D(Basis(Vector3.UP, _rng.randf() * TAU), pp), Color(0.62, 0.62, 0.56)])
 
 
 # --- Name sign (ruined / patched) ----------------------------------------------------------

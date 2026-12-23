@@ -40,8 +40,8 @@ RESEARCH_ALL,Know-It-All,Finish 30 research projects on one world. Try Verdance.
 TRACTOR,Beam Me Up,Research the Tractor Beam.,no,Client,,,,tractor,tractor
 ROCKET_CARGO,Special Delivery,Research Rocket Cargo.,no,Client,,,,rocket_cargo,rocket
 DATA_500,Data Hoarder,Log 500 field notes.,no,Client,,,,data_500,data
-DISTANCE_1K,Long Way Round,Roll 1 km.,no,Client,DISTANCE_M,0,1000,distance_1k,map
-DISTANCE_10K,Marathon Treads,Roll 10 km.,no,Client,DISTANCE_M,0,10000,distance_10k,map
+DISTANCE_1K,Long Way Round,Travel 1 km.,no,Client,DISTANCE_M,0,1000,distance_1k,map
+DISTANCE_10K,Marathon Robot,Travel 10 km.,no,Client,DISTANCE_M,0,10000,distance_10k,map
 TIME_1H,Settling In,Spend an hour on the planet.,no,Client,MINUTES_PLAYED,0,60,time_1h,star
 HUB_2,Home Improvements,Upgrade the hub.,no,Client,,,,hub_2,gear
 HUB_5,Hub Sweet Hub,Reach hub level 5.,no,Client,,,,hub_5,rocket

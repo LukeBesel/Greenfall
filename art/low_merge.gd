@@ -7,6 +7,11 @@ extends Node3D
 
 const META: StringName = &"inst_xf"  # where a batch keeps its places on the processor's side
 
+## Above 0: a mesh for each square of this many metres, for small things all over a town. A square out
+## of view or far off is then not drawn, or drawn simpler, at the price of a few more draw calls.
+## Not for batches whose places change (refresh()).
+var cell_m: float = 0.0
+
 var _parts: Array[Dictionary] = []    # {node, arrays, mat, shadow, far, margin}
 var _nodes: Array[GeometryInstance3D] = []
 var _made: Array[MeshInstance3D] = []
@@ -81,11 +86,17 @@ func _jobs() -> Array:
 	var groups: Dictionary = {}
 	for p: Dictionary in _parts:
 		var g: GeometryInstance3D = p.node
-		var key: Array = [p.mat, p.shadow, p.far]
-		if not groups.has(key):
-			groups[key] = {"mat": p.mat, "shadow": p.shadow, "far": p.far, "margin": p.margin, "parts": []}
-		var places: Array = (g.get_meta(META) as Array).duplicate() if g is MultiMeshInstance3D else [Transform3D.IDENTITY]
-		groups[key].parts.append([p.arrays, g.transform, places])
+		var squares: Dictionary = {}
+		for at: Transform3D in (g.get_meta(META) as Array if g is MultiMeshInstance3D else [Transform3D.IDENTITY]):
+			var spot: Vector3 = (g.transform * at).origin / cell_m if cell_m > 0.0 else Vector3.ZERO
+			(squares.get_or_add(Vector2i(floori(spot.x), floori(spot.z)), []) as Array).append(at)
+		if squares.is_empty():
+			squares[Vector2i.ZERO] = []
+		for square: Vector2i in squares:
+			var key: Array = [p.mat, p.shadow, p.far, square]
+			if not groups.has(key):
+				groups[key] = {"mat": p.mat, "shadow": p.shadow, "far": p.far, "margin": p.margin, "parts": []}
+			groups[key].parts.append([p.arrays, g.transform, squares[square]])
 	return groups.values()
 
 
@@ -117,6 +128,7 @@ func _show(jobs: Array) -> void:
 		var mesh := ArrayMesh.new()
 		if not (job.arrays as Array).is_empty():
 			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, job.arrays)
+			AutoLod.later(mesh, [job.arrays])
 		_made[i].mesh = mesh
 
 

@@ -553,8 +553,9 @@ func test_campaign_sites_have_a_plan_including_optional_stops() -> void:
 		assert_eq(HubPlan.entries(planet).size(), count, planet)
 		for site: int in count:
 			assert_false(HubPlan.entry(planet, site).is_empty(), "%s site %d" % [planet, site])
-	assert_eq(HubPlan.main_total("anvil"), 8)
-	for site: int in range(10, 20):
+	assert_eq(HubPlan.main_total("anvil"), 19)
+	for e: Dictionary in HubPlan.entries("anvil").slice(19):
+		var site: int = e["site"]
 		assert_false(HubPlan.is_main("anvil", site))
 		assert_ne(SiteBuilders.hub_prefab("anvil", site), "")
 
@@ -564,7 +565,7 @@ func test_missing_optional_site_is_reported() -> void:
 	var last: Variant = hubs.pop_back()
 	var issues := PlanetCfg.problems("anvil")
 	hubs.append(last)
-	assert_true(issues.has("anvil: site 19 has no planned hub in hubs[]"))
+	assert_true(issues.has("anvil: site %d has no planned hub in hubs[]" % int(last["site"])))
 
 
 class TravelWorld extends Node3D:
@@ -905,7 +906,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	o.world.objectives = o
 	yard.so = o.world.orbit
 	o.chain = PlanetSteps.objectives([], "ochre")
-	o.step = o.chain.size() - 1
+	o.step = o.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("ochre_exit")
 	GameState.flags["objective_step"] = o.step
 	var survey := o.step
 	yard.site = 6
@@ -1989,12 +1990,14 @@ func test_offworld_flight_matches_card_and_return(planet: String = use_parameter
 	assert_ne(town, "")
 	assert_eq(card.flight_destination(trip), town)
 	assert_eq(card.progress(false, trip), [-1.0, town])
-	var rows := [{"site": 0, "name": "Home", "home": true}, {"site": 8, "name": "Other"}, {"site": site, "name": town}]
+	var sides: Array = HubPlan.entries(planet).filter(func(e: Dictionary) -> bool: return not HubPlan.is_main(planet, int(e.site)))
+	var side: int = 8 if sides.is_empty() else int(sides[0].site)  # Ochre has every base in its story
+	var rows := [{"site": 0, "name": "Home", "home": true}, {"site": side, "name": "Other"}, {"site": site, "name": town}]
 	OrbitSites._return_offers(rows, town, planet)
 	assert_eq(rows[1].name, town)
 	assert_true(rows[1].get("preferred", false))
 	assert_false(rows[1].has("gift"), "the main path names its own reward")
-	assert_eq(rows[2].get("gift", {}), HubPlan.entry(planet, 8).get("gift", {}), "a side base shows what it pays")
+	assert_eq(rows[2].get("gift", {}), HubPlan.entry(planet, side).get("gift", {}), "a side base shows what it pays")
 	HubPlan.state(site).seen = true
 	assert_eq(card.flight_destination(trip), "")
 	assert_eq(card.flight_destination(repair), town)
@@ -2028,6 +2031,9 @@ func test_tidewell_pump_routes_to_salt_until_funded() -> void:
 	yard.site = 1
 	yard.landmark_pos = Vector3(23, 4, 40)
 	HubPlan.state(1).merge({"seen": true, "base": 0})
+	for id: String in ["bench", "bot_bay"]:
+		FarYard.mark_built(1, id)
+	yard.robots = 1
 	var local := FairgroundScale.new()
 	local.current_site = 1
 	local.name = "FarYard"
@@ -2052,7 +2058,7 @@ func test_tidewell_pump_routes_to_salt_until_funded() -> void:
 	w.objectives = o
 	yard.so = w.orbit
 	HubPlan.state(1)["woken"] = true
-	for next_id: String in ["tw_hex25", "tw_base3"]:
+	for next_id: String in ["tw_keepsake2", "tw_haulbug", "tw_hex25", "tw_base3"]:
 		o.step += 1
 		assert_eq(o.current().id, next_id)
 		assert_true(yard._card_says_it(), "do not suggest Corran Rig during " + next_id)

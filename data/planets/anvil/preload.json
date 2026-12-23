@@ -24,6 +24,7 @@
   "lite:plastic_crate_01@120"
  ],
  "shaders": [
+  "res://art/kit/kit_planting.gdshader",
   "res://art/kit/sash.gdshader",
   "res://art/shaders/worker_far.gdshader",
   "res://planet/orbit/junk_coat.gdshader",

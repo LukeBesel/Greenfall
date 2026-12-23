@@ -18,6 +18,8 @@ const ROOF_TILE := "garden_roof"
 const FRAME: String = "paint:#d9d4c6"
 const PICKET: String = "paint:#cfc6b2"
 const BUTT: String = "paint:#34483a"
+const DEAD_HEDGE: String = "dead_hedge"  # what is left of a hedge: a brown thicket and bare twigs
+const DEAD_TWIGS: String = "dead_twigs"
 const POT: String = "paint:#a65a3a"
 const BARK: String = "paint:#4e3d2e"
 
@@ -61,6 +63,10 @@ static func finish(key: String, state: String) -> Material:
 				id = "corrugated_iron"
 				scale_m = 0.36
 				tint = Color(0.75, 0.40, 0.27)
+			DEAD_HEDGE:
+				id = "dry_decay_leaves"
+				scale_m = 0.7
+				tint = Color(0.38, 0.43, 0.38)
 		if state == "broken":
 			tint = tint.darkened(0.21)
 		_mats[cache_key] = AssetLib.pbr_material(id, scale_m, tint, true)
@@ -75,8 +81,10 @@ static func apply(mi: MeshInstance3D, state: String, powered: bool) -> void:
 		return
 	for i: int in am.get_surface_count():
 		var key := am.surface_get_name(i)
-		if key in [LAWN, STRAW, BRICK, ROOF_TILE]:
+		if key in [LAWN, STRAW, BRICK, ROOF_TILE, DEAD_HEDGE]:
 			mi.set_surface_override_material(i, finish(key, state))
+		elif key == DEAD_TWIGS:
+			mi.set_surface_override_material(i, twig_material())
 		elif key == "leaves":
 			mi.set_surface_override_material(i, garden_leaves(state))
 		elif key == "hedge_leaf":
@@ -312,13 +320,16 @@ static func picket(b: KitMesh.Builder, a: Vector3, c: Vector3, h: float = 0.9, g
 
 ## Keep a low, shaded interior in every season. The repaired garden
 ## adds wind-driven sprays over it, including shoots at pavement level.
-static func hedge(b: KitMesh.Builder, green: KitMesh.Builder, a: Vector3, c: Vector3, h: float = 1.1, w: float = 0.8) -> void:
+static func hedge(b: KitMesh.Builder, green: KitMesh.Builder, a: Vector3, c: Vector3, h: float = 1.1, w: float = 0.8, dead: bool = false) -> void:
 	var l := a.distance_to(c)
 	if l < 0.5:
 		return
 	var dir := (c - a) / l
 	var bs := Basis(Vector3.UP, atan2(-dir.z, dir.x))
-	bx(b, "leaves", Vector3(l, h * 0.46, w * 0.58), Transform3D(bs, (a + c) * 0.5 + Vector3.UP * h * 0.23))
+	var core := DEAD_HEDGE if dead else "leaves"
+	bx(b, core, Vector3(l, h * (0.2 if dead else 0.46), w * (0.46 if dead else 0.58)), Transform3D(bs, (a + c) * 0.5 + Vector3.UP * h * (0.1 if dead else 0.23)))
+	if dead:
+		_dead_twigs(b, a, dir, bs, l, h, w)
 	# Preserve the two original seed draws per group and leave the green
 	# builder's random stream alone so trees stay put across save versions.
 	var n := int(l / 2.5)
@@ -326,8 +337,8 @@ static func hedge(b: KitMesh.Builder, green: KitMesh.Builder, a: Vector3, c: Vec
 		var phase := b.rng.randf()
 		var seed_value := b.rng.randf()
 		var p := a + dir * (k + 0.5) * l / n
-		var size := Vector3(l / n * 0.64, h * 0.66, w * 0.58)
-		b.add("leaves", KitMesh.pebble(k % 4), Transform3D(bs * Basis.from_scale(size), p + Vector3.UP * h * 0.22), seed_value)
+		var size := Vector3(l / n * 0.64, h * (0.4 if dead else 0.66), w * (0.5 if dead else 0.58))
+		b.add(core, KitMesh.pebble(k % 4), Transform3D(bs * Basis.from_scale(size), p + Vector3.UP * h * (0.1 if dead else 0.22)), seed_value)
 		var count := ceili(l / n / 0.56)
 		for j in count:
 			var along := (k + (j + 0.5) / count) * l / n
@@ -340,6 +351,51 @@ static func hedge(b: KitMesh.Builder, green: KitMesh.Builder, a: Vector3, c: Vec
 				var reach := 0.67 + 0.14 * sin(turn + side)
 				var tuft := bs * Basis(Vector3.UP, 0.35 * sin(turn)) * Basis.from_scale(Vector3(0.86, reach, 0.47))
 				green.add("hedge_leaf", _verge(), Transform3D(tuft, foot), seed_value)
+
+
+## Bare stems standing out of a dead hedge: crossed cards of twigs. Their own random stream, and the
+## builder's put back: the hedge's draws stay as they were.
+static func _dead_twigs(b: KitMesh.Builder, a: Vector3, dir: Vector3, bs: Basis, l: float, h: float, w: float) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(a.snapped(Vector3.ONE * 0.01))
+	var n := ceili(l / 0.42)
+	for i: int in n:
+		for row: float in [-0.2, 0.2]:
+			var foot := a + dir * (i + rng.randf()) * l / n + bs.z * w * row
+			var tall := h * rng.randf_range(0.72, 1.0)
+			var turn := rng.randf_range(-0.7, 0.7) + (PI if rng.randf() < 0.5 else 0.0)
+			b.add(DEAD_TWIGS, _twig_card(), Transform3D(bs * Basis(Vector3.UP, turn) * Basis(Vector3.RIGHT, rng.randf_range(-0.2, 0.2)) * Basis.from_scale(Vector3(rng.randf_range(0.8, 1.15), tall, 1.0)), foot), 0.5)
+	for i: int in int(l / 0.8):  # across the hedge, so it has a depth from the end
+		var at := a + dir * (i + 0.5) * 0.8
+		b.add(DEAD_TWIGS, _twig_card(), Transform3D(bs * Basis(Vector3.UP, PI * 0.5 + rng.randf_range(-0.3, 0.3)) * Basis.from_scale(Vector3(w, h * rng.randf_range(0.7, 0.95), 1.0)), at), 0.5)
+
+
+static func _twig_card() -> Array:
+	return KitMesh._prim("green:twigcard", func() -> Array:
+		var v := PackedVector3Array()
+		var normals := PackedVector3Array()
+		var colors := PackedColorArray()
+		var uv := PackedVector2Array()
+		for q: Vector2 in [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]:
+			v.append(Vector3(q.x - 0.5, q.y, 0.0))
+			normals.append(Vector3(0.0, 0.6, 0.8))
+			colors.append(Color(0.0, 1.0, 0.0))
+			uv.append(Vector2(q.x, 1.0 - q.y))
+		return [v, normals, colors, uv, PackedInt32Array([0, 1, 2, 0, 2, 3])])
+
+
+static func twig_material() -> StandardMaterial3D:
+	if not _mats.has(DEAD_TWIGS):
+		var m := StandardMaterial3D.new()
+		m.albedo_texture = preload("res://art/flora/dead_twigs.png")
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		m.alpha_scissor_threshold = 0.33
+		m.albedo_color = Color(0.5, 0.48, 0.45)
+		m.metallic_specular = 0.1
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		m.roughness = 0.95
+		_mats[DEAD_TWIGS] = m
+	return _mats[DEAD_TWIGS]
 
 
 ## The leaf spray tile has a cutout silhouette. Root it slightly inside

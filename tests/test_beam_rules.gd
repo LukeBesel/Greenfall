@@ -108,3 +108,33 @@ func test_no_card_no_beam() -> void:
 	o.revealed = false
 	assert_true(o.current().is_empty())
 	assert_eq(o.step_target(o.current()).get("pos", null), null)
+
+
+## A later planet's own steps for the workbench: the beam stood on dirty ground while the card asked
+## for a tower, a bench tier, a machine or a finished request.
+func test_a_later_planets_bench_steps_point_at_the_bench() -> void:
+	var state := GameState.to_dict()
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "rime"
+	GameState.new_game()
+	var w := _world()
+	for def: Dictionary in [
+		{"_planet": "rime", "id": "a", "type": "tower", "target": 1, "row": "signal_tower"},
+		{"_planet": "rime", "id": "b", "type": "bench", "target": 2, "row": "bench_tier"},
+		{"_planet": "rime", "id": "c", "type": "build", "key": "telescope", "target": 1, "row": "telescope"},
+		{"_planet": "rime", "id": "d", "type": "stat", "key": "contracts_done", "needs_bench": 4, "target": 3, "row": "bench_tier"},
+	]:
+		var o := _objectives(w, [def])
+		GameState.currencies["cubes"] = BigNum.from_float(1.0e12)
+		GameState.currencies["parts"] = BigNum.from_float(1.0e6)
+		var t := o.step_target(o.current())
+		assert_eq(t.to, "bench", str(def.id))
+		assert_eq(t.row, ["patch", def.row], str(def.id))
+	GameState.flags["bench_tier"] = 4
+	var board := _objectives(w, [{"_planet": "rime", "id": "d", "type": "stat", "key": "contracts_done", "needs_bench": 4, "target": 3}])
+	Contracts.state()["slots"] = [{"state": "active"}]
+	assert_eq(board.step_target(board.current()).to, "hex", "a request is filled by cleaning")
+	Contracts.state()["slots"] = [{"state": "active"}, {"state": "done"}]
+	assert_eq(board.step_target(board.current()).to, "bench", "and claimed on the board")
+	PlanetCfg.current = planet
+	GameState.from_dict(state)

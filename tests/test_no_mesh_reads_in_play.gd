@@ -11,6 +11,7 @@ const SKIP: Array[String] = ["res://tests", "res://tools", "res://addons", "res:
 const ALLOWED: Dictionary[String, String] = {
 	"art/kit/kit_lineup.gd::_process": "only when a developer option asks for a picture",
 	"autoload/DevHooks.gd::save_viewport": "only when a developer option asks for a picture",
+	"planet/planets/anvil/finish_preview.gd::_process": "only when a developer option asks for a picture",
 	"planet/sites/bld_watch.gd::_burst": "only when a developer option asks for a picture",
 	"planet/sites/sphere_litter.gd::_process": "only when a developer option asks for a picture",
 	"scenes/story_preview.gd::_process": "only when a developer option asks for a picture",

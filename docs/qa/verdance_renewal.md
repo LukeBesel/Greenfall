@@ -62,7 +62,7 @@ flight time.
 | None | 68% | Deep Drill on Ochre |
 | Deep Drill | 80% | Tide Pump on Tidewell |
 | Tide Pump | 90% | Build Mk VI under Other planets → Rime, then earn the Cryo Beacon |
-| Cryo Beacon | 90% | Heat Core on Anvil |
+| Cryo Beacon | 97% | Heat Core on Anvil |
 | Heat Core | 100% | The optional shard job can resume |
 
 On a capped Verdance survey the objective card keeps the destination

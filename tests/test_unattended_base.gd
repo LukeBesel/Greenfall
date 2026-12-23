@@ -308,6 +308,20 @@ func test_rocket_shows_real_unstaffed_rate_only_during_a_local_absence() -> void
 	assert_eq(yard.crew_line(1), "", "no activity claim after the last block")
 
 
+## Ochre still ran at full speed past 30% clean when only its robots slowed: the bases clean too.
+func test_a_later_planets_bases_slow_down_with_its_robots() -> void:
+	var yard := _wheel_yard()
+	var keepers := BaseKeepers.attach(yard.so.sites)
+	CradleMode.current_world()["planet"] = "ochre"
+	yard.sm.planet_id = "ochre"
+	Homeward.state()["pct"]["ochre"] = 0.6
+	var late := SphereCrew.late_pace_at("ochre", 0.6)
+	assert_lt(late, 0.5)
+	assert_eq(yard.crew_line(1), tr("Cleans by itself · %.1f hexes/min") % (2.5 * late), "the line says the real rate")
+	keepers._process(240.0)
+	assert_eq(keepers.cleared, int(10.0 * late))
+
+
 func test_remote_rate_includes_busy_cleaners_and_keeps_a_missing_hauler_visible() -> void:
 	var yard := _wheel_yard()
 	var u := crew.spawn("scoopie", 0, AWAY, AWAY)
@@ -702,8 +716,9 @@ func test_locker_perk_refreshes_parked_and_sweeping_robots_immediately() -> void
 	fleet.crew = crew
 	add_child_autofree(fleet)
 	YardBuilds.mark_built("locker")
-	var local := crew.spawn("scoopie", 0, HOME, HOME)
-	var far := crew.spawn("scoopie", 0, AWAY, AWAY)
+	GameState.flags["tier_scoopie"] = 1  # a Mk I is too rusty to paint: its design and the bonus wait
+	var local := crew.spawn("scoopie", 1, HOME, HOME)
+	var far := crew.spawn("scoopie", 1, AWAY, AWAY)
 	var bot: SphereBot = local["bot"]
 	var cruising := bot.speed
 	local["spd0"] = cruising
