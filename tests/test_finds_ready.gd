@@ -25,6 +25,16 @@ func test_what_the_finds_need_waits_until_the_game_has_loaded() -> void:
 			assert_eq(mesh.surface_get_format(0) & (0xffffff | Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES), hex.hex_to_int(), "%s %s" % [key, hex])
 
 
+func test_the_first_picture_is_prepared_before_what_it_does_not_show() -> void:
+	var all: Array = ShaderPreheat._listed("")
+	var last: Array = ShaderPreheat._last_of(all)
+	var listed: Array = JSON.parse_string(FileAccess.get_file_as_string(ShaderPreheat.LIST))["last"]
+	assert_eq(last.size(), listed.filter(func(k: String) -> bool: return all.map(ShaderPreheat._key).has(k)).size())
+	assert_gt(last.size(), 20)
+	for shown: String in ["res://art/shaders/hero_paint.gdshader", "res://planet/sphere/sphere_ground.gdshader", "res://art/kit/kit_surface.gdshader"]:
+		assert_true(shown in all and shown not in last, shown)
+
+
 func test_a_stage_in_pieces_builds_only_what_the_scene_shows() -> void:
 	var st := SpaceStage.new()
 	st.only = "garden"
