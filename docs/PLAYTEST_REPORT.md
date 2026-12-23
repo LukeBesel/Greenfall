@@ -12,6 +12,126 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
+## Session 2, 22 December 2026 (evening): the faster version
+
+**Tested:** `team/lead` at 47b7a092, merged into `team/playtest` as 4f16d628. Same laptop, run from source with Godot 4.7.2 (debug build). An exported build is UNTESTED.
+
+**Conditions:** charger connected in most checks, but the battery still fell from 29% to 26%. 1 to 3.5 GB of memory was free. Quality was set in the settings file for the starts, and with `--quality` for the speed tests.
+
+### Old and new side by side
+
+| | Session 1 (c57056c3) | This version (47b7a092) |
+|---|---|---|
+| Blank window at the start | 67 to 78 s | **3 to 7 s**, then a moving picture |
+| Closing with X | 35 to 97 s, High | **0.16 s, Low** |
+| Speed test, Low, 1280x720 | 16 FPS | **20 FPS** |
+| Speed test, High, 1280x720 | 9 FPS | **13 FPS** |
+| Late game, Low, 1280x720 | 7 FPS | **14 FPS** |
+| Late game, High, 1280x720 | 6 FPS | **13 FPS** |
+| Longest late-game freeze, Low | 3.4 s | **0.25 s** |
+| Most memory used, first game on High | 8.0 GB | not measured; 2.5 GB seen during the film |
+
+Clearly faster, above all in the late game. Still far from a steady 60 FPS everywhere.
+
+### Starts
+
+Started the way a player would, with no test options. For start 1 the shader files and planet grids saved by the old version were set aside, so the game had to make them again. The graphics driver's own cache was not cleared.
+
+| | Start 1, High, new game | Start 2, High, Continue | Start 3, Low, Continue | Start 4, Low, Continue |
+|---|---|---|---|---|
+| "[first-picture] drawn" | 6,721 ms | 3,973 ms | 3,291 ms | 3,375 ms |
+| "scripts ready at" | 77,296 ms | 76,476 ms | 73,325 ms | 76,288 ms |
+| Longest gap between two pictures | 186 ms | 187 ms | 197 ms | 174 ms |
+| Title screen ready | 104 s | 93 s | 89 s | 91 s |
+| New Game or Continue to playing | **76 s** | **45 s** | **41 s** | **44 s** |
+| Longest frame in that load | 4.8 s | 0.8 s | 0.8 s | 0.9 s |
+
+- The window is dark for about 3 to 7 s, then the planet picture appears and its bar moves. In session 1 it was blank for 67 to 78 s.
+- The wait itself is still there. Scripts take 73 to 77 s to get ready on every start, which is most of the time to the title.
+- **The second load is not faster.** Start 4 followed four minutes of normal play with one pause, and took 44 s against 41 s before it. One pair of runs, so treat the difference as noise.
+- No flashing or black picture was seen after the first picture appeared. The picture was sampled about twice a second, so a shorter flash could be missed. For part of the time another window covered the right side of the game.
+- The window stops answering for 5 to 6 s just before the title appears.
+- The first start now says "The first start takes longer. After that it is quick."
+
+![First load](playtest/s2_first_load.jpg)
+
+### Closing with the X button
+
+| | Low, after 4 minutes | Low, after 5.2 minutes | High |
+|---|---|---|---|
+| Click on X to process gone | **0.16 s** | **0.16 s** | not timed, closed within 5 s |
+
+- Session 1 took 35 to 97 s on High.
+- The save was written at the moment of closing each time.
+- Continue brought back Lumi's place, the repaired workbench, a full chest (12 of 12), Parts, cubes and the goal. After the 5-minute session Continue was not checked.
+- During play the game holds the mouse, so a player has to press Esc before the X can be clicked.
+
+### Speed test
+
+**Same test as session 1** (`--bench --bench-scale=0.6`, 1280x720, one run each). The charger stayed connected in all of these. In session 1 it dropped out, so part of the gain may come from steadier power.
+
+| Frames a second | Low, old | Low, new | High, old | High, new | Low late, old | Low late, new | High late, old | High late, new |
+|---|---|---|---|---|---|---|---|---|
+| **Average** | 16 | **20** | 9 | **13** | 7 | **14** | 6 | **13** |
+| Slowest 1% | 5 | 8 | 1 | 5 | 1 | 6 | 1 | 6 |
+| Longest frame, ms | 432 | 324 | 1,421 | 321 | 3,353 | 253 | 2,641 | 318 |
+| Memory, most seen | not noted | 4.4 GB | not noted | 4.3 GB | not noted | 3.9 GB | not noted | 4.4 GB |
+
+**At 1920x1080** (`--resolution 1920x1080`, full route, one run each):
+
+| | Low | High | Low, late game | High, late game |
+|---|---|---|---|---|
+| **Average FPS** | **15** | **10** | **13** | **10** |
+| Slowest 1% | 3 | 4 | 6 | 5 |
+| Longest frame, ms | 2,187 (opening the map) | 538 | 402 | 344 |
+| Beside the biggest trash pile | 17 | 12 | none on the route | none on the route |
+| Graphics chip time per frame, ms | 44 to 67 | 79 to 117 | 28 to 39 | 50 to 86 |
+| Memory, most seen | 3.2 GB | 3.7 GB | 3.8 GB | 3.9 GB |
+| Charger connected | 17 of 24 checks | 13 of 23 checks | all | all |
+
+- The first two 1920x1080 runs were partly on battery, so they may read low.
+- 60 FPS leaves 16.7 ms for a frame. At 1920x1080 the graphics chip alone needs more than that in every run.
+- In the late game the game's own work (`process_ms`) is also large: 31 to 58 ms a frame.
+- `--bench-late` without `--bench` never starts the test. The game loads and waits. Both options are needed.
+
+### Problems in this version, worst first
+
+**A. Every speed test is still far below 60 FPS.** Tables above. Steps: the commands above.
+
+**B. Getting the scripts ready takes 73 to 77 s on every start.** The picture moves now, but the title still needs about 90 s. Steps: start the game, read the `[first-picture]` lines.
+
+**C. Near the workbench there is a dead zone where Tab does nothing.**
+- Steps: own enough cubes for an upgrade, walk toward the bench, stop about 4 m away, press Tab.
+- Seen: the marker over the bench has already gone, no "Open the workbench" prompt shows, and Tab only shows the key hints. The message "Move closer to the workbench" did not come back.
+- Cause (read in code): the bench opens within 3.2 m (`slice_orbit.gd`, `BENCH_RANGE`), and the message is shown once per save (`bench_hint_seen`).
+
+![Close to the bench, but Tab does nothing](playtest/s2_bench_gap.jpg)
+
+**D. Saving 80 cubes for the Baler felt slow.** Played: most full chests of 17 paid about 5 to 8 cubes, so it took about ten minutes of play spread over three sessions. My steering was clumsy, so a person will be quicker. The card's marker sat on the workbench for part of this, while its text said to empty the chest at the bin.
+
+### Session 1 problems, checked again
+
+Numbers are the ones used under Session 1.
+
+| Old problem | Now |
+|---|---|
+| 1. High by default | **Partly checked.** With High already saved, the title now asks once and offers Low (picture below). A brand new install starting on Low is UNTESTED. |
+| 2, 3. Low frame rates | **Better, not solved.** See the speed test. |
+| 4. Long first launch, nothing explains it | **Better.** 180 s of waiting for a first new game on High (title 104 s, then 76 s), against 406 s. The screen says the first start takes longer. |
+| 5. Black freeze before the film | **Not seen** in one first start. It had more free memory than last time. |
+| 6. Slow closing | **Gone on Low.** High was not timed. |
+| 7. Quick taps lost | UNTESTED. |
+| 8. Settings ignore clicks | **Not a game problem: my mistake.** Another window on this computer lay over part of the game and took the clicks. With the game uncovered, all 15 clicks worked. |
+| 9. Left arrow goes forward | **Fixed.** Played: `‹` steps back, `›` steps forward (HUD and Language). |
+| 10. Confusing workbench message | **Better.** It says "Move closer to the workbench." once. See C. |
+| 11. Film meteors | UNTESTED, the film was skipped. |
+| 12, 13, 14 | UNTESTED. |
+
+![The title asks about High](playtest/s2_quality_question.jpg)
+
+![The new workbench message](playtest/s2_move_closer.jpg)
+
+
 ## Session 1, 22 December 2026
 
 ### The computer
@@ -100,13 +220,13 @@ The first import of the assets took 492 s. Players never see that step.
 - Seen: instant taps of X and left click did nothing several times. A press of 0.15 s or longer worked.
 - Cause (read in code): `sphere_input.gd` `_update_scoop()` looks at whether the button is down now, so a press and release inside one frame is never seen. My taps were machine-fast; a person's quick tap can also be shorter than a 65 to 100 ms frame.
 
-**8. Mouse clicks in Settings often do nothing.** Cause unknown.
+**8. WITHDRAWN: "Mouse clicks in Settings often do nothing."** Not a game problem. Another window covered part of the game and took the clicks. See Session 2.
 - Steps: pause, Settings, click the Quality preset value.
 - Seen: several clicks on Quality preset, Scoop button, More settings and one tab were ignored, some of them slow and deliberate. Other clicks in the same menu worked. The keyboard always worked. Please check by hand: my clicks were automated.
 
 ![Settings ignoring clicks](playtest/s1_settings_click.jpg)
 
-**9. Clicking the left arrow of a setting goes forward.** Read in code, NOT confirmed in play.
+**9. Clicking the left arrow of a setting goes forward.** FIXED in 47b7a092, played. (In session 1 this was only read in code.)
 - `settings_panel.gd` `_cycler()`: any mouse click steps by +1, wherever it lands. Clicking "‹" on High would give Ultra.
 
 **10. A confusing workbench message.**
