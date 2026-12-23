@@ -16,6 +16,7 @@ var budget: int = 600           # [orbB] pieces shown/hidden per frame when the 
 const PUMP_US: int = 2500       # [v5load] and at most this much time a frame
 var _hidden_xf := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO)
 var piles := TrashPileView.new()
+var solids := JunkSolids.new()  # big loose junk is solid near Lumi
 var _cell_props: Dictionary = {}   # [orbB] cell -> Node3D (its landmark)
 # [orbB] JunkLOD on the globe (planet/junk_lod.gd's scheme, for a growing piece set): per model a
 # NEAR MultiMesh (the flat game's junk mesh) and a FAR one (JunkLod.far_mesh), instances packed
@@ -94,6 +95,8 @@ func setup(p_field: HexField) -> void:
 		piles.name = "Piles"
 		add_child(piles)
 		piles.setup(sfield, quality)
+		solids.setup(self)
+		add_child(solids)
 		if DevHooks.has("pile-shots"):
 			add_child(load("res://tools/pile_shots.gd").new())
 	if DevHooks.has("no-junk-lod"):
@@ -330,7 +333,7 @@ func _loosen(pid: int) -> void:
 			_rolls[p] = [old[p], -0.09 * n, ROLL_S]
 			n += 1
 	if n > 0:
-		Audio.pile(str(heap.spec()["sound"]), clampf(heap.shape.w / 3.0, 0.1, 1.0), at)
+		Audio.pile(str(heap.spec()["sound"]), clampf(heap.top / 2.0, 0.1, 1.0), at)
 
 
 func _animate_pieces(delta: float) -> void:
@@ -660,6 +663,10 @@ func update_bands(cam: Vector3) -> void:
 		if now == was:
 			continue
 		_band[c] = now
+		if now >= 1 and sfield.piles_dirty(c):  # robots took pieces while it was far: stack what is left
+			for pid: int in sfield.resettle(c):
+				_set_xf(pid)
+			piles.refresh(c)
 		piles.set_near(c, now == 2)
 		flips += 1
 		for pid: int in sfield.pieces_in(c):
@@ -793,13 +800,15 @@ func set_focus_hex(id: int) -> void:
 	focus_cell = id
 
 
-## The ground reads SphereCells' state texture; here the cell's heaps shrink and the pieces on
-## them settle (flat FieldView._update_mounds / _resettle).
+## The ground reads SphereCells' state texture; here what lay on a piece that went comes down
+## (SphereField.resettle). Only where it is seen close: a far heap is stacked again when Lumi
+## comes near (update_bands), so crews working out of sight cost nothing here.
 func refresh_hex(id: int, _flipped_now: bool = false) -> void:
 	if sfield == null:
 		return
-	for pid: int in sfield.resettle(id):
-		_set_xf(pid)
+	if int(_band.get(id, 0)) >= 1 or sfield.hex_clean[id] == 1:
+		for pid: int in sfield.resettle(id):
+			_set_xf(pid)
 	piles.refresh(id)
 
 
@@ -1064,7 +1073,7 @@ func _loose_look(pid: int, key: int, offset: float) -> String:
 	var heap: TrashPiles.Pile = sfield.pile_of(pid)
 	var fits: bool
 	if heap != null:
-		fits = heap.shape.z >= float(sp["room"])
+		fits = false  # a heap is stacked by its pieces' own sizes (TrashPiles.stack): no trolley standing in for a bottle
 	else:
 		var at: Transform3D = sfield.piece_xf[pid]
 		if sfield.piece_pose[pid] != 0:

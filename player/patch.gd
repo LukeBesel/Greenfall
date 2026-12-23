@@ -182,7 +182,7 @@ func apply_jump_cfg(j: Dictionary) -> void:
 	m.coyote_s = float(j.get("coyote_s", 0.12))
 	m.jump_buffer_s = float(j.get("buffer_s", 0.14))
 	m.air_control = float(j.get("air_control", 0.6))
-	m.mound_mask = PhysLayers.MOUND
+	m.mound_mask = 0 if bool(j.get("onto_heaps", true)) else PhysLayers.MOUND
 	m.wall_from_above = true
 	_hop_fx = j
 

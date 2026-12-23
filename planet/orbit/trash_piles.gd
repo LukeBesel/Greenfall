@@ -1,13 +1,22 @@
 class_name TrashPiles
 extends RefCounted
-## Trash piles: which heap lies where, its shape, and how it goes down as it is cleaned.
-## A pile gathers part of a hex's own junk pieces (SphereField draws them as always, so what a hex
-## holds and pays never changes) and is padded out by drawn-only pieces (TrashPileView).
+## Trash piles: which heap lies where, and how its pieces lie on each other.
+## A pile IS part of a hex's own junk pieces, stacked (Lucas, 23 Dec 2026: "piles of individual
+## pieces of trash to pick up"). Nothing is drawn that cannot be taken, and what a hex holds and pays
+## never changes. stack() sets every piece down on the ones under it, so none hangs in the air; it
+## runs again when a piece goes, and what lay on it comes down (SphereField.restack).
 ## Data: data/trash_piles.json.
 
 const DATA: String = "res://data/trash_piles.json"
 const CLEAR_M: float = 0.5  # free ground kept between a heap's foot and walls, kerbs and machines
 const TRIES: int = 10
+const GRID_M: float = 0.2     # the height map a heap is stacked on: one cell
+const GRID_MAX: int = 56
+const PRESS: float = 0.8      # the share of its thickness a piece adds to the heap: they bed into each other
+const SINK_M: float = 0.02    # and it is pressed this far into what it lies on
+const REST_K: float = 0.6     # a piece rests on the highest thing under this share of its footprint
+const COVER_K: float = 0.9    # and carries what lands on this share of it
+const SOLID_FROM_M: float = 0.12  # a heap is solid where it stands at least this high
 
 static var _data: Dictionary = {}
 
@@ -20,9 +29,23 @@ class Pile:
 	var id: int
 	var total: int = 0       # pieces laid in it
 	var left: float = 1.0    # share of them still there
+	var reach: float = 0.0   # how far its pieces lie from its middle (m): what they fill, within shape.z
+	var top: float = 0.0     # how high it stands now (m)
+	var pids := PackedInt32Array()      # its pieces, in the order they were dropped on it (big ones first)
+	var at := PackedVector2Array()      # where each lies, from the heap's middle (cell frame, m)
+	var foot := PackedFloat32Array()    # half the width of each as it lies
+	var thick := PackedFloat32Array()   # how high each is as it lies
+	var n: int = 0                      # the height map: n x n cells over [-half, half]
+	var half: float = 0.0
+	var heights := PackedFloat32Array()
+	var dirty: bool = false             # pieces went since it was stacked (SphereField.resettle)
 
 	func spec() -> Dictionary:
 		return TrashPiles.kind_of(kind)
+
+	## model -> how strongly the kind favours it ("fill").
+	func favour() -> Dictionary:
+		return TrashPiles.favour_of(kind)
 
 	func size_spec() -> Dictionary:
 		return TrashPiles.data()["sizes"][size]
@@ -38,27 +61,156 @@ static func kind_of(kind: String) -> Dictionary:
 	return data()["kinds"][kind]
 
 
+static var _favour: Dictionary = {}
+
+
+static func favour_of(kind: String) -> Dictionary:
+	if not _favour.has(kind):
+		var out: Dictionary = {}
+		for e: Array in kind_of(kind)["fill"]:
+			out[str(e[0])] = float(e[1])
+		_favour[kind] = out
+	return _favour[kind]
+
+
 ## Height share (0..1) of a heap at dd (0 = middle, 1 = foot).
 static func profile(dd: float, slope: float = 1.35) -> float:
 	return pow(maxf(0.0, 1.0 - dd * dd), slope) if dd < 1.0 else 0.0
 
 
-## How tall a heap stands, and how far it reaches, with `left` of its pieces still there.
-static func height_k(left: float) -> float:
-	return 0.0 if left <= 0.0 else 0.1 + 0.9 * pow(left, 0.8)
-
-
-static func radius_k(left: float) -> float:
-	return 0.0 if left <= 0.0 else 0.5 + 0.5 * sqrt(left)
-
-
-## Height in metres of pile p at a point of its cell's frame.
+## Height in metres of pile p at a point of its cell's frame: the top of what is stacked there.
 static func height_at(p: Pile, at: Vector2) -> float:
-	var r: float = p.shape.z * radius_k(p.left)
-	if r <= 0.0:
+	return height_local(p, at - Vector2(p.shape.x, p.shape.y))
+
+
+## The same from the heap's middle.
+static func height_local(p: Pile, l: Vector2) -> float:
+	if p.n == 0 or absf(l.x) >= p.half or absf(l.y) >= p.half:
 		return 0.0
-	var dd: float = at.distance_to(Vector2(p.shape.x, p.shape.y)) / r
-	return p.shape.w * height_k(p.left) * profile(dd, float(p.spec()["slope"]))
+	var k: float = p.n / (2.0 * p.half)
+	return p.heights[int((l.y + p.half) * k) * p.n + int((l.x + p.half) * k)]
+
+
+## Sets the heap's pieces down one after another, each on the highest thing under its middle, and
+## returns how high each one's underside comes to lie over the ground (m; 0 for one that is gone).
+## on: 1 for each of its pieces (by place in `pids`) still in it. Fills the height map and `top`.
+static func stack(p: Pile, on: PackedByteArray) -> PackedFloat32Array:
+	var rest := PackedFloat32Array()
+	rest.resize(p.pids.size())
+	_clear(p)
+	for i: int in p.pids.size():
+		if on[i] == 1:
+			rest[i] = maxf(0.0, _drop(p, i) - SINK_M)
+	return rest
+
+
+## A new heap: its pieces are dropped where `at` says and each slides down the heap so far while it
+## lies steeper than `repose` (rise per metre), never further out than `limit` m. So the heap takes
+## the shape loose things take, wide enough to hold them, and `at` and `reach` are where they ended.
+static func lay(p: Pile, limit: float, repose: float) -> void:
+	p.half = limit + 0.5
+	_clear(p)
+	p.reach = 0.0
+	var n: int = p.n
+	var half: float = p.half
+	var k: float = n / (2.0 * half)
+	var hs: PackedFloat32Array = p.heights  # shares the map until _drop writes (then read again)
+	for i: int in p.pids.size():
+		var c: Vector2 = p.at[i].limit_length(maxf(limit - p.foot[i], 0.1))
+		var hop: float = maxf(p.foot[i], GRID_M)
+		var far: float = maxf(limit - p.foot[i], 0.1)
+		for t: int in SLIDES:
+			# (height_local, written out: this loop is most of what building a heap costs)
+			var here: float = hs[int((c.y + half) * k) * n + int((c.x + half) * k)] if absf(c.x) < half and absf(c.y) < half else 0.0
+			var best: Vector2 = c
+			var low: float = here - hop * repose
+			for j: int in 8:
+				var to: Vector2 = (c + Vector2.from_angle((j + 0.37 * i) * TAU / 8.0) * hop).limit_length(far)
+				var h: float = hs[int((to.y + half) * k) * n + int((to.x + half) * k)] if absf(to.x) < half and absf(to.y) < half else 0.0
+				if h < low:
+					low = h
+					best = to
+			if best == c:
+				break
+			c = best
+		p.at[i] = c
+		_drop(p, i)
+		hs = p.heights
+		p.reach = maxf(p.reach, c.length() + p.foot[i])
+
+
+const SLIDES: int = 10
+
+
+static func _clear(p: Pile) -> void:
+	if p.half <= 0.0:
+		p.half = p.reach + 0.5
+	p.n = clampi(int(ceil(p.half * 2.0 / GRID_M)), 4, GRID_MAX)
+	p.heights.resize(p.n * p.n)
+	p.heights.fill(0.0)
+	p.top = 0.0
+
+
+## Piece i comes to lie: returns the height it lands on and raises the map under it.
+static func _drop(p: Pile, i: int) -> float:
+	var n: int = p.n
+	var step: float = p.half * 2.0 / n
+	var c: Vector2 = p.at[i]
+	var wide: float = maxf(p.foot[i] * COVER_K, step * 0.5)
+	var x0: int = clampi(int((c.x - wide + p.half) / step), 0, n - 1)
+	var x1: int = clampi(int((c.x + wide + p.half) / step), 0, n - 1)
+	var z0: int = clampi(int((c.y - wide + p.half) / step), 0, n - 1)
+	var z1: int = clampi(int((c.y + wide + p.half) / step), 0, n - 1)
+	var inner: float = maxf(p.foot[i] * REST_K, step * 0.75)
+	var base: float = 0.0
+	for z: int in range(z0, z1 + 1):
+		for x: int in range(x0, x1 + 1):
+			if Vector2((x + 0.5) * step - p.half, (z + 0.5) * step - p.half).distance_squared_to(c) <= inner * inner:
+				base = maxf(base, p.heights[z * n + x])
+	var up: float = base + p.thick[i] * PRESS
+	for z: int in range(z0, z1 + 1):
+		for x: int in range(x0, x1 + 1):
+			if Vector2((x + 0.5) * step - p.half, (z + 0.5) * step - p.half).distance_squared_to(c) <= wide * wide:
+				p.heights[z * n + x] = maxf(p.heights[z * n + x], up)
+	p.top = maxf(p.top, up)
+	return base
+
+
+## Which way and how steeply the heap rises at a point from its middle (m per m, toward higher).
+static func rise(p: Pile, l: Vector2, span: float) -> Vector2:
+	return Vector2(height_local(p, l + Vector2(span, 0)) - height_local(p, l - Vector2(span, 0)),
+		height_local(p, l + Vector2(0, span)) - height_local(p, l - Vector2(0, span))) / (2.0 * span)
+
+
+## The points of the heap's solid shape, from its middle (x, up, z): its top along `segs` spokes and
+## the ground at their ends. Empty when no part of it stands SOLID_FROM_M high.
+static func hull(p: Pile, segs: int = 10) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	if p.top < SOLID_FROM_M or p.n == 0:
+		return out
+	var step: float = p.half * 2.0 / p.n
+	for k: int in segs:
+		var way: Vector2 = Vector2.from_angle(float(k) / segs * TAU)
+		var far: float = 0.0
+		var d: float = step * 0.5
+		while d < p.half:
+			if height_local(p, way * d) >= SOLID_FROM_M:
+				far = d
+			d += step
+		if far <= 0.0:
+			continue
+		for share: float in [0.3, 0.6, 0.85, 1.0]:
+			var l: Vector2 = way * far * share
+			out.append(Vector3(l.x, height_local(p, l), l.y))
+		out.append(Vector3(way.x * far, -0.3, way.y * far))
+	if out.size() < 8:
+		return PackedVector3Array()
+	var peak: int = 0
+	for k: int in p.heights.size():
+		if p.heights[k] > p.heights[peak]:
+			peak = k
+	out.append(Vector3((peak % p.n + 0.5) * step - p.half, p.heights[peak], (peak / p.n + 0.5) * step - p.half))
+	return out
 
 
 ## The piles of a cell. free(Vector2, radius) -> bool: whether a heap of that radius fits there.
