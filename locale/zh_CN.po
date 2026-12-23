@@ -26437,12 +26437,12 @@ msgid "The far islands only reach me as a crackle. A taller tower would fix that
 msgstr "远处岛屿传来的只有杂音。塔再高一些就好了。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
-msgid "Clean 3% of Tidewell"
-msgstr "把 Tidewell 清理到 3%"
+msgid "Clean 2% of Tidewell"
+msgstr "把 Tidewell 清理到 2%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].short
-msgid "Tidewell to 3%"
-msgstr "Tidewell 到 3%"
+msgid "Tidewell to 2%"
+msgstr "Tidewell 到 2%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
@@ -26497,12 +26497,12 @@ msgid "Fifteen robots and one of you. The harbour had four hundred people and st
 msgstr "十五台机器人，还有你。这座港口曾有四百人，却还是失去了大海。我们做得比他们好。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
-msgid "Clean 5% of Tidewell"
-msgstr "把 Tidewell 清理到 5%"
+msgid "Clean 4% of Tidewell"
+msgstr "把 Tidewell 清理到 4%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].short
-msgid "Tidewell to 5%"
-msgstr "Tidewell 到 5%"
+msgid "Tidewell to 4%"
+msgstr "Tidewell 到 4%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].desc
 msgid "Follow the marker to more trash. Each clean hex helps the reef."
@@ -26521,12 +26521,12 @@ msgid "The ferry ran between every island on this sea. Its timetable is still on
 msgstr "渡船从前往来于这片海的每座岛。时刻表还挂在墙上。我们也可以开一条航线。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
-msgid "Clean 7% of Tidewell"
-msgstr "把 Tidewell 清理到 7%"
+msgid "Clean 6% of Tidewell"
+msgstr "把 Tidewell 清理到 6%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].short
-msgid "Tidewell to 7%"
-msgstr "Tidewell 到 7%"
+msgid "Tidewell to 6%"
+msgstr "Tidewell 到 6%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].desc
 msgid "Keep clearing hexes near any base. The crews keep going while you follow the story."
@@ -27175,6 +27175,24 @@ msgstr "种红树的那天下着雨。最后一条船一直等到他们种完。
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "他们知道自己永远看不到这些树长大。你看到了，{name}。"
+
+#~ msgid "Clean 3% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 3%"
+
+#~ msgid "Tidewell to 3%"
+#~ msgstr "Tidewell 到 3%"
+
+#~ msgid "Clean 5% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 5%"
+
+#~ msgid "Tidewell to 5%"
+#~ msgstr "Tidewell 到 5%"
+
+#~ msgid "Clean 7% of Tidewell"
+#~ msgstr "把 Tidewell 清理到 7%"
+
+#~ msgid "Tidewell to 7%"
+#~ msgstr "Tidewell 到 7%"
 
 #~ msgid "Clean 3% of Rime"
 #~ msgstr "把 Rime 清理到 3%"

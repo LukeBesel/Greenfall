@@ -26437,12 +26437,12 @@ msgid "The far islands only reach me as a crackle. A taller tower would fix that
 msgstr "遠くの島々からは、雑音しか届かない。塔がもっと高ければ聞こえるのに。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
-msgid "Clean 3% of Tidewell"
-msgstr "Tidewellの3%をきれいにする"
+msgid "Clean 2% of Tidewell"
+msgstr "Tidewellの2%をきれいにする"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].short
-msgid "Tidewell to 3%"
-msgstr "Tidewell 3%"
+msgid "Tidewell to 2%"
+msgstr "Tidewell 2%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
@@ -26497,12 +26497,12 @@ msgid "Fifteen robots and one of you. The harbour had four hundred people and st
 msgstr "ロボット15台と、きみ。港には400人もいたのに、海を失ってしまった。ぼくたちのほうがうまくやっているよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
-msgid "Clean 5% of Tidewell"
-msgstr "Tidewellの5%をきれいにする"
+msgid "Clean 4% of Tidewell"
+msgstr "Tidewellの4%をきれいにする"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].short
-msgid "Tidewell to 5%"
-msgstr "Tidewell 5%"
+msgid "Tidewell to 4%"
+msgstr "Tidewell 4%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].desc
 msgid "Follow the marker to more trash. Each clean hex helps the reef."
@@ -26521,12 +26521,12 @@ msgid "The ferry ran between every island on this sea. Its timetable is still on
 msgstr "この海のすべての島を、渡し船が結んでいた。時刻表がまだ壁に残っている。わたしたちも走らせよう。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
-msgid "Clean 7% of Tidewell"
-msgstr "Tidewellの7%をきれいにする"
+msgid "Clean 6% of Tidewell"
+msgstr "Tidewellの6%をきれいにする"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].short
-msgid "Tidewell to 7%"
-msgstr "Tidewell 7%"
+msgid "Tidewell to 6%"
+msgstr "Tidewell 6%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].desc
 msgid "Keep clearing hexes near any base. The crews keep going while you follow the story."
@@ -27175,6 +27175,24 @@ msgstr "マングローブを植えた日は、雨だった。最後の船は、
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "育った姿は見られないと、みんな知っていたんだ。きみは見たよね、{name}。"
+
+#~ msgid "Clean 3% of Tidewell"
+#~ msgstr "Tidewellの3%をきれいにする"
+
+#~ msgid "Tidewell to 3%"
+#~ msgstr "Tidewell 3%"
+
+#~ msgid "Clean 5% of Tidewell"
+#~ msgstr "Tidewellの5%をきれいにする"
+
+#~ msgid "Tidewell to 5%"
+#~ msgstr "Tidewell 5%"
+
+#~ msgid "Clean 7% of Tidewell"
+#~ msgstr "Tidewellの7%をきれいにする"
+
+#~ msgid "Tidewell to 7%"
+#~ msgstr "Tidewell 7%"
 
 #~ msgid "Clean 3% of Rime"
 #~ msgstr "Rimeの3%をきれいにする"

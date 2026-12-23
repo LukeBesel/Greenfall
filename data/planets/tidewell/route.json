@@ -242,11 +242,11 @@
     },
     {
       "id": "tw_pct10",
-      "text": "Clean 3% of Tidewell",
-      "short": "Tidewell to 3%",
+      "text": "Clean 2% of Tidewell",
+      "short": "Tidewell to 2%",
       "desc": "Clear the marked hex. Robots at every base help too.",
       "type": "planet_pct",
-      "target": 0.03,
+      "target": 0.02,
       "lines": [
         "The first islands are coming clean. You can see the shallows going green from the barge."
       ]
@@ -294,11 +294,11 @@
     },
     {
       "id": "tw_pct15",
-      "text": "Clean 5% of Tidewell",
-      "short": "Tidewell to 5%",
+      "text": "Clean 4% of Tidewell",
+      "short": "Tidewell to 4%",
       "desc": "Follow the marker to more trash. Each clean hex helps the reef.",
       "type": "planet_pct",
-      "target": 0.05,
+      "target": 0.04,
       "lines": [
         "A message from Coral Reach, Lumi. Someone spotted a blue fish under the pier. The first one back."
       ]
@@ -321,11 +321,11 @@
     },
     {
       "id": "tw_pct20",
-      "text": "Clean 7% of Tidewell",
-      "short": "Tidewell to 7%",
+      "text": "Clean 6% of Tidewell",
+      "short": "Tidewell to 6%",
       "desc": "Keep clearing hexes near any base. The crews keep going while you follow the story.",
       "type": "planet_pct",
-      "target": 0.07,
+      "target": 0.06,
       "lines": [
         "The boats used to follow that bell home in the fog. I wish we could hear ours from here."
       ]

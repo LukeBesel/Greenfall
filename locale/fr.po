@@ -26466,12 +26466,12 @@ msgid "The far islands only reach me as a crackle. A taller tower would fix that
 msgstr "Des îles lointaines, je n'entends que des grésillements. Une tour plus haute réglerait ça."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
-msgid "Clean 3% of Tidewell"
-msgstr "Nettoie 3 % de Tidewell"
+msgid "Clean 2% of Tidewell"
+msgstr "Nettoie 2 % de Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].short
-msgid "Tidewell to 3%"
-msgstr "Tidewell à 3 %"
+msgid "Tidewell to 2%"
+msgstr "Tidewell à 2 %"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
@@ -26526,12 +26526,12 @@ msgid "Fifteen robots and one of you. The harbour had four hundred people and st
 msgstr "Quinze robots, et toi. Le port comptait quatre cents personnes et a quand même perdu la mer. On s'en sort mieux qu'eux."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
-msgid "Clean 5% of Tidewell"
-msgstr "Nettoie 5 % de Tidewell"
+msgid "Clean 4% of Tidewell"
+msgstr "Nettoie 4 % de Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].short
-msgid "Tidewell to 5%"
-msgstr "Tidewell à 5 %"
+msgid "Tidewell to 4%"
+msgstr "Tidewell à 4 %"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].desc
 msgid "Follow the marker to more trash. Each clean hex helps the reef."
@@ -26550,12 +26550,12 @@ msgid "The ferry ran between every island on this sea. Its timetable is still on
 msgstr "Le bac reliait toutes les îles de cette mer. Ses horaires sont encore au mur. On peut en faire autant."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
-msgid "Clean 7% of Tidewell"
-msgstr "Nettoie 7 % de Tidewell"
+msgid "Clean 6% of Tidewell"
+msgstr "Nettoie 6 % de Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].short
-msgid "Tidewell to 7%"
-msgstr "Tidewell à 7 %"
+msgid "Tidewell to 6%"
+msgstr "Tidewell à 6 %"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].desc
 msgid "Keep clearing hexes near any base. The crews keep going while you follow the story."
@@ -27204,6 +27204,24 @@ msgstr "Il pleuvait le jour où ils ont planté les palétuviers. Le dernier bat
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, {name}."
+
+#~ msgid "Clean 3% of Tidewell"
+#~ msgstr "Nettoie 3 % de Tidewell"
+
+#~ msgid "Tidewell to 3%"
+#~ msgstr "Tidewell à 3 %"
+
+#~ msgid "Clean 5% of Tidewell"
+#~ msgstr "Nettoie 5 % de Tidewell"
+
+#~ msgid "Tidewell to 5%"
+#~ msgstr "Tidewell à 5 %"
+
+#~ msgid "Clean 7% of Tidewell"
+#~ msgstr "Nettoie 7 % de Tidewell"
+
+#~ msgid "Tidewell to 7%"
+#~ msgstr "Tidewell à 7 %"
 
 #~ msgid "Clean 3% of Rime"
 #~ msgstr "Nettoie 3 % de Rime"

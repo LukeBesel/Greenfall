@@ -78,5 +78,53 @@
   "ja": "港は、ぼくたちがここにいると知っている。それとLumi、しゅんせつ船の記録で見つけたものがある。Rimeのことだよ。もう少しだけクルーを手伝って。",
   "pt_BR": "O porto sabe que estamos aqui. E achei algo nos registros das dragas, Lumi. Sobre Rime. Ajude as equipes mais um pouco.",
   "zh_CN": "港口知道我们在这里了。还有，Lumi，我在挖泥船的日志里发现了点东西。关于 Rime。再帮队伍一会儿吧。"
+ },
+ "Clean 2% of Tidewell": {
+  "de": "Säubere 2 % von Tidewell",
+  "es": "Limpia el 2% de Tidewell",
+  "fr": "Nettoie 2 % de Tidewell",
+  "ja": "Tidewellの2%をきれいにする",
+  "pt_BR": "Limpe 2% de Tidewell",
+  "zh_CN": "把 Tidewell 清理到 2%"
+ },
+ "Tidewell to 2%": {
+  "de": "Tidewell zu 2 %",
+  "es": "Tidewell al 2%",
+  "fr": "Tidewell à 2 %",
+  "ja": "Tidewell 2%",
+  "pt_BR": "Tidewell até 2%",
+  "zh_CN": "Tidewell 到 2%"
+ },
+ "Clean 4% of Tidewell": {
+  "de": "Säubere 4 % von Tidewell",
+  "es": "Limpia el 4% de Tidewell",
+  "fr": "Nettoie 4 % de Tidewell",
+  "ja": "Tidewellの4%をきれいにする",
+  "pt_BR": "Limpe 4% de Tidewell",
+  "zh_CN": "把 Tidewell 清理到 4%"
+ },
+ "Tidewell to 4%": {
+  "de": "Tidewell zu 4 %",
+  "es": "Tidewell al 4%",
+  "fr": "Tidewell à 4 %",
+  "ja": "Tidewell 4%",
+  "pt_BR": "Tidewell até 4%",
+  "zh_CN": "Tidewell 到 4%"
+ },
+ "Clean 6% of Tidewell": {
+  "de": "Säubere 6 % von Tidewell",
+  "es": "Limpia el 6% de Tidewell",
+  "fr": "Nettoie 6 % de Tidewell",
+  "ja": "Tidewellの6%をきれいにする",
+  "pt_BR": "Limpe 6% de Tidewell",
+  "zh_CN": "把 Tidewell 清理到 6%"
+ },
+ "Tidewell to 6%": {
+  "de": "Tidewell zu 6 %",
+  "es": "Tidewell al 6%",
+  "fr": "Tidewell à 6 %",
+  "ja": "Tidewell 6%",
+  "pt_BR": "Tidewell até 6%",
+  "zh_CN": "Tidewell 到 6%"
  }
 }

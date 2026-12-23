@@ -3,6 +3,8 @@ extends GutTest
 ## globes need both before fitting the Orbital drive. Old saves and visited
 ## planets retain their routes.
 
+const Ways := preload("res://tests/support/ways.gd")
+
 var _profile: Dictionary
 var _flags: Dictionary
 var _cubes: Variant
@@ -256,11 +258,12 @@ func test_the_chain_runs_planet_by_planet() -> void:
 	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_true(Homeward.charted(2, pcts), "Ochre at 25% charts Tidewell")
 	assert_false(Homeward.charted(3, pcts), "Tidewell at 10% does not chart Rime")
-	pcts[2] = 0.15
+	pcts[2] = Homeward.leave_pct(2)
+	Ways.told()
 	assert_true(Homeward.charted(3, pcts))
 	assert_false(Homeward.charted(4, pcts), "Rime not visited yet")
-	pcts[3] = 0.15
-	assert_true(Homeward.charted(4, pcts), "Rime at 15% charts Anvil")
+	pcts[3] = Homeward.leave_pct(3)
+	assert_true(Homeward.charted(4, pcts), "Rime clean enough charts Anvil")
 	assert_eq(int(Homeward.planet_def(3).get("nav", 0)), 6, "Rime needs the Mk VI")
 	var d6: Dictionary = Homeward.drive_def(6)
 	assert_eq(int((d6.get("requires_planet_pct", []) as Array)[0]), 2, "the Mk VI is built on Tidewell")

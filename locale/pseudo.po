@@ -26463,12 +26463,12 @@ msgid "The far islands only reach me as a crackle. A taller tower would fix that
 msgstr "[Ţĥé ƒàŕ îšļàñðš ôñļý ŕéàçĥ mé àš à çŕàçķļé. À ţàļļéŕ ţôŵéŕ ŵôûļð ƒîx ţĥàţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].text
-msgid "Clean 3% of Tidewell"
-msgstr "[Çļéàñ 3% oƒ Ţîðéŵéļļ ~~~~]"
+msgid "Clean 2% of Tidewell"
+msgstr "[Çļéàñ 2% oƒ Ţîðéŵéļļ ~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].short
-msgid "Tidewell to 3%"
-msgstr "[Ţîðéŵéļļ ţô 3% ~~]"
+msgid "Tidewell to 2%"
+msgstr "[Ţîðéŵéļļ ţô 2% ~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
@@ -26523,12 +26523,12 @@ msgid "Fifteen robots and one of you. The harbour had four hundred people and st
 msgstr "[Fîƒţééñ ŕôbôţš àñð ôñé ôƒ ýôû. Ţĥé ĥàŕbôûŕ ĥàð ƒôûŕ ĥûñðŕéð þéôþļé àñð šţîļļ ļôšţ ţĥé šéà. Ŵé àŕé ðôîñĝ béţţéŕ ţĥàñ ţĥéý ðîð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
-msgid "Clean 5% of Tidewell"
-msgstr "[Çļéàñ 5% oƒ Ţîðéŵéļļ ~~~~]"
+msgid "Clean 4% of Tidewell"
+msgstr "[Çļéàñ 4% oƒ Ţîðéŵéļļ ~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].short
-msgid "Tidewell to 5%"
-msgstr "[Ţîðéŵéļļ ţô 5% ~~]"
+msgid "Tidewell to 4%"
+msgstr "[Ţîðéŵéļļ ţô 4% ~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].desc
 msgid "Follow the marker to more trash. Each clean hex helps the reef."
@@ -26547,12 +26547,12 @@ msgid "The ferry ran between every island on this sea. Its timetable is still on
 msgstr "[Ţĥé ƒéŕŕý ŕàñ béţŵééñ évéŕý îšļàñð ôñ ţĥîš šéà. Îţš ţîméţàbļé îš šţîļļ ôñ ţĥé ŵàļļ. Ŵé çàñ ŕûñ ôñé ţôô. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].text
-msgid "Clean 7% of Tidewell"
-msgstr "[Çļéàñ 7% oƒ Ţîðéŵéļļ ~~~~]"
+msgid "Clean 6% of Tidewell"
+msgstr "[Çļéàñ 6% oƒ Ţîðéŵéļļ ~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].short
-msgid "Tidewell to 7%"
-msgstr "[Ţîðéŵéļļ ţô 7% ~~]"
+msgid "Tidewell to 6%"
+msgstr "[Ţîðéŵéļļ ţô 6% ~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].desc
 msgid "Keep clearing hexes near any base. The crews keep going while you follow the story."
