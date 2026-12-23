@@ -88,6 +88,13 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_refresh)
 	Settings.changed.connect(_refresh)
 	Settings.input_device_changed.connect(func(_pad: bool) -> void: _refresh())
+	if DevHooks.get_s("juno-page", "") != "":  # dev (shots): --juno-page=music opens it before --shot
+		_dev_open.call_deferred()
+
+
+func _dev_open() -> void:
+	await DevHooks.wait_wall(maxf(1.0, DevHooks.get_f("shot-delay", 6.0) - 6.0))
+	open(DevHooks.get_s("juno-page", ""))
 
 
 func _exit_tree() -> void:
