@@ -72,6 +72,23 @@ func test_what_travels_already_is_not_added_up() -> void:
 	assert_false(_met("trail_cds_found_3"), "two CDs are two CDs on every planet")
 
 
+## Only the numbers are read (stat_values). Nothing is sent: Steam is off in a headless run.
+func test_the_numbers_for_steam_are_the_whole_journeys() -> void:
+	assert_false(SteamService.active)
+	_land(0, {"cubes_made": 900, "plants_planted": 40, "plants_bloomed": 30, "time_played": 630.0, "shards_found": 3})
+	_leave()
+	_land(1, {"cubes_made": 50, "plants_planted": 5, "plants_bloomed": 2, "time_played": 330.0, "shards_found": 3})
+	var sent: Dictionary = SteamService.stat_values()
+	assert_eq(int(sent["CUBES_MADE"]), 950, "900 there, 50 here")
+	assert_eq(int(sent["PLANTS_PLANTED"]), 45)
+	assert_eq(int(sent["PLANTS_BLOOMED"]), 32)
+	assert_eq(int(sent["MINUTES_PLAYED"]), 16)
+	assert_eq(int(sent["SHARDS_FOUND"]), 3, "the shards come along")
+	CradleMode.profile = {}
+	assert_eq(int(SteamService.stat_values()["CUBES_MADE"]), 50, "asked before the profile is read")
+	assert_true(CradleMode.profile.is_empty(), "and it is still to be read")
+
+
 func test_animals_seen_and_photographed_elsewhere_still_count() -> void:
 	var seen: Array = Codex.shown().filter(func(e: Dictionary) -> bool: return e["cat"] == "animals").map(func(e: Dictionary) -> String: return e["key"])
 	var photos: Array = Collection.defs().map(func(t: Dictionary) -> String: return t["id"]).filter(func(id: String) -> bool: return id.begins_with("pic_"))

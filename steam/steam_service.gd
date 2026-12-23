@@ -214,12 +214,12 @@ func sync_achievements() -> void:
 	push_stats()
 
 
-## Steam stat values for the current GameState ({api_name: int or float}).
+## Steam stat values ({api_name: int or float}): the whole journey's, as the achievements in the Codex
+## count them, not only the current planet's.
 func stat_values() -> Dictionary:
 	var out: Dictionary = {}
 	for s: Dictionary in _stats:
-		var v: Variant = GameState.stats.get(str(s["key"]), 0.0)
-		var f: float = (float(v) if (v is float or v is int) else 0.0) * float(s.get("scale", 1.0))
+		var f: float = Achievements.journey_value({"type": "stat", "key": str(s["key"])}) * float(s.get("scale", 1.0))
 		@warning_ignore("incompatible_ternary")
 		out[str(s["api"])] = int(floor(f)) if str(s.get("type", "INT")) == "INT" else f
 	return out

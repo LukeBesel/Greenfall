@@ -147,7 +147,7 @@ static func value_of(cond: Dictionary) -> float:
 ## Work every world's save counts from zero, although the player does it all in one journey. A stat
 ## that is not here is kept for the journey already (finds, flights, planets) or asked of one place.
 const JOURNEY_STATS: Array[String] = ["hexes_cleaned", "hexes_restored", "cubes_made", "pure_cubes",
-	"perfect_cubes", "lumpy_cubes", "upgrades_bought", "robots_built", "plants_bloomed", "distance_m",
+	"perfect_cubes", "lumpy_cubes", "upgrades_bought", "robots_built", "plants_planted", "plants_bloomed", "distance_m",
 	"time_played", "parts_found", "air_filtered", "hubs_woken", "lumi_levels", "glim_scans", "cat_metres",
 	"decor_placed", "junk_removed", "cubes_earned_total"]
 
@@ -178,6 +178,8 @@ static func journey_value(cond: Dictionary) -> float:
 
 static func _other_worlds() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	if CradleMode.profile.is_empty():
+		return out  # Steam asks as it starts, before the profile is read (CradleMode.boot)
 	for i: int in CradleMode.worlds().size():
 		var w: Dictionary = CradleMode.worlds()[i]
 		# A profile from before the counts were kept has the few numbers of CradleMode.world_summary.
