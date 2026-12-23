@@ -18,6 +18,8 @@ const DOCK_M: float = 6.0  # from the landmark toward the pad; a step's "dock" r
 const CARRY_UP_M: float = 1.2
 const ROOM_M: float = 3.5  # free of heaps round a lamp or the dock
 
+var planet: String = "tidewell"  # whose bases these are (planet/planets/anvil/foundry_jobs.gd)
+var props: GDScript = Props
 var _purpose: HubPurpose
 var _site: int = -1
 var _step: Dictionary = {}
@@ -47,15 +49,15 @@ func _process(delta: float) -> void:
 	if _purpose.site != _site:
 		_leave()
 		_site = _purpose.site
-		_step = _step_of(_site)
+		_step = _step_of(_site, planet)
 	if not _step.is_empty() and _nodes.is_empty() and _purpose.sm.prefab(_site) != null and not _purpose.landmark(_site).is_empty():
 		_arrive()
 
 
-static func _step_of(site: int) -> Dictionary:
+static func _step_of(site: int, of: String = "tidewell") -> Dictionary:
 	if site <= 0:
 		return {}
-	for step: Dictionary in HubPlan.chain("tidewell", site):
+	for step: Dictionary in HubPlan.chain(of, site):
 		if step["do"] == "job":
 			return step
 	return {}
@@ -401,23 +403,28 @@ func _finish(k: int) -> void:
 		job["done"] = []
 	(job["done"] as Array).append(k)
 	var at: Vector3 = _nodes[k].global_position
+	_done_with(k)
+	Vfx.burst("dust", at + at.normalized() * 0.4, FxPalette.dust(0.4), 0.8)
+	_dress(k)
+	var count: Vector2i = HubPlan.job_count(_site, _step)
+	if count.x >= count.y:
+		EventBus.toast.emit(tr(str(_step["done"])), "story")
+
+
+## What is seen and heard as spot k is finished.
+func _done_with(k: int) -> void:
 	match str(_step["id"]):
 		"nets":
 			_lift_net(_nodes[k].get_child(0).get_node_or_null("Net") as Node3D)
 			Audio.play("sweep", 0.7, -2.0)
 		"lamps":
-			Audio.play("ding", 0.7 + 0.05 * (job["done"] as Array).size(), -4.0)
+			Audio.play("ding", 0.7 + 0.05 * (_state()["done"] as Array).size(), -4.0)
 		"pages":
 			_read_page(k)
 		"freight":
 			Audio.play("thud", 0.9, -4.0)
 		"kelp":
 			Audio.play("sweep", 1.2, -3.0)
-	Vfx.burst("dust", at + at.normalized() * 0.4, FxPalette.dust(0.4), 0.8)
-	_dress(k)
-	var count: Vector2i = HubPlan.job_count(_site, _step)
-	if count.x >= count.y:
-		EventBus.toast.emit(tr(str(_step["done"])), "story")
 
 
 ## The net comes up off the coral and is gone.
@@ -451,13 +458,13 @@ func _dress(k: int) -> void:
 		_nodes[k].remove_child(old)
 		old.queue_free()
 	var gone: bool = _is_done(k) or _is_loaded(k) and _step.get("carry", "") == "bring"
-	_nodes[k].add_child(Props.spot(str(_step["id"]), k, gone))
+	_nodes[k].add_child(props.spot(str(_step["id"]), k, gone))
 
 
 func _dress_dock() -> void:
 	if is_instance_valid(_dock_look):
 		_dock_look.queue_free()
-	_dock_look = Props.dock(str(_step["id"]), (_state().get("done", []) as Array).size())
+	_dock_look = props.dock(str(_step["id"]), (_state().get("done", []) as Array).size())
 	_dock.add_child(_dock_look)
 
 
@@ -468,6 +475,6 @@ func _dress_load() -> void:
 	var lumi: Node3D = get_parent().get("patch") as Node3D
 	if lumi == null or _load_size() == 0:
 		return
-	_load = Props.load_of(str(_step["id"]), _load_size())
+	_load = props.load_of(str(_step["id"]), _load_size())
 	lumi.add_child(_load)
 	_load.position = Vector3(0, CARRY_UP_M, 0)

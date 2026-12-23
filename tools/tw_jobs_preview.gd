@@ -26,11 +26,11 @@ func _run() -> void:
 	await _seconds(4.0)
 	DevHooks.args["rocket-tier"] = str(RocketTiers.max_tier())
 	var hp: HubPurpose = OrbitSites.of(_world).purpose
-	for entry: Dictionary in HubPlan.entries("tidewell"):
+	for entry: Dictionary in HubPlan.entries(hp.planet):
 		var site: int = int(entry["site"])
 		if DevHooks.has("tw-jobs-at") and site != int(DevHooks.get_f("tw-jobs-at", 4.0)):
 			continue
-		for step: Dictionary in HubPlan.chain("tidewell", site):
+		for step: Dictionary in HubPlan.chain(hp.planet, site):
 			if step["do"] == "job":
 				_ended = false
 				await _visit(hp, site, step)
@@ -48,7 +48,7 @@ func _visit(hp: HubPurpose, site: int, job: Dictionary) -> void:
 		await _seconds(0.5)
 	var card: Objectives = _world.get("objectives") as Objectives
 	card.revealed = true
-	card.step = card.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("hub_wake_%d" % int(HubPlan.entry("tidewell", site)["order"]))
+	card.step = card.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("hub_wake_%d" % int(HubPlan.entry(hp.planet, site)["order"]))
 	GameState.flags["objective_step"] = card.step
 	_do_before(hp, site, job)
 	for k: int in 80:
@@ -116,7 +116,7 @@ func _visit(hp: HubPurpose, site: int, job: Dictionary) -> void:
 
 ## Every step before the job, as if played.
 func _do_before(hp: HubPurpose, site: int, job: Dictionary) -> void:
-	for step: Dictionary in HubPlan.chain("tidewell", site):
+	for step: Dictionary in HubPlan.chain(hp.planet, site):
 		match str(step["do"]):
 			"job":
 				if step["id"] == job["id"]:
