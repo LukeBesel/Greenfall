@@ -424,7 +424,7 @@ func _screens_pass() -> void:
 			var nm: String = str(e["name"]) + ("/" + str(t) if str(t) != "" else "")
 			var root: Node = (e["root"] as Callable).call()
 			await _each_size(nm, func(cfg: String) -> void:
-				_audit(cfg, str(e["name"]), [root], true, (e["other"] as Callable).call() if e.has("other") else [])
+				_audit(cfg, str(e["name"]), (e["roots"] as Callable).call(t) if e.has("roots") else [root], true, (e["other"] as Callable).call() if e.has("other") else [])
 				if nm == "juno/robots":  # the crew card and its hints are drawn, not controls
 					await _check_command(cfg, w.find_children("*", "CommandOverlay", true, false)[0] as CommandOverlay, hud))
 		await (e["close"] as Callable).call()
@@ -464,7 +464,7 @@ func _extra_screens() -> Array[Dictionary]:
 			"other": func() -> Array: return _buttons_named(cx, "Tab")})
 	var jh := JunoHub.of(w)  # Juno's pages with his bar of tabs over them
 	if jh:
-		out.append({"name": "juno", "root": func() -> Node: return w,
+		out.append({"name": "juno", "root": func() -> Node: return jh, "roots": func(t: Variant) -> Array: return _juno_roots(w, jh, str(t)),
 			"open": func() -> void: jh.open("robots"), "close": func() -> void: jh.close(), "is_open": func() -> bool: return jh.is_open,
 			"tabs": func() -> Array: return ["robots", "goals", "music", "codex", "upgrades", "map"],
 			"set_tab": func(t: Variant) -> void: jh.go(str(t)),
@@ -512,6 +512,17 @@ func _extra_screens() -> Array[Dictionary]:
 				"open": func() -> void: dv.call("show_doc", doc), "close": func() -> void: dv.call("close_doc"),
 				"is_open": func() -> bool: return bool(dv.get("is_open"))})
 	return out
+
+
+## Juno's bar and the screen of the page that is open under it.
+func _juno_roots(w: Node, jh: JunoHub, page: String) -> Array:
+	match page:
+		"goals": return [jh, w.get("hud")]
+		"music": return [jh, jh._music()]
+		"codex": return [jh, w.get("codex")]
+		"upgrades": return [jh, jh._upgrades()]
+		"map": return [jh, so.get("layers").get("survey")]
+	return [jh]
 
 
 ## The page after the ending's film, with the widest numbers a long save shows.
@@ -1003,6 +1014,19 @@ func _pad_title(mm: Node) -> void:
 
 # --- Title screen ------------------------------------------------------------------------
 
+## The title's menu comes up only after the loading picture has faded, which takes longer than a
+## fixed wait on a slow computer: "title" then had 0 texts and no issue.
+func _title_shown() -> void:
+	await _wait_s(1.5)
+	var end: int = Time.get_ticks_msec() + 60000
+	while Time.get_ticks_msec() < end:
+		var mm: Node = get_tree().current_scene
+		if mm and not Loader.busy() and int(mm.get("_intro_ms")) < 0:
+			return
+		await _frames(5)
+	_report("title", "missing", "title menu", "not up after 60 s")
+
+
 func _run_title() -> void:
 	# [v8ui] Owner item 76: the audit used whatever save was on disk (or none, so no Continue button
 	# at all), and a short line fit. Audit the title with the longest Continue line instead
@@ -1012,7 +1036,7 @@ func _run_title() -> void:
 	for loc: Variant in _list("ui-audit-locales", LOCALES):
 		_set_locale(str(loc))
 		get_tree().reload_current_scene()
-		await _wait_s(1.5)
+		await _title_shown()
 		var mm: Node = get_tree().current_scene
 		if mm == null:
 			_report("title " + str(loc), "missing", "title", "no scene")
@@ -1035,5 +1059,5 @@ func _run_title() -> void:
 	if _want("pad"):
 		_set_locale("en")
 		get_tree().reload_current_scene()
-		await _wait_s(1.5)
+		await _title_shown()
 		await _pad_title(get_tree().current_scene)

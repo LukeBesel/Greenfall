@@ -13,7 +13,8 @@ extends RefCounted
 ##   clipped     text is cut (ellipsis, or more lines than fit), or runs past a clipping parent
 ##   overlap     two texts / buttons cover each other and neither contains the other
 ##   overflow    a child is larger than the container that should hold it
-##   glyph       a letter the font has no picture for (shown as an empty box)
+##   glyph       a letter the font has no picture for (signs like a star are left out: the engine
+##               takes those from a font of the system)
 ##   english     English on screen in another language, although it could be translated
 ##   nofocus     a modal screen is open and nothing has the focus
 ##   focus_out   the focus sits on a control outside the open screen, or on a hidden one
@@ -220,7 +221,8 @@ static func words(roots: Array, plain: L10nAudit = null) -> Array[Dictionary]:
 		var missing: String = ""
 		for ch: String in t:
 			var u: int = ch.unicode_at(0)
-			if u > 32 and u != 0xA0 and u != 0x200B and not font.has_char(u) and not missing.contains(ch):
+			var sign_: bool = u >= 0x2190 and u <= 0x2BFF  # arrows, shapes, ticks, stars
+			if u > 32 and u != 0xA0 and u != 0x200B and not sign_ and not font.has_char(u) and not missing.contains(ch):
 				missing += ch
 		if missing != "":
 			out.append(_issue("glyph", c, rect_of(c), "no picture for %s" % missing))
