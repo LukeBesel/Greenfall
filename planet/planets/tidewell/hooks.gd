@@ -13,6 +13,8 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	host.add_child((load("res://planet/planets/tidewell/harbour_answer.gd") as GDScript).new())
 	if DevHooks.has("tw-finish"):  # dev: plays the 100% film (tools/tw_finish_preview.gd)
 		host.add_child((load("res://tools/tw_finish_preview.gd") as GDScript).new())
+	if DevHooks.has("tw-answer"):  # dev: the end of the story (tools/tw_answer_preview.gd)
+		host.add_child((load("res://tools/tw_answer_preview.gd") as GDScript).new())
 	return node
 
 

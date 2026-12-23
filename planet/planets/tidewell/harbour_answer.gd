@@ -36,12 +36,13 @@ func _process(delta: float) -> void:
 		use.register(tower, 2.2, _prompt, answer, open)
 
 
-## Whether the card asks for the reply now.
+## Whether the story has come to the reply. The saved step decides, not what the card shows: a trip
+## home or a side base can hold the card for a while.
 func open() -> bool:
 	if GameState.flags.get(FLAG, false):
 		return false
 	var steps: Objectives = get_parent().get("objectives") as Objectives
-	return steps != null and steps.current().get("id") == STEP
+	return steps != null and steps.step < steps.chain.size() and steps.chain[steps.step].get("id") == STEP
 
 
 func _prompt() -> String:
