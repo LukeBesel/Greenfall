@@ -283,14 +283,21 @@ func _mouse(button: MouseButton) -> InputEventMouseButton:
 	return e
 
 
+## A new event is for controller number 0 alone, and the map keeps that: with another pad, a wheel or
+## a virtual device on 0, the player's own (1 or more) only moved the focus and pressed nothing.
+const ANY_PAD: int = -1
+
+
 func _joy(button: JoyButton) -> InputEventJoypadButton:
 	var e := InputEventJoypadButton.new()
+	e.device = ANY_PAD
 	e.button_index = button
 	return e
 
 
 func _axis(axis: JoyAxis, value: float) -> InputEventJoypadMotion:
 	var e := InputEventJoypadMotion.new()
+	e.device = ANY_PAD
 	e.axis = axis
 	e.axis_value = value
 	return e
@@ -642,6 +649,8 @@ func _quiet_keys_yield() -> void:
 func _set_events(action: String, evs: Array[InputEvent]) -> void:
 	InputMap.action_erase_events(action)
 	for ev: InputEvent in evs:
+		if is_pad_event(ev):
+			ev.device = ANY_PAD  # a button picked in Controls, or read from the file
 		InputMap.action_add_event(action, ev)
 	var same: bool = evs.size() == (_defaults[action] as Array).size()
 	if same:

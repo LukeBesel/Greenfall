@@ -606,6 +606,8 @@ func _patch_yaw(patch: Node3D) -> float:
 
 func _pad() -> int:
 	var pads: Array[int] = Input.get_connected_joypads()
+	if Settings.last_pad_device in pads:
+		return Settings.last_pad_device
 	return pads[0] if not pads.is_empty() else -1
 
 
