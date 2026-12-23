@@ -32,6 +32,8 @@ func _ready() -> void:
 	_skip_at = DevHooks.get_f("finish-skip", -1.0)
 	_free_at = DevHooks.get_f("finish-free", -1.0)
 	_again = DevHooks.has("finish-twice")
+	if DevHooks.has("finish-calm"):  # the film with Reduced motion on (not saved)
+		Settings.reduced_motion = true
 	_play_cam = _cam
 
 

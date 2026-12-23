@@ -1115,8 +1115,9 @@ func _animals(dt: float) -> void:
 			var p: Vector3 = shore_point(lerpf(a0, a1, fk), d)
 			var q: Vector3 = shore_point(lerpf(a0, a1, fk + 0.02), d)
 			var way: Vector3 = (q - p) * Vector3(1, 0, 1)
-			if fk < 0.995 and way.length() > 0.001:
+			if way.length() > 0.001:  # also once it stands: a jump in time must not lose it
 				_fox.transform = Transform3D(Basis.looking_at(way, Vector3.UP).scaled(Vector3.ONE * _p("fox_size", 1.25)), p)
+			if fk < 0.995:
 				_fox.play("Walk")
 			else:
 				_fox.play("Idle", 1.0, 0.6)

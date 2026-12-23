@@ -29,7 +29,7 @@ extends Node3D
 ##   --rime-finish-skip=S / --rime-finish-pause=S (dev: Esc / Space S film seconds in)
 ##   --rime-finish-stills=3,9.5 --rime-finish-out=/abs/DIR (dev: single pictures, then it ends)
 ##   --rime-finish-look (dev: after a load, Lumi by the restored water, looking across it)
-##   --rime-finish-probe[=quit] (dev, headless is fine: after the film prints PASS / FAIL lines:
+##   --rime-finish-probe[=quit] (dev, headless is fine unless --rime-finish-out=DIR asks for DIR/world.png: after the film prints PASS / FAIL lines:
 ##   is the water one stretch, and does the rim stop Lumi, driven with real key presses from both
 ##   sides, and let him walk away; add --orbit-hop=K --hop-skip for base K)
 
@@ -1472,6 +1472,19 @@ func _probe() -> void:
 		return
 	var p: Patch = lumi
 	await get_tree().create_timer(2.5).timeout
+	var doc: Node = world.get("doc_view") if is_instance_valid(world) else null
+	for i: int in 24:  # the note for 100% opens about now: close it, as a player would
+		if doc and bool(doc.get("is_open")):
+			doc.call("close_doc")
+			await get_tree().create_timer(1.0).timeout
+			break
+		await get_tree().create_timer(0.5).timeout
+	if DevHooks.has("rime-finish-out"):  # a picture of the water as it stays, over Lumi's shoulder
+		var pm: Vector3 = _path_at(_len * 0.5)
+		p.place_on_sphere(_o + _fb * Vector3(pm.x + _side * (_half_width(_len * 0.5) + 9.0), pm.y + 0.5, _len * 0.5), _fb * Vector3(-_side, 0, 0))
+		await get_tree().create_timer(4.0).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(DevHooks.get_s("rime-finish-out", "/tmp") + "/world.png")
 	var s_mid: float = _len * 0.45
 	var c: Vector3 = _path_at(s_mid)
 	var hw: float = _half_width(s_mid)
