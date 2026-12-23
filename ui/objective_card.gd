@@ -19,7 +19,8 @@ const ACCENT := Color("#ffbf57")
 const ICE := Color("#79e9f7")
 const PAPER := Color("#f4fbff")
 const SECONDARY := Color("#b3cdd8")
-const WHY := Color(0.78, 0.8, 0.79)
+const WHY := Color("#d3dfe4")
+const OPEN := Color(0.475, 0.914, 0.969, 0.36)  ## a mark still to be earned: seen at a glance over any street
 const HINT := Color(1.0, 0.82, 0.45)  # [v3clear] a situation hint (amber)
 const WHY_S: float = 8.0
 const CHAPTER := ICE  # [chapters] the accent, quieter
@@ -33,6 +34,7 @@ var objectives: Objectives
 var _cap: Label
 var _chapter: Label  # [chapters]
 var _chapter_locale: String = ""
+var _way: Label  # both parts of a later planet's way onward (Objectives.way_label)
 var _pic: StepIcons.Picture
 var _count: Label
 var _title: Label
@@ -133,13 +135,22 @@ static func quiet_frame(panel: PanelContainer) -> void:
 		var h := panel.size.y
 		if w < 16.0 or h < 16.0:
 			return
-		var end := 9.0
-		var path := PackedVector2Array([Vector2.ZERO, Vector2(w, 0), Vector2(w, h - end), Vector2(w - end, h), Vector2(0, h)])
-		panel.draw_colored_polygon(path, Color(PLATE, PLATE_ALPHA))
-		var light := LumiStyle.hud_light()
-		path.append(path[0])
-		panel.draw_polyline(path, Color(light, 0.3 * PLATE_ALPHA), 1.0, true)
-		panel.draw_polyline(PackedVector2Array([Vector2(w - 30, h), Vector2(w - end, h), Vector2(w, h - end)]), light, 2.0, true))
+		plate(panel, Rect2(0, 0, w, h), PLATE_ALPHA))
+
+
+## The plate itself, for boxes that are drawn and not Controls (Juno's Robots view, an arrival title).
+## `light` is the underline; Lumi's own colour when it is left out.
+static func plate(on: CanvasItem, r: Rect2, alpha: float, light: Color = Color.TRANSPARENT) -> void:
+	if light.a <= 0.0:
+		light = LumiStyle.hud_light()
+	var end := 9.0
+	var a := r.position
+	var b := r.end
+	var path := PackedVector2Array([a, Vector2(b.x, a.y), Vector2(b.x, b.y - end), Vector2(b.x - end, b.y), Vector2(a.x, b.y)])
+	on.draw_colored_polygon(path, Color(PLATE, alpha))
+	path.append(path[0])
+	on.draw_polyline(path, Color(light, 0.3 * maxf(alpha, PLATE_ALPHA)), 1.0, true)
+	on.draw_polyline(PackedVector2Array([Vector2(b.x - 30, b.y), Vector2(b.x - end, b.y), Vector2(b.x, b.y - end)]), light, 2.0, true)
 
 
 static func lettering(label: Label, weight: String = "semibold", tracking: int = 0) -> void:
@@ -214,7 +225,8 @@ func _ready() -> void:
 	_pips.draw.connect(_draw_pips)
 	_pips.visible = false
 	prow.add_child(_pips)
-	_count = UITheme.label("", 14, UITheme.CREAM)
+	_count = UITheme.label("", 15, UITheme.CREAM)
+	lettering(_count)
 	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	prow.add_child(_count)
 	_chips = HFlowContainer.new()  # the step's price, one chip per currency
@@ -223,7 +235,7 @@ func _ready() -> void:
 	_chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_chips.visible = false
 	vb.add_child(_chips)
-	_hint = UITheme.label("", 14, HINT)  # [v6story] the situation line
+	_hint = UITheme.label("", 15, HINT)  # [v6story] the situation line
 	lettering(_hint, "semibold")
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.custom_minimum_size = Vector2(tw, 0)
@@ -237,12 +249,18 @@ func _ready() -> void:
 	_hint_row.add_child(_hint_pic)
 	_hint_row.add_child(_hint)
 	vb.add_child(_hint_row)
-	_why = UITheme.label("", 14, WHY)
+	_why = UITheme.label("", 15, WHY)
 	lettering(_why, "semibold")
 	_why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_why.visible_characters_behavior = TextServer.VC_CHARS_BEFORE_SHAPING
 	_why.custom_minimum_size = Vector2(tw, 0)
 	vb.add_child(_why)
+	_way = UITheme.label("", 13, CHAPTER)
+	lettering(_way, "semibold")
+	_way.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_way.custom_minimum_size = Vector2(tw, 0)
+	_way.visible = false
+	vb.add_child(_way)
 	_reward_row = HBoxContainer.new()
 	_reward_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_reward_row.add_theme_constant_override("separation", 4)
@@ -263,7 +281,7 @@ func _ready() -> void:
 func show_scale_hint(eligible: bool) -> void:
 	scale_hint.visible = eligible and not _busy and substep.is_empty()
 	if scale_hint.visible:
-		scale_hint.text = tr("Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count.")
+		scale_hint.text = tr("Optional 9/10 · Carry one bale to the scale. Haul Bugs don’t count.")
 
 
 func bind(o: Objectives) -> void:
@@ -436,7 +454,7 @@ func _yard_sale_hint() -> String:
 	if not is_instance_valid(scale) or not scale.is_visible_in_tree() or not scale.is_physics_processing():
 		return ""
 	if Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0 and HexSalvage.per_hex() > 0.0:
-		return tr("Clean new hexes for Parts. Sell bales for cubes.") if Currencies.local_is_cubes() \
+		return tr("Clean new hexes for Parts. Burn bales for cubes.") if Currencies.local_is_cubes() \
 			else tr("Clean new hexes for Parts.") + " " + Objectives.sell_tip()
 	return Objectives.sell_tip()
 
@@ -455,7 +473,7 @@ func _bridge_preview() -> String:
 	var crossing := town.crossing_task()
 	match crossing.get("id"):
 		"wend_approach":
-			return tr("Next · Wend Bridge (%d / %d west bank blocks)") % [crossing.have, crossing.need]
+			return tr("Next · Wend Bridge (%d / %d west bank hexes)") % [crossing.have, crossing.need]
 		"wend_repair":
 			return tr("Next · Wend Bridge repair (%s)") % Outposts.cost_text(town.cost())
 	return ""
@@ -535,7 +553,7 @@ func _set_texts(def: Dictionary, quoted: Variant = null) -> void:
 		elif Currencies.missing("parts", float(_price.get("parts", 0))) > 0.0:
 			t[1] = tr("Scoop electronics and metal to find Parts.")
 		else:
-			t[1] = tr("Sell bales at the scale for cubes.")
+			t[1] = tr("Carry bales to the scale by the bin for cubes.")
 	elif def.get("id") in ["base2", "wend_repair"] and not pr.is_empty() and _price.is_empty():
 		# Both are one payment. Retain the actual cost when the last
 		# sale arrives, even on a long walk to the breaker. Let the
@@ -914,6 +932,8 @@ func _look(delta: float) -> void:
 	_fit_title()
 	var brief := Hotbar.radio_active()
 	_chapter.visible = not brief and expanded() and _chapter.text != ""
+	_way.text = Objectives.way_label() if expanded() and not brief else ""
+	_way.visible = _way.text != ""
 	# The completion tick and fade can overlap a fresh transmission too.
 	if brief and _busy:
 		_why.visible = false
@@ -1066,8 +1086,8 @@ func _fill_chips() -> void:
 func _draw_pips() -> void:
 	var lit := ACCENT.lerp(UITheme.GREEN, _flash)
 	for i: int in _pip_n:
-		var col := lit if i < _pip_have or _flash > 0.0 else Color(ICE, 0.25)
-		_pips.draw_rect(Rect2(17 * i, _pips.size.y * 0.5 - 2, 14, 4), col)
+		var col := lit if i < _pip_have or _flash > 0.0 else OPEN
+		_pips.draw_rect(Rect2(20 * i, _pips.size.y * 0.5 - 3, 17, 6), col)
 
 
 ## The expanded survey count can leave only 48 pixels for ten segments.
@@ -1091,12 +1111,12 @@ func _draw_bar() -> void:
 		var stride := (w + gap) / _bank_slots
 		for i: int in _bank_slots:
 			var rect := Rect2(i * stride, y, stride - gap, 6.0)
-			_bar.draw_rect(rect, ACCENT if i < _bank_done else Color(ICE, 0.17))
+			_bar.draw_rect(rect, ACCENT if i < _bank_done else OPEN)
 			if i == _bank_done and _bank_work > 0.0:
 				rect.size.x *= _bank_work
 				_bar.draw_rect(rect, ICE)
 		return
-	_bar.draw_rect(Rect2(0, y, w, 6.0), Color(1, 1, 1, 0.16))
+	_bar.draw_rect(Rect2(0, y, w, 6.0), OPEN)
 	_bar.draw_rect(Rect2(0, y, w * clampf(_shown if _flash <= 0.0 else 1.0, 0.0, 1.0), 6.0), ACCENT.lerp(UITheme.GREEN, _flash))
 
 
@@ -1118,7 +1138,7 @@ class CostChip extends HBoxContainer:
 		vb.add_theme_constant_override("separation", 1)
 		vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(vb)
-		_l = UITheme.label("", 14, HINT)
+		_l = UITheme.label("", 15, HINT)
 		vb.add_child(_l)
 		_line = Control.new()
 		_line.custom_minimum_size = Vector2(0, 3)

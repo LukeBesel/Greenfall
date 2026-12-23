@@ -7,6 +7,7 @@ extends RefCounted
 ## and the planet still plays.
 
 const OUTSKIRTS_PATH := "res://planet/planets/rime/rime_outskirts.gd"
+const TALES_PATH := "res://planet/planets/rime/tales/tales.gd"
 const FINISH_PATH := "res://planet/planets/rime/rime_finish.gd"
 
 
@@ -20,7 +21,12 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	if not ResourceLoader.exists(OUTSKIRTS_PATH):
 		return null
 	var script: GDScript = load(OUTSKIRTS_PATH)
-	return script.build(host, ctx)
+	var land: Node3D = script.build(host, ctx)
+	if land != null:  # the story chapters with a play of their own (tales/tales.gd)
+		var tales: Node3D = (load(TALES_PATH) as GDScript).new()
+		tales.call("setup", ctx, land)
+		host.add_child(tales)
+	return land
 
 
 ## A Rime whose moment has played keeps its opened water and wider aurora: laid again each time

@@ -352,6 +352,8 @@ func can_hop() -> bool:
 	var sled: HoverSled = get_node_or_null("HoverSled") as HoverSled
 	if sled != null and sled.mounted:
 		return false
+	if has_meta("aboard"):
+		return false  # at the wheel of Tidewell's mail boat, or at its crane's lever
 	if _water_at(global_position) and not can_hover_water():
 		return false
 	return true

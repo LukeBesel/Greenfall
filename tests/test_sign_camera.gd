@@ -89,3 +89,31 @@ func test_a_hidden_layers_sign_does_not_hold_the_camera() -> void:
 	for k: int in 60:
 		cam.update_camera(1.0 / 60.0)
 	assert_false(is_finite(cam._shelter_reach), "no panel in reach")
+
+
+## The ship runs up on the pad and leaves over the street: the sign stood between it and the camera.
+func test_the_departing_ship_is_not_behind_the_yard_sign() -> void:
+	var d: StreetDressing = await _yard(1)
+	var board: AABB = _board(d, 1)
+	var ship := SphereCam.ChaseFocus.new()
+	add_child_autofree(ship)
+	ship.global_position = Vector3(d._sign_x, R + 2.0, 0)
+	var cam := SphereCam.new()
+	cam.surface = SphereSurface.new(R)
+	cam.target = ship
+	cam.max_distance = 40.0
+	add_child_autofree(cam)
+	cam.set_process(false)
+	cam.distance = 16.0
+	cam.pitch = -0.13
+	await wait_physics_frames(3)
+	for on: bool in [false, true]:
+		ship.boards = on
+		cam.reset_frame(Vector3(0, 0, 1))
+		for k: int in 60:
+			cam.update_camera(1.0 / 60.0)
+		var eye: Vector3 = d.to_local(cam.camera.global_position)
+		if on:
+			assert_gt(eye.z, board.get_center().z, "in front of the board")
+		else:
+			assert_lt(eye.z, board.get_center().z, "the case: 16 m back is behind it")

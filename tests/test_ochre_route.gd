@@ -67,6 +67,9 @@ func _plain(t: String, what: String) -> void:
 
 
 func _stat_ok(key: String, id: String) -> void:
+	if key.begins_with("ochre_m_"):  # a side moment counts its own parts
+		assert_true(FileAccess.file_exists("res://planet/planets/ochre/moments/ochre_moment_%s.gd" % key.trim_prefix("ochre_m_")), "%s: %s" % [id, key])
+		return
 	var src: String = str(GoalAudit.SOURCES.get(key, OWN_STATS.get(key, LAMPS if key.begins_with("ochre_road_") or key == OchreLampLine.TOTAL else (HAUL if key.begins_with("ochre_haul_") or key.begins_with("ochre_load_") or key == "ochre_garden" else ""))))
 	assert_ne(src, "", "%s: the stat %s has a writer" % [id, key])
 	assert_false(src.begins_with("closed"), "%s: the stat %s is still written (%s)" % [id, key, src])
@@ -174,9 +177,10 @@ func test_the_order_other_parts_of_the_game_lean_on() -> void:
 	assert_eq(ids[1], "tower", "WREN's tower is second: she is silent until it stands")
 	assert_eq(ids[2], "ochre_sam_1", "a first find by the pad, before the first flight")
 	assert_eq(ids[3], "hub_fly_2")
-	assert_eq(ids.back(), "ochre_garden", "the story ends with load 42 delivered")
+	assert_eq(ids.back(), "ochre_exit", "the way onward opens once load 42 is delivered")
+	assert_eq(str(Homeward.leave_def(Homeward.planet_index("ochre"))["story"]), "ochre_exit", "and never before: its share alone is not enough")
 	assert_eq(ids.find(OchreLastHaul.FIRST_STEP), ids.find("ochre_switch") + 1, "OH-7 calls when the lamps are lit")
-	assert_eq(ids.find(OchreLampLine.FIRST_STEP), ids.find("ochre_exit") + 1, "the lamps come after the way onward opens")
+	assert_eq(ids.find(OchreLampLine.FIRST_STEP), ids.find("hub_wake_8") + 1, "the lamps come once every base is awake")
 	assert_eq(float(_chain()[ids.find("ochre_exit")]["target"]), Homeward.leave_pct(Homeward.planet_index("ochre")), "at the planet's leave share")
 	assert_true(Objectives.offers_survey_flight(_chain()[ids.find("ochre_power")]))
 	# Something new to do between the marks: a cleaning share is never followed by another one.
@@ -191,9 +195,12 @@ func test_the_order_other_parts_of_the_game_lean_on() -> void:
 func test_cleaning_milestones_only_go_up() -> void:
 	var last: float = 0.0
 	for d: Dictionary in _chain() + _goals():
+		if str(d["id"]) == "ochre_pct_20":
+			last = 0.15  # the goals start again below the exit's 25%: these two already hold and are paid quietly
 		if str(d.get("type", "")) == "planet_pct":
 			assert_gt(float(d["target"]), last, "%s is further than the one before" % str(d["id"]))
-			assert_lte(float(d["target"]) - last, 0.051, "%s: never more than 5%% to the next mark" % str(d["id"]))
+			if str(d["id"]) != "ochre_exit":  # two chapters lie before it, and the ground gets clean on the way
+				assert_lte(float(d["target"]) - last, 0.051, "%s: never more than 5%% to the next mark" % str(d["id"]))
 			last = float(d["target"])
 	assert_eq(last, 1.0, "the last mark is the whole planet")
 	var hexes: float = 0.0
@@ -201,6 +208,22 @@ func test_cleaning_milestones_only_go_up() -> void:
 		if str(d2.get("key", "")) == "hexes_cleaned":
 			assert_gt(float(d2["target"]), hexes)
 			hexes = float(d2["target"])
+
+
+func test_the_card_asks_for_every_side_moment_with_its_own_number_of_parts() -> void:
+	var asked: Array = []
+	for g: Dictionary in _goals():
+		if g.get("trail") == "moment":
+			var id: String = g["moment"]
+			var m: OchreMoment = autofree((load(OchreMoments.DIR + "ochre_moment_%s.gd" % id) as GDScript).new())
+			m.id = id
+			assert_eq(str(g["key"]), m.stat(), id)
+			assert_eq(int(g["target"]), m.parts(), "%s: all its parts, no more than it has" % id)
+			asked.append(id)
+	asked.sort()
+	var all: Array = Array(OchreMoments.ALL).duplicate()
+	all.sort()
+	assert_eq(asked, all)
 
 
 func test_capped_marks_name_the_tool_they_wait_for() -> void:
@@ -339,7 +362,7 @@ func test_merged_chapters_put_every_step_in_the_right_one() -> void:
 	assert_eq(Chapters.list("ochre"), Economy.read_json(OWN + "chapters.json")["chapters"], "the merged block is the one written here")
 	var steps: Array = _ids(_chain())
 	var want: Dictionary = {"ochre_depot": 0, "tower": 0, "hub_wake_2": 1, "ochre_sifter": 2, "ochre_hex20": 2, "hub_wake_3": 3,
-		"ochre_green": 3, "hub_fly_4": 4, "ochre_power": 4, "hub_wake_6": 5, "ochre_charge": 5, "hub_wake_8": 6, "ochre_exit": 6,
+		"ochre_green": 3, "hub_fly_4": 4, "ochre_power": 4, "hub_wake_6": 5, "ochre_charge": 5, "hub_wake_8": 6, "ochre_exit": 9,
 		"ochre_lamp_1": 7, "ochre_road_bench": 7, "ochre_base5": 8, "ochre_switch": 8, "ochre_haul_call": 9, "ochre_garden": 9}
 	for id: String in want:
 		assert_eq(Chapters.of_step(steps.find(id), steps, "ochre"), int(want[id]), "%s is in chapter %d" % [id, int(want[id]) + 1])
