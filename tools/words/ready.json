@@ -1,4 +1,20 @@
 {
+ "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later.": {
+  "de": "%s gilt vorerst als zu %d%% sauber. Für den Rest brauchst du %s von %s. Müll, den du räumst, zählt später trotzdem.",
+  "es": "Por ahora, %s cuenta como limpio al %d%%. Para el resto hace falta %s de %s. La basura que quites contará más adelante.",
+  "fr": "Pour l'instant, %s compte comme propre à %d%%. Pour le reste, il faut %s de %s. Les déchets que tu enlèves compteront plus tard.",
+  "ja": "%sのきれいさは、今は%d%%までしか数えられない。残りには%sが必要（%s）。今片づけたゴミも、あとで数に入る。",
+  "pt_BR": "Por enquanto, %s conta como %d%% limpo. O resto precisa de %s de %s. O lixo que você limpar ainda vai contar depois.",
+  "zh_CN": "%s目前最多算作 %d%% 干净。剩下的需要%s（%s）。你清掉的垃圾以后仍会计入。"
+ },
+ "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.": {
+  "de": "%s ist sauber, also fahren die Roboter weiter nach %s. Ab jetzt ziehen fertige Teams dorthin, wo noch Müll liegt.",
+  "es": "%s ya está limpia, así que sus robots van a %s. Desde ahora, los equipos que terminan van adonde queda basura.",
+  "fr": "%s est propre, alors ses robots partent pour %s. Désormais, les équipes qui ont fini vont là où il reste des déchets.",
+  "ja": "%sがきれいになったので、ロボットたちは%sへ向かう。これからは、仕事を終えた仲間がゴミの残る場所へ行く。",
+  "pt_BR": "%s está limpa, então seus robôs vão para %s. De agora em diante, as equipes que terminam vão para onde ainda há lixo.",
+  "zh_CN": "%s已经干净，那里的机器人会前往%s。从现在起，完工的队伍会去还有垃圾的地方。"
+ },
  "14 robots": {
   "de": "14 Roboter",
   "es": "14 robots",
@@ -222,6 +238,14 @@
   "ja": "ジグザグの線路がレンガの土手を登る。貨車もまだ載っている。",
   "pt_BR": "Trilhos em zigue-zague sobem o barranco de tijolos, ainda com vagões.",
   "zh_CN": "之字形的铁轨爬上砖坡，车厢还停在上面。"
+ },
+ "All clean here. Next, get %s on %s.": {
+  "de": "Hier ist alles sauber. Hol dir als Nächstes %s auf %s.",
+  "es": "Aquí está todo limpio. Ahora consigue %s en %s.",
+  "fr": "Tout est propre ici. Maintenant, obtiens %s sur %s.",
+  "ja": "ここはすっかりきれいだ。次は%sを手に入れよう（%s）。",
+  "pt_BR": "Está tudo limpo aqui. Agora consiga %s em %s.",
+  "zh_CN": "这里全都干净了。接下来去取得%s（%s）。"
  },
  "All eight bases are awake, and WREN has a fix on the call.": {
   "de": "Alle acht Basen sind wach, und WREN hat den Ruf geortet.",
@@ -2047,13 +2071,13 @@
   "pt_BR": "Os hexágonos limpos pelas suas equipes e pelos Dredger também contam.",
   "zh_CN": "队伍和 Dredger 清理的六角格也算。"
  },
- "His dust goggles are under the trash here, near the spring.": {
-  "de": "Seine Staubbrille liegt hier unter dem Müll, nahe bei der Quelle.",
-  "es": "Sus gafas antipolvo están aquí, bajo la basura, cerca del manantial.",
-  "fr": "Ses lunettes anti-poussière sont ici, sous les déchets, près de la source.",
-  "ja": "彼の防塵ゴーグルは、このあたり、泉の近くのゴミの下にある。",
-  "pt_BR": "Os óculos contra poeira dele estão aqui, debaixo do lixo, perto da nascente.",
-  "zh_CN": "他的防尘护目镜就在这里，泉水附近的垃圾下面。"
+ "His dust goggles are under the trash at Spring Terraces.": {
+  "de": "Seine Staubbrille liegt unter dem Müll an den Quellterrassen.",
+  "es": "Sus gafas antipolvo están bajo la basura en las Terrazas del Manantial.",
+  "fr": "Ses lunettes anti-poussière sont sous les déchets, aux Terrasses de la source.",
+  "ja": "彼の防塵ゴーグルは、泉の段々畑のゴミの下にある。",
+  "pt_BR": "Os óculos contra poeira dele estão debaixo do lixo nos Terraços da nascente.",
+  "zh_CN": "他的防尘护目镜在泉水梯田那里，埋在垃圾下面。"
  },
  "His lunch tin is under the trash near the depot.": {
   "de": "Seine Brotdose liegt unter dem Müll beim Depot.",
@@ -2063,13 +2087,13 @@
   "pt_BR": "A marmita dele está debaixo do lixo, perto do depósito.",
   "zh_CN": "他的饭盒就在仓库附近的垃圾下面。"
  },
- "His shift tally is under the trash here, near the wheel.": {
-  "de": "Seine Schichtmarke liegt hier unter dem Müll, nahe beim Rad.",
-  "es": "Su chapa de turno está aquí, bajo la basura, cerca de la rueda.",
-  "fr": "Son jeton de pointage est ici, sous les déchets, près de la roue.",
-  "ja": "彼の入坑札は、このあたり、車輪の近くのゴミの下にある。",
-  "pt_BR": "A plaqueta de turno dele está aqui, debaixo do lixo, perto da roda.",
-  "zh_CN": "他的下井牌就在这里，轮子附近的垃圾下面。"
+ "His shift tally is under the trash at the Fallen Wheel.": {
+  "de": "Seine Schichtmarke liegt unter dem Müll am Gefallenen Rad.",
+  "es": "Su chapa de turno está bajo la basura en la Rueda Caída.",
+  "fr": "Son jeton de pointage est sous les déchets, à la Roue tombée.",
+  "ja": "彼の入坑札は、倒れた大車輪のゴミの下にある。",
+  "pt_BR": "A plaqueta de turno dele está debaixo do lixo na Roda Caída.",
+  "zh_CN": "他的下井牌在倒下的巨轮那里，埋在垃圾下面。"
  },
  "Home on Rime. The camp, the workbench and the first robots.": {
   "de": "Deine Basis auf Rime. Das Lager, die Werkbank und die ersten Roboter.",
@@ -2694,6 +2718,38 @@
   "ja": "泉のドームを開けよう。Ochreの最初の緑は水辺から始まる。",
   "pt_BR": "Abra a Cúpula da nascente. O primeiro verde de Ochre começa na água.",
   "zh_CN": "打开泉水穹顶。Ochre 的第一片绿色从水边开始。"
+ },
+ "Or clean on. It counts once you have %s from %s.": {
+  "de": "Oder putz weiter. Es zählt, sobald du %s von %s hast.",
+  "es": "O sigue limpiando. Contará cuando tengas %s de %s.",
+  "fr": "Ou continue de nettoyer. Cela comptera quand tu auras %s de %s.",
+  "ja": "掃除を続けてもいい。%s（%s）を手に入れると数に入る。",
+  "pt_BR": "Ou continue limpando. Vai contar quando você tiver %s de %s.",
+  "zh_CN": "也可以继续清理。得到%s（%s）后就会计入。"
+ },
+ "Or clean on. The map marks what is still dirty.": {
+  "de": "Oder putz weiter. Die Karte zeigt, was noch schmutzig ist.",
+  "es": "O sigue limpiando. El mapa marca lo que aún está sucio.",
+  "fr": "Ou continue de nettoyer. La carte indique ce qui est encore sale.",
+  "ja": "掃除を続けてもいい。まだ汚れている場所は地図に出ている。",
+  "pt_BR": "Ou continue limpando. O mapa marca o que ainda está sujo.",
+  "zh_CN": "也可以继续清理。地图上标出了还脏的地方。"
+ },
+ "Or clean on. Your crews go where trash is left.": {
+  "de": "Oder putz weiter. Deine Teams gehen dorthin, wo noch Müll liegt.",
+  "es": "O sigue limpiando. Tus equipos van adonde queda basura.",
+  "fr": "Ou continue de nettoyer. Tes équipes vont là où il reste des déchets.",
+  "ja": "掃除を続けてもいい。仲間たちはゴミの残る場所へ向かう。",
+  "pt_BR": "Ou continue limpando. Suas equipes vão para onde ainda há lixo.",
+  "zh_CN": "也可以继续清理。你的队伍会去还有垃圾的地方。"
+ },
+ "Or first start a crew at %s. The rocket goes there.": {
+  "de": "Oder stell zuerst ein Team in %s auf. Die Rakete fliegt dorthin.",
+  "es": "O forma antes un equipo en %s. El cohete va hasta allí.",
+  "fr": "Ou forme d'abord une équipe à %s. La fusée y va.",
+  "ja": "先に%sで仲間を集めてもいい。ロケットで行ける。",
+  "pt_BR": "Ou monte antes uma equipe em %s. O foguete vai até lá.",
+  "zh_CN": "也可以先在%s组建队伍。火箭能到那里。"
  },
  "Pick up 50 pieces of trash": {
   "de": "Heb 50 Stück Müll auf",
