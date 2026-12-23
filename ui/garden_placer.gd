@@ -316,11 +316,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var used: bool = true
 	if event.is_action_pressed("interact"):
-		try_place()
+		if MenuNav.pressed(event, "interact"):  # once a pull, also on a trigger
+			try_place()
 	elif event.is_action_pressed("cube"):
-		rot = (rot + 1) % 4
-		Audio.play("click", 1.3, -8.0)
-		_refresh()
+		if MenuNav.pressed(event, "cube"):
+			rot = (rot + 1) % 4
+			Audio.play("click", 1.3, -8.0)
+			_refresh()
 	elif event.is_action_pressed("tool_water"):
 		sel = wrapi(sel + 1, 0, Decor.type_ids().size())
 		Audio.play("click", 1.0, -8.0)
