@@ -564,3 +564,21 @@ func test_shower_stays_upright_on_both_banks_and_after_a_world_change() -> void:
 		assert_eq(mat.billboard_mode, BaseMaterial3D.BILLBOARD_ENABLED)
 		assert_gt(mat.distance_fade_min_distance, 2.0)
 		assert_gt(mat.distance_fade_max_distance, mat.distance_fade_min_distance)
+
+
+class QuietWorld extends Node3D:
+	var launching: bool = false
+
+
+## An event's clock ran on behind the ending film, so it was over before anybody saw it.
+func test_the_event_clock_waits_for_a_story_film() -> void:
+	var ev := WorldEvents.new()
+	autofree(ev)
+	var w := QuietWorld.new()
+	add_child_autofree(w)
+	ev.world = w
+	assert_false(ev._paused())
+	var film := Node.new()
+	film.add_to_group(StoryScene.FILMS)
+	add_child_autofree(film)
+	assert_true(ev._paused())

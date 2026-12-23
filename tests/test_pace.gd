@@ -92,6 +92,17 @@ func test_first_dump_covers_only_the_guided_chest_shortfall() -> void:
 	assert_false(GameState.can_afford("cubes", price), "the second dump is an ordinary sale")
 
 
+func test_only_a_real_load_ticks_the_fill_the_bin_goal() -> void:
+	GameState.flags = {"tutorial_step": Tutorial.STEPS.size()}
+	GameState.stats = {}
+	assert_eq(Pace._finish_dump(1.0, 0.1), 1.0)
+	assert_eq(GameState.stats["junk_dumps"], 1.0, "the very first unload always counts")
+	assert_eq(Pace._finish_dump(1.0, 0.1), 1.0, "a piece or two still pays")
+	assert_eq(GameState.stats["junk_dumps"], 1.0)
+	Pace._finish_dump(5.0, Pace.COUNTS_FROM)
+	assert_eq(GameState.stats["junk_dumps"], 2.0)
+
+
 func test_first_dump_never_adds_to_an_affordable_chest_or_a_finished_checklist() -> void:
 	var ordinary: float = Pace.dump_value({"paper": 2.0})
 	GameState.flags = {"tutorial_step": 2}

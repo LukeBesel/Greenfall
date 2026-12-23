@@ -44,7 +44,7 @@ class Receipt extends HBoxContainer:
 	func refresh(machine: BotFabricator, st: Dictionary) -> void:
 		var model := str(st.get("cur", ""))
 		var cost: Dictionary = st.get("paid", {})
-		visible = machine.planet_id == "verdance" and not model.is_empty() and not cost.is_empty()
+		visible = BotFabricator.local_orders(machine.planet_id) and not model.is_empty() and not cost.is_empty()
 		if not visible:
 			return
 		price.set_cost(cost)
@@ -264,12 +264,12 @@ func refresh(entry: Button = null) -> void:
 	var status := fab.display_status()
 	_status.text = status.line
 	var st := BotFabricator.state(fab.planet_id)
-	var waiting := fab.queue() if fab.planet_id == "verdance" else []
+	var waiting := fab.queue() if BotFabricator.local_orders(fab.planet_id) else []
 	var next := str(waiting[0]) if not waiting.is_empty() else ""
 	# A manual order survives a zero share or a disappearing job. Explain
 	# where to cancel while there's still time, even if the line lacks funds.
 	var overrides_mix := next != "" and (fab.weight(next) == 0 or not fab._has_work(next))
-	var full := fab.planet_id == "verdance" and fab.fleet_size() + int(st.cur != "") >= fab.cap_now()
+	var full := BotFabricator.local_orders(fab.planet_id) and fab.fleet_size() + int(st.cur != "") >= fab.cap_now()
 	if full and next == "" and (st.cur == "" or fab.shuttle_on()):
 		_help.text = full_help(fab, status)
 	elif fab.shuttle_on() and not full:

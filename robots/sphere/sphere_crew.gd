@@ -60,6 +60,11 @@ var far_every: float = 0.25
 var far_turns: int = 4
 ## [X005] Past this many far robots per turn, more turns (up to FAR_TURNS_MAX). 0: fixed far_turns.
 var far_per_turn: int = 240
+## A far cleaner on a tile with no real pieces is stepped when its tile or hopper is due to
+## finish, and at least this often (_far_work_wait). far_every or less: every far step, as before.
+var far_work_every: float = 2.0
+const FAR_WORK_CREW: int = 500
+const FAR_WORK_MAX_S: float = 8.0
 const FAR_TURNS_MAX := 16
 var units: Array[Dictionary] = []
 var bales: Array[Dictionary] = []  # {id, cell, value, claimed}
@@ -144,6 +149,9 @@ var _next_delivery_fx := 0.0
 var _report_done: bool = false
 var _names: int = 0
 var _near_n: int = 0
+var _near_list: Array[Dictionary] = []  # the robots with a body, in roster order (_promote, _demote)
+var _far_groups: Array[Array] = []  # this round's far groups: the roster by slot % _far_k
+var _far_groups_n: int = 0
 ## Site buildings (SphereObstacles): key -> circles [[dir, radius_m], ...]; cells under them.
 var _site_obs: Dictionary = {}
 var _yard_walls := {}  # hub cell -> obstacle lookup independent of Lumi's position
@@ -217,13 +225,27 @@ func set_banks(shore_version: int, town: Bellford) -> void:
 
 # --- Spawning, queries ----------------------------------------------------------------------
 
+var _smart_for: String = "?"
+var _smart: bool = false
+
+
+## [planet-features] "crew_smarts": the crew habits first made for Verdance (names that never
+## repeat, a driver checking its bale is still there, Scoopies brushing their lane, deliveries
+## that look at each yard's open work). On every planet unless its planet.json says
+## "features": {"crew_smarts": false}. Bellford's crossing and islands stay Verdance's own.
+func smart() -> bool:
+	if _smart_for != planet_id:
+		_smart_for = planet_id
+		_smart = PlanetCfg.has_feature(planet_id, "crew_smarts")
+	return _smart
+
 ## The Bay rolls a name and the Fabricator counts workers. A collision
 ## advances only the suffix, leaving the next roll and roster slot alone.
 ## Explicit names (including repeats in old saves) bypass this check.
 func generated_name(stem: String, serial: int, padded := false) -> String:
 	var pattern := "%s-%02d" if padded else "%s-%d"
 	var candidate := pattern % [stem, serial]
-	if planet_id != "verdance":
+	if not smart():
 		return candidate
 	var used := {}
 	for u: Dictionary in units:
@@ -969,7 +991,7 @@ func hub_robots(hub: int) -> Array[Dictionary]:
 ## hiring advice stops at its threshold. The Bay displays the full count.
 func bales_waiting(hub: int, enough: int = 0) -> int:
 	var n: int = 0
-	for b: Dictionary in bales:
+	for b: Dictionary in hub_bales(hub):
 		if str(b.get("claimed", "")) != "":
 			continue  # A Haul Bug is already on its way.
 		if can_pick_up_bale(hub, int(b["cell"])):
@@ -987,7 +1009,7 @@ func bales_waiting(hub: int, enough: int = 0) -> int:
 ## count these for advice. Orders and dispatch use the crew ledger.
 func first_driver_waiting(hub: int, enough: int = 0) -> int:
 	var waiting := bales_waiting(hub, enough)
-	if (enough > 0 and waiting >= enough) or planet_id != "verdance" or not bale_view:
+	if (enough > 0 and waiting >= enough) or not smart() or not bale_view:
 		return waiting
 	var staffed := hub == hub_cell
 	for u: Dictionary in units:
@@ -2419,34 +2441,43 @@ func tick(delta: float) -> void:
 		_assign_zones()
 	_refresh_swarm_obstacles(delta)
 	_far_turn(delta)
-	for u: Dictionary in units:
-		var near: bool = u["bot"] != null
+	# The robot waiting for Lumi's help does nothing but come into view and leave it.
+	if not rescue.is_empty():
+		var with_body: bool = rescue["bot"] != null
+		if not with_body and _focus_dist(unit_dir(rescue)) < PROMOTE_M and near_count() < max_near:
+			_promote(rescue)
+		elif with_body and _focus_dist(unit_dir(rescue)) > DEMOTE_M:
+			_demote(rescue)
+	# Near robots, in roster order. A frame only touches them and the far group whose turn it
+	# is: walking the whole roster every frame cost 2.6 ms with 3,000 robots.
+	for u: Dictionary in _near_list.duplicate():
 		if is_same(u, rescue):
-			if not near and _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
-				_promote(u)
-			elif near and _focus_dist(unit_dir(u)) > DEMOTE_M:
-				_demote(u)
 			continue
-		if near:
-			var d: float = _focus_dist(unit_dir(u))
-			if d > DEMOTE_M:
-				_demote(u)
-				near = false
-			else:
-				_think(u, delta)
-				_float(u, delta)
-				_update_centre(u)
+		if _focus_dist(unit_dir(u)) > DEMOTE_M:
+			_demote(u)
+		else:
+			_think(u, delta)
+			_float(u, delta)
+			_update_centre(u)
+	if _far_due > 0 and (_far_first == 0 or _far_groups.size() != _far_k or _far_groups_n != units.size()):
+		_group_far()
+	for turn: int in _far_due:
+		for u: Dictionary in _far_groups[(_far_first + turn) % _far_k]:
+			if u["bot"] != null or is_same(u, rescue):
 				continue
-		if _far_due == 0 or (int(u.get("slot", 0)) % _far_k - _far_first + _far_k) % _far_k >= _far_due:
-			continue
-		var far_dt: float = _t - float(u.get("far_t", _t - far_every))
-		u["far_t"] = _t
-		if far_dt <= 0.0:
-			continue
-		SphereCrewSim.advance(u["rec"], far_dt, surface.radius)
-		_think(u, far_dt)
-		if _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
-			_promote(u)
+			# A far cleaner in the middle of a tile waits for its next event (_far_work_wait): its own
+			# clock keeps the time, so the next step hands it all of it.
+			if _t < float(u.get("work_due", 0.0)) and u["mode"] == "work" and int(u["job"]) == int(u["work_job"]) \
+					and not (_near_n < max_near and _focus_dist(unit_dir(u)) < PROMOTE_M):
+				continue
+			var far_dt: float = _t - float(u.get("far_t", _t - far_every))
+			u["far_t"] = _t
+			if far_dt <= 0.0:
+				continue
+			SphereCrewSim.advance(u["rec"], far_dt, surface.radius)
+			_think(u, far_dt)
+			if _focus_dist(unit_dir(u)) < PROMOTE_M and near_count() < max_near:
+				_promote(u)
 	_enforce_budget()
 	if visuals and is_inside_tree():
 		_yard_drive.update(self)
@@ -2469,6 +2500,22 @@ func _far_turn(delta: float) -> void:
 		return
 	_far_acc = 0.0  # as before: the remainder is not carried (each robot's own clock keeps its time)
 	_far_next = (_far_next + _far_due) % _far_k
+
+
+## The roster split into this round's far groups by slot. A robot built during a round joins at
+## the next one; its own clock hands it the time it waited.
+func _group_far() -> void:
+	_far_groups.clear()
+	for i: int in _far_k:
+		_far_groups.append([])
+	for u: Dictionary in units:
+		(_far_groups[int(u.get("slot", 0)) % _far_k] as Array).append(u)
+	_far_groups_n = units.size()
+
+
+## Robots with a body, in roster order.
+func near_units() -> Array[Dictionary]:
+	return _near_list
 
 
 ## Manually advance every robot as a far record (dev and tests: a crew with no frame loop).
@@ -2534,6 +2581,10 @@ func _promote(u: Dictionary) -> void:
 	_float(u, 0.0)
 	u.erase("spd0")
 	_near_n += 1
+	var at: int = _near_list.size()
+	while at > 0 and int(_near_list[at - 1].get("slot", 0)) > int(u.get("slot", 0)):
+		at -= 1
+	_near_list.insert(at, u)
 	SphereBales.dress_cargo(b, (u["carry"] as Array).size(), u.get("manual_info", {}))
 	_show_hopper(u)
 	u["stall_best"] = INF
@@ -2571,8 +2622,13 @@ func _demote(u: Dictionary) -> void:
 	u["rec"] = SphereCrewSim.demote(b)
 	(u["rec"] as Dictionary)["cell"] = keep_cell
 	u["bot"] = null
+	u.erase("work_due")
 	u["far_t"] = _t  # [X005] it thought every frame while near; far time starts now
 	_near_n -= 1
+	for i: int in _near_list.size():
+		if is_same(_near_list[i], u):
+			_near_list.remove_at(i)
+			break
 	if streamer:
 		streamer.remove_centre("bot:" + str(u["name"]))
 
@@ -2835,7 +2891,7 @@ func _arrive(u: Dictionary) -> void:
 				var source: JunkCube = bale_view.cube_of(id) if bale_view else null
 				# In a crowded yard a bale can roll beyond the forks after
 				# dispatch, even between two updates of its street record.
-				if planet_id == "verdance" and bale_view and bale_view.still_owned(id):
+				if smart() and bale_view and bale_view.still_owned(id):
 					var at: Vector3 = surface.up_at(source.global_position) if source else bales[bi].get("dir", Vector3.ZERO)
 					if at != Vector3.ZERO and unit_dir(u).angle_to(at) * surface.radius > ARRIVE_M:
 						bales[bi]["dir"] = at
@@ -2858,6 +2914,7 @@ func _arrive(u: Dictionary) -> void:
 					(u["carry"] as Array).append(float(bales[bi]["value"]))
 					if u["bot"]:
 						SphereBales.collect(u["bot"], (u["carry"] as Array).size(), source, bales[bi].get("info", {}))
+				_unlist_bale(bales[bi])
 				bales.remove_at(bi)
 			u["bale"] = -1
 			u["mode"] = "idle"
@@ -3004,6 +3061,33 @@ func _work(u: Dictionary, dt: float) -> void:
 		_finish_job(u)
 	if float(u["hopper"]) >= _capacity(u):
 		_hopper_full(u)
+	_far_work_wait(u, c)
+
+
+## A record on a tile with no real pieces only changes anything when the tile is done or its
+## hopper is full, so that is when it is stepped next (at the latest after far_work_every, which
+## keeps the tile's level on the map moving). The work is linear in time and the step is handed
+## all the time since the last one, so the tile and the hopper end up where 0.25 s steps put them.
+## Each step writes the cell and wakes everything that listens to it (about 0.1 ms), which is
+## what a crew of thousands could not pay four times a second per robot.
+func _far_work_wait(u: Dictionary, c: int) -> void:
+	u.erase("work_due")
+	if far_work_every <= far_every or u["bot"] != null or u["mode"] != "work" or int(u["job"]) != c:
+		return
+	if field != null and field.materialized[c] == 1:
+		return  # real pieces lie here (Lumi is near): they go one by one, as before
+	var rate: float = CrewRate.unit_rate(str(u["type"]), int(u["tier"]))
+	if rate <= 0.0:
+		return
+	# The tile is done once only a crumb is left (SphereCells.CLEAN_LEFT), not at zero.
+	var left: float = maxf(0.0, junk_left(c) - SphereCells.CLEAN_LEFT) * units_per(c)
+	# Small crews keep far_work_every; past FAR_WORK_CREW far robots the tiles in between are
+	# written less often, so the writes per second stop growing with the crew.
+	var every: float = clampf(far_work_every * float(units.size() - _near_n) / float(FAR_WORK_CREW), far_work_every, maxf(far_work_every, FAR_WORK_MAX_S))
+	var wait: float = minf(every, minf(left, _capacity(u) - float(u["hopper"])) / rate)
+	if wait > far_every:
+		u["work_due"] = _t + wait
+		u["work_job"] = c
 
 
 ## A near robot on a hex with real pieces: it drives to the nearest piece, scoops it (the arm
@@ -3089,7 +3173,7 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	u["pid"] = -1
 	u["hopper"] = float(u["hopper"]) + units
 	_show_hopper(u, pickup)
-	if planet_id == "verdance" and u["type"] == "scoopie":
+	if smart() and u["type"] == "scoopie":
 		_brush_lane(u, c, at, pickup, near)
 	u["log"]["junk"] = float(u["log"]["junk"]) + units
 	if not (cells.is_dirty(c) or water_dirty(c)):
@@ -3715,7 +3799,11 @@ func _shore_of(c: int, hub: int = -1) -> Vector3:
 ## Lumi or a machine took this bale first. Release its driver on that
 ## handoff rather than searching the entire queue every movement tick.
 func bale_taken(bale: Dictionary) -> void:
-	bales.erase(bale)
+	for i: int in bales.size():  # this very bale, not one that looks the same
+		if is_same(bales[i], bale):
+			_unlist_bale(bale)
+			bales.remove_at(i)
+			break
 	if str(bale.get("claimed", "")) == "":
 		return
 	for u: Dictionary in units:
@@ -3811,11 +3899,105 @@ func _east_trip(u: Dictionary, here: int, cap: int) -> EastTrip:
 	return EastTrip.LOCAL
 
 
+## Waiting bales by base, so a driver looks through its own yard's pile and not the planet's
+## (thousands of bales with hundreds of drivers was 17 ms a search). A base's list holds every
+## bale it might fetch and every one lying beside such a bale, in the order of `bales`; the exact
+## rules (can_pick_up_bale, the spread between drivers) are still applied to each. The lists
+## follow `bales` by themselves: new bales are at its end, a removal goes through _unlist_bale
+## (one that did not shows in the count or the last bale), and every list is filled afresh
+## every BALE_LIST_REFRESH_S. Piles up to BALE_LIST_FROM are read whole, as before.
+var _hub_bales: Dictionary = {}  # hub -> Array[Dictionary]
+var _hub_bales_key: Array = []
+var _hub_bales_n: int = 0
+var _hub_bales_last: Dictionary = {}  # the last bale listed
+const BALE_LIST_FROM: int = 200
+var _hub_bales_t: Dictionary = {}  # hub -> crew time its list was last filled from `bales`
+var bale_lists: bool = true  # false: every search reads the whole of `bales`, as before (the bench's control)
+const BALE_LIST_REFRESH_S: float = 10.0
+const BALE_LIST_MARGIN_M: float = 60.0  # past can_haul's reach: the spread and a bale that rolled
+
+
+func hub_bales(hub: int) -> Array:
+	# A pile this small is read whole, exactly as before.
+	if not bale_lists or bales.size() <= BALE_LIST_FROM:
+		_hub_bales.clear()
+		_hub_bales_n = 0
+		return bales
+	var key: Array = [hubs.size(), _surveys.size(), rings, crossing != null, hub_cell]
+	if key != _hub_bales_key or _hub_bales_n > bales.size() or _hub_bales.is_empty():
+		_hub_bales_key = key
+		_hub_bales.clear()
+		_hub_bales_n = bales.size()
+		_hub_bales_last = bales[-1]
+	elif _hub_bales_n < bales.size() or not is_same(_hub_bales_last, bales[-1]):
+		# Appended since the last look: everything after the last bale listed. If that bale is
+		# not where the count says (something was removed as well), start again.
+		if _hub_bales_n > 0 and is_same(bales[_hub_bales_n - 1], _hub_bales_last):
+			for i: int in range(_hub_bales_n, bales.size()):
+				_list_bale(bales[i])
+		else:
+			_hub_bales.clear()
+		_hub_bales_n = bales.size()
+		_hub_bales_last = bales[-1]
+	if _t - float(_hub_bales_t.get(hub, _t)) > BALE_LIST_REFRESH_S:
+		_hub_bales.erase(hub)  # a bale that rolled a long way since it was listed
+	if not _hub_bales.has(hub):
+		# A base nobody asked about yet (or after a rebuild): fill its list from every bale.
+		_hub_bales_t[hub] = _t + fmod(float(hub), BALE_LIST_REFRESH_S)  # not every base in one frame
+		var list: Array[Dictionary] = []
+		for b: Dictionary in bales:
+			if _bale_in_reach(hub, int(b["cell"])):
+				list.append(b)
+		_hub_bales[hub] = list
+	return _hub_bales[hub]
+
+
+func _list_bale(b: Dictionary) -> void:
+	for hub: int in _hub_bales:
+		if _bale_in_reach(hub, int(b["cell"])):
+			(_hub_bales[hub] as Array).append(b)
+
+
+## Every removal from `bales` goes through here, so the lists lose the same bale.
+func _unlist_bale(b: Dictionary) -> void:
+	if _hub_bales.is_empty():
+		return
+	_hub_bales_n -= 1
+	if is_same(b, _hub_bales_last):
+		if bales.size() < 2 or not is_same(bales[-1], b):
+			_hub_bales.clear()  # the marker is lost: the next look starts again
+			return
+		_hub_bales_last = bales[-2]
+	for hub: int in _hub_bales:
+		var list: Array = _hub_bales[hub]
+		for i: int in list.size():
+			if is_same(list[i], b):
+				list.remove_at(i)
+				break
+
+
+## can_haul's reach and a margin, without its land test. Never narrower than can_haul.
+func _bale_in_reach(hub: int, cell: int) -> bool:
+	if hubs.size() <= 1 or grid.distance_m(cell, hub) <= region_m() + 60.0 + BALE_LIST_MARGIN_M:
+		return true
+	if crossing != null and hub == hub_cell:
+		for c: int in grid.cells_around(cell, 3):
+			if crossing.includes(c):
+				return true
+	var survey: Dictionary = _surveys.get(hub, {})
+	if not survey.is_empty():
+		for c: int in grid.cells_around(cell, 3):
+			if survey.has(c):
+				return true
+	return false
+
+
 func _find_haul(u: Dictionary, here: int) -> bool:
 	var carry: Array = u["carry"]
 	var cap := SphereRobotKinds.bale_limit(str(u["type"]), int(u["tier"]))
 	var best: int = -1
 	var best_d: float = INF
+	var pile: Array = bales  # this base's waiting bales, in queue order
 	if carry.size() < cap:
 		# Beside a working scale, finish this pile and unload before
 		# driving to another block, even with space left on the fork.
@@ -3836,33 +4018,34 @@ func _find_haul(u: Dictionary, here: int) -> bool:
 		var oldest_street := -1
 		var before_best := -1
 		var taken: Array[Vector3] = []  # [v6crew] bales other Haul Bugs are going for
-		for o: Dictionary in bales:
+		pile = hub_bales(int(u["hub"]))
+		for o: Dictionary in pile:
 			if str(o["claimed"]) != "" and str(o["claimed"]) != str(u["name"]):
 				if east_due and crossing.east.has(int(o["cell"])):
 					east_due = false
 				taken.append(o.get("dir", grid.centers[int(o["cell"])]))
-		for i: int in bales.size():
-			if str(bales[i]["claimed"]) != "":
+		for i: int in pile.size():
+			if str(pile[i]["claimed"]) != "":
 				continue
-			var bc := int(bales[i]["cell"])
+			var bc := int(pile[i]["cell"])
 			if not can_pick_up_bale(int(u["hub"]), bc):
 				continue
 			if nearby_pad != Vector3.ZERO:
-				var bd: Vector3 = bales[i].get("dir", grid.centers[bc])
+				var bd: Vector3 = pile[i].get("dir", grid.centers[bc])
 				if minf(nearby_pad.angle_to(bd), at.angle_to(bd)) * surface.radius > SPREAD_M:
 					continue
 			# Even a distant driver can target a bale beside Lumi before the next display sync.
-			if bale_view and not bale_view.still_owned(int(bales[i]["id"])):
+			if bale_view and not bale_view.still_owned(int(pile[i]["id"])):
 				continue
 			# Count eligible bales by hex during the ordinary route search.
 			# Each pair holds the first queue position and the available count.
 			if east_due and crossing.east.has(bc):
-				var pile: Vector2i = east_piles.get(bc, Vector2i(i, 0))
-				pile.y += 1
-				east_piles[bc] = pile
-				if pile.y == cap and (oldest_east < 0 or pile.x < oldest_east):
-					oldest_east = pile.x
-			var d: float = _haul_score(u, here, bales[i], carry.size(), taken)
+				var heap: Vector2i = east_piles.get(bc, Vector2i(i, 0))
+				heap.y += 1
+				east_piles[bc] = heap
+				if heap.y == cap and (oldest_east < 0 or heap.x < oldest_east):
+					oldest_east = heap.x
+			var d: float = _haul_score(u, here, pile[i], carry.size(), taken)
 			if d < best_d:
 				best_d = d
 				best = i
@@ -3880,16 +4063,16 @@ func _find_haul(u: Dictionary, here: int) -> bool:
 		# The extra crossing needs four eligible loads and a full, older
 		# pile. Small scattered jobs stay on the ordinary rotation.
 		var enough := trip == EastTrip.OLDER_STREET or bank_count.y >= EAST_BACKLOG_LOADS * cap
-		if enough and oldest_east >= 0 and oldest_east < best and not crossing.east.has(int(bales[best]["cell"])):
+		if enough and oldest_east >= 0 and oldest_east < best and not crossing.east.has(int(pile[best]["cell"])):
 			best = oldest_east
 		elif trip == EastTrip.OLDER_STREET and before_best >= 0:
 			best = before_best
 	if best >= 0:
-		bales[best]["claimed"] = u["name"]
-		u["bale"] = int(bales[best]["id"])
-		if _route_pickup(u, here, bales[best]):
+		pile[best]["claimed"] = u["name"]
+		u["bale"] = int(pile[best]["id"])
+		if _route_pickup(u, here, pile[best]):
 			return true
-		bales[best]["claimed"] = ""
+		pile[best]["claimed"] = ""
 		u["bale"] = -1
 		if carry.is_empty():
 			return false
@@ -4143,6 +4326,8 @@ func from_dict(d: Dictionary) -> void:
 		if u["bot"] != null:
 			_demote(u)
 	units.clear()
+	_near_list.clear()
+	_far_groups.clear()  # no record of the old roster is stepped again
 	tending.from_dict(d.get("tended"))
 	searched.clear()
 	for cell: Variant in d.get("searched", []):

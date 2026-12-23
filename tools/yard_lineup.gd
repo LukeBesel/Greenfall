@@ -33,14 +33,14 @@ const SHOTS: Dictionary = {
 	"botbay_in": [Vector3(140.0, 1.5, -7.2), Vector3(140.0, 1.2, -12.0)],
 	"lockerq": [Vector3(147.6, 1.7, -8.6), Vector3(146.0, 1.1, -12.0)],
 	"bins": [Vector3(0.0, 4.4, -18.0), Vector3(0.0, 0.8, -26.5)],
-	"depot_pad": [Vector3(-1.6, 3.3, -19.6), Vector3(-4.5, 0.5, -25.6)],  # the weigh plate and scale post of bin 2
-	"depot_scale": [Vector3(-2.3, 1.9, -23.4), Vector3(-3.25, 1.3, -26.0)],
-	"depot_back": [Vector3(-1.2, 2.2, -29.2), Vector3(-3.6, 0.9, -26.0)],
 	"bin1": [Vector3(-7.4, 3.0, -17.6), Vector3(-9.9, 0.95, -25.0)],
 	"bin2": [Vector3(-2.4, 3.0, -17.6), Vector3(-4.9, 0.95, -25.0)],
 	"bin3": [Vector3(2.6, 3.0, -17.6), Vector3(0.1, 0.95, -25.0)],
 	"bin4": [Vector3(7.6, 3.0, -17.6), Vector3(5.1, 0.95, -25.0)],
 	"bin5": [Vector3(12.6, 3.0, -17.6), Vector3(10.1, 0.95, -25.0)],
+	"depot_pad": [Vector3(-1.6, 3.3, -19.6), Vector3(-4.5, 0.5, -25.6)],  # the weigh plate and scale post of bin 2
+	"depot_scale": [Vector3(-2.3, 1.9, -23.4), Vector3(-3.25, 1.3, -26.0)],
+	"depot_back": [Vector3(-1.2, 2.2, -29.2), Vector3(-3.6, 0.9, -26.0)],
 	# [v6yard] the rebuilt machines, the picture signs, the pod and the six hub landmarks
 	"baler": [Vector3(70.4, 3.4, 6.2), Vector3(66.2, 1.9, -0.8)],
 	"baler_back": [Vector3(62.0, 3.6, -7.0), Vector3(66.0, 1.8, -1.0)],
