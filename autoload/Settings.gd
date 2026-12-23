@@ -6,6 +6,8 @@ const SETTINGS_PATH: String = "user://settings.cfg"
 signal changed
 ## Emitted when the last input switches between keyboard/mouse and a controller.
 signal input_device_changed(pad: bool)
+## The controller in use went away (its cable, its battery).
+signal pad_lost
 
 ## Gameplay actions the Controls tab can rebind: [action, display name]. All share one input
 ## context (gameplay), so a key used by two of them is a conflict. UI-only actions (ui_tab_*,
@@ -269,6 +271,7 @@ func _on_joy_connection(device: int, connected: bool) -> void:
 	if Input.get_connected_joypads().is_empty():
 		last_input_pad = false
 		input_device_changed.emit(false)
+	pad_lost.emit()
 
 
 func _key(code: Key) -> InputEventKey:
