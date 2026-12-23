@@ -9,7 +9,7 @@ const LOCKED_SHOWN: int = 2
 ## Builds without a picture of their own (ui/item_picture.gd): a drawn one from the goal card.
 const STEP_ICON: Dictionary = {"trash_bin": "bin", "shack": "house", "shuttle": "rocket", "camera_bot": "bot", "glim": "lantern"}
 ## Juno's rows; the others keep the star.
-const GLIM_ICON: Dictionary = {"lantern": "lantern", "scan": "hex", "auto_scan": "hex"}
+const GLIM_ICON: Dictionary = {"light": "lantern", "glow": "lantern", "scan": "hex", "auto": "hex"}
 
 ## How many levels one press buys: 1, 10, or 0 for as many as the player can pay for. The strip
 ## under the row's numbers sets it (ui/bench_amount.gd); each visit to a bench starts at 1.
