@@ -968,7 +968,8 @@ func _home_meter(b: VBoxContainer) -> void:
 	b.add_child(_wrap(StoryArc.format_meter(m), 13, GOLD))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	for pair: Array in [[float(m.x) / float(n.x), Color(1.0, 0.62, 0.3)], [float(m.y) / float(n.y), Color(0.55, 0.85, 1.0)]]:
+	for pair: Array in [[float(m.x) / float(n.x), Color(1.0, 0.62, 0.3), "fuel"], [float(m.y) / float(n.y), Color(0.55, 0.85, 1.0), "power"]]:
+		row.add_child(RoleMark.Icon.new(pair[2], pair[1]))
 		var bar := _bar(clampf(float(pair[0]), 0.0, 1.0), pair[1])
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(bar)

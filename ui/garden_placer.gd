@@ -24,6 +24,7 @@ var _cursor_pos := Vector3.ZERO
 var _ghost: Node3D
 var _ghost_type: String = ""
 var _tiles: MultiMeshInstance3D
+var _crosses: MultiMeshInstance3D  # a cross on each blocked tile, with shapes on
 var _ok_mat: StandardMaterial3D
 var _bad_mat: StandardMaterial3D
 var _tile_mat: StandardMaterial3D
@@ -49,6 +50,7 @@ func _ready() -> void:
 	_tile_mat.no_depth_test = false
 	_build_ui()
 	_root.visible = false
+	Settings.changed.connect(_refresh)
 
 
 static func _ghost_material(c: Color) -> StandardMaterial3D:
@@ -166,6 +168,8 @@ func close() -> void:
 		_ghost_type = ""
 	if _tiles:
 		_tiles.visible = false
+	if is_instance_valid(_crosses):
+		_crosses.visible = false
 	var cam: Object = _cam()
 	cam.set("lens_view", false)  # its key works on the camera, also in here: Juno's button then only ended the lens
 	cam.set("target", _cam_target if is_instance_valid(_cam_target) else world.patch)
@@ -278,6 +282,39 @@ func _draw_tiles(t: String, ok: bool) -> void:
 		if _globe():  # [orbB]
 			p.y = decor.ground_y(p)
 		_tiles.multimesh.set_instance_transform(i, Transform3D(decor.up_basis(p) if _globe() else Basis(), p + Vector3(0, 0.04, 0)))
+	_draw_crosses(not ok and Settings.show_shapes())
+
+
+## The same tiles again, each with a cross lying on it.
+func _draw_crosses(on: bool) -> void:
+	if not is_instance_valid(_crosses):
+		if not on:
+			return
+		_crosses = MultiMeshInstance3D.new()
+		_crosses.name = "GardenCrosses"
+		_crosses.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var bar := PlaneMesh.new()
+		bar.size = Vector2(1.05, 0.1) * Decor.grid()
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for turn: float in [PI * 0.25, -PI * 0.25]:
+			st.append_from(bar, 0, Transform3D(Basis(Vector3.UP, turn), Vector3(0, 0.02, 0)))
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = st.commit()
+		_crosses.multimesh = mm
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.albedo_color = UITheme.CREAM
+		_crosses.material_override = mat
+		_space().add_child(_crosses)
+	_crosses.visible = on
+	if not on:
+		return
+	var tiles: MultiMesh = _tiles.multimesh
+	_crosses.multimesh.instance_count = tiles.instance_count
+	for i: int in tiles.instance_count:
+		_crosses.multimesh.set_instance_transform(i, tiles.get_instance_transform(i))
 
 
 ## Place the selected decoration at the cursor. Returns true if it went down.

@@ -135,15 +135,26 @@ class CostRow extends HBoxContainer:
 	var settled := false  # Past payments remain legible even after the wallet runs low.
 	var show_missing: bool = false  # [g7] "35 need 35" said it twice; the line above the button says "Need 35 more cubes."
 	var _sig: String = ""
+	var _asked: Array = []  # set_cost's last arguments, to write the row again when the setting changes
 
 	func _init(p_px: float = 22.0, p_font: int = 20) -> void:
+		Settings.changed.connect(_on_settings)
 		px = p_px
 		font_size = p_font
 		add_theme_constant_override("separation", 6)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+	## Muted grey alone says "short": with shapes beside colours the row says what is missing.
+	func _says_missing() -> bool:
+		return show_missing or Settings.show_shapes()
+
+	func _on_settings() -> void:
+		if not _asked.is_empty():
+			callv("set_cost", _asked)
+
 	## A protected reserve raises the wallet threshold without raising the price.
 	func set_cost(cost: Dictionary, free_text: String = "", required: Dictionary = {}) -> void:
+		_asked = [cost, free_text, required]
 		var f: Dictionary = Currencies.fold(cost)
 		var thresholds := f if required.is_empty() else Currencies.fold(required)
 		var funded := {}
@@ -154,7 +165,7 @@ class CostRow extends HBoxContainer:
 				var due := float(thresholds.get(id, v))
 				funded[id] = settled or GameState.can_afford(id, BigNum.from_float(due))
 				var state := "ok" if funded[id] else "short"
-				if not funded[id] and show_missing:
+				if not funded[id] and _says_missing():
 					state = str(Currencies.missing(id, due))
 				bits.append("%s=%s:%s" % [id, str(v), state])
 		var sig: String = ",".join(bits) + "|" + free_text
@@ -180,7 +191,7 @@ class CostRow extends HBoxContainer:
 			l.add_theme_constant_override("outline_size", 0)
 			l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			add_child(l)
-			if not ok and show_missing:  # [ui2] say what's missing, not just "red"
+			if not ok and _says_missing():  # [ui2] say what's missing, not just "red"
 				var ml: Label = UITheme.label(TranslationServer.translate("need %s") % Currencies.missing_text(id, float(thresholds.get(id, v))), maxi(font_size - 4, 12), Color(BenchKit.SHORT, 0.85))
 				ml.add_theme_constant_override("outline_size", 0)
 				ml.size_flags_vertical = Control.SIZE_SHRINK_CENTER

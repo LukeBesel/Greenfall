@@ -301,7 +301,7 @@ var _drawn_s: float = 0.0
 ## Everything the bar shows. A running clock in it (a flash, the press check) redraws every picture.
 func _draws() -> Array:
 	var out: Array = [size, radio_active(), _sel_anim.duplicate(), _hopper, _hopper_capacity, _hopper_flash, _core, _core_t,
-		_shown_level, snappedf(_shown_xp, 0.001), _xp_tick, _lvl_t, _tool_name_t > 0.0, ground_status, ground_clean, _using_prompt]
+		_shown_level, snappedf(_shown_xp, 0.001), _xp_tick, _lvl_t, _tool_name_t > 0.0, ground_status, ground_clean, _using_prompt, Settings.show_shapes()]
 	if patch:
 		var thermo = patch.thermal
 		var boost: BoostCharge = patch.boost_charge
@@ -845,3 +845,5 @@ func _draw_hopper(cx: float, y: float) -> void:
 	if patch:
 		var text_ink: Color = _hopper_color() if scoring else Color.WHITE
 		_text(Vector2(cx + LEVEL_W * 0.5 - 18.0, y + 6.0), count, HudReadable.PX_BODY, text_ink, HORIZONTAL_ALIGNMENT_RIGHT, false)
+		if Settings.show_shapes() and _hopper_color() == pal["over"]:  # overfull, said without the red
+			_text(Vector2(cx + LEVEL_W * 0.5 - 18.0 - count_w - 2.0, y + 6.0), "!", HudReadable.PX_BODY, pal["over"], HORIZONTAL_ALIGNMENT_RIGHT, false)
