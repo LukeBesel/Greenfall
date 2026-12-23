@@ -59,16 +59,25 @@ static func note(mesh: Mesh, surfaces: Array) -> void:
 
 
 ## A mesh ProcMesh makes in play (a robot, a machine) carries its arrays itself, for the next merge.
-static func made(mesh: Mesh, surface: Array) -> void:
+## `box`: a rounded box. The robots hold theirs for the whole game, so one first made during a build is
+## merged again in play: it is marked (no arrays yet), and plain() fills it in then.
+static func made(mesh: Mesh, surface: Array, box: bool = false) -> void:
 	if BuildBudget.current == null:
 		mesh.set_meta(MADE, surface)
+	elif box:
+		mesh.set_meta(MADE, [])
 
 
 ## Like arrays(), for who needs only points, normals, colours and indices: what made() left has no
 ## tangents, which a mesh read back does.
 static func plain(mesh: Mesh, s: int) -> Array:
 	if s == 0 and mesh.has_meta(MADE):
-		return (mesh.get_meta(MADE) as Array).duplicate()
+		var own: Array = mesh.get_meta(MADE)
+		if own.is_empty() and BuildBudget.current == null and _main():
+			own = mesh.surface_get_arrays(0)  # once: most boxes of a build are never merged in play
+			mesh.set_meta(MADE, own)
+		if not own.is_empty():
+			return own.duplicate()
 	return arrays(mesh, s)
 
 

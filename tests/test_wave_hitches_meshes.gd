@@ -54,8 +54,23 @@ func test_a_mesh_made_in_play_carries_its_arrays() -> void:
 		assert_true(mesh.has_meta(KEPT), "the next merge finds them on the mesh")
 		if mesh.has_meta(KEPT):
 			_same(mesh.get_meta(KEPT), mesh.surface_get_arrays(0), "carried")
+
+
+## The robots keep their rounded boxes for the whole game. One first made behind the loading screen, or
+## while a town builds, is merged again by every such robot in play: it is read back once, not each time.
+func test_a_box_from_a_build_is_read_back_once_in_play() -> void:
 	BuildBudget.begin(get_tree())
-	assert_false(ProcMesh.rounded_box(Vector3.ONE, 0.1, 2).has_meta(KEPT), "a build has its own copies, and lets go of them")
+	var box: ArrayMesh = ProcMesh.rounded_box(Vector3(0.5, 0.3, 0.4), 0.06, 2)
+	var parts: Array = [ProcMesh.part(box, ProcMesh.xf(Vector3.ONE, Vector3(30, 40, 50)), Color.CORAL)]
+	_same(ProcMesh.merged_arrays(parts), _plain_merge(parts), "during the build")
+	BuildBudget.end()
+	assert_eq(box.get_meta(KEPT, []), [], "a build has its own copies: a box nobody merges in play keeps none")
+	_same(ProcMesh.merged_arrays(parts), _plain_merge(parts), "the first merge in play")
+	var kept: Array = box.get_meta(KEPT, [])
+	assert_false(kept.is_empty(), "the next merge finds them on the box")
+	if not kept.is_empty():
+		_same(kept, box.surface_get_arrays(0), "kept")
+		_same(ProcMesh.merged_arrays(parts), _plain_merge(parts), "the next merge")
 
 
 func test_a_merge_gives_what_the_plain_loop_gave() -> void:
