@@ -691,6 +691,8 @@ func _do(id: String) -> void:
 	if str(it.get("state", "")) != "ready" or not (act is Callable) or not (act as Callable).is_valid():
 		Audio.play("buzz", 1.2, -10.0)
 		var why: String = str(it.get("reason", ""))  # [v9d] say why
+		if why == "" and it.get("state") == "locked":
+			why = str(it.get("requires", ""))  # what opens it: with the price in hand the line blamed the money
 		# A sale can change the wallet before a queued shortage reaches
 		# the field. Keep the feedback beside the live quote instead.
 		if id == _sel and it.get("state") == "short" and why.is_empty() and str(it.get("requires", "")).is_empty():
