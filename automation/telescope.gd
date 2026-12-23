@@ -89,6 +89,11 @@ func hub_level() -> int:
 	return int(GameState.world.get("hub_level", 1))
 
 
+## The research project that opens the telescope before its base level does.
+static func research_id() -> String:
+	return str(RemoteProgress.cfg().get("requires_research", "observatory"))
+
+
 ## The cost with "parts" mapped to the game's parts currency (the money rework) or bolts.
 static func cost() -> Dictionary:
 	var c: Dictionary = (RemoteProgress.cfg().get("cost", {"cubes": 6000, "parts": 40}) as Dictionary).duplicate()
@@ -104,8 +109,8 @@ static func cost() -> Dictionary:
 func block_reason() -> String:
 	if built():
 		return tr("Built.")
-	var rid: String = str(data.get("requires_research", "observatory"))
-	var lv: int = int(data.get("requires_level", 4))
+	var rid: String = Telescope.research_id()
+	var lv: int = HubBuilds.base_level("telescope")
 	if hub_level() < lv and not (Research.exists(rid) and Research.has(rid)):
 		return tr("Requires base level %d or research: %s.") % [lv, tr(str(Research.def(rid).get("name", rid))) if Research.exists(rid) else rid]
 	if not Hub.can_pay(cost()):
@@ -142,7 +147,17 @@ func open_view(pick: int = -1) -> void:
 	if delay <= 0.0:
 		view.open_view(pick)
 	else:
-		get_tree().create_timer(delay).timeout.connect(func() -> void: view.open_view(pick))
+		get_tree().create_timer(delay).timeout.connect(_open_after_dome.bind(pick))
+
+
+## The dome has parted. A screen opened meanwhile (Esc: the pause menu; the map) keeps the screen:
+## the view came up on top of it, and closing the view unpaused the game under it. That screen
+## gives Lumi's keys back when it closes.
+func _open_after_dome(pick: int) -> void:
+	if world and world.has_method("any_screen_open") and bool(world.call("any_screen_open")):
+		_open_target = 0.0
+		return
+	view.open_view(pick)
 
 
 func _on_view_closed() -> void:

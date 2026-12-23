@@ -25,6 +25,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	GameState.orbit["rocket_owned"] = true
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(w)
 	Homeward.state()["drive"] = 6
 	for k: int in Homeward.planets().size():
 		Homeward.state()["pct"][Homeward.planet_def(k)["id"]] = 1.0

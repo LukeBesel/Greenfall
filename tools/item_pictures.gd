@@ -45,9 +45,13 @@ func _make(id: String) -> Node3D:
 			YardArt.set_powered(st, true)
 			return st
 		"generator":
-			return YardArt.generator().mi(0.15)
+			var gen := MeshInstance3D.new()
+			GeneratorModel.mount(gen)
+			YardArt.set_powered(gen, true)
+			return gen
 		"lamps":
-			var lamp: MeshInstance3D = YardArt.street_lamp().mi(0.15)
+			var lamp := MeshInstance3D.new()
+			YardLampModel.dress(lamp)
 			YardArt.set_powered(lamp, true)
 			return lamp
 		"nursery":

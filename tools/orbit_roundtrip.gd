@@ -572,6 +572,7 @@ static func run(rt: Node, check: Callable) -> void:
 	check.call("orbit_upgrades_open", true, (s1.get("upgrades") as UpgradesScreen).is_open)
 	(s1.get("upgrades") as UpgradesScreen).close_screen()
 	# The trash bin answers at the start site's "bin" anchor; a yard build's state lives in the hub.
+	Camp.stage_bin(s1)
 	p.place_on_sphere(so1.yard_point("bin") + so1.yard_point("bin").normalized() * 0.3, p.forward())
 	await tree.physics_frame
 	check.call("orbit_bin_prompt", true, s1.interact_prompt(p) != "")
