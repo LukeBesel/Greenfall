@@ -8537,6 +8537,10 @@ msgstr "更改会自动保存。"
 msgid "Reset to defaults"
 msgstr "恢复默认"
 
+#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+msgid "Master"
+msgstr "总音量"
+
 #: ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Quality preset"
 msgstr "画质预设"
@@ -22055,7 +22059,7 @@ msgstr "找到萨姆的值班记录"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_2].desc
 msgid "His shift tally is under the trash at the Fallen Wheel."
-msgstr ""
+msgstr "他的下井牌在倒下的巨轮那里，埋在垃圾下面。"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_2].lines
 msgid "Sam Okafor, B shift. He hung his tally by the wheel every morning."
@@ -22119,7 +22123,7 @@ msgstr "找到萨姆的护目镜"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].desc
 msgid "His dust goggles are under the trash at Spring Terraces."
-msgstr ""
+msgstr "他的防尘护目镜在泉水梯田那里，埋在垃圾下面。"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].lines
 msgid "Sam ate his lunch up here, in the shade. I think he left his goggles."

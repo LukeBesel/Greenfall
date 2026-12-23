@@ -143,7 +143,7 @@ msgstr "Carte"
 
 #: autoload/Settings.gd:20
 msgid "Lens view"
-msgstr "Vue objectif"
+msgstr "Vue optique"
 
 #: autoload/Settings.gd:20 ui/extras_panel.gd:283 ui/fabricator_panel.gd:305
 msgid "Pause"
@@ -5570,14 +5570,14 @@ msgstr "Cherche toutes les %d s un robot libre à transférer gratuitement. La c
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
 #: ui/settings_panel.gd:872
 msgid "On"
-msgstr "On"
+msgstr "Activé"
 
 #: ui/bench_bots.gd:700 ui/bench_lists.gd:90 ui/bench_lists.gd:102
 #: ui/bench_lists.gd:111 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
 #: ui/photo_panel.gd:283 ui/settings_panel.gd:872
 msgid "Off"
-msgstr "Off"
+msgstr "Désactivé"
 
 #: ui/bench_bots.gd:714 ui/bench_lists.gd:73 ui/bench_lists.gd:235
 #: ui/crew_board.gd:63 ui/list_detail.gd:990
@@ -7199,7 +7199,7 @@ msgstr "Appeler le véhicule"
 
 #: ui/juno_hub.gd:17 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 msgid "Lens"
-msgstr "Objectif"
+msgstr "Optique"
 
 #: ui/juno_hub.gd:18
 msgid "Garden"
@@ -8565,6 +8565,10 @@ msgstr "Les changements sont enregistrés automatiquement."
 #: ui/settings_panel.gd:247
 msgid "Reset to defaults"
 msgstr "Valeurs par défaut"
+
+#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+msgid "Master"
+msgstr "Volume général"
 
 #: ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Quality preset"
@@ -22084,7 +22088,7 @@ msgstr "Trouve le relevé d'équipe de Sam"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_2].desc
 msgid "His shift tally is under the trash at the Fallen Wheel."
-msgstr ""
+msgstr "Son jeton de pointage est sous les déchets, à la Roue tombée."
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_2].lines
 msgid "Sam Okafor, B shift. He hung his tally by the wheel every morning."
@@ -22148,7 +22152,7 @@ msgstr "Trouve les lunettes de Sam"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].desc
 msgid "His dust goggles are under the trash at Spring Terraces."
-msgstr ""
+msgstr "Ses lunettes anti-poussière sont sous les déchets, aux Terrasses de la source."
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].lines
 msgid "Sam ate his lunch up here, in the shade. I think he left his goggles."

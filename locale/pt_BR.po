@@ -8566,6 +8566,10 @@ msgstr "As alterações são salvas automaticamente."
 msgid "Reset to defaults"
 msgstr "Restaurar padrões"
 
+#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+msgid "Master"
+msgstr "Volume geral"
+
 #: ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Quality preset"
 msgstr "Predefinição de qualidade"
@@ -22084,7 +22088,7 @@ msgstr "Encontre o registro de turno do Sam"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_2].desc
 msgid "His shift tally is under the trash at the Fallen Wheel."
-msgstr ""
+msgstr "A plaqueta de turno dele está debaixo do lixo na Roda Caída."
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_2].lines
 msgid "Sam Okafor, B shift. He hung his tally by the wheel every morning."
@@ -22148,7 +22152,7 @@ msgstr "Encontre os óculos do Sam"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].desc
 msgid "His dust goggles are under the trash at Spring Terraces."
-msgstr ""
+msgstr "Os óculos contra poeira dele estão debaixo do lixo nos Terraços da nascente."
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].lines
 msgid "Sam ate his lunch up here, in the shade. I think he left his goggles."

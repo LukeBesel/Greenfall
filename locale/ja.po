@@ -8537,6 +8537,10 @@ msgstr "変更は自動で保存されます。"
 msgid "Reset to defaults"
 msgstr "初期設定に戻す"
 
+#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+msgid "Master"
+msgstr "全体の音量"
+
 #: ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Quality preset"
 msgstr "画質プリセット"
@@ -22055,7 +22059,7 @@ msgstr "サムの当番記録を見つける"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_2].desc
 msgid "His shift tally is under the trash at the Fallen Wheel."
-msgstr ""
+msgstr "彼の入坑札は、倒れた大車輪のゴミの下にある。"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_2].lines
 msgid "Sam Okafor, B shift. He hung his tally by the wheel every morning."
@@ -22119,7 +22123,7 @@ msgstr "サムのゴーグルを見つける"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].desc
 msgid "His dust goggles are under the trash at Spring Terraces."
-msgstr ""
+msgstr "彼の防塵ゴーグルは、泉の段々畑のゴミの下にある。"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].lines
 msgid "Sam ate his lunch up here, in the shade. I think he left his goggles."

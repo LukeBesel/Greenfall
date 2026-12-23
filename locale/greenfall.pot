@@ -8541,6 +8541,10 @@ msgstr ""
 msgid "Reset to defaults"
 msgstr ""
 
+#: ui/settings_panel.gd:337 ui/settings_panel.gd:440
+msgid "Master"
+msgstr ""
+
 #: ui/settings_panel.gd:344 ui/settings_panel.gd:461
 msgid "Quality preset"
 msgstr ""
