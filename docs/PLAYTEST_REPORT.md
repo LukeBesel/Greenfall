@@ -19,7 +19,8 @@ Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do th
 - Done on 76c06353: jobs 1, 2 and 3 of the list as it was then.
 - The list changed at 9ad22c41. Done on 01e4c5ca: its jobs 1 (ten starts), 2 (closing) and 3 (speed).
 - Done on 3876a68a: jobs 0 (the real Windows build) and 4 (opening film).
-- Next: job 5 (play Planet 1 past the rocket repair).
+- The new list (db0fcc14) has building in it. In progress on the laptop: `team/playtest-windows-build` (job 1), `team/playtest-load` (job 2), `team/playtest-fps` (job 3), and playing Planet 1 by hand (job 4, on 3da44a1a).
+- **For the lead: the laptop cannot open pull requests yet**, because the GitHub command line tool is not installed there. It pushes the branches and puts each pull request's text here. Please open them from the branches.
 
 ## Session 5, 22 December 2026 (late night): the real Windows build
 
@@ -86,6 +87,18 @@ Once, in the Windows build on 3876a68a: `Greenfall.exe -- --fresh --orbit --intr
 - The picture fades in from black at the start. No white or broken picture in 15 screenshots. No sound was checked.
 - I pressed Esc at 121.2 s by mistake, so the last second is UNTESTED.
 - 16.3 s of the load goes to drawing the film once ahead of time. It works: only 49 shader pipelines were made during the film.
+
+### Likely causes, found by reading code and logs
+
+Nothing in this part was measured or tried in the game. It is here to save you time.
+
+- **The 3 s stop in a new game:** the film's space stage is built twice in one frame, first for the rehearsal (`story/film_rehearsal.gd:62`), then for the film (`story/intro.gd:683`). In my film run the log gives 3.19 s and 0.33 s for them, out of a longest frame of 3.78 s. Main suspect inside it: seven plant and can models loaded and simplified on the spot (`story/space_stage.gd:431`, `:523`) and missing from `data/orbit_preload.json`. Smallest try: add them there.
+- **The sign that hides Lumi:** the board has a collider only in its broken version (`planet/street_dressing.gd:2653`), so the camera cannot see it. All bases use the same sign. Smallest try: give the whole one its box too, then check that Lumi's jump does not hit it.
+- **The import crash is two different crashes**, both inside Godot. After 123 s: a worker thread in the middle of the import, probably in the OGG files. After 284 s: everything was already imported, so probably while Godot closed. The font named in the log is a false lead. Running it again is enough. If the first kind comes back, try `import/use_multiple_threads=false` under `[editor]`.
+- **The long frame when the map opens:** each opening rebuilds the whole globe in script, about 10,242 hexes (`ui/globe_view.gd:473`, `ui/sphere_map_mesh.gd:33`). The docs give about 50 ms for it, so most of the 360 to 450 ms is unexplained. `--bench` with `--hitch` should split it.
+- **Speed, first suspects:** robots in the late game (`robots/sphere/sphere_bot.gd:114`); far junk drawn all round the planet, also behind the camera (`planet/orbit/sphere_junk_view.gd:21`); Low keeping full 3D size at 1920x1080 (`systems/quality_detect.gd:125`).
+- **Saving for the Baler:** a full chest of 17 pays about 5.5 cubes by the rules, which matches the 5 I got. That makes about 10 loads. After the Baler, a plain bale pays less (about 4.3) than the bin did; only a bale pressed on the check pays more. The next long wait is the first hex, up to 27 loads.
+- **Texts that say something else than the code counts:** "Fill the trash bin 3 times" counts any visit (`core/pace.gd:344`). "Clean the glowing hex" counts any hex (`story/objectives.gd:1271`). "Clean the west bank" is done after about 50 blocks, not all (`planet/bellford/bellford.gd:312`).
 
 ## Session 4, 22 December 2026 (late night): the loading screen fix
 
