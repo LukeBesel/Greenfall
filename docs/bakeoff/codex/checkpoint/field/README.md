@@ -9,3 +9,5 @@ Open each compressed NumPy archive with pickling off. The arrays are right-hande
 - [car_80.npz](car_80.npz) · Estate car, slot 28. Check the open cabin, motor, glass notch and rear wheel hubs with the body upright and tipped.
 
 - [fridge_80.npz](fridge_80.npz) · Fridge at the cell edge, slot 31. Both shelf heights, forked door pulls and the back of the condenser stay aligned in the four looks.
+
+- [dumpster_80.npz](dumpster_80.npz) · Dumpster at the cell edge, slot 32. Keep the sloping skirt, skid contacts, front ribs and dark openings at opposite ends of the same fork sleeve.

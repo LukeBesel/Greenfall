@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, check the dumpster skids, lid and fork sockets against its 318-triangle mesh in the crossing tests.
+**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, check the washer door, drum and drawer across the four electric stove and microwave looks. Compare the two bent pipe ends on the tangle.
 
 ## Currency icons · for Claude
 
@@ -296,6 +296,12 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | [Low near](bakeoff/codex/production/scrap_03_lowdetail.jpg) shows the full bundle. [Low far](bakeoff/codex/production/scrap_03_fardetail.jpg) keeps both cut ends and the [middle copper band](bakeoff/codex/production/scrap_03_bands.jpg). | APPROVED |
 
 ## Large junk
+
+**32 · Dumpster at the cell edge** — [Verdance](bakeoff/codex/production/dumpster53_game.jpg) · [Lid and rails](bakeoff/codex/production/dumpster53_detail.jpg) · [Pile and street](bakeoff/codex/production/dumpster53_switch.jpg) · [Editable mesh](bakeoff/codex/checkpoint/field/README.md)
+
+The 80 triangles of [dumpster.res](../assets/junk/dumpster/dumpster.res) now carry three folded front ribs, a sloping skirt and two separate skids. A continuous fork sleeve sits below the pressed sides, with the dark openings baked at this distance. The split lid, sack and carton keep their offsets. The original GLB, maps, collision and all ten higher levels remain unchanged.
+
+I inspected the front, rear, underside and open lid in Verdance at 62° with a 7.25 m camera arm on Low. The comparisons show 318 triangles at left and 80 at right. The 32 distance checks and 96 placements on road and terrain passed across three scales and all presets. Upright and turned support heights matched at the switch.
 
 **31 · Fridge at the cell edge** — [Verdance](bakeoff/codex/production/fridge53_game.jpg) · [Liner and handles](bakeoff/codex/production/fridge53_detail.jpg) · [Pile and street](bakeoff/codex/production/fridge53_switch.jpg) · [Editable mesh](bakeoff/codex/checkpoint/field/README.md)
 
