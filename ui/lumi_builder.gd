@@ -29,7 +29,7 @@ var standalone: bool = false
 const Swatch := preload("res://ui/locker_list.gd").Swatch
 const SIDE_W: float = 212.0
 ## Parts of the head: the picture comes closer while you choose them.
-const CLOSE_UP: Dictionary = {"eye_shape": 0.55, "eyes": 0.55, "head": 0.3, "side": 0.3, "chest": 0.25, "shoulders": 0.2}
+const CLOSE_UP: Dictionary = {"eye_shape": 0.35, "eyes": 0.35, "head": 0.25, "side": 0.3, "chest": 0.25, "shoulders": 0.2}
 const EDIT_W: float = 344.0  # fits 1280x720 at 125% UI scale
 
 var world: Node
@@ -47,7 +47,6 @@ var _quiet: bool = false  # the focus moves by itself: nothing is tried on
 var _bonus_l: Label
 var _words: VBoxContainer
 var _turn_hint: Label
-var _fitting: bool = false
 var _hinting: bool = false  # the line under the picture says why something can't be worn
 var _frame: MarginContainer
 var _preview: LumiPreview
@@ -185,7 +184,6 @@ func _build() -> void:
 	words.add_child(wv)
 	_turn_hint = ModelPreview.turn_hint()
 	wv.add_child(_turn_hint)
-	wv.minimum_size_changed.connect(_fit_words)
 	words.resized.connect(_fit_words)
 	_words = wv
 	_bonus_l = _caption(15, UITheme.CREAM, wv)
@@ -279,6 +277,7 @@ var _pad_btns: Array[Button] = []
 func _on_device(pad: bool) -> void:
 	for b: Button in _pad_btns:
 		(b.get_meta("pad_fit") as Callable).call(pad)
+	_fit_words.call_deferred()  # the hint under the picture has other words now
 
 
 func _build_side() -> void:
@@ -394,6 +393,24 @@ func _select(slot: String, focus_editor: bool = true) -> void:
 			_preview.demo_beam()
 	if focus_editor and _first_editor and is_instance_valid(_first_editor):
 		_focus_editor.call_deferred(_first_editor.get_instance_id())
+	if changed:
+		_settle_scroll()
+
+
+## A new page starts at its top, or at the chosen row further down. The rows get their real height
+## a frame after they are made; a focus that came before that had scrolled the first one away.
+func _settle_scroll() -> void:
+	if not is_inside_tree():
+		return
+	var page := _slot
+	for i: int in 2:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	if page == _slot and is_instance_valid(_first_editor):
+		var scroll := _editor.get_parent() as ScrollContainer
+		scroll.scroll_vertical = 0
+		scroll.ensure_control_visible(_first_editor)
 
 
 ## By instance id: a rebuild may free the control before this deferred call runs.
@@ -573,15 +590,22 @@ func _page_preset(step: int) -> void:
 ## On a small screen with long words the least needed lines give way whole: how to turn him, then
 ## the design's story. What a look does and what earns it always show.
 func _fit_words() -> void:
-	if _fitting or _info == null:
+	if _info == null:
 		return
-	_fitting = true
-	var room := (_words.get_parent() as Control).size.y
-	_turn_hint.visible = true
-	_info.visible = true
-	_turn_hint.visible = _words.get_combined_minimum_size().y <= room
-	_info.visible = _peek != "" or _hinting or _words.get_combined_minimum_size().y <= room
-	_fitting = false
+	var area := (_words.get_parent() as Control).size
+	if area.x <= 1.0:
+		return
+	# Measured from the words: a hidden label keeps the height of the width it had before.
+	var tall := func(l: Label) -> float:
+		if l.text == "":
+			return 0.0
+		var px := l.get_theme_font_size("font_size")
+		return l.get_theme_font("font").get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_CENTER, area.x, px).y + 4.0
+	var bonus: float = tall.call(_bonus_l)
+	var story: float = tall.call(_info)
+	var needed: bool = _peek != "" or _hinting
+	_info.visible = story > 0.0 and (needed or bonus + story <= area.y)
+	_turn_hint.visible = bonus + (story if _info.visible else 0.0) + float(tall.call(_turn_hint)) <= area.y
 
 
 ## Said beside the button only where it fits whole: the amber button says the same.
@@ -643,9 +667,11 @@ func _refresh_caption() -> void:
 	if _peek != "":
 		_bonus_l.text = Designs.progress_text(id)
 		_info.text = Designs.unlock_text(id)
+		_fit_words()
 		return
 	_bonus_l.text = tr("Looks only (no bonuses)") if _looks_only else tr("Bonus: %s") % Designs.buff_text(str(look["bonus"]))
 	_info.text = "" if own else tr(str(Designs.def(id).get("desc", "")))
+	_fit_words()
 
 
 ## Hovering (mouse) or stepping onto (controller) a choice tries it on; leaving ends it.
@@ -925,9 +951,9 @@ func _locked_feedback(how: String, p: float) -> void:
 ## Why something can't be worn yet, in amber under the picture.
 func _hint(text: String) -> void:
 	_hinting = true
-	_info.visible = true
 	_info.text = text
 	_info.add_theme_color_override("font_color", UITheme.GOLD)
+	_fit_words()
 
 
 # --- Editing ----------------------------------------------------------------------------------
