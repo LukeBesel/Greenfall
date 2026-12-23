@@ -158,7 +158,7 @@ func _build(bench: Node3D) -> void:
 			bits["street_lamp"] = sl
 			bits["street_light"] = light
 		else:
-			YardArt.street_lamp().into(sl, 0.15)
+			YardLampModel.dress(sl)
 			light.position.y = YardArt.LAMP_HEAD_Y - 0.3
 			_extra_lamps.append(holder)
 	await BuildBudget.check("yard lamps")  # [v5load]
@@ -389,7 +389,7 @@ static func bin_bay(dep: Vector3, bin: Vector3) -> Node3D:
 	post.name = "BayLamp"
 	post.position = Vector3(-sz.x * 0.5 + 0.35, -0.07, -sz.y * 0.5 + 0.35)
 	bay.add_child(post)
-	var lamp_kit: YardArt.Kit = YardArt.street_lamp()
+	var lamp_kit: YardArt.Kit = YardLampModel.kit()
 	# [v6yard] The bin's picture sign (an arrow into a bin) on the bay's lamp post, facing the yard
 	# and the far side. Look: data/machine_art.json.
 	var sign_y: float = float(MachineArt.sign_def("trash_bin").get("post_height", 2.7))
@@ -397,6 +397,7 @@ static func bin_bay(dep: Vector3, bin: Vector3) -> Node3D:
 		MachineArt.put_sign(lamp_kit, "trash_bin", Basis(Vector3.UP, deg_to_rad(45.0 + side)) * Vector3(0, 0, 0.14) + Vector3(0, sign_y, 0), Vector3(0, 45.0 + side, 0))
 	var post_mi: MeshInstance3D = lamp_kit.mi(0.15, "Post")
 	post.add_child(post_mi)
+	YardLampModel.mount(post_mi)
 	var light := SpotLight3D.new()
 	light.name = "BayLight"
 	light.light_color = Color(1.0, 0.86, 0.62)
