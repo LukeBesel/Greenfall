@@ -823,9 +823,9 @@ msgstr "Da. Hörst du das, Lumi? So klingt ein See."
 msgid "And look up. The sky came out to listen."
 msgstr "Und schau nach oben. Der Himmel ist gekommen, um zuzuhören."
 
-#: planet/planets/tidewell/harbour_answer.gd:48
+#: planet/planets/tidewell/harbour_answer.gd:49
 msgid "%s   answer the harbour radio"
-msgstr ""
+msgstr "%s   dem Hafenfunk antworten"
 
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
@@ -19503,19 +19503,19 @@ msgstr "Dieses Radio spielt nur den alten Ruf des Hafens. Mit einem Funkturm kä
 
 #: data/story_arc.json:planets.tidewell.answer
 msgid "Sent. Listen, the masts are passing it on, island to island: someone is here."
-msgstr ""
+msgstr "Gesendet. Hör mal, die Masten geben es weiter, von Insel zu Insel: Hier ist jemand."
 
 #: data/story_arc.json:planets.tidewell.answer
 msgid "The gardeners asked for one thing, Lumi. Somebody to look after the mangroves. Now they have you."
-msgstr ""
+msgstr "Die Gärtner hatten nur eine Bitte, Lumi. Jemand soll sich um die Mangroven kümmern. Jetzt haben sie dich."
 
 #: data/story_arc.json:planets.tidewell.answer
 msgid "The rest of the sea can take its time. So can we."
-msgstr ""
+msgstr "Der Rest des Meeres hat Zeit. Und wir auch."
 
 #: data/story_arc.json:planets.tidewell.answer_toast
 msgid "The harbour radio has its answer. Tidewell's story is complete."
-msgstr ""
+msgstr "Der Hafenfunk hat seine Antwort. Tidewells Geschichte ist zu Ende erzählt."
 
 #: data/story_arc.json:planets.rime.reason
 msgid "Its ice is frozen fuel, and there is lots of it."
@@ -22756,7 +22756,7 @@ msgstr "Tidewell auf 15 %"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct25].desc
 msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
-msgstr ""
+msgstr "Säubere die letzten markierten Hexfelder. Dann öffnet sich Rime, und die Inseln hier brauchen dich weiterhin."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct25].lines
 msgid "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
@@ -22780,19 +22780,19 @@ msgstr "Im Baggerplan hießen die Tangwälder Abraum. Ich nenne sie Kinderstube.
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"
-msgstr ""
+msgstr "Antworte dem Hafenfunk vom Funkturm aus"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].short
 msgid "Answer the harbour radio"
-msgstr ""
+msgstr "Antworte dem Hafenfunk"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].desc
 msgid "The radio has been calling all this time. Go to the signal tower at your first base and reply."
-msgstr ""
+msgstr "Das Funkgerät ruft schon die ganze Zeit. Geh zum Funkturm deiner ersten Basis und antworte."
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].lines
 msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
-msgstr ""
+msgstr "Neun Inseln sind wach, Lumi. Der Hafenfunk fragt immer noch, ob jemand da ist. Komm nach Hause und sag es ihm."
 
 #: data/planets/tidewell/route.json:goals[tw_drive_6].text data/planets/tidewell/route.json:goals[tw_drive_6].short
 msgid "Build the Mk VI drive for Rime"

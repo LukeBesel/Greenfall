@@ -823,9 +823,9 @@ msgstr "听到了吗，Lumi？这就是湖的声音。"
 msgid "And look up. The sky came out to listen."
 msgstr "再抬头看看。天空也出来听了。"
 
-#: planet/planets/tidewell/harbour_answer.gd:48
+#: planet/planets/tidewell/harbour_answer.gd:49
 msgid "%s   answer the harbour radio"
-msgstr ""
+msgstr "%s   回应港口的无线电"
 
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
@@ -19474,19 +19474,19 @@ msgstr "这台收音机只会播放港口从前的呼叫。有了信号塔，WRE
 
 #: data/story_arc.json:planets.tidewell.answer
 msgid "Sent. Listen, the masts are passing it on, island to island: someone is here."
-msgstr ""
+msgstr "发出去了。你听，桅杆正把消息从一座岛传到另一座岛：这里有人。"
 
 #: data/story_arc.json:planets.tidewell.answer
 msgid "The gardeners asked for one thing, Lumi. Somebody to look after the mangroves. Now they have you."
-msgstr ""
+msgstr "园丁们只有一个请求，Lumi：有人来照顾这些红树。现在他们有你了。"
 
 #: data/story_arc.json:planets.tidewell.answer
 msgid "The rest of the sea can take its time. So can we."
-msgstr ""
+msgstr "剩下的海可以慢慢来。我们也一样。"
 
 #: data/story_arc.json:planets.tidewell.answer_toast
 msgid "The harbour radio has its answer. Tidewell's story is complete."
-msgstr ""
+msgstr "港口的无线电等到了回音。Tidewell 的故事圆满了。"
 
 #: data/story_arc.json:planets.rime.reason
 msgid "Its ice is frozen fuel, and there is lots of it."
@@ -22727,7 +22727,7 @@ msgstr "Tidewell 达到 15%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct25].desc
 msgid "Clear the last few marked hexes. Rime opens, and the islands here still need you."
-msgstr ""
+msgstr "清理最后几个标记的六角格。Rime 会开放，但这里的岛屿仍然需要你。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct25].lines
 msgid "Fifteen percent. The crews can carry it from here. I found something in the dredger logs, Lumi. About Rime."
@@ -22751,19 +22751,19 @@ msgstr "疏浚计划把海带林叫作“废土”。我叫它“摇篮”。"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"
-msgstr ""
+msgstr "从信号塔回应港口的无线电"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].short
 msgid "Answer the harbour radio"
-msgstr ""
+msgstr "回应港口的无线电"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].desc
 msgid "The radio has been calling all this time. Go to the signal tower at your first base and reply."
-msgstr ""
+msgstr "无线电一直在呼叫。去你第一个基地的信号塔，给它回音吧。"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].lines
 msgid "Nine islands are awake, Lumi. The harbour radio is still asking if anyone is there. Come home and tell it."
-msgstr ""
+msgstr "九座岛都醒了，Lumi。港口的无线电还在问有没有人。回家告诉它吧。"
 
 #: data/planets/tidewell/route.json:goals[tw_drive_6].text data/planets/tidewell/route.json:goals[tw_drive_6].short
 msgid "Build the Mk VI drive for Rime"

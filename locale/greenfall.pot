@@ -822,7 +822,7 @@ msgstr ""
 msgid "And look up. The sky came out to listen."
 msgstr ""
 
-#: planet/planets/tidewell/harbour_answer.gd:48
+#: planet/planets/tidewell/harbour_answer.gd:49
 msgid "%s   answer the harbour radio"
 msgstr ""
 
