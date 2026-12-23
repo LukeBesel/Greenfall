@@ -1,0 +1,36 @@
+{
+  "_doc": "[v7arc] Tidewell's story block: planets.tidewell of data/story_arc.json (this file wins). gives, from, reason, answers, question, half, arrive and leave are unchanged. New keys, not read by systems/story_arc.gd yet: signal = WREN's first lines on Tidewell, when the signal tower stands (her arrive line cannot be heard before that); letter = said when Pim's Hill wakes; three_quarters = at 75% clean; finish = at 100%, Tidewell's finish moment: the tide comes in clean and the reef lights up; finish_toast = its notice. Data stays English; tr() at display.",
+  "gives": {
+    "fuel": 3,
+    "power": 1
+  },
+  "from": "Fuel from sea water, split at the harbour's fuel works. Power from the tide pumps.",
+  "reason": "Its sea water can be made into fuel. And someone is calling.",
+  "answers": "The people left long ago, but they planted mangroves and asked someone to look after them. They are still alive.",
+  "question": "The dredger logs say the miners sold the heat of Rime. How do you sell heat?",
+  "half": [
+    "I recorded your song beside the mangroves. I’ll send it back on their radio channel."
+  ],
+  "arrive": [
+    "Tidewell. You kept a seed safe for 300 years, Lumi. Hear that radio? The gardeners left a message."
+  ],
+  "leave": [
+    "The mangroves have new leaves. I found something in the logs. The miners sold Rime’s heat."
+  ],
+  "signal": [
+    "There you are, Lumi. And behind you, a harbour radio, still calling after all this time.",
+    "It asks whoever hears it to look after the mangroves. That's us now."
+  ],
+  "letter": [
+    "Pim's grandad said the sea would come back if someone gave it a reason. He was right about that."
+  ],
+  "three_quarters": [
+    "The water is clear down to the sand. I can see the old boat lanes from up here."
+  ],
+  "finish": [
+    "Here comes the tide, Lumi. Nothing in it but water.",
+    "Look at the reef. Every light down there is something alive.",
+    "The harbour radio can stop calling now. Someone came."
+  ],
+  "finish_toast": "Tidewell is clean. The tide comes in clear and the reef is lit."
+}

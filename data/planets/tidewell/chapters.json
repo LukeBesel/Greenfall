@@ -1,0 +1,26 @@
+{
+  "_doc": "[chapters] Tidewell's chapters (story/chapters.gd; same entry shape as data/chapters.json, under one key). starts_at is a step of route.json (objectives or goals) or a generated hub step (hub_fly_N, hub_wake_N, N = 2..6). line: WREN's, said once as the chapter's first step shows, only when her tower carries her, so chapter 1's is never heard and reads as the card's own. done: added to the notice when the chapter ends. Lines under 70 characters.",
+  "chapters": [
+    {"id": "tw_radio", "title": "The harbour radio", "starts_at": "tw_pad",
+     "line": "The call came from this harbour. Start by the pad.",
+     "done": "The tower stands, and WREN can hear the harbour."},
+    {"id": "tw_under", "title": "Under the water", "starts_at": "tw_dredger",
+     "line": "I'm through, Lumi. Most of the trash here is under the water.",
+     "done": "A Dredger is lifting the seabed clean."},
+    {"id": "tw_quay", "title": "The north quay", "starts_at": "hub_fly_2",
+     "line": "The radio asks about mangroves on the north quay.",
+     "done": "The mangroves are alive, and North Quay is awake."},
+    {"id": "tw_corran", "title": "Corran's rig", "starts_at": "hub_fly_3",
+     "line": "Corran dredged this whole sea. Its rig is still out there.",
+     "done": "The rig lifts silt now, and the barge has stopped leaking."},
+    {"id": "tw_reef", "title": "The reef", "starts_at": "hub_fly_5",
+     "line": "Clean water is reaching the reef. Let's see what is left of it.",
+     "done": "There are fish under the pier at Coral Reach."},
+    {"id": "tw_bell", "title": "The bell buoy", "starts_at": "hub_fly_6",
+     "line": "One more base. The boats here steered home by a bell.",
+     "done": "The bell is ringing, and Rime is on the chart."},
+    {"id": "tw_tide", "title": "The tide comes in", "starts_at": "tw_drive_6",
+     "line": "The crews have the harbour. The rest of the sea is ours to finish.",
+     "done": "The tide came in clean, and the reef lit up."}
+  ]
+}
