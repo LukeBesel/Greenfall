@@ -235,8 +235,8 @@ static func hull(p: Pile, segs: int = 10) -> PackedVector3Array:
 	# How high it may stand this far in from its outline. (The body is the convex hull of these
 	# points: held under this everywhere, for the limit itself bends inwards nowhere.)
 	var climb: Dictionary = data().get("climb", {})
-	var rim: float = float(climb.get("rim_m", 0.6))
-	var rise_k: float = tan(deg_to_rad(float(climb.get("side_deg", 38.0))))
+	var rim: float = float(climb.get("rim_m", 0.5))
+	var rise_k: float = tan(deg_to_rad(float(climb.get("side_deg", 36.0))))
 	var line: PackedVector2Array = Geometry2D.convex_hull(foot)
 	for k: int in out.size():
 		var l := Vector2(out[k].x, out[k].z)
