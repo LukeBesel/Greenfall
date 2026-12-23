@@ -50,7 +50,7 @@ Use [the December 11 plan](LUCAS_PLAN.md) and its later revisions for the active
 ## 7. HUD, UI, and UX
 - Design an original, minimal, professional HUD: currencies, current objective, pinned goals, workforce summary, and contextual prompts. Clear hierarchy, consistent fonts and colors, smooth transitions, readable at 1080p and on small screens.
 - Every table (bots, parts, inventory, stats, research) must be sortable, filterable where useful, and easy to scan.
-- Menus: title screen with Patch, settings (graphics quality tiers, audio, controls, accessibility), credits.
+- Menus: title screen with Patch, settings (graphics quality tiers, audio, controls, accessibility), licenses (inside settings).
 - Guided tutorial: the first 5 to 10 minutes teach the core loop by doing, not walls of text, with optional skip.
 
 ## 8. Built to scale to every planet

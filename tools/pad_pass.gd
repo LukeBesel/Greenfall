@@ -365,6 +365,57 @@ static func _title_screens(mm: Node) -> Array[Dictionary]:
 		e["name"] = q[0]
 		e["enter"] = func() -> void: pk.call(q[1], 1)
 		out.append(e)
+	var box: Array[ChoiceBox] = [null]
+	out.append({"name": "choice", "root": func() -> Node: return box[0],
+		"open": func() -> void: box[0] = ChoiceBox.ask("Title", "A question", ["The safe one", "The other"] as Array[String], true),
+		"is_open": func() -> bool: return is_instance_valid(box[0]) and not box[0].is_queued_for_deletion(),
+		"close": func() -> void: box[0].answer(0)})
+	var late := LateDirector.of(w)
+	if late and late.bridge:
+		out.append({"name": "ark", "root": func() -> Node: return late.bridge, "open": late.bridge.open_bridge,
+			"is_open": func() -> bool: return late.bridge.is_open, "close": late.bridge.close_bridge})
+	for e: Dictionary in _r._extra_screens():
+		if e["name"] in ["codex", "juno"]:
+			continue
+		out.append({"name": e["name"], "root": e["root"], "is_open": e["is_open"], "close": e["close"],
+			"open": func() -> void:
+				if e["name"] in ["rockets", "system"]:
+					shut_input.call()  # as the pad and the pause menu do
+				(e["open"] as Callable).call()})
+	return out
+
+
+## The Bot Bay's rows with controls of their own in the detail pane (the Fabricator, its queue, the crew).
+static func _custom_rows(bay: BotBay) -> PackedStringArray:
+	var out := PackedStringArray()
+	for it: Dictionary in BenchBots.rows(bay.world.get("fleet"), Callable()):
+		if it.has("custom"):
+			out.append(str(it["id"]))
+	return out
+
+
+static func _juno_page(w: Node, p: String) -> Node:
+	match p:
+		"music": return w.get_node_or_null("TunesPicker")
+		"codex": return w.get("codex")
+		"upgrades": return GlimDirector.of(w).panel
+		"map": return (_r.so as SliceOrbit).layers.survey
+	return JunoHub.of(w)
+
+
+# --- The title's screens ----------------------------------------------------------------------------
+
+static func _title_screens(mm: Node) -> Array[Dictionary]:
+	var pk: ProfilePicker = mm.get("_picker")
+	var out: Array[Dictionary] = []
+	var page := {"root": func() -> Node: return pk, "open": func() -> void: mm.call("_open_profiles"),
+		"is_open": func() -> bool: return pk.visible, "close": pk.close_picker,
+		"inner": func() -> bool: return pk.get("_dialog") != null, "inner_root": func() -> Node: return pk.get("_dialog")}
+	for q: Array in [["profiles/delete", "_delete"], ["profiles/rename", "_rename"], ["profiles/name", "_ask_name"]]:
+		var e: Dictionary = page.duplicate()
+		e["name"] = q[0]
+		e["enter"] = func() -> void: pk.call(q[1], 1)
+		out.append(e)
 	var credits: Control = mm.get("_credits")
 	out.append({"name": "credits", "root": func() -> Node: return credits, "open": func() -> void: mm.call("_open_credits"),
 		"is_open": func() -> bool: return credits.visible})

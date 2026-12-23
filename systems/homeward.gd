@@ -182,6 +182,8 @@ static func sanitize(d: Variant) -> Dictionary:
 	out["drive"] = int(src.get("drive", 0))
 	out["rocket_tier"] = int(src.get("rocket_tier", 1))
 	out["picks"] = int(src.get("picks", 0))
+	if src.has("flights"):
+		out["flights"] = int(src["flights"])
 	for k: String in ["answered", "launched", "done"]:
 		out[k] = bool(src.get(k, false))
 	return out
@@ -669,6 +671,8 @@ static func mirror_stats() -> void:
 		if world_of(k) >= 0:
 			visited += 1
 	GameState.stats["planets_visited"] = float(visited)
+	if state().has("flights"):
+		GameState.stats["planet_flights"] = maxf(float(GameState.stats.get("planet_flights", 0.0)), float(state()["flights"]))
 	if done():
 		GameState.stats["homecoming"] = 1.0
 
@@ -1096,7 +1100,10 @@ static func travel_to_planet(k: int, tree: SceneTree) -> bool:
 		CradleMode.save_profile()
 		print("[home] new planet %d %s seed=%d" % [k, planet_def(k).get("name", "?"), int(planet_def(k).get("seed", 0))])
 		CradleMode._change_scene(tree)
-	GameState.inc_stat("planet_flights")
+	# Counted for the whole journey: the stat of the world that is landed on only knew the flights to it.
+	state()["flights"] = maxi(int(state().get("flights", 0)), int(GameState.stats.get("planet_flights", 0))) + 1
+	GameState.stats["planet_flights"] = float(state()["flights"])
+	CradleMode.save_profile()
 	queue_rocket_arrival(k, debut)
 	if cargo != null:
 		GameState.flags["patch_cargo"] = cargo

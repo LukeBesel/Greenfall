@@ -979,6 +979,7 @@ static func _there_and_back(so: SliceOrbit) -> void:
 	await _home_check(so, before, shown, "before leaving")
 	await _fly_by_click(so, site, true)
 	await _wait(tree, 6.0)  # long enough for a far town to be dropped
+	await _bin_spot(so, site)  # the card asks for the trash bin before it names a hex
 	# [v10base] Bales pressed here stay here (they used to rain onto Lumi after a flight or a Continue).
 	var p: Patch = w.get("patch") as Patch
 	for k: int in 12:
@@ -1954,6 +1955,7 @@ static func _at_outpost(so: SliceOrbit, site: int) -> int:
 	var o3: Vector3 = (ops.items[k].anchor if ops.items[k].anchor else ops.items[k]).global_position
 	_stand(so, p, o3 + SphereGrid.frame(o3.normalized()).x * 1.2, o3)
 	await _frames(w.get_tree(), 6)
+	await _wait(w.get_tree(), 0.2)  # his prompt is kept for 0.05 s (Patch.ANSWER_EVERY_S): the last place's would still show
 	return k
 
 

@@ -506,6 +506,19 @@ func test_goals_with_no_place_get_no_beam_and_no_outline() -> void:
 	assert_eq(str(o.step_target({"id": "hex_5", "type": "stat", "key": "hexes_cleaned", "target": 5, "_goal": 0}).get("to", "")), "hex", "cleaning goals keep their hex")
 
 
+func test_goals_that_need_a_build_first_point_at_its_row() -> void:
+	var w: World = _world()
+	w.set("hub", autofree(Hub.new()))
+	var o: Objectives = _objectives(w, [])
+	GameState.world.erase("hub_scrubbers")
+	GameState.flags.erase("research")
+	assert_eq(o.step_target({"id": "air_1k", "type": "stat", "key": "air_filtered", "target": 1000, "_goal": 0}).get("row"), ["build", "air_scrubber"])
+	var recycle: Dictionary = {"id": "recycle_5", "type": "stat", "key": "bales_recycled", "target": 5, "_goal": 0}
+	assert_eq(o.step_target(recycle).get("row"), ["research", "recycler"], "the plans first: the Build list has no Recycler yet")
+	GameState.flags["research"] = {"done": ["recycler"]}
+	assert_eq(o.step_target(recycle).get("row"), ["patch", "recycler"])
+
+
 # --- C: the calm nudge -------------------------------------------------------------------------------
 
 func _tick(o: Objectives, seconds: float) -> void:

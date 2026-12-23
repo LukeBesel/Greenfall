@@ -84,3 +84,12 @@ func test_every_spot_looks_different_once_its_work_is_done() -> void:
 			assert_gt(after.get_child_count(), 0, id)
 		before.free()
 		after.free()
+
+
+func test_a_base_woken_before_it_had_its_job_shows_the_work_as_done() -> void:
+	var jobs: Node3D = autofree((load("res://planet/planets/tidewell/island_jobs.gd") as GDScript).new())
+	jobs.set("_site", _jobs()[5][0])
+	jobs.set("_step", _jobs()[5][1])
+	assert_false(jobs.call("_is_done", 0), "nothing done yet")
+	HubPlan.state(_jobs()[5][0])["woken"] = true
+	assert_true(jobs.call("_is_done", 0), "an older save woke it without the job")

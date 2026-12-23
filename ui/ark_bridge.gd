@@ -144,7 +144,8 @@ func _rebuild(gain: int = 0) -> void:
 	_worlds_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_worlds_box.add_theme_constant_override("separation", 8)
 	ws.add_child(_worlds_box)
-	_worlds_box.add_child(_new_world_row())
+	if CradleMode.seeding_open():
+		_worlds_box.add_child(_new_world_row())
 	for i: int in CradleMode.worlds().size():
 		_worlds_box.add_child(_world_row(i))
 	# Heirlooms

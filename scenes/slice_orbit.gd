@@ -961,10 +961,11 @@ func _build_hub_frame() -> void:
 		w.set("eggs", eg as EasterEggs if eg else null)
 		var op: Node = hub_frame.node("Outposts")
 		w.set("outposts", op as Outposts if op else null))
-	hub_frame.host("Fauna", func(f: HubFrame, _hub: int) -> Node:  # ambient animals return as hexes are restored
+	hub_frame.host("Fauna", func(f: HubFrame, hub: int) -> Node:  # ambient animals return as hexes are restored
 		var fa := Fauna.new()
 		f.add_child(fa)
 		fa.frame_cells = f.region()
+		fa.base_index = hub
 		fa.setup(w)
 		return fa)
 	await BuildBudget.check("hub frame:fauna")  # [v5load]

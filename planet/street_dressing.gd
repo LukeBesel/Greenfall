@@ -3030,11 +3030,12 @@ func _build_planters() -> void:
 	for sp: Vector3 in spots:
 		_deco.cyl(sp, sp + Vector3(0, 0.55, 0), 0.38, 0.46, GLOSS, 16)
 		_solid_cyl(sp, 0.46, 0.55)  # [world2]
-		_deco.cyl(sp + Vector3(0, 0.5, 0), sp + Vector3(0, 0.52, 0), 0.42, 0.42, Color(0.16, 0.12, 0.09, PAINT), 16)
+		# The tub is a closed cylinder: soil below its rim was hidden, and the plants stood on white.
+		_deco.cyl(sp + Vector3(0, 0.54, 0), sp + Vector3(0, 0.565, 0), 0.405, 0.39, Color(0.16, 0.12, 0.09, PAINT), 16)
 		_tubes.cyl(sp + Vector3(0, 0.12, 0), sp + Vector3(0, 0.16, 0), 0.4, 0.4, CYAN, 16, false, Vector2(18.0, 0.0))
 		for k: int in 6:
 			var a: float = TAU * k / 6.0 + _rng.randf()
-			var fp: Vector3 = sp + Vector3(cos(a), 0, sin(a)) * _rng.randf_range(0.0, 0.28) + Vector3(0, 0.52, 0)
+			var fp: Vector3 = sp + Vector3(cos(a), 0, sin(a)) * _rng.randf_range(0.0, 0.28) + Vector3(0, 0.56, 0)
 			var id: String = flowers[_rng.randi() % flowers.size()]
 			if not _weeds.has(id):
 				_weeds[id] = []

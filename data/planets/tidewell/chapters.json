@@ -51,6 +51,13 @@
       "done": "The outer islands are awake, and Rime is on the chart."
     },
     {
+      "id": "tw_mail",
+      "title": "The last mail",
+      "starts_at": "tw_mail_boat",
+      "line": "The islands are awake. They only need somebody to sail between them.",
+      "done": "Every letter is home, and every bell on the sea is ringing."
+    },
+    {
       "id": "tw_tide",
       "title": "The tide comes in",
       "starts_at": "tw_drive_6",

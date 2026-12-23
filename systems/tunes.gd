@@ -476,10 +476,10 @@ static func credit(id: String) -> String:
 	return TranslationServer.translate("by %s, from %s") % [who, planet_name(home(id))]
 
 
-## The planet whose rubble holds the CD, for the lists. While the other planets are closed the
-## first CD counts as found where it lies (data/songs.json first_cd.planet: by the start pad).
+## The planet whose rubble holds the CD, for the lists. The first CD counts as found where it lies
+## (data/songs.json first_cd.planet: by the start pad), whichever planet its band comes from.
 static func where_found(id: String) -> String:
-	if OnePlanet.on() and id == first_cd_id():
+	if id == first_cd_id():
 		return str(first_cd_cfg().get("planet", found_on(id)))
 	return found_on(id)
 

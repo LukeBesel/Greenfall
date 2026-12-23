@@ -68,7 +68,10 @@ void fragment() {
 	float n = billows(UV.x, h, TIME);
 	float fine = noise(vec2(UV.x * AROUND * 4.0, rows(h) * 4.0 - TIME * 3.6), AROUND * 4.0);
 	float d = n * 0.88 + fine * 0.12;
-	float body = smoothstep(0.34, 0.66, d) * smoothstep(0.05, 0.55, edge);  // thin, soft rims: no glassy wall edge-on
+	// Thin, ragged rims: towards the outline only the thickest billows are left, so the column never
+	// shows the straight side of the tube it is drawn on.
+	float rim = smoothstep(0.24, 0.88, edge);
+	float body = smoothstep(0.34 + 0.26 * (1.0 - rim), 0.66 + 0.24 * (1.0 - rim), d) * rim;
 	float rise = smoothstep(0.0, 0.012, h) * (1.0 - smoothstep(0.08, 0.42, h));
 	float dist = length(VERTEX);
 	float a = body * rise * opacity * smoothstep(near_fade, near_fade * 3.0, dist);

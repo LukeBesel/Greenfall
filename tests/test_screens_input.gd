@@ -171,26 +171,6 @@ func test_b_during_the_maps_zoom_to_the_globe() -> void:
 	assert_false((_world.get("globe") as GlobeView).is_open, "the globe does not open after all")
 
 
-func test_the_credits_scroll_without_a_mouse() -> void:
-	var mm: Node3D = autofree(MM.new())
-	var ui := Control.new()
-	ui.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child_autofree(ui)
-	mm.set("_ui", ui)
-	mm.call("_build_credits")
-	var page: Control = mm.get("_credits")
-	page.visible = true
-	await _frames(4)
-	var sc := page.find_children("*", "ScrollContainer", true, false)[0] as ScrollContainer
-	(page.get_meta("back") as Button).grab_focus()
-	await _pad(JOY_BUTTON_DPAD_DOWN)
-	var low: int = sc.scroll_vertical
-	assert_gt(low, 0, "down scrolls the names")
-	await _pad(JOY_BUTTON_DPAD_UP)
-	assert_lt(sc.scroll_vertical, low, "up scrolls back")
-	assert_eq(get_viewport().gui_get_focus_owner(), page.get_meta("back"), "Back keeps the focus")
-
-
 ## The field took the first Esc (it only stopped typing), so leaving the box needed two.
 func test_one_esc_leaves_the_profile_name_boxes() -> void:
 	var pk := ProfilePicker.new()

@@ -523,7 +523,7 @@
   },
   {
    "id": "codex_20",
-   "name": "Naturalist",
+   "name": "Well Read",
    "desc": "Fill in 20 codex entries.",
    "icon": "book",
    "cond": {
@@ -559,9 +559,9 @@
    "desc": "Find 5 curiosities.",
    "icon": "star",
    "cond": {
-    "type": "stat",
-    "target": 5,
-    "key": "eggs_found"
+    "type": "curiosities",
+    "key": "",
+    "target": 5
    }
   },
   {
@@ -570,9 +570,9 @@
    "desc": "Find 15 curiosities.",
    "icon": "star",
    "cond": {
-    "type": "stat",
-    "target": 15,
-    "key": "eggs_found"
+    "type": "curiosities",
+    "key": "",
+    "target": 15
    }
   },
   {
@@ -589,12 +589,12 @@
   {
    "id": "curio_all",
    "name": "Every Last Secret",
-   "desc": "Find all 29 curiosities on Verdance.",
+   "desc": "Find every curiosity on Verdance.",
    "icon": "trophy",
    "cond": {
-    "type": "stat",
-    "target": 29,
-    "key": "eggs_found"
+    "type": "curiosities",
+    "key": "verdance",
+    "target": 36
    }
   },
   {
@@ -603,20 +603,20 @@
    "desc": "Find a curiosity that only lives in the wilderness.",
    "icon": "map",
    "cond": {
-    "type": "list",
-    "target": 1,
-    "key": "eggs_wild"
+    "type": "curiosities",
+    "key": "wild",
+    "target": 1
    }
   },
   {
    "id": "wild_curio_all",
    "name": "Wild at Heart",
-   "desc": "Find all six wilderness curiosities.",
+   "desc": "Find every wilderness curiosity.",
    "icon": "map",
    "cond": {
-    "type": "list",
-    "target": 6,
-    "key": "eggs_wild"
+    "type": "curiosities",
+    "key": "wild",
+    "target": 7
    }
   },
   {
@@ -633,7 +633,7 @@
   {
    "id": "biome_3",
    "name": "Postcards From Verdance",
-   "desc": "Visit wilderness bases in three different biomes.",
+   "desc": "Land on three planets beyond Verdance.",
    "icon": "rocket",
    "cond": {
     "type": "list",

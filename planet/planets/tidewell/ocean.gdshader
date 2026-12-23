@@ -136,9 +136,19 @@ float caustic(vec2 p, float t) {
 	return pow(c / 3.0, 1.6);
 }
 
+// How far inside a site's own coast a point lies, in metres. The sea of a site is a round sheet:
+// its shore wanders in from the rim by up to a tenth, in coves and spits, so it never reads as a disc.
+float coast_m(vec2 p, float r) {
+	if (site_radius <= 0.0) { return 1000.0; }
+	float wander = smoothstep(0.24, 0.76, fbm3(p * 0.055 + 17.0)) * 0.85 + vnoise(p * 0.55 + 5.0) * 0.15;
+	return site_radius * (0.995 - 0.115 * wander) - r;
+}
+
 void fragment() {
 	vec2 p = lpos.xz;
 	float r = length(p);
+	float coast = coast_m(p, r);
+	if (coast < 0.0) { discard; }
 	float clarity = clamp(restore, 0.0, 1.0);
 	float in_field = 0.0;
 	vec4 st_dbg = vec4(0.0);
@@ -173,7 +183,7 @@ void fragment() {
 		}
 	}
 	vec2 bd = bed(p);
-	float depth = max(sea_y - bd.x, 0.02);
+	float depth = max(min(sea_y - bd.x, coast * 0.26), 0.02);
 	float reef = bd.y;
 
 	// --- Surface normal: swell + two scrolling detail layers + wakes.
@@ -213,13 +223,15 @@ void fragment() {
 	float tdn = max(-rd.y, 0.18);
 	float L = depth / tdn;
 	vec2 hit = p + rd.xz * L;
-	float hdepth = max(sea_y - bed(hit).x, 0.02);
+	float hdepth = max(min(sea_y - bed(hit).x, coast * 0.26 + 0.05), 0.02);
 	vec3 bed_c = sand_col * (0.75 + 0.25 * fbm3(hit * 0.35));
 	bed_c *= 1.0 + 0.08 * sin(dot(hit, vec2(0.9, 0.4)) * 3.0 + fbm3(hit * 0.2) * 6.0);  // sand ripples
 	float rock = smoothstep(0.62, 0.72, fbm3(hit * 0.09 + 31.0));
 	bed_c = mix(bed_c, vec3(0.32, 0.33, 0.3), rock * 0.8);
 	// Dirty: silt and sunk junk shadows on the bed.
 	bed_c = mix(bed_c, vec3(0.2, 0.2, 0.16), (1.0 - clarity) * 0.6);
+	// A site's fouled shallows lie over wet silt: pale dry sand under a hand's depth of water shone white.
+	if (site_radius > 0.0) { bed_c *= mix(vec3(0.44, 0.38, 0.28), vec3(0.85), clarity); }
 	float life = clamp(restore * 1.4 - 0.2, 0.0, 1.0) * clarity;
 	if (detail > 0.5) {
 		// Coral on the reefs and the shallows round the islands.
@@ -277,16 +289,17 @@ void fragment() {
 	float scum = (1.0 - clarity) * smoothstep(0.008, 0.0, abs(slick_n - 0.5)) * 0.22 * (1.0 - smoothstep(15.0, 60.0, cam_d)) * vnoise(p * 1.7);
 
 	// --- Foam: shoreline bands, whitecaps on swell crests offshore.
-	float shore = smoothstep(1.1, 0.05, depth);
+	float shore = smoothstep(site_radius > 0.0 ? 0.55 : 1.1, 0.05, depth);
 	float bands = 0.5 + 0.5 * sin(depth * 9.0 - TIME * 1.6 + vnoise(p * 0.3) * 4.0);
 	float fnoise = fbm3(p * 0.6 + vec2(TIME * 0.15, 0.0));
 	foam += shore * smoothstep(0.45, 0.85, bands * 0.6 + fnoise * 0.6) * 0.8;
 	foam += smoothstep(0.25, 0.0, depth) * 0.5 * fnoise;
+	if (site_radius > 0.0) { foam *= 0.55; }  // a sheltered pool laps: a full surf band was a white sheet on its flat beaches
 	float cap = smoothstep(0.8, 1.0, swell_h) * smoothstep(0.6, 0.85, fnoise) * smoothstep(0.1, 0.3, swell_k);
 	foam += cap * 0.55;
 	foam += scum * 0.0;  // scum lines read as stray white strokes from above: off
 	foam = clamp(foam * (1.0 - oil * 0.7), 0.0, 1.0);
-	vec3 foam_c = mix(vec3(0.94, 0.97, 0.98), vec3(0.62, 0.6, 0.52), (1.0 - clarity) * 0.6);
+	vec3 foam_c = mix(vec3(0.94, 0.97, 0.98), vec3(0.44, 0.43, 0.36), (1.0 - clarity) * 0.9);
 	col = mix(col, foam_c, foam);
 
 	ALBEDO = col;
