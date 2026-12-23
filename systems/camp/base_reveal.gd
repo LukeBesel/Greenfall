@@ -32,11 +32,14 @@ var _live: bool = false
 ## Before the change. Null when there is no base to look at (tests, the title).
 static func begin(p_world: Node) -> BaseReveal:
 	var p: SitePrefab = _site(p_world)
-	if p == null or p.content == null:
+	var gone: bool = p == null or p.content == null
+	if gone and not _waiting(p_world):
 		return null
 	var r := BaseReveal.new()
 	r.name = "BaseReveal"
 	r.world = p_world
+	if gone:  # the yard is still being built anew for the level just bought: its show knows what stood, this one the name
+		return r
 	for n: Node in p.content.find_children("*", "GeometryInstance3D", true, false):
 		var g := n as GeometryInstance3D
 		if g.is_visible_in_tree():
@@ -56,8 +59,15 @@ func show_change(p_title: String) -> void:
 		_had = (old as BaseReveal)._had if not (old as BaseReveal)._live else _had
 		_solid = (old as BaseReveal)._solid if not (old as BaseReveal)._live else _solid
 		old.name = "BaseRevealOld"
+		old.set_process(false)  # not one more frame: it would show its own name first
 		old.queue_free()
 	world.add_child(self)
+
+
+## A level bought a moment ago whose show has not begun yet.
+static func _waiting(w: Node) -> bool:
+	var r: BaseReveal = w.get_node_or_null("BaseReveal") as BaseReveal if w else null
+	return r != null and not r._live
 
 
 static func _site(w: Node) -> SitePrefab:
@@ -138,7 +148,7 @@ func _start(p: SitePrefab) -> void:
 			continue
 		if not wide or tall > TALL_M:
 			spots.append(near)
-		if tall <= TALL_M and not calm:
+		if tall <= TALL_M and not wide and not calm:  # a yard-wide mesh (Ochre builds its ground anew at every level) stays up
 			_rising.append([g, g.scale, d / WAVE_M_S])
 	for n: Node in p.content.find_children("*", "StaticBody3D", true, false):  # each prop of the merged ones
 		var b := n as StaticBody3D

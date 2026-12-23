@@ -4148,6 +4148,9 @@ func situation_hint(dt: float = 0.0) -> String:
 			and (field_bench() is Vector3 or away_rocket() is Vector3 or _bench_pos() is Vector3) and _hold <= 0.0 and (all_heavy or trash_beam() == null):
 		situation_kind = "lock"
 		situation_to = "bench"
+		# [h4] The first line on a new planet sent Lumi to a workbench that was not built yet.
+		if not far and Camp.bench_missing() and not field_bench() is Vector3:
+			return tr("Build the workbench on its marked spot first.")
 		return tr("Too heavy. Buy Lift Strength at the workbench.")
 	if short:
 		var only_parts := parts_only_short(price)

@@ -351,7 +351,7 @@ func set_level(l: int, animate: bool) -> void:
 			tw.tween_callback(func() -> void:
 				Audio.play("clunk", randf_range(1.1, 1.4), -8.0, 0.04, "lights")  # [v6sound]
 				for q: int in 5:
-					Vfx.burst("sparkle", Vector3(randf_range(-7, 7), 0.6, randf_range(-7, 7)), Color(0.5, 0.95, 1.0) if level >= 3 else Color(1.0, 0.8, 0.4), 0.6))
+					Vfx.burst("sparkle", to_global(Vector3(randf_range(-7, 7), 0.6, randf_range(-7, 7))), Color(0.5, 0.95, 1.0) if level >= 3 else Color(1.0, 0.8, 0.4), 0.6))
 			tw.tween_property(node, "scale", Vector3.ONE, 0.8).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			_flicker_layer(node, 1.6 + k * 0.45)  # [world3] its lights come on once it stands
 			k += 1
@@ -359,7 +359,7 @@ func set_level(l: int, animate: bool) -> void:
 			tw.tween_interval(0.2)
 			tw.tween_callback(func() -> void:
 				for q: int in 6:
-					Vfx.burst("dust", Vector3(randf_range(-8, 8), 0.4, randf_range(-8, 8)), Color(0.7, 0.65, 0.6, 0.6), 1.2))
+					Vfx.burst("dust", to_global(Vector3(randf_range(-8, 8), 0.4, randf_range(-8, 8))), Color(0.7, 0.65, 0.6, 0.6), 1.2))
 			tw.tween_property(node, "scale", Vector3(1, 0.02, 1), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			tw.tween_callback(node.queue_free if level > r.y else node.hide)
 	_apply_surface(animate)
