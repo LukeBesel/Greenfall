@@ -1646,7 +1646,7 @@ msgstr "清掃係"
 
 #: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:303 robots/sphere/crew_talk.gd:73
 #: ui/bench_bots.gd:402 ui/bench_bots.gd:763 ui/coin_flight.gd:155
-#: ui/crew_board.gd:11 ui/currency_cluster.gd:331
+#: ui/crew_board.gd:11 ui/currency_cluster.gd:334
 msgid "Haulers"
 msgstr "運搬係"
 
@@ -2204,7 +2204,7 @@ msgstr "作ったロボット"
 msgid "Time played"
 msgstr "プレイ時間"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:440
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:447
 msgid "Wishlist on Steam"
 msgstr "Steamでウィッシュリストに追加"
 
@@ -2216,7 +2216,7 @@ msgstr "タイトル画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "プレイを続ける：最初の地区は基地レベル %d のまま遊べます。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1159 ui/main_menu.gd:677
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1159 ui/main_menu.gd:684
 msgid "%dh %02dm"
 msgstr "%d時間%02d分"
 
@@ -2741,7 +2741,7 @@ msgid "Fly to %s"
 msgstr "%sへ飛ぶ"
 
 #: story/objectives.gd:387 story/objectives.gd:675 story/objectives.gd:1527
-#: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:318
+#: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:321
 #: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "ロケット"
@@ -5019,7 +5019,7 @@ msgid "Machines"
 msgstr "機械"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1172 tools/walk_pad.gd:573 ui/main_menu.gd:443
+#: tools/walk_opening.gd:1172 tools/walk_pad.gd:573 ui/main_menu.gd:450
 #: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr "終了"
@@ -5034,7 +5034,7 @@ msgid "Watch the opening again"
 msgstr "オープニングをもう一度見る"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:99 ui/main_menu.gd:423 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:99 ui/main_menu.gd:430 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "つづきから"
 
@@ -5063,12 +5063,12 @@ msgstr "新しいプロフィール"
 msgid "Erase and start"
 msgstr "消去して始める"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:441
-#: ui/main_menu.gd:801 ui/pause_menu.gd:142
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
+#: ui/main_menu.gd:808 ui/pause_menu.gd:142
 msgid "Settings"
 msgstr "設定"
 
-#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:842
+#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:849
 #: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
 msgid "Back"
 msgstr "戻る"
@@ -5102,7 +5102,7 @@ msgstr "作業台で追加強化も可能"
 msgid "Fly"
 msgstr "飛ぶ"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:427
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
 #: ui/profile_picker.gd:302 ui/tunes_picker.gd:558
 msgid "Play"
 msgstr "あそぶ"
@@ -5598,7 +5598,7 @@ msgstr "残り"
 msgid "Queued #%d"
 msgstr "予約 %d 番目"
 
-#: ui/bench_lists.gd:481 ui/bench_lists.gd:482 ui/currency_cluster.gd:218
+#: ui/bench_lists.gd:481 ui/bench_lists.gd:482 ui/currency_cluster.gd:221
 msgid "Refund"
 msgstr "払い戻し"
 
@@ -5743,7 +5743,7 @@ msgstr "合うパーツ"
 msgid "ROBOT BUILDER"
 msgstr "ロボットビルダー"
 
-#: ui/builder_panel.gd:336 ui/locker_editors.gd:185 ui/locker_editors.gd:241
+#: ui/builder_panel.gd:336 ui/locker_editors.gd:188 ui/locker_editors.gd:244
 msgid "Stock"
 msgstr "標準"
 
@@ -5808,15 +5808,15 @@ msgstr "装着できるものがない：パーツの在庫が足りないか、
 msgid "Retire? +%d parts"
 msgstr "引退？ +%d パーツ"
 
-#: ui/checklist_card.gd:153
+#: ui/checklist_card.gd:154
 msgid "FIRST STEPS"
 msgstr "はじめの一歩"
 
-#: ui/checklist_card.gd:153
+#: ui/checklist_card.gd:154
 msgid "NEXT STEP"
 msgstr "次のステップ"
 
-#: ui/checklist_card.gd:197
+#: ui/checklist_card.gd:198
 msgid "FIRST STEPS  ·  DONE"
 msgstr "はじめの一歩  ·  完了"
 
@@ -6237,7 +6237,7 @@ msgstr "ゴミから、ていねいに作りました"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "コード、プロシージャルメッシュ、合成した音楽と効果音、テキストはGreenfallのオリジナルです。"
 
-#: ui/credits_roll.gd:152 ui/main_menu.gd:856
+#: ui/credits_roll.gd:152 ui/main_menu.gd:863
 msgid "Music by Lucas"
 msgstr "音楽：Lucas"
 
@@ -6311,11 +6311,11 @@ msgid "Send"
 msgstr "送る"
 
 #. {name} is a research; {money} the planet's money by name: Cubes, Glass, Salt, Ice or Ingots.
-#: ui/currency_cluster.gd:225 ui/research_panel.gd:220
+#: ui/currency_cluster.gd:228 ui/research_panel.gd:220
 msgid "{name} cancelled. {money} refunded."
 msgstr "{name} を中止。{money}を返却。"
 
-#: ui/currency_cluster.gd:342
+#: ui/currency_cluster.gd:345
 msgid "Bale bonus"
 msgstr "ベールボーナス"
 
@@ -7420,36 +7420,40 @@ msgstr "塗装"
 msgid "Trim"
 msgstr "トリム"
 
-#: ui/locker_editors.gd:70
+#: ui/locker_editors.gd:71
+msgid "Too rusty to paint until %s"
+msgstr "さびだらけ。色は%sから"
+
+#: ui/locker_editors.gd:72
 msgid "Every %s wears this"
 msgstr "すべての%sがこの見た目になる"
 
-#: ui/locker_editors.gd:136 ui/locker_panel.gd:225
+#: ui/locker_editors.gd:138 ui/locker_panel.gd:225
 msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "「建造」タブでロッカーを建て、庭で開こう。"
 
-#: ui/locker_editors.gd:158 ui/locker_editors.gd:214 ui/locker_editors.gd:286
+#: ui/locker_editors.gd:161 ui/locker_editors.gd:217 ui/locker_editors.gd:289
 #: ui/locker_list.gd:103
 msgid "WORN"
 msgstr "着用中"
 
-#: ui/locker_editors.gd:158 ui/locker_editors.gd:219 ui/locker_editors.gd:286
+#: ui/locker_editors.gd:161 ui/locker_editors.gd:222 ui/locker_editors.gd:289
 msgid "OWNED"
 msgstr "所持済み"
 
-#: ui/locker_editors.gd:168 ui/locker_editors.gd:220 ui/locker_editors.gd:287
+#: ui/locker_editors.gd:171 ui/locker_editors.gd:223 ui/locker_editors.gd:290
 msgid "Wear it"
 msgstr "着る"
 
-#: ui/locker_editors.gd:215
+#: ui/locker_editors.gd:218
 msgid "Take it off"
 msgstr "外す"
 
-#: ui/locker_editors.gd:224 ui/locker_editors.gd:287
+#: ui/locker_editors.gd:227 ui/locker_editors.gd:290
 msgid "Unlock and wear"
 msgstr "解放して着る"
 
-#: ui/locker_editors.gd:229 data/style_parts.json:options.pattern[plain].name
+#: ui/locker_editors.gd:232 data/style_parts.json:options.pattern[plain].name
 msgid "Plain"
 msgstr "無地"
 
@@ -7587,107 +7591,107 @@ msgstr "クリア"
 msgid "Unsaved changes"
 msgstr "未保存の変更"
 
-#: ui/main_menu.gd:79 ui/settings_panel.gd:12
+#: ui/main_menu.gd:82 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr "グラフィック"
 
-#: ui/main_menu.gd:80
+#: ui/main_menu.gd:83
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "グラフィック設定は「{now}」です。このパソコンには重めです。「{low}」のほうがなめらかに動きます。設定でいつでも変更できます。"
 
-#: ui/main_menu.gd:81
+#: ui/main_menu.gd:84
 msgid "Keep {preset}"
 msgstr "「{preset}」のままにする"
 
-#: ui/main_menu.gd:81
+#: ui/main_menu.gd:84
 msgid "Use {preset}"
 msgstr "「{preset}」にする"
 
-#: ui/main_menu.gd:375
+#: ui/main_menu.gd:382
 msgid "One small robot. One very big cleanup."
 msgstr "小さなロボット。とても大きなお片づけ。"
 
-#: ui/main_menu.gd:379
+#: ui/main_menu.gd:386
 msgid "DEMO  ·  the first district"
 msgstr "体験版  ·  最初の地区"
 
-#: ui/main_menu.gd:434
+#: ui/main_menu.gd:441
 msgid "Add new, rename, start over, delete"
 msgstr "新規作成、名前変更、最初から、削除"
 
-#: ui/main_menu.gd:434
+#: ui/main_menu.gd:441
 msgid "Rename, start over, delete"
 msgstr "名前変更、最初から、削除"
 
-#: ui/main_menu.gd:435
+#: ui/main_menu.gd:442
 msgid "Profiles"
 msgstr "プロフィール"
 
-#: ui/main_menu.gd:450
+#: ui/main_menu.gd:457
 msgid "Made with Godot"
 msgstr "Godotで制作"
 
-#: ui/main_menu.gd:677
+#: ui/main_menu.gd:684
 msgid "%dm"
 msgstr "%d分"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Jan"
 msgstr "1月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Feb"
 msgstr "2月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Mar"
 msgstr "3月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Apr"
 msgstr "4月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "May"
 msgstr "5月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Jun"
 msgstr "6月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Jul"
 msgstr "7月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Aug"
 msgstr "8月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Sep"
 msgstr "9月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Oct"
 msgstr "10月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Nov"
 msgstr "11月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Dec"
 msgstr "12月"
 
-#: ui/main_menu.gd:801
+#: ui/main_menu.gd:808
 msgid "Credits"
 msgstr "クレジット"
 
-#: ui/main_menu.gd:827
+#: ui/main_menu.gd:834
 msgid "CREDITS"
 msgstr "クレジット"
 
-#: ui/main_menu.gd:855
+#: ui/main_menu.gd:862
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -7697,11 +7701,11 @@ msgstr ""
 "コード、プロシージャルメッシュ、合成オーディオ、テキストはGreenfallのオリジナルです。\n"
 "\n"
 
-#: ui/main_menu.gd:859
+#: ui/main_menu.gd:866
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "サードパーティ素材：CC0、Poly Haven（polyhaven.com）。"
 
-#: ui/main_menu.gd:877
+#: ui/main_menu.gd:884
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 

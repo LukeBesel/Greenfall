@@ -82,6 +82,8 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 	theme_id = RobotDesign.theme_for(type_id)
 	if preview_theme != "@worn" and RobotDesign.theme_unlocked(preview_theme):
 		theme_id = preview_theme
+	if look == "salvage":  # garbage can't be painted: a design waits for the first upgrade
+		theme_id = ""
 	_theme = PatchModel.VARIANTS.get(theme_id, {})
 	hover = look == "hover"
 	floats = type_id == "skimmer" or PlanetRobots.floats(type_id)
@@ -127,6 +129,10 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 	if _kind != null:
 		_kind.call("build", self)
 		RobotFarProxy.build(self)  # [planets] one cheap mesh from FAR_M on, as the workers
+		_load_wparts()
+		if _wparts.has("%s_scrap_%s" % [type_id, look]):  # a Mk I of the later planets
+			_wpart(_body, type_id + "_scrap")
+			_wpart(_head, type_id + "_headpatch", Vector3.ZERO, false)
 		if type_id == "skimmer":
 			_kind.call("fittings", self)
 	elif base_type == "skimmer":
@@ -505,7 +511,8 @@ const WORKERS_PATH := "res://art/models/robots/workers.glb"
 ## 39 and 40): bare metal wears the file's own "Forge" material, the rest the slots above.
 const CREW_PATHS: Array[String] = ["res://assets/helpers/scoopie.glb", "res://assets/helpers/haulbug.glb",
 	"res://assets/helpers/seedling.glb", "res://assets/helpers/drip.glb", "res://assets/helpers/finder.glb",
-	"res://assets/helpers/multibot.glb", "res://assets/helpers/skimmer.glb"]
+	"res://assets/helpers/multibot.glb", "res://assets/helpers/skimmer.glb",
+	"res://assets/helpers/worker_junk.glb"]  # the Mk I scrap: art/models/robots/build_robot_junk.py
 const HERO_PAINT := preload("res://art/shaders/hero_paint.gdshader")
 const WORKER_FAR := preload("res://art/shaders/worker_far.gdshader")
 const WORKER_TOOL := preload("res://robots/worker_tool.gdshader")
@@ -518,7 +525,7 @@ const FAR_M: float = 34.0
 const MID_PATHS: Array[String] = ["res://assets/helpers/worker_faces_mid.glb", "res://assets/helpers/worker_eyes_mid.glb",
 	"res://assets/helpers/scoopie_mid.glb", "res://assets/helpers/haulbug_mid.glb", "res://assets/helpers/seedling_mid.glb",
 	"res://assets/helpers/drip_mid.glb", "res://assets/helpers/finder_mid.glb", "res://assets/helpers/multibot_mid.glb",
-	"res://assets/helpers/skimmer_mid.glb"]
+	"res://assets/helpers/skimmer_mid.glb", "res://assets/helpers/worker_junk_mid.glb"]
 ## The job kits' parts in the order _job_kit() makes them.
 const MID_KITS := {
 	"seedling": ["drum", "rim", "lid", "stem", "leaf_l", "leaf_r", "chute"],
@@ -533,15 +540,15 @@ static var _mids: Dictionary = {}  # part name -> middle mesh
 static var _mids_read: int = 0     # how many of MID_PATHS are in _mids
 ## Wear per look: a worker starts as salvage and each upgrade repairs it (Lucas, 22 Dec: "all bots
 ## start out as old garbage design and as we upgrade them they get the better looking design").
-## Only wear and light strength differ. The colour is the kind's own at every level (WORKER_PAINT).
+## Only wear and light strength differ. The colour is the kind's own from Mk II on (WORKER_PAINT); a Mk I is scrap().
 ## "eye" / "ring": glow energy of the eyes and of the ring and ear rings.
 const WORKER_LOOKS := {
 	"salvage": {"cover": 0.62, "rust": 1.0, "grime": 1.0, "dust": 0.9, "specks": 1.0, "edge": 1.0, "coat": 0.0, "eye": 0.8, "ring": 0.6},
-	"restored": {"cover": 0.73, "rust": 0.55, "grime": 0.75, "dust": 0.5, "specks": 0.85, "edge": 0.75, "coat": 0.1, "eye": 1.05, "ring": 1.4},
+	"restored": {"cover": 0.66, "rust": 0.6, "grime": 0.8, "dust": 0.55, "specks": 1.0, "edge": 1.0, "coat": 0.1, "eye": 1.05, "ring": 1.4},
 	"modern": {"cover": 0.93, "rust": 0.12, "grime": 0.35, "dust": 0.2, "specks": 0.4, "edge": 0.4, "coat": 0.7, "eye": 1.2, "ring": 2.2},
 	"hover": {"cover": 0.99, "rust": 0.0, "grime": 0.15, "dust": 0.08, "specks": 0.08, "edge": 0.15, "coat": 1.0, "eye": 1.25, "ring": 2.5},
 }
-## [r3] The owner's look: "body" is [role colour, second colour], the same at every upgrade level
+## [r3] The owner's look: "body" is [role colour, second colour], the same from Mk II on
 ## until the player picks a design for the kind in the Locker (RobotDesign). The role colour paints
 ## most of the body and the head (Scoopie warm yellow, Haul Bug orange, Seedling leaf green, Drip
 ## water blue, Multibot graphite); the second paints the panels and trim (the old pale shell;
@@ -565,6 +572,14 @@ const SETTLER_LIVERY: bool = false
 const SETTLER_SHELL := {"salvage": Color(0.74, 0.7, 0.6), "restored": Color(0.83, 0.8, 0.73), "modern": Color(0.85, 0.82, 0.765), "hover": Color(0.85, 0.82, 0.765)}
 
 
+static func scrap(role: Color) -> Color:
+	return SCRAP.lerp(role, 0.22)
+
+
+static func scrap_head(p_type: String) -> Color:
+	return SCRAP_HEADS[posmod(Economy.robot_order.find(p_type), SCRAP_HEADS.size())]
+
+
 static func settler_livery() -> bool:
 	return SETTLER_LIVERY or DevHooks.has("worker-livery")
 
@@ -580,6 +595,12 @@ const HB := {"head": Vector3(0, 0.56, -0.4), "eyes": Vector3(0, 0.669, -0.522), 
 	"pods": [Vector3(-0.33, 0.1, -0.3), Vector3(0.33, 0.1, -0.3), Vector3(-0.33, 0.1, 0.14), Vector3(0.33, 0.1, 0.14), Vector3(-0.33, 0.1, 0.52), Vector3(0.33, 0.1, 0.52)]}
 ## A Mk I's bare panels, and its scoop, arms and forks.
 const IRON := Color(0.36, 0.31, 0.27)
+## Garbage has no colour of its own kind yet (Lucas, 23 Dec: "their trashy design cant be colored"):
+## the shell is bare scrap with a ghost of the old paint, the head comes off another machine. The
+## Locker's colours show from Mk II on. Kinds are told apart by shape, tools and eyes.
+const SCRAP := Color(0.43, 0.35, 0.28)
+const SCRAP_HEADS: Array[Color] = [Color(0.6, 0.56, 0.46), Color(0.33, 0.42, 0.4), Color(0.5, 0.33, 0.24), Color(0.44, 0.45, 0.36), Color(0.42, 0.44, 0.47)]
+const ODD_WHEEL: int = 1  # the front right one
 const BENT: float = 0.6  # how far its antenna leans (rad)
 const IRON_TOOL := Color(0.31, 0.2, 0.14)
 
@@ -725,7 +746,8 @@ func show_middle(on: bool) -> void:
 			continue
 		if on:
 			part[2] = mi.mesh
-			mi.mesh = _mids.get("%s_%s" % [part[1], look], _mids[part[1]])  # as _part_at()
+			var own: String = "%s_%s" % [part[1], look]  # as _part_at()
+			mi.mesh = _mids[own if _mids.has(own) else part[1]]
 		else:
 			mi.mesh = part[2]
 	PlanetRobots.eye_detail(self, _mids if on else {})
@@ -1010,6 +1032,8 @@ func _build_worker(base_type: String) -> void:
 	var junk: bool = look == "salvage"
 	var panel: Color = IRON if junk else second
 	var tool_c: Color = IRON_TOOL if junk else worked_c
+	if junk:
+		role = scrap(role)
 	_mats = {
 		"paint": _hero(role, 3.0, lk, 0.0, 0.36),
 		"accent": _hero(panel, 11.0, lk, 0.0, 0.38, -0.02),
@@ -1045,7 +1069,9 @@ func _build_worker(base_type: String) -> void:
 		for p: Vector3 in a["wheels"]:
 			var w := _node(_base, p)
 			w.set_meta("r", float(a["wheel_r"]))
-			_wpart(w, pre + "tyre", Vector3.ZERO, false)
+			# A Mk I has one wheel off something else.
+			var odd: bool = _wheels.size() == ODD_WHEEL and _wparts.has(pre + "tyre_odd_" + look)
+			_wpart(w, pre + ("tyre_odd" if odd else "tyre"), Vector3.ZERO, false)
 			if lit:
 				_wpart(w, pre + "hub_glow", Vector3.ZERO, false)
 			_wheels.append(w)
@@ -1071,6 +1097,8 @@ func _build_worker(base_type: String) -> void:
 		_wpart(_body, pre + "patch")
 		_wpart(_body, pre + "guts", Vector3.ZERO, false)
 		_mats["accent"] = own
+	elif look == "restored":
+		_wpart(_body, pre + "patch")  # mended, not replaced
 	_wpart(_body, pre + "ring", Vector3.ZERO, false).set_surface_override_material(0, _ring_mat)
 	_wpart(_body, pre + "status", Vector3.ZERO, false).set_surface_override_material(0, _status_mat)
 	# [r3] Head: the family face (PlanetRobots.face: a big round shell in the role colour, a dark
@@ -1099,13 +1127,15 @@ func _build_worker(base_type: String) -> void:
 	_near.append(neck)
 	_mid_parts.append([neck, "r3_neck", null])
 	var head_at := Vector3(0, 0.175, -0.01) if sc else Vector3(0, 0.17, -0.02)
-	var helmet := _hero(role, 29.0, lk, float(_theme.get("metal", 0.0)), 0.34, 0.02)
+	var helmet := _hero(scrap_head(type_id) if junk else role, 29.0, lk, float(_theme.get("metal", 0.0)), 0.34, 0.02)
 	helmet.set_shader_parameter("moss", float(_theme.get("moss", 0.0)))
 	var face: Node3D = PlanetRobots.face(self, _head, head_at, hw, helmet, _mats["trim"], eye_c,
 		{"antenna": false, "squash": squash, "energy": float(lk["eye"])})
 	_head = face.get_parent()
 	if type_id in ["scoopie", "haulbug"]:  # the job variants carry their fittings on the body
 		_wpart(_head, pre + "guard", Vector3.ZERO, false)
+	elif _wparts.has(pre + "headpatch_" + look):
+		_wpart(_head, pre + "headpatch", Vector3.ZERO, false)
 	var vcol := func(m: Mesh, key: String) -> Mesh:
 		if not _wparts.has(key):
 			var arr: Array = m.surface_get_arrays(0)
@@ -1230,7 +1260,7 @@ func _build_worker(base_type: String) -> void:
 	_far_mat.shader = WORKER_FAR
 	# [r3] Far away the shell and the worked parts (the far mesh's "accent": booms, bucket, fork)
 	# are both the role colour, so a robot is told by its colour across the field.
-	# A Mk I is rust-stained out there too, still in its kind's colour.
+	# A Mk I is rust and scrap out there too.
 	var stain: float = FAR_RUST[look]
 	_far_mat.set_shader_parameter("paint", role.lerp(IRON_TOOL, stain))
 	_far_mat.set_shader_parameter("accent", tool_c if junk else role.darkened(0.12))

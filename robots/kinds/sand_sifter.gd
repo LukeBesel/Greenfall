@@ -42,7 +42,7 @@ static func build(v: RobotVisual) -> void:
 	var mesh_col: Color
 	match v.look:
 		"salvage":
-			body = v._worn(SLATE, 0.51, 1.0, 0.7, 0.2)
+			body = v._worn(RobotVisual.scrap(SLATE), 0.51, 1.0, 0.7, 0.2)
 			pale = v._worn(RobotVisual.IRON, 0.5, 1.0, 0.7, 0.2)
 			dark = v._worn(Color(0.2, 0.19, 0.18), 0.7, 0.45, 0.5, 0.1)
 			tyre = Mats.rubber(Color(0.2, 0.185, 0.165))
@@ -50,8 +50,8 @@ static func build(v: RobotVisual) -> void:
 			blade = v._worn(Color(0.5, 0.49, 0.46), 0.55, 0.5, 0.4, 0.1)
 			mesh_col = Color(0.36, 0.34, 0.31, 1.0)
 		"restored":
-			body = v._worn(SLATE, 0.62, 0.55, 0.4, 0.05)
-			pale = v._worn(PALE, 0.63, 0.55, 0.4, 0.05)
+			body = v._worn(SLATE, 0.56, 0.7, 0.4, 0.05)
+			pale = v._worn(PALE, 0.57, 0.7, 0.4, 0.05)
 			dark = v._worn(Color(0.14, 0.145, 0.155), 0.95, 0.2, 0.4, 0.0)
 			tyre = Mats.rubber(Color(0.11, 0.105, 0.1))
 			hub = pale

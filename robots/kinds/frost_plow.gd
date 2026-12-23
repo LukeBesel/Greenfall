@@ -57,12 +57,12 @@ static func build(v: RobotVisual) -> void:
 	var trim: Material
 	match lk:
 		"salvage":
-			body = v._worn(ACCENT, 0.51, 1.0, 0.8, 0.15)
+			body = v._worn(RobotVisual.scrap(ACCENT), 0.51, 1.0, 0.8, 0.15)
 			pale = v._worn(RobotVisual.IRON, 0.5, 1.0, 0.8, 0.2)
 			trim = v._worn(Color(0.17, 0.17, 0.18), 0.8, 0.5, 0.6, 0.1)
 		"restored":
-			body = v._worn(ACCENT, 0.62, 0.55, 0.45, 0.05)
-			pale = v._worn(PALE, 0.63, 0.55, 0.45, 0.05)
+			body = v._worn(ACCENT, 0.56, 0.7, 0.45, 0.05)
+			pale = v._worn(PALE, 0.57, 0.7, 0.45, 0.05)
 			trim = v._worn(Color(0.15, 0.155, 0.17), 0.95, 0.2, 0.3, 0.0)
 		"modern":
 			body = v._gloss(ACCENT, 0.3, 0.0, 0.6)

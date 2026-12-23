@@ -1649,7 +1649,7 @@ msgstr "Nettoyeurs"
 
 #: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:303 robots/sphere/crew_talk.gd:73
 #: ui/bench_bots.gd:402 ui/bench_bots.gd:763 ui/coin_flight.gd:155
-#: ui/crew_board.gd:11 ui/currency_cluster.gd:331
+#: ui/crew_board.gd:11 ui/currency_cluster.gd:334
 msgid "Haulers"
 msgstr "Transporteurs"
 
@@ -2213,7 +2213,7 @@ msgstr "Robots construits"
 msgid "Time played"
 msgstr "Temps de jeu"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:440
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:447
 msgid "Wishlist on Steam"
 msgstr "Liste de souhaits Steam"
 
@@ -2225,7 +2225,7 @@ msgstr "Écran titre"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Continuer : le premier quartier reste ouvert, base au niveau %d."
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1159 ui/main_menu.gd:677
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1159 ui/main_menu.gd:684
 msgid "%dh %02dm"
 msgstr "%d h %02d min"
 
@@ -2750,7 +2750,7 @@ msgid "Fly to %s"
 msgstr "Vole vers %s"
 
 #: story/objectives.gd:387 story/objectives.gd:675 story/objectives.gd:1527
-#: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:318
+#: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:321
 #: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "Fusée"
@@ -5042,7 +5042,7 @@ msgid "Machines"
 msgstr "Machines"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1172 tools/walk_pad.gd:573 ui/main_menu.gd:443
+#: tools/walk_opening.gd:1172 tools/walk_pad.gd:573 ui/main_menu.gd:450
 #: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr "Quitter"
@@ -5057,7 +5057,7 @@ msgid "Watch the opening again"
 msgstr "Revoir le début"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:99 ui/main_menu.gd:423 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:99 ui/main_menu.gd:430 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "Continuer"
 
@@ -5086,12 +5086,12 @@ msgstr "Nouveau profil"
 msgid "Erase and start"
 msgstr "Effacer et commencer"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:441
-#: ui/main_menu.gd:801 ui/pause_menu.gd:142
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
+#: ui/main_menu.gd:808 ui/pause_menu.gd:142
 msgid "Settings"
 msgstr "Paramètres"
 
-#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:842
+#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:849
 #: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
 msgid "Back"
 msgstr "Retour"
@@ -5125,7 +5125,7 @@ msgstr "Établi · Bonus facultatifs"
 msgid "Fly"
 msgstr "Voler"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:427
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
 #: ui/profile_picker.gd:302 ui/tunes_picker.gd:558
 msgid "Play"
 msgstr "Jouer"
@@ -5622,7 +5622,7 @@ msgstr "Restant"
 msgid "Queued #%d"
 msgstr "En file n°%d"
 
-#: ui/bench_lists.gd:481 ui/bench_lists.gd:482 ui/currency_cluster.gd:218
+#: ui/bench_lists.gd:481 ui/bench_lists.gd:482 ui/currency_cluster.gd:221
 msgid "Refund"
 msgstr "Remboursement"
 
@@ -5767,7 +5767,7 @@ msgstr "PIÈCES COMPATIBLES"
 msgid "ROBOT BUILDER"
 msgstr "ATELIER ROBOT"
 
-#: ui/builder_panel.gd:336 ui/locker_editors.gd:185 ui/locker_editors.gd:241
+#: ui/builder_panel.gd:336 ui/locker_editors.gd:188 ui/locker_editors.gd:244
 msgid "Stock"
 msgstr "D'origine"
 
@@ -5833,15 +5833,15 @@ msgstr "Rien à installer : le bac manque de ces pièces, ou l'équipe les a d�
 msgid "Retire? +%d parts"
 msgstr "Retraite ? +%d pièces"
 
-#: ui/checklist_card.gd:153
+#: ui/checklist_card.gd:154
 msgid "FIRST STEPS"
 msgstr "PREMIERS PAS"
 
-#: ui/checklist_card.gd:153
+#: ui/checklist_card.gd:154
 msgid "NEXT STEP"
 msgstr "ÉTAPE SUIVANTE"
 
-#: ui/checklist_card.gd:197
+#: ui/checklist_card.gd:198
 msgid "FIRST STEPS  ·  DONE"
 msgstr "PREMIERS PAS  ·  TERMINÉ"
 
@@ -6264,7 +6264,7 @@ msgstr "FAIT DE DÉCHETS, AVEC SOIN"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "Le code, les maillages procéduraux, la musique et les sons synthétisés et les textes sont des créations originales de Greenfall."
 
-#: ui/credits_roll.gd:152 ui/main_menu.gd:856
+#: ui/credits_roll.gd:152 ui/main_menu.gd:863
 msgid "Music by Lucas"
 msgstr "Musique de Lucas"
 
@@ -6338,11 +6338,11 @@ msgid "Send"
 msgstr "Envoyer"
 
 #. {name} is a research; {money} the planet's money by name: Cubes, Glass, Salt, Ice or Ingots.
-#: ui/currency_cluster.gd:225 ui/research_panel.gd:220
+#: ui/currency_cluster.gd:228 ui/research_panel.gd:220
 msgid "{name} cancelled. {money} refunded."
 msgstr "{name} annulée. Remboursement : {money}."
 
-#: ui/currency_cluster.gd:342
+#: ui/currency_cluster.gd:345
 msgid "Bale bonus"
 msgstr "Bonus de balle"
 
@@ -7447,36 +7447,40 @@ msgstr "Peinture"
 msgid "Trim"
 msgstr "Liserés"
 
-#: ui/locker_editors.gd:70
+#: ui/locker_editors.gd:71
+msgid "Too rusty to paint until %s"
+msgstr "Trop rouillé à peindre avant %s"
+
+#: ui/locker_editors.gd:72
 msgid "Every %s wears this"
 msgstr "Chaque %s le porte"
 
-#: ui/locker_editors.gd:136 ui/locker_panel.gd:225
+#: ui/locker_editors.gd:138 ui/locker_panel.gd:225
 msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "Construis le Casier dans l'onglet Construire, puis ouvre-le dans la cour."
 
-#: ui/locker_editors.gd:158 ui/locker_editors.gd:214 ui/locker_editors.gd:286
+#: ui/locker_editors.gd:161 ui/locker_editors.gd:217 ui/locker_editors.gd:289
 #: ui/locker_list.gd:103
 msgid "WORN"
 msgstr "PORTÉ"
 
-#: ui/locker_editors.gd:158 ui/locker_editors.gd:219 ui/locker_editors.gd:286
+#: ui/locker_editors.gd:161 ui/locker_editors.gd:222 ui/locker_editors.gd:289
 msgid "OWNED"
 msgstr "À TOI"
 
-#: ui/locker_editors.gd:168 ui/locker_editors.gd:220 ui/locker_editors.gd:287
+#: ui/locker_editors.gd:171 ui/locker_editors.gd:223 ui/locker_editors.gd:290
 msgid "Wear it"
 msgstr "Porter"
 
-#: ui/locker_editors.gd:215
+#: ui/locker_editors.gd:218
 msgid "Take it off"
 msgstr "Enlever"
 
-#: ui/locker_editors.gd:224 ui/locker_editors.gd:287
+#: ui/locker_editors.gd:227 ui/locker_editors.gd:290
 msgid "Unlock and wear"
 msgstr "Débloquer et porter"
 
-#: ui/locker_editors.gd:229 data/style_parts.json:options.pattern[plain].name
+#: ui/locker_editors.gd:232 data/style_parts.json:options.pattern[plain].name
 msgid "Plain"
 msgstr "Uni"
 
@@ -7614,107 +7618,107 @@ msgstr "Effacer"
 msgid "Unsaved changes"
 msgstr "Modifications non enregistrées"
 
-#: ui/main_menu.gd:79 ui/settings_panel.gd:12
+#: ui/main_menu.gd:82 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr "Graphismes"
 
-#: ui/main_menu.gd:80
+#: ui/main_menu.gd:83
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "Les graphismes sont réglés sur « {now} », ce qui est lourd pour cet ordinateur. « {low} » est plus fluide. Tu peux changer cela dans les paramètres."
 
-#: ui/main_menu.gd:81
+#: ui/main_menu.gd:84
 msgid "Keep {preset}"
 msgstr "Garder « {preset} »"
 
-#: ui/main_menu.gd:81
+#: ui/main_menu.gd:84
 msgid "Use {preset}"
 msgstr "Utiliser « {preset} »"
 
-#: ui/main_menu.gd:375
+#: ui/main_menu.gd:382
 msgid "One small robot. One very big cleanup."
 msgstr "Un petit robot. Un très grand ménage."
 
-#: ui/main_menu.gd:379
+#: ui/main_menu.gd:386
 msgid "DEMO  ·  the first district"
 msgstr "DÉMO  ·  le premier quartier"
 
-#: ui/main_menu.gd:434
+#: ui/main_menu.gd:441
 msgid "Add new, rename, start over, delete"
 msgstr "Ajouter, renommer, recommencer, supprimer"
 
-#: ui/main_menu.gd:434
+#: ui/main_menu.gd:441
 msgid "Rename, start over, delete"
 msgstr "Renommer, recommencer, supprimer"
 
-#: ui/main_menu.gd:435
+#: ui/main_menu.gd:442
 msgid "Profiles"
 msgstr "Profils"
 
-#: ui/main_menu.gd:450
+#: ui/main_menu.gd:457
 msgid "Made with Godot"
 msgstr "Fait avec Godot"
 
-#: ui/main_menu.gd:677
+#: ui/main_menu.gd:684
 msgid "%dm"
 msgstr "%d min"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Jan"
 msgstr "janv."
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Feb"
 msgstr "févr."
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Mar"
 msgstr "mars"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Apr"
 msgstr "avr."
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "May"
 msgstr "mai"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Jun"
 msgstr "juin"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Jul"
 msgstr "juil."
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Aug"
 msgstr "août"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Sep"
 msgstr "sept."
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Oct"
 msgstr "oct."
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Nov"
 msgstr "nov."
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Dec"
 msgstr "déc."
 
-#: ui/main_menu.gd:801
+#: ui/main_menu.gd:808
 msgid "Credits"
 msgstr "Crédits"
 
-#: ui/main_menu.gd:827
+#: ui/main_menu.gd:834
 msgid "CREDITS"
 msgstr "CRÉDITS"
 
-#: ui/main_menu.gd:855
+#: ui/main_menu.gd:862
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -7724,11 +7728,11 @@ msgstr ""
 "Le code, les maillages procéduraux, l'audio synthétisé et les textes sont des créations originales de Greenfall.\n"
 "\n"
 
-#: ui/main_menu.gd:859
+#: ui/main_menu.gd:866
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "Ressources tierces : CC0, Poly Haven (polyhaven.com)."
 
-#: ui/main_menu.gd:877
+#: ui/main_menu.gd:884
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]par %s[/color]"
 

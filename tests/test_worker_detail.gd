@@ -27,10 +27,10 @@ func after_each() -> void:
 	Settings.reduced_motion = _reduced
 
 
-func _bot(kind: String) -> SphereBot:
+func _bot(kind: String, look: String = "salvage") -> SphereBot:
 	var bot := SphereBot.new()
 	add_child_autofree(bot)
-	bot.add_visual(kind)
+	bot.add_visual(kind, look)
 	var v := bot.visual as RobotVisual
 	v._lod_t = 10.0  # no viewport camera or ground ray needed in these clips
 	v._bump_t = 20.0  # level road for repeatable suspension measurements
@@ -288,8 +288,8 @@ func test_six_suits_and_lights_open_with_their_milestones_and_reach_later_hires(
 			assert_eq(Array(Designs.check_unlocks(true)), [id])
 		assert_true(RobotDesign.set_theme(null, "scoopie", id))
 		assert_true(RobotDesign.set_field(null, "scoopie", "glow", glow))
-		var hire := _bot("scoopie")
-		SphereCrew.dress(hire, "scoopie", 0)
+		var hire := _bot("scoopie", "restored")
+		SphereCrew.dress(hire, "scoopie", 1)  # Mk I garbage takes no paint
 		var v := hire.visual as RobotVisual
 		assert_eq(v.theme_id, id)
 		assert_eq(v._eye_mat.emission, RobotDesign.glow_color(glow))
@@ -303,10 +303,10 @@ func test_six_worker_looks_keep_the_eyes_and_tool_and_share_the_ear_surface() ->
 	GameState.flags = {"locker_owned": true, "skins_unlocked": Designs.ids()}
 	var v := RobotVisual.new()
 	add_child_autofree(v)
-	v.build("scoopie", "salvage")
+	v.build("scoopie", "restored")
 	var stock := v._near.size()
 	for id: String in Designs.ids():
-		v.build("scoopie", "salvage", id)
+		v.build("scoopie", "restored", id)
 		assert_eq(v.theme_id, id)
 		var idle := "happy" if id in ["bolt", "pixel"] else "open"
 		assert_eq(PlanetRobots.expression(v), idle)
@@ -323,7 +323,7 @@ func test_six_worker_looks_keep_the_eyes_and_tool_and_share_the_ear_surface() ->
 		assert_eq(fitting.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 		var palette: Dictionary = PatchModel.VARIANTS[id]
 		assert_eq(v._eye_mat.emission, palette["glow"])
-		assert_eq(v._far_mat.get_shader_parameter("paint"), (palette["paint"] as Color).lerp(RobotVisual.IRON_TOOL, RobotVisual.FAR_RUST["salvage"]))
+		assert_eq(v._far_mat.get_shader_parameter("paint"), (palette["paint"] as Color).lerp(RobotVisual.IRON_TOOL, RobotVisual.FAR_RUST["restored"]))
 		# The Mk III Haul Bug has the most triangles in the stock fleet.
 		v.build("haulbug", "modern", id)
 		var triangles := 0
@@ -339,8 +339,8 @@ func test_locker_applies_to_flat_job_and_new_builds_without_touching_lumi() -> v
 	GameState.flags = {"locker_owned": true, "skins_unlocked": ["sprout"], "patch_skin": "aurora"}
 	var fleet := Fleet.new()
 	add_child_autofree(fleet)
-	var old := fleet.spawn("scoopie", 0, Vector3.ZERO, 0.0, "Sprig")
-	var other := fleet.spawn("haulbug", 0, Vector3.RIGHT, 0.0, "Carry")
+	var old := fleet.spawn("scoopie", 1, Vector3.ZERO, 0.0, "Sprig")
+	var other := fleet.spawn("haulbug", 1, Vector3.RIGHT, 0.0, "Carry")
 	for row: Dictionary in LockerEditors.bot_rows(fleet, "scoopie"):
 		if row["id"] == "theme_sprout":
 			assert_true((row["act"] as Callable).call())
@@ -363,10 +363,10 @@ func test_globe_job_refreshes_in_place_and_new_promotions_inherit_the_same_look(
 	fleet.crew.process_mode = Node.PROCESS_MODE_DISABLED
 	fleet.add_child(fleet.crew)
 	add_child_autofree(fleet)
-	var bot := _bot("haulbug")
+	var bot := _bot("haulbug", "restored")
 	var rv := bot.visual as RobotVisual
 	# Every real crew unit carries its far record (SphereCrew._add_unit and demotion).
-	fleet.crew.units.append({"bot": bot, "type": "haulbug", "tier": 0, "rec": {}})
+	fleet.crew.units.append({"bot": bot, "type": "haulbug", "tier": 1, "rec": {}})
 	fleet.crew.units.append({"bot": null, "type": "haulbug", "tier": 1, "rec": {}})
 	rv.animate(0.0, false, DT)
 	SphereBales.dress_cargo(bot, 1)
@@ -380,8 +380,8 @@ func test_globe_job_refreshes_in_place_and_new_promotions_inherit_the_same_look(
 	assert_eq(bale.transform, seat, "a Locker change mid-lift seats the real cargo")
 	assert_eq(rv._clamps.size(), 2)
 	RobotDesign.set_field(fleet, "haulbug", "glow", "mint")
-	var promoted := _bot("haulbug")
-	SphereCrew.dress(promoted, "haulbug", 0)
+	var promoted := _bot("haulbug", "restored")
+	SphereCrew.dress(promoted, "haulbug", 1)
 	var v := promoted.visual as RobotVisual
 	assert_eq(v.theme_id, "nova")
 	assert_eq(v._eye_mat.emission, RobotDesign.glow_color("mint"))
@@ -398,7 +398,7 @@ func test_later_planet_tools_keep_their_own_finish_and_themes_survive_travel() -
 	saved.erase("locker_owned")  # newly arrived at another planet
 	GameState.flags = saved
 	for kind: String in ["skimmer", "dredger", "sand_sifter", "scrap_cutter", "frost_plow"]:
-		var v := _bot(kind).visual as RobotVisual
+		var v := _bot(kind, "restored").visual as RobotVisual
 		assert_eq(v.theme_id, "pixel")
 		assert_eq(v._eye.get_child_count(), 2)
 		assert_eq(v._eye_mat.emission, PatchModel.VARIANTS["pixel"]["glow"])

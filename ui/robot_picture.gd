@@ -13,8 +13,10 @@ var _wears: String = ""
 
 
 ## What a kind wears, as one line; "" = nothing, so the finished picture is right.
-static func clothes(type_id: String) -> String:
+static func clothes(type_id: String, look: String) -> String:
 	var design := RobotDesign.of(type_id)
+	if look == "salvage":  # garbage takes no paint, only parts
+		return "" if design.get("parts", {}) == {} else JSON.stringify(design["parts"])
 	var on: Array = [RobotDesign.theme_for(type_id), str(design.get("glow", "")), RobotDesign.livery_for(type_id), design.get("parts", {})]
 	return "" if on == ["", "", "", {}] else JSON.stringify(on)
 
@@ -32,7 +34,7 @@ static func texture(type_id: String, look: String) -> Texture2D:
 		pic.process_mode = Node.PROCESS_MODE_ALWAYS  # the menus that show it pause the game
 		_made[key] = pic
 		(Engine.get_main_loop() as SceneTree).root.add_child.call_deferred(pic)
-	var wears := clothes(type_id)
+	var wears := clothes(type_id, look)
 	if pic._wears != wears:
 		pic._wears = wears
 		pic._draw_robot.call_deferred(type_id, look)
@@ -50,7 +52,7 @@ func _draw_robot(type_id: String, look: String) -> void:
 	v.build(type_id, look)
 	RobotKit.fit(v, RobotDesign.parts(type_id), str(Economy.robots.get(type_id, {}).get("role", "clean")))
 	RobotDesign.apply_glow(v, str(RobotDesign.of(type_id).get("glow", "")))
-	var livery: String = RobotDesign.livery_for(type_id)
+	var livery: String = RobotDesign.livery_for(type_id, look)
 	if livery != "":
 		var worn := Liveries.build(livery)
 		if worn:

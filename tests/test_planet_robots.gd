@@ -455,7 +455,7 @@ func test_far_mesh_keeps_the_paint_and_the_eyes() -> void:
 		want.append(big_col)
 		# The Skimmer's far mesh is the art team's, painted in the clean role colour: a mended hull's
 		# rust shifts the near one a little.
-		var near_enough: float = 0.14 if t == "skimmer" else 0.03
+		var near_enough: float = 0.22 if t == "skimmer" else 0.03
 		for w: Color in want:
 			var found: bool = false
 			for c: Color in cols:

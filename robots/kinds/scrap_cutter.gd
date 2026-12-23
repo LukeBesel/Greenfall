@@ -113,14 +113,14 @@ static func build(v: RobotVisual) -> void:
 	var eye_col: Color = EYE
 	match lk:
 		"salvage":
-			paint = v._worn(ACCENT, 0.51, 1.0, 0.85, 0.15)
+			paint = v._worn(RobotVisual.scrap(ACCENT), 0.51, 1.0, 0.85, 0.15)
 			pale = v._worn(RobotVisual.IRON, 0.5, 1.0, 0.8, 0.2)
 			dark = v._worn(Color(0.22, 0.21, 0.2), 0.45, 0.9, 0.9)
 			plates = v._worn(Color(0.17, 0.15, 0.13), 0.3, 1.0, 1.0)
 			blade = v._worn(Color(0.5, 0.5, 0.5), 0.2, 0.6, 0.6)
 		"restored":
-			paint = v._worn(ACCENT, 0.62, 0.55, 0.45, 0.05)
-			pale = v._worn(Color(0.84, 0.81, 0.74), 0.63, 0.55, 0.45, 0.05)
+			paint = v._worn(ACCENT, 0.56, 0.7, 0.45, 0.05)
+			pale = v._worn(Color(0.84, 0.81, 0.74), 0.57, 0.7, 0.45, 0.05)
 			dark = Mats.metal("dark_steel")
 			plates = v._worn(Color(0.15, 0.15, 0.15), 0.6, 0.5, 0.7)
 			blade = Mats.metal("steel")

@@ -1646,7 +1646,7 @@ msgstr "清洁队"
 
 #: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:303 robots/sphere/crew_talk.gd:73
 #: ui/bench_bots.gd:402 ui/bench_bots.gd:763 ui/coin_flight.gd:155
-#: ui/crew_board.gd:11 ui/currency_cluster.gd:331
+#: ui/crew_board.gd:11 ui/currency_cluster.gd:334
 msgid "Haulers"
 msgstr "运输队"
 
@@ -2204,7 +2204,7 @@ msgstr "已建造机器人"
 msgid "Time played"
 msgstr "游戏时长"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:440
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:447
 msgid "Wishlist on Steam"
 msgstr "在 Steam 上加入愿望单"
 
@@ -2216,7 +2216,7 @@ msgstr "标题画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "继续游戏：第一个区域仍然开放，基地等级 %d。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1159 ui/main_menu.gd:677
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1159 ui/main_menu.gd:684
 msgid "%dh %02dm"
 msgstr "%d时%02d分"
 
@@ -2741,7 +2741,7 @@ msgid "Fly to %s"
 msgstr "飞往%s"
 
 #: story/objectives.gd:387 story/objectives.gd:675 story/objectives.gd:1527
-#: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:318
+#: ui/bench_lists.gd:15 ui/globe_view.gd:294 ui/locker_editors.gd:321
 #: ui/locker_panel.gd:274 ui/upgrades_panel.gd:49 data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "火箭"
@@ -5019,7 +5019,7 @@ msgid "Machines"
 msgstr "机器"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:486 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1172 tools/walk_pad.gd:573 ui/main_menu.gd:443
+#: tools/walk_opening.gd:1172 tools/walk_pad.gd:573 ui/main_menu.gd:450
 #: ui/pause_menu.gd:146 ui/pause_menu.gd:265
 msgid "Quit"
 msgstr "退出"
@@ -5034,7 +5034,7 @@ msgid "Watch the opening again"
 msgstr "再看一遍开头"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:99 ui/main_menu.gd:423 ui/profile_picker.gd:135
+#: ui/ending_stats.gd:99 ui/main_menu.gd:430 ui/profile_picker.gd:135
 msgid "Continue"
 msgstr "继续"
 
@@ -5063,12 +5063,12 @@ msgstr "新存档"
 msgid "Erase and start"
 msgstr "删除并开始"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:441
-#: ui/main_menu.gd:801 ui/pause_menu.gd:142
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:448
+#: ui/main_menu.gd:808 ui/pause_menu.gd:142
 msgid "Settings"
 msgstr "设置"
 
-#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:842
+#: tools/title_walk.gd:254 ui/key_names.gd:14 ui/main_menu.gd:849
 #: ui/profile_picker.gd:50 ui/settings_panel.gd:248 ui/world_picker.gd:53
 msgid "Back"
 msgstr "返回"
@@ -5102,7 +5102,7 @@ msgstr "可在工作台选购升级"
 msgid "Fly"
 msgstr "起飞"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:427
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
 #: ui/profile_picker.gd:302 ui/tunes_picker.gd:558
 msgid "Play"
 msgstr "开始游戏"
@@ -5598,7 +5598,7 @@ msgstr "剩余"
 msgid "Queued #%d"
 msgstr "排队第 %d 位"
 
-#: ui/bench_lists.gd:481 ui/bench_lists.gd:482 ui/currency_cluster.gd:218
+#: ui/bench_lists.gd:481 ui/bench_lists.gd:482 ui/currency_cluster.gd:221
 msgid "Refund"
 msgstr "退款"
 
@@ -5743,7 +5743,7 @@ msgstr "适配零件"
 msgid "ROBOT BUILDER"
 msgstr "机器人组装台"
 
-#: ui/builder_panel.gd:336 ui/locker_editors.gd:185 ui/locker_editors.gd:241
+#: ui/builder_panel.gd:336 ui/locker_editors.gd:188 ui/locker_editors.gd:244
 msgid "Stock"
 msgstr "原装"
 
@@ -5808,15 +5808,15 @@ msgstr "没有可装备的：零件箱里缺这些零件，或者队伍已经装
 msgid "Retire? +%d parts"
 msgstr "退休？+%d 零件"
 
-#: ui/checklist_card.gd:153
+#: ui/checklist_card.gd:154
 msgid "FIRST STEPS"
 msgstr "第一步"
 
-#: ui/checklist_card.gd:153
+#: ui/checklist_card.gd:154
 msgid "NEXT STEP"
 msgstr "下一步"
 
-#: ui/checklist_card.gd:197
+#: ui/checklist_card.gd:198
 msgid "FIRST STEPS  ·  DONE"
 msgstr "第一步  ·  完成"
 
@@ -6237,7 +6237,7 @@ msgstr "以垃圾制成，用心打造"
 msgid "Code, procedural meshes, synthesized music and sound, and writing are original to Greenfall."
 msgstr "代码、程序化网格、合成音乐和音效以及文字均为 Greenfall 原创。"
 
-#: ui/credits_roll.gd:152 ui/main_menu.gd:856
+#: ui/credits_roll.gd:152 ui/main_menu.gd:863
 msgid "Music by Lucas"
 msgstr "音乐：Lucas"
 
@@ -6311,11 +6311,11 @@ msgid "Send"
 msgstr "派遣"
 
 #. {name} is a research; {money} the planet's money by name: Cubes, Glass, Salt, Ice or Ingots.
-#: ui/currency_cluster.gd:225 ui/research_panel.gd:220
+#: ui/currency_cluster.gd:228 ui/research_panel.gd:220
 msgid "{name} cancelled. {money} refunded."
 msgstr "{name} 已取消。{money}已退还。"
 
-#: ui/currency_cluster.gd:342
+#: ui/currency_cluster.gd:345
 msgid "Bale bonus"
 msgstr "捆包奖励"
 
@@ -7420,36 +7420,40 @@ msgstr "漆面"
 msgid "Trim"
 msgstr "饰边"
 
-#: ui/locker_editors.gd:70
+#: ui/locker_editors.gd:71
+msgid "Too rusty to paint until %s"
+msgstr "锈得太重，%s起才能上色"
+
+#: ui/locker_editors.gd:72
 msgid "Every %s wears this"
 msgstr "每台%s都会换上"
 
-#: ui/locker_editors.gd:136 ui/locker_panel.gd:225
+#: ui/locker_editors.gd:138 ui/locker_panel.gd:225
 msgid "Build the Locker in the Build tab, then open it in the yard."
 msgstr "在“建造”页签建好储物柜，然后在院子里打开它。"
 
-#: ui/locker_editors.gd:158 ui/locker_editors.gd:214 ui/locker_editors.gd:286
+#: ui/locker_editors.gd:161 ui/locker_editors.gd:217 ui/locker_editors.gd:289
 #: ui/locker_list.gd:103
 msgid "WORN"
 msgstr "穿戴中"
 
-#: ui/locker_editors.gd:158 ui/locker_editors.gd:219 ui/locker_editors.gd:286
+#: ui/locker_editors.gd:161 ui/locker_editors.gd:222 ui/locker_editors.gd:289
 msgid "OWNED"
 msgstr "已拥有"
 
-#: ui/locker_editors.gd:168 ui/locker_editors.gd:220 ui/locker_editors.gd:287
+#: ui/locker_editors.gd:171 ui/locker_editors.gd:223 ui/locker_editors.gd:290
 msgid "Wear it"
 msgstr "穿上"
 
-#: ui/locker_editors.gd:215
+#: ui/locker_editors.gd:218
 msgid "Take it off"
 msgstr "脱下"
 
-#: ui/locker_editors.gd:224 ui/locker_editors.gd:287
+#: ui/locker_editors.gd:227 ui/locker_editors.gd:290
 msgid "Unlock and wear"
 msgstr "解锁并穿上"
 
-#: ui/locker_editors.gd:229 data/style_parts.json:options.pattern[plain].name
+#: ui/locker_editors.gd:232 data/style_parts.json:options.pattern[plain].name
 msgid "Plain"
 msgstr "纯色"
 
@@ -7587,107 +7591,107 @@ msgstr "清除"
 msgid "Unsaved changes"
 msgstr "有未保存的修改"
 
-#: ui/main_menu.gd:79 ui/settings_panel.gd:12
+#: ui/main_menu.gd:82 ui/settings_panel.gd:12
 msgid "Graphics"
 msgstr "画面"
 
-#: ui/main_menu.gd:80
+#: ui/main_menu.gd:83
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "画质目前为“{now}”，对这台电脑来说负担较重。“{low}”会更流畅。你可以在设置中更改。"
 
-#: ui/main_menu.gd:81
+#: ui/main_menu.gd:84
 msgid "Keep {preset}"
 msgstr "保持“{preset}”"
 
-#: ui/main_menu.gd:81
+#: ui/main_menu.gd:84
 msgid "Use {preset}"
 msgstr "使用“{preset}”"
 
-#: ui/main_menu.gd:375
+#: ui/main_menu.gd:382
 msgid "One small robot. One very big cleanup."
 msgstr "一个小机器人。一场超大的清扫。"
 
-#: ui/main_menu.gd:379
+#: ui/main_menu.gd:386
 msgid "DEMO  ·  the first district"
 msgstr "试玩版  ·  第一个区域"
 
-#: ui/main_menu.gd:434
+#: ui/main_menu.gd:441
 msgid "Add new, rename, start over, delete"
 msgstr "新建、改名、重新开始、删除"
 
-#: ui/main_menu.gd:434
+#: ui/main_menu.gd:441
 msgid "Rename, start over, delete"
 msgstr "改名、重新开始、删除"
 
-#: ui/main_menu.gd:435
+#: ui/main_menu.gd:442
 msgid "Profiles"
 msgstr "存档"
 
-#: ui/main_menu.gd:450
+#: ui/main_menu.gd:457
 msgid "Made with Godot"
 msgstr "使用 Godot 制作"
 
-#: ui/main_menu.gd:677
+#: ui/main_menu.gd:684
 msgid "%dm"
 msgstr "%d分钟"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Jan"
 msgstr "1月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Feb"
 msgstr "2月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Mar"
 msgstr "3月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Apr"
 msgstr "4月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "May"
 msgstr "5月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Jun"
 msgstr "6月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Jul"
 msgstr "7月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Aug"
 msgstr "8月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Sep"
 msgstr "9月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Oct"
 msgstr "10月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Nov"
 msgstr "11月"
 
-#: ui/main_menu.gd:688
+#: ui/main_menu.gd:695
 msgid "Dec"
 msgstr "12月"
 
-#: ui/main_menu.gd:801
+#: ui/main_menu.gd:808
 msgid "Credits"
 msgstr "制作人员"
 
-#: ui/main_menu.gd:827
+#: ui/main_menu.gd:834
 msgid "CREDITS"
 msgstr "制作人员"
 
-#: ui/main_menu.gd:855
+#: ui/main_menu.gd:862
 msgid ""
 "[b][color=#%s]GREENFALL[/color][/b]\n"
 "Code, procedural meshes, synthesized audio and writing are original to Greenfall.\n"
@@ -7697,11 +7701,11 @@ msgstr ""
 "代码、程序化网格、合成音频和文字均为 Greenfall 原创。\n"
 "\n"
 
-#: ui/main_menu.gd:859
+#: ui/main_menu.gd:866
 msgid "Third-party assets: CC0, Poly Haven (polyhaven.com)."
 msgstr "第三方资源：CC0，Poly Haven（polyhaven.com）。"
 
-#: ui/main_menu.gd:877
+#: ui/main_menu.gd:884
 msgid "%s [color=#%s]by %s[/color]"
 msgstr "%s [color=#%s]作者：%s[/color]"
 

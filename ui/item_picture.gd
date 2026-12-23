@@ -34,7 +34,7 @@ static func texture(id: String) -> Texture2D:
 	if id == "":
 		return null
 	var bot := _robot_of(id)
-	if not bot.is_empty() and RobotPicture.clothes(bot[0]) != "" and DisplayServer.get_name() != "headless":
+	if not bot.is_empty() and RobotPicture.clothes(bot[0], bot[1]) != "" and DisplayServer.get_name() != "headless":
 		return RobotPicture.texture(bot[0], bot[1])  # in the colours the Locker gave its kind
 	if not _cache.has(id):
 		var path: String = DIR + id + ".png"
