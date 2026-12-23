@@ -5,6 +5,7 @@ Everything in this folder is current unless a note says otherwise. Older plans, 
 | Question | Document |
 |---|---|
 | **What are we doing now?** | [TASKS.md](TASKS.md) |
+| Which pull request waits on what? | [MERGE_QUEUE.md](MERGE_QUEUE.md) |
 | What has Lucas asked for? | [LUCAS_PLAN.md](LUCAS_PLAN.md) (189 source requirements), [OWNER_FEEDBACK.md](OWNER_FEEDBACK.md) |
 | Why was it done this way? | [DECISIONS.md](DECISIONS.md) |
 | What is the game? | [GAME_DESIGN.md](GAME_DESIGN.md) (original brief; AGENTS.md and LUCAS_PLAN.md win where they differ) |
