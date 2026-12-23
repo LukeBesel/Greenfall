@@ -39,6 +39,19 @@ static func _dirty(crew: SphereCrew, hub: int, region: PackedInt32Array) -> bool
 	return false
 
 
+## The counted dirty blocks this base's cleaners can walk to: x all of them, y those nobody works on yet.
+static func _reachable(crew: SphereCrew, hub: int, region: PackedInt32Array) -> Vector2i:
+	var survey := crew._survey_for(hub)
+	var out := Vector2i.ZERO
+	for c: int in region:
+		if not crew.wants("clean", c) or crew.cells.has_flag(c, SphereCells.F_HUB):
+			continue
+		if crew._local_cell(hub, c, crew.region_m(), survey) and crew.haul_land(hub, c).has(c):
+			out.x += 1
+			out.y += 0 if crew.is_claimed(c) else 1
+	return out
+
+
 static func _fleet(sites: Node) -> SphereFleet:
 	var so: SliceOrbit = sites.get("so")
 	if not so or not so.w or not so.crews:
@@ -149,7 +162,7 @@ static func redeploy(sites: Node) -> Dictionary:
 
 
 ## [last-tenth] Near the end of a planet (data/robots.json "move_on") nobody has to sort out crews by
-## hand. Once a base's own ground is clean, its cleaners ride to the base with the most ground left per
+## hand. Once the ground a base's crew can reach is clean, its cleaners ride to the base with the most ground left per
 ## cleaner, however far, and its haulers follow the bales. They stop sweeping streets outside the
 ## survey for it. Water robots, planters, waterers and finders stay, and so do robots Lumi can see,
 ## robots called to painted ground and anything that carries a load. The rocket carries them, so
@@ -175,10 +188,13 @@ static func move_on(sites: Node) -> Array[Dictionary]:
 			continue
 		var count := sm.region_counts(i)
 		var cell := int(sm.sites[i].cell)
-		if count.y > 0 and count.x == count.y:
+		if count.y == 0:
+			continue
+		var todo := Vector2i.ZERO if count.x == count.y else _reachable(crew, cell, sm.regions[i])
+		if todo.x == 0:  # clean, or what is left lies on islets that only Lumi gets to
 			done[cell] = i
-		elif count.x < count.y and _dirty(crew, cell, sm.regions[i]):
-			goals[i] = {"cell": cell, "left": {"clean": count.y - count.x, "haul": crew.bales_waiting(cell)}, "team": {"clean": 0, "haul": 0}}
+		elif todo.y > 0:
+			goals[i] = {"cell": cell, "left": {"clean": todo.x, "haul": crew.bales_waiting(cell)}, "team": {"clean": 0, "haul": 0}}
 	if done.is_empty() or goals.is_empty():
 		return out
 	for u: Dictionary in crew.units:
