@@ -816,6 +816,6 @@ func _on_sub_closed(which: int) -> void:
 	var target: Button = _profiles_btn if which == 4 and _profiles_btn else _first_btn  # [worlds2]
 	for c: Node in _menu_box.get_children():
 		var b: Button = c as Button
-		if b and which == 2 and b.text == tr("Settings").to_upper():
+		if b and which == 2 and b.text.to_upper() == tr("Settings").to_upper():
 			target = b
 	target.grab_focus()
