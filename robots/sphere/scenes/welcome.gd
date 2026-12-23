@@ -8,6 +8,7 @@ const HOME_M: float = 42.0      # this near a base's middle he is there
 const FAR_M: float = 150.0      # only a trip that took him this far from it counts
 const GONE_S: float = 150.0     # and only one this long
 const AGAIN_S: float = 420.0    # seconds between two welcomes, whatever he does
+const OUT_S: float = 1.6        # time to climb out of the rocket
 const FRESH_S: float = 45.0     # later than this he is simply there
 const NODS_ONLY_S: float = 14.0 # nobody free by then: the robots at work nod to him instead
 
@@ -34,26 +35,27 @@ static func watch(stage: CrewScenes) -> void:
 	var crew: SphereCrew = stage.crew
 	if crew.grid == null or crew.surface == null or crew.hubs.is_empty() or Loader.active:
 		return
-	var m: Dictionary = stage.memory.get_or_add("welcome", {"home": -1, "seen": -1.0, "far": {}, "back": -1.0, "last": -INF})
+	var m: Dictionary = stage.memory.get_or_add("welcome", {"seen": -1.0, "far": {}, "back": -1.0, "last": -INF})
 	if not crew.focus.is_visible_in_tree():
 		if float(m["seen"]) < 0.0:
 			m["seen"] = 0.0  # the first sight of this world is out of the rocket: he does arrive
 		return
 	var at: Vector3 = crew.surface.up_at(crew.focus.global_position)
 	var here: int = -1
-	var first: bool = float(m["seen"]) < 0.0  # a loaded game: wherever he stands, that is no return
-	var far: Dictionary = m["far"]  # base -> [when he was last there, has been far off since]
+	var first: bool = float(m["seen"]) < 0.0  # a loaded game: where he stands he has been all along
+	# base -> [when he was last there, has been far off since]; one not in it: not for a long while.
+	var far: Dictionary = m["far"]
 	for hub: int in crew.hubs:
 		var d: float = at.angle_to(crew.grid.centers[hub]) * crew.surface.radius
 		if d < HOME_M:
 			here = hub
-		elif first:
+		elif first and d < FAR_M:
 			far[hub] = [stage.clock, false]
 		if d > FAR_M and far.has(hub):
 			far[hub][1] = true
 	if here >= 0:
 		var was: Array = far.get(here, [-INF, true])
-		if not first and was[1] and stage.clock - float(was[0]) > GONE_S and stage.clock - float(m["last"]) > AGAIN_S:
+		if not first and bool(was[1]) and stage.clock - float(was[0]) > GONE_S and stage.clock - float(m["last"]) > AGAIN_S:
 			m["back"] = stage.clock
 		far[here] = [stage.clock, false]
 	m["seen"] = stage.clock
@@ -62,7 +64,7 @@ static func watch(stage: CrewScenes) -> void:
 func cast(near: Array[Dictionary], lumi: Vector3) -> Array[Dictionary]:
 	var m: Dictionary = stage.memory.get("welcome", {})
 	var since: float = stage.clock - float(m.get("back", -1.0))
-	if float(m.get("back", -1.0)) < 0.0 or since > FRESH_S or not stage.crew.focus.is_visible_in_tree():
+	if float(m.get("back", -1.0)) < 0.0 or since < OUT_S or since > FRESH_S or not stage.crew.focus.is_visible_in_tree():
 		return []
 	var free: Array[Dictionary] = []
 	var busy: Array[Dictionary] = []

@@ -98,6 +98,7 @@ func _away_and_back() -> void:
 
 
 func _cast() -> CrewScene:
+	_stage.clock += 2.0
 	var s: CrewScene = Welcome.new()
 	s.stage = _stage
 	s.who = s.cast(_crew.near_units(), _lumi.global_position)
@@ -151,6 +152,18 @@ func test_out_of_the_rocket_onto_a_base_he_was_not_at() -> void:
 	assert_eq(_cast().who.size(), 0, "not while he flies")
 	_lumi.visible = true
 	Welcome.watch(_stage)
+	assert_eq(_cast().who.size(), 4)
+
+
+func test_a_flight_soon_after_loading_counts() -> void:
+	_yard()
+	_put_lumi(400.0)
+	_watch(20.0)
+	_lumi.visible = false
+	_watch(20.0)
+	_lumi.visible = true
+	_put_lumi(0.0)
+	_watch(5.0)
 	assert_eq(_cast().who.size(), 4)
 
 

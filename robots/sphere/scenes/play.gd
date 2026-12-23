@@ -10,6 +10,7 @@ enum { ROUND, SWEEP, COPY, BEAT }
 
 const NEAR_M: float = 17.0      # seen from here
 const PAUSE_S: float = 80.0     # to PAUSE_S * 1.8
+const AFTER_S: float = 40.0     # nothing in the wake of a welcome
 const SAME_S: float = 300.0     # the same act again only after this
 const CLEAR_M: float = 1.7      # ROUND: free ground outside the ring
 
@@ -59,9 +60,9 @@ static func watch(stage: CrewScenes) -> void:
 
 
 func cast(near: Array[Dictionary], lumi: Vector3) -> Array[Dictionary]:
-	var back: float = float((stage.memory.get("welcome", {}) as Dictionary).get("back", -1.0))
-	if back >= 0.0 and stage.clock - back < 10.0:
-		return []  # he has just come home: they are about to greet him
+	var home: Dictionary = stage.memory.get("welcome", {"back": -1.0, "last": -INF})
+	if (float(home["back"]) >= 0.0 and stage.clock - float(home["back"]) < 10.0) or stage.clock - float(home["last"]) < AFTER_S:
+		return []  # he has just come home: they are about to greet him, or have
 	var cam: Camera3D = stage.get_viewport().get_camera_3d()
 	var free: Array[Dictionary] = []
 	for u: Dictionary in near:
