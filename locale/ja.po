@@ -920,19 +920,19 @@ msgstr "フックをかける"
 msgid "That one goes on later."
 msgstr "それをのせるのは、もっとあと。"
 
-#: planet/planets/tidewell/grove_run.gd:333
+#: planet/planets/tidewell/grove_run.gd:335
 msgid "%s   plant the mangrove"
 msgstr "%s   マングローブを植える"
 
-#: planet/planets/tidewell/grove_run.gd:452
+#: planet/planets/tidewell/grove_run.gd:454
 msgid "%s   load the young mangroves"
 msgstr "%s   マングローブの苗を積む"
 
-#: planet/planets/tidewell/grove_run.gd:453
+#: planet/planets/tidewell/grove_run.gd:455
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr "%s   ハドウさんの帽子を掛ける"
 
-#: planet/planets/tidewell/grove_run.gd:464
+#: planet/planets/tidewell/grove_run.gd:466
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr "ハドウさんの帽子は岸壁に掛かった。もうカモメが1羽、じっと見てるよ。"
 
@@ -1405,35 +1405,35 @@ msgstr ""
 "\n"
 "全員下船。2回数えた。みんな、まっすぐ大きな船まで送ってもらった。この古い船は、ゆっくり休ませてやってほしい。"
 
-#: planet/planets/tidewell/mail_run.gd:338
+#: planet/planets/tidewell/mail_run.gd:346
 msgid "%s   step off"
 msgstr "%s   船を降りる"
 
-#: planet/planets/tidewell/mail_run.gd:339
+#: planet/planets/tidewell/mail_run.gd:347
 msgid "%s   get the mail boat going"
 msgstr "%s   郵便船を動かす"
 
-#: planet/planets/tidewell/mail_run.gd:339
+#: planet/planets/tidewell/mail_run.gd:347
 msgid "%s   take the wheel"
 msgstr "%s   舵をとる"
 
-#: planet/planets/tidewell/mail_run.gd:425
+#: planet/planets/tidewell/mail_run.gd:433
 msgid "%s   haul the sack aboard"
 msgstr "%s   郵便袋を引き上げる"
 
-#: planet/planets/tidewell/mail_run.gd:430
+#: planet/planets/tidewell/mail_run.gd:438
 msgid "%s   raise the bell buoy"
 msgstr "%s   鐘付きブイを起こす"
 
-#: planet/planets/tidewell/mail_run.gd:441
+#: planet/planets/tidewell/mail_run.gd:449
 msgid "%s   open the letter box"
 msgstr "%s   ポストを開ける"
 
-#: planet/planets/tidewell/mail_run.gd:441
+#: planet/planets/tidewell/mail_run.gd:449
 msgid "%s   post the letter"
 msgstr "%s   手紙を入れる"
 
-#: planet/planets/tidewell/mail_run.gd:510
+#: planet/planets/tidewell/mail_run.gd:518
 msgid "A postcard: %s"
 msgstr "絵はがき：%s"
 
@@ -1647,120 +1647,120 @@ msgstr "「灯台に、おやすみって伝えて。」"
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr "「これを見つけたら、返事をください。時間ならいくらでもあるから。」"
 
-#: planet/planets/tidewell/song_run.gd:349
+#: planet/planets/tidewell/song_run.gd:352
 msgid "%s   read the page in the buoy"
 msgstr "%s   ブイの中のページを読む"
 
-#: planet/planets/tidewell/song_run.gd:355
+#: planet/planets/tidewell/song_run.gd:358
 msgid "%s   tie the clapper of the bell"
 msgstr "%s   鐘の舌をしばる"
 
-#: planet/planets/tidewell/song_run.gd:371
+#: planet/planets/tidewell/song_run.gd:374
 msgid "%s   put the whale log in the box"
 msgstr "%s   クジラ日誌を箱に入れる"
 
-#: planet/planets/tidewell/song_run.gd:434
+#: planet/planets/tidewell/song_run.gd:437
 msgid "Something dark, bigger than the boat. It breathed, and now it is gone."
 msgstr "船より大きな、黒い何か。息をして、もう消えてしまった。"
 
-#: planet/planets/tidewell/song_run.gd:435
+#: planet/planets/tidewell/song_run.gd:438
 msgid "There it is again. It pulls something behind it."
 msgstr "また現れた。後ろに何かを引きずっている。"
 
-#: planet/planets/tidewell/song_run.gd:435
+#: planet/planets/tidewell/song_run.gd:438
 msgid "It is tired. It hardly comes up any more."
 msgstr "疲れているようだ。もうほとんど上がってこない。"
 
-#: planet/planets/tidewell/song_run.gd:511
+#: planet/planets/tidewell/song_run.gd:514
 msgid "Take the wheel of the mail boat."
 msgstr "郵便船の舵を取ろう。"
 
-#: planet/planets/tidewell/song_run.gd:514
+#: planet/planets/tidewell/song_run.gd:517
 msgid "An old buoy from the school. There is a page in it."
 msgstr "学校の古いブイだ。中にページが入っている。"
 
-#: planet/planets/tidewell/song_run.gd:516
+#: planet/planets/tidewell/song_run.gd:519
 msgid "It has to be over there. Follow the marker."
 msgstr "きっと向こうだ。マーカーをたどろう。"
 
-#: planet/planets/tidewell/song_run.gd:518
+#: planet/planets/tidewell/song_run.gd:521
 msgid "Very loud now. It is right here somewhere."
 msgstr "とても大きく聞こえる。すぐこの近くだ。"
 
-#: planet/planets/tidewell/song_run.gd:520
+#: planet/planets/tidewell/song_run.gd:523
 msgid "The song is getting louder."
 msgstr "歌が大きくなってきた。"
 
-#: planet/planets/tidewell/song_run.gd:521
+#: planet/planets/tidewell/song_run.gd:524
 msgid "The song is getting quieter. Turn the boat."
 msgstr "歌が小さくなってきた。船の向きを変えよう。"
 
-#: planet/planets/tidewell/song_run.gd:522 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
+#: planet/planets/tidewell/song_run.gd:525 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
 #: data/planets/tidewell/route.json:objectives[tw_song_3].desc
 msgid "Sail and listen. The rings on the water come from the song's side."
 msgstr "船を進めて、耳をすまそう。水の輪は、歌のするほうから来る。"
 
-#: planet/planets/tidewell/song_run.gd:525
+#: planet/planets/tidewell/song_run.gd:528
 msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
 msgstr "船をこわがっている。また上がってくるまで待って、ゆっくり進もう。"
 
-#: planet/planets/tidewell/song_run.gd:527
+#: planet/planets/tidewell/song_run.gd:530
 msgid "It drags the nets on. Stay beside it."
 msgstr "網を引きずったまま進んでいく。そばにいよう。"
 
-#: planet/planets/tidewell/song_run.gd:528
+#: planet/planets/tidewell/song_run.gd:531
 msgid "Bring the boat slowly alongside and cut the net."
 msgstr "船をゆっくり横につけて、網を切ろう。"
 
-#: planet/planets/tidewell/song_run.gd:532
+#: planet/planets/tidewell/song_run.gd:535
 msgid "It can't hear where you are. Go back to it."
 msgstr "きみの居場所が聞こえていない。そばに戻ろう。"
 
-#: planet/planets/tidewell/song_run.gd:534
+#: planet/planets/tidewell/song_run.gd:537
 msgid "It won't swim through trash. Clear the way with the bow."
 msgstr "ゴミの中は泳いでくれない。船首で道をあけよう。"
 
-#: planet/planets/tidewell/song_run.gd:536
+#: planet/planets/tidewell/song_run.gd:539
 msgid "The bell frightens it. Tie the clapper."
 msgstr "鐘の音をこわがっている。舌をしばろう。"
 
-#: planet/planets/tidewell/song_run.gd:537 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
+#: planet/planets/tidewell/song_run.gd:540 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
 msgid "Sail slowly ahead. It follows the boat."
 msgstr "ゆっくり先を進もう。船についてくる。"
 
-#: planet/planets/tidewell/song_run.gd:539 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
+#: planet/planets/tidewell/song_run.gd:542 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
 msgid "The last bit, out to deep water. It is right behind you."
 msgstr "あと少しで深い海だ。すぐ後ろについてきている。"
 
-#: planet/planets/tidewell/song_run.gd:539
+#: planet/planets/tidewell/song_run.gd:542
 msgid "Listen."
 msgstr "耳をすまそう。"
 
-#: planet/planets/tidewell/song_run.gd:595
+#: planet/planets/tidewell/song_run.gd:598
 msgid "Too fast. It hides under the water when the boat rushes at it."
 msgstr "速すぎる。船が急に近づくと、水の中に隠れてしまう。"
 
-#: planet/planets/tidewell/song_run.gd:653
+#: planet/planets/tidewell/song_run.gd:656
 msgid "Wait until it comes up."
 msgstr "上がってくるまで待とう。"
 
-#: planet/planets/tidewell/song_run.gd:655
+#: planet/planets/tidewell/song_run.gd:658
 msgid "Stay beside it."
 msgstr "そばにいよう。"
 
-#: planet/planets/tidewell/song_run.gd:656
+#: planet/planets/tidewell/song_run.gd:659
 msgid "%s   cut the net"
 msgstr "%s   網を切る"
 
-#: planet/planets/tidewell/song_run.gd:656
+#: planet/planets/tidewell/song_run.gd:659
 msgid "Slowly."
 msgstr "ゆっくり。"
 
-#: planet/planets/tidewell/song_run.gd:681
+#: planet/planets/tidewell/song_run.gd:684
 msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
 msgstr "最後の網が外れた。もうどこへでも泳いでいけるのに、船のそばにいる。"
 
-#: planet/planets/tidewell/song_run.gd:749
+#: planet/planets/tidewell/song_run.gd:752
 msgid "The last bell is quiet. Listen how still it is now."
 msgstr "最後の鐘が静かになった。ほら、こんなにしんとしている。"
 
@@ -4363,7 +4363,7 @@ msgstr "避難勧告：全住民はCradle号へ"
 msgid "OLD TOWN, TONIGHT. A SIGN ON THE TOWN HALL"
 msgstr "今夜の旧市街。市庁舎の垂れ幕"
 
-#: story/tv_broadcast.gd:25 story/tv_broadcast.gd:200
+#: story/tv_broadcast.gd:25 story/tv_broadcast.gd:204
 msgid "SIGNAL LOST"
 msgstr "信号途絶"
 
@@ -4375,19 +4375,19 @@ msgstr "4チャンネル  ·  旧市街ニュース  ·  最後の放送"
 msgid "{interact}  [k]/ Esc  [/k]turn it off"
 msgstr "{interact}  [k]/ Esc  [/k]消す"
 
-#: story/tv_broadcast.gd:209
+#: story/tv_broadcast.gd:213
 msgid "LIVE"
 msgstr "生放送"
 
-#: story/tv_broadcast.gd:325
+#: story/tv_broadcast.gd:329
 msgid "BREAKING"
 msgstr "速報"
 
-#: story/tv_broadcast.gd:353
+#: story/tv_broadcast.gd:357
 msgid "CRADLE"
 msgstr "Cradle号"
 
-#: story/tv_broadcast.gd:374
+#: story/tv_broadcast.gd:378
 msgid "WE'LL BE BACK"
 msgstr "また帰ってくる"
 

@@ -920,19 +920,19 @@ msgstr "挂上吊钩"
 msgid "That one goes on later."
 msgstr "那一块要晚点再装。"
 
-#: planet/planets/tidewell/grove_run.gd:333
+#: planet/planets/tidewell/grove_run.gd:335
 msgid "%s   plant the mangrove"
 msgstr "%s   种下红树"
 
-#: planet/planets/tidewell/grove_run.gd:452
+#: planet/planets/tidewell/grove_run.gd:454
 msgid "%s   load the young mangroves"
 msgstr "%s   装上红树苗"
 
-#: planet/planets/tidewell/grove_run.gd:453
+#: planet/planets/tidewell/grove_run.gd:455
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr "%s   挂上哈多先生的帽子"
 
-#: planet/planets/tidewell/grove_run.gd:464
+#: planet/planets/tidewell/grove_run.gd:466
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr "哈多先生的帽子挂在码头上了。已经有一只海鸥在盯着它看。"
 
@@ -1405,35 +1405,35 @@ msgstr ""
 "\n"
 "全部下船。数了两遍。他们把我们直接送上了大船。让这艘老船好好休息吧。"
 
-#: planet/planets/tidewell/mail_run.gd:338
+#: planet/planets/tidewell/mail_run.gd:346
 msgid "%s   step off"
 msgstr "%s   下船"
 
-#: planet/planets/tidewell/mail_run.gd:339
+#: planet/planets/tidewell/mail_run.gd:347
 msgid "%s   get the mail boat going"
 msgstr "%s   启动邮船"
 
-#: planet/planets/tidewell/mail_run.gd:339
+#: planet/planets/tidewell/mail_run.gd:347
 msgid "%s   take the wheel"
 msgstr "%s   掌舵"
 
-#: planet/planets/tidewell/mail_run.gd:425
+#: planet/planets/tidewell/mail_run.gd:433
 msgid "%s   haul the sack aboard"
 msgstr "%s   把邮袋拉上船"
 
-#: planet/planets/tidewell/mail_run.gd:430
+#: planet/planets/tidewell/mail_run.gd:438
 msgid "%s   raise the bell buoy"
 msgstr "%s   立起钟浮标"
 
-#: planet/planets/tidewell/mail_run.gd:441
+#: planet/planets/tidewell/mail_run.gd:449
 msgid "%s   open the letter box"
 msgstr "%s   打开信箱"
 
-#: planet/planets/tidewell/mail_run.gd:441
+#: planet/planets/tidewell/mail_run.gd:449
 msgid "%s   post the letter"
 msgstr "%s   投进信件"
 
-#: planet/planets/tidewell/mail_run.gd:510
+#: planet/planets/tidewell/mail_run.gd:518
 msgid "A postcard: %s"
 msgstr "一张明信片：%s"
 
@@ -1647,120 +1647,120 @@ msgstr "“替我跟灯塔说声晚安。”"
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr "“如果你捡到了这个，就给我回信吧。我有的是时间。”"
 
-#: planet/planets/tidewell/song_run.gd:349
+#: planet/planets/tidewell/song_run.gd:352
 msgid "%s   read the page in the buoy"
 msgstr "%s   读浮标里的那一页"
 
-#: planet/planets/tidewell/song_run.gd:355
+#: planet/planets/tidewell/song_run.gd:358
 msgid "%s   tie the clapper of the bell"
 msgstr "%s   绑住钟舌"
 
-#: planet/planets/tidewell/song_run.gd:371
+#: planet/planets/tidewell/song_run.gd:374
 msgid "%s   put the whale log in the box"
 msgstr "%s   把鲸鱼日志放进箱子"
 
-#: planet/planets/tidewell/song_run.gd:434
+#: planet/planets/tidewell/song_run.gd:437
 msgid "Something dark, bigger than the boat. It breathed, and now it is gone."
 msgstr "一个黑黑的东西，比船还大。它呼了口气，然后就不见了。"
 
-#: planet/planets/tidewell/song_run.gd:435
+#: planet/planets/tidewell/song_run.gd:438
 msgid "There it is again. It pulls something behind it."
 msgstr "它又出现了。身后拖着什么东西。"
 
-#: planet/planets/tidewell/song_run.gd:435
+#: planet/planets/tidewell/song_run.gd:438
 msgid "It is tired. It hardly comes up any more."
 msgstr "它累了，几乎不再浮上来了。"
 
-#: planet/planets/tidewell/song_run.gd:511
+#: planet/planets/tidewell/song_run.gd:514
 msgid "Take the wheel of the mail boat."
 msgstr "去掌邮船的舵。"
 
-#: planet/planets/tidewell/song_run.gd:514
+#: planet/planets/tidewell/song_run.gd:517
 msgid "An old buoy from the school. There is a page in it."
 msgstr "学校的旧浮标。里面有一页纸。"
 
-#: planet/planets/tidewell/song_run.gd:516
+#: planet/planets/tidewell/song_run.gd:519
 msgid "It has to be over there. Follow the marker."
 msgstr "一定就在那边。跟着标记走。"
 
-#: planet/planets/tidewell/song_run.gd:518
+#: planet/planets/tidewell/song_run.gd:521
 msgid "Very loud now. It is right here somewhere."
 msgstr "现在很响了。就在这附近。"
 
-#: planet/planets/tidewell/song_run.gd:520
+#: planet/planets/tidewell/song_run.gd:523
 msgid "The song is getting louder."
 msgstr "歌声越来越响了。"
 
-#: planet/planets/tidewell/song_run.gd:521
+#: planet/planets/tidewell/song_run.gd:524
 msgid "The song is getting quieter. Turn the boat."
 msgstr "歌声越来越轻了。掉转船头。"
 
-#: planet/planets/tidewell/song_run.gd:522 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
+#: planet/planets/tidewell/song_run.gd:525 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
 #: data/planets/tidewell/route.json:objectives[tw_song_3].desc
 msgid "Sail and listen. The rings on the water come from the song's side."
 msgstr "一边航行一边听。水面的波纹来自歌声那边。"
 
-#: planet/planets/tidewell/song_run.gd:525
+#: planet/planets/tidewell/song_run.gd:528
 msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
 msgstr "它害怕船。等它再浮上来，然后慢慢靠近。"
 
-#: planet/planets/tidewell/song_run.gd:527
+#: planet/planets/tidewell/song_run.gd:530
 msgid "It drags the nets on. Stay beside it."
 msgstr "它拖着渔网往前游。待在它旁边。"
 
-#: planet/planets/tidewell/song_run.gd:528
+#: planet/planets/tidewell/song_run.gd:531
 msgid "Bring the boat slowly alongside and cut the net."
 msgstr "把船慢慢靠到它身边，割断渔网。"
 
-#: planet/planets/tidewell/song_run.gd:532
+#: planet/planets/tidewell/song_run.gd:535
 msgid "It can't hear where you are. Go back to it."
 msgstr "它听不见你在哪里。回到它身边去。"
 
-#: planet/planets/tidewell/song_run.gd:534
+#: planet/planets/tidewell/song_run.gd:537
 msgid "It won't swim through trash. Clear the way with the bow."
 msgstr "它不肯从垃圾里游过去。用船头清出一条路。"
 
-#: planet/planets/tidewell/song_run.gd:536
+#: planet/planets/tidewell/song_run.gd:539
 msgid "The bell frightens it. Tie the clapper."
 msgstr "钟声吓到它了。把钟舌绑住。"
 
-#: planet/planets/tidewell/song_run.gd:537 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
+#: planet/planets/tidewell/song_run.gd:540 data/planets/tidewell/route.json:objectives[tw_song_bells].desc
 msgid "Sail slowly ahead. It follows the boat."
 msgstr "慢慢在前面开。它会跟着船。"
 
-#: planet/planets/tidewell/song_run.gd:539 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
+#: planet/planets/tidewell/song_run.gd:542 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
 msgid "The last bit, out to deep water. It is right behind you."
 msgstr "最后一段，开到深水去。它就在你身后。"
 
-#: planet/planets/tidewell/song_run.gd:539
+#: planet/planets/tidewell/song_run.gd:542
 msgid "Listen."
 msgstr "听。"
 
-#: planet/planets/tidewell/song_run.gd:595
+#: planet/planets/tidewell/song_run.gd:598
 msgid "Too fast. It hides under the water when the boat rushes at it."
 msgstr "太快了。船一冲过去，它就躲到水下。"
 
-#: planet/planets/tidewell/song_run.gd:653
+#: planet/planets/tidewell/song_run.gd:656
 msgid "Wait until it comes up."
 msgstr "等它浮上来。"
 
-#: planet/planets/tidewell/song_run.gd:655
+#: planet/planets/tidewell/song_run.gd:658
 msgid "Stay beside it."
 msgstr "待在它旁边。"
 
-#: planet/planets/tidewell/song_run.gd:656
+#: planet/planets/tidewell/song_run.gd:659
 msgid "%s   cut the net"
 msgstr "%s   割断渔网"
 
-#: planet/planets/tidewell/song_run.gd:656
+#: planet/planets/tidewell/song_run.gd:659
 msgid "Slowly."
 msgstr "慢一点。"
 
-#: planet/planets/tidewell/song_run.gd:681
+#: planet/planets/tidewell/song_run.gd:684
 msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
 msgstr "最后一张网解开了。它现在想去哪儿都行，却还待在船边。"
 
-#: planet/planets/tidewell/song_run.gd:749
+#: planet/planets/tidewell/song_run.gd:752
 msgid "The last bell is quiet. Listen how still it is now."
 msgstr "最后一口钟也安静了。听，现在多么宁静。"
 
@@ -4363,7 +4363,7 @@ msgstr "撤离通知：全体居民前往Cradle号"
 msgid "OLD TOWN, TONIGHT. A SIGN ON THE TOWN HALL"
 msgstr "今晚的老城区。市政厅上的横幅"
 
-#: story/tv_broadcast.gd:25 story/tv_broadcast.gd:200
+#: story/tv_broadcast.gd:25 story/tv_broadcast.gd:204
 msgid "SIGNAL LOST"
 msgstr "信号丢失"
 
@@ -4375,19 +4375,19 @@ msgstr "4 频道  ·  老城区新闻  ·  最后一次播报"
 msgid "{interact}  [k]/ Esc  [/k]turn it off"
 msgstr "{interact}  [k]/ Esc  [/k]关掉"
 
-#: story/tv_broadcast.gd:209
+#: story/tv_broadcast.gd:213
 msgid "LIVE"
 msgstr "直播"
 
-#: story/tv_broadcast.gd:325
+#: story/tv_broadcast.gd:329
 msgid "BREAKING"
 msgstr "突发"
 
-#: story/tv_broadcast.gd:353
+#: story/tv_broadcast.gd:357
 msgid "CRADLE"
 msgstr "Cradle号"
 
-#: story/tv_broadcast.gd:374
+#: story/tv_broadcast.gd:378
 msgid "WE'LL BE BACK"
 msgstr "我们会回来的"
 
