@@ -39,7 +39,11 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 	stage = clampi(stage, 1, 5)
 	restoration = clampf(restoration, 0.0, 1.0)
 	_apply_site_recovery(kit, stage, restoration)
-	match site_id:
+	var look: String = AnvilHubs.look_id(site_id, opts)  # [anvil-looks] bases 11-20: their own design
+	match site_id if look == "" else "":
+		"":
+			for step: Callable in AnvilHubs.steps(look, kit, root, stage, restoration, opts):
+				step.call()
 		"foundry_yard":
 			_foundry_yard(kit, root, stage, restoration)
 		"foundry_tower":
@@ -54,10 +58,11 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 					step.call()
 			else:
 				push_warning("AnvilSites: unknown site " + site_id)
-	_vary(root, site_id, opts)
+	_vary(root, site_id if look == "" else look, opts)
 	KitBatch.merge(root)  # [orbE] perf: the site's kit buildings as one surface per material
 	PropBatch.merge(root)  # [orbE] and its static loose pieces
 	root.set_meta("site", site_id)
+	root.set_meta("look", look)
 	root.set_meta("stage", stage)
 	root.set_meta("restoration", restoration)
 	return root
@@ -76,14 +81,16 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 	stage = clampi(stage, 1, 5)
 	restoration = clampf(restoration, 0.0, 1.0)
 	_apply_site_recovery(kit, stage, restoration)
-	var steps: Array[Callable] = _foundry_yard_steps(kit, root, stage, restoration) if site_id == "foundry_yard" else AnvilHubs.steps(site_id, kit, root, stage, restoration, opts)
+	var look: String = AnvilHubs.look_id(site_id, opts)  # [anvil-looks]
+	var steps: Array[Callable] = _foundry_yard_steps(kit, root, stage, restoration) if site_id == "foundry_yard" and look == "" else AnvilHubs.steps(site_id if look == "" else look, kit, root, stage, restoration, opts)
 	for step: Callable in steps:
 		step.call()
 		await BuildBudget.check("anvil:" + site_id)
-	_vary(root, site_id, opts)
+	_vary(root, site_id if look == "" else look, opts)
 	KitBatch.merge(root)  # [orbE]
 	PropBatch.merge(root)
 	root.set_meta("site", site_id)
+	root.set_meta("look", look)
 	root.set_meta("stage", stage)
 	root.set_meta("restoration", restoration)
 	return root

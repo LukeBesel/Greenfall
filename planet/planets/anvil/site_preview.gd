@@ -82,6 +82,12 @@ func _ready() -> void:
 	var opts: Dictionary = {}
 	if DevHooks.has("anvil-seed"):
 		opts["seed"] = int(DevHooks.get_s("anvil-seed", "0"))
+	if DevHooks.has("anvil-hub"):  # [anvil-looks] a base by its hub id, built as the globe builds it
+		for i: int in (_kit.entry.get("hubs", []) as Array).size():
+			var h: Dictionary = _kit.entry["hubs"][i]
+			if str(h.get("id", "")) == DevHooks.get_s("anvil-hub", ""):
+				opts["hub"] = h
+				a[0] = str(h.get("prefab", a[0]))
 	var built: Node3D = AnvilSites.build(site_root, a[0], stage, _r if a.size() > 2 else 0.0, opts)
 	if DevHooks.has("anvil-stats"):
 		print("[anvil-stats] %s stage %d r %.2f %s" % [a[0], stage, _r, JSON.stringify(stats(built))])
@@ -94,6 +100,30 @@ func _ready() -> void:
 	cam.look_at(Vector3(float(v[3]), float(v[4]), float(v[5])))
 	cam.current = true
 	print("[planet-anvil] site preview %s stage %d restoration %.2f" % [a[0], stage, _r])
+	if DevHooks.has("anvil-board"):
+		_board(site_root, cam, DevHooks.get_s("anvil-board", ""), a, opts)
+
+
+## [anvil-looks] --anvil-board=DIR --anvil-list=id,id,...: one run, one picture per site (the
+## site of --anvil-site first, then each listed id at the same stage and restoration), saved as
+## DIR/<id>_s<stage>.png. Then quits.
+func _board(site_root: Node3D, cam: Camera3D, dir: String, a: PackedStringArray, opts: Dictionary) -> void:
+	var ids: PackedStringArray = DevHooks.get_s("anvil-list", a[0]).split(",")
+	var stage: int = int(a[1]) if a.size() > 1 else 1
+	var wait: int = int(DevHooks.get_f("anvil-board-frames", 90.0))
+	DirAccess.make_dir_recursive_absolute(dir)
+	for id: String in ids:
+		for c: Node in site_root.get_children():
+			c.free()
+		var built: Node3D = AnvilSites.build(site_root, id, stage, _r if a.size() > 2 else 0.0, opts)
+		print("[anvil-stats] %s stage %d r %.2f %s" % [id, stage, _r, JSON.stringify(stats(built))])
+		for k: int in wait:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var path: String = "%s/%s_s%d.png" % [dir, id, stage]
+		get_viewport().get_texture().get_image().save_png(path)
+		print("[anvil-board] saved " + path)
+	get_tree().quit()
 
 
 func _process(_delta: float) -> void:
