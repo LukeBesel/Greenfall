@@ -37,6 +37,8 @@ static var sample: Dictionary = {}
 static var _snaps: Dictionary = {}
 ## [away] estimate_gain per slot: {"away", "boost", "snap", "gain"}, recomputed when the count moves.
 static var _gains: Dictionary = {}
+## Seconds of play per step of eased_seconds(). A fixed length: more time away can then never give less.
+const EASE_STEP_S: float = 300.0
 ## Cells per picture hex of the telescope's district model for a globe save (radius 3: 36 land hexes).
 const PICTURE_RADIUS: int = 3
 
@@ -481,7 +483,7 @@ static func pending(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> Di
 static func estimate(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> Dictionary:
 	var t: float = minf(away_s(w) + maxf(extra_s, 0.0), CAP_S)
 	var fleet: Array = snap.get("robots", [])
-	var r: Dictionary = SphereWork.estimate(snap.get("hubs", []), t * boost_share(fleet, t, boost_used(w)), factor())
+	var r: Dictionary = SphereWork.estimate(snap.get("hubs", []), eased_seconds(snap, t) * boost_share(fleet, t, boost_used(w)), factor())
 	var m: float = float(snap.get("trade_mult", 1.0))  # [O021] the planet's own trade multiplier, as arrive() pays
 	r["cubes"] = float(r["cubes"]) * m
 	r["waiting_value"] = float(r["waiting_value"]) * m
@@ -492,6 +494,28 @@ static func estimate(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> D
 	var n: int = int(snap.get("pct_n", 0))
 	r["gain"] = clampf(float(r["cells"]) / float(n), 0.0, 1.0) if n > 0 else 0.0
 	return r
+
+
+## `t` seconds away as the seconds the crew needs at the pace it had when Lumi left: planets 2 to 5
+## slow down as they get cleaner (SphereCrew.late_pace), and a long trip must not get round that.
+## The robots' own rates already hold the pace at leaving, so only the change since then counts here.
+static func eased_seconds(snap: Dictionary, t: float) -> float:
+	var pid := str(snap.get("planet_id", ""))
+	var n := float(snap.get("pct_n", 0))
+	if n <= 0.0 or bool(snap.get("guessed", false)):
+		return t
+	var start := Homeward.stored_pct(Homeward.planet_index(pid))  # what late_pace() read at leaving
+	var pace := SphereCrew.late_pace_at(pid, start)
+	var lowest := SphereCrew.late_pace_at(pid, 1.0)
+	var left := t
+	var eased := 0.0
+	var now := pace
+	while left > 0.0 and now > lowest:
+		var step := minf(left, EASE_STEP_S)
+		eased += step * now / pace
+		left -= step
+		now = SphereCrew.late_pace_at(pid, start + float(SphereWork.estimate(snap.get("hubs", []), eased, factor())["cells"]) / n)
+	return eased + left * now / pace
 
 
 static func _scale_pay(r: Dictionary, pay: float, due: float) -> void:
@@ -586,7 +610,8 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	var t: float = float(claim.get("seconds", 0.0))
 	var bo: float = float(claim.get("boost", 0.0))
 	# What the other planets showed for this one (the loaded save's numbers), for the [away] line.
-	var est: Dictionary = estimate(globe_snapshot({}, GameState.orbit, w), w) if GameState.orbit.has("crew_regions") and t > 0.0 else {}
+	var left_as: Dictionary = globe_snapshot({}, GameState.orbit, w) if GameState.orbit.has("crew_regions") and t > 0.0 else {}
+	var est: Dictionary = estimate(left_as, w) if not left_as.is_empty() else {}
 	var had: bool = w.has("away_s") or w.has("boost_left_s") or w.has("boost_used_s") or w.has("landing_claim")
 	w.erase("landing_claim")
 	var eligible := not claim.is_empty() and crews != null and crews.crew != null and not crews.crew.robots().is_empty()
@@ -618,7 +643,7 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	# [away] The HUD's planet % before and after: what the arrival line says the robots cleaned.
 	var sm: SiteManager = crews.globe.site_manager if crews.globe != null else null
 	var before: float = sm.planet_fraction() if sm != null else 0.0
-	var res: Dictionary = crews.catch_up(minf(t, CAP_S) * boost_share(fleet, minf(t, CAP_S), bo), factor())
+	var res: Dictionary = crews.catch_up(eased_seconds(left_as, minf(t, CAP_S)) * boost_share(fleet, minf(t, CAP_S), bo), factor())
 	res["elapsed"] = minf(t, CAP_S)
 	res["pct_gain"] = maxf(0.0, sm.planet_fraction() - before) if sm != null else 0.0
 	# [O021] Lucas, 15 Dec: away pay gets the trade multiplier, like every crew sale at play:

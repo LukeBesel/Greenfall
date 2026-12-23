@@ -5831,6 +5831,14 @@
   "pt_BR": "A estrada mais longa de Ochre. Começa no depósito.",
   "zh_CN": "Ochre 上最长的路。从仓库开始。"
  },
+ "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps.": {
+  "de": "Der lose Müll ist weg. Was noch da ist, liegt tiefer, deshalb braucht jetzt jeder Roboter länger. Jeder neue Roboter hilft trotzdem.",
+  "es": "La basura suelta ya no está. La que queda está más hondo, así que ahora todos los robots tardan más. Cada robot nuevo sigue ayudando.",
+  "fr": "Les déchets en surface ont disparu. Ce qui reste est plus profond, alors chaque robot met plus de temps. Chaque nouveau robot aide quand même.",
+  "ja": "表面のゴミはなくなった。残りはもっと深いところにあるから、どのロボットも前より時間がかかる。それでも、新しいロボットが増えればちゃんと助けになる。",
+  "pt_BR": "O lixo solto acabou. O que falta está mais fundo, então todos os robôs demoram mais agora. Cada robô novo ainda ajuda.",
+  "zh_CN": "表面的垃圾已经清完了。剩下的埋得更深，所以现在每台机器人都要花更长时间。不过每多一台新机器人，还是会有帮助。"
+ },
  "The mangroves are alive, and North Quay is awake.": {
   "de": "Die Mangroven leben, und der Nordkai ist wach.",
   "es": "Los manglares están vivos y el Muelle Norte ha despertado.",
