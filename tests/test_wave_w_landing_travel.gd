@@ -103,6 +103,17 @@ func test_a_new_planet_does_not_teach_the_first_lessons_again() -> void:
 	assert_eq(_said, [] as Array[String], "nor which key opens the map")
 
 
+## Achievements holds the Codex line back while the shuttle job, a flight or a film has the radio.
+func test_a_codex_lesson_still_waiting_is_told_on_the_next_planet() -> void:
+	Codex.unlock("junk:glass")
+	assert_ne(Codex.introduce(["junk:glass"] as Array[String]), "")
+	GameState.flags["codex_lesson_pending"] = true  # found, but not said yet
+	_fly(1)
+	var tracker: Achievements = autofree(Achievements.new())
+	assert_string_contains(tracker._codex_lesson([]), tr(str(Codex.entry("junk:glass").name)))
+	assert_eq(tracker._codex_lesson([]), "", "once")
+
+
 func test_the_big_bloom_milestone_names_the_planet_it_was_reached_on() -> void:
 	var bloom: Bloom = autofree(Bloom.new())
 	for planet: String in OTHERS:
