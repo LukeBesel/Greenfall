@@ -343,6 +343,7 @@ static func _build_bin(tut: Tutorial) -> void:
 	await _walk_to(func() -> Vector3: return dep.global_position, func() -> bool: return _p.global_position.distance_to(dep.global_position) < Depot.SPOT_REACH - 0.4, "the bin's spot")
 	await _frames(3)
 	_check(int(GameState.stats.get("junk_dumps", 0)) == dumps, "checklist 3: the empty spot takes no trash")
+	await _wait(func() -> bool: return _shown_prompt() != "", 1.0)  # a busy machine draws it a few frames later
 	var pr: String = _shown_prompt()
 	_check(pr.begins_with(Settings.glyph("interact") + " "), "checklist 3: the prompt offers the bin (%s)" % pr)
 	await _tap("interact")
