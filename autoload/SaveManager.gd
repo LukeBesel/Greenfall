@@ -137,7 +137,7 @@ func set_profile(n: int) -> void:
 	var cf := ConfigFile.new()
 	cf.set_value("profiles", "current", profile_slot)
 	DirAccess.make_dir_recursive_absolute(root_dir())
-	cf.save(root_dir().path_join(PROFILES_CFG))
+	Settings.write_cfg(cf, root_dir().path_join(PROFILES_CFG))
 
 
 ## [worlds2] Erase every save of profile n (its worlds and profile.save), locally and in the cloud.
