@@ -100,9 +100,11 @@ static func pick(info: Dictionary) -> Dictionary:
 				scale = 1.0 if pixels <= 2304.0 * 1440.0 else 0.75
 			why = "Apple Silicon (%s)" % _short(str(info.get("adapter", "")))
 		else:
-			# Intel Macs: Intel Iris/UHD integrated graphics or older Radeon Pro parts.
-			q = MEDIUM if (type == RenderingDevice.DEVICE_TYPE_DISCRETE_GPU or "radeon" in name) else LOW
-			weak = q == LOW
+			# Intel Macs, with a Radeon too: Godot has no Metal there, only Vulkan on top of it. Played on
+			# a 2019 MacBook Pro, Radeon Pro 5300M (22 Dec 2026): High gave about 10 FPS in the yard, and
+			# the graphics chip hung once in the opening film.
+			q = LOW
+			weak = true
 			why = "Intel Mac (%s)" % _short(str(info.get("adapter", "")))
 	elif type == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
 		# Played on an Intel Core 7 150U (22 Dec 2026): High gave 8 to 13 FPS and took 8 GB.
@@ -132,7 +134,7 @@ static func pick(info: Dictionary) -> Dictionary:
 
 
 ## [v10ui] The preset a new install starts on (owner, 2026-11-15: "Default quality preset to
-## high."): High, except on hardware that cannot run it at all (a PC's built-in graphics, a software
+## high."): High, except on hardware that cannot run it at all (a PC's built-in graphics, an Intel Mac, a software
 ## or virtual GPU, the Compatibility / Mobile renderer, a Steam Deck), which keeps pick()'s Low.
 static func first_run_quality(picked: Dictionary) -> int:
 	return int(picked.get("quality", LOW)) if bool(picked.get("weak", false)) else HIGH
