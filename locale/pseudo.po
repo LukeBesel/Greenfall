@@ -62,36 +62,52 @@ msgstr "[Ñééðš bàšé ļévéļ %d ~~~~]"
 msgid "Mk I"
 msgstr "[Mķ Î ~]"
 
-#: autoload/SaveManager.gd:382 autoload/SaveManager.gd:424 ui/pause_menu.gd:282
-#: ui/profile_picker.gd:338 ui/profile_picker.gd:443 ui/version_choice.gd:22
+#: autoload/SaveManager.gd:549
+msgid "This game was also saved in another window. Which one do you want to keep playing? A copy of the other one stays in the save folder."
+msgstr "[Ţĥîš ĝàmé ŵàš àļšô šàvéð îñ àñôţĥéŕ ŵîñðôŵ. Ŵĥîçĥ ôñé ðô ýôû ŵàñţ ţô ķééþ þļàýîñĝ? À çôþý ôƒ ţĥé ôţĥéŕ ôñé šţàýš îñ ţĥé šàvé ƒôļðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: autoload/SaveManager.gd:550
+msgid "Keep this game"
+msgstr "[Ķééþ ţĥîš ĝàmé ~~]"
+
+#: autoload/SaveManager.gd:550
+msgid "Open the other game"
+msgstr "[Ôþéñ ţĥé ôţĥéŕ ĝàmé ~~~~]"
+
+#: autoload/SaveManager.gd:627
+msgid "Another program is using the save file. Nothing was changed. You will be asked again."
+msgstr "[Àñôţĥéŕ þŕôĝŕàm îš ûšîñĝ ţĥé šàvé ƒîļé. Ñôţĥîñĝ ŵàš çĥàñĝéð. Ýôû ŵîļļ bé àšķéð àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: autoload/SaveManager.gd:688 autoload/SaveManager.gd:734 ui/pause_menu.gd:284
+#: ui/profile_picker.gd:339 ui/profile_picker.gd:444 ui/version_choice.gd:22
 msgid "The game could not be saved. Check for free disk space."
 msgstr "[Ţĥé ĝàmé çôûļð ñôţ bé šàvéð. Çĥéçķ ƒôŕ ƒŕéé ðîšķ šþàçé. ~~~~~~~~~~~~~~~~]"
 
-#: autoload/SaveManager.gd:425 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:735 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "[Ķééþ þļàýîñĝ ~]"
 
-#: autoload/SaveManager.gd:425 ui/pause_menu.gd:287
+#: autoload/SaveManager.gd:735 ui/pause_menu.gd:289
 msgid "Quit without saving"
 msgstr "[Qûîţ ŵîţĥôûţ šàvîñĝ ~~~~]"
 
-#: autoload/SaveManager.gd:551
+#: autoload/SaveManager.gd:874
 msgid "A save file was damaged, and there was no older copy. It was loaded as it is, so some of it may be wrong. The damaged file is kept."
 msgstr "[À šàvé ƒîļé ŵàš ðàmàĝéð, àñð ţĥéŕé ŵàš ñô ôļðéŕ çôþý. Îţ ŵàš ļôàðéð àš îţ îš, šô šômé ôƒ îţ màý bé ŵŕôñĝ. Ţĥé ðàmàĝéð ƒîļé îš ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: autoload/SaveManager.gd:554
+#: autoload/SaveManager.gd:877
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "[À šàvé ƒîļé ŵàš ðàmàĝéð àñð çôûļð ñôţ bé ôþéñéð. Îţ îš ķéþţ, àñð à ñéŵ ĝàmé ĥàš šţàŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: autoload/SaveManager.gd:555
+#: autoload/SaveManager.gd:878
 msgid "A save file was damaged, so the save before it was loaded. The damaged file is kept."
 msgstr "[À šàvé ƒîļé ŵàš ðàmàĝéð, šô ţĥé šàvé béƒôŕé îţ ŵàš ļôàðéð. Ţĥé ðàmàĝéð ƒîļé îš ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: autoload/SaveManager.gd:561
+#: autoload/SaveManager.gd:885
 msgid "A save file was missing. The copy saved before it was loaded."
 msgstr "[À šàvé ƒîļé ŵàš mîššîñĝ. Ţĥé çôþý šàvéð béƒôŕé îţ ŵàš ļôàðéð. ~~~~~~~~~~~~~~~~~~]"
 
-#: autoload/SaveManager.gd:571
+#: autoload/SaveManager.gd:895
 msgid "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."
 msgstr "[Ţĥîš šàvé îš ƒŕôm à ñéŵéŕ véŕšîôñ ôƒ ţĥé ĝàmé, šô šômé ôƒ îţ màý bé mîššîñĝ ĥéŕé. À çôþý ôƒ îţ îš ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -4206,7 +4222,7 @@ msgstr "[Ŵàîţîñĝ ƒôŕ ðéļîvéŕý. ~~~~]"
 msgid "Robots %d / %d"
 msgstr "[Ŕôbôţš %d / %d ~~]"
 
-#: robots/fabricator/bot_fabricator.gd:1100 ui/pause_menu.gd:76 ui/pause_menu.gd:295
+#: robots/fabricator/bot_fabricator.gd:1100 ui/pause_menu.gd:76 ui/pause_menu.gd:297
 msgid "PAUSED"
 msgstr "[ÞÀÛŠÉÐ ~]"
 
@@ -4773,7 +4789,7 @@ msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝ�
 msgid "Setting the scene"
 msgstr "[Šéţţîñĝ ţĥé šçéñé ~~~]"
 
-#: steam/demo.gd:73
+#: steam/demo.gd:80
 msgid "Base level %d is the top of the demo. The full game goes all the way to level 5, then launches rockets to the rest of Verdance."
 msgstr "[Bàšé ļévéļ %d îš ţĥé ţôþ ôƒ ţĥé ðémô. Ţĥé ƒûļļ ĝàmé ĝôéš àļļ ţĥé ŵàý ţô ļévéļ 5, ţĥéñ ļàûñçĥéš ŕôçķéţš ţô ţĥé ŕéšţ ôƒ Véŕðàñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -4810,7 +4826,7 @@ msgstr "[Ŕôbôţš bûîļţ ~]"
 msgid "Time played"
 msgstr "[Ţîmé þļàýéð ~]"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:494
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:497
 msgid "Wishlist on Steam"
 msgstr "[Ŵîšĥļîšţ ôñ Šţéàm ~~~]"
 
@@ -4818,15 +4834,15 @@ msgstr "[Ŵîšĥļîšţ ôñ Šţéàm ~~~]"
 msgid "Title screen"
 msgstr "[Ţîţļé šçŕééñ ~]"
 
-#: steam/demo_end_screen.gd:99
+#: steam/demo_end_screen.gd:101
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "[Ķééþ þļàýîñĝ: ţĥé ƒîŕšţ ðîšţŕîçţ šţàýš ôþéñ, àţ bàšé ļévéļ %d. ~~~~~~~~~~~~~~~~~~~]"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1245 ui/main_menu.gd:747
+#: steam/demo_end_screen.gd:126 ui/codex_screen.gd:1245 ui/main_menu.gd:750
 msgid "%dh %02dm"
 msgstr "[%dĥ %02dm ~]"
 
-#: steam/demo_end_screen.gd:124 ui/fabricator_panel.gd:143 ui/globe_view.gd:1108
+#: steam/demo_end_screen.gd:126 ui/fabricator_panel.gd:143 ui/globe_view.gd:1108
 #: ui/upgrade_card.gd:263
 msgid "%d min"
 msgstr "[%d mîñ ~]"
@@ -6228,19 +6244,19 @@ msgstr "[Ûñļôçķš àƒţéŕ %d ŕéqûéšţš ~~~~~~]"
 msgid "Locked"
 msgstr "[Ļôçķéð ~]"
 
-#: systems/cradle_mode.gd:503
+#: systems/cradle_mode.gd:507
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "[Ĥéîŕļôôm ûñļôçķéð: %s, ļévéļ %d. Îţ ţŕàvéļš ŵîţĥ Ļûmî ţô évéŕý ŵôŕļð. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/cradle_mode.gd:560 systems/cradle_mode.gd:566
+#: systems/cradle_mode.gd:564 systems/cradle_mode.gd:570
 msgid "Fully grown"
 msgstr "[Fûļļý ĝŕôŵñ ~]"
 
-#: systems/cradle_mode.gd:567
+#: systems/cradle_mode.gd:571
 msgid "Restore a planet to choose one. Next to unlock by itself: %s, at %d restoration"
 msgstr "[Ŕéšţôŕé à þļàñéţ ţô çĥôôšé ôñé. Ñéxţ ţô ûñļôçķ bý îţšéļƒ: %s, àţ %d ŕéšţôŕàţîôñ ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/cradle_mode.gd:580
+#: systems/cradle_mode.gd:584
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "[Ĥéîŕļôôm: %s, ļévéļ %d. Îţ ţŕàvéļš ŵîţĥ Ļûmî ţô évéŕý ŵôŕļð. ~~~~~~~~~~~~~~~~~~]"
 
@@ -7899,8 +7915,8 @@ msgstr "[Qûéûé ~]"
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:96 tools/title_walk.gd:105
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
 #: tools/walk_pad_title.gd:114 ui/bench_lists.gd:497 ui/fabricator_panel.gd:485
-#: ui/lumi_builder.gd:224 ui/profile_picker.gd:352 ui/profile_picker.gd:424
-#: ui/profile_picker.gd:459 ui/profile_picker.gd:478 ui/settings_panel.gd:266
+#: ui/lumi_builder.gd:224 ui/profile_picker.gd:353 ui/profile_picker.gd:425
+#: ui/profile_picker.gd:460 ui/profile_picker.gd:479 ui/settings_panel.gd:266
 msgid "Cancel"
 msgstr "[Çàñçéļ ~]"
 
@@ -7957,8 +7973,8 @@ msgid "Base"
 msgstr "[Bàšé ~]"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:706 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1204 tools/walk_pad.gd:580 ui/main_menu.gd:498
-#: ui/pause_menu.gd:155 ui/pause_menu.gd:300
+#: tools/walk_opening.gd:1204 tools/walk_pad.gd:580 ui/main_menu.gd:501
+#: ui/pause_menu.gd:155 ui/pause_menu.gd:302
 msgid "Quit"
 msgstr "[Qûîţ ~]"
 
@@ -7974,12 +7990,12 @@ msgstr "[Ŵàţçĥ ţĥé ôþéñîñĝ àĝàîñ ~~~~~]"
 #: tools/save_live.gd:253 tools/title_walk.gd:91 tools/title_walk.gd:93
 #: tools/title_walk.gd:98 tools/title_walk.gd:99 tools/walk_pad_title.gd:106
 #: tools/walk_pad_title.gd:121 tools/walk_pad_title.gd:124 ui/profile_picker.gd:173
-#: ui/profile_picker.gd:378
+#: ui/profile_picker.gd:379
 msgid "Delete"
 msgstr "[Ðéļéţé ~]"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:117 ui/main_menu.gd:477 ui/profile_picker.gd:160
+#: ui/ending_stats.gd:117 ui/main_menu.gd:480 ui/profile_picker.gd:160
 msgid "Continue"
 msgstr "[Çôñţîñûé ~]"
 
@@ -7998,11 +8014,11 @@ msgstr "[Ŕéñàmé ~]"
 msgid "New profile"
 msgstr "[Ñéŵ þŕôƒîļé ~]"
 
-#: tools/title_walk.gd:108 ui/profile_picker.gd:315
+#: tools/title_walk.gd:108 ui/profile_picker.gd:316
 msgid "Erase and start"
 msgstr "[Éŕàšé àñð šţàŕţ ~~]"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:495
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:498
 #: ui/pause_menu.gd:151
 msgid "Settings"
 msgstr "[Šéţţîñĝš ~]"
@@ -8014,7 +8030,7 @@ msgstr "[Bàçķ ~]"
 
 #: tools/ui_audit_run.gd:465 ui/close_button.gd:40 ui/document_view.gd:54
 #: ui/document_view.gd:95 ui/juno_hub.gd:519 ui/juno_hub.gd:520
-#: ui/photo_panel.gd:101 ui/profile_picker.gd:424 ui/telescope_view.gd:391
+#: ui/photo_panel.gd:101 ui/profile_picker.gd:425 ui/telescope_view.gd:391
 #: ui/tunes_picker.gd:352 ui/version_choice.gd:22
 msgid "Close"
 msgstr "[Çļôšé ~]"
@@ -8023,19 +8039,19 @@ msgstr "[Çļôšé ~]"
 msgid "Signal Tower"
 msgstr "[Šîĝñàļ Ţôŵéŕ ~]"
 
-#: tools/ui_audit_run.gd:1436 ui/main_menu.gd:104 ui/settings_panel.gd:14
+#: tools/ui_audit_run.gd:1436 ui/main_menu.gd:107 ui/settings_panel.gd:14
 msgid "Graphics"
 msgstr "[Ĝŕàþĥîçš ~]"
 
-#: tools/ui_audit_run.gd:1437 ui/main_menu.gd:105
+#: tools/ui_audit_run.gd:1437 ui/main_menu.gd:108
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "[Ĝŕàþĥîçš àŕé šéţ ţô {now}, ŵĥîçĥ îš ĥéàvý ƒôŕ ţĥîš çômþûţéŕ. {low} ŕûñš šmôôţĥéŕ. Ýôû çàñ çĥàñĝé ţĥîš îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:106
+#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:109
 msgid "Keep {preset}"
 msgstr "[Ķééþ {preset} ~~]"
 
-#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:106
+#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:109
 msgid "Use {preset}"
 msgstr "[Ûšé {preset} ~]"
 
@@ -8065,8 +8081,8 @@ msgstr "[Ôþţîôñàļ béñçĥ ûþĝŕàðéš ~~~~~]"
 msgid "Fly"
 msgstr "[Fļý ~]"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:481
-#: ui/profile_picker.gd:352 ui/tunes_picker.gd:623
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:484
+#: ui/profile_picker.gd:353 ui/tunes_picker.gd:623
 msgid "Play"
 msgstr "[Þļàý ~]"
 
@@ -9142,7 +9158,7 @@ msgstr "[Ûñļôçķéð. Þŕéšš ţô ŵéàŕ. ~~~~~]"
 msgid "Locked: %s"
 msgstr "[Ļôçķéð: %s ~]"
 
-#: ui/credits_roll.gd:14 ui/main_menu.gd:428
+#: ui/credits_roll.gd:14 ui/main_menu.gd:431
 msgid "One small robot. One very big cleanup."
 msgstr "[Ôñé šmàļļ ŕôbôţ. Ôñé véŕý bîĝ çļéàñûþ. ~~~~~~~~~~]"
 
@@ -10549,27 +10565,27 @@ msgctxt "saved look"
 msgid "Clear"
 msgstr "[Çļéàŕ ~]"
 
-#: ui/main_menu.gd:432
+#: ui/main_menu.gd:435
 msgid "DEMO  ·  the first district"
 msgstr "[ÐÉMÔ  ·  ţĥé ƒîŕšţ ðîšţŕîçţ ~~~~~~]"
 
-#: ui/main_menu.gd:488
+#: ui/main_menu.gd:491
 msgid "Add new, rename, start over, delete"
 msgstr "[Àðð ñéŵ, ŕéñàmé, šţàŕţ ôvéŕ, ðéļéţé ~~~~~~~~~]"
 
-#: ui/main_menu.gd:488
+#: ui/main_menu.gd:491
 msgid "Rename, start over, delete"
 msgstr "[Ŕéñàmé, šţàŕţ ôvéŕ, ðéļéţé ~~~~~~]"
 
-#: ui/main_menu.gd:489 ui/profile_picker.gd:44
+#: ui/main_menu.gd:492 ui/profile_picker.gd:44
 msgid "Profiles"
 msgstr "[Þŕôƒîļéš ~]"
 
-#: ui/main_menu.gd:507
+#: ui/main_menu.gd:510
 msgid "Made with Godot"
 msgstr "[Màðé ŵîţĥ Ĝôðôţ ~~]"
 
-#: ui/main_menu.gd:747
+#: ui/main_menu.gd:750
 msgid "%dm"
 msgstr "[%dm ~]"
 
@@ -10645,7 +10661,7 @@ msgstr "[Ĝéñéŕîç ~]"
 msgid "Skip tutorial"
 msgstr "[Šķîþ ţûţôŕîàļ ~~]"
 
-#: ui/pause_menu.gd:157 ui/pause_menu.gd:301
+#: ui/pause_menu.gd:157 ui/pause_menu.gd:303
 msgid "Saves the game and goes back to the title screen."
 msgstr "[Šàvéš ţĥé ĝàmé àñð ĝôéš bàçķ ţô ţĥé ţîţļé šçŕééñ. ~~~~~~~~~~~~~~]"
 
@@ -10894,7 +10910,7 @@ msgstr "[Ŕéàðý ţô bûý ~]"
 msgid "Each profile has its own progress. Settings are shared."
 msgstr "[Éàçĥ þŕôƒîļé ĥàš îţš ôŵñ þŕôĝŕéšš. Šéţţîñĝš àŕé šĥàŕéð. ~~~~~~~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:177 ui/profile_picker.gd:401
+#: ui/profile_picker.gd:177 ui/profile_picker.gd:402
 msgid "Recover a planet"
 msgstr "[Ŕéçôvéŕ à þļàñéţ ~~~]"
 
@@ -10902,7 +10918,7 @@ msgstr "[Ŕéçôvéŕ à þļàñéţ ~~~]"
 msgid "Other version"
 msgstr "[Ôţĥéŕ véŕšîôñ ~~]"
 
-#: ui/profile_picker.gd:208 ui/profile_picker.gd:305
+#: ui/profile_picker.gd:208 ui/profile_picker.gd:306
 msgid "Couldn’t read this save. Your files are unchanged."
 msgstr "[Çôûļðñ’ţ ŕéàð ţĥîš šàvé. Ýôûŕ ƒîļéš àŕé ûñçĥàñĝéð. ~~~~~~~~~~~~~~~]"
 
@@ -10931,59 +10947,59 @@ msgstr "[%s  ·  ôñ %s ~]"
 msgid "Bloom %d%%"
 msgstr "[Bļôôm %d%% ~]"
 
-#: ui/profile_picker.gd:313
+#: ui/profile_picker.gd:314
 msgid "Start over in %s?"
 msgstr "[Šţàŕţ ôvéŕ îñ %s? ~~~]"
 
-#: ui/profile_picker.gd:314
+#: ui/profile_picker.gd:315
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "[Évéŕýţĥîñĝ îñ ţĥîš þŕôƒîļé ŵîļļ bé éŕàšéð. Ţĥé ôţĥéŕ þŕôƒîļéš šţàý àš ţĥéý àŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:331
+#: ui/profile_picker.gd:332
 msgid "Choose your name"
 msgstr "[Çĥôôšé ýôûŕ ñàmé ~~~]"
 
-#: ui/profile_picker.gd:376
+#: ui/profile_picker.gd:377
 msgid "Delete %s?"
 msgstr "[Ðéļéţé %s? ~]"
 
-#: ui/profile_picker.gd:377
+#: ui/profile_picker.gd:378
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "[Ţĥîš þŕôƒîļé'š þŕôĝŕéšš ŵîļļ bé éŕàšéð. Ţĥîš çàñ'ţ bé ûñðôñé. ~~~~~~~~~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:402
+#: ui/profile_picker.gd:403
 msgid "These saves are on this computer but not in this profile's planets. Nothing is added until you choose one."
 msgstr "[Ţĥéšé šàvéš àŕé ôñ ţĥîš çômþûţéŕ bûţ ñôţ îñ ţĥîš þŕôƒîļé'š þļàñéţš. Ñôţĥîñĝ îš àððéð ûñţîļ ýôû çĥôôšé ôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:409
+#: ui/profile_picker.gd:410
 msgid "%s · saved %s · played %s"
 msgstr "[%s · šàvéð %s · þļàýéð %s ~~~~~~]"
 
-#: ui/profile_picker.gd:411
+#: ui/profile_picker.gd:412
 msgid "(another save claims this planet too)"
 msgstr "[(àñôţĥéŕ šàvé çļàîmš ţĥîš þļàñéţ ţôô) ~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:414
+#: ui/profile_picker.gd:415
 msgid "Recover %s?"
 msgstr "[Ŕéçôvéŕ %s? ~]"
 
-#: ui/profile_picker.gd:415
+#: ui/profile_picker.gd:416
 msgid "This adds that save back to your planets as it was. No items, Parts or Heirlooms are added. Your current planet does not change."
 msgstr "[Ţĥîš àððš ţĥàţ šàvé bàçķ ţô ýôûŕ þļàñéţš àš îţ ŵàš. Ñô îţémš, Þàŕţš ôŕ Ĥéîŕļôômš àŕé àððéð. Ýôûŕ çûŕŕéñţ þļàñéţ ðôéš ñôţ çĥàñĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:416
+#: ui/profile_picker.gd:417
 msgid "Recover"
 msgstr "[Ŕéçôvéŕ ~]"
 
-#: ui/profile_picker.gd:420
+#: ui/profile_picker.gd:421
 msgid "Couldn’t recover this save. Your files are unchanged."
 msgstr "[Çôûļðñ’ţ ŕéçôvéŕ ţĥîš šàvé. Ýôûŕ ƒîļéš àŕé ûñçĥàñĝéð. ~~~~~~~~~~~~~~~~]"
 
-#: ui/profile_picker.gd:436
+#: ui/profile_picker.gd:437
 msgid "Rename profile"
 msgstr "[Ŕéñàmé þŕôƒîļé ~~]"
 
-#: ui/profile_picker.gd:459
+#: ui/profile_picker.gd:460
 msgid "Save"
 msgstr "[Šàvé ~]"
 

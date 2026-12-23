@@ -273,6 +273,7 @@ func _grab(b: Variant) -> void:
 
 func _use(n: int) -> void:
 	if n == SaveManager.profile_slot:
+		CradleMode.refresh_profile()
 		return  # already loaded (CradleBoot)
 	_changed = true
 	SaveManager.set_profile(n)

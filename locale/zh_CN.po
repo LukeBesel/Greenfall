@@ -65,36 +65,52 @@ msgstr "需要基地等级 %d"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:382 autoload/SaveManager.gd:424 ui/pause_menu.gd:282
-#: ui/profile_picker.gd:338 ui/profile_picker.gd:443 ui/version_choice.gd:22
+#: autoload/SaveManager.gd:549
+msgid "This game was also saved in another window. Which one do you want to keep playing? A copy of the other one stays in the save folder."
+msgstr "这个游戏也在另一个窗口中保存过。你想继续玩哪一个？另一个会在存档文件夹中保留一份副本。"
+
+#: autoload/SaveManager.gd:550
+msgid "Keep this game"
+msgstr "保留这个游戏"
+
+#: autoload/SaveManager.gd:550
+msgid "Open the other game"
+msgstr "打开另一个游戏"
+
+#: autoload/SaveManager.gd:627
+msgid "Another program is using the save file. Nothing was changed. You will be asked again."
+msgstr "另一个程序正在使用存档文件。没有做任何更改。稍后会再次询问你。"
+
+#: autoload/SaveManager.gd:688 autoload/SaveManager.gd:734 ui/pause_menu.gd:284
+#: ui/profile_picker.gd:339 ui/profile_picker.gd:444 ui/version_choice.gd:22
 msgid "The game could not be saved. Check for free disk space."
 msgstr "无法保存游戏。请检查磁盘可用空间。"
 
-#: autoload/SaveManager.gd:425 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:735 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "继续游戏"
 
-#: autoload/SaveManager.gd:425 ui/pause_menu.gd:287
+#: autoload/SaveManager.gd:735 ui/pause_menu.gd:289
 msgid "Quit without saving"
 msgstr "不保存并退出"
 
-#: autoload/SaveManager.gd:551
+#: autoload/SaveManager.gd:874
 msgid "A save file was damaged, and there was no older copy. It was loaded as it is, so some of it may be wrong. The damaged file is kept."
 msgstr "一个存档文件已损坏，而且没有更早的存档。已按原样载入，所以有些内容可能不对。损坏的文件仍然保留。"
 
-#: autoload/SaveManager.gd:554
+#: autoload/SaveManager.gd:877
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "一个存档文件已损坏，无法打开。文件仍然保留，已开始新游戏。"
 
-#: autoload/SaveManager.gd:555
+#: autoload/SaveManager.gd:878
 msgid "A save file was damaged, so the save before it was loaded. The damaged file is kept."
 msgstr "一个存档文件已损坏，已载入它之前的存档。损坏的文件仍然保留。"
 
-#: autoload/SaveManager.gd:561
+#: autoload/SaveManager.gd:885
 msgid "A save file was missing. The copy saved before it was loaded."
 msgstr "缺少一个存档文件。已载入之前保存的副本。"
 
-#: autoload/SaveManager.gd:571
+#: autoload/SaveManager.gd:895
 msgid "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."
 msgstr "此存档来自更新版本的游戏，部分内容在这里可能会缺失。已保留一份副本。"
 
@@ -4206,7 +4222,7 @@ msgstr "等待交付。"
 msgid "Robots %d / %d"
 msgstr "机器人 %d / %d"
 
-#: robots/fabricator/bot_fabricator.gd:1100 ui/pause_menu.gd:76 ui/pause_menu.gd:295
+#: robots/fabricator/bot_fabricator.gd:1100 ui/pause_menu.gd:76 ui/pause_menu.gd:297
 msgid "PAUSED"
 msgstr "已暂停"
 
@@ -4767,7 +4783,7 @@ msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 msgid "Setting the scene"
 msgstr "正在布置场景"
 
-#: steam/demo.gd:73
+#: steam/demo.gd:80
 msgid "Base level %d is the top of the demo. The full game goes all the way to level 5, then launches rockets to the rest of Verdance."
 msgstr "基地 %d 级是试玩版的上限。完整版可以一路升到 5 级，然后发射火箭前往 Verdance 的其他地方。"
 
@@ -4804,7 +4820,7 @@ msgstr "已建造机器人"
 msgid "Time played"
 msgstr "游戏时长"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:494
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:497
 msgid "Wishlist on Steam"
 msgstr "在 Steam 上加入愿望单"
 
@@ -4812,15 +4828,15 @@ msgstr "在 Steam 上加入愿望单"
 msgid "Title screen"
 msgstr "标题画面"
 
-#: steam/demo_end_screen.gd:99
+#: steam/demo_end_screen.gd:101
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "继续游戏：第一个区域仍然开放，基地等级 %d。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1245 ui/main_menu.gd:747
+#: steam/demo_end_screen.gd:126 ui/codex_screen.gd:1245 ui/main_menu.gd:750
 msgid "%dh %02dm"
 msgstr "%d 时 %02d 分"
 
-#: steam/demo_end_screen.gd:124 ui/fabricator_panel.gd:143 ui/globe_view.gd:1108
+#: steam/demo_end_screen.gd:126 ui/fabricator_panel.gd:143 ui/globe_view.gd:1108
 #: ui/upgrade_card.gd:263
 msgid "%d min"
 msgstr "%d 分钟"
@@ -6222,19 +6238,19 @@ msgstr "完成 %d 个委托后解锁"
 msgid "Locked"
 msgstr "未解锁"
 
-#: systems/cradle_mode.gd:503
+#: systems/cradle_mode.gd:507
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "传家宝已解锁：%s，等级 %d。它会随 Lumi 去往每个世界。"
 
-#: systems/cradle_mode.gd:560 systems/cradle_mode.gd:566
+#: systems/cradle_mode.gd:564 systems/cradle_mode.gd:570
 msgid "Fully grown"
 msgstr "已满级"
 
-#: systems/cradle_mode.gd:567
+#: systems/cradle_mode.gd:571
 msgid "Restore a planet to choose one. Next to unlock by itself: %s, at %d restoration"
 msgstr "恢复一颗星球，就能选一件。下一件自动解锁的是：%s，恢复度达到 %d 时"
 
-#: systems/cradle_mode.gd:580
+#: systems/cradle_mode.gd:584
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "传家宝：%s，等级 %d。它会随 Lumi 前往每一个世界。"
 
@@ -7879,8 +7895,8 @@ msgstr "加入队列"
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:96 tools/title_walk.gd:105
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
 #: tools/walk_pad_title.gd:114 ui/bench_lists.gd:497 ui/fabricator_panel.gd:485
-#: ui/lumi_builder.gd:224 ui/profile_picker.gd:352 ui/profile_picker.gd:424
-#: ui/profile_picker.gd:459 ui/profile_picker.gd:478 ui/settings_panel.gd:266
+#: ui/lumi_builder.gd:224 ui/profile_picker.gd:353 ui/profile_picker.gd:425
+#: ui/profile_picker.gd:460 ui/profile_picker.gd:479 ui/settings_panel.gd:266
 msgid "Cancel"
 msgstr "取消"
 
@@ -7937,8 +7953,8 @@ msgid "Base"
 msgstr "基地"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:706 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1204 tools/walk_pad.gd:580 ui/main_menu.gd:498
-#: ui/pause_menu.gd:155 ui/pause_menu.gd:300
+#: tools/walk_opening.gd:1204 tools/walk_pad.gd:580 ui/main_menu.gd:501
+#: ui/pause_menu.gd:155 ui/pause_menu.gd:302
 msgid "Quit"
 msgstr "退出"
 
@@ -7954,12 +7970,12 @@ msgstr "再看一遍开头"
 #: tools/save_live.gd:253 tools/title_walk.gd:91 tools/title_walk.gd:93
 #: tools/title_walk.gd:98 tools/title_walk.gd:99 tools/walk_pad_title.gd:106
 #: tools/walk_pad_title.gd:121 tools/walk_pad_title.gd:124 ui/profile_picker.gd:173
-#: ui/profile_picker.gd:378
+#: ui/profile_picker.gd:379
 msgid "Delete"
 msgstr "删除"
 
 #: tools/title_walk.gd:91 tools/title_walk.gd:121 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:117 ui/main_menu.gd:477 ui/profile_picker.gd:160
+#: ui/ending_stats.gd:117 ui/main_menu.gd:480 ui/profile_picker.gd:160
 msgid "Continue"
 msgstr "继续"
 
@@ -7978,11 +7994,11 @@ msgstr "重命名"
 msgid "New profile"
 msgstr "新存档"
 
-#: tools/title_walk.gd:108 ui/profile_picker.gd:315
+#: tools/title_walk.gd:108 ui/profile_picker.gd:316
 msgid "Erase and start"
 msgstr "删除并开始"
 
-#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:495
+#: tools/title_walk.gd:191 tools/walk_pad_title.gd:75 ui/main_menu.gd:498
 #: ui/pause_menu.gd:151
 msgid "Settings"
 msgstr "设置"
@@ -7994,7 +8010,7 @@ msgstr "返回"
 
 #: tools/ui_audit_run.gd:465 ui/close_button.gd:40 ui/document_view.gd:54
 #: ui/document_view.gd:95 ui/juno_hub.gd:519 ui/juno_hub.gd:520
-#: ui/photo_panel.gd:101 ui/profile_picker.gd:424 ui/telescope_view.gd:391
+#: ui/photo_panel.gd:101 ui/profile_picker.gd:425 ui/telescope_view.gd:391
 #: ui/tunes_picker.gd:352 ui/version_choice.gd:22
 msgid "Close"
 msgstr "关闭"
@@ -8003,19 +8019,19 @@ msgstr "关闭"
 msgid "Signal Tower"
 msgstr "信号塔"
 
-#: tools/ui_audit_run.gd:1436 ui/main_menu.gd:104 ui/settings_panel.gd:14
+#: tools/ui_audit_run.gd:1436 ui/main_menu.gd:107 ui/settings_panel.gd:14
 msgid "Graphics"
 msgstr "画面"
 
-#: tools/ui_audit_run.gd:1437 ui/main_menu.gd:105
+#: tools/ui_audit_run.gd:1437 ui/main_menu.gd:108
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "画质目前为“{now}”，对这台电脑来说负担较重。“{low}”会更流畅。你可以在设置中更改。"
 
-#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:106
+#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:109
 msgid "Keep {preset}"
 msgstr "保持“{preset}”"
 
-#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:106
+#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:109
 msgid "Use {preset}"
 msgstr "使用“{preset}”"
 
@@ -8045,8 +8061,8 @@ msgstr "可在工作台选购升级"
 msgid "Fly"
 msgstr "起飞"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:481
-#: ui/profile_picker.gd:352 ui/tunes_picker.gd:623
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:484
+#: ui/profile_picker.gd:353 ui/tunes_picker.gd:623
 msgid "Play"
 msgstr "开始游戏"
 
@@ -9118,7 +9134,7 @@ msgstr "已解锁。按下即可穿戴。"
 msgid "Locked: %s"
 msgstr "未解锁：%s"
 
-#: ui/credits_roll.gd:14 ui/main_menu.gd:428
+#: ui/credits_roll.gd:14 ui/main_menu.gd:431
 msgid "One small robot. One very big cleanup."
 msgstr "一个小小的机器人，一场大大的清扫。"
 
@@ -10522,27 +10538,27 @@ msgctxt "saved look"
 msgid "Clear"
 msgstr "清除"
 
-#: ui/main_menu.gd:432
+#: ui/main_menu.gd:435
 msgid "DEMO  ·  the first district"
 msgstr "试玩版  ·  第一个区域"
 
-#: ui/main_menu.gd:488
+#: ui/main_menu.gd:491
 msgid "Add new, rename, start over, delete"
 msgstr "新建、改名、重新开始、删除"
 
-#: ui/main_menu.gd:488
+#: ui/main_menu.gd:491
 msgid "Rename, start over, delete"
 msgstr "改名、重新开始、删除"
 
-#: ui/main_menu.gd:489 ui/profile_picker.gd:44
+#: ui/main_menu.gd:492 ui/profile_picker.gd:44
 msgid "Profiles"
 msgstr "存档"
 
-#: ui/main_menu.gd:507
+#: ui/main_menu.gd:510
 msgid "Made with Godot"
 msgstr "使用 Godot 制作"
 
-#: ui/main_menu.gd:747
+#: ui/main_menu.gd:750
 msgid "%dm"
 msgstr "%d 分钟"
 
@@ -10618,7 +10634,7 @@ msgstr "通用"
 msgid "Skip tutorial"
 msgstr "跳过教程"
 
-#: ui/pause_menu.gd:157 ui/pause_menu.gd:301
+#: ui/pause_menu.gd:157 ui/pause_menu.gd:303
 msgid "Saves the game and goes back to the title screen."
 msgstr "保存游戏并返回标题画面。"
 
@@ -10867,7 +10883,7 @@ msgstr "可以购买"
 msgid "Each profile has its own progress. Settings are shared."
 msgstr "每个存档都有自己的进度。设置是共用的。"
 
-#: ui/profile_picker.gd:177 ui/profile_picker.gd:401
+#: ui/profile_picker.gd:177 ui/profile_picker.gd:402
 msgid "Recover a planet"
 msgstr "找回星球"
 
@@ -10875,7 +10891,7 @@ msgstr "找回星球"
 msgid "Other version"
 msgstr "另一个版本"
 
-#: ui/profile_picker.gd:208 ui/profile_picker.gd:305
+#: ui/profile_picker.gd:208 ui/profile_picker.gd:306
 msgid "Couldn’t read this save. Your files are unchanged."
 msgstr "无法读取此存档。你的文件没有被更改。"
 
@@ -10903,59 +10919,59 @@ msgstr "%s  ·  位于 %s"
 msgid "Bloom %d%%"
 msgstr "绽放 %d%%"
 
-#: ui/profile_picker.gd:313
+#: ui/profile_picker.gd:314
 msgid "Start over in %s?"
 msgstr "重新开始 %s？"
 
-#: ui/profile_picker.gd:314
+#: ui/profile_picker.gd:315
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "此存档中的所有内容都将被清除。其他存档保持不变。"
 
-#: ui/profile_picker.gd:331
+#: ui/profile_picker.gd:332
 msgid "Choose your name"
 msgstr "选择你的名字"
 
-#: ui/profile_picker.gd:376
+#: ui/profile_picker.gd:377
 msgid "Delete %s?"
 msgstr "删除 %s？"
 
-#: ui/profile_picker.gd:377
+#: ui/profile_picker.gd:378
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "此存档的进度将被清除。此操作无法撤销。"
 
-#: ui/profile_picker.gd:402
+#: ui/profile_picker.gd:403
 msgid "These saves are on this computer but not in this profile's planets. Nothing is added until you choose one."
 msgstr "电脑上有这些存档，但它们不在当前存档的星球列表里。你选择之前，不会添加任何内容。"
 
-#: ui/profile_picker.gd:409
+#: ui/profile_picker.gd:410
 msgid "%s · saved %s · played %s"
 msgstr "%s · 保存于 %s · 已玩 %s"
 
-#: ui/profile_picker.gd:411
+#: ui/profile_picker.gd:412
 msgid "(another save claims this planet too)"
 msgstr "（另一个存档也占用了这颗星球）"
 
-#: ui/profile_picker.gd:414
+#: ui/profile_picker.gd:415
 msgid "Recover %s?"
 msgstr "找回 %s？"
 
-#: ui/profile_picker.gd:415
+#: ui/profile_picker.gd:416
 msgid "This adds that save back to your planets as it was. No items, Parts or Heirlooms are added. Your current planet does not change."
 msgstr "这会把该存档原样放回你的星球列表。不会添加任何物品、零件或传家宝。你当前所在的星球不变。"
 
-#: ui/profile_picker.gd:416
+#: ui/profile_picker.gd:417
 msgid "Recover"
 msgstr "找回"
 
-#: ui/profile_picker.gd:420
+#: ui/profile_picker.gd:421
 msgid "Couldn’t recover this save. Your files are unchanged."
 msgstr "无法找回此存档。你的文件没有被更改。"
 
-#: ui/profile_picker.gd:436
+#: ui/profile_picker.gd:437
 msgid "Rename profile"
 msgstr "重命名存档"
 
-#: ui/profile_picker.gd:459
+#: ui/profile_picker.gd:460
 msgid "Save"
 msgstr "保存"
 

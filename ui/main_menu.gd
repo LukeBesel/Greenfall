@@ -48,6 +48,9 @@ func _ready() -> void:
 	# Nothing to save on the title screen: keep the autosave timer and focus-loss saves from
 	# overwriting the player's slot with the blank in-memory state.
 	SaveManager.enabled = false
+	SaveManager.rejoin()
+	if CradleMode.persist:
+		SaveManager.restore_profiles()
 	DesignToast.clear()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -778,6 +781,8 @@ func _save_summary_variants() -> Array[String]:
 # --- Actions --------------------------------------------------------------------------
 
 func _on_continue() -> void:
+	if CradleMode.refresh_profile():
+		_save = CradleMode.read_continue_save()
 	if _save.is_empty():
 		_open_profiles()
 		return

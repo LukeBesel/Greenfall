@@ -99,6 +99,8 @@ static func profile_path() -> String:
 
 static func load_profile() -> void:
 	recovered_notice = ""  # the line belongs to the profile it is about
+	for p: String in [profile_path(), profile_path() + ".tmp"]:  # both can be read here; before they are
+		SaveManager.saw(p, SaveManager.md5_of(p))
 	var d: Dictionary = read_profile_copy(profile_path())
 	if not d.get("worlds") is Array:
 		d = recover_index(d)
@@ -296,7 +298,8 @@ static func save_profile() -> bool:
 	if is_finite(was):  # [X016] a profile made after a deletion of this file is stamped after its record
 		was = maxf(was, SaveManager.erased_at(profile_path().get_base_dir(), PROFILE_FILE) - 1.0)
 	_p()["saved_unix"] = Time.get_unix_time_from_system() if not is_finite(was) else maxf(Time.get_unix_time_from_system(), was + 1.0)
-	var ok: bool = SaveManager.write_dict(profile_path(), to_dict())
+	# When another game wrote the profile this one's goes next to it, and the player is asked.
+	var ok: bool = SaveManager.write_profile(profile_path(), to_dict())
 	if ok:
 		SteamService.on_saved(profile_path())  # [worlds2] the profile syncs with the world slots
 	return ok
@@ -409,6 +412,7 @@ static func has_modifier(id: String) -> bool:
 ## Points SaveManager at the current world's slot and names the planet (HUD, hologram).
 static func apply_current() -> void:
 	SaveManager.slot = int(current_world().get("slot", 0))
+	SaveManager.saw_none(SaveManager.slot_path())
 	Economy.planet["name"] = world_name()
 
 
@@ -975,11 +979,21 @@ static func restore_orphan(slot: int, picked_from_tie: bool = false) -> bool:
 ## [worlds2] After SaveManager.set_profile: read that save profile's Cradle profile and point the
 ## save slot at its current world.
 static func reload_for_profile() -> void:
+	SaveManager.drop_sides()  # memory follows the files again
 	if persist:
 		load_profile()
 	else:
 		profile = default_profile()
 	apply_current()
+
+
+## The title, before it continues or changes a profile: another window may have played on since this
+## one read it, and its older copy must not come back. True when it was read again.
+static func refresh_profile() -> bool:
+	if not persist or not SaveManager.touched(profile_path()):
+		return false
+	reload_for_profile()
+	return true
 
 
 ## The first reset checkpoint must never point at an old world, even if
@@ -997,6 +1011,7 @@ static func _fresh_profile() -> Dictionary:
 ## Title screen New Game: every world is erased and the profile starts over.
 static func reset_all(pilot_name: String = "") -> bool:
 	SaveManager.finish_write()
+	SaveManager.drop_sides()
 	var fresh := _fresh_profile()
 	fresh[Settlement.KEY] = Settlement.new_book()  # [x007] a new campaign id: no old world's receipt applies
 	var clean := ProfileSlots.clean_name(pilot_name)
