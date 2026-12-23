@@ -122,10 +122,10 @@ def spec_gazelle():
 	s["HEAD"] = HEAD
 	P = []
 	P.append(fb.ellipsoid((0, 0.17, 0.502), (0.086, 0.155, 0.124)))
-	P.append(fb.capsule((0, -0.16, 0.522), (0, 0.12, 0.512), 0.083, 0.09))
+	P.append(fb.capsule((0, -0.2, 0.532), (0, 0.2, 0.527), 0.083, 0.087))
 	P.append(fb.ellipsoid((0, -0.03, 0.512), (0.088, 0.24, 0.104)))          # one long line from shoulder to croup
 	P.append(fb.ellipsoid((0, -0.09, 0.503), (0.076, 0.15, 0.078)))
-	P.append(fb.ellipsoid((0, -0.255, 0.543), (0.084, 0.105, 0.098)))
+	P.append(fb.ellipsoid((0, -0.235, 0.531), (0.081, 0.13, 0.09)))
 	P.append(fb.ellipsoid((0, 0.24, 0.582), (0.043, 0.08, 0.044)))
 	P.append(fb.capsule((0, 0.255, 0.545), (0, 0.33, 0.68), 0.066, 0.045))
 	P.append(fb.capsule((0, 0.33, 0.68), (0, 0.4, 0.8), 0.045, 0.037))
@@ -135,8 +135,8 @@ def spec_gazelle():
 	for x in (-1, 1):
 		P.append(fb.ellipsoid(HEAD + V(0.024 * x, 0.015, -0.014), (0.016, 0.031, 0.023)))
 		P.append(fb.ellipsoid(HEAD + V(0.026 * x, 0.025, 0.016), (0.012, 0.018, 0.009)))
-		P.append(fb.ellipsoid(V(0.064 * x, 0.25, 0.505), (0.036, 0.066, 0.1), rot=(22, 0, 0)))
-		P.append(fb.ellipsoid(V(0.061 * x, -0.222, 0.49), (0.047, 0.088, 0.118), rot=(-25, 0, 0)))
+		P.append(fb.ellipsoid(V(0.058 * x, 0.245, 0.5), (0.034, 0.07, 0.1), rot=(22, 0, 0)))
+		P.append(fb.ellipsoid(V(0.058 * x, -0.215, 0.488), (0.045, 0.092, 0.118), rot=(-25, 0, 0)))
 		P.append(fb.ellipsoid(V(0.057 * x, -0.298, 0.276), (0.0145, 0.0225, 0.0225)))
 		P.append(fb.ellipsoid(V(0.055 * x, 0.232, 0.224), (0.0155, 0.0165, 0.02)))
 	s["solids"] = P
@@ -297,7 +297,7 @@ def jerboa_parts():
 	b1 = fb.ellipsoid(V(0, 0.098, 0.022), V(0.049, 0.05, 0.064))
 	rot_bm(b1, (22, 0, 0), V(0, 0.098, 0.022))
 	body = [b1, fb.ellipsoid(V(0, 0.125, -0.03), V(0.036, 0.039, 0.042))]
-	parts.append(part("BODY", V(0, 0, 0), body, furc, 620, voxel=0.004, smooth=7))
+	parts.append(part("BODY", V(0, 0, 0), body, furc, 540, voxel=0.004, smooth=7))
 	hp = V(0, 0.142, -0.045)
 	c = V(0, 0.166, -0.066)
 	head = [fb.ellipsoid(c, V(0.033, 0.031, 0.036)), fb.ellipsoid(c + V(0, -0.009, -0.028), V(0.019, 0.017, 0.02)), fb.capsule(hp + V(0, -0.012, 0.012), c, 0.03, 0.028, segs=12)]
@@ -308,7 +308,7 @@ def jerboa_parts():
 		k = mixc(k, white, sstep(-0.008, -0.02, r.y) * sstep(0.016, -0.006, r.z))
 		k = mixc(k, white, sstep(0.016, 0.008, (V(abs(r.x), r.y, r.z) - V(0.027, 0.012, 0.012)).length) * 0.8)  # the pale spot behind the eye
 		return rgba(var(co, k, 90.0), 1.0)
-	parts.append(part("HEAD", hp, head, headc, 480, voxel=0.0032, smooth=5))
+	parts.append(part("HEAD", hp, head, headc, 420, voxel=0.0032, smooth=5))
 	ears = []
 	for x in (-1, 1):
 		eb = c + V(0.017 * x, 0.022, 0.012)
@@ -358,7 +358,7 @@ def jerboa_parts():
 		k = mixc(sand, white, sstep(0.0, -0.6, n.y) * 0.6)
 		k = mixc(k, (0.13, 0.105, 0.09), sstep(-0.014, -0.004, up) if co.z > 0.26 else 0.0)
 		return rgba(mixc(k, (0.93, 0.91, 0.87), sstep(0.03, 0.036, up) if co.z > 0.26 else 0.0), 0.3)
-	parts.append(part("FRONT5", tp, tail, tailc, 420, voxel=0.0034, smooth=2))
+	parts.append(part("FRONT5", tp, tail, tailc, 300, voxel=0.0034, smooth=2))
 	return parts
 
 
@@ -390,8 +390,8 @@ def sandgrouse_parts(flying):
 	"""A plump, short-legged ground bird the size of a pigeon, 34 cm: a small head on a deep breast,
 	sand and buff above with darker barring, a thin dark line across the breast and a dark belly.
 	In the air: long pointed wings, dark behind, pale in front."""
-	back, buff, head_c = (0.6, 0.485, 0.345), (0.725, 0.615, 0.465), (0.69, 0.575, 0.425)
-	line, belly, tip, pale = (0.3, 0.215, 0.16), (0.25, 0.185, 0.145), (0.255, 0.21, 0.175), (0.8, 0.71, 0.56)
+	back, buff, head_c = (0.72, 0.62, 0.48), (0.84, 0.76, 0.63), (0.81, 0.72, 0.58)
+	line, belly, tip, pale = (0.41, 0.32, 0.25), (0.33, 0.26, 0.21), (0.35, 0.3, 0.255), (0.9, 0.83, 0.7)
 	up = 0.0 if not flying else -0.026
 	tilt = 9 if not flying else 0
 	bc = V(0, 0.076 + up, 0.0)
@@ -415,7 +415,7 @@ def sandgrouse_parts(flying):
 	nb = bc + (V(0, 0.03, -0.066) if not flying else V(0, 0.012, -0.08))
 	hc = nb + (V(0, 0.049, -0.021) if not flying else V(0, 0.012, -0.045))
 	body.append(fb.capsule(bc + V(0, 0.012, -0.045), nb.lerp(hc, 0.35), 0.042, 0.0245, segs=14))
-	parts.append(part("BODY", bc, body, bodyc, 900, voxel=0.0045, smooth=7))
+	parts.append(part("BODY", bc, body, bodyc, 780, voxel=0.0045, smooth=7))
 
 	def headc(co, n):
 		r = co - hc
@@ -428,7 +428,7 @@ def sandgrouse_parts(flying):
 		parts.append(eye("HEAD%d__" % (5 + x), nb, hc + V(0.0172 * x, 0.0035, -0.0095), 0.0042))
 	tp = bc + V(0, 0.002, 0.085)
 	tail = fb.ellipsoid(bc + V(0, 0.002, 0.13), V(0.0235 if not flying else 0.032, 0.0065, 0.062))
-	parts.append(part("TAIL", tp, [tail], lambda co, n: rgba(mixc((0.56, 0.45, 0.32), line, 0.6 if math.sin(co.z * 430) > 0.3 else 0.0)), 190))
+	parts.append(part("TAIL", tp, [tail], lambda co, n: rgba(mixc((0.7, 0.6, 0.46), line, 0.6 if math.sin(co.z * 430) > 0.3 else 0.0)), 190))
 	if flying:
 		for x, sfx in ((-1, "L"), (1, "R")):
 			sh = bc + V(0.03 * x, 0.026, -0.035)
@@ -439,13 +439,13 @@ def sandgrouse_parts(flying):
 			def armc(co, n, sh=sh):
 				d = co - sh
 				if n.y > -0.2:
-					return rgba(mixc(bars(co, (0.68, 0.57, 0.42), 0.6), tip, sstep(0.018, 0.036, d.z)))
-				return rgba(mixc((0.66, 0.57, 0.45), (0.36, 0.3, 0.25), sstep(0.01, 0.035, d.z)))
+					return rgba(mixc(bars(co, (0.79, 0.7, 0.56), 0.6), tip, sstep(0.018, 0.036, d.z)))
+				return rgba(mixc((0.8, 0.72, 0.6), (0.5, 0.43, 0.36), sstep(0.01, 0.035, d.z)))
 
 			def handc(co, n, wr=wr):
 				d = co - wr
 				k = sstep(0.0, 0.03, d.z + 0.25 * abs(d.x))
-				return rgba(mixc((0.62, 0.51, 0.38), tip, k) if n.y > -0.2 else mixc((0.6, 0.52, 0.42), (0.34, 0.285, 0.24), k))
+				return rgba(mixc((0.74, 0.65, 0.52), tip, k) if n.y > -0.2 else mixc((0.74, 0.66, 0.55), (0.46, 0.4, 0.34), k))
 			parts.append(part("WING_" + sfx, sh, [moved(slab(arm, 0.007, x, 0.03), sh)], armc, 260))
 			parts.append(part("WINGTIP_%s__WING_%s" % (sfx, sfx), wr, [moved(slab(hand, 0.0045, x, 0.03), wr)], handc, 260))
 		return parts
@@ -459,7 +459,7 @@ def sandgrouse_parts(flying):
 			c = bars(co, back, 1.0)
 			c = mixc(c, pale, sstep(0.006, 0.002, abs(r.y + 0.012 - 0.12 * (r.z - 0.03))) * sstep(0.1, 0.08, r.z) * 0.7)
 			return rgba(mixc(c, tip, sstep(0.085, 0.1, r.z)))
-		parts.append(part("BODY%d" % (x + 2), bc, [wing, prim], wingc, 330, voxel=0.0036, smooth=4))
+		parts.append(part("BODY%d" % (x + 2), bc, [wing, prim], wingc, 270, voxel=0.0036, smooth=4))
 		hip, foot = V(0.018 * x, 0.042, 0.004), V(0.018 * x, 0.006, 0.0)
 		leg = [fb.capsule(hip, foot, 0.0085, 0.0055, segs=8)]
 		for k in (-26, 0, 26):
@@ -476,8 +476,8 @@ def tortoise_parts(tucked):
 	drop = -0.03 if tucked else 0.0
 	sc = V(0, 0.098 + drop, 0.0)
 	R = V(0.128, 0.118, 0.17)
-	horn, groove, centre = (0.5, 0.42, 0.3), (0.25, 0.2, 0.15), (0.66, 0.56, 0.4)
-	skin = (0.47, 0.41, 0.325)
+	horn, groove, centre = (0.6, 0.52, 0.4), (0.34, 0.28, 0.22), (0.77, 0.68, 0.53)
+	skin = (0.61, 0.545, 0.45)
 	# Plate centres on the dome (x, z as shares of its half width and length): five down the back,
 	# four each side, and the rim.
 	plates = [(0.0, z) for z in (-0.74, -0.38, 0.0, 0.38, 0.74)] + [(x, z) for x in (-0.68, 0.68) for z in (-0.52, -0.17, 0.19, 0.53)]
@@ -525,7 +525,7 @@ def tortoise_parts(tucked):
 
 	def skinc(co, n):
 		k = noise.noise(co * 130.0)
-		return rgba(var(co, mixc(skin, (0.33, 0.28, 0.22), sstep(0.05, 0.4, k) * 0.6), 40.0, 0.1))
+		return rgba(var(co, mixc(skin, (0.46, 0.4, 0.33), sstep(0.05, 0.4, k) * 0.6), 40.0, 0.1))
 	if tucked:
 		for x in (-1, 1):
 			a = fb.ellipsoid(V(0.05 * x, 0.05, -0.142), V(0.052, 0.033, 0.024))
@@ -556,7 +556,7 @@ def tortoise_parts(tucked):
 		k = skinc(co, n)
 		r = co - c
 		if r.z < 0.02:
-			k = rgba(mixc(k[:3], (0.56, 0.49, 0.39), 0.6))
+			k = rgba(mixc(k[:3], (0.68, 0.61, 0.5), 0.6))
 			if abs(r.y + 0.0075 + r.z * 0.1) < 0.0017 and r.z < -0.006:
 				k = rgba((0.27, 0.22, 0.18))
 		elif math.sin(r.z * 420.0) > 0.4:
@@ -572,7 +572,7 @@ def tortoise_parts(tucked):
 def kite_parts():
 	"""A black kite in the glide, 1.55 m across: long wings bent at the wrist, five spread fingers,
 	a shallow fork in the long tail. Seen from below: pale windows by the wrist, barred tail."""
-	brown, dark, pale, under = (0.41, 0.325, 0.25), (0.2, 0.165, 0.14), (0.66, 0.58, 0.47), (0.44, 0.34, 0.255)
+	brown, dark, pale, under = (0.5, 0.41, 0.325), (0.26, 0.22, 0.19), (0.78, 0.71, 0.6), (0.55, 0.445, 0.35)
 	bc = V(0, 0.06, 0)
 	parts = []
 
