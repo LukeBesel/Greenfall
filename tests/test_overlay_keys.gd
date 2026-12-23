@@ -417,3 +417,52 @@ func test_first_cleanup_returns_to_the_same_assignment_after_reading_the_find() 
 	assert_false(book.is_open)
 	assert_eq(str(objectives.current().get("id", "")), goal)
 	assert_true((_world.get("patch") as Patch).input.enabled)
+
+
+## Lucas, 23 Dec: "boost like sprint for minecraft ... double tap w", with the real key and Lumi's
+## own motor. Small steps nudged one after the other at the bench must not set it off.
+func test_double_tap_w_boosts_and_small_steps_do_not() -> void:
+	await _close_all()
+	var pilot: Patch = _world.get("patch")
+	var spot := pilot.global_transform
+	pilot.boost_charge.refill()
+	await _press_w(0.1)
+	await _wait(0.35)
+	for k: int in 4:  # nudging along
+		await _press_w(0.12)
+		assert_false(pilot.input.boost_held(), "step %d" % k)
+		await _wait(0.3)
+	await _press_w(0.6)
+	await _press_w(0.6)
+	assert_eq(pilot.boost_charge.charge, 1.0, "two long steps in a row do not boost either")
+	await _wait(0.4)
+	await _press_w(0.08)
+	await _wait(0.08)
+	_key("move_forward", true)
+	await _wait(0.7)
+	assert_true(pilot.input.boost_held(), "the second quick press boosts while it is held")
+	assert_lt(pilot.boost_charge.charge, 1.0, "and uses the charge")
+	var fast: float = pilot.sphere_motor.hv.length()
+	_key("move_forward", false)
+	await _wait(0.1)
+	assert_false(pilot.input.boost_held(), "letting go ends it")
+	await _wait(0.5)
+	_key("move_forward", true)
+	await _wait(0.7)
+	assert_gt(fast, pilot.sphere_motor.hv.length() * 1.5, "faster than a walk")
+	_key("move_forward", false)
+	pilot.boost_charge.refill()
+	pilot.global_transform = spot
+	await _close_all()
+
+
+func _press_w(s: float) -> void:
+	_key("move_forward", true)
+	await _wait(s)
+	_key("move_forward", false)
+	await get_tree().physics_frame
+
+
+func _wait(s: float) -> void:
+	for k: int in ceili(s * Engine.physics_ticks_per_second):
+		await get_tree().physics_frame

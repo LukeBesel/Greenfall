@@ -12,6 +12,351 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
+### Where to pick up
+
+Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do the first job not marked done here.
+
+- Done on 76c06353: jobs 1, 2 and 3 of the list as it was then.
+- The list changed at 9ad22c41. Done on 01e4c5ca: its jobs 1 (ten starts), 2 (closing) and 3 (speed).
+- Done on 3876a68a: jobs 0 (the real Windows build) and 4 (opening film).
+- Next: job 5 (play Planet 1 past the rocket repair).
+
+## Session 5, 22 December 2026 (late night): the real Windows build
+
+**Tested:** `team/lead` at 3876a68a, merged into `team/playtest` as 98017bfb. Exported "Windows Desktop", release, Godot 4.7.2: `Greenfall.exe` 104 MB and `Greenfall.pck` 823 MB. 1280x720 window. Charger read as connected each time I checked.
+
+**It opens, reaches the title, starts a new game, plays, saves and closes.** Three starts, no error in the logs.
+
+![The Windows build on Low, after about a minute of play](playtest/s5_windows_build.jpg)
+
+### Problems, worst first
+
+1. **`tools/make_builds.sh` cannot make the Windows build on Windows.** It stopped after 13 minutes with `tools/check_export.sh: line 10: ditto: command not found` (exit code 127). `ditto` exists only on a Mac, and the Mac app is made first, so the script never reaches Windows. Further down it also needs `zip`, which Git Bash here does not have. I exported the preset directly instead: 153 s, exit code 0.
+2. **About 22 FPS on Low.** See below.
+3. **A new game stops for about 3 s while it loads.** The longest frame was 3.3 s and 3.1 s, and Windows marked the window as not responding for a moment in the second one.
+4. **The import crashed again**, inside the build script (`Segmentation fault`). The script tried again by itself and got through. That is twice tonight.
+
+### Times
+
+| | First start | Second start | From source, 01e4c5ca |
+|---|---|---|---|
+| First picture | 3.6 s | 3.1 s | about 3 s |
+| Scripts ready | 24.2 s | 29.7 s | 79 to 82 s |
+| **Title** | **about 35 s** | **about 39 s** | about 90 to 94 s |
+| **New Game to the film** | **47.2 s** | **35.2 s** | 41.7 s |
+| Longest frame in that load | 3.3 s | 3.1 s | 4.2 s |
+
+- **The slow start is mostly a matter of running from source.** The build reaches the title in well under half the time.
+- "New Game to the film" is the load in the log. I skipped the film with Esc, and play began right after.
+- The first start had a black window for up to 2.7 s before the first picture.
+- This laptop has run the game from source many times and both share one user folder, so **a player's very first start may be slower: UNTESTED**.
+
+### Speed and options
+
+Third start, with `--print-fps -- --no-intro --quality=0`: it went straight into the last save, 61 s after I started it. I walked and scooped with the keyboard.
+
+| | Average FPS | Lowest second |
+|---|---|---|
+| First minute | 20.6 | 13 |
+| After a minute (48 s) | **22.4** | 18 |
+
+Closing took 0.42 s, 0.21 s and 0.19 s, by close message from the pause menu.
+
+### Windows warning and docs/BUILDS.md
+
+- No Windows warning. But I started it from a script, on the computer that made it. **A downloaded zip opened by double-click is UNTESTED**, and `Greenfall.exe` is not signed, so expect "Windows protected your PC".
+- docs/BUILDS.md says the builds are made with `tools/make_builds.sh`. It should say that this needs a Mac.
+- Right in docs/BUILDS.md: the save folder, and the options after a lone `--`.
+- Not tried: joining the parts, the checksum, Extract All, `--rendering-driver opengl3`.
+
+### The opening film on Low
+
+Once, in the Windows build on 3876a68a: `Greenfall.exe -- --fresh --orbit --intro --quality=0`. Times come from the film's own log.
+
+**It never stopped.** The longest wait between two pictures was 0.19 s, in the shot "seal" (54.6 to 60.1 s). The log gives the longest wait per shot, not the exact second.
+
+| Shots | Film time | Longest wait | Pictures per second |
+|---|---|---|---|
+| planet to release | 0 to 65.9 s | 0.19 s | 34 to 51 |
+| apart to impact | 65.9 to 84.2 s | 0.15 s | 25 to 51 |
+| **dust to alone, in the city** | 84.2 to 118.7 s | 0.18 s | **22 to 26** |
+| handoff | 118.7 to 122.1 s | not measured | not measured |
+
+- The city shots look clearly less smooth than the shots in space.
+- The picture fades in from black at the start. No white or broken picture in 15 screenshots. No sound was checked.
+- I pressed Esc at 121.2 s by mistake, so the last second is UNTESTED.
+- 16.3 s of the load goes to drawing the film once ahead of time. It works: only 49 shader pipelines were made during the film.
+
+## Session 4, 22 December 2026 (late night): the loading screen fix
+
+**Tested:** `team/lead` at 01e4c5ca (holds 9ad22c41), merged into `team/playtest` as db7219b0. Low graphics, 1280x720 window, from source with Godot 4.7.2 (debug build).
+
+**Conditions:** the charger read as disconnected in 5 of 10 checks during the ten starts, and the battery stayed near 63%. Still open: the Claude app that runs these tests, Edge background pages, sync and security software.
+
+### The count: 0 of 10 starts stood still
+
+Ten starts in a row with `--fresh --orbit --no-intro`. Every one got past the loading screen, and the game was still drawing about 6 seconds later.
+
+| Start | Playing after | Scripts ready | Load | Longest frame in the load |
+|---|---|---|---|---|
+| 1, first of this version | 124.8 s | 76.2 s | 43.4 s | 1.0 s |
+| 2 | 109.7 s | 71.5 s | 33.3 s | 1.0 s |
+| 3 | 113.3 s | 73.3 s | 35.8 s | 1.2 s |
+| 4 | 110.8 s | 72.1 s | 33.6 s | 1.1 s |
+| 5 | 109.0 s | 73.2 s | 31.3 s | 0.9 s |
+| 6 | 110.0 s | 72.9 s | 32.7 s | 1.2 s |
+| 7 | 116.2 s | 75.3 s | 36.9 s | 1.2 s |
+| 8 | 110.1 s | 69.9 s | 35.7 s | 1.2 s |
+| 9 | 114.2 s | 74.2 s | 35.2 s | 1.0 s |
+| 10 | 116.8 s | 78.1 s | 34.0 s | 0.9 s |
+
+This computer never stood still on 76c06353 either (0 of 10). It has 12 processor threads, so **it cannot show that the fix works** for computers with few.
+
+### Problems, worst first
+
+1. **It still takes about 90 s to reach the title.** 80 to 82 s of that is before "scripts ready". Steps: start the game, read the log.
+2. **The "Old Town" sign can hide Lumi completely.** Steps: walk left from the trash bin, past the sign, with the camera facing the street. The camera stays behind the sign.
+
+![The sign fills the view and Lumi is gone](playtest/s4_sign_hides_lumi.jpg)
+
+3. **Saving for the Baler is still slow.** Full chests of 17 paid about 5 cubes. After 5 minutes I had 47 of 80.
+4. **"Fill the bin 3 times" counts any load, even one or two pieces.** I walked past the bin with a few pieces and it was done after one full chest. The code counts visits, not full loads (`junk_dumps` in `core/pace.gd`).
+5. **The first import after the merge crashed** after 123 s with an access violation (exit code -1073741819) and no error message. The last line in the log was `source_code_pro.fnt`. The second try worked in 266 s. Seen once.
+
+### Starts from the title
+
+| | New game | Continue | Continue |
+|---|---|---|---|
+| **Title** | **about 91 s** | **about 94 s** | **about 90 s** |
+| Longest frame before the title | 0.7 s | 0.9 s | 0.8 s |
+| **To playing** | **41.7 s** | **35.9 s** | **34.2 s** |
+| Longest frame in that load | 4.2 s | 0.9 s | 1.0 s |
+
+- **The long stop just before the title is gone.** It was 6 to 8 s on 76c06353.
+- A new game still has one frame of 4.2 s while it loads.
+- No black, white or flashing picture in the screenshots. I did not record video, so short flashes are UNTESTED.
+- The title now shows only Continue, Profiles, Settings and Quit. Start over asks first, with Cancel selected.
+- These ran after the ten starts, so none of them is the first start of this version.
+
+### Closing
+
+| | After about 20 s | After 5 minutes |
+|---|---|---|
+| Close to process gone | **0.24 s** | **0.25 s** |
+| Continue brought it back | yes: same place, 14 m from the goal | yes: 47 cubes, 12 Parts, chest 14 / 17, area 11% clean, same place |
+
+As in session 3, I sent the close message that the X sends, from the pause menu. These were not mouse clicks.
+
+### Speed at 1920x1080
+
+One run each. **The charger dropped out during all four**, most in the late-game runs, so read these as low estimates. The Claude window covered the game while they ran.
+
+| | Low | High | Low, late game | High, late game |
+|---|---|---|---|---|
+| **Average FPS** | **18** | **11** | **15** | **11** |
+| Slowest 1% | 6 | 4 | 5 | 5 |
+| Longest frame, all while opening the map | 400 ms | 454 ms | 367 ms | 360 ms |
+| Memory, most seen | 3.3 GB | 3.7 GB | 3.7 GB | 3.8 GB |
+| Beside the biggest trash pile | 20 | 13 | none on the route | none on the route |
+| Graphics chip time per frame | 31 to 55 ms | 62 to 106 ms | 28 to 49 ms | 56 to 83 ms |
+| Load | 36.0 s | 37.2 s | 37.3 s | 35.8 s |
+| Charger connected | 19 of 21 checks | 16 of 21 | 10 of 20 | 13 of 21 |
+| Average FPS on 76c06353, charger always on | 18 | 10 | 14 | 10 |
+
+- About the same as 76c06353, on worse power. Still far below 60 FPS.
+- On Low the game now draws less: 1,025 draw calls on average against 1,233, and the graphics chip needs less time per frame.
+
+## Session 3, 22 December 2026 (night): the lead's job list
+
+**Tested:** `team/lead` at 76c06353 (holds ffae1da6c), merged into `team/playtest` as 27dee419. The later commit 02315313 only adds this report. Low graphics, 1280x720 window, run from source with Godot 4.7.2 (debug build).
+
+**Conditions:** charger connected, battery rising from 45% to 58%. Still open: the Claude app that runs these tests, Edge background pages, sync and security software. 2.7 GB of memory was free before the first start.
+
+### Questions for the lead
+
+1. **Should jobs 1 and 2 use `--no-intro`?** Run from source, it skips the title screen and goes straight into the last save. It also turns the quick close off: that close took 11.6 s. So I used a plain start (`--path .`) and skipped the film with Esc. Is that what you want?
+2. **Is 2 to 8 cubes for a full chest on purpose** after the first load pays 35? See problem 2.
+
+### Problems, worst first
+
+1. **The title takes about 95 s on every start, and freezes for 6 to 8 s just before it appears.** Steps: start the game, read the log. The "scripts ready" line comes at 76 to 82 s. Then `main_menu.tscn` has one frame of 5.8 to 8.5 s, and the window does not answer Windows during it.
+2. **Saving for the Baler is a slow stretch.** Steps: new game, repair the bench, buy Chest Size, fill the chest and empty it at the bin. The first load of 12 paid 35 cubes. Later loads paid 7, 4 and 6 for a full 17, and 2 to 3 for two loads I did not check for fullness. The Baler costs 80. After 5 minutes I had 51.
+3. **The chest can show more than it holds:** "13 / 12" after scooping on the way to the workbench. Seen once.
+4. **Opening the workbench turns scooping off** and nothing says so. With the X key, the next walk through trash picked up nothing until I pressed X again.
+
+### Job 1: starts
+
+Nothing was cleared. Start 1 was the first start of this version, after the import. It used `--no-intro`, so it has no title time.
+
+| | Start 1, first of this version | Start 2, new game | Start 3, new game | Start 4, Continue | Start 5, Continue |
+|---|---|---|---|---|---|
+| First picture | 3.5 s | 4.1 s | 3.7 s | 3.5 s | 3.1 s |
+| Scripts ready | 88.3 s | 80.1 s | 82.4 s | 75.9 s | 77.0 s |
+| **Title** | no title | **about 95 s** | **about 93 s** | **about 90 s** | **about 92 s** |
+| Longest frame before the title | - | 8.5 s | 5.8 s | 6.6 s | 7.6 s |
+| **To playing** | 40.4 s | **51.1 s** | **43.2 s** | **37.6 s** | **38.2 s** |
+| Longest frame in that load | 1.1 s | 3.9 s | 4.3 s | 0.9 s | 1.0 s |
+
+- Title times are added up from the log (sounds ready plus the title's own load).
+- New Game times stop when the film starts. I then skipped it with Esc.
+- One more start, continuing an older save, loaded in 37.1 s.
+- **No black, white or flashing picture seen**, but I looked at single screenshots, not a recording. Flashes between them are UNTESTED.
+- Better than 47b7a092: a new game loaded in 43 to 51 s here on Low, against 76.5 s there on High.
+
+### Job 2: closing
+
+| | After about 20 s | After about 2.5 minutes | After 5 minutes |
+|---|---|---|---|
+| Close to process gone | **0.22 s** | **0.27 s** | **0.24 s** |
+| Save written at that moment | yes | yes | yes |
+| Continue brought it back | yes: same place, same goal | not checked | yes: 51 cubes, 12 Parts, chest 17 / 17, area 24% clean, 10 m from the goal |
+
+- Only the camera direction is different after Continue.
+- **These were not mouse clicks on the X.** Another window covered the corner, so I sent the game the same close message that the X sends, from the pause menu. A real click on X was timed on the version before: 0.16 s.
+- Two more closes from the pause menu took 0.18 s and 0.40 s.
+- The same message did nothing while the game was running and holding the mouse. A player cannot click X in that state either. Closing from the taskbar while playing is UNTESTED.
+
+### Job 3: speed at 1920x1080
+
+Each test ran once, with the charger connected in every check. The Claude window covered the game while they ran. Whether that changes the numbers is UNTESTED.
+
+| | Low | High | Low, late game | High, late game |
+|---|---|---|---|---|
+| **Average FPS** | **18** | **10** | **14** | **10** |
+| Slowest 1% | 7 | 4 | 6 | 4 |
+| Longest frame, all while opening the map | 390 ms | 488 ms | 346 ms | 612 ms |
+| Memory, most seen | 4.0 GB | 3.6 GB | 3.8 GB | 3.8 GB |
+| Beside the biggest trash pile | 21 | 12 | none on the route | none on the route |
+| Graphics chip time per frame | 39 to 60 ms | 75 to 124 ms | 34 to 48 ms | 76 to 97 ms |
+| Load | 38.5 s | 47.7 s | 36.7 s | 39.4 s |
+| Average FPS on 47b7a092 | 15, partly on battery | 10, partly on battery | 13 | 10 |
+
+- **Still far below 60 FPS.** Low is a little faster than on 47b7a092, but steadier power explains part of that.
+- Free memory fell to between 145 and 430 MB during the runs, so the computer was short of memory.
+- In the late game the game's own work is 33 to 53 ms a frame, on top of the graphics chip.
+
+**Loading screen:** all 10 starts on 76c06353 (6 plain or `--no-intro`, 4 speed tests) got past it. None stood still. This computer has 12 processor threads.
+
+## Session 2, 22 December 2026 (evening): the faster version
+
+**Tested:** `team/lead` at 47b7a092, merged into `team/playtest` as 4f16d628. Same laptop, run from source with Godot 4.7.2 (debug build). An exported build is UNTESTED.
+
+**Conditions:** charger connected in most checks, but the battery still fell from 29% to 26%. 1 to 3.5 GB of memory was free. Quality was set in the settings file for the starts, and with `--quality` for the speed tests.
+
+### Old and new side by side
+
+| | Session 1 (c57056c3) | This version (47b7a092) |
+|---|---|---|
+| Blank window at the start | 67 to 78 s | **3 to 7 s**, then a moving picture |
+| Closing with X | 35 to 97 s, High | **0.16 s, Low** |
+| Speed test, Low, 1280x720 | 16 FPS | **20 FPS** |
+| Speed test, High, 1280x720 | 9 FPS | **13 FPS** |
+| Late game, Low, 1280x720 | 7 FPS | **14 FPS** |
+| Late game, High, 1280x720 | 6 FPS | **13 FPS** |
+| Longest late-game freeze, Low | 3.4 s | **0.25 s** |
+| Most memory used, first game on High | 8.0 GB | not measured; 2.5 GB seen during the film |
+
+Clearly faster, above all in the late game. Still far from a steady 60 FPS everywhere.
+
+### Starts
+
+Started the way a player would, with no test options. For start 1 the shader files and planet grids saved by the old version were set aside, so the game had to make them again. The graphics driver's own cache was not cleared.
+
+| | Start 1, High, new game | Start 2, High, Continue | Start 3, Low, Continue | Start 4, Low, Continue |
+|---|---|---|---|---|
+| "[first-picture] drawn" | 6,721 ms | 3,973 ms | 3,291 ms | 3,375 ms |
+| "scripts ready at" | 77,296 ms | 76,476 ms | 73,325 ms | 76,288 ms |
+| Longest gap between two pictures | 186 ms | 187 ms | 197 ms | 174 ms |
+| Title screen ready | 104 s | 93 s | 89 s | 91 s |
+| New Game or Continue to playing | **76 s** | **45 s** | **41 s** | **44 s** |
+| Longest frame in that load | 4.8 s | 0.8 s | 0.8 s | 0.9 s |
+
+- The window is dark for about 3 to 7 s, then the planet picture appears and its bar moves. In session 1 it was blank for 67 to 78 s.
+- The wait itself is still there. Scripts take 73 to 77 s to get ready on every start, which is most of the time to the title.
+- **The second load is not faster.** Start 4 followed four minutes of normal play with one pause, and took 44 s against 41 s before it. One pair of runs, so treat the difference as noise.
+- No flashing or black picture was seen after the first picture appeared. The picture was sampled about twice a second, so a shorter flash could be missed. For part of the time another window covered the right side of the game.
+- The window stops answering for 5 to 6 s just before the title appears.
+- The first start now says "The first start takes longer. After that it is quick."
+
+![First load](playtest/s2_first_load.jpg)
+
+### Closing with the X button
+
+| | Low, after 4 minutes | Low, after 5.2 minutes | High |
+|---|---|---|---|
+| Click on X to process gone | **0.16 s** | **0.16 s** | not timed, closed within 5 s |
+
+- Session 1 took 35 to 97 s on High.
+- The save was written at the moment of closing each time.
+- Continue brought back Lumi's place, the repaired workbench, a full chest (12 of 12), Parts, cubes and the goal. After the 5-minute session Continue was not checked.
+- During play the game holds the mouse, so a player has to press Esc before the X can be clicked.
+
+### Speed test
+
+**Same test as session 1** (`--bench --bench-scale=0.6`, 1280x720, one run each). The charger stayed connected in all of these. In session 1 it dropped out, so part of the gain may come from steadier power.
+
+| Frames a second | Low, old | Low, new | High, old | High, new | Low late, old | Low late, new | High late, old | High late, new |
+|---|---|---|---|---|---|---|---|---|
+| **Average** | 16 | **20** | 9 | **13** | 7 | **14** | 6 | **13** |
+| Slowest 1% | 5 | 8 | 1 | 5 | 1 | 6 | 1 | 6 |
+| Longest frame, ms | 432 | 324 | 1,421 | 321 | 3,353 | 253 | 2,641 | 318 |
+| Memory, most seen | not noted | 4.4 GB | not noted | 4.3 GB | not noted | 3.9 GB | not noted | 4.4 GB |
+
+**At 1920x1080** (`--resolution 1920x1080`, full route, one run each):
+
+| | Low | High | Low, late game | High, late game |
+|---|---|---|---|---|
+| **Average FPS** | **15** | **10** | **13** | **10** |
+| Slowest 1% | 3 | 4 | 6 | 5 |
+| Longest frame, ms | 2,187 (opening the map) | 538 | 402 | 344 |
+| Beside the biggest trash pile | 17 | 12 | none on the route | none on the route |
+| Graphics chip time per frame, ms | 44 to 67 | 79 to 117 | 28 to 39 | 50 to 86 |
+| Memory, most seen | 3.2 GB | 3.7 GB | 3.8 GB | 3.9 GB |
+| Charger connected | 17 of 24 checks | 13 of 23 checks | all | all |
+
+- The first two 1920x1080 runs were partly on battery, so they may read low.
+- 60 FPS leaves 16.7 ms for a frame. At 1920x1080 the graphics chip alone needs more than that in every run.
+- In the late game the game's own work (`process_ms`) is also large: 31 to 58 ms a frame.
+- `--bench-late` without `--bench` never starts the test. The game loads and waits. Both options are needed.
+
+### Problems in this version, worst first
+
+**A. Every speed test is still far below 60 FPS.** Tables above. Steps: the commands above.
+
+**B. Getting the scripts ready takes 73 to 77 s on every start.** The picture moves now, but the title still needs about 90 s. Steps: start the game, read the `[first-picture]` lines.
+
+**C. Near the workbench there is a dead zone where Tab does nothing.**
+- Steps: own enough cubes for an upgrade, walk toward the bench, stop about 4 m away, press Tab.
+- Seen: the marker over the bench has already gone, no "Open the workbench" prompt shows, and Tab only shows the key hints. The message "Move closer to the workbench" did not come back.
+- Cause (read in code): the bench opens within 3.2 m (`slice_orbit.gd`, `BENCH_RANGE`), and the message is shown once per save (`bench_hint_seen`).
+
+![Close to the bench, but Tab does nothing](playtest/s2_bench_gap.jpg)
+
+**D. Saving 80 cubes for the Baler felt slow.** Played: most full chests of 17 paid about 5 to 8 cubes, so it took about ten minutes of play spread over three sessions. My steering was clumsy, so a person will be quicker. The card's marker sat on the workbench for part of this, while its text said to empty the chest at the bin.
+
+### Session 1 problems, checked again
+
+Numbers are the ones used under Session 1.
+
+| Old problem | Now |
+|---|---|
+| 1. High by default | **Partly checked.** With High already saved, the title now asks once and offers Low (picture below). A brand new install starting on Low is UNTESTED. |
+| 2, 3. Low frame rates | **Better, not solved.** See the speed test. |
+| 4. Long first launch, nothing explains it | **Better.** 180 s of waiting for a first new game on High (title 104 s, then 76 s), against 406 s. The screen says the first start takes longer. |
+| 5. Black freeze before the film | **Not seen** in one first start. It had more free memory than last time. |
+| 6. Slow closing | **Gone on Low.** High was not timed. |
+| 7. Quick taps lost | UNTESTED. |
+| 8. Settings ignore clicks | **Not a game problem: my mistake.** Another window on this computer lay over part of the game and took the clicks. With the game uncovered, all 15 clicks worked. |
+| 9. Left arrow goes forward | **Fixed.** Played: `‹` steps back, `›` steps forward (HUD and Language). |
+| 10. Confusing workbench message | **Better.** It says "Move closer to the workbench." once. See C. |
+| 11. Film meteors | UNTESTED, the film was skipped. |
+| 12, 13, 14 | UNTESTED. |
+
+![The title asks about High](playtest/s2_quality_question.jpg)
+
+![The new workbench message](playtest/s2_move_closer.jpg)
+
+
 ## Session 1, 22 December 2026
 
 ### The computer
@@ -55,12 +400,13 @@ The first import of the assets took 492 s. Players never see that step.
 
 **2. Low is far below 60 FPS too.**
 - Steps: Settings, Quality preset, Low, restart the game, walk into the street.
-- Seen: 13 to 17 FPS in the yard and street, about 15 FPS beside a trash pile. One stall to 2 FPS on first walking into the street.
-- On Low the graphics chip was only 47 to 67% busy, so the limit there looks like the processor side of the game.
+- Seen: 13 to 17 FPS in the yard and street, 12 to 17 FPS beside big trash piles, 6 to 13 while they were cleared. One stall to 2 FPS on first walking into the street.
+- The game's own work each frame looks like the biggest cost, more than drawing. See "Where the time goes on Low".
+- One suspect (read in code): physics runs 120 times a second (`project.godot`), so at 16 FPS every frame has to do about 7 physics steps. Low does not reduce this.
 
 ![Beside a pile on Low](playtest/s1_pile_low.jpg)
 
-**3. The late game with 26 robots averages 7 FPS, even on Low.**
+**3. The late game with 26 robots averages 6 to 7 FPS, on High and on Low.**
 - Steps: `--fresh --orbit --no-intro --quality=0 --bench --bench-late --bench-scale=0.6`.
 - Seen: 7 FPS average, 1 FPS in the slowest 1%, one frame of 3.4 s while boosting down the street. Details under Speed test.
 
@@ -68,7 +414,18 @@ The first import of the assets took 492 s. Players never see that step.
 - Steps: delete the game's user folder, start the game.
 - Seen: about 78 s of blank window that Windows calls "not responding", then a loading screen that stays on "Setting the scene" for minutes.
 - `ShaderPreheat.first_time` exists so the loading screen can say this is a one-time step, but nothing reads it.
-- The blank window came back on every launch, so it is not only first-time shader work.
+- The blank window came back on every launch, so it is not only first-time shader work. Four more timed launches on Low, with about 4 GB of memory free:
+
+| Launch | Project folder | Loading screen starts | Ready | Not responding |
+|---|---|---|---|---|
+| 1 | synced | 63.9 s | 107.4 s | 62.6 s |
+| 2 | copy outside the synced folder | 59.5 s | 102.4 s | 57.8 s |
+| 3 | copy outside the synced folder | 58.1 s | 101.6 s | 56.3 s |
+| 4 | synced | 62.7 s | 105.5 s | 60.6 s |
+
+- So cloud syncing is not the main cause. It costs about 5 s at most.
+- The minute passes before the game's own startup scripts begin (log and save-folder times). The processor is busy then. The best guess is loading the autoload scripts and everything they pull in. To check: launch with `--verbose` and time the lines.
+- A loading message cannot cover this part, because the loading screen does not exist yet. An exported build may be faster: UNTESTED.
 
 ![Loading screen at 37% after 220 s](playtest/s1_first_load_37pct.jpg)
 
@@ -88,13 +445,13 @@ The first import of the assets took 492 s. Players never see that step.
 - Seen: instant taps of X and left click did nothing several times. A press of 0.15 s or longer worked.
 - Cause (read in code): `sphere_input.gd` `_update_scoop()` looks at whether the button is down now, so a press and release inside one frame is never seen. My taps were machine-fast; a person's quick tap can also be shorter than a 65 to 100 ms frame.
 
-**8. Mouse clicks in Settings often do nothing.** Cause unknown.
+**8. WITHDRAWN: "Mouse clicks in Settings often do nothing."** Not a game problem. Another window covered part of the game and took the clicks. See Session 2.
 - Steps: pause, Settings, click the Quality preset value.
 - Seen: several clicks on Quality preset, Scoop button, More settings and one tab were ignored, some of them slow and deliberate. Other clicks in the same menu worked. The keyboard always worked. Please check by hand: my clicks were automated.
 
 ![Settings ignoring clicks](playtest/s1_settings_click.jpg)
 
-**9. Clicking the left arrow of a setting goes forward.** Read in code, NOT confirmed in play.
+**9. Clicking the left arrow of a setting goes forward.** FIXED in 47b7a092, played. (In session 1 this was only read in code.)
 - `settings_panel.gd` `_cycler()`: any mouse click steps by +1, wherever it lands. Clicking "‹" on High would give Ultra.
 
 **10. A confusing workbench message.**
@@ -109,31 +466,135 @@ The first import of the assets took 492 s. Players never see that step.
 
 ![Meteors](playtest/s1_film_meteors.jpg)
 
+**12. Test trap: the title screen wipes a save opened with `--save-dir`.** Players are not affected.
+- Steps: play with `--save-dir=NAME`, quit, start again with `--menu --save-dir=NAME`, wait on the title for two minutes, close.
+- Seen: a save with 26 minutes played and 2.94K cubes became an empty new game. The backup was overwritten too.
+- Cause (read in code): the title turns saving off with `SaveManager.enabled = false`, but `save_game()` still saves whenever `--save-dir` is set. The 60 s autosave then writes the title's blank state.
+- Normal play has no `--save-dir`, so by code the title does not save. Not timed in a normal run.
+**13. The camera can end up against a building, looking straight down.** Seen once, after a test tool placed Lumi there.
+- Steps: the command under Big trash piles, appliances heap. A wall fills the lower half of the screen and Lumi is hidden near the top.
+- NOT confirmed by walking there.
+
+![Camera against a wall](playtest/s1_camera_wall.jpg)
+
+**14. The small text in the credits is hard to read at 1280x720.** Picture under Ending film.
+
 ### What worked
 Played by hand: the film's subtitles, pausing when the window loses focus, repairing the workbench, picking up trash, the first Part, emptying the bin (35 cubes), buying Chest Size 1, saving and continuing after two restarts. The tutorial text changed itself to match the toggle scoop setting.
 
 ### Speed test
 The game's own test (`--bench --bench-scale=0.6`), 1280x720, one run of about 41 s each. The charger was connected in about two thirds of the checks, so treat these as rough.
 
-| Frames a second | Low | Low, late game (26 robots) | High |
-|---|---|---|---|
-| **Average** | **16** | **7** | **9** |
-| Slowest 1% | 5 | 1 | 1 |
-| Longest frame | 432 ms | 3,353 ms | 1,421 ms |
-| Standing in the yard | 16 | 7 | 11 |
-| Walking in the yard | 15 | 6 | 11 |
-| Boosting down the main street | 13 | 5 | 8 |
-| Looking over the lake | 17 | 7 | 11 |
-| Scooping | 17 | 9 | 7 |
-| Opening the map | 19 | 6 | 7 |
+| Frames a second | Low | Low, late game (26 robots) | High | High, late game (26 robots) |
+|---|---|---|---|---|
+| **Average** | **16** | **7** | **9** | **6** |
+| Slowest 1% | 5 | 1 | 1 | 1 |
+| Longest frame | 432 ms | 3,353 ms | 1,421 ms | 2,641 ms |
+| Standing in the yard | 16 | 7 | 11 | 4 |
+| Walking in the yard | 15 | 6 | 11 | 6 |
+| Boosting down the main street | 13 | 5 | 8 | 7 |
+| Looking over the lake | 17 | 7 | 11 | 4 |
+| Scooping | 17 | 9 | 7 | 8 |
+| Opening the map | 19 | 6 | 7 | 6 |
 
 - The late game is set up in memory by the test (126 grown hexes, 26 robots). Nobody played up to it.
-- In the late-game run Lumi moved only 7 m and scooped nothing, against 80 m and 13 pieces in the normal run, so its route did not play out properly.
-- The late-game run also logged a script error: `Resumed function '_beat_memory()' after await, but class instance is gone` at `story/core_charge.gd:348`.
-- Big trash piles: about 15 FPS on Low, read from the log while playing beside one. No separate test yet.
+- In the late-game runs Lumi moved only 7 m (Low) and 12 m (High) and scooped nothing, against 80 m and 13 pieces in the normal run, so its route did not play out properly.
+- Both late-game runs also logged a script error: `Resumed function '_beat_memory()' after await, but class instance is gone` at `story/core_charge.gd:348`.
+
+### Where the time goes on Low
+Measured with `--perf-split` (Lumi standing still, vsync off) and `--bench --bench-scale=0.6`. One run each, in a separate copy of the project. Only the physics rate was changed there, from 120 to 60 steps a second.
+
+| | 120 steps (as shipped) | 60 steps |
+|---|---|---|
+| Frame time, running normally (three readings) | 63, 45, 42 ms | 37, 23, 41 ms |
+| Frame time, game paused, same picture | 19 ms | 19 ms |
+| Frame time, no 3D drawn | 29 ms | 11 ms |
+| Speed test average | 17 FPS | 20 FPS |
+
+- At the shipped rate, pausing cuts the frame time by more than half, so scripts and physics cost more than drawing the scene.
+- Even paused, 19 ms is slower than the 16.7 ms that 60 FPS needs.
+- Halving the physics rate helped a little. It would not reach 60 FPS alone, and how the game feels at 60 steps was not checked.
+- Readings of the same scene differ by up to 20 ms, and the charger was connected in only about half of the checks. Treat small differences as noise.
+
+### Big trash piles
+Command: `--fresh --orbit --no-intro --quality=0 --save-dir=piles --pile-shots=FOLDER --pile-clear --perf`. The game's own tool places Lumi beside the largest nearby heap of each kind. One reading each, on Low.
+
+| Heap | Pieces | FPS |
+|---|---|---|
+| Street | 119 | 12 |
+| Bags | 45 | 16 |
+| Scrap | 51 | 12 |
+| Tires | 42 | 14 |
+| Appliances | 43 | 17 |
+| Landfill (biggest) | 164 | 17 |
+
+While the tool cleared the heaps, 3-second readings were 5.7 to 12.9 FPS. It also saves pictures then, which slows the game, so real play may be faster.
+
+![Landfill heap on Low](playtest/s1_landfill_low.jpg)
+
+### First robot (scripted run)
+- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=walkfull --walk-opening --walk-opening-full --perf`, normal speed, on the real screen.
+- It drives the game with simulated key and mouse input and earns every price. Nobody played this part by hand.
+- Result: PASS. The first robot rolled out after 10.7 game minutes, about 14 minutes with loading.
+- Frame rate on Low: 15.1 FPS average, lowest 3-second reading 5.4.
+- 16 of its 20 bales were overfull and 4 were Perfect. The script does not aim for Perfect here, so this does not show what a person would get.
+
+### First robot again, at double speed (scripted run)
+- Command: the same walk with `--walk-opening-crew --time-scale=2`, new save `walkcrew`.
+- Result: FAIL, exit 1, so it never went on to the two-cleaner crew or the bridge. The first robot was still built, after 10.6 game minutes. Average 9 FPS.
+- Two checks failed: the workbench prompt text was empty when Lumi stood at the bench, and the use button did not pick up a bale ("bale none m away").
+- The prompt failure did not come back at normal speed. The bale failure did: see the next run.
+
+### Two cleaners and the first hauler (scripted run, normal speed)
+- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=walkcrew1x --walk-opening --walk-opening-full --walk-opening-crew --perf`.
+- Result: FAIL after 36 minutes. The second cleaner was built after 16.3 game minutes. The hauler (Haul Bug) was not, so the paid route to the bridge never started.
+- Average 13.6 FPS on Low, lowest 3-second reading 7.8.
+- First failure: a new bale disappeared about two seconds after it was pressed, before the script could pick it up. This was near the yard at (-6.5, 2.5). It also happened in the double-speed run.
+- Not a lost bale: in the double-speed run the count right after this step was 9 made and 9 sold. By code, a loose bale touching the scale plate is sold and paid at once. The script did not expect that. The normal-speed run looks the same, but its save was wiped by problem 12, so that one is not proven.
+- Worth a fix in `tools/walk_opening.gd` so the walk does not fail at random.
+- The other three failures follow from it: the script went to buy the hauler with 38 of the 40 Parts it costs.
+
+### Bridge (scripted run, normal speed)
+- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=bridge --walk-bellford --perf`.
+- Result: PASS, exit 0, no logged errors.
+- Shown: the broken bridge holds Lumi back, the repair is refused when one Part short, E repairs it for the exact price, and Lumi walks over to the east bank. The repair is in the save data; reloading it was not tested.
+- Shortcuts: a new save, with the cleaning and the Parts given by the test and Lumi placed at the start points. Nobody earned their way to the bridge.
+- About 17 FPS on Low, from only 8 readings.
+
+### Later bases: Garden Row and Gantry Works (scripted run, normal speed)
+- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=stations --walk-stations --perf`.
+- Result: ALL PASS, exit 0, 9.3 minutes, no logged errors.
+- At each base Lumi landed, the Workbench, Locker and Bot Bay were built, and two Scoopies and a Haul Bug were made. In 150 s each crew worked 2 hexes and earned 14 cubes.
+- Shortcuts: home crew and money given by the test. Nobody earned their way there.
+- 13.8 FPS average on Low, lowest 3-second reading 8.1.
+- The other later bases: UNTESTED.
+
+### Title screen
+- Command: `--menu --save-dir=walkcrew1x --perf`. It came up and looks finished, with Continue showing the save's planet, time and cubes.
+- Mostly 37 to 48 FPS. The menu buttons, Continue included, were NOT tested.
+
+![Title screen](playtest/s1_title.jpg)
+
+### Ending walk (scripted run, normal speed)
+- Command: `--orbit --no-intro --quality=0 --save-dir=walkend2 --close-planets --walk-travel --perf --fresh --walk-travel-ending`.
+- Result: the whole ending played. With six stations awake the goal turned to "Go home", standing by the signal tower started the film, its 6 lines were said, the credits rolled and were skipped with a key, the controls came back, and it did not play twice.
+- One check failed, so the run exits 1: "nothing said about 'fuel'". It looks like a false alarm. The only logged line with that word is the Fairground's own wake line, "Forty summers on one fuel cell" (`data/planets.json`). The check wants no talk of fuel for leaving.
+- Shortcuts: the six stations were woken by the test, and `--close-planets` picks the one-planet version. The default version has the later planets open and its ending comes at 15% clean: reaching that one is UNTESTED.
+- Average 8.5 FPS on Low, from 21 readings.
+- An earlier try without `--close-planets` never reached the ending. That was the wrong setting for this test, not a game bug.
+- Loading the save made after the ending (`--walk-travel-end`): the ending did not come back, the goals went on and Lumi could move. The save holds all six stations and marks the ending as done. The run still exits 1, because one check wants a level 5 drive and 15% clean, which this version of the ending does not give. That check needs updating.
+### Ending film (played directly by the game's own option)
+- Command: `--fresh --orbit --no-intro --quality=0 --save-dir=film --verdance-ending=4 --ending-shots=user://gf_shots/film --perf`.
+- Result: the film, stats, credits and "Next: Ochre" card all came up, and the game went on afterwards. Exit 0, no logged errors.
+- The space shots mostly ran at 38 to 43 FPS on Low. Town shots were mostly 19 to 26. One cut to space gave a 5.8 FPS reading and a frame of about 3 s.
+- The credits' small text is hard to read at 1280x720.
+- It started from an empty save, so the zeros in the stats and the unchanged "after" yard are expected.
+- NOT tested: reaching the ending from a real save at 15% clean.
+
+![Ending film, step by step](playtest/s1_ending_film_sheet.jpg)
 
 ### Not tested yet
-First robot, bridge, later bases, ending, a real late game reached by playing, title screen, controller, sound, full screen, an exported build.
+- Reaching the bridge, later bases, late game or ending by playing. All were set up by test tools.
+- The other later bases.
+- Title screen buttons, controller, sound, full screen, an exported build.
 
-### Where this session stopped
-Next: play from the first upgrade to the first robot, then the bridge, later bases and the ending.

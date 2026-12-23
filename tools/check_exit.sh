@@ -232,6 +232,12 @@ job_walk_jump() {
 	run walk_jump -- --fresh --orbit --no-intro --walk-jump --save-dir=check_exit_jump_$$
 }
 
+job_walk_sled() {
+	# Lucas, 23 Dec: a boost that runs out and a Boost Cell that makes it last longer, a sled that
+	# boosts and gets faster with each level, and calling a sled left behind (Juno, the Sled Post).
+	run walk_sled -- --fresh --orbit --no-intro --walk-sled --save-dir=check_exit_sled_$$
+}
+
 job_old_ledger() {
 	if tools/check_old_ledger_save.sh >screenshots/check_exit_old_ledger.log 2>&1; then  # owner item 105
 		echo "[check_exit] PASS old_ledger_save (a save from mid Ledger arc loads clean and plays on)"

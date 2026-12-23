@@ -23,6 +23,8 @@ var world: Node  # the slice scene: field, view, collect_piece(), depot
 var cam_yaw_provider: Callable = func() -> float: return 0.0
 
 var thermal := preload("res://systems/thermal_control.gd").new()
+## The boost's charge: drains while he boosts on foot, refills by itself (player/boost_charge.gd).
+var boost_charge := BoostCharge.new()
 var compartment := Compartment.new()
 var carried: Array[JunkCube] = []
 var model: PatchModel
@@ -723,6 +725,12 @@ func _move(delta: float) -> void:
 		# [O081] The scoop sets the pace while it runs: the boost (x4 on foot) no longer multiplies
 		# scoop_walk / scoop_work / scoop_crawl, which let a boosted sweep outrun the scoop.
 		boost = boost and scoop_k >= 1.0
+		# The charge: empty = a normal walk (or the sled's cruise). speed_mult is the sled's, 1.0 on
+		# foot: the sled's bigger cell makes the same charge last `sled_mult` times as long.
+		var cell_s: float = stat("boost_seconds")
+		if not is_equal_approx(sphere_motor.speed_mult, 1.0):
+			cell_s *= float(BoostCharge.cfg().get("sled_mult", 2.0))
+		boost = boost_charge.tick(delta, boost and wish.length_squared() > 0.01, cell_s) and boost
 		if not cine_hold and input.get("enabled") != false:
 			var pushing := boost and wish.length_squared() > 0.01
 			var ready := thermal.tick(delta, world, global_position, here, pushing, _scoop_busy > 0.0 or _cubing > 0.0)
