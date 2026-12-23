@@ -209,6 +209,7 @@ static func mult(stat_id: String) -> float:
 
 
 # Pet IDs follow the original save order. Previewing never writes trail_cat.
+# l10n:begin
 const COMPANIONS := [
 	["Saves a warm seat for you on every toolbox.", "scoop_width"],
 	["Races the shadow of your antenna.", "move_speed"],
@@ -223,6 +224,7 @@ const COMPANIONS := [
 	["Scouts ahead, then doubles back for you.", "move_speed"],
 ]
 const PET_LABELS := {"move_speed":"+3% movement speed", "scoop_width":"+3% scoop width", "scoop_reach":"+3% scoop reach"}
+# l10n:end
 
 static func companion_text(id: int) -> String:
 	var pet: Array = COMPANIONS[id]
@@ -231,7 +233,7 @@ static func companion_text(id: int) -> String:
 static func crew_text() -> String:
 	if looks_only():
 		return TranslationServer.translate("Looks only")
-	return TranslationServer.translate("+2% speed stat")
+	return TranslationServer.translate("+2% speed")
 
 static func companion_mult(stat_id: String) -> float:
 	if looks_only():
@@ -256,7 +258,7 @@ static func breakdown(stat_id: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var extra := companion_mult(stat_id)
 	if extra != 1.0:
-		out.append({"source": TranslationServer.translate("Robot design" if "." in stat_id else "Pet"), "text": "x%.2f" % extra})
+		out.append({"source": TranslationServer.translate("Robot design" if "." in stat_id else "Pet"), "text": "x%.2f" % extra})  # l10n
 	var m: float = mult(stat_id)
 	if m != 1.0:
 		out.append({"source": TranslationServer.translate("Design: %s") % TranslationServer.translate(str(def(current()).get("name", ""))), "text": "x%.2f" % m})

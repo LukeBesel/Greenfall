@@ -168,10 +168,12 @@ func play() -> void:
 	if _fb != Basis():  # [orbE] the clearest orbit around Lumi on a globe site (colliders in place first)
 		for i: int in 2:
 			await get_tree().physics_frame
+			if not is_inside_tree():
+				return
 		_yaw0 = _best_yaw(c)
 	while t < total:
 		if get_tree().paused:  # [beat] the pause menu holds the scene
-			await get_tree().process_frame
+			await StoryScene.frame(self)
 			continue
 		t += get_process_delta_time()
 		if t >= next_line and line_i < LINES.size():
@@ -214,7 +216,7 @@ func play() -> void:
 				Audio.play("chirp" if Audio.has_sound("chirp") else "blip", 1.4, -6.0)
 			if waved and line_i <= BEAM_AT + 2:
 				model.holding = fmod(t, 0.8) < 0.4
-		await get_tree().process_frame
+		await StoryScene.frame(self)
 	_restore()
 	GameState.flags["bloom_finale_seen"] = true  # [beat] only once it has played through
 	GameState.flags["cradle_park"] = [c.x, c.y, c.z]  # [end] where the ark stays (CoreCharge parks it there on later loads)
@@ -225,15 +227,15 @@ func play() -> void:
 	# [beat] The end credits roll once, after the first finale; then the game simply carries on.
 	if not GameState.flags.get("credits_seen", false):
 		GameState.flags["credits_seen"] = true
-		await get_tree().create_timer(1.5).timeout
+		await StoryScene.wait(self, 1.5)
 		var roll: CreditsRoll = CreditsRoll.play(world)
 		print("[finale] credits rolling")
 		await roll.finished
 		print("[finale] credits done; the game goes on")
 	if not ends:  # [end] where the game ends the end card follows (ui/to_be_continued.gd): no toast
-		EventBus.toast.emit(tr("The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. Progress shows on the hologram ({open_globe})."), "story")
+		EventBus.toast.emit(tr("The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. See the progress on the map ({open_globe})."), "story")
 	wrapping_up = false
-	await get_tree().create_timer(1.0).timeout
+	await StoryScene.wait(self, 1.0)
 	queue_free()
 
 

@@ -40,7 +40,7 @@
       "id": "auto",
       "name": "Auto-Scan",
       "icon": "auto",
-      "desc": "Juno scans by himself every few seconds.",
+      "desc": "Juno scans by himself. Each level scans more often.",
       "requires": {"scan": 1},
       "values": [{"every": 0.0}, {"every": 20.0}, {"every": 12.0}, {"every": 7.0}],
       "tiers": [
@@ -74,7 +74,7 @@
     }
   ],
   "designs": [
-    {"id": "lantern", "name": "Lantern", "desc": "A smooth flight profile with no wings.", "unlock": {}},
+    {"id": "lantern", "name": "Lantern", "desc": "No wings. He floats along just fine.", "unlock": {}},
     {"id": "bumble", "name": "Bumble", "desc": "Two pairs of little wings buzz when Juno scans.", "unlock": {"scans": 100}},
     {"id": "leafwing", "name": "Leafwing", "desc": "Broad leaves unfold from brass hinges.", "unlock": {"hexes": 400}},
     {"id": "manta", "name": "Manta", "desc": "Swept fins ripple as Juno banks into a turn.", "unlock": {"glim_tier": 12}},

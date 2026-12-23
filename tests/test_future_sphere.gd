@@ -83,3 +83,87 @@ func test_restored_land_is_sparse_and_calm() -> void:
 	assert_gt(empty, 240, "most Thriving cells get nothing (%d of 400 empty)" % empty)
 	assert_between(with_planter, 40, 140)
 	assert_between(with_lens, 20, 110)
+
+
+## A pot planned onto a town's road stands on the pavement beside it, past anything in the way.
+func test_pieces_planned_on_a_road_stand_on_the_pavement() -> void:
+	var blocks := {}
+	for x: int in range(-3, 4):
+		for z: int in range(-3, 4):
+			blocks[Vector2i(x, z)] = true
+	var kerb := (CityLayout.PITCH - CityLayout.ROAD_W) * 0.5
+	for q: Vector2 in [Vector2(18, 18), Vector2(17.2, 19), Vector2(-18.4, 2), Vector2(3, 17), Vector2(13.4, 0), Vector2(-20, -54.5)]:
+		var s := FutureLayerSphere.off_road(q, 120.0, blocks, [])
+		var l := (s - (s / CityLayout.PITCH).round() * CityLayout.PITCH).abs()
+		var edge := maxf(l.x, l.y)
+		assert_lt(edge, kerb - 0.65, "%s is clear of the carriageway" % q)
+		assert_gt(edge, kerb - CityLayout.WALK_W, "%s is on the pavement" % q)
+		assert_lt(s.distance_to(q), 10.0, "%s stays near its own cell" % q)
+	assert_eq(FutureLayerSphere.off_road(Vector2(5, 3), 120.0, blocks, []), Vector2(5, 3), "a lot's pot stays")
+	assert_eq(FutureLayerSphere.off_road(Vector2(200, 18), 120.0, blocks, []), Vector2(200, 18), "outside the town too")
+	var car := Rect2(10.0, -1.5, 3.0, 3.0)
+	var past := FutureLayerSphere.off_road(Vector2(15, 0), 120.0, blocks, [car])
+	assert_false(car.grow(0.7).has_point(past), "past a wall")
+	assert_eq(FutureLayerSphere.off_road(Vector2(15, 0), 120.0, blocks, [Rect2(0, -30, 20, 60)]), Vector2.INF, "no room: none")
+
+
+## Pots of a laid (or half laid) chunk that stand on a carriageway of the town.
+func _pots_on_the_road(job: Dictionary, town: VerdanceSite) -> int:
+	var inv := town.global_transform.affine_inverse()
+	var buf: PackedFloat32Array = job["bufs"]["planter"]
+	var kerb := (CityLayout.PITCH - CityLayout.ROAD_W) * 0.5
+	var on_road := 0
+	for k: int in int(job["counts"]["planter"]):
+		var o := k * 20
+		var l := inv * (Vector3(buf[o + 3], buf[o + 7], buf[o + 11]) + (job["origin"] as Vector3))
+		var q := Vector2(l.x, l.z)
+		var lot := (q - (q / CityLayout.PITCH).round() * CityLayout.PITCH).abs()
+		if q.length() < town.town_r - 1.0 and maxf(lot.x, lot.y) > kerb:
+			on_road += 1
+	return on_road
+
+
+## A town that comes up while a chunk is being laid: what was planned before its streets were known
+## is thrown away, not swapped in.
+func test_a_town_built_while_a_chunk_is_being_laid_starts_that_chunk_over() -> void:
+	var grid := SphereGrid.for_freq(48, 5.8)
+	var cells := SphereCells.new(grid.cell_count())
+	cells.level.fill(5)
+	var streamer: SphereStreamer = autofree(SphereStreamer.new())
+	var layer: FutureLayerSphere = add_child_autofree(FutureLayerSphere.new())
+	layer.set_process(false)
+	layer.setup(grid, SphereTerrain.new(grid), cells, streamer)
+	var prefab: SitePrefab = add_child_autofree(SitePrefab.new())
+	prefab.content = Node3D.new()
+	prefab.add_child(prefab.content)
+	var town := VerdanceSite.new()
+	town.layout = CityLayout.new(town.seed_value, VerdanceSite.START_EXTENT)
+	prefab.content.add_child(town)
+	var up: Vector3 = grid.centers[0]
+	town.global_transform = Transform3D(SphereGrid.frame(up), up * (grid.radius_m + layer.terrain.height(up)))
+	var c := -1
+	for near: int in grid.chunks_within(up, 60.0):
+		var job := layer._start_job(near)
+		while int(job["idx"]) < (job["cells"] as PackedInt32Array).size() * 3 / 4:
+			layer._step_job(job, 20)
+		if _pots_on_the_road(job, town) > 0:
+			layer._job = job
+			c = near
+			break
+	assert_gt(c, -1, "a chunk is half laid with a pot where the road will be")
+	if c < 0:
+		return
+	layer._on_site_built(0, prefab)
+	assert_true(layer._job.is_empty(), "the half laid chunk is dropped")
+	assert_true(layer._queue.has(c), "and laid again")
+	var again := layer._start_job(c)
+	while not layer._step_job(again, 100000):
+		pass
+	assert_gt(int(again["counts"]["planter"]), 0)
+	assert_eq(_pots_on_the_road(again, town), 0, "no pot on the road")
+	# A chunk on the far side of the planet carries on.
+	var far := layer._start_job(grid.cell_chunk[grid.cell_at(-up)])
+	layer._job = far
+	layer._on_site_built(0, prefab)
+	assert_same(layer._job, far)
+	layer._job = {}

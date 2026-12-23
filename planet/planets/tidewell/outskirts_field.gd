@@ -1,7 +1,7 @@
 extends Node3D
 ## [tw-sea] Draws Tidewell's outskirts round the focus (Lumi): the plan (outskirts_plan.gd)
 ## decides each hex once, a few hundred a frame; the pieces in view go into one MultiMesh per
-## kind, look, state and distance (full within near_m, a plain-box build past it) (outskirts_meshes.gd, built one a frame when first needed); box colliders
+## kind, look, state and distance (full within near_m, a plain-box build past it) (outskirts_meshes.gd, built a few a frame when first needed); box colliders
 ## only for the solid pieces within collide_m. A piece shows its restored look when most hexes
 ## round it are clean (SphereCells: land hexes that left the JUNK state, water hexes whose junk is
 ## gone), checked again a moment after a hex changes. Numbers: planet/planets/tidewell/outskirts.json.
@@ -17,8 +17,14 @@ signal keep_out_late(cells: PackedInt32Array)
 signal rebuilt
 
 const LATE_KEEP_M: float = 110.0
-const SMALL: Array[int] = [Plan.K_RACK, Plan.K_FLOATS, Plan.K_POST, Plan.K_SALTPAN]
-const SHADOWS: Array[int] = [Plan.K_SHACK, Plan.K_SHED, Plan.K_RIG, Plan.K_WRECK, Plan.K_WORKBOAT, Plan.K_BOAT, Plan.K_PIER, Plan.K_CAUSEWAY, Plan.K_MANGROVE, Plan.K_DOLPHIN]
+const SMALL: Array[int] = [Plan.K_RACK, Plan.K_FLOATS, Plan.K_POST, Plan.K_SALTPAN, Plan.K_FENCE, Plan.K_POTS]
+## Hand-high things: drawn to tiny_m only.
+const TINY: Array[int] = [Plan.K_DRIFT, Plan.K_MARRAM]
+## Tall things keep their full build this much farther out.
+const NEAR_X: Dictionary = {Plan.K_STACK: 2.8, Plan.K_MARK: 1.5, Plan.K_SEAMARK: 1.5, Plan.K_SKERRY: 1.3}
+const ROUND: Array[int] = [Plan.K_STACK, Plan.K_SKERRY, Plan.K_SEAMARK, Plan.K_ROCKS]
+const SHADOWS: Array[int] = [Plan.K_SHACK, Plan.K_SHED, Plan.K_RIG, Plan.K_WRECK, Plan.K_WORKBOAT, Plan.K_BOAT, Plan.K_PIER, Plan.K_CAUSEWAY, Plan.K_MANGROVE, Plan.K_DOLPHIN,
+	Plan.K_STACK, Plan.K_SKERRY, Plan.K_SEAMARK, Plan.K_PONTOON, Plan.K_MARK, Plan.K_ROCKS, Plan.K_RIBS, Plan.K_FENCE, Plan.K_POTS, Plan.K_DRIFT]
 const ONE_STATE: Array[int] = [Plan.K_BUOY, Plan.K_WRECK]
 
 var plan: Plan
@@ -31,6 +37,7 @@ var _keep_out: YardKeepOut
 var _cfg: Dictionary = {}
 var _view_m: float = 440.0
 var _small_m: float = 230.0
+var _tiny_m: float = 110.0
 var _near_m: float = 60.0
 var _collide_m: float = 60.0
 var _rebuild_m: float = 40.0
@@ -64,6 +71,7 @@ func setup(ctx: Dictionary) -> void:
 	_cfg = Plan.load_cfg()
 	_view_m = float(_cfg.get("view_m", _view_m))
 	_small_m = float(_cfg.get("small_m", _small_m))
+	_tiny_m = float(_cfg.get("tiny_m", _tiny_m))
 	_near_m = float(_cfg.get("near_m", _near_m))
 	_collide_m = float(_cfg.get("collide_m", _collide_m))
 	_rebuild_m = float(_cfg.get("rebuild_m", _rebuild_m))
@@ -115,7 +123,9 @@ func solid_circles_near(dir: Vector3, m: float) -> Array:
 		_decide(c)
 		for e: Array in plan.decide(c):
 			if float(e[4]) > 0.0:
-				out.append([(e[1] as Transform3D).origin.normalized(), (e[2] as Vector2).length() * 0.5])
+				for part: Array in _solid_parts(e):
+					var at: Vector3 = (e[1] as Transform3D).origin + (e[1] as Transform3D).basis.x.normalized() * float(part[0])
+					out.append([at.normalized(), (part[1] as Vector2).length() * 0.5])
 	return out
 
 
@@ -166,12 +176,14 @@ func _process(delta: float) -> void:
 	if plan == null or focus == null or not is_instance_valid(focus) or not focus.is_inside_tree():
 		return
 	var pos: Vector3 = focus.global_position
+	# A slow frame gets a bigger share, so the land stands as soon on a slow computer as on a fast one.
+	var budget: int = clampi(int(delta * 120000.0), _budget_us, _budget_us * 16)
 	if _pending_at < _pending.size():
 		var t0: int = Time.get_ticks_usec()
 		while _pending_at < _pending.size():
 			_decide(_pending[_pending_at])
 			_pending_at += 1
-			if Time.get_ticks_usec() - t0 > _budget_us:
+			if Time.get_ticks_usec() - t0 > budget:
 				break
 		if not _late.is_empty():
 			var late: PackedInt32Array = _late
@@ -185,7 +197,10 @@ func _process(delta: float) -> void:
 		return
 	if not _queue.is_empty():
 		var t1: int = Time.get_ticks_usec()
-		_build_mesh(_queue.pop_back())
+		while not _queue.is_empty():
+			_build_mesh(_queue.pop_back())
+			if Time.get_ticks_usec() - t1 > budget:
+				break
 		Hitch.mark("tw outskirts mesh", t1 if Hitch.on else 0)
 		stats["mesh_ms"] = float(stats["mesh_ms"]) + float(Time.get_ticks_usec() - t1) / 1000.0
 		if _queue.is_empty():
@@ -223,7 +238,9 @@ func _decide(c: int) -> void:
 			soft.append([Transform3D(xf.basis.orthonormalized(), xf.origin), Rect2(-0.8, 0.0, 1.6, sz.y)])
 		elif Plan.WHERE[k] == 1 or plan.is_water(c):
 			continue  # nothing is laid on the water by the land junk field
-		elif k == Plan.K_SALTPAN:
+		elif k == Plan.K_MARRAM or k == Plan.K_DRIFT:
+			continue  # trash lies among them
+		elif k == Plan.K_SALTPAN or k == Plan.K_FENCE:
 			soft.append([Transform3D(xf.basis.orthonormalized(), xf.origin), Rect2(-sz * 0.5, sz)])
 		else:
 			hard.append([Transform3D(xf.basis.orthonormalized(), xf.origin), Rect2(-sz * 0.5, sz)])
@@ -307,6 +324,7 @@ func _fill(pos: Vector3) -> void:
 	var lists: Dictionary = {}
 	var view2: float = (_view_m + 20.0) * (_view_m + 20.0)
 	var small2: float = _small_m * _small_m
+	var tiny2: float = _tiny_m * _tiny_m
 	var near2: float = _near_m * _near_m
 	var n: int = 0
 	var n_res: int = 0
@@ -321,12 +339,12 @@ func _fill(pos: Vector3) -> void:
 			var k: int = e[0]
 			var xf: Transform3D = e[1]
 			var d2: float = xf.origin.distance_squared_to(pos)
-			if d2 > view2 or (d2 > small2 and k in SMALL):
+			if d2 > view2 or (d2 > small2 and k in SMALL) or (d2 > tiny2 and k in TINY):
 				continue
 			var r: bool = res and not (int(e[5]) & Plan.F_WRECKED) and not k in ONE_STATE
 			if k == Plan.K_PIER or k == Plan.K_CAUSEWAY:
 				xf = Transform3D(xf.basis.scaled_local(Vector3(1, 1, (e[2] as Vector2).y / Plan.SIZE[k].z)), xf.origin)
-			var key: int = _key(k, int(e[3]), r, d2 > near2 and k != Plan.K_TRACK)
+			var key: int = _key(k, int(e[3]), r, d2 > near2 * float(NEAR_X.get(k, 1.0)) * float(NEAR_X.get(k, 1.0)) and k != Plan.K_TRACK)
 			if not lists.has(key):
 				lists[key] = []
 			(lists[key] as Array).append(xf)
@@ -368,10 +386,25 @@ func _colliders(pos: Vector3) -> void:
 			var xf: Transform3D = e[1]
 			if xf.origin.distance_squared_to(pos) > lim2:
 				continue
-			var sz: Vector2 = e[2]
-			var cs := CollisionShape3D.new()
-			var box := BoxShape3D.new()
-			box.size = Vector3(sz.x, h + 2.0, sz.y)
-			cs.shape = box
-			cs.transform = xf * Transform3D(Basis.IDENTITY, Vector3(0, h * 0.5 - 1.0, 0))
-			_body.add_child(cs)
+			var up := Transform3D(xf.basis.orthonormalized(), xf.origin)
+			for part: Array in _solid_parts(e):
+				var cs := CollisionShape3D.new()
+				var sz: Vector2 = part[1]
+				if int(e[0]) in ROUND:
+					var cyl := CylinderShape3D.new()
+					cyl.radius = minf(sz.x, sz.y) * 0.5
+					cyl.height = h + 2.0
+					cs.shape = cyl
+				else:
+					var box := BoxShape3D.new()
+					box.size = Vector3(sz.x, h + 2.0, sz.y)
+					cs.shape = box
+				cs.transform = up * Transform3D(Basis.IDENTITY, Vector3(float(part[0]), h * 0.5 - 1.0, 0))
+				_body.add_child(cs)
+
+
+## A piece's solid parts as [metres along its X, footprint]: an arch has two legs.
+static func _solid_parts(e: Array) -> Array:
+	if int(e[0]) == Plan.K_STACK and int(e[3]) == Plan.ARCH:
+		return [[-Plan.ARCH_LEG_M, Vector2(7.6, 7.6)], [Plan.ARCH_LEG_M, Vector2(7.0, 7.0)]]
+	return [[0.0, e[2]]]

@@ -87,6 +87,7 @@ static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration:
 	root.add_child(s)
 	s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))))
 	s.set_state(p_stage, p_restoration)
+	s._watch_night()
 	return s
 
 
@@ -107,6 +108,7 @@ static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoratio
 	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))), true)
 	if is_instance_valid(s):
 		s.set_state(SiteBuilders.tide_stage(p_stage), p_restoration)
+		s._watch_night()
 
 
 # Sites sit on different tangent planes. A moving globe must carry the
@@ -169,6 +171,7 @@ func _make(p_site: String, seed_v: int, r: float, yielding: bool = false) -> voi
 				RimeBases.build(self)
 	if yielding:
 		await BuildBudget.check("rime:site")
+	await _set_ice(yielding)
 	_ice_bounds.clear()
 	for g: String in _ice_b:
 		(_ice_b[g] as PropBatch.Batch).flush(_groups[g])
@@ -329,6 +332,38 @@ func set_night(v: float) -> void:
 		ground_mat.set_shader_parameter("night", clampf(v, 0.0, 1.0))
 
 
+## Nothing on the globe told a base "night": it looks at the sky's own day amount once a second.
+var _sky_owner: Node
+var _night: float = 0.0
+
+
+func _watch_night() -> void:
+	var t := Timer.new()
+	t.name = "NightWatch"
+	t.wait_time = 1.0
+	t.autostart = true
+	t.timeout.connect(_look_at_sky)
+	add_child(t)
+	_look_at_sky()
+
+
+func _look_at_sky() -> void:
+	if _sky_owner == null or not is_instance_valid(_sky_owner):
+		var n: Node = get_parent()
+		while n and n.get("sky_director") == null:
+			n = n.get_parent()
+		_sky_owner = n
+	if _sky_owner == null:
+		return
+	var sky := _sky_owner.get("sky_director") as SkyDirector
+	if sky == null:
+		return
+	var v: float = 1.0 - clampf(sky.daylight, 0.0, 1.0)
+	if absf(v - _night) > 0.02 or (v != _night and (v == 0.0 or v == 1.0)):
+		_night = v
+		set_night(v)
+
+
 ## Rings of the snow mesh, and how they spread out from the middle.
 const RINGS: int = 40
 const RING_POW: float = 0.85
@@ -440,7 +475,7 @@ func _pad_dressing() -> void:
 		if _in_flat(p, 0.45) or in_keep(p, 0.45):
 			continue
 		TideProps.pipe(a, o, bs, p + Vector3(0, -0.3, 0), p + Vector3(0, 2.2, 0), 0.04, TideProps.m(self, "orange"), 6)
-		TideProps.box(a, o, bs, p + Vector3(0.22, 1.95, 0), Vector3(0.42, 0.28, 0.02), TideProps.m(self, "red"), turn, 0.005)
+		TideProps.box(a, o, bs, p + Basis(Vector3.UP, deg_to_rad(turn.y)) * Vector3(0.22, 0, 0) + Vector3(0, 1.95, 0), Vector3(0.42, 0.28, 0.02), TideProps.m(self, "red"), turn, 0.005)  # its edge stays on the pole
 	TideProps.flush(self, a, "always")
 
 
@@ -490,7 +525,7 @@ func _pressure_break(p: Vector3, size: float, yaw: float, k: int) -> void:
 			continue
 		root.y = minf(p.y, ground_y(root.x, root.z) - 0.22)
 		var angle := Vector3(pitch - j * 8.0, yaw + j * lean, lean - j * 7.0)
-		_ice_add("always", _floe(k + j), _lxf(root, angle, extent * size), _ice_mat("frost" if j == 0 else "clear"))
+		lay_ice(_floe(k + j), _lxf(root, angle, extent * size), _ice_mat("frost" if j == 0 else "clear"))
 
 
 func _ice_rocks() -> void:
@@ -505,7 +540,7 @@ func _ice_rocks() -> void:
 		p.y = ground_y(p.x, p.z) - 0.3
 		var s: float = _rng.randf_range(0.8, 2.6)
 		if k % 3 == 0:
-			_ice_add("always", _floe(int(k / 3.0)), _lxf(p, Vector3(_rng.randf_range(-35, 35), _rng.randf() * 360.0, _rng.randf_range(-30, 30)), Vector3(s * 2.2, s * 0.5, s * 1.6)), _ice_mat("clear"))
+			lay_ice(_floe(int(k / 3.0)), _lxf(p, Vector3(_rng.randf_range(-35, 35), _rng.randf() * 360.0, _rng.randf_range(-30, 30)), Vector3(s * 2.2, s * 0.5, s * 1.6)), _ice_mat("clear"))
 		else:
 			_pressure_break(p, s, _rng.randf() * 360.0, k)
 	# Pressure ridges: rows of tilted slabs shoved up where the ridge noise peaks.
@@ -522,7 +557,7 @@ func _ice_rocks() -> void:
 		p.y = ground_y(p.x, p.z) - 0.4
 		var sz := Vector3(_rng.randf_range(1.6, 3.4), _rng.randf_range(0.3, 0.6), _rng.randf_range(1.2, 2.4))
 		var yaw: float = rad_to_deg(atan2(_rn.get_noise_2d(p.x * 1.3 + 1.0, p.z) - _rn.get_noise_2d(p.x * 1.3 - 1.0, p.z), _rn.get_noise_2d(p.x * 1.3, p.z + 1.0) - _rn.get_noise_2d(p.x * 1.3, p.z - 1.0)))
-		_ice_add("always", _floe(placed), _lxf(p, Vector3(_rng.randf_range(25, 60), yaw, _rng.randf_range(-12, 12)), sz), _ice_mat("clear" if k % 3 == 0 else "ice"))
+		lay_ice(_floe(placed), _lxf(p, Vector3(_rng.randf_range(25, 60), yaw, _rng.randf_range(-12, 12)), sz), _ice_mat("clear" if k % 3 == 0 else "ice"))
 
 
 func _steam_at(p: Vector3, r: float) -> void:
@@ -806,6 +841,271 @@ func _ice_add(group: String, mesh: Mesh, xf: Transform3D, mat: Material) -> void
 	(_ice_b[group] as PropBatch.Batch).add(mesh, xf, mat)
 
 
+# --- Ice in the way -----------------------------------------------------------------------------
+
+## Ice up to this height over the snow is hovered over (data/patch.json move.max_step): it stays scenery.
+const LOW_ICE_M: float = 0.45
+## Solid ice keeps this far from walls, lanes and spots, so nothing between them gets too narrow for Lumi.
+const ICE_GAP_M: float = 1.5
+## Two solid floes this close count as one wall when it comes to shutting ground in (_joins).
+const ICE_RING_M: float = 2.0
+var _laid_ice: Array = []  # [mesh, transform, material, banked] of ice lying on the snow, until _set_ice
+
+
+## A floe or boulder lying on the snow. Whether it is solid, or has to be smaller, is settled once the
+## whole base stands (_set_ice). banked: heaped against a building on purpose, it may touch it.
+func lay_ice(mesh: Mesh, xf: Transform3D, mat: Material, banked: bool = false) -> void:
+	_ice_bounds.append(xf * mesh.get_aabb())
+	_laid_ice.append([mesh, xf, mat, banked])
+
+
+## The laid ice goes into the batch. What Lumi can't hover over is solid: one body, a hull a piece, of
+## the part that shows. Where a solid piece would stand in the way it is broken down to a low shard, or
+## left out when nothing much would be left of it.
+func _set_ice(yielding: bool = false) -> void:
+	if _laid_ice.is_empty():
+		return
+	var walls: Array = _wall_outlines()
+	var body := StaticBody3D.new()
+	body.name = "SolidIce"
+	body.collision_layer = PhysLayers.PROP
+	body.collision_mask = 0
+	var grounds: Array = []
+	var floes: Array = []  # the solid ones: [outline, middle, reach, cluster, those Lumi can't pass between]
+	if not _ice_b.has("always"):
+		_ice_b["always"] = PropBatch.Batch.new()
+	for k: int in _laid_ice.size():
+		if yielding and k % 12 == 11:
+			await BuildBudget.check("rime:ice")
+		var piece: Array = _laid_ice[k]
+		var xf: Transform3D = piece[1]
+		var hull: Array = _over_snow(piece[0], xf)
+		if float(hull[2]) >= LOW_ICE_M:
+			if _ice_in_the_way(hull[1], walls, piece[3]) or not _joins(hull[1], floes):
+				var f: float = LOW_ICE_M * 0.8 / float(hull[2])
+				if f < 0.3:
+					continue
+				var at := Vector3(xf.origin.x, ground_y(xf.origin.x, xf.origin.z), xf.origin.z)
+				xf = Transform3D(xf.basis.scaled(Vector3.ONE * f), at + (xf.origin - at) * f)
+			else:
+				# The hull stands in the piece's own heading, so the robots' walls (SphereObstacles)
+				# and the trash's keep-out fit round it instead of round a box laid north to south.
+				var turn := Transform3D(Basis(Vector3.UP, atan2(-xf.basis.x.z, xf.basis.x.x)), Vector3(xf.origin.x, 0, xf.origin.z))
+				var points: PackedVector3Array = turn.affine_inverse() * (hull[0] as PackedVector3Array)
+				var shape := ConvexPolygonShape3D.new()
+				shape.points = points
+				var cs := CollisionShape3D.new()
+				cs.shape = shape
+				cs.transform = turn
+				cs.set_meta("banked", piece[3])
+				body.add_child(cs)
+				var foot := Rect2(points[0].x, points[0].z, 0, 0)
+				for q: Vector3 in points:
+					foot = foot.expand(Vector2(q.x, q.z))
+				grounds.append([turn, foot])
+		(_ice_b["always"] as PropBatch.Batch).add(piece[0], xf, piece[2])
+	_laid_ice.clear()
+	if grounds.is_empty():
+		body.free()
+		return
+	_groups["always"].add_child(body)
+	_keep_trash_off(grounds)
+
+
+## What shows of an ice piece: [its hull's points, its outline from above, its height over the snow].
+func _over_snow(mesh: Mesh, xf: Transform3D) -> Array:
+	var key: String = "hull_%d" % mesh.get_instance_id()
+	if not _mats.has(key):
+		_mats[key] = _hull_points(mesh)
+	var pts: PackedVector3Array = xf * (_mats[key] as PackedVector3Array)
+	var box := AABB(pts[0], Vector3.ZERO)
+	for q: Vector3 in pts:
+		box = box.expand(q)
+	var c: Vector3 = box.get_center()
+	var low: float = INF
+	for o: Vector2 in [Vector2.ZERO, Vector2(0.4, 0), Vector2(-0.4, 0), Vector2(0, 0.4), Vector2(0, -0.4)]:
+		low = minf(low, float(_hm(c.x + o.x * box.size.x, c.z + o.y * box.size.z)[0]))
+	low = maxf(low - 0.1, box.position.y)
+	var over := PackedVector3Array()
+	var under := PackedVector3Array()
+	var up: float = -INF
+	for q: Vector3 in pts:
+		if q.y >= low:
+			over.append(q)
+			up = maxf(up, q.y - ground_y(q.x, q.z))
+		else:
+			under.append(q)
+	if up < LOW_ICE_M:
+		return [over, PackedVector2Array(), up]
+	var rim := PackedVector2Array()  # where the hull goes into the snow
+	for u: Vector3 in under:
+		for q: Vector3 in over:
+			var at: Vector3 = q.lerp(u, (q.y - low) / (q.y - u.y))
+			rim.append(Vector2(at.x, at.z))
+	rim = _eight_corners(rim)
+	var flat: PackedVector2Array = rim.duplicate()
+	for q: Vector3 in over:
+		flat.append(Vector2(q.x, q.z))
+	for q: Vector2 in rim:
+		over.append(Vector3(q.x, low, q.y))
+	return [over, Geometry2D.convex_hull(flat), up]
+
+
+## A simpler outline: the farthest point each of eight ways.
+static func _eight_corners(pts: PackedVector2Array) -> PackedVector2Array:
+	var out: Dictionary = {}
+	for k: int in 8 if not pts.is_empty() else 0:
+		var dir := Vector2.from_angle(TAU * k / 8.0)
+		var best: Vector2 = pts[0]
+		for q: Vector2 in pts:
+			if q.dot(dir) > best.dot(dir):
+				best = q
+		out[best] = true
+	return PackedVector2Array(out.keys())
+
+
+## The corners a mesh's hull needs: its own when there are few, else the farthest one in 26 directions.
+static func _hull_points(mesh: Mesh) -> PackedVector3Array:
+	var all: Dictionary = {}
+	for q: Vector3 in mesh.get_faces():
+		all[q] = true
+	if all.size() <= 24:
+		return PackedVector3Array(all.keys())
+	var out: Dictionary = {}
+	for x: int in range(-1, 2):
+		for y: int in range(-1, 2):
+			for z: int in range(-1, 2):
+				var dir := Vector3(x, y, z)
+				var best: Vector3 = all.keys()[0]
+				for q: Vector3 in all:
+					if q.dot(dir) > best.dot(dir):
+						best = q
+				out[best] = true
+	return PackedVector3Array(out.keys())
+
+
+## What already stands at the base, from above: [outline, middle, reach].
+func _wall_outlines() -> Array:
+	var out: Array = []
+	for n: Node in find_children("*", "CollisionShape3D", true, false):
+		var cs := n as CollisionShape3D
+		if cs.shape == null or cs.shape is ConcavePolygonShape3D:
+			continue  # the snow itself
+		var xf: Transform3D = cs.transform
+		var up: Node = cs.get_parent()
+		while up is Node3D and up != self:
+			xf = (up as Node3D).transform * xf
+			up = up.get_parent()
+		var box: AABB = SphereObstacles._shape_aabb(cs.shape)
+		var pts := PackedVector2Array()
+		for k: int in 8:
+			var q: Vector3 = xf * box.get_endpoint(k)
+			pts.append(Vector2(q.x, q.z))
+		out.append(_outline(Geometry2D.convex_hull(pts)))
+	return out
+
+
+static func _outline(pts: PackedVector2Array) -> Array:
+	var mid := Vector2.ZERO
+	for q: Vector2 in pts:
+		mid += q / pts.size()
+	var r: float = 0.0
+	for q: Vector2 in pts:
+		r = maxf(r, q.distance_to(mid))
+	return [pts, mid, r]
+
+
+## Puts a solid floe with this outline to the others. False when it would close a ring with them: ground
+## in the middle of it, and the trash there, would be shut in.
+static func _joins(outline: PackedVector2Array, floes: Array) -> bool:
+	var me: Array = _outline(outline)
+	var near: Array[int] = []
+	for i: int in floes.size():
+		var o: Array = floes[i]
+		if (o[1] as Vector2).distance_to(me[1]) < float(o[2]) + float(me[2]) + ICE_RING_M and _gap(outline, o[0]) < ICE_RING_M:
+			for j: int in near:
+				if floes[j][3] == o[3] and not i in (floes[j][4] as Array):
+					return false
+				if _hole([me, o, floes[j]]):
+					return false
+			near.append(i)
+	me.append(floes.size())
+	me.append(near)
+	for i: int in near:
+		(floes[i][4] as Array).append(floes.size())
+		var old: int = floes[i][3]
+		for o: Array in floes:
+			if o[3] == old:
+				o[3] = floes.size()
+	floes.append(me)
+	return true
+
+
+## Is there standing room for the middle of Lumi between three floes that lie close together?
+static func _hole(three: Array) -> bool:
+	for u: int in 9:
+		for v: int in 9 - u:
+			var q: Vector2 = (three[0][1] as Vector2) * (u / 8.0) + (three[1][1] as Vector2) * (v / 8.0) + (three[2][1] as Vector2) * ((8 - u - v) / 8.0)
+			if three.all(func(o: Array) -> bool: return _gap(o[0], PackedVector2Array([q])) > 0.5):
+				return true
+	return false
+
+
+## Would solid ice with this outline narrow a way, a spot, level ground or the landmark's foot?
+func _ice_in_the_way(outline: PackedVector2Array, walls: Array, banked: bool = false) -> bool:
+	for q: Vector2 in outline:
+		if _off_lane(q.x, q.y) < LANE_M:
+			return true
+	for list: Array in [_keep] if banked else [_keep, _flat]:
+		for d: Vector3 in list:
+			if _gap(outline, PackedVector2Array([Vector2(d.x, d.y)])) < d.z + (ICE_GAP_M if list == _keep else 0.0):
+				return true
+	if _landmark.has("pos"):
+		var foot: Vector3 = _landmark["pos"]
+		if _gap(outline, PackedVector2Array([Vector2(foot.x, foot.z)])) < ICE_GAP_M * 2.0:
+			return true
+	var mine: Array = _outline(outline)
+	for w: Array in walls:
+		if (w[1] as Vector2).distance_to(mine[1]) > float(w[2]) + float(mine[2]) + ICE_GAP_M:
+			continue
+		var gap: float = _gap(outline, w[0])
+		if gap < ICE_GAP_M and not (banked and gap < 0.3):
+			return true
+	return false
+
+
+## Metres between two outlines (or an outline and a point), 0 where they meet.
+static func _gap(a: PackedVector2Array, b: PackedVector2Array) -> float:
+	if Geometry2D.is_point_in_polygon(b[0], a) or (b.size() > 2 and not Geometry2D.intersect_polygons(a, b).is_empty()):
+		return 0.0
+	var best: float = INF
+	for pair: Array in [[a, b], [b, a]]:
+		var line: PackedVector2Array = pair[1]
+		for q: Vector2 in pair[0]:
+			for k: int in line.size():
+				best = minf(best, q.distance_to(Geometry2D.get_closest_point_to_segment(q, line[k], line[(k + 1) % line.size()])))
+	return best
+
+
+## No trash is laid inside solid ice, where nobody could get at it: each piece's ground joins the
+## planet's keep-out, and trash that lay there already moves off it. The hexes keep the rest of theirs.
+func _keep_trash_off(grounds: Array) -> void:
+	var globe: Node = get_parent()
+	while globe and not globe.has_method("outskirts_keep_out"):
+		globe = globe.get_parent()
+	if globe == null or globe.get("field") == null:
+		return  # a preview or a test without the planet
+	var clear := globe.call("outskirts_keep_out") as YardKeepOut
+	var items: Array = []
+	for g: Array in grounds:
+		# 0.4 m round the ice. The full metre a building gets would bar more ways than the ice does.
+		items.append([global_transform * (g[0] as Transform3D), (g[1] as Rect2).grow(0.4 - YardKeepOut.FOOT_GROW_M)])
+	clear.add_world("rime_ice_%s" % hub.get("id", site_id), items)
+	var sites: OrbitSites = OrbitSites.of(globe.get_parent())
+	if sites:
+		sites.sweep_ground(global_position, radius)
+
+
 ## A lattice comms mast with a dish, guy lines and a red beacon (lit when restored).
 ## Names what the builder has just put up at p (its foot, h metres tall) as the base's landmark. The
 ## wake point is `out` metres from the foot, on the side of the yard.
@@ -900,31 +1200,40 @@ func _snowcat(a: KitMesh.Builder, grn: KitMesh.Builder, c: Vector3, yaw: float, 
 
 # --- Sites -----------------------------------------------------------------------------------------
 
-## The drill camp hub: three cabins on skids round a plated yard, a greenhouse dome, fuel tanks,
-## a comms mast, a snowcat, sleds, crates and drums; string lights between the cabins (restored).
+## The heat duct's middle over the snow: its underside is above Lumi's and the robots' heads.
+const DUCT_M: float = 2.85
+
+
+## The drill camp hub: a plated yard for the machines (_camp_anchors) and, round it, three cabins on
+## skids, a greenhouse dome, fuel tanks, a comms mast, a snowcat, a sled, crates and drums; string
+## lights down both sides (restored).
 func _site_camp() -> void:
 	var a := TideProps.builder(self, "always")
 	var ruin := TideProps.builder(self, "ruin")
 	var grn := TideProps.builder(self, "green")
 	var fut := TideProps.builder(self, "future")
-	_cabin(a, grn, fut, Vector3(-8.0, 0, -6.0), 0.35, Vector3(8.0, 2.8, 3.6), "orange")
-	_cabin(a, grn, fut, Vector3(5.0, 0, -9.5), -0.2, Vector3(6.5, 2.6, 3.4), "cream")
-	_cabin(a, grn, fut, Vector3(11.0, 0, 1.0), -1.3, Vector3(6.0, 2.6, 3.4), "teal")
-	_dome(a, ruin, grn, Vector3(-10.0, 0, 8.0), 5.0)
-	# The fuel tanks stand out past the snowcat. South of the yard belongs to the landing pod
-	# (VerdanceSite.START_YARD_ANCHORS "pod"): a tank there pushed it aside and shut Lumi in between.
-	_tank(a, Vector3(14.0, 0, 12.5), -0.88, 6.0, 1.0, "red")
-	_tank(a, Vector3(17.0, 0, 10.0), -0.88, 5.0, 0.9, "cream")
+	_cabin(a, grn, fut, Vector3(-12.5, 0, -17.0), 0.5, Vector3(8.0, 2.8, 3.6), "orange")
+	_cabin(a, grn, fut, Vector3(6.0, 0, -17.5), -0.2, Vector3(6.5, 2.6, 3.4), "cream")
+	_cabin(a, grn, fut, Vector3(16.5, 0, 1.5), -1.3, Vector3(6.0, 2.6, 3.4), "teal")
+	_dome(a, ruin, grn, Vector3(-18.0, 0, 11.0), 5.0)
+	_tank(a, Vector3(15.0, 0, 13.5), -0.88, 6.0, 1.0, "red")
+	_tank(a, Vector3(18.0, 0, 11.0), -0.88, 5.0, 0.9, "cream")
 	_mast(a, grn, Vector3(15.0, 0, -10.0), 14.0)
 	mark_landmark("radio_mast", Vector3(15.0, 0, -10.0), 14.0, 2.5)
-	_snowcat(a, grn, Vector3(9.5, 0, 8.5), 2.4, "ledger")  # parked off the yard's rocket and bench spots
-	# Covered walkway between the first two cabins.
-	var w0 := Vector3(-3.6, ground_y(-3.6, -7.5) + 1.9, -7.5)
-	var w1 := Vector3(1.6, ground_y(1.6, -9.0) + 1.9, -9.0)
-	TideProps.pipe(a, Vector3.ZERO, Basis(), w0, w1, 0.95, TideProps.m(self, "cream"), 16)
-	for k: int in 4:
-		var p: Vector3 = w0.lerp(w1, (k + 0.5) / 4.0)
-		TideProps.pipe(a, Vector3.ZERO, Basis(), p - (w1 - w0).normalized() * 0.08, p + (w1 - w0).normalized() * 0.08, 1.02, TideProps.m(self, "navy"), 16)
+	_snowcat(a, grn, Vector3(-7.5, 0, 17.3), 2.4, "ledger")
+	# The heat duct between the two northern cabins, over the way out: Lumi walks under it.
+	var w0 := Vector3(-9.2, ground_y(-9.2, -18.8) + DUCT_M, -18.8)
+	var w1 := Vector3(3.0, ground_y(3.0, -18.1) + DUCT_M, -18.1)
+	TideProps.pipe(a, Vector3.ZERO, Basis(), w0, w1, 0.5, TideProps.m(self, "cream"), 16)
+	var along: Vector3 = (w1 - w0).normalized()
+	for k: int in 6:
+		var p: Vector3 = w0.lerp(w1, (k + 0.5) / 6.0)
+		TideProps.pipe(a, Vector3.ZERO, Basis(), p - along * 0.07, p + along * 0.07, 0.55, TideProps.m(self, "navy"), 16)
+	var leg: Vector3 = w0.lerp(w1, 0.5)
+	leg.y = ground_y(leg.x, leg.z)
+	TideProps.pipe(a, leg, Basis(), Vector3(0, -0.2, 0), Vector3(0, DUCT_M - 0.45, 0), 0.12, TideProps.m(self, "steel"), 10)
+	TideProps.box(a, leg, Basis(), Vector3(0, DUCT_M - 0.52, 0), Vector3(0.5, 0.1, 0.9), TideProps.m(self, "steel"), Vector3.ZERO, 0.02)
+	TideProps.solid_cyl(_groups["always"], leg, Basis(), Vector3.ZERO, Vector3(0, DUCT_M, 0), 0.15)
 	# Clutter: crates, drums, a sled, a workbench, pallets.
 	var cols: Array[String] = ["orange", "teal", "red", "ledger", "cream"]
 	for k: int in 10:
@@ -952,26 +1261,26 @@ func _site_camp() -> void:
 		p.y = ground_y(p.x, p.z)
 		_place_debris(pts, p)
 	_scatter_models(["Barrel_01", "barrel_03", "propane_tank", "metal_toolbox", "wooden_crate_02", "small_lpg_tank"], pts, _groups["ruin"], 200.0)
-	var sl := Vector3(-3.0, 0, 6.0)
+	var sl := Vector3(-3.4, 0, 17.6)
 	sl.y = ground_y(sl.x, sl.z)
 	TideProps.box(a, sl, Basis(Vector3.UP, 0.6), Vector3(0, 0.45, 0), Vector3(1.2, 0.12, 2.6), TideProps.m(self, "timber"))
 	for sd: float in [-1.0, 1.0]:
 		TideProps.pipe(a, sl, Basis(Vector3.UP, 0.6), Vector3(sd * 0.55, 0.06, -1.3), Vector3(sd * 0.55, 0.06, 1.5), 0.05, TideProps.m(self, "steel"), 6)
 		TideProps.pipe(a, sl, Basis(Vector3.UP, 0.6), Vector3(sd * 0.55, 0.06, 1.5), Vector3(sd * 0.55, 0.4, 1.75), 0.05, TideProps.m(self, "steel"), 6)
-	# Lamp posts and string lights (lit when restored).
-	var posts: Array[Vector3] = [Vector3(-4.0, 0, 0.0), Vector3(4.5, 0, -3.0), Vector3(6.0, 0, 6.0), Vector3(-5.0, 0, 5.0)]
-	for i: int in posts.size():
-		var p: Vector3 = posts[i]
-		p.y = ground_y(p.x, p.z)
-		posts[i] = p
-		TideProps.pipe(a, p, Basis(), Vector3.ZERO, Vector3(0, 3.6, 0), 0.08, TideProps.m(self, "steel"), 8)
-		TideProps.lamp(a, grn, p, Basis(), Vector3(0, 3.5, 0), Vector3(1, 0, 0), TideProps.m(self, "steel"), TideProps.m(self, "lamp_warm"))
-		TideProps.solid_cyl(_groups["always"], p, Basis(), Vector3.ZERO, Vector3(0, 3.6, 0), 0.15)
-	for i: int in posts.size():
-		var p0: Vector3 = posts[i] + Vector3(0, 3.5, 0)
-		var p1: Vector3 = posts[(i + 1) % posts.size()] + Vector3(0, 3.5, 0)
-		# The bulbs and their line appear together when power comes back.
-		TideProps.light_string(self, grn, Vector3.ZERO, Basis(), p0, p1, 10, 0.7)
+	# Lamp posts outside the machines' ground, three a side, and string lights along them (lit when
+	# restored). None over the pad, the pod or the way in.
+	for side: Array in [[Vector3(-11.0, 0, 13.2), Vector3(-12.2, 0, 4.2), Vector3(-12.0, 0, -11.4)], [Vector3(12.0, 0, -12.2), Vector3(12.2, 0, -3.9), Vector3(12.2, 0, 8.4)]]:
+		var last := Vector3.INF
+		for p: Vector3 in side:
+			p.y = ground_y(p.x, p.z)
+			TideProps.pipe(a, p, Basis(), Vector3.ZERO, Vector3(0, 3.6, 0), 0.08, TideProps.m(self, "steel"), 8)
+			TideProps.lamp(a, grn, p, Basis(), Vector3(0, 3.5, 0), Vector3(-signf(p.x), 0, 0), TideProps.m(self, "steel"), TideProps.m(self, "lamp_warm"))
+			TideProps.solid_cyl(_groups["always"], p, Basis(), Vector3.ZERO, Vector3(0, 3.6, 0), 0.15)
+			var top: Vector3 = p + Vector3(0, 3.5, 0)
+			if last.is_finite():
+				# The bulbs and their line appear together when power comes back.
+				TideProps.light_string(self, grn, Vector3.ZERO, Basis(), last, top, 10, 0.7)
+			last = top
 	# Ruin: drifted junk heaps, a toppled drum stack, snow-buried sheet metal.
 	var heap: Array[Transform3D] = []
 	for k: int in 40:
@@ -985,6 +1294,8 @@ func _site_camp() -> void:
 	_scatter_models(["Barrel_01", "old_tyre", "trashbag", "wooden_crate_02", "metal_trash_can", "cardboard_box_01", "rusted_wheel_rim_01", "metal_jerrycan"], heap, _groups["ruin"], 200.0)
 	for k: int in 8:
 		var p := Vector3(_rng.randf_range(-14, 14), 0, _rng.randf_range(-12, 14))
+		if in_keep(p, 1.0):
+			continue
 		p.y = ground_y(p.x, p.z) + 0.05
 		TideProps.box(ruin, p, Basis(), Vector3.ZERO, Vector3(_rng.randf_range(1.0, 2.2), 0.06, _rng.randf_range(0.6, 1.3)), TideProps.m(self, ["red", "steel", "orange"][k % 3]), Vector3(_rng.randf_range(-10, 10), _rng.randf() * 360.0, _rng.randf_range(-10, 10)), 0.02)
 		TideProps.add_mesh(a, TideProps.m(self, "snow"), _lumpy(k % 4, 0.35, 1.6), _lxf(p + Vector3(0.4, -0.1, 0.2), Vector3(0, _rng.randf() * 360.0, 0), Vector3(1.2, 0.35, 0.8)))
@@ -1263,13 +1574,23 @@ func set_anchor(nm: String, p: Vector3, yaw: float, keep_r: float) -> void:
 	_keep.append(Vector3(p.x, p.z, keep_r))
 
 
-## The drill camp's yard spots (between its cabins, dome and tanks).
+## Level ground under the camp's buildings that stand out on the drifts ([x, z, radius]).
+const CAMP_FLATS: Array[Vector3] = [Vector3(-12.5, -17.0, 5.6), Vector3(6.0, -17.5, 5.0), Vector3(16.5, 1.5, 5.0),
+	Vector3(-18.0, 11.0, 6.0), Vector3(15.0, 13.5, 3.9), Vector3(18.0, 11.0, 3.6), Vector3(-7.5, 17.3, 3.2)]
+
+
+## The drill camp's yard: the start yard's plan (VerdanceSite.start_yard_plan), so every machine has its
+## own ground. The camp stands round it, never on it: about 11 m from the middle is the machines'.
+## Every spot is set here, so SiteReach.fix_anchors moves none of them.
 func _camp_anchors() -> void:
 	var hall: Rect2 = Museum.ground("rime")  # level ground, and no ridge or floe, where the Museum is built later
 	_flat.append(Vector3(hall.get_center().x, hall.get_center().y, hall.size.length() * 0.5 + 0.5))
-	set_anchor("rocket_pad", Vector3(-1.5, 0, -0.5), 0.0, 4.5)
-	set_anchor("bench", Vector3(-4.5, 0, 4.5), PI * 0.5, 1.6)
-	set_anchor("locker", Vector3(-1.0, 0, 6.0), 0.0, 1.3)
-	set_anchor("depot", Vector3(5.0, 0, 3.0), -PI * 0.5, 1.8)
-	set_anchor("bot_bay", Vector3(4.0, 0, 7.0), -PI * 0.5, 1.6)
-	set_anchor("door", Vector3(0.5, 0, 9.0), 0.0, 1.5)
+	_flat.append_array(CAMP_FLATS)
+	set_anchor("rocket_pad", Vector3(0, 0, -6.5), 0.0, 4.5)
+	set_anchor("door", Vector3(0, 0, 9.5), 0.0, 1.5)
+	var plan: Dictionary = VerdanceSite.start_yard_plan("rime")
+	for nm: String in plan:
+		set_anchor(nm, plan[nm][0], plan[nm][1], 3.5 if nm == "pod" else SiteReach.foot(nm) + 0.8)
+	var sled: Vector3 = _anchor_d["rocket_pad"][0] + SledPost.PARK
+	_keep.append(Vector3(sled.x, sled.z, 2.8))
+	_keep.append(Vector3(3.9, 7.4, 2.8))  # the Air Scrubbers (YardSite.scrubber_xf)

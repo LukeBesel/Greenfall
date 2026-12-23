@@ -106,6 +106,18 @@ void fragment() {
 		NORMAL = -NORMAL;
 	}
 	ALPHA = t.a;
+	// [petals] The poppy's five broad petals met edge to edge and read as one disc of paper: cut a
+	// notch between each two, and let both heads (daisy, poppy) darken into the middle.
+	float eye = 1.0;
+	vec2 tuv = UV * 4.0;
+	if (vc.a > 0.75 && tuv.y >= 2.0 && tuv.y < 3.0 && tuv.x < 2.0) {
+		vec2 hc = fract(tuv) - 0.5;
+		float hr = length(hc);
+		eye = mix(0.38, 1.0, smoothstep(0.10, 0.36, hr));
+		if (tuv.x >= 1.0) {
+			ALPHA *= step(hr, 0.37 + 0.095 * sin(5.0 * atan(hc.y, hc.x)));
+		}
+	}
 	if (near_fade > 0.0) {
 		float ign = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
 		if (smoothstep(near_fade * 0.45, near_fade, length(VERTEX)) < ign) {
@@ -121,11 +133,12 @@ void fragment() {
 	float mx = max(col.r, max(col.g, col.b));
 	float mn = min(col.r, min(col.g, col.b));
 	float white = petal * (1.0 - smoothstep(0.1, 0.32, (mx - mn) / max(mx, 0.001)));
-	col = mix(col, col * tint, white);
+	col = mix(col, col * tint * eye, white);
 	// [regions] the moss card is built as kind 0 (wood) and kept its atlas lime (bright discs on
 	// fresh ground, more of them with the moss-rich communities): green-dominant texels of a wood
 	// card take the leaves' colour steps too; bark (brown, grey, birch white) is not green-dominant
-	float lf = max(leaf, (1.0 - leaf) * smoothstep(0.03, 0.1, col.g - max(col.r, col.b)));
+	// A flower card is a leaf only where it is green: its yellow or black middle was turned green too.
+	float lf = max(leaf - petal, (1.0 - leaf + petal) * smoothstep(0.03, 0.1, col.g - max(col.r, col.b)));
 	// leaves: every plant a little its own green, drier or lusher in patches
 	vec3 var_c = mix(vec3(1.08, 1.03, 0.8), vec3(0.82, 0.98, 0.92), clamp(rnd * 0.7 + patchy * 0.4 + 0.15, 0.0, 1.0)) * mix(0.82, 1.12, fract(rnd * 7.3));
 	col = mix(col, col * var_c, lf * (1.0 - white));
@@ -163,7 +176,14 @@ void light() {
 	float leaf = step(0.25, vc.a);
 	float wrap = clamp((ndl + 0.35) / 1.35, 0.0, 1.0);
 	float through = (max(-ndl, 0.0) * 0.45 + pow(max(dot(VIEW, -LIGHT), 0.0), 3.0) * 1.1) * leaf * (0.35 + 0.65 * vc.g);
-	// a crown is not a wall: a third of the light finds its way through the leaves above
-	float att = mix(ATTENUATION, 1.0, 0.34 * leaf * vc.g);
-	DIFFUSE_LIGHT += LIGHT_COLOR * att * (vec3(wrap) + through * vec3(1.25, 1.2, 0.42)) / PI;
+	// Sunlight turns yellow-green on its way through a leaf. Moonlight is too weak for that: under
+	// it (the one cool light in the sky) leaves stay dark and grey-green instead of glowing.
+	float moon = 1.0 - smoothstep(0.76, 0.92, LIGHT_COLOR.r / max(LIGHT_COLOR.b, 0.0001));
+	through *= 1.0 - 0.8 * moon;
+	vec3 seen = mix(vec3(1.0), vec3(0.50, 0.60, 0.80), moon * leaf);
+	// a crown is not a wall: a third of the sun or moon finds its way through the leaves above. Only
+	// theirs: a lamp's attenuation is its distance too, and a third of every street lamp in reach
+	// lit whole crowns and hedges yellow, however far away it stood.
+	float att = LIGHT_IS_DIRECTIONAL ? mix(ATTENUATION, 1.0, 0.34 * leaf * vc.g) : ATTENUATION;
+	DIFFUSE_LIGHT += LIGHT_COLOR * seen * att * (vec3(wrap) + through * vec3(1.25, 1.2, 0.42)) / PI;
 }

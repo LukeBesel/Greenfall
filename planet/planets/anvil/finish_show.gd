@@ -99,7 +99,7 @@ func _run() -> void:
 				await _cine.frame
 				held += get_process_delta_time()
 		_cine.fade_to(1.0, FADE_OUT_S)
-		await get_tree().create_timer(FADE_OUT_S + 0.05).timeout
+		await StoryScene.wait(self, FADE_OUT_S + 0.05)
 	_close()  # also when it was skipped while the set was still being built
 	Audio.end_duck(self)
 	await _cine.end()  # hands the camera, HUD and controls back and fades the game in

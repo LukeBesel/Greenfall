@@ -115,11 +115,35 @@ void fragment() {
 		float mark = smoothstep(0.055, 0.14, max(a.r, a.g) - a.b);
 		mark = max(mark, smoothstep(0.35, 0.49, OUTPUT_IS_SRGB ? a.b : sqrt(a.b)));
 		coat = v_repair * panel * (1.0 - upright) * (1.0 - mark) * (1.0 - smoothstep(0.03, 0.25, orm.b));
+		// A yard that is looked after, not a sheet of grey: every slab was cast on its own day, the
+		// traffic has polished some paler, and there is an old dry stain here and there.
+		vec2 cast_at = floor(opos.xz / 3.3) + lot * 7.0;
+		float batch = pad_hash(cast_at + 11.3);
+		float cloud = pad_noise(opos.xz * 0.55 + lot * 13.7) * 0.6 + pad_noise(opos.xz * 1.9 + 5.1) * 0.4;
+		vec3 cast_tone = mix(vec3(0.80, 0.83, 0.87), vec3(1.19, 1.13, 1.02), batch) * mix(0.88, 1.12, cloud);
+		vec2 stain_at = fract(opos.xz / 3.3) * 3.3 - vec2(0.9 + 1.5 * pad_hash(cast_at + 3.1), 0.9 + 1.5 * pad_hash(cast_at + 8.7));
+		float stain_r = length(stain_at) + 0.34 * (pad_noise(opos.xz * 3.7) - 0.5);
+		float stain = step(0.74, pad_hash(cast_at + 29.0)) * (1.0 - smoothstep(0.30, 0.52, stain_r));
+		stain *= 0.55 + 0.45 * smoothstep(0.16, 0.42, stain_r);  // darkest at its old edge
+		cast_tone *= mix(vec3(1.0), vec3(0.74, 0.70, 0.64), stain);
+		if (OUTPUT_IS_SRGB) {
+			cast_tone = sqrt(cast_tone);
+		}
 		vec3 cement = OUTPUT_IS_SRGB ? vec3(0.307, 0.306, 0.299) : vec3(0.077, 0.076, 0.073);
 		float fill = 1.0 - smoothstep(0.52, 0.98, orm.r);
-		a = mix(a, cement * (1.0 - 0.29 * water), (0.8 + 0.18 * fill) * coat);
+		a = mix(a, cement * cast_tone * (1.0 - 0.29 * water), (0.8 + 0.18 * fill) * coat);
 		orm.r = mix(orm.r, 1.0, coat);
 		orm.g = mix(orm.g, 0.57, coat);
+		// Moss keeps to the joints, in runs, and creeps a hand's width onto the slabs beside them.
+		float seam_d = 1.65 - max(inset.x, inset.y);
+		float run = smoothstep(0.50, 0.68, pad_noise(opos.xz * 0.62 + lot * 5.3 + 40.0));
+		float tuft = pad_noise(opos.xz * 17.0) * 0.6 + pad_noise(opos.xz * 41.0) * 0.4;
+		float moss = run * smoothstep(0.30, 0.55, tuft + 0.42 - seam_d * 5.2) * v_repair * (1.0 - upright);
+		moss *= 1.0 - smoothstep(9.28, 9.42, max(abs(opos.x), abs(opos.z)));
+		vec3 green = mix(vec3(0.020, 0.027, 0.013), vec3(0.050, 0.060, 0.028), tuft);
+		a = mix(a, OUTPUT_IS_SRGB ? sqrt(green) : green, 0.80 * moss);
+		orm.g = mix(orm.g, 0.95, moss);
+		orm.r = mix(orm.r, 0.9, moss);
 		// Refinish the three bolted panels from build_pad_maps.py. Their
 		// oxidised pixels have almost zero metallic, just like the apron.
 		// The far bases have the same three panels in the same places.

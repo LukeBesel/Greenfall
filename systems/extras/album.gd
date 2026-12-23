@@ -77,9 +77,11 @@ static func districts() -> Array[int]:
 ## The newest "after" kind a district has ("" = none yet).
 static func latest_after(hub: int) -> String:
 	var best: String = ""
+	var at: float = 0.0
 	for m: String in MILESTONES:
-		if has_shot(hub, m):
+		if has_shot(hub, m) and float(entry(hub).get(m + "_unix", 0.0)) >= at:
 			best = m
+			at = float(entry(hub).get(m + "_unix", 0.0))
 	return best
 
 
@@ -125,6 +127,27 @@ static func has_scenery(img: Image) -> bool:
 	return false
 
 
+## The pictures of a save that was copied into another profile (or whose world has another slot now) lie
+## in that profile's album under the same name, but the save still names the old folder: it showed the
+## other profile's pictures, lost them when that profile was deleted, and removed them there when its
+## own list was full. The album of the world being played comes first.
+static func here(path: String) -> String:
+	var own := dir().path_join(path.get_file())
+	return own if path != "" and FileAccess.file_exists(own) else path
+
+
+## After a load: every picture that is in this world's own album is named there.
+static func rehome() -> void:
+	for e: Variant in (st()["d"] as Dictionary).values():
+		if e is Dictionary:
+			for k: String in ["before"] + MILESTONES:
+				if e.get(k) is String:
+					e[k] = here(e[k])
+	for ph: Variant in st()["photos"]:
+		if ph is Dictionary and ph.get("thumb") is String:
+			ph["thumb"] = here(ph["thumb"])
+
+
 static func load_texture(path: String, district: bool = false) -> Texture2D:
 	if path == "" or not FileAccess.file_exists(path):
 		return null
@@ -140,6 +163,7 @@ func setup(p_world: Node) -> void:
 	world = p_world
 	name = "PhotoAlbum"
 	_born_ms = Time.get_ticks_msec()
+	rehome()
 	var ph: Variant = world.get("photo")
 	if ph is PhotoMode:
 		(ph as PhotoMode).captured.connect(_on_photo)
@@ -195,7 +219,17 @@ func _can_shoot() -> bool:
 	return true
 
 
+## The hexes the map's percent counts (clean, all), or zero off the globe. All the globe's trash was
+## counted before, also outside the bases: "Half clean" came when the map said 99%, or never.
+func _counted() -> Vector2i:
+	var orbit := world.get("orbit") as SliceOrbit
+	return orbit.sites.sm.live_counts() if orbit and orbit.sites and orbit.sites.sm else Vector2i.ZERO
+
+
 func _clean_share() -> float:
+	var n := _counted()
+	if n.y > 0:
+		return float(n.x) / float(n.y)
 	var f: HexField = world.field
 	return float(f.junk_hexes_cleaned()) / float(f.junk_hex_count) if f.junk_hex_count > 0 else 0.0
 
@@ -224,6 +258,7 @@ func _thriving_share() -> float:
 			var hi: int = int(h)
 			if int(hl.levels[h]) >= HexLevels.MAX_LEVEL and not f.is_water(hi) and f.hex_hub[hi] == 0:
 				thr += 1
+		land = _counted().y if _counted().y > 0 else land
 		return float(thr) / float(land) if land > 0 else 0.0
 	for h: int in f.hex_count():
 		if f.is_water(h) or f.hex_hub[h] != 0:
@@ -364,7 +399,7 @@ func add_photo(src: String) -> Dictionary:
 	photos.append(rec)
 	while photos.size() > MAX_PHOTOS:
 		var old: Dictionary = photos.pop_front()
-		if FileAccess.file_exists(str(old.get("thumb", ""))):
+		if str(old.get("thumb", "")).get_base_dir() == dir() and FileAccess.file_exists(str(old["thumb"])):  # never another profile's
 			DirAccess.remove_absolute(str(old["thumb"]))
 	GameState.stats["album_photos"] = float(GameState.stats.get("album_photos", 0.0)) + 1.0
 	var src_abs: String = ProjectSettings.globalize_path(src)

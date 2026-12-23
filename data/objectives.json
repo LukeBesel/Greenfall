@@ -10,14 +10,14 @@
   "brief": {
     "lines": [
       "Lumi? It's WREN. Clear the trash so sunlight can reach the seeds below.",
-      "Fix the old workbench. That junk has parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
+      "Fix the old workbench. That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
     ]
   },
   "objectives": [
     {
       "id": "dump3",
       "text": "Fill the trash bin 3 times", "short": "Fill the bin",
-      "desc": "Dump trash here to earn cubes for a bigger chest.",
+      "desc": "Earn cubes at the bin to buy a bigger chest.",
       "hint": "Each load here helps pay for the Baler.",
       "type": "stat",
       "key": "junk_dumps",
@@ -29,7 +29,7 @@
     {
       "id": "compartment",
       "text": "Buy a bigger chest",
-      "desc": "Workbench: Chest Size. Fewer trips to the bin.",
+      "desc": "Buy Chest Size at the workbench for fewer trips to the bin.",
       "type": "upgrade",
       "key": "compartment_size",
       "target": 1,
@@ -40,7 +40,7 @@
     {
       "id": "baler",
       "text": "Save up for the Baler",
-      "desc": "Empty your chest at the bin to earn cubes.",
+      "desc": "Earn cubes at the bin, then buy the Baler at the workbench.",
       "type": "upgrade",
       "key": "baler",
       "target": 1,
@@ -50,8 +50,8 @@
     },
     {
       "id": "power",
-      "text": "Sell 3 bales",
-      "desc": "Press {cube} to bale. A check means 50% more.",
+      "text": "Burn 3 bales",
+      "desc": "Press {cube} to bale. On the check, it makes 50% more.",
       "type": "stat",
       "key": "cubes_cashed",
       "target": 3,
@@ -72,11 +72,11 @@
     {
       "id": "glim",
       "text": "Repair Juno",
-      "desc": "Under Base. He lights the dark and finds missed trash.",
+      "desc": "Workbench, under Base. He lights the dark and finds trash.",
       "type": "flag",
       "key": "glim_repaired",
       "target": 1,
-      "lines": ["Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."]
+      "lines": ["Juno is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."]
     },
     {
       "id": "hex",
@@ -148,7 +148,7 @@
     {
       "id": "haul",
       "text": "Build a Haul Bug",
-      "desc": "A Haul Bug from the Bot Bay can sell your bales too.",
+      "desc": "A Haul Bug from the Bot Bay can carry your bales too.",
       "hint": "Keep cleaning. WREN is looking for Haul Bug plans.",
       "sets_flag": "haul_requested",
       "wait_flag": "haul_rig",
@@ -156,17 +156,17 @@
       "key": "haulbug",
       "target": 1,
       "lines": [
-        "Build a Haul Bug. It'll sell bales while we're away."
+        "Build a Haul Bug. It will burn bales while we are away."
       ]
     },
     {
       "id": "base2",
       "text": "Rebuild the base to level 2", "short": "Base to level 2",
-      "desc": "Upgrade the Workshop for more bots and bigger payouts.",
+      "desc": "Build it at the workbench for more robots and more cubes.",
       "type": "hub_level",
       "target": 2,
       "lines": [
-        "Choose the Workshop at the workbench to upgrade the base."
+        "The crew needs room, Lumi. Choose the Workshop at the workbench."
       ]
     },
     {
@@ -222,7 +222,7 @@
     {
       "id": "tower2",
       "text": "Boost the signal tower",
-      "desc": "Workbench, Upgrades tab. Boost WREN's signal.",
+      "desc": "Workbench, Upgrades tab. WREN will sound clearer.",
       "type": "tower",
       "target": 2,
       "lines": [
@@ -268,7 +268,7 @@
       "type": "hub_level",
       "target": 3,
       "lines": [
-        "We can upgrade Landing Yard from this bench, Lumi."
+        "We can upgrade Landing Yard from this workbench, Lumi."
       ]
     },
     {

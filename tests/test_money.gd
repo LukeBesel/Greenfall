@@ -85,7 +85,7 @@ func test_fold_and_cost_dicts() -> void:
 	assert_true(GameState.can_afford_all({"cubes": 10, "sheet_metal": 5}))
 	assert_true(GameState.spend_all({"cubes": 10, "sheet_metal": 5}))
 	assert_almost_eq(_f("cubes") + _f("parts"), 0.0, 0.001)
-	assert_eq(Currencies.cost_text({"parts": 40, "cubes": 1500}), "1,500 cubes  ·  40 parts".replace("1,500", Settings.fmt(BigNum.from_float(1500))))
+	assert_eq(Currencies.cost_text({"parts": 40, "cubes": 1500}), "1,500 cubes  ·  40 Parts".replace("1,500", Settings.fmt(BigNum.from_float(1500))))
 
 
 func test_migrate_v1_save_to_three_currencies() -> void:
@@ -133,13 +133,17 @@ func test_data_files_use_only_the_three() -> void:
 	assert_eq(bad, [] as Array[String], "legacy currency keys in data: %s" % ", ".join(bad))
 
 
-## WREN promised tokens for a finished request long after they had turned into Parts.
+## WREN promised tokens for a finished request long after they had turned into Parts, and later read
+## out what the notice had just said ("Request complete ... Claim it at the workbench."). She has no
+## line for it any more; what is left of her pool in the file names no dropped money.
 func test_wren_names_requests_and_no_dropped_money() -> void:
-	var said: Array = (Economy.read_json("res://data/events.json") as Dictionary).get("wren", {}).get("contract_done", [])
-	assert_gt(said.size(), 0)
-	for line: Array in said:
-		var low := str(line[0]).to_lower()
-		assert_false("token" in low or "contract" in low, str(line[0]))
+	var wren: Dictionary = (Economy.read_json("res://data/events.json") as Dictionary).get("wren", {})
+	assert_gt(wren.size(), 0)
+	assert_false(wren.has("contract_done"), "the notice says it")
+	for pool: Array in wren.values():
+		for line: Array in pool:
+			var low := str(line[0]).to_lower()
+			assert_false("token" in low or "contract" in low, str(line[0]))
 
 
 func _scan(v: Variant, where: String, legacy: Dictionary, bad: Array[String]) -> void:

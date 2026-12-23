@@ -18,7 +18,7 @@ extends RefCounted
 ##   haul    the plans wait: the card's hint and a bar; the Bots row is locked; they arrive; the click
 ##   tower2  the bench opens on the tower row; the click
 ##   research1  the Research Desk first (the tab is not there yet), then a project by clicks
-##   base3   the click; the Requests board: the line, the Request Board, the tab, the first offers
+##   base3   the click; the Requests board: the line, the Requests Board, the tab, the first offers
 ##   hex10 / hex20  played: Lumi cleans one hex with the scoop key, the real Scoopies another (time x8)
 ##   order   steps met out of order (base 3 before base2 / the Haul Bug plans / the desk) never strand
 ##   heavy   outside the start area: a piece too heavy for Lift 0 gets its mark ("Needs Lift N") and
@@ -1145,7 +1145,7 @@ static func _part_robot2() -> void:
 	var c: Array[String] = _card()
 	# (13 Dec) Short of the price the card says how to earn what is missing; the Bot Bay is the beam's
 	# to show once it can be paid (checked after the reload below).
-	_check(c[0] == "Build a second robot" and c[1].contains("Parts") and c[1].contains("Sell bales") and c[2].contains("100 /"), "robot2: short of the price, the card says Build a second robot, how to earn it and what is missing (%s)" % str(c))
+	_check(c[0] == "Build a second robot" and c[1].contains("Parts") and c[1].contains("Burn bales") and c[2].contains("100 /"), "robot2: short of the price, the card says Build a second robot, how to earn it and what is missing (%s)" % str(c))
 	_check(not _beam_on_bay(), "robot2: short of the price, the beam does not lead to a Bot Bay that can only say no")
 	var price: Dictionary = ob.step_price()
 	_check(float(price.get("cubes", 0.0)) > 0.0, "robot2: the card shows the robot's price (%s)" % str(price))
@@ -1343,23 +1343,23 @@ static func _part_base3() -> void:
 	await tree.create_timer(1.5).timeout
 	# (13 Dec) Contracts._bench_hint waits until the board can be paid: base 3 takes the whole purse.
 	_toasts.assign(_toasts.filter(func(t: String) -> bool: return not t.begins_with("Base upgraded: ")))  # that one lists what the level opens
-	_check(not _said("New at the workbench") and not _said("Request Board"), "base3: no Requests line while the Request Board can't be paid (%s)" % str(_toasts))
+	_check(not _said("New at the workbench") and not _said("Requests Board"), "base3: no Requests line while the Requests Board can't be paid (%s)" % str(_toasts))
 	cost = BenchTiers.next_cost()
 	_set_money(float(cost.get("cubes", 0.0)), float(cost.get("parts", 0.0)))
 	for k: int in 120:  # its turn comes after WREN's lines on the new base
-		if _said("Request Board"):
+		if _said("Requests Board"):
 			break
 		await tree.create_timer(0.25).timeout
-	_check(not _said("New at the workbench") and _said("Request Board"), "base3: with the price in hand the Requests line points at the Request Board, not a tab that isn't there (%s)" % str(_toasts))
+	_check(not _said("New at the workbench") and _said("Requests Board"), "base3: with the price in hand the Requests line points at the Requests Board, not a tab that isn't there (%s)" % str(_toasts))
 	ld = await _open_bench()
 	if ld == null:
 		return
 	if not ld.select_id("bench_tier"):
-		_check(false, "base3: no Request Board row")
+		_check(false, "base3: no Requests Board row")
 		return
 	await _frames(3)
 	await _click(_price_tag(ld, "bench_tier"))
-	_check(BenchTiers.tier() >= 4, "base3: clicking the Request Board's price tag adds it (tier %d)" % BenchTiers.tier())
+	_check(BenchTiers.tier() >= 4, "base3: clicking the Requests Board's price tag adds it (tier %d)" % BenchTiers.tier())
 	await tree.create_timer(1.2).timeout
 	var cb: Button = _tab_button("contracts")
 	_check(cb != null and cb.visible, "base3: the Requests tab is there")
@@ -1380,7 +1380,7 @@ static func _part_base3() -> void:
 			if sl is Dictionary:
 				ids.append("%s:%s" % [str((sl as Dictionary).get("state", "")), str((sl as Dictionary).get("tpl", ""))])
 		return {"open": Contracts.unlocked(), "tier": BenchTiers.tier(), "slots": ",".join(ids)}
-	await _reload("Request Board bought, no request taken", board)
+	await _reload("Requests Board bought, no request taken", board)
 	ld = await _open_bench()
 	cb = _tab_button("contracts")
 	_check(cb != null and cb.visible, "after the reload the Requests tab is there")

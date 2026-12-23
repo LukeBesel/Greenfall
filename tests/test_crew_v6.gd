@@ -1024,26 +1024,22 @@ func test_hover_label_avoids_command_card_and_paint_hints() -> void:
 		assert_true(Rect2(Vector2.ZERO, screen).encloses(box))
 
 
-func test_command_teaches_the_keys_for_trackpad_and_keyboard_aim() -> void:
+func test_command_names_only_the_mouse_and_the_key_that_opened_it() -> void:
 	var w := _world()
 	var cmd: SphereCommand = autofree(SphereCommand.new())
 	cmd.crew = w["crew"]
 	cmd.grid = _g
 	cmd.surface = w["surface"]
 	var original := InputMap.action_get_events("cube")
-	var line := tr("Hold %s to paint   Hold %s to erase   %s to go back")
-	var back := CommandOverlay.back_key(false)
-	var x := Settings.event_label(Settings._key(KEY_X))
-	var c := Settings.event_label(Settings._key(KEY_C))
-	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Shift-click")
+	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Right-click")
 	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], CommandOverlay.hint_lines(cmd, false)[1])
+	# Painting with keys works, but the screen only ever names the mouse and Juno's key.
+	var mouse_line := str(CommandOverlay.hint_lines(cmd)[1])
 	cmd._keyboard_aim = true
 	cmd._paint_key = KEY_X
-	assert_eq(CommandOverlay.hint_lines(cmd, false)[1], line % [x, c, back])
+	assert_eq(CommandOverlay.hint_lines(cmd)[1], mouse_line)
 	Settings.set_binding("cube", Settings._key(KEY_I))
-	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, Settings.event_label(Settings._key(KEY_I)), back])
-	Settings._set_events("cube", [Settings._mouse(MOUSE_BUTTON_RIGHT)])
-	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], line % [x, tr("RMB"), back])
+	assert_eq(CommandOverlay.hint_lines(cmd)[1], mouse_line)
 	Settings._set_events("cube", original)
 	cmd.using_pad = true
 	assert_eq(CommandOverlay.hint_lines(cmd, true)[1], CommandOverlay.hint_lines(cmd, false)[1])
@@ -1189,6 +1185,53 @@ func test_only_one_finder_can_be_ordered_across_two_bays() -> void:
 	await get_tree().process_frame  # Flush the queued rollout receipt before GUT counts orphans.
 
 
+## Two Bays sold the same robot at the first one's price while both were being put together.
+func test_a_robot_on_order_at_one_bay_raises_the_price_at_the_next() -> void:
+	var old := [GameState.flags, GameState.currencies, GameState.stats, GameState.orbit, PlanetCfg.current]
+	PlanetCfg.current = "verdance"
+	GameState.orbit = {"bot_bays": {"1": true}}
+	GameState.flags = {"bench_tier": 2, "research": {"done": ["salvage_logic"]}}
+	GameState.stats = {}
+	GameState.currencies = {"cubes": BigNum.from_float(5000), "parts": BigNum.from_float(500)}
+	var yard := RolloutYard.new()
+	add_child_autofree(yard)
+	var fleet := SphereFleet.new()
+	yard.fleet = fleet
+	fleet.world = yard
+	fleet.crew = _world().crew
+	yard.add_child(fleet)
+	var home := BotBay.new()
+	var far := BotBay.new()
+	yard.add_child(home)
+	yard.add_child(far)
+	home.setup(yard)
+	far.setup(yard, "1")
+	home.global_position = fleet.crew.focus.global_position
+	var first := fleet.build_cost("scoopie").to_float()
+	var first_parts := fleet.build_parts("scoopie").to_float()
+	var second := fleet.build_cost("scoopie", 1).to_float()
+	var second_parts := fleet.build_parts("scoopie", 1).to_float()
+	var driver := fleet.build_cost("haulbug").to_float()
+	assert_gt(second, first)
+	assert_true(fleet.start_order(home, "scoopie"), fleet.build_block_reason("scoopie"))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 5000.0 - first, 0.001)
+	assert_eq(fleet.build_cost("scoopie").to_float(), second, "as if the first had rolled out already")
+	assert_eq(fleet.build_cost("haulbug").to_float(), driver, "another kind keeps its price")
+	assert_true(fleet.start_order(far, "scoopie"), fleet.build_block_reason("scoopie"))
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 5000.0 - first - second, 0.001)
+	assert_almost_eq(GameState.get_currency("parts").to_float(), 500.0 - first_parts - second_parts, 0.001)
+	var third := fleet.build_cost("scoopie").to_float()
+	fleet.advance_orders(60.0)
+	assert_true(fleet.release_order(home, "scoopie"))
+	assert_eq(fleet.build_cost("scoopie").to_float(), third, "the release does not change it")
+	GameState.flags = old[0]
+	GameState.currencies = old[1]
+	GameState.stats = old[2]
+	GameState.orbit = old[3]
+	PlanetCfg.current = old[4]
+	await get_tree().process_frame  # Flush the queued rollout receipt before GUT counts orphans.
+
+
 func test_clean_ground_cannot_accept_an_invisible_cleanup_order() -> void:
 	var w := _world()
 	var cmd: SphereCommand = autofree(SphereCommand.new())
@@ -1267,3 +1310,74 @@ func test_shore_help_requires_spare_and_resume_on_arrival_or_timeout() -> void:
 	assert_eq(cmd.count_now()[1], 2)
 	assert_eq(float(GameState.stats.get("robots_rescued", 0)), float(saved.get("robots_rescued", 0)) + 1)
 	GameState.stats = saved
+
+
+## The robot's words stood across the robot itself, on the key prompt's line.
+func test_a_robots_words_are_never_over_it_or_over_lumi() -> void:
+	var view := Vector2(1920, 1080)
+	var box := Vector2(300, 90)
+	var bot_px := Rect2(0, 0, 150, 170)
+	var lumi := Rect2(860, 480, 200, 260)
+	for x: int in range(-60, 1960, 70):
+		for y: int in range(200, 800, 60):
+			bot_px.position = Vector2(x, y)
+			var at: Vector2 = BotSpeech.spot(bot_px, lumi, box, view)
+			if at.x < 0.0:
+				continue
+			var r := Rect2(at, box)
+			assert_false(r.intersects(lumi), "over Lumi with the robot at %d, %d" % [x, y])
+			assert_false(r.intersects(bot_px), "over the robot at %d, %d" % [x, y])
+			assert_true(Rect2(Vector2.ZERO, view).encloses(r), "on the screen")
+	bot_px.position = Vector2(500, 500)
+	assert_lt(BotSpeech.spot(bot_px, lumi, box, view).y, 500.0 - 90.0, "with room it is over the robot's head")
+
+
+class HiccupWorld extends Node3D:
+	var patch: Node3D
+	var fleet: SphereFleet
+	var interactables: Interactables
+	var launching: bool = false
+
+
+## [late] The hiccup looked for Robot nodes, and a round planet's crew has none, so all 108 events in the
+## logged full games were rain. The robot stands still until Lumi presses {interact}, then works again.
+func test_a_robot_with_the_hiccups_waits_for_lumi_and_then_works_again() -> void:
+	var w: Dictionary = _world()
+	var crew: SphereCrew = w["crew"]
+	var u: Dictionary = crew.spawn("scoopie", 0, _g.cells_around(100, 3)[30])
+	_run(crew, 8.0)
+	assert_ne(u["bot"], null)
+	var world := HiccupWorld.new()
+	add_child_autofree(world)
+	world.patch = w["lumi"]
+	world.interactables = Interactables.new()
+	world.add_child(world.interactables)
+	world.fleet = SphereFleet.new()
+	world.fleet.crew = crew
+	autofree(world.fleet)
+	var ev := WorldEvents.new()
+	ev.world = world
+	world.add_child(ev)
+	ev.set_process(false)
+	var town := Bellford.inst
+	Bellford.inst = null
+	var flags := GameState.flags.duplicate(true)
+	assert_true(ev.start("robot_hiccup"), "a round planet's robot can have the hiccups")
+	assert_true(crew.waits(u))
+	var at: Vector3 = crew.unit_dir(u)
+	_run(crew, 10.0)
+	assert_lt(crew.unit_dir(u).angle_to(at) * _g.radius_m, 0.5, "it stands still")
+	ev._process(0.1)
+	ev._update_active(0.1)
+	(w["lumi"] as Node3D).global_position = ev.active["pos"]
+	assert_false(world.interactables.nearest(ev.active["pos"]).is_empty(), "Lumi can help it there")
+	var parts: float = GameState.get_currency("parts").to_float()
+	ev._fix_hiccup()
+	assert_gt(GameState.get_currency("parts").to_float(), parts, "it pays")
+	assert_true(ev.active.is_empty())
+	assert_false(crew.waits(u))
+	assert_true(world.interactables.nearest(world.patch.global_position).is_empty(), "the spot is gone")
+	_run(crew, 20.0)
+	assert_gt(crew.unit_dir(u).angle_to(at) * _g.radius_m + float(u["log"]["junk"]), 0.5, "back to work")
+	GameState.flags = flags
+	Bellford.inst = town

@@ -23,7 +23,7 @@ static func reward(currency: String, n: int, planet: String = "") -> String:
 		"seeds":
 			return TranslationServer.translate_plural("+%d seed", "+%d seeds", n) % n
 		"parts":
-			return TranslationServer.translate_plural("+%d part", "+%d parts", n) % n
+			return TranslationServer.translate_plural("+%d Part", "+%d Parts", n) % n
 	return "+%d %s" % [n, currency]
 
 
@@ -53,7 +53,7 @@ static func amount(currency: String, value: float, plus: bool = false, planet: S
 		"seeds":
 			out = TranslationServer.translate_plural("%s seed", "%s seeds", n) % txt
 		"parts":
-			out = TranslationServer.translate_plural("%s part", "%s parts", n) % txt
+			out = TranslationServer.translate_plural("%s Part", "%s Parts", n) % txt
 		_:
 			out = "%s %s" % [txt, _t(currency.replace("_", " "))]
 	return ("+" + out) if plus else out

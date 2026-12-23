@@ -106,6 +106,21 @@ func test_a_moment_that_never_ends_does_not_hold_the_game() -> void:
 	assert_false(d._busy)
 
 
+func test_the_time_limit_stands_still_while_the_game_is_paused() -> void:
+	var d := _director()
+	d.finish_max_s = 0.1
+	_reach_100(d)
+	assert_true(d._busy)
+	get_tree().paused = true
+	await get_tree().create_timer(0.3).timeout
+	assert_true(d._busy, "the moment goes on after the pause menu")
+	assert_false(Homeward.beat_done("anvil_restored"))
+	get_tree().paused = false
+	await get_tree().create_timer(0.3).timeout
+	assert_false(d._busy)
+	assert_true(Homeward.beat_done("anvil_restored"))
+
+
 func test_a_planet_without_hooks_finishes_as_before() -> void:
 	PlanetHooks.scripts = {"anvil": null}
 	var d := _director()

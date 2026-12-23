@@ -179,7 +179,7 @@ func test_hopscotch_walk_by_pays_once_and_leaves_the_briefing_alone() -> void:
 	watch_signals(EventBus)
 	eggs._process(0.16)
 	eggs._process(0.16)
-	var receipt := tr("Curiosity found: %s  (%d / %d)   %s") % [tr("Hopscotch"), 2, eggs.defs.size(), L10nFmt.reward("cubes", 400)]
+	var receipt := tr("Curiosity found: %s  (%d / %d)   %s") % [tr("Hopscotch"), 2, Codex.curiosities_total(), L10nFmt.reward("cubes", 400)]
 	assert_signal_emit_count(EventBus, "toast", 1)
 	assert_signal_emitted_with_parameters(EventBus, "toast", [receipt, "goal"])
 	assert_false(Subtitles.cut(receipt, "goal"))
@@ -210,3 +210,34 @@ func test_wild_egg_found_counts_for_achievement() -> void:
 	assert_eq(GameState.flags.get("eggs_wild", []), ["cairn"])
 	assert_almost_eq(Achievements.value_of({"type": "list", "key": "eggs_wild"}), 1.0, 0.001)
 	assert_gt(GameState.get_currency("cubes").to_float(), 0.0, "[money] trinket rewards pay cubes now")
+
+
+## Finds of earlier planets are kept as flags.museum_eggs. The receipt must count them like the
+## Codex page does, and the closing line comes with the last one of the whole journey.
+func test_the_receipt_counts_the_finds_of_every_planet() -> void:
+	DevHooks.args.erase("close-planets")
+	var all: Array = Codex.curiosities().map(func(c: Dictionary) -> String: return str(c["id"]))
+	all.erase("hopscotch")
+	GameState.flags = {"museum_eggs": all}
+	var yard := Yard.new()
+	add_child_autofree(yard)
+	yard.add_child(yard.patch)
+	yard.add_child(yard.wren)
+	yard.wren.set_process(false)
+	var eggs := EasterEggs.new()
+	eggs.defs = _egg_data()[1]
+	eggs.world = yard
+	yard.add_child(eggs)
+	eggs.set_process(false)
+	var said: Array[String] = []
+	var hear := func(text: String, _kind: String) -> void: said.append(text)
+	EventBus.toast.connect(hear)
+	eggs.found("hopscotch")
+	Engine.time_scale = 20.0
+	await get_tree().create_timer(7.0, false).timeout
+	Engine.time_scale = 1.0
+	EventBus.toast.disconnect(hear)
+	var n: int = Codex.curiosities_total()
+	assert_eq(Codex.curiosities_found(), n)
+	assert_true(said.any(func(t: String) -> bool: return t.contains("(%d / %d)" % [n, n])), "same count as the Codex: %s" % [said])
+	assert_eq(said.count(tr("Every curiosity on the list is found.")), 1)

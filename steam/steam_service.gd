@@ -42,6 +42,10 @@ func _ready() -> void:
 	EventBus.achievement_unlocked.connect(_on_achievement)
 	EventBus.game_loaded.connect(sync_achievements)
 	EventBus.game_saved.connect(push_stats)
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--cloud-dir="):  # dev: a folder stands in for Steam Cloud (tools/folder_cloud.gd)
+			attach((load("res://tools/folder_cloud.gd") as GDScript).new(a.get_slice("=", 1)), false)
+			return
 	var skip: String = skip_reason()
 	if skip != "":
 		status = skip
@@ -281,6 +285,7 @@ func on_saved(path: String) -> void:
 func on_deleted(path: String) -> void:
 	if active and cloud:
 		cloud.delete(SteamCloud.cloud_name(path))  # [worlds2] profile-prefixed name
+		SteamCloud.forget_base(path)
 
 
 # --- Store / overlay ----------------------------------------------------------------------

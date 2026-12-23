@@ -173,7 +173,7 @@ func _run() -> void:
 		# and only then is the set taken away: the world is never seen for a frame in between.
 		_veil_to(1.0, 0.2)
 		_cine.fade_to(1.0, 0.2)
-		await get_tree().create_timer(0.3, true, false, true).timeout
+		await StoryScene.wait(self, 0.3)
 	_close_set()
 	_cine.end()
 	await _cine.ended

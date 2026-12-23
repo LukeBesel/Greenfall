@@ -172,10 +172,12 @@ func _tour(dir: String) -> void:
 	for r: int in 2:
 		for id: String in AnvilOutskirts.PIECES:
 			var fp: Vector2 = AnvilOutskirts.footprint(id)
-			var tall: float = float({"pylon_row": 14.0, "chimney_stump": 9.5, "cottage_row": 10.5, "signal_box": 8.5, "pump_shed": 6.5, "slag_heap": 6.0}.get(id, 3.0))
+			var tall: float = float({"pylon_row": 14.0, "chimney_stump": 9.5, "cottage_row": 10.5, "signal_box": 8.5, "pump_shed": 6.5, "slag_heap": 6.0,
+				"viaduct": 12.0, "gasholder": 19.0, "tall_stack": 34.0, "headframe": 21.0, "ore_bunker": 16.0, "ropeway": 16.0, "steam_shovel": 9.0, "basalt_crag": 10.0}.get(id, 3.0))
 			var span: float = maxf(maxf(fp.x, fp.y * 1.5), maxf(tall * 2.3, 9.0))
 			shots.append(["piece%d_%s" % [r, id], "%s,%d,%d" % [id, r, 1 + AnvilOutskirts.PIECES.find(id)],
-				"%.1f,%.1f,%.1f,0,%.1f,0,40" % [-0.3 * span, 0.4 * span + 2.5, 0.8 * span + 3.0, tall * 0.36]])
+				"%.1f,%.1f,%.1f,0,%.1f,0,40" % [-0.3 * span, 0.16 * span + 1.5, 0.9 * span + 3.0, tall * 0.42]])
+	DirAccess.make_dir_recursive_absolute(dir)
 	var only: String = DevHooks.get_s("outskirts-only", "")
 	for sh: Array in shots:
 		if only != "" and not str(sh[0]).begins_with(only):

@@ -1,32 +1,51 @@
 # Merge queue: which pull request waits on what
 
-Kept by the thread "Get finished work into the game". Last changed 23 Dec 2026, 16:55 UTC. GitHub is right where the two differ.
+Kept by the thread "Get finished work into the game". Last changed 23 Dec 2026, 22:35 UTC. GitHub is right where the two differ.
 
-Only the lead pushes `team/lead` and builds the apps. Batches are put together and tested before that.
+Only the lead pushes `team/lead` and builds the apps. Batches are put together and tested before that. Each batch holds the one before it.
 
 | Batch | Branch | Holds | State |
 |---|---|---|---|
-| Seventeen | `team/batch-seventeen` | PRs 285, 222, 287, 276, 228, 288, 289, 290 | full tests running |
-| Eighteen | `team/next-batch` | seventeen, PRs 291 and 281, the newest texts of 222 | merged; full tests next; waits for Anvil's story to be played to its end |
+| Up to twenty-three | `team/batch-twenty-three` | everything up to PR 318 | in `team/lead` (dc7e5d5a) and in the app |
+| Twenty-four | `team/batch-twenty-four` | fifteen fixes from the bug hunt, the new opening rule for Tidewell and Rime | unit set and play-throughs passed. The lead tests it together with `team/looks-four` and pushes both |
+| Twenty-five | `team/batch-twenty-five` | twenty-four, `team/looks-four`, PRs 322 (contains 319, 320, 321, 323), 329, 333, 335, 336, 337 | tested, its content is in twenty-six |
+| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | closes on 23 Dec, 23:00 UTC. Then the full test set and all play-throughs. After that only fixes for real bugs |
 
-## Not in a batch yet
+## In the final batch
+
+`team/lead` 4d873be9b, `team/looks-final`, twenty-five, and PRs 296, 298, 322, 326, 327, 330 to 333, 337, 339, 340, 342 to 350, 352 to 357, 359 to 361, plus the single fixes from "Hunt bugs in the newest game". `docs/FINISHED.md` lists what must be true before the game counts as finished.
+
+## After the finish
+
+Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depends on them.
+
+| PR | Branch | Why it is out |
+|---|---|---|
+| 341 | `team/world-parcels` (an errand for each new planet) | no translations, not played on the joined branch |
+| 351 | `team/planet-weather` (each planet its own weather) | ready, planned for the first update. Changes the picture and frame rate on every planet and brings new shaders, so everything would have to be tested again |
+| 325 | `team/access`, `team/access-26` | playable for everyone: planned as the first update after the finish. About 300 files and three shaders, too much to test tonight |
+| none | `team/planet-animals` and its planet branches, `team/planet-finishes`, `team/ochre-fun`, `team/anvil-fun`, `team/anvil-night`, `team/base-wake`, `team/clean-marks`, `team/rime-tracks`, `team/rime-long` | not handed in as finished |
+| 328 | `team/faster-tests` | not tested as a whole set. Clash: `tools/check_exit.sh` |
+| 338 | `team/old-saves-log` | `docs/QA_LOG.md` only |
+
+## Not to be merged now
 
 | PR | Branch | Waits for |
 |---|---|---|
-| 269, 274 | `team/fewer-pipelines`, `team/title-still` | the lead's timing of a first start on the Mac. They go in together, never 269 alone |
+| 269, 274 | `team/fewer-pipelines`, `team/title-still` | the lead's timing of a first start on the Mac. They go in together, never 269 alone. Clash: `systems/shader_warmup.gd` |
 | 273 | `team/patched-mac-engine` | **a decision by Lucas. Do not merge** |
+| 324 | `team/trailer` | only trailer and store tools, no clash. Nothing in the game waits for it |
 | 254, 180 | `team/gpu-stress-tools`, `team/gpu-light-renderer` | stay drafts (graphics hang on the Intel MacBooks) |
-| 268 | `team/bug-hunt-flights` | nothing; a test tool only. Next batch |
-| 195 | `team/simple-keys` | nothing: its game changes are in team/lead, only three id files are left |
-| 187, 265 | `team/planet-sounds`, `team/cradle-answers` | nothing: fully in team/lead, can be closed |
-| none yet | `team/tidewell-forest` | its thread to call it ready (walking forest, second mail round) |
-| none yet | `team/ochre` | its thread (test player finds its way over slopes) |
-| none yet | `team/rime-long` | its thread (fewer hexes at bases 3 and 4, 2% instead of 3% on the card) |
+| 195, 187, 265 | `team/simple-keys`, `team/planet-sounds`, `team/cradle-answers` | nothing: their game changes are in `team/lead`, can be closed |
+| up to 156 | `game/*`, `ext*/*`, `fable/*` | old, from before 22 Dec. Not looked at by this thread |
+
+The loading screen must keep its look: Lucas likes it as it is. `ui/loading_screen.gd` differs from `team/lead` in three lines that only decide who gets the mouse.
 
 ## How a batch is merged
 
 1. Branch from the newest `team/lead`, or from the batch before it. Merge one pull request at a time.
 2. Clash in `locale/`: take either side, then run `python3 tools/extract_strings.py`. All six languages must be complete afterwards.
-3. Clash in `tools/words/ready.json`: keep the entries of both sides.
-4. Compare `data/planets/anvil/planet.json` with its own branch. Git can merge it into broken JSON without reporting a clash.
-5. Run `godot --headless --import --path .` twice, then `tools/run_tests.sh`. Run each failure again alone before calling it a fault.
+3. Clash in an English sentence: keep the batch's side, then run `python3 tools/polish_words.py`, which puts the better words back.
+4. Clash in `tools/words/ready.json`: keep the entries of both sides.
+5. Compare `data/planets/anvil/planet.json` with its own branch. Git can merge it into broken JSON without reporting a clash.
+6. Run `godot --headless --import --path .` twice, then `tools/run_tests.sh`. Run each failure again alone before calling it a fault.

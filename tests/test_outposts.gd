@@ -150,7 +150,7 @@ func test_repair_needs_a_clean_hex_and_materials() -> void:
 	assert_string_starts_with(op.repair_block(0), "Clear the trash")
 	assert_string_contains(op.prompt(0), "clear its hex")
 	_clean_hex(w, 0)
-	assert_eq(op.repair_block(0), "Not enough cubes or parts.")
+	assert_eq(op.repair_block(0), "Not enough cubes or Parts.")
 	assert_false(op.repair(0, false))
 	_rich()
 	var cubes0: float = GameState.get_currency("cubes").to_float()

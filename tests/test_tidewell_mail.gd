@@ -24,7 +24,7 @@ func after_each() -> void:
 
 func _steps() -> Array:
 	var route: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/planets/tidewell/route.json"))
-	return (route["objectives"] as Array).filter(func(d: Dictionary) -> bool: return d.get("trail", "") == "mail")
+	return (route["objectives"] as Array).filter(func(d: Dictionary) -> bool: return d.get("trail", "") == "mail" and d.get("part") in ["boat", "leg"])
 
 
 ## A small globe that is all sea but for a wall of land with one gap.
@@ -132,7 +132,7 @@ func test_the_round_is_looked_for_before_the_card_asks_for_the_boat() -> void:
 	run._world = world
 	for at: Array in [[0, 9, false], [4, 5, false], [9, 0, true], [11, -2, true]]:
 		world.objectives.step = at[0]
-		assert_eq(run._steps_to_go(), at[1])
+		assert_eq(run.steps_to(Run.BOAT_STEP), at[1])
 		assert_eq(run.open(), at[2], "nothing of it is seen before its step")
 	assert_gte(run.AHEAD_STEPS, 2, "the lanes are ready when the boat is asked for")
 
@@ -156,6 +156,62 @@ func test_the_last_legs_start_again_from_a_base() -> void:
 	assert_eq(int(stops[run.recall_stop()]), 0, "afterwards the boat lies at home")
 
 
+class Globe extends Node:
+	var terrain: SphereTerrain
+
+
+class Orbit extends Node:
+	var globe: Globe
+
+
+class Sea extends Node3D:
+	var orbit: Orbit
+	var patch: Patch
+	var interactables: Interactables
+
+
+## He rode the sled up to the boat and got off: the next E put him on the sled again.
+func test_ridden_up_to_the_boat_the_sled_leaves_e_to_the_wheel() -> void:
+	HoverSled.register_upgrade()
+	var upgrades: Dictionary = GameState.upgrades
+	GameState.upgrades = {HoverSled.UPGRADE_ID: 1}
+	var w := Sea.new()
+	w.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(w)
+	w.orbit = Orbit.new()
+	w.add_child(w.orbit)
+	w.orbit.globe = Globe.new()
+	w.orbit.add_child(w.orbit.globe)
+	w.orbit.globe.terrain = SphereTerrain.new(SphereGrid.for_freq(24, GlobeSpec.HEX_M))
+	w.interactables = Interactables.new()
+	w.add_child(w.interactables)
+	w.patch = Patch.new()
+	w.patch.sphere_motor = SphereMotor.new()
+	w.patch.world = w
+	w.add_child(w.patch)
+	var run: Node3D = Run.new()
+	run._world = w
+	run._state = {"at": [0.0, 1.0, 0.0], "look": [0.0, 0.0, -1.0]}
+	w.add_child(run)
+	run._build_boat()
+	var e: Dictionary = w.interactables._items[0]
+	e["enabled"] = Callable()  # no rocket in this small world
+	var sled := HoverSled.new()
+	sled.lumi = w.patch
+	w.add_child(sled)
+	w.patch.global_position = run.boat.global_position + Vector3(2, 0, 0)
+	sled.mount()
+	sled.dismount()
+	assert_lt(sled.global_position.distance_to(w.patch.global_position), HoverSled.REACH, "the sled is right beside him")
+	assert_eq(w.interactables.nearest(w.patch.global_position), e, "and so is the boat")
+	assert_false(sled.takes_e(), "he came for the boat: E is the wheel's")
+	w.patch.global_position = run.boat.global_position + Vector3(9, 0, 0)
+	sled._process(0.1)
+	w.patch.global_position = sled.global_position + Vector3(1, 0, 0)
+	assert_true(sled.takes_e(), "back at the sled, he rides again")
+	GameState.upgrades = upgrades
+
+
 func test_each_story_line_comes_at_its_moment() -> void:
 	var beats: Array = (Homeward.state()["beats"] as Array)
 	var had: Array = beats.duplicate()
@@ -166,3 +222,24 @@ func test_each_story_line_comes_at_its_moment() -> void:
 	Homeward.mark_beat(Lines.SAID + "letter")
 	assert_eq(Lines.due(true, 0.2, false), [] as Array[String], "only once")
 	beats.assign(had)
+
+
+class Boat extends Node3D:
+	var aboard: bool = false
+
+
+func test_he_is_only_put_ashore_when_he_is_at_the_wheel() -> void:
+	var run: Node3D = autofree(Run.new())
+	run.boat = autofree(Boat.new())
+	run.go_ashore()
+	assert_false(run._ashore, "the hat hung up on foot: the next ride is his own")
+	run.boat.aboard = true
+	run.go_ashore()
+	assert_true(run._ashore)
+
+
+func test_he_does_not_hop_with_the_boat_under_him() -> void:
+	var lumi: Patch = autofree(Patch.new())
+	lumi.sphere_motor = SphereMotor.new()
+	lumi.set_meta("aboard", true)
+	assert_false(lumi.can_hop())

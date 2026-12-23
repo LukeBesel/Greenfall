@@ -103,7 +103,7 @@ func _run() -> void:
 		_cine.fade_to(0.0, FADE_IN_S)
 		await _play()
 		_cine.fade_to(1.0, FADE_OUT_S)
-		await get_tree().create_timer(FADE_OUT_S + 0.05).timeout
+		await StoryScene.wait(self, FADE_OUT_S + 0.05)
 		_close()
 	Audio.end_duck(self)
 	await _cine.end()  # gives back the camera, HUD and controls and fades the game in

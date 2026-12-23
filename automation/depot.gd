@@ -55,6 +55,7 @@ func _build() -> void:
 	var post_at := Vector3(PAD_RADIUS * 1.05, 0.0, -PAD_RADIUS * 0.6)
 	_scale_post = DepotPadModel.scale_post(self)
 	_scale_post.position = post_at
+	_scale_post.add_to_group(&"yard_sight_post")  # [h4] beside the bench it filled the screen's edge
 	YardArt.set_powered(_scale_post, YardBuilds.built("generator"))  # [world3] [yard]
 	var pcs := CollisionShape3D.new()  # [world2] the dial post is solid (local frame, shared shape)
 	pcs.shape = PropColliders.cyl_shape(0.12, 1.4)
@@ -73,6 +74,10 @@ func _build() -> void:
 	add_child(face)
 	_needle = DepotPadModel.needle(self)  # painted, not lit; its origin is the pivot
 	_needle.position = post_at + Vector3(0, YardArt.SCALE_DIAL_Y, 0.13)
+	var hung: Array = [_needle, face]
+	for far: Node in _scale_post.find_children("*Far", "MeshInstance3D", true, false) + _needle.find_children("*Far", "MeshInstance3D", true, false):
+		hung.append(far)
+	_scale_post.set_meta("sight_parts", hung)
 	# [world3] A dead bulb (nothing works when you land) until the generator is built (Hub tab).
 	YardBuilds.events.built.connect(func(id: String) -> void:
 		if id == "generator" and is_inside_tree():

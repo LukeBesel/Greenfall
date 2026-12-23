@@ -147,7 +147,8 @@ func test_every_step_is_a_kind_the_card_can_measure() -> void:
 		assert_gt(float(e.get("target", 0)), 0.0, "%s has a target" % e.get("id"))
 		match typ:
 			"stat":
-				assert_true(str(e.get("key", "")) in COUNTED, "%s counts a stat the game keeps" % e.get("id"))
+				# a story chapter's step (planet/planets/rime/tales/) counts for itself
+				assert_true(str(e.get("key", "")) in COUNTED or (e.has("trail") and e["key"] == e["id"]), "%s counts a stat the game keeps" % e.get("id"))
 			"build":
 				assert_true(HubBuilds.ids().has(str(e.get("key", ""))), "%s names a machine of data/builds.json" % e.get("id"))
 			"tower":
@@ -428,9 +429,9 @@ func test_every_base_asks_for_its_own_work() -> void:
 
 
 ## The way to Anvil is the share of clean land alone: no number of bases, and no base level.
-func test_fifteen_percent_opens_anvil_however_many_bases_sleep() -> void:
+func test_ten_percent_opens_anvil_however_many_bases_sleep() -> void:
 	var leave: Dictionary = Homeward.leave_def(Homeward.planet_index(PLANET))
-	assert_almost_eq(float(leave["pct"]), 0.15, 0.0001)
+	assert_almost_eq(float(leave["pct"]), 0.10, 0.0001)
 	for k: String in ["hubs", "base_level", "hub_level"]:
 		assert_false(leave.has(k), "the gate does not ask for %s" % k)
 	assert_true(Homeward.leave_pct_opens(Homeward.planet_index(PLANET)))
@@ -530,7 +531,7 @@ func test_a_finished_old_step_is_not_reopened_by_its_new_target() -> void:
 func test_chapters_start_on_the_card_in_order_and_cover_it() -> void:
 	var ids: Array = _ids(_built())
 	var chapters: Array = _json("chapters.json").get("chapters", [])
-	assert_between(chapters.size(), 7, 10, "seven to ten chapters")
+	assert_between(chapters.size(), 7, 12, "seven to twelve chapters (three are the story chapters on the ice)")
 	var seen: Dictionary = {}
 	var said: Dictionary = {}
 	var at: int = -1
@@ -621,8 +622,8 @@ func test_planet_lines_keep_their_first_line_and_add_to_it() -> void:
 	assert_true(str(arc["question"]).contains("head office"))
 	for k: String in mine:
 		if not k.begins_with("_"):
-			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps"],
-				k + " is a key systems/story_arc.gd or story/planet_steps.gd reads")
+			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps", "hall", "lake_voice", "light"],
+				k + " is a key systems/story_arc.gd, story/planet_steps.gd or a chapter of planet/planets/rime/tales/ reads")
 
 
 ## "steps": {"hub_wake_3": {"why": "..."}}: Rime's own line for a generated base step
@@ -670,7 +671,7 @@ func test_nothing_is_said_twice_across_the_files() -> void:
 		all.append(str(h["reason"]))
 		all.append(str(h["hint"]))
 	var st: Dictionary = _json("story.json")
-	for k: String in ["arrive", "leave"]:
+	for k: String in ["arrive", "leave", "light"]:
 		for l: Variant in st.get(k, []):
 			all.append(str(l))
 	for id: String in st.get("steps", {}):

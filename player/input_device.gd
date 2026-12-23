@@ -45,7 +45,7 @@ func feed(ev: InputEvent, now: float, on_pad: bool) -> int:
 func classify(ev: InputEvent, now: float, on_pad: bool) -> int:
 	if ev is InputEventAction or ev is InputEventScreenTouch or ev is InputEventScreenDrag:
 		return NO_CHANGE
-	if ev.device == InputEvent.DEVICE_ID_EMULATION:  # mouse events made from touch
+	if ev.device == InputEvent.DEVICE_ID_EMULATION and ev is InputEventMouse:  # made from touch
 		return NO_CHANGE
 	if ev is InputEventJoypadButton:
 		if not ev.is_pressed():
