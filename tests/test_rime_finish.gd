@@ -97,3 +97,59 @@ func test_site_far_away_or_odd_is_tolerated() -> void:
 	await wait_seconds(0.2)
 	assert_not_null(n)
 	n.free()
+
+
+func test_finished_never_comes_before_play_returns() -> void:
+	# The caller (HomewardDirector._play_finish) connects `finished` after the hook returns.
+	var n: Node = RimeHooks.finish(_world, {"site": 0, "planet": "rime", "index": 3})
+	assert_false(bool(n.get("done")), "still running when the hook hands it over")
+	n.free()
+
+
+func test_the_water_is_kept_and_comes_back_after_a_load() -> void:
+	var had: Variant = GameState.flags.get(RimeFinish.SAVE_KEY)
+	GameState.flags.erase(RimeFinish.SAVE_KEY)
+	assert_null(RimeFinish.restore(_world), "nothing to bring back before the moment")
+	var path: Array = []
+	for k: int in 35:
+		path.append_array([0.0, 0.0, float(k)])
+	# As a save's JSON gives it back: numbers are floats.
+	GameState.flags[RimeFinish.SAVE_KEY] = {"site": -1.0, "side": -1.0, "xf": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.0, 0.0, 2.0], "path": path}
+	var n: Node = RimeFinish.restore(_world)
+	assert_not_null(n)
+	n.connect("finished", func() -> void: _count += 1)
+	assert_true(bool(n.get("done")), "no film: the rest state")
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 0, "it never takes the screen")
+	assert_eq(get_viewport().get_camera_3d(), _cam)
+	await wait_seconds(0.9)
+	assert_not_null(n.get_node_or_null("Lead"), "the open water is there")
+	assert_not_null(n.get_node_or_null("Aurora0"), "and the curtains")
+	var rim: StaticBody3D = n.get_node_or_null("Rim")
+	assert_not_null(rim, "a rim keeps Lumi off the water")
+	assert_eq(rim.collision_layer, PhysLayers.PROP, "solid for Lumi, not for the camera's arm")
+	assert_gt(rim.get_child_count(), 6)
+	assert_eq(_count, 0, "a restored lead never says finished")
+	assert_null(RimeFinish.restore(_world), "one at a time")
+	n.free()
+	GameState.flags[RimeFinish.SAVE_KEY] = {"site": 0, "xf": "nonsense"}
+	n = RimeFinish.restore(_world)
+	await wait_seconds(0.9)
+	assert_false(is_instance_valid(n) and not n.is_queued_for_deletion(), "a broken record is dropped quietly")
+	if had == null:
+		GameState.flags.erase(RimeFinish.SAVE_KEY)
+	else:
+		GameState.flags[RimeFinish.SAVE_KEY] = had
+
+
+func test_playing_lays_the_rim_after_the_film() -> void:
+	var n: Node = _play()
+	await wait_seconds(0.3)
+	assert_null(n.get_node_or_null("Rim"), "no wall in the picture while the ice is whole")
+	var ev := InputEventAction.new()
+	ev.action = "ui_cancel"
+	ev.pressed = true
+	Input.parse_input_event(ev)
+	await wait_seconds(2.5)
+	assert_eq(_count, 1)
+	assert_not_null(n.get_node_or_null("Rim"))
+	n.free()

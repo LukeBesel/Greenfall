@@ -11,6 +11,7 @@ uniform float phase = 0.0;
 uniform float rays = 46.0;
 uniform vec3 lo : source_color = vec3(0.18, 0.9, 0.5);
 uniform vec3 hi : source_color = vec3(0.46, 0.3, 1.0);
+uniform vec3 fringe : source_color = vec3(0.9, 0.3, 0.6);
 
 float h11(float p) {
 	p = fract(p * 0.1031);
@@ -45,6 +46,10 @@ void fragment() {
 	float up = pow(clamp(1.0 - y / reach_y, 0.0, 1.0), 1.7);
 	float ends = smoothstep(0.0, 0.16, x) * smoothstep(1.0, 0.84, x);
 	float m = hem * up * ray * ends;
+	// A soft veil behind the rays, so the curtain is a sheet of light and not a comb.
+	float veil = hem * pow(clamp(1.0 - y / reach_y, 0.0, 1.0), 2.6) * ends * mix(0.35, 1.0, smoothstep(0.1, 0.8, fold)) * 0.22;
 	vec3 col = mix(lo, hi, smoothstep(0.12, 0.7, y / reach_y));
-	ALBEDO = col * m * strength;
+	// The lowest hem turns rose where the folds are brightest.
+	col = mix(col, fringe, (1.0 - smoothstep(0.0, 0.09, y)) * 0.55 * smoothstep(0.4, 0.9, fold));
+	ALBEDO = col * (m + veil) * strength;
 }

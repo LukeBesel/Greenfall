@@ -7,22 +7,30 @@ extends Node3D
 ## A letterboxed beat (story/cine.gd: Space pauses, Esc skips, HUD and controls always come back),
 ## about 34 s. Numbers: data/planets/rime/finish.json.
 ##   RimeFinish.play(world, ctx) -> Node   ctx: planet, index, lumi, site (all optional)
-## The returned node emits `finished` exactly once (also when skipped). It never pauses the tree,
-## may be freed at any moment, and stays afterwards as the opened water and a fainter aurora
-## until the world is left (a second play() replaces it).
-## Preview: planet/planets/rime/finish_preview.tscn. In the game: --rime-finish=S (needs the
-## shared call, planet/planets/rime/shared_requests/finish_call.md).
+##   ctx.site is the nearest base's index (systems/homeward_director.gd _play_finish) or, in the
+##   preview, the site's node.
+## The returned node emits `finished` exactly once (also when skipped), never before play() has
+## returned. It never pauses the tree, may be freed at any moment, and stays afterwards as the
+## opened water and a fainter aurora (a second play() replaces it). Where the water opened is
+## kept in the world's save (GameState.flags["rime_lead"], relative to that base), and
+## RimeFinish.restore(world) lays it again on a later load (hooks.gd calls it when the globe is
+## built). A low unseen rim (PhysLayers.PROP) keeps Lumi off the open water.
+## Preview: planet/planets/rime/finish_preview.tscn. In the game, the real path:
+##   -- --fresh --orbit-planet=rime --planet-start=rime --no-intro --all-tech --planet-restore=S
+##   --rime-finish-dress (dev: the base lit and WREN's tower up, as at a real 100%)
+##   --rime-finish-skip=S / --rime-finish-pause=S (dev: Esc / Space S film seconds in)
 
 signal finished
 
 const GROUP: StringName = &"rime_finish"
+const SAVE_KEY := "rime_lead"
 const CFG_PATH := "res://data/planets/rime/finish.json"
 const LEAD_SHADER := preload("res://planet/planets/rime/rime_lead.gdshader")
 const AURORA_SHADER := preload("res://planet/planets/rime/rime_aurora.gdshader")
 
 ## Where the camera stands during the beat (x to the camera's side, y up, z along the crack from
 ## its start): the same places as _camera()'s keys, checked when the crack's line is chosen.
-const CAM_SPOTS: Array[Vector3] = [Vector3(2.6, 1.7, -9.5), Vector3(3.4, 2.0, -7.5), Vector3(8.5, 3.6, 0.5), Vector3(9.5, 3.2, -4.0)]
+const CAM_SPOTS: Array[Vector3] = [Vector3(3.0, 1.6, -8.0), Vector3(4.5, 2.2, -5.0), Vector3(10.0, 4.0, 4.0), Vector3(11.0, 3.6, 1.0)]
 
 # l10n:begin
 const LINES: Array[String] = [
@@ -58,6 +66,14 @@ var _cues: Dictionary = {}
 var _ending: bool = false
 var _slow: float = 0.0
 var _arm: float = 1.0  # the camera's spring arm, 1 = where it wants to be
+## Set by restore(): no film, the rest state at once from the saved place.
+var saved: Dictionary = {}
+var _site_i: int = -1
+var _rim: StaticBody3D
+var _waiting: bool = false  # restore: until the base's ground is there
+var _near: float = 1.0  # after the film: how much of the aurora shows from where Lumi is
+var _near_acc: float = 0.0
+var _dev_keys: Dictionary = {}
 
 
 static func play(p_world: Node, p_ctx: Dictionary = {}) -> Node:
@@ -65,11 +81,31 @@ static func play(p_world: Node, p_ctx: Dictionary = {}) -> Node:
 		return null
 	for old: Node in p_world.get_tree().get_nodes_in_group(GROUP):
 		old.remove_from_group(GROUP)
+		var rim: Node = old.get_node_or_null("Rim")
+		if rim:
+			rim.free()  # at once: the new moment's ground rays must not land on the old rim
 		old.queue_free()
 	var n: Node3D = (load("res://planet/planets/rime/rime_finish.gd") as GDScript).new()
 	n.name = "RimeFinish"
 	n.set("world", p_world)
 	n.set("ctx", p_ctx)
+	n.add_to_group(GROUP)
+	p_world.add_child(n)
+	return n
+
+
+## The opened water and the wider aurora of a moment that has played, laid again after a load.
+## Null when this world has none.
+static func restore(p_world: Node, _p_ctx: Dictionary = {}) -> Node:
+	var d: Variant = GameState.flags.get(SAVE_KEY)
+	if not (d is Dictionary) or not is_instance_valid(p_world) or not p_world.is_inside_tree():
+		return null
+	if not (p_world.get_tree().get_nodes_in_group(GROUP).is_empty()):
+		return null
+	var n: Node3D = (load("res://planet/planets/rime/rime_finish.gd") as GDScript).new()
+	n.name = "RimeFinish"
+	n.set("world", p_world)
+	n.set("saved", d)
 	n.add_to_group(GROUP)
 	p_world.add_child(n)
 	return n
@@ -89,11 +125,15 @@ func _f(key: String, fallback: float) -> float:
 func _ready() -> void:
 	_cfg = config()
 	_len = _f("length_m", 34.0)
+	if not saved.is_empty():
+		done = true
+		_t = _total()
+		_waiting = true
+		return
+	if DevHooks.has("rime-finish-dress"):
+		_dev_dress()
 	_place()
-	_build_lead()
-	_build_glows()
-	_build_steam()
-	_build_aurora()
+	_build_all()
 	_apply(0.0)
 	_cine = Cine.new()
 	_cine.world = world
@@ -114,6 +154,146 @@ func _total() -> float:
 	return _f("total_s", 34.0)
 
 
+func _build_all() -> void:
+	_build_lead()
+	_build_glows()
+	_build_steam()
+	_build_aurora()
+
+
+func _sm() -> SiteManager:
+	var os_: OrbitSites = OrbitSites.of(world) if is_instance_valid(world) else null
+	return os_.sm if os_ and os_.sm else null
+
+
+## Dev: the nearest base lit and WREN's tower up, as they are at a real 100%.
+func _dev_dress() -> void:
+	var sm: SiteManager = _sm()
+	var i: int = int(ctx.get("site", -1)) if ctx.get("site") is int else -1
+	if sm and i >= 0 and i < sm.levels.size() and sm.levels[i] < 3:
+		sm.set_level(i, 3)
+	if sm and i >= 0 and sm.prefab(i) != null:
+		sm.prefab(i).set_restoration(1.0)
+	if SignalTower.tier() == 0:
+		GameState.flags["signal_tower"] = 2
+
+
+# --- After a load ---------------------------------------------------------------------------------
+
+## Waits for the base the water lies by (its root gives the place, its ground the heights of the
+## side cracks and the warm patches), then builds the rest state.
+func _restore_step() -> void:
+	var sm: SiteManager = _sm()
+	var i: int = int(saved.get("site", -1))
+	var xf: Variant = _saved_xf()
+	if xf == null:
+		_waiting = false
+		queue_free()
+		return
+	var root_xf := Transform3D()
+	if i >= 0:
+		if sm == null or i >= sm.roots.size() or not is_instance_valid(sm.roots[i]) or sm.prefab(i) == null:
+			return  # not built yet (bases stream in round Lumi)
+		root_xf = sm.roots[i].global_transform
+	_waiting = false
+	_site_i = i
+	var g: Transform3D = root_xf * (xf as Transform3D)
+	_fb = g.basis.orthonormalized()
+	_o = g.origin
+	global_transform = Transform3D(_fb, _o)
+	_path = PackedVector3Array()
+	var raw: Array = saved.get("path", [])
+	for k: int in range(0, raw.size() - 2, 3):
+		_path.append(Vector3(float(raw[k]), float(raw[k + 1]), float(raw[k + 2])))
+	if _path.size() < 4:
+		queue_free()
+		return
+	_len = float(_path.size() - 1)
+	_side = -1.0 if float(saved.get("side", 1.0)) < 0.0 else 1.0
+	_build_all()
+	_build_rim()
+	_apply(_t)
+	print("[rime-finish] restored at base %d" % i)
+
+
+func _saved_xf() -> Variant:
+	var a: Variant = saved.get("xf")
+	if not (a is Array) or (a as Array).size() != 12:
+		return null
+	var v: Array = a
+	return Transform3D(Basis(Vector3(float(v[0]), float(v[1]), float(v[2])), Vector3(float(v[3]), float(v[4]), float(v[5])),
+		Vector3(float(v[6]), float(v[7]), float(v[8]))), Vector3(float(v[9]), float(v[10]), float(v[11])))
+
+
+## Where the water opened, for the next load: the frame relative to the base's root (the globe's
+## own place when no base is near) and the path's points.
+func _remember() -> void:
+	var sm: SiteManager = _sm()
+	var root_xf := Transform3D()
+	var i: int = _site_i
+	if sm == null or i < 0 or i >= sm.roots.size() or not is_instance_valid(sm.roots[i]):
+		i = -1
+		if sm == null:
+			return  # no globe (the preview, a test): nothing to come back to
+	else:
+		root_xf = sm.roots[i].global_transform
+	var l: Transform3D = root_xf.affine_inverse() * Transform3D(_fb, _o)
+	var xf: Array = []
+	for v: Vector3 in [l.basis.x, l.basis.y, l.basis.z, l.origin]:
+		xf.append_array([snappedf(v.x, 0.0001), snappedf(v.y, 0.0001), snappedf(v.z, 0.0001)])
+	var pts: Array = []
+	for p: Vector3 in _path:
+		pts.append_array([snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01)])
+	GameState.flags[SAVE_KEY] = {"site": i, "side": _side, "xf": xf, "path": pts}
+	# Kept at once, as the relic and the letter that follow are: a quit now must not lose the water.
+	if not SaveManager.in_flight():
+		SaveManager.save_game.call_deferred()
+
+
+## A low unseen rim round the open water: Lumi glides up to the edge, not out over it. Boxes
+## along the lens (PROP: solid for Lumi, robots and bales, not for the camera's arm).
+func _build_rim() -> void:
+	if _rim and is_instance_valid(_rim):
+		return
+	_rim = StaticBody3D.new()
+	_rim.name = "Rim"
+	_rim.collision_layer = PhysLayers.PROP
+	_rim.collision_mask = 0
+	var h: float = _f("rim_h_m", 1.6)
+	var s: float = 1.0
+	while s < _len:
+		var hw: float = _half_width(s) * 1.25
+		if hw > 0.45:
+			var a: Vector3 = _path_at(s - 1.0)
+			var b: Vector3 = _path_at(s + 1.0)
+			var box := BoxShape3D.new()
+			box.size = Vector3(hw * 2.0, h, 2.3)
+			var cs := CollisionShape3D.new()
+			cs.shape = box
+			var fwd: Vector3 = (b - a).normalized()
+			cs.transform = Transform3D(Basis(Vector3.UP.cross(fwd).normalized(), Vector3.UP, fwd), _path_at(s) + Vector3(0, h * 0.5 - 0.3, 0))
+			_rim.add_child(cs)
+		s += 2.0
+	add_child(_rim)
+	_step_lumi_off()
+
+
+## Lumi out of the water if the lead opened under her (done behind the film's closing fade).
+func _step_lumi_off() -> void:
+	var lumi: Node3D = _lumi()
+	if lumi == null or _path.size() < 2:
+		return
+	var l: Vector3 = _fb.inverse() * (lumi.global_position - _o)
+	if l.z < -1.0 or l.z > _len + 1.0:
+		return
+	var c: Vector3 = _path_at(l.z)
+	var reach: float = _half_width(l.z) * 1.25 + 0.9
+	if absf(l.x - c.x) >= reach or absf(l.y - c.y) > 3.0:
+		return
+	var sgn: float = _side if absf(l.x - c.x) < 0.2 else signf(l.x - c.x)
+	lumi.global_position += _fb.x * (c.x + sgn * reach - l.x)
+
+
 # --- Where --------------------------------------------------------------------------------------
 
 func _lumi() -> Node3D:
@@ -130,6 +310,12 @@ func _site_centre() -> Variant:
 		return (s as Node3D).global_position
 	if s is Vector3:
 		return s
+	if s is int or s is float:  # the game: the nearest base's index
+		var sm: SiteManager = _sm()
+		var i: int = int(s)
+		if sm and i >= 0 and i < sm.roots.size() and is_instance_valid(sm.roots[i]) and sm.prefab(i) != null:
+			_site_i = i
+			return sm.roots[i].global_position
 	return null
 
 
@@ -229,6 +415,12 @@ func _place() -> void:
 				if not _sees(eye, eye + (dir * 60.0 + up * 22.0).normalized() * 40.0):
 					blocked_n += 1.0
 			worst = minf(worst, blocked_n)
+		# Not under Lumi: the water opens beside her, never where she stands.
+		if lumi and float(cand[3]) != 0.0:
+			var rel: Vector3 = lumi.global_position - (from + dir * lead_in)
+			var along_l: float = clampf(rel.dot(dir), 0.0, _len)
+			if (rel - dir * along_l).length() < _f("width_m", 2.5) * 1.6 + 2.5:
+				bumps += 8.0
 		var score: float = bumps + float(cand[2]) + (hi - lo) * 1.2 + worst  # water lies level
 		if score < best_score:
 			best_score = score
@@ -310,7 +502,7 @@ func _path_at(s: float) -> Vector3:
 ## Half width of the open water s metres along: a long lens, blunt at the near end.
 func _half_width(s: float) -> float:
 	var k: float = clampf(s / _len, 0.0, 1.0)
-	return _f("width_m", 2.5) * pow(sin(PI * pow(k, 0.8)), 0.7) * smoothstep(0.0, 0.12, k) * (1.0 - smoothstep(0.86, 1.0, k))
+	return _f("width_m", 2.5) * pow(sin(PI * pow(k, 0.8)), 0.7) * smoothstep(0.0, 0.3, k) * (1.0 - smoothstep(0.8, 1.0, k))
 
 
 # --- Pieces -------------------------------------------------------------------------------------
@@ -383,7 +575,7 @@ func _build_lead() -> void:
 	add_child(mi)
 	# One warm light over the water, for the ice lips, the steam and Lumi.
 	_lamp = OmniLight3D.new()
-	_lamp.light_color = Color(1.0, 0.62, 0.3)
+	_lamp.light_color = Color(1.0, 0.7, 0.42)
 	_lamp.omni_range = 15.0
 	_lamp.omni_attenuation = 1.4
 	_lamp.shadow_enabled = false
@@ -527,7 +719,8 @@ func _build_aurora() -> void:
 		const SEG := 40
 		const ROWS := 5
 		var r: float = float(b.get("r", 500.0))
-		var az0: float = float(b.get("az", 0.0))
+		# az is measured from where the last shot looks, mirrored with the camera's side.
+		var az0: float = atan2(-_side * 17.0, 25.0) - _side * float(b.get("az", 0.0))
 		var span: float = float(b.get("span", 1.2))
 		var grid: Array = []
 		for i: int in SEG + 1:
@@ -552,6 +745,7 @@ func _build_aurora() -> void:
 		mat.set_shader_parameter("phase", bi * 1.7)
 		mat.set_shader_parameter("rays", 38.0 + bi * 9.0)
 		mat.set_meta("k", float(b.get("k", 1.0)))
+		mat.set_meta("at", float(b.get("at", 0.0)))
 		var mi := MeshInstance3D.new()
 		mi.name = "Aurora%d" % bi
 		mi.mesh = st.commit()
@@ -572,7 +766,7 @@ static func _ease(t: float, a: float, b: float) -> float:
 func _apply(t: float) -> void:
 	var crack_s: float = _f("crack_from_s", 2.0)
 	var crack_e: float = _f("crack_to_s", 11.0)
-	var front: float = lerpf(-1.0, _len + 2.0, _ease(t, crack_s, crack_e) * 0.5 + 0.5 * clampf((t - crack_s) / (crack_e - crack_s), 0.0, 1.0))
+	var front: float = lerpf(_f("crack_head_m", 0.0), _len + 2.0, _ease(t, crack_s, crack_e) * 0.5 + 0.5 * clampf((t - crack_s) / (crack_e - crack_s), 0.0, 1.0))
 	var open: float = _ease(t, _f("open_from_s", 6.5), _f("open_to_s", 17.0))
 	var glow: float = _ease(t, _f("glow_from_s", 9.0), _f("glow_to_s", 19.0))
 	var lights: float = clampf((t - _f("lights_from_s", 13.0)) / _f("lights_over_s", 9.0), 0.0, 1.0) * 1.3
@@ -582,7 +776,7 @@ func _apply(t: float) -> void:
 		open = 1.0
 		glow = _f("glow_after", 0.7)
 		lights = 1.3
-		aur = _f("aurora_after", 0.55)
+		aur = _f("aurora_after", 0.55) * _near
 	if _lead_mat:
 		_lead_mat.set_shader_parameter("front", front)
 		_lead_mat.set_shader_parameter("open", open)
@@ -594,8 +788,13 @@ func _apply(t: float) -> void:
 		_lamp.light_energy = glow * _f("lamp_energy", 1.6)
 	if _steam:
 		_steam.emitting = open > 0.35
+	if _lead_mat:
+		_lead_mat.set_shader_parameter("glow_gain", _f("glow_gain", 0.26))
 	for m: ShaderMaterial in _aurora_mats:
-		m.set_shader_parameter("strength", aur * float(m.get_meta("k", 1.0)) * _f("aurora_strength", 1.0))
+		# One curtain after another: each has its own place in the swell.
+		var at: float = float(m.get_meta("at", 0.0))
+		var own: float = smoothstep(at, at + 0.5, aur) if not done else aur
+		m.set_shader_parameter("strength", own * float(m.get_meta("k", 1.0)) * _f("aurora_strength", 1.0))
 		m.set_shader_parameter("t_slow", _slow)
 
 
@@ -606,15 +805,15 @@ func _camera(t: float) -> void:
 		return
 	var sx: float = _side
 	var keys: Array = [
-		[0.0, Vector3(sx * 2.6, 1.7, -9.5), Vector3(0, 0.3, 8.0), 50.0],
-		[11.0, Vector3(sx * 3.4, 2.0, -7.5), Vector3(0, 0.2, 12.0), 50.0],
-		[20.0, Vector3(sx * 8.5, 3.6, 0.5), Vector3(0, 0.6, _len * 0.5), 52.0],
-		[29.0, Vector3(sx * 9.5, 3.2, -4.0), Vector3(sx * -4.0, 15.0, _len * 0.9), 56.0],
-		[_total(), Vector3(sx * 9.8, 3.2, -4.6), Vector3(sx * -4.0, 16.5, _len * 0.9), 56.0],
+		[0.0, CAM_SPOTS[0] * Vector3(sx, 1, 1), Vector3(-sx * 2.0, 0.3, 10.0), 50.0],
+		[_f("cam_k1_s", 10.0), CAM_SPOTS[1] * Vector3(sx, 1, 1), Vector3(0, 0.2, 13.0), 50.0],
+		[_f("cam_k2_s", 19.0), CAM_SPOTS[2] * Vector3(sx, 1, 1), Vector3(-sx * 3.0, 0.4, _len * 0.5), 54.0],
+		[_f("cam_k3_s", 30.0), CAM_SPOTS[3] * Vector3(sx, 1, 1), Vector3(-sx * 6.0, 9.0, _len * 0.75), 62.0],
+		[_total(), CAM_SPOTS[3] * Vector3(sx, 1, 1) + Vector3(sx * 0.3, 0.0, -0.5), Vector3(-sx * 6.0, 9.6, _len * 0.75), 62.0],
 	]
 	if Settings.reduced_motion:  # one still place; only the look rises
 		for k: Array in keys:
-			k[1] = Vector3(sx * 8.5, 3.4, -3.0)
+			k[1] = Vector3(sx * 10.5, 3.8, 1.0)
 	var pos: Vector3 = keys[0][1]
 	var look: Vector3 = keys[0][2]
 	var fov: float = keys[0][3]
@@ -666,8 +865,22 @@ func _soft_rumble() -> void:
 
 func _process(delta: float) -> void:
 	_slow = fmod(_slow + delta, 3600.0)
+	if _waiting:
+		_near_acc += delta
+		if _near_acc >= 0.5:
+			_near_acc = 0.0
+			_restore_step()
+		return
 	if done:
-		_apply(_t)
+		_near_acc += delta
+		if _near_acc >= 0.5:  # the sky's curtains belong to this base: they fade with distance
+			_near_acc = 0.0
+			var lumi: Node3D = _lumi()
+			var d: float = lumi.global_position.distance_to(_o) if lumi else 0.0
+			_near = 1.0 - smoothstep(_f("aurora_near_m", 160.0), _f("aurora_far_m", 420.0), d)
+			visible = _near > 0.0
+		if visible:
+			_apply(_t)
 		return
 	if _ending:
 		_apply(_t)
@@ -675,17 +888,39 @@ func _process(delta: float) -> void:
 	_t += delta
 	_apply(_t)
 	_camera(_t)
-	_cue("groan", _f("crack_from_s", 2.0) - 0.4, func() -> void:
+	_cue("groan", maxf(_f("crack_from_s", 0.0) - 0.4, 0.3), func() -> void:
 		Audio.play("groan", 0.5, -15.0)
 		_soft_rumble())
-	_cue("creak", 6.0, func() -> void: Audio.play("groan", 0.62, -20.0))
-	_cue("steam", 12.5, func() -> void: Audio.play("steam", 0.6, -20.0))
+	_cue("creak", 5.0, func() -> void: Audio.play("groan", 0.62, -20.0))
+	_cue("steam", _f("open_from_s", 5.0) + 5.0, func() -> void: Audio.play("steam", 0.6, -20.0))
 	_cue("line0", _f("line_1_s", 14.0), _say.bind(0))
 	_cue("sparkle", _f("aurora_from_s", 16.0) + 4.0, func() -> void: Audio.play("sparkle", 0.7, -16.0))
 	_cue("line1", _f("line_2_s", 23.5), _say.bind(1))
+	_dev_key("rime-finish-skip", "ui_cancel")
+	_dev_key("rime-finish-pause", "ui_accept")
 	var skipped: bool = is_instance_valid(_cine) and _cine.skipped
 	if _t >= _total() or skipped:
 		_wrap_up(skipped)
+
+
+## Dev: presses `action` once, S film seconds in (--rime-finish-skip=S, --rime-finish-pause=S).
+func _dev_key(flag: String, action: String) -> void:
+	if not DevHooks.has(flag) or _dev_keys.has(flag) or _t < DevHooks.get_f(flag, 5.0):
+		return
+	_dev_keys[flag] = true
+	_press(action)
+	print("[rime-finish] dev: %s at %.1f s" % [action, _t])
+	if action == "ui_accept":  # paused: the film's clock stands, so the second press goes by the wall clock
+		get_tree().create_timer(1.5, true, false, true).timeout.connect(func() -> void:
+			print("[rime-finish] dev: paused=%s (time scale %.1f, film at %.2f s)" % [str(Engine.time_scale == 0.0), Engine.time_scale, _t])
+			_press(action))
+
+
+func _press(action: String) -> void:
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = true
+	Input.parse_input_event(ev)
 
 
 func _wrap_up(skipped: bool) -> void:
@@ -705,6 +940,7 @@ func _wrap_up(skipped: bool) -> void:
 func _settle() -> void:
 	_t = _total()
 	_apply(_t)
+	_build_rim()
 
 
 func _finish() -> void:
@@ -713,6 +949,8 @@ func _finish() -> void:
 	done = true
 	_t = _total()
 	_apply(_t)
+	_build_rim()
+	_remember()
 	print("[rime-finish] finished")
 	finished.emit()
 
