@@ -10,7 +10,7 @@ extends Node3D
 ## Names, Codex pages and photos: data/planets/tidewell/fauna.json ("where": "own"). Numbers:
 ## sea_life.json. Nothing here is saved, except what has been seen (the same lists as Fauna's).
 ## Everything is a plain point on the globe, drawn in one MultiMesh for each model; no colliders.
-## Dev: --tw-sea-now (no waiting for the first of each kind).
+## Dev: --tw-sea-now (hardly any waiting between two of a kind; the clean share is what the tour says).
 
 const Whale := preload("res://planet/planets/tidewell/whale.gd")
 const Props := preload("res://planet/planets/tidewell/song_props.gd")
@@ -280,7 +280,7 @@ func _come(delta: float) -> void:
 			most = int(c["max_after_grove"])
 		if id == "dolphin" and _afloat():
 			every = c["every_boat_s"]
-		_wait[id] = _rng.randf_range(float(every[0]), float(every[1]))
+		_wait[id] = _rng.randf_range(float(every[0]), float(every[1])) if not DevHooks.has("tw-sea-now") else 3.0
 		if _groups(id) >= most or _planet < float(c["planet"]) or (_night > 0.5 and id in DAY_ONLY):
 			continue
 		if id == "tern" and not HubPlan.woken(TERNS_FROM):
@@ -306,8 +306,6 @@ func _bring(id: String, c: Dictionary) -> bool:
 		var mid: Vector3 = (_lumi + way * off).normalized()
 		var from: Vector3 = (_lumi + way * off + right * s * (38.0 if id in ["dolphin", "pelican"] else 14.0)).normalized()
 		if not _wet_line(from, mid):
-			continue
-		if id == "dolphin" and not (_open(mid, 3.0) and _open(from, 3.0)):
 			continue
 		for k: int in n:
 			var o: One = _new(id, k)
@@ -529,12 +527,15 @@ func _dolphin(o: One, dt: float) -> void:
 			var on: Vector3 = _lumi_v.slide(up).normalized()
 			var right: Vector3 = on.cross(up).normalized()
 			var s: float = 1.0 if o.k % 2 == 0 else -1.0
-			o.goal = (_lumi + _lumi_v * 1.0 + right * s * (5.0 + 1.3 * (o.k >> 1)) + on * (6.0 - 2.6 * (o.k >> 1))).normalized()
+			o.goal = (_lumi + _lumi_v * 0.25 + right * s * (5.0 + 1.3 * (o.k >> 1)) + on * (6.0 - 2.6 * (o.k >> 1))).normalized()
 		else:
 			o.goal = (o.up + o.fwd * 12.0 / _field.grid.radius_m).normalized()
-			if not _open((o.up + o.fwd * 7.0 / _field.grid.radius_m).normalized(), 2.0):
+			if not _field.is_water(_field.grid.cell_at((o.up + o.fwd * 14.0 / _field.grid.radius_m).normalized())):
 				var turn: float = 0.9 if int(o.clock * 0.1) % 2 == 0 else -0.9
 				o.goal = (o.up + o.fwd.rotated(o.up, turn) * 12.0 / _field.grid.radius_m).normalized()
+			elif _gone_m(o) > 36.0 and o.clock < stay - 12.0:  # round again, past the other side of him
+				var in_: Vector3 = (_lumi.normalized() - o.up).slide(o.up).normalized()
+				o.goal = (_lumi + in_.cross(o.up) * 17.0).normalized()
 			if o.clock > stay:
 				o.gone = true
 	var want: float = 5.2
@@ -558,13 +559,15 @@ func _dolphin(o: One, dt: float) -> void:
 			o.t = _rng.randf_range(1.3, 3.2)
 			_ring(_ahead_of(o, 0.7), 2.6, 2.2)
 	else:
-		# Just under the surface: the back and its fin come up between two leaps.
-		o.h = lerpf(o.h, -0.34 + 0.2 * sin(o.clock * 1.9 + o.k), minf(dt * 3.0, 1.0))
+		# Just under the surface: the back and its fin come up between two leaps, never through floating trash.
+		if o.sea_t == 0.25:
+			o.side.x = 0.0 if _open((o.up + o.fwd * o.speed * 0.3 / _field.grid.radius_m).normalized(), 0.8) else -0.5
+		o.h = lerpf(o.h, -0.34 + 0.2 * sin(o.clock * 1.9 + o.k) + o.side.x, minf(dt * 3.0, 1.0))
 		o.pitch = lerpf(o.pitch, 0.12 * cos(o.clock * 1.9 + o.k), minf(dt * 4.0, 1.0))
 		if o.t <= 0.0:
 			o.t = 0.6
 			var there: Vector3 = (o.up + o.fwd * (o.speed * LEAP_S + 1.0) / _field.grid.radius_m).normalized()
-			if o.clock > 0.5 and not o.gone and _open(there, 1.2):  # it never comes down on trash or on land
+			if o.clock > 0.5 and not o.gone and _open(there, 0.9) and _open(o.up, 0.6):  # it never comes down on trash or on land
 				o.what = "leap"
 				o.t = LEAP_S
 				_ring(_ahead_of(o, 0.7), 1.8, 1.8)

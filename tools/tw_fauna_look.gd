@@ -7,7 +7,11 @@ extends Node
 ##       turn=0   degrees off     burst=0  more pictures, half a second apart
 ##       out=60   metres from the shore (sea)      planet=0.5  the planet's clean share, as the rules see it
 ##       look=ID  Lumi and the camera turn to the nearest one, near=6 metres from it
-##       flags=a+b  story flags or stats set to 1 first
+##       flags=a+b  story flags or stats set to 1 first      woken=8  that base is awake
+##       drive=9  Lumi glides ahead at so many metres a second while it waits and takes its pictures
+##       close=a+b  a camera of its own beside the nearest of each, PREFIX_<n>_<id>.png; m=3 metres off, off=0.6 its
+##                angle from Lumi's side of it (radians), high=0.25 its height, fov=38
+##       watch=ID   prints what the first of that kind out on the sea does, twice a second for the wait
 ## Prints the wet and dry hexes round each base (--tw-fauna-map) and who is there after each wait.
 
 var world: Node
@@ -68,6 +72,8 @@ func _stop(stop: String, k: int) -> void:
 	for fl: String in str(o.get("flags", "")).split("+", false):
 		GameState.flags[fl] = true
 		GameState.stats[fl] = 1
+	if o.has("woken"):
+		HubPlan.state(int(o["woken"]))["woken"] = true
 	var hub: int = int(at[0])
 	var here: int = int(globe.get("sites")[hub]["cell"])
 	var up: Vector3 = f.grid.centers[here]
@@ -107,14 +113,31 @@ func _stop(stop: String, k: int) -> void:
 	while left > 0.0 and world.get("fauna") == null:  # the base is still being built
 		left -= 1.0
 		await DevHooks.wait_wall_for(1.0)
-	await DevHooks.wait_wall_for(float(o.get("wait", 8.0)))
+	_drive = float(o.get("drive", 0.0))
+	_patch = patch
+	var sea0: Node = get_tree().get_first_node_in_group("sea_life")
+	var until: int = Time.get_ticks_msec() + int(float(o.get("wait", 8.0)) * 1000.0)
+	while Time.get_ticks_msec() < until:
+		await DevHooks.wait_wall_for(0.5)
+		if o.has("watch") and sea0:
+			_watch(sea0, str(o["watch"]))
 	var fa: Fauna = world.get("fauna") as Fauna
 	print("[tw-fauna] stop %d %s: %s" % [k, stop, str(fa.census()) if fa else "no base near: no animals"])
 	var sea: Node = get_tree().get_first_node_in_group("sea_life")
 	if sea:
 		print("[tw-fauna] stop %d sea: %s" % [k, str(sea.call("census"))])
+		if DevHooks.has("tw-fauna-open") and not (sea.get("_wet") as PackedInt32Array).is_empty():  # how much of the water round Lumi is free of floating trash
+			for r: float in [0.6, 1.0, 1.5, 2.0, 3.0]:
+				var wet: PackedInt32Array = sea.get("_wet")
+				var n: int = 0
+				for i: int in 400:
+					n += 1 if sea.call("_open", sea.call("_in_cell", wet[randi() % wet.size()]), r) else 0
+				print("[tw-fauna]   open within %.1f m: %d%% of %d cells" % [r, n / 4, wet.size()])
 	if o.has("look") and (fa or sea):
 		await _turn_to(fa, sea, str(o["look"]), float(o.get("near", 6.0)), patch, cam, f)
+	if o.has("close"):
+		for id: String in str(o["close"]).split("+", false):
+			await _close(id, o, fa, sea, k)
 	for b: int in int(o.get("burst", 0)) + 1:
 		if DisplayServer.get_name() != "headless":
 			DevHooks.save_viewport("%s_%d%s.png" % [DevHooks.get_s("tw-fauna", "/tmp/tw"), k, "_b%d" % b if b > 0 else ""])
@@ -152,3 +175,67 @@ func _turn_to(fa: Fauna, sea: Node, id: String, near: float, patch: Patch, cam: 
 			break
 	for i: int in 4:
 		await get_tree().process_frame
+
+
+var _drive: float = 0.0
+var _patch: Patch
+
+
+func _process(_delta: float) -> void:
+	if _drive > 0.0 and _patch != null and _patch.sphere_motor != null:
+		_patch.sphere_motor.hv = _patch.forward() * _drive
+
+
+func _watch(sea: Node, id: String) -> void:
+	for one: RefCounted in sea.get("ones"):
+		if one.get("id") == id:
+			print("[tw-fauna] %.1f %s %s h %.2f speed %.1f %.0f m off" % [Time.get_ticks_msec() / 1000.0, id, one.get("what"), one.get("h"), one.get("speed"), sea.call("_gone_m", one)])
+			return
+
+
+## Where it is, up there, and the way it looks. [] when there is none.
+func _find(id: String, fa: Fauna, sea: Node) -> Array:
+	var best: Array = []
+	var bd: float = INF
+	for a: Fauna.Animal in (fa.animals if fa else [] as Array[Fauna.Animal]):
+		var d: float = fa._w(a.pos).distance_to(_patch.global_position)
+		if a.sp == id and d < bd and a.fade > 0.9:
+			bd = d
+			best = [fa._w(a.pos), fa.global_basis * Vector3(-sin(a.yaw), 0, -cos(a.yaw)), a.size]
+	if best.is_empty() and sea:
+		for one: RefCounted in sea.get("ones"):
+			if one.get("id") == id and float(one.get("fade")) > 0.9 and one.get("what") != "wet":
+				return [sea.call("_at", one), one.get("fwd"), one.get("size")]
+		var p: Vector3 = sea.call("nearest", id)
+		if p != Vector3.INF:
+			return [p, SphereGrid.frame(p).x, 1.0]
+	return best
+
+
+func _close(id: String, o: Dictionary, fa: Fauna, sea: Node, k: int) -> void:
+	var it: Array = _find(id, fa, sea)
+	if it.is_empty():
+		print("[tw-fauna] no %s for a close picture" % id)
+		return
+	var cam := Camera3D.new()
+	add_child(cam)
+	cam.fov = float(o.get("fov", 38.0))
+	cam.near = 0.05
+	cam.far = 4000.0
+	cam.make_current()
+	for shot: int in int(o.get("shots", 1)):
+		for i: int in 4:
+			it = _find(id, fa, sea)
+			if it.is_empty():
+				break
+			var at: Vector3 = it[0]
+			var up: Vector3 = at.normalized()
+			var fwd: Vector3 = (it[1] as Vector3).slide(up).normalized()
+			var way: Vector3 = fwd.rotated(up, float(o.get("off", 0.9)))
+			var m: float = float(o.get("m", 3.0))
+			cam.look_at_from_position(at + way * m + up * m * float(o.get("high", 0.25)), at + up * float(o.get("mid", 0.12)), up)
+			await get_tree().process_frame
+		if DisplayServer.get_name() != "headless":
+			DevHooks.save_viewport("%s_%d_%s%s.png" % [DevHooks.get_s("tw-fauna", "/tmp/tw"), k, id, "_%d" % shot if shot > 0 else ""])
+	cam.queue_free()
+	await get_tree().process_frame
