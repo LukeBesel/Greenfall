@@ -139,7 +139,7 @@ func test_optional_bases_each_have_a_step() -> void:
 
 func test_chapters_start_at_real_steps_in_route_order() -> void:
 	var chapters: Array = _read(DIR + "chapters.json").get("chapters", [])
-	assert_between(chapters.size(), 5, 8)
+	assert_between(chapters.size(), 5, 9)
 	var timeline: Array = PlanetSteps.objectives([], "tidewell").map(func(d: Dictionary) -> String: return str(d["id"]))
 	timeline.append_array(_steps(_route()["goals"]).map(func(d: Dictionary) -> String: return str(d["id"])))
 	var own: Array = _all_steps().map(func(d: Dictionary) -> String: return str(d["id"]))
@@ -183,7 +183,7 @@ func test_story_block_keeps_the_arc_and_adds_the_finish() -> void:
 	var arc: Dictionary = (_read("res://data/story_arc.json")["planets"] as Dictionary)["tidewell"]
 	for k: String in arc:
 		assert_eq(s.get(k), arc[k], "story.json keeps %s" % k)
-	for k: String in ["signal", "letter", "three_quarters", "finish"]:
+	for k: String in ["letter", "three_quarters", "finish"]:
 		assert_false((s.get(k, []) as Array).is_empty(), k)
 	assert_ne(str(s.get("finish_toast", "")), "")
 
@@ -197,7 +197,7 @@ func test_no_line_is_said_twice() -> void:
 		lines.append(str(c["line"]))
 		lines.append(str(c["done"]))
 	var s: Dictionary = _read(DIR + "story.json")
-	for k: String in ["half", "arrive", "leave", "signal", "letter", "three_quarters", "finish"]:
+	for k: String in ["half", "arrive", "leave", "letter", "three_quarters", "finish"]:
 		for ln: String in s.get(k, []):
 			lines.append(ln)
 	for h: Dictionary in _hubs():

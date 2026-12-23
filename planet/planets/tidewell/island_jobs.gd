@@ -68,7 +68,10 @@ func _state() -> Dictionary:
 	return HubPlan.job_state(_site, str(_step["id"]))
 
 
+## A base woken before it had its job (an older save) shows the work as done.
 func _is_done(k: int) -> bool:
+	if HubPlan.woken(_site):
+		return true
 	for v: Variant in HubPlan.job_peek(_site, str(_step["id"])).get("done", []):
 		if int(v) == k:  # a loaded save has them as floats
 			return true
@@ -121,7 +124,7 @@ func _arrive() -> void:
 		if not _step.get("clear", false):
 			_make_room(spot.global_position)
 		_dress(k)
-		use.register(spot, USE_M, _prompt.bind(k), _use_spot.bind(k), _can_use.bind(k))
+		use.mark_build(use.register(spot, USE_M, _prompt.bind(k), _use_spot.bind(k), _can_use.bind(k)), true)  # E before a bale lying there
 		await get_tree().process_frame
 		if _purpose == null or _purpose.site != site:
 			_laying_out = false
@@ -133,7 +136,7 @@ func _arrive() -> void:
 		var foot: Vector3 = _purpose.landmark(site)["pos"]
 		_dock.global_transform = _stand(_dock_point(foot), foot)
 		_make_room(_dock.global_position)
-		use.register(_dock, USE_M + 0.8, _dock_prompt, _use_dock, _can_use_dock)
+		use.mark_build(use.register(_dock, USE_M + 0.8, _dock_prompt, _use_dock, _can_use_dock), true)
 		_dress_dock()
 		_dress_load()
 	_laying_out = false
@@ -479,7 +482,8 @@ func _dress(k: int) -> void:
 func _dress_dock() -> void:
 	if is_instance_valid(_dock_look):
 		_dock_look.queue_free()
-	_dock_look = props.dock(str(_step["id"]), (_state().get("done", []) as Array).size())
+	var there: int = _nodes.size() if HubPlan.woken(_site) else (_state().get("done", []) as Array).size()
+	_dock_look = props.dock(str(_step["id"]), there)
 	_dock.add_child(_dock_look)
 
 

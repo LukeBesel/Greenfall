@@ -46,7 +46,7 @@ func _process(delta: float) -> void:
 	var use: Interactables = world.get("interactables") as Interactables
 	if tower != null and use != null:
 		_tower = tower
-		use.register(tower, 2.2, _prompt, answer, open)
+		use.mark_build(use.register(tower, 2.2, _prompt, answer, open), true)  # E before a bale lying there
 
 
 ## Whether the story has come to the reply. The saved step decides, not what the card shows: a trip

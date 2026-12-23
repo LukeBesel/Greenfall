@@ -60,7 +60,7 @@
       {"n": 12, "kind": "livery", "id": "livery_halo"},
       {"n": 14, "kind": "part", "rarity": 4},
       {"n": 16, "kind": "capsule"},
-      {"n": 18, "kind": "builder_crate"},
+      {"n": 18, "kind": "builder", "id": "lucky_clover"},
       {"n": 20, "kind": "part", "rarity": 4}
     ],
     "repeat_every": 5
@@ -123,9 +123,9 @@
     {"id": "lumi_tread_charm", "name": "Brass Bell", "source": "lumi_level", "desc": "Lumi Level 30. A little brass bell. It jingles on every bump."},
     {"id": "lumi_star_chart", "name": "Pocket Star Chart", "source": "lumi_level", "desc": "Lumi Level 40. The ark's route home, folded small. One star is circled."},
     {"id": "lumi_glow_ribbon", "name": "Glow Ribbon", "source": "lumi_level", "desc": "Lumi Level 50. A ribbon that holds a little light. Lumi ties it to the antenna."},
-    {"id": "contract_pen", "name": "Contract Pen", "source": "contracts", "desc": "Your first contract signed. The pen has a tiny leaf on top.", "milestone": 1},
-    {"id": "contract_clipboard", "name": "Foreman's Clipboard", "source": "contracts", "desc": "Ten contracts done. Every box ticked, every box green.", "milestone": 10},
-    {"id": "contract_crown", "name": "Contractor's Crown", "source": "contracts", "desc": "Twenty-five contracts. The crown is a bent can. You wear it anyway.", "milestone": 25},
+    {"id": "contract_pen", "name": "Contract Pen", "source": "contracts", "desc": "Your first request signed off. The pen has a tiny leaf on top.", "milestone": 1},
+    {"id": "contract_clipboard", "name": "Foreman's Clipboard", "source": "contracts", "desc": "Ten requests done. Every box ticked, every box green.", "milestone": 10},
+    {"id": "contract_crown", "name": "Contractor's Crown", "source": "contracts", "desc": "Twenty-five requests. The crown is a bent can. You wear it anyway.", "milestone": 25},
     {"id": "capsule_rubber_frog", "name": "Rubber Frog", "source": "capsule", "desc": "Squeaks in a minor key."},
     {"id": "capsule_tiny_cactus", "name": "Tiny Cactus", "source": "capsule", "desc": "Needs no water. Quietly smug about it."},
     {"id": "capsule_holo_koi", "name": "Holo Koi", "source": "capsule", "desc": "A hologram fish that swims round your chest."},

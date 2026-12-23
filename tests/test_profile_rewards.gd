@@ -274,8 +274,8 @@ func test_return_keeps_ochre_discoveries_and_receipts_without_replaying_them() -
 	var kit := float(Homeward.arrival_kit(1)["cubes"])
 	assert_true(Glim.buy("light"))
 	assert_true(Tunes.spend_scratched(TRACK, false))
-	GameState.flags["biomes_visited"] = ["dust_dunes"]
-	assert_true("biome_1" in Achievements.check_all(123.5))
+	GameState.flags["biomes_visited"] = ["dust_dunes", "frostcap", "neon_coast"]
+	assert_true("biome_3" in Achievements.check_all(123.5))
 	assert_true(Codex.unlock("animals:fennec"))
 	assert_true(SaveManager.save_game(false))
 	watch_signals(EventBus)
@@ -285,14 +285,14 @@ func test_return_keeps_ochre_discoveries_and_receipts_without_replaying_them() -
 	assert_eq(Tunes.held(), [TRACK])
 	assert_eq(Tunes.play_count(TRACK), 1)
 	assert_true(GameState.flags.get("biomes_visited", []).is_empty())
-	assert_eq(Achievements.unlocked_map().get("biome_1"), 123.5)
+	assert_eq(Achievements.unlocked_map().get("biome_3"), 123.5)
 	assert_eq(Codex.unlocked_list().count("animals:fennec"), 1)
 	# A quick quit before Verdance's next autosave still has the departure archive.
 	_use_profile(2)
-	assert_false(Achievements.is_unlocked("biome_1"))
+	assert_false(Achievements.is_unlocked("biome_3"))
 	assert_false(Codex.is_unlocked("animals:fennec"))
 	_use_profile(1)
-	assert_eq(Achievements.unlocked_map().get("biome_1"), 123.5)
+	assert_eq(Achievements.unlocked_map().get("biome_3"), 123.5)
 	assert_eq(Codex.unlocked_list().count("animals:fennec"), 1)
 	assert_true(Tunes.spend_scratched(TRACK, false))
 	assert_true(SaveManager.save_game(false))
