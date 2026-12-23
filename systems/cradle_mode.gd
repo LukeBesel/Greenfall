@@ -957,6 +957,9 @@ static func restore_orphan(slot: int, picked_from_tie: bool = false) -> bool:
 ## [worlds2] After SaveManager.set_profile: read that save profile's Cradle profile and point the
 ## save slot at its current world.
 static func reload_for_profile() -> void:
+	Designs.pending_toasts.clear()  # not told in the profile before: never told in this one
+	RemoteProgress._acc = 0.0
+	RemoteProgress._dirty = false
 	if persist:
 		load_profile()
 	else:
@@ -1018,6 +1021,7 @@ static func reset_all(pilot_name: String = "") -> bool:
 		# Rotate the verified empty state into the backup too. A damaged
 		# first save must never revive a previous campaign's wallet.
 		SaveManager.write_dict(path, fresh)
+		SteamService.on_emptied(path.get_base_dir())
 		SteamService.on_saved(path)
 		Guard.note(path)
 	profile = fresh

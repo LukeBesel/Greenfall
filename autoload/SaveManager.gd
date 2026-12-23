@@ -150,7 +150,7 @@ func delete_profile(n: int) -> void:
 	var gone: Array = []
 	var newest := 0.0  # [X016] see record_erased
 	for nm: String in DirAccess.get_files_at(dir):
-		if nm.begins_with(ERASED_FILE):
+		if nm.begins_with(ERASED_FILE) or nm == SteamCloud.ACCOUNT_FILE:
 			continue  # [O121] the record of earlier deletions stays
 		if nm.ends_with(".save") or nm.ends_with(BACKUP_EXT) or nm.ends_with(".tmp"):
 			newest = maxf(newest, _stamp_of(dir.path_join(nm)))
@@ -160,6 +160,7 @@ func delete_profile(n: int) -> void:
 			SteamService.on_deleted(dir.path_join(nm))
 	record_erased(dir, gone, newest)
 	Guard.forget_dir(dir)
+	SteamService.on_emptied(dir)
 	remove_tree(dir.path_join("album"))  # [o170] the profile's album pictures (PhotoAlbum.dir) go with it
 
 
@@ -405,6 +406,8 @@ func _failed() -> void:
 func _saved(path: String, parts: Dictionary) -> void:
 	_fail_quiet_until = 0
 	write_failed = false
+	if not CradleMode.profile.is_empty() and path == slot_path() and is_finite(GameState.saved_unix):
+		CradleMode.profile["saved_unix"] = maxf(float(CradleMode.profile.get("saved_unix", 0.0)), GameState.saved_unix)
 	RemoteProgress.forget(path)  # [O180] the forecast cache's mtime key has 1 s resolution
 	if not parts.is_empty() and path == slot_path():
 		# Publish only a completed checkpoint. A surviving world receipt
@@ -503,6 +506,11 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 	var gone := erased_at(slot_path().get_base_dir(), slot_path().get_file())
 	if gone > 0.0 and is_finite(GameState.saved_unix) and GameState.saved_unix < gone:
 		GameState.saved_unix = gone
+	# Every save of a profile is stamped after the last one of any of its planets. A clock that was
+	# once years ahead left one planet "newest" for good, and Steam Cloud saw a tie from then on.
+	var last: Variant = CradleMode.profile.get("saved_unix", 0.0)
+	if _number(last) and is_finite(GameState.saved_unix):
+		GameState.saved_unix = maxf(GameState.saved_unix, float(last))
 	var d: Dictionary = GameState.to_dict()
 	var path: String = slot_path()
 	var parts := CradleMode.CampaignParts.stamp(d)

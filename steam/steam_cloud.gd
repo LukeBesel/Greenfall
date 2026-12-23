@@ -62,6 +62,68 @@ func enabled() -> bool:
 	return api.has_method("fileWrite") and api.has_method("fileRead")
 
 
+## Two Steam accounts on one computer share the save folder, but each has its own cloud. A profile
+## belongs to the account that first synced it (ACCOUNT_FILE in its folder holds a hash of the
+## account, never uploaded). Another account plays it here as before, but it is neither uploaded over
+## that account's own cloud saves nor replaced by them.
+const ACCOUNT_FILE: String = "steam_account"
+var _account: Variant = null
+
+
+## "" when the API cannot say (then there is only one account as far as the game knows).
+func account() -> String:
+	if _account == null:
+		var id: String = str(api.call("getSteamID")) if api != null and api.has_method("getSteamID") else ""
+		_account = id.sha256_text().left(16) if id != "" and id != "0" else ""
+	return _account
+
+
+static func _whose(dir: String) -> String:
+	var f: String = dir.path_join(ACCOUNT_FILE)
+	return FileAccess.get_file_as_string(f).strip_edges() if FileAccess.file_exists(f) else ""
+
+
+## `dir` is marked as another account's: while its files are being deleted it stays so.
+func foreign(dir: String) -> bool:
+	return account() != "" and _whose(dir) not in ["", account()]
+
+
+## Whether the signed-in account may sync the profile folder `dir`. A folder nobody has marked yet,
+## or one without any game left in it, becomes this account's.
+func owns(dir: String) -> bool:
+	if account() == "" or not DirAccess.dir_exists_absolute(dir):
+		return true
+	var whose: String = _whose(dir)
+	if whose == account():
+		return true
+	var games: bool = false
+	for nm: String in DirAccess.get_files_at(dir):
+		games = games or (nm != SaveManager.ERASED_FILE and nm.begins_with("slot_") or nm.begins_with("profile."))
+	if whose != "" and games:
+		return false
+	return claim(dir)
+
+
+## Marks `dir` as this account's. The deletions another account made in it are not this one's.
+func claim(dir: String) -> bool:
+	if account() == "":
+		return true
+	var f: String = dir.path_join(ACCOUNT_FILE)
+	var whose: String = _whose(dir)
+	if whose == account():
+		return true
+	if whose != "":
+		for ext: String in ["", SaveManager.BACKUP_EXT]:
+			var e: String = dir.path_join(SaveManager.ERASED_FILE) + ext
+			if FileAccess.file_exists(e) and DirAccess.rename_absolute(e, dir.path_join("erased_" + whose + ext)) != OK:
+				return false
+	var o := FileAccess.open(f, FileAccess.WRITE)
+	if o == null:
+		return whose == ""
+	o.store_string(account())
+	return true
+
+
 func cloud_exists(name: String) -> bool:
 	return api != null and api.has_method("fileExists") and bool(api.call("fileExists", name))
 
@@ -358,7 +420,7 @@ func sync_dir(dir: String, prefix: String = "") -> Dictionary:  # [o114] one pro
 		last_conflict = arch if DirAccess.get_files_at(arch).size() > 0 else ""
 		if last_conflict == "":
 			DirAccess.remove_absolute(arch)
-		_prune(dir)
+		_prune(dir, last_conflict)
 		return result
 	# Local history wins: keep the losing cloud set aside (every copy that differs, so the other
 	# machine's game survives here even if that machine never syncs again), then upload the local set.
@@ -379,7 +441,7 @@ func sync_dir(dir: String, prefix: String = "") -> Dictionary:  # [o114] one pro
 		if push(dir.path_join(nm), prefix + nm):
 			result[nm] = "local"
 	last_conflict = arch2
-	_prune(dir)
+	_prune(dir, last_conflict)
 	return result
 
 
@@ -445,8 +507,13 @@ static func conflicts(dir: String) -> Array:
 	return out
 
 
-static func _prune(dir: String) -> void:
+## `newest`: the set just kept. Folders are named by save time, and a clock once years ahead would
+## make it look like the oldest.
+static func _prune(dir: String, newest: String = "") -> void:
 	var all: Array = conflicts(dir)
+	if newest != "" and newest.get_file() in all:
+		all.erase(newest.get_file())
+		all.append(newest.get_file())
 	while all.size() > KEEP:
 		var old: String = dir.path_join(str(all.pop_front()))
 		for f: String in DirAccess.get_files_at(old):

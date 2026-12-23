@@ -690,7 +690,7 @@ func _save_summary() -> String:
 	# [v7play] The planet's name, not "Hub N": on the globe current_hub is the flat world's and was always 1.
 	var parts: Array[String] = [tr(CradleMode.world_name()), played, Currencies.local_amount(cubes, Currencies.world_planet())]  # [planets-money] that world's money
 	var saved: float = float(_save.get("saved_unix", 0.0))
-	if saved > 0.0:
+	if saved > 0.0 and saved < Time.get_unix_time_from_system() + 86400.0:  # no date from a clock that was once set years ahead
 		var dt: Dictionary = Time.get_datetime_dict_from_unix_time(int(saved + Time.get_time_zone_from_system().get("bias", 0) * 60))
 		var months: Array[String] = [tr("Jan"), tr("Feb"), tr("Mar"), tr("Apr"), tr("May"), tr("Jun"), tr("Jul"), tr("Aug"), tr("Sep"), tr("Oct"), tr("Nov"), tr("Dec")]
 		parts.append("%d %s %02d:%02d" % [dt["day"], months[int(dt["month"]) - 1], dt["hour"], dt["minute"]])
