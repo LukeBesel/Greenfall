@@ -123,6 +123,7 @@ func _stage(ob: Objectives) -> void:
 			CradleMode.worlds().append({"index": CradleMode.worlds().size(), "planet": str(Homeward.planet_def(k)["id"])})
 	GameState.flags["onboard_brief"] = true
 	GameState.flags["tutorial_step"] = Tutorial.STEPS.size()
+	Camp.stage_bin(_w)
 	var tut: Tutorial = _w.get("tutorial") as Tutorial
 	if tut:
 		tut.step = Tutorial.STEPS.size()

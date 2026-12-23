@@ -1,23 +1,24 @@
 class_name HubBuilds
 extends RefCounted
-## [camp2] Every structure in the yard is a Hub-tab build (owner: "Only the workbench, which you
-## have to repair to start, and the garbage bin. Everything else is a build in the Hub."). This is
-## the one list the Hub tab shows (ui/yard_builds_panel.gd). Each entry routes to the system that
-## owns the thing:
+## Every structure in the yard is a build of the home base (owner: "Only the workbench, which you
+## have to repair to start, and the garbage bin. Everything else is a build in the Hub."), and each
+## base level opens some of them (owner: "the build options shouldnt they just be part of base
+## upgrades?"). The workbench shows them under Upgrades, Base (BenchLists._base), around the next
+## base level. Each entry routes to the system that owns the thing:
 ##   once-builds (drop off the list when built): lean-to, generator, yard lamps, compost press,
 ##     CD player, robot nursery (systems/camp/yard_builds.gd), the bale stations
 ##     (automation/stations.gd), the telescope (automation/telescope.gd), the museum
 ##     (systems/museum.gd, only at its site);
 ##   tiered (only the next tier is shown): the trash bin (automation/trash_bin.gd) and the signal
 ##     tower (story/signal_tower.gd, only at the start base).
-## An entry is only listed once its unlock condition holds (no spoilers). Building one shows it in
-## the world at once with MachineReveal.
+## An entry is only listed once its story condition holds (no spoilers). One that only waits for a
+## base level is listed with that as its reason. What stands stays, whatever the level. Building one
+## shows it in the world at once with MachineReveal.
 ##
 ## Entry: {id, kind ("one_time" | "tiered"), name, desc, cost, reason ("" = can build now),
 ##   tier ("" for a building, else "Trash bin, level 3 of 5" style)}.
-## The list, its order and each id's kind come from data/builds.json (the single source the
-## workbench tabs read): one_time -> the Build tab, tiered -> the Upgrades tab. A tiered id with
-## first_build_one_time (the signal tower) shows its first tier in the Build tab.
+## The list, its order, each id's kind and base level come from data/builds.json. A tiered id with
+## first_build_one_time (the signal tower) counts as a building until its first tier stands.
 
 const PATH: String = "res://data/builds.json"
 
@@ -44,8 +45,7 @@ static func def(id: String) -> Dictionary:
 	return {}
 
 
-## Which workbench tab the next purchase of `id` belongs to right now: "one_time" (Build tab) or
-## "tiered" (Upgrades tab).
+## Whether the next purchase of `id` is a building ("one_time") or a further tier ("tiered").
 static func kind_now(id: String) -> String:
 	var d: Dictionary = def(id)
 	if str(d.get("kind", "one_time")) == "tiered" and bool(d.get("first_build_one_time", false)) and _count(id) == 0:
@@ -61,6 +61,76 @@ static func _count(id: String) -> int:
 		"air_scrubber":
 			return int(GameState.world.get("hub_scrubbers", 0))
 	return 0
+
+
+## The base level that opens `id` (`tier`: which tier of a tiered build, the first is 1).
+static func base_level(id: String, tier: int = 1) -> int:
+	var d: Dictionary = def(id)
+	if bool(d.get("research", false)):  # opened by its research project
+		return maxi(1, int(Research.def(id).get("min_base_level", 1)))
+	var steps: Array = d.get("base_levels", [])
+	if not steps.is_empty():
+		return int(steps[clampi(tier, 1, steps.size()) - 1])
+	return int(d.get("base_level", 1))
+
+
+## The base level the next purchase of `id` needs.
+static func next_level(id: String) -> int:
+	return base_level(id, (TrashBin.level() if id == "trash_bin" else _count(id)) + 1)
+
+
+## True while `id` only waits for a higher base level. A researched machine, the telescope after its
+## research and Blink after enough play time don't wait.
+static func level_locked(world: Node, id: String) -> bool:
+	if bool(def(id).get("research", false)) or _hub_level(world) >= next_level(id):
+		return false
+	match id:
+		"telescope":
+			var rid: String = Telescope.research_id()
+			return not (Research.exists(rid) and Research.has(rid))
+		"camera_bot":
+			return not YardBuilds.unlocked(id, _hub_level(world))
+	return true
+
+
+## The level a far base must have before its marked spot `id` can be used (planet/sites/far_yard.gd).
+static func far_level(id: String) -> int:
+	return int((cfg().get("far", {}) as Dictionary).get(id, 1))
+
+
+## What base level `level` opens here, as names for the player: builds and tiers that don't stand
+## yet and the workbench's own tiers. Things behind the story stay out (no spoilers).
+static func opens(world: Node, level: int) -> Array[String]:
+	var out: Array[String] = []
+	for t: int in range(BenchTiers.tier() + 1, BenchTiers.max_tier() + 1):
+		if BenchTiers.base_level(t) == level:
+			out.append(BenchTiers.short_name(t))
+	for id: String in ids():
+		if bool(def(id).get("research", false)) or not listed(world, id):
+			continue
+		match id:
+			"trash_bin":
+				for t: int in range(TrashBin.level() + 1, TrashBin.max_level() + 1):
+					if base_level(id, t) == level:
+						out.append(TranslationServer.translate(TrashBin.name_of(t)))
+			"signal_tower":
+				var tiers: Array = SignalTower.cfg().get("tiers", [])
+				for t: int in range(SignalTower.tier() + 1, SignalTower.max_tier() + 1):
+					if base_level(id, t) == level:
+						out.append(TranslationServer.translate(str((tiers[t - 1] as Dictionary).get("name", ""))))
+			_:
+				if base_level(id) == level and (_count(id) == 0):
+					out.append(TranslationServer.translate(str(entry(world, id)["name"])))
+	return out
+
+
+## The machines whose research base level `level` opens, as names for the player.
+static func opens_research(level: int) -> Array[String]:
+	var out: Array[String] = []
+	for id: String in ids():
+		if bool(def(id).get("research", false)) and base_level(id) == level and Research.exists(id) and not Research.has(id):
+			out.append(TranslationServer.translate(str(Research.def(id).get("name", id))))
+	return out
 
 
 static func _hub_level(world: Node) -> int:
@@ -98,7 +168,8 @@ static func is_built(world: Node, id: String) -> bool:
 	return YardBuilds.built(id)
 
 
-## Whether `id` is offered at this base right now (its unlock condition holds and it isn't done).
+## Whether `id` is offered at this base (its story condition holds and it isn't done). It may still
+## wait for a base level: level_locked() and the entry's reason say so.
 static func listed(world: Node, id: String) -> bool:
 	if is_built(world, id):
 		return false
@@ -107,8 +178,8 @@ static func listed(world: Node, id: String) -> bool:
 	if bool(YardBuilds.def(id).get("far_pad", false)) and FarYard.rocket_base(PlanetCfg.current_or("verdance")) > 0:
 		return false  # [journey] built on a far base's pad (FarYard ROCKET), not from this workbench
 	match id:
-		"trash_bin":
-			return true
+		"trash_bin":  # its first level is built on the marked spot in the yard
+			return Camp.bin_ok()
 		"composter":  # [v13goals] no seeds to press: the compost press is only for the planting game
 			if AutoGrow.on():
 				return false
@@ -116,15 +187,12 @@ static func listed(world: Node, id: String) -> bool:
 			return world != null and world.get_node_or_null("SignalTower") != null
 		"air_scrubber":
 			var hub: Hub = world.get("hub") as Hub if world else null
-			return hub != null and hub.level >= int(hub.scrubber_def().get("requires_level", 2))
+			return hub != null
 		"conveyor", "auto_baler", "recycler":
 			return Stations.of(world) != null and Research.exists(id) and Research.has(id) if world else false
 		"telescope":
 			var t: Telescope = Telescope.of(world) if world else null
-			if t == null:
-				return false
-			var rid: String = str(t.data.get("requires_research", "observatory"))
-			return _hub_level(world) >= int(t.data.get("requires_level", 4)) or (Research.exists(rid) and Research.has(rid))
+			return t != null
 		"museum":
 			return world != null and Museum.site_here(world) and Museum.unlocked()
 		"bot_fabricator":  # Gantry Works or the later campaign unlock
@@ -201,11 +269,12 @@ static func entry(world: Node, id: String) -> Dictionary:
 			e["desc"] = str(d.get("desc", ""))
 			e["cost"] = d.get("cost", {})
 			e["reason"] = YardBuilds.block_reason(id, hl)
+	if level_locked(world, id) and id != "telescope":  # the telescope's own reason names its research too
+		e["reason"] = TranslationServer.translate("Requires base level %d.") % next_level(id)
 	return e
 
 
-## What can be bought now, in order. kind "one_time" = the Build tab, "tiered" = the Upgrades tab,
-## "" = both.
+## What this base offers, in order. kind "one_time" = buildings, "tiered" = further tiers, "" = both.
 static func available(world: Node, kind: String = "") -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for id: String in ids():

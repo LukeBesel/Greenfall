@@ -25,6 +25,7 @@ static func run(s: Node, so: SliceOrbit, check: Callable) -> void:
 	if ob == null or depot == null or p == null:
 		check.call("beacon_systems", true, false)
 		return
+	Camp.stage_bin(s)  # an unbuilt bin's spot keeps the beam, whatever the chest holds
 	var bin_pos: Vector3 = Objectives.bin_point(s)
 	var bench_obj: Vector3 = so.bench_position()
 	var bits: Variant = s.get("_ruin_bits")

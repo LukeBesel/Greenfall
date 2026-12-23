@@ -222,7 +222,7 @@ func _build_locked() -> void:
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(tv)
 	tv.add_child(BenchKit.title(tr("The Locker")))
-	tv.add_child(BenchKit.body(tr("Build the Locker in the Build tab, then open it in the yard."), UITheme.CREAM))
+	tv.add_child(BenchKit.body(tr("Build the Locker at the workbench, then open it in the yard."), UITheme.CREAM))
 	tv.add_child(BenchKit.body(tr("Style Lumi and every robot: colours, eyes, head pieces, toppers, robot paint. New pieces unlock as you play.")))
 
 

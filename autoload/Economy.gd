@@ -127,7 +127,7 @@ func base_stat(stat_id: String) -> float:
 
 ## Where a stat comes from: [{source, text}], for the "no hidden multipliers" tooltip.
 func stat_breakdown(stat_id: String) -> Array[Dictionary]:
-	var base_label: String = tr("Base (Mk I, before tier and part rarity)") if "." in stat_id else tr("Base")
+	var base_label: String = tr("Base (Mk I, before tier and part rarity)") if "." in stat_id else tr("Base value")
 	var out: Array[Dictionary] = [{"source": base_label, "text": _fmt_stat(base_stat(stat_id))}]
 	for uid: String in upgrade_order:
 		var u: Dictionary = upgrade_defs[uid]

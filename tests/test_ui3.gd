@@ -17,8 +17,8 @@ func after_each() -> void:
 	GameState.world = _world
 
 
-func test_six_tabs_with_hub_and_rockets_folded_in() -> void:
-	assert_eq(UpgradesScreen.TABS.size(), 5)  # [ui6] no Locker tab
+func test_four_tabs_with_hub_and_rockets_folded_in() -> void:
+	assert_eq(UpgradesScreen.TABS.size(), 4)  # no Locker tab, no Build tab
 	assert_eq(str(UpgradesScreen.TABS[0]["name"]), "Upgrades")
 	assert_eq(UpgradesScreen.TAB_ALIASES["hub"], "patch")
 	assert_eq(UpgradesScreen.TAB_ALIASES["rockets"], "patch")
@@ -38,11 +38,7 @@ func test_upgrades_panel_has_lumi_and_base_sections() -> void:
 	assert_not_null(up.first_button())
 
 
-func test_build_panel_lists_one_time_builds_only() -> void:
-	var bp := BuildPanel.new()
-	add_child_autofree(bp)
-	for id: String in bp._rows:
-		assert_eq(HubBuilds.kind_now(id), "one_time", "%s is a one-time building" % id)
+func test_a_bench_row_shows_a_short_wallet_as_the_red_cost() -> void:
 	var row := BenchRow.new()
 	add_child_autofree(row)
 	row.show_entry("Lamp", "", "A lamp.", {"cubes": 1.0e12}, "Build", "Not enough cubes or parts.", true)
