@@ -4502,7 +4502,7 @@ msgstr "すべての惑星で見つけたものを収めるホール。"
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "%sのホームベースに、専用の博物館を建てられるようになった。"
 
-#: systems/perf_bench.gd:698 ui/pause_menu.gd:166
+#: systems/perf_bench.gd:699 ui/pause_menu.gd:166
 msgid "F9: speed test"
 msgstr "F9：スピードテスト"
 
@@ -5559,11 +5559,11 @@ msgstr "飛ぶ"
 msgid "Play"
 msgstr "あそぶ"
 
-#: tools/walk_travel.gd:1483 ui/system_map.gd:1041
+#: tools/walk_travel.gd:1484 ui/system_map.gd:1041
 msgid "Rocket not ready"
 msgstr "ロケットの準備ができていない"
 
-#: tools/walk_travel.gd:1559 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1560 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr "無料"
 

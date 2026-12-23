@@ -4525,7 +4525,7 @@ msgstr "Um salão para os achados de todos os planetas."
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "%s já pode ter seu próprio museu, na base principal."
 
-#: systems/perf_bench.gd:698 ui/pause_menu.gd:166
+#: systems/perf_bench.gd:699 ui/pause_menu.gd:166
 msgid "F9: speed test"
 msgstr "F9: teste de velocidade"
 
@@ -5582,11 +5582,11 @@ msgstr "Voar"
 msgid "Play"
 msgstr "Jogar"
 
-#: tools/walk_travel.gd:1483 ui/system_map.gd:1041
+#: tools/walk_travel.gd:1484 ui/system_map.gd:1041
 msgid "Rocket not ready"
 msgstr "Foguete não está pronto"
 
-#: tools/walk_travel.gd:1559 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1560 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr "Grátis"
 
