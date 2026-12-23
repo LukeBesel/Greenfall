@@ -19,6 +19,7 @@ extends Node
 signal guide_spoke(text: String)
 
 const GuideVoice := preload("res://systems/glim/glim_guide.gd")
+const GuideLight := preload("res://systems/glim/glim_projection.gd")
 ## [v4calm] Owner item 43: Glim is a little helper bot who followed Lumi and clung to the pod in the
 ## fall. Until he's repaired (the workbench Build entry "Repair Glim", data/camp.json builds.glim)
 ## he hangs on the crashed pod, dark (STUCK_NAME, a broken GlimBot on the pod). Buying the repair
@@ -47,6 +48,7 @@ var _pieces: int = 0
 var _music_t: float = 0.0
 var _moment: bool = false  # [v4calm] the repair moment is playing
 var _dev_repair_at: float = -1.0  # [v4calm] --glim-repair
+var _steps: MeshInstance3D  # the trail of ask_way() before Juno is up
 
 
 static func attach(slice: Node) -> GlimDirector:
@@ -161,7 +163,7 @@ func _spawn(reveal: bool) -> void:
 	if patch:
 		bot.snap_to_target()
 		preload("res://systems/glim/glim_spill.gd").new().setup(self)
-		preload("res://systems/glim/glim_projection.gd").new().setup(self)
+		GuideLight.new().setup(self)
 	if reveal and patch and not Settings.reduced_motion:
 		# Pops out of the junk just ahead of Lumi, then floats up to his shoulder.
 		var from: Vector3 = patch.global_position + (patch.global_basis * Vector3(0, 0.3, -1.1))
@@ -513,6 +515,42 @@ func ask_scan() -> void:
 	else:
 		Audio.play("buzz", 1.6, -16.0)
 		Refuse.say(tr("Juno is still scanning. Try again in a moment."))  # [v9d] say why
+
+
+## "Show me the way" (Juno's bar): the goal card comes up again, the marker swells, the trail is longer
+## for a while, and Juno says the task, also when he has said it before. Before he is repaired the
+## same tab stands under Lumi's name and shows the way without a voice. An answer to a question, so it
+## comes with the guide switched off too.
+func ask_way() -> void:
+	var ob := world.get("objectives") as Objectives
+	if ob == null or ob.guide_off():
+		return
+	ob.show_way()
+	var hud := world.get("hud") as HUD
+	if hud:
+		hud.show_goal_card(Objectives.WAY_S)
+	if not Glim.is_found():
+		if not is_instance_valid(_steps) and world.get("patch") is Node3D:
+			var light := GuideLight.new()
+			light.setup(self)
+			_steps = light
+		return
+	if _moment:
+		return
+	var line := guide.say_again(world)
+	if line != "":
+		guide_spoke.emit(line)
+
+
+## Lost but busy (Objectives._lost_tick). False while Juno can't speak now.
+func say_lost() -> bool:
+	if not is_instance_valid(bot) or _moment or _blocked() or (scan and scan.active()):
+		return false
+	var line := guide.say_again(world, true)
+	if line == "":
+		return false
+	guide_spoke.emit(line)
+	return true
 
 
 ## [v4calm] Before the repair: the Build entry opens once the signal tower stands (the objective

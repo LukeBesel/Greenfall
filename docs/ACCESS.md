@@ -25,3 +25,16 @@ Shapes beside colours, for anything new that says something by colour:
 - A robot job: `RoleMark.draw` / `token` / `texture` (`ui/role_mark.gd`). A new job needs a mark and a hatch there.
 - Trash on the ground or the map: `cb_hatch` (`art/shaders/cb_hatch.gdshaderinc`) behind `if (cb_pattern > 0.0)`.
 - A meaning colour on a 3D material or label: `FxPalette.shown(colour)`, asked again on `Settings.changed`.
+
+## The guide (Settings > Gameplay > Guide)
+
+Read live, so a change counts at once. "Show me the way" in Juno's bar (`GlimDirector.ask_way`) works at every
+level, also with the guide off: it is an answer. For `Objectives.WAY_S` the trail is the strong one.
+
+| | Off | Normal | Strong |
+|---|---|---|---|
+| Juno's light (`glim_projection.gd`) | none | 3 arrows, short | 8 cyan arrows, nearly always, also with the HUD hidden |
+| Marker (`waypoint.gd`) | badge, no swell, no edge arrow | badge or compass strip | badge stays beside the strip |
+| Cleaning on the spot (`Objectives.marker_target`) | no marker | no marker | marker |
+| Nudge while standing still | card only | after 50 s | after 30 s, with a hint on every step |
+| Lost but busy (`Objectives._lost_tick`) | never | after 5 min | after 3 min |

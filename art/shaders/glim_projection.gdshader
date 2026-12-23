@@ -2,7 +2,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, fog_disabled;
 
 // Signed lateral distance and half-width in UV. COLOR.r runs from the
-// lamp to the destination. UV2 carries the shape and gesture phase.
+// lamp to the destination, COLOR.g is 0 for a trail in Juno's cyan. UV2 carries the shape and gesture phase.
 void fragment() {
 	float shape = UV2.x;
 	float phase = UV2.y;
@@ -27,7 +27,7 @@ void fragment() {
 		float reach = phase < 0.0 ? 1.0 : smoothstep(0.0, 0.23, phase);
 		float end = 1.0 - smoothstep(0.46 * reach, reach + 0.01, y);
 		fade = (0.49 * halo + 0.28 * core) * end * (1.0 - 0.42 * y);
-		light = mix(vec3(1.0, 0.81, 0.29), gold, y) + vec3(0.0, 0.09, 0.13) * core;
+		light = mix(mix(vec3(0.62, 0.97, 1.0), ice, y), mix(vec3(1.0, 0.81, 0.29), gold, y), COLOR.g) + vec3(0.0, 0.09, 0.13) * core;
 	} else if (shape < 2.5) {
 		// Distance to one arm of a shallow V, reflected at its tip.
 		vec2 arm = vec2(0.73, -0.46);
@@ -37,7 +37,7 @@ void fragment() {
 		float body = 1.0 - smoothstep(0.046 - footprint, 0.057 + footprint, d);
 		float edge = 1.0 - smoothstep(0.0, 0.12 + footprint, d);
 		fade = 0.92 * body + 0.42 * edge + 0.26 * (1.0 - smoothstep(0.0, 0.25, d));
-		light = mix(gold, vec3(1.0, 0.94, 0.65), body * (1.0 - 0.52 * x));
+		light = mix(mix(ice, gold, COLOR.g), mix(vec3(0.8, 0.99, 1.0), vec3(1.0, 0.94, 0.65), COLOR.g), body * (1.0 - 0.52 * x));
 	} else if (shape < 3.5) {
 		// A cut-glass sparkle and two fine corner lights at the point of
 		// contact. The surrounding object keeps its own depth and shading.
