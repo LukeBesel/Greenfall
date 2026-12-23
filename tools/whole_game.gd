@@ -192,11 +192,16 @@ static func _visit(so: SliceOrbit, to: int) -> void:
 	print("%s %s before: %d robots, %.2f%% clean, %.0f s away" % [TAG, tn, crew, clean * 100.0, away])
 	if not await WalkPlanets._choose_flight(so, to):
 		return
+	var orders: Array[String] = []  # the Bot Fabricator pays for the next robot the moment one is done
+	var paid := func(type: String, _price: Dictionary) -> void: orders.append(type)
+	EventBus.fabricator_order_paid.connect(paid)
 	so = await WalkPlanets._next_world(so.w.get_tree(), tn)
+	EventBus.fabricator_order_paid.disconnect(paid)
 	if so == null:
 		return
 	WalkPlanets._check(Homeward.current_planet() == to and Currencies.local_name() == WalkPlanets.tr_(WalkPlanets.MONEY[to]), "on %s with its own money" % tn)
-	WalkPlanets._check(WalkBases._staff(so).size() == crew, "%s: %d robots, %d in its save" % [tn, WalkBases._staff(so).size(), crew])
+	var here: int = WalkBases._staff(so).size()
+	WalkPlanets._check(here >= crew and here <= crew + orders.size(), "%s: %d robots, %d in its save, the Fabricator began %d more" % [tn, here, crew, orders.size()])
 	WalkPlanets._check(Homeward.clean_share(to) >= clean - 0.0001, "%s: %.3f%% clean, %.3f%% on the map before" % [tn, Homeward.clean_share(to) * 100.0, clean * 100.0])
 	if away >= RemoteProgress.min_away_s():
 		WalkPlanets._check(WalkPlanets._said("while we were away"), "one line tells what the robots did: '%s'" % WalkPlanets._quote("while we were away"))
@@ -304,6 +309,11 @@ static func _again(so: SliceOrbit) -> SliceOrbit:
 	var parts: float = GameState.get_currency("parts").to_float()
 	var drive: int = Homeward.drive()
 	var clean: float = Homeward.planet_clean(k)
+	for i: int in 240:  # the homecoming film plays when Verdance greened a lot meanwhile; Esc there skips, it does not pause
+		if not CradleAnswers.playing:
+			break
+		await WalkPlanets._wait(so.w.get_tree(), 0.5)
+	WalkPlanets._check(not CradleAnswers.playing, "no film holds the screen")
 	var orders := {"cubes": 0.0, "parts": 0.0}  # what the Bot Fabricator pays for its next robot meanwhile
 	var paid := func(_type: String, price: Dictionary) -> void:
 		for key: String in orders:
