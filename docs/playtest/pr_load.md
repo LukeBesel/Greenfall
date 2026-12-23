@@ -48,7 +48,8 @@ Before = `c93c7528` (`team/lead` then), after = `712d748d` (this branch then, po
 | **middle, before** | | | 28.3 | **40.6** | **46.5** | 3.7 |
 | **middle, after** | | | 8.5 | **33.8** | **37.5** | 1.6 |
 
-All six starts reached the film. The aim is 15 s and 25 s, so this state was still far from it.
+All six starts reached the film, and the event log shows no standby during any of them. The aim is 15 s and 25 s, so this state was
+still far from it.
 
 Tests of `712d748d`: 49 files, 499 of 500 passed. The one that failed belonged to a change that has been taken out since.
 
