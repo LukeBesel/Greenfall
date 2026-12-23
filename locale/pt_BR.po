@@ -3229,7 +3229,7 @@ msgstr "Melhore o foguete e depois desperte: %s"
 msgid "Wake the %s (%s)"
 msgstr "Desperte: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:369 tools/ui_audit_run.gd:1154
+#: planet/sites/hub_purpose.gd:369 tools/ui_audit_run.gd:1163
 msgid "E   Wake the %s  (%s)"
 msgstr "E   Despertar: %s  (%s)"
 
@@ -3678,7 +3678,7 @@ msgstr "Bloqueado · pesquisa %s"
 #: robots/fabricator/bot_fabricator.gd:1066 robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115
 #: robots/sphere/sphere_fleet.gd:134 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:680 ui/bench_bots.gd:731 ui/fabricator_panel.gd:270
-#: ui/fabricator_panel.gd:440
+#: ui/fabricator_panel.gd:441
 msgid "No room for more robots."
 msgstr "Não cabem mais robôs."
 
@@ -3871,7 +3871,7 @@ msgid "Crew shuttle"
 msgstr "Transporte de robôs"
 
 #: robots/fabricator/bot_fabricator.gd:582 robots/sphere/crew_talk.gd:123 robots/sphere/sphere_command.gd:797
-#: tools/ui_audit_run.gd:834
+#: tools/ui_audit_run.gd:843
 msgid "On my way to work."
 msgstr "A caminho do trabalho."
 
@@ -3881,7 +3881,7 @@ msgid "Paused."
 msgstr "Em pausa."
 
 #: robots/fabricator/bot_fabricator.gd:1037 robots/fabricator/bot_fabricator.gd:1044 robots/fabricator/bot_fabricator.gd:1121
-#: ui/bench_bots.gd:700 ui/fabricator_panel.gd:459 ui/fabricator_panel.gd:498
+#: ui/bench_bots.gd:700 ui/fabricator_panel.gd:460 ui/fabricator_panel.gd:499
 msgid "Waiting for work."
 msgstr "Aguardando trabalho."
 
@@ -6571,7 +6571,7 @@ msgstr "Perfil %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d h"
 
-#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1428 tools/ui_audit_run.gd:1429
+#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1437 tools/ui_audit_run.gd:1438
 #: ui/settings_panel.gd:376 ui/settings_panel.gd:495
 msgid "Low"
 msgstr "Baixo"
@@ -6581,7 +6581,7 @@ msgstr "Baixo"
 msgid "Medium"
 msgstr "Médio"
 
-#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1428 tools/ui_audit_run.gd:1429
+#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1437 tools/ui_audit_run.gd:1438
 #: ui/settings_panel.gd:376 ui/settings_panel.gd:495
 msgid "High"
 msgstr "Alto"
@@ -7506,19 +7506,19 @@ msgid "Paid"
 msgstr "Pago"
 
 #: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1094
-#: ui/bench_lists.gd:522 ui/fabricator_panel.gd:484
+#: ui/bench_lists.gd:522 ui/fabricator_panel.gd:485
 msgid "Queue"
 msgstr "Pôr na fila"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:96 tools/title_walk.gd:105
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
-#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:497 ui/fabricator_panel.gd:484
+#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:497 ui/fabricator_panel.gd:485
 #: ui/lumi_builder.gd:224 ui/profile_picker.gd:350 ui/profile_picker.gd:413
 #: ui/profile_picker.gd:448 ui/profile_picker.gd:467 ui/settings_panel.gd:266
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: tools/audit_fabricator.gd:240 ui/fabricator_panel.gd:437
+#: tools/audit_fabricator.gd:240 ui/fabricator_panel.gd:438
 msgid "Unpaid. Cancel before assembly starts."
 msgstr "Pagamento pendente. Cancele antes da montagem."
 
@@ -7527,7 +7527,7 @@ msgid "Use shuttle"
 msgstr "Usar transporte"
 
 #: tools/audit_fabricator.gd:439 ui/bench_lists.gd:384 ui/fabricator_panel.gd:312
-#: ui/fabricator_panel.gd:433
+#: ui/fabricator_panel.gd:434
 msgid "Drive reserve"
 msgstr "Reserva do propulsor"
 
@@ -7553,7 +7553,7 @@ msgid "Stop shuttle"
 msgstr "Parar transporte"
 
 #: tools/audit_fabricator.gd:526 ui/bench_bots.gd:693 ui/bench_lists.gd:384
-#: ui/fabricator_panel.gd:312 ui/fabricator_panel.gd:433
+#: ui/fabricator_panel.gd:312 ui/fabricator_panel.gd:434
 msgid "Keep in reserve"
 msgstr "Manter em reserva"
 
@@ -7636,23 +7636,23 @@ msgstr "Fechar"
 msgid "Signal Tower"
 msgstr "Torre de sinal"
 
-#: tools/ui_audit_run.gd:898
+#: tools/ui_audit_run.gd:907
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "As %d bases estão de pé. Construa o propulsor no foguete."
 
-#: tools/ui_audit_run.gd:1427 ui/main_menu.gd:82 ui/settings_panel.gd:14
+#: tools/ui_audit_run.gd:1436 ui/main_menu.gd:82 ui/settings_panel.gd:14
 msgid "Graphics"
 msgstr "Gráficos"
 
-#: tools/ui_audit_run.gd:1428 ui/main_menu.gd:83
+#: tools/ui_audit_run.gd:1437 ui/main_menu.gd:83
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "Os gráficos estão em “{now}”, o que é pesado para este computador. “{low}” roda melhor. Você pode mudar isso nas configurações."
 
-#: tools/ui_audit_run.gd:1429 ui/main_menu.gd:84
+#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:84
 msgid "Keep {preset}"
 msgstr "Manter “{preset}”"
 
-#: tools/ui_audit_run.gd:1429 ui/main_menu.gd:84
+#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:84
 msgid "Use {preset}"
 msgstr "Usar “{preset}”"
 
@@ -9101,7 +9101,7 @@ msgstr "Mais robôs deste tipo"
 msgid "Fewer of this robot. 0 skips it."
 msgstr "Menos robôs deste tipo. Com 0, ele é pulado."
 
-#: ui/fabricator_panel.gd:295 ui/fabricator_panel.gd:442 ui/fabricator_panel.gd:457
+#: ui/fabricator_panel.gd:295 ui/fabricator_panel.gd:443 ui/fabricator_panel.gd:458
 msgid "New orders are on hold. Switch off the shuttle to build again."
 msgstr "Novos pedidos em espera. Desative o transporte para voltar a fabricar."
 
@@ -9121,19 +9121,19 @@ msgstr "Continuar"
 msgid "Start building"
 msgstr "Iniciar montagem"
 
-#: ui/fabricator_panel.gd:444
+#: ui/fabricator_panel.gd:445
 msgid "This order will still build even if no jobs remain."
 msgstr "O robô será montado mesmo que não haja mais trabalho."
 
-#: ui/fabricator_panel.gd:451
+#: ui/fabricator_panel.gd:452
 msgid "Start the line in Bot Fabricator."
 msgstr "Inicie a produção no Fabricador de robôs."
 
-#: ui/fabricator_panel.gd:461
+#: ui/fabricator_panel.gd:462
 msgid "Queue one ahead of the mix. Pay when work starts. Its yard may change."
 msgstr "Dê prioridade a um robô. Você paga quando a montagem começa. O destino pode mudar."
 
-#: ui/fabricator_panel.gd:498
+#: ui/fabricator_panel.gd:499
 msgid "One order at a time. Cancel the other one first."
 msgstr "Só um pedido por vez. Cancele o outro primeiro."
 

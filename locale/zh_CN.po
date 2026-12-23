@@ -3228,7 +3228,7 @@ msgstr "先升级火箭，再唤醒%s"
 msgid "Wake the %s (%s)"
 msgstr "唤醒：%s（%s）"
 
-#: planet/sites/hub_purpose.gd:369 tools/ui_audit_run.gd:1154
+#: planet/sites/hub_purpose.gd:369 tools/ui_audit_run.gd:1163
 msgid "E   Wake the %s  (%s)"
 msgstr "E   唤醒：%s  （%s）"
 
@@ -3676,7 +3676,7 @@ msgstr "未解锁 · 研究 %s"
 #: robots/fabricator/bot_fabricator.gd:1066 robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115
 #: robots/sphere/sphere_fleet.gd:134 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:680 ui/bench_bots.gd:731 ui/fabricator_panel.gd:270
-#: ui/fabricator_panel.gd:440
+#: ui/fabricator_panel.gd:441
 msgid "No room for more robots."
 msgstr "没有地方再放机器人了。"
 
@@ -3868,7 +3868,7 @@ msgid "Crew shuttle"
 msgstr "班车"
 
 #: robots/fabricator/bot_fabricator.gd:582 robots/sphere/crew_talk.gd:123 robots/sphere/sphere_command.gd:797
-#: tools/ui_audit_run.gd:834
+#: tools/ui_audit_run.gd:843
 msgid "On my way to work."
 msgstr "正在去干活的路上。"
 
@@ -3878,7 +3878,7 @@ msgid "Paused."
 msgstr "已暂停。"
 
 #: robots/fabricator/bot_fabricator.gd:1037 robots/fabricator/bot_fabricator.gd:1044 robots/fabricator/bot_fabricator.gd:1121
-#: ui/bench_bots.gd:700 ui/fabricator_panel.gd:459 ui/fabricator_panel.gd:498
+#: ui/bench_bots.gd:700 ui/fabricator_panel.gd:460 ui/fabricator_panel.gd:499
 msgid "Waiting for work."
 msgstr "等待工作。"
 
@@ -6548,7 +6548,7 @@ msgstr "存档 %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d 小时"
 
-#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1428 tools/ui_audit_run.gd:1429
+#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1437 tools/ui_audit_run.gd:1438
 #: ui/settings_panel.gd:376 ui/settings_panel.gd:495
 msgid "Low"
 msgstr "低"
@@ -6558,7 +6558,7 @@ msgstr "低"
 msgid "Medium"
 msgstr "中"
 
-#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1428 tools/ui_audit_run.gd:1429
+#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1437 tools/ui_audit_run.gd:1438
 #: ui/settings_panel.gd:376 ui/settings_panel.gd:495
 msgid "High"
 msgstr "高"
@@ -7483,19 +7483,19 @@ msgid "Paid"
 msgstr "已支付"
 
 #: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1094
-#: ui/bench_lists.gd:522 ui/fabricator_panel.gd:484
+#: ui/bench_lists.gd:522 ui/fabricator_panel.gd:485
 msgid "Queue"
 msgstr "加入队列"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:96 tools/title_walk.gd:105
 #: tools/title_walk.gd:132 tools/title_walk.gd:254 tools/walk_opening_drive.gd:1108
-#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:497 ui/fabricator_panel.gd:484
+#: tools/walk_pad_title.gd:114 ui/bench_lists.gd:497 ui/fabricator_panel.gd:485
 #: ui/lumi_builder.gd:224 ui/profile_picker.gd:350 ui/profile_picker.gd:413
 #: ui/profile_picker.gd:448 ui/profile_picker.gd:467 ui/settings_panel.gd:266
 msgid "Cancel"
 msgstr "取消"
 
-#: tools/audit_fabricator.gd:240 ui/fabricator_panel.gd:437
+#: tools/audit_fabricator.gd:240 ui/fabricator_panel.gd:438
 msgid "Unpaid. Cancel before assembly starts."
 msgstr "尚未付款。组装开始前可取消。"
 
@@ -7504,7 +7504,7 @@ msgid "Use shuttle"
 msgstr "启用班车"
 
 #: tools/audit_fabricator.gd:439 ui/bench_lists.gd:384 ui/fabricator_panel.gd:312
-#: ui/fabricator_panel.gd:433
+#: ui/fabricator_panel.gd:434
 msgid "Drive reserve"
 msgstr "推进器预留资金"
 
@@ -7530,7 +7530,7 @@ msgid "Stop shuttle"
 msgstr "停用班车"
 
 #: tools/audit_fabricator.gd:526 ui/bench_bots.gd:693 ui/bench_lists.gd:384
-#: ui/fabricator_panel.gd:312 ui/fabricator_panel.gd:433
+#: ui/fabricator_panel.gd:312 ui/fabricator_panel.gd:434
 msgid "Keep in reserve"
 msgstr "预留资源"
 
@@ -7613,23 +7613,23 @@ msgstr "关闭"
 msgid "Signal Tower"
 msgstr "信号塔"
 
-#: tools/ui_audit_run.gd:898
+#: tools/ui_audit_run.gd:907
 msgid "All %d bases stand. Build the drive at the rocket."
 msgstr "%d 座基地都建起来了。到火箭那里造推进器吧。"
 
-#: tools/ui_audit_run.gd:1427 ui/main_menu.gd:82 ui/settings_panel.gd:14
+#: tools/ui_audit_run.gd:1436 ui/main_menu.gd:82 ui/settings_panel.gd:14
 msgid "Graphics"
 msgstr "画面"
 
-#: tools/ui_audit_run.gd:1428 ui/main_menu.gd:83
+#: tools/ui_audit_run.gd:1437 ui/main_menu.gd:83
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "画质目前为“{now}”，对这台电脑来说负担较重。“{low}”会更流畅。你可以在设置中更改。"
 
-#: tools/ui_audit_run.gd:1429 ui/main_menu.gd:84
+#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:84
 msgid "Keep {preset}"
 msgstr "保持“{preset}”"
 
-#: tools/ui_audit_run.gd:1429 ui/main_menu.gd:84
+#: tools/ui_audit_run.gd:1438 ui/main_menu.gd:84
 msgid "Use {preset}"
 msgstr "使用“{preset}”"
 
@@ -9074,7 +9074,7 @@ msgstr "多造这种机器人"
 msgid "Fewer of this robot. 0 skips it."
 msgstr "少造这种机器人。设为 0 则跳过。"
 
-#: ui/fabricator_panel.gd:295 ui/fabricator_panel.gd:442 ui/fabricator_panel.gd:457
+#: ui/fabricator_panel.gd:295 ui/fabricator_panel.gd:443 ui/fabricator_panel.gd:458
 msgid "New orders are on hold. Switch off the shuttle to build again."
 msgstr "新订单已暂停。关闭班车即可恢复制造。"
 
@@ -9094,19 +9094,19 @@ msgstr "继续"
 msgid "Start building"
 msgstr "开始组装"
 
-#: ui/fabricator_panel.gd:444
+#: ui/fabricator_panel.gd:445
 msgid "This order will still build even if no jobs remain."
 msgstr "即使没有剩余任务，也会继续制造该机器人。"
 
-#: ui/fabricator_panel.gd:451
+#: ui/fabricator_panel.gd:452
 msgid "Start the line in Bot Fabricator."
 msgstr "请在机器人制造机中启动生产线。"
 
-#: ui/fabricator_panel.gd:461
+#: ui/fabricator_panel.gd:462
 msgid "Queue one ahead of the mix. Pay when work starts. Its yard may change."
 msgstr "在配比之前优先组装一台。开始组装时扣款，派往的场地可能会变。"
 
-#: ui/fabricator_panel.gd:498
+#: ui/fabricator_panel.gd:499
 msgid "One order at a time. Cancel the other one first."
 msgstr "一次只能有一个订单。请先取消另一个。"
 
