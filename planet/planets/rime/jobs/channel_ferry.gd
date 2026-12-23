@@ -121,6 +121,8 @@ static func kind_of(p: Vector3, q: Vector3, is_kit: bool) -> int:
 		return FERRY if absf(q.x) < 2.8 and q.z > -6.6 and q.z < 8.07 and q.y > -0.1 else KEEP
 	if p.z < -0.55 and p.z > -2.4 and p.y < 1.4:
 		return DROP  # the wall of sawn blocks on the side that opens
+	if absf(p.x - 37.4) < 0.02 and p.y < 0.12 and (absf(p.z + 0.7) < 0.03 or absf(p.z - 6.7) < 0.03):
+		return DROP  # the far corners of the frozen cut's sheet, beside the wall that stays
 	if p.z > 6.95 or p.x > 37.25:
 		return KEEP  # the other walls
 	if p.y < 0.75:

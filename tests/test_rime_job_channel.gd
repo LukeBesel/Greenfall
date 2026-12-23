@@ -130,6 +130,8 @@ func test_the_old_ice_goes_and_the_ferry_comes_loose() -> void:
 	assert_eq(kind.call(Vector3(24.0, 0.3, -1.3), false), Ferry.DROP, "the north wall of blocks")
 	assert_eq(kind.call(Vector3(24.0, 0.3, 7.3), false), Ferry.KEEP, "the south wall")
 	assert_eq(kind.call(Vector3(33.0, 0.06, 3.0), false), Ferry.DROP, "the refrozen cut")
+	assert_eq(kind.call(Vector3(37.4, 0.085, 6.7), false), Ferry.DROP, "and its far corners")
+	assert_eq(kind.call(Vector3(37.6, 0.3, 3.0), false), Ferry.KEEP, "the stop at its end")
 
 
 func test_every_text_is_there() -> void:
