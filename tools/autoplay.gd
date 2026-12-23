@@ -1308,6 +1308,17 @@ func _far_restored(os_: OrbitSites) -> int:
 	return n
 
 
+## The sleeping base the card names as the next stop of a "clean the planet" goal, or -1.
+func _side_stop(ob: Objectives, os_: OrbitSites) -> int:
+	if ob == null or os_.sm.planet_id == "verdance":
+		return -1
+	var named: String = str(ob.current().get("_survey_stop", ""))
+	for i: int in range(1, os_.sm.built.size() if named != "" else 0):
+		if os_.sm.built[i] == 0 and os_.site_name(i) == named:
+			return i
+	return -1
+
+
 ## [v6pace] The arc's steps past the base levels, as the card asks for them: the rocket hop to a
 ## second hub (and back: the bot's yard is the start hub), the planet's drive, the launch onward.
 ## Returns true while the bot should stand still (in flight, or looking round the far hub).
@@ -1612,6 +1623,19 @@ func _arc(p: Patch) -> bool:
 			os_.hop_to(_hop_to)
 			_mark.call_deferred("hop_%d_s" % (nf + 2))  # [v7play] --stop-at=hop_N_s: save and quit mid-flight
 			return true
+	# The card's NEXT STOP is a base that still sleeps (a side base near the end of a planet): fly there and wake it, as the card asks.
+	var stop: int = _side_stop(ob, os_)
+	if stop > 0 and not want_hub and _hop_state == 0 and os_.rocket_unlocked() and not ShuttleBuild.building and Hub.can_pay(fc):
+		if not _at_base(p):
+			_go(p, os_.sm.pad_xf(0).origin, 3.0)
+			return true
+		_hop_state = 1
+		_hop_t = _now()
+		_hop_to = stop
+		_focus_hex = -1
+		print("[arc] %.1f min  off to site %d, the card's next stop  %s" % [_now() / 60.0, stop, _planet_line()])
+		os_.hop_to(stop)
+		return true
 	# Nothing left to clean at home and the next base's price still short (mostly Parts, which Lumi finds in
 	# the trash): off to the newest base, whose ground is still full of it.
 	_price_wait = _price_wait + _dt if want_hub and _task == "idle" and not Hub.can_pay(fc) else 0.0
