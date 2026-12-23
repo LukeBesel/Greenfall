@@ -3477,7 +3477,7 @@ msgstr "コンボ"
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1678
+#: player/patch.gd:1679
 msgid "Found: %s"
 msgstr "見つけた：%s"
 

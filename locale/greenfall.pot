@@ -3322,7 +3322,7 @@ msgstr ""
 msgid "BALE READY"
 msgstr ""
 
-#: player/patch.gd:1678
+#: player/patch.gd:1679
 msgid "Found: %s"
 msgstr ""
 

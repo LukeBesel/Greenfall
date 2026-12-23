@@ -1619,7 +1619,8 @@ func _handle_interact() -> void:
 		if c:
 			pick_up(c)
 		elif not carried.is_empty() and _carry_prompt().is_empty():
-			place_top_cube()
+			if not has_meta("aboard"):  # at a boat's wheel E is the boat's, also while it has no use for it
+				place_top_cube()
 		elif world and world.has_method("try_interact"):
 			world.try_interact(self)
 	elif input.drop_pressed() and not carried.is_empty():
@@ -1998,7 +1999,7 @@ func _update_hints(delta: float, keep: bool = false) -> void:
 			var depot: Node3D = world.depot if world else null
 			if depot:
 				look = depot.global_position
-				prompt = "place" if not (depot as Depot).pad_contains(global_position) else ""
+				prompt = "place" if not has_meta("aboard") and not (depot as Depot).pad_contains(global_position) else ""
 	elif world and world.field:
 		_look_wait -= delta
 		if _look_wait <= 0.0 or not _still_lies(_look_pid):

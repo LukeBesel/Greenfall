@@ -3479,7 +3479,7 @@ msgstr "RACHA"
 msgid "BALE READY"
 msgstr "PACA LISTA"
 
-#: player/patch.gd:1678
+#: player/patch.gd:1679
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
