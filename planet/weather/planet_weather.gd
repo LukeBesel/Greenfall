@@ -298,7 +298,7 @@ func _follow(delta: float) -> void:
 
 ## Called by SkyDirector after it has set the hour's light and fog. A spell's "air":
 ## fog_mult (how much thicker the distance gets), fog (colour) and fog_mix, sun (light left),
-## ambient (fill left); "sky": sky shader numbers it eases toward. "_clean" values are the healed
+## ambient (fill left), ambient_tint (its colour); "sky": sky shader numbers it eases toward. "_clean" values are the healed
 ## planet's.
 func color_air(env: Environment, sun: DirectionalLight3D, shader: ShaderMaterial) -> void:
 	var k: float = level()
@@ -314,6 +314,8 @@ func color_air(env: Environment, sun: DirectionalLight3D, shader: ShaderMaterial
 		env.fog_density *= lerpf(1.0, clampf(_num(air, "fog_mult", 1.0), 0.3, FOG_MAX), k)
 		sun.light_energy *= lerpf(1.0, _num(air, "sun", 1.0), k)
 		env.ambient_light_energy *= lerpf(1.0, _num(air, "ambient", 1.0), k)
+		if air.has("ambient_tint"):
+			env.ambient_light_color *= Color.WHITE.lerp(SkyDirector._col(air["ambient_tint"], Color.WHITE), k)
 	var sk: Dictionary = s.get("sky", {})
 	if sk.is_empty():
 		_sky_back(shader)
