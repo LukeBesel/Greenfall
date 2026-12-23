@@ -36,8 +36,6 @@ static var _begun: bool = false
 static var _planet: String = ""
 static var _planets_done: Array[String] = []
 static var _ready: bool = false  # all the opening needs
-static var _shown: bool = false  # what its first picture shows
-static var _reading: bool = false  # the build's files are still being read: see release()
 static var _share: float = 0.0  # of that, done
 static var _title: bool = false  # this start began on the title
 static var _title_ready: bool = false
@@ -56,8 +54,8 @@ static func title() -> void:
 	await _wait(func() -> bool: return _title_ready)
 
 
-## Behind the loading screen, before the build: waits until everything the first picture shows is ready,
-## MAX_MS at most. That much not beside the build: its own worker tasks then wait in the same queue, and the
+## Behind the loading screen, before the build: waits until everything the opening needs is ready,
+## MAX_MS at most. Not beside the build: its own worker tasks then wait in the same queue, and the
 ## main thread with them (frames of 3-4 s).
 ## p_planet: the planet that is built; what only it draws (its preload.json) is compiled with the rest.
 static func run(p_planet: String = "") -> void:
@@ -72,18 +70,16 @@ static func run(p_planet: String = "") -> void:
 	# the compiles into play: 20 frames over 100 ms in the first quarter minute instead of 11.
 	var beside: bool = not _begun and not _is_first() and RenderingServer.get_current_rendering_driver_name() == "metal"
 	_hold = beside
-	_reading = true
 	if not _begun:
 		_work()
 	# Beside the build only the view is made first: switching its effects on touches every shader there
 	# is, and no loader thread may be making one then. finish() waits for the rest.
-	await _wait(func() -> bool: return _viewed if beside else _shown)
+	await _wait(func() -> bool: return _viewed if beside else _ready)
 
 
 ## The build's files are in: no loader thread makes shaders now, so the ones here may start.
 static func release() -> void:
 	_hold = false
-	_reading = false
 
 
 ## At the end of the build: what run() left going beside it.
@@ -131,15 +127,13 @@ static func _work() -> void:
 	var first: Array = (_listed("") + _of_planet(_planet)).filter(func(item: Variant) -> bool: return not known.has(JSON.stringify(item, "", true)))
 	while _hold and BuildBudget.active():
 		await _tree().process_frame
-	# What the first picture shows comes first, shader and pipelines both: run() waits for that alone. What is
-	# hidden or still away at the start ("last" in the list) follows beside the build; finish() waits for it.
+	# The wait may end before the work does (MAX_MS), so what the first picture shows comes first, shader and
+	# pipelines both, and then what is hidden or still away at the start ("last" in the list).
 	var last: Array = _last_of(first)
 	first = first.filter(func(item: Variant) -> bool: return item not in last)
-	await _compile(vp, first)
-	_shown = true
-	while _reading and BuildBudget.active():
-		await _tree().process_frame
-	await _compile(vp, last, _layouts(), 1.0)
+	var split: float = float(first.size()) / maxi(1, first.size() + last.size())
+	await _compile(vp, first, _layouts(), 0.0, split)
+	await _compile(vp, last, _layouts(), split, 1.0)
 	_ready = true
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # a mesh put in it still compiles; nothing of it is drawn in play
 	await _tree().create_timer(LATER_S, true, false, true).timeout
@@ -159,7 +153,7 @@ static func _work() -> void:
 
 ## First the shaders (the main thread waits on one as soon as something is made with it), then their
 ## pipelines, BATCH at a time.
-static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layouts(), share: float = 0.0) -> void:
+static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layouts(), from: float = 0.0, to: float = 1.0) -> void:
 	var t0: int = Time.get_ticks_msec()
 	var made: Array[Resource] = []
 	var forms: Dictionary = {}  # what was made -> its vertex layouts
@@ -170,7 +164,7 @@ static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layou
 				made.append(r)
 				forms[r] = layouts.get(_key(item), [])
 		await _next_turn()
-		_share = maxf(share, minf(0.2, 0.2 * (i + BATCH) / items.size()))
+		_share = lerpf(from, to, minf(0.2, 0.2 * (i + BATCH) / items.size()))
 	await _settled()
 	var t1: int = Time.get_ticks_msec()
 	for i: int in range(0, made.size(), BATCH):
@@ -181,7 +175,7 @@ static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layou
 				_place(vp, m, OUT_OF_SIGHT, box_of(layout.hex_to_int()))
 		await _tree().process_frame
 		await _next_turn()
-		_share = maxf(share, minf(1.0, 0.2 + 0.8 * (i + BATCH) / made.size()))
+		_share = lerpf(from, to, minf(1.0, 0.2 + 0.8 * (i + BATCH) / made.size()))
 	await _settled()
 	if DevHooks.has("load-report") and items.size() > 1:
 		print("[preheat] %d shaders in %d ms, their pipelines in %d ms" % [made.size(), t1 - t0, Time.get_ticks_msec() - t1])
