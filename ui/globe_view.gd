@@ -28,6 +28,7 @@ var _shell_snap: Image
 var _survey_globe: SurveyGlobe
 var patch_cell_provider: Callable = func() -> int: return -1
 var is_open: bool = false
+var _blind: bool = false  # the palette the legend and the globe were painted with
 
 var _snapshot := PackedByteArray()
 var _snapshot_time: float = -1.0
@@ -265,6 +266,8 @@ func _ready() -> void:
 		(lr.get_child(1) as Label).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		(lr.get_child(1) as Label).add_theme_font_size_override("font_size", 12)
 		_legend.add_child(lr)
+		if _legend.get_child_count() == 1:
+			RoleMark.Swatch.on(lr)  # trash is hatched on the globe too
 	for key: Array in [["dirty", tr("Dirty")], ["progress", tr("In progress")], ["sprout", tr("Restored")]]:
 		var entry := HBoxContainer.new()
 		entry.add_theme_constant_override("separation", 4)
@@ -282,6 +285,10 @@ func _ready() -> void:
 		var r: HBoxContainer = UITheme.stat_row(k[1], k[2])
 		r.name = k[0]
 		_rows.add_child(r)
+		if k[0] == "junk":
+			RoleMark.Swatch.on(r)
+	_blind = UITheme.colorblind()
+	Settings.changed.connect(_follow_palette)
 	_age = UITheme.label("", 13, UITheme.GOLD)
 	b1.add_child(_age)
 	_ark = UITheme.label("", 13, MapGlyphs.LEAF)  # [bloom] Seed Ark / Verdance Bloom line
@@ -1051,6 +1058,7 @@ func _build_mesh() -> void:
 			col = col.lerp(Color(1.0, 0.85, 0.6), 0.3)
 		if st == PlanetData.State.JUNK:
 			col = col.darkened(0.25 * planet.junk[i])
+			col.a = 1.0 - clampf(planet.junk[i], 0.0, 1.0)  # not drawn: the hologram's hatch reads it
 		col = col.srgb_to_linear()
 		var c: Vector3 = g.centers[i] * (1.0 + (0.004 if st != PlanetData.State.WATER else -0.002))
 		var corners: PackedVector3Array = g.corners(i)
@@ -1906,5 +1914,28 @@ func focus_on(cell: int, at_once: bool = true) -> void:
 
 
 ## Legend / bar colour for a cell state (colour-blind palette aware).
+## The map has its own colour-blind palette: its legend and its globe take it as soon as it is picked.
+func _follow_palette() -> void:
+	if _blind == UITheme.colorblind():
+		return
+	_blind = UITheme.colorblind()
+	var states: Dictionary = {"junk": PlanetData.State.JUNK, "clean": PlanetData.State.CLEAN, "planted": PlanetData.State.PLANTED,
+		"growing": PlanetData.State.GROWING, "restored": PlanetData.State.RESTORED}
+	for row: Node in _rows.get_children():
+		if states.has(str(row.name)):
+			_paint_swatch(row, states[str(row.name)])
+	var short: Array[int] = [PlanetData.State.JUNK, PlanetData.State.CLEAN, PlanetData.State.RESTORED]
+	for i: int in short.size():
+		_paint_swatch(_legend.get_child(i), short[i])
+	_bar.add_theme_stylebox_override("fill", UITheme.box(_legend_col(PlanetData.State.CLEAN), Color(0, 0, 0, 0), 0, 4, 0))
+	_bar.add_theme_stylebox_override("background", UITheme.box(Color(_legend_col(PlanetData.State.JUNK), 0.35), Color(0, 0, 0, 0), 0, 4, 0))
+	if is_open:
+		_build_mesh()
+
+
+func _paint_swatch(row: Node, state: int) -> void:
+	(row.get_child(0) as Panel).add_theme_stylebox_override("panel", UITheme.box(_legend_col(state), Color(0, 0, 0, 0), 0, 6, 0))
+
+
 func _legend_col(state: int) -> Color:
 	return UITheme.globe_state_color(state, COLORS.get(state, Color.WHITE))

@@ -283,12 +283,19 @@ func show_shapes() -> bool:
 	return shape_cues or colorblind_mode != 0
 
 
+## The global shader value `cb_pattern` as last set: 1 hatches trash on the ground and on the map
+## (art/shaders/cb_hatch.gdshaderinc). Kept here because reading a global back is slow.
+var ground_pattern: float = 0.0
+
+
 ## [a11y] Applies Text size and the colour-blind mode to everything on screen (cheap when unchanged).
 func apply_accessibility() -> void:
 	if not is_inside_tree():
 		return
 	ReadableUI.set_scale(text_factor(), get_tree())
 	ColorblindPalette.apply(get_tree())
+	ground_pattern = 1.0 if show_shapes() else 0.0
+	RenderingServer.global_shader_parameter_set(&"cb_pattern", ground_pattern)
 
 
 ## [prompts] Which device the prompts follow: last real input wins, noise never flips it

@@ -4,6 +4,8 @@ shader_type spatial;
 // a hex is one texel write and its border wanders. World-space triplanar texturing (works at any
 // point of the sphere). Lifted from the orbit prototype's ground (planet/orbit/orbit_ground).
 
+#include "res://art/shaders/cb_hatch.gdshaderinc"
+
 uniform sampler2D state_tex : filter_nearest;
 uniform int state_w = 512;
 uniform sampler2D tex_dirt : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -539,6 +541,12 @@ void fragment() {
 	col *= mix(1.0, 0.7, damp);
 	col = mix(col, col * 0.4 + vec3(0.006), puddle);
 	col *= (1.0 - 0.59 * contact) * (1.0 - 0.17 * silt);
+	if (cb_pattern > 0.0) {
+		// Dirty land carries a faint hatch, wider far off; its mean shade is the ground's own.
+		float lines = far_shell > 0.5 ? cb_hatch(wpos, up, 28.0)
+			: mix(cb_hatch(wpos, up, 1.6), cb_hatch(wpos, up, 14.0), smoothstep(40.0, 110.0, length(VERTEX)));
+		col *= 1.0 + cb_pattern * dirty * (1.0 - water) * (1.0 - ow) * (0.3 - 0.6 * lines);
+	}
 	col = mix(col, col * lod_color, lod_tint);
 	ALBEDO = col;
 	ROUGHNESS = mix(mix(mix(mix(0.78, 0.96, dirty), 0.6, water), 1.0, ow), 0.3, damp * (1.0 - ow) * (1.0 - dirty * 0.8));  // [a2] swept earth: its wet patches mirror the sky (art direction's ruling of 9 Dec: 0.25-0.35 in the wet mask); grime is matt
