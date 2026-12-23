@@ -159,6 +159,8 @@ static func attach(so: Node) -> void:
 	w.name = "VisionTvAttach"
 	w.so = so
 	(so.get("w") as Node).add_child(w)
+	if DevHooks.has("walk-visions"):
+		(so.get("w") as Node).add_child.call_deferred((load("res://tools/walk_visions.gd") as GDScript).new())
 
 
 ## The hub frame is made a little after the sites: this waits for it, hands over and goes.

@@ -259,6 +259,12 @@ static func small_fish() -> ArrayMesh:
 	return s.mesh()
 
 
+## Painted fur and cloth come out paler in Forward+ and Mobile than in Compatibility: the tone to lay
+## over them there (white, so nothing, in Compatibility).
+static func tone(c: Color) -> Color:
+	return Color.WHITE if RenderingServer.get_current_rendering_method() == "gl_compatibility" else c
+
+
 ## A Settler seen from afar: a coat or a dress, arms, legs, a head with hair. No face: they are
 ## only ever shapes against the lamps. kind: 0 trousers, 1 long skirt, 2 child, 3 sitting.
 static func settler(kind: int, coat: Color, low: Color, hair: Color, arms_up: float = 0.0) -> ArrayMesh:

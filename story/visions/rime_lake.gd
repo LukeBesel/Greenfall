@@ -512,7 +512,7 @@ class Set extends VisionScenes.Stage:
 				sk.add_bone("b%d" % i)
 				sk.set_bone_rest(i, Transform3D(Basis(), pivots[i]))
 			sk.reset_bone_poses()
-			var mi := VisionKit.node(_deer[g[0]], _painted(Color(0.8, 0.8, 0.84), 0.5, 0.8), Vector3.ZERO, true)
+			var mi := VisionKit.node(_deer[g[0]], _painted(Color(0.8, 0.8, 0.84) * VisionKit.tone(Color(0.66, 0.62, 0.6)), 0.5, 0.8), Vector3.ZERO, true)
 			mi.custom_aabb = AABB(Vector3(-1.5, -0.5, -2), Vector3(3, 4.5, 5))
 			sk.add_child(mi)
 			mi.skeleton = NodePath("..")

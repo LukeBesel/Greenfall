@@ -21,6 +21,9 @@ void fragment() {
 	float grain = vn2(vec2(UV.x * 1.4 + board * 7.3, UV.y * 34.0)) * 0.6 + vn2(vec2(UV.x * 5.0, UV.y * 90.0)) * 0.4;
 	float tone = 0.72 + 0.4 * vh21(vec2(board, 3.0)) * 0.6 + 0.35 * grain;
 	c *= mix(1.0, tone * mix(0.45, 1.0, seam), UV2.y);
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
+	c = pow(c, vec3(1.25)) * vec3(0.72, 0.6, 0.56);  // the evening sky lights it more here
+#endif
 	ALBEDO = c;
 	ROUGHNESS = 0.8;
 	SPECULAR = 0.25;

@@ -167,5 +167,9 @@ void fragment() {
 	float s = max(dot(-v.xz, normalize(vec2(-0.25, -0.97))), 0.0);
 	vec3 haze = mix(vec3(0.15, 0.13, 0.28), vec3(0.65, 0.31, 0.22), s * s * s * (0.35 + 0.65 * dawn));
 	haze = mix(haze, vec3(0.05, 0.09, 0.22), clamp(deep * 2.5, 0.0, 1.0));
-	ALBEDO = mix(c, haze, 1.0 - exp(-max(dist - 12.0, 0.0) * 0.0021));
+	c = mix(c, haze, 1.0 - exp(-max(dist - 12.0, 0.0) * 0.0021));
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
+	c = pow(max(c, vec3(0.0)), vec3(1.5)) * 0.9;  // the other renderers brighten the dark end of unshaded colour
+#endif
+	ALBEDO = c;
 }

@@ -436,7 +436,7 @@ class Set extends VisionScenes.Stage:
 
 	func _many_beasts(mesh: ArrayMesh) -> Array[MultiMesh]:
 		var out: Array[MultiMesh] = []
-		var m := VisionKit.mat(VisionKit.BEAST, {"mode": 1, "many": true, "body_len": 2.2, "back": Color.WHITE, "rough": 0.8, "rim": 0.9})
+		var m := VisionKit.mat(VisionKit.BEAST, {"mode": 1, "many": true, "body_len": 2.2, "back": VisionKit.tone(Color(0.74, 0.6, 0.47)), "rough": 0.8, "rim": 0.9})
 		for k: int in 2:
 			var mm := MultiMesh.new()
 			mm.transform_format = MultiMesh.TRANSFORM_3D

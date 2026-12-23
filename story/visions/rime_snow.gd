@@ -823,7 +823,7 @@ class Set extends VisionScenes.Stage:
 		mm.set_instance_color(0, Color.WHITE)
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
-		mi.material_override = VisionKit.mat(VisionKit.BEAST, {"mode": 1, "many": true, "body_len": 1.7, "back": Color.WHITE, "mottle": 0.0, "rough": 0.9, "rim": 0.5})
+		mi.material_override = VisionKit.mat(VisionKit.BEAST, {"mode": 1, "many": true, "body_len": 1.7, "back": VisionKit.tone(Color(0.7, 0.66, 0.66)), "mottle": 0.0, "rough": 0.9, "rim": 0.5})
 		mi.custom_aabb = AABB(Vector3(-1, -0.2, -1), Vector3(2, 2.4, 2))
 		add_child(mi)
 		_folk.append({"n": mi, "p": path, "go": go, "v": speed, "yaw": yaw, "ph": r(0, 6)})
