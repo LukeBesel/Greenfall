@@ -303,6 +303,7 @@ static func finish_pending() -> void:
 		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			ResourceLoader.load_threaded_get(path)
 	_fetching.clear()
+	FileLine.drop()
 
 
 ## [v10quit] Main thread, while it blocks on a worker: runs the rendering server's queued calls
@@ -346,15 +347,41 @@ static func run_mesh_task(c: Callable, label: String) -> void:
 ## it (hold it until it is used: then load(path) is a cache hit). Without a budget, or when it is
 ## cached already, it returns null at once and the caller's own load() does the work.
 static func fetch(path: String) -> Resource:
-	if current == null or ResourceLoader.has_cached(path) or not ResourceLoader.exists(path) or not threads_ok():  # [v12load]
+	if current == null or not threads_ok():  # [v12load]
 		return null
-	if ResourceLoader.load_threaded_request(path) != OK:
+	if not _fetching.has(path) and not _request(path):
 		return null
-	_fetching[path] = true  # [v6qa]
-	while current != null and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	while current != null and FileLine.busy(path):
 		await pause("load " + path.get_file())
-	_fetching.erase(path)
-	return ResourceLoader.load_threaded_get(path)
+	if not _fetching.erase(path):  # another fetch() took it
+		return load(path)
+	return FileLine.take(path)
+
+
+## Asks for files a build is going to fetch(), all at once: one after another, each cost at least a
+## drawn frame of waiting.
+static func ahead(paths: PackedStringArray) -> void:
+	if current == null or not threads_ok():
+		return
+	for path: String in paths:
+		if not _fetching.has(path):
+			_request(path)
+
+
+## Waits, drawing frames, until no file asked for is still being read. A plain load() on the main
+## thread that needs one of them sleeps without serving the renderer, and a loader thread may be
+## waiting for just that: neither would ever go on.
+static func files_in(more: PackedStringArray = []) -> void:
+	for path: String in PackedStringArray(_fetching.keys()) + more:
+		while current != null and FileLine.busy(path):
+			await pause("files")
+
+
+static func _request(path: String) -> bool:
+	if not FileLine.ask(path):
+		return false
+	_fetching[path] = true  # [v6qa]
+	return true
 
 
 ## [v6qa] Threaded loads whose fetch() has not collected them yet. Quitting while a hub town built

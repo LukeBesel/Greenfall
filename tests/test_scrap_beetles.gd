@@ -80,20 +80,23 @@ func test_near_and_far_bodies_share_their_hinges_and_each_beetle_has_its_own_lam
 		bugs.set_physics_process(false)
 		bugs._model()
 		assert_eq(bugs._feelers.size(), 2)
-		var tris: Array[int] = [0, 0]
+		var tris: Array[int] = [0, 0, 0]
+		var from: Array[float] = [0.0, Beetles.num("mid_from_m"), Beetles.num("far_from_m"), 0.0]
 		for joint: Node in bugs._rig.get_children():
-			assert_eq(joint.get_child_count(), 2, "%s has a near and a far mesh" % joint.name)
-			for level: int in 2:
+			assert_eq(joint.get_child_count(), 3, "%s has a near, a middle and a far mesh" % joint.name)
+			for level: int in 3:
 				var seen: MeshInstance3D = joint.get_child(level)
 				for i: int in seen.mesh.get_surface_count():
 					tris[level] += seen.mesh.surface_get_array_index_len(i) / 3
-				assert_eq(seen.visibility_range_begin, Beetles.num("far_from_m") if level == 1 else 0.0)
-				assert_eq(seen.visibility_range_end, Beetles.num("far_from_m") if level == 0 else 0.0)
+				assert_eq(seen.visibility_range_begin, from[level])
+				assert_eq(seen.visibility_range_end, from[level + 1])
 		assert_lt(tris[0], 6000)
-		assert_lt(tris[1], 1250)
+		assert_lt(tris[1], 2600)
+		assert_lt(tris[2], 1250)
 		var body: Node = bugs._rig.get_node("Body")
 		assert_same((body.get_child(0) as MeshInstance3D).get_surface_override_material(1), bugs._eyes[0])
 		assert_same((body.get_child(1) as MeshInstance3D).get_surface_override_material(1), bugs._eyes[0])
+		assert_same((body.get_child(2) as MeshInstance3D).get_surface_override_material(1), bugs._eyes[0])
 		glow.append(bugs._eyes[0])
 		# Godot writes one shader per set of material settings: the beetle wears sets the game has.
 		var had: Array = Economy.read_json("res://data/shader_preheat.json")["materials"].map(func(d: Dictionary) -> String: return var_to_str(_plain(d)))

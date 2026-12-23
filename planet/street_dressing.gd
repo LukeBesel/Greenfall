@@ -1766,6 +1766,11 @@ func _flush() -> void:
 		await BuildBudget.check("dress:prop mesh")  # [v6qa]
 		_mm("Prop_" + id, pmesh, items3, null, true, false)
 		await BuildBudget.check("dress:flush prop")
+	var merged: LowMerge = null
+	if LowMerge.wanted() and not _weeds.is_empty():
+		merged = LowMerge.new()
+		merged.name = "WeedsMerged"
+		_cur.add_child(merged)
 	for id: String in _weeds:
 		var wm: Mesh = AssetLib.model_mesh_lite(id, 400)
 		await BuildBudget.check("dress:weed mesh")  # [v6qa] the lite mesh (made on first use) and the MultiMeshes in separate slices
@@ -1778,7 +1783,11 @@ func _flush() -> void:
 			mi2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi2.visibility_range_end = 70.0
 			mi2.visibility_range_end_margin = VIS_MARGIN_NEAR  # [v8bld]
+			if merged:
+				merged.add(mi2)
 			await BuildBudget.check("dress:flush weeds")
+	if merged:
+		merged.build()
 
 
 const WEED_CHUNK: int = 600  # [v6qa]
