@@ -1,6 +1,6 @@
 # Art log
 
-**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, check the new arch and pipe opening on the demolition tangle from its two rear angles.
+**Next step** — Fetch and merge both team branches. Fix any returned items first. If there is room, fit pavement 54 at the kerb 15.8 m ahead of the shop door on seed 4041482507. While full, compare the open side and cracked face of CRT 34, then the case and rear hatch at both Low distances.
 
 ## Currency icons · for Claude
 
@@ -296,6 +296,12 @@ Each Game view uses the Verdance camera at 7.25 m, −0.27 rad and 62° vertical
 | Scrap metal · bound copper cable | [scrap_03.glb](../assets/litter/scrap_03.glb) · [Mesh](../assets/litter/scrap_03.res) | 796 | 2K · slot 27 | [Game](bakeoff/codex/production/scrap_03_game.jpg) · [Detail](bakeoff/codex/production/scrap_03_detail.jpg) | [Low near](bakeoff/codex/production/scrap_03_lowdetail.jpg) shows the full bundle. [Low far](bakeoff/codex/production/scrap_03_fardetail.jpg) keeps both cut ends and the [middle copper band](bakeoff/codex/production/scrap_03_bands.jpg). | APPROVED |
 
 ## Large junk
+
+**33 · Demolition tangle at the cell edge** — [Verdance](bakeoff/codex/production/tangle53_game.jpg) · [Open pipe and rebar](bakeoff/codex/production/tangle53_detail.jpg) · [Pile and loose pieces](bakeoff/codex/production/tangle53_switch.jpg) · [Editable mesh](bakeoff/codex/checkpoint/field/README.md)
+
+The 80 triangles in [tangle.res](../assets/junk/tangle/tangle.res) retain an opening under the bent pipe. Its mouth uses the same dark bore and metal rim as the closer mesh. A hook crosses the corrugated sheet and a second rail rises behind it. The secondary cable has a simpler profile to pay for the open arch. The new metalwork uses the existing 2K maps, bounds, supports and collision. The GLB and all ten closer levels are unchanged.
+
+I inspected the two scrap looks from the front and rear in Verdance on Low at 62° with the 7.25 m camera arm. The two columns show 320 triangles at left and 80 at right. All 64 checks at the approach and departure distances selected the expected meshes. Across 192 upright and tipped placements on road and terrain at three scales and four presets, the lowest point stayed fixed at the switch.
 
 **30 · Washer at the cell edge** — [Verdance](bakeoff/codex/production/washer53_game.jpg) · [Door and grille](bakeoff/codex/production/washer53_detail.jpg) · [Pile and loose pieces](bakeoff/codex/production/washer53_switch.jpg) · [Five street pieces at one scale](bakeoff/codex/production/washer53_set.jpg) · [Editable mesh](bakeoff/codex/checkpoint/field/README.md)
 

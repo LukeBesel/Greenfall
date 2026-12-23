@@ -13,3 +13,5 @@ Open each compressed NumPy archive with pickling off. The arrays are right-hande
 - [dumpster_80.npz](dumpster_80.npz) · Dumpster at the cell edge, slot 32. Keep the sloping skirt, skid contacts, front ribs and dark openings at opposite ends of the same fork sleeve.
 
 - [washer_80.npz](washer_80.npz) · Washer at the cell edge, slot 30. Check the open hinge, moulded drum seal, partly pulled tray and the stamped flutes on each side.
+
+- [tangle_80.npz](tangle_80.npz) · Demolition tangle at the cell edge, slot 33. Check the open arch behind the folded zinc, the pipe mouth and the hooked bar crossing the sheet.
