@@ -17,7 +17,11 @@ var world: Node
 var _t: float = 0.0
 var _wave_notice := false
 var _finale_pending: bool = false
-var _in_bloom: Dictionary = {}  # base index -> true (the globe: _bases_in_bloom)
+# The globe (_bases_in_bloom). This node is new with every world, so these start over with it.
+var _in_bloom: Dictionary = {}  # base index -> true
+var _thriving_seen: int = -1  # Thriving hexes when the bases were last due
+var _bases_due: int = 0  # bases still to look at since that count changed
+var _base_turn: int = 0
 
 
 static func cfg() -> Dictionary:
@@ -269,8 +273,16 @@ func _store_summary() -> void:
 ## Bases with enough of their own land Thriving. The globe's HexLevels only know the hexes that
 ## were cleaned, wherever they lie: a share of those was "60% of the land round one base" after the
 ## first dozen hexes. Each base is measured over its region, as its clean % is (trash included).
-func _bases_in_bloom(sm: SiteManager, hl: HexLevels) -> int:
-	for i: int in sm.regions.size():
+## A region is about 1,000 hexes and this runs every 1.5-2 s: one base a call, in turn, and none once
+## all had their turn since the last hex turned Thriving. total: the Thriving hexes of the planet.
+func _bases_in_bloom(sm: SiteManager, hl: HexLevels, total: int) -> int:
+	if total != _thriving_seen:
+		_thriving_seen = total
+		_bases_due = sm.regions.size()
+	while _bases_due > 0:
+		var i: int = _base_turn % sm.regions.size()
+		_base_turn += 1
+		_bases_due -= 1
 		if _in_bloom.has(i):
 			continue  # levels never drop
 		var thriving: int = 0
@@ -279,6 +291,7 @@ func _bases_in_bloom(sm: SiteManager, hl: HexLevels) -> int:
 				thriving += 1
 		if thriving > 0 and is_thriving_district(Vector2i(thriving, sm.region_counts(i).y)):
 			_in_bloom[i] = true
+		break
 	return _in_bloom.size()
 
 
@@ -299,7 +312,7 @@ func measure_now() -> Dictionary:
 	var m: Dictionary = measure(sums, frac)
 	var orbit := OrbitSites.of(world)
 	if orbit and orbit.sm and world.get("hex_levels") is HexLevels:
-		m["thriving_districts"] = _bases_in_bloom(orbit.sm, world.hex_levels)
+		m["thriving_districts"] = _bases_in_bloom(orbit.sm, world.hex_levels, int(GameState.world["bloom_summary"]["thriving"]))  # counted by _store_summary above
 	# [beat] The true ending runs through the Cradle Returns frontier (data/bloom.json).
 	m["cradle_returned"] = 1.0 if GameState.flags.get("cradle_returned", false) else 0.0
 	if world and world.get("planet") != null:
