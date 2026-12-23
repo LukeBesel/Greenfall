@@ -241,6 +241,11 @@ func depot(i: int) -> Depot:
 	return d if d and d.standing else null
 
 
+## Base i's bin and scale whether they are built or still a marked spot (what must stay clear).
+func depot_spot(i: int) -> Depot:
+	return _depots.get(i) as Depot
+
+
 ## Whether base i's yard is laid out and its trash bin is still only a marked spot.
 func bin_waits(i: int) -> bool:
 	var d: Depot = _depots.get(i) as Depot

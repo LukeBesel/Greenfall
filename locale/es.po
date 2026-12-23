@@ -834,35 +834,35 @@ msgstr "Taquilla"
 msgid "Bot Bay"
 msgstr "Bahía de robots"
 
-#: planet/sites/far_yard.gd:556 systems/camp/camp.gd:498
+#: planet/sites/far_yard.gd:561 systems/camp/camp.gd:498
 msgid "E   Build the trash bin"
 msgstr "E   Construir el contenedor"
 
-#: planet/sites/far_yard.gd:640
+#: planet/sites/far_yard.gd:645
 msgid "E   Build the rocket here  (%s)"
 msgstr "E   Construir el cohete aquí  (%s)"
 
-#: planet/sites/far_yard.gd:654
+#: planet/sites/far_yard.gd:659
 msgid "The rocket needs %s."
 msgstr "El cohete necesita %s."
 
-#: planet/sites/far_yard.gd:736 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:241
+#: planet/sites/far_yard.gd:741 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:241
 msgid "E   open locker"
 msgstr "E   abrir taquilla"
 
-#: planet/sites/far_yard.gd:738
+#: planet/sites/far_yard.gd:743
 msgid "%s: wake this base first."
 msgstr "%s: despierta primero esta base."
 
-#: planet/sites/far_yard.gd:740
+#: planet/sites/far_yard.gd:745
 msgid "E   Build here: %s  (%s)"
 msgstr "E   Construir aquí: %s  (%s)"
 
-#: planet/sites/far_yard.gd:763 planet/sites/far_yard.gd:814
+#: planet/sites/far_yard.gd:768 planet/sites/far_yard.gd:819
 msgid "Built: %s. It belongs to this base."
 msgstr "Construido: %s. Es de esta base."
 
-#: planet/sites/far_yard.gd:782
+#: planet/sites/far_yard.gd:787
 msgid "Building it needs %s."
 msgstr "Para construirlo hacen falta %s."
 

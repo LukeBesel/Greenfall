@@ -834,35 +834,35 @@ msgstr "ロッカー"
 msgid "Bot Bay"
 msgstr "ボットベイ"
 
-#: planet/sites/far_yard.gd:556 systems/camp/camp.gd:498
+#: planet/sites/far_yard.gd:561 systems/camp/camp.gd:498
 msgid "E   Build the trash bin"
 msgstr "E   ゴミ箱を建てる"
 
-#: planet/sites/far_yard.gd:640
+#: planet/sites/far_yard.gd:645
 msgid "E   Build the rocket here  (%s)"
 msgstr "E   ここでロケットを作る（%s）"
 
-#: planet/sites/far_yard.gd:654
+#: planet/sites/far_yard.gd:659
 msgid "The rocket needs %s."
 msgstr "ロケットには %s が必要です。"
 
-#: planet/sites/far_yard.gd:736 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:241
+#: planet/sites/far_yard.gd:741 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:241
 msgid "E   open locker"
 msgstr "E   ロッカーを開く"
 
-#: planet/sites/far_yard.gd:738
+#: planet/sites/far_yard.gd:743
 msgid "%s: wake this base first."
 msgstr "%s：先にこの基地を起動しよう。"
 
-#: planet/sites/far_yard.gd:740
+#: planet/sites/far_yard.gd:745
 msgid "E   Build here: %s  (%s)"
 msgstr "E   ここに建てる：%s  (%s)"
 
-#: planet/sites/far_yard.gd:763 planet/sites/far_yard.gd:814
+#: planet/sites/far_yard.gd:768 planet/sites/far_yard.gd:819
 msgid "Built: %s. It belongs to this base."
 msgstr "完成：%s。この基地のものです。"
 
-#: planet/sites/far_yard.gd:782
+#: planet/sites/far_yard.gd:787
 msgid "Building it needs %s."
 msgstr "建てるには %s が必要です。"
 
