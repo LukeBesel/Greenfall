@@ -1,0 +1,81 @@
+{
+ "_doc": "Made by tools/build_area_sounds.py from tools/sounds/tv.py. Sources: docs/sounds/tv.md.",
+ "sounds": {
+  "tv_on": [
+   "tv/tv_on_1.ogg"
+  ],
+  "tv_slip": [
+   "tv/tv_slip_1.ogg",
+   "tv/tv_slip_2.ogg"
+  ],
+  "tv_off": [
+   "tv/tv_off_1.ogg"
+  ],
+  "tv_hiss": [
+   "tv/tv_hiss_1.ogg"
+  ],
+  "tv_bed_sea": [
+   "tv/tv_bed_sea_1.ogg"
+  ],
+  "tv_bed_ferns": [
+   "tv/tv_bed_ferns_1.ogg"
+  ],
+  "tv_bed_birds": [
+   "tv/tv_bed_birds_1.ogg"
+  ],
+  "tv_bed_town": [
+   "tv/tv_bed_town_1.ogg"
+  ],
+  "tv_bed_leaving": [
+   "tv/tv_bed_leaving_1.ogg"
+  ],
+  "tv_bed_ochre_river": [
+   "tv/tv_bed_ochre_river_1.ogg"
+  ],
+  "tv_bed_ochre_lamps": [
+   "tv/tv_bed_ochre_lamps_1.ogg"
+  ],
+  "tv_bed_ochre_convoy": [
+   "tv/tv_bed_ochre_convoy_1.ogg"
+  ],
+  "tv_bed_tidewell_reef": [
+   "tv/tv_bed_tidewell_reef_1.ogg"
+  ],
+  "tv_bed_tidewell_ferry": [
+   "tv/tv_bed_tidewell_ferry_1.ogg"
+  ],
+  "tv_bed_rime_heart": [
+   "tv/tv_bed_rime_heart_1.ogg"
+  ],
+  "tv_bed_rime_lake": [
+   "tv/tv_bed_rime_lake_1.ogg"
+  ],
+  "tv_bed_anvil_meadow": [
+   "tv/tv_bed_anvil_meadow_1.ogg"
+  ],
+  "tv_bed_anvil_lanterns": [
+   "tv/tv_bed_anvil_lanterns_1.ogg"
+  ],
+  "tv_bed_anvil_office": [
+   "tv/tv_bed_anvil_office_1.ogg"
+  ]
+ },
+ "loops": [
+  "tv_bed_anvil_lanterns",
+  "tv_bed_anvil_meadow",
+  "tv_bed_anvil_office",
+  "tv_bed_birds",
+  "tv_bed_ferns",
+  "tv_bed_leaving",
+  "tv_bed_ochre_convoy",
+  "tv_bed_ochre_lamps",
+  "tv_bed_ochre_river",
+  "tv_bed_rime_heart",
+  "tv_bed_rime_lake",
+  "tv_bed_sea",
+  "tv_bed_tidewell_ferry",
+  "tv_bed_tidewell_reef",
+  "tv_bed_town",
+  "tv_hiss"
+ ]
+}

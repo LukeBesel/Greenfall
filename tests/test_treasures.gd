@@ -95,6 +95,19 @@ func test_found_list_survives_a_save_round_trip() -> void:
 	assert_false(Treasures.is_found("tin_rocket"))
 
 
+func test_what_others_left_survives_a_save_and_counts_in_the_museum() -> void:
+	for pid: String in Treasures.planets():
+		for d: Dictionary in Treasures.others(pid):
+			assert_true(Treasures.keep(str(d["id"])), str(d["id"]))
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	for pid: String in Treasures.planets():
+		var tally: Vector2i = Treasures.others_tally(pid)
+		assert_eq(tally.x, tally.y, "%s: all kept" % pid)
+		assert_false(Treasures.set_done(pid), "%s: the letter waits for its own set" % pid)
+		if tally.y > 0:
+			assert_eq(Museum.progress(Museum.exhibit("things_" + pid)), tally)
+
+
 func test_the_first_verdance_cds_with_a_file_are_hidden_at_bases() -> void:
 	# One per base in cd_sites; any more songs with a file stay rubble finds (next test).
 	var first: String = str(Tunes.cfg().get("first_cd", {}).get("song", ""))

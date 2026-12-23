@@ -33,13 +33,13 @@ func _ready() -> void:
 		else:
 			Audio.play("buzz", 1.2, -8.0)
 		refresh())
-	_stats = UITheme.label("", 14, UITheme.MUTED)
+	_stats = UITheme.label("", 15, UITheme.MUTED)
 	_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_stats)
 	var grid := GridContainer.new()
 	grid.columns = 1 if compact else 2
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
 	add_child(grid)
 	for uid: String in Economy.upgrade_order:
 		if str(Economy.upgrade_defs[uid].get("tab", "")) != "hub":
@@ -129,6 +129,7 @@ func refresh(entry: Button = null) -> void:
 		var here := s.baler_at_frontier()
 		_relocate.text = tr("Already at the frontier") if here else tr("Move to frontier") + "  ·  " + Currencies.cost_text(price, 1.0, true)
 		_relocate.disabled = here or not s.baler.idle() or not Hub.can_pay(price)
+		_relocate.tooltip_text = "" if here or not _relocate.disabled else (tr("Busy. Try again in a moment.") if not s.baler.idle() else ListDetail.need_text(price))
 	_route_btn.visible = s.recycler != null and s.conveyor != null
 	_next.visible = _route_btn.visible and s.route_n > 1
 	if _route_btn.visible:
@@ -136,9 +137,12 @@ func refresh(entry: Button = null) -> void:
 	if _next.visible:
 		var recycle := s.next_route(false) == "recycler"
 		_next.text = tr("Next") + "   %d / %d   →   " % [s.route_count % s.route_n + 1, s.route_n] + (tr("Recycler") if recycle else tr("Depot"))
-		_next.add_theme_color_override("font_color", UITheme.GOLD if recycle else BenchKit.HOLO)
+		_next.add_theme_color_override("font_color", UITheme.CREAM if recycle else BenchKit.HOLO)
 	_stats.text = tr("Bales recycled %d   ·   Trash recycled %s kg   ·   Parts %s") % [int(GameState.stats.get("bales_recycled", 0.0)),  # [money]
 		Settings.fmt(BigNum.from_float(float(GameState.stats.get("junk_destroyed_kg", 0.0)))), Currencies.have("parts")]
 	for c: UpgradeCard in _cards:
 		c.refresh()
 	_wire_focus()
+	# A button that can't be pressed is no stop for the keyboard or a pad.
+	for b: Button in _buttons():
+		b.focus_mode = Control.FOCUS_NONE if b.disabled else Control.FOCUS_ALL

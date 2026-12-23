@@ -9,8 +9,9 @@ signal capture_pressed
 signal close_pressed
 signal collapsed_changed(collapsed: bool)
 
-const W: float = 336.0
+const W: float = 360.0
 const ROW_H: float = 34.0
+const CTL_W: float = 184.0
 
 var owner_mode: Node  # PhotoMode: get_value(key) / set_value(key, v)
 var collapsed: bool = false
@@ -22,7 +23,7 @@ var _rows: Dictionary = {}   # key -> {"kind", "ctl", "val", "opts"}
 var _sections: Dictionary = {}  # name -> [header Button, VBox]
 var _first: Control
 var _capture: Button
-var _hint: Label
+var _hint_boxes: Array[Container] = []  # under the buttons, and beside the folded panel
 
 
 func _ready() -> void:
@@ -35,29 +36,32 @@ func _ready() -> void:
 	_panel.anchor_right = 1.0
 	_panel.anchor_top = 0.0
 	_panel.anchor_bottom = 1.0
-	_panel.offset_left = -W - 16.0
-	_panel.offset_right = -16.0
-	_panel.offset_top = 16.0
-	_panel.offset_bottom = -16.0
+	_panel.offset_left = -W - 24.0
+	_panel.offset_right = -24.0
+	_panel.offset_top = 24.0
+	_panel.offset_bottom = -24.0
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN  # [v6screens] longer languages widen it leftwards, never off the right edge
 	add_child(_panel)
 	var outer := VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 0)
 	_panel.add_child(outer)
-	var strip := UITheme.hazard_strip(5)
-	outer.add_child(strip)
 	var head := MarginContainer.new()
 	for s: String in ["margin_left", "margin_right"]:
-		head.add_theme_constant_override(s, 14)
-	head.add_theme_constant_override("margin_top", 10)
-	head.add_theme_constant_override("margin_bottom", 6)
+		head.add_theme_constant_override(s, 16)
+	head.add_theme_constant_override("margin_top", 16)
+	head.add_theme_constant_override("margin_bottom", 10)
 	outer.add_child(head)
-	var hv := VBoxContainer.new()
-	hv.add_theme_constant_override("separation", 0)
+	var hv := HBoxContainer.new()
 	head.add_child(hv)
-	hv.add_child(UITheme.label(tr("CAPTURE  ·  LM-1 LENS"), 11, UITheme.MUTED))
-	var title := UITheme.label(tr("PHOTO MODE"), 22, Color.WHITE)
+	var title := Inst.header(tr("Photo mode"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hv.add_child(title)
+	var hide_ := Button.new()  # the panel folds away to a small tab in the corner
+	hide_.text = tr("Hide")
+	hide_.custom_minimum_size = Vector2(64, 32)
+	hide_.add_theme_font_size_override("font_size", 14)
+	hide_.pressed.connect(func() -> void: set_collapsed(true))
+	hv.add_child(hide_)
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -66,59 +70,85 @@ func _ready() -> void:
 	var mc := MarginContainer.new()
 	mc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for s: String in ["margin_left", "margin_right"]:
-		mc.add_theme_constant_override(s, 10)
+		mc.add_theme_constant_override(s, 16)
 	mc.add_theme_constant_override("margin_bottom", 6)
 	_scroll.add_child(mc)
 	_body = VBoxContainer.new()
-	_body.add_theme_constant_override("separation", 3)
+	_body.add_theme_constant_override("separation", 4)
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mc.add_child(_body)
 	var foot := MarginContainer.new()
 	for s: String in ["margin_left", "margin_right"]:
-		foot.add_theme_constant_override(s, 12)
-	foot.add_theme_constant_override("margin_top", 8)
-	foot.add_theme_constant_override("margin_bottom", 10)
+		foot.add_theme_constant_override(s, 16)
+	foot.add_theme_constant_override("margin_top", 12)
+	foot.add_theme_constant_override("margin_bottom", 14)
 	outer.add_child(foot)
 	var fv := VBoxContainer.new()
-	fv.add_theme_constant_override("separation", 6)
+	fv.add_theme_constant_override("separation", 10)
 	foot.add_child(fv)
 	var fh := HBoxContainer.new()
-	fh.add_theme_constant_override("separation", 6)
+	fh.add_theme_constant_override("separation", 8)
 	fv.add_child(fh)
 	_capture = Button.new()
-	_capture.text = tr("Capture")
+	_capture.text = tr("Take photo")
 	_capture.custom_minimum_size = Vector2(0, 42)
 	_capture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_capture.add_theme_font_size_override("font_size", 17)
-	UITheme.orange_button(_capture)
-	_capture.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), Color.WHITE, 2, 5, 8))
+	Inst.primary(_capture)
 	_capture.pressed.connect(func() -> void: capture_pressed.emit())
 	fh.add_child(_capture)
 	var close := Button.new()
-	close.text = tr("Exit")
+	close.text = tr("Close")
 	close.custom_minimum_size = Vector2(84, 42)
 	close.pressed.connect(func() -> void: close_pressed.emit())
 	fh.add_child(close)
-	_hint = UITheme.label("", 11, UITheme.MUTED)
-	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	fv.add_child(_hint)
+	fv.add_child(_hint_row())
 	# Collapsed tab (shown instead of the panel).
 	_tab = PanelContainer.new()
 	_tab.add_theme_stylebox_override("panel", Inst.panel(8))
 	_tab.anchor_left = 1.0
 	_tab.anchor_right = 1.0
-	_tab.offset_left = -190.0
-	_tab.offset_right = -16.0
-	_tab.offset_top = 16.0
-	_tab.offset_bottom = 52.0
+	_tab.offset_left = -24.0
+	_tab.offset_right = -24.0
+	_tab.offset_top = 24.0
+	_tab.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_tab.mouse_filter = Control.MOUSE_FILTER_STOP
 	_tab.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
 			set_collapsed(false))
 	_tab.visible = false
 	add_child(_tab)
-	_tab.add_child(UITheme.label("", 13, UITheme.CREAM))
+	var folded := HBoxContainer.new()
+	folded.add_theme_constant_override("separation", 16)
+	folded.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tab.add_child(folded)
+	folded.add_child(_hint_row(false))
+	var shoot := Button.new()  # the photo without the panel in the way
+	shoot.text = tr("Take photo")
+	shoot.focus_mode = Control.FOCUS_NONE
+	shoot.custom_minimum_size = Vector2(0, 36)
+	Inst.primary(shoot)
+	shoot.pressed.connect(func() -> void: capture_pressed.emit())
+	folded.add_child(shoot)
 	Settings.input_device_changed.connect(func(_p: bool) -> void: _update_hints())
+
+
+## Key badges with a word each. `open`: under the open panel; else beside the folded one.
+func _hint_row(open: bool = true) -> Container:
+	var row: Container = HFlowContainer.new() if open else HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for s: String in ["h_separation", "separation"]:
+		row.add_theme_constant_override(s, 18)
+	row.add_theme_constant_override("v_separation", 4)
+	var hints: Array[String] = [tr("{@look}  [k]drag to turn[/k][p]turn[/p]"), tr("{@move}  move"),
+		tr("{kbd:open_globe}{pad:#3}  hide panel") if open else tr("{kbd:open_globe}{pad:#3}  show panel"),
+		tr("{pad:#2}  [p]take photo[/p]"), tr("{ui_cancel}  close")]
+	for i: int in hints.size():
+		var l := PromptLabel.new(hints[i], 14, UITheme.CREAM)
+		l.set_meta("slot", i)
+		row.add_child(l)
+	_hint_boxes.append(row)
+	return row
 
 
 ## --- Building -------------------------------------------------------------------------------
@@ -126,18 +156,18 @@ func _ready() -> void:
 func section(name_: String, open: bool = true) -> VBoxContainer:
 	var hb := Button.new()
 	hb.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	hb.custom_minimum_size = Vector2(0, 30)
-	hb.add_theme_font_size_override("font_size", 13)
-	hb.add_theme_stylebox_override("normal", UITheme.box(Color(1, 1, 1, 0.0), Color(0, 0, 0, 0), 0, 3, 6))
-	hb.add_theme_stylebox_override("hover", UITheme.box(Color(1, 1, 1, 0.05), Color(0, 0, 0, 0), 0, 3, 6))
-	hb.add_theme_stylebox_override("focus", UITheme.box(Color(1, 0.7, 0.26, 0.08), UITheme.GOLD, 1, 3, 6))
-	hb.add_theme_color_override("font_color", UITheme.GOLD)
+	hb.custom_minimum_size = Vector2(0, 38)
+	hb.add_theme_font_size_override("font_size", 16)
+	hb.add_theme_font_override("font", UITheme.face("semibold"))
+	hb.add_theme_stylebox_override("normal", Inst.box(Color(Inst.ICE, 0.05), Color.TRANSPARENT, 0, 8))
+	hb.add_theme_stylebox_override("hover", Inst.box(Color(Inst.ICE, 0.13), Color.TRANSPARENT, 0, 8))
+	hb.add_theme_stylebox_override("pressed", Inst.box(Color(Inst.ICE, 0.18), Color.TRANSPARENT, 0, 8))
 	_body.add_child(hb)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 2)
+	vb.add_theme_constant_override("separation", 4)
 	_body.add_child(vb)
 	_sections[name_] = [hb, vb]
-	var show_: Callable = func() -> void: hb.text = ("▾  " if vb.visible else "▸  ") + name_.to_upper()
+	var show_: Callable = func() -> void: hb.text = ("▾  " if vb.visible else "▸  ") + name_
 	vb.visible = open
 	show_.call()
 	hb.pressed.connect(func() -> void:
@@ -154,21 +184,21 @@ func open_section(name_: String, open: bool) -> void:
 		var vb: VBoxContainer = _sections[name_][1]
 		vb.visible = open
 		var hb: Button = _sections[name_][0]
-		hb.text = ("▾  " if open else "▸  ") + name_.to_upper()
+		hb.text = ("▾  " if open else "▸  ") + name_
 
 
 func _row(p: VBoxContainer, text: String, ctl: Control, focus_ctl: Control = null) -> void:
 	var row := PanelContainer.new()
-	var idle: StyleBoxFlat = UITheme.box(Color(1, 1, 1, 0.025), Color(0, 0, 0, 0), 0, 4, 5)
-	var lit: StyleBoxFlat = UITheme.box(Color(1, 0.7, 0.26, 0.08), Color(1, 0.7, 0.26, 0.35), 1, 4, 5)
-	idle.content_margin_left = 9
-	lit.content_margin_left = 9
+	var idle: StyleBoxFlat = Inst.box(Color(Inst.GRAPHITE, 0.62), Color.TRANSPARENT, 1, 5)
+	var lit: StyleBoxFlat = Inst.box(Color("#164559b0"), Color(UITheme.GOLD, 0.6), 1, 5)  # the focus colour of every screen
+	idle.content_margin_left = 10
+	lit.content_margin_left = 10
 	row.add_theme_stylebox_override("panel", idle)
 	p.add_child(row)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 8)
 	row.add_child(hb)
-	var l := UITheme.label(text, 14)
+	var l := Inst.text(text, 15)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.custom_minimum_size = Vector2(104, 0)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # [v6screens] long names wrap (tools/ui_audit.gd)
@@ -183,7 +213,7 @@ func _row(p: VBoxContainer, text: String, ctl: Control, focus_ctl: Control = nul
 
 func slider(p: VBoxContainer, text: String, key: String, lo: float, hi: float, step: float, fmt: Callable) -> void:
 	var hb := HBoxContainer.new()
-	hb.custom_minimum_size = Vector2(176, ROW_H)
+	hb.custom_minimum_size = Vector2(CTL_W, ROW_H)
 	hb.add_theme_constant_override("separation", 6)
 	var s := HSlider.new()
 	s.min_value = lo
@@ -194,9 +224,12 @@ func slider(p: VBoxContainer, text: String, key: String, lo: float, hi: float, s
 	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	s.custom_minimum_size = Vector2(0, 26)
 	s.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	s.add_theme_stylebox_override("slider", UITheme.box(Color(Inst.ICE, 0.18), Color.TRANSPARENT, 0, 1, 2))
+	s.add_theme_stylebox_override("grabber_area", UITheme.box(Inst.ICE, Color.TRANSPARENT, 0, 1, 2))
+	s.add_theme_stylebox_override("grabber_area_highlight", UITheme.box(Inst.ICE.lightened(0.3), Color.TRANSPARENT, 0, 1, 2))
 	hb.add_child(s)
-	var val := UITheme.label(fmt.call(s.value), 13, UITheme.GOLD)
-	val.custom_minimum_size = Vector2(46, 0)
+	var val := Inst.text(fmt.call(s.value), 14, UITheme.CREAM)
+	val.custom_minimum_size = Vector2(52, 0)
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hb.add_child(val)
 	s.value_changed.connect(func(v: float) -> void:
@@ -208,8 +241,8 @@ func slider(p: VBoxContainer, text: String, key: String, lo: float, hi: float, s
 
 func cycler(p: VBoxContainer, text: String, key: String, options: Array) -> void:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(176, ROW_H)
-	b.add_theme_font_size_override("font_size", 13)
+	b.custom_minimum_size = Vector2(CTL_W, ROW_H)
+	b.add_theme_font_size_override("font_size", 15)
 	b.clip_text = false  # [v6screens] "Orbite autour de Lumi" was cut: the panel widens instead
 	var show_: Callable = func() -> void: b.text = "‹  %s  ›" % tr(str(options[clampi(int(owner_mode.get_value(key)), 0, options.size() - 1)]))
 	var step: Callable = func(d: int) -> void:
@@ -234,12 +267,10 @@ func cycler(p: VBoxContainer, text: String, key: String, options: Array) -> void
 
 func toggle(p: VBoxContainer, text: String, key: String) -> void:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(176, ROW_H)
-	b.add_theme_font_size_override("font_size", 13)
+	b.custom_minimum_size = Vector2(CTL_W, ROW_H)
+	b.add_theme_font_size_override("font_size", 15)
 	b.toggle_mode = true
 	b.button_pressed = bool(owner_mode.get_value(key))
-	b.add_theme_stylebox_override("pressed", UITheme.box(Color(0.22, 0.15, 0.05, 0.92), UITheme.GOLD, 1, 2, 8))
-	b.add_theme_color_override("font_pressed_color", UITheme.GOLD)
 	b.text = tr("On") if b.button_pressed else tr("Off")
 	b.toggled.connect(func(v: bool) -> void:
 		b.text = tr("On") if v else tr("Off")
@@ -257,7 +288,7 @@ func action(p: VBoxContainer, text: String, cb: Callable) -> void:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(0, ROW_H)
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", 15)
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -10.0)
 		cb.call())
@@ -320,16 +351,15 @@ func covers(pos: Vector2) -> bool:
 func flash_capture() -> void:
 	if _capture:
 		var tw := create_tween()
-		_capture.modulate = Color(1.6, 1.6, 1.6)
+		_capture.modulate = Color(1.15, 1.15, 1.15)
 		tw.tween_property(_capture, "modulate", Color.WHITE, 0.4)
 
 
+## "Move" is only for the free camera; round Lumi the same keys turn it, as the mouse does. The
+## photo button's badge is for a controller alone.
 func _update_hints() -> void:
-	if _hint == null:
-		return
-	if Settings.last_input_pad:
-		_hint.text = tr("RS orbit · LT/RT distance · LB/RB zoom · D-pad roll/height · X capture · Y hide panel · View orbit/free · B exit")
-		(_tab.get_child(0) as Label).text = tr("PHOTO MODE   Y")
-	else:
-		_hint.text = tr("Drag orbit/look · Wheel distance · WASD move · R/F height · Q/E roll · Z/X zoom · C capture · Tab hide panel · H hide UI · Esc exit")
-		(_tab.get_child(0) as Label).text = tr("PHOTO MODE   Tab")
+	for row: Container in _hint_boxes:
+		for l: Node in row.get_children():
+			match int(l.get_meta("slot")):
+				1: (l as Control).visible = int(owner_mode.get_value("cam_mode")) == 1
+				3: (l as Control).visible = Settings.last_input_pad

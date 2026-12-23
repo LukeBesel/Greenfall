@@ -10,6 +10,7 @@ extends Node
 ##   --open=system            open the solar-system map
 ##   --planet-start=ochre     start fresh on a campaign planet by ID (CradleMode.boot)
 ##   --planet-restore[=S]     fast-forward: this planet restored S seconds in (default 3)
+##   --look-back[=S]          this planet's look back (story/finish/look_back.gd) S seconds in (default 3)
 ##   --system-done            every planet restored, all relics, Mk VI drive (the ending is next)
 ##   --drive=N                set the interplanetary drive tier (5, 6, 7)
 ##   --cradle-answered        skip "The Cradle Answers" (as if it had played)
@@ -42,6 +43,9 @@ var _busy: bool = false
 ## [planet-hooks] The planet whose finish moment is playing (-1: none), and the longest it may take.
 var _finishing: int = -1
 const FINISH_MAX_S: float = 60.0
+## The planet whose look back is up (-1: none).
+var _looking: int = -1
+var finish_max_s: float = FINISH_MAX_S  # tests shorten it
 ## WREN explains the slower crews of a later planet once they are down to this share of their speed.
 const LATE_TOLD: float = 0.85
 var _opening_letter := false
@@ -172,6 +176,9 @@ func _dev_hooks() -> void:
 			if k >= 0:
 				(Homeward.state()["pct"] as Dictionary)[_pid()] = 0.999
 				_on_restored(Homeward.store_current(1.0)))
+	if DevHooks.has("look-back"):
+		get_tree().create_timer(DevHooks.get_f("look-back", 3.0), false).timeout.connect(func() -> void:
+			LookBack.play(world, Homeward.current_planet()))
 	if DevHooks.has("cradle-answers"):
 		get_tree().create_timer(DevHooks.get_f("cradle-answers", 3.0), false).timeout.connect(func() -> void:
 			var c := CradleAnswers.new()
@@ -573,13 +580,14 @@ func _pump() -> void:
 
 ## [v7arc] A planet's exit beat (owner items 58, 72): its fuel and power go into the home meters,
 ## WREN says the planet's leave toast (v6pace), then how far home is, the planet's leave lines and
-## the reason to fly on (data/story_arc.json), each once; the meters show as a toast.
+## the reason to fly on (data/story_arc.json), each once. The meters are a toast only when her lines are off.
 func _exit_beat(k: int) -> void:
 	Homeward.mark_beat(StoryArc.exit_beat(k))
 	_leave_line(k)  # [v6pace]
 	var m: Vector2i = StoryArc.meter()
 	StoryArc.speak(world, StoryArc.exit_lines(k, m))
-	EventBus.toast.emit(StoryArc.format_meter(m), "story")
+	if world.get("wren") == null or not Settings.subtitles_enabled:  # else WREN has just said these numbers
+		EventBus.toast.emit(StoryArc.format_meter(m), "story")
 	print("[arc] %s exit: %s" % [_pid(k), StoryArc.format_meter(m)])
 
 
@@ -801,7 +809,9 @@ func _renewal_cheer() -> void:
 ## letter. False when it has none. The moment stays owed until those are given, so a quit in the
 ## middle plays it again.
 func _play_finish(k: int) -> bool:
-	if k <= 0 or k != Homeward.current_planet() or Homeward.ends_here():
+	if k < 0 or k != Homeward.current_planet() or Homeward.ends_here() or Homeward.beat_done(_finish_seen(k)):
+		return false
+	if k == 0 and Homeward.beat_done(Homeward.GREEN_SHOWN):  # an older save: its moment was given before there was a film
 		return false
 	var sites := OrbitSites.of(world)
 	var show: Node = PlanetHooks.run(_pid(k), "finish", world, {"planet": _pid(k), "index": k, "lumi": world.get("patch"),
@@ -814,14 +824,33 @@ func _play_finish(k: int) -> bool:
 		show.connect("finished", _finish_over.bind(k), CONNECT_ONE_SHOT)
 	else:
 		push_error("The finish moment of %s has no signal finished" % _pid(k))
-	get_tree().create_timer(FINISH_MAX_S).timeout.connect(_finish_over.bind(k))
+	get_tree().create_timer(finish_max_s, false).timeout.connect(_finish_over.bind(k))
 	return true
 
 
+## Profile beat: this planet's film and look back have played through or were skipped. Verdance's title
+## can be put off after them (_renewal_visible), and must not bring the film with it again.
+func _finish_seen(k: int) -> String:
+	return "%s_finish_seen" % _pid(k)
+
+
+## The film is over: the planet as it was and as it is, with what this save did there
+## (story/finish/look_back.gd), then the toast, relic and letter.
 func _finish_over(k: int) -> void:
 	if _finishing != k:
 		return
 	_finishing = -1
+	var back: Node = LookBack.play(world, k)
+	if back == null:
+		_moment_over(k)
+		return
+	_looking = k
+	back.connect("finished", _moment_over.bind(k), CONNECT_ONE_SHOT)
+
+
+func _moment_over(k: int) -> void:
+	_looking = -1
+	Homeward.mark_beat(_finish_seen(k))
 	_restored_beat(k)
 	_busy = false
 
@@ -1021,6 +1050,8 @@ func _build_home_site() -> void:
 		# Its parked rocket replaces the old flat district's separate gantry.
 		if Homeward.current_planet() != 0 or sites.sm == null or sites.sm.planet_id != str(Homeward.planet_def(0)["id"]):
 			return
+		if GameState.flags.get("home_last_seed", false):
+			Homeward.mark_beat(Homeward.SEED_BEAT)  # planted before the profile kept it
 		var yard: SitePrefab = sites.sm.prefab(0)
 		if yard:
 			_build_bed(yard, yard.anchor_local("rocket_pad") * Transform3D(Basis(), YARD_BED_OFFSET))
@@ -1127,6 +1158,7 @@ func _build_bed(parent: Node, at: Transform3D) -> void:
 func _use_bed() -> void:
 	if not GameState.flags.get("home_last_seed", false):
 		GameState.flags["home_last_seed"] = true
+		Homeward.mark_beat(Homeward.SEED_BEAT)
 		var sprout := _bed.get_node("Sprout") as Node3D
 		sprout.visible = true
 		if not Settings.reduced_motion:

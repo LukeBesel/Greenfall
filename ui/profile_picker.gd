@@ -3,13 +3,18 @@ extends Control
 ## [worlds2] Title screen save profiles (ui/main_menu.gd > Profiles): three slots, each with its
 ## name, play time, worlds, current world and district, and Bloom %. Per slot: Continue (then the
 ## world list, ui/world_picker.gd, when the profile has more than one world) or, when empty, New profile;
+## the page never grows past the screen (_fit), its list scrolls with the focus;
 ## Start over (confirm; [v10ui] the title has no New Game button any more), Rename and Delete (confirm). Pad friendly: a focus grid over the slot buttons;
 ## cancel backs out of a dialog, then the picker. All text through tr().
 
 signal go          ## a profile/world is chosen: the title screen loads the game
 signal closed(changed: bool)
 
+const PAGE_W: float = 800.0
+
 var _list: VBoxContainer
+var _page: PanelContainer
+var _scroll: ScrollContainer
 var _subtitle: Label
 var _grid: Array = []          # rows of Buttons (one row per slot), then [back]
 var _back: Button
@@ -23,26 +28,32 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	visible = false
 	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.02, 0.03, 0.62)
+	dim.color = Color(0.01, 0.04, 0.07, 0.5)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var pc := PanelContainer.new()
-	pc.custom_minimum_size = Vector2(700, 0)
+	_page = pc
 	pc.add_theme_stylebox_override("panel", SettingsPanel.glass())
 	center.add_child(pc)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
+	vb.add_theme_constant_override("separation", 12)
 	pc.add_child(vb)
-	vb.add_child(UITheme.label(tr("SAVE PROFILES"), 28, BenchKit.HOLO))
-	_subtitle = UITheme.label("", 14, UITheme.MUTED)
+	vb.add_child(Inst.header(tr("Profiles")))
+	_subtitle = Inst.text("", 15, UITheme.MUTED)
 	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_subtitle)
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 8)
-	vb.add_child(_list)
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	vb.add_child(_scroll)
+	_scroll.add_child(_list)
+	_list.minimum_size_changed.connect(_fit)
+	resized.connect(_fit)
 	var foot := HBoxContainer.new()
 	foot.alignment = BoxContainer.ALIGNMENT_END
 	vb.add_child(foot)
@@ -67,11 +78,26 @@ func _lock_after_go() -> void:
 func open_picker() -> void:
 	focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
-	_subtitle.text = tr("Each profile has its own progress. Settings are shared.")
+	_say(tr("Each profile has its own progress. Settings are shared."))
 	visible = true
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.18)
 	_focus(Vector2i(SaveManager.profile_slot - 1, 0))
+
+
+## The line under the page's name: what profiles are, or in amber what went wrong.
+func _say(words: String, wrong: bool = false) -> void:
+	_subtitle.text = words
+	_subtitle.add_theme_color_override("font_color", UITheme.GOLD if wrong else UITheme.MUTED)
+
+
+## As wide as reads well, and never taller than the screen: the cards scroll when they need more.
+func _fit() -> void:
+	if _page == null or _scroll == null:
+		return
+	_page.custom_minimum_size.x = minf(PAGE_W, size.x - 48.0)
+	var rest: float = _page.get_combined_minimum_size().y - _scroll.get_combined_minimum_size().y
+	_scroll.custom_minimum_size.y = minf(_list.get_combined_minimum_size().y, maxf(120.0, size.y - 32.0 - rest))
 
 
 func close_picker() -> void:
@@ -97,44 +123,46 @@ func _card(n: int) -> Control:
 		s = s.duplicate()
 		s["empty"] = true
 	var active: bool = n == SaveManager.profile_slot
+	var free: bool = s["empty"]
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.055, 0.06, 0.85), UITheme.GOLD if active else Color(1, 1, 1, 0.08), 1, 4, 12))
-	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 14)
-	pc.add_child(hb)
-	var badge := UITheme.label("%d" % n, 30, UITheme.GOLD if active else UITheme.MUTED)
-	badge.custom_minimum_size = Vector2(34, 0)
-	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hb.add_child(badge)
+	var sb: StyleBoxFlat = Inst.row(true)["normal"] if active else UITheme.row_box()
+	sb.set_content_margin_all(12)
+	sb.content_margin_left = 16
+	sb.border_width_bottom = 1
+	pc.add_theme_stylebox_override("panel", sb)
+	# A free slot is one low row, its buttons beside its name; a played one has them under what it says.
+	var body: BoxContainer = HBoxContainer.new() if free else VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12 if free else 10)
+	pc.add_child(body)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 2)
-	hb.add_child(vb)
+	body.add_child(vb)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
 	vb.add_child(head)
-	head.add_child(UITheme.label(str(s["name"]).to_upper(), 18, Color.WHITE))
+	head.add_child(Inst.text(str(s["name"]), 19, UITheme.MUTED if free else UITheme.CREAM, Inst.strong()))
 	if active:
-		var tag := UITheme.label(tr("ACTIVE"), 13, UITheme.GOLD)
+		var tag := Inst.text(tr("ACTIVE"), 13, UITheme.ICE, Inst.strong())
 		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		head.add_child(tag)
 	var line := summary_text(s)
-	var l1 := UITheme.label(line[0], 14, UITheme.CREAM if not s["empty"] else UITheme.MUTED)
+	var l1 := Inst.text(line[0], 15, UITheme.MUTED if free else UITheme.CREAM)
 	l1.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(l1)
 	if line[1] != "":
-		vb.add_child(UITheme.label(line[1], 13, UITheme.MUTED))
-	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 4)
-	vb.add_child(gap)
+		vb.add_child(_wealth(line[1], str(s.get("planet", Currencies.VERDANCE))))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	vb.add_child(row)
+	body.add_child(row)
 	var btns: Array = []
 	if not s["empty"]:
-		btns.append(_btn(row, tr("Continue"), _continue.bind(n), true))
+		btns.append(_btn(row, tr("Continue"), _continue.bind(n), active))
+		var apart := Control.new()  # what plays stands apart from what changes or erases
+		apart.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(apart)
 	else:
-		btns.append(_btn(row, tr("New profile"), _new.bind(n, true), true))
+		btns.append(_btn(row, tr("New profile"), _new.bind(n, true), active))
 	if not s["empty"]:
 		btns.append(_btn(row, tr("Start over"), _new.bind(n, false)))
 	# [g7] On a controller Rename opened a text box nobody could type in (only B left it). There is
@@ -147,8 +175,31 @@ func _card(n: int) -> Control:
 	# planet is offered or tied. Nothing is restored without the dialog's confirmation.
 	if active and not _recoverable().is_empty():
 		btns.append(_btn(row, tr("Recover a planet"), _recover.bind(n)))
+	if not CloudVersions.kept(SaveManager.profile_dir(n)).is_empty():
+		btns.append(_btn(row, tr("Other version"), _versions.bind(n)))
+	for b: Button in btns:  # the whole card comes into view, not only the button
+		b.focus_entered.connect(func() -> void: _scroll.ensure_control_visible(pc))
 	_grid.append(btns)
 	return pc
+
+
+## A card's second line, its two amounts with the pictures the game uses for them.
+func _wealth(words: String, planet: String) -> Control:
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 6)
+	var parts: PackedStringArray = words.split("  ·  ")
+	var at: int = parts.size() - 2  # the last two are the cubes (or that planet's money) and the Parts
+	hb.add_child(Inst.text("  ·  ".join(parts.slice(0, at)), 15, UITheme.MUTED))
+	for i: int in 2:
+		var gap := Control.new()
+		gap.custom_minimum_size.x = 6
+		hb.add_child(gap)
+		if i == 1 or planet == Currencies.VERDANCE:
+			var icon := CurrencyIcon.new("cubes" if i == 0 else "parts", 16.0)
+			icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			hb.add_child(icon)
+		hb.add_child(Inst.text(parts[at + i], 15, UITheme.MUTED))
+	return hb
 
 
 ## Two summary lines for a slot (pure): play time, worlds, current world; district and Bloom %.
@@ -179,10 +230,9 @@ static func summary_text(s: Dictionary) -> Array[String]:
 func _btn(row: HBoxContainer, text: String, cb: Callable, primary: bool = false) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(118, 38)
+	b.custom_minimum_size = Vector2(108, 40)
 	if primary:
 		UITheme.orange_button(b)
-		b.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), Color.WHITE, 2, 5, 8))
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -4.0)
 		cb.call())
@@ -252,7 +302,7 @@ func _continue_world(i: int) -> void:
 		_worlds.close_picker()
 	if not visible:
 		open_picker()
-	_subtitle.text = tr("Couldn’t read this save. Your files are unchanged.")
+	_say(tr("Couldn’t read this save. Your files are unchanged."), true)
 
 
 func _new(n: int, empty: bool) -> void:
@@ -260,9 +310,9 @@ func _new(n: int, empty: bool) -> void:
 	if empty:
 		start.call()
 		return
-	_confirm(tr("START OVER IN %s?") % ProfileSlots.summary(n)["name"],
+	_confirm(tr("Start over in %s?") % ProfileSlots.summary(n)["name"],
 		tr("Everything in this profile will be erased. The other profiles stay as they are."),
-		tr("Erase and start"), start, Vector2i(n - 1, 1))
+		tr("Erase and start"), start, Vector2i(n - 1, 1), true)
 
 
 ## No slot changes until the player commits. Empty input keeps the existing
@@ -283,9 +333,9 @@ func _ask_name(n: int) -> void:
 	entry.name = "PilotName"
 	entry.placeholder_text = ProfileSlots.summary(n)["name"]
 	_limit_name(entry)
-	entry.custom_minimum_size = Vector2(380, 48)
+	_field(entry, Vector2i(n - 1, 0))
 	box.add_child(entry)
-	var error := UITheme.label(tr("The game could not be saved. Check for free disk space."), 15, UITheme.GOLD)
+	var error := Inst.text(tr("The game could not be saved. Check for free disk space."), 15, UITheme.GOLD)
 	error.hide()
 	box.add_child(error)
 	var prompt := _dialog
@@ -295,7 +345,7 @@ func _ask_name(n: int) -> void:
 		_use(n)
 		if not start_new_game(entry.text):
 			error.show()
-			entry.grab_focus()
+			entry.edit()
 			return
 		_close_dialog()
 		go.emit()
@@ -304,7 +354,8 @@ func _ask_name(n: int) -> void:
 	entry.focus_neighbor_bottom = entry.get_path_to(buttons[1])
 	for button: Button in buttons:
 		button.focus_neighbor_top = button.get_path_to(entry)
-	entry.call_deferred("grab_focus")
+	# A controller cannot type: A on the name box did nothing, so PLAY seemed dead there.
+	(buttons[1] if Settings.last_input_pad else entry).call_deferred("grab_focus")
 
 
 static func start_new_game(pilot_name: String = "") -> bool:
@@ -322,9 +373,17 @@ func _delete(n: int) -> void:
 		_changed = true
 		_rebuild()
 		_focus(Vector2i(n - 1, 0))
-	_confirm(tr("DELETE %s?") % ProfileSlots.summary(n)["name"],
+	_confirm(tr("Delete %s?") % ProfileSlots.summary(n)["name"],
 		tr("This profile's progress will be erased. This can't be undone."),
-		tr("Delete"), del, Vector2i(n - 1, 0))
+		tr("Delete"), del, Vector2i(n - 1, 0), true)
+
+
+## A version from another computer that was not chosen (ui/version_choice.gd) can still be opened.
+func _versions(n: int) -> void:
+	if await VersionChoice.ask(n, CloudVersions.kept(SaveManager.profile_dir(n)), false):
+		_changed = true
+		_rebuild()
+		_focus(Vector2i(n - 1, 0))
 
 
 ## [O122] Offered or tied orphans of the active profile (read-only scan).
@@ -339,10 +398,9 @@ func _recoverable() -> Array:
 ## opens a confirmation naming the slot before anything is written.
 func _recover(n: int) -> void:
 	_close_dialog()
-	var box: VBoxContainer = _dialog_box(tr("RECOVER A PLANET"))
-	var intro := UITheme.label(tr("These saves are on this computer but not in this profile's planets. Nothing is added until you choose one."), 14)
+	var box: VBoxContainer = _dialog_box(tr("Recover a planet"))
+	var intro := Inst.text(tr("These saves are on this computer but not in this profile's planets. Nothing is added until you choose one."), 16)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	intro.custom_minimum_size = Vector2(440, 0)
 	box.add_child(intro)
 	for c: Dictionary in _recoverable():
 		var k := Homeward.planet_index(str(c["planet"]))
@@ -353,13 +411,13 @@ func _recover(n: int) -> void:
 			text += "  " + tr("(another save claims this planet too)")
 		var pick := c.duplicate()
 		_btn_in(box, text, func() -> void:
-			_confirm(tr("RECOVER %s?") % Homeward.planet_name(k).to_upper(),
+			_confirm(tr("Recover %s?") % Homeward.planet_name(k),
 				tr("This adds that save back to your planets as it was. No items, Parts or Heirlooms are added. Your current planet does not change."),
 				tr("Recover"), func() -> void:
 					if CradleMode.restore_orphan(int(pick["slot"]), pick["status"] == "tie"):
 						_changed = true
 					else:
-						_subtitle.text = tr("Couldn’t recover this save. Your files are unchanged.")
+						_say(tr("Couldn’t recover this save. Your files are unchanged."), true)
 					_rebuild()
 					_focus(Vector2i(n - 1, 0)),
 				Vector2i(n - 1, 0)))
@@ -375,39 +433,72 @@ func _btn_in(box: VBoxContainer, text: String, cb: Callable) -> void:
 
 func _rename(n: int) -> void:
 	_close_dialog()
-	var box: VBoxContainer = _dialog_box(tr("RENAME PROFILE"))
+	var box: VBoxContainer = _dialog_box(tr("Rename profile"))
 	var le := LineEdit.new()
 	le.text = ProfileSlots.summary(n)["name"]
 	_limit_name(le)
-	le.custom_minimum_size = Vector2(380, 44)
+	_field(le, Vector2i(n - 1, 2))
 	le.select_all_on_focus = true
 	box.add_child(le)
+	var error := Inst.text(tr("The game could not be saved. Check for free disk space."), 15, UITheme.GOLD)
+	error.hide()
+	box.add_child(error)
 	var ok: Callable = func() -> void:
-		if ProfileSlots.rename(n, le.text):
-			_changed = true
+		if ProfileSlots.clean_name(le.text) == "":
+			le.edit()  # nothing typed: the box waits for a name
+			return
+		if not ProfileSlots.rename(n, le.text):
+			error.show()
+			le.edit()
+			return
+		_changed = true
 		_close_dialog()
 		_rebuild()
 		_focus(Vector2i(n - 1, 0))
 	le.text_submitted.connect(func(_t: String) -> void: ok.call())
-	var row: Array[Button] = _dialog_buttons(box, tr("Cancel"), tr("Save"), ok, Vector2i(n - 1, 0))
+	var row: Array[Button] = _dialog_buttons(box, tr("Cancel"), tr("Save"), ok, Vector2i(n - 1, 2))
+	var named: Callable = func(typed: String) -> void: row[1].disabled = ProfileSlots.clean_name(typed) == ""
+	le.text_changed.connect(named)
+	named.call(le.text)
 	le.focus_neighbor_bottom = le.get_path_to(row[1])
 	row[0].focus_neighbor_top = row[0].get_path_to(le)
 	row[1].focus_neighbor_top = row[1].get_path_to(le)
-	le.call_deferred("grab_focus")
+	le.edit.call_deferred()
 
 
-func _confirm(title: String, msg: String, yes_text: String, yes: Callable, back_to: Vector2i) -> void:
+func _confirm(title: String, msg: String, yes_text: String, yes: Callable, back_to: Vector2i, erases: bool = false) -> void:
 	_close_dialog()
 	var box: VBoxContainer = _dialog_box(title)
-	var m := UITheme.label(msg, 15)
+	var m := Inst.text(msg, 16)
 	m.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	m.custom_minimum_size = Vector2(440, 0)
 	box.add_child(m)
 	var run: Callable = func() -> void:
 		_close_dialog()
 		yes.call()
 	var row: Array[Button] = _dialog_buttons(box, tr("Cancel"), yes_text, run, back_to)
+	if erases:
+		_red(row[1])
 	row[0].call_deferred("grab_focus")
+
+
+## The button of a question that erases something: red, never the amber of "do this next".
+static func _red(b: Button) -> void:
+	b.add_theme_stylebox_override("normal", Inst.box(Color(0.3, 0.075, 0.055, 0.96), Color(Inst.RED, 0.75), 1, 8))
+	b.add_theme_stylebox_override("hover", Inst.box(Color(0.45, 0.11, 0.08, 0.98), Inst.RED, 1, 8))
+	b.add_theme_stylebox_override("pressed", Inst.box(Color(0.22, 0.05, 0.04, 0.98), Inst.RED, 1, 8))
+	for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(k, UITheme.CREAM)
+
+
+## A name field, ready to type in. One Esc closes the box (a LineEdit keeps the first for itself).
+func _field(entry: LineEdit, back_to: Vector2i) -> void:
+	entry.custom_minimum_size = Vector2(0, 46)
+	entry.add_theme_font_size_override("font_size", 18)
+	entry.gui_input.connect(func(event: InputEvent) -> void:
+		if event.is_action_pressed("ui_cancel"):
+			entry.accept_event()
+			_close_dialog()
+			_focus(back_to))
 
 
 func _dialog_box(title: String) -> VBoxContainer:
@@ -416,7 +507,7 @@ func _dialog_box(title: String) -> VBoxContainer:
 	add_child(_dialog)
 	_hold_page(true)
 	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.02, 0.03, 0.55)
+	dim.color = Color(0.01, 0.04, 0.07, 0.6)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_dialog.add_child(dim)
 	var center := CenterContainer.new()
@@ -426,9 +517,10 @@ func _dialog_box(title: String) -> VBoxContainer:
 	pc.add_theme_stylebox_override("panel", SettingsPanel.glass())
 	center.add_child(pc)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 14)
+	vb.custom_minimum_size.x = 440
+	vb.add_theme_constant_override("separation", 16)
 	pc.add_child(vb)
-	vb.add_child(UITheme.label(title.to_upper(), 22, BenchKit.HOLO))
+	vb.add_child(ChoiceBox.heading(title))
 	return vb
 
 
@@ -449,7 +541,6 @@ func _dialog_buttons(box: VBoxContainer, no_text: String, yes_text: String, yes:
 	y.text = yes_text
 	y.custom_minimum_size = Vector2(170, 44)
 	UITheme.orange_button(y)
-	y.add_theme_stylebox_override("focus", UITheme.box(Color(0, 0, 0, 0), Color.WHITE, 2, 5, 8))
 	y.pressed.connect(yes)
 	UITheme.juice(y)
 	hb.add_child(y)

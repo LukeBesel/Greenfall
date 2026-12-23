@@ -131,8 +131,11 @@ and Mk VI for Rime and Anvil. Anvil contributes at 50%. See `data/homeward.json`
 
 **Homecoming.** The Mk VII requires 10 fuel, 10 power and 100% restoration on each of the five
 worlds. Build it at Landing Yard on Verdance with no additional cubes or Parts. At the yellow
-fence beside the pad, interact once to plant the last seed and again to launch. Lumi returns the
-tray to the Cradle’s seed vault and reunites with WREN. Free play resumes after the credits.
+fence beside the pad, interact once to plant the last seed and again to launch. The rocket
+takes the long way home past all five worlds, each seen as it was found and as it is now, and the
+Settlers' windows light up on the Cradle. Lumi returns the tray to the seed vault, sets what this
+save really found on the sill under the glass, and stands with Juno at the window where the opening
+began. Free play resumes after the credits. Quitting during the film leaves it to play again.
 
 ## Visions on old TVs, planets 2 to 5
 
@@ -143,7 +146,7 @@ asks for them and nothing waits on them. Verdance's five are in docs/STORY_VERDA
 |---|---|---|---|
 | Ochre | Spring Terraces | The river: a herd drinks at sunrise | The desert was a savanna |
 | Ochre | Bench Cut | First shift: lamps wind down the pit before dawn | The miners were proud, not villains |
-| Ochre | Truck Stop OH-7 | The last convoy leaves, OH-7 keeps its lights on | Who stayed behind |
+| Ochre | Truck Stop OH-7 | The last convoy leaves, OH-7 keeps its lights on, a small trail leads under the bumper | Who stayed behind (the lizard himself is never shown) |
 | Tidewell | Coral Reach | The reef awake: it lights itself at night | What lives under the plastic |
 | Tidewell | Old Ferry Dock | The evening ferry comes home | People lived gently with the sea |
 | Tidewell | North Quay | The gardeners plant mangroves, their boat waiting | They left something growing for whoever comes |

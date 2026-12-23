@@ -223,8 +223,8 @@ func test_juno_wallet_and_lantern_price_after_purchase_at_720p() -> void:
 	lantern.pressed.emit()
 	await wait_process_frames(3)
 	assert_eq(Glim.tier("light"), 1)
-	assert_eq(gp._balances["cubes"].text, L10nFmt.amount("cubes", 260.0))
-	assert_eq(gp._balances["parts"].text, L10nFmt.amount("parts", 8.0))
+	assert_eq(gp._balances["cubes"].text, Currencies.exact_text(260.0))
+	assert_eq(gp._balances["parts"].text, Currencies.exact_text(8.0))
 	for cur: String in Currencies.IDS:
 		var balance: Label = gp._balances[cur]
 		var icon := balance.get_parent().get_child(balance.get_index() - 1) as CurrencyIcon

@@ -1,0 +1,101 @@
+{
+	"_doc": "The look back after a planet's finish film (story/finish/look_back.gd). Seconds from the first picture: fade_s, hold_s (the planet as it was found), change_s (the change runs from pole to pole), rows_at (the first number) and row_s (each next one), then the player's own lines, the five worlds (worlds_s after the last line) and the new one's light (light_s). planets: grade of the picture then (was) and now: sat, tint, gain, haze [r, g, b, amount]; life, water: [r, g, b, amount] with life_share, water_share (0..1 of the ground) and patch_scale: what grew and thawed, for a planet whose own globe hardly shows it; lights: [r, g, b, amount] the glow round the pole; sun: the light's direction from the planet; small: the light's tone on its small globe once green.",
+	"fade_s": 1.4,
+	"hold_s": 3.6,
+	"change_s": 9.0,
+	"rows_at": 6.0,
+	"row_s": 1.3,
+	"own_s": 2.0,
+	"worlds_s": 1.8,
+	"light_s": 1.6,
+	"end_s": 1.0,
+	"bot_s": 3.0,
+	"headless_s": 0.4,
+	"planets": {
+		"verdance": {
+			"sun": [-0.5, 0.36, 0.79],
+			"was": {
+				"sat": 0.8,
+				"tint": [1.05, 1.0, 0.95],
+				"gain": 1.25
+			},
+			"now": {
+				"gain": 1.25
+			}
+		},
+		"ochre": {
+			"sun": [-0.6, 0.36, 0.72],
+			"was": {
+				"sat": 0.62,
+				"tint": [1.0, 0.95, 0.9],
+				"gain": 0.82,
+				"haze": [0.5, 0.4, 0.31, 0.3]
+			},
+			"now": {
+				"sat": 1.0,
+				"tint": [1.0, 1.02, 1.03],
+				"gain": 1.0
+			},
+			"life": [0.3, 0.4, 0.16, 0.8],
+			"life_share": 0.43,
+			"water": [0.12, 0.42, 0.5, 0.9],
+			"water_share": 0.27,
+			"patch_scale": 2.6
+		},
+		"tidewell": {
+			"sun": [-0.45, 0.4, 0.8],
+			"was": {
+				"sat": 0.7,
+				"tint": [1.08, 1.0, 0.8],
+				"gain": 1.7,
+				"haze": [0.3, 0.29, 0.2, 0.3]
+			},
+			"now": {
+				"sat": 1.15,
+				"tint": [0.95, 1.06, 1.05],
+				"gain": 2.0,
+				"haze": [0.05, 0.5, 0.62, 0.3]
+			}
+		},
+		"rime": {
+			"sun": [-0.55, 0.36, 0.75],
+			"was": {
+				"sat": 0.5,
+				"tint": [0.95, 0.88, 0.78],
+				"gain": 0.72,
+				"haze": [0.3, 0.27, 0.23, 0.32]
+			},
+			"now": {
+				"sat": 1.25,
+				"tint": [0.9, 1.02, 1.12],
+				"gain": 1.08
+			},
+			"life": [0.27, 0.42, 0.27, 0.8],
+			"life_share": 0.42,
+			"water": [0.06, 0.34, 0.44, 0.92],
+			"water_share": 0.36,
+			"patch_scale": 3.2,
+			"lights": [0.25, 1.0, 0.6, 0.5]
+		},
+		"anvil": {
+			"small": [0.6, 2.1, 1.0],
+			"sun": [-0.45, 0.38, 0.81],
+			"was": {
+				"sat": 0.75,
+				"tint": [1.0, 0.92, 0.88],
+				"gain": 1.35,
+				"haze": [0.24, 0.17, 0.14, 0.3]
+			},
+			"now": {
+				"sat": 0.7,
+				"tint": [1.0, 1.12, 1.15],
+				"gain": 2.1
+			},
+			"life": [0.34, 0.52, 0.2, 0.92],
+			"life_share": 0.52,
+			"water": [0.08, 0.3, 0.42, 0.95],
+			"water_share": 0.32,
+			"patch_scale": 3.0
+		}
+	}
+}

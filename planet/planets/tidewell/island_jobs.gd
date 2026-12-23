@@ -110,7 +110,7 @@ func _leave() -> void:
 	_dock_look = null
 	_load = null
 	if is_instance_valid(_play):
-		_play.set_process(false)  # it goes at the end of this frame, its job is no longer known
+		_play.process_mode = Node.PROCESS_MODE_DISABLED  # still in the tree this frame, and its step is gone
 		_play.queue_free()
 	_play = null
 
@@ -400,7 +400,7 @@ func _use_spot(k: int) -> void:
 		return
 	if _step.get("carry", "") == "bring":
 		_state()["load"] = [k]
-		Audio.play("pop", 0.8, -4.0)
+		Audio.play("tw_mail_haul_in")
 		_dress(k)
 		_dress_load()
 		return
@@ -431,7 +431,7 @@ func _use_dock() -> void:
 		return
 	var left: int = _nodes.size() - (_state().get("done", []) as Array).size()
 	_state()["load"] = range(mini(int(_step.get("load", 3)), left))
-	Audio.play("sweep", 1.0, -4.0)
+	Audio.play("tw_mail_haul_in")
 	_dress_load()
 
 
@@ -470,15 +470,15 @@ func _done_with(k: int) -> void:
 	match str(_step["id"]):
 		"nets":
 			_lift_net(_nodes[k].get_child(0).get_node_or_null("Net") as Node3D)
-			Audio.play("sweep", 0.7, -2.0)
+			Audio.play("tw_song_net_off")
 		"lamps":
 			Audio.play("ding", 0.7 + 0.05 * (_state()["done"] as Array).size(), -4.0)
 		"pages":
 			_read_page(k)
 		"freight":
-			Audio.play("thud", 0.9, -4.0)
+			Audio.play("tw_mail_haul_in")
 		"kelp":
-			Audio.play("sweep", 1.2, -3.0)
+			Audio.play("tw_grove_plant")
 
 
 ## The net comes up off the coral and is gone.
@@ -501,7 +501,7 @@ func _read_page(k: int) -> void:
 	var orbit: Node = get_parent().get("orbit") as Node
 	if orbit != null and orbit.has_method("set_input"):
 		orbit.call("set_input", false)
-	Audio.play("sweep", 1.3, -4.0)
+	Audio.play("tw_mail_page")
 	viewer.show_doc({"kind": "letter", "header": "A   L E T T E R", "title": tr(str(_step["page_title"])) % [k + 1, _nodes.size()], "body": tr(str(pages[k]))})
 
 

@@ -223,29 +223,15 @@ const START_YARD_ANCHORS: Dictionary = {
 	"lamps_3": [Vector3(10.2, 0, 10.2), 0.0],
 }
 
-## Rime's own camp buildings stand on the ground this plan uses, so its start yard keeps the spots it
-## had until it has a plan of its own (--yard-spots shows what is in the way). Only what differs; the feeder and recycler hang off the scale (Stations.CAMP_*).
-const CAMP_YARDS: Array[String] = ["rime"]
-const CAMP_YARD_ANCHORS: Dictionary = {
-	"stations": [Vector3(16.5, 0, 1.5), 0.0],
-	"telescope": [Vector3(4.8, 0, -9.0), 0.0],
-	"composter": [Vector3(8.5, 0, 3.8), -PI * 0.5],
-	"locker": [Vector3(8.5, 0, 0.2), -PI * 0.5],
-	"camera_bot": [Vector3(-5.0, 0, -2.0), PI * 0.5],
-	"nursery": [Vector3(-7.5, 0, -5.5), PI * 0.5],
-	"lamps_0": [Vector3(-3.6, 0, -10.0), 0.0],
-	"lamps_1": [Vector3(3.6, 0, -10.0), 0.0],
-}
+## Planets whose start yard keeps spots of its own instead of this plan (SiteReach asks). None: Rime was
+## the last, until its camp was set round the machines (RimeHubSite._camp_anchors).
+const CAMP_YARDS: Array[String] = []
 
 
-## The start yard's plan on a planet: {name: [Vector3, yaw]}.
-static func start_yard_plan(planet: String) -> Dictionary:
-	if not planet in CAMP_YARDS:
-		return START_YARD_ANCHORS
-	var plan: Dictionary = START_YARD_ANCHORS.merged(CAMP_YARD_ANCHORS, true)
-	plan.erase("bench")  # the site's own default
-	plan.erase("recycler")
-	return plan
+## The start yard's plan on a planet: {name: [Vector3, yaw]}. The site's own builder may set the spots
+## itself (Rime does, so none of them is moved).
+static func start_yard_plan(_planet: String) -> Dictionary:
+	return START_YARD_ANCHORS
 
 
 ## Half-size of the built area (m).

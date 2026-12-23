@@ -92,16 +92,16 @@ func blocks_local(q: Vector2) -> bool:
 	for d: Vector3 in discs:
 		if q.distance_squared_to(Vector2(d.x, d.y)) < d.z * d.z:
 			return true
-	return _in_clear_box(q)
+	return false
 
 
-func _in_clear_box(q: Vector2, bare_only: bool = false) -> bool:
+func in_clear_box(dir: Vector3, bare_only: bool = false) -> bool:
 	for bx: Array in boxes:  # [v8hex]
-		if bare_only and not bool(bx[4]):
+		if bare_only and not bool(bx[2]):
 			continue
-		var dq: Vector2 = q - (bx[0] as Vector2)
-		var hb: Vector2 = bx[3]
-		if absf(dq.dot(bx[1])) < hb.x and absf(dq.dot(bx[2])) < hb.y:
+		var p: Vector3 = (bx[0] as Transform3D) * (dir * radius)
+		var hb: Vector2 = bx[1]
+		if absf(p.x) < hb.x and absf(p.z) < hb.y and p.y > -radius:
 			return true
 	return false
 
@@ -109,26 +109,25 @@ func _in_clear_box(q: Vector2, bare_only: bool = false) -> bool:
 ## [v8hex] Ground kept clear of junk that is NOT a building (Lumi walks in): a box standing in
 ## world frame xf, half extents (x, z) m. The First Seed greenhouse: its planting beds hid
 ## pieces under them and its posts walled others in, so the hex it stands on never cleared.
-## Site-local [centre, x axis, z axis, half].
+## Each in its own frame, never on the pad's plane: that plane turns a box beyond the horizon into one
+## on the pad's side of the planet, and squeezes one far out (Rime's story ice stands bases away).
+## [world -> box, half, bare].
 var boxes: Array = []
 
 
 ## bare: a building the player placed stands here, so trash on it goes (SphereField.bare).
 func add_clear_box(xf: Transform3D, half: Vector2, bare: bool = false) -> void:
-	var o: Vector3 = xf_inv * xf.origin
-	var ax: Vector3 = xf_inv.basis * xf.basis.x
-	var az: Vector3 = xf_inv.basis * xf.basis.z
-	boxes.append([Vector2(o.x, o.z), Vector2(ax.x, ax.z).normalized(), Vector2(az.x, az.z).normalized(), half, bare])
+	boxes.append([Transform3D(xf.basis.orthonormalized(), xf.origin).affine_inverse(), half, bare])
 	version += 1
 
 
 ## Whether a direction lies on ground a placed building took over (SphereField.bare).
 func bare_ground(dir: Vector3) -> bool:
-	return _in_clear_box(local(dir), true)
+	return in_clear_box(dir.normalized(), true)
 
 
 func blocks(dir: Vector3) -> bool:
-	return blocks_local(local(dir)) or (_world_n > 0 and _blocks_world(dir))
+	return blocks_local(local(dir)) or in_clear_box(dir.normalized()) or (_world_n > 0 and _blocks_world(dir))
 
 
 ## [v4world] Whether a direction lies inside a building footprint (grown FOOT_GROW_M): the start

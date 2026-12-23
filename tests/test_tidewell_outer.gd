@@ -104,3 +104,53 @@ func test_the_outer_islands_come_after_the_mail_and_before_the_answer() -> void:
 		assert_lt(ids.find("hub_wake_%d" % k), ids.find("tw_answer"), "base %d" % k)
 	assert_lt(ids.find("hub_wake_11"), ids.find("tw_grove_load"))
 	assert_gt(ids.find("hub_wake_12"), ids.find("tw_grove_quay"))
+
+
+class Work extends Node3D:
+	var closed: Array = []
+
+	func _state() -> Dictionary:
+		return {"spots": [0, 0, 0, 0, 0, 0], "done": closed}
+
+	func _is_done(k: int) -> bool:
+		return closed.has(k)
+
+
+func test_the_wheel_of_a_closed_valve_is_the_new_one() -> void:
+	var play: Node3D = autofree(Valves.new())
+	play.jobs = autofree(Work.new())
+	play._valves.append(autofree(Node3D.new()))
+	play._dress(0)
+	var old: Node = play._valves[0].find_child("Wheel", true, false)
+	play.jobs.closed = [0]
+	play._dress(0)
+	var wheel: Node = play._valves[0].find_child("Wheel", true, false)
+	assert_not_null(wheel)
+	assert_ne(wheel, old, "the turning is seen on the valve that stays")
+
+
+func test_only_things_in_reach_are_asked_whether_they_are_open() -> void:
+	var use: Interactables = autofree(Interactables.new())
+	var asked: Array = []
+	for far: float in [1.0, 50.0]:
+		var at: Node3D = add_child_autofree(Node3D.new())
+		at.position = Vector3(far, 0, 0)
+		use.register(at, 3.0, "E", func() -> void: pass, func() -> bool:
+			asked.append(far)
+			return true)
+	assert_false(use.nearest(Vector3.ZERO).is_empty())
+	assert_eq(asked, [1.0])
+
+
+func test_a_play_left_behind_stops_in_the_same_frame() -> void:
+	var jobs: Node = Jobs.new()
+	jobs.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(jobs)
+	var play := Node3D.new()
+	play.process_mode = Node.PROCESS_MODE_ALWAYS
+	jobs.add_child(play)
+	jobs.set("_play", play)
+	assert_true(play.can_process())
+	jobs.call("_leave")
+	assert_false(play.can_process(), "flying off empties the step it would ask for")
+	assert_null(jobs.get("_play"))

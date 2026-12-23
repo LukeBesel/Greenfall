@@ -14,6 +14,7 @@ var lane: RefCounted            # mail_lane.gd: what is open water
 var aboard: bool = false
 var running: bool = false: set = _set_running
 var plants: bool = false: set = _set_plants   # young mangroves aboard in place of the sacks (grove_run.gd)
+var nets: int = -1: set = _set_nets   # the mail is out: no sacks, so many cut nets on deck instead (song_run.gd)
 var _saved: Dictionary = {}
 var _model: Node3D
 var _good := Vector3.ZERO
@@ -37,7 +38,7 @@ func _set_running(on: bool) -> void:
 	running = on
 	if _model != null:
 		_model.queue_free()
-	_model = Props.boat(on, plants)
+	_model = Props.boat(on, plants, nets)
 	add_child(_model)
 	_model.rotation.y = PI
 
@@ -46,6 +47,17 @@ func _set_plants(on: bool) -> void:
 	if on == plants:
 		return
 	plants = on
+	_build_again()
+
+
+func _set_nets(n: int) -> void:
+	if n == nets:
+		return
+	nets = n
+	_build_again()
+
+
+func _build_again() -> void:
 	if _model != null:
 		_model.queue_free()
 		_model = null
@@ -96,7 +108,7 @@ func board() -> void:
 	_speed = float(cfg.get("clean_ms", 13.0))
 	_was = Vector3.ZERO
 	aboard = true
-	Audio.play("whoosh", 0.7, -8.0)
+	Audio.play("tw_mail_board")
 
 
 ## Lumi steps off onto the water beside the boat, which stays where it is.
@@ -111,6 +123,7 @@ func leave(home: Node) -> void:
 	var mid: Vector3 = lumi.global_position + look * STERN_M
 	lumi.remove_meta("aboard")
 	aboard = false
+	Audio.loop("tw_mail_engine", 0.0)
 	lumi.remove_child(self)
 	home.add_child(self)
 	moor(mid, look)
@@ -121,6 +134,12 @@ func leave(home: Node) -> void:
 			break
 	m.hv = Vector3.ZERO
 	lumi.global_position -= up * float(cfg.get("deck_m", 0.7))
+
+
+func _exit_tree() -> void:
+	if not is_queued_for_deletion():
+		return  # only moved from the sea to Lumi and back
+	Audio.loop("tw_mail_engine", 0.0)
 
 
 func _process(delta: float) -> void:
@@ -136,6 +155,7 @@ func _process(delta: float) -> void:
 	var turn: float = _was.signed_angle_to(m.fwd, lumi.up()) / maxf(delta, 0.001) if _was != Vector3.ZERO else 0.0
 	_was = m.fwd
 	var fast: float = clampf(m.hv.length() / 13.0, 0.0, 1.2)
+	Audio.loop("tw_mail_engine", 0.35 + 0.25 * minf(fast, 1.0), 0.94 + 0.1 * minf(fast, 1.0))
 	_bank = lerpf(_bank, clampf(turn * fast * 0.1, -0.13, 0.13), 1.0 - exp(-4.0 * delta))
 	_model.position = Vector3(0, -m.ride_height - SphereWater.BELOW_LAND + swell, -STERN_M)
 	_model.rotation = Vector3(-0.04 * fast + sin(_t * 2.1) * 0.012, PI, -_bank)
@@ -215,4 +235,4 @@ func _plough(delta: float) -> void:
 	orbit.call("on_hex_clean", best, true)
 	var at: Vector3 = grid.centers[best] * p.length()
 	Vfx.burst("puff", at, Color(0.9, 0.97, 1.0, 0.7), 1.6)
-	Audio.play("sweep", 0.7, -16.0)
+	Audio.play("tw_mail_push")

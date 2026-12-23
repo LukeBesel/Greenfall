@@ -134,7 +134,7 @@ func test_a_wide_water_is_crossed_on_piers() -> void:
 	var on: Dictionary = _on_water(n, wet)
 	assert_gt(int(on.get("Pier", 0)), 3)
 	for nm: String in on:
-		assert_true(nm in ["Pier", "Pipe"], "only piers and pipe over water, not %s" % nm)
+		assert_true(nm in ["Pier", "Pipe", "BergA", "BergB", "Arch", "SlabA", "SlabB", "SlabC"], "only piers, pipe and ice over water, not %s" % nm)
 
 
 ## Free ground round `at` on a 0.5 m grid, `half` metres each way, with every collider box near
@@ -218,3 +218,113 @@ func test_lumi_can_walk_round_everything_solid_and_under_the_pipe() -> void:
 	assert_false(col.has(names.find("Pipe")), "the pipe itself is overhead, not a wall")
 	var pier: Array = col[names.find("Pier")]
 	assert_gt(absf((pier[0][0] as Vector3).x - (pier[1][0] as Vector3).x) - (pier[0][1] as Vector3).x, 1.5, "room between a pier's caissons")
+
+
+# --- What stands alone (rime_land.gd) ----------------------------------------------------------
+
+func test_every_base_has_something_to_look_at_all_round() -> void:
+	var n: Node3D = _make()
+	var land: Array = n.get("_land")
+	var tall: Array = n.get("LAND_TALL")
+	var first: int = (n.get("NAMES") as PackedStringArray).find("CragA")
+	assert_gt(land.size(), 30)
+	for h: Vector3 in hubs:
+		var near: int = 0
+		var high: int = 0
+		var kinds: Dictionary = {}
+		for l: Array in land:
+			var m: float = h.angle_to(l[0]) * terrain.R
+			if m < 440.0:
+				assert_gte(int(l[1]), first)
+				near += 1
+				high += 1 if tall.has(l[1]) else 0
+				kinds[l[1]] = true
+		assert_gt(near, 7, "things within 440 m of a base")
+		assert_gt(high, 1, "tall ones that show over the horizon")
+		assert_gt(kinds.size(), 5, "and they differ")
+
+
+func test_what_stands_alone_keeps_clear_of_bases_pipe_trail_and_each_other() -> void:
+	var n: Node3D = _make()
+	for ch: int in grid.chunk_count():
+		n.call("_decide_chunk", ch)
+	var names: PackedStringArray = n.get("NAMES")
+	var info: Dictionary = n.get("LAND")
+	var land: Array = n.get("_land")
+	var line := PackedVector3Array()
+	for e: Array in _all(n):
+		if names[int(e[0])] in ["Trestle", "Pole", "HutA", "HutB", "Lamp", "Valve"]:
+			line.append((e[1] as Transform3D).origin)
+	for i: int in land.size():
+		var at: Vector3 = land[i][0]
+		var r: float = land[i][2]
+		for h: Vector3 in hubs:
+			assert_gt(h.angle_to(at) * terrain.R - r, float(n.get("HUB_FREE_M")))
+		var gap: float = INF
+		for p: Vector3 in line:
+			gap = minf(gap, p.angle_to(at) * terrain.R - r)
+		assert_gt(gap, 3.0, "%s and the pipe or trail" % names[int(land[i][1])])
+		for j: int in i:
+			var m: float = (land[j][0] as Vector3).angle_to(at) * terrain.R
+			assert_gt(m, r + float(land[j][2]) + 2.2, "room to walk between two")
+			if land[j][1] == land[i][1]:
+				assert_gt(m, float(info[land[i][1]][3]) - 1.0, "not the same thing twice in one view")
+
+
+func test_the_shapes_are_light_grounded_and_solid_where_they_look_it() -> void:
+	var n: Node3D = _make()
+	for job: Callable in n.get("_mesh_jobs"):
+		job.call()
+	var names: PackedStringArray = n.get("NAMES")
+	var col: Dictionary = n.get("_col")
+	for k: int in range(names.find("CragA"), names.size()):
+		var m: Mesh = ((n.get("_mm") as Array)[k] as MultiMeshInstance3D).multimesh.mesh
+		var box: AABB = m.get_aabb()
+		assert_lt(box.position.y, 0.0, "%s reaches under the ground" % names[k])
+		var tris: int = 0
+		for s: int in m.get_surface_count():
+			tris += AutoLod.triangles(m.surface_get_arrays(s))
+		var works: bool = k >= names.find("Derrick")
+		assert_lt(tris, 40000 if works else 4500, "%s: triangles" % names[k])  # (the works have a far version)
+		assert_true(col.has(k), "%s is solid" % names[k])
+		for c: Array in col.get(k, []):
+			var part := AABB((c[0] as Vector3) - (c[1] as Vector3) * 0.5, c[1])
+			assert_true(box.grow(0.3).intersects(part))
+			assert_gt(part.position.x, box.position.x - 0.3, "%s: no unseen wall" % names[k])
+			assert_lt(part.end.x, box.end.x + 0.3)
+
+
+## Every hex must stay cleanable: what stands on it leaves most of it open for the junk that lies there.
+func test_no_hex_is_lost_under_what_stands_alone() -> void:
+	var n: Node3D = _make()
+	for job: Callable in n.get("_mesh_jobs"):
+		job.call()
+	var info: Dictionary = n.get("LAND")
+	var names: PackedStringArray = n.get("NAMES")
+	var worst: Dictionary = {}
+	for e: Array in _all(n):
+		if not info.has(e[0]):
+			continue
+		var boxes: Array = n.call("collider_boxes", e)
+		var at: Vector3 = (e[1] as Transform3D).origin.normalized()
+		for c: int in grid.cells_around(grid.cell_at(at), 1):
+			var f: Basis = SphereGrid.frame(grid.centers[c])
+			var open: int = 0
+			var all: int = 0
+			for ix: int in range(-10, 11):
+				for iz: int in range(-10, 11):
+					var d: Vector3 = (grid.centers[c] + (f.x * ix + f.z * iz) / terrain.R).normalized()
+					if grid.cell_at_from(d, c) != c:
+						continue
+					all += 1
+					var p: Vector3 = d * (terrain.R + terrain.height(d) + 0.8)
+					var hit: bool = false
+					for bx: Array in boxes:
+						var q: Vector3 = (bx[0] as Transform3D).affine_inverse() * p
+						hit = hit or (absf(q.x) < bx[1].x * 0.5 and absf(q.z) < bx[1].z * 0.5)
+					open += 0 if hit else 1
+			var share: float = float(open) / maxf(all, 1.0)
+			worst[names[int(e[0])]] = minf(share, float(worst.get(names[int(e[0])], 1.0)))
+	gut.p(worst)
+	for k: String in worst:
+		assert_gt(float(worst[k]), 0.35, "%s leaves room on every hex" % k)

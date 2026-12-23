@@ -3,8 +3,8 @@ extends Control
 ## build a second shuffle list, and never seek or restart a one-use CD.
 
 signal activated(step: int)
-const ICE := Color("58f3ff")
-const HONEY := Color("ffc06a")
+const ICE := UITheme.ICE
+const HONEY := UITheme.GOLD
 const WIDTH := 132.0
 const HEIGHT := 48.0
 

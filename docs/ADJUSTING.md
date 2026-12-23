@@ -32,6 +32,7 @@ command). The whole way to a built hall: `--fresh --orbit --no-intro --open-plan
 | To change | Where |
 |---|---|
 | Which bases have a TV, how far from the pad, which vision it shows | `slots` in `data/planets/<id>/visions.json` (Verdance: `data/visions.json`, which also explains every key) |
+| Ground near a base where no TV may stand | `free` in that slot: boxes `[x, z, x, z]` in metres, in the base's own frame. A TV already placed in a save stays where it is |
 | A vision's name, text and WREN's line | `visions` in the same file |
 | What is seen and heard | `story/visions/<scene>.gd`, one file each: `make()`, `files()`, `BEDS`, `bed()`. Verdance's are in `story/vision_scenes.gd` |
 | A new vision | An entry in `visions`, a slot for it, and its scene file. The Codex, the Museums and the counts follow |
@@ -348,7 +349,9 @@ Run `tests/test_hub_builds.gd` and `tests/test_far_yard.gd` after a change.
 
 `godot --headless --path . -- --fresh --orbit --no-intro --open-planets --orbit-planet=verdance --yard-spots --save-dir=spots`
 
-It prints a map of the yard and every overlap, blocked machine or machine that can't be reached. `--yard-spots-inside` also stands Lumi inside each machine, as an older save can, and checks he gets out. Rime keeps its older spots (`CAMP_YARD_ANCHORS`), because its own camp buildings stand where this plan puts machines; it still needs a plan of its own.
+It prints a map of the yard and every overlap, blocked machine or machine that can't be reached. `--yard-spots-inside` also stands Lumi inside each machine, as an older save can, and checks he gets out. Rime's Drill Camp uses the same plan: its cabins, dome, tanks and lamp posts stand round the machines' ground (`RimeHubSite._camp_anchors`, `_site_camp`; tests/test_rime_yard.gd), so move those when a machine moves.
+
+**Ice at Rime's bases: `planet/planets/rime/rime_site.gd`.** Floes and boulders up to `LOW_ICE_M` (0.45 m, what Lumi hovers over) are scenery; bigger ones are solid, all in one body a base ("SolidIce"). `ICE_GAP_M` (1.5) is the room they leave at walls, spots and the landmark, `ICE_RING_M` (2.0) how close two of them may stand before they count as one wall that must not close a ring; what would stand in the way is broken down to a low shard. No trash is laid in them (the planet's keep-out). After a change run `tests/test_rime_bases.gd`.
 
 ## How Lumi moves (v6feel)
 `data/patch.json` `move` controls how Lumi meets things on a round planet: `max_step` (0.45 m) is the tallest kerb, step or low planter he hovers over instead of stopping, and `round_keep` (0.6) is how much of his speed he keeps while rounding a post, bin or heap he clipped nearly head-on (0 = a plain slide, which nearly stops him). Check a change with `--feel=walk` (tools/feel_probe.gd).
@@ -581,6 +584,19 @@ new planet needs only its block (keyed by its id in `data/homeward.json`). After
 `python3 tools/extract_strings.py` and fill the six languages (docs/LOCALIZATION.md). Check with
 `godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_story_arc.gd -gexit`.
 
+## Verdance's film at 100% (the lights on the Wend)
+
+Every number is in `story/finish/verdance_finish.json`; `_doc` in it says what each means.
+
+| To change | Edit |
+|---|---|
+| When a shot starts, its camera | `shots`: `at`, `from`, `to` (`via` bends the move), `look_from`, `look_to`, `fov`. Keep `found` and `now` the same camera |
+| When the river turns, how slowly | `turn`, `dissolve_s` |
+| How fast green, windows and lamps spread from Lumi | `waves`: `[second, metres]` |
+| How many windows are lit | `lit`: `front` (by the river), `back` |
+| How dark it is | `hour` (0.75 = sunset); the dead river's grey: `grey` |
+| Sounds and WREN's two lines | `cues`, `lines` (the words are `LINES` in `verdance_finish.gd`) |
+
 ## The opening film (v9intro, rewritten and re-shot by v11film)
 
 The film a new game opens with is a shot table: `data/intro_shots.json`. `story/intro.gd` plays
@@ -727,3 +743,15 @@ res://tools/treasure_preview.tscn -- --out=/abs/prefix --found=2 [--planets=rime
 In the game, `--treasure-at=ID --treasure-use=S` puts Lumi by a find and presses E at S s. ID is like `tin_rocket` or
 `cd:clean_sweep`. Add `--orbit-hop=SITE` or `--orbit-planet=ochre` for finds elsewhere. Checks: `tests/test_treasures.gd`
 and the real-input walk `--walk-treasures` (in tools/check_exit.sh).
+
+## The true ending (homecoming)
+`data/homecoming.json` shapes the way home past the five worlds: how long each picture is, and per world the
+camera, the sun, how the globe is turned and the rocket's path (its `_doc` explains every key). The other
+pictures and all lines are in `story/homecoming.gd`; what stands on the sill comes from the save
+(`story/finish/homecoming_shelf.gd`). Look at it without the globe, nothing is saved:
+```
+res://tools/homecoming_preview.tscn -- --fresh --quality=1 --hc-frames=/abs/DIR --hc-every=20 [--hc-part=climb,worlds,dock,vault,shelf,window]
+```
+`--hc-stills=0.4,5` draws only the five worlds at those seconds; `--hc-treasures=none --hc-relics=0`, `--hc-no-juno`
+and `--hc-awake` (launched before all five were clean) show the other saves. Checks: `tests/test_homecoming.gd` and
+`--walk-homecoming --watch-homecoming`.

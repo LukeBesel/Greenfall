@@ -38,6 +38,7 @@ var _spin: float = 0.0
 var _first_t: float = 0.0
 var _first_done: bool = false
 var _looked: bool = false
+var _last_t: float = 5.0  # until the next look for CDs that nothing would turn up any more
 var _first_show: float = 0.0  # 0..1: the first CD's shaft (0 during the opening checklist)
 
 
@@ -172,6 +173,45 @@ func on_hex_cleaned(hid: int) -> void:
 	if id != "":
 		pending()["s:" + id] = {"hub": GameState.current_hub, "hex": hid, "planet": planet, "scratched": true}
 		_show("s:" + id, hid, true)
+
+
+## Crews can finish a planet while Lumi is elsewhere, and no hex he cleans is left to turn up its last
+## CDs. With no more hexes than one CD may need, those still in the ground come up near him.
+func _bring_up_last() -> void:
+	var so: SliceOrbit = world.get("orbit") as SliceOrbit
+	var sm: SiteManager = so.globe.site_manager if so and so.globe else null
+	if sm == null or not Tunes.first_cd_found() or (so.sites and so.sites.hop and so.sites.hop.flying):
+		return
+	var n: Vector2i = sm.live_counts()
+	if n.y == 0 or n.y - n.x > int(tuning().get("guarantee_hexes", 18)):
+		return
+	var planet: String = SolarSystem.current_id()
+	var taken: Array[int] = []
+	for id: String in Tunes.cds_left(planet):
+		if _discs.has(id) or Treasures.cd_hidden(planet, id):
+			continue  # one that turned up before but whose disc is gone from the ground comes up again
+		var hid: int = _clean_hex_near((world.get("patch") as Node3D).global_position, taken)
+		if hid < 0:
+			return
+		taken.append(hid)
+		pending()[id] = {"hub": GameState.current_hub, "hex": hid, "planet": planet}
+		_show(id, hid, true)
+
+
+func _clean_hex_near(at: Vector3, taken: Array[int]) -> int:
+	var f: SphereField = world.field
+	var best: int = -1
+	var best_d: float = INF
+	for rings: int in [FIRST_RINGS, FIRST_RINGS * 3]:  # farther only when he stands in a town or by the sea
+		for c: int in f.grid.cells_around(f.grid.cell_at(at), rings):
+			var d: float = f.hex_center(c).distance_to(at)
+			if d > FIRST_MIN_M and d < best_d and f.is_clean(c) and f.hex_hub[c] == 0 and not f.is_water(c) \
+					and not c in taken and spot(c).distance_to(f.hex_center(c)) < 6.0:
+				best = c
+				best_d = d
+		if best >= 0:
+			break
+	return best
 
 
 func _restore() -> void:
@@ -492,6 +532,10 @@ func _process(delta: float) -> void:
 		return  # A scratched-disc decision must not open over Juno's settings, the map or the rocket's list.
 	if _waiting_card:
 		_reveal_card()
+	_last_t -= 0.12
+	if _first_done and _last_t <= 0.0:
+		_last_t = 5.0
+		_bring_up_last()
 	for id: String in _discs.keys():
 		var n: Node3D = _discs[id]
 		var distance := n.global_position.distance_to(patch.global_position)

@@ -20,6 +20,7 @@ const PILE_PER_HAULER: int = 14
 const WORK_LINE: Dictionary = {"clean": "Cleaning this hex.", "plant": "Planting here.", "water": "Watering the plants.",
 	"find": "Looking for Parts in the trash.", "skim": "Taking trash off the lake."}
 const IDLE_LINE: Dictionary = {
+	"lights": "Looking at the lights.",
 	"zone clean": "No dirty ground left around this base.",
 	"islands": "Use Hover Jets to clean the islands.",
 	"zone done": "My zone is done. Paint more ground for me.",
