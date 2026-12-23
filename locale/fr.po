@@ -7471,6 +7471,10 @@ msgstr "Peinture"
 msgid "Trim"
 msgstr "Liserés"
 
+#: ui/locker_editors.gd:71
+msgid "Too rusty to paint until %s"
+msgstr "Trop rouillé à peindre avant %s"
+
 #: ui/locker_editors.gd:70
 msgid "Every %s wears this"
 msgstr "Chaque %s le porte"

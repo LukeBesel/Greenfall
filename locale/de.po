@@ -7471,6 +7471,10 @@ msgstr "Lack"
 msgid "Trim"
 msgstr "Zierleisten"
 
+#: ui/locker_editors.gd:71
+msgid "Too rusty to paint until %s"
+msgstr "Zu rostig für Farbe bis %s"
+
 #: ui/locker_editors.gd:70
 msgid "Every %s wears this"
 msgstr "Jeder %s trägt das"

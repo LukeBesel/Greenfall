@@ -7443,6 +7443,10 @@ msgstr "塗装"
 msgid "Trim"
 msgstr "トリム"
 
+#: ui/locker_editors.gd:71
+msgid "Too rusty to paint until %s"
+msgstr "さびだらけ。色は%sから"
+
 #: ui/locker_editors.gd:70
 msgid "Every %s wears this"
 msgstr "すべての%sがこの見た目になる"

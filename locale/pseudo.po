@@ -7468,6 +7468,10 @@ msgstr "[Þàîñţ ~]"
 msgid "Trim"
 msgstr "[Ţŕîm ~]"
 
+#: ui/locker_editors.gd:71
+msgid "Too rusty to paint until %s"
+msgstr "[Ţôô ŕûšţý ţô þàîñţ ûñţîļ %s ~~~~~~]"
+
 #: ui/locker_editors.gd:70
 msgid "Every %s wears this"
 msgstr "[Évéŕý %s ŵéàŕš ţĥîš ~~~~]"

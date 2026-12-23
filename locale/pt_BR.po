@@ -7471,6 +7471,10 @@ msgstr "Pintura"
 msgid "Trim"
 msgstr "Acabamento"
 
+#: ui/locker_editors.gd:71
+msgid "Too rusty to paint until %s"
+msgstr "Muita ferrugem: cores desde %s"
+
 #: ui/locker_editors.gd:70
 msgid "Every %s wears this"
 msgstr "Todo %s usa isto"

@@ -7443,6 +7443,10 @@ msgstr "漆面"
 msgid "Trim"
 msgstr "饰边"
 
+#: ui/locker_editors.gd:71
+msgid "Too rusty to paint until %s"
+msgstr "锈得太重，%s起才能上色"
+
 #: ui/locker_editors.gd:70
 msgid "Every %s wears this"
 msgstr "每台%s都会换上"

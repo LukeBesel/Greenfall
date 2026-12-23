@@ -7449,6 +7449,10 @@ msgstr ""
 msgid "Trim"
 msgstr ""
 
+#: ui/locker_editors.gd:71
+msgid "Too rusty to paint until %s"
+msgstr ""
+
 #: ui/locker_editors.gd:70
 msgid "Every %s wears this"
 msgstr ""
