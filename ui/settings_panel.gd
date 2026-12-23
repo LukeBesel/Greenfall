@@ -597,6 +597,7 @@ func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
 	hb.add_theme_constant_override("separation", 12)
 	row.add_child(hb)
 	var l := UITheme.label(title, 16)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # a long name must not push the panel off a small screen
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(l)
@@ -986,12 +987,12 @@ func _cycler(p: VBoxContainer, text: String, options: Array, index: int, cb: Cal
 		var click := e as InputEventMouseButton
 		if click and click.button_index == MOUSE_BUTTON_LEFT and not click.pressed:
 			by_click[0] = -1 if click.position.x < b.size.x / 3.0 else 1
-		elif Settings.just_pressed(e, "ui_left"):
-			step.call(-1)
-			b.accept_event()
-		elif Settings.just_pressed(e, "ui_right"):
-			step.call(1)
-			b.accept_event())
+		elif e.is_action_pressed("ui_left") or e.is_action_pressed("ui_right"):
+			if Settings.just_pressed(e, "ui_left"):
+				step.call(-1)
+			elif Settings.just_pressed(e, "ui_right"):
+				step.call(1)
+			b.accept_event())  # also the rest of a stick's push, or the focus walks off the row
 	_row(p, text, b, hint)
 
 
@@ -1013,8 +1014,8 @@ func _toggle(p: VBoxContainer, text: String, value: bool, cb: Callable, hint: St
 		Settings.save_settings()
 		Audio.play("click", 1.1 if v else 0.9, -8.0))
 	b.gui_input.connect(func(e: InputEvent) -> void:
-		if Settings.just_pressed(e, "ui_left") or Settings.just_pressed(e, "ui_right"):
-			b.button_pressed = Settings.just_pressed(e, "ui_right")
+		if e.is_action_pressed("ui_left") or e.is_action_pressed("ui_right"):
+			b.button_pressed = e.is_action_pressed("ui_right")
 			b.accept_event())
 	_row(p, text, b, hint)
 

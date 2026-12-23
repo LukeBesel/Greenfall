@@ -165,7 +165,7 @@ func _process(delta: float) -> void:
 	if absf(rx) > 0.2:
 		_yaw += rx * delta * 2.6
 		_idle = 0.0
-	var zt: float = Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_LEFT)
+	var zt: float = Input.get_axis("photo_farther", "photo_closer")  # the triggers, or what the player chose for the camera
 	if absf(zt) > 0.15:
 		set_zoom(zoom + zt * delta * 1.2)
 	_idle += delta

@@ -418,6 +418,9 @@ func _screens_part() -> void:
 	await _command()
 	await _juno_tabs()
 	for row: Array in [["codex", "Codex", "CodexScreen"], ["keepsakes", "Keepsakes", "ExtrasPanel"], ["radio", "Music", "TunesPicker"], ["photo mode", "Photo mode", "PhotoMode"], ["garden", "Garden Mode", "GardenPlacer"], ["ark bridge", "Ark Bridge", "ArkBridge"]]:
+		if row[2] == "ArkBridge" and Homeward.ends_here():  # this release ends on this planet: no bridge (LateMenu.refresh)
+			print("%s note: no Ark Bridge while the game ends here" % TAG)
+			continue
 		await _from_pause(row[0], row[1], row[2])
 	await _bench()
 	await _bot_bay()
@@ -744,7 +747,7 @@ func _from_pause(screen: String, row: String, cls: String) -> void:
 		else:
 			await _audit(node)
 			if cls in ["CodexScreen", "ExtrasPanel"]:
-				for k: int in 5:
+				for k: int in 6:  # the Codex has seven tabs
 					await _press(JOY_BUTTON_RIGHT_SHOULDER)
 					await _wait(0.4)
 					await _audit(node, "tab %d " % (k + 1), true)

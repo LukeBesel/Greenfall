@@ -70,7 +70,7 @@ func _process(delta: float) -> void:
 	if absf(stick) > 0.2:
 		_pivot.rotation.y += stick * delta * 2.4
 		_still = 0.0
-	var triggers := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_LEFT)
+	var triggers := Input.get_axis("photo_farther", "photo_closer")  # the triggers, or what the player chose for the camera
 	if absf(triggers) > 0.15:
 		_zoom = clampf(_zoom + triggers * delta, 0.0, 1.0)
 		_fit()

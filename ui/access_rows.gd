@@ -51,7 +51,9 @@ static func camera(panel: SettingsPanel, p: VBoxContainer) -> void:
 static func holding(panel: SettingsPanel, p: VBoxContainer) -> void:
 	panel._cycler(p, _t("Boost button"), [_t("Hold"), _t("Toggle")], 0 if Settings.hold_to_boost else 1, func(i: int) -> void: Settings.hold_to_boost = i == 0)
 	_flag(panel, p, _t("Full jump with a tap"), "full_hop_on_tap", _t("No need to hold the button for the highest jump."))
-	_flag(panel, p, _t("Swap sticks"), "swap_sticks", _t("Walk with the right stick, look with the left."))
+	panel._toggle(p, _t("Swap sticks"), Settings.swap_sticks, func(v: bool) -> void:
+		Settings.swap_sticks = v
+		panel._refresh_bindings(), _t("Walk with the right stick, look with the left."))  # the rows above name the sticks
 	_flag(panel, p, _t("Play with the mouse only"), "mouse_only",
 		_t("Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."))
 

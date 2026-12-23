@@ -161,7 +161,12 @@ func _build() -> void:
 	_preview.show_style(edit)
 	var hint := UITheme.label(tr("Drag to turn  ·  Wheel to zoom"), 13, UITheme.MUTED)
 	Settings.bind_text(hint, func() -> String:  # [g4pad] the preview takes the right stick and the triggers too: say so on a pad
-		return tr("Right stick to turn  ·  Triggers to zoom") if Settings.last_input_pad else tr("Drag to turn  ·  Wheel to zoom"))
+		if not Settings.last_input_pad:
+			return tr("Drag to turn  ·  Wheel to zoom")
+		if not Settings.swap_sticks and not Settings.is_rebound("photo_closer") and not Settings.is_rebound("photo_farther"):
+			return tr("Right stick to turn  ·  Triggers to zoom")
+		var how := tr("Left stick to turn  ·  %s and %s to zoom") if Settings.swap_sticks else tr("Right stick to turn  ·  %s and %s to zoom")
+		return how % [Settings.glyph("photo_farther"), Settings.glyph("photo_closer")])
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	hint.offset_top = -8
 	hint.offset_bottom = -8
@@ -827,14 +832,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if not standalone:
 		# Hosted: the Locker owns Esc and LB / RB; only the pad shortcuts are ours.
-		if event is InputEventJoypadButton and (event as InputEventJoypadButton).pressed:
-			var jb2: InputEventJoypadButton = event
-			if jb2.button_index == JOY_BUTTON_Y:
-				_randomize()
-				get_viewport().set_input_as_handled()
-			elif jb2.button_index == JOY_BUTTON_X:
-				_preview.demo_beam()
-				get_viewport().set_input_as_handled()
+		_shortcut(event)
 		return
 	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 		_done()
@@ -848,11 +846,23 @@ func _input(event: InputEvent) -> void:
 		_select(nxt, false)
 		(_side_btns[nxt] as Button).grab_focus()
 		get_viewport().set_input_as_handled()
-	elif event is InputEventJoypadButton and (event as InputEventJoypadButton).pressed:
-		var jb: InputEventJoypadButton = event
-		if jb.button_index == JOY_BUTTON_Y:
-			_randomize()
-			get_viewport().set_input_as_handled()
-		elif jb.button_index == JOY_BUTTON_X:
-			_preview.demo_beam()
-			get_viewport().set_input_as_handled()
+	else:
+		_shortcut(event)
+
+
+## Y and X are quick ways to two buttons of the footer. A player who made one of them Confirm, Back
+## or a tab button (Settings > More controls) keeps that, and has the buttons.
+func _shortcut(event: InputEvent) -> void:
+	var jb := event as InputEventJoypadButton
+	if jb == null or not jb.pressed:
+		return
+	for action: String in ["ui_accept", "ui_cancel", "ui_tab_next", "ui_tab_prev", "pause"]:
+		if jb.is_action(action):
+			return
+	if jb.button_index == JOY_BUTTON_Y:
+		_randomize()
+	elif jb.button_index == JOY_BUTTON_X:
+		_preview.demo_beam()
+	else:
+		return
+	get_viewport().set_input_as_handled()
