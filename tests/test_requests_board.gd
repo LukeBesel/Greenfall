@@ -294,7 +294,7 @@ func test_metal_job_uses_the_current_scan_and_press_bindings_until_the_last_bale
 		panel.refresh()
 		var line := panel._sort_hint.text
 		assert_true(panel._sort_hint.visible)
-		assert_string_contains(line, Settings.glyph("glim_scan"))
+		assert_string_contains(line, Settings.glyph("open_juno"))
 		assert_string_contains(line, Settings.bale_prompt())
 		assert_false("{" in line or line in lines, "each device gets the correct live glyphs")
 		lines.append(line)

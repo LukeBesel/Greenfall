@@ -500,7 +500,7 @@ func _build_controls(p: VBoxContainer) -> void:
 	hm.add_theme_constant_override("margin_right", 8)
 	hm.add_child(head)
 	p.add_child(hm)
-	for e: Array in Settings.REBINDABLE:
+	for e: Array in Settings.REBINDABLE.filter(func(row: Array) -> bool: return row[0] not in Settings.QUIET):
 		_binding_row(p, e[0], tr(e[1]))
 	_bind_warning = UITheme.label("", 13, Color(1.0, 0.45, 0.35))
 	_bind_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -657,8 +657,16 @@ func _input(event: InputEvent) -> void:
 			m.axis_value = signf((event as InputEventJoypadMotion).axis_value)
 			got = m
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
-			_end_capture()  # keyboard / mouse while waiting for a pad button: cancel
-			get_viewport().set_input_as_handled()
+			# keyboard / mouse while waiting for a pad button: cancel. A left click on another slot,
+			# row, tab or Back also does what it says (it was swallowed: the first click after a
+			# controller slot did nothing). The wheel scrolls the list and the slot keeps waiting.
+			var click := event as InputEventMouseButton
+			if click and _is_wheel(click):
+				return
+			var passes: bool = click != null and click.button_index == MOUSE_BUTTON_LEFT and not _on_capture_slot()
+			_end_capture()
+			if not passes:
+				get_viewport().set_input_as_handled()
 			return
 	else:
 		if event is InputEventKey and event.is_pressed() and not (event as InputEventKey).echo:
@@ -667,7 +675,7 @@ func _input(event: InputEvent) -> void:
 			k.physical_keycode = src.physical_keycode if src.physical_keycode != KEY_NONE else src.keycode
 			got = k
 		elif event is InputEventMouseButton and event.is_pressed():
-			if _is_wheel(event as InputEventMouseButton) and not _capture_action.begins_with("zoom_"):
+			if _is_wheel(event as InputEventMouseButton):
 				return  # scrolling the list while a slot waits: the wheel took E (or W) away, Reset alone gave it back
 			if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and not _on_capture_slot():
 				_end_capture()  # a click on another slot or button does what it says: it bound the click (E gone, Scoop's button shared)
@@ -723,6 +731,8 @@ func _build_gameplay(p: VBoxContainer) -> void:
 	# "Best-value tags" (the workbench lists have no upgrade cards to tag): options that did nothing.
 	_toggle(p, tr("Show control hints"), Settings.show_control_hints, func(on: bool) -> void:
 		Settings.show_control_hints = on)
+	_toggle(p, tr("Lumi and Juno's chats"), Settings.companion_chats, func(on: bool) -> void:
+		Settings.companion_chats = on, tr("Now and then they share a thought. Just for fun."))
 	_cycler(p, tr("HUD"), [tr("Full", "HUD mode"), tr("Minimal"), tr("Hidden")], Settings.hud_mode, func(i: int) -> void:  # [hud]
 		Settings.hud_mode = i, tr("Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."))
 

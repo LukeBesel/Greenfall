@@ -233,11 +233,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## [g7] The picture: a stored still of the real town at low sun with the Cradle at rest over it
-## (the ending film's "home" shot, rendered once: ui/pictures/ending_home.jpg). It was a drawn
+## (the ending film's "home" shot, rendered once: ui/pictures/ending_home.png). It was a drawn
 ## scene of pastel hills, a flat sun and a vector ship: another game's art (art review 3). The
 ## card shows in live play for an old save, so it cannot hold the film's own last frame.
 class _Art extends Control:
-	const STILL: String = "res://ui/pictures/ending_home.jpg"
+	const STILL: String = "res://ui/pictures/ending_home.png"
 	var _tex: Texture2D
 
 	func _ready() -> void:

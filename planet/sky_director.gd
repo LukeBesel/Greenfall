@@ -552,7 +552,7 @@ func _apply_sphere_inner() -> void:
 	var lift: float = night_lift() * night
 	var nd: float = clampf(night_dark, 0.0, 1.0) * night
 	# Primary: warm and low at dawn and dusk, white at noon; it carries the shadows.
-	sun.global_basis = _toward_dir(s1)
+	_aim(sun, s1)
 	# [art1] One hero light. The primary is stronger against a darker fill (it was 2.2 under an
 	# ambient of 1.1 and an unshadowed companion of 0.75: sunlit and shaded ground differed by a third).
 	sun.light_energy = 2.7 * sun_up * float(_suns["a"].get("energy", 1.0)) * (1.0 - 0.55 * storm)
@@ -569,7 +569,7 @@ func _apply_sphere_inner() -> void:
 	companion.light_energy = 1.3 * float(_suns["b"].get("energy", 0.25)) * comp_up * (1.0 - 0.55 * storm)
 	companion.visible = companion.light_energy > 0.01
 	# The moon: soft cool light on the night side, a little brighter until nights are learned.
-	moon.global_basis = _toward_dir(m)
+	_aim(moon, m)
 	moon.light_energy = (0.95 + 0.3 * lift) * moon_up * night * (1.0 - 0.45 * nd)  # [art1] the night's key (0.38)
 	moon.visible = moon.light_energy > 0.01
 	var e: Vector3 = eye_fn.call() if eye_fn.is_valid() else p
@@ -816,6 +816,23 @@ func _apply_planet_light(day: float, night: float, k: float) -> void:
 ## seen in the sky, and full at 60% (the planet is green well before the last hex).
 static func clarity_of(clean_share: float) -> float:
 	return pow(clampf(clean_share / 0.6, 0.0, 1.0), 0.7)
+
+
+## Degrees a light that casts shadows waits before it follows the sky.
+const SHADOW_STEP_DEG: float = 0.25
+var _aimed: Dictionary[DirectionalLight3D, Vector3] = {}
+
+
+## Turns a light that casts shadows. The shadow map's pixels are laid out from the middle of the
+## planet, 1.8 km below, so the smallest turn puts them somewhere else: turned every frame, every
+## shadow's edge jumped back and forth all day (Lucas, 23 Dec). It follows in small steps, about one
+## in two seconds. The discs in the sky have their own directions (sun1_dir, moon_dir) and stay smooth.
+func _aim(light: DirectionalLight3D, to: Vector3) -> void:
+	var at: Vector3 = _aimed.get(light, Vector3.ZERO)
+	if at == Vector3.ZERO or at.angle_to(to) >= deg_to_rad(SHADOW_STEP_DEG):
+		at = to
+		_aimed[light] = to
+	light.global_basis = _toward_dir(at)
 
 
 static func _toward_dir(d: Vector3) -> Basis:

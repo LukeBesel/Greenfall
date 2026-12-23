@@ -585,6 +585,11 @@ func fly(from_hub: int, to_hub: int, duration: float) -> void:
 	Audio.play("whoosh", 0.5, -4.0)
 
 
+## Open, and not in the middle of a flight.
+func can_leave() -> bool:
+	return is_open and not _flight_locked and _fly_t < 0.0
+
+
 func close_view() -> void:
 	if not is_open or _flight_locked:
 		return
@@ -1304,7 +1309,7 @@ func _sync_hint() -> void:
 		_hint.set_template(controls + "     " + close_key)
 	else:
 		_hint.set_template(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close").replace("{open_globe}", by))
-	_find_btn.text = "%s   %s" % [tr("Find Lumi"), Settings.glyph("lens_view")]
+	_find_btn.text = "%s   %s" % [tr("Find Lumi"), Settings.glyph("lens_view")] if Settings.last_input_pad else tr("Find Lumi")
 
 
 ## What the small key line says now (the map walk reads it).
