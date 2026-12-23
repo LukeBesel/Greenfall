@@ -144,3 +144,26 @@ func test_the_ground_it_takes_covers_the_footprint_and_the_slides_run() -> void:
 	assert_eq((own[1] as Vector2).x * 2.0, float(d["size"][0]))
 	assert_eq((own[1] as Vector2).y * 2.0, float(d["size"][1]) + LateWorks.APRON_M)
 	assert_eq(LateWorks.plots(LateWorks.def("long_slide", PLANET)).size(), 3, "its own ground and the two strips of the run")
+
+
+class RideStage extends "res://tools/late_ride_test.gd":
+	func _run() -> void:  # only its little round world
+		pass
+
+
+## The crews can finish the planet while Lumi rides. The film of that moment waits until he is down: he got off in
+## the middle of it, with the panels over it and his keys live.
+func test_no_story_picture_starts_in_the_middle_of_a_ride() -> void:
+	var stage := RideStage.new()
+	var radius: float = JunkCube.planet_radius
+	JunkCube.planet_radius = stage.R
+	add_child_autofree(stage)
+	await stage._set_up(Vector3(-0.2, -0.9, 0.3).normalized(), 2.6, true)
+	assert_false(StoryScene.busy(stage.w))
+	assert_true(bool(stage.ride.call("start")))
+	assert_true(StoryScene.busy(stage.w), "he is on his way up")
+	await stage._ticks(40)
+	stage.ride.call("finish")
+	assert_true(await wait_until(func() -> bool: return not stage.ride.call("busy"), 5.0))
+	assert_false(StoryScene.busy(stage.w), "and the picture may start")
+	JunkCube.planet_radius = radius

@@ -7264,7 +7264,7 @@ msgstr ""
 msgid "E   Take a ride"
 msgstr ""
 
-#: systems/late/late_ride.gd:812
+#: systems/late/late_ride.gd:815
 msgid "{interact}  to the end"
 msgstr ""
 
