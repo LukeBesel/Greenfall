@@ -28,6 +28,7 @@ const DETAIL_RANGE: float = 240.0
 ## [deck] Static city batches: sidewalk tops / curbs / fences merged per 72 m cell (world ==
 ## object space for these, so merging is exact), fire escapes instanced per cell.
 var _static := MeshBatch.new()
+var _details := MeshBatch.new()  # Low: the roof and wall details of 2 x 2 blocks in one mesh
 var _props := MeshBatch.new()
 ## [worlds2] A Cradle Mode world's facade tint (systems/world_look.gd): frosted, sun-bleached,
 ## coastal, overgrown or corroded cities. White on Verdance.
@@ -78,6 +79,7 @@ class FacadeBatch:
 var _merged: LowMerge = null  # the facade batches as one mesh a material, on Low
 var _facades: Dictionary = {}  # kit|piece -> FacadeBatch
 var _pieces: Dictionary = {}  # block -> set of batches containing repairs
+var _roofs: MeshInstance3D = null  # all of them in one mesh, on Low
 var _caps: Dictionary = {}  # block -> {node, broken, clean} for non-solid roof damage
 var _bent: Dictionary = {}  # block -> tilted posts in their existing street batches
 var _shops: Dictionary = {}  # houses with a shop (ShopBay.houses)
@@ -124,6 +126,7 @@ func _process(_delta: float) -> void:
 ## window model can finish together without writing its batch twice.
 func _apply_repairs() -> void:
 	var touched := {}
+	var roofs_changed := false
 	for key: Vector2i in _changing.keys():
 		var repaired: bool = _changing[key]
 		if (_life.repair_mix(key) >= 0.5) != repaired:
@@ -148,11 +151,14 @@ func _apply_repairs() -> void:
 		if not _caps.has(key):
 			continue
 		var cap: Dictionary = _caps[key]
+		roofs_changed = true
 		var roof: Mesh = cap.clean if repaired else cap.broken
 		var node: MeshInstance3D = cap.node
 		node.visible = roof != null
 		if roof and node.mesh != roof:
 			node.mesh = roof
+	if _roofs and roofs_changed:
+		_join_caps()
 	for batch: FacadeBatch in touched:
 		batch.refresh(_done)
 	if _merged and not touched.is_empty():
@@ -175,7 +181,11 @@ func build(p_layout: CityLayout, p_ground_material: Material) -> void:
 	_rng.seed = layout.seed_value + 1234
 	look_tint = WorldLook.city_tint(WorldLook.current())  # [worlds2]
 	_detail.world_tint = look_tint
-	_static.cell = CityLayout.PITCH * 2.0
+	_static.cell = CityLayout.PITCH * (4.0 if LowMerge.wanted() else 2.0)
+	_details.cell = CityLayout.PITCH * 2.0
+	# The distance counts from the middle of four blocks now, so no detail goes sooner than it did.
+	_details.visibility_end = DETAIL_RANGE + CityLayout.PITCH * 1.5
+	_details.visibility_margin = 20.0
 	_props.cell = CityLayout.PITCH * 2.0
 	_props.visibility_end = 260.0
 	_props.visibility_margin = StreetDressing.VIS_MARGIN  # [v8bld] hysteresis
@@ -207,6 +217,8 @@ func build(p_layout: CityLayout, p_ground_material: Material) -> void:
 			await _build_skyline()  # wilderness has its own horizon (FieldView hills and biome wrecks)
 	await BuildBudget.check("city:static")
 	await _static.flush_async(self)
+	await _details.flush_async(self)
+	_share_roofs()
 	await BuildBudget.check("city:props flush")
 	var props := await _props.flush_async(self)
 	if not skyline and not props.is_empty():
@@ -416,6 +428,39 @@ func _proxy_box(bd: Dictionary) -> void:
 	_bld_body.add_child(cs)
 
 
+func _share_roofs() -> void:
+	if LowMerge.wanted() and not _caps.is_empty():
+		_join_caps()
+		Settings.changed.connect(_show_caps)
+
+
+## Low: the roof tops of every block in one mesh, made again when a block is repaired. The blocks'
+## own nodes stay, on no layer, as the truth and for the other presets.
+func _join_caps() -> void:
+	var all := BuildingDetail.Geo.new()
+	for key: Vector2i in _caps:
+		var g: BuildingDetail.Geo = _caps[key]["clean_g" if _done.has(key) else "broken_g"]
+		all.v.append_array(g.v)
+		all.n.append_array(g.n)
+		all.c.append_array(g.c)
+		all.u.append_array(g.u)
+		all.u2.append_array(g.u2)
+	if _roofs == null:
+		_roofs = MeshInstance3D.new()
+		_roofs.name = "Rooflines"
+		_roofs.material_override = BuildingDetail.material()
+		_roofs.set_meta("no_collide", true)
+		add_child(_roofs)
+	_roofs.mesh = null if all.empty() else all.mesh()
+	_show_caps()
+
+
+func _show_caps() -> void:
+	_roofs.visible = LowMerge.wanted()
+	for key: Vector2i in _caps:
+		(_caps[key]["node"] as MeshInstance3D).layers = 0 if _roofs.visible else 1
+
+
 ## One body and one detail MeshInstance per block, centred on the block so the detail mesh's
 ## visibility range measures from there.
 func _flush_block(key: Vector2i, roofline: bool) -> void:
@@ -428,6 +473,9 @@ func _flush_block(key: Vector2i, roofline: bool) -> void:
 			# [deck] Bodies merge per 72 m cell (world-space shader: exact); detail meshes stay per
 			# block so their 240 m visibility range still measures from the block.
 			_static.merge(MeshData.of(g.arrays(c)), Transform3D(Basis.IDENTITY, c), BuildingDetail.material(), true)
+			continue
+		if LowMerge.wanted():
+			_details.merge(MeshData.of(g.arrays(c)), Transform3D(Basis.IDENTITY, c), BuildingDetail.material(), true)
 			continue
 		var mi := MeshInstance3D.new()
 		mi.name = "Buildings%s_%d_%d" % ["" if pass_i == 0 else "Detail", key.x, key.y]
@@ -451,6 +499,8 @@ func _flush_block(key: Vector2i, roofline: bool) -> void:
 			cap.visibility_range_end_margin = 20.0
 		add_child(cap)
 		_caps[key] = {"node": cap, "broken": cap.mesh, "clean": null if _mended.empty() else _mended.mesh(c)}
+		if LowMerge.wanted():
+			_caps[key].merge({"broken_g": _detail.roof_damage, "clean_g": _mended})
 	_detail.roof_damage = null
 	_mended = null
 	_body = null
@@ -535,7 +585,7 @@ func _build_sidewalks(r: Rect2, detailed: bool = true) -> void:
 		var horiz: bool = absf(a.y - bb.y) < 0.01
 		curb_parts.append(ProcMesh.part(ProcMesh.box(Vector3(len_, curb_height, CURB_WIDTH) if horiz else Vector3(CURB_WIDTH, curb_height, len_)),
 			ProcMesh.xf(Vector3(mid.x, curb_y, mid.y))))
-	_static.merge(MeshData.of(ProcMesh.merged_arrays(curb_parts)), Transform3D.IDENTITY, _curb_mat, true, Vector3(r.get_center().x, 0, r.get_center().y))  # [deck]
+	_static.merge(MeshData.of(ProcMesh.merged_arrays(curb_parts)), Transform3D.IDENTITY, _curb_mat, not (flush_walks and LowMerge.wanted()), Vector3(r.get_center().x, 0, r.get_center().y))  # [deck]
 
 
 ## [a2] A pavement slab as a grid of quads about 2.6 m a side, each corner with its owner cell.

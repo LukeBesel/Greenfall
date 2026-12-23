@@ -400,6 +400,37 @@ func test_he_climbs_a_high_heap_from_a_hop_onto_its_side() -> void:
 	assert_true(lumi.sphere_motor.grounded, "and is not left hanging")
 
 
+func test_one_hop_takes_him_onto_a_heap_and_over_it() -> void:
+	# From a standstill against its foot, one press: he lands on the edge, not back in front of it,
+	# and walks up and over. It took two to four hops, and at a steep edge he never got up.
+	var holder := Node3D.new()
+	add_child_autofree(holder)
+	holder.global_position = Vector3(0, R, 0)
+	var m: StaticBody3D = MoundColliders.make(holder, Vector4(0.0, -5.0, 3.0, 1.4))
+	var hull := PackedVector3Array([Vector3(0, 1.4, 0)])
+	for k: int in 12:
+		var side := Vector3(cos(k * TAU / 12.0), 0.0, sin(k * TAU / 12.0))
+		hull.append_array([side * 0.7 + Vector3.UP * 1.35, side * 2.2 + Vector3.UP * 0.5, side * 2.2 - Vector3.UP * 0.3])
+	MoundColliders.update(m, Vector3(2.2, 1.4, 2.2), true, 1.0, hull)
+	await _ticks(20)
+	inp.stick = Vector3(0, 0, -1)
+	await _ticks(150)
+	assert_lt(_alt(), 0.12, "on foot he stays on the ground")
+	assert_gt(lumi.global_position.z, -2.9, "in front of it")
+	inp.jump = true
+	inp.jump_hold = true
+	await _ticks(20)
+	inp.jump = false
+	var highest: float = 0.0
+	for t: int in 240 * SCALE:
+		await get_tree().physics_frame
+		highest = maxf(highest, _alt())
+		if lumi.global_position.z < -8.0:
+			break
+	assert_gt(highest, 1.0, "he walks up it (%.2f m of 1.4)" % highest)
+	assert_lt(lumi.global_position.z, -7.9, "and down behind it, all from one hop")
+
+
 func test_lands_on_a_bale_and_stays_put() -> void:
 	# A bale (CUBE layer: the ground ray does not see it) under his landing: he rests on it, with
 	# one landing, not a fall every few frames.
@@ -623,3 +654,37 @@ func test_walk_stall_probes_only_after_sustained_stationary_input() -> void:
 	assert_false(lumi._stall_due(1.0, true, beyond), "walking resets the wait")
 	assert_true(lumi._stall_due(5.0, true, beyond + Vector3.RIGHT * 0.02), "a tiny collision jitter is not travel")
 	assert_false(lumi._stall_due(0.1, true, beyond), "no flood check on every tick")
+
+
+## A test player goes at a heap as a person does: it hops on and over. On foot it stayed there, and
+## pace runs came out far too slow (the Ochre thread, 23 Dec 2026).
+func test_a_test_player_hops_over_a_heap_in_its_way() -> void:
+	for hops: bool in [false, true]:
+		_place(Vector3.UP)
+		var way: Vector3 = lumi.forward()
+		var start: Vector3 = lumi.global_position
+		var holder := Node3D.new()
+		add_child_autofree(holder)
+		holder.global_position = Vector3(0, R, 0) + way * 4.0
+		var m: StaticBody3D = MoundColliders.make(holder, Vector4(0.0, 0.0, 2.6, 1.0))
+		var hull := PackedVector3Array([Vector3(0, 1.0, 0)])
+		for k: int in 12:
+			var side := Vector3(cos(k * TAU / 12.0), 0.0, sin(k * TAU / 12.0))
+			hull.append_array([side * 0.6 + Vector3.UP * 0.95, side * 2.4 + Vector3.UP * 0.35, side * 2.4 - Vector3.UP * 0.3])
+		MoundColliders.update(m, Vector3(2.4, 1.0, 2.4), true, 1.0, hull)
+		await _ticks(20)
+		var auto := SphereAutoInput.new(Vector3(0, 0, -1), false)
+		auto.body = lumi if hops else null
+		lumi.input = auto
+		var highest: float = 0.0
+		for k: int in 330:
+			await _ticks(1)
+			highest = maxf(highest, _alt())
+		var gone: Vector3 = lumi.global_position - start
+		if hops:
+			assert_gt(gone.dot(way), 8.0, "past the heap")
+			assert_gt(highest, 0.8, "over it, not round it")
+		else:
+			assert_lt(gone.dot(way), 4.0, "on foot the heap stops him")
+		lumi.input = inp
+		holder.free()
