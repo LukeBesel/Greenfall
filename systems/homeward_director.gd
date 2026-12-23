@@ -42,6 +42,7 @@ var _busy: bool = false
 ## [planet-hooks] The planet whose finish moment is playing (-1: none), and the longest it may take.
 var _finishing: int = -1
 const FINISH_MAX_S: float = 60.0
+var finish_max_s: float = FINISH_MAX_S  # tests shorten it
 ## WREN explains the slower crews of a later planet once they are down to this share of their speed.
 const LATE_TOLD: float = 0.85
 var _opening_letter := false
@@ -798,7 +799,7 @@ func _play_finish(k: int) -> bool:
 		show.connect("finished", _finish_over.bind(k), CONNECT_ONE_SHOT)
 	else:
 		push_error("The finish moment of %s has no signal finished" % _pid(k))
-	get_tree().create_timer(FINISH_MAX_S).timeout.connect(_finish_over.bind(k))
+	get_tree().create_timer(finish_max_s, false).timeout.connect(_finish_over.bind(k))
 	return true
 
 

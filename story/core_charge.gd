@@ -367,7 +367,7 @@ func _beat_glow() -> void:
 	Audio.play("fanfare", 1.3, -10.0)
 	if Homeward.current_planet() == 0:
 		_announce_glow(world.get("wren") as Wren)
-	await get_tree().create_timer(2.0).timeout
+	await StoryScene.wait(self, 2.0)
 
 
 ## Let WREN carry this moment. Without a signal or captions, keep the

@@ -420,6 +420,64 @@ func test_tenth_clean_card_keeps_the_actual_gain_even_for_a_distant_crew(quiet: 
 	PlanetCfg.current = planet
 
 
+func _step_def(id: String) -> Dictionary:
+	for d: Dictionary in Economy.read_json(Objectives.PATH)["objectives"]:
+		if d["id"] == id:
+			return d
+	return {}
+
+
+## The step asked for 10 hexes until 22 Dec 2026 and for 5 since: the moment follows the data.
+func test_the_milestone_of_clean_5_hexes_names_its_own_number_and_reward(quiet: bool = use_parameters([false, true])) -> void:
+	var saved_orbit := GameState.orbit
+	var saved_income := GameState._income_log
+	var planet := PlanetCfg.current
+	PlanetCfg.current = "verdance"
+	GameState._income_log = []
+	GameState.orbit = {"hexes_paid": {}}
+	var step := _step_def("hex10")
+	var goal := int(step["target"])
+	assert_string_contains(str(step["text"]), str(goal))
+	for i: int in goal - 1:
+		GameState.orbit.hexes_paid[str(i)] = true
+	GameState.stats.hexes_cleaned = goal - 1
+	GameState.currencies.cubes = BigNum.from_float(0.75)
+	var yard: CleanYard = autofree(CleanYard.new())
+	var ob: Objectives = autofree(Objectives.new())
+	yard.objectives = ob
+	ob.world = yard
+	ob.chain = [step]
+	ob.revealed = true
+	var card: ObjectiveCard = add_child_autofree(ObjectiveCard.new())
+	card.set_process(false)
+	card.bind(ob)
+	card.modulate.a = 0.2
+	var orbit: SliceOrbit = autofree(SliceOrbit.new())
+	orbit.w = yard
+	orbit.globe = autofree(OrbitPlanet.new())
+	var grid := SphereGrid.for_hex_size(2, 10.0)
+	orbit.globe.cells = SphereCells.new(grid.cell_count())
+	orbit.globe.field = SphereField.new(grid, SphereTerrain.new(grid, 17), orbit.globe.cells, 17)
+	orbit.globe.field.hex_total[9] = 2.0
+	var report := {"bonus": 0.0}
+	orbit.on_hex_clean(9, quiet, report)
+	assert_almost_eq(float(report.bonus), 20.5, 0.001)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 21.25, 0.001)
+	# Another crew may finish a block before the next objective poll.
+	orbit.on_hex_clean(10, true)
+	var balance := GameState.get_currency("cubes").to_float()
+	ob.complete()
+	assert_true(card._busy)
+	assert_eq(card._title.text, tr("Milestone: %d hexes clean!") % goal)
+	assert_eq(card._count.text, "+21 " + Currencies.local_unit())
+	assert_eq(card._pic.kind, Currencies.local_icon())
+	assert_null(ob.clear_receipt)
+	assert_eq(GameState.get_currency("cubes").to_float(), balance, "the card only reports the deposit")
+	GameState.orbit = saved_orbit
+	GameState._income_log = saved_income
+	PlanetCfg.current = planet
+
+
 func test_why_line_waits_while_a_menu_is_open() -> void:
 	var w: World = _world()
 	var o: Objectives = _objectives(w, [{"id": "power", "text": "Sell 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}])
@@ -2160,6 +2218,41 @@ func test_shore_tutorial_chooses_dry_salvage_over_closer_floating_junk() -> void
 	assert_eq(tutorial._pickup_target(field, Vector3.ZERO).get("pos"), field.piece_pos[1])
 	field.hex_water[1] = 1
 	assert_true(tutorial._pickup_target(field, Vector3.ZERO).is_empty())
+
+
+## With no money for the tower and clean ground as far as the usual look, there was no arrow at all.
+func test_a_step_that_needs_money_points_past_clean_ground_to_the_nearest_dirt() -> void:
+	var w := _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	var f := RingField.new()
+	for k: String in ["centers", "hex_pieces", "piece_pos", "piece_alive", "piece_size", "piece_hex", "piece_vol", "hex_total", "hex_left", "hex_clean", "hex_hub", "hex_size"]:
+		f.set(k, _field([0, 0, 0, 0], [0, 1]).get(k))
+	f.centers = [Vector3(20, 0, 0), Vector3(40, 0, 0), Vector3(400, 0, 0), Vector3(700, 0, 0)]
+	for i: int in 4:
+		f.piece_pos[i] = f.centers[i]
+	w.field = f
+	GameState.flags["signal_tower"] = 1
+	GameState.currencies.cubes = BigNum.from_float(0.0)
+	var ob := _objectives(w, [_step_def("tower2")])
+	assert_eq(ob.step_target(ob.current()).get("to"), "hex", "earn it first")
+	assert_eq(ob.waypoint_target(), f.centers[2])
+	f.hex_clean[2] = 1
+	assert_eq(ob.waypoint_target(), f.centers[3], "a crew cleaned it meanwhile")
+	f.hex_clean[0] = 0
+	f.piece_size[0] = Pace.SIZE_LARGE
+	f.hex_clean[3] = 1
+	assert_null(ob.waypoint_target(), "only heavy junk beside him: the card names the Lift")
+
+
+class RingField extends Field:
+	func hexes_near(pos: Vector3, ring: int = 1) -> Array[int]:
+		var out: Array[int] = []
+		for i: int in centers.size():
+			if centers[i].distance_to(pos) <= ring * 17.0:
+				out.append(i)
+		return out
 
 
 func test_yard_beam_recovers_when_a_robot_clears_the_last_nearby_target() -> void:

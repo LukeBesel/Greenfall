@@ -2489,7 +2489,34 @@ func trash_beam() -> Variant:
 		# The repair area extends beyond the nearby search. Guide to the
 		# remaining work without streaming distant pieces just for a beam.
 		_trash_h = _trash_in(f, p.global_position, _yard_cells.keys(), survey, _yard_cells, false)
+	elif _trash_h < 0 and not survey:
+		_trash_h = _next_dirt(f, p.global_position)
 	return f.hex_center(_trash_h) if _trash_h >= 0 else null
+
+
+## Clean ground as far as the search above looks: a step that only needs money ("Boost the signal
+## tower") had no arrow at all there. The nearest dirty block beyond, looked for in growing circles.
+## -1 while something dirty lies inside the first one (too heavy for his Lift: the card says so).
+const FAR_DIRT_RINGS: Array[int] = [HEX_FAR_RINGS, 28, 56, 112]
+var _dirt_h: int = -1
+var _dirt_t: int = -100000
+
+
+func _next_dirt(f: HexField, at: Vector3) -> int:
+	var now := Time.get_ticks_msec()
+	if now - _dirt_t < 10000 and (_dirt_h < 0 or _beam_cell_active(f, _dirt_h)):
+		return _dirt_h  # a wide look costs some milliseconds
+	_dirt_t = now
+	_dirt_h = -1
+	for rings: int in FAR_DIRT_RINGS:
+		var dirty: Array = f.hexes_near(at, rings).filter(func(h: int) -> bool:
+			return not f.is_clean(h) and f.hex_hub[h] == 0 and not f.is_water(h) and not f.locked.has(h) and _bank_allows(h))
+		if dirty.is_empty():
+			continue
+		if rings > HEX_FAR_RINGS:
+			_dirt_h = _trash_in(f, at, dirty, null, {}, false)
+		break
+	return _dirt_h
 
 
 func _all_heavy() -> bool:
@@ -3227,10 +3254,13 @@ func away_rocket() -> Variant:
 ## Lumi can stroll out of a far base's range (HubFrame.SLEEP_M). Its bench, bin and scale are still
 ## the nearest ones: the card sent him home on foot instead, 2.5 km from Gantry Works. The base to
 ## walk back to while he is between bases, -1 when Landing Yard is nearer or no such yard stands.
+## Also at a far base he walked to that has no bench yet, with the rocket parked elsewhere.
 func _near_yard() -> int:
 	var sites := OrbitSites.of(world) if world else null
 	var pilot := _patch()
-	if not sites or not sites.purpose or not sites.sm or sites.purpose.site >= 0 or not pilot or not pilot.is_inside_tree():
+	if not sites or not sites.purpose or not sites.sm or sites.purpose.site == 0 or not pilot or not pilot.is_inside_tree():
+		return -1
+	if sites.purpose.site > 0 and (FarYard.is_built(sites.purpose.site, "bench") or away_rocket() is Vector3):
 		return -1
 	var best := -1
 	var bd := INF
@@ -3432,7 +3462,7 @@ func _mark_narrated(id: String) -> void:
 var _chapter_due: int = -1
 ## The last completion notice (with a chapter's done line): the clarity log reads it.
 var last_notice: String = ""
-var clear_receipt: BigNum  # first and tenth block payouts, never reconstructed on Continue
+var clear_receipt: BigNum  # payouts of the first block and of the one that ends "Clean 5 hexes", never reconstructed on Continue
 var press_bonus := 0  # shown in place of DONE on the same card for this handoff
 
 

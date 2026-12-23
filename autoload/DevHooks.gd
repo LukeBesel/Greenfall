@@ -99,6 +99,9 @@ var _nan_t: float = 0.0  # [v7play] --nan-probe
 
 
 func _ready() -> void:
+	if OS.has_environment("GF_SEQ"):
+		_sq = FileAccess.open(OS.get_environment("GF_SEQ"), FileAccess.WRITE)
+		get_tree().node_added.connect(_seq_node)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--"):
@@ -187,7 +190,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 var _bench_t: float = -1.0  # [perf] --bench: when the game was first seen ready
 
 
+var _sq: FileAccess
+func _seq_node(n: Node) -> void:
+	_sq.store_line("%d %s %s %s" % [(n.get_instance_id() >> 24) & 0x7FFFFFFFFF, n.name, n.get_class(), str((n.get_script() as Script).resource_path) if n.get_script() else ""])
+
+
 func _process(delta: float) -> void:
+	if _sq:
+		_sq.store_line("%d FRAME %d" % [(RefCounted.new().get_instance_id() >> 24) & 0x7FFFFFFFFF, _frames])
 	# Wall-clock time (frame delta is clamped by the engine on very slow frames).
 	_elapsed = (Time.get_ticks_msec() - _start_ms) / 1000.0
 	_frames += 1
