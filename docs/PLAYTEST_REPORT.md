@@ -12,6 +12,63 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
+### Where to pick up
+
+Jobs come from `docs/PLAYTEST_TASKS.md` on `team/lead`. Fetch it first and do the first job not marked done here.
+
+- Done on 76c06353: jobs 1 and 2.
+- Next: job 3 (speed), then 4 (opening film), then 5 (play Planet 1 past the rocket repair).
+
+## Session 3, 22 December 2026 (night): the lead's job list
+
+**Tested:** `team/lead` at 76c06353 (holds ffae1da6c), merged into `team/playtest` as 27dee419. The later commit 02315313 only adds this report. Low graphics, 1280x720 window, run from source with Godot 4.7.2 (debug build).
+
+**Conditions:** charger connected, battery rising from 45% to 58%. Still open: the Claude app that runs these tests, Edge background pages, sync and security software. 2.7 GB of memory was free before the first start.
+
+### Questions for the lead
+
+1. **Should jobs 1 and 2 use `--no-intro`?** Run from source, it skips the title screen and goes straight into the last save. It also turns the quick close off: that close took 11.6 s. So I used a plain start (`--path .`) and skipped the film with Esc. Is that what you want?
+2. **Is 2 to 8 cubes for a full chest on purpose** after the first load pays 35? See problem 2.
+
+### Problems, worst first
+
+1. **The title takes about 95 s on every start, and freezes for 6 to 8 s just before it appears.** Steps: start the game, read the log. The "scripts ready" line comes at 76 to 82 s. Then `main_menu.tscn` has one frame of 5.8 to 8.5 s, and the window does not answer Windows during it.
+2. **Saving for the Baler is a slow stretch.** Steps: new game, repair the bench, buy Chest Size, fill the chest and empty it at the bin. The first load of 12 paid 35 cubes. Later loads paid 7, 4 and 6 for a full 17, and 2 to 3 for two loads I did not check for fullness. The Baler costs 80. After 5 minutes I had 51.
+3. **The chest can show more than it holds:** "13 / 12" after scooping on the way to the workbench. Seen once.
+4. **Opening the workbench turns scooping off** and nothing says so. With the X key, the next walk through trash picked up nothing until I pressed X again.
+
+### Job 1: starts
+
+Nothing was cleared. Start 1 was the first start of this version, after the import. It used `--no-intro`, so it has no title time.
+
+| | Start 1, first of this version | Start 2, new game | Start 3, new game | Start 4, Continue | Start 5, Continue |
+|---|---|---|---|---|---|
+| First picture | 3.5 s | 4.1 s | 3.7 s | 3.5 s | 3.1 s |
+| Scripts ready | 88.3 s | 80.1 s | 82.4 s | 75.9 s | 77.0 s |
+| **Title** | no title | **about 95 s** | **about 93 s** | **about 90 s** | **about 92 s** |
+| Longest frame before the title | - | 8.5 s | 5.8 s | 6.6 s | 7.6 s |
+| **To playing** | 40.4 s | **51.1 s** | **43.2 s** | **37.6 s** | **38.2 s** |
+| Longest frame in that load | 1.1 s | 3.9 s | 4.3 s | 0.9 s | 1.0 s |
+
+- Title times are added up from the log (sounds ready plus the title's own load).
+- New Game times stop when the film starts. I then skipped it with Esc.
+- One more start, continuing an older save, loaded in 37.1 s.
+- **No black, white or flashing picture seen**, but I looked at single screenshots, not a recording. Flashes between them are UNTESTED.
+- Better than 47b7a092: a new game loaded in 43 to 51 s here on Low, against 76.5 s there on High.
+
+### Job 2: closing
+
+| | After about 20 s | After about 2.5 minutes | After 5 minutes |
+|---|---|---|---|
+| Close to process gone | **0.22 s** | **0.27 s** | **0.24 s** |
+| Save written at that moment | yes | yes | yes |
+| Continue brought it back | yes: same place, same goal | not checked | yes: 51 cubes, 12 Parts, chest 17 / 17, area 24% clean, 10 m from the goal |
+
+- Only the camera direction is different after Continue.
+- **These were not mouse clicks on the X.** Another window covered the corner, so I sent the game the same close message that the X sends, from the pause menu. A real click on X was timed on the version before: 0.16 s.
+- Two more closes from the pause menu took 0.18 s and 0.40 s.
+- The same message did nothing while the game was running and holding the mouse. A player cannot click X in that state either. Closing from the taskbar while playing is UNTESTED.
+
 ## Session 2, 22 December 2026 (evening): the faster version
 
 **Tested:** `team/lead` at 47b7a092, merged into `team/playtest` as 4f16d628. Same laptop, run from source with Godot 4.7.2 (debug build). An exported build is UNTESTED.
@@ -373,8 +430,3 @@ While the tool cleared the heaps, 3-second readings were 5.7 to 12.9 FPS. It als
 - The other later bases.
 - Title screen buttons, controller, sound, full screen, an exported build.
 
-### Where this session stopped
-Next session, in order:
-1. Get the earned run past the first hauler, then on to the bridge.
-2. Click through the title screen, and try the `‹` arrow in Settings.
-3. Find what fills the first minute of a launch, with `--verbose`.
