@@ -351,7 +351,7 @@ msgstr "Limpe primeiro o lixo em volta (%d%% de %d%%)."
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:161
-#: systems/museum.gd:275 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
+#: systems/museum.gd:276 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or parts."
 msgstr "Precisa de mais %s ou peças."
@@ -3572,7 +3572,7 @@ msgstr "Recompensa: %s"
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "O foguete espera na plataforma. Casa é o primeiro da lista."
 
-#: story/objectives.gd:858 story/vision_tvs.gd:439 tools/walk_visions.gd:60
+#: story/objectives.gd:858 story/vision_tvs.gd:444 tools/walk_visions.gd:60
 msgid "E   Tune in the old TV"
 msgstr "E   Sintonizar a TV antiga"
 
@@ -3999,7 +3999,7 @@ msgstr "SINAL PERDIDO"
 msgid "CH 4  ·  OLD TOWN NEWS  ·  LAST BROADCAST"
 msgstr "CANAL 4  ·  NOTÍCIAS DA CIDADE VELHA  ·  ÚLTIMA TRANSMISSÃO"
 
-#: story/tv_broadcast.gd:118 story/vision_player.gd:105
+#: story/tv_broadcast.gd:118 story/vision_player.gd:106
 msgid "{interact}  [k]/ Esc  [/k]turn it off"
 msgstr "{interact}  [k]/ Esc  [/k]desligar"
 
@@ -4079,11 +4079,11 @@ msgstr "Descanse um pouco, Lumi. O próximo jardim pode esperar."
 msgid "Verdance is growing again"
 msgstr "Verdance volta a crescer"
 
-#: story/vision_tvs.gd:439 tools/walk_visions.gd:83
+#: story/vision_tvs.gd:444 tools/walk_visions.gd:83
 msgid "E   Watch it again"
 msgstr "E   Ver de novo"
 
-#: story/vision_tvs.gd:539
+#: story/vision_tvs.gd:546
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "Visão guardada: %s (%d de %d). Veja de novo no Códice ({open_juno})."
 
@@ -4812,59 +4812,59 @@ msgstr "Conquista: %s"
 msgid "Buy for %s"
 msgstr "Comprar por %s"
 
-#: systems/museum.gd:273
+#: systems/museum.gd:274
 msgid "Reach the next planet first."
 msgstr "Chegue primeiro ao próximo planeta."
 
-#: systems/museum.gd:437
+#: systems/museum.gd:438
 msgid "The Museum is built. Everything Lumi found has a place now, for whoever comes next."
 msgstr "O Museu está pronto. Tudo o que Lumi encontrou agora tem seu lugar, para quem vier depois."
 
-#: systems/museum.gd:463
+#: systems/museum.gd:464
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "O MUSEU DO RETORNO"
 
-#: systems/museum.gd:463
+#: systems/museum.gd:464
 msgid "THE MUSEUM OF %s"
 msgstr "O MUSEU DE %s"
 
-#: systems/museum.gd:465
+#: systems/museum.gd:466
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "tudo o que Lumi encontrou, guardado para quem vier depois"
 
-#: systems/museum.gd:465
+#: systems/museum.gd:466
 msgid "what Lumi found here, kept for whoever comes next"
 msgstr "o que Lumi encontrou aqui, guardado para quem vier depois"
 
-#: systems/museum.gd:536 ui/codex_screen.gd:291 ui/codex_screen.gd:753
+#: systems/museum.gd:537 ui/codex_screen.gd:291 ui/codex_screen.gd:753
 msgid "%d / %d complete"
 msgstr "%d / %d completos"
 
-#: systems/museum.gd:550 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
+#: systems/museum.gd:551 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "Lembranças"
 
-#: systems/museum.gd:563 ui/codex_screen.gd:917
+#: systems/museum.gd:564 ui/codex_screen.gd:917
 msgid "EVERY PLANET"
 msgstr "TODOS OS PLANETAS"
 
-#: systems/museum.gd:637
+#: systems/museum.gd:638
 msgid "E   salute the Gnome Patrol"
 msgstr "E   saudar a Patrulha dos gnomos"
 
-#: systems/museum.gd:638
+#: systems/museum.gd:639
 msgid "E   Watch a vision"
 msgstr ""
 
-#: systems/museum.gd:638 tools/walk_museum.gd:87
+#: systems/museum.gd:639 tools/walk_museum.gd:87
 msgid "E   read the plaque"
 msgstr "E   ler a placa"
 
-#: systems/museum.gd:772
+#: systems/museum.gd:774
 msgid "Every find of %s has its place in the Museum."
 msgstr "Cada achado de %s tem seu lugar no Museu."
 
-#: systems/museum.gd:1043
+#: systems/museum.gd:1045
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "Todos os pedestais estão ocupados. O Museu está completo: tudo o que Lumi encontrou, guardado para quem vier depois."
 

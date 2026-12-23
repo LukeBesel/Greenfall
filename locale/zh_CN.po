@@ -351,7 +351,7 @@ msgstr "先清理它周围的垃圾（%d%% / %d%%）。"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:161
-#: systems/museum.gd:275 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
+#: systems/museum.gd:276 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or parts."
 msgstr "%s或零件不足。"
@@ -3563,7 +3563,7 @@ msgstr "奖励：%s"
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr "火箭停在发射台上。目的地列表的第一项就是家。"
 
-#: story/objectives.gd:858 story/vision_tvs.gd:439 tools/walk_visions.gd:60
+#: story/objectives.gd:858 story/vision_tvs.gd:444 tools/walk_visions.gd:60
 msgid "E   Tune in the old TV"
 msgstr "E   调好这台老电视"
 
@@ -3990,7 +3990,7 @@ msgstr "信号丢失"
 msgid "CH 4  ·  OLD TOWN NEWS  ·  LAST BROADCAST"
 msgstr "4频道  ·  老城区新闻  ·  最后一次播报"
 
-#: story/tv_broadcast.gd:118 story/vision_player.gd:105
+#: story/tv_broadcast.gd:118 story/vision_player.gd:106
 msgid "{interact}  [k]/ Esc  [/k]turn it off"
 msgstr "{interact}  [k]/ Esc  [/k]关掉"
 
@@ -4070,11 +4070,11 @@ msgstr "歇一会儿吧，Lumi。下一座花园可以等等。"
 msgid "Verdance is growing again"
 msgstr "Verdance 再次生长"
 
-#: story/vision_tvs.gd:439 tools/walk_visions.gd:83
+#: story/vision_tvs.gd:444 tools/walk_visions.gd:83
 msgid "E   Watch it again"
 msgstr "E   再看一遍"
 
-#: story/vision_tvs.gd:539
+#: story/vision_tvs.gd:546
 msgid "Vision kept: %s (%d of %d). Watch it again in the Codex ({open_juno})."
 msgstr "影像已保存：%s（%d / %d）。可在图鉴（{open_juno}）中重看。"
 
@@ -4789,59 +4789,59 @@ msgstr "成就：%s"
 msgid "Buy for %s"
 msgstr "花费%s购买"
 
-#: systems/museum.gd:273
+#: systems/museum.gd:274
 msgid "Reach the next planet first."
 msgstr "先到达下一颗星球。"
 
-#: systems/museum.gd:437
+#: systems/museum.gd:438
 msgid "The Museum is built. Everything Lumi found has a place now, for whoever comes next."
 msgstr "博物馆建好了。Lumi 找到的一切都有了归处，留给后来的人。"
 
-#: systems/museum.gd:463
+#: systems/museum.gd:464
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "归来博物馆"
 
-#: systems/museum.gd:463
+#: systems/museum.gd:464
 msgid "THE MUSEUM OF %s"
 msgstr "%s 博物馆"
 
-#: systems/museum.gd:465
+#: systems/museum.gd:466
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "Lumi 找到的一切，为后来的人保存"
 
-#: systems/museum.gd:465
+#: systems/museum.gd:466
 msgid "what Lumi found here, kept for whoever comes next"
 msgstr "Lumi 在这里找到的东西，为后来的人保存"
 
-#: systems/museum.gd:536 ui/codex_screen.gd:291 ui/codex_screen.gd:753
+#: systems/museum.gd:537 ui/codex_screen.gd:291 ui/codex_screen.gd:753
 msgid "%d / %d complete"
 msgstr "%d / %d 已完成"
 
-#: systems/museum.gd:550 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
+#: systems/museum.gd:551 ui/pause_menu.gd:134 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "纪念品"
 
-#: systems/museum.gd:563 ui/codex_screen.gd:917
+#: systems/museum.gd:564 ui/codex_screen.gd:917
 msgid "EVERY PLANET"
 msgstr "所有星球"
 
-#: systems/museum.gd:637
+#: systems/museum.gd:638
 msgid "E   salute the Gnome Patrol"
 msgstr "E   向地精巡逻队敬礼"
 
-#: systems/museum.gd:638
+#: systems/museum.gd:639
 msgid "E   Watch a vision"
 msgstr ""
 
-#: systems/museum.gd:638 tools/walk_museum.gd:87
+#: systems/museum.gd:639 tools/walk_museum.gd:87
 msgid "E   read the plaque"
 msgstr "E   阅读铭牌"
 
-#: systems/museum.gd:772
+#: systems/museum.gd:774
 msgid "Every find of %s has its place in the Museum."
 msgstr "在 %s 找到的一切，都在博物馆里有了位置。"
 
-#: systems/museum.gd:1043
+#: systems/museum.gd:1045
 msgid "Every plinth is full. The Museum is complete: everything Lumi found, kept for whoever comes next."
 msgstr "所有展台都已摆满。博物馆完成了：Lumi 找到的一切，为后来的人保存。"
 
