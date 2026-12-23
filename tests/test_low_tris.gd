@@ -101,22 +101,32 @@ func test_a_vehicle_does_not_flicker_at_the_edge() -> void:
 	assert_eq(_shown(town, "Saloons"), 1)
 
 
-func test_other_presets_draw_every_vehicle_in_full() -> void:
-	Settings.quality = Settings.Quality.MEDIUM
+func test_other_presets_keep_full_vehicles_nearer_and_their_shadows() -> void:
+	# Ultra draws every vehicle in full.
+	Settings.quality = Settings.Quality.ULTRA
 	var made: Array = _park(9)
 	var town: Node3D = made[0]
 	assert_null(town.get_node_or_null("SaloonsFar"))
 	assert_null(town.get_node_or_null("VehicleDistance"))
 	assert_eq(_shown(town, "Saloons") + _shown(town, "Hatches") + _shown(town, "Vans"), 9)
 	assert_eq(_shown(town, "Wheels") + _shown(town, "Brakes"), 36)
-	# Built on Low, then the player picks High: all back in the full batches.
-	Settings.quality = Settings.Quality.LOW
+	# High has the lighter ones past 80 m only, and they keep their shadows.
+	assert_gt(Parked.FAR_HIGH_M, Parked.FAR_M)
+	Settings.quality = Settings.Quality.HIGH
 	made = _park(9)
 	town = made[0]
 	var parked: RefCounted = made[1]
 	parked.watch(Vector3.ZERO)
+	assert_eq(_shown(town, "SaloonsFar") + _shown(town, "HatchesFar") + _shown(town, "VansFar"), 0, "the last car is 80 m off")
+	parked.watch(Vector3(-15, 0, 0))
+	assert_eq(_shown(town, "SaloonsFar") + _shown(town, "HatchesFar") + _shown(town, "VansFar"), 2)
+	assert_eq((town.get_node("SaloonsFar") as GeometryInstance3D).cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+	# The player picks Low, then Ultra, without a new town.
+	Settings.quality = Settings.Quality.LOW
+	parked.watch(Vector3.ZERO)
 	assert_eq(_shown(town, "SaloonsFar") + _shown(town, "HatchesFar") + _shown(town, "VansFar"), 4)
-	Settings.quality = Settings.Quality.HIGH
+	assert_eq((town.get_node("SaloonsFar") as GeometryInstance3D).cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	Settings.quality = Settings.Quality.ULTRA
 	parked.watch(Vector3.ZERO)
 	assert_eq(_shown(town, "SaloonsFar") + _shown(town, "HatchesFar") + _shown(town, "VansFar") + _shown(town, "WheelsFar") + _shown(town, "BrakesFar"), 0)
 	assert_eq(_shown(town, "Saloons") + _shown(town, "Hatches") + _shown(town, "Vans"), 9)
