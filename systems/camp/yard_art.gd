@@ -557,7 +557,8 @@ static func dress_board(bits: Dictionary, world: Node3D = null) -> void:
 	await BuildBudget.check("yard board")
 	var sl: MeshInstance3D = bits.get("street_lamp") as MeshInstance3D
 	if sl:
-		street_lamp().into(sl, 0.15)
+		await YardModels.fetch(YardLampModel.GLB)
+		YardLampModel.dress(sl)  # systems/camp/machines/yard_lamp_model.gd
 		var lt: Light3D = bits.get("street_light") as Light3D
 		if lt:
 			lt.position.y = LAMP_HEAD_Y - 0.12
@@ -572,7 +573,8 @@ static func dress_board(bits: Dictionary, world: Node3D = null) -> void:
 		# Out from under the lean-to's open side (it hid the bench), panel and cable toward the shack.
 		gen.position = Vector3(-5.2, 0.0, -0.7)
 		gen.rotation_degrees = Vector3(0, 90, 0)
-		generator().into(gen, 0.15)
+		await YardModels.fetch(GeneratorModel.GLB)
+		GeneratorModel.mount(gen)  # systems/camp/machines/generator_model.gd
 		set_powered(gen, true)  # it only shows once built: built = running
 		solid(gen, Vector3(1.45, 1.1, 0.85), Vector3(0, 0.55, 0), "GeneratorBody")
 	if world and world.is_inside_tree():

@@ -219,6 +219,8 @@ func _paused() -> bool:
 		return true
 	if bool(world.get("launching")):
 		return true
+	if StoryScene.busy(world):  # a story film: an event ran out unseen behind the ending
+		return true
 	# [O223] A rocket hop between bases is a rocket flight too: the clock waits, as it does for a
 	# launch to another planet (that world's save keeps the event as it was).
 	var sites := OrbitSites.of(world)

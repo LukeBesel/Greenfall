@@ -583,8 +583,9 @@ func _keep_floor_clear(w: float, d: float) -> void:
 	var f := orbit.globe.field
 	if not f:
 		return
-	for side: float in [-0.25, 0.25]:  # a heap keeps its core where it was laid: those on the floor go
-		for c: int in f.clear_piles_near(to_global(Vector3(w * side, 0, -d * 0.5)), d * 0.5 + 1.0):
+	# A heap keeps its core where it was laid: those on the floor and before the door go.
+	for at: Vector3 in [Vector3(-w * 0.25, 0, -d * 0.5), Vector3(w * 0.25, 0, -d * 0.5), Vector3(-w * 0.35, 0, 1.0), Vector3(0, 0, 1.0), Vector3(w * 0.35, 0, 1.0)]:
+		for c: int in f.clear_piles_near(to_global(at), d * 0.5 + 1.0 if at.z < 0.0 else 3.5):
 			orbit.globe.junk_view.piles_changed(c)
 	if f.after_lay.is_valid():
 		for c: int in f.small_only:

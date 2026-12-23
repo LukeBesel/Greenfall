@@ -1189,3 +1189,57 @@ it the vendor junk models standing in them), four cats (44 meshes, 44 shadow cas
 triangles: eyes, nose and ear linings each cast a shadow), two foxes (15k), the easter eggs (about
 45 single meshes). Shared ruin materials (bases track) and no shadows from the animals' small
 parts (fauna track) are the next cuts; neither is this track's file.
+
+## What a frame costs on Low (23 Dec 2026)
+
+`--pix-split[=DIR]` (tools/pix_split.gd) switches one thing at a time from a fixed camera, off, on,
+off, on, vsync off, and prints the median frame of each state with the frame's triangles and draw
+calls. `--pix-view=street` uses the street camera, `--pix-scale=F` sets the 3D scale first,
+`--pix-cases=a,b` picks cases. Run it with the Mac alone, and on the Light renderer too
+(`--rendering-method gl_compatibility --rendering-driver opengl3` before the `--`).
+
+Apple M5, 1920x1080, Low, start yard, ms saved a frame. Standard is Metal at 100% (8.2 ms a frame),
+Light is OpenGL at 67% (13 to 14 ms). Under about 0.2 ms is noise.
+
+| Switched off or hidden | Kind of cost | Standard | Light |
+|---|---|---|---|
+| All 3D | everything | 5.6 | 9.5 |
+| Game paused | scripts, physics | 0.5 to 0.8 | 3.9 to 4.0 |
+| Globe/Sites hidden (1.0M triangles, 340 to 400 draws) | triangles, draws | 1.4 | 2.6 |
+| Globe/Junk hidden (1.4M triangles, 250 draws) | triangles, draws | 1.6 | 2.5 |
+| Junk far band alone (667k triangles, 76 draws) | triangles | 0.6 | 1.0 |
+| 3D at a quarter of the pixels | pixels | 1.8 | 0.75 |
+| 3D at 75% (with FSR 1) | pixels | 1.15 (0.7) | 0.3 |
+| No lighting at all (unshaded) | pixels | 1.4 | 1.1 |
+| Player's own step, 120 a second (player/patch.gd) | scripts | 0.2 | 1.0 |
+| Lumi hidden (58 parts, 94 draws) | draws | 0.2 to 0.3 | 0.8 to 1.0 |
+| Sun shadow | triangles, draws, pixels | 0.25 | 0.7 |
+| building_city.gdshader drawn plain | pixels | 0.3 to 0.5 | 0.7 |
+| junk_piece.gdshader drawn plain | pixels | 0.4 to 0.5 | 0.5 |
+| CrashSite hidden (103k triangles, 99 draws) | draws | 0.2 | 0.5 |
+| HubFrame hidden (47k triangles, 43 draws) | draws | 0.05 | 0.4 |
+| kit_surface, sphere_ground, litter_carpet, town_road drawn plain | pixels | 0 to 0.3 each | 0.1 to 0.3 each |
+| FXAA; MSAA 2x on Light | pixels | 0.1 to 0.25 | 0.25 |
+| Fog, colour adjustment, 76 decals, particles, 34 lamps, shadow filter, shadow map 1024, sky light | pixels | noise | noise |
+| Scripts of Globe/Sites, Globe/Junk, Litter, Hinterland | scripts | noise | noise |
+
+A fit through the 21 "hide" cases: Standard 0.08 ms a 100k triangles and 0 to 0.15 ms a 100 draw
+calls; Light 0.08 ms a 100k triangles and 0.54 ms a 100 draw calls.
+
+What follows:
+
+- **Low at 1080p draws at 100%.** The smaller 3D size comes from QualityDetect.pick, by the size of
+  the screen: nothing up to 1920x1200, 75% up to 2560x1600, 67% above. `--bench-scale` is the length
+  of the route, not a 3D scale, so the card's "scale 1.00" was right. Built-in PC graphics now get
+  75% above 1600x900 on a new install (QualityDetect.BUILT_IN_SCALE); a saved choice stays.
+- **No shader is worth a Low variant.** Drawn as plain grey, the dearest one gives back 0.5 ms of
+  8.2. The light and shadow work every pixel pays is three times that, and only a smaller 3D size
+  cuts it.
+- **The Light renderer is held up by the processor, not the graphics chip.** A draw call costs four
+  times what it does on Metal, a smaller 3D size gives nothing, and a pause gives back 28% of the
+  frame where Metal gives 6 to 9%. Sites and Junk cost through draw calls and triangles; their
+  scripts cost nothing. The player's step runs 120 times a second whatever the frame rate, so a
+  machine at 30 FPS pays for four of them a frame.
+- Parts with many draw calls and few triangles: Lumi (94), the landing pod (99), the hub frame (43),
+  street power (26 for 240 triangles), town green (42 for 7k), cell plants (52 for 10k).
+

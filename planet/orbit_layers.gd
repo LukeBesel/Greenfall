@@ -16,12 +16,17 @@ var system_map: SystemMap
 var lumi_lod: LumiLod
 
 
+## Gives frames back between its parts: in one piece it held the loading screen for a quarter second.
 static func attach(p_so: SliceOrbit) -> OrbitLayers:
 	var l := OrbitLayers.new()
 	l.name = "OrbitLayers"
 	l.so = p_so
 	p_so.w.add_child(l)
-	l._build()
+	l.set_process(false)  # until all of it stands
+	l.set_process_unhandled_input(false)
+	await l._build()
+	l.set_process(true)
+	l.set_process_unhandled_input(true)
 	return l
 
 
@@ -73,6 +78,8 @@ func _build() -> void:
 	# (5 min and 25 pieces in, or the first dusk) and keeps his body. Not at the start.
 	_sync_glim()
 	day.update_lamp(sky.daylight)
+	BuildBudget.lap("layers sky")
+	await BuildBudget.check("layers sky")
 	# The Future Layer per cell on the near chunks.
 	future = FutureLayerSphere.new()
 	future.name = "FutureLayer"
@@ -82,6 +89,8 @@ func _build() -> void:
 	future.sky = sky
 	if DevHooks.has("orbit-future"):
 		print("[future] dev levels on %d cells" % FutureLayerSphere.dev_seed(g.cells, g.grid, g.grid.cell_at(patch.global_position), int(DevHooks.get_f("orbit-future", 10.0))))
+	BuildBudget.lap("layers future")
+	await BuildBudget.check("layers future")
 	# Survey hologram, system map, photo mode.
 	survey = GlobeView.new()
 	survey.planet = g.planet
@@ -111,8 +120,12 @@ func _build() -> void:
 	EventBus.hex_cleaned.connect(_map_hint)
 	survey.closed.connect(so.on_modal_closed)
 	w.set("globe", survey)
+	BuildBudget.lap("layers survey")
+	await BuildBudget.check("layers survey")
 	system_map = SystemMap.shared(w)  # [v5text] one map: the Homeward campaign uses this same node
 	survey.open_system = func() -> void: system_map.open_map(true)
+	BuildBudget.lap("layers system map")
+	await BuildBudget.check("layers system map")
 	var lens := LensOverlay.new()  # [orbE] the lens view's dressing (SphereCam.lens_view)
 	lens.name = "LensOverlay"
 	lens.cam = so.cam
@@ -122,24 +135,33 @@ func _build() -> void:
 	w.add_child(lens)
 	if DevHooks.has("lens"):  # as on the flat slice: start in the lens view
 		so.cam.lens_view = true
+	BuildBudget.lap("layers lens")
+	await BuildBudget.check("layers lens")
 	var photo := PhotoMode.new()
 	photo.world = w
 	w.add_child(photo)
 	w.set("photo", photo)
+	BuildBudget.lap("layers photo")
+	await BuildBudget.check("layers photo")
 	OrbitQuality.apply_world(sky, future, Settings.quality)
 	if DevHooks.has("orbit-survey"):
 		get_tree().create_timer(DevHooks.get_f("orbit-survey", 3.0)).timeout.connect(open_survey)
 	if DevHooks.has("orbit-sysmap"):
 		get_tree().create_timer(DevHooks.get_f("orbit-sysmap", 3.0)).timeout.connect(func() -> void: system_map.open_map(true))
+	BuildBudget.lap("layers quality")
+	await BuildBudget.check("layers quality")
 	# Lumi far away (Command view): one merged proxy without shadows instead of the 27-mesh rig.
 	var model: Node3D = patch.get("model") as Node3D
 	if model:
+		await LumiLod.prepare(model)
 		lumi_lod = LumiLod.new()
 		lumi_lod.name = "LumiLod"
 		add_child(lumi_lod)
 		lumi_lod.setup(model, sky.eye_fn)
 		if DevHooks.has("load-report"):
 			print("[orbit-load] lumi lod: %d rig surfaces -> %d far, no shadow, %d triangles, built in %.1f ms" % [lumi_lod.stats["surfaces_in"], lumi_lod.stats["surfaces_out"], int(lumi_lod.stats.get("tris", 0)), float(lumi_lod.stats.get("build_ms", 0.0))])
+	BuildBudget.lap("layers lumi lod")
+	await BuildBudget.check("layers lumi lod")
 	if TickRate.wanted():
 		add_child(TickRate.new())
 	if DisplayServer.get_name() != "headless":

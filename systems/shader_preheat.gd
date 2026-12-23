@@ -135,6 +135,7 @@ static func _work() -> void:
 		while BuildBudget.active():  # a load comes first
 			await _tree().process_frame
 		await _compile(vp, [item])
+	await RobotsAhead.draw(vp)
 	vp.queue_free()
 	first_time = false
 
