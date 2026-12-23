@@ -549,21 +549,29 @@ func _do_bench(p: Patch) -> bool:
 
 
 ## [tw-finds] A later planet's keepsakes and CDs: its card can ask for one, and waits for it. One that
-## shows is fetched when it is near or when the card asks; one under the trash gets its hex cleaned
-## first, when the card asks or at a far base (the bot does not fly back for a CD).
+## shows is fetched when it is near or when the card asks; when the card asks and it lies under the
+## trash, its hex is cleaned first. One that lies at another base is a trip the bot does not fly: it
+## goes on cleaning for FIND_TRIP_S and then keeps it (logged, so a pace run stays honest).
+const FIND_TRIP_S: float = 480.0
+
+
 func _do_find(p: Patch) -> bool:
 	if PlanetSteps.finds_here("treasures_found") < 0 or not p.carried.is_empty():
 		return false
 	var asked: String = _card_key()
 	for key: String in ["treasures_found", "cds_found"]:
 		var spot: Variant = PlanetSteps.find_spot(world, key)
+		if key == asked and (not (spot is Vector3) or float(_find_t.get(spot, 0.0)) > 90.0) and not _at_far():
+			_find_trip += _dt
+			if _find_trip > FIND_TRIP_S:
+				_find_trip = 0.0
+				_keep_elsewhere(key)
 		if not (spot is Vector3) or float(_find_t.get(spot, 0.0)) > 90.0:
 			continue
 		var h: int = world.field.hex_at(spot)
 		if h >= 0 and not world.field.is_clean(h):
-			if (key == asked or _at_far()) and not _skip_hex.has(h) and not _far_given_up.has(h):
+			if key == asked and not _at_far() and not _skip_hex.has(h):
 				_focus_hex = h
-				_far_cells[h] = true  # kept by _far_focus too
 			continue
 		if key != asked and p.global_position.distance_to(spot) > 40.0:
 			continue
@@ -577,6 +585,21 @@ func _do_find(p: Patch) -> bool:
 
 
 var _find_t: Dictionary = {}
+var _find_trip: float = 0.0
+
+
+## The stand-in for flying back to a base for its keepsake or CD.
+func _keep_elsewhere(key: String) -> void:
+	var here: String = PlanetSteps.planet()
+	for d: Dictionary in Treasures.list(here) if key == "treasures_found" else Treasures.cds(here):
+		if Treasures.is_kept(str(d["id"])):
+			continue
+		print("[bot] %.1f min  kept %s without the trip to its base" % [_now() / 60.0, d["id"]])
+		if d.has("cd"):
+			Tunes.grant(str(d["cd"]))
+		else:
+			Treasures.keep(str(d["id"]))
+		return
 
 
 func _do_shard(p: Patch) -> bool:
