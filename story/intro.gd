@@ -41,6 +41,9 @@ var _waiting: bool = false
 var brief_spoken := 0
 ## Dev (tools/intro_preview.gd): no planet here, so the film stops before its first world shot.
 var stage_only: bool = false
+## No sound and no subtitle (story/film_rehearsal.gd).
+var silent: bool = false
+var _log: Dictionary = {}  # _log_frame()
 
 var _cam: Camera3D
 var _prev_cam: Camera3D
@@ -261,7 +264,9 @@ func _prebuild_pod() -> void:
 	if _replay or _placed or not place_pod_fn.is_valid() or (_real_site and is_instance_valid(_real_site)):
 		return
 	var t0: int = Time.get_ticks_usec()
-	place_pod_fn.call()
+	var done: bool = bool(GameState.flags.get("intro_done", false))
+	await place_pod_fn.call()  # across a few frames while the game is still being built
+	GameState.flags["intro_done"] = done  # a pod in the yard counts as landed; the film's has not yet
 	var s: Variant = world.get_meta("orbit_pod", null) if world.has_meta("orbit_pod") else null
 	if s is Node3D and is_instance_valid(s):
 		_real_site = s
@@ -676,6 +681,9 @@ func play() -> void:
 		_waiting = true
 		_set_player_enabled(false)
 		_prebuild_stage()  # [v11film] behind the loading screen: the film's first frame costs nothing
+		ld.hold(self)
+		await _prebuild_pod()
+		ld.release(self)
 		await ld.wait_done()
 		_waiting = false
 	if site_fn.is_valid():  # [orbE]
@@ -772,6 +780,8 @@ func _process(delta: float) -> void:
 			_pose(0.0)
 		return
 	_t += delta
+	if DevHooks.has("intro"):
+		_log_frame()
 	if DevHooks.has("intro-skip-at") and _t >= DevHooks.get_f("intro-skip-at", 0.0):  # dev: tests skip here
 		skip()
 		return
@@ -791,6 +801,25 @@ func _process(delta: float) -> void:
 		_enter(_si + 1, 0.0)
 	_lt = _t - float(_shots[_si]["t0"])
 	_pose(delta)
+
+
+## Dev (--intro): how each shot ran, printed as the next one starts: its pictures, the longest wait
+## between two, and the pipelines the renderer had to make meanwhile.
+func _log_frame() -> void:
+	var now: int = Time.get_ticks_usec()
+	var made: int = 0
+	for k: int in [RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS, RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_MESH,
+			RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SURFACE, RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_DRAW]:
+		made += RenderingServer.get_rendering_info(k)
+	if _log.is_empty():
+		_log = {"si": _si, "at": now, "last": now, "n": 0, "max": 0, "made": made}
+	_log["n"] += 1
+	_log["max"] = maxi(_log["max"], now - int(_log["last"]))
+	_log["last"] = now
+	if int(_log["si"]) != _si:
+		print("[intro] ran %-10s %4d pictures in %5.1f s, longest wait %4d ms, %d pipelines made" % [_shots[int(_log["si"])]["id"], _log["n"],
+			(now - int(_log["at"])) / 1000000.0, int(_log["max"]) / 1000, made - int(_log["made"])])
+		_log = {"si": _si, "at": now, "last": now, "n": 0, "max": 0, "made": made}
 
 
 ## One frame of the current shot: cues, actors, camera, fades.
@@ -1004,6 +1033,8 @@ func _fire_cues(lt: float) -> void:
 
 
 func _snd(name_: String, pitch: float = 1.0, db: float = 0.0, fallback: String = "thud") -> void:
+	if silent:
+		return
 	Audio.film_cue(name_ if Audio.has_sound(name_) else fallback, pitch, db)  # ends with the film on a skip
 
 
@@ -1194,6 +1225,8 @@ func _subs() -> Subtitles:
 
 ## Queue one of lines().
 func _say(key: String) -> void:
+	if silent:
+		return
 	var all: Dictionary = lines()
 	if not all.has(key):
 		return
@@ -1228,6 +1261,7 @@ func _ark_state(stage: int) -> void:
 func _space_base() -> void:
 	var st: SpaceStage = _stage
 	_ark_state(0)
+	_engine_flame(0.0, 0.0)
 	st.ark.visible = true
 	st.ark.scale = Vector3.ONE
 	st.ark.rotation = Vector3(0, -PI * 0.5, 0)  # flies toward +X
@@ -1294,6 +1328,7 @@ func _cue_title_out() -> void:
 func _vault_base(broken: bool) -> void:
 	var st: SpaceStage = _stage
 	st.set_alarm(1.0 if broken else 0.0)
+	_breach_lamp(0.0)
 	st.vault_breach = 1.0 if broken else 0.0
 	st.vault_wind = 1.0 if broken else 0.0
 	st.vault_power = 0.5 if broken else 1.0
@@ -1371,7 +1406,8 @@ func _in_ark() -> void:
 	_drive_bed.volume_db = -70
 	_drive_bed.bus = "SFX"
 	add_child(_drive_bed)
-	_drive_bed.play()
+	if not silent:
+		_drive_bed.play()
 
 
 func _run_ark(_lt: float, u: float, _delta: float) -> void:
@@ -1425,7 +1461,8 @@ func _hum(t: float, delta: float) -> void:
 	if _tick("note", 0.64, delta):
 		since = float(_acc["note"])
 		var note := int(_acc.get("melody", 0))
-		Audio.play("beep", PatchModel.SEED_SONG[note % 3], -15.0, 0.0)
+		if not silent:
+			Audio.play("beep", PatchModel.SEED_SONG[note % 3], -15.0, 0.0)
 		_acc["melody"] = note + 1
 	_acc["since"] = since
 	var pulse := seed_response(since)
@@ -1585,6 +1622,12 @@ func _run_storm(lt: float, _u: float, delta: float) -> void:
 		_storm_meteor(n)
 	# The engines after their hit: fire, black smoke and sparks pour out of the block.
 	if lt > float(_acc.get("engines", INF)):
+		# The fuel behind the main bell goes a moment later, in the drive nearest the camera.
+		if lt > float(_acc["engines"]) + 0.55 and not _acc.has("engines_2"):
+			_acc["engines_2"] = true
+			var near_drive: Vector3 = _stage.ark.engine_world() + Vector3(1.0, 1.0, 13.0)
+			_stage.blast(near_drive, 1.3, Color(1.0, 0.5, 0.2), false)
+			_stage.debris(near_drive, 8, 7.0, 0.8, Vector3(-0.6, 0.4, 0.6))
 		_ark_wounds(lt, delta, 0.0, _p("fx_size", 1.0))
 
 
@@ -1603,14 +1646,55 @@ func _ark_wounds(lt: float, delta: float, vent: float, size_k: float = 1.0) -> v
 		# Grey-brown, not black: black smoke vanishes against black space.
 		# (A shot can keep it close to the ship: `smoke_drift`, `smoke_life`; the camera of `apart`
 		# falls back through where a long trail would be.)
-		st.puff(e + back * 1.2 + j * 0.8 * size_k, back * _p("smoke_drift", 3.2) * 0.8 + j * 0.5, Color(0.42, 0.4, 0.38, 0.3), 1.9 * size_k, _p("smoke_life", 3.2))
+		st.puff(e + back * 1.2 + j * 0.8 * size_k, back * _p("smoke_drift", 3.2) * 0.8 + j * 0.5, Color(0.42, 0.4, 0.38, 0.3), 1.9 * _p("smoke_size", size_k), _p("smoke_life", 3.2))
 	if _tick("fire", 0.09, delta):
 		st.puff(e + back * 0.4 + j * 0.45 * size_k, back * 1.4 + j * 0.6, Color(1.0, 0.52, 0.2, 0.5), 0.8 * size_k, 0.55)
 	if _tick("spark", 0.9, delta):
 		st.sparks(e + j * 0.5, 2, 6.0, back)
-	st.wound(e, 1.0)
+	st.wound(e, _p("wound", 1.0))
+	_engine_flame(_p("flame", 0.0), lt)
 	if vent > 0.0:
 		_vent_dome(lt, delta, vent, size_k)
+
+
+## Fire torn backward out of the broken main bell, in the shots that look at the ship's stern: a hot
+## core inside a wider ragged sheath (the pod's own fire material). k = its size, 0 = none.
+func _engine_flame(k: float, lt: float) -> void:
+	var ark: CradleShip = _stage.ark
+	var fire: Node3D = ark.get_node_or_null("EngineFire") as Node3D
+	if fire == null:
+		if k <= 0.0:
+			return
+		fire = Node3D.new()
+		fire.name = "EngineFire"
+		fire.position = Vector3(0, 0, 21.8)
+		ark.add_child(fire)
+		for sp: Array in [
+			# radius at the bell, at the tip, length, strength, hot, cool
+			[1.0, 0.25, 7.0, 1.7, Color(1.0, 0.9, 0.66), Color(1.0, 0.42, 0.1)],
+			[1.9, 0.5, 13.0, 0.95, Color(1.0, 0.58, 0.2), Color(0.8, 0.18, 0.04)],
+		]:
+			var cone := CylinderMesh.new()
+			cone.bottom_radius = float(sp[0])
+			cone.top_radius = float(sp[1])
+			cone.height = float(sp[2])
+			cone.radial_segments = 16
+			cone.rings = 6
+			cone.cap_top = false
+			cone.cap_bottom = false
+			var c := MeshInstance3D.new()
+			c.mesh = cone
+			c.material_override = SpaceStage.trail_mat(sp[4], sp[5], float(sp[3]), false, 5.0)
+			(c.material_override as ShaderMaterial).set_shader_parameter("streaks", 7.0)
+			c.rotation.x = PI * 0.5
+			c.position.z = cone.height * 0.5
+			c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			fire.add_child(c)
+	fire.visible = k > 0.0
+	# A slow, uneven burn: no strobing.
+	var breathe: float = 1.0 + 0.1 * sin(lt * 5.3) + 0.06 * sin(lt * 8.7 + 1.0)
+	fire.scale = Vector3(k, k, k * breathe)
+	fire.rotation = Vector3(0.09 * sin(lt * 1.9), 0.12 * sin(lt * 1.3 + 0.7), 0)
 
 
 ## Meteor n of the barrage: they rake across the frame from behind the ark, some of them close.
@@ -1641,8 +1725,9 @@ func _cue_engine_meteor() -> void:
 func _cue_engine_hit() -> void:
 	var st: SpaceStage = _stage
 	_acc["engines"] = _lt
-	st.blast(st.ark.engine_world(), 1.7, Color(1.0, 0.72, 0.42))  # [g9film] warm (it was a blue flash)
-	st.sparks(st.ark.engine_world(), 18, 12.0, Vector3(-1.0, 0.2, 0.3))
+	st.blast(st.ark.engine_world(), 2.4, Color(1.0, 0.6, 0.28))  # [g9film] warm (it was a blue flash)
+	st.sparks(st.ark.engine_world(), 26, 15.0, Vector3(-1.0, 0.2, 0.3))
+	st.debris(st.ark.engine_world(), 18, 9.0, 1.0, Vector3(-0.8, 0.3, 0.5))
 	st.shake = 0.0
 	_ark_state(1)
 	_trauma = 0.9
@@ -1758,7 +1843,7 @@ func _run_breach(lt: float, _u: float, _delta: float) -> void:
 	var pull: Vector3 = Vector3(SpaceStage.VAULT_HOLE.x, 0.0, SpaceStage.VAULT_HOLE.z).normalized()
 	lumi.position = _vault_path(k)
 	# The wind has it the whole time: a drag toward the hole it has to lean against.
-	var drag: float = 0.16 * exp(-lt * 1.4) + 0.035 * sin(lt * 11.0) * (1.0 - k)
+	var drag: float = 0.24 * exp(-lt * 1.1) + 0.045 * sin(lt * 7.0) * (1.0 - k)
 	lumi.position += pull * drag
 	if lt < 1.0:
 		# The blast: thrown toward the hole, catching itself on the table.
@@ -1778,9 +1863,50 @@ func _run_breach(lt: float, _u: float, _delta: float) -> void:
 		# Head down into the wind.
 		lumi.rotation.x = lerpf(0.1, -0.24, eased("out", (lt - go) / 0.4)) * (1.0 - eased("inout", (k - 0.85) / 0.15))
 	lumi.rotation.z = 0.05 * sin(lt * 9.0) * (1.0 - k * 0.5)
+	# The whole body braces away from the hole until the run is under way.
+	var brace: float = (0.22 + 0.05 * sin(lt * 5.0)) * smoothstep(0.15, 0.6, lt) * (1.0 - smoothstep(0.0, 0.5, k))
+	var away: Vector3 = Basis(Vector3.UP, -lumi.rotation.y) * -pull
+	lumi.rotation.x += away.z * brace
+	lumi.rotation.z -= away.x * brace
 	if _hold_tray:
 		st.lumi.holding = true
+	_breach_wind(_delta)
 	_alarm_sound(_delta)
+
+
+## The room's air on its way out: torn leaves, scraps of soil and thin rags of mist stream past
+## Lumi to the hole, and the emergency lamp on the wall beats slowly (under once a second).
+func _breach_wind(delta: float) -> void:
+	var st: SpaceStage = _stage
+	var v: Vector3 = SpaceStage.VAULT_AT
+	var hole: Vector3 = SpaceStage.vault_hole()
+	var full: bool = Settings.particle_scale() > 0.7
+	if _tick("gale", 0.05, delta):
+		for i: int in 3 if full else 1:
+			var from: Vector3 = v + Vector3(randf_range(-3.4, 1.4), randf_range(0.2, 2.2), randf_range(-1.8, 2.6))
+			st.leaf(from, (hole - from).normalized() * randf_range(3.0, 6.0) + Vector3(randf_range(-0.7, 0.7), randf_range(-0.5, 0.5), 0))
+	if _tick("rags", 0.12 if full else 0.24, delta):
+		var low: Vector3 = v + Vector3(randf_range(-2.8, 0.6), randf_range(0.2, 1.4), randf_range(-1.2, 2.2))
+		st.puff(low, (hole - low).normalized() * 5.0, Color(0.78, 0.84, 0.9, 0.12), 0.7, 0.9)
+	_breach_lamp(0.5 - 0.5 * cos(_lt * 5.4))
+
+
+## The amber emergency lamp on the wall behind Lumi (k 0..1; made the first time the dome breaks).
+func _breach_lamp(k: float) -> void:
+	var room: Node3D = _stage.root_of("vault")
+	var lamp: OmniLight3D = room.get_node_or_null("BreachLamp") as OmniLight3D
+	if lamp == null:
+		if k <= 0.0:
+			return
+		lamp = OmniLight3D.new()
+		lamp.name = "BreachLamp"
+		lamp.light_color = Color(1.0, 0.42, 0.1)
+		lamp.omni_range = 6.5
+		lamp.shadow_enabled = false
+		room.add_child(lamp)
+		lamp.global_position = SpaceStage.VAULT_AT + Vector3(1.6, 2.0, -3.0)
+	lamp.light_energy = 2.2 * k
+	lamp.visible = k > 0.0  # costs nothing in the shots after this one
 
 
 ## The hull buckles under the pressure loss between gusts.
@@ -1887,15 +2013,29 @@ func _cue_let_go() -> void:
 	_snd("bay_release", 1.0, -1.0, "clunk")
 
 
+## Where the freed pod is from its clamp, `tau` seconds after it opened, as seen from the ark.
+## Straight down until it is under its neighbours in the rack (it used to fall back at once,
+## through the next pod); then it drops behind. Slow at first, then the planet has it.
+static func release_offset(tau: float) -> Vector3:
+	var free: float = maxf(0.0, tau - 2.0)
+	return Vector3(-0.95 * free * free, -0.5 * tau - 0.55 * tau * tau, 0.12 * free * free)
+
+
+## How far it has rolled over by then: not before it has room to.
+static func release_tilt(tau: float) -> float:
+	var free: float = maxf(0.0, tau - 1.6)
+	return 0.2 * free * free
+
+
 func _run_release(lt: float, _u: float, delta: float) -> void:
 	var st: SpaceStage = _stage
 	# The ark cannot stop or steer: it drifts on, dark aft, the dome bleeding air.
 	st.ark.position = Vector3(lt * _p("ark_speed", 1.6), 0, 0)
 	var tau: float = maxf(0.0, lt - float(_acc.get("go", INF)))
-	# Slow at first (it hangs a moment under the keel), then the planet has it.
-	st.pod.global_position = _pod_p0 + Vector3(-0.5 * tau - 0.1 * tau * tau, -0.5 * tau - 0.55 * tau * tau, 0.5 * tau)
+	# It shares the ark's drift, so its way out is the same however few frames are drawn.
+	st.pod.global_position = _pod_p0 + st.ark.position + release_offset(tau)
 	var b0: Basis = _acc.get("rot0", Basis())
-	st.pod.global_basis = Basis(Vector3(1, 0, 0.4).normalized(), 0.14 * tau * tau) * b0
+	st.pod.global_basis = Basis(Vector3(1, 0, 0.4).normalized(), release_tilt(tau)) * b0
 	_ark_wounds(lt, delta, 0.8)
 
 
@@ -1976,6 +2116,7 @@ func _run_reentry(lt: float, _u: float, delta: float) -> void:
 ##   pod in its crash site, hatch shut), 2 = the hatch is open and Lumi is out, eyes shut,
 ##   3 = Lumi is awake by the door, 4 = Lumi has moved out to the spot where the game starts.
 func _world_state(stage: int) -> void:
+	_hide_yard_marks()
 	var patch: Node3D = _lumi()
 	var model: PatchModel = _model()
 	if stage == 0:
@@ -1989,6 +2130,8 @@ func _world_state(stage: int) -> void:
 			_pod.add_child(_fire)
 		_ensure_trail()
 		_prebuild_pod()
+		if not _replay and place_pod_fn.is_valid():
+			GameState.flags["intro_done"] = true  # from here a quit leaves the pod in the yard
 		patch.visible = false
 		return
 	if not _placed:
@@ -2136,7 +2279,7 @@ func _approach(lt: float) -> void:
 		_pod.global_basis *= Basis.IDENTITY.slerp(end.inverse() * rest, align)
 
 
-func _run_impact(lt: float, _u: float, _delta: float) -> void:
+func _run_impact(lt: float, _u: float, delta: float) -> void:
 	var hit: float = _p("hit_at", 1.0)
 	if lt < hit:
 		if not _placed:
@@ -2144,6 +2287,7 @@ func _run_impact(lt: float, _u: float, _delta: float) -> void:
 		return
 	if not _placed:
 		_land(true)
+	_fly_thrown(delta)
 
 
 ## The pod digs in, bounces once and rocks to rest (it does not just stop).
@@ -2153,8 +2297,8 @@ func _site_settle(e: float) -> void:
 	var xf: Transform3D = _site_rest
 	if e < 2.5:
 		var up: Vector3 = _up()
-		var bounce: float = exp(-e * 5.0) * cos(e * 13.0) * 0.16
-		var rock: float = exp(-e * 3.2) * sin(e * 10.0) * 0.07
+		var bounce: float = exp(-e * 5.0) * cos(e * 11.0) * 0.24
+		var rock: float = exp(-e * 3.2) * sin(e * 9.0) * 0.11
 		var axis: Vector3 = (site_xf.basis.orthonormalized() * FALL_FROM.cross(Vector3.UP)).normalized()
 		xf.basis = Basis(axis, rock) * xf.basis
 		xf.origin += up * (bounce - exp(-e * 7.0) * 0.1)
@@ -2463,6 +2607,30 @@ func _cue_battery() -> void:
 	_snd("clunk", 0.85, -14.0)
 
 
+## The yard's building frames and the recycler's plate edge glow for the player: they are not part
+## of the picture. Each is held out of sight for the ground shots and given back with the game's
+## own view: [node, was it visible, its process mode].
+var _marks_off: Array[Array] = []
+
+
+func _hide_yard_marks() -> void:
+	if not _marks_off.is_empty():
+		return
+	for n: Node in get_tree().root.find_children("*", "Node3D", true, false):
+		if n is BuildSpot or n.name == "DepositBorder":
+			_marks_off.append([n, (n as Node3D).visible, n.process_mode])
+			n.process_mode = Node.PROCESS_MODE_DISABLED  # a building frame shows itself again by its own clock
+			(n as Node3D).visible = false
+
+
+func _show_yard_marks() -> void:
+	for m: Array in _marks_off:
+		if is_instance_valid(m[0]):
+			(m[0] as Node3D).visible = bool(m[1])
+			(m[0] as Node3D).process_mode = m[2]
+	_marks_off.clear()
+
+
 func _in_look() -> void:
 	_world_state(3)
 	var model: PatchModel = _model()
@@ -2710,6 +2878,65 @@ func _ensure_trail() -> void:
 	_trail.emitting = false
 
 
+## The trash the pod lands in, thrown out of its way: cans, bent plates, slats and clods that fly
+## low, bounce once or twice and lie where they stop (one entry per piece, in site coordinates).
+var _thrown: Array[Dictionary] = []
+
+
+func _throw_junk() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2207
+	var paints: Array[StandardMaterial3D] = []
+	for c: Color in [Color(0.34, 0.2, 0.13), Color(0.42, 0.43, 0.42), Color(0.2, 0.34, 0.33), Color(0.55, 0.47, 0.36)]:
+		var m := StandardMaterial3D.new()
+		m.albedo_color = c
+		m.roughness = 0.7
+		m.metallic = 0.25
+		paints.append(m)
+	var earth: StandardMaterial3D = AssetLib.pbr_material("dirt", 0.9, Color(0.62, 0.56, 0.5), true)
+	var ahead: Vector3 = Vector3(-FALL_FROM.x, 0.0, -FALL_FROM.z).normalized()
+	for i: int in int(lerpf(16.0, 34.0, clampf(Settings.particle_scale(), 0.0, 1.0))):
+		var n := MeshInstance3D.new()
+		match i % 4:
+			0: n.mesh = ProcMesh.cyl(0.07, 0.07, 0.2, 10)
+			1: n.mesh = ProcMesh.box(Vector3(rng.randf_range(0.3, 0.6), 0.015, rng.randf_range(0.2, 0.4)))
+			2: n.mesh = ProcMesh.box(Vector3(rng.randf_range(0.4, 0.8), 0.03, 0.09))
+			_: n.mesh = CrashSite._clod(rng)
+		n.material_override = earth if i % 4 == 3 else paints[rng.randi() % paints.size()]
+		add_child(n)
+		_fx_nodes.append(n)
+		var out: Vector3 = (Vector3.FORWARD.rotated(Vector3.UP, rng.randf() * TAU) + ahead * 0.55).normalized()
+		var at: Vector3 = POD_POS + out * 1.3 + Vector3(0, 0.2, 0)
+		n.global_position = _w(at)
+		n.rotation = Vector3(rng.randf() * TAU, rng.randf() * TAU, rng.randf() * TAU)
+		_thrown.append({
+			"node": n, "at": at, "turn": n.basis.get_rotation_quaternion(),
+			"vel": out * rng.randf_range(3.0, 9.0) + Vector3(0, rng.randf_range(2.5, 7.0), 0),
+			"axis": Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)).normalized(),
+			"spin": rng.randf_range(4.0, 12.0),
+		})
+
+
+func _fly_thrown(delta: float) -> void:
+	for p: Dictionary in _thrown:
+		var n: MeshInstance3D = p["node"]
+		var vel: Vector3 = p["vel"]
+		if not is_instance_valid(n) or vel == Vector3.ZERO:
+			continue
+		vel.y -= 9.8 * delta
+		var at: Vector3 = (p["at"] as Vector3) + vel * delta
+		if at.y < 0.05 and vel.y < 0.0:
+			at.y = 0.05
+			vel = Vector3(vel.x * 0.5, -vel.y * 0.28, vel.z * 0.5)
+			p["spin"] = float(p["spin"]) * 0.45
+			if vel.length() < 0.6:
+				vel = Vector3.ZERO
+		p["vel"] = vel
+		p["at"] = at
+		p["turn"] = Quaternion(p["axis"], float(p["spin"]) * delta) * (p["turn"] as Quaternion)
+		n.global_transform = Transform3D(site_xf.basis.orthonormalized() * Basis(p["turn"] as Quaternion), _w(at))
+
+
 ## The hit, a held breath let go: a short warm flash, a low skirt of dust that rolls out and
 ## settles, a thin puff that is gone in a moment, a few bits. [film-gold] Owner: no big smoke,
 ## nothing busy (the column and the flash ball were cut down to a breath).
@@ -2717,17 +2944,29 @@ func _impact_fx() -> void:
 	var at: Vector3 = _w(POD_POS)
 	var up: Vector3 = _up()
 	var frame := Basis(site_xf.basis.orthonormalized())
-	var ring: CPUParticles3D = _puffs(44, 5.2, Color(0.72, 0.58, 0.44, 0.46), 3.0, true)
+	_throw_junk()
+	var ring: CPUParticles3D = _puffs(60, 5.2, Color(0.72, 0.58, 0.44, 0.72), 3.4, true)
 	ring.global_transform = Transform3D(frame, at + up * 0.5)
 	ring.direction = Vector3(1, 0, 0)
 	ring.spread = 180.0
 	ring.flatness = 0.97
 	ring.initial_velocity_min = 4.0
-	ring.initial_velocity_max = 8.5
+	ring.initial_velocity_max = 10.5
 	ring.damping_min = 2.6
 	ring.damping_max = 3.6
 	ring.gravity = up * 0.04
 	ring.emitting = true
+	# The earth it ploughs up: a dark, heavy spray that goes up round the hull and falls straight back.
+	var earth: CPUParticles3D = _puffs(46, 1.5, Color(0.36, 0.27, 0.19, 0.85), 1.5, true)
+	earth.global_transform = Transform3D(frame, at + up * 0.2)
+	earth.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	earth.emission_sphere_radius = 1.1
+	earth.direction = Vector3(0.35, 1, -0.2)
+	earth.spread = 58.0
+	earth.initial_velocity_min = 4.0
+	earth.initial_velocity_max = 9.0
+	earth.gravity = -up * 11.0
+	earth.emitting = true
 	var column: CPUParticles3D = _puffs(9, 2.0, Color(0.7, 0.58, 0.46, 0.3), 2.2, true)
 	column.global_transform = Transform3D(frame, at + up * 0.8)
 	column.direction = Vector3(0, 1, 0)
@@ -2767,6 +3006,7 @@ func _clear_fx() -> void:
 		if is_instance_valid(n):
 			n.queue_free()
 	_fx_nodes.clear()
+	_thrown.clear()
 	_trail = null
 
 
@@ -3019,6 +3259,7 @@ func _apply_end_state(hold_input: bool = false) -> void:
 	var patch: Node3D = world.patch
 	var was_replay: bool = _replay
 	_weight_rest("")  # [film-weight] the landing's pose is the film's alone
+	_show_yard_marks()
 	_close_stage()
 	_clear_fx()
 	if _cam:

@@ -493,6 +493,24 @@ func prompt(i: int) -> String:
 	return tr("E   Upgrade outpost: %s · %s%s") % [offer, cost_text(cost), "" if Hub.can_pay(cost) else tr("  (need more)")]
 
 
+## Clearing the hex leaves bales by the sign. The prompt offered the repair while a bale just set
+## down could not be taken yet, and E then took the bale. A ruin that can be paid for now keeps E
+## near its sign; from the rim even a bale lying on the sign can still be picked up.
+static func at_repair_controls(p: Patch) -> bool:
+	var m: Outposts = _mgr(p.world)
+	if m == null:
+		return false
+	for o: Outpost in m.items:
+		if not is_instance_valid(o) or o.level > 0 or not is_instance_valid(o.anchor) or not o.anchor.is_inside_tree():
+			continue
+		var offset := o.anchor.global_position - p.global_position
+		if offset.length_squared() > 3.2 * 3.2 or offset.slide(p.up()).length() >= Patch.PICKUP_RANGE - 0.25:
+			continue
+		var ia := p.world.get("interactables") as Interactables
+		return ia != null and m.repair_block(o.index) == "" and ia.nearest(p.global_position).get("node") == o.anchor
+	return false
+
+
 func use(i: int) -> void:
 	var lv: int = level_of(i)
 	if lv <= 0:

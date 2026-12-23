@@ -26,7 +26,6 @@ var thermal := preload("res://systems/thermal_control.gd").new()
 var compartment := Compartment.new()
 var carried: Array[JunkCube] = []
 var model: PatchModel
-var detector: PartDetector
 var pickup_fx: PickupFx
 
 var _scoop_timer: float = 0.0
@@ -105,10 +104,6 @@ func _ready() -> void:
 	model.name = "Model"
 	add_child(model)
 	EventBus.upgrade_bought.connect(_refresh_chest_size)
-	detector = PartDetector.new()
-	detector.name = "Detector"
-	detector.patch = self
-	add_child(detector)
 	pickup_fx = PickupFx.new()
 	pickup_fx.name = "PickupFx"
 	pickup_fx.model = model
@@ -330,7 +325,7 @@ func can_hop() -> bool:
 
 ## [v11jump] A press that is both "use" and "hop" (A on a controller): use wins when there is
 ## something to use: a prompt on screen, a bale in hand to put down, or anything _handle_interact
-## would act on this frame (a bale in reach, a buried part), even before the prompt shows it.
+## would act on this frame (a bale in reach), even before the prompt shows it.
 func _use_takes_press() -> bool:
 	return input.interact_pressed() and has_use_target()
 
@@ -338,9 +333,7 @@ func _use_takes_press() -> bool:
 func has_use_target() -> bool:
 	if prompt != "" or not carried.is_empty():
 		return true
-	if nearest_loose_cube() != null and carried.size() < carry_cap():
-		return true
-	return false  # [X020] nothing to dig (was detector.can_dig())
+	return nearest_loose_cube() != null and carried.size() < carry_cap()
 
 
 ## [v11jump] How far the hop has lifted him off his take-off height (0 on the ground): the camera
@@ -1515,6 +1508,11 @@ func _at_bay_controls() -> bool:
 	return task.has("_scoopie_offer") or task.has("_haul_offer")
 
 
+## The spots where E is the station's, whatever Lumi carries or has at his feet.
+func _at_controls() -> bool:
+	return _at_bay_controls() or Bellford.at_repair_controls(self) or Outposts.at_repair_controls(self)
+
+
 ## Input and Juno share one choice, including when a bale is under the bench.
 func pickup_target() -> JunkCube:
 	if carried.size() >= carry_cap():
@@ -1525,12 +1523,12 @@ func pickup_target() -> JunkCube:
 			return _ejected_bale
 		return null
 	var loose := nearest_loose_cube()
-	return null if loose and (_bench_first(loose) or _at_bay_controls() or Bellford.at_repair_controls(self)) else loose
+	return null if loose and (_bench_first(loose) or _at_controls()) else loose
 
 
 ## Keep the stack at the controls. The dedicated drop button still works.
 func _carry_prompt() -> String:
-	if Bellford.at_repair_controls(self) or _at_bay_controls():
+	if _at_controls():
 		return world.interact_prompt(self)
 	return OrbitSites.boarding_prompt(world, global_position)
 
@@ -1543,9 +1541,7 @@ func _handle_interact() -> void:
 				pick_up(fresh)
 		return
 	if input.interact_pressed():
-		# [v9a] The same order as the prompt (_update_hints): a bale in reach first, then the buried
-		# part. A bale pressed over a buried part showed "pick up" and E dug the part instead (the
-		# opening walk: "bale: E picks it up").
+		# [v9a] The same order as the prompt (_update_hints): a bale in reach first.
 		var c := pickup_target()
 		if c:
 			pick_up(c)
@@ -1602,26 +1598,6 @@ func _pay_scoop_part(t: int, r: int) -> void:
 		Vfx.float_text(global_position + up() * 1.8, gain, UITheme.rarity_color(r), 0.55, 0.0 if Settings.reduced_motion else 0.8)
 	EventBus.toast.emit(tr("Found: %s") % L10nFmt.part_label(tr(str(rd.get("name", ""))), tr(str(Economy.part_type(t).get("name", "part")))) + "  " + gain, "reward")  # [v4calm] cut  [i18n2] [ui2]
 	Audio.play("ding", 1.3, -10.0)
-
-
-func _on_part_found(idx: int) -> void:
-	var f: HexField = world.field
-	var t: int = f.part_type[idx]
-	var r: int = f.part_rarity[idx]
-	GameState.inc_stat("parts_found")
-	var paid := RobotParts.salvage(t, r)
-	var rar: Dictionary = Economy.rarity(r)
-	var pt: Dictionary = Economy.part_type(t)
-	var col: Color = UITheme.rarity_color(r)
-	var pos: Vector3 = f.part_pos[idx]
-	FeelFx.parts_paid(self, paid, AssetLib.model_mesh(str(pt.get("model", "metal_toolbox"))), pos)
-	var pu: Vector3 = up()
-	Vfx.burst("sparkle", pos + pu * 0.6, col, 0.7)
-	Audio.play("ding", 1.0 if r < 3 else 0.8, -6.0)
-	if r >= 3:
-		Audio.play("fanfare", 1.0, -8.0)
-	Vfx.float_text(pos + pu * 1.4, L10nFmt.part_label(tr(str(rar.get("name", ""))), tr(str(pt.get("name", "Part")))), col, 0.55, 0.8)  # [i18n2]
-	EventBus.toast.emit(tr("Found: %s") % L10nFmt.part_label(tr(str(rar.get("name", ""))), tr(str(pt.get("name", "part")))) + "  " + RobotParts.gain_text(r), "reward")  # [v4calm] cut  [i18n2] [qafix] QA #20: name the Parts it paid
 
 
 func _pickup_score(c: JunkCube) -> float:

@@ -314,6 +314,8 @@ static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) ->
 	return {
 		"name": str(w.get("name", pid.capitalize())), "type": str(w.get("type", "")), "index": int(w.get("index", 0)),
 		"planet_id": pid, "globe": true, "guessed": guessed, "trade_mult": away_trade_mult(pid, built),
+		"ended": VerdanceEnding.over(d.get("flags", {}) as Dictionary),
+		"balance": BigNum.from_serialized((d.get("currencies", {}) as Dictionary).get("cubes", [0.0, 0])).to_float(),
 		"saved_unix": float(d.get("saved_unix", 0.0)), "hub": 0, "hub_level": int(h0.get("hub_level", 1)),
 		"robots": robots, "hubs": hubs, "pct_ok": ok, "pct_n": n, "share": share,
 		"radius": PICTURE_RADIUS, "clean": clean, "levels": levels, "junk_hexes": land - done,
@@ -481,10 +483,19 @@ static func estimate(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> D
 	var m: float = float(snap.get("trade_mult", 1.0))  # [O021] the planet's own trade multiplier, as arrive() pays
 	r["cubes"] = float(r["cubes"]) * m
 	r["waiting_value"] = float(r["waiting_value"]) * m
+	if bool(snap.get("ended", false)):
+		var due: float = float(r["cubes"]) + float(r["waiting_value"])
+		_scale_pay(r, Currencies.eased_pay(due, float(snap["balance"]), str(snap["planet_id"])), due)
 	r["elapsed"] = t
 	var n: int = int(snap.get("pct_n", 0))
 	r["gain"] = clampf(float(r["cells"]) / float(n), 0.0, 1.0) if n > 0 else 0.0
 	return r
+
+
+static func _scale_pay(r: Dictionary, pay: float, due: float) -> void:
+	if pay < due:
+		r["cubes"] = float(r["cubes"]) * pay / due
+		r["waiting_value"] = float(r["waiting_value"]) * pay / due
 
 
 ## A care package's extra seconds as a factor on `t` (its extra is capped, compute_boosted).
@@ -597,7 +608,9 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	res["cubes"] = float(res["cubes"]) * mult
 	res["waiting_value"] = float(res["waiting_value"]) * mult
 	res["trade_mult"] = mult
-	var pay: float = float(res["cubes"]) + float(res["waiting_value"])
+	var due: float = float(res["cubes"]) + float(res["waiting_value"])
+	var pay: float = Currencies.crew_pay(due, sm.planet_id if sm != null else "")
+	_scale_pay(res, pay, due)
 	if pay > 0.0:
 		GameState.add_away_cubes(pay)
 		GameState.inc_stat("remote_cubes", pay)

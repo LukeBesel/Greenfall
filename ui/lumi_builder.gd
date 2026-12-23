@@ -38,6 +38,7 @@ var _order: Array[String] = []
 var _root: Control
 var _preset_at := 0
 var _preset_title: Button
+var _frame: MarginContainer
 var _preview: LumiPreview
 var _side: VBoxContainer
 var _side_btns: Dictionary = {}  # slot -> Button
@@ -88,6 +89,11 @@ func _ready() -> void:
 	Audio.play("click", 1.1, -6.0)
 
 
+## Hosted: the Locker fits the page to what its rows need (longer words, larger text).
+func _get_minimum_size() -> Vector2:
+	return Vector2.ZERO if standalone or _frame == null else _frame.get_combined_minimum_size()
+
+
 # --- Layout -----------------------------------------------------------------------------------
 
 func _build() -> void:
@@ -108,6 +114,8 @@ func _build() -> void:
 	for k: String in ["margin_top", "margin_bottom"]:
 		mc.add_theme_constant_override(k, 18 if standalone else 0)
 	_root.add_child(mc)
+	_frame = mc
+	mc.minimum_size_changed.connect(update_minimum_size)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
 	mc.add_child(vb)
@@ -116,13 +124,11 @@ func _build() -> void:
 	vb.add_child(head)
 	var t := UITheme.label(tr("CHARACTER BUILDER"), 22, UITheme.CREAM)
 	head.add_child(t)
-	var sp := Control.new()
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(sp)
 	_status = UITheme.label("", 15, UITheme.MUTED)
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_status.custom_minimum_size = Vector2(300, 0)
+	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_status)
 
 	var body := HBoxContainer.new()
@@ -131,7 +137,7 @@ func _build() -> void:
 	vb.add_child(body)
 
 	var side_scroll := ScrollContainer.new()
-	side_scroll.custom_minimum_size = Vector2(SIDE_W, 0)
+	side_scroll.custom_minimum_size = Vector2(SIDE_W * Settings.text_factor(), 0)  # room for larger text
 	side_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	side_scroll.follow_focus = true  # [ui7] the D-pad scrolls the side list
 	body.add_child(side_scroll)
@@ -156,16 +162,14 @@ func _build() -> void:
 	var hint := UITheme.label(tr("Drag to turn  ·  Wheel to zoom"), 13, UITheme.MUTED)
 	Settings.bind_text(hint, func() -> String:  # [g4pad] the preview takes the right stick and the triggers too: say so on a pad
 		return tr("Right stick to turn  ·  Triggers to zoom") if Settings.last_input_pad else tr("Drag to turn  ·  Wheel to zoom"))
-	hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	hint.offset_top = -8
+	hint.offset_bottom = -8
+	hint.grow_vertical = Control.GROW_DIRECTION_BEGIN  # a second line goes above the first
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_preview.add_child(hint)
-	hint.position = Vector2(0, -26)
-	hint.set_deferred("size", Vector2(0, 20))
-	_preview.resized.connect(func() -> void:
-		hint.position = Vector2(0, _preview.size.y - 28)
-		hint.size = Vector2(_preview.size.x, 20))
 
 	var right := PanelContainer.new()
 	right.custom_minimum_size = Vector2(EDIT_W, 0)
@@ -254,7 +258,7 @@ func _build_side() -> void:
 
 func _side_entry(slot: String, text: String, kind: String) -> void:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(SIDE_W - 12, 24)
+	b.custom_minimum_size = Vector2(SIDE_W * Settings.text_factor() - 12, 24 * Settings.text_factor())
 	b.focus_mode = Control.FOCUS_ALL
 	b.toggle_mode = false
 	var hb := HBoxContainer.new()
@@ -280,7 +284,7 @@ func _side_entry(slot: String, text: String, kind: String) -> void:
 		var v := UITheme.label("", 12, UITheme.MUTED)
 		v.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		v.custom_minimum_size = Vector2(86, 0)
+		v.custom_minimum_size = Vector2(86 * Settings.text_factor(), 0)
 		v.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hb.add_child(v)
@@ -393,8 +397,7 @@ func _row_btn(title: String, sub: String, accent: Color, on: bool, locked: bool)
 	b.focus_mode = Control.FOCUS_ALL
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.text = title if sub == "" else "%s\n%s" % [title, sub]
-	b.clip_text = true
-	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # a long reward line wraps and the row grows
 	for st: String in ["normal", "hover", "pressed", "focus"]:
 		var lit: bool = st in ["hover", "focus"]
 		var bg := Color(1, 1, 1, 0.09 if on else (0.06 if lit else 0.025))
@@ -665,19 +668,27 @@ func _build_looks() -> void:
 		var nm: String = str(lk.get("name", "")) if not lk.is_empty() else ""
 		if nm == "" and not lk.is_empty():
 			nm = tr("Look %d") % (i + 1)
+		# One line when it fits, else the buttons go under the name.
+		var line := HFlowContainer.new()
+		line.add_theme_constant_override("h_separation", 6)
+		line.add_theme_constant_override("v_separation", 4)
+		_editor.add_child(line)
+		var who := HBoxContainer.new()
+		who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		who.add_theme_constant_override("separation", 6)
+		line.add_child(who)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
-		_editor.add_child(row)
+		line.add_child(row)
 		var chip := ColorRect.new()
 		chip.custom_minimum_size = Vector2(10, 36)
 		chip.color = LumiStyle.col(lk, "glow") if not lk.is_empty() else Color(1, 1, 1, 0.08)
-		row.add_child(chip)
+		who.add_child(chip)
 		var l := UITheme.label("%d.  %s" % [i + 1, nm if nm != "" else tr("Empty")], 15, UITheme.CREAM if not lk.is_empty() else UITheme.MUTED)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		row.add_child(l)
+		who.add_child(l)
 		var ld := Button.new()
-		ld.text = tr("Load")
+		ld.text = tr("Load", "saved look")
 		ld.disabled = lk.is_empty()
 		ld.focus_mode = Control.FOCUS_ALL
 		ld.pressed.connect(func() -> void:
@@ -697,7 +708,7 @@ func _build_looks() -> void:
 			_build_editor())
 		row.add_child(sv)
 		var cl := Button.new()
-		cl.text = tr("Clear")
+		cl.text = tr("Clear", "saved look")
 		cl.disabled = lk.is_empty()
 		cl.focus_mode = Control.FOCUS_ALL
 		cl.pressed.connect(func() -> void:

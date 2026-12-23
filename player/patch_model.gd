@@ -29,7 +29,7 @@ const VARIANTS: Dictionary = {
 
 var variant: String = "aurora"
 
-# Interface used by Patch, the camera, the detector and baling.
+# Interface used by Patch, the camera and baling.
 var chest_point := Vector3(0, 0.43, -0.22)
 var back_hatch_point := Vector3(0, 0.42, 0.2)
 var vent_points: Array[Vector3] = [Vector3(-0.11, 0.935, 0.33), Vector3(0.11, 0.935, 0.33)]  # head's back vent band
@@ -41,7 +41,7 @@ const ANCHORS := {"head_top": Vector3(0, 0.66, 0.0), "chest_plate": Vector3(0, 0
 ## Eye shapes for bot_face.gdshader's eye_shape (VARIANTS may set "eyes"; set_eye_shape() at runtime).
 const EYE_SHAPES := ["crescent", "round", "happy", "bar", "heart"]
 var _anchors: Dictionary = {}
-## [hero] Detector beacon: a small red lamp on the rear of the fin mount (head space), parented to
+## [hero] Beacon: a small red lamp on the rear of the fin mount (head space), parented to
 ## the head so it follows hover bob, lean, head turn/tilt and every pose (owner: "the blinking red
 ## dot sometimes comes off the player's head" when it lived on Patch at a fixed height).
 const BEACON_LOCAL := Vector3(0, 0.673, 0.155)  # on the fin mount, behind the stalk (build_aurora.py prints it)
@@ -1337,13 +1337,13 @@ func _make_beacon() -> void:
 	set_beacon(_beacon_amt)
 
 
-## Detector beacon brightness (0 idle glow .. 1 flash); PartDetector drives it.
+## Beacon brightness (0 idle glow .. 1 flash). The game keeps it at the idle glow.
 func set_beacon(amount: float) -> void:
 	_beacon_amt = amount
 	if _beacon_mat:
-		_beacon_mat.emission_energy_multiplier = 0.85 + amount * 5.3  # keep the red lens visible between signals
+		_beacon_mat.emission_energy_multiplier = 0.85 + amount * 5.3  # the red lens stays visible at idle
 		_beacon_light.light_energy = amount * 1.6
-		_beacon_light.visible = amount > 0.02  # [a1] a light only while the detector signals
+		_beacon_light.visible = amount > 0.02  # [a1] a light only while it flashes
 
 
 func beacon_world() -> Vector3:

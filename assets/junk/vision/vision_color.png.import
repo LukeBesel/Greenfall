@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1a5rjqbrgcpp"
-path.bptc="res://.godot/imported/vision_color.png-8a5cabd69c4e8736bcbbb921165e38b7.bptc.ctex"
-path.astc="res://.godot/imported/vision_color.png-8a5cabd69c4e8736bcbbb921165e38b7.astc.ctex"
+path.s3tc="res://.godot/imported/vision_color.png-8a5cabd69c4e8736bcbbb921165e38b7.s3tc.ctex"
+path.etc2="res://.godot/imported/vision_color.png-8a5cabd69c4e8736bcbbb921165e38b7.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/junk/vision/vision_color.png"
-dest_files=["res://.godot/imported/vision_color.png-8a5cabd69c4e8736bcbbb921165e38b7.bptc.ctex", "res://.godot/imported/vision_color.png-8a5cabd69c4e8736bcbbb921165e38b7.astc.ctex"]
+dest_files=["res://.godot/imported/vision_color.png-8a5cabd69c4e8736bcbbb921165e38b7.s3tc.ctex", "res://.godot/imported/vision_color.png-8a5cabd69c4e8736bcbbb921165e38b7.etc2.ctex"]
 
 [params]
 

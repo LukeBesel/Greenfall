@@ -30,7 +30,7 @@ Script counts include subfolders.
 | `scenes/` | 13 | `boot.gd`, `slice.gd` and `slice_orbit.gd` are the game; the rest are preview and lineup scenes |
 | `core/` | 15 | rules and data with no nodes: `BigNum`, `Currencies`, `Pace`, `PlanetCfg`, `GeoSphere`, `OrbitSave`, `OrbitMigrate`, `SphereWork` |
 | `planet/` | 166 | the world: `planet/sphere/` (grid, terrain, movement), `planet/orbit/` (the globe the game uses), `planet/sites/` (bases and towns), `planet/bellford/` (start city river and bridge), `planet/planets/` (each later planet's look and prefabs); sky, junk looks and batching at the top level |
-| `player/` | 19 | `Patch` (Lumi), `PatchModel`, input sources, `HoverSled`, idle and photo poses, designs |
+| `player/` | 18 | `Patch` (Lumi), `PatchModel`, input sources, `HoverSled`, idle and photo poses, designs |
 | `robots/` | 37 | `robots/sphere/` (the crew that plays), `robots/kinds/` (planet robots), `robots/fabricator/`; robot models and the `Fleet` base class at the top level |
 | `automation/` | 18 | `Hub` (base levels), `Depot`, `Stations`, `JunkCube` (bales), `Outposts`, `Telescope`, ship and landing pad |
 | `plants/` | 16 | `AutoGrow`, `CellVerdure`, `HexLevels`, `Garden`, town greenery |

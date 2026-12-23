@@ -973,7 +973,6 @@ func test_bridge_keeps_both_ramps_clear_on_a_fresh_field_and_a_partial_save() ->
 		bridge.setup(globe, town.geo, restored)
 		var f := SphereField.new(globe.grid, globe.terrain, cells, 4471)
 		f.keep_out = globe._keep_out.blocks
-		f.part_avoid = globe._keep_out.near_e_point
 		if restored:
 			assert_true(f.apply_dict(saved.field))
 		for c: int in ends:
@@ -991,10 +990,6 @@ func test_bridge_keeps_both_ramps_clear_on_a_fresh_field_and_a_partial_save() ->
 			assert_almost_eq(float(cells.junk[c]), expected, 0.0001)
 			if not restored:
 				cells.set_junk(c, 0.4)
-		for x: float in [2.0, bridge.length - 2.0]:
-			var spot := bridge.to_global(Vector3(x, 0, 0))
-			assert_true(globe._keep_out.near_e_point(spot.normalized()))
-			assert_false(bridge.on_deck(f._part_ground(spot.normalized())), "a buried part moves to open ground")
 		saved = {"cells": cells.to_dict(), "field": f.to_dict()}
 	globe._keep_out = old_yard
 

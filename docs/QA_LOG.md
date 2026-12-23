@@ -1,5 +1,29 @@
 # QA log (second Claude owns this file)
 
+## Flights and the wreck, 23 December 2026 (branch `team/flight-cost`)
+
+- **A rocket flight between bases now costs cubes (Lucas).** The price is `far_hub.flight` in `data/hub.json` (200) times the trade multiplier: 770 with two bases awake, 2,700 with three, 9,400 with four. The flight list shows it under each Fly button. A short wallet pays what it has and still flies. The first climb that ends in the crash is free. Trips to other planets are still free: the drive is what they cost. The fare is taken after the lift-off save, so a quit in the air loses nothing.
+- **Pacing:** two replays from saves, one each. Minute 85 on: 15% clean at 126.7 (126.0 before). Minute 15 on: the fifth base woke at 93.3 (95.9 before). One run each, so differences of a few minutes are noise.
+- **QA-009, the wreck could fly (Lucas).** Reproduced on `team/lead` c40a59145: Continue at Gantry Works after the crash, and the wreck flew to Garden Row and back. It was built that way, for supply trips. Now nothing flies it or opens the flight list until the Gantry Crane wakes: not E, the planet map, another planet or a saved game. The rocket's line says what repairs it.
+- **The repair needs no flight:** from the crash save with 0 cubes and 0 Parts, a scripted player woke the crane after 6.2 game minutes at Gantry Works, with a Seedling as its robot. A first try stalled only because the script insisted on a dearer Scoopie.
+- An older save with the wreck already parked at another base can still fly, so it can get back to the crane.
+
+## Update, 23 December 2026 (cloud, `team/qa` 127b7a467, with `team/lead` 3115194cf merged)
+
+- **Requests 8 and 11, the empty stretch: much better.** One new run from minute 15 on `127b7a467`: the west bank was done at 43.6, Juno offered the Depot at 50.3 and it was bought at 51.3. The gap is 8.1 minutes (43.2 to 51.3), down from 14.3. The next one, the walk to Garden Row, is 5.7 minutes.
+- **Request 12, the unpaid outpost: a player can hit it (QA-007).** Fixed. That it is what happened in the lead's run is likely, not proven.
+- **Request 13, money after the ending: fixed (QA-008).** See the table. The cleaning is the same, block for block.
+- **Memory during idle play: not a leak.** With robots and base keepers frozen for 409 seconds, static memory rose 0.2 MB. It grows about 22 KB for each block cleaned, plus about 4 MB when a song plays for the first time. A fully clean planet should add very roughly 100 MB (estimate). Not measured: graphics memory, travel, menus. The largest part, `Garden._paving`, could be packed to save about 24 MB in this save if memory gets tight.
+- **Request 14, a beat between base 6 and the ending: use the last vision TV.** It already stands in base 6's town (Tall Stack, slot 5 in `data/visions.json`, planned for minute 115). When 10% is reached, put it on the card with the beam: "Something is still switched on in Tall Stack". WREN's line follows the vision, then the card goes back to 13%. That splits 23 minutes of percent goals in the middle and needs no new art. Skip the card if the TV was already found.
+
+| Idle from the finished save, 31 robots | Blocks clean | Cubes before the fix | Cubes after |
+|---|---:|---:|---:|
+| Start, minute 128.6 | 1,445 | 2.08 million | 2.08 million |
+| Minute 155.2 | 2,816 | 19.45 million | 8.75 million |
+| Minute 191.5 | 4,291 | 41.7 million (minute 192) | 12.70 million |
+
+Full unit suite on `127b7a467`, after merging the lead's newest code: 3,906 tests, 3,904 passed, 0 failed, 2 retired. The idle runs are one each, before (`2b6534dc6`) and after the fix, on slightly different code.
+
 ## Summary, 22 December 2026, second pass (cloud run, no graphics card)
 
 Planet 1 can be finished. Two scripted players used real keys and clicks from a new save to the ending and on into free play, with nobody stuck for good, on `5bf57d3b`.
@@ -47,6 +71,8 @@ Seed 4471 (the one every player gets), headless, 4 processor cores. Times are ga
 | QA-003 | Major (pacing) | New game, follow the goals | Something new to do or buy every few minutes | "Clean the west bank" needs 100 blocks before the bridge can be repaired. The scripted player got the card at minute 17.6 and had 57 of 100 at minute 46, with 5,900 cubes and 1,180 Parts and nothing asking for them. `tools/verdance_pace.py` assumes 16 blocks, so its "no wait over six minutes" was not about the real game | autoplay, 8x, seed 4471, `c57056c3`, one run, stopped at minute 46 | Fixed by the lead in `c36cf5cc`: 50 blocks. West bank done at 43.5 and 51.3 minutes in two full runs |
 | QA-004 | Minor | Pause, Quit to title while saving fails | A warning before the game leaves | `ui/pause_menu.gd` `_quit_to_title` ignores a failed save and leaves. The QA-002 warning goes away with the scene | Read in the code, UNTESTED in play | Fixed by the lead in `5bf57d3b`: the game stays open and offers to leave without saving. UNTESTED in play |
 | QA-005 | Minor | Play, then Quit to title | No errors | For the frames between leaving the world and freeing it, the input lock asked a world outside the tree about open screens: 42 script errors in the home walk. The player sees nothing | `walk_home`, `beam_audit`, `walk_radio`, `walk_treasures` on `5bf57d3b`; `test_screen_input.gd` `test_a_world_on_its_way_out_answers_without_an_error` fails before the fix, passes after | Fixed on `team/qa` |
+| QA-007 | Major | Clear a ruined outpost's block so bales lie by its sign, have the money, press E at the sign | The outpost is repaired | E picks the bale up, puts it down, picks it up again. Nothing is paid, and for a third of a second the screen still offers the repair | Reproduced in the real game scene with real key presses; `test_interact_priority.gd` `test_a_bale_does_not_take_e_from_a_payable_outpost_repair` fails before the fix, passes after | Fixed on `team/qa`. Paid upgrades of a repaired outpost still lose E to a bale: open, minor |
+| QA-008 | Major | Finish Planet 1 and leave the game running | Robots clean on, money stays meaningful | 2 to 42 million cubes in 64 idle minutes. Every bale is multiplied by about 164 once six bases are awake (3.5 for each base) and nothing is left to buy | Idle runs above, `test_after_ending_pay.gd` | Fixed on `team/qa`: after the ending, crew sales and away pay count in full up to 3 million cubes and less above it. Spending brings full pay back. Before the ending, on other planets and for Lumi's own sales nothing changes. Numbers in `data/currencies.json` `after_ending` |
 | QA-006 | Minor | Stand at the Bot Bay with a bale lying next to it | "Open the Bot Bay" | Once in two full runs the prompt was "pick up bale" instead, so E took the bale. | Full run, minute 47.1, one SLIP | Open, low priority |
 
 ## Answers to docs/QA_REQUESTS.md

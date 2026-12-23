@@ -500,7 +500,7 @@ func test_gantry_repair_and_later_components_stay_fitted_on_the_real_ship() -> v
 	GameState.flags["rocket_frame_bent"] = true
 	ship.refit(1)
 	assert_eq(ship.condition, ShipModel.COND_WRECK)
-	assert_not_null(ship.get_node_or_null("WreckBits"))
+	assert_not_null(ship.find_child("WreckBits", true, false))
 	ship.refit(1, true)
 	assert_ne(ship.condition, ShipModel.COND_WRECK, "the coil can still get Lumi home for supplies")
 	assert_true(ship.pieces.is_empty(), "a detour is not a free repair")
@@ -1547,7 +1547,7 @@ func test_ochre_truck_funding_survives_a_sale_trip_to_the_mirrors() -> void:
 	scale.show()
 	yard.site = 4
 	GameState.orbit.rocket_site = 4
-	assert_true(o.step_price().is_empty(), "the return flight is free")
+	assert_true(o.step_price().is_empty(), "the return flight never waits for money")
 	assert_string_contains(o.current().get("desc", ""), "Truck Stop OH-7")
 	assert_eq(o.step_target(o.current()).get("pos"), yard.sm.pad_xf(4).origin)
 	GameState.currencies["cubes"] = BigNum.from_float(200000)

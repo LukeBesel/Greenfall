@@ -219,7 +219,12 @@ static func crossword() -> Node3D:
 	n.add_child(EggProps.model("wooden_crate_02", Vector3.ZERO, 0.0, EggProps._fit("wooden_crate_02", 0.5)))
 	var paper: StandardMaterial3D = DecorProps.paint(Color(0.86, 0.84, 0.78), 0.95)
 	n.add_child(EggProps.mesh(ProcMesh.box(Vector3(0.34, 0.012, 0.24)), paper, Vector3(0.02, 0.51, 0.0), Vector3(0, 12, 0)))
-	n.add_child(EggProps.label("CROSSWORD", 28, Color(0.15, 0.15, 0.15), Vector3(0.02, 0.518, -0.06), Vector3(-90, 12, 0)))
+	var head := EggProps.label(TranslationServer.translate("CROSSWORD"), 28, Color(0.15, 0.15, 0.15), Vector3(0.02, 0.518, -0.06), Vector3(-90, 12, 0))
+	# A longer word is printed smaller, never wider than the English one on the paper.
+	var font: Font = ThemeDB.fallback_font
+	var wide := font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
+	head.pixel_size *= minf(1.0, font.get_string_size("CROSSWORD", HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x / maxf(1.0, wide))
+	n.add_child(head)
 	var grid_l := EggProps.label("▦▦▦▦\n▦▦▦▦", 24, Color(0.2, 0.2, 0.2), Vector3(0.03, 0.518, 0.04), Vector3(-90, 12, 0))
 	n.add_child(grid_l)
 	n.add_child(EggProps.mesh(ProcMesh.cyl(0.006, 0.006, 0.14, 6), DecorProps.paint(Color(0.1, 0.2, 0.6), 0.3), Vector3(0.16, 0.52, 0.08), Vector3(0, 0, 90)))

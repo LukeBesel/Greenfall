@@ -1034,6 +1034,8 @@ static func launch_blocker(w: Node, k: int) -> String:
 	var r: String = Homeward.flight_blocker(k)
 	if r != "":
 		return r
+	if OrbitSites.grounded():
+		return OrbitSites.grounded_text()
 	if w != null and w.has_method("rocket_status"):
 		if str(w.call("rocket_status")) != "":
 			return TranslationServer.translate("Rocket not ready")

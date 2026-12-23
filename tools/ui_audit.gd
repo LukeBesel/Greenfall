@@ -178,6 +178,8 @@ static func label_clipped(l: Label) -> String:
 
 
 static func button_clipped(b: Button) -> String:
+	if b.autowrap_mode != TextServer.AUTOWRAP_OFF and b.get_minimum_size().y > b.size.y + TOL:
+		return "wants %d px tall, has %d" % [roundi(b.get_minimum_size().y), roundi(b.size.y)]
 	if b.text == "" or not (b.clip_text or b.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING):
 		return ""
 	var font: Font = b.get_theme_font("font")

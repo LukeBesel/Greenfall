@@ -28,6 +28,28 @@ static func cfg() -> Dictionary:
 	return _cfg
 
 
+## What a robot crew's sale of `value` pays on `planet` ("" = the one Lumi
+## is on): all of it before the ending, less on a full wallet after it (after_ending in the data).
+static func crew_pay(value: float, planet: String = "") -> float:
+	if not VerdanceEnding.over():
+		return value
+	if planet == "":
+		planet = planet_id()
+	return eased_pay(value, GameState.get_currency(CUBES).to_float(), planet)
+
+
+## Two payments in a row give the same as one of their sum, so short trips add up to a long one.
+static func eased_pay(value: float, balance: float, planet: String) -> float:
+	var c: Dictionary = cfg().get("after_ending", {})
+	if planet != str(c.get("planet", "")) or value <= 0.0:
+		return value
+	var full: float = clampf(float(c["full_until"]) - balance, 0.0, value)
+	var e: float = float(c["ease"])
+	var over: float = e + maxf(0.0, balance + full - float(c["full_until"]))
+	var rest: float = 2.0 * e * (value - full)
+	return full + rest / (sqrt(over * over + rest) + over)
+
+
 static func ids() -> Array[String]:
 	return IDS
 

@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgw1sgex5yom7"
-path.bptc="res://.godot/imported/tower_orm.png-00a5f61170610ae3e4fa0bdde1ec0237.bptc.ctex"
-path.astc="res://.godot/imported/tower_orm.png-00a5f61170610ae3e4fa0bdde1ec0237.astc.ctex"
+path.s3tc="res://.godot/imported/tower_orm.png-00a5f61170610ae3e4fa0bdde1ec0237.s3tc.ctex"
+path.etc2="res://.godot/imported/tower_orm.png-00a5f61170610ae3e4fa0bdde1ec0237.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://assets/junk/tower/tower_orm.png"
-dest_files=["res://.godot/imported/tower_orm.png-00a5f61170610ae3e4fa0bdde1ec0237.bptc.ctex", "res://.godot/imported/tower_orm.png-00a5f61170610ae3e4fa0bdde1ec0237.astc.ctex"]
+dest_files=["res://.godot/imported/tower_orm.png-00a5f61170610ae3e4fa0bdde1ec0237.s3tc.ctex", "res://.godot/imported/tower_orm.png-00a5f61170610ae3e4fa0bdde1ec0237.etc2.ctex"]
 
 [params]
 
