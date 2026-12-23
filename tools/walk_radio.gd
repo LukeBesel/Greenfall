@@ -5,6 +5,7 @@ extends RefCounted
 ## play at will ... first song is after CD and player can play sun baked whenever they want."
 ## A new game played with real keys and mouse clicks (the reloads are tools/walk_home.gd's: the
 ## pause key, Quit and the title's Continue; then the autosave, a kill and Continue):
+##   0. the radio on the landing deck plays the one CD left in it (E), and Stop ends it;
 ##   1. no song before the CD, even with the shuffle's wait run out; the radio key opens nothing;
 ##      the CD lies by the bin, in the start area, on ground Lumi can reach;
 ##   2. quit and Continue: still no song, the CD still lies where it lay;
@@ -12,6 +13,7 @@ extends RefCounted
 ##      the collection, and the message names the radio key;
 ##   4. the radio key opens the radio; Stop stops the song; picking Sunbaked plays it again;
 ##   5. kill and Continue: the CD stays found, the radio is still on Sunbaked and it plays;
+##   7. the first base upgrade stands the radio beside the workbench, and it plays there;
 ##   6. "Random songs": a song comes up by itself once the wait is over, never the one just heard.
 ## --walk-radio-clean: instead of 2-6, the CD's hex comes clean without Lumi (a robot, the 95%
 ## sweep): the CD is given all the same.
@@ -58,6 +60,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	await _no_song("before the CD")
 	await WalkHome._tap(TunesPicker.ACTION)
 	_check(not _picker().is_open, "before the CD the radio key opens nothing")
+	await _landing_radio()
 
 	if DevHooks.has("walk-radio-clean"):  # the CD's hex comes clean without Lumi (a robot, the 95% sweep): given all the same
 		var cdf0: CdFinds = WalkHome.w.find_child("CdFinds", true, false) as CdFinds
@@ -173,7 +176,68 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	_check(got != "" and got != song and Tunes.has_file(got), "when the wait is over a song comes by itself, not the one just heard ('%s')" % got)
 	var gap: Array = Tunes.rule("gap_s", SolarSystem.current_id(), [0, 0])
 	_check(float(gap[0]) >= 120.0 and float(gap[1]) <= 480.0, "the quiet between songs is 2-8 min (%s s)" % str(gap))
+	await _tidy_radio()
 	_done()
+
+
+static func _deck() -> Radio:
+	return ExtrasDirector.of(WalkHome.w).radio
+
+
+## Lumi on the open side of the radio, `m` metres from its E spot, facing it.
+static func _at_radio(m: float = 0.5) -> void:
+	var reach: Vector3 = (_deck().get("_anchor") as Node3D).global_position
+	WalkHome._stand(reach + _deck().global_basis.x * m, _deck().global_position)
+	await WalkHome._frames(20)
+
+
+## Lucas, 22 Dec: "the radio at the start should be able to play music but just one song that a cd was
+## left in": E at the radio on the deck plays it and opens the player, Stop ends it.
+static func _landing_radio() -> void:
+	var left: String = Tunes.radio_disc()
+	var r: Radio = _deck()
+	_check(r.visible and r.on_floor() and left != "", "a radio with a CD in it (%s) lies on the deck" % left)
+	await _at_radio()
+	await _shot("radio_on_deck", 3.0)
+	var ia: Interactables = WalkHome.w.get("interactables")
+	print("[walk-radio] prompt: %s" % ia.prompt(WalkHome.p.global_position))
+	await WalkHome._tap("interact")
+	await WalkHome._pframes(6)
+	await WalkHome.tree.create_timer(2.0).timeout
+	var pk: TunesPicker = _picker()
+	_check(pk.is_open, "E at the radio opens the music player")
+	_check(Tunes.now_playing() == left and Tunes.director().on_air(), "and plays its CD (playing '%s')" % Tunes.now_playing())
+	_check(pk._list.get_child_count() == 1, "with just that one song in it (%d)" % pk._list.get_child_count())
+	await _shot("radio_player")
+	if pk.is_open:
+		await WalkHome._click(pk.row(Tunes.OFF))
+		await WalkHome.tree.create_timer(2.5).timeout
+	_check(not pk.is_open and Tunes.now_playing() == "", "Stop ends the song and closes the player")
+	_check(not Tunes.first_cd_found() and not Tunes.is_found(left), "the CD stays the radio's: nothing was collected")
+
+
+## The first base upgrade moves the radio beside the workbench. It works there too.
+static func _tidy_radio() -> void:
+	var r: Radio = _deck()
+	var hub: Hub = WalkHome.w.get("hub")
+	var from: Vector3 = r.global_position
+	for c: String in (hub.level_def(2).get("cost", {}) as Dictionary):
+		GameState.add_currency(c, BigNum.from_float(1.0e6))
+	_check(hub.level >= 2 or hub.upgrade(), "the base goes to level 2")
+	await WalkHome.tree.create_timer(1.5).timeout
+	_check(r.is_tidy() and r.global_position.distance_to(from) > 3.0, "the radio moved %.1f m" % r.global_position.distance_to(from))
+	_check(r.global_position.distance_to(WalkHome.w.call("bench_pos")) < 4.0, "and stands beside the workbench")
+	await _at_radio(0.4)
+	await _shot("radio_by_bench", 3.0)
+	await WalkHome._tap("interact")
+	await WalkHome._pframes(6)
+	var pk: TunesPicker = _picker()
+	_check(pk.is_open and pk.row(Tunes.first_cd_id()) != null and pk.row(Tunes.radio_disc()) != null, "E there opens the player with the found CDs and its own")
+	await _shot("radio_player_later")
+	if pk.is_open:
+		await WalkHome._click(pk.row(Tunes.radio_disc()))
+		await WalkHome.tree.create_timer(1.0).timeout
+	_check(Tunes.now_playing() == Tunes.radio_disc(), "and its own CD still plays ('%s')" % Tunes.now_playing())
 
 
 static func _done() -> void:

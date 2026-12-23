@@ -445,11 +445,11 @@ func test_command_keyboard_stops_on_interrupt_and_waits_for_a_new_press() -> voi
 func test_command_keyboard_uses_rebound_actions_and_preserves_dispatch() -> void:
 	var original := InputMap.action_get_events("scoop")
 	var cmd := _painter(_crew(), 100)
-	Settings.set_binding("scoop", Settings._key(KEY_J))
-	assert_eq(KeyNames.code_of(SphereCommand.paint_binding("scoop")), KEY_J)
-	_key_edge(cmd, KEY_J)
+	Settings.set_binding("scoop", Settings._key(KEY_I))
+	assert_eq(KeyNames.code_of(SphereCommand.paint_binding("scoop")), KEY_I)
+	_key_edge(cmd, KEY_I)
 	assert_eq(cmd._paint, 1)
-	_key_edge(cmd, KEY_J, false)
+	_key_edge(cmd, KEY_I, false)
 	assert_eq(cmd._paint, 0)
 	for code: Key in [KEY_TAB, KEY_MINUS, KEY_ESCAPE, KEY_V, KEY_W, KEY_C]:
 		Settings._set_events("scoop", [Settings._key(code)])
@@ -747,7 +747,7 @@ func test_command_hints_follow_pad_family_and_live_dispatch_binding() -> void:
 	_pad_edge(cmd, JOY_BUTTON_X)
 	assert_false(cmd.zone_here())
 	cmd.using_pad = false
-	var key := Settings._key(KEY_J)
+	var key := Settings._key(KEY_I)
 	Settings.set_binding("lens_view", key)
 	assert_string_contains(CommandOverlay.hint_lines(cmd)[2], Settings.event_label(key) + " / ")
 	Settings.set_binding("lens_view", Settings._key(KEY_MINUS))
