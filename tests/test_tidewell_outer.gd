@@ -154,3 +154,23 @@ func test_a_play_left_behind_stops_in_the_same_frame() -> void:
 	jobs.call("_leave")
 	assert_false(play.can_process(), "flying off empties the step it would ask for")
 	assert_null(jobs.get("_play"))
+
+
+func test_a_spot_asked_after_he_flew_off_says_no_and_the_work_is_kept() -> void:
+	var jobs: Node = Jobs.new()
+	jobs.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(jobs)
+	jobs.set("_site", 9)
+	jobs.set("_step", Jobs._step_of(9))
+	jobs.call("_state")["done"] = [2]
+	assert_true(jobs.call("_is_done", 2))
+	jobs.call("_leave")
+	jobs.set("_site", -1)
+	jobs.set("_step", {})
+	assert_false(jobs.call("_is_done", 2))
+	assert_false(jobs.call("_is_loaded", 2))
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))  # saved and loaded on the way
+	jobs.set("_site", 9)
+	jobs.set("_step", Jobs._step_of(9))
+	assert_true(jobs.call("_is_done", 2), "back again")
+	assert_false(jobs.call("_is_done", 1))
