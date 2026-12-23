@@ -107,9 +107,10 @@ func join_crew(type_id: String) -> String:
 
 
 func build_block_reason(type_id: String) -> String:
-	# The one Parts Finder is not a crew robot and stays exempt. So is a far base's first robot.
+	# The one Parts Finder is not a crew robot and stays exempt. So is a far base's first robot, and the
+	# planet's own robot while the card asks for it (the Fabricator can fill the planet before that step).
 	var cap := planet_cap()
-	if type_id != "finder" and cap > 0 and robot_total() >= cap and not first_here() \
+	if type_id != "finder" and cap > 0 and robot_total() >= cap and not first_here() and not card_wants(type_id) \
 			and PlanetRobots.allowed_here(type_id, count(type_id)) and Research.robot_unlocked(type_id):
 		return tr("No room for more robots.")
 	if type_id == "finder":
