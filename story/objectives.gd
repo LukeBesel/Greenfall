@@ -68,6 +68,7 @@ func _ready() -> void:
 	wren_brief = (cfg.get("wren_brief", {}) as Dictionary).get("lines", [])  # [v2guide]
 	step = int(GameState.flags.get("objective_step", 0))
 	_saved_hex = int(GameState.flags.get("outlined_hex", -1))
+	_place_old_step()  # [oldsaves] before the migrations below, which then have nothing left to do
 	# [onboard2] Four early objectives (bin, Scoop Size, Compartment, Baler) were put in front: a save
 	# from before keeps its place in the chain; a save that never sold a bale starts at them.
 	if not GameState.flags.has("objectives_v2"):
@@ -121,8 +122,11 @@ func _follow_route() -> void:
 		return
 	var ids: Array = chain.map(func(d: Dictionary) -> String: return str(d.get("id", "")))
 	var old: Array = GameState.flags.get("route_ids", [])
-	if old == ids:
+	# [oldsaves] The bases can change places without any step changing its id ("hub_wake_8" is another base then).
+	var sites: String = ",".join(HubPlan.entries(PlanetSteps.planet()).map(func(e: Dictionary) -> String: return str(int(e["site"]))))
+	if old == ids and str(GameState.flags.get("route_sites", "")) == sites:
 		return
+	GameState.flags["route_sites"] = sites
 	var passed: Array = GameState.flags.get("route_done", [])
 	for id: Variant in old.slice(0, step):
 		if id not in passed:
@@ -133,8 +137,31 @@ func _follow_route() -> void:
 
 
 ## A step the player finished before the route changed. It is not asked for twice.
+## [oldsaves] A base's own steps go by the base (awake or not), not by the number it had in the old order.
 func _done_before(def: Dictionary) -> bool:
+	if HubPlan.story_progress(def) >= 0:
+		return false
 	return str(def.get("id", "")) in (GameState.flags.get("route_done", []) as Array)
+
+
+## [oldsaves] A Verdance save from any older order of the story steps: its number is read against
+## every order of its time at once (story/old_orders.gd). Sets all the marks of the steps below.
+func _place_old_step() -> void:
+	var fl: Dictionary = GameState.flags
+	if not fl.has("objective_step") or OldOrders.of(fl).is_empty():
+		return
+	var ids: Array[String] = []
+	for d: Variant in chain:
+		ids.append(str((d as Dictionary).get("id", "")))
+	if not ids.has("shuttle"):
+		return  # another planet's own chain (_follow_route)
+	if fl.has("objectives_v2") or step > 0 or int(GameState.stats.get("cubes_cashed", 0)) > 0:
+		step = OldOrders.place(step, fl, ids)  # (one that never sold a bale starts at the first steps)
+	if step < ids.find("shuttle") and not Hub.rocket_built():
+		fl.erase("shuttle_plans")  # as _journey_steps: the lift coil is earned on the new route
+	for mark: String in ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey"]:
+		fl[mark] = true
+	fl["objective_step"] = step
 
 
 ## [v8bot] Owner: a Scoopie just goes and cleans on its own, so the story no longer asks the
