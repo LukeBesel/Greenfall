@@ -120,7 +120,8 @@ var _sky_mat: ShaderMaterial
 var max_stall_ms: float = 0.0
 ## [perf] The last finished load in numbers, for the speed test's card (systems/perf_bench.gd):
 ## ready_ms (cover up to play), build_ms (the scene's build), warmup_ms and warmup_longest_ms (the
-## shader warm-up stage and its longest frame), longest_ms and longest_stage.
+## shader warm-up stage and its longest frame), longest_ms and longest_stage. The time it waited for a
+## minimized window is in none of them.
 var last_load: Dictionary = {}
 var _build_t0: int = 0
 var _warm_t0: int = 0
@@ -225,6 +226,8 @@ func goto(path: String) -> void:
 	_stage = 1
 	_t = 0.0
 	_shown_ms = Time.get_ticks_msec()
+	_warm_t0 = 0
+	_wait_t0 = 0
 	max_stall_ms = 0.0
 	_last_cpu_us = 0  # [v5load]
 	_max_cpu_us = 0
@@ -472,23 +475,30 @@ func _process(delta: float) -> void:
 		6:
 			if _scene_changed and get_tree().current_scene != null and _still_building():
 				target = maxf(target, 0.2 + 0.65 * BuildBudget.current.progress())
-			elif _scene_changed and get_tree().current_scene != null and not unseen():
-				BuildBudget.end()
-				_stage = 3
-				_warm_t0 = Time.get_ticks_msec()
-				_warm_max_ms = 0.0
-				target = maxf(target, 0.86)
-				_status.text = _status_text(2)
-				_warm = ShaderWarmup.new()
-				add_child(_warm)
-				_warm.start(get_tree().current_scene)
+			elif _scene_changed and get_tree().current_scene != null:
+				if _warm_t0 == 0:  # once: by a second warm-up a far town may have a budget of its own open
+					BuildBudget.end()
+					_warm_t0 = Time.get_ticks_msec()
+				if not _wait_for_window():
+					_stage = 3
+					_warm_max_ms = 0.0
+					target = maxf(target, 0.86)
+					_status.text = _status_text(2)
+					_warm = ShaderWarmup.new()
+					add_child(_warm)
+					_warm.start(get_tree().current_scene)
 		3:
 			var wk: float = _warm.progress() if _warm else 1.0
 			target = maxf(target, 0.86 + 0.12 * wk)
+			var away := _wait_for_window()
 			var min_ok: bool = (Time.get_ticks_msec() - _shown_ms) / 1000.0 >= (0.0 if _headless() else MIN_SHOW_S)
-			var warmed := (_warm == null or _warm.finished()) and _holders.is_empty()
+			var warmed := not away and (_warm == null or _warm.finished()) and _holders.is_empty()
 			_skip_covered_draw(frame_us, warmed)
-			if warmed and min_ok and not unseen():
+			if away and _warm and not _warm.finished():  # the rest of it would pass without a picture
+				_warm.queue_free()
+				_warm = null
+				_stage = 6  # it runs again, from its start, when the window is back
+			if warmed and min_ok:
 				target = 1.0
 				# No wait for the bar: it runs to its end during the fade.
 				_stage = 4
@@ -619,6 +629,28 @@ func _still_building() -> bool:
 ## waits for the player.
 func unseen() -> bool:
 	return DisplayServer.get_name() != "headless" and DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_MINIMIZED
+
+
+## When this load began to wait for a minimized window (ms), 0 when it does not.
+var _wait_t0: int = 0
+
+
+## True while the load has to wait for the window. The wait is not part of the load's times: the
+## clocks they are counted from move on by it.
+func _wait_for_window() -> bool:
+	if unseen():
+		if _wait_t0 == 0:
+			_wait_t0 = Time.get_ticks_msec()
+			print("[loader] the window is minimized: the load waits for it")
+		return true
+	if _wait_t0 > 0:
+		var waited: int = Time.get_ticks_msec() - _wait_t0
+		_wait_t0 = 0
+		_shown_ms += waited
+		_build_t0 += waited
+		_warm_t0 += waited
+		print("[loader] the window is back after %d ms (not counted as loading)" % waited)
+	return false
 
 
 ## Headless runs and screenshot tooling skip the minimum show time.

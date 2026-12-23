@@ -63,6 +63,48 @@ func test_the_cover_stays_until_the_player_is_back() -> void:
 	assert_eq(layer._stage, 4, "the window is back: the cover fades")
 
 
+func test_a_warm_up_cut_short_runs_again() -> void:
+	var scene := Node.new()
+	get_tree().root.add_child(scene)
+	get_tree().current_scene = scene
+	var layer := _loader()
+	layer.down = false
+	layer._stage = 6
+	layer._scene_changed = true
+	layer._process(1.0 / 30.0)
+	var first: ShaderWarmup = layer._warm
+	assert_eq(layer._stage, 3)
+	assert_false(first.finished(), "the warm-up is under way")
+	var town := BuildBudget.begin_play(get_tree(), 1000)  # a far town that builds meanwhile
+	layer.down = true
+	for i: int in 5:
+		layer._process(1.0 / 30.0)
+	assert_null(layer._warm, "minimized: the rest would pass without a picture")
+	layer.down = false
+	layer._process(1.0 / 30.0)
+	assert_eq(layer._stage, 3, "the window is back")
+	assert_true(layer._warm != null and layer._warm != first, "and all of it runs again")
+	assert_eq(BuildBudget.current, town, "the town keeps its budget")
+	BuildBudget.end()
+	get_tree().current_scene = _old
+	scene.free()
+
+
+func test_the_wait_is_not_loading_time() -> void:
+	var layer := _loader()
+	layer._stage = 3
+	layer._shown_ms = Time.get_ticks_msec()
+	layer._build_t0 = layer._shown_ms
+	layer._warm_t0 = layer._shown_ms
+	layer._process(1.0 / 30.0)
+	OS.delay_msec(600)
+	layer.down = false
+	layer._process(1.0 / 30.0)
+	assert_eq(layer._stage, 4)
+	for key: String in ["ready_ms", "build_ms", "warmup_ms"]:
+		assert_between(int(layer.last_load.get(key, -1)), 0, 400, key)
+
+
 func test_the_films_run_through_waits_too() -> void:
 	var layer := _loader()
 	var r := FilmRehearsal.new()
