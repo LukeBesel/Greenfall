@@ -238,6 +238,18 @@ job_walk_sled() {
 	run walk_sled -- --fresh --orbit --no-intro --walk-sled --save-dir=check_exit_sled_$$
 }
 
+job_walk_islet() {
+	# Getting off the sled over a lake must never leave Lumi stuck: the sled comes to him on an
+	# islet, and on the mainland's shore (tools/walk_islet.gd).
+	run walk_islet -- --fresh --orbit --no-intro --orbit-sled=1 --walk-islet --save-dir=check_exit_islet_$$
+	run walk_islet_main -- --fresh --orbit --no-intro --orbit-sled=1 --walk-islet --walk-islet-main --save-dir=check_exit_islet_main_$$
+}
+
+job_baler_spot() {
+	# The auto-baler never lands in a house, in water or on the workbench (tools/baler_spot.gd).
+	run baler_spot -- --fresh --orbit --no-intro --baler-spot --save-dir=check_exit_balerspot_$$
+}
+
 job_old_ledger() {
 	if tools/check_old_ledger_save.sh >screenshots/check_exit_old_ledger.log 2>&1; then  # owner item 105
 		echo "[check_exit] PASS old_ledger_save (a save from mid Ledger arc loads clean and plays on)"
