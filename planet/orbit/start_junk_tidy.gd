@@ -113,7 +113,7 @@ func tidy_cell(c: int) -> int:
 	var f: SphereField = g.field
 	if f.materialized[c] == 0 or f.hex_clean[c] == 1:
 		return 0
-	var r: Array = f.relocate_blocked(c, hl.covered)
+	var r: Array = f.relocate_blocked(c, hl.covered if hl.anything_in(c) else Callable())
 	var n: int = (r[0] as PackedInt32Array).size() + (r[1] as PackedInt32Array).size()
 	if n == 0:
 		return 0

@@ -20,3 +20,43 @@ func test_closer_than_agrees_with_the_measured_gap() -> void:
 			return
 	assert_between(near, 100, 1400, "both answers came up")
 
+
+func _box(world: Node3D, at: Vector3, size: float, ground: bool) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.collision_layer = PhysLayers.WORLD if ground else PhysLayers.PROP
+	if ground:
+		body.add_to_group("ground")
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	(shape.shape as BoxShape3D).size = Vector3.ONE * size
+	body.add_child(shape)
+	world.add_child(body)
+	body.global_position = at
+	return body
+
+
+func test_a_cell_is_empty_only_when_no_spot_in_it_is_covered() -> void:
+	var grid := SphereGrid.for_hex_size(7, 10.0)
+	var cells := SphereCells.new(grid.cell_count())
+	var f := SphereField.new(grid, SphereTerrain.new(grid, 4471), cells, 4471)
+	var c: int = grid.cell_at(Vector3(0.4, 0.6, -0.7).normalized())
+	var world := Node3D.new()
+	add_child_autofree(world)
+	var at: Vector3 = f.terrain.ground(grid.centers[c])
+	var up: Vector3 = at.normalized()
+	_box(world, at - up * 20.0, 40.0, true)
+	_box(world, at + SphereGrid.frame(up).x * 60.0, 2.0, false)
+	await wait_physics_frames(2)
+	var look := HexLeftovers.new()
+	look.field = f
+	look.space = world.get_world_3d().direct_space_state
+	look._ray.collision_mask = PhysLayers.SOLID
+	look._pq.shape = BoxShape3D.new()
+	look._pq.collision_mask = PhysLayers.SOLID
+	(look._pq.shape as BoxShape3D).size = Vector3.ONE * HexLeftovers.BOX_M
+	assert_false(look.anything_in(c), "ground, and a box 60 m away")
+	var rim: Vector3 = at + SphereGrid.frame(up).z * f.hex_size * 0.95
+	_box(world, rim, 1.0, false)
+	await wait_physics_frames(2)
+	assert_true(look.covered(rim), "the box covers its spot")
+	assert_true(look.anything_in(c), "and the cell is not empty")
