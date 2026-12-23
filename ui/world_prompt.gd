@@ -115,9 +115,10 @@ func _font() -> Font:
 
 
 ## [hud2] The size the words and the badge are drawn at: every size here goes through it (the
-## layout, the height, the draw), so a text-size rule only has to change this one place.
+## layout, the height, the draw). Text size (Settings) counts here: ReadableUI cannot reach words
+## that are drawn in code.
 func draw_px() -> int:
-	return px
+	return ReadableUI.size_for(px)
 
 
 ## One line's height: the words or the key badge, whichever is taller.
