@@ -1,5 +1,23 @@
 # QA log (second Claude owns this file)
 
+## Limited boost, and away pay, 23 December 2026
+
+**Limited boost does not slow the first hour.** One scripted run each, same planet, game minutes. The boosting players hold boost on every open stretch longer than 10 m; none bought a Boost Cell.
+
+| Milestone | No boost, `3da44a1a` | Limited boost, `3da44a1a` | Free boost, `66ea2448` |
+|---|---:|---:|---:|
+| West bank done | 40.4 | 41.3 | 40.2 |
+| Base 2 awake | 56.8 | 57.2 | 55.5 |
+| Base 3 awake | 68.4 | 68.1 | 66.7 |
+
+The gaps are inside the noise of single runs. In the first hour cleaning and saving take the time, not walking. The free-boost run stopped twice because the script pressed E at the CD player while still sliding past the workbench, and went on from its last save.
+
+**Away pay (bug hunt, PR 214): no change proposed.** With nine far bases the trade multiplier is 3.5^9 / 3.2, about 24,600, against 164 at the ending with five. Robots Lumi left behind work at half their rate, so 16.9 million in ten minutes for two robots is half of what the same two earn while he is there. The size comes from the trade multiplier, not from being away. After the ending it follows the same easing as idle money. From reading the code and the numbers in PR 214, not from a new run.
+
+**Care package: no change proposed.** The cap of 300 is counted before the trade multiplier, so 400 Glass can add up to about 49,000 cubes on a Verdance with five far bases. One load there sells for 47,000 to 280,000. Capping after the multiplier would leave 300 cubes, which is nothing by then. From reading, not from a run.
+
+**walk_planets** now fails on a doubled robot (PR 220). It ran and passed.
+
 ## Launch run and the two slow spots, 23 December 2026 (branch `team/slow-spots`)
 
 **Planet 1 can be played from a new game to the ending, with nothing blocking it.** Five scripted players, real keys and clicks, no graphics card, no early film (`--no-intro`), planet seed 4471:
