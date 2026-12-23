@@ -270,7 +270,7 @@ Dev hook: `--locale=xx` forces any locale for one run (never saved). The setting
   (`HAUL`, `SKM-1`, stencils). They read as part of the art.
 - Proper names: districts and the planet (`planet/planet_data.gd`), robot names (`robots/fleet.gd`).
 - Developer-only text: logs, `tools/` reports, the Steam status line, store-art renderers.
-- The credits list parsed from `docs/CREDITS.md` (asset names and authors).
+- The Licenses page parsed from `docs/CREDITS.md` (asset names and authors).
 
 ## Steam store languages to aim for first
 
