@@ -1,14 +1,12 @@
 class_name Chapters
 extends RefCounted
-## [chapters] The journey in chapters (data/chapters.json, keyed by planet id), so the player always
+## [chapters] The journey in chapters (data/chapters.json, keyed by planet id, or data/planets/<id>/chapters.json), so the player always
 ## knows which part of it they are in. A chapter starts at a story step (data/objectives.json id)
 ## or a goal (data/goals.json id) and lasts until the next one starts. The card's timeline is the
 ## story chain first, then the goal chain in file order: a step or goal belongs to the last chapter
 ## whose start comes at or before it, so a goal off the main path (one left over from earlier)
 ## belongs to the chapter the card is already in. A planet with no entry has no chapters (-1).
 ## Static: Objectives asks for the chapter of its step, ObjectiveCard shows its label.
-
-const PATH: String = "res://data/chapters.json"
 
 static var _cfg: Dictionary = {}
 static var _story: Array = []
@@ -17,7 +15,7 @@ static var _goals: Array = []
 
 static func cfg() -> Dictionary:
 	if _cfg.is_empty():
-		_cfg = Economy.read_json(PATH)
+		_cfg = PlanetFiles.chapters()
 	return _cfg
 
 

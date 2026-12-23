@@ -68,7 +68,17 @@ func build(p_world: Node3D) -> void:
 		calls_task = BuildBudget.add_task(FaunaNativeSounds.synth_all.bind(calls), "native calls")
 	if BuildBudget.active():
 		await ShaderPreheat.run()
+	if not OrbitPreload.one_at_a_time():
+		var files := JunkLooks.files()
+		for m: String in ["diff", "nor_gl", "arm"]:
+			files.append(AssetLib.TEX_DIR % ["dirt", "dirt", m])
+		for id: String in [CityView.APT, CityView.FAC, "modular_fire_escape"]:
+			files.append(AssetLib.MODEL_DIR % [id, id])
+		for t: String in ["litter_atlas", "litter_normal"]:
+			files.append("res://art/models/junk/%s.png" % t)
+		BuildBudget.ahead(files)
 	var preload_n: int = OrbitPreload.start()  # [orbE] junk models load on threads while the planet builds
+	OrbitPreload.snapshot_ahead()  # beside the planet's survey, which this thread only waits for
 	# The planet: --orbit-planet=<id>, else the saved one, else Verdance. Its size is data (GlobeSpec).
 	var home_pid: String = str(Homeward.planet_def(maxi(Homeward.current_planet(), 0)).get("id", "verdance"))  # [orbD] a new world after an interplanet flight
 	var pid: String = GlobeSpec.current_id() if DevHooks.has("orbit-planet") else str(od.get("planet_id", home_pid))
@@ -274,10 +284,14 @@ func build(p_world: Node3D) -> void:
 	tq = Time.get_ticks_msec()
 	if BuildBudget.active():
 		await BuildBudget.pause("orbit before layers")
+	var juno := JunoHub.new()  # the one button for the map, the robots, the goals, the music and the rest
+	juno.world = w
+	w.add_child(juno)
 	layers = OrbitLayers.attach(self)  # [orbE] sky + day/night, Glim, future layer, survey, system map, photo mode
 	globe.stats["layers_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("orbit layers")
 	await BuildBudget.check("orbit layers")  # [orbE]
+	await LowDetail.join_shadows(w)
 	BuildBudget.span(0.8, 1.0)
 	var tw: int = Time.get_ticks_msec()
 	await OrbitPreload.finish()  # [orbE] models were loading on threads all along; the settle seats them
@@ -288,6 +302,8 @@ func build(p_world: Node3D) -> void:
 	globe.update_centres()
 	var t2: int = Time.get_ticks_msec()
 	globe.defer_fill = BuildBudget.active()  # [v5load] the first ring's junk fills in slices (refresh_junk_async)
+	if BuildBudget.active():
+		globe.junk_view.prepare_async()  # beside the chunks: refresh_junk_async() waits for it
 	await globe.streamer.settle_async(20000, not DevHooks.has("orbit-settle-all"))  # [orbE] near chunks only; the rest streams in
 	BuildBudget.sub(0.4)
 	globe.stats["settle_ms"] = Time.get_ticks_msec() - t2
@@ -298,6 +314,7 @@ func build(p_world: Node3D) -> void:
 	globe.stats["junk_fill_ms"] = Time.get_ticks_msec() - t3
 	BuildBudget.lap("orbit junk fill")
 	await BuildBudget.check("orbit junk")  # [orbE]
+	await ShaderPreheat.finish()
 	Settings.apply_quality_to_tree(w)
 	QualityUpscale.follow()  # after the preset: that switches TAA on, and MetalFX does not go with it
 	day.after_quality(view_mode == "command")
@@ -311,6 +328,10 @@ func build(p_world: Node3D) -> void:
 	w.add_child(dev)
 	if DevHooks.has("perf-split"):
 		w.add_child(PerfSplit.new())
+	if DevHooks.has("tri-split"):  # dev: triangles a group, picture and shadows apart (tools/tri_split.gd)
+		var ts := TriSplit.new()
+		ts.so = self
+		w.add_child(ts)
 	if DevHooks.has("motion-shots"):
 		w.add_child(load("res://tools/motion_shots.gd").new())
 	if not w.get("bot") and DisplayServer.get_name() != "headless":
@@ -499,6 +520,9 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 	var parts := 0
 	if first and by_lumi:
 		parts = HexSalvage.pay(hid)  # [x018] keyed: a rolled-back world does not pay this hex's Parts twice
+		if not quiet:
+			var spot := field.hex_center(hid)
+			CoinFlight.fly_parts(spot + spot.normalized() * 1.2, parts)
 	if not report.is_empty():
 		# Record the actual payment separately from sales. Never pay on return.
 		report["bonus"] = float(report.get("bonus", 0.0)) + bonus.to_float()
@@ -656,6 +680,9 @@ func any_screen_open() -> bool:
 		return false
 	if any_modal_open() or w.get_tree().paused:
 		return true
+	var juno := JunoHub.of(w)
+	if juno and juno.holds_play():
+		return true
 	var film: Variant = w.get("intro")
 	if film is Intro and (film as Intro).busy():  # the opening film: Esc skips it, nothing opens over it
 		return true
@@ -753,6 +780,7 @@ func _build_yard_systems() -> void:
 	BuildBudget.sub(0.4)
 	BuildBudget.lap("yard:_attach_camp")
 	await BuildBudget.check("yard:_attach_camp")  # [v5load]
+	Banter.attach(w)  # Lumi and Juno's rare small talk (story/banter.gd)
 	GlimDirector.attach(w)  # Glim the lantern bot: light, hex scanner, upgrades, looks (systems/glim/)
 	BuildBudget.lap("yard:GlimDirector")
 	await BuildBudget.check("yard:GlimDirector")  # [v5load]
@@ -814,15 +842,23 @@ func _attach_extras() -> void:
 	if ex == null:
 		return
 	if ex.radio:
-		var slot: Array = yard_slot("radio", Radio.POS)
-		ex.radio.global_transform = (slot[0] as Node3D).global_transform * (slot[1] as Transform3D)
-		var reach: Node3D = ex.radio.get("_anchor") as Node3D
-		if reach:
-			reach.global_position = ex.radio.global_position + ex.radio.global_basis.x * 1.0
+		_seat_radio(ex.radio)
 	if ex.nursery:
 		var slot2: Array = yard_slot("nursery", ex.nursery.position)
 		ex.nursery.global_transform = (slot2[0] as Node3D).global_transform * (slot2[1] as Transform3D)
 		ex.nursery.set("center", ex.nursery.global_position)
+
+
+## The radio lies on the deck until the first base upgrade, then stands on its yard anchor.
+func _seat_radio(r: Radio) -> void:
+	var slot: Array = yard_slot("radio", Radio.POS)
+	var low := r.on_floor()
+	if low:
+		slot[1] = Transform3D(Basis(Vector3.UP, deg_to_rad(Radio.FLOOR_YAW)), Radio.FLOOR)
+	r.global_transform = (slot[0] as Node3D).global_transform * (slot[1] as Transform3D)
+	var reach: Node3D = r.get("_anchor") as Node3D
+	if reach:
+		reach.global_position = r.global_position + r.global_basis.x * (0.5 if low else 1.0)
 
 
 ## The Act 3 opener (story/first_seed.gd): the ruined greenhouse with the Settler seed tin, on a free
@@ -1168,11 +1204,7 @@ func reseat_yard() -> void:
 	# [orbB] the CD player, the nursery, the Telescope and the crashed pod follow their anchors too
 	var ex: ExtrasDirector = ExtrasDirector.of(w)
 	if ex and ex.radio:
-		var rs: Array = yard_slot("radio", Radio.POS)
-		ex.radio.global_transform = (rs[0] as Node3D).global_transform * (rs[1] as Transform3D)
-		var rr: Node3D = ex.radio.get("_anchor") as Node3D
-		if rr:
-			rr.global_position = ex.radio.global_position + ex.radio.global_basis.x * 1.0
+		_seat_radio(ex.radio)
 	if ex and ex.nursery:
 		var ns: Array = yard_slot("nursery", ex.nursery.position)
 		ex.nursery.global_transform = (ns[0] as Node3D).global_transform * (ns[1] as Transform3D)
@@ -1196,7 +1228,6 @@ func reseat_yard() -> void:
 # --- Hub and workbench (the start site) ---------------------------------------------------
 
 const BENCH_RANGE: float = 3.2
-const BENCH_CLOSE: float = 15.0  # in the yard: "move closer", not "head back"
 
 
 ## The base: hub.json levels, costs and scrubbers, logic only (the site prefab shows each level).
@@ -1216,6 +1247,11 @@ func _sync_hub_level(l: int) -> void:
 	var sm: SiteManager = globe.site_manager
 	if sm:
 		sm.set_level(0, l)
+	var ex: ExtrasDirector = ExtrasDirector.of(w)
+	if ex and ex.radio and ex.radio.starter and l >= 2 and not ex.radio.is_tidy():
+		_seat_radio(ex.radio)
+		ex.radio.set_built(true, true)
+		EventBus.toast.emit(tr("The radio is by the workbench now, out of the way."), "low")
 
 
 ## The workbench: the start site's "bench" anchor (falls back to the pad centre).
@@ -1246,20 +1282,10 @@ func _build_upgrades() -> void:
 	w.set("upgrades", up)
 
 
-## slice.gd's open_upgrades: only at the bench (Tab elsewhere peeks the key hints).
+## slice.gd's open_upgrades: only at the bench (E; Tab is the map).
 func open_upgrades() -> void:
 	var pm: PauseMenu = w.get("pause_menu")
-	if pm.is_open:
-		return
-	if not near_bench() and not DevHooks.has("open"):
-		var hud: Node = w.get("hud")
-		if hud and hud.has_method("peek_hints"):
-			hud.call("peek_hints")
-		if not GameState.flags.get("bench_hint_seen", false):
-			GameState.flags["bench_hint_seen"] = true
-			var pilot: Patch = w.get("patch")
-			var close := pilot != null and pilot.global_position.distance_to(bench_position()) < BENCH_CLOSE
-			EventBus.toast.emit(tr("Move closer to the workbench.") if close else tr("Upgrades need a workbench. Head back to the base."), "info")
+	if pm.is_open or not (near_bench() or DevHooks.has("open")):
 		return
 	if not Camp.bench_ok() and not DevHooks.has("open"):  # the first E repairs the broken bench
 		var camp: Camp = w.get("camp")
@@ -1384,12 +1410,18 @@ func set_input(on: bool) -> void:
 			cmd.cancel_stroke()
 
 
+## The robots' map: the camera high over the yard, or back behind Lumi.
+func set_command_view(on: bool) -> void:
+	cam.view = "command" if on else "follow"
+	crews.on_view(self)  # [orbC]
+
+
 func on_modal_closed() -> void:
 	set_input(true)
 	crews.on_view(self)  # Return to the free pointer when the map was opened over Command.
 
 
-## A screen that leaves the game running is up: the map (M), the system map, the rocket's list.
+## A screen that leaves the game running is up: the map, the system map, the rocket's list.
 ## They are not in any_modal_open() (story beats and the card keep going behind them), but the
 ## world's hotkeys must not act underneath: the Codex or the workbench opened on top of the map,
 ## the Command view switched behind it, and closing one screen gave the controls back while the
@@ -1404,27 +1436,12 @@ func unhandled_input(event: InputEvent) -> void:
 	var pm: PauseMenu = w.get("pause_menu")
 	if any_screen_open() or overlay_open():
 		return
-	# Keep pause and the flight's own skip available. Opening Command
-	# mid-hop took the chase camera and left movement off on landing.
-	if (sites and sites.hop and sites.hop.flying) or bool(w.get("launching")):
-		if event.is_action_pressed("open_command") or event.is_action_pressed("open_codex") or event.is_action_pressed("open_upgrades"):
-			w.get_viewport().set_input_as_handled()
-			return
-	if event.is_action_pressed("open_codex") and w.get("codex"):
-		open_codex()
+	if event.is_action_pressed("ui_cancel") and cam.view == "command":
+		# [g4pad] B / Esc leaves the Command view, not only the button that opened it.
+		set_command_view(false)
 		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("open_upgrades"):
-		open_upgrades()
-		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("open_command"):
-		cam.view = "follow" if cam.view == "command" else "command"
-		crews.on_view(self)  # [orbC]
-		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_cancel") and cam.view == "command":
-		# [g4pad] B / Esc leaves the Command view (a child opens it by accident with D-pad down
-		# and tried B first; only the same button closed it).
-		cam.view = "follow"
-		crews.on_view(self)
+	elif event.is_action_pressed("ui_cancel") and cam.lens_view:
+		cam.lens_view = false
 		w.get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause"):
 		pm.open_menu()

@@ -77,6 +77,21 @@
       "max_level": 20
     },
     {
+      "id": "boost_cell",
+      "travels": true,
+      "name": "Boost Cell",
+      "tab": "patch",
+      "icon": "speed",
+      "desc": "A bigger boost charge. Lumi boosts for longer before it runs out.",
+      "stat": "boost_seconds",
+      "mode": "add",
+      "amount": 2.5,
+      "unit": " s",
+      "base_cost": 75,
+      "growth": 2.0,
+      "max_level": 6
+    },
+    {
       "id": "carry_stack",
       "travels": true,
       "name": "Carry Stack",

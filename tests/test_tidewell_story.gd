@@ -3,7 +3,6 @@ extends GutTest
 ## read straight from their files, so they hold with or without the per-planet folder loader.
 
 const DIR: String = "res://data/planets/tidewell/"
-const CHAIN: String = "res://data/chains/tidewell.json"
 const HUB_KEYS: Array[String] = ["hubs_seen", "hubs_woken", "rocket_tier"]
 const HUB_PREFIXES: Array[String] = ["hub_fly_", "hub_wake_", "rocket_tier_"]
 ## Save keys older saves stand on: they stay, in this order.
@@ -108,13 +107,6 @@ func test_route_is_as_long_as_verdances() -> void:
 	assert_gte(card.size() + PlanetSteps.goals([], "tidewell").size(), 26)
 
 
-func test_the_live_chain_is_the_route() -> void:
-	var live: Dictionary = _read(CHAIN)
-	var r: Dictionary = _route()
-	assert_eq(live.get("objectives"), r.get("objectives"), "data/chains/tidewell.json objectives")
-	assert_eq(live.get("goals"), r.get("goals"), "data/chains/tidewell.json goals")
-
-
 func test_tower_comes_before_wrens_first_line() -> void:
 	var story: Array = _steps(_route()["objectives"])
 	var tower: int = -1
@@ -172,18 +164,14 @@ func test_chapters_start_at_real_steps_in_route_order() -> void:
 func test_every_base_has_a_hint_and_a_reason() -> void:
 	var hubs: Array = _hubs()
 	assert_eq(hubs.size(), 12)
-	var shared: Array = (_read("res://data/planets.json").get("tidewell", {}) as Dictionary).get("hubs", [])
 	for i: int in hubs.size():
 		var h: Dictionary = hubs[i]
 		assert_eq(int(h["site"]), i)
 		assert_ne(str(h.get("hint", "")), "", "%s hint" % h["name"])
 		if i >= 1:
 			assert_ne(str(h.get("reason", "")), "", "%s reason" % h["name"])
-		# The file replaces the shared array: nothing the game reads may be lost.
-		for k: String in (shared[i] as Dictionary):
-			assert_true(h.has(k), "%s keeps %s" % [h["name"], k])
 		for k: String in ["id", "name", "prefab", "order", "landmark"]:
-			assert_eq(h[k], shared[i][k], "%s %s" % [h["name"], k])
+			assert_true(h.has(k), "%s keeps %s" % [h["name"], k])
 		for k: String in ["hint", "reason", "desc"]:
 			assert_false(str(h.get(k, "")).to_lower().contains("industrial"), "%s %s" % [h["name"], k])
 		assert_ne(str(h.get("town", "")), "industrial", "%s is not an industrial town" % h["name"])

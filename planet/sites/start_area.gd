@@ -87,6 +87,7 @@ static func big_things(g: OrbitPlanet, w: Node) -> PackedStringArray:
 
 ## Visible props in the start area whose node path matches a "junk_look" word: [[name, site-local
 ## pos, size m]], a multimesh per instance. With --hex-audit-props every visible mesh over 0.6 m.
+## The yard's own litter ("local_salvage", QuaySalvage) is left out: the scoop takes it bit by bit.
 static func junk_props(g: OrbitPlanet, w: Node) -> Array:
 	var words: Array = cfg().get("junk_look", [])
 	var dump: bool = DevHooks.has("hex-audit-props")
@@ -94,7 +95,7 @@ static func junk_props(g: OrbitPlanet, w: Node) -> Array:
 	var out: Array = []
 	for n: Node in w.find_children("*", "GeometryInstance3D", true, false):
 		var gi := n as GeometryInstance3D
-		if not gi.is_visible_in_tree():
+		if not gi.is_visible_in_tree() or _is_local_salvage(gi):
 			continue
 		var nm: String = _path(gi)
 		var hit: bool = dump
@@ -110,8 +111,13 @@ static func junk_props(g: OrbitPlanet, w: Node) -> Array:
 				continue
 			var la: AABB = mm.mesh.get_aabb()
 			var cnt: int = mm.visible_instance_count if mm.visible_instance_count >= 0 else mm.instance_count
+			var pool := gi.get_parent() as InstancePool
+			var placed: Array[Transform3D] = []
+			if pool:
+				placed = pool.placed(mm)
+				cnt = placed.size()
 			for k: int in mini(cnt, 50000):
-				var t: Transform3D = gi.global_transform * mm.get_instance_transform(k)
+				var t: Transform3D = gi.global_transform * (placed[k] if pool else mm.get_instance_transform(k))
 				if t.basis.get_scale().length() < 0.01:
 					continue
 				var lp: Vector3 = inv * t.origin
@@ -125,6 +131,14 @@ static func junk_props(g: OrbitPlanet, w: Node) -> Array:
 			if inside_local(lp2.x, lp2.z) and sz2 > (0.3 if dump else 0.6) and sz2 < 30.0:
 				out.append([nm, lp2, sz2])
 	return out
+
+
+static func _is_local_salvage(n: Node) -> bool:
+	while n:
+		if n.is_in_group("local_salvage"):
+			return true
+		n = n.get_parent()
+	return false
 
 
 static func _path(n: Node) -> String:

@@ -312,9 +312,23 @@ func _bay_start(bay: BotBay, hub: int, at: Vector3) -> Vector3:
 func spawn_kit(type_id: String, p_name: String) -> Dictionary:
 	if crew == null or type_id == "finder" or not Economy.robots.has(type_id):
 		return {}
-	var u: Dictionary = crew.spawn(type_id, tier_of(type_id), crew.depot_of(crew.hub_cell), crew.hub_cell, p_name, join_crew(type_id))
+	var at: int = crew.depot_of(crew.hub_cell)
+	var u: Dictionary = crew.spawn(type_id, tier_of(type_id), at, crew.hub_cell, p_name, join_crew(type_id), _kit_spot(at))
 	crew.greet(u)
 	return u
+
+
+## Where the next robot of the arrival crew waits: rings of six round the trash bin, KIT_GAP_M apart
+## (they all stood inside one another on one spot, and rolled off in one direction).
+const KIT_GAP_M: float = 2.6
+
+
+func _kit_spot(cell: int) -> Vector3:
+	var k: int = crew.units.size()
+	var ring: int = k / 6 + 1
+	var c: Vector3 = crew.grid.centers[cell]
+	var side: Vector3 = SphereMath.any_perpendicular(c).rotated(c, (k % 6 + (ring % 2) * 0.5) / 6.0 * TAU)
+	return SphereMath.advance(c, side, ring * KIT_GAP_M / crew.surface.radius)[0]
 
 
 ## Multibots per job at the base Lumi is at (the allocation board).

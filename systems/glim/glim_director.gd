@@ -3,7 +3,7 @@ extends Node
 ## [buddy] Wires Glim into a district (one call from scenes/slice.gd): keeps his body (GlimBot)
 ## beside Lumi once he's repaired, runs the hex
 ## scanner (GlimScan: tap glim_scan = F / LT; auto-pulse from the Auto-Scan track), the Tidy Tug
-## magnet for tiny pieces, and opens the Glim panel (hold glim_scan; ui/glim_panel.gd).
+## magnet for tiny pieces, and opens the Glim panel (a page of Juno's button; ui/glim_panel.gd).
 ## Dev hooks:
 ##   --glim                 Glim is already found
 ##   --glim-tiers=light:2,scan:3,auto:1,magnet:1   set upgrade tiers (implies --glim)
@@ -19,7 +19,6 @@ extends Node
 signal guide_spoke(text: String)
 
 const GuideVoice := preload("res://systems/glim/glim_guide.gd")
-const HOLD_OPEN_S: float = 0.45
 ## [v4calm] Owner item 43: Glim is a little helper bot who followed Lumi and clung to the pod in the
 ## fall. Until he's repaired (the workbench Build entry "Repair Glim", data/camp.json builds.glim)
 ## he hangs on the crashed pod, dark (STUCK_NAME, a broken GlimBot on the pod). Buying the repair
@@ -382,7 +381,8 @@ func _show_hat_find(id: String, center: Vector3) -> void:
 func _blocked() -> bool:
 	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 		return true
-	if panel and panel.is_open:
+	var juno := JunoHub.of(world)
+	if (panel and panel.is_open) or (juno and juno.is_open):
 		return true
 	var intro: Node = world.get("intro")
 	if intro and intro.has_method("busy") and bool(intro.call("busy")):
@@ -492,27 +492,27 @@ func _process(delta: float) -> void:
 		_mag_t = 0.0
 
 
-func _input_poll(delta: float) -> void:
+func _input_poll(_delta: float) -> void:
 	if world.get("bot") != null or _blocked():
-		# A press that is still down when the panel (or a menu) shuts is spent: the F that closed
-		# the panel scanned on its release, and F still held after Esc opened the panel again.
+		# A press that is still down when a menu shuts is spent: it must not scan on its release.
 		_hold = -2.0 if Input.is_action_pressed("glim_scan") else -1.0
 		return
 	if Input.is_action_pressed("glim_scan"):
 		if _hold == -1.0:
 			_hold = 0.0
-		elif _hold >= 0.0:
-			_hold += delta
-			if _hold >= HOLD_OPEN_S:
-				_hold = -2.0  # consumed until release
-				panel.open_panel()
 	else:
-		if _hold >= 0.0 and _hold < HOLD_OPEN_S and _cooldown <= 0.0:
-			do_scan(true)
-		elif _hold >= 0.0 and _cooldown > 0.0:
-			Audio.play("buzz", 1.6, -16.0)
-			Refuse.say(tr("Juno is still scanning. Try again in a moment."))  # [v9d] say why
+		if _hold >= 0.0:
+			ask_scan()
 		_hold = -1.0
+
+
+## A scan the player asked for (Juno's Scan tab, or the old key).
+func ask_scan() -> void:
+	if _cooldown <= 0.0:
+		do_scan(true)
+	else:
+		Audio.play("buzz", 1.6, -16.0)
+		Refuse.say(tr("Juno is still scanning. Try again in a moment."))  # [v9d] say why
 
 
 ## [v4calm] Before the repair: the Build entry opens once the signal tower stands (the objective

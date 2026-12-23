@@ -1,6 +1,6 @@
 {
-	"_doc": "Scrap beetles (planet/sites/scrap_beetles.gd). one_in: one dirty hex in this many can hold a beetle. look_m / not_nearer_m: a beetle turns up between these distances from Lumi, leave_m: it is let go when Lumi is further than this. first_wait_s / wait_s: play time before the first beetle and between two (from, to), so they stay an event every few minutes; missed_wait_s: after one Lumi never touched. yard_clear_m: never this near a base's centre. fit_m: the free space (wide, high, long) one needs, spot_rings_m: how far from the hex centre a free spot is looked for. notice_m, notice_s: how near Lumi wakes it and how long it rears up before it walks. walk_mps must stay under Lumi's 4.6. leash_m: how far from its home it will go. bump_m: how near it comes to bump, push_mps: the shove, back_s: how long it keeps away after a bump, bumps: how many before it goes home, rest_s: then it leaves Lumi alone. spill_share / spill_max / spill_pieces_max: the loose junk one bump shakes out of the chest (share of the load, volume, most pieces lying about); it can be scooped up again. far_from_m: from this distance to the camera the light mesh is shown. shoes: the four corners under each shoe, left rear, middle, front, then right, in metres from that leg's hinge: they keep the feet on the ground.",
-	"reward_parts": 5,
+	"_doc": "Scrap beetles (planet/sites/scrap_beetles.gd). reward_cubes: what one pays, times the trade multiplier (cubes, never Parts). one_in: one dirty hex in this many can hold a beetle. look_m / not_nearer_m: a beetle turns up between these distances from Lumi, leave_m: it is let go when Lumi is further than this. first_wait_s / wait_s: play time before the first beetle and between two (from, to), so they stay an event every few minutes; missed_wait_s: after one Lumi never touched. yard_clear_m: never this near a base's centre. fit_m: the free space (wide, high, long) one needs, spot_rings_m: how far from the hex centre a free spot is looked for. notice_m, notice_s: how near Lumi wakes it and how long it rears up before it walks. walk_mps must stay under Lumi's 4.6. leash_m: how far from its home it will go. bump_m: how near it comes to bump, push_mps: the shove, back_s: how long it keeps away after a bump, bumps: how many before it goes home, rest_s: then it leaves Lumi alone, trips: sent home this many times with no tin thrown at it, it folds away. spill_share / spill_max / spill_pieces_max: the loose junk one bump shakes out of the chest (share of the load, volume, most pieces lying about); it can be scooped up again. mid_from_m / far_from_m: from these distances to the camera the middle and the light mesh are shown. shoes: the four corners under each shoe, left rear, middle, front, then right, in metres from that leg's hinge: they keep the feet on the ground.",
+	"reward_cubes": 100,
 	"hits": 2,
 	"toss_range_m": 18.0,
 	"toss_s": 0.45,
@@ -25,9 +25,11 @@
 	"back_s": 4.0,
 	"bumps": 2,
 	"rest_s": 30.0,
+	"trips": 3,
 	"spill_share": 0.08,
 	"spill_max": 0.9,
 	"spill_pieces_max": 5,
+	"mid_from_m": 8.0,
 	"far_from_m": 18.0,
 	"shoes": [
 		[[-0.2989, -0.431, -0.1765], [-0.3611, -0.431, -0.0635], [-0.4916, -0.431, -0.1353], [-0.4294, -0.431, -0.2483]],

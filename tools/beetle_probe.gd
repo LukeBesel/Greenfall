@@ -5,11 +5,14 @@ extends SceneTree
 ##                        with the real move input and his own speed; prints whether a beetle shows
 ##   --beetle-roam=6      then walks on for that many minutes across dirty land and counts new beetles
 ##   --beetle-shots=DIR   (rendered) saves pictures of a beetle noticing, chasing and bumping
+##   --beetle-clip=DIR    (rendered, with --fixed-fps 12) saves every frame of one meeting as the player
+##                        sees it: the tell, the chase, the bump, two tins, the reward
 ## Duck-typed on purpose: a -s script is parsed before the game's classes and autoloads exist.
 
 const BACK_M := 150.0
 const APART_M := 120.0
 const TOWN_M := 220.0
+const CLIP_FPS := 12.0  # run with --fixed-fps 12
 
 var _budget: Script
 var _seen := false
@@ -18,6 +21,8 @@ var _done := false
 var _places := 8
 var _roam_min := 0.0
 var _shots := ""
+var _clip := ""
+var _clip_n := 0
 var _so: Node
 var _lumi: Node3D
 var _bugs: Node3D
@@ -33,6 +38,8 @@ func _initialize() -> void:
 			_roam_min = float(a.get_slice("=", 1))
 		elif a.begins_with("--beetle-shots="):
 			_shots = a.get_slice("=", 1)
+		elif a.begins_with("--beetle-clip="):
+			_clip = a.get_slice("=", 1)
 	change_scene_to_file.call_deferred(str(ProjectSettings.get_setting("application/run/main_scene")))
 
 
@@ -62,7 +69,9 @@ func _run() -> void:
 		print("[beetle] FAIL no ScrapBeetles node")
 		_done = true
 		return
-	if _shots != "":
+	if _clip != "":
+		await _take_clip()
+	elif _shots != "":
 		await _take_shots()
 	else:
 		_stick = load("res://planet/sphere/sphere_auto_input.gd").new()
@@ -275,6 +284,57 @@ func _take_shots() -> void:
 	await _frames(6)
 	await _shoot("7_paid")
 	print("[beetle] shots saved, beetle gone: %s" % str(int(_bugs.get("cell")) < 0))
+
+
+## Lumi stands near a beetle with some junk in the chest and waits for it, then throws twice.
+func _take_clip() -> void:
+	var hold: RefCounted = load("res://planet/sphere/sphere_auto_input.gd").new(Vector3.ZERO)
+	_lumi.set("input", hold)
+	if not await _call_beetle():
+		print("[beetle] FAIL no beetle to film")
+		return
+	var at: Vector3 = _bugs.global_position
+	var way := (_lumi.global_position - at).normalized()
+	_stand(_ground(at + way * 17.0), at)
+	_lumi.get("compartment").add("metal", 8.0)
+	await _frames(90)
+	await _film(1.0)
+	_stand(_ground(at + way * 12.5), at)
+	await _film_until(func() -> bool: return int(_bugs.get("bumps")) > 0, 20.0)
+	await _film(3.0)
+	hold.set("scoop", true)
+	await _film_until(func() -> bool: return int(_bugs.get("cell")) < 0, 12.0)
+	hold.set("scoop", false)
+	await _film(2.0)
+	print("[beetle] clip saved: %d frames, beetle gone: %s" % [_clip_n, str(int(_bugs.get("cell")) < 0)])
+
+
+## Lumi near a place where one may live, and the wait skipped. True when one turned up.
+func _call_beetle() -> bool:
+	for id: int in _pick_places():
+		var goal := _centre(id)
+		var side := goal.normalized().cross(Vector3.UP).normalized()
+		_stand(_ground(goal + side * 28.0), goal)
+		await _frames(150)
+		_bugs.call("skip_wait")
+		await _frames(120)
+		if int(_bugs.get("cell")) >= 0:
+			return true
+	return false
+
+
+func _film(secs: float) -> void:
+	await _film_until(func() -> bool: return false, secs)
+
+
+func _film_until(done: Callable, most_s: float) -> void:
+	for i: int in int(most_s * CLIP_FPS):
+		await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_jpg(_clip.path_join("f%04d.jpg" % _clip_n), 0.9)
+		_clip_n += 1
+		if done.call():
+			return
 
 
 func _until(mood: int) -> void:

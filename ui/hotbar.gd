@@ -392,6 +392,12 @@ func _draw_level(cx: float, y: float, top: float) -> void:
 			tint = Color("ff8871")
 		_readout(cx + 83.0, y, thermo.readout(), 14, tint)
 		_gauge(cx + 34.0, y + 9.0, thermo.load_fraction, tint)
+	elif patch and patch.boost_charge.needs_gauge():
+		# The boost charge, only while it is in use or refilling (same slot as heat and the Core).
+		var bc: BoostCharge = patch.boost_charge
+		var btint := Color("ff8871") if bc.dry else CYAN
+		_readout(cx + 83.0, y, tr("BOOST %d%%") % int(floor(bc.charge * 100.0 + 0.001)), 14, btint)
+		_gauge(cx + 34.0, y + 9.0, bc.charge, btint)
 	elif _core >= 0.0:
 		var charge := tr("CORE %d%%") % int(floor(_core * 100.0 + 0.001))
 		var col := CORE_COL.lerp(Color.WHITE, 0.45 * clampf(_core_t / 3.0, 0.0, 1.0))

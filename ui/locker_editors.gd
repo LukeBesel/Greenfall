@@ -67,6 +67,8 @@ class BotEditor extends VBoxContainer:
 			return ""
 		var label := tr(str(Economy.robots[_type].get("name", _type)))
 		var mark := Economy.tier_name(fleet.tier_of(_type) if fleet else 0)
+		if fleet == null or fleet.tier_of(_type) == 0:
+			return mark + "   ·   " + tr("Too rusty to paint until %s") % Economy.tier_name(1)
 		return mark + "   ·   " + tr("Every %s wears this") % label
 
 	func refresh_types() -> void:
@@ -151,6 +153,7 @@ static func _locked_look(cat: String, id: String, goal: String, type_id: String,
 
 
 static func _owned_look(fleet: Fleet, type_id: String, tier: int, cat: String, id: String, title: String, worn: bool, desc: String = "") -> Dictionary:
+	tier = maxi(tier, 1)  # garbage can't be painted: a colour is shown as it will look after the first upgrade
 	var slot := "livery" if cat == "paint" else cat
 	var change := {}
 	change[slot] = id

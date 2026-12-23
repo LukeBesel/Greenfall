@@ -2,6 +2,19 @@
 
 Where to change things without reading the code. One section per area.
 
+## The Museum
+
+| To change | Edit |
+|---|---|
+| What it costs | `data/museum.json` `cost` (Cubes and Parts only) |
+| Which find stands where | `data/museum.json` `rows`: the plinths from the door to the back wall, at most 8 to a row. A find no row names joins the last one |
+| A new collectible | An entry in `exhibits` (see the kinds in `systems/museum.gd` `progress`). A new keepsake in `data/treasures.json`, curiosity, trinket or CD gets its place by itself; a trinket also needs a small model in `systems/museum_small.gd` `SHAPES` |
+| The building | `systems/museum_hall.gd` |
+| When WREN mentions it, how long the goal card offers it | `systems/museum_guide.gd` |
+
+Pictures without loading a planet: `tools/museum_preview.tscn` (its header has the command). The whole way from the
+ending to a built hall: `--fresh --orbit --no-intro --walk-museum --museum-guide --save-dir=walk_museum`.
+
 ## Hubs: what each town is for (v6hubs)
 
 Everything about a planet's hubs is in `data/planets.json`, under the planet's id.
@@ -72,7 +85,7 @@ What a file with no entry gets is `"defaults"` in the same file.
 |---|---|
 | Quiet between songs (seconds, shortest and longest) | `gap_s` |
 | Quiet after loading a save | `first_gap_s` |
-| The first song: the CD in the junk by the start pad (no song before it; found = that song plays and the radio, N, opens) | `first_cd.song`, `first_cd.planet` |
+| The first song: the CD in the junk by the start pad (no song before it; found = that song plays and the radio, J, opens) | `first_cd.song`, `first_cd.planet` |
 | After the first CD every song may come up at random (true), or only the found ones (false) | `shuffle_all` |
 | How often the main theme is picked (0 to 1). It still never plays twice in a row | `main_share` |
 | Which song is the main theme (first on the title screen) | `main_theme` |
@@ -130,6 +143,7 @@ street lights (`lights:`) got gaps too; they only show up later in a run.
 | At most N of one sound at once | `variety.max_voices` (chime 2, sparkle 3, fanfare 1, ding 2; `_default` for every other sound, none now) |
 | The least random pitch spread of a sound | `variety.pitch_spread` (0.05 = +-5%) |
 | Roots the scoop's rising combo ladder starts on (one per combo) | `variety.ladder_roots` (semitones) |
+| The sound beds of Ochre, Tidewell, Rime and Anvil (recordings in `audio/planets/<planet>/`, mixed by `tools/build_planet_sounds.py`) | `planets.<id>.ambience`: `loops` (the planet's wind, sea or machinery: level while ruined, once restored), `events` (far creaks, bells, ice), `min_gap_s`; `life.loops` (the ground round Lumi: `dirty`, `green`, and under his hover ring `moving` / `moving_land` / `moving_water`), `life.events` (wildlife on green ground), `life.travel_speed` |
 | How often birds call: the shared gap, per species, per minute | `wildlife.gap_s.call`, `wildlife.species_gap_s`, `wildlife.calls_per_min` |
 | Birds thin out while Lumi stands still | `wildlife.still_after_s`, `still_full_s`, `still_mult` |
 | A bird answering itself once (a short phrase, then silence) | `wildlife.phrase`: `sound: [chance, shortest s, longest s]` |
