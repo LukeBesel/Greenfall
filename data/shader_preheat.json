@@ -799,7 +799,8 @@
 		"res://systems/camp/bin_fire.gdshader",
 		"res://systems/glim/glim_display.gdshader",
 		"res://systems/glim/glim_enamel.gdshader",
-		"res://systems/glim/glim_lift.gdshader"
+		"res://systems/glim/glim_lift.gdshader",
+		"res://art/shaders/old_road.gdshader"
 	],
 	"title_codes": [],
 	"title_materials": [
