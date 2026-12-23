@@ -2576,12 +2576,23 @@ func _pet_prompt(a: Animal) -> String:
 func _pet_enabled(a: Animal) -> bool:
 	if a.state == St.LEAVE or a.state == St.PET:
 		return false
+	return not _work_here()
+
+
+## Whether E has something else to do here that is no entry of its own (SliceOrbit.try_interact):
+## the workbench, the seed tin, the compost press or a memory shard.
+func _work_here() -> bool:
 	if world.has_method("near_bench") and bool(world.call("near_bench")):
-		return false
+		return true
+	var at: Vector3 = _w(_lumi_pos)  # [orbB] a world point
 	var fs: Node = world.get("first_seed")
-	if fs and fs.has_method("near_tin") and bool(fs.call("near_tin", _w(_lumi_pos))):  # [orbB] a world point
-		return false
-	return true
+	if fs and fs.has_method("near_tin") and bool(fs.call("near_tin", at)):
+		return true
+	var press: Node = world.get("composter")
+	if press and press.has_method("near") and bool(press.call("near", at)):
+		return true
+	var shards: Node = world.get("shards")
+	return shards != null and shards.has_method("nearby") and int(shards.call("nearby", at)) >= 0
 
 
 ## E on a cat: it sits up, leans in and gives a soft mew; a heart rises. Third time: it adopts you.
@@ -2628,7 +2639,8 @@ func _setup_feeding() -> void:
 	_feed_anchor.position = Vector3(0, -1000, 0)
 	var ints: Node = world.get("interactables")
 	if ints:
-		ints.call("register", _feed_anchor, FEED_REACH, func() -> String: return tr("E   scatter crumbs for the birds"), feed, func() -> bool: return _feed_target != null and _feed_cool <= 0.0)
+		var e: Dictionary = ints.call("register", _feed_anchor, FEED_REACH, func() -> String: return tr("E   scatter crumbs for the birds"), feed, func() -> bool: return _feed_target != null and _feed_cool <= 0.0 and not _work_here())
+		e["low"] = true  # pigeons round a build spot or the rocket never take E from it, as the cats
 
 
 func _feed_tick(delta: float) -> void:
