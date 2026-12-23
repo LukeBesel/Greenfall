@@ -216,75 +216,75 @@ msgstr ""
 msgid "Paddle 1"
 msgstr ""
 
-#: autoload/Settings.gd:837
+#: autoload/Settings.gd:841
 msgid "LMB"
 msgstr ""
 
-#: autoload/Settings.gd:838
+#: autoload/Settings.gd:842
 msgid "RMB"
 msgstr ""
 
-#: autoload/Settings.gd:839
+#: autoload/Settings.gd:843
 msgid "MMB"
 msgstr ""
 
-#: autoload/Settings.gd:840
+#: autoload/Settings.gd:844
 msgid "Wheel up"
 msgstr ""
 
-#: autoload/Settings.gd:841
+#: autoload/Settings.gd:845
 msgid "Wheel down"
 msgstr ""
 
-#: autoload/Settings.gd:842
+#: autoload/Settings.gd:846
 msgid "Mouse %d"
 msgstr ""
 
-#: autoload/Settings.gd:844 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:848 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr ""
 
-#: autoload/Settings.gd:849
+#: autoload/Settings.gd:853
 msgid "LS left"
 msgstr ""
 
-#: autoload/Settings.gd:849
+#: autoload/Settings.gd:853
 msgid "LS right"
 msgstr ""
 
-#: autoload/Settings.gd:850
+#: autoload/Settings.gd:854
 msgid "LS up"
 msgstr ""
 
-#: autoload/Settings.gd:850
+#: autoload/Settings.gd:854
 msgid "LS down"
 msgstr ""
 
-#: autoload/Settings.gd:851
+#: autoload/Settings.gd:855
 msgid "RS left"
 msgstr ""
 
-#: autoload/Settings.gd:851
+#: autoload/Settings.gd:855
 msgid "RS right"
 msgstr ""
 
-#: autoload/Settings.gd:852
+#: autoload/Settings.gd:856
 msgid "RS up"
 msgstr ""
 
-#: autoload/Settings.gd:852
+#: autoload/Settings.gd:856
 msgid "RS down"
 msgstr ""
 
-#: autoload/Settings.gd:889
+#: autoload/Settings.gd:893
 msgid "Right-click"
 msgstr ""
 
-#: autoload/Settings.gd:893
+#: autoload/Settings.gd:897
 msgid "Bale"
 msgstr ""
 
-#: autoload/Settings.gd:894
+#: autoload/Settings.gd:898
 msgid "%s or %s"
 msgstr ""
 
@@ -560,7 +560,7 @@ msgstr ""
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr ""
 
-#: fauna/fauna.gd:2953 ui/subtitles.gd:855
+#: fauna/fauna.gd:2953 ui/subtitles.gd:858
 msgid "New sighting: %s. It's in the Codex now."
 msgstr ""
 
@@ -1536,7 +1536,7 @@ msgstr ""
 msgid "WATER"
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:120 systems/camp/yard_builds.gd:104
+#: robots/fabricator/bot_fabricator.gd:120 systems/camp/yard_builds.gd:104 data/banter.json:moments[evenings].beats[2].lumi
 msgid "Not yet."
 msgstr ""
 
@@ -1799,7 +1799,7 @@ msgid "Dirty"
 msgstr ""
 
 #: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:262 ui/hud.gd:664
-#: ui/settings_panel.gd:989 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
+#: ui/settings_panel.gd:991 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr ""
 
@@ -2132,11 +2132,11 @@ msgstr ""
 msgid "E   Open the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1249
+#: scenes/slice_orbit.gd:1250
 msgid "The radio is by the workbench now, out of the way."
 msgstr ""
 
-#: scenes/slice_orbit.gd:1383 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1384 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
@@ -2991,7 +2991,7 @@ msgstr ""
 msgid "Stack another bale or sell at the scale."
 msgstr ""
 
-#: story/objectives.gd:3756 ui/settings_panel.gd:964
+#: story/objectives.gd:3756 ui/settings_panel.gd:966
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
@@ -3336,7 +3336,7 @@ msgstr ""
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr ""
 
-#: systems/achievements.gd:264 ui/subtitles.gd:853
+#: systems/achievements.gd:264 ui/subtitles.gd:856
 msgid "Achievement: %s. %s"
 msgstr ""
 
@@ -4082,7 +4082,7 @@ msgid "Low"
 msgstr ""
 
 #: systems/quality_detect.gd:151 ui/settings_panel.gd:344 ui/settings_panel.gd:461
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Medium"
 msgstr ""
 
@@ -5404,14 +5404,14 @@ msgstr ""
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:98
 #: ui/bench_lists.gd:109 ui/bench_lists.gd:118 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:862
+#: ui/settings_panel.gd:864
 msgid "On"
 msgstr ""
 
 #: ui/bench_bots.gd:693 ui/bench_lists.gd:97 ui/bench_lists.gd:109
 #: ui/bench_lists.gd:118 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:862
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:864
 msgid "Off"
 msgstr ""
 
@@ -5441,7 +5441,7 @@ msgid "This base"
 msgstr ""
 
 #: ui/bench_lists.gd:15 ui/juno_hub.gd:394 ui/photo_mode.gd:389
-#: ui/photo_mode.gd:416 ui/settings_panel.gd:989 ui/tunes_picker.gd:327
+#: ui/photo_mode.gd:416 ui/settings_panel.gd:991 ui/tunes_picker.gd:327
 #: ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr ""
@@ -8603,128 +8603,136 @@ msgid "Show control hints"
 msgstr ""
 
 #: ui/settings_panel.gd:726
+msgid "Lumi and Juno's chats"
+msgstr ""
+
+#: ui/settings_panel.gd:727
+msgid "Now and then they share a thought. Just for fun."
+msgstr ""
+
+#: ui/settings_panel.gd:728
 msgid "HUD"
 msgstr ""
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgctxt "HUD mode"
 msgid "Full"
 msgstr ""
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgid "Minimal"
 msgstr ""
 
-#: ui/settings_panel.gd:726
+#: ui/settings_panel.gd:728
 msgid "Hidden"
 msgstr ""
 
-#: ui/settings_panel.gd:727
+#: ui/settings_panel.gd:729
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr ""
 
-#: ui/settings_panel.gd:734
+#: ui/settings_panel.gd:736
 msgid "Text"
 msgstr ""
 
-#: ui/settings_panel.gd:739
+#: ui/settings_panel.gd:741
 msgid "Text size"
 msgstr ""
 
-#: ui/settings_panel.gd:740
+#: ui/settings_panel.gd:742
 msgid "Larger text everywhere: menus, HUD, cards and subtitles."
 msgstr ""
 
-#: ui/settings_panel.gd:746
+#: ui/settings_panel.gd:748
 msgid "Interface scale"
 msgstr ""
 
-#: ui/settings_panel.gd:748
+#: ui/settings_panel.gd:750
 msgid "Size of menus, HUD and subtitles."
 msgstr ""
 
-#: ui/settings_panel.gd:749 ui/settings_panel.gd:750
+#: ui/settings_panel.gd:751 ui/settings_panel.gd:752
 msgid "Subtitles"
 msgstr ""
 
-#: ui/settings_panel.gd:751
+#: ui/settings_panel.gd:753
 msgid "WREN's lines and story captions, with the speaker's name."
 msgstr ""
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Subtitle size"
 msgstr ""
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Small"
 msgstr ""
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Large"
 msgstr ""
 
-#: ui/settings_panel.gd:752
+#: ui/settings_panel.gd:754
 msgid "Extra large"
 msgstr ""
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Subtitle backing"
 msgstr ""
 
-#: ui/settings_panel.gd:754 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: ui/settings_panel.gd:756 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
 #: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
 msgid "None"
 msgstr ""
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Soft"
 msgstr ""
 
-#: ui/settings_panel.gd:754
+#: ui/settings_panel.gd:756
 msgid "Solid"
 msgstr ""
 
-#: ui/settings_panel.gd:755
+#: ui/settings_panel.gd:757
 msgid "The dark band behind subtitle text."
 msgstr ""
 
-#: ui/settings_panel.gd:757
+#: ui/settings_panel.gd:759
 msgid "Colour"
 msgstr ""
 
-#: ui/settings_panel.gd:758
+#: ui/settings_panel.gd:760
 msgid "Colour-blind mode"
 msgstr ""
 
-#: ui/settings_panel.gd:759
+#: ui/settings_panel.gd:761
 msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
 msgstr ""
 
-#: ui/settings_panel.gd:761
+#: ui/settings_panel.gd:763
 msgid "Motion"
 msgstr ""
 
-#: ui/settings_panel.gd:762
+#: ui/settings_panel.gd:764
 msgid "Reduced motion"
 msgstr ""
 
-#: ui/settings_panel.gd:763
+#: ui/settings_panel.gd:765
 msgid "No screen flashes, shaking or flicker; a steadier camera."
 msgstr ""
 
-#: ui/settings_panel.gd:764
+#: ui/settings_panel.gd:766
 msgid "Camera shake"
 msgstr ""
 
-#: ui/settings_panel.gd:960
+#: ui/settings_panel.gd:962
 msgid "WREN"
 msgstr ""
 
-#: ui/settings_panel.gd:989
+#: ui/settings_panel.gd:991
 msgid "Next step"
 msgstr ""
 
-#: ui/settings_panel.gd:989
+#: ui/settings_panel.gd:991
 msgid "Can't / danger"
 msgstr ""
 
@@ -10130,6 +10138,730 @@ msgstr ""
 
 #: data/anvil_route.json:objectives[anvil_restore].desc data/planets/anvil/route.json:objectives[anvil_restore].desc
 msgid "Finish the marked hexes. We need all five worlds clean to fly home."
+msgstr ""
+
+#: data/banter.json:moments[nine_lefts].beats[0].lumi
+msgid "Nine boots so far. All left."
+msgstr ""
+
+#: data/banter.json:moments[nine_lefts].beats[1].juno
+msgid "So the right ones got away."
+msgstr ""
+
+#: data/banter.json:moments[nine_lefts].beats[2].lumi
+msgid "Good for them."
+msgstr ""
+
+#: data/banter.json:moments[cleaner].beats[0].juno
+msgid "Someone threw away eleven bottles of cleaner."
+msgstr ""
+
+#: data/banter.json:moments[cleaner].beats[1].lumi
+msgid "Empty?"
+msgstr ""
+
+#: data/banter.json:moments[cleaner].beats[2].juno
+msgid "Full."
+msgstr ""
+
+#: data/banter.json:moments[cleaner].beats[3].lumi
+msgid "That explains a lot."
+msgstr ""
+
+#: data/banter.json:moments[shoes].beats[0].lumi
+msgid "I don't have feet. Why do I keep finding shoes?"
+msgstr ""
+
+#: data/banter.json:moments[sofas].beats[0].lumi
+msgid "I was built to water seedlings. Nobody mentioned sofas."
+msgstr ""
+
+#: data/banter.json:moments[fridge].beats[0].lumi
+msgid "A fridge. Don't open it. Don't open it."
+msgstr ""
+
+#: data/banter.json:moments[fridge].beats[1].lumi
+msgid "I opened it."
+msgstr ""
+
+#: data/banter.json:moments[eleven_metres].beats[0].juno
+msgid "I've mapped everything within ten metres."
+msgstr ""
+
+#: data/banter.json:moments[eleven_metres].beats[1].lumi
+msgid "What's at eleven?"
+msgstr ""
+
+#: data/banter.json:moments[eleven_metres].beats[2].juno
+msgid "Trash. But that's a guess."
+msgstr ""
+
+#: data/banter.json:moments[outside_pod].beats[0].juno
+msgid "You know you rode inside the pod?"
+msgstr ""
+
+#: data/banter.json:moments[outside_pod].beats[1].lumi
+msgid "Yes."
+msgstr ""
+
+#: data/banter.json:moments[outside_pod].beats[2].juno
+msgid "I rode on the outside."
+msgstr ""
+
+#: data/banter.json:moments[outside_pod].beats[3].lumi
+msgid "You never mentioned it."
+msgstr ""
+
+#: data/banter.json:moments[outside_pod].beats[4].juno
+msgid "I'm mentioning it."
+msgstr ""
+
+#: data/banter.json:moments[count].beats[0].juno
+msgid "I counted all the trash we have left."
+msgstr ""
+
+#: data/banter.json:moments[count].beats[1].lumi
+msgid "And?"
+msgstr ""
+
+#: data/banter.json:moments[count].beats[2].juno
+msgid "Let's talk about something else."
+msgstr ""
+
+#: data/banter.json:moments[plan].beats[0].juno
+msgid "What's the plan for today?"
+msgstr ""
+
+#: data/banter.json:moments[plan].beats[1].lumi
+msgid "Pick it up."
+msgstr ""
+
+#: data/banter.json:moments[plan].beats[2].juno
+msgid "And tomorrow?"
+msgstr ""
+
+#: data/banter.json:moments[plan].beats[3].lumi
+msgid "Pick up the rest."
+msgstr ""
+
+#: data/banter.json:moments[humming].beats[0].juno
+msgid "You're humming again."
+msgstr ""
+
+#: data/banter.json:moments[humming].beats[1].lumi
+msgid "I'm not."
+msgstr ""
+
+#: data/banter.json:moments[humming].beats[2].juno
+msgid "It's the chorus now."
+msgstr ""
+
+#: data/banter.json:moments[crumb].beats[0].lumi
+msgid "There's a crumb in my chest. I can feel it rolling."
+msgstr ""
+
+#: data/banter.json:moments[bins].beats[0].juno
+msgid "Do you ever just think about bins?"
+msgstr ""
+
+#: data/banter.json:moments[bins].beats[1].lumi
+msgid "Every day."
+msgstr ""
+
+#: data/banter.json:moments[bins].beats[2].juno
+msgid "Good. I thought it was only me."
+msgstr ""
+
+#: data/banter.json:moments[sit_down].beats[0].juno
+msgid "What will you do when it's all clean?"
+msgstr ""
+
+#: data/banter.json:moments[sit_down].beats[1].lumi
+msgid "Sit down."
+msgstr ""
+
+#: data/banter.json:moments[sit_down].beats[2].juno
+msgid "You can't sit down."
+msgstr ""
+
+#: data/banter.json:moments[sit_down].beats[3].lumi
+msgid "I'll have time to learn."
+msgstr ""
+
+#: data/banter.json:moments[morale].beats[0].juno
+msgid "I carry things too, you know."
+msgstr ""
+
+#: data/banter.json:moments[morale].beats[1].lumi
+msgid "What do you carry?"
+msgstr ""
+
+#: data/banter.json:moments[morale].beats[2].juno
+msgid "Morale."
+msgstr ""
+
+#: data/banter.json:moments[shortcut].beats[0].juno
+msgid "I know a short cut."
+msgstr ""
+
+#: data/banter.json:moments[shortcut].beats[1].lumi
+msgid "You said that last time."
+msgstr ""
+
+#: data/banter.json:moments[shortcut].beats[2].juno
+msgid "It was short. It just went somewhere else."
+msgstr ""
+
+#: data/banter.json:moments[suspect_a_city].beats[0].lumi
+msgid "There was a street under here."
+msgstr ""
+
+#: data/banter.json:moments[suspect_a_city].beats[1].juno
+msgid "There's a street under all of it."
+msgstr ""
+
+#: data/banter.json:moments[suspect_a_city].beats[2].juno
+msgid "I'm starting to suspect a city."
+msgstr ""
+
+#: data/banter.json:moments[pigeon].beats[0].juno
+msgid "A pigeon looked at our clean street and moved in."
+msgstr ""
+
+#: data/banter.json:moments[pigeon].beats[1].lumi
+msgid "Did it say thank you?"
+msgstr ""
+
+#: data/banter.json:moments[pigeon].beats[2].juno
+msgid "Yes. On your head."
+msgstr ""
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[0].juno
+msgid "What does a full chest feel like?"
+msgstr ""
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[1].lumi
+msgid "Heavy. And a bit fizzy."
+msgstr ""
+
+#: data/banter.json:moments[heavy_and_fizzy].beats[2].juno
+msgid "That's the batteries."
+msgstr ""
+
+#: data/banter.json:moments[soup].beats[0].juno
+msgid "That microwave still has someone's soup in it."
+msgstr ""
+
+#: data/banter.json:moments[soup].beats[1].lumi
+msgid "Is it still good?"
+msgstr ""
+
+#: data/banter.json:moments[soup].beats[2].juno
+msgid "It waved at me."
+msgstr ""
+
+#: data/banter.json:moments[updates].beats[0].juno
+msgid "This laptop wants to install some updates."
+msgstr ""
+
+#: data/banter.json:moments[updates].beats[1].lumi
+msgid "How many?"
+msgstr ""
+
+#: data/banter.json:moments[updates].beats[2].juno
+msgid "All of them."
+msgstr ""
+
+#: data/banter.json:moments[gerald].beats[0].lumi
+msgid "I have to stop giving the tyres names."
+msgstr ""
+
+#: data/banter.json:moments[gerald].beats[1].lumi
+msgid "Goodbye, Gerald."
+msgstr ""
+
+#: data/banter.json:moments[football].beats[0].lumi
+msgid "Someone kicked this and went home for dinner."
+msgstr ""
+
+#: data/banter.json:moments[football].beats[1].lumi
+msgid "It must be my turn by now."
+msgstr ""
+
+#: data/banter.json:moments[best_before].beats[0].juno
+msgid "This says 'best before', and then it's rubbed off."
+msgstr ""
+
+#: data/banter.json:moments[best_before].beats[1].lumi
+msgid "Before what?"
+msgstr ""
+
+#: data/banter.json:moments[best_before].beats[2].juno
+msgid "Before us, I think."
+msgstr ""
+
+#: data/banter.json:moments[message].beats[0].juno
+msgid "All these bottles, and not one message."
+msgstr ""
+
+#: data/banter.json:moments[message].beats[1].lumi
+msgid "This one has a spider in it."
+msgstr ""
+
+#: data/banter.json:moments[message].beats[2].juno
+msgid "Did it write anything?"
+msgstr ""
+
+#: data/banter.json:moments[this_way_up].beats[0].juno
+msgid "The box says 'this way up'."
+msgstr ""
+
+#: data/banter.json:moments[this_way_up].beats[1].lumi
+msgid "It's upside down."
+msgstr ""
+
+#: data/banter.json:moments[this_way_up].beats[2].juno
+msgid "Or we are. The box sounds very sure."
+msgstr ""
+
+#: data/banter.json:moments[gloves].beats[0].lumi
+msgid "Gardening gloves! Now I only need a garden. And hands."
+msgstr ""
+
+#: data/banter.json:moments[spoon].beats[0].lumi
+msgid "I found a nice spoon."
+msgstr ""
+
+#: data/banter.json:moments[spoon].beats[1].juno
+msgid "That's trash."
+msgstr ""
+
+#: data/banter.json:moments[spoon].beats[2].lumi
+msgid "It's a nice spoon."
+msgstr ""
+
+#: data/banter.json:moments[spoon].beats[3].juno
+msgid "Keep the spoon."
+msgstr ""
+
+#: data/banter.json:moments[lantern].beats[0].juno
+msgid "Don't be afraid of the dark. I'm a lantern."
+msgstr ""
+
+#: data/banter.json:moments[lantern].beats[1].lumi
+msgid "I'm not afraid."
+msgstr ""
+
+#: data/banter.json:moments[lantern].beats[2].juno
+msgid "I'll stay close anyway. For you."
+msgstr ""
+
+#: data/banter.json:moments[bag].beats[0].lumi
+msgid "Something moved over there."
+msgstr ""
+
+#: data/banter.json:moments[bag].beats[1].juno
+msgid "It's a bag."
+msgstr ""
+
+#: data/banter.json:moments[bag].beats[2].lumi
+msgid "It looked at me."
+msgstr ""
+
+#: data/banter.json:moments[bag].beats[3].juno
+msgid "Then say good evening."
+msgstr ""
+
+#: data/banter.json:moments[something_on_your_face].beats[0].juno
+msgid "Do you think WREN can see us from up there?"
+msgstr ""
+
+#: data/banter.json:moments[something_on_your_face].beats[1].lumi
+msgid "He sees everything."
+msgstr ""
+
+#: data/banter.json:moments[something_on_your_face].beats[2].juno
+msgid "Then you should know there's jam on your face."
+msgstr ""
+
+#: data/banter.json:moments[resting_or_thinking].beats[0].juno
+msgid "Are we resting or thinking?"
+msgstr ""
+
+#: data/banter.json:moments[resting_or_thinking].beats[1].lumi
+msgid "Which one looks better?"
+msgstr ""
+
+#: data/banter.json:moments[resting_or_thinking].beats[2].juno
+msgid "Thinking."
+msgstr ""
+
+#: data/banter.json:moments[resting_or_thinking].beats[3].lumi
+msgid "Then we're thinking."
+msgstr ""
+
+#: data/banter.json:moments[not_going_anywhere].beats[0].juno
+msgid "Take your time. The trash isn't going anywhere."
+msgstr ""
+
+#: data/banter.json:moments[not_going_anywhere].beats[1].lumi
+msgid "That's the whole problem."
+msgstr ""
+
+#: data/banter.json:moments[grow_something].beats[0].lumi
+msgid "If I stand still long enough, something might grow on me."
+msgstr ""
+
+#: data/banter.json:moments[supervising].beats[0].lumi
+msgid "Don't mind me. I'm supervising."
+msgstr ""
+
+#: data/banter.json:moments[look_busy].beats[0].juno
+msgid "The crew works faster when you look busy."
+msgstr ""
+
+#: data/banter.json:moments[look_busy].beats[1].lumi
+msgid "I am busy."
+msgstr ""
+
+#: data/banter.json:moments[look_busy].beats[2].juno
+msgid "I said look."
+msgstr ""
+
+#: data/banter.json:moments[sweep_song].beats[0].juno
+msgid "This song makes me want to sweep."
+msgstr ""
+
+#: data/banter.json:moments[sweep_song].beats[1].lumi
+msgid "You don't have a broom."
+msgstr ""
+
+#: data/banter.json:moments[sweep_song].beats[2].juno
+msgid "Don't ruin it."
+msgstr ""
+
+#: data/banter.json:moments[dancing].beats[0].lumi
+msgid "My fin is moving by itself."
+msgstr ""
+
+#: data/banter.json:moments[dancing].beats[1].juno
+msgid "That's called dancing."
+msgstr ""
+
+#: data/banter.json:moments[dancing].beats[2].lumi
+msgid "Should I get it fixed?"
+msgstr ""
+
+#: data/banter.json:moments[dancing].beats[3].juno
+msgid "Never."
+msgstr ""
+
+#: data/banter.json:moments[proud_scoopie].beats[0].juno
+msgid "Scoopie made a bale, then just stood there looking at it."
+msgstr ""
+
+#: data/banter.json:moments[proud_scoopie].beats[1].lumi
+msgid "I do that."
+msgstr ""
+
+#: data/banter.json:moments[reversing].beats[0].juno
+msgid "The Haul Bug beeps when it backs up."
+msgstr ""
+
+#: data/banter.json:moments[reversing].beats[1].lumi
+msgid "That's for safety."
+msgstr ""
+
+#: data/banter.json:moments[reversing].beats[2].juno
+msgid "It was going forwards."
+msgstr ""
+
+#: data/banter.json:moments[evenings].beats[0].juno
+msgid "The new robot hasn't stopped since we switched it on."
+msgstr ""
+
+#: data/banter.json:moments[evenings].beats[1].juno
+msgid "Should we tell it about evenings?"
+msgstr ""
+
+#: data/banter.json:moments[float_higher].beats[0].juno
+msgid "This one's clean!"
+msgstr ""
+
+#: data/banter.json:moments[float_higher].beats[1].lumi
+msgid "Don't touch it."
+msgstr ""
+
+#: data/banter.json:moments[float_higher].beats[2].juno
+msgid "I'm floating."
+msgstr ""
+
+#: data/banter.json:moments[float_higher].beats[3].lumi
+msgid "Float higher."
+msgstr ""
+
+#: data/banter.json:moments[corners].beats[0].lumi
+msgid "Look at those corners."
+msgstr ""
+
+#: data/banter.json:moments[corners].beats[1].juno
+msgid "A minute ago that was a toaster."
+msgstr ""
+
+#: data/banter.json:moments[corners].beats[2].lumi
+msgid "Now it's a toaster with corners."
+msgstr ""
+
+#: data/banter.json:moments[taller].beats[0].juno
+msgid "New upgrade! Do you feel different?"
+msgstr ""
+
+#: data/banter.json:moments[taller].beats[1].lumi
+msgid "Taller."
+msgstr ""
+
+#: data/banter.json:moments[taller].beats[2].juno
+msgid "You're not taller."
+msgstr ""
+
+#: data/banter.json:moments[taller].beats[3].lumi
+msgid "I feel taller."
+msgstr ""
+
+#: data/banter.json:moments[practice].beats[0].juno
+msgid "What are you jumping for?"
+msgstr ""
+
+#: data/banter.json:moments[practice].beats[1].lumi
+msgid "Practice."
+msgstr ""
+
+#: data/banter.json:moments[practice].beats[2].juno
+msgid "Practice for what?"
+msgstr ""
+
+#: data/banter.json:moments[practice].beats[3].lumi
+msgid "Jumping."
+msgstr ""
+
+#: data/banter.json:moments[checking_the_insides].beats[0].juno
+msgid "You had your eyes shut the whole flight."
+msgstr ""
+
+#: data/banter.json:moments[checking_the_insides].beats[1].lumi
+msgid "I was checking the insides."
+msgstr ""
+
+#: data/banter.json:moments[only_said_up].beats[0].juno
+msgid "To be fair, the rocket did go up."
+msgstr ""
+
+#: data/banter.json:moments[only_said_up].beats[1].lumi
+msgid "And then?"
+msgstr ""
+
+#: data/banter.json:moments[only_said_up].beats[2].juno
+msgid "I only said up."
+msgstr ""
+
+#: data/banter.json:moments[good_landing].beats[0].juno
+msgid "Good landing."
+msgstr ""
+
+#: data/banter.json:moments[good_landing].beats[1].lumi
+msgid "We crashed."
+msgstr ""
+
+#: data/banter.json:moments[good_landing].beats[2].juno
+msgid "And look how well we stopped."
+msgstr ""
+
+#: data/banter.json:moments[all_clean].beats[0].lumi
+msgid "The rain washed me. I'm clean!"
+msgstr ""
+
+#: data/banter.json:moments[all_clean].beats[1].juno
+msgid "Give it a minute."
+msgstr ""
+
+#: data/banter.json:moments[wet_trash].beats[0].lumi
+msgid "Does wet trash count double?"
+msgstr ""
+
+#: data/banter.json:moments[wet_trash].beats[1].juno
+msgid "Only when you lift it."
+msgstr ""
+
+#: data/banter.json:moments[hiccups].beats[0].juno
+msgid "Do robots get hiccups from eating too fast?"
+msgstr ""
+
+#: data/banter.json:moments[hiccups].beats[1].lumi
+msgid "Robots don't eat."
+msgstr ""
+
+#: data/banter.json:moments[hiccups].beats[2].juno
+msgid "You eat all day."
+msgstr ""
+
+#: data/banter.json:moments[duck_report].beats[0].juno
+msgid "That duck has been on guard for three hundred years."
+msgstr ""
+
+#: data/banter.json:moments[duck_report].beats[1].lumi
+msgid "Has it reported anything?"
+msgstr ""
+
+#: data/banter.json:moments[duck_report].beats[2].juno
+msgid "Only us."
+msgstr ""
+
+#: data/banter.json:moments[outrank].beats[0].lumi
+msgid "They saluted. Do I outrank a gnome?"
+msgstr ""
+
+#: data/banter.json:moments[outrank].beats[1].juno
+msgid "You outrank four of them."
+msgstr ""
+
+#: data/banter.json:moments[gus].beats[0].juno
+msgid "I'm racing Gus to the corner."
+msgstr ""
+
+#: data/banter.json:moments[gus].beats[1].lumi
+msgid "Who's winning?"
+msgstr ""
+
+#: data/banter.json:moments[gus].beats[2].juno
+msgid "It's early."
+msgstr ""
+
+#: data/banter.json:moments[dry_floor].beats[0].lumi
+msgid "'Wet floor.' It's been dry for three hundred years."
+msgstr ""
+
+#: data/banter.json:moments[dry_floor].beats[1].juno
+msgid "So the sign works."
+msgstr ""
+
+#: data/banter.json:moments[confetti].beats[0].juno
+msgid "The forecast says confetti."
+msgstr ""
+
+#: data/banter.json:moments[confetti].beats[1].lumi
+msgid "Should I bring something?"
+msgstr ""
+
+#: data/banter.json:moments[confetti].beats[2].juno
+msgid "A broom."
+msgstr ""
+
+#: data/banter.json:moments[first_place].beats[0].lumi
+msgid "First place. It was the only one in the contest."
+msgstr ""
+
+#: data/banter.json:moments[first_place].beats[1].juno
+msgid "It still looked nervous."
+msgstr ""
+
+#: data/banter.json:moments[one_sock].beats[0].juno
+msgid "One sock found."
+msgstr ""
+
+#: data/banter.json:moments[one_sock].beats[1].lumi
+msgid "One to go."
+msgstr ""
+
+#: data/banter.json:moments[one_sock].beats[2].juno
+msgid "It's a big planet, Lumi."
+msgstr ""
+
+#: data/banter.json:moments[employee].beats[0].lumi
+msgid "Employee of the month. What does it do that I don't?"
+msgstr ""
+
+#: data/banter.json:moments[employee].beats[1].juno
+msgid "Nothing. But it does it all day."
+msgstr ""
+
+#: data/banter.json:moments[on_hold].beats[0].juno
+msgid "Four hundred and twelve years on hold."
+msgstr ""
+
+#: data/banter.json:moments[on_hold].beats[1].lumi
+msgid "We could wait."
+msgstr ""
+
+#: data/banter.json:moments[on_hold].beats[2].juno
+msgid "We could not."
+msgstr ""
+
+#: data/banter.json:moments[popcorn].beats[0].lumi
+msgid "Three hundred year old popcorn."
+msgstr ""
+
+#: data/banter.json:moments[popcorn].beats[1].juno
+msgid "Don't."
+msgstr ""
+
+#: data/banter.json:moments[popcorn].beats[2].lumi
+msgid "I wasn't going to."
+msgstr ""
+
+#: data/banter.json:moments[popcorn].beats[3].juno
+msgid "Your chest is open."
+msgstr ""
+
+#: data/banter.json:moments[counting_us].beats[0].juno
+msgid "That camera is counting us."
+msgstr ""
+
+#: data/banter.json:moments[counting_us].beats[1].lumi
+msgid "How many are we?"
+msgstr ""
+
+#: data/banter.json:moments[counting_us].beats[2].juno
+msgid "Two. It checked twice."
+msgstr ""
+
+#: data/banter.json:moments[fizz].beats[0].juno
+msgid "The last can of FIZZ in the world. Don't shake it."
+msgstr ""
+
+#: data/banter.json:moments[fizz].beats[1].lumi
+msgid "I hover. Everything gets shaken."
+msgstr ""
+
+#: data/banter.json:moments[who_would_play].beats[0].juno
+msgid "It's a game about a little robot who cleans up a city."
+msgstr ""
+
+#: data/banter.json:moments[who_would_play].beats[1].lumi
+msgid "Who would play that?"
+msgstr ""
+
+#: data/banter.json:moments[biscuit].beats[0].juno
+msgid "Biscuit likes you more than me."
+msgstr ""
+
+#: data/banter.json:moments[biscuit].beats[1].lumi
+msgid "You shone a light in his face."
+msgstr ""
+
+#: data/banter.json:moments[biscuit].beats[2].juno
+msgid "I was saying hello."
+msgstr ""
+
+#: data/banter.json:moments[breathing].beats[0].juno
+msgid "When you poked that tower, I stopped breathing."
+msgstr ""
+
+#: data/banter.json:moments[breathing].beats[1].lumi
+msgid "You don't breathe."
+msgstr ""
+
+#: data/banter.json:moments[breathing].beats[2].juno
+msgid "Well, not now."
 msgstr ""
 
 #: data/bloom.json:milestones[first_meadow].desc
