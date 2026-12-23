@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 # Ochre's finish film must leave the world as it found it however it ends: watched to the end,
 # skipped at the first moment, in the middle, in the last fade, or paused and then skipped.
-# Each case is a headless run of the real game on Ochre at 100% clean (needs the film hook in
-# systems/homeward_director.gd, /workspace/shared_patches/finish.patch until it is merged). The
-# film compares what it could disturb before and after itself ("same world") and prints the end
+# Each case is a headless run of the real game on Ochre at 100% clean. The film compares what it could disturb before and after itself ("same world") and prints the end
 # state; every case must print the same end state and reach the game's own "restored" report.
 # The game keeps running under the film and writes notes of its own in that time, so the first
 # case is a run with no film at all: a film case may only show notes that run shows too.
