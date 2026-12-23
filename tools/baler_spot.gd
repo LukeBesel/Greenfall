@@ -36,30 +36,40 @@ static func run_dev(so: SliceOrbit) -> void:
 	var done: int = 0
 	var bad: int = 0
 	var tries: int = 0
-	for target: int in [8, 12, 16, 20, 25, 30, 40, 50, 60, 80, 100, 130, 160, 200, 250, 300, 400]:
+	for target: int in [8, 12, 16, 20, 25, 30, 40, 50, 60, 80, 100, 130, 160, 200, 250, 300, 400, cells.size()]:
 		if target > cells.size():
-			break
+			continue
 		while done < target:
 			field.force_clean(int(cells[done][1]))
 			done += 1
-		var lp2: Vector3 = st.frontier_pos()
-		var gp: Vector3 = so.globe.terrain.ground(st.to_global(lp2).normalized())
-		var why: String = reach.why(gp.normalized())
 		tries += 1
-		var sl: Vector3 = (sm.sites[0]["transform"] as Transform3D).affine_inverse() * gp
-		var hits: Array = []
-		var q := PhysicsShapeQueryParameters3D.new()
-		var box := BoxShape3D.new()
-		box.size = Vector3(1.6, 1.6, 1.6)
-		q.shape = box
-		q.collision_mask = PhysLayers.SOLID
-		q.transform = Transform3D(SphereMath.basis_from_up_fwd(gp.normalized(), st.global_basis.z), gp + gp.normalized() * 1.2)
-		for hit: Dictionary in (w as Node3D).get_world_3d().direct_space_state.intersect_shape(q, 6):
-			var co: Object = hit.get("collider")
-			if co is Node and not (co as Node).is_in_group("ground"):
-				hits.append(str((co as Node).get_path()).right(70))
-		if why != "" or not hits.is_empty():
+		if not _check(so, st, reach, "cleaned nearest %d cells%s" % [target, " (the whole region)" if target == cells.size() else ""]):
 			bad += 1
-		print("[baler-spot] cleaned nearest %d cells: baler would land at stations-local (%.1f, %.1f) = site (%.1f, %.1f): %s; solids in a 1.6 m box there: %s" % [target, lp2.x, lp2.z, sl.x, sl.z, "ok" if why == "" else "BAD (" + why + ")", str(hits)])
 	print("[baler-spot] %d of %d landings on non-walkable ground" % [bad, tries])
 	tree.quit(0 if bad == 0 else 1)
+
+
+## One landing: where Stations would put the press now, and what stands there. True when open.
+static func _check(so: SliceOrbit, st: Stations, reach: TargetReach, what: String) -> bool:
+	var sm: SiteManager = so.globe.site_manager
+	var lp2: Vector3 = st.frontier_pos()
+	var gp: Vector3 = so.globe.terrain.ground(st.to_global(lp2).normalized())
+	var why: String = reach.why(gp.normalized())
+	var sl: Vector3 = (sm.sites[0]["transform"] as Transform3D).affine_inverse() * gp
+	var hits: Array = []
+	var q := PhysicsShapeQueryParameters3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(1.6, 1.6, 1.6)
+	q.shape = box
+	q.collision_mask = PhysLayers.SOLID
+	q.transform = Transform3D(SphereMath.basis_from_up_fwd(gp.normalized(), st.global_basis.z), gp + gp.normalized() * 1.2)
+	for hit: Dictionary in (so.w as Node3D).get_world_3d().direct_space_state.intersect_shape(q, 6):
+		var co: Object = hit.get("collider")
+		if co is Node and not (co as Node).is_in_group("ground"):
+			hits.append(str((co as Node).get_path()).right(70))
+	var bench: Vector3 = (sm.sites[0]["transform"] as Transform3D).affine_inverse() * (so.call("yard_point", "bench") as Vector3)
+	var by_bench: float = Vector2(sl.x - bench.x, sl.z - bench.z).length()
+	var ok: bool = why == "" and hits.is_empty() and by_bench > 6.0
+	print("[baler-spot] %s: baler would land at stations-local (%.1f, %.1f) = site (%.1f, %.1f), %.1f m from the workbench: %s; solids in a 1.6 m box there: %s" % [what, lp2.x, lp2.z, sl.x, sl.z, by_bench,
+		"ok" if ok else "BAD (%s)" % (why if why != "" else ("on the yard's machines" if by_bench <= 6.0 else "solid")), str(hits)])
+	return ok

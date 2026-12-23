@@ -479,9 +479,10 @@ func _frontier_on_globe() -> Vector3:
 		var w: float = 1.0 - field.removed_fraction(id)
 		c += to_local(field.hex_center(id)) * w
 		wsum += w
-	if wsum <= 0.0:
-		return DEMO_BALER_POS
-	c /= wsum
+	# Nothing left to clean here: beside the yard (c stays at its centre). The flat game's spare
+	# spot (DEMO_BALER_POS) is the home workbench on the globe: the press landed on top of it.
+	if wsum > 0.0:
+		c /= wsum
 	var cands: Array = []  # [distance to the junk front squared, Stations-local spot]
 	for id: int in reg:
 		if field.is_water(id) or not field.is_clean(id) or field.hex_hub[id] == 2:
@@ -492,9 +493,11 @@ func _frontier_on_globe() -> Vector3:
 		cands.append([lp.distance_squared_to(c), lp])
 	var reach: TargetReach = TargetReach.for_world(world, true, self)  # the press itself is no obstacle to its own spot
 	var best: Vector3 = Stations.pick_open(cands, func(lp: Vector3) -> bool: return _baler_fits(reach, lp))
-	if best == Vector3.INF:
+	if best == Vector3.INF:  # no clean hex is open: the nearest open ground to a spot just outside the yard
 		var dir: Vector3 = Vector3(c.x, 0, c.z).normalized()
-		return dir * 16.0 if dir != Vector3.ZERO else DEMO_BALER_POS
+		best = (dir if dir != Vector3.ZERO else Vector3.FORWARD) * 16.0
+		if reach != null:
+			best = to_local(reach.open_spot(to_global(best)))
 	return Vector3(best.x, 0.0, best.z)
 
 
