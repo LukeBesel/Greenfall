@@ -100,6 +100,8 @@ var _fading_out: bool = false
 var _path: String = ""
 var _stage: int = 0  # 0 idle, 1 threaded load, 2 instancing, 3 warm-up, 4 fade out
 var _ahead: bool = false  # _make_ahead() is not done yet
+var _bar_from: float = 0.2  # where the bar stands when the scene starts to build
+const AHEAD_BAR: float = 0.4  # _make_ahead()'s share of it
 var _threaded: bool = false  # [v12load] the scene file loads on loader threads (not headless: BuildBudget.threads_ok)
 var _t: float = 0.0
 var _shown_ms: int = 0
@@ -234,6 +236,7 @@ func goto(path: String) -> void:
 	_last_frame_us = 0
 	shown = 0.0
 	target = 0.03
+	_bar_from = 0.2
 	_scene_changed = false
 	_tip = randi()
 	_orbit_a = 0.0
@@ -258,13 +261,16 @@ func goto(path: String) -> void:
 	_threaded = BuildBudget.threads_ok()
 	# The title and game scenes each reference a single script. Load it on
 	# the scene worker. A nested request leaks a RefCounted on first load in 4.7.
-	var err: int = ResourceLoader.load_threaded_request(path, "PackedScene", false) if _threaded else OK
+	# While the game's scripts compile, a worker that opened its scene would only wait for them, and
+	# ShaderPreheat for that worker: _make_ahead() asks for it afterwards.
+	var ahead: bool = _threaded and path.ends_with("slice.tscn") and not Later.done()
+	var err: int = ResourceLoader.load_threaded_request(path, "PackedScene", false) if _threaded and not ahead else OK
 	if err != OK:
 		push_warning("[loader] threaded request failed for %s (%d), loading directly" % [path, err])
 		_threaded = false
 	if not _threaded:
 		_stage = 2
-	elif path.ends_with("slice.tscn") and not Later.done():
+	elif ahead:
 		_make_ahead()
 	print("[loader] loading %s" % path)
 	BuildBudget.step("before this load")
@@ -277,6 +283,10 @@ func _make_ahead() -> void:
 	BuildBudget.begin(get_tree())
 	await TitleAhead.while_waiting(planet_id)
 	BuildBudget.end()
+	_bar_from = maxf(0.2, target)
+	if ResourceLoader.load_threaded_request(_path, "PackedScene", false) != OK:
+		_threaded = false
+		_stage = 2
 	_ahead = false
 
 
@@ -459,11 +469,12 @@ func _process(delta: float) -> void:
 	match _stage:
 		1:
 			var prog: Array = []
-			var st: int = ResourceLoader.load_threaded_get_status(_path, prog)
+			var st: int = ResourceLoader.THREAD_LOAD_IN_PROGRESS if _ahead else ResourceLoader.load_threaded_get_status(_path, prog)
 			if prog.size() > 0:
 				target = maxf(target, 0.04 + 0.14 * float(prog[0]))
 			if _ahead:
-				pass
+				if BuildBudget.active():
+					target = maxf(target, lerpf(0.04, AHEAD_BAR, BuildBudget.current.progress()))
 			elif st == ResourceLoader.THREAD_LOAD_LOADED and _alpha >= 1.0:
 				_stage = 2
 				target = maxf(target, 0.18)
@@ -495,7 +506,7 @@ func _process(delta: float) -> void:
 				_load_failed(err)
 		6:
 			if _scene_changed and get_tree().current_scene != null and _still_building():
-				target = maxf(target, 0.2 + 0.65 * BuildBudget.current.progress())
+				target = maxf(target, lerpf(_bar_from, 0.85, BuildBudget.current.progress()))
 			elif _scene_changed and get_tree().current_scene != null:
 				BuildBudget.end()
 				_stage = 3

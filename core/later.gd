@@ -8,8 +8,10 @@ class_name Later
 ##   Later.of("res://systems/bloom.gd").milestones()      the script itself: static functions, constants, new()
 ##   Later.peek("res://systems/perf_bench.gd", &"active")  a static variable, null while nothing has loaded the script
 ##   Later.is_a(node, &"Patch")                            `node is Patch`
-## The order: autoload/FirstPicture.gd compiles the autoloads and the menu, then starts TITLE. Once the
-## title is up, or a game is asked for, ui/loading_screen.gd starts the game's (start_game()).
+## The order: autoload/FirstPicture.gd compiles the autoloads and the menu, then starts TITLE. The game's
+## follow when the title is up (ui/loading_screen.gd, start_game()), or at once where that is safe (_early()).
+## They compile on a thread of their own, not on one of Godot's workers: ShaderPreheat goes on when it has seen
+## every worker idle, and one that compiles for 20 s would hold it up as long.
 
 const TITLE: String = "res://ui/title_cast.gd"
 const GAME: String = "res://scenes/slice.gd"
@@ -26,6 +28,7 @@ static var _in: Dictionary[String, bool] = {}  # compiled before what compiles n
 static var _busy: bool = false  # for the other threads
 static var _known: Dictionary[String, Resource] = {}  # what the main thread has used, held too: some of it is asked for often
 static var _t0: int = 0
+static var _thread: Thread
 ## Tests: as on a title whose own scripts are in, and the game's not. of() then notes who was asked for, and
 ## waits for nothing.
 enum {NO, COMPILING, NOT_ASKED_FOR}
@@ -123,7 +126,13 @@ static func _ask() -> void:
 		if ResourceLoader.has_cached(path):  # nothing compiles at this moment
 			_in[path] = true
 	_t0 = Time.get_ticks_msec()
-	ResourceLoader.load_threaded_request(_line[0], "", false)
+	_thread = Thread.new()
+	if _thread.start(_compile.bind(_line[0])) != OK:
+		_thread = null  # done() compiles it
+
+
+static func _compile(path: String) -> Resource:
+	return load(path)
 
 
 ## True when nothing compiles any more. The loading screen asks every frame.
@@ -132,16 +141,44 @@ static func done() -> bool:
 		return pretend == NOT_ASKED_FOR
 	if _line.is_empty():
 		return true
-	if ResourceLoader.load_threaded_get_status(_line[0]) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	if _thread and _thread.is_alive():
 		return false
-	_held.append(ResourceLoader.load_threaded_get(_line[0]))
+	_held.append(_thread.wait_to_finish() if _thread else load(_line[0]))
+	_thread = null
 	print("[scripts] %s compiled in %d ms, at %d ms" % [_line[0].get_file(), Time.get_ticks_msec() - _t0, Time.get_ticks_msec()])
+	var was: String = _line[0]
 	_line.remove_at(0)
+	if _line.is_empty() and was == TITLE and _early():
+		start_game()
+		return _line.is_empty()
 	if _line.is_empty():
 		_busy = false
 		return true
 	_ask()
 	return false
+
+
+## May the game's scripts compile while the title is still being built? They open shaders. With a higher preset's
+## effects the title's first frame touches every shader there is, and no thread may be making one then
+## (ShaderPreheat.run()). And two processor threads have no room for it.
+static func _early() -> bool:
+	return Settings.quality == Settings.Quality.LOW and OS.get_processor_count() > 2
+
+
+## The game quits while scripts still compile. A thread that is left alone crashes the exit, and it can't be
+## stopped, so the window goes at once and the rest of the script is waited for out of sight.
+static func leave() -> void:
+	if _thread == null:
+		return
+	if _thread.is_alive():
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MINIMIZED)
+	while _thread.is_alive():
+		RenderingServer.force_sync()  # it may need this one to make a shader
+		OS.delay_msec(2)
+	_thread.wait_to_finish()
+	_thread = null
+	_line.clear()
+	_busy = false
 
 
 ## True when all_in() has nothing to wait for.

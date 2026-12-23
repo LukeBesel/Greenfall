@@ -21,13 +21,14 @@ static func while_waiting(planet: String, only: String = "") -> void:
 			and not DevHooks.has("no-title-ahead"):  # to time it
 		BuildBudget.span(0.0, 0.8)
 		OrbitPreload.planet = planet
-		await _shaders("", only)
+		if only == "" and _shaders_too() and Later.ready(PREHEAT):
+			await _preheat(planet)
+		else:
+			await _shaders("", only)
 		await _models(only)
 		if Later.ready(JUNK) and not Later.over(only):
 			await Later.of(JUNK).make()
 		OrbitPreload.done()
-		if Later.ready(PREHEAT):
-			await _pipelines(only)
 	await Later.all_in(only)
 
 
@@ -87,21 +88,25 @@ static func listed_shaders() -> int:
 	return n
 
 
-## The title's shaders ("title_") or the opening's (""), as data/shader_preheat.json lists them. Only on
-## Low: a higher preset's effects need more of every shader there is, in the first frame that draws them.
-## And not with Metal, which makes them in the order they were asked for.
+## May shaders be made beside the scripts? Only on Low: a higher preset's effects need more of every shader
+## there is, in the first frame that draws them. And not with Metal, which makes them in the order they were
+## asked for.
+static func _shaders_too() -> bool:
+	return Settings.quality == Settings.Quality.LOW and RenderingServer.get_current_rendering_driver_name() == "vulkan"
+
+
+## The title's shaders ("title_") or the opening's (""), as data/shader_preheat.json lists them.
 static func _shaders(part: String, only: String) -> void:
-	if Settings.quality != Settings.Quality.LOW or RenderingServer.get_current_rendering_driver_name() != "vulkan":
+	if not _shaders_too():
 		return
 	var list: Dictionary = Economy.read_json(SHADERS)
 	var todo: Array = (list.get(part + "shaders", []) as Array) + (list.get(part + "materials", []) as Array)
 	for i: int in todo.size():
 		if Later.over(only):
 			return
-		var key: String = JSON.stringify(todo[i], "", true)
-		var made: Resource = null if _made.has(key) else _shader(todo[i])
+		var made: Resource = _shader(todo[i])
 		if made:
-			_made[key] = [made, todo[i]]
+			_held.append(made)
 		BuildBudget.sub(0.3 * (i + 1) / todo.size())
 		await BuildBudget.check("title shaders")
 
@@ -122,46 +127,29 @@ static func _shader(item: Variant) -> Resource:
 	return m
 
 
-static var _made: Dictionary[String, Array] = {}  # by _shaders(): [shader or material, its entry in the list]
+## A game asked for while its scripts compile: all of ShaderPreheat.run() fits in that wait, and the build finds
+## it done. The files are read on their threads meanwhile, but not on a first launch (see files()).
+static func _preheat(planet: String) -> void:
+	if not no_shaders():
+		for e: String in _wanted_files():
+			FileLine.ask(file_of(e))
+	BuildBudget.current.reserve(0.5)
+	await Later.of(PREHEAT).run(planet)
 
 
-## Then those shaders' pipelines, most of ShaderPreheat.run()'s time: drawn as it draws them, out of sight.
-## run() does all of it again and finds it made. It cannot come here itself: it goes on when every worker
-## has nothing left to do, and one of them compiles the scripts until the end. The files were read in
-## between, so the shaders themselves are done.
-static func _pipelines(only: String) -> void:
-	if _made.is_empty() or Later.over(only) or no_shaders():  # on a first launch the shaders alone take longer
-		return
-	var heat: Variant = Later.of(PREHEAT)
-	var layouts: Dictionary = heat._layouts()
-	var view: SubViewport = await heat._hidden_view((Engine.get_main_loop() as SceneTree).root)
-	var n: int = 0
-	for made: Array in _made.values():
-		if Later.over(only):
-			break
-		var m: Material = made[0] as Material
-		if m == null:
-			m = ShaderMaterial.new()
-			(m as ShaderMaterial).shader = made[0]
-			_held.append(m)
-		heat._place(view, m, heat.OUT_OF_SIGHT)
-		for layout: String in layouts.get(heat._key(made[1]), []):
-			heat._place(view, m, heat.OUT_OF_SIGHT, heat.box_of(layout.hex_to_int()))
-		n += 1
-		if n % heat.BATCH == 0:
-			await BuildBudget.pause("title pipelines")
-			await heat._next_turn()
-		BuildBudget.sub(0.7 + 0.3 * n / _made.size())
-	view.queue_free()
-
-
-static func _models(only: String) -> void:
+## What the preload list names, then the junk, then the first world's other files.
+static func _wanted_files() -> Array:
 	var todo: Array = OrbitPreload.listed()
 	for id: String in OrbitPreload.model_ids():
 		if not todo.has(id):
 			todo.append(id)
 	for path: String in _first_files(OrbitPreload.planet):
 		todo.append("tex:" + path)
+	return todo
+
+
+static func _models(only: String) -> void:
+	var todo: Array = _wanted_files()
 	for from: int in range(0, todo.size(), TOGETHER):
 		if Later.over(only):
 			break
@@ -203,4 +191,3 @@ static func file_of(entry: String) -> String:
 ## The game's scene holds what it uses.
 static func let_go() -> void:
 	_held.clear()
-	_made.clear()

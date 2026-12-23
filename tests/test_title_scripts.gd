@@ -282,6 +282,39 @@ func test_a_script_nobody_asked_for_is_not_ready() -> void:
 	BuildBudget._threads_ok = was
 
 
+## Not on one of Godot's workers: ShaderPreheat goes on when it has seen each of them idle.
+func test_scripts_compile_on_a_thread_of_their_own() -> void:
+	var path: String = "res://tools/clock_save.gd"
+	Later.start(path, true)
+	assert_not_null(Later._thread)
+	assert_eq(ResourceLoader.load_threaded_get_status(path), ResourceLoader.THREAD_LOAD_INVALID_RESOURCE, "no worker was asked")
+	var t0: int = Time.get_ticks_msec()
+	while not Later.done() and Time.get_ticks_msec() - t0 < 20000:
+		await get_tree().process_frame
+	assert_true(Later.done())
+	assert_null(Later._thread)
+	assert_true(ResourceLoader.has_cached(path), "and it is held")
+	Later._held.pop_back()
+
+
+## A thread left alone when the game quits crashes the exit.
+func test_quitting_waits_for_the_script_that_compiles() -> void:
+	Later.start("res://tools/clock_save.gd", true)
+	Later.leave()
+	assert_null(Later._thread)
+	assert_true(Later.done(), "and nothing else starts")
+	Later.leave()
+
+
+## With a higher preset's effects no thread may make a shader while the title's first frame is drawn.
+func test_the_games_scripts_start_early_on_low_only() -> void:
+	var was: int = Settings.quality
+	for q: int in 4:
+		Settings.quality = q
+		assert_eq(Later._early(), q == Settings.Quality.LOW and OS.get_processor_count() > 2, str(q))
+	Settings.quality = was
+
+
 ## --quit-after=30 means 30 s of the game, as when all of it was compiled before the clock started.
 func test_a_wait_for_scripts_is_not_counted() -> void:
 	var was: int = DevHooks._start_ms

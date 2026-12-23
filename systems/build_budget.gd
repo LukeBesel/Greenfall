@@ -320,6 +320,7 @@ static func join_group(group_id: int, elements: int = 0) -> void:
 ## wait_for_task_completion never flushes again: the game hung forever at quit (quit 4 s into a
 ## rocket hop: tools/check_exit.sh quit_on_hop). So the main thread keeps flushing while it waits.
 static func finish_pending() -> void:
+	Later.leave()
 	for id: int in _tasks:
 		while not WorkerThreadPool.is_task_completed(id):
 			_flush_for_workers()
