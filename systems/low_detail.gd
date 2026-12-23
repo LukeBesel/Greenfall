@@ -33,6 +33,8 @@ static func wanted() -> bool:
 
 func _ready() -> void:
 	Settings.changed.connect(_on_settings)
+	if DevHooks.has("low-split"):  # dev: what each saving of LowSaves is worth (tools/low_split.gd)
+		add_child(DevHooks.tool("low_split").new())
 
 
 func _process(delta: float) -> void:

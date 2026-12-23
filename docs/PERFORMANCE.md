@@ -1287,3 +1287,15 @@ of 24 m instead of one mesh a town, and pebbles on lots stop 35 m past the lot's
 
 By the fit above (0.08 ms a 100k triangles on an M5) this is 0.3 to 0.4 ms a frame there. It has not
 been timed on the Intel laptops.
+
+## What Low spares the graphics chip (23 Dec 2026, not timed yet)
+
+On a laptop with built-in Intel graphics a Low frame takes 25 to 43 ms on the chip alone (1280x720).
+`systems/low_saves.gd` holds savings for Low only, each under a name: `--no-low-NAME` puts the full
+version back for a run. `--quality=0 --low-split[=DIR]` (tools/low_split.gd) times them where Lumi
+stands, one at a time, off, on, off, on, and saves a picture without each. The last column is a guess
+from the code until that has run on such a laptop; a saving that shows nothing there should go.
+
+| Name | What Low leaves out | What changes in the picture | Guess |
+|---|---|---|---|
+| aniso | textures seen at a slant are read 2 times at most, not 4 | ground and roads a little softer far ahead | 0.5 to 2 ms |

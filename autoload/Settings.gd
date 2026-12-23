@@ -1068,6 +1068,7 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 		vp.msaa_3d = Viewport.MSAA_2X if compat else Viewport.MSAA_DISABLED
 		vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED if compat else (Viewport.SCREEN_SPACE_AA_FXAA if q <= Quality.MEDIUM else Viewport.SCREEN_SPACE_AA_SMAA)
 		vp.mesh_lod_threshold = [2.0, 1.5, 1.0, 0.5][q]
+	LowSaves.apply(vp)
 	RenderingServer.directional_shadow_atlas_set_size([2048, 4096, 4096, 8192][q], true)
 	# [deck] Shadow filtering: fewer PCF taps on Low (still soft-edged).
 	var sq: RenderingServer.ShadowQuality = RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW if q == Quality.LOW else RenderingServer.SHADOW_QUALITY_SOFT_LOW

@@ -88,3 +88,7 @@ site_inv={
 "type": "mat4",
 "value": Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
 }
+low_saves={
+"type": "int",
+"value": 0
+}
