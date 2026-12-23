@@ -413,7 +413,7 @@ var _quit_box: ChoiceBox
 ## The window's close button and Cmd+Q, with a game that could not be written: say so once and stay,
 ## as Quit in the pause menu does (ui/pause_menu.gd). A second close request always leaves.
 func _hold_quit() -> bool:
-	if not write_failed or loading() or not (enabled or dev_dir != ""):  # the title has nothing to save
+	if not write_failed or loading() or on_title() or not (enabled or dev_dir != ""):  # the title has nothing to save
 		return false
 	if is_instance_valid(_quit_box) and not _quit_box.is_queued_for_deletion():
 		return false

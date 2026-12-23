@@ -86,6 +86,22 @@ func test_the_title_never_writes_over_the_save() -> void:
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), 77.0, 0.01)
 
 
+## A save refused in the game just left (a full disk): the title has nothing to lose, so closing it
+## must not ask "The game could not be saved" with "Keep playing".
+func test_closing_the_title_never_asks_about_a_failed_save() -> void:
+	_open_title()
+	SaveManager.write_failed = true
+	SaveManager.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	SaveManager.write_failed = false
+	var box: Variant = SaveManager.get("_quit_box")
+	var asked := is_instance_valid(box) and not (box as Node).is_queued_for_deletion()
+	if asked:
+		(box as Node).free()
+		get_tree().paused = false
+	assert_true(get_tree().auto_accept_quit, "it closes at once")
+	assert_false(asked, "without a question")
+
+
 func test_a_game_after_the_title_saves_again() -> void:
 	GameState.new_game()
 	_open_title()
