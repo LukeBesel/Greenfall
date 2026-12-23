@@ -993,6 +993,8 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	var pp: Vector3 = world.patch.global_position
 	if hl:
 		for h: Variant in hl.levels:
+			if _visit_full.has(int(h)):
+				continue
 			var l: int = int(hl.levels[h])
 			if l >= need and (best < 0 or l > best_l or (l == best_l and world.field.hex_center(int(h)).distance_to(pp) < world.field.hex_center(best).distance_to(pp))):
 				best = int(h)
@@ -1005,13 +1007,14 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 		var f: HexField = world.field
 		var near: float = INF
 		for h: int in OrbitUp.hexes(f, world.patch.global_position):  # [orbB]
-			if f.is_water(h) or f.hex_hub[h] != 0:
+			if f.is_water(h) or f.hex_hub[h] != 0 or _visit_full.has(h):
 				continue
 			var dd: float = f.hex_center(h).distance_to(pp)
 			if dd > 8.0 and dd < near and (f.is_clean(h) or near == INF):
 				near = dd
 				best = h
 	if best < 0:
+		_visit_full.clear()
 		return false
 	var animals: Array = cfg().get("animals", [])
 	var pick: Dictionary = {}
@@ -1027,8 +1030,14 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	var at: Vector3 = _visit_spot(best, 0.35)
 	if _resume.get("pos") is Array:  # [v15qa] where it stood
 		at = _gp(_saved_v3(_resume, "pos", at))
-	if at == Vector3.INF:  # a building fills that hex
-		return false
+	if at == Vector3.INF:  # a building fills that hex: on to the next best one
+		if not _resume.is_empty():
+			return false
+		_visit_full[best] = true
+		if _visit_full.size() % VISIT_TRIES == 0:
+			return false  # enough for one frame: the next try goes on from here
+		return _start_wildlife(d, force)
+	_visit_full.clear()
 	var an: Node3D = EventProps.animal(str(pick.get("body", "fox")), Color.html(str(pick["color"])), Color.html(str(pick["glow"])))
 	add_child(an)
 	_keep(an)
@@ -1049,6 +1058,17 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	return true
 
 
+## Hexes with no room for a visitor, until one is found that has.
+var _visit_full: Dictionary = {}
+## How many full hexes one start looks at.
+const VISIT_TRIES: int = 8
+
+
+## In a building, or in a hall Lumi built (its floor counts as bare ground, not as a building).
+func _under_roof(ko: YardKeepOut, p: Vector3) -> bool:
+	return ko.in_building(p) or ko.bare_ground(p)
+
+
 ## A random spot in the visitor's hex, within `share` of its size of the middle. On the globe a green
 ## hex can have a house on it: then further out (it may fill the middle), never inside one, and none
 ## on the straight way from `from`. Without such a spot the visitor stays at `from` (INF: no visit).
@@ -1065,11 +1085,11 @@ func _visit_spot(hex: int, share: float, from: Vector3 = Vector3.INF) -> Vector3
 		if ko == null:
 			return at
 		# (One that stands in a building already, in an older save, may walk out of it.)
-		var a: Vector3 = at if from == Vector3.INF or ko.in_building(from) else from
+		var a: Vector3 = at if from == Vector3.INF or _under_roof(ko, from) else from
 		var steps: int = maxi(ceili(a.distance_to(at) * 2.0), 1)
 		var free: bool = true
 		for i: int in steps + 1:
-			free = free and not ko.in_building(a.lerp(at, float(i) / steps))
+			free = free and not _under_roof(ko, a.lerp(at, float(i) / steps))
 		if free:
 			return at
 	return from

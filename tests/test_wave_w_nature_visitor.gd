@@ -84,19 +84,20 @@ func _house(c: int, size: Vector2) -> void:
 	_field.keep_out = _ko.blocks
 
 
-## A green hex may have a house on it. The visitor came up inside, where nobody could take its photo,
-## and later walked through the walls.
-func test_the_visitor_keeps_out_of_the_house_on_its_hex() -> void:
+func _under_roof(p: Vector3) -> bool:
+	return _ko.in_building(p) or _ko.bare_ground(p)
+
+
+## Twelve visits to cell c, each with eight walks: none of it inside what stands there.
+func _watch(c: int) -> void:
 	var ev := _events()
-	var c: int = _grid.cell_at(Vector3(1, 0.2, 0.3))
-	_house(c, Vector2(9, 8))
 	var inside: int = 0
 	var through: int = 0
 	var walks: int = 0
 	for n: int in 12:
 		assert_true(_visit(ev, c), "there is room beside the house")
 		var an: Node3D = ev.active["animal"]
-		inside += int(_ko.in_building(an.global_position))
+		inside += int(_under_roof(an.global_position))
 		for k: int in 8:
 			ev._tick_t = 100.0
 			ev._update_wildlife(0.0)  # it picks where to go next
@@ -104,7 +105,7 @@ func test_the_visitor_keeps_out_of_the_house_on_its_hex() -> void:
 			var to: Vector3 = ev.active["goal"]
 			walks += int(from.distance_to(to) > 0.5)
 			for i: int in 21:
-				if _ko.in_building(from.lerp(to, i / 20.0)):
+				if _under_roof(from.lerp(to, i / 20.0)):
 					through += 1
 					break
 			an.global_position = to
@@ -112,6 +113,51 @@ func test_the_visitor_keeps_out_of_the_house_on_its_hex() -> void:
 	assert_eq(inside, 0, "it never comes up inside the house")
 	assert_eq(through, 0, "and never walks through it")
 	assert_gt(walks, 12, "but it does walk about")
+
+
+## A green hex may have a house on it. The visitor came up inside, where nobody could take its photo,
+## and later walked through the walls.
+func test_the_visitor_keeps_out_of_the_house_on_its_hex() -> void:
+	var c: int = _grid.cell_at(Vector3(1, 0.2, 0.3))
+	_house(c, Vector2(9, 8))
+	_watch(c)
+
+
+## A hall Lumi built is no building to the keep-out, only bare ground: the visitor stood in it.
+func test_the_visitor_keeps_out_of_a_hall_lumi_built() -> void:
+	var c: int = _grid.cell_at(Vector3(1, 0.2, 0.3))
+	var d: Vector3 = _grid.centers[c]
+	var fr := Transform3D(SphereGrid.frame(d).rotated(d, 0.6), d * _grid.radius_m)
+	_ko = YardKeepOut.for_ground({"transform": fr}, _field.terrain)
+	_ko.add_clear_box(fr, Vector2(5.0, 4.0), true)
+	_field.keep_out = _ko.blocks
+	_watch(c)
+
+
+## Only the greenest hex was tried: with a hall on it no visit came at all, 40 seconds later neither.
+func test_the_visit_goes_on_to_the_next_green_hex() -> void:
+	var ev := _events()
+	var w: FakeWorld = ev.world
+	var home: int = _grid.cell_at(Vector3(1, 0.2, 0.3))
+	var around: PackedInt32Array = _grid.cells_around(home, 5)
+	var free: int = around[around.size() - 1]
+	_house(home, Vector2(26, 26))
+	w.patch.position = _field.hex_center(home) * 1.01
+	w.hex_levels.levels.clear()
+	w.hex_levels.levels[home] = 5
+	w.hex_levels.levels[free] = 5
+	assert_true(ev.start("wildlife_visit"), "one full hex: the visit comes to the other")
+	assert_eq(int(ev.active["hex"]), free)
+	ev.cancel()
+	for c: int in _grid.cells_around(home, 2):  # and with a whole quarter of halls it comes a little later
+		w.hex_levels.levels[c] = 5
+		if c != home:
+			_ko.add_world(c, [[Transform3D(SphereGrid.frame(_grid.centers[c]), _grid.centers[c] * _grid.radius_m), Rect2(-13, -13, 26, 26)]])
+	assert_false(ev.start("wildlife_visit"), "one start looks at a few hexes only")
+	for k: int in 3:
+		if ev.start("wildlife_visit"):
+			break
+	assert_eq(int(ev.active.get("hex", -1)), free)
 
 
 func test_no_visit_on_a_hex_that_a_hall_fills() -> void:
