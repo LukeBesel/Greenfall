@@ -317,23 +317,23 @@ msgstr "Basis verbessert: %s. Neu zu bauen: %s."
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Luftwäscher gebaut. Der Himmel wird jetzt schneller klar."
 
-#: automation/outpost.gd:510
+#: automation/outpost.gd:527
 msgid "SCALE"
 msgstr "WAAGE"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "OUTPOST %d%s"
 msgstr "AUSSENPOSTEN %d%s"
 
-#: automation/outpost.gd:521
+#: automation/outpost.gd:538
 msgid "  ·  BIG SKIP"
 msgstr "  ·  GROSSE MULDE"
 
-#: automation/outpost.gd:636
+#: automation/outpost.gd:653
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "AUSSENPOSTEN %d  ·  AKTIV"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:680
 msgid "RECHARGE"
 msgstr "AUFLADEN"
 
@@ -855,23 +855,23 @@ msgstr "%s   die Kiste aufladen"
 msgid "%s   load the plant"
 msgstr "%s   die Pflanze aufladen"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   roll the stone aside"
 msgstr "%s   den Stein zur Seite rollen"
 
-#: planet/planets/ochre/ochre_last_haul.gd:437
+#: planet/planets/ochre/ochre_last_haul.gd:438
 msgid "%s   open the gate"
 msgstr "%s   das Tor öffnen"
 
-#: planet/planets/ochre/ochre_last_haul.gd:469
+#: planet/planets/ochre/ochre_last_haul.gd:470
 msgid "%s   put the crate back"
 msgstr "%s   die Kiste wieder aufladen"
 
-#: planet/planets/ochre/ochre_last_haul.gd:534
+#: planet/planets/ochre/ochre_last_haul.gd:535
 msgid "%s   plant it here"
 msgstr "%s   hier einpflanzen"
 
-#: planet/planets/ochre/ochre_last_haul.gd:604
+#: planet/planets/ochre/ochre_last_haul.gd:605
 msgid "Load 42: delivered."
 msgstr "Ladung 42: abgeliefert."
 
@@ -1258,75 +1258,75 @@ msgstr "+1 SAMEN"
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr "Ein alter, trockener Samen, noch fest in seiner Hülse. Im Müll verstecken sich ein paar davon."
 
-#: player/patch.gd:447
+#: player/patch.gd:473
 msgid "Lumi is back in the yard."
 msgstr "Lumi ist zurück auf dem Hof."
 
-#: player/patch.gd:670
+#: player/patch.gd:696
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi kann nicht schwimmen. Mit Schwebedüsen von der Werkbank schwebt er über Seen."
 
-#: player/patch.gd:894
+#: player/patch.gd:920
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Hol zuerst die Samendose: Folge dem Strahl zum Gewächshaus."
 
-#: player/patch.gd:895
+#: player/patch.gd:921
 msgid "No seeds yet. Keep cleaning."
 msgstr "Noch keine Samen. Weiter aufräumen."
 
-#: player/patch.gd:942 player/patch.gd:970
+#: player/patch.gd:968 player/patch.gd:996
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Keine Samen mehr. Blühende Pflanzen geben neue."
 
-#: player/patch.gd:949
+#: player/patch.gd:975
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Erst pflanzen: Drück  {tool_plant}  für den Samen"
 
-#: player/patch.gd:953
+#: player/patch.gd:979
 msgid "Watering can is empty. Refill at the base."
 msgstr "Gießkanne leer. An der Basis nachfüllen."
 
-#: player/patch.gd:972
+#: player/patch.gd:998
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Mach dieses Hexfeld zuerst sauber. Samen brauchen sauberen Boden."
 
-#: player/patch.gd:974
+#: player/patch.gd:1000
 msgid "Something is growing here already. Try a free spot."
 msgstr "Hier wächst schon etwas. Such dir einen freien Platz."
 
-#: player/patch.gd:975
+#: player/patch.gd:1001
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Samen brauchen Erde, keine Straße und keine Plattform. Versuch es in den Gewächshausbeeten."
 
-#: player/patch.gd:976
+#: player/patch.gd:1002
 msgid "Seeds need soil, not road or the pad."
 msgstr "Samen brauchen Erde, keine Straße und keine Plattform."
 
-#: player/patch.gd:1347
+#: player/patch.gd:1373
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Dein Brustfach ist leer. Sammle zuerst etwas Müll auf."
 
-#: player/patch.gd:1409 ui/objective_card.gd:841
+#: player/patch.gd:1435 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "PERFEKTER BALLEN  %s"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1437
 msgid "OVERSTUFFED  %s"
 msgstr "ÜBERSTOPFT  %s"
 
-#: player/patch.gd:1413
+#: player/patch.gd:1439
 msgid "PURE  %s"
 msgstr "REIN  %s"
 
-#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1443 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "SERIE"
 
-#: player/patch.gd:1418 ui/lens_overlay.gd:68
+#: player/patch.gd:1444 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "BALLEN FERTIG"
 
-#: player/patch.gd:1641
+#: player/patch.gd:1667
 msgid "Found: %s"
 msgstr "Gefunden: %s"
 
@@ -2263,11 +2263,11 @@ msgstr "E   Werkbank öffnen"
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:1279
+#: scenes/slice_orbit.gd:1280
 msgid "The radio is by the workbench now, out of the way."
 msgstr "Das Radio steht jetzt neben der Werkbank, da stört es nicht."
 
-#: scenes/slice_orbit.gd:1428 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1429 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -2467,6 +2467,18 @@ msgstr "Die Cradle hält ihre Umlaufbahn. Auf der Sonnensystemkarte ({open_globe
 #: story/cradle_answers.gd:154
 msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
 msgstr "Die Cradle hält ihre Umlaufbahn. Stelle das ganze System wieder her: Die Sonnensystemkarte ist im Hologramm ({open_globe}). Baue den Mk-V-Orbitalantrieb, um Ochre und Tidewell zu erreichen."
+
+#: story/duck_convoy.gd:267
+msgid "E   wake the duck"
+msgstr "E   die Ente wecken"
+
+#: story/duck_convoy.gd:267
+msgid "E   squeeze a duck"
+msgstr "E   eine Ente drücken"
+
+#: story/duck_convoy.gd:706
+msgid "E   greet the ducks"
+msgstr "E   die Enten grüßen"
 
 #: story/egg_props.gd:187
 msgid "SELECT  A1  ·  B4  ·  C7"
@@ -4312,27 +4324,27 @@ msgstr "nach einer Bildraten-Prüfung gesenkt"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Grafik auf %s gestellt, damit alles flüssig läuft. Du kannst das in den Einstellungen ändern."
 
-#: systems/remote_progress.gd:694
+#: systems/remote_progress.gd:706
 msgid "Your robots kept working on %s while we were away. %s."
 msgstr "Deine Roboter haben auf %s weitergearbeitet, während wir weg waren. %s."
 
-#: systems/remote_progress.gd:696
+#: systems/remote_progress.gd:708
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
 msgstr "Deine Roboter haben %s %% von %s gereinigt, während wir weg waren. %s."
 
-#: systems/remote_progress.gd:719 systems/remote_progress.gd:725
+#: systems/remote_progress.gd:731 systems/remote_progress.gd:737
 msgid "No world in view."
 msgstr "Keine Welt im Blick."
 
-#: systems/remote_progress.gd:721
+#: systems/remote_progress.gd:733
 msgid "A care package is already on its way."
 msgstr "Ein Hilfspaket ist schon unterwegs."
 
-#: systems/remote_progress.gd:727
+#: systems/remote_progress.gd:739
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Mit einem Hilfspaket räumt dieses Team auch nicht schneller auf."
 
-#: systems/remote_progress.gd:729
+#: systems/remote_progress.gd:741
 msgid "Needs %s."
 msgstr "Braucht %s."
 
@@ -12859,6 +12871,54 @@ msgstr "Außenposten"
 #: data/designs.json:designs[patch].unlock.any[1].unit
 msgid "Mk"
 msgstr "Mk"
+
+#: data/ducks.json:sights[queue].toast
+msgid "Five ducks at a bus stop. They think it is running late."
+msgstr "Fünf Enten an einer Bushaltestelle. Sie glauben, der Bus hat Verspätung."
+
+#: data/ducks.json:sights[foreman].toast
+msgid "One duck has the hard hat. The others do what it says."
+msgstr "Eine Ente hat den Schutzhelm. Die anderen tun, was sie sagt."
+
+#: data/ducks.json:sights[gnomes].toast
+msgid "Four gnomes and one duck in a hat. The gnomes have not noticed."
+msgstr "Vier Zwerge und eine Ente mit Mütze. Die Zwerge haben nichts gemerkt."
+
+#: data/ducks.json:sights[wall].toast
+msgid "Ducks on a wall, sorted by size. Somebody had a quiet afternoon."
+msgstr "Enten auf einer Mauer, nach Größe sortiert. Jemand hatte einen ruhigen Nachmittag."
+
+#: data/ducks.json:sights[meeting].toast
+msgid "A meeting. Every duck was for it. Nobody wrote down what it was."
+msgstr "Eine Besprechung. Alle Enten waren dafür. Wofür, hat niemand aufgeschrieben."
+
+#: data/ducks.json:sights[boot].toast
+msgid "The smallest duck, asleep in a boot. Something is coming to fetch it."
+msgstr "Die kleinste Ente, eingeschlafen in einem Stiefel. Da kommt etwas, um sie abzuholen."
+
+#: data/ducks.json:chats.heard[0].juno
+msgid "Did you hear that?"
+msgstr "Hast du das gehört?"
+
+#: data/ducks.json:chats.heard[1].lumi
+msgid "It squeaked. It wasn't me."
+msgstr "Es hat gequietscht. Ich war's nicht."
+
+#: data/ducks.json:chats.count[0].juno
+msgid "One, two, six, four... hold still."
+msgstr "Eins, zwei, sechs, vier... stillhalten."
+
+#: data/ducks.json:chats.count[1].juno
+msgid "Eleven. Definitely eleven."
+msgstr "Elf. Ganz sicher elf."
+
+#: data/ducks.json:chats.count[2].lumi
+msgid "Forty-eight. And one late."
+msgstr "Achtundvierzig. Und eine Nachzüglerin."
+
+#: data/ducks.json:chats.home[0].juno
+msgid "They live here now. Eleven. I told you."
+msgstr "Die wohnen jetzt hier. Elf. Sag ich doch."
 
 #: data/eggs.json:eggs[duck].name data/museum.json:exhibits[duck].name
 msgid "Duck on Duty"
@@ -21654,6 +21714,10 @@ msgstr "Eine Gummiente auf einem Hydranten. Jemand hat sie dorthin gesetzt, dami
 #: data/wren_lines.json:egg_duck
 msgid "The duck is still on its hydrant. Three hundred years, and nobody took it down."
 msgstr "Die Ente sitzt noch auf ihrem Hydranten. Dreihundert Jahre, und niemand hat sie heruntergenommen."
+
+#: data/wren_lines.json:duck_convoy
+msgid "A container was lost at the old port, Lumi. I had it down as missing. I can mark it found."
+msgstr "Im alten Hafen ging ein Container verloren, Lumi. Er stand bei mir als vermisst. Jetzt kann ich ihn als gefunden eintragen."
 
 #: data/wren_lines.json:egg_jukebox
 msgid "Music. I know that song."

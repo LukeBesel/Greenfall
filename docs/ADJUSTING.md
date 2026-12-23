@@ -679,6 +679,10 @@ look the same on Forward+ and Compatibility. The planet seen from space is
 `art/shaders/space_atmosphere.gdshader`. On the planet the film darkens the picture a little and
 dusts the sky (`SkyDirector.film_dust`), easing back to the game's own look over the hand-off.
 
+## The duck convoy
+
+`data/ducks.json` has when it opens (`from_clean`, or all main bases awake), the free play between two sights (`first_s`, `other_base_s` at a base that has had none, `same_base_s`), how far from Lumi they stand (`near_m`), the order, every line, the size and speed of the convoy (`convoy`, `convoy_mps`; Lumi's count in `chats.count` must match) and what the last one pays (`reward_cubes`). What each sight looks like is in `story/duck_props.gd`. `[ducks] no spot here` in the log says why no ground suited.
+
 ## Treasures and hidden CDs (treasures)
 
 Each world has one person's things to find, next to the silly curiosities (`data/eggs.json`). They live in
