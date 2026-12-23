@@ -33,7 +33,9 @@ const SIZES: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1920, 1080), Vecto
 const SCALES: Array[float] = [0.8, 1.0, 1.25, 1.5]
 const LOCALES: Array[String] = ["en", "de", "fr", "es", "pt_BR", "zh_CN", "ja", "pseudo"]
 const SCREENS: Array[String] = ["play", "hud", "card", "prompts", "arrival", "pause", "settings", "workbench", "locker", "survey", "loading", "codex", "rockets", "system", "document", "photo", "glim", "garden", "command", "tbc", "pad", "juno", "numbers", "toasts"]
-const TITLE_SCREENS: Array[String] = ["title", "title_settings", "pad"]
+## title_first: a first launch. profiles: the Profiles page, empty, with one and three profiles, and its
+## questions. choice: a question box (ui/choice_box.gd).
+const TITLE_SCREENS: Array[String] = ["title", "title_first", "title_settings", "profiles", "choice", "pad"]
 ## A long line, about the longest chunk the bar shows (Subtitles.MAX_CHARS).
 const LONG_LINE: String = "Bring every cube you scoop to the bench by the pod, and we can fix the old beacon"
 
@@ -446,11 +448,24 @@ func _screens_pass() -> void:
 	if _want("loading"):
 		var ld: CanvasLayer = get_tree().root.get_node_or_null("Loader") as CanvasLayer
 		if ld:
-			ld.visible = true
+			ld.set("_alpha", 1.0)  # its picture is faded out after a load
+			ld.call("_apply_alpha")
 			for stage: int in 4:
 				(ld.get("_status") as Label).text = ld.call("_status_text", stage)
+				ld.set("shown", [0.04, 0.35, 0.88, 1.0][stage])
+				ld.call("_update_lumi", 0.0)
+				(ld.get("_canvas") as Control).queue_redraw()
 				await _each_size("loading/%d" % stage, func(cfg: String) -> void: _audit(cfg, "loading", [ld], false))
-			ld.visible = false
+			ld.set("flight_destination", LoadingScreen.flight_name("slice.tscn", "ochre", true))  # the words of a flight (no ship)
+			ld.set("first_orbit", true)
+			(ld.get("_status") as Label).text = ld.call("_status_text", 2)
+			ld.set("shown", 0.6)
+			(ld.get("_canvas") as Control).queue_redraw()
+			await _each_size("loading/flight", func(cfg: String) -> void: _audit(cfg, "loading", [ld], false))
+			ld.set("flight_destination", "")
+			ld.set("first_orbit", false)
+			ld.set("_alpha", 0.0)
+			ld.call("_apply_alpha")
 
 
 ## Screens opened from the pause menu, the rocket and the map, and a found document:
@@ -992,6 +1007,50 @@ func _pad_title(mm: Node) -> void:
 
 # --- Title screen ------------------------------------------------------------------------
 
+## The title built again (in the language set now), once it has faded in.
+func _title_again() -> Node:
+	get_tree().reload_current_scene()
+	await _frames(3)
+	var until: int = Time.get_ticks_msec() + 60000
+	while Time.get_ticks_msec() < until:
+		var mm: Node = get_tree().current_scene
+		if mm != null and mm.get("_main") != null and not bool(mm.get("building")) and int(mm.get("_intro_ms")) < 0 and not Loader.busy():
+			await _wait_s(0.2)
+			return mm
+		await _frames(1)
+	return null
+
+
+## The Profiles page with none, one and three profiles played, and each of its questions. The slots
+## are shown from made-up summaries (ProfileSlots.dev_summaries); no file is written.
+func _profiles_pass(mm: Node) -> void:
+	var pk: ProfilePicker = mm.get("_picker")
+	var keep: Dictionary = ProfileSlots.dev_summaries.duplicate()
+	var names: Array[String] = ["", "Mira", "Grandma's second try, 24"]
+	for played: int in [0, 1, 3]:
+		for n: int in range(1, SaveManager.PROFILES + 1):
+			var on: bool = n <= played
+			ProfileSlots.dev_summaries[n] = ProfileSlots.summary_from({"name": names[n - 1], "worlds": [{"name": "Verdance", "slot": 0}]},
+				{"stats": {"time_played": 45540.0 / n}, "currencies": {"cubes": BigNum.from_float(999990.0 / n).serialize()},
+				"flags": {"last_district": "Lantern Court"}}, n) if on else ProfileSlots.summary_from({}, {}, n)
+		pk.call("_rebuild")
+		if not pk.visible:
+			mm.call("_open_profiles")
+		else:
+			pk.call("_focus", Vector2i(0, 0))
+		await _wait_s(0.4)
+		await _each_size("profiles/" + str(played), func(cfg: String) -> void: _audit(cfg, "profiles", [pk]))
+	for q: Array in [["name", "_ask_name"], ["rename", "_rename"], ["delete", "_delete"], ["start_over", "_new"]]:
+		pk.callv(str(q[1]), [3, false] if q[0] == "start_over" else [3])
+		await _wait_s(0.3)
+		await _each_size("profiles/" + str(q[0]), func(cfg: String) -> void: _audit(cfg, "profiles", [pk.get("_dialog")]))
+		pk.call("_close_dialog")
+		await _frames(2)
+	ProfileSlots.dev_summaries = keep
+	pk.close_picker()
+	await _frames(2)
+
+
 func _run_title() -> void:
 	# [v8ui] Owner item 76: the audit used whatever save was on disk (or none, so no Continue button
 	# at all), and a short line fit. Audit the title with the longest Continue line instead
@@ -1000,15 +1059,32 @@ func _run_title() -> void:
 		DevHooks.args["menu-long-save"] = "1"
 	for loc: Variant in _list("ui-audit-locales", LOCALES):
 		_set_locale(str(loc))
-		get_tree().reload_current_scene()
-		await _wait_s(1.5)
-		var mm: Node = get_tree().current_scene
+		if _want("title_first"):
+			var long: bool = DevHooks.args.erase("menu-long-save")
+			DevHooks.args["menu-nosave"] = "1"
+			var first: Node = await _title_again()
+			if first:
+				await _each_size("title_first", func(cfg: String) -> void: _audit(cfg, "title_first", [first.get("_ui")]))
+			DevHooks.args.erase("menu-nosave")
+			if long:
+				DevHooks.args["menu-long-save"] = "1"
+		var mm: Node = await _title_again()
 		if mm == null:
 			_report("title " + str(loc), "missing", "title", "no scene")
 			continue
 		var ui: Control = mm.get("_ui") as Control
 		if _want("title"):
 			await _each_size("title", func(cfg: String) -> void: _audit(cfg, "title", [ui]))
+		if _want("profiles"):
+			await _profiles_pass(mm)
+		if _want("choice"):
+			var box := ChoiceBox.ask(tr("Graphics"),
+				tr("Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings.").format({"now": tr("High"), "low": tr("Low")}),
+				[tr("Keep {preset}").format({"preset": tr("High")}), tr("Use {preset}").format({"preset": tr("Low")})], false)
+			await _wait_s(0.3)
+			await _each_size("choice", func(cfg: String) -> void: _audit(cfg, "choice", [box]))
+			box.answer(0)
+			await _frames(2)
 		if _want("title_settings"):
 			mm.call("_open_settings")
 			await _wait_s(0.4)
