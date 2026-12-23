@@ -11,7 +11,7 @@ func test_the_right_stick_scrolls_a_page_without_buttons() -> void:
 	add_child_autofree(sc)
 	PadScroll.on(sc)
 	await wait_physics_frames(3)
-	var stick := sc.find_children("*", "PadScroll", true, false)
+	var stick := sc.get_children().filter(func(n: Node) -> bool: return n is PadScroll)  # (find_children lists internal nodes too)
 	assert_eq(sc.get_child_count(), 1, "the page stays the only child the container lays out")
 	assert_eq(stick.size(), 0, "and the helper is internal")
 	var pad := sc.get_children(true).filter(func(n: Node) -> bool: return n is PadScroll)[0] as PadScroll
