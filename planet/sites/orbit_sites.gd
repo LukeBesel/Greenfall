@@ -995,6 +995,10 @@ func save_state() -> Dictionary:
 	# out in a lake, or on an islet that no walk, wade or pocket rescue leaves.
 	if sled != null and sled.mounted:
 		d["sled_mounted"] = true
+	elif sled != null and sled.is_inside_tree() and HoverSled.owned_tier() > 0:
+		# Where he left it: Continue put a sled parked out in the hills back on the start pad, a
+		# long walk from where he got off (direction + height above the ground, then its basis).
+		d["sled_at"] = so.globe.to_dirh(sled.global_position) + SliceOrbit._basis_arr(sled.global_basis)
 	return d
 
 
@@ -1007,7 +1011,20 @@ func load_state(d: Dictionary) -> void:
 		var patch: Patch = so.w.get("patch")
 		if patch != null:
 			sled.global_transform = Transform3D(patch.global_basis, patch.global_position)
+	elif sled != null and not sled.mounted and HoverSled.owned_tier() > 0 and sled_spot_ok(d.get("sled_at")):
+		var at: Array = d["sled_at"]
+		sled.global_transform = Transform3D(SliceOrbit._arr_basis(at.slice(4)) if at.size() >= 13 else sled.global_basis, so.globe.from_dirh(at))
 	_unstrand_on_load()  # [X001] saves from before the key: the sled is still at the pad
+
+
+## A saved parked-sled spot that can be used: a direction (not zero) and a height, all numbers.
+static func sled_spot_ok(v: Variant) -> bool:
+	if not (v is Array) or (v as Array).size() < 4:
+		return false
+	for x: Variant in (v as Array):
+		if not ((x is float or x is int) and is_finite(float(x))):
+			return false
+	return Vector3(float(v[0]), float(v[1]), float(v[2])).length() > 0.5
 
 
 ## [X001] A save made on the sled before it was remembered (O222) left Lumi, after Continue, on dry
