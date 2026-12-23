@@ -11,7 +11,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: art/feel_fx.gd:320
+#: art/feel_fx.gd:292
 msgid "NEW CREWMATE  ·  %s"
 msgstr ""
 
@@ -323,11 +323,11 @@ msgstr ""
 msgid "No rocket yet. You can build one when WREN finds a place to fly to."
 msgstr ""
 
-#: automation/hub.gd:175
+#: automation/hub.gd:181
 msgid "Base upgraded: %s."
 msgstr ""
 
-#: automation/hub.gd:215
+#: automation/hub.gd:221
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr ""
 
@@ -727,7 +727,7 @@ msgstr ""
 msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
-#: planet/orbit_layers.gd:287 planet/sites/orbit_sites.gd:451 robots/sphere/command_overlay.gd:219
+#: planet/orbit_layers.gd:287 planet/sites/orbit_sites.gd:472 robots/sphere/command_overlay.gd:219
 #: robots/sphere/command_overlay.gd:300 story/treasures.gd:219 ui/bench_bots.gd:235
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -872,7 +872,7 @@ msgstr ""
 msgid "{interact}  skip"
 msgstr ""
 
-#: planet/sites/hub_hop.gd:1009
+#: planet/sites/hub_hop.gd:1019
 msgid "Losing height. Set down at Gantry Works."
 msgstr ""
 
@@ -1054,31 +1054,35 @@ msgstr ""
 msgid "The rocket is in flight."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:244 tools/walk_opening_garden.gd:767
+#: planet/sites/orbit_sites.gd:244 tools/walk_opening_garden.gd:740
 msgid "Bases awake: %d of %d"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:244 tools/walk_travel.gd:1498 ui/rockets_panel.gd:51
-msgid "Flying costs nothing."
+#: planet/sites/orbit_sites.gd:247
+msgid "You can fly with what you have."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:293
+#: planet/sites/orbit_sites.gd:303
+msgid "Rocket: wrecked. Wake the %s to repair it."
+msgstr ""
+
+#: planet/sites/orbit_sites.gd:308
 msgid "E   Rocket: choose where to fly"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:376
+#: planet/sites/orbit_sites.gd:396
 msgid "HOME"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:376 planet/sites/orbit_sites.gd:430 story/survey_route.gd:209
+#: planet/sites/orbit_sites.gd:396 planet/sites/orbit_sites.gd:451 story/survey_route.gd:209
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:378 story/objectives.gd:1587
+#: planet/sites/orbit_sites.gd:398 story/objectives.gd:1587
 msgid "Upgrade the rocket first"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:450 ui/globe_view.gd:530 ui/rockets_panel.gd:85
+#: planet/sites/orbit_sites.gd:471 ui/globe_view.gd:530 ui/rockets_panel.gd:91
 msgid "%s site"
 msgstr ""
 
@@ -1168,75 +1172,75 @@ msgstr ""
 msgid "A dry old seed, still sealed in its husk. Junk hides a few of these."
 msgstr ""
 
-#: player/patch.gd:443
+#: player/patch.gd:436
 msgid "Lumi is back in the yard."
 msgstr ""
 
-#: player/patch.gd:666
+#: player/patch.gd:659
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr ""
 
-#: player/patch.gd:881
+#: player/patch.gd:874
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr ""
 
-#: player/patch.gd:882
+#: player/patch.gd:875
 msgid "No seeds yet. Keep cleaning."
 msgstr ""
 
-#: player/patch.gd:929 player/patch.gd:957
+#: player/patch.gd:922 player/patch.gd:950
 msgid "Out of seeds. Blooming plants drop more."
 msgstr ""
 
-#: player/patch.gd:936
+#: player/patch.gd:929
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr ""
 
-#: player/patch.gd:940
+#: player/patch.gd:933
 msgid "Watering can is empty. Refill at the base."
 msgstr ""
 
-#: player/patch.gd:959
+#: player/patch.gd:952
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr ""
 
-#: player/patch.gd:961
+#: player/patch.gd:954
 msgid "Something is growing here already. Try a free spot."
 msgstr ""
 
-#: player/patch.gd:962
+#: player/patch.gd:955
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr ""
 
-#: player/patch.gd:963
+#: player/patch.gd:956
 msgid "Seeds need soil, not road or the pad."
 msgstr ""
 
-#: player/patch.gd:1334
+#: player/patch.gd:1327
 msgid "Your chest is empty. Pick up some trash first."
 msgstr ""
 
-#: player/patch.gd:1396 ui/objective_card.gd:798
+#: player/patch.gd:1389 ui/objective_card.gd:798
 msgid "PERFECT BALE  %s"
 msgstr ""
 
-#: player/patch.gd:1398
+#: player/patch.gd:1391
 msgid "OVERSTUFFED  %s"
 msgstr ""
 
-#: player/patch.gd:1400
+#: player/patch.gd:1393
 msgid "PURE  %s"
 msgstr ""
 
-#: player/patch.gd:1404 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1397 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr ""
 
-#: player/patch.gd:1405 ui/lens_overlay.gd:64
+#: player/patch.gd:1398 ui/lens_overlay.gd:64
 msgid "BALE READY"
 msgstr ""
 
-#: player/patch.gd:1608 player/patch.gd:1629
+#: player/patch.gd:1599
 msgid "Found: %s"
 msgstr ""
 
@@ -1629,7 +1633,7 @@ msgstr ""
 #: robots/fabricator/bot_fabricator.gd:1094 tools/audit_fabricator.gd:349 ui/bench_bots.gd:489
 #: ui/bench_bots.gd:677 ui/bench_bots.gd:718 ui/bench_lists.gd:81
 #: ui/bench_lists.gd:228 ui/holo_frame.gd:336 ui/list_detail.gd:991
-#: ui/rockets_panel.gd:132 ui/stations_panel.gd:138 ui/tunes_picker.gd:196
+#: ui/rockets_panel.gd:138 ui/stations_panel.gd:138 ui/tunes_picker.gd:196
 msgid "Next"
 msgstr ""
 
@@ -2127,11 +2131,11 @@ msgstr ""
 msgid "%s %s is built. It starts cleaning."
 msgstr ""
 
-#: scenes/slice.gd:137 ui/rockets_panel.gd:73
+#: scenes/slice.gd:137 ui/rockets_panel.gd:79
 msgid "Walk to the rocket on the launch pad and press [%s] to choose where to fly."
 msgstr ""
 
-#: scenes/slice.gd:147 ui/rockets_panel.gd:52
+#: scenes/slice.gd:147 ui/rockets_panel.gd:56
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr ""
 
@@ -2151,19 +2155,19 @@ msgstr ""
 msgid "E   Open the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1261
+#: scenes/slice_orbit.gd:1262
 msgid "Move closer to the workbench."
 msgstr ""
 
-#: scenes/slice_orbit.gd:1261
+#: scenes/slice_orbit.gd:1262
 msgid "Upgrades need a workbench. Head back to the base."
 msgstr ""
 
-#: scenes/slice_orbit.gd:1361 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:1362 systems/camp/camp.gd:258
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:295
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:305
 msgid "Setting the scene"
 msgstr ""
 
@@ -2614,35 +2618,35 @@ msgstr ""
 msgid "Homecoming"
 msgstr ""
 
-#: story/intro.gd:411
+#: story/intro.gd:416
 msgid "300 years over Verdance. See a green place to land yet, Lumi?"
 msgstr ""
 
-#: story/intro.gd:412
+#: story/intro.gd:417
 msgid "Our people sleep aboard the Cradle. We can wake them when all five worlds grow green again."
 msgstr ""
 
-#: story/intro.gd:413
+#: story/intro.gd:418
 msgid "You promised the children a garden. I hear you sing to the last plants every night."
 msgstr ""
 
-#: story/intro.gd:414
+#: story/intro.gd:419
 msgid "Meteors! Lumi, get away from the glass!"
 msgstr ""
 
-#: story/intro.gd:415
+#: story/intro.gd:420
 msgid "The dome is breaking! Take the tray. Get to the pod!"
 msgstr ""
 
-#: story/intro.gd:416
+#: story/intro.gd:421
 msgid "I have to let you go. Keep that garden alive."
 msgstr ""
 
-#: story/intro.gd:417
+#: story/intro.gd:422
 msgid "They hit my engines. I can't come after you."
 msgstr ""
 
-#: story/intro.gd:418
+#: story/intro.gd:423
 msgid "Lumi— I will find you— I will find—"
 msgstr ""
 
@@ -2738,7 +2742,7 @@ msgid "Rocket"
 msgstr ""
 
 #: story/objectives.gd:387 story/objectives.gd:509 tools/walk_opening_drive.gd:1218
-#: ui/rocket_picker.gd:245
+#: ui/rocket_picker.gd:252
 msgid "Other planets"
 msgstr ""
 
@@ -2767,7 +2771,7 @@ msgstr ""
 msgid "Return to Landing Yard on Verdance"
 msgstr ""
 
-#: story/objectives.gd:568 ui/rocket_picker.gd:236 ui/system_map.gd:849
+#: story/objectives.gd:568 ui/rocket_picker.gd:243 ui/system_map.gd:849
 #: data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr ""
@@ -2813,7 +2817,7 @@ msgstr ""
 msgid "Reward: %s"
 msgstr ""
 
-#: story/objectives.gd:752 story/objectives.gd:3871
+#: story/objectives.gd:752 story/objectives.gd:3873
 msgid "The rocket waits on the pad. Home is first on its list."
 msgstr ""
 
@@ -2865,7 +2869,7 @@ msgid "Haul Bug"
 msgstr ""
 
 #: story/objectives.gd:933 story/objectives.gd:938 story/objectives.gd:956
-#: story/objectives.gd:995 story/objectives.gd:1081 story/objectives.gd:3638
+#: story/objectives.gd:995 story/objectives.gd:1081 story/objectives.gd:3640
 #: story/survey_route.gd:205 systems/glim/glim_guide.gd:200
 msgid "Clean new hexes for Parts."
 msgstr ""
@@ -2875,7 +2879,7 @@ msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr ""
 
 #: story/objectives.gd:954 story/objectives.gd:991 story/objectives.gd:1639
-#: story/objectives.gd:3731 story/survey_route.gd:186 systems/glim/glim_guide.gd:216
+#: story/objectives.gd:3733 story/survey_route.gd:186 systems/glim/glim_guide.gd:216
 #: ui/objective_card.gd:401 ui/objective_card.gd:493
 msgid "Sell bales at the scale for cubes."
 msgstr ""
@@ -2884,7 +2888,7 @@ msgstr ""
 msgid "Scoopie"
 msgstr ""
 
-#: story/objectives.gd:993 story/objectives.gd:3636 systems/glim/glim_guide.gd:198
+#: story/objectives.gd:993 story/objectives.gd:3638 systems/glim/glim_guide.gd:198
 msgid "Scoop up scrap metal for Parts."
 msgstr ""
 
@@ -2990,108 +2994,108 @@ msgstr ""
 msgid "Goal complete  ·  %s"
 msgstr ""
 
-#: story/objectives.gd:2457 story/objectives.gd:3805 story/objectives.gd:3842
+#: story/objectives.gd:2457 story/objectives.gd:3807 story/objectives.gd:3844
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr ""
 
-#: story/objectives.gd:3089
+#: story/objectives.gd:3091
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr ""
 
-#: story/objectives.gd:3223
+#: story/objectives.gd:3225
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3260 story/objectives.gd:3769 tools/walk_opening.gd:1366
+#: story/objectives.gd:3262 story/objectives.gd:3771 tools/walk_opening.gd:1366
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3633
+#: story/objectives.gd:3635
 msgid "Scoop metal for Parts while the crew sells bales."
 msgstr ""
 
-#: story/objectives.gd:3737
+#: story/objectives.gd:3739
 msgid "Stack another bale or sell at the scale."
 msgstr ""
 
-#: story/objectives.gd:3738 ui/settings_panel.gd:964
+#: story/objectives.gd:3740 ui/settings_panel.gd:964
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
-#: story/objectives.gd:3744
+#: story/objectives.gd:3746
 msgid "Walk onto the outpost scale to sell."
 msgstr ""
 
-#: story/objectives.gd:3746 tools/walk_travel.gd:445
+#: story/objectives.gd:3748 tools/walk_travel.gd:445
 msgid "Carry your bale to this base's scale by its bin."
 msgstr ""
 
-#: story/objectives.gd:3748
+#: story/objectives.gd:3750
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3770
+#: story/objectives.gd:3772
 msgid "Your chest is full. Bring it to the bin."
 msgstr ""
 
-#: story/objectives.gd:3816
+#: story/objectives.gd:3818
 msgid "Your chest is full. %s has a bin too."
 msgstr ""
 
-#: story/objectives.gd:3820
+#: story/objectives.gd:3822
 msgid "Carry your bale on to %s. It has a scale."
 msgstr ""
 
-#: story/objectives.gd:3824
+#: story/objectives.gd:3826
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr ""
 
-#: story/objectives.gd:3824
+#: story/objectives.gd:3826
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3862 ui/list_detail.gd:1053 ui/objective_card.gd:491
+#: story/objectives.gd:3864 ui/list_detail.gd:1053 ui/objective_card.gd:491
 #: ui/objective_card.gd:868
 msgid "Scoop electronics and metal to find Parts."
 msgstr ""
 
-#: story/objectives.gd:3872
+#: story/objectives.gd:3874
 msgid "Follow the amber marker home to the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:3880
+#: story/objectives.gd:3882
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr ""
 
-#: story/objectives.gd:3964
+#: story/objectives.gd:3966
 msgid "Fly to Garden Row"
 msgstr ""
 
-#: story/objectives.gd:3965
+#: story/objectives.gd:3967
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr ""
 
-#: story/objectives.gd:3975
+#: story/objectives.gd:3977
 msgid "Clean here or fly to %s to wake another base."
 msgstr ""
 
-#: story/objectives.gd:4041 story/objectives.gd:4113 story/waypoint_badge.gd:121
+#: story/objectives.gd:4043 story/objectives.gd:4115 story/waypoint_badge.gd:121
 msgid "%d m"
 msgstr ""
 
-#: story/objectives.gd:4063
+#: story/objectives.gd:4065
 msgid "Gold leads to %s. Mint gear and pink CD clues are optional."
 msgstr ""
 
-#: story/objectives.gd:4102
+#: story/objectives.gd:4104
 msgid "Halfway, Lumi. Your crew sold a load back home."
 msgstr ""
 
-#: story/objectives.gd:4106
+#: story/objectives.gd:4108
 msgid "Halfway, Lumi. I can still hear you."
 msgstr ""
 
-#: story/objectives.gd:4112 ui/rocket_picker.gd:178
+#: story/objectives.gd:4114 ui/rocket_picker.gd:179
 msgid "%.1f km"
 msgstr ""
 
@@ -4582,7 +4586,7 @@ msgstr ""
 msgid "Base level 5"
 msgstr ""
 
-#: systems/extras/album.gd:259
+#: systems/extras/album.gd:261
 msgid "Album: an \"after\" picture of %s (%s)."
 msgstr ""
 
@@ -5088,7 +5092,7 @@ msgstr ""
 msgid "Optional bench upgrades"
 msgstr ""
 
-#: tools/walk_opening_drive.gd:502 ui/rocket_picker.gd:212
+#: tools/walk_opening_drive.gd:502 ui/rocket_picker.gd:213
 msgid "Fly"
 msgstr ""
 
@@ -5097,8 +5101,12 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: tools/walk_travel.gd:1434 ui/system_map.gd:1039
+#: tools/walk_travel.gd:1435 ui/system_map.gd:1041
 msgid "Rocket not ready"
+msgstr ""
+
+#: tools/walk_travel.gd:1511 ui/rocket_picker.gd:279 ui/yard_builds_panel.gd:128
+msgid "Free"
 msgstr ""
 
 #: tools/walk_treasures.gd:62 tools/walk_treasures.gd:94 tools/walk_treasures.gd:111
@@ -5162,11 +5170,11 @@ msgstr ""
 msgid "HEIRLOOMS  ·  KEPT ON EVERY WORLD"
 msgstr ""
 
-#: ui/ark_bridge.gd:158 ui/rocket_picker.gd:260 ui/system_map.gd:902
+#: ui/ark_bridge.gd:158 ui/rocket_picker.gd:267 ui/system_map.gd:902
 msgid "{ui_accept}  confirm"
 msgstr ""
 
-#: ui/ark_bridge.gd:158 ui/rocket_picker.gd:96 ui/rocket_picker.gd:261
+#: ui/ark_bridge.gd:158 ui/rocket_picker.gd:97 ui/rocket_picker.gd:268
 msgid "{ui_cancel}  close"
 msgstr ""
 
@@ -5207,7 +5215,7 @@ msgid "The Cradle has to come home first."
 msgstr ""
 
 #: ui/ark_bridge.gd:262 ui/frontier_rockets.gd:42 ui/globe_view.gd:543
-#: ui/rockets_panel.gd:101 ui/system_map.gd:858
+#: ui/rockets_panel.gd:107 ui/system_map.gd:858
 msgid "Launch"
 msgstr ""
 
@@ -5315,7 +5323,7 @@ msgstr ""
 msgid "%s is ready."
 msgstr ""
 
-#: ui/bench_bots.gd:358 ui/bench_bots.gd:361 ui/loading_screen.gd:297
+#: ui/bench_bots.gd:358 ui/bench_bots.gd:361 ui/loading_screen.gd:307
 msgid "Ready"
 msgstr ""
 
@@ -5370,7 +5378,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: ui/bench_bots.gd:446 ui/bench_bots.gd:742 ui/robot_card.gd:267
-#: ui/rockets_panel.gd:139 ui/yard_builds_panel.gd:126
+#: ui/rockets_panel.gd:145 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr ""
 
@@ -7313,31 +7321,31 @@ msgstr ""
 msgid "You still need %s. %s"
 msgstr ""
 
-#: ui/loading_screen.gd:290
+#: ui/loading_screen.gd:300
 msgid "Engines steady"
 msgstr ""
 
-#: ui/loading_screen.gd:291
+#: ui/loading_screen.gd:301
 msgid "In transit"
 msgstr ""
 
-#: ui/loading_screen.gd:292
+#: ui/loading_screen.gd:302
 msgid "Approaching the landing pad"
 msgstr ""
 
-#: ui/loading_screen.gd:294
+#: ui/loading_screen.gd:304
 msgid "Loading"
 msgstr ""
 
-#: ui/loading_screen.gd:296
+#: ui/loading_screen.gd:306
 msgid "Warming up"
 msgstr ""
 
-#: ui/loading_screen.gd:688
+#: ui/loading_screen.gd:698
 msgid "The first start takes longer. After that it is quick."
 msgstr ""
 
-#: ui/loading_screen.gd:717 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:727 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr ""
 
@@ -8253,23 +8261,23 @@ msgstr ""
 msgid "Build one first."
 msgstr ""
 
-#: ui/rocket_picker.gd:72 ui/rockets_panel.gd:122
+#: ui/rocket_picker.gd:73 ui/rockets_panel.gd:128
 msgid "ROCKET"
 msgstr ""
 
-#: ui/rocket_picker.gd:79 ui/rocket_picker.gd:144
+#: ui/rocket_picker.gd:80 ui/rocket_picker.gd:145
 msgid "Where to?"
 msgstr ""
 
-#: ui/rocket_picker.gd:157
+#: ui/rocket_picker.gd:158
 msgid "No other bases found yet."
 msgstr ""
 
-#: ui/rocket_picker.gd:268
+#: ui/rocket_picker.gd:287
 msgid "An idle robot you bring will work at the new base."
 msgstr ""
 
-#: ui/rocket_picker.gd:277
+#: ui/rocket_picker.gd:296
 msgid "Fly with %s"
 msgstr ""
 
@@ -8277,27 +8285,31 @@ msgstr ""
 msgid "LAUNCH PAD"
 msgstr ""
 
-#: ui/rockets_panel.gd:58
+#: ui/rockets_panel.gd:55
+msgid "A flight costs %s."
+msgstr ""
+
+#: ui/rockets_panel.gd:62
 msgid "Not built yet"
 msgstr ""
 
-#: ui/rockets_panel.gd:61
+#: ui/rockets_panel.gd:65
 msgid "Rockets to the rest of Verdance are in the full game. The demo stays in the first district."
 msgstr ""
 
-#: ui/rockets_panel.gd:77
+#: ui/rockets_panel.gd:83
 msgid "NEARBY BASES"
 msgstr ""
 
-#: ui/rockets_panel.gd:99
+#: ui/rockets_panel.gd:105
 msgid "%d sectors away  ·  %s"
 msgstr ""
 
-#: ui/rockets_panel.gd:124
+#: ui/rockets_panel.gd:130
 msgid "Supplies every base on this planet"
 msgstr ""
 
-#: ui/rockets_panel.gd:124
+#: ui/rockets_panel.gd:130
 msgid "Supplies up to %d bases"
 msgstr ""
 
@@ -9158,10 +9170,6 @@ msgstr ""
 
 #: ui/world_picker.gd:117
 msgid "%d hexes"
-msgstr ""
-
-#: ui/yard_builds_panel.gd:128
-msgid "Free"
 msgstr ""
 
 #: data/achievements.json:achievements[first_scoop].name

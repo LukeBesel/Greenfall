@@ -5,8 +5,7 @@ extends RefCounted
 ## to buy Scoop Size II and Chest Size IV before the bridge and compare both banks.
 ## --walk-opening-gantry continues a copy of the Windpump save through the
 ## rocket, attempted climb to orbit, hard landing and repair at the crane.
-## --walk-opening-gantry-supply=out flies the damaged ship back to Garden Row.
-## Add =back instead on Continue for the guided flight to the unfinished crane.
+## On the way it presses E at the wreck: no flight list until the repair.
 ## No staging. The ordinary autosaves can also resume at a later checkpoint.
 ## Play clock deltas include time working alongside the crew, excluding loads and menus.
 
@@ -69,8 +68,7 @@ static func run(order: int = 2, onward: Callable = Callable(), after_wake: bool 
 	fleet.crew.hub_bale_cashed.disconnect(report)
 	_mark("stop")
 	if WalkOpening._fails.is_empty():
-		var detour := order == 3 and DevHooks.get_s("walk-opening-gantry-supply", "") == "out"
-		WalkOpening._check(SaveManager.save_game(), "saved the damaged ship at Garden Row" if detour else "saved the paid crew and the wake at " + _town)
+		WalkOpening._check(SaveManager.save_game(), "saved the paid crew and the wake at " + _town)
 
 
 static var before_walk := Callable()  # tools/full_run.gd: what the player buys at home before the long walk
@@ -629,15 +627,13 @@ static func _gantry(fleet: SphereFleet) -> void:
 		await _flight(launch, 3)
 		if not WalkOpening._fails.is_empty():
 			return
-	var detour := DevHooks.get_s("walk-opening-gantry-supply", "")
-	if detour != "":
-		await _supply_hop(launch, detour)
-		if detour != "back" or not WalkOpening._fails.is_empty():
-			return
 	var ship := sites.hop.parked()
 	WalkOpening._check(sites.rocket_site() == _site and sites.purpose.site == _site and fleet.here_hub() == _local_cell
 		and bool(GameState.flags.get("rocket_frame_bent", false)) and not HubHop.first_diversion(sites.purpose.planet, launch, _site)
 		and ship != null and ship.condition == ShipModel.COND_WRECK, "Lumi and the damaged ship reached Gantry Works")
+	if not WalkOpening._fails.is_empty():
+		return
+	await _stay_grounded()
 	if not WalkOpening._fails.is_empty():
 		return
 	await _station(fleet)
@@ -653,42 +649,14 @@ static func _gantry(fleet: SphereFleet) -> void:
 	WalkOpening._check(WalkOpening._ob.current().get("id") == "tower2", "the next goal is to boost the signal tower")
 
 
-## Leave the first landing unfinished. The next process must restore
-## both the new parking spot and the unfinished job across the river.
-static func _supply_hop(garden: int, leg: String) -> void:
+## The wreck names its repair, and E opens no flight list.
+static func _stay_grounded() -> void:
 	var sites := WalkOpening._so.sites
-	var back := leg == "back"
-	var origin := garden if back else _site
-	var destination := _site if back else garden
-	var town := HubPlan.hub_name(sites.purpose.planet, destination)
-	WalkOpening._check(leg in ["out", "back"] and sites.rocket_site() == origin and HubPlan.seen(_site)
-		and not HubPlan.woken(_site) and GameState.flags.get("rocket_frame_bent", false),
-		"the unfinished crane and damaged ship agree with the departure pad")
+	await _board(_site)
 	if not WalkOpening._fails.is_empty():
 		return
-	await _open_rocket(origin)
-	if not WalkOpening._fails.is_empty():
-		return
-	var button := WalkTravel._fly_button(sites.picker, town)
-	WalkOpening._check(button != null and not button.disabled, "the damaged ship can still reach " + town)
-	if not WalkOpening._fails.is_empty():
-		return
-	if back:
-		WalkOpening._check(button.has_focus(), "Continue selects the unfinished repair at " + town)
-		if not WalkOpening._fails.is_empty():
-			return
-		if WalkOpening._pad:
-			await WalkOpening._tap_ui("ui_accept")
-		else:
-			await WalkOpening._key_tap(KEY_ENTER)
-	else:
-		await WalkOpening._click(button)
-	await _landing(destination, false, true)
-	if not back and WalkOpening._fails.is_empty():
-		# The ship saves the instant Lumi lands. The town is still checking
-		# its walking lanes. Let the physics queries finish before quitting.
-		await WalkOpening._wait(func() -> bool: return sites.sm.probed.has(destination), 45.0)
-		WalkOpening._check(sites.sm.probed.has(destination), "the new yard finished its landing checks")
+	WalkOpening._check(OrbitSites.grounded() and not sites.picker.is_open, "E at the wreck opens no flight list")
+	WalkOpening._check(WalkOpening._p.input.enabled, "Lumi keeps the controls")
 
 
 static func _build_rocket(launch: int) -> void:
@@ -721,6 +689,12 @@ static func _build_rocket(launch: int) -> void:
 
 
 static func _open_rocket(launch: int) -> void:
+	await _board(launch)
+	if WalkOpening._fails.is_empty():
+		WalkOpening._check(WalkOpening._so.sites.picker.is_open, "E at the ramp opens the rocket's destination list")
+
+
+static func _board(launch: int) -> void:
 	var sites := WalkOpening._so.sites
 	var p := WalkOpening._p
 	var pad := sites.sm.pad_xf(launch)
@@ -741,7 +715,6 @@ static func _open_rocket(launch: int) -> void:
 		return
 	await WalkOpening._tap("interact")
 	await WalkOpening._frames(8)
-	WalkOpening._check(sites.picker.is_open, "E at the ramp opens the rocket's destination list")
 
 
 static func _flight(launch: int, order: int, survey := false) -> void:

@@ -306,6 +306,13 @@ class Navigator extends Control:
 		var spacing := 15 if size.x >= 450 else (30 if size.x >= 260 else 45)
 		var occupied: Array[Rect2] = []
 		var start := floori((heading - HALF_ARC) / 5.0)
+		# All ticks of one width go to the graphics card together: each line alone was a draw call.
+		var under := PackedVector2Array()
+		var under_c := PackedColorArray()
+		var long := PackedVector2Array()
+		var long_c := PackedColorArray()
+		var short := PackedVector2Array()
+		var short_c := PackedColorArray()
 		for k: int in range(start, start + 32):
 			var delta_deg := k * 5.0 - heading
 			var fade := smoothstep(0.0, 18.0, HALF_ARC - absf(delta_deg))
@@ -317,8 +324,10 @@ class Navigator extends Control:
 			var cardinal := degree % 90 == 0
 			var p := Vector2(x, 17)
 			var tip := p - Vector2(0, 11 if major else 5)
-			draw_line(p, tip, Color(DARK, 0.76 * fade), 4, true)
-			draw_line(p, tip, Color(1, 1, 1, fade * (1.0 if major else 0.72)), 2 if major else 1.3, true)
+			under.append_array([p, tip])
+			under_c.append(Color(DARK, 0.76 * fade))
+			(long if major else short).append_array([p, tip])
+			(long_c if major else short_c).append(Color(1, 1, 1, fade * (1.0 if major else 0.72)))
 			if major:
 				var label: String = CARDINALS[degree / 90] if cardinal else str(degree)
 				var width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 18 if cardinal else 13).x
@@ -327,6 +336,12 @@ class Navigator extends Control:
 					continue
 				occupied.append(bounds)
 				_text(font, label, x, 38 if cardinal else 36, 18 if cardinal else 13, Color(1, 1, 1, fade))
+		if not under.is_empty():
+			draw_multiline_colors(under, under_c, 4, true)
+		if not long.is_empty():
+			draw_multiline_colors(long, long_c, 2, true)
+		if not short.is_empty():
+			draw_multiline_colors(short, short_c, 1.3, true)
 		draw_colored_polygon(PackedVector2Array([Vector2(mid-5,0),Vector2(mid+5,0),Vector2(mid,6)]), SKY)
 		_draw_contacts(font, occupied)
 		for pin: Dictionary in layout_pins(font):
@@ -392,6 +407,7 @@ class Navigator extends Control:
 
 	func _draw_contacts(font: Font, occupied: Array[Rect2]) -> void:
 		var drawn := 0
+		var dots := Dots.new()
 		for group: Dictionary in groups():
 			var tint := BotBadge.role_color(group.role)
 			for shift: float in [0.0, 17.0, -17.0, 34.0, -34.0]:
@@ -414,8 +430,8 @@ class Navigator extends Control:
 				if not clear:
 					continue
 				var dot := Vector2(x, 7 if group.n > 1 else 10)
-				draw_circle(dot, 6, DARK, true, -1, true)
-				draw_circle(dot, 4, Color(tint, 1.0 - group.distance * 0.45), true, -1, true)
+				dots.add(dot, 6, DARK)
+				dots.add(dot, 4, Color(tint, 1.0 - group.distance * 0.45))
 				if group.n > 1:
 					_text(font, str(group.n), x, 23, 12, tint)
 				occupied.append(bounds)
@@ -423,6 +439,33 @@ class Navigator extends Control:
 				break
 			if drawn == 10:
 				break
+		dots.draw(self)
+
+	## Soft-edged dots in one draw call, in the order they were added.
+	class Dots:
+		const SIDES := 24
+		const SOFT := 0.6  # pixels in and out of the edge
+		var points := PackedVector2Array()
+		var colors := PackedColorArray()
+		var order := PackedInt32Array()
+
+		func add(at: Vector2, radius: float, color: Color) -> void:
+			var c := points.size()
+			points.append(at)
+			colors.append(color)
+			for i: int in SIDES:
+				var out := Vector2.from_angle(TAU * i / SIDES)
+				points.append(at + out * (radius - SOFT))
+				colors.append(color)
+				points.append(at + out * (radius + SOFT))
+				colors.append(Color(color, 0.0))
+				var a := c + 1 + i * 2
+				var b := c + 1 + (i + 1) % SIDES * 2
+				order.append_array([c, a, b, a, a + 1, b, b, a + 1, b + 1])
+
+		func draw(on: CanvasItem) -> void:
+			if not order.is_empty():
+				RenderingServer.canvas_item_add_triangle_array(on.get_canvas_item(), order, points, colors)
 
 	const PIN := SKY
 

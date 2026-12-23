@@ -36,7 +36,7 @@ static func _snap(s: Node) -> Dictionary:
 		"planet_clean": snappedf(g.planet.restored_fraction(), 0.000001),
 		"lumi_dir": "%.4f,%.4f,%.4f" % [at[0], at[1], at[2]],
 		"lumi_fill": snappedf(p.compartment.fill, 0.01),
-		"parts_found": s.field.part_found.count(1),
+		"parts_found": (s.field as SphereField)._found_keys.size(),
 		"sites": str(OrbitSave.site_cells(GameState.orbit)),
 		"sites_built": str(OrbitSave.sites_to_array((s.get("orbit") as SliceOrbit).globe.sites)),
 		"hexes_paid": (GameState.orbit.get("hexes_paid", {}) as Dictionary).size(),
