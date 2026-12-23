@@ -108,6 +108,8 @@ func _setup() -> void:
 		BaseShots.run_dev(so)
 	if DevHooks.has("walk-planets"):  # [planets] dev: Verdance to Ochre and back with real input (tools/walk_planets.gd)
 		WalkPlanets.run_dev(so)
+	if DevHooks.has("walk-landing"):  # dev: a new planet landed on with nothing standing (tools/walk_landing.gd)
+		WalkLanding.run_dev(so)
 	if DevHooks.has("shuttle-shots"):  # [art5] dev: frames of the shuttle and its hops (tools/shuttle_shots.gd)
 		ShuttleShots.run_dev(so)
 	if DevHooks.has("walk-goals"):  # [v9d] dev: every goal can complete, one of each kind played with real input (tools/walk_goals.gd)
@@ -450,13 +452,14 @@ func _picker_destinations() -> Array:
 ## The card names one unlocked flight. Bring it into view beside Home
 ## without changing the distance order Juno uses when choosing a town.
 static func _return_offers(rows: Array, stop: String, planet := "verdance") -> void:
+	var guided := PlanetSteps.guided(planet)
 	var marked := -1
 	var pickup := -1
 	for j: int in rows.size():
 		var row: Dictionary = rows[j]
 		var site := int(row.site)
-		if planet == "verdance" and not HubPlan.is_main(planet, site) and not HubPlan.woken(site):
-			row["gift"] = HubPlan.entry("verdance", site).get("gift", {})
+		if guided and not HubPlan.is_main(planet, site) and not HubPlan.woken(site) and HubPlan.entry(planet, site).has("gift"):
+			row["gift"] = HubPlan.entry(planet, site).get("gift", {})
 		if not stop.is_empty() and row.name == stop and not row.has("locked") and not row.get("home", false):
 			marked = j
 		if pickup < 0 and row.get("pickup", false) and not row.has("locked"):
@@ -467,8 +470,8 @@ static func _return_offers(rows: Array, stop: String, planet := "verdance") -> v
 		pick.tag = TranslationServer.translate("NEXT STOP")
 		pick.preferred = true  # Confirm follows the card. Up still reaches Home from a far yard.
 		rows.insert(slot, pick)
-	elif planet == "verdance" and pickup > 0 and stop.is_empty() and HubPlan.next_site("verdance") < 0:
-		# At ten yards a spare robot can be several screens down.
+	elif guided and pickup > 0 and stop.is_empty() and HubPlan.next_site(planet) < 0:
+		# At ten yards or more a spare robot can be several screens down.
 		# Show the closest pickup near Home without marking it as a mission.
 		var slot := 1 if rows[0].get("home", false) else 0
 		var source: Dictionary = rows.pop_at(pickup)
@@ -543,7 +546,7 @@ func _sync_rocket() -> void:
 ## On Continue the solid can already be in place when the crew first loads.
 func _sync_rocket_obstacle(ship: ShipModel, fitted: bool) -> void:
 	var crew := so.crews.crew if so.crews else null
-	if crew == null or crew.planet_id != "verdance" or crew.surface == null:
+	if crew == null or not crew.smart() or crew.surface == null:
 		return
 	if not fitted and crew == _rocket_crew and ship.global_position == _rocket_at:
 		return

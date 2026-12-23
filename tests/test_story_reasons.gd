@@ -3,7 +3,7 @@ extends GutTest
 ## Verdance says why: story objectives carry a reason line (desc; hint while waiting), every goal
 ## in the chain resolves to a reason (data/story_reasons.json), and the exit beat has its lines.
 
-const HOW_ONLY: Array[String] = ["Workbench, Build tab.", "Workbench, Upgrades tab.", "Workbench.", "Workbench, Bots tab."]
+const HOW_ONLY: Array[String] = ["Workbench, under Base.", "Workbench, Upgrades tab.", "Workbench.", "Workbench, Bots tab."]
 
 
 func test_every_story_objective_has_a_reason_line() -> void:
@@ -20,6 +20,14 @@ func test_every_story_objective_has_a_reason_line() -> void:
 			assert_gt(str(def.get("hint", "")).length(), 12, "objective %s has a line while it waits" % id)
 		var lines: Array = Objectives.step_lines(def)  # [v6pace] hub steps: WREN speaks their story reason
 		assert_false(lines.is_empty(), "objective %s has WREN's line" % id)
+
+
+## The workbench has no Build tab: no line may send the player there.
+func test_no_line_names_the_old_build_tab() -> void:
+	var pot := FileAccess.get_file_as_string("res://locale/greenfall.pot")
+	assert_gt(pot.length(), 1000)
+	for old: String in ["Build tab", "Build → "]:
+		assert_false(pot.contains(old), old)
 
 
 func test_every_goal_has_a_reason() -> void:

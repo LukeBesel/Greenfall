@@ -4,7 +4,7 @@
      "desc": "Follow the marker. Pick up all the trash in each hex.",
      "lines": ["I thought this moon had frozen solid. Look at that steam, Lumi."]},
     {"id": "tower", "text": "Build the signal tower", "type": "tower", "target": 1,
-     "desc": "Workbench, Build tab. Then WREN can talk to you.",
+     "desc": "Workbench, under Base. Then WREN can talk to you.",
      "lines": ["Build the tower, Lumi. Then I can stay with you."]},
     {"hub": 2}, {"hub": 3}, {"hub": 4},
     {"id": "rime_pipes", "text": "Clean 10% of Rime", "type": "planet_pct", "target": 0.1,

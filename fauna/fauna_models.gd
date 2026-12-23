@@ -26,15 +26,31 @@ const IDS: Array[String] = ["cat", "cat_sit", "cat_curl", "rat", "rabbit", "deer
 	"glasswing_fly", "mossback", "mossback_tuck", "skipper", "driftbell", "longback"]
 
 
+## All of IDS, made ahead by tools/bake_fauna.gd: the same meshes, read on a loader thread.
+const BAKED: String = "res://art/models/fauna/built.res"
+
+
 static func prewarm() -> void:
+	if ResourceLoader.exists(BAKED):
+		var file: Resource = await BuildBudget.fetch(BAKED)
+		if file == null:
+			file = load(BAKED)
+		var made: Dictionary = file.get_meta("meshes")
+		for id: String in made:
+			if not _cache.has(id):
+				_cache[id] = made[id]
 	for id: String in IDS:
 		mesh(id)
 		await BuildBudget.check("fauna model")
 
 
 static func mesh(id: String) -> Mesh:
-	if _cache.has(id):
-		return _cache[id]
+	if not _cache.has(id):
+		_cache[id] = build(id)
+	return _cache[id]
+
+
+static func build(id: String) -> Mesh:
 	var m: Mesh = sculpted(id)
 	if m == null and id in FaunaNativeModels.IDS:
 		m = FaunaNativeModels.mesh(id)
@@ -62,7 +78,6 @@ static func mesh(id: String) -> Mesh:
 			m = bird(id.trim_suffix("_fly"), true)
 	if m == null:
 		m = cat_stand()
-	_cache[id] = m
 	return m
 
 

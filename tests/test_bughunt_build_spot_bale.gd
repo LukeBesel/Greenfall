@@ -121,3 +121,18 @@ func test_a_bale_does_not_take_e_from_a_payable_build_spot(carrying: bool = use_
 	_press_e(p)
 	assert_true(FarYard.is_built(2, "bench"), "the first E builds the Workbench")
 	assert_eq(p.carried.size(), 1 if carrying else 0, "the bale stays where it was")
+
+
+## The trash bin's spot is free, so it has no price to check: it keeps E the same way.
+func test_a_free_build_spot_keeps_e() -> void:
+	var yard: Yard = _yard()[0]
+	var ia := yard.interactables
+	var at := Node3D.new()
+	at.position = Vector3(0, 0, -60)
+	yard.add_child(at)
+	var e: Dictionary = ia.register(at, 3.0, "E   Build the trash bin", func() -> void: pass)
+	ia.mark_build(e)
+	assert_false(ia.at_build(at.global_position, Vector3.UP, 2.0), "no price, not marked free")
+	ia.mark_build(e, true)
+	assert_true(ia.at_build(at.global_position, Vector3.UP, 2.0), "the free bin comes before a bale")
+	assert_false(ia.at_build(at.global_position + Vector3(2.5, 0, 0), Vector3.UP, 2.0), "from the rim a bale can be handled")

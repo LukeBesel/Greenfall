@@ -202,7 +202,7 @@ func test_baler_and_juno_instructions_follow_the_price_and_the_load() -> void:
 	GameState.currencies["cubes"] = BigNum.from_float(cost.cubes)
 	o.situation = o.situation_hint()
 	card._process(0.1)
-	assert_eq(o.step_target(o.current()).row, ["build", "glim"])
+	assert_eq(o.step_target(o.current()).row, ["patch", "glim"])
 	assert_eq(o.step_target(o.current()).to, "bench")
 	card._process(2.0)
 	assert_true(card._why.visible and not card._chips.visible)

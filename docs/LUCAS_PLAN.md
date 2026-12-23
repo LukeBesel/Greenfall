@@ -328,7 +328,7 @@ Initial integration evidence is in [TASKS](archive/TASKS_2026-12-16.md). A stage
 - [ ] [GF-103](reference/lucas_dec11.txt#L131) Keep the silly curiosities (squeaky ducks, gnomes and the rest) exactly as they are.
 - [ ] [GF-104](reference/lucas_dec11.txt#L132) Add serious collectibles alongside them, kept for later.
 - [ ] [GF-105](reference/lucas_dec11.txt#L133) Finds go into a Codex collection page, not a display at the base.
-- [x] [GF-106](reference/lucas_dec11.txt#L134) Near the end of Verdance you build one Museum, left behind for whoever comes after. It shows every collectible, with empty plinths for missing ones. Filling it is the 100% goal.
+- [x] [GF-106](reference/lucas_dec11.txt#L134) Near the end of Verdance you build one Museum, left behind for whoever comes after. It shows every collectible, with empty plinths for missing ones. Filling it is the 100% goal. **Changed 23 Dec 2026:** each planet has its own Museum, unlocked once you have been to the next planet, and the last planet has the one with everything.
 
 #### CDs and songs
 
