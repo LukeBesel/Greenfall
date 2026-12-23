@@ -1266,6 +1266,11 @@ func _sync_hub_level(l: int) -> void:
 		EventBus.toast.emit(tr("The radio is by the workbench now, out of the way."), "low")
 
 
+## At a later planet's landing yard, by the marked spot where E builds its first workbench (free).
+func at_bench_spot() -> bool:
+	return Camp.bench_missing() and near_bench() and not (sites and sites.purpose and sites.purpose.bench_point() is Vector3)
+
+
 ## The workbench: the start site's "bench" anchor (falls back to the pad centre).
 func bench_position() -> Vector3:
 	var sm: SiteManager = globe.site_manager
@@ -1282,11 +1287,6 @@ func bench_position() -> Vector3:
 func near_bench() -> bool:
 	var patch: Patch = w.get("patch")
 	return patch != null and patch.global_position.distance_to(bench_position()) < BENCH_RANGE
-
-
-## At a later planet's landing yard, by the marked spot where E builds its first workbench (free).
-func at_bench_spot() -> bool:
-	return Camp.bench_missing() and near_bench() and not (sites and sites.purpose and sites.purpose.bench_point() is Vector3)
 
 
 func _build_upgrades() -> void:
