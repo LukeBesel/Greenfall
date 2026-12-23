@@ -72,6 +72,7 @@ var _sting_last: Dictionary = {}  # sting name -> real second it last played
 var _tunes_hush: bool = false  # [tunes] a song (or the quiet between songs) owns the music
 var _loading_music_muted := false
 ## [v6sound] Game seconds (follows the time scale): the per-sound gap gate and the sound log.
+## Runs on while the tree is paused: the menus' own sounds go through the gap gate too.
 var game_t: float = 0.0
 var _last_play: Dictionary = {}  # sound -> game_t of its last play
 var _last_take: Dictionary = {}  # [v9s] sound -> index of the take it played last
@@ -1106,6 +1107,8 @@ func _process(delta: float) -> void:
 		_loading_music_muted = loading
 		apply_volumes()  # silence both the synth's existing tails and the CD player
 	if _world_paused:
+		if get_tree().paused:  # else every click after a menu's first came "too soon" and was dropped
+			game_t += delta
 		_music_last_us = Time.get_ticks_usec()
 		return
 	_turn_play(Time.get_ticks_msec() * 0.001)
