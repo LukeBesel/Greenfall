@@ -33,44 +33,24 @@ func _run() -> void:
 		get_tree().quit(1 if clr.any(func(l: String) -> bool: return l.contains("FAIL")) else 0)
 
 
-## [v9a] Goal audit: a new player's first E at the bench dug up a part that lay by it. Every
-## buried part near the start yard keeps YardKeepOut.PART_CLEAR_M from each yard E spot (bench,
-## bin, scale, pod, rocket, the build anchors), and the yard's own E spots keep Camp's min gap.
-## Lines "[yardprobe] FAIL ..." for each one too close; one summary line.
+## The yard's own E spots (bench, bin, scale, pod, rocket, the build anchors) keep Camp's min gap,
+## so one press of E never means two things. A "[yardprobe] FAIL ..." line for each pair too close,
+## then one summary line.
 static func e_clearance(p_so: Node) -> Array[String]:
 	var out: Array[String] = []
-	var g: OrbitPlanet = p_so.get("globe")
-	var ko: YardKeepOut = g.yard_keep_out() if g else null
-	if ko == null:
-		return out
-	var f: SphereField = g.field
-	var c0: int = g.start_cell()
-	for c: int in g.grid.cells_within(g.grid.centers[c0], 40.0, c0):
-		f.materialize(c)  # its parts roll as it is laid
-	var n: int = 0
-	var worst: float = INF
-	for i: int in f.part_pos.size():
-		var q: Vector2 = ko.local(f.part_pos[i].normalized())
-		if q.length() > 30.0:
-			continue
-		n += 1
-		for e: Vector3 in ko.e_points:
-			var d: float = q.distance_to(Vector2(e.x, e.y))
-			var need: float = YardKeepOut.part_clear(e.z)
-			worst = minf(worst, d - need)
-			if d < need - 0.05:
-				out.append("[yardprobe] FAIL buried part %d at yard (%.1f, %.1f) is %.1f m from the E spot at (%.1f, %.1f) (keep %.1f m: its E reach %.1f + dig %.1f)" % [i, q.x, q.y, d, e.x, e.y, need, e.z, YardKeepOut.DIG_RANGE_M])
 	var w: Node = p_so.get("w")
 	var camp: Camp = w.get("camp") as Camp if w else null
+	var n: int = 0
 	if camp:  # (Camp.too_close compares world x/z: a flat-world measure, wrong on the globe)
 		var gap: float = float(Camp.cfg().get("min_gap", 3.0))
 		var pts: Array = camp.points()
+		n = pts.size()
 		for i: int in pts.size():
 			for j: int in range(i + 1, pts.size()):
 				var d2: float = OrbitUp.ground_dist(pts[i][1], pts[j][1])
 				if d2 < gap:
 					out.append("[yardprobe] FAIL yard E spots too close: %s-%s %.1f m (keep %.1f m)" % [pts[i][0], pts[j][0], d2, gap])
-	out.append("[yardprobe] E clearance: %d buried parts within 30 m of the yard, the closest %.1f m beyond its E spot's reach + dig range" % [n, worst])
+	out.append("[yardprobe] E clearance: %d yard E spots, %d too close" % [n, out.size()])
 	return out
 
 

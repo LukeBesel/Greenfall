@@ -1001,6 +1001,7 @@ func _start_intro_or_place_pod() -> void:
 	if hud:
 		hud.visible = false  # no one-frame HUD flash before the deferred intro starts (as the flat slice)
 	intro.cover_now()
+	FilmRehearsal.begin(w)
 	intro.play.call_deferred()
 
 
