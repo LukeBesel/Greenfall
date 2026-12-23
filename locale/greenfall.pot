@@ -614,15 +614,15 @@ msgstr ""
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr ""
 
-#: planet/cd_finds.gd:476
+#: planet/cd_finds.gd:481
 msgid "A scratched CD lay under the trash."
 msgstr ""
 
-#: planet/cd_finds.gd:476
+#: planet/cd_finds.gd:481
 msgid "An old CD lay under the trash."
 msgstr ""
 
-#: planet/cd_finds.gd:575
+#: planet/cd_finds.gd:580
 msgid "Your CD case is full."
 msgstr ""
 
@@ -7472,7 +7472,7 @@ msgstr ""
 
 #: tools/walk_museum.gd:91 ui/codex_screen.gd:790 ui/codex_screen.gd:845
 #: ui/codex_screen.gd:962 ui/codex_screen.gd:984 ui/treasure_shelf.gd:141
-#: ui/treasure_shelf.gd:257
+#: ui/treasure_shelf.gd:270
 msgid "Not found yet"
 msgstr ""
 
@@ -11472,15 +11472,15 @@ msgstr ""
 msgid "Nothing to show yet."
 msgstr ""
 
-#: ui/treasure_shelf.gd:146
+#: ui/treasure_shelf.gd:147
 msgid "Found in %s"
 msgstr ""
 
-#: ui/treasure_shelf.gd:165
+#: ui/treasure_shelf.gd:166
 msgid "Read the letter"
 msgstr ""
 
-#: ui/treasure_shelf.gd:218
+#: ui/treasure_shelf.gd:231
 msgid "%s, base %d"
 msgstr ""
 
