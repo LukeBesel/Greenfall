@@ -259,7 +259,8 @@ func test_numbers_and_triggers_change_the_page() -> void:
 	hub.go("goals")
 	await get_tree().process_frame
 	await get_tree().process_frame
-	assert_gte(hub._goals().get_global_rect().position.y, JunoHub.inset, "the goal card is under the tabs")
+	assert_gte(hub._goals_page._panel.get_global_rect().position.y, JunoHub.inset, "the goals page is under the tabs")
+	assert_false(hub._goals().is_visible_in_tree(), "the small card does not show through it")
 	hub.go("robots")
 	await get_tree().process_frame
 	hub.go("upgrades")
@@ -559,3 +560,30 @@ func _press_w(s: float) -> void:
 func _wait(s: float) -> void:
 	for k: int in ceili(s * Engine.physics_ticks_per_second):
 		await get_tree().physics_frame
+
+
+func test_a_controller_moves_and_leaves_the_goals_page() -> void:
+	await _close_all()
+	var hub := _hub()
+	hub.open("goals")
+	var page := hub._goals_page
+	page._left.custom_minimum_size.y = 3000.0
+	for i: int in 3:
+		await get_tree().process_frame
+	assert_eq(get_viewport().gui_get_focus_owner(), page._map, "something has the focus")
+	for b: JoyButton in [JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_UP]:
+		for down: bool in [true, false]:
+			var e := InputEventJoypadButton.new()
+			e.button_index = b
+			e.pressed = down
+			get_viewport().push_input(e, true)
+	assert_eq(page._scroll.scroll_vertical, GoalsPage.SCROLL_PX, "two down, one up")
+	assert_eq(get_viewport().gui_get_focus_owner(), page._map)
+	page._left.custom_minimum_size.y = 0.0
+	for down: bool in [true, false]:
+		var e := InputEventJoypadButton.new()
+		e.button_index = JOY_BUTTON_B
+		e.pressed = down
+		get_viewport().push_input(e, true)
+	assert_false(hub.is_open or page.is_open or get_tree().paused, "B closes it and the game runs on")
+	await get_tree().process_frame

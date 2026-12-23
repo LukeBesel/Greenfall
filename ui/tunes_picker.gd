@@ -13,6 +13,7 @@ const SOFT := UITheme.MUTED
 const W := JunoHub.PAGE.x
 const H := JunoHub.PAGE.y
 const START := 743.0
+const WAVE_TOP := 157.0
 const PAGES := ["shells","hats","glows","designs"]
 ## Lucas, 15 Dec: Juno's looks are changed in the Locker only. His four pages stay built, for the
 ## previews and their tests, but the player has no way in.
@@ -61,6 +62,7 @@ var _last_paused := false
 var _page_left: Button
 var _page_right: Button
 var _clock := 0.0
+var _wave_top := WAVE_TOP
 
 
 func _at(node: Control, x: float, y: float, w: float, h: float) -> void:
@@ -143,10 +145,11 @@ func _ready() -> void:
 	_hint = _button(1175,11,45,40,"",close)
 	Settings.input_device_changed.connect(func(_pad: bool) -> void: _close_tip())
 	_hint.draw.connect(JunoHub.cross.bind(_hint))
-	_heading = _line(789,64,426,29,15,TEXT,"semibold",false,1)
+	_heading = _line(789,66,426,24,15,TEXT,"semibold",false,1)
 	_at(_sleeve,771,106,168,134)
 	_track = _line(948,96,265,35,23,TEXT,"semibold")
 	_credit = _line(948,130,265,25,15,SOFT)
+	_credit.add_theme_constant_override("line_spacing",-1)
 	_position = _line(948,201,100,19,15,SOFT)
 	_duration = _line(1125,201,88,19,15,SOFT)
 	_duration.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -155,12 +158,13 @@ func _ready() -> void:
 	_action = _button(996,221,168,38,"",_act)
 	_action.move_to_front()
 	Inst.primary(_action)
+	_action.add_theme_color_override("font_disabled_color",Color(TEXT,0.72))  # no radio near: still to be read
 	_build_styles()
 	_build_volume()
 	_genre = _line(770,306,441,26,15,ICE,"semibold",false,1)
-	_bio = _line(770,331,442,76,16,TEXT,"regular",true)
+	_bio = _line(770,330,442,75,16,TEXT,"regular",true)
 	_bio.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	_where = _line(770,410,442,36,15,ICE,"medium",true)
+	_where = _line(770,406,442,47,15,ICE,"medium",true)
 	_confirm = _button(764,388,454,47,"",_play_armed)
 	Inst.primary(_confirm)
 	_confirm.hide()
@@ -259,7 +263,7 @@ func _build_volume() -> void:
 
 
 func _chassis() -> void:
-	_card.draw_style_box(Inst.panel(0),Rect2(START,0,W-START,451))
+	_card.draw_style_box(Inst.panel(0),Rect2(START,0,W-START,456))
 	_card.draw_style_box(Inst.panel(0),Rect2(0,463,W,H-463))
 	_card.draw_rect(Rect2(770,20,3,24),ICE)  # the mark beside a screen's name (Inst.header)
 	for y in [59,301]:
@@ -271,7 +275,7 @@ func _chassis() -> void:
 		_card.draw_arc(Vector2(784,280),r,-0.72,0.72,16,TEXT,1.7,true)
 	if _sleeve.visible:
 		var tint := AMBER if _broken else ICE
-		Glass.wave(_card,_samples, Rect2(949,157,263,33),_progress,tint)
+		Glass.wave(_card,_samples, Rect2(949,_wave_top,263,190-_wave_top),_progress,tint)
 		_card.draw_line(Vector2(949,197),Vector2(1212,197),Color(ICE,0.25),3,true)
 		var end := Vector2(949 + 263*_progress,197)
 		_card.draw_line(Vector2(949,197),end,tint,3,true)
@@ -545,11 +549,19 @@ func _preview(id: String) -> void:
 	_selected = id
 	_track.text = tr(Tunes.title(id))
 	_track.tooltip_text = _track.text
-	_track.add_theme_font_size_override("font_size",20 if _track.text.length()>21 else 23)
 	_credit.text = Tunes.credit(id)
 	_credit.tooltip_text = _credit.text
 	_credit.mouse_filter = Control.MOUSE_FILTER_PASS
-	_credit.add_theme_font_size_override("font_size",14 if _credit.text.length()>37 else 15)
+	# A long band and planet take a second line: the name above and the wave below make room.
+	var two := not _largest(_credit,[15])
+	_credit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if two else TextServer.AUTOWRAP_OFF
+	_credit.max_lines_visible = 2 if two else -1
+	_largest(_track,[21,19,17] if two else [23,21,19,17])
+	_track.position.y = 90 if two else 96
+	_track.size = Vector2(265,26 if two else 35)
+	_credit.position.y = 122 if two else 130
+	_credit.size = Vector2(265,46 if two else 25)
+	_wave_top = WAVE_TOP+11 if two else WAVE_TOP
 	var a := Tunes.artist(str(Tunes.song(id).get("artist","")))
 	var genre := str(a.get("genre",""))
 	_genre.show()
@@ -586,6 +598,15 @@ func _preview(id: String) -> void:
 	else:
 		_where.text = tr("Found on %s") % Tunes.planet_name(Tunes.where_found(id))
 	_sync_track()
+
+
+## The largest of these sizes at which the line fits its own width. False: even the smallest is too wide.
+static func _largest(l: Label, sizes: Array) -> bool:
+	for px: int in sizes:
+		l.add_theme_font_size_override("font_size",px)
+		if l.get_theme_font("font").get_string_size(l.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x <= l.size.x:
+			return true
+	return false
 
 
 static func _stamp(seconds: int) -> String:
