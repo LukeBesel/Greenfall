@@ -1855,6 +1855,14 @@
   "pt_BR": "Limpe o hexágono marcado para soltar uma caixa de carga.",
   "zh_CN": "清理标记的六角格，让货箱露出来。"
  },
+ "Clear the marked hex to reach the next lamp.": {
+  "de": "Mach das markierte Hexfeld sauber, um an die nächste Lampe zu kommen.",
+  "es": "Limpia el hexágono marcado para llegar a la siguiente lámpara.",
+  "fr": "Nettoie l'hexagone indiqué pour atteindre la prochaine lampe.",
+  "ja": "印の付いたヘックスを片付けて、次のランプまで行こう。",
+  "pt_BR": "Limpe o hexágono marcado para chegar à próxima lâmpada.",
+  "zh_CN": "清理标记的六角格，才能够到下一盏灯。"
+ },
  "Clear the marked hex to reach the next net.": {
   "de": "Mach das markierte Hexfeld sauber, um an das nächste Netz zu kommen.",
   "es": "Limpia el hexágono marcado para llegar a la siguiente red.",

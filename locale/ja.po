@@ -17181,6 +17181,10 @@ msgstr "きれいな水がここからサンゴ礁へ流れる。魚もその流
 msgid "Light the mooring lamps along the shore: %d / %d"
 msgstr "岸辺の係留灯をともそう：%d / %d"
 
+#: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].clear_text
+msgid "Clear the marked hex to reach the next lamp."
+msgstr "印の付いたヘックスを片付けて、次のランプまで行こう。"
+
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].prompt
 msgid "light the mooring lamp"
 msgstr "係留灯をともす"
