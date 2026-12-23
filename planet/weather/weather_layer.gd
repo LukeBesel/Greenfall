@@ -45,6 +45,8 @@ static func color(v: Variant, fallback: Color) -> Color:
 func _build(id: String) -> void:
 	mat = ShaderMaterial.new()
 	mat.shader = VEIL if veil else DRIFT
+	if cfg.has("shader"):  # a planet's own look, with the same uniforms as its kind
+		mat.shader = load(str(cfg["shader"]))
 	var b: Array = cfg.get("box", [45, 1, 45] if veil else [12, 6, 12])
 	box = Vector3(b[0], b[1], b[2])
 	mat.set_shader_parameter("box", box)
