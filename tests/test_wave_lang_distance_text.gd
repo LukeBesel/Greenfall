@@ -15,6 +15,7 @@ func after_each() -> void:
 
 func test_the_distance_under_the_goal_badge_follows_the_text_size() -> void:
 	var badge: Control = autofree(Waypoint.Badge.new())
+	autofree(badge.get("edge"))
 	if not badge.has_method("distance_px"):
 		fail_test("the badge does not ask for the Text size")
 		return
