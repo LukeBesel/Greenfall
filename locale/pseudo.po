@@ -17767,29 +17767,29 @@ msgstr "[Çļéàŕ ţĥé çôîļ ŕàçķš, ţĥéñ ŵàķé ţĥé Ļôô�
 msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
 msgstr "[Ţĥîš mîļļ ŕôļļéð šţééļ àš ţĥîñ àš ŕîbbôñ. Îţš çôîļš màķé ĝôôð bàļéš. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].text
-msgid "Find Edwin's ledgers: %d / %d"
-msgstr "[Fîñð Éðŵîñ'š ļéðĝéŕš: %d / %d ~~~~~~~]"
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].text
+msgid "Find Edwin's logbooks: %d / %d"
+msgstr "[Fîñð Éðŵîñ'š ļôĝbôôķš: %d / %d ~~~~~~~]"
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].clear_text
-msgid "Clear the marked hex. One of Edwin's ledgers is under it."
-msgstr "[Çļéàŕ ţĥé màŕķéð ĥéx. Ôñé ôƒ Éðŵîñ'š ļéðĝéŕš îš ûñðéŕ îţ. ~~~~~~~~~~~~~~~~~]"
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].clear_text
+msgid "Clear the marked hex. One of Edwin's logbooks is under it."
+msgstr "[Çļéàŕ ţĥé màŕķéð ĥéx. Ôñé ôƒ Éðŵîñ'š ļôĝbôôķš îš ûñðéŕ îţ. ~~~~~~~~~~~~~~~~~]"
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].carry_text
-msgid "Take the ledger to the office hoist: %d / %d"
-msgstr "[Ţàķé ţĥé ļéðĝéŕ ţô ţĥé ôƒƒîçé ĥôîšţ: %d / %d ~~~~~~~~~~~~]"
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].carry_text
+msgid "Take the logbook to the office hoist: %d / %d"
+msgstr "[Ţàķé ţĥé ļôĝbôôķ ţô ţĥé ôƒƒîçé ĥôîšţ: %d / %d ~~~~~~~~~~~~~]"
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].prompt
-msgid "pick up the ledger"
-msgstr "[þîçķ ûþ ţĥé ļéðĝéŕ ~~~]"
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].prompt
+msgid "pick up the logbook"
+msgstr "[þîçķ ûþ ţĥé ļôĝbôôķ ~~~~]"
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].take_prompt
-msgid "put the ledger in the hoist"
-msgstr "[þûţ ţĥé ļéðĝéŕ îñ ţĥé ĥôîšţ ~~~~~~]"
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].take_prompt
+msgid "put the logbook in the hoist"
+msgstr "[þûţ ţĥé ļôĝbôôķ îñ ţĥé ĥôîšţ ~~~~~~~]"
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].done
-msgid "All six ledgers have gone up. He can stop counting from memory."
-msgstr "[Àļļ šîx ļéðĝéŕš ĥàvé ĝôñé ûþ. Ĥé çàñ šţôþ çôûñţîñĝ ƒŕôm mémôŕý. ~~~~~~~~~~~~~~~~~~~]"
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].done
+msgid "All six logbooks have gone up. He can stop counting from memory."
+msgstr "[Àļļ šîx ļôĝbôôķš ĥàvé ĝôñé ûþ. Ĥé çàñ šţôþ çôûñţîñĝ ƒŕôm mémôŕý. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:anvil.hubs[tallstack].name
 msgid "Tallstack"
@@ -20084,12 +20084,12 @@ msgid "Press what you carry into bales. The scale pays in Ingots here."
 msgstr "[Þŕéšš ŵĥàţ ýôû çàŕŕý îñţô bàļéš. Ţĥé šçàļé þàýš îñ Îñĝôţš ĥéŕé. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "WREN can't hear us down here. The signal tower is in the Build tab."
-msgstr "[ŴŔÉÑ çàñ'ţ ĥéàŕ ûš ðôŵñ ĥéŕé. Ţĥé šîĝñàļ ţôŵéŕ îš îñ ţĥé Bûîļð ţàb. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "WREN can't hear us yet. The tower is in the workbench, under Base."
+msgstr "[ŴŔÉÑ çàñ'ţ ĥéàŕ ûš ýéţ. Ţĥé ţôŵéŕ îš îñ ţĥé ŵôŕķbéñçĥ, ûñðéŕ Bàšé. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "A Bot Bay next. Workbench, Build tab."
-msgstr "[À Bôţ Bàý ñéxţ. Ŵôŕķbéñçĥ, Bûîļð ţàb. ~~~~~~~~~~]"
+msgid "A Bot Bay next. Workbench, under Base."
+msgstr "[À Bôţ Bàý ñéxţ. Ŵôŕķbéñçĥ, ûñðéŕ Bàšé. ~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Ten hexes. The crew's hexes count too."
@@ -20156,8 +20156,8 @@ msgid "Thirty hexes. The rails are a good place to start."
 msgstr "[Ţĥîŕţý ĥéxéš. Ţĥé ŕàîļš àŕé à ĝôôð þļàçé ţô šţàŕţ. ~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "The signal tower has another level. Workbench, Build tab."
-msgstr "[Ţĥé šîĝñàļ ţôŵéŕ ĥàš àñôţĥéŕ ļévéļ. Ŵôŕķbéñçĥ, Bûîļð ţàb. ~~~~~~~~~~~~~~~~~]"
+msgid "The signal tower has another level. Workbench, under Base."
+msgstr "[Ţĥé šîĝñàļ ţôŵéŕ ĥàš àñôţĥéŕ ļévéļ. Ŵôŕķbéñçĥ, ûñðéŕ Bàšé. ~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Barge Cut is next. The canal starts there."
@@ -20224,8 +20224,8 @@ msgid "Tallstack. I want to see how far up it goes."
 msgstr "[Ţàļļšţàçķ. Î ŵàñţ ţô šéé ĥôŵ ƒàŕ ûþ îţ ĝôéš. ~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "One more level for the signal tower. Workbench, Build tab."
-msgstr "[Ôñé môŕé ļévéļ ƒôŕ ţĥé šîĝñàļ ţôŵéŕ. Ŵôŕķbéñçĥ, Bûîļð ţàb. ~~~~~~~~~~~~~~~~~]"
+msgid "One more level for the signal tower. Workbench, under Base."
+msgstr "[Ôñé môŕé ļévéļ ƒôŕ ţĥé šîĝñàļ ţôŵéŕ. Ŵôŕķbéñçĥ, ûñðéŕ Bàšé. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Lantern Court. Let's light it up."
@@ -22749,8 +22749,8 @@ msgid "Follow the marker. Clear all the trash from each hex."
 msgstr "[Fôļļôŵ ţĥé màŕķéŕ. Çļéàŕ àļļ ţĥé ţŕàšĥ ƒŕôm éàçĥ ĥéx. ~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/route.json:objectives[tower].desc
-msgid "Workbench, Build tab. WREN can't reach Anvil until it stands."
-msgstr "[Ŵôŕķbéñçĥ, Bûîļð ţàb. ŴŔÉÑ çàñ'ţ ŕéàçĥ Àñvîļ ûñţîļ îţ šţàñðš. ~~~~~~~~~~~~~~~~~~]"
+msgid "Workbench, under Base. WREN can't reach Anvil until it stands."
+msgstr "[Ŵôŕķbéñçĥ, ûñðéŕ Bàšé. ŴŔÉÑ çàñ'ţ ŕéàçĥ Àñvîļ ûñţîļ îţ šţàñðš. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/route.json:objectives[anvil_ingots].text
 msgid "Sell 3 bales for Ingots"
@@ -22761,8 +22761,8 @@ msgid "Press trash into bales. The scale by the bin pays in Ingots."
 msgstr "[Þŕéšš ţŕàšĥ îñţô bàļéš. Ţĥé šçàļé bý ţĥé bîñ þàýš îñ Îñĝôţš. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/route.json:objectives[anvil_bay].desc
-msgid "Workbench, Build tab. Cinder Gate needs a crew of its own."
-msgstr "[Ŵôŕķbéñçĥ, Bûîļð ţàb. Çîñðéŕ Ĝàţé ñééðš à çŕéŵ ôƒ îţš ôŵñ. ~~~~~~~~~~~~~~~~~]"
+msgid "Workbench, under Base. Cinder Gate needs a crew of its own."
+msgstr "[Ŵôŕķbéñçĥ, ûñðéŕ Bàšé. Çîñðéŕ Ĝàţé ñééðš à çŕéŵ ôƒ îţš ôŵñ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/route.json:objectives[anvil_bay].lines
 msgid "I can hear you again, Lumi. One window is lit in the head office. Someone is still at work."
@@ -22857,8 +22857,8 @@ msgid "Bot Bay. It cuts big scrap into pieces small enough to bale."
 msgstr "[Bôţ Bàý. Îţ çûţš bîĝ šçŕàþ îñţô þîéçéš šmàļļ éñôûĝĥ ţô bàļé. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/route.json:objectives[anvil_cutter].hint
-msgid "At the workbench, choose Bot Bay in the Build tab."
-msgstr "[Àţ ţĥé ŵôŕķbéñçĥ, çĥôôšé Bôţ Bàý îñ ţĥé Bûîļð ţàb. ~~~~~~~~~~~~~~~]"
+msgid "At the workbench, choose Bot Bay, under Base."
+msgstr "[Àţ ţĥé ŵôŕķbéñçĥ, çĥôôšé Bôţ Bàý, ûñðéŕ Bàšé. ~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/route.json:objectives[anvil_cutter].lines
 msgid "The scrap here is as big as a house. A Scrap Cutter can cut it down for you."
@@ -22929,8 +22929,8 @@ msgid "The basins are filling. Two more Scrap Cutters would clear the pipes."
 msgstr "[Ţĥé bàšîñš àŕé ƒîļļîñĝ. Ţŵô môŕé Šçŕàþ Çûţţéŕš ŵôûļð çļéàŕ ţĥé þîþéš. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/route.json:objectives[anvil_tower2].desc
-msgid "Workbench, Build tab. WREN can hear further with a taller mast."
-msgstr "[Ŵôŕķbéñçĥ, Bûîļð ţàb. ŴŔÉÑ çàñ ĥéàŕ ƒûŕţĥéŕ ŵîţĥ à ţàļļéŕ màšţ. ~~~~~~~~~~~~~~~~~~~]"
+msgid "Workbench, under Base. WREN can hear further with a taller mast."
+msgstr "[Ŵôŕķbéñçĥ, ûñðéŕ Bàšé. ŴŔÉÑ çàñ ĥéàŕ ƒûŕţĥéŕ ŵîţĥ à ţàļļéŕ màšţ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/route.json:objectives[anvil_tower2].lines
 msgid "There's a second signal down here, Lumi. Very faint. It sounds like counting."
@@ -23013,8 +23013,8 @@ msgid "Boost the signal tower again"
 msgstr "[Bôôšţ ţĥé šîĝñàļ ţôŵéŕ àĝàîñ ~~~~~~~]"
 
 #: data/planets/anvil/route.json:objectives[anvil_tower3].desc
-msgid "Workbench, Build tab. With Tallstack awake, WREN can reach the head office."
-msgstr "[Ŵôŕķbéñçĥ, Bûîļð ţàb. Ŵîţĥ Ţàļļšţàçķ àŵàķé, ŴŔÉÑ çàñ ŕéàçĥ ţĥé ĥéàð ôƒƒîçé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Workbench, under Base. With Tallstack awake, WREN can reach the head office."
+msgstr "[Ŵôŕķbéñçĥ, ûñðéŕ Bàšé. Ŵîţĥ Ţàļļšţàçķ àŵàķé, ŴŔÉÑ çàñ ŕéàçĥ ţĥé ĥéàð ôƒƒîçé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/route.json:objectives[anvil_tower3].lines
 msgid "Your signal clears every chimney on Anvil now. I can hear the office, and somebody counting."

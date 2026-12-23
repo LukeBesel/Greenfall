@@ -3,7 +3,7 @@ extends GutTest
 ## on Tidewell's island_jobs.gd). The bases themselves are walked by tools/tw_jobs_preview.gd.
 
 const Props := preload("res://planet/planets/anvil/foundry_job_props.gd")
-const JOBS: Dictionary = {11: "points", 13: "pots", 14: "orchard", 16: "stands", 17: "ledgers", 18: "lanterns", 19: "gates"}
+const JOBS: Dictionary = {11: "points", 13: "pots", 14: "orchard", 16: "stands", 17: "logbooks", 18: "lanterns", 19: "gates"}
 
 
 static func _jobs() -> Dictionary:
@@ -48,7 +48,7 @@ func test_every_spot_looks_different_once_its_work_is_done() -> void:
 
 
 func test_what_is_carried_has_a_look_and_a_place_to_go() -> void:
-	for id: String in ["ledgers", "orchard"]:
+	for id: String in ["logbooks", "orchard"]:
 		for made: Node3D in [Props.dock(id, 0), Props.dock(id, 6), Props.load_of(id, 1), Props.load_of(id, 3)]:
 			assert_gt(made.get_child_count(), 0, id)
 			made.free()

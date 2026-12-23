@@ -31,7 +31,7 @@ static func spot(kind: String, index: int, done: bool) -> Node3D:
 			_tree(b, index, done)
 		"stands":
 			_stand(b, done)
-		"ledgers":
+		"logbooks":
 			_desk_box(b, index, done)
 		"lanterns":
 			_lantern(b, done)
@@ -45,11 +45,11 @@ static func spot(kind: String, index: int, done: bool) -> Node3D:
 	return root
 
 
-## Where things are taken to or fetched from: the office hoist for the ledgers, a barrow of saplings.
+## Where things are taken to or fetched from: the office hoist for the logbooks, a barrow of saplings.
 static func dock(kind: String, brought: int) -> Node3D:
 	var root := Node3D.new()
 	var b := KitMesh.Builder.new(7099, {}, "restored")
-	if kind == "ledgers":
+	if kind == "logbooks":
 		_hoist(b, brought)
 	else:
 		_barrow(b)
@@ -57,12 +57,12 @@ static func dock(kind: String, brought: int) -> Node3D:
 	return root
 
 
-## What Lumi carries over his head: one ledger, or a sapling for each hole he can still fill.
+## What Lumi carries over his head: one logbook, or a sapling for each hole he can still fill.
 static func load_of(kind: String, count: int) -> Node3D:
 	var root := Node3D.new()
 	var b := KitMesh.Builder.new(7098, {}, "restored")
-	if kind == "ledgers":
-		_ledger(b, Transform3D(Basis(Vector3.UP, 0.3), Vector3.ZERO), 0)
+	if kind == "logbooks":
+		_logbook(b, Transform3D(Basis(Vector3.UP, 0.3), Vector3.ZERO), 0)
 	else:
 		for k: int in count:
 			_sapling(b, Vector3((k - (count - 1) * 0.5) * 0.42, 0.0, 0.0), k)
@@ -187,7 +187,7 @@ static func _stand(b: KitMesh.Builder, stopped: bool) -> void:
 	b.cyl("trim:#6fd66a" if stopped else "trim:#ffb02e", 0.1, 0.16, KitMesh.xf(Vector3(0.85, 2.34, 0.25)), 0.03, 12)
 
 
-## A burst office box with one of the ledgers standing in it; empty once the ledger is taken.
+## A burst office box with one of the logbooks standing in it; empty once the logbook is taken.
 static func _desk_box(b: KitMesh.Builder, index: int, taken: bool) -> void:
 	var turn := Basis(Vector3.UP, index * 1.1)
 	b.box("paint:#8d7a5c", Vector3(0.95, 0.05, 0.75), Transform3D(turn, Vector3(0, 0.03, 0)), 0.005)
@@ -197,11 +197,11 @@ static func _desk_box(b: KitMesh.Builder, index: int, taken: bool) -> void:
 	for k: int in 4:
 		b.box(CREAM, Vector3(0.3, 0.008, 0.22), Transform3D(Basis(Vector3.UP, k * 1.9 + index), Vector3(cos(k * 2.4) * 0.85, 0.02, sin(k * 2.4) * 0.8)), 0.001)
 	if not taken:
-		_ledger(b, Transform3D(turn * Basis(Vector3.RIGHT, -1.15), Vector3(0, 0.36, 0)), index)
+		_logbook(b, Transform3D(turn * Basis(Vector3.RIGHT, -1.15), Vector3(0, 0.36, 0)), index)
 
 
-## A thick office ledger lying flat: cloth covers, a paper block and a brass corner.
-static func _ledger(b: KitMesh.Builder, at: Transform3D, index: int) -> void:
+## A thick office logbook lying flat: cloth covers, a paper block and a brass corner.
+static func _logbook(b: KitMesh.Builder, at: Transform3D, index: int) -> void:
 	var cover: String = COVERS[index % COVERS.size()]
 	b.box(CREAM, Vector3(0.62, 0.13, 0.46), at * KitMesh.xf(Vector3(0.01, 0.09, 0)), 0.01)
 	for y: float in [0.015, 0.165]:
@@ -212,7 +212,7 @@ static func _ledger(b: KitMesh.Builder, at: Transform3D, index: int) -> void:
 		b.box(YELLOW, Vector3(0.1, 0.03, 0.1), at * KitMesh.xf(Vector3(0.29, 0.168, z)), 0.004)
 
 
-## The goods hoist up to the head office: a mast, a pulley and the tray the ledgers go up in.
+## The goods hoist up to the head office: a mast, a pulley and the tray the logbooks go up in.
 static func _hoist(b: KitMesh.Builder, brought: int) -> void:
 	b.box(IRON_DARK, Vector3(2.0, 0.18, 1.9), KitMesh.xf(Vector3(0, 0.09, 0)), 0.03)
 	for x: float in [-0.75, 0.75]:
@@ -230,7 +230,7 @@ static func _hoist(b: KitMesh.Builder, brought: int) -> void:
 	for x: float in [-0.68, 0.68]:
 		b.box(YELLOW, Vector3(0.04, 0.2, 1.0), KitMesh.xf(Vector3(x, 0.74, 0.1)), 0.01)
 	for k: int in brought:
-		_ledger(b, Transform3D(Basis(Vector3.UP, 0.14 * sin(k * 2.7)), Vector3(-0.33 + (k % 2) * 0.68, 0.66 + (k / 2) * 0.185, 0.1)), k)
+		_logbook(b, Transform3D(Basis(Vector3.UP, 0.14 * sin(k * 2.7)), Vector3(-0.33 + (k % 2) * 0.68, 0.66 + (k / 2) * 0.185, 0.1)), k)
 
 
 ## A wheelbarrow of young trees.

@@ -17770,28 +17770,28 @@ msgstr ""
 msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
 msgstr "Ce laminoir faisait de l'acier fin comme un ruban. Ses bobines donnent de bonnes balles."
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].text
-msgid "Find Edwin's ledgers: %d / %d"
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].text
+msgid "Find Edwin's logbooks: %d / %d"
 msgstr ""
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].clear_text
-msgid "Clear the marked hex. One of Edwin's ledgers is under it."
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].clear_text
+msgid "Clear the marked hex. One of Edwin's logbooks is under it."
 msgstr ""
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].carry_text
-msgid "Take the ledger to the office hoist: %d / %d"
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].carry_text
+msgid "Take the logbook to the office hoist: %d / %d"
 msgstr ""
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].prompt
-msgid "pick up the ledger"
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].prompt
+msgid "pick up the logbook"
 msgstr ""
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].take_prompt
-msgid "put the ledger in the hoist"
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].take_prompt
+msgid "put the logbook in the hoist"
 msgstr ""
 
-#: data/planets.json:anvil.hubs[tallstack].chain[ledgers].done
-msgid "All six ledgers have gone up. He can stop counting from memory."
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].done
+msgid "All six logbooks have gone up. He can stop counting from memory."
 msgstr ""
 
 #: data/planets.json:anvil.hubs[tallstack].name
@@ -20087,12 +20087,12 @@ msgid "Press what you carry into bales. The scale pays in Ingots here."
 msgstr "Presse ce que tu portes en balles. Ici, la balance paie en Lingots."
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "WREN can't hear us down here. The signal tower is in the Build tab."
-msgstr "WREN ne nous entend pas ici. La tour radio est dans l'onglet Construire."
+msgid "WREN can't hear us yet. The tower is in the workbench, under Base."
+msgstr ""
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "A Bot Bay next. Workbench, Build tab."
-msgstr "Maintenant, une baie à robots. Établi, onglet Construire."
+msgid "A Bot Bay next. Workbench, under Base."
+msgstr ""
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Ten hexes. The crew's hexes count too."
@@ -20159,7 +20159,7 @@ msgid "Thirty hexes. The rails are a good place to start."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "The signal tower has another level. Workbench, Build tab."
+msgid "The signal tower has another level. Workbench, under Base."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.juno
@@ -20227,7 +20227,7 @@ msgid "Tallstack. I want to see how far up it goes."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "One more level for the signal tower. Workbench, Build tab."
+msgid "One more level for the signal tower. Workbench, under Base."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.juno
@@ -22752,8 +22752,8 @@ msgid "Follow the marker. Clear all the trash from each hex."
 msgstr "Suis le repère. Enlève tous les déchets de chaque hexagone."
 
 #: data/planets/anvil/route.json:objectives[tower].desc
-msgid "Workbench, Build tab. WREN can't reach Anvil until it stands."
-msgstr "Établi, onglet Construire. WREN ne peut pas joindre Anvil tant qu'elle n'est pas debout."
+msgid "Workbench, under Base. WREN can't reach Anvil until it stands."
+msgstr ""
 
 #: data/planets/anvil/route.json:objectives[anvil_ingots].text
 msgid "Sell 3 bales for Ingots"
@@ -22764,8 +22764,8 @@ msgid "Press trash into bales. The scale by the bin pays in Ingots."
 msgstr "Presse les déchets en balles. La balance près de la poubelle paie en Lingots."
 
 #: data/planets/anvil/route.json:objectives[anvil_bay].desc
-msgid "Workbench, Build tab. Cinder Gate needs a crew of its own."
-msgstr "Établi, onglet Construire. La Porte des Cendres a besoin de sa propre équipe."
+msgid "Workbench, under Base. Cinder Gate needs a crew of its own."
+msgstr ""
 
 #: data/planets/anvil/route.json:objectives[anvil_bay].lines
 msgid "I can hear you again, Lumi. One window is lit in the head office. Someone is still at work."
@@ -22860,8 +22860,8 @@ msgid "Bot Bay. It cuts big scrap into pieces small enough to bale."
 msgstr "Baie à robots. Il découpe la grosse ferraille en morceaux assez petits pour une balle."
 
 #: data/planets/anvil/route.json:objectives[anvil_cutter].hint
-msgid "At the workbench, choose Bot Bay in the Build tab."
-msgstr "À l'établi, choisis la baie à robots dans l'onglet Construire."
+msgid "At the workbench, choose Bot Bay, under Base."
+msgstr ""
 
 #: data/planets/anvil/route.json:objectives[anvil_cutter].lines
 msgid "The scrap here is as big as a house. A Scrap Cutter can cut it down for you."
@@ -22932,7 +22932,7 @@ msgid "The basins are filling. Two more Scrap Cutters would clear the pipes."
 msgstr "Les bassins se remplissent. Deux Scrap Cutter de plus dégageraient les tuyaux."
 
 #: data/planets/anvil/route.json:objectives[anvil_tower2].desc
-msgid "Workbench, Build tab. WREN can hear further with a taller mast."
+msgid "Workbench, under Base. WREN can hear further with a taller mast."
 msgstr ""
 
 #: data/planets/anvil/route.json:objectives[anvil_tower2].lines
@@ -23016,7 +23016,7 @@ msgid "Boost the signal tower again"
 msgstr ""
 
 #: data/planets/anvil/route.json:objectives[anvil_tower3].desc
-msgid "Workbench, Build tab. With Tallstack awake, WREN can reach the head office."
+msgid "Workbench, under Base. With Tallstack awake, WREN can reach the head office."
 msgstr ""
 
 #: data/planets/anvil/route.json:objectives[anvil_tower3].lines
@@ -24542,6 +24542,21 @@ msgstr "Nettoie jusqu'au dernier hexagone. Puis regarde la marée monter."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "On y est presque. Je veux voir cette mer quand il n'y aura plus rien dedans."
+
+#~ msgid "At the workbench, choose Bot Bay in the Build tab."
+#~ msgstr "À l'établi, choisis la baie à robots dans l'onglet Construire."
+
+#~ msgid "WREN can't hear us down here. The signal tower is in the Build tab."
+#~ msgstr "WREN ne nous entend pas ici. La tour radio est dans l'onglet Construire."
+
+#~ msgid "A Bot Bay next. Workbench, Build tab."
+#~ msgstr "Maintenant, une baie à robots. Établi, onglet Construire."
+
+#~ msgid "Workbench, Build tab. WREN can't reach Anvil until it stands."
+#~ msgstr "Établi, onglet Construire. WREN ne peut pas joindre Anvil tant qu'elle n'est pas debout."
+
+#~ msgid "Workbench, Build tab. Cinder Gate needs a crew of its own."
+#~ msgstr "Établi, onglet Construire. La Porte des Cendres a besoin de sa propre équipe."
 
 #~ msgid "Verdance needs this beacon from Rime for its final 3%."
 #~ msgstr "Pour restaurer les derniers 3 % de Verdance, il faut cette balise de Rime."
