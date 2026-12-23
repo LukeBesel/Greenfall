@@ -130,3 +130,36 @@ func test_it_waits_while_the_keys_are_taken_from_lumi() -> void:
 	for i: int in 60 * 8:
 		bugs._physics_process(TICK)
 	assert_gt(bugs.bumps, 0, "and carries on when he has his keys back")
+
+
+## Saves of before the beetles (no flags at all) and of the days they paid Parts (the same three
+## flags, read back from JSON so every number is a float): nothing is paid again, nothing is lost.
+func test_older_saves_load_and_pay_nothing_twice() -> void:
+	var bugs := _scene(9.0)
+	var at: Vector3 = bugs.lumi.global_position
+	for flags: Dictionary in [{}, {"scrap_beetle_100": true, "beetle_fight": {"cell": 100, "hits": 1},
+			"beetle_spill": [["metal", 0.5, at.x, at.y, at.z], ["no_such_junk", 1.0, 0.0, 0.0, 0.0], "torn"]},
+			{"beetle_fight": {"cell": 99999999, "hits": 7}}, {"beetle_fight": {"cell": 100, "hits": 7}}, {"beetle_fight": "torn", "beetle_spill": 3}]:
+		GameState.flags = JSON.parse_string(JSON.stringify(flags))
+		var cubes := GameState.get_currency("cubes").to_float()
+		var parts := GameState.get_currency("parts").to_float()
+		var again := Beetles.new()
+		again.set_physics_process(false)
+		again.sites = bugs.sites
+		again.lumi = bugs.lumi
+		add_child_autofree(again)
+		again._wait = 999.0
+		for i: int in 120:
+			again._physics_process(TICK)
+		var paid: bool = flags.has("scrap_beetle_100")
+		assert_eq(again._spills.size(), 1 if paid else 0, "only real junk is laid out again")
+		if flags.get("beetle_fight") is Dictionary and int(flags["beetle_fight"]["cell"]) == 100 and not paid:
+			assert_eq(again.cell, 100, "an unpaid fight goes on")
+			assert_eq(again.hits, 1, "one tin short of the kill at most")
+			again._impact(again.global_position)
+			assert_almost_eq(GameState.get_currency("cubes").to_float() - cubes, Beetles.reward(), 0.001)
+		else:
+			assert_eq(again.cell, -1, "no beetle comes back for %s" % str(flags.get("beetle_fight")))
+			assert_eq(GameState.get_currency("cubes").to_float(), cubes)
+		assert_eq(GameState.get_currency("parts").to_float(), parts, "never Parts")
+		again._spills.clear()
