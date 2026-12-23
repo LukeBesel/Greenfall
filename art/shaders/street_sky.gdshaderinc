@@ -15,6 +15,11 @@ vec3 street_reflection(vec3 eye, vec3 normal, mat4 inv_view, float coverage) {
 	float day = pavement_zenith.a;
 	float sky_mix = mix(0.19, 0.06, low) + mix(0.7, 0.85, low) * smoothstep(0.0, 0.72, incidence);
 	vec3 sky = mix(pavement_horizon.rgb, pavement_zenith.rgb, sky_mix);
+#ifdef WET_ASPHALT
+	// Thin water over dark ground shows the sky nearly grey. Its bare blue read
+	// as spilled paint, so only a trace of it stays. The low sun keeps its amber.
+	sky = mix(sky, vec3(dot(sky, vec3(0.3, 0.5, 0.2))) * vec3(0.98, 1.0, 1.03), 0.82);
+#endif
 	// A warm reflection broadly aligned with the opening in the clouds.
 	// No added sun disc, so a building's shadow still interrupts the glint.
 	float towards = smoothstep(0.42, 0.99, dot(ray, pavement_sun.xyz));

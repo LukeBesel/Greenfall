@@ -464,7 +464,7 @@ func _kept(e: Dictionary) -> void:
 	print("[treasures] kept %s (%d / %d on %s)" % [id, found_on(planet), total_on(planet), planet])
 	if not Audio.has_sound("find"):
 		Audio.play("chime", 0.9, -10.0)
-	EventBus.toast.emit(tr("New for your Collection: %s. See it in the Codex ({open_codex}).") % tr(str(d.get("name", id))), "story")
+	EventBus.toast.emit(tr("New for your Collection: %s. See it in the Codex ({open_juno}).") % tr(str(d.get("name", id))), "story")
 	if set_done(planet):
 		_open_set_letter.call_deferred()
 

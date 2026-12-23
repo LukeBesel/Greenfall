@@ -201,6 +201,12 @@ job_walk_goals() {
 	run walk_goals -- --fresh --orbit --no-intro --walk-goals --save-dir=check_exit_goals_$$
 }
 
+job_walk_museum() {
+	# From the end of Verdance's ending to a plaque in the built Museum (tools/walk_museum.gd).
+	run walk_museum -- --fresh --orbit --no-intro --walk-museum --museum-guide --save-dir=check_exit_museum_$$
+	run walk_museum_reload -- --orbit --no-intro --walk-museum=reload --museum-guide --save-dir=check_exit_museum_$$
+}
+
 job_walk_home() {
 	# [v9b] The home steps after the first robot (hex2 .. base3, the garden, the Requests board) played
 	# with real keys and mouse clicks on the workbench (tools/walk_home.gd).
@@ -247,7 +253,7 @@ job_clock_save() {
 
 job_walk_radio() {
 	# [v10snd] Owner (Nov 15): the first song plays when the CD by the start pad is found, and the radio
-	# (N) plays a found song at will: a new game with real keys and clicks, two reloads (tools/walk_radio.gd).
+	# (J) plays a found song at will: a new game with real keys and clicks, two reloads (tools/walk_radio.gd).
 	run walk_radio -- --fresh --orbit --no-intro --walk-radio --save-dir=check_exit_radio_$$
 }
 
@@ -341,8 +347,8 @@ job_walk_pad_screens() {
 }
 
 job_walk_pad_title() {
-	# [g4pad] The title on a controller alone: PLAY, the profile buttons, Settings, the Profiles page
-	# with Delete behind its question and the Rename box a pad can leave.
+	# [g4pad] The title on a controller alone: PLAY, CONTINUE, Settings, the Profiles page
+	# with a new profile, Delete behind its question and the Rename box a pad can leave.
 	run walk_pad_title -- --menu --walk-pad-title --save-dir=check_exit_padt_$$
 }
 

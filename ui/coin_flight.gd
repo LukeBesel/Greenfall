@@ -1,11 +1,20 @@
 class_name CoinFlight
 extends Control
-## [first] Local money arcs from the scale into the top-left wallet.
-## CurrencyCluster holds the displayed gain back and counts up on each landing.
-## Off screen or with the HUD hidden it simply adds the value at once.
+## [first] Money and found gears arc from where they were earned into the top-left wallet.
+## The wallet is always paid before anything flies. CurrencyCluster only holds the displayed
+## gain back and counts up on each landing, so a pause, a menu, a trip or a quit loses nothing.
+## Off screen, with the HUD hidden or with reduced motion the counter simply shows the value at once.
 
 const DUR: float = 0.62
 const STAGGER: float = 0.045
+## Cubes in the air at once. Past this a payment joins the last cube already flying.
+const MAX_CUBES := 12
+## A block's clean bonus and the crew's own sales come often, so they send fewer than Lumi's sale.
+const FEW_CUBES := 3
+## A found gear shows for GEAR_SHOW_S where it was found, then leaves for the Parts counter.
+const GEAR_SHOW_S := 0.2
+const GEAR_DUR := 0.8
+const MAX_GEARS := 3
 const RECEIPT_S: float = 1.55
 const HAUL_READ_S := 0.8
 const INTRO_WAIT_S := 3.0
@@ -13,6 +22,7 @@ const FIRST_HAUL := "crew_delivery"
 
 var cluster: CurrencyCluster
 var _coins: Array[Dictionary] = []
+var _gears: Array[Dictionary] = []
 var _combo: int = 0
 var _combo_t: float = 0.0
 var _receipt: Label
@@ -66,9 +76,15 @@ func _ready() -> void:
 
 ## [v1guide] Cubes from somewhere that isn't a bale sale (the trash bin before the Baler) fly into
 ## the counter the same way, without counting as a sold bale. Already added to the wallet.
-static func fly(world_pos: Vector3, value: float) -> void:
+static func fly(world_pos: Vector3, value: float, most: int = 8) -> void:
 	if is_instance_valid(_inst) and value > 0.0:
-		_inst._on_cashed(BigNum.from_float(value), world_pos)
+		_inst._on_cashed(BigNum.from_float(value), world_pos, most)
+
+
+## Parts Lumi just found (already in the wallet) float up to the Parts counter. Finds close
+## together share one gear. False when nothing flies and the counter already shows the gain.
+static func fly_parts(world_pos: Vector3, paid: float) -> bool:
+	return is_instance_valid(_inst) and paid > 0.0 and _inst._launch_gear(world_pos, paid)
 
 
 static func coin_count(value: float) -> int:
@@ -180,7 +196,17 @@ func _place_receipt(cam: Camera3D) -> void:
 	_receipt.modulate.a = minf(1.0, _receipt_left / 0.32)
 
 
-func _on_cashed(v: BigNum, world_pos: Vector3) -> void:
+func _launch_gear(at: Vector3, paid: float) -> bool:
+	if Settings.reduced_motion or _camera_at(at) == null or not cluster.hold_parts(paid):
+		return false
+	if not _gears.is_empty() and (float(_gears[-1]["t"]) < GEAR_SHOW_S or _gears.size() >= MAX_GEARS):
+		_gears[-1]["share"] = float(_gears[-1]["share"]) + paid
+	else:
+		_gears.append({"from": _camera_at(at).unproject_position(at), "t": 0.0, "share": paid})
+	return true
+
+
+func _on_cashed(v: BigNum, world_pos: Vector3, most: int = 8) -> void:
 	var cam := _camera_at(world_pos)
 	if cam == null:
 		return
@@ -189,13 +215,16 @@ func _on_cashed(v: BigNum, world_pos: Vector3) -> void:
 		cluster.land(0.0)
 		return
 	var from: Vector2 = cam.unproject_position(world_pos)
-	var n: int = coin_count(value)
-	cluster.in_flight += value
+	cluster.hold(value)
+	var n: int = mini(mini(coin_count(value), most), MAX_CUBES - _coins.size())
+	if n <= 0:
+		_coins[-1]["share"] = float(_coins[-1]["share"]) + value
+		return
 	_combo = _combo + 1 if _combo_t > 0.0 else 0
 	_combo_t = 1.5
 	for k: int in n:
 		# Fan out in launch order so the silhouettes stay separate.
-		var angle := lerpf(-0.85, 0.85, float(k) / (n - 1))
+		var angle := lerpf(-0.85, 0.85, float(k) / maxi(1, n - 1))
 		var kick := Vector2.UP.rotated(angle) * randf_range(56.0, 84.0)
 		_coins.append({"from": from, "kick": kick, "t": -k * STAGGER, "share": value / n, "k": k})
 
@@ -247,7 +276,7 @@ func _process(delta: float) -> void:
 			_receipt_left = 0.0
 		else:
 			_place_receipt(cam)
-	if _coins.is_empty():
+	if _coins.is_empty() and _gears.is_empty():
 		return
 	var skip := Settings.reduced_motion or not is_visible_in_tree() or not is_instance_valid(cluster) or not cluster.is_visible_in_tree()
 	for i: int in range(_coins.size() - 1, -1, -1):
@@ -259,11 +288,23 @@ func _process(delta: float) -> void:
 			if not skip:
 				Audio.play("tick", 1.0 + 0.06 * float(c["k"]) + 0.03 * mini(_combo, 6), -14.0, 0.0)
 			_coins.remove_at(i)
+	for i: int in range(_gears.size() - 1, -1, -1):
+		var g: Dictionary = _gears[i]
+		g["t"] = float(g["t"]) + delta
+		if skip or float(g["t"]) >= GEAR_DUR:
+			_gears.remove_at(i)
+			if is_instance_valid(cluster):
+				cluster.land_parts(float(g["share"]))
+			if not skip:
+				Audio.play("tick", 0.85, -16.0, 0.0)
 	queue_redraw()
 
 
 func _draw() -> void:
-	if _coins.is_empty() or not is_instance_valid(cluster):
+	if not is_instance_valid(cluster):
+		return
+	_draw_gears()
+	if _coins.is_empty():
 		return
 	var to := cluster.icon_center()
 	var tint := Currencies.local_color()
@@ -283,3 +324,20 @@ func _draw() -> void:
 		# Blend into the larger token instead of stacking faces over it.
 		var alpha := smoothstep(0.0, 0.1, u) * smoothstep(0.0, 16.0, p.distance_to(to))
 		CurrencyIcon.draw_token(self, Currencies.CUBES, p, radius, Color(tint, alpha), 1.3)
+
+
+func _draw_gears() -> void:
+	var to := cluster.parts_center()
+	for g: Dictionary in _gears:
+		var t: float = g["t"]
+		var show := clampf(t / GEAR_SHOW_S, 0.0, 1.0)
+		var from: Vector2 = g["from"]
+		var hop := from + Vector2.UP * 22.0 * (1.0 - pow(1.0 - show, 2.0))
+		var e := smoothstep(0.0, 1.0, clampf((t - GEAR_SHOW_S) / (GEAR_DUR - GEAR_SHOW_S), 0.0, 1.0))
+		# Out to the side first, then up, so it leaves the middle of the view at once.
+		var ctrl := to + (hop - to) * Vector2(0.15, 0.62)
+		var p := hop.lerp(ctrl, e).lerp(ctrl.lerp(to, e), e)
+		var alpha := smoothstep(0.0, 0.5, show) * smoothstep(0.0, 14.0, p.distance_to(to))
+		draw_set_transform(p, -PI * 0.5 * e)
+		CurrencyIcon.draw_token(self, Currencies.PARTS, Vector2.ZERO, lerpf(15.0, 9.0, e) * lerpf(0.6, 1.0, show), Color(1, 1, 1, alpha), 1.3)
+	draw_set_transform(Vector2.ZERO)

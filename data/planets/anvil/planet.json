@@ -1,0 +1,219 @@
+{
+  "look": {"ground": {"dirt_tex": "dry_ground_rocks", "clean_tex": "dirty_concrete", "dirt": [1.1, 0.78, 0.62], "clean": [1.0, 0.86, 0.76], "grass": [1.0, 0.95, 0.75]}},
+  "climate": {"module": "air_conditioner", "exposure_s": 34, "night_heat": 0.68},
+  "globe": {"radius": 2.0, "frequency": 256, "hub_count": 20},
+  "id": "anvil",
+  "name": "Anvil",
+  "world_type": "rust",
+  "env": "res://planet/planets/anvil/env.gd",
+  "district_name": "Anvil Foundry Flats",
+  "sky": {
+    "rayleigh": [
+      0.78,
+      0.56,
+      0.47
+    ],
+    "rayleigh_coef": 1.4,
+    "mie": [
+      0.62,
+      0.74,
+      0.98
+    ],
+    "mie_eccentricity": 0.9,
+    "sky_amt": 0.68,
+    "turbidity": 4.0,
+    "mie_coef": 0.004,
+    "ground": [
+      0.42,
+      0.2,
+      0.12
+    ],
+    "sat": 0.89,
+    "exposure": 1.0,
+    "contrast": 1.06
+  },
+  "fog": {
+    "color": [
+      0.5,
+      0.33,
+      0.25
+    ],
+    "amt": 0.7,
+    "mult": 0.52,
+    "aerial": 0.27,
+    "fog_sky": 0.2,
+    "height_fog": [
+      2.0,
+      0.0
+    ]
+  },
+  "sun": {
+    "elev_max_deg": 52,
+    "energy_mult": 0.82,
+    "tint": [
+      1.0,
+      0.93,
+      0.84
+    ],
+    "fallback_size": 0.72,
+    "fallback_b_energy": 0.2,
+    "fallback_sep_deg": 11.0
+  },
+  "ambient": {
+    "energy_mult": 0.95
+  },
+  "restored": {
+    "_doc": "sky/fog targets at full restore: the dust sky clears to a pale terraformed blue",
+    "rayleigh": [
+      0.26,
+      0.5,
+      1.0
+    ],
+    "rayleigh_coef": 2.6,
+    "mie": [
+      1.0,
+      0.88,
+      0.78
+    ],
+    "sky_amt": 0.9,
+    "turbidity": 3.0,
+    "sat": 1.12,
+    "fog": [
+      0.62,
+      0.74,
+      0.92
+    ],
+    "fog_mult": 0.5,
+    "height_fog": 0.002
+  },
+  "palette": {
+    "dust": [
+      0.56,
+      0.2,
+      0.1
+    ],
+    "rock": [
+      0.3,
+      0.11,
+      0.07
+    ],
+    "band": [
+      0.6,
+      0.24,
+      0.12
+    ],
+    "soot": [
+      0.06,
+      0.05,
+      0.045
+    ],
+    "ember": [
+      1.0,
+      0.36,
+      0.12
+    ],
+    "lichen": [
+      0.44,
+      0.54,
+      0.3
+    ],
+    "redleaf": [
+      0.62,
+      0.12,
+      0.1
+    ],
+    "green": [
+      0.3,
+      0.52,
+      0.2
+    ],
+    "line": [
+      1.0,
+      0.88,
+      0.7
+    ]
+  },
+  "junk_tint": [
+    0.5,
+    0.18,
+    0.08,
+    0.55
+  ],
+  "music_mood": "anvil_foundry",
+  "night": {
+    "_doc": "night floor so the play area stays readable (ambient energy, warm ember-tinted fog light)",
+    "ambient_min": 0.85,
+    "fog": [
+      0.32,
+      0.14,
+      0.1
+    ]
+  },
+  "sites": [
+    {
+      "id": "foundry_yard",
+      "kind": "hub",
+      "name": "Foundry Yard",
+      "script": "res://planet/planets/anvil/anvil_sites.gd",
+      "size_m": 96,
+      "clear_core_m": 12,
+      "desc": "hub base: casting hall, two stacks, conveyor truss and hopper, ore spur, ember slag tip, buried hauler"
+    },
+    {
+      "id": "foundry_tower",
+      "kind": "landmark",
+      "name": "Foundry Tower",
+      "script": "res://planet/planets/anvil/anvil_sites.gd",
+      "size_m": 84,
+      "yard_frame": {"x": 24.8, "z": -2, "yaw_deg": 90},
+      "desc": "a colossal 130 m foundry stack on buttresses, pipes and slag tips"
+    },
+    {
+      "id": "lava_forge",
+      "kind": "landmark",
+      "name": "Lava Forge",
+      "script": "res://planet/planets/anvil/anvil_sites.gd",
+      "size_m": 92,
+      "yard_frame": {"x": -6.5, "z": 14.8, "yaw_deg": 0},
+      "desc": "running furnace pouring molten slag down a channel to a pool; ladle crane; cools as restored"
+    },
+    {
+      "id": "ruined_smelter",
+      "kind": "landmark",
+      "name": "Ruined Smelter",
+      "script": "res://planet/planets/anvil/anvil_sites.gd",
+      "size_m": 84,
+      "desc": "collapsed smelter hall frame, tipped and spilled pots, a toppled stack; restored as a planted pergola"
+    },
+    {"id": "rolling_mill", "kind": "hub", "name": "Rolling Mill", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: long saw-tooth mill shed, coil stacks on cradles, a portal gantry crane"},
+    {"id": "slag_quarry", "kind": "hub", "name": "Slag Quarry", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: terraced slag tips, a tipping rail with pot cars, a brick winch house"},
+    {"id": "rail_depot", "kind": "hub", "name": "Rail Depot", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: ore wagons on sidings, water and sand towers, signal gantry, turntable and roundhouse"},
+    {"id": "cooling_towers", "kind": "hub", "name": "Cooling Towers", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: squat cooling towers on raked legs, big pipes, a brick pump house"},
+    {"id": "furnace_row", "kind": "hub", "name": "Furnace Row", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: a workers' town street, brick terraces, the canteen, a little square"},
+    {"id": "ore_dock", "kind": "hub", "name": "Ore Dock", "script": "res://planet/planets/anvil/anvil_sites.gd", "size_m": 100, "clear_core_m": 12, "desc": "hub base: a canal with ore barges, a ship loader, hopper bins, a bucket-wheel reclaimer"}
+  ],
+  "sites_api": "AnvilSites.build(site_root: Node3D, site_id, stage 1..5, restoration 0..1, opts {} optional: seed, hub_index, hub) -> Node3D; local +Y up, locally flat patch at the root's origin",
+  "hub_defaults": {"main_path": 8, "clean_hexes": 6},
+  "hubs": [
+    {"site": 0, "order": 1, "id": "cinder_gate", "home": true, "name": "Cinder Gate", "prefab": "foundry_yard", "landmark": {"name": "Casting Hall"}, "desc": "Where you land: the old casting hall and its two stacks.", "reason": "Anvil made the metal for every ship that left. Start where it was poured."},
+    {"site": 1, "order": 2, "id": "coilworks", "name": "Coilworks", "prefab": "rolling_mill", "landmark": {"name": "Gantry Crane"}, "desc": "A rolling mill under a gantry crane, coils still on the cradles.", "gift": {"cubes": 2500}, "hint": "The mill's crane can still lift. Clear the coil yard and wake it.", "reason": "The mill rolled plate for the whole valley. Its crane still answers."},
+    {"site": 2, "order": 3, "id": "furnace_row", "name": "Furnace Row", "prefab": "furnace_row", "landmark": {"name": "Canteen Sign"}, "desc": "The workers' street: brick houses, the canteen, a little square.", "gift": {"cubes": 5000, "parts": 40}, "hint": "People lived here between shifts. Light the canteen sign again.", "reason": "The people who worked the furnaces lived on one street. Somebody should see it lit."},
+    {"site": 3, "order": 4, "id": "tipple_junction", "name": "Tipple Junction", "prefab": "rail_depot", "landmark": {"name": "Signal Gantry"}, "desc": "Ore wagons on the sidings, a water tower and a roundhouse.", "gift": {"cubes": 9000}, "hint": "Every line on Anvil met here. Clear the sidings and wake the signals.", "reason": "Every rail line met at the junction. Wake it and the rest of the map opens up."},
+    {"site": 4, "order": 5, "id": "slagback", "name": "Slagback Quarry", "prefab": "slag_quarry", "landmark": {"name": "Winch House"}, "desc": "Terraced slag tips and a tipping rail over the pit.", "gift": {"cubes": 15000, "parts": 80}, "hint": "A century of slag, tipped in terraces. The winch house still has power.", "reason": "The slag tips are the planet's worst scar. Start greening them."},
+    {"site": 5, "order": 6, "id": "stillwater", "name": "Stillwater Towers", "prefab": "cooling_towers", "landmark": {"name": "Pump House"}, "desc": "Squat cooling towers over still basins, a brick pump house.", "gift": {"cubes": 24000}, "hint": "The towers cooled the whole works. Wake the pump house and the basins fill.", "reason": "Clean water for Anvil starts at the cooling towers."},
+    {"site": 6, "order": 7, "id": "barge_cut", "name": "Barge Cut", "prefab": "ore_dock", "landmark": {"name": "Ship Loader"}, "desc": "A dry canal, ore barges, hoppers and a bucket wheel.", "gift": {"cubes": 38000, "parts": 120}, "hint": "The canal carried ore to the mills. Clear the quay and wake the loader.", "reason": "The canal carried the ore. Get it moving again."},
+    {"site": 7, "order": 8, "id": "the_pour", "name": "The Pour", "prefab": "lava_forge", "landmark": {"name": "Lava Forge"}, "desc": "The last furnace still running, slag pouring to a pool.", "gift": {"cubes": 60000}, "hint": "One furnace never went out. Cool it and the valley is yours.", "reason": "One furnace never went out. Cool it down."},
+    {"site": 8, "order": 9, "id": "old_smelt", "name": "Old Smelt", "prefab": "ruined_smelter", "landmark": {"name": "Smelter Frame"}, "desc": "A collapsed smelter hall that wants to be a garden.", "gift": {"cubes": 20000, "parts": 60}, "hint": "The smelter fell in. Its frame would hold a garden."},
+    {"site": 9, "order": 10, "id": "tallstack", "name": "Tallstack", "prefab": "foundry_tower", "landmark": {"name": "Foundry Tower"}, "desc": "The tallest stack on Anvil, seen from everywhere.", "gift": {"cubes": 30000}, "hint": "You can see the tower from every base. Climb to it."},
+    {"site": 10, "order": 11, "id": "switchback_yard", "name": "Switchback Yard", "prefab": "rail_depot", "landmark": {"name": "Signal Gantry"}, "desc": "Long rows of ore wagons face the old turntable.", "gift": {"cubes": 20000, "parts": 60}, "hint": "Clear the sidings under the signal gantry."},
+    {"site": 11, "order": 12, "id": "raincatch", "name": "Raincatch", "prefab": "cooling_towers", "landmark": {"name": "Pump House"}, "desc": "Two cooling towers shelter a bank of empty basins.", "gift": {"cubes": 24000}, "hint": "Follow the pipes to the brick pump house."},
+    {"site": 12, "order": 13, "id": "kiln_street", "name": "Kiln Street", "prefab": "furnace_row", "landmark": {"name": "Canteen Sign"}, "desc": "The last shift left its lunch tins on the steps.", "gift": {"cubes": 18000, "parts": 80}, "hint": "Clear the little square outside the canteen."},
+    {"site": 13, "order": 14, "id": "bucket_bend", "name": "Bucket Bend", "prefab": "ore_dock", "landmark": {"name": "Ship Loader"}, "desc": "Barges lie nose to tail beneath the loading arm.", "gift": {"cubes": 26000}, "hint": "Start where the ore bins meet the canal."},
+    {"site": 14, "order": 15, "id": "twin_flues", "name": "Twin Flues", "prefab": "foundry_yard", "landmark": {"name": "Casting Hall"}, "desc": "A pair of stacks marks the old casting floor.", "gift": {"cubes": 22000, "parts": 60}, "hint": "Clear the hall between the two stacks."},
+    {"site": 15, "order": 16, "id": "ribbon_mill", "name": "Ribbon Mill", "prefab": "rolling_mill", "landmark": {"name": "Gantry Crane"}, "desc": "Thin steel strip once rolled off these cradles.", "gift": {"cubes": 28000}, "hint": "Clear the coil stacks under the crane."},
+    {"site": 16, "order": 17, "id": "blackglass_cut", "name": "Blackglass Cut", "prefab": "slag_quarry", "landmark": {"name": "Winch House"}, "desc": "Slag cooled into dark glass along the pit walls.", "gift": {"cubes": 24000, "parts": 80}, "hint": "Follow the tipping rail to the winch house."},
+    {"site": 17, "order": 18, "id": "roundhouse_end", "name": "Roundhouse End", "prefab": "rail_depot", "landmark": {"name": "Signal Gantry"}, "desc": "A water tower marks the last stop on the ore line.", "gift": {"cubes": 30000}, "hint": "Clear a path from the roundhouse to the signals."},
+    {"site": 18, "order": 19, "id": "pipe_orchard", "name": "Pipe Orchard", "prefab": "cooling_towers", "landmark": {"name": "Pump House"}, "desc": "Pipes branch out like roots below the cooling towers.", "gift": {"cubes": 20000, "parts": 60}, "hint": "Start near the basins and work back to the pumps."},
+    {"site": 19, "order": 20, "id": "lantern_court", "name": "Lantern Court", "prefab": "furnace_row", "landmark": {"name": "Canteen Sign"}, "desc": "A quiet square lies between rows of brick homes.", "gift": {"cubes": 26000}, "hint": "Clear the street and light the canteen sign again."}
+  ]
+}

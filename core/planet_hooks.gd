@@ -1,0 +1,37 @@
+class_name PlanetHooks
+extends RefCounted
+## [planet-hooks] A planet's own scenes, plugged into the shared game without shared edits:
+## planet/planets/<id>/hooks.gd (extends RefCounted, no class_name) with static functions. All are
+## optional, and so is the file.
+##
+##   outskirts(host: Node3D, ctx: Dictionary) -> Node3D
+##     The land between the bases, called once when the globe is ready (OrbitSites). Add the node to
+##     host and return it. ctx: planet, grid (SphereGrid), terrain (SphereTerrain), cells
+##     (SphereCells), hubs (Array[Vector3], unit directions), seed, keep_out (YardKeepOut), focus
+##     (Lumi). Give each building's ground to keep_out.add_world() so no junk is laid inside it.
+##     The node may have, as Hinterland does: signal keep_out_late(cells: PackedInt32Array),
+##     is_track_cell(cell: int) -> bool, ensure_decided(cell: int) -> void.
+##   finish(world: Node, ctx: Dictionary) -> Node
+##     The planet's moment at 100%, called once when no screen is open (HomewardDirector). ctx:
+##     planet, index (1 to 4), lumi, site (the nearest base). Return a node with a signal `finished`
+##     and emit it once. The tree keeps running. The toast, relic and letter follow.
+
+## planet id -> its hooks script (null: none). Tests put their own here.
+static var scripts: Dictionary = {}
+
+
+static func script_of(id: String) -> GDScript:
+	if not scripts.has(id):
+		var path: String = "res://planet/planets/%s/hooks.gd" % id
+		scripts[id] = load(path) as GDScript if id != "" and ResourceLoader.exists(path) else null
+	return scripts[id]
+
+
+static func has(id: String, hook: String) -> bool:
+	var s: GDScript = script_of(id)
+	return s != null and s.get_script_method_list().any(func(m: Dictionary) -> bool: return m["name"] == hook)
+
+
+## The node the planet's hook returns, null when it has no such hook.
+static func run(id: String, hook: String, on: Node, ctx: Dictionary) -> Node:
+	return script_of(id).call(hook, on, ctx) as Node if has(id, hook) else null

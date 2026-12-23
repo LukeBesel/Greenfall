@@ -127,7 +127,6 @@ var planet_id: String = ""
 var flight_destination: String = ""
 var first_orbit := false
 var _flight: Flight
-static var _planets_json: Dictionary = {}
 var _stall_stage: int = 0
 var _last_frame_us: int = 0
 var _build_frames: int = -1
@@ -276,8 +275,7 @@ static func opening_flight(id: String, destination: String, flags: Dictionary) -
 
 # The new world processes hotkeys before the loading curtain releases
 # mouse input. Keep its overlays shut until both input paths are usable.
-const COVERED_ACTIONS := [&"pause", &"open_command", &"open_globe", &"open_codex",
-	&"open_upgrades", &"toggle_goals", &"photo_mode", &"lens_view"]
+const COVERED_ACTIONS := [&"pause", &"open_juno", &"open_globe", &"lens_view"]
 
 
 func blocks_shortcut(event: InputEvent) -> bool:
@@ -423,12 +421,10 @@ func _process(delta: float) -> void:
 				push_warning("[loader] threaded load failed for %s, loading directly" % _path)
 				_stage = 2
 		2:
-			# Let the bar reach the "building" mark, draw one frame, then instance (this frame
-			# blocks while the new scene's _ready builds everything).
+			# No wait for the bar here: it catches up while the scene builds.
 			target = maxf(target, 0.2)
-			if shown >= 0.18 or _t > 4.0:
-				_status.text = _status_text(1)
-				_stage = 5
+			_status.text = _status_text(1)
+			_stage = 5
 		5:
 			_restore_view()  # the new scene remembers the viewport state in _ready
 			_slow_draws = 0
@@ -467,19 +463,19 @@ func _process(delta: float) -> void:
 			_skip_covered_draw(frame_us, warmed)
 			if warmed and min_ok:
 				target = 1.0
-				if shown >= 0.985 or _headless():
-					_stage = 4
-					_status.text = _status_text(3)
-					_fading_out = true
-					var stages: Array = ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"]
-					last_load = {"ready_ms": Time.get_ticks_msec() - _shown_ms, "build_ms": _warm_t0 - _build_t0, "warmup_ms": Time.get_ticks_msec() - _warm_t0,
-						"warmup_longest_ms": int(_warm_max_ms), "longest_ms": int(max_stall_ms), "longest_stage": stages[_stall_stage]}
-					if _warm:
-						_warm.queue_free()
-						_warm = null
-					print("[loader] ready in %d ms, longest frame %.0f ms (ending in stage %s) (%s)" % [Time.get_ticks_msec() - _shown_ms, max_stall_ms, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_stall_stage], _path])
-					if BuildBudget.lap_on:  # [v5load]
-						print("[loader] longest frame by main-thread CPU time: %.0f ms (stage %s); longest build slice %.0f ms at %s" % [_max_cpu_us / 1000.0, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_cpu_stage], BuildBudget.longest_cpu_us / 1000.0, BuildBudget.longest_cpu_at])
+				# No wait for the bar: it runs to its end during the fade.
+				_stage = 4
+				_status.text = _status_text(3)
+				_fading_out = true
+				var stages: Array = ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"]
+				last_load = {"ready_ms": Time.get_ticks_msec() - _shown_ms, "build_ms": _warm_t0 - _build_t0, "warmup_ms": Time.get_ticks_msec() - _warm_t0,
+					"warmup_longest_ms": int(_warm_max_ms), "longest_ms": int(max_stall_ms), "longest_stage": stages[_stall_stage]}
+				if _warm:
+					_warm.queue_free()
+					_warm = null
+				print("[loader] ready in %d ms, longest frame %.0f ms (ending in stage %s) (%s)" % [Time.get_ticks_msec() - _shown_ms, max_stall_ms, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_stall_stage], _path])
+				if BuildBudget.lap_on:  # [v5load]
+					print("[loader] longest frame by main-thread CPU time: %.0f ms (stage %s); longest build slice %.0f ms at %s" % [_max_cpu_us / 1000.0, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_cpu_stage], BuildBudget.longest_cpu_us / 1000.0, BuildBudget.longest_cpu_at])
 		4:
 			_fade_out(real, frame_us)
 	shown = progress_step(shown, target, real)
@@ -641,11 +637,7 @@ func set_planet(id: String) -> void:
 
 ## data/planets.json "<id>"."look"."loader", or {} (the key is optional; any shape is tolerated).
 static func _data_look(id: String) -> Dictionary:
-	if _planets_json.is_empty():
-		_planets_json = Economy.read_json("res://data/planets.json")
-		if _planets_json.is_empty():
-			_planets_json = {"_": {}}
-	var p: Variant = _planets_json.get(id)
+	var p: Variant = PlanetFiles.planets().get(id)
 	var look: Variant = (p as Dictionary).get("look") if p is Dictionary else null
 	var ld: Variant = (look as Dictionary).get("loader") if look is Dictionary else null
 	return ld if ld is Dictionary else {}
