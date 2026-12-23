@@ -309,3 +309,21 @@ func test_crew_names_never_repeat_off_verdance() -> void:
 	assert_eq(crew.generated_name("Tack", 3), "Tack-4")
 	crew.planet_id = "test_planet"
 	assert_eq(crew.generated_name("Tack", 3), "Tack-3")
+
+
+## A Tidewell save from before this change: the line was running, unpaused, with an order on the
+## table and none of the newer keys.
+func test_an_older_save_keeps_its_running_line_and_gets_a_receipt() -> void:
+	GameState.flags["fabricator"] = {"tidewell": {"built": true, "paused": false, "mix": {"scoopie": 3, "haulbug": 1},
+		"queue": [], "made": {"scoopie": 2}, "cur": "haulbug", "t": 0.5}}
+	var f := _fab("tidewell")
+	var st := BotFabricator.state("tidewell")
+	assert_eq(st.paid, BotFabricator.robot_cost("haulbug", "tidewell"), "what it paid then")
+	assert_false(f.paused())
+	assert_false(f.protected_funds(), "nobody switched a reserve on for the player")
+	assert_false(f.shuttle_on())
+	_give(0.0, 0.0)
+	f.tick(f.build_seconds())
+	assert_eq(crew.robots().size(), 1, "the paid robot still arrives")
+	assert_eq(int(st.made.haulbug), 1)
+	assert_eq(st.cur, "")
