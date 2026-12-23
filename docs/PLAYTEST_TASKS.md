@@ -74,10 +74,15 @@ playing, with one frame of about 3 s. Lucas asked for at least 50% less.
 
 **First starts that never finish (added 23 December).** Godot 4.7.2 can lock up for good while it prepares
 shaders on its Mobile renderer, which is Light under Settings, Renderer (godotengine/godot issue 123060). The
-game never picks Light by itself. We need to know how often it happens on this laptop:
+game never picks Light by itself. PR 263 gives Light at least 24 worker threads as a way around it. It is in every
+version from 8f02ad6e7 on. In the cloud the freeze came in 2 of 9 first starts on c290a70f7 and in 0 of 6 with the
+fix. It has not been tried on a real slow computer yet.
 
-- Do 5 first starts on Light and 5 on Standard. Before each one, move the `shader_cache` folder out of the
-  game's user folder, as described above, and start with `--no-intro --fresh --load-report`.
+- Choose Light in Settings and restart. Do not use `--rendering-method mobile` or `--rendering-driver`: they skip
+  the settings file that holds the fix.
+- Do 5 first starts on Light with a version before 8f02ad6e7, 5 on Light with 8f02ad6e7 or newer, and 5 on Standard.
+  Before each one, move the `shader_cache` folder out of the game's user folder, as described above, and start with
+  `--no-intro --fresh --load-report`.
 - For each start write down: the renderer, whether the loading picture ever stood still for good (wait three
   minutes before you call it that), and the `[loader] ready` time.
 - Has any first load ever stood still for good on this laptop, in any version? If so, which renderer was it on?
@@ -97,6 +102,10 @@ the limit. That makes this laptop the best place to find it.
 **Files:** `systems/quality_detect.gd` for what Windows chips start with, `ui/hud*`, and whatever your list shows
 outside the table above. Branch `team/playtest-fps`.
 **Done when** the list is in the report and Low is at least 30 FPS at 1280x720, or the report says what stands in the way.
+
+**Lighter trash and models on Low (added 23 December).** PRs 260 and 262 draw far fewer triangles on Low. Measure the
+frame rate on Low in the start yard and on an open Bellford street, on a version before both and a version with both:
+same place, same view, three runs each, and give the middle one.
 
 ### 4. Play Planet 1 from the start, by hand
 

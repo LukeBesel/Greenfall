@@ -603,6 +603,29 @@ func test_the_crew_limit_does_not_stop_them_and_the_need_is_shared_out() -> void
 	assert_gt(4, fleet.crew_cap(), "more than this base could hire")
 
 
+## Tidewell's North Quay, Corran Rig and Far Rig have dirty blocks on islets no crew can walk to.
+func test_blocks_on_an_islet_neither_call_a_crew_nor_keep_one() -> void:
+	_survey()
+	var islet := grid.cells_around(HOME, 4)[-1]
+	for nb: int in grid.neighbors(islet):
+		crew.cells.set_state(nb, 5)
+	crew.cells.set_junk(islet, 1.0)
+	for i: int in 3:
+		crew.spawn("scoopie", 1, DONE, DONE)
+	for i: int in 5:
+		Ride.move_on(sites)
+	var cleaners := func(hub: int) -> int: return crew.hub_robots(hub).filter(func(u: Dictionary) -> bool: return u.role == "clean").size()
+	assert_eq(cleaners.call(HOME), 1, "one block on land, one cleaner: the islet's block is not counted")
+	crew.cells.set_junk(HOME, 0.0)
+	crew.cells.set_junk(DONE, 1.0)
+	crew.cells.set_junk(grid.neighbors(DONE)[0], 1.0)
+	for u: Dictionary in crew.hub_robots(DONE):
+		crew.transfer(u, HOME)
+	for i: int in 5:
+		Ride.move_on(sites)
+	assert_eq(cleaners.call(DONE), 2, "only the islet is left at HOME, so its crew leaves for the two blocks")
+
+
 func test_crews_may_move_on_on_every_planet() -> void:
 	for pid: String in ["verdance", "ochre", "tidewell", "rime", "anvil"]:
 		assert_true(BotFabricator.feature(pid, "crew_shuttle"), pid)

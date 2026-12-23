@@ -101,7 +101,7 @@ msgstr "Gauche"
 msgid "Move right"
 msgstr "Droite"
 
-#: autoload/Settings.gd:17 data/goals.json:goals[scoop_15].short
+#: autoload/Settings.gd:17 data/goals.json:goals[scoop_15].short data/planets/anvil/route.json:goals[anvil_g_scoop].short
 msgid "Pick up trash"
 msgstr "Ramasser des déchets"
 
@@ -503,7 +503,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "Nécessite la base niveau %d ou la recherche : %s."
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:542 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
+#: systems/camp/camp.gd:545 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
 #: systems/camp/hub_builds.gd:230 systems/camp/hub_builds.gd:260 systems/camp/yard_builds.gd:106
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -545,7 +545,7 @@ msgstr "Plus rien ne rentre. Appuie sur [%s] pour faire une balle."
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Pas encore de presse à balles. Vide ton coffre à la poubelle."
 
-#: core/pace.gd:408 tools/walk_opening.gd:542
+#: core/pace.gd:408 tools/walk_opening.gd:543
 msgid "No loose trash now. Press [%s] for a bale, then put it on the scale."
 msgstr "Plus de déchets en vrac. Appuie sur [%s] pour une balle, puis pose-la sur la balance."
 
@@ -713,8 +713,8 @@ msgstr "ENSEMBLE, FLEURISSONS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUMIÈRE  EAU  VIE"
 
-#: planet/orbit_layers.gd:316 planet/sites/orbit_sites.gd:495 robots/sphere/command_overlay.gd:219
-#: robots/sphere/command_overlay.gd:300 story/treasures.gd:220 ui/bench_bots.gd:237
+#: planet/orbit_layers.gd:316 planet/sites/orbit_sites.gd:495 robots/sphere/command_overlay.gd:220
+#: robots/sphere/command_overlay.gd:301 story/treasures.gd:220 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "Base %d"
@@ -803,7 +803,7 @@ msgstr "E   Réparer le pont du Wend  (%s)"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Pont du Wend ouvert. Ton équipe peut traverser."
 
-#: planet/orbit/orbit_crews.gd:159
+#: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:415
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
 msgstr "%s est propre, alors ses robots partent pour %s. Désormais, les équipes qui ont fini vont là où il reste des déchets."
 
@@ -818,6 +818,10 @@ msgstr "Ton robot a nettoyé un hexagone."
 #: planet/orbit/orbit_crews.gd:327
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "Zone propre ! Marque un autre endroit dans la commande des robots ou laisse ton équipe continuer."
+
+#: planet/planets/anvil/finish_scene.gd:53
+msgid "The last furnace is out. Anvil can breathe again."
+msgstr "Le dernier fourneau est éteint. Anvil peut respirer de nouveau."
 
 #: planet/planets/ochre/hubs.gd:359 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
@@ -840,8 +844,8 @@ msgid "Trash bin"
 msgstr "Poubelle"
 
 #: planet/sites/far_yard.gd:161 ui/bench_bots.gd:528 ui/bench_bots.gd:530
-#: ui/objective_card.gd:518 ui/objective_card.gd:523 ui/objective_card.gd:538
-#: ui/objective_card.gd:555 data/workbench.json:tiers[0].name
+#: ui/objective_card.gd:519 ui/objective_card.gd:524 ui/objective_card.gd:539
+#: ui/objective_card.gd:556 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "Établi"
 
@@ -854,7 +858,7 @@ msgstr "Casier"
 msgid "Bot Bay"
 msgstr "Baie à robots"
 
-#: planet/sites/far_yard.gd:561 systems/camp/camp.gd:498
+#: planet/sites/far_yard.gd:561 systems/camp/camp.gd:501
 msgid "E   Build the trash bin"
 msgstr "E   Construire la poubelle"
 
@@ -866,7 +870,7 @@ msgstr "E   Construire la fusée ici  (%s)"
 msgid "The rocket needs %s."
 msgstr "La fusée demande %s."
 
-#: planet/sites/far_yard.gd:739 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:241
+#: planet/sites/far_yard.gd:739 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:245
 msgid "E   open locker"
 msgstr "E   ouvrir le casier"
 
@@ -973,7 +977,7 @@ msgstr "Construis la poubelle à l'emplacement marqué."
 msgid "Build on the marked spot: %s (%s)"
 msgstr "Construis sur l'emplacement marqué : %s (%s)"
 
-#: planet/sites/hub_purpose.gd:304 robots/sphere/command_overlay.gd:154
+#: planet/sites/hub_purpose.gd:304 robots/sphere/command_overlay.gd:155
 msgid "Build a robot at the Bot Bay"
 msgstr "Construis un robot à la baie à robots"
 
@@ -989,7 +993,7 @@ msgstr "Améliore la fusée, puis réveille : %s"
 msgid "Wake the %s (%s)"
 msgstr "Réveille : %s (%s)"
 
-#: planet/sites/hub_purpose.gd:362 tools/ui_audit_run.gd:749
+#: planet/sites/hub_purpose.gd:362 tools/ui_audit_run.gd:774
 msgid "E   Wake the %s  (%s)"
 msgstr "E   Réveiller : %s  (%s)"
 
@@ -1112,15 +1116,15 @@ msgstr "Améliore d'abord la fusée"
 msgid "%s site"
 msgstr "Site : %s"
 
-#: planet/sites/scrap_beetles.gd:264
+#: planet/sites/scrap_beetles.gd:268
 msgid "A scrap beetle. Toss some scrap at it for cubes, or just walk away."
 msgstr "Un scarabée ferrailleur. Lance-lui des déchets pour gagner des cubes, ou passe ton chemin."
 
-#: planet/sites/scrap_beetles.gd:441
-msgid "Hold %s to toss scrap  ·  %d/2"
-msgstr "Maintiens %s pour lancer des déchets  ·  %d/2"
+#: planet/sites/scrap_beetles.gd:445
+msgid "Hold %s to toss scrap  ·  %d/%d"
+msgstr "Maintiens %s pour lancer des déchets  ·  %d/%d"
 
-#: planet/sites/scrap_beetles.gd:468
+#: planet/sites/scrap_beetles.gd:472
 msgid "Scrap beetle cleared!"
 msgstr "Scarabée ferrailleur vaincu !"
 
@@ -1214,67 +1218,67 @@ msgstr "Lumi est de retour dans la cour."
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi ne sait pas nager. Avec les Jets de vol de l'établi, il flotte au-dessus des lacs."
 
-#: player/patch.gd:891
+#: player/patch.gd:894
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Prends d'abord la boîte de graines : suis le rayon jusqu'à la serre."
 
-#: player/patch.gd:892
+#: player/patch.gd:895
 msgid "No seeds yet. Keep cleaning."
 msgstr "Pas encore de graines. Continue de nettoyer."
 
-#: player/patch.gd:939 player/patch.gd:967
+#: player/patch.gd:942 player/patch.gd:970
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Plus de graines. Les plantes en fleur en donnent d'autres."
 
-#: player/patch.gd:946
+#: player/patch.gd:949
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Plante d'abord : appuie sur  {tool_plant}  pour la graine"
 
-#: player/patch.gd:950
+#: player/patch.gd:953
 msgid "Watering can is empty. Refill at the base."
 msgstr "Arrosoir vide. Remplis-le à la base."
 
-#: player/patch.gd:969
+#: player/patch.gd:972
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Nettoie d'abord cet hexagone. Les graines ont besoin d'un sol propre."
 
-#: player/patch.gd:971
+#: player/patch.gd:974
 msgid "Something is growing here already. Try a free spot."
 msgstr "Quelque chose pousse déjà ici. Essaie une place libre."
 
-#: player/patch.gd:972
+#: player/patch.gd:975
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Les graines ont besoin de terre, pas de route ni de plateforme. Essaie les bacs de la serre."
 
-#: player/patch.gd:973
+#: player/patch.gd:976
 msgid "Seeds need soil, not road or the pad."
 msgstr "Les graines ont besoin de terre, pas de route ni de plateforme."
 
-#: player/patch.gd:1344
+#: player/patch.gd:1347
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Ton coffre est vide. Ramasse d'abord des déchets."
 
-#: player/patch.gd:1406 ui/objective_card.gd:840
+#: player/patch.gd:1409 ui/objective_card.gd:841
 msgid "PERFECT BALE  %s"
 msgstr "BALLE PARFAITE  %s"
 
-#: player/patch.gd:1408
+#: player/patch.gd:1411
 msgid "OVERSTUFFED  %s"
 msgstr "TROP PLEINE  %s"
 
-#: player/patch.gd:1410
+#: player/patch.gd:1413
 msgid "PURE  %s"
 msgstr "PURE  %s"
 
-#: player/patch.gd:1414 ui/event_hud.gd:211 ui/event_hud.gd:362
+#: player/patch.gd:1417 ui/event_hud.gd:211 ui/event_hud.gd:362
 msgid "STREAK"
 msgstr "SÉRIE"
 
-#: player/patch.gd:1415 ui/lens_overlay.gd:68
+#: player/patch.gd:1418 ui/lens_overlay.gd:68
 msgid "BALE READY"
 msgstr "BALLE PRÊTE"
 
-#: player/patch.gd:1629
+#: player/patch.gd:1641
 msgid "Found: %s"
 msgstr "Trouvé : %s"
 
@@ -1428,7 +1432,7 @@ msgstr "Verrouillé · recherche %s"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:997 robots/fabricator/bot_fabricator.gd:1027
 #: robots/fabricator/bot_fabricator.gd:1066 robots/fabricator/bot_fabricator.gd:1104 robots/fabricator/bot_fabricator.gd:1115
-#: robots/sphere/sphere_fleet.gd:114 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:116 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:672 ui/bench_bots.gd:723 ui/fabricator_panel.gd:251
 #: ui/fabricator_panel.gd:412
 msgid "No room for more robots."
@@ -1623,7 +1627,7 @@ msgid "Crew shuttle"
 msgstr "Navette"
 
 #: robots/fabricator/bot_fabricator.gd:582 robots/sphere/crew_talk.gd:123 robots/sphere/sphere_command.gd:797
-#: tools/ui_audit_run.gd:517
+#: tools/ui_audit_run.gd:542
 msgid "On my way to work."
 msgstr "En route pour le travail."
 
@@ -1687,225 +1691,225 @@ msgstr "ÉPARGNE"
 #: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:498
 #: ui/bench_bots.gd:686 ui/bench_bots.gd:727 ui/bench_lists.gd:74
 #: ui/bench_lists.gd:236 ui/holo_frame.gd:336 ui/list_detail.gd:991
-#: ui/rockets_panel.gd:138 ui/stations_panel.gd:138 ui/tunes_picker.gd:195
+#: ui/rockets_panel.gd:138 ui/stations_panel.gd:138 ui/tunes_picker.gd:202
 msgid "Next"
 msgstr "Suivant"
 
-#: robots/sphere/command_overlay.gd:17 ui/bench_bots.gd:404 ui/bench_bots.gd:770
+#: robots/sphere/command_overlay.gd:18 ui/bench_bots.gd:404 ui/bench_bots.gd:770
 #: ui/crew_board.gd:11
 msgid "Cleaners"
 msgstr "Nettoyeurs"
 
-#: robots/sphere/command_overlay.gd:17 robots/sphere/command_overlay.gd:303 robots/sphere/crew_talk.gd:73
+#: robots/sphere/command_overlay.gd:18 robots/sphere/command_overlay.gd:304 robots/sphere/crew_talk.gd:73
 #: ui/bench_bots.gd:404 ui/bench_bots.gd:772 ui/coin_flight.gd:171
 #: ui/crew_board.gd:11 ui/currency_cluster.gd:354
 msgid "Haulers"
 msgstr "Transporteurs"
 
-#: robots/sphere/command_overlay.gd:17 ui/crew_board.gd:11
+#: robots/sphere/command_overlay.gd:18 ui/crew_board.gd:11
 msgid "Planters"
 msgstr "Planteurs"
 
-#: robots/sphere/command_overlay.gd:17 ui/crew_board.gd:11
+#: robots/sphere/command_overlay.gd:18 ui/crew_board.gd:11
 msgid "Waterers"
 msgstr "Arroseurs"
 
-#: robots/sphere/command_overlay.gd:17
+#: robots/sphere/command_overlay.gd:18
 msgid "Skimmers"
 msgstr "Skimmers"
 
-#: robots/sphere/command_overlay.gd:17 data/robots.json:types[finder].name
+#: robots/sphere/command_overlay.gd:18 data/robots.json:types[finder].name
 msgid "Parts Finder"
 msgstr "Cherche-pièces"
 
-#: robots/sphere/command_overlay.gd:18
+#: robots/sphere/command_overlay.gd:19
 msgid "Pick a dirty hex to clean first."
 msgstr "Choisis un hexagone sale à nettoyer en premier."
 
-#: robots/sphere/command_overlay.gd:18
+#: robots/sphere/command_overlay.gd:19
 msgid "Pick where to plant."
 msgstr "Choisis où planter."
 
-#: robots/sphere/command_overlay.gd:19
+#: robots/sphere/command_overlay.gd:20
 msgid "Pick where to water."
 msgstr "Choisis où arroser."
 
-#: robots/sphere/command_overlay.gd:19
+#: robots/sphere/command_overlay.gd:20
 msgid "Pick water to skim first."
 msgstr "Choisis quelle eau nettoyer en premier."
 
-#: robots/sphere/command_overlay.gd:136
+#: robots/sphere/command_overlay.gd:137
 msgid "ROBOT COMMAND"
 msgstr "COMMANDE DES ROBOTS"
 
-#: robots/sphere/command_overlay.gd:146
+#: robots/sphere/command_overlay.gd:147
 msgid "Signal %d%%"
 msgstr "Signal %d %%"
 
-#: robots/sphere/command_overlay.gd:151
+#: robots/sphere/command_overlay.gd:152
 msgid "No robots here yet."
 msgstr "Pas encore de robots ici."
 
-#: robots/sphere/command_overlay.gd:154 story/objectives.gd:750 data/objectives.json:objectives[bench2].text
-#: data/planets/ochre/route.json:objectives[ochre_bay].text
+#: robots/sphere/command_overlay.gd:155 story/objectives.gd:750 data/objectives.json:objectives[bench2].text
+#: data/planets/anvil/route.json:objectives[anvil_bay].text data/planets/ochre/route.json:objectives[ochre_bay].text
 msgid "Build the Bot Bay"
 msgstr "Construis la baie à robots"
 
-#: robots/sphere/command_overlay.gd:158 robots/sphere/command_overlay.gd:307 story/launch_jobs.gd:156
+#: robots/sphere/command_overlay.gd:159 robots/sphere/command_overlay.gd:308 story/launch_jobs.gd:156
 #: ui/crew_board.gd:61
 msgid "%d robot"
 msgid_plural "%d robots"
 msgstr[0] "%d robot"
 msgstr[1] "%d robots"
 
-#: robots/sphere/command_overlay.gd:162 ui/bench_bots.gd:784
+#: robots/sphere/command_overlay.gd:163 ui/bench_bots.gd:784
 msgid "About %d hexes an hour"
 msgstr "Environ %d hexagones par heure"
 
-#: robots/sphere/command_overlay.gd:186
+#: robots/sphere/command_overlay.gd:187
 msgid "Bales in transit"
 msgstr "Balles en route"
 
-#: robots/sphere/command_overlay.gd:190
+#: robots/sphere/command_overlay.gd:191
 msgid "1 stuck · Walk to Help"
 msgstr "1 coincé · Va à « Aide »"
 
-#: robots/sphere/command_overlay.gd:190
+#: robots/sphere/command_overlay.gd:191
 msgid "1 stuck · Outside signal"
 msgstr "1 coincé · Hors de portée"
 
-#: robots/sphere/command_overlay.gd:222 ui/bench_bots.gd:499 ui/bench_bots.gd:530
+#: robots/sphere/command_overlay.gd:223 ui/bench_bots.gd:499 ui/bench_bots.gd:530
 #: ui/bench_bots.gd:723 data/fabricator.json:name
 msgid "Bot Fabricator"
 msgstr "Fabricateur de robots"
 
-#: robots/sphere/command_overlay.gd:259
+#: robots/sphere/command_overlay.gd:260
 msgid "Robots here: all %d"
 msgstr "Robots ici : tous (%d)"
 
-#: robots/sphere/command_overlay.gd:260
+#: robots/sphere/command_overlay.gd:261
 msgid "Robots here: %d of %d"
 msgstr "Robots ici : %d sur %d"
 
-#: robots/sphere/command_overlay.gd:263
+#: robots/sphere/command_overlay.gd:264
 msgid "%d on the way, %d working here"
 msgstr "%d en route, %d au travail ici"
 
-#: robots/sphere/command_overlay.gd:266
+#: robots/sphere/command_overlay.gd:267
 msgid "D-pad left / right: how many come"
 msgstr "Croix gauche / droite : combien viennent"
 
-#: robots/sphere/command_overlay.gd:267
+#: robots/sphere/command_overlay.gd:268
 msgid "Click - or + (or keys - +): how many come"
 msgstr "Clique sur - ou + (ou touches - +) : combien viennent"
 
-#: robots/sphere/command_overlay.gd:296
+#: robots/sphere/command_overlay.gd:297
 msgid "OTHER BASES"
 msgstr "AUTRES BASES"
 
-#: robots/sphere/command_overlay.gd:308 robots/sphere/crew_talk.gd:104
+#: robots/sphere/command_overlay.gd:309 robots/sphere/crew_talk.gd:104
 msgid "%d working"
 msgstr "%d au travail"
 
-#: robots/sphere/command_overlay.gd:318
+#: robots/sphere/command_overlay.gd:319
 msgid "Your robots will work here first."
 msgstr "Tes robots travailleront ici en premier."
 
-#: robots/sphere/command_overlay.gd:322
+#: robots/sphere/command_overlay.gd:323
 msgid "Release here for the selection, or drag to a block."
 msgstr "Relâche ici pour la sélection ou glisse vers un îlot."
 
-#: robots/sphere/command_overlay.gd:324 robots/sphere/command_overlay.gd:721
+#: robots/sphere/command_overlay.gd:325 robots/sphere/command_overlay.gd:724
 msgid "Drag to a work hex."
 msgstr "Glisse vers un hexagone à traiter."
 
-#: robots/sphere/command_overlay.gd:326
+#: robots/sphere/command_overlay.gd:327
 msgid "Release to mark my spot. Walk up to free me."
 msgstr "Relâche pour marquer ma position. Approche pour me libérer."
 
-#: robots/sphere/command_overlay.gd:328 robots/sphere/sphere_command.gd:764 robots/sphere/sphere_command.gd:789
+#: robots/sphere/command_overlay.gd:329 robots/sphere/sphere_command.gd:764 robots/sphere/sphere_command.gd:789
 msgid "This robot is busy."
 msgstr "Ce robot est occupé."
 
-#: robots/sphere/command_overlay.gd:336 robots/sphere/command_overlay.gd:342
+#: robots/sphere/command_overlay.gd:337 robots/sphere/command_overlay.gd:343
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr "Maintiens %s pour peindre   Maintiens %s pour effacer   %s pour revenir"
 
-#: robots/sphere/command_overlay.gd:346
+#: robots/sphere/command_overlay.gd:347
 msgid "Click to select   ·   Shift-click to undo   ·   Drag to pan   ·   %s to go back"
 msgstr "Clic pour choisir   ·   Maj + clic pour annuler   ·   Glisse pour déplacer   ·   %s pour revenir"
 
-#: robots/sphere/command_overlay.gd:351
+#: robots/sphere/command_overlay.gd:352
 msgid "Click a crew row or drag a dot"
 msgstr "Clique sur une ligne de l'équipe ou fais glisser un point"
 
-#: robots/sphere/command_overlay.gd:354 robots/sphere/command_overlay.gd:360
+#: robots/sphere/command_overlay.gd:355 robots/sphere/command_overlay.gd:361
 msgid "%s · Send nearest robot"
 msgstr "%s · Envoyer le robot le plus proche"
 
-#: robots/sphere/command_overlay.gd:358
+#: robots/sphere/command_overlay.gd:359
 msgid "Click %s to send the nearest robot"
 msgstr "Appuie sur %s pour envoyer le robot le plus proche"
 
-#: robots/sphere/command_overlay.gd:363
+#: robots/sphere/command_overlay.gd:364
 msgid "%s · Next job"
 msgstr "%s · Tâche suivante"
 
-#: robots/sphere/command_overlay.gd:440 ui/globe_view.gd:800 ui/globe_view.gd:811
+#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:800 ui/globe_view.gd:811
 #: ui/globe_view.gd:821 ui/system_map.gd:721
 msgid "%s%% clean"
 msgstr "%s %% propre"
 
-#: robots/sphere/command_overlay.gd:441 ui/globe_view.gd:812
+#: robots/sphere/command_overlay.gd:442 ui/globe_view.gd:812
 msgid "%s of %s hexes"
 msgstr "%s hexagones sur %s"
 
-#: robots/sphere/command_overlay.gd:452
+#: robots/sphere/command_overlay.gd:453
 msgid "%s · Goal %d%% clean"
 msgstr "%s · Objectif : %d %% propre"
 
-#: robots/sphere/command_overlay.gd:603 robots/sphere/command_overlay.gd:634
+#: robots/sphere/command_overlay.gd:623 robots/sphere/command_overlay.gd:654
 msgid "Goal area"
 msgstr "Zone cible"
 
-#: robots/sphere/command_overlay.gd:605 ui/globe_view.gd:827
+#: robots/sphere/command_overlay.gd:625 ui/globe_view.gd:827
 msgid "Base areas"
 msgstr "Zones des bases"
 
-#: robots/sphere/command_overlay.gd:631 ui/globe_view.gd:268
+#: robots/sphere/command_overlay.gd:651 ui/globe_view.gd:268
 msgid "Dirty"
 msgstr "Sale"
 
-#: robots/sphere/command_overlay.gd:632 ui/globe_view.gd:263 ui/hud.gd:664
-#: ui/settings_panel.gd:999 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
+#: robots/sphere/command_overlay.gd:652 ui/globe_view.gd:263 ui/hud.gd:664
+#: ui/settings_panel.gd:1000 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Propre"
 
-#: robots/sphere/command_overlay.gd:725
+#: robots/sphere/command_overlay.gd:728
 msgid "Click to change its job."
 msgstr "Clique pour changer sa tâche."
 
-#: robots/sphere/command_overlay.gd:727
+#: robots/sphere/command_overlay.gd:730
 msgid "%s to change its job."
 msgstr "%s : changer sa tâche."
 
-#: robots/sphere/command_overlay.gd:762
+#: robots/sphere/command_overlay.gd:765
 msgid "Help"
 msgstr "Aide"
 
-#: robots/sphere/command_overlay.gd:977
+#: robots/sphere/command_overlay.gd:980
 msgid "%s  ·  Set waypoint"
 msgstr "%s  ·  Placer un repère"
 
-#: robots/sphere/command_overlay.gd:980
+#: robots/sphere/command_overlay.gd:983
 msgid "%s  ·  Move flag or mark it again to clear"
 msgstr "%s  ·  Déplace le drapeau ou marque-le à nouveau pour l'effacer"
 
-#: robots/sphere/command_overlay.gd:982
+#: robots/sphere/command_overlay.gd:985
 msgid "%s  ·  Move waypoint     Shift + %s  ·  Clear"
 msgstr "%s  ·  Déplacer le repère     Maj + %s  ·  Effacer"
 
-#: robots/sphere/crew_ride.gd:234 tools/walk_opening_drive.gd:552
+#: robots/sphere/crew_ride.gd:250 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
 msgstr "Prends un robot ici"
 
@@ -2158,31 +2162,31 @@ msgstr "%s est coincé dans le sable ! Ouvre la carte de Juno et va au repère 
 msgid "%s is stuck in mud! Open Juno’s map and walk to Help."
 msgstr "%s est coincé dans la boue ! Ouvre la carte de Juno et va au repère Aide."
 
-#: robots/sphere/sphere_fleet.gd:117
+#: robots/sphere/sphere_fleet.gd:119
 msgid "Your Parts Finder is already on duty."
 msgstr "Ton Cherche-pièces travaille déjà."
 
-#: robots/sphere/sphere_fleet.gd:120
+#: robots/sphere/sphere_fleet.gd:122
 msgid "A Parts Finder is already on order."
 msgstr "Tu as déjà commandé un Cherche-pièces."
 
-#: robots/sphere/sphere_fleet.gd:139
+#: robots/sphere/sphere_fleet.gd:141
 msgid "Building for 1 min. Keep cleaning while you wait."
 msgstr "Montage en 1 min. Continue de nettoyer."
 
-#: robots/sphere/sphere_fleet.gd:151 story/objectives.gd:1680
+#: robots/sphere/sphere_fleet.gd:153 story/objectives.gd:1680
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%s est prêt ! Retourne à la baie à robots pour le faire sortir."
 
-#: robots/sphere/sphere_fleet.gd:282 systems/camp/machine_reveal.gd:51
+#: robots/sphere/sphere_fleet.gd:284 systems/camp/machine_reveal.gd:51
 msgid "%s built."
 msgstr "%s construit."
 
-#: robots/sphere/sphere_fleet.gd:285
+#: robots/sphere/sphere_fleet.gd:287
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "Voici %s ! Ton premier Scoopie se met au nettoyage."
 
-#: robots/sphere/sphere_fleet.gd:287
+#: robots/sphere/sphere_fleet.gd:289
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s est construit. Il commence à nettoyer."
 
@@ -2198,23 +2202,24 @@ msgstr "Cellules d'énergie en recharge : %s. Les améliorations de fusée les 
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "Peinture %s trouvée ! Essaie-la au casier près de l'établi."
 
-#: scenes/slice_orbit.gd:582 ui/objective_card.gd:845
+#: scenes/slice_orbit.gd:582 ui/objective_card.gd:846
 msgid "Milestone: %d hexes clean!"
 msgstr "Étape : %d hexagones propres !"
 
-#: scenes/slice_orbit.gd:665 systems/camp/camp.gd:254 tools/orbit_roundtrip.gd:567
-msgid "E   Fix the workbench"
-msgstr "E   Réparer l'établi"
-
-#: scenes/slice_orbit.gd:665 systems/camp/camp.gd:255 ui/hud.gd:810
+#: scenes/slice_orbit.gd:661 scenes/slice_orbit.gd:667 systems/camp/camp.gd:258
+#: ui/hud.gd:810
 msgid "E   Open the workbench"
 msgstr "E   Ouvrir l'établi"
 
-#: scenes/slice_orbit.gd:1266
+#: scenes/slice_orbit.gd:667 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
+msgid "E   Fix the workbench"
+msgstr "E   Réparer l'établi"
+
+#: scenes/slice_orbit.gd:1268
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio est maintenant près de l'établi, elle ne gêne plus."
 
-#: scenes/slice_orbit.gd:1400 systems/camp/camp.gd:302
+#: scenes/slice_orbit.gd:1417 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
@@ -2271,11 +2276,11 @@ msgstr "Écran titre"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Continuer : le premier quartier reste ouvert, base au niveau %d."
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1168 ui/main_menu.gd:684
+#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1170 ui/main_menu.gd:684
 msgid "%dh %02dm"
 msgstr "%d h %02d min"
 
-#: steam/demo_end_screen.gd:124 ui/globe_view.gd:1025 ui/upgrade_card.gd:314
+#: steam/demo_end_screen.gd:124 ui/globe_view.gd:1027 ui/upgrade_card.gd:314
 msgid "%d min"
 msgstr "%d min"
 
@@ -2395,15 +2400,23 @@ msgstr "Puis on construit une fusée et on ramène la dernière graine chez nous
 msgid "CRADLE: Holding orbit. We'll wait for you, little robot."
 msgstr "CRADLE : En orbite. On t'attendra, petit robot."
 
-#: story/cradle_answers.gd:110
+#: story/cradle_answers.gd:26
+msgid "CRADLE: Landing denied. Your work out there is not done."
+msgstr "CRADLE : Atterrissage refusé. Ton travail là-haut n'est pas terminé."
+
+#: story/cradle_answers.gd:27
+msgid "You've been out there. You know what's left to do."
+msgstr "Tu connais déjà le chemin. Tu sais ce qu'il reste à faire."
+
+#: story/cradle_answers.gd:128
 msgid "Cradle Returns  ·  the ark answers"
 msgstr "Retour du Cradle  ·  l'arche répond"
 
-#: story/cradle_answers.gd:135
+#: story/cradle_answers.gd:153
 msgid "The Cradle is holding orbit. Check the solar map ({open_globe}) to see which worlds still need you."
 msgstr "Le Cradle reste en orbite. Consulte la carte du système solaire ({open_globe}) pour voir quels mondes ont encore besoin de toi."
 
-#: story/cradle_answers.gd:136
+#: story/cradle_answers.gd:154
 msgid "The Cradle is holding orbit. Restore the whole system: the solar map is on the hologram ({open_globe}). Build the Mk V Orbital drive to reach Ochre and Tidewell."
 msgstr "Le Cradle reste en orbite. Restaure tout le système : la carte du système solaire est dans l'hologramme ({open_globe}). Construis la propulsion Mk V Orbitale pour atteindre Ochre et Tidewell."
 
@@ -2786,7 +2799,7 @@ msgstr "Essaie « %s » à la baie à robots. Tous les Scoopie iront plus vite
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:351
 #: ui/bench_bots.gd:360 ui/bench_bots.gd:368 ui/bench_bots.gd:709
-#: ui/bench_lists.gd:360 ui/codex_screen.gd:1172
+#: ui/bench_lists.gd:360 ui/codex_screen.gd:1174
 msgid "%ds"
 msgstr "%d s"
 
@@ -2814,7 +2827,7 @@ msgid "Rocket"
 msgstr "Fusée"
 
 #: story/objectives.gd:415 story/objectives.gd:562 tools/walk_opening_drive.gd:1218
-#: ui/rocket_picker.gd:252
+#: ui/rocket_picker.gd:255
 msgid "Other planets"
 msgstr "Autres planètes"
 
@@ -2835,7 +2848,7 @@ msgstr "Construis la fusée du Retour"
 msgid "Return to Landing Yard on Verdance"
 msgstr "Retourne à la Cour d'atterrissage sur Verdance"
 
-#: story/objectives.gd:600 ui/rocket_picker.gd:243 ui/system_map.gd:849
+#: story/objectives.gd:600 ui/rocket_picker.gd:246 ui/system_map.gd:849
 #: data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr "Décoller vers la maison"
@@ -2886,7 +2899,7 @@ msgstr "Construis ici un Haul Bug pour vendre les balles de ton équipe."
 msgid "Research is running. Help clear the next hex."
 msgstr "Recherche en cours. Aide à nettoyer l'hexagone suivant."
 
-#: story/objectives.gd:807 ui/objective_card.gd:640 ui/objective_card.gd:856
+#: story/objectives.gd:807 ui/objective_card.gd:641 ui/objective_card.gd:857
 msgid "Reward: %s"
 msgstr "Récompense : %s"
 
@@ -2918,14 +2931,14 @@ msgstr "Parfait ! {cube} pour presser. Encore une vente pour +%d cubes."
 msgid "Perfect! {cube} to bale. Finish selling for +%d cubes."
 msgstr "Parfait ! {cube} pour presser. Termine les ventes pour +%d cubes."
 
-#: story/objectives.gd:992 ui/bench_kit.gd:184 ui/objective_card.gd:645
-#: ui/objective_card.gd:1106 ui/upgrade_card.gd:272
+#: story/objectives.gd:992 ui/bench_kit.gd:184 ui/objective_card.gd:646
+#: ui/objective_card.gd:1107 ui/upgrade_card.gd:272
 msgid "need %s"
 msgstr "manque %s"
 
 #: story/objectives.gd:1010 story/objectives.gd:1071 story/objectives.gd:1108
 #: story/objectives.gd:1759 story/objectives.gd:4011 story/survey_route.gd:203
-#: systems/glim/glim_guide.gd:217 ui/objective_card.gd:531
+#: systems/glim/glim_guide.gd:217 ui/objective_card.gd:532
 msgid "Sell bales at the scale for cubes."
 msgstr "Vends des balles à la balance pour gagner des cubes."
 
@@ -2942,14 +2955,14 @@ msgstr "Un Haul Bug de la baie à robots peut aussi vendre tes balles."
 msgid "Sell bales at the scale while your crew cleans."
 msgstr "Vends des balles à la balance pendant que ton équipe nettoie."
 
-#: story/objectives.gd:1046 story/objectives.gd:1112 ui/objective_card.gd:437
+#: story/objectives.gd:1046 story/objectives.gd:1112 ui/objective_card.gd:438
 msgid "Clean new hexes for Parts. Sell bales for cubes."
 msgstr "Nettoie de nouveaux hexagones pour obtenir des pièces. Vends des balles pour gagner des cubes."
 
 #: story/objectives.gd:1047 story/objectives.gd:1050 story/objectives.gd:1055
 #: story/objectives.gd:1073 story/objectives.gd:1112 story/objectives.gd:1198
 #: story/objectives.gd:3917 story/survey_route.gd:222 systems/glim/glim_guide.gd:201
-#: ui/objective_card.gd:438
+#: ui/objective_card.gd:439
 msgid "Clean new hexes for Parts."
 msgstr "Nettoie de nouveaux hexagones pour obtenir des pièces."
 
@@ -3051,7 +3064,7 @@ msgstr "Économise pour réparer l'avant-poste."
 msgid "Repair outpost"
 msgstr "Répare l'avant-poste"
 
-#: story/objectives.gd:1786 ui/objective_card.gd:537 ui/telescope_panel.gd:46
+#: story/objectives.gd:1786 ui/objective_card.gd:538 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "Construis : %s"
@@ -3080,7 +3093,7 @@ msgstr "L'éolienne de pompage a une bobine de sustentation de rechange. Ton éq
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Presse à balles installée. Remplis ton coffre, puis appuie sur [%s] pour faire une balle."
 
-#: story/objectives.gd:3537 story/objectives.gd:4060 tools/walk_opening.gd:1385
+#: story/objectives.gd:3537 story/objectives.gd:4060 tools/walk_opening.gd:1386
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Ton coffre est plein. Appuie sur [%s] pour faire une balle."
 
@@ -3092,7 +3105,7 @@ msgstr "Ramasse du métal pour obtenir des pièces pendant que l'équipe vend le
 msgid "Stack another bale or sell at the scale."
 msgstr "Empile une autre balle ou vends à la balance."
 
-#: story/objectives.gd:4018 ui/settings_panel.gd:974
+#: story/objectives.gd:4018 ui/settings_panel.gd:975
 msgid "Carry your bale to the scale by the bin."
 msgstr "Porte ta balle à la balance, près de la poubelle."
 
@@ -3140,8 +3153,8 @@ msgstr "Coffre plein. Suis le repère orange jusqu'à la poubelle de cette base.
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Ton coffre est plein. Rentre à la maison : la poubelle est sous la grande fumée."
 
-#: story/objectives.gd:4168 ui/list_detail.gd:1053 ui/objective_card.gd:529
-#: ui/objective_card.gd:910
+#: story/objectives.gd:4168 ui/list_detail.gd:1053 ui/objective_card.gd:530
+#: ui/objective_card.gd:911
 msgid "Scoop electronics and metal to find Parts."
 msgstr "Ramasse des appareils électroniques et du métal pour trouver des pièces."
 
@@ -3181,7 +3194,7 @@ msgstr "Tu es à mi-chemin, Lumi. Ton équipe a vendu un chargement à la base."
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Tu es à mi-chemin, Lumi. Je t'entends toujours."
 
-#: story/objectives.gd:4463 ui/rocket_picker.gd:179
+#: story/objectives.gd:4463 ui/rocket_picker.gd:182
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -3217,7 +3230,7 @@ msgstr "Signal %d %%. WREN peut te joindre."
 msgid "Signal %d%%. WREN is clearer now."
 msgstr "Signal %d %%. On entend mieux WREN maintenant."
 
-#: story/story_pause.gd:30 ui/tunes_picker.gd:572
+#: story/story_pause.gd:30 ui/tunes_picker.gd:579
 msgid "Paused"
 msgstr "Pause"
 
@@ -3289,7 +3302,7 @@ msgstr "Appuie pour lancer ou arrêter la collecte  {scoop}"
 msgid "Build the trash bin  {interact}"
 msgstr "Construis la poubelle  {interact}"
 
-#: story/tutorial.gd:141 tools/walk_opening.gd:395 data/objectives.json:objectives[compartment].text
+#: story/tutorial.gd:141 tools/walk_opening.gd:396 data/objectives.json:objectives[compartment].text
 msgid "Buy a bigger chest"
 msgstr "Achète un coffre plus grand"
 
@@ -3633,7 +3646,7 @@ msgstr "Débloqué après %d demandes"
 
 #: systems/contracts.gd:618 ui/glim_panel.gd:439 ui/glim_panel.gd:736
 #: ui/globe_view.gd:978 ui/holo_frame.gd:132 ui/locker_panel.gd:293
-#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:857
+#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:864
 msgid "Locked"
 msgstr "Verrouillé"
 
@@ -3663,7 +3676,6 @@ msgid "Needs %s"
 msgstr "Nécessite %s"
 
 #: systems/decor.gd:202 systems/decor.gd:208 systems/decor.gd:223
-#: systems/decor.gd:225
 msgid "Something is already here"
 msgstr "Il y a déjà quelque chose ici"
 
@@ -3687,6 +3699,10 @@ msgstr "Pris dans la glace"
 msgid "A building is in the way"
 msgstr "Un bâtiment gêne"
 
+#: systems/decor.gd:225
+msgid "Robots need a way through here"
+msgstr "Les robots doivent pouvoir passer ici"
+
 #: systems/designs.gd:144
 msgid "Default"
 msgstr "Par défaut"
@@ -3703,7 +3719,7 @@ msgstr "Apparence seule"
 msgid "+2% speed stat"
 msgstr "+2 % de vitesse"
 
-#: systems/designs.gd:261
+#: systems/designs.gd:262
 msgid "Design: %s"
 msgstr "Design : %s"
 
@@ -4219,20 +4235,20 @@ msgstr "Profil %d"
 msgid "%d:%02d h"
 msgstr "%d:%02d h"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
 msgid "Low"
 msgstr "Bas"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
-#: ui/settings_panel.gd:762
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
+#: ui/settings_panel.gd:763
 msgid "Medium"
 msgstr "Moyen"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
 msgid "High"
 msgstr "Élevé"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:344 ui/settings_panel.gd:462
 msgid "Ultra"
 msgstr "Ultra"
 
@@ -4634,27 +4650,27 @@ msgstr "Ton repère reste en place."
 msgid "E   open the Bot Bay"
 msgstr "E   ouvrir la baie à robots"
 
-#: systems/camp/camp.gd:254
+#: systems/camp/camp.gd:257
 msgid "E   Build the workbench"
 msgstr "E   Construire l'établi"
 
-#: systems/camp/camp.gd:302
+#: systems/camp/camp.gd:305
 msgid "Workbench built! Press %s at it to buy upgrades."
 msgstr "Établi construit ! Appuie sur %s devant pour acheter des améliorations."
 
-#: systems/camp/camp.gd:515
+#: systems/camp/camp.gd:518
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "Poubelle construite. Approche-toi pour vider ton coffre."
 
-#: systems/camp/camp.gd:526
+#: systems/camp/camp.gd:529
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s (Niv. %d) : entièrement amélioré"
 
-#: systems/camp/camp.gd:532
+#: systems/camp/camp.gd:535
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s (Niv. %d) : passer à %s pour %s"
 
-#: systems/camp/camp.gd:538
+#: systems/camp/camp.gd:541
 msgid "Trash bin upgraded: %s. Bales sell for %d%% here."
 msgstr "Poubelle améliorée : %s. Les balles se vendent ici à %d %%."
 
@@ -4812,7 +4828,7 @@ msgstr "Scanne %d fois avec Juno"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:15 ui/glim_bench.gd:13
 #: ui/juno_hub.gd:465 ui/key_hints.gd:18 ui/key_hints.gd:21
-#: ui/key_hints.gd:29 ui/locker_panel.gd:273 ui/tunes_picker.gd:327
+#: ui/key_hints.gd:29 ui/locker_panel.gd:273 ui/tunes_picker.gd:334
 msgid "Juno"
 msgstr "Juno"
 
@@ -5170,8 +5186,8 @@ msgstr "La fabrication de chaque robot est facturée dès le début du montage."
 msgid "Base"
 msgstr "Base"
 
-#: tools/focus_shot.gd:65 tools/full_run.gd:691 tools/title_walk.gd:191
-#: tools/walk_opening.gd:1191 tools/walk_pad.gd:580 ui/main_menu.gd:450
+#: tools/focus_shot.gd:65 tools/full_run.gd:697 tools/title_walk.gd:191
+#: tools/walk_opening.gd:1192 tools/walk_pad.gd:580 ui/main_menu.gd:450
 #: ui/pause_menu.gd:143 ui/pause_menu.gd:253
 msgid "Quit"
 msgstr "Quitter"
@@ -5225,8 +5241,8 @@ msgstr "Paramètres"
 msgid "Back"
 msgstr "Retour"
 
-#: tools/ui_audit_run.gd:368 ui/locker_panel.gd:81 ui/profile_picker.gd:366
-#: ui/telescope_view.gd:387 ui/tunes_picker.gd:329
+#: tools/ui_audit_run.gd:375 ui/locker_panel.gd:81 ui/profile_picker.gd:366
+#: ui/telescope_view.gd:387 ui/tunes_picker.gd:336
 msgid "Close"
 msgstr "Fermer"
 
@@ -5243,20 +5259,20 @@ msgstr "BASE %s"
 msgid "Not found yet"
 msgstr "Pas encore trouvé"
 
-#: tools/walk_opening.gd:411 data/objectives.json:objectives[dump3].hint
+#: tools/walk_opening.gd:412 data/objectives.json:objectives[dump3].hint
 msgid "Each load here helps pay for the Baler."
 msgstr "Chaque chargement te rapproche de la presse à balles."
 
-#: tools/walk_opening.gd:566 ui/objective_card.gd:520
+#: tools/walk_opening.gd:567 ui/objective_card.gd:521
 msgid "Optional bench upgrades"
 msgstr "Établi · Bonus facultatifs"
 
-#: tools/walk_opening_drive.gd:502 ui/rocket_picker.gd:213
+#: tools/walk_opening_drive.gd:502 ui/rocket_picker.gd:216
 msgid "Fly"
 msgstr "Voler"
 
 #: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:434
-#: ui/profile_picker.gd:302 ui/tunes_picker.gd:567
+#: ui/profile_picker.gd:302 ui/tunes_picker.gd:574
 msgid "Play"
 msgstr "Jouer"
 
@@ -5264,7 +5280,7 @@ msgstr "Jouer"
 msgid "Rocket not ready"
 msgstr "Fusée pas prête"
 
-#: tools/walk_travel.gd:1559 ui/rocket_picker.gd:279 ui/yard_builds_panel.gd:128
+#: tools/walk_travel.gd:1559 ui/rocket_picker.gd:282 ui/yard_builds_panel.gd:128
 msgid "Free"
 msgstr "Gratuit"
 
@@ -5329,12 +5345,12 @@ msgstr "MONDES"
 msgid "HEIRLOOMS  ·  KEPT ON EVERY WORLD"
 msgstr "HÉRITAGES  ·  CONSERVÉS SUR CHAQUE MONDE"
 
-#: ui/ark_bridge.gd:163 ui/juno_hub.gd:469 ui/rocket_picker.gd:267
+#: ui/ark_bridge.gd:163 ui/juno_hub.gd:469 ui/rocket_picker.gd:270
 #: ui/system_map.gd:902
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  confirmer"
 
-#: ui/ark_bridge.gd:163 ui/rocket_picker.gd:97 ui/rocket_picker.gd:268
+#: ui/ark_bridge.gd:163 ui/rocket_picker.gd:97 ui/rocket_picker.gd:271
 msgid "{ui_cancel}  close"
 msgstr "{ui_cancel}  fermer"
 
@@ -5509,8 +5525,8 @@ msgstr "Modèle"
 #: ui/bench_bots.gd:406 ui/bench_bots.gd:451 ui/bench_lists.gd:74
 #: ui/bench_lists.gd:247 ui/bench_lists.gd:273 ui/bench_lists.gd:294
 #: ui/bench_lists.gd:312 ui/bench_lists.gd:386 ui/bench_lists.gd:454
-#: ui/list_detail.gd:992 ui/objective_card.gd:539 ui/objective_card.gd:569
-#: ui/objective_card.gd:575
+#: ui/list_detail.gd:992 ui/objective_card.gd:540 ui/objective_card.gd:570
+#: ui/objective_card.gd:576
 msgid "Cost"
 msgstr "Coût"
 
@@ -5567,8 +5583,8 @@ msgstr "Niveau"
 msgid "Build next"
 msgstr "Priorité"
 
-#: ui/bench_bots.gd:528 ui/juno_hub.gd:17 ui/objective_card.gd:523
-#: ui/objective_card.gd:538 ui/upgrades_screen.gd:13
+#: ui/bench_bots.gd:528 ui/juno_hub.gd:17 ui/objective_card.gd:524
+#: ui/objective_card.gd:539 ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr "Améliorations"
 
@@ -5588,14 +5604,14 @@ msgstr "Cherche toutes les %d s un robot libre à transférer gratuitement. La c
 #: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:91
 #: ui/bench_lists.gd:102 ui/bench_lists.gd:111 ui/fabricator_panel.gd:297
 #: ui/photo_panel.gd:243 ui/photo_panel.gd:245 ui/photo_panel.gd:283
-#: ui/settings_panel.gd:872
+#: ui/settings_panel.gd:873
 msgid "On"
 msgstr "Activé"
 
 #: ui/bench_bots.gd:702 ui/bench_lists.gd:90 ui/bench_lists.gd:102
 #: ui/bench_lists.gd:111 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:297
 #: ui/photo_mode.gd:373 ui/photo_panel.gd:243 ui/photo_panel.gd:245
-#: ui/photo_panel.gd:283 ui/settings_panel.gd:872
+#: ui/photo_panel.gd:283 ui/settings_panel.gd:873
 msgid "Off"
 msgstr "Désactivé"
 
@@ -5625,8 +5641,8 @@ msgid "This base"
 msgstr "Cette base"
 
 #: ui/bench_lists.gd:15 ui/juno_hub.gd:465 ui/key_hints.gd:124
-#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:999
-#: ui/tunes_picker.gd:327 ui/upgrades_panel.gd:32
+#: ui/photo_mode.gd:389 ui/photo_mode.gd:416 ui/settings_panel.gd:1000
+#: ui/tunes_picker.gd:334 ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
 
@@ -5710,7 +5726,7 @@ msgstr "Améliorer l'établi"
 msgid "Upgrade the rocket"
 msgstr "Améliorer la fusée"
 
-#: ui/bench_lists.gd:319 ui/objective_card.gd:497
+#: ui/bench_lists.gd:319 ui/objective_card.gd:498
 msgid "Launch pad"
 msgstr "Pas de tir"
 
@@ -5730,7 +5746,7 @@ msgstr "Pour %s, il te manquera %s après l'achat."
 msgid "Enough for the table, %s and reserve."
 msgstr "Budget suffisant pour la table, %s et la réserve."
 
-#: ui/bench_lists.gd:404 ui/objective_card.gd:637
+#: ui/bench_lists.gd:404 ui/objective_card.gd:638
 msgid "Reward"
 msgstr "Récompense"
 
@@ -6014,8 +6030,8 @@ msgstr "Stats"
 msgid "Curiosities"
 msgstr "Curiosités"
 
-#: ui/codex_screen.gd:22 ui/codex_screen.gd:733 ui/tunes_picker.gd:402
-#: ui/tunes_picker.gd:468 ui/tunes_picker.gd:574
+#: ui/codex_screen.gd:22 ui/codex_screen.gd:733 ui/tunes_picker.gd:409
+#: ui/tunes_picker.gd:475 ui/tunes_picker.gd:581
 msgid "Collection"
 msgstr "Collection"
 
@@ -6271,19 +6287,19 @@ msgstr "Projets payants terminés"
 msgid "Best base level"
 msgstr "Meilleur niveau de base"
 
-#: ui/codex_screen.gd:1156
+#: ui/codex_screen.gd:1158
 msgid "%s kg"
 msgstr "%s kg"
 
-#: ui/codex_screen.gd:1157
+#: ui/codex_screen.gd:1159
 msgid "%.1f kg"
 msgstr "%.1f kg"
 
-#: ui/codex_screen.gd:1161
+#: ui/codex_screen.gd:1163
 msgid "%.2f km"
 msgstr "%.2f km"
 
-#: ui/codex_screen.gd:1171
+#: ui/codex_screen.gd:1173
 msgid "%dm %02ds"
 msgstr "%dm %02ds"
 
@@ -6474,11 +6490,11 @@ msgstr "Bonus de balle"
 msgid "NEW DESIGN UNLOCKED"
 msgstr "NOUVEAU DESIGN DÉBLOQUÉ"
 
-#: ui/design_toast.gd:66 ui/tunes_picker.gd:904
+#: ui/design_toast.gd:66 ui/tunes_picker.gd:911
 msgid "Wear it at the Locker"
 msgstr "Porte-le au Casier"
 
-#: ui/disc_row.gd:33 ui/scratched_cd_ui.gd:99 ui/tunes_picker.gd:567
+#: ui/disc_row.gd:33 ui/scratched_cd_ui.gd:99 ui/tunes_picker.gd:574
 msgid "1 PLAY"
 msgstr "1 ÉCOUTE"
 
@@ -6543,7 +6559,7 @@ msgstr "Utilise le lecteur de la base ou l'amélioration Musique de Juno."
 msgid "Hidden under the trash in %s"
 msgstr "Caché sous les déchets (%s)"
 
-#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:552
+#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:559
 msgid "Found on %s"
 msgstr "Se trouve sur %s"
 
@@ -6551,7 +6567,7 @@ msgstr "Se trouve sur %s"
 msgid "CDS  ·  %d / %d"
 msgstr "CD  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:81 ui/extras_cd_list.gd:129 ui/tunes_picker.gd:333
+#: ui/extras_cd_list.gd:81 ui/extras_cd_list.gd:129 ui/tunes_picker.gd:340
 msgid "Shuffle"
 msgstr "Aléatoire"
 
@@ -6575,11 +6591,11 @@ msgstr "En lecture : %s par %s"
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "BOÎTE À CD  ·  RAYÉS, UNE LECTURE CHACUN  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:118 ui/tunes_picker.gd:681
+#: ui/extras_cd_list.gd:118 ui/tunes_picker.gd:688
 msgid "Play once: %s"
 msgstr "Écouter une fois : %s"
 
-#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:572
+#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:579
 msgid "NOW PLAYING"
 msgstr "EN COURS"
 
@@ -6808,7 +6824,7 @@ msgstr "robot lanterne"
 msgid "Music"
 msgstr "Musique"
 
-#: ui/glim_panel.gd:73 ui/globe_view.gd:1348 ui/juno_hub.gd:470
+#: ui/glim_panel.gd:73 ui/globe_view.gd:1350 ui/juno_hub.gd:470
 #: ui/lens_overlay.gd:34
 msgid "%s  close"
 msgstr "%s  fermer"
@@ -6838,7 +6854,7 @@ msgid "Design %d / %d"
 msgstr "Modèle %d / %d"
 
 #: ui/glim_panel.gd:439 ui/glim_panel.gd:613 ui/lumi_builder.gd:607
-#: ui/tunes_picker.gd:904
+#: ui/tunes_picker.gd:911
 msgid "Equipped"
 msgstr "Équipé"
 
@@ -6850,7 +6866,7 @@ msgstr "Équiper"
 msgid "Wear hat"
 msgstr "Mettre le chapeau"
 
-#: ui/glim_panel.gd:478 ui/glim_panel.gd:723 ui/tunes_picker.gd:867
+#: ui/glim_panel.gd:478 ui/glim_panel.gd:723 ui/tunes_picker.gd:874
 msgid "Remove hat"
 msgstr "Retirer le chapeau"
 
@@ -6862,15 +6878,15 @@ msgstr "Chapeau précédent"
 msgid "Next hat"
 msgstr "Chapeau suivant"
 
-#: ui/glim_panel.gd:527 ui/locker_cats.gd:127 ui/tunes_picker.gd:722
+#: ui/glim_panel.gd:527 ui/locker_cats.gd:127 ui/tunes_picker.gd:729
 msgid "Forward"
 msgstr "À l'endroit"
 
-#: ui/glim_panel.gd:527 ui/locker_cats.gd:127 ui/tunes_picker.gd:722
+#: ui/glim_panel.gd:527 ui/locker_cats.gd:127 ui/tunes_picker.gd:729
 msgid "Backward"
 msgstr "À l'envers"
 
-#: ui/glim_panel.gd:539 ui/tunes_picker.gd:855
+#: ui/glim_panel.gd:539 ui/tunes_picker.gd:862
 msgid "Find hats in the rubble."
 msgstr "Cherche des chapeaux dans les déchets."
 
@@ -6886,7 +6902,7 @@ msgstr "Bonnet à pompon"
 msgid "Bucket Hat"
 msgstr "Bob"
 
-#: ui/glim_panel.gd:615 ui/tunes_picker.gd:340
+#: ui/glim_panel.gd:615 ui/tunes_picker.gd:347
 msgid "Hats"
 msgstr "Chapeaux"
 
@@ -6899,7 +6915,7 @@ msgid "Shell"
 msgstr "Coque"
 
 #: ui/glim_panel.gd:676 ui/locker_editors.gd:14 ui/locker_editors.gd:15
-#: ui/tunes_picker.gd:341 ui/tunes_picker.gd:878 ui/tunes_picker.gd:884
+#: ui/tunes_picker.gd:348 ui/tunes_picker.gd:885 ui/tunes_picker.gd:891
 msgid "Glow"
 msgstr "Lueur"
 
@@ -6974,7 +6990,7 @@ msgstr "Voyager entre les bases"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]Glisser pour tourner   ·   Défiler pour zoomer   ·   [/k][p]{@look}  tourner     {zoom_out}{zoom_in}  zoom     {@dpad}  liste de vol     [/p]{open_globe}  fermer"
 
-#: ui/globe_view.gd:343 ui/globe_view.gd:1355
+#: ui/globe_view.gd:343 ui/globe_view.gd:1357
 msgid "Find Lumi"
 msgstr "Trouver Lumi"
 
@@ -7002,7 +7018,7 @@ msgstr "Nouvelle carte      %s"
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "Terrain propre à %d %%  ·  %s restaurée à %d %%"
 
-#: ui/globe_view.gd:801 ui/globe_view.gd:1878
+#: ui/globe_view.gd:801 ui/globe_view.gd:1880
 msgid "%s hex left"
 msgid_plural "%s hexes left"
 msgstr[0] "Encore %s hexagone"
@@ -7024,19 +7040,19 @@ msgstr "du sol autour de tes bases est propre"
 msgid "of the planet reclaimed  ·  %s of %s land hexes"
 msgstr "de la planète reconquis  ·  %s sur %s hexagones de terre"
 
-#: ui/globe_view.gd:1342
+#: ui/globe_view.gd:1344
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  tourner la planète     {zoom_out}{zoom_in}  zoom"
 
-#: ui/globe_view.gd:1343
+#: ui/globe_view.gd:1345
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "Fais glisser pour tourner la planète. Fais défiler pour zoomer."
 
-#: ui/globe_view.gd:1354
+#: ui/globe_view.gd:1356
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Glisser pour tourner   ·   Défiler pour zoomer   ·   [/k][p]{@look}  tourner     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  fermer"
 
-#: ui/goals_panel.gd:254 ui/list_detail.gd:585 ui/objective_card.gd:840
+#: ui/goals_panel.gd:254 ui/list_detail.gd:585 ui/objective_card.gd:841
 msgid "DONE"
 msgstr "FAIT"
 
@@ -7048,7 +7064,7 @@ msgstr "Objectif atteint  ·  %s%s"
 msgid "+%s seeds"
 msgstr "+%s graines"
 
-#: ui/holo_frame.gd:336 ui/tunes_picker.gd:194
+#: ui/holo_frame.gd:336 ui/tunes_picker.gd:201
 msgid "Previous"
 msgstr "Précédent"
 
@@ -7872,35 +7888,35 @@ msgstr "%s [color=#%s]par %s[/color]"
 msgid "Optional 9/10 · Carry one bale to the scale. Direct Haul Bug sales don’t count."
 msgstr "Facultatif 9/10 · Porte une balle à la balance. Les ventes directes de Haul Bug ne comptent pas."
 
-#: ui/objective_card.gd:456
+#: ui/objective_card.gd:457
 msgid "Next · Wend Bridge (%d / %d west bank blocks)"
 msgstr "Ensuite · Pont du Wend (%d / %d îlots sur la rive ouest)"
 
-#: ui/objective_card.gd:458
+#: ui/objective_card.gd:459
 msgid "Next · Wend Bridge repair (%s)"
 msgstr "Ensuite · Réparer le pont du Wend (%s)"
 
-#: ui/objective_card.gd:522 data/goals.json:goals[baler_1].text
+#: ui/objective_card.gd:523 data/goals.json:goals[baler_1].text
 msgid "Buy the Baler"
 msgstr "Achète la presse à balles"
 
-#: ui/objective_card.gd:537 data/hub.json:levels[1].name
+#: ui/objective_card.gd:538 data/hub.json:levels[1].name
 msgid "Workshop"
 msgstr "Atelier"
 
-#: ui/objective_card.gd:586
+#: ui/objective_card.gd:587
 msgid "Clean near %s"
 msgstr "Nettoie près de %s"
 
-#: ui/objective_card.gd:590
+#: ui/objective_card.gd:591
 msgid "Finish the marked hex near %s."
 msgstr "Finis l'hexagone indiqué près de %s."
 
-#: ui/objective_card.gd:590
+#: ui/objective_card.gd:591
 msgid "Finish the marked hex."
 msgstr "Finis l'hexagone indiqué."
 
-#: ui/objective_card.gd:845
+#: ui/objective_card.gd:846
 msgid "First hex clean!"
 msgstr "Premier hexagone nettoyé !"
 
@@ -8008,7 +8024,7 @@ msgstr "Le mode photo n'est pas disponible pendant un vol de fusée."
 msgid "Photo mode isn't available during a cinematic."
 msgstr "Le mode photo n'est pas disponible pendant une cinématique."
 
-#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:521
+#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:522
 msgid "Camera"
 msgstr "Caméra"
 
@@ -8016,7 +8032,7 @@ msgstr "Caméra"
 msgid "Mode"
 msgstr "Mode"
 
-#: ui/photo_mode.gd:365 ui/settings_panel.gd:529
+#: ui/photo_mode.gd:365 ui/settings_panel.gd:530
 msgid "Field of view"
 msgstr "Champ de vision"
 
@@ -8430,19 +8446,19 @@ msgstr "Construis-en d'abord un."
 msgid "ROCKET"
 msgstr "FUSÉE"
 
-#: ui/rocket_picker.gd:80 ui/rocket_picker.gd:145
+#: ui/rocket_picker.gd:80 ui/rocket_picker.gd:148
 msgid "Where to?"
 msgstr "On va où ?"
 
-#: ui/rocket_picker.gd:158
+#: ui/rocket_picker.gd:161
 msgid "No other bases found yet."
 msgstr "Pas encore d'autre base trouvée."
 
-#: ui/rocket_picker.gd:287
+#: ui/rocket_picker.gd:290
 msgid "An idle robot you bring will work at the new base."
 msgstr "Le robot que tu emmènes travaillera à la nouvelle base."
 
-#: ui/rocket_picker.gd:296
+#: ui/rocket_picker.gd:299
 msgid "Fly with %s"
 msgstr "Voler avec %s"
 
@@ -8510,7 +8526,7 @@ msgstr "Ta boîte à CD est pleine (%d)."
 msgid "Juno: I can play this just once. Listen now?"
 msgstr "Juno : Une seule écoute possible. Maintenant ?"
 
-#: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:466 ui/tunes_picker.gd:542
+#: ui/scratched_cd_ui.gd:215 ui/tunes_picker.gd:473 ui/tunes_picker.gd:549
 msgid "A scratched CD breaks after one play."
 msgstr "Un CD rayé se brise après une écoute."
 
@@ -8518,11 +8534,11 @@ msgstr "Un CD rayé se brise après une écoute."
 msgid "Leave it here and come back later."
 msgstr "Laisse-le ici et reviens plus tard."
 
-#: ui/scratched_cd_ui.gd:220 ui/tunes_picker.gd:664
+#: ui/scratched_cd_ui.gd:220 ui/tunes_picker.gd:671
 msgid "Turn up the volume to play this CD."
 msgstr "Monte le volume pour écouter ce CD."
 
-#: ui/scratched_cd_ui.gd:222 ui/tunes_picker.gd:664 ui/tunes_picker.gd:673
+#: ui/scratched_cd_ui.gd:222 ui/tunes_picker.gd:671 ui/tunes_picker.gd:680
 msgid "Wait for the current disc to finish."
 msgstr "Attends la fin du disque en cours."
 
@@ -8590,11 +8606,11 @@ msgstr "Valeurs par défaut"
 msgid "Master"
 msgstr "Volume général"
 
-#: ui/settings_panel.gd:344 ui/settings_panel.gd:461
+#: ui/settings_panel.gd:344 ui/settings_panel.gd:462
 msgid "Quality preset"
 msgstr "Préréglage"
 
-#: ui/settings_panel.gd:345 ui/settings_panel.gd:478
+#: ui/settings_panel.gd:345 ui/settings_panel.gd:479
 msgid "Fullscreen"
 msgstr "Plein écran"
 
@@ -8602,11 +8618,11 @@ msgstr "Plein écran"
 msgid "Look speed"
 msgstr "Vitesse de la caméra"
 
-#: ui/settings_panel.gd:361 ui/settings_panel.gd:723
+#: ui/settings_panel.gd:361 ui/settings_panel.gd:724
 msgid "System default"
 msgstr "Langue du système"
 
-#: ui/settings_panel.gd:362 ui/settings_panel.gd:720 ui/settings_panel.gd:724
+#: ui/settings_panel.gd:362 ui/settings_panel.gd:721 ui/settings_panel.gd:725
 msgid "Language"
 msgstr "Langue"
 
@@ -8638,7 +8654,7 @@ msgstr "Vent et animaux"
 msgid "Volume"
 msgstr "Volume"
 
-#: ui/settings_panel.gd:447 ui/settings_panel.gd:729
+#: ui/settings_panel.gd:447 ui/settings_panel.gd:730
 msgid "Interface"
 msgstr "Interface"
 
@@ -8646,7 +8662,7 @@ msgstr "Interface"
 msgid "Rendering"
 msgstr "Rendu"
 
-#: ui/settings_panel.gd:455 ui/settings_panel.gd:460
+#: ui/settings_panel.gd:455 ui/settings_panel.gd:461
 msgid "Low runs fastest. Ultra looks best and needs a strong graphics card."
 msgstr "Bas est le plus rapide. Ultra est le plus beau et demande une carte graphique puissante."
 
@@ -8662,257 +8678,257 @@ msgstr "Détecté : %s pour %s."
 msgid "Your choice (hardware: %s). "
 msgstr "Ton choix (matériel : %s)."
 
-#: ui/settings_panel.gd:466
+#: ui/settings_panel.gd:467
 msgid "Renderer"
 msgstr "Moteur de rendu"
 
-#: ui/settings_panel.gd:466 ui/settings_panel.gd:468
+#: ui/settings_panel.gd:467 ui/settings_panel.gd:469
 msgid "Standard"
 msgstr "Standard"
 
-#: ui/settings_panel.gd:466 ui/settings_panel.gd:468
+#: ui/settings_panel.gd:467 ui/settings_panel.gd:469
 msgid "Light"
 msgstr "Léger"
 
-#: ui/settings_panel.gd:468
+#: ui/settings_panel.gd:469
 msgid "Light suits older integrated graphics. Restart the game to change it (now: %s)."
 msgstr "Léger convient aux anciennes puces graphiques intégrées. Redémarre le jeu pour changer (actuel : %s)."
 
-#: ui/settings_panel.gd:474
+#: ui/settings_panel.gd:475
 msgid "Render scale"
 msgstr "Échelle de rendu"
 
-#: ui/settings_panel.gd:476
+#: ui/settings_panel.gd:477
 msgid "Lower renders 3D at a smaller size; the interface stays sharp."
 msgstr "Plus bas rend la 3D en plus petit ; l'interface reste nette."
 
-#: ui/settings_panel.gd:477
+#: ui/settings_panel.gd:478
 msgid "Display"
 msgstr "Affichage"
 
-#: ui/settings_panel.gd:481
+#: ui/settings_panel.gd:482
 msgid "V-Sync"
 msgstr "V-Sync"
 
-#: ui/settings_panel.gd:487 ui/settings_panel.gd:516
+#: ui/settings_panel.gd:488 ui/settings_panel.gd:517
 msgid "Bindings"
 msgstr "Touches"
 
-#: ui/settings_panel.gd:490
+#: ui/settings_panel.gd:491
 msgid "ACTION   (select a binding to rebind it)"
 msgstr "ACTION   (sélectionne une touche pour la changer)"
 
-#: ui/settings_panel.gd:493
+#: ui/settings_panel.gd:494
 msgid "KEYBOARD / MOUSE"
 msgstr "CLAVIER / SOURIS"
 
-#: ui/settings_panel.gd:493
+#: ui/settings_panel.gd:494
 msgid "CONTROLLER"
 msgstr "MANETTE"
 
-#: ui/settings_panel.gd:509
+#: ui/settings_panel.gd:510
 msgid "Reset bindings"
 msgstr "Réinitialiser les touches"
 
-#: ui/settings_panel.gd:516
+#: ui/settings_panel.gd:517
 msgid "Restore every key and controller binding."
 msgstr "Restaure toutes les touches clavier et manette."
 
-#: ui/settings_panel.gd:518
+#: ui/settings_panel.gd:519
 msgid "Button prompts"
 msgstr "Icônes de boutons"
 
-#: ui/settings_panel.gd:520
+#: ui/settings_panel.gd:521
 msgid "Controller art: Automatic follows the connected pad."
 msgstr "Style de manette : Automatique suit la manette connectée."
 
-#: ui/settings_panel.gd:522
+#: ui/settings_panel.gd:523
 msgid "Mouse sensitivity"
 msgstr "Sensibilité souris"
 
-#: ui/settings_panel.gd:525
+#: ui/settings_panel.gd:526
 msgid "Stick look speed"
 msgstr "Vitesse du stick"
 
-#: ui/settings_panel.gd:528
+#: ui/settings_panel.gd:529
 msgid "Invert look Y"
 msgstr "Inverser l'axe Y"
 
-#: ui/settings_panel.gd:532
+#: ui/settings_panel.gd:533
 msgid "Mouse smoothing"
 msgstr "Lissage souris"
 
-#: ui/settings_panel.gd:533
+#: ui/settings_panel.gd:534
 msgid "Eases mouse look over a few frames."
 msgstr "Adoucit le mouvement de la souris sur quelques images."
 
-#: ui/settings_panel.gd:534
+#: ui/settings_panel.gd:535
 msgid "Scooping"
 msgstr "Ramassage"
 
-#: ui/settings_panel.gd:535
+#: ui/settings_panel.gd:536
 msgid "Scoop button"
 msgstr "Bouton de ramassage"
 
-#: ui/settings_panel.gd:535
+#: ui/settings_panel.gd:536
 msgid "Hold"
 msgstr "Maintenir"
 
-#: ui/settings_panel.gd:535
+#: ui/settings_panel.gd:536
 msgid "Toggle"
 msgstr "Basculer"
 
-#: ui/settings_panel.gd:576
+#: ui/settings_panel.gd:577
 msgid "press a button…"
 msgstr "appuie sur un bouton…"
 
-#: ui/settings_panel.gd:576
+#: ui/settings_panel.gd:577
 msgid "press a key…"
 msgstr "appuie sur une touche…"
 
-#: ui/settings_panel.gd:586
+#: ui/settings_panel.gd:587
 msgid "Also: %s"
 msgstr "Aussi : %s"
 
-#: ui/settings_panel.gd:608
+#: ui/settings_panel.gd:609
 msgid "Conflict: %s is used by both %s and %s."
 msgstr "Conflit : %s est utilisé par %s et par %s."
 
-#: ui/settings_panel.gd:732
+#: ui/settings_panel.gd:733
 msgid "Show control hints"
 msgstr "Afficher les commandes"
 
-#: ui/settings_panel.gd:734
+#: ui/settings_panel.gd:735
 msgid "Lumi and Juno's chats"
 msgstr "Bavardages de Lumi et Juno"
 
-#: ui/settings_panel.gd:735
+#: ui/settings_panel.gd:736
 msgid "Now and then they share a thought. Just for fun."
 msgstr "De temps en temps, ils partagent une pensée. Juste pour rire."
 
-#: ui/settings_panel.gd:736
+#: ui/settings_panel.gd:737
 msgid "HUD"
 msgstr "ATH"
 
-#: ui/settings_panel.gd:736
+#: ui/settings_panel.gd:737
 msgctxt "HUD mode"
 msgid "Full"
 msgstr "Complet"
 
-#: ui/settings_panel.gd:736
+#: ui/settings_panel.gd:737
 msgid "Minimal"
 msgstr "Minimal"
 
-#: ui/settings_panel.gd:736
+#: ui/settings_panel.gd:737
 msgid "Hidden"
 msgstr "Masqué"
 
-#: ui/settings_panel.gd:737
+#: ui/settings_panel.gd:738
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "Minimal estompe les extras après quelques secondes. Masqué ne garde que les invites et messages."
 
-#: ui/settings_panel.gd:744
+#: ui/settings_panel.gd:745
 msgid "Text"
 msgstr "Texte"
 
-#: ui/settings_panel.gd:749
+#: ui/settings_panel.gd:750
 msgid "Text size"
 msgstr "Taille du texte"
 
-#: ui/settings_panel.gd:750
+#: ui/settings_panel.gd:751
 msgid "Larger text everywhere: menus, HUD, cards and subtitles."
 msgstr "Texte plus grand partout : menus, ATH, cartes et sous-titres."
 
-#: ui/settings_panel.gd:756
+#: ui/settings_panel.gd:757
 msgid "Interface scale"
 msgstr "Taille de l'interface"
 
-#: ui/settings_panel.gd:758
+#: ui/settings_panel.gd:759
 msgid "Size of menus, HUD and subtitles."
 msgstr "Taille des menus, de l'ATH et des sous-titres."
 
-#: ui/settings_panel.gd:759 ui/settings_panel.gd:760
+#: ui/settings_panel.gd:760 ui/settings_panel.gd:761
 msgid "Subtitles"
 msgstr "Sous-titres"
 
-#: ui/settings_panel.gd:761
+#: ui/settings_panel.gd:762
 msgid "WREN's lines and story captions, with the speaker's name."
 msgstr "Les répliques de WREN et les textes de l'histoire, avec le nom de qui parle."
 
-#: ui/settings_panel.gd:762
+#: ui/settings_panel.gd:763
 msgid "Subtitle size"
 msgstr "Taille des sous-titres"
 
-#: ui/settings_panel.gd:762
+#: ui/settings_panel.gd:763
 msgid "Small"
 msgstr "Petite"
 
-#: ui/settings_panel.gd:762
+#: ui/settings_panel.gd:763
 msgid "Large"
 msgstr "Grande"
 
-#: ui/settings_panel.gd:762
+#: ui/settings_panel.gd:763
 msgid "Extra large"
 msgstr "Très grande"
 
-#: ui/settings_panel.gd:764
+#: ui/settings_panel.gd:765
 msgid "Subtitle backing"
 msgstr "Fond des sous-titres"
 
-#: ui/settings_panel.gd:764 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: ui/settings_panel.gd:765 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
 #: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
 msgid "None"
 msgstr "Aucun"
 
-#: ui/settings_panel.gd:764
+#: ui/settings_panel.gd:765
 msgid "Soft"
 msgstr "Léger"
 
-#: ui/settings_panel.gd:764
+#: ui/settings_panel.gd:765
 msgid "Solid"
 msgstr "Opaque"
 
-#: ui/settings_panel.gd:765
+#: ui/settings_panel.gd:766
 msgid "The dark band behind subtitle text."
 msgstr "La bande sombre derrière le texte des sous-titres."
 
-#: ui/settings_panel.gd:767
+#: ui/settings_panel.gd:768
 msgid "Colour"
 msgstr "Couleur"
 
-#: ui/settings_panel.gd:768
+#: ui/settings_panel.gd:769
 msgid "Colour-blind mode"
 msgstr "Mode daltonien"
 
-#: ui/settings_panel.gd:769
+#: ui/settings_panel.gd:770
 msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
 msgstr "Remplace le rouge, le vert et l'ambre de l'interface par des couleurs que tu distingues bien."
 
-#: ui/settings_panel.gd:771
+#: ui/settings_panel.gd:772
 msgid "Motion"
 msgstr "Mouvement"
 
-#: ui/settings_panel.gd:772
+#: ui/settings_panel.gd:773
 msgid "Reduced motion"
 msgstr "Mouvements réduits"
 
-#: ui/settings_panel.gd:773
+#: ui/settings_panel.gd:774
 msgid "No screen flashes, shaking or flicker; a steadier camera."
 msgstr "Pas de flashs, de tremblements ni de scintillements ; une caméra plus stable."
 
-#: ui/settings_panel.gd:774
+#: ui/settings_panel.gd:775
 msgid "Camera shake"
 msgstr "Tremblement de caméra"
 
-#: ui/settings_panel.gd:970
+#: ui/settings_panel.gd:971
 msgid "WREN"
 msgstr "WREN"
 
-#: ui/settings_panel.gd:999
+#: ui/settings_panel.gd:1000
 msgid "Next step"
 msgstr "Étape suivante"
 
-#: ui/settings_panel.gd:999
+#: ui/settings_panel.gd:1000
 msgid "Can't / danger"
 msgstr "Impossible / danger"
 
@@ -9222,53 +9238,53 @@ msgstr "Lire la lettre"
 msgid "%s, base %d"
 msgstr "%s, base %d"
 
-#: ui/tunes_picker.gd:216
+#: ui/tunes_picker.gd:223
 msgid "Music volume"
 msgstr "Volume de la musique"
 
-#: ui/tunes_picker.gd:328
+#: ui/tunes_picker.gd:335
 msgid "%s / Esc  close"
 msgstr "%s / Échap  fermer"
 
-#: ui/tunes_picker.gd:333
+#: ui/tunes_picker.gd:340
 msgid "Random songs"
 msgstr "Chansons au hasard"
 
-#: ui/tunes_picker.gd:333
+#: ui/tunes_picker.gd:340
 msgid "Stop the music"
 msgstr "Arrêter la musique"
 
-#: ui/tunes_picker.gd:338
+#: ui/tunes_picker.gd:345
 msgid "Skins"
 msgstr "Styles"
 
-#: ui/tunes_picker.gd:339
+#: ui/tunes_picker.gd:346
 msgid "Wings"
 msgstr "Ailes"
 
-#: ui/tunes_picker.gd:403 ui/tunes_picker.gd:468 ui/tunes_picker.gd:574
-#: ui/tunes_picker.gd:601
+#: ui/tunes_picker.gd:410 ui/tunes_picker.gd:475 ui/tunes_picker.gd:581
+#: ui/tunes_picker.gd:608
 msgid "Scratched"
 msgstr "Rayés"
 
-#: ui/tunes_picker.gd:459 ui/tunes_picker.gd:465
+#: ui/tunes_picker.gd:466 ui/tunes_picker.gd:472
 msgid "Find scratched CDs in the rubble. Each has one play left."
 msgstr "Fouille les déchets pour trouver des CD rayés. Il reste une écoute par disque."
 
-#: ui/tunes_picker.gd:465 ui/tunes_picker.gd:738 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: ui/tunes_picker.gd:472 ui/tunes_picker.gd:745 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr "Trouve un CD"
 
-#: ui/tunes_picker.gd:546
+#: ui/tunes_picker.gd:553
 msgid "Somebody left this CD in the radio."
 msgstr "Quelqu'un a laissé ce CD dans la radio."
 
-#: ui/tunes_picker.gd:550
+#: ui/tunes_picker.gd:557
 msgid "Juno can play your collection anywhere."
 msgstr "Juno peut lire tes disques partout."
 
-#: ui/tunes_picker.gd:853
+#: ui/tunes_picker.gd:860
 msgid "Build the Locker at the workbench."
 msgstr "Construis le Casier à l'établi."
 
@@ -14764,15 +14780,16 @@ msgstr "Force de levage niveau 1"
 msgid "Clean your first hex"
 msgstr "Nettoie ton premier hexagone"
 
-#: data/goals.json:goals[upgrades_5].text
+#: data/goals.json:goals[upgrades_5].text data/planets/anvil/route.json:goals[anvil_g_upgrades5].text
 msgid "Buy 5 upgrades"
 msgstr "Achète 5 améliorations"
 
-#: data/goals.json:goals[cash_10].text
+#: data/goals.json:goals[cash_10].text data/planets/anvil/route.json:goals[anvil_g_sell10].text
 msgid "Sell 10 bales"
 msgstr "Vends 10 balles"
 
-#: data/goals.json:goals[hex_3].text data/objectives.json:objectives[hex3].text data/planets/ochre/route.json:objectives[ochre_depot].short
+#: data/goals.json:goals[hex_3].text data/objectives.json:objectives[hex3].text data/planets/anvil/route.json:objectives[anvil_gate].short
+#: data/planets/ochre/route.json:objectives[ochre_depot].short
 msgid "Clean 3 hexes"
 msgstr "Nettoie 3 hexagones"
 
@@ -14788,7 +14805,7 @@ msgstr "Construis un Scoopie"
 msgid "Earn 3,000 cubes"
 msgstr "Gagne 3 000 cubes"
 
-#: data/goals.json:goals[hex_5].text data/objectives.json:objectives[hex10].text
+#: data/goals.json:goals[hex_5].text data/objectives.json:objectives[hex10].text data/planets/anvil/route.json:goals[anvil_g_hex5].text
 msgid "Clean 5 hexes"
 msgstr "Nettoie 5 hexagones"
 
@@ -14796,7 +14813,7 @@ msgstr "Nettoie 5 hexagones"
 msgid "Clean 7 hexes"
 msgstr "Nettoie 7 hexagones"
 
-#: data/goals.json:goals[hex_10].text data/radio.json:songs[verdance_sweep].hint
+#: data/goals.json:goals[hex_10].text data/radio.json:songs[verdance_sweep].hint data/planets/anvil/route.json:objectives[anvil_hex10].short
 msgid "Clean 10 hexes"
 msgstr "Nettoie 10 hexagones"
 
@@ -14804,7 +14821,7 @@ msgstr "Nettoie 10 hexagones"
 msgid "Upgrade the base to level 2"
 msgstr "Monte la base au niveau 2"
 
-#: data/goals.json:goals[base_2].short data/objectives.json:objectives[base2].short
+#: data/goals.json:goals[base_2].short data/objectives.json:objectives[base2].short data/planets/anvil/route.json:objectives[anvil_base2].short
 msgid "Base to level 2"
 msgstr "Base au niveau 2"
 
@@ -14813,11 +14830,11 @@ msgstr "Base au niveau 2"
 msgid "Build a Haul Bug"
 msgstr "Construis un Haul Bug"
 
-#: data/goals.json:goals[research_1].text data/objectives.json:objectives[research1].text
+#: data/goals.json:goals[research_1].text data/objectives.json:objectives[research1].text data/planets/anvil/route.json:goals[anvil_g_research1].text
 msgid "Finish a research project"
 msgstr "Termine un projet de recherche"
 
-#: data/goals.json:goals[bales_20].text
+#: data/goals.json:goals[bales_20].text data/planets/anvil/route.json:goals[anvil_g_bots20].text
 msgid "Robots press 20 bales"
 msgstr "Les robots pressent 20 balles"
 
@@ -14833,7 +14850,8 @@ msgstr "Nettoie 15 hexagones"
 msgid "Clean 17 hexes"
 msgstr "Nettoie 17 hexagones"
 
-#: data/goals.json:goals[hex_20].text data/objectives.json:objectives[hex20].text data/planets/ochre/route.json:objectives[ochre_hex20].short
+#: data/goals.json:goals[hex_20].text data/objectives.json:objectives[hex20].text data/planets/anvil/route.json:goals[anvil_g_hex20].text
+#: data/planets/ochre/route.json:objectives[ochre_hex20].short
 msgid "Clean 20 hexes"
 msgstr "Nettoie 20 hexagones"
 
@@ -14841,8 +14859,8 @@ msgstr "Nettoie 20 hexagones"
 msgid "Upgrade the base to level 3"
 msgstr "Monte la base au niveau 3"
 
-#: data/goals.json:goals[base_3].short data/objectives.json:objectives[base3].short data/planets/rime/route.json:objectives[rime_base3].short
-#: data/planets/tidewell/route.json:objectives[tw_base3].short
+#: data/goals.json:goals[base_3].short data/objectives.json:objectives[base3].short data/planets/anvil/route.json:objectives[anvil_base3].short
+#: data/planets/rime/route.json:objectives[rime_base3].short data/planets/tidewell/route.json:objectives[tw_base3].short
 msgid "Base to level 3"
 msgstr "Base au niveau 3"
 
@@ -14850,7 +14868,8 @@ msgstr "Base au niveau 3"
 msgid "Upgrade the base to level 4"
 msgstr "Monte la base au niveau 4"
 
-#: data/goals.json:goals[base_4].short data/planets/rime/route.json:objectives[rime_base4].short data/planets/tidewell/route.json:objectives[tw_base4].short
+#: data/goals.json:goals[base_4].short data/planets/anvil/route.json:objectives[anvil_base4].short data/planets/rime/route.json:objectives[rime_base4].short
+#: data/planets/tidewell/route.json:objectives[tw_base4].short
 msgid "Base to level 4"
 msgstr "Base au niveau 4"
 
@@ -14879,7 +14898,7 @@ msgstr "Fusée en Mk III"
 msgid "Upgrade the base to level 5"
 msgstr "Monte la base au niveau 5"
 
-#: data/goals.json:goals[base_5].short data/planets/rime/route.json:goals[rime_base_5].short
+#: data/goals.json:goals[base_5].short data/planets/anvil/route.json:objectives[anvil_base5].short data/planets/rime/route.json:goals[rime_base_5].short
 msgid "Base to level 5"
 msgstr "Base au niveau 5"
 
@@ -14987,7 +15006,7 @@ msgstr "Lis 2 éclats de mémoire"
 msgid "Finish 8 research projects"
 msgstr "Termine 8 projets de recherche"
 
-#: data/goals.json:goals[bales_100].text
+#: data/goals.json:goals[bales_100].text data/planets/anvil/route.json:goals[anvil_g_bots100].text
 msgid "Robots press 100 bales"
 msgstr "Les robots pressent 100 balles"
 
@@ -15115,7 +15134,7 @@ msgstr "Nouvelle base au niveau 4"
 msgid "Finish 24 research projects"
 msgstr "Termine 24 projets de recherche"
 
-#: data/goals.json:goals[hex_80].text
+#: data/goals.json:goals[hex_80].text data/planets/anvil/route.json:goals[anvil_g_hex80].text
 msgid "Clean 80 hexes"
 msgstr "Nettoie 80 hexagones"
 
@@ -15908,7 +15927,8 @@ msgstr "Vide ton coffre dans la poubelle pour gagner des cubes."
 msgid "With a Baler, you can pack each load on the spot, Lumi."
 msgstr "Avec une presse, tu pourras faire tes balles sur place, Lumi."
 
-#: data/objectives.json:objectives[power].text data/planets/rime/route.json:objectives[rime_ice].short data/planets/tidewell/route.json:objectives[tw_salt].short
+#: data/objectives.json:objectives[power].text data/planets/anvil/route.json:objectives[anvil_ingots].short data/planets/rime/route.json:objectives[rime_ice].short
+#: data/planets/tidewell/route.json:objectives[tw_salt].short
 msgid "Sell 3 bales"
 msgstr "Vends 3 balles"
 
@@ -15925,13 +15945,11 @@ msgstr "Porte des balles à la balance, près de la poubelle. Trois balles, ça 
 msgid "Build the signal tower"
 msgstr "Construis la tour radio"
 
-#: data/objectives.json:objectives[tower].desc data/planets/anvil/route.json:objectives[tower].desc data/planets/ochre/route.json:objectives[tower].desc
-#: data/planets/rime/route.json:objectives[tower].desc
+#: data/objectives.json:objectives[tower].desc data/planets/ochre/route.json:objectives[tower].desc data/planets/rime/route.json:objectives[tower].desc
 msgid "Workbench, under Base. Then WREN can talk to you."
 msgstr "Établi, sous Base. Ensuite, WREN pourra te parler."
 
-#: data/objectives.json:objectives[tower].lines data/planets/anvil/route.json:objectives[tower].lines data/planets/ochre/route.json:objectives[tower].lines
-#: data/planets/rime/route.json:objectives[tower].lines
+#: data/objectives.json:objectives[tower].lines data/planets/ochre/route.json:objectives[tower].lines data/planets/rime/route.json:objectives[tower].lines
 msgid "Build the tower, Lumi. Then I can stay with you."
 msgstr "Construis la tour, Lumi. Comme ça, je pourrai rester avec toi."
 
@@ -15995,7 +16013,7 @@ msgstr "Un deuxième Scoopie peut nettoyer un autre hexagone en même temps."
 msgid "Back to the Bot Bay. Let's give our cleaner a partner."
 msgstr "Retour à la baie à robots. Donnons un équipier à notre nettoyeur."
 
-#: data/objectives.json:objectives[hex10].desc
+#: data/objectives.json:objectives[hex10].desc data/planets/anvil/route.json:objectives[anvil_hex10].desc
 msgid "The hexes your crew clears count too."
 msgstr "Les hexagones nettoyés par ton équipe comptent aussi."
 
@@ -16055,7 +16073,8 @@ msgstr "Réveille la base 3 sur 6"
 msgid "Reinforce the rocket frame"
 msgstr "Renforce le châssis de la fusée"
 
-#: data/objectives.json:objectives[tower2].text data/planets/tidewell/route.json:objectives[tw_tower2].text
+#: data/objectives.json:objectives[tower2].text data/planets/anvil/route.json:objectives[anvil_tower2].text data/planets/anvil/route.json:objectives[anvil_tower3].short
+#: data/planets/tidewell/route.json:objectives[tw_tower2].text
 msgid "Boost the signal tower"
 msgstr "Renforce la tour radio"
 
@@ -16403,7 +16422,7 @@ msgstr "Les vieux jardins. L'Éolienne de pompage tourne encore."
 msgid "Gantry Works"
 msgstr "Chantier du Portique"
 
-#: data/planets.json:verdance.hubs[gantry_works].landmark.name data/planets.json:anvil.hubs[coilworks].landmark.name data/planets.json:anvil.hubs[ribbon_mill].landmark.name
+#: data/planets.json:verdance.hubs[gantry_works].landmark.name data/planets.json:anvil.hubs[coilworks].landmark.name
 msgid "Gantry Crane"
 msgstr "Pont roulant"
 
@@ -16887,7 +16906,7 @@ msgstr "Ta base sur Ochre. Le dépôt des mineurs, le silo à minerai et ton air
 msgid "The Fallen Wheel"
 msgstr "La Roue tombée"
 
-#: data/planets.json:ochre.hubs[fallen_wheel].landmark.name
+#: data/planets.json:ochre.hubs[fallen_wheel].landmark.name data/planets.json:anvil.hubs[bucket_bend].landmark.name
 msgid "Bucket Wheel"
 msgstr "Roue à godets"
 
@@ -17395,11 +17414,11 @@ msgstr "La dernière plateforme construite par Corran, au-delà des cartes. Pers
 msgid "An ocean world. Old dredging rigs still stand in the shallows."
 msgstr "Un monde océanique. De vieilles plateformes de dragage se dressent encore sur les hauts-fonds."
 
-#: data/planets.json:anvil.hubs[cinder_gate].name
+#: data/planets.json:anvil.hubs[cinder_gate].name data/planets/anvil/chapters.json:chapters[cinder_gate].title
 msgid "Cinder Gate"
 msgstr "Porte des Cendres"
 
-#: data/planets.json:anvil.hubs[cinder_gate].landmark.name data/planets.json:anvil.hubs[twin_flues].landmark.name
+#: data/planets.json:anvil.hubs[cinder_gate].landmark.name
 msgid "Casting Hall"
 msgstr "Halle de coulée"
 
@@ -17411,6 +17430,10 @@ msgstr "Tu atterris près de l'ancienne halle de coulée et de ses deux cheminé
 msgid "Anvil made the metal for every ship that left. Start where it was poured."
 msgstr "Anvil a produit le métal de tous les vaisseaux partis d'ici. Commence à la fonderie."
 
+#: data/planets.json:anvil.hubs[cinder_gate].hint
+msgid "Start by the casting hall. The bin and the scale are beside the pad."
+msgstr "Commence par la halle de coulée. La poubelle et la balance sont à côté de la plateforme."
+
 #: data/planets.json:anvil.hubs[coilworks].name
 msgid "Coilworks"
 msgstr "Laminoir"
@@ -17420,18 +17443,18 @@ msgid "A rolling mill under a gantry crane, coils still on the cradles."
 msgstr "Un laminoir sous un pont roulant. Les bobines sont encore sur leurs berceaux."
 
 #: data/planets.json:anvil.hubs[coilworks].hint
-msgid "The mill's crane can still lift. Clear the coil yard and wake it."
-msgstr "Le pont roulant fonctionne encore. Dégage le parc à bobines et réveille-le."
+msgid "Clear the coil yard, then wake the Gantry Crane."
+msgstr "Nettoie la cour des bobines, puis réveille le Pont roulant."
 
 #: data/planets.json:anvil.hubs[coilworks].reason
-msgid "The mill rolled plate for the whole valley. Its crane still answers."
-msgstr "Le laminoir fournissait des tôles à toute la vallée. Son pont roulant répond encore."
+msgid "The live wire from Cinder Gate runs to this mill. Its crane still has power."
+msgstr "Le câble sous tension de la Porte des Cendres mène à ce laminoir. Son pont roulant a encore du courant."
 
 #: data/planets.json:anvil.hubs[furnace_row].name
 msgid "Furnace Row"
 msgstr "Rue des Fourneaux"
 
-#: data/planets.json:anvil.hubs[furnace_row].landmark.name data/planets.json:anvil.hubs[kiln_street].landmark.name data/planets.json:anvil.hubs[lantern_court].landmark.name
+#: data/planets.json:anvil.hubs[furnace_row].landmark.name
 msgid "Canteen Sign"
 msgstr "Enseigne de la cantine"
 
@@ -17440,18 +17463,18 @@ msgid "The workers' street: brick houses, the canteen, a little square."
 msgstr "La rue des ouvriers avec ses maisons en brique, sa cantine et sa petite place."
 
 #: data/planets.json:anvil.hubs[furnace_row].hint
-msgid "People lived here between shifts. Light the canteen sign again."
-msgstr "Les ouvriers vivaient ici entre deux services. Rallume l'enseigne de la cantine."
+msgid "Clear the little square, then light the Canteen Sign."
+msgstr "Nettoie la petite place, puis allume l'Enseigne de la cantine."
 
 #: data/planets.json:anvil.hubs[furnace_row].reason
-msgid "The people who worked the furnaces lived on one street. Somebody should see it lit."
-msgstr "Les ouvriers des fourneaux vivaient tous dans la même rue. Il faudrait que quelqu'un la voie éclairée."
+msgid "The furnace workers lived on this street. Someone still sweeps the canteen steps."
+msgstr "Les ouvriers des fourneaux habitaient cette rue. Quelqu'un balaie encore les marches de la cantine."
 
 #: data/planets.json:anvil.hubs[tipple_junction].name
 msgid "Tipple Junction"
 msgstr "Gare de Déversement"
 
-#: data/planets.json:anvil.hubs[tipple_junction].landmark.name data/planets.json:anvil.hubs[switchback_yard].landmark.name data/planets.json:anvil.hubs[roundhouse_end].landmark.name
+#: data/planets.json:anvil.hubs[tipple_junction].landmark.name
 msgid "Signal Gantry"
 msgstr "Portique de signalisation"
 
@@ -17460,18 +17483,18 @@ msgid "Ore wagons on the sidings, a water tower and a roundhouse."
 msgstr "Des wagons de minerai sur les voies de garage, un château d'eau et une rotonde."
 
 #: data/planets.json:anvil.hubs[tipple_junction].hint
-msgid "Every line on Anvil met here. Clear the sidings and wake the signals."
-msgstr "Toutes les lignes d'Anvil se croisaient ici. Dégage les voies et réveille les signaux."
+msgid "Clear the sidings, then wake the Signal Gantry."
+msgstr "Nettoie les voies de garage, puis réveille le Portique de signalisation."
 
 #: data/planets.json:anvil.hubs[tipple_junction].reason
-msgid "Every rail line met at the junction. Wake it and the rest of the map opens up."
-msgstr "Toutes les lignes se croisaient ici. Réveille la gare de triage pour ouvrir le reste de la carte."
+msgid "Every rail line on Anvil met here. Wake the signals and we can follow them."
+msgstr "Toutes les voies ferrées d'Anvil se rejoignaient ici. Réveille les signaux et nous pourrons les suivre."
 
 #: data/planets.json:anvil.hubs[slagback].name
 msgid "Slagback Quarry"
 msgstr "Carrière de Scories"
 
-#: data/planets.json:anvil.hubs[slagback].landmark.name data/planets.json:anvil.hubs[blackglass_cut].landmark.name
+#: data/planets.json:anvil.hubs[slagback].landmark.name
 msgid "Winch House"
 msgstr "Local du treuil"
 
@@ -17480,18 +17503,18 @@ msgid "Terraced slag tips and a tipping rail over the pit."
 msgstr "Des terrils de scories en gradins et une voie de déversement au-dessus de la fosse."
 
 #: data/planets.json:anvil.hubs[slagback].hint
-msgid "A century of slag, tipped in terraces. The winch house still has power."
-msgstr "Un siècle de scories déversées en gradins. Le local du treuil a encore du courant."
+msgid "Clear the terraces, then wake the Winch House."
+msgstr "Nettoie les terrasses, puis réveille le Local du treuil."
 
 #: data/planets.json:anvil.hubs[slagback].reason
-msgid "The slag tips are the planet's worst scar. Start greening them."
-msgstr "Les terrils sont la pire cicatrice de la planète. Fais-y revenir la verdure."
+msgid "The slag tips are Anvil's worst scar. Someone has set flower pots along the top."
+msgstr "Les terrils de scories sont la pire cicatrice d'Anvil. Quelqu'un a posé des pots de fleurs tout en haut."
 
 #: data/planets.json:anvil.hubs[stillwater].name
 msgid "Stillwater Towers"
 msgstr "Tours des Eaux Calmes"
 
-#: data/planets.json:anvil.hubs[stillwater].landmark.name data/planets.json:anvil.hubs[raincatch].landmark.name data/planets.json:anvil.hubs[pipe_orchard].landmark.name
+#: data/planets.json:anvil.hubs[stillwater].landmark.name
 msgid "Pump House"
 msgstr "Station de pompage"
 
@@ -17500,18 +17523,18 @@ msgid "Squat cooling towers over still basins, a brick pump house."
 msgstr "Des tours de refroidissement trapues sur des bassins calmes et une station de pompage en brique."
 
 #: data/planets.json:anvil.hubs[stillwater].hint
-msgid "The towers cooled the whole works. Wake the pump house and the basins fill."
-msgstr "Les tours refroidissaient toute l'usine. Réveille les pompes pour remplir les bassins."
+msgid "Follow the big pipes, then wake the Pump House."
+msgstr "Suis les gros tuyaux, puis réveille la Station de pompage."
 
 #: data/planets.json:anvil.hubs[stillwater].reason
-msgid "Clean water for Anvil starts at the cooling towers."
-msgstr "Pour rendre à Anvil son eau propre, commence par les tours de refroidissement."
+msgid "Rime's heat came down these pipes. Wake the pumps and Anvil has clean water."
+msgstr "La chaleur de Rime est passée par ces tuyaux. Réveille les pompes et Anvil aura de l'eau propre."
 
 #: data/planets.json:anvil.hubs[barge_cut].name
 msgid "Barge Cut"
 msgstr "Canal des Péniches"
 
-#: data/planets.json:anvil.hubs[barge_cut].landmark.name data/planets.json:anvil.hubs[bucket_bend].landmark.name
+#: data/planets.json:anvil.hubs[barge_cut].landmark.name
 msgid "Ship Loader"
 msgstr "Chargeur de navires"
 
@@ -17520,12 +17543,340 @@ msgid "A dry canal, ore barges, hoppers and a bucket wheel."
 msgstr "Un canal à sec, des péniches de minerai, des trémies et une roue à godets."
 
 #: data/planets.json:anvil.hubs[barge_cut].hint
-msgid "The canal carried ore to the mills. Clear the quay and wake the loader."
-msgstr "Le canal amenait le minerai aux usines. Dégage le quai et réveille le chargeur."
+msgid "Clear the quay, then wake the Ship Loader."
+msgstr "Nettoie le quai, puis réveille le Chargeur de navires."
 
 #: data/planets.json:anvil.hubs[barge_cut].reason
-msgid "The canal carried the ore. Get it moving again."
-msgstr "Le minerai passait par le canal. Remets-le en service."
+msgid "The canal ran dry when the pumps stopped. Stillwater can fill it again."
+msgstr "Le canal s'est asséché quand les pompes se sont arrêtées. Les Eaux Calmes peuvent le remplir de nouveau."
+
+#: data/planets.json:anvil.hubs[bucket_bend].name
+msgid "Bucket Bend"
+msgstr "Méandre des Godets"
+
+#: data/planets.json:anvil.hubs[bucket_bend].desc
+msgid "The canal bends round the yard, under the bucket wheel's long arm."
+msgstr "Le canal contourne la cour, sous le long bras de la roue à godets."
+
+#: data/planets.json:anvil.hubs[bucket_bend].hint
+msgid "Start where the Bucket Wheel reaches over the water."
+msgstr "Commence là où la Roue à godets s'avance au-dessus de l'eau."
+
+#: data/planets.json:anvil.hubs[bucket_bend].reason
+msgid "The barges are stuck nose to tail in the bend. Clear the canal for them."
+msgstr "Les péniches sont coincées l'une contre l'autre dans la courbe. Dégage le canal pour elles."
+
+#: data/planets.json:anvil.hubs[raincatch].name
+msgid "Raincatch"
+msgstr "Recueille-Pluie"
+
+#: data/planets.json:anvil.hubs[raincatch].landmark.name
+msgid "Great Funnel"
+msgstr "Grand Entonnoir"
+
+#: data/planets.json:anvil.hubs[raincatch].desc
+msgid "Tall rain funnels on single stems, over a bank of basins."
+msgstr "De hauts entonnoirs à pluie sur un seul pied, au-dessus d'une rangée de bassins."
+
+#: data/planets.json:anvil.hubs[raincatch].hint
+msgid "Follow the pipes from the basins, then wake the Great Funnel."
+msgstr "Suis les tuyaux depuis les bassins, puis réveille le Grand Entonnoir."
+
+#: data/planets.json:anvil.hubs[raincatch].reason
+msgid "These funnels caught rain for the whole works. The canal needs that water."
+msgstr "Ces entonnoirs recueillaient la pluie pour toute l'usine. Le canal a besoin de cette eau."
+
+#: data/planets.json:anvil.hubs[kiln_street].name
+msgid "Kiln Street"
+msgstr "Rue des Fours"
+
+#: data/planets.json:anvil.hubs[kiln_street].landmark.name
+msgid "Bottle Kilns"
+msgstr "Fours bouteilles"
+
+#: data/planets.json:anvil.hubs[kiln_street].desc
+msgid "Three brick kilns on a cobbled street."
+msgstr "Trois fours en brique dans une rue pavée."
+
+#: data/planets.json:anvil.hubs[kiln_street].hint
+msgid "Clear the street, then warm the Bottle Kilns."
+msgstr "Dégage la rue, puis réchauffe les Fours bouteilles."
+
+#: data/planets.json:anvil.hubs[kiln_street].reason
+msgid "The potters fired Anvil's bricks here. Those numbered flower pots are theirs too."
+msgstr "C'est ici que les potiers cuisaient les briques d'Anvil. Les pots de fleurs numérotés sont à eux aussi."
+
+#: data/planets.json:anvil.hubs[switchback_yard].chain[points].text
+msgid "Set the points down the bank: %d / %d"
+msgstr "Règle les aiguillages de la pente : %d / %d"
+
+#: data/planets.json:anvil.hubs[switchback_yard].chain[points].prompt
+msgid "throw the lever"
+msgstr "actionner le levier"
+
+#: data/planets.json:anvil.hubs[switchback_yard].chain[points].done
+msgid "The points are set. The wagons can roll down now."
+msgstr "Les aiguillages sont réglés. Les wagons peuvent descendre."
+
+#: data/planets.json:anvil.hubs[switchback_yard].name
+msgid "Switchback Yard"
+msgstr "Triage des Lacets"
+
+#: data/planets.json:anvil.hubs[switchback_yard].landmark.name
+msgid "Signal Box"
+msgstr "Poste d'aiguillage"
+
+#: data/planets.json:anvil.hubs[switchback_yard].desc
+msgid "A zig-zag track climbs the brick bank, wagons still on it."
+msgstr "Une voie en zigzag grimpe le talus de brique, avec ses wagons encore dessus."
+
+#: data/planets.json:anvil.hubs[switchback_yard].hint
+msgid "Clear the foot of the bank, then wake the Signal Box."
+msgstr "Dégage le bas de la pente, puis réveille le Poste d'aiguillage."
+
+#: data/planets.json:anvil.hubs[switchback_yard].reason
+msgid "Loaded wagons still sit on the climb. Clear the bank and they can roll down."
+msgstr "Des wagons chargés attendent encore dans la montée. Dégage la pente et ils pourront descendre."
+
+#: data/planets.json:anvil.hubs[roundhouse_end].name
+msgid "Roundhouse End"
+msgstr "Terminus de la Rotonde"
+
+#: data/planets.json:anvil.hubs[roundhouse_end].landmark.name
+msgid "Roundhouse"
+msgstr "Rotonde"
+
+#: data/planets.json:anvil.hubs[roundhouse_end].desc
+msgid "Eight engine stalls round one turntable, where the ore line ends."
+msgstr "Huit stalles de locomotive autour d'une plaque tournante, au bout de la ligne minière."
+
+#: data/planets.json:anvil.hubs[roundhouse_end].hint
+msgid "Clear a path to the turntable, then wake the Roundhouse."
+msgstr "Dégage un chemin jusqu'à la plaque tournante, puis réveille la Rotonde."
+
+#: data/planets.json:anvil.hubs[roundhouse_end].reason
+msgid "The last stop on the ore line. Fresh wheel tracks run right up to it."
+msgstr "Le dernier arrêt de la ligne minière. Des traces de roues toutes fraîches y mènent."
+
+#: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].text
+msgid "Water the numbered pots: %d / %d"
+msgstr "Arrose les pots numérotés : %d / %d"
+
+#: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].clear_text
+msgid "Clear the marked hex. There's a flower pot under it."
+msgstr "Nettoie l'hexagone indiqué. Il y a un pot de fleurs dessous."
+
+#: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].prompt
+msgid "water the pot"
+msgstr "arroser le pot"
+
+#: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].done
+msgid "Eight pots, all growing. Someone up there has written that down."
+msgstr "Huit pots, et tout pousse. Quelqu'un là-haut l'a noté."
+
+#: data/planets.json:anvil.hubs[blackglass_cut].name
+msgid "Blackglass Cut"
+msgstr "Tranchée de Verre Noir"
+
+#: data/planets.json:anvil.hubs[blackglass_cut].landmark.name
+msgid "Glass Face"
+msgstr "Paroi de verre"
+
+#: data/planets.json:anvil.hubs[blackglass_cut].desc
+msgid "Slag cooled into black glass along the wall of the cut."
+msgstr "Des scories refroidies en verre noir le long de la paroi."
+
+#: data/planets.json:anvil.hubs[blackglass_cut].hint
+msgid "Walk in between the banks to the Glass Face."
+msgstr "Avance entre les talus jusqu'à la Paroi de verre."
+
+#: data/planets.json:anvil.hubs[blackglass_cut].reason
+msgid "The slag here cooled into black glass. There are pots on this bank as well."
+msgstr "Ici, les scories ont refroidi en verre noir. Il y a aussi des pots sur ce talus."
+
+#: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].text
+msgid "Plant the fruit trees: %d / %d"
+msgstr "Plante les arbres fruitiers : %d / %d"
+
+#: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].fetch_text
+msgid "Fetch young trees by the Manifold Tree: %d / %d"
+msgstr "Va chercher de jeunes arbres près de l'Arbre à tuyaux : %d / %d"
+
+#: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].prompt
+msgid "plant the tree"
+msgstr "planter l'arbre"
+
+#: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].take_prompt
+msgid "take three young trees"
+msgstr "prendre trois jeunes arbres"
+
+#: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].done
+msgid "Nine fruit trees in a row. It's a real orchard now."
+msgstr "Neuf arbres fruitiers en rang. C'est un vrai verger, maintenant."
+
+#: data/planets.json:anvil.hubs[pipe_orchard].name
+msgid "Pipe Orchard"
+msgstr "Verger de Tuyaux"
+
+#: data/planets.json:anvil.hubs[pipe_orchard].landmark.name
+msgid "Manifold Tree"
+msgstr "Arbre à tuyaux"
+
+#: data/planets.json:anvil.hubs[pipe_orchard].desc
+msgid "Rows of old standpipes that branch like trees."
+msgstr "Des rangées de vieilles colonnes d'eau qui se ramifient comme des arbres."
+
+#: data/planets.json:anvil.hubs[pipe_orchard].hint
+msgid "Start at the Manifold Tree and work out along the rows."
+msgstr "Commence à l'Arbre à tuyaux et avance le long des rangées."
+
+#: data/planets.json:anvil.hubs[pipe_orchard].reason
+msgid "Someone has planted a fruit tree between the pipes. Give it clean water."
+msgstr "Quelqu'un a planté un arbre fruitier entre les tuyaux. Donne-lui de l'eau propre."
+
+#: data/planets.json:anvil.hubs[twin_flues].name
+msgid "Twin Flues"
+msgstr "Cheminées Jumelles"
+
+#: data/planets.json:anvil.hubs[twin_flues].landmark.name
+msgid "Flue Bridge"
+msgstr "Pont des cheminées"
+
+#: data/planets.json:anvil.hubs[twin_flues].desc
+msgid "Two matched stacks, joined by a bridge high up."
+msgstr "Deux cheminées jumelles, reliées par un pont tout en haut."
+
+#: data/planets.json:anvil.hubs[twin_flues].hint
+msgid "Clear the yard by the boiler house, then wake the Flue Bridge."
+msgstr "Dégage la cour près de la chaufferie, puis réveille le Pont des cheminées."
+
+#: data/planets.json:anvil.hubs[twin_flues].reason
+msgid "The bridge between the stacks has come apart. Mend it and they stand together."
+msgstr "Le pont entre les cheminées s'est disloqué. Répare-le, et elles tiendront ensemble."
+
+#: data/planets.json:anvil.hubs[ribbon_mill].chain[stands].text
+msgid "Stop the rolling stands: %d / %d"
+msgstr "Arrête les cages de laminage : %d / %d"
+
+#: data/planets.json:anvil.hubs[ribbon_mill].chain[stands].prompt
+msgid "stop the rolling stand"
+msgstr "arrêter la cage de laminage"
+
+#: data/planets.json:anvil.hubs[ribbon_mill].chain[stands].done
+msgid "Every stand has stopped. Listen to how quiet it is."
+msgstr "Toutes les cages sont arrêtées. Écoute ce silence."
+
+#: data/planets.json:anvil.hubs[ribbon_mill].name
+msgid "Ribbon Mill"
+msgstr "Laminoir du Ruban"
+
+#: data/planets.json:anvil.hubs[ribbon_mill].landmark.name
+msgid "Looping Tower"
+msgstr "Tour à boucles"
+
+#: data/planets.json:anvil.hubs[ribbon_mill].desc
+msgid "Thin steel strip still hangs from the looping tower."
+msgstr "De fines bandes d'acier pendent encore de la tour à boucles."
+
+#: data/planets.json:anvil.hubs[ribbon_mill].hint
+msgid "Clear the coil racks, then wake the Looping Tower."
+msgstr "Dégage les supports de bobines, puis réveille la Tour à boucles."
+
+#: data/planets.json:anvil.hubs[ribbon_mill].reason
+msgid "This mill rolled steel as thin as ribbon. Its coils make good bales."
+msgstr "Ce laminoir faisait de l'acier fin comme un ruban. Ses bobines donnent de bonnes balles."
+
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].text
+msgid "Find Edwin's logbooks: %d / %d"
+msgstr "Trouve les registres d'Edwin : %d / %d"
+
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].clear_text
+msgid "Clear the marked hex. One of Edwin's logbooks is under it."
+msgstr "Nettoie l'hexagone indiqué. Un des registres d'Edwin est dessous."
+
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].carry_text
+msgid "Take the logbook to the office hoist: %d / %d"
+msgstr "Apporte le registre au monte-charge du bureau : %d / %d"
+
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].prompt
+msgid "pick up the logbook"
+msgstr "prendre le registre"
+
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].take_prompt
+msgid "put the logbook in the hoist"
+msgstr "mettre le registre dans le monte-charge"
+
+#: data/planets.json:anvil.hubs[tallstack].chain[logbooks].done
+msgid "All six logbooks have gone up. He can stop counting from memory."
+msgstr "Les six registres sont montés. Il n'a plus besoin de compter de mémoire."
+
+#: data/planets.json:anvil.hubs[tallstack].name
+msgid "Tallstack"
+msgstr "Grande Cheminée"
+
+#: data/planets.json:anvil.hubs[tallstack].landmark.name
+msgid "Foundry Tower"
+msgstr "Tour de la fonderie"
+
+#: data/planets.json:anvil.hubs[tallstack].desc
+msgid "The tallest stack on Anvil, seen from every base."
+msgstr "La plus haute cheminée d'Anvil, visible depuis toutes les bases."
+
+#: data/planets.json:anvil.hubs[tallstack].hint
+msgid "Clear the pipes at its foot, then wake the Foundry Tower."
+msgstr "Dégage les tuyaux à son pied, puis réveille la Tour de la fonderie."
+
+#: data/planets.json:anvil.hubs[tallstack].reason
+msgid "You can see this stack from every base. Let's see Anvil from the top."
+msgstr "On voit cette cheminée depuis toutes les bases. Allons voir Anvil d'en haut."
+
+#: data/planets.json:anvil.hubs[lantern_court].chain[lanterns].text
+msgid "Light the lanterns round the court: %d / %d"
+msgstr "Allume les lanternes de la cour : %d / %d"
+
+#: data/planets.json:anvil.hubs[lantern_court].chain[lanterns].prompt
+msgid "light the lantern"
+msgstr "allumer la lanterne"
+
+#: data/planets.json:anvil.hubs[lantern_court].chain[lanterns].done
+msgid "The whole court is lit. Now for the big one."
+msgstr "Toute la cour est éclairée. À la grande, maintenant."
+
+#: data/planets.json:anvil.hubs[lantern_court].name
+msgid "Lantern Court"
+msgstr "Cour des Lanternes"
+
+#: data/planets.json:anvil.hubs[lantern_court].landmark.name
+msgid "Great Lantern"
+msgstr "Grande Lanterne"
+
+#: data/planets.json:anvil.hubs[lantern_court].desc
+msgid "Brick homes round a quiet court, strung with lanterns."
+msgstr "Des maisons de brique autour d'une cour tranquille, décorée de lanternes."
+
+#: data/planets.json:anvil.hubs[lantern_court].hint
+msgid "Clear the court, then light the Great Lantern."
+msgstr "Dégage la cour, puis allume la Grande Lanterne."
+
+#: data/planets.json:anvil.hubs[lantern_court].reason
+msgid "Someone strung lanterns round this court and never lit them. Let's light them."
+msgstr "Quelqu'un a accroché des lanternes autour de cette cour sans jamais les allumer. Allumons-les."
+
+#: data/planets.json:anvil.hubs[the_pour].chain[gates].text
+msgid "Shut the slag gates: %d / %d"
+msgstr "Ferme les vannes à scories : %d / %d"
+
+#: data/planets.json:anvil.hubs[the_pour].chain[gates].clear_text
+msgid "Clear the marked hex to reach the next slag gate."
+msgstr "Nettoie l'hexagone indiqué pour atteindre la prochaine vanne."
+
+#: data/planets.json:anvil.hubs[the_pour].chain[gates].prompt
+msgid "shut the slag gate"
+msgstr "fermer la vanne à scories"
+
+#: data/planets.json:anvil.hubs[the_pour].chain[gates].done
+msgid "The slag has stopped. Only the furnace itself is left."
+msgstr "Les scories se sont arrêtées. Il ne reste que le fourneau."
 
 #: data/planets.json:anvil.hubs[the_pour].name
 msgid "The Pour"
@@ -17540,12 +17891,12 @@ msgid "The last furnace still running, slag pouring to a pool."
 msgstr "Le dernier fourneau en service déverse ses scories dans un bassin."
 
 #: data/planets.json:anvil.hubs[the_pour].hint
-msgid "One furnace never went out. Cool it and the valley is yours."
-msgstr "Un fourneau ne s'est jamais éteint. Refroidis-le et la vallée est à toi."
+msgid "Clear a way to the furnace, then wake the Lava Forge."
+msgstr "Dégage un chemin jusqu'au fourneau, puis réveille la Forge de lave."
 
 #: data/planets.json:anvil.hubs[the_pour].reason
-msgid "One furnace never went out. Cool it down."
-msgstr "Un fourneau ne s'est jamais éteint. Refroidis-le."
+msgid "One furnace never went out. Its heat can power our drive home."
+msgstr "Un fourneau ne s'est jamais éteint. Sa chaleur peut alimenter le moteur qui nous ramènera."
 
 #: data/planets.json:anvil.hubs[old_smelt].name
 msgid "Old Smelt"
@@ -17556,148 +17907,16 @@ msgid "Smelter Frame"
 msgstr "Charpente de la fonderie"
 
 #: data/planets.json:anvil.hubs[old_smelt].desc
-msgid "A collapsed smelter hall that wants to be a garden."
-msgstr "Une fonderie effondrée qui rêve de devenir un jardin."
+msgid "A fallen smelter hall, with vines already on the frame."
+msgstr "Une halle de fonderie effondrée, avec déjà des lianes sur la charpente."
 
 #: data/planets.json:anvil.hubs[old_smelt].hint
-msgid "The smelter fell in. Its frame would hold a garden."
-msgstr "La fonderie s'est effondrée. Sa charpente pourrait accueillir un jardin."
+msgid "Clear the fallen hall, then wake the Smelter Frame."
+msgstr "Nettoie la halle effondrée, puis réveille la Charpente de la fonderie."
 
-#: data/planets.json:anvil.hubs[tallstack].name
-msgid "Tallstack"
-msgstr "Grande Cheminée"
-
-#: data/planets.json:anvil.hubs[tallstack].landmark.name
-msgid "Foundry Tower"
-msgstr "Tour de la fonderie"
-
-#: data/planets.json:anvil.hubs[tallstack].desc
-msgid "The tallest stack on Anvil, seen from everywhere."
-msgstr "La plus haute cheminée d'Anvil. On la voit de partout."
-
-#: data/planets.json:anvil.hubs[tallstack].hint
-msgid "You can see the tower from every base. Climb to it."
-msgstr "On voit la tour depuis chaque base. Grimpe jusqu'à elle."
-
-#: data/planets.json:anvil.hubs[switchback_yard].name
-msgid "Switchback Yard"
-msgstr "Triage des Lacets"
-
-#: data/planets.json:anvil.hubs[switchback_yard].desc
-msgid "Long rows of ore wagons face the old turntable."
-msgstr "De longues files de wagons de minerai font face à l'ancien pont tournant."
-
-#: data/planets.json:anvil.hubs[switchback_yard].hint
-msgid "Clear the sidings under the signal gantry."
-msgstr "Dégage les voies de garage sous le portique de signalisation."
-
-#: data/planets.json:anvil.hubs[raincatch].name
-msgid "Raincatch"
-msgstr "Recueille-Pluie"
-
-#: data/planets.json:anvil.hubs[raincatch].desc
-msgid "Two cooling towers shelter a bank of empty basins."
-msgstr "Deux tours de refroidissement abritent une série de bassins vides."
-
-#: data/planets.json:anvil.hubs[raincatch].hint
-msgid "Follow the pipes to the brick pump house."
-msgstr "Suis les tuyaux jusqu'à la station de pompage en briques."
-
-#: data/planets.json:anvil.hubs[kiln_street].name
-msgid "Kiln Street"
-msgstr "Rue des Fours"
-
-#: data/planets.json:anvil.hubs[kiln_street].desc
-msgid "The last shift left its lunch tins on the steps."
-msgstr "La dernière équipe a laissé ses gamelles sur les marches."
-
-#: data/planets.json:anvil.hubs[kiln_street].hint
-msgid "Clear the little square outside the canteen."
-msgstr "Dégage la placette devant la cantine."
-
-#: data/planets.json:anvil.hubs[bucket_bend].name
-msgid "Bucket Bend"
-msgstr "Méandre des Godets"
-
-#: data/planets.json:anvil.hubs[bucket_bend].desc
-msgid "Barges lie nose to tail beneath the loading arm."
-msgstr "Les péniches se suivent à la file sous le bras de chargement."
-
-#: data/planets.json:anvil.hubs[bucket_bend].hint
-msgid "Start where the ore bins meet the canal."
-msgstr "Commence au pied des trémies à minerai, au bord du canal."
-
-#: data/planets.json:anvil.hubs[twin_flues].name
-msgid "Twin Flues"
-msgstr "Cheminées Jumelles"
-
-#: data/planets.json:anvil.hubs[twin_flues].desc
-msgid "A pair of stacks marks the old casting floor."
-msgstr "Deux cheminées marquent l'emplacement de l'ancienne aire de coulée."
-
-#: data/planets.json:anvil.hubs[twin_flues].hint
-msgid "Clear the hall between the two stacks."
-msgstr "Dégage la halle entre les deux cheminées."
-
-#: data/planets.json:anvil.hubs[ribbon_mill].name
-msgid "Ribbon Mill"
-msgstr "Laminoir du Ruban"
-
-#: data/planets.json:anvil.hubs[ribbon_mill].desc
-msgid "Thin steel strip once rolled off these cradles."
-msgstr "De minces rubans d'acier se déroulaient autrefois sur ces berceaux."
-
-#: data/planets.json:anvil.hubs[ribbon_mill].hint
-msgid "Clear the coil stacks under the crane."
-msgstr "Dégage les piles de bobines sous le pont roulant."
-
-#: data/planets.json:anvil.hubs[blackglass_cut].name
-msgid "Blackglass Cut"
-msgstr "Tranchée de Verre Noir"
-
-#: data/planets.json:anvil.hubs[blackglass_cut].desc
-msgid "Slag cooled into dark glass along the pit walls."
-msgstr "En refroidissant, le laitier a formé du verre noir sur les parois de la fosse."
-
-#: data/planets.json:anvil.hubs[blackglass_cut].hint
-msgid "Follow the tipping rail to the winch house."
-msgstr "Suis la voie de déversement jusqu'au local du treuil."
-
-#: data/planets.json:anvil.hubs[roundhouse_end].name
-msgid "Roundhouse End"
-msgstr "Terminus de la Rotonde"
-
-#: data/planets.json:anvil.hubs[roundhouse_end].desc
-msgid "A water tower marks the last stop on the ore line."
-msgstr "Un château d'eau marque le dernier arrêt de la ligne minière."
-
-#: data/planets.json:anvil.hubs[roundhouse_end].hint
-msgid "Clear a path from the roundhouse to the signals."
-msgstr "Ouvre un passage entre la rotonde et les signaux."
-
-#: data/planets.json:anvil.hubs[pipe_orchard].name
-msgid "Pipe Orchard"
-msgstr "Verger de Tuyaux"
-
-#: data/planets.json:anvil.hubs[pipe_orchard].desc
-msgid "Pipes branch out like roots below the cooling towers."
-msgstr "Sous les tours de refroidissement, les tuyaux se ramifient comme des racines."
-
-#: data/planets.json:anvil.hubs[pipe_orchard].hint
-msgid "Start near the basins and work back to the pumps."
-msgstr "Pars des bassins et remonte jusqu'aux pompes."
-
-#: data/planets.json:anvil.hubs[lantern_court].name
-msgid "Lantern Court"
-msgstr "Cour des Lanternes"
-
-#: data/planets.json:anvil.hubs[lantern_court].desc
-msgid "A quiet square lies between rows of brick homes."
-msgstr "Entre les rangées de maisons en briques se niche une place paisible."
-
-#: data/planets.json:anvil.hubs[lantern_court].hint
-msgid "Clear the street and light the canteen sign again."
-msgstr "Dégage la rue et rallume l'enseigne de la cantine."
+#: data/planets.json:anvil.hubs[old_smelt].reason
+msgid "The roof fell in years ago. Its frame would hold up a garden."
+msgstr "Le toit est tombé il y a des années. Sa charpente pourrait porter un jardin."
 
 #: data/radio.json:songs[verdance_sprout].name data/songs.json:songs[sprout_step].title
 msgid "Sprout Step"
@@ -19780,8 +19999,8 @@ msgid "Someone meant to come back for these seedlings. We can keep them warm ins
 msgstr "Quelqu'un comptait revenir chercher ces pousses. Nous pouvons les garder au chaud à sa place."
 
 #: data/story_arc.json:planets.anvil.reason
-msgid "The miners' head office. Its big reactor has the last power we need."
-msgstr "Le siège des mineurs. Son grand réacteur a l'énergie qu'il nous manque encore."
+msgid "The miners' head office. Its last furnace has the power we still need."
+msgstr "Le siège des mines. Son dernier fourneau a l'énergie qui nous manque encore."
 
 #: data/story_arc.json:planets.anvil.half
 msgid "The counting robot found 215 gardens. He wants to stop counting and sit in one."
@@ -19794,6 +20013,254 @@ msgstr "Anvil. Une seule lumière dans tous ces bureaux. Quelqu'un d'autre veill
 #: data/story_arc.json:planets.anvil.leave
 msgid "There’s my light, Lumi. You can see home from here. I’ll wait for you to finish."
 msgstr "Voilà ma lumière, Lumi. On voit la maison d'ici. Je t'attendrai jusqu'au bout."
+
+#: data/story_arc.json:planets.anvil.steps.rocket_tier_2.why
+msgid "Fit Mk II Glide at the workbench to supply Tipple Junction."
+msgstr "Installe Mk II Glide à l'établi pour ravitailler la Gare de Déversement."
+
+#: data/story_arc.json:planets.anvil.steps.rocket_tier_3.why
+msgid "Fit Mk III Halo at the workbench to supply Stillwater Towers."
+msgstr "Installe Mk III Halo à l'établi pour ravitailler les Tours des Eaux Calmes."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_2.why
+msgid "Wake the mill's crane. It can lift the heavy scrap off the floor."
+msgstr "Réveille le pont roulant du laminoir. Il peut soulever la grosse ferraille."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_3.why
+msgid "Light the Canteen Sign, so the street knows someone is home."
+msgstr "Allume l'Enseigne de la cantine, pour que la rue sache qu'il y a quelqu'un."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_4.why
+msgid "Wake the Signal Gantry to open the rail lines to the rest of Anvil."
+msgstr "Réveille le Portique de signalisation pour ouvrir les voies vers le reste d'Anvil."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_5.why
+msgid "Wake the Winch House to haul the slag off the terraces."
+msgstr "Réveille le Local du treuil pour tirer les scories hors des terrasses."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_6.why
+msgid "Wake the Pump House to fill the basins with clean water."
+msgstr "Réveille la Station de pompage pour remplir les bassins d'eau propre."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_7.why
+msgid "Wake the Ship Loader so the canal can carry scrap to the mills."
+msgstr "Réveille le Chargeur de navires pour que le canal porte la ferraille aux usines."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_8.why
+msgid "Wake the Bucket Wheel to clear the mud out of the canal."
+msgstr "Réveille la Roue à godets pour retirer la boue du canal."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_9.why
+msgid "Wake the Great Funnel and let it catch the next rain."
+msgstr "Réveille le Grand Entonnoir et laisse-le recueillir la prochaine pluie."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_10.why
+msgid "Wake the Bottle Kilns. Anvil will need new bricks."
+msgstr "Réveille les Fours bouteilles. Anvil aura besoin de briques neuves."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_11.why
+msgid "Wake the Signal Box so the wagons can come down safely."
+msgstr "Réveille le Poste d'aiguillage pour que les wagons descendent sans danger."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_12.why
+msgid "Wake the Roundhouse to give the engines a home again."
+msgstr "Réveille la Rotonde pour redonner un toit aux locomotives."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_13.why
+msgid "Wake the Glass Face and let the light through."
+msgstr "Réveille la Paroi de verre et laisse passer la lumière."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_14.why
+msgid "Wake the Manifold Tree to water every garden on the pipes."
+msgstr "Réveille l'Arbre à tuyaux pour arroser tous les jardins le long des tuyaux."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_15.why
+msgid "Wake the Flue Bridge so the two stacks stand together again."
+msgstr "Réveille le Pont des cheminées pour réunir les deux cheminées."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_16.why
+msgid "Wake the Looping Tower and roll one last clean strip of steel."
+msgstr "Réveille la Tour à boucles et lamine une dernière bande d'acier propre."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_17.why
+msgid "Wake the Foundry Tower. From its top you can see the head office."
+msgstr "Réveille la Tour de la fonderie. D'en haut, on voit le siège."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_18.why
+msgid "Wake the Great Lantern so he can see it from the office."
+msgstr "Réveille la Grande Lanterne pour qu'il la voie depuis le bureau."
+
+#: data/story_arc.json:planets.anvil.steps.hub_wake_19.why
+msgid "Wake the Lava Forge to turn the last furnace down and store its power."
+msgstr "Réveille la Forge de lave pour baisser le dernier fourneau et stocker son énergie."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Three hexes, Lumi. Follow my light."
+msgstr "Trois hexagones, Lumi. Suis ma lumière."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Press what you carry into bales. The scale pays in Ingots here."
+msgstr "Presse ce que tu portes en balles. Ici, la balance paie en Lingots."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "WREN can't hear us yet. The tower is in the workbench, under Base."
+msgstr "WREN ne nous entend pas encore. La tour est à l'établi, sous Base."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "A Bot Bay next. Workbench, under Base."
+msgstr "Ensuite, une baie à robots. Établi, sous Base."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Ten hexes. The crew's hexes count too."
+msgstr "Dix hexagones. Ceux de l'équipe comptent aussi."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The live wire runs to Coilworks. Board the rocket and choose it."
+msgstr "Le câble sous tension mène au Laminoir. Monte dans la fusée et choisis-le."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Upgrades tab. A bigger Cinder Gate runs a bigger crew."
+msgstr "Onglet Améliorations. Une plus grande Porte des Cendres fait vivre une plus grande équipe."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Furnace Row is next. That's where the workers lived."
+msgstr "Ensuite, la Rue des Fourneaux. C'est là que vivaient les ouvriers."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "One more level and there's room for a Scrap Cutter."
+msgstr "Encore un niveau et il y aura de la place pour un Scrap Cutter."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The Bot Bay can build a Scrap Cutter now. Watch the sparks."
+msgstr "La baie à robots peut maintenant construire un Scrap Cutter. Attention aux étincelles."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Every rail line meets at Tipple Junction. Let's fly there."
+msgstr "Toutes les voies se rejoignent à la Gare de Déversement. Volons-y."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Slagback Quarry next. Look for flower pots on the slag."
+msgstr "Ensuite, la Carrière de Scories. Cherche des pots de fleurs sur les scories."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Sixty hexes. Every base's crew is helping."
+msgstr "Soixante hexagones. Les équipes de toutes les bases aident."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Follow the big pipes to Stillwater Towers."
+msgstr "Suis les gros tuyaux jusqu'aux Tours des Eaux Calmes."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Two more Scrap Cutters. Any Bot Bay can build them."
+msgstr "Encore deux Scrap Cutter. N'importe quelle baie à robots peut les construire."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Fourteen robots. Build some at each Bot Bay."
+msgstr "Quatorze robots. Construis-en dans chaque baie à robots."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Something small is under the trash here. Clean the marked hexes."
+msgstr "Il y a quelque chose de petit sous les déchets. Nettoie les hexagones marqués."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Another of Edwin's things is under the trash at Coilworks."
+msgstr "Une autre affaire d'Edwin est sous les déchets du Laminoir."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The last of Edwin's things is at Furnace Row."
+msgstr "La dernière affaire d'Edwin est dans la Rue des Fourneaux."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Thirty hexes. The rails are a good place to start."
+msgstr "Trente hexagones. Les rails sont un bon point de départ."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The signal tower has another level. Workbench, under Base."
+msgstr "La tour radio a un autre niveau. Établi, sous Base."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Barge Cut is next. The canal starts there."
+msgstr "Prochaine étape : le Canal des Péniches. C'est là que le canal commence."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Bucket Bend is just down the canal."
+msgstr "Le Méandre des Godets est juste en aval du canal."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Raincatch next. Look for the tall funnels."
+msgstr "Ensuite, Recueille-Pluie. Cherche les hauts entonnoirs."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Clear the marked hexes, or fly on. Both help."
+msgstr "Nettoie les hexagones marqués, ou repars en vol. Les deux aident."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Level 4 for Cinder Gate. Upgrades tab."
+msgstr "Niveau 4 pour la Porte des Cendres. Onglet Améliorations."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Kiln Street. Look for three round kilns."
+msgstr "La Rue des Fours. Cherche trois fours ronds."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "A music disc is under the trash at Tipple Junction."
+msgstr "Un disque de musique est sous les déchets de la Gare de Déversement."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Switchback Yard. The track zigzags up the bank."
+msgstr "Le Triage des Lacets. La voie monte la pente en zigzag."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Roundhouse End is the end of the line."
+msgstr "Le Terminus de la Rotonde est le bout de la ligne."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Six Scrap Cutters. Any Bot Bay can build them."
+msgstr "Six Scrap Cutter. N'importe quelle baie à robots peut les construire."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Blackglass Cut. It shines from a long way off."
+msgstr "La Tranchée de Verre Noir. Elle brille de très loin."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Pipe Orchard. I want to see that fruit tree."
+msgstr "Le Verger de Tuyaux. Je veux voir cet arbre fruitier."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "A hundred and fifty hexes. The crews are well on their way."
+msgstr "Cent cinquante hexagones. Les équipes sont bien parties."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Twin Flues. Two chimneys and one broken bridge."
+msgstr "Les Cheminées Jumelles. Deux cheminées et un pont cassé."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Ribbon Mill. The steel there is as thin as paper."
+msgstr "Le Laminoir du Ruban. L'acier y est fin comme du papier."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Tallstack. I want to see how far up it goes."
+msgstr "La Grande Cheminée. Je veux voir jusqu'où elle monte."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "One more level for the signal tower. Workbench, under Base."
+msgstr "Encore un niveau pour la tour radio. Établi, sous Base."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Lantern Court. Let's light it up."
+msgstr "La Cour des Lanternes. Allumons-la."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Level 5. That's as big as Cinder Gate gets."
+msgstr "Niveau 5. La Porte des Cendres ne peut pas être plus grande."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The Pour. One furnace never went out."
+msgstr "La Coulée. Un fourneau ne s'est jamais éteint."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "A little more green, Lumi. He's watching from the window."
+msgstr "Encore un peu de vert, Lumi. Il regarde par la fenêtre."
 
 #: data/story_arc.json:cradle.reason
 msgid "Once every world is clean, build the Homeward rocket at Landing Yard on Verdance."
@@ -19947,7 +20414,7 @@ msgstr "Les gros déchets contiennent le plus de cubes. Il faut des bras solides
 msgid "Clean ground turns green by itself."
 msgstr "Le sol propre verdit tout seul."
 
-#: data/story_reasons.json:goal_reasons
+#: data/story_reasons.json:goal_reasons data/planets/anvil/route.json:goals[anvil_g_perfect].why
 msgid "A perfect bale has no gaps, so nothing is lost."
 msgstr "Une balle parfaite n'a aucun trou, donc rien n'est perdu."
 
@@ -22176,6 +22643,122 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
 
+#: data/planets/anvil/chapters.json:chapters[cinder_gate].line
+msgid "Start at the gate, Lumi. One load at a time."
+msgstr "Commence par la porte, Lumi. Un chargement à la fois."
+
+#: data/planets/anvil/chapters.json:chapters[cinder_gate].done
+msgid "WREN can reach you on Anvil."
+msgstr "WREN peut te joindre sur Anvil."
+
+#: data/planets/anvil/chapters.json:chapters[office_light].title
+msgid "A light in the office"
+msgstr "Une lumière au bureau"
+
+#: data/planets/anvil/chapters.json:chapters[office_light].line
+msgid "Let's give Cinder Gate a crew. Then we find who kept that light on."
+msgstr "Donnons une équipe à la Porte des Cendres. Ensuite, on trouvera qui a laissé cette lumière allumée."
+
+#: data/planets/anvil/chapters.json:chapters[office_light].done
+msgid "Cinder Gate has a crew of its own."
+msgstr "La Porte des Cendres a sa propre équipe."
+
+#: data/planets/anvil/chapters.json:chapters[live_wire].title
+msgid "The live wire"
+msgstr "Le câble sous tension"
+
+#: data/planets/anvil/chapters.json:chapters[live_wire].line
+msgid "Follow the live wire, Lumi. It runs from base to base."
+msgstr "Suis le câble, Lumi. Il va de base en base."
+
+#: data/planets/anvil/chapters.json:chapters[live_wire].done
+msgid "Edwin's letter is read. Someone has to tell the counting robot."
+msgstr "La lettre d'Edwin est lue. Il faut que quelqu'un prévienne le robot compteur."
+
+#: data/planets/anvil/chapters.json:chapters[rails_meet].title
+msgid "Where the rails meet"
+msgstr "Là où les rails se croisent"
+
+#: data/planets/anvil/chapters.json:chapters[rails_meet].line
+msgid "Big scrap blocks the rails. A Scrap Cutter can clear them."
+msgstr "De la grosse ferraille bloque les rails. Un Scrap Cutter peut les dégager."
+
+#: data/planets/anvil/chapters.json:chapters[rails_meet].done
+msgid "Four bases are awake, and the rails are clear."
+msgstr "Quatre bases sont réveillées, et les rails sont dégagés."
+
+#: data/planets/anvil/chapters.json:chapters[borrowed_heat].title
+msgid "Borrowed heat"
+msgstr "Chaleur empruntée"
+
+#: data/planets/anvil/chapters.json:chapters[borrowed_heat].line
+msgid "Anvil took Rime's heat. Let's see what it did with it."
+msgstr "Anvil a pris la chaleur de Rime. Voyons ce qu'elle en a fait."
+
+#: data/planets/anvil/chapters.json:chapters[borrowed_heat].done
+msgid "The cooling towers have clean water again."
+msgstr "Les tours de refroidissement ont de nouveau de l'eau propre."
+
+#: data/planets/anvil/chapters.json:chapters[canal].title
+msgid "Down the canal"
+msgstr "Au fil du canal"
+
+#: data/planets/anvil/chapters.json:chapters[canal].line
+msgid "Water first, then barges. Follow the canal, Lumi."
+msgstr "D'abord l'eau, puis les péniches. Suis le canal, Lumi."
+
+#: data/planets/anvil/chapters.json:chapters[canal].done
+msgid "The canal is full, and the barges can move."
+msgstr "Le canal est plein, et les péniches peuvent circuler."
+
+#: data/planets/anvil/chapters.json:chapters[brick_and_rail].title
+msgid "Brick and rail"
+msgstr "Briques et rails"
+
+#: data/planets/anvil/chapters.json:chapters[brick_and_rail].line
+msgid "The people of Anvil lived along this line. Let's see their streets."
+msgstr "Les gens d'Anvil vivaient le long de cette ligne. Allons voir leurs rues."
+
+#: data/planets/anvil/chapters.json:chapters[brick_and_rail].done
+msgid "The ore line is open from end to end."
+msgstr "La ligne minière est ouverte d'un bout à l'autre."
+
+#: data/planets/anvil/chapters.json:chapters[gardens].title
+msgid "Unauthorised gardens"
+msgstr "Jardins non autorisés"
+
+#: data/planets/anvil/chapters.json:chapters[gardens].line
+msgid "Every pot has a number. Let's find out where they lead."
+msgstr "Chaque pot a un numéro. Voyons où ils mènent."
+
+#: data/planets/anvil/chapters.json:chapters[gardens].done
+msgid "Every garden on the list has been found."
+msgstr "Tous les jardins de la liste ont été trouvés."
+
+#: data/planets/anvil/chapters.json:chapters[tall_stack].title
+msgid "Above the smoke"
+msgstr "Au-dessus de la fumée"
+
+#: data/planets/anvil/chapters.json:chapters[tall_stack].line
+msgid "Someone is still counting, Lumi. Let's get a view of that office."
+msgstr "Quelqu'un compte encore, Lumi. Trouvons un endroit d'où voir ce bureau."
+
+#: data/planets/anvil/chapters.json:chapters[tall_stack].done
+msgid "WREN can hear the head office."
+msgstr "WREN entend le siège."
+
+#: data/planets/anvil/chapters.json:chapters[last_furnace].title
+msgid "The last furnace"
+msgstr "Le dernier fourneau"
+
+#: data/planets/anvil/chapters.json:chapters[last_furnace].line
+msgid "One furnace is still burning. We're nearly there."
+msgstr "Un fourneau brûle encore. On y est presque."
+
+#: data/planets/anvil/chapters.json:chapters[last_furnace].done
+msgid "The last furnace is low. The counting robot can rest."
+msgstr "Le dernier fourneau est au ralenti. Le robot compteur peut se reposer."
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr "Nettoie 3 hexagones sur Anvil"
@@ -22184,41 +22767,505 @@ msgstr "Nettoie 3 hexagones sur Anvil"
 msgid "Follow the marker. Clear all the trash from each hex."
 msgstr "Suis le repère. Enlève tous les déchets de chaque hexagone."
 
-#: data/planets/anvil/route.json:objectives[anvil_gate].lines
+#: data/planets/anvil/route.json:objectives[tower].desc
+msgid "Workbench, under Base. WREN can't reach Anvil until it stands."
+msgstr "Établi, sous Base. WREN ne peut pas joindre Anvil tant qu'elle n'est pas debout."
+
+#: data/planets/anvil/route.json:objectives[anvil_ingots].text
+msgid "Sell 3 bales for Ingots"
+msgstr "Vends 3 balles contre des Lingots"
+
+#: data/planets/anvil/route.json:objectives[anvil_ingots].desc
+msgid "Press trash into bales. The scale by the bin pays in Ingots."
+msgstr "Presse les déchets en balles. La balance près de la poubelle paie en Lingots."
+
+#: data/planets/anvil/route.json:objectives[anvil_bay].desc
+msgid "Workbench, under Base. Cinder Gate needs a crew of its own."
+msgstr "Établi, sous Base. La Porte des Cendres a besoin de sa propre équipe."
+
+#: data/planets/anvil/route.json:objectives[anvil_bay].lines
+msgid "I can hear you again, Lumi. One window is lit in the head office. Someone is still at work."
+msgstr "Je t'entends de nouveau, Lumi. Une fenêtre est allumée au siège. Quelqu'un travaille encore."
+
+#: data/planets/anvil/route.json:objectives[anvil_hex10].text
+msgid "Clean 10 hexes on Anvil"
+msgstr "Nettoie 10 hexagones sur Anvil"
+
+#: data/planets/anvil/route.json:objectives[anvil_hex10].lines
 msgid "The switchboard at Cinder Gate still has one live wire. It runs to the mill."
 msgstr "Au tableau électrique de la Porte des Cendres, un seul câble est encore sous tension. Il mène au laminoir."
 
+#: data/planets/anvil/route.json:objectives[anvil_stamp].text
+msgid "Find one of Edwin's things"
+msgstr "Trouve une des affaires d'Edwin"
+
+#: data/planets/anvil/route.json:objectives[anvil_stamp].short
+msgid "Find Edwin's things"
+msgstr "Trouve les affaires d'Edwin"
+
+#: data/planets/anvil/route.json:objectives[anvil_stamp].desc
+msgid "It lies under the trash at Cinder Gate. Follow the marker."
+msgstr "C'est sous les déchets de la Porte des Cendres. Suis le repère."
+
+#: data/planets/anvil/route.json:objectives[anvil_stamp].lines
+msgid "Edwin Marsh kept the books in the head office. He left some things behind."
+msgstr "Edwin Marsh tenait les comptes au siège. Il a laissé quelques affaires."
+
+#: data/planets/anvil/route.json:objectives[anvil_roll].text
+msgid "Find Edwin's second thing"
+msgstr "Trouve la deuxième affaire d'Edwin"
+
+#: data/planets/anvil/route.json:objectives[anvil_roll].short
+msgid "Edwin's second thing"
+msgstr "La deuxième affaire d'Edwin"
+
+#: data/planets/anvil/route.json:objectives[anvil_roll].desc
+msgid "It lies under the trash at Coilworks. Follow the marker."
+msgstr "C'est sous les déchets du Laminoir. Suis le repère."
+
+#: data/planets/anvil/route.json:objectives[anvil_roll].lines
+msgid "There's more of Edwin's at Coilworks. He carried his work from base to base."
+msgstr "Il y a d'autres affaires d'Edwin au Laminoir. Il emportait son travail de base en base."
+
+#: data/planets/anvil/route.json:objectives[anvil_base2].text
+msgid "Rebuild Cinder Gate to level 2"
+msgstr "Reconstruis la Porte des Cendres au niveau 2"
+
+#: data/planets/anvil/route.json:objectives[anvil_base2].desc data/planets/rime/route.json:objectives[rime_base3].desc data/planets/tidewell/route.json:objectives[tw_base3].desc
+msgid "Workbench, Upgrades tab. A bigger base runs a bigger crew."
+msgstr "Établi, onglet Améliorations. Une plus grande base alimente plus de robots."
+
+#: data/planets/anvil/route.json:objectives[anvil_base2].lines
+msgid "Cinder Gate can power more robots if you build it up."
+msgstr "La Porte des Cendres pourra faire vivre plus de robots si tu l'agrandis."
+
+#: data/planets/anvil/route.json:objectives[anvil_edwin].text
+msgid "Find all three of Edwin's things"
+msgstr "Trouve les trois affaires d'Edwin"
+
+#: data/planets/anvil/route.json:objectives[anvil_edwin].short
+msgid "All of Edwin's things"
+msgstr "Toutes les affaires d'Edwin"
+
+#: data/planets/anvil/route.json:objectives[anvil_edwin].desc
+msgid "The last one lies under the trash at Furnace Row. Follow the marker."
+msgstr "La dernière est sous les déchets de la Rue des Fourneaux. Suis le repère."
+
+#: data/planets/anvil/route.json:objectives[anvil_edwin].lines
+msgid "Edwin wrote a letter to whoever cleans up. Find the rest of his things and we can read it."
+msgstr "Edwin a écrit une lettre à ceux qui nettoieraient. Trouve le reste de ses affaires et nous pourrons la lire."
+
+#: data/planets/anvil/route.json:objectives[anvil_base3].text
+msgid "Rebuild Cinder Gate to level 3"
+msgstr "Reconstruis la Porte des Cendres au niveau 3"
+
+#: data/planets/anvil/route.json:objectives[anvil_base3].desc
+msgid "Workbench, Upgrades tab. It makes room for a Scrap Cutter."
+msgstr "Établi, onglet Améliorations. Ça fait de la place pour un Scrap Cutter."
+
+#: data/planets/anvil/route.json:objectives[anvil_base3].lines
+msgid "Somebody swept the canteen steps this morning, Lumi. It wasn't one of ours."
+msgstr "Quelqu'un a balayé les marches de la cantine ce matin, Lumi. Ce n'était pas l'un des nôtres."
+
+#: data/planets/anvil/route.json:objectives[anvil_cutter].text
+msgid "Build a Scrap Cutter"
+msgstr "Construis un Scrap Cutter"
+
+#: data/planets/anvil/route.json:objectives[anvil_cutter].desc
+msgid "Bot Bay. It cuts big scrap into pieces small enough to bale."
+msgstr "Baie à robots. Il découpe la grosse ferraille en morceaux assez petits pour une balle."
+
+#: data/planets/anvil/route.json:objectives[anvil_cutter].hint
+msgid "At the workbench, choose Bot Bay, under Base."
+msgstr "À l'établi, choisis la baie à robots, sous Base."
+
+#: data/planets/anvil/route.json:objectives[anvil_cutter].lines
+msgid "The scrap here is as big as a house. A Scrap Cutter can cut it down for you."
+msgstr "Ici, la ferraille est grande comme une maison. Un Scrap Cutter peut la découper pour toi."
+
+#: data/planets/anvil/route.json:objectives[anvil_disc].text
+msgid "Find a music disc on Anvil"
+msgstr "Trouve un disque de musique sur Anvil"
+
+#: data/planets/anvil/route.json:objectives[anvil_disc].short
+msgid "Find a music disc"
+msgstr "Trouve un disque de musique"
+
+#: data/planets/anvil/route.json:objectives[anvil_disc].desc
+msgid "One lies under the trash at Tipple Junction. Follow the marker."
+msgstr "Il y en a un sous les déchets de la Gare de Déversement. Suis le repère."
+
+#: data/planets/anvil/route.json:objectives[anvil_disc].lines
+msgid "Kiln Street had a dance hall once. The rail crews carried its music up and down the line."
+msgstr "La Rue des Fours avait un dancing, autrefois. Les cheminots emportaient sa musique tout le long de la ligne."
+
+#: data/planets/anvil/route.json:objectives[anvil_hex30].text
+msgid "Clean 30 hexes on Anvil"
+msgstr "Nettoie 30 hexagones sur Anvil"
+
+#: data/planets/anvil/route.json:objectives[anvil_hex30].short
+msgid "Clean 30 hexes"
+msgstr "Nettoie 30 hexagones"
+
+#: data/planets/anvil/route.json:objectives[anvil_hex30].desc
+msgid "Clear the ground along the rails. Every crew's hexes count."
+msgstr "Dégage le terrain le long des rails. Les hexagones de toutes les équipes comptent."
+
+#: data/planets/anvil/route.json:objectives[anvil_hex30].lines
+msgid "The signals are green, Lumi. Let's clear the ground beside the rails."
+msgstr "Les signaux sont au vert, Lumi. Dégageons le terrain au bord des rails."
+
+#: data/planets/anvil/route.json:objectives[anvil_hex60].text
+msgid "Clean 60 hexes on Anvil"
+msgstr "Nettoie 60 hexagones sur Anvil"
+
+#: data/planets/anvil/route.json:objectives[anvil_hex60].short
+msgid "Clean 60 hexes"
+msgstr "Nettoie 60 hexagones"
+
+#: data/planets/anvil/route.json:objectives[anvil_hex60].desc
+msgid "Clean ground keeps each base's crew busy when you fly on."
+msgstr "Un sol propre occupe l'équipe de chaque base quand tu repars."
+
+#: data/planets/anvil/route.json:objectives[anvil_hex60].lines
+msgid "Flower pots on the slag tips, each one with a number. Who is counting them?"
+msgstr "Des pots de fleurs sur les terrils, chacun avec un numéro. Qui les compte ?"
+
+#: data/planets/anvil/route.json:objectives[anvil_cutters3].text
+msgid "Run 3 Scrap Cutters"
+msgstr "Fais tourner 3 Scrap Cutter"
+
+#: data/planets/anvil/route.json:objectives[anvil_cutters3].short
+msgid "3 Scrap Cutters"
+msgstr "3 Scrap Cutter"
+
+#: data/planets/anvil/route.json:objectives[anvil_cutters3].desc
+msgid "Build them at any Bot Bay. Heavy scrap needs more than one saw."
+msgstr "Construis-les dans n'importe quelle baie à robots. La grosse ferraille demande plus d'une scie."
+
+#: data/planets/anvil/route.json:objectives[anvil_cutters3].lines
+msgid "The basins are filling. Two more Scrap Cutters would clear the pipes."
+msgstr "Les bassins se remplissent. Deux Scrap Cutter de plus dégageraient les tuyaux."
+
+#: data/planets/anvil/route.json:objectives[anvil_tower2].desc
+msgid "Workbench, under Base. WREN can hear further with a taller mast."
+msgstr "Établi, sous Base. Avec un mât plus haut, WREN entend plus loin."
+
+#: data/planets/anvil/route.json:objectives[anvil_tower2].lines
+msgid "There's a second signal down here, Lumi. Very faint. It sounds like counting."
+msgstr "Il y a un deuxième signal ici, Lumi. Très faible. On dirait que quelqu'un compte."
+
 #: data/planets/anvil/route.json:objectives[anvil_trail].text
-msgid "Clean 15% of Anvil"
-msgstr "Nettoie 15 % d'Anvil"
+msgid "Clean 5% of Anvil"
+msgstr "Nettoie 5 % d'Anvil"
 
 #: data/planets/anvil/route.json:objectives[anvil_trail].desc data/planets/rime/route.json:objectives[rime_pipes].desc
 msgid "Clean marked hexes near any base. Your robots help too."
 msgstr "Nettoie les hexagones marqués près de n'importe quelle base. Tes robots aident aussi."
 
 #: data/planets/anvil/route.json:objectives[anvil_trail].lines
-msgid "This is where they sent the heat from Rime. The cooling towers need clean water."
-msgstr "C'est ici qu'ils envoyaient la chaleur de Rime. Les tours de refroidissement ont besoin d'eau propre."
+msgid "Nine bases awake, Lumi. The red dust is starting to settle."
+msgstr "Neuf bases réveillées, Lumi. La poussière rouge commence à retomber."
 
-#: data/planets/anvil/route.json:objectives[anvil_power].text
-msgid "Clean 50% of Anvil"
-msgstr "Nettoie 50 % d'Anvil"
+#: data/planets/anvil/route.json:objectives[anvil_base4].text
+msgid "Rebuild Cinder Gate to level 4"
+msgstr "Reconstruis la Porte des Cendres au niveau 4"
 
-#: data/planets/anvil/route.json:objectives[anvil_power].desc
-msgid "Clear marked hexes with your crew to power the drive home."
-msgstr "Dégage les hexagones marqués avec tes robots pour alimenter la propulsion du retour."
+#: data/planets/anvil/route.json:objectives[anvil_base4].desc
+msgid "Workbench, Upgrades tab. The canal can feed a bigger base now."
+msgstr "Établi, onglet Améliorations. Le canal peut maintenant alimenter une plus grande base."
 
-#: data/planets/anvil/route.json:objectives[anvil_power].lines
-msgid "The last furnace is quiet. Let's put that power into our drive."
-msgstr "Le dernier four s'est tu. Utilisons cette énergie pour la propulsion."
+#: data/planets/anvil/route.json:objectives[anvil_base4].lines
+msgid "The water is running again. Cinder Gate can grow."
+msgstr "L'eau coule de nouveau. La Porte des Cendres peut grandir."
 
-#: data/planets/anvil/route.json:objectives[anvil_restore].text
+#: data/planets/anvil/route.json:objectives[anvil_crew14].text
+msgid "Grow the crew to 14 robots"
+msgstr "Agrandis l'équipe à 14 robots"
+
+#: data/planets/anvil/route.json:objectives[anvil_crew14].short
+msgid "14 robots"
+msgstr "14 robots"
+
+#: data/planets/anvil/route.json:objectives[anvil_crew14].desc
+msgid "Anvil is four times the size of Verdance. Build robots at any Bot Bay."
+msgstr "Anvil est quatre fois plus grande que Verdance. Construis des robots dans n'importe quelle baie à robots."
+
+#: data/planets/anvil/route.json:objectives[anvil_crew14].lines
+msgid "Anvil is four times the size of Verdance. We need more hands."
+msgstr "Anvil est quatre fois plus grande que Verdance. Il nous faut plus de bras."
+
+#: data/planets/anvil/route.json:objectives[anvil_cutters6].text
+msgid "Run 6 Scrap Cutters"
+msgstr "Fais tourner 6 Scrap Cutter"
+
+#: data/planets/anvil/route.json:objectives[anvil_cutters6].short
+msgid "6 Scrap Cutters"
+msgstr "6 Scrap Cutter"
+
+#: data/planets/anvil/route.json:objectives[anvil_cutters6].desc
+msgid "Build them at any Bot Bay. Slag glass takes a lot of sawing."
+msgstr "Construis-les dans n'importe quelle baie à robots. Le verre de scories demande beaucoup de sciage."
+
+#: data/planets/anvil/route.json:objectives[anvil_cutters6].lines
+msgid "The next bank is solid slag. Bring more Scrap Cutters, Lumi."
+msgstr "Le prochain talus est en scories massives. Amène d'autres Scrap Cutter, Lumi."
+
+#: data/planets/anvil/route.json:objectives[anvil_hex150].text
+msgid "Clean 150 hexes on Anvil"
+msgstr "Nettoie 150 hexagones sur Anvil"
+
+#: data/planets/anvil/route.json:objectives[anvil_hex150].short
+msgid "Clean 150 hexes"
+msgstr "Nettoie 150 hexagones"
+
+#: data/planets/anvil/route.json:objectives[anvil_hex150].desc
+msgid "Give the gardens room. Every crew's hexes count."
+msgstr "Donne de la place aux jardins. Les hexagones de toutes les équipes comptent."
+
+#: data/planets/anvil/route.json:objectives[anvil_hex150].lines
+msgid "The fruit tree has company, Lumi. There are gardens all along these pipes."
+msgstr "L'arbre fruitier a de la compagnie, Lumi. Il y a des jardins tout le long de ces tuyaux."
+
+#: data/planets/anvil/route.json:objectives[anvil_tower3].text
+msgid "Boost the signal tower again"
+msgstr "Renforce encore la tour radio"
+
+#: data/planets/anvil/route.json:objectives[anvil_tower3].desc
+msgid "Workbench, under Base. With Tallstack awake, WREN can reach the head office."
+msgstr "Établi, sous Base. Maintenant que la Grande Cheminée est réveillée, WREN peut joindre le siège."
+
+#: data/planets/anvil/route.json:objectives[anvil_tower3].lines
+msgid "Your signal clears every chimney on Anvil now. I can hear the office, and somebody counting."
+msgstr "Ton signal passe maintenant au-dessus de toutes les cheminées d'Anvil. J'entends le siège, et quelqu'un qui compte."
+
+#: data/planets/anvil/route.json:objectives[anvil_base5].text
+msgid "Rebuild Cinder Gate to level 5"
+msgstr "Reconstruis la Porte des Cendres au niveau 5"
+
+#: data/planets/anvil/route.json:objectives[anvil_base5].desc
+msgid "Workbench, Upgrades tab. The last furnace needs a strong base behind it."
+msgstr "Établi, onglet Améliorations. Pour le dernier fourneau, il faut une base solide derrière toi."
+
+#: data/planets/anvil/route.json:objectives[anvil_base5].lines
+msgid "He has seen the lanterns. The counting stopped for a whole minute."
+msgstr "Il a vu les lanternes. Il a cessé de compter pendant une minute entière."
+
+#: data/planets/anvil/route.json:objectives[anvil_count].text
+msgid "Clean 20% of Anvil"
+msgstr "Nettoie 20 % d'Anvil"
+
+#: data/planets/anvil/route.json:objectives[anvil_count].desc
+msgid "Clean marked hexes near any base. Then the counting robot can rest."
+msgstr "Nettoie les hexagones marqués près de n'importe quelle base. Le robot compteur pourra alors se reposer."
+
+#: data/planets/anvil/route.json:objectives[anvil_count].lines
+msgid "The furnace is turned down low, and its power is ours. Give him a little more green to look at."
+msgstr "Le fourneau est au ralenti, et son énergie est à nous. Offre-lui encore un peu de vert à regarder."
+
+#: data/planets/anvil/route.json:goals[anvil_g_scoop].text
+msgid "Pick up 50 pieces of trash"
+msgstr "Ramasse 50 déchets"
+
+#: data/planets/anvil/route.json:goals[anvil_g_scoop].why
+msgid "Every piece you pick up is one less on Anvil."
+msgstr "Chaque débris ramassé en fait un de moins sur Anvil."
+
+#: data/planets/anvil/route.json:goals[anvil_g_bale1].text
+msgid "Press a bale on Anvil"
+msgstr "Presse une balle sur Anvil"
+
+#: data/planets/anvil/route.json:goals[anvil_g_bale1].short
+msgid "Press a bale"
+msgstr "Presse une balle"
+
+#: data/planets/anvil/route.json:goals[anvil_g_bale1].why
+msgid "Pressed trash melts down into more Ingots than loose trash."
+msgstr "Les déchets pressés donnent plus de Lingots que les déchets en vrac."
+
+#: data/planets/anvil/route.json:goals[anvil_g_perfect].text
+msgid "Press a perfect bale"
+msgstr "Presse une balle parfaite"
+
+#: data/planets/anvil/route.json:goals[anvil_g_sell10].why data/planets/anvil/route.json:goals[anvil_g_sell50].why data/planets/anvil/route.json:goals[anvil_g_sell200].why
+msgid "The scale weighs your bale and melts it into Ingots."
+msgstr "La balance pèse ta balle et la fond en Lingots."
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn10k].text
+msgid "Earn 10,000 Ingots"
+msgstr "Gagne 10 000 Lingots"
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn10k].why data/planets/anvil/route.json:goals[anvil_g_earn50k].why
+msgid "Everything on Anvil is built from Ingots."
+msgstr "Sur Anvil, tout se construit avec des Lingots."
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].text
+msgid "Fit an Air Conditioner"
+msgstr "Installe un Climatiseur"
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].why
+msgid "Anvil's ground is hot. An Air Conditioner keeps your casing cool."
+msgstr "Le sol d'Anvil est brûlant. Un climatiseur garde ta coque au frais."
+
+#: data/planets/anvil/route.json:goals[anvil_g_sell50].text
+msgid "Sell 50 bales"
+msgstr "Vends 50 balles"
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn50k].text
+msgid "Earn 50,000 Ingots"
+msgstr "Gagne 50 000 Lingots"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex40].text
+msgid "Clean 40 hexes"
+msgstr "Nettoie 40 hexagones"
+
+#: data/planets/anvil/route.json:goals[anvil_g_built3].text
+msgid "Build 3 robots on Anvil"
+msgstr "Construis 3 robots sur Anvil"
+
+#: data/planets/anvil/route.json:goals[anvil_g_built3].short
+msgid "Build 3 robots"
+msgstr "Construis 3 robots"
+
+#: data/planets/anvil/route.json:goals[anvil_g_mk].text
+msgid "Upgrade the Scrap Cutter to Mk II"
+msgstr "Améliore le Scrap Cutter en Mk II"
+
+#: data/planets/anvil/route.json:goals[anvil_g_mk].short
+msgid "Scrap Cutter to Mk II"
+msgstr "Scrap Cutter en Mk II"
+
+#: data/planets/anvil/route.json:goals[anvil_g_mk].why
+msgid "Bot Bay, Models. One upgrade helps every Scrap Cutter."
+msgstr "Baie à robots, Modèles. Une amélioration aide tous les Scrap Cutter."
+
+#: data/planets/anvil/route.json:goals[anvil_g_built6].text
+msgid "Build 6 robots on Anvil"
+msgstr "Construis 6 robots sur Anvil"
+
+#: data/planets/anvil/route.json:goals[anvil_g_built6].short
+msgid "Build 6 robots"
+msgstr "Construis 6 robots"
+
+#: data/planets/anvil/route.json:goals[anvil_g_built6].why
+msgid "Every base needs hands of its own."
+msgstr "Chaque base a besoin de ses propres bras."
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn250k].text
+msgid "Earn 250,000 Ingots"
+msgstr "Gagne 250 000 Lingots"
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn250k].why data/planets/anvil/route.json:goals[anvil_g_earn1m].why
+msgid "Big machines are built from a great many Ingots."
+msgstr "Les grosses machines demandent énormément de Lingots."
+
+#: data/planets/anvil/route.json:goals[anvil_g_upgrades15].text
+msgid "Buy 15 upgrades"
+msgstr "Achète 15 améliorations"
+
+#: data/planets/anvil/route.json:goals[anvil_g_research5].text
+msgid "Finish 5 research projects"
+msgstr "Termine 5 projets de recherche"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex120].text
+msgid "Clean 120 hexes"
+msgstr "Nettoie 120 hexagones"
+
+#: data/planets/anvil/route.json:goals[anvil_g_sell200].text
+msgid "Sell 200 bales"
+msgstr "Vends 200 balles"
+
+#: data/planets/anvil/route.json:goals[anvil_g_built10].text
+msgid "Build 10 robots on Anvil"
+msgstr "Construis 10 robots sur Anvil"
+
+#: data/planets/anvil/route.json:goals[anvil_g_built10].short
+msgid "Build 10 robots"
+msgstr "Construis 10 robots"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct25].text
+msgid "Clean Anvil to 25%"
+msgstr "Nettoie Anvil jusqu'à 25 %"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct25].why
+msgid "At 25%, Anvil's forge heat can help Verdance grow again."
+msgstr "À 25 %, la chaleur de la forge d'Anvil pourra aider Verdance à repousser."
+
+#: data/planets/anvil/route.json:goals[anvil_g_bots500].text
+msgid "Robots press 500 bales"
+msgstr "Les robots pressent 500 balles"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex200].text
+msgid "Clean 200 hexes"
+msgstr "Nettoie 200 hexagones"
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn1m].text
+msgid "Earn 1,000,000 Ingots"
+msgstr "Gagne 1 000 000 Lingots"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct35].text
+msgid "Clean Anvil to 35%"
+msgstr "Nettoie Anvil jusqu'à 35 %"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct35].why
+msgid "The red dust is settling. You can see blue sky over the works."
+msgstr "La poussière rouge retombe. On voit du ciel bleu au-dessus de l'usine."
+
+#: data/planets/anvil/route.json:goals[anvil_g_crew20].text
+msgid "Grow the crew to 20 robots"
+msgstr "Agrandis l'équipe à 20 robots"
+
+#: data/planets/anvil/route.json:goals[anvil_g_crew20].short
+msgid "20 robots"
+msgstr "20 robots"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex300].text
+msgid "Clean 300 hexes"
+msgstr "Nettoie 300 hexagones"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct50].text
+msgid "Clean Anvil to 50%"
+msgstr "Nettoie Anvil jusqu'à 50 %"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct50].why
+msgid "Half of Anvil. The counting robot is keeping the tally for us."
+msgstr "La moitié d'Anvil. Le robot compteur tient les comptes pour nous."
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct65].text
+msgid "Clean Anvil to 65%"
+msgstr "Nettoie Anvil jusqu'à 65 %"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct65].why
+msgid "More than half of Anvil is clean. The gardens are joining up."
+msgstr "Plus de la moitié d'Anvil est propre. Les jardins se rejoignent."
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex400].text
+msgid "Clean 400 hexes"
+msgstr "Nettoie 400 hexagones"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct80].text
+msgid "Clean Anvil to 80%"
+msgstr "Nettoie Anvil jusqu'à 80 %"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct80].why
+msgid "The rust is nearly gone. Grass grows between the rails."
+msgstr "La rouille a presque disparu. L'herbe pousse entre les rails."
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct90].text
+msgid "Clean Anvil to 90%"
+msgstr "Nettoie Anvil jusqu'à 90 %"
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct90].why
+msgid "Nearly there. Every clean hex is one more for the count."
+msgstr "Presque fini. Chaque hexagone propre en ajoute un au compte."
+
+#: data/planets/anvil/route.json:goals[anvil_g_pct100].text
 msgid "Finish cleaning Anvil"
 msgstr "Finis de nettoyer Anvil"
 
-#: data/planets/anvil/route.json:objectives[anvil_restore].desc
-msgid "Finish the marked hexes. We need all five worlds clean to fly home."
-msgstr "Termine les hexagones marqués. Les cinq mondes doivent être propres pour rentrer."
+#: data/planets/anvil/route.json:goals[anvil_g_pct100].why
+msgid "When the last hex is clean, the last furnace can go out."
+msgstr "Quand le dernier hexagone sera propre, le dernier fourneau pourra s'éteindre."
 
 #: data/planets/ochre/chapters.json:chapters[two_suns].title
 msgid "Two suns"
@@ -22923,10 +23970,6 @@ msgstr "Les sources avaient encore une bobine de rechange. Ton Chauffage peut la
 #: data/planets/rime/route.json:objectives[rime_base3].text
 msgid "Rebuild Drill Camp to level 3"
 msgstr "Reconstruis le Camp de forage au niveau 3"
-
-#: data/planets/rime/route.json:objectives[rime_base3].desc data/planets/tidewell/route.json:objectives[tw_base3].desc
-msgid "Workbench, Upgrades tab. A bigger base runs a bigger crew."
-msgstr "Établi, onglet Améliorations. Une plus grande base alimente plus de robots."
 
 #: data/planets/rime/route.json:objectives[rime_base3].lines
 msgid "Your crew was built for grass, Lumi. Make room at the camp for one more."
@@ -23651,6 +24694,144 @@ msgstr "Nettoie jusqu'au dernier hexagone. Puis regarde la marée monter."
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
 msgstr "On y est presque. Je veux voir cette mer quand il n'y aura plus rien dedans."
+
+#~ msgid "Hold %s to toss scrap  ·  %d/2"
+#~ msgstr "Maintiens %s pour lancer des déchets  ·  %d/2"
+
+#~ msgid "The mill's crane can still lift. Clear the coil yard and wake it."
+#~ msgstr "Le pont roulant fonctionne encore. Dégage le parc à bobines et réveille-le."
+
+#~ msgid "The mill rolled plate for the whole valley. Its crane still answers."
+#~ msgstr "Le laminoir fournissait des tôles à toute la vallée. Son pont roulant répond encore."
+
+#~ msgid "People lived here between shifts. Light the canteen sign again."
+#~ msgstr "Les ouvriers vivaient ici entre deux services. Rallume l'enseigne de la cantine."
+
+#~ msgid "The people who worked the furnaces lived on one street. Somebody should see it lit."
+#~ msgstr "Les ouvriers des fourneaux vivaient tous dans la même rue. Il faudrait que quelqu'un la voie éclairée."
+
+#~ msgid "Every line on Anvil met here. Clear the sidings and wake the signals."
+#~ msgstr "Toutes les lignes d'Anvil se croisaient ici. Dégage les voies et réveille les signaux."
+
+#~ msgid "Every rail line met at the junction. Wake it and the rest of the map opens up."
+#~ msgstr "Toutes les lignes se croisaient ici. Réveille la gare de triage pour ouvrir le reste de la carte."
+
+#~ msgid "A century of slag, tipped in terraces. The winch house still has power."
+#~ msgstr "Un siècle de scories déversées en gradins. Le local du treuil a encore du courant."
+
+#~ msgid "The slag tips are the planet's worst scar. Start greening them."
+#~ msgstr "Les terrils sont la pire cicatrice de la planète. Fais-y revenir la verdure."
+
+#~ msgid "The towers cooled the whole works. Wake the pump house and the basins fill."
+#~ msgstr "Les tours refroidissaient toute l'usine. Réveille les pompes pour remplir les bassins."
+
+#~ msgid "Clean water for Anvil starts at the cooling towers."
+#~ msgstr "Pour rendre à Anvil son eau propre, commence par les tours de refroidissement."
+
+#~ msgid "The canal carried ore to the mills. Clear the quay and wake the loader."
+#~ msgstr "Le canal amenait le minerai aux usines. Dégage le quai et réveille le chargeur."
+
+#~ msgid "The canal carried the ore. Get it moving again."
+#~ msgstr "Le minerai passait par le canal. Remets-le en service."
+
+#~ msgid "One furnace never went out. Cool it and the valley is yours."
+#~ msgstr "Un fourneau ne s'est jamais éteint. Refroidis-le et la vallée est à toi."
+
+#~ msgid "One furnace never went out. Cool it down."
+#~ msgstr "Un fourneau ne s'est jamais éteint. Refroidis-le."
+
+#~ msgid "A collapsed smelter hall that wants to be a garden."
+#~ msgstr "Une fonderie effondrée qui rêve de devenir un jardin."
+
+#~ msgid "The smelter fell in. Its frame would hold a garden."
+#~ msgstr "La fonderie s'est effondrée. Sa charpente pourrait accueillir un jardin."
+
+#~ msgid "The tallest stack on Anvil, seen from everywhere."
+#~ msgstr "La plus haute cheminée d'Anvil. On la voit de partout."
+
+#~ msgid "You can see the tower from every base. Climb to it."
+#~ msgstr "On voit la tour depuis chaque base. Grimpe jusqu'à elle."
+
+#~ msgid "Long rows of ore wagons face the old turntable."
+#~ msgstr "De longues files de wagons de minerai font face à l'ancien pont tournant."
+
+#~ msgid "Clear the sidings under the signal gantry."
+#~ msgstr "Dégage les voies de garage sous le portique de signalisation."
+
+#~ msgid "Two cooling towers shelter a bank of empty basins."
+#~ msgstr "Deux tours de refroidissement abritent une série de bassins vides."
+
+#~ msgid "Follow the pipes to the brick pump house."
+#~ msgstr "Suis les tuyaux jusqu'à la station de pompage en briques."
+
+#~ msgid "The last shift left its lunch tins on the steps."
+#~ msgstr "La dernière équipe a laissé ses gamelles sur les marches."
+
+#~ msgid "Clear the little square outside the canteen."
+#~ msgstr "Dégage la placette devant la cantine."
+
+#~ msgid "Barges lie nose to tail beneath the loading arm."
+#~ msgstr "Les péniches se suivent à la file sous le bras de chargement."
+
+#~ msgid "Start where the ore bins meet the canal."
+#~ msgstr "Commence au pied des trémies à minerai, au bord du canal."
+
+#~ msgid "A pair of stacks marks the old casting floor."
+#~ msgstr "Deux cheminées marquent l'emplacement de l'ancienne aire de coulée."
+
+#~ msgid "Clear the hall between the two stacks."
+#~ msgstr "Dégage la halle entre les deux cheminées."
+
+#~ msgid "Thin steel strip once rolled off these cradles."
+#~ msgstr "De minces rubans d'acier se déroulaient autrefois sur ces berceaux."
+
+#~ msgid "Clear the coil stacks under the crane."
+#~ msgstr "Dégage les piles de bobines sous le pont roulant."
+
+#~ msgid "Slag cooled into dark glass along the pit walls."
+#~ msgstr "En refroidissant, le laitier a formé du verre noir sur les parois de la fosse."
+
+#~ msgid "Follow the tipping rail to the winch house."
+#~ msgstr "Suis la voie de déversement jusqu'au local du treuil."
+
+#~ msgid "A water tower marks the last stop on the ore line."
+#~ msgstr "Un château d'eau marque le dernier arrêt de la ligne minière."
+
+#~ msgid "Clear a path from the roundhouse to the signals."
+#~ msgstr "Ouvre un passage entre la rotonde et les signaux."
+
+#~ msgid "Pipes branch out like roots below the cooling towers."
+#~ msgstr "Sous les tours de refroidissement, les tuyaux se ramifient comme des racines."
+
+#~ msgid "Start near the basins and work back to the pumps."
+#~ msgstr "Pars des bassins et remonte jusqu'aux pompes."
+
+#~ msgid "A quiet square lies between rows of brick homes."
+#~ msgstr "Entre les rangées de maisons en briques se niche une place paisible."
+
+#~ msgid "Clear the street and light the canteen sign again."
+#~ msgstr "Dégage la rue et rallume l'enseigne de la cantine."
+
+#~ msgid "The miners' head office. Its big reactor has the last power we need."
+#~ msgstr "Le siège des mineurs. Son grand réacteur a l'énergie qu'il nous manque encore."
+
+#~ msgid "Clean 15% of Anvil"
+#~ msgstr "Nettoie 15 % d'Anvil"
+
+#~ msgid "This is where they sent the heat from Rime. The cooling towers need clean water."
+#~ msgstr "C'est ici qu'ils envoyaient la chaleur de Rime. Les tours de refroidissement ont besoin d'eau propre."
+
+#~ msgid "Clean 50% of Anvil"
+#~ msgstr "Nettoie 50 % d'Anvil"
+
+#~ msgid "Clear marked hexes with your crew to power the drive home."
+#~ msgstr "Dégage les hexagones marqués avec tes robots pour alimenter la propulsion du retour."
+
+#~ msgid "The last furnace is quiet. Let's put that power into our drive."
+#~ msgstr "Le dernier four s'est tu. Utilisons cette énergie pour la propulsion."
+
+#~ msgid "Finish the marked hexes. We need all five worlds clean to fly home."
+#~ msgstr "Termine les hexagones marqués. Les cinq mondes doivent être propres pour rentrer."
 
 #~ msgid "The truck holds fuel for our final flight. Wake it to raise bale prices across Ochre."
 #~ msgstr "Le camion a du carburant pour notre dernier vol. Réveille-le pour vendre les balles plus cher partout sur Ochre."

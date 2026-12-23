@@ -313,6 +313,9 @@ static func look_mesh(look: String, lod: int) -> Mesh:
 	var large: bool = is_large(str(sp.get("mesh", "")))
 	if large or is_litter(str(sp.get("mesh", ""))):
 		key += "|%d" % litter_tris(str(sp["mesh"]), lod)  # its reductions follow the quality preset
+	var off: float = JunkLod.FAR_OFF_M[clampi(Settings.quality, 0, 3)] if lod == 1 and not large else 0.0
+	if off > 0.0:
+		key += "|light"
 	if _fit.has(key):
 		return _fit[key]
 	var src0: Mesh = kit_mesh(str(sp.get("mesh", "")), 0)
@@ -366,8 +369,8 @@ static func look_mesh(look: String, lod: int) -> Mesh:
 		out.surface_set_material(0, src.surface_get_material(0))
 	else:
 		out.surface_set_material(0, _kit_material(look, _fit_box[look], lod == 1, kit_of(piece)))
-	_fit[key] = out
-	return out
+	_fit[key] = JunkLod.lighter(out, off)
+	return _fit[key]
 
 
 ## How a look's piece is turned: "rot" in degrees or the quaternion named by `pose`, then "yaw".
