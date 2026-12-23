@@ -1042,6 +1042,15 @@ func _exit_tree() -> void:
 	_text_refs.clear()
 
 
+## Whether the window has to change its mode. Not while it is minimized: it then reports neither full
+## screen nor window, comes back as what it was, and setting a mode puts it in front of the player's
+## other programs.
+static func mode_differs(now: int, want_full: bool) -> bool:
+	if now == DisplayServer.WINDOW_MODE_MINIMIZED:
+		return false
+	return (now in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]) != want_full
+
+
 ## Window mode, vsync and 3D render scale. No-op for the window parts when headless.
 func apply_display() -> void:
 	if is_inside_tree():
@@ -1051,11 +1060,8 @@ func apply_display() -> void:
 		get_tree().root.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if (render_scale < 0.99 and fsr_ok) else Viewport.SCALING_3D_MODE_BILINEAR
 	if DisplayServer.get_name() == "headless":
 		return
-	var want: DisplayServer.WindowMode = DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
-	var cur: DisplayServer.WindowMode = DisplayServer.window_get_mode()
-	var is_full: bool = cur == DisplayServer.WINDOW_MODE_FULLSCREEN or cur == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
-	if is_full != fullscreen:
-		DisplayServer.window_set_mode(want)
+	if mode_differs(DisplayServer.window_get_mode(), fullscreen):
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 
 
