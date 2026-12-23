@@ -134,3 +134,17 @@ func test_no_english_is_left_on_any_tab_locked_or_unlocked() -> void:
 			assert_gt(texts.size(), 300, "%s: the walk read the screen" % l)
 			var bad := _leftovers(texts)
 			assert_eq(bad.size(), 0, "%s %s: %d English leftovers, e.g. %s" % [l, "unlocked" if unlocked else "locked", bad.size(), str(bad.slice(0, 3))])
+
+
+## The entry list is cached: it must not keep the language it was first read in.
+func test_entries_follow_a_language_change() -> void:
+	var src: String = str(Economy.junk_types["glass"].get("name", "glass"))
+	GameState.flags["codex"] = ["junk:glass"]
+	for l: String in ["de", "ja", "en"]:
+		TranslationServer.set_locale(l)
+		var book := CodexScreen.new()
+		add_child_autofree(book)
+		book.open_screen("codex")
+		book._show_entry(Codex.entry("junk:glass"))
+		assert_eq(book._d_name.text, TranslationServer.translate(src), "%s: the glass page's name" % l)
+		book.close_screen()
