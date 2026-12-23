@@ -93,17 +93,16 @@ static func build(v: RobotVisual) -> void:
 	var strip_col := Color(0, 0, 0, 0)
 	match lk:
 		"salvage":
-			var g1: Color = GREEN.lerp(Color(0.42, 0.45, 0.38), 0.3)
-			green = v._worn(g1, 0.66, 0.6, 0.55, 0.4)
-			hull = _stained(v, g1, 0.62, 0.65, 0.95, 0.4, 0.1, 0.24)
-			pale = v._worn(PALE.darkened(0.08), 0.7, 0.6, 0.6, 0.3)
+			green = v._worn(RobotVisual.scrap(GREEN), 0.51, 1.0, 0.8, 0.15)
+			hull = _stained(v, RobotVisual.scrap(GREEN), 0.52, 1.0, 0.95, 0.15, 0.1, 0.24)
+			pale = v._worn(RobotVisual.IRON, 0.5, 1.0, 0.8, 0.2)
 			dark = v._worn(Color(0.17, 0.17, 0.18), 0.6, 0.75, 0.6, 0.2)
 			bottom = v._worn(Color(0.2, 0.2, 0.15), 0.55, 0.85, 0.95, 0.2)
 			deck_mat = v._worn(Color(0.19, 0.24, 0.22), 0.62, 0.7, 0.7, 0.3)
 		"restored":
-			green = v._worn(GREEN, 0.95, 0.2, 0.3, 0.0)
-			hull = _stained(v, GREEN, 0.93, 0.3, 0.6, 0.02, 0.1, 0.2)
-			pale = v._worn(PALE, 0.95, 0.25, 0.3, 0.03)
+			green = v._worn(GREEN, 0.56, 0.7, 0.45, 0.05)
+			hull = _stained(v, GREEN, 0.58, 0.7, 0.7, 0.05, 0.1, 0.2)
+			pale = v._worn(PALE, 0.57, 0.7, 0.45, 0.05)
 			dark = v._worn(Color(0.15, 0.155, 0.165), 0.92, 0.3, 0.4, 0.0)
 			bottom = v._worn(Color(0.12, 0.13, 0.12), 0.9, 0.4, 0.8, 0.0)
 			deck_mat = v._worn(Color(0.13, 0.22, 0.2), 0.93, 0.3, 0.5, 0.0)
@@ -150,10 +149,10 @@ static func build(v: RobotVisual) -> void:
 	if strip_col.a > 0.0:
 		# The thin light line: across the front of the housing.
 		v._mi(b, ProcMesh.box(Vector3(0.4, 0.012, 0.006)), v._glow(strip_col, 1.6), Vector3(0, deck + 0.1, CAB_Z - 0.201))
-	# Fenders hanging over the sides amidships.
-	var fender_mat: Material = _plain(Color(0.58, 0.48, 0.33), 0.95) if lk == "salvage" else Mats.rubber(Color(0.1, 0.1, 0.1))
+	# Fenders hanging over the sides amidships. (A Mk I has old tyres there: dredger_scrap.)
+	var fender_mat: Material = Mats.rubber(Color(0.1, 0.1, 0.1))
 	var fx: float = 0.53
-	for s: float in [-1.0, 1.0]:
+	for s: float in [-1.0, 1.0] if lk != "salvage" else []:
 		v._mi(b, ProcMesh.cyl(0.04, 0.04, 0.15, 8), fender_mat, Vector3(s * fx, deck - 0.14, 0.2))
 		v._rod(b, Vector3(s * fx, deck - 0.06, 0.2), Vector3(s * (fx - 0.04), deck + 0.005, 0.2), 0.005, fender_mat, 4)
 	if lk in ["salvage", "restored"]:
@@ -201,7 +200,7 @@ static func _float_hull(v: RobotVisual, b: Node3D, deck_mat: Material, hull: Mat
 		legs.append(ProcMesh.part(ProcMesh.cyl(0.055, 0.06, 0.06, 10), ProcMesh.xf(Vector3(x, deck + 0.03, 0.71))))
 	v._mi(b, ProcMesh.merge(legs), dark, Vector3.ZERO)
 	if v.look == "salvage":
-		# Barnacles along the waterline, a patch plate off another hull, a rope bow fender.
+		# Barnacles along the waterline. (Tyres, boards and plates: dredger_scrap, art/models/robots.)
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 7
 		var bar: Material = _plain(Color(0.66, 0.64, 0.57), 0.92)
@@ -213,9 +212,6 @@ static func _float_hull(v: RobotVisual, b: Node3D, deck_mat: Material, hull: Mat
 				var r: float = rng.randf_range(0.012, 0.024)
 				parts.append(ProcMesh.part(ProcMesh.hemisphere(r, 6, 1), ProcMesh.xf(Vector3(0, y, z), Vector3(0, 0, -90 * s))))
 			v._mi(b, ProcMesh.merge(parts), bar, Vector3(s * (0.37 + 0.122), 0, 0))
-		var patch: Material = v._worn(Color(0.5, 0.29, 0.19), 0.6, 0.8, 0.5, 0.4)
-		v._mi(b, ProcMesh.box(Vector3(0.012, 0.11, 0.2)), patch, Vector3(0.37 + 0.127, 0.15, 0.05))
-		v._mi(b, ProcMesh.cyl(0.032, 0.032, 0.2, 8), _plain(Color(0.58, 0.48, 0.33), 0.95), Vector3(0.37, 0.27, -0.66), Vector3(0, 0, 90))
 	return deck
 
 
