@@ -10187,10 +10187,10 @@ msgstr "[Ţĥé šŵîţçĥbôàŕð àţ Çîñðéŕ Ĝàţé šţîļļ ĥà
 msgid "Build the signal tower"
 msgstr "[Bûîļð ţĥé šîĝñàļ ţôŵéŕ ~~~~~]"
 
-#: data/anvil_route.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc data/rime_route.json:objectives[tower].desc
-#: data/chains/tidewell.json:objectives[tower].desc
-msgid "Workbench, Build tab. Then WREN can talk to you."
-msgstr "[Ŵôŕķbéñçĥ, Bûîļð ţàb. Ţĥéñ ŴŔÉÑ çàñ ţàļķ ţô ýôû. ~~~~~~~~~~~~~~]"
+#: data/anvil_route.json:objectives[tower].desc data/objectives.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc
+#: data/rime_route.json:objectives[tower].desc data/chains/tidewell.json:objectives[tower].desc
+msgid "Workbench, under Base. Then WREN can talk to you."
+msgstr "[Ŵôŕķbéñçĥ, ûñðéŕ Bàšé. Ţĥéñ ŴŔÉÑ çàñ ţàļķ ţô ýôû. ~~~~~~~~~~~~~~]"
 
 #: data/anvil_route.json:objectives[tower].lines data/objectives.json:objectives[tower].lines data/ochre_route.json:objectives[tower].lines
 #: data/rime_route.json:objectives[tower].lines data/chains/tidewell.json:objectives[tower].lines
@@ -15126,10 +15126,6 @@ msgstr "[Þŕéšš {cube} ţô bàļé. À çĥéçķ méàñš 50% môŕé. ~~
 #: data/objectives.json:objectives[power].lines
 msgid "Carry bales to the scale by the bin. Three of them make plenty of cubes."
 msgstr "[Çàŕŕý bàļéš ţô ţĥé šçàļé bý ţĥé bîñ. Ţĥŕéé ôƒ ţĥém màķé þļéñţý ôƒ çûbéš. ~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/objectives.json:objectives[tower].desc
-msgid "Workbench, under Base. Then WREN can talk to you."
-msgstr "[Ŵôŕķbéñçĥ, ûñðéŕ Bàšé. Ţĥéñ ŴŔÉÑ çàñ ţàļķ ţô ýôû. ~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:objectives[glim].desc
 msgid "Under Base. He lights the dark and finds missed trash."

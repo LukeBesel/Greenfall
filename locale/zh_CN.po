@@ -10162,10 +10162,10 @@ msgstr "煤渣门的配电盘上还有一根线通着电。它一直通到轧钢
 msgid "Build the signal tower"
 msgstr "建造信号塔"
 
-#: data/anvil_route.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc data/rime_route.json:objectives[tower].desc
-#: data/chains/tidewell.json:objectives[tower].desc
-msgid "Workbench, Build tab. Then WREN can talk to you."
-msgstr "工作台，“建造”页签。这样 WREN 就能和你说话了。"
+#: data/anvil_route.json:objectives[tower].desc data/objectives.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc
+#: data/rime_route.json:objectives[tower].desc data/chains/tidewell.json:objectives[tower].desc
+msgid "Workbench, under Base. Then WREN can talk to you."
+msgstr "工作台，“基地”分类。这样 WREN 就能和你说话了。"
 
 #: data/anvil_route.json:objectives[tower].lines data/objectives.json:objectives[tower].lines data/ochre_route.json:objectives[tower].lines
 #: data/rime_route.json:objectives[tower].lines data/chains/tidewell.json:objectives[tower].lines
@@ -15101,10 +15101,6 @@ msgstr "按 {cube} 压捆包。出现对勾时价值提高 50%。"
 #: data/objectives.json:objectives[power].lines
 msgid "Carry bales to the scale by the bin. Three of them make plenty of cubes."
 msgstr "把捆包搬到垃圾桶旁边的磅秤上。三个捆包就能变出好多方块。"
-
-#: data/objectives.json:objectives[tower].desc
-msgid "Workbench, under Base. Then WREN can talk to you."
-msgstr "工作台，“基地”分类。这样 WREN 就能和你说话了。"
 
 #: data/objectives.json:objectives[glim].desc
 msgid "Under Base. He lights the dark and finds missed trash."
@@ -20907,6 +20903,9 @@ msgstr "把 Tidewell 清理到 30%"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell 达到 30%"
+
+#~ msgid "Workbench, Build tab. Then WREN can talk to you."
+#~ msgstr "工作台，“建造”页签。这样 WREN 就能和你说话了。"
 
 #~ msgid "Build the Robot Nursery in the Build tab first."
 #~ msgstr "先在“建造”页签建好机器人苗圃。"

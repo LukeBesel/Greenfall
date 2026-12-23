@@ -10190,10 +10190,10 @@ msgstr "En el cuadro eléctrico de la Puerta de Ceniza aún hay un cable con cor
 msgid "Build the signal tower"
 msgstr "Construye la torre de señal"
 
-#: data/anvil_route.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc data/rime_route.json:objectives[tower].desc
-#: data/chains/tidewell.json:objectives[tower].desc
-msgid "Workbench, Build tab. Then WREN can talk to you."
-msgstr "Banco de trabajo, pestaña Construir. Así WREN podrá hablar contigo."
+#: data/anvil_route.json:objectives[tower].desc data/objectives.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc
+#: data/rime_route.json:objectives[tower].desc data/chains/tidewell.json:objectives[tower].desc
+msgid "Workbench, under Base. Then WREN can talk to you."
+msgstr "Banco de trabajo, en Base. Así WREN podrá hablar contigo."
 
 #: data/anvil_route.json:objectives[tower].lines data/objectives.json:objectives[tower].lines data/ochre_route.json:objectives[tower].lines
 #: data/rime_route.json:objectives[tower].lines data/chains/tidewell.json:objectives[tower].lines
@@ -15129,10 +15129,6 @@ msgstr "Pulsa {cube} para prensar. Si ves la marca, vale un 50% más."
 #: data/objectives.json:objectives[power].lines
 msgid "Carry bales to the scale by the bin. Three of them make plenty of cubes."
 msgstr "Lleva pacas a la báscula, junto al contenedor. Tres pacas dan un montón de cubos."
-
-#: data/objectives.json:objectives[tower].desc
-msgid "Workbench, under Base. Then WREN can talk to you."
-msgstr "Banco de trabajo, en Base. Así WREN podrá hablar contigo."
 
 #: data/objectives.json:objectives[glim].desc
 msgid "Under Base. He lights the dark and finds missed trash."
@@ -20935,6 +20931,9 @@ msgstr "Limpia el 30% de Tidewell"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewell al 30%"
+
+#~ msgid "Workbench, Build tab. Then WREN can talk to you."
+#~ msgstr "Banco de trabajo, pestaña Construir. Así WREN podrá hablar contigo."
 
 #~ msgid "Build the Robot Nursery in the Build tab first."
 #~ msgstr "Construye primero el Vivero de robots en la pestaña Construir."

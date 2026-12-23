@@ -10147,9 +10147,9 @@ msgstr ""
 msgid "Build the signal tower"
 msgstr ""
 
-#: data/anvil_route.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc data/rime_route.json:objectives[tower].desc
-#: data/chains/tidewell.json:objectives[tower].desc
-msgid "Workbench, Build tab. Then WREN can talk to you."
+#: data/anvil_route.json:objectives[tower].desc data/objectives.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc
+#: data/rime_route.json:objectives[tower].desc data/chains/tidewell.json:objectives[tower].desc
+msgid "Workbench, under Base. Then WREN can talk to you."
 msgstr ""
 
 #: data/anvil_route.json:objectives[tower].lines data/objectives.json:objectives[tower].lines data/ochre_route.json:objectives[tower].lines
@@ -14939,10 +14939,6 @@ msgstr ""
 
 #: data/objectives.json:objectives[power].lines
 msgid "Carry bales to the scale by the bin. Three of them make plenty of cubes."
-msgstr ""
-
-#: data/objectives.json:objectives[tower].desc
-msgid "Workbench, under Base. Then WREN can talk to you."
 msgstr ""
 
 #: data/objectives.json:objectives[glim].desc

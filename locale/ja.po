@@ -10162,10 +10162,10 @@ msgstr "シンダーゲートの配電盤に、まだ電気が通ってる線が
 msgid "Build the signal tower"
 msgstr "信号塔を建てる"
 
-#: data/anvil_route.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc data/rime_route.json:objectives[tower].desc
-#: data/chains/tidewell.json:objectives[tower].desc
-msgid "Workbench, Build tab. Then WREN can talk to you."
-msgstr "作業台の建造タブ。建てるとWRENと話せるようになる。"
+#: data/anvil_route.json:objectives[tower].desc data/objectives.json:objectives[tower].desc data/ochre_route.json:objectives[tower].desc
+#: data/rime_route.json:objectives[tower].desc data/chains/tidewell.json:objectives[tower].desc
+msgid "Workbench, under Base. Then WREN can talk to you."
+msgstr "作業台の「基地」。建てるとWRENと話せるようになる。"
 
 #: data/anvil_route.json:objectives[tower].lines data/objectives.json:objectives[tower].lines data/ochre_route.json:objectives[tower].lines
 #: data/rime_route.json:objectives[tower].lines data/chains/tidewell.json:objectives[tower].lines
@@ -15101,10 +15101,6 @@ msgstr "{cube}でベールを作る。チェックが出たら50%高く売れる
 #: data/objectives.json:objectives[power].lines
 msgid "Carry bales to the scale by the bin. Three of them make plenty of cubes."
 msgstr "ベールをゴミ箱のそばのはかりへ運んで。3個あればキューブがたっぷりできるよ。"
-
-#: data/objectives.json:objectives[tower].desc
-msgid "Workbench, under Base. Then WREN can talk to you."
-msgstr "作業台の「基地」。建てるとWRENと話せるようになる。"
 
 #: data/objectives.json:objectives[glim].desc
 msgid "Under Base. He lights the dark and finds missed trash."
@@ -20907,6 +20903,9 @@ msgstr "Tidewellの30%を片づける"
 #: data/chains/tidewell.json:goals[tw_pct30].short
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
+
+#~ msgid "Workbench, Build tab. Then WREN can talk to you."
+#~ msgstr "作業台の建造タブ。建てるとWRENと話せるようになる。"
 
 #~ msgid "Build the Robot Nursery in the Build tab first."
 #~ msgstr "先に「建造」タブでロボットの苗床を建てよう。"
