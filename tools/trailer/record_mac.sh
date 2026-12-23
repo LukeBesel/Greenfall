@@ -286,7 +286,7 @@ run() {
 			[ -f "$work/trailer_mix.wav" ] || do_mix
 			helper paths "$cut" "$work/edit.json" "$PF"
 			encode "$work/edit.json" "$work/trailer_mix.wav" "$final/greenfall_trailer_1080p60.mp4" \
-				"$film/verdance_start" "$film/verdance_green" "$film/planets" ;;
+				"$film/verdance_start" "$film/verdance_green" "$film/planets" "$film/stills_earned" ;;
 		clip)
 			[ -z "$DRY" ] || return 0
 			helper clip "$takes/gameplay.json" "$work/clip.json" "$ONLY"

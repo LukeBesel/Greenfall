@@ -183,7 +183,7 @@ sed "s|/mnt/project-files/|$PF/|g" "$REPO/tools/trailer/sound_events.json" > "$O
 sed "s|/mnt/project-files/|$PF/|g" "$CUT" > "$OUT/work/edit.json"
 python3 "$REPO/tools/trailer/mix_audio.py" --music "$PF/trailer/audio/music.wav" --events "$OUT/work/sound_events.json" \
   --seconds 72 --out "$OUT/work/trailer_mix.wav"
-python3 "$REPO/tools/trailer/edit.py" --takes "$OUT/film/verdance_start" "$OUT/film/verdance_green" "$OUT/film/planets" \
+python3 "$REPO/tools/trailer/edit.py" --takes "$OUT/film/verdance_start" "$OUT/film/verdance_green" "$OUT/film/planets" "$OUT/film/stills_earned" \
   --edit "$OUT/work/edit.json" --audio "$OUT/work/trailer_mix.wav" --size 1920x1080 --fps 60 --takes-fps 60 --crf 17 \
   --out "$OUT/final/greenfall_trailer_1080p60.mp4" --sheet "$OUT/final/greenfall_trailer_1080p60_sheet.jpg"
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,bit_rate,sample_rate -of default=nw=1 "$OUT/final/greenfall_trailer_1080p60.mp4"
