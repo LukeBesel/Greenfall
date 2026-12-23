@@ -134,6 +134,8 @@ func _setup() -> void:
 		DevHooks.tool("walk_jump").run_dev(so)
 	if DevHooks.has("walk-islet"):  # [bughunt] dev: off the sled over a lake, onto an islet and back (tools/walk_islet.gd)
 		DevHooks.tool("walk_islet").run_dev(so)
+	if DevHooks.has("stuck-sweep"):  # dev: random runs and hops at every base, and can he still get away (tools/stuck_sweep.gd)
+		DevHooks.tool("stuck_sweep").run_dev(so)
 	if DevHooks.has("walk-screens"):  # dev: screens stacked with real keys and a controller (tools/walk_screens.gd)
 		DevHooks.tool("walk_screens").run_dev(so)
 	if DevHooks.has("walk-input"):  # dev: input edge cases with real keys, wheel, trackpad (tools/walk_input.gd)
