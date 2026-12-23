@@ -68,7 +68,7 @@ static func _shape(mesh: PrimitiveMesh) -> Array:
 	if box:
 		if box.subdivide_width + box.subdivide_height + box.subdivide_depth > 0:
 			return []
-		var out: Array = _model("box", BoxMesh.new).duplicate()
+		var out: Array = _model("box", func() -> Mesh: return BoxMesh.new()).duplicate()
 		var pts: PackedVector3Array = out[Mesh.ARRAY_VERTEX].duplicate()
 		for i: int in pts.size():
 			pts[i] *= box.size
