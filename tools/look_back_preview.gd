@@ -4,10 +4,12 @@ extends Node3D
 ##   godot --path . res://tools/look_back_preview.tscn -- --lb-planet=ochre [--lb-green=N] [--quality=1]
 ##     --lb-shots=T1,T2,.. --lb-out=PREFIX   pictures at those seconds, then quits ("end": all there)
 ##     --lb-frames=DIR --lb-every=K          every K-th frame with --fixed-fps, then quits
-##     --lb-lang=de  --lb-calm (reduced motion)
+##     --lb-lang=de  --lb-calm (reduced motion)  --lb-long (labels as long as German ones get)
 ## `--lb-planet=all` does the shots of all five, one after another. Without shots it plays, live.
 
 const IDS: Array[String] = ["verdance", "ochre", "tidewell", "rime", "anvil"]
+const LONG: Array[String] = ["Gereinigte Sechseckfelder", "Aufgeweckte Stützpunkte", "Roboter, die hier arbeiten",
+	"Herangewachsene Pflanzen", "Fundstücke von diesem Planeten", "Auf diesem Planeten verbrachte Zeit"]
 const SAMPLE := {
 	"verdance": [[14218, 9, 41, 61240, 27, 88200], ["Rusty", 1204]], "ochre": [[9120, 8, 33, 20411, 12, 40210], ["Pip", 880]],
 	"tidewell": [[7310, 7, 29, 18020, 9, 33000], ["Bolt", 640]], "rime": [[10871, 8, 36, 9120, 14, 47900], ["Dot", 912]],
@@ -46,9 +48,11 @@ func _one(id: String) -> void:
 		["finds", LookBack.FINDS], ["time", LookBack.TIME]]
 	var rows: Array = []
 	for i: int in keys.size():
-		rows.append([keys[i][0], tr(keys[i][1]), float(n[i]), "time" if keys[i][0] == "time" else "int"])
+		rows.append([keys[i][0], LONG[i] if DevHooks.has("lb-long") else tr(keys[i][1]), float(n[i]), "time" if keys[i][0] == "time" else "int"])
 	var own: Array[String] = [tr(LookBack.OWN_TRASH).format({"kg": CodexScreen._kg(8412.0)}),
 		tr(LookBack.OWN_ROBOT).format({"name": SAMPLE[id][1][0], "kind": "Scoopie"})]
+	if DevHooks.has("lb-long"):
+		own = ["Du hast eigenhändig 8.412 kg Müll aufgesammelt.", "Dein fleißigster Roboter war Rostlaube der Zweite (Reparaturdrohne)."]
 	var shots: PackedStringArray = DevHooks.get_s("lb-shots", "").split(",", false)
 	var b := LookBack.open(self, k, {"rows": rows, "own": own}, not shots.is_empty())
 	var closed: Array[bool] = [false]

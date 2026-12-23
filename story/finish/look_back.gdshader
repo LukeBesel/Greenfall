@@ -51,22 +51,30 @@ float fbm(vec3 p) {
 }
 
 // Life and open water laid into the ground's own light and shade; clouds and glints stay on top.
-vec3 grow(vec3 c, vec3 g, float day, float disc) {
+// Life is thick in its middle and breaks up into specks at its edge; water is deep in its middle, pale
+// at the shore, and the sun lies on it.
+vec3 grow(vec3 c, vec3 g, vec3 n, vec3 d, float day, float disc) {
 	float l = dot(c, vec3(0.3, 0.59, 0.11));
 	float bare = disc * (1.0 - smoothstep(0.55, 0.85, l / max(day, 0.2)));
 	float relief = clamp(l / max(day * 0.4, 0.04), 0.35, 1.6);
-	float f = fbm(g * patch_scale + 11.0);
-	float w = fbm(g * patch_scale * 1.3 + 40.0);
-	float lush = noise(g * 23.0) * 0.5 + noise(g * 9.0) * 0.5;
-	float m = smoothstep(0.02, -0.02, f - life_share) * life.a;
-	c = mix(c, life.rgb * (0.7 + 0.6 * lush) * relief * day, m * bare);
-	float wm = smoothstep(0.012, -0.012, w - water_share) * water.a;
-	return mix(c, water.rgb * day, wm * bare);
+	float fine = noise(g * 31.0) * 0.6 + noise(g * 67.0) * 0.4;
+	float lush = noise(g * 23.0) * 0.4 + noise(g * 7.0) * 0.6;
+	float f = life_share - fbm(g * patch_scale + 11.0);
+	float thick = smoothstep(-0.07, 0.1, f);
+	float m = thick * smoothstep(0.02, 0.4, thick + (fine - 0.5) * 0.7) * life.a;
+	vec3 leaf = mix(life.rgb * vec3(1.25, 1.1, 0.9), life.rgb * vec3(0.55, 0.78, 0.6), lush * thick);
+	c = mix(c, leaf * relief * day, m * bare);
+	float w = water_share - fbm(g * patch_scale * 1.3 + 40.0) + (fine - 0.5) * 0.02;
+	float wm = smoothstep(-0.008, 0.008, w) * water.a;
+	vec3 sea = mix(water.rgb * 1.1 + 0.015, water.rgb * 0.62, smoothstep(0.0, 0.08, w)) * day;
+	sea += vec3(1.0, 0.96, 0.88) * pow(max(dot(n, normalize(sun_dir - d)), 0.0), 120.0) * 0.5;
+	return mix(c, sea, wm * bare);
 }
 
 vec3 grade(vec3 c, float sat, vec3 tint, float gain, vec4 haze, float day, float disc, float limb) {
 	float l = dot(c, vec3(0.3, 0.59, 0.11));
 	c = mix(vec3(l), c, sat) * tint * gain;
+	c = mix(c, 1.0 - 0.3 * exp(-(c - 0.7) / 0.3), step(0.7, c));  // bright ice keeps its shape
 	return mix(c, haze.rgb * day, haze.a * disc * (0.55 + 0.45 * limb));
 }
 
@@ -96,7 +104,7 @@ void fragment() {
 		float m = plain ? k : smoothstep(edge - 0.1, edge + 0.1, g.y + (rag - 0.5) * 0.55);
 		vec3 a = m < 1.0 ? grade(textureLod(was, q, 0.0).rgb, was_sat, was_tint, was_gain, was_haze, day, disc, limb) : vec3(0.0);
 		vec3 b = m > 0.0 ? grade(textureLod(now, q, 0.0).rgb, now_sat, now_tint, now_gain, now_haze, day, disc, limb) : vec3(0.0);
-		b = (life.a + water.a) * m > 0.0 ? grow(b, g, day, disc) : b;
+		b = (life.a + water.a) * m > 0.0 ? grow(b, g, n, d, day, disc) : b;
 		// A ring reaches past the picture: it thins out before the edge.
 		float out_ = smoothstep(0.0, 0.16, q.x) * smoothstep(1.0, 0.84, q.x);
 		col = sky * (1.0 - disc) + mix(a, b, m) * mix(out_, 1.0, disc);

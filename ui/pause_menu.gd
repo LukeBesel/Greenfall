@@ -109,7 +109,9 @@ func _ready() -> void:
 	var again_btn: Button = _button(vb, "", func() -> void:
 		close_menu()
 		var here: Node = get_parent()
-		get_tree().create_timer(0.25).timeout.connect(func() -> void: LookBack.watch_again(here)))
+		get_tree().create_timer(0.25).timeout.connect(func() -> void:
+			if is_instance_valid(here):
+				LookBack.watch_again(here)))
 	again_btn.name = "AgainBtn"
 	buttons.append(again_btn)
 	var skip_btn: Button = _button(vb, tr("Skip tutorial"), func() -> void:

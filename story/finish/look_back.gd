@@ -323,6 +323,11 @@ func _build_sky() -> void:
 	for s: String in [FOUND, TODAY]:
 		var c: Label = Inst.text(tr(s), 22, Inst.CREAM, Inst.strong())
 		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var sb: StyleBoxFlat = Inst.panel(8)  # a planet's ring can run behind it
+		sb.content_margin_left = 18.0
+		sb.content_margin_right = 18.0
+		sb.border_color.a *= 0.4
+		c.add_theme_stylebox_override("normal", sb)
 		c.modulate.a = 0.0
 		_root.add_child(c)
 		_caption.append(c)
@@ -515,8 +520,11 @@ func _light(k: float) -> void:
 	for i: int in _small.size():
 		var on: float = k if i == index else float(Homeward.restored(i))
 		var s: Dictionary = PlanetGlobe.sun_light(_small[i].planet_id)
-		var dim: float = lerpf(0.3, 1.7, on)
-		_small[i].set_sun_colors((s["a"] as Color) * dim, (s["b"] as Color) * dim)
+		var dim: float = lerpf(0.8, 1.8, on)
+		# A globe that stays rust red when green again gets a greener light here (small in the data).
+		var g: Array = ((config().get("planets", {}) as Dictionary).get(_small[i].planet_id, {}) as Dictionary).get("small", [1.0, 1.0, 1.0])
+		var tone: Color = Color.WHITE.lerp(Color(g[0], g[1], g[2]), on)
+		_small[i].set_sun_colors((s["a"] as Color) * dim * tone, (s["b"] as Color) * dim * tone)
 		if i == index:
 			_small[i].set_restoration(k)
 		_small_names[i].add_theme_color_override("font_color", Inst.DIM.lerp(Inst.CREAM, on))
@@ -547,8 +555,8 @@ func _layout() -> void:
 	for v: SubViewport in _views:
 		v.size = Vector2i(px, px)
 	for c: Label in _caption:
-		c.size = Vector2(_column.position.x, 32.0)
-		c.position = Vector2(0.0, minf(centre.y + ball + size.y * 0.055, size.y - 40.0))
+		c.size = c.get_combined_minimum_size()
+		c.position = Vector2(centre.x - c.size.x * 0.5, minf(centre.y + ball + size.y * 0.045, size.y - c.size.y - 10.0))
 
 
 ## How far the change has run (0..1) at second t.
