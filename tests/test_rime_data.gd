@@ -388,21 +388,25 @@ func test_every_base_keeps_its_data_and_gains_a_reason_and_a_hint() -> void:
 
 
 func test_the_card_chain_named_here_is_this_folders() -> void:
-	assert_eq(str(_json("planet.json").get("chain", "")), DIR + "route.json")
+	# The folder's own route.json is the card (core/planet_files.gd); no chain key is needed.
+	assert_true(FileAccess.file_exists(DIR + "route.json"))
+	assert_true(_ids(PlanetSteps.objectives([], PLANET)).has("rime_plow"), "the game reads this folder's card")
 
 
 # --- story.json ---------------------------------------------------------------------------
 
 func test_planet_lines_keep_their_first_line_and_add_to_it() -> void:
 	var mine: Dictionary = _json("story.json")
-	var f := FileAccess.open("res://data/story_arc.json", FileAccess.READ)
-	var arc: Dictionary = ((JSON.parse_string(f.get_as_text()) as Dictionary)["planets"] as Dictionary)[PLANET]
+	# story.json is Rime's whole story block now (it moved here from data/story_arc.json).
+	var arc: Dictionary = mine
+	var first: Dictionary = {"arrive": "Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it.",
+		"leave": "I found the order to drain the heat. It came from the head office on Anvil."}
 	var said: Dictionary = {}
-	assert_false(mine.has("half"), "the keeper's diary gets exactly one reply: the shared line stays (tests/test_story_arc.gd)")
+	assert_eq((mine.get("half", []) as Array).size(), 1, "the keeper's diary gets exactly one reply (tests/test_story_arc.gd)")
 	for k: String in ["arrive", "leave"]:
 		var ls: Array = mine.get(k, [])
 		assert_eq(ls.size(), 2, k + " keeps its line and adds one")
-		assert_eq(str(ls[0]), str(arc[k][0]), k + " keeps its first line word for word")
+		assert_eq(str(ls[0]), str(first[k]), k + " keeps its first line word for word")
 		for l: Variant in ls:
 			_clean(str(l), k)
 			assert_lte(str(l).length(), 100, "%s fits two subtitle bars: %s" % [k, l])
@@ -415,7 +419,7 @@ func test_planet_lines_keep_their_first_line_and_add_to_it() -> void:
 	assert_true(str(arc["question"]).contains("head office"))
 	for k: String in mine:
 		if not k.begins_with("_"):
-			assert_true(k in ["arrive", "leave"], k + " is a key systems/story_arc.gd reads as lines")
+			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave"], k + " is a key systems/story_arc.gd reads")
 
 
 func test_nothing_is_said_twice_across_the_files() -> void:
