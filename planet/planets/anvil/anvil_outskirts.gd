@@ -285,6 +285,11 @@ static func built(piece: String, seed_v: int, restoration: float, far: bool = fa
 	return bt
 
 
+## Whether that look's mesh is already made (built() would not have to build it).
+static func is_built(piece: String, seed_v: int, restoration: float, far: bool = false) -> bool:
+	return _cache.has("%s:%d:%d:%d" % [piece, band(restoration), 1 if far else 0, absi(seed_v) % VARIANTS])
+
+
 static func clear_cache() -> void:
 	_cache.clear()
 	_mats.clear()
@@ -1462,8 +1467,8 @@ static func plan(dist_m: float, seed_v: int, base_r_a: float = 75.0, base_r_b: f
 	var n: int = int((s1 - s0) / LINE_STEP)
 	var lead: float = s0 + ((s1 - s0) - n * LINE_STEP) * 0.5 + LINE_STEP * 0.5
 	var used: Array = []  # [centre: Vector2 (along, side), half: Vector2, yaw]
-	# The ore line, the whole way; one wagon came off about every 200 m.
-	var wagon_every: int = 8
+	# The ore line, the whole way; one wagon came off about every 400 m.
+	var wagon_every: int = 16
 	var wagon_at: int = rng.randi_range(mini(3, n - 1), mini(wagon_every, n) - 1) if n > 2 else -1
 	for k: int in n:
 		var piece: String = "derailed_wagon" if (k - wagon_at) % wagon_every == 0 and k >= wagon_at and wagon_at >= 0 else "ore_rail"
@@ -1617,6 +1622,17 @@ static func _try(out: Array[Dictionary], used: Array, piece: String, along: floa
 	return true
 
 
-## The game's hook (planet/planets/anvil/hooks.gd, core/planet_hooks.gd "outskirts"). Not wired yet.
-static func hook(_host: Node3D, _ctx: Dictionary) -> Node3D:
-	return null
+## The game's hook (planet/planets/anvil/hooks.gd, core/planet_hooks.gd "outskirts"): the land
+## between the bases on the real globe (anvil_outskirts_field.gd), under `host`.
+static func hook(host: Node3D, ctx: Dictionary) -> Node3D:
+	if host == null or ctx.get("grid") == null or ctx.get("terrain") == null or ctx.get("cells") == null:
+		return null
+	var hubs: Array = ctx.get("hubs", [])
+	if hubs.size() < 2:
+		return null
+	var field := AnvilOutskirtsField.new()
+	field.name = "AnvilOutskirts"
+	host.add_child(field)
+	field.setup(ctx)
+	AnvilOutskirtsShots.attach(field, host)
+	return field
