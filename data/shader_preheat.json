@@ -33,6 +33,12 @@
 	],
 	"later_materials": [
 		{
+			"billboard_mode": 1.0,
+			"distance_fade_mode": 1.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0
+		},
+		{
 			"billboard_keep_scale": true,
 			"billboard_mode": 1.0,
 			"depth_draw_mode": 2.0,
@@ -92,6 +98,7 @@
 		"res://art/shaders/ark_hull.gdshader",
 		"res://art/shaders/fauna.gdshader",
 		"res://art/shaders/hologram.gdshader",
+		"res://art/shaders/rain_puddle.gdshader",
 		"res://art/shaders/space_atmosphere.gdshader",
 		"res://art/shaders/space_planet.gdshader",
 		"res://art/shaders/town_turf.gdshader",
