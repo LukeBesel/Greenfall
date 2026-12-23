@@ -242,6 +242,9 @@ func _open_page(id: String) -> void:
 		"robots":
 			so.set_command_view(true)
 		"goals":
+			var story := world.get("objectives") as Objectives
+			if story:
+				story.show_now()
 			so.set_input(false)
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			_goals().set_expanded(true)
@@ -264,6 +267,10 @@ func _close_page(id: String) -> void:
 			so.layers.survey.close_view()
 		"robots":
 			so.set_command_view(false)
+			so.cam.snap()  # at once: the next page may pause the game, with the yard from above behind it
+			var command := world.get_node_or_null("SphereCommand") as SphereCommand
+			if command and command.overlay:
+				command.overlay.hide()
 		"goals":
 			_goals().set_expanded(false)
 			(world.get("hud") as HUD).lower_goals(0.0)

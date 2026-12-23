@@ -1273,13 +1273,15 @@ func _sync_hint() -> void:
 	_first_hint.set_template(controls if keys else "[k]" + tr("Drag to turn the planet. Scroll to zoom.") + "[/k][p]" + controls + "[/p]")
 	if travel_in_map:
 		return
-	var close_key := tr("%s  close") % "{open_globe}"
+	# Among Juno's tabs his button closes it (on a controller the map has no button of its own).
+	var by := "{open_juno}" if JunoHub.inset > 0.0 else "{open_globe}"
+	var close_key := tr("%s  close") % by
 	if _first_hint.visible:
 		_hint.set_template(close_key)
 	elif keys:
 		_hint.set_template(controls + "     " + close_key)
 	else:
-		_hint.set_template(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"))
+		_hint.set_template(tr("[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close").replace("{open_globe}", by))
 	_find_btn.text = "%s   %s" % [tr("Find Lumi"), Settings.glyph("lens_view")]
 
 

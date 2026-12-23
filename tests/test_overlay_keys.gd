@@ -174,6 +174,13 @@ func test_numbers_and_triggers_change_the_page() -> void:
 	await get_tree().process_frame
 	assert_gte(hub._goals().get_global_rect().position.y, JunoHub.inset, "the goal card is under the tabs")
 	hub.go("robots")
+	await get_tree().process_frame
+	hub.go("upgrades")
+	assert_false((_world.get_node("SphereCommand") as SphereCommand).overlay.visible, "nothing of the robots' map stays behind a page that pauses")
+	hub.go("robots")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true((_world.get_node("SphereCommand") as SphereCommand).overlay.visible)
 	hub.step(-1)
 	assert_eq(hub.page, "map", "round the end")
 	hub.close()
