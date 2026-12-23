@@ -620,12 +620,23 @@ func _doc_beat(key: String, wren_key: String) -> void:
 		return
 	if not doc.is_empty() and world.get("doc_view") != null and DisplayServer.get_name() != "headless":
 		_opening_letter = true
-		get_tree().create_timer(3.0, false).timeout.connect(func() -> void:
-			_opening_letter = false
-			if _quiet():
-				world.doc_view.show_doc(doc))
+		get_tree().create_timer(3.0, false).timeout.connect(_when_quiet.bind(_open_letter.bind(doc)))
 	if not doc.is_empty():
 		EventBus.toast.emit(tr("Intercepted: %s") % tr(str(doc.get("title", ""))), "story")
+
+
+func _open_letter(doc: Dictionary) -> void:
+	_opening_letter = false
+	world.doc_view.show_doc(doc)
+
+
+## Calls `then` as soon as nothing else is on screen. What waits here is already saved as given: with
+## one look only, a map or one of Juno's pages open at that moment lost it for good.
+func _when_quiet(then: Callable) -> void:
+	if _quiet():
+		then.call()
+	elif is_inside_tree():
+		get_tree().create_timer(0.5, false).timeout.connect(_when_quiet.bind(then))
 
 
 func _schedule_arrival(k: int) -> void:
@@ -720,8 +731,13 @@ func _arrival_line_done(speaker: String) -> void:
 	elif speaker != "glim":
 		return
 	Subtitles.current.line_done.disconnect(_arrival_line_done)
-	# The memo is already in the Codex. Its optional prompt belongs only to this job.
-	if not _arrival_notice.is_empty() and _quiet() and _pid() == "ochre" and (not task or task.current().get("id") == "ochre_depot"):
+	_when_quiet(_give_arrival_notice)
+
+
+## The memo is already in the Codex. Its optional prompt belongs only to this job.
+func _give_arrival_notice() -> void:
+	var task := world.get("objectives") as Objectives
+	if not _arrival_notice.is_empty() and _pid() == "ochre" and (not task or task.current().get("id") == "ochre_depot"):
 		EventBus.toast.emit(_arrival_notice, "story")
 	_arrival_notice = ""
 
