@@ -41,6 +41,9 @@ var _waiting: bool = false
 var brief_spoken := 0
 ## Dev (tools/intro_preview.gd): no planet here, so the film stops before its first world shot.
 var stage_only: bool = false
+## No sound and no subtitle (story/film_rehearsal.gd).
+var silent: bool = false
+var _log: Dictionary = {}  # _log_frame()
 
 var _cam: Camera3D
 var _prev_cam: Camera3D
@@ -261,7 +264,9 @@ func _prebuild_pod() -> void:
 	if _replay or _placed or not place_pod_fn.is_valid() or (_real_site and is_instance_valid(_real_site)):
 		return
 	var t0: int = Time.get_ticks_usec()
-	place_pod_fn.call()
+	var done: bool = bool(GameState.flags.get("intro_done", false))
+	await place_pod_fn.call()  # across a few frames while the game is still being built
+	GameState.flags["intro_done"] = done  # a pod in the yard counts as landed; the film's has not yet
 	var s: Variant = world.get_meta("orbit_pod", null) if world.has_meta("orbit_pod") else null
 	if s is Node3D and is_instance_valid(s):
 		_real_site = s
@@ -676,6 +681,9 @@ func play() -> void:
 		_waiting = true
 		_set_player_enabled(false)
 		_prebuild_stage()  # [v11film] behind the loading screen: the film's first frame costs nothing
+		ld.hold(self)
+		await _prebuild_pod()
+		ld.release(self)
 		await ld.wait_done()
 		_waiting = false
 	if site_fn.is_valid():  # [orbE]
@@ -772,6 +780,8 @@ func _process(delta: float) -> void:
 			_pose(0.0)
 		return
 	_t += delta
+	if DevHooks.has("intro"):
+		_log_frame()
 	if DevHooks.has("intro-skip-at") and _t >= DevHooks.get_f("intro-skip-at", 0.0):  # dev: tests skip here
 		skip()
 		return
@@ -791,6 +801,25 @@ func _process(delta: float) -> void:
 		_enter(_si + 1, 0.0)
 	_lt = _t - float(_shots[_si]["t0"])
 	_pose(delta)
+
+
+## Dev (--intro): how each shot ran, printed as the next one starts: its pictures, the longest wait
+## between two, and the pipelines the renderer had to make meanwhile.
+func _log_frame() -> void:
+	var now: int = Time.get_ticks_usec()
+	var made: int = 0
+	for k: int in [RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS, RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_MESH,
+			RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SURFACE, RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_DRAW]:
+		made += RenderingServer.get_rendering_info(k)
+	if _log.is_empty():
+		_log = {"si": _si, "at": now, "last": now, "n": 0, "max": 0, "made": made}
+	_log["n"] += 1
+	_log["max"] = maxi(_log["max"], now - int(_log["last"]))
+	_log["last"] = now
+	if int(_log["si"]) != _si:
+		print("[intro] ran %-10s %4d pictures in %5.1f s, longest wait %4d ms, %d pipelines made" % [_shots[int(_log["si"])]["id"], _log["n"],
+			(now - int(_log["at"])) / 1000000.0, int(_log["max"]) / 1000, made - int(_log["made"])])
+		_log = {"si": _si, "at": now, "last": now, "n": 0, "max": 0, "made": made}
 
 
 ## One frame of the current shot: cues, actors, camera, fades.
@@ -1004,6 +1033,8 @@ func _fire_cues(lt: float) -> void:
 
 
 func _snd(name_: String, pitch: float = 1.0, db: float = 0.0, fallback: String = "thud") -> void:
+	if silent:
+		return
 	Audio.film_cue(name_ if Audio.has_sound(name_) else fallback, pitch, db)  # ends with the film on a skip
 
 
@@ -1194,6 +1225,8 @@ func _subs() -> Subtitles:
 
 ## Queue one of lines().
 func _say(key: String) -> void:
+	if silent:
+		return
 	var all: Dictionary = lines()
 	if not all.has(key):
 		return
@@ -1373,7 +1406,8 @@ func _in_ark() -> void:
 	_drive_bed.volume_db = -70
 	_drive_bed.bus = "SFX"
 	add_child(_drive_bed)
-	_drive_bed.play()
+	if not silent:
+		_drive_bed.play()
 
 
 func _run_ark(_lt: float, u: float, _delta: float) -> void:
@@ -1427,7 +1461,8 @@ func _hum(t: float, delta: float) -> void:
 	if _tick("note", 0.64, delta):
 		since = float(_acc["note"])
 		var note := int(_acc.get("melody", 0))
-		Audio.play("beep", PatchModel.SEED_SONG[note % 3], -15.0, 0.0)
+		if not silent:
+			Audio.play("beep", PatchModel.SEED_SONG[note % 3], -15.0, 0.0)
 		_acc["melody"] = note + 1
 	_acc["since"] = since
 	var pulse := seed_response(since)
@@ -2095,6 +2130,8 @@ func _world_state(stage: int) -> void:
 			_pod.add_child(_fire)
 		_ensure_trail()
 		_prebuild_pod()
+		if not _replay and place_pod_fn.is_valid():
+			GameState.flags["intro_done"] = true  # from here a quit leaves the pod in the yard
 		patch.visible = false
 		return
 	if not _placed:
