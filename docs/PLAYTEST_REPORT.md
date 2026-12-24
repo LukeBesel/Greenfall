@@ -1,5 +1,7 @@
 # Playtest report: real Windows laptop
 
+**Newest, 24 December 11:50: `8d898c5f0` PASS on this Windows laptop. `ce28a6d89` (your crash fix on top) is being built here, no verdict yet.**
+
 ## For the next test on this laptop (lead, 22 December 2026)
 
 Test `6c2371a52` or later. Same steps as below, plus:
@@ -12,9 +14,56 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final candidate 8d898c5f0 on Windows (24 December, 10:20, in progress)
+### Final candidate 8d898c5f0 on Windows (24 December, 10:20 to 11:50): PASS
 
-Lucas asked for exactly `8d898c5f0` (`team/final-candidate`): 30 minutes by hand on Low with a new game, save, quit and Continue, and a clear pass or fail. **No verdict yet: the exported Windows build is being made.** The tests of `11dc4597a` below count for the parts that did not change: 8d898c5f0 contains it, and in the game's own code only `autoload/DevHooks.gd` is different.
+**8d898c5f0: PASS on this Windows laptop, on Low.** 30 minutes of play by the game's own clock, by hand, in the exported build: no crash, no freeze, never stuck, no lost progress, no error line. **It is replaced by `ce28a6d89`,** which adds your fix for the crash at Gantry Works; that build is being made here now and gets its own pass or fail.
+
+Exactly `8d898c5f0`, built once with `tools/make_builds.sh` (18 minutes, no failure, checksum right). Real keyboard and mouse, 1280x720 window, charger connected (its plug lost contact in 13 of 645 readings). An empty user folder of its own; the player's own saves were not touched. The game chose Low by itself.
+
+| | 8d898c5f0 | 418a4040f |
+|---|---|---|
+| **First start, empty folder, to the title** | **41.0 s** (window after 3.5 s, first picture after 6.6 s) | 33 to 39 s |
+| Later starts to the title | 33.1 s and 35.2 s | |
+| NEW GAME to the opening film | 45.7 s | 35 to 41 s |
+| CONTINUE to playing | 31.2 s and 32.8 s; 16.1 s when the title was reached from a running game | |
+| **Frame rate, Low (F9)** | **28.0 on average, 11.7 in the slowest 1%** | 24.6 and 8.3 |
+| Longest frame in F9 | 186 ms | 196 ms |
+| Longest stop while loading | 3.5 s, during NEW GAME | 2.6 to 3.0 s |
+
+- **F9 by part:** standing 28, walking in the yard 24, boosting down the street 23, looking at the lake 27, scooping 28, by the big pile 36, map 31.
+- **Freezes: none.** The window answered in every one of 645 readings, about one every 5 s. Longest stop outside loading: 0.36 s.
+- **Errors: none** in the three logs. 6 to 9 warnings each, all "invalid UID" of four art files, harmless.
+- **Memory:** 1.6 to 4.1 GB in play, at most 4.5 GB while a world loads. Least free: 1018 MB of 16 GB, with the laptop's other programs open.
+
+**Saving, by hand: nothing was lost.**
+
+| What was done | After CONTINUE |
+|---|---|
+| Quit from the pause menu, then Quit on the title, game started again | 36 cubes, 9 Parts, chest, task and place: all there |
+| Window closed with its X in the pause menu, 17 of 17 in the chest, game started again | 55 cubes, full chest, hex 24% clean, same spot: all there |
+| Quit from the pause menu, CONTINUE on the title | Juno, repaired a minute before, is there; hex 46% clean |
+
+**Played:** opening film to its end, bench repaired, bin built, bigger chest, a CD found, Level 2, Baler, bales burned, signal tower, WREN's first words, a walk of about 100 m through the town and back with a bale, Juno repaired. Map, goals and Lumi's page open and close.
+
+**The save at Gantry Works on Low, in this build without your fix: no crash so far, 1 of 1.** Loaded from `tests/fixtures/gantry_low`, still running 75 s after the world opened, closed normally, no line `did not unpair`. Two more tries are running. So this crash may not show on every computer; the fix is right to have anyway.
+
+**Found, smallest harm last. None of them holds a player up for good:**
+
+1. **Esc does nothing while the mouse rests on a button that shows a hint.** Seen four times at the workbench, always right after buying something with the mouse: the button turns grey, its hint appears under the resting mouse, and Esc only takes the hint away. Pressing it again and again did not close the page. Moving the mouse, Tab or the Close button work. *Cause, by reading:* Godot's own tooltip, drawn as nothing in `ui/ui_theme.gd:160`, is a popup that takes `ui_cancel` before `_unhandled_input` in `ui/upgrades_screen.gd:629` sees it. Every page with hints that closes in `_unhandled_input` should have it: UNTESTED there.
+2. **Two hints lie on top of each other and can't be read** for a moment when the chest is full for the first time after buying the Baler: "Your chest is full. Press …" (`story/objectives.gd:3656`) and "Nothing here fits. Press …" (`core/pace.gd:303`). The card at the top right says the same, so the player still knows what to do. Picture: `docs/playtest/s8_two_hints.jpg`.
+3. Walking backwards against a house wall puts the camera steeply above Lumi, with a ledge in the picture. Two steps away and it is right again.
+4. The chest can read "18 / 17" for a moment.
+
+**UNTESTED on 8d898c5f0:** Medium and High, a change of the setting while playing, the late game's frame rate (Shift+F9), Alt+F4 in play, shutting Windows down with the game open, the way out (`-- --stuck-loader`). The last one is repeated on `ce28a6d89`.
+
+**Still open in the code, found by reading only, none of them new in this version:**
+
+- The game opened twice on one save: the older window can overwrite the newer progress (`autoload/SaveManager.gd:463`).
+- Windows shutting down with the game open can cost up to about 60 s of play, the time since the last save (`SaveManager.gd:404`).
+- On a 1366x768 screen the lowest rows of the window lie under the taskbar (`project.godot:42`, `autoload/Settings.gd:1055`).
+- A damaged save with two planets loses its Parts; a power cut during the very first save can cost that save.
+- The Locker at a far base first shows a locked page (`ui/locker_panel.gd:50`).
+- A game that restarted itself from a frozen loader has no such protection a second time.
 
 ### Final test of 11dc4597a, the joined version (24 December, replaced by 8d898c5f0)
 
@@ -24,7 +73,7 @@ Your new order is read (`team/lead` 0598a8f84). The exported Windows build of `1
 |---|---|---|
 | 1 | Save, quit, continue | **done by script, works** |
 | 2 | First starts | **45 of 45 good** in 46 minutes, then stopped for 8d898c5f0 |
-| 3 | The way out | **seen once for real, works**; `--stuck-loader` not run yet |
+| 3 | The way out | **restarts itself, but skips the title**; to be repeated on 8d898c5f0 |
 | 4 | 30 minutes by hand on Low, frame rate | on 8d898c5f0 instead |
 | 5 | Two open results of `team/playtest-saves` | the 48 test files are done, two real windows are open |
 
@@ -54,8 +103,10 @@ Your new order is read (`team/lead` 0598a8f84). The exported Windows build of `1
 
 Time from the start of the program to the line `scripts ready`. The charger's plug lost its contact in 12 of the 45, that made no difference. Not done: the full two hours, because the order changed to 8d898c5f0.
 
-**Part 3, the way out: seen for real, it works.** `--stuck-loader` itself was not run yet. The 46th start was on its first picture when the laptop went to sleep at 02:16. When it woke at 10:05 the log said `the loader stands still: starting again without the picture`, the game closed, and a new one opened by itself right away. It loaded the world to the end (51 s, longest stop 1.0 s) and one game was left.
+**Part 3, the way out: the game frees itself, but in 11dc4597a it does not come back to the title.** Two cases, both with a new, empty user folder:
 
+- **`-- --stuck-loader`** (10:07): 192 s after the start the log said `the loader stands still: starting again without the picture`. The first game closed, a second one opened by itself, only one was left, no error line. **But it skipped the title and began a new game with its opening film.** 8d898c5f0 says it repairs this ("After starting itself again the game shows the title"): to be repeated there.
+- **For real:** the 46th first start was on its first picture when the laptop went to sleep at 02:16. When it woke at 10:05 the same line came, the game closed, a new one opened right away and loaded the world to the end (51 s, longest stop 1.0 s; this start had `--orbit`, so no title was expected).
 - So the watch counts the time asleep as standing still. A player who closes the lid during the first loading picture gets one restart after opening it. Nothing is lost by it, because no game is loaded yet.
 - The new game writes to `logs/godot.log` in the user folder, not to the file named with `--log-file`.
 
