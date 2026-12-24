@@ -31,6 +31,9 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | 384 | the rest of the save work. Needs a check on Windows |
 | 390 | the starting radio holds the main theme |
 | 391 | the crash on Low while a save at Gantry Works loads. Also meant for the final version |
+| 392 | the bin's sign goes with its lamp post, a readable yellow line over Lumi |
+| 393 | bales sold before the first save no longer look like a damaged save. Lumi's own bales on a robot's back were a second cause, put right here |
+| 394 | a round lamp over each robot |
 
 Rule from 391: never write `node.layers = x` or `lamp.light_cull_mask = x` on something that already stands in the world. Use `LiveLayers` (`art/live_layers.gd`), or the engine crashes later.
 
