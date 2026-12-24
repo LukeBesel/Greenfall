@@ -3663,11 +3663,13 @@ var _full_float_t: float = 0.0
 var full_floats: int = 0
 
 
-## The one "chest is full" text over Lumi's head. False when one is still up.
+## The one "chest is full" text over Lumi's head. False when one is still up, or the scoop's own
+## line about it (Pace.press_hint).
 func _float_full(p: Node3D, line: String) -> bool:
-	if _full_float_t > 0.0:
+	if _full_float_t > 0.0 or Pace.line_showing(Pace.press_line_at):
 		return false
 	_full_float_t = FULL_FLOAT_GAP_S
+	Pace.full_line_at = Time.get_ticks_msec()
 	full_floats += 1
 	Vfx.float_text(p.global_position + OrbitUp.up(p.global_position) * 2.0, line, Color(1.0, 0.86, 0.45), 0.55, 0.6)
 	return true

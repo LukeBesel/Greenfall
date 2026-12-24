@@ -294,12 +294,24 @@ static func liftable_near(field: HexField, at: Vector3, r: float) -> bool:
 	return false
 
 
+## When a line about the full chest last floated over Lumi (ms): "Nothing here fits" (press_hint) and
+## "Your chest is full" (Objectives._float_full). Both came up in the same frame, printed on each other:
+## each now waits until the other one has left the screen.
+static var press_line_at: int = -10000
+static var full_line_at: int = -10000
+
+
+static func line_showing(at: int) -> bool:
+	return Time.get_ticks_msec() - at < int(Vfx.LINE_S * 1000.0)
+
+
 ## The prompt for that state: shown (at most every few seconds) when the scoop finds nothing.
 static func press_hint(patch: Node3D, field: HexField) -> bool:
 	var now: int = Time.get_ticks_msec()
-	if now - _hint_t < 4000 or not press_ready(patch, field):
+	if now - _hint_t < 4000 or line_showing(full_line_at) or not press_ready(patch, field):
 		return false
 	_hint_t = now
+	press_line_at = now
 	Vfx.float_text(patch.global_position + patch.call("up") * 1.9, TranslationServer.translate("Nothing here fits. Press [%s] to make a bale.") % Settings.bale_prompt(), Color(0.85, 1.0, 0.7), 0.4, 0.8)
 	Audio.play("ding", 1.2, -12.0)
 	return true

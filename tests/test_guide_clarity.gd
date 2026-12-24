@@ -555,6 +555,50 @@ func test_full_chest_text_floats_once() -> void:
 	assert_true(o._float_full(at, "Your chest is full."))
 
 
+## Lines floated since index `i0` of the pool.
+func _floated(i0: int) -> int:
+	return wrapi(Vfx._text_idx - i0, 0, Vfx._texts.size())
+
+
+func _line_gone() -> void:
+	var until: int = Time.get_ticks_msec() + int(Vfx.LINE_S * 1000.0) + 200
+	while Time.get_ticks_msec() < until:
+		await get_tree().process_frame
+
+
+func test_full_chest_text_and_the_scoop_hint_take_turns() -> void:
+	var saved := GameState.upgrades
+	var hint_t := Pace._hint_t
+	GameState.upgrades = {Pace.UP_BALER: 1}
+	var w: World = _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	lumi.compartment.fill = lumi.capacity()
+	var o: Objectives = _objectives(w, [])
+	Pace._hint_t = -5000
+	assert_true(Pace.press_ready(lumi, null), "the scoop has its own line for a full chest")
+	var i0: int = Vfx._text_idx
+	o._bale_reminder(0.1)
+	var hinted: bool = Pace.press_hint(lumi, null)  # the same frame
+	assert_eq(_floated(i0), 1, "both true at once: one line over Lumi")
+	assert_eq(o.full_floats, 1)
+	assert_false(hinted)
+	await _line_gone()
+	assert_true(Pace.press_hint(lumi, null), "the scoop's hint comes once the line is gone")
+	assert_eq(_floated(i0), 2)
+	o._full_float_t = 0.0
+	o._bale_nag_t = 0.0
+	o._bale_reminder(0.1)
+	assert_eq(_floated(i0), 2, "the other way round: the reminder waits for the hint")
+	await _line_gone()
+	o._bale_nag_t = 0.0
+	o._bale_reminder(0.1)
+	assert_eq(_floated(i0), 3, "and comes back later")
+	Pace._hint_t = hint_t
+	GameState.upgrades = saved
+
+
 # --- A4: a far base's wake ---------------------------------------------------------------------------
 
 func test_wake_is_one_line_and_one_sound() -> void:
