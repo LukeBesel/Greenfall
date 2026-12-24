@@ -838,11 +838,14 @@ func _room_for_debris(p: Vector3, radius: float) -> bool:
 	return true
 
 
+func _ice_spot(bb: AABB) -> void:
+	ice_spots.append(Vector3(bb.get_center().x, bb.get_center().z, (bb.size.x + bb.size.z) * 0.21))
+
+
 func _ice_add(group: String, mesh: Mesh, xf: Transform3D, mat: Material) -> void:
 	_ice_bounds.append(xf * mesh.get_aabb())
 	if group == "always":
-		var bb: AABB = _ice_bounds[-1]
-		ice_spots.append(Vector3(bb.get_center().x, bb.get_center().z, (bb.size.x + bb.size.z) * 0.21))
+		_ice_spot(_ice_bounds[-1])
 	if not _ice_b.has(group):
 		_ice_b[group] = PropBatch.Batch.new()
 	(_ice_b[group] as PropBatch.Batch).add(mesh, xf, mat)
@@ -911,6 +914,7 @@ func _set_ice(yielding: bool = false) -> void:
 					foot = foot.expand(Vector2(q.x, q.z))
 				grounds.append([turn, foot])
 		(_ice_b["always"] as PropBatch.Batch).add(piece[0], xf, piece[2])
+		_ice_spot(xf * (piece[0] as Mesh).get_aabb())
 	_laid_ice.clear()
 	if grounds.is_empty():
 		body.free()

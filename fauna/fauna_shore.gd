@@ -12,11 +12,11 @@ const DEEP_M: float = 0.2  # no lower than this under the land: that is where th
 static var _job: SphereChunkJob  # the ground's own sums, so the two never differ
 
 
-## 0 dry land .. 1 open water. (0 on the flat game.)
+## 0 dry land .. 1 open water. (On the flat game a cell is one or the other.)
 static func wet(fa: Fauna, p: Vector3) -> float:
 	var f: SphereField = fa.world.field as SphereField
 	if f == null:
-		return 0.0
+		return 1.0 if fa.world.field.is_water(fa._hex_at(p)) else 0.0
 	if _job == null or _job.grid != f.grid or _job.terrain != f.terrain:
 		var g: Variant = fa.world.get("orbit").get("globe") if fa.world.get("orbit") != null else null
 		_job = SphereChunkJob.new()
@@ -36,6 +36,8 @@ static func low(fa: Fauna, p: Vector3, w: float = -1.0) -> float:
 	var at: float = w if w >= 0.0 else wet(fa, p)
 	if at < 0.35:
 		return 0.0
+	if not fa._globe:
+		return -0.6
 	var gy: float = fa._land_y(p)  # (_ground_y already follows the bank)
 	var w3: World3D = fa.get_world_3d() if fa.is_inside_tree() else null
 	if w3 != null and w3.direct_space_state != null:

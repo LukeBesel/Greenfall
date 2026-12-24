@@ -273,6 +273,7 @@ func test_one_that_comes_to_look_does_not_bolt_on_the_way() -> void:
 		var fa := _fauna()
 		var life: Dictionary = (FaunaRules.def(sp)["life"] as Dictionary).duplicate()
 		life["watch"] = 1.0
+		life["nap"] = 0.0
 		var a := _animal(fa, sp, Vector3(-4, 0, 0), life)
 		fa._lumi_pos = Vector3(5, 0, 0)
 		fa._still_t = 10.0
@@ -443,8 +444,9 @@ func test_a_skinned_animal_rises_smoothly() -> void:
 	a.act = "sleep"
 	_run(fa, 5.0)
 	fa._drive_rig(a, Transform3D(Basis.IDENTITY, a.pos), 0.05)
+	assert_ne(FaunaLife.lying(fa, a), "", "it lies down with its own action, not by sinking into the ground")
 	var low: float = a.rig.position.y
-	assert_lt(low, a.pos.y - 0.3, "lying down")
+	assert_almost_eq(low, a.pos.y, 0.02)
 	fa._night = 0.0
 	_run(fa, 0.05)
 	fa._drive_rig(a, Transform3D(Basis.IDENTITY, a.pos), 0.05)

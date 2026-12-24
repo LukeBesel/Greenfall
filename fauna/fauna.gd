@@ -518,6 +518,8 @@ func _hex_c(h: int) -> Vector3:
 
 ## The land's own height on the globe, without the slope of a shore (that one is in _ground_y).
 func _land_y(p: Vector3) -> float:
+	if not _globe:
+		return _ground_y(p)
 	return to_local((world.field as SphereField).terrain.ground(to_global(p).normalized())).y
 
 

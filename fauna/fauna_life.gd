@@ -431,12 +431,12 @@ static func water_spot(fa: Fauna, a: Fauna.Animal) -> Vector3:
 
 static func _path_ok(fa: Fauna, a: Fauna.Animal, to: Vector3) -> bool:
 	var f: HexField = fa.world.field
-	if (not FaunaRules.spot_ok(f, fa._w(to), 0.3) and not FaunaShore.beach(fa, to)) or not fa.spot_free(to, a.sp, a.kind, a, a.size):
+	if (not FaunaRules.spot_ok(f, fa._w(to), 0.3) and not FaunaShore.beach(fa, to)) or fa._in_water(to) or not fa.spot_free(to, a.sp, a.kind, a, a.size):
 		return false
 	var n: int = maxi(1, int(a.pos.distance_to(to) / 1.2))
 	for i: int in range(1, n + 1):
 		var p: Vector3 = a.pos.lerp(to, float(i) / n)
-		if (not FaunaRules.spot_ok(f, fa._w(p), 0.25) and not FaunaShore.beach(fa, p)) or fa._props_blocked(p, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.7):
+		if (not FaunaRules.spot_ok(f, fa._w(p), 0.25) and not FaunaShore.beach(fa, p)) or fa._in_water(p) or fa._props_blocked(p, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.7):
 			return false
 	return true
 
