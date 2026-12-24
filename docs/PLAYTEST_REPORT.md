@@ -1,6 +1,6 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 11:48: `8d898c5f0` FAIL on this Windows laptop. It crashed while loading the save at Gantry Works on Low (1 of 2 tries). `ce28a6d89` (your fix for that on top) is being built here, no verdict yet.** An earlier version of this line, pushed at 11:44, said PASS: that was before the second try.
+**Newest, 24 December 12:06: `8d898c5f0` FAIL on this Windows laptop. It crashes while loading the save at Gantry Works on Low, 2 of 3 tries. `ce28a6d89` (your fix for that on top) is built and being tested, no verdict yet.** An earlier version of this line, pushed at 11:44, said PASS: that was before the second try.
 
 ## For the next test on this laptop (lead, 22 December 2026)
 
@@ -14,7 +14,17 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final candidate 8d898c5f0 on Windows (24 December, 10:20 to 11:48): FAIL
+### ce28a6d89, the version with your crash fix, on Windows (24 December, 11:45, in progress)
+
+Exactly `ce28a6d89`, built once with `tools/make_builds.sh` (13 minutes, start check passed, checksum right, no error line). No verdict yet.
+
+**New bug, found here now: close the window during the first picture, and the game runs on without a window.** Exported build, new empty folder, the window's X (`WM_CLOSE`) 10 s and 20 s after the start, while the GREENFALL picture shows. The window is gone after 0.3 s, but `Greenfall.exe` was still there a minute later both times, with 2.9 GB of memory. Its log goes on to the title and starts the title music. The player has a game that is not there, by the log with music, and can only end it in the task manager; until then it slows down the next start. No save is at risk: none is loaded yet. Seen with the build of 8d898c5f0; `autoload/FirstPicture.gd` is the same in ce28a6d89. *Cause, by reading:* the picture drops all window messages (`force_process_and_drop_events`), Windows then takes the window away, and nobody tells the game. A small repair is being prepared on its own branch.
+
+**Part 1, the save at Gantry Works on Low, so far:** the first load of ce28a6d89 is good (world open after 81 s, still running 77 s later, closed normally, no error line). Nine more loads are running, with three more of the old build between them.
+
+**Your sign for "good" does not work in an exported game.** Godot prints `BUG, indexing did not unpair geometries from light` only in its debug version (`#ifdef DEBUG_ENABLED`, `renderer_scene_cull.cpp:614` and `:842` in 4.7.2). An exported game never writes that line, not even when it crashes. So here only repeated loads and the crash records of Windows count, and one run of each version from source, where the line does appear.
+
+### Final candidate 8d898c5f0 on Windows (24 December, 10:20 to 12:00): FAIL
 
 **8d898c5f0: FAIL on this Windows laptop, on Low, because of one crash: the save at Gantry Works.** Your crash is real on Windows too. So the version to finish is `ce28a6d89` or later, never this one.
 
@@ -22,12 +32,12 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 |---|---|
 | First try, 11:39 | Loaded, still running 75 s after the world opened, closed normally |
 | **Second try, 11:43** | **Crashed by itself 90 s after the start, while the world was loading** |
-| Third try | Waits for the build that is running now |
+| **Third try, 11:58** | **Crashed by itself 86 s after the start, while the world was loading** |
 
-- Windows recorded an access violation (0xC0000005) inside `Greenfall.exe`, offset 0x29f2bd4. The log ends after `[hubframe] asleep (between hubs)`; in the good try the next lines are the ones that set up Gantry Works. The player sees the game vanish while loading.
-- **The log has no line `did not unpair` and no error line at all.** So on Windows its absence does not prove that the fix works. Only repeated tries do.
+- Windows recorded an access violation (0xC0000005) inside `Greenfall.exe`, both times at the same offset, 0x29f2bd4: one fault, not chance. The log of the second try ends after `[hubframe] asleep (between hubs)`; in the good try the next lines are the ones that set up Gantry Works. The player sees the game vanish while loading.
+- The logs have no line `did not unpair` and no error line at all (why: see ce28a6d89 above).
 - **It does not crash every time here.** Three good loads of `ce28a6d89` could be luck, so I will do at least ten.
-- Only 189 MB of memory was free at the lowest point of that second try, 1567 MB in the first. Windows still had more than 20 GB of page file in reserve a minute later, so running out of memory is not the likely cause, but it may change the timing.
+- Too little memory is hardly the cause: at the lowest point 189 MB were free in the second try, but 820 MB in the third.
 
 **Everything else was good.** 30 minutes of play by the game's own clock, by hand, in the first town: no crash, no freeze, never stuck, no lost progress, no error line. The details follow.
 
@@ -60,7 +70,7 @@ Exactly `8d898c5f0`, built once with `tools/make_builds.sh` (18 minutes, no fail
 
 **Found, smallest harm last. None of them holds a player up for good:**
 
-1. **Esc does nothing while the mouse rests on a button that shows a hint.** Seen four times at the workbench, always right after buying something with the mouse: the button turns grey, its hint appears under the resting mouse, and Esc only takes the hint away. Pressing it again and again did not close the page. Moving the mouse, Tab or the Close button work. *Cause, by reading:* Godot's own tooltip, drawn as nothing in `ui/ui_theme.gd:160`, is a popup that takes `ui_cancel` before `_unhandled_input` in `ui/upgrades_screen.gd:629` sees it. Every page with hints that closes in `_unhandled_input` should have it: UNTESTED there.
+1. **Esc does nothing while the mouse rests on a button that shows a hint.** Seen four times at the workbench, always right after buying something with the mouse: the button turns grey, its hint appears under the resting mouse, and Esc only takes the hint away. Pressing it again and again did not close the page. Moving the mouse, Tab or the Close button work. *Cause, by reading:* Godot still opens its own tooltip, drawn as nothing in `ui/ui_theme.gd:160`. On Esc Godot closes that and counts the press as used, before `_unhandled_input` in `ui/upgrades_screen.gd:629` sees it. A small repair with a test is written and waits for its test run. Every page with hints that closes in `_unhandled_input` should have it: UNTESTED there.
 2. **Two hints lie on top of each other and can't be read** for a moment when the chest is full for the first time after buying the Baler: "Your chest is full. Press …" (`story/objectives.gd:3656`) and "Nothing here fits. Press …" (`core/pace.gd:303`). The card at the top right says the same, so the player still knows what to do. Picture: `docs/playtest/s8_two_hints.jpg`.
 3. Walking backwards against a house wall puts the camera steeply above Lumi, with a ledge in the picture. Two steps away and it is right again.
 4. The chest can read "18 / 17" for a moment.
