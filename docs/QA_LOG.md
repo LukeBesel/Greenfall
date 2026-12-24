@@ -9,13 +9,13 @@ One save on `78f636347` (batch twenty-six), from the opening on Verdance through
 | Verdance, opening to the flight to Ochre | done at minute 129 |
 | Ochre until Tidewell opens | done at minute 204 |
 | Tidewell until Rime opens | done at minute 236, 31% clean |
-| Rime until Anvil opens | done at minute 211, 17% clean; about 27 of these minutes were the test player standing still (below) |
+| Rime until Anvil opens | done at minute 211, 17% clean; about 40 of these minutes were the test player standing still (below) |
 | Anvil, all 19 bases and the home light | done at minute 225, 26% clean |
 | Anvil's Museum | built |
 | Last cleaning, in the order Anvil, Rime, Tidewell, Ochre, Verdance | each reached 100%, played its finish and stayed at 100% after Continue |
 | Flight home, film, credits, free play, Continue | works, all five planets still at 100% |
 
-**STAGED:** most of the last cleaning was handed over by the script, all but one block per planet, which Lumi cleaned with the scoop. On Ochre nothing was handed over: its crews had finished it while Lumi was away. The run was stopped and continued between all steps, twice by stopping the program in the middle of play.
+**STAGED:** the ground still dirty before the last cleaning was handed over by the script, all but one block per planet, which Lumi cleaned with the scoop: 74% of Anvil, 39% of Rime, 38% of Verdance and 12% of Tidewell. On Ochre nothing was handed over: its crews had finished it while Lumi was away. The run was stopped and continued between all steps, twice by stopping the program in the middle of play.
 
 **The tools from later planets, on `08de3fc22`.** Rime counts no further than 80% without Anvil's Heat Core, Tidewell no further than 75% and 90% without the Cryo Beacon and the Heat Core. With tools really earned, both reached 100%, played their finish and stayed at 100% after Continue. It was tried in both orders: Rime cleaned after the core was found, and Rime's ground clean before it (the count waited at 80%, and the finish began on landing with the core, also after the program was stopped in the middle of the finish). The ground was handed over here too. The game says once why the count stops, and the card says "Fly to Anvil". The bar at the top shows the ground, so it can read 100% while the map says 80% restored.
 
