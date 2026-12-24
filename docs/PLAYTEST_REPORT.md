@@ -12,12 +12,13 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### STOP: on Windows no save is written in the newest version (23 December, 22:05)
+### STOP: on Windows a new player cannot start the newest version, and no save is written (23 December, 22:15)
 
 **Please don't release or hand out f4181369, or `team/lead` d7fcb7a6b, for Windows. Every save fails there, each time.** One line repairs it.
 
 - **What happens:** the save is written as `slot_0.save.tmp`, but it never becomes `slot_0.save`. `SaveManager.write_dict` returns "not saved". The same goes for the profile file and every other file written that way.
-- **What the player sees, by the code:** "The game could not be saved. Check for free disk space." at every save, with plenty of space free. Continue probably still finds the newest game, because it also reads the `.tmp` file. Whatever waits for a successful save, a flight to another planet for one, may not go on. **Not seen in the game yet;** that is being tried next.
+- **Seen in the finished Windows game (f4181369, exported build, 22:08):** with an empty save folder the title came up, NEW GAME was called, and nothing happened. The loading screen did not come within 15 seconds. The code says why: NEW GAME writes the new profile first (`CradleMode.reset_all`) and stops when that fails. A click on the title's button does nothing; in the box that asks for the name the line "The game could not be saved. Check for free disk space." shows up. This start was made by a script that calls the title's own function, not by a hand on the mouse.
+- **With an older game, by the code, not seen yet:** the same line at every save, and at closing the window the question whether to quit without saving. Continue probably finds the newest game, because it also reads the `.tmp` file.
 - **Since when:** commit c4f8c5804 ("a write cut by a full disk never replaces the good save"), 23 December 17:22. 4d873be9 and 418a4040f are fine.
 - **Why the lead's tests don't show it:** the new code keeps the checked file open until the function ends. Linux renames an open file, Windows refuses.
 
