@@ -79,7 +79,7 @@ func _until(cond: Callable, s: float) -> bool:
 	return true
 
 
-func _pass(s: float) -> void:
+func _let_time_pass(s: float) -> void:
 	await _until(func() -> bool: return false, s)
 
 
@@ -105,14 +105,14 @@ func test_the_document_opens_once_the_page_is_closed() -> void:
 	w.screen = true
 	d._opening_letter = true
 	d.call("_when_quiet", Callable(d, "_open_letter").bind(doc))
-	await _pass(1.2)
+	await _let_time_pass(1.2)
 	assert_false(w.doc_view.is_open, "not over a page")
 	assert_true(d._opening_letter, "still to come: the radio line after it waits")
 	w.screen = false
 	assert_true(await _until(func() -> bool: return w.doc_view.is_open, 10.0), "it opens once the page is closed")
 	assert_false(d._opening_letter)
 	w.doc_view.close_doc()
-	await _pass(1.2)
+	await _let_time_pass(1.2)
 	assert_false(w.doc_view.is_open, "and only once")
 
 
@@ -121,11 +121,11 @@ func test_the_notice_comes_once_the_page_is_closed() -> void:
 	var w: World = d.world
 	w.screen = true
 	_turn_of_the_notice(d)
-	await _pass(1.2)
+	await _let_time_pass(1.2)
 	assert_eq(_seen.size(), 0, "not over a page")
 	w.screen = false
 	assert_true(await _until(func() -> bool: return not _seen.is_empty(), 10.0), "it comes once the page is closed")
-	await _pass(1.2)
+	await _let_time_pass(1.2)
 	assert_eq(_seen.size(), 1, "and only once")
 
 
@@ -136,6 +136,6 @@ func test_a_notice_whose_job_was_done_meanwhile_stays_away() -> void:
 	_turn_of_the_notice(d)
 	(w.objectives as Job).job = "hub_fly_2"
 	w.screen = false
-	await _pass(1.2)
+	await _let_time_pass(1.2)
 	assert_eq(_seen.size(), 0)
 	assert_eq(d._arrival_notice, "", "and it is not kept for later")
