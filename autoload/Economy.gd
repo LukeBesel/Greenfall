@@ -432,7 +432,7 @@ func part_type(idx: int) -> Dictionary:
 
 
 ## A robot's effective stat: fleet upgrades x tier multiplier x part-rarity bonus.
-const _TIER_STATS: Array[String] = ["speed", "scoop_rate", "capacity", "efficiency"]  # [health] no per-call array
+const _TIER_STATS: Array[String] = ["speed", "scoop_rate", "work_rate", "capacity", "efficiency"]  # [health] no per-call array; work_rate: searching, planting, watering
 
 
 func robot_stat(type_id: String, stat_id: String, tier: int = 0, rarity_bonus: float = 0.0, levels: Variant = null) -> float:

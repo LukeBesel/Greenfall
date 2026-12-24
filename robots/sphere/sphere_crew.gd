@@ -2637,6 +2637,7 @@ func _tick(delta: float) -> void:
 		if _focus_dist(unit_dir(u)) > DEMOTE_M:
 			_demote(u)
 		else:
+			(u["bot"] as SphereBot).charge = Outposts.charge_mult(u["bot"], world, delta)
 			_think(u, delta)
 			_float(u, delta)
 			_update_centre(u)

@@ -394,6 +394,27 @@ func test_recharge_pad_speeds_up_robots() -> void:
 	assert_eq(Outposts.charge_mult(bot, w, 0.1), 1.0, "spent")
 
 
+## The pad's promise held only for the flat game's robots: the crews on the globe never asked it.
+func test_a_charged_crew_robot_drives_faster() -> void:
+	var way: Array[float] = []
+	for charge: float in [1.0, 1.4]:
+		var b := SphereBot.new()
+		b.surface = SphereSurface.new()
+		b.surface.radius = 500.0
+		b.avoid_static = false
+		add_child_autofree(b)
+		b.set_physics_process(false)
+		b.dir = Vector3.UP
+		b.heading = Vector3.FORWARD
+		b.speed = 3.0
+		b.charge = charge
+		b.goal = Vector3(0, 1, -0.2).normalized()
+		for i: int in 120:
+			b.step(1.0 / 60.0)
+		way.append(b.dir.angle_to(Vector3.UP) * 500.0)
+	assert_almost_eq(way[1] / way[0], 1.4, 0.05)
+
+
 func test_levels_persist_into_a_new_district_load() -> void:
 	var w: FakeWorld = _world()
 	w.outposts.repair(1, false, true)

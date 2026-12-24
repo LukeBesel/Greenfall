@@ -297,7 +297,7 @@ func test_finale_redirect_rule() -> void:
 	Homeward.state()["answered"] = true
 	assert_true(Homeward.redirect_finale(null, false), "before the ending the Cradle finale never plays")
 	Homeward.state()["done"] = true
-	assert_false(Homeward.redirect_finale(null, false), "after Homecoming every world keeps its finale")
+	assert_true(Homeward.redirect_finale(null, false), "after the true ending the old finale stays away; a planet has its own film at 100%")
 
 
 func test_binary_suns_scale_with_distance() -> void:

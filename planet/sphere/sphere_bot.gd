@@ -26,6 +26,7 @@ var graph: Object
 var dir := Vector3.UP
 var heading := Vector3.FORWARD
 var speed: float = 3.2
+var charge: float = 1.0  # on top of it, after a Recharge Pad (automation/outposts.gd charge_mult)
 var turn_rate: float = 3.5
 var body_radius: float = 0.7
 var hover: float = 0.0
@@ -158,7 +159,7 @@ func step(delta: float) -> void:
 			if not path.is_empty() and d_m < 6.0:
 				aim = SphereMath.slerp_safe(goal, path[0], clampf(1.0 - d_m / 6.0, 0.0, 1.0) * 0.5)
 			desired = SphereSteer.seek(dir, aim, heading)
-			spd = speed * (SphereSteer.arrive(d_m, stop_m, 2.0) if path.is_empty() else 1.0)
+			spd = speed * charge * (SphereSteer.arrive(d_m, stop_m, 2.0) if path.is_empty() else 1.0)
 			if path.is_empty():
 				# The turning circle (speed / turn_rate) must fit in the gap left, or a fast robot (a
 				# Haul Bug with its speed upgrades) circles a goal beside it and never gets there.
@@ -267,12 +268,12 @@ func step(delta: float) -> void:
 func _follow_span(distance: float, delta: float) -> void:
 	if distance > 0.001:
 		heading = SphereMath.heading_to(dir, goal, heading)
-	moving_speed = speed
-	if distance <= speed * delta:
+	moving_speed = speed * charge
+	if distance <= moving_speed * delta:
 		dir = goal
 		goal = path.pop_front() if not path.is_empty() else Vector3.ZERO
 	else:
-		dir = SphereMath.advance(dir, heading, speed * delta / surface.radius)[0]
+		dir = SphereMath.advance(dir, heading, moving_speed * delta / surface.radius)[0]
 	heading = SphereMath.tangent_dir(heading, dir)
 	_desired_s = heading
 	_apply_transform(delta)

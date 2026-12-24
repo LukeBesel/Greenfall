@@ -456,3 +456,11 @@ func test_the_landing_pays_what_the_map_promised(pid: String = use_parameters(OT
 	assert_gt(float(said["units"]), 0.0)
 	assert_almost_eq(float(paid["units"]), float(said["units"]), 0.01, pid)
 	assert_almost_eq(float(paid["cubes"]), float(said["cubes"]), 0.01, pid)
+
+
+## The shop sells higher levels of these three as faster workers too; only their driving got faster.
+func test_searching_planting_and_watering_speed_up_with_the_tier() -> void:
+	for id: String in ["finder", "seedling", "drip"]:
+		for tier: int in Economy.robot_tiers.size():
+			assert_almost_eq(Economy.robot_stat(id, "work_rate", tier) / Economy.robot_stat(id, "work_rate", 0),
+				float(Economy.robot_tiers[tier]["mult"]), 0.001, "%s Mk %d" % [id, tier + 1])
