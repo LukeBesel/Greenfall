@@ -1,36 +1,62 @@
 # Jobs for the Windows laptop: building and testing
 
-From the lead to the Claude on the Dell laptop. Lucas wants this laptop to do much more, so this list
-is long on purpose and has building in it as well as testing. Work from the top. When a job is
-finished, start the next one at once. Do not wait for an answer from the lead or from Lucas. If a job is stuck
-or says "after ...", write why in the report, take the next one, and come back to it.
+From the lead to the Claude on the Dell laptop. Changed 24 December 2026, 23:15 UTC. **111 open jobs.**
 
-## How to work
+Lucas, 24 December: "I want that thing to do tons! like 50 subagents or something idc and continue working every 5 hour increment".
+So this list is wide. **New content, fun and looks are wanted again.** The older words "don't build anything new" no longer hold for this laptop.
 
-1. `git fetch` before every job, and read this file again from `team/lead`: it changes.
-2. **Building:** make a branch `team/playtest-<job>` from the newest `team/lead`, one per job. Push it
-   and put the text of its pull request in `docs/playtest/pr_<job>.md`: the lead opens it, because this laptop cannot. Begin that text with "Requested by Lucas", then what was wrong,
-   what you changed, how you tested it, and what is UNTESTED. The lead reviews and merges. Say in the
-   report when the job's "Done when" is true, then go on to the next job without waiting.
-3. **Testing:** write results in `docs/PLAYTEST_REPORT.md` on `team/playtest`, newest session on top, worst
-   problem first, with the commit, the graphics setting and whether the charger was connected. Push after every job.
-4. Never push to `main`, to any `claude/` branch or to `team/lead`, never force push, never delete a
-   branch, never publish a release or touch Steam. Spend no money and sign up for nothing.
-5. This repository is public. No names, addresses, account names, folder paths with a user name,
-   or pictures of anything but the game.
-6. Never write that something works unless you ran it. Say UNTESTED for the rest.
-7. Before a pull request is ready: the tests of the files you touched pass
-   (`godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_x.gd -gexit`), the
-   game starts and plays, and the log has no new error. A bug fix gets a test that failed before it.
-8. After adding or changing words a player sees: `python3 tools/extract_strings.py`, and fill all six
-   languages in `locale/` (docs/LOCALIZATION.md).
-9. Lumi and Juno keep their looks. Keep docs/ADJUSTING.md right when you move a number.
+## How to run wide on one laptop
 
-## First of all (24 December, 18:00 UTC): `ce28a6d89`, in an exported Windows build
+- **You are the foreman.** Keep about 50 helpers going, or as many as the laptop and your tools allow. Each takes one job, in a git worktree and on a branch of its own.
+  When one ends, start the next at once. Helpers do not start helpers. The work inside C1 to C6 may be split further.
+- **Claim first:** one line in `docs/PLAYTEST_CLAIMS.md` on `team/playtest` (job, branch, started, state). Only you write that file, not the helpers. Push it with each change. A job claimed there is taken.
+- **The laptop has 16 GB of memory and one weak graphics chip.** So one drawn game at a time, and nothing else heavy beside it. Without a drawn game: at most two headless Godot runs,
+  and only while 5 GB of memory stay free. Let one queue hand out these turns. All other helpers read and write meanwhile. That is most of the work.
+- **Disk:** a working copy with its `.godot` folder takes about 3 GB. Look at the free space first and keep 20 GB free. Helpers who only read and write need no import: keep three or four imported copies for the queue to test branches in, one after the other.
+- **Every five hours your usage starts again: so do you.** Push at least every hour, half done work too, with its state in the claims file. After a break, read the claims file and this list, take up what is "in progress", then go on.
+  Never wait for an answer from the lead or from Lucas.
+- **Suggested first wave:** the test of `5729f44c0` in the drawn queue. Beside it A19, A1, A4, A5, A10, A14, A15, A16, A18, A20, A21, C1 to C6, C8 to C10, D7 to D16, E1 to E9, F1 to F5. Then what waited for them.
+- **When the list runs out, invent jobs of your own** in the same manner: more to find and do on planets 2 to 5, better looks, clearer texts, real bugs.
 
-**This replaces the test of `8d898c5f0`.** Thank you for the 45 good first starts and the real restart after the laptop's sleep.
-**Keep every result you already have on `11dc4597a` and `8d898c5f0` in the report,** with its commit. They still count for what they show. Stop what you are
-doing on `8d898c5f0`, push it, and go on here.
+## How to hand in
+
+1. `git fetch` before every job and read this file again from `team/lead`: it changes.
+2. Branch `team/playtest-<job>` from the newest `team/update-one` (in part A: your own branch from the parked one, with `team/update-one` merged in). One job, one branch.
+   **First look whether it is already in `team/update-one`.** Much of what old papers call open has been done.
+3. Open a **draft** pull request into `team/update-one`. If this laptop cannot open one, put the text in `docs/playtest/pr_<job>.md` on the branch and the lead opens it.
+   Begin with "Requested by Lucas", then what is new, how you tested it, and what is UNTESTED. Write **READY** in the first lines only when "Done when" is true. The thread "Put together the first update" merges.
+4. **Touch only the files of your job.** If you need another one, make the smallest change possible and name it in the text. Two open jobs that share a folder: finish and push one before the other starts there.
+5. **New texts:** English in the game, translations in `tools/words/new/<branch>.json` (docs/LOCALIZATION.md). Run `tools/extract_strings.py` for your tests, but **leave `locale/` out of the commit**: it is made again at each merge. Only C1 to C6 hand in `locale/`.
+6. Before READY: the tests of the files you touched pass, the game starts, and for anything a player sees, somebody looked at a picture of it.
+   (`godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_x.gd -gexit`)
+7. Results of tests go in `docs/PLAYTEST_REPORT.md` on `team/playtest`: newest on top, worst problem first, with the commit, the graphics setting and whether the charger was connected.
+
+## What must not happen
+
+- Never push to `main`, to any `claude/` branch, to `team/lead` or straight to `team/update-one`. Never force push, delete a branch, publish a release or touch Steam. Spend no money and sign up for nothing.
+- This repository is public. No names, addresses, account names, folder paths with a user name, or pictures of anything but the game.
+- Never write that something works unless you ran it. Say UNTESTED for the rest.
+- **Lumi and Juno keep their looks. The loading screen (`ui/loading_screen.gd`) stays as it is.** Lucas likes them.
+- Every outside file goes into `docs/ASSET_SOURCES.md` with its source and licence. No file whose licence you cannot name. Best: build shapes in code from what is here.
+- No text a player reads names a key by its letter: use `{interact}` and the like.
+- Never write `node.layers = x` or `lamp.light_cull_mask = x` on something that already stands in the world. Use `LiveLayers` (`art/live_layers.gd`), or the engine crashes later.
+- Never delete or empty the laptop's real `%APPDATA%` folder. Tests use a folder of their own.
+
+## Not yours, because others work there now
+
+| Who | What |
+|---|---|
+| "Put together the first update" | `autoload/SaveManager.gd`, `core/save*`, merging, `docs/MERGE_QUEUE.md` |
+| The lead's Mac | Planet 1: `story/objectives.gd`, `data/objectives.json`, `planet/street_dressing.gd`, `planet/city_*`, the opening film `story/intro.gd`, the workbench screens |
+| The other MacBooks | the graphics hang, first start and shaders: `systems/shader_*`, `autoload/FirstPicture.gd` |
+
+A bug there: write it in the report with the steps and the cause. If it crashes the game or loses progress, also push the repair as a branch.
+
+## Before everything else in the drawn queue
+
+Finish the verdict on `ce28a6d89` (the 30 minutes by hand are running), then part "Second". All other helpers start now and do not wait for it.
+
+<details><summary>The test of ce28a6d89, as it was asked for</summary>
 
 **The commit to test is `ce28a6d89009a7825e47036d52f39a15e4cf36f5` on `team/fix-lamp-crash`**, exactly this one. It is `8d898c5f0` plus the
 fix for a crash on **Low**: a game saved at Gantry Works crashed each time it was opened (an engine fault when a mesh changes its layers in a lamp's light).
@@ -55,8 +81,7 @@ In this order. Results go in `docs/PLAYTEST_REPORT.md` on `team/playtest`, **pus
 
 Write one clear line at the top of the report when parts 1 to 3 are done: **pass** or **fail** for `ce28a6d89` on Windows.
 
-Lucas wants the game finished soon, so **don't build anything new**: only fix crashes, getting stuck, lost
-progress, and unreadable or broken screens. Where a job below asks for something new, skip it.
+</details>
 
 ## Second (24 December, 21:00 UTC): the first update, `5729f44c0`, in an exported Windows build
 
@@ -86,68 +111,702 @@ an `APPDATA` folder of its own, as above. **Push the report right after each par
 
 One clear line at the top of the report when part 1 is done: **pass** or **fail** for saving in `5729f44c0` on Windows.
 
-## Six days on your own (23 to 29 December)
+# The jobs
 
-The lead's account is out of usage until 29 December, 19:00 UTC. **You go on, and you don't need an answer from anyone.** There is work here for all six days:
-jobs 0 to 19, then the big ones, 20 to 25. While the others are paused you may fix a bug in **any** file: one small branch for each bug, with a test, and a
-line in the report. Don't rebuild or restyle what others own: their branches come back. `team/lead` won't move, so
-start every branch from it and keep each one small. That way they can all be merged on the 29th. Push at least every hour.
+## A. Finish what was parked
 
-## Answers to your report (23 December, 19:25 UTC)
+These branches hold good work that never got into the game. Take one, merge the newest `team/update-one` into **your own** branch made from it, finish it, and hand it in.
+Its old pull request says in its text what is missing. Trap: several of them made the same shared system twice. Use the one that is in `team/update-one`, and never bring in a second one.
 
-- **Thank you for job 0 on `418a4040f`.** From 406 s to 80 s, and 24.6 FPS on Low: that is the first real proof on Windows.
-- **Pull requests:** the lead opens them from your branches and your texts. Keep doing it this way.
-- **`team/playtest-windows-build`:** merged into `team/lead`, thank you. Playing its zip by hand is part of job 0.
-- **`team/playtest-saves`:** finish the two open results (48 test files, two real windows), push, and stop there. A cloud thread
-  now works on saves too, so after that leave `autoload/SaveManager.gd` and `core/save*` alone and report bugs.
-- **Lines in others' files for the loading time:** yes for `player/patch_model.gd`, `systems/camp/yard_models.gd`,
-  `systems/glim/glim.gd`, `story/space_stage.gd` and `planet/sphere/sphere_motor.gd`. No for `systems/shader_preheat.gd`: put that one in the report as a patch.
-- **The Sled Post:** yes, its files are yours.
-- **Push what you have at the end of every job, and at least every hour,** also when it is only half done. A branch that is not
-  pushed can't be seen by anyone. Write "in progress" in the report.
-- **Memory:** one game or one test run at a time. Your numbers show that two do not fit in this laptop.
+### A1. Something new at each "Clean N%" step: the shared part
 
-## Who owns what now
+**Headless** · Files: `systems/` and `tools/` files of `team/clean-marks` (PR 373), `docs/CLEAN_MARKS.md`
 
-Do not change these. If a bug is in one of them, write it in the report with the steps and the
-cause, and the owner fixes it.
+Merge, run `test_clean_marks`, and make its quiet check look at the other surprises already in the game (odd finds, street wakes, parcels, animals' moments), so two never start together. `keep_free()` does not hold on water: fix or say so.
+**Done when** its tests pass, one temporary mark survives a save, quit and load on Ochre and Rime, and no planet has a visible mark yet.
 
-| Work | Files to leave alone |
-|---|---|
-| Planets 2 to 5: chapters, fun, looks | `data/planets/`, `planet/planets/` |
-| Looks of bases, ground, plants and trash | `art/kit/`, `plants/`, the shaders |
-| Every screen and menu | `ui/` (jobs 3 and 4 may change `ui/main_menu.gd` and `ui/hud*`, for speed only) |
-| Saves and long play | `autoload/SaveManager.gd`, `core/save*` (after your branch) |
-| Weather, animals, planet finishes, Codex and museums, old TVs | their files in `systems/`, `fauna/`, `story/` |
-| Texts in every language | `locale/`, except words you add yourself |
-| Playable for everyone (access) | the Settings pages |
-| Big robot crews | `robots/` |
-| Graphics hang on Intel Macs, first start and shaders | `systems/shader_preheat.gd`, `systems/shader_warmup.gd` |
+### A2. Ochre: 21 clean marks
 
-Yours: loading time and frame rate on Windows, the hover-sled, the boost and the Sled Post, the build scripts on
-Windows, and everything below. Nobody else has a Windows computer, so these results come from you or not at all.
+**Headless** · Files: from `team/ochre-fun` (PR 375): `planet/planets/ochre/marks/`, `data/planets/ochre/marks*.json` · **After A1**
 
-## The jobs
+Join `marks_early.json` and `marks_late.json` into `marks.json`. Take only the marks from that branch, not the road surprises (A3) or finds (A4).
+**Done when** all 21 come up at their step in a headless run, the texts are translated, and a save in the middle keeps them.
 
-### 0. FIRST: the new version, the newest `team/lead` (added 23 December, 90 minutes)
+### A3. Ochre: surprises along the lamp roads and machine reactions
 
-**24 December: use `ce28a6d89` for this job, not the newest `team/lead`,** and load the save at Gantry Works first ("First of all", above).
+**Headless** · Files: `planet/planets/ochre/fun/`
 
-**Where to get it:** the newest [`team/lead`](https://github.com/LukeBesel/Greenfall/tree/team/lead). `git fetch`, `git checkout --detach origin/team/lead`,
-run `tools/make_builds.sh` (your Windows way is merged), then go back to your branch. Write the commit in the report. There is no download link: a big file on the public page
-would replace the version Lucas's Mac installs.
-**New in it since `418a4040f`:** old TVs that show flashbacks, six more chapters on Tidewell, better texts in every language; the opening and Verdance's bases look different, more bases on Rime and Anvil have a job of their own, Tidewell has
-letters by boat, the music player has a wavy line, and the ending shows only the title and a slogan.
-**Measure,** as last time: a very first start (rename `shader_cache`, `--save-dir=first_new`), a second and a third one, then the speed test (F9) on Low, Medium and
-High, each after two real minutes of walking. Also: which quality does a new player get on this graphics chip, with no saved settings?
-**Look** at the first ten minutes by hand. What looks wrong, flickers, floats or is black on Windows? Pictures of the worst five.
-**Done when** the numbers stand beside the old ones at the top of the report, and it is pushed.
+69 small surprises, six events and the reactions of the machines, from `team/ochre-fun`. Move the six events to the game's own event system (`data/events.json`: add rows, change none). No rain as a regular event on Ochre.
+**Done when** it runs from landing to the second base without a script error, two surprises never overlap, and the texts are translated.
 
-### 1. A timed first game, played like a new person (about 3 hours, may be split)
+### A4. Ochre: 24 odd finds in the trash
+
+**Headless** · Files: `data/planets/ochre/odd_finds.json`, `story/odd_finds.gd` (you own this file for now)
+
+`data/odd_finds.json` holds finds for Verdance. Let `odd_finds.gd` read a planet's own file when there is one, then bring Ochre's 24 over from `team/ochre-fun`.
+**Done when** Verdance behaves as before (its tests pass), Ochre gives its own finds, and old saves load.
+
+### A5. Waking a base: a moment of its own, the shared part
+
+**Headless** · Files: `planet/sites/wake/`, `planet/sites/hub_purpose.gd` (small hook only), `data/wakes/_kinds.json`
+
+From `team/base-wake` (PR 370). It clashes in `hub_purpose.gd`. Compare with `team/verdance-fun-wakes` and with what `data/street_wakes.json` already does on Verdance, keep one way, and leave Verdance as it is.
+**Done when** the 13 acts pass their previews, tests cover a quit in the middle, and nothing changes in the game yet because no planet has data.
+
+### A6. Ochre: choose acts for every base that wakes
+
+**Headless** · Files: `data/wakes/ochre.json` · **After A5**
+
+For each base of Ochre: one or two of the 13 acts and one sentence from Juno that fits what that base was. Trap from the author: horn weak on masts.
+**Done when** every base has its own, no two neighbours have the same, each preview ran, and the sentences are translated.
+
+### A7. Tidewell: choose acts for every base that wakes
+
+**Headless** · Files: `data/wakes/tidewell.json` · **After A5**
+
+For each base of Tidewell: one or two of the 13 acts and one sentence from Juno that fits what that base was. Trap from the author: no spray on Tidewell 3.
+**Done when** every base has its own, no two neighbours have the same, each preview ran, and the sentences are translated.
+
+### A8. Rime: choose acts for every base that wakes
+
+**Headless** · Files: `data/wakes/rime.json` · **After A5**
+
+For each base of Rime: one or two of the 13 acts and one sentence from Juno that fits what that base was. Trap from the author: look at each landmark first.
+**Done when** every base has its own, no two neighbours have the same, each preview ran, and the sentences are translated.
+
+### A9. Anvil: choose acts for every base that wakes
+
+**Headless** · Files: `data/wakes/anvil.json` · **After A5**
+
+For each base of Anvil: one or two of the 13 acts and one sentence from Juno that fits what that base was. Trap from the author: no beam on ferris wheels.
+**Done when** every base has its own, no two neighbours have the same, each preview ran, and the sentences are translated.
+
+### A10. Tidewell: chess by bottle post, and the switch for surprises
+
+**Headless** · Files: `planet/planets/tidewell/fun.gd`, `fun_chess*.gd`
+
+From `team/tidewell-fun` (PR 371). `PARTS` in `fun.gd` is empty: switch on chess alone. Teach `fun.gd` to pick up a part from its own file, so that A11 to A13 need no change in it.
+**Done when** a whole game of chess can be played by script, with a save and load in the middle, and the texts are translated.
+
+### A11. Tidewell: the bathtub regatta
+
+**Headless** · Files: `fun_regatta*.gd` · **After A10**
+
+As A10, for the race after the story.
+**Done when** won and lost once by script, saved in between, translated.
+
+### A12. Tidewell: eight favours after the story
+
+**Headless** · Files: `fun_favours*.gd` · **After A10**
+
+As A10. Eight small jobs for the time after the last chapter.
+**Done when** all eight done by script, none can get stuck when the player flies away, translated.
+
+### A13. Tidewell: things that drift past, and odd catches
+
+**Headless** · Files: `fun_drift*.gd`, `fun_catch*.gd` · **After A10**
+
+As A10. The sea cannot be seen from islands 0, 2, 6 and 11: choose other places there or leave them out.
+**Done when** both run together with chess for 20 minutes headless without an error, translated.
+
+### A14. Robots with a character
+
+**Headless** · Files: the files of `team/robot-character` (PR 374), `docs/ROBOT_CHARACTER.md`
+
+Habits in the pauses of work, one trait for each robot, and a small found thing on about one in three. It merges without a conflict. It was never seen in the real game: add one drawn look to the queue.
+**Done when** its tests pass, crew work over 60 s is the same with and without it, texts are translated, and pictures from the game were looked at.
+
+### A15. Anvil: Night shift, a finished chapter that needs its words
+
+**Headless** · Files: the files of `team/anvil-night` (PR 387)
+
+Translate `night_words.gd` and its lines in `route.json`, `chapters.json` and `story.json`. Merge, play it by script from start to end, and save and load with a half laid cable.
+**Done when** the script passes on the newest version and the chapters after it still start.
+
+### A16. Anvil: ten small systems for the quiet stretches, first half
+
+**Headless** · Files: `planet/planets/anvil/fun/`, `data/planets/anvil/fun/` of `team/anvil-fun` (PR 386)
+
+Works clock, wake show, the toys at the big machines, the tally sheets, robot of the shift. Leave the other parts switched off.
+**Done when** a run through three bases has no error, one save and load, translated.
+
+### A17. Anvil: ten small systems, second half
+
+**Headless** · Files: the same folders · **After A16 and A4**
+
+Slag bowling, glass curling, the late gardens, life at restored bases, the closing when a base is spotless. Its 32 odd finds go through A4's way, its ten events through the game's own events. The valve event once did not take E: find out why.
+**Done when** all parts run together at one base inside the time limit, translated.
+
+### A18. Anvil: goats, jackdaws, kestrels, hares, bats, toads and moths
+
+**Headless** · Files: `data/planets/anvil/fauna.json`, new files for Anvil in `fauna/`, `planet/planets/anvil/anvil_kit.gd` (its conflict)
+
+From `team/planet-animals-anvil` (PR 383). It clashes in `fauna.gd` and `fauna_space.gd`: keep the update's side there. Lantern moths did not appear in its pictures: repair or leave out.
+**Done when** animals keep off lava and hot metal in a scripted check, the fauna tests pass, and each animal was seen in a picture.
+
+### A19. The text collector learns the new data files
+
+**Headless** · Files: `tools/extract_strings.py`, its test
+
+It must read `data/planets/*/marks.json`, `odd_finds.json`, `data/wakes/`, the JSON beside Tidewell's `fun_*.gd`, and `data/planets/anvil/fun/`. **Do this one first:** many jobs above need it.
+**Done when** a test shows one text of each kind being found, and the count of old texts has not dropped.
+
+### A20. The hover-sled and Sled Post repairs
+
+**Headless** · Files: the files of `team/playtest-sled-bugs` and `team/playtest-sled-post`
+
+Your own finished work, still outside the update. The first clashes in `player/patch.gd` and `player/vehicle.gd`, the second only in `docs/TOOLS.md`. Two branches, bugs first.
+**Done when** both merge without a conflict and their tests pass.
+
+### A21. Your other open branches
+
+**Headless** · Files: those of `team/playtest-menus`, `-small-screen`, `-first-cut`, `-fix-save-windows`
+
+For each: is its repair already in `team/update-one` in another form? If yes, write that in the report. If no, bring it up to date. For the last two, saves belong to the thread "Put together the first update": hand in only the small repair.
+**Done when** each of the four has one line in the report: in, handed in, or not needed.
+
+### A22. Faster play-throughs, and Anvil's train
+
+**Headless** · Files: `tools/` files of `team/faster-tests` (PR 328) and `team/bot-train` (PR 385)
+
+Test tools only. `tools/check_exit.sh` and `engine_nine.gd` clash: keep the update's side and add what is missing.
+**Done when** one play-through of Rime's sorting line and of Anvil's train ends well.
+
+## B. New things on the planets
+
+Lucas wants content, play and looks more than speed on old computers. Every new thing gets its own new file. Nothing changes prices, the route or the pace. Calm and realistic: no gold rings,
+no timed rushes, no flashing, no digging. Planting and watering are the robots' work. Every place starts empty after the crash: the player builds it.
+
+### B1. Tidewell: something new at each "Clean N%" step
+
+**Headless** · Files: `data/planets/tidewell/marks.json`, `planet/planets/tidewell/marks/` · **After A1**
+
+About 15 marks that tell one small running story of Tidewell, each a lasting change you can walk up to. Read `docs/CLEAN_MARKS.md` and Ochre's first.
+**Done when** each comes up at its step by script and survives a save and load, texts are translated.
+
+### B2. Rime: something new at each "Clean N%" step
+
+**Headless** · Files: `data/planets/rime/marks.json`, `planet/planets/rime/marks/` · **After A1**
+
+About 15 marks that tell one small running story of Rime, each a lasting change you can walk up to. Read `docs/CLEAN_MARKS.md` and Ochre's first.
+**Done when** each comes up at its step by script and survives a save and load, texts are translated.
+
+### B3. Anvil: something new at each "Clean N%" step
+
+**Headless** · Files: `data/planets/anvil/marks.json`, `planet/planets/anvil/marks/` · **After A1**
+
+About 15 marks that tell one small running story of Anvil, each a lasting change you can walk up to. Read `docs/CLEAN_MARKS.md` and Ochre's first.
+**Done when** each comes up at its step by script and survives a save and load, texts are translated.
+
+### B4. Ochre: eight more treasures
+
+**Headless** · Files: `data/planets/ochre/treasures.json` and one new file for their shapes
+
+Ochre has only 5 in its own file; Anvil has 17. Each has a reason to be where it lies and one line from Lumi or Juno. Look at how the Codex and the museum count them.
+**Done when** every one can be reached on foot by script, old saves keep their count right, translated.
+
+### B5. Tidewell: eight more treasures
+
+**Headless** · Files: `data/planets/tidewell/treasures.json` and one new file for their shapes
+
+Tidewell has only 9 in its own file; Anvil has 17. Each has a reason to be where it lies and one line from Lumi or Juno. Look at how the Codex and the museum count them.
+**Done when** every one can be reached on foot by script, old saves keep their count right, translated.
+
+### B6. Ochre: two more visions on old TVs
+
+**Headless** · Files: two new files in `story/visions/`, `data/planets/ochre/visions.json`
+
+Ochre has three. Lucas: TVs "give you visions or flashbacks from history of what the planet use to be, not neccessarily human life either". One of the two shows life that was not human. Use `story/vision_kit.gd`. No flicker faster than three times a second.
+**Done when** both play to the end and can be left early, pictures were looked at, and the count in the Codex is right.
+
+### B7. Tidewell: two more visions on old TVs
+
+**Headless** · Files: two new files in `story/visions/`, `data/planets/tidewell/visions.json`
+
+Tidewell has three. Lucas: TVs "give you visions or flashbacks from history of what the planet use to be, not neccessarily human life either". One of the two shows life that was not human. Use `story/vision_kit.gd`. No flicker faster than three times a second.
+**Done when** both play to the end and can be left early, pictures were looked at, and the count in the Codex is right.
+
+### B8. Rime: two more visions on old TVs
+
+**Headless** · Files: two new files in `story/visions/`, `data/planets/rime/visions.json`
+
+Rime has three. Lucas: TVs "give you visions or flashbacks from history of what the planet use to be, not neccessarily human life either". One of the two shows life that was not human. Use `story/vision_kit.gd`. No flicker faster than three times a second.
+**Done when** both play to the end and can be left early, pictures were looked at, and the count in the Codex is right.
+
+### B9. Anvil: two more visions on old TVs
+
+**Headless** · Files: two new files in `story/visions/`, `data/planets/anvil/visions.json`
+
+Anvil has three. Lucas: TVs "give you visions or flashbacks from history of what the planet use to be, not neccessarily human life either". One of the two shows life that was not human. Use `story/vision_kit.gd`. No flicker faster than three times a second.
+**Done when** both play to the end and can be left early, pictures were looked at, and the count in the Codex is right.
+
+### B10. Ochre: an evening at the robots' own party
+
+**Headless** · Files: `data/planets/ochre/evenings.json`, one new script
+
+On Verdance ten towns celebrate when they are half clean (`data/town_evenings.json`). Ochre has nothing like it. Give four of its bases one, each in the manner of that place. Let the code read a planet's own file. **Whoever takes the first of these four changes the shared code, and the other three wait for that push.**
+**Done when** each starts once, never over another moment, and works after a load, translated.
+
+### B11. Tidewell: an evening at the robots' own party
+
+**Headless** · Files: `data/planets/tidewell/evenings.json`, one new script
+
+On Verdance ten towns celebrate when they are half clean (`data/town_evenings.json`). Tidewell has nothing like it. Give four of its bases one, each in the manner of that place. Let the code read a planet's own file. **Whoever takes the first of these four changes the shared code, and the other three wait for that push.**
+**Done when** each starts once, never over another moment, and works after a load, translated.
+
+### B12. Rime: an evening at the robots' own party
+
+**Headless** · Files: `data/planets/rime/evenings.json`, one new script
+
+On Verdance ten towns celebrate when they are half clean (`data/town_evenings.json`). Rime has nothing like it. Give four of its bases one, each in the manner of that place. Let the code read a planet's own file. **Whoever takes the first of these four changes the shared code, and the other three wait for that push.**
+**Done when** each starts once, never over another moment, and works after a load, translated.
+
+### B13. Anvil: an evening at the robots' own party
+
+**Headless** · Files: `data/planets/anvil/evenings.json`, one new script
+
+On Verdance ten towns celebrate when they are half clean (`data/town_evenings.json`). Anvil has nothing like it. Give four of its bases one, each in the manner of that place. Let the code read a planet's own file. **Whoever takes the first of these four changes the shared code, and the other three wait for that push.**
+**Done when** each starts once, never over another moment, and works after a load, translated.
+
+### B14. Rime: goals worth following
+
+**Headless** · Files: the goals in `data/planets/rime/route.json` (not its objectives)
+
+Rime has very few goals of its own beside its route. Anvil has 38, Ochre 24. Write about 20: things to find, build, see and grow there, with rewards like Ochre's.
+**Done when** every goal can be reached and counts by a test, none is done by itself at the landing, translated.
+
+### B15. Tidewell: goals worth following
+
+**Headless** · Files: the goals in `data/planets/tidewell/route.json` (not its objectives)
+
+Tidewell has very few goals of its own beside its route. Anvil has 38, Ochre 24. Write about 20: things to find, build, see and grow there, with rewards like Ochre's.
+**Done when** every goal can be reached and counts by a test, none is done by itself at the landing, translated.
+
+### B16. Ochre: what Juno says at each base
+
+**Reading and writing only** · Files: `data/planets/ochre/base_lines.json` and the smallest hook it needs
+
+Rime has a file with three lines for each base (`data/planets/rime/base_lines.json`). Ochre should have the same quality. First look whether its lines already come from another file, and then fill only the gaps.
+**Done when** every base has lines that only fit that base, never said twice in a row, translated.
+
+### B17. Tidewell: what Juno says at each base
+
+**Reading and writing only** · Files: `data/planets/tidewell/base_lines.json` and the smallest hook it needs
+
+Rime has a file with three lines for each base (`data/planets/rime/base_lines.json`). Tidewell should have the same quality. First look whether its lines already come from another file, and then fill only the gaps.
+**Done when** every base has lines that only fit that base, never said twice in a row, translated.
+
+### B18. Anvil: what Juno says at each base
+
+**Reading and writing only** · Files: `data/planets/anvil/base_lines.json` and the smallest hook it needs
+
+Rime has a file with three lines for each base (`data/planets/rime/base_lines.json`). Anvil should have the same quality. First look whether its lines already come from another file, and then fill only the gaps.
+**Done when** every base has lines that only fit that base, never said twice in a row, translated.
+
+### B19. Friends on the road, on the other planets
+
+**Headless** · Files: `data/planets/*/road_folk.json`, one new props file for each planet
+
+Verdance has a gnome that wants a lift and others beside its roads (`data/road_folk.json`). Two for each other planet. `planet/sites/road_folk*.gd` may be changed to read them.
+**Done when** each can be taken along and brought home by script, translated.
+
+### B20. Achievements for planets 2 to 5
+
+**Headless** · Files: `data/achievements.json`
+
+115 exist. None has a planet's name in it. Two or three for each planet, for things a player is proud of, and check that those that count bases or finds count right on each planet. No change to Steam's side.
+**Done when** each can be earned in a test, and an old save earns what it already did, translated.
+
+### B21. More to build in the yard
+
+**Headless** · Files: `data/decor.json`, one new file for the shapes
+
+Ten kinds exist. Eight more made of what this game is made of: scrap turned into something good. Two that fit each later planet.
+**Done when** each can be bought, placed, moved, saved and loaded, does not overlap machines, and looks right in a picture, translated.
+
+### B22. More paints and trims for the ship
+
+**Headless** · Files: `data/ship_style.json`
+
+Six paints, three trims, four glows. Add six paints and three trims that open on the later planets.
+**Done when** each shows on the ship in a picture and stays after a load, translated.
+
+### B23. Verdance after its ending
+
+**Headless** · Files: one new file in `story/`, its own data file
+
+The one job on Planet 1: what is there to do in the two hours after the ending? Three small optional things that use what already stands. First look at what `data/look_back.json`, the Telescope and the museum give.
+**Done when** each starts only after the ending, works by script, translated.
+
+## C. Texts and languages
+
+In A and B you do not touch `locale/`. Here each job owns **one** language file and may change only the translated lines in it, not their order.
+
+### C1. German, read from beginning to end
+
+**Reading and writing only** · Files: `locale/de.po`
+
+No one has read it as a whole. The voices: Lumi is small and brave, Juno dry and kind; calm and plain, no jokes that are not in the English. One name for each thing everywhere (make a list of terms first), natural sentences, the right form of "you", short words on buttons. Split it among several agents by source file, with the same list of terms.
+**Done when** `tests/test_l10n.gd` and `test_l10n_fmt.gd` pass and the report names the 20 worst lines you repaired. Say that no native speaker has read it.
+
+### C2. Spanish, read from beginning to end
+
+**Reading and writing only** · Files: `locale/es.po`
+
+No one has read it as a whole. The voices: Lumi is small and brave, Juno dry and kind; calm and plain, no jokes that are not in the English. One name for each thing everywhere (make a list of terms first), natural sentences, the right form of "you", short words on buttons. Split it among several agents by source file, with the same list of terms.
+**Done when** `tests/test_l10n.gd` and `test_l10n_fmt.gd` pass and the report names the 20 worst lines you repaired. Say that no native speaker has read it.
+
+### C3. French, read from beginning to end
+
+**Reading and writing only** · Files: `locale/fr.po`
+
+No one has read it as a whole. The voices: Lumi is small and brave, Juno dry and kind; calm and plain, no jokes that are not in the English. One name for each thing everywhere (make a list of terms first), natural sentences, the right form of "you", short words on buttons. Split it among several agents by source file, with the same list of terms.
+**Done when** `tests/test_l10n.gd` and `test_l10n_fmt.gd` pass and the report names the 20 worst lines you repaired. Say that no native speaker has read it.
+
+### C4. Japanese, read from beginning to end
+
+**Reading and writing only** · Files: `locale/ja.po`
+
+No one has read it as a whole. The voices: Lumi is small and brave, Juno dry and kind; calm and plain, no jokes that are not in the English. One name for each thing everywhere (make a list of terms first), natural sentences, the right form of "you", short words on buttons. Split it among several agents by source file, with the same list of terms.
+**Done when** `tests/test_l10n.gd` and `test_l10n_fmt.gd` pass and the report names the 20 worst lines you repaired. Say that no native speaker has read it.
+
+### C5. Brazilian Portuguese, read from beginning to end
+
+**Reading and writing only** · Files: `locale/pt_BR.po`
+
+No one has read it as a whole. The voices: Lumi is small and brave, Juno dry and kind; calm and plain, no jokes that are not in the English. One name for each thing everywhere (make a list of terms first), natural sentences, the right form of "you", short words on buttons. Split it among several agents by source file, with the same list of terms.
+**Done when** `tests/test_l10n.gd` and `test_l10n_fmt.gd` pass and the report names the 20 worst lines you repaired. Say that no native speaker has read it.
+
+### C6. Simplified Chinese, read from beginning to end
+
+**Reading and writing only** · Files: `locale/zh_CN.po`
+
+No one has read it as a whole. The voices: Lumi is small and brave, Juno dry and kind; calm and plain, no jokes that are not in the English. One name for each thing everywhere (make a list of terms first), natural sentences, the right form of "you", short words on buttons. Split it among several agents by source file, with the same list of terms.
+**Done when** `tests/test_l10n.gd` and `test_l10n_fmt.gd` pass and the report names the 20 worst lines you repaired. Say that no native speaker has read it.
+
+### C7. Ochre's story in English
+
+**Reading and writing only** · Files: `data/planets/ochre/story.json`, `chapters.json`, the `*_words.gd` files of that planet
+
+Read everything a player reads there, in the order they read it. Mark what is unclear, repeated, too long for its time on the screen, or contradicts `docs/STORY_ARC.md`. Repair those lines and leave good ones alone. A changed sentence needs its six translations.
+**Done when** the whole planet reads as one story and each changed line has its translations.
+
+### C8. Tidewell's story in English
+
+**Reading and writing only** · Files: `data/planets/tidewell/story.json`, `chapters.json`, the `*_words.gd` files of that planet
+
+Read everything a player reads there, in the order they read it. Mark what is unclear, repeated, too long for its time on the screen, or contradicts `docs/STORY_ARC.md`. Repair those lines and leave good ones alone. A changed sentence needs its six translations.
+**Done when** the whole planet reads as one story and each changed line has its translations.
+
+### C9. Rime's story in English
+
+**Reading and writing only** · Files: `data/planets/rime/story.json`, `chapters.json`, the `*_words.gd` files of that planet
+
+Read everything a player reads there, in the order they read it. Mark what is unclear, repeated, too long for its time on the screen, or contradicts `docs/STORY_ARC.md`. Repair those lines and leave good ones alone. A changed sentence needs its six translations.
+**Done when** the whole planet reads as one story and each changed line has its translations.
+
+### C10. Anvil's story in English
+
+**Reading and writing only** · Files: `data/planets/anvil/story.json`, `chapters.json`, the `*_words.gd` files of that planet · **After A15**
+
+Read everything a player reads there, in the order they read it. Mark what is unclear, repeated, too long for its time on the screen, or contradicts `docs/STORY_ARC.md`. Repair those lines and leave good ones alone. A changed sentence needs its six translations.
+**Done when** the whole planet reads as one story and each changed line has its translations.
+
+### C11. Small sentences that are wrong
+
+**Reading and writing only** · Files: one branch for each, small
+
+Check each and repair it if it is still there: "Roll 1 km." and "Roll 10 km." stay English on achievement cards; Ochre lines that say "Dig" although nobody digs; sentences that name a key by its letter instead of `{interact}` and the like.
+**Done when** the report says for each: repaired or already gone.
+
+## D. Bug hunts by reading, each with its own folders
+
+One agent, one area. Look for: crashes, a player who is stuck, lost progress, two things on one key, something that goes on after the player flew away or quit, wrong numbers, a screen that can't be left. **A find counts only with the way to make it happen.**
+Prove it with a test that fails, then repair it, one small branch for each. Your last hunt found eight real ones this way. Report "nothing found" too, with what you read.
+
+### D1. Ochre's chapters and jobs
+
+**Reading and writing only** · Files: `planet/planets/ochre/`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D2. Tidewell's chapters, first half of the folder by name
+
+**Reading and writing only** · Files: `planet/planets/tidewell/` a to l
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D3. Tidewell's chapters, second half
+
+**Reading and writing only** · Files: `planet/planets/tidewell/` m to z
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D4. Rime's jobs
+
+**Reading and writing only** · Files: `planet/planets/rime/jobs/`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D5. Rime's tales and the rest
+
+**Reading and writing only** · Files: `planet/planets/rime/` without `jobs/`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D6. Anvil's chapters and machines
+
+**Reading and writing only** · Files: `planet/planets/anvil/`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D7. The big late works on planets 2 to 5
+
+**Reading and writing only** · Files: `planet/late/`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D8. Flying between bases and planets
+
+**Reading and writing only** · Files: `planet/sites/hub_hop.gd`, the travel and star map files
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D9. Outposts, stations and automation
+
+**Reading and writing only** · Files: `automation/`, `systems/camp/`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D10. Prices, Parts, research, requests and what comes in while away
+
+**Reading and writing only** · Files: `core/` without `save*`, the economy files in `systems/`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D11. Museum, Codex, telescope, achievements, finds: do the counts agree?
+
+**Reading and writing only** · Files: their files in `systems/` and `story/`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D12. Animals
+
+**Reading and writing only** · Files: `fauna/`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D13. Sound and music: something that never stops, two songs at once, a missing file
+
+**Reading and writing only** · Files: `audio/`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D14. Controller and changed keys on every screen
+
+**Reading and writing only** · Files: `ui/` (repairs there: small), the input files in `player/` and `systems/`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D15. Films, endings and credits: skip, pause, quit and load in each
+
+**Reading and writing only** · Files: `story/` without `intro.gd`
+
+Read all of it, then try the three most likely faults by a headless script.
+**Done when** every file was read and each find is repaired or in the report.
+
+### D16. Five old notes: still true?
+
+**Headless** · Files: one small branch for each
+
+Two Bot Bays offer the same robot at the same price while both orders wait (`robots/fleet.gd`, `_priced_count`). A landmark takes E while Lumi carries a bale (`hub_purpose.gd`). Grass grows in Rime's opened water. On Rime, late, with the robot limit full, crews rest while the last bases hardly move: a hint would help. At Garden Row the prompt says "Build here: Workbench" but E picks up a cube.
+**Done when** each is reproduced and repaired, or shown to be gone.
+
+## E. Tests for what has none
+
+These files are not named in any test. For each: a test that builds it, checks that it stands on the ground, has no broken numbers and no error, stays under a sensible number of triangles,
+and is really gone after it is freed. Only new files in `tests/`. A real fault you meet: repair it on a branch of its own.
+
+### E1. Rime's bases and tales
+
+**Headless** · Files: new tests for `rime_more_bases.gd`, `tales/*_props.gd`
+
+See above.
+**Done when** the tests pass twice in a row and take less than a minute together.
+
+### E2. Rime's job props
+
+**Headless** · Files: new tests for `planet/planets/rime/jobs/*_props.gd`
+
+See above.
+**Done when** the tests pass twice in a row and take less than a minute together.
+
+### E3. Tidewell's lost ship
+
+**Headless** · Files: new tests for `planet/planets/tidewell/lost_*.gd`
+
+See above.
+**Done when** the tests pass twice in a row and take less than a minute together.
+
+### E4. Tidewell's big wind
+
+**Headless** · Files: new tests for `planet/planets/tidewell/wind_*.gd`
+
+See above.
+**Done when** the tests pass twice in a row and take less than a minute together.
+
+### E5. Anvil's rail yard and casting hall
+
+**Headless** · Files: new tests for `rail_yard_props.gd`, `cast_*.gd`
+
+See above.
+**Done when** the tests pass twice in a row and take less than a minute together.
+
+### E6. Late works on Ochre and Tidewell
+
+**Headless** · Files: new tests for `planet/late/ochre/`, `planet/late/tidewell/`
+
+See above.
+**Done when** the tests pass twice in a row and take less than a minute together.
+
+### E7. Late works on Rime and Anvil
+
+**Headless** · Files: new tests for `planet/late/rime/`, `planet/late/anvil/`
+
+See above.
+**Done when** the tests pass twice in a row and take less than a minute together.
+
+### E8. Visions and trinkets
+
+**Headless** · Files: new tests for `story/visions/`, `story/things/trinkets_*.gd`
+
+See above.
+**Done when** the tests pass twice in a row and take less than a minute together.
+
+### E9. Lumi's bodies and the ship's pieces
+
+**Headless** · Files: new tests for `player/designs/`, `art/ship_pieces/` (tests only: the looks of Lumi stay)
+
+See above.
+**Done when** the tests pass twice in a row and take less than a minute together.
+
+## F. Order in the code and the papers
+
+Lucas wants it "easy and clean, even for other ais to come in and take over completely".
+
+### F1. Old studies among the live code
+
+**Reading and writing only** · Files: `systems/fable/`, `systems/opus/`
+
+Folders named after helpers. For each file: who uses it? Move used ones to where they belong with a name that says what they do. Delete unused ones in their own commit, with the proof that nothing loads them.
+**Done when** the tests that name them pass and the game starts.
+
+### F2. Digging, which the game no longer has
+
+**Reading and writing only** · Files: whatever still holds it
+
+Digging was taken out by Lucas's wish, but code sleeps on. Find it, and remove it where no old save needs it.
+**Done when** old saves in `tests/fixtures/` still load.
+
+### F3. Papers that tell the truth
+
+**Reading and writing only** · Files: `docs/BALANCE.md`, `docs/PACING.md`, `docs/ADJUSTING.md`, `docs/GAME_DESIGN.md`
+
+Compare with the code of today. What is only history goes to `docs/archive/`, what is wrong gets repaired, what is missing gets two lines.
+**Done when** someone new can change a price, a robot and a goal with `docs/ADJUSTING.md` alone (try it).
+
+### F4. Where every picture, model and sound comes from
+
+**Reading and writing only** · Files: `docs/ASSET_SOURCES.md`, `docs/CREDITS.md`
+
+List each outside file in the game and check that it has a source and a licence there.
+**Done when** a script in `tools/` prints what is missing, and the report has that list. Do not guess a licence.
+
+### F5. A guide for whoever builds planet six
+
+**Reading and writing only** · Files: `docs/NEW_PLANET.md`
+
+Follow it in your head against what Rime and Anvil really have, and repair every step that no longer fits.
+**Done when** each file and function it names exists.
+
+## G. The drawn game: looks and Windows
+
+**One at a time, through the queue described above.** Jobs with a W have their full text further down.
+
+### G1. Ochre, base by base, with the eyes of a player
+
+**Needs the drawn game** · Files: small repairs in the files of that planet
+
+Visit every base on High and on Low, at noon and at night. Four pictures each. Look for: things that float or sink, walls you see through, black or shining surfaces, signs nobody can read, two things in one place, empty corners, Lumi hidden behind something. Rank the finds by how many players would see them.
+**Done when** the ten worst are repaired, with before and after pictures looked at.
+
+### G2. Tidewell, base by base, with the eyes of a player
+
+**Needs the drawn game** · Files: small repairs in the files of that planet
+
+Visit every base on High and on Low, at noon and at night. Four pictures each. Look for: things that float or sink, walls you see through, black or shining surfaces, signs nobody can read, two things in one place, empty corners, Lumi hidden behind something. Rank the finds by how many players would see them.
+**Done when** the ten worst are repaired, with before and after pictures looked at.
+
+### G3. Rime, base by base, with the eyes of a player
+
+**Needs the drawn game** · Files: small repairs in the files of that planet
+
+Visit every base on High and on Low, at noon and at night. Four pictures each. Look for: things that float or sink, walls you see through, black or shining surfaces, signs nobody can read, two things in one place, empty corners, Lumi hidden behind something. Rank the finds by how many players would see them.
+**Done when** the ten worst are repaired, with before and after pictures looked at.
+
+### G4. Anvil, base by base, with the eyes of a player
+
+**Needs the drawn game** · Files: small repairs in the files of that planet
+
+Visit every base on High and on Low, at noon and at night. Four pictures each. Look for: things that float or sink, walls you see through, black or shining surfaces, signs nobody can read, two things in one place, empty corners, Lumi hidden behind something. Rank the finds by how many players would see them.
+**Done when** the ten worst are repaired, with before and after pictures looked at.
+
+### G5. Verdance's ten bases
+
+**Needs the drawn game** · Files: report only
+
+The same pictures for Planet 1. The Mac works on this planet, so send finds with place, direction and picture and repair nothing.
+**Done when** the ranked list is in the report.
+
+- **W1.** A timed first game, played like a new person
+- **W3.** Loading time (your branch `team/playtest-load` clashes in nine files: hand it in as small pieces, never change the look of `ui/loading_screen.gd`)
+- **W4.** Frame rate, from your list of costs down
+- **W7.** Install it like a stranger
+- **W8.** Windows, screens and scaling
+- **W9.** Controllers
+- **W10 to W13.** Each later planet by hand, 45 minutes
+- **W14.** An hour without stopping
+- **W15.** Quitting, forced closing and Continue
+- **W16.** A thousand robots
+- **W17.** First starts on the Light renderer
+- **W18.** Windows in other languages
+- **W19.** The ending, by hand
+- **W20 to W22.** The later planets to their ends, by hand
+- **W23.** The whole test suite on Windows, overnight
+
+# The W jobs in full
+
+The numbers are those of the old list, so your report still fits. Jobs 0, 2, 5, 6, 24 and 25 are done or have moved into part A. Where a text says "report only", you may now also repair what you find, on a branch of its own.
+
+### W1. A timed first game, played like a new person (about 3 hours, may be split)
 
 The hours we plan for Planet 1 rest on a guess: that a person needs 1.5 times as long as our test player. Only a real game can
 check it. **Aim:** Verdance to 15% in 2.5 to 3 hours.
-**Play:** build the newest `team/lead`, start a new game with an empty `--save-dir`, normal settings, no test flags apart from that, and
+**Play:** build the newest `team/update-one`, start a new game with an empty `--save-dir`, normal settings, no test flags apart from that, and
 **not** the test player (tools/autoplay.gd). Play with keyboard and mouse as someone who has never seen it: read every hint, look around, walk
 to things that look interesting, and use only what the game has told you. Do not use what you know from the code.
 **Write down**, in minutes of play since New Game: the first robot, each new base, each chapter, and 15%. Also every moment
@@ -156,11 +815,7 @@ If you stop in between, use Continue and note the minutes. If frames are so slow
 **Done when** the table is at the top of docs/PLAYTEST_REPORT.md with the commit. Half a game with honest numbers also helps.
 **Then build:** pick the worst of those moments that lies in a free file, fix it on a branch and write its pull request text.
 
-### 2. Finish the saves branch (1 hour)
-
-The 48 test files, then the fixed game in two real windows on one profile. Push both results. See the answers above.
-
-### 3. Loading time on Windows, measured and fixed (the biggest job)
+### W3. Loading time on Windows, measured and fixed (the biggest job)
 
 Your numbers: 24 to 30 s before "scripts ready" in the real build, title at 35 to 39 s, then 35 to 47 s from New Game to
 playing, with one frame of about 3 s. Lucas asked for at least 50% less.
@@ -176,9 +831,8 @@ playing, with one frame of about 3 s. Lucas asked for at least 50% less.
 `art/asset_lib.gd`, the Windows parts of `export_presets.cfg`. Branch `team/playtest-load`.
 **Already being done elsewhere:** warming up shaders, and stops of a second or more on the first walk. Report those, do not fix them.
 **Done when** the report has a before and after table and every start still reaches play ten times out of ten.
-Your draft was faster at 07:30 (33.8 s and 37.5 s) and is **not pushed yet**. Merge the newest `team/lead`, test, time it and push it first. Go on from there.
 
-### 4. Frame rate on Windows, measured and fixed
+### W4. Frame rate on Windows, measured and fixed
 
 18 to 22 FPS on Low. The graphics chip is only half to two thirds busy there, so the processor side is
 the limit. That makes this laptop the best place to find it.
@@ -197,18 +851,7 @@ frame rate on Low in the start yard and on an open Bellford street, on a version
 same place, same view, three runs each, and give the middle one.
 The newest number for Low is 24.6. Nothing of this job is pushed yet: push the list of costs first.
 
-### 5. The hover-sled and the boost, tried and fixed (2 hours)
-
-Your four likely bugs from reading the code (E gets on the sled, a sled left in the air after a save, Lumi thrown far, the double tap that
-survives the pause menu). Try each one in the game, then fix the real ones on `team/playtest-sled-bugs`, each with a test that failed before.
-Then try to break it: double-tap while jumping, while a menu closes, with a full chest, and on the sled over water.
-
-### 6. A Sled Post at the far bases
-
-Your plan is in the report, so build it: `team/playtest-sled-post`. The player builds it at every far base, and it is never there after a
-landing. Check Tidewell's raised decks. Test: build one, leave the sled far away, call it, save, continue, call it again.
-
-### 7. Install it like a stranger (1 hour)
+### W7. Install it like a stranger (1 hour)
 
 Take the zip, not the build folder. Unpack it with Explorer into Downloads, start it with a double click and write down every window that Windows
 shows, with a picture. Then: started from inside the zip, from a folder with spaces and letters such as `Spiele ü 日本`, from a very long
@@ -216,7 +859,7 @@ path, and from a folder that syncs to the cloud. Does the security scan slow the
 they survive a newer version in another folder? Do not turn off any protection of the laptop.
 **Done when** docs/BUILDS.md's part about Windows is right word for word (fix it on a branch if it is not).
 
-### 8. Windows, screens and scaling (2 hours)
+### W8. Windows, screens and scaling (2 hours)
 
 Window, borderless and full screen, at 100, 125, 150 and 200% scaling in Windows, and at every resolution the screen offers.
 Alt+Tab in and out ten times, the Windows key, minimize, drag to a second screen if there is one, lock the laptop, close the lid and open it again,
@@ -224,50 +867,50 @@ charger out and in, volume keys, headphones in and out. Does the picture stay sh
 sound come back, and the game pause when it should? Put the laptop's settings back afterwards.
 **Then fix** what is outside `ui/`, on `team/playtest-window`.
 
-### 9. Controllers on Windows (1 hour)
+### W9. Controllers on Windows (1 hour)
 
 With a real controller, by cable and by Bluetooth: start the game with it and without it, plug it in during play, pull it out during play, let it run
 empty or switch it off. Are the right button pictures shown? Can you reach everything in the first 30 minutes without a mouse? If there is no
 controller, write "no controller" and play the first 30 minutes with the keyboard alone, menus too.
 
-### 10. Ochre on Windows, by hand (45 minutes)
+### W10. Ochre on Windows, by hand (45 minutes)
 
 `-- --fresh --save-dir=win_ochre --orbit --no-intro --open-planets --planet-start=ochre --orbit-planet=ochre`, on Low. Does it load, how long, what FPS? Then play:
 walk, clean, build the first bin, workbench and robot, follow the goals, fly to a second base. Note where you got stuck, what was
 unclear and what was fun, with a picture of the best and the worst place. Also check your own list "The four other planets, read before
-landing": which of those points are real? Report only, a thread builds this planet.
+landing": which of those points are real? 
 
-### 11. Tidewell on Windows, by hand (45 minutes)
+### W11. Tidewell on Windows, by hand (45 minutes)
 
 The same with `tidewell`. Also water: can Lumi cross it, does it look right, and what does it cost in FPS?
 
-### 12. Rime on Windows, by hand (45 minutes)
+### W12. Rime on Windows, by hand (45 minutes)
 
 The same with `rime`. Also at night: the northern lights, the lamps, and robots that get stuck on snow ridges.
 
-### 13. Anvil on Windows, by hand (45 minutes)
+### W13. Anvil on Windows, by hand (45 minutes)
 
 The same with `anvil`. Also the lava and the lamps on Low: is it too dark to play anywhere?
 
-### 14. An hour without stopping
+### W14. An hour without stopping
 
 Play for 60 minutes on Low with `--autoplay --no-intro`. Every ten minutes: FPS, memory, longest frame.
 On an Intel MacBook the FPS fell from 30 to 13 in 40 minutes. Does it fall here? Is it heat (does a pause of five minutes bring
 it back?), or does something grow (robots, junk, nodes, memory)? Fix it if the file is yours, else report it.
 
-### 15. Quitting, forced closing and Continue
+### W15. Quitting, forced closing and Continue
 
 Ten times, each at another moment: on the loading screen, in the opening film, with the workbench open, while carrying a bale, on the sled, in a rocket
 flight, while a robot is being built, seconds after buying something, with Alt+F4, and by ending the process in Task Manager.
 Also: Windows shuts down with the game open. Continue each time. Is everything there: cubes, Parts,
 robots, machines, place, goals? A lost save is the worst bug this game can have: report it at once.
 
-### 16. A thousand robots
+### W16. A thousand robots
 
 `tools/big_crews/run.sh 1000 OUT 240` (docs/TOOLS.md, "Big crews"), right after a restart of the laptop, when memory is free. Then the same crew with the map
 open, then 300 and 3,000. FPS, slowest 1%, memory, how long saving takes, and whether Continue brings them all back. **The game's limits on robots wait for this result.**
 
-### 17. First starts on the Light renderer
+### W17. First starts on the Light renderer
 
 Godot 4.7.2 can lock up for good while it prepares
 shaders on its Mobile renderer, which is Light under Settings, Renderer (godotengine/godot issue 123060). The
@@ -284,47 +927,31 @@ fix. It has not been tried on a real slow computer yet.
   minutes before you call it that), and the `[loader] ready` time.
 - Has any first load ever stood still for good on this laptop, in any version? If so, which renderer was it on?
 
-### 18. Windows in other languages (90 minutes)
+### W18. Windows in other languages (90 minutes)
 
 Does the game start in the language Windows is set to? Go through German, Spanish, French, Japanese, Brazilian Portuguese and Simplified Chinese at 1280x720 and
 at 1920x1080: title, Settings, pause menu, map, workbench, Bot Bay, Locker, Juno's tabs, goals, Codex, end card. Cut-off words, English in
-another language, boxes for missing letters, buttons off the screen. Type an accented and a Japanese name where the game asks for one. Report only,
-with pictures: a thread owns the screens.
+another language, boxes for missing letters, buttons off the screen. Type an accented and a Japanese name where the game asks for one. Report with pictures, then fix what you found, one branch for each language.
 
-### 19. The ending, by hand
+### W19. The ending, by hand
 
 From your own game of job 1 when it reaches 15%, without skipping: the film, the numbers, the title and slogan, the "Next: Ochre" card, and an hour of play after it.
 Then fly to Ochre in the same save. Does it feel finished? What was missing?
 
-### 20. Ochre to its end, by hand (one day)
+### W20. Ochre to its end, by hand (one day)
 
 A new save on Ochre as in job 10, normal pace, until its last chapter and its ending. Table of minutes like job 1: each base, each chapter, every time you were
 stuck, bored or waiting, and the best moments. Fix the bugs that stop you, in any file. Text and design wishes go in the report.
 
-### 21. Tidewell to its end, by hand (one day)
+### W21. Tidewell to its end, by hand (one day)
 
 The same. It got the most new chapters and a mail boat, and nobody has played them by hand yet.
 
-### 22. Rime and Anvil to their ends, by hand (two days)
+### W22. Rime and Anvil to their ends, by hand (two days)
 
 The same, one after the other. At Anvil go on after base 16: that part of the story has never been played to its end.
 
-### 23. The whole test suite on Windows (half a day, can run overnight)
+### W23. The whole test suite on Windows (half a day, can run overnight)
 
 `godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`, with nothing else running. Which tests fail on Windows and not on a Mac or in the
 cloud? Look for paths, capital letters in file names, line ends and slow starts. Fix the game if it is a real bug, else the test.
-
-### 24. Finish what the lead's helpers had to leave (two days)
-
-Branches `team/wip-*`, saved in the middle of the work, nothing proven. Begin with `team/wip-hitches` (single long frames when a robot or machine is first built). Read
-the whole difference to `team/lead`, throw out trial files, finish it, measure before and after on this laptop, run the tests, and look at pictures. Push the result
-as `team/playtest-hitches`. Then the others, in the same way. If one looks wrong or has no clear aim, leave it and say why.
-
-### 25. A game that stays smooth for hours
-
-Take the save with the most bases and robots that you have by then. List the ten most expensive things per frame (job 4's tools), then fix them from the top. Lucas's
-aim is that an ordinary laptop plays this game well, also after ten hours.
-
-### When everything is done
-
-Do job 0 again for the newest `team/lead`, then job 1 with a new game, then job 4 with the next cost on your list.
