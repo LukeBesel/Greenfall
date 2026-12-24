@@ -53,7 +53,7 @@ func set_state(_c: BaseCharacter, state: String, level: int) -> void:
 		var fixed: String = p[3]
 		KitMat.apply(mi, fixed if fixed != "" else state, level >= 2)
 		if p[4] >= 0:
-			mi.set_surface_override_material(p[4], FloraKit.material())
+			mi.set_surface_override_material(p[4], FloraKit.material_near_fade())
 
 
 ## Commits a batch's groups under c.
@@ -67,7 +67,7 @@ func flush(c: BaseCharacter, bt: Batch, label: String = "") -> void:
 		mi.name = "%s_%s" % [label, gname] if label != "" else gname
 		var leaves := (mi.mesh as ArrayMesh).surface_find_by_name("leaves" if gname == "alive" else "foliage")
 		if leaves >= 0:
-			mi.set_surface_override_material(leaves, FloraKit.material())
+			mi.set_surface_override_material(leaves, FloraKit.material_near_fade())  # crowns over the sidewalk open up before Lumi
 		_parts.append([mi, gd[0], gd[1], gd[2], leaves])
 	bt.builders.clear()
 
