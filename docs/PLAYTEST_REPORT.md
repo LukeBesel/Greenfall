@@ -12,9 +12,9 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### STOP: on Windows a new player cannot start the newest version, and no save is written (23 December, 22:15)
+### STOP: on Windows a new player cannot start the newest version, and no save is written (23 December, 22:10)
 
-**Please don't release or hand out f4181369, or `team/lead` d7fcb7a6b, for Windows. Every save fails there, each time.** One line repairs it.
+**Please don't release or hand out f4181369, or `team/lead` d7fcb7a6b, for Windows. Every save fails there, each time.** One line repairs it: **branch `team/playtest-fix-save-windows` (6ba65294, on d7fcb7a6b), pushed. Please take it first.**
 
 - **What happens:** the save is written as `slot_0.save.tmp`, but it never becomes `slot_0.save`. `SaveManager.write_dict` returns "not saved". The same goes for the profile file and every other file written that way.
 - **Seen in the finished Windows game (f4181369, exported build, 22:08):** with an empty save folder the title came up, NEW GAME was called, and nothing happened. The loading screen did not come within 15 seconds. The code says why: NEW GAME writes the new profile first (`CradleMode.reset_all`) and stops when that fails. A click on the title's button does nothing; in the box that asks for the name the line "The game could not be saved. Check for free disk space." shows up. This start was made by a script that calls the title's own function, not by a hand on the mouse.
@@ -28,7 +28,7 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 | **f4181369** | **0 of 40** |
 | f4181369 with the one line | 80 of 80 |
 
-The real function in the whole project, started without a window (`team/playtest-saves`, which holds the same lines): 0 of 3. A second try right after the function has returned works at once. In the lead's own save tests on Windows, most fail for this reason (`test_profiles` 6 of 25 pass, `test_save_damage` 2 of 15, `test_cloud_versions` 1 of 9; they ran on `team/playtest-saves`).
+The real function in the whole project, started without a window (`team/playtest-saves`, which holds the same lines): 0 of 3. A second try right after the function has returned works at once. **Save tests on Windows, 19 files, on `team/playtest-saves` (which holds f4181369): 74 of 206 pass without the line, 206 of 206 with it** (4f152d44, 22:15). Among them are the 25 tests for the game open twice on one profile.
 
 **The repair, in `autoload/SaveManager.gd`, `write_dict`:** the file has to be closed by hand after it has been compared, before the rename.
 
@@ -39,11 +39,11 @@ The real function in the whole project, started without a window (`team/playtest
 	# Write-then-rename so a crash mid-save never corrupts the previous save, which stays as .bak.
 ```
 
-It comes as a small branch of its own, `team/playtest-fix-save-windows`, as soon as the save tests have passed with it.
+The branch itself (d7fcb7a6b plus the line and a new test) runs next, and an exported game with the line is being made after that. `main` does not have the fault.
 
 ### Also new: a possible freeze in the Codex, and places on the later planets where a player gets stuck for good (23 December, 22:10)
 
-Helpers read the new code of f4181369 for crashes, dead ends, lost progress and broken screens. **Found by reading, not played.** A test is written for each and runs next.
+Helpers read the new code of f4181369 for crashes, dead ends, lost progress and broken screens. **Found by reading, not played.** For each one a test and a small repair are written; they run tonight, and what passes comes as a small branch.
 
 | | What the player does | Where | Smallest repair |
 |---|---|---|---|
@@ -51,6 +51,7 @@ Helpers read the new code of f4181369 for crashes, dead ends, lost progress and 
 | **Rime, skating chapter** (card step 40 of 62). Likely to happen | Joins the right line a little late, skates to the end, follows the marker back and pushes off again. The line is whole, but the round never ends, also after Continue. **The way to the next planet hangs on it** | `planet/planets/rime/tales/lake.gd:526`, `:544`, `:127` | End the round whenever its right line is whole, in `_carve` and in `_catch_up` (this also frees stuck saves) |
 | **Anvil, train job**, second station. Likely to happen | Sets the points to the side track and drives in forwards. The wagon couples to the front, the job only counts wagons behind, and no key lets go. No later story step can start. The 100% finish still can | `planet/planets/anvil/rail_line.gd:775`, `engine_nine.gd:618`, `:989` | Only the wagon that is meant to be pushed may couple in front; on loading, put a wrongly coupled one back |
 | **Rime, heat pipe job (10th base)** and **snow marker job (15th base)**. Rare | Quits within half a second of the last bolt, notch or lamp. After Continue all is in place, but it never counts, and that base can never be woken. The story and the way to the next planet go on. After the tenth base the rocket never lists the six bases behind it, and Rime's late works never open | `rime/jobs/pulse.gd:823`, `:1130`; `rime/jobs/roadmen.gd:488` | When the job is laid out again, finish it if everything is in place |
+| **Anvil, crane job** in the last chapter. Very rare | Quits in the fifth of a second in which a ring settles. After Continue it lies in place but never counts | `planet/planets/anvil/cast_crane.gd`, `from_state` | Set it down again on loading |
 
 Read the same way and clean: Verdance (the first planet), Ochre, Tidewell, and the shared base of all late jobs. Small ones: on Rime, a block can come back invisible after a bell rung within 0.7 s, and the last film of the lens chapter can start under an open Codex; the crew's closing letter there can get lost if the player quits within 4 s.
 
