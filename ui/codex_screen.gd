@@ -317,8 +317,17 @@ func _focus_tab() -> void:
 ## Focus taken before the page is laid out scrolled it to a wrong place: show the top, or as far
 ## down as the chosen thing needs.
 func _show_focus() -> void:
-	for i: int in 2:
-		await get_tree().process_frame
+	_in_frames(2, _bring_focus_into_view)
+
+
+## Connected and not awaited: a book closed and gone before then is simply forgotten.
+func _in_frames(n: int, then: Callable) -> void:
+	var step: Callable = then if n <= 1 else _in_frames.bind(n - 1, then)
+	if not get_tree().process_frame.is_connected(step):  # two tabs in one frame ask once
+		get_tree().process_frame.connect(step, CONNECT_ONE_SHOT)
+
+
+func _bring_focus_into_view() -> void:
 	if not is_open or not is_instance_valid(_focus_first) or not _focus_first.has_focus():
 		return
 	var n: Node = _focus_first.get_parent()
@@ -326,9 +335,15 @@ func _show_focus() -> void:
 		n = n.get_parent()
 	if n:
 		(n as ScrollContainer).scroll_vertical = 0
-		await get_tree().process_frame
-		if is_instance_valid(n) and is_instance_valid(_focus_first):
-			(n as ScrollContainer).ensure_control_visible(_focus_first)
+		_in_frames(1, _ensure_focus_seen)
+
+
+func _ensure_focus_seen() -> void:
+	var n: Node = _focus_first if is_instance_valid(_focus_first) else null
+	while n != null and not n is ScrollContainer:
+		n = n.get_parent()
+	if n:
+		(n as ScrollContainer).ensure_control_visible(_focus_first)
 
 
 func _scroll() -> ScrollContainer:

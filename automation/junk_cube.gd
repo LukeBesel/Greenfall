@@ -260,23 +260,26 @@ func _park_tick() -> void:
 
 func _park(keep_place: bool) -> void:
 	parked = true
+	var flying: bool = linear_velocity.length() > 1.5
 	freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
 	freeze = true
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	if not keep_place:
-		seat()
+		seat(flying)
 
 
 ## Puts a bale that is under the ground, or falling with nothing under it, on the ground at its own
 ## latitude and longitude. One that rests on something (a stack, a slab) is left as it lies.
-func seat() -> void:
+## `flying`: it was on its way through the air when it was put to sleep (a ship taking off had knocked
+## it up): it hung there until somebody came back.
+func seat(flying: bool = false) -> void:
 	if not ground_fn.is_valid():
 		return
 	var up: Vector3 = global_position.normalized()
 	var g: Vector3 = ground_fn.call(up)
 	var h: float = global_position.length() - g.length()
-	if h < size * 0.4 or (h > size * 0.6 and linear_velocity.dot(up) < -1.5):
+	if h < size * 0.4 or (h > size * 0.6 and (flying or linear_velocity.dot(up) < -1.5)):
 		global_position = g + up * size * 0.55
 		linear_velocity = Vector3.ZERO
 		angular_velocity = Vector3.ZERO

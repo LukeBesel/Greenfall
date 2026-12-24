@@ -127,3 +127,15 @@ func test_the_scale_still_reaches_every_bale_on_its_pad() -> void:
 	assert_gt(on, 50)
 	JunkCube.planet_radius = 0.0
 	assert_eq(d._reach_sq(), INF, "the flat game's pad has no ceiling here")
+
+
+func test_a_bale_knocked_up_as_the_ship_leaves_does_not_hang_in_the_air() -> void:
+	var c := _bale(0.0)
+	await _settle(c)
+	c.apply_central_impulse(Vector3(0, 12.0 * c.mass, 0))
+	await wait_physics_frames(20)
+	assert_gt(c.global_position.y, R + 1.5, "on its way up")
+	_near = false
+	await wait_physics_frames(JunkCube.PARK_EVERY + 2)
+	assert_true(c.parked)
+	assert_almost_eq(c.global_position.y, R + c.size * 0.55, 0.05, "asleep on the ground")
