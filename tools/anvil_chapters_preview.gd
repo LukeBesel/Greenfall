@@ -1,6 +1,6 @@
 extends Node
 ## Dev: plays one of Anvil's two late chapters without playing up to it (docs/planets/ANVIL_CHAPTERS.md).
-## Added to the world by `--anvil-chapter=rail|cast` (planet/planets/anvil/hooks.gd). It sets the card
+## Added to the world by `--anvil-chapter=rail|cast|night` (planet/planets/anvil/hooks.gd). It sets the card
 ## to the chapter's first step, sets Lumi down where the marker stands instead of walking him there,
 ## presses E, and lets the chapter's own test player work the machines (trail_play).
 ##   godot --headless --path . -- --fresh --save-dir=ch_rail --planet-start=anvil \
