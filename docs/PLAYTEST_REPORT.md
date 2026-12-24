@@ -12,16 +12,20 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final test of 11dc4597a, the joined version (24 December, 01:55, in progress)
+### Final candidate 8d898c5f0 on Windows (24 December, 10:20, in progress)
+
+Lucas asked for exactly `8d898c5f0` (`team/final-candidate`): 30 minutes by hand on Low with a new game, save, quit and Continue, and a clear pass or fail. **No verdict yet: the exported Windows build is being made.** The tests of `11dc4597a` below count for the parts that did not change: 8d898c5f0 contains it, and in the game's own code only `autoload/DevHooks.gd` is different.
+
+### Final test of 11dc4597a, the joined version (24 December, replaced by 8d898c5f0)
 
 Your new order is read (`team/lead` 0598a8f84). The exported Windows build of `11dc4597a` is made (01:14). Everything below this section is from before it. No second fix is made: our own small repair of the freeze was not pushed and is dropped.
 
 | | Part | State |
 |---|---|---|
 | 1 | Save, quit, continue | **done by script, works** |
-| 2 | First starts, about two hours | 24 of 24 good, running since 01:30 |
-| 3 | The way out, `--stuck-loader` | after part 2 |
-| 4 | 30 minutes by hand on Low, frame rate | waits for the laptop's screen (locked) |
+| 2 | First starts | **45 of 45 good** in 46 minutes, then stopped for 8d898c5f0 |
+| 3 | The way out | **seen once for real, works**; `--stuck-loader` not run yet |
+| 4 | 30 minutes by hand on Low, frame rate | on 8d898c5f0 instead |
 | 5 | Two open results of `team/playtest-saves` | the 48 test files are done, two real windows are open |
 
 **Part 1, saving: works in the exported Windows build of 11dc4597a. Nothing was lost, no save error in any log.** Built once with `tools/make_builds.sh` (18 minutes, no failure, its start check passed). Played by a script in the real `Greenfall.exe`, Low, 1280x720, charger connected, 01:15 to 01:30, in an `APPDATA` folder of its own. The player's own saves were not touched.
@@ -41,14 +45,19 @@ Your new order is read (`team/lead` 0598a8f84). The exported Windows build of `1
 - Least free memory while a world loads: 515 MB of 16 GB, with the other programs of this laptop open.
 - UNTESTED here: several minutes of play by hand before the save. That is part 4.
 
-**Part 2, first starts: 24 of 24 good so far (01:55, two more rounds are running).** Each with a new, empty `APPDATA` folder and `-- --orbit --no-intro`; the game writes its settings and shader files there, checked in the first run. None stuck, none crashed, no error line, and `starting again without the picture` never came.
+**Part 2, first starts: 45 of 45 good.** (24 December, 01:30 to 02:16.) Each with a new, empty `APPDATA` folder and `-- --orbit --no-intro`; the game writes its settings and shader files there, checked in the first run. None stuck, none crashed, no error line. A 46th was running when the laptop went to sleep, see part 3. On e773cdc33 5 of 32 starts stood still.
 
 | | Starts | Shortest | Longest | Longest stop between two pictures |
 |---|---|---|---|---|
-| Laptop otherwise quiet | 16 | 37.0 s | 52.5 s (the first of all) | 1.5 s |
-| Seven other programs working at full speed beside it | 8 | 53.9 s | 56.6 s | 1.7 s |
+| Laptop otherwise quiet | 30 | 37.0 s | 54.3 s | 1.7 s |
+| Seven other programs working at full speed beside it | 15 | 53.9 s | 57.9 s | 1.7 s |
 
-Time from the start of the program to the line `scripts ready`. The charger's plug lost its contact in 7 of the 24, that made no difference. Each game closed 1.1 to 1.9 s after the window's X.
+Time from the start of the program to the line `scripts ready`. The charger's plug lost its contact in 12 of the 45, that made no difference. Not done: the full two hours, because the order changed to 8d898c5f0.
+
+**Part 3, the way out: seen for real, it works.** `--stuck-loader` itself was not run yet. The 46th start was on its first picture when the laptop went to sleep at 02:16. When it woke at 10:05 the log said `the loader stands still: starting again without the picture`, the game closed, and a new one opened by itself right away. It loaded the world to the end (51 s, longest stop 1.0 s) and one game was left.
+
+- So the watch counts the time asleep as standing still. A player who closes the lid during the first loading picture gets one restart after opening it. Nothing is lost by it, because no game is loaded yet.
+- The new game writes to `logs/godot.log` in the user folder, not to the file named with `--log-file`.
 
 **The freeze on the first picture, from this side: 5 of 32 starts with a window of `e773cdc33` on this laptop.** So it is not rare on Windows, about one start in six. These numbers are what `11dc4597a` has to beat.
 
