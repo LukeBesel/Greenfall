@@ -4,19 +4,21 @@ Lucas, 23 Dec 2026: "finish up this game soon". No new content after the last ba
 
 The game counts as finished when every line in part 1 is crossed off, for the version that is handed out. A line is crossed off only when somebody ran it, with the commit and where. A new version starts again at "open" for the lines marked *each version*.
 
+**Now: ready to play, not finished.** The version handed out is `08de3fc22` (24 Dec, 01:00 UTC), as Greenfall.app in Lucas's Play Greenfall folder and as a Windows zip.
+
 ## 1. Must be true
 
 | | What | State |
 |---|---|---|
-| [ ] | All unit tests pass (*each version*) | open for the last batch |
-| [ ] | All automatic play-throughs pass (*each version*): crash film, first ten minutes, all bases of Planet 1, ending, travel, later planets, museums, save and load, controller | open for the last batch. 4d873be9b: 56 groups ran, 52 passed, 4 failed. Two of those passed when run again (first ten minutes, travel with an old save), one was the test's own sample save (corrected, passes), one was a wrong button after Settings on a controller (fixed, being run again) |
-| [ ] | Each of the five planets can be played to 100% and left again, without cheats | open. Anvil: a goal was missing, fixed in the last batch. To be confirmed for all five in the last batch |
-| [ ] | Old saves load and go on, nothing lost (*each version*) | open for the last batch |
-| [ ] | The Mac app starts for the first time on a clean Mac account, reaches the title and the game, no error in the log (*each version*) | done for d2e6d8aca: 69 and 65 s, longest stop 1.2 s. Open for the last batch |
-| [ ] | The Windows version starts, plays 30 minutes, saves, loads and quits on the Dell | partly: 418a4040f (23 Dec) started three times, 80 s the first time, no error in the logs, played for some minutes. 30 minutes with save and load are open. Needs the Dell (docs/PLAYTEST_TASKS.md, job 0) |
-| [ ] | It is playable on the Dell on Low | 418a4040f: 24.6 FPS on average on Low, slowest 1% at 8 FPS, on a busy laptop. New number needed for the last batch, then Lucas decides whether that is enough or the needed hardware is set higher |
+| [x] | All unit tests pass (*each version*) | 08de3fc22: all 618 test files, in the cloud |
+| [ ] | All automatic play-throughs pass (*each version*): crash film, first ten minutes, all bases of Planet 1, ending, travel, later planets, museums, save and load, controller | 08de3fc22: the 20 for save, load, quit and old saves. 78f636347 (the same game before the save fix and a small fix on Rime): all 48 groups, and Planet 1 from a new game to the ending with three quits. The full set is running on 08de3fc22 on the Mac |
+| [ ] | Each of the five planets can be played to 100% and left again, without cheats | open. Long runs to 100% on Ochre, Rime and Anvil, and the whole game in one save, are still going in the cloud |
+| [x] | Old saves load and go on, nothing lost (*each version*) | 08de3fc22: the automatic checks, and on the Mac a copy of a real save from 19 Nov (save version 4) opened, played, was saved, closed and continued. All 8 cleaned areas, the robot and the cubes were there |
+| [x] | The Mac app starts for the first time on a clean Mac account, reaches the title and the game, no error in the log (*each version*) | 08de3fc22: 65 s, longest stop 1.1 s, no error in the log. Tried with a new app id and an empty home folder on the lead's Mac, not on a separate Mac account |
+| [ ] | The Windows version starts, plays 30 minutes, saves, loads and quits on the Dell | partly: 418a4040f (23 Dec) started three times on the Dell, 80 s the first time, no error in the logs, played for some minutes. **08de3fc22 has never been started on Windows.** 30 minutes with save and load are open. Needs the Dell (docs/PLAYTEST_TASKS.md, job 0) |
+| [ ] | It is playable on the Dell on Low | 418a4040f: 24.6 FPS on average on Low, slowest 1% at 8 FPS, on a busy laptop. New number needed for 08de3fc22, then Lucas decides whether that is enough or the needed hardware is set higher |
 | [ ] | No freeze or crash in one hour on an Intel MacBook | **open.** The graphics hang was seen on both Intel MacBooks and is not proven gone. If it stays, Intel Macs are left out of the supported list, or Lucas decides on PR 273 |
-| [ ] | Every screen readable and usable with a mouse and with a controller | automatic check: open for the last batch. A real controller was never tried |
+| [ ] | Every screen readable and usable with a mouse and with a controller | the automatic check with a controller passed on 78f636347. A real controller was never tried |
 | [ ] | One person who doesn't know the game plays the first 30 minutes without help | open. Needs Lucas or a friend |
 
 ## 2. Before it is sold (not needed to call the game finished)
