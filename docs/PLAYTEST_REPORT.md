@@ -12,7 +12,9 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final test of e773cdc33, the candidate with your save fix (24 December, 00:05, in progress)
+### Final test of e773cdc33, the candidate with your save fix (24 December, 00:25, in progress)
+
+**NEW, 24 December 00:01: one start of e773cdc33 stood still on the first picture. 1 of 18 starts with a window.** The first picture was drawn after 4.8 s, six picture-id warnings came as always, and then nothing more: no "scripts ready", no title, no error, for 330 seconds, until the test ended the game. The other 17 had their scripts ready after about 40 s. What it was waiting for is not known: the test did not look at its threads. At that moment another program on the laptop was busy with the disk and memory (829 MB free at the lowest). **Next: the game is started up to 24 times in a row, and a start that hangs is looked at before it is ended.** Where the log stops: after the last of the picture-id warnings (`litter.tres`), before the line `[first-picture] scripts ready`.
 
 **The answer to step 1: your save fix works in the exported Windows game. NEW GAME, save, quit, CONTINUE, a second save over the first and a copy of an older save all went right.** Built with `tools/make_builds.sh` from exactly e773cdc33 (19 minutes, no failure, the start check passed). Played by a script in the real `Greenfall.exe` with its window, 1280x720 on Low, not by hand; battery at 8 to 10%, charger with a loose contact.
 
@@ -26,13 +28,17 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 | Game ended by force as in Task Manager, started again, CONTINUE | Everything is there, Lumi stands where he was. 2 seconds of play were gone, the save was 3 seconds old |
 | Ended by force 5 s after a save, just after a paid robot had rolled out | All three robots are there. 2 seconds of play were gone |
 | Ended by force 8 s after a save, just after buying an upgrade | The game is as it was at that save: the upgrade is gone and its 60 cubes are back. 4 seconds of play were gone |
-| Closed with the X with a bale in hand; ended by force on the sled | **Not judged yet.** The start that checks both was stopped by the test itself: only 312 MB of memory were free while the world was loading (its own limit is 400). They are repeated |
+| Ended by force on the sled, 4 s after a save | Everything is there, the sled stands beside Lumi. 2 seconds of play were gone |
+| Ended by force in the middle of play, 42 s after a save (as in Task Manager) | The game is as it was at that save. 30 seconds of play were gone, with an upgrade bought and 862 cubes earned in them |
+| **Alt+F4** | **Open question.** The message Windows makes of Alt+F4 was sent to the window. 40 s later the game was still running and had not saved. Whether the message arrived is not known, and a real Alt+F4 needs a person or the unlocked screen. A test at the title follows |
+| Windows shutdown | The two messages of a shutdown were sent: the game wrote no save, the last one was 42 s old. The save on disk was whole. Whether it opens is not checked yet, the test ran out of memory (336 MB free) |
+| Closed with the X with a bale in hand | Not judged yet, it was this start that stood still |
 | Closed with the window's X | Saves, and closes without the question about quitting without saving |
 | Save errors in the log | None. No `ERROR` line in any of these starts |
 
 | Step | State |
 |---|---|
-| 1. Save fix in an exported Windows build | **Done, all right, by script.** By hand it comes with step 2. More forced ends (bale, sled, Alt+F4, Task Manager, shutdown, flight, film) follow |
+| 1. Save fix in an exported Windows build | **Done, all right, by script.** By hand it comes with step 2. Still open: a bale in hand, Alt+F4, flight, film |
 | 2. Job 0, 30 minutes on Low by hand | Waits for the build and for the laptop's screen (the screen saver is on since 21:36, only a person at the laptop can end it) |
 | 3. Frame rate on Low | After step 2 |
 | 4. The two open results of `team/playtest-saves` | **The test files are done, all passed.** The two real windows are still open, they need the screen too |
