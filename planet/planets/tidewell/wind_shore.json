@@ -1,0 +1,17 @@
+{
+  "_doc": "The morning after the big wind (wind_shore.gd). The six finds lie on the home islet's own beach: half_m and step_m: how far round the pad and how finely it is searched, room_m: free sand each way round a find, apart_m: closer than this to each other is reported, light_m: how far they stay from Pan Light, whose stores stand on the sand. see_m: how far off the gulls over a find are seen, beach_m: the drift line, the wet sand and a find that has been seen before, near_m: so near a find is first made out, use_m: E. gulls: how many over each find, circle_m and high_m: their circle, cry_s: seconds between two cries. The places are kept in the save.",
+  "half_m": 45.0,
+  "step_m": 1.0,
+  "room_m": 1.3,
+  "apart_m": 14.0,
+  "light_m": 16.0,
+  "see_m": 240.0,
+  "beach_m": 110.0,
+  "near_m": 17.0,
+  "use_m": 2.8,
+  "gulls": 3,
+  "gull_size": 1.7,
+  "circle_m": 3.6,
+  "high_m": 7.5,
+  "cry_s": [8.0, 15.0]
+}

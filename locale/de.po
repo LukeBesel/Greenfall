@@ -3425,6 +3425,489 @@ msgstr "Ventil „%s“ zudrehen"
 msgid "It springs back. Not that one yet."
 msgstr "Es springt zurück. Das ist noch nicht dran."
 
+#: planet/planets/tidewell/wind_board.gd:179
+msgid "%s   listen to the storm warning"
+msgstr "%s   die Sturmwarnung anhören"
+
+#: planet/planets/tidewell/wind_board.gd:180
+msgid "%s   look at the storm chart"
+msgstr "%s   die Sturmkarte ansehen"
+
+#: planet/planets/tidewell/wind_board.gd:181
+msgid "%s   light the Pan Light and sit out the storm"
+msgstr "%s   das Salinenlicht anzünden und den Sturm abwarten"
+
+#: planet/planets/tidewell/wind_board.gd:182
+msgid "%s   hang up Ruth's lantern"
+msgstr "%s   Ruths Laterne aufhängen"
+
+#: planet/planets/tidewell/wind_board.gd:208 data/planets/tidewell/chapters.json:chapters[tw_radio].title
+msgid "The harbour radio"
+msgstr "Der Hafenfunk"
+
+#: planet/planets/tidewell/wind_board.gd:209
+msgid ""
+"All islands, all islands. Big wind coming in from the sea.\n"
+"\n"
+"Tie down what is loose. Close what bangs. Bring in the chairs.\n"
+"\n"
+"The Pan Light stays lit. Good night, and good luck."
+msgstr ""
+"An alle Inseln, an alle Inseln. Vom Meer kommt großer Wind.\n"
+"\n"
+"Bindet fest, was lose ist. Schließt, was klappert. Holt die Stühle herein.\n"
+"\n"
+"Das Salinenlicht bleibt an. Gute Nacht und viel Glück."
+
+#: planet/planets/tidewell/wind_board_props.gd:283
+msgid "STORM BOARD"
+msgstr "STURMTAFEL"
+
+#: planet/planets/tidewell/wind_board_props.gd:285
+msgid "Storm"
+msgstr "Sturm"
+
+#: planet/planets/tidewell/wind_board_props.gd:286
+msgid "Fair"
+msgstr "Schön"
+
+#: planet/planets/tidewell/wind_chair.gd:56
+msgid "%s   pick up Grandad's chair"
+msgstr "%s   Opas Stuhl hochheben"
+
+#: planet/planets/tidewell/wind_chair.gd:122
+msgid "%s   set the chair down out of the wind"
+msgstr "%s   den Stuhl im Windschatten abstellen"
+
+#: planet/planets/tidewell/wind_chart.gd:61
+msgid "two boats"
+msgstr "zwei Boote"
+
+#: planet/planets/tidewell/wind_chart.gd:62
+msgid "two hoppers"
+msgstr "zwei Trichter"
+
+#: planet/planets/tidewell/wind_chart.gd:63
+msgid "two loads of freight"
+msgstr "zwei Ladungen Fracht"
+
+#: planet/planets/tidewell/wind_chart.gd:64
+msgid "two lamps"
+msgstr "zwei Lampen"
+
+#: planet/planets/tidewell/wind_chart.gd:65
+msgid "four lamps"
+msgstr "vier Lampen"
+
+#: planet/planets/tidewell/wind_chart.gd:66
+msgid "six lamps"
+msgstr "sechs Lampen"
+
+#: planet/planets/tidewell/wind_chart.gd:67
+msgid "two shutters"
+msgstr "zwei Fensterläden"
+
+#: planet/planets/tidewell/wind_chart.gd:68
+msgid "four shutters"
+msgstr "vier Fensterläden"
+
+#: planet/planets/tidewell/wind_chart.gd:69
+msgid "five shutters"
+msgstr "fünf Fensterläden"
+
+#: planet/planets/tidewell/wind_chart.gd:70
+msgid "Grandad's chair"
+msgstr "Opas Stuhl"
+
+#: planet/planets/tidewell/wind_chart.gd:84
+msgid "Sheltered"
+msgstr "Geschützt"
+
+#: planet/planets/tidewell/wind_chart.gd:84
+msgid "Breezy"
+msgstr "Windig"
+
+#: planet/planets/tidewell/wind_chart.gd:84
+msgid "Wide open"
+msgstr "Ganz offen"
+
+#: planet/planets/tidewell/wind_chart.gd:154
+msgid "STORM CHART"
+msgstr "STURMKARTE"
+
+#: planet/planets/tidewell/wind_chart.gd:162
+msgid "Which island do we make ready next?"
+msgstr "Welche Insel machen wir als Nächstes bereit?"
+
+#: planet/planets/tidewell/wind_chart.gd:181
+msgid "Open islands are easier while the wind is still low."
+msgstr "Offene Inseln sind leichter, solange der Wind noch schwach ist."
+
+#: planet/planets/tidewell/wind_chart.gd:182
+msgid "{ui_accept}  choose     {ui_cancel}  close"
+msgstr "{ui_accept}  wählen     {ui_cancel}  schließen"
+
+#: planet/planets/tidewell/wind_chart.gd:220
+msgid "%d of %d ready"
+msgstr "%d von %d bereit"
+
+#: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:334
+msgid "Ready"
+msgstr "Bereit"
+
+#: planet/planets/tidewell/wind_flame.gd:89
+msgid "%s   take a flame from the hearth"
+msgstr "%s   eine Flamme vom Feuerkorb nehmen"
+
+#: planet/planets/tidewell/wind_flame.gd:306
+msgid "%s   take a flame from the lamp"
+msgstr "%s   eine Flamme von der Lampe nehmen"
+
+#: planet/planets/tidewell/wind_flame.gd:306
+msgid "%s   light the storm lamp"
+msgstr "%s   die Sturmlampe anzünden"
+
+#: planet/planets/tidewell/wind_flame.gd:323
+msgid "A gust blows a bare flame out. Behind a windbreak the air is still. Wait there until it has passed."
+msgstr "Eine Böe bläst eine offene Flamme aus. Hinter einem Windschutz steht die Luft still. Warte dort, bis sie vorbei ist."
+
+#: planet/planets/tidewell/wind_rope.gd:201
+msgid "%s   take the rope"
+msgstr "%s   das Seil nehmen"
+
+#: planet/planets/tidewell/wind_rope.gd:202
+msgid "%s   pull it tight"
+msgstr "%s   festziehen"
+
+#: planet/planets/tidewell/wind_rope.gd:202
+msgid "%s   loop the rope round the peg"
+msgstr "%s   das Seil um den Pflock legen"
+
+#: planet/planets/tidewell/wind_rope.gd:230
+msgid "The rope goes from peg to peg, over the top. The red rag shows the next one."
+msgstr "Das Seil läuft von Pflock zu Pflock, obendrüber. Der rote Lappen zeigt den nächsten."
+
+#: planet/planets/tidewell/wind_rope.gd:261
+msgid "Both boats are tied down. They have waited 300 years. One more night is nothing."
+msgstr "Beide Boote sind festgebunden. Sie haben 300 Jahre gewartet. Eine Nacht mehr macht nichts."
+
+#: planet/planets/tidewell/wind_rope.gd:261
+msgid "The boat sits still now. The wind will have to look elsewhere."
+msgstr "Das Boot liegt jetzt still. Der Wind muss sich etwas anderes suchen."
+
+#: planet/planets/tidewell/wind_rope.gd:262
+msgid "Both hoppers are covered. Nothing here will fly."
+msgstr "Beide Trichter sind abgedeckt. Hier fliegt nichts mehr weg."
+
+#: planet/planets/tidewell/wind_rope.gd:262
+msgid "The tarpaulin lies flat. The ore stays where it is."
+msgstr "Die Plane liegt glatt. Das Erz bleibt, wo es ist."
+
+#: planet/planets/tidewell/wind_rope.gd:263
+msgid "All the freight is tied down. The ferry people would have signed for it."
+msgstr "Die ganze Fracht ist festgebunden. Die Leute von der Fähre hätten dafür unterschrieben."
+
+#: planet/planets/tidewell/wind_rope.gd:263
+msgid "The crates stand still. Whatever is in them is safe."
+msgstr "Die Kisten stehen still. Was auch immer darin ist, es ist sicher."
+
+#: planet/planets/tidewell/wind_shutters.gd:127
+msgid "%s   latch the shutter"
+msgstr "%s   den Fensterladen verriegeln"
+
+#: planet/planets/tidewell/wind_watch.gd:124
+msgid "The tide is over the flats. From up here it is all sea."
+msgstr "Die Flut steht über dem Watt. Von hier oben ist alles Meer."
+
+#: planet/planets/tidewell/wind_watch.gd:125
+msgid "Anyone who is still out there will look for this light. You turn it, Lumi. I will listen."
+msgstr "Wer jetzt noch draußen ist, wird nach diesem Licht suchen. Du drehst es, Lumi. Ich höre zu."
+
+#: planet/planets/tidewell/wind_watch.gd:128
+msgid "Still blowing. Somebody is still out there."
+msgstr "Es weht noch. Da draußen ist noch jemand."
+
+#: planet/planets/tidewell/wind_watch.gd:163
+msgid "Further left."
+msgstr "Weiter nach links."
+
+#: planet/planets/tidewell/wind_watch.gd:163
+msgid "Further right."
+msgstr "Weiter nach rechts."
+
+#: planet/planets/tidewell/wind_watch.gd:163
+msgid "You are nearly on them."
+msgstr "Du hast sie fast."
+
+#: planet/planets/tidewell/wind_watch.gd:172
+msgid "They are waiting for the light. There is no hurry."
+msgstr "Sie warten auf das Licht. Es eilt nicht."
+
+#: planet/planets/tidewell/wind_watch.gd:188
+msgid "Ruth's log: \"Counted the lights this evening. Eleven boats, all in. I counted twice, because I like the number.\""
+msgstr "Ruths Logbuch: „Heute Abend die Lichter gezählt. Elf Boote, alle da. Ich habe zweimal gezählt, weil ich die Zahl mag.“"
+
+#: planet/planets/tidewell/wind_watch.gd:189
+msgid "Ruth's log: \"Bad night. Ten in by one o'clock. The eleventh wanted to finish his soup first.\""
+msgstr "Ruths Logbuch: „Schlimme Nacht. Um eins waren zehn da. Der elfte wollte erst seine Suppe aufessen.“"
+
+#: planet/planets/tidewell/wind_watch.gd:190
+msgid "Ruth's log: \"They ask why I sit up. I ask them who else would count.\""
+msgstr "Ruths Logbuch: „Sie fragen, warum ich wach bleibe. Ich frage sie, wer sonst zählen würde.“"
+
+#: planet/planets/tidewell/wind_watch.gd:201
+msgid "Lower the light a moment. Look at the horizon."
+msgstr "Lass das Licht kurz sinken. Schau zum Horizont."
+
+#: planet/planets/tidewell/wind_watch.gd:211
+msgid "Those are the islands you made ready. Every lamp is still burning."
+msgstr "Das sind die Inseln, die du bereit gemacht hast. Jede Lampe brennt noch."
+
+#: planet/planets/tidewell/wind_watch.gd:214
+msgid "And one more. The Far Light is with us tonight."
+msgstr "Und noch eins. Das Ferne Licht ist heute Nacht bei uns."
+
+#: planet/planets/tidewell/wind_watch.gd:230
+msgid "The wind is going round. That was the worst of it."
+msgstr "Der Wind dreht. Das war das Schlimmste."
+
+#: planet/planets/tidewell/wind_watch.gd:234
+msgid "Ruth's log: \"Morning. All in. I am going to bed.\""
+msgstr "Ruths Logbuch: „Morgen. Alle da. Ich gehe ins Bett.“"
+
+#: planet/planets/tidewell/wind_watch.gd:271
+msgid "Listen. Terns, somewhere to the left."
+msgstr "Hör mal. Seeschwalben, irgendwo links."
+
+#: planet/planets/tidewell/wind_watch.gd:271
+msgid "Listen. Terns, somewhere to the right."
+msgstr "Hör mal. Seeschwalben, irgendwo rechts."
+
+#: planet/planets/tidewell/wind_watch.gd:271
+msgid "Listen. Terns, straight ahead."
+msgstr "Hör mal. Seeschwalben, geradeaus."
+
+#: planet/planets/tidewell/wind_watch.gd:272
+msgid "They see it. Keep the light on them and they will follow it in."
+msgstr "Sie sehen es. Halt das Licht auf sie, dann folgen sie ihm herein."
+
+#: planet/planets/tidewell/wind_watch.gd:273
+msgid "Eight terns on the railing. They do not look grateful. Terns never do."
+msgstr "Acht Seeschwalben auf dem Geländer. Dankbar sehen sie nicht aus. Das tun Seeschwalben nie."
+
+#: planet/planets/tidewell/wind_watch.gd:275
+msgid "A small lamp, far to the left. That is no star."
+msgstr "Eine kleine Lampe, weit links. Das ist kein Stern."
+
+#: planet/planets/tidewell/wind_watch.gd:275
+msgid "A small lamp, far to the right. That is no star."
+msgstr "Eine kleine Lampe, weit rechts. Das ist kein Stern."
+
+#: planet/planets/tidewell/wind_watch.gd:275
+msgid "A small lamp, straight ahead. That is no star."
+msgstr "Eine kleine Lampe, geradeaus. Das ist kein Stern."
+
+#: planet/planets/tidewell/wind_watch.gd:276
+msgid "Two Skimmers on a raft. They were told to be home by four."
+msgstr "Zwei Skimmer auf einem Floß. Sie sollten um vier zu Hause sein."
+
+#: planet/planets/tidewell/wind_watch.gd:277
+msgid "The raft is in. Both of them say this was the plan."
+msgstr "Das Floß ist da. Beide sagen, das war so geplant."
+
+#: planet/planets/tidewell/wind_watch.gd:279
+msgid "Something is breathing, to the left. Slow, and very large."
+msgstr "Da atmet etwas, links. Langsam und sehr groß."
+
+#: planet/planets/tidewell/wind_watch.gd:279
+msgid "Something is breathing, to the right. Slow, and very large."
+msgstr "Da atmet etwas, rechts. Langsam und sehr groß."
+
+#: planet/planets/tidewell/wind_watch.gd:279
+msgid "Something is breathing, straight ahead. Slow, and very large."
+msgstr "Da atmet etwas, geradeaus. Langsam und sehr groß."
+
+#: planet/planets/tidewell/wind_watch.gd:280
+msgid "A mother and her calf. The calf follows the light, and she follows the calf."
+msgstr "Eine Mutter und ihr Kalb. Das Kalb folgt dem Licht, und sie folgt dem Kalb."
+
+#: planet/planets/tidewell/wind_watch.gd:281
+msgid "They will rest here, out of the wind. Bram once said it was a rock. It was not a rock."
+msgstr "Sie ruhen sich hier aus, im Windschatten. Bram hat einmal gesagt, es sei ein Felsen. Es war kein Felsen."
+
+#: planet/planets/tidewell/wind_watch.gd:283
+msgid "Wait. Very far out, to the left. Something is blinking."
+msgstr "Warte. Sehr weit draußen, links. Da blinkt etwas."
+
+#: planet/planets/tidewell/wind_watch.gd:283
+msgid "Wait. Very far out, to the right. Something is blinking."
+msgstr "Warte. Sehr weit draußen, rechts. Da blinkt etwas."
+
+#: planet/planets/tidewell/wind_watch.gd:283
+msgid "Wait. Very far out, straight ahead. Something is blinking."
+msgstr "Warte. Sehr weit draußen, geradeaus. Da blinkt etwas."
+
+#: planet/planets/tidewell/wind_watch.gd:284
+msgid "It answers us. Three short. That is the mail boat's lantern."
+msgstr "Es antwortet uns. Dreimal kurz. Das ist die Laterne vom Postboot."
+
+#: planet/planets/tidewell/wind_watch.gd:285
+msgid "She slipped her rope, and there is nobody aboard. Olga's lantern still answers this light. She came home by it."
+msgstr "Es hat sich losgerissen, und niemand ist an Bord. Olgas Laterne antwortet diesem Licht immer noch. So hat es nach Hause gefunden."
+
+#: planet/planets/tidewell/wind_watch.gd:330
+msgid "Keep the light on them"
+msgstr "Halt das Licht auf sie"
+
+#: planet/planets/tidewell/wind_watch.gd:332
+msgid "turn the light"
+msgstr "das Licht drehen"
+
+#: planet/planets/tidewell/wind_words.gd:13
+msgid "%s   set the crate upright"
+msgstr "%s   die Kiste aufrichten"
+
+#: planet/planets/tidewell/wind_words.gd:14
+msgid "%s   pick up the toy boat"
+msgstr "%s   das Spielzeugboot aufheben"
+
+#: planet/planets/tidewell/wind_words.gd:15
+msgid "%s   pull the boots out"
+msgstr "%s   die Stiefel herausziehen"
+
+#: planet/planets/tidewell/wind_words.gd:16
+msgid "%s   look under the cup"
+msgstr "%s   unter die Tasse schauen"
+
+#: planet/planets/tidewell/wind_words.gd:17
+msgid "%s   unwrap the packet"
+msgstr "%s   das Päckchen auswickeln"
+
+#: planet/planets/tidewell/wind_words.gd:18
+msgid "%s   lift the lantern out"
+msgstr "%s   die Laterne herausheben"
+
+#: planet/planets/tidewell/wind_words.gd:25
+msgid "F R E I G H T   N O T E"
+msgstr "F R A C H T B R I E F"
+
+#: planet/planets/tidewell/wind_words.gd:25
+msgid "One crate of tea"
+msgstr "Eine Kiste Tee"
+
+#: planet/planets/tidewell/wind_words.gd:26
+msgid ""
+"To: the night shift, Ore Barge\n"
+"From: Olga, mail boat\n"
+"\n"
+"You still have my teapot. You may as well have something to put in it.\n"
+"\n"
+"Keep dry."
+msgstr ""
+"An: die Nachtschicht, Erzkahn\n"
+"Von: Olga, Postboot\n"
+"\n"
+"Ihr habt immer noch meine Teekanne. Dann sollt ihr auch etwas haben, das hineinkommt.\n"
+"\n"
+"Bleibt trocken."
+
+#: planet/planets/tidewell/wind_words.gd:28
+msgid "A   L E T T E R"
+msgstr "E I N   B R I E F"
+
+#: planet/planets/tidewell/wind_words.gd:28
+msgid "Rolled up in the bow"
+msgstr "Im Bug zusammengerollt"
+
+#: planet/planets/tidewell/wind_words.gd:29
+msgid ""
+"Dear sea,\n"
+"\n"
+"this is my boat. Her name is Ruth, like the lady at the light. Aunt Tilde says we cannot take everything with us, so she is going on ahead.\n"
+"\n"
+"Please be careful with her. The sail is our second best towel.\n"
+"\n"
+"If somebody finds her, put her back in the water. She is not finished yet.\n"
+"\n"
+"Pim"
+msgstr ""
+"Liebes Meer,\n"
+"\n"
+"das ist mein Boot. Es heißt Ruth, wie die Frau am Licht. Tante Tilde sagt, wir können nicht alles mitnehmen, also fährt es schon mal voraus.\n"
+"\n"
+"Bitte sei vorsichtig mit ihm. Das Segel ist unser zweitbestes Handtuch.\n"
+"\n"
+"Wenn es jemand findet: Setz es wieder ins Wasser. Es ist noch nicht fertig.\n"
+"\n"
+"Pim"
+
+#: planet/planets/tidewell/wind_words.gd:31
+msgid "L O G   B O O K"
+msgstr "L O G B U C H"
+
+#: planet/planets/tidewell/wind_words.gd:31
+msgid "Pan Light, the last pages"
+msgstr "Salinenlicht, die letzten Seiten"
+
+#: planet/planets/tidewell/wind_words.gd:32
+msgid ""
+"Monday. Forty-one lights across the water. I count them every evening. It is not in my orders.\n"
+"\n"
+"Thursday. Nineteen. They are packing.\n"
+"\n"
+"Friday. Fog. The ferry did not get far. I talked to the small boats all night. By morning everybody had been counted twice.\n"
+"\n"
+"Saturday. One light. It is mine.\n"
+"\n"
+"Friday again. A very calm sea. Olga has come for me with the mail boat. She says nobody stays behind, and that this includes me.\n"
+"\n"
+"I have turned the lamp to face the harbour and left it lit. My own lantern goes on the last buoy, with this book. Whoever is home first can bring it in.\n"
+"\n"
+"Ruth"
+msgstr ""
+"Montag. Einundvierzig Lichter über dem Wasser. Ich zähle sie jeden Abend. In meinen Anweisungen steht das nicht.\n"
+"\n"
+"Donnerstag. Neunzehn. Sie packen.\n"
+"\n"
+"Freitag. Nebel. Die Fähre ist nicht weit gekommen. Ich habe die ganze Nacht mit den kleinen Booten gesprochen. Am Morgen waren alle zweimal gezählt.\n"
+"\n"
+"Samstag. Ein Licht. Es ist meins.\n"
+"\n"
+"Wieder Freitag. Ganz ruhige See. Olga ist mit dem Postboot gekommen, um mich zu holen. Sie sagt, niemand bleibt zurück, und das gilt auch für mich.\n"
+"\n"
+"Ich habe die Lampe zum Hafen gedreht und sie brennen lassen. Meine eigene Laterne kommt an die letzte Boje, zusammen mit diesem Buch. Wer zuerst wieder zu Hause ist, kann sie hereinholen.\n"
+"\n"
+"Ruth"
+
+#: planet/planets/tidewell/wind_words.gd:39
+msgid "Three hundred years at sea, and the tea is still dry."
+msgstr "Dreihundert Jahre auf See, und der Tee ist noch trocken."
+
+#: planet/planets/tidewell/wind_words.gd:40
+msgid "Pim's boat is on her way again."
+msgstr "Pims Boot ist wieder unterwegs."
+
+#: planet/planets/tidewell/wind_words.gd:41
+msgid "Two boots, both of them left. The right ones are still anyone's guess."
+msgstr "Zwei Stiefel, beides linke. Wo die rechten sind, weiß immer noch kein Mensch."
+
+#: planet/planets/tidewell/wind_words.gd:42
+msgid "Somebody was living in it. The cup stays. The tenant is going home."
+msgstr "Da hat jemand drin gewohnt. Die Tasse bleibt. Der Mieter geht nach Hause."
+
+#: planet/planets/tidewell/wind_words.gd:43
+msgid "Ruth got home. One more thing is out there."
+msgstr "Ruth ist nach Hause gekommen. Da draußen liegt noch etwas."
+
+#: planet/planets/tidewell/wind_words.gd:44
+msgid "Scratched into its foot: RUTH, PAN LIGHT. PLEASE LEAVE IT ON."
+msgstr "In den Fuß geritzt: RUTH, SALINENLICHT. BITTE ANLASSEN."
+
+#: planet/planets/tidewell/wind_words.gd:48
+msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
+msgstr "Ruths Laterne ist zu Hause, und sie brennt. Man sieht sie vom Wasser aus."
+
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
 msgstr "Mülltonne"
@@ -8664,10 +9147,6 @@ msgstr "Bauzeit"
 #: ui/bench_bots.gd:364
 msgid "%s is ready."
 msgstr "%s ist bereit."
-
-#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:334
-msgid "Ready"
-msgstr "Bereit"
 
 #: ui/bench_bots.gd:369
 msgid "Crew full · Refund order"
@@ -34306,10 +34785,6 @@ msgstr "Eines Abends schneite es auf die heißen Quellen, zum ersten Mal seit Me
 msgid "They thought it was a gift. It was the heat, leaving."
 msgstr "Sie hielten es für ein Geschenk. Es war die Wärme, die ging."
 
-#: data/planets/tidewell/chapters.json:chapters[tw_radio].title
-msgid "The harbour radio"
-msgstr "Der Hafenfunk"
-
 #: data/planets/tidewell/chapters.json:chapters[tw_radio].line
 msgid "The call came from this harbour. Start by the pad."
 msgstr "Der Ruf kam aus diesem Hafen. Fang beim Landeplatz an."
@@ -34473,6 +34948,18 @@ msgstr "Eine Insel fehlt noch. Dort enden die Seekarten, und dort endete auch da
 #: data/planets/tidewell/chapters.json:chapters[tw_far].done
 msgid "The Far Light is shining. Now the whole sea can find its way home."
 msgstr "Das Ferne Licht leuchtet. Jetzt findet das ganze Meer nach Hause."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_wind].title
+msgid "The big wind"
+msgstr "Der große Wind"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_wind].line
+msgid "There is weather coming. The islands have been through it before."
+msgstr "Da zieht Wetter auf. Die Inseln haben so etwas schon erlebt."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_wind].done
+msgid "The big wind has passed, and Ruth's lantern hangs at the Pan Light."
+msgstr "Der große Wind ist vorbei, und Ruths Laterne hängt am Salinenlicht."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
 msgid "The tide comes in"
@@ -35621,6 +36108,146 @@ msgstr "Bring die Glocke und die Liste heim zum Anleger der Fähre."
 #: data/planets/tidewell/route.json:objectives[tw_lost_home].lines
 msgid "Four hundred and twelve people, and every name has a tick beside it. I have read it three times. Take her bell home, Lumi."
 msgstr "Vierhundertzwölf Menschen, und neben jedem Namen ist ein Häkchen. Ich habe die Liste dreimal gelesen. Bring ihre Glocke nach Hause, Lumi."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].text
+msgid "Hear the storm warning at the Pan Light"
+msgstr "Hör dir die Sturmwarnung am Salinenlicht an"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].short
+msgid "Storm warning"
+msgstr "Sturmwarnung"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].desc
+msgid "The radio plays a different call. The storm board stands at the foot of the light at your first base."
+msgstr "Das Radio spielt ein anderes Signal. Die Sturmtafel steht am Fuß des Lichts an deiner ersten Basis."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].lines
+msgid "The harbour radio has changed its song, Lumi. This one is short, and it repeats. I looked it up. It means: big wind."
+msgstr "Der Hafenfunk spielt ein neues Lied, Lumi. Es ist kurz und wiederholt sich. Ich habe nachgesehen. Es bedeutet: großer Wind."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].text
+msgid "Make a first island ready for the storm"
+msgstr "Mach eine erste Insel bereit für den Sturm"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].short
+msgid "The first island"
+msgstr "Die erste Insel"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].desc
+msgid "Fly to the island you picked on the storm chart. Follow the marker and make everything fast."
+msgstr "Flieg zu der Insel, die du auf der Sturmkarte gewählt hast. Folge der Markierung und mach alles fest."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].lines
+msgid "The storm is still far out, and it is in no hurry. You choose where to begin. The open islands feel it first."
+msgstr "Der Sturm ist noch weit draußen und hat es nicht eilig. Du entscheidest, wo wir anfangen. Die offenen Inseln spüren ihn zuerst."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].text
+msgid "Make a second island ready"
+msgstr "Mach eine zweite Insel bereit"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].short
+msgid "The second island"
+msgstr "Die zweite Insel"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].desc
+msgid "The storm board at the Pan Light shows which islands are waiting. Any order will do."
+msgstr "Die Sturmtafel am Salinenlicht zeigt, welche Inseln noch warten. Die Reihenfolge ist egal."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].lines
+msgid "One island ready. The wind has noticed us. It is only saying hello for now."
+msgstr "Eine Insel ist bereit. Der Wind hat uns bemerkt. Noch sagt er nur Hallo."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].text
+msgid "Make a third island ready"
+msgstr "Mach eine dritte Insel bereit"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].short
+msgid "The third island"
+msgstr "Die dritte Insel"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].desc data/planets/tidewell/route.json:objectives[tw_wind_4].desc
+msgid "Fly to the next island and make everything fast."
+msgstr "Flieg zur nächsten Insel und mach alles fest."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].lines
+msgid "I can see it from up here. It is very large and very slow, like a thought somebody is still having."
+msgstr "Ich kann ihn von hier oben sehen. Er ist sehr groß und sehr langsam, wie ein Gedanke, den jemand noch zu Ende denkt."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_4].text
+msgid "Make a fourth island ready"
+msgstr "Mach eine vierte Insel bereit"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_4].short
+msgid "The fourth island"
+msgstr "Die vierte Insel"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_4].lines
+msgid "The gulls have all sat down. They always know. Two islands left."
+msgstr "Die Möwen haben sich alle hingesetzt. Sie wissen es immer. Noch zwei Inseln."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].text
+msgid "Make the last island ready"
+msgstr "Mach die letzte Insel bereit"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].short
+msgid "The last island"
+msgstr "Die letzte Insel"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].desc
+msgid "One more. Then go home to the Pan Light."
+msgstr "Noch eine. Dann nach Hause zum Salinenlicht."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].lines
+msgid "One left, Lumi. After that there is nothing more to do, and that is the hard part."
+msgstr "Noch eine, Lumi. Danach gibt es nichts mehr zu tun, und das ist der schwere Teil."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].text
+msgid "Sit out the storm at the Pan Light"
+msgstr "Warte den Sturm am Salinenlicht ab"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].short
+msgid "The night at the light"
+msgstr "Die Nacht am Licht"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].desc
+msgid "Light the lamp from the storm board at its foot. Everything you made fast will hold."
+msgstr "Zünde die Lampe an der Sturmtafel am Fuß des Lichts an. Alles, was du festgemacht hast, wird halten."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].lines
+msgid "Everything is tied down. In Pim's letter Ruth stayed at the light. On nights like this one, I think I know why."
+msgstr "Alles ist festgebunden. In Pims Brief ist Ruth am Licht geblieben. In Nächten wie dieser glaube ich zu wissen, warum."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].text
+msgid "Look for what the sea washed up"
+msgstr "Such, was das Meer angespült hat"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].short
+msgid "After the storm"
+msgstr "Nach dem Sturm"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].desc
+msgid "The storm took nothing. It left a few things on the beach. Look where the gulls circle."
+msgstr "Der Sturm hat nichts mitgenommen. Er hat ein paar Dinge am Strand gelassen. Schau dort, wo die Möwen kreisen."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].lines
+msgid "Good morning. Count the islands, Lumi. I did. They are all still there. The sea has brought something back, too."
+msgstr "Guten Morgen. Zähl die Inseln, Lumi. Ich habe es getan. Sie sind alle noch da. Und das Meer hat etwas zurückgebracht."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].text
+msgid "Hang Ruth's lantern at the Pan Light"
+msgstr "Häng Ruths Laterne am Salinenlicht auf"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].short
+msgid "Ruth's lantern"
+msgstr "Ruths Laterne"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].desc
+msgid "It belongs on the hook of the storm board, at the foot of the light."
+msgstr "Sie gehört an den Haken der Sturmtafel, am Fuß des Lichts."
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].lines
+msgid "So it was hers. It has been out there all this time. Take it home to the light, Lumi."
+msgstr "Sie hat also ihr gehört. Die ganze Zeit war sie da draußen. Bring sie heim zum Licht, Lumi."
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"

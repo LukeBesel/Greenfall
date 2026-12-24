@@ -100,6 +100,13 @@
       "done": "The Far Light is shining. Now the whole sea can find its way home."
     },
     {
+      "id": "tw_wind",
+      "title": "The big wind",
+      "starts_at": "tw_wind_warn",
+      "line": "There is weather coming. The islands have been through it before.",
+      "done": "The big wind has passed, and Ruth's lantern hangs at the Pan Light."
+    },
+    {
       "id": "tw_tide",
       "title": "The tide comes in",
       "starts_at": "tw_drive_6",
