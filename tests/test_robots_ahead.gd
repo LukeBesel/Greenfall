@@ -15,7 +15,7 @@ func test_every_look_is_drawn() -> void:
 	for tier: int in Economy.robot_tiers.size():
 		var shown := RobotsAhead.stand("scoopie", tier)
 		assert_eq((shown.get_child(0) as RobotVisual).look, str(Economy.robot_tiers[tier]["look"]))
-		assert_eq(shown.get_child(1).find_children("*", "Sprite3D", true, false).size(), BotBadge.pips_for(tier))
+		assert_eq(shown.get_child(1).find_children("*", "Sprite3D", true, false).size(), BotBadge.pips_for(tier) + 1, "the lamp and the rank")
 		shown.free()
 
 

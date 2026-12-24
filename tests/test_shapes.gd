@@ -69,7 +69,7 @@ func test_the_badge_shows_the_job_only_with_shapes_on() -> void:
 	badge.set_state(CrewTalk.WORK)
 	assert_true(badge._lamp.visible)
 	assert_null(badge.get_node_or_null("Mark"), "nothing is made while it is off")
-	assert_eq(badge._mat.albedo_color, BotBadge.role_color("water"))
+	assert_eq(badge._lamp.modulate, BotBadge.role_color("water"))
 	_set_look(true)
 	var mark := badge.get_node("Mark") as Sprite3D
 	assert_true(mark.visible)
