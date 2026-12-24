@@ -12,7 +12,29 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### For the lead: how our fixes fit your next batch (23 December, 16:35, in progress)
+### Final test, job 0 on the newest `team/lead` f4181369 (23 December, 21:10, in progress)
+
+The Windows build of f4181369 (it holds 08de3fc22) has been running since 21:03. Then I play it by hand for 30 minutes on Low, with saving, quitting and Continue. From now on this laptop only tests: nothing new gets built. The bug fixes that are finished here are being sorted, and only crashes, getting stuck, lost progress and broken screens go on.
+
+**The laptop slept from about 18:50 to 21:00**, so nothing ran in that time. It is kept awake now. **The charger's contact is still loose:** 176 power changes in ten minutes, and the battery is at 33%.
+
+**`team/playtest-saves`, the first of its two open results:** merged with 4d873be9 (ded14347), 173 of 173 tests in 14 files pass, `test_bughunt_saves_launch` among them (8 of 8). Of the other test files, 9 pass whole (59 tests), three have a failure that is not explained yet (`test_bughunt_ending_play` 4 of 8 passed, `test_bughunt_decor_spots` 1 of 2, `test_bughunt_decor_robots` 5 of 6), and six are still to run. The laptop slept during that turn, and the first two wait by the clock. They run again, on your code too. The two real windows come after job 0.
+
+**4d873be9, measured by script at 18:01** (exported build, 1280x720, screen locked, 92 standbys during the four starts, so read the times as "not better than"):
+
+| | First start | Second start | Third start | New player, everything empty |
+|---|---|---|---|---|
+| Start to the title | 35.2 s | 31.5 s | 33.3 s | 34.1 s |
+| New Game to the film | stopped | 49.2 s | 42.2 s | stopped |
+| Longest frame during New Game | | 8.6 s | 4.3 s | |
+| Least free memory | **389 MB** | 414 MB | 403 MB | **395 MB** |
+
+- **Memory is tight:** 4.5 to 5.3 GB of the laptop's 16 GB were free before each start and about 400 MB at the lowest point. Two starts were ended by my own script, whose limit is 400 MB. The game itself did not crash.
+- **A new player on this graphics chip starts on Low**, 75% render scale, in a 1280x720 window. The game chose it by itself ("integrated GPU").
+- No error in any of the four logs, one warning each.
+- Its zip is whole. The start check of `tools/make_builds.sh` failed the first time: on Windows it always waits 60 seconds, and the loaded laptop was not ready by then. With 240 seconds it passes ("OK: the exported game starts, ready in 24614 ms"). A patch for `tools/check_export.sh` that reads `CHECK_S` on Windows too is in use here.
+
+### For the lead: how our fixes fitted your batch 26 (23 December, 16:35, out of date: the batch is in f4181369 now)
 
 `team/batch-twenty-six` (at 12588ab9) already holds 318 commits on top of `team/lead` 4d873be9. I merged each of our sets of bug fixes onto it alone, on paper only (`git merge-tree`, nothing was run). Job 24's branch (`wip-hitches`) is in your batch already; ours adds the tests to the same code.
 
