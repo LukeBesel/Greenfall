@@ -321,3 +321,31 @@ func test_walker_stops_in_front_of_a_post() -> void:
 		if fa._step(frog, 1.0, 0.05):
 			break
 	assert_gt(frog.pos.x, 2.0, "an animal inside a prop walks out")
+
+
+## Animals at the shore walked into parked cars and road barriers: longer than a prop, so not in the grid.
+func test_a_parked_car_is_in_the_way_as_it_stands() -> void:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	var car := MeshInstance3D.new()
+	var body := BoxMesh.new()
+	body.size = Vector3(1.9, 1.5, 4.8)
+	car.mesh = body
+	root.add_child(car)
+	car.global_transform = Transform3D(Basis(Vector3.UP, PI / 4.0), Vector3(20, 0.8, 20))
+	var wall := MeshInstance3D.new()
+	var shed := BoxMesh.new()
+	shed.size = Vector3(8, 3, 8)
+	wall.mesh = shed
+	root.add_child(wall)
+	wall.global_position = Vector3(-20, 1.5, -20)
+	var s := FaunaSpace.new()
+	assert_eq(s.scan(root), 1, "the car, not the house (that one has a collider)")
+	var along := Vector3(sin(PI / 4.0), 0, cos(PI / 4.0))
+	var across := Vector3(along.z, 0, -along.x)
+	for d: float in [-2.1, -1.0, 0.0, 1.0, 2.1]:
+		assert_true(s.blocked(car.position + along * d, 0.1), "%.1f m along it" % d)
+	assert_false(s.blocked(car.position + across * 1.8, 0.2), "beside it there is room")
+	assert_false(s.blocked(car.position + across * -1.8, 0.2))
+	assert_false(FaunaSpace.long_thing(Vector3(12, 0.2, 2.5), AABB(Vector3(-6, 0, -1), Vector3(12, 0.2, 2.5))), "a flat walkway")
+	assert_false(FaunaSpace.long_thing(Vector3(12, 0.5, 1), AABB(Vector3(-6, 3, -1), Vector3(12, 0.5, 1))), "a beam overhead")

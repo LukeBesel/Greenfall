@@ -14,6 +14,9 @@ const CELL: float = 0.5
 const PROP_MAX_SIDE: float = 4.5
 const PROP_MIN_H: float = 0.18
 const PROP_MAX_BOTTOM: float = 0.8
+## A parked car, a road barrier, a boat on its trailer: longer than a prop, but no wider than this.
+const LONG_MAX: float = 14.0
+const LONG_WIDE: float = 3.0
 const TRUNK_R: float = 0.2
 const BOUGH_SWAY: float = 0.12
 const WIND := Vector3(0.62, 0.21, 0.76)  # W1 in plants/flora.gdshader
@@ -85,6 +88,26 @@ func add_disc(c: Vector2, r: float) -> void:
 	add_rect(Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0))
 
 
+## The footprint of a long thing as it stands: its box along the axes of the grid would be twice too wide
+## for a car parked at an angle.
+func add_long(xf: Transform3D, box: AABB) -> void:
+	var inv: Transform3D = xf.affine_inverse()
+	var bb: AABB = xf * box
+	var mid: float = xf.origin.y if bb.size.y <= 0.0 else bb.get_center().y
+	var scl: Vector3 = xf.basis.get_scale()
+	var edge := Vector2(CELL * 0.35 / maxf(scl.x, 0.001), CELL * 0.35 / maxf(scl.z, 0.001))
+	var flat := Rect2(box.position.x, box.position.z, box.size.x, box.size.z).grow_individual(edge.x, edge.y, edge.x, edge.y)
+	var a: Vector2i = cell_of(bb.position.x, bb.position.z)
+	var b: Vector2i = cell_of(bb.end.x, bb.end.z)
+	for x: int in range(a.x, b.x + 1):
+		for z: int in range(a.y, b.y + 1):
+			var k := Vector2i(x, z)
+			var l: Vector3 = inv * Vector3((x + 0.5) * CELL, mid, (z + 0.5) * CELL)
+			if not cells.has(k) and flat.has_point(Vector2(l.x, l.z)):
+				cells[k] = 1
+				stamped += 1
+
+
 ## Is any prop within r of p (xz)? Cells are tested by their nearest point to p.
 func blocked(p: Vector3, r: float) -> bool:
 	if cells.is_empty():
@@ -121,6 +144,12 @@ static func prop_sized(bb: AABB, ground: float = 0.0) -> bool:
 	if bb.size.y < PROP_MIN_H:
 		return false
 	return bb.position.y - ground < PROP_MAX_BOTTOM and bb.end.y - ground > 0.25
+
+
+## A mesh of this size (upright, metres) on the ground that is long and narrow: animals walk round it.
+static func long_thing(size: Vector3, bb: AABB, ground: float = 0.0) -> bool:
+	return maxf(size.x, size.z) <= LONG_MAX and minf(size.x, size.z) <= LONG_WIDE and size.y >= 0.4 and size.y <= 4.5 \
+		and bb.position.y - ground < 0.5 and bb.end.y - ground > 0.4
 
 
 ## Stamps every prop-sized mesh / multimesh instance under root (skipping `skip` subtrees and
@@ -199,6 +228,9 @@ func scan_step(budget_us: int) -> bool:
 						_stamp_bb(bb)
 						_n += 1
 						by_node[str(node.get_parent().name) + "/" + nm.left(18)] = int(by_node.get(str(node.get_parent().name) + "/" + nm.left(18), 0)) + 1
+					elif long_thing(aabb.size * ixf.basis.get_scale(), bb, gy):
+						add_long(ixf, aabb)
+						_n += 1
 		elif node is MeshInstance3D:
 			var mi := node as MeshInstance3D
 			var mxf: Transform3D = frame * mi.global_transform  # [orbB] frame
@@ -214,6 +246,9 @@ func scan_step(budget_us: int) -> bool:
 					_stamp_bb(bb2)
 					_n += 1
 					by_node[str(node.get_parent().name) + "/" + nm.left(18)] = int(by_node.get(str(node.get_parent().name) + "/" + nm.left(18), 0)) + 1
+				elif long_thing(mi.mesh.get_aabb().size * mxf.basis.get_scale(), bb2, gy2):
+					add_long(mxf, mi.mesh.get_aabb())
+					_n += 1
 		for c: Node in node.get_children():
 			_stack.append(c)
 	_skip = []
