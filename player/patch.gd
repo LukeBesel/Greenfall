@@ -357,8 +357,15 @@ func _rescue() -> void:
 	var soft: Node = _junk_node()
 	var hover: bool = can_hover_water()
 	var from: Vector3 = global_position
-	var room: Dictionary = t.last_room if t.indoors(from, soft, hover) else {}
-	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool: return t.in_room(room, p) or t.shut_in(p, soft, hover))
+	# A closed room is walked over once: its other spots are then known without looking.
+	var rooms: Array[Dictionary] = [t.last_room if t.indoors(from, soft, hover) else {}]
+	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool:
+		if rooms.any(func(r: Dictionary) -> bool: return t.in_room(r, p)) or t.shut_in(p, soft, hover):
+			return true
+		if not rooms[0].is_empty() and t.shut_in(p, soft, hover, TargetReach.ROOM_M, TargetReach.ROOM_STEP_M, TargetReach.ROOM_STEPS):
+			rooms.append(t.last_room)
+			return true
+		return false)
 	if to.distance_to(from) < 0.6:
 		return  # nowhere better was found
 	Vfx.burst("puff", from + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)

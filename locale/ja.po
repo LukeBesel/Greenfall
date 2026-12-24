@@ -3799,75 +3799,75 @@ msgstr "種 +1"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "殻に包まれたままの、古くて乾いた種。ゴミの中には、こんな種も隠れている。"
 
-#: player/patch.gd:525
+#: player/patch.gd:532
 msgid "Lumi is back in the yard."
 msgstr "Lumiは基地に戻った。"
 
-#: player/patch.gd:748
+#: player/patch.gd:755
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumiは泳げない。作業台のホバージェットがあれば湖の上を浮いて進める。"
 
-#: player/patch.gd:973
+#: player/patch.gd:980
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "まずは種の缶を取ろう：光の柱をたどって温室へ。"
 
-#: player/patch.gd:974
+#: player/patch.gd:981
 msgid "No seeds yet. Keep cleaning."
 msgstr "まだ種がない。片づけを続けよう。"
 
-#: player/patch.gd:1021 player/patch.gd:1049
+#: player/patch.gd:1028 player/patch.gd:1056
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "種がなくなった。咲いた植物がまた落としてくれる。"
 
-#: player/patch.gd:1028
+#: player/patch.gd:1035
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "まず植えよう：{tool_plant}  で種を持つ"
 
-#: player/patch.gd:1032
+#: player/patch.gd:1039
 msgid "Watering can is empty. Refill at the base."
 msgstr "じょうろが空っぽ。基地で補給しよう。"
 
-#: player/patch.gd:1051
+#: player/patch.gd:1058
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "まずこのヘックスをきれいにしよう。種にはきれいな地面が必要だよ。"
 
-#: player/patch.gd:1053
+#: player/patch.gd:1060
 msgid "Something is growing here already. Try a free spot."
 msgstr "ここにはもう何か育っているよ。空いている場所を探そう。"
 
-#: player/patch.gd:1054
+#: player/patch.gd:1061
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "種は土に植えよう。道路や着陸パッドはだめ。温室の苗床で試してみて。"
 
-#: player/patch.gd:1055
+#: player/patch.gd:1062
 msgid "Seeds need soil, not road or the pad."
 msgstr "種は土に植えよう。道路や着陸パッドはだめ。"
 
-#: player/patch.gd:1426
+#: player/patch.gd:1433
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1488 ui/objective_card.gd:874
+#: player/patch.gd:1495 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
-#: player/patch.gd:1490
+#: player/patch.gd:1497
 msgid "OVERSTUFFED  %s"
 msgstr "詰め込みすぎ  %s"
 
-#: player/patch.gd:1492
+#: player/patch.gd:1499
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:1496 ui/event_hud.gd:240 ui/event_hud.gd:404
+#: player/patch.gd:1503 ui/event_hud.gd:240 ui/event_hud.gd:404
 msgid "STREAK"
 msgstr "コンボ"
 
-#: player/patch.gd:1497 ui/lens_overlay.gd:72
+#: player/patch.gd:1504 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1736
+#: player/patch.gd:1743
 msgid "Found: %s"
 msgstr "見つけた：%s"
 

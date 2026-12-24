@@ -40,6 +40,10 @@ func before_each() -> void:
 				[Vector3(BIG.x * 0.5, BIG.y * 0.5 - 1.0, 0), Vector3(0.4, BIG.y + 2.0, BIG.z)], [Vector3(-BIG.x * 0.5, BIG.y * 0.5 - 1.0, 0), Vector3(0.4, BIG.y + 2.0, BIG.z)],
 				[Vector3(0, BIG.y * 0.5 - 1.0, BIG.z * 0.5), Vector3(BIG.x, BIG.y + 2.0, 0.4)], [Vector3(0, BIG.y * 0.5 - 1.0, -BIG.z * 0.5), Vector3(BIG.x, BIG.y + 2.0, 0.4)]]:
 			_slab(root, wall[0], wall[1])
+		if stage > 2:  # and a store room in the middle of it
+			for x: float in [-2.0, 2.0]:
+				_slab(root, Vector3(x, 1.0, 0), Vector3(0.4, 4.0, 4.4))
+				_slab(root, Vector3(0, 1.0, x), Vector3(4.4, 4.0, 0.4))
 	_world.add_child(_p)
 	_p.global_transform = Transform3D(SphereGrid.frame(dir), _world.field.terrain.ground(dir))
 	_p.build()
@@ -84,6 +88,14 @@ func test_he_is_let_out_of_the_building_that_went_up_round_him() -> void:
 	assert_true(_inside(), "the office stands round him")
 	await wait_physics_frames(8)
 	assert_false(_inside(), "he is outside it")
+
+
+func test_a_room_inside_a_room_is_left_for_the_open_not_for_the_next_room() -> void:
+	_sm._on_built(0, _p)
+	await wait_physics_frames(6)
+	_p.set_stage(3)
+	await wait_physics_frames(8)
+	assert_false(_inside(), "out of the store room and out of the office")
 
 
 func test_the_rescue_knows_an_indoors() -> void:
