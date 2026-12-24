@@ -118,7 +118,8 @@ func _make_yards(k: int) -> void:
 	_crew.depot_cell = hubs[0]
 	_crew.cell_cleaned.connect(_world.orbit.on_hex_clean.bind(true))
 	# One Parts-only worker supplies the entire fleet. Cleaners only earn cubes.
-	_crew.spawn("finder", 1, hubs[0], hubs[0])
+	# A Mk I: a Mk II works half as fast again and brings the Parts before the first hex is cleaned.
+	_crew.spawn("finder", 0, hubs[0], hubs[0])
 	for hub: int in hubs:
 		for robot: String in ["scoopie", "scoopie", "haulbug"]:
 			_crew.spawn(robot, 1, hub, hub)

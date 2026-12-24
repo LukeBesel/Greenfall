@@ -96,6 +96,10 @@ func _continue() -> bool:
 	var t0: int = Time.get_ticks_msec()
 	while (_world.get("orbit") == null or _world.get("objectives") == null or SaveManager.loading()) and Time.get_ticks_msec() - t0 < 240000:
 		await get_tree().process_frame
+	# The world's last building steps too: a world closed in the middle of them leaves them waiting for
+	# ever, and Godot crashes when the program closes.
+	while BuildBudget.active() and Time.get_ticks_msec() - t0 < 240000:
+		await get_tree().process_frame
 	for i: int in 10:
 		await get_tree().physics_frame
 	return true
