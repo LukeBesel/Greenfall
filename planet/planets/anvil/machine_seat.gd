@@ -15,7 +15,7 @@ extends Node3D
 ## takes off with him in the seat he is out of it (`left`). The test player plays through the same
 ## calls: bot_axis, bot_press() (tools/autoplay.gd, tools/anvil_chapters_preview.gd).
 
-const STRIP_UP_PX: float = 176.0  # over the hotbar and the prompt
+const STRIP_UP_PX: float = 154.0  # over the hotbar, under the prompt
 const ACTIONS: Array[String] = ["interact", "drop", "cube", "scoop"]
 
 signal left
