@@ -158,6 +158,32 @@ func test_a_film_made_by_an_early_node_owns_the_keys_too() -> void:
 	owner_.queue_free()
 
 
+## A lost controller opens the pause menu over a film too. The film ended under it and kept the HUD.
+func test_a_film_that_ends_behind_the_pause_menu_gives_the_hud_back() -> void:
+	await _settle()
+	var hud: CanvasLayer = _world.get("hud")
+	var pm: PauseMenu = _world.get("pause_menu")
+	var film := Cine.new()
+	film.world = _world
+	_world.add_child(film)
+	film.begin()
+	await _wait(0.8)
+	assert_false(hud.visible, "the film hides the HUD")
+	Settings.pad_lost.emit()
+	assert_true(pm.is_open, "a lost controller opens the pause menu")
+	film.end()
+	var t0: int = Time.get_ticks_msec()
+	while is_instance_valid(film) and Time.get_ticks_msec() - t0 < 30000:
+		await get_tree().process_frame
+	assert_false(is_instance_valid(film), "the film is over")
+	assert_true(pm.is_open, "and the menu still up")
+	pm.close_menu()
+	await _wait(0.3)
+	assert_true(hud.visible, "the HUD is back")
+	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled, "Lumi's controls are back")
+	assert_false(get_tree().paused, "the game runs")
+
+
 func test_esc_still_opens_the_pause_menu_in_play() -> void:
 	await _settle()
 	var pm: PauseMenu = _world.get("pause_menu")
