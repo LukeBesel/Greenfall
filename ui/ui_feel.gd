@@ -111,6 +111,8 @@ static func _scrolls(sc: ScrollContainer) -> bool:
 
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		_drop_engine_tip()
 	if event is InputEventMouseMotion:
 		if (event as InputEventMouseMotion).relative.length() >= 3.0:
 			pointer = true
@@ -126,6 +128,15 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventJoypadMotion:
 		if absf((event as InputEventJoypadMotion).axis_value) >= 0.5:
 			pointer = false
+
+
+## Godot closes its own tooltip popup with Esc / B and keeps that press for itself. The popup is drawn as
+## nothing here, so a page under a resting mouse needed two presses. It goes before Godot looks for it
+## (_input runs first). free(), not queue_free(): it has to be gone within this same event.
+func _drop_engine_tip() -> void:
+	for w: Window in get_viewport().get_embedded_subwindows():
+		if w is PopupPanel and w.theme_type_variation == &"TooltipPanel":
+			w.free()
 
 
 ## [focus] Is `c` part of a menu screen (not the HUD, not the world)? Menus live on CanvasLayers
