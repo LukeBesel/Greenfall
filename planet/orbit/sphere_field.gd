@@ -1276,8 +1276,12 @@ func to_dict() -> Dictionary:
 ## come back there. Cells laid whole-cell gone or never touched are not written.
 func _taken_slots() -> Dictionary:
 	var out: Dictionary = {}
-	for c: int in hex_pieces.size():
-		if materialized[c] == 0 or hex_clean[c] == 1 or hex_water[c] == 1:
+	var c := -1
+	while true:  # only the made cells: walking all 655,000 of Anvil took 20 ms of every save
+		c = materialized.find(1, c + 1)
+		if c < 0:
+			break
+		if hex_clean[c] == 1 or hex_water[c] == 1:
 			continue
 		var ps: PackedInt32Array = hex_pieces[c]
 		if ps.is_empty():
@@ -1291,9 +1295,9 @@ func _taken_slots() -> Dictionary:
 				any = true
 		if any:
 			out[str(c)] = Marshalls.raw_to_base64(bits)
-	for c: Variant in _saved_taken:  # saved but not made this session: keep as loaded
-		if not out.has(str(c)) and materialized[int(c)] == 0 and cell_dirty(int(c)):
-			out[str(c)] = _saved_taken[c]
+	for k: Variant in _saved_taken:  # saved but not made this session: keep as loaded
+		if not out.has(str(k)) and materialized[int(k)] == 0 and cell_dirty(int(k)):
+			out[str(k)] = _saved_taken[k]
 	return out
 
 

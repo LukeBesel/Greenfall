@@ -16,6 +16,7 @@ extends Node
 ## Dev: --homecoming[=S] plays it S seconds after the district loads; tools/homecoming_preview.tscn without a globe.
 
 static var playing: bool = false
+const CREDITS_DUE := "homecoming_credits_due"  # profile beat: the roll has not run to its end yet
 
 # l10n:begin
 const CLIMB_LINES: Array[Array] = [
@@ -122,6 +123,8 @@ func play() -> void:
 	var black: Cine = _c if credits_due else null
 	_c = null
 	# Only now, with the last picture over: a quit during any of them leaves the ending to replay.
+	if credits_due and not Homeward.beat_done(CREDITS_DUE):
+		(Homeward.state()["beats"] as Array).append(CREDITS_DUE)  # with "done": the way back to the yard takes a second
 	Homeward.state()["done"] = true
 	CradleMode.profile["unlocked"] = true
 	Homeward.mirror_stats()  # sets stats.homecoming to 1 now that done is set (no inc_stat on top)
@@ -138,15 +141,26 @@ func play() -> void:
 	Homeward.save()
 	Audio.music_sting("level_up")
 	if credits_due:
-		var roll: CreditsRoll = CreditsRoll.play(world, true)
-		black.queue_free()
-		await roll.finished
+		await roll_credits(world, black)
 	playing = false
 	queue_free()
 
 
 static func _spoken(line: Array) -> String:
 	return str(TranslationServer.translate(str(line[0]))).format({"name": str(GameState.flags.get("patch_name", "Lumi"))})
+
+
+## The roll, and that it is still owed until it has run or was skipped: a game closed while it
+## rolls shows it on the next load (HomewardDirector._owed_words).
+static func roll_credits(w: Node, black: Node = null) -> void:
+	var roll: CreditsRoll = CreditsRoll.play(w, black != null)
+	if black != null:
+		black.queue_free()
+	await roll.finished
+	if Homeward.beat_done(CREDITS_DUE):
+		(Homeward.state()["beats"] as Array).erase(CREDITS_DUE)
+		Homeward.save()
+
 
 
 const FIRST_LINE_AT := 0.6

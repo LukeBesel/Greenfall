@@ -311,6 +311,7 @@ func cost_for_n(id: String, n: int) -> BigNum:
 ## How many levels the player can buy right now, respecting max level.
 func max_affordable(id: String, budget: BigNum = null) -> int:
 	var money: BigNum = budget if budget != null else GameState.get_currency("cubes")
+	var purse := budget == null
 	var m: int = available_levels(id)
 	var room: int = 1000 if m < 0 else m - GameState.level_of(id)
 	var n: int = 0
@@ -318,7 +319,9 @@ func max_affordable(id: String, budget: BigNum = null) -> int:
 	var lv: int = GameState.level_of(id)
 	while n < room:
 		var c: BigNum = upgrade_cost(id, lv + n)
-		if not money.gte(spent.add(c)):
+		var bill := spent.add(c)
+		# The wallet's own rule: above 2.5e14 gte() waives a missing cube and the payment is then refused.
+		if not (GameState.can_afford("cubes", bill) if purse else money.gte(bill)):
 			break
 		spent = spent.add(c)
 		n += 1

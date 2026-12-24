@@ -254,6 +254,10 @@ func _thriving_share() -> float:
 				if wat[h] == 0 and hub[h] == 0:
 					_land_n += 1
 		land = _land_n
+		# Every hex ever cleaned stays in `levels`: counting 68,000 of them was a 145 ms frame each 3 s, all
+		# the way to a share that so few cannot reach, and on after the picture was taken.
+		if float(hl.levels.size()) < THRIVING_SHARE * float(land) or has_shot(GameState.current_hub, "thriving"):
+			return 0.0
 		for h: Variant in hl.levels:
 			var hi: int = int(h)
 			if int(hl.levels[h]) >= HexLevels.MAX_LEVEL and not f.is_water(hi) and f.hex_hub[hi] == 0:
@@ -376,7 +380,9 @@ func _save_async(img: Image, path: String) -> void:
 	_tasks.append(WorkerThreadPool.add_task(func() -> void:
 		if img.get_format() != Image.FORMAT_RGB8:
 			img.convert(Image.FORMAT_RGB8)
-		img.save_jpg(abs_path, 0.82), true, "album picture"))
+		# Beside it first: a "before" picture cut off by a kill can never be taken again.
+		if img.save_jpg(abs_path + ".part", 0.82) == OK:
+			DirAccess.rename_absolute(abs_path + ".part", abs_path), true, "album picture"))
 
 
 func _reap() -> void:
@@ -410,7 +416,8 @@ func add_photo(src: String) -> Dictionary:
 			return
 		img.convert(Image.FORMAT_RGB8)
 		img.resize(THUMB_SIZE.x, THUMB_SIZE.y, Image.INTERPOLATE_BILINEAR)
-		img.save_jpg(dst_abs, 0.8), true, "album thumbnail"))
+		if img.save_jpg(dst_abs + ".part", 0.8) == OK:
+			DirAccess.rename_absolute(dst_abs + ".part", dst_abs), true, "album thumbnail"))
 	return rec
 
 

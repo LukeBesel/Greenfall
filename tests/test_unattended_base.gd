@@ -284,6 +284,20 @@ func test_a_worker_ordered_away_from_its_base_belongs_to_the_dispatching_yard() 
 	assert_eq(yard.so.crews.take_return_report(HOME), Currencies.local_amount(20.25, "", true))
 
 
+## Each base's whole summary (bales, rates, a line of text) was made every two seconds for its number
+## of robots alone: 60,000 robots looked at in one frame on Anvil with a crew of 3,000.
+func test_the_keepers_count_the_whole_crew_once() -> void:
+	var yard := _wheel_yard()
+	var keepers := BaseKeepers.attach(yard.so.sites)
+	for i: int in 3:
+		crew.spawn("scoopie", 0, AWAY, AWAY)
+	crew.spawn("haulbug", 0, HOME, HOME)
+	var at := keepers.robots_at()
+	for i: int in yard.sm.sites.size():
+		assert_eq(int(at.get(int(yard.sm.sites[i]["cell"]), 0)), int(yard.crew_summary(i)["robots"]), "base %d" % i)
+	assert_eq(int(at[AWAY]), 3)
+
+
 func test_rocket_shows_real_unstaffed_rate_only_during_a_local_absence() -> void:
 	var yard := _wheel_yard()
 	var keepers := BaseKeepers.attach(yard.so.sites)

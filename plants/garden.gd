@@ -47,9 +47,10 @@ var sparse: bool = false
 var _saved_cells: Dictionary = {}  # cell -> [species bytes, stage bytes, water floats] not made yet
 ## One prior snapshot per planted cell, local to this garden. Keep the raw columns for
 ## exact comparisons, including partial growth, even if a writer is still using the last save.
-var _encoded_cells: Dictionary = {}  # cell -> [species, stage, water bytes, progress bytes, strings]
+var _encoded_cells: Dictionary = {}  # cell -> [species, stage, water, progress, strings]
 ## [v13goals] Automatic greening (plants/auto_grow.gd): hex id -> its greening speed (neighbourhood).
 var auto_rate: Dictionary = {}
+var ringed: Dictionary = {}  # hexes with only clean neighbours (AutoGrow.sow_step), for as long as this globe stands
 ## [v13goals] A rain shower (systems/events.gd) speeds the greening up while it lasts.
 var rain_mult: float = 1.0
 var _auto_t: float = 0.0
@@ -303,6 +304,16 @@ func soil_count(hid: int) -> int:
 	if stable and _soil_counts.has(hid):
 		return int(_soil_counts[hid])
 	var prior: Variant = _soil_towns
+	var open: bool = false  # no town stands anywhere: all of it is soil until one does
+	if stable:
+		if _soil_towns == null:
+			_soil_towns = _towns()
+		open = (_soil_towns as Array).is_empty()
+		if not open:
+			_open_soil.clear()
+		elif _open_soil.has(hid):
+			_soil_towns = prior
+			return int(_open_soil[hid])
 	var n: int = 0
 	for sl: int in hex_slots.get(hid, PackedInt32Array()):
 		if slot_species[sl] >= 0:
@@ -317,6 +328,8 @@ func soil_count(hid: int) -> int:
 	_soil_towns = prior
 	if stable:
 		_soil_counts[hid] = n
+	elif open:
+		_open_soil[hid] = n
 	return n
 
 
@@ -443,6 +456,7 @@ func plant(slot: int) -> bool:
 	GameState.spend("seeds", BigNum.from_float(1.0))
 	slot_species[slot] = _pick_species(slot)
 	_soil_counts.erase(slot_hex[slot])
+	_open_soil.erase(slot_hex[slot])
 	slot_stage[slot] = 0
 	slot_progress[slot] = 0.0
 	slot_water[slot] = 0.0
@@ -465,6 +479,7 @@ func water(slot: int, amount_s: float) -> void:
 	if was_dry:
 		_perk[slot] = PERK_S  # [v4grow] it straightens up with a little bounce
 		_update_inst(slot)
+	touched[slot_hex[slot]] = true
 	watered.emit(slot, was_dry)
 
 
@@ -510,40 +525,91 @@ func _process(delta: float) -> void:
 	# [beat] The garden ramp (~1 h in): research such as Pollinator Survey raises these.
 	grow_mult *= maxf(Economy.stat("plant_growth"), 0.1)
 	seed_mult *= maxf(Economy.stat("seed_yield"), 0.1)
-	for s: int in slot_species.size():
-		if slot_species[s] < 0:
-			continue
-		var sp: Dictionary = species[slot_species[s]]
-		if auto and slot_water[s] < AUTO_WATER * 0.5:
-			slot_water[s] = AUTO_WATER  # [v13goals] a plant from an older save: it never gets thirsty now
-			_update_inst(s)
-		if slot_water[s] > 0.0:
-			if not auto:
-				slot_water[s] = maxf(0.0, slot_water[s] - drain)
-				if slot_water[s] <= 0.0:
-					_update_inst(s)  # droop
-			if slot_stage[s] < 4:
-				var hr: float = float(auto_rate.get(slot_hex[s], 1.0)) * rain_mult if auto else 1.0  # [v13goals] the neighbourhood, the rain
-				slot_progress[s] += dt * hr * (grow_mult + float(hex_grow_bonus.get(slot_hex[s], 0.0))) / float(sp.get("grow_s", 40))  # [biomes] greenhouses
-				if slot_progress[s] >= 1.0:
-					slot_progress[s] = 0.0
-					slot_stage[s] += 1
-					_update_inst(s)
-					changed_hexes[slot_hex[s]] = true
-					var near: bool = not auto or _near_lumi(slot_pos[s])  # [v13goals] no pops from all over the planet
-					if slot_stage[s] == 1 and near:
-						Audio.play("pop", 1.4, -16.0)
-					if slot_stage[s] == 4:
-						if not auto:
-							GameState.add_currency("seeds", BigNum.from_float(float(sp.get("seed_yield", 0.5)) * seed_mult))
-						GameState.inc_stat("plants_bloomed")
-						if near:
-							Vfx.burst("sparkle", slot_pos[s] + OrbitUp.up(slot_pos[s]) * 0.5, Color(1.0, 0.95, 0.6), 0.25)  # [orbB]
+	if _grow_s.size() != species.size():
+		_grow_s.resize(species.size())
+		for i: int in species.size():
+			_grow_s[i] = float((species[i] as Dictionary).get("grow_s", 40))
+	var spans := _growing_spans(auto)
+	var hex := -1
+	var gain := 0.0
+	for k: int in range(0, spans.size(), 2):
+		var left := false  # something here still grows
+		for s: int in range(spans[k], spans[k + 1]):
+			if slot_species[s] < 0:
+				continue
+			if auto and slot_water[s] < AUTO_WATER * 0.5:
+				slot_water[s] = AUTO_WATER  # [v13goals] a plant from an older save: it never gets thirsty now
+				_update_inst(s)
+				touched[slot_hex[s]] = true
+			if slot_water[s] > 0.0:
+				if not auto:
+					slot_water[s] = maxf(0.0, slot_water[s] - drain)
+					if slot_water[s] <= 0.0:
+						_update_inst(s)  # droop
+				if slot_stage[s] < 4:
+					left = true
+					if slot_hex[s] != hex:
+						hex = slot_hex[s]
+						var hr: float = float(auto_rate.get(hex, 1.0)) * rain_mult if auto else 1.0  # [v13goals] the neighbourhood, the rain
+						gain = dt * hr * (grow_mult + float(hex_grow_bonus.get(hex, 0.0)))  # [biomes] greenhouses
+					slot_progress[s] += gain / _grow_s[slot_species[s]]
+					if slot_progress[s] >= 1.0:
+						slot_progress[s] = 0.0
+						slot_stage[s] += 1
+						_update_inst(s)
+						changed_hexes[slot_hex[s]] = true
+						var near: bool = not auto or _near_lumi(slot_pos[s])  # [v13goals] no pops from all over the planet
+						if slot_stage[s] == 1 and near:
+							Audio.play("pop", 1.4, -16.0)
+						if slot_stage[s] == 4:
+							if not auto:
+								GameState.add_currency("seeds", BigNum.from_float(float((species[slot_species[s]] as Dictionary).get("seed_yield", 0.5)) * seed_mult))
+							GameState.inc_stat("plants_bloomed")
+							if near:
+								Vfx.burst("sparkle", slot_pos[s] + OrbitUp.up(slot_pos[s]) * 0.5, Color(1.0, 0.95, 0.6), 0.25)  # [orbB]
+		if not left and not bed_slots.has(spans[k]) and _growing.erase(slot_hex[spans[k]]):
+			_spans_stale = true  # grown up: it rests until something is sown or changed in it (_recount)
 	for h: int in changed_hexes:
 		_recount(h)
 
 
+## Hexes with a plant that may still grow. A finished planet has 400,000 and more grown plants, and
+## looking at each of them twice a second was one long frame every half second. Anything that sows,
+## waters or loads a hex ends in _recount(), which puts it back here.
+var _growing: Dictionary = {}
+var _spans := PackedInt32Array()
+var _spans_stale := true
+var _grow_s := PackedFloat64Array()  # species -> seconds a stage
+## Hexes whose plants changed since HexLevels last looked at them (it empties this).
+var touched: Dictionary = {}
+
+
+## [first slot, end) of every hex that may still grow, in slot order, and of each raised bed.
+func _growing_spans(auto: bool) -> PackedInt32Array:
+	if not sparse or not auto:
+		return PackedInt32Array([0, slot_species.size()]) if not slot_species.is_empty() else PackedInt32Array()
+	if not _spans_stale:
+		return _spans
+	_spans_stale = false
+	var firsts := PackedInt32Array()
+	for h: int in _growing:
+		var ids: PackedInt32Array = hex_slots.get(h, PackedInt32Array())
+		if not ids.is_empty():
+			firsts.append(ids[0])
+	firsts.append_array(bed_slots)
+	firsts.sort()
+	_spans = PackedInt32Array()
+	for first: int in firsts:
+		_spans.append(first)
+		_spans.append(first + 1 if bed_slots.has(first) else first + (hex_slots[slot_hex[first]] as PackedInt32Array).size())
+	return _spans
+
+
 func _recount(hid: int) -> void:
+	touched[hid] = true
+	if not _growing.has(hid):
+		_growing[hid] = true
+		_spans_stale = true
 	var ids: PackedInt32Array = hex_slots.get(hid, PackedInt32Array())
 	if ids.is_empty():
 		return
@@ -655,6 +721,29 @@ func _update_inst(s: int) -> void:
 ## [orbB] Sparse save: per planted cell, its slots' species / stage / water, and (owner item 110:
 ## a save loads as exactly the world that was saved) how far each plant is into its stage. Saves
 ## from before that have three arrays per cell and load with the stage's progress at 0, as they did.
+## One hex as it is saved: species + 1, stage, water, growth, each as base64. Of a grown hex (every
+## plant has the water that never runs out, none is on its way to a next stage) the last two say
+## nothing: they are 500 of its 650 characters, 9 MB of a finished Anvil's save. It is written as
+## [species, stage, ""]. A game from before this reads that too: its garden fills the water up again.
+static func row(sp: PackedByteArray, st: PackedByteArray, wa: PackedFloat32Array, pr: PackedFloat32Array) -> Array:
+	var empty := sp.count(0)
+	if wa.count(AUTO_WATER) == sp.size() - empty and wa.count(0.0) == empty and pr.count(0.0) == pr.size():
+		return [Marshalls.raw_to_base64(sp), Marshalls.raw_to_base64(st), ""]
+	var out := [Marshalls.raw_to_base64(sp), Marshalls.raw_to_base64(st), Marshalls.raw_to_base64(wa.to_byte_array())]
+	if not pr.is_empty():
+		out.append(Marshalls.raw_to_base64(pr.to_byte_array()))
+	return out
+
+
+## The water of a row() written without it.
+static func _full_water(sp: PackedByteArray) -> PackedFloat32Array:
+	var wa := PackedFloat32Array()
+	wa.resize(sp.size())
+	for i: int in sp.size():
+		wa[i] = AUTO_WATER if sp[i] > 0 else 0.0
+	return wa
+
+
 func persist_sparse() -> Dictionary:
 	var out: Dictionary = {}
 	for h: int in hex_slots:
@@ -670,8 +759,8 @@ func persist_sparse() -> Dictionary:
 			_encoded_cells.erase(h)
 			continue
 		var st := slot_stage.slice(start, stop)
-		var wa := slot_water.slice(start, stop).to_byte_array()
-		var pr := slot_progress.slice(start, stop).to_byte_array()
+		var wa := slot_water.slice(start, stop)
+		var pr := slot_progress.slice(start, stop)
 		var prev: Array = _encoded_cells.get(h, [])
 		if not prev.is_empty() and prev[0] == sp and prev[1] == st and prev[2] == wa and prev[3] == pr:
 			out[str(h)] = prev[4].duplicate()
@@ -680,15 +769,12 @@ func persist_sparse() -> Dictionary:
 		raw.resize(sp.size())
 		for i: int in sp.size():
 			raw[i] = sp[i] + 1
-		var encoded := [Marshalls.raw_to_base64(raw), Marshalls.raw_to_base64(st),
-			Marshalls.raw_to_base64(wa), Marshalls.raw_to_base64(pr)]
+		var encoded := row(raw, st, wa, pr)
 		_encoded_cells[h] = [sp, st, wa, pr, encoded]
 		out[str(h)] = encoded.duplicate()  # only immutable strings are shared
 	for h: int in _saved_cells:  # planted cells this run never came near: keep them
 		var e: Array = _saved_cells[h]
-		out[str(h)] = [Marshalls.raw_to_base64(e[0]), Marshalls.raw_to_base64(e[1]), Marshalls.raw_to_base64((e[2] as PackedFloat32Array).to_byte_array())]
-		if e.size() > 3:
-			(out[str(h)] as Array).append(Marshalls.raw_to_base64((e[3] as PackedFloat32Array).to_byte_array()))
+		out[str(h)] = row(e[0], e[1], e[2], e[3] if e.size() > 3 else PackedFloat32Array())
 	var r: Dictionary = {"cells": out}
 	if _sow_at < _sow_cells.size():
 		# Level dictionaries can load in a different order. Save the
@@ -743,7 +829,8 @@ func _load_sparse(sliced: bool) -> void:
 		var e: Array = cells[k]
 		if e.size() < 3:
 			continue
-		_saved_cells[int(str(k))] = [Marshalls.base64_to_raw(str(e[0])), Marshalls.base64_to_raw(str(e[1])), Marshalls.base64_to_raw(str(e[2])).to_float32_array()]
+		var sp := Marshalls.base64_to_raw(str(e[0]))
+		_saved_cells[int(str(k))] = [sp, Marshalls.base64_to_raw(str(e[1])), _full_water(sp) if str(e[2]) == "" else Marshalls.base64_to_raw(str(e[2])).to_float32_array()]
 		if e.size() > 3:
 			(_saved_cells[int(str(k))] as Array).append(Marshalls.base64_to_raw(str(e[3])).to_float32_array())
 	# A returning player can have thousands of planted cells. Restore
@@ -874,6 +961,9 @@ const PLATE_TOP: float = 0.12
 var keep_off: Callable  # a planet's own roads: takes a slot's place, true where nothing is planted (Ochre's haul roads)
 var _paving: Dictionary = {}  # slot -> [on paving, lift (m)] (known)
 var _soil_towns: Variant = null
+## The same while no town is loaded (Lumi far from every base), forgotten as soon as one is. Each hex
+## that greens was counted slot by slot every second: 140 ms with 3,000 of them.
+var _open_soil: Dictionary = {}
 var _soil_counts: Dictionary = {}  # surveyed globe hex -> occupied and available slots
 
 
@@ -1002,6 +1092,7 @@ func add_bed(points: PackedVector3Array) -> PackedInt32Array:
 		_chunk_cap[ck] = int(_chunk_cap.get(ck, 0)) + 1
 		var k: int = bed_slots.size()
 		bed_slots.append(s)
+		_spans_stale = true
 		ids.append(s)
 		if k < _saved_beds.size() and _saved_beds[k] is Array and (_saved_beds[k] as Array).size() == 3:
 			var e: Array = _saved_beds[k]

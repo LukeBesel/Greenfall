@@ -275,6 +275,8 @@ func _open_settings() -> void:
 ## A save that fails (a full disk) keeps the player here with the reason; a second press leaves anyway.
 func _quit_to_title() -> void:
 	SaveManager.save_game()
+	if SaveManager.ask_before_leaving():
+		return
 	if SaveManager.write_failed and not _save_failed:
 		_say_unsaved()
 		return

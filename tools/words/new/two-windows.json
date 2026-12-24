@@ -1,0 +1,34 @@
+{
+ "This game was also saved in another window. Which one do you want to keep playing? A copy of the other one stays in the save folder.": {
+  "de": "Dieses Spiel wurde auch in einem anderen Fenster gespeichert. Welches möchtest du weiterspielen? Vom anderen bleibt eine Kopie im Speicherordner.",
+  "es": "Esta partida también se guardó en otra ventana. ¿Con cuál quieres seguir? Una copia de la otra queda en la carpeta de guardado.",
+  "fr": "Cette partie a aussi été sauvegardée dans une autre fenêtre. Laquelle veux-tu continuer ? Une copie de l'autre reste dans le dossier de sauvegarde.",
+  "ja": "このゲームは別のウィンドウでも保存されました。どちらを続けますか？もう一方のコピーはセーブフォルダに残ります。",
+  "pt_BR": "Este jogo também foi salvo em outra janela. Qual você quer continuar jogando? Uma cópia do outro fica na pasta de jogos salvos.",
+  "zh_CN": "这个游戏也在另一个窗口中保存过。你想继续玩哪一个？另一个会在存档文件夹中保留一份副本。"
+ },
+ "Keep this game": {
+  "de": "Dieses Spiel behalten",
+  "es": "Conservar esta partida",
+  "fr": "Garder cette partie",
+  "ja": "このゲームを続ける",
+  "pt_BR": "Manter este jogo",
+  "zh_CN": "保留这个游戏"
+ },
+ "Open the other game": {
+  "de": "Das andere Spiel öffnen",
+  "es": "Abrir la otra partida",
+  "fr": "Ouvrir l'autre partie",
+  "ja": "もう一方のゲームを開く",
+  "pt_BR": "Abrir o outro jogo",
+  "zh_CN": "打开另一个游戏"
+ },
+ "Another program is using the save file. Nothing was changed. You will be asked again.": {
+  "de": "Ein anderes Programm benutzt gerade die Speicherdatei. Es wurde nichts geändert. Du wirst gleich noch einmal gefragt.",
+  "es": "Otro programa está usando el archivo de guardado. No se ha cambiado nada. Se te preguntará de nuevo.",
+  "fr": "Un autre programme utilise le fichier de sauvegarde. Rien n'a été modifié. La question te sera posée à nouveau.",
+  "ja": "別のプログラムがセーブファイルを使っています。何も変更されていません。もう一度確認します。",
+  "pt_BR": "Outro programa está usando o arquivo de salvamento. Nada foi alterado. A pergunta vai aparecer de novo.",
+  "zh_CN": "另一个程序正在使用存档文件。没有做任何更改。稍后会再次询问你。"
+ }
+}

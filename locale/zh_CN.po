@@ -61,40 +61,96 @@ msgstr "需要研究：%s"
 msgid "Needs base level %d"
 msgstr "需要基地等级 %d"
 
-#: autoload/Economy.gd:443 data/robots.json:tiers[0].name
+#: autoload/Economy.gd:446 data/robots.json:tiers[0].name
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:383 autoload/SaveManager.gd:425 ui/pause_menu.gd:291
-#: ui/profile_picker.gd:339 ui/profile_picker.gd:444 ui/version_choice.gd:22
-msgid "The game could not be saved. Check for free disk space."
-msgstr "无法保存游戏。请检查磁盘可用空间。"
+#: autoload/SaveManager.gd:403 ui/profile_picker.gd:208 ui/profile_picker.gd:306
+msgid "Couldn’t read this save. Your files are unchanged."
+msgstr "无法读取此存档。你的文件没有被更改。"
 
-#: autoload/SaveManager.gd:426 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
-msgid "Keep playing"
-msgstr "继续游戏"
-
-#: autoload/SaveManager.gd:426 ui/pause_menu.gd:296
-msgid "Quit without saving"
-msgstr "不保存并退出"
-
-#: autoload/SaveManager.gd:552
-msgid "A save file was damaged, and there was no older copy. It was loaded as it is, so some of it may be wrong. The damaged file is kept."
-msgstr "一个存档文件已损坏，而且没有更早的存档。已按原样载入，所以有些内容可能不对。损坏的文件仍然保留。"
-
-#: autoload/SaveManager.gd:555
+#: autoload/SaveManager.gd:417
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "一个存档文件已损坏，无法打开。文件仍然保留，已开始新游戏。"
 
-#: autoload/SaveManager.gd:556
+#: autoload/SaveManager.gd:419
+msgid "Your profile was damaged and there was no older copy. It was loaded as it is, and some of it may be wrong."
+msgstr "你的个人档案已损坏，且没有更早的副本。游戏按原样载入了它，部分内容可能有误。"
+
+#: autoload/SaveManager.gd:420
+msgid "A save file was damaged, and there was no older copy. It was loaded as it is, so some of it may be wrong. The damaged file is kept."
+msgstr "一个存档文件已损坏，而且没有更早的存档。已按原样载入，所以有些内容可能不对。损坏的文件仍然保留。"
+
+#: autoload/SaveManager.gd:424
+msgid "Your profile file was missing. A copy from {age} was loaded."
+msgstr "你的个人档案文件不见了。已载入{age}的副本。"
+
+#: autoload/SaveManager.gd:425 systems/cradle_mode.gd:155
+msgid "Your save file was missing. A copy from {age} was loaded."
+msgstr "你的存档文件不见了。已载入{age}的副本。"
+
+#: autoload/SaveManager.gd:427
+msgid "Your profile was damaged. A copy from {age} was loaded. The damaged file is kept."
+msgstr "你的个人档案已损坏。已载入{age}的副本。损坏的文件已保留。"
+
+#: autoload/SaveManager.gd:429
+msgid "Your save was damaged. Continue loads a copy from {age}. The damaged file is kept."
+msgstr "你的存档已损坏。“继续”会载入{age}的副本。损坏的文件已保留。"
+
+#: autoload/SaveManager.gd:431
+msgid "Your save was damaged. A copy from {age} was loaded. The damaged file is kept."
+msgstr "你的存档已损坏。已载入{age}的副本。损坏的文件已保留。"
+
+#: autoload/SaveManager.gd:432
 msgid "A save file was damaged, so the save before it was loaded. The damaged file is kept."
 msgstr "一个存档文件已损坏，已载入它之前的存档。损坏的文件仍然保留。"
 
-#: autoload/SaveManager.gd:562
+#: autoload/SaveManager.gd:484
+msgid "Your save could not be opened fully. A copy from {age} was loaded instead. The save is kept."
+msgstr "你的存档无法完整打开，已改为载入{age}的副本。原存档已保留。"
+
+#: autoload/SaveManager.gd:488
+msgid "Your save could not be opened fully, and there was no older copy. Nothing in it was changed."
+msgstr "你的存档无法完整打开，也没有更早的副本。存档内容未做任何改动。"
+
+#: autoload/SaveManager.gd:707
+msgid "This game was also saved in another window. Which one do you want to keep playing? A copy of the other one stays in the save folder."
+msgstr "这个游戏也在另一个窗口中保存过。你想继续玩哪一个？另一个会在存档文件夹中保留一份副本。"
+
+#: autoload/SaveManager.gd:708
+msgid "Keep this game"
+msgstr "保留这个游戏"
+
+#: autoload/SaveManager.gd:708
+msgid "Open the other game"
+msgstr "打开另一个游戏"
+
+#: autoload/SaveManager.gd:785
+msgid "Another program is using the save file. Nothing was changed. You will be asked again."
+msgstr "另一个程序正在使用存档文件。没有做任何更改。稍后会再次询问你。"
+
+#: autoload/SaveManager.gd:846 autoload/SaveManager.gd:923 ui/pause_menu.gd:293
+#: ui/profile_picker.gd:340 ui/profile_picker.gd:447 ui/version_choice.gd:22
+msgid "The game could not be saved. Check for free disk space."
+msgstr "无法保存游戏。请检查磁盘可用空间。"
+
+#: autoload/SaveManager.gd:852
+msgid "Part of your save could not be read, and the game went on without it. The save from before is kept."
+msgstr "你的存档有一部分无法读取，游戏在缺少该部分的情况下继续。之前的存档已保留。"
+
+#: autoload/SaveManager.gd:924 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+msgid "Keep playing"
+msgstr "继续游戏"
+
+#: autoload/SaveManager.gd:924 ui/pause_menu.gd:298
+msgid "Quit without saving"
+msgstr "不保存并退出"
+
+#: autoload/SaveManager.gd:1095
 msgid "A save file was missing. The copy saved before it was loaded."
 msgstr "缺少一个存档文件。已载入之前保存的副本。"
 
-#: autoload/SaveManager.gd:572
+#: autoload/SaveManager.gd:1105
 msgid "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."
 msgstr "此存档来自更新版本的游戏，部分内容在这里可能会缺失。已保留一份副本。"
 
@@ -237,75 +293,75 @@ msgstr "触摸板"
 msgid "Paddle 1"
 msgstr "背键 1"
 
-#: autoload/Settings.gd:1343
+#: autoload/Settings.gd:1335
 msgid "LMB"
 msgstr "左键"
 
-#: autoload/Settings.gd:1344
+#: autoload/Settings.gd:1336
 msgid "RMB"
 msgstr "右键"
 
-#: autoload/Settings.gd:1345
+#: autoload/Settings.gd:1337
 msgid "MMB"
 msgstr "中键"
 
-#: autoload/Settings.gd:1346
+#: autoload/Settings.gd:1338
 msgid "Wheel up"
 msgstr "滚轮上"
 
-#: autoload/Settings.gd:1347
+#: autoload/Settings.gd:1339
 msgid "Wheel down"
 msgstr "滚轮下"
 
-#: autoload/Settings.gd:1348
+#: autoload/Settings.gd:1340
 msgid "Mouse %d"
 msgstr "鼠标 %d"
 
-#: autoload/Settings.gd:1350 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:1342 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "按键 %d"
 
-#: autoload/Settings.gd:1355
+#: autoload/Settings.gd:1347
 msgid "LS left"
 msgstr "左摇杆左"
 
-#: autoload/Settings.gd:1355
+#: autoload/Settings.gd:1347
 msgid "LS right"
 msgstr "左摇杆右"
 
-#: autoload/Settings.gd:1356
+#: autoload/Settings.gd:1348
 msgid "LS up"
 msgstr "左摇杆上"
 
-#: autoload/Settings.gd:1356
+#: autoload/Settings.gd:1348
 msgid "LS down"
 msgstr "左摇杆下"
 
-#: autoload/Settings.gd:1357
+#: autoload/Settings.gd:1349
 msgid "RS left"
 msgstr "右摇杆左"
 
-#: autoload/Settings.gd:1357
+#: autoload/Settings.gd:1349
 msgid "RS right"
 msgstr "右摇杆右"
 
-#: autoload/Settings.gd:1358
+#: autoload/Settings.gd:1350
 msgid "RS up"
 msgstr "右摇杆上"
 
-#: autoload/Settings.gd:1358
+#: autoload/Settings.gd:1350
 msgid "RS down"
 msgstr "右摇杆下"
 
-#: autoload/Settings.gd:1393
+#: autoload/Settings.gd:1385
 msgid "Right-click"
 msgstr "右键"
 
-#: autoload/Settings.gd:1397 ui/mouse_bar.gd:12
+#: autoload/Settings.gd:1389 ui/mouse_bar.gd:12
 msgid "Bale"
 msgstr "打包"
 
-#: autoload/Settings.gd:1398
+#: autoload/Settings.gd:1390
 msgid "%s or %s"
 msgstr "%s 或 %s"
 
@@ -739,7 +795,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:319 planet/sites/orbit_sites.gd:501 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:319 planet/sites/orbit_sites.gd:503 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:257 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -785,7 +841,7 @@ msgstr "修好 Wend 桥"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按 {interact}。"
 
-#: planet/bellford/bellford.gd:341 story/objectives.gd:4658
+#: planet/bellford/bellford.gd:341 story/objectives.gd:4689
 msgid "Find Parts in trash on the west bank."
 msgstr "在西岸的垃圾里找零件。"
 
@@ -817,7 +873,7 @@ msgstr "两岸都有火箭零件。先从 Wend 河这边找起。"
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "过桥吧，Lumi。队伍会把捆包运回来的。"
 
-#: planet/bellford/bellford.gd:361 story/objectives.gd:2855 systems/glim/glim_guide.gd:564
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2886 systems/glim/glim_guide.gd:564
 msgid "Let your crew lift heavy trash or buy Lift Strength II at the workbench."
 msgstr "把重型垃圾交给队伍，或在工作台购买举升力 II。"
 
@@ -2598,8 +2654,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "北"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4752
-#: story/objectives.gd:4824 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4783
+#: story/objectives.gd:4855 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "%d 米"
 
@@ -3922,7 +3978,7 @@ msgstr "工作台"
 msgid "Locker"
 msgstr "储物柜"
 
-#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1842
+#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1873
 #: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "机器人舱"
@@ -4020,7 +4076,7 @@ msgstr "新获得：%s"
 msgid "New Lumi design: %s"
 msgstr "新的 Lumi 外观：%s"
 
-#: planet/sites/hub_purpose.gd:297 story/objectives.gd:1849 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:297 story/objectives.gd:1880 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "先清理 %d 个六角格。"
@@ -4152,39 +4208,39 @@ msgstr "%s · 基地周边 · 已清理 %s%%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:240
+#: planet/sites/orbit_sites.gd:242
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:272 tools/walk_opening_garden.gd:803
+#: planet/sites/orbit_sites.gd:274 tools/walk_opening_garden.gd:803
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:275
+#: planet/sites/orbit_sites.gd:277
 msgid "You can fly even if you can't pay the full price."
 msgstr "付不起全价也可以起飞。"
 
-#: planet/sites/orbit_sites.gd:331
+#: planet/sites/orbit_sites.gd:333
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "火箭：已损毁。唤醒%s来修好它。"
 
-#: planet/sites/orbit_sites.gd:336
+#: planet/sites/orbit_sites.gd:338
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:424
+#: planet/sites/orbit_sites.gd:426
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:424 planet/sites/orbit_sites.gd:480 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:426 planet/sites/orbit_sites.gd:482 story/survey_route.gd:226
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:426 story/objectives.gd:1747
+#: planet/sites/orbit_sites.gd:428 story/objectives.gd:1778
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:500 ui/globe_view.gd:613 ui/rockets_panel.gd:116
+#: planet/sites/orbit_sites.gd:502 ui/globe_view.gd:613 ui/rockets_panel.gd:116
 msgid "%s site"
 msgstr "%s地点"
 
@@ -4246,7 +4302,7 @@ msgstr ""
 "堆肥压制机  %d 级\n"
 "料斗 %d%%  →  种子"
 
-#: plants/garden.gd:580
+#: plants/garden.gd:646
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "一个六角格完全恢复了。已经有小东西住在里面了。"
 
@@ -4266,11 +4322,11 @@ msgstr "      稳定  %d%%"
 msgid "      THIRSTY"
 msgstr "      缺水"
 
-#: plants/hex_levels.gd:350
+#: plants/hex_levels.gd:414
 msgid "HEX LV %d  %s"
 msgstr "六角格 %d 级  %s"
 
-#: plants/hex_levels.gd:355
+#: plants/hex_levels.gd:419
 msgid "Hex Lv %d  %s.   %s"
 msgstr "六角格 %d 级  %s。   %s"
 
@@ -4724,7 +4780,7 @@ msgstr "先设定配比再开始。"
 msgid "Waiting for cubes and Parts."
 msgstr "等待方块和零件。"
 
-#: robots/fabricator/bot_fabricator.gd:1057 story/objectives.gd:773
+#: robots/fabricator/bot_fabricator.gd:1057 story/objectives.gd:804
 msgid "Building."
 msgstr "建造中。"
 
@@ -4736,7 +4792,7 @@ msgstr "等待交付。"
 msgid "Robots %d / %d"
 msgstr "机器人 %d / %d"
 
-#: robots/fabricator/bot_fabricator.gd:1100 ui/pause_menu.gd:76 ui/pause_menu.gd:304
+#: robots/fabricator/bot_fabricator.gd:1100 ui/pause_menu.gd:76 ui/pause_menu.gd:306
 msgid "PAUSED"
 msgstr "已暂停"
 
@@ -4826,7 +4882,7 @@ msgstr "信号 %d%%"
 msgid "No robots here yet."
 msgstr "这里还没有机器人。"
 
-#: robots/sphere/command_overlay.gd:224 story/objectives.gd:788 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:224 story/objectives.gd:819 data/objectives.json:objectives[bench2].text
 #: data/planets/anvil/route.json:objectives[anvil_bay].text data/planets/ochre/route.json:objectives[ochre_bay].text
 msgid "Build the Bot Bay"
 msgstr "建造机器人舱"
@@ -5221,15 +5277,15 @@ msgstr "没有空闲的机器人能到那里。试试近一点的六角格。"
 msgid "Robots heading there or working: %d"
 msgstr "正在前往或已在工作的机器人：%d 台"
 
-#: robots/sphere/sphere_crew.gd:2524
+#: robots/sphere/sphere_crew.gd:2526
 msgid "%s is free! Back to work."
 msgstr "%s 脱困了！继续工作吧。"
 
-#: robots/sphere/sphere_crew.gd:2546
+#: robots/sphere/sphere_crew.gd:2548
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s陷进沙里了！按{open_juno}，选择“机器人”，走到“救援”标记处。"
 
-#: robots/sphere/sphere_crew.gd:2546
+#: robots/sphere/sphere_crew.gd:2548
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s陷进泥里了！按{open_juno}，选择“机器人”，走到“救援”标记处。"
 
@@ -5245,7 +5301,7 @@ msgstr "你已经订购了零件搜寻机器人。"
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "1 分钟后就绪。等待时可以继续清理。"
 
-#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1723
+#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1754
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%s 已就绪！返回机器人舱放它出来。"
 
@@ -5261,36 +5317,36 @@ msgstr "认识一下 %s！你的第一台 Scoopie 开始清理啦。"
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s 造好了，开始清理了。"
 
-#: scenes/slice.gd:137
+#: scenes/slice.gd:138
 msgid "Walk to the rocket on the launch pad and press [%s] to choose where to fly."
 msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 
-#: scenes/slice.gd:147 ui/rockets_panel.gd:87
+#: scenes/slice.gd:148 ui/rockets_panel.gd:87
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:579
+#: scenes/slice_orbit.gd:583
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的储物柜试试吧。"
 
-#: scenes/slice_orbit.gd:601 ui/objective_card.gd:879
+#: scenes/slice_orbit.gd:605 ui/objective_card.gd:879
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:680 scenes/slice_orbit.gd:686 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:684 scenes/slice_orbit.gd:690 systems/camp/camp.gd:258
 #: ui/hud.gd:988
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:686 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:690 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1315
+#: scenes/slice_orbit.gd:1319
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1464 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1468 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -5298,7 +5354,7 @@ msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 msgid "Setting the scene"
 msgstr "正在布置场景"
 
-#: steam/demo.gd:73
+#: steam/demo.gd:80
 msgid "Base level %d is the top of the demo. The full game goes all the way to level 5, then launches rockets to the rest of Verdance."
 msgstr "基地 %d 级是试玩版的上限。完整版可以一路升到 5 级，然后发射火箭前往 Verdance 的其他地方。"
 
@@ -5335,7 +5391,7 @@ msgstr "已建造机器人"
 msgid "Time played"
 msgstr "游戏时长"
 
-#: steam/demo_end_screen.gd:78 ui/main_menu.gd:497
+#: steam/demo_end_screen.gd:78 ui/main_menu.gd:512
 msgid "Wishlist on Steam"
 msgstr "在 Steam 上加入愿望单"
 
@@ -5343,15 +5399,15 @@ msgstr "在 Steam 上加入愿望单"
 msgid "Title screen"
 msgstr "标题画面"
 
-#: steam/demo_end_screen.gd:99
+#: steam/demo_end_screen.gd:101
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "继续游戏：第一个区域仍然开放，基地等级 %d。"
 
-#: steam/demo_end_screen.gd:124 ui/codex_screen.gd:1251 ui/main_menu.gd:750
+#: steam/demo_end_screen.gd:126 ui/codex_screen.gd:1253 ui/main_menu.gd:765
 msgid "%dh %02dm"
 msgstr "%d 时 %02d 分"
 
-#: steam/demo_end_screen.gd:124 ui/fabricator_panel.gd:143 ui/globe_view.gd:1117
+#: steam/demo_end_screen.gd:126 ui/fabricator_panel.gd:143 ui/globe_view.gd:1117
 #: ui/upgrade_card.gd:263
 msgid "%d min"
 msgstr "%d 分钟"
@@ -5754,87 +5810,87 @@ msgstr "也可以继续清理。你的队伍会去还有垃圾的地方。"
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr "%s 目前最多算 %d%% 干净。剩下的要靠%s（来自 %s）。你清掉的垃圾以后照样算数。"
 
-#: story/goals.gd:116 story/objectives.gd:553
+#: story/goals.gd:116 story/objectives.gd:584
 msgid "Clean Verdance to %d%%"
 msgstr "把 Verdance 清理到 %d%%"
 
-#: story/goals.gd:116 story/objectives.gd:1470
+#: story/goals.gd:116 story/objectives.gd:1501
 msgid "Clean %d%% of base areas"
 msgstr "把基地周边清理到 %d%%"
 
-#: story/homecoming.gd:22 story/homecoming.gd:41
+#: story/homecoming.gd:23 story/homecoming.gd:42
 msgid "Clear of the air. Look back, {name}. Look at it."
 msgstr "离开大气层了。回头看看，{name}。好好看看。"
 
-#: story/homecoming.gd:23
+#: story/homecoming.gd:24
 msgid "No hurry today. Take the long way home, past all five."
 msgstr "今天不着急。绕远路回家吧，把五个世界都看一遍。"
 
-#: story/homecoming.gd:27
+#: story/homecoming.gd:28
 msgid "The towns have their lamps lit again."
 msgstr "镇上的灯又亮起来了。"
 
-#: story/homecoming.gd:28
+#: story/homecoming.gd:29
 msgid "Ochre has a river. It runs all year now."
 msgstr "Ochre有了一条河。现在它一年到头都在流。"
 
-#: story/homecoming.gd:29
+#: story/homecoming.gd:30
 msgid "Tidewell's harbours left a light on."
 msgstr "Tidewell的港口给我们留了灯。"
 
-#: story/homecoming.gd:30
+#: story/homecoming.gd:31
 msgid "Rime is warm underneath. Look at its sky."
 msgstr "Rime的冰下是暖的。看看它的天空。"
 
-#: story/homecoming.gd:31
+#: story/homecoming.gd:32
 msgid "And from Anvil you can see the stars."
 msgstr "在Anvil，能看见星星了。"
 
-#: story/homecoming.gd:34
+#: story/homecoming.gd:35
 msgid "CRADLE:  SYSTEM SURVEY: FIVE WORLDS.  FIVE ALIVE."
 msgstr "CRADLE：星系勘测：五个世界。全部恢复生机。"
 
-#: story/homecoming.gd:35 story/homecoming.gd:44
+#: story/homecoming.gd:36 story/homecoming.gd:45
 msgid "I've opened the bay, Lumi. Follow the lights. Steady now."
 msgstr "舱门打开了，Lumi。跟着灯光走。慢慢来。"
 
-#: story/homecoming.gd:36
+#: story/homecoming.gd:37
 msgid "See the windows, {name}? The Settlers are waking up."
 msgstr "看到那些窗户了吗，{name}？定居者们正在醒来。"
 
-#: story/homecoming.gd:42
+#: story/homecoming.gd:43
 msgid "Five worlds awake. Not all green yet, but crews are working on every one."
 msgstr "五颗星球都醒了。还没有全部变绿，但每颗星球上都有队伍在忙。"
 
-#: story/homecoming.gd:43
+#: story/homecoming.gd:44
 msgid "CRADLE:  FUEL FULL.  POWER FULL.  OPENING BAY ONE."
 msgstr "CRADLE：  燃料已满。  电力已满。  一号舱开启。"
 
-#: story/homecoming.gd:47
+#: story/homecoming.gd:48
 msgid "You climbed into a pod to save that tray. Wait till the children see their garden."
 msgstr "你为了救那盘幼苗登上了逃生舱。真想看看孩子们见到花园时的表情！"
 
-#: story/homecoming.gd:48
+#: story/homecoming.gd:49
 msgid "See that light above your bench, {name}? I left it on."
 msgstr "{name}，看见工作台上方的灯了吗？我一直给你留着。"
 
-#: story/homecoming.gd:51
+#: story/homecoming.gd:52
 msgid "Nell can have her things back in the morning."
 msgstr "等到早上，Nell 就能拿回她的东西了。"
 
-#: story/homecoming.gd:52
+#: story/homecoming.gd:53
 msgid "You kept their things safe. They'll be glad."
 msgstr "你把他们的东西保管得很好。他们会高兴的。"
 
-#: story/homecoming.gd:53
+#: story/homecoming.gd:54
 msgid "A little of every world you mended."
 msgstr "你修好的每个世界，都在这里留下了一点。"
 
-#: story/homecoming.gd:55
+#: story/homecoming.gd:56
 msgid "We used to stand here and look for one green patch. Look out the window now."
 msgstr "以前我们站在这里寻找一小片绿色。现在看看窗外吧。"
 
-#: story/homecoming.gd:56
+#: story/homecoming.gd:57
 msgid "Listen. Five crews checking in. Welcome home, {name}."
 msgstr "听，五支队伍都来报到了。欢迎回家，{name}。"
 
@@ -5934,7 +5990,7 @@ msgstr "去机器人舱试试“%s”吧。所有 Scoopie 都会提速。"
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:717
-#: ui/bench_lists.gd:370 ui/codex_screen.gd:1255 ui/fabricator_panel.gd:143
+#: ui/bench_lists.gd:370 ui/codex_screen.gd:1257 ui/fabricator_panel.gd:143
 msgid "%ds"
 msgstr "%d 秒"
 
@@ -5946,403 +6002,403 @@ msgstr "在机器人舱加装机械臂。每台耗时 %s → %s。"
 msgid "Build the Request Board at the workbench for more jobs."
 msgstr "在工作台建造委托板，接更多活儿。"
 
-#: story/objectives.gd:325
+#: story/objectives.gd:356
 msgid "That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
 msgstr "那堆垃圾里有建信号塔的零件。我会指引你[glitch]回——[/glitch]"
 
-#: story/objectives.gd:431 story/objectives.gd:575 story/objectives.gd:616
-#: story/objectives.gd:657 systems/story_arc.gd:140
+#: story/objectives.gd:462 story/objectives.gd:606 story/objectives.gd:647
+#: story/objectives.gd:688 systems/story_arc.gd:140
 msgid "Fly to %s"
 msgstr "飞往%s"
 
-#: story/objectives.gd:432 story/objectives.gd:772 story/objectives.gd:1685
+#: story/objectives.gd:463 story/objectives.gd:803 story/objectives.gd:1716
 #: story/world_parcels.gd:169 ui/bench_lists.gd:19 ui/globe_view.gd:335
 #: ui/locker_editors.gd:333 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "火箭"
 
-#: story/objectives.gd:432 story/objectives.gd:589 story/world_parcels.gd:169
+#: story/objectives.gd:463 story/objectives.gd:620 story/world_parcels.gd:169
 #: tools/walk_opening_drive.gd:1218 ui/rocket_picker.gd:276
 msgid "Other planets"
 msgstr "其他星球"
 
-#: story/objectives.gd:575 story/objectives.gd:851 story/objectives.gd:1783
-#: story/objectives.gd:4505 ui/ark_bridge.gd:186 ui/ark_bridge.gd:299
+#: story/objectives.gd:606 story/objectives.gd:882 story/objectives.gd:1814
+#: story/objectives.gd:4536 ui/ark_bridge.gd:186 ui/ark_bridge.gd:299
 msgid "Back to %s"
 msgstr "返回%s"
 
-#: story/objectives.gd:576 systems/glim/glim_guide.gd:195
+#: story/objectives.gd:607 systems/glim/glim_guide.gd:195
 msgid "We could fly to %s and start a crew there."
 msgstr "我们可以飞到%s，在那儿组建一支队伍。"
 
-#: story/objectives.gd:620 data/goals.json:goals[home_drive_7].text
+#: story/objectives.gd:651 data/goals.json:goals[home_drive_7].text
 msgid "Build the Homeward rocket"
 msgstr "建造归乡火箭"
 
-#: story/objectives.gd:623 systems/story_arc.gd:139
+#: story/objectives.gd:654 systems/story_arc.gd:139
 msgid "Return to Landing Yard on Verdance"
 msgstr "返回 Verdance 的降落场"
 
-#: story/objectives.gd:627 ui/rocket_picker.gd:267 ui/system_map.gd:871
+#: story/objectives.gd:658 ui/rocket_picker.gd:267 ui/system_map.gd:871
 #: ui/system_map.gd:886 data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr "发射回家"
 
-#: story/objectives.gd:630 data/goals.json:goals[home_last_seed].text
+#: story/objectives.gd:661 data/goals.json:goals[home_last_seed].text
 msgid "Plant the last seed"
 msgstr "种下最后一颗种子"
 
-#: story/objectives.gd:649
+#: story/objectives.gd:680
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr "目标 %d%%：清理 %s（现在 %d%%）"
 
-#: story/objectives.gd:650 systems/homeward.gd:261
+#: story/objectives.gd:681 systems/homeward.gd:261
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "将 %s 恢复到 %d%%（%d%%）"
 
-#: story/objectives.gd:738 story/objectives.gd:1832
+#: story/objectives.gd:769 story/objectives.gd:1863
 msgid "Wake %s"
 msgstr "唤醒%s"
 
-#: story/objectives.gd:754 story/objectives.gd:765
+#: story/objectives.gd:785 story/objectives.gd:796
 msgid "Build a robot at the Bot Bay. Come back to release it."
 msgstr "在机器人舱建造机器人。造好后记得回来放它出去。"
 
-#: story/objectives.gd:759
+#: story/objectives.gd:790
 msgid "Build the Bot Bay on the marked spot."
 msgstr "在标记地点建造机器人舱。"
 
-#: story/objectives.gd:761
+#: story/objectives.gd:792
 msgid "Find Parts in trash to build the Bot Bay."
 msgstr "在垃圾里找零件，用来建造机器人舱。"
 
-#: story/objectives.gd:763 story/objectives.gd:1049 story/objectives.gd:1800
+#: story/objectives.gd:794 story/objectives.gd:1080 story/objectives.gd:1831
 #: systems/glim/glim_guide.gd:263
 msgid "Carry bales to the scale by the bin for %s."
 msgstr "把捆包搬到垃圾桶旁的磅秤上，换取%s。"
 
-#: story/objectives.gd:780
+#: story/objectives.gd:811
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "飞往%s，在工作台打开升级菜单。"
 
-#: story/objectives.gd:816 systems/glim/glim_guide.gd:474 systems/glim/glim_guide.gd:791
+#: story/objectives.gd:847 systems/glim/glim_guide.gd:474 systems/glim/glim_guide.gd:791
 #: systems/glim/glim_guide.gd:984
 msgid "Add a Haul Bug here to carry the crew’s bales to the bin."
 msgstr "在这里造一台 Haul Bug，把队伍的捆包运到垃圾桶。"
 
-#: story/objectives.gd:823
+#: story/objectives.gd:854
 msgid "Research is running. Help clear the next hex."
 msgstr "研究正在进行。去帮忙清理下一个六角格吧。"
 
-#: story/objectives.gd:845 ui/objective_card.gd:674 ui/objective_card.gd:890
+#: story/objectives.gd:876 ui/objective_card.gd:674 ui/objective_card.gd:890
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
-#: story/objectives.gd:851 story/objectives.gd:4503
+#: story/objectives.gd:882 story/objectives.gd:4534
 msgid "Go to the rocket on the pad. Home is first on its list."
 msgstr "去停机坪上的火箭那里。列表第一项就是家。"
 
-#: story/objectives.gd:896 story/vision_tvs.gd:472 tools/walk_visions.gd:61
+#: story/objectives.gd:927 story/vision_tvs.gd:472 tools/walk_visions.gd:61
 msgid "E   Tune in the old TV"
 msgstr "E   调好这台老电视"
 
-#: story/objectives.gd:961
+#: story/objectives.gd:992
 msgid "Keepsake nearby: %s. %s"
 msgstr "附近有纪念品：%s。%s"
 
-#: story/objectives.gd:1006
+#: story/objectives.gd:1037
 msgid "Perfect! {interact} to pick up. Burn the rest for +%d cubes."
 msgstr "完美！按 {interact} 拿起。烧完剩下的，可得 +%d 方块。"
 
-#: story/objectives.gd:1007
+#: story/objectives.gd:1038
 msgid "Pick up with {interact}. Carry the bale to the scale."
 msgstr "按 {interact} 拿起，把捆包搬到磅秤上。"
 
-#: story/objectives.gd:1009
+#: story/objectives.gd:1040
 msgid "Press {cube} on the check. One Perfect adds %d cubes after %d bales."
 msgstr "出现对勾时按 {cube}。压出一个完美捆包可多得 %d 方块，烧满 %d 个捆包后领取。"
 
-#: story/objectives.gd:1011
+#: story/objectives.gd:1042
 msgid "Perfect! {cube} to bale. Burn one more for +%d cubes."
 msgstr "完美！按 {cube} 压捆包。再烧一个，可得 +%d 方块。"
 
-#: story/objectives.gd:1013
+#: story/objectives.gd:1044
 msgid "Perfect! {cube} to bale. Burn the rest for +%d cubes."
 msgstr "完美！按 {cube} 压捆包。烧完剩下的，可得 +%d 方块。"
 
-#: story/objectives.gd:1030 ui/bench_kit.gd:196 ui/objective_card.gd:679
+#: story/objectives.gd:1061 ui/bench_kit.gd:196 ui/objective_card.gd:679
 #: ui/objective_card.gd:1170 ui/upgrade_card.gd:222
 msgid "need %s"
 msgstr "还差 %s"
 
-#: story/objectives.gd:1048 story/objectives.gd:1109 story/objectives.gd:1146
-#: story/objectives.gd:1802 story/objectives.gd:4332 story/survey_route.gd:203
+#: story/objectives.gd:1079 story/objectives.gd:1140 story/objectives.gd:1177
+#: story/objectives.gd:1833 story/objectives.gd:4363 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:264 ui/objective_card.gd:565
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "把捆包搬到垃圾桶旁的磅秤上，换取方块。"
 
-#: story/objectives.gd:1061 data/chapters.json:verdance[first_crew].done
+#: story/objectives.gd:1092 data/chapters.json:verdance[first_crew].done
 msgid "Your crew can clean and burn bales without you."
 msgstr "你不在时，队伍也能自己清理、烧捆包。"
 
-#: story/objectives.gd:1070 story/objectives.gd:1199 story/objectives.gd:1268
-#: story/objectives.gd:4655 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:1101 story/objectives.gd:1230 story/objectives.gd:1299
+#: story/objectives.gd:4686 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can carry your bales too."
 msgstr "机器人舱造的 Haul Bug 也能帮你运捆包。"
 
-#: story/objectives.gd:1082 story/objectives.gd:1095 story/objectives.gd:1099
+#: story/objectives.gd:1113 story/objectives.gd:1126 story/objectives.gd:1130
 msgid "Carry bales to the scale while your crew cleans."
 msgstr "趁队伍清理时，把捆包搬到磅秤上。"
 
-#: story/objectives.gd:1084 story/objectives.gd:1150 ui/objective_card.gd:466
+#: story/objectives.gd:1115 story/objectives.gd:1181 ui/objective_card.gd:466
 msgid "Clean new hexes for Parts. Burn bales for cubes."
 msgstr "清理新的六角格获取零件，烧掉捆包换取方块。"
 
-#: story/objectives.gd:1085 story/objectives.gd:1088 story/objectives.gd:1093
-#: story/objectives.gd:1111 story/objectives.gd:1150 story/objectives.gd:1236
-#: story/objectives.gd:4238 story/survey_route.gd:222 systems/glim/glim_guide.gd:248
+#: story/objectives.gd:1116 story/objectives.gd:1119 story/objectives.gd:1124
+#: story/objectives.gd:1142 story/objectives.gd:1181 story/objectives.gd:1267
+#: story/objectives.gd:4269 story/survey_route.gd:222 systems/glim/glim_guide.gd:248
 #: ui/objective_card.gd:467
 msgid "Clean new hexes for Parts."
 msgstr "清理新的六角格获取零件。"
 
-#: story/objectives.gd:1086 story/objectives.gd:1089 tools/audit_fabricator.gd:545
+#: story/objectives.gd:1117 story/objectives.gd:1120 tools/audit_fabricator.gd:545
 #: data/robots.json:types[haulbug].name
 msgid "Haul Bug"
 msgstr "Haul Bug"
 
-#: story/objectives.gd:1103
+#: story/objectives.gd:1134
 msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "现在可以到机器人舱再造一台 Scoopie 了。"
 
-#: story/objectives.gd:1112 data/robots.json:types[scoopie].name
+#: story/objectives.gd:1143 data/robots.json:types[scoopie].name
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1148 story/objectives.gd:4236 systems/glim/glim_guide.gd:246
+#: story/objectives.gd:1179 story/objectives.gd:4267 systems/glim/glim_guide.gd:246
 msgid "Scoop up scrap metal for Parts."
 msgstr "收集废金属获取零件。"
 
-#: story/objectives.gd:1148
+#: story/objectives.gd:1179
 msgid "Scoop metal for Parts. Burn bales for cubes."
 msgstr "捡金属获取零件，烧掉捆包换取方块。"
 
-#: story/objectives.gd:1180 story/objectives.gd:4644
+#: story/objectives.gd:1211 story/objectives.gd:4675
 msgid "Keep cleaning."
 msgstr "继续清理。"
 
-#: story/objectives.gd:1189
+#: story/objectives.gd:1220
 msgid "The drive is covered. Help your crew clean the next hex."
 msgstr "推进器的钱够了。帮队伍清理下一个六角格吧。"
 
-#: story/objectives.gd:1203 story/objectives.gd:4656
+#: story/objectives.gd:1234 story/objectives.gd:4687
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "在%s的机器人舱再造一台 Scoopie。"
 
-#: story/objectives.gd:1211
+#: story/objectives.gd:1242
 msgid "Upgrade every Scoopie to clean faster."
 msgstr "升级所有 Scoopie，加快清理速度。"
 
-#: story/objectives.gd:1211
+#: story/objectives.gd:1242
 msgid "Upgrade every Haul Bug for faster deliveries."
 msgstr "升级所有 Haul Bug，加快运送速度。"
 
-#: story/objectives.gd:1214
+#: story/objectives.gd:1245
 msgid "Press bales at 90–100% full for more cubes."
 msgstr "装到 90–100% 时压捆包，能得到更多方块。"
 
-#: story/objectives.gd:1237 story/survey_route.gd:203
+#: story/objectives.gd:1268 story/survey_route.gd:203
 msgid "Burn full bales to pay for the Orbital drive."
 msgstr "烧掉装满的捆包，攒钱造轨道推进器。"
 
-#: story/objectives.gd:1274
+#: story/objectives.gd:1305
 msgid "Build the Request Board at the workbench to earn cubes."
 msgstr "在工作台建造委托板，赚取方块。"
 
-#: story/objectives.gd:1279 systems/glim/glim_guide.gd:823
+#: story/objectives.gd:1310 systems/glim/glim_guide.gd:823
 msgid "Upgrade %s at the workbench while your crew cleans."
 msgstr "趁队伍清理时，去工作台升级“%s”。"
 
-#: story/objectives.gd:1288
+#: story/objectives.gd:1319
 msgid "Keep the drive fund. Earn a little more for Mk II."
 msgstr "先留好推进器的预算，再赚一点就能升级到 Mk II。"
 
-#: story/objectives.gd:1601 ui/research_node_card.gd:184 ui/research_panel.gd:202
+#: story/objectives.gd:1632 ui/research_node_card.gd:184 ui/research_panel.gd:202
 msgid "%s left"
 msgstr "剩余 %s"
 
-#: story/objectives.gd:1720 ui/bench_bots.gd:364
+#: story/objectives.gd:1751 ui/bench_bots.gd:364
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "继续清理吧。机器人造好后再回来。"
 
-#: story/objectives.gd:1722 systems/camp/bot_bay.gd:344 ui/bench_bots.gd:369
+#: story/objectives.gd:1753 systems/camp/bot_bay.gd:344 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "放出 %s"
 
-#: story/objectives.gd:1782 story/survey_route.gd:220 story/survey_route.gd:227
+#: story/objectives.gd:1813 story/survey_route.gd:220 story/survey_route.gd:227
 #: systems/glim/glim_guide.gd:766 ui/system_map.gd:945
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "下一站是%s。去火箭那儿选好目的地吧。"
 
-#: story/objectives.gd:1794 story/objectives.gd:1827
+#: story/objectives.gd:1825 story/objectives.gd:1858
 msgid "Save up for %s."
 msgstr "攒够%s所需的资源。"
 
-#: story/objectives.gd:1809
+#: story/objectives.gd:1840
 msgid "Clean the hex with the ruined outpost."
 msgstr "清理有破败前哨站的六角格。"
 
-#: story/objectives.gd:1811 data/achievements.json:achievements[outpost_1].desc
+#: story/objectives.gd:1842 data/achievements.json:achievements[outpost_1].desc
 msgid "Repair a ruined outpost."
 msgstr "修复一座破败的前哨站。"
 
-#: story/objectives.gd:1812
+#: story/objectives.gd:1843
 msgid "Save up to repair the outpost."
 msgstr "攒够材料修理前哨站。"
 
-#: story/objectives.gd:1814
+#: story/objectives.gd:1845
 msgid "Repair outpost"
 msgstr "修复前哨站"
 
-#: story/objectives.gd:1829 ui/objective_card.gd:571 ui/telescope_panel.gd:46
+#: story/objectives.gd:1860 ui/objective_card.gd:571 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "建造%s"
 
-#: story/objectives.gd:1840
+#: story/objectives.gd:1871
 msgid "Save up for a robot at this base."
 msgstr "攒够资源，给这座基地造一台机器人。"
 
-#: story/objectives.gd:1847
+#: story/objectives.gd:1878
 msgid "Clean %d hexes near %s."
 msgstr "清理 %d 个六角格（%s附近）。"
 
-#: story/objectives.gd:2115
+#: story/objectives.gd:2146
 msgid "Goal complete  ·  %s"
 msgstr "目标完成  ·  %s"
 
-#: story/objectives.gd:2251
+#: story/objectives.gd:2282
 msgid "Follow the amber marker."
 msgstr "跟着琥珀色标记走。"
 
-#: story/objectives.gd:2258
+#: story/objectives.gd:2289
 msgid "Press %s and choose Show me the way."
 msgstr "按 %s，选择“带我去”。"
 
-#: story/objectives.gd:2856 story/objectives.gd:4422 story/objectives.gd:4469
+#: story/objectives.gd:2887 story/objectives.gd:4453 story/objectives.gd:4500
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "太重了。去工作台升级举升力。"
 
-#: story/objectives.gd:3654
+#: story/objectives.gd:3685
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "风力水泵里有备用升力线圈。这里的工作可以交给队伍。"
 
-#: story/objectives.gd:3749
+#: story/objectives.gd:3780
 msgid "The way on opens at %d%% clean (%d%% now) and chapter %d of the story."
 msgstr "清理到 %d%%（现在 %d%%），并且故事进行到第 %d 章，前进的路就会打开。"
 
-#: story/objectives.gd:3821
+#: story/objectives.gd:3852
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "打包机装好了。装满胸舱，然后按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:3858 story/objectives.gd:4383 tools/walk_opening.gd:1399
+#: story/objectives.gd:3889 story/objectives.gd:4414 tools/walk_opening.gd:1399
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:4233
+#: story/objectives.gd:4264
 msgid "Scoop metal for Parts while the crew burns bales."
 msgstr "趁队伍烧捆包，捡些金属获取零件。"
 
-#: story/objectives.gd:4338
+#: story/objectives.gd:4369
 msgid "Stack another bale or take this one to the scale."
 msgstr "再叠一个捆包，或把这个搬到磅秤上。"
 
-#: story/objectives.gd:4339 ui/settings_panel.gd:1276
+#: story/objectives.gd:4370 ui/settings_panel.gd:1276
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的磅秤上。"
 
-#: story/objectives.gd:4354
+#: story/objectives.gd:4385
 msgid "Build the trash bin first. Its scale takes your bales."
 msgstr "先建造垃圾桶。旁边的磅秤会收你的捆包。"
 
-#: story/objectives.gd:4356
+#: story/objectives.gd:4387
 msgid "Carry your bale onto the outpost scale."
 msgstr "把捆包搬到前哨站的磅秤上。"
 
-#: story/objectives.gd:4358 tools/walk_travel.gd:492
+#: story/objectives.gd:4389 tools/walk_travel.gd:492
 msgid "Carry your bale to the scale by this base's bin."
 msgstr "把捆包搬到这座基地垃圾桶旁的磅秤上。"
 
-#: story/objectives.gd:4361 story/objectives.gd:4437
+#: story/objectives.gd:4392 story/objectives.gd:4468
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "把捆包带到%s。那里有磅秤。"
 
-#: story/objectives.gd:4362
+#: story/objectives.gd:4393
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：磅秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:4384
+#: story/objectives.gd:4415
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "你的胸舱满了。建造垃圾桶来清空它。"
 
-#: story/objectives.gd:4385
+#: story/objectives.gd:4416
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:4421 story/objectives.gd:4455 story/objectives.gd:4468
+#: story/objectives.gd:4452 story/objectives.gd:4486 story/objectives.gd:4499
 msgid "Build the workbench on its marked spot first."
 msgstr "先在标记的位置建造工作台。"
 
-#: story/objectives.gd:4433
+#: story/objectives.gd:4464
 msgid "Your chest is full. %s has a bin too."
 msgstr "你的胸舱满了。%s也有垃圾桶。"
 
-#: story/objectives.gd:4441
+#: story/objectives.gd:4472
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "胸舱已满。跟着琥珀色标记去这座基地的垃圾桶。"
 
-#: story/objectives.gd:4441
+#: story/objectives.gd:4472
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:4494 ui/list_detail.gd:1182 ui/objective_card.gd:563
+#: story/objectives.gd:4525 ui/list_detail.gd:1182 ui/objective_card.gd:563
 #: ui/objective_card.gd:967
 msgid "Scoop electronics and metal to find Parts."
 msgstr "捡电子设备和金属，从里面找零件。"
 
-#: story/objectives.gd:4506
+#: story/objectives.gd:4537
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "跟着琥珀色标记，朝高高的烟柱走，回家吧。"
 
-#: story/objectives.gd:4514
+#: story/objectives.gd:4545
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:4600
+#: story/objectives.gd:4631
 msgid "Fly to Garden Row"
 msgstr "飞往花园街"
 
-#: story/objectives.gd:4601
+#: story/objectives.gd:4632
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "乘火箭前往花园街。风力水泵里有备用升力线圈。"
 
-#: story/objectives.gd:4611
+#: story/objectives.gd:4642
 msgid "Clean here or fly to %s to wake another base."
 msgstr "继续清理这里，或飞往%s唤醒另一座基地。"
 
-#: story/objectives.gd:4774
+#: story/objectives.gd:4805
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "跟着金色的光去%s。其他的光可以不管。"
 
-#: story/objectives.gd:4813
+#: story/objectives.gd:4844
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "走到一半了，Lumi。家里的队伍刚烧掉一车捆包。"
 
-#: story/objectives.gd:4817
+#: story/objectives.gd:4848
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "走到一半了，Lumi。我还能听见你。"
 
-#: story/objectives.gd:4823 ui/rocket_picker.gd:198
+#: story/objectives.gd:4854 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
@@ -6381,7 +6437,7 @@ msgstr "信号 %d%%。WREN 的声音更清楚了。"
 #: story/star_peek.gd:84 story/tv_broadcast.gd:142 tools/ui_audit_run.gd:496
 #: ui/close_button.gd:40 ui/document_view.gd:54 ui/document_view.gd:95
 #: ui/globe_view.gd:378 ui/juno_hub.gd:533 ui/juno_hub.gd:534
-#: ui/mouse_bar.gd:14 ui/photo_panel.gd:101 ui/profile_picker.gd:425
+#: ui/mouse_bar.gd:14 ui/photo_panel.gd:101 ui/profile_picker.gd:428
 #: ui/rocket_picker.gd:104 ui/telescope_view.gd:393 ui/tunes_picker.gd:352
 #: ui/version_choice.gd:22
 msgid "Close"
@@ -6688,7 +6744,7 @@ msgid "See {planet} restored again"
 msgstr "再看一遍 {planet} 的恢复"
 
 #: story/finish/look_back.gd:415 tools/title_walk.gd:93 tools/title_walk.gd:123
-#: tools/walk_pad_title.gd:105 ui/ending_stats.gd:117 ui/main_menu.gd:480
+#: tools/walk_pad_title.gd:105 ui/ending_stats.gd:117 ui/main_menu.gd:495
 #: ui/profile_picker.gd:160
 msgid "Continue"
 msgstr "继续"
@@ -6758,32 +6814,32 @@ msgstr "在它所属的星球上找到。"
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "你发现了%s！图鉴会记下你的发现。用 %s 打开图鉴。"
 
-#: systems/codex.gd:281 ui/codex_screen.gd:817
+#: systems/codex.gd:287 ui/codex_screen.gd:817
 msgid "Old Town"
 msgstr "老城区"
 
-#: systems/codex.gd:285 ui/codex_screen.gd:817
+#: systems/codex.gd:291 ui/codex_screen.gd:817
 msgid "Wilderness bases"
 msgstr "荒野基地"
 
-#: systems/codex.gd:285
+#: systems/codex.gd:291
 msgid " · often %s"
 msgstr " · 常见于%s"
 
-#: systems/codex.gd:293 systems/codex.gd:294 systems/codex.gd:295
+#: systems/codex.gd:299 systems/codex.gd:300 systems/codex.gd:301
 #: ui/codex_screen.gd:817 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "边境"
 
-#: systems/codex.gd:295
+#: systems/codex.gd:301
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:297 ui/codex_screen.gd:817
+#: systems/codex.gd:303 ui/codex_screen.gd:817
 msgid "Other worlds"
 msgstr "其他世界"
 
-#: systems/codex.gd:298 ui/codex_artists.gd:56 ui/codex_screen.gd:817
+#: systems/codex.gd:304 ui/codex_artists.gd:56 ui/codex_screen.gd:817
 msgid "Anywhere"
 msgstr "任何地方"
 
@@ -6901,19 +6957,27 @@ msgstr "完成 %d 个委托后解锁"
 msgid "Locked"
 msgstr "未解锁"
 
-#: systems/cradle_mode.gd:503
+#: systems/cradle_mode.gd:114
+msgid "Your profile was damaged and could not be matched to all of your planets. Their saves are kept."
+msgstr "你的个人档案已损坏，无法与你的所有星球对应。这些星球的存档已保留。"
+
+#: systems/cradle_mode.gd:211
+msgid "The save on {planet} is damaged and could not be opened. It is kept. You continue on {other}."
+msgstr "{planet}的存档已损坏，无法打开。文件已保留。你将在{other}继续。"
+
+#: systems/cradle_mode.gd:609
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "传家宝已解锁：%s，等级 %d。它会随 Lumi 去往每个世界。"
 
-#: systems/cradle_mode.gd:560 systems/cradle_mode.gd:566
+#: systems/cradle_mode.gd:666 systems/cradle_mode.gd:672
 msgid "Fully grown"
 msgstr "已满级"
 
-#: systems/cradle_mode.gd:567
+#: systems/cradle_mode.gd:673
 msgid "Restore a planet to choose one. Next to unlock by itself: %s, at %d restoration"
 msgstr "恢复一颗星球，就能选一件。下一件自动解锁的是：%s，恢复度达到 %d 时"
 
-#: systems/cradle_mode.gd:580
+#: systems/cradle_mode.gd:686
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "传家宝：%s，等级 %d。它会随 Lumi 前往每一个世界。"
 
@@ -7284,47 +7348,47 @@ msgstr "在 Verdance 的降落场建造"
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
-#: systems/homeward_director.gd:567
+#: systems/homeward_director.gd:621
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "表面的垃圾已经清完了。剩下的埋得更深，所以现在每台机器人都要花更长时间。不过每多一台新机器人，还是会有帮助。"
 
-#: systems/homeward_director.gd:597
+#: systems/homeward_director.gd:660
 msgid "Codex  [%s]"
 msgstr "图鉴  [%s]"
 
-#: systems/homeward_director.gd:634
+#: systems/homeward_director.gd:700
 msgid "Intercepted: %s"
 msgstr "截获：%s"
 
-#: systems/homeward_director.gd:690 ui/bench_bots.gd:481
+#: systems/homeward_director.gd:756 ui/bench_bots.gd:481
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:773
+#: systems/homeward_director.gd:839
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Lumi，我为你留了一盏灯。你却点亮了整整五颗星球。"
 
-#: systems/homeward_director.gd:774
+#: systems/homeward_director.gd:840
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Lumi，我为你留了一盏灯。你却点亮了整颗星球。"
 
-#: systems/homeward_director.gd:879
+#: systems/homeward_director.gd:945
 msgid "%s is restored. System: %d%%."
 msgstr "%s 已恢复。星系：%d%%。"
 
-#: systems/homeward_director.gd:882
+#: systems/homeward_director.gd:948
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遗物：%s。传家宝选择 +1（方舟舰桥）。"
 
-#: systems/homeward_director.gd:1154
+#: systems/homeward_director.gd:1220
 msgid "E   launch home"
 msgstr "E   发射回家"
 
-#: systems/homeward_director.gd:1154
+#: systems/homeward_director.gd:1220
 msgid "E   plant the last seed"
 msgstr "E   种下最后一颗种子"
 
-#: systems/homeward_director.gd:1176
+#: systems/homeward_director.gd:1242
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最后一颗种子已经入土。一切就绪。在这里再按一次 {interact} 就能发射回家。"
 
@@ -7861,6 +7925,29 @@ msgstr "紫罗兰"
 msgid "Moonlight"
 msgstr "月光"
 
+#: systems/save_history.gd:53
+msgid "less than a minute ago"
+msgstr "不到一分钟前"
+
+#: systems/save_history.gd:55
+msgid "%d minute ago"
+msgid_plural "%d minutes ago"
+msgstr[0] ""
+
+#: systems/save_history.gd:58
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] ""
+
+#: systems/save_history.gd:60
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] ""
+
+#: systems/save_watch.gd:50
+msgid "The game has not been able to save for a while. Please quit and start it again."
+msgstr "游戏已有一段时间无法存档。请退出并重新启动。"
+
 #: systems/story_arc.gd:122
 msgid "Welcome home."
 msgstr "欢迎回家。"
@@ -8125,7 +8212,7 @@ msgstr "繁茂"
 msgid "Base level 5"
 msgstr "基地 5 级"
 
-#: systems/extras/album.gd:296
+#: systems/extras/album.gd:300
 msgid "Album: an \"after\" picture of %s (%s)."
 msgstr "相册：%s 的一张“之后”照片（%s）。"
 
@@ -8559,8 +8646,8 @@ msgstr "加入队列"
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:98 tools/title_walk.gd:107
 #: tools/title_walk.gd:134 tools/title_walk.gd:281 tools/walk_opening_drive.gd:1108
 #: tools/walk_pad_title.gd:114 ui/bench_lists.gd:497 ui/fabricator_panel.gd:485
-#: ui/letter_grid.gd:96 ui/lumi_builder.gd:224 ui/profile_picker.gd:353
-#: ui/profile_picker.gd:425 ui/profile_picker.gd:460 ui/profile_picker.gd:479
+#: ui/letter_grid.gd:96 ui/lumi_builder.gd:224 ui/profile_picker.gd:356
+#: ui/profile_picker.gd:428 ui/profile_picker.gd:463 ui/profile_picker.gd:482
 #: ui/settings_panel.gd:277
 msgid "Cancel"
 msgstr "取消"
@@ -8618,8 +8705,8 @@ msgid "Base"
 msgstr "基地"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:706 tools/title_walk.gd:218
-#: tools/walk_opening.gd:1205 tools/walk_pad.gd:580 ui/main_menu.gd:501
-#: ui/pause_menu.gd:164 ui/pause_menu.gd:309
+#: tools/walk_opening.gd:1205 tools/walk_pad.gd:580 ui/main_menu.gd:516
+#: ui/pause_menu.gd:164 ui/pause_menu.gd:311
 msgid "Quit"
 msgstr "退出"
 
@@ -8635,7 +8722,7 @@ msgstr "再看一遍开头"
 #: tools/save_live.gd:253 tools/title_walk.gd:93 tools/title_walk.gd:95
 #: tools/title_walk.gd:100 tools/title_walk.gd:101 tools/walk_pad_title.gd:106
 #: tools/walk_pad_title.gd:121 tools/walk_pad_title.gd:124 ui/profile_picker.gd:173
-#: ui/profile_picker.gd:379
+#: ui/profile_picker.gd:382
 msgid "Delete"
 msgstr "删除"
 
@@ -8654,11 +8741,11 @@ msgstr "重命名"
 msgid "New profile"
 msgstr "新存档"
 
-#: tools/title_walk.gd:110 ui/profile_picker.gd:315
+#: tools/title_walk.gd:110 ui/profile_picker.gd:316
 msgid "Erase and start"
 msgstr "删除并开始"
 
-#: tools/title_walk.gd:218 tools/walk_pad_title.gd:75 ui/main_menu.gd:498
+#: tools/title_walk.gd:218 tools/walk_pad_title.gd:75 ui/main_menu.gd:513
 #: ui/pause_menu.gd:160
 msgid "Settings"
 msgstr "设置"
@@ -8673,19 +8760,19 @@ msgstr "返回"
 msgid "Signal Tower"
 msgstr "信号塔"
 
-#: tools/ui_audit_run.gd:1467 ui/main_menu.gd:107 ui/settings_panel.gd:14
+#: tools/ui_audit_run.gd:1467 ui/main_menu.gd:112 ui/settings_panel.gd:14
 msgid "Graphics"
 msgstr "画面"
 
-#: tools/ui_audit_run.gd:1468 ui/main_menu.gd:108
+#: tools/ui_audit_run.gd:1468 ui/main_menu.gd:113
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "画质目前为“{now}”，对这台电脑来说负担较重。“{low}”会更流畅。你可以在设置中更改。"
 
-#: tools/ui_audit_run.gd:1469 ui/main_menu.gd:109
+#: tools/ui_audit_run.gd:1469 ui/main_menu.gd:114
 msgid "Keep {preset}"
 msgstr "保持“{preset}”"
 
-#: tools/ui_audit_run.gd:1469 ui/main_menu.gd:109
+#: tools/ui_audit_run.gd:1469 ui/main_menu.gd:114
 msgid "Use {preset}"
 msgstr "使用“{preset}”"
 
@@ -8719,8 +8806,8 @@ msgstr "可在工作台选购升级"
 msgid "Fly"
 msgstr "起飞"
 
-#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:484
-#: ui/profile_picker.gd:353 ui/tunes_picker.gd:623
+#: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:499
+#: ui/profile_picker.gd:356 ui/tunes_picker.gd:623
 msgid "Play"
 msgstr "开始游戏"
 
@@ -9872,19 +9959,19 @@ msgstr "完成的付费项目"
 msgid "Best base level"
 msgstr "最高基地等级"
 
-#: ui/codex_screen.gd:1239
+#: ui/codex_screen.gd:1241
 msgid "%s kg"
 msgstr "%s 千克"
 
-#: ui/codex_screen.gd:1240
+#: ui/codex_screen.gd:1242
 msgid "%.1f kg"
 msgstr "%.1f 千克"
 
-#: ui/codex_screen.gd:1244
+#: ui/codex_screen.gd:1246
 msgid "%.2f km"
 msgstr "%.2f 公里"
 
-#: ui/codex_screen.gd:1254
+#: ui/codex_screen.gd:1256
 msgid "%dm %02ds"
 msgstr "%d 分 %02d 秒"
 
@@ -9974,7 +10061,7 @@ msgstr "已解锁。按下即可穿戴。"
 msgid "Locked: %s"
 msgstr "未解锁：%s"
 
-#: ui/credits_roll.gd:14 ui/main_menu.gd:431
+#: ui/credits_roll.gd:14 ui/main_menu.gd:436
 msgid "One small robot. One very big cleanup."
 msgstr "一个小小的机器人，一场大大的清扫。"
 
@@ -11528,27 +11615,27 @@ msgctxt "saved look"
 msgid "Clear"
 msgstr "清除"
 
-#: ui/main_menu.gd:435
+#: ui/main_menu.gd:440
 msgid "DEMO  ·  the first district"
 msgstr "试玩版  ·  第一个区域"
 
-#: ui/main_menu.gd:491
+#: ui/main_menu.gd:506
 msgid "Add new, rename, start over, delete"
 msgstr "新建、改名、重新开始、删除"
 
-#: ui/main_menu.gd:491
+#: ui/main_menu.gd:506
 msgid "Rename, start over, delete"
 msgstr "改名、重新开始、删除"
 
-#: ui/main_menu.gd:492 ui/profile_picker.gd:44
+#: ui/main_menu.gd:507 ui/profile_picker.gd:44
 msgid "Profiles"
 msgstr "存档"
 
-#: ui/main_menu.gd:510
+#: ui/main_menu.gd:525
 msgid "Made with Godot"
 msgstr "使用 Godot 制作"
 
-#: ui/main_menu.gd:750
+#: ui/main_menu.gd:765
 msgid "%dm"
 msgstr "%d 分钟"
 
@@ -11644,7 +11731,7 @@ msgstr "Nintendo Switch"
 msgid "Generic"
 msgstr "通用"
 
-#: ui/pause_menu.gd:166 ui/pause_menu.gd:310
+#: ui/pause_menu.gd:166 ui/pause_menu.gd:312
 msgid "Saves the game and goes back to the title screen."
 msgstr "保存游戏并返回标题画面。"
 
@@ -11890,17 +11977,13 @@ msgstr "可以购买"
 msgid "Each profile has its own progress. Settings are shared."
 msgstr "每个存档都有自己的进度。设置是共用的。"
 
-#: ui/profile_picker.gd:177 ui/profile_picker.gd:402
+#: ui/profile_picker.gd:177 ui/profile_picker.gd:405
 msgid "Recover a planet"
 msgstr "找回星球"
 
 #: ui/profile_picker.gd:179
 msgid "Other version"
 msgstr "另一个版本"
-
-#: ui/profile_picker.gd:208 ui/profile_picker.gd:305
-msgid "Couldn’t read this save. Your files are unchanged."
-msgstr "无法读取此存档。你的文件没有被更改。"
 
 #: ui/profile_picker.gd:210
 msgid "Empty slot"
@@ -11926,59 +12009,59 @@ msgstr "%s  ·  位于 %s"
 msgid "Bloom %d%%"
 msgstr "绽放 %d%%"
 
-#: ui/profile_picker.gd:313
+#: ui/profile_picker.gd:314
 msgid "Start over in %s?"
 msgstr "重新开始 %s？"
 
-#: ui/profile_picker.gd:314
+#: ui/profile_picker.gd:315
 msgid "Everything in this profile will be erased. The other profiles stay as they are."
 msgstr "此存档中的所有内容都将被清除。其他存档保持不变。"
 
-#: ui/profile_picker.gd:332
+#: ui/profile_picker.gd:333
 msgid "Choose your name"
 msgstr "选择你的名字"
 
-#: ui/profile_picker.gd:377
+#: ui/profile_picker.gd:380
 msgid "Delete %s?"
 msgstr "删除 %s？"
 
-#: ui/profile_picker.gd:378
+#: ui/profile_picker.gd:381
 msgid "This profile's progress will be erased. This can't be undone."
 msgstr "此存档的进度将被清除。此操作无法撤销。"
 
-#: ui/profile_picker.gd:403
+#: ui/profile_picker.gd:406
 msgid "These saves are on this computer but not in this profile's planets. Nothing is added until you choose one."
 msgstr "电脑上有这些存档，但它们不在当前存档的星球列表里。你选择之前，不会添加任何内容。"
 
-#: ui/profile_picker.gd:410
+#: ui/profile_picker.gd:413
 msgid "%s · saved %s · played %s"
 msgstr "%s · 保存于 %s · 已玩 %s"
 
-#: ui/profile_picker.gd:412
+#: ui/profile_picker.gd:415
 msgid "(another save claims this planet too)"
 msgstr "（另一个存档也占用了这颗星球）"
 
-#: ui/profile_picker.gd:415
+#: ui/profile_picker.gd:418
 msgid "Recover %s?"
 msgstr "找回 %s？"
 
-#: ui/profile_picker.gd:416
+#: ui/profile_picker.gd:419
 msgid "This adds that save back to your planets as it was. No items, Parts or Heirlooms are added. Your current planet does not change."
 msgstr "这会把该存档原样放回你的星球列表。不会添加任何物品、零件或传家宝。你当前所在的星球不变。"
 
-#: ui/profile_picker.gd:417
+#: ui/profile_picker.gd:420
 msgid "Recover"
 msgstr "找回"
 
-#: ui/profile_picker.gd:421
+#: ui/profile_picker.gd:424
 msgid "Couldn’t recover this save. Your files are unchanged."
 msgstr "无法找回此存档。你的文件没有被更改。"
 
-#: ui/profile_picker.gd:437
+#: ui/profile_picker.gd:440
 msgid "Rename profile"
 msgstr "重命名存档"
 
-#: ui/profile_picker.gd:460
+#: ui/profile_picker.gd:463
 msgid "Save"
 msgstr "保存"
 

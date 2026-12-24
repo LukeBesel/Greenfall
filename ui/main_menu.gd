@@ -25,6 +25,7 @@ var _profiles_btn: Button  # [worlds2] save profiles, then worlds (ui/profile_pi
 var _picker: ProfilePicker  # [worlds2]
 var _leaving: bool = false
 var _save: Dictionary = {}
+var _damage: String = ""  # [ss-damage] a damaged save, said above Continue (SaveManager.title_damage)
 ## Intro fade start (wall clock: the first frames can be very slow while shaders compile, and
 ## engine delta is clamped then, so a tween could still be dark seconds later).
 var _intro_ms: int = -1
@@ -51,11 +52,15 @@ func _ready() -> void:
 	# Nothing to save on the title screen: keep the autosave timer and focus-loss saves from
 	# overwriting the player's slot with the blank in-memory state.
 	SaveManager.enabled = false
+	SaveManager.rejoin()
+	if CradleMode.persist:
+		SaveManager.restore_profiles()
 	DesignToast.clear()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
 		_save = CradleMode.read_continue_save()
+		_damage = SaveManager.title_damage()  # [ss-damage]
 	if DevHooks.has("menu-long-save"):  # [v8ui] the longest Continue line (ui audit, title shots)
 		_save = long_save()
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
@@ -438,6 +443,16 @@ func _build_ui() -> void:
 	col.add_child(spacer)
 	_fit_refs["spacer"] = spacer
 
+	if _damage != "":
+		var hurt := UITheme.label(_damage, 16, UITheme.GOLD)
+		hurt.name = "Damage"
+		hurt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hurt.custom_minimum_size = Vector2(520, 0)
+		hurt.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		col.add_child(hurt)
+		var under := Control.new()
+		under.custom_minimum_size = Vector2(0, 12)
+		col.add_child(under)
 	_menu_box = VBoxContainer.new()
 	_menu_box.add_theme_constant_override("separation", 10)
 	_menu_box.custom_minimum_size = Vector2(340, 0)
@@ -781,6 +796,8 @@ func _save_summary_variants() -> Array[String]:
 # --- Actions --------------------------------------------------------------------------
 
 func _on_continue() -> void:
+	if CradleMode.refresh_profile():
+		_save = CradleMode.read_continue_save()
 	if _save.is_empty():
 		_open_profiles()
 		return

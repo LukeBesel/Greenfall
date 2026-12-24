@@ -93,6 +93,8 @@ func _ready() -> void:
 	quit.custom_minimum_size = Vector2(150, 50)
 	quit.pressed.connect(func() -> void:
 		SaveManager.save_game()
+		if SaveManager.ask_before_leaving():
+			return
 		close()
 		Loader.goto("res://scenes/main_menu.tscn"))  # [intro2] loading screen
 	buttons.add_child(quit)

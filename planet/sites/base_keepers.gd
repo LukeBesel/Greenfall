@@ -76,10 +76,11 @@ func _process(delta: float) -> void:
 		return
 	var home_too: bool = bool(c.get("home", false))
 	var late := late_pace(sm.planet_id)
+	var at: Dictionary = robots_at() if sites.purpose else {}
 	for i: int in sm.sites.size():
 		if sm.built[i] == 0 or i == sm.nearest or (i == 0 and not home_too) or i >= sm.regions.size():
 			continue
-		var robots: int = sites.purpose.robots_at(i) if sites.purpose else 0
+		var robots: int = int(at.get(int(sm.sites[i]["cell"]), 0))
 		var owed: float = float(_acc.get(i, 0.0)) + rate(sm.levels[i] if i < sm.levels.size() else 1, robots, c) * late * dt / 60.0
 		var n: int = int(owed)
 		_acc[i] = owed - float(n)
@@ -100,6 +101,17 @@ func _process(delta: float) -> void:
 			print("[keep] %.1f min  cleared %d  planet %.2f%%  %s" % [float(GameState.stats.get("time_played", 0.0)) / 60.0, cleared, sm.planet_fraction() * 100.0, "  ".join(parts)])
 
 
+## Hub cell -> its robots, counted in one go. The hub's whole summary (its bales, its rates, its line of
+## text) for each of Anvil's 20 bases was 60,000 robots looked at in one frame with a crew of 3,000.
+func robots_at() -> Dictionary:
+	var out: Dictionary = {}
+	var crew: SphereCrew = sites.so.crews.crew if sites.so.crews else null
+	if crew != null:
+		for u: Dictionary in crew.units:
+			out[int(u["hub"])] = int(out.get(int(u["hub"]), 0)) + 1
+	return out
+
+
 ## Clears up to n dirty cells of hub i's region, centre first. Returns how many.
 func _clear(i: int, n: int) -> int:
 	var sm: SiteManager = sites.sm
@@ -108,6 +120,9 @@ func _clear(i: int, n: int) -> int:
 	var field: SphereField = so.globe.field if so.globe else null
 	if crews == null or field == null:
 		return 0
+	var land: Vector2i = sm.region_counts(i)
+	if land.x >= land.y:
+		return 0  # all clean: no walk over its thousand hexes to find that out
 	var reg: PackedInt32Array = sm.regions[i]
 	var k: int = int(_cursor.get(i, 0))
 	var done: int = 0
