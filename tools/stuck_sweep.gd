@@ -15,6 +15,8 @@ extends RefCounted
 ##   --stuck-at="x,y,z;x,z": only these base-local spots (y left out: the ground), at each level.
 ##   --stuck-sheets[=N]: only the surfaces solid from one side: N level rays a base, both ways; one that
 ##     is stopped one way only met an open sheet (`[stuck] sheet` lines: a list to look at, not a fault).
+##   --stuck-outposts=N: only the outposts of the base, N tries at each of their levels
+##     (--stuck-which=0,2: only these of them).
 ##   --stuck-secs: stop after so many seconds of the clock (the line says where it stopped).
 ## Prints `[stuck] HELD ...` with the base, level, spot (globe and base-local), what he touches, and
 ## whether his rescue (Patch._pocket_watch) freed him; "on the run": the
@@ -144,13 +146,50 @@ func _base(i: int, levels: Array, tries: int) -> void:
 		if DevHooks.has("stuck-sheets"):
 			_sheets(tag, i, int(DevHooks.get_f("stuck-sheets", 20000.0)))
 			continue
+		if DevHooks.has("stuck-outposts"):
+			await _outposts(i, int(DevHooks.get_f("stuck-outposts", 40.0)))
+			continue
 		if DevHooks.has("stuck-at"):
 			for w: String in DevHooks.get_s("stuck-at", "").split(";", false):
 				var c: PackedFloat64Array = w.split_floats(",")
+				if DevHooks.has("stuck-globe"):
+					await _look_at(tag, i, Vector3(c[0], c[1], c[2]))
+					continue
 				await _look_at(tag, i, sm.prefab(i).global_transform * (Vector3(c[0], c[1], c[2]) if c.size() > 2 else Vector3(c[0], 0.0, c[1])))
 			continue
 		await _tries(tag, i, sm.pad_xf(i).origin, AREA_M, tries, kept)
 		print("[stuck] base %s %s: %d places held him, %d tries, %d let out after the rebuild (%d s)" % [tag, HubPlan.entry(sm.planet_id, i).get("name", ""), held - n0, tries, out, (Time.get_ticks_msec() - t0) / 1000])
+
+
+## --stuck-outposts: round every outpost of the base, as a ruin and at each level it can have. The
+## places he reached are looked at again when the next level has gone up round him.
+func _outposts(i: int, n: int) -> void:
+	var hf: HubFrame = so.globe.get("hub_frame") as HubFrame if so.globe.get("hub_frame") is HubFrame else p.get_tree().root.find_children("HubFrame", "", true, false)[0]
+	if hf.hub != i:
+		hf._set_hub(i)
+		await _frames(4)
+	while bool(hf.get("_switching")) or hf.node("Outposts") == null or bool(hf.node("Outposts").get("building")):
+		await tree.process_frame
+	var only: PackedStringArray = DevHooks.get_s("stuck-which", "").split(",", false)
+	for o: Outpost in (hf.node("Outposts") as Outposts).items:
+		if not only.is_empty() and not only.has(str(o.index)):
+			continue
+		var kept: Array[Dictionary] = []
+		for lv: int in [o.level, 1, 3, 5]:
+			if lv != o.level:
+				o.set_level(lv, false)
+				await tree.create_timer(0.6).timeout
+			if _late():
+				print("[stuck] out of time before outpost %d of base %d, level %d" % [o.index, i, lv])
+				return
+			var tag: String = "%s base %d outpost %d L%d" % [sm.planet_id, i, o.index, lv]
+			var n0: int = held
+			for s: Dictionary in kept:
+				if not _free(s):
+					_report(tag + " rebuilt", i, s)
+			kept.clear()
+			await _tries(tag, i, o.global_position, 9.0, n, kept)
+			print("[stuck] %s: %d places held him, %d tries (%d s)" % [tag, held - n0, n, (Time.get_ticks_msec() - t0) / 1000])
 
 
 ## --stuck-at: one spot, as given (a line of an earlier run) and not put on the ground first.
