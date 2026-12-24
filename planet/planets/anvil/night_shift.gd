@@ -750,8 +750,10 @@ func _end_words() -> String:
 	return Words.e(Words.prompt("take" if c == null or c.end.distance_to(c.start) < 0.5 else "again"))
 
 
+## Where the numbers have the end: the middle of him. His hand turns with him, and at a tight cable that would
+## rock him to and fro.
 func _hand() -> Vector2:
-	return _flat(_lumi.global_transform * HAND)
+	return _flat(_lumi.global_position)
 
 
 func _take_end() -> void:
