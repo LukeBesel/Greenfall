@@ -1,6 +1,6 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 13:05: `ce28a6d89` has no verdict yet. Its crash fix works (7 of 7 loads of the save at Gantry Works, proved from source too), and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 2 of 5 loads.**
+**Newest, 24 December 13:52: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
 
 **Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. They start at f71a4071d.
 
@@ -26,10 +26,22 @@ Exactly `ce28a6d89`, built once with `tools/make_builds.sh` (13 minutes, start c
 
 | | 8d898c5f0, without the fix | ce28a6d89, with it |
 |---|---|---|
-| Exported Windows build | **2 of 5 crashed** while loading, both at the same offset | **7 of 7 good:** world open after 72 to 87 s, still running 76 s later (the first three) or 21 s later, closed normally, no error line |
+| Exported Windows build | **3 of 6 crashed** while loading, all at the same offset | **10 of 10 good:** world open after 72 to 87 s, still running 76 s later (the first three) or 21 s later, closed normally, no error line |
 | From source, Godot's debug version, one run each | `BUG, indexing did not unpair geometries from light` twice, then signal 11 | no such line, still running a minute later, closed normally |
 
-Three more loads of ce28a6d89 are running, because the old build does not crash every time either. Least free memory in the good ones: 873 MB of 16 GB.
+The old build does not crash every time, so ten loads were needed: at its rate of one in two, ten good ones by luck would be about 1 in 1,000. Least free memory in the good ones: 490 MB of 16 GB.
+
+**Part 2, saving: works by script, nothing lost.** Exported build, Low, 1280x720, 13:25 to 13:36, an `APPDATA` folder of its own. The game was brought to each moment by a script, ended, started again and continued with the title's Continue. No save error and no other error line in any log. By hand is still open.
+
+| Ended how | What was there after CONTINUE |
+|---|---|
+| New game, two robots, closed with the X | everything |
+| Ended by force in the middle of loading | the save untouched, the next CONTINUE fine |
+| By force at the open workbench, 3 s after a save | everything, 3 s of play gone |
+| X with a bale in hand | everything, saved while closing |
+| By force on the sled, 4 s after a save | everything, the sled 3 m from Lumi |
+| By force just after a paid robot rolled out | all three robots |
+| By force 7 s after a save, an upgrade bought in between | the game as at that save: upgrade gone, its 60 cubes back |
 
 **Part 4, the way out: works, and it reaches the title now.** `-- --stuck-loader`, exported build, new empty user folder, 13:00. After 191.3 s the log said `the loader stands still: starting again without the picture`, the first game was gone (exit code 0) and a new one opened by itself with `--no-first-picture`. It reached the title 222 s after the first start. Twelve seconds later exactly one game was open and answering, and the X closed it in 0.5 s. (11dc4597a skipped the title here.) Seen from the outside by a script and in the logs, not by eye.
 
