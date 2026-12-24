@@ -458,7 +458,7 @@ func _join_caps() -> void:
 func _show_caps() -> void:
 	_roofs.visible = LowMerge.wanted()
 	for key: Vector2i in _caps:
-		(_caps[key]["node"] as MeshInstance3D).layers = 0 if _roofs.visible else 1
+		LiveLayers.put(_caps[key]["node"] as MeshInstance3D, 0 if _roofs.visible else 1)
 
 
 ## One body and one detail MeshInstance per block, centred on the block so the detail mesh's

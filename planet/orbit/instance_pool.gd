@@ -133,4 +133,4 @@ class SmallShadow extends MultiMeshInstance3D:
 		_fit()
 
 	func _fit() -> void:
-		layers = 0 if LowDetail.wanted() else 1
+		LiveLayers.put(self, 0 if LowDetail.wanted() else 1)
