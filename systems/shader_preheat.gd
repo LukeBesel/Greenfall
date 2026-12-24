@@ -21,6 +21,7 @@ const OUT_OF_SIGHT := Vector3(3000.0, 0.0, 0.0)
 const MAX_MS: int = 45000  # then the game goes on loading, and what is missing stops it where it is used
 const SETTLE_MS: int = 20000
 const LATER_S: float = 8.0
+const FILM_MS: int = 20000  # the longest the film at 100% is held back for its shaders
 const COLD_SHARE: float = 0.6  # of the build's progress bar on a first launch
 ## Settings that never change the shader Godot writes for a material.
 const NOT_IN_SHADER: Array[String] = ["render_priority", "resource_local_to_scene", "stencil_reference",
@@ -234,14 +235,19 @@ static func _next_planet() -> void:
 
 ## The film at 100% of planet `id`: its shaders ("film_shaders" of its preload.json; Verdance's are in
 ## "later_shaders") are made while the game is in view. Made by the film itself they held its black for
-## half a minute. One at a time, as everything made in play. Can be called again: it then waits for the rest.
+## half a minute. One at a time, as everything made in play. Waits until they are ready, FILM_MS at most;
+## can be called again, to wait for what an earlier call began.
 static func film(id: String) -> void:
 	if not film_pending(id):
 		return
-	if _films.has(id):  # begun by an earlier call
-		while not _films[id]:
-			await _tree().process_frame
-		return
+	if not film_begun(id):
+		_make_film(id)
+	var from: int = Time.get_ticks_msec()
+	while not _films[id] and Time.get_ticks_msec() - from < FILM_MS:
+		await _tree().process_frame
+
+
+static func _make_film(id: String) -> void:
 	_films[id] = false
 	var t0: int = Time.get_ticks_msec()
 	var vp: SubViewport = await _hidden_view(_tree().root)

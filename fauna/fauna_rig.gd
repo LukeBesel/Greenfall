@@ -44,8 +44,8 @@ const COAT_GAIN: Dictionary[String, Vector3] = {
 	"fox": Vector3(1.0, 0.62, 0.35),
 	"deer": Vector3(0.85, 0.65, 0.48),
 	"stag": Vector3(0.85, 0.65, 0.48),
-	"fennec": Vector3(0.66, 0.5, 0.42),
-	"gazelle": Vector3(0.88, 0.57, 0.36),
+	"fennec": Vector3(0.8, 0.7, 0.56),
+	"gazelle": Vector3(0.95, 0.72, 0.5),
 }
 ## The fennec's fur is lighter than the others' white bibs.
 const COAT_TOP: Dictionary[String, Vector2] = {"fennec": Vector2(0.6, 0.75)}
