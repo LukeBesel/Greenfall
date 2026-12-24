@@ -138,6 +138,27 @@ func _catch_up() -> void:
 		for k: int in ls.size():
 			if r == int(state["round"]) or k == right:
 				_add_line("read_%d:%d" % [r + 1, k], ls[k], READ_NEED, r < int(state["round"]))
+	# A save from before 24 Dec can hold a round whose right line is whole, but that never ended.
+	var open: int = int(state["round"])
+	if open < Lines.data()["rounds"].size() and (_lines[_right_of(open)] as Lines.Line).is_done():
+		_next_round()
+
+
+## The one line of a round that is dark all the way.
+static func _right_of(r: int) -> String:
+	return "read_%d:%d" % [r + 1, int(Lines.data()["rounds"][r]["right"])]
+
+
+## The right line of the open round is whole: the others go, and the next round is laid out.
+func _next_round() -> void:
+	var r: int = int(state["round"])
+	for k: int in 3:
+		if "read_%d:%d" % [r + 1, k] != _right_of(r):
+			_drop_line("read_%d:%d" % [r + 1, k])
+	(state["cut"] as Dictionary).erase(_right_of(r))  # whole: it needs no bits
+	state["round"] = r + 1
+	count("rime_lake_4", (r + 1) * ROUND_PIECES)
+	_catch_up()
 
 
 func _add_line(key: String, l: Lines.Line, need: float, whole: bool) -> void:
@@ -511,6 +532,7 @@ func _carve(id: String, prefix: String, a: Vector2, b: Vector2, speed: float) ->
 	var best: Dictionary = {}
 	var best_key: String = ""
 	var fresh: int = 0
+	var whole: String = ""  # a line this stroke cut through; beside it another one may lie nearer to him
 	for key: String in _lines.keys():
 		if not key.begins_with(prefix + ":"):
 			continue
@@ -521,6 +543,8 @@ func _carve(id: String, prefix: String, a: Vector2, b: Vector2, speed: float) ->
 		if int(r["cut"]) > 0:
 			fresh += int(r["cut"])
 			state["cut"][key] = l.bits()
+			if l.is_done():
+				whole = key
 			if _marks.has(key):
 				Props.set_line(_marks[key], l.done, 0.0)
 		if best.is_empty() or int(r["cut"]) > int(best["cut"]) or (l.done[int(r["at"])] == 0 and best["why"] == ""):
@@ -541,7 +565,8 @@ func _carve(id: String, prefix: String, a: Vector2, b: Vector2, speed: float) ->
 		_count_lines(id)
 		if id == "rime_lake_5":
 			_ring_crossings()
-		_ends(id, best_key, b)
+		if whole != "":
+			_ends(id, b)
 		return
 	if (_lines[best_key] as Lines.Line).done[_under_i] == 1:
 		return
@@ -556,21 +581,11 @@ func _carve(id: String, prefix: String, a: Vector2, b: Vector2, speed: float) ->
 
 
 ## A line cut through: one deep crack. The last of a step: the whole sheet sings.
-func _ends(id: String, key: String, q: Vector2) -> void:
-	var l: Lines.Line = _lines[key]
-	if not l.is_done():
-		return
+func _ends(id: String, q: Vector2) -> void:
 	_crack(q)
 	if id == "rime_lake_4":
-		var r: int = int(state["round"])
-		for k: int in 3:
-			if "read_%d:%d" % [r + 1, k] != key:
-				_drop_line("read_%d:%d" % [r + 1, k])
-		(state["cut"] as Dictionary).erase(key)  # whole: it needs no bits
-		state["round"] = r + 1
-		count(id, (r + 1) * ROUND_PIECES)
-		_catch_up()
-		if r + 1 >= Lines.data()["rounds"].size():
+		_next_round()
+		if int(state["round"]) >= Lines.data()["rounds"].size():
 			_finish(id)
 	elif counted(id) >= _targets(id):
 		for k: String in (state["cut"] as Dictionary).keys():

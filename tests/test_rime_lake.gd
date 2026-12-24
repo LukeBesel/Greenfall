@@ -205,6 +205,46 @@ func test_a_wrong_line_stops_at_white_ice_and_the_right_one_opens_the_next_round
 	assert_true(lake._lines.has("read_2:0"))
 
 
+## The lines of a round start close together: the last stretch of the right one can go in the very stroke in
+## which a wrong one lies nearer to him. The round has to end all the same (it never did, and the story stood still).
+func test_the_right_line_ends_its_round_wherever_its_last_stretch_goes() -> void:
+	for r: int in Lines.data()["rounds"].size():
+		var right: String = Lake._right_of(r)
+		var pts: PackedVector2Array = (Lines.lines_of("read_%d" % (r + 1), "old")[int(right.get_slice(":", 1))] as Lines.Line).points
+		for i: int in range(0, pts.size() - 1):
+			for back: bool in [false, true]:
+				lake.queue_free()
+				GameState.flags = {}
+				GameState.stats = {}
+				lake = _open({})
+				_at("rime_lake_4")
+				lake.state["round"] = r
+				lake._lines.clear()
+				lake._catch_up()
+				if i > 45 and i < pts.size() - 46:
+					continue  # the middle, far from every other line
+				var l: Lines.Line = lake._lines[right]
+				l.done.fill(1)
+				l.done[i] = 0
+				_skate(PackedVector2Array([pts[i + 1], pts[i]] if back else [pts[i], pts[i + 1]]), 7.0, "old")
+				if int(lake.state["round"]) != r + 1:
+					fail_test("round %d, stretch %d, back %s: the line is whole and the round did not end" % [r + 1, i, back])
+					return
+	pass_test("every last stretch ends its round")
+
+
+func test_a_save_whose_right_line_is_whole_goes_on() -> void:
+	_at("rime_lake_4")
+	for r: int in 3:
+		var right: String = Lake._right_of(r)
+		var bits: Dictionary = {right: "1".repeat((lake._lines[right] as Lines.Line).done.size())}
+		lake = _open({"on": true, "round": r, "cut": bits})
+		assert_eq(int(lake.state["round"]), r + 1)
+		assert_eq(int(GameState.stats["rime_lake_4"]), (r + 1) * Lake.ROUND_PIECES)
+		assert_false((lake.state["cut"] as Dictionary).has(right))
+	assert_eq(lake._now(), "rime_lake_5")
+
+
 func test_all_the_steps_can_be_skated_to_their_targets() -> void:
 	GameState.stats["rime_lake_skates"] = 1
 	for g: Array in Lines.data()["gates"]:
