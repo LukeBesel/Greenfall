@@ -23,9 +23,9 @@ So this list is wide. **New content, fun and looks are wanted again.** The older
 1. `git fetch` before every job and read this file again from `team/lead`: it changes.
 2. Branch `team/playtest-<job>` from the newest `team/update-one` (in part A: your own branch from the parked one, with `team/update-one` merged in). One job, one branch.
    **First look whether it is already in `team/update-one`.** Much of what old papers call open has been done.
-3. Open a **draft** pull request into `team/update-one`. If this laptop cannot open one, put the text in `docs/playtest/pr_<job>.md` on the branch and the lead opens it.
-   Begin with "Requested by Lucas", then what is new, how you tested it, and what is UNTESTED. Write **READY** in the first lines only when "Done when" is true. The thread "Put together the first update" merges.
-4. **Touch only the files of your job.** If you need another one, make the smallest change possible and name it in the text. Two open jobs that share a folder: finish and push one before the other starts there.
+3. Open a **draft** pull request into `team/update-one`. Keep it small, with a test of its own. If this laptop cannot open one, put the text in `docs/playtest/pr_<job>.md` on the branch and the lead opens it.
+   Begin with "Requested by Lucas", then what is new, which test files you ran, and what is UNTESTED. Write **READY** in the first lines only when "Done when" is true. The thread "Put together the first update" merges.
+4. **Touch only the files of your job.** If you need another one, make the smallest change possible and name it in the text. If two pull requests change the same file, both say so. Two open jobs that share a folder: finish and push one before the other starts there.
 5. **New texts:** English in the game, translations in `tools/words/new/<branch>.json` (docs/LOCALIZATION.md). Run `tools/extract_strings.py` for your tests, but **leave `locale/` out of the commit**: it is made again at each merge. Only C1 to C6 hand in `locale/`.
 6. Before READY: the tests of the files you touched pass, the game starts, and for anything a player sees, somebody looked at a picture of it.
    (`godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_x.gd -gexit`)
@@ -33,7 +33,7 @@ So this list is wide. **New content, fun and looks are wanted again.** The older
 
 ## What must not happen
 
-- Never push to `main`, to any `claude/` branch, to `team/lead` or straight to `team/update-one`. Never force push, delete a branch, publish a release or touch Steam. Spend no money and sign up for nothing.
+- Push only to `team/playtest` and `team/playtest-<job>`. Never to `team/update-one` itself, `team/lead`, `main` or any `claude/` branch. Never force push, delete a branch, publish a release or touch Steam. Spend no money and sign up for nothing.
 - This repository is public. No names, addresses, account names, folder paths with a user name, or pictures of anything but the game.
 - Never write that something works unless you ran it. Say UNTESTED for the rest.
 - **Lumi and Juno keep their looks. The loading screen (`ui/loading_screen.gd`) stays as it is.** Lucas likes them.
