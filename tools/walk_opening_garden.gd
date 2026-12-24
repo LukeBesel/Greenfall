@@ -262,11 +262,15 @@ static func _banks() -> void:
 
 static func _cross(bank: String) -> void:
 	var p := WalkOpening._p
-	for leg: int in 3:
+	# The marker moves as he walks. Follow it live, as a player does: one old point past the far ramp
+	# led him down beside the deck and into the bank (24 December).
+	var marker := func() -> Vector3:
 		var guide := Bellford.inst.crossing_target({"bank": bank}, p.global_position)
-		if guide.to != "place":
-			break
-		await _walk(guide.pos, "bridge toward the " + bank + " bank")
+		return guide.pos if guide.to == "place" else p.global_position
+	var over := func() -> bool:
+		return Bellford.on_east(p.global_position) == (bank == "east") and not Bellford.deck_at(p.global_position) \
+			and Bellford.inst.crossing_target({"bank": bank}, p.global_position).to != "place"
+	await WalkOpening._walk_to(marker, over, "bridge toward the " + bank + " bank", 0.0, 240.0)
 	WalkOpening._check(Bellford.on_east(p.global_position) == (bank == "east") and not Bellford.deck_at(p.global_position),
 		"the guide led Lumi clear of the deck on the %s bank" % bank)
 
