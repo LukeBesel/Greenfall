@@ -7,6 +7,8 @@ extends RefCounted
 ## and the planet still plays.
 
 const OUTSKIRTS_PATH := "res://planet/planets/rime/rime_outskirts.gd"
+const TALES_PATH := "res://planet/planets/rime/tales/tales.gd"
+const FUN_PATH := "res://planet/planets/rime/fun/fun.gd"
 const FINISH_PATH := "res://planet/planets/rime/rime_finish.gd"
 
 
@@ -14,10 +16,21 @@ const FINISH_PATH := "res://planet/planets/rime/rime_finish.gd"
 ## focus. Returns the node it added to host, or null when the piece is not there.
 static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	_restore_finish(host, ctx)
+	host.add_child((load("res://planet/planets/rime/jobs/rime_jobs.gd") as GDScript).new())  # the bases' own jobs
+	if DevHooks.has("rime-jobs"):  # dev: plays them all
+		host.add_child((load("res://planet/planets/rime/jobs/jobs_walk.gd") as GDScript).new())
 	if not ResourceLoader.exists(OUTSKIRTS_PATH):
 		return null
 	var script: GDScript = load(OUTSKIRTS_PATH)
-	return script.build(host, ctx)
+	var land: Node3D = script.build(host, ctx)
+	if land != null:  # the story chapters with a play of their own (tales/tales.gd)
+		var tales: Node3D = (load(TALES_PATH) as GDScript).new()
+		tales.call("setup", ctx, land)
+		host.add_child(tales)
+		var fun: Node3D = (load(FUN_PATH) as GDScript).new()  # what is only for fun (fun/fun.gd)
+		fun.call("setup", ctx, land)
+		host.add_child(fun)
+	return land
 
 
 ## A Rime whose moment has played keeps its opened water and wider aurora: laid again each time

@@ -233,7 +233,7 @@ func test_a_route_step_shows_its_own_hint_once_the_player_is_stuck() -> void:
 # --- Percent steps, side bases and markers -------------------------------------------------------------
 
 func test_the_route_itself_says_where_a_flight_or_a_visit_is_offered() -> void:
-	var offers := {"ochre": ["ochre_green", "ochre_seed", "ochre_power", "ochre_charge"], "tidewell": ["tw_pct10", "tw_pct15", "tw_pct20", "tw_pct25"], "rime": ["rime_pipes", "rime_pct10"], "anvil": ["anvil_trail"]}
+	var offers := {"ochre": ["ochre_green", "ochre_seed", "ochre_power", "ochre_charge"], "tidewell": ["tw_pct10", "tw_pct15", "tw_pct20"], "rime": ["rime_pipes", "rime_pct10"], "anvil": ["anvil_trail"]}
 	for planet: String in OTHERS:
 		var chain := PlanetSteps.objectives([], planet)
 		assert_eq(chain.filter(Objectives.offers_survey_flight).map(func(d: Dictionary) -> String: return d.id), offers[planet])
@@ -379,6 +379,31 @@ func test_back_on_ochre_the_card_never_goes_blank() -> void:
 	o._refresh_route()
 	assert_eq(o.current().get("id"), "home_restore")
 	plan["main_path"] = was
+
+
+func test_a_sleeping_side_base_says_how_to_wake_it_on_the_first_stay_too() -> void:
+	_land("anvil", 6)
+	assert_false(Goals.can_revisit(Homeward.current_planet()), "Lumi has not flown on")
+	var side: int = HubPlan.entries("anvil")[-1].site  # Old Smelt
+	assert_false(HubPlan.is_main("anvil", side))
+	for step: Dictionary in HubPlan.chain("anvil", side):
+		assert_ne(step["do"], "robot", "its crew rides in: by then one robot costs thousands of Parts")
+	for e: Dictionary in HubPlan.entries("anvil"):
+		HubPlan.state(e.site)["woken"] = e.site != 0 and e.site != side
+	HubPlan.state(side)["seen"] = true
+	var w := _world()
+	var hp := _sites(w, "anvil", side)
+	hp.task = {"do": "clean", "have": 0, "need": 6}
+	w.goals = autofree(Goals.new())
+	w.goals.world = w
+	w.goals.chain = [{"id": "anvil_g_pct100", "text": "Finish cleaning Anvil", "type": "planet_pct", "target": 1.0, "reward": {}}]
+	var o := _bare_card(w, PlanetSteps.objectives([], "anvil"))
+	o.step = o.chain.size()
+	o._refresh_route()
+	assert_eq(o.current().text, tr("Wake %s") % HubPlan.hub_name("anvil", side))
+	HubPlan.state(side)["woken"] = true
+	o._refresh_route()
+	assert_eq(o._visiting_yard, -1, "awake: back to the goal")
 
 
 func test_a_percent_goal_shows_its_pay_on_the_card() -> void:

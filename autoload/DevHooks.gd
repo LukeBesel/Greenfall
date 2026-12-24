@@ -116,6 +116,8 @@ func _ready() -> void:
 		Settings.apply_ui_scale()
 	if has("colorblind"):
 		Settings.colorblind = true
+	if has("ui-audit-still"):  # the 3D world is never drawn (tools/ui_audit_run.gd puts a picture behind)
+		get_tree().root.disable_3d = true
 	if has("no-subs"):  # [v7look] close-up shots: WREN's lines off (toasts still show)
 		Settings.subtitles_enabled = false
 	if has("deterministic"):  # [O111] replay runs: fixed work slices, seeded RNGs (systems/build_budget.gd)

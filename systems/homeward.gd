@@ -179,8 +179,8 @@ static func sanitize(d: Variant) -> Dictionary:
 		var source: int = planet_index(pid)
 		if source >= 0 and planet_open(source):
 			_grant_tools(pid, float(out["pct"][pid]), out["techs"], legacy)
-	# A planet's way onward can wait for its story as well (leave_story_told). A save from before
-	# that rule in which the planet was clean enough keeps its way open. "ways": the planets asked.
+	# A planet's way onward can wait for its story as well, and for more than the 15% every planet once
+	# asked (leave_story_told). A save from before that rule keeps a way that was open. "ways": the planets asked.
 	out["ways"] = []
 	for x: Variant in src.get("ways", []):
 		(out["ways"] as Array).append(str(x))
@@ -189,8 +189,8 @@ static func sanitize(d: Variant) -> Dictionary:
 		if str(leave_def(k).get("story", "")) == "" or id in (out["ways"] as Array):
 			continue
 		(out["ways"] as Array).append(id)
-		if float((out["pct"] as Dictionary).get(id, 0.0)) >= leave_pct(k) - SHARE_EPS and not leave_story_beat(k) in (out["beats"] as Array):
-			(out["beats"] as Array).append(leave_story_beat(k))
+		if float((out["pct"] as Dictionary).get(id, 0.0)) >= OLD_LEAVE - SHARE_EPS:
+			(out["beats"] as Array).append(way_kept_beat(k))
 	out["drive"] = int(src.get("drive", 0))
 	out["rocket_tier"] = int(src.get("rocket_tier", 1))
 	out["picks"] = int(src.get("picks", 0))
@@ -319,14 +319,26 @@ static func leave_ready(k: int) -> bool:
 	var need: float = leave_pct(k)
 	if need <= 0.0:
 		return false
-	return (clean_share(k) >= need - SHARE_EPS and leave_story_told(k)) or (k > 0 and beat_done(StoryArc.exit_beat(k)))
+	return (clean_share(k) >= need - SHARE_EPS and leave_story_told(k)) or (k > 0 and (beat_done(StoryArc.exit_beat(k)) or beat_done(way_kept_beat(k))))
 
 
 ## A later planet can name the card's step its way onward belongs to (planets[k].leave.story), as
 ## Verdance waits for its bases and the rocket's repair: its clean share opens the way once the card
-## has come that far. HomewardDirector marks it, so it also holds while Lumi is on another planet.
+## has come that far. HomewardDirector marks it, so it also holds while Lumi is on another planet. A planet
+## he left before that rule has no mark: its save says where its card stands.
 static func leave_story_told(k: int) -> bool:
-	return str(leave_def(k).get("story", "")) == "" or beat_done(leave_story_beat(k)) or beat_done(StoryArc.exit_beat(k))
+	if str(leave_def(k).get("story", "")) == "" or beat_done(leave_story_beat(k)) or beat_done(StoryArc.exit_beat(k)) or beat_done(way_kept_beat(k)):
+		return true
+	var wi := world_of(k) if k != current_planet() else -1
+	return wi >= 0 and bool(RemoteProgress.snapshot(CradleMode.worlds()[wi]).get("way_told", false))
+
+
+## Planet k's way onward was open before it asked for its story (sanitize): it stays open.
+const OLD_LEAVE: float = 0.15
+
+
+static func way_kept_beat(k: int) -> String:
+	return "%s_way_kept" % str(planet_def(k).get("id", ""))
 
 
 static func leave_story_beat(k: int) -> String:
@@ -513,6 +525,15 @@ static func mark_beat(key: String) -> void:
 	if not beat_done(key):
 		(state()["beats"] as Array).append(key)
 		save()
+
+
+## The last seed is in the ground. Verdance's own save knows (flags.home_last_seed); the beat tells
+## the other planets, whose flags are their own.
+const SEED_BEAT := "home_last_seed"
+
+
+static func seed_planted() -> bool:
+	return bool(GameState.flags.get("home_last_seed", false)) if current_planet() == 0 else beat_done(SEED_BEAT)
 
 
 static func stored_pct(k: int) -> float:
@@ -713,7 +734,7 @@ static func charted(k: int, pcts: Array) -> bool:
 	# chart_at. Verdance's % is its Bloom Core charge, which is not tied to the stations.
 	if leave_pct(k - 1) > 0.0:  # [planets] the previous planet's clean share charts the way (pcts = planet_clean)
 		# A chart earned under an older, lower gate stays earned (leave_ready).
-		return (float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS and leave_story_told(k - 1)) or (k > 1 and beat_done(StoryArc.exit_beat(k - 1)))
+		return (float(pcts[k - 1]) >= leave_pct(k - 1) - SHARE_EPS and leave_story_told(k - 1)) or (k > 1 and (beat_done(StoryArc.exit_beat(k - 1)) or beat_done(way_kept_beat(k - 1))))
 	var lv: Variant = leave_def(k - 1)
 	if lv is Dictionary and str((lv as Dictionary).get("chart", "")) == "leave" and beat_done(StoryArc.exit_beat(k - 1)):
 		return true

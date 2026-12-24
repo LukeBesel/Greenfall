@@ -11,6 +11,9 @@ signal completed(index: int)
 const BEAT_S: float = 0.7
 const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
 
+## From this share of a later planet on, too little trash is left to ask for bales by hand.
+const NO_BALES_FROM: float = 0.9
+
 var world: Node
 var cfg: Dictionary
 var chain: Array = []
@@ -119,9 +122,18 @@ func is_done(i: int) -> bool:
 
 
 ## A Skimmer nets the trash off the lakes: with the whole planet clean there is none left to net, so
-## the card doesn't ask for one.
+## the card doesn't ask for one. A Skimmer that is already at work still earns the goal's reward.
+## The same for "Burn 50 bales" on a later planet: Lumi can't fill them where the crews left no trash,
+## and the card would never get to "Clean 100%" and the last base that still sleeps.
 func _too_late(i: int) -> bool:
-	return str(chain[i]["id"]) == "skimmer_1" and Homeward.stored_pct(maxi(Homeward.current_planet(), 0)) >= 1.0 - Homeward.SHARE_EPS
+	var g: Dictionary = chain[i]
+	var k: int = maxi(Homeward.current_planet(), 0)
+	var from: float = 2.0
+	if str(g["id"]) == "skimmer_1":
+		from = 1.0 - Homeward.SHARE_EPS
+	elif k > 0 and str(g.get("key", "")) == "cubes_cashed":
+		from = NO_BALES_FROM
+	return from <= 1.0 and value_of(i) < target_of(i) and Homeward.stored_pct(k) >= from
 
 
 func done_count() -> int:

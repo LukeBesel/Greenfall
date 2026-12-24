@@ -10,6 +10,7 @@ extends CanvasLayer
 
 signal closed
 
+const MAX_W: float = 1400.0  # the page's width on an ultra-wide screen
 const PLANET_COLORS: Dictionary = {
 	"verdance": [Color(0.24, 0.52, 0.3), Color(0.2, 0.42, 0.62), Color(0.55, 0.5, 0.4)],
 	"ice_moon": [Color(0.86, 0.9, 0.96), Color(0.55, 0.7, 0.85), Color(0.4, 0.5, 0.62)],
@@ -83,55 +84,63 @@ func _rebuild(gain: int = 0) -> void:
 		c.queue_free()
 	_first = null
 	var dim := ColorRect.new()
-	dim.color = Color(0.02, 0.025, 0.035, 0.82)
+	dim.color = Color(0.02, 0.055, 0.075, 0.9)  # the smoky glass of every full screen
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(dim)
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for side: String in ["margin_left", "margin_right"]:
-		margin.add_theme_constant_override(side, 48)
-	margin.add_theme_constant_override("margin_top", 32)
-	margin.add_theme_constant_override("margin_bottom", 28)
+	margin.add_theme_constant_override("margin_top", 24)
+	margin.add_theme_constant_override("margin_bottom", 24)
 	_root.add_child(margin)
+	# On a very wide screen the page stays in the middle.
+	var fit := func() -> void:
+		var side: int = maxi(48 if _root.size.x >= 1000.0 else 24, int((_root.size.x - MAX_W) * 0.5))
+		margin.add_theme_constant_override("margin_left", side)
+		margin.add_theme_constant_override("margin_right", side)
+	margin.resized.connect(fit)
+	fit.call()
 	var outer := VBoxContainer.new()
-	outer.add_theme_constant_override("separation", 14)
+	outer.add_theme_constant_override("separation", 16)
 	margin.add_child(outer)
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 14)
+	head.add_theme_constant_override("separation", 24)
 	outer.add_child(head)
 	var tb := VBoxContainer.new()
 	tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(tb)
-	tb.add_child(UITheme.label(tr("THE CRADLE  ·  SEED VAULT DECK"), 11, UITheme.MUTED))
-	tb.add_child(UITheme.label(tr("ARK BRIDGE"), 30, Color.WHITE))
-	var intro := UITheme.label(tr("Pick heirlooms that help Lumi on every world. The worlds you have cleaned stay clean."), 13, UITheme.MUTED)
+	tb.add_theme_constant_override("separation", 8)
+	tb.add_child(Inst.header(tr("ARK BRIDGE")))
+	var intro := UITheme.label(tr("Pick heirlooms that help Lumi on every world. The worlds you have cleaned stay clean."), 15, UITheme.MUTED)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tb.add_child(intro)
 	var seeds := VBoxContainer.new()
 	head.add_child(seeds)
-	_seeds_label = UITheme.label(tr("Restoration %d") % int(CradleMode.profile.get("starseeds_total", 0.0)), 24, UITheme.GOLD)  # [money] a score, not a currency
+	_seeds_label = UITheme.label(tr("Restoration %d") % int(CradleMode.profile.get("starseeds_total", 0.0)), 20, UITheme.CREAM)  # [money] a score, not a currency
 	_seeds_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	seeds.add_child(_seeds_label)
-	_banked_label = UITheme.label(tr("+%d banked from %s") % [gain, CradleMode.world_name()] if gain > 0 else tr("Earn more from Seed Ark waves and restoration"), 12, UITheme.GREEN if gain > 0 else UITheme.MUTED)
+	_banked_label = UITheme.label(tr("+%d banked from %s") % [gain, CradleMode.world_name()] if gain > 0 else tr("Earn more from Seed Ark waves and restoration"), 14, UITheme.GREEN if gain > 0 else UITheme.MUTED)
 	_banked_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_banked_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_banked_label.custom_minimum_size.x = 300
 	seeds.add_child(_banked_label)
-	outer.add_child(UITheme.hazard_strip(5))
 	var cols := HBoxContainer.new()
-	cols.add_theme_constant_override("separation", 22)
+	cols.add_theme_constant_override("separation", 24)
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	outer.add_child(cols)
 	# Worlds
 	var wl := VBoxContainer.new()
 	wl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	wl.size_flags_stretch_ratio = 1.25
-	wl.custom_minimum_size = Vector2(420, 0)
+	wl.custom_minimum_size = Vector2(380, 0)
 	wl.add_theme_constant_override("separation", 8)
 	cols.add_child(wl)
 	wl.add_child(UITheme.label(tr("WORLDS"), 13, UITheme.MUTED))
 	var ws := ScrollContainer.new()
 	ws.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	ws.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ws.follow_focus = true
 	wl.add_child(ws)
+	PadScroll.on(ws)
 	_worlds_box = VBoxContainer.new()
 	_worlds_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_worlds_box.add_theme_constant_override("separation", 8)
@@ -143,42 +152,53 @@ func _rebuild(gain: int = 0) -> void:
 	# Heirlooms
 	var hl := VBoxContainer.new()
 	hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hl.custom_minimum_size = Vector2(340, 0)
+	hl.custom_minimum_size = Vector2(300, 0)
 	hl.add_theme_constant_override("separation", 8)
 	cols.add_child(hl)
 	hl.add_child(UITheme.label(tr("HEIRLOOMS  ·  KEPT ON EVERY WORLD"), 13, UITheme.MUTED))
+	for h: Dictionary in CradleMode.heirloom_defs():
+		if CradleMode.heirloom_level(str(h["id"])) < int(h.get("max", 5)):
+			var how: String = CradleMode.buy_block_reason(str(h["id"]))
+			if how != "":
+				var why := UITheme.label(how, 14, UITheme.CREAM)
+				why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				hl.add_child(why)
+			break
 	var hs := ScrollContainer.new()
 	hs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hs.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	hs.follow_focus = true
 	hl.add_child(hs)
+	PadScroll.on(hs)
 	_heir_box = VBoxContainer.new()
 	_heir_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_heir_box.add_theme_constant_override("separation", 6)
+	_heir_box.add_theme_constant_override("separation", 8)
 	hs.add_child(_heir_box)
 	for h: Dictionary in CradleMode.heirloom_defs():
 		_heir_box.add_child(_heirloom_row(h))
 	var foot := HBoxContainer.new()
 	outer.add_child(foot)
 	# Live glyphs: the typed hint named the keys to a pad player too.
-	var hint := PromptLabel.new(tr("{ui_accept}  confirm") + "     " + tr("{ui_cancel}  close"), 12)
+	var hint := PromptLabel.new(tr("{ui_cancel}  close"), 14)
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(hint)
 	var back := Button.new()
 	back.text = tr("Back to %s") % CradleMode.world_name()
-	back.custom_minimum_size = Vector2(220, 42)
+	back.custom_minimum_size = Vector2(220, 44)
+	Inst.secondary(back)
 	back.pressed.connect(close_bridge)
 	UITheme.juice(back, 1.02)
 	foot.add_child(back)
-	_link_heirlooms(back)
+	_link(_worlds_box, back)
+	_link(_heir_box, back)
 	if _first == null:
 		_first = back
 
 
-## Up / down walk the Heirloom buttons one by one: the D-pad's geometric search cannot see rows
+## Up / down walk a list's buttons one by one: the D-pad's geometric search cannot see rows
 ## scrolled out of the list, so it skipped to "Back" and a pad never reached the last ones.
-func _link_heirlooms(back: Button) -> void:
-	var list: Array[Node] = _heir_box.find_children("*", "Button", true, false)
+func _link(box: Control, back: Button) -> void:
+	var list: Array[Node] = box.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return not (b as Button).disabled)
 	for i: int in list.size():
 		var b: Button = list[i]
 		if i > 0:
@@ -190,7 +210,7 @@ func _world_row(i: int) -> Control:
 	var w: Dictionary = CradleMode.worlds()[i]
 	var here: bool = i == CradleMode.current_index()
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", Inst.panel(10))
+	pc.add_theme_stylebox_override("panel", Inst.box(Color(Inst.GRAPHITE, 0.62), Color(Inst.ICE, 0.14), 1, 12))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 14)
 	pc.add_child(hb)
@@ -199,9 +219,9 @@ func _world_row(i: int) -> Control:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 2)
 	hb.add_child(vb)
-	var title: String = "%s   %s" % [tr("WORLD %d") % (i + 1), str(w.get("name", "?")).to_upper()]
-	vb.add_child(UITheme.label(title, 17, Color.WHITE))
-	var wd := UITheme.label(WorldGen.describe(w), 12, UITheme.MUTED)
+	var title: String = "%s   %s" % [tr("WORLD %d") % (i + 1), str(w.get("name", "?"))]
+	vb.add_child(BenchKit.body(title, UITheme.CREAM, 17))
+	var wd := UITheme.label(WorldGen.describe(w), 14, UITheme.MUTED)
 	wd.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(wd)
 	var st: Dictionary = w.get("stats", {})
@@ -210,25 +230,27 @@ func _world_row(i: int) -> Control:
 		line = tr("%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities") % [_hours(float(st.get("time_played", 0.0))), int(st.get("hexes_cleaned", 0)), int(st.get("ark_waves", 0)), int(st.get("eggs", 0))]
 		if bool(w.get("finale", false)):
 			line += "  ·  " + tr("restored")
-	var stl := UITheme.label(line, 12, UITheme.MUTED)
+	var stl := UITheme.label(line, 14, UITheme.MUTED)
 	stl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(stl)
+	# [pace2] [home] Until the ending, the system's planets are reached by rocket.
+	if here or (not CradleMode.unlocked() and Homeward.system_open()):
+		var note := UITheme.label(tr("You are here") if here else tr("By rocket"), 15, Inst.ICE if here else UITheme.MUTED)
+		note.custom_minimum_size.x = 150
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(note)
+		return pc
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(150, 40)
-	if here:
-		b.text = tr("You are here")
-		b.disabled = true
-	elif not CradleMode.unlocked() and Homeward.system_open():  # [pace2]  # [home] system planets: by rocket, until the ending
-		b.text = tr("By rocket")
-		b.disabled = true
-	else:
-		b.text = tr("Travel")
-		b.pressed.connect(func() -> void:
-			Audio.play("click", 1.0, -6.0)
-			_travel(i))
-		UITheme.juice(b, 1.03)
-		if _first == null:
-			_first = b
+	b.custom_minimum_size = Vector2(150, 44)
+	Inst.secondary(b)
+	b.text = tr("Travel")
+	b.pressed.connect(func() -> void:
+		Audio.play("click", 1.0, -6.0)
+		_travel(i))
+	UITheme.juice(b, 1.03)
+	if _first == null:
+		_first = b
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(b)
 	return pc
@@ -238,7 +260,7 @@ func _new_world_row() -> Control:
 	var idx: int = CradleMode.worlds().size()
 	var w: Dictionary = WorldGen.make(idx, WorldGen.seed_for(idx, int(CradleMode.profile.get("starseeds_total", 0.0))))
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", Inst.panel(10))
+	pc.add_theme_stylebox_override("panel", Inst.box(Color(Inst.GRAPHITE, 0.62), Color(Inst.ICE, 0.14), 1, 12))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 14)
 	pc.add_child(hb)
@@ -247,27 +269,27 @@ func _new_world_row() -> Control:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 2)
 	hb.add_child(vb)
-	vb.add_child(UITheme.label(tr("SEED A NEW WORLD"), 17, UITheme.GOLD))
+	vb.add_child(BenchKit.body(tr("Seed a new world"), UITheme.CREAM, 18))
 	if not CradleMode.unlocked():
-		vb.add_child(UITheme.label(tr("The Cradle has to come home first."), 12, UITheme.MUTED))
+		vb.add_child(UITheme.label(tr("The Cradle has to come home first."), 14, UITheme.MUTED))
 		return pc
-	var dl := UITheme.label("%s  ·  %s" % [str(w["name"]), WorldGen.describe(w)], 12, UITheme.MUTED)
+	var dl := UITheme.label("%s  ·  %s" % [str(w["name"]), WorldGen.describe(w)], 14, UITheme.MUTED)
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(dl)
 	var mods: Array[String] = []
 	for id: Variant in w["modifiers"]:
 		mods.append(tr(str(WorldGen.modifier(str(id)).get("desc", ""))))
-	var l := UITheme.label(" ".join(mods), 12, UITheme.MUTED)
+	var l := UITheme.label(" ".join(mods), 14, UITheme.MUTED)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(l)
 	var kit: Dictionary = CradleMode.start_kit(CradleMode.profile.get("heirlooms", {}))
-	var kl := UITheme.label(_kit_text(kit), 12, UITheme.GREEN)
+	var kl := UITheme.label(_kit_text(kit), 14, Inst.ICE)
 	kl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(kl)
 	var b := Button.new()
 	b.text = tr("Launch")
-	b.custom_minimum_size = Vector2(150, 40)
-	UITheme.orange_button(b)
+	b.custom_minimum_size = Vector2(150, 44)
+	Inst.primary(b)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.pressed.connect(func() -> void:
 		Audio.play("fanfare", 0.8, -8.0)
@@ -300,40 +322,47 @@ func _heirloom_row(h: Dictionary) -> Control:
 	var lv: int = CradleMode.heirloom_level(id)
 	var mx: int = int(h.get("max", 5))
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.row_box())
+	pc.add_theme_stylebox_override("panel", Inst.box(Color(Inst.GRAPHITE, 0.62), Color(Inst.ICE, 0.14), 1, 8))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	pc.add_child(hb)
-	hb.add_child(ResearchIcons.IconView.new(str(h.get("icon", "star")), 30, UITheme.GOLD if lv > 0 else UITheme.MUTED))
+	hb.add_child(ResearchIcons.IconView.new(str(h.get("icon", "star")), 30, Inst.ICE if lv > 0 else UITheme.MUTED))
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 1)
 	hb.add_child(vb)
-	var pips: String = ""
-	for k: int in mx:
-		pips += "●" if k < lv else "○"
-	vb.add_child(UITheme.label("%s   %s" % [tr(str(h.get("name", id))), pips], 15, Color.WHITE))
-	var d := UITheme.label(tr(str(h.get("desc", ""))), 12, UITheme.MUTED)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 12)
+	vb.add_child(top)
+	top.add_child(UITheme.label(tr(str(h.get("name", id))), 16, UITheme.CREAM))
+	var pips := BenchKit.Pips.new(mx, false, Inst.ICE)
+	pips.pip = 8.0
+	pips.custom_minimum_size.x = 0.0  # set_counts sizes it again
+	pips.set_counts(lv, mx)
+	top.add_child(pips)
+	var d := UITheme.label(tr(str(h.get("desc", ""))), 14, UITheme.MUTED)
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(d)
-	var b := Button.new()
-	b.custom_minimum_size = Vector2(120, 36)
-	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	if lv >= mx:
-		b.text = tr("Full")
-		b.disabled = true
+	# Full, or no pick to spend: words, not a dead button. The line above the list says how to get one.
+	if lv >= mx or CradleMode.buy_block_reason(id) != "":
+		if lv >= mx:
+			var full := UITheme.label(tr("Full"), 14, UITheme.MUTED)
+			full.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			hb.add_child(full)
 	else:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(120, 44)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		Inst.secondary(b)
 		# [home] a planet pick takes a level; otherwise [money] it unlocks along the milestone track
-		b.text = tr("Take  (%d picks)") % Homeward.picks() if Homeward.picks() > 0 else tr("Milestone")
-		b.tooltip_text = CradleMode.buy_block_reason(id)
-		b.disabled = CradleMode.buy_block_reason(id) != ""
+		b.text = tr("Take  (%d picks)") % Homeward.picks()
 		b.pressed.connect(func() -> void:
 			if CradleMode.buy(id):
 				Audio.play("buy", 1.0, -4.0)
 				_rebuild()
 				_refocus_heirloom(id))
 		UITheme.juice(b, 1.03)
-	hb.add_child(b)
+		hb.add_child(b)
 	return pc
 
 

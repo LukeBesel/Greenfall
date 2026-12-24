@@ -13,6 +13,9 @@ const TIN := Color(0.6, 0.62, 0.6)
 const WOOD := Color(0.42, 0.29, 0.18)
 const SEED_GREEN := Color(0.36, 0.42, 0.24)  # olive, never lime
 
+## The models, one file to a planet, and the small trinkets. (load: they use this file.)
+static var THINGS: Array = ["verdance", "ochre", "tidewell", "rime", "anvil", "trinkets_a", "trinkets_b"].map(func(p: String) -> GDScript: return load("res://story/things/%s.gd" % p))
+
 static var _mats: Dictionary = {}
 
 
@@ -27,12 +30,37 @@ static func mat(col: Color, rough: float = 0.6, metal: float = 0.0) -> StandardM
 	return _mats[key]
 
 
+## The models of what a planet's crew turns up (story/crew_finds.gd): planet/planets/<id>/find_props.gd
+## with KINDS, build(kind) -> Node3D and height(kind). null for every other kind.
+static func _crew_props(kind: String) -> GDScript:
+	if not _finds_read:
+		_finds_read = true
+		for id: String in PlanetCfg.ids(true):
+			var path: String = "res://planet/planets/%s/find_props.gd" % id
+			if ResourceLoader.exists(path):
+				_find_props.append(load(path))
+	for props: GDScript in _find_props:
+		if kind in props.get_script_constant_map()["KINDS"]:
+			return props
+	return null
+
+
+static var _finds_read: bool = false
+static var _find_props: Array[GDScript] = []
+
+
 static func build(kind: String) -> Node3D:
+	var props: GDScript = _crew_props(kind)
+	if props != null:
+		return props.call("build", kind)
 	var root := Node3D.new()
 	root.name = "Treasure_" + kind
 	var body := Node3D.new()
 	body.name = "Body"
 	root.add_child(body)
+	if THINGS.any(func(t: GDScript) -> bool: return t.call("build", kind, body)):
+		root.set_meta("made", true)
+		return root
 	match kind:
 		"tin_rocket": _tin_rocket(body)
 		"seed_tin": _seed_tin(body)
@@ -60,6 +88,13 @@ static func build(kind: String) -> Node3D:
 
 ## The model's rough height (m), for the glint and the shelf's framing.
 static func height(kind: String) -> float:
+	var props: GDScript = _crew_props(kind)
+	if props != null:
+		return props.call("height", kind)
+	for t: GDScript in THINGS:
+		var h: float = t.call("height", kind)
+		if h > 0.0:
+			return h
 	match kind:
 		"tin_rocket": return 0.5
 		"hand_radio": return 0.42

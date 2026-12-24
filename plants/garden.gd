@@ -871,6 +871,7 @@ const MOUND_R: float = 0.7
 const LOT_HALF: float = 9.0  # VerdanceSite's lot ground patch (18 x 18 m)
 const LOT_KERB_M: float = 0.8
 const PLATE_TOP: float = 0.12
+var keep_off: Callable  # a planet's own roads: takes a slot's place, true where nothing is planted (Ochre's haul roads)
 var _paving: Dictionary = {}  # slot -> [on paving, lift (m)] (known)
 var _soil_towns: Variant = null
 var _soil_counts: Dictionary = {}  # surveyed globe hex -> occupied and available slots
@@ -888,6 +889,9 @@ func lift_of(s: int) -> float:
 
 func _ground_info(s: int) -> Array:
 	if _paving.has(s):
+		return _paving[s]
+	if keep_off.is_valid() and keep_off.call(slot_pos[s]):
+		_paving[s] = [true, 0.0]
 		return _paving[s]
 	var towns: Array = _soil_towns if _soil_towns != null else _towns()
 	if towns.is_empty():

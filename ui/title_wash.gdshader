@@ -2,7 +2,7 @@ shader_type canvas_item;
 // The soft shade behind the title menu. It eases to nothing (no edge where it ends) and carries
 // a grain of about one 8-bit step, so the long fade over a bright sky shows no bands.
 
-uniform vec4 shade : source_color = vec4(0.03, 0.03, 0.05, 0.78);
+uniform vec4 shade : source_color = vec4(0.012, 0.04, 0.06, 0.8);
 uniform float reach = 0.8;
 
 void fragment() {

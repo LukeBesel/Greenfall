@@ -3,6 +3,8 @@ extends GutTest
 ## globes need both before fitting the Orbital drive. Old saves and visited
 ## planets retain their routes.
 
+const Ways := preload("res://tests/support/ways.gd")
+
 var _profile: Dictionary
 var _flags: Dictionary
 var _cubes: Variant
@@ -68,7 +70,7 @@ func test_the_globe_uses_its_own_terrain_and_keeps_tidewell_water_travel() -> vo
 func test_each_planet_but_the_last_has_a_departure_threshold() -> void:
 	var n: int = Homeward.planets().size()
 	for k: int in range(0, n - 1):
-		assert_almost_eq(Homeward.leave_pct(k), 0.15, 0.0001, "%s has its own threshold" % Homeward.planet_name(k))
+		assert_almost_eq(Homeward.leave_pct(k), [0.15, 0.25, 0.25, 0.10][k], 0.0001, "%s has its own threshold" % Homeward.planet_name(k))
 		var lv: Dictionary = Homeward.planet_def(k).get("leave", {})
 		assert_ne(str(lv.get("toast", "")), "", "%s has WREN's line for the moment" % Homeward.planet_name(k))
 	assert_eq(Homeward.leave_pct(n - 1), 0.0, "the last planet opens nothing")
@@ -251,16 +253,17 @@ func test_ochre_needs_the_drive_and_verdance_at_fifteen_percent() -> void:
 
 func test_the_chain_runs_planet_by_planet() -> void:
 	Homeward.state()["drive"] = 6
-	var pcts: Array = [0.15, 0.15, 0.1, 0.0, 0.0]
-	assert_false(Homeward.charted(2, pcts), "Ochre at 15% still waits for its story")
+	var pcts: Array = [0.15, 0.25, 0.1, 0.0, 0.0]
+	assert_false(Homeward.charted(2, pcts), "Ochre at 25% still waits for its story")
 	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
-	assert_true(Homeward.charted(2, pcts), "Ochre at 15% charts Tidewell")
+	assert_true(Homeward.charted(2, pcts), "Ochre at 25% charts Tidewell")
 	assert_false(Homeward.charted(3, pcts), "Tidewell at 10% does not chart Rime")
-	pcts[2] = 0.15
+	pcts[2] = Homeward.leave_pct(2)
+	Ways.told()
 	assert_true(Homeward.charted(3, pcts))
 	assert_false(Homeward.charted(4, pcts), "Rime not visited yet")
-	pcts[3] = 0.15
-	assert_true(Homeward.charted(4, pcts), "Rime at 15% charts Anvil")
+	pcts[3] = Homeward.leave_pct(3)
+	assert_true(Homeward.charted(4, pcts), "Rime clean enough charts Anvil")
 	assert_eq(int(Homeward.planet_def(3).get("nav", 0)), 6, "Rime needs the Mk VI")
 	var d6: Dictionary = Homeward.drive_def(6)
 	assert_eq(int((d6.get("requires_planet_pct", []) as Array)[0]), 2, "the Mk VI is built on Tidewell")
@@ -323,3 +326,31 @@ func test_arrival_card_lists_the_planets_own_kit() -> void:
 		TranslationServer.set_locale(loc)
 		assert_ne(TranslationServer.translate("PLANET %d OF %d"), "PLANET %d OF %d", "the card's header has a %s translation" % loc)
 	TranslationServer.set_locale(was)
+
+
+## [rush] The drive can be bought in the seconds between 15% and WREN's call. A player who flies to Ochre
+## there has not seen Verdance's ending: it used to be marked as over, and nobody ever saw it.
+func test_the_ending_waits_for_a_player_who_flies_on_before_it() -> void:
+	_workshops()
+	Homeward.hud_override = 0.15
+	assert_true(Homeward.buy_drive())
+	EndingWatch.leaving()  # OrbitSites.launch_planet, before the pad save
+	var verdance: Dictionary = GameState.flags.duplicate(true)
+	assert_true(bool(verdance.get(EndingWatch.WAITS, false)), "Verdance's own save remembers that the film is still to come")
+	assert_true(Homeward.travel_to_planet(1, null))
+	assert_ne(Homeward.current_planet(), 0)
+	CradleMode.profile["current"] = 0
+	GameState.flags = verdance
+	Homeward.mark_beat(StoryArc.exit_beat(0))
+	assert_eq(EndingWatch.owed(), "film")
+	assert_false(EndingWatch.stale(), "home again, the film plays")
+	GameState.flags.erase(EndingWatch.WAITS)
+	assert_true(EndingWatch.stale(), "a save that flew on before there was an ending is still past it")
+
+
+func test_the_ending_does_not_wait_twice() -> void:
+	_workshops()
+	Homeward.hud_override = 0.15
+	assert_true(EndingWatch.unseen())
+	GameState.flags[VerdanceEnding.STEP] = "done"
+	assert_false(EndingWatch.unseen(), "a player who saw it owes nothing")

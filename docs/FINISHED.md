@@ -1,0 +1,36 @@
+# When is Greenfall finished?
+
+Lucas, 23 Dec 2026: "finish up this game soon". No new content after the last batch (23 Dec, 23:00 UTC). From then on only real bugs are fixed: crashes, getting stuck, lost progress, unreadable or broken screens.
+
+The game counts as finished when every line in part 1 is crossed off, for the version that is handed out. A line is crossed off only when somebody ran it, with the commit and where. A new version starts again at "open" for the lines marked *each version*.
+
+**Now: ready to play, not finished.** The version handed out is `08de3fc22` (24 Dec, 01:00 UTC), as Greenfall.app in Lucas's Play Greenfall folder and as a Windows zip. Since 24 Dec, 02:20 UTC the Mac app is `a246f178`: the same game with the changed lamp code for the 2019 Intel MacBooks (PR 273). That change is a test, not proof that the graphics hang is gone. To undo it, revert the merge `a246f1780` and build again. The app from before it is in `Previous Mac app`, beside this repository on Lucas's Mac. The finished app `a246f178` has not run on an Intel Mac yet.
+
+## 1. Must be true
+
+| | What | State |
+|---|---|---|
+| [x] | All unit tests pass (*each version*) | 08de3fc22: all 618 test files, in the cloud |
+| [x] | All automatic play-throughs pass (*each version*): crash film, first ten minutes, all bases of Planet 1, ending, travel, later planets, museums, save and load, controller | 08de3fc22, on the lead's Mac: all 57 passed, 55 at once. The controller run (`walk_pad`) failed twice at the first marked patch and then passed twice: the test player sometimes gives up on trash too early, the game was not changed. The travel run (`walk_travel_all`) failed twice and passed once the test player waited half a second: it pressed A sooner than the rocket's list accepts after opening (`ui/tap_guard.gd`, on purpose) |
+| [ ] | Each of the five planets can be played to 100% and left again, without cheats | partly, by the test player in the cloud, as reported on 24 Dec. Verdance: 100% from a new game in 4.7 hours of game time, on the last batch before the save fixes. Tidewell: 100% after 461 minutes, never stuck, on an older build up to 48% and on 0cc0c6010 from there. Ochre: 100% in just under 6 hours, but the robots were sped up near the end and the commit was not named. Rime: from landing to 100% clean in just under 9 hours, nothing lost, but its finish moment was only seen with Anvil's Heat Core given by hand. Still running: Anvil, and the whole game in one save, which also checks Rime's finish |
+| [x] | Old saves load and go on, nothing lost (*each version*) | 08de3fc22: the automatic checks, and on the Mac a copy of a real save from 19 Nov (save version 4) opened, played, was saved, closed and continued. All 8 cleaned areas, the robot and the cubes were there |
+| [x] | The Mac app starts for the first time on a clean Mac account, reaches the title and the game, no error in the log (*each version*) | 08de3fc22: 65 s, longest stop 1.1 s, no error in the log. Tried with a new app id and an empty home folder on the lead's Mac, not on a separate Mac account. a246f178: 64 s, no error; opened the normal way with its window and played 5 minutes; the 19 Nov save copy opened, was saved and continued |
+| [ ] | The Windows version starts, plays 30 minutes, saves, loads and quits on the Dell | partly: 418a4040f (23 Dec) started three times on the Dell, 80 s the first time, no error in the logs, played for some minutes. **08de3fc22 has never been started on Windows.** 30 minutes with save and load are open. Needs the Dell (docs/PLAYTEST_TASKS.md, job 0) |
+| [ ] | It is playable on the Dell on Low | 418a4040f: 24.6 FPS on average on Low, slowest 1% at 8 FPS, on a busy laptop. New number needed for 08de3fc22, then Lucas decides whether that is enough or the needed hardware is set higher |
+| [ ] | No freeze or crash in one hour on an Intel MacBook | the hour is met, the finished app is open. 08de3fc22 with the patched engine, started as Godot, as reported on 24 Dec: 69 minutes on Low (29.8 FPS in the middle walk) and 66 minutes on High (11 to 13 FPS; the game picks Low there by itself), no hang, on two 2019 Intel MacBooks. Before that 15.6 hours without a hang on older versions. The cause was never seen directly, so this is not proof that the hang is gone. First start on Low with nothing prepared: 80 s, longest stop 10.3 s. Crossed off when the finished app a246f178 has started and played on an Intel MacBook |
+| [ ] | Every screen readable and usable with a mouse and with a controller | the automatic check with a controller passed on 78f636347. A real controller was never tried |
+| [ ] | One person who doesn't know the game plays the first 30 minutes without help | open. Needs Lucas or a friend |
+
+## 2. Before it is sold (not needed to call the game finished)
+
+- The seven Suno songs: made on a free plan, which doesn't allow selling. Remake on a paid plan, replace, or leave them out.
+- A trademark check of the name (GreedFall is one letter away).
+- Lucas approves the store text and the AI disclosure in docs/steam/STORE_TEXT.md.
+- Signing and notarizing the Mac app with an Apple developer account; without it, macOS warns on other people's Macs (docs/steam/README.md, part 6).
+
+## 3. Known and accepted for now
+
+- The first start prepares graphics for about a minute. Later starts take a few seconds.
+- Autosaving in a very late save can hold the picture for about 0.05 s.
+- Translations are complete, but no native speaker has read them.
+- The highest graphics setting (Ultra) hasn't been tried on hardware meant for it.

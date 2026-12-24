@@ -73,6 +73,9 @@ class LocalCrew extends HubPurpose:
 	func crew_summary(_i: int) -> Dictionary:
 		return {"robots": robots}
 
+	func robots_at(_i: int) -> int:
+		return robots
+
 	func _outposts_here(_i: int) -> int:
 		return repairs
 
@@ -897,7 +900,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	yard.sm.regions[7] = PackedInt32Array(range(94, 100))
 	for h: int in 100:
 		yard.sm._region_of[h] = 5 if h < 88 else (6 if h < 94 else 7)
-		if h < 8:
+		if h < 18:
 			yard.sm.cells.set_junk(h, 0.0)
 	for i: int in range(1, 6):
 		HubPlan.state(i).merge({"seen": true, "woken": true})
@@ -922,7 +925,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	assert_eq(card.chapter_text(), "")
 	panel.expanded = true
 	card._process(0.1)
-	assert_eq(card.chapter_text(), "Clean 15% of base areas")
+	assert_eq(card.chapter_text(), "Clean 25% of base areas")
 	for h: int in range(88, 94):
 		yard.sm.cells.set_junk(h, 0.0)
 	assert_eq(o.step_price(), FarYard.cost("ochre", "bench"))
@@ -945,7 +948,7 @@ func test_ochre_optional_visit_keeps_the_departure_survey_until_the_earned_thres
 	HubPlan.state(7).merge({"seen": true, "base": 0})
 	o._refresh_route()
 	assert_eq(o.current().text, "Wake Sun-Glass Flats")
-	yard.sm.cells.set_junk(8, 0.0)
+	yard.sm.cells.set_junk(18, 0.0)
 	o._refresh_route()
 	assert_eq(o.current().id, "ochre_exit")
 	assert_gte(o.value_of(o.current()), o.target_of(o.current()))
@@ -1450,6 +1453,42 @@ func test_a_stroll_out_of_a_far_base_leads_back_to_that_base() -> void:
 	w.patch.position = Vector3.RIGHT * 900.0
 	o.situation = o.situation_hint()
 	assert_string_contains(o.situation, "tall smoke", "nearer to Landing Yard: home")
+	JunkCube.planet_radius = saved[0]
+	Pace.heavy_at = saved[1]
+
+
+## Walked to a far base that has no bench yet, the rocket parked elsewhere: the card sent him to Landing
+## Yard past a nearer base that has one.
+func test_a_far_base_without_a_bench_leads_to_the_nearest_bench() -> void:
+	var saved := [JunkCube.planet_radius, Pace.heavy_at]
+	JunkCube.planet_radius = 0.0
+	Pace.heavy_at = 0
+	GameState.flags = {"signal_tower": 1}
+	GameState.upgrades = {"baler": 1}
+	GameState.currencies = {"cubes": BigNum.from_float(10000), "parts": BigNum.from_float(1000)}
+	var yard := _garden_row()
+	var o := _yard_card(yard, "tower2")
+	var w := o.world as TravelWorld
+	w.depot = add_child_autofree(Node3D.new())
+	w.patch = Walker.new()
+	w.patch.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(w.patch)
+	yard.sm.sites[7].transform = Transform3D(Basis(), Vector3.RIGHT * 2500.0)
+	yard.sm.sites[8].transform = Transform3D(Basis(), Vector3.RIGHT * 1800.0)
+	w.patch.position = Vector3.RIGHT * 2500.0
+	yard.site = 7
+	var home: Variant = o.step_target(o.current()).get("pos")
+	assert_ne(home, yard.sm.pad_xf(8).origin, "no bench there: home")
+	FarYard.mark_built(8, "bench")
+	assert_eq(o.step_target(o.current()).get("pos"), yard.sm.pad_xf(8).origin)
+	o.situation = o.situation_hint()
+	assert_eq(o.situation, "Back to %s" % HubPlan.hub_name("verdance", 8))
+	assert_eq(o.waypoint_target(), yard.sm.pad_xf(8).origin)
+	yard.sites.rocket_spot = add_child_autofree(Node3D.new())
+	assert_true(o.step_target(o.current()).get("fly_home", false), "with the rocket beside him he flies")
+	yard.sites.rocket_spot.hide()
+	FarYard.mark_built(7, "bench")
+	assert_eq(o._near_yard(), -1, "its own bench is on the way up")
 	JunkCube.planet_radius = saved[0]
 	Pace.heavy_at = saved[1]
 

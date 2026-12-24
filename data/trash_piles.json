@@ -6,6 +6,8 @@
 	"skirt_share": 0.6,
 	"skirt_pull": 2.2,
 	"piece_scale": 1.6,
+	"true_size": ["wine_bottles_01", "boombox", "classic_laptop", "spray_paint_bottles", "jug_01", "WetFloorSign_01", "rubber_boots", "circuit_board", "bleach_bottle", "multi_cleaner_bottle", "all_purpose_cleaner", "plastic_bottle_gallon", "lubricant_spray", "can_rusted", "russian_food_cans_01", "rubber_duck_toy"],
+	"true_scale": 1.12,
 	"slide": 0.8,
 	"climb": { "rim_m": 0.5, "side_deg": 36 },
 	"fill_room": 0.85,

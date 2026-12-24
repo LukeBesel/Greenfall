@@ -252,7 +252,7 @@ static func smelter_stack(site: Node3D, pos: Vector3, face: float, stage: int) -
 		b.add("paint:accent", KitMesh.bevel_cylinder(1.98, 0.9, 0.05, 16), fallen * KitMesh.xf(Vector3(0, 4.6, 0)))
 		KitProps.debris(b, t * KitMesh.xf(Vector3(-5.0, 0, 4.0)), 6.0, 26)
 	# Plinth: an octagonal concrete base with a cleanout door and a hazard kerb.
-	b.add("concrete", KitMesh.lathe(PackedVector3Array([Vector3(0, 0, 0), Vector3(3.9, 0, 1), Vector3(3.9, 0.5, 1), Vector3(3.4, 0.5, 1), Vector3(3.2, 3.6, 1), Vector3(2.9, 4.1, 1), Vector3(0, 4.1, 0)]), 8), t * KitMesh.xf(Vector3.ZERO, Vector3(0, 22.5, 0)))
+	b.add("concrete", KitMesh.lathe(PackedVector3Array([Vector3(0, 0, 0), Vector3(3.9, 0, 1), Vector3(3.9, 0.5, 1), Vector3(3.4, 0.5, 0.5), Vector3(3.38, 0.8, 0), Vector3(3.22, 3.4, 0), Vector3(3.2, 3.6, 1), Vector3(2.9, 4.1, 0), Vector3(0, 4.1, 0)]), 8), t * KitMesh.xf(Vector3.ZERO, Vector3(0, 22.5, 0)))
 	KitProps.hatch(b, t * KitMesh.xf(Vector3(0, 0.5, 3.18)), Vector2(1.3, 2.0), st)
 	b.decal("warn", Vector2(0.9, 0.8), t * KitMesh.xf(Vector3(1.5, 2.6, 3.0), Vector3(0, 0, 0)))
 	# Steel bands up the shaft; cream and oxide bands under the lip when whole.

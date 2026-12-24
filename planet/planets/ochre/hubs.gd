@@ -89,15 +89,15 @@ static func mirror_field(site: Node3D, b: KitMesh.Builder, stage: int) -> Dictio
 		var n: int = int(TAU * rad * 0.82 / 6.1)
 		for i: int in n:
 			var a: float = lerpf(-0.55, PI * 1.4, (i + 0.5) / float(n)) + (0.12 if row % 2 == 1 else 0.0)
-			var p := tower + Vector3(cos(a) * rad, 0, sin(a) * rad)
-			if p.length() < 15.5 or p.length() > 44.5 or absf(p.x) < 3.5 and p.z < 0.0 and p.z > -22.0:
+			var p: Vector3 = OchreSites.on_sand(tower + Vector3(cos(a) * rad, 0, sin(a) * rad))
+			if Vector2(p.x, p.z).length() < 15.5 or Vector2(p.x, p.z).length() > 44.5 or absf(p.x) < 3.5 and p.z < 0.0 and p.z > -22.0:
 				continue  # keep the yard's middle, the lane north and the site's edge clear
 			b.add("concrete", KitMesh.lathe(PackedVector3Array([Vector3(0.62, -0.1, 0), Vector3(0.62, 0.2, 0), Vector3(0.56, 0.26, 0), Vector3(0, 0.26, 0)]), 12), KitMesh.xf(p))
 			var piv := p + Vector3(0, post, 0)
 			if broken and rng.randf() < 0.14:
 				# Off its post: the stump stands, the pane lies in the sand beside it.
 				_pedestal(b, p, post * rng.randf_range(0.35, 0.8), "rusty")
-				fallen.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, rng.randf_range(-0.12, 0.12)), p + Vector3(rng.randf_range(-1.5, 1.5), 0.22, rng.randf_range(1.2, 2.4))))
+				fallen.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, rng.randf_range(-0.12, 0.12)), p + Vector3(rng.randf_range(-1.5, 1.5), 0.08, rng.randf_range(1.2, 2.4))))
 				continue
 			_pedestal(b, p, post - 0.5, "paint:pole")
 			_turntable(b, p + Vector3(0, post - 0.5, 0), atan2(tower.x - p.x, tower.z - p.z), i % 3 == 0)
@@ -294,7 +294,7 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 	if not ruined:
 		b.tube("rubber", PackedVector3Array([hose_a, (hose_a + hose_b) * 0.5 + Vector3(0, -0.6, 0), hose_b]), 0.14, 8, 0.5)
 		for p: Vector3 in [Vector3(22.0, 0, 4.0), Vector3(-20.0, 0, 14.0), Vector3(4.0, 0, 22.0)]:
-			KitProps.lamp_post(b, KitMesh.xf(p), 4.5, st)
+			KitProps.lamp_post(b, KitMesh.xf(OchreSites.on_sand(p)), 4.5, st)
 		# The buried feed from the tank to the island surfaces at a manifold by the pumps.
 		KitProps.pipe_run(b, Transform3D.IDENTITY, PackedVector3Array([tk + Vector3(3.2, 0.5, 2.6), tk + Vector3(5.4, 0.5, 4.0), tk + Vector3(5.4, 0.12, 4.0)]), 0.13, "paint:pipe")
 	else:
@@ -307,15 +307,15 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 	tb.flush(site, true, 900.0)
 	OchreSites.marks_commit(site, marks)
 	# Salvage crates and drums by the diner's back wall, bollards where the lane meets the yard.
-	KitProps.crate_stack(b, KitMesh.xf(f * Vector3(21.5, 0, -11.5), Vector3(0, 25, 0)), 5, st)
+	KitProps.crate_stack(b, KitMesh.xf(OchreSites.on_sand(f * Vector3(21.5, 0, -11.5)), Vector3(0, 25, 0)), 5, st)
 	for k: int in 4:
-		KitProps.barrel(b, KitMesh.xf(f * Vector3(7.0 + k * 0.85, 0, -8.6)), "paint:barrel", ruined and k % 2 == 0)
+		KitProps.barrel(b, KitMesh.xf(OchreSites.on_sand(f * Vector3(7.0 + k * 0.85, 0, -8.6))), "paint:barrel", ruined and k % 2 == 0)
 	for k: int in 5:
-		var bp2: Vector3 = f * Vector3(-12.0 + k * 6.0, 0, 9.3)
+		var bp2: Vector3 = OchreSites.on_sand(f * Vector3(-12.0 + k * 6.0, 0, 9.3))
 		b.cyl("hazard", 0.17, 0.95, KitMesh.xf(bp2 + Vector3(0, 0, 0), Vector3(7.0 if ruined and k % 2 == 1 else 0.0, 0, -9.0 if ruined and k == 3 else 0.0)), 0.03, 8)
 	if stage >= 4:
 		for k: int in 4:
-			KitProps.planter(b, KitMesh.xf(Vector3(-4.0 + k * 3.0, 0, 18.0)), 2.2, st)
+			KitProps.planter(b, KitMesh.xf(OchreSites.on_sand(Vector3(-4.0 + k * 3.0, 0, 18.0))), 2.2, st)
 	var sign_at := Vector3(30.0, 0, 8.0)
 	OchreLandmarks.sign_pylon(site, b, sign_at, atan2(-sign_at.x, -sign_at.z) + 0.5, stage)
 	OchreSites._kit_commit(site, b, stage, "TruckStop")
@@ -739,6 +739,7 @@ static func _depot_gate(site: Node3D, b: KitMesh.Builder, stage: int) -> void:
 	if not ruined:
 		for sx: float in [-0.5, 0.5]:
 			b.box("dark_steel", Vector3(0.5, 0.14, 0.4), KitMesh.xf(Vector3(sx * bw * 0.6, h - 0.5, gz + 0.5)), 0.03)
+			b.rod("dark_steel", Vector3(sx * bw * 0.6, h - 0.2, gz), Vector3(sx * bw * 0.6, h - 0.46, gz + 0.5), 0.035, 6)  # its arm
 			b.box("trim:warm", Vector3(0.4, 0.04, 0.3), KitMesh.xf(Vector3(sx * bw * 0.6, h - 0.59, gz + 0.5)), 0.01)
 		b.lights.append({"pos": Vector3(0, h - 1.4, gz + 2.2), "color": KitMat.GLOW["warm"], "range": 13.0, "energy": 1.6})
 

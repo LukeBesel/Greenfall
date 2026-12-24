@@ -21,6 +21,11 @@ extends Node3D
 ##   track neighbour (one MultiMesh of dusty asphalt strips), and junk keeps off the lane.
 ##   houses: pitched tile roofs with a chimney, a per-building tint and height (MultiMesh instance
 ##   colour and scale), and a yard: a garden shed, picket fences, sometimes a wreck in the drive.
+##   Their looks: planet/sites/hinter_houses.gd.
+## The open junk fields have something on the horizon: a barn, a water tower, silos, a pylon or a
+## filling station every hundred metres or so (planet/sites/hinter_landmarks.gd), closer together
+## beside the service road, which also has a line of power poles along it.
+## A building is mended once the hexes round it are clean (_share_clean): the MultiMesh's custom number.
 
 const VIEW_M: float = 520.0
 const NEAR_M: float = 170.0
@@ -38,7 +43,8 @@ const ARCH: Array = [
 	["warehouse", 18.0, 15.0, 2, "factory"],
 	["works", 15.0, 12.0, 3, "factory"],
 ]
-const PROPS: Array[String] = ["car", "pole", "tank", "fence", "shed", "picket", "track", "barrier"]
+const PROPS: Array[String] = ["car", "pole", "tank", "fence", "shed", "picket", "track", "barrier",
+	"barn", "water_tower", "silos", "pylon", "station"]
 const Parked := preload("res://planet/street_vehicles.gd")
 const WRECK_PAINT := Color("7a3b3000")  # alpha zero keeps the faded paint on the saloon
 ## Keep the original clearance for slope samples and seeded neighbour choices.
@@ -48,10 +54,16 @@ const K_SHED: int = -5
 const K_PICKET: int = -6
 const K_TRACK: int = -7
 const K_BARRIER: int = -8  # [v6qa] a road block where a track ends
+const K_FIELD: int = -9  # the first of HinterLandmarks.KINDS; the others follow downwards
+const FIELD_RINGS: int = 4  # one landmark stands out of every hex this many rings round it ..
+const FIELD_RINGS_ROAD: int = 2  # .. and closer together within ROADSIDE_M of the service road
+const ROADSIDE_M: float = 45.0
 const BARRIER_SIZE := Vector2(4.8, 0.7)
 const TRACK_W: float = 4.4
-## [v5look] Tile and sheet colours of the pitched roofs, and soft paint tints per building.
-const ROOF_TILES: Array[Color] = [Color(0.66, 0.29, 0.2), Color(0.3, 0.34, 0.4), Color(0.45, 0.3, 0.22), Color(0.33, 0.42, 0.34)]
+const BEND_PIECES: int = 6
+const LINE_STEP_M: float = 34.0  # power poles along the service road
+const LINE_SIDE_M: float = 8.0
+## [v5look] Soft paint tints per building.
 const TINTS: Array[Color] = [Color(1, 1, 1), Color(1.0, 0.95, 0.85), Color(0.9, 0.95, 1.0), Color(0.9, 0.97, 0.9), Color(1.0, 0.9, 0.87), Color(0.86, 0.85, 0.84), Color(1.0, 0.97, 0.78)]
 
 var grid: SphereGrid
@@ -85,7 +97,11 @@ var _mm_far: Array[MultiMeshInstance3D] = []
 var _mm_props: Array[MultiMeshInstance3D] = []
 var _body: StaticBody3D
 var _body_pos := Vector3.INF
-var _rng := RandomNumberGenerator.new()
+var _line: Array[Transform3D] = []  # the power poles along the service road
+var _drawn: Array = []              # [MultiMesh, cells in instance order] of what can be mended
+var _mended: Dictionary = {}        # cell -> how far it is, 0 to 1
+var _mend_wait: float = 0.0
+var _mend_due: bool = true
 
 
 func setup(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p_hubs: Array[Vector3], p_seed: int, p_keep_out: YardKeepOut) -> void:
@@ -107,6 +123,9 @@ func setup(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p
 	_body = StaticBody3D.new()
 	_body.name = "Colliders"
 	add_child(_body)
+	_power_line()
+	EventBus.hex_cleaned.connect(func(_c: int, _p: Vector3, _b: BigNum) -> void: _mend_due = true)
+	EventBus.hex_level_changed.connect(func(_c: int, _l: int) -> void: _mend_due = true)
 
 
 # --- Archetype meshes -----------------------------------------------------------------------
@@ -119,8 +138,16 @@ func _build_archetypes() -> void:
 		var a: Array = ARCH[i]
 		var w: float = a[1]
 		var d: float = a[2]
+		if i <= 1:
+			var fine := BuildingDetail.Geo.new()
+			var plain := BuildingDetail.Geo.new()
+			HinterHouses.build(fine, w, d, a[3], vi % VARIANTS, true)
+			HinterHouses.build(plain, w, d, a[3], vi % VARIANTS, false)
+			_mm_near.append(_mmi("Near_" + str(a[0]), fine.mesh(), mat, true, true))
+			_mm_far.append(_mmi("Far_" + str(a[0]), plain.mesh(), mat, false, true))
+			continue
 		var r := Rect2(-w * 0.5, -d * 0.5, w, d)
-		var gabled: bool = i <= 1 or i == 3  # [v5look] houses and the works shed get pitched roofs (no flat-roof clutter under them)
+		var gabled: bool = i == 3  # [v5look] the works shed gets a pitched roof (no flat-roof clutter under them)
 		var bd: Dictionary = {"rect": r, "face": Vector2(0, 1), "bays": int(w / 3.0), "floors": int(a[3]), "style": a[4], "seed": 9001 + vi * 7919, "ruined": vi % 2 == 1 or gabled, "roofed": gabled}  # [art3] roofed: no mansard or broken top under the gable
 		var body := BuildingDetail.Geo.new()
 		var dg := BuildingDetail.Geo.new()
@@ -128,7 +155,7 @@ func _build_archetypes() -> void:
 		body.mat(BuildingDetail.K_PLAIN, Color(0.56, 0.54, 0.5), BuildingDetail.T_CONCRETE)
 		body.abox(Vector3(r.position.x - 0.3, -2.6, r.position.y - 0.3), Vector3(w + 0.6, 2.62, d + 0.6))
 		if gabled:
-			_gable(body, w, d, float(a[3]) * BuildingDetail.FLOOR_H, vi, i == 3)
+			_gable(body, w, d, float(a[3]) * BuildingDetail.FLOOR_H, vi)
 		# Near: the body and its roof clutter in one mesh. Far: the body alone.
 		var near_g := BuildingDetail.Geo.new()
 		near_g.v = body.v + dg.v
@@ -139,29 +166,30 @@ func _build_archetypes() -> void:
 		_mm_near.append(_mmi("Near_" + str(a[0]), near_g.mesh(), mat, true, true))
 		_mm_far.append(_mmi("Far_" + str(a[0]), body.mesh(), mat, false, true))
 	for p: String in PROPS:
-		var prop := _mmi("Prop_" + p, _track_mesh() if p == "track" else _prop_mesh(p), null, not p in ["fence", "picket", "track"])
-		prop.multimesh.use_custom_data = p == "car"
+		if HinterLandmarks.KINDS.has(p):
+			var fg := BuildingDetail.Geo.new()
+			HinterLandmarks.build(fg, p)
+			_mm_props.append(_mmi("Field_" + p, fg.mesh(), mat, true, true))
+			continue
+		var prop := _mmi("Prop_" + p, _track_mesh() if p == "track" else (_pole_mesh() if p == "pole" else _prop_mesh(p)), mat if p == "pole" else null, not p in ["fence", "picket", "track"])
+		prop.multimesh.use_custom_data = p in ["car", "track"]
 		_mm_props.append(prop)
 
 
-## [v5look] A pitched roof over a proxy body (ridge along X): two tiled slopes with an overhang,
-## closed gable ends, a soffit (seen from Lumi's height), a fascia and sometimes a chimney. It sits
-## on the proxy's parapet, which then reads as the top of the wall.
-func _gable(g: BuildingDetail.Geo, w: float, d: float, y1: float, vi: int, sheet: bool) -> void:
-	var ov: float = 0.3 if sheet else 0.55
+## [v5look] A low sheet roof over a works shed (ridge along X), with an overhang, closed gable ends, a
+## soffit (seen from Lumi's height) and a fascia. It sits on the proxy's parapet, which then reads as
+## the top of the wall.
+func _gable(g: BuildingDetail.Geo, w: float, d: float, y1: float, vi: int) -> void:
 	var ye: float = y1 + 1.25
-	var run: float = d * 0.5 + ov
-	var yr: float = ye + run * (0.28 if sheet else 0.62)
-	var x0: float = -w * 0.5 - ov
-	var x1: float = w * 0.5 + ov
+	var run: float = d * 0.5 + 0.3
+	var yr: float = ye + run * 0.28
+	var x0: float = -w * 0.5 - 0.3
+	var x1: float = w * 0.5 + 0.3
 	var rise: float = yr - ye
-	if sheet:
-		g.mat(BuildingDetail.K_METAL, [Color(0.58, 0.6, 0.62), Color(0.5, 0.42, 0.36), Color(0.44, 0.52, 0.56), Color(0.62, 0.58, 0.5)][vi % 4], 0, BuildingDetail.F_RUST)
-	else:
-		g.mat(BuildingDetail.K_ROOF, ROOF_TILES[vi % ROOF_TILES.size()], 0, 0)
+	g.mat(BuildingDetail.K_METAL, [Color(0.58, 0.6, 0.62), Color(0.5, 0.42, 0.36), Color(0.44, 0.52, 0.56), Color(0.62, 0.58, 0.5)][vi % 4], 0, BuildingDetail.F_RUST)
 	g.quad(Vector3(x0, ye, run), Vector3(x1, ye, run), Vector3(x1, yr, 0), Vector3(x0, yr, 0), Vector3(0, run, rise).normalized())
 	g.quad(Vector3(x1, ye, -run), Vector3(x0, ye, -run), Vector3(x0, yr, 0), Vector3(x1, yr, 0), Vector3(0, run, -rise).normalized())
-	g.mat(BuildingDetail.K_PLAIN, [Color(0.6, 0.56, 0.5), Color(0.56, 0.5, 0.44), Color(0.62, 0.6, 0.56), Color(0.52, 0.5, 0.46)][(vi / 2) % 4], BuildingDetail.T_CONCRETE)
+	g.mat(BuildingDetail.K_PLAIN, [Color(0.6, 0.56, 0.5), Color(0.56, 0.5, 0.44), Color(0.62, 0.6, 0.56), Color(0.52, 0.5, 0.46)][int(vi / 2.0) % 4], BuildingDetail.T_SHEET)
 	g.tri(Vector3(x0, ye, -run), Vector3(x0, ye, run), Vector3(x0, yr, 0), Vector3(-1, 0, 0))
 	g.tri(Vector3(x1, ye, -run), Vector3(x1, ye, run), Vector3(x1, yr, 0), Vector3(1, 0, 0))
 	g.mat(BuildingDetail.K_PLAIN, Color(0.5, 0.47, 0.43), BuildingDetail.T_CONCRETE)
@@ -170,57 +198,28 @@ func _gable(g: BuildingDetail.Geo, w: float, d: float, y1: float, vi: int, sheet
 	for sz: float in [-1.0, 1.0]:
 		g.abox(Vector3(x0, ye - 0.14, sz * run - 0.06), Vector3(x1 - x0, 0.16, 0.12))
 	g.abox(Vector3(x0, yr - 0.05, -0.12), Vector3(x1 - x0, 0.14, 0.24))  # ridge cap
-	if not sheet and vi % 4 != 2:
-		var cx: float = w * (0.24 if vi % 2 == 0 else -0.27)
-		var cz: float = d * 0.16
-		g.mat(BuildingDetail.K_PLAIN, Color(0.92, 0.72, 0.62), BuildingDetail.T_RED_BRICK)
-		g.abox(Vector3(cx - 0.4, ye + rise * 0.35, cz - 0.4), Vector3(0.8, rise * 0.65 + 0.9, 0.8))
-		g.mat(BuildingDetail.K_COPING, BuildingDetail.COPING.darkened(0.3))
-		g.abox(Vector3(cx - 0.48, yr + 0.85, cz - 0.48), Vector3(0.96, 0.12, 0.96))
 
 
-## [v5look] One half-link of a track: a unit strip along +Z (scaled to its length per instance),
-## dusty cracked asphalt with a worn centre dash and pale verges.
+## [v5look] One piece of a track: a unit strip along +Z (scaled to its length per instance) with skirts
+## on its long sides, since it can bridge a dip. UV.x: metres from its middle.
 func _track_mesh() -> Mesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var hw: float = TRACK_W * 0.5
-	var parts: Array = [  # x0, x1, y_top, z0, z1, colour
-		[-hw, hw, 0.0, 0.0, 1.0, Color(0.3, 0.29, 0.28)],
-		[-0.08, 0.08, 0.012, 0.25, 0.75, Color(0.8, 0.74, 0.56)],
-		[-hw, -hw + 0.3, 0.01, 0.0, 1.0, Color(0.46, 0.42, 0.36)],
-		[hw - 0.3, hw, 0.01, 0.0, 1.0, Color(0.46, 0.42, 0.36)],
-	]
-	for pt: Array in parts:
-		var a := Vector3(pt[0], pt[2], pt[3])
-		var b := Vector3(pt[1], pt[2], pt[3])
-		var c := Vector3(pt[1], pt[2], pt[4])
-		var e := Vector3(pt[0], pt[2], pt[4])
-		st.set_color(pt[5])
-		st.set_normal(Vector3.UP)
-		for v: Vector3 in [a, b, c, a, c, e]:
+	for q: Array in [[Vector3(-hw, 0, 0), Vector3(hw, 0, 0), Vector3.UP], [Vector3(-hw, -0.5, 0), Vector3(-hw + 0.35, -0.01, 0), Vector3.UP], [Vector3(hw - 0.35, -0.01, 0), Vector3(hw, -0.5, 0), Vector3.UP]]:
+		var a: Vector3 = q[0]
+		var b: Vector3 = q[1]
+		var far := Vector3(0, 0, 1)
+		st.set_normal(q[2])
+		for v: Vector3 in [a, b, b + far, a, b + far, a + far]:
+			st.set_uv(Vector2(v.x if q[0].y == 0.0 and q[1].y == 0.0 else 100.0, v.z))
 			st.add_vertex(v)
-		if is_equal_approx(float(pt[2]), 0.0):  # skirts on the long sides (the strip can bridge a dip)
-			for sx: float in [pt[0], pt[1]]:
-				st.set_normal(Vector3(signf(sx), 0, 0))
-				var t0 := Vector3(sx, 0, 0)
-				var t1 := Vector3(sx, 0, 1)
-				var b0 := Vector3(sx, -0.6, 0)
-				var b1 := Vector3(sx, -0.6, 1)
-				for v2: Vector3 in ([t0, b1, b0, t0, t1, b1] if sx > 0.0 else [t0, b0, b1, t0, b1, t1]):
-					st.add_vertex(v2)
 	var m: ArrayMesh = st.commit()
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.vertex_color_is_srgb = true
-	mat.albedo_texture = AssetLib.tex("asphalt_02", "diff")
-	mat.uv1_triplanar = true
-	mat.uv1_world_triplanar = true
-	mat.uv1_scale = Vector3(0.22, 0.22, 0.22)
-	mat.albedo_color = Color(1.7, 1.7, 1.7)  # the asphalt texture is dark: the vertex colour sets the tone
-	mat.roughness = 1.0
-	mat.metallic_specular = 0.2
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://art/shaders/old_road.gdshader")
+	mat.set_shader_parameter("tex_asphalt", AssetLib.tex("asphalt_02", "diff"))
+	mat.set_shader_parameter("nrm_asphalt", AssetLib.tex("asphalt_02", "nor_gl"))
+	mat.set_shader_parameter("half_w", hw)
 	m.surface_set_material(0, mat)
 	return m
 
@@ -231,6 +230,7 @@ func _mmi(nm: String, mesh: Mesh, mat: Material, shadow: bool, colors: bool = fa
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = colors  # [v5look] buildings: a tint per instance (the city shader's COLOR.rgb)
+	mm.use_custom_data = colors  # and how far it is mended
 	mm.mesh = mesh
 	var mi := MultiMeshInstance3D.new()
 	mi.name = nm
@@ -243,16 +243,28 @@ func _mmi(nm: String, mesh: Mesh, mat: Material, shadow: bool, colors: bool = fa
 	return mi
 
 
+## A tarred trunk with a braced arm, glass bells and a rusty can halfway to the sky.
+func _pole_mesh() -> Mesh:
+	var g := BuildingDetail.Geo.new()
+	g.mat(BuildingDetail.K_TIMBER, Color(0.3, 0.23, 0.17))
+	g.cyl(Transform3D(Basis(), Vector3(0, 3.9, 0)), 0.1, 0.15, 9.2, 10)
+	g.box(Transform3D(Basis(), Vector3(0, 7.93, 0.1)), Vector3(1.95, 0.13, 0.1), -1, true)
+	g.mat(BuildingDetail.K_METAL, Color(0.28, 0.26, 0.24), 0, BuildingDetail.F_RUST)
+	for sx: float in [-1.0, 1.0]:
+		g.rod(Vector3(sx * 0.62, 7.88, 0.12), Vector3(0, 7.25, 0.1), 0.018)
+	g.cyl(Transform3D(Basis(), Vector3(0.05, 6.7, -0.34)), 0.19, 0.19, 0.62, 12)
+	g.box(Transform3D(Basis(), Vector3(0, 6.75, -0.15)), Vector3(0.1, 0.3, 0.14))
+	g.mat(BuildingDetail.K_FLAT, Color(0.42, 0.55, 0.5))
+	for x: float in [-0.8, 0.0, 0.8]:
+		g.cyl(Transform3D(Basis(), Vector3(x, 8.06, 0.1)), 0.035, 0.06, 0.14, 8)
+	return g.mesh()
+
+
 func _prop_mesh(p: String) -> Mesh:
 	if p == "car":
 		return Parked._model(Parked.SALOON_WRECK)
 	var b := KitMesh.Builder.new(77, {}, "broken")
 	match p:
-		"pole":
-			b.cyl("paint:#4a3a2a", 0.13, 8.5, KitMesh.xf(Vector3.ZERO), 0.02, 8)
-			b.box("paint:#4a3a2a", Vector3(1.9, 0.14, 0.14), KitMesh.xf(Vector3(0, 7.9, 0)), 0.02)
-			for sx2: float in [-0.8, 0.0, 0.8]:
-				b.cyl("paint:#e6e1d4", 0.05, 0.16, KitMesh.xf(Vector3(sx2, 7.97, 0)), 0.01, 8)
 		"tank":
 			b.cyl("paint:#9a9488", 2.6, 4.5, KitMesh.xf(Vector3.ZERO), 0.1, 18)
 			b.cyl("paint:#7a756c", 2.7, 0.3, KitMesh.xf(Vector3(0, 4.5, 0)), 0.08, 18)
@@ -341,7 +353,7 @@ func _candidate(c: int) -> Array:
 		# dead-end barriers out of it before registering any collision.
 		if terrain.service_clear_m > 0.0:
 			for item: Array in v:
-				if int(item[0]) != K_TRACK and terrain.on_service_road((item[1] as Transform3D).origin, (item[2] as Vector2).length() * 0.5):
+				if int(item[0]) != K_TRACK and terrain.on_service_road((item[1] as Transform3D).origin, (item[2] as Vector2).length() * 0.5 + LINE_SIDE_M - terrain.service_clear_m + 0.6):
 					v = (v as Array).filter(func(entry: Array) -> bool: return int(entry[0]) == K_TRACK)
 					break
 		_cand[c] = v
@@ -378,19 +390,17 @@ func _is_track(c: int) -> bool:
 	return res
 
 
-## The half-links of track hex c: toward each track neighbour, two strips from its centre to the
-## middle of the shared edge. They lie on the ground mesh itself (planet/sphere/sphere_chunk_job.gd,
-## full LOD: centre, centre-corner midpoints, corners and edge midpoints): centre -> the middle of
-## the two centre-corner points -> the edge midpoint, tilted like the triangles under them, so the
-## road neither floats nor sinks. Links 60 or 120 degrees apart sit on slightly different levels
-## (no z-fighting where they overlap at the centre); both halves of a link share a level.
+## The road through track hex c, from the middle of each edge it shares with another track hex. Two
+## neighbours: one smooth bend from edge to edge. One, or a junction: straight on to the centre. The
+## strips lie on the ground as it is drawn (_tyre_ground); ways 60 or 120 degrees apart sit on slightly
+## different levels (no z-fighting where they overlap at the centre), and both halves of a link share one.
 func _track_links(c: int, out: Array) -> void:
 	var dir: Vector3 = grid.centers[c]
 	var f: Basis = SphereGrid.frame(dir)
 	var k: int = grid.nbr_count[c]
 	var b6: int = c * SphereGrid.MAX_N
 	var ha: float = terrain.height(dir)
-	var links: int = 0
+	var ends: Array = []  # [where the road crosses the edge, its lift there]
 	var link_t := Vector3.ZERO
 	for j: int in k:
 		var o: int = grid.nbr[b6 + j]
@@ -399,39 +409,50 @@ func _track_links(c: int, out: Array) -> void:
 		var ci: Vector3 = grid.tri_center[grid.cell_tri[b6 + (j + k - 1) % k]]
 		var cj: Vector3 = grid.tri_center[grid.cell_tri[b6 + j]]
 		var ed: Vector3 = (ci + cj).normalized()
-		var he: float = terrain.height(ed)
-		if absf(he - ha) > 2.5 or absf(terrain.height(grid.centers[o]) - ha) > 5.0:
+		if absf(terrain.height(ed) - ha) > 2.5 or absf(terrain.height(grid.centers[o]) - ha) > 5.0:
 			continue  # too steep for a road
 		var t: Vector3 = grid.centers[o] - dir
-		links += 1
 		link_t = t
-		var lvl: int = posmod(int(floor(atan2(t.dot(f.z), t.dot(f.x)) / (PI / 3.0) + 0.5)), 3)
-		var lift: Vector3 = dir * (0.06 + 0.012 * lvl)
-		var s0d: Vector3 = (dir + ci).normalized()
-		var s1d: Vector3 = (dir + cj).normalized()
-		var s0: Vector3 = s0d * (terrain.R + terrain.height(s0d))
-		var s1: Vector3 = s1d * (terrain.R + terrain.height(s1d))
-		var a: Vector3 = dir * (terrain.R + ha) + lift
-		var q: Vector3 = (s0 + s1) * 0.5 + lift
-		var e: Vector3 = ed * (terrain.R + he) + lift
-		a -= (q - a).normalized() * 1.3  # past the centre: fills the outer corner of a bend
-		var pts: Array[Vector3] = [a, q, e]
-		for n: int in 2:
-			var along: Vector3 = pts[n + 1] - pts[n]
-			var len_m: float = along.length()
-			along /= len_m
-			var x: Vector3 = s1 - s0
-			x = (x - along * x.dot(along)).normalized()
-			var y: Vector3 = along.cross(x)
-			if y.dot(dir) < 0.0:
-				x = -x
-				y = -y
-			out.append([K_TRACK, Transform3D(Basis(x, y, along * len_m), pts[n]), Vector2(TRACK_W, len_m), 0])
+		ends.append([ed, 0.07 + 0.012 * posmod(int(floor(atan2(t.dot(f.z), t.dot(f.x)) / (PI / 3.0) + 0.5)), 3)])
+	var links: int = ends.size()
+	var region := grid.cells_around(c, 1)
+	var seen := {}
+	if links == 2:
+		var pts: Array[Vector3] = []
+		for n: int in BEND_PIECES + 1:
+			var u: float = float(n) / BEND_PIECES
+			var a: Vector3 = (ends[0][0] as Vector3).lerp(dir, u)
+			pts.append(a.lerp(dir.lerp(ends[1][0], u), u).normalized())
+		_lay_track(region, seen, pts, ends[0][1], ends[1][1], out)
+	else:
+		for e: Array in ends:
+			var ed: Vector3 = e[0]
+			var past: Vector3 = (dir + (dir - ed).normalized() * 0.9 / terrain.R).normalized()  # into the junction
+			_lay_track(region, seen, [past, dir.lerp(ed, 0.5).normalized(), ed] as Array[Vector3], e[1], e[1], out)
 	if links == 1:  # [v6qa] a dead end (the hubs' 345 m clearance, a lake, steep ground): a road block past the strip's end
 		var bz: Vector3 = (link_t - dir * link_t.dot(dir)).normalized()
 		var bd: Vector3 = (dir - bz * 1.9 / terrain.R).normalized()
 		var bb := Basis(dir.cross(bz).normalized(), bd, bz).orthonormalized()
 		out.append([K_BARRIER, Transform3D(bb, bd * (terrain.R + terrain.height(bd))), BARRIER_SIZE, 0])
+
+
+## Strips from point to point, each tilted like the ground across it.
+func _lay_track(region: PackedInt32Array, seen: Dictionary, pts: Array[Vector3], lift0: float, lift1: float, out: Array) -> void:
+	var gone: float = 0.0
+	var at: Array[Vector3] = []
+	for n: int in pts.size():
+		at.append(_tyre_ground(region, pts[n], seen) + pts[n] * lerpf(lift0, lift1, float(n) / (pts.size() - 1)))
+	for n: int in pts.size() - 1:
+		var along: Vector3 = at[n + 1] - at[n]
+		var len_m: float = along.length()
+		along /= len_m
+		var up: Vector3 = (pts[n] + pts[n + 1]).normalized()
+		var side: Vector3 = up.cross(along).normalized() * TRACK_W * 0.4 / terrain.R
+		var x: Vector3 = _tyre_ground(region, (up + side).normalized(), seen) - _tyre_ground(region, (up - side).normalized(), seen)
+		x = (x - along * x.dot(along)).normalized()
+		var y: Vector3 = along.cross(x)
+		out.append([K_TRACK, Transform3D(Basis(x, y, along * (len_m + 0.3)), at[n] - along * 0.15), Vector2(TRACK_W, len_m), 0, Vector2(gone, len_m + 0.3)])
+		gone += len_m
 
 
 ## A prop beside a building: (lx, lz) metres in the building's frame, on the ground there.
@@ -493,6 +514,7 @@ func _decide_alone(c: int) -> Array:
 	if _is_track(c):  # [v5look] the road itself: no building, no prop
 		_track_links(c, out)
 		return out
+	var lane: float = absf(dir.dot(terrain.service_normal)) * terrain.R if terrain.service_clear_m > 0.0 and dir.dot(terrain.service_mid) >= terrain.service_limit else INF
 	var road: int = -1  # a track hex next door: build along it, facing it
 	for o: int in grid.neighbors(c):
 		if cells.state[o] == 5:
@@ -517,6 +539,9 @@ func _decide_alone(c: int) -> Array:
 	elif zone == 2 and roll < 0.8 and _local_max(c, 1, 8):
 		var r3: float = _hash01(c, 5)
 		kind = 4 if r3 < 0.45 else (5 if r3 < 0.75 else 3)
+	if kind == -99 and zone < 2 and road < 0 and _local_max(c, FIELD_RINGS_ROAD if lane < ROADSIDE_M else FIELD_RINGS, 21):
+		var pick: float = _hash01(c, 22)  # a filling station only makes sense by the road
+		kind = K_FIELD - (0 if pick < 0.27 else (1 if pick < 0.52 else (2 if pick < 0.74 else (4 if lane < ROADSIDE_M else 3))))
 	if kind == -99:
 		# Props on the open ground: wrecks, poles along the suburbs, tanks by the works, fences.
 		var pr: float = _hash01(c, 6)
@@ -546,9 +571,16 @@ func _decide_alone(c: int) -> Array:
 		var bz: Vector3 = to_road.rotated(up, (_hash01(c, 13) - 0.5) * 0.16)
 		bz = (bz - up * bz.dot(up)).normalized()
 		b = Basis(up.cross(bz).normalized(), up, bz)
+	elif lane < ROADSIDE_M and kind <= K_FIELD:
+		var over: Vector3 = terrain.service_normal * -signf(dir.dot(terrain.service_normal))
+		var fz: Vector3 = (over - d2 * over.dot(d2)).normalized()
+		b = Basis(d2.cross(fz).normalized(), d2, fz)
 	var size := CAR_CLEARANCE
 	if kind >= 0:
 		size = Vector2(float(ARCH[kind][1]), float(ARCH[kind][2]))
+	elif kind <= K_FIELD:
+		var field: Array = HinterLandmarks.KINDS[PROPS[-kind - 1]]
+		size = Vector2(field[0], field[1])
 	elif kind == -3:
 		size = Vector2(5.4, 5.4)
 	elif kind == -2:
@@ -563,10 +595,11 @@ func _decide_alone(c: int) -> Array:
 		var hgt: float = terrain.height(q.normalized())
 		lo = minf(lo, hgt)
 		hi = maxf(hi, hgt)
-	if hi - lo > 2.4 and kind >= 0:
+	var stands: bool = kind >= 0 or kind <= K_FIELD  # on feet or a plinth, level
+	if hi - lo > 2.4 and stands:
 		return out
-	var base: float = hi if kind >= 0 else (lo + hi) * 0.5
-	var xf := Transform3D(b, d2 * (terrain.R + base - (0.05 if kind >= 0 else 0.0)))
+	var base: float = hi if stands else (lo + hi) * 0.5
+	var xf := Transform3D(b, d2 * (terrain.R + base - (0.05 if stands else 0.0)))
 	# [v5look] A tint and a height per building (instance colour and scale; colliders stay unscaled).
 	var sy: float = 1.0
 	var tint: Color = Color.WHITE
@@ -651,10 +684,14 @@ func _tyre_ground(region: PackedInt32Array, dir: Vector3, vertices: Dictionary) 
 
 # --- Streaming ------------------------------------------------------------------------------
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if focus == null or not is_instance_valid(focus) or not focus.is_inside_tree():
 		return
 	var pos: Vector3 = focus.global_position
+	_mend_wait -= delta
+	if _mend_due and _mend_wait <= 0.0:
+		_mend_wait = 0.1
+		_mend_due = _mend_step()
 	if _pending_at < _pending.size():
 		var t0: int = Time.get_ticks_usec()
 		var end: int = mini(_pending.size(), _pending_at + CELLS_PER_FRAME)
@@ -755,6 +792,7 @@ func _register(c: int, lst: Array) -> void:
 
 func _rebuild(pos: Vector3) -> void:
 	var t0: int = Time.get_ticks_msec()
+	_drawn.clear()
 	var near_l: Array = []
 	var far_l: Array = []
 	var prop_l: Array = []
@@ -781,11 +819,14 @@ func _rebuild(pos: Vector3) -> void:
 				var kv: int = k * VARIANTS + int(e[3]) if e.size() > 3 else k * VARIANTS
 				if e.size() > 5:  # [v5look] height and tint
 					xf = Transform3D(xf.basis.scaled_local(e[4]), xf.origin)
-				((near_l[kv] if d2 < NEAR_M * NEAR_M else far_l[kv]) as Array).append([xf, e[5] if e.size() > 5 else Color.WHITE])
+				((near_l[kv] if d2 < NEAR_M * NEAR_M else far_l[kv]) as Array).append([xf, e[5] if e.size() > 5 else Color.WHITE, c])
 				n_b += 1
 			elif k == K_TRACK:
-				(prop_l[-k - 1] as Array).append(xf)
+				(prop_l[-k - 1] as Array).append([xf, e[4]])
 				n_t += 1
+			elif k <= K_FIELD:
+				(prop_l[-k - 1] as Array).append([xf, Color.WHITE, c])
+				n_p += 1
 			elif d2 < 320.0 * 320.0:
 				if k == -1:
 					xf = _wreck_pose(c, xf)
@@ -796,6 +837,10 @@ func _rebuild(pos: Vector3) -> void:
 		_fill(_mm_far[i3], far_l[i3])
 	for i4: int in PROPS.size():
 		_fill(_mm_props[i4], prop_l[i4])
+	for xf: Transform3D in _line:
+		if xf.origin.distance_squared_to(pos) < vis2:
+			(prop_l[1] as Array).append(xf)
+	_fill(_mm_props[1], prop_l[1])
 	stats["buildings"] = n_b
 	stats["props"] = n_p
 	stats["tracks"] = n_t
@@ -808,14 +853,116 @@ func _rebuild(pos: Vector3) -> void:
 func _fill(mi: MultiMeshInstance3D, xfs: Array) -> void:
 	var mm: MultiMesh = mi.multimesh
 	mm.instance_count = xfs.size()
+	var at := PackedInt32Array()
 	for i: int in xfs.size():
 		if mm.use_colors:
 			mm.set_instance_transform(i, xfs[i][0])
 			mm.set_instance_color(i, xfs[i][1])
+			var c: int = xfs[i][2]
+			at.append(c)
+			if not _mended.has(c):  # seen for the first time: as it is, without working up to it
+				_mended[c] = 1.0 if _share_clean(c) else 0.0
+			mm.set_instance_custom_data(i, Color(_mended[c], 0, 0, 0))
+		elif xfs[i] is Array:  # a road strip: how far along its bend it lies, and its length
+			mm.set_instance_transform(i, xfs[i][0])
+			mm.set_instance_custom_data(i, Color((xfs[i][1] as Vector2).x, (xfs[i][1] as Vector2).y, 0, 0))
 		else:
 			mm.set_instance_transform(i, xfs[i])
 			if mm.use_custom_data:
 				mm.set_instance_custom_data(i, WRECK_PAINT)
+	if not at.is_empty():
+		_drawn.append([mm, at])
+
+
+## Whether the hex a building stands on and those round it have been cleaned (lakes and roads aside).
+func _share_clean(c: int) -> bool:
+	if cells.state[c] == 0:
+		return false
+	for o: int in grid.neighbors(c):
+		if cells.is_dirty(o):
+			return false
+	return true
+
+
+## Moves every building in view towards what its ground says. True while one is still on its way.
+func _mend_step() -> bool:
+	var moving: bool = false
+	var now: Dictionary = {}
+	for d: Array in _drawn:
+		var at: PackedInt32Array = d[1]
+		for i: int in at.size():
+			var c: int = at[i]
+			var was: float = _mended[c]
+			if not now.has(c):
+				now[c] = move_toward(was, 1.0 if _share_clean(c) else 0.0, 0.07)
+			if not is_equal_approx(was, now[c]):
+				(d[0] as MultiMesh).set_instance_custom_data(i, Color(now[c], 0, 0, 0))
+				moving = true
+	_mended.merge(now, true)
+	return moving
+
+
+## Power poles along the service road, between the two towns' own streets, and the wires on them: here
+## a pole leans, there a wire hangs down. Something to follow over the bare stretches.
+func _power_line() -> void:
+	if terrain.service_clear_m <= 0.0:
+		return
+	var half: float = acos(terrain.service_limit)
+	var tips: Array = []  # per pole: where its three wires hang, or null where a pole is missing
+	var n: int = int(2.0 * half * terrain.R / LINE_STEP_M)
+	for k: int in n + 1:
+		var mid: Vector3 = terrain.service_mid.rotated(terrain.service_normal, -half + k * LINE_STEP_M / terrain.R)
+		var ahead: Vector3 = terrain.service_normal.cross(mid).normalized()
+		var up: Vector3 = mid.rotated(ahead, LINE_SIDE_M / terrain.R).normalized()
+		var c: int = grid.cell_at(up)
+		if cells.state[c] == 5 or _is_track(c) or _hub_m(up) < HUB_CLEAR_M:
+			tips.append(null)
+			continue
+		var lean := Basis(ahead, deg_to_rad((_hash01(c, 31) - 0.5) * 9.0)) * Basis(ahead.cross(up).normalized(), deg_to_rad((_hash01(c, 32) - 0.5) * 6.0))
+		var b := lean * Basis(up.cross(ahead).normalized(), up, ahead)
+		var xf := Transform3D(b, terrain.ground(up) - up * 0.15)
+		_line.append(xf)
+		tips.append([xf * Vector3(-0.8, 8.12, 0), xf * Vector3(0, 8.12, 0), xf * Vector3(0.8, 8.12, 0)])
+	if _line.is_empty():
+		return
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for k: int in tips.size() - 1:
+		if tips[k] == null or tips[k + 1] == null:
+			continue
+		for w: int in 3:
+			var a: Vector3 = tips[k][w]
+			var z: Vector3 = tips[k + 1][w]
+			if posmod(k * 3 + w, 11) == 4:  # this one has come down: it hangs from its pole
+				z = terrain.ground(a.lerp(z, 0.12).normalized()) + a.normalized() * 0.05
+				_wire(st, a, z, -0.5)
+				continue
+			_wire(st, a, z, 1.1 + 0.25 * w)
+	var mi := MeshInstance3D.new()
+	mi.name = "Wires"
+	mi.mesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.045, 0.043, 0.04)
+	mat.roughness = 0.8
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.set_meta("no_collide", true)
+	add_child(mi)
+
+
+func _wire(st: SurfaceTool, a: Vector3, z: Vector3, sag: float) -> void:
+	var up: Vector3 = a.normalized()
+	var side: Vector3 = (z - a).cross(up).normalized() * 0.011
+	var last := a
+	for i: int in range(1, 9):
+		var t: float = i / 8.0
+		var p: Vector3 = a.lerp(z, t) - up * sag * 4.0 * t * (1.0 - t)
+		for w: Vector3 in [side, up * 0.011]:
+			st.set_normal(up)
+			for v: Vector3 in [last - w, last + w, p + w, last - w, p + w, p - w]:
+				st.add_vertex(v)
+		last = p
 
 
 ## Box colliders for the buildings, tanks and cars near Lumi (one body, shapes reused).
@@ -835,6 +982,11 @@ func _colliders(pos: Vector3) -> void:
 			var k: int = e[0]
 			if k == K_TRACK:
 				continue
+			if k <= K_FIELD:  # only what stands: Lumi walks under a tower and up to a pump
+				for part: Array in HinterLandmarks.KINDS[PROPS[-k - 1]][3]:
+					var pr: Rect2 = part[0]
+					_box(xf * Transform3D(Basis(), Vector3(pr.get_center().x, 0, pr.get_center().y)), pr.size, part[1])
+				continue
 			var sz: Vector2 = e[2]
 			if k == -1:
 				xf = _wreck_pose(c, xf)
@@ -842,12 +994,20 @@ func _colliders(pos: Vector3) -> void:
 			if k == K_PICKET and sz.x < sz.y:
 				sz = Vector2(sz.y, sz.x)
 			var h: float = 0.8 if k == K_BARRIER else 4.6 if k == -3 else (Parked.HEIGHT[0] if k == -1 else (8.5 if k == -2 else (1.9 if k == -4 else (2.5 if k == K_SHED else (1.05 if k == K_PICKET else float(ARCH[k][3]) * 3.0 * (float((e[4] as Vector3).y) if e.size() > 4 else 1.0) + (4.0 if k <= 1 or k == 3 else 1.0))))))
-			var cs := CollisionShape3D.new()
-			var box := BoxShape3D.new()
-			box.size = Vector3(sz.x, h + 2.6, sz.y)
-			cs.shape = box
-			cs.transform = xf * Transform3D(Basis(), Vector3(0, h * 0.5 - 1.3, 0))
-			_body.add_child(cs)
+			_box(xf, sz, h)
+	for xf: Transform3D in _line:
+		if xf.origin.distance_squared_to(pos) < lim2:
+			_box(xf, Vector2(0.4, 0.4), 8.5)
+
+
+## A solid from 2.6 m under the ground up to h over it.
+func _box(xf: Transform3D, sz: Vector2, h: float) -> void:
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(sz.x, h + 2.6, sz.y)
+	cs.shape = box
+	cs.transform = xf * Transform3D(Basis(), Vector3(0, h * 0.5 - 1.3, 0))
+	_body.add_child(cs)
 
 
 ## [v5look] Dev (--hinter-report): where the nearest house and track hex are, as --orbit-spawn

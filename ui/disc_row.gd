@@ -3,9 +3,8 @@ extends Button
 const Art := preload("res://ui/album_art.gd")
 const Tray := preload("res://ui/record_sleeve.gd")
 const Avatar := preload("res://ui/receiver_avatar.gd")
-const Glass := preload("res://ui/deck_glass.gd")
-const ICE := Color("63f5ff")
-const AMBER := Color("ffb659")
+const ICE := UITheme.ICE
+const AMBER := UITheme.GOLD
 var key := ""
 var selected := false
 var playing := false
@@ -111,11 +110,13 @@ func _draw() -> void:
 	# Both pointer entry and keyboard focus change the preview. Focus can
 	# remain on the previous tile after moving the pointer or tapping.
 	if selected:
-		Glass.panel(self,Rect2(Vector2(5,4),size-Vector2(10,9)),14,Color(tint,0.105),tint,true)
-	else:
-		draw_line(Vector2(0,12),Vector2(0,size.y-14),Color(1,1,1,0.25),1)
+		var frame := Inst.box(Color(tint,0.12),Color(tint,0.75),1,0)
+		frame.border_width_bottom = 3
+		draw_style_box(frame,Rect2(Vector2(5,4),size-Vector2(10,9)))
+	elif is_hovered():
+		draw_style_box(Inst.box(Color(tint,0.06),Color(tint,0.3),1,0),Rect2(Vector2(5,4),size-Vector2(10,9)))
 	if _picture and _picture.visible and slot.is_empty():
-		var mat := UITheme.box(Color("0b0808"),Color(1,1,1,0.6),1,1,0)
+		var mat := UITheme.box(Color("04101a"),Color(ICE,0.45),1,1,0)
 		mat.shadow_size = 5
 		mat.shadow_color = Color(0,0,0,0.7)
 		draw_style_box(mat,_picture.get_rect().grow(1))

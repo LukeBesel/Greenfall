@@ -168,3 +168,15 @@ static func hours(s: float) -> String:
 	var m: int = int(s / 60.0)
 	@warning_ignore("integer_division")
 	return TranslationServer.translate("%d:%02d h") % [m / 60, m % 60]
+
+
+## "23 Dec 18:05", in this computer's time.
+static func date_text(unix: float) -> String:
+	var dt: Dictionary = Time.get_datetime_dict_from_unix_time(int(unix + Time.get_time_zone_from_system().get("bias", 0) * 60))
+	var months: Array[String] = []
+	for m: String in [TranslationServer.translate("Jan"), TranslationServer.translate("Feb"), TranslationServer.translate("Mar"),
+			TranslationServer.translate("Apr"), TranslationServer.translate("May"), TranslationServer.translate("Jun"),
+			TranslationServer.translate("Jul"), TranslationServer.translate("Aug"), TranslationServer.translate("Sep"),
+			TranslationServer.translate("Oct"), TranslationServer.translate("Nov"), TranslationServer.translate("Dec")]:
+		months.append(m)
+	return "%d %s %02d:%02d" % [dt["day"], months[int(dt["month"]) - 1], dt["hour"], dt["minute"]]

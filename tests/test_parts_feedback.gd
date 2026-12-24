@@ -57,7 +57,7 @@ func _find(parts: float) -> bool:
 
 
 func _shows(parts: int) -> void:
-	assert_eq(_wallet._parts_count.text, "%s  %d" % [Currencies.short_name("parts"), parts])
+	assert_eq(_wallet._parts_count.text, str(parts))
 
 
 func test_a_find_is_paid_at_once_and_counted_when_the_gear_lands() -> void:
@@ -90,7 +90,7 @@ func test_the_gear_is_gone_within_a_second_and_a_burst_shares_a_few() -> void:
 		_hud._process(CoinFlight.GEAR_SHOW_S + 0.01)
 		_find(1.0)
 		assert_lte(_hud._gears.size(), CoinFlight.MAX_GEARS)
-	assert_almost_eq(_wallet.parts_in_flight + float(_wallet._parts_count.text.get_slice("  ", 1)), 9.0, 0.001)
+	assert_almost_eq(_wallet.parts_in_flight + float(_wallet._parts_count.text), 9.0, 0.001)
 	for i: int in 10:
 		_hud._process(0.2)
 	_shows(9)
@@ -116,7 +116,7 @@ func test_leaving_mid_flight_keeps_the_find() -> void:
 	assert_false(CoinFlight.fly_parts(HERE, 6.0))
 	var fresh := CurrencyCluster.new()
 	add_child_autofree(fresh)
-	assert_eq(fresh._parts_count.text, "%s  6" % Currencies.short_name("parts"))
+	assert_eq(fresh._parts_count.text, "6")
 
 
 func test_a_purchase_mid_flight_never_counts_the_find_twice() -> void:

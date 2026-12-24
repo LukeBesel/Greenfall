@@ -40,7 +40,9 @@ if [ $on_windows = 1 ]; then
 	rm -rf "$src" "$out/home" "${out:?}/$win"; step "done"; ls -l "$out"; exit 0
 fi
 
+bash "$src/tools/patched_template.sh" "$src" "$out"
 bash "$src/tools/check_export.sh" "$godot" "$out/mac"
+bash "$src/tools/patched_template.sh" check "$out/mac/Greenfall.zip"
 mv "$out/mac/Greenfall.zip" "$out/Greenfall-mac-$id.zip"
 
 mkdir "$out/$win"
@@ -62,4 +64,4 @@ for f in Greenfall-*.zip; do
 	[ "$(wc -c < "$f")" -gt 480000000 ] || continue
 	split -b 480000000 "$f" "$f.part"; shasum -a 256 "$f".part* >> SHA256SUMS.txt; rm "$f"
 done
-rm -rf "$src" "$out/mac" "$out/home" "$out/$win"; ls -l "$out"
+rm -rf "$src" "$out/mac" "$out/home" "$out/$win" "$out/macos_patched.zip"; ls -l "$out"

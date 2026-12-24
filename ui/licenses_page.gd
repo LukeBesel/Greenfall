@@ -76,7 +76,7 @@ func close() -> void:
 
 ## Everything on the page, as BBCode.
 static func page_text() -> String:
-	var gold: String = UITheme.GOLD.to_html(false)
+	var gold: String = UITheme.ICE.to_html(false)
 	var muted: String = UITheme.MUTED.to_html(false)
 	var out: PackedStringArray = []
 	for e: Array in entries():

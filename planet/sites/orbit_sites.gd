@@ -96,6 +96,8 @@ func _setup() -> void:
 		(load("res://tools/quit_points.gd") as GDScript).call("attach", so)
 	if DevHooks.has("full-run"):  # dev: from an earned save to the end of Planet 1 with real input (tools/full_run.gd)
 		(load("res://tools/full_run.gd") as GDScript).call("run_dev", so)
+	if DevHooks.has("explore"):  # dev: a player who leaves the path, at every base (tools/explore.gd)
+		(load("res://tools/explore.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("save-storm"):  # [g4] dev: no save may drop live state (tools/save_storm.gd)
 		(load("res://tools/save_storm.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-pad"):  # [g4pad] dev: the opening on a controller alone (tools/walk_pad.gd)
@@ -142,6 +144,8 @@ func _setup() -> void:
 		DevHooks.tool("walk_radio").run_dev(so)
 	if DevHooks.has("walk-treasures"):  # [treasures] dev: a treasure and a hidden CD found and kept, real input (tools/walk_treasures.gd)
 		DevHooks.tool("walk_treasures").run_dev(so)
+	if DevHooks.has("find-proof"):  # dev: every find of the planet, base by base (tools/find_proof.gd)
+		(so.get("w") as Node).add_child.call_deferred((load("res://tools/find_proof.gd") as GDScript).new())
 	if DevHooks.has("baler-spot"):  # dev: the auto-baler never lands in a house or on a prop (tools/baler_spot.gd)
 		(load("res://tools/baler_spot.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("bale-spots"):  # [v15qa] dev: a bale at every station's E spot can be picked up (tools/bale_spots.gd)
@@ -268,7 +272,7 @@ func _wire_survey() -> void:
 		var line := tr("Bases awake: %d of %d") % [awake.x, awake.y]
 		if GameState.can_afford(Currencies.CUBES, BigNum.from_float(Hub.flight_cost())):
 			return line
-		return "%s  ·  %s" % [line, tr("You can fly with what you have.")]
+		return "%s\n%s" % [line, tr("You can fly even if you can't pay the full price.")]
 	_sync_rocket()
 	if DevHooks.has("orbit-rocket-open"):  # dev: open the rocket's list after T s; prints its rows
 		get_tree().create_timer(DevHooks.get_f("orbit-rocket-open", 3.0)).timeout.connect(func() -> void:
@@ -637,10 +641,19 @@ func _register_rocket() -> bool:
 		return _rocket_registered
 	var ia: Variant = so.w.get("interactables")
 	if ia is Interactables:
-		var e := (ia as Interactables).register(rocket_spot, BOARDING_RADIUS, rocket_prompt, open_rocket, func() -> bool: return rocket_spot.visible and not hop.flying and not ShuttleBuild.building)  # [v10pace] not while it is being put together
+		var e := (ia as Interactables).register(rocket_spot, BOARDING_RADIUS, rocket_prompt, open_rocket, func() -> bool: return rocket_spot.visible and not hop.flying and not ShuttleBuild.building and not _bench_nearer())  # [v10pace] not while it is being put together
 		e["over_sled"] = true  # a sled parked here leaves E to the flight list (HoverSled.takes_e)
 		_rocket_registered = true
 	return _rocket_registered
+
+
+## [h4] The ship's long reach covers a workbench beside the pad (Rime: E at the marked spot opened the
+## flight list, so the bench could not be built there). What Lumi stands closer to has E.
+func _bench_nearer() -> bool:
+	var p := so.w.get("patch") as Node3D
+	if p == null or so.globe == null or not so.near_bench():
+		return false
+	return p.global_position.distance_squared_to(so.bench_position()) < p.global_position.distance_squared_to(rocket_spot.global_position)
 
 
 func _process(delta: float) -> void:
@@ -682,6 +695,7 @@ func launch_planet(target: int) -> bool:
 		return false
 	if sm == null or hop.flying or bool(so.w.get("launching")) or not Homeward.first_launch_allowed(k):
 		return false
+	EndingWatch.leaving()  # before the pad save: nothing is written once the rocket is off
 	if not _begin_launch():
 		return false
 	var from_i: int = sm.nearest if sm.nearest >= 0 else 0

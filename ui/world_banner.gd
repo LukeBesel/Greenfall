@@ -29,7 +29,7 @@ func _build(w: Dictionary) -> void:
 	root.theme = HudReadable.theme()  # [hudpro] the HUD's font, halo and type scale
 	add_child(root)
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.04, 0.05, 0.06, 0.78), Color(1, 1, 1, 0.1), 1, 8, 22))
+	pc.add_theme_stylebox_override("panel", Inst.panel(20))
 	pc.anchor_left = 0.5
 	pc.anchor_right = 0.5
 	pc.anchor_top = 0.0
@@ -47,13 +47,15 @@ func _build(w: Dictionary) -> void:
 	var sub := UITheme.label(head, HudReadable.PX_CAPTION, UITheme.MUTED)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(sub)
-	var t := UITheme.label(str(w.get("name", "")).to_upper(), 40, Color.WHITE)
+	var t := UITheme.label(str(w.get("name", "")).to_upper(), 34, UITheme.CREAM)
+	ObjectiveCard.lettering(t, "semibold", 2)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(t)
 	var ty: Dictionary = WorldGen.world_type(str(w.get("type", "")))
 	var tl := UITheme.label("%s  ·  %s" % [tr(str(ty.get("name", ""))), tr(str(ty.get("desc", "")))], HudReadable.PX_BODY, UITheme.CREAM)
 	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tl.visible = str(ty.get("name", "")) != ""  # the first world has no type: a lone dot stood here
 	vb.add_child(tl)
 	vb.add_child(UITheme.hazard_strip(4))
 	for id: Variant in w.get("modifiers", []):
@@ -61,7 +63,7 @@ func _build(w: Dictionary) -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)
 		vb.add_child(row)
-		row.add_child(UITheme.label(tr(str(m.get("name", id))).to_upper(), HudReadable.PX_CAPTION, UITheme.GOLD))
+		row.add_child(UITheme.label(tr(str(m.get("name", id))).to_upper(), HudReadable.PX_CAPTION, UITheme.ICE))
 		var d := UITheme.label(tr(str(m.get("desc", ""))), HudReadable.PX_BODY, UITheme.MUTED)
 		d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -72,7 +74,7 @@ func _build(w: Dictionary) -> void:
 	vb.add_child(kit)
 	var training := crew_text()
 	if k > 0 and not training.is_empty():
-		var carried := UITheme.label(training, HudReadable.PX_BODY, UITheme.GOLD)
+		var carried := UITheme.label(training, HudReadable.PX_BODY, UITheme.MUTED)
 		carried.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		carried.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vb.add_child(carried)

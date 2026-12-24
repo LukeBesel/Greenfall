@@ -123,6 +123,7 @@ func _ride(delta: float) -> void:
 	_model.position = Vector3(0, -RIDE_LIFT - 0.12 + sin(_t * 3.2) * 0.02 * (1.0 - minf(spd / 25.0, 0.7)), 0)
 	_model.rotation = Vector3(_pitch, 0, _bank)
 	var boost: float = m.boost_t
+	Audio.loop("sled_loop", 0.45 + 0.55 * minf(spd / 25.0, 1.0), 0.9 + 0.25 * minf(spd / 25.0, 1.0))
 	var heat: float = clampf(0.25 + spd / 30.0 + boost * 0.6, 0.0, 1.3)
 	_glow_mat.albedo_color.a = clampf(heat * 0.55, 0.0, 0.8)
 	for c: MeshInstance3D in _exhaust:
@@ -274,6 +275,8 @@ func dismount() -> void:
 	lumi.global_position += step
 	mounted = false
 	_got_off = true
+	Audio.loop("sled_loop", 0.0)
+	Audio.play("whoosh", 1.1, -12.0)
 	mounted_changed.emit(false)
 
 
@@ -393,12 +396,14 @@ func _build_model() -> Node3D:
 	KitProps.crate(b, KitMesh.xf(Vector3(0.1, 0.585, 1.02), Vector3(0, 8, 0)), Vector3(0.42, 0.3, 0.36), "paint:crate")
 	# Saddle, handlebar, grips, dash.
 	b.box("rubber", Vector3(0.48, 0.11, 0.66), KitMesh.xf(Vector3(0, 0.75, 0.35)))
-	b.rod("dark_steel", Vector3(0, 0.6, -0.42), Vector3(0, 1.02, -0.62), 0.035)
-	b.rod("dark_steel", Vector3(-0.4, 1.04, -0.62), Vector3(0.4, 1.04, -0.62), 0.03)
-	for sx: float in [-0.36, 0.36]:
-		b.cyl("rubber", 0.045, 0.14, KitMesh.xf(Vector3(sx - 0.07 * signf(sx), 1.04, -0.62), Vector3(0, 0, 90)))
-	b.box("dark_steel", Vector3(0.26, 0.1, 0.14), KitMesh.xf(Vector3(0, 0.98, -0.58), Vector3(-30, 0, 0)))
-	b.box("trim:cool", Vector3(0.18, 0.012, 0.06), KitMesh.xf(Vector3(0, 1.03, -0.6), Vector3(-30, 0, 0)), 0.003)
+	# The bar stands where Lumi's hands are when he rides (measured, tools/robot_film.gd): it stood
+	# 20 cm too far forward and he held on to nothing.
+	b.rod("dark_steel", Vector3(0, 0.6, -0.56), Vector3(0, 1.04, -0.42), 0.035)
+	b.rod("dark_steel", Vector3(-0.5, 1.07, -0.41), Vector3(0.5, 1.07, -0.41), 0.03)
+	for sx: float in [-0.43, 0.43]:
+		b.cyl("rubber", 0.045, 0.14, KitMesh.xf(Vector3(sx - 0.07 * signf(sx), 1.07, -0.41), Vector3(0, 0, 90)))
+	b.box("dark_steel", Vector3(0.26, 0.1, 0.14), KitMesh.xf(Vector3(0, 1.01, -0.42), Vector3(-30, 0, 0)))
+	b.box("trim:cool", Vector3(0.18, 0.012, 0.06), KitMesh.xf(Vector3(0, 1.06, -0.44), Vector3(-30, 0, 0)), 0.003)
 	# Lights: warm headlamp lens, red tail lights.
 	b.box("dark_steel", Vector3(0.38, 0.14, 0.08), KitMesh.xf(Vector3(0, 0.5, -1.42)))
 	b.box("trim:warm", Vector3(0.3, 0.08, 0.02), KitMesh.xf(Vector3(0, 0.5, -1.465)), 0.006)

@@ -123,7 +123,14 @@ static func is_home(planet: String, site: int) -> bool:
 
 ## Hubs on the main path (the start hub included).
 static func main_total(planet: String) -> int:
-	return mini(int(defaults(planet).get("main_path", 6)), maxi(entries(planet).size(), 1))
+	# One number of defaults(), read without copying and merging the rest of it: is_main() asks for
+	# every base, the objective card several times a second.
+	var most: int = 6
+	for p: String in ["_default", planet]:
+		var d: Variant = planet_data(p).get("hub_defaults", {})
+		if d is Dictionary:
+			most = int((d as Dictionary).get("main_path", most))
+	return mini(most, maxi(entries(planet).size(), 1))
 
 
 static func is_main(planet: String, site: int) -> bool:

@@ -223,6 +223,24 @@ func _on_built(i: int, p: SitePrefab) -> void:
 		print("[sites] hub %d built: power %d ms, footprints %d ms" % [i, t1 - t0, Time.get_ticks_msec() - t1])
 	_probe_footprints.call_deferred(i, p)
 	site_built.emit(i, p)
+	_let_lumi_out(p)
+	p.rebuilt.connect(_let_lumi_out.bind(p))  # and after every level it goes up
+
+
+## [bughunt] A base builds its new level where it stands, also round Lumi.
+func _let_lumi_out(p: SitePrefab) -> void:
+	if not is_inside_tree() or not is_instance_valid(focus_node):
+		return
+	for k: int in 3:  # its colliders are in the physics space a frame later
+		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
+	var lumi: Patch = focus_node as Patch if is_instance_valid(focus_node) else null
+	while lumi != null and lumi.cine_hold:  # not in the middle of a scene
+		await get_tree().process_frame
+		lumi = focus_node as Patch if is_inside_tree() and is_instance_valid(focus_node) else null
+	if lumi != null and is_instance_valid(p) and lumi.global_position.distance_to(p.global_position) < p.size_m:
+		lumi.step_out_of_buildings()
 
 
 ## Probe offsets inside a 10 m cell: the centre and six points 4 m out.

@@ -61,6 +61,7 @@ static func entries() -> Array[Dictionary]:
 	for s: Dictionary in Economy.read_json("res://data/shards.json").get("shards", []):
 		var e: Dictionary = (c.get("shards", {}).get(str(s["id"]), {}) as Dictionary).duplicate()
 		e["hint"] = TranslationServer.translate("Somewhere under the trash.")
+		e["desc"] = TranslationServer.translate(str(e.get("desc", ""))) + "\n\n" + TranslationServer.translate(str(s.get("body", "")))
 		_add("shards", str(s["id"]), TranslationServer.translate(str(s.get("title", s["id"]))), e)
 	var seen: Dictionary = {}
 	var lms: Array = Economy.landmarks.duplicate()
@@ -164,10 +165,14 @@ static func count(cat: String = "*") -> int:
 	return n
 
 
+## A category nothing unlocks (data/codex.json "hide") counts only once a save holds a page of it, as
+## the screen lists it.
 static func total(cat: String = "*") -> int:
+	var out: Array = categories().filter(func(c: Dictionary) -> bool: return bool(c.get("hide", false)) and count(str(c["id"])) == 0) \
+		.map(func(c: Dictionary) -> String: return str(c["id"]))
 	var n: int = 0
 	for e: Dictionary in shown():
-		if cat == "*" or e["cat"] == cat:
+		if (cat == "*" or e["cat"] == cat) and not e["cat"] in out:
 			n += 1
 	return n
 
@@ -202,13 +207,16 @@ static func scan(world: Node = null) -> Array[String]:
 	for id: String in Economy.robot_order:
 		if GameState.flags.has("tier_" + id) and unlock("robots:" + id):
 			out.append("robots:" + id)
+	if Homeward.answered():  # a quit right after the answer, or a save older than these pages (story/cradle_answers.gd)
+		unlock("homeward:charter")
+		unlock("homeward:buried_worlds")
 	if world == null:
 		return out
 	var fleet: Variant = world.get("fleet")
 	if fleet is Fleet:
-		for r: Robot in (fleet as Fleet).robots():
-			if unlock("robots:" + r.type_id):
-				out.append("robots:" + r.type_id)
+		for id: String in Economy.robot_order:  # count(): the globe's robots are records, not nodes
+			if not is_unlocked("robots:" + id) and (fleet as Fleet).count(id) > 0 and unlock("robots:" + id):
+				out.append("robots:" + id)
 	var garden: Variant = world.get("garden")
 	if garden is Garden:
 		var g: Garden = garden
@@ -224,12 +232,33 @@ static func scan(world: Node = null) -> Array[String]:
 	if patch is Node3D and field is HexField:
 		var p: Vector3 = (patch as Node3D).global_position
 		for l: Dictionary in (field as HexField).landmarks:
+			var key: String = "landmarks:" + str(l["model"])
+			if is_unlocked(key):
+				continue
 			var lp: Variant = l.get("pos")
-			if lp is Vector3 and OrbitUp.ground_dist(p, lp as Vector3) < LANDMARK_RANGE:  # [orbB] along the ground
-				var key: String = "landmarks:" + str(l["model"])
-				if unlock(key):
-					out.append(key)
+			var near: bool = lp is Vector3 and OrbitUp.ground_dist(p, lp as Vector3) < LANDMARK_RANGE  # [orbB] along the ground
+			# A stove or a barrel goes with the trash of its hex, for good: it counts as seen then.
+			if (near or _went_with_trash(field, l)) and unlock(key):
+				out.append(key)
+		if _all_clean(world):  # crews can finish a planet far from Lumi: nothing of it is left to see
+			for d: Dictionary in field.get("landmark_defs"):
+				if Economy.landmark_is_junk(str(d["id"])) and unlock("landmarks:" + str(d["id"])):
+					out.append("landmarks:" + str(d["id"]))
 	return out
+
+
+static func _went_with_trash(field: HexField, l: Dictionary) -> bool:
+	return bool(l.get("junk", false)) and bool(l.get("gone", false)) and field.is_clean(int(l["hex"]))
+
+
+## Every base's land on this planet is clean.
+static func _all_clean(world: Node) -> bool:
+	var so: SliceOrbit = world.get("orbit") as SliceOrbit
+	var sm: SiteManager = so.globe.site_manager if so and so.globe else null
+	if sm == null or not sm.all_regions_count():
+		return false
+	var c: Vector2i = sm.live_counts()
+	return c.y > 0 and c.x >= c.y
 
 
 # --- Curiosities (easter eggs, data/eggs.json) ------------------------------------------

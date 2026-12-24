@@ -15,7 +15,12 @@ var _old: Array
 ## The mail round as far as the forest asks it.
 class Mail extends Node3D:
 	var ready_: bool = false
+	var left_out: bool = false
 	var lane: RefCounted
+	var to_go: int = 0
+
+	func steps_to(_id: String) -> int:
+		return to_go
 
 
 func before_each() -> void:
@@ -153,3 +158,22 @@ func test_a_way_over_the_sea_knows_where_one_is_on_it() -> void:
 	assert_almost_eq(way.nearest_m(way.at(0.0)), 0.0, 0.01)
 	assert_almost_eq(way.nearest_m(way.at(way.length_m())), way.length_m(), 0.01)
 	assert_lt(way.off_m(way.at(way.length_m() * 0.5)), GlobeSpec.HEX_M)
+
+
+func test_the_boat_is_the_songs_while_the_card_is_back_there() -> void:
+	var run := _run()
+	run.mail = autofree(Mail.new())
+	run.ready_ = true
+	GameState.stats[Run.LOAD_STEP] = 1
+	assert_eq(run.boat_stop(), int(run.cfg["quay"]))
+	run.mail.to_go = 3  # a save from before the song, its forest half planted
+	assert_eq(run.boat_stop(), -1)
+
+
+func test_without_a_mail_round_the_forest_is_left_out_too() -> void:
+	var run := _run()
+	run.mail = autofree(Mail.new())
+	run.mail.left_out = true
+	run._process(1.0)
+	for d: Dictionary in _steps():
+		assert_gte(int(GameState.stats.get(d["key"], 0)), int(d["target"]), d["id"])

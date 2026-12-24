@@ -11,6 +11,7 @@ extends Node3D
 ## tw_grove_load, tw_grove_1 to 5 and tw_grove_quay.
 
 const Props := preload("res://planet/planets/tidewell/grove_props.gd")
+const MailRun := preload("res://planet/planets/tidewell/mail_run.gd")
 const MailProps := preload("res://planet/planets/tidewell/mail_props.gd")
 const Words := preload("res://planet/planets/tidewell/grove_words.gd")
 const SeaWay := preload("res://planet/planets/tidewell/sea_way.gd")
@@ -26,6 +27,7 @@ var cfg: Dictionary = {}
 var ready_: bool = false
 var mail: Node3D                 # mail_run.gd
 var _state: Dictionary = {}
+var _leaves: float = 0.0  # how near a planted islet is, 0 to 1
 var _things: Dictionary = {}     # "islet:spot", "quay" -> Node3D
 var _way: SeaWay
 var _way_to: int = -2            # the islet the way leads to; islets().size(): the quay
@@ -41,8 +43,24 @@ func _init() -> void:
 	cfg = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 
 
+## By an islet that is planted, its leaves are heard.
+func _air(delta: float) -> void:
+	var want: float = 0.0
+	var here: Vector3 = mail.boat.lumi.global_position
+	for i: int in mini(islet_now(), count()):
+		var at: Vector3 = mail.lane.grid.centers[int(_state["islets"][i]["cells"][0])]
+		want = maxf(want, 1.0 - smoothstep(12.0, 45.0, at.angle_to(here) * here.length()))
+	_leaves = move_toward(_leaves, want, delta * 0.5)
+	Audio.loop("tw_grove_air", _leaves)
+
+
+func _exit_tree() -> void:
+	Audio.loop("tw_grove_air", 0.0)
+
+
 func _process(delta: float) -> void:
 	if ready_:
+		_air(delta)
 		_root_t -= delta
 		if _root_t <= 0.0:
 			_root_t = float(cfg["root_s"])
@@ -54,8 +72,8 @@ func _process(delta: float) -> void:
 	if GameState.flags.get(ANSWERED, false) and not GameState.flags.has(STATE):
 		_skip()  # an older save whose story is over: the mail round is not laid out either
 		return
-	if mail != null and not mail.ready_ and not mail.is_processing():
-		_skip()  # no way over this sea, so no boat either
+	if mail != null and mail.left_out:
+		_skip()
 		return
 	if mail == null or not mail.ready_:
 		return
@@ -97,9 +115,10 @@ func over() -> bool:
 	return int(GameState.stats.get(QUAY_STEP, 0)) > 0
 
 
-## Whether the boat belongs to this round now (the mail round then lets it wait at the quay).
+## Whether the boat belongs to this round now (the mail round then lets it wait at the quay). A save
+## from before the song may have this round half done while the card is back at an earlier chapter.
 func active() -> bool:
-	return ready_ and not over()
+	return ready_ and not over() and mail.steps_to(LOAD_STEP) <= 0
 
 
 ## See mail_run.gd, parts.
@@ -125,6 +144,7 @@ func _skip() -> void:
 	for i: int in count():
 		GameState.stats[key_of(i)] = spots_of(i)
 	GameState.stats[QUAY_STEP] = 1
+	MailRun.pass_by(get_parent())
 	set_process(false)
 
 
@@ -372,7 +392,7 @@ func _use(i: int, k: int) -> void:
 	if find:
 		_found(i)
 	else:
-		Audio.play("sweep", 1.1, -3.0)
+		Audio.play("tw_grove_plant")
 		_rise(n, 0.2, 0.7)
 	if islet_now() > i:
 		_grow_up(i)
@@ -387,7 +407,7 @@ func _rise(n: Node3D, from: float, time: float) -> void:
 ## The islet is planted: its young trees shoot up into a stand each, one after another.
 func _grow_up(i: int) -> void:
 	EventBus.toast.emit(Words.done(_find(i)), "story")
-	Audio.play("ding", 0.7, -5.0)
+	Audio.play("tw_grove_grow")
 	for k: int in _spots(i).size() - 1:
 		var id: String = "%d:%d" % [i, k]
 		if _things.has(id):
@@ -397,9 +417,10 @@ func _grow_up(i: int) -> void:
 
 func _found(i: int) -> void:
 	match _find(i):
-		"chair", "sign": Audio.play("thud", 1.1, -5.0)
-		"kettle": Audio.play("whoosh", 1.4, -8.0)
-		_: Audio.play("sweep", 0.8, -3.0)
+		"chair", "sign": Audio.play("tw_grove_find_wood")
+		"kettle": Audio.play("tw_grove_find_tin")
+		"turtle": Audio.play("tw_grove_turtle")
+		_: Audio.play("tw_grove_hat")
 	var viewer: DocumentView = get_parent().get("doc_view") as DocumentView
 	if viewer == null:
 		return
@@ -456,14 +477,15 @@ func _quay_words() -> String:
 func _use_quay() -> void:
 	if not loaded():
 		GameState.stats[LOAD_STEP] = 1
-		Audio.play("thud", 0.9, -4.0)
+		Audio.play("tw_grove_load")
 		_dress_boat()
 	elif islet_now() >= count() and not over():
 		GameState.stats[QUAY_STEP] = 1
-		Audio.play("gull", 1.0, -6.0)
+		Audio.play("tw_grove_hat")
 		EventBus.toast.emit(tr("Mr. Haddow's hat hangs on the quay. A gull is already looking at it."), "story")
 		_dress_boat()
-		mail.go_ashore()
+		if mail.boat.aboard:  # on foot already: it would throw him off the next time he takes the wheel
+			mail.go_ashore()
 	_dress_quay()
 
 
@@ -497,8 +519,8 @@ func _wash(c: int) -> void:
 # --- The way over the sea ---------------------------------------------------------------------------
 
 func _tend_way() -> void:
-	if not mail.boat.aboard or not loaded() or over():
-		if _floats != null and not mail.boat.aboard:
+	if not mail.boat.aboard or not loaded() or not active():
+		if _floats != null:
 			_floats.visible = false
 		return
 	var to: int = islet_now()

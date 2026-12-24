@@ -19,6 +19,8 @@ var _yaw: float = -0.45
 var _yaw_vel: float = 0.0
 var _idle: float = 0.0
 var _drag: bool = false
+var _held: bool = false  # the player turned him: leave him that way until the next part of the body
+var _turn: Tween
 var _beam_t: float = -1.0
 var _junk_meshes: Array[Mesh] = []
 
@@ -27,6 +29,7 @@ func _init(px: Vector2i = Vector2i(640, 640)) -> void:
 	stretch = true
 	custom_minimum_size = Vector2(px) * 0.5
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_default_cursor_shape = Control.CURSOR_DRAG
 	focus_mode = Control.FOCUS_NONE
 	_vp = SubViewport.new()
 	_vp.own_world_3d = true
@@ -108,6 +111,58 @@ func show_style(style: Dictionary) -> void:
 		LumiStyle.apply(model, style)
 
 
+## Look at a part of him: 0 the whole robot, towards 1 the face. He turns to the front with it, so
+## what you try on is never on the far side.
+func look_at_part(z: float) -> void:
+	_held = false
+	_glide(z)
+
+
+## Something new was tried on: bring him round if he faces away.
+func show_front() -> void:
+	_idle = 0.0
+	if not _held and absf(angle_difference(_yaw, FRONT)) > 0.9:
+		_glide(zoom)
+
+
+const FRONT: float = -0.45
+
+
+func _glide(z: float) -> void:
+	_idle = 0.0
+	_yaw_vel = 0.0
+	if _turn:
+		_turn.kill()
+	var to := _yaw + angle_difference(_yaw, FRONT)
+	if Settings.reduced_motion or not is_inside_tree():
+		_yaw = to
+		set_zoom(z)
+		return
+	_turn = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_turn.tween_property(self, "_yaw", to, 0.35)
+	_turn.tween_method(set_zoom, zoom, z, 0.35)
+
+
+## He likes it: one small hop.
+func celebrate() -> void:
+	show_front()
+	if model == null or Settings.reduced_motion:
+		return
+	model.hop(0.6)
+	var tw := create_tween()
+	tw.tween_property(_pivot, "position:y", 0.13, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_pivot, "position:y", 0.0, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func() -> void: model.land(0.3))
+
+
+## The player takes over: stop turning him ourselves.
+func _take() -> void:
+	_held = true
+	_idle = 0.0
+	if _turn:
+		_turn.kill()
+
+
 ## Fire the pickup laser at a piece of junk in front of Lumi (pulls it into the chest hopper).
 func demo_beam() -> void:
 	if model == null or _fx == null or material != null:
@@ -142,12 +197,14 @@ func _gui_input(event: InputEvent) -> void:
 		var mb: InputEventMouseButton = event
 		if mb.button_index == MOUSE_BUTTON_LEFT:
 			_drag = mb.pressed
-			_idle = 0.0
+			_take()
 			accept_event()
 		elif mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_take()
 			set_zoom(zoom + 0.08)
 			accept_event()
 		elif mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_take()
 			set_zoom(zoom - 0.08)
 			accept_event()
 	elif event is InputEventMouseMotion and _drag:
@@ -163,10 +220,12 @@ func _process(delta: float) -> void:
 	# Right stick turns, triggers zoom (the builder's left stick moves focus).
 	var rx: float = Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_X)
 	if absf(rx) > 0.2:
+		_take()
 		_yaw += rx * delta * 2.6
 		_idle = 0.0
 	var zt: float = Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_LEFT)
 	if absf(zt) > 0.15:
+		_take()
 		set_zoom(zoom + zt * delta * 1.2)
 	_idle += delta
 	if not _drag and not Settings.reduced_motion:
