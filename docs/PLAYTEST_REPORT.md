@@ -29,7 +29,7 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 | Ended by force 5 s after a save, just after a paid robot had rolled out | All three robots are there. 2 seconds of play were gone |
 | Ended by force 8 s after a save, just after buying an upgrade | The game is as it was at that save: the upgrade is gone and its 60 cubes are back. 4 seconds of play were gone |
 | Ended by force on the sled, 4 s after a save | Everything is there, the sled stands beside Lumi. 2 seconds of play were gone |
-| Ended by force in the middle of play, 42 s after a save (as in Task Manager) | The game is as it was at that save. 30 seconds of play were gone, with an upgrade bought and 862 cubes earned in them |
+| Ended by force in the middle of play, 42 s after a save (as in Task Manager) | The game is as it was at that save. 30 seconds of play were gone, with an upgrade bought in them; 862 cubes less than before the end |
 | **Alt+F4** | **Open question.** The message Windows makes of Alt+F4 was sent to the window. 40 s later the game was still running and had not saved. Whether the message arrived is not known, and a real Alt+F4 needs a person or the unlocked screen. A test at the title follows |
 | Windows shutdown | The two messages of a shutdown were sent: the game wrote no save, the last one was 42 s old. The save on disk was whole. Whether it opens is not checked yet, the test ran out of memory (336 MB free) |
 | Closed with the X with a bale in hand | Not judged yet, it was this start that stood still |
@@ -43,7 +43,7 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 | 3. Frame rate on Low | After step 2 |
 | 4. The two open results of `team/playtest-saves` | **The test files are done, all passed.** The two real windows are still open, they need the screen too |
 
-**Your repairs in e773cdc33, tested on Windows without a window** (23:35 to 00:01, own user folder per run). The save tests, your own changed tests, and the tests this laptop had written for the same places before your commit came:
+**Your repairs in e773cdc33, tested on Windows without a window** (23:35 to 00:28, own user folder per run). The save tests, your own changed tests, and the tests this laptop had written for the same places before your commit came:
 
 | Place | Your tests | This laptop's tests |
 |---|---|---|
@@ -52,11 +52,14 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 | Skating round | passed | 4 of 6. **Every round ends, and a stuck save goes on by itself.** The two failures are one small error, see below |
 | Heat pipe and snow marker, quit on the last piece | passed | 6 of 6 |
 | Crane, quit while a ring settles | passed | 2 of 3. A new save counts the ring. **A save that is already stuck is not freed** |
-| Train, camera robot | passed | train: still to run |
+| Train | passed | 3 of 4. **The wagon does not couple in front any more, can still be fetched, and a stuck save is freed.** The player is not told why it does not couple |
+| Camera robot, films under Juno's pages | passed | |
+| Block on Rime taken back while it sinks (not in your commit) | | 1 of 2: the block still stays invisible. Small, nobody gets stuck |
 
 - **Small error when a skating round ends** (`tales/lake.gd`): `_drop_line` removes the lines of the round, but `_under` can still name one of them. `_physics_process` then looks up `_lines[_under]`, which is gone. By the code that is one error in the log and one frame without the skates' tick; the next frame is right again. Repair: in `_drop_line`, `if key == _under: _under = ""`.
 - **Crane:** a save made by an older version in which the ring is down but was never counted stays as it is. Only testers can have one, and it is very rare. This laptop's repair for it was to load the state "done" as "wind" in `from_state`, so that the ring is set down once more.
-- Nothing is built here for either of them.
+- **Train:** a gentle touch in front is silent now. The line "Set the points, then back up to the wagon." exists already and would fit there.
+- Nothing is built here for any of these.
 
 **Step 4 in numbers** (`team/playtest-saves`, 84f347ce9, tests run on 4f152d44b, after which only the pull request text changed): 250 of 250 tests in 29 files. 19 save test files 206 of 206, the 10 open files 44 of 44. `test_old_saves` is 8 of 8 now. `test_bughunt_decor_spots` failed once (1 of 2) because of an old imported model in this laptop's copy, and passes 2 of 2 after importing it again. The text is `docs/playtest/pr_saves.md`.
 
