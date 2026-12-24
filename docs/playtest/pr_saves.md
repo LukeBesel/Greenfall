@@ -1,7 +1,7 @@
 # Pull request text: team/playtest-saves
 
-**IN PROGRESS, do not merge yet.** The save tests pass on the state merged with team/lead 4d873be9. Three of the other test
-files failed in a run during which the laptop slept; they are queued to run on team/lead's code and on this branch.
+**IN PROGRESS, do not merge yet.** The branch is merged with team/lead f4181369 (merge commit 820e8f33a) and nothing has run on that state yet.
+All numbers below are from the states before it, and are named with their commit. The runs for the new state are queued.
 
 ---
 
@@ -28,14 +28,14 @@ Requested by Lucas (job 6 of docs/PLAYTEST_TASKS.md).
 - On ded14347, other files that passed whole: beat 16, bloom_closed_release 2, bughunt_beetle_pay 5, bughunt_codex_text 4, bughunt_decor_lumi 1, bughunt_decor_sled 2, bughunt_ending_mouse 5, bughunt_garden_mode 8, bughunt_keys 16.
 - On 1a8f5f46, before that merge: flat_import 6/6, cradle_mode 15/15, profile_rewards 10/10, orbit_save 5/5, garden_save 8/8, homeward 42/42, remote_progress 37/37, events_save 3/3, orbit_migrate 3/3, crew_ride 25/25.
 
-**Failed, not explained for certain yet** (ded14347)
+**Failed, not explained for certain yet** (ded14347). These runs used the shared user folder of the laptop, so a setting left behind by an earlier test is possible too; the queued runs have a folder of their own.
 - bughunt_ending_play 4 of 8 and bughunt_decor_spots 1 of 2. The laptop slept during that run: single frames took 9 and 35 minutes. Both files wait by the clock and play with saving switched off. They have not run on team/lead's code yet, so it is not proven that the sleep is the cause.
 - bughunt_decor_robots 5 of 6: an engine message about an imported model (old_drill_press, "invalid UID"), counted by GUT as an error.
 - old_saves 7 of 8 on 1a8f5f46 (`test_version_1_flat`): the same kind of message about another model (dirty_football). On team/lead's own code (845c0f41) in the same working copy the same test fails with the same message; the time limit then cut that run off.
 
 **UNTESTED**
-- 6 of the other files that use saves were cut off or not reached (bughunt_levels_crew, bughunt_loader_fail, bughunt_telescope_open, cine_keys, climate_upgrades, core_beat_overlay), and 18 more are queued. old_saves has not run on the merged state.
-- The fixed game in two real windows: the laptop's screen was locked, so it was not started.
+- 6 of the other files that use saves were cut off or not reached (bughunt_levels_crew, bughunt_loader_fail, bughunt_telescope_open, cine_keys, climate_upgrades, core_beat_overlay), and 18 more are queued. None of these, and not old_saves, has a result on the merged state.
+- The fixed game in two real windows: the laptop's screen was locked, so it was not started. It will be done by hand.
 - The question with a controller, macOS, Steam Cloud, and a very large save.
 - Known limits: no screen lists the copies, so an unchosen game can only be brought back by hand (docs/ARCHITECTURE.md says how). An older version of the game running beside this one still writes over its save. Two windows that write in the same few milliseconds share one temporary file name; that moment is not closed.
 
