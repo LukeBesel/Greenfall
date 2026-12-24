@@ -328,7 +328,7 @@ func _refresh_order_sign() -> void:
 		_order_sign.name = "Assembly"
 		_order_sign.font_size = 48
 		_order_sign.pixel_size = 0.004
-		_order_sign.outline_size = 12
+		_order_sign.outline_size = 22
 		_order_sign.outline_modulate = Color("#092130")
 		_order_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		# Beside the roof badge, from whichever side it is read: across it neither could be read, and
