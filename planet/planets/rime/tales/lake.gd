@@ -138,6 +138,9 @@ func _catch_up() -> void:
 		for k: int in ls.size():
 			if r == int(state["round"]) or k == right:
 				_add_line("read_%d:%d" % [r + 1, k], ls[k], READ_NEED, r < int(state["round"]))
+	var open: String = _right_line("rime_lake_4", Vector2.ZERO)
+	if open != "" and (_lines[open] as Lines.Line).is_done():  # a save whose round did not end when it should have
+		_ends("rime_lake_4", open, (_lines[open] as Lines.Line).points[0])
 
 
 func _add_line(key: String, l: Lines.Line, need: float, whole: bool) -> void:
@@ -343,6 +346,8 @@ func _mark_line(key: String) -> void:
 
 
 func _drop_line(key: String) -> void:
+	if key == _under:
+		_under = ""
 	_lines.erase(key)
 	(state["cut"] as Dictionary).erase(key)
 	if _marks.has(key):
@@ -541,7 +546,8 @@ func _carve(id: String, prefix: String, a: Vector2, b: Vector2, speed: float) ->
 		_count_lines(id)
 		if id == "rime_lake_5":
 			_ring_crossings()
-		_ends(id, best_key, b)
+		# (the reading's lines start side by side: the last cut of the right one may come with more cut of another)
+		_ends(id, _right_line(id, b) if id == "rime_lake_4" else best_key, b)
 		return
 	if (_lines[best_key] as Lines.Line).done[_under_i] == 1:
 		return
