@@ -1,7 +1,8 @@
 # Pull request text: team/playtest-saves
 
-**IN PROGRESS, do not merge yet.** The branch is merged with team/lead f4181369 (merge commit 820e8f33a) and nothing has run on that state yet.
-All numbers below are from the states before it, and are named with their commit. The runs for the new state are queued.
+**IN PROGRESS, do not merge yet.** The branch is merged with team/lead f4181369. On that state (cd5af7af0) nearly every test that writes a save failed on Windows, 0 of 25 in test_save_two_games:
+since c4f8c5804 on team/lead, `write_dict()` still held the new file open when it renamed it, and Windows refuses that. team/lead has the same fault without this branch. All results of cd5af7af0 that need a save are void.
+The line `back.close()` before the renames is in this branch now, the same line as in team/playtest-fix-save-windows. The tests are queued again; the numbers below are from the states before that merge, named with their commit.
 
 ---
 

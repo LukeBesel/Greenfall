@@ -1027,6 +1027,7 @@ static func write_dict(path: String, d: Dictionary, guard: bool = false) -> bool
 		back = null
 		DirAccess.remove_absolute(tmp)
 		return false
+	back.close()  # Windows does not rename a file that is still open
 	back = null
 	if guard and changed_outside(path):
 		DirAccess.remove_absolute(tmp)
