@@ -288,6 +288,33 @@ func test_j_g_and_tab_do_nothing_under_the_pause_menu() -> void:
 	_nothing_up("after the pause menu")
 
 
+## The Robots page is the one page that does not count as a screen, so Start (or a lost controller)
+## opened the pause menu under Juno's tabs.
+func test_the_pause_menu_over_the_robots_shuts_juno() -> void:
+	_everything()
+	var pm: PauseMenu = _world.get("pause_menu")
+	for how: String in ["Start", "a lost controller"]:
+		await _close_all()
+		assert_true(_hub().open("robots"))
+		await _ticks(6)
+		assert_eq(_hub().page, "robots")
+		if how == "Start":
+			await _pad(JOY_BUTTON_START)
+		else:
+			Settings.pad_lost.emit()
+			await _ticks(4)
+		assert_true(pm.is_open and get_tree().paused, "%s opens the pause menu" % how)
+		assert_false(_hub().is_open or _hub()._bar.visible, "%s: Juno's tabs are gone" % how)
+		await _pull(JOY_AXIS_TRIGGER_RIGHT)
+		assert_true(pm.is_open and get_tree().paused, "%s: a trigger turns no page over the menu" % how)
+		assert_eq(_hub().page, "", how)
+		await _pad(JOY_BUTTON_B)
+		await _ticks(4)
+		assert_false(pm.is_open, "%s: B closes the menu" % how)
+		_nothing_up("pause over the robots, %s" % how)
+	await _close_all()
+
+
 func test_the_goals_over_the_tv_keep_lumi_still() -> void:
 	await _close_all()
 	_everything()
