@@ -423,6 +423,7 @@ func test_shop_canopies_share_one_batch_and_leave_the_following_props_in_place()
 			var out := Vector3.FORWARD.rotated(Vector3.UP, PI * 0.5 * profile)
 			var al := out.cross(Vector3.UP)
 			d._deco = StreetDressing.Geo.new()
+			d._cur = d  # an awning's board for the camera hangs here
 			d._rng.seed = seed_v
 			d._awning(Vector3.ZERO, al, out, width, StreetDressing.AWNING[0], profile)
 			assert_eq(d._rng.state, rng.state, "the following dress and colliders keep their positions")
