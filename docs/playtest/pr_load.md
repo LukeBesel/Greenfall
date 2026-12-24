@@ -3,6 +3,9 @@ Requested by Lucas (job 3 of docs/PLAYTEST_TASKS.md)
 **In progress, UNTESTED. Please don't merge yet.** The state that is here now has not run at all: no test, no start, no timing. The numbers
 below are from earlier states of this branch.
 
+Paused on 23 December: the game is in its final test and speed work waits. Before it goes on, `team/lead` `f4181369` has to be merged
+(two conflicts: `story/space_stage.gd` and `ui/profile_picker.gd`).
+
 ## What was wrong
 
 On the Windows laptop, on Low, the title came after about 40 s and New Game took 43 to 49 s more.
