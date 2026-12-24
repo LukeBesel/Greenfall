@@ -307,6 +307,10 @@ job_walk_radio_clean() {
 	run walk_radio_clean -- --fresh --orbit --no-intro --walk-radio --walk-radio-clean --save-dir=check_exit_radioc_$$
 }
 
+job_walk_radio_noscoop() {
+	run walk_radio_noscoop -- --fresh --orbit --no-intro --walk-radio --walk-radio-noscoop --save-dir=check_exit_radion_$$
+}
+
 job_walk_radio_old() {
 	run walk_radio_old -- --fresh --orbit --no-intro --walk-radio --walk-radio-old --save-dir=check_exit_radioo_$$
 }

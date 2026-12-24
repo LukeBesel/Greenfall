@@ -20,6 +20,7 @@ extends RefCounted
 ## still lies there after Continue, and Lumi drives into it.
 ## --walk-radio-clean: the same save, but the hex comes clean without Lumi (a robot, the 95% sweep):
 ## the CD is given all the same.
+## --walk-radio-noscoop: nobody scoops anything (an old save with its base all clean): it is given.
 ## --walk-radio-shots=/abs/dir (rendered) saves frames: the CD lying, the card, the radio open.
 ## --walk-radio[=S] (after S s, default 8): prints [walk-radio] lines, exit 1 on a failure.
 ## tools/check_exit.sh runs it.
@@ -57,6 +58,12 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	_check(not _picker().is_open, "before the CD the radio key opens nothing")
 	await _landing_radio()
 
+	if DevHooks.has("walk-radio-noscoop"):
+		Tunes.st()["first_s"] = 2.0 * float(Tunes.first_cd_cfg()["after_s"]) - 1.0
+		await tree.create_timer(3.0).timeout
+		_check(Tunes.first_cd_found() and Tunes.now_playing() == song, "no trash scooped for as long again: the CD is given ('%s' plays)" % Tunes.now_playing())
+		_done()
+		return
 	if DevHooks.has("walk-radio-clean") or DevHooks.has("walk-radio-old"):
 		await _old_save(song)
 		return

@@ -254,12 +254,18 @@ func _place_first() -> void:
 		_first_wait = true
 		return
 	if world.field.is_clean(hid):  # its hex came clean: given, never lost
-		pending().erase(key)
-		if Tunes.find_first_cd():
-			Audio.play("find_rare", 1.0, -6.0)  # [finds]
-			_show_card(Tunes.first_cd_text(song))
+		_give_first()
 		return
 	_show(key, hid, false)
+
+
+func _give_first() -> void:
+	_first_wait = false
+	pending().erase(FIRST_KEY + Tunes.first_cd_id())
+	Tunes.st().erase("first_s")
+	if Tunes.find_first_cd():
+		Audio.play("find_rare", 1.0, -6.0)  # [finds]
+		_show_card(Tunes.first_cd_text(Tunes.first_cd_id()))
 
 
 ## Lumi scooped a piece of trash: once its time has come, the first CD lay under it.
@@ -544,6 +550,8 @@ func _process(delta: float) -> void:
 		_reveal_card()
 	if _first_wait and not Tunes.first_cd_found():
 		Tunes.st()["first_s"] = first_s() + step
+		if first_s() >= 2.0 * float(Tunes.first_cd_cfg().get("after_s", 0.0)):  # no scoop here for as long again
+			_give_first()  # (an old save with the base all clean): given, never lost
 	_last_t -= 0.12
 	if _first_done and _last_t <= 0.0:
 		_last_t = 5.0
