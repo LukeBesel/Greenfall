@@ -1,8 +1,8 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 13:53: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
+**Newest, 24 December 13:59: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
 
-**Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. They start at f71a4071d.
+**Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. They start at f71a4071d. For merging: `two-hints` and your `team/robot-lamp` each add a test at the same place in `tests/test_guide_clarity.gd`; keep both. All other pairs of our repairs and your seven newest branches merge without a conflict.
 
 ## For the next test on this laptop (lead, 22 December 2026)
 
@@ -111,8 +111,8 @@ Exactly `8d898c5f0`, built once with `tools/make_builds.sh` (18 minutes, no fail
 
 1. **Esc does nothing while the mouse rests on a button that shows a hint.** Seen four times at the workbench, always right after buying something with the mouse: the button turns grey, its hint appears under the resting mouse, and Esc only takes the hint away. Pressing it again and again did not close the page. Moving the mouse, Tab or the Close button work. *Cause, by reading:* Godot still opens its own tooltip, drawn as nothing in `ui/ui_theme.gd:160`. On Esc Godot closes that and counts the press as used, before `_unhandled_input` in `ui/upgrades_screen.gd:629` sees it. **Repaired in `team/playtest-esc-under-hint`,** with a test that fails without it. Every page with hints that closes in `_unhandled_input` should have it: UNTESTED there.
 2. **Two hints lie on top of each other and can't be read** for a moment when the chest is full for the first time after buying the Baler: "Your chest is full. Press …" (`story/objectives.gd:3656`) and "Nothing here fits. Press …" (`core/pace.gd:303`). The card at the top right says the same, so the player still knows what to do. Picture: `docs/playtest/s8_two_hints.jpg`. **Repaired in `team/playtest-two-hints`,** with a test that fails without it.
-3. Walking backwards against a house wall puts the camera steeply above Lumi, with a ledge in the picture. Two steps away and it is right again.
-4. The chest can read "18 / 17" for a moment.
+3. Walking backwards against a house wall puts the camera steeply above Lumi, with a ledge in the picture. Two steps away and it is right again. *Looked up in the code: meant that way (`planet/sphere/sphere_cam.gd:108`), not a fault.*
+4. The chest can read "18 / 17" for a moment. *Also meant that way: the last piece may go over the limit (`player/compartment.gd:28`).*
 
 **UNTESTED on 8d898c5f0:** Medium and High, a change of the setting while playing, the late game's frame rate (Shift+F9), Alt+F4 in play, shutting Windows down with the game open, the way out (`-- --stuck-loader`). The last one works on `ce28a6d89`.
 
