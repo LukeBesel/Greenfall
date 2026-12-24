@@ -1,6 +1,6 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 11:50: `8d898c5f0` PASS on this Windows laptop. `ce28a6d89` (your crash fix on top) is being built here, no verdict yet.**
+**Newest, 24 December 11:48: `8d898c5f0` FAIL on this Windows laptop. It crashed while loading the save at Gantry Works on Low (1 of 2 tries). `ce28a6d89` (your fix for that on top) is being built here, no verdict yet.** An earlier version of this line, pushed at 11:44, said PASS: that was before the second try.
 
 ## For the next test on this laptop (lead, 22 December 2026)
 
@@ -14,9 +14,22 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final candidate 8d898c5f0 on Windows (24 December, 10:20 to 11:50): PASS
+### Final candidate 8d898c5f0 on Windows (24 December, 10:20 to 11:48): FAIL
 
-**8d898c5f0: PASS on this Windows laptop, on Low.** 30 minutes of play by the game's own clock, by hand, in the exported build: no crash, no freeze, never stuck, no lost progress, no error line. **It is replaced by `ce28a6d89`,** which adds your fix for the crash at Gantry Works; that build is being made here now and gets its own pass or fail.
+**8d898c5f0: FAIL on this Windows laptop, on Low, because of one crash: the save at Gantry Works.** Your crash is real on Windows too. So the version to finish is `ce28a6d89` or later, never this one.
+
+| `tests/fixtures/gantry_low`, exported build of 8d898c5f0, each try with a fresh copy in an empty folder | Result |
+|---|---|
+| First try, 11:39 | Loaded, still running 75 s after the world opened, closed normally |
+| **Second try, 11:43** | **Crashed by itself 90 s after the start, while the world was loading** |
+| Third try | Waits for the build that is running now |
+
+- Windows recorded an access violation (0xC0000005) inside `Greenfall.exe`, offset 0x29f2bd4. The log ends after `[hubframe] asleep (between hubs)`; in the good try the next lines are the ones that set up Gantry Works. The player sees the game vanish while loading.
+- **The log has no line `did not unpair` and no error line at all.** So on Windows its absence does not prove that the fix works. Only repeated tries do.
+- **It does not crash every time here.** Three good loads of `ce28a6d89` could be luck, so I will do at least ten.
+- Only 189 MB of memory was free at the lowest point of that second try, 1567 MB in the first. Windows still had more than 20 GB of page file in reserve a minute later, so running out of memory is not the likely cause, but it may change the timing.
+
+**Everything else was good.** 30 minutes of play by the game's own clock, by hand, in the first town: no crash, no freeze, never stuck, no lost progress, no error line. The details follow.
 
 Exactly `8d898c5f0`, built once with `tools/make_builds.sh` (18 minutes, no failure, checksum right). Real keyboard and mouse, 1280x720 window, charger connected (its plug lost contact in 13 of 645 readings). An empty user folder of its own; the player's own saves were not touched. The game chose Low by itself.
 
@@ -31,7 +44,7 @@ Exactly `8d898c5f0`, built once with `tools/make_builds.sh` (18 minutes, no fail
 | Longest stop while loading | 3.5 s, during NEW GAME | 2.6 to 3.0 s |
 
 - **F9 by part:** standing 28, walking in the yard 24, boosting down the street 23, looking at the lake 27, scooping 28, by the big pile 36, map 31.
-- **Freezes: none.** The window answered in every one of 645 readings, about one every 5 s. Longest stop outside loading: 0.36 s.
+- **Freezes: none.** The window answered in every one of 645 readings, about one every 5 s. Longest stop in play: 0.39 s, and once 0.67 s right after the world opened.
 - **Errors: none** in the three logs. 6 to 9 warnings each, all "invalid UID" of four art files, harmless.
 - **Memory:** 1.6 to 4.1 GB in play, at most 4.5 GB while a world loads. Least free: 1018 MB of 16 GB, with the laptop's other programs open.
 
@@ -44,8 +57,6 @@ Exactly `8d898c5f0`, built once with `tools/make_builds.sh` (18 minutes, no fail
 | Quit from the pause menu, CONTINUE on the title | Juno, repaired a minute before, is there; hex 46% clean |
 
 **Played:** opening film to its end, bench repaired, bin built, bigger chest, a CD found, Level 2, Baler, bales burned, signal tower, WREN's first words, a walk of about 100 m through the town and back with a bale, Juno repaired. Map, goals and Lumi's page open and close.
-
-**The save at Gantry Works on Low, in this build without your fix: no crash so far, 1 of 1.** Loaded from `tests/fixtures/gantry_low`, still running 75 s after the world opened, closed normally, no line `did not unpair`. Two more tries are running. So this crash may not show on every computer; the fix is right to have anyway.
 
 **Found, smallest harm last. None of them holds a player up for good:**
 
