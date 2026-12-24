@@ -1,0 +1,212 @@
+{
+  "_doc": "Late works: big things to buy when the money piles up on planets 2 to 5 (docs/LATE_WORKS.md, systems/late/late_works.gd). Never needed for the story, not in the 100%, no income, no timer. PRICES ARE HERE AND ONLY HERE: stages[].cost, in the planet's own money (the id is 'cubes' on every planet). opens.bases: how many of the planet's bases must be awake first ('main' = every base of its story, planet.json hub_defaults.main_path). lines: what WREN says once, in a quiet moment at the home base, when the works open. works: id, name, desc, model (planet/late/<planet>/<id>.gd), base (always 0, the home base), pos [x, z] in metres from the middle of its pad (x east, z south; the model's +Z looks at the pad), size [width, depth] of the ground it takes over, clear: more ground kept free of trash, as [x, z, width, depth] in the model's own metres, beauty: cameras of tools/walk_late_works.gd --late-works-beauty, in a work's own metres. needs: another work's stage that must stand first, board [x, z]: where its drawing board stands on the pad until the first stage is bought, sketch: the lines on that board, each a row of x, y pairs from 0 to 1 (y up). A stage: name, desc, cost, caption (what WREN says in the purchase film), hour (0 to 1, 0.5 = noon: the time of day the film shows, else the hour it is).",
+  "planets": {
+    "ochre": {
+      "_prices": "23 Dec 2026, from the planets thread: Ochre earns 25M Glass a minute late and the purse is full, so 40M a minute is counted. First stage 5 minutes, last ones 20 to 35, all nine 5.9 billion or about 2.5 hours. No Parts: late players lack them.",
+      "_places": "From --late-works-probe: the tower (290 degrees, 78 m) with its slide coming down to 27 m from the pad's middle, and the palm house (10 degrees, 66 m), are the flattest spots with no building, road, lamp, wreck or big junk mound on them.",
+      "opens": {"bases": "main"},
+      "lines": ["We have more glass than we need, Lumi.", "The miners left drawings on the pad. None of it is work. Build it if you like it."],
+      "beauty": [
+        {"work": "night_sun", "from": [95, 34, 120], "at": [5, 32, 8]},
+        {"work": "night_sun", "from": [95, 34, 120], "at": [5, 32, 8], "hour": 0.92},
+        {"work": "night_sun", "from": [-26, 74, 40], "at": [0, 62, 0], "hour": 0.92},
+        {"work": "palm_house", "from": [24, 9, 48], "at": [0, 7, 4]},
+        {"work": "palm_house", "from": [24, 9, 48], "at": [0, 7, 4], "hour": 0.92},
+        {"work": "palm_house", "from": [0, 4.6, 11], "at": [0, 3.4, -10]},
+        {"work": "palm_house", "from": [60, 45, 90], "at": [-40, 18, 10], "hour": 0.8}
+      ],
+      "works": [
+        {
+          "id": "night_sun", "name": "The Night Sun", "model": "res://planet/late/ochre/night_sun.gd", "base": 0,
+          "desc": "A tower that keeps the light of two suns and gives it back at night.",
+          "pos": [-73.5, 26.5], "size": [36.0, 36.0], "board": [-16.0, 8.0],
+          "sketch": [[0.32, 0.06, 0.42, 0.7], [0.68, 0.06, 0.58, 0.7], [0.36, 0.3, 0.64, 0.3], [0.39, 0.5, 0.61, 0.5], [0.33, 0.12, 0.63, 0.3, 0.38, 0.5, 0.59, 0.7], [0.34, 0.7, 0.66, 0.7], [0.4, 0.82, 0.43, 0.75, 0.5, 0.72, 0.57, 0.75, 0.6, 0.82, 0.57, 0.89, 0.5, 0.92, 0.43, 0.89, 0.4, 0.82], [0.1, 0.06, 0.9, 0.06]],
+          "stages": [
+            {"name": "The Footing", "desc": "A round stone base, and the first steel above it.", "cost": {"cubes": 200000000}, "caption": "That is a deep hole for a lamp."},
+            {"name": "The Shaft", "desc": "Steel and warm glass, all the way up to where the wind is steady.", "cost": {"cubes": 400000000}, "caption": "I can see it from up here now."},
+            {"name": "The Gallery", "desc": "A round glass deck at the top, high over the whole mine.", "cost": {"cubes": 800000000}, "caption": "The whole mine fits in one window from there."},
+            {"name": "The Great Lens", "desc": "It fills with sunlight all day and shines all night.", "cost": {"cubes": 1400000000}, "caption": "Ochre has three suns tonight, Lumi.", "hour": 0.92}
+          ]
+        },
+        {
+          "id": "palm_house", "name": "The Palm House", "model": "res://planet/late/ochre/palm_house.gd", "base": 0,
+          "desc": "A glasshouse with a real garden, a short walk from the pad.",
+          "pos": [11.5, 65.0], "size": [28.0, 44.0], "board": [-4.5, 12.3],
+          "sketch": [[0.1, 0.12, 0.1, 0.42, 0.2, 0.6, 0.35, 0.68, 0.5, 0.86, 0.65, 0.68, 0.8, 0.6, 0.9, 0.42, 0.9, 0.12], [0.05, 0.12, 0.95, 0.12], [0.1, 0.42, 0.9, 0.42], [0.35, 0.12, 0.35, 0.68, 0.65, 0.68, 0.65, 0.12], [0.5, 0.12, 0.49, 0.45], [0.38, 0.42, 0.49, 0.5, 0.6, 0.41], [0.4, 0.54, 0.49, 0.5, 0.59, 0.54]],
+          "stages": [
+            {"name": "The Glass Hall", "desc": "Iron ribs, tall panes, a stone floor and the first beds.", "cost": {"cubes": 200000000}, "caption": "Every pane was sand once."},
+            {"name": "The Spring", "desc": "A glass dome on the roof, a pool inside, and two channels that carry water out into the yard.", "cost": {"cubes": 500000000}, "caption": "It got out. I think it likes the yard."},
+            {"name": "The Garden", "desc": "Tall palms inside and out, flowers up the walls, and lanterns for the evening.", "cost": {"cubes": 1000000000}, "caption": "The miners never saw this much green."}
+          ]
+        },
+        {
+          "id": "long_slide", "name": "The Long Slide", "model": "res://planet/late/ochre/long_slide.gd", "base": 0,
+          "desc": "A glass slide from the top of the Night Sun down to the yard. Lumi can ride it as often as he likes.",
+          "needs": {"work": "night_sun", "stage": 3},
+          "pos": [-73.5, 26.5], "size": [10.0, 30.0], "clear": [[0.0, 33.0, 10.0, 34.0], [-10.0, 16.0, 20.0, 36.0]], "board": [-16.0, 8.0],
+          "sketch": [[0.2, 0.08, 0.2, 0.9], [0.3, 0.08, 0.3, 0.9], [0.14, 0.86, 0.36, 0.86], [0.3, 0.84, 0.44, 0.76, 0.42, 0.68, 0.26, 0.62, 0.12, 0.55, 0.13, 0.47, 0.28, 0.43, 0.46, 0.38, 0.6, 0.24, 0.76, 0.14, 0.92, 0.12], [0.55, 0.28, 0.55, 0.08], [0.74, 0.15, 0.74, 0.08], [0.05, 0.08, 0.95, 0.08]],
+          "stages": [
+            {"name": "The Slide", "desc": "Amber and teal glass all the way down, and a lift to the top.", "cost": {"cubes": 600000000}, "caption": "I would hold on, if I had hands."},
+            {"name": "The Lights", "desc": "Lamps along the whole slide, for riding at night.", "cost": {"cubes": 800000000}, "caption": "Go on. One more time.", "hour": 0.92}
+          ]
+        }
+      ]
+    },
+    "tidewell": {
+      "_prices": "23 Dec 2026, from the planets thread: Tidewell earns about 400M Salt a minute with all bases awake and the test player had 55 billion in hand then. First stage 5 to 10 minutes, the last ones up to about 50, all nine 114 billion, or about 2.5 hours on top of a full purse. No Parts: late players lack them.",
+      "opens": {"bases": "main"},
+      "lines": ["The pans are full of salt, Lumi. I have run out of places to put it.", "Someone left sketches on the pad. Not work, just nice. Build them if you like."],
+      "_places": "From --late-works-probe: the Rain Tree and the Reef Hall on the flattest free ground beside the pad, the mast of the Kite Flight between the pad and the nearest sea, so that the glider goes out over the water. Clear of the Museum, the Pan Light and the mail boat's landing.",
+      "beauty": [
+        {"work": "rain_tree", "from": [20, 20, 62], "at": [0, 24, 0]},
+        {"work": "rain_tree", "from": [20, 20, 62], "at": [0, 24, 0], "hour": 0.92},
+        {"work": "rain_tree", "from": [-7.4, 6.8, 20.9], "at": [0, 5, 8]},
+        {"work": "reef_hall", "from": [25, 8.5, 31], "at": [0, 6.5, 2]},
+        {"work": "reef_hall", "from": [25, 8.5, 31], "at": [0, 6.5, 2], "hour": 0.92},
+        {"work": "reef_hall", "from": [-4.4, 2.8, 8.0], "at": [1.6, 4.4, 1.5]},
+        {"work": "reef_hall", "from": [0, 2.7, 1.6], "at": [0, 2.6, -8]},
+        {"work": "kite_flight", "from": [47, 14, 70], "at": [0, 20, 0]},
+        {"work": "kite_flight", "from": [24.5, 3.6, 36], "at": [14.5, 3, 22], "hour": 0.92}
+      ],
+      "works": [
+        {
+          "id": "rain_tree", "name": "The Rain Tree", "model": "res://planet/late/tidewell/rain_tree.gd", "base": 0,
+          "desc": "A great tree of sea glass and old pipe that lets the rain fall in curtains.",
+          "pos": [42.0, 67.0], "size": [34.0, 33.0], "clear": [], "board": [12.0, 12.0],
+          "sketch": [[0.44, 0.08, 0.47, 0.6], [0.56, 0.08, 0.53, 0.6], [0.2, 0.08, 0.8, 0.08], [0.12, 0.56, 0.3, 0.48, 0.47, 0.56, 0.3, 0.6, 0.12, 0.56], [0.88, 0.56, 0.7, 0.48, 0.53, 0.56, 0.7, 0.6, 0.88, 0.56], [0.24, 0.76, 0.38, 0.68, 0.5, 0.74, 0.38, 0.8, 0.24, 0.76], [0.76, 0.76, 0.62, 0.68, 0.5, 0.74, 0.62, 0.8, 0.76, 0.76], [0.42, 0.88, 0.5, 0.94, 0.58, 0.88, 0.5, 0.84, 0.42, 0.88], [0.18, 0.5, 0.18, 0.14], [0.28, 0.46, 0.28, 0.14], [0.72, 0.46, 0.72, 0.14], [0.82, 0.5, 0.82, 0.14]],
+          "stages": [
+            {"name": "The Roots", "desc": "A round basin on arching roots of old pipe, with a ring of low jets.", "cost": {"cubes": 4000000000}, "caption": "Those pipes used to carry silt."},
+            {"name": "The Trunk", "desc": "A braided trunk, 30 metres tall, with a channel of water winding down it.", "cost": {"cubes": 8000000000}, "caption": "The water takes the long way down."},
+            {"name": "The Branches", "desc": "Five broad leaves of sea glass, each letting a curtain of water fall.", "cost": {"cubes": 15000000000}, "caption": "You can stand behind the rain now, Lumi."},
+            {"name": "The Crown", "desc": "Twenty more leaves, with water falling from leaf to leaf and lit from inside at night.", "cost": {"cubes": 22000000000}, "caption": "It has never once been late with the rain.", "hour": 0.92}
+          ]
+        },
+        {
+          "id": "reef_hall", "name": "The Reef Hall", "model": "res://planet/late/tidewell/reef_hall.gd", "base": 0,
+          "desc": "A hall like an upturned boat, with a living reef behind the glass.",
+          "pos": [54.0, -21.5], "size": [30.0, 44.0], "clear": [], "board": [-6.0, 13.0],
+          "sketch": [[0.08, 0.2, 0.12, 0.45, 0.28, 0.66, 0.5, 0.74, 0.72, 0.66, 0.88, 0.45, 0.92, 0.2], [0.04, 0.2, 0.96, 0.2], [0.3, 0.2, 0.34, 0.64], [0.7, 0.2, 0.66, 0.64], [0.5, 0.2, 0.5, 0.4], [0.4, 0.2, 0.42, 0.4, 0.58, 0.4, 0.6, 0.2], [0.15, 0.32, 0.2, 0.36, 0.25, 0.32, 0.2, 0.28, 0.15, 0.32], [0.76, 0.34, 0.81, 0.38, 0.86, 0.34, 0.81, 0.3, 0.76, 0.34], [0.16, 0.2, 0.16, 0.08], [0.84, 0.2, 0.84, 0.08], [0.02, 0.12, 0.12, 0.14, 0.22, 0.12, 0.32, 0.14], [0.68, 0.14, 0.78, 0.12, 0.88, 0.14, 0.98, 0.12]],
+          "stages": [
+            {"name": "The Upturned Hull", "desc": "A long hall of bent timber and sea-green glass on a pier, with one great reef tank inside.", "cost": {"cubes": 4000000000}, "caption": "Somebody built a boat upside down. It still holds water."},
+            {"name": "The Reef Tunnel", "desc": "The hall grows longer, and a glass tunnel runs under the water below a round skylight.", "cost": {"cubes": 10000000000}, "caption": "You can walk under the sea now. Your feet stay dry."},
+            {"name": "The Living Garden", "desc": "Reef tanks along the walls, coral towers by the door, and jellyfish drifting in a tall glass cylinder.", "cost": {"cubes": 19000000000}, "caption": "The jellyfish have the best view. They have not said so.", "hour": 0.92}
+          ]
+        },
+        {
+          "id": "kite_flight", "name": "The Kite Flight", "model": "res://planet/late/tidewell/kite_flight.gd", "base": 0,
+          "desc": "A glider that carries Lumi out over the sea and home again. He can fly it as often as he likes.",
+          "pos": [-51.5, -71.0], "size": [18.0, 18.0], "clear": [[16.0, 25.0, 12.0, 14.0], [12.0, 0.0, 18.0, 42.0]], "board": [18.0, 6.0],
+          "sketch": [[0.2, 0.08, 0.24, 0.8], [0.34, 0.08, 0.3, 0.8], [0.22, 0.3, 0.32, 0.4], [0.23, 0.5, 0.31, 0.6], [0.16, 0.7, 0.46, 0.66], [0.5, 0.78, 0.72, 0.86, 0.94, 0.78, 0.72, 0.74, 0.5, 0.78], [0.72, 0.74, 0.7, 0.66], [0.46, 0.66, 0.62, 0.5, 0.8, 0.4, 0.92, 0.28, 0.84, 0.16, 0.66, 0.12], [0.54, 0.08, 0.7, 0.08], [0.05, 0.08, 0.95, 0.08]],
+          "stages": [
+            {"name": "The Launch Mast", "desc": "A tall dredger's mast with a lift, a launch rail and a sailcloth glider, and a landing deck by the yard.", "cost": {"cubes": 12000000000}, "caption": "It has no engine. I checked twice."},
+            {"name": "The Night Rigging", "desc": "Two tall striped sails, rows of signal flags, a second glider, and lights on the wings, the deck and the water.", "cost": {"cubes": 20000000000}, "caption": "The flags say something. Probably hello.", "hour": 0.92}
+          ]
+        }
+      ]
+    },
+    "rime": {
+      "_prices": "23 Dec 2026, read from the planets thread's newest play (play_R.log, minutes 170 to 173): with all 11 main bases awake Rime earns 2.5 to 4M Ice a minute and 17M lie in the purse, so 4M a minute is counted. First stage 5 minutes, last ones 25 to 30, all nine 595M or about 2.5 hours. A short reading: look again after a longer play. No Parts: late players lack them.",
+      "_places": "From --late-works-probe: free, nearly flat ground round the camp's plateau, clear of the Museum, the heat pipes and the camp's buildings. The bobsled run needs 92 x 70 m and lies on the open side; its landing faces the yard.",
+      "opens": {"bases": "main"},
+      "lines": ["We have more ice than Rime does, Lumi. That cannot be right.", "The old crew pinned three drawings to the pad. Not work. Things they wished for."],
+      "beauty": [
+        {"work": "winter_wheel", "from": [-26, 28, 66], "at": [0, 30, 0]},
+        {"work": "winter_wheel", "from": [-26, 28, 66], "at": [0, 30, 0], "hour": 0.92},
+        {"work": "winter_wheel", "from": [13, 5, 26], "at": [0, 6, 4], "hour": 0.92},
+        {"work": "bath_house", "from": [24, 14, 30], "at": [0, 8, -4]},
+        {"work": "bath_house", "from": [24, 14, 30], "at": [0, 8, -4], "hour": 0.92},
+        {"work": "bath_house", "from": [10.6, 5.6, 4.2], "at": [8.4, 5.4, -9], "hour": 0.92},
+        {"work": "ice_run", "from": [58, 24, 66], "at": [-4, 9, 2]},
+        {"work": "ice_run", "from": [-14, 9, 62], "at": [2, 9, 6]},
+        {"work": "ice_run", "from": [-14, 9, 62], "at": [2, 9, 6], "hour": 0.92}
+      ],
+      "works": [
+        {
+          "id": "winter_wheel", "name": "The Winter Wheel", "model": "res://planet/late/rime/winter_wheel.gd", "base": 0,
+          "desc": "A slow wheel with warm cabins, built from four old drill derricks.",
+          "pos": [58.5, -45.5], "size": [40.0, 28.0], "clear": [], "board": [7, 15],
+          "sketch": [[0.86, 0.56, 0.81, 0.74, 0.68, 0.87, 0.5, 0.92, 0.32, 0.87, 0.19, 0.74, 0.14, 0.56, 0.19, 0.38, 0.32, 0.25, 0.5, 0.2, 0.68, 0.25, 0.81, 0.38, 0.86, 0.56], [0.8, 0.56, 0.76, 0.71, 0.65, 0.82, 0.5, 0.86, 0.35, 0.82, 0.24, 0.71, 0.2, 0.56, 0.24, 0.41, 0.35, 0.3, 0.5, 0.26, 0.65, 0.3, 0.76, 0.41, 0.8, 0.56], [0.5, 0.56, 0.5, 0.92], [0.5, 0.56, 0.86, 0.56], [0.5, 0.56, 0.14, 0.56], [0.5, 0.56, 0.76, 0.82], [0.5, 0.56, 0.24, 0.82], [0.5, 0.56, 0.3, 0.08], [0.5, 0.56, 0.7, 0.08], [0.5, 0.56, 0.42, 0.08], [0.5, 0.56, 0.58, 0.08], [0.12, 0.08, 0.88, 0.08]],
+          "stages": [
+            {"name": "The Four Derricks", "desc": "Four old drill derricks lean together on a stone base in the snow, with a steel hub between them.", "cost": {"cubes": 20000000}, "caption": "They spent years going down. Now they hold something up."},
+            {"name": "The Great Rim", "desc": "A double steel rim on tight spokes, with rubber drive wheels at its foot. It stands still.", "cost": {"cubes": 45000000}, "caption": "It is very round, Lumi. I checked."},
+            {"name": "The Cabins", "desc": "Eighteen round cabins with warm windows and two boarding decks. The wheel makes one turn in four minutes.", "cost": {"cubes": 80000000}, "caption": "Four minutes to go round. Nobody here is late for anything."},
+            {"name": "The Snow Star", "desc": "A star of icicle-glass between the spokes, lamps along them, and a small plaza with lanterns, firs in tubs and benches.", "cost": {"cubes": 120000000}, "caption": "The biggest snowflake on Rime. It does not melt. I asked.", "hour": 0.92}
+          ]
+        },
+        {
+          "id": "bath_house", "name": "The Warm House", "model": "res://planet/late/rime/bath_house.gd", "base": 0,
+          "desc": "A bath house over the hot springs, with terraces, pools and lamps.",
+          "pos": [82.0, 14.5], "size": [32.5, 44.5], "clear": [], "board": [17, -4],
+          "sketch": [[0.08, 0.3, 0.22, 0.44, 0.5, 0.5, 0.78, 0.44, 0.92, 0.3], [0.16, 0.3, 0.16, 0.1], [0.84, 0.3, 0.84, 0.1], [0.26, 0.5, 0.36, 0.64, 0.5, 0.68, 0.64, 0.64, 0.74, 0.5], [0.34, 0.62, 0.34, 0.48], [0.66, 0.62, 0.66, 0.48], [0.4, 0.68, 0.5, 0.82, 0.6, 0.68], [0.44, 0.1, 0.44, 0.26, 0.56, 0.26, 0.56, 0.1], [0.24, 0.16, 0.36, 0.16, 0.36, 0.26, 0.24, 0.26, 0.24, 0.16], [0.64, 0.16, 0.76, 0.16, 0.76, 0.26, 0.64, 0.26, 0.64, 0.16], [0.04, 0.1, 0.96, 0.1], [0.78, 0.5, 0.78, 0.74], [0.8, 0.78, 0.76, 0.84, 0.82, 0.9]],
+          "stages": [
+            {"name": "The Lower Hall", "desc": "A timber hall under deep snow, with one big warm pool, a stone hearth and a tall chimney.", "cost": {"cubes": 20000000}, "caption": "Wipe your feet, Lumi. It has a proper floor."},
+            {"name": "The Terraces", "desc": "Two open-air pools on stone terraces, and a covered walk with paper windows up to a small tower.", "cost": {"cubes": 50000000}, "caption": "Outside, in the snow, in warm water. I see the point now."},
+            {"name": "The Upper House", "desc": "A tall house with a roof lantern, a third pool, a warm waterfall, moss, winter flowers and strings of lamps.", "cost": {"cubes": 100000000}, "caption": "The miners drilled for heat for years. It was just waiting to be asked.", "hour": 0.92}
+          ]
+        },
+        {
+          "id": "ice_run", "name": "The Ice Run", "model": "res://planet/late/rime/ice_run.gd", "base": 0,
+          "desc": "A bobsled run of blue ice, from a derrick tower down to the yard. Lumi can ride it as often as he likes.",
+          "pos": [-66.0, 59.5], "size": [92.0, 70.0], "clear": [], "board": [-7, 16],
+          "sketch": [[0.12, 0.08, 0.16, 0.84], [0.28, 0.08, 0.24, 0.84], [0.14, 0.3, 0.26, 0.44], [0.15, 0.5, 0.25, 0.64], [0.1, 0.84, 0.3, 0.84, 0.2, 0.96, 0.1, 0.84], [0.28, 0.78, 0.6, 0.76, 0.84, 0.68, 0.88, 0.56, 0.74, 0.5, 0.48, 0.5, 0.36, 0.42, 0.42, 0.32, 0.62, 0.28, 0.86, 0.26, 0.92, 0.16, 0.78, 0.1, 0.4, 0.1], [0.5, 0.74, 0.5, 0.52], [0.7, 0.7, 0.7, 0.52], [0.6, 0.48, 0.6, 0.3], [0.04, 0.06, 0.96, 0.06]],
+          "stages": [
+            {"name": "The Run", "desc": "A start house on a derrick tower, a lift, and 485 metres of banked blue ice, through a block of ice and down to the yard.", "cost": {"cubes": 60000000}, "caption": "They drilled down for years. You can go down in forty seconds."},
+            {"name": "The Night Dress", "desc": "Lamps frozen into the ice walls, lanterns on the trestles, flags, and a small grandstand with guests made of snow.", "cost": {"cubes": 100000000}, "caption": "The crowd is cold, but they mean well.", "hour": 0.92}
+          ]
+        }
+      ]
+    },
+    "anvil": {
+      "_prices": "23 Dec 2026, from the planets thread: Anvil earns about 4.9 trillion Ingots a minute with all 19 main bases awake. First stage about 6 minutes, the last ones 35 to 40, all nine 1,010 trillion, or about 3.5 hours without the purse. No Parts: late players lack them.",
+      "_places": "From --late-works-probe: free, flat ground round Cinder Gate, clear of the Museum and the casting halls. The cable's towers need 69 x 79 m and stand on the open side; its landing faces the yard.",
+      "opens": {"bases": "main"},
+      "lines": ["We could buy a second planet, Lumi. I checked. None are for sale.", "So here is what the founders drew when nobody was looking. Build it because it is nice."],
+      "beauty": [
+        {"work": "great_orrery", "from": [25, 10, 62], "at": [0, 27, 0]},
+        {"work": "great_orrery", "from": [25, 10, 62], "at": [0, 27, 0], "hour": 0.92},
+        {"work": "great_orrery", "from": [30, 46, 40], "at": [0, 37, 0], "hour": 0.92},
+        {"work": "hanging_gardens", "from": [33, 13, 40], "at": [0, 10, -4]},
+        {"work": "hanging_gardens", "from": [33, 13, 40], "at": [0, 10, -4], "hour": 0.92},
+        {"work": "hanging_gardens", "from": [-13, 21.5, 11], "at": [1, 17.5, -13]},
+        {"work": "long_wire", "from": [46, 14, 74], "at": [0, 16, 0]},
+        {"work": "long_wire", "from": [20, 12, 80], "at": [0, 18, -4], "hour": 0.92},
+        {"work": "long_wire", "from": [-11, 5, 32], "at": [4, 5.5, 0], "hour": 0.92}
+      ],
+      "works": [
+        {
+          "id": "great_orrery", "name": "The Great Orrery", "model": "res://planet/late/anvil/great_orrery.gd", "base": 0,
+          "desc": "Iron arms that carry the five planets slowly round a sun of glass.",
+          "pos": [57.0, 68.0], "size": [30.0, 32.0], "clear": [], "board": [5, 15],
+          "sketch": [[0.46, 0.08, 0.47, 0.86], [0.54, 0.08, 0.53, 0.86], [0.3, 0.08, 0.36, 0.18, 0.64, 0.18, 0.7, 0.08], [0.59, 0.56, 0.57, 0.61, 0.53, 0.65, 0.47, 0.65, 0.43, 0.61, 0.41, 0.56, 0.43, 0.51, 0.47, 0.47, 0.53, 0.47, 0.57, 0.51, 0.59, 0.56], [0.53, 0.38, 0.86, 0.42], [0.94, 0.43, 0.93, 0.47, 0.89, 0.48, 0.85, 0.47, 0.84, 0.43, 0.85, 0.39, 0.89, 0.38, 0.93, 0.39, 0.94, 0.43], [0.47, 0.34, 0.18, 0.3], [0.2, 0.3, 0.18, 0.34, 0.14, 0.36, 0.1, 0.34, 0.08, 0.3, 0.1, 0.26, 0.14, 0.24, 0.18, 0.26, 0.2, 0.3], [0.53, 0.24, 0.72, 0.22], [0.8, 0.22, 0.79, 0.25, 0.76, 0.26, 0.73, 0.25, 0.72, 0.22, 0.73, 0.19, 0.76, 0.18, 0.79, 0.19, 0.8, 0.22], [0.47, 0.76, 0.24, 0.78], [0.24, 0.78, 0.23, 0.81, 0.2, 0.82, 0.17, 0.81, 0.16, 0.78, 0.17, 0.75, 0.2, 0.74, 0.23, 0.75, 0.24, 0.78], [0.53, 0.82, 0.7, 0.88], [0.79, 0.89, 0.77, 0.92, 0.74, 0.94, 0.71, 0.92, 0.69, 0.89, 0.71, 0.86, 0.74, 0.84, 0.77, 0.86, 0.79, 0.89], [0.08, 0.08, 0.92, 0.08]],
+          "stages": [
+            {"name": "The Great Gears", "desc": "A round plinth of slag and iron, with three great wheels half sunk in the ground and firelight under them.", "cost": {"cubes": 30000000000000}, "caption": "Someone wound this up and forgot to add the clock."},
+            {"name": "The Dark Sun", "desc": "A tall iron pillar with gears turning in its housings, and a ball of black glass held in iron claws.", "cost": {"cubes": 70000000000000}, "caption": "It is a very good sun. It is just not on."},
+            {"name": "Three Worlds", "desc": "Three riveted arms carry Tidewell, Verdance and Ochre slowly round the pillar.", "cost": {"cubes": 130000000000000}, "caption": "Mind your head, Lumi. That one is an ocean."},
+            {"name": "Five Worlds", "desc": "Rime and Anvil join on a mast above, every planet has its moons, and the sun is lit.", "cost": {"cubes": 200000000000000}, "caption": "All five in one place. I can stop using the map.", "hour": 0.92}
+          ]
+        },
+        {
+          "id": "hanging_gardens", "name": "The Hanging Gardens", "model": "res://planet/late/anvil/hanging_gardens.gd", "base": 0,
+          "desc": "An old casting hall turned into terraces of green, with water where the iron ran.",
+          "pos": [81.0, 14.0], "size": [29.0, 45.0], "clear": [], "board": [16.0, 2.0],
+          "sketch": [[0.1, 0.08, 0.1, 0.62], [0.9, 0.08, 0.9, 0.62], [0.1, 0.62, 0.9, 0.62], [0.2, 0.3, 0.8, 0.3], [0.28, 0.46, 0.72, 0.46], [0.3, 0.62, 0.3, 0.74, 0.7, 0.74, 0.7, 0.62], [0.58, 0.84, 0.56, 0.89, 0.52, 0.92, 0.48, 0.92, 0.44, 0.89, 0.42, 0.84, 0.44, 0.79, 0.48, 0.76, 0.52, 0.76, 0.56, 0.79, 0.58, 0.84], [0.42, 0.84, 0.58, 0.84], [0.5, 0.76, 0.5, 0.92], [0.5, 0.46, 0.47, 0.3, 0.52, 0.08], [0.26, 0.62, 0.26, 0.52, 0.22, 0.48, 0.3, 0.48, 0.26, 0.52], [0.74, 0.62, 0.74, 0.52, 0.7, 0.48, 0.78, 0.48, 0.74, 0.52], [0.34, 0.74, 0.3, 0.82, 0.36, 0.86, 0.4, 0.8, 0.34, 0.74], [0.04, 0.08, 0.96, 0.08]],
+          "stages": [
+            {"name": "The Bare Hall", "desc": "The old casting hall swept clean, with its crane, the first beds and a ramp up to the first terrace.", "cost": {"cubes": 30000000000000}, "caption": "They took the roof. I call that a skylight."},
+            {"name": "The Terraces", "desc": "Two more terraces with bridges, ladles full of green on chains, and water running down the old pouring channel.", "cost": {"cubes": 90000000000000}, "caption": "That channel used to carry iron. Water is easier to stand next to."},
+            {"name": "The Crown", "desc": "Trees on the roof terrace, a great slow fan, moss, blossom, and lamps in the old furnace doors.", "cost": {"cubes": 170000000000000}, "caption": "The fan was for the smoke. Now it just likes turning.", "hour": 0.92}
+          ]
+        },
+        {
+          "id": "long_wire", "name": "The Long Wire", "model": "res://planet/late/anvil/long_wire.gd", "base": 0,
+          "desc": "A cable from tower to tower over the works, and a hook with a seat for Lumi. He can ride it as often as he likes.",
+          "pos": [-81.0, 39.5], "size": [69.0, 79.0], "clear": [], "board": [-10, 16],
+          "sketch": [[0.12, 0.08, 0.16, 0.84], [0.26, 0.08, 0.22, 0.84], [0.14, 0.34, 0.24, 0.5], [0.15, 0.56, 0.23, 0.7], [0.46, 0.08, 0.49, 0.62], [0.56, 0.08, 0.53, 0.62], [0.8, 0.08, 0.83, 0.44], [0.9, 0.08, 0.87, 0.44], [0.44, 0.64, 0.58, 0.64], [0.78, 0.46, 0.92, 0.46], [0.2, 0.84, 0.34, 0.68, 0.51, 0.64, 0.68, 0.48, 0.85, 0.46], [0.36, 0.68, 0.36, 0.58], [0.32, 0.58, 0.4, 0.58, 0.38, 0.52, 0.34, 0.52, 0.32, 0.58], [0.04, 0.08, 0.96, 0.08]],
+          "stages": [
+            {"name": "The Wire", "desc": "A winch tower with a freight lift, four pylons with great wheels, and one long cable down through the old crane to the yard.", "cost": {"cubes": 110000000000000}, "caption": "The brake works. I checked it twice."},
+            {"name": "The Night Dress", "desc": "Ember glass in the wheels, a furnace in every pylon, and lanterns along the cable that wake as you pass.", "cost": {"cubes": 180000000000000}, "caption": "Now I can see where you are. Mostly up.", "hour": 0.92}
+          ]
+        }
+      ]
+    }
+  }
+}

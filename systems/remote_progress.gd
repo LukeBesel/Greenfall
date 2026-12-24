@@ -37,7 +37,7 @@ static var sample: Dictionary = {}
 static var _snaps: Dictionary = {}
 ## [away] estimate_gain per slot: {"away", "boost", "snap", "gain"}, recomputed when the count moves.
 static var _gains: Dictionary = {}
-## eased_seconds per planet id: {"snap", "start", "sums", "paces"}, one entry per step already worked out.
+## eased_seconds per planet id: {"snap", "start", "points" (they change as the way onward opens), "sums", "paces"}, one entry per step already worked out.
 static var _eased: Dictionary = {}
 ## Seconds of play per step of eased_seconds(). A fixed length: more time away can then never give less.
 const EASE_STEP_S: float = 300.0
@@ -321,12 +321,26 @@ static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) ->
 		"name": str(w.get("name", pid.capitalize())), "type": str(w.get("type", "")), "index": int(w.get("index", 0)),
 		"planet_id": pid, "globe": true, "guessed": guessed, "trade_mult": away_trade_mult(pid, built), "built": built,
 		"ended": VerdanceEnding.over(d.get("flags", {}) as Dictionary),
+		"way_told": _way_told(d.get("flags", {}) as Dictionary, pid),
 		"balance": BigNum.from_serialized((d.get("currencies", {}) as Dictionary).get("cubes", [0.0, 0])).to_float(),
 		"saved_unix": float(d.get("saved_unix", 0.0)), "hub": 0, "hub_level": int(h0.get("hub_level", 1)),
 		"robots": robots, "hubs": hubs, "pct_ok": ok, "pct_n": n, "share": share,
 		"radius": PICTURE_RADIUS, "clean": clean, "levels": levels, "junk_hexes": land - done,
 		"hex_units": maxf(1.0, per_cell * float(n) / float(land)),
 	}
+
+
+## The saved card had come to the step its planet's way onward belongs to (planets[k].leave.story), with every
+## step of today's story before it passed: the landing would find it there too.
+static func _way_told(flags: Dictionary, pid: String) -> bool:
+	var step_id := str(Homeward.leave_def(Homeward.planet_index(pid)).get("story", ""))
+	if step_id == "" or not flags.get("route_ids") is Array:
+		return false
+	var passed: Array = (flags["route_ids"] as Array).slice(0, int(flags.get("objective_step", 0)))
+	if flags.get("route_done") is Array:
+		passed.append_array(flags["route_done"])
+	var ids := Chapters.story_ids(pid)
+	return ids.slice(0, ids.find(step_id)).all(func(id: String) -> bool: return id in passed)
 
 
 ## An older globe save (no crew_regions): its cells (SphereCells.to_dict) give the planet's dirty
@@ -500,8 +514,8 @@ static func estimate(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> D
 	return r
 
 
-## `t` seconds away as the seconds the crew needs at the pace it had when Lumi left: planets 2 to 5
-## slow down as they get cleaner (SphereCrew.late_pace), and a long trip must not get round that.
+## `t` seconds away as the seconds the crew needs at the pace it had when Lumi left: on planets
+## 2 to 5 it follows how clean they are (SphereCrew.late_pace), and a long trip must not get round that.
 ## The robots' own rates already hold the pace at leaving, so only the change since then counts here.
 static func eased_seconds(snap: Dictionary, t: float) -> float:
 	var pid := str(snap.get("planet_id", ""))
@@ -510,20 +524,22 @@ static func eased_seconds(snap: Dictionary, t: float) -> float:
 		return t
 	var start := Homeward.stored_pct(Homeward.planet_index(pid))  # what late_pace() read at leaving
 	var pace := SphereCrew.late_pace_at(pid, start)
-	var lowest := SphereCrew.late_pace_at(pid, 1.0)
+	var points := SphereCrew.late_points(pid)
+	var settled: float = 0.0 if points.is_empty() else float(points[-1]["at"])  # past this share it stays the same
 	# The steps before `t` never change while Lumi stays away, so they are worked out once per save: a
 	# map or goal card asks every second, and hours away took it 50 ms a planet each time.
 	var c: Dictionary = _eased.get(pid, {})
-	if c.is_empty() or not is_same(c["snap"], snap) or float(c["start"]) != start:
-		c = {"snap": snap, "start": start, "sums": PackedFloat64Array([0.0]), "paces": PackedFloat64Array([pace])}
+	if c.is_empty() or not is_same(c["snap"], snap) or float(c["start"]) != start or c["points"] != points:
+		c = {"snap": snap, "start": start, "points": points, "sums": PackedFloat64Array([0.0]), "paces": PackedFloat64Array([pace]), "share": start}
 		_eased[pid] = c
 	var sums: PackedFloat64Array = c["sums"]
 	var paces: PackedFloat64Array = c["paces"]
 	var k := int(t / EASE_STEP_S)
-	while sums.size() <= k and paces[-1] > lowest:
+	while sums.size() <= k and float(c["share"]) < settled:
 		var eased := sums[-1] + EASE_STEP_S * paces[-1] / pace
 		sums.append(eased)
-		paces.append(SphereCrew.late_pace_at(pid, start + float(SphereWork.estimate(snap.get("hubs", []), eased, factor())["cells"]) / n))
+		c["share"] = start + float(SphereWork.estimate(snap.get("hubs", []), eased, factor())["cells"]) / n
+		paces.append(SphereCrew.late_pace_at(pid, float(c["share"])))
 	c["sums"] = sums  # a packed array is a copy
 	c["paces"] = paces
 	k = mini(k, sums.size() - 1)

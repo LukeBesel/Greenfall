@@ -4,6 +4,8 @@ extends GutTest
 ## give add up to exactly what home needs, and Verdance's exit beat reports the right numbers and
 ## says the reason to fly on once. The profile is kept in memory (not written).
 
+const Ways := preload("res://tests/support/ways.gd")
+
 var _keep: Array
 var _profile: Dictionary
 
@@ -169,7 +171,9 @@ func test_meter_follows_the_exit_beats() -> void:
 func test_leave_open_is_generic() -> void:
 	assert_false(StoryArc.leave_open(1), "Ochre at 0% is not done")
 	(Homeward.state()["pct"] as Dictionary)["ochre"] = float(Homeward.cfg().get("chart_at", 0.5))
-	assert_true(StoryArc.leave_open(1), "a planet without a leave gate opens at chart_at")
+	assert_false(StoryArc.leave_open(1), "clean enough, but its story has not come that far")
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
+	assert_true(StoryArc.leave_open(1))
 	assert_false(StoryArc.leave_open(-1))
 
 
@@ -196,7 +200,7 @@ func test_verdance_exit_shows_the_right_numbers() -> void:
 	assert_eq(StoryArc.meter(), g)
 	var meter: String = "Home: fuel %d/%d, power %d/%d" % [g.x, n.x, g.y, n.y]
 	assert_eq(StoryArc.meter_text(), meter)
-	assert_true(meter in toasts, "the exit beat shows the meters: %s" % str(toasts))
+	assert_false(meter in toasts, "WREN gives the numbers below; the notice does not say them first: %s" % str(toasts))
 	var said: Array = []
 	for l: Dictionary in wr._queue:
 		said.append(str(l["text"]))
@@ -209,6 +213,26 @@ func test_verdance_exit_shows_the_right_numbers() -> void:
 	assert_lt(said.size(), 6, "the exit beat stays short")
 	assert_eq(StoryArc.gives_text(0), "Gave fuel %d and power %d" % [g.x, g.y])
 	assert_eq(StoryArc.gives_text(1), "Gives fuel %d and power %d" % [StoryArc.gives(1).x, StoryArc.gives(1).y])
+
+
+func test_the_meter_notice_stands_in_when_speech_is_off() -> void:
+	var bag := StoryBag.new()
+	bag.wren = Wren.new()
+	bag.add_child(bag.wren)
+	add_child_autofree(bag)
+	var d := HomewardDirector.new()
+	d.world = bag
+	add_child_autofree(d)
+	d.set_process(false)
+	var toasts: Array = []
+	var cb := func(t: String, _kind: String) -> void: toasts.append(t)
+	var shown := Settings.subtitles_enabled
+	Settings.subtitles_enabled = false
+	EventBus.toast.connect(cb)
+	d._exit_beat(0)
+	EventBus.toast.disconnect(cb)
+	Settings.subtitles_enabled = shown
+	assert_true(StoryArc.meter_text() in toasts, str(toasts))
 
 
 func test_campaign_planets_tell_only_their_own_story() -> void:
@@ -660,7 +684,7 @@ func test_campaign_cards_follow_the_local_route_and_inherited_rocket() -> void:
 				assert_eq(ob.value_of(d), 3.0, "the rocket comes with Lumi")
 			if d["type"] == "planet_pct":
 				assert_eq(ob.step_target(d)["to"], "hex", planet)
-				if float(d["target"]) == (0.2 if planet == "anvil" else 0.15):
+				if float(d["target"]) == (0.2 if planet == "anvil" else Homeward.leave_pct(Homeward.planet_index(planet))):
 					exit_share = true
 		assert_eq(wakes, HubPlan.main_total(planet) - 1, planet)
 		assert_true(exit_share, planet)
@@ -869,6 +893,7 @@ func test_all_six_yards_and_system_button_fit_above_the_fold_after_a_tool_unlock
 
 
 func test_tidewell_opens_the_next_drive_without_cancelling_the_existing_survey() -> void:
+	Ways.told()
 	Homeward.state().drive = 5
 	Homeward.make_planet_world(1)
 	var offered := _arrival(5933.0 / 8726.0).goals
@@ -926,6 +951,7 @@ func test_old_verdance_survey_is_paid_once_when_crew_and_restoration_finished_wh
 
 
 func test_clean_verdance_points_to_each_reachable_tool_before_hunting_for_optional_shards() -> void:
+	Ways.told()
 	Homeward.state().drive = 5
 	Homeward.make_planet_world(1)
 	# The 8,726-block earned return finished 42 goals, up to Chest Size 3.
@@ -1482,6 +1508,7 @@ func test_verdance_return_follows_legacy_unlock_order_and_never_promises_blocked
 
 
 func test_verdance_rocket_follows_the_tool_trip_and_exposes_the_drive_purchase() -> void:
+	Ways.told()
 	var map := SystemMap.new()
 	add_child_autofree(map)
 	Homeward.state().drive = 5
@@ -1490,6 +1517,7 @@ func test_verdance_rocket_follows_the_tool_trip_and_exposes_the_drive_purchase()
 	Homeward.state().pct.verdance = 0.68
 	assert_eq(map._rocket_destination(0), 1, "first return for the drill")
 	Homeward.state().pct.ochre = 0.25
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	Homeward.techs().append("deep_drill")
 	map.open_map(false, true)
 	assert_eq(map.selected, 2, "the crew has already reached the pump limit")
@@ -1512,7 +1540,7 @@ func test_verdance_rocket_follows_the_tool_trip_and_exposes_the_drive_purchase()
 	assert_true(trip._tool_trip.is_empty(), "no drive price before the survey is complete")
 	assert_true(Homeward.spot(3))
 	assert_eq(map._rocket_destination(0), 2, "a sighting cannot replace the trip back to Tidewell")
-	Homeward.state().pct.tidewell = 0.15
+	Homeward.state().pct.tidewell = Homeward.leave_pct(2)
 	assert_eq(Objectives._return_trip().text, tr("Build the Mk VI drive"))
 	for id: String in Homeward.next_drive().cost:
 		GameState.currencies[id] = BigNum.from_float(Homeward.next_drive().cost[id])
@@ -1547,6 +1575,7 @@ func test_verdance_rocket_follows_the_tool_trip_and_exposes_the_drive_purchase()
 
 
 func test_verdance_cleanup_yields_to_the_next_drive_and_the_home_trip() -> void:
+	Ways.told()
 	Homeward.make_planet_world(1)
 	Homeward.make_planet_world(2)
 	Homeward.state().drive = 5
@@ -1768,12 +1797,13 @@ func test_onward_flight_names_unvisited_planet_after_the_local_story() -> void:
 	assert_true(Objectives._onward_flight().is_empty(), "keep the first boarding lesson")
 	Homeward.make_planet_world(1)
 	CradleMode.profile["current"] = 1
-	Homeward.hud_override = 0.149
+	Homeward.hud_override = Homeward.leave_pct(1) - 0.001
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_true(Objectives._onward_flight().is_empty())
-	Homeward.hud_override = 0.15
+	Homeward.hud_override = Homeward.leave_pct(1)
 	var o: Objectives = autofree(Objectives.new())
 	o.revealed = true
-	o.chain = [{"id": "ochre_exit", "type": "planet_pct", "target": 0.15}]
+	o.chain = [{"id": "ochre_exit", "type": "planet_pct", "target": Homeward.leave_pct(1)}]
 	o._refresh_route()
 	assert_true(o._home_route.is_empty(), "finish the cleanup step first")
 	o.step = 1
@@ -1782,6 +1812,7 @@ func test_onward_flight_names_unvisited_planet_after_the_local_story() -> void:
 	assert_string_contains(str(o.current().get("desc")), "Other planets")
 	assert_ne(o.step_target(o.current()).get("to"), "hex")
 	Homeward.make_planet_world(2)
+	Ways.told()
 	assert_true(Objectives._onward_flight().is_empty(), "return visits keep their own objectives")
 	CradleMode.profile["current"] = 2
 	assert_true(Objectives._onward_flight().is_empty(), "Rime needs the next drive")

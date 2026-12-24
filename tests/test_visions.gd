@@ -108,16 +108,75 @@ func test_broken_and_old_saves_are_fine() -> void:
 
 
 func test_every_set_builds_and_frees() -> void:
-	for d: Dictionary in VisionTvs.visions():
-		var st: VisionScenes.Stage = VisionScenes.make(str(d["scene"]))
-		assert_not_null(st)
-		add_child(st)
-		for c: Callable in st.steps():
-			c.call()
-		for t: float in [0.0, 7.0, 20.0]:
-			st.tick(t)
-		assert_gt(st.get_child_count(), 6, "%s has its parts" % d["id"])
-		st.free()
+	for pid: String in VisionTvs.planets():
+		for d: Dictionary in VisionTvs.visions(pid):
+			_build(d)
+
+
+func _build(d: Dictionary) -> void:
+	var st: VisionScenes.Stage = VisionScenes.make(str(d["scene"]))
+	assert_not_null(st)
+	add_child(st)
+	for c: Callable in st.steps():
+		c.call()
+	for t: float in [0.0, 7.0, 20.0]:
+		st.tick(t)
+	assert_gt(st.get_child_count(), 6, "%s has its parts" % d["id"])
+	st.free()
+
+
+func test_every_later_planet_has_its_own() -> void:
+	var wren: Dictionary = Economy.read_json("res://data/wren_lines.json")
+	var ids: Dictionary = {}
+	assert_eq(VisionTvs.planets(), ["verdance", "ochre", "tidewell", "rime", "anvil"])
+	assert_eq(VisionTvs.total(), 17)
+	for pid: String in VisionTvs.planets():
+		var v: Array = VisionTvs.visions(pid)
+		assert_eq(VisionTvs.slots(pid).size(), v.size(), "%s: a TV for every vision" % pid)
+		assert_eq(VisionTvs.total(pid), v.size())
+		for i: int in v.size():
+			var d: Dictionary = v[i]
+			assert_false(ids.has(d["id"]), "one id once: %s" % d["id"])
+			ids[d["id"]] = true
+			assert_eq(int(d["age"]), i + 1, "listed oldest first")
+			if pid == "verdance":
+				continue
+			assert_false(wren.has("vision_" + str(d["id"])), "its line is in its own file")
+			for line: String in [d["name"], d["desc"]] + (d["wren"] as Array):
+				assert_false(line.contains("—") or line.contains("!"), line)
+			assert_lt(str(d["wren"][0]).length(), 90)
+			for p: String in VisionScenes.files(str(d["scene"])):
+				assert_true(ResourceLoader.exists(p), "%s reads %s" % [d["id"], p])
+			assert_gt(StorySfx.vision_beds(str(d["scene"])).size(), 0, "%s has a sound" % d["id"])
+
+
+func test_a_later_planets_tv_shows_its_own_place() -> void:
+	for pid: String in ["ochre", "tidewell", "rime", "anvil"]:
+		var own: Array[String] = []
+		for s: Dictionary in VisionTvs.slots(pid):
+			own.append(str(s["vision"]))
+			assert_eq(str(VisionTvs.vision(str(s["vision"])).get("planet", "")), pid)
+		for seed_v: int in SEEDS:
+			assert_eq(VisionTvs.order_for(seed_v, pid), own, "the seed never moves them")
+
+
+func test_a_base_can_keep_ground_free() -> void:
+	var slot: Dictionary = {"free": [[-20, -24, 8, 4]]}
+	assert_true(VisionTvs.kept_free(slot, Vector3(-6.4, 3.0, -10.3)))
+	assert_false(VisionTvs.kept_free(slot, Vector3(30.0, 0.0, -10.0)))
+	assert_false(VisionTvs.kept_free({}, Vector3.ZERO))
+	for pid: String in VisionTvs.planets():
+		for s: Dictionary in VisionTvs.slots(pid):
+			for b: Array in s.get("free", []):
+				assert_true(b.size() == 4 and float(b[0]) < float(b[2]) and float(b[1]) < float(b[3]), "%s, base %d" % [pid, int(s["site"])])
+
+
+func test_finds_count_for_their_planet() -> void:
+	GameState.flags = {"visions_found": ["sea", "rime_lake", "rime_snow"]}
+	assert_eq(VisionTvs.found_ids("rime").size(), 2)
+	assert_eq(VisionTvs.found_ids("verdance"), ["sea"] as Array[String])
+	assert_eq(VisionTvs.found_ids("anvil").size(), 0)
+	assert_eq(VisionTvs.found_ids().size(), 3)
 
 
 # --- The real world --------------------------------------------------------------------------------
@@ -246,6 +305,68 @@ func test_an_old_save_gets_its_tv() -> void:
 	assert_almost_eq(_tv().tv.position, at, Vector3.ONE * 0.01)
 
 
+## A street lamp or a bench is in no list of what stands in a town: two sets in forty stood in one.
+func test_a_set_keeps_out_of_solid_things() -> void:
+	await _start()
+	var hf: HubFrame = _so().hub_frame
+	var f: SphereField = _world.field
+	var slot: Dictionary = VisionTvs.slots()[0]
+	var none: Array[Vector3] = []
+	var p: Dictionary = VisionTvs.plan(hf, f, hf.region(), slot, none, 4471)
+	var lamp := StaticBody3D.new()
+	lamp.collision_layer = PhysLayers.PROP
+	var cs := CollisionShape3D.new()
+	cs.shape = BoxShape3D.new()
+	cs.position.y = 0.5
+	lamp.add_child(cs)
+	hf.add_child(lamp)
+	for ahead: float in [0.0, 1.2]:
+		lamp.position = (p["pos"] as Vector3) + Basis(Vector3.UP, float(p["yaw"])) * Vector3(0, 0, ahead)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var q: Dictionary = VisionTvs.plan(hf, f, hf.region(), slot, none, 4471)
+		assert_gt((q["pos"] as Vector3).distance_to(lamp.position), 0.9, "%.1f m before the glass" % ahead)
+		assert_false(q == p, "another place, or turned away")
+	lamp.free()
+
+
+## Land Lumi has not been near has no heaps yet when the spot is chosen: they came later, onto the set.
+func test_no_heap_stands_on_a_set() -> void:
+	await _start()
+	var f: SphereField = _world.field
+	var hf: HubFrame = _so().hub_frame
+	var had: Dictionary = VisionTvs.saved_spot(0)
+	var ways: Array[bool] = [true, false]  # a heap that is there already; one its cell gets later
+	for laid: bool in ways:
+		var at := Vector3.INF
+		var cell: int = -1
+		for c: int in hf.region():
+			if (f.materialized[c] == 1) == laid and int(f.hex_hub[c]) == 0 and f.cells.is_dirty(c) and not f.is_water(c):
+				var heaps: Array = f.hex_piles[c] if laid else f._roll_piles(c).map(func(p: TrashPiles.Pile) -> Vector4: return p.shape)
+				if not heaps.is_empty():
+					at = f.pile_transform(c, heaps[0]).origin
+					cell = c
+					break
+		if cell < 0:
+			gut.p("no such heap (laid %s)" % laid)
+			continue
+		var here: Vector3 = hf.to_local(at)
+		GameState.flags["vision_spots"] = {"0": {"hex": cell, "pos": [here.x, here.y, here.z], "yaw": 0.0, "vision": "sea"}}
+		var old: Node = _tv()
+		hf.remove_child(old)
+		old.free()
+		hf._build(VisionTvs.HOST_KEY)
+		f.materialize(cell)
+		assert_almost_eq(f.ground_height(cell, at), 0.0, 0.01, "no heap over the set (laid %s)" % laid)
+		for pile: Vector4 in f.hex_piles[cell]:
+			assert_gt(f.grid.great_circle_m(f.pile_transform(cell, pile).origin.normalized(), at.normalized()), pile.z, "nor beside it")
+	GameState.flags["vision_spots"] = {"0": {"hex": int(had["hex"]), "pos": [had["pos"].x, had["pos"].y, had["pos"].z], "yaw": had["yaw"], "vision": had["vision"]}}
+	var last: Node = _tv()
+	hf.remove_child(last)
+	last.free()
+	hf._build(VisionTvs.HOST_KEY)
+
+
 func test_tuning_in_keeps_lumi_still_and_ends_at_once() -> void:
 	await _start()
 	var t: VisionTvs = _tv()
@@ -317,7 +438,7 @@ func test_the_codex_lists_them_by_age_and_plays_one_again() -> void:
 	for b: Node in cx.find_children("*", "Button", true, false):
 		if (b as Button).text.left(4).contains(".  "):
 			names.append((b as Button).text)
-	assert_eq(names.size(), 5)
+	assert_eq(names.size(), 5, str(names))
 	if names.size() == 5:
 		assert_eq(names[0], "1.  The warm sea")
 		assert_eq(names[1], "2.  ? ? ?")

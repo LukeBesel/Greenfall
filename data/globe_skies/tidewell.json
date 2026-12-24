@@ -142,6 +142,7 @@
     ],
     "fog_mult": 1.5,
     "fog_mult_clean": 0.85,
+    "fog_lift": 1.9,
     "moon_energy": 1.25,
     "moon": [
       0.92,

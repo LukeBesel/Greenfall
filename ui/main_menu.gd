@@ -3,7 +3,7 @@ extends Node3D
 ## menu (Continue or Play, Profiles, Settings, Quit).
 ## Any DevHooks flag (e.g. tools/shot.sh's --fresh --shot=...) skips straight to the game so the
 ## existing tooling keeps working; pass --menu to stay here (title screenshots), or
-## --menu=settings|credits|confirm to open that sub-screen.
+## --menu=settings|licenses|confirm to open that sub-screen.
 ##   xvfb-run ... godot --path . --rendering-driver vulkan -- --menu --shot=screenshots/title.png --shot-delay=30 --quit-after=34
 
 const GAME_SCENE: String = "res://scenes/slice.tscn"
@@ -18,7 +18,6 @@ var _menu_box: VBoxContainer
 var _main: Control
 var _fade: ColorRect
 var _settings: SettingsPanel
-var _credits: Control
 var _continue: Button  # plays the profile played last, once somebody has played (the walks click it)
 var _play: Button  # [v10ui] first launch: the one big button
 var _first_btn: Button
@@ -42,11 +41,14 @@ func _ready() -> void:
 		(load("res://tools/walk_pad_title.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("walk-controller"):  # every screen on a controller alone (tools/walk_controller.gd)
 		(load("res://tools/walk_controller.gd") as GDScript).call("attach", get_tree())
+	if DevHooks.has("pad-only"):  # a whole run on a controller, from the title on (tools/pad_only.gd)
+		(load("res://tools/pad_only.gd") as GDScript).call("title", self)
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the title screen (tools/ui_audit_run.gd)
 		DevHooks.tool("ui_audit_run").attach_title(get_tree())
 	# Nothing to save on the title screen: keep the autosave timer and focus-loss saves from
 	# overwriting the player's slot with the blank in-memory state.
 	SaveManager.enabled = false
+	DesignToast.clear()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
@@ -64,7 +66,27 @@ func _ready() -> void:
 	await TitleModels.show_in_turn(self)
 	process_mode = Node.PROCESS_MODE_INHERIT
 	building = false
-	_offer_quality()
+	await _ask_version()
+	if is_inside_tree() and not _leaving:
+		_offer_quality()
+
+
+## Steam Cloud and this computer were both played: the player picks which version to play
+## (ui/version_choice.gd). Each profile asks once.
+func _ask_version() -> void:
+	for n: int in range(1, SaveManager.PROFILES + 1):
+		for v: String in CloudVersions.waiting(SaveManager.profile_dir(n)):
+			while Loader.active:  # not under the loading screen
+				await get_tree().process_frame
+				if not is_inside_tree():
+					return
+			if _leaving:
+				return
+			if await VersionChoice.ask(n, [v], true):
+				get_tree().reload_current_scene()  # Continue and the profile are the other version's now
+				return
+			if not is_inside_tree():
+				return
 
 
 ## An install from before built-in graphics started on Low still runs on High. Its settings file does
@@ -336,7 +358,25 @@ func _focus_first() -> void:
 
 # --- UI -------------------------------------------------------------------------------
 
+var _ui_locale: String = ""  # the language the menu was built in
+
+
+## Another language was chosen in Settings: the menu is built again in it, at once and without the
+## fade of the first time. CONTINUE, PROFILES and QUIT stayed in the old one until the next start.
+func _rebuild_ui() -> void:
+	_ui.get_parent().queue_free()
+	_fit_refs.clear()
+	_continue = null
+	_play = null
+	_profiles_btn = null
+	_build_ui()
+	_fade.color.a = 0.0
+	_main.modulate.a = 1.0
+	_intro_ms = -1
+
+
 func _build_ui() -> void:
+	_ui_locale = TranslationServer.get_locale()
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	_ui = Control.new()
@@ -356,14 +396,20 @@ func _build_ui() -> void:
 	_main = MarginContainer.new()
 	_main.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_main.add_theme_constant_override("margin_left", 84)
-	_main.add_theme_constant_override("margin_top", 70)
-	_main.add_theme_constant_override("margin_bottom", 48)
+	_main.add_theme_constant_override("margin_top", 48)
+	_main.add_theme_constant_override("margin_bottom", 40)
 	_ui.add_child(_main)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 0)
 	col.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_main.add_child(col)
 
+	# The name, the line under it and the buttons are one block, a little above the middle on any
+	# screen height; the version line stays at the bottom.
+	var above := Control.new()
+	above.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	above.size_flags_stretch_ratio = 0.7
+	col.add_child(above)
 	var title := UITheme.label("GREENFALL", 92, Color(1.0, 0.95, 0.86))
 	title.add_theme_font_override("font", _title_font())
 	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.22))
@@ -379,14 +425,15 @@ func _build_ui() -> void:
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 12)
 	col.add_child(gap)
-	var tagline: Label = UITheme.label(tr("One small robot. One very big cleanup."), 20, Color(0.92, 0.88, 0.8))
+	var tagline: Label = UITheme.label(tr("One small robot. One very big cleanup."), 20, UITheme.CREAM)
 	col.add_child(tagline)
 	_fit_refs["tagline"] = tagline  # [v6screens]
 	if Demo.is_demo():  # [steam]
 		col.add_child(UITheme.label(tr("DEMO  ·  the first district"), 15, UITheme.GOLD))
 	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.custom_minimum_size = Vector2(0, 36)
 	col.add_child(spacer)
+	_fit_refs["spacer"] = spacer
 
 	_menu_box = VBoxContainer.new()
 	_menu_box.add_theme_constant_override("separation", 10)
@@ -427,13 +474,13 @@ func _build_ui() -> void:
 		for v: String in details:
 			subs.append(pname + "  ·  " + v)
 		subs.append(pname)
-		_continue = _menu_button(tr("Continue"), _play_profile.bind(last), subs)
+		_continue = _menu_button(tr("Continue"), _play_profile.bind(last), subs, true)
 		_continue.name = "Continue"
 		buttons.append(_continue)
 	else:  # first launch: one big button
-		_play = _menu_button(tr("Play"), _play_profile.bind(active))
+		_play = _menu_button(tr("Play"), _play_profile.bind(active), "", true)
 		_play.name = "Play"
-		_play.add_theme_font_size_override("font_size", 30)
+		_play.add_theme_font_size_override("font_size", 26)
 		_play.set_meta("tall", true)
 		_play.custom_minimum_size.y = 76
 		buttons.append(_play)
@@ -446,15 +493,18 @@ func _build_ui() -> void:
 	if Demo.is_demo():  # [steam]
 		buttons.append(_menu_button(tr("Wishlist on Steam"), SteamService.open_store_page))
 	buttons.append(_menu_button(tr("Settings"), _open_settings))
-	# [v1menu] No Credits button (owner, 2026-11-08); the panel stays for --menu=credits.
+	buttons[-1].name = "Settings"
+	# [v1menu] No Credits button (owner, 2026-11-08): the notices are in Settings > Gameplay > Licenses.
 	buttons.append(_menu_button(tr("Quit"), func() -> void: FirstPicture.quit_game()))
+	buttons[-1].name = "Quit"
 	_chain_focus(buttons)
 	var spacer2 := Control.new()
-	spacer2.custom_minimum_size = Vector2(0, 26)
+	spacer2.custom_minimum_size = Vector2(0, 16)
+	spacer2.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(spacer2)
 	_fit_refs["spacer2"] = spacer2  # [v6screens]
 	var ver: String = str(ProjectSettings.get_setting("application/config/version", ""))
-	var ver_l: Label = UITheme.label(("v" + ver + "   ·   " if ver != "" else "") + tr("Made with Godot"), 13, Color(1, 1, 1, 0.7))
+	var ver_l: Label = UITheme.label(("v" + ver + "   ·   " if ver != "" else "") + tr("Made with Godot"), 13, Color(UITheme.CREAM, 0.75))
 	ver_l.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN  # [v8ui] its rect is its text, not the column (the song tag sits beside it)
 	col.add_child(ver_l)
 	_fit_refs["version"] = ver_l  # [v6screens]
@@ -467,7 +517,6 @@ func _build_ui() -> void:
 	_settings = SettingsPanel.new()
 	_settings.closed.connect(_on_sub_closed.bind(2))
 	_ui.add_child(_settings)
-	_build_credits()
 	_picker = ProfilePicker.new()  # [worlds2]
 	_picker.go.connect(func() -> void: _go(true))
 	_picker.closed.connect(_on_profiles_closed)
@@ -480,12 +529,14 @@ func _build_ui() -> void:
 	_ui.add_child(_fade)
 	_main.modulate.a = 0.0
 	_intro_ms = Time.get_ticks_msec()
-	# --menu=settings / --menu=credits / --menu=confirm open a sub-screen (screenshots).
+	# --menu=settings / --menu=licenses / --menu=confirm open a sub-screen (screenshots).
 	match DevHooks.get_s("menu", ""):
 		"settings":
 			_open_settings.call_deferred()
 			_settings.select_tab(int(DevHooks.get_f("tab", 0.0)))
-		"credits": _open_credits.call_deferred()
+		"licenses":
+			_open_settings.call_deferred()
+			_settings.open_licenses.call_deferred()
 		"confirm":  # the start-over confirm of the active profile
 			_dev_start_over.call_deferred()
 		"round-new", "round-continue":  # [orbB] dev / export checks: New Game or Continue from the title
@@ -524,7 +575,6 @@ func _title_font() -> FontVariation:
 	return f
 
 
-## A big left-aligned menu entry with an amber edge on hover. Optional second line underneath.
 ## [v6screens] A short screen (interface scale 1.25 / 1.5) gets a compact title: smaller logo and
 ## margins, slimmer buttons, no tagline on the shortest, so Quit and the version line stay on screen
 ## (tools/ui_audit.gd). The song tag hides when it would run into the menu.
@@ -544,17 +594,19 @@ func _fit_title() -> void:
 	var crowded: bool = not compact and rows_h > h - 350.0
 	compact = compact or crowded
 	var tiny: bool = h < 560.0
-	_main.add_theme_constant_override("margin_top", 70 if not compact else (22 if tiny else 36))
-	_main.add_theme_constant_override("margin_bottom", 48 if not compact else 16)
+	_main.add_theme_constant_override("margin_top", 48 if not compact else (16 if tiny else 28))
+	_main.add_theme_constant_override("margin_bottom", 40 if not compact else 16)
 	(_fit_refs["title"] as Label).add_theme_font_size_override("font_size", 92 if not compact else (54 if tiny else 68))
 	(_fit_refs["tagline"] as Control).visible = not tiny and not crowded
-	(_fit_refs["spacer2"] as Control).custom_minimum_size.y = 26.0 if not compact else 6.0
+	(_fit_refs["spacer"] as Control).custom_minimum_size.y = 36.0 if not compact else (12.0 if tiny else 20.0)
+	(_fit_refs["spacer2"] as Control).custom_minimum_size.y = 16.0 if not compact else 6.0
+	(_fit_refs["song"] as TitleSongTag).set_edge(32.0 if not compact else 10.0)
 	(_fit_refs["version"] as Control).visible = not tiny
 	_menu_box.add_theme_constant_override("separation", 10 if not compact else 6)
 	for c: Node in _menu_box.get_children():
 		if c is Button:
 			var tall: bool = bool((c as Button).get_meta("tall", false))
-			(c as Button).custom_minimum_size.y = (76.0 if tall else 56.0) if not compact else (62.0 if tall else 44.0)
+			(c as Button).custom_minimum_size.y = (76.0 if tall else 56.0) if not compact else (64.0 if tall else 46.0)
 	_fit_subs()
 	_fit_song()
 
@@ -622,36 +674,47 @@ func _fit_song() -> void:
 		song.visible = fits
 
 
+## A big left-aligned menu entry: glass, or amber for the one that starts the game (`primary`).
 ## `sub` is the second line, or a list of versions of it from longest to shortest (_fit_subs).
-func _menu_button(text: String, cb: Callable, sub: Variant = "") -> Button:
+func _menu_button(text: String, cb: Callable, sub: Variant = "", primary: bool = false) -> Button:
 	var subs: Array = sub if sub is Array else ([sub] if str(sub) != "" else [])
 	sub = str(subs[0]) if not subs.is_empty() else ""
 	var b := Button.new()
-	b.text = text.to_upper()
+	b.text = text
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.custom_minimum_size = Vector2(340, 56 if sub == "" else 76)
 	b.set_meta("tall", sub != "")  # [v6screens] _fit_title
-	b.add_theme_font_size_override("font_size", 21)
-	var pad_l: int = 22
-	var normal: StyleBoxFlat = UITheme.box(Color(0.05, 0.055, 0.06, 0.55), Color(1, 1, 1, 0.1), 1, 3, 12)
-	var hover: StyleBoxFlat = UITheme.box(Color(0.1, 0.09, 0.07, 0.8), UITheme.GOLD, 1, 3, 12)
-	hover.border_width_left = 4
-	var pressed: StyleBoxFlat = hover.duplicate()
-	pressed.bg_color = Color(0.22, 0.15, 0.06, 0.9)
+	b.add_theme_font_size_override("font_size", 22)
+	var normal: StyleBoxFlat
+	var hover: StyleBoxFlat
+	var pressed: StyleBoxFlat
+	if primary:
+		normal = Inst.box(Inst.AMBER)
+		hover = Inst.box(Inst.AMBER.lightened(0.18))
+		pressed = Inst.box(Inst.AMBER.darkened(0.15))
+	else:
+		normal = Inst.box(Color(UITheme.TEAL, 0.8), UITheme.RUST, 1)
+		hover = Inst.box(UITheme.BTN_HOVER, Color(UITheme.ICE, 0.6), 1)
+		hover.border_width_left = 4
+		pressed = hover.duplicate()
+		pressed.bg_color = UITheme.CHOSEN
 	for sb: StyleBoxFlat in [normal, hover, pressed]:
-		sb.content_margin_left = pad_l
+		sb.content_margin_left = SUB_PAD_L
 		if sub != "":
-			sb.content_margin_bottom = 30
+			sb.content_margin_top = 4
+			sb.content_margin_bottom = 28
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("focus", hover)
 	b.add_theme_stylebox_override("pressed", pressed)
 	b.add_theme_stylebox_override("hover_pressed", pressed)
-	b.add_theme_color_override("font_focus_color", UITheme.GOLD)
+	b.add_theme_font_override("font", Inst.strong())
+	for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, Inst.INK if primary else UITheme.CREAM)
 	if sub != "":
-		var l := UITheme.label(sub, 13, Color(0.8, 0.8, 0.76))
+		var l := Inst.text(sub, 15, Color(Inst.INK, 0.85) if primary else UITheme.MUTED)
 		l.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-		l.offset_left = pad_l
+		l.offset_left = SUB_PAD_L
 		l.offset_top = -32
 		l.offset_bottom = -12
 		l.offset_right = -SUB_PAD_R  # [v8ui] never past the button's right edge
@@ -691,9 +754,7 @@ func _save_summary() -> String:
 	var parts: Array[String] = [tr(CradleMode.world_name()), played, Currencies.local_amount(cubes, Currencies.world_planet())]  # [planets-money] that world's money
 	var saved: float = float(_save.get("saved_unix", 0.0))
 	if saved > 0.0:
-		var dt: Dictionary = Time.get_datetime_dict_from_unix_time(int(saved + Time.get_time_zone_from_system().get("bias", 0) * 60))
-		var months: Array[String] = [tr("Jan"), tr("Feb"), tr("Mar"), tr("Apr"), tr("May"), tr("Jun"), tr("Jul"), tr("Aug"), tr("Sep"), tr("Oct"), tr("Nov"), tr("Dec")]
-		parts.append("%d %s %02d:%02d" % [dt["day"], months[int(dt["month"]) - 1], dt["hour"], dt["minute"]])
+		parts.append(ProfileSlots.date_text(saved))
 	return "  ·  ".join(parts)
 
 
@@ -788,109 +849,15 @@ func _open_settings() -> void:
 	_settings.open_panel()
 
 
-func _open_credits() -> void:
-	_main.process_mode = Node.PROCESS_MODE_DISABLED
-	_main.visible = false
-	_credits.visible = true
-	_credits.modulate.a = 0.0
-	create_tween().tween_property(_credits, "modulate:a", 1.0, 0.2)
-	(_credits.get_meta("back") as Button).call_deferred("grab_focus")
-
-
-## Back from a sub-screen (1 = credits, 2 = settings, 4 = profiles): refocus the right button.
+## Back from a sub-screen (2 = settings, 4 = profiles): refocus the right button.
 func _on_sub_closed(which: int) -> void:
-	_credits.visible = false
+	if which == 2 and _ui_locale != TranslationServer.get_locale():
+		_rebuild_ui()
 	_main.process_mode = Node.PROCESS_MODE_INHERIT
 	_main.visible = true
 	var target: Button = _profiles_btn if which == 4 and _profiles_btn else _first_btn  # [worlds2]
 	for c: Node in _menu_box.get_children():
 		var b: Button = c as Button
-		if b and ((which == 1 and b.text == tr("Credits").to_upper()) or (which == 2 and b.text == tr("Settings").to_upper())):
+		if b and which == 2 and b.name == &"Settings":
 			target = b
 	target.grab_focus()
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if _leaving or _ui == null:
-		return
-	if event.is_action_pressed("ui_cancel"):
-		if _credits.visible:
-			_on_sub_closed(1)
-			get_viewport().set_input_as_handled()
-
-
-func _build_credits() -> void:
-	_credits = CenterContainer.new()
-	_credits.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_credits.visible = false
-	_ui.add_child(_credits)
-	var pc := PanelContainer.new()
-	pc.custom_minimum_size = Vector2(720, 0)
-	pc.add_theme_stylebox_override("panel", UITheme.box(Color(0.06, 0.065, 0.07, 0.88), UITheme.RUST, 1, 6, 22))
-	_credits.add_child(pc)
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
-	pc.add_child(vb)
-	vb.add_child(UITheme.label(tr("CREDITS"), 30, UITheme.GOLD))
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, 420)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	vb.add_child(scroll)
-	var rt := RichTextLabel.new()
-	rt.bbcode_enabled = true
-	rt.fit_content = true
-	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rt.add_theme_font_size_override("normal_font_size", 15)
-	rt.add_theme_font_size_override("bold_font_size", 17)
-	rt.add_theme_color_override("default_color", UITheme.CREAM)
-	rt.text = _credits_bbcode()
-	scroll.add_child(rt)
-	var back := Button.new()
-	back.text = tr("Back")
-	back.custom_minimum_size = Vector2(150, 44)
-	back.size_flags_horizontal = Control.SIZE_SHRINK_END
-	back.pressed.connect(_on_sub_closed.bind(1))
-	UITheme.juice(back)
-	vb.add_child(back)
-	_credits.set_meta("back", back)
-
-
-## docs/CREDITS.md condensed: intro paragraphs, then "Asset - author" per table row, by type.
-func _credits_bbcode() -> String:
-	var gold: String = UITheme.GOLD.to_html(false)
-	var muted: String = UITheme.MUTED.to_html(false)
-	var out: String = tr("[b][color=#%s]GREENFALL[/color][/b]\nCode, procedural meshes, synthesized audio and writing are original to Greenfall.\n\n") % gold
-	out += tr("Music by Lucas") + "\n\n"  # [tunes]
-	var f := FileAccess.open("res://docs/CREDITS.md", FileAccess.READ)
-	if f == null:
-		return out + tr("Third-party assets: CC0, Poly Haven (polyhaven.com).")
-	var by_type: Dictionary = {}
-	var order: Array[String] = []
-	var tail: Array[String] = []
-	var in_tail: bool = false
-	while not f.eof_reached():
-		var line: String = f.get_line().strip_edges()
-		if line.begins_with("| ") and not line.begins_with("| Asset") and not line.begins_with("|---"):
-			var cells: PackedStringArray = line.split("|", false)
-			if cells.size() >= 3:
-				var asset: String = cells[0].strip_edges()
-				var paren: int = asset.find(" (`")
-				if paren > 0:
-					asset = asset.substr(0, paren)
-				var kind: String = cells[1].strip_edges().capitalize()
-				if not by_type.has(kind):
-					by_type[kind] = []
-					order.append(kind)
-				(by_type[kind] as Array).append(tr("%s [color=#%s]by %s[/color]") % [asset, muted, cells[2].strip_edges()])
-		elif line.begins_with("## "):
-			in_tail = true
-			tail.append("[b][color=#%s]%s[/color][/b]" % [gold, line.substr(3).to_upper()])
-		elif in_tail and line != "":
-			tail.append(line)
-		elif line.begins_with("All third-party"):
-			out += line.replace("(https://polyhaven.com)", "(polyhaven.com)") + "\n\n"
-	for kind: String in order:
-		out += "[b][color=#%s]%sS[/color][/b]\n" % [gold, kind.to_upper()]
-		out += "\n".join(PackedStringArray(by_type[kind])) + "\n\n"
-	out += "\n".join(PackedStringArray(tail))
-	return out

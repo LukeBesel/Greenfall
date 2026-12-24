@@ -1,0 +1,78 @@
+{
+ "_doc": "What Juno says on the first visit to each base, by site number: bin = nothing is built yet, clear = the hexes round the landmark, wake = the landmark can be woken. A missing one keeps the general line (systems/glim/base_lines.gd). English; tr() at display.",
+ "1": {
+  "bin": "Everything's wet here. The trash bin first, before we slip.",
+  "clear": "Clear the hexes round the Spring Tank. Mind the puddles.",
+  "wake": "The Spring Tank gurgles already. Come and wake it!"
+ },
+ "2": {
+  "bin": "The sledges are still loaded. We'll need a trash bin.",
+  "clear": "Clear the hexes round the Drill Derrick. It wants room to swing.",
+  "wake": "The Drill Derrick can lift again. Do you want to wake it?"
+ },
+ "3": {
+  "bin": "Fishing huts! Let's put the trash bin down, off the ice.",
+  "clear": "Clear the hexes round the Lantern Tower. It wants to be seen.",
+  "wake": "Let's light the Lantern Tower. Somebody always did."
+ },
+ "4": {
+  "bin": "All the pipes end here. So does our trash. Bin first!",
+  "clear": "Clear the hexes round the Melt Stack. It's going to get warm.",
+  "wake": "The Melt Stack is ready. I'm not cold, I just like warm."
+ },
+ "5": {
+  "bin": "It's a very deep hole. Let's build the trash bin away from it.",
+  "clear": "Clear the hexes round the Headframe. Nothing goes down the hole, please.",
+  "wake": "The Headframe is ready to wake. I'll stay up here."
+ },
+ "6": {
+  "bin": "Glass everywhere, and most of it whole! The trash bin first.",
+  "clear": "Clear the hexes round the Ridge Tank. The domes want their water.",
+  "wake": "The Ridge Tank can fill the domes again. Shall we?"
+ },
+ "7": {
+  "bin": "So many snowcats, and no bin. Let's fix that.",
+  "clear": "Clear the hexes round the Last Snowcat. It would like to see out.",
+  "wake": "The Last Snowcat has waited long enough. Wake it!"
+ },
+ "8": {
+  "bin": "I can hear every other base from up here. Bin first, then we listen.",
+  "clear": "Clear the hexes round the Relay Mast. I want to hear more.",
+  "wake": "The Relay Mast is ready. Say something nice when it wakes."
+ },
+ "9": {
+  "bin": "It's colder inside the Cold Store than out here. Trash bin first.",
+  "clear": "Clear the hexes round the Store Stack. Somebody labelled everything.",
+  "wake": "The Store Stack is ready. It keeps things cold. On this moon."
+ },
+ "10": {
+  "bin": "The menu says soup. Let's start with the trash bin.",
+  "clear": "Clear the hexes round the Hall Tank. People ate here, so it's a mess.",
+  "wake": "Hot water for the kitchen! Let's wake the Hall Tank."
+ },
+ "11": {
+  "bin": "Halfway to somewhere. Good place for a trash bin.",
+  "clear": "Clear the hexes round the Road Snowcat. It's parked very neatly.",
+  "wake": "The Road Snowcat is ready. It knows the way better than I do."
+ },
+ "12": {
+  "bin": "Another shaft. They really liked holes. Trash bin first.",
+  "clear": "Clear the hexes round the North Headframe. The wall has chalk on it.",
+  "wake": "The North Headframe is ready. That's the last of the holes, I hope."
+ },
+ "13": {
+  "bin": "A ferry, stuck in the ice. We'll do the trash bin, then the rest.",
+  "clear": "Clear the hexes round the Ferry Lantern. The ferry will want to see it.",
+  "wake": "Let's light the Ferry Lantern. The ferry's only a little late."
+ },
+ "14": {
+  "bin": "I can tell you today's weather: cold. Trash bin first.",
+  "clear": "Clear the hexes round the Weather Mast. The wind helps a bit.",
+  "wake": "The Weather Mast is ready. I think it will say cold."
+ },
+ "15": {
+  "bin": "The pipe turns left here. We don't. Trash bin first.",
+  "clear": "Clear the hexes round the Pipe Derrick. Don't trip on the bend.",
+  "wake": "The Pipe Derrick is ready to wake. Straight ahead, then stop."
+ }
+}

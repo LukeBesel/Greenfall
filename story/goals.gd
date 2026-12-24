@@ -119,9 +119,9 @@ func is_done(i: int) -> bool:
 
 
 ## A Skimmer nets the trash off the lakes: with the whole planet clean there is none left to net, so
-## the card doesn't ask for one.
+## the card doesn't ask for one. A Skimmer that is already at work still earns the goal's reward.
 func _too_late(i: int) -> bool:
-	return str(chain[i]["id"]) == "skimmer_1" and Homeward.stored_pct(maxi(Homeward.current_planet(), 0)) >= 1.0 - Homeward.SHARE_EPS
+	return str(chain[i]["id"]) == "skimmer_1" and value_of(i) < target_of(i) and Homeward.stored_pct(maxi(Homeward.current_planet(), 0)) >= 1.0 - Homeward.SHARE_EPS
 
 
 func done_count() -> int:

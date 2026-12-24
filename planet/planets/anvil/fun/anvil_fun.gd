@@ -68,7 +68,12 @@ func _ready() -> void:
 	for part: String in PARTS:
 		if not ResourceLoader.exists(DIR + part + ".gd"):
 			continue
-		var node: FunPart = (load(DIR + part + ".gd") as GDScript).new()
+		# A part that doesn't compile is left out, so that it can't take the others down with it.
+		var script: GDScript = load(DIR + part + ".gd") as GDScript
+		if script == null or not script.can_instantiate():
+			push_error("AnvilFun: %s.gd could not be loaded" % part)
+			continue
+		var node: FunPart = script.new()
 		node.name = part.to_pascal_case()
 		node.fun = self
 		node.world = world

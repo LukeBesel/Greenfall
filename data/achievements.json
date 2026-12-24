@@ -114,7 +114,7 @@
   {
    "id": "perfect_1",
    "name": "Just Right",
-   "desc": "Press a perfect bale.",
+   "desc": "Press a perfect bale: chest full, but not overfilled.",
    "icon": "check",
    "cond": {
     "type": "stat",
@@ -320,11 +320,11 @@
   {
    "id": "robot_types",
    "name": "Whole Family",
-   "desc": "Build every kind of robot.",
+   "desc": "Build 5 different kinds of robot.",
    "icon": "swarm",
    "cond": {
     "type": "codex",
-    "target": 5,
+    "target": 11,
     "key": "robots"
    }
   },
@@ -482,7 +482,7 @@
   {
    "id": "hub_2",
    "name": "Home Improvements",
-   "desc": "Upgrade the hub.",
+   "desc": "Upgrade a base to level 2.",
    "icon": "gear",
    "cond": {
     "type": "hub_level",
@@ -492,7 +492,7 @@
   {
    "id": "hub_5",
    "name": "Hub Sweet Hub",
-   "desc": "Reach hub level 5.",
+   "desc": "Upgrade a base to level 5.",
    "icon": "rocket",
    "cond": {
     "type": "hub_level",
@@ -502,7 +502,7 @@
   {
    "id": "parts_10",
    "name": "Magpie",
-   "desc": "Collect 10 robot parts.",
+   "desc": "Find Parts in trash 10 times.",
    "icon": "chip",
    "cond": {
     "type": "stat",
@@ -513,7 +513,7 @@
   {
    "id": "air",
    "name": "Breath of Fresh Air",
-   "desc": "Filter 500 units of dusty air.",
+   "desc": "Filter 500 units of air: build Air Scrubbers at a base.",
    "icon": "wave",
    "cond": {
     "type": "stat",
@@ -524,7 +524,7 @@
   {
    "id": "codex_20",
    "name": "Well Read",
-   "desc": "Fill in 20 codex entries.",
+   "desc": "Fill in 20 Codex entries.",
    "icon": "book",
    "cond": {
     "type": "codex",
@@ -535,11 +535,11 @@
   {
    "id": "landmarks_all",
    "name": "Sightseer",
-   "desc": "Visit every kind of landmark.",
+   "desc": "Visit 9 different kinds of landmark.",
    "icon": "map",
    "cond": {
     "type": "codex",
-    "target": 9,
+    "target": 21,
     "key": "landmarks"
    }
   },
@@ -622,7 +622,7 @@
   {
    "id": "biome_1",
    "name": "Off-Road",
-   "desc": "Land at a wilderness base.",
+   "desc": "Land on a planet beyond Verdance.",
    "icon": "rocket",
    "cond": {
     "type": "list",
@@ -677,7 +677,7 @@
   {
    "id": "bloom_verdance",
    "name": "Verdance Bloom",
-   "desc": "The Cradle picked up Lumi's signal.",
+   "desc": "Clean more of Verdance until the Cradle picks up Lumi's signal.",
    "icon": "tree",
    "cond": {
     "type": "flag",
@@ -688,7 +688,7 @@
   {
    "id": "bloom_evergreen",
    "name": "Evergreen",
-   "desc": "Reach Evergreen, the last Bloom milestone.",
+   "desc": "Clean Verdance until it reaches Evergreen, the last Bloom milestone.",
    "icon": "leaf",
    "cond": {
     "type": "flag",
@@ -908,7 +908,7 @@
   {
    "id": "late_starseeds_100",
    "name": "World Mender",
-   "desc": "Reach 100 restoration across your worlds.",
+   "desc": "Reach a Restoration score of 100 across your worlds.",
    "icon": "star",
    "cond": {
     "type": "stat",
@@ -1006,8 +1006,8 @@
   },
   {
    "id": "home_planets_2",
-   "name": "One Down",
-   "desc": "Restore a second planet.",
+   "name": "Two Down",
+   "desc": "Clean two planets to 100%.",
    "icon": "leaf",
    "cond": {
     "type": "stat",
@@ -1018,7 +1018,7 @@
   {
    "id": "home_planets_4",
    "name": "Most of the Way",
-   "desc": "Restore four planets.",
+   "desc": "Clean four planets to 100%.",
    "icon": "tree",
    "cond": {
     "type": "stat",
@@ -1029,7 +1029,7 @@
   {
    "id": "home_planets_5",
    "name": "Five Alive",
-   "desc": "Restore every planet in the system.",
+   "desc": "Clean all five planets to 100%.",
    "icon": "trophy",
    "cond": {
     "type": "stat",
@@ -1072,7 +1072,7 @@
   },
     {"id": "extras_radio_6", "name": "Pirate Radio", "desc": "Unlock 6 songs on the base radio.", "icon": "wave", "cond": {"type": "stat", "key": "radio_songs", "target": 6}},
     {"id": "extras_radio_all", "name": "Full Rotation", "desc": "Unlock every song on the base radio.", "icon": "star", "cond": {"type": "stat", "key": "radio_songs", "target": 14}},
-    {"id": "extras_album_4", "name": "Then and Now", "desc": "Collect 4 pictures in the photo album.", "icon": "map", "cond": {"type": "stat", "key": "album_shots", "target": 4}},
+    {"id": "extras_album_4", "name": "Then and Now", "desc": "Collect 4 before and after pictures in the photo album.", "icon": "map", "cond": {"type": "stat", "key": "album_shots", "target": 4}},
     {"id": "extras_retire_1", "name": "Happy Retirement", "desc": "Retire a robot to the nursery garden.", "icon": "bot", "cond": {"type": "stat", "key": "robots_retired", "target": 1}},
     {"id": "extras_visits_5", "name": "Garden Party", "desc": "Say hi to the nursery caretakers 5 times.", "icon": "flower", "cond": {"type": "stat", "key": "nursery_visits", "target": 5}},
     {"id": "trail_cat_friend_1", "name": "Room for Two", "desc": "Choose a pet to walk with Lumi.", "icon": "heart", "cond": {"type": "flag", "target": 1, "key": "cat_friend"}},
@@ -1083,8 +1083,8 @@
     {"id": "trail_bellford_bridge_1", "name": "Meet Me Halfway", "desc": "Repair the Bellford bridge.", "icon": "map", "cond": {"type": "stat", "target": 1, "key": "bellford_bridge"}},
     {"id": "trail_hubs_woken_3", "name": "Lights in the Windows", "desc": "Wake three bases.", "icon": "bot", "cond": {"type": "stat", "target": 3, "key": "hubs_woken"}},
     {"id": "trail_planet_flights_5", "name": "Frequent Flyer", "desc": "Take five flights between planets.", "icon": "rocket", "cond": {"type": "stat", "target": 5, "key": "planet_flights"}},
-    {"id": "trail_hexes_restored_100", "name": "A Hundred Little Gardens", "desc": "Restore 100 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 100, "key": "hexes_restored"}},
-    {"id": "trail_hexes_restored_1000", "name": "A Greener Horizon", "desc": "Restore 1,000 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 1000, "key": "hexes_restored"}},
+    {"id": "trail_hexes_restored_100", "name": "A Hundred Little Gardens", "desc": "Fully restore 100 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 100, "key": "hexes_restored"}},
+    {"id": "trail_hexes_restored_1000", "name": "A Greener Horizon", "desc": "Fully restore 1,000 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 1000, "key": "hexes_restored"}},
     {"id": "trail_rescue", "name": "A Helping Hand", "desc": "Free a stuck cleaner by walking up to it.", "icon": "heart", "cond": {"type": "stat", "target": 1, "key": "robots_rescued"}},
     {"id": "trail_cat_walk", "name": "Four Paws on Tour", "desc": "Walk 1 km together with a pet.", "icon": "heart", "cond": {"type": "stat", "target": 1000, "key": "cat_metres"}}
  ]

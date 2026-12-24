@@ -7,7 +7,8 @@ extends Node
 ##   --fun-clean=K        makes that share of each base's land clean first, 0..1 (default: as it is)
 ##   --fun-shots=DIR      absolute; rendered runs save DIR/<part>_<site>_<name>.png
 ##   --fun-reload=1       saves at the end, so that a second start with the same --save-dir and
-##                        without --fresh shows what came back
+##                        --planet-start=none, without --fresh, shows what came back
+##                        (--planet-start=anvil always begins a new world)
 ## `[fun] ok / FAIL` lines; quits when done, 1 after a FAIL.
 
 var _world: Node

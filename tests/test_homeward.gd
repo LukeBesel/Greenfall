@@ -7,6 +7,8 @@ extends GutTest
 ## opened (--open-planets). The release ends on Verdance while they are closed: no system map, no
 ## drive, no tech cap, the real finale. Those rules are tests/test_one_planet_ending.gd.
 
+const Ways := preload("res://tests/support/ways.gd")
+
 var _keep: Array
 var _profile: Dictionary
 
@@ -65,6 +67,22 @@ func test_last_cell_counts_for_discovery_chart_and_departure_across_saves() -> v
 	assert_true(Homeward.leave_ready(0))
 	assert_true(Homeward.charted(1, Homeward.pct_list()))
 	assert_true(Homeward.discovered(1))
+
+
+func test_a_way_that_was_open_before_the_story_rule_stays_open() -> void:
+	CradleMode.profile = CradleMode.from_dict({"homeward": {"pct": {"verdance": 0.3, "ochre": 0.15}, "drive": 5, "whole_cells": true}})
+	assert_true(Homeward.leave_ready(1), "charted under the old rule, not flown to yet")
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	assert_eq(Objectives.way_label(), "", "the card asks for nothing more")
+	assert_eq(SystemMap.launch_blocker(null, 2), "")
+	CradleMode.profile = CradleMode.from_dict({"homeward": {"pct": {"verdance": 0.3, "ochre": 0.14}, "drive": 5, "whole_cells": true}})
+	Homeward.state()["pct"]["ochre"] = Homeward.leave_pct(1) + 0.01
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	assert_false(Homeward.leave_ready(1), "the rule was there first: a reload does not go round it")
+	Homeward.mark_beat(Homeward.leave_story_beat(1))
+	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
+	assert_true(Homeward.leave_ready(1), "and the story point is kept")
 
 
 func test_legacy_chart_without_visit_and_earned_tool_survive_once() -> void:
@@ -156,15 +174,19 @@ func test_reach_needs_drive_and_chart() -> void:
 	assert_ne(Homeward.reach_blocker(1, 0, pcts), "", "no drive")
 	assert_eq(Homeward.reach_blocker(1, 5, pcts), "", "Mk V reaches Ochre")
 	assert_ne(Homeward.reach_blocker(2, 5, pcts), "", "Tidewell needs Ochre's chart")
-	pcts[1] = 0.15  # [planets] Ochre 15% clean charts Tidewell
+	pcts[1] = Homeward.leave_pct(1)  # [planets] Ochre clean enough charts Tidewell
+	assert_ne(Homeward.reach_blocker(2, 5, pcts), "", "once its story has come that far too")
+	Homeward.mark_beat(Homeward.leave_story_beat(1))  # Ochre's story has come to its way onward
 	assert_eq(Homeward.reach_blocker(2, 5, pcts), "")
 	pcts[2] = 0.6
+	Homeward.mark_beat(Homeward.leave_story_beat(2))
 	assert_ne(Homeward.reach_blocker(3, 5, pcts), "", "Rime needs Mk VI")
 	assert_eq(Homeward.reach_blocker(3, 6, pcts), "")
 
 
 func test_tidewell_chart_guides_the_player_to_the_rime_drive() -> void:
-	var pcts := [1.0, 0.15, 0.15, 0.0, 0.0]
+	Ways.told()
+	var pcts := [1.0, Homeward.leave_pct(1), Homeward.leave_pct(2), 0.0, 0.0]
 	assert_true(Homeward.charted(3, pcts))
 	assert_ne(Homeward.reach_blocker(3, 5, pcts), "")
 	assert_eq(Homeward.reach_blocker(3, 6, pcts), "")
@@ -183,7 +205,7 @@ func test_tidewell_chart_guides_the_player_to_the_rime_drive() -> void:
 	CradleMode.profile.current = 2
 	var stops: OrbitSites = autofree(OrbitSites.new())
 	var saved := Homeward.hud_override
-	Homeward.hud_override = 0.15
+	Homeward.hud_override = Homeward.leave_pct(2)
 	GameState.currencies = {"cubes": BigNum.from_float(1200000), "parts": BigNum.from_float(499)}
 	assert_false(stops._prefer_planets(goal), "one Part short keeps local trips first")
 	GameState.currencies["parts"] = BigNum.from_float(500)
@@ -219,10 +241,11 @@ func test_drive_gates_and_costs() -> void:
 	assert_true(Homeward.buy_drive())
 	assert_eq(Homeward.drive(), 5)
 	Homeward.hud_override = -1.0
-	assert_ne(Homeward.drive_blocker(), "", "Mk VI waits for Tidewell's 15%")
+	assert_ne(Homeward.drive_blocker(), "", "Mk VI waits for Tidewell's share")
 	pct["ochre"] = 0.9
 	assert_ne(Homeward.drive_blocker(), "", "Ochre's progress does not build Tidewell's drive")
-	pct["tidewell"] = 0.15
+	pct["tidewell"] = Homeward.leave_pct(2)
+	Homeward.mark_beat(Homeward.leave_story_beat(2))
 	assert_eq(Homeward.drive_blocker(), "")
 	assert_true(Homeward.relics().is_empty())
 	assert_true(Homeward.buy_drive())
@@ -321,6 +344,7 @@ func test_leave_each_planet_at_its_own_threshold() -> void:
 	for k: int in range(1, ids.size()):
 		assert_ne(Homeward.reach_blocker(k, 7, Homeward.pct_list()), "", "%s shut before %s's threshold" % [ids[k], ids[k - 1]])
 		pct[ids[k - 1]] = Homeward.leave_pct(k - 1)
+		Homeward.mark_beat(Homeward.leave_story_beat(k - 1))
 		while Homeward.drive() < int(Homeward.planet_def(k).get("nav", 0)):
 			assert_eq(Homeward.drive_blocker(), "", "drive for %s: %s" % [ids[k], Homeward.drive_blocker()])
 			assert_true(Homeward.buy_drive())
@@ -356,6 +380,7 @@ func test_later_planet_tech_caps_and_unlocks() -> void:
 
 
 func test_verdance_maps_follow_the_rocket_to_rime_before_anvil_at_ninety_percent() -> void:
+	Ways.told()
 	Homeward.state().drive = 5
 	Homeward.hud_override = 1.0
 	for k: int in [1, 2]:
@@ -1222,27 +1247,87 @@ func test_crew_after_boarding_cannot_open_departure() -> void:
 	assert_eq(Homeward.stored_pct(0), 0.0)
 
 
-## Robots of a later planet slow down past 15%. Unexplained, that looks like a fault.
-func test_wren_says_once_why_a_later_planets_robots_slow_down() -> void:
+## A later planet can wait for its story too, as Verdance does for its bases and the rocket's repair.
+func test_ochres_way_onward_needs_its_share_and_its_story() -> void:
 	Homeward.make_planet_world(1)
 	CradleMode.profile["current"] = 1
+	Homeward.state()["drive"] = 7
+	Homeward.state()["pct"]["ochre"] = 0.3
+	assert_false(Homeward.leave_ready(1), "clean enough, the story isn't there yet")
+	assert_false(Homeward.charted(2, Homeward.pct_list()))
+	assert_string_contains(Homeward.departure_blocker(1), tr("Clean enough. Follow the card to find the way on."))
+	assert_string_contains(Objectives.way_label(), "25%", "the card names both parts")
+	assert_string_contains(Objectives.way_label(), "30%")
+	Homeward.mark_beat(Homeward.leave_story_beat(1))
+	assert_true(Homeward.leave_ready(1))
+	assert_true(Homeward.charted(2, Homeward.pct_list()))
+	Homeward.state()["pct"]["ochre"] = 0.1
+	assert_false(Homeward.leave_ready(1), "the story alone is not enough")
+	assert_eq(Homeward.leave_text(1), Homeward.planet_name(1) + " · " + tr("Clean %d%% of base areas (%d%% now)") % [25, 10])
+
+
+func test_a_way_that_was_open_before_stays_open() -> void:
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	Homeward.state()["pct"]["ochre"] = 0.16
+	Homeward.mark_beat(StoryArc.exit_beat(1))
+	assert_true(Homeward.leave_ready(1))
+	assert_true(Homeward.charted(2, Homeward.pct_list()))
+	assert_eq(Objectives.way_label(), "")
+
+
+## A planet left before the rule, its card already on the last step: its crews reach the share while Lumi is
+## away. Its save tells how far its story is, so the way opens there and then, as it did before the rule.
+func test_a_story_told_before_the_rule_counts_while_lumi_is_away() -> void:
+	for k: int in [1, 2, 3]:
+		CradleMode.profile = CradleMode.from_dict({"homeward": {"pct": {}, "drive": 7, "whole_cells": true}})
+		var pid := str(Homeward.planet_def(k)["id"])
+		var w: Dictionary
+		for j: int in range(1, k + 1):  # he flew on from planet to planet, and is back on Verdance
+			w = Homeward.make_planet_world(j)
+		var ids: Array = Chapters.story_ids(pid)
+		var last: int = ids.find(str(Homeward.leave_def(k)["story"]))
+		assert_gt(last, 0)
+		var need: int = roundi(Homeward.leave_pct(k) * 100.0)
+		for row: Array in [[last, [], need, true], [last - 1, [], need, false], [last, [], need - 1, false], [last - 1, [ids[last - 1]], need, true]]:
+			var flags := {"route_ids": ids, "objective_step": float(row[0]), "route_done": row[1]}  # numbers as JSON brings them back
+			RemoteProgress.sample = {"world": w, "snap": RemoteProgress.globe_snapshot({"flags": flags},
+				{"planet_id": pid, "robots": {}, "crew_regions": {"pct": [row[2], 100], "hubs": {}}}, w)}
+			assert_eq(Homeward.leave_ready(k), row[3], "%s at step %d of %d, %d%%" % [pid, row[0], last, row[2]])
+			assert_eq(Homeward.charted(k + 1, Homeward.pct_list()), row[3])
+			assert_eq(SystemMap.launch_blocker(null, k + 1) == "", row[3])
+		# An older order of the steps: the landing would go back to those never done.
+		RemoteProgress.sample["snap"] = RemoteProgress.globe_snapshot({"flags": {"route_ids": [ids[0], ids[last]], "objective_step": 1.0}},
+			{"planet_id": pid, "robots": {}, "crew_regions": {"pct": [need, 100], "hubs": {}}}, w)
+		assert_false(Homeward.leave_ready(k), "%s: chapters added since are still to come" % pid)
+	RemoteProgress.sample = {}
+
+
+## Robots of a later planet slow down past 15%. Unexplained, that looks like a fault.
+func test_wren_says_once_why_a_later_planets_robots_slow_down() -> void:
+	Ways.slow_after_fifteen()
+	Homeward.make_planet_world(1)
+	Homeward.make_planet_world(2)
+	CradleMode.profile["current"] = 2
 	var show := _returning_director()
 	var wren := show.world.wren as Wren
 	GameState.flags["signal_tower"] = 0
-	show._late_word(1, 0.25)
+	show._late_word(2, 0.25)
 	assert_does_not_have(show._queue, "late", "WREN is silent until the tower stands")
 	GameState.flags["signal_tower"] = 1
-	show._late_word(1, 0.15)
+	show._late_word(2, 0.15)
 	assert_does_not_have(show._queue, "late")
 	show._late_word(0, 0.5)
 	assert_does_not_have(show._queue, "late", "Verdance's crews never slow")
-	show._late_word(1, 0.95)
+	show._late_word(2, 0.95)
 	assert_does_not_have(show._queue, "late", "too late to matter")
-	show._late_word(1, 0.25)
-	show._late_word(1, 0.26)
+	show._late_word(2, 0.25)
+	show._late_word(2, 0.26)
 	assert_eq(show._queue.count("late"), 1)
 	show._pump()
-	assert_true(Homeward.beat_done("ochre_late"))
+	assert_true(Homeward.beat_done("tidewell_late"))
 	assert_eq(wren.queued(), 1)
-	show._late_word(1, 0.4)
+	show._late_word(2, 0.4)
 	assert_does_not_have(show._queue, "late", "once per planet")
+	SphereCrew._late_cfg.clear()
+

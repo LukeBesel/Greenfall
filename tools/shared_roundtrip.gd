@@ -81,6 +81,7 @@ static func setup(s: Node, check: Callable) -> void:
 	# [drones] Builder: parts in the bin, fragments, a preset, a type design.
 	for id: String in ["treads", "big_eye", "rotor", "long_forks", "top_hat", "mist_sprayer"]:
 		RobotBuilder.add_part(id, 2)
+	RobotBuilder.add_part("propeller_cap")  # request 3's reward: a save past it gets a missing one on load
 	RobotBuilder.add_fragments(3)
 	RobotBuilder.save_preset("clean", {"mobility": "treads", "head": "big_eye", "topper": "top_hat"})
 	GameState.flags["locker_owned"] = true

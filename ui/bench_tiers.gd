@@ -136,6 +136,9 @@ static func buy(w: Node = null) -> bool:
 	if str(def(t).get("build", "")) != "":  # [v10pace] a machine of its own (the Bot Bay): it shows up in the yard
 		YardBuilds.events.built.emit(str(def(t)["build"]))
 		return true
+	# The Request Board announces itself, with what it is for (Contracts._announce_unlock).
+	if "contracts" in def(t).get("tabs", []) and not GameState.flags.get("requests_unlocked", false):
+		return true
 	var names: Array[String] = []
 	for tab: Variant in def(t).get("tabs", []):
 		for td: Dictionary in UpgradesScreen.TABS:

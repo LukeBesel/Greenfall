@@ -1,17 +1,60 @@
 {
-  "_doc": "How the crews of planets 2 to 5 slow down once a planet's story is on its way (robots/sphere/sphere_crew.gd late_pace_at). Up to 'from' of the planet clean they work at full speed, then ease down until 'full' and stay there: the trash that is left lies deeper. 'pace' is for robots in Lumi's sight, the bases' own cleaning and trips away; 'unseen' for robots out of sight, which spend most of their time driving from hex to hex. It follows the planet, not the crew, so one more robot always helps in full. With pace 0.35 for all, 75 robots still finished Ochre at about minute 230 of a test play (goal 360). 'planets' has what differs per planet; a planet.json can carry its own \"late_work\" block on top. Verdance never slows.",
+  "_doc": "How fast the crews of planets 2 to 5 work by how clean their planet is (robots/sphere/sphere_crew.gd late_pace_at). Each point is a share of the planet clean; between two points the pace goes over evenly. 'way' holds until WREN has told that the planet's way onward is open (beat <planet>_exit), 'after' from then on; while Lumi is on another planet he can't tell it, so a crew keeps the 'way' pace until Lumi's next landing. 'pace' is for robots in Lumi's sight, 'unseen' for robots out of sight, which spend most of their time driving from hex to hex, 'away' for the bases' own cleaning and for trips away. Lucas's hours count until the next planet opens: up to there the big crews work slowly out of sight, so the story and Lumi carry the way, and after it they clean faster. A planet.json can carry its own block as \"late_work\". Verdance's pace is always 1.",
   "late_work": {
-    "from": 0.15,
-    "full": 0.3,
-    "pace": 0.35,
-    "unseen": 0.15
+    "way": [
+      {"at": 0, "pace": 1, "unseen": 0.3, "away": 0.3},
+      {"at": 0.02, "pace": 1, "unseen": 0.1, "away": 0.12},
+      {"at": 0.06, "pace": 1, "unseen": 0.05, "away": 0.06}
+    ],
+    "after": [
+      {"at": 0, "pace": 1, "unseen": 0.25, "away": 0.35}
+    ]
   },
   "planets": {
     "ochre": {
-      "unseen": 0.12
+      "_doc": "Measured with 0.25 and 0.35 after the story: 25% at minute 204, 74% at 273, so 100% near 310 instead of 360.",
+      "way": [
+        {"at": 0, "pace": 1, "unseen": 0.3, "away": 0.3},
+        {"at": 0.02, "pace": 1, "unseen": 0.1, "away": 0.12},
+        {"at": 0.06, "pace": 1, "unseen": 0.05, "away": 0.06}
+      ],
+      "after": [
+        {"at": 0, "pace": 1, "unseen": 0.16, "away": 0.23}
+      ]
     },
     "tidewell": {
-      "unseen": 0.2
+      "_doc": "Measured with 0.25 and 0.35 after the story: 33.6% at minute 248, 39.3% at 255, so 100% near 330 instead of 400.",
+      "way": [
+        {"at": 0, "pace": 1, "unseen": 0.3, "away": 0.3},
+        {"at": 0.02, "pace": 1, "unseen": 0.1, "away": 0.12},
+        {"at": 0.06, "pace": 1, "unseen": 0.05, "away": 0.06}
+      ],
+      "after": [
+        {"at": 0, "pace": 1, "unseen": 0.11, "away": 0.16}
+      ]
+    },
+    "rime": {
+      "way": [
+        {"at": 0, "pace": 1, "unseen": 0.35, "away": 0.35},
+        {"at": 0.03, "pace": 1, "unseen": 0.22, "away": 0.24},
+        {"at": 0.1, "pace": 1, "unseen": 0.12, "away": 0.14}
+      ],
+      "after": [
+        {"at": 0, "pace": 1, "unseen": 0.25, "away": 0.35}
+      ]
+    },
+    "anvil": {
+      "_doc": "No planet comes after Anvil, so the crews speed up once its story's last cleaning mark (anvil_count, 20%) is reached. Measured with 0.25 and 0.35 there: 0.8 points a minute, 100% near minute 315 instead of 560.",
+      "way": [
+        {"at": 0, "pace": 1, "unseen": 0.3, "away": 0.3},
+        {"at": 0.02, "pace": 1, "unseen": 0.1, "away": 0.12},
+        {"at": 0.06, "pace": 1, "unseen": 0.05, "away": 0.06},
+        {"at": 0.2, "pace": 1, "unseen": 0.05, "away": 0.06},
+        {"at": 0.21, "pace": 1, "unseen": 0.11, "away": 0.15}
+      ],
+      "after": [
+        {"at": 0, "pace": 1, "unseen": 0.11, "away": 0.15}
+      ]
     }
   }
 }

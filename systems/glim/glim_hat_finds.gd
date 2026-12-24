@@ -56,6 +56,7 @@ static func on_clean(hid: int, center: Vector3, quiet: bool = false) -> String:
 	var title := TranslationServer.translate(str(Glim.look("hats", id)["name"]))
 	# TRANSLATORS: %s is the name of a hat discovered in the debris.
 	EventBus.toast.emit(TranslationServer.translate("Found %s for Juno. Try it on at the Locker.") % title, "story")
+	Audio.play("find", 1.0, -6.0)
 	if not quiet:
 		Glim.hat_events.found_nearby.emit(id, center)
 	return id

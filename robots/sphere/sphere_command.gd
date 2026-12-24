@@ -163,7 +163,7 @@ func change_count(step: int) -> void:
 	var cur: int = total if ct[0] == 0 else ct[0]
 	var nxt: int = clampi(cur + step, 1, total)
 	if cur == nxt:
-		_count_refused(tr("All robots for this job are already assigned.") if step > 0 else tr("At least one robot works a zone. Erase the paint to call none."))
+		_count_refused(tr("All robots for this job are already assigned.") if step > 0 else tr("A zone needs at least one robot. Erase the paint to send none."))
 		return
 	dispatch_hint = ""
 	_hint_left = 0.0
@@ -497,7 +497,7 @@ func _clear_pin() -> void:
 
 func _set_pin(cell: int) -> void:
 	if not grid or not surface or cell < 0 or cell >= grid.cell_count():
-		_count_refused(tr("Point at a block to set a waypoint."))
+		_count_refused(tr("Point at a hex to set a waypoint."))
 		return
 	# Clearing an existing destination never issues a remote order.
 	if pin_cell() == cell:
@@ -800,9 +800,9 @@ func _dispatch(cell: int, chosen: Dictionary = {}, row_job: String = "") -> void
 	if crew and crew._claimed.has(cell):
 		dispatch_hint = str(crew._claimed[cell]) + "  ·  " + tr("Already assigned.")
 	elif not crew or not grid or cell < 0 or cell >= grid.cell_count() or not crew.wants(job, cell):
-		dispatch_hint = tr("Pick a block with work for this robot.")
+		dispatch_hint = tr("Pick a hex with work for this robot.")
 	else:
-		dispatch_hint = tr("No available robot can reach this block.")
+		dispatch_hint = tr("No available robot can reach this hex.")
 	Audio.play("buzz", 1.2, -10.0)
 
 
@@ -827,7 +827,7 @@ func send_to_selection(job: String) -> void:
 	var hub := view_hub()
 	var area := crew.zone_for("clean" if job == "find" else job, hub)
 	if area.is_empty():
-		_count_refused(tr("Select some ground first, or drag this row to a block."))
+		_count_refused(tr("Select some ground first, or drag this row to a hex."))
 		return
 	var workers := crew.hub_robots(hub)
 	var limit := crew.zone_count(job, hub)
@@ -845,7 +845,7 @@ func send_to_selection(job: String) -> void:
 			break
 		sent += 1
 	if sent == 0 and already == 0:
-		_count_refused(tr("No free robot can reach that work. Try a closer block."))
+		_count_refused(tr("No free robot can reach that work. Try a closer hex."))
 		return
 	dispatch_hint = tr("Robots heading there or working: %d") % (already + sent)
 	_hint_left = 2.0

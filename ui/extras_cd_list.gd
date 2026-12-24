@@ -1,21 +1,18 @@
 class_name ExtrasCdList
 extends RefCounted
-## [tunes] The Keepsakes "CD Player" tab (ui/extras_panel.gd): your CDs with the artist, locked
+## [tunes] The Keepsakes "CD player" tab (ui/extras_panel.gd): your CDs with the artist, locked
 ## ones with a lock and where they are found, a Shuffle row on top, and what is playing now.
-
-const CD_COLOR := Color(0.62, 0.86, 1.0)
 
 
 static func _t(s: String) -> String:
 	return TranslationServer.translate(s)
 
 
-static func _col(body: Control, width: float, title: String) -> VBoxContainer:
+static func _col(body: Control, share: float, title: String) -> VBoxContainer:
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UITheme.box(UITheme.CARD_BG, Color(1, 1, 1, 0.06), 1, 8, 12))
-	pc.custom_minimum_size = Vector2(width, 0)
-	if width <= 0.0:
-		pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pc.add_theme_stylebox_override("panel", TreasureShelf._glass(16))
+	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pc.size_flags_stretch_ratio = share
 	body.add_child(pc)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -23,10 +20,10 @@ static func _col(body: Control, width: float, title: String) -> VBoxContainer:
 	pc.add_child(sc)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", 8)
 	sc.add_child(vb)
 	if title != "":
-		vb.add_child(UITheme.label(title, 12, UITheme.MUTED))
+		vb.add_child(UITheme.label(title, 14, UITheme.MUTED))
 	return vb
 
 
@@ -59,15 +56,21 @@ static func _row(parent: Control, text: String, icon: String, icon_col: Color, c
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.clip_text = true
 	b.custom_minimum_size = Vector2(0, h)
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 15)
 	b.pressed.connect(func() -> void:
 		Audio.play("click", 1.0, -6.0)
 		cb.call())
 	parent.add_child(b)
 	if icon != "":
 		var iv := ResearchIcons.IconView.new(icon, 26, icon_col, false)
-		iv.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
-		iv.position.x -= 10
+		iv.anchor_left = 1.0
+		iv.anchor_right = 1.0
+		iv.anchor_top = 0.5
+		iv.anchor_bottom = 0.5
+		iv.offset_left = -36.0
+		iv.offset_right = -10.0
+		iv.offset_top = -13.0
+		iv.offset_bottom = 13.0
 		b.add_child(iv)
 	return b
 
@@ -77,16 +80,17 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 	var avail: Array[String] = Tunes.listed()  # [one planet] without the CDs of closed planets
 	var mode: String = Radio.playing()
 	var now: String = Tunes.now_playing()
-	var left: VBoxContainer = _col(body, 440, _t("CDS  ·  %d / %d") % [Tunes.found_count(), avail.size()])
+	var left: VBoxContainer = _col(body, 1.2, _t("CDS  ·  %d / %d") % [Tunes.found_count(), avail.size()])
 	var shuf: Button = _row(left, "%s%s\n%s" % ["▶  " if mode == Tunes.SHUFFLE else "", _t("Shuffle"), _t("All your CDs, at random")],
-		"recycle", CD_COLOR, func() -> void:
+		"recycle", UITheme.ICE, func() -> void:
 			if not Tunes.can_play(Tunes.SHUFFLE):
 				EventBus.toast.emit(access_hint(), "hint")
 				return
 			if Radio.play(Tunes.SHUFFLE):
 				EventBus.toast.emit(_t("CD player: shuffle"), "low")
 			rebuild.call())
-	shuf.add_theme_color_override("font_color", UITheme.GOLD if mode == Tunes.SHUFFLE else UITheme.CREAM)
+	if mode == Tunes.SHUFFLE:
+		ExtrasPanel._mark(shuf)
 	on_btn.call(shuf)
 	var focus: Button = shuf if mode == Tunes.SHUFFLE else null
 	for id: String in avail:
@@ -95,7 +99,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		var playable := ok and Tunes.can_play(id)
 		var txt: String
 		if ok:
-			txt = "%s%s\n%s" % ["▶  " if cur else "", _t(Tunes.title(id)), Tunes.credit(id)]
+			txt = "%s%s\n%s" % ["▶  " if cur else "", _t(Tunes.title(id)), _t("by %s") % _t(Tunes.artist_name(id))]
 		else:
 			txt = "? ? ?\n%s" % _where(id)
 		var b: Button = _row(left, txt, "" if playable else "lock", Color(UITheme.MUTED, 0.7), func() -> void:
@@ -108,45 +112,49 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 			if Radio.play(id):
 				EventBus.toast.emit(_t("Now playing: %s by %s") % [_t(Tunes.title(id)), _t(Tunes.artist_name(id))], "low")
 			rebuild.call())
-		b.add_theme_color_override("font_color", UITheme.GOLD if cur else (UITheme.CREAM if playable else UITheme.MUTED))
+		b.add_theme_color_override("font_color", UITheme.CREAM if playable else UITheme.MUTED)
+		if cur:
+			ExtrasPanel._mark(b)
 		on_btn.call(b)
 		if cur:
 			focus = b
 	if not Tunes.held().is_empty():
-		left.add_child(UITheme.label(_t("CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d") % [Tunes.held().size(), Tunes.case_size()], 12, UITheme.MUTED))
+		left.add_child(UITheme.label(_t("CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d") % [Tunes.held().size(), Tunes.case_size()], 14, UITheme.MUTED))
 		for id: String in Tunes.held():
 			var sb: Button = _row(left, "%s\n%s" % [_t("Play once: %s") % _t(Tunes.title(id)), _t("by %s") % _t(Tunes.artist_name(id))], "", Color.WHITE, func() -> void:
 				Tunes.play_scratched(id)
 				rebuild.call())
-			sb.add_theme_color_override("font_color", Color(0.75, 0.8, 0.86))
+			sb.add_theme_color_override("font_color", UITheme.CREAM)
 			on_btn.call(sb)
 	if focus:
 		focus.call_deferred("grab_focus")
-	var right: VBoxContainer = _col(body, 0, _t("NOW PLAYING"))
+	var right: VBoxContainer = _col(body, 1.0, _t("NOW PLAYING"))
+	var disc := CollectIcon.new("disc", mode != "", CodexScreen.COLLECT_COLOR, 64.0)
+	disc.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	right.add_child(disc)
 	if mode != "" and (mode == Tunes.SHUFFLE or Tunes.is_found(mode)):
 		var id: String = now if now != "" else (mode if mode != Tunes.SHUFFLE else "")
 		if mode == Tunes.SHUFFLE:
-			right.add_child(UITheme.label(_t("Shuffle"), 14, CD_COLOR))
+			right.add_child(UITheme.label(_t("Shuffle"), 14, UITheme.ICE))
 		if id != "":
-			right.add_child(UITheme.label(_t(Tunes.title(id)), 26, Color.WHITE))
+			right.add_child(UITheme.label(_t(Tunes.title(id)), 22, UITheme.CREAM))
 			var a: Dictionary = Tunes.artist(str(Tunes.song(id).get("artist", "")))
-			right.add_child(UITheme.label(Tunes.credit(id), 16, UITheme.GOLD))
+			right.add_child(UITheme.label(Tunes.credit(id), 16, UITheme.ICE))
 			if str(Tunes.song(id).get("desc", "")) != "":
 				right.add_child(_wrap(_t(str(Tunes.song(id).get("desc", ""))), 15, UITheme.MUTED))
-			right.add_child(_wrap("%s  ·  %s" % [_t(str(a.get("genre", ""))), _t(str(a.get("bio", "")))], 13, UITheme.MUTED))
+			right.add_child(_wrap("%s  ·  %s" % [_t(str(a.get("genre", ""))), _t(str(a.get("bio", "")))], 14, UITheme.MUTED))
 		var off: Button = _row(right, _t("Turn off (back to the day's music)"), "", Color.WHITE, func() -> void:
 			Radio.play("")
 			EventBus.toast.emit(_t("The CD player goes quiet. The day's music comes back."), "info")
 			rebuild.call(), 44)
-		UITheme.orange_button(off)
 		on_btn.call(off)
 	else:
-		right.add_child(UITheme.label(_t("The day's music"), 26, Color.WHITE))
+		right.add_child(UITheme.label(_t("The day's music"), 22, UITheme.CREAM))
 		right.add_child(_wrap(_t("Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."), 15, UITheme.MUTED))
 	if not Tunes.can_play(Tunes.SHUFFLE):
-		right.add_child(_wrap(access_hint(), 14, UITheme.GOLD))
+		right.add_child(_wrap(access_hint(), 14, UITheme.CREAM))
 	elif Tunes.glim_music():
-		right.add_child(_wrap(_t("Press %s anywhere for the radio.") % Settings.glyph(JunoHub.ACTION), 13, UITheme.GREEN))  # [v10snd]
+		right.add_child(PromptLabel.new(_t("Press %s anywhere for the radio.") % "{%s}" % JunoHub.ACTION, 14, UITheme.CREAM))  # [v10snd]
 	else:
-		right.add_child(_wrap(_t("The music comes from the CD player, so it's softer far away from it."), 13, UITheme.MUTED))
-	right.add_child(_wrap(_t("You find new CDs under the trash as you clean.") if OnePlanet.on() else _t("You find new CDs under the trash as you clean. Each planet hides its own."), 13, UITheme.GREEN))
+		right.add_child(_wrap(_t("The music comes from the CD player, so it's softer far away from it."), 14, UITheme.MUTED))
+	right.add_child(_wrap(_t("You find new CDs under the trash as you clean.") if OnePlanet.on() else _t("You find new CDs under the trash as you clean. Each planet hides its own."), 14, UITheme.MUTED))

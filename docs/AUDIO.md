@@ -15,6 +15,8 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
 - To change one, edit its recipe in [tools/build_sounds.py](../tools/build_sounds.py) and run it with
   `--only=name`. New files need `--import`, with `compress/mode=0` in the `.import` of a WAV so the
   tests can read it. Sources and licences: [ASSET_SOURCES.md](ASSET_SOURCES.md).
+- `loops` names the ones that run on (WAV or OGG). `Audio.loop(name, level)` plays them: level 1 is the
+  level in the file, 0 stops it. Never `Audio.play()` one: it would not end.
 - Each replacement was levelled to the loudness of the sound it replaced (loudest 100 ms, A-weighted),
   so the trims in `data/sound.json` still hold. The film's hits are a few dB louder.
 - Only the film and the ships use `meteor_pass`, `air_out`, `ship_alarm`, `pod_door`, `reentry`, `pod_fall`,

@@ -278,6 +278,7 @@ static func _ship_preview(slot: String, id: String) -> Control:
 static func ship_rows(world: Node) -> Array:
 	var out: Array = []
 	for slot: String in ShipStyle.SLOTS:
+		var first := out.size()
 		for it: Dictionary in ShipStyle.items(slot):
 			var id: String = str(it["id"])
 			if not ShipStyle.listed(slot, id):
@@ -302,7 +303,18 @@ static func ship_rows(world: Node) -> Array:
 					if ok and world and world.has_method("refresh_rocket"):
 						world.refresh_rocket()
 					return ok})
+		if out.size() > first and out.size() - first < ShipStyle.items(slot).size():
+			out[first]["footer"] = _more_to_come
 	return out
+
+
+## Under a list that keeps some looks back: how to get to them.
+static func _more_to_come() -> Control:
+	var l := Inst.text(_tr("A better rocket brings more looks."), 15, Inst.MUTED)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.y = 34
+	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	return l
 
 
 class ShipEditor extends VBoxContainer:

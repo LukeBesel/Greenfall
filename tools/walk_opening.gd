@@ -32,6 +32,8 @@ extends RefCounted
 ##   only for menus. The default mouse and controller routes stay separate.
 ## --walk-opening-pad: the same walk on a controller (joypad events through the input map, buys by
 ##   A on the bench's focused row, Y closes).
+## --pad-only: everything as gamepad events, and a failure for any key or key name
+##   (tools/pad_only.gd). Works with every other route here and with --full-run.
 ## --walk-opening-crew: continue through two cleaners and the first automatic sale.
 ## --walk-opening-assist: with --walk-opening-crew, keep scooping alongside the first two workers.
 ## --walk-opening-early-haul: add to the fresh full crew + assist route to act on
@@ -105,6 +107,9 @@ static func run_dev(so: SliceOrbit) -> void:
 	_reloads = not (_full or _pad or DevHooks.has("walk-opening-no-reload"))
 	_ts = maxf(Engine.time_scale, 1.0)
 	_tree = so.w.get_tree()
+	PadOnly.start(_tree)
+	_pad = _pad or PadOnly.on
+	_reloads = _reloads and not _pad
 	await _tree.create_timer(DevHooks.get_f("walk-opening", 6.0), true, false, true).timeout
 	if not await _bind(so):
 		print("%s FAIL: no Lumi / objectives" % TAG)
@@ -224,6 +229,7 @@ static func run_dev(so: SliceOrbit) -> void:
 
 static func _finish() -> void:
 	_release_all()
+	PadOnly.finish()
 	if DevHooks.has("clarity-strict") and DevHooks.has("clarity-log"):
 		# This walk owns the exit code, so a completed route must still
 		# fail when the HUD audit found a broken or overcrowded instruction.
@@ -249,6 +255,12 @@ static func _intro() -> void:
 		await _wait(func() -> bool: return intro.running or bool(GameState.flags.get("intro_done", false)), 900.0)
 	if intro == null or not intro.running:
 		print("%s note: no intro this run (--no-intro or a save)" % TAG)
+		return
+	if DevHooks.has("rusher"):  # tools/rusher.gd hammers Esc from the first frame
+		(load("res://tools/rusher.gd") as GDScript).call("attach", _tree)
+		await _wait(func() -> bool: return not intro.busy(), 60.0)
+		await _wait(_input_on, 10.0)  # one Esc too many opens the pause menu, the rusher's next one shuts it
+		_check(not intro.busy() and _input_on(), "intro: a hammered Esc skips it and gives the controls")
 		return
 	await _secs(4.0)
 	if _reloads:  # the intro has no pause menu (Esc skips it): the window is closed mid-film
@@ -540,7 +552,7 @@ static func _power() -> void:
 	await _secs(1.5)
 	_check(_p.compartment.fill >= f0 - 0.01, "power: the bin takes no loose junk after the Baler")
 	var said: String = ", ".join(_floats_since(fl0)) + " | " + ", ".join(_toasts)
-	_check(said.contains(TranslationServer.translate("No loose trash now. Press [%s] for a bale, then put it on the scale.") % Settings.bale_prompt()), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
+	_check(said.contains(TranslationServer.translate("The bin only takes bales now. Press [%s] to make one for the scale.") % Settings.bale_prompt()), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
 	for k: int in 4:
 		if int(GameState.stats.get("cubes_cashed", 0)) >= 3:
 			break
@@ -1299,7 +1311,7 @@ static func _short(v: Variant) -> String:
 static func _brief_reload() -> void:
 	if not _reloads or _ob.revealed:
 		return
-	await _wait(func() -> bool: return bool(GameState.flags.get("onboard_brief", false)) or _ob.revealed, 20.0)
+	await _wait(func() -> bool: return bool(GameState.flags.get("onboard_brief", false)) or _ob.revealed or (_w.get("wren") as Wren).queued() > 0, 20.0)
 	if _ob.revealed:
 		print("%s note: the card came before a brief could be interrupted" % TAG)
 		return
@@ -1591,6 +1603,7 @@ static func _make_and_lift_bale(reload_label: String, first_sale: bool) -> void:
 		await _secs(0.6)
 		_check(_card_costs().contains(" / "), "%s: saving up with a bale on the ground, the card still shows what is missing (%s)" % [str(_ob.current().get("id", "")), _card_costs()])
 	var parts_b: float = GameState.get_currency("parts").to_float()
+	await _wait(func() -> bool: return _p.prompt == "pick_up", 3.0)  # as a player: once E is offered
 	if first_sale:
 		var tip := _card(true)
 		_check(tip.contains("[%s]" % Settings.glyph("interact")) and not tip.contains("[%s]" % Settings.bale_prompt()),
@@ -1870,6 +1883,8 @@ static func _open_bay(site: int = -1) -> void:
 	_check("Bot Bay" in prompt and prompt.begins_with(Settings.glyph("interact") + " "), "Bot Bay: the prompt names it and the interact button (%s)" % prompt)
 	await _tap("interact")
 	await _secs(0.8)
+	if not bay.is_open():
+		print("%s debug Bot Bay: %s did not open it, prompt was '%s', now '%s', %s" % [TAG, Settings.glyph("interact"), prompt, _shown_prompt(), PadOnly.screens(_w)])
 	await _linger("menu")
 
 
@@ -1937,6 +1952,9 @@ static func _click_tag(id: String, site: int = -1) -> void:
 	if ld == null:
 		_check(false, "bench: no open list to buy %s" % id)
 		return
+	if PadOnly.on:
+		await PadOnly.row(ld, id)
+		return
 	var row: Button = (ld.get("_rows") as Dictionary).get(id) as Button
 	if row == null:
 		ld.select_id(id)  # its category: a player clicks the category chip; the row then shows
@@ -1969,8 +1987,10 @@ static func _tap_ui(action: String) -> void:
 		if ev is InputEventJoypadButton:
 			for down: bool in [true, false]:
 				var e: InputEventJoypadButton = ev.duplicate()
-				e.device = 0
+				e.device = PadOnly.device
 				e.pressed = down
+				if PadOnly.on and down:
+					PadOnly.count(e)
 				Input.parse_input_event(e)
 				Input.flush_buffered_events()
 				await _frames(2)
@@ -1981,6 +2001,9 @@ static func _tap_ui(action: String) -> void:
 
 ## A real left click (motion, press, release) at the middle of `c` on screen.
 static func _click(c: Control) -> void:
+	if PadOnly.on:
+		await PadOnly.press(c)
+		return
 	if c == null or not c.is_visible_in_tree():
 		_check(false, "click: the control is not on screen")
 		return
@@ -2151,7 +2174,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			# Leave time for every translated line of the Cradle film.
 			await _wait(_input_on, 150.0 if CradleAnswers.playing else 45.0)
 			if not _input_on():
-				_check(false, "walk: controls never returned on the way to %s" % what)
+				_check(false, "walk: controls never returned on the way to %s (%s)" % [what, PadOnly.screens(_w)])
 				if not DevHooks.has("full-run"):  # tools/full_run.gd notes a slip and tries again
 					_tree.quit(1)
 				return
@@ -2258,12 +2281,15 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		var x: float = dir.dot(fr.x)
 		var z: float = dir.dot(fr.z)
 		var n: float = maxf(absf(x), absf(z))
-		_hold_action("move_right", x > n * 0.4)
-		_hold_action("move_left", x < -n * 0.4)
-		_hold_action("move_back", z > n * 0.4)
-		_hold_action("move_forward", z < -n * 0.4)
+		if PadOnly.on:
+			PadOnly.stick(Vector2(x, z).normalized())
+		else:
+			_hold_action("move_right", x > n * 0.4)
+			_hold_action("move_left", x < -n * 0.4)
+			_hold_action("move_back", z > n * 0.4)
+			_hold_action("move_forward", z < -n * 0.4)
 		_hold_action("scoop", scoop and d.length() < 3.0)
-		if DevHooks.has("hurry"):  # a player in a hurry: boost held on open stretches, let go near things
+		if DevHooks.has("hurry") or DevHooks.has("rusher"):  # a player in a hurry: boost held on open stretches, let go near things
 			_hold_action("boost", d.length() > 10.0 and side <= 0.0)
 		if _full:
 			_hold_action("jump", _gt() < hop_until)
@@ -2292,6 +2318,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 					# path planner go around rather than lifting or dropping a
 					# bale, digging, or opening a station with a jump attempt.
 					if shared_hop and _p.has_use_target():
+						PadOnly.hops_refused += 1
 						break
 					hop_until = _gt() + 0.4
 					still = 0.0
@@ -2502,7 +2529,7 @@ static func _event(action: String) -> InputEvent:
 		if pad == _pad:
 			var e: InputEvent = ev.duplicate()
 			if pad:
-				e.device = 0  # (keyboard and mouse events keep the map's own device)
+				e.device = PadOnly.device  # (keyboard and mouse events keep the map's own device)
 			return e
 	return null
 
@@ -2520,17 +2547,36 @@ static func _send(action: String, down: bool) -> void:
 		(ev as InputEventJoypadButton).pressed = down
 	elif ev is InputEventJoypadMotion:  # a stick or trigger: full tilt, or back to rest
 		(ev as InputEventJoypadMotion).axis_value = (ev as InputEventJoypadMotion).axis_value if down else 0.0
+	if PadOnly.on and down:
+		PadOnly.count(_event(action))
 	Input.parse_input_event(ev)
 	Input.flush_buffered_events()
 
 
+## Another window came to the front (runs side by side open windows of their own): the game let go of
+## every key, as it should, and waits for the player to come back. The driver comes back: true if so.
+static var _epoch: int = 0
+
+static func _come_back() -> bool:
+	if not InputGuard.away and InputGuard.focus_epoch == _epoch:
+		return false
+	_epoch = InputGuard.focus_epoch
+	InputGuard.away = false
+	_keys.clear()
+	return true
+
+
 static func _hold_action(action: String, down: bool) -> void:
+	_come_back()
 	if bool(_keys.get(action, false)) == down:
 		return
 	_keys[action] = down
 	if _pad and action.begins_with("move_"):  # one stick: both directions of an axis share it
 		var x: float = (1.0 if bool(_keys.get("move_right", false)) else 0.0) - (1.0 if bool(_keys.get("move_left", false)) else 0.0)
 		var y: float = (1.0 if bool(_keys.get("move_back", false)) else 0.0) - (1.0 if bool(_keys.get("move_forward", false)) else 0.0)
+		if PadOnly.on:
+			PadOnly.stick(Vector2(x, y))
+			return
 		for ax: Array in [[JOY_AXIS_LEFT_X, x], [JOY_AXIS_LEFT_Y, y]]:
 			var m := InputEventJoypadMotion.new()
 			m.device = 0
@@ -2545,11 +2591,15 @@ static func _hold_action(action: String, down: bool) -> void:
 static func _release_all() -> void:
 	for a: String in _keys.keys():
 		_hold_action(a, false)
+	if PadOnly.on:
+		PadOnly.stick(Vector2.ZERO)
 
 
 static func _tap(action: String) -> void:
 	if action == "interact":
 		await _linger("use")
+	if _come_back():
+		await _frames(6)  # the press that comes back does nothing in play: not this one
 	await _tree.physics_frame
 	_send(action, true)
 	await _frames(6)
@@ -2558,6 +2608,9 @@ static func _tap(action: String) -> void:
 
 
 static func _key_tap(code: Key) -> void:
+	if PadOnly.on:
+		await PadOnly.key(code)
+		return
 	for down: bool in [true, false]:
 		var ev := InputEventKey.new()
 		ev.physical_keycode = code
@@ -2613,6 +2666,9 @@ static func _close_cd_prompt() -> void:
 	if ui == null or str(ui.get("_ask_id")) == "":
 		return
 	print("%s a scratched CD asks: Esc keeps it" % TAG)
+	if PadOnly.on:
+		await PadOnly.key(KEY_ESCAPE)
+		return
 	for down: bool in [true, false]:
 		var esc := InputEventKey.new()
 		esc.keycode = KEY_ESCAPE
@@ -2635,11 +2691,21 @@ static func _tick_s() -> float:
 	return (_ts if _full else 1.0) / float(Engine.physics_ticks_per_second)
 
 
-## Game seconds since start (physics frames).
+## Game seconds since start. Counted up tick by tick at the rate each stretch ran at: on a slow
+## picture the game goes from 120 to 60 ticks a second (systems/tick_rate.gd), and all ticks so far
+## times the new length jumped a minute ahead, so every walk and wait under way ran out at once.
 static func _gt() -> float:
-	return float(Engine.get_physics_frames()) * _tick_s()
+	var f: int = Engine.get_physics_frames()
+	_clock += float(f - _clock_f) * _tick_s()
+	_clock_f = f
+	return _clock
+
+
+static var _clock: float = 0.0
+static var _clock_f: int = 0
 
 
 static func _frames(n: int) -> void:
 	for k: int in n:
 		await _tree.physics_frame
+		_gt()

@@ -101,7 +101,7 @@ static func block_reason(id: String, hub_level: int) -> String:
 		return TranslationServer.translate("Requires base level %d.") % req
 	var flag: String = str(d.get("requires_flag", ""))
 	if flag != "" and not bool(GameState.flags.get(flag, false)):
-		return TranslationServer.translate("Grow your first seed first.") if flag == "first_sprout" else TranslationServer.translate("Not yet.")
+		return TranslationServer.translate("Grow a seed first.") if flag == "first_sprout" else TranslationServer.translate("Not yet.")
 	if not Hub.can_pay(d.get("cost", {})):
 		return TranslationServer.translate("Not enough materials.")
 	return ""

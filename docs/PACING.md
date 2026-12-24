@@ -1,5 +1,37 @@
 # Pacing sheet · 13 December 2026
 
+## When the next planet opens on planets 2 to 5, 23 December 2026 (final values)
+
+The way onward opens at a clean share plus the last step of the planet's story. Test player from the earned landing saves, game minutes.
+
+| Planet | Clean share | Opened at | Note |
+|---|---:|---:|---|
+| Ochre | 25% | 204 | 24.7% clean when the story ended at 202 |
+| Tidewell | 25% | 248 | about 14 minutes of it lost at the Far Rig's crane by an older test player |
+| Rime | 10% | 181 | With all fifteen base jobs and three chapters: base 11 awake at 170, story done at 178 with 9.6% clean. Roughly half an hour of it lost by the test player at the ice belts of Melt Works; the same job played with real keys passes |
+| Anvil | 20%, the last mark of its story | 212 | before Engine Nine (17 minutes) and The home light (18) |
+
+A person needs about 1.5 times as long (a guess), and longer in Rime's puzzles, whose answers the test player knows.
+
+After the story the crews out of sight work slower (`data/crew_pace.json`, "after"), so 100% stays a goal of its own. Measured on Tidewell with the final value: 0.44 points a minute, 100% near minute 390. Ochre's and Anvil's values are worked out from the speed with the old one. No planet was played to 100% with them.
+
+## Still on target on the newest version, 23 December 2026 (evening)
+
+One run each on `706e8315`, game minutes. "Steady" uses the same opening flags as the older runs, so compare that one. "Normal" stands idle early on.
+
+| Milestone | Steady | Older runs | Normal | Slow player | Older slow | Careless buyer |
+|---|---:|---:|---:|---:|---:|---:|
+| First robot | 8.8 | 8.6 to 8.8 | 9.5 | 13.8 | 15.6 | 9.5 |
+| Haul Bug | 16.4 | 16.1 to 16.3 | 18.4 | 32.0 | 24.4 | 18.4 |
+| West bank done | 39.5 | 38.1 to 40.9 | 45.3 | 60.8 | 51.5 | 50.6 |
+| Base 6 awake | 99.1 | 91.0 to 95.1 | 104.1 | 132.2 | 121.6 | 142.4 |
+| 15% clean | 121.8 | 118.5 to 123.3 | 130.2 | 156.7 | 149.9 | 139.3 |
+| Free play | 125.4 | 121.6 to 126.6 | 133.0 | 160.9 | 153.7 | 147.5 |
+| 100% of the ground | not run | 269 to 275 | 277.3 | 351.6 | 340.2 | not run |
+
+For a person at 1.5 times (a guess): 3.0 to 3.3 hours to 15%, 6.9 hours to 100%. The one weak spot is luck: 3 of 23 openings waited 5 to 10
+minutes for the Haul Bug's 40 Parts.
+
 ## Planet 1 is on Lucas's targets, 23 December 2026
 
 Measured with everything merged up to batch thirteen: 15% at minutes 118.5 to 126 (slow player 151), 100% of the ground at 269 and 275 (slow player 340).

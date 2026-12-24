@@ -40,9 +40,9 @@ func test_shopping_and_guidance_count_one_cube_or_part_from_the_displayed_balanc
 	GameState.currencies["cubes"] = BigNum.from_float(49.6)
 	GameState.currencies["parts"] = BigNum.from_float(3)
 	assert_eq(ListDetail.need_text({"cubes": 50}), "You still need 1 cube.")
-	assert_eq(ListDetail.need_text({"parts": 4}), "You still need 1 part.")
+	assert_eq(ListDetail.need_text({"parts": 4}), "You still need 1 Part.")
 	assert_string_contains(ListDetail.short_text({"cubes": 55}), "6 cubes.")
-	assert_string_contains(ListDetail.short_text({"cubes": 50, "parts": 4}), "1 cube, 1 part.")
+	assert_string_contains(ListDetail.short_text({"cubes": 50, "parts": 4}), "1 cube, 1 Part.")
 	assert_eq(ListDetail.need_text({"cubes": 40}), "")
 	PlanetCfg.current = planet
 	GameState.currencies = old
@@ -136,7 +136,7 @@ func test_baler_and_juno_instructions_follow_the_price_and_the_load() -> void:
 	card._process(0.1)
 	assert_eq(card._title.text, tr("Save up for the Baler"))
 	assert_true(card._chips.visible)
-	assert_eq(card._why.text, tr("Empty your chest at the bin to earn cubes."))
+	assert_eq(card._why.text, tr("Earn cubes at the bin, then buy the Baler at the workbench."))
 	panel.expanded = false
 
 	GameState.upgrades["baler"] = 1
@@ -151,7 +151,7 @@ func test_baler_and_juno_instructions_follow_the_price_and_the_load() -> void:
 	GameState.currencies["parts"] = BigNum.from_float(cost.parts)
 	o.situation = o.situation_hint()
 	card._process(0.1)
-	assert_eq(card._why.text, tr("Sell bales at the scale for cubes."))
+	assert_eq(card._why.text, tr("Carry bales to the scale by the bin for cubes."))
 	yard.patch.compartment.fill = yard.patch.capacity()
 	o._was_full = true
 	o.situation = o.situation_hint()
@@ -191,12 +191,12 @@ func test_baler_and_juno_instructions_follow_the_price_and_the_load() -> void:
 	o.situation = o.situation_hint()
 	card._process(0.1)
 	assert_true(card._why.visible and not card._hint_row.visible)
-	assert_eq(card._why.text, tr("Stack another bale or sell at the scale."))
+	assert_eq(card._why.text, tr("Stack another bale or take this one to the scale."))
 	yard.patch.carried.append(autofree(JunkCube.new()))
 	o.situation = o.situation_hint()
 	card._process(0.1)
 	assert_true(card._why.visible and card._chips.visible and not card._hint_row.visible)
-	assert_eq(card._why.text, tr("Sell bales at the scale for cubes."))
+	assert_eq(card._why.text, tr("Carry bales to the scale by the bin for cubes."))
 	card._process(ObjectiveCard.WHY_S - 1.5)
 	yard.patch.carried.clear()
 	GameState.currencies["cubes"] = BigNum.from_float(cost.cubes)
