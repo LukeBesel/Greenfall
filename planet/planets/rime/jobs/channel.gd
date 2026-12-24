@@ -36,6 +36,7 @@ var _roll: float = Ferry.HEEL_DEG
 var _roll_v: float = 0.0
 var _lift: float = 0.0
 var _freed: bool = false
+var _freeing: bool = false  # her ice is on its way open: two plates that break together ask only once
 var _lamp: MeshInstance3D
 var _lamp_light: OmniLight3D
 var _glow: Tween
@@ -634,8 +635,9 @@ func _light(k: float) -> void:
 
 
 func _free_ferry() -> void:
-	if _freed:
+	if _freed or _freeing:
 		return
+	_freeing = true
 	sound("ri_channel_groan", "groan", 0.6, -2.0)
 	_hull.crack(Vector2(-1.0, -1.2))
 	_roll_v += 3.0

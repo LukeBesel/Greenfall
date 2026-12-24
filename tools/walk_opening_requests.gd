@@ -47,10 +47,10 @@ static func _requests(fleet: SphereFleet) -> void:
 		return
 	var list := WalkOpening._ld()
 	WalkOpening._check(WalkOpening._sel(list) == "bench_tier" and list._rows.has("bench_tier"),
-		"the workbench opened on the Requests Board price")
+		"the workbench opened on the Request Board price")
 	if not WalkOpening._fails.is_empty():
 		return
-	await Towns._pay(price, "Requests Board", WalkOpening._click_tag.bind("bench_tier"))
+	await Towns._pay(price, "Request Board", WalkOpening._click_tag.bind("bench_tier"))
 	await WalkOpening._close_bench()
 	WalkOpening._check(BenchTiers.tier() == tier and BenchTiers.tab_open("contracts") and Homeward.cost_ok(drive),
 		"the paid board is installed without spending the launch fund")

@@ -1896,7 +1896,7 @@ func trail_play(_def: Dictionary, delta: float) -> bool:
 	seat.bot_axis = Vector2(0.0, float(now["throttle"]))
 	var dir: int = int(move.get("dir", 1))
 	var next: Dictionary = line.next_points(dir)
-	_bot_side = not _bot_side
+	_bot_side = Engine.get_process_frames() % 2 == 0  # _drive looks once a frame, this may run several times in one
 	if int(now["turn"]) != 0 and _bot_side and not next.is_empty() and float(next["m_away"]) < POINTS_NEAR_M - 10.0:
 		seat.bot_axis = Vector2(int(now["turn"]) * dir, 0.0)
 	return true

@@ -2512,7 +2512,7 @@ func _do_far_job(p: Patch, hp: HubPurpose) -> bool:
 		_focus_hex = int(spot["hex"])
 		_skip_hex.erase(_focus_hex)
 		return false
-	if away > near and _now() - _job_t < 240.0:
+	if away > near and _now() - _job_t < 60.0:
 		_set_task("far_job")
 		_go(p, at, 1.0)
 		return true

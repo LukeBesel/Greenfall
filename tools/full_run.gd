@@ -5,7 +5,7 @@ extends RefCounted
 ## Run with --full-run --ending-auto --save-dir=NAME (never --fresh, never a --walk-* flag: those make
 ## the ending's screens close themselves). No money, flag or place is set here.
 ## It cleans at the marker, buys what the wallet allows at the local bench and Bot Bay (research with
-## the Seedling and Drip line, both robots, base levels, the Requests Board), claims requests, quits
+## the Seedling and Drip line, both robots, base levels, the Request Board), claims requests, quits
 ## and continues at --full-run-reload=5,10,14 percent, answers WREN's call, flies home, watches the
 ## ending (--full-run-skip skips the film with Esc) and keeps playing after it.
 ## --full-run-stop=PCT saves and stops there. A walk that gets stuck is printed as SLIP and tried again,
