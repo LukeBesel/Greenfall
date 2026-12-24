@@ -31,10 +31,11 @@ extends Node3D
 
 enum St { IDLE, WALK, GRAZE, SIT, GROOM, SLEEP, FOLLOW, FLEE, FLY, PECK, PET, BASK, SWIM, SOAR, LEAVE, PERCH, TUCK }  # [wildlife] TUCK: a mossback in its shell
 ## [fauna2] Share of each species that likes a perch (lamp posts, roof crowns, trees) over the ground.
-const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25}
+const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25, "cormorant": 0.95, "pelican": 0.3}
 
 const CAT_NAMES: Array[String] = ["Biscuit", "Pixel", "Mochi", "Rivet", "Clover", "Sprocket", "Juniper", "Nimbus", "Pepper", "Tofu"]
 const UPDATE_FAR: float = 32.0
+const TIDE := preload("res://fauna/planets/tidewell_life.gd")
 const IN_VIEW_M: float = 30.0  # _in_view looks no further than this
 ## An animal in view but this far from the camera takes every 2nd frame while it stands, sits, eats
 ## or walks slowly: a sparrow's step there is about a pixel. Anything quick keeps every frame.
@@ -275,6 +276,7 @@ func replan() -> void:
 func _read_planet_clean() -> void:
 	var k: int = Homeward.current_planet()
 	FaunaRules.planet_clean = 1.0 if not _globe else (Homeward.clean_share(k) if k >= 0 else maxf(Homeward.hud_fraction(), 0.0))
+	FaunaRules.planet_clean = maxf(FaunaRules.planet_clean, DevHooks.get_f("fauna-planet", 0.0))  # dev: --fauna-planet=0.5
 
 
 # [v5load] replan() in four parts, so that in play on the globe it can run a part a frame
@@ -490,7 +492,8 @@ func _dense_plan(ctxs: Array, fd: Dictionary) -> Array:
 
 func _ground_y(p: Vector3) -> float:
 	if _globe:  # [orbB] the globe's ground in this hub frame
-		return to_local((world.field as SphereField).terrain.ground(to_global(p).normalized())).y
+		var up: Vector3 = to_global(p).normalized()
+		return to_local((world.field as SphereField).terrain.ground(up) - up * FaunaBank.of(world.field as SphereField).dip(up)).y  # [wildlife] on the beach's slope, not over it
 	var lay: CityLayout = world.field.layout
 	return clampf(lay.height_at(p.x, p.z), 0.0, 0.3) if lay else 0.0
 
@@ -509,9 +512,16 @@ func _hex_c(h: int) -> Vector3:
 	return to_local(world.field.hex_center(h)) if _globe else world.field.hex_center(h)
 
 
+## The land's own height on the globe, without the slope of a shore (that one is in _ground_y).
+func _land_y(p: Vector3) -> float:
+	return to_local((world.field as SphereField).terrain.ground(to_global(p).normalized())).y
+
+
 ## The lake surface (flat: HexField.WATER_Y).
 func _water_y(p: Vector3) -> float:
-	return _ground_y(p) - SphereWater.BELOW_LAND if _globe else HexField.WATER_Y  # (it was 0.33 m over the globe's water: swimmers hung in the air)
+	if _globe:
+		return _land_y(p) - SphereWater.BELOW_LAND
+	return HexField.WATER_Y  # (it was 0.33 m over the globe's water: swimmers hung in the air)
 
 
 func _w(p: Vector3) -> Vector3:
@@ -1548,7 +1558,7 @@ func _step(a: Animal, speed: float, dt: float, stop: float = 0.15) -> bool:
 			if a.kind in SHORE_SHY and down < -FaunaShore.DRY_M - 0.02 and w > FaunaShore.wet(self, a.pos):  # at the water's edge
 				a.target = a.pos
 				return true
-			np.y = _ground_y(np) + maxf(down, -FaunaShore.DEEP_M)
+			np.y = _land_y(np) + maxf(down, -FaunaShore.DEEP_M)
 		else:
 			np.y = _ground_y(np)
 	a.pos = np
@@ -1631,6 +1641,8 @@ func _update(a: Animal, dt: float) -> void:
 	# Dev: hold a posed animal still for screenshots.
 	if a.hold:
 		_hold_pose(a, dt)
+		return
+	if a.sp in TIDE.OWN and TIDE.update(self, a, dt):  # Tidewell's cormorants, flamingos, pelicans, crabs
 		return
 	if a.state == St.LEAVE:
 		if not a.life.is_empty():
@@ -2880,6 +2892,8 @@ func _hold_pose(a: Animal, dt: float) -> void:
 func _model_for(a: Animal) -> String:
 	if a.wears != "":
 		return a.wears
+	if a.sp in TIDE.OWN and TIDE.model(a) != "":
+		return TIDE.model(a)
 	match a.kind:
 		"cat":
 			match a.state:

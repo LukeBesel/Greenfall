@@ -422,7 +422,7 @@ static func water_spot(fa: Fauna, a: Fauna.Animal) -> Vector3:
 		if p == Vector3.INF:
 			continue
 		p -= way * FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.6
-		p.y = fa._ground_y(p) + FaunaShore.bank(fa, p, FaunaShore.wet(fa, p))
+		p.y = fa._land_y(p) + FaunaShore.bank(fa, p, FaunaShore.wet(fa, p))
 		if _path_ok(fa, a, p):
 			return p
 	return Vector3.INF

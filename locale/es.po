@@ -575,31 +575,31 @@ msgstr "Aún no hay empacadora. Lleva tu cofre al contenedor."
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "El contenedor ya solo acepta pacas. Pulsa [%s] para hacer una y llévala a la báscula."
 
-#: fauna/fauna.gd:2647
+#: fauna/fauna.gd:2659
 msgid "E   pet %s"
 msgstr "E   acariciar a %s"
 
-#: fauna/fauna.gd:2648
+#: fauna/fauna.gd:2660
 msgid "E   pet the cat"
 msgstr "E   acariciar al gato"
 
-#: fauna/fauna.gd:2706
+#: fauna/fauna.gd:2718
 msgid "E   scatter crumbs for the birds"
 msgstr "E   echar migas a los pájaros"
 
-#: fauna/fauna.gd:2754
+#: fauna/fauna.gd:2766
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Los pájaros han decidido que eres de fiar. Bolsa de migas añadida a tu Colección."
 
-#: fauna/fauna.gd:2810
+#: fauna/fauna.gd:2822
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La gata ha decidido que eres suyo. Te presento a %s. Ahora vive en esta base."
 
-#: fauna/fauna.gd:3233 ui/subtitles.gd:890
+#: fauna/fauna.gd:3247 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nuevo avistamiento: %s. Ya está en el Códice."
 
-#: fauna/fauna.gd:3322
+#: fauna/fauna.gd:3336 planet/planets/tidewell/sea_life.gd:1018
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto hecha: %s. Está en tu Colección."
 
@@ -7020,7 +7020,7 @@ msgstr "E   leer la placa"
 msgid "Every find from %s is in the Museum."
 msgstr "Todos los hallazgos de %s están en el Museo."
 
-#: systems/museum.gd:1123
+#: systems/museum.gd:1128
 msgid "Every plinth is full. The Museum is complete."
 msgstr "Todos los pedestales están llenos. El Museo está completo."
 
@@ -34197,6 +34197,266 @@ msgstr "Los equipos se ocupan del puerto. Aún queda mucho mar, Lumi."
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].done
 msgid "The tide came in clean, and the reef lit up."
 msgstr "La marea ha subido limpia y el arrecife se ha iluminado."
+
+#: data/planets/tidewell/fauna.json:species[hooded_gull].name
+msgid "Black-headed Gull"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[hooded_gull].codex.hint
+msgid "Where: Any clean ground on Tidewell. It is the first bird back."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[hooded_gull].codex.desc
+msgid "Smaller and tidier than its cousins, with a dark brown hood in summer. The hood is a habit of the season. By autumn all that is left is a spot behind each eye, as if it were still listening for something. Where the trash goes, it arrives the same day."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[hooded_gull].photo.name
+msgid "Photo: Black-headed Gull"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[hooded_gull].photo.desc
+msgid "It walked up to the lens, looked in, and walked away again."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[quay_sparrow].name
+msgid "Quay Sparrow"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[quay_sparrow].codex.hint
+msgid "Where: Clean ground on Tidewell by day, close to the houses."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[quay_sparrow].codex.desc
+msgid "Blown over from somewhere with the last ships, and it never asked for a passage back. It bathes in dust, because fresh water is dear on an island. Always in company, always in the middle of a conversation."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[quay_sparrow].photo.name
+msgid "Photo: Quay Sparrow"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[quay_sparrow].photo.desc
+msgid "Six of them in one puddle of sand. All six were cross about it."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[oystercatcher].name
+msgid "Oystercatcher"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[oystercatcher].codex.hint
+msgid "Where: Clean ground on Tidewell, day or night. They come in pairs."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[oystercatcher].codex.desc
+msgid "Black and white, with a bill like a carrot. A pair keeps the same few metres of shore for twenty years and shouts at anybody who crosses them. When these two moved out, there was no shore left to shout about."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[oystercatcher].photo.name
+msgid "Photo: Oystercatcher"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[oystercatcher].photo.desc
+msgid "The one on the left is standing on one leg. The other leg is fine."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[salt_lizard].name
+msgid "Saltpan Lizard"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[salt_lizard].codex.hint
+msgid "Where: Warm, clean ground on Tidewell where something grows, by day."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[salt_lizard].codex.desc
+msgid "It drinks fog. In the morning it stands still with its head down until the drops run along its scales into its mouth. The rest of the day it lies about on warm ground and gets out of the way at the last moment."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[salt_lizard].photo.name
+msgid "Photo: Saltpan Lizard"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[salt_lizard].photo.desc
+msgid "Four tries. In three of them there is only a tail."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[cormorant].name
+msgid "Cormorant"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[cormorant].codex.hint
+msgid "Where: High up on Tidewell's posts and roofs, drying its wings."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[cormorant].codex.desc
+msgid "Its feathers soak up water, which makes it an excellent diver and a very wet bird. So after each trip it stands on a post with both wings hung out, like washing. It holds the pose as long as it takes and does not care who looks."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[cormorant].photo.name
+msgid "Photo: Cormorant"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[cormorant].photo.desc
+msgid "It held perfectly still for the picture. It was going to do that anyway."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[pelican].name
+msgid "Pelican"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[pelican].codex.hint
+msgid "Where: Green ground on Tidewell. In a row, low over the sea."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[pelican].codex.desc
+msgid "It looks like a bird that somebody drew from memory, until it flies. Then a whole line of them glides a hand's width above the waves without a single wingbeat, each in the slipstream of the one in front. They take turns at the front."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[pelican].photo.name
+msgid "Photo: Pelican"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[pelican].photo.desc
+msgid "It yawned. You can see all the way down."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[flamingo].name
+msgid "Flamingo"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[flamingo].codex.hint
+msgid "Where: Growing ground on Tidewell, once a fifth of the planet is clean."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[flamingo].codex.desc
+msgid "They came for the salt pans. In the brine lives a tiny red shrimp, and the pink of the feathers is nothing else. The young are grey and take three years of dinners to get there. They eat upside down and sleep on one leg, and nobody has told them that this is unusual."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[flamingo].photo.name
+msgid "Photo: Flamingo"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[flamingo].photo.desc
+msgid "The one with its head down did not know about the picture. The others did."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[shore_crab].name
+msgid "Shore Crab"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[shore_crab].codex.hint
+msgid "Where: At the edge of the water on Tidewell, day or night."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[shore_crab].codex.desc
+msgid "It walks sideways because its knees bend that way, and it will not discuss it. When something big comes near it lifts both claws. When that does not help, it leaves, also sideways."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[shore_crab].photo.name
+msgid "Photo: Shore Crab"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[shore_crab].photo.desc
+msgid "It threatened the camera with both claws. The camera is much bigger."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[reef_fish].name
+msgid "Reef Fish"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[reef_fish].codex.hint
+msgid "Where: Off a clean shore on Tidewell, just under the surface."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[reef_fish].codex.desc
+msgid "No bigger than a hand, striped, and never alone. The school has no leader. Every fish minds the two or three beside it, and that is enough for forty of them to turn like one. They were the first to believe that the water was clean."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[reef_fish].photo.name
+msgid "Photo: Reef Fish"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[reef_fish].photo.desc
+msgid "There were nine in the picture. There were nine."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[sea_turtle].name
+msgid "Sea Turtle"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[sea_turtle].codex.hint
+msgid "Where: The sea near a clean shore on Tidewell. Watch for a head that comes up to breathe."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[sea_turtle].codex.desc
+msgid "It can stay down for hours and still has to come up for air like everybody else. A turtle goes back to the beach where it hatched, across half an ocean, to lay its eggs. For a long time there was no such beach here. Some of them kept coming to look."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[sea_turtle].photo.name
+msgid "Photo: Sea Turtle"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[sea_turtle].photo.desc
+msgid "It took one breath and one look, and went back to what it was doing."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[eagle_ray].name
+msgid "Eagle Ray"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[eagle_ray].codex.hint
+msgid "Where: Clear, shallow water off Tidewell's clean shores. It is flat, so look down."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[eagle_ray].codex.desc
+msgid "It does not swim so much as fly, slowly, over the sand. The white spots on its back are different on every ray, so you can tell them apart if you have the patience. It digs for shells with its nose and leaves a neat round hole."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[eagle_ray].photo.name
+msgid "Photo: Eagle Ray"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[eagle_ray].photo.desc
+msgid "Taken from above. It knows no other side."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[dolphin].name
+msgid "Dolphin"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[dolphin].codex.hint
+msgid "Where: Tidewell's open sea, once a third of the planet is clean. They like boats."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[dolphin].codex.desc
+msgid "Each one has a whistle of its own, made up when it is small, and the others use it like a name. They ride in front of a boat because the water there pushes them along. It saves strength. That is the official reason."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[dolphin].photo.name
+msgid "Photo: Dolphin"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[dolphin].photo.desc
+msgid "Nine pictures of a splash, and then this one."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[tern].name
+msgid "Sea Tern"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[tern].codex.hint
+msgid "Where: Over the sea of Tidewell by day, after Kelp Shallows is awake."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[tern].codex.desc
+msgid "It flies from one end of a planet to the other every year, because it likes summer. It hangs in the air on fast wings, looks straight down, then folds up and drops into the sea like a dart. Half the time it comes up with nothing and shakes itself in mid-air."
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[tern].photo.name
+msgid "Photo: Sea Tern"
+msgstr ""
+
+#: data/planets/tidewell/fauna.json:species[tern].photo.desc
+msgid "It hung in the air just long enough. The next picture is only water."
+msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"

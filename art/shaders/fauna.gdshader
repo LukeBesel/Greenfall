@@ -4,7 +4,7 @@ shader_type spatial;
 // instance passes INSTANCE_CUSTOM = (cycle phase, gait/flap amount, packed head yaw+pitch,
 // packed coat index + tail amount). Parts: 0 body, 1-4 legs FL FR BL BR (trot), 5 head/neck,
 // 6 tail, 7/8 wings L/R, 9 fish body flex, 10/11 outer wings L/R, 12 hind pair, 13 front pair
-// (hoppers). [fauna2] Wings flap in two segments: the arm about the shoulder, the hand (CUSTOM1 =
+// (hoppers), 14 a dolphin's body (heaves up and down). [fauna2] Wings flap in two segments: the arm about the shoulder, the hand (CUSTOM1 =
 // shoulder pivot) lagging behind and folding back on the upstroke, so a flap reads as a flap.
 // UV.x = how much the coat tint applies, UV.y = gloss (eyes, noses, wet beaks).
 render_mode diffuse_burley, specular_schlick_ggx, cull_back;
@@ -67,6 +67,10 @@ void vertex() {
 	} else if (part == 9) {
 		float k = max(p.z, 0.0);
 		p.x += sin(phase - p.z * 9.0) * gait * k * 0.35;
+	} else if (part == 14) { // a dolphin's body: the tail beats up and down
+		float k = max(p.z, 0.0);
+		p.y += sin(phase - k * 1.2) * gait * k * k * 0.35;
+		n.z -= n.y * cos(phase - k * 1.2) * gait * k * 0.7;
 	}
 	VERTEX = p + base;
 	NORMAL = normalize(n);

@@ -36,7 +36,7 @@ static func low(fa: Fauna, p: Vector3, w: float = -1.0) -> float:
 	var at: float = w if w >= 0.0 else wet(fa, p)
 	if at < 0.35:
 		return 0.0
-	var gy: float = fa._ground_y(p)
+	var gy: float = fa._land_y(p)  # (_ground_y already follows the bank)
 	var w3: World3D = fa.get_world_3d() if fa.is_inside_tree() else null
 	if w3 != null and w3.direct_space_state != null:
 		var ray := PhysicsRayQueryParameters3D.create(fa._w(Vector3(p.x, gy + 0.3, p.z)), fa._w(Vector3(p.x, gy - 1.2, p.z)), 1)

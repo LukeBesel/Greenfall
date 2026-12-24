@@ -57,6 +57,8 @@ static func _add_planets() -> void:
 		var own: Dictionary = PlanetFiles.read(pid, "fauna.json")
 		if own.is_empty():
 			continue
+		for d: Dictionary in own.get("species", []):
+			d["planet"] = pid  # its Codex page waits until that planet is open (OnePlanet)
 		(_cfg["species"] as Array).append_array(own.get("species", []))
 		own.erase("species")
 		PlanetCfg.deep_merge(tags.get_or_add(pid, {}) as Dictionary, own)
@@ -163,8 +165,8 @@ static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> b
 	if not in_region(d, regs) or not time_ok(d, night) or planet_clean < float(d.get("min_planet", 0.0)):
 		return false
 	var where: String = str(d.get("where", "land"))
-	if where == "district":
-		return false  # handled per district
+	if where in ["district", "own"]:
+		return false  # handled per district; "own": the planet's own code puts it somewhere (Tidewell's sea)
 	if on_clean_night(d, ctx, regs, night):
 		return true
 	var lv: Array = d.get("levels", [0, 5])
