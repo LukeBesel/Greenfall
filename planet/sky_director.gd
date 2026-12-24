@@ -282,6 +282,7 @@ var player_fn: Callable  # () -> Vector3: the player's world position (local tim
 var eye_fn: Callable     # () -> Vector3: the camera position (sky zenith, cloud deck)
 var space_fn: Callable   # () -> bool: seen from orbit (black space)
 var clean_fn: Callable   # () -> float: 0..1 cleaned share of the planet (haze lifts)
+var air_fn: Callable  # (env, sun, sky_shader): the planet's own weather over the hour's light (planet/weather/planet_weather.gd)
 var local_clean_fn: Callable  # () -> float: 0..1 cleaned share of the land round the player (planet/local_air.gd)
 var rain: float = 0.0  # 0..1 a shower over the player (planet/rainfall.gd): a dimmer sun, softer far land
 var snow: float = 0.0  # 0..1 a flurry on Rime. Never wets the ground or sounds like rain.
@@ -721,6 +722,8 @@ func _apply_sphere_inner() -> void:
 	# Slightly wider existing filter on long shadows. No extra samples,
 	# shadow splits or changes to the player's shadow distance.
 	sun.shadow_blur = _shadow_blur * lerpf(1.0, float(light_grade.get("golden_blur", 1.0)), clear_air)
+	if air_fn.is_valid():
+		air_fn.call(env, sun, sky_shader)
 	sky_shader.set_shader_parameter("fog_col", env.fog_light_color)  # [v5look]
 
 

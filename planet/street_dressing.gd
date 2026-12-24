@@ -1872,6 +1872,7 @@ func _flush() -> void:
 	await BuildBudget.check("dress:flush")
 	var fabric := ShaderMaterial.new()
 	fabric.shader = preload("res://art/shaders/fabric.gdshader")
+	FloraKit.sways(fabric, "sway", 0.09)
 	if not _pennants.is_empty():
 		_mm("Bunting", _pennant_mesh(), _pennants, fabric, true)
 	var cloth_meshes: Array = [_cloth_mesh(0), _cloth_mesh(1), _cloth_mesh(2)]
@@ -1903,6 +1904,7 @@ func _flush() -> void:
 		var flag_mat := ShaderMaterial.new()
 		flag_mat.shader = preload("res://art/shaders/fabric.gdshader")
 		flag_mat.set_shader_parameter("sway", 0.16)
+		FloraKit.sways(flag_mat, "sway", 0.16)
 		_mm("Flags", _flag_mesh(), _flags, flag_mat, true)
 	for id: String in _props:
 		var items3: Array = []

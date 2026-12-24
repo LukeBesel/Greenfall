@@ -154,7 +154,14 @@
     "cloud_min": 0.35,
     "cloud_max": 0.9,
     "cloud_min_clean": 0.25,
-    "cloud_max_clean": 0.78
+    "cloud_max_clean": 0.78,
+    "rain_tint": [
+      1.06,
+      1.0,
+      0.9
+    ],
+    "rain_soft": 0.85,
+    "rain_fall": 0.8
   },
   "preview_ground": [
     "damp_sand",

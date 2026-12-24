@@ -6,7 +6,7 @@ shader_type spatial;
 // nearest few lamps also get a real light (StreetPower's omni pool).
 //   power  0 dead .. 1 on (PowerFx: the stutter of a lamp coming back runs through it)
 //   night  0 by day .. 1 at night (the wet paving catches the lantern from dusk)
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
+render_mode unshaded, blend_add, fog_disabled, depth_draw_never, cull_disabled, shadows_disabled;
 
 uniform float power = 0.0;
 uniform float night = 1.0;
