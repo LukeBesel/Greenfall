@@ -246,6 +246,7 @@ func _clear(xf: Transform3D, side: float) -> bool:
 func lay_out() -> void:
 	if not state().get("run") is Array:
 		return
+	_settle(state())
 	_near = Node3D.new()
 	_near.name = "OldPipe"
 	add_child(_near)
@@ -488,6 +489,20 @@ func _pull(k: int) -> void:
 	_tick = 0.6
 	_steam.emitting = false
 	_drip.emitting = true
+
+
+## The last bolt and the last notch are kept at once, the joint only when their half second is over. Who quit
+## in between has everything in its place: the joint is mended.
+static func _settle(s: Dictionary) -> void:
+	var at: int = int(s.get("mended", 0))
+	var whole: bool = false
+	match at:
+		FLANGE:
+			whole = (s.get("bolts", []) as Array).size() >= Props.BOLTS
+		JACKS:
+			whole = (s.get("jacks", [0, 0]) as Array).all(func(h: Variant) -> bool: return int(h) >= NOTCHES)
+	if whole:
+		s["mended"] = at + 1
 
 
 func _mended() -> int:

@@ -240,8 +240,8 @@ func _lay_out() -> void:
 	line.add_gate("gate1", "main", _m("gate1"))
 	line.add_gate("gate2", "main", _m("gate2"))
 	line.add_gate("fence", "main", _m("yard_end"))
-	if not line.from_state(state.get("line", {})):
-		_stand_by_stats()
+	if not line.from_state(state.get("line", {})) or line.wagons(1).any(func(id: String) -> bool: return not _nose().has(id)):
+		_stand_by_stats()  # (or a save from before 24 Dec with a wagon in front that nothing lets go of)
 	_settle_gates()
 	_build_train()
 	_build_guides()
@@ -266,7 +266,7 @@ func _stray_m() -> float:
 
 ## No train in the save, or one from another map's tracks: everything stands where the counted steps leave it.
 func _stand_by_stats() -> void:
-	line.vehicles.clear()
+	line.clear()
 	var now: String = part()
 	var i: int = PARTS.size()
 	for k: int in PARTS.size():
@@ -301,7 +301,7 @@ func _stand_by_stats() -> void:
 			line.add_vehicle(kind, Line.WAGON_LEN, str(GARDEN[kind]), _m("garden_0"))
 	if i <= 3:
 		line.add_vehicle("pots", Line.WAGON_LEN, "loop", _m("pots"))
-	if i <= 5:
+	if i <= 5 and not done("stray"):
 		line.add_vehicle(STRAY, Line.WAGON_LEN, "main", _stray_m())
 	else:
 		line.add_vehicle(STRAY, Line.WAGON_LEN, "spur", land.length("spur") - 6.0)
@@ -636,6 +636,8 @@ func _plan() -> void:
 			_beyond("gate1", func() -> void: _aim_at("kiln", ENGINE, "main", _m("kiln")))
 		"fetch":
 			_moves = line.route_for(TRAIN)
+			if not line.route_ok:  # he came in from the other end and has the wagon ahead: round it, past the points
+				_moves = line.route_for([], "main", _m("kiln"))
 		"bay":
 			var bay: int = _bay()
 			if bay >= 0:
@@ -731,6 +733,12 @@ func _heading(move: Dictionary) -> int:
 
 # --- Driving --------------------------------------------------------------------------------------------
 
+## What may couple to the front of the engine: only the coal wagon, while it is in the way. Every other wagon
+## is counted, and let go of, behind the engine: one in front stayed there for good.
+func _nose() -> Array:
+	return [STRAY] if part() == "run2" and not done("stray") else []
+
+
 func _top() -> float:
 	var v: Dictionary = cfg["speed"]
 	var at: Dictionary = line.vehicle(ENGINE)
@@ -761,7 +769,7 @@ func _drive(delta: float) -> void:
 		if absf(line.speed) < 0.12:
 			line.halt()
 			throttle = 0.0
-	for ev: Dictionary in line.step(throttle, {"max": _top()}, delta):
+	for ev: Dictionary in line.step(throttle, {"max": _top(), "nose": _nose()}, delta):
 		_on_event(ev)
 	if line.speed != 0.0:
 		_stood = false
@@ -861,7 +869,8 @@ func _on_event(ev: Dictionary) -> void:
 			var other: String = str(ev["b"])
 			if not bool(ev["coupled"]):
 				Audio.play("an_train_couple", 1.12)
-				EventBus.toast.emit(Words.toast("clank"), "info")
+				if not bool(ev.get("barred", false)):  # in front nothing couples: the hint says which way instead
+					EventBus.toast.emit(Words.toast("clank"), "info")
 				return
 			Audio.play("an_train_couple")
 			if other != STRAY:
@@ -1438,6 +1447,8 @@ func _hint(move: Dictionary) -> String:
 				return Words.metres(Words.hint("pull_out"), maxf(left, 0.0))
 			if str(move.get("touch", "")) != "":
 				return Words.metres(Words.hint("back_in" if wrong else "touch"), maxf(left, 0.0))
+			if stage() == "fetch":
+				return Words.hint("stray_back")
 			return Words.hint("back_set") if wrong else Words.metres(Words.hint("back_empty"), maxf(left, 0.0))
 		"chain":
 			if _at_aim():

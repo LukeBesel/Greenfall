@@ -166,8 +166,17 @@ func _land(at: Vector3, up: Vector3) -> Vector3:
 	return hit["position"] if not hit.is_empty() else g
 
 
+## The lamp is kept as hung at once, the marker counts when it has flown to its place. Who quit in between
+## finds it hanging: it counts.
+func _settle(s: Stand) -> void:
+	if not done(s.k) and int(_kept(s)["on"]) >= 2:
+		_kept(s)["b"] = []
+		finish(s.k)
+
+
 func _build(s: Stand) -> void:
 	var kept: Dictionary = _kept(s)
+	_settle(s)
 	var over: bool = done(s.k)
 	if over and _left(s) > 0:  # a base that was awake before it had this job
 		for need: Array in _needs(s).slice((kept["up"] as Array).size()):

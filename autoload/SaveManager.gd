@@ -113,6 +113,7 @@ static func migrate_to_profiles(root: String) -> int:
 		var f := FileAccess.open(log_path, FileAccess.WRITE)
 		if f:
 			f.store_string("\n".join(done))
+			f.close()
 	elif not left:
 		DirAccess.remove_absolute(log_path)
 	print("[save] moved %d save files into the first profile (%s)" % [moved, p1])

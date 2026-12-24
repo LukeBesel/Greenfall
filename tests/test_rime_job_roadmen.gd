@@ -4,6 +4,7 @@ extends GutTest
 
 const Snow := preload("res://planet/planets/rime/jobs/roadmen_snow.gd")
 const Props := preload("res://planet/planets/rime/jobs/roadmen_props.gd")
+const Job := preload("res://planet/planets/rime/jobs/roadmen.gd")
 const DT := 1.0 / 60.0
 
 var _job: Dictionary
@@ -146,3 +147,26 @@ func test_a_state_from_a_save_is_read() -> void:
 	assert_eq(seats.size(), 3)
 	assert_gt(seats[2].origin.y, seats[1].origin.y)
 	assert_gt(seats[1].origin.y, seats[0].origin.y)
+
+
+class Jobs extends Node:
+	var saved: Dictionary = JSON.parse_string('{"st": {"0": {"up": [0.6], "on": 2, "b": [[1, 1, 0.3]]}, "1": {"up": [], "on": 1, "b": []}}, "done": []}')
+	func _state() -> Dictionary:
+		return saved
+	func _is_done(k: int) -> bool:
+		return k in (saved["done"] as Array)
+	func count_done(k: int) -> void:
+		(saved["done"] as Array).append(k)
+
+
+func test_a_lamp_that_was_still_flying_at_the_save_counts() -> void:
+	var game: Node3D = autofree(Job.new())
+	var jobs: Jobs = autofree(Jobs.new())
+	game.jobs = jobs
+	for k: int in 2:
+		var s := Job.Stand.new()
+		s.k = k
+		game._settle(s)
+		game._settle(s)
+	assert_eq(jobs.saved["done"], [0], "the first marker once, the second still waits for its lamp")
+	assert_eq(jobs.saved["st"]["0"]["b"], [])

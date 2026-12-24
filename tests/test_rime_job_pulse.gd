@@ -67,3 +67,11 @@ func test_lengths_along_a_pipe() -> void:
 	var frost: ArrayMesh = Props.jacket(pts, 5.0, func(_s: float) -> float: return 0.5, 10, 1, 1.0, func(_s: float) -> float: return 0.1)
 	var arr: Array = frost.surface_get_arrays(0)
 	assert_eq((arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size(), (arr[Mesh.ARRAY_TEX_UV2] as PackedVector2Array).size())
+
+
+## A quit in the half second between the last bolt or notch and the mended joint.
+func test_a_joint_with_all_in_its_place_is_mended_on_the_next_visit() -> void:
+	for c: Array in [[{"mended": 1.0, "bolts": [0.0, 3.0, 1.0, 4.0, 2.0, 5.0]}, 2], [{"mended": 1, "bolts": [0, 3, 1, 4, 2]}, 1],
+			[{"mended": 4.0, "jacks": [4.0, 4.0]}, 5], [{"mended": 4, "jacks": [4, 3]}, 4], [{"mended": 4}, 4], [{"mended": 0, "bolts": []}, 0], [{}, 0]]:
+		Job._settle(c[0])
+		assert_eq(int((c[0] as Dictionary).get("mended", 0)), c[1], "%s" % [c[0]])

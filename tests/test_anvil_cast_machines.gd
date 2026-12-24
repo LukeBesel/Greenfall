@@ -251,6 +251,24 @@ func test_a_save_in_the_middle_goes_on_where_it_was() -> void:
 		(job["lift"] as Node3D).free()
 
 
+## Saved in the moment before a ring lies on its seat: it is set down after the load, and counts.
+func test_a_save_a_hand_above_the_seat_still_ends() -> void:
+	var job: Dictionary = _mast_and_ring(2)
+	var crane: Node3D = _made(Crane)
+	crane.call("begin", job)
+	_play(crane, FRAME, 400.0, 0.9995)
+	assert_eq(ends, 0)
+	assert_eq(crane.get("lift_state"), "wind")
+	var kept: Dictionary = JSON.parse_string(JSON.stringify(crane.call("to_state")))
+	crane.free()
+	var second: Node3D = _made(Crane)
+	second.call("begin", job)
+	second.call("from_state", kept)
+	_play(second, FRAME, 60.0, 2.0)
+	assert_eq(ends, 1, "the ring is up")
+	(job["lift"] as Node3D).free()
+
+
 # --- Slow frames, fast time -----------------------------------------------------------------------------
 
 func test_large_steps_change_nothing() -> void:

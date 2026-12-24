@@ -56,6 +56,13 @@ static func screen_over(w: Node) -> bool:
 	return is_instance_valid(so) and (so as Object).has_method("any_screen_open") and bool((so as Object).call("any_screen_open"))
 
 
+## Juno's pages are up. The goals and the robots page don't pause: a film that began under them lay behind the
+## tabs, and the page's end and the film's end each gave the picture and the controls back under the other.
+static func juno_open(w: Node) -> bool:
+	var hub: JunoHub = JunoHub.of(w) if is_instance_valid(w) and w.is_inside_tree() else null
+	return hub != null and hub.is_open
+
+
 ## A press the world must not see behind a picture. Some come as actions.
 static func is_press(event: InputEvent) -> bool:
 	return (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton or event is InputEventAction) and event.is_pressed()

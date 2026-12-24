@@ -526,7 +526,7 @@ func _quiet() -> bool:
 		return false
 	if world.has_method("any_modal_open") and world.any_modal_open():
 		return false
-	if bool(world.get("launching")) or StoryScene.busy(world):
+	if bool(world.get("launching")) or StoryScene.busy(world) or StoryScene.juno_open(world):
 		return false
 	if map and map.is_open:
 		return false

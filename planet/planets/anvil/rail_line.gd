@@ -769,7 +769,9 @@ func _sub(throttle: float, limits: Dictionary, dt: float, events: Array) -> void
 		if v > 0.12:
 			events.append({"kind": "end", "speed": v, "why": kind, "id": str(hit["id"])})
 		return
-	_touch(tr, way, str(hit["id"]), v, float(limits.get("couple", COUPLE_V)), events)
+	var id: String = hit["id"]
+	var barred: bool = way > 0 and limits.has("nose") and not (limits["nose"] as Array).has(id)
+	_touch(tr, way, id, v, -1.0 if barred else float(limits.get("couple", COUPLE_V)), events)
 
 
 func _touch(tr: Array, way: int, id: String, v: float, soft: float, events: Array) -> void:
@@ -777,7 +779,7 @@ func _touch(tr: Array, way: int, id: String, v: float, soft: float, events: Arra
 	if v > soft or _clanked:
 		speed = 0.0
 		if v > 0.12:
-			events.append({"kind": "touch", "a": mine, "b": id, "speed": v, "coupled": false})
+			events.append({"kind": "touch", "a": mine, "b": id, "speed": v, "coupled": false, "barred": soft < 0.0})
 		_clanked = true
 		return
 	var theirs: Array = train_of(id)
@@ -853,6 +855,18 @@ func _snap(track: String, m: float) -> float:
 	return m
 
 
+## No vehicle left on the rails.
+func clear() -> void:
+	vehicles.clear()
+	_veh.clear()
+	_flip.clear()
+	_trains.clear()
+	_span.clear()
+	halt()
+	_went = 0.0
+	_clanked = false
+
+
 ## Everything where it was, standing. False (and nothing changed) when it doesn't fit these tracks.
 func from_state(d: Dictionary) -> bool:
 	var rows: Array = d.get("trains", [])
@@ -862,14 +876,7 @@ func from_state(d: Dictionary) -> bool:
 		for v: Dictionary in row:
 			if not tracks.has(str(v["track"])):
 				return false
-	vehicles.clear()
-	_veh.clear()
-	_flip.clear()
-	_trains.clear()
-	_span.clear()
-	halt()
-	_went = 0.0
-	_clanked = false
+	clear()
 	var ways: Dictionary = d.get("points", {})
 	for sw: Dictionary in _sw:
 		var legs: Array = sw["legs"]

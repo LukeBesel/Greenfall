@@ -84,6 +84,15 @@ static func _merge(shared: Dictionary, local: Dictionary, world: String) -> Dict
 	for flag: String in ["locker_owned", "glim_repaired", "cat_friend", "cat_styled", "legacy_cats"]:
 		if local.get(flag, false) or shared.get(flag, false):
 			out[flag] = true
+	# Builds made once for the whole game (the camera robot) are not paid for again on the next planet.
+	var builds := {}
+	for source: Dictionary in [shared, local]:
+		var had := _dict(source, "yard_global")
+		for id: Variant in had:
+			if had[id] is bool and had[id]:
+				builds[id] = true
+	if not builds.is_empty():
+		out["yard_global"] = builds
 	# A companion travels like a worn outfit. Preserve explicit solo and hat removal.
 	for source: Dictionary in ([shared, local] if recent else [local, shared]):
 		if source.has("trail_cat"):

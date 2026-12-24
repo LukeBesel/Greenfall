@@ -9,7 +9,7 @@ Only the lead pushes `team/lead` and builds the apps. Batches are put together a
 | Up to twenty-three | `team/batch-twenty-three` | everything up to PR 318 | in `team/lead` (dc7e5d5a) and in the app |
 | Twenty-four | `team/batch-twenty-four` | fifteen fixes from the bug hunt, the new opening rule for Tidewell and Rime | unit set and play-throughs passed. The lead tests it together with `team/looks-four` and pushes both |
 | Twenty-five | `team/batch-twenty-five` | twenty-four, `team/looks-four`, PRs 322 (contains 319, 320, 321, 323), 329, 333, 335, 336, 337 | tested, its content is in twenty-six |
-| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | CLOSED on 23 Dec, 23:00 UTC. 08de3fc22 passed the full test set and the save play-throughs, all 48 groups passed on 78f636347. c92ed877f (PR 388 and one number for Anvil's key strip) passed the full test set and 13 affected groups. Only fixes for real bugs still go in |
+| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | CLOSED on 23 Dec, 23:00 UTC. 08de3fc22 passed the full test set and the save play-throughs, all 48 groups passed on 78f636347. c92ed877f (PR 388 and one number for Anvil's key strip) passed the full test set and 13 affected groups. Only fixes for real bugs still go in **Do not build 08de3fc22 to c92ed877f for Windows: no save reaches the disk there.** Repaired after that, with the other finds of the Windows laptop: the Codex page that could freeze, the skating round on Rime that never ended, the wagon stuck in front of Anvil's engine, three rare quits, the camera robot paid twice, films under Juno's pages |
 
 ## In the final batch
 
@@ -21,6 +21,8 @@ Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depe
 
 | PR | Branch | Why it is out |
 |---|---|---|
+| none | `team/playtest-saves` (the game open twice on one profile saves over itself) | large, and only with two windows on one computer. Planned for the first update |
+| none | the other finds in `docs/PLAYTEST_REPORT.md` of `team/playtest`: Parts of the last minute when the newest save of one planet is damaged, the 1280x720 window under the taskbar of a 1366x768 screen, a power cut in the very first save, achievement counts for each planet | rare, or with a way out. Planned for the first update |
 | 341 | `team/world-parcels` (an errand for each new planet) | ready and played on this batch by its thread, handed in minutes before the close. The full test set has not run with it. Planned for the first update |
 | 366 | `team/rime-tracks` (Rime's fourth chapter, "The last tracks") | ready and translated, came minutes before the close. Planned for the first update. Only its fix to the lake chapter's test player is in |
 | 362 | `team/tidewell-wind` (Tidewell's big wind chapter) | ready, came at the close. Planned for the first update |

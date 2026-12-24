@@ -81,3 +81,18 @@ func test_a_beat_waits_for_the_rocket_list() -> void:
 	assert_true(so.sites.picker.is_open, "the rocket's list is open")
 	assert_false(bool(cc.call("_quiet")), "a Bloom Core beat does not start under the rocket's list")
 	await _close_all()
+
+
+func test_a_beat_waits_for_junos_pages() -> void:
+	await _close_all()
+	var cc: CoreCharge = _world.get("core_charge")
+	var hub: JunoHub = JunoHub.of(_world)
+	for id: String in ["goals", "robots"]:
+		assert_true(hub.open(id), id)
+		await get_tree().physics_frame
+		assert_false(bool(cc.call("_quiet")), "a Bloom Core beat does not start under the %s page" % id)
+		assert_true(StoryScene.juno_open(_world))
+		hub.close()
+		for k: int in 4:
+			await get_tree().physics_frame
+		assert_true(bool(cc.call("_quiet")), "and may play once it is closed")
