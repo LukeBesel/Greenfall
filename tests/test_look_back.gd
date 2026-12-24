@@ -144,6 +144,7 @@ func test_every_planet_plays_through_and_hands_back() -> void:
 		var k: int = Homeward.planet_index(id)
 		(Homeward.state()["pct"] as Dictionary)[id] = 1.0
 		var w: World = _world()
+		GameState.stats.erase("time_played")
 		var before: String = JSON.stringify([GameState.flags, GameState.stats, CradleMode.profile])
 		var b: LookBack = await _open(w, k)
 		var said: Array[int] = [0]
@@ -166,6 +167,7 @@ func test_every_planet_plays_through_and_hands_back() -> void:
 		await wait_until(func() -> bool: return said[0] > 0, 5.0)
 		assert_eq(said[0], 1, "finished, once")
 		_given_back(w)
+		GameState.stats.erase("time_played")  # the play clock goes on as soon as the game does
 		assert_eq(JSON.stringify([GameState.flags, GameState.stats, CradleMode.profile]), before, id + ": the save is as it was")
 		await wait_physics_frames(2)
 		assert_null(w.get_node_or_null("LookBack"))
