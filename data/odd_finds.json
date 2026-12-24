@@ -1,0 +1,49 @@
+{
+  "_doc": "Odd things in the trash (story/odd_finds.gd, models in story/odd_props.gd) and odd bales (story/odd_bales.gd). Verdance only, only for fun: nothing here pays, counts or blocks anything. first_s: play time of the first find in a new game (from, to). gap_s: seconds of real scooping between two finds; time between two pieces counts up to work_gap_s. old_save_s: scooping before the first find in a save from before this. hold_s: how long Lumi holds one up at least. finds: line = Lumi's one thought about it. at = its fixed place in the order (0 = the first); the others are shuffled once per game. needs juno = it waits until Juno is there. hushes = a small-talk moment (data/banter.json) it makes stale. painted.words: what is painted on the things. bales.every: one of so many bales Lumi presses himself is odd (from, to); it weighs, sells and saves like any other.",
+  "first_s": [180, 300],
+  "gap_s": [360, 600],
+  "old_save_s": [60, 180],
+  "work_gap_s": 20,
+  "hold_s": 3.0,
+  "finds": [
+    {"id": "trophy", "at": 0, "line": "Second place. I wonder what the winner threw away."},
+    {"id": "boot_10", "at": 3, "hushes": "nine_lefts", "line": "Boot number ten. Left."},
+    {"id": "boot_11", "at": 8, "line": "Boot eleven. Left. I checked twice."},
+    {"id": "boot_12", "at": 14, "line": "Boot twelve. Left. Somebody out there only hops."},
+    {"id": "boot_right", "at": 21, "line": "Wait. This one bends the other way."},
+    {"id": "umbrella", "line": "It still opens. It was just waiting to be asked."},
+    {"id": "clock", "line": "Good morning. You're about three hundred years late."},
+    {"id": "key", "line": "That saves me trying it."},
+    {"id": "chicken", "line": "It has one opinion, and it's loud."},
+    {"id": "card", "line": "Happy birthday. To whoever is nearest."},
+    {"id": "jar", "line": "Spare air. I'll keep it, just in case."},
+    {"id": "cone", "line": "For very small road works."},
+    {"id": "globe", "line": "The city in here is cleaner than mine."},
+    {"id": "remote", "line": "It works a street lamp somewhere. Sorry, whoever that was."},
+    {"id": "glove", "needs": "juno", "line": "A left glove. Juno has no hands. Juno wants it."},
+    {"id": "wet_paint", "line": "It is, though. Still."},
+    {"id": "frame", "line": "The founder looks very comfortable."},
+    {"id": "door", "line": "I knocked. You never know."},
+    {"id": "dice", "line": "Nothing but sixes. Somebody had a very good year."},
+    {"id": "page", "line": "Step 40: 'Now turn it the right way up.'"},
+    {"id": "toy", "line": "He's shorter than me. I've waited a long time for this."},
+    {"id": "bell", "line": "I rang it. Then I came. I'm the service."},
+    {"id": "bulb", "line": "It lights up when I hold it. I'm not asking why."},
+    {"id": "plant", "line": "The only plant that never gave up. It's plastic."}
+  ],
+  "pair": {"line": "A left and a right. Somebody will be so pleased."},
+  "painted": {"words": ["LOST AND FOUND", "SIZE 42. TAKE THEM.", "LEFT", "RIGHT", "2ND PLACE", "NOT THIS ONE", "SPARE AIR", "WET PAINT", "OUR FOUNDER", "PAGE 9 OF 9", "RING FOR SERVICE"]},
+  "bales": {
+    "every": [25, 40],
+    "kinds": [
+      {"id": "quack", "line": "There's no duck in there. I'm almost sure."},
+      {"id": "tick", "line": "It's ticking. Something in there is still on time."},
+      {"id": "hat", "line": "Somebody in there is wearing a hat."},
+      {"id": "umbrella", "line": "This one packed for rain."},
+      {"id": "teddy", "line": "It waved. I waved back."},
+      {"id": "mew", "line": "It said meow. I'll put it down gently."},
+      {"id": "round", "line": "Look at those corners. I made those."},
+      {"id": "hum", "line": "It knows the tune. I didn't teach it that."}
+    ]
+  }
+}

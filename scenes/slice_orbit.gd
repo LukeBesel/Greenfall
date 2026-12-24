@@ -789,6 +789,8 @@ func _build_yard_systems() -> void:
 		preload("res://systems/usb_clues.gd").attach(self)
 		preload("res://systems/field_relics.gd").attach(self)
 		preload("res://fauna/pet_friends.gd").attach(self)
+		preload("res://planet/sites/road_folk.gd").attach(self)
+		DuckConvoy.attach(self)  # the lost rubber ducks (data/ducks.json)
 	var ev := WorldEvents.new()  # world events + the cleaning streak (systems/events.gd)
 	ev.name = "WorldEvents"
 	ev.world = w
@@ -821,6 +823,8 @@ func _build_yard_systems() -> void:
 	BuildBudget.lap("yard:_attach_camp")
 	await BuildBudget.check("yard:_attach_camp")  # [v5load]
 	Banter.attach(w)  # Lumi and Juno's rare small talk (story/banter.gd)
+	MachineMoods.attach(w)  # the bin burps, the scale bows (story/machine_moods.gd)
+	await OddFinds.attach(self)  # the odd things in the trash and their crate (story/odd_finds.gd)
 	GlimDirector.attach(w)  # Glim the lantern bot: light, hex scanner, upgrades, looks (systems/glim/)
 	BuildBudget.lap("yard:GlimDirector")
 	await BuildBudget.check("yard:GlimDirector")  # [v5load]
@@ -1033,6 +1037,14 @@ func _build_hub_frame() -> void:
 		return finds)
 	await BuildBudget.check("hub frame:treasures")
 	w.set("fauna", hub_frame.node("Fauna") as Fauna)
+	if globe.site_manager and globe.site_manager.planet_id == "verdance":
+		hub_frame.host("TownEvenings", func(f: HubFrame, hub: int) -> Node:  # a finished town's party (story/town_evenings.gd)
+			var te := TownEvenings.new()
+			te.world = w
+			te.hub_index = hub
+			f.add_child(te)
+			te.setup()
+			return te)
 	hub_frame.host("Decor", func(f: HubFrame, hub: int) -> Node:  # Garden Mode's decorations at this hub
 		var dc := Decor.new()
 		dc.hub_index = hub
@@ -1203,7 +1215,7 @@ func _refresh_home_obstacles() -> void:
 	var circles: Array = []
 	# The built telescope replaces YardSite's stand-in outside the prefab.
 	# Its parent stays visible, so also observe the actual model arriving.
-	for id: String in ["SignalTower", "LockerCabinet", "BotBay", "Telescope"]:
+	for id: String in ["SignalTower", "LockerCabinet", "BotBay", "Telescope", OddFinds.CRATE]:
 		var machine := w.get_node_or_null(id) as Node3D
 		if not machine:
 			continue

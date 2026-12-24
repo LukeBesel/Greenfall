@@ -197,6 +197,7 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var slow_why: Dictionary = {}
 	print("%s   walking: %.0f m to Garden Row as the crow flies" % [TAG, start_m])
 	while hp_site(os_) != site:
+		await WalkOpening._close_cd_prompt()  # a scratched CD on the way asks its question and pauses the game
 		if ob.waypoint and ob.waypoint.home_visible():
 			saw_home = true
 		var dt: float = 3.0 / float(Engine.physics_ticks_per_second) * scale

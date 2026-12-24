@@ -853,6 +853,7 @@ static func dress_bench(bench: Node3D) -> void:
 	await YardModels.fetch(YardModels.BENCH)
 	var body: MeshInstance3D = bench.get_child(0)
 	body.set_meta("yard_bench", true)
+	body.add_to_group("yard_bench")
 	YardModels.bench_part(body, "Body")
 	# [art-bases] The Settlers' storm lantern stands on the bench top. Owner's rule: nothing works when
 	# you land, only what you fix or build. So it is dark while the bench is broken and comes on, with

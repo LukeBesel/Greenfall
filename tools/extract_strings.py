@@ -48,7 +48,11 @@ COMMON_KEYS = {"name", "desc", "hint", "text", "text_1", "title", "body", "lore"
 JSON_RULES: dict[str, dict] = {
     "*": {"keys": COMMON_KEYS},
     "wren_lines.json": {"all_top": True},
+    "odd_finds.json": {"keys": {"line", "words"}},  # odd finds and bales (story/odd_finds.gd)
     "banter.json": {"keys": {"lumi", "juno"}},  # Lumi and Juno's small talk (story/banter.gd)
+    "street_wakes.json": {"keys": {"lumi", "juno", "label", "text"}},  # the street wakes up (planet/bellford/street_wakes.gd)
+    "road_folk.json": {"keys": {"lumi", "juno", "prompt", "front", "back"}},  # the folk by the road (planet/sites/road_folk.gd)
+    "ducks.json": {"keys": {"toast", "lumi", "juno"}},  # the duck convoy (story/duck_convoy.gd)
     "story_reasons.json": {"all_top": True},  # [v6story] goal reasons and the exit beat
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
@@ -56,6 +60,7 @@ JSON_RULES: dict[str, dict] = {
                                 "light", "lake_voice", "hall"}, "maps": {"juno"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
+    "town_evenings.json": {"keys": {"juno", "half", "caption", "prompt"}},  # the finished towns' parties
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
     "solar_system.json": {"keys": COMMON_KEYS, "skip_fields": {"star_a", "star_b"}},  # the suns' names are never shown
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs
