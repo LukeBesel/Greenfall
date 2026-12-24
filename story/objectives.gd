@@ -391,6 +391,8 @@ func _goal_index(fold_earned: bool = false) -> int:
 func position() -> int:
 	if _visiting_yard >= 0:
 		return ENDING_POS + 10 + _visiting_yard
+	if _trip_first():
+		return ENDING_POS + WorldParcels.CARD_POS
 	if not _home_route.is_empty():
 		return ENDING_POS + 1 + ["home_return", "home_drive_7", "home_last_seed", "home_launch", "return_yard"].find(_home_route["id"])
 	var g: Goals = goals()
@@ -698,11 +700,20 @@ func _driver_as_partner() -> bool:
 	return _partner_driver
 
 
+## A trip Lumi just said yes to (story/world_parcels.gd) goes before the way on to the next planet and the
+## land work of a finished one, never before the last way home.
+func _trip_first() -> bool:
+	return WorldParcels.offer and not _home_route.is_empty() \
+		and str(_home_route.get("id", "")) not in ["home_return", "home_drive_7", "home_last_seed", "home_launch"]
+
+
 ## The step on the card ({} when there is none: not revealed yet, or all done). A goal step is a
 ## copy of its goals.json entry with "_goal" (its index) and its reward as the why line.
 func current() -> Dictionary:
 	if not revealed:
 		return {}
+	if _trip_first():
+		return WorldParcels.step()
 	if not _home_route.is_empty():
 		var home := _survey_route.task(_home_route, world)
 		if home.has("_drill_option"):

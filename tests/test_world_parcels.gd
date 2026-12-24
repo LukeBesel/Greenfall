@@ -102,3 +102,25 @@ func test_not_now_is_taken_for_an_answer() -> void:
 	p.answer(1)
 	assert_eq(WorldParcels.at(_d), "go")
 	p.free()
+
+
+## On a planet whose story was over, the card went on saying "Fly to Tidewell" after Lumi had said yes.
+func test_a_trip_lumi_said_yes_to_goes_before_the_way_on() -> void:
+	WorldParcels.state(str(_d["id"]))["at"] = "go"
+	var was: WorldParcels = WorldParcels.here
+	var trips: WorldParcels = autofree(WorldParcels.new())
+	trips.def = _d
+	WorldParcels.here = trips
+	var card: Objectives = autofree(Objectives.new())
+	card.revealed = true
+	for id: String in ["onward_flight", "home_restore", "return_yard", "home_return", "home_last_seed", "home_launch"]:
+		card._home_route = {"id": id, "type": "ending", "_ending": true, "_home_route": true, "text": id}
+		WorldParcels.offer = false
+		assert_eq(card.current()["id"], id, "no trip: %s" % id)
+		var before: int = card.position()
+		WorldParcels.offer = true
+		var trip: bool = id in ["onward_flight", "home_restore", "return_yard"]
+		assert_eq(card.current()["id"] != id, trip, "with a trip: %s" % id)
+		assert_eq(card.position() != before, trip, "the card changes: %s" % id)
+	WorldParcels.offer = false
+	WorldParcels.here = was
