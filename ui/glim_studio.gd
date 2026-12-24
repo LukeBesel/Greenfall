@@ -36,7 +36,7 @@ func present(bot: GlimBot) -> void:
 	_model.scale = Vector3.ONE * 2.86
 	_model.rotation.y = PI
 	set_model(_model)
-	_model.light.light_cull_mask = 0
+	LiveLayers.shine_on(_model.light, 0)
 	_model.light.shadow_enabled = false
 	reset_view()
 
