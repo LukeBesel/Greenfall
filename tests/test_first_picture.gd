@@ -98,3 +98,11 @@ func test_a_language_is_read_when_it_is_chosen() -> void:
 			assert_true(have.has(e[0]), "headless runs have %s" % e[0])
 	assert_false(FileAccess.get_file_as_string("res://project.godot").contains("locale/translations="), "every language at every start")
 
+
+## A game that started itself again is still the player's: the title comes, and the quality is measured.
+func test_a_restart_is_no_developers_run() -> void:
+	var none := PackedStringArray()
+	var again: PackedStringArray = FirstPicture.again_args(none, none)
+	assert_eq(DevHooks.read(again.slice(again.find("--") + 1)), {}, "ui/main_menu.gd skips the title when any flag is left")
+	assert_eq(DevHooks.read(PackedStringArray(["--stuck-loader"])), {})
+	assert_eq(DevHooks.read(PackedStringArray(["--no-first-picture", "--orbit", "--quit-after=5"])), {"orbit": "1", "quit-after": "5"})

@@ -81,6 +81,8 @@ extends Node
 ##          thing switched at a time, both orders (tools/pix_split.gd; --pix-view=yard|street --pix-scale=F --pix-cases=a,b)
 ##   [kit] --kit-lineup  art kit lineup (docs/ART_KIT.md); with --out=PREFIX it renders every piece and quits
 
+## The game starts itself again with the first when its loader stands still; the second lets a tester see that.
+const PLAYERS_START: Array[String] = ["--no-first-picture", "--stuck-loader"]
 var args: Dictionary = {}
 var _elapsed: float = 0.0
 var _shots_taken: int = 0
@@ -100,10 +102,7 @@ var _nan_t: float = 0.0  # [v7play] --nan-probe
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	for a: String in OS.get_cmdline_user_args():
-		if a.begins_with("--"):
-			var kv: PackedStringArray = a.substr(2).split("=", true, 1)
-			args[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	args = read(OS.get_cmdline_user_args())
 	if has("fresh") or has("nosave"):
 		SaveManager.enabled = false
 	for f: String in NO_SETTINGS_WRITE:  # [v7look] these runs never write the player's settings file
@@ -148,6 +147,17 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred("res://art/kit/kit_lineup.tscn")
 	if not args.is_empty():
 		print("[DevHooks] args: ", args)
+
+
+## The flags as name -> value. Any flag makes a developer's run (straight past the title, no quality offer),
+## so those of a player's own start are left out: autoload/FirstPicture.gd reads them itself.
+static func read(user: PackedStringArray) -> Dictionary:
+	var out: Dictionary = {}
+	for a: String in user:
+		if a.begins_with("--") and not a in PLAYERS_START:
+			var kv: PackedStringArray = a.substr(2).split("=", true, 1)
+			out[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	return out
 
 
 ## [O111] rng.randomize(), except in a replay run (--deterministic): a seed from --seed and salt, so
