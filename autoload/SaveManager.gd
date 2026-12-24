@@ -699,9 +699,12 @@ static func write_dict(path: String, d: Dictionary) -> bool:
 	var back := FileAccess.open_compressed(tmp, FileAccess.READ, FileAccess.COMPRESSION_ZSTD) if complete else null
 	if back == null or back.get_length() != bytes.size() or back.get_buffer(bytes.size()) != bytes:
 		push_error("Save did not reach the disk whole, the last save is kept: %s" % tmp)
+		if back != null:
+			back.close()  # Windows does not delete a file that is still open either
 		back = null
 		DirAccess.remove_absolute(tmp)
 		return false
+	back.close()  # Windows does not rename a file that is still open, and `back = null` alone left it open
 	back = null
 	# Write-then-rename so a crash mid-save never corrupts the previous save, which stays as .bak.
 	if FileAccess.file_exists(path):
