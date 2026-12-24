@@ -795,7 +795,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:503 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:508 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:257 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -3608,7 +3608,7 @@ msgid "%d of %d ready"
 msgstr "%d / %d 準備完了"
 
 #: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
-#: ui/bench_bots.gd:368 ui/loading_screen.gd:334
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:336
 msgid "Ready"
 msgstr "準備完了"
 
@@ -4208,39 +4208,39 @@ msgstr "%s · 基地周辺 · 清掃率 %s%%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:242
+#: planet/sites/orbit_sites.gd:247
 msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
-#: planet/sites/orbit_sites.gd:274 tools/walk_opening_garden.gd:807
+#: planet/sites/orbit_sites.gd:279 tools/walk_opening_garden.gd:807
 msgid "Bases awake: %d of %d"
 msgstr "目を覚ました基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:277
+#: planet/sites/orbit_sites.gd:282
 msgid "You can fly even if you can't pay the full price."
 msgstr "全額払えなくても飛べる。"
 
-#: planet/sites/orbit_sites.gd:333
+#: planet/sites/orbit_sites.gd:338
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "ロケット：大破。%sを起こして直そう。"
 
-#: planet/sites/orbit_sites.gd:338
+#: planet/sites/orbit_sites.gd:343
 msgid "E   Rocket: choose where to fly"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:426
+#: planet/sites/orbit_sites.gd:431
 msgid "HOME"
 msgstr "ホーム"
 
-#: planet/sites/orbit_sites.gd:426 planet/sites/orbit_sites.gd:482 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:431 planet/sites/orbit_sites.gd:487 story/survey_route.gd:226
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:428 story/objectives.gd:1778
+#: planet/sites/orbit_sites.gd:433 story/objectives.gd:1778
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:502 ui/globe_view.gd:613 ui/rockets_panel.gd:116
+#: planet/sites/orbit_sites.gd:507 ui/globe_view.gd:613 ui/rockets_panel.gd:116
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -5350,7 +5350,7 @@ msgstr "ラジオを作業台のそばに移した。もう邪魔にならない
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:332
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:334
 msgid "Setting the scene"
 msgstr "舞台を準備中"
 
@@ -11355,31 +11355,31 @@ msgstr "ゴミを拾ってもっと稼ごう。"
 msgid "You still need %s. %s"
 msgstr "あと%sが必要だよ。%s"
 
-#: ui/loading_screen.gd:327
+#: ui/loading_screen.gd:329
 msgid "Engines steady"
 msgstr "エンジン安定"
 
-#: ui/loading_screen.gd:328
+#: ui/loading_screen.gd:330
 msgid "In transit"
 msgstr "飛行中"
 
-#: ui/loading_screen.gd:329
+#: ui/loading_screen.gd:331
 msgid "Approaching the landing pad"
 msgstr "着陸パッドに接近中"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:333
 msgid "Loading"
 msgstr "読み込み中"
 
-#: ui/loading_screen.gd:333
+#: ui/loading_screen.gd:335
 msgid "Warming up"
 msgstr "ウォームアップ中"
 
-#: ui/loading_screen.gd:721
+#: ui/loading_screen.gd:733
 msgid "The first start takes longer. After that it is quick."
 msgstr "初回の起動は時間がかかります。次回からはすぐに始まります。"
 
-#: ui/loading_screen.gd:750 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:762 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "初めての軌道飛行"
 

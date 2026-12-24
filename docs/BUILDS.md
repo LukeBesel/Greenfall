@@ -39,6 +39,9 @@ missing or broken: get it again.
    - Older macOS: right-click the app, choose **Open**, then **Open** again.
    - If neither works, in Terminal: `xattr -dr com.apple.quarantine /Applications/Greenfall.app`
 3. The first start takes longer and may stutter for a minute while the graphics are prepared.
+   **On an older Intel Mac, wait and don't quit:** the first start of a new copy of the app took about 3 minutes to
+   the title there, and the loading picture only came after 53 seconds. Opening a save for the first time took another
+   3 minutes. After that it was 27 and 36 seconds. macOS prepares the graphics once for each new copy of the app.
 
 ## Start on Windows
 

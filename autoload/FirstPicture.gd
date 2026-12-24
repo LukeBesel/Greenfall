@@ -234,6 +234,17 @@ func _frame() -> void:
 	_paint()
 	RenderingServer.force_draw(true)
 	DisplayServer.force_process_and_drop_events()
+	if window_gone():  # nothing of a game is loaded yet, so nothing is lost
+		print("[first-picture] the window was closed: ending")
+		OS.kill(OS.get_process_id())
+
+
+## While events are dropped, the X and Alt+F4 make Windows destroy the window, and the engine never hears of it.
+## The size with the frame is asked of Windows on the spot, and only a destroyed window has none: a minimized
+## one still has a frame (window_get_size() is zero there). A window the engine itself holds for minimized has
+## window_can_draw() false: its size comes from memory and may be zero, so it says nothing.
+static func window_gone() -> bool:
+	return DisplayServer.get_name() == "Windows" and DisplayServer.window_can_draw() and DisplayServer.window_get_size_with_decorations() == Vector2i.ZERO
 
 
 ## The same places and colours as LoadingScreen._draw_bar, so the hand-over is not seen.

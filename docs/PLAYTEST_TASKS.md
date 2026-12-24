@@ -26,12 +26,14 @@ or says "after ...", write why in the report, take the next one, and come back t
    languages in `locale/` (docs/LOCALIZATION.md).
 9. Lumi and Juno keep their looks. Keep docs/ADJUSTING.md right when you move a number.
 
-## First of all (24 December, 07:00 UTC): the joined version, in an exported Windows build
+## First of all (24 December, 18:00 UTC): `ce28a6d89`, in an exported Windows build
 
-Thank you for the save test of `e773cdc33`. This replaces it.
-**The commit to test is `11dc4597a98c6422867f84d3d6133e3f942c563d` on `team/batch-twenty-six`**, exactly this one. It holds the save fix and
-a fix for a freeze at the very first start: the game could stay on its first picture (GREENFALL and a planet) for good.
-It is a candidate: other tests are still running. Test nothing older, and don't make a second fix.
+**This replaces the test of `8d898c5f0`.** Thank you for the 45 good first starts and the real restart after the laptop's sleep.
+**Keep every result you already have on `11dc4597a` and `8d898c5f0` in the report,** with its commit. They still count for what they show. Stop what you are
+doing on `8d898c5f0`, push it, and go on here.
+
+**The commit to test is `ce28a6d89009a7825e47036d52f39a15e4cf36f5` on `team/fix-lamp-crash`**, exactly this one. It is `8d898c5f0` plus the
+fix for a crash on **Low**: a game saved at Gantry Works crashed each time it was opened (an engine fault when a mesh changes its layers in a lamp's light).
 
 Build it once with `tools/make_builds.sh` and use that **exported** Windows build for everything here. **Never delete or
 empty the laptop's real `%APPDATA%` folder.** For an empty start, set `APPDATA` to a new, empty folder in the
@@ -39,17 +41,19 @@ command window that starts the game, for that window only. Check in the first ru
 
 In this order. Results go in `docs/PLAYTEST_REPORT.md` on `team/playtest`, **pushed right after each part**:
 
-1. Saving: NEW GAME, play a few minutes, save, quit, start again, CONTINUE. Everything must still be there, and the log must have no save error.
-2. First starts, as many as you can in about two hours, each with a new empty folder and with `-- --orbit --no-intro`. A start is good when the log says
-   `[first-picture] scripts ready`; then close it. Allow **at least 10 minutes** before you call one stuck, and never close a slow one earlier. Do some of them while
-   the laptop is busy with something else. Write down how many, how many got stuck or crashed, and the shortest and longest time. If the log says
-   `starting again without the picture`, note that too: then the way out below was needed.
-3. The way out, once: start with `-- --stuck-loader`, which makes the loading stop on purpose. After about three minutes the game must close,
+1. **The save at Gantry Works, on Low.** It is in `tests/fixtures/gantry_low/` on `team/lead`. In a separate `APPDATA` folder as above, put its folder `p1` into
+   `Godot/app_userdata/Greenfall/saves_play_round/` and start the build with `-- --orbit --no-intro --no-steam --quality=0 --save-dir=play`. Three times, each time from a fresh copy.
+   Good: it loads and still runs a minute later, and the log has no line `BUG, indexing did not unpair geometries from light`.
+   If you still have the build of `8d898c5f0`, load it there once too: does Windows crash without the fix?
+2. NEW GAME, play a few minutes, save, quit, start again, CONTINUE. Everything must still be there, and the log must have no save error.
+3. **30 minutes of play by hand on Low** (job 0), with saving, quitting and continuing, and the frame rate as on `418a4040f` (24.6 FPS). Change the graphics from Low to High and
+   back once while you stand in a town. This needs the laptop's screen unlocked.
+4. The way out, once: start with `-- --stuck-loader`, which makes the loading stop on purpose. After about three minutes the game must close,
    open again by itself without the first picture, and reach the title. Look for `the loader stands still` in the log. The new window may not write to the
-   same log, so watch the screen as well. Then see in the task manager that only one game is left.
-4. 30 minutes of play on Low on the same build, with saving, quitting and continuing (job 0), and the frame rate as on `418a4040f` (24.6 FPS).
-   If you have already begun this on `e773cdc33`, write down what you have, and do the 30 minutes on this commit.
+   same log, so watch the screen as well. Then see in the task manager that only one game is left. (Skip it if you already saw this on `8d898c5f0`.)
 5. The two open results of `team/playtest-saves`.
+
+Write one clear line at the top of the report when parts 1 to 3 are done: **pass** or **fail** for `ce28a6d89` on Windows.
 
 Lucas wants the game finished soon, so **don't build anything new**: only fix crashes, getting stuck, lost
 progress, and unreadable or broken screens. Where a job below asks for something new, skip it.
@@ -98,6 +102,8 @@ Windows, and everything below. Nobody else has a Windows computer, so these resu
 ## The jobs
 
 ### 0. FIRST: the new version, the newest `team/lead` (added 23 December, 90 minutes)
+
+**24 December: use `ce28a6d89` for this job, not the newest `team/lead`,** and load the save at Gantry Works first ("First of all", above).
 
 **Where to get it:** the newest [`team/lead`](https://github.com/LukeBesel/Greenfall/tree/team/lead). `git fetch`, `git checkout --detach origin/team/lead`,
 run `tools/make_builds.sh` (your Windows way is merged), then go back to your branch. Write the commit in the report. There is no download link: a big file on the public page
