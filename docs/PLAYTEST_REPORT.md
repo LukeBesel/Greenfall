@@ -12,7 +12,24 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### STOP: on Windows a new player cannot start the newest version, and no save is written (23 December, 22:40)
+### Final test of e773cdc33, the candidate with your save fix (23 December, 22:55, in progress)
+
+| Step | State |
+|---|---|
+| 1. Save fix in an exported Windows build | The build is being made with `tools/make_builds.sh` since 22:50. **UNTESTED until it says otherwise here.** The answer is pushed on its own, before step 2 |
+| 2. Job 0, 30 minutes on Low by hand | Waits for the build and for the laptop's screen (the screen saver is on since 21:36, only a person at the laptop can end it) |
+| 3. Frame rate on Low | After step 2 |
+| 4. The two open results of `team/playtest-saves` | **The test files are done, all passed.** The two real windows are still open, they need the screen too |
+
+**Step 4 in numbers** (`team/playtest-saves`, 84f347ce9, tests run on 4f152d44b, after which only the pull request text changed): 250 of 250 tests in 29 files. 19 save test files 206 of 206, the 10 open files 44 of 44. `test_old_saves` is 8 of 8 now. `test_bughunt_decor_spots` failed once (1 of 2) because of an old imported model in this laptop's copy, and passes 2 of 2 after importing it again. The text is `docs/playtest/pr_saves.md`.
+
+- **Merging it with `team/batch-twenty-six`:** one line of `SaveManager.gd` clashes, `back.close()`: take yours. The word lists clash too: take yours and add the branch's four texts again.
+- **Not run on it:** 18 more test files since the last merge, named in the pull request text.
+- **Known limits:** no screen lists the copies of a game that was not chosen; an older version of the game running beside this one still writes over its save.
+
+The laptop's battery is at 15% and the charger's plug has a loose contact. If this report stops here, that is why.
+
+### STOP for f4181369, d7fcb7a6b and `team/lead` as it is: on Windows a new player cannot start, and no save is written (23 December, 22:40)
 
 **Please don't release or hand out f4181369, or `team/lead` d7fcb7a6b, for Windows. Every save fails there, each time.** One line repairs it.
 
@@ -93,7 +110,7 @@ The charger's contact was loose during this start too (off when it began), so re
 
 **Not done yet: New Game, the 30 minutes by hand, saving, quitting and Continue, and the frame rate.** The laptop's screen saver came on at the moment the game was ready, so nothing could be seen or played. It goes on as soon as the screen is back. Until then the test files run.
 
-**`team/playtest-saves`** is merged with f4181369 and pushed (cd5af7af). Nothing has run on that state yet; 19 save test files and the 10 open files are next in line. On the state before (ded14347) 173 of 173 tests in 14 files passed. The 10 open files there: `test_bughunt_ending_play` 4 of 8 passed, `test_bughunt_decor_spots` 1 of 2, `test_bughunt_decor_robots` 5 of 6, the others not reached.
+**`team/playtest-saves`** is merged with f4181369 and pushed (cd5af7af). (Out of date: finished since, see the top of this report.) On the state before (ded14347) 173 of 173 tests in 14 files passed. The 10 open files there: `test_bughunt_ending_play` 4 of 8 passed, `test_bughunt_decor_spots` 1 of 2, `test_bughunt_decor_robots` 5 of 6, the others not reached.
 
 **The laptop slept from about 18:50 to 21:00**, so nothing ran in that time.
 
