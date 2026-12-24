@@ -5211,11 +5211,11 @@ msgstr "也可以继续清理。你的队伍会去还有垃圾的地方。"
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr "%s 目前最多算 %d%% 干净。剩下的要靠%s（来自 %s）。你清掉的垃圾以后照样算数。"
 
-#: story/goals.gd:113 story/objectives.gd:538
+#: story/goals.gd:116 story/objectives.gd:538
 msgid "Clean Verdance to %d%%"
 msgstr "把 Verdance 清理到 %d%%"
 
-#: story/goals.gd:113 story/objectives.gd:1444
+#: story/goals.gd:116 story/objectives.gd:1444
 msgid "Clean %d%% of base areas"
 msgstr "把基地周边清理到 %d%%"
 

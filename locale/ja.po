@@ -5211,11 +5211,11 @@ msgstr "掃除を続けてもいい。クルーはゴミの残る場所へ向か
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr "%sの清掃率は、今のところ%d%%が上限。残りには%sが必要（%s）。今片づけたゴミも、あとで数に入る。"
 
-#: story/goals.gd:113 story/objectives.gd:538
+#: story/goals.gd:116 story/objectives.gd:538
 msgid "Clean Verdance to %d%%"
 msgstr "Verdanceを%d%%まできれいにする"
 
-#: story/goals.gd:113 story/objectives.gd:1444
+#: story/goals.gd:116 story/objectives.gd:1444
 msgid "Clean %d%% of base areas"
 msgstr "基地周辺を%d%%掃除しよう"
 

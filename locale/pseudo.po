@@ -5217,11 +5217,11 @@ msgstr "[Ôŕ ķééþ çļéàñîñĝ. Ýôûŕ çŕéŵš ĝô ŵĥéŕé ţ�
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr "[%s çôûñţš àš %d%% çļéàñ ƒôŕ ñôŵ. Ţĥé ŕéšţ ñééðš %s ƒŕôm %s. Ţŕàšĥ ýôû çļéàŕ šţîļļ çôûñţš ļàţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/goals.gd:113 story/objectives.gd:538
+#: story/goals.gd:116 story/objectives.gd:538
 msgid "Clean Verdance to %d%%"
 msgstr "[Çļéàñ Véŕðàñçé ţô %d%% ~~~~~]"
 
-#: story/goals.gd:113 story/objectives.gd:1444
+#: story/goals.gd:116 story/objectives.gd:1444
 msgid "Clean %d%% of base areas"
 msgstr "[Çļéàñ %d%% ôƒ bàšé àŕéàš ~~~~~]"
 
