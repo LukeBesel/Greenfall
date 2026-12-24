@@ -52,14 +52,13 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 | Skating round | passed | 4 of 6. **Every round ends, and a stuck save goes on by itself.** The two failures are one small error, see below |
 | Heat pipe and snow marker, quit on the last piece | passed | 6 of 6 |
 | Crane, quit while a ring settles | passed | 2 of 3. A new save counts the ring. **A save that is already stuck is not freed** |
-| Train | passed | 3 of 4. **The wagon does not couple in front any more, can still be fetched, and a stuck save is freed.** The player is not told why it does not couple |
+| Train | passed | 3 of 4. **The wagon does not couple in front any more, can still be fetched, and a stuck save is freed.** The failure is this laptop's test: it looks for a message, and you show a hint line instead |
 | Camera robot, films under Juno's pages | passed | |
 | Block on Rime taken back while it sinks (not in your commit) | | 1 of 2: the block still stays invisible. Small, nobody gets stuck |
 
 - **Small error when a skating round ends** (`tales/lake.gd`): `_drop_line` removes the lines of the round, but `_under` can still name one of them. `_physics_process` then looks up `_lines[_under]`, which is gone. By the code that is one error in the log and one frame without the skates' tick; the next frame is right again. Repair: in `_drop_line`, `if key == _under: _under = ""`.
 - **Crane:** a save made by an older version in which the ring is down but was never counted stays as it is. Only testers can have one, and it is very rare. This laptop's repair for it was to load the state "done" as "wind" in `from_state`, so that the ring is set down once more.
-- **Train:** a gentle touch in front is silent now. The line "Set the points, then back up to the wagon." exists already and would fit there.
-- Nothing is built here for any of these.
+- Nothing is built here for either of them.
 
 **Step 4 in numbers** (`team/playtest-saves`, 84f347ce9, tests run on 4f152d44b, after which only the pull request text changed): 250 of 250 tests in 29 files. 19 save test files 206 of 206, the 10 open files 44 of 44. `test_old_saves` is 8 of 8 now. `test_bughunt_decor_spots` failed once (1 of 2) because of an old imported model in this laptop's copy, and passes 2 of 2 after importing it again. The text is `docs/playtest/pr_saves.md`.
 
