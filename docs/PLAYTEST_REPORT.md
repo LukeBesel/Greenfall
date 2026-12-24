@@ -1,8 +1,8 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 14:47: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
+**Newest, 24 December 14:54: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
 
-**Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. They start at f71a4071d. For merging: `two-hints` and your `team/robot-lamp` each add a test at the same place in `tests/test_guide_clarity.gd`; keep both. All other pairs of our repairs and your seven newest branches merge without a conflict.
+**Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. A fourth came at 14:55: `team/playtest-small-screen`. They start at f71a4071d. For merging: `two-hints` and your `team/robot-lamp` each add a test at the same place in `tests/test_guide_clarity.gd`; keep both. All other pairs of our repairs and your seven newest branches merge without a conflict.
 
 ## For the next test on this laptop (lead, 22 December 2026)
 
@@ -135,7 +135,7 @@ Exactly `8d898c5f0`, built once with `tools/make_builds.sh` (18 minutes, no fail
 
 - The game opened twice on one save: the older window can overwrite the newer progress (`autoload/SaveManager.gd:463`).
 - Windows shutting down with the game open can cost up to about 60 s of play, the time since the last save (`SaveManager.gd:404`).
-- On a 1366x768 screen the lowest rows of the window lie under the taskbar (`project.godot:42`, `autoload/Settings.gd:1055`).
+- On a 1366x768 screen the window opens with its title bar above the top edge of the screen: the X can't be clicked and the window can't be moved. (Written here before as "the lowest rows lie under the taskbar": measured in a real window, that is wrong.) **Repaired in `team/playtest-small-screen`:** such a window opens maximized; a window that fits stays as it was.
 - A damaged save with two planets loses its Parts; a power cut during the very first save can cost that save.
 - The Locker at a far base first shows a locked page (`ui/locker_panel.gd:50`).
 - A game that restarted itself from a frozen loader has no such protection a second time.
