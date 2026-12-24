@@ -143,18 +143,20 @@ static func failed(path: String, stamp: float) -> void:
 ## makes that the truth. No check knows every value, so the sizes are compared instead: what was
 ## loaded, and what the first save after it is about to write.
 const WEIGHT_MIN: int = 40
-const WEIGHT_SKIP: Array[String] = ["/income_ticks", "/crew_sale_ticks"]  # the last minutes' earnings
+## Only what no play makes smaller. Lumi's bag empties in a minute, and an older save's hex levels and
+## base worlds are written shorter by this build: both looked like a loss, and a healthy game was
+## swapped for an older one.
+const WEIGHT_KEYS: Array[String] = ["/orbit/robots", "/orbit/hexes_paid", "/orbit/hub_plan", "/orbit/sites", "/upgrades"]
 
 
 static func weights(d: Dictionary) -> Dictionary:
 	var out := {}
-	for k: String in d:
-		if "/" + k in WEIGHT_SKIP:
-			continue
-		out["/" + k] = _weight(d[k])
-		if k in ["orbit", "flags"] and d[k] is Dictionary:
-			for j: Variant in d[k]:
-				out["/%s/%s" % [k, j]] = _weight(d[k][j])
+	for k: String in WEIGHT_KEYS:
+		var v: Variant = d
+		for part: String in k.substr(1).split("/"):
+			v = (v as Dictionary).get(part) if v is Dictionary else null
+		if v != null:
+			out[k] = _weight(v)
 	return out
 
 

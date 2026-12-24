@@ -549,12 +549,14 @@ func region_counts(i: int) -> Vector2i:
 		_counted.clear()
 		_counted_revision = cells.survey_revision
 		_counted_cells = cells.get_instance_id()
-	if not _counted.has(i):
-		_counted[i] = _count_region(i)
-	return _counted[i]
+	var kept: Array = _counted.get(i, [])
+	if kept.is_empty() or not is_same(kept[1], regions[i]):  # a base's land can be given out anew
+		kept = [_count_region(i), regions[i]]
+		_counted[i] = kept
+	return kept[0]
 
 
-var _counted: Dictionary = {}  # hub -> Vector2i
+var _counted: Dictionary = {}  # hub -> [Vector2i, the region it was counted for]
 var _counted_revision := -1
 var _counted_cells := 0
 

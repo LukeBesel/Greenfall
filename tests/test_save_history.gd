@@ -327,6 +327,21 @@ func test_a_load_that_lost_something_keeps_the_file_and_says_so() -> void:
 	assert_eq((SaveManager.read_dict(kept[0]["file"])["orbit"]["robots"] as Dictionary).size(), 60)
 
 
+## Found with a real save: an emptied bag, and an older save's hex levels in this build's shorter form.
+func test_what_play_makes_smaller_is_not_a_loss() -> void:
+	_play(100.0)
+	var many := range(400)
+	GameState.orbit = {"planet_id": "verdance", "lumi": {"bag": many}, "hex_levels": {"0": many}, "hub_worlds": {"0": many}, "robots": many}
+	for i: int in 2:  # the first run of this build, then one like any other
+		assert_true(SaveManager.save_game(false))
+		assert_true(SaveManager.load_game())
+	for k: String in ["lumi", "hex_levels", "hub_worlds"]:
+		GameState.orbit[k] = {}
+	assert_true(SaveManager.save_game(false))
+	assert_false(SaveManager._half_built)
+	assert_eq(SaveManager.damage_notice, "")
+
+
 func test_a_profile_value_no_script_can_use_loads_the_copy_before_it() -> void:
 	var spoil: Array[Callable] = [func(d: Dictionary) -> void: d["worlds"][0]["claimed"] = null,
 		func(d: Dictionary) -> void: d["unlocked"] = {}, func(d: Dictionary) -> void: d["worlds"][0] = "text",
