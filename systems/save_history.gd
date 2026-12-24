@@ -145,8 +145,9 @@ static func failed(path: String, stamp: float) -> void:
 const WEIGHT_MIN: int = 40
 ## Only what no play makes smaller. Lumi's bag empties in a minute, and an older save's hex levels and
 ## base worlds are written shorter by this build: both looked like a loss, and a healthy game was
-## swapped for an older one.
-const WEIGHT_KEYS: Array[String] = ["/orbit/robots", "/orbit/hexes_paid", "/orbit/hub_plan", "/orbit/sites", "/upgrades"]
+## swapped for an older one. The robots without the bales beside them in the file, and without what they
+## carry: a hauler sold 39 of 40 bales before the first save, and that looked like a loss too.
+const WEIGHT_KEYS: Array[String] = ["/orbit/robots/robots", "/orbit/hexes_paid", "/orbit/hub_plan", "/orbit/sites", "/upgrades"]
 
 
 static func weights(d: Dictionary) -> Dictionary:
@@ -155,9 +156,20 @@ static func weights(d: Dictionary) -> Dictionary:
 		var v: Variant = d
 		for part: String in k.substr(1).split("/"):
 			v = (v as Dictionary).get(part) if v is Dictionary else null
+		if k == "/orbit/robots/robots" and v is Array:
+			v = (v as Array).map(_unloaded)
 		if v != null:
 			out[k] = _weight(v)
 	return out
+
+
+## A robot as saved, without its load.
+static func _unloaded(robot: Variant) -> Variant:
+	if not robot is Dictionary:
+		return robot
+	var bare: Dictionary = (robot as Dictionary).duplicate()
+	bare.erase("carry")
+	return bare
 
 
 static func _weight(v: Variant) -> int:
