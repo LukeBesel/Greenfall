@@ -424,6 +424,7 @@ func _rests(i: int) -> void:
 		var tw: Tween = node.create_tween()
 		tw.tween_property(node, "position:y", -1.22, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		tw.tween_callback(func() -> void: node.visible = false)
+		bl["sinks"] = tw
 		Vfx.burst("dust", node.global_position + node.global_basis.y * 0.3, Color(0.85, 0.93, 1.0, 0.6), 0.9)
 	elif not was_back:
 		_snd("ice_stop", "thud", randf_range(0.94, 1.06), -5.0)
@@ -566,6 +567,9 @@ func _back_to(at: Array) -> void:
 	for i: int in at.size():
 		var node: Node3D = _blocks[i]["node"]
 		if int(_blocks[i]["cell"]) < 0 and at[i] >= 0:
+			var sinks: Tween = _blocks[i].get("sinks")
+			if sinks != null:  # taken back while it still sinks
+				sinks.kill()
 			node.visible = true
 			node.position.y = 0.0
 		if _blocks[i]["cell"] != at[i]:
