@@ -62,6 +62,12 @@ func test_the_hatch_stays_inside_the_hex() -> void:
 	assert_true(RoleMark.hatch(PackedVector2Array(), "clean").is_empty())
 
 
+## A resting robot's "z" lay over its mark.
+func test_the_z_stands_clear_of_the_mark() -> void:
+	var small_z: float = 0.5 * 96 * 0.0045 * 0.5  # half of a small letter's height
+	assert_gt(BotBadge.GLYPH_UP_MARK - small_z - BotBadge.MARK_UP, BotBadge.MARK_M * 0.5)
+
+
 func test_the_badge_shows_the_job_only_with_shapes_on() -> void:
 	var badge := BotBadge.new()
 	add_child_autofree(badge)

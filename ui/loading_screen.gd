@@ -135,6 +135,8 @@ var _stall_stage: int = 0
 var _last_frame_us: int = 0
 var _build_frames: int = -1
 var _build_still: int = 0
+var _build_still_ms: int = 0  # when the build last moved
+const BUILD_STILL_S: float = 15.0
 const SLOW_FRAME_US := 125000  # below eight frames a second
 var _slow_draws := 0
 var _covered_view: Viewport
@@ -443,6 +445,7 @@ func _process(delta: float) -> void:
 			var st: int = ResourceLoader.load_threaded_get_status(_path, prog)
 			if prog.size() > 0:
 				target = maxf(target, 0.04 + 0.14 * float(prog[0]))
+			target = maxf(target, waiting(_t))
 			if st == ResourceLoader.THREAD_LOAD_LOADED and _alpha >= 1.0:
 				_stage = 2
 				target = maxf(target, 0.18)
@@ -467,6 +470,7 @@ func _process(delta: float) -> void:
 			_build_t0 = Time.get_ticks_msec()
 			_build_frames = -1
 			_build_still = 0
+			_build_still_ms = Time.get_ticks_msec()
 			var err: int = tree.change_scene_to_packed(ps) if ps else ERR_CANT_OPEN
 			if err != OK:
 				_load_failed(err)
@@ -600,20 +604,22 @@ func _handover_capture(delta: float) -> void:
 
 
 ## [leftovers] The new scene is still building across frames (scenes/slice.gd `building`). A
-## build coroutine stopped by a script error would never finish: after 60 loader frames with
-## no build frame, carry on with what exists.
+## build coroutine stopped by a script error would never finish: after BUILD_STILL_S and 60 loader
+## frames with no build frame, carry on with what exists. Sixty frames alone are one second: a
+## builder that waited longer lost its cover, and the screen stayed black until the planet stood.
 func _still_building() -> bool:
 	var sc: Node = get_tree().current_scene
 	if BuildBudget.current == null or sc.get("building") != true:
 		return false
 	if BuildBudget.current.frames == _build_frames:
 		_build_still += 1
-		if _build_still > 60:
+		if _build_still > 60 and Time.get_ticks_msec() - _build_still_ms > BUILD_STILL_S * 1000.0:
 			push_error("[loader] the scene stopped building; showing it as it is")
 			return false
 	else:
 		_build_frames = BuildBudget.current.frames
 		_build_still = 0
+		_build_still_ms = Time.get_ticks_msec()
 	return true
 
 
@@ -625,6 +631,12 @@ func _headless() -> bool:
 # --- [opening] The picture: Verdance from orbit at golden hour --------------------------------
 ## The planet, sun, haze, stars and the green spreading with progress are one shader on _sky;
 ## this canvas draws the words and Lumi sorting the trash along the bar.
+
+## The bar's place `t` seconds into the wait for the scene file, which reports nothing until it is in: a
+## first flight stood at 4% for 100 s. Ever slower, and short of where the next stage begins (18%).
+static func waiting(t: float) -> float:
+	return 0.04 + 0.13 * (1.0 - exp(-t / 45.0))
+
 
 ## Never advance past the actual work or retreat when a stage changes.
 ## Limit the distance covered in one rendered frame after a long build slice.

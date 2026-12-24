@@ -64,7 +64,9 @@ static func run(p_planet: String = "") -> void:
 		return
 	_planet = p_planet
 	if _ready:
-		await _next_planet()
+		if _planet not in _planets_done:
+			_share = 0.0
+			await _counted(_next_planet)
 		return
 	_go = true
 	# Metal keeps its own cache of finished pipelines. With Vulkan's cache gone, not waiting here moved
@@ -88,6 +90,16 @@ static func finish() -> void:
 	release()
 	if _go and not _ready and BuildBudget.active():
 		await _wait(func() -> bool: return _ready)
+
+
+## Waits for `work` as part of the build, MAX_MS at most. Its frames count as the build's: without them
+## the loading screen took the build for dead after a second and left, and the screen stayed black.
+static func _counted(work: Callable) -> void:
+	var over: Array[bool] = [false]
+	(func() -> void:
+		await work.call()
+		over[0] = true).call()
+	await _wait(func() -> bool: return over[0])
 
 
 static func _wait(done: Callable) -> void:

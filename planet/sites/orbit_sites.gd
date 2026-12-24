@@ -15,6 +15,7 @@ var sm: SiteManager
 var sled: HoverSled
 var hop: HubHop
 var arriving_from_orbit := false
+var flown_in: bool = false  # this world began with a flight: the pad's title says it all (WorldBanner)
 
 
 static func attach(p_so: SliceOrbit) -> OrbitSites:
@@ -175,13 +176,17 @@ func _setup() -> void:
 	if DevHooks.has("planet-smoke"):  # [v7planet] dev: any planet boots, walks, hops, wakes, saves (planet/sites/planet_smoke.gd)
 		PlanetSmoke.run_dev(so)
 	if prepare_arrival():
+		flown_in = true
 		_arrive.call_deferred()
 	if DevHooks.has("orbit-home"):  # dev: --orbit-home, the Homeward launch (drive Mk VII + last seed given)
 		Homeward.state()["drive"] = maxi(Homeward.drive(), 7)
 		GameState.flags["home_last_seed"] = true
 		get_tree().create_timer(2.0).timeout.connect(func() -> void: HomewardDirector.launch_home(so.w))
 	if DevHooks.has("orbit-planet-hop"):  # dev: --orbit-planet-hop=K, the interplanet rocket to planet K
-		get_tree().create_timer(2.0).timeout.connect(func() -> void: launch_planet(Homeward.PLANET_BASE - int(DevHooks.get_f("orbit-planet-hop", 1.0))))
+		get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			await Loader.wait_done()  # a slow build outlasts the two seconds
+			await get_tree().create_timer(2.0).timeout
+			launch_planet(Homeward.PLANET_BASE - int(DevHooks.get_f("orbit-planet-hop", 1.0))))
 
 
 ## The destination must own the ship before the first possible checkpoint,

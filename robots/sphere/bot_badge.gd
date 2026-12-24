@@ -37,6 +37,8 @@ const RANK_GAP: float = 0.17  # [v7look] metres between pips in the row
 const PIP_PX: float = 0.0048  # [v7look] a 32 px diamond is about 15 cm
 const MARK_M: float = 0.32  ## the mark's plate across
 const MARK_UP: float = 0.1  ## and how far it stands over the lamp's place, clear of the pips
+const GLYPH_UP: float = 0.3  ## the "z" or "!" over the lamp
+const GLYPH_UP_MARK: float = 0.53  ## and over a mark, which it covered
 
 
 static func role_color(p_role: String) -> Color:
@@ -110,7 +112,7 @@ func setup(p_role: String, height: float = 1.2, p_tier: int = 0) -> void:
 	_glyph.pixel_size = 0.0045
 	_glyph.outline_size = 24
 	_glyph.outline_modulate = Color(0.05, 0.05, 0.06, 0.9)
-	_glyph.position = Vector3(0, 0.3, 0)
+	_glyph.position = Vector3(0, GLYPH_UP, 0)
 	_glyph.visibility_range_end = FAR_M * 0.6
 	_glyph.visible = false
 	add_child(_glyph)
@@ -198,6 +200,7 @@ func _sync_look() -> void:
 	_glyph.modulate = c
 	var shapes: bool = Settings.show_shapes()
 	_lamp.visible = not shapes
+	_glyph.position.y = GLYPH_UP_MARK if shapes else GLYPH_UP
 	if shapes and _mark == null:
 		_mark = Sprite3D.new()
 		_mark.name = "Mark"

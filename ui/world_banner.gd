@@ -18,11 +18,11 @@ static func place(view_w: float) -> Vector2:
 
 
 static func show_world(world: Node, w: Dictionary) -> WorldBanner:
-	# A new campaign world sets up while the loader still has the flight
-	# receipt. Leave the approach clear and use the pad's one arrival title.
+	# After a flight the pad's one arrival title says all of this too. Leave the approach clear: this
+	# card would lie over that title.
 	var k := Homeward.current_planet()
-	if k > 0 and Loader.active and not Loader.flight_destination.is_empty():
-		var sites := OrbitSites.of(world)
+	var sites := OrbitSites.of(world)
+	if k > 0 and ((sites and sites.flown_in) or (Loader.active and not Loader.flight_destination.is_empty())):
 		if sites and sites.purpose and sites.purpose.queue_planet_title(k, Loader.first_orbit):
 			return null
 	var b := WorldBanner.new()

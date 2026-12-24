@@ -420,6 +420,9 @@ func test_earned_orbit_waits_for_the_pad_and_spends_its_one_welcome_there(
 	Loader.flight_destination = "Ochre"
 	Loader.first_orbit = true
 	var panel := WorldBanner.show_world(world, w)
+	Loader.active = false  # a cover that left early: the card lay over the pad's title for 12 s
+	town.sites.flown_in = true
+	assert_null(WorldBanner.show_world(world, w), "after a flight only the pad's title")
 	Loader.active = old_loader[0]
 	Loader.flight_destination = old_loader[1]
 	Loader.first_orbit = old_loader[2]
