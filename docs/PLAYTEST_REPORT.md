@@ -12,6 +12,22 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
+### What could still cost progress or lock a player out in f4181369 (23 December, 21:20)
+
+All the bug fixes made on this laptop, 24 sets and three larger branches, were compared with f4181369 by reading. **These are left, worst first. None is a crash. They are found by reading the code, not seen in the game, except where it says so.** Everything else is comfort, looks, wording or speed and waits until after the finish.
+
+| | What the player does and sees | Where | Fix |
+|---|---|---|---|
+| **Lost progress** | The game is open twice on one profile. The older window saves over the newer one, then over its backup too. Seen in two real windows on an older version | `autoload/SaveManager.gd:503`, `systems/cradle_mode.gd:299`, `ui/main_menu.gd:780` | `team/playtest-saves` cd5af7af, on f4181369. Tests run tonight. It is large (+363 lines); leaving it as a known problem is possible too |
+| **Lost progress** | Builds the camera robot (400 cubes, 80 Parts, "one build for the whole game"), flies to the next planet: robot and photo mode are gone there and must be paid for again | `systems/locker_items.gd:80`, `:213` | Written, not pushed yet. Its test fails without the fix and passes with it, on 4d873be9 |
+| **Lost progress?** | After a flight to another planet the achievement counts start again (900 of 1,000 becomes 0). Nothing is erased, but the planets are never added up | `systems/achievements.gd:104`, `:159`, `ui/codex_screen.gd:1087` | **Question for the lead: is a count per planet intended?** If not, a fix is written |
+| **Lost progress, rare** | Two or more planets, and the newest save of one is damaged: the backup loads, but Parts spent in the last minute are gone together with what they bought | `systems/campaign_parts.gd:79`, `:109` | None. The repair is delicate, described on request |
+| **Broken screen** | A story film starts by itself while Juno's goals or robots page is open: the tabs lie over the film. If it ends under such a page, display, camera and controls may stay away | `story/core_charge.gd:243`, `systems/homeward_director.gd:524`, `systems/bloom.gd:410`, `story/cine.gd:233` | Written, not pushed yet. One of its tests still has a mistake of its own |
+| **Broken screen** | On a 1366x768 screen the lowest rows of the 1280x720 window lie under the taskbar. Way out: full screen in Settings | `autoload/Settings.gd:1047`, `project.godot:42` | Written, not pushed yet. Its test fails without the fix and passes with it, on 4d873be9 |
+| **Stuck, very rare** | Power cut during the very first save of a new game: CONTINUE says the save can't be read, each time. Way out: Start over, about a minute is lost | `systems/cradle_mode.gd:861`, `ui/main_menu.gd:781` | Written, its tests have not run |
+
+The written fixes get tested on f4181369 next, then each goes out as a small branch of its own. Which of them still go into the final version is the lead's choice.
+
 ### Final test, job 0 on the newest `team/lead` f4181369 (23 December, 21:10, in progress)
 
 The Windows build of f4181369 (it holds 08de3fc22) has been running since 21:03. Then I play it by hand for 30 minutes on Low, with saving, quitting and Continue. From now on this laptop only tests: nothing new gets built. The bug fixes that are finished here are being sorted, and only crashes, getting stuck, lost progress and broken screens go on.
