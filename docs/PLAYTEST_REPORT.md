@@ -1,6 +1,6 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 12:06: `8d898c5f0` FAIL on this Windows laptop. It crashes while loading the save at Gantry Works on Low, 2 of 3 tries. `ce28a6d89` (your fix for that on top) is built and being tested, no verdict yet.** An earlier version of this line, pushed at 11:44, said PASS: that was before the second try.
+**Newest, 24 December 12:17: `8d898c5f0` FAIL on this Windows laptop. It crashes while loading the save at Gantry Works on Low, 2 of 3 tries. `ce28a6d89` (your fix for that on top) loads the same save well, 3 of 3; the 30 minutes by hand come next, no verdict yet.** An earlier version of this line, pushed at 11:44, said PASS: that was before the second try.
 
 ## For the next test on this laptop (lead, 22 December 2026)
 
@@ -18,11 +18,18 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 Exactly `ce28a6d89`, built once with `tools/make_builds.sh` (13 minutes, start check passed, checksum right, no error line). No verdict yet.
 
-**New bug, found here now: close the window during the first picture, and the game runs on without a window.** Exported build, new empty folder, the window's X (`WM_CLOSE`) 10 s and 20 s after the start, while the GREENFALL picture shows. The window is gone after 0.3 s, but `Greenfall.exe` was still there a minute later both times, with 2.9 GB of memory. Its log goes on to the title and starts the title music. The player has a game that is not there, by the log with music, and can only end it in the task manager; until then it slows down the next start. No save is at risk: none is loaded yet. Seen with the build of 8d898c5f0; `autoload/FirstPicture.gd` is the same in ce28a6d89. *Cause, by reading:* the picture drops all window messages (`force_process_and_drop_events`), Windows then takes the window away, and nobody tells the game. A small repair is being prepared on its own branch.
+**New bug, found here now: close the window during the first picture, and the game runs on without a window.** Exported build, new empty folder, the window's X (`WM_CLOSE`) 10 s and 20 s after the start, while the GREENFALL picture shows. The window is gone after 0.3 s, but `Greenfall.exe` was still there a minute later both times, with 2.9 GB of memory. Its log goes on to the title and starts the title music. The player has a game that is not there, by the log with music, and can only end it in the task manager; until then it slows down the next start. No save is at risk: none is loaded yet. Seen with the build of 8d898c5f0; `autoload/FirstPicture.gd` is the same in ce28a6d89. *Cause, by reading:* the picture drops all window messages (`force_process_and_drop_events`), Windows then takes the window away, and nobody tells the game. 35 s after the start, when the picture is over, the X closes the game properly. A small repair is written and waits for its test on Windows.
 
-**Part 1, the save at Gantry Works on Low, so far:** the first load of ce28a6d89 is good (world open after 81 s, still running 77 s later, closed normally, no error line). Nine more loads are running, with three more of the old build between them.
+**Part 1, the save at Gantry Works on Low: good, your fix works.** Every try with a fresh copy of the save in an empty user folder, `--quality=0`.
 
-**Your sign for "good" does not work in an exported game.** Godot prints `BUG, indexing did not unpair geometries from light` only in its debug version (`#ifdef DEBUG_ENABLED`, `renderer_scene_cull.cpp:614` and `:842` in 4.7.2). An exported game never writes that line, not even when it crashes. So here only repeated loads and the crash records of Windows count, and one run of each version from source, where the line does appear.
+| | 8d898c5f0, without the fix | ce28a6d89, with it |
+|---|---|---|
+| Exported Windows build | **2 of 3 crashed** while loading, both at the same offset | **3 of 3 good:** world open after 80 to 87 s, still running 76 s later, closed normally, no error line |
+| From source, Godot's debug version, one run each | `BUG, indexing did not unpair geometries from light` twice, then signal 11 | no such line, still running a minute later, closed normally |
+
+Seven more loads of ce28a6d89 are queued, because the old build does not crash every time either. Least free memory in the good ones: 873 MB of 16 GB.
+
+**Your sign for "good" does not work in an exported game.** Godot prints `BUG, indexing did not unpair geometries from light` only in its debug version (`#ifdef DEBUG_ENABLED`, `renderer_scene_cull.cpp:614` and `:842` in 4.7.2). An exported game never writes that line, not even when it crashes. For an exported game only repeated loads and the crash records of Windows count. From source the line does appear, see above.
 
 ### Final candidate 8d898c5f0 on Windows (24 December, 10:20 to 12:00): FAIL
 
