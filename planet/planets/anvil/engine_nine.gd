@@ -240,8 +240,9 @@ func _lay_out() -> void:
 	line.add_gate("gate1", "main", _m("gate1"))
 	line.add_gate("gate2", "main", _m("gate2"))
 	line.add_gate("fence", "main", _m("yard_end"))
-	if not line.from_state(state.get("line", {})):
-		_stand_by_stats()
+	var stuck: bool = _hangs_in_front()
+	if stuck or not line.from_state(state.get("line", {})):
+		_stand_by_stats("pots" if stuck else part())
 	_settle_gates()
 	_build_train()
 	_build_guides()
@@ -250,7 +251,7 @@ func _lay_out() -> void:
 	_dress()
 	ready_ = true
 	var lumi: Patch = world.get("patch") as Patch
-	if bool(state.get("seated", false)) or lumi.global_position.distance_to(engine.global_position) < 5.0:
+	if stuck or bool(state.get("seated", false)) or lumi.global_position.distance_to(engine.global_position) < 5.0:
 		if lumi.global_position.distance_to(engine.global_position) < 40.0:
 			lumi.place_on_sphere(_cab_side(), -engine.global_basis.z)  # he was saved in the cab: beside it now
 	_keep()
@@ -264,10 +265,21 @@ func _stray_m() -> float:
 	return _m("gate2") - float(cfg["stray_before_gate_m"])
 
 
-## No train in the save, or one from another map's tracks: everything stands where the counted steps leave it.
-func _stand_by_stats() -> void:
+## A save from when any wagon coupled in front of the engine: the flat wagon hangs there, where nothing lets go
+## of it and the plan has no way on.
+func _hangs_in_front() -> bool:
+	if not part() in ["run1", "pots"]:
+		return false
+	for row: Array in (state.get("line", {}) as Dictionary).get("trains", []):
+		var ids: Array = row.map(func(v: Dictionary) -> String: return str(v["id"]))
+		if ids.has(ENGINE):
+			return ids.slice(0, ids.find(ENGINE)).has("pots")
+	return false
+
+
+## No train in the save, or one from another map's tracks: everything stands where the steps before `now` leave it.
+func _stand_by_stats(now: String) -> void:
 	line.vehicles.clear()
-	var now: String = part()
 	var i: int = PARTS.size()
 	for k: int in PARTS.size():
 		if str(PARTS[k][0]) == now:
@@ -761,7 +773,7 @@ func _drive(delta: float) -> void:
 		if absf(line.speed) < 0.12:
 			line.halt()
 			throttle = 0.0
-	for ev: Dictionary in line.step(throttle, {"max": _top()}, delta):
+	for ev: Dictionary in line.step(throttle, {"max": _top(), "nose": [STRAY]}, delta):
 		_on_event(ev)
 	if line.speed != 0.0:
 		_stood = false
@@ -861,7 +873,8 @@ func _on_event(ev: Dictionary) -> void:
 			var other: String = str(ev["b"])
 			if not bool(ev["coupled"]):
 				Audio.play("an_train_couple", 1.12)
-				EventBus.toast.emit(Words.toast("clank"), "info")
+				var nose: bool = stage() == "fetch" and str(ev["a"]) == ENGINE  # it couples behind only
+				EventBus.toast.emit(Words.hint("back_in") if nose else Words.toast("clank"), "info")
 				return
 			Audio.play("an_train_couple")
 			if other != STRAY:

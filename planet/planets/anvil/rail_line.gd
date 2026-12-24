@@ -715,7 +715,8 @@ func path_ahead(metres: float, ahead: int = 1) -> PackedVector3Array:
 # --- Driving ----------------------------------------------------------------------------------------
 
 ## limits: "max" m/s now (13 alone, 11 with a train, 3 in the yard), "gates" more closed ones as
-## [{"track", "m"}..], "couple" m/s, "hill" 0..1 how much slopes count.
+## [{"track", "m"}..], "couple" m/s, "hill" 0..1 how much slopes count, "nose" [ids]: only these couple in
+## front of the engine, the others clank there (without it all do).
 ## Events: {"kind": "touch", "a", "b", "speed", "coupled"}, {"kind": "end", "speed", "why": "end" | "gate" |
 ## "foul", "id"}, {"kind": "points", "id", "way"} when the train itself pushed them over.
 func step(throttle: float, limits: Dictionary, delta: float) -> Array:
@@ -769,7 +770,10 @@ func _sub(throttle: float, limits: Dictionary, dt: float, events: Array) -> void
 		if v > 0.12:
 			events.append({"kind": "end", "speed": v, "why": kind, "id": str(hit["id"])})
 		return
-	_touch(tr, way, str(hit["id"]), v, float(limits.get("couple", COUPLE_V)), events)
+	var soft: float = float(limits.get("couple", COUPLE_V))
+	if way > 0 and limits.has("nose") and not (limits["nose"] as Array).has(str(hit["id"])):
+		soft = 0.0  # however gently
+	_touch(tr, way, str(hit["id"]), v, soft, events)
 
 
 func _touch(tr: Array, way: int, id: String, v: float, soft: float, events: Array) -> void:
