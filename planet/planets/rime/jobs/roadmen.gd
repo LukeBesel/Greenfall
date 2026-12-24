@@ -168,6 +168,8 @@ func _land(at: Vector3, up: Vector3) -> Vector3:
 
 func _build(s: Stand) -> void:
 	var kept: Dictionary = _kept(s)
+	if not done(s.k) and _left(s) <= 0 and int(kept["on"]) >= 2:  # a game left while the lamp was on its way up
+		finish(s.k)
 	var over: bool = done(s.k)
 	if over and _left(s) > 0:  # a base that was awake before it had this job
 		for need: Array in _needs(s).slice((kept["up"] as Array).size()):

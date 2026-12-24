@@ -255,6 +255,7 @@ func lay_out() -> void:
 	add_child(_far)
 	_far.global_transform = _lie_xf(state()["run"])
 	_side = float(state()["run"][4])
+	_catch_up()
 	_mat = Props.frost_mat()
 	_side_mat = Props.frost_mat()
 	_ways()
@@ -283,6 +284,15 @@ func lay_out() -> void:
 	else:
 		_set_thaw(float(state().get("thaw", -10.0)))
 	_show_fault()
+
+
+## A game left while the last bolt or notch still turned has that in its save, but not the mended joint.
+func _catch_up() -> void:
+	var k: int = _at_fault()
+	if k == FLANGE and (state().get("bolts", []) as Array).size() >= Props.BOLTS:
+		state()["mended"] = k + 1
+	elif k == JACKS and int(_heights()[0]) + int(_heights()[1]) >= NOTCHES * 2:
+		state()["mended"] = k + 1
 
 
 ## A template point in the new run's space, h over the snow.
