@@ -44,6 +44,7 @@ static func run(fa: Fauna) -> void:
 	close.near = 0.05
 	close.fov = 32.0
 	fa.add_child(close)
+	var taken: Dictionary = {}  # tag -> stops with it so far (an animal may be on the list twice)
 	for ti: int in times.size():
 		var tod: float = float(times[ti])
 		var sky: Variant = world.get("sky_director")
@@ -79,6 +80,9 @@ static func run(fa: Fauna) -> void:
 			var a: Fauna.Animal = await _doing(fa, tree, sid, pose) if doing else _nearest(fa, sid)
 			tree.root.disable_3d = false
 			var tag: String = "%s_%s_%d" % [sid, pose if pose != "" else "free", ti]
+			taken[tag] = int(taken.get(tag, 0)) + 1
+			if taken[tag] > 1:
+				tag += "x%d" % taken[tag]
 			if a == null and not doing:
 				a = _conjure(fa, sid)
 				if a:
@@ -135,6 +139,15 @@ static func run(fa: Fauna) -> void:
 				var back: float = Fauna.NEAR_CAM_M + 3.6
 				close.fov = clampf((60.0 if a.perch else 32.0) * (focus - eye).length() / back, 3.0, 32.0)
 				eye = focus + (eye - focus).normalized() * back
+				if a.perch:  # from under it, as a player looks up, on the side where no wall is in the way
+					var open_m: float = -1.0
+					for k: int in 12:
+						var from: Vector3 = focus + fwd.rotated(up, TAU * k / 12.0) * (Fauna.NEAR_CAM_M + 1.0) - up * 0.9
+						var clear: float = fa._view_clear(focus, from)
+						if clear > open_m + 0.01:
+							open_m = clear
+							eye = from
+					close.fov = clampf(rad_to_deg(size / (Fauna.NEAR_CAM_M + 1.0)) * 3.0, 6.0, 32.0)
 			close.global_transform = Transform3D(Basis.looking_at(focus - eye, up), eye)
 			close.current = true
 			await _frames(tree, 3)
