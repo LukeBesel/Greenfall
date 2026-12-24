@@ -34,6 +34,7 @@ Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depe
 | 384 | the rest of the save work | smaller finds, not needed for the final version. Planned for the first update |
 | 386 | Anvil's extras | draft, English only. Overlaps with the shared systems in the other extras (364, 370, 371, 373 to 375): choose one version of each shared system before any of them is merged |
 | none | `team/anvil-chapters-2`, one number (`STRIP_UP_PX` 176 to 154) | at Anvil's machines the key strip lies on the hint line. Goes in with the next build, whichever comes first |
+| idea | Rime late: with the robot limit full, crews rest at finished bases until 90% clean | the player has to start the crew shuttle or send them by hand, else the last bases hardly move (0.01% a minute against 0.1%). Look at a hint, or let crews ride earlier. Pace only |
 | 364 | Planet 1's fun extras | planned for the first update |
 | 363 | names of the weather sounds | goes in with 351 |
 | 351 | `team/planet-weather` (each planet its own weather) | ready, planned for the first update. Changes the picture and frame rate on every planet and brings new shaders, so everything would have to be tested again |
