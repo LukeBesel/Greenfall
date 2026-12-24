@@ -6445,7 +6445,7 @@ msgstr "Señal %d%%. Ahora se oye mejor a WREN."
 
 #: story/star_peek.gd:84 story/tv_broadcast.gd:142 tools/ui_audit_run.gd:496
 #: ui/close_button.gd:40 ui/document_view.gd:54 ui/document_view.gd:95
-#: ui/globe_view.gd:378 ui/juno_hub.gd:533 ui/juno_hub.gd:534
+#: ui/globe_view.gd:378 ui/juno_hub.gd:534 ui/juno_hub.gd:535
 #: ui/mouse_bar.gd:14 ui/photo_panel.gd:101 ui/profile_picker.gd:428
 #: ui/rocket_picker.gd:104 ui/telescope_view.gd:393 ui/tunes_picker.gd:352
 #: ui/version_choice.gd:22
@@ -8327,7 +8327,7 @@ msgid "Scan %d times with Juno"
 msgstr "Escanea %d veces con Juno"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:19 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:528 ui/key_hints.gd:19 ui/key_hints.gd:22
+#: ui/juno_hub.gd:529 ui/key_hints.gd:19 ui/key_hints.gd:22
 #: ui/key_hints.gd:31 ui/locker_panel.gd:305 ui/mouse_bar.gd:13
 #: data/glim.json:name
 msgid "Juno"
@@ -9352,7 +9352,7 @@ msgstr "Tras la mejora, faltarán %s para cubrir la reserva."
 msgid "This base"
 msgstr "Esta base"
 
-#: ui/bench_lists.gd:19 ui/juno_hub.gd:528 ui/key_hints.gd:128
+#: ui/bench_lists.gd:19 ui/juno_hub.gd:529 ui/key_hints.gd:128
 #: ui/photo_mode.gd:370 ui/photo_mode.gd:416 ui/settings_panel.gd:1301
 #: ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -10986,7 +10986,7 @@ msgstr "El camino"
 msgid "Finish"
 msgstr "Terminar"
 
-#: ui/juno_hub.gd:109 ui/juno_hub.gd:532 ui/rocket_picker.gd:291
+#: ui/juno_hub.gd:109 ui/juno_hub.gd:533 ui/rocket_picker.gd:291
 #: ui/system_map.gd:928
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  confirmar"
