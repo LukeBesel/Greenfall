@@ -1,6 +1,6 @@
 # Pull request text: team/playtest-saves
 
-**IN PROGRESS, do not merge yet.** Two test files outside the save tests still have to run again, see "Still open". The save tests passed.
+The queued tests are through and passed. Still to do by hand: the fixed game in two real windows, see UNTESTED.
 
 ---
 
@@ -24,16 +24,17 @@ Requested by Lucas (job 6 of docs/PLAYTEST_TASKS.md).
 **How it was tested** (Windows, headless GUT; on 4f152d44b with a user folder of its own for each run)
 - New `tests/test_save_two_games.gd`, 25 tests. 10 of the first 13 failed on the code without the fix. The 11 added after a code review all failed on the code before that review.
 - On 4f152d44b (merged with team/lead f4181369): the save tests, 206 of 206 in 19 files, 232 seconds: save_two_games 25, bughunt_newer_tmp 2, bughunt_saves_known 4, bughunt_saves_launch 8, campaign_parts 39, close_request 4, cloud_versions 9, l10n 11, pickup_resume 14, profile_echo 5, profile_page 3, profile_rewards 10, profiles 25, save 4, save_damage 15, save_sum 6, save_timing 2, save_tree 4, steam 16.
-- On 4f152d44b, others that use saves: old_saves 8 of 8 (250 s), bughunt_telescope_open 2 (32 s), cine_keys 4 (49 s), climate_upgrades 5 (8 s), core_beat_overlay 3 (27 s), bughunt_decor_robots 6 (52 s), bughunt_levels_crew 4 (24 s), bughunt_loader_fail 2 (1 s). All passed.
+- On 4f152d44b, others that use saves: old_saves 8 of 8 (250 s), bughunt_telescope_open 2 (32 s), cine_keys 4 (49 s), climate_upgrades 5 (8 s), core_beat_overlay 3 (27 s), bughunt_decor_robots 6 (52 s), bughunt_levels_crew 4 (24 s), bughunt_loader_fail 2 (1 s), bughunt_decor_spots 2 (81 s), bughunt_ending_play 8 (285 s). All passed; with the save tests that is 250 of 250 in 29 files.
 - Only on states before that merge: beat 16, bloom_closed_release 2, bughunt_beetle_pay 5, bughunt_codex_text 4, bughunt_decor_lumi 1, bughunt_decor_sled 2, bughunt_ending_mouse 5, bughunt_garden_mode 8, bughunt_keys 16 (ded14347); flat_import 6, cradle_mode 15, orbit_save 5, garden_save 8, homeward 42, remote_progress 37, events_save 3, orbit_migrate 3, crew_ride 25 (1a8f5f46). All passed.
-- Between them, on cd5af7af0, nearly every test that writes a save failed on Windows: since c4f8c5804 on team/lead `write_dict()` held the new file open while renaming it. This branch has the line `back.close()` for it, the same as team/playtest-fix-save-windows.
+- Between them, on cd5af7af0, nearly every test that writes a save failed on Windows: since c4f8c5804 on team/lead `write_dict()` held the new file open while renaming it. See the next point.
+- The line `back.close()` in `write_dict()` is in this branch only so that its tests can run on Windows. team/lead gets its own fix for that fault; where the two meet, team/lead's goes first and this line can go.
 
-**Still open**
-- bughunt_decor_spots 1 of 2 on 4f152d44b (53 s): every check in it passed, but GUT counts an engine message as an error. An imported model (old_drill_press) in the laptop's working copy asks for a texture id that is nowhere in the repo, probably left there by an import that was cut off. It is imported again and the file runs once more.
-- bughunt_ending_play was cut off by the time limit on 4f152d44b. It passed 8 of 8 on cd5af7af0 (278 s). The earlier 4 of 8 was during a run in which the laptop slept; so was a missing decor in bughunt_decor_spots, which has not come back.
+**Failed before, explained now**
+- bughunt_decor_spots 1 of 2 and bughunt_decor_robots 5 of 6: GUT counts an engine message as an error. An imported model (old_drill_press) in the laptop's working copy asked for a texture id that is nowhere in the repo, probably left by an import that was cut off. With the model imported again decor_spots passes; decor_robots had passed before that already. old_saves 7 of 8 was the same kind of message about another model (dirty_football), and team/lead's own code failed there in the same way.
+- bughunt_ending_play 4 of 8, and a base without its decor in bughunt_decor_spots: one run during which the laptop slept (single frames of 9 and 35 minutes). Neither came back with the laptop awake.
 
 **UNTESTED**
-- 18 more test files that use saves have never run on this branch (end_card_overlay, extras, far_yard, late_qa, ledger_gone, money, nan_corners, offline_gone, overlay_keys, pace, perf_bench, planting_gone, screen_input, story_scene, ui2, v10ui, vision_takeover, visions).
+- 18 more test files that use saves have never run on this branch; a run of the whole suite on team/lead does not cover this branch's code (end_card_overlay, extras, far_yard, late_qa, ledger_gone, money, nan_corners, offline_gone, overlay_keys, pace, perf_bench, planting_gone, screen_input, story_scene, ui2, v10ui, vision_takeover, visions).
 - The fixed game in two real windows: the laptop's screen was locked, so it was not started. It will be done by hand.
 - The question with a controller, macOS, Steam Cloud, and a very large save.
 - Known limits: no screen lists the copies, so an unchosen game can only be brought back by hand (docs/ARCHITECTURE.md says how). An older version of the game running beside this one still writes over its save. Two windows that write in the same few milliseconds share one temporary file name; that moment is not closed.
