@@ -31,6 +31,7 @@ extends Node3D
 
 enum St { IDLE, WALK, GRAZE, SIT, GROOM, SLEEP, FOLLOW, FLEE, FLY, PECK, PET, BASK, SWIM, SOAR, LEAVE, PERCH, TUCK }  # [wildlife] TUCK: a mossback in its shell
 ## [fauna2] Share of each species that likes a perch (lamp posts, roof crowns, trees) over the ground.
+const RIME := preload("res://fauna/planets/rime_life.gd")
 const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25, "cormorant": 0.95, "pelican": 0.3}
 
 const CAT_NAMES: Array[String] = ["Biscuit", "Pixel", "Mochi", "Rivet", "Clover", "Sprocket", "Juniper", "Nimbus", "Pepper", "Tofu"]
@@ -490,10 +491,13 @@ func _dense_plan(ctxs: Array, fd: Dictionary) -> Array:
 
 # --- Spawning ----------------------------------------------------------------------------------
 
+var _snow: Object = null  # [rime] the base's snow under these animals (rime_life.gd Snow)
+
+
 func _ground_y(p: Vector3) -> float:
 	if _globe:  # [orbB] the globe's ground in this hub frame
 		var up: Vector3 = to_global(p).normalized()
-		return to_local((world.field as SphereField).terrain.ground(up) - up * FaunaBank.of(world.field as SphereField).dip(up)).y  # [wildlife] on the beach's slope, not over it
+		return RIME.on_snow(self, p, to_local((world.field as SphereField).terrain.ground(up) - up * FaunaBank.of(world.field as SphereField).dip(up)).y)  # [wildlife] on the beach's slope, not over it
 	var lay: CityLayout = world.field.layout
 	return clampf(lay.height_at(p.x, p.z), 0.0, 0.3) if lay else 0.0
 
@@ -922,6 +926,7 @@ func _ensure_space() -> void:
 	space = sp
 	var t0: int = Time.get_ticks_usec()
 	var n: int = space.scan(world, skip)
+	RIME.add_ice(self, space)
 	_space_done = _globe  # an empty result is a result too (it rescanned on every call)
 	if DevHooks.has("fauna-debug") or DevHooks.has("fauna-report"):
 		print("[fauna] space: %d props, %d cells, %d perches, %.1f ms" % [n, space.cells.size(), space.perches.size(), (Time.get_ticks_usec() - t0) / 1000.0])
@@ -941,6 +946,7 @@ func _space_step() -> void:
 		return
 	var h: int = Hitch.t()
 	if _space_next.scan_step(1500):
+		RIME.add_ice(self, _space_next)
 		space = _space_next
 		_space_next = null
 	Hitch.mark("fauna space scan", h)
@@ -1266,6 +1272,9 @@ func _drive_rig(a: Animal, xf: Transform3D, dt: float) -> void:
 				look = false
 			St.FLEE:
 				r.play("Gallop", clampf(spd / maxf(FaunaRig.gait_speed(r.id, "Gallop") * gs, 0.1), 0.6, 1.5), 0.2)
+				look = false
+			St.SLEEP when r.anim and r.anim.has_animation("Lie"):  # legs folded under it
+				r.play("Lie", 1.0, 1.4)
 				look = false
 			_:
 				if spd > 2.0:
@@ -1686,6 +1695,8 @@ func _update(a: Animal, dt: float) -> void:
 		_:
 			if a.like == "mossback":
 				_update_mossback(a, dt)  # [wildlife]
+			elif a.like == "penguin":
+				RIME.penguin(self, a, dt)
 			else:
 				_update_walker(a, dt)
 
@@ -1749,6 +1760,7 @@ func _update_walker(a: Animal, dt: float) -> void:
 		_:
 			if a.like == "fennec":
 				scare = 3.2
+	scare = float(FaunaRules.def(a.sp).get("scare", scare))  # a tamer (or shyer) one than its kind
 	if a.state != St.FLEE and _scared(a, scare):
 		a.state = St.FLEE
 		a.target = _flee_target(a, 10.0 if a.kind == "deer" else 5.0)
@@ -1782,7 +1794,7 @@ func _update_walker(a: Animal, dt: float) -> void:
 			var down: float = 1.15 if a.kind == "deer" else 0.6
 			a.head_pitch = lerpf(a.head_pitch, down + sin(Time.get_ticks_msec() * 0.003 + a.phase) * 0.06, dt * 2.5)
 			_relax_head(a, dt)
-			if a.kind == "deer" and _lumi_dist(a) < 10.0:
+			if a.kind == "deer" and _lumi_dist(a) < scare * 1.8:
 				a.state = St.IDLE  # alert: head up, watch
 				a.t = 3.0
 			if a.t <= 0.0:
@@ -2024,6 +2036,8 @@ func _take_off(a: Animal, scared: bool) -> void:
 	a.vel = away * 2.0 + Vector3(0, 3.5, 0)
 	if scared:
 		_sound_at("flutter", a.pos, -13.0)
+		if a.sp == "ptarmigan":
+			RIME.snow(self, a.pos)
 		# The flock goes together.
 		for o: Animal in animals:
 			if o != a and o.sp == a.sp and o.state != St.FLY and o.state != St.LEAVE and o.state != St.SOAR and o.pos.distance_to(a.pos) < 6.0:
@@ -2903,6 +2917,8 @@ func _model_for(a: Animal) -> String:
 					return "cat_curl"
 			return "cat"
 		"bird", "heron":
+			if a.state == St.SLEEP and FaunaModels.has(a.sp + "_sit"):
+				return a.sp + "_sit"  # fluffed up asleep on the ground
 			return a.sp + "_fly" if a.state in [St.FLY, St.SOAR, St.LEAVE] else a.sp
 		"soarer":
 			return a.sp + "_fly"
@@ -2913,7 +2929,9 @@ func _model_for(a: Animal) -> String:
 		"quad":
 			if "mossback" in [a.sp, a.like] and a.state == St.TUCK:
 				return a.sp + "_tuck"  # [wildlife]
-			return a.sp
+			return RIME.model(a) if a.like == "penguin" else a.sp
+		"hopper":  # up on its haunches to look round, when it has that pose
+			return a.sp + ("_sit" if a.state == St.IDLE and FaunaModels.has(a.sp + "_sit") else "")
 	return a.sp
 
 

@@ -575,31 +575,31 @@ msgstr "Noch keine Ballenpresse. Bring dein Brustfach zur Tonne."
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "Die Tonne nimmt jetzt nur noch Ballen. Drück [%s] und press einen für die Waage."
 
-#: fauna/fauna.gd:2659
+#: fauna/fauna.gd:2673
 msgid "E   pet %s"
 msgstr "E   %s streicheln"
 
-#: fauna/fauna.gd:2660
+#: fauna/fauna.gd:2674
 msgid "E   pet the cat"
 msgstr "E   die Katze streicheln"
 
-#: fauna/fauna.gd:2718
+#: fauna/fauna.gd:2732
 msgid "E   scatter crumbs for the birds"
 msgstr "E   Krümel für die Vögel streuen"
 
-#: fauna/fauna.gd:2766
+#: fauna/fauna.gd:2780
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Die Vögel finden dich jetzt ganz in Ordnung. Krümeltüte zu deiner Sammlung hinzugefügt."
 
-#: fauna/fauna.gd:2822
+#: fauna/fauna.gd:2836
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "Die Katze hat beschlossen, dass du zu ihr gehörst. Darf ich vorstellen: %s. Sie wohnt jetzt an dieser Basis."
 
-#: fauna/fauna.gd:3247 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3265 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Neue Sichtung: %s. Steht jetzt im Kodex."
 
-#: fauna/fauna.gd:3336 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3354 planet/planets/tidewell/sea_life.gd:1018
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto gemacht: %s. Es ist in deiner Sammlung."
 
@@ -32629,6 +32629,86 @@ msgstr "Jedes Memo auf diesem Mond trägt denselben Stempel. Wem gehört er?"
 #: data/planets/rime/chapters.json:chapters[rime_office].done
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr "Rime wird wärmer, und der Weg nach Anvil ist frei."
+
+#: data/planets/rime/fauna.json:species[snow_hare].name
+msgid "Snow Hare"
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[snow_hare].codex.hint
+msgid "Where: Clean snow on Rime, soon after the junk is gone. Day and night."
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[snow_hare].codex.desc
+msgid "White all year, with black tips on its ears. The group feeds with its backs to the wind until one sits up to look. If that one runs, they all run."
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[snow_hare].photo.name
+msgid "Photo: Snow Hare"
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[snow_hare].photo.desc
+msgid "It sat up to see what the click was, and three others sat up to see what it saw."
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[ptarmigan].name
+msgid "Ptarmigan"
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[ptarmigan].codex.hint
+msgid "Where: Growing ground on Rime. At night, asleep in the snow."
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[ptarmigan].codex.desc
+msgid "A snow grouse with feathers down to its toes. It trusts its colour until the last moment, then the whole covey bursts out of the snow at once. At night it fluffs up into a ball and sleeps where it sits."
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[ptarmigan].photo.name
+msgid "Photo: Ptarmigan"
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[ptarmigan].photo.desc
+msgid "You counted three birds in the frame. The picture shows five."
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[penguin].name
+msgid "Penguin"
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[penguin].codex.hint
+msgid "Where: Wide clean land on Rime. After dark, near warm springs and base yards."
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[penguin].codex.desc
+msgid "They walk in file, and when walking is too slow they lie down and slide. At night the colony packs together near something warm, the grey chicks in the middle, and everyone takes a turn on the cold side."
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[penguin].photo.name
+msgid "Photo: Penguin"
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[penguin].photo.desc
+msgid "The one at the front stopped to look at Lumi. The ones behind did not notice in time."
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[reindeer].name
+msgid "Reindeer"
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[reindeer].codex.hint
+msgid "Where: Wide restored ground on Rime. Lying down together at night."
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[reindeer].codex.desc
+msgid "Small, round and thickly furred, with hooves as broad as snowshoes. They scrape the snow away with a forefoot to reach the moss below, and the herd lies down close together when it gets dark."
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[reindeer].photo.name
+msgid "Photo: Reindeer"
+msgstr ""
+
+#: data/planets/rime/fauna.json:species[reindeer].photo.desc
+msgid "It dug a neat hole in the snow, ate, and moved on. Another one is already using the hole."
+msgstr ""
 
 #: data/planets/rime/finds.json:set.title
 msgid "To the hut, and whoever finds it"

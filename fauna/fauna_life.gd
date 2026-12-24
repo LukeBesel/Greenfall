@@ -141,7 +141,8 @@ static func _choose(fa: Fauna, a: Fauna.Animal) -> void:
 		elif a.perch or a.kind == "swim":
 			a.act = "sleep"
 		else:
-			_go(a, "to_sleep", fa._wander_target(a, 3.0), 12.0)
+			var warm: Vector3 = Fauna.RIME.bed(fa, a)  # beside something warm, for a species that looks for it
+			_go(a, "to_sleep", warm if warm != Vector3.INF else fa._wander_target(a, 3.0), 12.0 if warm == Vector3.INF else 45.0)
 		return
 	if a.perch or a.kind == "swim":
 		return
