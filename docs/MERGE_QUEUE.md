@@ -9,7 +9,7 @@ Only the lead pushes `team/lead` and builds the apps. Batches are put together a
 | Up to twenty-three | `team/batch-twenty-three` | everything up to PR 318 | in `team/lead` (dc7e5d5a) and in the app |
 | Twenty-four | `team/batch-twenty-four` | fifteen fixes from the bug hunt, the new opening rule for Tidewell and Rime | unit set and play-throughs passed. The lead tests it together with `team/looks-four` and pushes both |
 | Twenty-five | `team/batch-twenty-five` | twenty-four, `team/looks-four`, PRs 322 (contains 319, 320, 321, 323), 329, 333, 335, 336, 337 | tested, its content is in twenty-six |
-| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | CLOSED on 23 Dec, 23:00 UTC. 08de3fc22 passed the full test set and the save play-throughs, all 48 groups passed on 78f636347. PR 388 and one number for Anvil's key strip came after it and are being tested. Only fixes for real bugs still go in |
+| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | CLOSED on 23 Dec, 23:00 UTC. 08de3fc22 passed the full test set and the save play-throughs, all 48 groups passed on 78f636347. c92ed877f (PR 388 and one number for Anvil's key strip) passed the full test set and 13 affected groups. Only fixes for real bugs still go in |
 
 ## In the final batch
 
@@ -34,6 +34,7 @@ Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depe
 | 384 | the rest of the save work | smaller finds, not needed for the final version. Planned for the first update |
 | 386 | Anvil's extras | draft, English only. Overlaps with the shared systems in the other extras (364, 370, 371, 373 to 375): choose one version of each shared system before any of them is merged |
 | idea | Rime late: with the robot limit full, crews rest at finished bases until 90% clean | the player has to start the crew shuttle or send them by hand, else the last bases hardly move (0.01% a minute against 0.1%). Look at a hint, or let crews ride earlier. Pace only |
+| idea | walk_travel at Garden Row: once in a while the prompt says "Build here: Workbench", but E picks up a cube lying there | seen three times on test computers, passes when repeated. Not traced; the test sets Lumi down and presses at once, and his prompt is kept for a moment, so it may be the test alone. A player presses E again |
 | 364 | Planet 1's fun extras | planned for the first update |
 | 363 | names of the weather sounds | goes in with 351 |
 | 351 | `team/planet-weather` (each planet its own weather) | ready, planned for the first update. Changes the picture and frame rate on every planet and brings new shaders, so everything would have to be tested again |
