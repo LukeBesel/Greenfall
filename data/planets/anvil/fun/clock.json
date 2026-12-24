@@ -1,0 +1,128 @@
+{
+  "_doc": "Clocking in (planet/planets/anvil/fun/clock.gd). gate, yard: metres from the middle of Cinder Gate's yard, x and z, and the point each thing looks at. surprises: seconds of free play in the yard after he clocked in (at), never closer together than gap_s. past_hexes: a planet with more clean hexes than this when he clocks in, or a woken base, is past the first ten minutes: whistle and tannoy are left out and the rest just stands there. post: a base's small clock stands at least near metres from the middle of the pad and clear metres from the machines. slips: from share clean on, one per every_s of play, after bases other bases.",
+  "gate": {"at": [4.0, -2.0], "to": [0.2, 1.6], "reach": 2.2, "near": 9.0},
+  "yard": {
+    "tannoy": {"at": [12.6, -2.6], "to": [4.0, 0.0], "reach": 2.2},
+    "locker": {"at": [3.9, 11.7], "to": [2.0, 0.0], "reach": 2.3},
+    "menu": {"at": [12.6, 1.6], "to": [3.0, 1.0], "reach": 2.3}
+  },
+  "hall": {"x": [-11.0, -7.0, -3.0, 1.0, 5.0], "y": 5.2, "from_z": -13.0, "lit_s": 40.0},
+  "post": {"near": 7.0, "clear": 4.5, "reach": 2.3, "light": 9.0},
+  "gap_s": 90.0,
+  "past_hexes": 120,
+  "surprises": [{"id": "whistle", "at": 70.0}, {"id": "tube", "at": 175.0}, {"id": "tannoy", "at": 285.0}, {"id": "locker", "at": 390.0}, {"id": "menu", "at": 495.0}],
+  "parts": 5,
+  "slips": {"share": 0.5, "every_s": 1200.0, "bases": 2},
+
+  "signs": {"gate": {"name": "CINDER GATE"}, "office": {"name": "IN"}, "award": {"name": "LONG SERVICE"}, "menu": {"name": "CANTEEN"}},
+  "lockers": [{"name": "GRIMSHAW"}, {"name": "O. PELL"}, {"name": "LOOMIE"}, {"name": "HANDS OFF"}],
+
+  "use": {
+    "clock_in": {"prompt": "clock in"},
+    "stamp": {"prompt": "stamp your works card"},
+    "card": {"prompt": "read your works card"},
+    "slip": {"prompt": "take the overtime slip"},
+    "tube": {"prompt": "open the canister"},
+    "page": {"prompt": "read the rule book page"},
+    "tannoy": {"prompt": "press the answer button"},
+    "locker": {"prompt": "look in the locker"},
+    "menu": {"prompt": "read the menu"}
+  },
+
+  "card": {
+    "title": "ANVIL FOUNDRY COMPANY  ·  WORKS CARD",
+    "name": "LUMI",
+    "shift": {"text": "Shift: all of them."},
+    "height": {"text": "Height: insufficient. Hired anyway."},
+    "missing": {"text": "Stamps: %s of %s. Long service is forty years, or a full card."},
+    "full": {"text": "A full card. Forty years were needed. The machine rounds up."}
+  },
+
+  "clocked_in": [{"lumi": "I have a job. The company closed forty years ago."}, {"juno": "Then nobody can fire you."}],
+  "clocked_in_late": [{"lumi": "I've worked here for weeks. Now it counts."}, {"juno": "They'll owe you nothing at all."}],
+  "award": {"line": "Long-service award: one brass clock. It is standing by the gate. Nobody made a speech."},
+  "award_far": {"line": "The card is full. The long-service award is waiting by the clock at Cinder Gate."},
+  "slip_line": {"line": "The gate clock has printed something. It looks like an overtime slip."},
+
+  "whistle": {"line": "The shift whistle. In the casting hall every light comes on for the night shift."},
+  "whistle_end": {"line": "Nobody came. The lights go off again, one at a time."},
+  "tube": {"line": "The post tube by the clock coughs. Something was stuck in it for a very long time."},
+  "tannoy": {"line": "The tannoy crackles: Would Walter Crabbe please come to the gate. His taxi is waiting."},
+  "tannoy_answer": {"line": "A long crackle. Then: Thank you, Mr Crabbe. No hurry."},
+  "locker": {"line": "A locker by the yard's edge swings open. The name on the door is nearly right."},
+  "locker_look": {"line": "A jacket for someone three times his size, and a tin of good screws for the new one."},
+  "locker_chat": [{"lumi": "L, O, O, M, I, E. I'll answer to that."}],
+  "menu": {"line": "A lamp comes on over the canteen board. Today's menu is up."},
+
+  "page": {
+    "title": "Works rules, page 9",
+    "body": "41. Workers shall not ride on the ladle.\n\n42. Workers shall not ride on the crane.\n\n43. Workers shall not ask why rules 41 and 42 were needed.\n\n44. Whistling is allowed. The steam whistle has seniority.\n\n45. Anyone found asleep will be woken at the end of the shift.\n\n46. The last one out turns off the lights."
+  },
+  "menus": [
+    {"name": "TODAY: SCRAP", "title": "Canteen, today", "body": "Soup: scrap.\nMain: scrap, with scrap.\nVegetarian: rust.\nPudding: ask.\n\nSeconds are available. Seconds are always available."},
+    {"name": "TODAY: PIE", "title": "Canteen, today", "body": "Pie.\n\nThe pie is structural. Please do not remove it."},
+    {"name": "TODAY: AS YESTERDAY", "title": "Canteen, today", "body": "As yesterday.\n\nYesterday: see the day before."},
+    {"name": "TODAY: SOUP (HOT)", "title": "Canteen, today", "body": "Soup, hot.\n\nIt is poured at 1,400 degrees. Bring your own spoon. Bring a spare."},
+    {"name": "TODAY: NUTS", "title": "Canteen, today", "body": "Nuts.\nBolts on request.\n\nWashers are for guests."},
+    {"name": "TODAY: CLOSED", "title": "Canteen, today", "body": "Closed for a short break.\n\nBack in ten minutes. (Signed: the cook. Forty years ago.)"}
+  ],
+
+  "slip": {
+    "title": "Overtime slip no. %s",
+    "all": {"text": "Hexes cleaned since the last slip: %s"},
+    "own": {"text": "By L. Loomie in person: %s"},
+    "crews": {"text": "By robots, who were not asked: %s"},
+    "facts": [
+      {"id": "far", "text": "Farthest from his rocket on foot: %s m"},
+      {"id": "walk", "text": "Walked: %s m. Boots issued: none."},
+      {"id": "bales", "text": "Bales weighed: %s"},
+      {"id": "bases", "text": "Other bases visited: %s"}
+    ],
+    "verdict": {"text": "Verdict: %s"}
+  },
+  "verdicts": [
+    {"text": "Satisfactory. This is the highest mark."},
+    {"text": "Too fast. The others will feel bad. There are no others."},
+    {"text": "Approved. Payment will follow the paymaster, who left."},
+    {"text": "Tea break not taken. Two are now owed."},
+    {"text": "The floor was swept. The floor was outdoors. Noted."},
+    {"text": "No accidents. The accident book has asked for a holiday."},
+    {"text": "The worker is still short. The work is not."},
+    {"text": "Promotion considered. There is nobody left to be promoted over."},
+    {"text": "Ground can be seen again. Please check whether this is allowed."},
+    {"text": "One worker did the work of forty. Thirty-nine have been marked late."},
+    {"text": "Uniform missing. Enthusiasm accepted instead."},
+    {"text": "Good. Do it again tomorrow. Tomorrow is also this shift."},
+    {"text": "Overtime rate: time and a half. Time has been paid. Half is in the post."},
+    {"text": "Dust levels are down. The dust department has been informed."},
+    {"text": "This clock has seen worse. This clock has not seen better."},
+    {"text": "Complaints received: none. Birds received: several."},
+    {"text": "The canteen reports one portion of scrap fewer. Well done."},
+    {"text": "Worker observed looking at the view. The view is new. Excused."},
+    {"text": "Work of this kind was never ordered. It should have been."},
+    {"text": "You may go home. You may also stay. The clock would like that."}
+  ],
+
+  "stamps": {
+    "cinder_gate": {"line": "Cinder Gate. He is on the payroll. The payroll is closed."},
+    "coilworks": {"line": "Coilworks. Eleven kilometres of steel, rolled up. Nobody has asked for it back."},
+    "furnace_row": {"line": "Furnace Row. Lunch is from twelve until ten past. Chew quickly."},
+    "tipple_junction": {"line": "Tipple Junction. All trains are running late. The next one by some years."},
+    "slagback": {"line": "Slagback Quarry. In goes a hill of ore. Out comes a hill of slag. Mind the hill."},
+    "stillwater": {"line": "Stillwater Towers. They made clouds here. It was never on the bill."},
+    "barge_cut": {"line": "Barge Cut. All barges are present. The canal sends its apologies."},
+    "bucket_bend": {"line": "Bucket Bend. A wheel, a river of mud, and somebody kept count of the buckets. Badly."},
+    "raincatch": {"line": "Raincatch. Rain is expected. It has been expected for some time."},
+    "kiln_street": {"line": "Kiln Street. A million bricks were fired here. None were rehired."},
+    "switchback_yard": {"line": "Switchback Yard. Going up takes all morning. Going down takes the brakes."},
+    "roundhouse_end": {"line": "Roundhouse End. The end of the line. Turn round and it's the start."},
+    "blackglass_cut": {"line": "Blackglass Cut. This was waste. Then it cooled down and got ideas."},
+    "pipe_orchard": {"line": "Pipe Orchard. Yield: water, steam, and one complaint about leaves."},
+    "twin_flues": {"line": "Twin Flues. One chimney would have been enough. Nobody liked to say so."},
+    "ribbon_mill": {"line": "Ribbon Mill. Steel so thin that you can't feel it. Please don't feel it."},
+    "tallstack": {"line": "Tallstack. Smoke leaves by the top. Staff leave by the gate."},
+    "lantern_court": {"line": "Lantern Court. Night work. Darkness is supplied."},
+    "the_pour": {"line": "The Pour. The floor may be hot. The floor may be the product."},
+    "old_smelt": {"line": "Old Smelt. The roof is on the floor. Please wipe your feet on it."}
+  }
+}
