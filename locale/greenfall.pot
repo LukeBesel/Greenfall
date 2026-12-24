@@ -20569,6 +20569,10 @@ msgstr ""
 msgid "Workbench, Upgrades tab. Build Landing Yard's Depot."
 msgstr ""
 
+#: story/objectives.gd
+msgid "Before you go: build Landing Yard's Depot at the workbench."
+msgstr ""
+
 #: data/objectives.json:objectives[base3].lines
 msgid "We can upgrade Landing Yard from this workbench, Lumi."
 msgstr ""

@@ -20972,6 +20972,10 @@ msgstr "Reconstruis la base au niveau 3"
 msgid "Workbench, Upgrades tab. Build Landing Yard's Depot."
 msgstr "Établi, onglet Améliorations. Construis le Dépôt de la Cour d'atterrissage."
 
+#: story/objectives.gd
+msgid "Before you go: build Landing Yard's Depot at the workbench."
+msgstr "Avant de partir : construis le Dépôt de la Cour d'atterrissage à l'établi."
+
 #: data/objectives.json:objectives[base3].lines
 msgid "We can upgrade Landing Yard from this workbench, Lumi."
 msgstr "On peut améliorer la Cour d'atterrissage depuis cet établi, Lumi."

@@ -20938,6 +20938,10 @@ msgstr "基地をレベル3に再建する"
 msgid "Workbench, Upgrades tab. Build Landing Yard's Depot."
 msgstr "作業台の「アップグレード」タブで着陸ヤードのデポを作ろう。"
 
+#: story/objectives.gd
+msgid "Before you go: build Landing Yard's Depot at the workbench."
+msgstr "出発する前に、作業台で着陸ヤードのデポを作ろう。"
+
 #: data/objectives.json:objectives[base3].lines
 msgid "We can upgrade Landing Yard from this workbench, Lumi."
 msgstr "Lumi、ここの作業台から着陸ヤードを強化できるよ。"

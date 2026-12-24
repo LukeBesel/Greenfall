@@ -20969,6 +20969,10 @@ msgstr "[Ŕébûîļð ţĥé bàšé ţô ļévéļ 3 ~~~~~~]"
 msgid "Workbench, Upgrades tab. Build Landing Yard's Depot."
 msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. Bûîļð Ļàñðîñĝ Ýàŕð'š Ðéþôţ. ~~~~~~~~~~~~~~~]"
 
+#: story/objectives.gd
+msgid "Before you go: build Landing Yard's Depot at the workbench."
+msgstr "[Béƒôŕé ýôû ĝô: bûîļð Ļàñðîñĝ Ýàŕð'š Ðéþôţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~]"
+
 #: data/objectives.json:objectives[base3].lines
 msgid "We can upgrade Landing Yard from this workbench, Lumi."
 msgstr "[Ŵé çàñ ûþĝŕàðé Ļàñðîñĝ Ýàŕð ƒŕôm ţĥîš ŵôŕķbéñçĥ, Ļûmî. ~~~~~~~~~~~~~~~~]"

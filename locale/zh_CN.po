@@ -20938,6 +20938,10 @@ msgstr "把基地重建到 3 级"
 msgid "Workbench, Upgrades tab. Build Landing Yard's Depot."
 msgstr "在工作台的“升级”页签建造降落场的仓库。"
 
+#: story/objectives.gd
+msgid "Before you go: build Landing Yard's Depot at the workbench."
+msgstr "出发前：在工作台建造降落场的仓库。"
+
 #: data/objectives.json:objectives[base3].lines
 msgid "We can upgrade Landing Yard from this workbench, Lumi."
 msgstr "Lumi，在这张工作台上就能升级降落场。"

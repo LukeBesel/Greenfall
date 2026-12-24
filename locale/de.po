@@ -20972,6 +20972,10 @@ msgstr "Bau die Basis auf Stufe 3 aus"
 msgid "Workbench, Upgrades tab. Build Landing Yard's Depot."
 msgstr "Werkbank, Tab „Upgrades“. Bau das Depot für den Landehof."
 
+#: story/objectives.gd
+msgid "Before you go: build Landing Yard's Depot at the workbench."
+msgstr "Bevor du losgehst: Bau an der Werkbank das Depot für den Landehof."
+
 #: data/objectives.json:objectives[base3].lines
 msgid "We can upgrade Landing Yard from this workbench, Lumi."
 msgstr "Den Landehof können wir von dieser Werkbank aus ausbauen, Lumi."

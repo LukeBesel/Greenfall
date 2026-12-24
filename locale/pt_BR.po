@@ -20972,6 +20972,10 @@ msgstr "Reconstrua a base até o nível 3"
 msgid "Workbench, Upgrades tab. Build Landing Yard's Depot."
 msgstr "Bancada, aba Melhorias. Construa o Depósito do Pátio de pouso."
 
+#: story/objectives.gd
+msgid "Before you go: build Landing Yard's Depot at the workbench."
+msgstr "Antes de ir: construa o Depósito do Pátio de pouso na bancada."
+
 #: data/objectives.json:objectives[base3].lines
 msgid "We can upgrade Landing Yard from this workbench, Lumi."
 msgstr "Dá para melhorar o Pátio de pouso por esta bancada, Lumi."

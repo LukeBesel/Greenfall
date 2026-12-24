@@ -4697,6 +4697,8 @@ func _bank_crew(task: Dictionary) -> Dictionary:
 ## the bridge is open the card offers it while it can be paid, on the east bank and before the long
 ## walk (the yard is on the way). The beam stays on the work, and the step ticks itself off later.
 const DEPOT_LINE := "Workbench, Upgrades tab. Build Landing Yard's Depot."
+## Under the title "Walk to Garden Row" the line above read like another step's.
+const DEPOT_FIRST := "Before you go: build Landing Yard's Depot at the workbench."
 const DEPOT_NEAR_M: float = 260.0  # of the workbench: past that the walk has begun
 
 func _depot_price() -> Dictionary:
@@ -4715,7 +4717,7 @@ func _depot_first(def: Dictionary) -> Dictionary:
 	if pilot == null or not bench is Vector3 or pilot.global_position.distance_to(bench) > DEPOT_NEAR_M:
 		return def
 	var out := def.duplicate()
-	out["desc"] = tr(DEPOT_LINE)
+	out["desc"] = tr(DEPOT_FIRST)
 	out["_depot_row"] = true
 	return out
 
