@@ -152,7 +152,7 @@ msgstr "[Màþ ~]"
 msgid "Lens view"
 msgstr "[Ļéñš vîéŵ ~]"
 
-#: autoload/Settings.gd:22 ui/extras_panel.gd:327 ui/fabricator_panel.gd:327
+#: autoload/Settings.gd:22 ui/extras_panel.gd:344 ui/fabricator_panel.gd:327
 msgid "Pause"
 msgstr "[Þàûšé ~]"
 
@@ -3537,8 +3537,8 @@ msgstr "[Bûîļð ôñ ţĥé màŕķéð šþôţ: %s (%s) ~~~~~~~~~]"
 msgid "Build a %s at the Bot Bay"
 msgstr "[Bûîļð à %s àţ ţĥé Bôţ Bàý ~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:414
-#: ui/extras_panel.gd:441 ui/locker_panel.gd:310
+#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
+#: ui/extras_panel.gd:458 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "[Bûîļð à ŕôbôţ àţ ţĥé Bôţ Bàý ~~~~~~~]"
 
@@ -3771,75 +3771,75 @@ msgstr "[+1 ŠÉÉÐ ~]"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "[À ðŕý ôļð šééð, šţîļļ šéàļéð îñ îţš ĥûšķ. Ţŕàšĥ ĥîðéš šômé ôƒ ţĥéšé. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:510
+#: player/patch.gd:525
 msgid "Lumi is back in the yard."
 msgstr "[Ļûmî îš bàçķ îñ ţĥé ýàŕð. ~~~~~~]"
 
-#: player/patch.gd:733
+#: player/patch.gd:748
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "[Ļûmî çàñ'ţ šŵîm. Ĥôvéŕ Ĵéţš àţ ţĥé ŵôŕķbéñçĥ ļéţ ĥîm ƒļôàţ ôvéŕ ļàķéš. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:958
+#: player/patch.gd:973
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "[Ĝéţ ţĥé šééð ţîñ ƒîŕšţ: ƒôļļôŵ ţĥé béàm ţô ţĥé ĝŕééñĥôûšé. ~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:959
+#: player/patch.gd:974
 msgid "No seeds yet. Keep cleaning."
 msgstr "[Ñô šééðš ýéţ. Ķééþ çļéàñîñĝ. ~~~~~~~]"
 
-#: player/patch.gd:1006 player/patch.gd:1034
+#: player/patch.gd:1021 player/patch.gd:1049
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "[Ôûţ ôƒ šééðš. Bļôômîñĝ þļàñţš ðŕôþ môŕé. ~~~~~~~~~~~]"
 
-#: player/patch.gd:1013
+#: player/patch.gd:1028
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "[Þļàñţ ƒîŕšţ: þŕéšš  {tool_plant}  ƒôŕ ţĥé šééð ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1017
+#: player/patch.gd:1032
 msgid "Watering can is empty. Refill at the base."
 msgstr "[Ŵàţéŕîñĝ çàñ îš émþţý. Ŕéƒîļļ àţ ţĥé bàšé. ~~~~~~~~~~~~]"
 
-#: player/patch.gd:1036
+#: player/patch.gd:1051
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "[Çļéàñ ţĥîš ĥéx ƒîŕšţ. Šééðš ñééð çļéàñ ĝŕôûñð. ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1038
+#: player/patch.gd:1053
 msgid "Something is growing here already. Try a free spot."
 msgstr "[Šôméţĥîñĝ îš ĝŕôŵîñĝ ĥéŕé àļŕéàðý. Ţŕý à ƒŕéé šþôţ. ~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1039
+#: player/patch.gd:1054
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "[Šééðš ñééð šôîļ, ñôţ ŕôàð ôŕ ţĥé þàð. Ţŕý ţĥé ĝŕééñĥôûšé béðš. ~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1040
+#: player/patch.gd:1055
 msgid "Seeds need soil, not road or the pad."
 msgstr "[Šééðš ñééð šôîļ, ñôţ ŕôàð ôŕ ţĥé þàð. ~~~~~~~~~~]"
 
-#: player/patch.gd:1411
+#: player/patch.gd:1426
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "[Ýôûŕ çĥéšţ îš émþţý. Þîçķ ûþ šômé ţŕàšĥ ƒîŕšţ. ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1473 ui/objective_card.gd:865
+#: player/patch.gd:1488 ui/objective_card.gd:865
 msgid "PERFECT BALE  %s"
 msgstr "[ÞÉŔFÉÇŢ BÀĻÉ  %s ~~~]"
 
-#: player/patch.gd:1475
+#: player/patch.gd:1490
 msgid "OVERSTUFFED  %s"
 msgstr "[ÔVÉŔŠŢÛFFÉÐ  %s ~~]"
 
-#: player/patch.gd:1477
+#: player/patch.gd:1492
 msgid "PURE  %s"
 msgstr "[ÞÛŔÉ  %s ~]"
 
-#: player/patch.gd:1481 ui/event_hud.gd:218 ui/event_hud.gd:381
+#: player/patch.gd:1496 ui/event_hud.gd:218 ui/event_hud.gd:381
 msgid "STREAK"
 msgstr "[ŠŢŔÉÀĶ ~]"
 
-#: player/patch.gd:1482 ui/lens_overlay.gd:72
+#: player/patch.gd:1497 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "[BÀĻÉ ŔÉÀÐÝ ~]"
 
-#: player/patch.gd:1718
+#: player/patch.gd:1733
 msgid "Found: %s"
 msgstr "[Fôûñð: %s ~]"
 
@@ -9384,99 +9384,99 @@ msgstr "[Ñûŕšéŕý ~]"
 msgid "KEEPSAKES"
 msgstr "[ĶÉÉÞŠÀĶÉŠ ~]"
 
-#: ui/extras_panel.gd:289 ui/globe_view.gd:297
+#: ui/extras_panel.gd:306 ui/globe_view.gd:297
 msgid "Bases"
 msgstr "[Bàšéš ~]"
 
-#: ui/extras_panel.gd:291
+#: ui/extras_panel.gd:308
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr "[Ļûmî ţàķéš à þîçţûŕé ôƒ éàçĥ bàšé ôñ àŕŕîvàļ, àñð \"àƒţéŕ\" þîçţûŕéš àš îţ ĝéţš çļéàñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:295
+#: ui/extras_panel.gd:312
 msgid "Before only"
 msgstr "[Béƒôŕé ôñļý ~]"
 
-#: ui/extras_panel.gd:303
+#: ui/extras_panel.gd:320
 msgid "PHOTOS  ·  %d"
 msgstr "[ÞĤÔŢÔŠ  ·  %d ~~]"
 
-#: ui/extras_panel.gd:316 ui/juno_hub.gd:20
+#: ui/extras_panel.gd:333 ui/juno_hub.gd:20
 msgid "Photo"
 msgstr "[Þĥôţô ~]"
 
-#: ui/extras_panel.gd:326
+#: ui/extras_panel.gd:343
 msgid "Photos you take in photo mode show up here."
 msgstr "[Þĥôţôš ýôû ţàķé îñ þĥôţô môðé šĥôŵ ûþ ĥéŕé. ~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:327 ui/pause_menu.gd:112 ui/photo_panel.gd:56
+#: ui/extras_panel.gd:344 ui/pause_menu.gd:112 ui/photo_panel.gd:56
 msgid "Photo mode"
 msgstr "[Þĥôţô môðé ~]"
 
-#: ui/extras_panel.gd:331
+#: ui/extras_panel.gd:348
 msgid "PHOTO MODE"
 msgstr "[ÞĤÔŢÔ MÔÐÉ ~]"
 
-#: ui/extras_panel.gd:341 ui/extras_panel.gd:526
+#: ui/extras_panel.gd:358 ui/extras_panel.gd:543
 msgid "No picture yet"
 msgstr "[Ñô þîçţûŕé ýéţ ~~]"
 
-#: ui/extras_panel.gd:345
+#: ui/extras_panel.gd:362
 msgid "No pictures yet."
 msgstr "[Ñô þîçţûŕéš ýéţ. ~~~]"
 
-#: ui/extras_panel.gd:356
+#: ui/extras_panel.gd:373
 msgid "BEFORE"
 msgstr "[BÉFÔŔÉ ~]"
 
-#: ui/extras_panel.gd:371
+#: ui/extras_panel.gd:388
 msgid "This picture is missing. You can still take your own in photo mode."
 msgstr "[Ţĥîš þîçţûŕé îš mîššîñĝ. Ýôû çàñ šţîļļ ţàķé ýôûŕ ôŵñ îñ þĥôţô môðé. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:379
+#: ui/extras_panel.gd:396
 msgid "not yet"
 msgstr "[ñôţ ýéţ ~]"
 
-#: ui/extras_panel.gd:391
+#: ui/extras_panel.gd:408
 msgid "The \"after\" picture comes when the land round the base is half clean."
 msgstr "[Ţĥé \"àƒţéŕ\" þîçţûŕé çôméš ŵĥéñ ţĥé ļàñð ŕôûñð ţĥé bàšé îš ĥàļƒ çļéàñ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:408
+#: ui/extras_panel.gd:425
 msgid "RETIRE A ROBOT"
 msgstr "[ŔÉŢÎŔÉ À ŔÔBÔŢ ~~]"
 
-#: ui/extras_panel.gd:410 ui/extras_panel.gd:438
+#: ui/extras_panel.gd:427 ui/extras_panel.gd:455
 msgid "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."
 msgstr "[Ŕéţîŕîñĝ ĝîvéš à ƒéŵ Þàŕţš bàçķ, àñð ţĥé ŕôbôţ ķééþš îţš ñàmé àñð þéŕšôñàļîţý îñ ţĥé ñûŕšéŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:413 ui/extras_panel.gd:441
+#: ui/extras_panel.gd:430 ui/extras_panel.gd:458
 msgid "No robots at this base."
 msgstr "[Ñô ŕôbôţš àţ ţĥîš bàšé. ~~~~~]"
 
-#: ui/extras_panel.gd:433
+#: ui/extras_panel.gd:450
 msgid "The garden is waiting for its first caretaker"
 msgstr "[Ţĥé ĝàŕðéñ îš ŵàîţîñĝ ƒôŕ îţš ƒîŕšţ çàŕéţàķéŕ ~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:437
+#: ui/extras_panel.gd:454
 msgid "Old or Mk I-II robots can retire here and look after the nursery garden."
 msgstr "[Ôļð ôŕ Mķ Î-ÎÎ ŕôbôţš çàñ ŕéţîŕé ĥéŕé àñð ļôôķ àƒţéŕ ţĥé ñûŕšéŕý ĝàŕðéñ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:439
+#: ui/extras_panel.gd:456
 msgid "Each caretaker makes plants grow %d%% faster, up to %d%%."
 msgstr "[Éàçĥ çàŕéţàķéŕ màķéš þļàñţš ĝŕôŵ %d%% ƒàšţéŕ, ûþ ţô %d%%. ~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:453
+#: ui/extras_panel.gd:470
 msgid "CARETAKERS  ·  %d"
 msgstr "[ÇÀŔÉŢÀĶÉŔŠ  ·  %d ~~~]"
 
-#: ui/extras_panel.gd:454
+#: ui/extras_panel.gd:471
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "[Ĝàŕðéñ bôñûš: þļàñţš ĝŕôŵ %d%% ƒàšţéŕ (ûþ ţô %d%%). ~~~~~~~~~~~~~~~]"
 
-#: ui/extras_panel.gd:473
+#: ui/extras_panel.gd:490
 msgid "Press again to retire (+%d Parts)"
 msgstr "[Þŕéšš àĝàîñ ţô ŕéţîŕé (+%d Þàŕţš) ~~~~~~~~~]"
 
-#: ui/extras_panel.gd:473
+#: ui/extras_panel.gd:490
 msgid "Retire  (+%d Parts)"
 msgstr "[Ŕéţîŕé  (+%d Þàŕţš) ~~~~]"
 

@@ -438,7 +438,7 @@ func test_the_codex_lists_them_by_age_and_plays_one_again() -> void:
 	for b: Node in cx.find_children("*", "Button", true, false):
 		if (b as Button).text.left(4).contains(".  "):
 			names.append((b as Button).text)
-	assert_eq(names.size(), 5)
+	assert_eq(names.size(), 5, str(names))
 	if names.size() == 5:
 		assert_eq(names[0], "1.  The warm sea")
 		assert_eq(names[1], "2.  ? ? ?")

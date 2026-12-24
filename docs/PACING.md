@@ -8,7 +8,7 @@ The way onward opens at a clean share plus the last step of the planet's story. 
 |---|---:|---:|---|
 | Ochre | 25% | 204 | 24.7% clean when the story ended at 202 |
 | Tidewell | 25% | 248 | about 14 minutes of it lost at the Far Rig's crane by an older test player |
-| Rime | 10% | 166 | 9.6% clean at the end. About 45 minutes of it lost by the test player at the ferrymen's knot and the hall's ice blocks (both mended in the tools). Without the fifteen base jobs, which came later |
+| Rime | 10% | 181 | With all fifteen base jobs and three chapters: base 11 awake at 170, story done at 178 with 9.6% clean. Roughly half an hour of it lost by the test player at the ice belts of Melt Works; the same job played with real keys passes |
 | Anvil | 20%, the last mark of its story | 212 | before Engine Nine (17 minutes) and The home light (18) |
 
 A person needs about 1.5 times as long (a guess), and longer in Rime's puzzles, whose answers the test player knows.

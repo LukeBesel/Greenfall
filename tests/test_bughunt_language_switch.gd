@@ -15,6 +15,7 @@ func before_each() -> void:
 func after_each() -> void:
 	DevHooks.args = _args
 	_pick(_was)
+	Settings.save_settings()  # closing the pause menu saved the language of the moment: the next run must not start in it
 
 
 func _pick(code: String) -> void:

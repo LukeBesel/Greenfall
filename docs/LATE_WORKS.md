@@ -69,4 +69,4 @@ Built like Ochre's, nine works, all in `data/late_works.json`; models in `planet
 - Several of them use Ochre's helpers (`night_sun_geo.gd`, `palm_house_geo.gd`, `palm_house_plants.gd`, `palm_house_leaf.gdshader`): keep those.
 - Bases stand on a flat plateau about 130 m wide, then the globe curves away. A model that reaches further asks `opts.ground` for the real height (see `kite_flight.gd`).
 - Keep free on Tidewell: `Museum.ground("tidewell")`, the Pan Light, the mail boat's landing and lane, the bund of the home yard.
-- Rime's prices rest on a provisional income (1M Ice a minute). Set them again once the planet's pace is final.
+- Rime's prices count 4M Ice a minute, from three minutes of one play. Look again after a longer one.

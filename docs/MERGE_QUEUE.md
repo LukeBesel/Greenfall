@@ -9,11 +9,11 @@ Only the lead pushes `team/lead` and builds the apps. Batches are put together a
 | Up to twenty-three | `team/batch-twenty-three` | everything up to PR 318 | in `team/lead` (dc7e5d5a) and in the app |
 | Twenty-four | `team/batch-twenty-four` | fifteen fixes from the bug hunt, the new opening rule for Tidewell and Rime | unit set and play-throughs passed. The lead tests it together with `team/looks-four` and pushes both |
 | Twenty-five | `team/batch-twenty-five` | twenty-four, `team/looks-four`, PRs 322 (contains 319, 320, 321, 323), 329, 333, 335, 336, 337 | tested, its content is in twenty-six |
-| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | closes on 23 Dec, 23:00 UTC. Then the full test set and all play-throughs. After that only fixes for real bugs |
+| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | CLOSED on 23 Dec, 23:00 UTC. Now the full test set and all play-throughs. Only fixes for real bugs still go in |
 
 ## In the final batch
 
-`team/lead` 4d873be9b, `team/looks-final`, twenty-five, and PRs 296, 298, 322, 326, 327, 330 to 333, 337, 339, 340, 342 to 350, 352 to 357, 359 to 361, plus the single fixes from "Hunt bugs in the newest game". `docs/FINISHED.md` lists what must be true before the game counts as finished.
+`team/lead` 4d873be9b, `team/looks-final`, twenty-five, and PRs 296, 298, 322, 326, 327, 330 to 333, 337, 339, 340, 342 to 350, 352 to 357, 359 to 361, 365, 367, plus the single fixes from "Hunt bugs in the newest game". `docs/FINISHED.md` lists what must be true before the game counts as finished.
 
 ## After the finish
 
@@ -21,10 +21,15 @@ Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depe
 
 | PR | Branch | Why it is out |
 |---|---|---|
-| 341 | `team/world-parcels` (an errand for each new planet) | no translations, not played on the joined branch |
+| 341 | `team/world-parcels` (an errand for each new planet) | ready and played on this batch by its thread, handed in minutes before the close. The full test set has not run with it. Planned for the first update |
+| 366 | `team/rime-tracks` (Rime's fourth chapter, "The last tracks") | ready and translated, came minutes before the close. Planned for the first update. Only its fix to the lake chapter's test player is in |
+| 362 | `team/tidewell-wind` (Tidewell's big wind chapter) | ready, came at the close. Planned for the first update |
+| 368 | `team/planet-finishes` (films for each planet's finish) | came after the close. Planned for the first update. The finish moments of the final version work without it |
+| 364 | Planet 1's fun extras | planned for the first update |
+| 363 | names of the weather sounds | goes in with 351 |
 | 351 | `team/planet-weather` (each planet its own weather) | ready, planned for the first update. Changes the picture and frame rate on every planet and brings new shaders, so everything would have to be tested again |
 | 325 | `team/access`, `team/access-26` | playable for everyone: planned as the first update after the finish. About 300 files and three shaders, too much to test tonight |
-| none | `team/planet-animals` and its planet branches, `team/planet-finishes`, `team/ochre-fun`, `team/anvil-fun`, `team/anvil-night`, `team/base-wake`, `team/clean-marks`, `team/rime-tracks`, `team/rime-long` | not handed in as finished |
+| none | `team/planet-animals` and its planet branches, `team/ochre-fun`, `team/anvil-fun`, `team/anvil-night`, `team/base-wake`, `team/clean-marks`, `team/rime-long` | not handed in as finished |
 | 328 | `team/faster-tests` | not tested as a whole set. Clash: `tools/check_exit.sh` |
 | 338 | `team/old-saves-log` | `docs/QA_LOG.md` only |
 

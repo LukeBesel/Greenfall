@@ -37,7 +37,15 @@ static func run_dev(so: SliceOrbit) -> void:
 		return
 	hd.map.open_map(false, true)
 	await WalkTravel._wait(tree, 1.5)
-	var button: Button = WalkTravel._find_button(hd.map, TranslationServer.translate("Build the drive"))
+	# The last drive is on Verdance's card. This made-up save never flew anywhere, so the map opens on
+	# Ochre, its first trip; a save that was played through opens on Verdance (whole_game.gd, home).
+	var button: Button
+	for i: int in Homeward.planets().size():
+		button = WalkTravel._find_button(hd.map, TranslationServer.translate("Build the drive"))
+		if button != null:
+			break
+		await WalkTravel._tap(tree, "ui_left")
+		await WalkTravel._wait(tree, 0.3)
 	if not _check(tree, button != null and not button.disabled, "drive purchase available on the system map"):
 		return
 	await WalkTravel._click(tree, button)
