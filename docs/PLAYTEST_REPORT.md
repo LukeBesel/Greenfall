@@ -12,7 +12,7 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final test of e773cdc33, the candidate with your save fix (23 December, 23:36, in progress)
+### Final test of e773cdc33, the candidate with your save fix (24 December, 00:05, in progress)
 
 **The answer to step 1: your save fix works in the exported Windows game. NEW GAME, save, quit, CONTINUE, a second save over the first and a copy of an older save all went right.** Built with `tools/make_builds.sh` from exactly e773cdc33 (19 minutes, no failure, the start check passed). Played by a script in the real `Greenfall.exe` with its window, 1280x720 on Low, not by hand; battery at 8 to 10%, charger with a loose contact.
 
@@ -37,13 +37,28 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 | 3. Frame rate on Low | After step 2 |
 | 4. The two open results of `team/playtest-saves` | **The test files are done, all passed.** The two real windows are still open, they need the screen too |
 
+**Your repairs in e773cdc33, tested on Windows without a window** (23:35 to 00:01, own user folder per run). The save tests, your own changed tests, and the tests this laptop had written for the same places before your commit came:
+
+| Place | Your tests | This laptop's tests |
+|---|---|---|
+| Saving, 11 files | 82 of 83. The one is `test_the_title_asks_by_itself` again: three warnings about picture ids of old models, not about saving | |
+| Codex freeze | passed | 2 of 2: no page turns in a circle any more |
+| Skating round | passed | 4 of 6. **Every round ends, and a stuck save goes on by itself.** The two failures are one small error, see below |
+| Heat pipe and snow marker, quit on the last piece | passed | 6 of 6 |
+| Crane, quit while a ring settles | passed | 2 of 3. A new save counts the ring. **A save that is already stuck is not freed** |
+| Train, camera robot | passed | train: still to run |
+
+- **Small error when a skating round ends** (`tales/lake.gd`): `_drop_line` removes the lines of the round, but `_under` can still name one of them. `_physics_process` then looks up `_lines[_under]`, which is gone. By the code that is one error in the log and one frame without the skates' tick; the next frame is right again. Repair: in `_drop_line`, `if key == _under: _under = ""`.
+- **Crane:** a save made by an older version in which the ring is down but was never counted stays as it is. Only testers can have one, and it is very rare. This laptop's repair for it was to load the state "done" as "wind" in `from_state`, so that the ring is set down once more.
+- Nothing is built here for either of them.
+
 **Step 4 in numbers** (`team/playtest-saves`, 84f347ce9, tests run on 4f152d44b, after which only the pull request text changed): 250 of 250 tests in 29 files. 19 save test files 206 of 206, the 10 open files 44 of 44. `test_old_saves` is 8 of 8 now. `test_bughunt_decor_spots` failed once (1 of 2) because of an old imported model in this laptop's copy, and passes 2 of 2 after importing it again. The text is `docs/playtest/pr_saves.md`.
 
 - **Merging it with `team/batch-twenty-six`:** one line of `SaveManager.gd` clashes, `back.close()`: take yours. The word lists clash too: take yours and add the branch's four texts again.
 - **Not run on it:** 18 more test files since the last merge, named in the pull request text.
 - **Known limits:** no screen lists the copies of a game that was not chosen; an older version of the game running beside this one still writes over its save.
 
-The laptop's battery is at 6% and the charger's plug has a loose contact. If this report stops here, that is why.
+The laptop's battery is at 5% and the charger's plug has a loose contact. If this report stops here, that is why.
 
 ### STOP for f4181369, d7fcb7a6b and `team/lead` as it is: on Windows a new player cannot start, and no save is written (23 December, 22:40)
 
