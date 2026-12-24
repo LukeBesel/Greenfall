@@ -2130,6 +2130,9 @@ static func _click(tree: SceneTree, c: Control) -> void:
 				break
 			await _tap(tree, "ui_down")
 		_check(c.has_focus(), "the d-pad reaches '%s'" % ((c as Button).text if c is Button else c.name))
+		# A list that A opened ignores A until it has rested (ui/tap_guard.gd). On a fast computer
+		# this run pressed sooner than a person can read the row, and the press was dropped.
+		await tree.create_timer(0.5, true, false, true).timeout
 		await _tap(tree, "ui_accept")
 		await tree.process_frame
 		return
