@@ -331,7 +331,7 @@ func test_optional_stack_works_hires_name_the_bay_while_the_beam_stays_on_cleanu
 		assert_eq(ob.step_target({"id": stage, "_launch_work": active}).to, "hex")
 	orders["4"].left = 0.0
 	var ready := ob._launch_work("pct_17")
-	assert_string_contains(ready.why, "release")
+	assert_string_contains(ready.why, "Release it at the Bot Bay")
 	var spot := ob.step_target({"id": "pct_17", "_launch_work": ready})
 	assert_eq(spot.row, ["bots", "build_scoopie"])
 	assert_eq(spot.to, "place")
