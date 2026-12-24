@@ -247,7 +247,7 @@ func _restore() -> void:
 	if cam and is_instance_valid(cam):
 		cam.queue_free()
 	cam = null
-	if world.get("hud") != null and not modal:
+	if world.get("hud") != null:  # also under an open menu: the HUD hides its own content until that closes (HUD._on_modal)
 		world.hud.visible = true
 	if world.get("music") != null:
 		world.music.set_cinematic(false)
