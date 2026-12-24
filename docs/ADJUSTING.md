@@ -110,7 +110,7 @@ What a file with no entry gets is `"defaults"` in the same file.
 |---|---|
 | Quiet between songs (seconds, shortest and longest) | `gap_s` |
 | Quiet after loading a save | `first_gap_s` |
-| The first song: the CD in the junk by the start pad (no song before it; found = that song plays and the radio, J, opens) | `first_cd.song`, `first_cd.planet` |
+| The first song: the CD under the next trash Lumi scoops at the start base after `after_s` seconds of play (before it only the landing radio plays, `radio_disc`; found = that song plays and the radio, J, opens) | `first_cd.song`, `first_cd.after_s`, `first_cd.planet` |
 | After the first CD every song may come up at random (true), or only the found ones (false) | `shuffle_all` |
 | How often the main theme is picked (0 to 1). It still never plays twice in a row | `main_share` |
 | Which song is the main theme (first on the title screen) | `main_theme` |

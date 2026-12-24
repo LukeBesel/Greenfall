@@ -535,7 +535,7 @@ func _drive_radio(s: Dictionary, playing: bool, xf: float) -> void:
 			var id: String = Tunes.pick_any(recent, rng)
 			if id != "" and (not playing or id != str(s["id"])):
 				_start(id, xf if playing else END_FADE_S)
-	elif radio == Tunes.radio_disc() and Tunes.first_cd_found() and not Tunes.is_found(radio) and _radio_falloff() <= 0.0:
+	elif radio == Tunes.radio_disc() and Tunes.first_cd_found() and _radio_falloff() <= 0.0:
 		Radio.play("")  # walked away from the landing radio: the random songs take over
 	elif not playing:
 		_start(radio, END_FADE_S)
@@ -593,7 +593,7 @@ func _clear_slot(i: int) -> void:
 
 ## Apart from Sunbaked, the deck is local until Glim downloads the collection.
 func _radio_falloff() -> float:
-	if radio == Tunes.first_cd_id() or (Tunes.glim_music() and (radio != Tunes.radio_disc() or Tunes.is_found(radio))):
+	if radio == Tunes.first_cd_id() or (Tunes.glim_music() and (radio != Tunes.radio_disc() or Tunes.can_play_anywhere(radio))):
 		return 1.0
 	if not is_instance_valid(radio_source) or not radio_source.is_visible_in_tree() \
 			or not is_instance_valid(listener) or not listener.is_inside_tree():

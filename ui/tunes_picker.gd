@@ -589,7 +589,7 @@ func _preview(id: String) -> void:
 		_where.text = tr("A scratched CD breaks after one play.")
 	elif blocked:
 		_where.text = ExtrasCdList.access_hint()
-	elif id == Tunes.radio_disc() and not Tunes.is_found(id):
+	elif id == Tunes.radio_disc() and not Tunes.radio_open():
 		_where.text = tr("Somebody left this CD in the radio.")
 	elif Tunes.is_secret(id):
 		_where.text = Tunes.secret_source(id)
