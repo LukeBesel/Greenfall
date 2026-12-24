@@ -1,6 +1,6 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 17:50: PASS for `ce28a6d89` on Windows.** 33 minutes by hand on Low, a new player's game: new game, saved, quit, closed, started again and continued three times, nothing lost, no crash, no error line, never stuck. The save at Gantry Works loads (10 of 10), saving works by script, the way out reaches the title. Next: the newest `team/update-one` (`5b6278d4a`) is being built, then its saving, then 30 minutes by hand. `8d898c5f0` stays FAIL: it crashed on the Gantry save in 3 of 6 loads.
+**Newest, 24 December 17:50: PASS for `ce28a6d89` on Windows.** 33 minutes by hand on Low, a new player's game: new game, saved, quit, closed, started again and continued three times, nothing lost, no crash, no error line, never stuck. The save at Gantry Works loads (10 of 10), saving works by script, the way out reaches the title. Next: the newest `team/update-one` (`f7eff10b7`) is being built, then its saving, then 30 minutes by hand. `8d898c5f0` stays FAIL: it crashed on the Gantry save in 3 of 6 loads.
 
 **A big team started at 17:07 (Lucas's order):** 28 helpers, each with its own branch `team/playtest-<name>` from the newest `team/update-one`. Who does what is in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md). Their pull request texts are in `docs/playtest/pr_<name>.md` on each branch: this laptop has no GitHub sign-in for opening pull requests, so please open them from there. Nothing of them is finished yet.
 
