@@ -59,6 +59,21 @@ func test_hidden_until_unlocked_then_a_one_time_build() -> void:
 	assert_true(CameraBot.available())
 
 
+func test_he_comes_along_to_the_next_planet() -> void:
+	YardBuilds.mark_built(CameraBot.ID)
+	var profile := {"current": 0}
+	CradleMode.LockerItems.archive(profile, GameState.flags)
+	profile = JSON.parse_string(JSON.stringify(profile))
+	profile["current"] = 1
+	GameState.flags = {}
+	CradleMode.LockerItems.restore(profile, GameState.flags, GameState.stats)
+	assert_true(CameraBot.available(), "one build for the whole game")
+	CradleMode.LockerItems.archive(profile, GameState.flags)
+	GameState.flags = {}
+	CradleMode.LockerItems.restore(profile, GameState.flags, GameState.stats)
+	assert_true(CameraBot.available(), "and on from there")
+
+
 func test_photo_tab_waits_for_him() -> void:
 	var hub: JunoHub = add_child_autofree(JunoHub.new())
 	assert_does_not_have(hub.pages(), "photo", "no Photo tab before Blink")

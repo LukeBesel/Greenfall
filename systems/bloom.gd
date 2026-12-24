@@ -413,4 +413,4 @@ func _busy_story() -> bool:
 	var hud := world.get("hud") as HUD
 	if SaveManager.in_flight() or (hud and hud.all_held()):
 		return true
-	return StoryScene.busy(world)
+	return StoryScene.busy(world) or StoryScene.juno_open(world)

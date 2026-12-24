@@ -40,6 +40,10 @@ func _run(d: RefCounted, mixer: RefCounted, seconds: float) -> void:
 		t += 512.0 / 22050.0
 
 
+func before_each() -> void:
+	Audio.tunes_hush(false)  # a title screen of a test before this one leaves its song playing: no stingers over it
+
+
 func after_each() -> void:
 	Audio.release_theme()
 	Audio.set_planet_theme("verdance")

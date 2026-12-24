@@ -13,11 +13,20 @@ extends Node
 ## Meanwhile the other cores read the models and pictures the title and the first world need
 ## (data/first_files.json). A model makes its share of the graphics pipelines as it loads, so this is
 ## most of what a load used to wait for.
+## The scripts load on a thread of our own, never through load_threaded_request. On one of
+## Godot's workers a file named by a script becomes a job of its own that the compiling worker waits for,
+## with the lock on compiled scripts still held. When another worker took that job first and the file needed
+## a script, each waited for the other, and the game stayed on this picture for good (one first start on
+## 23 Dec 2026, sampled). On a plain thread every file loads where it is asked for.
+## Should the loading ever stand still all the same, the game starts itself again without this picture.
 ## Headless runs (tests, tools) skip all of it: see BuildBudget.threads_ok. --no-first-picture too.
 
 const SHADER: String = "res://ui/loading_planet.gdshader"
 const FONT: String = "res://ui/fonts/barlow/Barlow-SemiBold.ttf"
 const SETTINGS: String = "user://settings.cfg"
+## The scripts of the two scenes that ui/loading_screen.gd loads on a worker: compiled there, they could get
+## stuck in the same way.
+const SCENE_SCRIPTS: Array[String] = ["res://ui/main_menu.gd", "res://scenes/slice.gd"]
 const AUDIO: String = "res://autoload/Audio.gd"
 const INK := Color(0.96, 0.92, 0.85)  # LoadingScreen.INK
 const DARK := Color(0.018, 0.022, 0.032)  # the window's own colour before any picture (project.godot)
@@ -29,6 +38,11 @@ const MAX_SERVE_MS: int = 100
 const KEEP_FRAMES: int = 3
 const FILES: String = "res://data/first_files.json"
 const FILE_LINE: String = "res://systems/file_line.gd"
+## So long without objects coming or going means the loader is stuck, not slow.
+const STUCK_MS: int = 180000
+## _take_messages() alone makes and drops a few objects all the time: so many more or fewer mean progress.
+const STIR: int = 20
+const NOTHING: String = "res://data/nothing.tres"  # see _take_messages()
 const PIPELINE_FILE: String = "res://systems/pipeline_file.gd"
 
 var _vp := RID()
@@ -41,6 +55,7 @@ var _size := Vector2i.ZERO
 var _t0: int = 0
 var _frames: int = 0
 var _longest: int = 0
+var _through: bool = false  # everything is in: the watch may end
 var _held: Array[Resource] = []
 ## The files read beside the scripts (path -> Resource), until let_go(). Whoever loads one of them finds
 ## it in memory.
@@ -66,16 +81,16 @@ func _init() -> void:
 		_line = load(FILE_LINE)
 		for path: String in _files():
 			_line.call("ask", path)
+	var watch := Thread.new()
+	watch.start(_watch)
 	var paths := _autoloads()
+	paths.append_array(PackedStringArray(SCENE_SCRIPTS))
 	paths.append(_language_file(str(cfg.get_value("ui", "language", ""))))
-	for path: String in paths:
-		if path == "" or ResourceLoader.has_cached(path) or ResourceLoader.load_threaded_request(path, "", false) != OK:
-			continue
-		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	var thread := Thread.new()
+	if thread.start(_load_all.bind(paths)) == OK:
+		while thread.is_alive():
 			_wait()
-		var r: Resource = ResourceLoader.load_threaded_get(path)
-		if r:
-			_held.append(r)
+		_held = thread.wait_to_finish()
 	var scripts_ms: int = Time.get_ticks_msec()
 	if _line:
 		_line.call("forget_next")  # the rest loads where it is used
@@ -88,7 +103,54 @@ func _init() -> void:
 		while not WorkerThreadPool.is_task_completed(task):
 			_wait()
 		WorkerThreadPool.wait_for_task_completion(task)
+	_through = true
+	if watch.is_started():
+		watch.wait_to_finish()
 	print("[first-picture] scripts ready at %d ms, sounds and %d files at %d ms, longest gap between two pictures %d ms" % [scripts_ms, early.size(), Time.get_ticks_msec(), _longest])
+
+
+## The loader thread's work.
+static func _load_all(paths: PackedStringArray) -> Array[Resource]:
+	if "--stuck-loader" in OS.get_cmdline_user_args():  # testers: the game must start itself again after STUCK_MS
+		OS.delay_msec(3600000)
+	var out: Array[Resource] = []
+	for path: String in paths:
+		if path != "" and not ResourceLoader.has_cached(path):
+			var r: Resource = load(path)
+			if r:
+				out.append(r)
+	return out
+
+
+## Notices that nothing loads any more. On a thread of its own: the main thread may be what waits.
+func _watch() -> void:
+	var objects: int = -STIR * 2
+	var moved_ms: int = Time.get_ticks_msec()
+	while not _through:
+		OS.delay_msec(20)
+		var now: int = int(Performance.get_monitor(Performance.OBJECT_COUNT))
+		if absi(now - objects) > STIR:
+			objects = now
+			moved_ms = Time.get_ticks_msec()
+		elif Time.get_ticks_msec() - moved_ms > STUCK_MS:
+			moved_ms = Time.get_ticks_msec()
+			_start_again()
+
+
+## The loader is stuck, and nothing can free it from here. Nothing of a game is loaded yet, so nothing is
+## lost: a new process takes over and compiles its scripts the plain way, without this picture.
+static func _start_again() -> void:
+	printerr("[first-picture] the loader stands still: starting again without the picture")
+	if OS.create_process(OS.get_executable_path(), again_args(OS.get_cmdline_args(), OS.get_cmdline_user_args())) > 0:
+		OS.kill(OS.get_process_id())
+
+
+## Never twice: the new process does not come here.
+static func again_args(engine: PackedStringArray, user: PackedStringArray) -> PackedStringArray:
+	# The engine keeps --path to itself. Only a run from the project's folder needs it.
+	if OS.has_feature("editor"):
+		engine = PackedStringArray(["--path", ProjectSettings.globalize_path("res://")]) + engine
+	return engine + PackedStringArray(["--"]) + user + PackedStringArray(["--no-first-picture"])
 
 
 ## The files worth reading early, those the title needs first. Every one is asked for by the first world.
@@ -107,6 +169,7 @@ func let_go() -> void:
 func _wait() -> void:
 	var t: int = Time.get_ticks_msec()
 	_frame()
+	_take_messages()
 	# At least as long as the picture took: with a slow one, or a screen that makes each picture wait for its
 	# turn, the threads would get one answer a picture, and a file needs many.
 	var drawn: int = Time.get_ticks_msec()
@@ -116,6 +179,14 @@ func _wait() -> void:
 		RenderingServer.force_sync()
 		OS.delay_usec(200)
 	_longest = maxi(_longest, Time.get_ticks_msec() - t)
+
+
+## A thread that loaded a file with parts that listen to each other leaves that to the main thread's
+## messages, and waits until they are taken. The engine takes them once a frame, but no frame runs yet, and
+## no call does only this. Getting a file that is still on its way does it as well: this one is empty.
+static func _take_messages() -> void:
+	if ResourceLoader.load_threaded_request(NOTHING, "", false, ResourceLoader.CACHE_MODE_IGNORE) == OK:
+		ResourceLoader.load_threaded_get(NOTHING)
 
 
 ## The language file Settings.apply_language() is about to ask for, or "". A wrong guess only means
@@ -207,7 +278,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	_held.clear()  # the autoloads exist now and hold their scripts
+	if _held.size() > SCENE_SCRIPTS.size():  # the autoloads exist now and hold their scripts
+		_held = _held.filter(func(r: Resource) -> bool: return r.resource_path in SCENE_SCRIPTS)
 	_frames += 1
 	var loader: Node = get_node_or_null(^"/root/Loader")
 	# The loading screen draws this same picture: it stands there whole at once, not fading in from dark.

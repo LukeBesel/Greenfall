@@ -975,6 +975,6 @@ func from_state(d: Dictionary) -> void:
 			_hitch = 1.0 if _wind > 0.0 else 0.0
 			pos.x = minf(pos.x, _clear_x())
 	_spent = true
-	active = progress() < 0.999
+	active = progress() < 0.999 or lift_state == "wind"  # saved a hand above its seat: it still has to be set down
 	_show()
 	_eye.position = _eye_goal()

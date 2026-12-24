@@ -399,6 +399,9 @@ static func split(body: Control, ratio: float = 1.6) -> Array:
 	hb.add_child(det)
 	var dsc := ScrollContainer.new()  # [v6screens] scrolls on a short screen (tools/ui_audit.gd)
 	dsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# Room is kept for the bar: a picture's height follows the width, so a bar that takes width away could
+	# come and go without end in one frame (tests/test_codex_scroll_settles.gd).
+	dsc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_RESERVE
 	dsc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	det.add_child(dsc)
 	var dv := VBoxContainer.new()

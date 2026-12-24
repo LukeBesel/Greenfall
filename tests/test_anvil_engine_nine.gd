@@ -309,6 +309,49 @@ func test_pots_and_water() -> void:
 	assert_almost_eq(float(_nine.state["level"]), 1.0, 0.001)
 
 
+## Into the side track forwards: the wagon with the pots stands in front of the engine. It coupled there, where
+## no key lets go of it and nothing counts it, and the story stood still.
+func test_no_other_wagon_couples_in_front() -> void:
+	_open("pots")
+	_nine._climb()
+	var pots: Dictionary = _nine.line.vehicle("pots")
+	var way: Array = [str(pots["track"]), float(pots["m"])]
+	assert_true(_nine.move_train(_nine._m("gate1")))
+	var line: Nine.Line = _nine.line
+	assert_true(line.set_points("loop_in", 1))
+	for i: int in 4000:
+		var stands: bool = i % 40 == 39  # the key is let go now and then, as by somebody who tries again
+		_seat.bot_axis = Vector2(0, 0.0 if stands else 0.4)
+		_nine._drive(DT)
+		if line._clanked and i > 3000:
+			break
+	assert_eq(str(line.vehicle("engine")["track"]), "loop", "he is in the side track")
+	assert_true(line.wagons(1).is_empty(), "nothing hangs in front")
+	assert_eq([str(line.vehicle("pots")["track"]), float(line.vehicle("pots")["m"])], way, "the wagon stands where it stood")
+	_through_a_save()
+	await _play(_part_is("water"))
+	assert_eq(line.wagons().size(), 4)
+	assert_eq(_nine.line.wagons().size(), 5, "and behind the engine it couples")
+
+
+## A save from before that: the wagon hangs in front already.
+func test_a_save_with_a_wagon_stuck_in_front_goes_on() -> void:
+	_open("pots")
+	var line: Nine.Line = _nine.line
+	var e: Dictionary = line.vehicle("pots")
+	var row: Array = line.train_of("engine")
+	line._trains.erase(line.train_of("pots"))
+	row.push_front("pots")
+	e["track"] = "main"
+	e["m"] = float(line.vehicle("engine")["m"]) + 7.2
+	line._span.clear()
+	assert_eq(line.wagons(1), ["pots"])
+	_through_a_save()
+	assert_true(_nine.line.wagons(1).is_empty())
+	await _play(_part_is("water"))
+	assert_eq(_nine.line.wagons().size(), 5)
+
+
 func test_the_second_run_takes_the_coal_wagon_along() -> void:
 	_open("run2")
 	await _play(func() -> bool: return _nine.line.wagons(1).has("stray"))

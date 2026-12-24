@@ -1086,6 +1086,9 @@ func test_the_sprout_phrase_takes_the_last_blocks_reward_turn() -> void:
 	Audio._turn_wait = {}
 	Audio._turn_free_s = -100.0
 	Audio._sting_last = {}
+	if Tunes.director():  # a title screen of a test before this one leaves its song playing
+		Tunes.director().call("_fade_all", 0.0)
+	Audio.tunes_hush(false)
 	Audio.music_sting("hex_clean")
 	assert_eq(Audio._turn_wait.get("sting"), "hex_clean")
 	show._restored_beat(0)

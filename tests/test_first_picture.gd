@@ -30,6 +30,26 @@ func test_the_early_files_are_what_the_first_world_loads() -> void:
 	assert_eq(FirstPicture._files(), OrbitPreload.first_files(), "run tools/first_start/files.gd")
 
 
+func test_the_scripts_load_on_a_plain_thread() -> void:
+	# On Godot's workers two loaders could wait for each other for good: the game stayed on the picture.
+	var code := ""
+	for line: String in FileAccess.get_file_as_string(PATH).split("\n"):
+		code += line.get_slice("#", 0) + "\n"
+	assert_eq(code.count("load_threaded_request("), 1, "only the empty file goes that way")
+	assert_true(code.contains("load_threaded_request(NOTHING"))
+	assert_true(code.contains("thread.start(_load_all"))
+	for path: String in FirstPicture.SCENE_SCRIPTS:
+		assert_true(ResourceLoader.exists(path), path)
+	assert_eq(ResourceLoader.get_dependencies(FirstPicture.NOTHING).size(), 0, "it names no script")
+
+
+func test_a_stuck_loader_starts_the_game_again_once() -> void:
+	var args := FirstPicture.again_args(PackedStringArray(["--fullscreen"]), PackedStringArray(["--orbit"]))
+	assert_eq(args.slice(-4), PackedStringArray(["--fullscreen", "--", "--orbit", "--no-first-picture"]))
+	assert_eq(args[0], "--path", "from source it needs its folder")
+	assert_string_contains(FileAccess.get_file_as_string(PATH), "\"--no-first-picture\" in OS.get_cmdline_user_args()", "the second one goes the plain way")
+
+
 func test_only_a_players_window_stops_at_once() -> void:
 	var none := PackedStringArray()
 	assert_true(FirstPicture.quick_exit("windows", none, none, false))
