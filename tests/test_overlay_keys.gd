@@ -370,6 +370,27 @@ func test_the_tabs_fit_every_window_and_language() -> void:
 	await get_tree().process_frame
 
 
+func test_the_map_stays_shut_in_a_flight() -> void:
+	await _close_all()
+	var so: SliceOrbit = _so()
+	if so.sites == null or so.sites.hop == null:
+		pass_test("no rocket on this globe")
+		return
+	so.sites.hop.flying = true
+	so.layers.open_survey()
+	assert_false(so.layers.survey.is_open, "no map while the ship flies")
+	so.sites.hop.flying = false
+	await _close_all()
+	_world.set("launching", true)
+	so.layers.open_survey()
+	assert_false(so.layers.survey.is_open, "nor at the launch home")
+	_world.set("launching", false)
+	await _close_all()
+	so.layers.open_survey()
+	assert_true(so.layers.survey.is_open, "on the ground it opens")
+	await _close_all()
+
+
 func test_junos_button_does_nothing_under_the_rocket_list() -> void:
 	await _close_all()
 	var so: SliceOrbit = _so()
