@@ -3382,6 +3382,489 @@ msgstr "「%s」のバルブを回す"
 msgid "It springs back. Not that one yet."
 msgstr "はね返って戻ってしまった。これはまだみたいだ。"
 
+#: planet/planets/tidewell/wind_board.gd:179
+msgid "%s   listen to the storm warning"
+msgstr "%s   嵐の警報を聞く"
+
+#: planet/planets/tidewell/wind_board.gd:180
+msgid "%s   look at the storm chart"
+msgstr "%s   嵐の海図を見る"
+
+#: planet/planets/tidewell/wind_board.gd:181
+msgid "%s   light the Pan Light and sit out the storm"
+msgstr "%s   塩田の灯りをともして、嵐が過ぎるのを待つ"
+
+#: planet/planets/tidewell/wind_board.gd:182
+msgid "%s   hang up Ruth's lantern"
+msgstr "%s   ルースのランタンを掛ける"
+
+#: planet/planets/tidewell/wind_board.gd:208 data/planets/tidewell/chapters.json:chapters[tw_radio].title
+msgid "The harbour radio"
+msgstr "港の無線"
+
+#: planet/planets/tidewell/wind_board.gd:209
+msgid ""
+"All islands, all islands. Big wind coming in from the sea.\n"
+"\n"
+"Tie down what is loose. Close what bangs. Bring in the chairs.\n"
+"\n"
+"The Pan Light stays lit. Good night, and good luck."
+msgstr ""
+"全島へ、全島へ。海から大風が来ます。\n"
+"\n"
+"動くものは縛ること。鳴るものは閉めること。椅子は中へ入れること。\n"
+"\n"
+"塩田の灯りは消しません。おやすみなさい。幸運を。"
+
+#: planet/planets/tidewell/wind_board_props.gd:283
+msgid "STORM BOARD"
+msgstr "嵐の掲示板"
+
+#: planet/planets/tidewell/wind_board_props.gd:285
+msgid "Storm"
+msgstr "嵐"
+
+#: planet/planets/tidewell/wind_board_props.gd:286
+msgid "Fair"
+msgstr "晴れ"
+
+#: planet/planets/tidewell/wind_chair.gd:56
+msgid "%s   pick up Grandad's chair"
+msgstr "%s   おじいちゃんの椅子を持ち上げる"
+
+#: planet/planets/tidewell/wind_chair.gd:122
+msgid "%s   set the chair down out of the wind"
+msgstr "%s   風の当たらない所に椅子を置く"
+
+#: planet/planets/tidewell/wind_chart.gd:61
+msgid "two boats"
+msgstr "ボート2そう"
+
+#: planet/planets/tidewell/wind_chart.gd:62
+msgid "two hoppers"
+msgstr "ホッパー2台"
+
+#: planet/planets/tidewell/wind_chart.gd:63
+msgid "two loads of freight"
+msgstr "貨物2山"
+
+#: planet/planets/tidewell/wind_chart.gd:64
+msgid "two lamps"
+msgstr "ランプ2つ"
+
+#: planet/planets/tidewell/wind_chart.gd:65
+msgid "four lamps"
+msgstr "ランプ4つ"
+
+#: planet/planets/tidewell/wind_chart.gd:66
+msgid "six lamps"
+msgstr "ランプ6つ"
+
+#: planet/planets/tidewell/wind_chart.gd:67
+msgid "two shutters"
+msgstr "よろい戸2枚"
+
+#: planet/planets/tidewell/wind_chart.gd:68
+msgid "four shutters"
+msgstr "よろい戸4枚"
+
+#: planet/planets/tidewell/wind_chart.gd:69
+msgid "five shutters"
+msgstr "よろい戸5枚"
+
+#: planet/planets/tidewell/wind_chart.gd:70
+msgid "Grandad's chair"
+msgstr "おじいちゃんの椅子"
+
+#: planet/planets/tidewell/wind_chart.gd:84
+msgid "Sheltered"
+msgstr "風が当たりにくい"
+
+#: planet/planets/tidewell/wind_chart.gd:84
+msgid "Breezy"
+msgstr "少し風が強い"
+
+#: planet/planets/tidewell/wind_chart.gd:84
+msgid "Wide open"
+msgstr "吹きさらし"
+
+#: planet/planets/tidewell/wind_chart.gd:154
+msgid "STORM CHART"
+msgstr "嵐の海図"
+
+#: planet/planets/tidewell/wind_chart.gd:162
+msgid "Which island do we make ready next?"
+msgstr "次はどの島の備えをする？"
+
+#: planet/planets/tidewell/wind_chart.gd:181
+msgid "Open islands are easier while the wind is still low."
+msgstr "吹きさらしの島は、風が弱いうちのほうが楽だよ。"
+
+#: planet/planets/tidewell/wind_chart.gd:182
+msgid "{ui_accept}  choose     {ui_cancel}  close"
+msgstr "{ui_accept}  決定     {ui_cancel}  閉じる"
+
+#: planet/planets/tidewell/wind_chart.gd:220
+msgid "%d of %d ready"
+msgstr "%d / %d 準備完了"
+
+#: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:334
+msgid "Ready"
+msgstr "準備完了"
+
+#: planet/planets/tidewell/wind_flame.gd:89
+msgid "%s   take a flame from the hearth"
+msgstr "%s   火かごから火をもらう"
+
+#: planet/planets/tidewell/wind_flame.gd:306
+msgid "%s   take a flame from the lamp"
+msgstr "%s   ランプから火をもらう"
+
+#: planet/planets/tidewell/wind_flame.gd:306
+msgid "%s   light the storm lamp"
+msgstr "%s   嵐のランプをともす"
+
+#: planet/planets/tidewell/wind_flame.gd:323
+msgid "A gust blows a bare flame out. Behind a windbreak the air is still. Wait there until it has passed."
+msgstr "突風が吹くと、むき出しの火は消えてしまう。風よけの後ろなら空気は静か。通り過ぎるまで、そこで待とう。"
+
+#: planet/planets/tidewell/wind_rope.gd:201
+msgid "%s   take the rope"
+msgstr "%s   ロープを持つ"
+
+#: planet/planets/tidewell/wind_rope.gd:202
+msgid "%s   pull it tight"
+msgstr "%s   きつく締める"
+
+#: planet/planets/tidewell/wind_rope.gd:202
+msgid "%s   loop the rope round the peg"
+msgstr "%s   杭にロープを掛ける"
+
+#: planet/planets/tidewell/wind_rope.gd:230
+msgid "The rope goes from peg to peg, over the top. The red rag shows the next one."
+msgstr "ロープは杭から杭へ、上を越えて渡す。赤い布が次の杭の目印。"
+
+#: planet/planets/tidewell/wind_rope.gd:261
+msgid "Both boats are tied down. They have waited 300 years. One more night is nothing."
+msgstr "ボートは2そうとも縛った。300年待ったんだ。もう一晩くらい何でもない。"
+
+#: planet/planets/tidewell/wind_rope.gd:261
+msgid "The boat sits still now. The wind will have to look elsewhere."
+msgstr "ボートはもう動かない。風にはよそを当たってもらおう。"
+
+#: planet/planets/tidewell/wind_rope.gd:262
+msgid "Both hoppers are covered. Nothing here will fly."
+msgstr "ホッパーは2台とも覆った。もう何も飛ばない。"
+
+#: planet/planets/tidewell/wind_rope.gd:262
+msgid "The tarpaulin lies flat. The ore stays where it is."
+msgstr "シートはぴんと張った。鉱石はそのまま。"
+
+#: planet/planets/tidewell/wind_rope.gd:263
+msgid "All the freight is tied down. The ferry people would have signed for it."
+msgstr "貨物は全部縛った。渡し船の人たちも、受け取りにサインしてくれただろう。"
+
+#: planet/planets/tidewell/wind_rope.gd:263
+msgid "The crates stand still. Whatever is in them is safe."
+msgstr "木箱はもう動かない。中身が何でも、これで安全。"
+
+#: planet/planets/tidewell/wind_shutters.gd:127
+msgid "%s   latch the shutter"
+msgstr "%s   よろい戸に掛け金を掛ける"
+
+#: planet/planets/tidewell/wind_watch.gd:124
+msgid "The tide is over the flats. From up here it is all sea."
+msgstr "潮が浅瀬をおおっている。ここから見ると、全部が海だ。"
+
+#: planet/planets/tidewell/wind_watch.gd:125
+msgid "Anyone who is still out there will look for this light. You turn it, Lumi. I will listen."
+msgstr "まだ外にいる誰かは、この灯りを探すはずだよ。きみが回して、Lumi。僕は耳をすませる。"
+
+#: planet/planets/tidewell/wind_watch.gd:128
+msgid "Still blowing. Somebody is still out there."
+msgstr "まだ吹いてる。外にまだ誰かいるよ。"
+
+#: planet/planets/tidewell/wind_watch.gd:163
+msgid "Further left."
+msgstr "もっと左。"
+
+#: planet/planets/tidewell/wind_watch.gd:163
+msgid "Further right."
+msgstr "もっと右。"
+
+#: planet/planets/tidewell/wind_watch.gd:163
+msgid "You are nearly on them."
+msgstr "もう少しで届くよ。"
+
+#: planet/planets/tidewell/wind_watch.gd:172
+msgid "They are waiting for the light. There is no hurry."
+msgstr "みんな灯りを待ってる。急がなくていいよ。"
+
+#: planet/planets/tidewell/wind_watch.gd:188
+msgid "Ruth's log: \"Counted the lights this evening. Eleven boats, all in. I counted twice, because I like the number.\""
+msgstr "ルースの日誌：「今夜も灯りを数えた。船は11そう、全部帰った。2回数えた。この数が好きだから。」"
+
+#: planet/planets/tidewell/wind_watch.gd:189
+msgid "Ruth's log: \"Bad night. Ten in by one o'clock. The eleventh wanted to finish his soup first.\""
+msgstr "ルースの日誌：「ひどい夜。1時までに10そう。11そう目は、先にスープを飲み終えたかったそうだ。」"
+
+#: planet/planets/tidewell/wind_watch.gd:190
+msgid "Ruth's log: \"They ask why I sit up. I ask them who else would count.\""
+msgstr "ルースの日誌：「なぜ起きているのかと聞かれる。ほかに誰が数えるのかと聞き返す。」"
+
+#: planet/planets/tidewell/wind_watch.gd:201
+msgid "Lower the light a moment. Look at the horizon."
+msgstr "少し灯りを下げて。水平線を見てごらん。"
+
+#: planet/planets/tidewell/wind_watch.gd:211
+msgid "Those are the islands you made ready. Every lamp is still burning."
+msgstr "きみが備えをした島だよ。どのランプもまだ燃えてる。"
+
+#: planet/planets/tidewell/wind_watch.gd:214
+msgid "And one more. The Far Light is with us tonight."
+msgstr "それから、もう1つ。今夜は沖の灯りも一緒だ。"
+
+#: planet/planets/tidewell/wind_watch.gd:230
+msgid "The wind is going round. That was the worst of it."
+msgstr "風向きが変わってきた。いちばんひどいところは過ぎたよ。"
+
+#: planet/planets/tidewell/wind_watch.gd:234
+msgid "Ruth's log: \"Morning. All in. I am going to bed.\""
+msgstr "ルースの日誌：「朝。全員帰った。もう寝る。」"
+
+#: planet/planets/tidewell/wind_watch.gd:271
+msgid "Listen. Terns, somewhere to the left."
+msgstr "聞こえる？アジサシだ。左のほう。"
+
+#: planet/planets/tidewell/wind_watch.gd:271
+msgid "Listen. Terns, somewhere to the right."
+msgstr "聞こえる？アジサシだ。右のほう。"
+
+#: planet/planets/tidewell/wind_watch.gd:271
+msgid "Listen. Terns, straight ahead."
+msgstr "聞こえる？アジサシだ。まっすぐ前。"
+
+#: planet/planets/tidewell/wind_watch.gd:272
+msgid "They see it. Keep the light on them and they will follow it in."
+msgstr "気づいたよ。灯りを当てていれば、たどって帰ってくる。"
+
+#: planet/planets/tidewell/wind_watch.gd:273
+msgid "Eight terns on the railing. They do not look grateful. Terns never do."
+msgstr "手すりにアジサシが8羽。感謝している顔じゃない。アジサシはいつもそうだ。"
+
+#: planet/planets/tidewell/wind_watch.gd:275
+msgid "A small lamp, far to the left. That is no star."
+msgstr "小さな灯りが、ずっと左に。あれは星じゃない。"
+
+#: planet/planets/tidewell/wind_watch.gd:275
+msgid "A small lamp, far to the right. That is no star."
+msgstr "小さな灯りが、ずっと右に。あれは星じゃない。"
+
+#: planet/planets/tidewell/wind_watch.gd:275
+msgid "A small lamp, straight ahead. That is no star."
+msgstr "小さな灯りが、まっすぐ前に。あれは星じゃない。"
+
+#: planet/planets/tidewell/wind_watch.gd:276
+msgid "Two Skimmers on a raft. They were told to be home by four."
+msgstr "いかだにSkimmerが2台。4時までに帰る約束だったのに。"
+
+#: planet/planets/tidewell/wind_watch.gd:277
+msgid "The raft is in. Both of them say this was the plan."
+msgstr "いかだが着いたよ。2台とも、予定どおりだと言ってる。"
+
+#: planet/planets/tidewell/wind_watch.gd:279
+msgid "Something is breathing, to the left. Slow, and very large."
+msgstr "何かが息をしてる。左だ。ゆっくりで、とても大きい。"
+
+#: planet/planets/tidewell/wind_watch.gd:279
+msgid "Something is breathing, to the right. Slow, and very large."
+msgstr "何かが息をしてる。右だ。ゆっくりで、とても大きい。"
+
+#: planet/planets/tidewell/wind_watch.gd:279
+msgid "Something is breathing, straight ahead. Slow, and very large."
+msgstr "何かが息をしてる。まっすぐ前だ。ゆっくりで、とても大きい。"
+
+#: planet/planets/tidewell/wind_watch.gd:280
+msgid "A mother and her calf. The calf follows the light, and she follows the calf."
+msgstr "お母さんと子どもだ。子どもは灯りを追って、お母さんは子どもを追ってる。"
+
+#: planet/planets/tidewell/wind_watch.gd:281
+msgid "They will rest here, out of the wind. Bram once said it was a rock. It was not a rock."
+msgstr "ここなら風をよけて休める。ブラムは前に、岩だと言っていた。岩じゃなかった。"
+
+#: planet/planets/tidewell/wind_watch.gd:283
+msgid "Wait. Very far out, to the left. Something is blinking."
+msgstr "待って。ずっと遠く、左のほう。何かが点滅してる。"
+
+#: planet/planets/tidewell/wind_watch.gd:283
+msgid "Wait. Very far out, to the right. Something is blinking."
+msgstr "待って。ずっと遠く、右のほう。何かが点滅してる。"
+
+#: planet/planets/tidewell/wind_watch.gd:283
+msgid "Wait. Very far out, straight ahead. Something is blinking."
+msgstr "待って。ずっと遠く、まっすぐ前。何かが点滅してる。"
+
+#: planet/planets/tidewell/wind_watch.gd:284
+msgid "It answers us. Three short. That is the mail boat's lantern."
+msgstr "返事をしてる。短く3回。郵便船のランタンだ。"
+
+#: planet/planets/tidewell/wind_watch.gd:285
+msgid "She slipped her rope, and there is nobody aboard. Olga's lantern still answers this light. She came home by it."
+msgstr "もやい綱がほどけて、誰も乗っていない。オルガのランタンは、今でもこの灯りに返事をするんだ。それで帰ってこられた。"
+
+#: planet/planets/tidewell/wind_watch.gd:330
+msgid "Keep the light on them"
+msgstr "灯りを当て続けよう"
+
+#: planet/planets/tidewell/wind_watch.gd:332
+msgid "turn the light"
+msgstr "灯りを回す"
+
+#: planet/planets/tidewell/wind_words.gd:13
+msgid "%s   set the crate upright"
+msgstr "%s   木箱を起こす"
+
+#: planet/planets/tidewell/wind_words.gd:14
+msgid "%s   pick up the toy boat"
+msgstr "%s   おもちゃの船を拾う"
+
+#: planet/planets/tidewell/wind_words.gd:15
+msgid "%s   pull the boots out"
+msgstr "%s   長靴を引き抜く"
+
+#: planet/planets/tidewell/wind_words.gd:16
+msgid "%s   look under the cup"
+msgstr "%s   カップの下を見る"
+
+#: planet/planets/tidewell/wind_words.gd:17
+msgid "%s   unwrap the packet"
+msgstr "%s   包みを開ける"
+
+#: planet/planets/tidewell/wind_words.gd:18
+msgid "%s   lift the lantern out"
+msgstr "%s   ランタンを取り出す"
+
+#: planet/planets/tidewell/wind_words.gd:25
+msgid "F R E I G H T   N O T E"
+msgstr "貨 物 伝 票"
+
+#: planet/planets/tidewell/wind_words.gd:25
+msgid "One crate of tea"
+msgstr "お茶 1箱"
+
+#: planet/planets/tidewell/wind_words.gd:26
+msgid ""
+"To: the night shift, Ore Barge\n"
+"From: Olga, mail boat\n"
+"\n"
+"You still have my teapot. You may as well have something to put in it.\n"
+"\n"
+"Keep dry."
+msgstr ""
+"宛先：鉱石運搬船 夜勤のみなさん\n"
+"差出人：郵便船 オルガ\n"
+"\n"
+"私のティーポット、まだそちらにありますね。それなら、中に入れるものも持っていてください。\n"
+"\n"
+"ぬらさないように。"
+
+#: planet/planets/tidewell/wind_words.gd:28
+msgid "A   L E T T E R"
+msgstr "手 紙"
+
+#: planet/planets/tidewell/wind_words.gd:28
+msgid "Rolled up in the bow"
+msgstr "船首に巻いて入っていた紙"
+
+#: planet/planets/tidewell/wind_words.gd:29
+msgid ""
+"Dear sea,\n"
+"\n"
+"this is my boat. Her name is Ruth, like the lady at the light. Aunt Tilde says we cannot take everything with us, so she is going on ahead.\n"
+"\n"
+"Please be careful with her. The sail is our second best towel.\n"
+"\n"
+"If somebody finds her, put her back in the water. She is not finished yet.\n"
+"\n"
+"Pim"
+msgstr ""
+"海さんへ\n"
+"\n"
+"これはわたしの船です。名前はルース。灯台の人と同じです。ティルデおばさんが、ぜんぶは持っていけないって言うから、この船は先に行きます。\n"
+"\n"
+"やさしくしてあげてください。帆は、うちで2番目にいいタオルです。\n"
+"\n"
+"だれかが見つけたら、海にもどしてあげてください。まだとちゅうなんです。\n"
+"\n"
+"Pim"
+
+#: planet/planets/tidewell/wind_words.gd:31
+msgid "L O G   B O O K"
+msgstr "灯 台 日 誌"
+
+#: planet/planets/tidewell/wind_words.gd:31
+msgid "Pan Light, the last pages"
+msgstr "塩田の灯り、最後のページ"
+
+#: planet/planets/tidewell/wind_words.gd:32
+msgid ""
+"Monday. Forty-one lights across the water. I count them every evening. It is not in my orders.\n"
+"\n"
+"Thursday. Nineteen. They are packing.\n"
+"\n"
+"Friday. Fog. The ferry did not get far. I talked to the small boats all night. By morning everybody had been counted twice.\n"
+"\n"
+"Saturday. One light. It is mine.\n"
+"\n"
+"Friday again. A very calm sea. Olga has come for me with the mail boat. She says nobody stays behind, and that this includes me.\n"
+"\n"
+"I have turned the lamp to face the harbour and left it lit. My own lantern goes on the last buoy, with this book. Whoever is home first can bring it in.\n"
+"\n"
+"Ruth"
+msgstr ""
+"月曜。海の向こうに灯りが41。毎晩数えている。命令には書かれていない。\n"
+"\n"
+"木曜。19。みんな荷造りをしている。\n"
+"\n"
+"金曜。霧。渡し船は遠くまで行けなかった。ひと晩じゅう、小さな船たちと話した。朝には、全員を2回ずつ数え終えていた。\n"
+"\n"
+"土曜。灯りは1つ。私のだ。\n"
+"\n"
+"また金曜。とても静かな海。オルガが郵便船で迎えに来た。誰も置いていかない、それにはあなたも入っている、と言う。\n"
+"\n"
+"ランプを港に向けて、ともしたままにした。私のランタンは、この日誌と一緒に最後のブイに掛けておく。最初に帰ってきた人が、持って入ってくれればいい。\n"
+"\n"
+"ルース"
+
+#: planet/planets/tidewell/wind_words.gd:39
+msgid "Three hundred years at sea, and the tea is still dry."
+msgstr "海の上で300年。それでもお茶は乾いたまま。"
+
+#: planet/planets/tidewell/wind_words.gd:40
+msgid "Pim's boat is on her way again."
+msgstr "Pimの船が、また旅に出た。"
+
+#: planet/planets/tidewell/wind_words.gd:41
+msgid "Two boots, both of them left. The right ones are still anyone's guess."
+msgstr "長靴が2つ、どちらも左。右のほうは、今も誰にもわからない。"
+
+#: planet/planets/tidewell/wind_words.gd:42
+msgid "Somebody was living in it. The cup stays. The tenant is going home."
+msgstr "誰かが住んでいた。カップは残る。住人はおうちへ帰る。"
+
+#: planet/planets/tidewell/wind_words.gd:43
+msgid "Ruth got home. One more thing is out there."
+msgstr "ルースは帰れたんだ。外には、あと1つ残ってる。"
+
+#: planet/planets/tidewell/wind_words.gd:44
+msgid "Scratched into its foot: RUTH, PAN LIGHT. PLEASE LEAVE IT ON."
+msgstr "台座に刻んである：「ルース 塩田の灯り。消さないでください。」"
+
+#: planet/planets/tidewell/wind_words.gd:48
+msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
+msgstr "ルースのランタンが帰ってきて、灯りがついた。海の上からも見える。"
+
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
 msgstr "ゴミ箱"
@@ -8251,10 +8734,6 @@ msgstr "組み立て時間"
 #: ui/bench_bots.gd:364
 msgid "%s is ready."
 msgstr "%sの準備ができたよ。"
-
-#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:334
-msgid "Ready"
-msgstr "準備完了"
 
 #: ui/bench_bots.gd:369
 msgid "Crew full · Refund order"
@@ -32603,10 +33082,6 @@ msgstr "ある夕方、温泉に雪が降った。誰の記憶にもない、初
 msgid "They thought it was a gift. It was the heat, leaving."
 msgstr "みんな、贈り物だと思ったんだ。ほんとうは、熱が去っていくところだった。"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_radio].title
-msgid "The harbour radio"
-msgstr "港の無線"
-
 #: data/planets/tidewell/chapters.json:chapters[tw_radio].line
 msgid "The call came from this harbour. Start by the pad."
 msgstr "呼びかけはこの港から来ていた。着陸パッドのそばから始めよう。"
@@ -32770,6 +33245,18 @@ msgstr "残る島はあと一つ。海図はそこで終わり、最後の灯り
 #: data/planets/tidewell/chapters.json:chapters[tw_far].done
 msgid "The Far Light is shining. Now the whole sea can find its way home."
 msgstr "沖の灯りが輝いている。これで海のみんなが、家に帰る道を見つけられる。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_wind].title
+msgid "The big wind"
+msgstr "大風"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_wind].line
+msgid "There is weather coming. The islands have been through it before."
+msgstr "天気が荒れてくるよ。島にとっては、初めてのことじゃない。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_wind].done
+msgid "The big wind has passed, and Ruth's lantern hangs at the Pan Light."
+msgstr "大風は過ぎて、ルースのランタンが塩田の灯りに掛かっている。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
 msgid "The tide comes in"
@@ -33658,6 +34145,146 @@ msgstr "鐘と名簿を、フェリーの渡し場へ持って帰ろう。"
 #: data/planets/tidewell/route.json:objectives[tw_lost_home].lines
 msgid "Four hundred and twelve people, and every name has a tick beside it. I have read it three times. Take her bell home, Lumi."
 msgstr "412人。どの名前の横にも、ちゃんと印がついている。3回読んだよ。あの船の鐘を、家に連れて帰ってあげて、Lumi。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].text
+msgid "Hear the storm warning at the Pan Light"
+msgstr "塩田の灯りで嵐の警報を聞こう"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].short
+msgid "Storm warning"
+msgstr "嵐の警報"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].desc
+msgid "The radio plays a different call. The storm board stands at the foot of the light at your first base."
+msgstr "無線からいつもと違う合図が流れている。嵐の掲示板は、最初の拠点の灯りの足もとにあるよ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].lines
+msgid "The harbour radio has changed its song, Lumi. This one is short, and it repeats. I looked it up. It means: big wind."
+msgstr "港の無線の曲が変わったよ、Lumi。今度のは短くて、くり返してる。調べてみた。意味は「大風」だ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].text
+msgid "Make a first island ready for the storm"
+msgstr "1つ目の島の嵐の備えをしよう"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].short
+msgid "The first island"
+msgstr "1つ目の島"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].desc
+msgid "Fly to the island you picked on the storm chart. Follow the marker and make everything fast."
+msgstr "嵐の海図で選んだ島へ飛ぼう。目印をたどって、全部しっかり固定しよう。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].lines
+msgid "The storm is still far out, and it is in no hurry. You choose where to begin. The open islands feel it first."
+msgstr "嵐はまだ遠くて、急いでもいない。どこから始めるかは、きみが決めて。吹きさらしの島が、最初に風を受ける。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].text
+msgid "Make a second island ready"
+msgstr "2つ目の島の備えをしよう"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].short
+msgid "The second island"
+msgstr "2つ目の島"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].desc
+msgid "The storm board at the Pan Light shows which islands are waiting. Any order will do."
+msgstr "塩田の灯りの嵐の掲示板で、まだ待っている島がわかる。順番はどうでもいいよ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].lines
+msgid "One island ready. The wind has noticed us. It is only saying hello for now."
+msgstr "1つ目の島は準備できた。風がこっちに気づいたよ。今はまだ、あいさつだけ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].text
+msgid "Make a third island ready"
+msgstr "3つ目の島の備えをしよう"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].short
+msgid "The third island"
+msgstr "3つ目の島"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].desc data/planets/tidewell/route.json:objectives[tw_wind_4].desc
+msgid "Fly to the next island and make everything fast."
+msgstr "次の島へ飛んで、全部しっかり固定しよう。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].lines
+msgid "I can see it from up here. It is very large and very slow, like a thought somebody is still having."
+msgstr "ここから見えるよ。とても大きくて、とてもゆっくりだ。誰かがまだ考えている途中の、考えごとみたいに。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_4].text
+msgid "Make a fourth island ready"
+msgstr "4つ目の島の備えをしよう"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_4].short
+msgid "The fourth island"
+msgstr "4つ目の島"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_4].lines
+msgid "The gulls have all sat down. They always know. Two islands left."
+msgstr "カモメがみんな座りこんだ。いつもわかるんだ。あと2つ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].text
+msgid "Make the last island ready"
+msgstr "最後の島の備えをしよう"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].short
+msgid "The last island"
+msgstr "最後の島"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].desc
+msgid "One more. Then go home to the Pan Light."
+msgstr "あと1つ。それから塩田の灯りへ帰ろう。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].lines
+msgid "One left, Lumi. After that there is nothing more to do, and that is the hard part."
+msgstr "あと1つだよ、Lumi。そのあとは、もうできることがない。そこがいちばん大変なんだ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].text
+msgid "Sit out the storm at the Pan Light"
+msgstr "塩田の灯りで嵐が過ぎるのを待とう"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].short
+msgid "The night at the light"
+msgstr "灯りのそばの夜"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].desc
+msgid "Light the lamp from the storm board at its foot. Everything you made fast will hold."
+msgstr "灯りの足もとにある嵐の掲示板で、ランプをともそう。固定したものは、全部もちこたえる。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].lines
+msgid "Everything is tied down. In Pim's letter Ruth stayed at the light. On nights like this one, I think I know why."
+msgstr "全部縛ったね。Pimの手紙では、ルースは灯台に残った。こんな夜には、その理由がわかる気がする。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].text
+msgid "Look for what the sea washed up"
+msgstr "海が打ち上げたものを探そう"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].short
+msgid "After the storm"
+msgstr "嵐のあと"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].desc
+msgid "The storm took nothing. It left a few things on the beach. Look where the gulls circle."
+msgstr "嵐は何も持っていかなかった。浜にいくつか置いていったよ。カモメが輪をかいている所を見てみよう。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].lines
+msgid "Good morning. Count the islands, Lumi. I did. They are all still there. The sea has brought something back, too."
+msgstr "おはよう。島を数えてごらん、Lumi。僕は数えた。全部ちゃんとある。それに、海が何かを返してくれたよ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].text
+msgid "Hang Ruth's lantern at the Pan Light"
+msgstr "ルースのランタンを塩田の灯りに掛けよう"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].short
+msgid "Ruth's lantern"
+msgstr "ルースのランタン"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].desc
+msgid "It belongs on the hook of the storm board, at the foot of the light."
+msgstr "灯りの足もと、嵐の掲示板のフックが、このランタンの場所だよ。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].lines
+msgid "So it was hers. It has been out there all this time. Take it home to the light, Lumi."
+msgstr "じゃあ、ルースのだったんだ。ずっと外にあったんだね。灯りのところへ連れて帰ってあげて、Lumi。"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"

@@ -3379,6 +3379,489 @@ msgstr "[ţûŕñ ţĥé vàļvé ŵîţĥ ţĥé %s ~~~~~~]"
 msgid "It springs back. Not that one yet."
 msgstr "[Îţ šþŕîñĝš bàçķ. Ñôţ ţĥàţ ôñé ýéţ. ~~~~~~~~~]"
 
+#: planet/planets/tidewell/wind_board.gd:179
+msgid "%s   listen to the storm warning"
+msgstr "[%s   ļîšţéñ ţô ţĥé šţôŕm ŵàŕñîñĝ ~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_board.gd:180
+msgid "%s   look at the storm chart"
+msgstr "[%s   ļôôķ àţ ţĥé šţôŕm çĥàŕţ ~~~~~~~]"
+
+#: planet/planets/tidewell/wind_board.gd:181
+msgid "%s   light the Pan Light and sit out the storm"
+msgstr "[%s   ļîĝĥţ ţĥé Þàñ Ļîĝĥţ àñð šîţ ôûţ ţĥé šţôŕm ~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_board.gd:182
+msgid "%s   hang up Ruth's lantern"
+msgstr "[%s   ĥàñĝ ûþ Ŕûţĥ'š ļàñţéŕñ ~~~~~~]"
+
+#: planet/planets/tidewell/wind_board.gd:208 data/planets/tidewell/chapters.json:chapters[tw_radio].title
+msgid "The harbour radio"
+msgstr "[Ţĥé ĥàŕbôûŕ ŕàðîô ~~~]"
+
+#: planet/planets/tidewell/wind_board.gd:209
+msgid ""
+"All islands, all islands. Big wind coming in from the sea.\n"
+"\n"
+"Tie down what is loose. Close what bangs. Bring in the chairs.\n"
+"\n"
+"The Pan Light stays lit. Good night, and good luck."
+msgstr ""
+"[Àļļ îšļàñðš, àļļ îšļàñðš. Bîĝ ŵîñð çômîñĝ îñ ƒŕôm ţĥé šéà.\n"
+"\n"
+"Ţîé ðôŵñ ŵĥàţ îš ļôôšé. Çļôšé ŵĥàţ bàñĝš. Bŕîñĝ îñ ţĥé çĥàîŕš.\n"
+"\n"
+"Ţĥé Þàñ Ļîĝĥţ šţàýš ļîţ. Ĝôôð ñîĝĥţ, àñð ĝôôð ļûçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_board_props.gd:283
+msgid "STORM BOARD"
+msgstr "[ŠŢÔŔM BÔÀŔÐ ~]"
+
+#: planet/planets/tidewell/wind_board_props.gd:285
+msgid "Storm"
+msgstr "[Šţôŕm ~]"
+
+#: planet/planets/tidewell/wind_board_props.gd:286
+msgid "Fair"
+msgstr "[Fàîŕ ~]"
+
+#: planet/planets/tidewell/wind_chair.gd:56
+msgid "%s   pick up Grandad's chair"
+msgstr "[%s   þîçķ ûþ Ĝŕàñðàð'š çĥàîŕ ~~~~~~~]"
+
+#: planet/planets/tidewell/wind_chair.gd:122
+msgid "%s   set the chair down out of the wind"
+msgstr "[%s   šéţ ţĥé çĥàîŕ ðôŵñ ôûţ ôƒ ţĥé ŵîñð ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_chart.gd:61
+msgid "two boats"
+msgstr "[ţŵô bôàţš ~]"
+
+#: planet/planets/tidewell/wind_chart.gd:62
+msgid "two hoppers"
+msgstr "[ţŵô ĥôþþéŕš ~]"
+
+#: planet/planets/tidewell/wind_chart.gd:63
+msgid "two loads of freight"
+msgstr "[ţŵô ļôàðš ôƒ ƒŕéîĝĥţ ~~~~]"
+
+#: planet/planets/tidewell/wind_chart.gd:64
+msgid "two lamps"
+msgstr "[ţŵô ļàmþš ~]"
+
+#: planet/planets/tidewell/wind_chart.gd:65
+msgid "four lamps"
+msgstr "[ƒôûŕ ļàmþš ~]"
+
+#: planet/planets/tidewell/wind_chart.gd:66
+msgid "six lamps"
+msgstr "[šîx ļàmþš ~]"
+
+#: planet/planets/tidewell/wind_chart.gd:67
+msgid "two shutters"
+msgstr "[ţŵô šĥûţţéŕš ~]"
+
+#: planet/planets/tidewell/wind_chart.gd:68
+msgid "four shutters"
+msgstr "[ƒôûŕ šĥûţţéŕš ~~]"
+
+#: planet/planets/tidewell/wind_chart.gd:69
+msgid "five shutters"
+msgstr "[ƒîvé šĥûţţéŕš ~~]"
+
+#: planet/planets/tidewell/wind_chart.gd:70
+msgid "Grandad's chair"
+msgstr "[Ĝŕàñðàð'š çĥàîŕ ~~]"
+
+#: planet/planets/tidewell/wind_chart.gd:84
+msgid "Sheltered"
+msgstr "[Šĥéļţéŕéð ~]"
+
+#: planet/planets/tidewell/wind_chart.gd:84
+msgid "Breezy"
+msgstr "[Bŕééžý ~]"
+
+#: planet/planets/tidewell/wind_chart.gd:84
+msgid "Wide open"
+msgstr "[Ŵîðé ôþéñ ~]"
+
+#: planet/planets/tidewell/wind_chart.gd:154
+msgid "STORM CHART"
+msgstr "[ŠŢÔŔM ÇĤÀŔŢ ~]"
+
+#: planet/planets/tidewell/wind_chart.gd:162
+msgid "Which island do we make ready next?"
+msgstr "[Ŵĥîçĥ îšļàñð ðô ŵé màķé ŕéàðý ñéxţ? ~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_chart.gd:181
+msgid "Open islands are easier while the wind is still low."
+msgstr "[Ôþéñ îšļàñðš àŕé éàšîéŕ ŵĥîļé ţĥé ŵîñð îš šţîļļ ļôŵ. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_chart.gd:182
+msgid "{ui_accept}  choose     {ui_cancel}  close"
+msgstr "[{ui_accept}  çĥôôšé     {ui_cancel}  çļôšé ~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_chart.gd:220
+msgid "%d of %d ready"
+msgstr "[%d ôƒ %d ŕéàðý ~~]"
+
+#: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:334
+msgid "Ready"
+msgstr "[Ŕéàðý ~]"
+
+#: planet/planets/tidewell/wind_flame.gd:89
+msgid "%s   take a flame from the hearth"
+msgstr "[%s   ţàķé à ƒļàmé ƒŕôm ţĥé ĥéàŕţĥ ~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_flame.gd:306
+msgid "%s   take a flame from the lamp"
+msgstr "[%s   ţàķé à ƒļàmé ƒŕôm ţĥé ļàmþ ~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_flame.gd:306
+msgid "%s   light the storm lamp"
+msgstr "[%s   ļîĝĥţ ţĥé šţôŕm ļàmþ ~~~~~~]"
+
+#: planet/planets/tidewell/wind_flame.gd:323
+msgid "A gust blows a bare flame out. Behind a windbreak the air is still. Wait there until it has passed."
+msgstr "[À ĝûšţ bļôŵš à bàŕé ƒļàmé ôûţ. Béĥîñð à ŵîñðbŕéàķ ţĥé àîŕ îš šţîļļ. Ŵàîţ ţĥéŕé ûñţîļ îţ ĥàš þàššéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_rope.gd:201
+msgid "%s   take the rope"
+msgstr "[%s   ţàķé ţĥé ŕôþé ~~~]"
+
+#: planet/planets/tidewell/wind_rope.gd:202
+msgid "%s   pull it tight"
+msgstr "[%s   þûļļ îţ ţîĝĥţ ~~~]"
+
+#: planet/planets/tidewell/wind_rope.gd:202
+msgid "%s   loop the rope round the peg"
+msgstr "[%s   ļôôþ ţĥé ŕôþé ŕôûñð ţĥé þéĝ ~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_rope.gd:230
+msgid "The rope goes from peg to peg, over the top. The red rag shows the next one."
+msgstr "[Ţĥé ŕôþé ĝôéš ƒŕôm þéĝ ţô þéĝ, ôvéŕ ţĥé ţôþ. Ţĥé ŕéð ŕàĝ šĥôŵš ţĥé ñéxţ ôñé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_rope.gd:261
+msgid "Both boats are tied down. They have waited 300 years. One more night is nothing."
+msgstr "[Bôţĥ bôàţš àŕé ţîéð ðôŵñ. Ţĥéý ĥàvé ŵàîţéð 300 ýéàŕš. Ôñé môŕé ñîĝĥţ îš ñôţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_rope.gd:261
+msgid "The boat sits still now. The wind will have to look elsewhere."
+msgstr "[Ţĥé bôàţ šîţš šţîļļ ñôŵ. Ţĥé ŵîñð ŵîļļ ĥàvé ţô ļôôķ éļšéŵĥéŕé. ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_rope.gd:262
+msgid "Both hoppers are covered. Nothing here will fly."
+msgstr "[Bôţĥ ĥôþþéŕš àŕé çôvéŕéð. Ñôţĥîñĝ ĥéŕé ŵîļļ ƒļý. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_rope.gd:262
+msgid "The tarpaulin lies flat. The ore stays where it is."
+msgstr "[Ţĥé ţàŕþàûļîñ ļîéš ƒļàţ. Ţĥé ôŕé šţàýš ŵĥéŕé îţ îš. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_rope.gd:263
+msgid "All the freight is tied down. The ferry people would have signed for it."
+msgstr "[Àļļ ţĥé ƒŕéîĝĥţ îš ţîéð ðôŵñ. Ţĥé ƒéŕŕý þéôþļé ŵôûļð ĥàvé šîĝñéð ƒôŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_rope.gd:263
+msgid "The crates stand still. Whatever is in them is safe."
+msgstr "[Ţĥé çŕàţéš šţàñð šţîļļ. Ŵĥàţévéŕ îš îñ ţĥém îš šàƒé. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_shutters.gd:127
+msgid "%s   latch the shutter"
+msgstr "[%s   ļàţçĥ ţĥé šĥûţţéŕ ~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:124
+msgid "The tide is over the flats. From up here it is all sea."
+msgstr "[Ţĥé ţîðé îš ôvéŕ ţĥé ƒļàţš. Fŕôm ûþ ĥéŕé îţ îš àļļ šéà. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:125
+msgid "Anyone who is still out there will look for this light. You turn it, Lumi. I will listen."
+msgstr "[Àñýôñé ŵĥô îš šţîļļ ôûţ ţĥéŕé ŵîļļ ļôôķ ƒôŕ ţĥîš ļîĝĥţ. Ýôû ţûŕñ îţ, Ļûmî. Î ŵîļļ ļîšţéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:128
+msgid "Still blowing. Somebody is still out there."
+msgstr "[Šţîļļ bļôŵîñĝ. Šômébôðý îš šţîļļ ôûţ ţĥéŕé. ~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:163
+msgid "Further left."
+msgstr "[Fûŕţĥéŕ ļéƒţ. ~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:163
+msgid "Further right."
+msgstr "[Fûŕţĥéŕ ŕîĝĥţ. ~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:163
+msgid "You are nearly on them."
+msgstr "[Ýôû àŕé ñéàŕļý ôñ ţĥém. ~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:172
+msgid "They are waiting for the light. There is no hurry."
+msgstr "[Ţĥéý àŕé ŵàîţîñĝ ƒôŕ ţĥé ļîĝĥţ. Ţĥéŕé îš ñô ĥûŕŕý. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:188
+msgid "Ruth's log: \"Counted the lights this evening. Eleven boats, all in. I counted twice, because I like the number.\""
+msgstr "[Ŕûţĥ'š ļôĝ: \"Çôûñţéð ţĥé ļîĝĥţš ţĥîš évéñîñĝ. Éļévéñ bôàţš, àļļ îñ. Î çôûñţéð ţŵîçé, béçàûšé Î ļîķé ţĥé ñûmbéŕ.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:189
+msgid "Ruth's log: \"Bad night. Ten in by one o'clock. The eleventh wanted to finish his soup first.\""
+msgstr "[Ŕûţĥ'š ļôĝ: \"Bàð ñîĝĥţ. Ţéñ îñ bý ôñé ô'çļôçķ. Ţĥé éļévéñţĥ ŵàñţéð ţô ƒîñîšĥ ĥîš šôûþ ƒîŕšţ.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:190
+msgid "Ruth's log: \"They ask why I sit up. I ask them who else would count.\""
+msgstr "[Ŕûţĥ'š ļôĝ: \"Ţĥéý àšķ ŵĥý Î šîţ ûþ. Î àšķ ţĥém ŵĥô éļšé ŵôûļð çôûñţ.\" ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:201
+msgid "Lower the light a moment. Look at the horizon."
+msgstr "[Ļôŵéŕ ţĥé ļîĝĥţ à môméñţ. Ļôôķ àţ ţĥé ĥôŕîžôñ. ~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:211
+msgid "Those are the islands you made ready. Every lamp is still burning."
+msgstr "[Ţĥôšé àŕé ţĥé îšļàñðš ýôû màðé ŕéàðý. Évéŕý ļàmþ îš šţîļļ bûŕñîñĝ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:214
+msgid "And one more. The Far Light is with us tonight."
+msgstr "[Àñð ôñé môŕé. Ţĥé Fàŕ Ļîĝĥţ îš ŵîţĥ ûš ţôñîĝĥţ. ~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:230
+msgid "The wind is going round. That was the worst of it."
+msgstr "[Ţĥé ŵîñð îš ĝôîñĝ ŕôûñð. Ţĥàţ ŵàš ţĥé ŵôŕšţ ôƒ îţ. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:234
+msgid "Ruth's log: \"Morning. All in. I am going to bed.\""
+msgstr "[Ŕûţĥ'š ļôĝ: \"Môŕñîñĝ. Àļļ îñ. Î àm ĝôîñĝ ţô béð.\" ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:271
+msgid "Listen. Terns, somewhere to the left."
+msgstr "[Ļîšţéñ. Ţéŕñš, šôméŵĥéŕé ţô ţĥé ļéƒţ. ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:271
+msgid "Listen. Terns, somewhere to the right."
+msgstr "[Ļîšţéñ. Ţéŕñš, šôméŵĥéŕé ţô ţĥé ŕîĝĥţ. ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:271
+msgid "Listen. Terns, straight ahead."
+msgstr "[Ļîšţéñ. Ţéŕñš, šţŕàîĝĥţ àĥéàð. ~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:272
+msgid "They see it. Keep the light on them and they will follow it in."
+msgstr "[Ţĥéý šéé îţ. Ķééþ ţĥé ļîĝĥţ ôñ ţĥém àñð ţĥéý ŵîļļ ƒôļļôŵ îţ îñ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:273
+msgid "Eight terns on the railing. They do not look grateful. Terns never do."
+msgstr "[Éîĝĥţ ţéŕñš ôñ ţĥé ŕàîļîñĝ. Ţĥéý ðô ñôţ ļôôķ ĝŕàţéƒûļ. Ţéŕñš ñévéŕ ðô. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:275
+msgid "A small lamp, far to the left. That is no star."
+msgstr "[À šmàļļ ļàmþ, ƒàŕ ţô ţĥé ļéƒţ. Ţĥàţ îš ñô šţàŕ. ~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:275
+msgid "A small lamp, far to the right. That is no star."
+msgstr "[À šmàļļ ļàmþ, ƒàŕ ţô ţĥé ŕîĝĥţ. Ţĥàţ îš ñô šţàŕ. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:275
+msgid "A small lamp, straight ahead. That is no star."
+msgstr "[À šmàļļ ļàmþ, šţŕàîĝĥţ àĥéàð. Ţĥàţ îš ñô šţàŕ. ~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:276
+msgid "Two Skimmers on a raft. They were told to be home by four."
+msgstr "[Ţŵô Šķîmméŕš ôñ à ŕàƒţ. Ţĥéý ŵéŕé ţôļð ţô bé ĥômé bý ƒôûŕ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:277
+msgid "The raft is in. Both of them say this was the plan."
+msgstr "[Ţĥé ŕàƒţ îš îñ. Bôţĥ ôƒ ţĥém šàý ţĥîš ŵàš ţĥé þļàñ. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:279
+msgid "Something is breathing, to the left. Slow, and very large."
+msgstr "[Šôméţĥîñĝ îš bŕéàţĥîñĝ, ţô ţĥé ļéƒţ. Šļôŵ, àñð véŕý ļàŕĝé. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:279
+msgid "Something is breathing, to the right. Slow, and very large."
+msgstr "[Šôméţĥîñĝ îš bŕéàţĥîñĝ, ţô ţĥé ŕîĝĥţ. Šļôŵ, àñð véŕý ļàŕĝé. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:279
+msgid "Something is breathing, straight ahead. Slow, and very large."
+msgstr "[Šôméţĥîñĝ îš bŕéàţĥîñĝ, šţŕàîĝĥţ àĥéàð. Šļôŵ, àñð véŕý ļàŕĝé. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:280
+msgid "A mother and her calf. The calf follows the light, and she follows the calf."
+msgstr "[À môţĥéŕ àñð ĥéŕ çàļƒ. Ţĥé çàļƒ ƒôļļôŵš ţĥé ļîĝĥţ, àñð šĥé ƒôļļôŵš ţĥé çàļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:281
+msgid "They will rest here, out of the wind. Bram once said it was a rock. It was not a rock."
+msgstr "[Ţĥéý ŵîļļ ŕéšţ ĥéŕé, ôûţ ôƒ ţĥé ŵîñð. Bŕàm ôñçé šàîð îţ ŵàš à ŕôçķ. Îţ ŵàš ñôţ à ŕôçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:283
+msgid "Wait. Very far out, to the left. Something is blinking."
+msgstr "[Ŵàîţ. Véŕý ƒàŕ ôûţ, ţô ţĥé ļéƒţ. Šôméţĥîñĝ îš bļîñķîñĝ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:283
+msgid "Wait. Very far out, to the right. Something is blinking."
+msgstr "[Ŵàîţ. Véŕý ƒàŕ ôûţ, ţô ţĥé ŕîĝĥţ. Šôméţĥîñĝ îš bļîñķîñĝ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:283
+msgid "Wait. Very far out, straight ahead. Something is blinking."
+msgstr "[Ŵàîţ. Véŕý ƒàŕ ôûţ, šţŕàîĝĥţ àĥéàð. Šôméţĥîñĝ îš bļîñķîñĝ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:284
+msgid "It answers us. Three short. That is the mail boat's lantern."
+msgstr "[Îţ àñšŵéŕš ûš. Ţĥŕéé šĥôŕţ. Ţĥàţ îš ţĥé màîļ bôàţ'š ļàñţéŕñ. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:285
+msgid "She slipped her rope, and there is nobody aboard. Olga's lantern still answers this light. She came home by it."
+msgstr "[Šĥé šļîþþéð ĥéŕ ŕôþé, àñð ţĥéŕé îš ñôbôðý àbôàŕð. Ôļĝà'š ļàñţéŕñ šţîļļ àñšŵéŕš ţĥîš ļîĝĥţ. Šĥé çàmé ĥômé bý îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:330
+msgid "Keep the light on them"
+msgstr "[Ķééþ ţĥé ļîĝĥţ ôñ ţĥém ~~~~~]"
+
+#: planet/planets/tidewell/wind_watch.gd:332
+msgid "turn the light"
+msgstr "[ţûŕñ ţĥé ļîĝĥţ ~~]"
+
+#: planet/planets/tidewell/wind_words.gd:13
+msgid "%s   set the crate upright"
+msgstr "[%s   šéţ ţĥé çŕàţé ûþŕîĝĥţ ~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:14
+msgid "%s   pick up the toy boat"
+msgstr "[%s   þîçķ ûþ ţĥé ţôý bôàţ ~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:15
+msgid "%s   pull the boots out"
+msgstr "[%s   þûļļ ţĥé bôôţš ôûţ ~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:16
+msgid "%s   look under the cup"
+msgstr "[%s   ļôôķ ûñðéŕ ţĥé çûþ ~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:17
+msgid "%s   unwrap the packet"
+msgstr "[%s   ûñŵŕàþ ţĥé þàçķéţ ~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:18
+msgid "%s   lift the lantern out"
+msgstr "[%s   ļîƒţ ţĥé ļàñţéŕñ ôûţ ~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:25
+msgid "F R E I G H T   N O T E"
+msgstr "[F Ŕ É Î Ĝ Ĥ Ţ   Ñ Ô Ţ É ~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:25
+msgid "One crate of tea"
+msgstr "[Ôñé çŕàţé ôƒ ţéà ~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:26
+msgid ""
+"To: the night shift, Ore Barge\n"
+"From: Olga, mail boat\n"
+"\n"
+"You still have my teapot. You may as well have something to put in it.\n"
+"\n"
+"Keep dry."
+msgstr ""
+"[Ţô: ţĥé ñîĝĥţ šĥîƒţ, Ôŕé Bàŕĝé\n"
+"Fŕôm: Ôļĝà, màîļ bôàţ\n"
+"\n"
+"Ýôû šţîļļ ĥàvé mý ţéàþôţ. Ýôû màý àš ŵéļļ ĥàvé šôméţĥîñĝ ţô þûţ îñ îţ.\n"
+"\n"
+"Ķééþ ðŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:28
+msgid "A   L E T T E R"
+msgstr "[À   Ļ É Ţ Ţ É Ŕ ~~]"
+
+#: planet/planets/tidewell/wind_words.gd:28
+msgid "Rolled up in the bow"
+msgstr "[Ŕôļļéð ûþ îñ ţĥé bôŵ ~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:29
+msgid ""
+"Dear sea,\n"
+"\n"
+"this is my boat. Her name is Ruth, like the lady at the light. Aunt Tilde says we cannot take everything with us, so she is going on ahead.\n"
+"\n"
+"Please be careful with her. The sail is our second best towel.\n"
+"\n"
+"If somebody finds her, put her back in the water. She is not finished yet.\n"
+"\n"
+"Pim"
+msgstr ""
+"[Ðéàŕ šéà,\n"
+"\n"
+"ţĥîš îš mý bôàţ. Ĥéŕ ñàmé îš Ŕûţĥ, ļîķé ţĥé ļàðý àţ ţĥé ļîĝĥţ. Àûñţ Ţîļðé šàýš ŵé çàññôţ ţàķé évéŕýţĥîñĝ ŵîţĥ ûš, šô šĥé îš ĝôîñĝ ôñ àĥéàð.\n"
+"\n"
+"Þļéàšé bé çàŕéƒûļ ŵîţĥ ĥéŕ. Ţĥé šàîļ îš ôûŕ šéçôñð béšţ ţôŵéļ.\n"
+"\n"
+"Îƒ šômébôðý ƒîñðš ĥéŕ, þûţ ĥéŕ bàçķ îñ ţĥé ŵàţéŕ. Šĥé îš ñôţ ƒîñîšĥéð ýéţ.\n"
+"\n"
+"Þîm ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:31
+msgid "L O G   B O O K"
+msgstr "[Ļ Ô Ĝ   B Ô Ô Ķ ~~]"
+
+#: planet/planets/tidewell/wind_words.gd:31
+msgid "Pan Light, the last pages"
+msgstr "[Þàñ Ļîĝĥţ, ţĥé ļàšţ þàĝéš ~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:32
+msgid ""
+"Monday. Forty-one lights across the water. I count them every evening. It is not in my orders.\n"
+"\n"
+"Thursday. Nineteen. They are packing.\n"
+"\n"
+"Friday. Fog. The ferry did not get far. I talked to the small boats all night. By morning everybody had been counted twice.\n"
+"\n"
+"Saturday. One light. It is mine.\n"
+"\n"
+"Friday again. A very calm sea. Olga has come for me with the mail boat. She says nobody stays behind, and that this includes me.\n"
+"\n"
+"I have turned the lamp to face the harbour and left it lit. My own lantern goes on the last buoy, with this book. Whoever is home first can bring it in.\n"
+"\n"
+"Ruth"
+msgstr ""
+"[Môñðàý. Fôŕţý-ôñé ļîĝĥţš àçŕôšš ţĥé ŵàţéŕ. Î çôûñţ ţĥém évéŕý évéñîñĝ. Îţ îš ñôţ îñ mý ôŕðéŕš.\n"
+"\n"
+"Ţĥûŕšðàý. Ñîñéţééñ. Ţĥéý àŕé þàçķîñĝ.\n"
+"\n"
+"Fŕîðàý. Fôĝ. Ţĥé ƒéŕŕý ðîð ñôţ ĝéţ ƒàŕ. Î ţàļķéð ţô ţĥé šmàļļ bôàţš àļļ ñîĝĥţ. Bý môŕñîñĝ évéŕýbôðý ĥàð bééñ çôûñţéð ţŵîçé.\n"
+"\n"
+"Šàţûŕðàý. Ôñé ļîĝĥţ. Îţ îš mîñé.\n"
+"\n"
+"Fŕîðàý àĝàîñ. À véŕý çàļm šéà. Ôļĝà ĥàš çômé ƒôŕ mé ŵîţĥ ţĥé màîļ bôàţ. Šĥé šàýš ñôbôðý šţàýš béĥîñð, àñð ţĥàţ ţĥîš îñçļûðéš mé.\n"
+"\n"
+"Î ĥàvé ţûŕñéð ţĥé ļàmþ ţô ƒàçé ţĥé ĥàŕbôûŕ àñð ļéƒţ îţ ļîţ. Mý ôŵñ ļàñţéŕñ ĝôéš ôñ ţĥé ļàšţ bûôý, ŵîţĥ ţĥîš bôôķ. Ŵĥôévéŕ îš ĥômé ƒîŕšţ çàñ bŕîñĝ îţ îñ.\n"
+"\n"
+"Ŕûţĥ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:39
+msgid "Three hundred years at sea, and the tea is still dry."
+msgstr "[Ţĥŕéé ĥûñðŕéð ýéàŕš àţ šéà, àñð ţĥé ţéà îš šţîļļ ðŕý. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:40
+msgid "Pim's boat is on her way again."
+msgstr "[Þîm'š bôàţ îš ôñ ĥéŕ ŵàý àĝàîñ. ~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:41
+msgid "Two boots, both of them left. The right ones are still anyone's guess."
+msgstr "[Ţŵô bôôţš, bôţĥ ôƒ ţĥém ļéƒţ. Ţĥé ŕîĝĥţ ôñéš àŕé šţîļļ àñýôñé'š ĝûéšš. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:42
+msgid "Somebody was living in it. The cup stays. The tenant is going home."
+msgstr "[Šômébôðý ŵàš ļîvîñĝ îñ îţ. Ţĥé çûþ šţàýš. Ţĥé ţéñàñţ îš ĝôîñĝ ĥômé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:43
+msgid "Ruth got home. One more thing is out there."
+msgstr "[Ŕûţĥ ĝôţ ĥômé. Ôñé môŕé ţĥîñĝ îš ôûţ ţĥéŕé. ~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:44
+msgid "Scratched into its foot: RUTH, PAN LIGHT. PLEASE LEAVE IT ON."
+msgstr "[Šçŕàţçĥéð îñţô îţš ƒôôţ: ŔÛŢĤ, ÞÀÑ ĻÎĜĤŢ. ÞĻÉÀŠÉ ĻÉÀVÉ ÎŢ ÔÑ. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/wind_words.gd:48
+msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
+msgstr "[Ŕûţĥ'š ļàñţéŕñ îš ĥômé, àñð îţ îš ļîţ. Ýôû çàñ šéé îţ ƒŕôm ţĥé ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~]"
+
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
 msgstr "[Ţŕàšĥ bîñ ~]"
@@ -8271,10 +8754,6 @@ msgstr "[Bûîļð ţîmé ~]"
 #: ui/bench_bots.gd:364
 msgid "%s is ready."
 msgstr "[%s îš ŕéàðý. ~]"
-
-#: ui/bench_bots.gd:365 ui/bench_bots.gd:368 ui/loading_screen.gd:334
-msgid "Ready"
-msgstr "[Ŕéàðý ~]"
 
 #: ui/bench_bots.gd:369
 msgid "Crew full · Refund order"
@@ -32631,10 +33110,6 @@ msgstr "[Ôñé évéñîñĝ îţ šñôŵéð ôñ ţĥé ĥôţ šþŕîñĝ�
 msgid "They thought it was a gift. It was the heat, leaving."
 msgstr "[Ţĥéý ţĥôûĝĥţ îţ ŵàš à ĝîƒţ. Îţ ŵàš ţĥé ĥéàţ, ļéàvîñĝ. ~~~~~~~~~~~~~~~~]"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_radio].title
-msgid "The harbour radio"
-msgstr "[Ţĥé ĥàŕbôûŕ ŕàðîô ~~~]"
-
 #: data/planets/tidewell/chapters.json:chapters[tw_radio].line
 msgid "The call came from this harbour. Start by the pad."
 msgstr "[Ţĥé çàļļ çàmé ƒŕôm ţĥîš ĥàŕbôûŕ. Šţàŕţ bý ţĥé þàð. ~~~~~~~~~~~~~~~]"
@@ -32798,6 +33273,18 @@ msgstr "[Ôñé îšļàñð ļéƒţ. Ţĥé çĥàŕţš šţôþ ţĥéŕé, 
 #: data/planets/tidewell/chapters.json:chapters[tw_far].done
 msgid "The Far Light is shining. Now the whole sea can find its way home."
 msgstr "[Ţĥé Fàŕ Ļîĝĥţ îš šĥîñîñĝ. Ñôŵ ţĥé ŵĥôļé šéà çàñ ƒîñð îţš ŵàý ĥômé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_wind].title
+msgid "The big wind"
+msgstr "[Ţĥé bîĝ ŵîñð ~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_wind].line
+msgid "There is weather coming. The islands have been through it before."
+msgstr "[Ţĥéŕé îš ŵéàţĥéŕ çômîñĝ. Ţĥé îšļàñðš ĥàvé bééñ ţĥŕôûĝĥ îţ béƒôŕé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_wind].done
+msgid "The big wind has passed, and Ruth's lantern hangs at the Pan Light."
+msgstr "[Ţĥé bîĝ ŵîñð ĥàš þàššéð, àñð Ŕûţĥ'š ļàñţéŕñ ĥàñĝš àţ ţĥé Þàñ Ļîĝĥţ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
 msgid "The tide comes in"
@@ -33686,6 +34173,146 @@ msgstr "[Bŕîñĝ ţĥé béļļ àñð ţĥé ļîšţ ĥômé ţô ţĥé ƒ�
 #: data/planets/tidewell/route.json:objectives[tw_lost_home].lines
 msgid "Four hundred and twelve people, and every name has a tick beside it. I have read it three times. Take her bell home, Lumi."
 msgstr "[Fôûŕ ĥûñðŕéð àñð ţŵéļvé þéôþļé, àñð évéŕý ñàmé ĥàš à ţîçķ béšîðé îţ. Î ĥàvé ŕéàð îţ ţĥŕéé ţîméš. Ţàķé ĥéŕ béļļ ĥômé, Ļûmî. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].text
+msgid "Hear the storm warning at the Pan Light"
+msgstr "[Ĥéàŕ ţĥé šţôŕm ŵàŕñîñĝ àţ ţĥé Þàñ Ļîĝĥţ ~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].short
+msgid "Storm warning"
+msgstr "[Šţôŕm ŵàŕñîñĝ ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].desc
+msgid "The radio plays a different call. The storm board stands at the foot of the light at your first base."
+msgstr "[Ţĥé ŕàðîô þļàýš à ðîƒƒéŕéñţ çàļļ. Ţĥé šţôŕm bôàŕð šţàñðš àţ ţĥé ƒôôţ ôƒ ţĥé ļîĝĥţ àţ ýôûŕ ƒîŕšţ bàšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_warn].lines
+msgid "The harbour radio has changed its song, Lumi. This one is short, and it repeats. I looked it up. It means: big wind."
+msgstr "[Ţĥé ĥàŕbôûŕ ŕàðîô ĥàš çĥàñĝéð îţš šôñĝ, Ļûmî. Ţĥîš ôñé îš šĥôŕţ, àñð îţ ŕéþéàţš. Î ļôôķéð îţ ûþ. Îţ méàñš: bîĝ ŵîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].text
+msgid "Make a first island ready for the storm"
+msgstr "[Màķé à ƒîŕšţ îšļàñð ŕéàðý ƒôŕ ţĥé šţôŕm ~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].short
+msgid "The first island"
+msgstr "[Ţĥé ƒîŕšţ îšļàñð ~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].desc
+msgid "Fly to the island you picked on the storm chart. Follow the marker and make everything fast."
+msgstr "[Fļý ţô ţĥé îšļàñð ýôû þîçķéð ôñ ţĥé šţôŕm çĥàŕţ. Fôļļôŵ ţĥé màŕķéŕ àñð màķé évéŕýţĥîñĝ ƒàšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_1].lines
+msgid "The storm is still far out, and it is in no hurry. You choose where to begin. The open islands feel it first."
+msgstr "[Ţĥé šţôŕm îš šţîļļ ƒàŕ ôûţ, àñð îţ îš îñ ñô ĥûŕŕý. Ýôû çĥôôšé ŵĥéŕé ţô béĝîñ. Ţĥé ôþéñ îšļàñðš ƒééļ îţ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].text
+msgid "Make a second island ready"
+msgstr "[Màķé à šéçôñð îšļàñð ŕéàðý ~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].short
+msgid "The second island"
+msgstr "[Ţĥé šéçôñð îšļàñð ~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].desc
+msgid "The storm board at the Pan Light shows which islands are waiting. Any order will do."
+msgstr "[Ţĥé šţôŕm bôàŕð àţ ţĥé Þàñ Ļîĝĥţ šĥôŵš ŵĥîçĥ îšļàñðš àŕé ŵàîţîñĝ. Àñý ôŕðéŕ ŵîļļ ðô. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_2].lines
+msgid "One island ready. The wind has noticed us. It is only saying hello for now."
+msgstr "[Ôñé îšļàñð ŕéàðý. Ţĥé ŵîñð ĥàš ñôţîçéð ûš. Îţ îš ôñļý šàýîñĝ ĥéļļô ƒôŕ ñôŵ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].text
+msgid "Make a third island ready"
+msgstr "[Màķé à ţĥîŕð îšļàñð ŕéàðý ~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].short
+msgid "The third island"
+msgstr "[Ţĥé ţĥîŕð îšļàñð ~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].desc data/planets/tidewell/route.json:objectives[tw_wind_4].desc
+msgid "Fly to the next island and make everything fast."
+msgstr "[Fļý ţô ţĥé ñéxţ îšļàñð àñð màķé évéŕýţĥîñĝ ƒàšţ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_3].lines
+msgid "I can see it from up here. It is very large and very slow, like a thought somebody is still having."
+msgstr "[Î çàñ šéé îţ ƒŕôm ûþ ĥéŕé. Îţ îš véŕý ļàŕĝé àñð véŕý šļôŵ, ļîķé à ţĥôûĝĥţ šômébôðý îš šţîļļ ĥàvîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_4].text
+msgid "Make a fourth island ready"
+msgstr "[Màķé à ƒôûŕţĥ îšļàñð ŕéàðý ~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_4].short
+msgid "The fourth island"
+msgstr "[Ţĥé ƒôûŕţĥ îšļàñð ~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_4].lines
+msgid "The gulls have all sat down. They always know. Two islands left."
+msgstr "[Ţĥé ĝûļļš ĥàvé àļļ šàţ ðôŵñ. Ţĥéý àļŵàýš ķñôŵ. Ţŵô îšļàñðš ļéƒţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].text
+msgid "Make the last island ready"
+msgstr "[Màķé ţĥé ļàšţ îšļàñð ŕéàðý ~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].short
+msgid "The last island"
+msgstr "[Ţĥé ļàšţ îšļàñð ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].desc
+msgid "One more. Then go home to the Pan Light."
+msgstr "[Ôñé môŕé. Ţĥéñ ĝô ĥômé ţô ţĥé Þàñ Ļîĝĥţ. ~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_5].lines
+msgid "One left, Lumi. After that there is nothing more to do, and that is the hard part."
+msgstr "[Ôñé ļéƒţ, Ļûmî. Àƒţéŕ ţĥàţ ţĥéŕé îš ñôţĥîñĝ môŕé ţô ðô, àñð ţĥàţ îš ţĥé ĥàŕð þàŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].text
+msgid "Sit out the storm at the Pan Light"
+msgstr "[Šîţ ôûţ ţĥé šţôŕm àţ ţĥé Þàñ Ļîĝĥţ ~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].short
+msgid "The night at the light"
+msgstr "[Ţĥé ñîĝĥţ àţ ţĥé ļîĝĥţ ~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].desc
+msgid "Light the lamp from the storm board at its foot. Everything you made fast will hold."
+msgstr "[Ļîĝĥţ ţĥé ļàmþ ƒŕôm ţĥé šţôŕm bôàŕð àţ îţš ƒôôţ. Évéŕýţĥîñĝ ýôû màðé ƒàšţ ŵîļļ ĥôļð. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].lines
+msgid "Everything is tied down. In Pim's letter Ruth stayed at the light. On nights like this one, I think I know why."
+msgstr "[Évéŕýţĥîñĝ îš ţîéð ðôŵñ. Îñ Þîm'š ļéţţéŕ Ŕûţĥ šţàýéð àţ ţĥé ļîĝĥţ. Ôñ ñîĝĥţš ļîķé ţĥîš ôñé, Î ţĥîñķ Î ķñôŵ ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].text
+msgid "Look for what the sea washed up"
+msgstr "[Ļôôķ ƒôŕ ŵĥàţ ţĥé šéà ŵàšĥéð ûþ ~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].short
+msgid "After the storm"
+msgstr "[Àƒţéŕ ţĥé šţôŕm ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].desc
+msgid "The storm took nothing. It left a few things on the beach. Look where the gulls circle."
+msgstr "[Ţĥé šţôŕm ţôôķ ñôţĥîñĝ. Îţ ļéƒţ à ƒéŵ ţĥîñĝš ôñ ţĥé béàçĥ. Ļôôķ ŵĥéŕé ţĥé ĝûļļš çîŕçļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_shore].lines
+msgid "Good morning. Count the islands, Lumi. I did. They are all still there. The sea has brought something back, too."
+msgstr "[Ĝôôð môŕñîñĝ. Çôûñţ ţĥé îšļàñðš, Ļûmî. Î ðîð. Ţĥéý àŕé àļļ šţîļļ ţĥéŕé. Ţĥé šéà ĥàš bŕôûĝĥţ šôméţĥîñĝ bàçķ, ţôô. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].text
+msgid "Hang Ruth's lantern at the Pan Light"
+msgstr "[Ĥàñĝ Ŕûţĥ'š ļàñţéŕñ àţ ţĥé Þàñ Ļîĝĥţ ~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].short
+msgid "Ruth's lantern"
+msgstr "[Ŕûţĥ'š ļàñţéŕñ ~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].desc
+msgid "It belongs on the hook of the storm board, at the foot of the light."
+msgstr "[Îţ béļôñĝš ôñ ţĥé ĥôôķ ôƒ ţĥé šţôŕm bôàŕð, àţ ţĥé ƒôôţ ôƒ ţĥé ļîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_lamp].lines
+msgid "So it was hers. It has been out there all this time. Take it home to the light, Lumi."
+msgstr "[Šô îţ ŵàš ĥéŕš. Îţ ĥàš bééñ ôûţ ţĥéŕé àļļ ţĥîš ţîmé. Ţàķé îţ ĥômé ţô ţĥé ļîĝĥţ, Ļûmî. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_answer].text
 msgid "Answer the harbour radio from the signal tower"

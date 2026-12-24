@@ -1,0 +1,32 @@
+{
+  "_doc": "The night at the Pan Light (wind_watch.gd). Bearings are degrees from the middle of the arc, right is +; distances are metres from the lamp. out_deg: the arc's middle, turned from the line yard to light (the open sea lies there). floor_m: the gallery over the light's foot. tide_m: the storm tide over the planet's radius (the flats round the light rise to 6.7). turn_dps, turn_acc, arc_deg: how the light turns. half_deg: how far off the beam's middle still counts as lit, slip_s: how long they still see it after. groups, in the order they come: from / to [bearing, distance], hold_s seconds in the light until they are home, stray how far they wander (degrees). lamps_deg: where the storm lamps stand on the horizon, in the player's order, the Far Light last.",
+  "out_deg": -78.0,
+  "floor_m": 17.0,
+  "tide_m": 8.4,
+  "swell_m": 0.8,
+  "reach_m": 520.0,
+  "turn_dps": 27.0,
+  "turn_acc": 30.0,
+  "arc_deg": 75.0,
+  "follow": 0.72,
+  "half_deg": 5.5,
+  "slip_s": 0.8,
+  "eye": [2.3, 3.15, 4.6],
+  "eye_pitch_deg": -9.0,
+  "fov": 55.0,
+  "beam_m": 230.0,
+  "beam": 0.85,
+  "spot": 34.0,
+  "groups": [
+    {"kind": "terns", "from": [-44, 105], "to": [13, 20], "hold_s": 26, "stray": 10},
+    {"kind": "raft", "from": [40, 120], "to": [22, 40], "hold_s": 29, "stray": 11},
+    {"kind": "whales", "from": [-26, 135], "to": [-10, 60], "hold_s": 30, "stray": 13},
+    {"kind": "boat", "from": [16, 215], "to": [7, 44], "hold_s": 31, "stray": 9}
+  ],
+  "terns": 8,
+  "lamps_deg": [-33, -21, -8, 6, 19, 32],
+  "lamps_m": 225.0,
+  "lamp_gap_s": 1.5,
+  "cue_s": 7.0,
+  "dawn_s": 17.0
+}
