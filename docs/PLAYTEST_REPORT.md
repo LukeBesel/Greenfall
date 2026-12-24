@@ -1,6 +1,6 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 14:54: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
+**Newest, 24 December 15:37: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. **The 30 minutes by hand could not happen yet:** they need the laptop's full screen, and nobody has allowed that since 12:19. As your new order says, the scripted parts of `5729f44c0` go on meanwhile (it is being built now), and the 30 minutes follow as soon as the screen is free. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
 
 **Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. A fourth came at 14:55: `team/playtest-small-screen`. They start at f71a4071d. For merging: `two-hints` and your `team/robot-lamp` each add a test at the same place in `tests/test_guide_clarity.gd`; keep both. All other pairs of our repairs and your seven newest branches merge without a conflict.
 
@@ -43,6 +43,17 @@ The old build does not crash every time, so ten loads were needed: at its rate o
 | By force just after a paid robot rolled out | all three robots |
 | By force 7 s after a save, an upgrade bought in between | the game as at that save: upgrade gone, its 60 cubes back |
 
+Second round, 15:14 to 15:27:
+
+| Ended how | What was there after CONTINUE |
+|---|---|
+| By force, as the task manager does, 42 s after a save | the game as at that save, 41 s of play gone |
+| The messages Windows sends when it shuts down, 42 s after a save | the same: **the game does not save when Windows shuts down**, known since 23 December |
+| X in the middle of a rocket flight | everything but the last 4 s |
+| By force in the middle of a flight | the same |
+| X during the opening film | the film starts again, nothing lost |
+| Alt+F4 | **UNTESTED.** The script can only send the message Windows makes of it, and Windows ignores that one while a game holds the mouse. The engine has its own way for the real keys: next time by hand |
+
 **Part 3, the frame rate, by script:** a little better than `418a4040f` on every setting. Exported build, 1280x720, 3D at 75 %, one game, two minutes of walking and then the speed test (F9) on each setting, 14:25 to 14:41. The charger was connected at the start and not at the end (its plug loses contact), so read the numbers with care. No error in the log.
 
 | Quality | Average | Slowest 1% | Longest frame | 418a4040f, by hand |
@@ -51,7 +62,15 @@ The old build does not crash every time, so ten loads were needed: at its rate o
 | Medium | 23.1 FPS | 7.0 | 205 ms | 18.0 / 7.0 / 193 ms |
 | High | 19.7 FPS | 6.3 | 259 ms | 16.5 / 6.5 / 198 ms |
 
-**Open, being looked into: NEW GAME took 169 s to load in that run,** with one picture standing still for 44 s (`[loader] ready in 169300 ms, longest frame 43806 ms (ending in stage warm-up)`, `film rehearsed in 143333 ms`), in an empty user folder. By hand on `8d898c5f0`, also in an empty folder, it was 46 s with 3.5 s. No error, and the game went on well. One run only: it is repeated now with the processor's clock and the charger recorded, to see whether it is the game or the laptop.
+**Slow NEW GAME, looked into:** the one load of 169 s (44 s without a new picture) did not come back in seven more starts as a new player: 43 to 49 s, longest picture 2.8 to 3.7 s. Not the reason: a busy processor (up to 93 %), a new program folder (three starts), the charger (it lost contact just as often in the quick ones). **What does slow it down is a graphics driver that has to make the pipelines itself.** Forced twice with a different texture filter in `override.cfg` (the driver then knows none of the 3D pipelines, its own cache is not touched):
+
+| New player, New Game on Low | Load | Longest picture |
+|---|---|---|
+| driver knows the pipelines | 42.6 s | 3.2 s |
+| driver has to make them, first try | 55.1 s | **13.4 s** |
+| driver has to make them, second try | 62.0 s | **13.3 s** |
+
+So a real first player on such a laptop sees the loading picture stand still for about 13 s, perhaps longer: 44 s was seen once. It is not a freeze for good. `ShaderPreheat` had said "all ready" after 7 s in each of these, and the stop came after it, in the warm-up (`[warmup] waited 15585 ms for pipelines`). Your `team/title-still` and `team/fewer-pipelines` work on the same place, so nothing is built here; this laptop can measure them the same way. UNTESTED: a computer where the game has really never run.
 
 **Part 4, the way out: works, and it reaches the title now.** `-- --stuck-loader`, exported build, new empty user folder, 13:00. After 191.3 s the log said `the loader stands still: starting again without the picture`, the first game was gone (exit code 0) and a new one opened by itself with `--no-first-picture`. It reached the title 222 s after the first start. Twelve seconds later exactly one game was open and answering, and the X closed it in 0.5 s. (11dc4597a skipped the title here.) Seen from the outside by a script and in the logs, not by eye.
 
