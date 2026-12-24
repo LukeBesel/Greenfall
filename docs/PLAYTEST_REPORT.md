@@ -28,13 +28,27 @@ All the bug fixes made on this laptop, 24 sets and three larger branches, were c
 
 The written fixes get tested on f4181369 next, then each goes out as a small branch of its own. Which of them still go into the final version is the lead's choice.
 
-### Final test, job 0 on the newest `team/lead` f4181369 (23 December, 21:10, in progress)
+### Final test, job 0 on the newest `team/lead` f4181369 (23 December, 21:40, in progress)
 
-The Windows build of f4181369 (it holds 08de3fc22) has been running since 21:03. Then I play it by hand for 30 minutes on Low, with saving, quitting and Continue. From now on this laptop only tests: nothing new gets built. The bug fixes that are finished here are being sorted, and only crashes, getting stuck, lost progress and broken screens go on.
+**The Windows build of f4181369 is made and starts.** It holds 08de3fc22. Building took 17 minutes, zip and unpacked copy are the same, and the start check passes. Since 21:20 it is open as a real first start of a new player: an empty user folder, no saved settings, no test options.
 
-**The laptop slept from about 18:50 to 21:00**, so nothing ran in that time. It is kept awake now. **The charger's contact is still loose:** 176 power changes in ten minutes, and the battery is at 33%.
+| First start of a new player, exported build, 1280x720, Low, 21:20 | f4181369 | 418a4040f |
+|---|---|---|
+| Window there | 3.9 s | not noted |
+| First picture | 5.8 s | not noted |
+| **Start to the title** | **40.3 s** | 38.6 s |
+| Longest frame until the title | 0.8 s | not noted |
+| Quality the game chooses by itself | Low, 75% render scale | Low |
+| Errors in the log | 0 (6 warnings about picture ids, no effect seen) | |
+| Least free memory at the title | 1026 MB of 16 GB | |
 
-**`team/playtest-saves`, the first of its two open results:** merged with 4d873be9 (ded14347), 173 of 173 tests in 14 files pass, `test_bughunt_saves_launch` among them (8 of 8). Of the other test files, 9 pass whole (59 tests), three have a failure that is not explained yet (`test_bughunt_ending_play` 4 of 8 passed, `test_bughunt_decor_spots` 1 of 2, `test_bughunt_decor_robots` 5 of 6), and six are still to run. The laptop slept during that turn, and the first two wait by the clock. They run again, on your code too. The two real windows come after job 0.
+The charger's contact was loose during this start too (off when it began), so read 40.3 s as "about the same as before". It is still far from the goal of 15 s. In the first 17 minutes on the title it answered every time it was asked.
+
+**Not done yet: New Game, the 30 minutes by hand, saving, quitting and Continue, and the frame rate.** The laptop's screen saver came on at the moment the game was ready, so nothing could be seen or played. It goes on as soon as the screen is back. Until then the test files run.
+
+**`team/playtest-saves`** is merged with f4181369 and pushed (cd5af7af). Nothing has run on that state yet; 19 save test files and the 10 open files are next in line. On the state before (ded14347) 173 of 173 tests in 14 files passed. The 10 open files there: `test_bughunt_ending_play` 4 of 8 passed, `test_bughunt_decor_spots` 1 of 2, `test_bughunt_decor_robots` 5 of 6, the others not reached.
+
+**The laptop slept from about 18:50 to 21:00**, so nothing ran in that time.
 
 **4d873be9, measured by script at 18:01** (exported build, 1280x720, screen locked, 92 standbys during the four starts, so read the times as "not better than"):
 
