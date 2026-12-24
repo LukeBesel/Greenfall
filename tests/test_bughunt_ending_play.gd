@@ -423,6 +423,25 @@ func test_4b_on_the_sled() -> void:
 	await _secs(0.3)
 
 
+## The film looks at the spot where he was when it began. He came home at full speed and slid out of it.
+func test_4b2_at_full_speed() -> void:
+	if _base.is_empty():
+		_base = _state()
+	await _reset()
+	WalkHome._stand(_pos0, _so().bench_position())
+	await _secs(0.3)
+	_lumi().sphere_motor.hv = _lumi().forward() * -18.4  # the boost, away from the bench
+	var f: VerdanceEnding = VerdanceEnding.play(_world)
+	assert_not_null(f)
+	if f == null:
+		return
+	await _secs(1.5)
+	assert_lt(_lumi().global_position.distance_to(f._c), 0.5, "Lumi is where the film looks")
+	await _finish_film("full speed")
+	WalkHome._stand(_pos0, _so().bench_position())
+	await _secs(0.3)
+
+
 func test_4c_carrying_a_bale() -> void:
 	if _base.is_empty():
 		_base = _state()

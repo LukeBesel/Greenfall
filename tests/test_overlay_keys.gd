@@ -197,6 +197,33 @@ func test_the_map_juno_and_the_goals_lead_straight_to_each_other() -> void:
 	await get_tree().process_frame
 
 
+## The base map opened from the star map gives the star map back when it closes. G closed it too, and the
+## star map lay under the goals and then stood there without a pointer.
+func test_the_goals_key_leaves_the_star_maps_base_map_alone() -> void:
+	await _close_all()
+	var so: SliceOrbit = _so()
+	var m: SystemMap = so.layers.system_map
+	if m == null:
+		pass_test("no star map on this globe")
+		return
+	so.set_input(false)
+	m.open_map()
+	await _wait(0.5)
+	m.call("_hand_to_globe")
+	await _wait(1.2)
+	assert_true(so.layers.survey.is_open and get_tree().paused, "the base map of the star map is up")
+	await _tap("open_goals")
+	assert_false(_hub().is_open, "G opens nothing over it")
+	assert_true(so.layers.survey.is_open, "and it stays")
+	assert_false(m.is_open)
+	so.layers.survey.close_view()
+	await _wait(0.5)
+	if m.is_open:
+		m.close_map()
+	get_tree().paused = false
+	await _close_all()
+
+
 func test_the_lens_and_a_scan_start_from_juno() -> void:
 	await _close_all()
 	var flags := GameState.flags.duplicate(true)
@@ -337,6 +364,27 @@ func test_the_tabs_fit_every_window_and_language() -> void:
 	hub.close()
 	GameState.flags = flags
 	await get_tree().process_frame
+
+
+func test_the_map_stays_shut_in_a_flight() -> void:
+	await _close_all()
+	var so: SliceOrbit = _so()
+	if so.sites == null or so.sites.hop == null:
+		pass_test("no rocket on this globe")
+		return
+	so.sites.hop.flying = true
+	so.layers.open_survey()
+	assert_false(so.layers.survey.is_open, "no map while the ship flies")
+	so.sites.hop.flying = false
+	await _close_all()
+	_world.set("launching", true)
+	so.layers.open_survey()
+	assert_false(so.layers.survey.is_open, "nor at the launch home")
+	_world.set("launching", false)
+	await _close_all()
+	so.layers.open_survey()
+	assert_true(so.layers.survey.is_open, "on the ground it opens")
+	await _close_all()
 
 
 func test_junos_button_does_nothing_under_the_rocket_list() -> void:

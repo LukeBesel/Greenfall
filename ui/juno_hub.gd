@@ -429,7 +429,8 @@ func _over_map(event: InputEvent) -> bool:
 		return false
 	var so := _so()
 	if so == null or so.layers == null or so.layers.survey == null or not so.layers.survey.can_leave() \
-			or (so.layers.system_map and so.layers.system_map.is_open) or StoryScene.busy(world):
+			or (so.layers.system_map and so.layers.system_map.is_open) or StoryScene.busy(world) \
+			or get_tree().paused:  # only the star map's own base map stops the game, and closing it opens the star map again
 		return false
 	var id := _first_page() if juno else "goals"
 	_set_bar(true)
