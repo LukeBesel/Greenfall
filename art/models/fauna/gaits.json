@@ -11,6 +11,10 @@
   "Gallop": 3.75,
   "Walk": 0.8333
  },
+ "gazelle": {
+  "Gallop": 5.3077,
+  "Walk": 0.5786
+ },
  "stag": {
   "Gallop": 5.1429,
   "Walk": 0.6

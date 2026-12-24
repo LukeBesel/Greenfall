@@ -5,7 +5,7 @@ extends RefCounted
 ## little closer when Lumi stands still, and steps out of a robot's way. A species has these through
 ## "life" in its data (data/fauna.json, data/planets/<id>/fauna.json); without it nothing here runs.
 ##
-##   sleep  "night" or "day": when it sleeps          lie     metres its body sinks lying down (size 1)
+##   sleep  "night", "day" or "heat" (noon): when          lie     metres its body sinks lying down (size 1)
 ##   drink  chance, at each choice, of a drink        play    chance of a chase with one of its own kind
 ##   watch  chance of coming to look at a still Lumi  watch_m how close it then comes
 ##   herd   true: keeps near the first of its group and runs when that group runs
@@ -118,7 +118,7 @@ static func settle(a: Fauna.Animal, dt: float) -> void:
 ## Is it this species' time to sleep? (Pure.) asleep: it sleeps now, and gets up a little later.
 static func bedtime(l: Dictionary, night: float, asleep: bool) -> bool:
 	match str(l.get("sleep", "")):
-		"night":
+		"night", "heat":  # heat: OchreLife.dark passes how high the suns stand
 			return night > (NIGHT_OUT if asleep else NIGHT_IN)
 		"day":
 			return night < (1.0 - NIGHT_OUT if asleep else 1.0 - NIGHT_IN)
@@ -135,7 +135,7 @@ static func _go(a: Fauna.Animal, act: String, to: Vector3, limit_s: float) -> vo
 
 static func _choose(fa: Fauna, a: Fauna.Animal) -> void:
 	var l: Dictionary = a.life
-	if bedtime(l, fa._night, false):
+	if bedtime(l, OchreLife.dark(fa, a), false):
 		if bool(l.get("roost", false)) and not a.perch:
 			_to_roost(fa, a)
 		elif a.perch or a.kind == "swim":
@@ -215,7 +215,7 @@ static func _sleep(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	var woken: bool = dl < shy * 0.6 or (fa._lumi_speed > 3.0 and dl < shy * 1.6)
 	if a.perch and a.pos.y - fa._ground_y(a.pos) > 2.2:
 		woken = false
-	if woken or (not bedtime(l, fa._night, true) and fa.age > a.nap_until):
+	if woken or (not bedtime(l, OchreLife.dark(fa, a), true) and fa.age > a.nap_until):
 		end(a)
 		a.nap_until = -1.0
 		a.act_t = 12.0 if woken else fa._rng.randf_range(2.0, 6.0)

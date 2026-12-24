@@ -574,31 +574,31 @@ msgstr ""
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr ""
 
-#: fauna/fauna.gd:2626
+#: fauna/fauna.gd:2647
 msgid "E   pet %s"
 msgstr ""
 
-#: fauna/fauna.gd:2627
+#: fauna/fauna.gd:2648
 msgid "E   pet the cat"
 msgstr ""
 
-#: fauna/fauna.gd:2685
+#: fauna/fauna.gd:2706
 msgid "E   scatter crumbs for the birds"
 msgstr ""
 
-#: fauna/fauna.gd:2733
+#: fauna/fauna.gd:2754
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr ""
 
-#: fauna/fauna.gd:2789
+#: fauna/fauna.gd:2810
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr ""
 
-#: fauna/fauna.gd:3212 ui/subtitles.gd:890
+#: fauna/fauna.gd:3233 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr ""
 
-#: fauna/fauna.gd:3301
+#: fauna/fauna.gd:3322
 msgid "Photo taken: %s. It's in your Collection."
 msgstr ""
 
@@ -30637,6 +30637,106 @@ msgstr ""
 
 #: data/planets/ochre/chapters.json:chapters[whole_pit].done
 msgid "Ochre is clean. The spring runs across the pit."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[jerboa].name
+msgid "Jerboa"
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[jerboa].codex.hint
+msgid "Where: Clean ground on Ochre, at night."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[jerboa].codex.desc
+msgid "By day it is asleep in a hole with the door shut. After dark it comes out on legs far too long for it and crosses the old haul roads in leaps, steering with its tail."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[jerboa].photo.name
+msgid "Photo: Jerboa"
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[jerboa].photo.desc
+msgid "It sat still for one second. Most of that second is in the picture."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[sandgrouse].name
+msgid "Sandgrouse"
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[sandgrouse].codex.hint
+msgid "Where: Grassy ground on Ochre. Look at the sand, not the sky."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[sandgrouse].codex.desc
+msgid "A covey can sit in the open and you will not see it until it runs. Come closer and they all go up at once, land together a short way off, and turn back into sand."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[sandgrouse].photo.name
+msgid "Photo: Sandgrouse"
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[sandgrouse].photo.desc
+msgid "There are more birds in this picture than you think."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[tortoise].name
+msgid "Desert Tortoise"
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[tortoise].codex.hint
+msgid "Where: Grassy ground on Ochre, by day."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[tortoise].codex.desc
+msgid "Older than the mine. It walked round the pit for all the years the diggers ran, and now it is walking back. If Lumi comes too close it pulls in its head and waits. It is good at waiting."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[tortoise].photo.name
+msgid "Photo: Desert Tortoise"
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[tortoise].photo.desc
+msgid "It was crossing the road when the picture was taken. It still is."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[gazelle].name
+msgid "Dune Gazelle"
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[gazelle].codex.hint
+msgid "Where: Blooming ground on Ochre. They lie down when the suns are high."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[gazelle].codex.desc
+msgid "Small, quick and never alone. The herd rests through the worst of the heat while one stays up to keep watch, then grazes from late afternoon into the night. They get their water from the leaves."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[gazelle].photo.name
+msgid "Photo: Dune Gazelle"
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[gazelle].photo.desc
+msgid "The herd never saw the camera. The one on watch did."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[kite].name
+msgid "Black Kite"
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[kite].codex.hint
+msgid "Where: High over Ochre's green ground by day, once a fifth of the planet is clean."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[kite].codex.desc
+msgid "A pair that rides the hot air rising off the pits, round and round, with hardly a wingbeat. They came back when there was something alive down here worth watching."
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[kite].photo.name
+msgid "Photo: Black Kite"
+msgstr ""
+
+#: data/planets/ochre/fauna.json:species[kite].photo.desc
+msgid "The forked tail is the steering. The air does the rest."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_depot].text

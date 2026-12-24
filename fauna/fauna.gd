@@ -1092,11 +1092,13 @@ func _spawn(key: String, e: Dictionary) -> bool:
 	elif a.kind == "bird":
 		var ak: String = "%s|%d" % [sid, a.hex]
 		var anc: Vector3 = _anchors.get(ak, Vector3.INF)
-		if anc == Vector3.INF or not FaunaRules.spot_ok(f, _w(anc), 0.4):
+		if anc == Vector3.INF or not FaunaRules.spot_ok(f, _w(anc), 0.4) or _props_blocked(anc, 0.1):  # a tree may have grown there
 			anc = find_spot(sid, a.hex)
 			_anchors[ak] = anc
 		if anc != Vector3.INF:
 			p = find_spot(sid, a.hex, anc, 1.6)
+			if p == Vector3.INF:
+				p = find_spot(sid, a.hex, anc, 3.2)  # a big flock: no two on one spot
 			if p == Vector3.INF:
 				p = anc
 			# [fauna2] Some sit up on a lamp post, a roof edge or a tree instead.
@@ -1262,9 +1264,12 @@ func _drive_rig(a: Animal, xf: Transform3D, dt: float) -> void:
 					r.play("Walk", clampf(spd / maxf(FaunaRig.gait_speed(r.id, "Walk") * gs, 0.1), 0.5, 1.6), 0.35)
 				elif a.state == St.SIT:
 					r.play("Sit", 1.0, 0.8)
+				elif a.state == St.SLEEP and r.anim.has_animation("Rest"):  # lies down properly, its own look round
+					r.play("Rest", 1.0, 1.4)
+					look = false
 				else:
 					r.play("Idle", 1.0, 0.5)
-		r.set_eyes_closed(1.0 if a.act == "sleep" and lying != "Rest" else 0.0)
+		r.set_eyes_closed(1.0 if a.act == "sleep" and lying != "Rest" and a.life.get("sleep") != "heat" else 0.0)
 		r.look(a.head_yaw * 0.7 if look else 0.0, 0.0)
 		r.advance(dt)
 		return
@@ -1607,6 +1612,18 @@ func _wander_target(a: Animal, r: float) -> Vector3:
 	return a.pos
 
 
+## The nearest free ground round an animal that stands in something (a.pos when there is none in 4 m).
+func _way_out(a: Animal) -> Vector3:
+	var turn: float = float(hash(a.key) % 16)  # a flock does not all go one way
+	for ring: int in range(1, 9):
+		for k: int in 8:
+			var p: Vector3 = a.pos + Vector3.FORWARD.rotated(Vector3.UP, TAU * (float(k) + turn / 16.0) / 8.0) * 0.5 * float(ring)
+			if FaunaRules.spot_ok(world.field, _w(p), 0.35) and spot_free(p, a.sp, a.kind, a, a.size):
+				p.y = _ground_y(p)
+				return p
+	return a.pos
+
+
 func _update(a: Animal, dt: float) -> void:
 	a.t -= dt
 	a.fed_t = maxf(0.0, a.fed_t - dt)
@@ -1634,10 +1651,14 @@ func _update(a: Animal, dt: float) -> void:
 			elif (not FaunaRules.spot_ok(world.field, _w(a.pos), 0.2, false) and not FaunaShore.beach(self, a.pos)) or _props_blocked(a.pos, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.8):
 				FaunaLife.end(a)  # not a place to lie or to drink
 				a.target = _wander_target(a, 4.0)
+				if a.target == a.pos:  # its own ground is under a bush that grew: no way starts there
+					a.target = _way_out(a)
 				a.state = St.WALK
 	if a.kind != "school" and a.kind != "swarm":
 		_keep_apart(a)
 	if FaunaLife.step(self, a, dt):  # asleep, drinking, at play, watching Lumi
+		return
+	if a.like in OchreLife.KINDS and OchreLife.update(self, a, dt):  # jerboas, sandgrouse
 		return
 	match a.kind:
 		"cat": _update_cat(a, dt)
@@ -2181,7 +2202,7 @@ func _update_glide(a: Animal, dt: float) -> void:
 	if a.sound_t <= 0.0:
 		a.sound_t = _rng.randf_range(50.0, 120.0)
 		if a.key.get_slice("|", 2) == "0" and _lumi_dist(a) < 40.0:
-			_native_sound("glasswing_call", a.pos, -12.0)
+			_native_sound("glasswing_call" if a.sp == a.like else a.voice, a.pos, -12.0)
 
 
 ## Mossbacks graze slowly and often. Lumi close by doesn't send one running: it tucks into its shell,
