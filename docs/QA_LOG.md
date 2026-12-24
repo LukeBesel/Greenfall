@@ -21,6 +21,8 @@ One save on `78f636347` (batch twenty-six), from the opening on Verdance through
 
 **Side by side from their landings, on `08de3fc22`:** Tidewell until Rime opens (minute 239) and Anvil through its whole story to minute 340. Ten older saves were loaded, played, quit and continued, and one went back to `78f636347`: nothing lost.
 
+**Again with the repairs after the Windows test, on `e773cdc33`.** All passed, no script error: a new game from the opening to the flight to Ochre (minute 129); Rime from its landing until Anvil opens (minute 170), with the repaired skating chapter; Anvil through its whole story (home light at minute 225), with the repaired train chapter; the save above flown from Anvil to Rime, Tidewell and Verdance with a quit and Continue on each; the ending, credits, free play and Continue. Ochre and Tidewell were not played through again on it.
+
 **The test player's own slips, not the game's:** at Rime's Relay Ridge it stood 7.4 m from the receiver, which lets go of Lumi beyond 6 m, and tried again and again. After a restart it walked up and finished the job at once. The visit check presses the pause key on landing; where a planet's finish film starts on landing, that key skips the film.
 
 **UNTESTED:** a real person, the look of the finishes and the ending on a screen, and a planet cleaned to 100% without any help in this save (Verdance and Ochre were, in other runs).
