@@ -18,6 +18,7 @@ uniform float white_amt = 0.5;
 uniform float patch_amt = 0.0;
 
 uniform float shell = 0.0;
+uniform vec3 coat_gain = vec3(1.0); // baked coats: a warmer fur; white bibs, dark socks and noses stay
 uniform bool baked = false;  // vendor models: the vertex colour is the albedo (no coat masks)
 uniform float fur_len = 0.0045;
 uniform float density = 1700.0;
@@ -52,6 +53,8 @@ void vertex() {
 void fragment() {
 	if (baked) {
 		vec3 bc = vc.rgb;
+		float fur = dot(bc, vec3(0.2126, 0.7152, 0.0722));
+		bc *= mix(vec3(1.0), coat_gain, smoothstep(0.07, 0.13, fur) * (1.0 - smoothstep(0.38, 0.52, fur)));
 		float grain0 = vnoise(lp * vec3(density * 0.35, density, density * 0.35));
 		vec3 alb0 = bc * (0.97 + 0.06 * grain0);
 		if (shell > 0.0) {
