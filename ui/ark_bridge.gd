@@ -394,7 +394,9 @@ static func _hours(s: float) -> String:
 func _travel(i: int) -> void:
 	is_open = false
 	EventBus.ui_modal_changed.emit(false)
-	CradleMode.switch_world(i, get_tree())
+	if not CradleMode.switch_world(i, get_tree()):  # its save cannot be read: Lumi stays here, and the game goes on
+		is_open = true
+		close_bridge()
 
 
 func _launch_new() -> void:
