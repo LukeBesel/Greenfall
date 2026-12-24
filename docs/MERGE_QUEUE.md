@@ -9,7 +9,7 @@ Only the lead pushes `team/lead` and builds the apps. Batches are put together a
 | Up to twenty-three | `team/batch-twenty-three` | everything up to PR 318 | in `team/lead` (dc7e5d5a) and in the app |
 | Twenty-four | `team/batch-twenty-four` | fifteen fixes from the bug hunt, the new opening rule for Tidewell and Rime | unit set and play-throughs passed. The lead tests it together with `team/looks-four` and pushes both |
 | Twenty-five | `team/batch-twenty-five` | twenty-four, `team/looks-four`, PRs 322 (contains 319, 320, 321, 323), 329, 333, 335, 336, 337 | tested, its content is in twenty-six |
-| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | CLOSED on 23 Dec, 23:00 UTC. Now the full test set and all play-throughs. Only fixes for real bugs still go in |
+| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | CLOSED on 23 Dec, 23:00 UTC. Final candidate 08de3fc22: full test set and the save play-throughs passed, all 48 groups passed on 78f636347. Only fixes for real bugs still go in |
 
 ## In the final batch
 
@@ -31,6 +31,9 @@ Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depe
 | 383 | the animals on Anvil | unfinished |
 | 370, 371 | Tidewell's extras | unfinished |
 | 373 to 375 | Ochre's extras | unfinished |
+| 377 | Ochre's robots after the story, faster | pace only: 100% at about minute 380 instead of about 475 (estimates). Planned for the first update |
+| 384 | the rest of the save work | smaller finds, not needed for the final version. Planned for the first update |
+| 386 | Anvil's extras | draft, English only. Overlaps with the shared systems in the other extras (364, 370, 371, 373 to 375): choose one version of each shared system before any of them is merged |
 | 364 | Planet 1's fun extras | planned for the first update |
 | 363 | names of the weather sounds | goes in with 351 |
 | 351 | `team/planet-weather` (each planet its own weather) | ready, planned for the first update. Changes the picture and frame rate on every planet and brings new shaders, so everything would have to be tested again |
