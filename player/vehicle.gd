@@ -171,23 +171,41 @@ func use() -> bool:
 func _unbury() -> void:
 	if lumi == null or lumi.world == null or not is_inside_tree() or global_position.distance_to(lumi.global_position) > 60.0:
 		return
+	if _has_room(global_transform):
+		return
+	var t: TargetReach = TargetReach.for_world(lumi.world, true, lumi)
+	if t == null:
+		return
+	var to: Vector3 = t.open_floor(global_position)
+	global_transform = Transform3D(SphereMath.basis_from_up_fwd(to.normalized(), -global_basis.z), to)
+
+
+## A surface this near the sled's own height is what it stands on.
+const STANDS_M: float = 0.25
+
+
+## Whether the hull of a sled parked at `at` is clear of everything solid. It is measured along the slope
+## under it: held level, its nose was in the dune or the ramp it stood on, so it counted as buried and
+## jumped away from where Lumi had got off.
+func _has_room(at: Transform3D) -> bool:
+	var space := get_world_3d().direct_space_state
+	var u: Vector3 = at.origin.normalized()
+	var n: Vector3 = u
+	var foot: Vector3 = at.origin
+	var on := space.intersect_ray(PhysicsRayQueryParameters3D.create(foot + u * 0.6, foot - u * STANDS_M, PhysLayers.SOLID))
+	if not on.is_empty() and (on["normal"] as Vector3).dot(u) > TargetReach.FLOOR_DOT and ((on["position"] as Vector3) - foot).dot(u) < STANDS_M:
+		n = on["normal"]
+		foot = on["position"]
 	var q := PhysicsShapeQueryParameters3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3(1.0, 0.6, 1.8)
 	q.shape = box
 	q.collision_mask = PhysLayers.SOLID
-	var u: Vector3 = global_position.normalized()
-	q.transform = Transform3D(global_basis, global_position + u * 0.5)
-	for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(q, 4):
-		var co: Object = hit.get("collider")
-		if co is Node and (co as Node).is_in_group("ground"):
-			continue
-		var t: TargetReach = TargetReach.for_world(lumi.world, true, lumi)
-		if t == null:
-			return
-		var to: Vector3 = t.open_spot(global_position)
-		global_transform = Transform3D(SphereMath.basis_from_up_fwd(to.normalized(), -global_basis.z), to)
-		return
+	q.transform = Transform3D(Basis(Quaternion(u, n)) * at.basis, foot + n * 0.5)
+	for hit: Dictionary in space.intersect_shape(q, 4):
+		if not (hit["collider"] is Node and (hit["collider"] as Node).is_in_group("ground")):
+			return false
+	return true
 
 
 ## Prompt for the HUD when Lumi is near the parked sled ("" otherwise).

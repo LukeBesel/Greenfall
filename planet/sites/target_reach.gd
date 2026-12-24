@@ -278,6 +278,33 @@ func _surface_h(d: Vector3, soft: Node) -> float:
 	return ((hit["position"] as Vector3) - g).dot(d)
 
 
+## open_spot() for something that is left standing there (the hover-sled): on the floor Lumi walks on, not
+## on the globe's ground, which lies inside or under a deck, a pad, the mended bridge or a base's own
+## dunes. Close by, the floor may be as high as p itself; further off no higher than SURFACE_M (a roof is
+## no floor).
+const FLOOR_LOOK_M: float = 0.6
+const FLOOR_NEAR_M: float = 5.0
+const FLOOR_DOT: float = 0.74  # cos(42 deg): on anything steeper Lumi slides back
+
+
+func open_floor(p: Vector3) -> Vector3:
+	var to: Vector3 = open_spot(p)
+	if space == null:
+		return to
+	var own: Vector3 = terrain.ground(p.normalized())
+	var high: float = SURFACE_M
+	if to.distance_to(own) < FLOOR_NEAR_M:
+		high = maxf(high, (p - own).dot(p.normalized()) + FLOOR_LOOK_M)
+	var d: Vector3 = to.normalized()
+	var ray := PhysicsRayQueryParameters3D.create(to + d * high, to, PhysLayers.WORLD)
+	if ignore is CollisionObject3D:
+		ray.exclude = [(ignore as CollisionObject3D).get_rid()]
+	var hit: Dictionary = space.intersect_ray(ray)
+	if hit.is_empty() or (hit["collider"] as Node).is_in_group("ground") or (hit["normal"] as Vector3).dot(d) < FLOOR_DOT:
+		return to
+	return hit["position"]
+
+
 var last_room: Dictionary = {}  # where the last shut_in() that said yes could walk: see in_room()
 
 
