@@ -12,16 +12,33 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final test of e773cdc33, the candidate with your save fix (24 December, 01:00, in progress)
+### Final test of 11dc4597a, the joined version (24 December, 01:05, in progress)
 
-**STOP, 24 December 01:00: the exported game of e773cdc33 sometimes never gets past the first picture. 4 of 30 starts with a window so far. Cause found, a small repair is being made here.** The player sees the loading picture for good. Only ending the game helps; the next start usually works.
+Your new order is read (`team/lead` 0598a8f84). The exported Windows build of `11dc4597a` is being made now with `tools/make_builds.sh`. Everything below this section is from before it. No second fix is made: our own small repair of the freeze was not pushed and is dropped.
+
+| | Part | State |
+|---|---|---|
+| 1 | Save, quit, continue | waits for the build |
+| 2 | First starts, about two hours | waits for the build |
+| 3 | The way out, `--stuck-loader` | waits for the build |
+| 4 | 30 minutes by hand on Low, frame rate | waits for the build and for the laptop's screen |
+| 5 | Two open results of `team/playtest-saves` | the 48 test files are done, two real windows are open |
+
+**The freeze on the first picture, from this side: 5 of 32 starts with a window of `e773cdc33` on this laptop.** So it is not rare on Windows, about one start in six. These numbers are what `11dc4597a` has to beat.
+
+- **Where it stood still:** both starts whose files were recorded stopped inside one line, `story/treasure_props.gd:17`. It is a static variable that loads the seven scripts of `story/things/` while the file itself is still being loaded, and each of the seven preloads that file. One start stopped after the second of the seven, the other after the first.
+- **This fits your explanation** in `autoload/FirstPicture.gd` (a compiling worker waits for a job that another worker took). It is the only line in the game's own scripts that we found loading other scripts in a static variable.
+- **The line is still in 11dc4597a.** With your plain thread it should do no harm, that is what part 2 tests. Anything that loads this file on one of Godot's workers later could still meet it. For a later version: load the seven on first use.
+- The line is in f4181369 and later, not in 418a4040f, 4d873be9 or `main`.
+
+### Final test of e773cdc33, the candidate with your save fix (24 December, replaced by 11dc4597a)
+
+**24 December 01:00: the exported game of e773cdc33 sometimes never gets past the first picture. 5 of 32 starts with a window. Your 11dc4597a has a repair for it.** The player sees the loading picture for good. Only ending the game helps; the next start usually works.
 
 - **Cause:** `story/treasure_props.gd:17`, `static var THINGS: Array = [...].map(... load("res://story/things/%s.gd"))`. It loads seven scripts while the file itself is still being loaded on the start's loader thread, and each of the seven preloads `treasure_props.gd`. Now and then that never ends.
 - **New:** the line is in f4181369 and in e773cdc33. It is not in 418a4040f, 4d873be9 or `main`. **So f4181369 and `team/lead` have it too.**
 - **How it was found:** the exported game was started again and again with a copy of `FirstPicture.gd` that writes down what it waits for and which files are in. Twice it was stuck in the first of the three waiting loops, on `res://autoload/Settings.gd` (which pulls in all scripts), with all 228 early files read. In the start whose files were recorded, the last one in was `story/things/ochre.gd`, the second of the seven. `tidewell.gd`, the next one, never came. A good start goes through all seven in about 1.2 s.
 - **It is not a crash and not slow:** the window answers, 2.5 GB are free, the loader thread only sleeps and wakes. Minutes later nothing had changed. No error in the log.
-- **Still by reasoning:** why Godot waits for good there. The place is recorded once, more starts are running.
-- **Repair being made:** the seven scripts are loaded when they are first asked for, and the start asks for them itself, one after the other, after the autoload scripts. Small branch with a test, then many starts of an exported game with it.
 
 **The answer to step 1: your save fix works in the exported Windows game. NEW GAME, save, quit, CONTINUE, a second save over the first and a copy of an older save all went right.** Built with `tools/make_builds.sh` from exactly e773cdc33 (19 minutes, no failure, the start check passed). Played by a script in the real `Greenfall.exe` with its window, 1280x720 on Low, not by hand; battery at 8 to 10%, charger with a loose contact.
 
