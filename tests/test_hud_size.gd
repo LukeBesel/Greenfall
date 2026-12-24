@@ -236,3 +236,16 @@ func test_the_audit_counts_hud_size_but_not_a_focus_swell() -> void:
 	assert_almost_eq(UIAudit.rect_of(c).size.x, 150.0, 0.01)
 	c.size = Vector2(200, 40)
 	assert_almost_eq(UIAudit.rect_of(c).size.x, 300.0, 0.01)
+
+
+## At HUD size 150% the arrival card lay over the goal card and the compass.
+func test_the_arrival_card_keeps_clear_of_a_large_goal_card() -> void:
+	var was: float = Settings.hud_scale
+	Settings.hud_scale = 1.0
+	assert_eq(WorldBanner.place(1280.0), Vector2(330.0, 70.0), "as before at the normal size")
+	Settings.hud_scale = 1.5
+	for wide: float in [1280.0, 1920.0, 2560.0]:
+		var at: Vector2 = WorldBanner.place(wide)
+		assert_lte(wide * 0.5 + at.x, wide - HudReadable.SAFE - ObjectiveCard.W * Settings.hud_factor(), "%d: beside the goal card" % wide)
+		assert_gte(at.y, 70.0 * Settings.hud_factor(), "%d: under the compass" % wide)
+	Settings.hud_scale = was

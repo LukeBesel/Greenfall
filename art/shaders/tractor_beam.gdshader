@@ -45,8 +45,8 @@ void fragment() {
 	float ndv = clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
 	float fres = pow(1.0 - ndv, 1.6);
 	// Energy rings travelling up the beam (sharp leading edge, soft tail).
-	// Less flashing: rings and swirl pass one spot about twice a second (it is 15), and no flicker.
-	float run = TIME * mix(1.0, 0.15, calm_light);
+	// Less flashing: rings and swirl together pass one spot under three times a second (rings alone: 15 without it), and no flicker.
+	float run = TIME * mix(1.0, 0.09, calm_light);
 	float ph = fract(dist / ring_spacing + run * ring_speed / ring_spacing);
 	float rings = smoothstep(0.0, 0.12, ph) * smoothstep(0.55, 0.12, ph);
 	// Twisting noise swirl (two octaves) so the field looks alive.

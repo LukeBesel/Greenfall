@@ -1260,7 +1260,7 @@ func _update_ground(delta: float) -> void:
 	var e: float = clampf(_ring_mat.emission_energy_multiplier / RING_E, 0.4, 2.2) * (0.0 if sleeping else 1.0)
 	# The chest lamp faces away from the play camera. Echo a landing pickup in
 	# the existing pool of light. Ease successive scoops into one sustained glow.
-	var pulse: float = 0.0 if Settings.reduced_motion or sleeping else _hopper_pulse
+	var pulse: float = 0.0 if Settings.calm_light() or sleeping else _hopper_pulse
 	var rate: float = 24.0 if pulse > _pickup_glow else 6.0
 	_pickup_glow = lerpf(_pickup_glow, pulse, 1.0 - exp(-rate * delta))
 	var intensity: float = minf(0.96, (0.6 + 0.38 * _pickup_glow + 0.21 * _thrust) * e) * k

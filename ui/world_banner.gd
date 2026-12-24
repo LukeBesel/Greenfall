@@ -4,6 +4,17 @@ extends CanvasLayer
 ## modifiers spelled out, and the Heirloom starting kit. Fades in, holds, fades out.
 
 const HOLD_S: float = 9.0
+const WIDE: float = 660.0
+const NARROW: float = 380.0
+const TOP: float = 70.0  # under the compass and its distance
+
+
+## Half its width and its top: with a large HUD it keeps under the compass and, as far as the words allow,
+## clear of the goal card.
+static func place(view_w: float) -> Vector2:
+	var goal: float = HudReadable.SAFE + (ChecklistCard.W + 24.0) * Settings.hud_factor()
+	var half: float = clampf(view_w * 0.5 - goal - 12.0, NARROW * 0.5, WIDE * 0.5)
+	return Vector2(half if ReadableUI.drawn() > 1.0 else WIDE * 0.5, TOP * ReadableUI.drawn())
 
 
 static func show_world(world: Node, w: Dictionary) -> WorldBanner:
@@ -33,9 +44,10 @@ func _build(w: Dictionary) -> void:
 	pc.anchor_left = 0.5
 	pc.anchor_right = 0.5
 	pc.anchor_top = 0.0
-	pc.offset_left = -330
-	pc.offset_right = 330
-	pc.offset_top = 70
+	var at: Vector2 = place(get_viewport().get_visible_rect().size.x)
+	pc.offset_left = -at.x
+	pc.offset_right = at.x
+	pc.offset_top = at.y
 	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(pc)
 	var vb := VBoxContainer.new()

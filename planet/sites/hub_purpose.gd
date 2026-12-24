@@ -40,6 +40,7 @@ var _spot: Node3D           # the landmark's interact anchor
 var _beacon: Node3D
 var _way: Waypoint
 var _layer: CanvasLayer
+const CARD_TOP: float = 64.0  # px, under the compass and its distance
 var _card: PanelContainer
 var _card_title: Label
 var _card_body: Label
@@ -738,6 +739,7 @@ func _refresh() -> void:
 	# card stays away. It shows when the objective card is about something else.
 	_card.visible = body != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title)) and not guided  # the name first, then the step
 	if _card.visible:
+		_card.offset_top = CARD_TOP * ReadableUI.drawn()  # under the compass, however large that is drawn
 		_card_title.text = title.to_upper()
 		_card_body.text = body
 
@@ -968,7 +970,7 @@ func _build_ui() -> void:
 	ObjectiveCard.quiet_frame(_card)
 	_card.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_card.offset_top = 64.0
+	_card.offset_top = CARD_TOP
 	_card.visible = false
 	root.add_child(_card)
 	var vb := VBoxContainer.new()
