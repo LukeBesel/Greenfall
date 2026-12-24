@@ -2654,8 +2654,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "N"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4800
-#: story/objectives.gd:4872 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4803
+#: story/objectives.gd:4875 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "%d m"
 
@@ -6395,19 +6395,19 @@ msgstr "Flieg mit deiner Rakete zur Gartenzeile. In der Windpumpe steckt eine Er
 msgid "Clean here or fly to %s to wake another base."
 msgstr "Räum hier auf oder flieg nach %s und weck eine weitere Basis."
 
-#: story/objectives.gd:4822
+#: story/objectives.gd:4825
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "Folge dem goldenen Licht. Ziel: %s. Die anderen Lichter sind kein Muss."
 
-#: story/objectives.gd:4861
+#: story/objectives.gd:4864
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "Die Hälfte ist geschafft, Lumi. Dein Team hat zu Hause eine Ladung verbrannt."
 
-#: story/objectives.gd:4865
+#: story/objectives.gd:4868
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Die Hälfte ist geschafft, Lumi. Ich kann dich noch hören."
 
-#: story/objectives.gd:4871 ui/rocket_picker.gd:198
+#: story/objectives.gd:4874 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "%.1f km"
 

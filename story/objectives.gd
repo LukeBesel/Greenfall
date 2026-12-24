@@ -4715,6 +4715,7 @@ const DEPOT_LINE := "Workbench, Upgrades tab. Build Landing Yard's Depot."
 ## Under the title "Walk to Garden Row" the line above read like another step's.
 const DEPOT_FIRST := "Before you go: build Landing Yard's Depot at the workbench."
 const DEPOT_NEAR_M: float = 260.0  # of the workbench: past that the walk has begun
+const DEPOT_EAST_M: float = 450.0  # across the Wend: 260 m lies at the bridge's far end, where the words came and went
 
 func _depot_price() -> Dictionary:
 	var hub := world.get("hub") as Hub if world else null
@@ -4729,7 +4730,9 @@ func _depot_first(def: Dictionary) -> Dictionary:
 		return def
 	var pilot := world.get("patch") as Node3D
 	var bench: Variant = _bench_pos()
-	if pilot == null or not bench is Vector3 or pilot.global_position.distance_to(bench) > DEPOT_NEAR_M:
+	if pilot == null or not bench is Vector3:
+		return def
+	if pilot.global_position.distance_to(bench) > (DEPOT_EAST_M if Bellford.on_east(pilot.global_position) else DEPOT_NEAR_M):
 		return def
 	var out := def.duplicate()
 	out["desc"] = tr(DEPOT_FIRST)
