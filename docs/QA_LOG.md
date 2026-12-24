@@ -1,5 +1,32 @@
 # QA log (second Claude owns this file)
 
+## The whole game in one save, on the final version, 24 December 2026
+
+One save on `78f636347` (batch twenty-six), from the opening on Verdance through the stories of all five planets to the real ending. The test player, no graphics card, game minutes. No script error in any step, no crash, no progress lost.
+
+| Step | Result |
+|---|---|
+| Verdance, opening to the flight to Ochre | done at minute 129 |
+| Ochre until Tidewell opens | done at minute 204 |
+| Tidewell until Rime opens | done at minute 236, 31% clean |
+| Rime until Anvil opens | done at minute 211, 17% clean; about 40 of these minutes were the test player standing still (below) |
+| Anvil, all 19 bases and the home light | done at minute 225, 26% clean |
+| Anvil's Museum | built |
+| Last cleaning, in the order Anvil, Rime, Tidewell, Ochre, Verdance | each reached 100%, played its finish and stayed at 100% after Continue |
+| Flight home, film, credits, free play, Continue | works, all five planets still at 100% |
+
+**STAGED:** the ground still dirty before the last cleaning was handed over by the script, all but one block per planet, which Lumi cleaned with the scoop: 74% of Anvil, 39% of Rime, 38% of Verdance and 12% of Tidewell. On Ochre nothing was handed over: its crews had finished it while Lumi was away. The run was stopped and continued between all steps, twice by stopping the program in the middle of play.
+
+**The tools from later planets, on `08de3fc22`.** Rime counts no further than 80% without Anvil's Heat Core, Tidewell no further than 75% and 90% without the Cryo Beacon and the Heat Core. With tools really earned, both reached 100%, played their finish and stayed at 100% after Continue. It was tried in both orders: Rime cleaned after the core was found, and Rime's ground clean before it (the count waited at 80%, and the finish began on landing with the core, also after the program was stopped in the middle of the finish). The ground was handed over here too. The game says once why the count stops, and the card says "Fly to Anvil". The bar at the top shows the ground, so it can read 100% while the map says 80% restored.
+
+**Side by side from their landings, on `08de3fc22`:** Tidewell until Rime opens (minute 239) and Anvil through its whole story to minute 340. Ten older saves were loaded, played, quit and continued, and one went back to `78f636347`: nothing lost.
+
+**Again with the repairs after the Windows test, on `e773cdc33`.** All passed, no script error: a new game from the opening to the flight to Ochre (minute 129); Rime from its landing until Anvil opens (minute 170), with the repaired skating chapter; Anvil through its whole story (home light at minute 225), with the repaired train chapter; the save above flown from Anvil to Rime, Tidewell and Verdance with a quit and Continue on each; the ending, credits, free play and Continue. Ochre and Tidewell were not played through again on it.
+
+**The test player's own slips, not the game's:** at Rime's Relay Ridge it stood 7.4 m from the receiver, which lets go of Lumi beyond 6 m, and tried again and again. After a restart it walked up and finished the job at once. The visit check presses the pause key on landing; where a planet's finish film starts on landing, that key skips the film.
+
+**UNTESTED:** a real person, the look of the finishes and the ending on a screen, and a planet cleaned to 100% without any help in this save (Verdance and Ochre were, in other runs).
+
 ## Seven testers side by side, 23 December 2026 (branch `team/p1-checks`)
 
 All on `706e8315` (team/lead with PRs 288 and 291). No run got stuck for good. The fixes are in the pull request of this branch, each with a test that fails without it.
@@ -94,6 +121,23 @@ Ochre, Tidewell and Rime are far under the 200, 240 and 280 minutes aimed for. A
 | The harbour radio answered, the story ends | 92.3 | 33.8% | 79 |
 
 15% fell at about minute 63.5 (interpolated between two status lines); the flight to Rime was offered on the card only after the story. The wallet held 389 million Salt at the end, just before the Mk VI drive was paid. No script errors, and the bot never stood still for good: all five island jobs were done, the eighth base's in 5.7 minutes and the ninth's in 3.0. The aim for Tidewell is 240 minutes to 15% on this measure.
+
+**Old saves in newer versions, 23 December 2026 (the pacing bot, no graphics card).** Each save was loaded, compared with what it held, and played on. No script errors in these runs.
+
+| Save | Loaded in | What happened |
+|---|---|---|
+| Just after landing on Ochre, Tidewell, Rime and Anvil (minute 4.5) | `7d2b2cfb` | Money and robots as saved; each was played to minute 20 and woke at least one more base |
+| Ochre, minute 165, the save that stood still at the stone | `fcb26ac8` | The last chapter is played to its end at minute 179.9 |
+| Tidewell, minute 85, six bases, from before the island jobs | `fcb26ac8` | Goes on to its seventh base |
+| Tidewell, minute 94, the end of its older story | `fcb26ac8` | Takes up the mail boat, then flies to base 10 of 12 |
+| Rime, minute 124, 15.0% clean, seven bases | `fcb26ac8` | Plays on to minute 136 |
+| Anvil, minute 55, four bases | `fcb26ac8` | Flies to its fifth base |
+
+The five late saves were loaded again in batch twenty-four (`d89ac13a`): all carry on the same way (Ochre only to minute 176). Two script errors came up, both from a treasure's letter that was still waiting when its base left the world; nothing was lost, and `team/letter-flight` fixes it.
+
+UNTESTED: whether a base that was woken before it had its job shows the work as done on screen; the bot did not go back to one.
+
+A test that sets `SaveManager.dev_dir` switches the autosave on. If its minute runs out during the test, it writes the empty game over the test's save (one false failure in `test_remote_progress.gd`; its clock is now set back first).
 
 **Three hours away, with the slowdown after 15% (`418a4040`, STAGED: the hours were set, the landing is real).** The first number is the landing, the second what the map had said.
 
