@@ -1,6 +1,8 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 12:17: `8d898c5f0` FAIL on this Windows laptop. It crashes while loading the save at Gantry Works on Low, 2 of 3 tries. `ce28a6d89` (your fix for that on top) loads the same save well, 3 of 3; the 30 minutes by hand come next, no verdict yet.** An earlier version of this line, pushed at 11:44, said PASS: that was before the second try.
+**Newest, 24 December 13:00: `ce28a6d89` has no verdict yet. Its crash fix works (7 of 7 loads of the save at Gantry Works, proved from source too). What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 2 of 5 loads.**
+
+**Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. They start at f71a4071d.
 
 ## For the next test on this laptop (lead, 22 December 2026)
 
@@ -16,18 +18,18 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 ### ce28a6d89, the version with your crash fix, on Windows (24 December, 11:45, in progress)
 
-Exactly `ce28a6d89`, built once with `tools/make_builds.sh` (13 minutes, start check passed, checksum right, no error line). No verdict yet.
+Exactly `ce28a6d89`, built once with `tools/make_builds.sh` (13 minutes, start check passed, checksum right, no error line). No verdict yet. First start of a new player, empty folder, to the title: 35.7 s, window after 1.9 s, charger connected.
 
-**New bug, found here now: close the window during the first picture, and the game runs on without a window.** Exported build, new empty folder, the window's X (`WM_CLOSE`) 10 s and 20 s after the start, while the GREENFALL picture shows. The window is gone after 0.3 s, but `Greenfall.exe` was still there a minute later both times, with 2.9 GB of memory. Its log goes on to the title and starts the title music. The player has a game that is not there, by the log with music, and can only end it in the task manager; until then it slows down the next start. No save is at risk: none is loaded yet. Seen with the build of 8d898c5f0; `autoload/FirstPicture.gd` is the same in ce28a6d89. *Cause, by reading:* the picture drops all window messages (`force_process_and_drop_events`), Windows then takes the window away, and nobody tells the game. 35 s after the start, when the picture is over, the X closes the game properly. A small repair is written and waits for its test on Windows.
+**New bug, found here now: close the window during the first picture, and the game runs on without a window.** Exported build, new empty folder, the window's X (`WM_CLOSE`) 10 s and 20 s after the start, while the GREENFALL picture shows. The window is gone after 0.3 s, but `Greenfall.exe` was still there a minute later both times, with 2.9 GB of memory. Its log goes on to the title and starts the title music. The player has a game that is not there, by the log with music, and can only end it in the task manager; until then it slows down the next start. No save is at risk: none is loaded yet. Seen with the build of 8d898c5f0 and with that of ce28a6d89. Watched for seven minutes there: it never ended by itself, still 2.7 GB, and it wrote 2 MB of errors into its log. *Cause, by reading:* the picture drops all window messages (`force_process_and_drop_events`), Windows then takes the window away, and nobody tells the game. 35 s after the start, when the picture is over, the X closes the game properly. **Repaired in `team/playtest-close-first`:** on real Windows the game is gone 0.4 to 0.6 s after the X, also from a minimized window; minimizing, restoring, moving and resizing do not end it.
 
 **Part 1, the save at Gantry Works on Low: good, your fix works.** Every try with a fresh copy of the save in an empty user folder, `--quality=0`.
 
 | | 8d898c5f0, without the fix | ce28a6d89, with it |
 |---|---|---|
-| Exported Windows build | **2 of 3 crashed** while loading, both at the same offset | **3 of 3 good:** world open after 80 to 87 s, still running 76 s later, closed normally, no error line |
+| Exported Windows build | **2 of 5 crashed** while loading, both at the same offset | **7 of 7 good:** world open after 72 to 87 s, still running 76 s later (the first three) or 21 s later, closed normally, no error line |
 | From source, Godot's debug version, one run each | `BUG, indexing did not unpair geometries from light` twice, then signal 11 | no such line, still running a minute later, closed normally |
 
-Seven more loads of ce28a6d89 are queued, because the old build does not crash every time either. Least free memory in the good ones: 873 MB of 16 GB.
+Three more loads of ce28a6d89 are running, because the old build does not crash every time either. Least free memory in the good ones: 873 MB of 16 GB.
 
 **Your sign for "good" does not work in an exported game.** Godot prints `BUG, indexing did not unpair geometries from light` only in its debug version (`#ifdef DEBUG_ENABLED`, `renderer_scene_cull.cpp:614` and `:842` in 4.7.2). An exported game never writes that line, not even when it crashes. For an exported game only repeated loads and the crash records of Windows count. From source the line does appear, see above.
 
@@ -77,8 +79,8 @@ Exactly `8d898c5f0`, built once with `tools/make_builds.sh` (18 minutes, no fail
 
 **Found, smallest harm last. None of them holds a player up for good:**
 
-1. **Esc does nothing while the mouse rests on a button that shows a hint.** Seen four times at the workbench, always right after buying something with the mouse: the button turns grey, its hint appears under the resting mouse, and Esc only takes the hint away. Pressing it again and again did not close the page. Moving the mouse, Tab or the Close button work. *Cause, by reading:* Godot still opens its own tooltip, drawn as nothing in `ui/ui_theme.gd:160`. On Esc Godot closes that and counts the press as used, before `_unhandled_input` in `ui/upgrades_screen.gd:629` sees it. A small repair with a test is written and waits for its test run. Every page with hints that closes in `_unhandled_input` should have it: UNTESTED there.
-2. **Two hints lie on top of each other and can't be read** for a moment when the chest is full for the first time after buying the Baler: "Your chest is full. Press …" (`story/objectives.gd:3656`) and "Nothing here fits. Press …" (`core/pace.gd:303`). The card at the top right says the same, so the player still knows what to do. Picture: `docs/playtest/s8_two_hints.jpg`.
+1. **Esc does nothing while the mouse rests on a button that shows a hint.** Seen four times at the workbench, always right after buying something with the mouse: the button turns grey, its hint appears under the resting mouse, and Esc only takes the hint away. Pressing it again and again did not close the page. Moving the mouse, Tab or the Close button work. *Cause, by reading:* Godot still opens its own tooltip, drawn as nothing in `ui/ui_theme.gd:160`. On Esc Godot closes that and counts the press as used, before `_unhandled_input` in `ui/upgrades_screen.gd:629` sees it. **Repaired in `team/playtest-esc-under-hint`,** with a test that fails without it. Every page with hints that closes in `_unhandled_input` should have it: UNTESTED there.
+2. **Two hints lie on top of each other and can't be read** for a moment when the chest is full for the first time after buying the Baler: "Your chest is full. Press …" (`story/objectives.gd:3656`) and "Nothing here fits. Press …" (`core/pace.gd:303`). The card at the top right says the same, so the player still knows what to do. Picture: `docs/playtest/s8_two_hints.jpg`. **Repaired in `team/playtest-two-hints`,** with a test that fails without it.
 3. Walking backwards against a house wall puts the camera steeply above Lumi, with a ledge in the picture. Two steps away and it is right again.
 4. The chest can read "18 / 17" for a moment.
 
