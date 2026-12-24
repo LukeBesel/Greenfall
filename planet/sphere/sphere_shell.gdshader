@@ -171,7 +171,7 @@ void fragment() {
 	ground = mix(sand_col * 0.9, ground, smoothstep(0.0, 0.12, 1.0 - water));
 	ground = mix(ground, sand_col, sand * 0.6);
 	if (cb_pattern > 0.0) {
-		ground *= 1.0 + cb_pattern * (junk / land) * (0.3 - 0.6 * cb_hatch(wpos, normalize(wpos), 28.0));
+		ground *= 1.0 + cb_pattern * (junk / land) * (0.16 - 0.32 * cb_hatch(wpos, normalize(wpos), 28.0));
 	}
 	vec3 col = mix(ground, sea, wm);
 	col = mix(col, foam_col, foam * 0.55);

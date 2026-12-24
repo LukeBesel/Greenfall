@@ -65,6 +65,7 @@ const CONTACT := Vector3(0.0, 0.03, -0.24)
 const PALL_S := 16.0  # the thick smoke over the wreck, before the ship's own thin column takes over
 const VEIL := Color(0.66, 0.8, 0.95)
 const NIGHT_VEIL := Color("253851")
+const FLOOR_WAIT_MS: int = 60000  # the loading picture waits no longer than this for a pad's floor
 const ORBIT_VEIL := Color("405a75")  # dusk at the edge of the atmosphere
 const SEAT_FOCUS := 0.67  # frame the pilot and the hull together from flare to canopy opening
 const STEP_OFF := Vector3(4.5, 0.0, 3.0)
@@ -427,6 +428,13 @@ func arrive_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTe
 	# Let streaming follow the ship during the approach.
 	lumi.global_position = ship.global_position
 	cam.reset_frame(axis.cross(dir_a))
+	# On a slow computer the floor of the pad took 17 to 20 s behind the plain veil. It is built behind the
+	# loading picture instead, where the same wait has something to look at.
+	var streamer := sm.globe.get("streamer") as SphereStreamer if sm.globe else null
+	if Loader.active and streamer:
+		Loader.hold(self)
+		await streamer.settle_landing(b0.origin, 0, FLOOR_WAIT_MS)
+		Loader.release(self)
 	# Shader warmup can outlast the entire approach. Keep the ship covered
 	# and the skip guard unspent until the last loading frame has faded.
 	await Loader.wait_done()
@@ -1829,6 +1837,7 @@ func _release_radio() -> void:
 
 
 func _exit_tree() -> void:
+	Loader.release(self)
 	_release_radio()
 	_end_climb_out()
 

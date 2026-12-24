@@ -15,6 +15,7 @@ const STEPS: Dictionary = {"v1107_flat_verdance": "glim", "v1107b_flat_oldtown":
 const DROPPED_FLAGS: Array[String] = ["press_hopper", "ledger_act", "ledger_resolved", "ledger_relay_hub", "ledger_coupons", "rocket_ready_unix"]
 
 var _keep: Array
+var _planet: String
 var _args: Dictionary
 var _state: Dictionary
 var _world: Node3D
@@ -25,6 +26,7 @@ func before_all() -> void:
 	_keep = [SaveManager.dev_dir, SaveManager.profile_slot, SaveManager.slot, SaveManager.enabled,
 		CradleMode.profile.duplicate(true), CradleMode.persist, CradleMode.path_override]
 	_state = GameState.to_dict()
+	_planet = PlanetCfg.current
 
 
 func before_each() -> void:
@@ -56,6 +58,8 @@ func after_all() -> void:
 	CradleMode.persist = _keep[5]
 	CradleMode.path_override = _keep[6]
 	GameState.from_dict(_state)
+	PlanetCfg.current = _planet
+	PlanetWords.apply()
 	SteamService.detach()
 
 

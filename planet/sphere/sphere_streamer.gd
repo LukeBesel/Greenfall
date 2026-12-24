@@ -191,7 +191,9 @@ func landing_cells() -> PackedInt32Array:
 ## The camera and pilot can still be hundreds of metres out on approach.
 ## Let normal streaming serve the workers and keep rendering the transition.
 ## Only detail away from the pad is optional when the visual budget expires.
-func settle_landing(pad: Vector3, visual_ms: int) -> void:
+## give_up_ms: comes back without the floor after that long (0 = never).
+func settle_landing(pad: Vector3, visual_ms: int, give_up_ms: int = 0) -> void:
+	var last := Time.get_ticks_msec() + give_up_ms
 	var deadline := Time.get_ticks_msec() + visual_ms
 	set_centre(LANDING_CENTRE, pad, BODY, minf(LANDING_CLEAR_M, near_m))
 	_update_wants()
@@ -210,6 +212,8 @@ func settle_landing(pad: Vector3, visual_ms: int) -> void:
 						break
 			if ready:
 				return
+		if give_up_ms > 0 and Time.get_ticks_msec() >= last:
+			return
 		await get_tree().process_frame
 
 

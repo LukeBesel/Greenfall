@@ -3,16 +3,22 @@ extends SubViewport
 ## creates this world. Keep it independent of both scenes during the switch.
 
 const CAPTION_END := 0.39
+## Seconds after which the portrait is taken once more, whatever the bar does: the first one can come
+## before all of the ship's materials are ready, and a stalled load kept that torn picture for 20 s.
+const RETAKES: Array[float] = [0.4, 1.2, 3.0, 6.0, 12.0]
 
 var ship: ShipModel
 var _camera: Camera3D
 var _focus: Vector3
 var _last_bank := -1.0
+var _born_ms := 0
+var _retakes := 0
 var _engines: Array[RocketPlume] = []
 var _glow: GradientTexture2D
 
 
 func _ready() -> void:
+	_born_ms = Time.get_ticks_msec()
 	own_world_3d = true
 	transparent_bg = true
 	size = Vector2i(1024, 640)
@@ -62,6 +68,9 @@ func _ready() -> void:
 ## During a stall the canvas can move and light the ship using the last
 ## exposure. Never ask a struggling renderer to keep drawing a second world.
 func track(progress: float, still: bool) -> void:
+	if _retakes < RETAKES.size() and (Time.get_ticks_msec() - _born_ms) * 0.001 >= RETAKES[_retakes]:
+		_retakes += 1
+		render_target_update_mode = SubViewport.UPDATE_ONCE
 	if still:
 		return
 	if absf(progress - _last_bank) >= 0.012:

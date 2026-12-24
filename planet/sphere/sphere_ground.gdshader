@@ -571,10 +571,12 @@ void fragment() {
 	col = mix(col, col * 0.4 + vec3(0.006), puddle);
 	col *= (1.0 - 0.59 * contact) * (1.0 - 0.17 * silt);
 	if (cb_pattern > 0.0) {
-		// Dirty land carries a faint hatch, wider far off; its mean shade is the ground's own.
+		// Dirty land carries a faint hatch, wider far off and there half as strong, or it looked like
+		// ploughed fields from the air; its mean shade is the ground's own.
+		float off = far_shell > 0.5 ? 1.0 : smoothstep(40.0, 110.0, length(VERTEX));
 		float lines = far_shell > 0.5 ? cb_hatch(wpos, up, 28.0)
-			: mix(cb_hatch(wpos, up, 1.6), cb_hatch(wpos, up, 14.0), smoothstep(40.0, 110.0, length(VERTEX)));
-		col *= 1.0 + cb_pattern * dirty * (1.0 - water) * (1.0 - ow) * (0.3 - 0.6 * lines);
+			: mix(cb_hatch(wpos, up, 1.6), cb_hatch(wpos, up, 14.0), off);
+		col *= 1.0 + cb_pattern * dirty * (1.0 - water) * (1.0 - ow) * mix(0.3, 0.15, off) * (1.0 - 2.0 * lines);
 	}
 	col = mix(col, col * lod_color, lod_tint);
 	// Stones and grit near the camera catch the sun on one side: the texture's own light and dark taken as
