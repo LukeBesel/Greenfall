@@ -565,6 +565,8 @@ func open_screen() -> void:
 				_offered_crew_tool = true
 			if selected and intro:
 				intro.controls_seen()
+	elif solo == "" and _panel is ListDetail:
+		(_panel as ListDetail).to_top()  # it opened at the row used last, with the first ones out of sight
 	_dev_view()
 	_style_tabs()  # [onboard] the Requests tab appears once the board is open
 	_root.visible = true

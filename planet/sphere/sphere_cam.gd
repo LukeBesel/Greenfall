@@ -977,7 +977,10 @@ func _shelter_limit(chest: Vector3, eye: Vector3, delta: float) -> float:
 		var local := panel.global_transform.affine_inverse()
 		var half := (panel.shape as BoxShape3D).size * 0.5 + Vector3.ONE * 0.18
 		var start := local * chest
-		var hit: Variant = AABB(-half, half * 2.0).intersects_segment(start, local * eye)
+		var box := AABB(-half, half * 2.0)
+		if not panel.get_parent() is CollisionObject3D and box.has_point(start):
+			continue  # he jumps up through an awning: nothing to come in front of
+		var hit: Variant = box.intersects_segment(start, local * eye)
 		if hit is Vector3:
 			limit = minf(limit, start.distance_to(hit))
 	# Ease back out after clearing the edge. A snap starts fresh.

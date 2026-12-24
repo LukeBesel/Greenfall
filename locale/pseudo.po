@@ -50,7 +50,7 @@ msgstr "[Ļàñð ôñ Ôçĥŕé ~~]"
 msgid "Needs %s Lv %d"
 msgstr "[Ñééðš %s Ļv %d ~~]"
 
-#: autoload/Economy.gd:282 ui/list_detail.gd:735
+#: autoload/Economy.gd:282 ui/list_detail.gd:741
 msgid "Needs research: %s"
 msgstr "[Ñééðš ŕéšéàŕçĥ: %s ~~~]"
 
@@ -2651,8 +2651,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "[Ñ ~]"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4805
-#: story/objectives.gd:4877 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4806
+#: story/objectives.gd:4878 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "[%d m ~]"
 
@@ -4803,7 +4803,7 @@ msgid "Full"
 msgstr "[Fûļļ ~]"
 
 #: robots/fabricator/bot_fabricator.gd:1107 robots/fabricator/bot_fabricator.gd:1113 robots/fabricator/bot_fabricator.gd:1130
-#: ui/list_detail.gd:640 ui/profile_picker.gd:146
+#: ui/list_detail.gd:646 ui/profile_picker.gd:146
 msgid "ACTIVE"
 msgstr "[ÀÇŢÎVÉ ~]"
 
@@ -4822,7 +4822,7 @@ msgstr "[ŠÀVÎÑĜ ~]"
 #: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:506
 #: ui/bench_bots.gd:694 ui/bench_bots.gd:735 ui/bench_lists.gd:78
 #: ui/bench_lists.gd:244 ui/garden_placer.gd:152 ui/holo_frame.gd:299
-#: ui/list_detail.gd:1101 ui/rockets_panel.gd:157 ui/stations_panel.gd:139
+#: ui/list_detail.gd:1107 ui/rockets_panel.gd:157 ui/stations_panel.gd:139
 #: ui/tunes_picker.gd:219
 msgid "Next"
 msgstr "[Ñéxţ ~]"
@@ -6367,7 +6367,7 @@ msgstr "[Çĥéšţ ƒûļļ. Fôļļôŵ ţĥé àmbéŕ màŕķéŕ ţô ţĥ�
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Ĥéàð ĥômé: ţĥé bîñ îš ûñðéŕ ţĥé ţàļļ šmôķé. ~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4542 ui/list_detail.gd:1182 ui/objective_card.gd:563
+#: story/objectives.gd:4542 ui/list_detail.gd:1188 ui/objective_card.gd:563
 #: ui/objective_card.gd:967
 msgid "Scoop electronics and metal to find Parts."
 msgstr "[Šçôôþ éļéçţŕôñîçš àñð méţàļ ţô ƒîñð Þàŕţš. ~~~~~~~~~~~~]"
@@ -6392,19 +6392,27 @@ msgstr "[Ţàķé ýôûŕ ŕôçķéţ ţô Ĝàŕðéñ Ŕôŵ. Ţĥé Ŵîñ�
 msgid "Clean here or fly to %s to wake another base."
 msgstr "[Çļéàñ ĥéŕé ôŕ ƒļý ţô %s ţô ŵàķé àñôţĥéŕ bàšé. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4827
+#: story/objectives.gd:4717
+msgid "At the workbench you can now build Landing Yard's Depot."
+msgstr "[Àţ ţĥé ŵôŕķbéñçĥ ýôû çàñ ñôŵ bûîļð Ļàñðîñĝ Ýàŕð'š Ðéþôţ. ~~~~~~~~~~~~~~~~~]"
+
+#: story/objectives.gd:4719
+msgid "Before you go: build Landing Yard's Depot at the workbench."
+msgstr "[Béƒôŕé ýôû ĝô: bûîļð Ļàñðîñĝ Ýàŕð'š Ðéþôţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~]"
+
+#: story/objectives.gd:4828
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "[Fôļļôŵ ţĥé ĝôļð ļîĝĥţ ţô %s. Ôţĥéŕ ļîĝĥţš àŕé ôþţîôñàļ. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4866
+#: story/objectives.gd:4867
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "[Ĥàļƒŵàý, Ļûmî. Ýôûŕ çŕéŵ bûŕñéð à ļôàð bàçķ ĥômé. ~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4870
+#: story/objectives.gd:4871
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "[Ĥàļƒŵàý, Ļûmî. Î çàñ šţîļļ ĥéàŕ ýôû. ~~~~~~~~~~]"
 
-#: story/objectives.gd:4876 ui/rocket_picker.gd:198
+#: story/objectives.gd:4877 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "[%.1f ķm ~]"
 
@@ -6958,7 +6966,7 @@ msgid "Unlocks after %d requests"
 msgstr "[Ûñļôçķš àƒţéŕ %d ŕéqûéšţš ~~~~~~]"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
-#: ui/holo_frame.gd:145 ui/list_detail.gd:975 ui/locker_tab.gd:17
+#: ui/holo_frame.gd:145 ui/list_detail.gd:981 ui/locker_tab.gd:17
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:912
 msgid "Locked"
 msgstr "[Ļôçķéð ~]"
@@ -8442,7 +8450,7 @@ msgstr "[Ţĥîš ŵàý ţô %s. Ĥôļð [%s] ţô bôôšţ. ~~~~~~~~~]"
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "[Môŕé ţôŵñš ñééð šûþþļîéš. Ļéţ'š ûþĝŕàðé ţĥé ŕôçķéţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:566 ui/list_detail.gd:1024
+#: systems/glim/glim_guide.gd:566 ui/list_detail.gd:1030
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "[Šçôôþ Šîžé ÎÎ ĝŕàbš ûþ ţô ţĥŕéé þîéçéš àţ ôñçé. ~~~~~~~~~~~~~]"
 
@@ -8634,7 +8642,7 @@ msgstr "[Šţàĝé ~]"
 #: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
-#: ui/bench_lists.gd:470 ui/list_detail.gd:1102 ui/objective_card.gd:573
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1108 ui/objective_card.gd:573
 #: ui/objective_card.gd:603 ui/objective_card.gd:609
 msgid "Cost"
 msgstr "[Çôšţ ~]"
@@ -9168,8 +9176,8 @@ msgstr "[Šţàŕţîñĝ ķîţ: %s ~~~]"
 msgid "Take  (%d picks)"
 msgstr "[Ţàķé  (%d þîçķš) ~~~]"
 
-#: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:466
-#: ui/list_detail.gd:1089 ui/upgrade_card.gd:83
+#: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:472
+#: ui/list_detail.gd:1095 ui/upgrade_card.gd:83
 msgid "Buy"
 msgstr "[Bûý ~]"
 
@@ -9300,8 +9308,8 @@ msgstr "[Ļévéļš ƒŕôm éàŕļîéŕ çŕéŵš ~~~~~~]"
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
 #: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
-#: ui/bench_lists.gd:398 ui/hotbar.gd:419 ui/list_detail.gd:968
-#: ui/list_detail.gd:1099
+#: ui/bench_lists.gd:398 ui/hotbar.gd:419 ui/list_detail.gd:974
+#: ui/list_detail.gd:1105
 msgid "Level"
 msgstr "[Ļévéļ ~]"
 
@@ -9325,7 +9333,7 @@ msgid "On"
 msgstr "[Ôñ ~]"
 
 #: ui/bench_bots.gd:724 ui/bench_lists.gd:77 ui/bench_lists.gd:243
-#: ui/crew_board.gd:63 ui/list_detail.gd:1100 ui/list_detail.gd:1125
+#: ui/crew_board.gd:63 ui/list_detail.gd:1106 ui/list_detail.gd:1131
 msgid "Now"
 msgstr "[Ñôŵ ~]"
 
@@ -10782,7 +10790,7 @@ msgstr[1] "[%d môŕé šţéþš îñ ţĥîš çĥàþţéŕ ~~~~~~~]"
 msgid "This chapter"
 msgstr "[Ţĥîš çĥàþţéŕ ~]"
 
-#: ui/goals_panel.gd:255 ui/list_detail.gd:638 ui/objective_card.gd:874
+#: ui/goals_panel.gd:255 ui/list_detail.gd:644 ui/objective_card.gd:874
 msgid "DONE"
 msgstr "[ÐÔÑÉ ~]"
 
@@ -11353,35 +11361,35 @@ msgstr "[Fŕéé ƒôŕ évéŕýôñé ţô ûšé (ÇÇ0). Ţĥàñķ ýôû. 
 msgid "Nothing here yet. Keep playing."
 msgstr "[Ñôţĥîñĝ ĥéŕé ýéţ. Ķééþ þļàýîñĝ. ~~~~~~~~]"
 
-#: ui/list_detail.gd:657
+#: ui/list_detail.gd:663
 msgid "FREE"
 msgstr "[FŔÉÉ ~]"
 
-#: ui/list_detail.gd:1019 ui/list_detail.gd:1066
+#: ui/list_detail.gd:1025 ui/list_detail.gd:1072
 msgid "To unlock: %s"
 msgstr "[Ţô ûñļôçķ: %s ~~]"
 
-#: ui/list_detail.gd:1019 ui/list_detail.gd:1066
+#: ui/list_detail.gd:1025 ui/list_detail.gd:1072
 msgid "Locked. Keep playing to unlock it."
 msgstr "[Ļôçķéð. Ķééþ þļàýîñĝ ţô ûñļôçķ îţ. ~~~~~~~~~]"
 
-#: ui/list_detail.gd:1027
+#: ui/list_detail.gd:1033
 msgid "REQUIRES   %s"
 msgstr "[ŔÉQÛÎŔÉŠ   %s ~~]"
 
-#: ui/list_detail.gd:1038 ui/list_detail.gd:1041
+#: ui/list_detail.gd:1044 ui/list_detail.gd:1047
 msgid "You can buy this now."
 msgstr "[Ýôû çàñ bûý ţĥîš ñôŵ. ~~~~]"
 
-#: ui/list_detail.gd:1141
+#: ui/list_detail.gd:1147
 msgid "After buying"
 msgstr "[Àƒţéŕ bûýîñĝ ~]"
 
-#: ui/list_detail.gd:1182
+#: ui/list_detail.gd:1188
 msgid "Pick up trash to earn more."
 msgstr "[Þîçķ ûþ ţŕàšĥ ţô éàŕñ môŕé. ~~~~~~]"
 
-#: ui/list_detail.gd:1185
+#: ui/list_detail.gd:1191
 msgid "You still need %s. %s"
 msgstr "[Ýôû šţîļļ ñééð %s. %s ~~~~]"
 

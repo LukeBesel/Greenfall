@@ -53,6 +53,32 @@ func test_goal_titles_fit_goals_card() -> void:
 		assert_lt(w, max_w, "goal '%s' fits the goals card (%.0f px)" % [g["text"], w])
 
 
+## The workbench opened at the row used last: with a long list the first rows were out of sight.
+func test_the_workbench_list_opens_at_the_top() -> void:
+	GameState.flags["bench_tier"] = BenchTiers.max_tier()
+	GameState.flags["bench_tabs"] = ["patch", "bots", "research", "contracts"]
+	var scr := UpgradesScreen.new()
+	add_child_autofree(scr)
+	scr._set_tab("patch")
+	scr.open_screen()
+	await wait_physics_frames(3)
+	var ld := scr._panel as ListDetail
+	var ids: Array = ld._rows.keys()
+	var sc := ld._list.get_parent() as ScrollContainer
+	assert_gt(ids.size(), 3)
+	ld._select(ids[-1])
+	sc.ensure_control_visible(ld._rows[ids[-1]])
+	await wait_physics_frames(3)
+	scr.close_screen()
+	await wait_physics_frames(3)
+	scr.open_screen()
+	await wait_physics_frames(6)
+	assert_eq(scr.objective_row(), [], "the goal asks for no row here")
+	assert_eq(ld._sel, ids[0], "the first row is chosen")
+	assert_eq(sc.scroll_vertical, 0, "and in view")
+	scr.close_screen()
+
+
 func test_upgrades_screen_tab_closes_and_focus_follows_tabs() -> void:
 	GameState.flags["bench_tier"] = BenchTiers.max_tier()
 	GameState.flags["bench_tabs"] = ["patch", "bots", "research", "contracts"]  # [ui2] all tabs open

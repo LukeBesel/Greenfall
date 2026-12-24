@@ -4713,9 +4713,10 @@ func _bank_crew(task: Dictionary) -> Dictionary:
 ## game, with the Depot's price in the purse for much of it: its own step only comes three bases later. Once
 ## the bridge is open the card offers it while it can be paid, on the east bank and before the long
 ## walk (the yard is on the way). The beam stays on the work, and the step ticks itself off later.
-const DEPOT_LINE := "Workbench, Upgrades tab. Build Landing Yard's Depot."
+## Under "Clean the east bank" it is an extra, so it says what he can do and not where to click.
+const DEPOT_LINE := "At the workbench you can now build Landing Yard's Depot."  # l10n
 ## Under the title "Walk to Garden Row" the line above read like another step's.
-const DEPOT_FIRST := "Before you go: build Landing Yard's Depot at the workbench."
+const DEPOT_FIRST := "Before you go: build Landing Yard's Depot at the workbench."  # l10n
 const DEPOT_NEAR_M: float = 260.0  # of the workbench: past that the walk has begun
 const DEPOT_EAST_M: float = 450.0  # across the Wend: 260 m lies at the bridge's far end, where the words came and went
 

@@ -803,6 +803,9 @@ func _awning(base: Vector3, al: Vector3, out: Vector3, width: float, col: Color,
 	stripes = maxi(4, int(width / 0.32))
 	canopies.append({"at": base, "along": al, "width": width})
 	var left := Vector3(base.x, 2.95, base.z) - al * width * 0.5
+	var reach := out * depth * (0.85 if style == Canopy.MARQUEE else 1.0) + Vector3.DOWN * (0.19 if style == Canopy.MARQUEE else drop)
+	_view_panel(_cur, Transform3D(Basis(-al, al.cross(reach).normalized(), reach.normalized()), left + (al * width + reach) * 0.5),
+		Vector3(width, 0.1, reach.length()))
 	if style == Canopy.MARQUEE:
 		_marquee(left, al, out, width, depth * 0.85, col)
 		return
@@ -980,6 +983,7 @@ func _neon_sign(text: String, center: Vector3, out: Vector3, h: float, col: Colo
 	back.mesh = _deco.mesh()
 	back.material_override = _deco_mat()
 	node.add_child(back)
+	_view_panel(node, xf, Vector3(bw, bh, 0.2))
 	var nm := ShaderMaterial.new()
 	nm.shader = preload("res://art/shaders/neon.gdshader")
 	nm.set_shader_parameter("energy", 5.0)
@@ -2982,7 +2986,8 @@ func _solid_cyl(base: Vector3, r: float, h: float) -> void:
 
 ## A board up on posts: nothing to bump into, but it stood between the camera and Lumi and filled
 ## the view (he walks past behind the yard's name sign). The follow camera comes in front of these
-## as it does for a bus stop's panels (SphereCam._shelter_limit reads the box alone). Not under a
+## as it does for a bus stop's panels (SphereCam._shelter_limit reads the box alone). So too for a shop's
+## awning and neon sign: with a wall behind him the view tilts up over them. Not under a
 ## body, so no physics; under `parent`, so it is hidden with its hub layer.
 func _view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> void:
 	var cs := CollisionShape3D.new()

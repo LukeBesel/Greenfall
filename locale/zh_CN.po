@@ -53,7 +53,7 @@ msgstr "登陆 Ochre"
 msgid "Needs %s Lv %d"
 msgstr "需要%s %d 级"
 
-#: autoload/Economy.gd:282 ui/list_detail.gd:735
+#: autoload/Economy.gd:282 ui/list_detail.gd:741
 msgid "Needs research: %s"
 msgstr "需要研究：%s"
 
@@ -2654,8 +2654,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "北"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4805
-#: story/objectives.gd:4877 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4806
+#: story/objectives.gd:4878 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "%d 米"
 
@@ -4803,7 +4803,7 @@ msgid "Full"
 msgstr "已满"
 
 #: robots/fabricator/bot_fabricator.gd:1107 robots/fabricator/bot_fabricator.gd:1113 robots/fabricator/bot_fabricator.gd:1130
-#: ui/list_detail.gd:640 ui/profile_picker.gd:146
+#: ui/list_detail.gd:646 ui/profile_picker.gd:146
 msgid "ACTIVE"
 msgstr "使用中"
 
@@ -4822,7 +4822,7 @@ msgstr "储备中"
 #: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:506
 #: ui/bench_bots.gd:694 ui/bench_bots.gd:735 ui/bench_lists.gd:78
 #: ui/bench_lists.gd:244 ui/garden_placer.gd:152 ui/holo_frame.gd:299
-#: ui/list_detail.gd:1101 ui/rockets_panel.gd:157 ui/stations_panel.gd:139
+#: ui/list_detail.gd:1107 ui/rockets_panel.gd:157 ui/stations_panel.gd:139
 #: ui/tunes_picker.gd:219
 msgid "Next"
 msgstr "下一个"
@@ -6361,7 +6361,7 @@ msgstr "胸舱已满。跟着琥珀色标记去这座基地的垃圾桶。"
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:4542 ui/list_detail.gd:1182 ui/objective_card.gd:563
+#: story/objectives.gd:4542 ui/list_detail.gd:1188 ui/objective_card.gd:563
 #: ui/objective_card.gd:967
 msgid "Scoop electronics and metal to find Parts."
 msgstr "捡电子设备和金属，从里面找零件。"
@@ -6386,19 +6386,27 @@ msgstr "乘火箭前往花园街。风力水泵里有备用升力线圈。"
 msgid "Clean here or fly to %s to wake another base."
 msgstr "继续清理这里，或飞往%s唤醒另一座基地。"
 
-#: story/objectives.gd:4827
+#: story/objectives.gd:4717
+msgid "At the workbench you can now build Landing Yard's Depot."
+msgstr "现在可以在工作台建造降落场的仓库了。"
+
+#: story/objectives.gd:4719
+msgid "Before you go: build Landing Yard's Depot at the workbench."
+msgstr "出发前：在工作台建造降落场的仓库。"
+
+#: story/objectives.gd:4828
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "跟着金色的光去%s。其他的光可以不管。"
 
-#: story/objectives.gd:4866
+#: story/objectives.gd:4867
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "走到一半了，Lumi。家里的队伍刚烧掉一车捆包。"
 
-#: story/objectives.gd:4870
+#: story/objectives.gd:4871
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "走到一半了，Lumi。我还能听见你。"
 
-#: story/objectives.gd:4876 ui/rocket_picker.gd:198
+#: story/objectives.gd:4877 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
@@ -6952,7 +6960,7 @@ msgid "Unlocks after %d requests"
 msgstr "完成 %d 个委托后解锁"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
-#: ui/holo_frame.gd:145 ui/list_detail.gd:975 ui/locker_tab.gd:17
+#: ui/holo_frame.gd:145 ui/list_detail.gd:981 ui/locker_tab.gd:17
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:912
 msgid "Locked"
 msgstr "未解锁"
@@ -8419,7 +8427,7 @@ msgstr "去%s走这边。按住 [%s] 就能加速。"
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "还有城镇需要补给。去工作台升级火箭吧。"
 
-#: systems/glim/glim_guide.gd:566 ui/list_detail.gd:1024
+#: systems/glim/glim_guide.gd:566 ui/list_detail.gd:1030
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "铲斗容量升到 II 级，一次最多能捡三件。"
 
@@ -8611,7 +8619,7 @@ msgstr "阶段"
 #: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
-#: ui/bench_lists.gd:470 ui/list_detail.gd:1102 ui/objective_card.gd:573
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1108 ui/objective_card.gd:573
 #: ui/objective_card.gd:603 ui/objective_card.gd:609
 msgid "Cost"
 msgstr "费用"
@@ -9145,8 +9153,8 @@ msgstr "初始配置：%s"
 msgid "Take  (%d picks)"
 msgstr "领取（可选 %d 次）"
 
-#: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:466
-#: ui/list_detail.gd:1089 ui/upgrade_card.gd:83
+#: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:472
+#: ui/list_detail.gd:1095 ui/upgrade_card.gd:83
 msgid "Buy"
 msgstr "购买"
 
@@ -9276,8 +9284,8 @@ msgstr "继承等级"
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
 #: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
-#: ui/bench_lists.gd:398 ui/hotbar.gd:419 ui/list_detail.gd:968
-#: ui/list_detail.gd:1099
+#: ui/bench_lists.gd:398 ui/hotbar.gd:419 ui/list_detail.gd:974
+#: ui/list_detail.gd:1105
 msgid "Level"
 msgstr "等级"
 
@@ -9301,7 +9309,7 @@ msgid "On"
 msgstr "开"
 
 #: ui/bench_bots.gd:724 ui/bench_lists.gd:77 ui/bench_lists.gd:243
-#: ui/crew_board.gd:63 ui/list_detail.gd:1100 ui/list_detail.gd:1125
+#: ui/crew_board.gd:63 ui/list_detail.gd:1106 ui/list_detail.gd:1131
 msgid "Now"
 msgstr "当前"
 
@@ -10752,7 +10760,7 @@ msgstr[0] "本章还有%d个步骤"
 msgid "This chapter"
 msgstr "本章"
 
-#: ui/goals_panel.gd:255 ui/list_detail.gd:638 ui/objective_card.gd:874
+#: ui/goals_panel.gd:255 ui/list_detail.gd:644 ui/objective_card.gd:874
 msgid "DONE"
 msgstr "完成"
 
@@ -11323,35 +11331,35 @@ msgstr "所有人均可自由使用（CC0）。谢谢。"
 msgid "Nothing here yet. Keep playing."
 msgstr "这里还什么都没有。继续游戏吧。"
 
-#: ui/list_detail.gd:657
+#: ui/list_detail.gd:663
 msgid "FREE"
 msgstr "免费"
 
-#: ui/list_detail.gd:1019 ui/list_detail.gd:1066
+#: ui/list_detail.gd:1025 ui/list_detail.gd:1072
 msgid "To unlock: %s"
 msgstr "解锁方法：%s"
 
-#: ui/list_detail.gd:1019 ui/list_detail.gd:1066
+#: ui/list_detail.gd:1025 ui/list_detail.gd:1072
 msgid "Locked. Keep playing to unlock it."
 msgstr "未解锁。继续玩就能解锁。"
 
-#: ui/list_detail.gd:1027
+#: ui/list_detail.gd:1033
 msgid "REQUIRES   %s"
 msgstr "需要   %s"
 
-#: ui/list_detail.gd:1038 ui/list_detail.gd:1041
+#: ui/list_detail.gd:1044 ui/list_detail.gd:1047
 msgid "You can buy this now."
 msgstr "现在可以买了。"
 
-#: ui/list_detail.gd:1141
+#: ui/list_detail.gd:1147
 msgid "After buying"
 msgstr "购买后"
 
-#: ui/list_detail.gd:1182
+#: ui/list_detail.gd:1188
 msgid "Pick up trash to earn more."
 msgstr "捡垃圾就能赚到更多。"
 
-#: ui/list_detail.gd:1185
+#: ui/list_detail.gd:1191
 msgid "You still need %s. %s"
 msgstr "还需要 %s。%s"
 
@@ -37290,9 +37298,6 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
-
-#~ msgid "Before you go: build Landing Yard's Depot at the workbench."
-#~ msgstr "出发前：在工作台建造降落场的仓库。"
 
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  隐藏面板"

@@ -1669,6 +1669,8 @@ static func _town_route() -> bool:
 
 static func _scoop_piece(f: HexField, pid: int) -> void:
 	await _linger("piece")
+	if not is_instance_valid(_p):  # quit to the title meanwhile
+		return
 	if f.piece_alive[pid] != 1:  # a robot took it while he looked
 		return
 	var at: Vector3 = f.piece_pos[pid]
@@ -1682,7 +1684,7 @@ static func _scoop_piece(f: HexField, pid: int) -> void:
 	var close_or_full := func() -> bool:
 		return _p.global_position.distance_to(at) < 1.3 or not _p.compartment.can_accept(_p.capacity())
 	await _walk_to(func() -> Vector3: return at, close_or_full, "a piece", 1.0, timeout, true)
-	if _answered:
+	if _answered or not is_instance_valid(_p):
 		return
 	if _cue_visible():
 		await _answer_cue()
@@ -1695,7 +1697,7 @@ static func _scoop_piece(f: HexField, pid: int) -> void:
 	_hold_action("scoop", true)
 	var t0: float = _gt()
 	while f.piece_alive[pid] == 1 and _gt() - t0 < 3.0 and _p.compartment.can_accept(_p.capacity()):
-		if await _watch_scoop(3):
+		if await _watch_scoop(3) or not is_instance_valid(_p):
 			return
 	_hold_action("scoop", false)
 	if f.piece_alive[pid] == 1 and _p.compartment.can_accept(_p.capacity()):
@@ -2171,7 +2173,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 	var corner := Vector3.INF
 	_trail.clear()
 	var trail_t: float = 0.0
-	while not bool(arrived.call()):
+	while is_instance_valid(_p) and not bool(arrived.call()):
 		# A Bloom Core film can play midway through a scoop. It owns the
 		# controls, so it isn't time spent trying to get around an obstacle.
 		if _full and not _input_on():
@@ -2352,6 +2354,8 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			side_dir = -side_dir
 			still = 0.0
 	_release_all()
+	if not is_instance_valid(_p):  # quit to the title on the way
+		return
 	await _frames(3)
 
 

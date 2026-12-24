@@ -53,7 +53,7 @@ msgstr "Aterriza en Ochre"
 msgid "Needs %s Lv %d"
 msgstr "Necesita %s Nv %d"
 
-#: autoload/Economy.gd:282 ui/list_detail.gd:735
+#: autoload/Economy.gd:282 ui/list_detail.gd:741
 msgid "Needs research: %s"
 msgstr "Necesita investigación: %s"
 
@@ -2654,8 +2654,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "N"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4805
-#: story/objectives.gd:4877 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4806
+#: story/objectives.gd:4878 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "%d m"
 
@@ -4806,7 +4806,7 @@ msgid "Full"
 msgstr "Lleno"
 
 #: robots/fabricator/bot_fabricator.gd:1107 robots/fabricator/bot_fabricator.gd:1113 robots/fabricator/bot_fabricator.gd:1130
-#: ui/list_detail.gd:640 ui/profile_picker.gd:146
+#: ui/list_detail.gd:646 ui/profile_picker.gd:146
 msgid "ACTIVE"
 msgstr "ACTIVO"
 
@@ -4825,7 +4825,7 @@ msgstr "AHORRO"
 #: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:506
 #: ui/bench_bots.gd:694 ui/bench_bots.gd:735 ui/bench_lists.gd:78
 #: ui/bench_lists.gd:244 ui/garden_placer.gd:152 ui/holo_frame.gd:299
-#: ui/list_detail.gd:1101 ui/rockets_panel.gd:157 ui/stations_panel.gd:139
+#: ui/list_detail.gd:1107 ui/rockets_panel.gd:157 ui/stations_panel.gd:139
 #: ui/tunes_picker.gd:219
 msgid "Next"
 msgstr "Siguiente"
@@ -6370,7 +6370,7 @@ msgstr "Cofre lleno. Sigue el marcador ámbar hasta el contenedor de esta base."
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Tu cofre está lleno. Vuelve a casa: el contenedor está bajo la columna de humo."
 
-#: story/objectives.gd:4542 ui/list_detail.gd:1182 ui/objective_card.gd:563
+#: story/objectives.gd:4542 ui/list_detail.gd:1188 ui/objective_card.gd:563
 #: ui/objective_card.gd:967
 msgid "Scoop electronics and metal to find Parts."
 msgstr "Recoge aparatos electrónicos y metal para encontrar piezas."
@@ -6395,19 +6395,27 @@ msgstr "Vuela a la Calle de los Jardines. La Bomba de viento tiene una bobina de
 msgid "Clean here or fly to %s to wake another base."
 msgstr "Limpia aquí o vuela a %s para despertar otra base."
 
-#: story/objectives.gd:4827
+#: story/objectives.gd:4717
+msgid "At the workbench you can now build Landing Yard's Depot."
+msgstr "Ya puedes construir el Depósito del Patio de aterrizaje en el banco de trabajo."
+
+#: story/objectives.gd:4719
+msgid "Before you go: build Landing Yard's Depot at the workbench."
+msgstr "Antes de irte: construye el Depósito del Patio de aterrizaje en el banco de trabajo."
+
+#: story/objectives.gd:4828
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "Sigue la luz dorada hasta %s. Las demás luces son opcionales."
 
-#: story/objectives.gd:4866
+#: story/objectives.gd:4867
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "Ya vas por la mitad, Lumi. Tu equipo ha quemado una carga en casa."
 
-#: story/objectives.gd:4870
+#: story/objectives.gd:4871
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Ya vas por la mitad, Lumi. Todavía te oigo."
 
-#: story/objectives.gd:4876 ui/rocket_picker.gd:198
+#: story/objectives.gd:4877 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -6961,7 +6969,7 @@ msgid "Unlocks after %d requests"
 msgstr "Se desbloquea tras %d encargos"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
-#: ui/holo_frame.gd:145 ui/list_detail.gd:975 ui/locker_tab.gd:17
+#: ui/holo_frame.gd:145 ui/list_detail.gd:981 ui/locker_tab.gd:17
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:912
 msgid "Locked"
 msgstr "Bloqueado"
@@ -8445,7 +8453,7 @@ msgstr "%s, por aquí. Mantén [%s] para acelerar."
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "Más ciudades necesitan suministros. Mejoremos el cohete en el banco de trabajo."
 
-#: systems/glim/glim_guide.gd:566 ui/list_detail.gd:1024
+#: systems/glim/glim_guide.gd:566 ui/list_detail.gd:1030
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "Con Tamaño de pala II recoges hasta tres objetos a la vez."
 
@@ -8637,7 +8645,7 @@ msgstr "Etapa"
 #: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
-#: ui/bench_lists.gd:470 ui/list_detail.gd:1102 ui/objective_card.gd:573
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1108 ui/objective_card.gd:573
 #: ui/objective_card.gd:603 ui/objective_card.gd:609
 msgid "Cost"
 msgstr "Coste"
@@ -9171,8 +9179,8 @@ msgstr "Equipo inicial: %s"
 msgid "Take  (%d picks)"
 msgstr "Elegir  (quedan %d)"
 
-#: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:466
-#: ui/list_detail.gd:1089 ui/upgrade_card.gd:83
+#: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:472
+#: ui/list_detail.gd:1095 ui/upgrade_card.gd:83
 msgid "Buy"
 msgstr "Comprar"
 
@@ -9303,8 +9311,8 @@ msgstr "Niveles heredados"
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
 #: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
-#: ui/bench_lists.gd:398 ui/hotbar.gd:419 ui/list_detail.gd:968
-#: ui/list_detail.gd:1099
+#: ui/bench_lists.gd:398 ui/hotbar.gd:419 ui/list_detail.gd:974
+#: ui/list_detail.gd:1105
 msgid "Level"
 msgstr "Nivel"
 
@@ -9328,7 +9336,7 @@ msgid "On"
 msgstr "Sí"
 
 #: ui/bench_bots.gd:724 ui/bench_lists.gd:77 ui/bench_lists.gd:243
-#: ui/crew_board.gd:63 ui/list_detail.gd:1100 ui/list_detail.gd:1125
+#: ui/crew_board.gd:63 ui/list_detail.gd:1106 ui/list_detail.gd:1131
 msgid "Now"
 msgstr "Ahora"
 
@@ -10785,7 +10793,7 @@ msgstr[1] "Faltan %d pasos en este capítulo"
 msgid "This chapter"
 msgstr "Este capítulo"
 
-#: ui/goals_panel.gd:255 ui/list_detail.gd:638 ui/objective_card.gd:874
+#: ui/goals_panel.gd:255 ui/list_detail.gd:644 ui/objective_card.gd:874
 msgid "DONE"
 msgstr "HECHO"
 
@@ -11356,35 +11364,35 @@ msgstr "De uso libre para todos (CC0). Gracias."
 msgid "Nothing here yet. Keep playing."
 msgstr "Aquí aún no hay nada. Sigue jugando."
 
-#: ui/list_detail.gd:657
+#: ui/list_detail.gd:663
 msgid "FREE"
 msgstr "GRATIS"
 
-#: ui/list_detail.gd:1019 ui/list_detail.gd:1066
+#: ui/list_detail.gd:1025 ui/list_detail.gd:1072
 msgid "To unlock: %s"
 msgstr "Para desbloquear: %s"
 
-#: ui/list_detail.gd:1019 ui/list_detail.gd:1066
+#: ui/list_detail.gd:1025 ui/list_detail.gd:1072
 msgid "Locked. Keep playing to unlock it."
 msgstr "Bloqueado. Sigue jugando para desbloquearlo."
 
-#: ui/list_detail.gd:1027
+#: ui/list_detail.gd:1033
 msgid "REQUIRES   %s"
 msgstr "REQUIERE   %s"
 
-#: ui/list_detail.gd:1038 ui/list_detail.gd:1041
+#: ui/list_detail.gd:1044 ui/list_detail.gd:1047
 msgid "You can buy this now."
 msgstr "Ya puedes comprarlo."
 
-#: ui/list_detail.gd:1141
+#: ui/list_detail.gd:1147
 msgid "After buying"
 msgstr "Tras la compra"
 
-#: ui/list_detail.gd:1182
+#: ui/list_detail.gd:1188
 msgid "Pick up trash to earn more."
 msgstr "Recoge basura para ganar más."
 
-#: ui/list_detail.gd:1185
+#: ui/list_detail.gd:1191
 msgid "You still need %s. %s"
 msgstr "Aún necesitas %s. %s"
 
@@ -37324,9 +37332,6 @@ msgstr ""
 "Marit está fuera. Dice que la lanzadera no va a esperar, y que ella sí. Así que me voy.\n"
 "\n"
 "Inger"
-
-#~ msgid "Before you go: build Landing Yard's Depot at the workbench."
-#~ msgstr "Antes de irte: construye el Depósito del Patio de aterrizaje en el banco de trabajo."
 
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  ocultar panel"

@@ -32,10 +32,23 @@ func _board(d: StreetDressing, level: int) -> AABB:
 	return AABB(Vector3(d._sign_x - 2.4, 2.85 - 0.65, z - 0.04), Vector3(4.8, 1.3, 0.08))
 
 
+func _panels(d: StreetDressing) -> Array:
+	return get_tree().get_nodes_in_group(&"shelter_panel").filter(func(n: Node) -> bool:
+		return d.is_ancestor_of(n) and not n.get_parent() is CollisionObject3D)
+
+
+## The panels of the yard's own sign: the shops' awnings and neon signs over the pavement have theirs too.
+func _boards(d: StreetDressing) -> Array:
+	var at := Vector2(d._sign_x, d._sign_z)
+	return _panels(d).filter(func(n: Node) -> bool:
+		var p := d.to_local((n as Node3D).global_position)
+		return Vector2(p.x, p.z).distance_to(at) < 1.0)
+
+
 func test_the_camera_never_sits_behind_the_yard_sign(level: int = use_parameters([1, 3])) -> void:
 	var d: StreetDressing = await _yard(level)
 	var board: AABB = _board(d, level)
-	var panels: Array = d.find_children("ViewPanel", "CollisionShape3D", true, false).filter(func(n: Node) -> bool: return (n as Node3D).is_visible_in_tree())
+	var panels: Array = _boards(d).filter(func(n: Node) -> bool: return (n as Node3D).is_visible_in_tree())
 	assert_eq(panels.size(), 1, "the sign that shows has a panel for the camera")
 	if panels.size() == 1:
 		var cs: CollisionShape3D = panels[0]
@@ -70,7 +83,7 @@ func test_the_camera_never_sits_behind_the_yard_sign(level: int = use_parameters
 func test_a_hidden_layers_sign_does_not_hold_the_camera() -> void:
 	var d: StreetDressing = await _yard(1)
 	var shown: int = 0
-	for n: Node in d.find_children("ViewPanel", "CollisionShape3D", true, false):
+	for n: Node in _boards(d):
 		assert_true(n.is_in_group(&"shelter_panel"))
 		shown += 1 if (n as Node3D).is_visible_in_tree() else 0
 	assert_eq(shown, 1, "level 1: the painted board alone (the holo sign comes with level 3)")
@@ -117,3 +130,35 @@ func test_the_departing_ship_is_not_behind_the_yard_sign() -> void:
 			assert_gt(eye.z, board.get_center().z, "in front of the board")
 		else:
 			assert_lt(eye.z, board.get_center().z, "the case: 16 m back is behind it")
+
+
+## With a wall close behind Lumi the view tilts up over him: a shop's awning, or its neon sign, then
+## covered half the picture (Stack Works). Both have a panel, and jumping up through an awning is no reason to come in.
+func test_an_awning_and_a_neon_sign_have_a_panel_for_the_camera() -> void:
+	var d: StreetDressing = await _yard(1)
+	assert_gt(d.canopies.size(), 0, "the street has awnings")
+	var panels: Array = _panels(d)
+	for c: Dictionary in d.canopies:
+		var near: Array = panels.filter(func(n: Node) -> bool:
+			var p := d.to_local((n as Node3D).global_position)
+			return Vector2(p.x - c.at.x, p.z - c.at.z).length() < 1.2 and p.y > 2.2 and p.y < 3.0 \
+				and absf(((n as CollisionShape3D).shape as BoxShape3D).size.x - c.width) < 0.01)
+		assert_eq(near.size(), 1, "one panel along the awning at %s" % c.at)
+	for n: Node in d.find_children("NeonSign*", "Node3D", true, false):
+		assert_not_null(n.get_node_or_null("ViewPanel"), "%s has a panel" % n.name)
+	var t := CamTarget.new()
+	add_child_autofree(t)
+	var cam := SphereCam.new()
+	cam.surface = SphereSurface.new(R)
+	cam.target = t
+	cam.input_enabled = false
+	add_child_autofree(cam)
+	cam.set_process(false)
+	var first: Vector3 = d.canopies[0].at
+	var awning: CollisionShape3D = panels.filter(func(n: Node) -> bool:
+		var p := d.to_local((n as Node3D).global_position)
+		return Vector2(p.x - first.x, p.z - first.z).length() < 1.2 and p.y < 3.0)[0]
+	var mid := awning.global_position
+	var out := awning.global_basis.z.normalized()
+	assert_true(is_finite(cam._shelter_limit(mid + Vector3.DOWN * 1.5 + out * 0.2, mid + Vector3.UP * 2.0, 0.0)), "from above: it is in the way")
+	assert_false(is_finite(cam._shelter_limit(mid, mid + Vector3.UP * 2.0, 0.0)), "he is in it: it is not")

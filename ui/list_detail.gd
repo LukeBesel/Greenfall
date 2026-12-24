@@ -381,6 +381,12 @@ func select_id(id: String) -> bool:
 	return true
 
 
+## The page as it is first seen: the first row chosen and in view.
+func to_top() -> void:
+	_sel = ""
+	(_list.get_parent() as ScrollContainer).scroll_vertical = 0
+
+
 func next_category(step: int) -> bool:
 	var ids: Array = _cat_btns.keys()
 	if ids.size() <= 1:
