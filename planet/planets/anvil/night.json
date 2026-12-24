@@ -40,7 +40,7 @@
   "street": {"limit": 10, "loads": [{"id": "lamps", "run": 3, "start": 3, "sign": "lamp"}, {"id": "pump", "run": 3, "start": 8, "sign": "pump"}, {"id": "canteen", "run": 3, "start": 3, "sign": "cup"}]},
   "share": {"limit": 20, "on": ["street"], "loads": [{"id": "bakery", "run": 2, "start": 2, "sign": "cup"}, {"id": "street", "run": 6, "start": 9, "sign": "lamp"}, {"id": "houses", "run": 2, "start": 2, "sign": "house"}, {"id": "wash", "run": 4, "start": 10, "sign": "pump"}, {"id": "well", "run": 5, "start": 16, "sign": "pump"}]}
  },
- "camera": {"board": [4.6, -0.2]},
+ "camera": {"board": [3.3, -0.16, 0.72]},
  "film": {"dusk": 0.79, "far": [-140.0, -290.0]},
  "lines": {
   "line1": {"drum": [-84.0, 64.0], "metres": 92.0, "goal": "a3", "pylons": {"a1": [-95.0, 88.0], "a2": [-81.0, 111.0], "a3": [-92.0, 141.0]}},

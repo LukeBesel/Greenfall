@@ -38,6 +38,7 @@ const LANE_M: float = 4.0         # half a lane
 const HAND := Vector3(0.0, 0.62, 0.34)  # where he holds the end, in his own frame
 const JUMP_M: float = 5.0         # further in one tick: he was carried off, not walking
 const REST_S: float = 0.5         # after hanging, E does nothing for a moment
+const PROMPT_PX: float = 60.0
 const DIAL_LIMIT: float = 0.7     # where the red begins on the big meter
 const CLEAR_US: int = 1500
 const WARM := Color(1.0, 0.74, 0.42)
@@ -72,6 +73,8 @@ var _rows: Dictionary = {}        # row id -> Transform3D
 var _lights: Dictionary = {}      # street -> [{"node", "make", "k", "want", "wait"}]
 var _turn: float = 0.0
 var _board_node: Node3D
+var _chair: Node3D
+var _view: Node3D
 var _board_id: String = ""
 var _pick: int = 0
 var _side_down: bool = false
@@ -84,6 +87,7 @@ var _clock: float = 0.0
 var _was: Vector2 = Vector2.INF   # where the hand was in the last tick
 var _slack_t: float = 0.0         # how long he has stood at the cable's end
 var _panel: CanvasLayer
+var _pill: PanelContainer
 var _panel_text: Label
 var _panel_left: Label
 var _lanes: Array = []            # [frame, half size]
@@ -430,6 +434,16 @@ static func _finished(c: AnvilOutskirts.Ctx) -> Node3D:
 
 func _build_hut() -> void:
 	hut = _add(Props.substation(), _stand(_v(cfg["hut"]["at"]), float(cfg["hut"]["yaw"]), Vector2(6.0, 5.0)))
+	var knob: KitMesh.Builder = Props.Yard.builder(431)
+	Props.Yard.box(knob, "paint:black", Vector3(0.07, 0.07, 0.5), KitMesh.xf(Vector3(-3.0, 2.56, -2.64)), 0.01)
+	Props.pin_insulator(knob, KitMesh.xf(Vector3(-3.0, 2.59, -2.86)), 0.1, 0.24)
+	hut.add_child(KitMesh.instance(knob, "repaired", false))
+	_chair = Node3D.new()  # beside the board, so that he doesn't stand before the switches
+	hut.add_child(_chair)
+	_chair.transform = Transform3D(Basis(Vector3.UP, PI + 0.5), Vector3(1.75, 0.3, -2.75))
+	_view = Node3D.new()
+	hut.add_child(_view)
+	_view.position = Vector3(0.0, float(cfg["camera"]["board"][2]), -Props.BOARD_Z)
 	_solid(hut, Vector3(0.0, 1.6, 0.35), Vector3(6.2, 4.2, 4.5))
 	for s: float in [-1.0, 1.0]:
 		_solid(hut, Vector3(s * 2.5, 1.6, -2.2), Vector3(1.2, 4.2, 0.7))
@@ -522,6 +536,8 @@ func _build_lines() -> void:
 		add_child(ropes[id])
 		# From the hut to its drums, and from the dance hall to its own: a cable that hangs there already.
 		var from: Vector3 = (hut.get_node("Line") as Node3D).global_position
+		if id != "line2":  # round the corner, so that no cable hangs before the board
+			from = hut.global_transform * Vector3(-3.0, 2.86, -2.86)
 		if id == "line4":
 			from = (_rows["hall"] as Transform3D) * Vector3(-5.0, 5.2, -float(cfg["hall"]["size"][2]) * 0.5 - 0.15)
 		add_child(_feed(from, drum.global_transform * Vector3(0.0, 0.62, 0.0)))
@@ -1085,6 +1101,7 @@ func _build_panel() -> void:
 	pill.offset_bottom = -Seat.STRIP_UP_PX
 	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.add_child(pill)
+	_pill = pill
 	var rows := VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 5)
 	pill.add_child(rows)
@@ -1110,6 +1127,8 @@ func _tell() -> void:
 	if not on:
 		return
 	var c: Cable = _cable()
+	_pill.offset_bottom = -Seat.STRIP_UP_PX - (PROMPT_PX if _lumi.prompt != "" else 0.0)  # room for what E does
+	_pill.offset_top = _pill.offset_bottom
 	_panel_left.text = Words.metres_left(c.left())
 	_panel_text.text = Words.hint(_carry_hint(c))
 	if Input.is_action_just_pressed("drop") and _lumi.carried.is_empty() and not _busy:
@@ -1169,10 +1188,9 @@ func _sit() -> void:
 	if seat.taken() or _hopping():
 		return
 	var v: Array = cfg["camera"]["board"]
-	var chair: Node3D = hut.get_node("Seat")
 	_side_down = true
 	_full_t = 0.0
-	seat.sit(hut, {"at": chair, "look": hut.get_node("Look"), "distance": float(v[0]), "pitch": float(v[1]), "fwd": -chair.global_basis.z})
+	seat.sit(hut, {"at": _chair, "look": _view, "distance": float(v[0]), "pitch": float(v[1]), "fwd": hut.global_basis.z})
 	Audio.play("clunk", 1.1, -9.0)
 	_say("board" if part() == "street" else "share")
 	_keep()
@@ -1270,7 +1288,7 @@ func _show_board(delta: float) -> void:
 	_pin.visible = seat.taken() and _full_t <= 0.0
 	if _pin.visible:
 		var to: Node3D = _board_node.get_node("Breaker" if _pick >= board.loads.size() else "Sign%d" % _pick)
-		var up: float = 0.3 if _pick >= board.loads.size() else 0.27
+		var up: float = 0.3 if _pick >= board.loads.size() else 0.39
 		_pin.global_transform = Transform3D(_board_node.global_basis, to.global_position + _board_node.global_basis * Vector3(0.0, up + 0.015 * sin(_clock * 3.0), -0.12))
 
 
@@ -1400,7 +1418,7 @@ func _shots(film: Cine, far: Node3D) -> void:
 	var words: PackedStringArray = Words.closing()
 	var h: Transform3D = hut.global_transform
 	# He at the lever, the dark streets behind him.
-	_shot(film, h * Vector3(6.4, 2.3, -7.4), h * Vector3(5.2, 2.0, -6.4), h * Vector3(1.6, 1.4, -2.0), h * Vector3(1.6, 1.5, -2.0), 50.0, 5.0)
+	_shot(film, h * Vector3(-0.6, 2.2, -9.0), h * Vector3(0.5, 1.9, -7.4), h * Vector3(1.5, 1.5, -2.4), h * Vector3(1.9, 1.6, -2.4), 50.0, 5.0)
 	await film.hold(0.3)
 	film.fade_to(0.0, 0.9)
 	if await film.hold(0.6):
@@ -1423,7 +1441,7 @@ func _shots(film: Cine, far: Node3D) -> void:
 	film.wren(words[1])
 	if await film.hold(5.6):
 		return
-	_shot(film, _ground(Vector2(-178.0, 27.0), 10.0), _ground(Vector2(-190.0, 34.0), 6.4), _ground(Vector2(-216.0, 28.0), 3.0), _ground(Vector2(-217.0, 32.0), 3.0), 58.0, 5.6)
+	_shot(film, _ground(Vector2(-176.0, 17.0), 9.5), _ground(Vector2(-186.0, 22.0), 6.6), _ground(Vector2(-216.0, 30.0), 3.0), _ground(Vector2(-217.0, 33.0), 3.0), 58.0, 5.6)
 	_give("houses", true, [], 0.17)
 	film.wren(words[2])
 	if await film.hold(5.4):
@@ -1440,18 +1458,16 @@ func _shots(film: Cine, far: Node3D) -> void:
 	if await film.hold(3.3):
 		return
 	# From the roof of the hut to the far side of the land.
-	var pane: Node3D = far.get_node("Pane")
-	_shot(film, h.origin + h.basis.y * 7.5, h.origin + h.basis.y * 7.8, pane.global_position, pane.global_position, 15.0, 6.0)
+	var pane: MeshInstance3D = far.get_node("Pane")
+	_shot(film, h.origin + h.basis.y * 7.5, h.origin + h.basis.y * 7.8, pane.global_position, pane.global_position, 11.0, 6.0)
 	film.wren(words[4])
 	if await film.hold(2.4):
 		return
 	for i: int in 2:
-		Props.light_up(pane, 0.0)
-		if await film.hold(0.32):
-			return
-		Props.light_up(pane, 1.0)
-		if await film.hold(0.55):
-			return
+		for k: float in [0.0, 1.0]:  # goes out and comes back, softly
+			create_tween().tween_method(_far_glow.bind(pane), 1.0 - k, k, 0.16)
+			if await film.hold(0.4 if k == 0.0 else 0.65):
+				return
 	await film.hold(1.7)
 
 
@@ -1470,6 +1486,10 @@ func _shot(film: Cine, a: Vector3, b: Vector3, p: Vector3, q: Vector3, fov: floa
 	cam.set_meta("move", tw)
 
 
+static func _far_glow(k: float, pane: MeshInstance3D) -> void:
+	(pane.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.8, 0.46, k)
+
+
 ## A dark block of offices out towards the north, with one window that has light. Only the film sees it.
 func _far_window() -> Node3D:
 	var c := AnvilOutskirts.Ctx.new()
@@ -1485,11 +1505,19 @@ func _far_window() -> Node3D:
 	c.bx("brick", Vector3(2.0, 9.0, 2.0), Transform3D(Basis(), Vector3(-5.2, 24.0, -2.0)))
 	var at: Vector2 = _v(cfg["film"]["far"])
 	var root: Node3D = _add(_finished(c), _stand(at, _yaw_to(_v(cfg["hut"]["at"]) - at) + 180.0 + 14.0))
-	var pane: Node3D = Props.window_glow(1.24, 1.72)
+	var pane := MeshInstance3D.new()  # seen over 340 m of haze: a plain pane that shines through it
 	pane.name = "Pane"
+	var glass := QuadMesh.new()
+	glass.size = Vector2(1.24, 1.72)
+	pane.mesh = glass
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.disable_fog = true
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pane.material_override = m
 	root.add_child(pane)
-	pane.transform = Transform3D(Basis(Vector3.UP, PI), Vector3(3.6, 17.4, 4.58))
-	Props.light_up(pane, 1.0)
+	pane.position = Vector3(3.6, 17.4, 4.66)
+	_far_glow(1.0, pane)
 	return root
 
 
@@ -1527,6 +1555,7 @@ func _bar_ground() -> void:
 	for p: Dictionary in cfg["pieces"]:
 		var size: Vector2 = AnvilOutskirts.footprint(str(p["piece"]))
 		_lanes.append([_stand(_v(p["at"]), float(p["yaw"]) + 180.0), size * 0.5 + Vector2.ONE * 3.5])  # room to walk round it
+	_lanes.append([hut.global_transform, Vector2(5.5, 5.0)])
 	_lanes.append([_stand(_v(cfg["hall"]["at"]), float(cfg["hall"]["yaw"])), Vector2(8.5, 6.0)])
 	var grid: SphereGrid = (trail.get("ctx") as Dictionary)["grid"]
 	var keep: YardKeepOut = (trail.get("ctx") as Dictionary).get("keep_out")
