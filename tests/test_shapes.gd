@@ -166,3 +166,19 @@ func test_the_map_takes_a_new_palette_at_once() -> void:
 		for i: int in states.size():
 			var dot := ground.get_child(i).get_child(0) as Panel
 			assert_eq((dot.get_theme_stylebox("panel") as StyleBoxFlat).bg_color, map._legend_col(states[i]), "%d in mode %d" % [i, mode])
+
+
+func test_the_ground_carries_the_pattern_only_while_it_is_on() -> void:
+	var ground := ShaderMaterial.new()
+	var plain: Shader = load("res://planet/sphere/sphere_ground.gdshader")
+	ground.shader = plain
+	ground.set_shader_parameter("state_w", 77)
+	Hatch.follow(ground)
+	assert_same(ground.shader, plain)
+	_set_look(true)
+	assert_ne(ground.shader, plain)
+	assert_string_contains(ground.shader.code, Hatch.DEFINE)
+	assert_eq(ground.get_shader_parameter("state_w"), 77, "what was set stays")
+	assert_eq(ground.shader.get_shader_uniform_list().size(), plain.get_shader_uniform_list().size(), "and it compiles")
+	_set_look(false)
+	assert_same(ground.shader, plain)

@@ -1,6 +1,7 @@
 // Shapes beside colours (Settings.show_shapes, docs/ACCESS.md): a faint hatch that marks trash
 // without its colour. `cb_pattern` is one global for every shader, 0 while the setting is off
-// (Settings.apply_accessibility sets it). Call cb_hatch only behind `if (cb_pattern > 0.0)`.
+// (Settings.apply_accessibility sets it). Call cb_hatch only behind `if (cb_pattern > 0.0)`,
+// and on anything as large as the ground also between `#ifdef CB_PATTERN` (art/hatch.gd).
 global uniform float cb_pattern;
 
 float cb_lines(vec3 p, vec3 axis, float step_m) {

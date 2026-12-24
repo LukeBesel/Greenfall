@@ -4,7 +4,9 @@ shader_type spatial;
 // a hex is one texel write and its border wanders. World-space triplanar texturing (works at any
 // point of the sphere). Lifted from the orbit prototype's ground (planet/orbit/orbit_ground).
 
+#ifdef CB_PATTERN  // art/hatch.gd
 #include "res://art/shaders/cb_hatch.gdshaderinc"
+#endif
 
 uniform sampler2D state_tex : filter_nearest;
 uniform int state_w = 512;
@@ -570,6 +572,7 @@ void fragment() {
 	col *= mix(1.0, 0.7, damp);
 	col = mix(col, col * 0.4 + vec3(0.006), puddle);
 	col *= (1.0 - 0.59 * contact) * (1.0 - 0.17 * silt);
+#ifdef CB_PATTERN
 	if (cb_pattern > 0.0) {
 		// Dirty land carries a faint hatch, wider far off and there half as strong, or it looked like
 		// ploughed fields from the air; its mean shade is the ground's own.
@@ -578,6 +581,7 @@ void fragment() {
 			: mix(cb_hatch(wpos, up, 1.6), cb_hatch(wpos, up, 14.0), off);
 		col *= 1.0 + cb_pattern * dirty * (1.0 - water) * (1.0 - ow) * mix(0.3, 0.15, off) * (1.0 - 2.0 * lines);
 	}
+#endif
 	col = mix(col, col * lod_color, lod_tint);
 	// Stones and grit near the camera catch the sun on one side: the texture's own light and dark taken as
 	// height, shaded here in the colour. (Turning NORMAL instead cost a third of the frame.) It fades

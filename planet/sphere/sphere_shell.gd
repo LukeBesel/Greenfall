@@ -334,6 +334,7 @@ func build_arrays() -> Array:
 func make_material(ground: ShaderMaterial) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://planet/sphere/sphere_shell.gdshader")
+	Hatch.follow(m)
 	m.set_shader_parameter("shell_a", tex_a)
 	m.set_shader_parameter("shell_b", tex_b)
 	m.set_shader_parameter("shell_c", tex_c)  # [water]

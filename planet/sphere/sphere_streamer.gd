@@ -90,6 +90,7 @@ func setup(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p
 static func default_material(p_cells: SphereCells) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://planet/sphere/sphere_ground.gdshader")
+	Hatch.follow(m)
 	m.set_shader_parameter("state_tex", p_cells.texture)
 	m.set_shader_parameter("state_w", SphereCells.TEX_W)
 	# [v7planet] The ground's textures and colour per planet: data/planets.json look.ground (PlanetCfg).
