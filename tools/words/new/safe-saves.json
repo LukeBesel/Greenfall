@@ -1,0 +1,106 @@
+{
+ "Your profile was damaged and there was no older copy. It was loaded as it is, and some of it may be wrong.": {
+  "de": "Dein Profil war beschädigt, und es gab keine ältere Kopie. Es wurde so geladen, wie es ist; einiges darin kann falsch sein.",
+  "es": "Tu perfil estaba dañado y no había ninguna copia anterior. Se cargó tal como está, y puede que algo no sea correcto.",
+  "fr": "Ton profil était endommagé et il n'y avait pas de copie plus ancienne. Il a été chargé tel quel, et une partie peut être fausse.",
+  "ja": "プロフィールが破損していて、古いコピーもありませんでした。そのまま読み込んだため、一部が正しくない場合があります。",
+  "pt_BR": "Seu perfil estava danificado e não havia cópia mais antiga. Ele foi carregado como está, e parte dele pode estar errada.",
+  "zh_CN": "你的个人档案已损坏，且没有更早的副本。游戏按原样载入了它，部分内容可能有误。"
+ },
+ "Your profile file was missing. A copy from {age} was loaded.": {
+  "de": "Deine Profildatei fehlte. Eine Kopie wurde geladen (gespeichert {age}).",
+  "es": "Faltaba el archivo de tu perfil. Se cargó una copia guardada {age}.",
+  "fr": "Le fichier de ton profil manquait. Une copie enregistrée {age} a été chargée.",
+  "ja": "プロフィールのファイルが見つかりませんでした。{age}のコピーを読み込みました。",
+  "pt_BR": "O arquivo do seu perfil sumiu. Uma cópia salva {age} foi carregada.",
+  "zh_CN": "你的个人档案文件不见了。已载入{age}的副本。"
+ },
+ "Your save file was missing. A copy from {age} was loaded.": {
+  "de": "Dein Spielstand fehlte. Eine Kopie wurde geladen (gespeichert {age}).",
+  "es": "Faltaba tu partida guardada. Se cargó una copia guardada {age}.",
+  "fr": "Ta sauvegarde manquait. Une copie enregistrée {age} a été chargée.",
+  "ja": "セーブファイルが見つかりませんでした。{age}のコピーを読み込みました。",
+  "pt_BR": "Seu jogo salvo sumiu. Uma cópia salva {age} foi carregada.",
+  "zh_CN": "你的存档文件不见了。已载入{age}的副本。"
+ },
+ "Your profile was damaged. A copy from {age} was loaded. The damaged file is kept.": {
+  "de": "Dein Profil war beschädigt. Eine Kopie wurde geladen (gespeichert {age}). Die beschädigte Datei bleibt erhalten.",
+  "es": "Tu perfil estaba dañado. Se cargó una copia guardada {age}. El archivo dañado se conserva.",
+  "fr": "Ton profil était endommagé. Une copie enregistrée {age} a été chargée. Le fichier endommagé est conservé.",
+  "ja": "プロフィールが破損していました。{age}のコピーを読み込みました。破損したファイルは残してあります。",
+  "pt_BR": "Seu perfil estava danificado. Uma cópia salva {age} foi carregada. O arquivo danificado foi mantido.",
+  "zh_CN": "你的个人档案已损坏。已载入{age}的副本。损坏的文件已保留。"
+ },
+ "Your save was damaged. Continue loads a copy from {age}. The damaged file is kept.": {
+  "de": "Dein Spielstand ist beschädigt. „Fortsetzen“ lädt eine Kopie (gespeichert {age}). Die beschädigte Datei bleibt erhalten.",
+  "es": "Tu partida está dañada. Continuar carga una copia guardada {age}. El archivo dañado se conserva.",
+  "fr": "Ta sauvegarde est endommagée. Continuer charge une copie enregistrée {age}. Le fichier endommagé est conservé.",
+  "ja": "セーブデータが破損しています。「続ける」で{age}のコピーを読み込みます。破損したファイルは残してあります。",
+  "pt_BR": "Seu jogo salvo está danificado. Continuar carrega uma cópia salva {age}. O arquivo danificado foi mantido.",
+  "zh_CN": "你的存档已损坏。“继续”会载入{age}的副本。损坏的文件已保留。"
+ },
+ "Your save was damaged. A copy from {age} was loaded. The damaged file is kept.": {
+  "de": "Dein Spielstand war beschädigt. Eine Kopie wurde geladen (gespeichert {age}). Die beschädigte Datei bleibt erhalten.",
+  "es": "Tu partida estaba dañada. Se cargó una copia guardada {age}. El archivo dañado se conserva.",
+  "fr": "Ta sauvegarde était endommagée. Une copie enregistrée {age} a été chargée. Le fichier endommagé est conservé.",
+  "ja": "セーブデータが破損していました。{age}のコピーを読み込みました。破損したファイルは残してあります。",
+  "pt_BR": "Seu jogo salvo estava danificado. Uma cópia salva {age} foi carregada. O arquivo danificado foi mantido.",
+  "zh_CN": "你的存档已损坏。已载入{age}的副本。损坏的文件已保留。"
+ },
+ "Your save could not be opened fully. A copy from {age} was loaded instead. The save is kept.": {
+  "de": "Dein Spielstand ließ sich nicht vollständig öffnen. Stattdessen wurde eine Kopie geladen (gespeichert {age}). Der Spielstand bleibt erhalten.",
+  "es": "Tu partida no se pudo abrir del todo. En su lugar se cargó una copia guardada {age}. La partida se conserva.",
+  "fr": "Ta sauvegarde n'a pas pu être ouverte entièrement. Une copie enregistrée {age} a été chargée à la place. La sauvegarde est conservée.",
+  "ja": "セーブデータを完全には開けませんでした。代わりに{age}のコピーを読み込みました。元のセーブは残してあります。",
+  "pt_BR": "Seu jogo salvo não pôde ser aberto por completo. Uma cópia salva {age} foi carregada no lugar. O jogo salvo foi mantido.",
+  "zh_CN": "你的存档无法完整打开，已改为载入{age}的副本。原存档已保留。"
+ },
+ "Your save could not be opened fully, and there was no older copy. Nothing in it was changed.": {
+  "de": "Dein Spielstand ließ sich nicht vollständig öffnen, und es gab keine ältere Kopie. Er wurde nicht verändert.",
+  "es": "Tu partida no se pudo abrir del todo y no había ninguna copia anterior. No se cambió nada en ella.",
+  "fr": "Ta sauvegarde n'a pas pu être ouverte entièrement, et il n'y avait pas de copie plus ancienne. Rien n'y a été modifié.",
+  "ja": "セーブデータを完全には開けず、古いコピーもありませんでした。セーブの中身は変更していません。",
+  "pt_BR": "Seu jogo salvo não pôde ser aberto por completo e não havia cópia mais antiga. Nada nele foi alterado.",
+  "zh_CN": "你的存档无法完整打开，也没有更早的副本。存档内容未做任何改动。"
+ },
+ "Part of your save could not be read, and the game went on without it. The save from before is kept.": {
+  "de": "Ein Teil deines Spielstands ließ sich nicht lesen, und das Spiel ging ohne ihn weiter. Der Spielstand von vorher bleibt erhalten.",
+  "es": "Una parte de tu partida no se pudo leer y el juego siguió sin ella. La partida anterior se conserva.",
+  "fr": "Une partie de ta sauvegarde n'a pas pu être lue, et le jeu a continué sans elle. La sauvegarde d'avant est conservée.",
+  "ja": "セーブデータの一部を読み込めず、その部分なしでゲームを続けました。以前のセーブは残してあります。",
+  "pt_BR": "Parte do seu jogo salvo não pôde ser lida, e o jogo seguiu sem ela. O jogo salvo de antes foi mantido.",
+  "zh_CN": "你的存档有一部分无法读取，游戏在缺少该部分的情况下继续。之前的存档已保留。"
+ },
+ "Your profile was damaged and could not be matched to all of your planets. Their saves are kept.": {
+  "de": "Dein Profil war beschädigt und ließ sich nicht allen deinen Planeten zuordnen. Ihre Spielstände bleiben erhalten.",
+  "es": "Tu perfil estaba dañado y no se pudo relacionar con todos tus planetas. Sus partidas se conservan.",
+  "fr": "Ton profil était endommagé et n'a pas pu être relié à toutes tes planètes. Leurs sauvegardes sont conservées.",
+  "ja": "プロフィールが破損していて、すべての惑星と照合できませんでした。惑星のセーブは残してあります。",
+  "pt_BR": "Seu perfil estava danificado e não pôde ser ligado a todos os seus planetas. Os jogos salvos deles foram mantidos.",
+  "zh_CN": "你的个人档案已损坏，无法与你的所有星球对应。这些星球的存档已保留。"
+ },
+ "The save on {planet} is damaged and could not be opened. It is kept. You continue on {other}.": {
+  "de": "Der Spielstand auf {planet} ist beschädigt und ließ sich nicht öffnen. Er bleibt erhalten. Du spielst auf {other} weiter.",
+  "es": "La partida de {planet} está dañada y no se pudo abrir. Se conserva. Continúas en {other}.",
+  "fr": "La sauvegarde de {planet} est endommagée et n'a pas pu être ouverte. Elle est conservée. Tu continues sur {other}.",
+  "ja": "{planet}のセーブデータは破損していて開けませんでした。ファイルは残してあります。{other}で続けます。",
+  "pt_BR": "O jogo salvo em {planet} está danificado e não pôde ser aberto. Ele foi mantido. Você continua em {other}.",
+  "zh_CN": "{planet}的存档已损坏，无法打开。文件已保留。你将在{other}继续。"
+ },
+ "less than a minute ago": {
+  "de": "vor weniger als einer Minute",
+  "es": "hace menos de un minuto",
+  "fr": "il y a moins d'une minute",
+  "ja": "1分以内",
+  "pt_BR": "há menos de um minuto",
+  "zh_CN": "不到一分钟前"
+ },
+ "The game has not been able to save for a while. Please quit and start it again.": {
+  "de": "Das Spiel konnte seit einer Weile nicht speichern. Bitte beende es und starte es neu.",
+  "es": "El juego lleva un rato sin poder guardar. Ciérralo y vuelve a abrirlo.",
+  "fr": "Le jeu n'a pas pu sauvegarder depuis un moment. Quitte-le et relance-le.",
+  "ja": "しばらくセーブできていません。ゲームを終了して、もう一度起動してください。",
+  "pt_BR": "O jogo não consegue salvar há algum tempo. Feche-o e abra-o de novo.",
+  "zh_CN": "游戏已有一段时间无法存档。请退出并重新启动。"
+ }
+}

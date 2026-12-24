@@ -77,6 +77,7 @@ var _seed: int = 4471
 func setup(p_globe: Node3D, p_planet: String, p_sites: Array[Dictionary], p_seed: int = 4471) -> void:
 	globe = p_globe
 	_survey_revision = -1
+	_counted_revision = -1
 	planet_id = p_planet
 	grid = globe.get("grid")
 	terrain = globe.get("terrain")
@@ -539,9 +540,28 @@ func region_clean(i: int) -> float:
 
 ## [v10ui] Hub i's region as (clean cells, cells that count): the one source for an area's % on the
 ## HUD, the rocket list and the map's progress card.
+## Kept until the land changes: the regrowth and the base keepers ask it of every base every two
+## seconds, 20,000 hexes in one frame on Anvil, for the same answer on a finished planet.
 func region_counts(i: int) -> Vector2i:
 	if cells == null or i >= regions.size():
 		return Vector2i.ZERO
+	if _counted_revision != cells.survey_revision or _counted_cells != cells.get_instance_id():
+		_counted.clear()
+		_counted_revision = cells.survey_revision
+		_counted_cells = cells.get_instance_id()
+	var kept: Array = _counted.get(i, [])
+	if kept.is_empty() or not is_same(kept[1], regions[i]):  # a base's land can be given out anew
+		kept = [_count_region(i), regions[i]]
+		_counted[i] = kept
+	return kept[0]
+
+
+var _counted: Dictionary = {}  # hub -> [Vector2i, the region it was counted for]
+var _counted_revision := -1
+var _counted_cells := 0
+
+
+func _count_region(i: int) -> Vector2i:
 	var reg: PackedInt32Array = regions[i]
 	var st: PackedByteArray = cells.state  # [perf] locals, is_dirty inlined (see planet_fraction)
 	var fl: PackedByteArray = cells.flags

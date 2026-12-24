@@ -90,6 +90,9 @@ static func entries() -> Array[Dictionary]:
 	var an: Dictionary = c.get("animals", {})
 	for aid: String in an:
 		_add("animals", aid, TranslationServer.translate(str(an[aid].get("name", aid.capitalize()))), an[aid])
+	for d: Dictionary in FaunaRules.defs():  # a planet's own animals bring their page with them
+		if d.has("codex"):
+			_add("animals", str(d["id"]), TranslationServer.translate(str(d["name"])), d["codex"])
 	# [scope] Seen through the Telescope (ui/telescope_view.gd).
 	var si: Dictionary = c.get("sightings", {})
 	for sid: String in si:
@@ -220,13 +223,19 @@ static func scan(world: Node = null) -> Array[String]:
 	var garden: Variant = world.get("garden")
 	if garden is Garden:
 		var g: Garden = garden
-		var seen: Dictionary = {}
-		for si: int in g.slot_species:
-			if si >= 0 and not seen.has(si) and si < g.species.size():
-				seen[si] = true
-				var key: String = "plants:" + str(g.species[si]["id"])
-				if unlock(key):
-					out.append(key)
+		# Once a second: only for plants not in the Codex yet, and never plant by plant in script (a
+		# finished planet has over 400,000). In the order they came up, as before.
+		var firsts: Array[int] = []
+		for si: int in g.species.size():
+			if not is_unlocked("plants:" + str(g.species[si]["id"])):
+				var at: int = g.slot_species.find(si)
+				if at >= 0:
+					firsts.append(at)
+		firsts.sort()
+		for at: int in firsts:
+			var key: String = "plants:" + str(g.species[g.slot_species[at]]["id"])
+			if unlock(key):
+				out.append(key)
 	var patch: Variant = world.get("patch")
 	var field: Variant = world.get("field")
 	if patch is Node3D and field is HexField:

@@ -93,6 +93,7 @@ func _ready() -> void:
 		cam.look_at_from_position(eye, eye + site.basis * fwd, up)
 		cam.fov = DevHooks.get_f("preview-fov", 70.0)
 	sky.frozen = true
+	var weather := PlanetWeather.attach(self, sky)  # --weather=SPELL[,AMOUNT], --weather-clean=0..1
 	var glim := GlimBot.new()
 	add_child(glim)
 	glim.target = lumi
@@ -101,6 +102,12 @@ func _ready() -> void:
 	glim.snap_to_target()
 	Settings.apply_quality_to_tree(self)
 	OrbitQuality.apply_world(sky, null, Settings.quality)
+	if weather and DevHooks.has("weather-sheet"):  # many weather pictures from one start
+		var sheet: Node = (load("res://tools/weather_sheet.gd") as GDScript).new()
+		sheet.set("sky", sky)
+		sheet.set("weather", weather)
+		add_child(sheet)
+		return
 	if DevHooks.has("preview-timelapse"):
 		return
 	var tour := OrbitSkyTour.new()

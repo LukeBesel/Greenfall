@@ -53,6 +53,12 @@ var _poll: float = 0.0
 var _rng := RandomNumberGenerator.new()
 
 
+## Shader floats are 32-bit: after a day in one sitting water and leaves moved in jerks. Starts again
+## each hour, as the engine's own TIME does.
+static func shader_seconds(t: float) -> float:
+	return fposmod(t, 3600.0)
+
+
 # --- Entry points --------------------------------------------------------------------------------
 
 ## Before the district's field is generated: the procedural junk models and the junk biome set.
@@ -359,7 +365,7 @@ func _grade(_delta: float) -> void:
 	# Shader clocks and night.
 	for m: ShaderMaterial in [_terrain_mat, _water_mat, _shimmer_mat, _fall_mat, OchreProps.foliage_mat()]:
 		if m:
-			m.set_shader_parameter("time_s", _t)
+			m.set_shader_parameter("time_s", shader_seconds(_t))
 	if _terrain_mat:
 		_terrain_mat.set_shader_parameter("night", night)
 	for sm: ShaderMaterial in _sail_mats:

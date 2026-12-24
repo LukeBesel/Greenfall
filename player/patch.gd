@@ -357,8 +357,15 @@ func _rescue() -> void:
 	var soft: Node = _junk_node()
 	var hover: bool = can_hover_water()
 	var from: Vector3 = global_position
-	var room: Dictionary = t.last_room if t.indoors(from, soft, hover) else {}
-	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool: return t.in_room(room, p) or t.shut_in(p, soft, hover))
+	# A closed room is walked over once: its other spots are then known without looking.
+	var rooms: Array[Dictionary] = [t.last_room if t.indoors(from, soft, hover) else {}]
+	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool:
+		if rooms.any(func(r: Dictionary) -> bool: return t.in_room(r, p)) or t.shut_in(p, soft, hover):
+			return true
+		if not rooms[0].is_empty() and t.shut_in(p, soft, hover, TargetReach.ROOM_M, TargetReach.ROOM_STEP_M, TargetReach.ROOM_STEPS):
+			rooms.append(t.last_room)
+			return true
+		return false)
 	if to.distance_to(from) < 0.6:
 		return  # nowhere better was found
 	Vfx.burst("puff", from + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)
@@ -1508,8 +1515,11 @@ func _spawn_cube() -> void:
 		info = world.events.apply_bale_bonus(info)  # [events] streak tier
 	model.set_fill(0.0, [0.9, 1.0])
 	EventBus.compartment_changed.emit(0.0, cap)
+	var first_odd: bool = OddBales.mark(info)  # now and then one is odd; it weighs and sells the same
 	var cube: JunkCube = JunkCube.create(info["value"], info)
 	world.add_cube(cube)
+	if cube.odd:
+		cube.odd.fresh(first_odd)
 	_ejected_bale = cube
 	_full_feedback_sent = false
 	cube.global_position = to_global(model.back_hatch_point + Vector3(0, 0.05, 0.3))

@@ -48,14 +48,19 @@ COMMON_KEYS = {"name", "desc", "hint", "text", "text_1", "title", "body", "lore"
 JSON_RULES: dict[str, dict] = {
     "*": {"keys": COMMON_KEYS},
     "wren_lines.json": {"all_top": True},
+    "odd_finds.json": {"keys": {"line", "words"}},  # odd finds and bales (story/odd_finds.gd)
     "banter.json": {"keys": {"lumi", "juno"}},  # Lumi and Juno's small talk (story/banter.gd)
+    "street_wakes.json": {"keys": {"lumi", "juno", "label", "text"}},  # the street wakes up (planet/bellford/street_wakes.gd)
+    "road_folk.json": {"keys": {"lumi", "juno", "prompt", "front", "back"}},  # the folk by the road (planet/sites/road_folk.gd)
+    "ducks.json": {"keys": {"toast", "lumi", "juno"}},  # the duck convoy (story/duck_convoy.gd)
     "story_reasons.json": {"all_top": True},  # [v6story] goal reasons and the exit beat
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
                                 "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42", "letter", "three_quarters", "finish", "finish_toast",
-                                "light", "lake_voice", "hall"}, "maps": {"juno"}},  # maps: {id: line}
+                                "light", "lake_voice", "hall", "tracks"}, "maps": {"juno"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
+    "town_evenings.json": {"keys": {"juno", "half", "caption", "prompt"}},  # the finished towns' parties
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
     "solar_system.json": {"keys": COMMON_KEYS, "skip_fields": {"star_a", "star_b"}},  # the suns' names are never shown
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs
@@ -71,6 +76,7 @@ JSON_RULES: dict[str, dict] = {
                                 "home_text", "lost_text", "way_text", "read_text", "board_title", "board", "set_text",
                                 "girder_text", "aside_text", "lens_clear", "lens_text", "door_text", "lever_text"}, "skip_fields": {"sites"}},
     "hall.json": {"keys": {"title", "body", "guest_book"}},  # Rime's midwinter hall: its notes (planet/planets/rime/tales/)
+    "tracks.json": {"keys": {"title", "body", "line"}},  # Rime's last tracks: WREN's word on boots and prints, and the note
     "route.json": {"keys": COMMON_KEYS | {"why"}},  # a planet's own steps and goals: "why" is the reason on the card
     "visions.json": {"keys": COMMON_KEYS | {"wren"}},  # the old TVs; wren: what WREN says after one
     "planet_words.json": {"pools": {"all", "ochre", "tidewell", "rime", "anvil"}},  # Verdance's sentence: the planet's
@@ -511,7 +517,8 @@ def build() -> Catalog:
         for f in sorted(os.listdir(folder)):
             if f.endswith(".json") and (folder == data_dir or f not in PLANET_FILES.values()):
                 scan_json(cat, os.path.join(folder, f))
-    scan_json(cat, os.path.join(ROOT, "planet", "planets", "rime", "tales", "hall.json"))
+    for f in ("hall.json", "tracks.json"):
+        scan_json(cat, os.path.join(ROOT, "planet", "planets", "rime", "tales", f))
     return cat
 
 

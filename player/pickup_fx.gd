@@ -18,6 +18,10 @@ const POOL: int = 12
 # batch. Never steal a flying mesh just as it leaves the ground.
 const FLECKS := 52
 const POP_TIME: float = 0.14
+## Less flashing: a scoop throws its light on up to six pieces a second, each somewhere else. Drawn this much
+## weaker they stay close to the ground behind them. The pieces still fly in and the ring still marks the next one.
+const CALM_BEAM: float = 0.13
+const CALM_RING: float = 0.3
 
 var model: PatchModel
 
@@ -133,7 +137,7 @@ func launch(mesh: Mesh, xf: Transform3D, dur: float, big: bool, tint: Color) -> 
 	s.flyer.visible = true
 	s.mat.set_shader_parameter("amount", 0.0)
 	s.mat.set_shader_parameter("heat", 0.0)
-	if model:
+	if model and not Settings.calm_light():
 		model.eye_flash(0.6 if big else 0.35)
 	# [fx] One quiet sound as it comes loose (was blip + servo + sparkle + whoosh + pop per piece).
 	_sfx("servo", (1.0 if big else 1.6) + _rng.randf_range(-0.1, 0.1), -21.0, 0.16)
@@ -233,12 +237,13 @@ func _process(delta: float) -> void:
 		var close: float = lerpf(1.35, 1.0, 1.0 - pow(1.0 - clampf(_aim_t / 0.12, 0.0, 1.0), 3.0))
 		# [fx] One thin ring on the ground round the piece (it closes in on a new one), steady. It
 		# was two counter-turning bracket rings, a pulsing bead and a light stalk.
+		var ring: float = (CALM_RING if Settings.calm_light() else 0.8) * _aim_a
 		var sz: float = (minf(_aim_r, 0.45) * 1.3 + 0.2) * close
-		_flat(_aim_pos + up_dir * 0.06, sz, Color(_glow(), 0.8 * _aim_a), 0.0)
+		_flat(_aim_pos + up_dir * 0.06, sz, Color(_glow(), ring), 0.0)
 		# and a small bead over it, high enough to show over Lumi's head: the ring lies under the
 		# junk and, right in front of him, behind his body from the follow camera.
 		var top: Vector3 = _aim_pos + up_dir * (minf(_aim_r, 0.45) + 0.95)
-		_sprite(top, 0.07, Color(_glow(), 0.8 * _aim_a))
+		_sprite(top, 0.07, Color(_glow(), ring))
 	for s: Slot in _slots:
 		if s.active:
 			_draw_slot(s, s == newest)
@@ -295,7 +300,7 @@ func _animate(s: Slot, _delta: float) -> void:
 	if not s.popped and u >= 0.97:
 		s.popped = true
 		if model:
-			model.hopper_pulse(0.7 if s.big else 0.4)
+			model.hopper_pulse((0.7 if s.big else 0.4) * (0.15 if Settings.calm_light() else 1.0))
 
 
 ## The tool light: the worn design's laser colour, else FxPalette.LUMI (cyan is Lumi's).  [skins]
@@ -305,19 +310,21 @@ func _glow() -> Color:
 
 func _draw_slot(s: Slot, primary: bool) -> void:
 	var u: float = s.t / s.dur
+	var calm: bool = Settings.calm_light()
+	var bright: float = CALM_BEAM if calm else 1.0
 	if not s.flyer:
 		# No extra tractor beams or flashes on the hopper. Each fleck
 		# picks up the light as it moves, fading near the hopper.
 		var a := smoothstep(0.0, 0.22, u) * (1.0 - smoothstep(0.79, 1.04, u))
 		if a > 0.01:
 			var shade := s.tint.lerp(_glow(), u * 0.65)
-			_sprite(s.pos, 0.07 - 0.032 * u, Color(shade, 0.54 * a))
+			_sprite(s.pos, 0.07 - 0.032 * u, Color(shade, 0.54 * a * bright))
 		return
 	var glow: Color = _glow()
 	# The work light: one soft beam from the open claw to the piece while it comes loose and starts
 	# up; gone before the piece reaches the chest.
 	var las: float = smoothstep(0.0, 0.08, u) * (1.0 - smoothstep(0.45, 0.7, u))
-	if s.magnetic and not Settings.reduced_motion and u < 0.97:
+	if s.magnetic and not calm and u < 0.97:
 		# Bound the trail in seconds as well as vertices at low and high FPS.
 		if s.wake.is_empty() or s.wake[0].distance_squared_to(s.pos) > 0.001:
 			s.wake.insert(0, s.pos)
@@ -327,7 +334,7 @@ func _draw_slot(s: Slot, primary: bool) -> void:
 		for i in range(1, s.wake.size()):
 			var fade := 1.0 - float(i)/count
 			_ribbon(s.wake[i-1], s.wake[i], 0.068*fade, Color(glow, fade*0.66), -1.0)
-	if primary and s.magnetic and not Settings.reduced_motion and las > 0.01:
+	if primary and s.magnetic and not calm and las > 0.01:
 		var phase := u * TAU
 		var radial := up_dir.cross(Vector3.FORWARD if absf(up_dir.z) < 0.9 else Vector3.RIGHT).normalized()
 		var radius := minf(0.56, s.radius + 0.14) * (1.0 - 0.55*u)
@@ -342,15 +349,15 @@ func _draw_slot(s: Slot, primary: bool) -> void:
 		var claw: Vector3 = model.claw_point()
 		# Only the piece Lumi is reaching for gets a travelling glint.
 		# The extra pickups in one sweep stay dimmer.
-		var trace := -1.0 if Settings.reduced_motion or not primary else lerpf(1.1, -0.1, smoothstep(0.03, 0.62, u))
-		var light := (0.95 if primary else 0.33) * las
+		var trace := -1.0 if calm or not primary else lerpf(1.1, -0.1, smoothstep(0.03, 0.62, u))
+		var light := (0.95 if primary else 0.33) * las * bright
 		_ribbon(claw, s.pos, 0.075 + minf(s.radius, 0.3) * 0.13, Color(glow, light), trace)
 		if primary:
-			_sprite(claw, 0.095, Color(glow, 0.55 * las))
+			_sprite(claw, 0.095, Color(glow, 0.55 * las * bright))
 	# One soft pop of light on the chest panel as it lands.
 	if s.popped and model:
 		var pu: float = clampf((s.t - s.dur * 0.97) / POP_TIME, 0.0, 1.0)
-		_sprite(model.chest_world(), (0.16 if s.big else 0.11) * (0.7 + pu * 0.6), Color(glow, 0.5 * (1.0 - pu)))
+		_sprite(model.chest_world(), (0.16 if s.big else 0.11) * (0.7 + pu * 0.6), Color(glow, 0.5 * (1.0 - pu) * bright))
 
 
 # --- Geometry helpers (one shared additive surface) ----------------------------------

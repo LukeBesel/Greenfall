@@ -5,8 +5,8 @@ extends "res://planet/planets/rime/site_preview.gd"
 ##     --site-lumi=x,z --time=0..1 --finish-at=S (default 1) --finish-skip=S (Esc S seconds in)
 ##     --finish-free=S (frees it S seconds in, as a quit does) --finish-twice (plays it again)
 ##     --intro-frames=DIR --intro-every=K (frames, with --fixed-fps; tools/intro_sheet.py)
-##     --finish-wide (keeps the preview's own camera, --site-cam)
-##     --finish-still=S (holds the picture at film second S, for --shot)
+##     --rime-finish-stills=3,9.5,14 --rime-finish-out=/abs/DIR (single pictures, then the film ends)
+##     --finish-after=/abs/FILE.jpg (the opened water as it stays, from --finish-cam=side,up,along)
 ## Prints [finish-preview] lines: how often `finished` came, and whether the camera came back.
 
 const RimeFinish := preload("res://planet/planets/rime/rime_finish.gd")
@@ -19,7 +19,6 @@ var _at: float = 1.0
 var _started: bool = false
 var _skip_at: float = -1.0
 var _free_at: float = -1.0
-var _still: float = -1.0
 var _again: bool = false
 var _done_t: float = -1.0
 var _play_cam: Camera3D
@@ -32,8 +31,9 @@ func _ready() -> void:
 	_at = DevHooks.get_f("finish-at", 1.0)
 	_skip_at = DevHooks.get_f("finish-skip", -1.0)
 	_free_at = DevHooks.get_f("finish-free", -1.0)
-	_still = DevHooks.get_f("finish-still", -1.0)
 	_again = DevHooks.has("finish-twice")
+	if DevHooks.has("finish-calm"):  # the film with Reduced motion on (not saved)
+		Settings.reduced_motion = true
 	_play_cam = _cam
 
 
@@ -81,10 +81,6 @@ func _process(delta: float) -> void:
 			get_tree().quit()
 		return
 	var ft: float = float(_moment.get("_t"))
-	if _still >= 0.0 and ft >= _still and Engine.time_scale > 0.0 and not bool(_moment.get("done")):
-		_moment.set_process(false)
-	if DevHooks.has("finish-wide") and _cam:
-		_cam.current = true
 	if _skip_at >= 0.0 and ft >= _skip_at:
 		_skip_at = -1.0
 		var ev := InputEventAction.new()
@@ -95,6 +91,9 @@ func _process(delta: float) -> void:
 	if _free_at >= 0.0 and ft >= _free_at:
 		_moment.queue_free()
 		return
+	if DevHooks.has("finish-after") and bool(_moment.get("done")):
+		_after_picture()
+		return
 	if _done_t >= 0.0 and _t > _done_t + 2.0 and not DevHooks.has("intro-frames"):
 		if _again:
 			_again = false
@@ -104,4 +103,23 @@ func _process(delta: float) -> void:
 			return
 		print("[finish-preview] end: finished=%d camera back=%s time_scale=%.1f films=%d" % [_count,
 			str(get_viewport().get_camera_3d() == _play_cam), Engine.time_scale, get_tree().get_nodes_in_group(StoryScene.FILMS).size()])
+		get_tree().quit()
+
+
+var _after_n: int = 0
+
+
+## Dev: the opened water as it stays, from the bank (--finish-cam=side,up,along,look_side,look_up).
+func _after_picture() -> void:
+	var c: PackedStringArray = DevHooks.get_s("finish-cam", "12,4,17,-20,1").split(",")
+	var fb: Basis = _moment.get("_fb")
+	var o: Vector3 = _moment.get("_o")
+	var side: float = _moment.get("_side")
+	_cam.current = true
+	_cam.fov = 60.0
+	_cam.position = o + fb * Vector3(float(c[0]) * side, float(c[1]), float(c[2]))
+	_cam.look_at(o + fb * Vector3(float(c[3]) * side, float(c[4]), float(c[2])), Vector3.UP)
+	_after_n += 1
+	if _after_n == 40:
+		get_viewport().get_texture().get_image().save_jpg(DevHooks.get_s("finish-after", "/tmp/after.jpg"), 0.92)
 		get_tree().quit()

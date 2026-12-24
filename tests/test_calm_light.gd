@@ -195,3 +195,22 @@ func test_the_shaders_that_flicker_read_the_option() -> void:
 	for nm: String in ["tractor_beam", "neon", "street_glass", "holo_sign", "rocket_plume"]:
 		var sh := load("res://art/shaders/%s.gdshader" % nm) as Shader
 		assert_string_contains(sh.code, "global uniform float calm_light;")
+
+
+## Lumi's scoop had no calm version: its light, the glint, his eyes and the pool under him all beat with it.
+func test_the_scoop_leaves_eyes_and_floor_steady() -> void:
+	var model := PatchModel.new()
+	model.preview_variant = "aurora"
+	add_child_autofree(model)
+	Settings.reduce_flashing = true
+	var least: float = INF
+	var most: float = 0.0
+	for i: int in 60:
+		if i % 10 == 0:
+			model.hopper_pulse(0.7)
+		model._update_ground(1.0 / 60.0)
+		model._update_hopper(1.0 / 60.0)
+		var l: float = model._pool_mat.albedo_color.get_luminance()
+		least = minf(least, l)
+		most = maxf(most, l)
+	assert_lt(most - least, 0.02)

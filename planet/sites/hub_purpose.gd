@@ -40,6 +40,7 @@ var _spot: Node3D           # the landmark's interact anchor
 var _beacon: Node3D
 var _way: Waypoint
 var _layer: CanvasLayer
+const CARD_TOP: float = 64.0  # px, under the compass and its distance
 var _card: PanelContainer
 var _card_title: Label
 var _card_body: Label
@@ -445,6 +446,8 @@ func _update_levels() -> void:
 			continue
 		var share: float = sm.region_clean(i)
 		awake += 1
+		if planet == "verdance":
+			TownEvenings.note(i, share)
 		if share >= 1.0:
 			clean += 1
 		var lv: int = 2
@@ -457,6 +460,8 @@ func _update_levels() -> void:
 			sm.set_level(i, lv)
 			if i == site:
 				EventBus.toast.emit(tr("%s grows: level %d.") % [HubPlan.hub_name(planet, i), lv], "info")
+	if planet == "verdance" and not TownEvenings.peek(0).get("due", false):
+		TownEvenings.note(0, sm.region_clean(0))
 	# Reuse the level survey, including side towns. Empty regions have zero
 	# share. Only the home region needs an extra count on this three-second tick.
 	_clean_yards = Vector2i.ZERO
@@ -548,6 +553,8 @@ var _harbour: Dictionary = {}
 
 ## After a visit, give the next local task and its price before the player flies back.
 func status_text(i: int) -> String:
+	if planet == "verdance" and TownEvenings.waiting(i):
+		return tr("All clean. The crew is waiting for you.")
 	if HubPlan.is_home(planet, i):
 		return tr("Home: %s%% clean") % HUD.fmt_area_pct(sm.region_clean(i))
 	if HubPlan.woken(i):
@@ -732,6 +739,7 @@ func _refresh() -> void:
 	# card stays away. It shows when the objective card is about something else.
 	_card.visible = body != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title)) and not guided  # the name first, then the step
 	if _card.visible:
+		_card.offset_top = CARD_TOP * ReadableUI.drawn()  # under the compass, however large that is drawn
 		_card_title.text = title.to_upper()
 		_card_body.text = body
 
@@ -962,7 +970,7 @@ func _build_ui() -> void:
 	ObjectiveCard.quiet_frame(_card)
 	_card.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_card.offset_top = 64.0
+	_card.offset_top = CARD_TOP
 	_card.visible = false
 	root.add_child(_card)
 	var vb := VBoxContainer.new()

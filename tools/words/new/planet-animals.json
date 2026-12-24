@@ -1,0 +1,962 @@
+{
+ "Hedgehog": {
+  "de": "Igel",
+  "es": "Erizo",
+  "fr": "Hérisson",
+  "ja": "ハリネズミ",
+  "pt_BR": "Ouriço",
+  "zh_CN": "刺猬"
+ },
+ "Photo: Hedgehog": {
+  "de": "Foto: Igel",
+  "es": "Foto: Erizo",
+  "fr": "Photo : Hérisson",
+  "ja": "写真：ハリネズミ",
+  "pt_BR": "Foto: Ouriço",
+  "zh_CN": "照片：刺猬"
+ },
+ "Where: gardens and verges after dark, once a patch is planted.": {
+  "de": "Wo: Gärten und Wegränder nach Einbruch der Dunkelheit, sobald ein Stück bepflanzt ist.",
+  "es": "Dónde: jardines y márgenes al anochecer, cuando ya hay algo plantado.",
+  "fr": "Où : jardins et talus après la tombée de la nuit, dès qu'un coin est planté.",
+  "ja": "場所：何か植えられたあとの、日が暮れた庭や道ばた。",
+  "pt_BR": "Onde: jardins e beiras de caminho depois do anoitecer, assim que algo for plantado.",
+  "zh_CN": "出没：天黑后的花园和路边，只要有一片地种上了植物。"
+ },
+ "Out at dusk and busy until dawn, nose down, turning over every leaf. It rolls up when Lumi comes too close. Give it a moment and the nose comes out first.": {
+  "de": "In der Dämmerung kommt er heraus und ist bis zum Morgen beschäftigt, Nase am Boden, und dreht jedes Blatt um. Kommt Lumi zu nah, rollt er sich ein. Lass ihm einen Moment, dann kommt zuerst die Nase wieder heraus.",
+  "es": "Sale al anochecer y no para hasta el alba, con el hocico en el suelo, dando la vuelta a cada hoja. Si Lumi se acerca demasiado, se hace una bola. Dale un momento y lo primero que asoma es el hocico.",
+  "fr": "Il sort au crépuscule et s'affaire jusqu'à l'aube, le nez au sol, à retourner chaque feuille. Il se met en boule quand Lumi s'approche trop. Laisse-lui un moment : c'est le nez qui ressort en premier.",
+  "ja": "夕暮れに出てきて、夜明けまで大忙し。鼻を地面につけて、葉っぱを一枚ずつひっくり返す。Lumiが近づきすぎると丸くなる。少し待つと、まず鼻から出てくる。",
+  "pt_BR": "Sai ao entardecer e trabalha até o amanhecer, de focinho no chão, virando cada folha. Quando Lumi chega perto demais, ele se enrola. Dê um momento e o focinho aparece primeiro.",
+  "zh_CN": "黄昏出门，一直忙到天亮，鼻子贴着地，把每片叶子都翻一遍。Lumi 靠得太近，它就缩成一团。等一会儿，最先探出来的是鼻子。"
+ },
+ "It had just decided Lumi wasn't a badger.": {
+  "de": "Er hatte gerade beschlossen, dass Lumi kein Dachs ist.",
+  "es": "Acababa de decidir que Lumi no era un tejón.",
+  "fr": "Il venait de décider que Lumi n'était pas un blaireau.",
+  "ja": "Lumiはアナグマではないと、ちょうど決めたところだった。",
+  "pt_BR": "Ele tinha acabado de decidir que Lumi não era um texugo.",
+  "zh_CN": "它刚刚认定 Lumi 不是獾。"
+ },
+ "Tawny Owl": {
+  "de": "Waldkauz",
+  "es": "Cárabo",
+  "fr": "Chouette hulotte",
+  "ja": "モリフクロウ",
+  "pt_BR": "Coruja-do-mato",
+  "zh_CN": "灰林鸮"
+ },
+ "Photo: Tawny Owl": {
+  "de": "Foto: Waldkauz",
+  "es": "Foto: Cárabo",
+  "fr": "Photo : Chouette hulotte",
+  "ja": "写真：モリフクロウ",
+  "pt_BR": "Foto: Coruja-do-mato",
+  "zh_CN": "照片：灰林鸮"
+ },
+ "Where: lamp posts, roofs and trees at night, over growing ground.": {
+  "de": "Wo: nachts auf Laternen, Dächern und Bäumen, über wachsendem Boden.",
+  "es": "Dónde: farolas, tejados y árboles de noche, sobre terreno en crecimiento.",
+  "fr": "Où : réverbères, toits et arbres la nuit, au-dessus d'un sol en croissance.",
+  "ja": "場所：成長中の土地の上、夜の街灯や屋根や木。",
+  "pt_BR": "Onde: postes, telhados e árvores à noite, sobre terreno em cultivo.",
+  "zh_CN": "出没：夜里，生长中的土地上方的路灯、屋顶和树上。"
+ },
+ "Look up at the lamp posts. It sits as still as part of the post, then drops off and glides to the next one without a sound. By day there's no finding it.": {
+  "de": "Schau hinauf zu den Laternen. Er sitzt so still, als gehörte er zum Pfahl, lässt sich dann fallen und gleitet lautlos zum nächsten. Bei Tag ist er nicht zu finden.",
+  "es": "Mira hacia lo alto de las farolas. Se queda tan quieto como si fuera parte del poste, luego se deja caer y planea hasta el siguiente sin un ruido. De día no hay quien lo encuentre.",
+  "fr": "Lève les yeux vers les réverbères. Elle reste immobile comme si elle faisait partie du poteau, puis se laisse tomber et plane jusqu'au suivant sans un bruit. Le jour, elle est introuvable.",
+  "ja": "街灯の上を見上げてみよう。柱の一部のようにじっとしていて、ふわりと落ちると、音もなく次の柱へ飛んでいく。昼間はどこにも見つからない。",
+  "pt_BR": "Olhe para o alto dos postes. Ela fica tão imóvel que parece parte do poste, depois se solta e plana até o próximo sem um som. De dia, não há como encontrá-la.",
+  "zh_CN": "抬头看看路灯。它一动不动，像是灯柱的一部分，然后忽地落下，悄无声息地滑向下一根。白天怎么也找不到它。"
+ },
+ "It turned its head to look at the lens. Only the head.": {
+  "de": "Er drehte den Kopf zur Linse. Nur den Kopf.",
+  "es": "Giró la cabeza para mirar al objetivo. Solo la cabeza.",
+  "fr": "Elle a tourné la tête vers l'objectif. Seulement la tête.",
+  "ja": "レンズのほうへ頭を向けた。頭だけを。",
+  "pt_BR": "Ela virou a cabeça para olhar a lente. Só a cabeça.",
+  "zh_CN": "它转过头来看镜头。只转了头。"
+ },
+ "Jerboa": {
+  "de": "Springmaus",
+  "es": "Jerbo",
+  "fr": "Gerboise",
+  "ja": "トビネズミ",
+  "pt_BR": "Jerboa",
+  "zh_CN": "跳鼠"
+ },
+ "Photo: Jerboa": {
+  "de": "Foto: Springmaus",
+  "es": "Foto: Jerbo",
+  "fr": "Photo : Gerboise",
+  "ja": "写真：トビネズミ",
+  "pt_BR": "Foto: Jerboa",
+  "zh_CN": "照片：跳鼠"
+ },
+ "Where: Clean ground on Ochre, at night.": {
+  "de": "Wo: sauberer Boden auf Ochre, nachts.",
+  "es": "Dónde: suelo limpio en Ochre, de noche.",
+  "fr": "Où : sol propre sur Ochre, la nuit.",
+  "ja": "場所：夜、Ochreのきれいな地面。",
+  "pt_BR": "Onde: solo limpo em Ochre, à noite.",
+  "zh_CN": "出没：夜里，Ochre 上干净的地面。"
+ },
+ "By day it is asleep in a hole with the door shut. After dark it comes out on legs far too long for it and crosses the old haul roads in leaps, steering with its tail.": {
+  "de": "Tagsüber schläft sie in einem Loch und hat die Tür zugemacht. Nach Einbruch der Dunkelheit kommt sie auf viel zu langen Beinen heraus, überquert die alten Transportwege in Sprüngen und steuert mit dem Schwanz.",
+  "es": "De día duerme en un agujero con la puerta cerrada. Al anochecer sale sobre unas patas demasiado largas para él y cruza a saltos los viejos caminos de carga, con la cola de timón.",
+  "fr": "Le jour, elle dort dans un trou, porte fermée. À la nuit tombée, elle sort sur des pattes bien trop longues pour elle et traverse par bonds les anciennes pistes de transport, avec sa queue pour gouvernail.",
+  "ja": "昼間は穴の中で、戸を閉めて眠っている。暗くなると、体に似合わない長い足で出てきて、しっぽで舵をとりながら、古い運搬路を跳んで渡る。",
+  "pt_BR": "De dia dorme num buraco com a porta fechada. Depois que escurece, sai sobre pernas compridas demais para ela e cruza aos saltos as velhas estradas de carga, usando a cauda como leme.",
+  "zh_CN": "白天它关上门在洞里睡觉。天黑以后，它迈着长得过分的腿出来，用尾巴掌舵，一跳一跳地越过旧运料路。"
+ },
+ "It sat still for one second. Most of that second is in the picture.": {
+  "de": "Sie saß eine Sekunde lang still. Das meiste dieser Sekunde ist auf dem Bild.",
+  "es": "Se quedó quieto un segundo. La mayor parte de ese segundo está en la foto.",
+  "fr": "Elle est restée immobile une seconde. L'essentiel de cette seconde est sur la photo.",
+  "ja": "じっとしていたのは一秒だけ。その一秒のほとんどが写っている。",
+  "pt_BR": "Ficou parada por um segundo. A maior parte desse segundo está na foto.",
+  "zh_CN": "它只静坐了一秒。那一秒的大部分都在照片里。"
+ },
+ "Sandgrouse": {
+  "de": "Flughuhn",
+  "es": "Ganga",
+  "fr": "Ganga",
+  "ja": "サケイ",
+  "pt_BR": "Cortiçol",
+  "zh_CN": "沙鸡"
+ },
+ "Photo: Sandgrouse": {
+  "de": "Foto: Flughuhn",
+  "es": "Foto: Ganga",
+  "fr": "Photo : Ganga",
+  "ja": "写真：サケイ",
+  "pt_BR": "Foto: Cortiçol",
+  "zh_CN": "照片：沙鸡"
+ },
+ "Where: Grassy ground on Ochre. Look at the sand, not the sky.": {
+  "de": "Wo: grasbewachsener Boden auf Ochre. Schau auf den Sand, nicht in den Himmel.",
+  "es": "Dónde: terreno con hierba en Ochre. Mira la arena, no el cielo.",
+  "fr": "Où : sol herbeux sur Ochre. Regarde le sable, pas le ciel.",
+  "ja": "場所：Ochreの草の生えた地面。空ではなく、砂を見よう。",
+  "pt_BR": "Onde: solo com grama em Ochre. Olhe para a areia, não para o céu.",
+  "zh_CN": "出没：Ochre 上长草的地面。看沙地，别看天。"
+ },
+ "A covey can sit in the open and you will not see it until it runs. Come closer and they all go up at once, land together a short way off, and turn back into sand.": {
+  "de": "Ein ganzer Trupp kann offen dasitzen, und du siehst ihn erst, wenn er losläuft. Geh näher heran, und alle fliegen auf einmal auf, landen ein Stück weiter zusammen und werden wieder zu Sand.",
+  "es": "Una bandada puede estar a plena vista y no la verás hasta que corra. Acércate y levantan el vuelo todas a la vez, se posan juntas un poco más allá y vuelven a ser arena.",
+  "fr": "Un groupe peut se tenir à découvert sans que tu le voies, jusqu'à ce qu'il coure. Approche, et tous s'envolent d'un coup, se posent ensemble un peu plus loin et redeviennent du sable.",
+  "ja": "群れが目の前に座っていても、走りだすまで気づかない。近づくといっせいに飛び立ち、少し先にそろって降りて、また砂に戻る。",
+  "pt_BR": "Um bando pode estar bem à vista e você só o percebe quando ele corre. Chegue mais perto e todos levantam voo de uma vez, pousam juntos um pouco adiante e voltam a ser areia.",
+  "zh_CN": "一整群就坐在空地上，不跑起来你根本看不见。走近些，它们一齐飞起，落到不远处，又变回了沙子。"
+ },
+ "There are more birds in this picture than you think.": {
+  "de": "Auf diesem Bild sind mehr Vögel, als du denkst.",
+  "es": "En esta foto hay más aves de las que crees.",
+  "fr": "Il y a plus d'oiseaux sur cette photo que tu ne le crois.",
+  "ja": "この写真には、思っているより多くの鳥がいる。",
+  "pt_BR": "Há mais aves nesta foto do que você pensa.",
+  "zh_CN": "这张照片里的鸟，比你以为的多。"
+ },
+ "Desert Tortoise": {
+  "de": "Wüstenschildkröte",
+  "es": "Tortuga del desierto",
+  "fr": "Tortue du désert",
+  "ja": "サバクガメ",
+  "pt_BR": "Jabuti-do-deserto",
+  "zh_CN": "沙漠陆龟"
+ },
+ "Photo: Desert Tortoise": {
+  "de": "Foto: Wüstenschildkröte",
+  "es": "Foto: Tortuga del desierto",
+  "fr": "Photo : Tortue du désert",
+  "ja": "写真：サバクガメ",
+  "pt_BR": "Foto: Jabuti-do-deserto",
+  "zh_CN": "照片：沙漠陆龟"
+ },
+ "Where: Grassy ground on Ochre, by day.": {
+  "de": "Wo: grasbewachsener Boden auf Ochre, tagsüber.",
+  "es": "Dónde: terreno con hierba en Ochre, de día.",
+  "fr": "Où : sol herbeux sur Ochre, en journée.",
+  "ja": "場所：昼間、Ochreの草の生えた地面。",
+  "pt_BR": "Onde: solo com grama em Ochre, de dia.",
+  "zh_CN": "出没：白天，Ochre 上长草的地面。"
+ },
+ "Older than the mine. It walked round the pit for all the years the diggers ran, and now it is walking back. If Lumi comes too close it pulls in its head and waits. It is good at waiting.": {
+  "de": "Älter als die Mine. All die Jahre, in denen die Bagger liefen, ging sie um die Grube herum, und jetzt geht sie zurück. Kommt Lumi zu nah, zieht sie den Kopf ein und wartet. Warten kann sie gut.",
+  "es": "Más vieja que la mina. Rodeó el pozo todos los años que trabajaron las excavadoras, y ahora camina de vuelta. Si Lumi se acerca demasiado, mete la cabeza y espera. Esperar se le da bien.",
+  "fr": "Plus vieille que la mine. Elle a contourné la fosse pendant toutes les années où les excavatrices tournaient, et maintenant elle revient. Si Lumi s'approche trop, elle rentre la tête et attend. Attendre, elle sait faire.",
+  "ja": "鉱山よりも年上。掘削機が動いていた長い年月、穴のまわりをよけて歩き、今は戻ってくるところ。Lumiが近づきすぎると、頭をひっこめて待つ。待つのは得意だ。",
+  "pt_BR": "Mais velho que a mina. Deu a volta na cava durante todos os anos em que as escavadeiras trabalharam, e agora está voltando. Se Lumi chega perto demais, recolhe a cabeça e espera. Em esperar ele é bom.",
+  "zh_CN": "比矿场还老。挖掘机运转的那些年，它一直绕着矿坑走，如今正往回走。Lumi 靠得太近，它就缩起头来等。它很会等。"
+ },
+ "It was crossing the road when the picture was taken. It still is.": {
+  "de": "Als das Bild entstand, überquerte sie gerade die Straße. Sie tut es noch.",
+  "es": "Estaba cruzando el camino cuando se hizo la foto. Sigue en ello.",
+  "fr": "Elle traversait la route quand la photo a été prise. Elle la traverse encore.",
+  "ja": "写真を撮ったとき、道を渡っているところだった。今も渡っている。",
+  "pt_BR": "Estava atravessando a estrada quando a foto foi tirada. Ainda está.",
+  "zh_CN": "拍照时它正在过马路。现在还在过。"
+ },
+ "Dune Gazelle": {
+  "de": "Dünengazelle",
+  "es": "Gacela de las dunas",
+  "fr": "Gazelle des dunes",
+  "ja": "サキュウガゼル",
+  "pt_BR": "Gazela-das-dunas",
+  "zh_CN": "沙丘瞪羚"
+ },
+ "Photo: Dune Gazelle": {
+  "de": "Foto: Dünengazelle",
+  "es": "Foto: Gacela de las dunas",
+  "fr": "Photo : Gazelle des dunes",
+  "ja": "写真：サキュウガゼル",
+  "pt_BR": "Foto: Gazela-das-dunas",
+  "zh_CN": "照片：沙丘瞪羚"
+ },
+ "Where: Blooming ground on Ochre. They lie down when the suns are high.": {
+  "de": "Wo: blühender Boden auf Ochre. Wenn die Sonnen hoch stehen, legen sie sich hin.",
+  "es": "Dónde: terreno en flor en Ochre. Se tumban cuando los soles están altos.",
+  "fr": "Où : sol en fleurs sur Ochre. Elles se couchent quand les soleils sont hauts.",
+  "ja": "場所：Ochreの花咲く地面。太陽が高い時間は横になっている。",
+  "pt_BR": "Onde: solo florido em Ochre. Elas se deitam quando os sóis estão altos.",
+  "zh_CN": "出没：Ochre 上开花的地面。太阳高挂时，它们会躺下。"
+ },
+ "Small, quick and never alone. The herd rests through the worst of the heat while one stays up to keep watch, then grazes from late afternoon into the night. They get their water from the leaves.": {
+  "de": "Klein, schnell und nie allein. Die Herde ruht während der größten Hitze, während eine auf den Beinen bleibt und Wache hält, und grast dann vom späten Nachmittag bis in die Nacht. Ihr Wasser holen sie sich aus den Blättern.",
+  "es": "Pequeña, rápida y nunca sola. La manada descansa durante lo peor del calor mientras una vigila de pie, y luego pasta desde el final de la tarde hasta entrada la noche. El agua la sacan de las hojas.",
+  "fr": "Petite, vive et jamais seule. Le troupeau se repose au plus fort de la chaleur pendant que l'une reste debout à faire le guet, puis broute de la fin d'après-midi jusque dans la nuit. Leur eau, elles la tirent des feuilles.",
+  "ja": "小さくて、すばしこくて、決してひとりではいない。いちばん暑い時間、群れは休み、一頭だけが立って見張る。夕方近くから夜まで草を食べる。水は葉っぱからとる。",
+  "pt_BR": "Pequena, rápida e nunca sozinha. O rebanho descansa na pior hora do calor enquanto uma fica de pé vigiando, e depois pasta do fim da tarde até a noite. A água elas tiram das folhas.",
+  "zh_CN": "小巧、敏捷，从不独行。最热的时候，羊群躺下休息，留一只站着放哨，从傍晚一直吃草到夜里。它们喝的水来自叶子。"
+ },
+ "The herd never saw the camera. The one on watch did.": {
+  "de": "Die Herde hat die Kamera nie bemerkt. Die Wache schon.",
+  "es": "La manada no vio la cámara. La que vigilaba, sí.",
+  "fr": "Le troupeau n'a jamais vu l'appareil. Celle qui montait la garde, si.",
+  "ja": "群れはカメラに気づかなかった。見張りは気づいていた。",
+  "pt_BR": "O rebanho não viu a câmera. A que vigiava viu.",
+  "zh_CN": "羊群没发现相机。放哨的那只发现了。"
+ },
+ "Black Kite": {
+  "de": "Schwarzmilan",
+  "es": "Milano negro",
+  "fr": "Milan noir",
+  "ja": "トビ",
+  "pt_BR": "Milhafre-preto",
+  "zh_CN": "黑鸢"
+ },
+ "Photo: Black Kite": {
+  "de": "Foto: Schwarzmilan",
+  "es": "Foto: Milano negro",
+  "fr": "Photo : Milan noir",
+  "ja": "写真：トビ",
+  "pt_BR": "Foto: Milhafre-preto",
+  "zh_CN": "照片：黑鸢"
+ },
+ "Where: High over Ochre's green ground by day, once a fifth of the planet is clean.": {
+  "de": "Wo: tagsüber hoch über dem grünen Boden von Ochre, sobald ein Fünftel des Planeten sauber ist.",
+  "es": "Dónde: de día, muy por encima del suelo verde de Ochre, cuando un quinto del planeta está limpio.",
+  "fr": "Où : en journée, haut au-dessus du sol vert d'Ochre, dès qu'un cinquième de la planète est propre.",
+  "ja": "場所：惑星の五分の一がきれいになったあと、昼間のOchreの緑の地面のずっと上。",
+  "pt_BR": "Onde: de dia, bem acima do solo verde de Ochre, quando um quinto do planeta estiver limpo.",
+  "zh_CN": "出没：星球清理干净五分之一后，白天在 Ochre 绿地的高空。"
+ },
+ "A pair that rides the hot air rising off the pits, round and round, with hardly a wingbeat. They came back when there was something alive down here worth watching.": {
+  "de": "Ein Paar, das auf der heißen Luft über den Gruben kreist, Runde um Runde, fast ohne Flügelschlag. Sie kamen zurück, als es hier unten wieder etwas Lebendiges zu beobachten gab.",
+  "es": "Una pareja que sube con el aire caliente de los pozos, vuelta tras vuelta, casi sin batir las alas. Regresaron cuando aquí abajo volvió a haber algo vivo que mirar.",
+  "fr": "Un couple porté par l'air chaud qui monte des fosses, tour après tour, presque sans un battement d'ailes. Ils sont revenus quand il y a eu de nouveau quelque chose de vivant à regarder ici-bas.",
+  "ja": "穴から昇る熱い空気に乗って、ほとんど羽ばたかずに、ぐるぐると回るつがい。下に見る価値のある生き物が現れたとき、戻ってきた。",
+  "pt_BR": "Um casal que sobe com o ar quente das cavas, volta após volta, quase sem bater as asas. Voltaram quando havia de novo algo vivo aqui embaixo que valesse a pena olhar.",
+  "zh_CN": "一对黑鸢乘着矿坑升起的热气，一圈又一圈，几乎不用扇翅膀。等到下面又有了值得一看的生命，它们就回来了。"
+ },
+ "The forked tail is the steering. The air does the rest.": {
+  "de": "Der gegabelte Schwanz steuert. Den Rest macht die Luft.",
+  "es": "La cola ahorquillada es el timón. El aire hace el resto.",
+  "fr": "La queue fourchue sert de gouvernail. L'air fait le reste.",
+  "ja": "切れこみのある尾が舵。あとは空気がやってくれる。",
+  "pt_BR": "A cauda bifurcada é o leme. O ar faz o resto.",
+  "zh_CN": "分叉的尾巴管转向，剩下的交给空气。"
+ },
+ "Snow Hare": {
+  "de": "Schneehase",
+  "es": "Liebre de nieve",
+  "fr": "Lièvre des neiges",
+  "ja": "ユキウサギ",
+  "pt_BR": "Lebre-da-neve",
+  "zh_CN": "雪兔"
+ },
+ "Photo: Snow Hare": {
+  "de": "Foto: Schneehase",
+  "es": "Foto: Liebre de nieve",
+  "fr": "Photo : Lièvre des neiges",
+  "ja": "写真：ユキウサギ",
+  "pt_BR": "Foto: Lebre-da-neve",
+  "zh_CN": "照片：雪兔"
+ },
+ "Where: Clean snow on Rime, soon after the junk is gone. Day and night.": {
+  "de": "Wo: sauberer Schnee auf Rime, bald nachdem der Müll weg ist. Tag und Nacht.",
+  "es": "Dónde: nieve limpia en Rime, poco después de retirar la basura. De día y de noche.",
+  "fr": "Où : neige propre sur Rime, peu après le départ des déchets. Jour et nuit.",
+  "ja": "場所：ゴミがなくなって間もない、Rimeのきれいな雪の上。昼も夜も。",
+  "pt_BR": "Onde: neve limpa em Rime, logo depois que o lixo some. De dia e de noite.",
+  "zh_CN": "出没：Rime 上干净的雪地，垃圾清走后不久就会出现。白天夜里都有。"
+ },
+ "White all year, with black tips on its ears. The group feeds with its backs to the wind until one sits up to look. If that one runs, they all run.": {
+  "de": "Das ganze Jahr weiß, mit schwarzen Ohrspitzen. Die Gruppe frisst mit dem Rücken zum Wind, bis eine sich aufrichtet und schaut. Läuft die eine, laufen alle.",
+  "es": "Blanca todo el año, con las puntas de las orejas negras. El grupo come de espaldas al viento hasta que una se alza a mirar. Si esa corre, corren todas.",
+  "fr": "Blanc toute l'année, avec le bout des oreilles noir. Le groupe mange dos au vent jusqu'à ce que l'un se dresse pour regarder. Si celui-là court, tous courent.",
+  "ja": "一年じゅう白く、耳の先だけが黒い。群れは風に背を向けて食べ、一匹が立ち上がってあたりを見る。その一匹が走れば、みんな走る。",
+  "pt_BR": "Branca o ano todo, com as pontas das orelhas pretas. O grupo come de costas para o vento até que uma se ergue para olhar. Se essa corre, todas correm.",
+  "zh_CN": "全年雪白，只有耳尖是黑的。它们背着风吃东西，直到有一只立起来张望。那一只要是跑了，大家就都跑。"
+ },
+ "It sat up to see what the click was, and three others sat up to see what it saw.": {
+  "de": "Er richtete sich auf, um zu sehen, was da geklickt hatte, und drei andere richteten sich auf, um zu sehen, was er sah.",
+  "es": "Se alzó para ver qué había sido ese clic, y otras tres se alzaron para ver qué veía ella.",
+  "fr": "Il s'est dressé pour voir d'où venait le clic, et trois autres se sont dressés pour voir ce qu'il voyait.",
+  "ja": "カチッという音の正体を見ようと立ち上がり、ほかの三匹は、その一匹が何を見ているのか見ようと立ち上がった。",
+  "pt_BR": "Ela se ergueu para ver o que era o clique, e outras três se ergueram para ver o que ela via.",
+  "zh_CN": "它立起来看是什么在咔嗒响，另外三只立起来看它在看什么。"
+ },
+ "Ptarmigan": {
+  "de": "Schneehuhn",
+  "es": "Lagópodo",
+  "fr": "Lagopède",
+  "ja": "ライチョウ",
+  "pt_BR": "Lagópode",
+  "zh_CN": "雷鸟"
+ },
+ "Photo: Ptarmigan": {
+  "de": "Foto: Schneehuhn",
+  "es": "Foto: Lagópodo",
+  "fr": "Photo : Lagopède",
+  "ja": "写真：ライチョウ",
+  "pt_BR": "Foto: Lagópode",
+  "zh_CN": "照片：雷鸟"
+ },
+ "Where: Growing ground on Rime. At night, asleep in the snow.": {
+  "de": "Wo: wachsender Boden auf Rime. Nachts schlafend im Schnee.",
+  "es": "Dónde: terreno en crecimiento en Rime. De noche, dormido en la nieve.",
+  "fr": "Où : sol en croissance sur Rime. La nuit, endormi dans la neige.",
+  "ja": "場所：Rimeの成長中の地面。夜は雪の中で眠っている。",
+  "pt_BR": "Onde: solo em cultivo em Rime. À noite, dormindo na neve.",
+  "zh_CN": "出没：Rime 上生长中的地面。夜里睡在雪中。"
+ },
+ "A snow grouse with feathers down to its toes. It trusts its colour until the last moment, then the whole covey bursts out of the snow at once. At night it fluffs up into a ball and sleeps where it sits.": {
+  "de": "Ein Schneehuhn mit Federn bis zu den Zehen. Es vertraut bis zuletzt auf seine Farbe, dann bricht der ganze Trupp auf einmal aus dem Schnee. Nachts plustert es sich zur Kugel auf und schläft, wo es sitzt.",
+  "es": "Una perdiz de las nieves con plumas hasta los dedos. Confía en su color hasta el último momento, y entonces toda la bandada sale de golpe de la nieve. De noche se ahueca como una bola y duerme donde está.",
+  "fr": "Une poule des neiges emplumée jusqu'aux doigts. Il se fie à sa couleur jusqu'au dernier moment, puis tout le groupe jaillit d'un coup de la neige. La nuit, il se gonfle en boule et dort là où il est.",
+  "ja": "足の指まで羽におおわれた雪の鳥。ぎりぎりまで自分の色を信じ、それから群れ全体がいっせいに雪から飛び出す。夜はまんまるにふくらんで、その場で眠る。",
+  "pt_BR": "Uma ave da neve com penas até os dedos. Confia na própria cor até o último momento, e então o bando inteiro salta da neve de uma vez. À noite, se estufa como uma bola e dorme onde está.",
+  "zh_CN": "脚趾上都长着羽毛的雪地鸟。它相信自己的颜色，直到最后一刻，整群才一齐从雪里冲出来。夜里它蓬成一个球，坐在哪儿就睡在哪儿。"
+ },
+ "You counted three birds in the frame. The picture shows five.": {
+  "de": "Du hast drei Vögel im Bild gezählt. Das Foto zeigt fünf.",
+  "es": "Contaste tres aves en el encuadre. La foto muestra cinco.",
+  "fr": "Tu avais compté trois oiseaux dans le cadre. La photo en montre cinq.",
+  "ja": "数えたときは三羽だった。写真には五羽写っている。",
+  "pt_BR": "Você contou três aves no quadro. A foto mostra cinco.",
+  "zh_CN": "你数到画面里有三只鸟。照片上有五只。"
+ },
+ "Penguin": {
+  "de": "Pinguin",
+  "es": "Pingüino",
+  "fr": "Manchot",
+  "ja": "ペンギン",
+  "pt_BR": "Pinguim",
+  "zh_CN": "企鹅"
+ },
+ "Photo: Penguin": {
+  "de": "Foto: Pinguin",
+  "es": "Foto: Pingüino",
+  "fr": "Photo : Manchot",
+  "ja": "写真：ペンギン",
+  "pt_BR": "Foto: Pinguim",
+  "zh_CN": "照片：企鹅"
+ },
+ "Where: Wide clean land on Rime. After dark, near warm springs and base yards.": {
+  "de": "Wo: weites sauberes Land auf Rime. Nachts in der Nähe warmer Quellen und der Höfe der Basen.",
+  "es": "Dónde: grandes zonas limpias en Rime. De noche, cerca de fuentes cálidas y de los patios de las bases.",
+  "fr": "Où : vastes terres propres sur Rime. La nuit, près des sources chaudes et des cours des bases.",
+  "ja": "場所：Rimeの広くきれいな土地。暗くなると、温かい泉や拠点の庭の近く。",
+  "pt_BR": "Onde: grandes áreas limpas em Rime. À noite, perto de fontes quentes e dos pátios das bases.",
+  "zh_CN": "出没：Rime 上大片干净的土地。天黑后在温泉和基地院子附近。"
+ },
+ "They walk in file, and when walking is too slow they lie down and slide. At night the colony packs together near something warm, the grey chicks in the middle, and everyone takes a turn on the cold side.": {
+  "de": "Sie gehen im Gänsemarsch, und wenn Gehen zu langsam ist, legen sie sich hin und rutschen. Nachts drängt sich die Kolonie an etwas Warmem zusammen, die grauen Küken in der Mitte, und jeder steht mal auf der kalten Seite.",
+  "es": "Caminan en fila, y cuando caminar es demasiado lento se tumban y se deslizan. De noche la colonia se apiña junto a algo cálido, con los polluelos grises en el centro, y todos pasan un turno en el lado frío.",
+  "fr": "Ils marchent en file, et quand marcher est trop lent, ils se couchent et glissent. La nuit, la colonie se serre près de quelque chose de chaud, les poussins gris au milieu, et chacun prend son tour du côté froid.",
+  "ja": "一列になって歩き、歩くのがおそすぎるときは、腹ばいになってすべる。夜は温かいもののそばに集まり、灰色のひなを真ん中にして、寒い側は交代で受けもつ。",
+  "pt_BR": "Andam em fila, e quando andar é lento demais, deitam e deslizam. À noite, a colônia se aperta perto de algo quente, com os filhotes cinzentos no meio, e cada um passa sua vez no lado frio.",
+  "zh_CN": "它们排成一队走，嫌走得慢就趴下来滑。夜里整群挤在暖和的东西旁边，灰色的小企鹅在中间，大家轮流站在冷的那一边。"
+ },
+ "The one at the front stopped to look at Lumi. The ones behind did not notice in time.": {
+  "de": "Der vorderste blieb stehen, um Lumi anzusehen. Die dahinter merkten es nicht rechtzeitig.",
+  "es": "El primero se paró a mirar a Lumi. Los de atrás no se dieron cuenta a tiempo.",
+  "fr": "Celui de devant s'est arrêté pour regarder Lumi. Ceux de derrière ne l'ont pas remarqué à temps.",
+  "ja": "先頭の一羽がLumiを見ようと立ち止まった。後ろのみんなは、気づくのがおそかった。",
+  "pt_BR": "O da frente parou para olhar Lumi. Os de trás não perceberam a tempo.",
+  "zh_CN": "最前面那只停下来看 Lumi。后面的没来得及发现。"
+ },
+ "Reindeer": {
+  "de": "Rentier",
+  "es": "Reno",
+  "fr": "Renne",
+  "ja": "トナカイ",
+  "pt_BR": "Rena",
+  "zh_CN": "驯鹿"
+ },
+ "Photo: Reindeer": {
+  "de": "Foto: Rentier",
+  "es": "Foto: Reno",
+  "fr": "Photo : Renne",
+  "ja": "写真：トナカイ",
+  "pt_BR": "Foto: Rena",
+  "zh_CN": "照片：驯鹿"
+ },
+ "Where: Wide restored ground on Rime. Lying down together at night.": {
+  "de": "Wo: weites wiederhergestelltes Land auf Rime. Nachts liegen sie beisammen.",
+  "es": "Dónde: grandes zonas restauradas en Rime. De noche, tumbados juntos.",
+  "fr": "Où : vastes terres restaurées sur Rime. La nuit, couchés ensemble.",
+  "ja": "場所：Rimeのよみがえった広い土地。夜はまとまって横になる。",
+  "pt_BR": "Onde: grandes áreas restauradas em Rime. À noite, deitadas juntas.",
+  "zh_CN": "出没：Rime 上大片恢复生机的土地。夜里躺在一起。"
+ },
+ "Small, round and thickly furred, with hooves as broad as snowshoes. They scrape the snow away with a forefoot to reach the moss below, and the herd lies down close together when it gets dark.": {
+  "de": "Klein, rund und dick bepelzt, mit Hufen so breit wie Schneeschuhe. Mit dem Vorderhuf scharren sie den Schnee weg, um an das Moos darunter zu kommen, und wenn es dunkel wird, legt sich die Herde dicht zusammen.",
+  "es": "Pequeños, redondos y de pelaje espeso, con pezuñas anchas como raquetas de nieve. Apartan la nieve con una pata delantera para llegar al musgo, y la manada se tumba muy junta cuando oscurece.",
+  "fr": "Petits, ronds, à la fourrure épaisse, avec des sabots larges comme des raquettes. Ils grattent la neige d'une patte avant pour atteindre la mousse, et le troupeau se couche serré quand la nuit tombe.",
+  "ja": "小さくて、まるくて、毛がふかふか。ひづめはかんじきのように広い。前足で雪をかいて下のコケを食べ、暗くなると群れはぴったり寄りそって横になる。",
+  "pt_BR": "Pequenas, redondas e de pelo grosso, com cascos largos como raquetes de neve. Raspam a neve com a pata da frente para chegar ao musgo, e o rebanho se deita bem junto quando escurece.",
+  "zh_CN": "矮小、圆滚滚、毛很厚，蹄子宽得像雪鞋。它们用前蹄刨开雪，吃下面的苔藓；天黑后，整群紧挨着躺下。"
+ },
+ "It dug a neat hole in the snow, ate, and moved on. Another one is already using the hole.": {
+  "de": "Es scharrte ein ordentliches Loch in den Schnee, fraß und zog weiter. Ein anderes benutzt das Loch schon.",
+  "es": "Hizo un hoyo muy pulcro en la nieve, comió y siguió su camino. Otro ya está usando el hoyo.",
+  "fr": "Il a creusé un joli trou dans la neige, a mangé et est reparti. Un autre se sert déjà du trou.",
+  "ja": "雪にきれいな穴をほって、食べて、行ってしまった。もう別の一頭がその穴を使っている。",
+  "pt_BR": "Ela cavou um buraco caprichado na neve, comeu e seguiu em frente. Outra já está usando o buraco.",
+  "zh_CN": "它在雪里刨了个整齐的坑，吃完就走了。另一只已经用上了这个坑。"
+ },
+ "Black-headed Gull": {
+  "de": "Lachmöwe",
+  "es": "Gaviota reidora",
+  "fr": "Mouette rieuse",
+  "ja": "ユリカモメ",
+  "pt_BR": "Guincho-comum",
+  "zh_CN": "红嘴鸥"
+ },
+ "Photo: Black-headed Gull": {
+  "de": "Foto: Lachmöwe",
+  "es": "Foto: Gaviota reidora",
+  "fr": "Photo : Mouette rieuse",
+  "ja": "写真：ユリカモメ",
+  "pt_BR": "Foto: Guincho-comum",
+  "zh_CN": "照片：红嘴鸥"
+ },
+ "Where: Any clean ground on Tidewell. It is the first bird back.": {
+  "de": "Wo: jeder saubere Boden auf Tidewell. Sie ist der erste Vogel, der zurückkommt.",
+  "es": "Dónde: cualquier suelo limpio en Tidewell. Es la primera ave en volver.",
+  "fr": "Où : n'importe quel sol propre sur Tidewell. C'est le premier oiseau à revenir.",
+  "ja": "場所：Tidewellのきれいな地面ならどこでも。最初に戻ってくる鳥。",
+  "pt_BR": "Onde: qualquer solo limpo em Tidewell. É a primeira ave a voltar.",
+  "zh_CN": "出没：Tidewell 上任何干净的地面。它是第一种回来的鸟。"
+ },
+ "Smaller and tidier than its cousins, with a dark brown hood in summer. The hood is a habit of the season. By autumn all that is left is a spot behind each eye, as if it were still listening for something. Where the trash goes, it arrives the same day.": {
+  "de": "Kleiner und ordentlicher als ihre Verwandten, im Sommer mit dunkelbrauner Kapuze. Die Kapuze ist eine Laune der Jahreszeit. Im Herbst bleibt nur ein Fleck hinter jedem Auge, als würde sie noch auf etwas horchen. Wo der Müll verschwindet, ist sie noch am selben Tag da.",
+  "es": "Más pequeña y pulcra que sus primas, con una capucha marrón oscura en verano. La capucha es cosa de la estación. En otoño solo queda una mancha detrás de cada ojo, como si siguiera escuchando algo. Donde se va la basura, llega ese mismo día.",
+  "fr": "Plus petite et plus soignée que ses cousines, avec un capuchon brun foncé en été. Le capuchon est une habitude de saison. À l'automne, il n'en reste qu'une tache derrière chaque œil, comme si elle écoutait encore quelque chose. Là où les déchets s'en vont, elle arrive le jour même.",
+  "ja": "仲間より小さくて身ぎれい。夏は濃い茶色の頭巾をかぶる。頭巾は季節の習慣だ。秋には目の後ろに点がひとつ残るだけで、まだ何かに耳をすましているように見える。ゴミがなくなれば、その日のうちにやって来る。",
+  "pt_BR": "Menor e mais arrumada que as primas, com um capuz marrom-escuro no verão. O capuz é costume da estação. No outono, sobra só uma mancha atrás de cada olho, como se ainda estivesse escutando algo. Onde o lixo some, ela chega no mesmo dia.",
+  "zh_CN": "比它的亲戚更小、更整洁，夏天戴着深褐色的头罩。头罩是季节的习惯，到了秋天，只剩眼睛后面各一个斑点，好像还在听着什么。哪里的垃圾没了，它当天就到。"
+ },
+ "It walked up to the lens, looked in, and walked away again.": {
+  "de": "Sie ging zur Linse, schaute hinein und ging wieder weg.",
+  "es": "Se acercó al objetivo, miró dentro y se fue otra vez.",
+  "fr": "Elle s'est approchée de l'objectif, a regardé dedans et est repartie.",
+  "ja": "レンズまで歩いてきて、中をのぞいて、また歩いていった。",
+  "pt_BR": "Ela andou até a lente, olhou lá dentro e foi embora.",
+  "zh_CN": "它走到镜头前，往里看了看，又走开了。"
+ },
+ "Quay Sparrow": {
+  "de": "Kaispatz",
+  "es": "Gorrión de muelle",
+  "fr": "Moineau des quais",
+  "ja": "ハトバスズメ",
+  "pt_BR": "Pardal-do-cais",
+  "zh_CN": "码头麻雀"
+ },
+ "Photo: Quay Sparrow": {
+  "de": "Foto: Kaispatz",
+  "es": "Foto: Gorrión de muelle",
+  "fr": "Photo : Moineau des quais",
+  "ja": "写真：ハトバスズメ",
+  "pt_BR": "Foto: Pardal-do-cais",
+  "zh_CN": "照片：码头麻雀"
+ },
+ "Where: Clean ground on Tidewell by day, close to the houses.": {
+  "de": "Wo: tagsüber auf sauberem Boden auf Tidewell, nah bei den Häusern.",
+  "es": "Dónde: suelo limpio en Tidewell, de día, cerca de las casas.",
+  "fr": "Où : sol propre sur Tidewell, en journée, près des maisons.",
+  "ja": "場所：昼間、Tidewellの家の近くのきれいな地面。",
+  "pt_BR": "Onde: solo limpo em Tidewell, de dia, perto das casas.",
+  "zh_CN": "出没：白天，Tidewell 上靠近房屋的干净地面。"
+ },
+ "Blown over from somewhere with the last ships, and it never asked for a passage back. It bathes in dust, because fresh water is dear on an island. Always in company, always in the middle of a conversation.": {
+  "de": "Mit den letzten Schiffen von irgendwoher herübergeweht, und nach einer Rückfahrt hat er nie gefragt. Er badet im Staub, denn Süßwasser ist auf einer Insel kostbar. Immer in Gesellschaft, immer mitten im Gespräch.",
+  "es": "Llegó de alguna parte con los últimos barcos y nunca pidió pasaje de vuelta. Se baña en polvo, porque el agua dulce es cara en una isla. Siempre en compañía, siempre en mitad de una conversación.",
+  "fr": "Arrivé d'on ne sait où avec les derniers bateaux, il n'a jamais demandé de billet de retour. Il se baigne dans la poussière, car l'eau douce est précieuse sur une île. Toujours en compagnie, toujours en pleine conversation.",
+  "ja": "最後の船といっしょにどこかから飛ばされてきて、帰りの切符は一度も頼まなかった。島では真水が貴重なので、砂ぼこりを浴びる。いつも仲間といて、いつもおしゃべりの途中。",
+  "pt_BR": "Veio de algum lugar com os últimos navios e nunca pediu passagem de volta. Toma banho de poeira, porque água doce é cara numa ilha. Sempre em companhia, sempre no meio de uma conversa.",
+  "zh_CN": "随最后几艘船从别处飘来，从没要过回程票。它用尘土洗澡，因为岛上淡水金贵。总是成群结伴，总是聊到一半。"
+ },
+ "Six of them in one puddle of sand. All six were cross about it.": {
+  "de": "Sechs Stück in einer einzigen Sandpfütze. Alle sechs waren deswegen sauer.",
+  "es": "Seis en un solo charco de arena. Los seis estaban enfadados por ello.",
+  "fr": "Six dans une seule flaque de sable. Tous les six en étaient fâchés.",
+  "ja": "ひとつの砂だまりに六羽。六羽とも、それが気に入らなかった。",
+  "pt_BR": "Seis numa única poça de areia. Todos os seis estavam zangados com isso.",
+  "zh_CN": "六只挤在一个沙坑里。六只都很不高兴。"
+ },
+ "Oystercatcher": {
+  "de": "Austernfischer",
+  "es": "Ostrero",
+  "fr": "Huîtrier",
+  "ja": "ミヤコドリ",
+  "pt_BR": "Ostraceiro",
+  "zh_CN": "蛎鹬"
+ },
+ "Photo: Oystercatcher": {
+  "de": "Foto: Austernfischer",
+  "es": "Foto: Ostrero",
+  "fr": "Photo : Huîtrier",
+  "ja": "写真：ミヤコドリ",
+  "pt_BR": "Foto: Ostraceiro",
+  "zh_CN": "照片：蛎鹬"
+ },
+ "Where: Clean ground on Tidewell, day or night. They come in pairs.": {
+  "de": "Wo: sauberer Boden auf Tidewell, Tag und Nacht. Sie kommen zu zweit.",
+  "es": "Dónde: suelo limpio en Tidewell, de día o de noche. Vienen en pareja.",
+  "fr": "Où : sol propre sur Tidewell, de jour comme de nuit. Ils viennent par deux.",
+  "ja": "場所：Tidewellのきれいな地面、昼も夜も。二羽でやって来る。",
+  "pt_BR": "Onde: solo limpo em Tidewell, de dia ou de noite. Vêm em pares.",
+  "zh_CN": "出没：Tidewell 上干净的地面，白天夜里都有。它们成对出现。"
+ },
+ "Black and white, with a bill like a carrot. A pair keeps the same few metres of shore for twenty years and shouts at anybody who crosses them. When these two moved out, there was no shore left to shout about.": {
+  "de": "Schwarz und weiß, mit einem Schnabel wie eine Karotte. Ein Paar behält zwanzig Jahre lang dieselben paar Meter Ufer und schreit jeden an, der sie betritt. Als diese beiden auszogen, gab es kein Ufer mehr, um das man schreien konnte.",
+  "es": "Blanco y negro, con un pico como una zanahoria. Una pareja conserva los mismos pocos metros de orilla durante veinte años y le grita a quien los cruce. Cuando estos dos se mudaron, ya no quedaba orilla por la que gritar.",
+  "fr": "Noir et blanc, avec un bec comme une carotte. Un couple garde les mêmes quelques mètres de rivage pendant vingt ans et crie sur quiconque les traverse. Quand ces deux-là sont partis, il ne restait plus de rivage pour lequel crier.",
+  "ja": "白と黒で、くちばしはニンジンのよう。つがいは二十年も同じ数メートルの岸辺を守り、横切る者みんなに叫ぶ。この二羽が出ていったとき、叫ぶための岸辺はもう残っていなかった。",
+  "pt_BR": "Preto e branco, com um bico que parece uma cenoura. Um casal guarda os mesmos poucos metros de margem por vinte anos e grita com quem passar por ali. Quando estes dois se mudaram, não havia mais margem pela qual gritar.",
+  "zh_CN": "黑白相间，嘴像根胡萝卜。一对蛎鹬能守着同样几米海岸二十年，谁走过就冲谁大叫。这两只搬走的时候，已经没有海岸可叫了。"
+ },
+ "The one on the left is standing on one leg. The other leg is fine.": {
+  "de": "Der linke steht auf einem Bein. Dem anderen Bein fehlt nichts.",
+  "es": "El de la izquierda está sobre una pata. La otra pata está perfectamente.",
+  "fr": "Celui de gauche se tient sur une patte. L'autre patte va très bien.",
+  "ja": "左の一羽は片足で立っている。もう片方の足も元気だ。",
+  "pt_BR": "O da esquerda está em pé numa perna só. A outra perna está ótima.",
+  "zh_CN": "左边那只单腿站着。另一条腿好着呢。"
+ },
+ "Saltpan Lizard": {
+  "de": "Salinenechse",
+  "es": "Lagarto de salina",
+  "fr": "Lézard des salines",
+  "ja": "エンデントカゲ",
+  "pt_BR": "Lagarto-das-salinas",
+  "zh_CN": "盐田蜥蜴"
+ },
+ "Photo: Saltpan Lizard": {
+  "de": "Foto: Salinenechse",
+  "es": "Foto: Lagarto de salina",
+  "fr": "Photo : Lézard des salines",
+  "ja": "写真：エンデントカゲ",
+  "pt_BR": "Foto: Lagarto-das-salinas",
+  "zh_CN": "照片：盐田蜥蜴"
+ },
+ "Where: Warm, clean ground on Tidewell where something grows, by day.": {
+  "de": "Wo: tagsüber auf warmem, sauberem Boden auf Tidewell, wo etwas wächst.",
+  "es": "Dónde: suelo cálido y limpio en Tidewell donde crece algo, de día.",
+  "fr": "Où : sol chaud et propre sur Tidewell, là où quelque chose pousse, en journée.",
+  "ja": "場所：昼間、Tidewellの何かが育っている、温かくきれいな地面。",
+  "pt_BR": "Onde: solo quente e limpo em Tidewell onde algo cresce, de dia.",
+  "zh_CN": "出没：白天，Tidewell 上长着东西的温暖干净的地面。"
+ },
+ "It drinks fog. In the morning it stands still with its head down until the drops run along its scales into its mouth. The rest of the day it lies about on warm ground and gets out of the way at the last moment.": {
+  "de": "Sie trinkt Nebel. Morgens steht sie mit gesenktem Kopf still, bis ihr die Tropfen an den Schuppen entlang ins Maul laufen. Den Rest des Tages liegt sie auf warmem Boden herum und weicht im letzten Moment aus.",
+  "es": "Bebe niebla. Por la mañana se queda quieto con la cabeza baja hasta que las gotas le corren por las escamas hasta la boca. El resto del día se tumba en el suelo caliente y se aparta en el último momento.",
+  "fr": "Il boit le brouillard. Le matin, il reste immobile, tête baissée, jusqu'à ce que les gouttes coulent le long de ses écailles jusque dans sa bouche. Le reste du jour, il se prélasse sur le sol chaud et s'écarte au dernier moment.",
+  "ja": "霧を飲む。朝は頭を下げてじっと立ち、しずくがうろこを伝って口に入るのを待つ。あとは一日、温かい地面に寝そべって、最後の瞬間によける。",
+  "pt_BR": "Ele bebe neblina. De manhã, fica parado de cabeça baixa até as gotas escorrerem pelas escamas até a boca. No resto do dia, fica deitado no chão quente e sai da frente no último instante.",
+  "zh_CN": "它喝雾。早晨它低着头一动不动，直到水珠顺着鳞片流进嘴里。其余时间，它就趴在暖和的地上，到最后一刻才让路。"
+ },
+ "Four tries. In three of them there is only a tail.": {
+  "de": "Vier Versuche. Auf dreien ist nur ein Schwanz zu sehen.",
+  "es": "Cuatro intentos. En tres de ellos solo hay una cola.",
+  "fr": "Quatre essais. Sur trois d'entre eux, il n'y a qu'une queue.",
+  "ja": "四回撮った。そのうち三枚には、しっぽしか写っていない。",
+  "pt_BR": "Quatro tentativas. Em três delas só há uma cauda.",
+  "zh_CN": "拍了四次。其中三张只有一条尾巴。"
+ },
+ "Cormorant": {
+  "de": "Kormoran",
+  "es": "Cormorán",
+  "fr": "Cormoran",
+  "ja": "ウ",
+  "pt_BR": "Biguá",
+  "zh_CN": "鸬鹚"
+ },
+ "Photo: Cormorant": {
+  "de": "Foto: Kormoran",
+  "es": "Foto: Cormorán",
+  "fr": "Photo : Cormoran",
+  "ja": "写真：ウ",
+  "pt_BR": "Foto: Biguá",
+  "zh_CN": "照片：鸬鹚"
+ },
+ "Where: High up on Tidewell's posts and roofs, drying its wings.": {
+  "de": "Wo: hoch oben auf den Pfählen und Dächern von Tidewell, beim Trocknen der Flügel.",
+  "es": "Dónde: en lo alto de los postes y tejados de Tidewell, secándose las alas.",
+  "fr": "Où : en haut des poteaux et des toits de Tidewell, à se sécher les ailes.",
+  "ja": "場所：Tidewellの柱や屋根の高いところで、翼を乾かしている。",
+  "pt_BR": "Onde: no alto dos postes e telhados de Tidewell, secando as asas.",
+  "zh_CN": "出没：Tidewell 高高的木桩和屋顶上，正在晾翅膀。"
+ },
+ "Its feathers soak up water, which makes it an excellent diver and a very wet bird. So after each trip it stands on a post with both wings hung out, like washing. It holds the pose as long as it takes and does not care who looks.": {
+  "de": "Seine Federn saugen sich voll Wasser, was ihn zu einem hervorragenden Taucher und einem sehr nassen Vogel macht. Nach jedem Ausflug steht er deshalb auf einem Pfahl und hängt beide Flügel aus wie Wäsche. Er hält die Pose, solange es dauert, und es ist ihm egal, wer zuschaut.",
+  "es": "Sus plumas se empapan, lo que lo convierte en un buceador excelente y en un pájaro muy mojado. Por eso, tras cada salida, se planta en un poste con las dos alas tendidas como la colada. Aguanta la pose lo que haga falta y le da igual quién mire.",
+  "fr": "Ses plumes s'imbibent d'eau, ce qui fait de lui un excellent plongeur et un oiseau très mouillé. Alors, après chaque sortie, il se tient sur un poteau, les deux ailes étendues comme du linge. Il garde la pose le temps qu'il faut et se moque bien de qui regarde.",
+  "ja": "羽が水を吸うので、すばらしい潜り手であり、とてもぬれた鳥でもある。だから潜ったあとは毎回、柱の上に立ち、両方の翼を洗濯物のように広げる。乾くまでそのまま。だれが見ていても気にしない。",
+  "pt_BR": "Suas penas encharcam, o que faz dele um excelente mergulhador e uma ave muito molhada. Por isso, depois de cada saída, fica num poste com as duas asas estendidas, como roupa no varal. Mantém a pose o tempo que for preciso e não liga para quem olha.",
+  "zh_CN": "它的羽毛吸水，所以它是出色的潜水员，也是一只湿透的鸟。每次下水后，它就站在木桩上，把两只翅膀像衣服一样晾开。要多久就摆多久，谁看都不在乎。"
+ },
+ "It held perfectly still for the picture. It was going to do that anyway.": {
+  "de": "Er hielt für das Bild vollkommen still. Das hatte er sowieso vor.",
+  "es": "Se quedó completamente quieto para la foto. Iba a hacerlo de todos modos.",
+  "fr": "Il est resté parfaitement immobile pour la photo. Il comptait le faire de toute façon.",
+  "ja": "写真のためにぴたりと止まってくれた。どのみち、そうするつもりだったのだけれど。",
+  "pt_BR": "Ficou perfeitamente parado para a foto. Ia fazer isso de qualquer jeito.",
+  "zh_CN": "为了拍照，它一动不动。反正它本来就打算这样。"
+ },
+ "Pelican": {
+  "de": "Pelikan",
+  "es": "Pelícano",
+  "fr": "Pélican",
+  "ja": "ペリカン",
+  "pt_BR": "Pelicano",
+  "zh_CN": "鹈鹕"
+ },
+ "Photo: Pelican": {
+  "de": "Foto: Pelikan",
+  "es": "Foto: Pelícano",
+  "fr": "Photo : Pélican",
+  "ja": "写真：ペリカン",
+  "pt_BR": "Foto: Pelicano",
+  "zh_CN": "照片：鹈鹕"
+ },
+ "Where: Green ground on Tidewell. In a row, low over the sea.": {
+  "de": "Wo: grüner Boden auf Tidewell. In einer Reihe, dicht über dem Meer.",
+  "es": "Dónde: terreno verde en Tidewell. En fila, a ras del mar.",
+  "fr": "Où : sol vert sur Tidewell. En file, au ras de la mer.",
+  "ja": "場所：Tidewellの緑の地面。一列になって、海の上を低く飛ぶ。",
+  "pt_BR": "Onde: solo verde em Tidewell. Em fila, rente ao mar.",
+  "zh_CN": "出没：Tidewell 上的绿地。排成一行，贴着海面飞。"
+ },
+ "It looks like a bird that somebody drew from memory, until it flies. Then a whole line of them glides a hand's width above the waves without a single wingbeat, each in the slipstream of the one in front. They take turns at the front.": {
+  "de": "Er sieht aus wie ein Vogel, den jemand aus dem Gedächtnis gezeichnet hat, bis er fliegt. Dann gleitet eine ganze Reihe eine Handbreit über den Wellen dahin, ohne einen Flügelschlag, jeder im Windschatten des vorderen. Vorne wechseln sie sich ab.",
+  "es": "Parece un pájaro que alguien dibujó de memoria, hasta que vuela. Entonces toda una fila planea a un palmo de las olas sin batir las alas, cada uno al rebufo del de delante. Se turnan para ir en cabeza.",
+  "fr": "On dirait un oiseau dessiné de mémoire, jusqu'à ce qu'il vole. Alors toute une file plane à une main au-dessus des vagues sans un battement d'ailes, chacun dans le sillage du précédent. Ils se relaient en tête.",
+  "ja": "だれかが記憶だけで描いた鳥のように見える。飛ぶまでは。飛ぶと、一列そろって波の少し上を、一度も羽ばたかずにすべっていく。それぞれが前の鳥のうしろの風に乗り、先頭は交代する。",
+  "pt_BR": "Parece uma ave que alguém desenhou de memória, até voar. Então uma fila inteira plana a um palmo das ondas sem bater as asas, cada um no vácuo do da frente. Eles se revezam na ponta.",
+  "zh_CN": "它看上去像是谁凭记忆画出来的鸟，直到它飞起来。那时一整排贴着浪尖滑行，一下翅膀也不扇，每只都借着前一只的气流。领头的位置轮流来。"
+ },
+ "It yawned. You can see all the way down.": {
+  "de": "Er hat gegähnt. Man kann bis ganz nach unten sehen.",
+  "es": "Bostezó. Se ve hasta el fondo.",
+  "fr": "Il a bâillé. On voit jusqu'au fond.",
+  "ja": "あくびをした。奥の奥まで見える。",
+  "pt_BR": "Ele bocejou. Dá para ver até lá embaixo.",
+  "zh_CN": "它打了个哈欠。一直能看到底。"
+ },
+ "Flamingo": {
+  "de": "Flamingo",
+  "es": "Flamenco",
+  "fr": "Flamant",
+  "ja": "フラミンゴ",
+  "pt_BR": "Flamingo",
+  "zh_CN": "火烈鸟"
+ },
+ "Photo: Flamingo": {
+  "de": "Foto: Flamingo",
+  "es": "Foto: Flamenco",
+  "fr": "Photo : Flamant",
+  "ja": "写真：フラミンゴ",
+  "pt_BR": "Foto: Flamingo",
+  "zh_CN": "照片：火烈鸟"
+ },
+ "Where: Growing ground on Tidewell, once a fifth of the planet is clean.": {
+  "de": "Wo: wachsender Boden auf Tidewell, sobald ein Fünftel des Planeten sauber ist.",
+  "es": "Dónde: terreno en crecimiento en Tidewell, cuando un quinto del planeta está limpio.",
+  "fr": "Où : sol en croissance sur Tidewell, dès qu'un cinquième de la planète est propre.",
+  "ja": "場所：惑星の五分の一がきれいになったあとの、Tidewellの成長中の地面。",
+  "pt_BR": "Onde: solo em cultivo em Tidewell, quando um quinto do planeta estiver limpo.",
+  "zh_CN": "出没：星球清理干净五分之一后，Tidewell 上生长中的地面。"
+ },
+ "They came for the salt pans. In the brine lives a tiny red shrimp, and the pink of the feathers is nothing else. The young are grey and take three years of dinners to get there. They eat upside down and sleep on one leg, and nobody has told them that this is unusual.": {
+  "de": "Sie kamen wegen der Salzgärten. In der Lauge lebt ein winziger roter Krebs, und das Rosa der Federn ist nichts anderes. Die Jungen sind grau und brauchen drei Jahre voller Mahlzeiten bis dahin. Sie fressen kopfüber und schlafen auf einem Bein, und niemand hat ihnen gesagt, dass das ungewöhnlich ist.",
+  "es": "Vinieron por las salinas. En la salmuera vive un diminuto camarón rojo, y el rosa de las plumas no es otra cosa. Las crías son grises y necesitan tres años de cenas para llegar a eso. Comen cabeza abajo y duermen sobre una pata, y nadie les ha dicho que es raro.",
+  "fr": "Ils sont venus pour les marais salants. Dans la saumure vit une minuscule crevette rouge, et le rose des plumes n'est rien d'autre. Les jeunes sont gris et mettent trois ans de dîners à y arriver. Ils mangent la tête en bas et dorment sur une patte, et personne ne leur a dit que c'était étrange.",
+  "ja": "塩田を目当てにやって来た。塩水には小さな赤いエビがすんでいて、羽の桃色はそのエビの色だ。若い鳥は灰色で、この色になるまで三年分のごはんがいる。さかさまに食べ、片足で眠る。それが変わっているとは、だれも教えていない。",
+  "pt_BR": "Vieram pelas salinas. Na salmoura vive um camarão vermelho minúsculo, e o rosa das penas não é outra coisa. Os jovens são cinzentos e levam três anos de jantares para chegar lá. Comem de cabeça para baixo e dormem numa perna só, e ninguém lhes disse que isso é incomum.",
+  "zh_CN": "它们是冲着盐田来的。盐水里住着一种小红虾，羽毛的粉色就是这么来的。小火烈鸟是灰的，要吃上三年晚饭才能变粉。它们倒着吃东西，单腿睡觉，从没有谁告诉它们这很不寻常。"
+ },
+ "The one with its head down did not know about the picture. The others did.": {
+  "de": "Der mit dem Kopf unten wusste nichts von dem Bild. Die anderen schon.",
+  "es": "El que tenía la cabeza abajo no sabía lo de la foto. Los demás, sí.",
+  "fr": "Celui qui a la tête en bas ne savait rien de la photo. Les autres, si.",
+  "ja": "頭を下げている一羽は、写真のことを知らなかった。ほかのみんなは知っていた。",
+  "pt_BR": "O de cabeça baixa não sabia da foto. Os outros sabiam.",
+  "zh_CN": "低着头的那只不知道在拍照。其他的都知道。"
+ },
+ "Shore Crab": {
+  "de": "Strandkrabbe",
+  "es": "Cangrejo de orilla",
+  "fr": "Crabe vert",
+  "ja": "イソガニ",
+  "pt_BR": "Caranguejo-da-praia",
+  "zh_CN": "滨蟹"
+ },
+ "Photo: Shore Crab": {
+  "de": "Foto: Strandkrabbe",
+  "es": "Foto: Cangrejo de orilla",
+  "fr": "Photo : Crabe vert",
+  "ja": "写真：イソガニ",
+  "pt_BR": "Foto: Caranguejo-da-praia",
+  "zh_CN": "照片：滨蟹"
+ },
+ "Where: At the edge of the water on Tidewell, day or night.": {
+  "de": "Wo: am Rand des Wassers auf Tidewell, Tag und Nacht.",
+  "es": "Dónde: al borde del agua en Tidewell, de día o de noche.",
+  "fr": "Où : au bord de l'eau sur Tidewell, de jour comme de nuit.",
+  "ja": "場所：Tidewellの波打ちぎわ、昼も夜も。",
+  "pt_BR": "Onde: na beira da água em Tidewell, de dia ou de noite.",
+  "zh_CN": "出没：Tidewell 的水边，白天夜里都有。"
+ },
+ "It walks sideways because its knees bend that way, and it will not discuss it. When something big comes near it lifts both claws. When that does not help, it leaves, also sideways.": {
+  "de": "Sie geht seitwärts, weil sich ihre Knie so biegen, und sie will nicht darüber reden. Kommt etwas Großes näher, hebt sie beide Scheren. Hilft das nicht, geht sie, ebenfalls seitwärts.",
+  "es": "Camina de lado porque sus rodillas se doblan así, y no piensa discutirlo. Cuando algo grande se acerca, levanta las dos pinzas. Si eso no sirve, se va, también de lado.",
+  "fr": "Il marche de côté parce que ses genoux se plient ainsi, et il refuse d'en parler. Quand quelque chose de grand approche, il lève les deux pinces. Si cela ne suffit pas, il s'en va, de côté aussi.",
+  "ja": "横に歩くのは、ひざがそう曲がるから。その話をするつもりはない。大きなものが近づくと、両方のはさみを上げる。それでだめなら立ち去る。やっぱり横に。",
+  "pt_BR": "Anda de lado porque os joelhos dobram assim, e não quer discutir o assunto. Quando algo grande chega perto, levanta as duas pinças. Se não adianta, vai embora, também de lado.",
+  "zh_CN": "它横着走，因为膝盖就是那么弯的，这事没得商量。有大家伙靠近，它就举起两只钳子。要是没用，它就走开，还是横着走。"
+ },
+ "It threatened the camera with both claws. The camera is much bigger.": {
+  "de": "Sie drohte der Kamera mit beiden Scheren. Die Kamera ist viel größer.",
+  "es": "Amenazó a la cámara con las dos pinzas. La cámara es mucho más grande.",
+  "fr": "Il a menacé l'appareil des deux pinces. L'appareil est bien plus grand.",
+  "ja": "両方のはさみでカメラをおどした。カメラのほうがずっと大きい。",
+  "pt_BR": "Ele ameaçou a câmera com as duas pinças. A câmera é muito maior.",
+  "zh_CN": "它举着两只钳子威胁相机。相机比它大多了。"
+ },
+ "Reef Fish": {
+  "de": "Riffisch",
+  "es": "Pez de arrecife",
+  "fr": "Poisson de récif",
+  "ja": "サンゴ礁の魚",
+  "pt_BR": "Peixe-de-recife",
+  "zh_CN": "礁鱼"
+ },
+ "Photo: Reef Fish": {
+  "de": "Foto: Riffisch",
+  "es": "Foto: Pez de arrecife",
+  "fr": "Photo : Poisson de récif",
+  "ja": "写真：サンゴ礁の魚",
+  "pt_BR": "Foto: Peixe-de-recife",
+  "zh_CN": "照片：礁鱼"
+ },
+ "Where: Off a clean shore on Tidewell, just under the surface.": {
+  "de": "Wo: vor einem sauberen Ufer auf Tidewell, dicht unter der Oberfläche.",
+  "es": "Dónde: frente a una orilla limpia de Tidewell, justo bajo la superficie.",
+  "fr": "Où : au large d'un rivage propre sur Tidewell, juste sous la surface.",
+  "ja": "場所：Tidewellのきれいな岸の沖、水面のすぐ下。",
+  "pt_BR": "Onde: perto de uma margem limpa em Tidewell, logo abaixo da superfície.",
+  "zh_CN": "出没：Tidewell 干净海岸外，就在水面下。"
+ },
+ "No bigger than a hand, striped, and never alone. The school has no leader. Every fish minds the two or three beside it, and that is enough for forty of them to turn like one. They were the first to believe that the water was clean.": {
+  "de": "Nicht größer als eine Hand, gestreift und nie allein. Der Schwarm hat keinen Anführer. Jeder Fisch achtet auf die zwei oder drei neben sich, und das reicht, damit vierzig sich drehen wie einer. Sie waren die Ersten, die glaubten, dass das Wasser sauber ist.",
+  "es": "No más grande que una mano, a rayas y nunca solo. El banco no tiene jefe. Cada pez se fija en los dos o tres de al lado, y con eso basta para que cuarenta giren como uno. Fueron los primeros en creer que el agua estaba limpia.",
+  "fr": "Pas plus grand qu'une main, rayé et jamais seul. Le banc n'a pas de chef. Chaque poisson surveille les deux ou trois d'à côté, et cela suffit pour que quarante tournent comme un seul. Ils ont été les premiers à croire que l'eau était propre.",
+  "ja": "手のひらより小さく、しま模様で、決してひとりではいない。群れにリーダーはいない。どの魚もとなりの二、三匹を気にしているだけ。それで四十匹が一匹のように向きを変える。水がきれいになったと最初に信じたのは、この魚たちだった。",
+  "pt_BR": "Não maior que uma mão, listrado e nunca sozinho. O cardume não tem líder. Cada peixe presta atenção nos dois ou três ao lado, e isso basta para que quarenta virem como um só. Foram os primeiros a acreditar que a água estava limpa.",
+  "zh_CN": "不过巴掌大，带条纹，从不独行。鱼群没有首领，每条鱼只留意身边的两三条，这就足以让四十条鱼像一条那样转身。它们最先相信水已经干净了。"
+ },
+ "There were nine in the picture. There were nine.": {
+  "de": "Auf dem Bild waren neun. Es waren neun.",
+  "es": "En la foto había nueve. Había nueve.",
+  "fr": "Il y en avait neuf sur la photo. Il y en avait neuf.",
+  "ja": "写真には九匹いた。たしかに九匹いた。",
+  "pt_BR": "Na foto havia nove. Havia nove.",
+  "zh_CN": "照片里有九条。当时有九条。"
+ },
+ "Sea Turtle": {
+  "de": "Meeresschildkröte",
+  "es": "Tortuga marina",
+  "fr": "Tortue marine",
+  "ja": "ウミガメ",
+  "pt_BR": "Tartaruga-marinha",
+  "zh_CN": "海龟"
+ },
+ "Photo: Sea Turtle": {
+  "de": "Foto: Meeresschildkröte",
+  "es": "Foto: Tortuga marina",
+  "fr": "Photo : Tortue marine",
+  "ja": "写真：ウミガメ",
+  "pt_BR": "Foto: Tartaruga-marinha",
+  "zh_CN": "照片：海龟"
+ },
+ "Where: The sea near a clean shore on Tidewell. Watch for a head that comes up to breathe.": {
+  "de": "Wo: im Meer vor einem sauberen Ufer auf Tidewell. Achte auf einen Kopf, der zum Atmen auftaucht.",
+  "es": "Dónde: el mar cerca de una orilla limpia de Tidewell. Busca una cabeza que sale a respirar.",
+  "fr": "Où : la mer près d'un rivage propre sur Tidewell. Guette une tête qui remonte respirer.",
+  "ja": "場所：Tidewellのきれいな岸に近い海。息をしに上がってくる頭を探そう。",
+  "pt_BR": "Onde: no mar perto de uma margem limpa em Tidewell. Procure uma cabeça que sobe para respirar.",
+  "zh_CN": "出没：Tidewell 干净海岸附近的海里。留意浮上来换气的脑袋。"
+ },
+ "It can stay down for hours and still has to come up for air like everybody else. A turtle goes back to the beach where it hatched, across half an ocean, to lay its eggs. For a long time there was no such beach here. Some of them kept coming to look.": {
+  "de": "Sie kann stundenlang unten bleiben und muss doch zum Luftholen herauf wie alle anderen. Eine Schildkröte kehrt über den halben Ozean an den Strand zurück, an dem sie geschlüpft ist, um ihre Eier zu legen. Lange Zeit gab es hier keinen solchen Strand. Einige kamen trotzdem immer wieder nachsehen.",
+  "es": "Puede pasar horas abajo y aun así tiene que subir a por aire, como todo el mundo. Una tortuga cruza medio océano para volver a la playa donde nació y poner sus huevos. Durante mucho tiempo aquí no hubo ninguna playa así. Algunas siguieron viniendo a mirar.",
+  "fr": "Elle peut rester des heures au fond et doit quand même remonter prendre l'air, comme tout le monde. Une tortue traverse la moitié d'un océan pour revenir pondre sur la plage où elle est née. Pendant longtemps, il n'y a pas eu de telle plage ici. Certaines ont continué à venir voir.",
+  "ja": "何時間も潜っていられるけれど、息をしに上がってくるのはみんなと同じ。ウミガメは卵を産むために、海を半分わたって、生まれた浜へ帰る。長いあいだ、ここにそんな浜はなかった。それでも、何度も見に来るカメがいた。",
+  "pt_BR": "Pode ficar horas lá embaixo e ainda assim precisa subir para respirar, como todo mundo. Uma tartaruga atravessa meio oceano para voltar à praia onde nasceu e pôr seus ovos. Por muito tempo não houve praia assim aqui. Algumas continuaram vindo olhar.",
+  "zh_CN": "它能在水下待好几个小时，可还是得和大家一样上来换气。海龟会穿越半个大洋，回到自己出生的沙滩产卵。很长一段时间，这里没有那样的沙滩。有几只还是一次次回来看。"
+ },
+ "It took one breath and one look, and went back to what it was doing.": {
+  "de": "Sie nahm einen Atemzug, warf einen Blick und machte weiter wie zuvor.",
+  "es": "Tomó aire una vez, miró una vez y volvió a lo suyo.",
+  "fr": "Elle a pris une respiration, jeté un regard, et a repris ce qu'elle faisait.",
+  "ja": "ひと息ついて、ひと目見て、またやっていたことに戻った。",
+  "pt_BR": "Respirou uma vez, olhou uma vez e voltou ao que estava fazendo.",
+  "zh_CN": "它换了一口气，看了一眼，又接着忙自己的去了。"
+ },
+ "Eagle Ray": {
+  "de": "Adlerrochen",
+  "es": "Raya águila",
+  "fr": "Raie aigle",
+  "ja": "トビエイ",
+  "pt_BR": "Raia-chita",
+  "zh_CN": "鹰鳐"
+ },
+ "Photo: Eagle Ray": {
+  "de": "Foto: Adlerrochen",
+  "es": "Foto: Raya águila",
+  "fr": "Photo : Raie aigle",
+  "ja": "写真：トビエイ",
+  "pt_BR": "Foto: Raia-chita",
+  "zh_CN": "照片：鹰鳐"
+ },
+ "Where: Clear, shallow water off Tidewell's clean shores. It is flat, so look down.": {
+  "de": "Wo: klares, flaches Wasser vor den sauberen Ufern von Tidewell. Er ist flach, also schau nach unten.",
+  "es": "Dónde: aguas claras y poco profundas frente a las orillas limpias de Tidewell. Es plana, así que mira hacia abajo.",
+  "fr": "Où : eaux claires et peu profondes au large des rivages propres de Tidewell. Elle est plate, alors regarde vers le bas.",
+  "ja": "場所：Tidewellのきれいな岸の沖の、澄んだ浅い水。平たいので、下を見よう。",
+  "pt_BR": "Onde: águas claras e rasas perto das margens limpas de Tidewell. Ela é achatada, então olhe para baixo.",
+  "zh_CN": "出没：Tidewell 干净海岸外清澈的浅水。它是扁的，所以要往下看。"
+ },
+ "It does not swim so much as fly, slowly, over the sand. The white spots on its back are different on every ray, so you can tell them apart if you have the patience. It digs for shells with its nose and leaves a neat round hole.": {
+  "de": "Er schwimmt weniger, als dass er langsam über den Sand fliegt. Die weißen Flecken auf dem Rücken sind bei jedem Rochen anders, mit genug Geduld kann man sie also unterscheiden. Mit der Nase gräbt er nach Muscheln und hinterlässt ein sauberes rundes Loch.",
+  "es": "Más que nadar, vuela despacio sobre la arena. Las manchas blancas del lomo son distintas en cada raya, así que con paciencia se las puede distinguir. Busca conchas cavando con el morro y deja un hoyo redondo y pulcro.",
+  "fr": "Elle nage moins qu'elle ne vole, lentement, au-dessus du sable. Les taches blanches de son dos sont différentes sur chaque raie, on peut donc les reconnaître avec de la patience. Elle creuse du nez pour trouver des coquillages et laisse un joli trou rond.",
+  "ja": "泳ぐというより、砂の上をゆっくり飛んでいる。背中の白い点は一匹ずつちがうので、根気があれば見分けられる。鼻で貝をほり、きれいなまるい穴を残す。",
+  "pt_BR": "Ela não nada, ela voa devagar sobre a areia. As manchas brancas das costas são diferentes em cada raia, então dá para distingui-las com paciência. Cava com o focinho atrás de conchas e deixa um buraco redondo e caprichado.",
+  "zh_CN": "与其说是游，不如说是在沙地上方慢慢地飞。每只鳐鱼背上的白点都不一样，有耐心就能分清。它用鼻子挖贝壳，留下一个整齐的圆坑。"
+ },
+ "Taken from above. It knows no other side.": {
+  "de": "Von oben aufgenommen. Eine andere Seite kennt er nicht.",
+  "es": "Tomada desde arriba. No conoce otro lado.",
+  "fr": "Prise d'en haut. Elle ne se connaît pas d'autre côté.",
+  "ja": "上から撮った。ほかの面は、本人も知らない。",
+  "pt_BR": "Tirada de cima. Ela não conhece outro lado.",
+  "zh_CN": "从上面拍的。它也不知道自己还有别的面。"
+ },
+ "Dolphin": {
+  "de": "Delfin",
+  "es": "Delfín",
+  "fr": "Dauphin",
+  "ja": "イルカ",
+  "pt_BR": "Golfinho",
+  "zh_CN": "海豚"
+ },
+ "Photo: Dolphin": {
+  "de": "Foto: Delfin",
+  "es": "Foto: Delfín",
+  "fr": "Photo : Dauphin",
+  "ja": "写真：イルカ",
+  "pt_BR": "Foto: Golfinho",
+  "zh_CN": "照片：海豚"
+ },
+ "Where: Tidewell's open sea, once a third of the planet is clean. They like boats.": {
+  "de": "Wo: auf dem offenen Meer von Tidewell, sobald ein Drittel des Planeten sauber ist. Sie mögen Boote.",
+  "es": "Dónde: en el mar abierto de Tidewell, cuando un tercio del planeta está limpio. Les gustan los barcos.",
+  "fr": "Où : en pleine mer sur Tidewell, dès qu'un tiers de la planète est propre. Ils aiment les bateaux.",
+  "ja": "場所：惑星の三分の一がきれいになったあとの、Tidewellの沖。船が好き。",
+  "pt_BR": "Onde: no mar aberto de Tidewell, quando um terço do planeta estiver limpo. Eles gostam de barcos.",
+  "zh_CN": "出没：星球清理干净三分之一后，Tidewell 的外海。它们喜欢船。"
+ },
+ "Each one has a whistle of its own, made up when it is small, and the others use it like a name. They ride in front of a boat because the water there pushes them along. It saves strength. That is the official reason.": {
+  "de": "Jeder hat einen eigenen Pfiff, den er sich als Kleiner ausgedacht hat, und die anderen benutzen ihn wie einen Namen. Sie reiten vor einem Boot her, weil das Wasser sie dort anschiebt. Das spart Kraft. So lautet die offizielle Begründung.",
+  "es": "Cada uno tiene un silbido propio, inventado de pequeño, y los demás lo usan como un nombre. Nadan delante de los barcos porque allí el agua los empuja. Ahorra fuerzas. Esa es la razón oficial.",
+  "fr": "Chacun a son propre sifflement, inventé quand il est petit, et les autres s'en servent comme d'un nom. Ils nagent devant les bateaux parce que l'eau les y pousse. Cela économise des forces. C'est la raison officielle.",
+  "ja": "みんな自分だけの口笛を持っている。小さいころに自分で作ったもので、仲間はそれを名前のように使う。船の前を泳ぐのは、そこの水が押してくれるから。力の節約になる。というのが表向きの理由。",
+  "pt_BR": "Cada um tem um assobio próprio, inventado quando pequeno, e os outros o usam como nome. Nadam na frente dos barcos porque ali a água os empurra. Poupa força. Esse é o motivo oficial.",
+  "zh_CN": "每只都有自己的哨声，是小时候自己编的，别的海豚拿它当名字用。它们游在船头前面，因为那里的水会推着它们走。省力气。这是官方说法。"
+ },
+ "Nine pictures of a splash, and then this one.": {
+  "de": "Neun Bilder von einem Platschen und dann dieses.",
+  "es": "Nueve fotos de una salpicadura, y luego esta.",
+  "fr": "Neuf photos d'éclaboussures, et puis celle-ci.",
+  "ja": "しぶきの写真が九枚。そして、これ。",
+  "pt_BR": "Nove fotos de um respingo, e então esta.",
+  "zh_CN": "九张水花的照片，然后才有了这一张。"
+ },
+ "Sea Tern": {
+  "de": "Seeschwalbe",
+  "es": "Charrán",
+  "fr": "Sterne",
+  "ja": "アジサシ",
+  "pt_BR": "Trinta-réis",
+  "zh_CN": "燕鸥"
+ },
+ "Photo: Sea Tern": {
+  "de": "Foto: Seeschwalbe",
+  "es": "Foto: Charrán",
+  "fr": "Photo : Sterne",
+  "ja": "写真：アジサシ",
+  "pt_BR": "Foto: Trinta-réis",
+  "zh_CN": "照片：燕鸥"
+ },
+ "Where: Over the sea of Tidewell by day, after Kelp Shallows is awake.": {
+  "de": "Wo: tagsüber über dem Meer von Tidewell, nachdem Tanguntiefe erwacht ist.",
+  "es": "Dónde: sobre el mar de Tidewell, de día, cuando Bajíos de Algas ya ha despertado.",
+  "fr": "Où : au-dessus de la mer de Tidewell, en journée, après le réveil des Hauts-fonds aux Algues.",
+  "ja": "場所：海藻の浅瀬が目覚めたあと、昼間のTidewellの海の上。",
+  "pt_BR": "Onde: sobre o mar de Tidewell, de dia, depois que Águas Rasas das Algas despertar.",
+  "zh_CN": "出没：海带浅滩苏醒后，白天在 Tidewell 的海面上空。"
+ },
+ "It flies from one end of a planet to the other every year, because it likes summer. It hangs in the air on fast wings, looks straight down, then folds up and drops into the sea like a dart. Half the time it comes up with nothing and shakes itself in mid-air.": {
+  "de": "Sie fliegt jedes Jahr von einem Ende des Planeten zum anderen, weil sie den Sommer mag. Mit schnellen Flügeln steht sie in der Luft, schaut senkrecht nach unten, faltet sich zusammen und fällt wie ein Pfeil ins Meer. Jedes zweite Mal kommt sie ohne etwas wieder hoch und schüttelt sich im Flug.",
+  "es": "Vuela cada año de una punta a otra del planeta porque le gusta el verano. Se queda suspendido batiendo rápido las alas, mira hacia abajo, se pliega y cae al mar como un dardo. La mitad de las veces sale sin nada y se sacude en pleno vuelo.",
+  "fr": "Elle vole chaque année d'un bout à l'autre de la planète, parce qu'elle aime l'été. Elle se tient en l'air à coups d'ailes rapides, regarde droit en bas, puis se replie et tombe dans la mer comme une fléchette. Une fois sur deux, elle remonte bredouille et s'ébroue en plein vol.",
+  "ja": "夏が好きなので、毎年、惑星の端から端まで飛ぶ。すばやく羽ばたいて空中に止まり、真下を見て、体をたたみ、矢のように海へ落ちる。二回に一回は何もとれず、空中で体をふるう。",
+  "pt_BR": "Voa todo ano de uma ponta à outra do planeta porque gosta do verão. Paira com asas rápidas, olha direto para baixo, se dobra e cai no mar como um dardo. Metade das vezes volta sem nada e se sacode em pleno ar.",
+  "zh_CN": "它每年从星球这头飞到那头，因为它喜欢夏天。它快速扇着翅膀悬在空中，直直往下看，然后收起翅膀，像飞镖一样扎进海里。有一半时候什么也没捞着，就在半空抖抖水。"
+ },
+ "It hung in the air just long enough. The next picture is only water.": {
+  "de": "Sie stand gerade lange genug in der Luft. Das nächste Bild zeigt nur Wasser.",
+  "es": "Se quedó suspendido el tiempo justo. La siguiente foto es solo agua.",
+  "fr": "Elle est restée en l'air juste assez longtemps. La photo suivante ne montre que de l'eau.",
+  "ja": "ちょうど間に合うだけ、空中に止まっていてくれた。次の写真は水だけ。",
+  "pt_BR": "Pairou no ar só o tempo suficiente. A foto seguinte é só água.",
+  "zh_CN": "它在空中停得刚刚够久。下一张照片里只有水。"
+ }
+}

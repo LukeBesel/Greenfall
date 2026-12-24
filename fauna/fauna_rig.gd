@@ -250,6 +250,15 @@ func set_coat(c: Dictionary) -> void:
 			m.set_shader_parameter(k, vals[k])
 
 
+## A planet's own colour for the species (FaunaRules.look).
+func set_look(lk: Dictionary) -> void:
+	if lk.is_empty():
+		return
+	for m: ShaderMaterial in _own:
+		m.set_shader_parameter("look_tint", FaunaRules.look_color(lk))
+		m.set_shader_parameter("look_amt", float(lk.get("amount", 0.7)))
+
+
 var _closed: float = -1.0
 
 

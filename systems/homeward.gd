@@ -194,6 +194,7 @@ static func sanitize(d: Variant) -> Dictionary:
 	out["drive"] = int(src.get("drive", 0))
 	out["rocket_tier"] = int(src.get("rocket_tier", 1))
 	out["picks"] = int(src.get("picks", 0))
+	out["parcels"] = WorldParcels.sanitize(src.get("parcels"))
 	if src.has("flights"):
 		out["flights"] = int(src["flights"])
 	for k: String in ["answered", "launched", "done"]:

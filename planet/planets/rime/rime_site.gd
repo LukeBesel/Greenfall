@@ -56,6 +56,7 @@ var _pools_mi: Array[MeshInstance3D] = []
 var _steam: Array[CPUParticles3D] = []
 var _decks: Array[Vector3] = []
 var _ice_bounds: Array[AABB] = []
+var ice_spots: Array[Vector3] = []  # x, z, half width of each lasting block of ice: animals walk round them
 var _ice_b: Dictionary = {}  # group -> PropBatch.Batch of glassy ice (custom material, not kit)
 ## Per-hub re-dress (opts.hub.variant): 1 mirrors and turns the feature layout, swaps paints/props.
 var variant: int = 0
@@ -153,6 +154,7 @@ func _make(p_site: String, seed_v: int, r: float, yielding: bool = false) -> voi
 	elif RimeBases.has(site_id):
 		RimeBases.plan(self)
 	_ground()
+	add_to_group("snow_ground")  # the animals stand on this snow (rime_life.gd)
 	_pad_dressing()
 	_ice_rocks()
 	if yielding:
@@ -583,6 +585,8 @@ func _steam_at(p: Vector3, r: float) -> void:
 		st.color_ramp = _steam[0].color_ramp
 		st.scale_amount_curve = _steam[0].scale_amount_curve
 	st.position = p
+	st.add_to_group("warm_spot")  # animals sleep beside it (fauna/planets/rime_life.gd)
+	st.set_meta("warm_r", r / 0.6)
 	st.emitting = false
 	_groups["always"].add_child(st)
 	_steam.append(st)
@@ -834,8 +838,14 @@ func _room_for_debris(p: Vector3, radius: float) -> bool:
 	return true
 
 
+func _ice_spot(bb: AABB) -> void:
+	ice_spots.append(Vector3(bb.get_center().x, bb.get_center().z, (bb.size.x + bb.size.z) * 0.21))
+
+
 func _ice_add(group: String, mesh: Mesh, xf: Transform3D, mat: Material) -> void:
 	_ice_bounds.append(xf * mesh.get_aabb())
+	if group == "always":
+		_ice_spot(_ice_bounds[-1])
 	if not _ice_b.has(group):
 		_ice_b[group] = PropBatch.Batch.new()
 	(_ice_b[group] as PropBatch.Batch).add(mesh, xf, mat)
@@ -904,6 +914,7 @@ func _set_ice(yielding: bool = false) -> void:
 					foot = foot.expand(Vector2(q.x, q.z))
 				grounds.append([turn, foot])
 		(_ice_b["always"] as PropBatch.Batch).add(piece[0], xf, piece[2])
+		_ice_spot(xf * (piece[0] as Mesh).get_aabb())
 	_laid_ice.clear()
 	if grounds.is_empty():
 		body.free()

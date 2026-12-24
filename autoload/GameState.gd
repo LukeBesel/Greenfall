@@ -30,6 +30,11 @@ var orbit: Dictionary = {}
 var flat_world: Variant = null
 ## Set while switching districts: the next scene load uses the in-memory state (not saved).
 var reload_in_memory: bool = false
+## [oldsaves] Top-level keys of the loaded save this build does not know (a later build wrote them,
+## then the save came back here through Steam Cloud). Written back as they were, never read.
+var unknown_keys: Dictionary = {}
+const KNOWN_KEYS: Array[String] = ["version", "created_unix", "saved_unix", "currencies", "income_ticks", "crew_sale_ticks",
+	"upgrades", "stats", "flags", "world", "parts", "districts", "current_hub", "planet_state", "orbit", "campaign_parts"]  # the last: CampaignParts.stamp
 ## When this save was made and last written, by the system clock. For display and for picking the
 ## newer file only (the title's "last played", Steam Cloud). The game NEVER works out what
 ## happened "since" them: a save loads as it was saved, whatever the clock says (owner item 110).
@@ -42,6 +47,9 @@ var _sim_accum: float = 0.0
 var _income_log: Array[Vector2] = []
 var _crew_sales: Array[Vector2] = []
 var _clock: float = 0.0
+## The logs hold ticks in Vector2, whole numbers only up to 2^24 (466 h in one sitting): the clock
+## starts again long before that.
+const CLOCK_REBASE_TICKS: int = 1 << 20
 
 
 func _ready() -> void:
@@ -65,6 +73,7 @@ func new_game() -> void:
 	planet_state = {}
 	orbit = {}  # [orbB]
 	flat_world = null  # [orbB]
+	unknown_keys = {}
 	created_unix = Time.get_unix_time_from_system()
 	saved_unix = 0.0
 	_income_log.clear()
@@ -87,6 +96,8 @@ func _physics_process(delta: float) -> void:
 	while _sim_accum >= step:
 		_sim_accum -= step
 		_clock += step
+		if _income_tick() >= CLOCK_REBASE_TICKS:
+			_rebase_clock()
 		stats["time_played"] = float(stats.get("time_played", 0.0)) + step
 		EventBus.sim_tick.emit(step)
 
@@ -143,6 +154,9 @@ func refund_currency(id: String, amount: BigNum) -> void:
 
 
 func _credit_currency(id: String, amount: BigNum, kind: Credit) -> void:
+	if not is_finite(amount.to_float()):  # a division by nothing somewhere: the balance would stay endless for good
+		push_warning("[money] a payment of %s without an end was dropped" % id)
+		return
 	if not Currencies.is_currency(id) and Currencies.is_legacy(id):  # [money]
 		var per: float = float(Currencies.resolve(id, 1.0)[1])
 		if per <= 0.0:
@@ -225,7 +239,8 @@ func _keep_whole(id: String, delta: float = 0.0) -> void:
 	# when a large payment or a save/load leaves that fraction untouched.
 	var v := Currencies.snap_amount(b.to_float())
 	var whole := floorf(v) + floorf(delta)
-	var pending := (v - floorf(v)) + (delta - floorf(delta)) + float(carry.get(id, 0.0))
+	var held: Variant = carry.get(id, 0.0)
+	var pending := (v - floorf(v)) + (delta - floorf(delta)) + (float(held) if SaveManager._number(held) else 0.0)
 	var completed := Currencies.have_units(pending)
 	carry[id] = maxf(pending - completed, 0.0)
 	currencies[id] = BigNum.from_float(maxf(whole + completed, 0.0))
@@ -277,6 +292,17 @@ func add_all(reward: Dictionary, mult: float = 1.0) -> void:
 
 func _income_tick() -> int:
 	return roundi(_clock * SIM_HZ)
+
+
+func _rebase_clock() -> void:
+	var tick := _income_tick()
+	_trim_income(_income_log, tick)
+	_trim_income(_crew_sales, tick)
+	var back := float(tick - RATE_TICKS)
+	for samples: Array[Vector2] in [_income_log, _crew_sales]:
+		for i: int in samples.size():
+			samples[i].x -= back
+	_clock = RATE_TICKS / SIM_HZ
 
 
 func _trim_income(samples: Array[Vector2], tick: int) -> void:
@@ -386,11 +412,18 @@ func _load_samples(samples: Array[Vector2], raw: Variant) -> void:
 
 # --- Stats --------------------------------------------------------------------
 
+## Counters last a whole game, so one NaN or endless step must not take the count with it.
 func inc_stat(id: String, amount: float = 1.0) -> void:
+	if not is_finite(amount):
+		push_warning("[stats] %s: a step that is not a number was dropped" % id)
+		return
 	stats[id] = float(stats.get(id, 0.0)) + amount
 
 
 func add_junk_removed(type_id: String, volume: float) -> void:
+	if not is_finite(volume):
+		push_warning("[stats] junk_removed.%s: a step that is not a number was dropped" % type_id)
+		return
 	var d: Dictionary = stats.get("junk_removed", {})
 	d[type_id] = float(d.get(type_id, 0.0)) + volume
 	stats["junk_removed"] = d
@@ -439,7 +472,24 @@ func to_dict() -> Dictionary:
 	saved_unix = Time.get_unix_time_from_system() if not is_finite(saved_unix) else maxf(Time.get_unix_time_from_system(), saved_unix + 1.0)
 	# [O055] A read-only garden (Garden.persist_sparse, made fresh for each save and never changed
 	# after) is shared with the save thread, not deep-copied: on a planted planet the copy was
-	# 100+ ms of the autosave's frame. The copy keeps its key and place.
+	# 100+ ms of the autosave's frame. The copy keeps its key and place. So are the globe's crew and
+	# hex levels (SliceOrbit.persist_save): 18,000 hexes and 3,000 robots on a finished planet.
+	var kept: Dictionary = {}
+	for k: String in SHARED_ORBIT:
+		if orbit.get(k) is Dictionary and (orbit[k] as Dictionary).is_read_only():
+			kept[k] = orbit[k]
+			orbit[k] = null
+	var d: Dictionary = _garden_shared(cur)
+	for k: String in kept:
+		orbit[k] = kept[k]
+		d["orbit"][k] = kept[k]
+	return d
+
+
+const SHARED_ORBIT: Array[String] = ["robots", "hex_levels"]
+
+
+func _garden_shared(cur: Dictionary) -> Dictionary:
 	var gd: Variant = world.get("garden")
 	if gd is Dictionary and (gd as Dictionary).is_read_only():
 		world["garden"] = null
@@ -457,7 +507,7 @@ func to_dict() -> Dictionary:
 
 
 func _to_dict(cur: Dictionary) -> Dictionary:
-	return {
+	return {  # (a later build's own keys ride along: they never replace one of these)
 		"version": SAVE_VERSION,
 		"created_unix": created_unix,
 		"saved_unix": saved_unix,
@@ -473,13 +523,37 @@ func _to_dict(cur: Dictionary) -> Dictionary:
 		"current_hub": current_hub,
 		"planet_state": planet_state.duplicate(true),
 		"orbit": orbit.duplicate(true),  # [orbB]
-	}
+	}.merged(unknown_keys.duplicate(true))
+
+
+## [oldsaves] Levels above today's maximum were paid for in a build that sells more of them (a later
+## one, or one from before a balance pass). They work as the maximum here and are remembered
+## (flags.levels_over), so a build that knows them again gives them back.
+func _keep_levels(saved: Dictionary) -> void:
+	var over: Dictionary = flags["levels_over"] if flags.get("levels_over") is Dictionary else {}
+	for k: String in upgrades:
+		var most: int = Economy.upgrade_max(k) if Economy.upgrade_defs.has(k) else -1
+		var paid: int = maxi(int(saved.get(k, 0)), int(over.get(k, 0)))
+		if most < 0 or (paid <= most and not over.has(k)):
+			continue
+		upgrades[k] = mini(paid, most)
+		if paid > most:
+			over[k] = paid
+		else:
+			over.erase(k)
+	if over.is_empty():
+		flags.erase("levels_over")
+	else:
+		flags["levels_over"] = over
 
 
 func from_dict(d: Dictionary) -> void:
 	new_game()
 	created_unix = float(d.get("created_unix", created_unix))
 	saved_unix = float(d.get("saved_unix", 0.0))
+	for k: Variant in d:
+		if not (k in KNOWN_KEYS):
+			unknown_keys[k] = d[k]
 	var cur: Dictionary = d.get("currencies", {})
 	for k: String in cur:
 		if Currencies.is_currency(k):  # [money] migrate() already folded legacy ids
@@ -495,9 +569,17 @@ func from_dict(d: Dictionary) -> void:
 			upgrades[k] = clampi(int(upgrades[k]), 0, Economy.upgrade_max(k))
 	var st: Dictionary = d.get("stats", {})
 	for k: String in st:
-		stats[k] = st[k]
+		if not (st[k] is float and not is_finite(st[k])):
+			stats[k] = st[k]
+	# JSON writes NaN as null: a kind of junk saved that way counts from 0 again, alone.
+	var kinds: Dictionary = stats["junk_removed"] if stats["junk_removed"] is Dictionary else {}
+	stats["junk_removed"] = kinds
+	for k: Variant in kinds.keys():
+		if not SaveManager._number(kinds[k]):
+			kinds.erase(k)
 	_load_income(d)
 	flags = (d.get("flags", {}) as Dictionary).duplicate(true)
+	_keep_levels(ups)
 	if flags.get("cat_friend", false) and not flags.has("pet_friends"):
 		flags["legacy_cats"] = true
 	world = (d.get("world", {}) as Dictionary).duplicate(true)

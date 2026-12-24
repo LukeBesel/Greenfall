@@ -68,6 +68,7 @@ func _ready() -> void:
 	wren_brief = (cfg.get("wren_brief", {}) as Dictionary).get("lines", [])  # [v2guide]
 	step = int(GameState.flags.get("objective_step", 0))
 	_saved_hex = int(GameState.flags.get("outlined_hex", -1))
+	_place_old_step()  # [oldsaves] before the migrations below, which then have nothing left to do
 	# [onboard2] Four early objectives (bin, Scoop Size, Compartment, Baler) were put in front: a save
 	# from before keeps its place in the chain; a save that never sold a bale starts at them.
 	if not GameState.flags.has("objectives_v2"):
@@ -112,12 +113,19 @@ func _ready() -> void:
 ## ids beside the step number, so its steps can be added, moved or dropped freely. When the route has
 ## changed since the save, the card goes back to the first step that is neither met nor done before
 ## (_catch_up, without rewards). A save from before the ids knows only what it has met.
+## [oldsaves] Verdance's list keeps its ids too: a later build can change it, and this one reads a save
+## of a later build, by the ids. Its saves from before that (no ids) stand where their number says.
 func _follow_route() -> void:
-	if not PlanetSteps.own_chain(PlanetSteps.planet()).get("objectives") is Array:
-		return
+	var own: bool = PlanetSteps.own_chain(PlanetSteps.planet()).get("objectives") is Array
 	var ids: Array = chain.map(func(d: Dictionary) -> String: return str(d.get("id", "")))
 	var old: Array = GameState.flags.get("route_ids", [])
-	if old == ids:
+	# [oldsaves] The bases can change places without any step changing its id ("hub_wake_8" is another base then).
+	var sites: String = ",".join(HubPlan.entries(PlanetSteps.planet()).map(func(e: Dictionary) -> String: return str(int(e["site"]))))
+	if old == ids and str(GameState.flags.get("route_sites", "")) == sites:
+		return
+	GameState.flags["route_sites"] = sites
+	if old.is_empty() and not own:
+		GameState.flags["route_ids"] = ids
 		return
 	var passed: Array = GameState.flags.get("route_done", [])
 	for id: Variant in old.slice(0, step):
@@ -129,8 +137,31 @@ func _follow_route() -> void:
 
 
 ## A step the player finished before the route changed. It is not asked for twice.
+## [oldsaves] A base's own steps go by the base (awake or not), not by the number it had in the old order.
 func _done_before(def: Dictionary) -> bool:
+	if HubPlan.story_progress(def) >= 0:
+		return false
 	return str(def.get("id", "")) in (GameState.flags.get("route_done", []) as Array)
+
+
+## [oldsaves] A Verdance save from any older order of the story steps: its number is read against
+## every order of its time at once (story/old_orders.gd). Sets all the marks of the steps below.
+func _place_old_step() -> void:
+	var fl: Dictionary = GameState.flags
+	if not fl.has("objective_step") or OldOrders.of(fl).is_empty():
+		return
+	var ids: Array[String] = []
+	for d: Variant in chain:
+		ids.append(str((d as Dictionary).get("id", "")))
+	if not ids.has("shuttle"):
+		return  # another planet's own chain (_follow_route)
+	if fl.has("objectives_v2") or step > 0 or int(GameState.stats.get("cubes_cashed", 0)) > 0:
+		step = OldOrders.place(step, fl, ids)  # (one that never sold a bale starts at the first steps)
+	if step < ids.find("shuttle") and not Hub.rocket_built():
+		fl.erase("shuttle_plans")  # as _journey_steps: the lift coil is earned on the new route
+	for mark: String in ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey"]:
+		fl[mark] = true
+	fl["objective_step"] = step
 
 
 ## [v8bot] Owner: a Scoopie just goes and cleans on its own, so the story no longer asks the
@@ -391,10 +422,13 @@ func _goal_index(fold_earned: bool = false) -> int:
 func position() -> int:
 	if _visiting_yard >= 0:
 		return ENDING_POS + 10 + _visiting_yard
+	if _trip_first():
+		return ENDING_POS + WorldParcels.CARD_POS
 	if not _home_route.is_empty():
 		return ENDING_POS + 1 + ["home_return", "home_drive_7", "home_last_seed", "home_launch", "return_yard"].find(_home_route["id"])
 	var g: Goals = goals()
-	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0) + (MuseumGuide.CARD_POS if MuseumGuide.offer else 0)
+	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0) + (MuseumGuide.CARD_POS if MuseumGuide.offer else 0) \
+		+ (WorldParcels.CARD_POS if WorldParcels.offer else 0)
 
 
 ## [end] The last step: the ending is on offer and WREN has called Lumi home (Homeward.ending_open,
@@ -697,11 +731,20 @@ func _driver_as_partner() -> bool:
 	return _partner_driver
 
 
+## A trip Lumi just said yes to (story/world_parcels.gd) goes before the way on to the next planet and the
+## land work of a finished one, never before the last way home.
+func _trip_first() -> bool:
+	return WorldParcels.offer and not _home_route.is_empty() \
+		and str(_home_route.get("id", "")) not in ["home_return", "home_drive_7", "home_last_seed", "home_launch"]
+
+
 ## The step on the card ({} when there is none: not revealed yet, or all done). A goal step is a
 ## copy of its goals.json entry with "_goal" (its index) and its reward as the why line.
 func current() -> Dictionary:
 	if not revealed:
 		return {}
+	if _trip_first():
+		return WorldParcels.step()
 	if not _home_route.is_empty():
 		var home := _survey_route.task(_home_route, world)
 		if home.has("_drill_option"):
@@ -715,6 +758,8 @@ func current() -> Dictionary:
 		return home
 	if _ending_now():  # [end]
 		return ending_step()
+	if WorldParcels.offer:  # a trip Lumi said yes to (story/world_parcels.gd)
+		return WorldParcels.step()
 	if MuseumGuide.offer:  # optional, and only for a while (systems/museum_guide.gd)
 		return MuseumGuide.step()
 	# A pilot can land before the next flight objective. Use the same
@@ -1546,6 +1591,8 @@ func flight_destination(def: Dictionary) -> String:
 	if offers_survey_flight(def):
 		var stop := survey_stop()
 		return HubPlan.hub_name(PlanetSteps.planet(), stop) if stop > 0 else ""
+	if WorldParcels.flight_site(def) >= 0:
+		return HubPlan.hub_name(PlanetSteps.planet(), WorldParcels.flight_site(def))
 	if def.has("trail"):
 		var stop := PlanetSteps.trail_site(world, def)
 		return HubPlan.hub_name(PlanetSteps.planet(), stop) if stop >= 0 else ""
@@ -2884,6 +2931,10 @@ func step_target(def: Dictionary) -> Dictionary:
 	var out: Dictionary = {"to": "", "row": []}
 	if def.is_empty():
 		return out
+	if def.has("_parcel") and is_instance_valid(WorldParcels.here):
+		var spot: Variant = WorldParcels.here.target()
+		if spot is Vector3:
+			return {"to": "place", "pos": spot, "row": []}
 	if def.has("_survey_point"):
 		return {"to": "place", "pos": _survey_route.leg(world, def["_survey_point"]), "row": []}
 	if def.has("_home_route"):

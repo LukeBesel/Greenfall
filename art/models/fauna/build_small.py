@@ -415,10 +415,10 @@ def rabbit_parts():
 	body = [fb.ellipsoid(V(0, 0.088, 0.045), V(0.07, 0.076, 0.13)), fb.ellipsoid(V(0, 0.084, -0.07), V(0.054, 0.06, 0.072))]
 	rot_bm(body[0], (-8, 0, 0), V(0, 0.088, 0.045))
 	parts.append(Part("BODY", V(0, 0, 0), body, furc, voxel=0.004, smooth=8))
-	parts.append(Part("TAIL", V(0, 0.095, 0.155), [fb.ellipsoid(V(0, 0.105, 0.172), V(0.03, 0.03, 0.025))], lambda co, n: (0.93, 0.92, 0.89, 0) if n.y < 0.45 else (0.5, 0.46, 0.4, 0), voxel=0.003, smooth=3))
+	parts.append(Part("TAIL", V(0, 0.095, 0.155), [fb.ellipsoid(V(0, 0.1, 0.163), V(0.02, 0.026, 0.019))], lambda co, n: (0.93, 0.92, 0.89, 0) if n.y < 0.45 else (0.5, 0.46, 0.4, 0), voxel=0.003, smooth=3))
 	for x in (-1, 1):
-		hind = [fb.ellipsoid(V(0.056 * x, 0.07, 0.085), V(0.034, 0.06, 0.078)), fb.ellipsoid(V(0.056 * x, 0.014, 0.045), V(0.02, 0.013, 0.062))]
-		rot_bm(hind[0], (-14, 0, 0), V(0.056 * x, 0.07, 0.085))
+		hind = [fb.ellipsoid(V(0.046 * x, 0.072, 0.075), V(0.034, 0.062, 0.082)), fb.ellipsoid(V(0.05 * x, 0.014, 0.04), V(0.02, 0.013, 0.062))]
+		rot_bm(hind[0], (-14, 0, 0), V(0.046 * x, 0.072, 0.075))
 		parts.append(Part("HIND%d" % (x + 2), V(0.056 * x, 0.085, 0.085), hind, furc, voxel=0.0035, smooth=5))
 		front = [fb.capsule(V(0.03 * x, 0.07, -0.095), V(0.03 * x, 0.02, -0.105), 0.014, 0.011), fb.ellipsoid(V(0.03 * x, 0.011, -0.115), V(0.012, 0.01, 0.018))]
 		parts.append(Part("FRONT%d" % (x + 2), V(0.03 * x, 0.075, -0.09), front, lambda co, n: (fur[0] * 0.95, fur[1] * 0.95, fur[2] * 0.95, 1.0), voxel=0.003, smooth=4))
@@ -513,13 +513,13 @@ def fish_parts():
 		if n.y > 0.25:
 			return (1, 1, 1, 1.0)  # back: coat tint
 		if n.y < -0.5:
-			return (0.8, 0.79, 0.72, 0)
-		return (0.66, 0.68, 0.6, 0.35)
-	body = [fb.ellipsoid(V(0, 0, 0), V(0.036, 0.052, 0.14)), fb.ellipsoid(V(0, -0.006, -0.135), V(0.016, 0.012, 0.012))]
+			return (0.66, 0.66, 0.6, 0)
+		return (0.6, 0.63, 0.56, 0.6)
+	body = [fb.ellipsoid(V(0, 0, -0.01), V(0.023, 0.036, 0.12)), fb.ellipsoid(V(0, 0.002, 0.075), V(0.011, 0.019, 0.07)), fb.ellipsoid(V(0, -0.004, -0.12), V(0.012, 0.012, 0.014))]
 	parts = [Part("FLEX", V(0, 0, -0.06), body, fishc, voxel=0.004, smooth=6)]
 	fins = []
 	bm = bmesh.new()
-	for pts, th in (([(0, 0.05, -0.01), (0, 0.09, 0.04), (0, 0.05, 0.05)], 0.003), ([(0, 0.0, 0.125), (0, 0.055, 0.2), (0, 0.01, 0.17), (0, -0.05, 0.2)], 0.003)):
+	for pts, th in (([(0, 0.032, -0.02), (0, 0.054, 0.012), (0, 0.03, 0.035)], 0.003), ([(0, 0.009, 0.098), (0, 0.042, 0.19), (0, 0.004, 0.168), (0, -0.038, 0.19), (0, -0.006, 0.098)], 0.003)):
 		b2 = bmesh.new()
 		vs = [b2.verts.new(V(*p)) for p in pts]
 		b2.faces.new(vs)
@@ -527,7 +527,7 @@ def fish_parts():
 		fins.append(b2)
 	parts.append(Part("FLEX2__", V(0, 0, -0.06), fins, lambda co, n: (1, 1, 1, 1.0), sub=1))
 	for x in (-1, 1):
-		parts.append(glossy_eye("FLEX%d__" % (5 + x), V(0, 0, -0.06), V(0.027 * x, 0.012, -0.1), 0.009, x))
+		parts.append(glossy_eye("FLEX%d__" % (5 + x), V(0, 0, -0.06), V(0.0165 * x, 0.008, -0.1), 0.0058, x))
 	return parts
 
 

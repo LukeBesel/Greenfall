@@ -117,6 +117,11 @@ func trail_bot(def: Dictionary) -> Dictionary:
 	return {"pos": to, "press": true} if to is Vector3 else {}
 
 
+## The kind of sheet this chapter lays (a subclass of ice.gd).
+func _new_ice() -> Ice:
+	return Ice.new()
+
+
 # --- What a chapter uses ----------------------------------------------------------------------------
 
 ## Lumi in the game; a plain node on the picture stage and in tests.
@@ -152,7 +157,7 @@ func counted(key: String) -> int:
 
 ## The ice called `id`, `radius` metres wide from its middle, near base `site`. Its place is looked for
 ## once and saved. null while Lumi is far off or the ground is not ready. Call it from _tend().
-func ice(id: String, site: int, radius: float) -> Ice:
+func ice(id: String, site: int, radius: float, see_m: float = SEE_M) -> Ice:
 	var places: Dictionary = state.get_or_add("ice", {})
 	if not places.has(id):
 		if not land.call("is_settled"):
@@ -162,7 +167,7 @@ func ice(id: String, site: int, radius: float) -> Ice:
 		keep()
 	var p: Array = places[id]
 	var dir := Vector3(p[0], p[1], p[2]).normalized()
-	var far: bool = (dir * terrain.R).distance_to(lumi().global_position) > SEE_M
+	var far: bool = (dir * terrain.R).distance_to(lumi().global_position) > see_m
 	if _ices.has(id):
 		if far:
 			_undress(id)
@@ -172,7 +177,7 @@ func ice(id: String, site: int, radius: float) -> Ice:
 		return _ices[id]
 	if far:
 		return null
-	var it: Ice = Ice.new()
+	var it: Ice = _new_ice()
 	it.name = "Ice_" + id
 	add_child(it)
 	it.lay(self, dir, float(p[3]))

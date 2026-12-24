@@ -4,7 +4,7 @@ shader_type spatial;
 // instance passes INSTANCE_CUSTOM = (cycle phase, gait/flap amount, packed head yaw+pitch,
 // packed coat index + tail amount). Parts: 0 body, 1-4 legs FL FR BL BR (trot), 5 head/neck,
 // 6 tail, 7/8 wings L/R, 9 fish body flex, 10/11 outer wings L/R, 12 hind pair, 13 front pair
-// (hoppers). [fauna2] Wings flap in two segments: the arm about the shoulder, the hand (CUSTOM1 =
+// (hoppers), 14 a dolphin's body (heaves up and down). [fauna2] Wings flap in two segments: the arm about the shoulder, the hand (CUSTOM1 =
 // shoulder pivot) lagging behind and folding back on the upstroke, so a flap reads as a flap.
 // UV.x = how much the coat tint applies, UV.y = gloss (eyes, noses, wet beaks).
 render_mode diffuse_burley, specular_schlick_ggx, cull_back;
@@ -14,6 +14,8 @@ uniform float fur_rim = 0.25;
 uniform float roughness_base = 0.82;
 uniform float sss_amt = 0.08;
 uniform float coat_sat = 0.55;
+uniform vec3 look_tint = vec3(1.0); // a planet's own colour for the species (sRGB); light and dark markings stay
+uniform float look_amt = 0.0;
 
 varying float v_ao;
 varying vec2 v_mask;
@@ -65,6 +67,10 @@ void vertex() {
 	} else if (part == 9) {
 		float k = max(p.z, 0.0);
 		p.x += sin(phase - p.z * 9.0) * gait * k * 0.35;
+	} else if (part == 14) { // a dolphin's body: the tail beats up and down
+		float k = max(p.z, 0.0);
+		p.y += sin(phase - k * 1.2) * gait * k * k * 0.35;
+		n.z -= n.y * cos(phase - k * 1.2) * gait * k * 0.7;
 	}
 	VERTEX = p + base;
 	NORMAL = normalize(n);
@@ -82,6 +88,7 @@ void fragment() {
 	// S 0.16 drew orange-brown at S 0.6 in sunlight). Pull the coat back toward its own grey; eyes,
 	// beaks and noses (gloss) keep their colour.
 	alb = mix(vec3(dot(alb, vec3(0.2126, 0.7152, 0.0722))), alb, mix(coat_sat, 1.0, v_mask.y));
+	alb = mix(alb, pow(look_tint, vec3(2.2)) * clamp(dot(alb, vec3(0.2126, 0.7152, 0.0722)) * 3.0 + 0.12, 0.0, 1.25), look_amt * (1.0 - v_mask.y));
 	ALBEDO = alb * v_ao;
 	ROUGHNESS = mix(roughness_base, 0.12, v_mask.y);
 	SPECULAR = mix(0.3, 0.7, v_mask.y);

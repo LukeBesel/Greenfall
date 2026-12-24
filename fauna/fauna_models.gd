@@ -29,29 +29,77 @@ const IDS: Array[String] = ["cat", "cat_sit", "cat_curl", "rat", "rabbit", "deer
 ## All of IDS, made ahead by tools/bake_fauna.gd: the same meshes, read on a loader thread.
 const BAKED: String = "res://art/models/fauna/built.res"
 
+## A planet's own models: fauna/models/<planet>.gd has IDS and build(id) -> Mesh (null: sculpted parts,
+## PARTS), made ahead into its own file by tools/bake_fauna.gd and read on that planet only.
+const OWN: String = "res://fauna/models/%s.gd"
+const OWN_BAKED: String = "res://art/models/fauna/built_%s.res"
+static var _own: Dictionary = {}  # model id -> planet
+
+
+static func own_ids(planet: String) -> Array:
+	return (load(OWN % planet) as GDScript).get_script_constant_map()["IDS"] if ResourceLoader.exists(OWN % planet) else []
+
+
+static func _owner_of(id: String) -> String:
+	if _own.is_empty():
+		_own["-"] = ""
+		for pid: String in PlanetCfg.ids(true):
+			for one: String in own_ids(pid):
+				_own[one] = pid
+	return str(_own.get(id, ""))
+
+
+## A species that wears another's model: "snow_hare_fly" -> "rabbit_fly".
+static func _worn(id: String) -> String:
+	for tail: String in ["", "_fly", "_stag", "_tuck", "_sit"]:
+		if id.ends_with(tail):
+			var m: String = str(FaunaRules.def(id.trim_suffix(tail)).get("model", ""))
+			if m != "":
+				return m + tail
+	return id
+
+
+static func has(id: String) -> bool:
+	var w: String = _worn(id)
+	return w in IDS or _owner_of(w) != ""
+
 
 static func prewarm() -> void:
 	if ResourceLoader.exists(BAKED):
 		var file: Resource = await BuildBudget.fetch(BAKED)
 		if file == null:
 			file = load(BAKED)
-		var made: Dictionary = file.get_meta("meshes")
-		for id: String in made:
-			if not _cache.has(id):
-				_cache[id] = made[id]
-	for id: String in IDS:
+		_take(file)
+	var pid: String = PlanetCfg.current_or()
+	if ResourceLoader.exists(OWN_BAKED % pid):
+		var own: Resource = await BuildBudget.fetch(OWN_BAKED % pid)
+		_take(own if own else load(OWN_BAKED % pid))
+	for id: String in IDS + own_ids(pid):
 		mesh(id)
 		await BuildBudget.check("fauna model")
 
 
+static func _take(file: Resource) -> void:
+	var made: Dictionary = file.get_meta("meshes")
+	for id: String in made:
+		if not _cache.has(id):
+			_cache[id] = made[id]
+
+
 static func mesh(id: String) -> Mesh:
 	if not _cache.has(id):
-		_cache[id] = build(id)
+		var worn: String = _worn(id)
+		_cache[id] = build(id) if worn == id else mesh(worn)
 	return _cache[id]
 
 
 static func build(id: String) -> Mesh:
-	var m: Mesh = sculpted(id)
+	var pid: String = _owner_of(id)
+	var m: Mesh = null
+	if pid != "":
+		m = load(OWN % pid).build(id)
+	if m == null:
+		m = sculpted(id)
 	if m == null and id in FaunaNativeModels.IDS:
 		m = FaunaNativeModels.mesh(id)
 	match (id if m == null else ""):
@@ -88,7 +136,7 @@ static func build(id: String) -> Mesh:
 ## into one rigged ArrayMesh for the MultiMesh path, so they animate like the procedural ones.
 const PARTS: String = "res://art/models/fauna/%s_parts.glb"
 const PART_IDS: Dictionary = {"BODY": 0, "LEG_FL": 1, "LEG_FR": 2, "LEG_BL": 3, "LEG_BR": 4, "HEAD": 5, "TAIL": 6,
-	"WING_L": 7, "WING_R": 8, "FLEX": 9, "WINGTIP_L": 10, "WINGTIP_R": 11, "HIND": 12, "FRONT": 13}
+	"WING_L": 7, "WING_R": 8, "FLEX": 9, "WINGTIP_L": 10, "WINGTIP_R": 11, "HIND": 12, "FRONT": 13, "HEAVE": 14}
 
 
 static func sculpted(id: String) -> Mesh:
@@ -575,13 +623,17 @@ static func fish() -> Mesh:
 
 
 static func bee() -> Mesh:
+	# A dark, downy thorax and a brown abdomen with two dull honey bands, not a yellow pill with stripes.
 	var b := FaunaMesh.new()
-	b.ell(Vector3(0, 0, 0.006), Vector3(0.007, 0.007, 0.011), Color(0.95, 0.7, 0.1), 0.0, Vector3.ZERO, 8, 5)
-	b.ell(Vector3(0, 0, 0.012), Vector3(0.0072, 0.0072, 0.003), Color(0.08, 0.06, 0.04), 0.0, Vector3.ZERO, 8, 3)
-	b.ell(Vector3(0, 0, -0.008), Vector3(0.005, 0.005, 0.005), Color(0.15, 0.12, 0.08), 0.0, Vector3.ZERO, 6, 4)
+	var dark := Color(0.2, 0.15, 0.1)
+	b.ell(Vector3(0, 0, -0.004), Vector3(0.0058, 0.0056, 0.006), Color(0.5, 0.38, 0.24), 0.0, Vector3.ZERO, 8, 5)
+	b.ell(Vector3(0, -0.0005, 0.0085), Vector3(0.0054, 0.0052, 0.0095), dark, 0.0, Vector3.ZERO, 8, 6)
+	for z: float in [0.0045, 0.0095]:
+		b.ell(Vector3(0, -0.0005, z), Vector3(0.0056, 0.0054, 0.0017), Color(0.6, 0.46, 0.26), 0.0, Vector3.ZERO, 8, 3)
+	b.ell(Vector3(0, -0.001, -0.0115), Vector3(0.0042, 0.004, 0.003), dark, 0.0, Vector3.ZERO, 6, 4)
 	for x: float in [-1.0, 1.0]:
-		b.rig(M.WING_L if x < 0.0 else M.WING_R, Vector3(0.003 * x, 0.006, -0.002))
-		b.ell(Vector3(0.01 * x, 0.007, 0.0), Vector3(0.009, 0.001, 0.005), Color(0.85, 0.9, 0.95), 0.0, Vector3.ZERO, 6, 3, 1.0)
+		b.rig(M.WING_L if x < 0.0 else M.WING_R, Vector3(0.003 * x, 0.005, -0.003))
+		b.ell(Vector3(0.009 * x, 0.006, 0.001), Vector3(0.0075, 0.0005, 0.0035), Color(0.74, 0.76, 0.76), 0.0, Vector3(0, -24 * x, 0), 6, 3, 1.0)
 	return b.commit()
 
 

@@ -14,6 +14,11 @@ const CELL: float = 0.5
 const PROP_MAX_SIDE: float = 4.5
 const PROP_MIN_H: float = 0.18
 const PROP_MAX_BOTTOM: float = 0.8
+const TRUNK_R: float = 0.2
+const BOUGH_SWAY: float = 0.12
+const WIND := Vector3(0.62, 0.21, 0.76)  # W1 in plants/flora.gdshader
+const LEAN: float = 0.45  # how far the wind leans a plant on the whole, per sway weight (metres at size 1)
+const BARK_UV := Rect2(0.5, 0.25, 0.245, 0.245)  # the bark's tile in the trees' atlas (art/models/flora)
 ## Node names (prefixes) that are never obstacles: ground cover, decals, effects, animals.
 const SKIP_PREFIX: Array[String] = ["Weeds", "Puddles", "Flags", "Fauna", "Grass", "Decal", "Cracks", "Garden", "Junk", "Piece",
 	"Litter", "Skyline", "Future_line", "Future_orb", "Future_sign", "Future_beam", "Future_pane", "FutureMover"]
@@ -30,6 +35,9 @@ static var _told_empty: bool = false
 var frame := Transform3D.IDENTITY
 var reach: float = INF
 var center := Vector2.ZERO
+## The ground's height at a point of this frame (the globe curves away from its hub's flat frame:
+## a tree 160 m out stands far below 0). Not set: the ground is at 0, as in the flat game.
+var ground_at := Callable()
 
 
 static func cell_of(x: float, z: float) -> Vector2i:
@@ -38,6 +46,9 @@ static func cell_of(x: float, z: float) -> Vector2i:
 
 ## Body radius (metres, before the per-animal size) used for spacing.
 static func radius_of(sp: String, kind: String) -> float:
+	var own: Variant = FaunaRules.def(sp).get("girth")  # an animal of a planet's own says how broad it is
+	if own != null:
+		return float(own)
 	match sp:
 		"deer": return 0.55
 		"seal": return 0.5
@@ -175,9 +186,16 @@ func scan_step(budget_us: int) -> bool:
 					if reach < INF and Vector2(ixf.origin.x, ixf.origin.z).distance_to(center) > reach:  # [orbB]
 						continue
 					var bb: AABB = ixf * aabb
-					if perch_sized(bb):
+					if node.get_parent() is CellVerdure:
+						_add_plant(nm, bb, ixf, mm.mesh)
+						continue
+					var gy: float = _ground_under(bb)
+					if perch_sized(bb, gy):
 						perches.append(ixf * top_point(mm.mesh, mmi))
-					if prop_sized(bb):
+						_tall.append(bb)
+					elif crown_sized(bb, gy):
+						_tall.append(bb.grow(-minf(bb.size.x, bb.size.z) * 0.12))
+					if prop_sized(bb, gy):
 						_stamp_bb(bb)
 						_n += 1
 						by_node[str(node.get_parent().name) + "/" + nm.left(18)] = int(by_node.get(str(node.get_parent().name) + "/" + nm.left(18), 0)) + 1
@@ -186,21 +204,85 @@ func scan_step(budget_us: int) -> bool:
 			var mxf: Transform3D = frame * mi.global_transform  # [orbB] frame
 			if mi.mesh and (reach == INF or Vector2(mxf.origin.x, mxf.origin.z).distance_to(center) <= reach):
 				var bb2: AABB = mxf * mi.mesh.get_aabb()
-				if perch_sized(bb2):
+				var gy2: float = _ground_under(bb2)
+				if perch_sized(bb2, gy2):
 					perches.append(mxf * top_point(mi.mesh, mi))
-				if prop_sized(bb2):
+					_tall.append(bb2)
+				elif crown_sized(bb2, gy2):
+					_tall.append(bb2.grow(-minf(bb2.size.x, bb2.size.z) * 0.12))
+				if prop_sized(bb2, gy2):
 					_stamp_bb(bb2)
 					_n += 1
 					by_node[str(node.get_parent().name) + "/" + nm.left(18)] = int(by_node.get(str(node.get_parent().name) + "/" + nm.left(18), 0)) + 1
 		for c: Node in node.get_children():
 			_stack.append(c)
 	_skip = []
+	_drop_covered()
 	return true
 
 
+## A lamp is several meshes: the top of its pole is inside the lantern. A perch with another
+## slim thing over it is not one (a sparrow slept out of sight in the lamp's cap).
+var _tall: Array[AABB] = []
+
+
+func _drop_covered() -> void:
+	var by_cell: Dictionary = {}
+	for b: AABB in _tall:
+		for x: int in range(floori(b.position.x), floori(b.end.x) + 1):
+			for z: int in range(floori(b.position.z), floori(b.end.z) + 1):
+				var k := Vector2i(x, z)
+				if not by_cell.has(k):
+					by_cell[k] = []
+				(by_cell[k] as Array).append(b)
+	var keep := PackedVector3Array()
+	for p: Vector3 in perches:
+		var free: bool = true
+		for b: AABB in by_cell.get(Vector2i(floori(p.x), floori(p.z)), []):
+			if b.end.y > p.y + 0.06 and b.position.y < p.y + 0.4 and p.x >= b.position.x and p.x <= b.end.x and p.z >= b.position.z and p.z <= b.end.z:
+				free = false
+				break
+		if free:
+			keep.append(p)
+	perches = keep
+	_tall = []
+
+
+## The ground under a box, asked only for one that could be a prop or a perch at all.
+func _ground_under(bb: AABB) -> float:
+	if not ground_at.is_valid() or bb.size.y < PROP_MIN_H or minf(bb.size.x, bb.size.z) > 14.0:
+		return 0.0
+	return float(ground_at.call(bb.get_center()))
+
+
+## The plants of clean ground: a grown tree is a perch, its trunk (not its crown) is in the way,
+## and so is the heart of a bush. Grass, ferns and flowers are walked through.
+func _add_plant(nm: String, bb: AABB, xf: Transform3D, m: Mesh) -> void:
+	var tree: bool = nm.begins_with("tree_")
+	if not tree and not nm.begins_with("bush"):
+		return
+	if xf.basis.get_scale().y < 0.05:
+		return  # a slot not in use
+	if tree and bb.size.y >= 2.5:
+		var up: Vector3 = (xf.origin - frame.origin).normalized()  # frame.origin: the planet's centre
+		var wind: Vector3 = frame.basis * WIND
+		wind = (wind - up * wind.dot(up)).normalized()
+		for b: Vector4 in boughs(FloraKit.mesh(nm.trim_suffix("_lod")) if nm.ends_with("_lod") else m):
+			var p: Vector3 = xf * Vector3(b.x, b.y, b.z)
+			if p.y - xf.origin.y > 1.9:
+				perches.append(p + wind * b.w * xf.basis.get_scale().y * LEAN)
+	add_rect(Rect2(xf.origin.x, xf.origin.z, 0.0, 0.0).grow(TRUNK_R))
+	_n += 1
+
+
 ## Something a small bird could sit on top of: tall and slim, or a roof crown up high.
-static func perch_sized(bb: AABB) -> bool:
-	return bb.end.y >= 2.5 and bb.end.y <= 30.0 and bb.size.y >= 0.3 and maxf(bb.size.x, bb.size.z) <= PROP_MAX_SIDE
+static func perch_sized(bb: AABB, ground_y: float = 0.0) -> bool:
+	return bb.end.y - ground_y >= 2.5 and bb.end.y - ground_y <= 30.0 and bb.size.y >= 0.3 and maxf(bb.size.x, bb.size.z) <= PROP_MAX_SIDE
+
+
+## A street tree (or a kiosk): an owl on the lamp under it had its head in a branch.
+static func crown_sized(bb: AABB, ground_y: float = 0.0) -> bool:
+	return bb.size.y > 3.5 and bb.position.y - ground_y < 3.0 and maxf(bb.size.x, bb.size.z) > PROP_MAX_SIDE and maxf(bb.size.x, bb.size.z) < 14.0
 
 
 ## The middle of a mesh's highest vertices (local space): where a bird stands on it.
@@ -236,6 +318,37 @@ static func top_point(m: Mesh, who: Node = null) -> Vector3:
 		return out  # not cached: read again once the renderer holds it
 	out.y = top
 	_tops[k] = out
+	return out
+
+
+## Where a bird sits in a tree (local space; w: how much the wind moves it there, as the plants'
+## shader reads it): on top of up to three boughs in the crown, thick enough to keep still. Not the
+## tips: the highest corner of all is clear leaf card, and the top twigs swing by half a metre.
+static var _boughs: Dictionary = {}  # mesh RID id -> Array[Vector4]
+
+
+static func boughs(m: Mesh) -> Array[Vector4]:
+	var k: int = m.get_rid().get_id()
+	if _boughs.has(k):
+		return _boughs[k]
+	var cand: Array[Vector4] = []
+	for si: int in m.get_surface_count():
+		var arr: Array = m.surface_get_arrays(si)
+		if arr.size() <= Mesh.ARRAY_TEX_UV or not (arr[Mesh.ARRAY_TEX_UV] is PackedVector2Array) or not (arr[Mesh.ARRAY_COLOR] is PackedColorArray):
+			continue
+		var pv: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var nv: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+		var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+		var col: PackedColorArray = arr[Mesh.ARRAY_COLOR]
+		for i: int in pv.size():
+			if BARK_UV.has_point(uv[i]) and col[i].r <= BOUGH_SWAY and nv[i].y > 0.4 and Vector2(pv[i].x, pv[i].z).length() > 0.45:
+				cand.append(Vector4(pv[i].x, pv[i].y, pv[i].z, col[i].r))
+	cand.sort_custom(func(x: Vector4, y: Vector4) -> bool: return x.y > y.y)
+	var out: Array[Vector4] = []
+	for c: Vector4 in cand:
+		if out.size() < 3 and out.all(func(o: Vector4) -> bool: return Vector3(o.x - c.x, o.y - c.y, o.z - c.z).length() > 0.7):
+			out.append(c)
+	_boughs[k] = out
 	return out
 
 

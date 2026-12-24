@@ -69,13 +69,13 @@ func test_anvils_finish_moment_has_its_sounds() -> void:
 	assert_between((Audio.streams_of("anvil_furnace")[0] as AudioStream).get_length(), 11.0, 13.0, "the roar is gone by about 12 s")
 
 
-## [finish-sounds] Tidewell's finish film (the tide comes in clean), 34 s.
+## [finish-sounds] Tidewell's finish film (the tide comes in clean), 46.5 s.
 func test_tidewells_finish_film_has_its_sounds() -> void:
-	var starts: Dictionary = {"tidewell_still": 0.0, "tidewell_tide": 6.6, "tidewell_reef": 14.6, "tidewell_fish": 16.2,
-		"tidewell_bell": 22.9, "tidewell_lamps": 23.3, "tidewell_watch": 26.9}
+	var starts: Dictionary = {"tidewell_still": 0.0, "tidewell_tide": 6.6, "tidewell_reef": 17.4, "tidewell_fish": 19.2,
+		"tidewell_bell": 32.0, "tidewell_lamps": 32.6, "tidewell_watch": 39.2}
 	for sound: String in starts:
 		assert_true(Audio.has_sound(sound), sound)
-		assert_lt(float(starts[sound]) + (Audio.streams_of(sound)[0] as AudioStream).get_length(), 34.0, sound)
+		assert_lt(float(starts[sound]) + (Audio.streams_of(sound)[0] as AudioStream).get_length(), 46.5, sound)
 
 
 ## Rime's story chapters (the shared ice): every sound is there at the length it was asked for.

@@ -31,10 +31,12 @@ extends Node3D
 
 enum St { IDLE, WALK, GRAZE, SIT, GROOM, SLEEP, FOLLOW, FLEE, FLY, PECK, PET, BASK, SWIM, SOAR, LEAVE, PERCH, TUCK }  # [wildlife] TUCK: a mossback in its shell
 ## [fauna2] Share of each species that likes a perch (lamp posts, roof crowns, trees) over the ground.
-const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25}
+const RIME := preload("res://fauna/planets/rime_life.gd")
+const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25, "cormorant": 0.95, "pelican": 0.3}
 
 const CAT_NAMES: Array[String] = ["Biscuit", "Pixel", "Mochi", "Rivet", "Clover", "Sprocket", "Juniper", "Nimbus", "Pepper", "Tofu"]
 const UPDATE_FAR: float = 32.0
+const TIDE := preload("res://fauna/planets/tidewell_life.gd")
 const IN_VIEW_M: float = 30.0  # _in_view looks no further than this
 ## An animal in view but this far from the camera takes every 2nd frame while it stands, sits, eats
 ## or walks slowly: a sparrow's step there is about a pixel. Anything quick keeps every frame.
@@ -96,6 +98,20 @@ class Animal:
 	var floor_y: float = 0.0  # _family_floor where it stood (floor_at) until floor_until
 	var floor_at := Vector3.INF
 	var floor_until: float = -1.0
+	var like: String = ""  # the species whose habits it has ("like" in its data; else its own)
+	var life: Dictionary = {}  # sleep, drink, play, herd ... (fauna/fauna_life.gd)
+	var act: String = ""  # what FaunaLife has it doing
+	var act_t: float = 0.0
+	var look_t: float = 0.0
+	var mate: Animal  # the other one in a chase (cleared by FaunaLife.end, _remove and on the way out)
+	var robot := Vector3.INF  # the robot it looks at
+	var wet := Vector3.ZERO  # the way to the water it drinks from
+	var voice: String = ""  # its own recorded call
+	var wears: String = ""  # another model than its species' (a duck with ducklings, a duckling)
+	var young: bool = false  # keeps to guide, the grown one it came with (FaunaLife "young")
+	var guide: Animal
+	var alone_t: float = 0.0  # seconds without one
+	var nap_until: float = -1.0  # the age until which it sleeps outside its hours
 
 var world: Node
 var animals: Array[Animal] = []
@@ -134,8 +150,17 @@ var space := FaunaSpace.new()  # [fauna2] prop occupancy grid (rebuilt now and t
 var _space_t: float = 0.0
 var _cyl := CylinderShape3D.new()
 var ambience: FaunaAmbience
+var robots_at := PackedVector3Array()  # FaunaLife.robots, good until robots_until
+var robots_until: float = -1.0
+var voice_next: float = 0.0  # the age before which no animal uses its own voice again
 var _town: TownLife
 var _just_repaired := Vector2i.MAX
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		for a: Animal in animals:
+			a.mate = null  # two that hold each other are never freed
 
 
 func setup(p_world: Node) -> void:
@@ -149,6 +174,7 @@ func setup(p_world: Node) -> void:
 	regs = FaunaRules.regions(f.biome)
 	if _globe:
 		regs.append_array(FaunaRules.planet_regions(PlanetCfg.current_or(), base_index))
+		regs.append(FaunaRules.planet_tag(PlanetCfg.current_or()))
 	var ts0: int = Time.get_ticks_usec()
 	if _globe and FaunaSea.field_has_sea(f as SphereField, frame_cells):  # [wildlife] a hub on the sea: the coast's own animals
 		regs.append("coast")
@@ -239,11 +265,19 @@ func clarity() -> float:
 
 ## Re-make the plan and start/stop animals to match it.
 func replan() -> void:
+	_read_planet_clean()
 	_rp_scan = null
 	_rp_contexts()
 	_rp_make_plan()
 	_rp_apply()
 	_rp_spawn(0)
+
+
+## For "min_planet". A world beyond the campaign has no stored share: what the HUD counts.
+func _read_planet_clean() -> void:
+	var k: int = Homeward.current_planet()
+	FaunaRules.planet_clean = 1.0 if not _globe else (Homeward.clean_share(k) if k >= 0 else maxf(Homeward.hud_fraction(), 0.0))
+	FaunaRules.planet_clean = maxf(FaunaRules.planet_clean, DevHooks.get_f("fauna-planet", 0.0))  # dev: --fauna-planet=0.5
 
 
 # [v5load] replan() in four parts, so that in play on the globe it can run a part a frame
@@ -337,6 +371,8 @@ func _rp_apply_part(budget_us: int) -> bool:
 		else:
 			for k: int in int(e["n"]):
 				_desired["%s|%d|%d" % [sid, h, k]] = e
+			for k: int in int(e.get("young", 0)):
+				_desired["%s|%d|y%d" % [sid, h, k]] = e
 	_rp_apply_rest()
 	return true
 
@@ -448,16 +484,20 @@ func _dense_plan(ctxs: Array, fd: Dictionary) -> Array:
 				var n: int = int((d.get("per_hex", [1, 1]) as Array)[1])
 				if not group:
 					n = mini(n, cap - used)
-				out.append({"sp": d["id"], "hex": int(c["hex"]), "n": n})
+				out.append({"sp": d["id"], "hex": int(c["hex"]), "n": n, "young": FaunaRules.young_for(d, int(c["hex"]), district_seed)})
 				used += 1 if group else n
 	return out
 
 
 # --- Spawning ----------------------------------------------------------------------------------
 
+var _snow: Object = null  # [rime] the base's snow under these animals (rime_life.gd Snow)
+
+
 func _ground_y(p: Vector3) -> float:
 	if _globe:  # [orbB] the globe's ground in this hub frame
-		return to_local((world.field as SphereField).terrain.ground(to_global(p).normalized())).y
+		var up: Vector3 = to_global(p).normalized()
+		return RIME.on_snow(self, p, to_local((world.field as SphereField).terrain.ground(up) - up * FaunaBank.of(world.field as SphereField).dip(up)).y)  # [wildlife] on the beach's slope, not over it
 	var lay: CityLayout = world.field.layout
 	return clampf(lay.height_at(p.x, p.z), 0.0, 0.3) if lay else 0.0
 
@@ -476,9 +516,18 @@ func _hex_c(h: int) -> Vector3:
 	return to_local(world.field.hex_center(h)) if _globe else world.field.hex_center(h)
 
 
+## The land's own height on the globe, without the slope of a shore (that one is in _ground_y).
+func _land_y(p: Vector3) -> float:
+	if not _globe:
+		return _ground_y(p)
+	return to_local((world.field as SphereField).terrain.ground(to_global(p).normalized())).y
+
+
 ## The lake surface (flat: HexField.WATER_Y).
 func _water_y(p: Vector3) -> float:
-	return _ground_y(p) + (HexField.WATER_Y - 0.06) if _globe else HexField.WATER_Y
+	if _globe:
+		return _land_y(p) - SphereWater.BELOW_LAND
+	return HexField.WATER_Y  # (it was 0.33 m over the globe's water: swimmers hung in the air)
 
 
 func _w(p: Vector3) -> Vector3:
@@ -555,6 +604,8 @@ func sea_spot(p: Vector3, far: bool = false) -> bool:
 ## Visible lake surface: in city districts a lake hex's kerbs and lots sit above the water line,
 ## so only its road area shows open water.
 func open_water(p: Vector3) -> bool:
+	if _globe and FaunaShore.wet(self, p) < FaunaShore.AFLOAT:
+		return false  # the bank of a water cell: a duck swam over the sand
 	var lay: CityLayout = world.field.layout
 	return lay == null or lay.wild or lay.surface_at(p.x, p.z) == CityLayout.Surface.ROAD
 
@@ -832,9 +883,12 @@ func spot_free(p: Vector3, sid: String, kind: String, me: Animal = null, size: f
 	var r: float = FaunaSpace.radius_of(sid, kind) * size
 	if world.field.layout and not FaunaSpace.layout_ok(world.field.layout, p, 0.6, kind == "cat"):
 		return false
-	if _props_blocked(p, r):
+	if _props_blocked(p, r) or (kind in SHORE_SHY and FaunaShore.flooded(self, p)):
 		return false
 	return FaunaSpace.spaced_ok(p, r, _others(me))
+
+
+const SHORE_SHY: Array[String] = ["quad", "deer", "hopper", "cat", "rat", "bird"]  # they keep out of the water
 
 
 ## Props only (grid + colliders), for animals already standing somewhere.
@@ -854,6 +908,7 @@ func _ensure_space() -> void:
 	var sp := FaunaSpace.new()
 	if _globe:  # [orbB] props in this hub frame, near Lumi only
 		sp.frame = global_transform.affine_inverse()
+		sp.ground_at = _ground_y
 		sp.reach = float(_cfg.get("despawn_radius", 70.0)) + 12.0
 		sp.center = Vector2(_lumi_pos.x, _lumi_pos.z)
 	var skip: Array = [self]
@@ -873,6 +928,7 @@ func _ensure_space() -> void:
 	space = sp
 	var t0: int = Time.get_ticks_usec()
 	var n: int = space.scan(world, skip)
+	RIME.add_ice(self, space)
 	_space_done = _globe  # an empty result is a result too (it rescanned on every call)
 	if DevHooks.has("fauna-debug") or DevHooks.has("fauna-report"):
 		print("[fauna] space: %d props, %d cells, %d perches, %.1f ms" % [n, space.cells.size(), space.perches.size(), (Time.get_ticks_usec() - t0) / 1000.0])
@@ -892,6 +948,7 @@ func _space_step() -> void:
 		return
 	var h: int = Hitch.t()
 	if _space_next.scan_step(1500):
+		RIME.add_ice(self, _space_next)
 		space = _space_next
 		_space_next = null
 	Hitch.mark("fauna space scan", h)
@@ -913,7 +970,15 @@ func _phys_clear(p: Vector3, r: float) -> bool:
 	if _globe:  # [orbB] frame-local -> world, upright in the hub frame
 		q.transform = Transform3D(global_basis.orthonormalized(), to_global(Vector3(p.x, p.y + 0.8, p.z)))
 	q.collision_mask = 1 | (PhysLayers.PROP if _globe else 0)  # [orbB] the site prefabs build with prop colliders
-	return w3.direct_space_state.intersect_shape(q, 1).is_empty()
+	if not w3.direct_space_state.intersect_shape(q, 1).is_empty():
+		return false
+	# Nor under a low deck or in a ramp (a bridge's end over the bank): out of sight in there.
+	var ray := PhysicsRayQueryParameters3D.create(_w(p + Vector3(0, DECK_M, 0)), _w(p + Vector3(0, 0.18, 0)), q.collision_mask)
+	ray.hit_from_inside = true
+	return w3.direct_space_state.intersect_ray(ray).is_empty()
+
+
+const DECK_M: float = 2.0
 
 
 ## Grounded animals as Vector4(x, z, radius, 0): where they stand and where they're heading.
@@ -1009,6 +1074,10 @@ func _spawn(key: String, e: Dictionary) -> bool:
 	var a := Animal.new()
 	a.sp = sid
 	a.kind = str(d.get("kind", "quad"))
+	a.like = str(d.get("like", sid))
+	a.life = d.get("life", {})
+	a.voice = str(d.get("voice", ""))
+	a.act_t = _rng.randf_range(2.0, 9.0)
 	a.key = key
 	a.hex = int(e["hex"])
 	a.coat = _rng.randi() % maxi(1, (d.get("coats", ["#ffffff"]) as Array).size())
@@ -1016,7 +1085,10 @@ func _spawn(key: String, e: Dictionary) -> bool:
 	a.phase = _rng.randf() * TAU
 	var f: HexField = world.field
 	var p := Vector3.INF
-	if e.has("family"):
+	var night_in: bool = a.kind == "bird" and FaunaLife.wants_perch(a.life, _night)
+	if not e.has("family") and int(e.get("young", 0)) > 0 and FaunaLife.born(self, a):
+		p = FaunaLife.beside_guide(self, a)
+	elif e.has("family"):
 		a.block = e["family"]
 		var young := key.ends_with("|1")
 		a.size = 0.77 if young else 1.12
@@ -1038,19 +1110,24 @@ func _spawn(key: String, e: Dictionary) -> bool:
 	elif a.kind == "bird":
 		var ak: String = "%s|%d" % [sid, a.hex]
 		var anc: Vector3 = _anchors.get(ak, Vector3.INF)
-		if anc == Vector3.INF or not FaunaRules.spot_ok(f, _w(anc), 0.4):
+		if anc == Vector3.INF or not FaunaRules.spot_ok(f, _w(anc), 0.4) or _props_blocked(anc, 0.1):  # a tree may have grown there
 			anc = find_spot(sid, a.hex)
 			_anchors[ak] = anc
 		if anc != Vector3.INF:
 			p = find_spot(sid, a.hex, anc, 1.6)
 			if p == Vector3.INF:
+				p = find_spot(sid, a.hex, anc, 3.2)  # a big flock: no two on one spot
+			if p == Vector3.INF:
 				p = anc
 			# [fauna2] Some sit up on a lamp post, a roof edge or a tree instead.
-			if p != Vector3.INF and _rng.randf() < float(PERCH_LIKE.get(sid, 0.0)):
-				var pr: Vector3 = _pick_perch(p, 16.0)
+			if p != Vector3.INF and (night_in or _rng.randf() < float(PERCH_LIKE.get(a.like, 0.0))):
+				var pr: Vector3 = _pick_perch(p, FaunaLife.ROOST_M if night_in else 16.0)
 				if pr != Vector3.INF:
 					p = pr
 					a.perch = true
+				elif night_in:  # nowhere to sit up high: it stays away
+					_cooldown[key] = 30.0
+					return false
 	else:
 		p = find_spot(sid, a.hex)
 	if p == Vector3.INF:
@@ -1079,7 +1156,7 @@ func _spawn(key: String, e: Dictionary) -> bool:
 			a.alt = _rng.randf_range(16.0, 30.0)
 			a.target = Vector3(_rng.randf_range(18.0, 34.0), 0, _rng.randf_range(0.08, 0.14) * (1 if _rng.randf() < 0.7 else -1))
 			a.fade = 1.0
-			if sid == "glasswing":
+			if a.like == "glasswing":
 				_glasswing_pair(a)  # [wildlife]
 		"drift":  # [wildlife] driftbells: a loose group just under the sea's surface
 			for k: int in int(e["n"]):
@@ -1118,6 +1195,8 @@ func _spawn(key: String, e: Dictionary) -> bool:
 				a.target = p
 				a.pos = p + Vector3(_rng.randf_range(-8, 8), _rng.randf_range(5, 8), _rng.randf_range(-8, 8))
 				a.alt = 1.0
+			elif a.perch and FaunaLife.bedtime(a.life, _night, false):
+				a.act = "sleep"
 		"cat":
 			a.state = St.SIT
 			a.t = _rng.randf_range(2.0, 6.0)
@@ -1134,12 +1213,11 @@ func _spawn(key: String, e: Dictionary) -> bool:
 		_:
 			a.state = St.IDLE
 			a.t = _rng.randf_range(1.0, 4.0)
-			if sid == "mossback":
+			if a.like == "mossback":
 				a.base = _rng.randf() * TAU  # [wildlife] its own tuck length
-			if a.kind == "deer":
-				_attach_rig(a, "stag" if hash(a.key) % 3 == 0 else "deer")
-			elif sid in ["fox", "fennec", "arctic_fox"]:
-				_attach_rig(a, sid)
+			var skinned: String = FaunaRules.rig_of(sid, hash(a.key) % 3 == 0 and int(e.get("young", 0)) == 0)
+			if skinned != "":
+				_attach_rig(a, skinned)
 	if a.block != Vector2i.MAX:
 		# On a return visit the adult watches Lumi while the little one eats.
 		a.state = St.GRAZE if key.ends_with("|1") else St.IDLE
@@ -1151,7 +1229,7 @@ func _spawn(key: String, e: Dictionary) -> bool:
 			a.t = 0.65 if key.ends_with("|1") else 0.0
 			var to := a.home - a.pos
 			a.yaw = atan2(-to.x, -to.z)
-	else:
+	elif not a.young:  # (a young one follows its mother in)
 		FaunaArrival.begin(self, a)  # [wildlife] in view or near Lumi: walks in to its spot (fauna/fauna_arrival.gd)
 	animals.append(a)
 	return true
@@ -1168,13 +1246,14 @@ func _attach_rig(a: Animal, model: String) -> void:
 	r.position = a.pos  # [orbB]
 	if model == "cat":
 		r.set_coat(FaunaRig.CAT_COATS[a.coat % FaunaRig.CAT_COATS.size()])
+	r.set_look(FaunaRules.look(a.sp, PlanetCfg.current_or() if _globe else ""))
 	a.rig = r
 
 
 ## [fauna2] Poses a rigged animal from its state: the action, its speed, eyes and head look.
 func _drive_rig(a: Animal, xf: Transform3D, dt: float) -> void:
 	var r: FaunaRig = a.rig
-	r.transform = xf if a.kind == "cat" else Transform3D(xf.basis, Vector3(xf.origin.x, a.pos.y, xf.origin.z))  # the gallop has its own bounds
+	r.transform = xf if a.kind == "cat" else Transform3D(xf.basis, Vector3(xf.origin.x, a.pos.y + minf(a.bob, 0.0), xf.origin.z))  # the gallop has its own bounds
 	var spd: float = 0.0
 	if a.rig_prev != Vector3.INF and dt > 0.0001:
 		spd = Vector2(a.pos.x - a.rig_prev.x, a.pos.z - a.rig_prev.z).length() / dt
@@ -1185,12 +1264,19 @@ func _drive_rig(a: Animal, xf: Transform3D, dt: float) -> void:
 		# Deer and foxes: idle, walk, gallop, grazing. [a6] A gait plays at ground speed / the speed
 		# it was keyed for (FaunaRig.gait_speed), so feet do not slide.
 		var gs: float = a.size
-		match a.state:
+		var lying: String = FaunaLife.lying(self, a)
+		match (a.state if lying == "" else -1):
+			-1:
+				r.play(lying, 1.0, 1.1)
+				look = false
 			St.GRAZE:
 				r.play("Eating", 1.0, 0.6)
 				look = false
 			St.FLEE:
 				r.play("Gallop", clampf(spd / maxf(FaunaRig.gait_speed(r.id, "Gallop") * gs, 0.1), 0.6, 1.5), 0.2)
+				look = false
+			St.SLEEP when r.anim and r.anim.has_animation("Lie"):  # legs folded under it
+				r.play("Lie", 1.0, 1.4)
 				look = false
 			_:
 				if spd > 2.0:
@@ -1199,8 +1285,12 @@ func _drive_rig(a: Animal, xf: Transform3D, dt: float) -> void:
 					r.play("Walk", clampf(spd / maxf(FaunaRig.gait_speed(r.id, "Walk") * gs, 0.1), 0.5, 1.6), 0.35)
 				elif a.state == St.SIT:
 					r.play("Sit", 1.0, 0.8)
+				elif a.state == St.SLEEP and r.anim.has_animation("Rest"):  # lies down properly, its own look round
+					r.play("Rest", 1.0, 1.4)
+					look = false
 				else:
 					r.play("Idle", 1.0, 0.5)
+		r.set_eyes_closed(1.0 if a.act == "sleep" and lying != "Rest" and a.life.get("sleep") != "heat" else 0.0)
 		r.look(a.head_yaw * 0.7 if look else 0.0, 0.0)
 		r.advance(dt)
 		return
@@ -1240,6 +1330,7 @@ func _count_state(sid: String, st: int) -> int:
 func _leave(a: Animal) -> void:
 	if a.hold:
 		return  # dev: a posed animal stays for its frame (tools/fauna_tour.sh)
+	FaunaLife.end(a)
 	a.state = St.LEAVE
 	a.t = 0.0
 	if a.block != Vector2i.MAX:
@@ -1272,6 +1363,7 @@ func _remove(a: Animal) -> void:
 			ints.call("unregister", a.anchor)
 		a.anchor.queue_free()
 		a.anchor = null
+	a.mate = null
 	_close.erase(a)
 	animals.erase(a)
 
@@ -1370,6 +1462,7 @@ func _process(delta: float) -> void:
 		if _globe and not dense and not DevHooks.has("fauna-look"):
 			if _rp_phase == 0:
 				_rp_phase = 1  # [v5load] a part a frame
+				_read_planet_clean()
 		else:
 			replan()
 	if _rp_phase > 0:
@@ -1393,7 +1486,7 @@ func _process(delta: float) -> void:
 			if _globe and (far or not third) and a.pos.distance_to(_lumi_pos) > 10.0 \
 					and not (cam_d < IN_VIEW_M and _cam != null and _cam.is_position_in_frustum(_w(a.pos))):
 				continue  # [orbB] offscreen and not by Lumi: every 3rd frame (far: every 6th)
-			if turn % 2 == 1 and cam_d > CALM_M and (a.state in CALM or (a.state == St.WALK and (a.kind == "bird" or a.sp == "mossback"))):
+			if turn % 2 == 1 and cam_d > CALM_M and a.mate == null and (a.state in CALM or (a.state == St.WALK and (a.kind == "bird" or a.like == "mossback"))):
 				continue
 		var dt: float = minf(a.acc, 0.25)
 		a.acc = 0.0
@@ -1424,6 +1517,12 @@ func _process(delta: float) -> void:
 			set_meta("cc_n0", calls_played)
 	if DevHooks.has("fauna-native-watch"):  # [wildlife] dev: where Verdance's own animals are, every few seconds
 		_dev_native_watch(delta)
+	if DevHooks.has("fauna-acts") and _frame % 60 == 0:  # dev: what they are doing (fauna/fauna_life.gd)
+		var acts: Dictionary = {}
+		for a: Animal in animals:
+			var what: String = "%s %s" % [a.sp, a.act if a.act != "" else St.keys()[a.state].to_lower()]
+			acts[what] = int(acts.get(what, 0)) + 1
+		print("[acts] %.0f s, night %.2f: %s" % [age, _night, str(acts)])
 	if DevHooks.has("fauna-report") and not has_meta("reported"):
 		if age > DevHooks.get_f("fauna-report", 8.0):
 			set_meta("reported", true)
@@ -1464,7 +1563,15 @@ func _step(a: Animal, speed: float, dt: float, stop: float = 0.15) -> bool:
 			if space.blocked(np, r) and not space.blocked(a.pos, r):
 				a.target = a.pos
 				return true
-		np.y = _ground_y(np)
+		var w: float = FaunaShore.wet(self, np) if _globe else 0.0
+		if w > 0.35:
+			var down: float = FaunaShore.low(self, np, w)
+			if a.kind in SHORE_SHY and down < -FaunaShore.DRY_M - 0.02 and w > FaunaShore.wet(self, a.pos):  # at the water's edge
+				a.target = a.pos
+				return true
+			np.y = _land_y(np) + maxf(down, -FaunaShore.DEEP_M)
+		else:
+			np.y = _ground_y(np)
 	a.pos = np
 	_face(a, to, dt)
 	return false
@@ -1484,8 +1591,20 @@ func _relax_head(a: Animal, dt: float) -> void:
 func _scared(a: Animal, r: float) -> bool:
 	if a.fed_t > 0.0:
 		return false
+	if a.act == "to_watch":
+		r = minf(r, float(a.life.get("watch_m", 3.0)) - 0.4)  # it comes nearer than it lets him come
 	var d: float = Vector2(a.pos.x - _lumi_pos.x, a.pos.z - _lumi_pos.z).length()
 	return d < r or (_lumi_speed > 3.0 and d < r * 1.9)
+
+
+## Dry ground at p for a land animal, the bank of a water cell too (one that already stands in water may
+## go anywhere).
+func _dry(a: Animal, p: Vector3, from: Vector3) -> bool:
+	return a.kind in ["heron", "frog", "swim"] or not _in_water(p) or _in_water(from)
+
+
+func _in_water(p: Vector3) -> bool:
+	return world.field.is_water(_hex_at(p)) and not FaunaShore.beach(self, p)
 
 
 func _flee_target(a: Animal, dist: float) -> Vector3:
@@ -1496,7 +1615,7 @@ func _flee_target(a: Animal, dist: float) -> Vector3:
 	for k: int in 7:
 		var ang: float = (k + 1) / 2 * 0.5 * (1.0 if k % 2 == 0 else -1.0)
 		var p: Vector3 = a.pos + away.rotated(Vector3.UP, ang) * dist
-		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and (a.kind != "rat" or _hex_at(p) >= 0) and spot_free(p, a.sp, a.kind, a, a.size):
+		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and (a.kind != "rat" or _hex_at(p) >= 0) and _dry(a, p, a.pos) and spot_free(p, a.sp, a.kind, a, a.size):
 			p.y = _ground_y(p)
 			return p
 	return a.pos + away * 1.5
@@ -1507,10 +1626,22 @@ func _wander_target(a: Animal, r: float) -> Vector3:
 	for k: int in 6:
 		var p: Vector3 = a.home + Vector3(_rng.randf_range(-r, r), 0, _rng.randf_range(-r, r))
 		var mid: Vector3 = (p + a.pos) * 0.5
-		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and FaunaRules.spot_ok(world.field, _w(mid), 0.25, junk_ok) and not near_outpost(p) \
-				and spot_free(p, a.sp, a.kind, a, a.size) and not space.blocked(mid, FaunaSpace.radius_of(a.sp, a.kind) * 0.7 * a.size):
+		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and FaunaRules.spot_ok(world.field, _w(mid), 0.25, junk_ok) and _dry(a, p, a.pos) and _dry(a, mid, a.pos) and not near_outpost(p) \
+				and spot_free(p, a.sp, a.kind, a, a.size) and not _props_blocked(mid, FaunaSpace.radius_of(a.sp, a.kind) * 0.7 * a.size):
 			p.y = _ground_y(p)
 			return p
+	return a.pos
+
+
+## The nearest free ground round an animal that stands in something (a.pos when there is none in 4 m).
+func _way_out(a: Animal) -> Vector3:
+	var turn: float = float(hash(a.key) % 16)  # a flock does not all go one way
+	for ring: int in range(1, 9):
+		for k: int in 8:
+			var p: Vector3 = a.pos + Vector3.FORWARD.rotated(Vector3.UP, TAU * (float(k) + turn / 16.0) / 8.0) * 0.5 * float(ring)
+			if FaunaRules.spot_ok(world.field, _w(p), 0.35) and spot_free(p, a.sp, a.kind, a, a.size):
+				p.y = _ground_y(p)
+				return p
 	return a.pos
 
 
@@ -1522,7 +1653,11 @@ func _update(a: Animal, dt: float) -> void:
 	if a.hold:
 		_hold_pose(a, dt)
 		return
+	if a.sp in TIDE.OWN and TIDE.update(self, a, dt):  # Tidewell's cormorants, flamingos, pelicans, crabs
+		return
 	if a.state == St.LEAVE:
+		if not a.life.is_empty():
+			FaunaLife.settle(a, dt)
 		_update_leave(a, dt)
 		return
 	if a.has_meta("arrive") and FaunaArrival.step(self, a, dt):  # [wildlife] still walking in to its spot
@@ -1536,11 +1671,18 @@ func _update(a: Animal, dt: float) -> void:
 				if not _family_ground(a, a.pos) or _props_blocked(a.pos, 0.3 * a.size):
 					_leave(a)
 					return
-			elif not FaunaRules.spot_ok(world.field, _w(a.pos), 0.2, false) or _props_blocked(a.pos, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.8):
+			elif (not FaunaRules.spot_ok(world.field, _w(a.pos), 0.2, false) and not FaunaShore.beach(self, a.pos)) or _props_blocked(a.pos, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.8):
+				FaunaLife.end(a)  # not a place to lie or to drink
 				a.target = _wander_target(a, 4.0)
+				if a.target == a.pos:  # its own ground is under a bush that grew: no way starts there
+					a.target = _way_out(a)
 				a.state = St.WALK
 	if a.kind != "school" and a.kind != "swarm":
 		_keep_apart(a)
+	if FaunaLife.step(self, a, dt):  # asleep, drinking, at play, watching Lumi
+		return
+	if a.like in OchreLife.KINDS and OchreLife.update(self, a, dt):  # jerboas, sandgrouse
+		return
 	match a.kind:
 		"cat": _update_cat(a, dt)
 		"bird", "heron": _update_bird(a, dt)
@@ -1553,8 +1695,10 @@ func _update(a: Animal, dt: float) -> void:
 		"drift": _update_drift(a, dt)  # [wildlife] driftbells
 		"surfacer": _update_surfacer(a, dt)  # [wildlife] the longback
 		_:
-			if a.sp == "mossback":
+			if a.like == "mossback":
 				_update_mossback(a, dt)  # [wildlife]
+			elif a.like == "penguin":
+				RIME.penguin(self, a, dt)
 			else:
 				_update_walker(a, dt)
 
@@ -1616,8 +1760,9 @@ func _update_walker(a: Animal, dt: float) -> void:
 			scare = 2.5
 			cyc = 3.0
 		_:
-			if a.sp == "fennec":
+			if a.like == "fennec":
 				scare = 3.2
+	scare = float(FaunaRules.def(a.sp).get("scare", scare))  # a tamer (or shyer) one than its kind
 	if a.state != St.FLEE and _scared(a, scare):
 		a.state = St.FLEE
 		a.target = _flee_target(a, 10.0 if a.kind == "deer" else 5.0)
@@ -1651,7 +1796,7 @@ func _update_walker(a: Animal, dt: float) -> void:
 			var down: float = 1.15 if a.kind == "deer" else 0.6
 			a.head_pitch = lerpf(a.head_pitch, down + sin(Time.get_ticks_msec() * 0.003 + a.phase) * 0.06, dt * 2.5)
 			_relax_head(a, dt)
-			if a.kind == "deer" and _lumi_dist(a) < 10.0:
+			if a.kind == "deer" and _lumi_dist(a) < scare * 1.8:
 				a.state = St.IDLE  # alert: head up, watch
 				a.t = 3.0
 			if a.t <= 0.0:
@@ -1745,7 +1890,7 @@ func _update_bird(a: Animal, dt: float) -> void:
 		_update_soar(a, dt)
 		return
 	if a.state == St.FLY:
-		a.phase += dt * (9.0 if heron else (16.0 if a.sp == "pigeon" or a.sp == "gull" else 24.0))
+		a.phase += dt * float(a.life.get("flap", 9.0 if heron else (16.0 if a.like == "pigeon" or a.like == "gull" else 24.0)))
 		var to: Vector3 = a.target - a.pos
 		var hd: float = Vector2(to.x, to.z).length()
 		if a.alt > 0.5:
@@ -1758,6 +1903,8 @@ func _update_bird(a: Animal, dt: float) -> void:
 			a.vel = a.vel.lerp(want, minf(dt * FaunaArrival.landing_turn(hd), 1.0))  # [wildlife]
 			a.pos += a.vel * dt
 			a.gait = 0.95 if a.vel.y > -0.4 else 0.25
+			if a.life.has("flap"):  # an owl: a few deep beats to rise, then it glides
+				a.gait = lerpf(a.gait, 0.7 if a.vel.y > 0.6 else 0.05, 0.93)
 			_face(a, a.vel, dt, 4.0)
 			a.roll = lerpf(a.roll, clampf(wrapf(atan2(-a.vel.x, -a.vel.z) - a.yaw, -PI, PI) * 2.0, -0.6, 0.6), dt * 3.0)
 			if FaunaArrival.touched_down(hd, a.pos.y - a.target.y):  # [wildlife] (was within 0.4 m)
@@ -1772,7 +1919,7 @@ func _update_bird(a: Animal, dt: float) -> void:
 		_update_perch(a, dt)
 		return
 	# On the ground.
-	var scare: float = 3.2 if a.sp == "pigeon" else (4.2 if heron else 3.6)
+	var scare: float = 3.2 if a.like == "pigeon" else (4.2 if heron else 3.6)
 	if _scared(a, scare):
 		_take_off(a, true)
 		return
@@ -1783,7 +1930,7 @@ func _update_bird(a: Animal, dt: float) -> void:
 			a.gait = 0.55
 			a.phase += dt * 6.0
 			# Pigeons bob their heads as they walk.
-			a.head_pitch = sin(a.phase * 2.0) * (0.25 if a.sp == "pigeon" else 0.1)
+			a.head_pitch = sin(a.phase * 2.0) * (0.25 if a.like == "pigeon" else 0.1)
 			if arrived:
 				a.state = St.PECK
 				a.t = _rng.randf_range(1.0, 4.0)
@@ -1806,19 +1953,19 @@ func _update_bird(a: Animal, dt: float) -> void:
 				a.state = St.PECK
 				a.t = _rng.randf_range(1.5, 4.0)
 				# Now and then a songbird flits to another spot.
-				if a.sp == "songbird" and _rng.randf() < 0.25:
+				if a.like == "songbird" and _rng.randf() < 0.25:
 					_take_off(a, false)
 	if a.sound_t <= 0.0:
 		a.sound_t = _rng.randf_range(3.0, 9.0)
 		var dl: float = _lumi_dist(a)
-		if a.sp == "songbird" and dl < 28.0:
+		if a.like == "songbird" and dl < 28.0:
 			a.sound_t = _rng.randf_range(4.0, 12.0)
 			_sound_at("song", a.pos, -10.0)
-		elif a.sp == "pigeon" and dl < 12.0 and _rng.randf() < 0.5:
+		elif a.like == "pigeon" and dl < 12.0 and _rng.randf() < 0.5:
 			_sound_at("coo", a.pos, -10.0)
-		elif a.sp == "sparrow" and dl < 14.0 and _rng.randf() < 0.5:
+		elif a.like == "sparrow" and dl < 14.0 and _rng.randf() < 0.5:
 			_sound_at("chirp", a.pos, -12.0)
-		elif a.sp == "gull" and dl < 25.0 and _rng.randf() < 0.3:
+		elif a.like == "gull" and dl < 25.0 and _rng.randf() < 0.3:
 			_sound_at("gull", a.pos, -10.0)
 
 
@@ -1836,11 +1983,11 @@ func _update_perch(a: Animal, dt: float) -> void:
 	if a.sound_t <= 0.0:
 		a.sound_t = _rng.randf_range(3.0, 8.0)
 		var dl: float = _lumi_dist(a)
-		if a.sp == "songbird" and dl < 30.0:
+		if a.like == "songbird" and dl < 30.0:
 			_sound_at("song", a.pos, -8.0)
-		elif a.sp == "sparrow" and dl < 16.0 and _rng.randf() < 0.6:
+		elif a.like == "sparrow" and dl < 16.0 and _rng.randf() < 0.6:
 			_sound_at("chirp", a.pos, -11.0)
-		elif a.sp == "pigeon" and dl < 14.0 and _rng.randf() < 0.4:
+		elif a.like == "pigeon" and dl < 14.0 and _rng.randf() < 0.4:
 			_sound_at("coo", a.pos, -11.0)
 	if a.t <= 0.0:
 		a.t = _rng.randf_range(6.0, 16.0)
@@ -1860,6 +2007,9 @@ func _pick_perch(p: Vector3, r: float) -> Vector3:
 
 
 func _take_off(a: Animal, scared: bool) -> void:
+	if str(a.life.get("perch", "")) == "only":
+		FaunaLife.glide(self, a)
+		return
 	var away: Vector3 = a.pos - _lumi_pos
 	away.y = 0.0
 	away = away.normalized() if away.length() > 0.05 else Vector3.FORWARD.rotated(Vector3.UP, _rng.randf() * TAU)
@@ -1877,7 +2027,7 @@ func _take_off(a: Animal, scared: bool) -> void:
 		land = a.home
 	# [fauna2] Perching species often head for a lamp post or a roof edge instead.
 	a.perch = false
-	if _rng.randf() < float(PERCH_LIKE.get(a.sp, 0.0)) * (1.4 if scared else 1.0):
+	if _rng.randf() < float(PERCH_LIKE.get(a.like, 0.0)) * (1.4 if scared else 1.0):
 		var pr: Vector3 = _pick_perch(land, 10.0)
 		if pr != Vector3.INF:
 			land = pr
@@ -1888,6 +2038,8 @@ func _take_off(a: Animal, scared: bool) -> void:
 	a.vel = away * 2.0 + Vector3(0, 3.5, 0)
 	if scared:
 		_sound_at("flutter", a.pos, -13.0)
+		if a.sp == "ptarmigan":
+			RIME.snow(self, a.pos)
 		# The flock goes together.
 		for o: Animal in animals:
 			if o != a and o.sp == a.sp and o.state != St.FLY and o.state != St.LEAVE and o.state != St.SOAR and o.pos.distance_to(a.pos) < 6.0:
@@ -1903,7 +2055,7 @@ func _take_off(a: Animal, scared: bool) -> void:
 
 ## Circling high: cradle cranes, soaring gulls. target = (radius, -, angular speed).
 func _update_soar(a: Animal, dt: float) -> void:
-	if a.sp == "glasswing":
+	if a.like == "glasswing":
 		_update_glide(a, dt)  # [wildlife]
 		return
 	a.t += dt
@@ -1919,7 +2071,7 @@ func _update_soar(a: Animal, dt: float) -> void:
 	var cyc: float = fmod(a.t + a.phase, 8.0)
 	a.gait = 0.55 if cyc < 2.2 else 0.04
 	a.phase += dt * (5.0 if cyc < 2.2 else 0.5)
-	if a.sp == "gull" and a.sound_t <= 0.0:
+	if a.like == "gull" and a.sound_t <= 0.0:
 		a.sound_t = _rng.randf_range(8.0, 18.0)
 		if _lumi_dist(a) < 30.0:
 			_sound_at("gull", a.pos, -12.0)
@@ -1962,7 +2114,7 @@ func _update_school(a: Animal, dt: float) -> void:
 
 ## Bees around flowers, fireflies drifting over Thriving ground at night.
 func _update_swarm(a: Animal, dt: float) -> void:
-	if a.sp == "bee":
+	if a.like == "bee":
 		a.state = St.IDLE
 		var to: Vector3 = a.target - a.pos
 		if to.length() < 0.2 or a.t < -5.0:
@@ -1974,7 +2126,7 @@ func _update_swarm(a: Animal, dt: float) -> void:
 
 func _swarm_center(a: Animal) -> Vector3:
 	var f: HexField = world.field
-	if a.sp == "bee":
+	if a.like == "bee":
 		var g: Node = world.get("garden")
 		if g:
 			var slots: PackedInt32Array = (g.get("hex_slots") as Dictionary).get(a.hex, PackedInt32Array())
@@ -1987,13 +2139,13 @@ func _swarm_center(a: Animal) -> Vector3:
 			if not opts.is_empty():
 				return opts[_rng.randi() % opts.size()] + Vector3(0, 0.45, 0)
 	var p: Vector3 = find_spot(a.sp, a.hex) if a.hex >= 0 else Vector3.INF
-	return (p if p != Vector3.INF else _hex_c(a.hex)) + Vector3(0, 0.4 if a.sp == "bee" else 0.6, 0)
+	return (p if p != Vector3.INF else _hex_c(a.hex)) + Vector3(0, 0.4 if a.like == "bee" else 0.6, 0)
 
 
 ## Ducks paddle and dabble; turtles cruise slowly with their heads up.
 func _update_swim(a: Animal, dt: float) -> void:
 	var f: HexField = world.field
-	var duck: bool = a.sp == "duck"
+	var duck: bool = a.like == "duck"
 	if _scared(a, 3.0) and a.state != St.FLEE:
 		if duck and _lumi_speed > 3.0 and _rng.randf() < 0.5:
 			_sound_at("quack", a.pos, -6.0)
@@ -2078,7 +2230,7 @@ func _update_glide(a: Animal, dt: float) -> void:
 	if a.sound_t <= 0.0:
 		a.sound_t = _rng.randf_range(50.0, 120.0)
 		if a.key.get_slice("|", 2) == "0" and _lumi_dist(a) < 40.0:
-			_native_sound("glasswing_call", a.pos, -12.0)
+			_native_sound("glasswing_call" if a.sp == a.like else a.voice, a.pos, -12.0)
 
 
 ## Mossbacks graze slowly and often. Lumi close by doesn't send one running: it tucks into its shell,
@@ -2088,14 +2240,17 @@ const MOSSBACK_TUCK_M: float = 2.8
 
 func _update_mossback(a: Animal, dt: float) -> void:
 	var dl: float = _lumi_dist(a)
-	var near: bool = dl < MOSSBACK_TUCK_M or (_lumi_speed > 3.0 and dl < MOSSBACK_TUCK_M * 1.7)
+	var tuck_m: float = float(a.life.get("tuck_m", MOSSBACK_TUCK_M))
+	var walk_s: float = float(a.life.get("walk", 0.22))
+	var near: bool = dl < tuck_m or (_lumi_speed > 3.0 and dl < tuck_m * 1.7)
 	if near:
 		if a.state != St.TUCK:
 			a.state = St.TUCK
 			a.target = a.pos
 			if a.sound_t <= 0.0:
 				a.sound_t = _rng.randf_range(20.0, 45.0)
-				_native_sound("mossback_tuck", a.pos, -14.0)
+				if a.voice == "":  # one with a voice of its own has no shell to knock
+					_native_sound("mossback_tuck", a.pos, -14.0)
 		a.t = 3.5 + fposmod(a.base, 2.0)  # out again this long after Lumi has gone
 	match a.state:
 		St.TUCK:
@@ -2109,8 +2264,8 @@ func _update_mossback(a: Animal, dt: float) -> void:
 			if a.block != Vector2i.MAX and a.t > 0.0:
 				_look_at_lumi(a, dt, 0.5)
 				return
-			var arrived: bool = _step(a, 0.22, dt)
-			a.phase += dt * 1.9
+			var arrived: bool = _step(a, walk_s, dt)
+			a.phase += dt * walk_s * (8.6 if walk_s < 0.3 else 26.0)  # (a small one trips along)
 			a.gait = lerpf(a.gait, 0.35, minf(dt * 3.0, 1.0))
 			a.head_pitch = lerpf(a.head_pitch, 0.2, dt * 2.0)
 			if arrived:
@@ -2751,6 +2906,10 @@ func _hold_pose(a: Animal, dt: float) -> void:
 # --- Drawing -----------------------------------------------------------------------------------
 
 func _model_for(a: Animal) -> String:
+	if a.wears != "":
+		return a.wears
+	if a.sp in TIDE.OWN and TIDE.model(a) != "":
+		return TIDE.model(a)
 	match a.kind:
 		"cat":
 			match a.state:
@@ -2760,17 +2919,21 @@ func _model_for(a: Animal) -> String:
 					return "cat_curl"
 			return "cat"
 		"bird", "heron":
+			if a.state == St.SLEEP and FaunaModels.has(a.sp + "_sit"):
+				return a.sp + "_sit"  # fluffed up asleep on the ground
 			return a.sp + "_fly" if a.state in [St.FLY, St.SOAR, St.LEAVE] else a.sp
 		"soarer":
 			return a.sp + "_fly"
 		"swim":
-			return a.sp + ("_fly" if a.sp == "duck" and a.state == St.LEAVE else "")
+			return a.sp  # (it fades where it swims: the flight model lay on the water for that second)
 		"deer":
-			return "deer_stag" if hash(a.key) % 3 == 0 else "deer"
+			return a.sp + ("_stag" if hash(a.key) % 3 == 0 and FaunaModels.has(a.sp + "_stag") else "")
 		"quad":
-			if a.sp == "mossback" and a.state == St.TUCK:
-				return "mossback_tuck"  # [wildlife]
-			return a.sp
+			if "mossback" in [a.sp, a.like] and a.state == St.TUCK:
+				return a.sp + "_tuck"  # [wildlife]
+			return RIME.model(a) if a.like == "penguin" else a.sp
+		"hopper":  # up on its haunches to look round, when it has that pose
+			return a.sp + ("_sit" if a.state == St.IDLE and FaunaModels.has(a.sp + "_sit") else "")
 	return a.sp
 
 
@@ -2804,7 +2967,11 @@ func _batch(model: String) -> MultiMeshInstance3D:
 			var c: Color = Color.html(str(coats[k % coats.size()]))
 			pal.append(Vector3(c.r, c.g, c.b))
 		mat.set_shader_parameter("coats", pal)
-		if sid in ["fish", "frog", "turtle", "seal", "duck", "driftbell", "longback", "skipper"]:  # [wildlife] wet ones
+		var lk: Dictionary = FaunaRules.look(sid, PlanetCfg.current_or() if _globe else "")
+		if not lk.is_empty():
+			mat.set_shader_parameter("look_tint", FaunaRules.look_color(lk))
+			mat.set_shader_parameter("look_amt", float(lk.get("amount", 0.7)))
+		if bool(FaunaRules.def(sid).get("wet", false)) or sid in ["fish", "frog", "turtle", "seal", "duck", "driftbell", "longback", "skipper"]:  # [wildlife] wet ones
 			mat.set_shader_parameter("fur_rim", 0.12)
 			mat.set_shader_parameter("roughness_base", 0.72 if sid == "frog" else 0.5)  # [a6] damp skin, not plastic
 		mi.material_override = mat
@@ -2906,7 +3073,7 @@ func _draw_pass() -> void:
 			continue
 		match a.kind:
 			"school":
-				_slot(a, "fish")
+				_slot(a, a.sp)
 				var b := Basis(Vector3.UP, a.yaw)
 				for m: Array in a.members:
 					var off: Vector3 = m[0]
@@ -2916,9 +3083,9 @@ func _draw_pass() -> void:
 					var p: Vector3 = a.pos + b * (off + wob)
 					if not world.field.is_water(_hex_at(p)) or not open_water(p):
 						continue
-					_put("fish", Transform3D(Basis(Vector3.UP, fy).scaled(Vector3.ONE * s * (0.8 + 0.25 * fmod(ph, 1.0))), p), pack_custom(a.phase + ph, a.gait, 0.0, 0.0, a.coat, 0.0))
+					_put(a.sp, Transform3D(Basis(Vector3.UP, fy).scaled(Vector3.ONE * s * (0.8 + 0.25 * fmod(ph, 1.0))), p), pack_custom(a.phase + ph, a.gait, 0.0, 0.0, a.coat, 0.0))
 			"drift":  # [wildlife] driftbells, each a little out of step with the others
-				_slot(a, "driftbell")
+				_slot(a, a.sp)
 				var tbd: Basis = _tilt(a.pos, centre)
 				var bd: Basis = tbd * Basis(Vector3.UP, a.yaw)
 				for m: Array in a.members:
@@ -2928,16 +3095,16 @@ func _draw_pass() -> void:
 					var p3: Vector3 = a.pos + bd * (off3 + sway)
 					if not world.field.is_water(_hex_at(p3)) or not open_water(p3):
 						continue
-					_put("driftbell", Transform3D(tbd * Basis(Vector3.UP, ph3).scaled(Vector3.ONE * s * (0.8 + 0.3 * fmod(ph3, 1.0))), p3), pack_custom(a.phase + ph3, a.gait, 0.0, 0.0, a.coat, 0.0))
+					_put(a.sp, Transform3D(tbd * Basis(Vector3.UP, ph3).scaled(Vector3.ONE * s * (0.8 + 0.3 * fmod(ph3, 1.0))), p3), pack_custom(a.phase + ph3, a.gait, 0.0, 0.0, a.coat, 0.0))
 			"swarm":
-				_slot(a, "bee" if a.sp == "bee" else GLOW)
+				_slot(a, a.sp if a.like == "bee" else GLOW)
 				for m: Array in a.members:
 					var off2: Vector3 = m[0]
 					var ph2: float = float(m[1])
 					var p2: Vector3 = a.pos + Vector3(sin(now * (0.7 + fmod(ph2, 0.5)) + ph2) * off2.x, off2.y + sin(now * 1.7 + ph2) * 0.15, cos(now * (0.6 + fmod(ph2, 0.4)) + ph2 * 1.7) * off2.z)
-					if a.sp == "bee":
+					if a.like == "bee":
 						var dir: float = now * 2.0 + ph2
-						_put("bee", Transform3D(Basis(Vector3.UP, dir).scaled(Vector3.ONE * 1.6 * s), p2), pack_custom(now * 140.0 + ph2, 0.9, 0.0, 0.0, 0, 0.0))
+						_put(a.sp, Transform3D(Basis(Vector3.UP, dir).scaled(Vector3.ONE * 1.6 * s), p2), pack_custom(now * 140.0 + ph2, 0.9, 0.0, 0.0, 0, 0.0))
 					else:
 						var blink: float = clampf(sin(now * (1.3 + fmod(ph2, 0.7)) + ph2 * 5.0) * 2.0 - 0.6, 0.0, 1.0) * clampf(_night * 1.5 - 0.3, 0.0, 1.0) * a.fade
 						_put_glow(p2 + Vector3(0, 0.3, 0), blink)
@@ -2955,7 +3122,7 @@ func _draw_pass() -> void:
 					b2 = b2 * Basis(Vector3.BACK, a.roll)
 				if a.pitch != 0.0:
 					b2 = b2 * Basis(Vector3.RIGHT, -a.pitch)  # [wildlife] nose down
-				if a.kind == "swim" and a.state == St.GRAZE and a.sp == "duck":
+				if a.kind == "swim" and a.state == St.GRAZE and a.like == "duck":
 					b2 = b2 * Basis(Vector3.RIGHT, -0.9 * clampf(a.head_pitch / 1.3, 0.0, 1.0))
 				var breathe: float = 1.0
 				if a.kind == "cat" and a.state == St.SLEEP:
@@ -3130,7 +3297,7 @@ func _sightings() -> void:
 			reach = 60.0
 		if a.kind == "surfacer" and a.state != St.SWIM:
 			continue  # [wildlife] seen only while it is up
-		if a.kind == "swarm" and a.sp == "firefly" and _night < 0.5:
+		if a.kind == "swarm" and a.like == "firefly" and _night < 0.5:
 			continue
 		var p: Vector3 = a.pos + Vector3(0, 0.2, 0)
 		if p.distance_to(_lumi_pos) < reach and _cam.is_position_in_frustum(p):
@@ -3272,6 +3439,8 @@ func _sound_ok(sound: String, p: Vector3 = Vector3.INF) -> bool:
 	var cat: String = str(SND_CAT.get(sound, ""))
 	if cat == "":
 		return true
+	if _night > 0.5 and sound in ["song", "coo", "chirp"]:
+		return false  # the day birds are asleep on their perches
 	if cat in ["call", "gull", "quack"]:
 		var lis: Vector3 = _l(_cam.global_position) if _cam else _lumi_pos
 		if p != Vector3.INF and Vector2(p.x - lis.x, p.z - lis.z).length() > CALL_NEAR:

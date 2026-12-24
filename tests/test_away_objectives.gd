@@ -162,6 +162,7 @@ func test_legacy_spotless_depot_moves_on_but_unmeasured_or_wrong_region_does_not
 	obj.restore_away_hexes(_sm)
 	assert_eq(obj.progress()[1], "0 / 3")
 	_sm.cells.flags.fill(0)
+	_sm.cells.survey_revision += 1  # as every change through SphereCells
 	_sm.planet_id = "verdance"
 	obj.restore_away_hexes(_sm)
 	assert_eq(obj.progress()[1], "0 / 3")
