@@ -151,7 +151,7 @@ func _play(trail: String, card: Objectives) -> void:
 			if _pictures() or way.length() > 60.0:  # a long walk over the trash is not what is tested here
 				_steer(Vector3.ZERO)
 				var short: Vector3 = to if _pictures() else to - way.normalized() * 16.0  # outside the bank: put down on the ground, he walks up it as a player does
-				_lumi.place_on_sphere(short + short.normalized() * 0.3, way.normalized())
+				_lumi.place_on_sphere(short + short.normalized() * 2.5, way.normalized(), true)  # on top of an ice or its bank, never under it
 				((_world.get("orbit") as SliceOrbit).cam as SphereCam).reset_frame(way.normalized())
 				await _seconds(0.5)
 			else:
