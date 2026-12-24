@@ -170,7 +170,7 @@ static func _aside(so: SliceOrbit, d: Dictionary) -> void:
 		await WalkPlanets._tap(tree, "interact")
 		for i: int in 40:
 			await WalkPlanets._wait(tree, 0.5)
-			if absf(w.ice_at().y) < 0.1:
+			if absf(w.ice_at().y) < 0.1 and not w._centring:  # it still glides the last hand's width
 				break
 		WalkPlanets._check(absf(w.ice_at().y) < 0.1, "E brought it back to the middle: %s" % w.ice_at())
 
