@@ -18,7 +18,8 @@ standing there. It never writes `objective_step`; the card sees the count and mo
 | The restart checklist | always |
 
 Not offered, because it is one press or costs money: Sam's switch, starting the boat, OH-3's call and loading, the
-garden, the bridge, building a base. Trash over a skipped spot stays and pays as ever.
+garden, the bridge, building a base. Not offered yet, though they are real puzzles: the base jobs with a play of their own
+(`valve_play.gd`, `crane_play.gd`, `tern_walk.gd`) and the chapters below. Trash over a skipped spot stays and pays as ever.
 
 ## To add on other branches
 

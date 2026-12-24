@@ -136,12 +136,6 @@ job_walk_opening() {
 	run walk_opening -- --fresh --orbit --intro --walk-opening --save-dir=check_exit_open_$$
 }
 
-job_walk_controller() {
-	# The whole game from the title with a controller only (tools/walk_controller.gd): any key or mouse
-	# event fails it, and so does a screen it could not get to.
-	CHECK_EXIT_TIMEOUT=3600 run walk_controller -- --menu --intro --walk-controller --save-dir=check_exit_controller_$$
-}
-
 job_bale_spots() {
 	# A nearby bale remains reachable beside the bench and the Bay.
 	run bale_spots -- --fresh --orbit --no-intro --hop-skip --bale-spots=3 --save-dir=check_exit_bales_$$
@@ -408,7 +402,7 @@ job_walk_controller() {
 	# Every screen on a controller alone, from the title through a new game to Continue
 	# (tools/walk_controller.gd). What it leaves out is in walk_controller_more: not here until the
 	# credits' "Esc  Skip" names the pad's button (ui/credits_roll.gd), its one failure.
-	run walk_controller -- --menu --intro --walk-controller --save-dir=check_exit_ctl_$$
+	CHECK_EXIT_TIMEOUT=3600 run walk_controller -- --menu --intro --walk-controller --save-dir=check_exit_ctl_$$
 }
 
 job_shore() {

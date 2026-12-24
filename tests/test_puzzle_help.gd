@@ -122,7 +122,7 @@ func _all_jobs() -> Array:
 	for planet: String in ["tidewell", "anvil"]:
 		for e: Dictionary in HubPlan.entries(planet):
 			for step: Dictionary in HubPlan.chain(planet, int(e["site"])):
-				if step["do"] == "job":
+				if step["do"] == "job" and not step.has("play"):  # a play of its own is not offered (docs/PUZZLE_HELP.md)
 					out.append([planet, int(e["site"]), step])
 	return out
 
@@ -173,7 +173,7 @@ func _job_save(site: int, step: Dictionary) -> Dictionary:
 
 
 func test_a_base_job_finished_for_the_player_is_saved_as_if_played() -> void:
-	assert_eq(_all_jobs().size(), 20, "Tidewell's eight and Anvil's twelve")
+	assert_eq(_all_jobs().size(), 22, "Tidewell's and Anvil's jobs without a play of their own")
 	for found: Array in _all_jobs():
 		var site: int = found[1]
 		var step: Dictionary = found[2]
