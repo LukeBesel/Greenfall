@@ -609,7 +609,7 @@ func _farewell() -> void:
 	if ship != null:  # its "visible" is set again every half second (OrbitSites._sync_rocket)
 		for g: Node in ship.find_children("*", "GeometryInstance3D", true, false):
 			unseen[g] = (g as GeometryInstance3D).layers
-			(g as GeometryInstance3D).layers = 0
+			LiveLayers.put(g as GeometryInstance3D, 0)
 	_frame_garden(film.cam)
 	await film.hold(0.6)
 	film.fade_to(0.0, 1.2)
@@ -625,7 +625,7 @@ func _farewell() -> void:
 		sky.frozen = frozen
 	for g: Variant in unseen:
 		if is_instance_valid(g):
-			(g as GeometryInstance3D).layers = int(unseen[g])
+			LiveLayers.put(g as GeometryInstance3D, int(unseen[g]))
 	EventBus.toast.emit(tr("Load 42: delivered."), "reward")
 	Audio.play("fanfare", 1.0, -8.0)
 	await film.end()

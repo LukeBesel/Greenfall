@@ -132,13 +132,13 @@ func _hide(root: Node) -> void:
 	for g: Node in root.find_children("*", "GeometryInstance3D", true, false):
 		if (g as GeometryInstance3D).layers != 0:
 			_hidden[g] = (g as GeometryInstance3D).layers
-			(g as GeometryInstance3D).layers = 0
+			LiveLayers.put(g as GeometryInstance3D, 0)
 
 
 static func _show_again(them: Dictionary) -> void:
 	for g: Variant in them:
 		if is_instance_valid(g):
-			(g as GeometryInstance3D).layers = int(them[g])
+			LiveLayers.put(g as GeometryInstance3D, int(them[g]))
 	them.clear()
 
 
@@ -151,7 +151,7 @@ func _take(eye: Transform3D, fov: float, old: bool) -> Image:
 		for g: Node in world.find_children("*", "GeometryInstance3D", true, false):
 			if (g as GeometryInstance3D).layers != 0 and _is_plant(g as GeometryInstance3D):
 				green[g] = (g as GeometryInstance3D).layers
-				(g as GeometryInstance3D).layers = 0
+				LiveLayers.put(g as GeometryInstance3D, 0)
 	var vp := SubViewport.new()
 	vp.size = TAKE
 	vp.world_3d = get_viewport().find_world_3d()

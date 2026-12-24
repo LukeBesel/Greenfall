@@ -57,7 +57,7 @@ func build(of: Dictionary) -> void:
 		piece.call()
 		await get_tree().process_frame
 	for g: Node in find_children("*", "GeometryInstance3D", true, false):
-		(g as GeometryInstance3D).layers = 1 << (LAYER - 1)
+		LiveLayers.put(g as GeometryInstance3D, 1 << (LAYER - 1))
 		(g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var inv: Transform3D = global_transform.affine_inverse()
 	for m: ShaderMaterial in _mats:
