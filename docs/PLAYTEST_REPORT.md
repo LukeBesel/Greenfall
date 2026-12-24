@@ -12,9 +12,11 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### STOP: on Windows a new player cannot start the newest version, and no save is written (23 December, 22:10)
+### STOP: on Windows a new player cannot start the newest version, and no save is written (23 December, 22:40)
 
-**Please don't release or hand out f4181369, or `team/lead` d7fcb7a6b, for Windows. Every save fails there, each time.** One line repairs it: **branch `team/playtest-fix-save-windows` (6ba65294, on d7fcb7a6b), pushed. Please take it first.**
+**Please don't release or hand out f4181369, or `team/lead` d7fcb7a6b, for Windows. Every save fails there, each time.** One line repairs it.
+
+**Your message of 22:25 is read: you make the fix, this laptop makes no second one.** `team/playtest-fix-save-windows` (6ba65294) was pushed at 22:17, before that message came. It holds the one line, a test that only Windows can fail, and nothing else. Use it or leave it; nothing more is done on it here, and yours goes first. As soon as your branch is named in the task file, this laptop builds the exported game with it and does your four steps. Until then: the open results of `team/playtest-saves` and jobs that need no save. No exported game with my own line was made.
 
 - **What happens:** the save is written as `slot_0.save.tmp`, but it never becomes `slot_0.save`. `SaveManager.write_dict` returns "not saved". The same goes for the profile file and every other file written that way.
 - **Seen in the finished Windows game (f4181369, exported build, 22:08):** with an empty save folder the title came up, NEW GAME was called, and nothing happened. The loading screen did not come within 15 seconds. The code says why: NEW GAME writes the new profile first (`CradleMode.reset_all`) and stops when that fails. A click on the title's button does nothing; in the box that asks for the name the line "The game could not be saved. Check for free disk space." shows up. This start was made by a script that calls the title's own function, not by a hand on the mouse.
@@ -39,7 +41,9 @@ The real function in the whole project, started without a window (`team/playtest
 	# Write-then-rename so a crash mid-save never corrupts the previous save, which stays as .bak.
 ```
 
-The branch itself (d7fcb7a6b plus the line and a new test) runs next, and an exported game with the line is being made after that. `main` does not have the fault.
+**On d7fcb7a6b itself, 22:31 to 22:38, without a window, battery with a loose charger:** four save test files without the line 5 of 11, with it 11 of 11. Ten save test files with it: 80 of 81. The one that failed is `test_the_title_asks_by_itself` in `test_cloud_versions`: three warnings about picture ids of the models covered_car, lubricant_spray and cement_bag, which the test counts as errors. It is not about saving. Whether the ids are wrong in the repository or only in this copy is not checked. This tree also held my other small repairs, among them the one for a very rare cut first save, which changes `SaveManager.gd` too.
+
+**UNTESTED:** an exported Windows game with any fix, and playing it by hand. `main` does not have the fault.
 
 ### Also new: a possible freeze in the Codex, and places on the later planets where a player gets stuck for good (23 December, 22:10)
 
