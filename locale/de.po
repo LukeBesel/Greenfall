@@ -5220,11 +5220,11 @@ msgstr "Oder putz weiter. Deine Teams gehen dorthin, wo noch Müll liegt."
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr "%s gilt vorerst als zu %d %% sauber. Für den Rest brauchst du %s von %s. Müll, den du räumst, zählt später trotzdem."
 
-#: story/goals.gd:113 story/objectives.gd:538
+#: story/goals.gd:116 story/objectives.gd:538
 msgid "Clean Verdance to %d%%"
 msgstr "Säubere Verdance zu %d %%"
 
-#: story/goals.gd:113 story/objectives.gd:1444
+#: story/goals.gd:116 story/objectives.gd:1444
 msgid "Clean %d%% of base areas"
 msgstr "Säubere %d %% der Basisgebiete"
 

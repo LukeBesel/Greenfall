@@ -5021,11 +5021,11 @@ msgstr ""
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr ""
 
-#: story/goals.gd:113 story/objectives.gd:538
+#: story/goals.gd:116 story/objectives.gd:538
 msgid "Clean Verdance to %d%%"
 msgstr ""
 
-#: story/goals.gd:113 story/objectives.gd:1444
+#: story/goals.gd:116 story/objectives.gd:1444
 msgid "Clean %d%% of base areas"
 msgstr ""
 
