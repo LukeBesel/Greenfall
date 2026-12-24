@@ -50,6 +50,12 @@ func test_a_stuck_loader_starts_the_game_again_once() -> void:
 	assert_string_contains(FileAccess.get_file_as_string(PATH), "\"--no-first-picture\" in OS.get_cmdline_user_args()", "the second one goes the plain way")
 
 
+func test_a_closed_window_is_noticed_with_its_message() -> void:
+	assert_false(FirstPicture.window_gone(), "a headless run has no window to lose")
+	var code := FileAccess.get_file_as_string(PATH).replace("\r", "")
+	assert_true(code.contains("force_process_and_drop_events()\n\tif window_gone():"), "at once: the watch must not start the game again")
+
+
 func test_only_a_players_window_stops_at_once() -> void:
 	var none := PackedStringArray()
 	assert_true(FirstPicture.quick_exit("windows", none, none, false))
