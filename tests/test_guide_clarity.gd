@@ -555,6 +555,25 @@ func test_full_chest_text_floats_once() -> void:
 	assert_true(o._float_full(at, "Your chest is full."))
 
 
+func test_full_chest_words_stop_once_bales_are_known() -> void:
+	var o: Objectives = _objectives(_world(), [])
+	var at := Node3D.new()
+	add_child_autofree(at)
+	var was: Variant = GameState.stats.get("cubes_made", 0)
+	GameState.stats["cubes_made"] = Objectives.BALES_LEARNT - 1
+	o._full_cue(at, "Your chest is full.", true)
+	assert_eq(o.full_floats, 1)
+	GameState.stats["cubes_made"] = Objectives.BALES_LEARNT
+	o._full_float_t = 0.0
+	o._full_cue(at, "Your chest is full.", true)
+	assert_eq(o.full_floats, 1, "no more words")
+	assert_gt(o._full_float_t, 0.0, "the sound keeps its gap")
+	o._full_float_t = 0.0
+	o._full_cue(at, "Your chest is full. Bring it to the bin.", false)
+	assert_eq(o.full_floats, 2, "where the bale key does not help, the words stay")
+	GameState.stats["cubes_made"] = was
+
+
 # --- A4: a far base's wake ---------------------------------------------------------------------------
 
 func test_wake_is_one_line_and_one_sound() -> void:

@@ -22,15 +22,16 @@ const ROLE_COL: Dictionary = {
 
 var state: int = -1
 var role: String = "clean"
-var _lamp: MeshInstance3D
-var _mat: StandardMaterial3D
+var _lamp: Sprite3D
 var _glyph: Label3D
 var _mark: Sprite3D  # the job's mark in the lamp's place, only with shapes on
 var _spray: CPUParticles3D
 var _t: float = 0.0
+var _size: float = 1.0  # the lamp's, as it pulses
 var tier: int = 0
 var _ranks: Node3D
-static var _mesh: SphereMesh
+static var _bulb_tex: ImageTexture
+const LAMP_M: float = 0.2  ## the lamp across, with its dark rim
 static var _pip_tex: ImageTexture
 const RANK_GAP: float = 0.17  # [v7look] metres between pips in the row
 const PIP_PX: float = 0.0048  # [v7look] a 32 px diamond is about 15 cm
@@ -90,17 +91,16 @@ static func pips_for(p_tier: int) -> int:
 func setup(p_role: String, height: float = 1.2, p_tier: int = 0) -> void:
 	role = p_role
 	position = Vector3(0, height, 0)
-	if _mesh == null:
-		_mesh = SphereMesh.new()
-		_mesh.radius = 0.11  # [v7look] was 0.085
-		_mesh.height = 0.22
-		_mesh.radial_segments = 10
-		_mesh.rings = 5
-	_mat = StandardMaterial3D.new()
-	_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_lamp = MeshInstance3D.new()
-	_lamp.mesh = _mesh
-	_lamp.material_override = _mat
+	# A painted round lamp that faces the camera, bright in the middle, with a dark rim. It was an unshaded ball
+	# of ten sides: beside the camera a flat disc with corners.
+	if _bulb_tex == null:
+		_bulb_tex = ImageTexture.create_from_image(_bulb_image(64))
+	_lamp = Sprite3D.new()
+	_lamp.name = "Lamp"
+	_lamp.texture = _bulb_tex
+	_lamp.pixel_size = LAMP_M / _bulb_tex.get_width()
+	_lamp.shaded = false
+	_lamp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	_lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_lamp.visibility_range_end = FAR_M
 	add_child(_lamp)
@@ -150,6 +150,22 @@ func set_tier(p_tier: int) -> void:
 		_ranks.add_child(sp)
 
 
+## The lamp's picture, in greys: the state's colour is multiplied onto it.
+static func _bulb_image(px: int) -> Image:
+	var img := Image.create(px, px, true, Image.FORMAT_RGBA8)
+	var c: float = (px - 1) * 0.5
+	for y: int in px:
+		for x: int in px:
+			var d: float = Vector2(x - c, y - c).length() / c
+			if d <= 0.8:
+				var v: float = lerpf(1.0, 0.5, smoothstep(0.35, 0.8, Vector2(x - c * 0.9, y - c * 0.85).length() / c))
+				img.set_pixel(x, y, Color(v, v, v))
+			elif d <= 1.0:
+				img.set_pixel(x, y, Color(0.09, 0.09, 0.1))
+	img.generate_mipmaps()
+	return img
+
+
 ## [v7look] A gold diamond with a dark rim on a clear square (the rank pip's picture).
 static func _diamond_image(px: int) -> Image:
 	var img := Image.create(px, px, false, Image.FORMAT_RGBA8)
@@ -172,13 +188,13 @@ func set_state(p_state: int) -> void:
 	_sync_look()
 	_glyph.text = str(lk[1])
 	_glyph.visible = str(lk[1]) != ""
-	_lamp.scale = Vector3.ONE
+	_size = 1.0
 
 
 ## The lamp's colour for the player's eyes, or the job's mark in its place.
 func _sync_look() -> void:
 	var c: Color = FxPalette.shown(look(state, role)[0])
-	_mat.albedo_color = c
+	_lamp.modulate = c
 	_glyph.modulate = c
 	var shapes: bool = Settings.show_shapes()
 	_lamp.visible = not shapes
@@ -244,15 +260,17 @@ func _process(delta: float) -> void:
 		var k: float = 0.5 + 0.5 * sin(_t * TAU * hz)
 		if state == CrewTalk.HELLO and Settings.calm_light():
 			k = 0.5  # no white flashing
-		_lamp.scale = Vector3.ONE * lerpf(0.75, 1.3, k)
+		_size = lerpf(0.85, 1.15, k)
 		if state == CrewTalk.HELLO:
-			_mat.albedo_color = Color(1, 1, 1).lerp(FxPalette.shown(role_color(role)), k)
+			_lamp.modulate = Color(1, 1, 1).lerp(FxPalette.shown(role_color(role)), k)
 	if _glyph.visible:
 		_glyph.position.y = 0.3 + 0.04 * sin(_t * 2.0)
 		if _mark != null and _mark.visible:
 			_glyph.position.y += MARK_UP + 0.05
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam and _lamp.visible and global_position.distance_squared_to(cam.global_position) < FAR_M * FAR_M:
+		_lamp.global_basis = cam.global_basis.orthonormalized() * _size  # not a billboard: that ignores the size
 	if _ranks != null:  # [v7look] the row faces the camera, turning about the robot's up
-		var cam: Camera3D = get_viewport().get_camera_3d()
 		if cam:
 			var up: Vector3 = global_basis.y.normalized()
 			var to: Vector3 = cam.global_position - _ranks.global_position

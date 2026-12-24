@@ -3906,6 +3906,22 @@ func _float_full(p: Node3D, line: String) -> bool:
 	return true
 
 
+## Whoever has pressed this many bales knows what a full chest wants: the words over Lumi came again every
+## few seconds for the whole game. The sound, the chest's own bar and the card still say it.
+const BALES_LEARNT: int = 12
+
+
+## The moment the chest fills: words over Lumi and a sound. press: the bale key empties it.
+func _full_cue(p: Node3D, line: String, press: bool) -> void:
+	if press and int(GameState.stats.get("cubes_made", 0)) >= BALES_LEARNT:
+		if _full_float_t > 0.0:
+			return
+		_full_float_t = FULL_FLOAT_GAP_S
+	elif not _float_full(p, line):
+		return
+	Audio.play("ding", 0.8, -8.0)
+
+
 # --- Dev ---------------------------------------------------------------------------------------
 
 func _dev_clean(frac: float) -> void:
@@ -4416,8 +4432,7 @@ func situation_hint(dt: float = 0.0) -> String:
 		else tr("Your chest is full. Bring it to the bin.")
 	if full and not _was_full:  # the moment it fills: say it over Lumi too, with a sound
 		_bale_nag_t = maxf(_bale_nag_t, 9.0)
-		if _float_full(p, full_line):
-			Audio.play("ding", 0.8, -8.0)
+		_full_cue(p, full_line, press)
 	_was_full = full
 	var far: bool = is_lost()
 	# A heavy scrap sighting beside the scale must not send a loaded

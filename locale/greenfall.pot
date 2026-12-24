@@ -840,7 +840,7 @@ msgstr ""
 msgid "Use {interact} at the west end of the bridge."
 msgstr ""
 
-#: planet/bellford/bellford.gd:341 story/objectives.gd:4689
+#: planet/bellford/bellford.gd:341 story/objectives.gd:4704
 msgid "Find Parts in trash on the west bank."
 msgstr ""
 
@@ -2573,8 +2573,8 @@ msgctxt "compass"
 msgid "N"
 msgstr ""
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4783
-#: story/objectives.gd:4855 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4798
+#: story/objectives.gd:4870 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr ""
 
@@ -5801,7 +5801,7 @@ msgid "Other planets"
 msgstr ""
 
 #: story/objectives.gd:606 story/objectives.gd:882 story/objectives.gd:1814
-#: story/objectives.gd:4536 ui/ark_bridge.gd:186 ui/ark_bridge.gd:299
+#: story/objectives.gd:4551 ui/ark_bridge.gd:186 ui/ark_bridge.gd:299
 msgid "Back to %s"
 msgstr ""
 
@@ -5872,7 +5872,7 @@ msgstr ""
 msgid "Reward: %s"
 msgstr ""
 
-#: story/objectives.gd:882 story/objectives.gd:4534
+#: story/objectives.gd:882 story/objectives.gd:4549
 msgid "Go to the rocket on the pad. Home is first on its list."
 msgstr ""
 
@@ -5910,7 +5910,7 @@ msgid "need %s"
 msgstr ""
 
 #: story/objectives.gd:1079 story/objectives.gd:1140 story/objectives.gd:1177
-#: story/objectives.gd:1833 story/objectives.gd:4363 story/survey_route.gd:203
+#: story/objectives.gd:1833 story/objectives.gd:4379 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:264 ui/objective_card.gd:565
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr ""
@@ -5920,7 +5920,7 @@ msgid "Your crew can clean and burn bales without you."
 msgstr ""
 
 #: story/objectives.gd:1101 story/objectives.gd:1230 story/objectives.gd:1299
-#: story/objectives.gd:4686 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4701 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can carry your bales too."
 msgstr ""
 
@@ -5934,7 +5934,7 @@ msgstr ""
 
 #: story/objectives.gd:1116 story/objectives.gd:1119 story/objectives.gd:1124
 #: story/objectives.gd:1142 story/objectives.gd:1181 story/objectives.gd:1267
-#: story/objectives.gd:4269 story/survey_route.gd:222 systems/glim/glim_guide.gd:248
+#: story/objectives.gd:4285 story/survey_route.gd:222 systems/glim/glim_guide.gd:248
 #: ui/objective_card.gd:467
 msgid "Clean new hexes for Parts."
 msgstr ""
@@ -5952,7 +5952,7 @@ msgstr ""
 msgid "Scoopie"
 msgstr ""
 
-#: story/objectives.gd:1179 story/objectives.gd:4267 systems/glim/glim_guide.gd:246
+#: story/objectives.gd:1179 story/objectives.gd:4283 systems/glim/glim_guide.gd:246
 msgid "Scoop up scrap metal for Parts."
 msgstr ""
 
@@ -5960,7 +5960,7 @@ msgstr ""
 msgid "Scoop metal for Parts. Burn bales for cubes."
 msgstr ""
 
-#: story/objectives.gd:1211 story/objectives.gd:4675
+#: story/objectives.gd:1211 story/objectives.gd:4690
 msgid "Keep cleaning."
 msgstr ""
 
@@ -5968,7 +5968,7 @@ msgstr ""
 msgid "The drive is covered. Help your crew clean the next hex."
 msgstr ""
 
-#: story/objectives.gd:1234 story/objectives.gd:4687
+#: story/objectives.gd:1234 story/objectives.gd:4702
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr ""
 
@@ -6062,7 +6062,7 @@ msgstr ""
 msgid "Press %s and choose Show me the way."
 msgstr ""
 
-#: story/objectives.gd:2887 story/objectives.gd:4453 story/objectives.gd:4500
+#: story/objectives.gd:2887 story/objectives.gd:4468 story/objectives.gd:4515
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr ""
 
@@ -6078,104 +6078,104 @@ msgstr ""
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3889 story/objectives.gd:4414 tools/walk_opening.gd:1399
+#: story/objectives.gd:3889 story/objectives.gd:4430 tools/walk_opening.gd:1399
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:4264
+#: story/objectives.gd:4280
 msgid "Scoop metal for Parts while the crew burns bales."
 msgstr ""
 
-#: story/objectives.gd:4369
+#: story/objectives.gd:4385
 msgid "Stack another bale or take this one to the scale."
 msgstr ""
 
-#: story/objectives.gd:4370 ui/settings_panel.gd:1276
+#: story/objectives.gd:4386 ui/settings_panel.gd:1276
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
-#: story/objectives.gd:4385
+#: story/objectives.gd:4401
 msgid "Build the trash bin first. Its scale takes your bales."
 msgstr ""
 
-#: story/objectives.gd:4387
+#: story/objectives.gd:4403
 msgid "Carry your bale onto the outpost scale."
 msgstr ""
 
-#: story/objectives.gd:4389 tools/walk_travel.gd:492
+#: story/objectives.gd:4405 tools/walk_travel.gd:492
 msgid "Carry your bale to the scale by this base's bin."
 msgstr ""
 
-#: story/objectives.gd:4392 story/objectives.gd:4468
+#: story/objectives.gd:4408 story/objectives.gd:4483
 msgid "Carry your bale on to %s. It has a scale."
 msgstr ""
 
-#: story/objectives.gd:4393
+#: story/objectives.gd:4409
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:4415
+#: story/objectives.gd:4431
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr ""
 
-#: story/objectives.gd:4416
+#: story/objectives.gd:4432
 msgid "Your chest is full. Bring it to the bin."
 msgstr ""
 
-#: story/objectives.gd:4452 story/objectives.gd:4486 story/objectives.gd:4499
+#: story/objectives.gd:4467 story/objectives.gd:4501 story/objectives.gd:4514
 msgid "Build the workbench on its marked spot first."
 msgstr ""
 
-#: story/objectives.gd:4464
+#: story/objectives.gd:4479
 msgid "Your chest is full. %s has a bin too."
 msgstr ""
 
-#: story/objectives.gd:4472
+#: story/objectives.gd:4487
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr ""
 
-#: story/objectives.gd:4472
+#: story/objectives.gd:4487
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:4525 ui/list_detail.gd:1182 ui/objective_card.gd:563
+#: story/objectives.gd:4540 ui/list_detail.gd:1182 ui/objective_card.gd:563
 #: ui/objective_card.gd:967
 msgid "Scoop electronics and metal to find Parts."
 msgstr ""
 
-#: story/objectives.gd:4537
+#: story/objectives.gd:4552
 msgid "Follow the amber marker home to the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:4545
+#: story/objectives.gd:4560
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr ""
 
-#: story/objectives.gd:4631
+#: story/objectives.gd:4646
 msgid "Fly to Garden Row"
 msgstr ""
 
-#: story/objectives.gd:4632
+#: story/objectives.gd:4647
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr ""
 
-#: story/objectives.gd:4642
+#: story/objectives.gd:4657
 msgid "Clean here or fly to %s to wake another base."
 msgstr ""
 
-#: story/objectives.gd:4805
+#: story/objectives.gd:4820
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr ""
 
-#: story/objectives.gd:4844
+#: story/objectives.gd:4859
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr ""
 
-#: story/objectives.gd:4848
+#: story/objectives.gd:4863
 msgid "Halfway, Lumi. I can still hear you."
 msgstr ""
 
-#: story/objectives.gd:4854 ui/rocket_picker.gd:198
+#: story/objectives.gd:4869 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr ""
 
