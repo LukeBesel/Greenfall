@@ -38,8 +38,10 @@ const MAX_SERVE_MS: int = 100
 const KEEP_FRAMES: int = 3
 const FILES: String = "res://data/first_files.json"
 const FILE_LINE: String = "res://systems/file_line.gd"
-## So long without one new object means the loader is stuck. The slowest laptop compiles everything in 80 s.
+## So long without objects coming or going means the loader is stuck, not slow.
 const STUCK_MS: int = 180000
+## _take_messages() alone makes and drops a few objects all the time: so many more or fewer mean progress.
+const STIR: int = 20
 const NOTHING: String = "res://data/nothing.tres"  # see _take_messages()
 const PIPELINE_FILE: String = "res://systems/pipeline_file.gd"
 
@@ -122,12 +124,12 @@ static func _load_all(paths: PackedStringArray) -> Array[Resource]:
 
 ## Notices that nothing loads any more. On a thread of its own: the main thread may be what waits.
 func _watch() -> void:
-	var objects: int = -1
+	var objects: int = -STIR * 2
 	var moved_ms: int = Time.get_ticks_msec()
 	while not _through:
 		OS.delay_msec(20)
 		var now: int = int(Performance.get_monitor(Performance.OBJECT_COUNT))
-		if now != objects:
+		if absi(now - objects) > STIR:
 			objects = now
 			moved_ms = Time.get_ticks_msec()
 		elif Time.get_ticks_msec() - moved_ms > STUCK_MS:
