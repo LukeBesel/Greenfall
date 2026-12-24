@@ -135,15 +135,26 @@ class CostRow extends HBoxContainer:
 	var settled := false  # Past payments remain legible even after the wallet runs low.
 	var show_missing: bool = false  # [g7] "35 need 35" said it twice; the line above the button says "Need 35 more cubes."
 	var _sig: String = ""
+	var _asked: Array = []  # set_cost's last arguments, to write the row again when the setting changes
 
 	func _init(p_px: float = 22.0, p_font: int = 20) -> void:
+		Settings.changed.connect(_on_settings)
 		px = p_px
 		font_size = p_font
 		add_theme_constant_override("separation", 6)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+	## Muted grey alone says "short": with shapes beside colours the row says what is missing.
+	func _says_missing() -> bool:
+		return show_missing or Settings.show_shapes()
+
+	func _on_settings() -> void:
+		if not _asked.is_empty():
+			callv("set_cost", _asked)
+
 	## A protected reserve raises the wallet threshold without raising the price.
 	func set_cost(cost: Dictionary, free_text: String = "", required: Dictionary = {}) -> void:
+		_asked = [cost, free_text, required]
 		var f: Dictionary = Currencies.fold(cost)
 		var thresholds := f if required.is_empty() else Currencies.fold(required)
 		var funded := {}
@@ -154,7 +165,7 @@ class CostRow extends HBoxContainer:
 				var due := float(thresholds.get(id, v))
 				funded[id] = settled or GameState.can_afford(id, BigNum.from_float(due))
 				var state := "ok" if funded[id] else "short"
-				if not funded[id] and show_missing:
+				if not funded[id] and _says_missing():
 					state = str(Currencies.missing(id, due))
 				bits.append("%s=%s:%s" % [id, str(v), state])
 		var sig: String = ",".join(bits) + "|" + free_text
@@ -181,7 +192,7 @@ class CostRow extends HBoxContainer:
 			l.add_theme_font_override("font", UITheme.face("semibold"))
 			l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			add_child(l)
-			if not ok and show_missing:  # [ui2] say what's missing, not just "red"
+			if not ok and _says_missing():  # [ui2] say what's missing, not just "red"
 				var ml: Label = UITheme.label(TranslationServer.translate("need %s") % Currencies.missing_text(id, float(thresholds.get(id, v))), maxi(font_size - 4, 12), Color(BenchKit.SHORT, 0.85))
 				ml.add_theme_constant_override("outline_size", 0)
 				ml.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -202,6 +213,7 @@ class Pips extends Control:
 	var meter: bool = false
 	const METER_W: float = 46.0
 	const METER_PX: int = 14
+	var _num_px: int = METER_PX  # the readout, at the player's Text size
 
 	func _init(p_total: int = 3, p_bars: bool = false, p_col: Color = UITheme.GOLD) -> void:
 		bars = p_bars
@@ -211,14 +223,16 @@ class Pips extends Control:
 		size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 	func set_counts(p_filled: int, p_total: int) -> void:
-		if p_filled == filled and p_total == total and custom_minimum_size.x > 0.0:
+		var px: int = ReadableUI.px(METER_PX)
+		if p_filled == filled and p_total == total and px == _num_px and custom_minimum_size.x > 0.0:
 			return
+		_num_px = px
 		filled = p_filled
 		total = maxi(p_total, 0)
 		var w: float = (pip * (2.2 if bars else 1.0) + 7.0) * total
 		if meter:
-			w = maxf(METER_W, ceilf(UITheme.face("medium").get_string_size(_count(), HORIZONTAL_ALIGNMENT_LEFT, -1, METER_PX).x))
-		custom_minimum_size = Vector2(maxf(w, 1.0), 26.0 if meter else pip + 4.0)
+			w = maxf(METER_W, ceilf(UITheme.face("medium").get_string_size(_count(), HORIZONTAL_ALIGNMENT_LEFT, -1, _num_px).x))
+		custom_minimum_size = Vector2(maxf(w, 1.0), 12.0 + _num_px if meter else pip + 4.0)
 		queue_redraw()
 
 	func _count() -> String:
@@ -226,8 +240,8 @@ class Pips extends Control:
 
 	func _draw() -> void:
 		if meter:
-			draw_string(UITheme.face("medium"), Vector2(0, 15.0), _count(), HORIZONTAL_ALIGNMENT_CENTER, size.x, METER_PX, col)
-			var track := Rect2(0.0, 21.0, size.x, 4.0)
+			draw_string(UITheme.face("medium"), Vector2(0, 1.0 + _num_px), _count(), HORIZONTAL_ALIGNMENT_CENTER, size.x, _num_px, col)
+			var track := Rect2(0.0, 7.0 + _num_px, size.x, 4.0)
 			draw_rect(track, Color(UITheme.ICE, 0.22))
 			if total > 0 and filled > 0:
 				draw_rect(Rect2(track.position, Vector2(size.x * clampf(float(filled) / float(total), 0.0, 1.0), 4.0)), UITheme.ICE)

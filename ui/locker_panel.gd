@@ -145,11 +145,11 @@ class _OverlayInput extends Node:
 		process_mode = Node.PROCESS_MODE_ALWAYS
 
 	func _unhandled_input(event: InputEvent) -> void:
-		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+		if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 			on_close.call()
 			get_viewport().set_input_as_handled()
-		elif not get_parent().has_meta("closing") and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):
-			on_tab.call(1 if event.is_action_pressed("ui_tab_next") else -1)
+		elif not get_parent().has_meta("closing") and (Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev")):
+			on_tab.call(1 if Settings.just_pressed(event, "ui_tab_next") else -1)
 			get_viewport().set_input_as_handled()
 
 

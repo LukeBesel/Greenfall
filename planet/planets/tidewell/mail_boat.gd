@@ -111,6 +111,21 @@ func board() -> void:
 	Audio.play("tw_mail_board")
 
 
+## With Lumi at the wheel: both to another place on the sea, looking along `fwd`, the view behind them.
+func carry(to: Vector3, fwd: Vector3) -> void:
+	if not aboard:
+		return
+	var up: Vector3 = to.normalized()
+	var look: Vector3 = fwd.slide(up).normalized()
+	lumi.place_on_sphere(to - look * STERN_M, look)
+	_good = lumi.global_position
+	_was = Vector3.ZERO
+	_push = 0.0
+	var cam: SphereCam = world.get("orbit").get("cam") as SphereCam
+	if cam != null:
+		cam.reset_frame(look)
+
+
 ## Lumi steps off onto the water beside the boat, which stays where it is.
 func leave(home: Node) -> void:
 	if not aboard:

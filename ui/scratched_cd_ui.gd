@@ -254,7 +254,7 @@ func _answer(what: String) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _ask.visible and event.is_action_pressed("ui_cancel"):
+	if _ask.visible and Settings.just_pressed(event, "ui_cancel"):
 		_answer("leave" if Tunes.case_full() else "keep")
 		get_viewport().set_input_as_handled()
 

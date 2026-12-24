@@ -745,6 +745,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _state == AIM:
 			var by: Vector2 = (event as InputEventMouseMotion).relative
 			_shift(Vector2(by.x, -by.y) * 0.011)
-	elif event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	elif event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or MouseClose.leaves(event):
 		close()
 	get_viewport().set_input_as_handled()

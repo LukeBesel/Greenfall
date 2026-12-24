@@ -61,7 +61,7 @@ func open_bridge() -> void:
 	GameState.inc_stat("ark_bridge_opened")
 	if _first:
 		_first.call_deferred("grab_focus")
-	Audio.play("whoosh", 0.8, -8.0)
+	Audio.play("whoosh", 0.8, -8.0, 0.04, "menu")
 
 
 func close_bridge() -> void:
@@ -404,7 +404,7 @@ func _launch_new() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+	if is_open and (Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel")):
 		close_bridge()
 		get_viewport().set_input_as_handled()
 

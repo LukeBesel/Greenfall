@@ -381,7 +381,7 @@ func _process(delta: float) -> void:
 			var cue: Callable = l.get("cue", Callable())
 			if cue.is_valid() and awake():
 				cue.call()
-			_cooldown = Subtitles.total_time(str(l["text"])) + 0.6  # [intro2] the line is fully read before the next
+			_cooldown = Subtitles.total_time(str(l["text"]), Subtitles.hold_now()) + 0.6  # [intro2] the line is fully read before the next
 	# Idle remark once per idle stretch.
 	if world and world.patch:
 		var idle: float = world.patch._idle_time

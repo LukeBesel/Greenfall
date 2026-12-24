@@ -81,11 +81,11 @@ func _gui_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if not _model or not _model.visible or not is_visible_in_tree():
 		return
-	var stick := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_X)
+	var stick := Input.get_axis("look_left", "look_right")
 	if absf(stick) > 0.2:
 		_manual = true
 		_angle += stick * delta * 2.4
-	var triggers := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_LEFT)
+	var triggers := Input.get_axis("photo_farther", "photo_closer")
 	if absf(triggers) > 0.15:
 		_zoom = clampf(_zoom + triggers * delta * 0.6, -0.16, 0.43)
 		_fit()

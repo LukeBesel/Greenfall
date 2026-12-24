@@ -87,6 +87,7 @@ const WARN_STALE_S: float = 45.0
 const SPEAKERS: Dictionary = {
 	"": {"tag": "", "tag_col": Color(1, 1, 1), "col": Color(0.95, 0.94, 0.9)},
 	"wren": {"tag": "WREN", "tag_col": TransmissionPanel.SIGNAL, "col": Color(0.93, 0.96, 1.0)},
+	"tv": {"tag": "TV", "tag_col": Color("#ffcf7a"), "col": Color(0.98, 0.96, 0.9)},
 	"glim": {"tag": "Juno", "tag_col": Color("#8af3ce"), "col": Color("#ecfff6")},
 }
 
@@ -317,10 +318,22 @@ static func beeps_for(speaker: String, first_chunk: bool) -> int:
 	return 1 if speaker in PACED_SPEAKERS and first_chunk else 0
 
 
-## Seconds a line (or chunk) stays fully visible.
-static func duration_for(text: String) -> float:
+## Seconds a line (or chunk) stays fully visible. `stay`: the player's own multiplier (hold_now).
+static func duration_for(text: String, stay: float = 1.0) -> float:
 	var p: String = plain(text)
-	return maxf(MIN_S, p.length() * (MS_PER_CHAR_CJK if _is_cjk(p) else MS_PER_CHAR) + BASE_S)
+	return maxf(MIN_S, p.length() * (MS_PER_CHAR_CJK if _is_cjk(p) else MS_PER_CHAR) + BASE_S) * stay
+
+
+## How much longer spoken lines stay now (Settings.subtitle_hold; unseen lines keep the usual time).
+static func hold_now() -> float:
+	return Settings.subtitle_hold if Settings.subtitles_enabled else 1.0
+
+
+## The time a film gives a line: what it planned, or more when the player's lines stay longer, so
+## they never pile up behind the picture.
+static func film_slot(text: String, planned: float) -> float:
+	var stay: float = hold_now()
+	return planned if stay <= 1.0 else maxf(planned, total_time(text, stay))
 
 
 ## [a11y] A chunk longer than one subtitle line on two balanced lines: the break goes at the space
@@ -438,10 +451,10 @@ static func _balance(parts: PackedStringArray) -> PackedStringArray:
 
 
 ## Total screen time of a queued line: every chunk's hold plus its fades and the gaps.
-static func total_time(text: String) -> float:
+static func total_time(text: String, stay: float = 1.0) -> float:
 	var t: float = 0.0
 	for c: String in chunks(text):
-		t += duration_for(c) + FADE_S * 2.0 + GAP_S
+		t += duration_for(c, stay) + FADE_S * 2.0 + GAP_S
 	return t
 
 
@@ -759,12 +772,14 @@ func queue_line(text: String, speaker: String = "", guide_id: String = "") -> vo
 	text = tr(text) if text != "" else text  # [l10n] raw data lines (formatted ones arrive translated)
 	if text.strip_edges() == "":
 		return
+	SaidLately.add(text, speaker)
 	var cs: PackedStringArray = chunks(text)
 	var items: Array[Dictionary] = []
 	for i: int in cs.size():
 		items.append({"text": cs[i], "speaker": speaker, "first": i == 0, "last": i == cs.size() - 1, "prio": 3, "t": _clock})
 		if not guide_id.is_empty():
 			items[i]["guide"] = guide_id
+	items[0]["line"] = text  # in full, to take it off the list of what was said if it is dropped
 	_enqueue(items)
 	var speech: int = 0
 	for q: Dictionary in _queue:
@@ -784,6 +799,7 @@ func queue_line(text: String, speaker: String = "", guide_id: String = "") -> vo
 				seen_first = true
 		if from < 0:
 			break
+		SaidLately.forget(str(_queue[from].get("line", "")))
 		_queue.remove_at(from)
 		speech -= 1
 		while from < _queue.size() and int(_queue[from]["prio"]) >= 3 and not bool(_queue[from].get("first", true)):
@@ -812,6 +828,9 @@ func on_read(speaker: String, receipt: Callable) -> bool:
 func dismiss_guide(id: String) -> void:
 	if id.is_empty():
 		return
+	for q: Dictionary in _queue:
+		if q.get("guide", "") == id and q.get("first", true):
+			SaidLately.forget(str(q.get("line", "")))
 	_queue = _queue.filter(func(q: Dictionary) -> bool: return q.get("guide", "") != id)
 	if _cur.get("guide", "") == id:
 		_beeps_left = 0
@@ -922,6 +941,34 @@ func show_now(text: String, speaker: String = "") -> void:
 	_pill.visible = false
 	if text != "":
 		queue_line(text, speaker)
+
+
+## A broadcast takes the bar: hands over what was being said and what waits, for give_back().
+func lend() -> Array[Dictionary]:
+	film_hold(true)
+	var kept: Array[Dictionary] = []
+	if _phase in [1, 2] and not _cur.is_empty():
+		kept.append(_cur.duplicate())
+	kept.append_array(_queue)
+	show_now("")
+	return kept
+
+
+## Speech that came while the bar was lent joins what waits: the broadcast's next caption clears the queue.
+func keep_speech(kept: Array[Dictionary], lent_to: String) -> void:
+	if _phase in [1, 2] and not _cur.is_empty() and str(_cur.get("speaker", "")) != lent_to:
+		kept.append(_cur.duplicate())
+	for q: Dictionary in _queue:
+		if int(q.get("prio", 3)) >= 3 and str(q.get("speaker", "")) != lent_to:
+			kept.append(q)
+
+
+func give_back(kept: Array[Dictionary]) -> void:
+	show_now("")
+	_queue.append_array(kept)
+	film_hold(false)
+	if not _queue.is_empty():
+		_next()
 
 
 ## [v6screens] The pill on screen (the layout audit measures it).
@@ -1047,7 +1094,7 @@ func _next() -> void:
 	_calm_drawn = false
 	_app_t = 0.0
 	_noise_t = 0.0
-	_hold = duration_for(_chars)
+	_hold = duration_for(_chars, Settings.subtitle_hold if toast else hold_now())
 	_phase = 1
 	_pt = 0.0
 	# Speech with subtitles switched off still runs its timing (cutscenes wait on it), unseen.
@@ -1194,21 +1241,22 @@ const RADIO_GAP := 36.0
 const RADIO_MAX := 450.0
 const RADIO_MIN := 338.0
 var _layout_width := -1.0
+var _layout_dock := -1.0  # the dock's width it was laid out beside
 var _cinema := false
 
 
 static func radio_width(canvas_w: float) -> float:
-	var lane := canvas_w * 0.5 - Hotbar.LEVEL_W * 0.5 - HudReadable.SAFE - RADIO_GAP
+	var lane := canvas_w * 0.5 - Hotbar.level_w() * 0.5 - HudReadable.SAFE - RADIO_GAP
 	if lane >= RADIO_MIN:
 		return minf(RADIO_MAX, lane)
 	return minf(RADIO_MAX, maxf(180.0, canvas_w * 0.5 - HudReadable.SAFE - 68.0))
 
 
 static func radio_origin(view: Vector2, panel: Vector2) -> Vector2:
-	var gap := view.x * 0.5 - Hotbar.LEVEL_W * 0.5 - HudReadable.SAFE - panel.x
+	var gap := view.x * 0.5 - Hotbar.level_w() * 0.5 - HudReadable.SAFE - panel.x
 	var y := view.y - HudReadable.SAFE - panel.y
 	if gap < RADIO_GAP - 1.0 or DisplayServer.is_touchscreen_available():
-		y = minf(112.0, y)
+		y = minf(HudReadable.SAFE + 88.0 * ReadableUI.drawn(), y)  # under the counter
 	return Vector2(HudReadable.SAFE, maxf(HudReadable.SAFE, y))
 
 
@@ -1217,8 +1265,9 @@ func _place(_delta: float) -> void:
 	if view.size.y <= 0.0:
 		return
 	var cinema := _is_low()
-	if _layout_width != view.size.x or cinema != _cinema:
+	if _layout_width != view.size.x or cinema != _cinema or _layout_dock != Hotbar.level_w():
 		_layout_width = view.size.x
+		_layout_dock = Hotbar.level_w()
 		_cinema = cinema
 		_fit_width()
 	var sz: Vector2 = _mc.get_combined_minimum_size()
@@ -1324,7 +1373,7 @@ func _process(delta: float) -> void:
 		if _beep_t <= 0.0:
 			_beeps_left -= 1
 			_beep_t = randf_range(0.07, 0.13)
-			Audio.play("blip", _beep_pitch * randf_range(0.95, 1.05), CHIRP_DB, 0.0)
+			Audio.play("speech", _beep_pitch * randf_range(0.95, 1.05), CHIRP_DB, 0.0)
 	if _phase in [1, 2, 3]:
 		_glitch(delta)
 	match _phase:

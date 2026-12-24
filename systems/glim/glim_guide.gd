@@ -5,6 +5,7 @@ extends RefCounted
 const CHECK_S := 0.35
 const SETTLE_S := 1.0
 const GAP_S := 11.0
+const AGAIN := "task_again"  # the bar's name for a task said again
 const DEPOT_WALK_M := 150.0  # further on, turning back is not worth it
 
 var _wait := 0.0
@@ -87,6 +88,52 @@ func tick(delta: float, world: Node) -> String:
 		said[topic] = true
 	GameState.flags["glim_guide"] = said
 	GameState.flags.erase("glim_hello")
+	_wait = GAP_S
+	return line
+
+
+## The task once more, also when it was said before: where the card sends Lumi first (the bin, the
+## scale), else Juno's own words for the step, else the card's.
+func task_again(ob: Objectives) -> Dictionary:
+	if not ob.situation_target().is_empty():
+		return {"text": ob.situation}
+	var d := ob.current()
+	if d.is_empty() or (not d.has("_ending") and ob.value_of(d) >= ob.target_of(d)):
+		return {}
+	var target := ob.step_target(d)
+	if target.get("fly_home", false):
+		return {"text": tr("Let's fly back to the workbench at home.")}
+	var cue := task_cue(d, target, ob)
+	if not str(cue.get("text", "")).strip_edges().is_empty():
+		return cue
+	var card := Objectives.texts(d)
+	return {"text": card[1] if not card[1].strip_edges().is_empty() else card[0]}
+
+
+## Says it on the bar and returns the line. `lost`: nobody asked, so it waits for a quiet bar ("" until
+## then) and names the way to ask.
+func say_again(world: Node, lost: bool = false) -> String:
+	var bar := Subtitles.current
+	var ob := world.get("objectives") as Objectives if world else null
+	if ob == null or not is_instance_valid(bar):
+		return ""
+	if lost:
+		var wren := world.get("wren") as Wren
+		if not bar.guide_ready() or ob._hold > 0.0 or ob.guide_off() or (wren and wren.queued() > 0):
+			return ""
+	var cue := task_again(ob)
+	var line := str(cue.get("text", "")).replace("\n", " ").strip_edges()
+	if line.is_empty():
+		return ""
+	if lost:
+		line = (line + " " + Objectives.ask_tip()).strip_edges()
+	bar.dismiss_guide(AGAIN)  # asked twice: the line starts over, it does not queue behind itself
+	bar.queue_line(line, "glim", AGAIN)
+	var said: Dictionary = GameState.flags.get("glim_guide", {})
+	for key: String in ["id", "topic"]:  # said now: the automatic cue need not follow
+		if cue.has(key):
+			said[str(cue[key])] = true
+	GameState.flags["glim_guide"] = said
 	_wait = GAP_S
 	return line
 

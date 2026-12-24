@@ -81,6 +81,7 @@ func start() -> void:
 	mask.shader = sh
 	rect.material = mask
 	_layer.add_child(rect)
+	MouseClose.add(_layer, tr("Close"), close)
 	cam.current = true
 	if DevHooks.has("shot"):  # dev: slow software renders capture the open eyepiece, not the iris
 		_open = 1.0
@@ -112,11 +113,16 @@ func close() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if StoryScene.screen_over(world):
 		return
-	if _t > 0.6 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel")):
+	if _t > 0.6 and (Settings.just_pressed(event, "interact") or Settings.just_pressed(event, "ui_cancel")):
 		close()
 		get_viewport().set_input_as_handled()
 	else:
 		StoryScene.swallow(get_viewport(), event)
+
+
+## The eyepiece zooms in slowly; with Reduced motion it is there from the start.
+static func fov_at(t: float, still: bool) -> float:
+	return FOV_TO if still else lerpf(FOV_FROM, FOV_TO, smoothstep(0.0, 2.2, t))
 
 
 func _process(delta: float) -> void:
@@ -130,7 +136,7 @@ func _process(delta: float) -> void:
 		_closing = true
 	_open = move_toward(_open, 0.0 if _closing else 1.0, delta / 0.6)
 	var e: float = _open * _open * (3.0 - 2.0 * _open)
-	cam.fov = lerpf(FOV_FROM, FOV_TO, smoothstep(0.0, 2.2, _t))
+	cam.fov = fov_at(_t, Settings.reduced_motion)
 	var vs: Vector2 = get_viewport().get_visible_rect().size
 	mask.set_shader_parameter("open", e)
 	mask.set_shader_parameter("aspect", vs.x / maxf(vs.y, 1.0))

@@ -615,6 +615,14 @@
   "pt_BR": "%s   girar o guincho",
   "zh_CN": "%s   转动绞盘"
  },
+ "%s  Skip": {
+  "de": "%s  Überspringen",
+  "es": "%s  Saltar",
+  "fr": "%s  Passer",
+  "ja": "%s  スキップ",
+  "pt_BR": "%s  Pular",
+  "zh_CN": "%s  跳过"
+ },
  "%s %d%% clean": {
   "de": "%s %d %% sauber",
   "es": "%s %d%% limpio",
@@ -639,6 +647,14 @@
   "pt_BR": "%s agora faz duas coisas: %s e também %s. Mude uma delas.",
   "zh_CN": "%s 现在有两个作用：%s和%s。请更改其中一个。"
  },
+ "%s is already %s there. Choose another one.": {
+  "de": "%s ist dort schon mit „%s“ belegt. Wähle etwas anderes.",
+  "es": "%s ya se usa ahí para %s. Elige otro.",
+  "fr": "%s sert déjà à « %s » à cet endroit. Choisis autre chose.",
+  "ja": "%sはそこですでに「%s」に使われています。別のものを選んでください。",
+  "pt_BR": "%s já é usado ali para %s. Escolha outro.",
+  "zh_CN": "%s 在那里已用于“%s”。请另选一个。"
+ },
  "%s is awake. %s keeps cleaning after you leave.": {
   "de": "%s ist wach. %s räumt weiter auf, wenn du weiterziehst.",
   "es": "%s ha despertado. %s seguirá limpiando cuando te vayas.",
@@ -655,6 +671,14 @@
   "pt_BR": "%s está limpa, então seus robôs vão para %s. De agora em diante, as equipes que terminam vão para onde ainda há lixo.",
   "zh_CN": "%s已经干净，那里的机器人会前往%s。从现在起，完工的队伍会去还有垃圾的地方。"
  },
+ "%s is not used by %s any more.": {
+  "de": "%s ist nicht mehr mit „%s“ belegt.",
+  "es": "%s ya no se usa para %s.",
+  "fr": "%s ne sert plus à « %s ».",
+  "ja": "%sは「%s」に使われなくなりました。",
+  "pt_BR": "%s não é mais usado para %s.",
+  "zh_CN": "%s 不再用于“%s”。"
+ },
  "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help.": {
   "de": "%s steckt im Schlamm fest! Drücke {open_juno}, wähle „Roboter“ und geh zu „Hilfe“.",
   "es": "¡%s se atascó en el barro! Pulsa {open_juno}, elige Robots y ve a Ayuda.",
@@ -670,6 +694,22 @@
   "ja": "%sが砂にはまったよ！{open_juno}で「ロボット」を選んで「救助」まで歩こう。",
   "pt_BR": "%s ficou preso na areia! Aperte {open_juno}, escolha Robôs e vá até Ajuda.",
   "zh_CN": "%s陷进沙里了！按{open_juno}，选择“机器人”，走到“救援”标记处。"
+ },
+ "%s was used by %s, which is on %s now.": {
+  "de": "%s war mit „%s“ belegt. Dafür gilt jetzt %s.",
+  "es": "%s se usaba para %s, que ahora está en %s.",
+  "fr": "%s servait à « %s », qui passe maintenant sur %s.",
+  "ja": "%sは「%s」に使われていました。そちらは今、%sです。",
+  "pt_BR": "%s era usado para %s, que agora está em %s.",
+  "zh_CN": "%s 原来用于“%s”，后者现在改为 %s。"
+ },
+ "%s would be left without a button. Give it another one first.": {
+  "de": "„%s“ hätte dann keine Taste mehr. Gib der Aktion zuerst eine andere.",
+  "es": "%s se quedaría sin botón. Asígnale otro primero.",
+  "fr": "« %s » n'aurait plus de bouton. Donne-lui-en d'abord un autre.",
+  "ja": "「%s」のボタンがなくなります。先に別のボタンを割り当ててください。",
+  "pt_BR": "%s ficaria sem botão. Defina outro primeiro.",
+  "zh_CN": "“%s”会没有按键可用。请先给它设置另一个。"
  },
  "%s: now on %s.": {
   "de": "%s: jetzt auf %s.",
@@ -999,6 +1039,14 @@
   "pt_BR": "Uma luz no escritório",
   "zh_CN": "办公室里的灯光"
  },
+ "A little": {
+  "de": "Ein wenig",
+  "es": "Un poco",
+  "fr": "Un peu",
+  "ja": "少し",
+  "pt_BR": "Um pouco",
+  "zh_CN": "少许"
+ },
  "A little more green, Lumi. He's watching from the window.": {
   "de": "Noch ein bisschen mehr Grün, Lumi. Er schaut vom Fenster aus zu.",
   "es": "Un poco más de verde, Lumi. Él mira desde la ventana.",
@@ -1158,6 +1206,14 @@
   "ja": "A・ハドウ。カモメに苦情を言っていた人だ。次の小島に、その人の字があるよ。とても大きな字で。",
   "pt_BR": "A. Haddow. É o homem que reclamou das gaivotas. A próxima ilhota tem a letra dele, em tamanho bem grande.",
   "zh_CN": "A. 哈多。就是投诉海鸥的那个人。下一座小岛上有他的笔迹，字写得非常大。"
+ },
+ "Aa": {
+  "de": "Aa",
+  "es": "Aa",
+  "fr": "Aa",
+  "ja": "Aa",
+  "pt_BR": "Aa",
+  "zh_CN": "Aa"
  },
  "About": {
   "de": "Über das Spiel",
@@ -1807,6 +1863,22 @@
   "pt_BR": "O Corte do Vidro Negro. Ele brilha de muito longe.",
   "zh_CN": "黑玻璃矿坑。老远就能看见它发亮。"
  },
+ "Boost": {
+  "de": "Schub",
+  "es": "Turbo",
+  "fr": "Turbo",
+  "ja": "加速",
+  "pt_BR": "Turbo",
+  "zh_CN": "加速"
+ },
+ "Boost button": {
+  "de": "Schubtaste",
+  "es": "Botón de turbo",
+  "fr": "Bouton de turbo",
+  "ja": "加速ボタン",
+  "pt_BR": "Botão do turbo",
+  "zh_CN": "加速按键"
+ },
  "Boost the signal tower again": {
   "de": "Verstärke den Funkturm noch einmal",
   "es": "Potencia otra vez la torre de señal",
@@ -2279,6 +2351,14 @@
   "pt_BR": "Compre 15 melhorias",
   "zh_CN": "购买 15 项升级"
  },
+ "CD songs": {
+  "de": "CD-Lieder",
+  "es": "Canciones de los CD",
+  "fr": "Chansons des CD",
+  "ja": "CDの曲",
+  "pt_BR": "Músicas dos CDs",
+  "zh_CN": "CD 歌曲"
+ },
  "CDs are hidden at North Quay and the Ore Barge.": {
   "de": "CDs sind am Nordkai und beim Erzkahn versteckt.",
   "es": "Hay CD escondidos en el Muelle Norte y la Barcaza de Mineral.",
@@ -2319,6 +2399,46 @@
   "pt_BR": "Calmo: puxe",
   "zh_CN": "平静：拉"
  },
+ "Camera back to Lumi": {
+  "de": "Kamera zurück zu Lumi",
+  "es": "Volver la cámara a Lumi",
+  "fr": "Ramener la caméra à Lumi",
+  "ja": "カメラをLumiに戻す",
+  "pt_BR": "Voltar a câmera para Lumi",
+  "zh_CN": "镜头回到 Lumi"
+ },
+ "Camera down": {
+  "de": "Kamera runter",
+  "es": "Bajar cámara",
+  "fr": "Descendre la caméra",
+  "ja": "カメラを下へ",
+  "pt_BR": "Descer câmera",
+  "zh_CN": "镜头下移"
+ },
+ "Camera moves back on boost": {
+  "de": "Kamera-Abstand bei Schub",
+  "es": "La cámara se aleja con turbo",
+  "fr": "Recul de la caméra en turbo",
+  "ja": "加速でカメラが下がる",
+  "pt_BR": "A câmera se afasta no turbo",
+  "zh_CN": "加速时镜头拉远"
+ },
+ "Camera turns with Lumi": {
+  "de": "Kamera dreht sich mit Lumi",
+  "es": "La cámara gira con Lumi",
+  "fr": "La caméra tourne avec Lumi",
+  "ja": "カメラがLumiに合わせて回る",
+  "pt_BR": "A câmera gira com Lumi",
+  "zh_CN": "镜头随 Lumi 转动"
+ },
+ "Camera up": {
+  "de": "Kamera hoch",
+  "es": "Subir cámara",
+  "fr": "Monter la caméra",
+  "ja": "カメラを上へ",
+  "pt_BR": "Subir câmera",
+  "zh_CN": "镜头上移"
+ },
  "Camp Mast": {
   "de": "Lagermast",
   "es": "Mástil del campamento",
@@ -2358,6 +2478,14 @@
   "ja": "椅子の小島",
   "pt_BR": "Ilhota da Cadeira",
   "zh_CN": "椅子小岛"
+ },
+ "Change this robot's job": {
+  "de": "Aufgabe des Roboters ändern",
+  "es": "Cambiar la tarea de este robot",
+  "fr": "Changer la tâche du robot",
+  "ja": "このロボットの仕事を変える",
+  "pt_BR": "Mudar a tarefa deste robô",
+  "zh_CN": "更换这台机器人的工作"
  },
  "Channel 9, every hour on the hour. She never knew if anyone was listening. We are.": {
   "de": "Kanal 9, jede volle Stunde. Sie wusste nie, ob jemand zuhört. Wir hören zu.",
@@ -3423,6 +3551,14 @@
   "pt_BR": "Feche as válvulas da fábrica de conservas: %d / %d",
   "zh_CN": "关上罐头厂的阀门：%d / %d"
  },
+ "Closer": {
+  "de": "Näher heran",
+  "es": "Más cerca",
+  "fr": "Plus près",
+  "ja": "近づける",
+  "pt_BR": "Mais perto",
+  "zh_CN": "拉近"
+ },
  "Coilworks and Furnace Row are awake.": {
   "de": "Walzwerk und Ofengasse sind wach.",
   "es": "El Laminador y la Calle de los Hornos han despertado.",
@@ -3510,6 +3646,14 @@
   "ja": "Corranのリグ",
   "pt_BR": "A plataforma de Corran",
   "zh_CN": "Corran 的平台"
+ },
+ "Counter, goals, prompts and arrows during play. Menus stay as they are.": {
+  "de": "Zähler, Ziele, Hinweise und Pfeile im Spiel. Menüs bleiben, wie sie sind.",
+  "es": "Contador, metas, indicaciones y flechas durante el juego. Los menús no cambian.",
+  "fr": "Compteur, objectifs, indications et flèches en jeu. Les menus ne changent pas.",
+  "ja": "プレイ中のカウンター、目標、操作表示、矢印。メニューは変わりません。",
+  "pt_BR": "Contador, metas, indicações e setas durante o jogo. Os menus não mudam.",
+  "zh_CN": "游玩时的计数、目标、提示和箭头。菜单保持不变。"
  },
  "Cut the whale out of the nets": {
   "de": "Schneide den Wal aus den Netzen",
@@ -3719,6 +3863,14 @@
   "pt_BR": "Arraste um robô até um hexágono para enviá-lo",
   "zh_CN": "把机器人拖到六角格上，就能派它过去"
  },
+ "Drag to turn, wheel to zoom.": {
+  "de": "Ziehen zum Drehen, Mausrad zum Zoomen.",
+  "es": "Arrastra para girar, rueda para zoom.",
+  "fr": "Glisse pour tourner, molette pour zoomer.",
+  "ja": "ドラッグで回転、ホイールでズーム。",
+  "pt_BR": "Arraste para girar, roda para zoom.",
+  "zh_CN": "拖动旋转，滚轮缩放。"
+ },
  "Dredging rig": {
   "de": "Baggerplattform",
   "es": "Plataforma de dragado",
@@ -3855,6 +4007,22 @@
   "pt_BR": "Ganhe 50.000 Lingotes",
   "zh_CN": "赚到 50,000 铁锭"
  },
+ "Easier": {
+  "de": "Leichter",
+  "es": "Más fáciles",
+  "fr": "Plus faciles",
+  "ja": "やさしい",
+  "pt_BR": "Mais fáceis",
+  "zh_CN": "更简单"
+ },
+ "Easier, can be skipped": {
+  "de": "Leichter, überspringbar",
+  "es": "Más fáciles, se pueden saltar",
+  "fr": "Plus faciles, facultatives",
+  "ja": "やさしい、スキップ可",
+  "pt_BR": "Mais fáceis, dá para pular",
+  "zh_CN": "更简单，可跳过"
+ },
  "Edwin Marsh kept the books in the head office. He left some things behind.": {
   "de": "Edwin Marsh hat in der Zentrale die Bücher geführt. Er hat ein paar Sachen zurückgelassen.",
   "es": "Edwin Marsh llevaba las cuentas en la oficina central. Dejó algunas cosas aquí.",
@@ -3918,6 +4086,14 @@
   "ja": "八つの鉢、どれも育っている。上にいる誰かが、それを書きとめたよ。",
   "pt_BR": "Oito vasos, todos crescendo. Alguém lá em cima anotou isso.",
   "zh_CN": "八个花盆，都在生长。上面有人把这记了下来。"
+ },
+ "Erase": {
+  "de": "Löschen",
+  "es": "Borrar",
+  "fr": "Effacer",
+  "ja": "消す",
+  "pt_BR": "Apagar",
+  "zh_CN": "删除"
  },
  "Every base needs hands of its own.": {
   "de": "Jede Basis braucht eigene Helfer.",
@@ -4095,6 +4271,14 @@
   "pt_BR": "Tudo o que você ouve.",
   "zh_CN": "你听到的所有声音。"
  },
+ "Farther away": {
+  "de": "Weiter weg",
+  "es": "Más lejos",
+  "fr": "Plus loin",
+  "ja": "遠ざける",
+  "pt_BR": "Mais longe",
+  "zh_CN": "拉远"
+ },
  "Ferry Cut": {
   "de": "Fährkanal",
   "es": "Canal del Transbordador",
@@ -4150,6 +4334,14 @@
   "ja": "このロボットを減らす。0にすると作りません。",
   "pt_BR": "Menos robôs deste tipo. Com 0, ele é pulado.",
   "zh_CN": "少造这种机器人。设为 0 则跳过。"
+ },
+ "Fewer robots": {
+  "de": "Weniger Roboter",
+  "es": "Menos robots",
+  "fr": "Moins de robots",
+  "ja": "ロボットを減らす",
+  "pt_BR": "Menos robôs",
+  "zh_CN": "减少机器人"
  },
  "Fifteen robots": {
   "de": "Fünfzehn Roboter",
@@ -4439,6 +4631,14 @@
   "pt_BR": "Encontre duas das coisas do Sam",
   "zh_CN": "找到萨姆的两件东西"
  },
+ "Finish": {
+  "de": "Erledigen",
+  "es": "Terminar",
+  "fr": "Terminer",
+  "ja": "終わらせる",
+  "pt_BR": "Terminar",
+  "zh_CN": "完成"
+ },
  "Finish 5 research projects": {
   "de": "Schließ 5 Forschungsprojekte ab",
   "es": "Termina 5 proyectos de investigación",
@@ -4454,6 +4654,22 @@
   "ja": "研究を8件完了する",
   "pt_BR": "Conclua oito projetos de pesquisa",
   "zh_CN": "完成 8 个研究项目"
+ },
+ "Finish it": {
+  "de": "Erledigen",
+  "es": "Terminarlo",
+  "fr": "Terminer",
+  "ja": "終わらせる",
+  "pt_BR": "Terminar isto",
+  "zh_CN": "完成它"
+ },
+ "Finish this for me": {
+  "de": "Erledige das für mich",
+  "es": "Termina esto por mí",
+  "fr": "Termine ça pour moi",
+  "ja": "代わりに終わらせて",
+  "pt_BR": "Termine isto por mim",
+  "zh_CN": "帮我完成"
  },
  "Finish three research projects": {
   "de": "Schließe drei Forschungsprojekte ab",
@@ -4679,6 +4895,14 @@
   "pt_BR": "Neblina que nem mingau. Vi a lanterna uma vez, bem atrás do poste vermelho e branco com a bola em cima. Não o todo vermelho. Jonna",
   "zh_CN": "雾浓得像粥。看见它的灯一次，就在顶上有圆球的红白杆正后面。不是那根全红的。约娜"
  },
+ "Follow the amber marker.": {
+  "de": "Folge der gelben Markierung.",
+  "es": "Sigue el marcador ámbar.",
+  "fr": "Suis le repère orange.",
+  "ja": "オレンジ色のマーカーをたどろう。",
+  "pt_BR": "Siga o marcador âmbar.",
+  "zh_CN": "跟着琥珀色标记走。"
+ },
  "Follow the big pipes to Stillwater Towers.": {
   "de": "Folge den großen Rohren zu den Stillwassertürmen.",
   "es": "Sigue las tuberías grandes hasta las Torres de Aguas Quietas.",
@@ -4887,6 +5111,14 @@
   "pt_BR": "Estrutura consertada. O fabricador de robôs (bancada, Base) cria novos robôs.",
   "zh_CN": "机架修复完毕。机器人制造机（工作台“基地”分类）会造新机器人。"
  },
+ "Free camera": {
+  "de": "Freie Kamera",
+  "es": "Cámara libre",
+  "fr": "Caméra libre",
+  "ja": "フリーカメラ",
+  "pt_BR": "Câmera livre",
+  "zh_CN": "自由镜头"
+ },
  "Friday.\n\nThe Corran men hung their old nets in the water because it was cheaper than taking them home. Miss Oda wrote them a letter. Then she wrote another one.\n\nWe think the whale should know which way is out, so we want to paint arrows on the bells. Miss Oda says whales can't read.\n\nWhales seen: a tail!!!\nWhales heard: one. It sounded sad.": {
   "de": "Freitag.\n\nDie Corran-Männer haben ihre alten Netze ins Wasser gehängt, weil das billiger war, als sie mit nach Hause zu nehmen. Frau Oda hat ihnen einen Brief geschrieben. Dann hat sie noch einen geschrieben.\n\nWir finden, der Wal soll wissen, wo es rausgeht. Darum wollen wir Pfeile auf die Glocken malen. Frau Oda sagt, Wale können nicht lesen.\n\nWale gesehen: eine Schwanzflosse!!!\nWale gehört: einen. Er klang traurig.",
   "es": "Viernes.\n\nLos hombres de Corran colgaron sus redes viejas en el agua porque era más barato que llevárselas a casa. La señorita Oda les escribió una carta. Luego les escribió otra.\n\nCreemos que la ballena tiene que saber por dónde se sale, así que queremos pintar flechas en las campanas. La señorita Oda dice que las ballenas no saben leer.\n\nBallenas vistas: ¡¡¡una cola!!!\nBallenas oídas: una. Sonaba triste.",
@@ -4927,6 +5159,14 @@
   "pt_BR": "Combustível",
   "zh_CN": "燃料"
  },
+ "Full jump with a tap": {
+  "de": "Voller Sprung per Antippen",
+  "es": "Salto completo con un toque",
+  "fr": "Saut complet d'un seul appui",
+  "ja": "軽く押して最大ジャンプ",
+  "pt_BR": "Pulo completo com um toque",
+  "zh_CN": "轻按跳到最高"
+ },
  "Furnace Row is next. That's where the workers lived.": {
   "de": "Als Nächstes die Ofengasse. Dort wohnten die Arbeiter.",
   "es": "Ahora, la Calle de los Hornos. Allí vivían los trabajadores.",
@@ -4942,6 +5182,14 @@
   "ja": "もっと沖へ",
   "pt_BR": "Mais para longe",
   "zh_CN": "更远的海上"
+ },
+ "Gently": {
+  "de": "Sanft",
+  "es": "Suave",
+  "fr": "Doucement",
+  "ja": "ゆるやか",
+  "pt_BR": "Suave",
+  "zh_CN": "轻柔"
  },
  "Gently now, OH-3. The palms have never been on a truck before.": {
   "de": "Schön vorsichtig, OH-3. Die Palmen sind noch nie Laster gefahren.",
@@ -5079,6 +5327,14 @@
   "pt_BR": "Aumente a equipe para quinze robôs",
   "zh_CN": "把队伍扩充到十五台机器人"
  },
+ "Guide": {
+  "de": "Führung",
+  "es": "Guía",
+  "fr": "Guidage",
+  "ja": "ガイド",
+  "pt_BR": "Guia",
+  "zh_CN": "引导"
+ },
  "Gull Head": {
   "de": "Möwenkopf",
   "es": "Cabeza de Gaviota",
@@ -5086,6 +5342,14 @@
   "ja": "カモメ岬",
   "pt_BR": "Cabeça de Gaivota",
   "zh_CN": "鸥头角"
+ },
+ "HUD size": {
+  "de": "HUD-Größe",
+  "es": "Tamaño del HUD",
+  "fr": "Taille de l'ATH",
+  "ja": "HUDの大きさ",
+  "pt_BR": "Tamanho do HUD",
+  "zh_CN": "HUD 大小"
  },
  "Half of Anvil is clean. Wake the last old works, Lumi, and the counting can stop.": {
   "de": "Halb Anvil ist sauber. Weck die letzten alten Werke, Lumi, dann kann das Zählen aufhören.",
@@ -5295,6 +5559,22 @@
   "pt_BR": "Ocultar",
   "zh_CN": "隐藏"
  },
+ "Hide everything": {
+  "de": "Alles ausblenden",
+  "es": "Ocultar todo",
+  "fr": "Tout masquer",
+  "ja": "すべて隠す",
+  "pt_BR": "Ocultar tudo",
+  "zh_CN": "全部隐藏"
+ },
+ "Hide or show the panel": {
+  "de": "Panel aus- oder einblenden",
+  "es": "Ocultar o mostrar el panel",
+  "fr": "Masquer/afficher le panneau",
+  "ja": "パネルを隠す・表示",
+  "pt_BR": "Ocultar ou mostrar o painel",
+  "zh_CN": "隐藏或显示面板"
+ },
  "His dust goggles are under the trash at Spring Terraces.": {
   "de": "Seine Staubbrille liegt unter dem Müll an den Quellterrassen.",
   "es": "Sus gafas antipolvo están bajo la basura en las Terrazas del Manantial.",
@@ -5319,6 +5599,14 @@
   "pt_BR": "A plaqueta de turno dele está debaixo do lixo na Roda Caída.",
   "zh_CN": "他的下井牌在倒下的巨轮那里，埋在垃圾下面。"
  },
+ "Hold %s to cancel.": {
+  "de": "Halte %s gedrückt, um abzubrechen.",
+  "es": "Mantén %s para cancelar.",
+  "fr": "Maintiens %s pour annuler.",
+  "ja": "%s長押しでキャンセル。",
+  "pt_BR": "Segure %s para cancelar.",
+  "zh_CN": "按住 %s 取消。"
+ },
  "Hold %s to toss scrap  ·  %d/%d": {
   "de": "Halte %s gedrückt, um Müll zu werfen  ·  %d/%d",
   "es": "Mantén pulsado %s para lanzar basura  ·  %d/%d",
@@ -5326,6 +5614,14 @@
   "ja": "%s長押しでゴミを投げる  ·  %d/%d",
   "pt_BR": "Segure %s para jogar lixo  ·  %d/%d",
   "zh_CN": "按住 %s 扔垃圾  ·  %d/%d"
+ },
+ "Hold or tap": {
+  "de": "Halten oder tippen",
+  "es": "Mantener o pulsar",
+  "fr": "Maintenir ou appuyer",
+  "ja": "長押しか軽く押すか",
+  "pt_BR": "Segurar ou tocar",
+  "zh_CN": "按住或轻按"
  },
  "Holds %s": {
   "de": "Fasst %s",
@@ -5503,6 +5799,30 @@
   "pt_BR": "Gelo para o foguete",
   "zh_CN": "给火箭的冰"
  },
+ "Important sounds as words, with the side they come from.": {
+  "de": "Wichtige Geräusche als Text, mit der Seite, von der sie kommen.",
+  "es": "Los sonidos importantes en palabras, con el lado del que vienen.",
+  "fr": "Les sons importants en mots, avec le côté d'où ils viennent.",
+  "ja": "大切な音を、聞こえてくる方向と一緒に文字で表示します。",
+  "pt_BR": "Os sons importantes em palavras, com o lado de onde vêm.",
+  "zh_CN": "用文字显示重要的声音，以及声音来自哪一边。"
+ },
+ "In menus": {
+  "de": "In Menüs",
+  "es": "En los menús",
+  "fr": "Dans les menus",
+  "ja": "メニュー中",
+  "pt_BR": "Nos menus",
+  "zh_CN": "菜单中"
+ },
+ "In play": {
+  "de": "Im Spiel",
+  "es": "En el juego",
+  "fr": "En jeu",
+  "ja": "プレイ中",
+  "pt_BR": "No jogo",
+  "zh_CN": "游玩中"
+ },
  "Inside the kettle": {
   "de": "Im Kessel",
   "es": "Dentro de la tetera",
@@ -5510,6 +5830,14 @@
   "ja": "やかんの中",
   "pt_BR": "Dentro da chaleira",
   "zh_CN": "水壶里"
+ },
+ "Invert look X": {
+  "de": "Blick X umkehren",
+  "es": "Invertir eje X",
+  "fr": "Inverser l'axe X",
+  "ja": "視点の左右を反転",
+  "pt_BR": "Inverter eixo X",
+  "zh_CN": "反转 X 轴视角"
  },
  "Islanders kept music at every quay. Look round the bases you have visited.": {
   "de": "Die Inselleute hatten an jedem Kai Musik. Sieh dich an den Basen um, die du schon besucht hast.",
@@ -5542,6 +5870,14 @@
   "ja": "きみの居場所が聞こえていない。そばに戻ろう。",
   "pt_BR": "Ela não consegue ouvir onde você está. Volte para perto dela.",
   "zh_CN": "它听不见你在哪里。回到它身边去。"
+ },
+ "It counts as done, and you keep every reward.": {
+  "de": "Es zählt als erledigt, und du behältst jede Belohnung.",
+  "es": "Cuenta como hecho y conservas todas las recompensas.",
+  "fr": "Ça compte comme terminé, et tu gardes toutes les récompenses.",
+  "ja": "完了したことになり、報酬はすべてもらえます。",
+  "pt_BR": "Conta como feito, e você mantém todas as recompensas.",
+  "zh_CN": "这会算作完成，所有奖励都会保留。"
  },
  "It drags the nets on. Stay beside it.": {
   "de": "Er schleppt die Netze weiter. Bleib neben ihm.",
@@ -5783,6 +6119,30 @@
   "pt_BR": "Juno escaneia sozinho. Cada nível faz isso com mais frequência.",
   "zh_CN": "Juno 会自己扫描。等级越高，扫描越频繁。"
  },
+ "Juno: next tab": {
+  "de": "Juno: nächster Tab",
+  "es": "Juno: pestaña siguiente",
+  "fr": "Juno : onglet suivant",
+  "ja": "Juno: 次のタブ",
+  "pt_BR": "Juno: próxima aba",
+  "zh_CN": "Juno：下一个页签"
+ },
+ "Juno: previous tab": {
+  "de": "Juno: vorheriger Tab",
+  "es": "Juno: pestaña anterior",
+  "fr": "Juno : onglet précédent",
+  "ja": "Juno: 前のタブ",
+  "pt_BR": "Juno: aba anterior",
+  "zh_CN": "Juno：上一个页签"
+ },
+ "Keep an animal in the circle to log it.": {
+  "de": "Halte ein Tier im Kreis, um es zu erfassen.",
+  "es": "Mantén un animal en el círculo para registrarlo.",
+  "fr": "Garde un animal dans le cercle pour le noter.",
+  "ja": "動物を円の中にとらえ続けると記録できる。",
+  "pt_BR": "Mantenha um animal no círculo para registrá-lo.",
+  "zh_CN": "把动物保持在圆圈里即可记录。"
+ },
  "Keep this version": {
   "de": "Diese Version behalten",
   "es": "Conservar esta versión",
@@ -5951,6 +6311,14 @@
   "pt_BR": "Deixar em casa",
   "zh_CN": "留在家里"
  },
+ "Leaves it without a key and a button.": {
+  "de": "Danach ist weder eine Taste noch ein Knopf belegt.",
+  "es": "Lo deja sin tecla y sin botón.",
+  "fr": "Laisse l'action sans touche ni bouton.",
+  "ja": "キーもボタンも割り当てなしにします。",
+  "pt_BR": "Deixa sem tecla e sem botão.",
+  "zh_CN": "清除后，它将没有按键和按钮。"
+ },
  "Left click": {
   "de": "Linksklick",
   "es": "Clic izquierdo",
@@ -5958,6 +6326,38 @@
   "ja": "左クリック",
   "pt_BR": "Clique esquerdo",
   "zh_CN": "左键"
+ },
+ "Left click: place or pick up   Wheel: item   Middle click: rotate   Right click: done": {
+  "de": "Linksklick: platzieren oder aufheben   Rad: Objekt   Mittelklick: drehen   Rechtsklick: fertig",
+  "es": "Clic izquierdo: colocar o recoger   Rueda: objeto   Clic central: girar   Clic derecho: listo",
+  "fr": "Clic gauche : placer ou ramasser   Molette : objet   Clic milieu : tourner   Clic droit : terminé",
+  "ja": "左クリック：置く・持ち上げる   ホイール：アイテム   中クリック：回す   右クリック：完了",
+  "pt_BR": "Clique esquerdo: colocar ou pegar   Roda: item   Clique do meio: girar   Clique direito: pronto",
+  "zh_CN": "左键：放置或拿起   滚轮：物品   中键：旋转   右键：完成"
+ },
+ "Left stick to turn  ·  %s and %s to zoom": {
+  "de": "Linker Stick: drehen  ·  %s und %s: zoomen",
+  "es": "Stick izquierdo: girar  ·  %s y %s: zoom",
+  "fr": "Stick gauche : tourner  ·  %s et %s : zoom",
+  "ja": "左スティックで回転  ·  %sと%sでズーム",
+  "pt_BR": "Analógico esquerdo: girar  ·  %s e %s: zoom",
+  "zh_CN": "左摇杆旋转  ·  %s 和 %s 缩放"
+ },
+ "Left stick: turn and zoom.": {
+  "de": "Linker Stick: drehen und zoomen.",
+  "es": "Stick izquierdo: girar y zoom.",
+  "fr": "Stick gauche : tourner et zoomer.",
+  "ja": "左スティック：回転とズーム。",
+  "pt_BR": "Analógico esquerdo: girar e zoom.",
+  "zh_CN": "左摇杆：旋转和缩放。"
+ },
+ "Less flashing": {
+  "de": "Weniger Aufblitzen",
+  "es": "Menos destellos",
+  "fr": "Moins de flashs",
+  "ja": "点滅を減らす",
+  "pt_BR": "Menos clarões",
+  "zh_CN": "减少闪烁"
  },
  "Let's give Cinder Gate a crew. Then we find who kept that light on.": {
   "de": "Geben wir dem Schlackentor ein Team. Dann finden wir heraus, wer das Licht angelassen hat.",
@@ -6143,6 +6543,14 @@
   "pt_BR": "Ilumine a estrada até a Roda Caída",
   "zh_CN": "点亮通往倒下的巨轮的路"
  },
+ "Lights and beams stay steady. Reduced motion includes this.": {
+  "de": "Lichter und Strahlen bleiben ruhig. In „Weniger Bewegung“ enthalten.",
+  "es": "Las luces y los rayos se mantienen fijos. Movimiento reducido ya lo incluye.",
+  "fr": "Les lumières et les rayons restent stables. Inclus dans « Mouvements réduits ».",
+  "ja": "光やビームが点滅しなくなります。「動きを減らす」をオンにしても同じです。",
+  "pt_BR": "As luzes e os feixes ficam estáveis. Movimento reduzido já inclui isso.",
+  "zh_CN": "灯光和光束保持稳定。“减少动态效果”已包含此项。"
+ },
  "Likely goes to %s": {
   "de": "Ziel vermutlich: %s",
   "es": "Destino probable: %s",
@@ -6174,6 +6582,14 @@
   "ja": "耳をすまそう。",
   "pt_BR": "Escute.",
   "zh_CN": "听。"
+ },
+ "Listening": {
+  "de": "Hören",
+  "es": "Escucha",
+  "fr": "Écoute",
+  "ja": "聞こえ方",
+  "pt_BR": "Audição",
+  "zh_CN": "听觉"
  },
  "Load 42": {
   "de": "Ladung 42",
@@ -6255,6 +6671,14 @@
   "pt_BR": "Pescoço Longo",
   "zh_CN": "长颈角"
  },
+ "Longer": {
+  "de": "Länger",
+  "es": "Más larga",
+  "fr": "Plus long",
+  "ja": "長め",
+  "pt_BR": "Mais longa",
+  "zh_CN": "更长"
+ },
  "Look at the reef. Every light down there is something alive.": {
   "de": "Sieh dir das Riff an. Jedes Licht da unten ist etwas Lebendiges.",
   "es": "Mira el arrecife. Cada luz de ahí abajo es algo vivo.",
@@ -6270,6 +6694,14 @@
   "ja": "段々を見て、Lumi。鉱山が閉じてから、Ochreに初めて生えた緑だよ。",
   "pt_BR": "Olhe os terraços, Lumi. É o primeiro verde que cresce em Ochre desde que a mina fechou.",
   "zh_CN": "看那些台地，Lumi。这是矿场关闭以来 Ochre 长出的第一片绿色。"
+ },
+ "Look stick dead zone": {
+  "de": "Totzone des Blick-Sticks",
+  "es": "Zona muerta al mirar",
+  "fr": "Zone morte du stick de vue",
+  "ja": "視点スティックの遊び",
+  "pt_BR": "Zona morta ao olhar",
+  "zh_CN": "视角摇杆死区"
  },
  "Looping Tower": {
   "de": "Schlingenturm",
@@ -6391,6 +6823,14 @@
   "pt_BR": "Marigold?",
   "zh_CN": "金盏花号？"
  },
+ "Mark ground": {
+  "de": "Boden markieren",
+  "es": "Marcar terreno",
+  "fr": "Marquer le sol",
+  "ja": "地面に印を付ける",
+  "pt_BR": "Marcar terreno",
+  "zh_CN": "标记地面"
+ },
  "Mark the crossing": {
   "de": "Schnittpunkt markieren",
   "es": "Marca el cruce",
@@ -6479,6 +6919,14 @@
   "pt_BR": "Clique do meio",
   "zh_CN": "中键"
  },
+ "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else.": {
+  "de": "Mittelklick geht, Rechtsklick benutzt, Rad hoch springt, Rad runter öffnet eine Leiste mit allem anderen.",
+  "es": "El clic central camina, el clic derecho usa, la rueda arriba salta y la rueda abajo abre una barra con todo lo demás.",
+  "fr": "Clic milieu pour marcher, clic droit pour utiliser, molette haut pour sauter, molette bas pour ouvrir une barre avec tout le reste.",
+  "ja": "中クリックで歩く、右クリックで使う、ホイール上でジャンプ、ホイール下でほかの操作のバーを開きます。",
+  "pt_BR": "O clique do meio anda, o clique direito usa, a roda para cima pula e a roda para baixo abre uma barra com todo o resto.",
+  "zh_CN": "中键行走，右键使用，滚轮向上跳跃，滚轮向下打开包含其他操作的操作栏。"
+ },
  "Mix for every %d robots": {
   "de": "Mischung für je %d Roboter",
   "es": "Mezcla por cada %d robots",
@@ -6503,6 +6951,14 @@
   "pt_BR": "Segunda-feira.\n\nHoje a gente pôs a nossa boia na água. Ela tem uma orelha embaixo. O Mats diz que boia não tem orelha. Esta tem, foi a gente que fez.\n\nBaleias vistas: nenhuma.\nBaleias ouvidas: uma! Ou era o Mats.\n\nSegundo ano, escola do Cais Norte",
   "zh_CN": "星期一。\n\n今天我们把浮标放进了水里。它下面有一只耳朵。马茨说浮标没有耳朵。这个就有，是我们自己做的。\n\n看见的鲸鱼：没有。\n听见的鲸鱼：一头！也可能是马茨。\n\n北码头学校二年级"
  },
+ "Mono sound": {
+  "de": "Mono-Ton",
+  "es": "Sonido mono",
+  "fr": "Son mono",
+  "ja": "モノラル音声",
+  "pt_BR": "Som mono",
+  "zh_CN": "单声道"
+ },
  "More bases need supplies. Fit Mk II Glide at the workbench.": {
   "de": "Mehr Basen brauchen Nachschub. Bau an der Werkbank Mk II Glide ein.",
   "es": "Más bases necesitan suministros. Instala Mk II Glide en el banco de trabajo.",
@@ -6510,6 +6966,14 @@
   "ja": "物資を待つ基地が増えた。作業台でMk II Glideを取り付けよう。",
   "pt_BR": "Mais bases precisam de suprimentos. Instale Mk II Glide na bancada.",
   "zh_CN": "更多基地需要补给。在工作台装上 Mk II Glide。"
+ },
+ "More controls": {
+  "de": "Mehr Steuerung",
+  "es": "Más controles",
+  "fr": "Plus de commandes",
+  "ja": "その他の操作",
+  "pt_BR": "Mais controles",
+  "zh_CN": "更多操作"
  },
  "More green than dust now. The lizards are out on the warm stones.": {
   "de": "Jetzt gibt es mehr Grün als Staub. Die Eidechsen liegen auf den warmen Steinen.",
@@ -6527,6 +6991,14 @@
   "pt_BR": "Mais robôs deste tipo",
   "zh_CN": "多造这种机器人"
  },
+ "More robots": {
+  "de": "Mehr Roboter",
+  "es": "Más robots",
+  "fr": "Plus de robots",
+  "ja": "ロボットを増やす",
+  "pt_BR": "Mais robôs",
+  "zh_CN": "增加机器人"
+ },
  "More than half of Anvil is clean. The gardens are joining up.": {
   "de": "Mehr als die Hälfte von Anvil ist sauber. Die Gärten wachsen zusammen.",
   "es": "Más de la mitad de Anvil está limpia. Los jardines se van uniendo.",
@@ -6535,6 +7007,14 @@
   "pt_BR": "Mais da metade de Anvil está limpa. Os jardins estão se juntando.",
   "zh_CN": "Anvil 有一大半干净了。花园正在连成一片。"
  },
+ "Move faster": {
+  "de": "Schneller bewegen",
+  "es": "Mover más rápido",
+  "fr": "Aller plus vite",
+  "ja": "速く動かす",
+  "pt_BR": "Mover mais rápido",
+  "zh_CN": "加快移动"
+ },
  "Mr. Haddow's hat hangs on the quay. A gull is already looking at it.": {
   "de": "Herrn Haddows Hut hängt am Kai. Eine Möwe schaut ihn sich schon an.",
   "es": "El sombrero del señor Haddow cuelga en el muelle. Una gaviota ya lo está mirando.",
@@ -6542,6 +7022,30 @@
   "ja": "ハドウさんの帽子は岸壁に掛かった。もうカモメが1羽、じっと見てるよ。",
   "pt_BR": "O chapéu do Sr. Haddow está pendurado no cais. Uma gaivota já está de olho nele.",
   "zh_CN": "哈多先生的帽子挂在码头上了。已经有一只海鸥在盯着它看。"
+ },
+ "Mute in the background": {
+  "de": "Im Hintergrund stumm",
+  "es": "Silenciar en segundo plano",
+  "fr": "Muet en arrière-plan",
+  "ja": "バックグラウンドで消音",
+  "pt_BR": "Silenciar em segundo plano",
+  "zh_CN": "后台静音"
+ },
+ "Names on speech bubbles": {
+  "de": "Namen an Sprechblasen",
+  "es": "Nombres en los bocadillos",
+  "fr": "Noms sur les bulles",
+  "ja": "ふきだしに名前を表示",
+  "pt_BR": "Nomes nos balões de fala",
+  "zh_CN": "对话气泡显示名字"
+ },
+ "Narrower view": {
+  "de": "Engeres Sichtfeld",
+  "es": "Vista más estrecha",
+  "fr": "Champ plus étroit",
+  "ja": "視野をせまく",
+  "pt_BR": "Visão mais estreita",
+  "zh_CN": "缩小视野"
  },
  "Nearly a tenth of a moon, Lumi. I counted twice. The nights are long here.": {
   "de": "Fast ein Zehntel Mond, Lumi. Ich habe zweimal gezählt. Die Nächte sind hier lang.",
@@ -6591,6 +7095,22 @@
   "pt_BR": "Página nova no diário dele. Carga 42: entregue.",
   "zh_CN": "他的日志有了新的一页。第 42 车：已送达。"
  },
+ "Next job": {
+  "de": "Nächste Aufgabe",
+  "es": "Siguiente tarea",
+  "fr": "Tâche suivante",
+  "ja": "次の仕事",
+  "pt_BR": "Próxima tarefa",
+  "zh_CN": "下一项任务"
+ },
+ "Next tool": {
+  "de": "Nächstes Werkzeug",
+  "es": "Otra herramienta",
+  "fr": "Outil suivant",
+  "ja": "次のツール",
+  "pt_BR": "Outra ferramenta",
+  "zh_CN": "下一个工具"
+ },
  "Next, the star that has never seen the sky.": {
   "de": "Danach der Stern, der nie den Himmel sah.",
   "es": "Después, la estrella que nunca ha visto el cielo.",
@@ -6639,6 +7159,14 @@
   "pt_BR": "Não há mais encomendas, OH-7. Agora você pode descansar. Vamos deixar as luzes acesas.",
   "zh_CN": "没有要送的单子了，OH-7。你可以休息了。我们会把灯一直开着。"
  },
+ "No need to hold the button for the highest jump.": {
+  "de": "Für den höchsten Sprung musst du die Taste nicht halten.",
+  "es": "No hace falta mantener el botón para el salto más alto.",
+  "fr": "Pas besoin de maintenir le bouton pour sauter le plus haut.",
+  "ja": "ボタンを長押ししなくても、いちばん高く跳べます。",
+  "pt_BR": "Não é preciso segurar o botão para o pulo mais alto.",
+  "zh_CN": "不用按住按键也能跳到最高。"
+ },
  "No note in the next one. The mine closed before Sam got this far. It is ours to finish.": {
   "de": "In der nächsten steht nichts. Die Mine hat geschlossen, bevor Sam so weit kam. Jetzt bringen wir es zu Ende.",
   "es": "En la siguiente no hay nota. La mina cerró antes de que Sam llegara hasta aquí. Nos toca terminarla.",
@@ -6646,6 +7174,14 @@
   "ja": "次のランプには何も書かれていない。サムがここまで来る前に、鉱山が閉じたんだ。続きは私たちが仕上げよう。",
   "pt_BR": "Na próxima não há bilhete. A mina fechou antes de o Sam chegar até aqui. Cabe a nós terminar.",
   "zh_CN": "下一盏里没有留言。萨姆还没做到这里，矿场就关了。剩下的由我们来完成。"
+ },
+ "Nobody has said anything yet.": {
+  "de": "Noch hat niemand etwas gesagt.",
+  "es": "Nadie ha dicho nada todavía.",
+  "fr": "Personne n'a encore rien dit.",
+  "ja": "まだ誰も何も話していません。",
+  "pt_BR": "Ninguém disse nada ainda.",
+  "zh_CN": "还没有人说过话。"
  },
  "Normal": {
   "de": "Normal",
@@ -6686,6 +7222,14 @@
   "ja": "ここじゃない。3本の線がぜんぶ交わるところまで、線をたどろう。",
   "pt_BR": "Aqui não. Siga as linhas até o ponto onde as três se encontram.",
   "zh_CN": "不是这里。顺着线找到三条线相交的地方。"
+ },
+ "Not now": {
+  "de": "Nicht jetzt",
+  "es": "Ahora no",
+  "fr": "Pas maintenant",
+  "ja": "今はしない",
+  "pt_BR": "Agora não",
+  "zh_CN": "现在不要"
  },
  "Not one squeak left. The engines can roll out now.": {
   "de": "Kein Quietschen mehr. Die Loks können jetzt hinausrollen.",
@@ -7023,6 +7567,14 @@
   "pt_BR": "Para fora da lua",
   "zh_CN": "运离卫星"
  },
+ "Off: the view only turns when you turn it.": {
+  "de": "Aus: Die Ansicht dreht sich nur, wenn du sie drehst.",
+  "es": "No: la vista solo gira cuando tú la giras.",
+  "fr": "Désactivé : la vue ne tourne que quand tu la tournes.",
+  "ja": "オフ：自分で動かしたときだけ視点が回ります。",
+  "pt_BR": "Desligado: a visão só gira quando você a gira.",
+  "zh_CN": "关：只有你转动时，视角才会转动。"
+ },
  "Oil the engine wheels: %d / %d": {
   "de": "Öle die Räder der Loks: %d / %d",
   "es": "Engrasa las ruedas de las locomotoras: %d / %d",
@@ -7030,6 +7582,14 @@
   "ja": "機関車の車輪に油をさそう：%d / %d",
   "pt_BR": "Lubrifique as rodas das locomotivas: %d / %d",
   "zh_CN": "给机车的车轮上油：%d / %d"
+ },
+ "Old keys, menus, robot orders and photo mode.": {
+  "de": "Alte Tasten, Menüs, Roboterbefehle und Fotomodus.",
+  "es": "Teclas antiguas, menús, órdenes a los robots y modo foto.",
+  "fr": "Anciennes touches, menus, ordres aux robots et mode photo.",
+  "ja": "以前のキー、メニュー、ロボットへの指示、フォトモード。",
+  "pt_BR": "Teclas antigas, menus, ordens aos robôs e modo foto.",
+  "zh_CN": "旧按键、菜单、机器人指令和拍照模式。"
  },
  "Old or Mk I-II robots can retire here and look after the nursery garden.": {
   "de": "Alte Roboter und solche mit Mk I-II können hier in Rente gehen und sich um die Gärtnerei kümmern.",
@@ -7567,6 +8127,14 @@
   "pt_BR": "Põe uma pata ao lado de cada semente que você planta.",
   "zh_CN": "你每播下一粒种子，它都在旁边按个爪印。"
  },
+ "Play with the mouse only": {
+  "de": "Nur mit der Maus spielen",
+  "es": "Jugar solo con el ratón",
+  "fr": "Jouer à la souris seule",
+  "ja": "マウスだけで遊ぶ",
+  "pt_BR": "Jogar só com o mouse",
+  "zh_CN": "只用鼠标游玩"
+ },
  "Power": {
   "de": "Energie",
   "es": "Energía",
@@ -7582,6 +8150,14 @@
   "ja": "%sで「ロボット」を選んでね。汚れたヘックスを選ぶとScoopieがそこから始めるよ。",
   "pt_BR": "Aperte %s e escolha Robôs. Escolha um hexágono sujo para o Scoopie começar por lá.",
   "zh_CN": "按%s，选择“机器人”。选一个脏的六角格，让 Scoopie 先去那里。"
+ },
+ "Press %s and choose Show me the way.": {
+  "de": "Drücke %s und wähle „Zeig mir den Weg“.",
+  "es": "Pulsa %s y elige «Muéstrame el camino».",
+  "fr": "Appuie sur %s et choisis « Montre-moi le chemin ».",
+  "ja": "%sを押して「道を教えて」を選ぼう。",
+  "pt_BR": "Aperte %s e escolha “Mostre o caminho”.",
+  "zh_CN": "按 %s，选择“带我去”。"
  },
  "Press E at each round bed in front of the old truck.": {
   "de": "Drück an jedem runden Beet vor dem alten Laster E.",
@@ -7686,6 +8262,14 @@
   "ja": "キーとボタンをすべて初期設定に戻します。",
   "pt_BR": "Faz todas as teclas e botões voltarem ao normal.",
   "zh_CN": "将所有按键和按钮恢复默认。"
+ },
+ "Puzzles": {
+  "de": "Rätsel",
+  "es": "Acertijos",
+  "fr": "Énigmes",
+  "ja": "パズル",
+  "pt_BR": "Quebra-cabeças",
+  "zh_CN": "谜题"
  },
  "Quit saves your game first.": {
   "de": "Beim Beenden wird dein Spiel zuerst gespeichert.",
@@ -8015,6 +8599,22 @@
   "pt_BR": "Analógico direito ou arrastar: girar e dar zoom.  Mantenha um animal no círculo para registrar.",
   "zh_CN": "右摇杆或拖动：旋转和缩放。  让动物保持在圆圈内即可记录。"
  },
+ "Right stick to turn  ·  %s and %s to zoom": {
+  "de": "Rechter Stick: drehen  ·  %s und %s: zoomen",
+  "es": "Stick derecho: girar  ·  %s y %s: zoom",
+  "fr": "Stick droit : tourner  ·  %s et %s : zoom",
+  "ja": "右スティックで回転  ·  %sと%sでズーム",
+  "pt_BR": "Analógico direito: girar  ·  %s e %s: zoom",
+  "zh_CN": "右摇杆旋转  ·  %s 和 %s 缩放"
+ },
+ "Right stick: turn and zoom.": {
+  "de": "Rechter Stick: drehen und zoomen.",
+  "es": "Stick derecho: girar y zoom.",
+  "fr": "Stick droit : tourner et zoomer.",
+  "ja": "右スティック：回転とズーム。",
+  "pt_BR": "Analógico direito: girar e zoom.",
+  "zh_CN": "右摇杆：旋转和缩放。"
+ },
  "Rime": {
   "de": "Rime",
   "es": "Rime",
@@ -8175,6 +8775,14 @@
   "pt_BR": "Visual do robô",
   "zh_CN": "机器人外观"
  },
+ "Robot orders": {
+  "de": "Roboterbefehle",
+  "es": "Órdenes a los robots",
+  "fr": "Ordres aux robots",
+  "ja": "ロボットへの指示",
+  "pt_BR": "Ordens aos robôs",
+  "zh_CN": "机器人指令"
+ },
  "Robots need a way through here": {
   "de": "Roboter brauchen hier einen Durchgang",
   "es": "Los robots necesitan paso por aquí",
@@ -8191,6 +8799,14 @@
   "pt_BR": "Robôs prensam 500 fardos",
   "zh_CN": "机器人压制 500 个捆包"
  },
+ "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode.": {
+  "de": "Roboter, Scans und die Karte zeigen ihre Bedeutung auch durch Formen. Mit einem Farbenblind-Modus immer an.",
+  "es": "Los robots, los escaneos y el mapa también muestran con formas lo que indican. Siempre activo con un modo daltónico.",
+  "fr": "Les robots, les scans et la carte utilisent aussi des formes pour se faire comprendre. Toujours activé avec un mode daltonien.",
+  "ja": "ロボット、スキャン、マップの意味を形でも表示します。色覚モードでは常にオンです。",
+  "pt_BR": "Os robôs, as varreduras e o mapa também mostram com formas o que indicam. Sempre ligado com um modo daltônico.",
+  "zh_CN": "机器人、扫描和地图也会用形状表示含义。开启色盲模式时始终启用。"
+ },
  "Roll the stones aside and open the gates.": {
   "de": "Roll die Steine zur Seite und öffne die Tore.",
   "es": "Aparta las piedras y abre las verjas.",
@@ -8198,6 +8814,14 @@
   "ja": "石を転がしてどかし、門を開けよう。",
   "pt_BR": "Role as pedras para o lado e abra os portões.",
   "zh_CN": "把石头滚到一边，打开大门。"
+ },
+ "Rotate": {
+  "de": "Drehen",
+  "es": "Girar",
+  "fr": "Tourner",
+  "ja": "回す",
+  "pt_BR": "Girar",
+  "zh_CN": "旋转"
  },
  "Roundhouse": {
   "de": "Ringlokschuppen",
@@ -8318,6 +8942,14 @@
   "ja": "ルースは毎時間、リグに呼びかけていた。彼女のヘッドセットは、Corranのリグのゴミの下にある。",
   "pt_BR": "A Ruth chamava a plataforma de hora em hora. O fone dela está debaixo do lixo na Plataforma de Corran.",
   "zh_CN": "露丝每小时都呼叫平台。她的耳机在 Corran 平台，埋在垃圾下面。"
+ },
+ "Said lately": {
+  "de": "Zuletzt gesagt",
+  "es": "Dicho hace poco",
+  "fr": "Dit récemment",
+  "ja": "最近の会話",
+  "pt_BR": "Dito há pouco",
+  "zh_CN": "最近的对话"
  },
  "Sail and listen. The rings on the water come from the song's side.": {
   "de": "Fahr und lausche. Die Ringe auf dem Wasser kommen von da, wo das Lied ist.",
@@ -8599,6 +9231,14 @@
   "pt_BR": "Venda três fardos por Gelo",
   "zh_CN": "卖掉三个捆包换冰"
  },
+ "Send nearest robot": {
+  "de": "Nächsten Roboter schicken",
+  "es": "Enviar el robot más cercano",
+  "fr": "Envoyer le robot proche",
+  "ja": "最寄りのロボットを送る",
+  "pt_BR": "Enviar o robô mais próximo",
+  "zh_CN": "派出最近的机器人"
+ },
  "Sent. Listen, the masts are passing it on, island to island: someone is here.": {
   "de": "Gesendet. Hör mal, die Masten geben es weiter, von Insel zu Insel: Hier ist jemand.",
   "es": "Enviado. Escucha, los mástiles lo van pasando de isla en isla: aquí hay alguien.",
@@ -8639,6 +9279,14 @@
   "pt_BR": "Endireite os funis pequenos de chuva: %d / %d",
   "zh_CN": "把小雨水漏斗扶正：%d / %d"
  },
+ "Set waypoint": {
+  "de": "Wegpunkt setzen",
+  "es": "Marcar destino",
+  "fr": "Placer un repère",
+  "ja": "目印を置く",
+  "pt_BR": "Marcar destino",
+  "zh_CN": "设置路标"
+ },
  "Seven funnels are up again. Now it only has to rain.": {
   "de": "Sieben Trichter stehen wieder. Jetzt muss es nur noch regnen.",
   "es": "Siete embudos otra vez en pie. Ahora solo falta que llueva.",
@@ -8671,6 +9319,14 @@
   "pt_BR": "Mais raso. Está mais perto.",
   "zh_CN": "变浅了。越来越近。"
  },
+ "Shapes as well as colours": {
+  "de": "Formen zusätzlich zu Farben",
+  "es": "Formas además de colores",
+  "fr": "Formes en plus des couleurs",
+  "ja": "色に加えて形でも表示",
+  "pt_BR": "Formas além de cores",
+  "zh_CN": "颜色之外也用形状"
+ },
  "Sheds cut into the ice, where the camp kept a winter of food.": {
   "de": "In das Eis geschnittene Schuppen. Hier lagerte das Lager Essen für einen ganzen Winter.",
   "es": "Cobertizos excavados en el hielo, donde el campamento guardaba comida para todo un invierno.",
@@ -8686,6 +9342,22 @@
   "ja": "足は短い。でも橋はいつも一番に渡る。",
   "pt_BR": "Pernas curtas. O primeiro a cruzar cada ponte.",
   "zh_CN": "腿很短。过桥却总是第一个。"
+ },
+ "Show": {
+  "de": "Anzeigen",
+  "es": "Mostrar",
+  "fr": "Afficher",
+  "ja": "表示",
+  "pt_BR": "Mostrar",
+  "zh_CN": "展开"
+ },
+ "Show me the way": {
+  "de": "Zeig mir den Weg",
+  "es": "Muéstrame el camino",
+  "fr": "Montre-moi le chemin",
+  "ja": "道を教えて",
+  "pt_BR": "Mostre o caminho",
+  "zh_CN": "带我去"
  },
  "Shut the slag gates: %d / %d": {
   "de": "Schließ die Schlackentore: %d / %d",
@@ -8726,6 +9398,14 @@
   "ja": "受け取りのサインは、トカゲ1匹。",
   "pt_BR": "Recebida e assinada por um lagarto.",
   "zh_CN": "签收人：一只蜥蜴。"
+ },
+ "Silent while another window is in front.": {
+  "de": "Kein Ton, solange ein anderes Fenster vorne ist.",
+  "es": "Sin sonido mientras otra ventana está delante.",
+  "fr": "Aucun son quand une autre fenêtre est au premier plan.",
+  "ja": "ほかのウィンドウが前にある間は音が出ません。",
+  "pt_BR": "Sem som enquanto outra janela está na frente.",
+  "zh_CN": "其他窗口在前面时不发出声音。"
  },
  "Six Scrap Cutters. Any Bot Bay can build them.": {
   "de": "Sechs Scrap Cutter. Jede Bot-Bucht kann sie bauen.",
@@ -8782,6 +9462,22 @@
   "ja": "ヘックス60個。どの基地の仲間も手伝ってくれるよ。",
   "pt_BR": "Sessenta hexágonos. As equipes de todas as bases estão ajudando.",
   "zh_CN": "六十个六角格。每座基地的队伍都在帮忙。"
+ },
+ "Skip": {
+  "de": "Überspringen",
+  "es": "Saltar",
+  "fr": "Passer",
+  "ja": "スキップ",
+  "pt_BR": "Pular",
+  "zh_CN": "跳过"
+ },
+ "Skipping is in Juno's tabs. You keep every reward.": {
+  "de": "Überspringen kannst du in Junos Tabs. Du behältst jede Belohnung.",
+  "es": "La opción de saltar está en las pestañas de Juno. Conservas todas las recompensas.",
+  "fr": "Tu peux les passer dans les onglets de Juno. Tu gardes toutes les récompenses.",
+  "ja": "スキップはJunoのタブにあります。報酬はすべてもらえます。",
+  "pt_BR": "A opção de pular fica nas abas do Juno. Você mantém todas as recompensas.",
+  "zh_CN": "在 Juno 的页签里可以跳过。所有奖励都会保留。"
  },
  "Slag Dunes, at the rocket. The old smelter there made every brick of Glass.": {
   "de": "Die Schlackendünen, wähl sie an der Rakete. Die alte Hütte dort hat jeden Ziegel Glas gemacht.",
@@ -9047,6 +9743,14 @@
   "pt_BR": "Tem algo pequeno debaixo do lixo aqui. Limpe os hexágonos marcados.",
   "zh_CN": "这里的垃圾下面有个小东西。清理标记的六角格吧。"
  },
+ "Sound captions": {
+  "de": "Geräusch-Untertitel",
+  "es": "Subtítulos de sonidos",
+  "fr": "Sous-titres des sons",
+  "ja": "音の字幕",
+  "pt_BR": "Legendas de sons",
+  "zh_CN": "声音字幕"
+ },
  "Speed test": {
   "de": "Geschwindigkeitstest",
   "es": "Prueba de velocidad",
@@ -9231,6 +9935,22 @@
   "pt_BR": "Chaminé do depósito",
   "zh_CN": "仓库烟囱"
  },
+ "Strong": {
+  "de": "Stark",
+  "es": "Fuerte",
+  "fr": "Fort",
+  "ja": "強め",
+  "pt_BR": "Forte",
+  "zh_CN": "强"
+ },
+ "Strong keeps the way to the next goal in view and speaks up sooner when you are lost.": {
+  "de": "Stark zeigt den Weg zum nächsten Ziel immer an und meldet sich früher, wenn du nicht weiterweißt.",
+  "es": "Fuerte mantiene a la vista el camino a la próxima meta y avisa antes cuando te pierdes.",
+  "fr": "Fort garde le chemin du prochain objectif à l'écran et t'aide plus tôt quand tu es perdu.",
+  "ja": "「強め」は次の目標への道をいつも表示し、迷ったときに早めに声をかけます。",
+  "pt_BR": "Forte mantém à vista o caminho até a próxima meta e avisa mais cedo quando você se perde.",
+  "zh_CN": "“强”会一直显示去下一个目标的路，并在你迷路时更早提醒。"
+ },
  "Stronger jets. Lumi floats across lakes.": {
   "de": "Stärkere Düsen. Lumi schwebt über Seen.",
   "es": "Jets más potentes. Lumi flota sobre los lagos.",
@@ -9239,6 +9959,14 @@
   "pt_BR": "Jatos mais fortes. Lumi flutua sobre os lagos.",
   "zh_CN": "更强的喷口。Lumi 能飘过湖面。"
  },
+ "Subtitles stay": {
+  "de": "Untertitel bleiben",
+  "es": "Duración de los subtítulos",
+  "fr": "Affichage des sous-titres",
+  "ja": "字幕の表示時間",
+  "pt_BR": "Duração das legendas",
+  "zh_CN": "字幕停留时间"
+ },
  "Sun-Glass Flats, at the rocket. The suns melted the sand there to glass.": {
   "de": "Die Sonnenglasebene, wähl sie an der Rakete. Die Sonnen haben den Sand dort zu Glas geschmolzen.",
   "es": "Llanura de Vidrio Solar, en el cohete. Allí los soles fundieron la arena en vidrio.",
@@ -9246,6 +9974,14 @@
   "ja": "ロケットで太陽ガラスの平原を選ぼう。そこでは太陽が砂を溶かしてガラスにした。",
   "pt_BR": "Planície de Vidro Solar, no foguete. Lá os sóis derreteram a areia e fizeram vidro.",
   "zh_CN": "在火箭上选日光玻璃平原。那里的沙子被太阳熔成了玻璃。"
+ },
+ "Swap sticks": {
+  "de": "Sticks tauschen",
+  "es": "Intercambiar sticks",
+  "fr": "Échanger les sticks",
+  "ja": "スティックを入れ替え",
+  "pt_BR": "Trocar analógicos",
+  "zh_CN": "交换摇杆"
  },
  "Swift Jets": {
   "de": "Flinke Düsen",
@@ -9279,6 +10015,14 @@
   "pt_BR": "O Pátio das Curvas. O trilho sobe a encosta em zigue-zague.",
   "zh_CN": "折返车场。轨道沿着坡道之字形往上爬。"
  },
+ "TV static": {
+  "de": "Fernseher rauscht",
+  "es": "estática de televisor",
+  "fr": "la télé grésille",
+  "ja": "テレビの雑音",
+  "pt_BR": "chiado de TV",
+  "zh_CN": "电视杂音"
+ },
  "Take a bearing from Gull Head": {
   "de": "Nimm eine Peilung vom Möwenkopf",
   "es": "Toma una marcación desde Cabeza de Gaviota",
@@ -9302,6 +10046,14 @@
   "ja": "赤い岬から方位を測ろう",
   "pt_BR": "Tome uma marcação no Cabo Vermelho",
   "zh_CN": "在红角测方位"
+ },
+ "Take a photo": {
+  "de": "Foto aufnehmen",
+  "es": "Hacer una foto",
+  "fr": "Prendre une photo",
+  "ja": "写真を撮る",
+  "pt_BR": "Tirar uma foto",
+  "zh_CN": "拍照"
  },
  "Take photo": {
   "de": "Foto machen",
@@ -10871,6 +11623,14 @@
   "pt_BR": "As ilhas de fora estão despertas, e Rime está no mapa.",
   "zh_CN": "外围的岛屿都已唤醒，星图上也有了 Rime。"
  },
+ "The pages, in order": {
+  "de": "Die Seiten, der Reihe nach",
+  "es": "Las páginas, en orden",
+  "fr": "Les pages, dans l'ordre",
+  "ja": "順番どおりのページ",
+  "pt_BR": "As páginas, em ordem",
+  "zh_CN": "按顺序排好的书页"
+ },
  "The people of Anvil lived along this line. Let's see their streets.": {
   "de": "An dieser Strecke haben Anvils Leute gewohnt. Sehen wir uns ihre Straßen an.",
   "es": "La gente de Anvil vivía a lo largo de esta línea. Veamos sus calles.",
@@ -11078,6 +11838,14 @@
   "ja": "製塩所は昔、三交代で動いていた。大きくすれば、ぼくたちの仲間も働ける。",
   "pt_BR": "As salinas já funcionaram em três turnos. Se crescerem, dão conta da nossa equipe.",
   "zh_CN": "盐场以前一天三班倒。把它扩建起来，就够我们的队伍用了。"
+ },
+ "The same sound in both ears.": {
+  "de": "Derselbe Ton auf beiden Ohren.",
+  "es": "El mismo sonido en los dos oídos.",
+  "fr": "Le même son dans les deux oreilles.",
+  "ja": "左右の耳に同じ音が聞こえます。",
+  "pt_BR": "O mesmo som nos dois ouvidos.",
+  "zh_CN": "两只耳朵听到相同的声音。"
  },
  "The scale weighs your bale and melts it into Ingots.": {
   "de": "Die Waage wiegt deinen Ballen und schmilzt ihn zu Barren ein.",
@@ -11471,6 +12239,14 @@
   "pt_BR": "A água voltou a correr. O Portão das Cinzas pode crescer.",
   "zh_CN": "水又流起来了。煤渣门可以扩建了。"
  },
+ "The way": {
+  "de": "Der Weg",
+  "es": "El camino",
+  "fr": "Le chemin",
+  "ja": "道",
+  "pt_BR": "O caminho",
+  "zh_CN": "带路"
+ },
  "The way on opens with %d%% clean (%d%% now) and chapter %d of the story.": {
   "de": "Der Weg weiter öffnet sich bei %d %% sauber (jetzt %d %%) und mit Kapitel %d der Geschichte.",
   "es": "El camino se abre con un %d %% limpio (ahora %d %%) y el capítulo %d de la historia.",
@@ -11710,6 +12486,14 @@
   "ja": "この霜の下に苔があるよ、Lumi。ゴミをどけてほしかっただけなんだ。",
   "pt_BR": "Tem musgo debaixo desta geada, Lumi. Ele só queria se livrar do lixo.",
   "zh_CN": "这层霜下面有苔藓，Lumi。它只是想摆脱垃圾。"
+ },
+ "There, that one is done. On to the next.": {
+  "de": "So, das ist erledigt. Weiter zum Nächsten.",
+  "es": "Listo, eso ya está hecho. Vamos a lo siguiente.",
+  "fr": "Voilà, c'est fait. Passons à la suite.",
+  "ja": "よし、これは終わったよ。次へ行こう。",
+  "pt_BR": "Pronto, isso já está feito. Vamos ao próximo.",
+  "zh_CN": "好了，这个完成了。去下一个吧。"
  },
  "There. Hear that, Lumi? That is what a lake sounds like.": {
   "de": "Da. Hörst du das, Lumi? So klingt ein See.",
@@ -12063,6 +12847,22 @@
   "pt_BR": "Tidewell até 9%",
   "zh_CN": "Tidewell 到 9%"
  },
+ "Tilt left": {
+  "de": "Nach links neigen",
+  "es": "Inclinar a la izquierda",
+  "fr": "Incliner à gauche",
+  "ja": "左に傾ける",
+  "pt_BR": "Inclinar para a esquerda",
+  "zh_CN": "向左倾斜"
+ },
+ "Tilt right": {
+  "de": "Nach rechts neigen",
+  "es": "Inclinar a la derecha",
+  "fr": "Incliner à droite",
+  "ja": "右に傾ける",
+  "pt_BR": "Inclinar para a direita",
+  "zh_CN": "向右倾斜"
+ },
  "To Coral Reach": {
   "de": "An die Korallenbucht",
   "es": "Para Canal de Coral",
@@ -12295,6 +13095,14 @@
   "pt_BR": "Vinte e cinco pedidos. A coroa é uma lata torta. Você usa mesmo assim.",
   "zh_CN": "二十五个委托。王冠是一个压弯的罐头。你还是戴上了。"
  },
+ "Twice as long": {
+  "de": "Doppelt so lang",
+  "es": "El doble",
+  "fr": "Deux fois plus long",
+  "ja": "2倍",
+  "pt_BR": "O dobro",
+  "zh_CN": "两倍"
+ },
  "Twin Flues. Two chimneys and one broken bridge.": {
   "de": "Die Zwillingsschlote. Zwei Schornsteine und eine kaputte Brücke.",
   "es": "Chimeneas Gemelas. Dos chimeneas y un puente roto.",
@@ -12447,6 +13255,14 @@
   "pt_BR": "Debaixo d'água",
   "zh_CN": "水面之下"
  },
+ "Unmark ground": {
+  "de": "Markierung löschen",
+  "es": "Desmarcar terreno",
+  "fr": "Effacer le marquage",
+  "ja": "地面の印を消す",
+  "pt_BR": "Desmarcar terreno",
+  "zh_CN": "取消地面标记"
+ },
  "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale.": {
   "de": "Bis wir einen Haul Bug haben, drück am Ballen [%s] und trag ihn zur Waage.",
   "es": "Hasta que tengamos un Haul Bug, pulsa [%s] junto a una paca y llévala a la báscula.",
@@ -12454,6 +13270,14 @@
   "ja": "Haul Bugが来るまでは、ベールのそばで[%s]を押して、はかりまで運ぼう。",
   "pt_BR": "Até termos um Haul Bug, aperte [%s] ao lado do fardo e leve-o até a balança.",
   "zh_CN": "在有 Haul Bug 之前，走到捆包旁按[%s]，把它搬到磅秤上。"
+ },
+ "Up and down speed": {
+  "de": "Tempo hoch/runter",
+  "es": "Velocidad vertical",
+  "fr": "Vitesse haut/bas",
+  "ja": "上下の視点速度",
+  "pt_BR": "Velocidade vertical",
+  "zh_CN": "上下视角速度"
  },
  "Upgrade the Heater to level 2": {
   "de": "Verbessere die Heizung auf Stufe 2",
@@ -12478,6 +13302,14 @@
   "ja": "アップグレードタブだよ。シンダーゲートが大きくなれば、仲間も増やせる。",
   "pt_BR": "Aba Melhorias. Um Portão das Cinzas maior mantém uma equipe maior.",
   "zh_CN": "“升级”页签。煤渣门越大，队伍就能越大。"
+ },
+ "Use": {
+  "de": "Benutzen",
+  "es": "Usar",
+  "fr": "Utiliser",
+  "ja": "使う",
+  "pt_BR": "Usar",
+  "zh_CN": "使用"
  },
  "Verdance needs Anvil's forge heat for its final 3%.": {
   "de": "Für die letzten 3 % braucht Verdance die Hitze aus Anvils Schmiede.",
@@ -12510,6 +13342,14 @@
   "ja": "とても大きく聞こえる。すぐこの近くだ。",
   "pt_BR": "Bem alto agora. É por aqui mesmo.",
   "zh_CN": "现在很响了。就在这附近。"
+ },
+ "Voices": {
+  "de": "Stimmen",
+  "es": "Voces",
+  "fr": "Voix",
+  "ja": "声",
+  "pt_BR": "Vozes",
+  "zh_CN": "语音"
  },
  "WREN can hear the head office.": {
   "de": "WREN kann die Zentrale hören.",
@@ -12895,6 +13735,14 @@
   "pt_BR": "Desperte o guindaste da laminadora. Ele consegue erguer a sucata pesada do chão.",
   "zh_CN": "唤醒轧钢厂的吊车。它能把沉重的废料从地上吊起来。"
  },
+ "Walk": {
+  "de": "Gehen",
+  "es": "Caminar",
+  "fr": "Marcher",
+  "ja": "歩く",
+  "pt_BR": "Andar",
+  "zh_CN": "行走"
+ },
  "Walk in between the banks to the Glass Face.": {
   "de": "Geh zwischen den Halden hindurch bis zur Glaswand.",
   "es": "Pasa entre los taludes hasta la Pared de vidrio.",
@@ -12910,6 +13758,14 @@
   "ja": "土手の間を歩いて、ガラスの壁まで行こう。",
   "pt_BR": "Ande entre os barrancos até a parede de vidro.",
   "zh_CN": "从土坡之间走进去，走到玻璃壁前。"
+ },
+ "Walk with the right stick, look with the left.": {
+  "de": "Mit dem rechten Stick gehen, mit dem linken umsehen.",
+  "es": "Camina con el stick derecho, mira con el izquierdo.",
+  "fr": "Marche avec le stick droit, regarde avec le gauche.",
+  "ja": "右スティックで歩き、左スティックで見まわします。",
+  "pt_BR": "Ande com o analógico direito, olhe com o esquerdo.",
+  "zh_CN": "用右摇杆行走，用左摇杆转动视角。"
  },
  "Walks a short route by itself and shows how smoothly the game runs.": {
   "de": "Geht von selbst eine kurze Strecke und zeigt, wie flüssig das Spiel läuft.",
@@ -13047,6 +13903,14 @@
   "pt_BR": "Quando o último hexágono estiver limpo, o último forno pode se apagar.",
   "zh_CN": "等最后一个六角格清理干净，最后一座熔炉就能熄灭了。"
  },
+ "When you are stuck": {
+  "de": "Wenn du nicht weiterkommst",
+  "es": "Si te atascas",
+  "fr": "En cas de blocage",
+  "ja": "困ったとき",
+  "pt_BR": "Se você travar",
+  "zh_CN": "遇到困难时"
+ },
  "Where it ends": {
   "de": "Wo es endet",
   "es": "Donde acaba",
@@ -13094,6 +13958,14 @@
   "ja": "砂ぼこりの中にいる誰かへ。ここに、目指して歩ける灯りがあるよ。",
   "pt_BR": "Para quem estiver lá fora, na poeira: há uma luz para seguir.",
   "zh_CN": "不管是谁还在外面的尘土里，这里有一盏灯，朝它走就好。"
+ },
+ "Wider view": {
+  "de": "Weiteres Sichtfeld",
+  "es": "Vista más amplia",
+  "fr": "Champ plus large",
+  "ja": "視野をひろく",
+  "pt_BR": "Visão mais ampla",
+  "zh_CN": "扩大视野"
  },
  "Wind and mirrors": {
   "de": "Wind und Spiegel",
@@ -13567,6 +14439,14 @@
   "pt_BR": "âncora",
   "zh_CN": "船锚"
  },
+ "beetle squeaks": {
+  "de": "Käfer quietscht",
+  "es": "un escarabajo chilla",
+  "fr": "le scarabée couine",
+  "ja": "虫がキュッと鳴く",
+  "pt_BR": "um besouro guincha",
+  "zh_CN": "甲虫吱吱叫"
+ },
  "bell": {
   "de": "Glocke",
   "es": "campana",
@@ -13575,6 +14455,22 @@
   "pt_BR": "sino",
   "zh_CN": "钟"
  },
+ "bell rings": {
+  "de": "Glocke läutet",
+  "es": "suena una campana",
+  "fr": "une cloche sonne",
+  "ja": "鐘が鳴る",
+  "pt_BR": "um sino toca",
+  "zh_CN": "钟声响起"
+ },
+ "birds singing": {
+  "de": "Vögel singen",
+  "es": "cantan pájaros",
+  "fr": "des oiseaux chantent",
+  "ja": "鳥が歌う",
+  "pt_BR": "pássaros cantam",
+  "zh_CN": "鸟儿歌唱"
+ },
  "call the chicks": {
   "de": "die Küken rufen",
   "es": "llamar a los polluelos",
@@ -13582,6 +14478,30 @@
   "ja": "ひなを呼ぶ",
   "pt_BR": "chamar os filhotes",
   "zh_CN": "呼唤雏鸟"
+ },
+ "can't do that": {
+  "de": "geht nicht",
+  "es": "no se puede",
+  "fr": "impossible",
+  "ja": "それはできない",
+  "pt_BR": "não dá",
+  "zh_CN": "无法这样做"
+ },
+ "cat mews": {
+  "de": "Katze miaut",
+  "es": "un gato maúlla",
+  "fr": "un chat miaule",
+  "ja": "ネコが鳴く",
+  "pt_BR": "um gato mia",
+  "zh_CN": "猫在叫"
+ },
+ "chest full": {
+  "de": "Brustfach voll",
+  "es": "cofre lleno",
+  "fr": "coffre plein",
+  "ja": "収納がいっぱい",
+  "pt_BR": "baú cheio",
+  "zh_CN": "胸舱已满"
  },
  "clean": {
   "de": "sauber",
@@ -13599,6 +14519,62 @@
   "pt_BR": "caranguejo",
   "zh_CN": "螃蟹"
  },
+ "docking clamps": {
+  "de": "Andockklammern",
+  "es": "anclajes de atraque",
+  "fr": "pinces d'amarrage",
+  "ja": "ドッキング金具の音",
+  "pt_BR": "travas de acoplamento",
+  "zh_CN": "对接夹作响"
+ },
+ "duck quacks": {
+  "de": "Ente quakt",
+  "es": "un pato grazna",
+  "fr": "un canard cancane",
+  "ja": "アヒルが鳴く",
+  "pt_BR": "um pato grasna",
+  "zh_CN": "鸭子嘎嘎叫"
+ },
+ "electric crackle": {
+  "de": "Strom knistert",
+  "es": "chisporroteo eléctrico",
+  "fr": "crépitement électrique",
+  "ja": "電気がはじける",
+  "pt_BR": "estalos elétricos",
+  "zh_CN": "电流啪啪响"
+ },
+ "engine coughs": {
+  "de": "Triebwerk stottert",
+  "es": "el motor tose",
+  "fr": "le moteur tousse",
+  "ja": "エンジンがせきこむ",
+  "pt_BR": "o motor engasga",
+  "zh_CN": "引擎断续作响"
+ },
+ "engine explodes": {
+  "de": "Triebwerk explodiert",
+  "es": "el motor explota",
+  "fr": "le moteur explose",
+  "ja": "エンジンが爆発",
+  "pt_BR": "o motor explode",
+  "zh_CN": "引擎爆裂"
+ },
+ "engine fails": {
+  "de": "Triebwerk fällt aus",
+  "es": "el motor falla",
+  "fr": "le moteur lâche",
+  "ja": "エンジンが止まる",
+  "pt_BR": "o motor falha",
+  "zh_CN": "引擎失灵"
+ },
+ "engines roar": {
+  "de": "Triebwerke dröhnen",
+  "es": "rugen los motores",
+  "fr": "les moteurs grondent",
+  "ja": "エンジンがとどろく",
+  "pt_BR": "os motores rugem",
+  "zh_CN": "引擎轰鸣"
+ },
  "fish": {
   "de": "Fisch",
   "es": "pez",
@@ -13606,6 +14582,30 @@
   "ja": "魚",
   "pt_BR": "peixe",
   "zh_CN": "鱼"
+ },
+ "frog croaks": {
+  "de": "Frosch quakt",
+  "es": "una rana croa",
+  "fr": "une grenouille coasse",
+  "ja": "カエルが鳴く",
+  "pt_BR": "um sapo coaxa",
+  "zh_CN": "青蛙在叫"
+ },
+ "glass dome breaks": {
+  "de": "Glaskuppel zerbricht",
+  "es": "se rompe la cúpula de vidrio",
+  "fr": "le dôme de verre se brise",
+  "ja": "ガラスのドームが割れる",
+  "pt_BR": "a cúpula de vidro quebra",
+  "zh_CN": "玻璃穹顶破碎"
+ },
+ "ground comes clean": {
+  "de": "Boden wird sauber",
+  "es": "el suelo queda limpio",
+  "fr": "le sol devient propre",
+  "ja": "地面がきれいになる",
+  "pt_BR": "o chão fica limpo",
+  "zh_CN": "地面变干净"
  },
  "hang the bucket on the rack": {
   "de": "die Schaufel ans Gestell hängen",
@@ -13622,6 +14622,54 @@
   "ja": "フックをかける",
   "pt_BR": "enganchar",
   "zh_CN": "挂上吊钩"
+ },
+ "hot metal pours": {
+  "de": "heißes Metall fließt",
+  "es": "se vierte metal caliente",
+  "fr": "le métal en fusion coule",
+  "ja": "熱い金属が流れる",
+  "pt_BR": "metal quente escorre",
+  "zh_CN": "铁水倾倒"
+ },
+ "huge engines overhead": {
+  "de": "riesige Triebwerke am Himmel",
+  "es": "motores enormes arriba",
+  "fr": "d'énormes moteurs dans le ciel",
+  "ja": "頭上に巨大なエンジン音",
+  "pt_BR": "motores enormes acima",
+  "zh_CN": "头顶巨大的引擎声"
+ },
+ "hull creaks": {
+  "de": "Rumpf knarrt",
+  "es": "el casco cruje",
+  "fr": "la coque grince",
+  "ja": "船体がきしむ",
+  "pt_BR": "o casco range",
+  "zh_CN": "船体吱嘎响"
+ },
+ "hull scrapes": {
+  "de": "Rumpf schrammt",
+  "es": "el casco roza",
+  "fr": "la coque racle",
+  "ja": "船体がこすれる",
+  "pt_BR": "o casco raspa",
+  "zh_CN": "船体刮擦"
+ },
+ "ice cracks": {
+  "de": "Eis knackt",
+  "es": "el hielo se agrieta",
+  "fr": "la glace craque",
+  "ja": "氷が割れる",
+  "pt_BR": "o gelo racha",
+  "zh_CN": "冰面开裂"
+ },
+ "ice groans": {
+  "de": "Eis ächzt",
+  "es": "el hielo gime",
+  "fr": "la glace gémit",
+  "ja": "氷がうなる",
+  "pt_BR": "o gelo geme",
+  "zh_CN": "冰层低响"
  },
  "landmark": {
   "de": "Wahrzeichen",
@@ -13671,6 +14719,38 @@
   "pt_BR": "acender a lâmpada de amarração",
   "zh_CN": "点亮系泊灯"
  },
+ "locator ping": {
+  "de": "Ortungssignal",
+  "es": "pitido del localizador",
+  "fr": "bip du détecteur",
+  "ja": "探知音",
+  "pt_BR": "bipe do localizador",
+  "zh_CN": "定位提示音"
+ },
+ "machine working": {
+  "de": "Maschine arbeitet",
+  "es": "una máquina funciona",
+  "fr": "une machine travaille",
+  "ja": "機械が動く",
+  "pt_BR": "uma máquina funciona",
+  "zh_CN": "机器运转"
+ },
+ "metal groans": {
+  "de": "Metall ächzt",
+  "es": "el metal gime",
+  "fr": "le métal gémit",
+  "ja": "金属がきしむ",
+  "pt_BR": "o metal geme",
+  "zh_CN": "金属吱嘎响"
+ },
+ "meteor rushes past": {
+  "de": "Meteor rast vorbei",
+  "es": "pasa un meteoro",
+  "fr": "un météore passe en trombe",
+  "ja": "流星が通りすぎる",
+  "pt_BR": "um meteoro passa",
+  "zh_CN": "流星飞过"
+ },
  "octopus": {
   "de": "Krake",
   "es": "pulpo",
@@ -13694,6 +14774,14 @@
   "ja": "指1本",
   "pt_BR": "um dedo",
   "zh_CN": "一指宽"
+ },
+ "phone ringing": {
+  "de": "Telefon klingelt",
+  "es": "suena un teléfono",
+  "fr": "le téléphone sonne",
+  "ja": "電話が鳴る",
+  "pt_BR": "um telefone toca",
+  "zh_CN": "电话铃响"
  },
  "pick up the beam": {
   "de": "den Träger aufheben",
@@ -13751,6 +14839,30 @@
   "pt_BR": "plantar a árvore",
   "zh_CN": "种下果树"
  },
+ "pod crashes": {
+  "de": "Kapsel schlägt auf",
+  "es": "la cápsula se estrella",
+  "fr": "la capsule s'écrase",
+  "ja": "ポッドが墜落",
+  "pt_BR": "a cápsula cai",
+  "zh_CN": "逃生舱坠落"
+ },
+ "pod door shuts": {
+  "de": "Kapseltür schließt sich",
+  "es": "se cierra la cápsula",
+  "fr": "la porte de la capsule se ferme",
+  "ja": "ポッドの扉が閉まる",
+  "pt_BR": "a cápsula se fecha",
+  "zh_CN": "舱门关闭"
+ },
+ "power building up": {
+  "de": "Energie baut sich auf",
+  "es": "la energía aumenta",
+  "fr": "l'énergie monte",
+  "ja": "パワーがたまる",
+  "pt_BR": "a energia aumenta",
+  "zh_CN": "能量积聚"
+ },
  "put the crate down": {
   "de": "Kiste abstellen",
   "es": "dejar la caja",
@@ -13799,6 +14911,30 @@
   "pt_BR": "ler a página na garrafa",
   "zh_CN": "读瓶中的信页"
  },
+ "robot at work": {
+  "de": "Roboter arbeitet",
+  "es": "un robot trabaja",
+  "fr": "un robot travaille",
+  "ja": "ロボットが作業中",
+  "pt_BR": "um robô trabalha",
+  "zh_CN": "机器人在工作"
+ },
+ "robot starts up": {
+  "de": "Roboter startet",
+  "es": "un robot se enciende",
+  "fr": "un robot démarre",
+  "ja": "ロボットが起動",
+  "pt_BR": "um robô liga",
+  "zh_CN": "机器人启动"
+ },
+ "rocket lifts off": {
+  "de": "Rakete hebt ab",
+  "es": "el cohete despega",
+  "fr": "la fusée décolle",
+  "ja": "ロケットが上昇",
+  "pt_BR": "o foguete decola",
+  "zh_CN": "火箭升空"
+ },
  "set it down": {
   "de": "absetzen",
   "es": "dejarlo aquí",
@@ -13814,6 +14950,14 @@
   "ja": "じょうごを起こす",
   "pt_BR": "endireitar o funil",
   "zh_CN": "扶正漏斗"
+ },
+ "ship's alarm": {
+  "de": "Schiffsalarm",
+  "es": "alarma de la nave",
+  "fr": "alarme du vaisseau",
+  "ja": "船の警報",
+  "pt_BR": "alarme da nave",
+  "zh_CN": "飞船警报"
  },
  "shut the slag gate": {
   "de": "Schlackentor schließen",
@@ -13879,6 +15023,14 @@
   "pt_BR": "puxar a alavanca",
   "zh_CN": "扳动拉杆"
  },
+ "toy duck squeaks": {
+  "de": "Quietscheente quietscht",
+  "es": "chirría un pato de goma",
+  "fr": "le canard en plastique couine",
+  "ja": "おもちゃのアヒルが鳴る",
+  "pt_BR": "um pato de borracha apita",
+  "zh_CN": "玩具鸭吱吱响"
+ },
  "turn the valve with the %s": {
   "de": "Ventil „%s“ zudrehen",
   "es": "girar la válvula «%s»",
@@ -13894,6 +15046,14 @@
   "ja": "植木鉢に水をやる",
   "pt_BR": "regar o vaso",
   "zh_CN": "给花盆浇水"
+ },
+ "workbench hums awake": {
+  "de": "Werkbank brummt los",
+  "es": "el banco de trabajo zumba",
+  "fr": "l'établi se met à ronronner",
+  "ja": "作業台が動き出す",
+  "pt_BR": "a bancada zumbe",
+  "zh_CN": "工作台嗡嗡启动"
  },
  "{@look}  [k]drag to turn[/k][p]turn[/p]": {
   "de": "{@look}  [k]ziehen zum Drehen[/k][p]drehen[/p]",
@@ -13982,6 +15142,30 @@
   "ja": "{pad:#2}  [p]写真を撮る[/p]",
   "pt_BR": "{pad:#2}  [p]tirar foto[/p]",
   "zh_CN": "{pad:#2}  [p]拍照[/p]"
+ },
+ "{pad:photo_take}  [p]take photo[/p]": {
+  "de": "{pad:photo_take}  [p]Foto machen[/p]",
+  "es": "{pad:photo_take}  [p]hacer foto[/p]",
+  "fr": "{pad:photo_take}  [p]prendre la photo[/p]",
+  "ja": "{pad:photo_take}  [p]撮る[/p]",
+  "pt_BR": "{pad:photo_take}  [p]tirar foto[/p]",
+  "zh_CN": "{pad:photo_take}  [p]拍照[/p]"
+ },
+ "{photo_panel}  hide panel": {
+  "de": "{photo_panel}  Leiste ausblenden",
+  "es": "{photo_panel}  ocultar panel",
+  "fr": "{photo_panel}  masquer le panneau",
+  "ja": "{photo_panel}  パネルを隠す",
+  "pt_BR": "{photo_panel}  ocultar painel",
+  "zh_CN": "{photo_panel}  收起面板"
+ },
+ "{photo_panel}  show panel": {
+  "de": "{photo_panel}  Leiste zeigen",
+  "es": "{photo_panel}  mostrar panel",
+  "fr": "{photo_panel}  afficher le panneau",
+  "ja": "{photo_panel}  パネルを出す",
+  "pt_BR": "{photo_panel}  mostrar painel",
+  "zh_CN": "{photo_panel}  显示面板"
  },
  "{scoop}  pick up": {
   "de": "{scoop}  aufheben",

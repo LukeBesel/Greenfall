@@ -375,10 +375,9 @@ func open_survey() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("open_globe") and not survey.is_open:
+	if Settings.just_pressed(event, "open_globe") and not survey.is_open:
 		# In the Command view Tab and Y are the next job (robots/sphere/sphere_command.gd).
-		if so.cam.view == "command" and ((event is InputEventKey and (event as InputEventKey).physical_keycode == KEY_TAB) \
-				or (event is InputEventJoypadButton and (event as InputEventJoypadButton).button_index == JOY_BUTTON_Y)):
+		if so.cam.view == "command" and Settings.is_order(event):
 			return
 		open_survey()
 		get_viewport().set_input_as_handled()

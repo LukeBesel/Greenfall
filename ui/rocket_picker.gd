@@ -101,6 +101,7 @@ func _ready() -> void:
 	_hint = PromptLabel.new(tr("{ui_cancel}  close"), 13)
 	_hint.align_center = true
 	vb.add_child(_hint)
+	MouseClose.inline(vb, tr("Close"), close)
 	get_viewport().size_changed.connect(func() -> void:  # the window or the interface scale changed under the open list
 		if is_open:
 			_fit.call_deferred())
@@ -119,7 +120,7 @@ func open(prefer_planets: bool = false) -> void:
 	EventBus.ui_modal_changed.emit(true)
 	if Subtitles.current:
 		Subtitles.current.hush(3600.0)  # a spoken line waits behind the list and plays on after
-	Audio.play("blip", 1.0, -8.0)
+	Audio.play("blip", 1.0, -8.0, 0.04, "menu")
 	if initial:
 		initial.call_deferred("grab_focus")
 
@@ -375,6 +376,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	# "ui_accept" (press the focused Fly): it closed the list before the button saw it, so a
 	# controller could not fly at all. A presses the button; B or Start closes.
 	var accept: bool = event.is_action("ui_accept")
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or (event.is_action_pressed("interact") and not accept):
+	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause") or (Settings.just_pressed(event, "interact") and not accept):
 		close()
 		get_viewport().set_input_as_handled()

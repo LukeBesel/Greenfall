@@ -262,6 +262,8 @@ func _build() -> void:
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 	col.add_child(_hint)
+	if not Settings.input_device_changed.is_connected(_say_how):
+		Settings.input_device_changed.connect(_say_how)
 	# At 720p with a large interface the five worlds and Close need
 	# two rows. Keep the readings above them within the lens margins.
 	_bar = HFlowContainer.new()
@@ -449,7 +451,7 @@ func _build_orrery() -> void:
 		var lab := Label3D.new()
 		lab.text = tr(str(en["name"])).to_upper()
 		lab.font_size = 56
-		lab.pixel_size = 0.032
+		lab.pixel_size = 0.032 * Settings.text_factor()
 		lab.outline_size = 12
 		lab.outline_modulate = Color(0.01, 0.03, 0.05, 0.8)
 		lab.no_depth_test = true
@@ -539,7 +541,7 @@ func _zoom_to(i: int, instant: bool = false) -> void:
 	if instant:
 		_show_remote(i)
 		return
-	Audio.play("whoosh", 1.2, -10.0)
+	Audio.play("whoosh", 1.2, -10.0, 0.04, "menu")
 	if _zoom_tw:
 		_zoom_tw.kill()
 	var tw := create_tween()
@@ -626,7 +628,7 @@ func _show_remote(i: int) -> void:
 	_first = _button(tr("Look ▶"), func() -> void: _cycle_look(1), 120.0)
 	_care_btn = _button("", _on_care, 300.0)
 	_button(tr("Back to system"), _show_system, 170.0)
-	_hint.text = tr("Right stick or drag: turn and zoom.  Keep an animal in the circle to log it.")
+	_say_how()
 	_refresh_remote()
 	if DevHooks.has("scope-debug"):  # [away] what the remote view was built from
 		print("[scope] remote %s: globe=%s robots=%d share=%.4f pending=%s | %s" % [str(en["name"]), str(snap.get("globe", false)),
@@ -637,6 +639,16 @@ func _show_remote(i: int) -> void:
 		_look_i = int(DevHooks.get_f("scope-look", 1.0)) - 1
 		_cycle_look(1)
 		_focus = _focus_goal
+
+
+## How to turn the view, for the device in the player's hands.
+func _say_how(_pad: bool = false) -> void:
+	if not is_open or mode != "remote":
+		return
+	var how: String = tr("Drag to turn, wheel to zoom.")
+	if Settings.last_input_pad:
+		how = tr("Left stick: turn and zoom.") if Settings.swap_sticks else tr("Right stick: turn and zoom.")
+	_hint.text = how + "  " + tr("Keep an animal in the circle to log it.")
 
 
 func _front_point() -> Vector3:
@@ -762,10 +774,10 @@ func _process(delta: float) -> void:
 	if not is_open or _cam == null:
 		return
 	_t += delta
-	var rx: float = Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_X)
-	var ry: float = Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_Y)
+	var rx: float = Input.get_axis("look_left", "look_right")
+	var ry: float = Input.get_axis("look_up", "look_down")
 	if absf(rx) > 0.2:
-		_yaw -= rx * delta * 1.2
+		_yaw -= rx * delta * 1.2 * Settings.stick_sensitivity * SphereInput.look_signs().x
 	if absf(ry) > 0.2:
 		_dist += ry * delta * 30.0
 	if mode == "system":
@@ -852,6 +864,17 @@ func _draw_reticle() -> void:
 		_reticle.draw_line(Vector2(x, y - 3.0), Vector2(x, y + 3.0), Color(col.r, col.g, col.b, 0.35), 1.0, true)
 
 
+## How far a drag turns the view (radians), read as the walk's look is: in screen pixels, so the same
+## at any interface scale, with the mouse speed and Invert look X. DRAG_TURN at the default speed.
+const DRAG_TURN: float = 0.005
+const DEFAULT_SPEED: float = 0.0035
+
+
+static func drag_turn(mm: InputEventMouseMotion) -> float:
+	var signs: Vector2 = SphereInput.look_signs()
+	return SphereInput.mouse_look(mm, signs.y, signs.x).x * DRAG_TURN * Settings.mouse_sensitivity / DEFAULT_SPEED
+
+
 func _on_view_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton:
 		var mb: InputEventMouseButton = ev
@@ -862,13 +885,13 @@ func _on_view_input(ev: InputEvent) -> void:
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
 			_dist = minf(_dist + 4.0, _dist_range().y)  # [camp]
 	elif ev is InputEventMouseMotion and _drag:
-		_yaw -= (ev as InputEventMouseMotion).relative.x * 0.005
+		_yaw -= drag_turn(ev as InputEventMouseMotion)
 
 
 func _unhandled_input(ev: InputEvent) -> void:
 	if not is_open:
 		return
-	if ev.is_action_pressed("ui_cancel") or ev.is_action_pressed("pause"):
+	if Settings.just_pressed(ev, "ui_cancel") or Settings.just_pressed(ev, "pause"):
 		get_viewport().set_input_as_handled()
 		if mode == "remote":
 			_show_system()

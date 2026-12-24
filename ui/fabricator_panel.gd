@@ -251,7 +251,7 @@ func _wire_focus() -> void:
 
 
 func _back(event: InputEvent, button: Button) -> void:
-	if not (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+	if not (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")):
 		return
 	if is_instance_valid(_entry) and _entry.is_visible_in_tree():
 		button.accept_event()
@@ -529,7 +529,7 @@ class Priority extends VBoxContainer:
 			_entry.grab_focus()
 
 	func _back(event: InputEvent, button: Button) -> void:
-		if (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")) and is_instance_valid(_entry):
+		if (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")) and is_instance_valid(_entry):
 			button.accept_event()
 			_entry.grab_focus()
 

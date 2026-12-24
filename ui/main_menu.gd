@@ -41,10 +41,13 @@ func _ready() -> void:
 		(load("res://tools/walk_pad_title.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("walk-controller"):  # every screen on a controller alone (tools/walk_controller.gd)
 		(load("res://tools/walk_controller.gd") as GDScript).call("attach", get_tree())
+	if DevHooks.has("walk-mouse"):  # from the title with the mouse alone (tools/walk_mouse.gd)
+		(load("res://tools/walk_mouse.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("pad-only"):  # a whole run on a controller, from the title on (tools/pad_only.gd)
 		(load("res://tools/pad_only.gd") as GDScript).call("title", self)
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the title screen (tools/ui_audit_run.gd)
 		DevHooks.tool("ui_audit_run").attach_title(get_tree())
+	SaidLately.lines.clear()
 	# Nothing to save on the title screen: keep the autosave timer and focus-loss saves from
 	# overwriting the player's slot with the blank in-memory state.
 	SaveManager.enabled = false

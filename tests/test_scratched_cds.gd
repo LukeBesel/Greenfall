@@ -42,12 +42,12 @@ func before_each() -> void:
 	_flags = GameState.flags
 	_stats = GameState.stats
 	_enabled = Audio.music_enabled
-	_volume = Vector2(Settings.master_volume, Settings.music_volume)
+	_volume = Vector2(Settings.master_volume, Settings.songs_volume)
 	_duck = Audio._duck
 	_duck_until = Audio._duck_until_us
 	Audio.music_enabled = true
 	Settings.master_volume = 0.7
-	Settings.music_volume = 0.55
+	Settings.songs_volume = 0.55
 	Audio._duck_until_us = 0
 	Audio._duck = 0.0
 	GameState.flags = {"songs": {"found": ["sunbaked"], "first_cd": true}}
@@ -65,7 +65,7 @@ func after_each() -> void:
 	_deck.set_context("none")
 	Audio.music_enabled = _enabled
 	Settings.master_volume = _volume.x
-	Settings.music_volume = _volume.y
+	Settings.songs_volume = _volume.y
 	Audio._duck = _duck
 	Audio._duck_until_us = _duck_until
 	GameState.flags = _flags
@@ -88,9 +88,9 @@ func test_first_cd_popup_only_claims_live_autoplay() -> void:
 	assert_true(_deck.toggle_listening())
 	assert_false(headline in Tunes.first_cd_text(id, _deck))
 	assert_true(_deck.toggle_listening())
-	Settings.music_volume = 0.0
+	Settings.songs_volume = 0.0
 	assert_false(headline in Tunes.first_cd_text(id, _deck))
-	Settings.music_volume = 0.55
+	Settings.songs_volume = 0.55
 	assert_true(Tunes.hold(ID))
 	assert_true(_deck.play_once(ID))
 	assert_false(headline in Tunes.first_cd_text(id, _deck))
@@ -123,9 +123,9 @@ func test_cancelled_and_blocked_requests_keep_the_disc() -> void:
 	Audio.music_enabled = false
 	assert_false(_deck.play_once(ID))
 	Audio.music_enabled = true
-	Settings.music_volume = 0.0
+	Settings.songs_volume = 0.0
 	assert_false(_deck.play_once(ID))
-	Settings.music_volume = 0.55
+	Settings.songs_volume = 0.55
 	Settings.master_volume = 0.0
 	assert_false(_deck.play_once(ID))
 	Settings.master_volume = 0.7
@@ -379,7 +379,7 @@ func test_pickup_panel_displays_the_disc_and_focuses_the_choice_that_keeps_it() 
 	assert_does_not_have(CdFinds.pending(), KEY)
 	for i: int in Tunes.case_size() - 1:
 		assert_true(Tunes.hold("clean_sweep"))
-	Settings.music_volume = 0.0
+	Settings.songs_volume = 0.0
 	CdFinds.pending()["s:morning_shift"] = {"hex": 5, "scratched": true}
 	panel.ask("morning_shift")
 	await get_tree().process_frame
@@ -395,7 +395,7 @@ func test_pickup_panel_displays_the_disc_and_focuses_the_choice_that_keeps_it() 
 	assert_has(CdFinds.pending(), "s:morning_shift")
 	await get_tree().process_frame
 	await get_tree().process_frame
-	Settings.music_volume = 0.55
+	Settings.songs_volume = 0.55
 	panel.ask("morning_shift")
 	assert_string_contains(panel._ask_hint.text, "come back later")
 	panel._leave.pressed.emit()

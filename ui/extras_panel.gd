@@ -509,13 +509,13 @@ func _nursery_crew(right: VBoxContainer, fl: Fleet) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	if Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		close_panel()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev"):
+	elif Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev"):
 		var tabs: Array[String] = open_tabs()  # [qafix] only the tabs that are there
 		var i: int = maxi(tabs.find(tab), 0)
-		_set_tab(tabs[(i + (1 if event.is_action_pressed("ui_tab_next") else tabs.size() - 1)) % tabs.size()])
+		_set_tab(tabs[(i + (1 if Settings.just_pressed(event, "ui_tab_next") else tabs.size() - 1)) % tabs.size()])
 		get_viewport().set_input_as_handled()
 
 
@@ -540,7 +540,7 @@ class BeforeAfterView extends Control:
 				draw_texture_rect(after, r, false)
 				_tag(font, after_label, Vector2(size.x - 10.0, 22.0), true)
 				return
-			draw_string(font, Vector2(16, size.y * 0.5), TranslationServer.translate("No picture yet"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.MUTED)
+			draw_string(font, Vector2(16, size.y * 0.5), TranslationServer.translate("No picture yet"), HORIZONTAL_ALIGNMENT_LEFT, -1, ReadableUI.px(16), UITheme.MUTED)
 			return
 		if after == null:
 			draw_texture_rect(before, r, false)
@@ -558,7 +558,8 @@ class BeforeAfterView extends Control:
 	func _tag(font: Font, text: String, at: Vector2, right: bool) -> void:
 		if text == "":
 			return
-		var tw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+		var px: int = ReadableUI.px(13)
+		var tw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 		var x: float = at.x - tw - 12.0 if right else at.x
-		draw_rect(Rect2(x, at.y - 15.0, tw + 12.0, 20.0), Color(0, 0, 0, 0.55))
-		draw_string(font, Vector2(x + 6.0, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+		draw_rect(Rect2(x, at.y - px - 3.0, tw + 12.0, px + 8.0), Color(0, 0, 0, 0.55))
+		draw_string(font, Vector2(x + 6.0, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color.WHITE)

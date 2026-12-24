@@ -663,7 +663,7 @@ class NookLumi extends Patch:
 	var lifts := 0
 	func _is_shut(close: bool = false) -> bool:
 		return not (close and fits_out)
-	func _rescue() -> void:
+	func _rescue(_wedged: bool = false) -> void:
 		lifts += 1
 
 

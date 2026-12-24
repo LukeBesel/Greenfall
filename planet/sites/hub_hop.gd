@@ -121,6 +121,7 @@ func _show_skip_hint(on: bool) -> void:
 	if not on:
 		return
 	_skip_in = cfg("skip_after_s", SKIP_AFTER_S)
+	_skip_asked = false
 	_skip_hint = CanvasLayer.new()
 	_skip_hint.layer = COVER_LAYER + 1
 	add_child(_skip_hint)
@@ -133,6 +134,10 @@ func _show_skip_hint(on: bool) -> void:
 	l.offset_right = -24.0
 	l.offset_top = 18.0
 	_skip_hint.add_child(l)
+	MouseClose.add(_skip_hint, tr("Skip"), func() -> void: _skip_asked = true)
+
+
+var _skip_asked: bool = false  # the mouse's Skip button (ui/mouse_close.gd)
 
 
 func _notification(what: int) -> void:
@@ -150,7 +155,7 @@ func _process(delta: float) -> void:
 	if _skip_in > 0.0:
 		_skip_in -= delta
 		return
-	if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("ui_accept") or DevHooks.has("hop-skip"):
+	if _skip_asked or Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("ui_accept") or DevHooks.has("hop-skip"):
 		_skipped = true
 		_show_skip_hint(false)
 
@@ -500,6 +505,8 @@ func _board(at: Transform3D, lumi: Patch, cam: SphereCam, skip_ready: bool = tru
 	cam.max_distance = 40.0
 	lumi.visible = false
 	lumi.process_mode = Node.PROCESS_MODE_DISABLED
+	if lumi.input is SphereInput:
+		(lumi.input as SphereInput).clear_toggles()  # he does not walk or boost on after the flight
 	Hitch.mark("flight board", h)
 
 
@@ -569,6 +576,8 @@ func _step_off(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerr
 	lumi.process_mode = Node.PROCESS_MODE_INHERIT
 	lumi.visible = not silent
 	lumi.place_on_sphere(step, face)
+	if lumi.input is SphereInput:
+		(lumi.input as SphereInput).clear_toggles()
 	if _skipped and lumi.input is PlayerInput:
 		(lumi.input as PlayerInput).swallow()  # the last skip press belongs to the flight
 	if in_view and lumi.input is SphereInput:

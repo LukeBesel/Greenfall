@@ -45,7 +45,7 @@ func focus_controls(row: Button) -> void:
 
 
 func _back(event: InputEvent, button: Button) -> void:
-	if (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")) and is_instance_valid(_entry) and _entry.is_visible_in_tree():
+	if (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")) and is_instance_valid(_entry) and _entry.is_visible_in_tree():
 		button.accept_event()
 		_entry.grab_focus()
 

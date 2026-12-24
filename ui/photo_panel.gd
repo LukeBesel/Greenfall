@@ -141,8 +141,8 @@ func _hint_row(open: bool = true) -> Container:
 		row.add_theme_constant_override(s, 18)
 	row.add_theme_constant_override("v_separation", 4)
 	var hints: Array[String] = [tr("{@look}  [k]drag to turn[/k][p]turn[/p]"), tr("{@move}  move"),
-		tr("{kbd:open_globe}{pad:#3}  hide panel") if open else tr("{kbd:open_globe}{pad:#3}  show panel"),
-		tr("{pad:#2}  [p]take photo[/p]"), tr("{ui_cancel}  close")]
+		tr("{photo_panel}  hide panel") if open else tr("{photo_panel}  show panel"),
+		tr("{pad:photo_take}  [p]take photo[/p]"), tr("{ui_cancel}  close")]
 	for i: int in hints.size():
 		var l := PromptLabel.new(hints[i], 14, UITheme.CREAM)
 		l.set_meta("slot", i)
@@ -277,8 +277,8 @@ func toggle(p: VBoxContainer, text: String, key: String) -> void:
 		owner_mode.set_value(key, v)
 		Audio.play("click", 1.1 if v else 0.9, -10.0))
 	b.gui_input.connect(func(e: InputEvent) -> void:
-		if e.is_action_pressed("ui_left") or e.is_action_pressed("ui_right"):
-			b.button_pressed = e.is_action_pressed("ui_right")
+		if Settings.just_pressed(e, "ui_left") or Settings.just_pressed(e, "ui_right"):
+			b.button_pressed = Settings.just_pressed(e, "ui_right")
 			b.accept_event())
 	_rows[key] = {"kind": "toggle", "ctl": b}
 	_row(p, text, b)

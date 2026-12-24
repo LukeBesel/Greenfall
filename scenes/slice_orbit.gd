@@ -39,6 +39,7 @@ var dev: OrbitDev
 var layers: OrbitLayers  # [orbE]
 var view_mode: String = "follow"
 var sites: OrbitSites  # [orbD]
+var mouse_bar: MouseBar
 var hub_states: Dictionary = {}  # site index (str) -> {level} (core/save_orbit.gd); the Hub port fills it
 
 
@@ -299,6 +300,9 @@ func build(p_world: Node3D) -> void:
 	var juno := JunoHub.new()  # the one button for the map, the robots, the goals, the music and the rest
 	juno.world = w
 	w.add_child(juno)
+	mouse_bar = MouseBar.new()  # the mouse on its own (Settings.mouse_only)
+	mouse_bar.world = w
+	w.add_child(mouse_bar)
 	layers = await OrbitLayers.attach(self)  # [orbE] sky + day/night, Glim, future layer, survey, system map, photo mode
 	globe.stats["layers_ms"] = Time.get_ticks_msec() - tq
 	BuildBudget.lap("orbit layers")
@@ -714,6 +718,8 @@ func any_screen_open() -> bool:
 		return true
 	var juno := JunoHub.of(w)
 	if juno and juno.holds_play():
+		return true
+	if mouse_bar and mouse_bar.is_open:
 		return true
 	var film: Variant = w.get("intro")
 	if film is Intro and (film as Intro).busy():  # the opening film: Esc skips it, nothing opens over it
@@ -1505,18 +1511,22 @@ func _on_pad_lost() -> void:
 func unhandled_input(event: InputEvent) -> void:
 	if any_screen_open() or overlay_open():
 		return
-	if event.is_action_pressed("ui_cancel") and cam.view == "command":
+	if Settings.just_pressed(event, "ui_cancel") and cam.view == "command":
 		# [g4pad] B / Esc leaves the Command view, not only the button that opened it.
 		set_command_view(false)
 		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_cancel") and cam.lens_view:
+	elif Settings.just_pressed(event, "ui_cancel") and cam.lens_view:
 		cam.lens_view = false
 		w.get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("pause"):
+	elif Settings.just_pressed(event, "pause"):
 		_pause()
 		w.get_viewport().set_input_as_handled()
 	elif cam.view != "command" and event is InputEventMouseButton and (event as InputEventMouseButton).pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not w.get("bot"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		var lumi := w.get("patch") as Patch
+		var keys: SphereInput = lumi.input as SphereInput if lumi else null
+		if keys:
+			keys.skip_click()
 
 
 # --- Persistence: GameState.orbit -------------------------------------------------------

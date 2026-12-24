@@ -145,19 +145,25 @@ func _set_lit(on: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if lumi == null or not event.is_action_pressed("interact"):
+	if lumi == null or not Settings.just_pressed(event, "interact"):
 		return
 	if lumi.input is PlayerInput and not (lumi.input as PlayerInput).enabled:
 		return  # a screen has the keys (the map leaves the game running): E there threw Lumi off the sled
+	if use():
+		get_viewport().set_input_as_handled()
+
+
+## What E does to the sled: gets him off, or on when it is his to ride. False: E is not the sled's.
+func use() -> bool:
 	if mounted:
 		dismount()
 	elif takes_e():
 		mount()
 	else:
-		return
-	get_viewport().set_input_as_handled()
+		return false
 	if lumi.input is PlayerInput:  # Lumi reads E (and A, the hop) from the device: the same press picked up a bale
 		(lumi.input as PlayerInput).swallow()
+	return true
 
 
 ## [O224] A town that streams in (or grows) where the sled was parked can bury it in a building, out
@@ -248,6 +254,7 @@ func mount() -> void:
 	lumi.add_child(self)
 	transform = Transform3D.IDENTITY
 	mounted = true
+	_stop_toggles()
 	_prev_fwd = Vector3.ZERO
 	Audio.play("whoosh", 1.4, -8.0)
 	mounted_changed.emit(true)
@@ -274,10 +281,17 @@ func dismount() -> void:
 	_model.rotation = Vector3.ZERO
 	lumi.global_position += step
 	mounted = false
+	_stop_toggles()
 	_got_off = true
 	Audio.loop("sled_loop", 0.0)
 	Audio.play("whoosh", 1.1, -12.0)
 	mounted_changed.emit(false)
+
+
+## A walk or a boost switched on (not held) ends as he gets on or off: the speed is another one.
+func _stop_toggles() -> void:
+	if lumi.input is SphereInput:
+		(lumi.input as SphereInput).clear_toggles()
 
 
 ## [O088] Where he steps off: 1.6 m to his right as before, else left, back, forward (then the

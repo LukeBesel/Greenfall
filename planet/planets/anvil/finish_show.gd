@@ -87,7 +87,7 @@ func _run() -> void:
 		if not _cine.skipped:
 			var subs: Subtitles = Subtitles.current
 			var held: float = 0.0
-			while held < HOLD_MAX_S and not _cine.skipped and is_instance_valid(subs) and subs.is_busy():
+			while held < HOLD_MAX_S * Subtitles.hold_now() and not _cine.skipped and is_instance_valid(subs) and subs.is_busy():
 				await _cine.frame
 				held += get_process_delta_time()
 		_cine.fade_to(1.0, FADE_OUT_S)

@@ -602,6 +602,7 @@ func _build_screen() -> void:
 	_hint.offset_right = -24
 	_hint.offset_top = 24
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	StoryPause.dress(_hint, 0.55)
 	_layer.add_child(_hint)
 	_pauser = StoryPause.new()
 	add_child(_pauser)

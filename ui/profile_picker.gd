@@ -324,6 +324,7 @@ static func _limit_name(entry: LineEdit) -> void:
 			var caret := entry.caret_column
 			entry.text = ProfileSlots.clean_name(value)
 			entry.caret_column = mini(caret, entry.text.length()))
+	LetterGrid.attach(entry)  # letters to pick when a controller is in use
 
 
 func _ask_name(n: int) -> void:
@@ -495,7 +496,7 @@ func _field(entry: LineEdit, back_to: Vector2i) -> void:
 	entry.custom_minimum_size = Vector2(0, 46)
 	entry.add_theme_font_size_override("font_size", 18)
 	entry.gui_input.connect(func(event: InputEvent) -> void:
-		if event.is_action_pressed("ui_cancel"):
+		if Settings.just_pressed(event, "ui_cancel"):
 			entry.accept_event()
 			_close_dialog()
 			_focus(back_to))
@@ -566,7 +567,7 @@ func _hold_page(held: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or not event.is_action_pressed("ui_cancel"):
+	if not visible or not Settings.just_pressed(event, "ui_cancel"):
 		return
 	if _worlds and is_instance_valid(_worlds) and _worlds.visible:
 		return  # the world list handles its own cancel

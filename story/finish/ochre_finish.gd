@@ -313,6 +313,10 @@ func _resolve(tracks: Dictionary) -> Dictionary:
 	return out
 
 
+## With Reduced motion every shot is a still, taken this far along its move (as Tidewell's film).
+const STILL_AT: float = 0.6
+
+
 func _step(dt: float) -> void:
 	var i: int = 0
 	while i + 1 < _shots.size() and _t >= float(_shots[i][1]):
@@ -340,7 +344,7 @@ func _step(dt: float) -> void:
 	_set.amounts["wide"] = float(sh.get("stream_wide", 1.0))
 	# The camera.
 	var c: Dictionary = sh.get("cam", {})
-	var k: float = _ease(clampf((_t - t0) / dur, 0.0, 1.0), str(c.get("ease", "inout")))
+	var k: float = STILL_AT if Settings.reduced_motion else _ease(clampf((_t - t0) / dur, 0.0, 1.0), str(c.get("ease", "inout")))
 	var anchor: String = str(c.get("anchor", "spring"))
 	var look_anchor: String = str(c.get("look_anchor", anchor))
 	var from: Vector3 = _v(c.get("from"), Vector3(0, 3, -12))

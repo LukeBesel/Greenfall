@@ -43,10 +43,11 @@ static func _shown(c: CanvasItem) -> bool:
 
 
 ## Where the control is laid out on screen. Its own scale is left out: a button that grows a
-## little while it has the focus (UITheme.juice) is not off its row.
+## little while it has the focus (UITheme.juice) is not off its row. A part of the HUD drawn larger
+## by HUD size counts as drawn (HUD.grow_from marks it).
 static func rect_of(c: Control) -> Rect2:
 	var xf: Transform2D = c.get_global_transform_with_canvas()
-	if c.scale != Vector2.ONE and c.scale.x != 0.0 and c.scale.y != 0.0:
+	if not c.has_meta(&"hud_scaled") and c.scale != Vector2.ONE and c.scale.x != 0.0 and c.scale.y != 0.0:
 		var p: Vector2 = c.pivot_offset
 		xf = xf * Transform2D(0.0, p) * Transform2D.IDENTITY.scaled(Vector2.ONE / c.scale) * Transform2D(0.0, -p)
 	return (xf * Rect2(Vector2.ZERO, c.size)).abs()

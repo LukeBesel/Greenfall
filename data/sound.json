@@ -16,9 +16,14 @@
   "Songs": 0.0,
   "Ambience": -3.0,
   "SFX": 0.0,
+  "Voices": 0.0,
+  "Robots": 0.0,
   "UI": 0.0,
-  "Jingles": 0.0
+  "Jingles": 0.0,
+  "Jukebox": 4.28
  },
+ "_doc_bus_of_tag": "bus_of_tag: the bus of every sound played with that tag, when the sound has no line of its own in bus_of. robot: the Robots slider. menu: whooshes and blips of a screen, the Interface slider. speech is the blip as Lumi, Juno and WREN speak it (Voices), robot_hello a robot starting up (Robots). Jukebox: the waltz of the jukebox in town follows the Music slider, but not the hush it asks for itself; its trim, and menu:whoosh and menu:blip in sound_db, make up for the slider they used to follow (at the start levels they sound as loud as before).",
+ "bus_of_tag": {"robot": "Robots", "menu": "UI"},
  "bus_of": {
   "ui_press": "UI",
   "ui_focus": "UI",
@@ -43,6 +48,8 @@
   "shelf_set": "UI",
   "click": "UI",
   "focus": "UI",
+  "speech": "Voices",
+  "robot_hello": "Robots",
   "tick": "UI",
   "buy": "Jingles",
   "fanfare": "Jingles",
@@ -96,6 +103,8 @@
   "scoop:blip": -80.0,
   "scoop:clink": -80.0,
   "scoop:pop": 0.0,
+  "menu:whoosh": 1.02,
+  "menu:blip": 1.02,
   "click": -3.0,
   "buy": -11.0,
   "fanfare": -7.0,
@@ -165,7 +174,7 @@
  "variety": {
   "chance": {"lumi:squeak": 0.45, "groan": 0.35},
   "once_until": {"chest:buzz": "chest"},
-  "max_voices": {"find_rare": 1, "find": 2, "hex_done": 2, "chime": 2, "sparkle": 3, "fanfare": 1, "ding": 2, "click": 1, "coin": 2, "bin_spill": 1, "robot_start": 1, "roar": 3, "glasswing_call": 1, "skipper_click": 1, "mossback_tuck": 1, "longback_breath": 1},
+  "max_voices": {"find_rare": 1, "find": 2, "hex_done": 2, "chime": 2, "sparkle": 3, "fanfare": 1, "ding": 2, "click": 1, "coin": 2, "bin_spill": 1, "robot_start": 1, "robot_hello": 1, "roar": 3, "glasswing_call": 1, "skipper_click": 1, "mossback_tuck": 1, "longback_breath": 1},
   "soften": {
    "scoop:clink": [0.9, 1.0, 5.0],
    "scoop:pop": [1.2, 1.5, 6.0],

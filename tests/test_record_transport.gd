@@ -135,7 +135,7 @@ func test_reopening_a_spent_disc_offers_pause_without_a_replay_row() -> void:
 	var previous_deadline := Audio._duck_until_us
 	var previous_pause: bool = deck.paused
 	var enabled: bool = Audio.music_enabled
-	var original_volume := Vector2(Settings.master_volume,Settings.music_volume)
+	var original_volume := Vector2(Settings.master_volume,Settings.songs_volume)
 	_picker.close()
 	deck.manual = true
 	deck.set_paused(false)
@@ -143,7 +143,7 @@ func test_reopening_a_spent_disc_offers_pause_without_a_replay_row() -> void:
 	Audio._duck = 0.5
 	Audio.music_enabled = true
 	Settings.master_volume = 0.7
-	Settings.music_volume = 0.55
+	Settings.songs_volume = 0.55
 	deck.set_context("play")
 	assert_true(Tunes.hold(ID))
 	assert_true(Tunes.play_scratched(ID))
@@ -185,7 +185,7 @@ func test_reopening_a_spent_disc_offers_pause_without_a_replay_row() -> void:
 	Audio._duck = previous_duck
 	Audio.music_enabled = enabled
 	Settings.master_volume = original_volume.x
-	Settings.music_volume = original_volume.y
+	Settings.songs_volume = original_volume.y
 
 
 func test_lumi_preview_does_not_apply_a_matching_outfit() -> void:

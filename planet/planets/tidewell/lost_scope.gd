@@ -539,7 +539,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED  # the pointer came loose in another window
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or MouseClose.leaves(event):
 		_leave()
 	elif event.is_action_pressed("interact"):
 		if _phase == Phase.LOOK:

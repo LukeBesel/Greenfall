@@ -800,7 +800,8 @@ func _process(delta: float) -> void:
 		_face.set_shader_parameter("blink", _blink_v)
 		_face.set_shader_parameter("energy", 1.6 + _wake * 1.4 + _charge * 3.0)
 	if _lamp:
-		_lamp.emission_energy_multiplier = 7.0 if fmod(_t, lerpf(2.6, 1.3, _wake)) < 0.12 else lerpf(0.5, 1.6, _wake)
+		var lit: bool = fmod(_t, lerpf(2.6, 1.3, _wake)) < 0.12 and not Settings.calm_light()
+		_lamp.emission_energy_multiplier = 7.0 if lit else lerpf(0.5, 1.6, _wake)
 	var pulse: float = lerpf(0.45, 1.0, _wake) + _charge * (1.0 + 0.6 * sin(_t * (8.0 + 20.0 * _charge)))
 	for m: StandardMaterial3D in _glow_mats:
 		m.emission_energy_multiplier = float(m.get_meta("base")) * pulse

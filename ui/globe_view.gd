@@ -28,6 +28,7 @@ var _shell_snap: Image
 var _survey_globe: SurveyGlobe
 var patch_cell_provider: Callable = func() -> int: return -1
 var is_open: bool = false
+var _blind: bool = false  # the palette the legend and the globe were painted with
 
 var _snapshot := PackedByteArray()
 var _snapshot_time: float = -1.0
@@ -283,7 +284,10 @@ func _ready() -> void:
 		dot.custom_minimum_size = Vector2(12, 12)
 		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		dot.add_theme_stylebox_override("panel", UITheme.box(_legend_col(lg[0]), Color(0, 0, 0, 0), 0, 4, 0))
-		ground.add_child(_legend_entry(dot, lg[1]))
+		var entry := _legend_entry(dot, lg[1])
+		ground.add_child(entry)
+		if lg[0] == PlanetData.State.JUNK:
+			RoleMark.Swatch.on(entry)  # trash is hatched on the globe too
 	var states := _legend_row()
 	for key: Array in [["dirty", tr("Dirty")], ["progress", tr("In progress")], ["sprout", tr("Restored")]]:
 		states.add_child(_legend_entry(_glyph_rect(key[0], 16.0), key[1]))
@@ -298,6 +302,10 @@ func _ready() -> void:
 		var r: HBoxContainer = UITheme.stat_row(k[1], k[2])
 		r.name = k[0]
 		_rows.add_child(r)
+		if k[0] == "junk":
+			RoleMark.Swatch.on(r)
+	_blind = UITheme.colorblind()
+	Settings.changed.connect(_follow_palette)
 	_age = UITheme.label("", 14, UITheme.MUTED)
 	b1.add_child(_age)
 	_ark = UITheme.label("", 14, MapGlyphs.LEAF)  # [bloom] Seed Ark / Verdance Bloom line
@@ -367,6 +375,7 @@ func _ready() -> void:
 	_holo_button(_find_btn)
 	_find_btn.pressed.connect(find_lumi)
 	_controls.add_child(_find_btn)
+	MouseClose.inline(_controls, tr("Close"), func() -> void: MouseClose.send(self, "open_globe"))
 	_top_plate = top
 	_left_card = left
 	left.minimum_size_changed.connect(_fit_survey)
@@ -534,7 +543,7 @@ func open_view() -> void:
 	_root.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
-	Audio.play("whoosh", 0.7, -8.0)
+	Audio.play("whoosh", 0.7, -8.0, 0.04, "menu")
 	var ht: int = Hitch.t()
 	_set_handheld(holder != null and world_root != null)
 	if not _handheld:
@@ -655,7 +664,7 @@ func close_view() -> void:
 	_root.visible = false
 	_set_handheld(false)
 	_show_hud(true)
-	Audio.play("whoosh", 1.1, -12.0)  # the hologram folds away (opening had a sound, closing had none)
+	Audio.play("whoosh", 1.1, -12.0, 0.04, "menu")  # the hologram folds away (opening had a sound, closing had none)
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 
@@ -1132,6 +1141,7 @@ func _build_mesh() -> void:
 			col = col.lerp(Color(1.0, 0.85, 0.6), 0.3)
 		if st == PlanetData.State.JUNK:
 			col = col.darkened(0.25 * planet.junk[i])
+			col.a = 1.0 - clampf(planet.junk[i], 0.0, 1.0)  # not drawn: the hologram's hatch reads it
 		col = col.srgb_to_linear()
 		var c: Vector3 = g.centers[i] * (1.0 + (0.004 if st != PlanetData.State.WATER else -0.002))
 		var corners: PackedVector3Array = g.corners(i)
@@ -1206,6 +1216,12 @@ func _lat_long_mesh() -> ArrayMesh:
 	return m
 
 
+## The look stick on the map follows the look speed and both inverts. (Taking hold of the globe with
+## the mouse does not: it goes with the hand.)
+static func stick_turn(push: Vector2) -> Vector2:
+	return push * SphereInput.look_signs() * Settings.stick_sensitivity
+
+
 func _process(delta: float) -> void:
 	if not is_open:
 		if _survey_globe == null and shell and progress_mode():  # ready before the map is first opened
@@ -1216,7 +1232,7 @@ func _process(delta: float) -> void:
 	if _drag and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):  # let go outside the window
 		_end_drag()
 	# [deck] Right stick spins and tilts the globe; the shoulders zoom (held, not per event).
-	var look: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	var look: Vector2 = stick_turn(Input.get_vector("look_left", "look_right", "look_up", "look_down"))
 	if look == Vector2.ZERO and not Settings.last_input_pad:  # [v10ui] keyboard: the move keys turn it
 		look = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	if look != Vector2.ZERO and free:
@@ -1472,7 +1488,7 @@ func view_state() -> Dictionary:
 
 ## The map key shuts the map here, ahead of the buttons: Tab also moves the focus between them.
 func _input(event: InputEvent) -> void:
-	if is_open and event.is_action_pressed("open_globe"):
+	if is_open and Settings.just_pressed(event, "open_globe"):
 		close_view()  # (a flight stays)
 		get_viewport().set_input_as_handled()
 
@@ -1480,17 +1496,17 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("lens_view"):
+	if Settings.just_pressed(event, "lens_view"):
 		find_lumi()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	elif Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		if _flight_locked or _fly_t >= 0.0:
 			get_viewport().set_input_as_handled()
 			return
 		close_view()
 		get_viewport().set_input_as_handled()
-	elif event is InputEventKey and (event.is_action_pressed("zoom_in") or event.is_action_pressed("zoom_out")):
-		_zoom_by(0.9 if event.is_action_pressed("zoom_in") else 1.1)
+	elif event is InputEventKey and (Settings.just_pressed(event, "zoom_in") or Settings.just_pressed(event, "zoom_out")):
+		_zoom_by(0.9 if Settings.just_pressed(event, "zoom_in") else 1.1)
 		get_viewport().set_input_as_handled()
 	# (Controller spin / zoom: polled in _process.)
 
@@ -1994,5 +2010,26 @@ func focus_on(cell: int, at_once: bool = true) -> void:
 
 
 ## Legend / bar colour for a cell state (colour-blind palette aware).
+## The map has its own colour-blind palette: its legend and its globe take it as soon as it is picked.
+func _follow_palette() -> void:
+	if _blind == UITheme.colorblind():
+		return
+	_blind = UITheme.colorblind()
+	var states: Dictionary = {"junk": PlanetData.State.JUNK, "clean": PlanetData.State.CLEAN, "planted": PlanetData.State.PLANTED,
+		"growing": PlanetData.State.GROWING, "restored": PlanetData.State.RESTORED}
+	for row: Node in _rows.get_children():
+		if states.has(str(row.name)):
+			_paint_swatch(row, states[str(row.name)])
+	var short: Array[int] = [PlanetData.State.JUNK, PlanetData.State.CLEAN, PlanetData.State.RESTORED]
+	for i: int in short.size():
+		_paint_swatch(_legend.get_child(0).get_child(i), short[i], 4)  # the first row: the ground's colours
+	if is_open:
+		_build_mesh()
+
+
+func _paint_swatch(row: Node, state: int, corner: int = 6) -> void:
+	(row.get_child(0) as Panel).add_theme_stylebox_override("panel", UITheme.box(_legend_col(state), Color(0, 0, 0, 0), 0, corner, 0))
+
+
 func _legend_col(state: int) -> Color:
 	return UITheme.globe_state_color(state, COLORS.get(state, Color.WHITE))

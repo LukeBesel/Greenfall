@@ -196,7 +196,7 @@ func _on_view(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	var stick := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_X)
+	var stick := Input.get_axis("look_left", "look_right")
 	if absf(stick) > 0.2:
 		_spin(stick*delta*2.4)
 

@@ -75,7 +75,7 @@ func _style() -> void:
 	_pin.text = tr("Pinned") if pinned else tr("Pin goal")
 	_pin.tooltip_text = tr("Show this price on screen while you play.")
 	Inst.tab(_pin, pinned)
-	_hint.set_template(("[p]{buy_max}  %s     [/p]" % tr("amount") if levels else "") + "{kbd:pin_goal}{pad:#%d}" % JOY_BUTTON_X)
+	_hint.set_template(("[p]{buy_max}  %s     [/p]" % tr("amount") if levels else "") + "{pin_goal}")
 
 
 func set_amount(n: int) -> void:
@@ -99,10 +99,9 @@ func toggle_pin() -> void:
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or event.is_echo():
 		return
-	var pad := event as InputEventJoypadButton
-	if levels and event.is_action_pressed("buy_max"):
+	if levels and Settings.just_pressed(event, "buy_max"):
 		set_amount(AMOUNTS[(AMOUNTS.find(BenchLists.amount) + 1) % AMOUNTS.size()])
-	elif (event is InputEventKey and event.is_action_pressed("pin_goal")) or (pad and pad.pressed and pad.button_index == JOY_BUTTON_X):
+	elif Settings.just_pressed(event, "pin_goal"):
 		toggle_pin()
 	else:
 		return

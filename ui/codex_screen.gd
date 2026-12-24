@@ -7,6 +7,7 @@ extends CanvasLayer
 ##   Curiosities  every easter egg: a silhouette and a hint until found, then its story
 ##   Collection   keepsakes, trinkets and Museum progress
 ##   Artists      music and credits
+##   Said lately  the last lines anybody spoke (ui/said_lately.gd)
 ## What is found stands in front, with its name; what is still out there is one small dim shape each,
 ## which gives its hint. The chosen one is cyan and shows on the right.
 
@@ -22,6 +23,7 @@ const TABS: Array[Dictionary] = [
 	{"id": "curiosities", "name": "Curiosities"},
 	{"id": "collection", "name": "Collection"},
 	{"id": "artists", "name": "Artists"},  # [tunes]
+	{"id": "said", "name": "Said lately"},
 ]
 # l10n:end
 ## The widest and tallest the book gets: on a large or ultra-wide screen it stays in the middle.
@@ -198,7 +200,7 @@ func open_screen(tab: String = "") -> void:
 	_build_tab()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
-	Audio.play("whoosh", 1.5, -14.0)
+	Audio.play("whoosh", 1.5, -14.0, 0.04, "menu")
 	if _tween:
 		_tween.kill()
 	_root.modulate.a = 0.0
@@ -239,12 +241,12 @@ func _set_tab(id: String) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev"):
+	if Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev"):
 		var i: int = 0
 		for k: int in TABS.size():
 			if TABS[k]["id"] == _tab:
 				i = k
-		var step: int = 1 if event.is_action_pressed("ui_tab_next") else TABS.size() - 1
+		var step: int = 1 if Settings.just_pressed(event, "ui_tab_next") else TABS.size() - 1
 		_set_tab(str(TABS[(i + step) % TABS.size()]["id"]))
 		get_viewport().set_input_as_handled()
 
@@ -252,7 +254,7 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("open_juno") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	if Settings.just_pressed(event, "open_juno") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		close_screen()
 		get_viewport().set_input_as_handled()
 
@@ -297,9 +299,10 @@ func _build_tab() -> void:
 			first = _build_collection()
 		"artists":
 			first = CodexArtists.build(self, _body)  # [tunes]
-	if first:
-		_focus_first = first
-		_focus_tab.call_deferred()
+		"said":
+			first = SaidLately.build(_body)
+	_focus_first = first if first else _tab_buttons[_tab]  # an empty page has nothing to stand on
+	_focus_tab.call_deferred()
 
 
 var _focus_first: Control

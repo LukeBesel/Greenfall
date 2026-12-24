@@ -30,13 +30,15 @@ func _ready() -> void:
 	var t := UITheme.label(tr("Paused"), 26, Color(0.95, 0.94, 0.9))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(t)
-	var h := UITheme.label("", 13, Color(1, 1, 1, 0.6))
+	var h := UITheme.label("", 13, Color(1, 1, 1, 1.0 if Settings.text_factor() > 1.0 else 0.6))
 	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	Settings.bind_text(h, func() -> String:
 		return tr("%s  resume   ·   %s  skip") % ([tr("Space"), tr("Esc")] if not Settings.last_input_pad else [Settings.glyph("ui_accept"), Settings.glyph("ui_cancel")]))
 	vb.add_child(h)
 	_card = c
 	c.visible = false
+	# Every film listens for the skip key itself. A replayed film stops the game under it.
+	MouseClose.add(self, tr("Skip"), func() -> void: MouseClose.send(self, "ui_cancel"), true)
 
 
 ## Hint text for the cinematic's corner label.
@@ -46,16 +48,27 @@ static func hint() -> String:
 	return TranslationServer.translate("Space  pause   ·   Esc  skip")
 
 
+## The look of that corner label: quiet as `made`, or in full white where the player asked for larger
+## text (the size follows Text size by itself), growing to the left so it stays on screen.
+static func dress(label: Label, made: float) -> void:
+	var large: bool = Settings.text_factor() > 1.0
+	label.add_theme_color_override("font_color", Color(1, 1, 1, 1.0 if large else made))
+	if large:
+		label.offset_right = -24
+		label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+
 ## True for the pause/resume key (Space, Enter, pad A).
 static func is_pause_event(event: InputEvent) -> bool:
 	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
 		return (event as InputEventKey).keycode == KEY_SPACE
-	return event.is_action_pressed("ui_accept")
+	return Settings.just_pressed(event, "ui_accept")
 
 
 ## True for skip (Esc, pad B, the pause action).
 static func is_skip_event(event: InputEvent) -> bool:
-	return event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")
+	return Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")
 
 
 func toggle() -> void:

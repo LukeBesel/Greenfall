@@ -62,6 +62,7 @@ func _ready() -> void:
 	_emote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_emote)
 	EventBus.ui_modal_changed.connect(_on_modal)
+	Settings.changed.connect(refresh)  # Text size
 	refresh()
 
 
@@ -75,6 +76,7 @@ func refresh() -> void:
 	trait_id = RobotBuilder.trait_of(robot)
 	_def = RobotBuilder.trait_def(trait_id)
 	if _tag:
+		_tag.pixel_size = 0.0027 * Settings.text_factor()
 		_tag.text = "%s\n%s" % [robot.robot_name, tr(str(_def.get("name", ""))).to_upper()]
 		_tag.position.y = TAG_Y + (0.12 if robot.tier >= 3 else 0.0) + (0.16 if robot.build.has("topper") else 0.0) + (0.15 if str(robot.build.get("head", "")) == "periscope" else 0.0)
 
@@ -173,9 +175,9 @@ func _beep(dist: float, n: int) -> void:
 	var snd: String = str(_def.get("beep", "blip"))
 	var pitch: float = float(_def.get("pitch", 1.0)) * randf_range(0.92, 1.1)
 	var vol: float = -22.0 - dist * 1.3  # [v4calm] softer (was -16)
-	Audio.play(snd, pitch, vol)
+	Audio.play(snd, pitch, vol, 0.04, "robot")
 	if n > 1:
-		get_tree().create_timer(0.14).timeout.connect(func() -> void: Audio.play(snd, pitch * 1.18, vol - 1.0))
+		get_tree().create_timer(0.14).timeout.connect(func() -> void: Audio.play(snd, pitch * 1.18, vol - 1.0, 0.04, "robot"))
 
 
 func _show_emote(text: String, col: Color) -> void:

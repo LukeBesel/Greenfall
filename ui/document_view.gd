@@ -94,7 +94,7 @@ func show_doc(doc: Dictionary) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_close.text = tr("Close")
 	_close.grab_focus()
-	Audio.play("whoosh", 1.4, -12.0)
+	Audio.play("whoosh", 1.4, -12.0, 0.04, "menu")
 
 
 func close_doc() -> void:
@@ -108,7 +108,15 @@ func close_doc() -> void:
 var _hidden_hud: Array[CanvasLayer] = []
 
 
+## With the mouse alone a right click is "use", which closes the paper too.
+func _input(event: InputEvent) -> void:
+	var mb := event as InputEventMouseButton
+	if is_open and Settings.mouse_only and mb and mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT:
+		get_viewport().set_input_as_handled()
+		close_doc()
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open and (event.is_action_pressed("interact") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+	if is_open and (Settings.just_pressed(event, "interact") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel")):
 		close_doc()
 		get_viewport().set_input_as_handled()

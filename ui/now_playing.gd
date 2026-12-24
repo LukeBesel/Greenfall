@@ -28,18 +28,36 @@ var _glass: StyleBoxFlat
 var _inset := 0.0
 var _view := Vector2.ZERO
 var _factor := 0.0
+var _grow := 0.0
+
+
+static func _card(touch: bool) -> Vector2:
+	var more := Settings.text_factor() - 1.0
+	return TOUCH if touch else Vector2(WIDE + TITLE_ROOM * more, HIGH + 18.0 * more)
+
+
+## The room left of the tool dock.
+static func _lane(view: Vector2) -> float:
+	return view.x*0.5 - Hotbar.level_w()*0.5 - HudReadable.SAFE - GAP
+
+
+## HUD size, as far as there is room for it.
+static func grow_for(view: Vector2, touch := false) -> float:
+	var w := _card(touch).x
+	var room := _lane(view)
+	if room < w:  # it stands above the dock
+		room = view.x - 2.0*HudReadable.SAFE
+	return clampf(room / w, 1.0, Settings.hud_factor())
 
 
 static func placement(view: Vector2, touch := false) -> Rect2:
 	var pad := float(HudReadable.SAFE)
-	var lane := view.x*0.5 - Hotbar.LEVEL_W*0.5 - pad - GAP
-	var more := Settings.text_factor() - 1.0
-	var card := TOUCH if touch else Vector2(WIDE + TITLE_ROOM * more, HIGH + 18.0 * more)
+	var card := _card(touch) * grow_for(view, touch)
 	var w := card.x
 	var floor_y := view.y - pad
-	if lane < w:
+	if _lane(view) < _card(touch).x:
 		w = minf(w, view.x - 2*pad)
-		floor_y -= 100.0
+		floor_y -= 100.0 * ReadableUI.drawn()
 	if touch:
 		floor_y = minf(floor_y, view.y - minf(196.0, view.y*0.35))
 	return Rect2(pad, maxf(pad, floor_y-card.y), maxf(w, 0), card.y)
@@ -47,6 +65,7 @@ static func placement(view: Vector2, touch := false) -> Rect2:
 
 func _ready() -> void:
 	name = "NowPlaying"
+	set_meta(&"hud_scaled", true)
 	mouse_filter = MOUSE_FILTER_PASS
 	visible = false
 	_glass = UITheme.box(Color(UITheme.PLUM,0.9),Color(UITheme.ICE,0.4),1,13,0)
@@ -76,7 +95,9 @@ func _fit(view: Vector2) -> void:
 	var touch := DisplayServer.is_touchscreen_available()
 	var rect := placement(view, touch)
 	position = rect.position.round()
-	size = rect.size
+	_grow = Settings.hud_factor()
+	scale = Vector2.ONE * grow_for(view, touch)
+	size = rect.size / scale
 	_sleeve.position = Vector2(7, 7)
 	_sleeve.size = Vector2.ONE * (size.y - 14)
 	_inset = _sleeve.position.x + _sleeve.size.x + 9.0
@@ -97,7 +118,7 @@ func _process(dt: float) -> void:
 		visible = false
 		return
 	var view := parent.size
-	if _view != view or _factor != Settings.text_factor():
+	if _view != view or _factor != Settings.text_factor() or _grow != Settings.hud_factor():
 		_fit(view)
 	if size.x < 200 or view.y < 290:
 		hide()

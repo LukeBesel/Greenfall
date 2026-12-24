@@ -311,7 +311,7 @@ func blocks_shortcut(event: InputEvent) -> bool:
 	if not active or not event.is_pressed():
 		return false
 	for action: StringName in COVERED_ACTIONS:
-		if InputMap.has_action(action) and event.is_action_pressed(action):
+		if InputMap.has_action(action) and Settings.just_pressed(event, action):
 			return true
 	return false
 
