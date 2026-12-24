@@ -28,7 +28,7 @@
 
 **State on 24 December, 01:00 UTC: ready to play, not finished.** The account's weekly limit resets on 29 December, 19:00 UTC, so it may stop before that. The Dell uses another account.
 - `team/lead` is `08de3fc22` plus these documents: batch twenty-six, the last one with new content, and the fix that a full disk never replaces a good save.
-- Lucas's Mac app and the Windows zip are built from `08de3fc22`. First start on the Mac 65 s, longest stop 1.1 s, no errors. The Windows zip was never started on Windows.
+- The Windows zip is built from `08de3fc22`. Lucas's Mac app is `a246f178`, the same game with the changed lamp code for the 2019 Intel MacBooks (PR 273; a test, not proof). First start on the Mac 65 s, longest stop 1.1 s, no errors. The Windows zip was never started on Windows.
 - Lucas, 23 Dec: finish soon, no more helpers. From now on only real bugs: crashes, getting stuck, lost progress, unreadable or broken screens. docs/FINISHED.md lists what is still open.
 - **The loading screen stays as it is** (Lucas, 23 Dec: "I liked how it has been"): `ui/loading_screen.gd`.
 - Left out on purpose: `team/wip-first-arrival-two` and PRs 180, 269, 273 and 274.
