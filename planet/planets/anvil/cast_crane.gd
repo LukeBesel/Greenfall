@@ -974,7 +974,8 @@ func from_state(d: Dictionary) -> void:
 			_wind = clampf(float(d.get("wind", 0.0)), 0.0, _way_m()) if lift_state == "wind" else _way_m()
 			_hitch = 1.0 if _wind > 0.0 else 0.0
 			pos.x = minf(pos.x, _clear_x())
+			lift_state = "wind"  # one that was down already is set down again: only that tells the yard
 	_spent = true
-	active = progress() < 0.999
+	active = lift_state == "wind" or progress() < 0.999
 	_show()
 	_eye.position = _eye_goal()
