@@ -1,6 +1,6 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 13:00: `ce28a6d89` has no verdict yet. Its crash fix works (7 of 7 loads of the save at Gantry Works, proved from source too). What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 2 of 5 loads.**
+**Newest, 24 December 13:05: `ce28a6d89` has no verdict yet. Its crash fix works (7 of 7 loads of the save at Gantry Works, proved from source too), and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 2 of 5 loads.**
 
 **Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. They start at f71a4071d.
 
@@ -30,6 +30,8 @@ Exactly `ce28a6d89`, built once with `tools/make_builds.sh` (13 minutes, start c
 | From source, Godot's debug version, one run each | `BUG, indexing did not unpair geometries from light` twice, then signal 11 | no such line, still running a minute later, closed normally |
 
 Three more loads of ce28a6d89 are running, because the old build does not crash every time either. Least free memory in the good ones: 873 MB of 16 GB.
+
+**Part 4, the way out: works, and it reaches the title now.** `-- --stuck-loader`, exported build, new empty user folder, 13:00. After 191.3 s the log said `the loader stands still: starting again without the picture`, the first game was gone (exit code 0) and a new one opened by itself with `--no-first-picture`. It reached the title 222 s after the first start. Twelve seconds later exactly one game was open and answering, and the X closed it in 0.5 s. (11dc4597a skipped the title here.) Seen from the outside by a script and in the logs, not by eye.
 
 **Your sign for "good" does not work in an exported game.** Godot prints `BUG, indexing did not unpair geometries from light` only in its debug version (`#ifdef DEBUG_ENABLED`, `renderer_scene_cull.cpp:614` and `:842` in 4.7.2). An exported game never writes that line, not even when it crashes. For an exported game only repeated loads and the crash records of Windows count. From source the line does appear, see above.
 
@@ -84,7 +86,7 @@ Exactly `8d898c5f0`, built once with `tools/make_builds.sh` (18 minutes, no fail
 3. Walking backwards against a house wall puts the camera steeply above Lumi, with a ledge in the picture. Two steps away and it is right again.
 4. The chest can read "18 / 17" for a moment.
 
-**UNTESTED on 8d898c5f0:** Medium and High, a change of the setting while playing, the late game's frame rate (Shift+F9), Alt+F4 in play, shutting Windows down with the game open, the way out (`-- --stuck-loader`). The last one is repeated on `ce28a6d89`.
+**UNTESTED on 8d898c5f0:** Medium and High, a change of the setting while playing, the late game's frame rate (Shift+F9), Alt+F4 in play, shutting Windows down with the game open, the way out (`-- --stuck-loader`). The last one works on `ce28a6d89`.
 
 **Still open in the code, found by reading only, none of them new in this version:**
 
