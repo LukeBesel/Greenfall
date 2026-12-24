@@ -5302,8 +5302,8 @@ msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "1 分钟后就绪。等待时可以继续清理。"
 
 #: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1754
-msgid "%s ready! Return to the Bot Bay to release it."
-msgstr "%s 已就绪！返回机器人舱放它出来。"
+msgid "%s ready! Release it at the Bot Bay."
+msgstr "%s 已就绪！在机器人舱放它出来。"
 
 #: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
 msgid "%s built."

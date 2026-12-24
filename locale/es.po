@@ -5311,8 +5311,8 @@ msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "Listo en 1 min. Sigue limpiando mientras esperas."
 
 #: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1754
-msgid "%s ready! Return to the Bot Bay to release it."
-msgstr "¡%s listo! Vuelve a la Bahía de robots para ponerlo en marcha."
+msgid "%s ready! Release it at the Bot Bay."
+msgstr "¡%s listo! Ponlo en marcha en la Bahía de robots."
 
 #: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
 msgid "%s built."

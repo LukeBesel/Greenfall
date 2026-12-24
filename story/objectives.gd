@@ -1751,7 +1751,7 @@ func _order_card(def: Dictionary, order: Dictionary, site: String) -> Dictionary
 		waiting["desc"] = tr("Keep cleaning. Come back when your robot is ready.")
 	else:
 		waiting["text"] = tr("Release %s") % model
-		waiting["desc"] = tr("%s ready! Return to the Bot Bay to release it.") % model
+		waiting["desc"] = tr("%s ready! Release it at the Bot Bay.") % model
 	waiting["short"] = waiting["text"]
 	return waiting
 
