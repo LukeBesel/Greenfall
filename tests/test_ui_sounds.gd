@@ -7,10 +7,27 @@ const NAMES: Array[String] = ["ui_press", "ui_focus", "ui_tab", "ui_open", "ui_c
 
 var _made: UISounds
 var _box: VBoxContainer
+var _ear: Ear
+var _log_was: Node
+
+
+## Stands in for audio/sound_log.gd. Asking the players instead missed ui_focus, 82 ms long, whenever one
+## frame took longer than that on a busy computer.
+class Ear extends Node:
+	var got: Array[String] = []
+
+	func played(sound: String, _bus: String, _db: float, _len: float, _variant: String = "", _pitch: float = 1.0) -> void:
+		got.append(sound)
+
+	func dropped(_sound: String) -> void:
+		pass
 
 
 func before_each() -> void:
 	_hush()
+	_ear = Ear.new()
+	_log_was = Audio.sound_log
+	Audio.sound_log = _ear
 	if UISounds.node == null:  # the game may have started it already
 		_made = UISounds.new()
 		add_child(_made)
@@ -23,6 +40,8 @@ func after_each() -> void:
 	get_tree().paused = false
 	Input.action_release("ui_down")
 	_box.free()
+	Audio.sound_log = _log_was
+	_ear.free()
 	if _made:
 		_made.free()
 		_made = null
@@ -34,15 +53,14 @@ func _hush() -> void:
 		p.stop()
 
 
-## The names of the sounds Audio is playing now, of those above and `also`.
+## The names of the sounds Audio started since the last look, of those above and `also`.
 func _heard(also: Array[String] = []) -> Array[String]:
 	await wait_process_frames(1)
 	var out: Array[String] = []
-	for p: AudioStreamPlayer in Audio._players:
-		if p.playing:
-			for s: String in NAMES + also:
-				if p.stream in Audio.streams_of(s):
-					out.append(s)
+	for s: String in _ear.got:
+		if s in NAMES + also:
+			out.append(s)
+	_ear.got.clear()
 	_hush()
 	return out
 
