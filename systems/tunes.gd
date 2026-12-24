@@ -706,7 +706,7 @@ static func radio_open() -> bool:
 
 
 ## The CD left in the landing deck's radio ("" when its file is missing). It plays at that radio
-## before any CD is found and is never granted: the collection gets it when its own CD turns up.
+## before any CD is found. It is the main theme, which every collection holds from the start.
 static func radio_disc() -> String:
 	var id: String = str(cfg().get("radio_disc", ""))
 	return id if id != "" and has_file(id) else ""
@@ -729,7 +729,7 @@ static func find_first_cd() -> bool:
 	Once.take("toast_first_cd")
 	grant(id, true)
 	_first_disc_bonus()
-	print("[tunes] first CD found: %s" % id)
+	print("[tunes] first CD found at %.1f min: %s" % [float(GameState.stats.get("time_played", 0.0)) / 60.0, id])
 	var d: Node = director()
 	if d:
 		d.call("play_now", id)

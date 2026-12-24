@@ -291,6 +291,8 @@ func _restore_selection() -> void:
 			mode = saved
 		elif is_unlocked(saved):  # legacy synth radio saves
 			Audio.play_track(saved)
+	if starter and mode == "" and not Tunes.song(saved).is_empty() and not Tunes.is_found(saved):
+		st()["song"] = ""  # the CD this radio held before the main theme: nothing is on, and E plays the new one
 	if td:
 		td.call("set_radio", mode, true)
 

@@ -9,7 +9,7 @@ extends RefCounted
 ##      "Pick up" prompt; E lifts it in, it is kept, the one line says where, it is gone from the ground;
 ##   3. Pause > Keepsakes (clicks) opens on the Treasures tab with its card;
 ##   4. quit and Continue: still kept, not lying there again, the spot the same;
-##   5. Sunbaked by the pad then a hop to Garden Row. Its hidden CD lies under the trash. With E the song is
+##   5. Sunbaked under a scoop of trash, then a hop to Garden Row. Its hidden CD lies under the trash. With E the song is
 ##      found for good, the line names the radio key, and the radio lists it;
 ##   6. kill and Continue: the CD stays found and is not lying there again.
 ## --walk-treasures[=S] (after S s, default 8): [walk-treasures] lines, exit 1 on a failure.
@@ -143,14 +143,11 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	var spots2: Dictionary = GameState.flags.get("treasure_spots", {})
 	_check(str((spots2.get("tin_rocket", {}) as Dictionary).get("pos", [])) == str(spot0), "the saved spot is the same")
 
-	# 5. Collect Sunbaked at the pad before looking for Garden Row's hidden CD.
+	# 5. Collect Sunbaked before looking for Garden Row's hidden CD.
 	if not Tunes.first_cd_found():
-		var first: Vector3 = await WalkRadio._disc(5)
-		_check(first.is_finite(), "Sunbaked lies by the pad")
-		if not first.is_finite():
-			return _done()
-		WalkHome._stand(first, first + _side(first))
-		await tree.create_timer(1.5).timeout
+		Tunes.st()["first_s"] = float(Tunes.first_cd_cfg()["after_s"])
+		EventBus.junk_scooped.emit("", WalkHome.p.global_position)  # tools/walk_radio.gd scoops real trash for it
+		await tree.create_timer(CdFinds.FIRST_LOOK_S + 1.5).timeout
 	_check(Tunes.first_cd_found() and Tunes.is_found("sunbaked"), "the first CD is Sunbaked")
 	var cds: Array[Dictionary] = Treasures.cds("verdance")
 	var cd: Dictionary = {}

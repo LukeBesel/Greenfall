@@ -513,7 +513,7 @@ msgstr "%s  スキップ"
 msgid "Space / Esc  skip"
 msgstr "Space / Esc  スキップ"
 
-#: automation/rocket.gd:883 planet/sites/hub_hop.gd:137 story/story_pause.gd:41
+#: automation/rocket.gd:883 planet/sites/hub_hop.gd:138 story/story_pause.gd:41
 #: story/vision_player.gd:113
 msgid "Skip"
 msgstr "スキップ"
@@ -687,15 +687,15 @@ msgstr "バネ付きの足の準備完了"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "%sと友だちになったよ！ロッカーの「ペット」で選ぼう。"
 
-#: planet/cd_finds.gd:481
+#: planet/cd_finds.gd:496
 msgid "A scratched CD lay under the trash."
 msgstr "ゴミの下に、傷のついたCDがあった。"
 
-#: planet/cd_finds.gd:481
+#: planet/cd_finds.gd:496
 msgid "An old CD lay under the trash."
 msgstr "ゴミの下に、古いCDがあった。"
 
-#: planet/cd_finds.gd:580
+#: planet/cd_finds.gd:605
 msgid "Your CD case is full."
 msgstr "CDケースがいっぱいだ。"
 
@@ -2621,7 +2621,7 @@ msgstr "ここじゃない。3本の線がぜんぶ交わるところまで、�
 msgid "Only fish out here. The three lines meet somewhere else."
 msgstr "ここには魚しかいない。3本の線が交わるのは別の場所だ。"
 
-#: planet/planets/tidewell/lost_chart.gd:327 planet/sites/hub_hop.gd:131
+#: planet/planets/tidewell/lost_chart.gd:327 planet/sites/hub_hop.gd:132
 msgid "{interact}  skip"
 msgstr "{interact}  スキップ"
 
@@ -4015,7 +4015,7 @@ msgstr "完成：%s。この基地のものです。"
 msgid "Building it needs %s."
 msgstr "建てるには%sが必要です。"
 
-#: planet/sites/hub_hop.gd:1083
+#: planet/sites/hub_hop.gd:1091
 msgid "Losing height. Set down at Gantry Works."
 msgstr "高度が落ちてる。ガントリー工場に降りて。"
 
@@ -4076,135 +4076,135 @@ msgstr "新しい研究：%s"
 msgid "New Lumi design: %s"
 msgstr "Lumiの新デザイン：%s"
 
-#: planet/sites/hub_purpose.gd:297 story/objectives.gd:1880 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:298 story/objectives.gd:1880 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "まずヘックスを%d個片づけよう。"
 
-#: planet/sites/hub_purpose.gd:300
+#: planet/sites/hub_purpose.gd:301
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "ここのヘックスをきれいにして%sを起こそう：%d / %d"
 
-#: planet/sites/hub_purpose.gd:302
+#: planet/sites/hub_purpose.gd:303
 msgid "Repair an outpost here: %d / %d"
 msgstr "ここの前哨基地を修理：%d / %d"
 
-#: planet/sites/hub_purpose.gd:305
+#: planet/sites/hub_purpose.gd:306
 msgid "Build the trash bin on the marked spot."
 msgstr "印のある場所にゴミ箱を建てよう。"
 
-#: planet/sites/hub_purpose.gd:306
+#: planet/sites/hub_purpose.gd:307
 msgid "Build on the marked spot: %s (%s)"
 msgstr "しるしの場所に建てよう：%s (%s)"
 
-#: planet/sites/hub_purpose.gd:309
+#: planet/sites/hub_purpose.gd:310
 msgid "Build a %s at the Bot Bay"
 msgstr "ボットベイで%sを作ろう"
 
-#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
+#: planet/sites/hub_purpose.gd:312 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
 #: ui/extras_panel.gd:458 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "ボットベイでロボットを作ろう"
 
-#: planet/sites/hub_purpose.gd:312
+#: planet/sites/hub_purpose.gd:313
 msgid "Build robots at the Bot Bay: %d / %d"
 msgstr "ボットベイでロボットを作ろう：%d / %d"
 
-#: planet/sites/hub_purpose.gd:317
+#: planet/sites/hub_purpose.gd:318
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "ロケットを強化してから%sを起こそう"
 
-#: planet/sites/hub_purpose.gd:318 systems/homeward.gd:368
+#: planet/sites/hub_purpose.gd:319 systems/homeward.gd:368
 msgid "Wake the %s (%s)"
 msgstr "%sを起こそう（%s）"
 
-#: planet/sites/hub_purpose.gd:369 tools/ui_audit_run.gd:1194
+#: planet/sites/hub_purpose.gd:370 tools/ui_audit_run.gd:1194
 msgid "E   Wake the %s  (%s)"
 msgstr "E   %sを起こす  （%s）"
 
-#: planet/sites/hub_purpose.gd:370
+#: planet/sites/hub_purpose.gd:371
 msgid "%s: asleep. %s"
 msgstr "%s：眠っている。%s"
 
-#: planet/sites/hub_purpose.gd:375
+#: planet/sites/hub_purpose.gd:376
 msgid "The rocket can supply only %d bases. Upgrade it at the workbench."
 msgstr "ロケットが物資を届けられる基地は%dか所だけ。作業台でロケットを強化しよう。"
 
-#: planet/sites/hub_purpose.gd:391
+#: planet/sites/hub_purpose.gd:392
 msgid "Waking the %s needs %s."
 msgstr "%sを起こすには%sが必要。"
 
-#: planet/sites/hub_purpose.gd:419
+#: planet/sites/hub_purpose.gd:420
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr "%s が目を覚ました。旅立ったあとも、%s は掃除を続ける。"
 
-#: planet/sites/hub_purpose.gd:461
+#: planet/sites/hub_purpose.gd:462
 msgid "%s grows: level %d."
 msgstr "%sが成長：レベル%d。"
 
-#: planet/sites/hub_purpose.gd:526
+#: planet/sites/hub_purpose.gd:527
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "自動で掃除中 · 毎分%.1fヘックス"
 
-#: planet/sites/hub_purpose.gd:529
+#: planet/sites/hub_purpose.gd:530
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · 合計で毎分約%.1fヘックス"
 
-#: planet/sites/hub_purpose.gd:534
+#: planet/sites/hub_purpose.gd:535
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "ロボット%d台が作業中"
 
-#: planet/sites/hub_purpose.gd:556
+#: planet/sites/hub_purpose.gd:557
 msgid "All clean. The crew is waiting for you."
 msgstr "すっかりきれいに。ロボットたちが待っている。"
 
-#: planet/sites/hub_purpose.gd:558
+#: planet/sites/hub_purpose.gd:559
 msgid "Home: %s%% clean"
 msgstr "ホーム：清掃率 %s%%"
 
-#: planet/sites/hub_purpose.gd:560
+#: planet/sites/hub_purpose.gd:561
 msgid "Awake: %s%% clean"
 msgstr "起きている：清掃率 %s%%"
 
-#: planet/sites/hub_purpose.gd:562 ui/rocket_picker.gd:222
+#: planet/sites/hub_purpose.gd:563 ui/rocket_picker.gd:222
 msgid "New"
 msgstr "未訪問"
 
-#: planet/sites/hub_purpose.gd:565
+#: planet/sites/hub_purpose.gd:566
 msgid "Asleep: %d of %d hexes clean"
 msgstr "眠っている：%d / %d ヘックス清掃済み"
 
-#: planet/sites/hub_purpose.gd:586 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
+#: planet/sites/hub_purpose.gd:587 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
 #: ui/globe_view.gd:896 ui/goals_page.gd:485 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr "清掃済みの基地：%d / %d"
 
-#: planet/sites/hub_purpose.gd:589
+#: planet/sites/hub_purpose.gd:590
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:591 ui/hud.gd:657
+#: planet/sites/hub_purpose.gd:592 ui/hud.gd:657
 msgid "%s   %s%% CLEAN"
 msgstr "%s   清掃率 %s%%"
 
-#: planet/sites/hub_purpose.gd:725
+#: planet/sites/hub_purpose.gd:726
 msgid "This base is awake. Next: fly to %s."
 msgstr "この基地は目を覚ました。次は%sへ飛ぼう。"
 
-#: planet/sites/hub_purpose.gd:732 tools/ui_audit_run.gd:938
+#: planet/sites/hub_purpose.gd:733 tools/ui_audit_run.gd:938
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr "基地%dか所がすべて目を覚ました。ロケットでドライブを建造しよう。"
 
-#: planet/sites/hub_purpose.gd:1078
+#: planet/sites/hub_purpose.gd:1080
 msgid "100% restored"
 msgstr "再生率100%"
 
-#: planet/sites/hub_purpose.gd:1085
+#: planet/sites/hub_purpose.gd:1087
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · 基地周辺 · 清掃率 %s%%"
 
-#: planet/sites/hub_purpose.gd:1095
+#: planet/sites/hub_purpose.gd:1097
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -6484,7 +6484,7 @@ msgstr "%s の掃除が終わった。ロボットたちが待つ場所：%s。"
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%s の掃除が終わった。ロボットたちが発着場のそばで待っている。"
 
-#: story/treasures.gd:351 tools/walk_treasures.gd:182
+#: story/treasures.gd:351 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr "E   CDを拾う"
 
@@ -8272,7 +8272,7 @@ msgstr "停止中"
 msgid "mood music"
 msgstr "ムード音楽"
 
-#: systems/extras/radio.gd:347
+#: systems/extras/radio.gd:349
 msgid "New song on the radio: %s"
 msgstr "ラジオに新しい曲：%s"
 
@@ -9125,19 +9125,19 @@ msgstr "発射"
 msgid "%d seeds"
 msgstr "種 %d"
 
-#: ui/ark_bridge.gd:312 ui/world_banner.gd:124
+#: ui/ark_bridge.gd:312 ui/world_banner.gd:136
 msgid "robots waiting: %d"
 msgstr "待っているロボット：%d"
 
-#: ui/ark_bridge.gd:314 ui/world_banner.gd:128
+#: ui/ark_bridge.gd:314 ui/world_banner.gd:140
 msgid "research tier %d known"
 msgstr "研究ランク%dまで習得済み"
 
-#: ui/ark_bridge.gd:316 ui/world_banner.gd:130
+#: ui/ark_bridge.gd:316 ui/world_banner.gd:142
 msgid "Starting kit: just Lumi. Heirlooms add to it."
 msgstr "スタート装備：Lumiだけ。家宝で増やせる。"
 
-#: ui/ark_bridge.gd:317 ui/world_banner.gd:131
+#: ui/ark_bridge.gd:317 ui/world_banner.gd:143
 msgid "Starting kit: %s"
 msgstr "スタート装備：%s"
 
@@ -9270,7 +9270,7 @@ msgstr "%sにアップグレード"
 msgid "Multibot jobs"
 msgstr "Multibotの仕事"
 
-#: ui/bench_bots.gd:490 ui/world_banner.gd:104
+#: ui/bench_bots.gd:490 ui/world_banner.gd:116
 msgid "Levels from earlier crews"
 msgstr "引き継いだレベル"
 
@@ -13481,15 +13481,15 @@ msgstr "このパソコン"
 msgid "Steam Cloud"
 msgstr "Steam Cloud"
 
-#: ui/world_banner.gd:46 ui/world_banner.gd:138
+#: ui/world_banner.gd:58 ui/world_banner.gd:150
 msgid "PLANET %d OF %d"
 msgstr "惑星 %d / %d"
 
-#: ui/world_banner.gd:46
+#: ui/world_banner.gd:58
 msgid "SEED MISSION  ·  WORLD %d"
 msgstr "種まきミッション  ·  世界 %d"
 
-#: ui/world_banner.gd:90
+#: ui/world_banner.gd:102
 msgid "Lumi's pod is down on %s. It is buried in trash. Time to clean."
 msgstr "Lumiのポッドが%sに落ちた。ゴミに埋もれている。さあ、掃除の時間だ。"
 

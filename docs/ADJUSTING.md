@@ -110,7 +110,7 @@ What a file with no entry gets is `"defaults"` in the same file.
 |---|---|
 | Quiet between songs (seconds, shortest and longest) | `gap_s` |
 | Quiet after loading a save | `first_gap_s` |
-| The first song: the CD in the junk by the start pad (no song before it; found = that song plays and the radio, J, opens) | `first_cd.song`, `first_cd.planet` |
+| The first song: the CD under the next trash Lumi scoops at the start base after `after_s` seconds of play (given by itself after twice that) (before it only the landing radio plays, `radio_disc`; found = that song plays and the radio, J, opens) | `first_cd.song`, `first_cd.after_s`, `first_cd.planet` |
 | After the first CD every song may come up at random (true), or only the found ones (false) | `shuffle_all` |
 | How often the main theme is picked (0 to 1). It still never plays twice in a row | `main_share` |
 | Which song is the main theme (first on the title screen) | `main_theme` |
@@ -764,7 +764,7 @@ A spot is chosen on the first visit to a base and saved in `flags.treasure_spots
 whose bases have no name in the data, the spot also keeps the town name Lumi saw there, for the shelf.
 
 `cd_sites` lists bases that each hide one CD. They take the world's CD songs that have a file, in song order, skipping the
-first CD by the pad. Every further song stays a rubble drop (`planet/cd_finds.gd` skips only the hidden ones). A new MP3
+first CD. Every further song stays a rubble drop (`planet/cd_finds.gd` skips only the hidden ones). A new MP3
 therefore lands at a base while a site is free, and in the rubble after that.
 
 The shelf is `ui/treasure_shelf.gd`, the first tab of Pause > Keepsakes, shown from the first find. Look at it without the

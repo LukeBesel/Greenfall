@@ -512,7 +512,7 @@ msgstr ""
 msgid "Space / Esc  skip"
 msgstr ""
 
-#: automation/rocket.gd:883 planet/sites/hub_hop.gd:137 story/story_pause.gd:41
+#: automation/rocket.gd:883 planet/sites/hub_hop.gd:138 story/story_pause.gd:41
 #: story/vision_player.gd:113
 msgid "Skip"
 msgstr ""
@@ -686,15 +686,15 @@ msgstr ""
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr ""
 
-#: planet/cd_finds.gd:481
+#: planet/cd_finds.gd:496
 msgid "A scratched CD lay under the trash."
 msgstr ""
 
-#: planet/cd_finds.gd:481
+#: planet/cd_finds.gd:496
 msgid "An old CD lay under the trash."
 msgstr ""
 
-#: planet/cd_finds.gd:580
+#: planet/cd_finds.gd:605
 msgid "Your CD case is full."
 msgstr ""
 
@@ -2540,7 +2540,7 @@ msgstr ""
 msgid "Only fish out here. The three lines meet somewhere else."
 msgstr ""
 
-#: planet/planets/tidewell/lost_chart.gd:327 planet/sites/hub_hop.gd:131
+#: planet/planets/tidewell/lost_chart.gd:327 planet/sites/hub_hop.gd:132
 msgid "{interact}  skip"
 msgstr ""
 
@@ -3796,7 +3796,7 @@ msgstr ""
 msgid "Building it needs %s."
 msgstr ""
 
-#: planet/sites/hub_hop.gd:1083
+#: planet/sites/hub_hop.gd:1091
 msgid "Losing height. Set down at Gantry Works."
 msgstr ""
 
@@ -3857,137 +3857,137 @@ msgstr ""
 msgid "New Lumi design: %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:297 story/objectives.gd:1880 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:298 story/objectives.gd:1880 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] ""
 msgstr[1] ""
 
-#: planet/sites/hub_purpose.gd:300
+#: planet/sites/hub_purpose.gd:301
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:302
+#: planet/sites/hub_purpose.gd:303
 msgid "Repair an outpost here: %d / %d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:305
+#: planet/sites/hub_purpose.gd:306
 msgid "Build the trash bin on the marked spot."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:306
+#: planet/sites/hub_purpose.gd:307
 msgid "Build on the marked spot: %s (%s)"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:309
+#: planet/sites/hub_purpose.gd:310
 msgid "Build a %s at the Bot Bay"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:311 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
+#: planet/sites/hub_purpose.gd:312 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
 #: ui/extras_panel.gd:458 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:312
+#: planet/sites/hub_purpose.gd:313
 msgid "Build robots at the Bot Bay: %d / %d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:317
+#: planet/sites/hub_purpose.gd:318
 msgid "Upgrade the rocket, then wake the %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:318 systems/homeward.gd:368
+#: planet/sites/hub_purpose.gd:319 systems/homeward.gd:368
 msgid "Wake the %s (%s)"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:369 tools/ui_audit_run.gd:1194
+#: planet/sites/hub_purpose.gd:370 tools/ui_audit_run.gd:1194
 msgid "E   Wake the %s  (%s)"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:370
+#: planet/sites/hub_purpose.gd:371
 msgid "%s: asleep. %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:375
+#: planet/sites/hub_purpose.gd:376
 msgid "The rocket can supply only %d bases. Upgrade it at the workbench."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:391
+#: planet/sites/hub_purpose.gd:392
 msgid "Waking the %s needs %s."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:419
+#: planet/sites/hub_purpose.gd:420
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:461
+#: planet/sites/hub_purpose.gd:462
 msgid "%s grows: level %d."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:526
+#: planet/sites/hub_purpose.gd:527
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:529
+#: planet/sites/hub_purpose.gd:530
 msgid "%s · about %.1f hexes/min total"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:534
+#: planet/sites/hub_purpose.gd:535
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] ""
 msgstr[1] ""
 
-#: planet/sites/hub_purpose.gd:556
+#: planet/sites/hub_purpose.gd:557
 msgid "All clean. The crew is waiting for you."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:558
+#: planet/sites/hub_purpose.gd:559
 msgid "Home: %s%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:560
+#: planet/sites/hub_purpose.gd:561
 msgid "Awake: %s%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:562 ui/rocket_picker.gd:222
+#: planet/sites/hub_purpose.gd:563 ui/rocket_picker.gd:222
 msgid "New"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:565
+#: planet/sites/hub_purpose.gd:566
 msgid "Asleep: %d of %d hexes clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:586 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
+#: planet/sites/hub_purpose.gd:587 robots/fabricator/bot_fabricator.gd:1111 ui/bench_bots.gd:706
 #: ui/globe_view.gd:896 ui/goals_page.gd:485 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:589
+#: planet/sites/hub_purpose.gd:590
 msgid "%s   BASES %d/%d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:591 ui/hud.gd:657
+#: planet/sites/hub_purpose.gd:592 ui/hud.gd:657
 msgid "%s   %s%% CLEAN"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:725
+#: planet/sites/hub_purpose.gd:726
 msgid "This base is awake. Next: fly to %s."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:732 tools/ui_audit_run.gd:938
+#: planet/sites/hub_purpose.gd:733 tools/ui_audit_run.gd:938
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:1078
+#: planet/sites/hub_purpose.gd:1080
 msgid "100% restored"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:1085
+#: planet/sites/hub_purpose.gd:1087
 msgid "%s · Base areas · %s%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:1095
+#: planet/sites/hub_purpose.gd:1097
 msgid "%s  ·  the %s"
 msgstr ""
 
@@ -6261,7 +6261,7 @@ msgstr ""
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr ""
 
-#: story/treasures.gd:351 tools/walk_treasures.gd:182
+#: story/treasures.gd:351 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr ""
 
@@ -8066,7 +8066,7 @@ msgstr ""
 msgid "mood music"
 msgstr ""
 
-#: systems/extras/radio.gd:347
+#: systems/extras/radio.gd:349
 msgid "New song on the radio: %s"
 msgstr ""
 
@@ -8919,19 +8919,19 @@ msgstr ""
 msgid "%d seeds"
 msgstr ""
 
-#: ui/ark_bridge.gd:312 ui/world_banner.gd:124
+#: ui/ark_bridge.gd:312 ui/world_banner.gd:136
 msgid "robots waiting: %d"
 msgstr ""
 
-#: ui/ark_bridge.gd:314 ui/world_banner.gd:128
+#: ui/ark_bridge.gd:314 ui/world_banner.gd:140
 msgid "research tier %d known"
 msgstr ""
 
-#: ui/ark_bridge.gd:316 ui/world_banner.gd:130
+#: ui/ark_bridge.gd:316 ui/world_banner.gd:142
 msgid "Starting kit: just Lumi. Heirlooms add to it."
 msgstr ""
 
-#: ui/ark_bridge.gd:317 ui/world_banner.gd:131
+#: ui/ark_bridge.gd:317 ui/world_banner.gd:143
 msgid "Starting kit: %s"
 msgstr ""
 
@@ -9065,7 +9065,7 @@ msgstr ""
 msgid "Multibot jobs"
 msgstr ""
 
-#: ui/bench_bots.gd:490 ui/world_banner.gd:104
+#: ui/bench_bots.gd:490 ui/world_banner.gd:116
 msgid "Levels from earlier crews"
 msgstr ""
 
@@ -13258,15 +13258,15 @@ msgstr ""
 msgid "Steam Cloud"
 msgstr ""
 
-#: ui/world_banner.gd:46 ui/world_banner.gd:138
+#: ui/world_banner.gd:58 ui/world_banner.gd:150
 msgid "PLANET %d OF %d"
 msgstr ""
 
-#: ui/world_banner.gd:46
+#: ui/world_banner.gd:58
 msgid "SEED MISSION  ·  WORLD %d"
 msgstr ""
 
-#: ui/world_banner.gd:90
+#: ui/world_banner.gd:102
 msgid "Lumi's pod is down on %s. It is buried in trash. Time to clean."
 msgstr ""
 
