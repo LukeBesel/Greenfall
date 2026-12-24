@@ -51,12 +51,13 @@ func test_files_in_waits_for_every_file() -> void:
 	OrbitPreload._paths.clear()
 	var path: String = AssetLib.MODEL_DIR % ["dead_tree_trunk", "dead_tree_trunk"]
 	OrbitPreload._paths.append(path)
-	assert_eq(ResourceLoader.load_threaded_request(path), OK)
+	FileLine.ask(path)
+	assert_true(FileLine.busy(path), "it is being read, or waits for its turn")
 	ShaderPreheat._hold = true
 	await OrbitPreload.files_in()
-	assert_ne(ResourceLoader.load_threaded_get_status(path), ResourceLoader.THREAD_LOAD_IN_PROGRESS)
+	assert_false(FileLine.busy(path), "it is in")
 	assert_false(ShaderPreheat._hold, "the shader check may go on")
-	ResourceLoader.load_threaded_get(path)
+	assert_not_null(FileLine.take(path))
 	OrbitPreload._paths.clear()
 	BuildBudget.end()
 

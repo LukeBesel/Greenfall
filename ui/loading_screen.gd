@@ -222,6 +222,7 @@ func goto(path: String) -> void:
 		cur.process_mode = Node.PROCESS_MODE_DISABLED  # the old scene stops while it is covered
 	active = true
 	_fading_out = false
+	_root.mouse_filter = Control.MOUSE_FILTER_STOP
 	_stage = 1
 	_t = 0.0
 	_shown_ms = Time.get_ticks_msec()
@@ -262,6 +263,7 @@ func goto(path: String) -> void:
 	if not _threaded:
 		_stage = 2
 	print("[loader] loading %s" % path)
+	BuildBudget.step("before this load")
 
 
 ## [O118] The scene would not open (a damaged install): the cover used to wait for it for good,
@@ -493,12 +495,15 @@ func _process(delta: float) -> void:
 				_stage = 4
 				_status.text = _status_text(3)
 				_fading_out = true
+				if _path == TITLE_SCENE:  # its buttons work already: a click on CONTINUE in this fade was lost
+					_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				var stages: Array = ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"]
 				last_load = {"ready_ms": Time.get_ticks_msec() - _shown_ms, "build_ms": _warm_t0 - _build_t0, "warmup_ms": Time.get_ticks_msec() - _warm_t0,
 					"warmup_longest_ms": int(_warm_max_ms), "longest_ms": int(max_stall_ms), "longest_stage": stages[_stall_stage]}
 				if _warm:
 					_warm.queue_free()
 					_warm = null
+				BuildBudget.step("shader warm-up")
 				print("[loader] ready in %d ms, longest frame %.0f ms (ending in stage %s) (%s)" % [Time.get_ticks_msec() - _shown_ms, max_stall_ms, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_stall_stage], _path])
 				if BuildBudget.lap_on:  # [v5load]
 					print("[loader] longest frame by main-thread CPU time: %.0f ms (stage %s); longest build slice %.0f ms at %s" % [_max_cpu_us / 1000.0, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_cpu_stage], BuildBudget.longest_cpu_us / 1000.0, BuildBudget.longest_cpu_at])

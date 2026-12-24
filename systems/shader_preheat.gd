@@ -47,7 +47,7 @@ static var _hold: bool = false  # files are being read: see release()
 ## Before the title screen builds, on a first launch: what the title itself draws. The loading
 ## picture keeps moving meanwhile; the title's first frame would stand still for it (15-20 s).
 static func title() -> void:
-	if DisplayServer.get_name() == "headless" or not BuildBudget.active() or _begun or not _is_first():
+	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active() or _begun or not _is_first():
 		return
 	_title = true
 	_work()
@@ -59,7 +59,7 @@ static func title() -> void:
 ## main thread with them (frames of 3-4 s).
 ## p_planet: the planet that is built; what only it draws (its preload.json) is compiled with the rest.
 static func run(p_planet: String = "") -> void:
-	if DisplayServer.get_name() == "headless" or not BuildBudget.active():
+	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active():
 		return
 	_planet = p_planet
 	if _ready:
@@ -319,11 +319,13 @@ static func box_of(format: int) -> ArrayMesh:
 	var weights := PackedFloat32Array()
 	weights.resize(n * 4)
 	a[Mesh.ARRAY_WEIGHTS] = weights
+	a[Mesh.ARRAY_CUSTOM0] = weights  # four floats to a corner: the only custom data drawn (systems/museum_hall.gd)
 	for i: int in Mesh.ARRAY_MAX:
 		if not format & (1 << i):
 			a[i] = null
+	var custom: int = Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT if a[Mesh.ARRAY_CUSTOM0] != null else 0
 	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, format & Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, custom | format & Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 	return mesh
 
 

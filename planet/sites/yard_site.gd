@@ -72,7 +72,8 @@ func _slot(nm: String) -> Node3D:
 ## Anchors moved clear of another planet's geometry: the models follow (the shack with the bench).
 func _on_anchors_moved(_names: PackedStringArray) -> void:
 	for nm: String in _slots:
-		(_slots[nm] as Node3D).transform = prefab.anchor_local(nm)
+		if is_instance_valid(_slots[nm]):  # a stand-in goes once the real machine stands
+			(_slots[nm] as Node3D).transform = prefab.anchor_local(nm)
 	if _shack:
 		var bxf: Transform3D = prefab.anchor_local("bench")
 		if _bench and _bench.get_parent() == prefab:

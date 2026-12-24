@@ -159,6 +159,8 @@ func _process(delta: float) -> void:
 		if _panel.visible:
 			_hide()
 	if _target == null:
+		if _panel.visible:  # its control was freed with its screen: a freed one compares equal to null
+			_hide()
 		return
 	if not _panel.visible:
 		if Time.get_ticks_msec() - _since_ms < int(DELAY * 1000.0):

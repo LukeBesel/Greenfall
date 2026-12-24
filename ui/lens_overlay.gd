@@ -1,7 +1,7 @@
 class_name LensOverlay
 extends CanvasLayer
-## First-person lens view dressing: soft vignette, corner brackets, reticle and a small
-## diegetic readout (zoom, iris, hopper, signal). Shown only while the camera is in lens view.
+## First-person lens view dressing: soft vignette, corner brackets, reticle and two lines: how full
+## the chest is and what is left on this block. Shown only while the camera is in lens view.
 
 var cam: Node  # CameraRig, or SphereCam on the globe [orbE] (anything with `lens_view`)
 var patch: Patch
@@ -9,7 +9,7 @@ var hud: HUD
 var block_reading_fn: Callable
 var _root: Control
 var _readout: Label
-var _t: float = 0.0
+var _leave: PromptLabel
 
 
 func _ready() -> void:
@@ -27,20 +27,25 @@ func _ready() -> void:
 	fx.material = m
 	_root.add_child(fx)
 	_root.draw.connect(_draw_frame)
-	_readout = UITheme.label("", 13, Color("#d7f7ff"))
+	_readout = UITheme.label("", 15, UITheme.CREAM)
 	_readout.theme = HudReadable.theme()
 	_readout.position = Vector2(60, 50)
+	_readout.add_theme_stylebox_override("normal", Inst.chip(8, 0.6))
 	_root.add_child(_readout)
-	var leave := PromptLabel.new(tr("%s  close") % "{open_juno}", 14, UITheme.CREAM)
-	leave.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 96)  # under the compass
-	leave.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_root.add_child(leave)
+	_leave = PromptLabel.new(tr("%s  close") % "{open_juno}", 16, UITheme.CREAM)
+	var plate := PanelContainer.new()
+	plate.add_theme_stylebox_override("panel", Inst.chip(8, 0.6))
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.add_child(_leave)
+	plate.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 96)  # under the compass
+	plate.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_root.add_child(plate)
 	_root.visible = false
 
 
 func _draw_frame() -> void:
 	var s: Vector2 = _root.size
-	var col := Color(0.82, 0.96, 1.0, 0.65)
+	var col := Color(UITheme.ICE, 0.65)
 	var m: float = 40.0
 	var l: float = 34.0
 	for corner: Vector2 in [Vector2(m, m), Vector2(s.x - m, m), Vector2(m, s.y - m), Vector2(s.x - m, s.y - m)]:
@@ -54,17 +59,16 @@ func _draw_frame() -> void:
 		_root.draw_line(c + d * 22.0, c + d * 34.0, col, 1.0)
 
 
-func _process(delta: float) -> void:
-	_t += delta
+func _process(_delta: float) -> void:
 	var on: bool = cam != null and bool(cam.get("lens_view"))  # [orbE]
+	if on and not _root.visible:
+		_leave.set_template(tr("%s  close") % "{open_juno}")
 	_root.visible = on
 	if not on or patch == null:
 		return
 	_root.queue_redraw()
 	var fill: float = patch.compartment.reserved_ratio(patch.capacity()) * 100.0
-	_readout.text = tr("LM-1  OPTICAL   %s\nIRIS  f/%.1f      CHEST  %d%%\n%s") % [
-		tr("REC") if fmod(_t, 1.2) < 0.7 else "   ",
-		lerpf(8.0, 2.0, patch.model._iris_now if "_iris_now" in patch.model else 0.5), int(fill),
+	_readout.text = tr("Chest %d%% full\n%s") % [int(fill),
 		tr("BALE READY") if fill >= 90.0 and Pace.baler_unlocked() else _block_line()]
 	var panels: Array[Rect2] = hud.guide_panels() if is_instance_valid(hud) else []
 	var origin := readout_origin(_root.size, _readout.get_combined_minimum_size(), panels)
@@ -81,7 +85,7 @@ static func _clear(area: Rect2, panels: Array[Rect2]) -> bool:
 
 
 ## The radio can move up beside the wallet on short screens. Keep all
-## three lines together, or give that space back until speech ends.
+## two lines together, or give that space back until speech ends.
 static func readout_origin(view: Vector2, extent: Vector2, panels: Array[Rect2]) -> Vector2:
 	var wallet := panels[0] if not panels.is_empty() else Rect2()
 	var start := Vector2(60, maxf(50.0, wallet.end.y + 8.0))

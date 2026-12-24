@@ -52,8 +52,9 @@ static func register_upgrade() -> void:
 	if Economy.upgrade_defs.has(UPGRADE_ID):
 		return
 	var def: Dictionary = {
-		"id": UPGRADE_ID, "name": "Hover Sled", "tab": "patch", "icon": "tread",
-		"desc": "A hover-sled for the long roads between hubs. Each level: faster and steadier. E by the sled to ride.",
+		"id": UPGRADE_ID, "name": "Hover Sled",  # l10n
+		"tab": "patch", "icon": "tread",
+		"desc": "A hover-sled for the long roads between bases. Each level is faster and steadier.",  # l10n
 		"stat": STAT, "mode": "add", "amount": 1.0, "unit": "", "first_cost": 10000, "base_cost": 2500, "growth": 6.0, "max_level": 3,
 	}
 	Economy.upgrade_defs[UPGRADE_ID] = def
@@ -122,6 +123,7 @@ func _ride(delta: float) -> void:
 	_model.position = Vector3(0, -RIDE_LIFT - 0.12 + sin(_t * 3.2) * 0.02 * (1.0 - minf(spd / 25.0, 0.7)), 0)
 	_model.rotation = Vector3(_pitch, 0, _bank)
 	var boost: float = m.boost_t
+	Audio.loop("sled_loop", 0.45 + 0.55 * minf(spd / 25.0, 1.0), 0.9 + 0.25 * minf(spd / 25.0, 1.0))
 	var heat: float = clampf(0.25 + spd / 30.0 + boost * 0.6, 0.0, 1.3)
 	_glow_mat.albedo_color.a = clampf(heat * 0.55, 0.0, 0.8)
 	for c: MeshInstance3D in _exhaust:
@@ -190,7 +192,7 @@ func prompt() -> String:
 ## E belongs to the parked sled: the prompt and the key both ask here, so they can't disagree. Parked
 ## by the rocket, E rode the sled while the screen offered the rocket's list, and nobody could fly.
 func takes_e() -> bool:
-	if lumi == null or mounted or _calling or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
+	if lumi == null or mounted or _calling or lumi.has_meta("aboard") or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
 		return false  # [v1yard] not there until it is bought
 	return not _bale_first() and not _rocket_first()  # [O081] Patch's "pick up" prompt has E
 
@@ -273,6 +275,8 @@ func dismount() -> void:
 	lumi.global_position += step
 	mounted = false
 	_got_off = true
+	Audio.loop("sled_loop", 0.0)
+	Audio.play("whoosh", 1.1, -12.0)
 	mounted_changed.emit(false)
 
 
@@ -347,16 +351,34 @@ func _step_fits(space: PhysicsDirectSpaceState3D, u: Vector3, deck: Vector3, d: 
 ## saddle, a handlebar with rubber grips and a small dash, side number decals and nose chevrons,
 ## a rear rack with a crate, two hover pods with thin cool trim rings, a warm headlamp and red
 ## tail lights (lit only while it runs), and twin exhaust nozzles with a soft additive glow.
+## The kit's cream, orange and teal a shade deeper: these decks lie flat under the sun right in front
+## of the camera, and at the kit's own values they burnt out to white and peach.
+const PAINT: Dictionary = {"main": "#aea189", "accent": "#b34a12", "crate": "#a8551c", "trim": "#0b626b"}
+
+
+## Bright at the nozzle, gone at the far end: the glow used to stop in a hard, wide edge.
+static func _plume_fade() -> GradientTexture2D:
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.25, 0.5])
+	g.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.35), Color.WHITE])
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.width = 4
+	tex.height = 64
+	tex.fill_to = Vector2(0, 1)  # down the cone's side: the top half of the cylinder's map
+	return tex
+
+
 func _build_model() -> Node3D:
 	var root := Node3D.new()
 	root.name = "SledModel"
-	var b := KitMesh.Builder.new(4242, {"main": "cream", "accent": "orange", "trim": "teal"}, "restored")
+	var b := KitMesh.Builder.new(4242, PAINT, "restored")
 	# Hull: deck, raised spine, nose wedge, skirts.
 	b.box("paint:main", Vector3(1.15, 0.3, 2.2), KitMesh.xf(Vector3(0, 0.38, 0.05)))
 	b.box("paint:main", Vector3(0.66, 0.2, 1.15), KitMesh.xf(Vector3(0, 0.6, 0.3)))
 	b.box("paint:accent", Vector3(1.05, 0.28, 0.62), KitMesh.xf(Vector3(0, 0.43, -1.1), Vector3(-14, 0, 0)))
 	for sx: float in [-1.0, 1.0]:
-		b.box("paint:teal", Vector3(0.1, 0.2, 1.8), KitMesh.xf(Vector3(sx * 0.6, 0.3, 0.1)))
+		b.box("paint:trim", Vector3(0.1, 0.2, 1.8), KitMesh.xf(Vector3(sx * 0.6, 0.3, 0.1)))
 		# Panel seams and bolts along each side.
 		for z: float in [-0.5, 0.15, 0.8]:
 			b.box("dark_steel", Vector3(0.02, 0.22, 0.025), KitMesh.xf(Vector3(sx * 0.585, 0.4, z)), 0.005)
@@ -374,12 +396,14 @@ func _build_model() -> Node3D:
 	KitProps.crate(b, KitMesh.xf(Vector3(0.1, 0.585, 1.02), Vector3(0, 8, 0)), Vector3(0.42, 0.3, 0.36), "paint:crate")
 	# Saddle, handlebar, grips, dash.
 	b.box("rubber", Vector3(0.48, 0.11, 0.66), KitMesh.xf(Vector3(0, 0.75, 0.35)))
-	b.rod("dark_steel", Vector3(0, 0.6, -0.42), Vector3(0, 1.02, -0.62), 0.035)
-	b.rod("dark_steel", Vector3(-0.4, 1.04, -0.62), Vector3(0.4, 1.04, -0.62), 0.03)
-	for sx: float in [-0.36, 0.36]:
-		b.cyl("rubber", 0.045, 0.14, KitMesh.xf(Vector3(sx - 0.07 * signf(sx), 1.04, -0.62), Vector3(0, 0, 90)))
-	b.box("dark_steel", Vector3(0.26, 0.1, 0.14), KitMesh.xf(Vector3(0, 0.98, -0.58), Vector3(-30, 0, 0)))
-	b.box("trim:cool", Vector3(0.18, 0.012, 0.06), KitMesh.xf(Vector3(0, 1.03, -0.6), Vector3(-30, 0, 0)), 0.003)
+	# The bar stands where Lumi's hands are when he rides (measured, tools/robot_film.gd): it stood
+	# 20 cm too far forward and he held on to nothing.
+	b.rod("dark_steel", Vector3(0, 0.6, -0.56), Vector3(0, 1.04, -0.42), 0.035)
+	b.rod("dark_steel", Vector3(-0.5, 1.07, -0.41), Vector3(0.5, 1.07, -0.41), 0.03)
+	for sx: float in [-0.43, 0.43]:
+		b.cyl("rubber", 0.045, 0.14, KitMesh.xf(Vector3(sx - 0.07 * signf(sx), 1.07, -0.41), Vector3(0, 0, 90)))
+	b.box("dark_steel", Vector3(0.26, 0.1, 0.14), KitMesh.xf(Vector3(0, 1.01, -0.42), Vector3(-30, 0, 0)))
+	b.box("trim:cool", Vector3(0.18, 0.012, 0.06), KitMesh.xf(Vector3(0, 1.06, -0.44), Vector3(-30, 0, 0)), 0.003)
 	# Lights: warm headlamp lens, red tail lights.
 	b.box("dark_steel", Vector3(0.38, 0.14, 0.08), KitMesh.xf(Vector3(0, 0.5, -1.42)))
 	b.box("trim:warm", Vector3(0.3, 0.08, 0.02), KitMesh.xf(Vector3(0, 0.5, -1.465)), 0.006)
@@ -395,6 +419,9 @@ func _build_model() -> Node3D:
 		b.cyl("dark_steel", 0.055, 0.02, KitMesh.xf(Vector3(sx, 0.35, 1.305), Vector3(90, 0, 0)), 0.004, 12)
 	_mesh = KitMesh.instance(b, "restored", false)
 	_mesh.name = "Body"
+	# Out of Lumi's own hover lamp (its mask leaves this layer out): sitting on the deck it burnt the
+	# white and orange hood out to a glare.
+	_mesh.layers = FaunaRig.LAYER
 	root.add_child(_mesh)
 	# Exhaust glow: soft additive cones behind the nozzles, scaled by speed and boost.
 	_glow_mat = StandardMaterial3D.new()
@@ -403,6 +430,7 @@ func _build_model() -> Node3D:
 	_glow_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	_glow_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_glow_mat.albedo_color = Color(GLOW.r, GLOW.g, GLOW.b, 0.0)
+	_glow_mat.albedo_texture = _plume_fade()
 	for sx: float in [-0.24, 0.24]:
 		var cone := MeshInstance3D.new()
 		var cm := CylinderMesh.new()
@@ -410,6 +438,8 @@ func _build_model() -> Node3D:
 		cm.bottom_radius = 0.0
 		cm.height = 0.5
 		cm.radial_segments = 10
+		cm.cap_top = false
+		cm.cap_bottom = false
 		cm.rings = 1
 		cone.mesh = cm
 		cone.material_override = _glow_mat

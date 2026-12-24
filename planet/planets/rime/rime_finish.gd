@@ -210,7 +210,7 @@ func _begin() -> void:
 		_cam_from = _cine.cam.global_transform
 		_cam_fov_from = _cine.cam.fov
 	if DevHooks.has("intro-frames"):  # dev: the moment as a frame sequence (tools/intro_capture.gd)
-		var cap := IntroCapture.new()
+		var cap: Node = DevHooks.tool("intro_capture").new()
 		cap.intro = self
 		add_child(cap)
 	print("[rime-finish] begins (%.0f s, lead %.0f m, laid in %.1f ms%s)" % [_total(), _len, (Time.get_ticks_usec() - t0) / 1000.0,
@@ -227,6 +227,21 @@ func _build_all() -> void:
 	_build_glows()
 	_build_steam()
 	_build_aurora()
+	_clear_plants()
+
+
+## Wild plants keep off the water and its ice (CellVerdure asks its own-ground nodes): grass stood in the
+## open lead. The cells near it choose their spots again.
+func grows_at(p: Vector3) -> bool:
+	if p.z < -5.0 or p.z > _len + 5.0:
+		return true
+	return absf(p.x - _path_at(clampf(p.z, 0.0, _len)).x) > _reach(clampf(p.z, 0.0, _len)) + _f("pan_m", 8.0) * 0.6
+
+
+func _clear_plants() -> void:
+	var cv := world.get_node_or_null("CellVerdure") as CellVerdure if is_instance_valid(world) else null
+	if cv and _path.size() >= 2:
+		cv.keep_ground(self, global_transform * _path_at(_len * 0.5), _len * 0.5 + 12.0)
 
 
 func _sm() -> SiteManager:
@@ -1594,7 +1609,7 @@ func _probe() -> void:
 		var nearest: float = INF
 		var t: float = 0.0
 		while t < 6.0:
-			WalkJourney._keys(p, _fb * Vector3(-sgn, 0, 0))
+			DevHooks.tool("walk_journey")._keys(p, _fb * Vector3(-sgn, 0, 0))
 			await get_tree().create_timer(0.1).timeout
 			t += 0.1
 			var l: Vector3 = _fb.inverse() * (p.global_position - _o)
@@ -1604,10 +1619,10 @@ func _probe() -> void:
 		var moved_in: float = (hw * 1.25 + 6.0) - d1
 		t = 0.0
 		while t < 3.0:
-			WalkJourney._keys(p, _fb * Vector3(sgn, 0, 0))
+			DevHooks.tool("walk_journey")._keys(p, _fb * Vector3(sgn, 0, 0))
 			await get_tree().create_timer(0.1).timeout
 			t += 0.1
-		WalkJourney._release()
+		DevHooks.tool("walk_journey")._release()
 		var l2: Vector3 = _fb.inverse() * (p.global_position - _o)
 		var d2: float = absf(l2.x - _path_at(l2.z).x)
 		var ok: bool = moved_in > 2.0 and nearest > 0.0 and d2 > d1 + 2.0

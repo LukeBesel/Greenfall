@@ -347,17 +347,17 @@ func crossing_task() -> Dictionary:
 	var id := "wend_approach" if not bridge_fixed() else "wend_" + key
 	var result := {"id": id, "type": "river", "bank": key, "need": need, "have": counts.x,
 		"text": tr("Clean the west bank") if west else tr("Clean the east bank"),
-		"desc": tr("Clear blocks with your crew to recover rocket parts.")}
+		"desc": tr("Clean hexes with your crew to find rocket parts.")}
 	# A permanent total with short sections, never a moving finish line.
 	if local_route():
 		result["stage"] = maxi(1, int(cfgv("starter", {}).get(key + "_stage", 1)))
 	if not bridge_fixed():
-		result.desc = tr("Clear blocks near home to reach the bridge controls.")
+		result.desc = tr("Clean hexes near your base to reach the bridge controls.")
 		result.lines = [tr("There are rocket parts on both banks. Start on this side of the Wend.")]
 	elif not west:
 		result.lines = [tr("Cross the bridge, Lumi. Your crew can bring the bales back.")]
 		if Pace.lift_class() < Pace.SIZE_LARGE:
-			result.desc = tr("Let your crew handle heavy junk or buy Lift Strength II at the workbench.")
+			result.desc = tr("Let your crew lift heavy trash or buy Lift Strength II at the workbench.")
 	return result
 
 
@@ -693,6 +693,6 @@ func _dev_clip() -> void:
 	_fix(false)
 	await tree.create_timer(3.0).timeout
 	if p:
-		await WalkBellford._walk_to(tree, p, east_end, 16.0)
+		await DevHooks.tool("walk_bellford")._walk_to(tree, p, east_end, 16.0)
 	await tree.create_timer(1.0).timeout
 	tree.quit(0)

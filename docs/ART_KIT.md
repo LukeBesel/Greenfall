@@ -51,6 +51,8 @@ assigns that surface's material for the state:
 | Key | Surface | Look |
 |---|---|---|
 | `paint:<role>` | `paint` | Painted metal. Role resolves through the palette (`main`, `accent`, `pipe`, `rail`, `pole`, `crate`, `barrel`, `patch`, `flower_a`, `flower_b`) or is a colour name or `#rrggbb`. The colour is baked per vertex, so **all paint is one draw call**. |
+| `wood:<#rrggbb>` | `paint` | Weathered timber: grain along the longest side, knots, darker end grain, never chipped or rusty. Same draw call as paint. |
+| `coral:<#rrggbb>` | `paint` | Living coral: mottled, pale polyps, darker in the hollows. Same draw call as paint. |
 | `hazard` | `paint` | Yellow/black stripes (palette `hazard` sets the yellow). |
 | `steel` / `dark_steel` | own | Bare brushed plates. Dark steel is for frames, backings and greebles. |
 | `rusty` | own | Rusted steel (debris, boards, broken bits). |
@@ -62,6 +64,7 @@ assigns that surface's material for the state:
 | `glasshouse` | own | Light see-through greenhouse/dome panes (alpha). Grimy when broken. |
 | `trim:<warm|cool|green|red|white>` | `trim` | Thin emissive strips and lenses. All trims share one draw call. They're dark when unpowered or broken. |
 | `leaves` | own | Bushes in planters (dry when broken). |
+| `planting` | own | Beds of leaves on roofs, walls and round shells (`kit_planting.gdshader`): cut out leaf by leaf, ragged at the outline. Shape them with `AnvilKit.planting` or a lathe whose ends carry edge 1. |
 | `dirt` | own | Soil in planters and ground skirts. |
 | `decal` (via `b.decal(name, ...)`) | `decal` | Atlas decals: `arrow`, `chevrons`, `warn`, `power`, `logo`, `num_01`..`num_06`, `label_hub/power/water/dock/scrap/seeds`, `solar_cells`, `grille`. |
 

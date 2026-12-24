@@ -66,14 +66,14 @@ func _find_everything() -> void:
 	GameState.flags["museum_eggs"] = Codex.egg_defs().map(func(e: Dictionary) -> String: return str(e["id"]))
 	GameState.flags["trinkets"] = Collection.defs().map(func(d: Dictionary) -> String: return str(d["id"]))
 	GameState.flags["shards_found"] = (Economy.read_json("res://data/shards.json")["shards"] as Array).map(func(d: Dictionary) -> String: return str(d["id"]))
-	GameState.flags["visions_found"] = VisionTvs.visions().map(func(d: Dictionary) -> String: return str(d["id"]))
+	GameState.flags["visions_found"] = Museum.vision_ids()
 	for id: String in Tunes.listed():
 		if not Tunes.is_found(id):
 			(Tunes.st()["found"] as Array).append(id)
 	for d: Dictionary in Museum.FieldRelics.catalog():
 		Codex.unlock("relics:" + str(d["id"]))
 	for planet: String in Treasures.planets():
-		for d: Dictionary in Treasures.list(planet):
+		for d: Dictionary in Treasures.all(planet):
 			Treasures.keep(str(d["id"]))
 	for x: Dictionary in Museum.exhibits():
 		if str(x["kind"]) == "relic":
@@ -138,7 +138,7 @@ func test_a_new_find_redoes_only_its_own_bay() -> void:
 	var before: Array = bays.map(func(b: Dictionary) -> Mesh: return (b["node"] as MeshInstance3D).mesh)
 	Collection.grant(str(bays[1]["slots"][0]["id"]), true)
 	m._refresh_exhibits()
-	assert_eq(m._jobs.size(), 1)
+	assert_eq(m._jobs.size(), 2, "its model, then its bay")
 	m.fill_all()
 	for i: int in bays.size():
 		var now: Mesh = (bays[i]["node"] as MeshInstance3D).mesh
@@ -185,9 +185,9 @@ func test_each_planet_has_a_hall_of_its_own_finds() -> void:
 		for x: Dictionary in Museum.shown():
 			assert_true(str(x["planet"]) == id or str(x.get("scope", "")) == id, "%s belongs to %s" % [x["id"], id])
 			assert_ne(str(x["kind"]), "trinkets", "trinkets belong to no planet: only the last hall has them")
-			assert_eq(str(x["id"]) in on_plinths, not str(x["kind"]) in Museum.CASES)
+			assert_eq(str(x["id"]) in on_plinths, not Museum.in_case(x, id))
 			assert_true(Museum.hint(x) != "", "%s has a hint" % x["id"])
-			if str(x["kind"]) in Museum.CASES:
+			if Museum.in_case(x, id):
 				var size: Vector2 = Museum.size()
 				var slots: Array = Museum.case_slots(str(x["kind"]), size.x, size.y, id)
 				assert_eq(slots.size(), Museum.progress(x).y, "%s %s: a place for each" % [id, x["id"]])

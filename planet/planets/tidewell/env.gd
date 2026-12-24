@@ -744,7 +744,6 @@ func _dress_islands() -> void:
 	var b_green := PropBatch.Batch.new()
 	var trunk_m: Material = _mat("trunk")
 	var leaf_m: Material = _mat("leaf")
-	var mangrove_m: Material = _mat("mangrove")
 	var dead_m: Material = _mat("driftwood")
 	for isl: Dictionary in islands:
 		if str(isl["kind"]) != "isle" or isl.get("far", false):
@@ -767,7 +766,7 @@ func _dress_islands() -> void:
 			if gy < -0.6 or gy > 2.5:
 				continue
 			p.y = maxf(gy, SEA_Y - 0.4)
-			_mangrove(b_green, p, _rng.randf_range(0.8, 1.4), trunk_m, mangrove_m)
+			_mangrove(b_green, p, _rng.randf_range(0.8, 1.4), trunk_m)
 		for k: int in int(rad * 0.35):
 			var a: float = _rng.randf() * TAU
 			var d: float = rad * _rng.randf_range(0.0, 0.55)
@@ -896,7 +895,7 @@ static func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, n: Vector3
 		st.add_vertex(v)
 
 
-func _mangrove(b: PropBatch.Batch, p: Vector3, s: float, trunk_m: Material, leaf_m: Material) -> void:
+func _mangrove(b: PropBatch.Batch, p: Vector3, s: float, trunk_m: Material) -> void:
 	var top: Vector3 = p + Vector3(0, 1.6 * s, 0)
 	for k: int in 5:
 		var a: float = TAU * k / 5.0 + _rng.randf() * 0.5
@@ -907,7 +906,57 @@ func _mangrove(b: PropBatch.Batch, p: Vector3, s: float, trunk_m: Material, leaf
 	for k: int in 4:
 		var o := Vector3(_rng.randf_range(-1, 1), _rng.randf_range(0.2, 0.9), _rng.randf_range(-1, 1)) * s
 		var r: float = _rng.randf_range(0.9, 1.5) * s
-		b.add(_lumpy(5 + k % 3, 0.5, 2.6), _lxf(top + o, Vector3(0, _rng.randf() * 360.0, 0), Vector3(r * 1.2, r * 0.7, r * 1.2)), leaf_m)
+		b.add(_crown(k % 3), _lxf(top + o, Vector3(0, _rng.randf() * 360.0, 0), Vector3(r * 1.2, r * 0.7, r * 1.2)), _mat("crown"))
+
+
+## A clump of leaves about one metre across: sprigs of real leaves standing out of a dark heart, so a
+## mangrove or a bush reads as foliage and not as a green stone. Colour per leaf.
+func _crown(variant: int) -> ArrayMesh:
+	var key: String = "_crown_%d" % variant
+	if _mats.has(key):
+		return _mats[key]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4100 + variant
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var heart: Array = _lumpy(5 + variant % 3, 0.5, 2.6).surface_get_arrays(0)
+	var hv: PackedVector3Array = heart[Mesh.ARRAY_VERTEX]
+	for i: int in heart[Mesh.ARRAY_INDEX]:
+		st.set_color(Color(0.07, 0.12, 0.035).lerp(Color(0.13, 0.2, 0.06), clampf(hv[i].y * 0.5 + 0.5, 0.0, 1.0)))
+		st.set_normal(hv[i].normalized())
+		st.set_uv(Vector2.ZERO)
+		st.add_vertex(hv[i] * 0.84)
+	for k: int in 64:
+		# Sprigs spread evenly over the clump; few of them hang under it.
+		var y: float = 1.0 - 1.65 * (k + 0.5) / 64.0
+		var ang: float = k * 2.399963 + variant
+		var out := Vector3(cos(ang) * sqrt(1.0 - y * y), y, sin(ang) * sqrt(1.0 - y * y))
+		var root: Vector3 = hv[(int((acos(y) / PI) * 9.0) * 15 + int(fposmod(ang, TAU) / TAU * 14.0)) % hv.size()].length() * out * 0.8
+		var tone: Color = Color(0.2, 0.31, 0.09).lerp(Color(0.4, 0.5, 0.17), rng.randf() * (0.55 + 0.45 * y))
+		var side: Vector3 = out.cross(Vector3.UP if absf(y) < 0.9 else Vector3.RIGHT).normalized()
+		var up: Vector3 = side.cross(out)
+		for f: int in 5:
+			var fan: float = TAU * f / 5.0 + rng.randf() * 0.8
+			var along: Vector3 = (out * rng.randf_range(0.45, 1.0) + (side * cos(fan) + up * sin(fan)) * 0.85 + Vector3(0, 0.15, 0)).normalized()
+			var wide: Vector3 = along.cross(out).normalized() * rng.randf_range(0.055, 0.085)
+			var ln: float = rng.randf_range(0.24, 0.38)
+			var nrm: Vector3 = (out * 0.8 + wide.cross(along).normalized() * 0.35 + Vector3(0, 0.25, 0)).normalized()
+			var tint: Color = tone * rng.randf_range(0.82, 1.15)
+			tint.a = 1.0
+			var a: Vector3 = root + along * 0.03
+			var mid: Vector3 = a + along * ln * 0.5 + out * 0.02
+			var tip: Vector3 = a + along * ln - Vector3(0, 0.05, 0)
+			for v: Array in [[a, 0.62], [mid - wide, 0.95], [tip, 1.15], [a, 0.62], [tip, 1.15], [mid + wide, 1.0]]:
+				var c: Color = tint * float(v[1])
+				c.a = 1.0
+				st.set_color(c)
+				st.set_normal(nrm)
+				st.set_uv(Vector2.ZERO)
+				st.add_vertex(v[0])
+	st.index()
+	var m: ArrayMesh = st.commit()
+	_mats[key] = m
+	return m
 
 
 func _snag(b: PropBatch.Batch, p: Vector3, m: Material) -> void:
@@ -994,6 +1043,8 @@ func _mat(key: String) -> Material:
 			lf.roughness = 0.75
 			lf.cull_mode = BaseMaterial3D.CULL_DISABLED
 			m = lf
+		"crown":
+			m = KitMat.foliage("restored")  # colour per leaf (_crown)
 		"mangrove":
 			var mg := StandardMaterial3D.new()
 			mg.albedo_texture = AssetLib.tex("leafy_grass", "diff")
@@ -1312,7 +1363,7 @@ func _build_gardens() -> void:
 		for k: int in 6:
 			var o := Vector3(_rng.randf_range(-0.6, 0.6), 0.36, _rng.randf_range(-0.6, 0.6)) * r
 			var s: float = _rng.randf_range(0.25, 0.6)
-			b.add(_lumpy(5 + k % 3, 0.55, 3.0), _lxf(p + Vector3(o.x, 0.36, o.z), Vector3(0, _rng.randf() * 360.0, 0), Vector3(s, s * 0.8, s)), _mat("mangrove"))
+			b.add(_crown(k % 3), _lxf(p + Vector3(o.x, 0.36, o.z), Vector3(0, _rng.randf() * 360.0, 0), Vector3(s, s * 0.8, s)), _mat("crown"))
 		k_g += 1
 	b.flush(_groups["green"], false)
 

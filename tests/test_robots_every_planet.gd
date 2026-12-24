@@ -397,8 +397,62 @@ func test_a_full_crew_still_takes_the_robot_the_card_asks_for() -> void:
 func test_later_ground_slows_robots_made_elsewhere_but_not_the_planets_own() -> void:
 	for row: Array in [["tidewell", "dredger"], ["rime", "frost_plow"], ["anvil", "scrap_cutter"]]:
 		crew.planet_id = row[0]
-		assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1) * 0.7, 0.0001, row[0])
-		assert_almost_eq(crew.work_rate(row[1], 1), CrewRate.unit_rate(row[1], 1), 0.0001, row[1])
+		assert_almost_eq(crew.ground_pace("scoopie"), 0.7, 0.0001, row[0])
+		assert_almost_eq(crew.ground_pace(row[1]), 1.0, 0.0001, row[1])
 	for pid: String in ["verdance", "ochre"]:
 		crew.planet_id = pid
-		assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1), 0.0001, pid)
+		assert_eq(crew.ground_pace("scoopie"), 1.0, pid)
+
+
+## Seventy robots out of sight cleaned Ochre's first 15% in 67 minutes, a third of the time meant for it.
+## Up to the way onward they work slowly, after it faster; robots in Lumi's sight never change.
+func test_big_crews_leave_the_way_onward_to_the_story_and_speed_up_after_it() -> void:
+	assert_eq(SphereCrew.late_pace_at("verdance", 0.9), 1.0)
+	assert_eq(SphereCrew.late_pace_at("verdance", 0.9, "unseen"), 1.0)
+	for pct: float in [0.0, 0.05, 0.15, 0.6, 1.0]:
+		assert_eq(SphereCrew.late_pace_at("ochre", pct, "pace"), 1.0, "in sight, at %.2f" % pct)
+	assert_almost_eq(SphereCrew.late_pace_at("ochre", 0.04, "unseen"), 0.075, 0.001, "even between two points")
+	var slow := SphereCrew.late_pace_at("ochre", 0.2, "unseen")
+	for pid: String in ["ochre", "tidewell", "rime", "anvil"]:
+		for key: String in ["pace", "unseen", "away"]:
+			for pct: float in [0.0, 0.1, 0.2, 0.9]:
+				assert_between(SphereCrew.late_pace_at(pid, pct, key), 0.05, 1.0, "%s %s at %.1f" % [pid, key, pct])
+	var before := CradleMode.profile
+	var persist := CradleMode.persist
+	CradleMode.persist = false
+	CradleMode.profile = CradleMode.default_profile()
+	crew.planet_id = "ochre"
+	Homeward.state()["pct"]["ochre"] = 0.6
+	crew._late_frame = -1
+	assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1) * SphereCrew.late_pace_at("ochre", 0.6), 0.0001)
+	var far := {"type": "scoopie", "tier": 1, "role": "clean", "bot": null}
+	assert_almost_eq(crew._unit_rate(far) / crew.work_rate("scoopie", 1),
+		SphereCrew.late_pace_at("ochre", 0.6, "unseen") / SphereCrew.late_pace_at("ochre", 0.6), 0.001, "slower out of sight")
+	Homeward.mark_beat("ochre_exit")
+	assert_gt(SphereCrew.late_pace_at("ochre", 0.2, "unseen"), slow, "the way is open: the crews speed up")
+	CradleMode.profile = before
+	CradleMode.persist = persist
+	crew._late_frame = -1
+
+
+## The map counts a planet left behind from its save, the landing counts it from the live crew. The
+## landing took each robot at its bare rate, so on these planets it paid more than the map had said.
+func test_the_landing_pays_what_the_map_promised(pid: String = use_parameters(OTHERS)) -> void:
+	crew.planet_id = pid
+	crew.cells.junk.fill(1.0)
+	for i: int in crew.cells.state.size():
+		crew.cells.state[i] = 0
+	crew.spawn("scoopie", 1, HOME, HOME)
+	crew.spawn("multibot", 0, HOME, HOME)
+	var orbit: OrbitCrews = autofree(OrbitCrews.new())
+	orbit.globe = autofree(OrbitPlanet.new())
+	orbit.globe.grid = grid
+	orbit.globe.cells = crew.cells
+	orbit.crew = crew
+	var land := SphereWork.units_left(crew.cells, SphereWork.region(grid, crew.cells, HOME, crew.rings))
+	var saved: Array = crew.to_dict()["robots"]
+	var said := SphereWork.estimate([{"cell": HOME, "robots": saved, "land_units": land}], 600.0, 0.5)
+	var paid := orbit.catch_up(600.0, 0.5)
+	assert_gt(float(said["units"]), 0.0)
+	assert_almost_eq(float(paid["units"]), float(said["units"]), 0.01, pid)
+	assert_almost_eq(float(paid["cubes"]), float(said["cubes"]), 0.01, pid)

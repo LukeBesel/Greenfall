@@ -20,6 +20,7 @@ var _players: Array[AudioStreamPlayer] = []
 var _next_player: int = 0
 var _rng := RandomNumberGenerator.new()
 var _loops: Dictionary = {}  # name -> AudioStreamWAV (looping)
+var _recorded_loops: Dictionary = {}  # name -> AudioStream (looping): data/sound_files.json "loops"
 var _loop_players: Dictionary = {}  # name -> AudioStreamPlayer
 
 const MusicSynth := preload("res://audio/music_synth.gd")
@@ -93,10 +94,9 @@ static var _early: Dictionary = {}
 ## autoload/FirstPicture.gd while the window shows its first picture. No autoload exists then:
 ## nothing here may ask one. Without this call _ready() makes the same sounds itself.
 static func make_early() -> void:
-	var a: Node = (load("res://autoload/Audio.gd") as GDScript).new()
-	var rng: RandomNumberGenerator = a.get("_rng")
-	rng.seed = 1234
-	a.call("_generate_all")
+	_early = MadeSounds.group("start")
+	if _early.is_empty():
+		_early = _make_start()
 	# The recorded effects too: held here, _load_recorded() finds them in memory.
 	var files: Array = []
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sound_files.json"))
@@ -104,8 +104,17 @@ static func make_early() -> void:
 		for file: String in takes:
 			if ResourceLoader.exists("res://audio/sfx/" + file):
 				files.append(load("res://audio/sfx/" + file))
-	_early = {"sounds": a.get("_sounds"), "loops": a.get("_loops"), "rng": rng.state, "music": _music_set(), "files": files}
+	_early["files"] = files
+
+
+static func _make_start() -> Dictionary:
+	var a: Node = (load("res://autoload/Audio.gd") as GDScript).new()
+	var rng: RandomNumberGenerator = a.get("_rng")
+	rng.seed = 1234
+	a.call("_generate_all")
+	var out: Dictionary = {"sounds": a.get("_sounds"), "loops": a.get("_loops"), "rng": rng.state, "music": _music_set()}
 	a.free()
+	return out
 
 
 static func _music_set() -> Dictionary:
@@ -366,6 +375,7 @@ func _claim_player(p: AudioStreamPlayer, film: bool) -> void:
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
 	var key: String = sound if tag == "" else tag + ":" + sound
+	_fetch(sound)
 	var list: Array = _sounds.get(key, _sounds.get(sound, []))
 	if list.is_empty():
 		return
@@ -420,9 +430,9 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	_next_player = (_next_player + 1) % _players.size()
 	_claim_player(p, tag == "film" or film_plays)
 	p.stream_paused = false
-	p.stream = list[pick_take(sound, list.size())]
+	p.stream = list[pick_take(key, list.size())]  # by tag: Lumi's own crunch must not make a robot's repeat itself
 	p.pitch_scale = maxf(0.05, pitch * (1.0 + _rng.randf_range(-jitter, jitter)))
-	p.volume_db = volume_db + trim
+	p.volume_db = volume_db + trim + AreaSounds.gain_db(sound, tag)
 	p.bus = SoundCfg.bus_of(sound)  # UI sounds and animal calls have their own sliders
 	p.play()
 	if sound_log:
@@ -655,15 +665,18 @@ func loop(sound: String, level: float, pitch: float = 1.0) -> void:
 			var rng := RandomNumberGenerator.new()
 			rng.seed = 2323
 			_loops[sound] = _wav(AmbienceSynth.spray(rng), true)
-		if not _loops.has(sound):
+		if AreaSounds.is_loop(sound) and not _recorded_loops.has(sound):
+			_recorded_loops[sound] = streams_of(sound)[0]
+		if not _loops.has(sound) and not _recorded_loops.has(sound):
 			return
 		p = AudioStreamPlayer.new()
 		p.bus = SoundCfg.bus_of(sound)
 		p.name = "Loop_" + sound
-		p.stream = _loops[sound]
+		p.stream = _recorded_loops.get(sound, _loops.get(sound))
 		add_child(p)
 		_loop_players[sound] = p
-	AudioVol.set_db(p, linear_to_db(level) - 22.0)  # [qafix] crash fix: loops are re-levelled every frame
+	# A recorded loop is levelled in its file: level 1 plays it as it was mixed.
+	AudioVol.set_db(p, linear_to_db(level) - (0.0 if _recorded_loops.has(sound) else 22.0))  # [qafix] crash fix: loops are re-levelled every frame
 	# Each time a loop starts from silence it sits a little higher or lower (data/sound.json
 	# variety.pitch_spread, e.g. "beam_hum": 0.06). Late in a game the scoop's hum starts ten times
 	# a minute: the very same drone every time failed the repeat rule (one take, no pitch spread).
@@ -678,10 +691,12 @@ func loop(sound: String, level: float, pitch: float = 1.0) -> void:
 
 ## [sound] The streams registered under `sound` (empty if none). Used by the ambience beds.
 func streams_of(sound: String) -> Array:
+	_fetch(sound)
 	return _sounds.get(sound, [])
 
 
 func override(sound: String, streams: Array) -> void:
+	_fetched[sound] = true
 	_sounds[sound] = streams
 
 
@@ -705,14 +720,32 @@ func _load_recorded() -> void:
 		if not takes.is_empty():
 			_sounds[sound] = takes
 	for sound: String in data.get("loops", []):
-		for wav: AudioStreamWAV in _sounds[sound]:
-			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			wav.loop_begin = 0
-			wav.loop_end = int(wav.get_length() * wav.mix_rate)
+		for stream: AudioStream in _sounds[sound]:
+			if stream is AudioStreamOggVorbis:
+				(stream as AudioStreamOggVorbis).loop = true
+			elif stream is AudioStreamWAV:
+				var wav: AudioStreamWAV = stream
+				wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+				wav.loop_begin = 0
+				wav.loop_end = int(wav.get_length() * wav.mix_rate)
+		_recorded_loops[sound] = _sounds[sound][0]
 
 
 func has_sound(sound: String) -> bool:
-	return _sounds.has(sound)
+	return _sounds.has(sound) or AreaSounds.has(sound)
+
+
+## An area's recorded sound (audio/area_sounds.gd) is loaded the first time it is asked for.
+var _fetched: Dictionary = {}
+
+
+func _fetch(sound: String) -> void:
+	if _fetched.has(sound) or not AreaSounds.has(sound):
+		return
+	_fetched[sound] = true
+	var takes: Array = AreaSounds.streams(sound)
+	if not takes.is_empty():
+		_sounds[sound] = takes
 
 
 # --- Music --------------------------------------------------------------------
@@ -937,10 +970,15 @@ func get_music_intensity() -> float:
 	return float(_music.get("intensity")) if _music else 0.0
 
 
+## Whether the score can play a stinger now: not while a song has the music, nor in a hush.
+func can_sting() -> bool:
+	return not (is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""))
+
+
 ## Short musical stinger built from the current chord: "upgrade", "hex_clean", "first_sprout",
 ## "robot_built", "level_up". Routed to the Jingles bus ([v10snd]; was Music).
 func music_sting(sting_name: String) -> void:
-	if is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""):
+	if not can_sting():
 		return
 	var what: Dictionary = {"sting": sting_name}
 	if sound_log:

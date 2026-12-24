@@ -42,6 +42,9 @@ var _busy: bool = false
 ## [planet-hooks] The planet whose finish moment is playing (-1: none), and the longest it may take.
 var _finishing: int = -1
 const FINISH_MAX_S: float = 60.0
+var finish_max_s: float = FINISH_MAX_S  # tests shorten it
+## WREN explains the slower crews of a later planet once they are down to this share of their speed.
+const LATE_TOLD: float = 0.85
 var _opening_letter := false
 var _welcoming := ""
 var _arrival_notice := ""
@@ -288,7 +291,23 @@ func _process(delta: float) -> void:
 	# Only their work up to the boarding checkpoint belongs to this slot.
 	if world and world.get("launching") == true:
 		return
+	_mark_leave_story(Homeward.current_planet())
 	record_survey(Homeward.measure_current())
+
+
+## The card has come to the step this planet's way onward belongs to (Homeward.leave_story_told).
+func _mark_leave_story(k: int) -> void:
+	if k < 1 or Homeward.leave_story_told(k):
+		return
+	var card: Objectives = world.get("objectives") as Objectives if world else null
+	if card == null:
+		return
+	var step := str(Homeward.leave_def(k)["story"])
+	for i: int in card.chain.size():
+		if str(card.chain[i]["id"]) == step:
+			if card.step >= i:
+				Homeward.mark_beat(Homeward.leave_story_beat(k))
+			return
 
 
 func record_survey(share: float) -> void:
@@ -333,8 +352,18 @@ func record_survey(share: float) -> void:
 		else:
 			_queue.append("exit")
 	_owed_exits(k)
+	_late_word(k, now)
 	_on_restored(got)
 	_pump()
+
+
+## Where a planet's robots slow down in Lumi's sight too (SphereCrew.late_pace_at "pace"), WREN says why,
+## once per planet and after the way onward, so nobody takes it for a fault.
+func _late_word(k: int, clean: float) -> void:
+	if k <= 0 or clean > 0.9 or "late" in _queue or Homeward.beat_done("%s_late" % _pid(k)):
+		return
+	if SphereCrew.late_pace_at(_pid(k), clean, "pace") < LATE_TOLD and SignalTower.tier() > 0:
+		_queue.append("late")
 
 
 ## [O063] A later planet's way onward can open while Lumi is elsewhere: its crews' away work
@@ -527,6 +556,10 @@ func _pump() -> void:
 	_busy = true
 	if b == "half":
 		_doc_beat("%s_half" % _pid(), "home_half")
+	elif b == "late":
+		Homeward.mark_beat("%s_late" % _pid())
+		var why: Array[String] = [tr("The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps.")]
+		StoryArc.speak(world, why)
 	elif b == "exit":  # [v6story]
 		_exit_beat(Homeward.current_planet())
 	elif b.begins_with("exit:"):  # [O063] an owed exit from another planet
@@ -541,13 +574,14 @@ func _pump() -> void:
 
 ## [v7arc] A planet's exit beat (owner items 58, 72): its fuel and power go into the home meters,
 ## WREN says the planet's leave toast (v6pace), then how far home is, the planet's leave lines and
-## the reason to fly on (data/story_arc.json), each once; the meters show as a toast.
+## the reason to fly on (data/story_arc.json), each once. The meters are a toast only when her lines are off.
 func _exit_beat(k: int) -> void:
 	Homeward.mark_beat(StoryArc.exit_beat(k))
 	_leave_line(k)  # [v6pace]
 	var m: Vector2i = StoryArc.meter()
 	StoryArc.speak(world, StoryArc.exit_lines(k, m))
-	EventBus.toast.emit(StoryArc.format_meter(m), "story")
+	if world.get("wren") == null or not Settings.subtitles_enabled:  # else WREN has just said these numbers
+		EventBus.toast.emit(StoryArc.format_meter(m), "story")
 	print("[arc] %s exit: %s" % [_pid(k), StoryArc.format_meter(m)])
 
 
@@ -782,7 +816,7 @@ func _play_finish(k: int) -> bool:
 		show.connect("finished", _finish_over.bind(k), CONNECT_ONE_SHOT)
 	else:
 		push_error("The finish moment of %s has no signal finished" % _pid(k))
-	get_tree().create_timer(FINISH_MAX_S).timeout.connect(_finish_over.bind(k))
+	get_tree().create_timer(finish_max_s, false).timeout.connect(_finish_over.bind(k))
 	return true
 
 
@@ -989,6 +1023,8 @@ func _build_home_site() -> void:
 		# Its parked rocket replaces the old flat district's separate gantry.
 		if Homeward.current_planet() != 0 or sites.sm == null or sites.sm.planet_id != str(Homeward.planet_def(0)["id"]):
 			return
+		if GameState.flags.get("home_last_seed", false):
+			Homeward.mark_beat(Homeward.SEED_BEAT)  # planted before the profile kept it
 		var yard: SitePrefab = sites.sm.prefab(0)
 		if yard:
 			_build_bed(yard, yard.anchor_local("rocket_pad") * Transform3D(Basis(), YARD_BED_OFFSET))
@@ -1095,6 +1131,7 @@ func _build_bed(parent: Node, at: Transform3D) -> void:
 func _use_bed() -> void:
 	if not GameState.flags.get("home_last_seed", false):
 		GameState.flags["home_last_seed"] = true
+		Homeward.mark_beat(Homeward.SEED_BEAT)
 		var sprout := _bed.get_node("Sprout") as Node3D
 		sprout.visible = true
 		if not Settings.reduced_motion:

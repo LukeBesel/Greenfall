@@ -6,16 +6,24 @@ extends CanvasLayer
 ## Dev: --verdance-ending --ending-shots=PREFIX saves a picture of it.
 
 signal closed
+signal closing  ## it starts to fade
 
 const COUNT_S: float = 1.4  ## the numbers count up to their value in this long
 const READ_S: float = 0.6  ## a key still held from the film cannot close it before this
 const COLUMNS: int = 4
+const TILE := Vector2(236, 116)
+const GAP: int = 12
+const EDGE: float = 16.0  ## kept free above and below
+const STEP: int = 64  ## one press of up or down, when the page scrolls
 
 var _root: Control
 var _button: Button
 var _tiles: Array[Dictionary] = []  # {label, value, format}
 var _t: float = 0.0
 var _done: bool = false
+var _col: VBoxContainer
+var _body: VBoxContainer
+var _scroll: ScrollContainer
 
 
 static func open(parent: Node) -> EndingStats:
@@ -84,17 +92,27 @@ func _ready() -> void:
 	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(centre)
 	var col := VBoxContainer.new()
+	_col = col
 	col.add_theme_constant_override("separation", 14)
 	centre.add_child(col)
 	col.add_child(_head())
+	# Large text on a small screen: the numbers scroll, the heading and Continue stay.
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.focus_mode = Control.FOCUS_NONE
+	col.add_child(_scroll)
+	_body = VBoxContainer.new()
+	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(_body)
 	var grid := GridContainer.new()
 	grid.columns = COLUMNS
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 12)
-	col.add_child(grid)
+	grid.add_theme_constant_override("h_separation", GAP)
+	grid.add_theme_constant_override("v_separation", GAP)
+	_body.add_child(grid)
 	for v: Array in values():
 		grid.add_child(_tile(str(v[1]), float(v[2]), str(v[3])))
-	col.add_child(_survey())
+	_body.add_child(_survey())
 	_button = Button.new()
 	_button.text = tr("Continue")
 	_button.custom_minimum_size = Vector2(240, 48)
@@ -104,11 +122,52 @@ func _ready() -> void:
 	_button.pressed.connect(close)
 	col.add_child(_button)
 	_button.grab_focus()
+	_root.resized.connect(_fit)
+	_body.minimum_size_changed.connect(_fit_scroll)
+	_fit()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root.modulate.a = 0.0
-	create_tween().tween_property(_root, "modulate:a", 1.0, 0.6)
+	create_tween().tween_property(_root, "modulate:a", 1.0, 0.3)
 	Audio.play("chime", 0.9, -8.0)
 	_count(1.0 if Settings.reduced_motion else 0.0)
+
+
+## A small window or a large interface: narrower, lower tiles, so that all of it stays on the screen.
+func _fit() -> void:
+	var view: Vector2 = _root.size
+	if view.x < 1.0:
+		return
+	var w: float = minf(TILE.x, floorf((view.x - 48.0 - GAP * (COLUMNS - 1)) / COLUMNS))
+	var low: bool = view.y < 560.0
+	for box: VBoxContainer in [_col, _body]:
+		box.add_theme_constant_override("separation", 8 if low else 14)
+	for t: Dictionary in _tiles:
+		(t["tile"] as Control).custom_minimum_size = Vector2(w, 92.0 if low else TILE.y)
+		(t["label"] as Label).add_theme_font_size_override("font_size", 28 if low or w < 200.0 else 36)
+		(t["name"] as Label).add_theme_font_size_override("font_size", 15 if low else 17)
+	_button.custom_minimum_size.y = 42.0 if low else 48.0
+	_fit_scroll()
+
+
+## All of it where it fits, else a window on it with a bar.
+func _fit_scroll() -> void:
+	var gap: float = _col.get_theme_constant("separation")
+	var rest: float = (_col.get_child(0) as Control).get_combined_minimum_size().y + _button.get_combined_minimum_size().y + 2.0 * gap
+	var want: float = _body.get_combined_minimum_size().y
+	var room: float = maxf(120.0, _root.size.y - 2.0 * EDGE - rest)
+	var long: bool = want > room
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if long else ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.custom_minimum_size.y = room if long else 0.0
+
+
+## Continue keeps the focus: up and down (keys, d-pad, stick) move the page.
+func _scroll_by(event: InputEvent) -> bool:
+	for a: StringName in [&"ui_down", &"ui_up"]:
+		if MenuNav.pressed(event, a):
+			if _scroll.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
+				_scroll.scroll_vertical += STEP if a == &"ui_down" else -STEP
+			return true
+	return false
 
 
 func _head() -> Control:
@@ -119,8 +178,8 @@ func _head() -> Control:
 
 func _tile(label: String, value: float, format: String) -> Control:
 	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", Inst.panel(16))
-	pc.custom_minimum_size = Vector2(236, 116)
+	pc.add_theme_stylebox_override("panel", Inst.panel(12))
+	pc.custom_minimum_size = TILE
 	var vb := VBoxContainer.new()
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_theme_constant_override("separation", 4)
@@ -128,11 +187,11 @@ func _tile(label: String, value: float, format: String) -> Control:
 	var number: Label = Inst.text("", 36, Inst.CREAM, Inst.strong())
 	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(number)
-	var name_: Label = Inst.text(label, 17, Color(0.78, 0.79, 0.77))
+	var name_: Label = Inst.text(label, 17, Inst.MUTED)
 	name_.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(name_)
-	_tiles.append({"label": number, "value": value, "format": format})
+	_tiles.append({"tile": pc, "name": name_, "label": number, "value": value, "format": format})
 	return pc
 
 
@@ -186,6 +245,8 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if _t >= READ_S:
 			close()
+	elif _scroll_by(event):
+		get_viewport().set_input_as_handled()
 	elif event is InputEventKey or event is InputEventJoypadButton:
 		get_viewport().set_input_as_handled()  # no other screen opens over it
 
@@ -194,6 +255,7 @@ func close() -> void:
 	if _done:
 		return
 	_done = true
+	closing.emit()
 	var tw := create_tween()
 	tw.tween_property(_root, "modulate:a", 0.0, 0.35)
 	tw.tween_callback(func() -> void:

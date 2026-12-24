@@ -118,6 +118,13 @@ func _steep(d: Vector3) -> bool:
 
 ## `up_m`: how high over the globe's ground the feet are (on a site's own ground).
 func _solid(d: Vector3, soft: Node = null, up_m: float = 0.0) -> bool:
+	if _slim and _q_slim == null:
+		_q_slim = PhysicsShapeQueryParameters3D.new()
+		var body := CylinderShape3D.new()
+		body.radius = SLIM_R
+		body.height = SLIM_H
+		_q_slim.shape = body
+		_q_slim.collision_mask = PhysLayers.SOLID
 	if _q == null:
 		_q = PhysicsShapeQueryParameters3D.new()
 		var box := BoxShape3D.new()
@@ -125,8 +132,9 @@ func _solid(d: Vector3, soft: Node = null, up_m: float = 0.0) -> bool:
 		_q.shape = box
 		_q.collision_mask = PhysLayers.SOLID
 	var g: Vector3 = terrain.ground(d)
-	_q.transform = Transform3D(SphereGrid.frame(d), g + d * (PROBE_Y + up_m))
-	for hit: Dictionary in space.intersect_shape(_q, 8):
+	var q: PhysicsShapeQueryParameters3D = _q_slim if _slim else _q
+	q.transform = Transform3D(SphereGrid.frame(d), g + d * ((SLIM_Y if _slim else PROBE_Y) + up_m))
+	for hit: Dictionary in space.intersect_shape(q, 8):
 		var co: Object = hit.get("collider")
 		if co is Node:
 			if ignore and (ignore == co or ignore.is_ancestor_of(co as Node)):
@@ -270,6 +278,9 @@ func _surface_h(d: Vector3, soft: Node) -> float:
 	return ((hit["position"] as Vector3) - g).dot(d)
 
 
+var last_room: Dictionary = {}  # where the last shut_in() that said yes could walk: see in_room()
+
+
 ## [v11jump] Lumi hopped in here: is there a WALKING way out? A flood over free ground with the
 ## colliders counted (0.5 m steps) from d; true when it never gets `r_m` away (he is shut in by
 ## walls, props or water). Junk does not count: heaps and loose pieces (`soft`: the junk view) go as
@@ -289,10 +300,14 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 	var high: Dictionary = {Vector2i.ZERO: _surface_h(d, soft) if rolling else 0.0}  # metres over the globe's ground
 	var stack: Array[Vector2i] = [Vector2i.ZERO]
 	var n: int = 0
+	var gone: Dictionary = {}
+	last_room = {}
 	var nb: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
-	while not stack.is_empty() and n < 2500:
+	var cap: int = int(2500.0 * 0.25 / (step * step))
+	while not stack.is_empty() and n < cap:
 		var at: Vector2i = stack.pop_back()
 		n += 1
+		gone[at] = true
 		if at.x * at.x + at.y * at.y >= lim * lim:
 			return false
 		var nxt: Array[Vector2i] = []
@@ -303,7 +318,8 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 			seen[q] = true
 			var qd: Vector3 = (d * R + (f.x * q.x + f.z * q.y) * step).normalized()
 			var g: String = why_ground(qd)
-			if g != "" and not (g == "water" and hover):
+			# (Close by, the walls themselves are asked: a footprint is a metre wider than its house.)
+			if g != "" and not (g == "water" and hover) and not (g == "building" and _slim):
 				continue
 			if rolling:
 				var h: float = _surface_h(qd, soft)
@@ -317,7 +333,57 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 			nxt.append(q)
 		nxt.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.length_squared() < b.length_squared())
 		stack.append_array(nxt)
-	return n < 2500  # a big walled area is a lot of ground, not a pocket
+	if n < cap:
+		last_room = {"frame": f, "step": step, "at": gone}
+	return n < cap  # a big walled area is a lot of ground, not a pocket
+
+
+## shut_in asked again with Lumi's own round body and quarter-metre steps. The square probe on
+## half-metre steps finds no way through a gap he fits: on the start town alone it called 309 patches
+## shut that he walks out of (tools/explore.gd, pockets), and the lift took him from beside a bin.
+const SLIM_R: float = 0.45  # Patch.BODY_R less what a quarter step can miss by
+const SLIM_H: float = 0.5   # from what he hovers over (data/patch.json max_step 0.45) to his head
+const SLIM_Y: float = 0.46 + 0.25
+var _slim: bool = false
+var _q_slim: PhysicsShapeQueryParameters3D
+
+
+func shut_in_close(d: Vector3, soft: Node = null, hover: bool = false) -> bool:
+	_slim = true
+	var shut: bool = shut_in(d, soft, hover, 9.0, 0.25)
+	_slim = false
+	return shut
+
+
+## Indoors with no way out: something overhead, and the flood of shut_in never gets out of the room,
+## however roomy (the site office on Ochre is 25 m long: from its middle no wall is within shut_in's 9 m).
+const ROOF_M: float = 40.0
+const ROOM_M: float = 18.0
+const ROOM_STEP_M: float = 0.8  # under PROBE's 0.9: no wall between two steps is missed
+
+
+func indoors(p: Vector3, soft: Node = null, hover: bool = false) -> bool:
+	if space == null:
+		return false
+	var u: Vector3 = p.normalized()
+	var q := PhysicsRayQueryParameters3D.create(p + u * ROOF_M, p + u, PhysLayers.WORLD)  # from above: a roof's top always stops it
+	if ignore is CollisionObject3D:
+		q.exclude = [(ignore as CollisionObject3D).get_rid()]
+	return not space.intersect_ray(q).is_empty() and shut_in(u, soft, hover, ROOM_M, ROOM_STEP_M)
+
+
+## Whether p lies on the ground the last shut_in() that said yes went over (`room`: its last_room), or
+## a step off it: against the wall there is floor its grid did not land on.
+func in_room(room: Dictionary, p: Vector3) -> bool:
+	if room.is_empty():
+		return false
+	var f: Basis = room["frame"]
+	var at := Vector2i(roundi(p.dot(f.x) / float(room["step"])), roundi(p.dot(f.z) / float(room["step"])))
+	for x: int in [-1, 0, 1]:
+		for y: int in [-1, 0, 1]:
+			if (room["at"] as Dictionary).has(at + Vector2i(x, y)):
+				return true
+	return false
 
 
 ## The nearest ground point to p that is free and leads out (p's own ground point when it does),

@@ -240,3 +240,69 @@ func test_the_command_view_takes_no_click_under_a_vision() -> void:
 	codex.close_screen()
 	so.cam.view = "follow"
 	so.crews.on_view(so)
+
+
+# --- Recorded sounds --------------------------------------------------------------------------------------
+
+func test_recorded_tv_sounds_replace_the_made_ones() -> void:
+	await _start()
+	var rec := AudioStreamWAV.new()
+	rec.mix_rate = 22050
+	rec.data = PackedByteArray()
+	rec.data.resize(22050)
+	assert_null(StorySfx.vision_recording("tv_no_such_sound"), "nothing recorded: the made one plays")
+	var had: Dictionary = {}
+	for id: String in ["tv_hiss", "tv_bed_sea", "tv_on", "tv_off", "tv_slip"]:
+		had[id] = Audio.streams_of(id)
+		Audio.override(id, [rec])
+	var p: VisionPlayer = await _play_sea()
+	assert_true(p._beds.any(func(b: AudioStreamPlayer) -> bool: return b.stream == rec), "the recorded background plays")
+	assert_eq(p._beds.size(), 2, "with what is timed to the picture, without the made background")
+	assert_eq(p._snow_bed.stream, rec, "and the recorded static")
+	await _close_vision()
+	for id: String in had:
+		if (had[id] as Array).is_empty():
+			Audio._sounds.erase(id)
+		else:
+			Audio.override(id, had[id])
+
+
+func test_wrens_line_waits_for_the_signal_tower() -> void:
+	await _start()
+	var wren: Wren = _world.get("wren")
+	var had: Dictionary = GameState.flags.duplicate(true)
+	GameState.flags.erase("visions_unsaid")
+	GameState.flags["signal_tower"] = 0
+	if not wren.awake():  # the profile's relay may keep him on the air
+		VisionTvs.told(_world, "rime_lake", true)
+		assert_eq(GameState.flags["visions_unsaid"], ["rime_lake"], "kept for later")
+		VisionTvs.told(_world, "rime_lake", false)
+		assert_eq(GameState.flags["visions_unsaid"], ["rime_lake"], "still nobody hears him, and it waits once")
+	else:
+		pending("the relay is on")
+	GameState.flags["signal_tower"] = 1
+	VisionTvs.told(_world, "rime_lake", false)
+	assert_eq(GameState.flags.get("visions_unsaid", []), [], "said when it is watched again")
+	GameState.flags = had
+
+
+func test_wrens_line_outlives_a_quit_during_the_picture() -> void:
+	await _start()
+	var wren: Wren = _world.get("wren")
+	var t: VisionTvs = _tv()
+	GameState.flags.erase("visions_unsaid")
+	GameState.flags.erase("visions_found")
+	GameState.flags["signal_tower"] = 1
+	t.use()
+	assert_true(VisionPlayer.playing())
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags))  # the game is left here
+	assert_eq(saved["visions_found"], [t.vision_id], "found")
+	await _close_vision()
+	assert_eq(GameState.flags.get("visions_unsaid", ["never kept"]), [], "said after it")
+	GameState.flags = saved
+	wren._queue.clear()
+	t.use()
+	await _close_vision()
+	assert_eq(GameState.flags.get("visions_unsaid", ["never kept"]), [], "said when it is watched after Continue")
+	assert_eq(VisionTvs.found_ids(), [t.vision_id] as Array[String], "and counted once")
+	GameState.flags["visions_unsaid"] = []

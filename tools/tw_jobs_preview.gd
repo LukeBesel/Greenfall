@@ -31,7 +31,7 @@ func _run() -> void:
 		if DevHooks.has("tw-jobs-at") and site != int(DevHooks.get_f("tw-jobs-at", 4.0)):
 			continue
 		for step: Dictionary in HubPlan.chain(hp.planet, site):
-			if step["do"] == "job":
+			if step["do"] == "job" and not step.has("play"):  # those with a play of their own: --tw-outer
 				_ended = false
 				await _visit(hp, site, step)
 				_say("%s: walked to the end" % step["id"], _ended)
@@ -131,7 +131,7 @@ func _do_before(hp: HubPurpose, site: int, job: Dictionary) -> void:
 				var crew: SphereCrew = hp.so.crews.crew
 				var hub: int = int(hp.sm.sites[site]["cell"])
 				for k: int in int(step["count"]):
-					crew.spawn("scoopie", 0, crew.depot_of(hub), hub)
+					crew.spawn(str(step.get("kind", "scoopie")), 0, crew.depot_of(hub), hub)
 
 
 func _press() -> void:

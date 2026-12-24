@@ -2,6 +2,22 @@
 
 Targets, presets, how to measure, and what the draw-call pass changed.
 
+## First starts and freezes (23 Dec 2026)
+
+| Computer | What | Measured |
+|---|---|---|
+| M5, app 8f02ad6e, true first start | loader ready | 70 s, longest frame 0.9 s, 45 s of it waiting for shaders |
+| M5, Light setting, from source | loader ready | 21 s, then 11 s |
+| Intel MacBook, 6b86aa3c, true first start | loader ready | 357 s, about 7 minutes in all, one frame of 96 s |
+| Intel MacBook, later starts | loader ready | about 40 s |
+
+- **Shaders are nearly all of it.** Built one at a time on the M5, the 120 entries take 103 s. Almost every lit shader costs 1 to 1.5 s, so only fewer different shaders make a first start much shorter (PR 269).
+- **Light can freeze for good** when Godot's worker threads all wait for each other while shaders are built. 24 worker threads avoid it (PR 263). On a 4-core machine they make the longest frame worse (about 10 s against 4 s). The cure is Godot's own fix, #123312.
+- **Freezes in play, fixed by PR 246** and checked on a second MacBook: the scene at 25% clean, 2,000 ms to 265 ms; finding a hat, 600 ms to nothing.
+- **Still there:** building a skimmer costs 35 to 50 ms and a recycler 45 ms. The interface is the largest group of draw calls early on Low.
+- **Open:** the graphics chip of an Intel MacBook can hang. No cause found yet.
+- When you count long frames, leave out the ones that save a picture: each costs about 350 ms.
+
 ## Triangles on Low (22 Dec 2026)
 
 M5, 1920x1080, Low, 3D at 67%, `--fresh --orbit --no-intro --quality=0 --tri-split=DIR`.

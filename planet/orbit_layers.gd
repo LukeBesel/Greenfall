@@ -85,6 +85,7 @@ func _build() -> void:
 	future.name = "FutureLayer"
 	w.add_child(future)
 	future.setup(g.grid, g.terrain, g.cells, g.streamer)
+	future.watch_sites(g.site_manager)  # its pots and lamps keep off the towns' roads
 	future.eye_fn = sky.eye_fn
 	future.sky = sky
 	if DevHooks.has("orbit-future"):
@@ -166,6 +167,8 @@ func _build() -> void:
 	await BuildBudget.check("layers lumi lod")
 	if TickRate.wanted():
 		add_child(TickRate.new())
+	if DevHooks.has("script-cost"):
+		add_child((load("res://tools/script_cost.gd") as GDScript).new())
 	if DisplayServer.get_name() != "headless":
 		var low := LowDetail.new()
 		low.sites = g.site_manager
@@ -173,7 +176,7 @@ func _build() -> void:
 		add_child(low)
 	place_intro.call_deferred()  # [orbE] if the slice made an Intro (orbB ports the pod onto the "pod" anchor)
 	if DevHooks.has("orbit-tour"):
-		var tour := OrbitSkyTour.new()
+		var tour: Node = DevHooks.tool("orbit_sky_tour").new()
 		tour.sky = sky
 		add_child(tour)
 

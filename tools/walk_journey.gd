@@ -168,7 +168,7 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var t0: int = Time.get_ticks_msec()
 	var gt: float = 0.0
 	var walked: float = 0.0
-	var use_boost := DevHooks.has("walk-journey-boost")
+	var use_boost := DevHooks.has("walk-journey-boost") or (PadOnly.on and DevHooks.has("hurry"))
 	var follow_compass := DevHooks.has("walk-journey-compass")
 	var compass_steps := 0
 	var boosted_s := 0.0
@@ -269,7 +269,7 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 			hopping -= dt
 			if hopping <= 0.0:
 				WalkTravel._send("jump", false)
-		elif still > 0.6 and p.can_hop() and _solid_trash_ahead(p, dir):
+		elif still > 0.6 and p.can_hop() and not (PadOnly.on and p.has_use_target()) and _solid_trash_ahead(p, dir):
 			hopping = 0.4
 			hops += 1
 			WalkTravel._send("jump", true)
@@ -283,7 +283,9 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 				# kerb or out of a gap between street props (CI: 494 snags at one spot by StreetProps).
 				same = same + 1 if _flat(p, p.global_position - last_snag).length() < 2.0 else 0
 				last_snag = p.global_position
-				if same >= 1:
+				if PadOnly.on and p.has_use_target():  # A would lift the bale or open the bench instead
+					PadOnly.hops_refused += 1
+				elif same >= 1:
 					print("%s   held at %.0f m left (%d times here): hop, by %s" % [TAG, left, same + 1, _what_near(p)])
 					WalkTravel._send("jump", true)
 					await WalkTravel._frames(tree, 8)
@@ -491,7 +493,7 @@ static func _keys(p: Patch, dir: Vector3) -> void:
 	var fr: Basis = cam.get("frame") if cam and "frame" in cam else p.global_basis
 	var x: float = dir.dot(fr.x)
 	var z: float = dir.dot(fr.z)
-	if DevHooks.has("walk-travel-pad"):
+	if PadOnly.on or DevHooks.has("walk-travel-pad"):
 		_stick(Vector2(x, z).normalized())
 		return
 	var n: float = maxf(absf(x), absf(z))
@@ -509,7 +511,7 @@ static var _held: Dictionary = {}
 static func _stick(direction: Vector2) -> void:
 	for axis: JoyAxis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
 		var motion := InputEventJoypadMotion.new()
-		motion.device = 0
+		motion.device = PadOnly.device
 		motion.axis = axis
 		motion.axis_value = direction.x if axis == JOY_AXIS_LEFT_X else direction.y
 		Input.parse_input_event(motion)
@@ -524,7 +526,7 @@ static func _hold(action: String, on: bool) -> void:
 
 
 static func _release() -> void:
-	if DevHooks.has("walk-travel-pad"):
+	if PadOnly.on or DevHooks.has("walk-travel-pad"):
 		_stick(Vector2.ZERO)
 	for a: String in ["move_right", "move_left", "move_back", "move_forward", "boost"]:
 		_hold(a, false)
@@ -553,7 +555,7 @@ static func _steer(p: Patch, dir: Vector3, ahead: float, prefer: int) -> Vector3
 ## A way round from Lumi toward `target` over a 0.5 m map (41 m across) of what stands from knee to
 ## chest height, his body's width clear, on land: waypoints to the free cell nearest the target
 ## (WalkOpening._plan_path, wider).
-static func _plan_path(so: SliceOrbit, p: Patch, target: Vector3) -> Array[Vector3]:
+static func _plan_path(so: SliceOrbit, p: Patch, target: Vector3, N: int = 41) -> Array[Vector3]:
 	var out: Array[Vector3] = []
 	var space: PhysicsDirectSpaceState3D = p.get_world_3d().direct_space_state
 	var u: Vector3 = p.global_position.normalized()
@@ -564,7 +566,6 @@ static func _plan_path(so: SliceOrbit, p: Patch, target: Vector3) -> Array[Vecto
 	q.shape = box
 	q.collision_mask = p.collision_mask
 	q.exclude = [p.get_rid()]
-	const N: int = 41
 	var w: int = 2 * N + 1
 	var at: Callable = func(i: int) -> Vector3:
 		return p.global_position + fr.x * ((i % w - N) * 0.5) + fr.z * ((i / w - N) * 0.5)
@@ -617,6 +618,74 @@ static func _plan_path(so: SliceOrbit, p: Patch, target: Vector3) -> Array[Vecto
 		k = prev[k]
 	for n: int in range(2, cells.size(), 2):
 		out.append(at.call(cells[n]))
+	return out
+
+
+## The same over what he can really walk on, floor by floor: slopes, aprons and rubble that lie over the
+## planet's ground, and ground under a roof. From each half metre to the next the floor may rise or drop
+## by a step. `shut`: places where he was caught on foot, so something this look does not see is there.
+static func _plan_over(so: SliceOrbit, p: Patch, target: Vector3, N: int, shut: Array[Vector3]) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	var space: PhysicsDirectSpaceState3D = p.get_world_3d().direct_space_state
+	var u: Vector3 = p.global_position.normalized()
+	var fr: Basis = SphereGrid.frame(u)
+	var q := PhysicsShapeQueryParameters3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.9, 0.5, 0.9)
+	q.shape = box
+	q.collision_mask = p.collision_mask
+	q.exclude = [p.get_rid()]
+	var w: int = 2 * N + 1
+	var start: int = N * w + N
+	var prev := PackedInt32Array()
+	prev.resize(w * w)
+	prev.fill(-2)
+	prev[start] = -1
+	var high := PackedFloat32Array()  # his floor there, over the planet's ground
+	high.resize(w * w)
+	high[start] = maxf(0.0, so.globe.terrain.altitude(p.global_position) - p.sphere_motor.ride_height)
+	var queue: Array[int] = [start]
+	var best: int = start
+	var best_d: float = _flat(p, target - p.global_position).length()
+	var head: int = 0
+	while head < queue.size():
+		var i: int = queue[head]
+		head += 1
+		for o: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			@warning_ignore("integer_division")
+			var to := Vector2i(i % w, i / w) + o
+			var j: int = to.y * w + to.x
+			if to.x < 0 or to.y < 0 or to.x >= w or to.y >= w or prev[j] != -2:
+				continue
+			var c: Vector3 = p.global_position + (fr.x * (to.x - N) + fr.z * (to.y - N)) * 0.5
+			if bool(p.call("_water_at", c)) or shut.any(func(s: Vector3) -> bool: return c.distance_to(s) < 0.8):
+				continue
+			var up: Vector3 = c.normalized()
+			var foot: Vector3 = so.globe.terrain.ground(up)
+			var ray := PhysicsRayQueryParameters3D.create(foot + up * (high[i] + 1.0), foot, p.collision_mask, q.exclude)
+			var floor_: Dictionary = space.intersect_ray(ray)
+			var h: float = 0.0 if floor_.is_empty() or floor_["collider"] is JunkCube else foot.distance_to(floor_["position"])
+			if absf(h - high[i]) > 0.6:
+				continue
+			q.transform = Transform3D(fr, foot + up * (h + 0.75))
+			var near: bool = maxi(absi(to.x - N), absi(to.y - N)) <= 1  # he may stand right against a wall
+			if not near and space.intersect_shape(q, 4).any(func(hit: Dictionary) -> bool: return not (hit["collider"] is JunkCube)):
+				continue
+			prev[j] = i
+			high[j] = h
+			queue.append(j)
+			var dd: float = _flat(p, target - c).length()
+			if dd < best_d:
+				best_d = dd
+				best = j
+	var k: int = best
+	var cells: Array[int] = []
+	while k != -1:
+		cells.push_front(k)
+		k = prev[k]
+	for n: int in range(2, cells.size(), 2):
+		@warning_ignore("integer_division")
+		out.append(p.global_position + (fr.x * (cells[n] % w - N) + fr.z * (cells[n] / w - N)) * 0.5)
 	return out
 
 

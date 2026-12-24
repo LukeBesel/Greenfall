@@ -25,6 +25,7 @@ const LockerItems := preload("res://systems/locker_items.gd")
 const CampaignParts := preload("res://systems/campaign_parts.gd")
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
 const IndexRecovery := preload("res://systems/profile_index_recovery.gd")
+const ProfileEcho := preload("res://systems/profile_echo.gd")
 
 ## The profile in memory (see the class doc). Static so pure helpers and tests can reach it.
 static var profile: Dictionary = {}
@@ -97,9 +98,15 @@ static func profile_path() -> String:
 
 
 static func load_profile() -> void:
+	recovered_notice = ""  # the line belongs to the profile it is about
 	var d: Dictionary = read_profile_copy(profile_path())
 	if not d.get("worlds") is Array:
 		d = recover_index(d)
+	if SaveManager._number(d.get("version")) and int(d["version"]) > PROFILE_VERSION:
+		# As for a world save (SaveManager.load_game): the next write drops what this build does not know.
+		var newer := "%s.v%d" % [profile_path(), int(d["version"])]
+		if not FileAccess.file_exists(newer):
+			DirAccess.copy_absolute(profile_path(), newer)
 	profile = from_dict(d)
 	# The game may have stopped after paying for a drive but before publishing
 	# its tier. Only the matching world checkpoint confirms this purchase.
@@ -168,6 +175,10 @@ static func read_continue_save() -> Dictionary:
 	return saved
 
 
+## What recover_index put back, in one line; SaveManager.load_game tells the player.
+static var recovered_notice: String = ""
+
+
 ## [O123] Every copy of the profile is lost or unusable, so nothing links the world saves to
 ## their planets. Rebuild the index from the world saves when exactly one index fits them
 ## (systems/profile_index_recovery.gd). Otherwise start from the default profile with a hold:
@@ -186,11 +197,20 @@ static func recover_index(lost: Dictionary) -> Dictionary:
 		# mark, or landing_claim caps every later stay on that world at 0 until it catches up.
 		var rp: Variant = (r["profile"] as Dictionary).get("worlds")
 		if rp is Array:
+			# The drive is paid for with the worlds' own money, and each save says which one was fitted.
+			var tier := 0
+			for w: Variant in rp:
+				var t: Variant = SaveManager.read_world(SaveManager.slot_path(int(w.get("slot", -1)))).get("stats", {}).get("drive_tier")
+				if SaveManager._number(t) and int(t) > tier and not Homeward.drive_def(int(t)).is_empty():
+					tier = int(t)
+			if tier > 0:
+				r["profile"]["homeward"] = {"drive": tier, "whole_cells": true}
 			for w: Variant in rp:
 				if w is Dictionary and not (w as Dictionary).has("away_total_s"):
 					var f: Variant = SaveManager.read_world(SaveManager.slot_path(int(w.get("slot", -1)))).get("flags", {})
 					if f is Dictionary and SaveManager._number(f.get("landing_paid_upto")) and float(f["landing_paid_upto"]) > 0.0:
 						w["away_total_s"] = float(f["landing_paid_upto"])
+			recovered_notice = ProfileEcho.restore(r["profile"])
 		return r["profile"]
 	var hold := {}
 	var could := IndexRecovery.could_hold(r, [0])
@@ -258,6 +278,11 @@ static func read_profile_copy(path: String) -> Dictionary:
 		if not d.is_empty() and profile_well_formed(d):
 			if ext != "":
 				push_warning("[save] %s could not be used: the profile from %s was loaded" % [path.get_file(), (path + ext).get_file()])
+			return d
+	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:  # no whole copy: one that reads though its checksum is wrong
+		var d := SaveManager.read_dict(path + ext, true) if FileAccess.file_exists(path + ext) else {}
+		if not d.is_empty() and profile_well_formed(d):
+			push_warning("[save] %s is damaged and has no whole copy: loaded as it is" % path.get_file())
 			return d
 	return {}
 
@@ -402,6 +427,12 @@ static func unlocked() -> bool:
 	return bool(_p().get("unlocked", false)) or bool(GameState.flags.get("bloom_finale_seen", false))
 
 
+## Whether the Ark Bridge offers a new world (data/homeward.json later.new_worlds; dev: --new-worlds).
+## Worlds seeded before stay on its list.
+static func seeding_open() -> bool:
+	return bool(Homeward.later_cfg().get("new_worlds", true)) or DevHooks.has("new-worlds")
+
+
 static func starseeds() -> float:
 	return float(_p().get("starseeds", 0.0))
 
@@ -533,7 +564,7 @@ static func buy_block_reason(id: String) -> String:
 	var nxt: Dictionary = HeirloomTrack.next_step(float(_p().get("starseeds_total", 0.0)), heirloom_defs())
 	if nxt.is_empty():
 		return TranslationServer.translate("Fully grown")
-	return TranslationServer.translate("Restore a planet for a pick, or unlocks with Ark milestones (next: %s, at %d restoration)") % [TranslationServer.translate(str(heirloom_def(str(nxt["id"])).get("name", ""))), int(nxt["at"])]
+	return TranslationServer.translate("Restore a planet to choose one. Next to unlock by itself: %s, at %d restoration") % [TranslationServer.translate(str(heirloom_def(str(nxt["id"])).get("name", ""))), int(nxt["at"])]
 
 
 static func buy(id: String) -> bool:

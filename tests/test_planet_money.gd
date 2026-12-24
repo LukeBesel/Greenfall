@@ -94,8 +94,8 @@ func test_amount_text_uses_the_planet_word_and_plural() -> void:
 	# The current planet: costs, balances and rewards in its money; parts and seeds unchanged.
 	PlanetCfg.current = "ochre"
 	assert_eq(Currencies.amount_text("cubes", 4.2), "5 glass", "costs round up")
-	assert_eq(Currencies.cost_text({"cubes": 1500, "parts": 40}), "%s glass  ·  40 parts" % Settings.fmt(BigNum.from_float(1500)))
-	assert_eq(L10nFmt.rewards({"cubes": 25, "parts": 1}), "+25 glass  +1 part")
+	assert_eq(Currencies.cost_text({"cubes": 1500, "parts": 40}), "%s glass  ·  40 Parts" % Settings.fmt(BigNum.from_float(1500)))
+	assert_eq(L10nFmt.rewards({"cubes": 25, "parts": 1}), "+25 glass  +1 Part")
 	assert_eq(Homeward.cost_text({"cubes": 3}), "3 glass")
 	PlanetCfg.current = "anvil"
 	assert_eq(L10nFmt.amount("cubes", 1.0), "1 ingot")
@@ -111,7 +111,7 @@ func test_small_balance_and_shortage_use_only_spendable_local_units() -> void:
 		assert_eq(Currencies.local_amount(3.75, "", true), "+3 " + unit)
 		assert_eq(Currencies.local_amount(0.99999), "0 " + unit)
 		assert_eq(Currencies.amount_text("cubes", 3.00001), "4 " + unit)
-		assert_eq(L10nFmt.amount("parts", 1.8, true), "+1 part")
+		assert_eq(L10nFmt.amount("parts", 1.8, true), "+1 Part")
 		assert_false(GameState.can_afford("cubes", BigNum.from_float(1.0)))
 		assert_eq(Currencies.have_text(GameState.get_currency("cubes").to_float()), "0")
 		assert_eq(Currencies.missing("cubes", 1.0), 1.0)
@@ -120,7 +120,7 @@ func test_small_balance_and_shortage_use_only_spendable_local_units() -> void:
 		var tooltip := ListDetail.tag_tip({"state": "ready", "name": "Test",
 			"price": {"cubes": 1208001.0, "parts": 300.0}})
 		assert_string_contains(tooltip, "1\u00a0208\u00a0001 " + unit)
-		assert_string_contains(tooltip, "300 parts")
+		assert_string_contains(tooltip, "300 Parts")
 	GameState.currencies = old
 
 
@@ -196,8 +196,8 @@ func test_the_balance_id_stays_cubes() -> void:
 
 func test_refusals_name_the_planet_money_and_still_read_as_not_enough() -> void:
 	PlanetCfg.current = "rime"
-	var lack: String = TranslationServer.translate("Not enough %s or parts.") % Currencies.local_unit()
-	assert_eq(lack, "Not enough ice or parts.")
+	var lack: String = TranslationServer.translate("Not enough %s or Parts.") % Currencies.local_unit()
+	assert_eq(lack, "Not enough ice or Parts.")
 	assert_true(HubBuilds.not_enough(lack), "the bench still shows the cost for it")
 	PlanetCfg.current = "verdance"
 	assert_eq(TranslationServer.translate("Not enough %s") % Currencies.local_unit(), "Not enough cubes", "Verdance reads as before")

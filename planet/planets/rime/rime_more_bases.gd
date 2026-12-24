@@ -318,6 +318,7 @@ static func _coldstore(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g
 	_ice_stack(s, a, R.G(s, 18.2, 10.6), -0.3, 3, 2, 2)
 	_ice_stack(s, a, R.G(s, 15.8, 13.2), 1.2, 2, 1, 2)
 	TideProps.solid_box(s._groups["always"], R.G(s, 16.4, 10.4), Basis(), Vector3(0, 0.9, 0), Vector3(5.6, 1.8, 3.2))
+	TideProps.solid_box(s._groups["always"], R.G(s, 15.8, 13.2), Basis(Vector3.UP, 1.2), Vector3(0, 0.36, 0), Vector3(2.0, 0.72, 1.4))
 	# The saw table outside the shed: a long bench with a big circular blade.
 	var sw: Vector3 = R.G(s, 13.6, 3.4)
 	TideProps.box(a, sw, bs, Vector3(0, 0.8, 0), Vector3(1.2, 0.12, 3.4), M("steel"), Vector3.ZERO, 0.03)
@@ -893,6 +894,7 @@ static func _tub(s: RimeHubSite, b: KitMesh.Builder, p: Vector3, bs: Basis, k: i
 static func _ferry(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: KitMesh.Builder, f: KitMesh.Builder) -> void:
 	var bs := Basis()
 	var lc: Vector3 = R.G(s, 24.0, 3.0)
+	lc.y = 0.0
 	var lr: float = 14.5
 	const SURFACE := 0.045
 	var pm := ShaderMaterial.new()

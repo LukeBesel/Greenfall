@@ -14,7 +14,7 @@ extends Control
 
 ## Cap height / em of the UI font (Open Sans SemiBold, measured: 0.714).
 const CAP: float = 0.714
-const BG := Color(0.07, 0.075, 0.085, 0.9)
+const BG := Color(0.03, 0.08, 0.115, 0.92)
 const DIM_A: float = 0.42
 
 var action: String = ""

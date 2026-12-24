@@ -5,8 +5,11 @@
   "answers": "The miners drilled out the moon's warm heart and sold it. So the lakes froze.",
   "question": "Every mine memo is signed by a head office. Where is it?",
   "half": ["Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."],
-  "arrive": ["Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it.", "All that ice is frozen fuel, Lumi. The rocket can drink it once it's melted."],
+  "arrive": ["Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it.", "Melt enough of that ice and the rocket can fly on it, Lumi."],
   "leave": ["I found the order to drain the heat. It came from the head office on Anvil.", "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."],
+  "hall": ["Once a year they sat here and nobody talked about work. There is no memo about it.", "This is the sky they came out to look at. It never sent anyone a bill.", "The door stays open. If anyone comes back, they will see the light from the ridge."],
+  "lake_voice": ["There. That is what a lake sounds like. I had almost forgotten it myself.", "You asked me every night, Lumi. I always said tomorrow. This is tomorrow.", "We can stay a while. Nobody is waiting, and it has a lot to say."],
+  "light": ["There. They think it is morning.", "He did this every night for eleven years, so that something here would be green.", "I said it was a long night, Lumi. I never said it was a bad one."],
   "steps": {
     "hub_wake_2": {"why": "The pump house is full of spare Parts. A crew here can keep the springs clear."},
     "hub_wake_3": {"why": "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."},
@@ -15,6 +18,10 @@
     "hub_wake_5": {"why": "The works still has its tools, Lumi. Wake it and the Parts are ours."},
     "rocket_tier_3": {"why": "Five bases is all this rocket can supply. The Borehole needs a bigger one."},
     "hub_wake_6": {"why": "The miners never collected their last pay. It is still in the winder house."},
-    "hub_wake_7": {"why": "Someone meant to come back for these seedlings. We can keep them warm instead."}
+    "hub_wake_7": {"why": "The keeper left a note: please keep them warm. We can do that."},
+    "hub_wake_8": {"why": "The log stops halfway down a page. Get the mast up and I can read the rest."},
+    "hub_wake_9": {"why": "I promised you the sound of a lake, Lumi. This is the thinnest ice on Rime."},
+    "hub_wake_10": {"why": "All the heat went past this valve on its way to the ships. I want to see the meter."},
+    "hub_wake_11": {"why": "Every memo the mine sent went up this mast. Somebody had to sign them."}
   }
 }

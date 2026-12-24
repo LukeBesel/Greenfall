@@ -207,7 +207,7 @@ const START_YARD_ANCHORS: Dictionary = {
 	"stations": [Vector3(-6.4, 0, -4.4), PI * 0.5],  # the conveyor's hopper pad (Stations.seat)
 	"recycler": [Vector3(-10.7, 0, -6.6), PI * 0.5],
 	"radio": [Vector3(-9.5, 0, 4.75), 0.0],  # beside the workbench, its back to the deck's edge (Radio.FLOOR before the first upgrade)
-	"signal_tower": [Vector3(9.4, 0, -7.5), -PI * 0.5],  # [v9a] 1.4 m east: its E spot stood 2.1 m from the telescope's door
+	"signal_tower": [Vector3(9.5, 0, -7.7), -PI * 0.5],  # 3 m from the telescope's door (6.5, -7.1), so E never means both
 	"telescope": [Vector3(5.4, 0, -9.0), 0.0],
 	"shack": [Vector3(-7.35, 0, 7.5), PI * 0.5],  # over the bench: the flat lean-to has it 0.65 m in from its centre
 	"fabricator": [Vector3(-6.0, 0, -9.6), 0.0],
@@ -223,29 +223,15 @@ const START_YARD_ANCHORS: Dictionary = {
 	"lamps_3": [Vector3(10.2, 0, 10.2), 0.0],
 }
 
-## Rime's own camp buildings stand on the ground this plan uses, so its start yard keeps the spots it
-## had until it has a plan of its own (--yard-spots shows what is in the way). Only what differs; the feeder and recycler hang off the scale (Stations.CAMP_*).
-const CAMP_YARDS: Array[String] = ["rime"]
-const CAMP_YARD_ANCHORS: Dictionary = {
-	"stations": [Vector3(16.5, 0, 1.5), 0.0],
-	"telescope": [Vector3(4.8, 0, -9.0), 0.0],
-	"composter": [Vector3(8.5, 0, 3.8), -PI * 0.5],
-	"locker": [Vector3(8.5, 0, 0.2), -PI * 0.5],
-	"camera_bot": [Vector3(-5.0, 0, -2.0), PI * 0.5],
-	"nursery": [Vector3(-7.5, 0, -5.5), PI * 0.5],
-	"lamps_0": [Vector3(-3.6, 0, -10.0), 0.0],
-	"lamps_1": [Vector3(3.6, 0, -10.0), 0.0],
-}
+## Planets whose start yard keeps spots of its own instead of this plan (SiteReach asks). None: Rime was
+## the last, until its camp was set round the machines (RimeHubSite._camp_anchors).
+const CAMP_YARDS: Array[String] = []
 
 
-## The start yard's plan on a planet: {name: [Vector3, yaw]}.
-static func start_yard_plan(planet: String) -> Dictionary:
-	if not planet in CAMP_YARDS:
-		return START_YARD_ANCHORS
-	var plan: Dictionary = START_YARD_ANCHORS.merged(CAMP_YARD_ANCHORS, true)
-	plan.erase("bench")  # the site's own default
-	plan.erase("recycler")
-	return plan
+## The start yard's plan on a planet: {name: [Vector3, yaw]}. The site's own builder may set the spots
+## itself (Rime does, so none of them is moved).
+static func start_yard_plan(_planet: String) -> Dictionary:
+	return START_YARD_ANCHORS
 
 
 ## Half-size of the built area (m).
@@ -907,7 +893,7 @@ func _build_lots(sliced: bool = false) -> void:
 		if yard and site_id == "start_yard":
 			gp = clean_pad(21.0)  # [v1yard]
 		elif yard:
-			gp = OutpostPad.build("generic")  # [art4b] every far base stands on the same quay (no per-site marks)
+			gp = OutpostPad.build("generic", hub_index)  # [art4b] every far base stands on the same quay (no per-site marks)
 		elif sliced:  # [v6qa] the patch in slices too
 			gp = await KitMesh.ground_patch_async(Vector2(21, 21) if yard else Vector2(18, 18), st, int(lot["seed"]))
 		else:

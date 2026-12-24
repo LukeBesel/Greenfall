@@ -24,6 +24,10 @@ const FLOOR_H: float = 3.0
 const BAY: float = 3.0
 enum Canopy { SCALLOP, HOOD, MARQUEE }
 
+const GroundShade := preload("res://planet/ground_shade.gd")
+var _shade: MultiMeshInstance3D = null
+var _tub_beds: Array = []
+
 # [a2] Faded cloth and enamel, on the art direction's palette (docs/ART_DIRECTION.md 2 and 9.1): were
 # six saturated colours, the loudest things in every town view.
 const AWNING: Array[Color] = [Color(0.27, 0.4, 0.36), Color(0.5, 0.25, 0.18), Color(0.58, 0.46, 0.2),
@@ -102,6 +106,7 @@ var _twigs: Array = []
 var _puddles: Array = []    # Transform3D
 var _weeds: Dictionary = {} # model id -> Array[Transform3D]
 var _cracks: Array = []     # yard cracks, Array of PackedVector2Array (world xz)
+var terraces: Array[Dictionary] = []  # shops with a sign for food or drink: tables stand here once the block is clean
 var _shops: Array = []      # {pos, out, along, width, bd}
 var _facades: Array = []    # {a: Vector2, b: Vector2, face: Vector2, floors: int}
 var _neon_count: int = 0
@@ -262,6 +267,8 @@ func build(p_layout: CityLayout, p_field: HexField, p_hub: int = 0, p_district: 
 		(g["node"] as Node).set_meta("street_power", true)
 	set_level(level, false)
 	_built = true
+	if not Settings.changed.is_connected(_on_settings):
+		Settings.changed.connect(_on_settings)
 
 
 # --- Levels: ruined -> patched -> futuristic -------------------------------------------------
@@ -351,7 +358,7 @@ func set_level(l: int, animate: bool) -> void:
 			tw.tween_callback(func() -> void:
 				Audio.play("clunk", randf_range(1.1, 1.4), -8.0, 0.04, "lights")  # [v6sound]
 				for q: int in 5:
-					Vfx.burst("sparkle", Vector3(randf_range(-7, 7), 0.6, randf_range(-7, 7)), Color(0.5, 0.95, 1.0) if level >= 3 else Color(1.0, 0.8, 0.4), 0.6))
+					Vfx.burst("sparkle", to_global(Vector3(randf_range(-7, 7), 0.6, randf_range(-7, 7))), Color(0.5, 0.95, 1.0) if level >= 3 else Color(1.0, 0.8, 0.4), 0.6))
 			tw.tween_property(node, "scale", Vector3.ONE, 0.8).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			_flicker_layer(node, 1.6 + k * 0.45)  # [world3] its lights come on once it stands
 			k += 1
@@ -359,13 +366,46 @@ func set_level(l: int, animate: bool) -> void:
 			tw.tween_interval(0.2)
 			tw.tween_callback(func() -> void:
 				for q: int in 6:
-					Vfx.burst("dust", Vector3(randf_range(-8, 8), 0.4, randf_range(-8, 8)), Color(0.7, 0.65, 0.6, 0.6), 1.2))
+					Vfx.burst("dust", to_global(Vector3(randf_range(-8, 8), 0.4, randf_range(-8, 8))), Color(0.7, 0.65, 0.6, 0.6), 1.2))
 			tw.tween_property(node, "scale", Vector3(1, 0.02, 1), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			tw.tween_callback(node.queue_free if level > r.y else node.hide)
 	_apply_surface(animate)
+	_shade_yard()
 	set_process(level >= 4)
 	if _built and old_level != level:
 		solids_changed.emit()
+
+
+## Low only: the contact shade under everything that stands in the yard at this level, in one draw.
+func _shade_yard() -> void:
+	if is_instance_valid(_shade):
+		_shade.queue_free()
+	_shade = null
+	if not GroundShade.wanted():
+		return
+	var bodies: Array[Node] = []
+	for nm: String in _layers:
+		var r: Vector2i = _layer_range(nm)
+		if level < r.x or level > r.y or not is_instance_valid(_layers[nm]):
+			continue
+		var body: Node = (_layers[nm] as Node).get_node_or_null(^"Props")
+		if body:
+			bodies.append(body)
+	_shade = GroundShade.under(bodies, 0.012)
+	if _shade:
+		add_child(_shade)
+
+
+## The preset was changed in play: the shade comes or goes, and the tub flowers' range with it.
+func _on_settings() -> void:
+	GroundShade.follow(_shade, _shade_yard)
+	for bed: MultiMeshInstance3D in _tub_beds:
+		if is_instance_valid(bed):
+			bed.visibility_range_end = _tub_range()  # its margin is set where the bed is made
+
+
+static func _tub_range() -> float:
+	return 40.0 if Settings.quality == Settings.Quality.LOW else 70.0
 
 
 ## [world3] A layer that arrives in play: its lamps, bulbs and tubes stutter on (the layer's own
@@ -679,6 +719,8 @@ func _build_shopfronts() -> void:
 			var spec: Array = NEON[NEON.size() - neon_left]
 			neon_left -= 1
 			var txt: String = spec[0]
+			if txt in ["CAFE", "BAR", "NOODLES"]:
+				terraces.append({"c": c, "face": face, "along": along, "width": width})
 			var ncol: Color = spec[1]
 			var blade: bool = txt == "24h" or txt == "BAR"
 			if blade:
@@ -994,14 +1036,23 @@ func _crate(xf: Transform3D, col: Color) -> void:
 
 # --- Murals and billboard --------------------------------------------------------------
 
-func _mural_material(variant: float, size: Vector2, seed_: float, ghost: float = 0.0) -> ShaderMaterial:
+const GHOST_GROUND: Array[Color] = [Color(0.2, 0.29, 0.25), Color(0.33, 0.2, 0.17), Color(0.19, 0.23, 0.3), Color(0.2, 0.19, 0.18)]
+const GHOST_SIGNS: int = 4
+
+
+## An old advert on a brick wall of this size; `n` picks which one, and its colour.
+static func ghost_sign(size: Vector2, n: int) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://art/shaders/mural.gdshader")
-	m.set_shader_parameter("variant", variant)
+	var pick := Vector4.ZERO
+	pick[posmod(n, GHOST_SIGNS)] = 1.0
+	m.set_shader_parameter("pick", pick)
+	m.set_shader_parameter("ground", GHOST_GROUND[posmod(n + floori(n / float(GHOST_SIGNS)), GHOST_GROUND.size())])
 	m.set_shader_parameter("size", size)
-	m.set_shader_parameter("seed", seed_)
-	m.set_shader_parameter("ghost", ghost)
-	m.set_shader_parameter("wall_tex", AssetLib.tex("painted_concrete", "diff"))
+	m.set_shader_parameter("seed", float(n) * 2.3)
+	m.set_shader_parameter("signs", preload("res://art/signs/ghost_signs.png"))
+	m.set_shader_parameter("wall_tex", AssetLib.tex("red_brick", "diff"))
+	m.set_shader_parameter("wall_nrm", AssetLib.tex("red_brick", "nor_gl"))
 	return m
 
 
@@ -1013,7 +1064,8 @@ func _build_murals() -> void:
 		var r: Rect2 = bd["rect"]
 		var blk: Rect2 = layout.blocks[f["block"]]["rect"]
 		var face: Vector2 = f["face"]
-		var h: float = minf(int(bd["floors"]) * FLOOR_H, 10.5)
+		# Whole storeys: a taller sheet cut the next row of windows in half.
+		var h: float = mini(int(bd["floors"]), 3) * FLOOR_H
 		if h < 6.0:
 			continue
 		# End walls perpendicular to the facade, on the block edge.
@@ -1052,7 +1104,7 @@ func _build_murals() -> void:
 		mi.mesh = qm
 		var n3 := Vector3(c["n"].x, 0, c["n"].y)
 		mi.transform = Transform3D(Basis(Vector3.UP.cross(n3), Vector3.UP, n3), _xz((a3 + b3) * 0.5, h2 * 0.5 + 0.02))
-		mi.material_override = _mural_material(0.0, Vector2(w, h2), float(i) * 2.3 + float(layout.seed_value % 7), 0.85)
+		mi.material_override = ghost_sign(Vector2(w, h2), hub_index)
 		mi.visibility_range_end = 220.0
 		mi.visibility_range_end_margin = VIS_MARGIN  # [v8bld] a mural popped on and off its wall as the camera swung round
 		_cur.add_child(mi)
@@ -1763,9 +1815,12 @@ func _build_weeds() -> void:
 	var ids: Array[String] = ["grass_medium_01", "weed_plant_02", "dandelion_01", "celandine_01", "flower_gazania"]
 	var add: Callable = func(p: Vector3, scl: float) -> void:
 		var id: String = ids[_rng.randi() % ids.size()] if _rng.randf() < 0.55 else ids[_rng.randi() % 2]
+		var xf := Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * scl * _rng.randf_range(0.6, 1.1)), p)
+		if kit_yard:  # a globe base's thick slabs lie over this square: only leaf tips stuck out of them
+			return
 		if not _weeds.has(id):
 			_weeds[id] = []
-		(_weeds[id] as Array).append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * scl * _rng.randf_range(0.6, 1.1)), p))
+		(_weeds[id] as Array).append(xf)
 	for pts: PackedVector2Array in _cracks:
 		for s: int in pts.size():
 			if _rng.randf() < 0.45:
@@ -1812,9 +1867,8 @@ func _flush() -> void:
 		bm.set_shader_parameter("twinkle", 1.0)
 		bm.set_shader_parameter("instance_seed", true)
 		if _cur == _layers.get("Base") or _cur == _layers.get("Ruin"):
-			bm.set_shader_parameter("power", 0.0)  # [world3] dead wires stay dead
-		var bulb := _bulb_mesh()
-		_mm("Bulbs", bulb, _bulbs, bm, false)
+			bm = null  # [world3] dead wires stay dead: plain glass that takes the daylight
+		_mm("Bulbs", _bulb_mesh(), _bulbs, bm if bm else _dead_glass(), false)
 	await BuildBudget.check("dress:flush")
 	var fabric := ShaderMaterial.new()
 	fabric.shader = preload("res://art/shaders/fabric.gdshader")
@@ -1926,7 +1980,36 @@ func _bulb_mesh() -> ArrayMesh:
 			g.n.append(ns[vi])
 			g.c.append(Color.WHITE)
 			g.u.append(Vector2.ZERO)
+	# The socket it hangs from. UV.y = 2: never lit.
+	for k: int in 6:
+		var a0: float = TAU * k / 6.0
+		var a1: float = TAU * (k + 1) / 6.0
+		var n0 := Vector3(cos(a0), 0, sin(a0))
+		var n1 := Vector3(cos(a1), 0, sin(a1))
+		var top := Vector3.UP * 0.105
+		var low := Vector3.UP * 0.05
+		for q: Array in [[n0 * 0.026 + top, n0], [n1 * 0.026 + top, n1], [n1 * 0.03 + low, n1], [n0 * 0.026 + top, n0], [n1 * 0.03 + low, n1], [n0 * 0.03 + low, n0]]:
+			g.v.append(q[0])
+			g.n.append(q[1])
+			g.c.append(Color(0.1, 0.1, 0.1))
+			g.u.append(Vector2(0.0, 2.0))
 	return g.mesh()
+
+
+static var _dead_glass_mat: StandardMaterial3D
+
+
+## Cold bulbs: dusty glass in the bulb's own colour.
+static func _dead_glass() -> StandardMaterial3D:
+	if _dead_glass_mat == null:
+		_dead_glass_mat = StandardMaterial3D.new()
+		_dead_glass_mat.vertex_color_use_as_albedo = true
+		_dead_glass_mat.vertex_color_is_srgb = true
+		_dead_glass_mat.albedo_color = Color(0.7, 0.7, 0.68)
+		_dead_glass_mat.roughness = 0.22
+		_dead_glass_mat.metallic_specular = 0.8
+		_dead_glass_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return _dead_glass_mat
 
 
 func _pennant_mesh() -> ArrayMesh:
@@ -2720,7 +2803,7 @@ func _dead_wire(a: Vector3, b: Vector3, sag: float) -> void:
 		if _rng.randf() < 0.3:
 			continue
 		var pp: Vector3 = _catenary(a, b, sag, float(i) / n) - Vector3.UP * 0.07
-		_bulbs.append([Transform3D(Basis(Vector3.UP, _rng.randf() * TAU), pp), Color(0.06, 0.06, 0.055)])
+		_bulbs.append([Transform3D(Basis(Vector3.UP, _rng.randf() * TAU), pp), Color(0.62, 0.62, 0.56)])
 
 
 # --- Name sign (ruined / patched) ----------------------------------------------------------
@@ -2988,19 +3071,29 @@ func _build_planters() -> void:
 	var spots: Array[Vector3] = [Vector3(-front_x, 0, 7.8), Vector3(front_x, 0, 7.8), Vector3(_sign_x - 3.1, 0, -7.75), Vector3(_sign_x + 3.1, 0, -7.75), Vector3(7.8, 0, 1.8)]
 	if start_base and kit_yard:  # on the first pad's rim, between its machines (VerdanceSite.START_YARD_ANCHORS)
 		spots = [Vector3(-9.9, 0, 9.3), Vector3(6.1, 0, 10.0), Vector3(-8.6, 0, -10.0), Vector3(8.3, 0, -9.9), Vector3(10.0, 0, 5.2)]
-	var flowers: Array[String] = ["flower_gazania", "flower_heliophila", "celandine_01", "dandelion_01"]
+	# The regrowth kit's own plants (plants/flora_kit.gd): a leafy cushion, low asters round the rim
+	# and small poppies out of the middle, one colour pair a tub. A draw for each of the three.
+	var beds: Dictionary = {"bush_a": [], "flower_aster": [], "flower_poppy": []}
+	var petals: Array[Color] = [Color(0.80, 0.24, 0.42), Color(0.90, 0.86, 0.74), Color(0.92, 0.50, 0.07), Color(0.38, 0.27, 0.72), Color(0.74, 0.10, 0.06)]
+	var tub: int = 0
 	for sp: Vector3 in spots:
 		_deco.cyl(sp, sp + Vector3(0, 0.55, 0), 0.38, 0.46, GLOSS, 16)
 		_solid_cyl(sp, 0.46, 0.55)  # [world2]
-		_deco.cyl(sp + Vector3(0, 0.5, 0), sp + Vector3(0, 0.52, 0), 0.42, 0.42, Color(0.16, 0.12, 0.09, PAINT), 16)
+		# The tub is a closed cylinder: soil below its rim was hidden, and the plants stood on white.
+		_deco.cyl(sp + Vector3(0, 0.54, 0), sp + Vector3(0, 0.565, 0), 0.405, 0.39, Color(0.13, 0.095, 0.07, FABRIC), 16)  # not PAINT: its wood grain drew light streaks on the soil
 		_tubes.cyl(sp + Vector3(0, 0.12, 0), sp + Vector3(0, 0.16, 0), 0.4, 0.4, CYAN, 16, false, Vector2(18.0, 0.0))
-		for k: int in 6:
-			var a: float = TAU * k / 6.0 + _rng.randf()
-			var fp: Vector3 = sp + Vector3(cos(a), 0, sin(a)) * _rng.randf_range(0.0, 0.28) + Vector3(0, 0.52, 0)
-			var id: String = flowers[_rng.randi() % flowers.size()]
-			if not _weeds.has(id):
-				_weeds[id] = []
-			(_weeds[id] as Array).append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * _rng.randf_range(0.9, 1.4)), fp))
+		var soil: Vector3 = sp + Vector3(0, 0.555, 0)
+		(beds["bush_a"] as Array).append([_tub_plant(soil, 0.44, 0.30), Color(1, 1, 1, _rng.randf() * 0.98)])
+		for k: int in 19:
+			var low: bool = k < 9
+			var a: float = TAU * k / (9.0 if low else 10.0) + _rng.randf_range(-0.3, 0.3)
+			var fp: Vector3 = soil + Vector3(cos(a), 0, sin(a)) * (_rng.randf_range(0.24, 0.31) if low else _rng.randf_range(0.04, 0.23))
+			var tint: Color = petals[(tub * 2 + (0 if low else 1)) % petals.size()].lerp(Color.WHITE, _rng.randf_range(0.0, 0.14))
+			tint.a = _rng.randf() * 0.98
+			(beds["flower_aster" if low else "flower_poppy"] as Array).append([_tub_plant(fp, _rng.randf_range(0.27, 0.36) if low else _rng.randf_range(0.18, 0.29), 0.0 if low else -0.45), tint])
+		tub += 1
+	for id: String in beds:
+		_tub_bed(id, beds[id])
 	var wind: Vector3 = Vector3(1.0, 0, 0.35).normalized()
 	var fb := Basis(Vector3.UP, -wind, Vector3.UP.cross(-wind))
 	var tops: Array[Vector3] = _pole_tops()
@@ -3009,6 +3102,32 @@ func _build_planters() -> void:
 		_deco.rod(t, t + Vector3(0, 1.6, 0), 0.025, GLOSS)
 		var fc: Color = _pennant[i % _pennant.size()] if i % 2 == 0 else _accent
 		_flags.append([Transform3D(fb, t + Vector3(0, 1.55, 0) + wind * 0.02), fc])
+
+
+func _tub_plant(at: Vector3, size: float, sink: float) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(size, size * _rng.randf_range(0.9, 1.1), size)), at - Vector3(0, sink * size, 0))
+
+
+## One kind of plant in all the tubs. The flora shader takes the petals' colour and the plant's own
+## random number from the instance's custom data.
+func _tub_bed(id: String, plants: Array) -> void:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = FloraKit.mesh(id)
+	mm.instance_count = plants.size()
+	for i: int in plants.size():
+		mm.set_instance_transform(i, plants[i][0])
+		mm.set_instance_custom_data(i, plants[i][1])
+	var bed := MultiMeshInstance3D.new()
+	bed.name = "Tubs_" + id
+	bed.multimesh = mm
+	bed.material_override = FloraKit.material()
+	bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bed.visibility_range_end = _tub_range()
+	_tub_beds.append(bed)
+	bed.visibility_range_end_margin = VIS_MARGIN_NEAR
+	_cur.add_child(bed)
 
 
 ## Little hover drones circling the yard (level 4+): white shells, dark glass eye, cyan ring.

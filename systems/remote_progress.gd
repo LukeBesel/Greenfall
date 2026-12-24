@@ -37,6 +37,10 @@ static var sample: Dictionary = {}
 static var _snaps: Dictionary = {}
 ## [away] estimate_gain per slot: {"away", "boost", "snap", "gain"}, recomputed when the count moves.
 static var _gains: Dictionary = {}
+## eased_seconds per planet id: {"snap", "start", "points" (they change as the way onward opens), "sums", "paces"}, one entry per step already worked out.
+static var _eased: Dictionary = {}
+## Seconds of play per step of eased_seconds(). A fixed length: more time away can then never give less.
+const EASE_STEP_S: float = 300.0
 ## Cells per picture hex of the telescope's district model for a globe save (radius 3: 36 land hexes).
 const PICTURE_RADIUS: int = 3
 
@@ -315,14 +319,28 @@ static func globe_snapshot(d: Dictionary, od: Dictionary, w: Dictionary = {}) ->
 	var h0: Dictionary = hw.get("0", {}) if hw.get("0") is Dictionary else {}
 	return {
 		"name": str(w.get("name", pid.capitalize())), "type": str(w.get("type", "")), "index": int(w.get("index", 0)),
-		"planet_id": pid, "globe": true, "guessed": guessed, "trade_mult": away_trade_mult(pid, built),
+		"planet_id": pid, "globe": true, "guessed": guessed, "trade_mult": away_trade_mult(pid, built), "built": built,
 		"ended": VerdanceEnding.over(d.get("flags", {}) as Dictionary),
+		"way_told": _way_told(d.get("flags", {}) as Dictionary, pid),
 		"balance": BigNum.from_serialized((d.get("currencies", {}) as Dictionary).get("cubes", [0.0, 0])).to_float(),
 		"saved_unix": float(d.get("saved_unix", 0.0)), "hub": 0, "hub_level": int(h0.get("hub_level", 1)),
 		"robots": robots, "hubs": hubs, "pct_ok": ok, "pct_n": n, "share": share,
 		"radius": PICTURE_RADIUS, "clean": clean, "levels": levels, "junk_hexes": land - done,
 		"hex_units": maxf(1.0, per_cell * float(n) / float(land)),
 	}
+
+
+## The saved card had come to the step its planet's way onward belongs to (planets[k].leave.story), with every
+## step of today's story before it passed: the landing would find it there too.
+static func _way_told(flags: Dictionary, pid: String) -> bool:
+	var step_id := str(Homeward.leave_def(Homeward.planet_index(pid)).get("story", ""))
+	if step_id == "" or not flags.get("route_ids") is Array:
+		return false
+	var passed: Array = (flags["route_ids"] as Array).slice(0, int(flags.get("objective_step", 0)))
+	if flags.get("route_done") is Array:
+		passed.append_array(flags["route_done"])
+	var ids := Chapters.story_ids(pid)
+	return ids.slice(0, ids.find(step_id)).all(func(id: String) -> bool: return id in passed)
 
 
 ## An older globe save (no crew_regions): its cells (SphereCells.to_dict) give the planet's dirty
@@ -481,17 +499,64 @@ static func pending(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> Di
 static func estimate(snap: Dictionary, w: Dictionary, extra_s: float = 0.0) -> Dictionary:
 	var t: float = minf(away_s(w) + maxf(extra_s, 0.0), CAP_S)
 	var fleet: Array = snap.get("robots", [])
-	var r: Dictionary = SphereWork.estimate(snap.get("hubs", []), t * boost_share(fleet, t, boost_used(w)), factor())
+	var r: Dictionary = SphereWork.estimate(snap.get("hubs", []), eased_seconds(snap, t) * boost_share(fleet, t, boost_used(w)), factor())
 	var m: float = float(snap.get("trade_mult", 1.0))  # [O021] the planet's own trade multiplier, as arrive() pays
 	r["cubes"] = float(r["cubes"]) * m
 	r["waiting_value"] = float(r["waiting_value"]) * m
+	var due: float = float(r["cubes"]) + float(r["waiting_value"])
 	if bool(snap.get("ended", false)):
-		var due: float = float(r["cubes"]) + float(r["waiting_value"])
 		_scale_pay(r, Currencies.eased_pay(due, float(snap["balance"]), str(snap["planet_id"])), due)
+	elif snap.has("balance"):
+		_scale_pay(r, away_pay(due, float(snap["balance"]), str(snap["planet_id"]), snap.get("built", [])), due)
 	r["elapsed"] = t
 	var n: int = int(snap.get("pct_n", 0))
 	r["gain"] = clampf(float(r["cells"]) / float(n), 0.0, 1.0) if n > 0 else 0.0
 	return r
+
+
+## `t` seconds away as the seconds the crew needs at the pace it had when Lumi left: on planets
+## 2 to 5 it follows how clean they are (SphereCrew.late_pace), and a long trip must not get round that.
+## The robots' own rates already hold the pace at leaving, so only the change since then counts here.
+static func eased_seconds(snap: Dictionary, t: float) -> float:
+	var pid := str(snap.get("planet_id", ""))
+	var n := float(snap.get("pct_n", 0))
+	if n <= 0.0 or bool(snap.get("guessed", false)):
+		return t
+	var start := Homeward.stored_pct(Homeward.planet_index(pid))  # what late_pace() read at leaving
+	var pace := SphereCrew.late_pace_at(pid, start)
+	var points := SphereCrew.late_points(pid)
+	var settled: float = 0.0 if points.is_empty() else float(points[-1]["at"])  # past this share it stays the same
+	# The steps before `t` never change while Lumi stays away, so they are worked out once per save: a
+	# map or goal card asks every second, and hours away took it 50 ms a planet each time.
+	var c: Dictionary = _eased.get(pid, {})
+	if c.is_empty() or not is_same(c["snap"], snap) or float(c["start"]) != start or c["points"] != points:
+		c = {"snap": snap, "start": start, "points": points, "sums": PackedFloat64Array([0.0]), "paces": PackedFloat64Array([pace]), "share": start}
+		_eased[pid] = c
+	var sums: PackedFloat64Array = c["sums"]
+	var paces: PackedFloat64Array = c["paces"]
+	var k := int(t / EASE_STEP_S)
+	while sums.size() <= k and float(c["share"]) < settled:
+		var eased := sums[-1] + EASE_STEP_S * paces[-1] / pace
+		sums.append(eased)
+		c["share"] = start + float(SphereWork.estimate(snap.get("hubs", []), eased, factor())["cells"]) / n
+		paces.append(SphereCrew.late_pace_at(pid, float(c["share"])))
+	c["sums"] = sums  # a packed array is a copy
+	c["paces"] = paces
+	k = mini(k, sums.size() - 1)
+	return sums[k] + (t - k * EASE_STEP_S) * paces[k] / pace
+
+
+## What a trip away pays of `due` on planets 2 to 5: all of it up to a balance of a few times the
+## planet's next base (data/telescope.json away_pay), then less and less. Every sale there grows with
+## each base, so one three-hour trip paid 65 times what Lumi owned. Short trips still add up to a
+## long one, and spending brings full pay back. The cleaning itself is not touched.
+static func away_pay(due: float, balance: float, pid: String, built: Array) -> float:
+	var k := Homeward.planet_index(pid)
+	if k <= 0 or due <= 0.0:
+		return due
+	var c: Dictionary = cfg()["away_pay"]
+	var next_base := float(Hub.far_cost(built.slice(1).filter(func(b: Variant) -> bool: return int(b) != 0).size(), k).get("cubes", 0.0))
+	return Currencies.ease_over(due, balance, next_base * float(c["full_bases"]), maxf(1.0, next_base * float(c["ease_bases"])))
 
 
 static func _scale_pay(r: Dictionary, pay: float, due: float) -> void:
@@ -586,7 +651,10 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	var t: float = float(claim.get("seconds", 0.0))
 	var bo: float = float(claim.get("boost", 0.0))
 	# What the other planets showed for this one (the loaded save's numbers), for the [away] line.
-	var est: Dictionary = estimate(globe_snapshot({}, GameState.orbit, w), w) if GameState.orbit.has("crew_regions") and t > 0.0 else {}
+	# With the money in it: a fuller wallet is paid less, on the map as here.
+	var loaded: Dictionary = {"flags": GameState.flags, "currencies": {"cubes": GameState.get_currency("cubes").serialize()}}
+	var left_as: Dictionary = globe_snapshot(loaded, GameState.orbit, w) if GameState.orbit.has("crew_regions") and t > 0.0 else {}
+	var est: Dictionary = estimate(left_as, w) if not left_as.is_empty() else {}
 	var had: bool = w.has("away_s") or w.has("boost_left_s") or w.has("boost_used_s") or w.has("landing_claim")
 	w.erase("landing_claim")
 	var eligible := not claim.is_empty() and crews != null and crews.crew != null and not crews.crew.robots().is_empty()
@@ -614,11 +682,11 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	# A care package's extra is capped (compute_boosted): take the same share of extra seconds.
 	var fleet: Array = []
 	for u: Dictionary in crews.crew.robots():
-		fleet.append(CrewRate.away_robot(u["type"], u["tier"], u["role"]))
+		fleet.append(crews.crew.away_robot(u))
 	# [away] The HUD's planet % before and after: what the arrival line says the robots cleaned.
 	var sm: SiteManager = crews.globe.site_manager if crews.globe != null else null
 	var before: float = sm.planet_fraction() if sm != null else 0.0
-	var res: Dictionary = crews.catch_up(minf(t, CAP_S) * boost_share(fleet, minf(t, CAP_S), bo), factor())
+	var res: Dictionary = crews.catch_up(eased_seconds(left_as, minf(t, CAP_S)) * boost_share(fleet, minf(t, CAP_S), bo), factor())
 	res["elapsed"] = minf(t, CAP_S)
 	res["pct_gain"] = maxf(0.0, sm.planet_fraction() - before) if sm != null else 0.0
 	# [O021] Lucas, 15 Dec: away pay gets the trade multiplier, like every crew sale at play:
@@ -630,6 +698,8 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	res["trade_mult"] = mult
 	var due: float = float(res["cubes"]) + float(res["waiting_value"])
 	var pay: float = Currencies.crew_pay(due, sm.planet_id if sm != null else "")
+	if sm != null:
+		pay = minf(pay, away_pay(due, GameState.get_currency("cubes").to_float(), sm.planet_id, Array(sm.built)))
 	_scale_pay(res, pay, due)
 	if pay > 0.0:
 		GameState.add_away_cubes(pay)

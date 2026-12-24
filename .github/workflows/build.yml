@@ -42,8 +42,6 @@ jobs:
           unzip -q Godot_v${GODOT_VERSION}-stable_export_templates.tpz
           mv templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
           rm -f *.zip *.tpz
-          # Lamp code that is safe on the 2019 Intel MacBooks (Intel half of the Mac template only).
-          bash tools/patch_engine_lights.sh ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/macos.zip
 
       - name: Import project
         run: ./godot --headless --path . --import || true
@@ -84,8 +82,11 @@ jobs:
 
       - name: Export and check the universal Mac app
         run: |
+          # Lamp code that is safe on the 2019 Intel MacBooks, for both Mac builds below.
+          bash tools/patched_template.sh . "$RUNNER_TEMP"
           ./godot --headless --path . --export-release "macOS" "$RUNNER_TEMP/Greenfall.app"
           (cd "$RUNNER_TEMP" && zip -qry "$GITHUB_WORKSPACE/build/macos/Greenfall.zip" Greenfall.app)
+          bash tools/patched_template.sh check build/macos/Greenfall.zip
           python3 tools/check_mac_playtest.py build/macos/Greenfall.zip
 
       # [steam] Demo builds: same game with the "demo" feature tag (steam/demo.gd).
@@ -99,6 +100,7 @@ jobs:
         run: |
           ./godot --headless --path . --export-release "macOS Demo" "$RUNNER_TEMP/GreenfallDemo.app"
           (cd "$RUNNER_TEMP" && zip -qry "$GITHUB_WORKSPACE/build/demo/macos/GreenfallDemo.zip" GreenfallDemo.app)
+          bash tools/patched_template.sh check build/demo/macos/GreenfallDemo.zip
 
       - uses: actions/upload-artifact@v4
         with:

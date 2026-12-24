@@ -1,0 +1,104 @@
+{
+  "_doc": "One thing somebody left at each of Tidewell's later bases (story/treasures.gd reads it after data/treasures.json, same entry shape). Ruth's three lie at sites 0 to 2. kind = the model in story/things/tidewell.gd; owner = whose it was, as a label shows it. Text is English data; tr() at display.",
+  "treasures": [
+    {
+      "id": "borrowed_teapot",
+      "site": 3,
+      "kind": "borrowed_teapot",
+      "reveal": "clean",
+      "max_m": 60.0,
+      "owner": "Night shift, the Ore Barge",
+      "name": "Borrowed Teapot",
+      "note": "Property of the post office. We only borrowed it for one night. That was in spring.",
+      "hint": "Under the trash at the Ore Barge."
+    },
+    {
+      "id": "diving_mask",
+      "site": 4,
+      "kind": "diving_mask",
+      "reveal": "clean",
+      "max_m": 60.0,
+      "owner": "Ines, Coral Reach",
+      "name": "Diving Mask",
+      "note": "Rub half a potato on the glass and it won't fog up. Rinse it after, and put it back on the hook.",
+      "hint": "Under the trash at Coral Reach."
+    },
+    {
+      "id": "bell_cosy",
+      "site": 5,
+      "kind": "bell_cosy",
+      "reveal": "clean",
+      "max_m": 60.0,
+      "owner": "The mooring keeper, Bell Moorings",
+      "name": "Bell Cosy",
+      "note": "Somebody complained about the bell, so I knitted it a jumper. It still rings. It just sounds sorry.",
+      "hint": "Under the trash at Bell Moorings."
+    },
+    {
+      "id": "growing_stick",
+      "site": 6,
+      "kind": "growing_stick",
+      "reveal": "clean",
+      "max_m": 60.0,
+      "owner": "Pim, Pim's Hill",
+      "name": "Growing Stick",
+      "note": "Red is me and green is Grandad's tree. I'm winning, but Grandad says the tree isn't in a hurry.",
+      "hint": "Under the trash at Pim's Hill."
+    },
+    {
+      "id": "half_tuba",
+      "site": 7,
+      "kind": "half_tuba",
+      "reveal": "clean",
+      "max_m": 60.0,
+      "owner": "Lost freight, Old Ferry Dock",
+      "name": "Half a Tuba",
+      "note": "Nobody has asked for this half. Two people have asked for the other one.",
+      "hint": "Under the trash at the Old Ferry Dock."
+    },
+    {
+      "id": "kelp_forecast",
+      "site": 8,
+      "kind": "kelp_forecast",
+      "reveal": "clean",
+      "max_m": 60.0,
+      "owner": "The kelp cutters, Kelp Shallows",
+      "name": "Kelp Forecast",
+      "note": "Wet kelp means rain. Dry kelp means sun. No kelp means it was very windy.",
+      "hint": "Under the trash at Kelp Shallows."
+    },
+    {
+      "id": "tern_hat",
+      "site": 9,
+      "kind": "tern_hat",
+      "reveal": "clean",
+      "max_m": 60.0,
+      "owner": "The tern counter, Tern Rocks",
+      "name": "Tern Hat",
+      "note": "Terns peck whatever is highest. Since I put the cork on, that isn't my head.",
+      "hint": "Under the trash at Tern Rocks."
+    },
+    {
+      "id": "mouse_bed",
+      "site": 10,
+      "kind": "mouse_bed",
+      "reveal": "clean",
+      "max_m": 60.0,
+      "owner": "Line two, the Sunk Pier cannery",
+      "name": "Mouse Bed",
+      "note": "For the mouse on line two. We haven't seen him since the cannery closed, but his bed is made.",
+      "hint": "Under the trash at the Sunk Pier."
+    },
+    {
+      "id": "bottled_rig",
+      "site": 11,
+      "kind": "bottled_rig",
+      "reveal": "clean",
+      "max_m": 60.0,
+      "owner": "A crane driver, Far Rig",
+      "name": "Rig in a Bottle",
+      "note": "I built our rig first. There was room left, so I put in a boat coming to fetch us.",
+      "hint": "Under the trash at Far Rig."
+    }
+  ]
+}

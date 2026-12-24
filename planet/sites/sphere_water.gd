@@ -43,6 +43,7 @@ func setup_globe(g: Node) -> void:
 		if _cell.has(c):
 			_tint(c))
 	EventBus.hex_cleaned.connect(_on_clean)
+	EventBus.research_completed.connect(_on_research)
 
 	# [water] life: junk afloat on polluted cells; reeds, lily pads and shore rocks on clean shallows
 	# (planet/sites/water_life.gd; it follows the same near ring and frees with these cells).
@@ -304,11 +305,26 @@ static func _c(v: Variant) -> Color:
 	return Color.WHITE
 
 
+## How clear water with this much junk in it looks. Lake research (Water Testing, Silt Filters, Clear
+## Springs) takes part of the murk away; the rest stays until the junk is out.
+const RESEARCH_SHARE: float = 0.6
+
+
+static func clearness(junk: float) -> float:
+	return 1.0 - junk * (1.0 - clampf(Economy.stat("lake_clarity"), 0.0, 1.0) * RESEARCH_SHARE)
+
+
+## A finished lake study shows at once: every lake near Lumi eases to its new clarity.
+func _on_research(_id: String) -> void:
+	for c: int in _cell:
+		_tint(c)
+
+
 ## Clarity from the cell's junk: a cleaned lake goes clear. [water] It eases there (_ease_clarity)
 ## so cleaning visibly clears the water; snap for a new surface.
 func _tint(c: int, snap: bool = false) -> void:
 	var mi: MeshInstance3D = _cell[c]
-	var clear: float = 1.0 - cells.junk[c]
+	var clear: float = clearness(cells.junk[c])
 	if snap or not _clar.has(c):
 		_clar[c] = clear
 		_clar_fly.erase(c)
@@ -419,7 +435,7 @@ func _on_clean(hid: int, _pos: Vector3, _bonus: BigNum) -> void:
 		Audio.play("whoosh", 0.4, -10.0)
 	var wren: Variant = world.get("wren") if world else null
 	if wren is Wren and Once.take("wren_lake_clear"):  # [v4calm] item 45: once per save, not per lake hex
-		(wren as Wren).line_started.emit(tr("The water... I can see the bottom. Lumi, there's something moving down there."), 1)
+		(wren as Wren).line_started.emit(tr("Lumi, I can see the bottom of the lake. Something is moving down there."), 1)
 	if not _fish.any(func(f: Dictionary) -> bool: return int(f["cell"]) == hid):
 		_stock_fish(hid)
 

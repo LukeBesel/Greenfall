@@ -121,7 +121,7 @@ static func route_hint() -> String:
 	if Homeward.done():
 		return TranslationServer.translate("Welcome home.")
 	if Homeward.drive() >= 7:
-		if GameState.flags.get("home_last_seed", false):
+		if Homeward.seed_planted():
 			return TranslationServer.translate("Launch from Landing Yard on Verdance.")
 		return TranslationServer.translate("Plant the last seed at Landing Yard on Verdance.")
 	if not full():
@@ -322,7 +322,7 @@ static func preview_leave(k: int, wr: Wren) -> void:
 	if not wr or not wr.awake() or Homeward.ends_here() or Homeward.current_planet() != k:
 		return
 	var key := exit_beat(k) + "_preview"
-	if Homeward.beat_done(key) or Homeward.beat_done(exit_beat(k)) or Homeward.leave_ready(k):
+	if Homeward.beat_done(key) or Homeward.beat_done(exit_beat(k)) or Homeward.leave_ready(k) or not Homeward.leave_story_told(k):
 		return
 	var lines := _lines(k, "leave")
 	if not lines.is_empty():

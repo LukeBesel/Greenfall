@@ -9,6 +9,7 @@ extends Node
 ## (the screen keeps its icon).
 
 const SIZE := Vector2i(512, 384)
+const DRAW: int = 4  # drawn this many times larger, then cut to the model and scaled down
 
 
 func _ready() -> void:
@@ -78,6 +79,8 @@ func _make(id: String) -> Node3D:
 			return rc
 		"lumi":
 			return PatchModel.new()
+		"glim":  # Juno, for her upgrades
+			return GlimBot.new()
 	var bot := ItemPicture._robot_of(id)
 	if not bot.is_empty():
 		var rv := RobotVisual.new()
@@ -95,7 +98,7 @@ func _robot_ids() -> Array[String]:
 	return out
 
 
-const IDS: Array[String] = ["lumi", "signal_tower", "bot_bay", "locker", "composter", "radio", "generator", "lamps", "nursery",
+const IDS: Array[String] = ["lumi", "glim", "signal_tower", "bot_bay", "locker", "composter", "radio", "generator", "lamps", "nursery",
 	"air_scrubber", "bot_fabricator", "conveyor", "auto_baler", "recycler"]
 
 
@@ -114,7 +117,7 @@ func _run() -> void:
 		var vp := SubViewport.new()
 		vp.own_world_3d = true
 		vp.transparent_bg = true
-		vp.size = SIZE * 2
+		vp.size = SIZE * DRAW
 		vp.msaa_3d = Viewport.MSAA_4X
 		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(vp)
@@ -130,14 +133,14 @@ func _run() -> void:
 		env.background_mode = Environment.BG_CLEAR_COLOR
 		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 		env.ambient_light_color = Color("#8fa0b8")  # the sky's cool fill (docs/ART_DIRECTION.md 5)
-		env.ambient_light_energy = 0.55
+		env.ambient_light_energy = 0.95
 		env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 		var we := WorldEnvironment.new()
 		we.environment = env
 		vp.add_child(we)
 		var key := DirectionalLight3D.new()
 		key.light_color = Color("#fff0d8")  # the day's warm key, about 35 degrees up
-		key.light_energy = 1.35
+		key.light_energy = 0.9
 		key.rotation_degrees = Vector3(-35, 40, 0)
 		key.shadow_enabled = true
 		vp.add_child(key)
@@ -159,6 +162,9 @@ func _run() -> void:
 		var r: float = maxf(box.size.length() * 0.5, 0.2)
 		var dist: float = r / tan(deg_to_rad(cam.fov * 0.5)) * 1.08
 		var dir: Vector3 = Vector3(0.62, 0.36, 0.7).normalized()
+		if model is PatchModel or model is GlimBot:  # his face looks to -Z
+			dir = Vector3(0.5, 0.2, -0.85).normalized()
+			key.rotation_degrees = Vector3(-35, 165, 0)
 		if model is FabricatorModel:
 			dir = Vector3(-0.28, 0.23, 1.0).normalized()
 			dist *= 0.81
@@ -175,7 +181,7 @@ func _save(vp: SubViewport, out: String, id: String) -> void:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var img: Image = vp.get_texture().get_image()
-	img.resize(SIZE.x, SIZE.y, Image.INTERPOLATE_LANCZOS)
+	img = RobotPicture.fit(img)
 	var path: String = "%s/%s.png" % [out, id]
 	img.save_png(ProjectSettings.globalize_path(path))
 	print("[pictures] %s -> %s" % [id, path])

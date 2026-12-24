@@ -4,10 +4,10 @@ extends CanvasLayer
 ## The director announces the actual listen. Subtitles display the two toasts.
 
 const Sleeve := preload("res://ui/record_sleeve.gd")
-const ICE := Color("82edff")
-const AMBER := Color("ffbb60")
-const TEXT := Color("eff9ff")
-const SOFT := Color("aec4d1")
+const ICE := UITheme.ICE
+const AMBER := UITheme.GOLD
+const TEXT := UITheme.CREAM
+const SOFT := UITheme.MUTED
 const W := 676.0
 const H := 408.0
 
@@ -91,9 +91,10 @@ func _build_ask() -> void:
 	_ask.draw.connect(_chassis)
 	_root.resized.connect(_fit)
 	_fit()
-	var title := _line(Rect2(66, 8, 280, 40), 20, TEXT, "bold")
+	var title := _line(Rect2(38, 8, 300, 40), 19, TEXT, "bold")
+	title.add_theme_font_override("font", Inst.stencil())
 	title.text = tr("SCRATCHED CD")
-	_case_hint = _line(Rect2(344, 10, 188, 36), 14, SOFT, "medium", 2)
+	_case_hint = _line(Rect2(344, 6, 188, 44), 14, SOFT, "medium", 2)
 	_case_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var left := _line(Rect2(546, 12, 106, 32), 15, AMBER, "bold")
 	left.text = tr("1 PLAY")
@@ -112,6 +113,7 @@ func _build_ask() -> void:
 	_ask_hint = _line(Rect2(24, 299, 628, 36), 15, ICE, "medium", 2)
 	_ask_hint.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_play = _button(24, tr("Play now"), AMBER, "play")
+	Inst.primary(_play)
 	_keep = _button(346, tr("Keep for later"), ICE, "keep")
 	_leave = _button(346, tr("Leave it"), ICE, "leave")
 
@@ -123,21 +125,11 @@ func _fit() -> void:
 
 
 func _chassis() -> void:
-	var points := PackedVector2Array([Vector2(20, 0), Vector2(W, 0), Vector2(W, H - 20),
-		Vector2(W - 20, H), Vector2(0, H), Vector2(0, 20)])
-	_ask.draw_colored_polygon(points, Color("07151f"))
-	points.append(points[0])
-	_ask.draw_polyline(points, Color("407083"), 1.5, true)
-	_ask.draw_polyline(PackedVector2Array([Vector2(0, 58), Vector2(0, 20), Vector2(20, 0), Vector2(148, 0)]), ICE, 3.0, true)
-	_ask.draw_polyline(PackedVector2Array([Vector2(W - 84, H), Vector2(W - 20, H), Vector2(W, H - 20), Vector2(W, H - 42)]), AMBER, 2.0, true)
+	_ask.draw_style_box(Inst.panel(0), Rect2(0, 0, W, H))
 	for y: float in [56.0, 265.0]:
-		_ask.draw_line(Vector2(13, y), Vector2(W - 13, y), Color("294959"))
-	for i: int in 7:
-		var x := 23 + i * 5
-		var h: float = [4, 9, 12, 7, 10, 5, 3][i]
-		_ask.draw_line(Vector2(x, 28 - h), Vector2(x, 28 + h), ICE if i < 5 else AMBER, 3.0, true)
-	_ask.draw_style_box(UITheme.box(Color("352b24"), Color(AMBER, 0.55), 1, 4, 0), Rect2(546, 12, 106, 32))
-	_ask.draw_rect(Rect2(16, 65, 200, 192), Color("0b1d2a"))
+		_ask.draw_line(Vector2(24, y), Vector2(W - 24, y), Color(ICE, 0.2))
+	_ask.draw_rect(Rect2(24, 16, 3, 24), ICE)  # the mark beside a screen's name (Inst.header)
+	_ask.draw_style_box(Inst.box(Color(AMBER, 0.12), Color(AMBER, 0.55), 1, 0), Rect2(546, 12, 106, 32))
 	var hub := _disc.position + _disc.size * 0.5
 	_ask.draw_circle(hub, 85.0, Color("030c11"))
 	for i: int in 56:
@@ -219,7 +211,7 @@ func ask(id: String) -> void:
 	if Tunes.scratch_muted():
 		_ask_hint.text = tr("Turn up the volume to play this CD.")
 	elif busy:
-		_ask_hint.text = tr("Wait for the current disc to finish.")
+		_ask_hint.text = tr("Wait for the current CD to finish.")
 	_keep.text = tr("Keep for later") + "     %d / %d" % [Tunes.held().size(), Tunes.case_size()]
 	_keep.disabled = full
 	_keep.visible = not full

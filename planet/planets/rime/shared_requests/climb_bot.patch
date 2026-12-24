@@ -1,0 +1,98 @@
+--- a/tools/autoplay.gd
++++ b/tools/autoplay.gd
+@@ -693,6 +693,7 @@
+ var _find_near: float = 0.0
+ var _find_busy: bool = false  # clearing the find's hex: no trip to the bench between (he turned back and forth)
+ var _find_t: Dictionary = {}
++var _fly_ready_t: float = 0.0  # [rime] seconds with the next base's price in hand
+ var _find_fly_t: float = 0.0
+ var _find_trip: bool = false
+ 
+@@ -764,6 +765,19 @@
+ 		_drop_all(p)  # [v6pace] at a far station: put the stack down and keep working
+ 		return false
+ 	var full: bool = p.carried.size() >= p.carry_cap()
++	var feed: Variant = _feed_recycler()
++	if feed is Vector3:
++		if not full and _nearest_loose(p) != null and _task_t < 60.0:
++			return false
++		_set_task("recycle")
++		if _task_t > 8.0 and p.has_method("place_on_sphere"):
++			# Caught between the yard's machines (_go is a straight line): a person walks round them.
++			print("[bot-find] %.1f min  could not walk to the Recycler: set down on its plate" % (_now() / 60.0))
++			p.place_on_sphere(feed + (feed as Vector3).normalized() * 0.5, p.forward())
++			_task_t = 0.0
++			return true
++		_go(p, feed, 0.4)  # its plate takes the stack while Lumi stands on it
++		return true
+ 	if _haulers() > 0:
+ 		# Haul Bugs take bales; set the stack down and get back to work.
+ 		_drop_all(p)
+@@ -866,6 +880,17 @@
+ const PACE_GARDEN_CHAIN: Array[String] = ["soil_survey", "hardy_weeds", "wild_mint", "pollinator_survey"]
+ 
+ 
++## [rime] The Recycler's feed plate while the card asks for recycled bales ("Recycle 12 bales"): the bales
++## go there and not to the scale, Haul Bugs or not. null: no such step, or no Recycler yet.
++func _feed_recycler() -> Variant:
++	if _card_key() != "bales_recycled":
++		return null
++	var st: Stations = Stations.of(world)
++	if st == null or st.recycler == null or not st.recycler.is_inside_tree():
++		return null
++	return st.recycler.to_global(Recycler.PAD_LOCAL)
++
++
+ func _drop_all(p: Patch) -> void:
+ 	var guard: int = 0
+ 	while not p.carried.is_empty() and guard < 12:
+@@ -876,7 +901,7 @@
+ func _do_pickup(p: Patch) -> bool:
+ 	if _at_far():
+ 		return false  # [v6pace] at a far station: nothing to take home to
+-	if _haulers() > 0 or p.carried.size() >= p.carry_cap():
++	if (_haulers() > 0 and not (_feed_recycler() is Vector3)) or p.carried.size() >= p.carry_cap():
+ 		return false
+ 	var loose: JunkCube = _nearest_loose(p)
+ 	if loose == null:
+@@ -1385,7 +1410,7 @@
+ 					var fy: FarYard = FarYard.of(world)
+ 					var bid: String = str(os_.purpose.current_step(_hop_to).get("id", "bench"))
+ 					var bt: Variant = fy.spot_point(_hop_to, bid) if fy else null
+-					if fy and bid == FarYard.BIN and not bt is Vector3:
++					if fy and not bt is Vector3:
+ 						return true  # the yard is still being laid out
+ 					if bt is Vector3 and GameState.can_afford_all(FarYard.cost(os_.purpose.planet, bid)):
+ 						if p.global_position.distance_to(bt) > 2.0 and _task_t < 60.0:
+@@ -1518,7 +1543,10 @@
+ 			_event("launch", {"to": idle, "why": "home is clean, this base has no crew"})
+ 			os_.hop_to(idle)
+ 			return true
+-	if want_hub and os_.rocket_unlocked() and not ShuttleBuild.building and p_ok(p) and _at_base(p) and Hub.can_pay(fc) \
++	# [rime] The price in hand for a minute is a person's walk to the rocket. Waiting until it chanced to
++	# stand by its bench, the bot once cleaned on for 80 minutes with the flight paid.
++	_fly_ready_t = _fly_ready_t + _dt if want_hub and Hub.can_pay(fc) else 0.0
++	if want_hub and os_.rocket_unlocked() and not ShuttleBuild.building and p_ok(p) and (_at_base(p) or _fly_ready_t > 60.0) and Hub.can_pay(fc) \
+ 			and arc_turn:  # [v10pace] not while the shuttle is still going up on the pad (a player's E is off then)
+ 		var to: int = HubPlan.next_site(os_.sm.planet_id) if os_.purpose != null else -1
+ 		if to < 0:
+@@ -1779,6 +1807,19 @@
+ 	var ob_m: Objectives = world.get("objectives") as Objectives
+ 	if ob_m and str(ob_m.current().get("key", "")) == "map_seen":
+ 		GameState.flags["map_seen"] = true
++	# 2b4) [rime] The machine the card names (Rime's Telescope), and the finished requests a "Fill N requests"
++	# step waits for: a person claims them on the board.
++	if ob_m and str(ob_m.current().get("type", "")) == "build":
++		var card_build: String = str(ob_m.current().get("key", ""))
++		if HubBuilds.listed(world, card_build) and str(HubBuilds.entry(world, card_build)["reason"]) == "" and HubBuilds.build(world, card_build):
++			_event("build", {"id": card_build})
++			_progress()
++	var board: Contracts = world.get("contracts") as Contracts
++	if board and _card_key() == "contracts_done" and BenchTiers.tab_open("contracts"):
++		for i: int in Contracts.slots().size():
++			if str(Contracts.slots()[i].get("state", "")) == "done" and board.claim(i) >= 0.0:
++				_event("request", {"done": Contracts.done_total()})
++				_progress()
+ 	# 2c) [buddy] Glim's Lantern and Hex Scanner when affordable (1.5x margin: never starves the core loop).
+ 	for gid: String in ["light", "scan"]:
+ 		if Glim.block_reason(gid) == "" and GameState.can_afford_all(Glim.next_cost(gid), 1.5) and _card_spare(float(Glim.next_cost(gid).get("cubes", 0.0)), float(Glim.next_cost(gid).get("parts", 0.0))) and Glim.buy(gid):

@@ -32,6 +32,7 @@ const KINDS: Dictionary = {
 	"pylon_down": [3.6, 15.0, 1.6, 760.0, 0.0, 0.2],
 	"marker": [0.3, 0.3, 0.0, 150.0, 16.0, 0.05],
 	"sign": [1.3, 0.3, 2.3, 220.0, 10.0, 0.05],
+	"lamp": [0.4, 0.4, 0.0, 420.0, 0.0, 0.0],
 	"culvert": [9.6, 2.4, 0.0, 240.0, 0.0, 0.0],
 	"cairn": [1.6, 1.6, 1.1, 260.0, 0.0, 0.0],
 	"stake": [0.3, 0.3, 0.0, 120.0, 14.0, 0.0],
@@ -40,20 +41,49 @@ const KINDS: Dictionary = {
 	"flamingos": [3.2, 2.2, 0.9, 220.0, 0.0, 0.0],
 	"boots": [1.8, 0.5, 0.5, 120.0, 0.0, 0.0],
 	"bathtub": [2.4, 1.6, 0.9, 200.0, 0.0, 0.05],
+	# The desert's own (OchreHinterRocks) and the mine's big works and wrecks (OchreHinterWorks).
+	"spire_a": [8.0, 7.6, 14.0, 620.0, 0.0, 0.0],
+	"spire_b": [10.4, 6.8, 14.0, 680.0, 0.0, 0.0],
+	"spire_c": [6.2, 6.0, 9.0, 480.0, 0.0, 0.0],
+	"butte": [12.4, 11.0, 13.0, 560.0, 0.0, 0.0],
+	"arch": [6.0, 24.0, 0.0, 560.0, 0.0, 0.0],
+	"arch_foot": [5.6, 5.8, 8.0, 420.0, 0.0, 0.0],
+	"rocks_a": [3.8, 3.4, 1.3, 260.0, 0.0, 0.0],
+	"rocks_b": [3.8, 3.2, 1.0, 240.0, 0.0, 0.0],
+	"slabs": [4.6, 5.2, 0.9, 240.0, 0.0, 0.0],
+	"stones": [6.4, 5.4, 0.0, 130.0, 0.0, 0.0],
+	"dead_tree": [1.4, 1.4, 3.0, 300.0, 0.0, 0.0],
+	"dead_tree_b": [1.2, 1.2, 2.4, 260.0, 0.0, 0.0],
+	"scrub_a": [1.2, 1.2, 0.0, 130.0, 0.0, 0.0],
+	"scrub_b": [0.8, 0.8, 0.0, 95.0, 0.0, 0.0],
+	"fossil": [5.4, 12.8, 1.6, 260.0, 0.0, 0.0],
+	"headframe": [5.8, 13.6, 12.0, 680.0, 1.0, 0.0],
+	"dragline": [8.4, 9.6, 6.0, 680.0, 1.5, 0.15],
+	"ore_bin": [5.6, 14.4, 11.0, 620.0, 0.8, 0.0],
+	"spoil": [13.6, 11.6, 5.0, 480.0, 0.0, 0.0],
+	"bucket": [4.0, 5.2, 2.2, 320.0, 0.0, 0.1],
+	"dump_body": [5.0, 8.0, 2.8, 380.0, 0.0, 0.1],
+	"boiler": [2.6, 6.0, 2.8, 340.0, 2.0, 0.1],
 }
+## Rock and dead wood look the same whether the ground is clean or not: one mesh, never asked about.
+const STILL: Array[String] = ["spire_a", "spire_b", "spire_c", "butte", "arch", "arch_foot", "rocks_a", "rocks_b", "slabs", "stones", "dead_tree", "dead_tree_b", "spoil"]
 ## Where a pylon holds its three lines (metres in its frame), for the wire spans.
 const WIRE_AT: Array[Vector3] = [Vector3(-3.6, 13.1, 0), Vector3(3.6, 13.1, 0), Vector3(0, 17.2, 0)]
 const WIRE_SAG_M: float = 2.4
 const SAND := Color(0.83, 0.56, 0.36)
-const TIN_A: String = "paint:#bfae8c"
-const TIN_B: String = "paint:#a9765a"
+const TIN_A: String = "tin:b3a283"
+const TIN_B: String = "tin:9c6d53"
 const DOOR: String = "paint:#2f7f7c"
-const TIMBER: String = "paint:#6b5138"
+const TIN_ROOF: String = "tin:8f9292"
+const TIN_OLD: String = "tin:86604a"
+const TIMBER: String = "wood:#7a6044"
 const RIG: String = "paint:#d99a1c"
 const DOWN_STEEL: String = "rust_flat"  # a fallen pylon's lattice: plain weathered brown (on thin rods the kit's edge wear takes over and the whole lattice reads cream)
 
 ## Far meshes (mesh_far): the most triangles one may have, and where they take over.
 const FAR_TRIS: int = 320
+const FAR_TRIS_BIG: int = 620  # what stands on the horizon in several parts (over FAR_TRIS a whole part would go: a cap without its stem)
+const BIG: Array[String] = ["headframe", "dragline", "ore_bin", "spire_b", "spire_c"]
 const LOD_BASE_M: float = 85.0
 const LOD_PER_M: float = 9.0
 const LOD_MAX_M: float = 190.0
@@ -76,7 +106,7 @@ static func mesh(kind: String, tidy: bool) -> ArrayMesh:
 	if _cache.has(key):
 		return _cache[key]
 	var state: String = "repaired" if tidy else "broken"
-	var b := KitMesh.Builder.new(hash(kind) & 0xFFFF, OchreSites.KIT_PALETTE, state)
+	var b := OchreHinterKit.new(hash(kind) & 0xFFFF, OchreSites.KIT_PALETTE, state)
 	_build(kind, b, not tidy)
 	var m: ArrayMesh = _bake(b, state)
 	_cache[key] = m
@@ -94,7 +124,7 @@ static func mesh_far(kind: String, tidy: bool) -> ArrayMesh:
 	far = true
 	_build(kind, b, not tidy)
 	far = false
-	var m: ArrayMesh = b.far_mesh(FAR_TRIS)
+	var m: ArrayMesh = b.far_mesh(FAR_TRIS_BIG if kind in BIG else FAR_TRIS)
 	_cache[key] = m
 	return m
 
@@ -111,6 +141,8 @@ static func lod_m(kind: String) -> float:
 
 
 static func _build(kind: String, b: KitMesh.Builder, r: bool) -> void:
+	if OchreHinterRocks.build(kind, b, r) or OchreHinterWorks.build(kind, b, r):
+		return
 	match kind:
 		"shack_a": _shack(b, r, 4.2, 3.4, false)
 		"shack_b": _shack(b, r, 6.0, 3.6, true)
@@ -130,6 +162,7 @@ static func _build(kind: String, b: KitMesh.Builder, r: bool) -> void:
 		"pylon_down": _pylon_down(b, r)
 		"marker": _marker(b, r)
 		"sign": _sign(b, r)
+		"lamp": _lamp(b, r)
 		"culvert": _culvert(b, r)
 		"cairn": _cairn(b, r)
 		"stake": _stake(b, r)
@@ -148,8 +181,8 @@ static func _bake(b: KitMesh.Builder, state: String) -> ArrayMesh:
 	var mi: MeshInstance3D = KitMesh.instance(b, state, false)
 	var m: ArrayMesh = mi.mesh
 	for s: int in m.get_surface_count():
-		if m.surface_get_name(s) == "sand":
-			m.surface_set_material(s, sand_mat())
+		if m.surface_get_name(s) in OchreHinterKit.OWN:
+			m.surface_set_material(s, OchreHinterKit.material(m.surface_get_name(s), state == "broken"))
 		elif m.surface_get_name(s) == "rock":
 			m.surface_set_material(s, rock_mat())
 		elif m.surface_get_name(s) == "rust_flat":
@@ -223,7 +256,7 @@ static func _drift(b: KitMesh.Builder, pos: Vector3, size: Vector3, yaw: float =
 		var prof := PackedVector3Array()
 		for k: int in 8:
 			var t: float = k / 7.0
-			prof.append(Vector3(t, pow(cos(t * PI * 0.5), 1.6) - 0.06, 1))
+			prof.append(Vector3(t * 1.12, pow(cos(t * PI * 0.5), 1.6) * 1.03 - 0.03, clampf((1.0 - t) * 2.4, 0.0, 1.0)))
 		prof.reverse()
 		_cache[key] = KitMesh.lathe(prof, 14)
 	var sk := Basis(Vector3(1, 0, 0), Vector3(0.0, 1, 0), Vector3(0.25 if seed_v % 2 == 0 else -0.2, 0, 1))
@@ -250,8 +283,8 @@ static func _tin_wall(b: KitMesh.Builder, a: Vector3, c: Vector3, h0: float, h1:
 			continue
 		var h: float = lerpf(h0, h1, t)
 		var tilt: float = b.rng.randf_range(-5.0, 5.0) if ruined and roll > 0.8 else 0.0
-		var key: String = ("rusty" if ruined and i % 3 == 1 else (TIN_A if i % 2 == 0 else TIN_B))
-		b.box(key, Vector3(w + 0.04, h, 0.05 + 0.012 * (i % 2)), X(a + d * t + Vector3(0, h * 0.5, 0), Vector3(0, yaw, tilt)), 0.012)
+		var key: String = TIN_A if roll < 0.62 else (TIN_B if roll < 0.86 else TIN_ROOF)  # mostly one lot of tin, a few sheets from another
+		b.box(key, Vector3(w + 0.05, h, 0.035 + 0.012 * (i % 2)), X(a + d * t + Vector3(0, h * 0.5, 0), Vector3(0, yaw, tilt)), 0.012)
 	# The rails the sheets are nailed to.
 	for y: float in [0.25, minf(h0, h1) - 0.2]:
 		b.rod(TIMBER, a + Vector3(0, y, 0) - d.normalized().cross(Vector3.UP) * 0.05, c + Vector3(0, y, 0) - d.normalized().cross(Vector3.UP) * 0.05, 0.05, 5)
@@ -271,9 +304,8 @@ static func _tin_roof(b: KitMesh.Builder, w: float, z0: float, y0: float, z1: fl
 		if ruined and roll < 0.14:
 			continue
 		var lift: float = b.rng.randf_range(4.0, 11.0) if ruined and roll > 0.86 else 0.0
-		var key: String = "rusty" if (ruined and i % 2 == 0) else ("paint:#9aa0a0" if i % 2 == 0 else "paint:#8a8f90")
+		var key: String = TIN_OLD if (ruined and roll > 0.6) else TIN_ROOF
 		b.box(key, Vector3(sw + 0.06, 0.035 + 0.01 * (i % 2), run), X(mid + Vector3(x, 0.02 * (i % 2) + lift * 0.02, 0), Vector3(-pitch - lift, 0, 0)), 0.01)
-		b.box(key, Vector3(0.07, 0.07, run), X(mid + Vector3(x - sw * 0.5, 0.04, 0), Vector3(-pitch, 0, 0)), 0.02)
 	for t: float in [0.12, 0.88]:  # purlins under the sheets
 		b.box(TIMBER, Vector3(w - 0.1, 0.1, 0.08), X(Vector3(0, lerpf(y0, y1, t) - 0.07, lerpf(z0, z1, t))), 0.01)
 
@@ -287,7 +319,7 @@ static func _shack(b: KitMesh.Builder, r: bool, w: float, d: float, big: bool) -
 	var hf: float = 2.55
 	var hb: float = 2.05
 	# Skids and a plank floor, and a plinth below so a slope never shows under it.
-	b.box("paint:#4c3c2c", Vector3(w + 0.3, 1.0, d + 0.3), X(Vector3(0, -0.38, 0)), 0.04)
+	b.box("wood:#5c4a38", Vector3(w + 0.3, 1.0, d + 0.3), X(Vector3(0, -0.38, 0)), 0.04)
 	for sx: float in [-hw + 0.3, hw - 0.3]:
 		b.box(TIMBER, Vector3(0.22, 0.2, d + 0.7), X(Vector3(sx, 0.1, 0)), 0.03)
 	# Corner posts.
@@ -323,7 +355,7 @@ static func _shack(b: KitMesh.Builder, r: bool, w: float, d: float, big: bool) -
 	b.add("dark_steel", KitMesh.lathe(PackedVector3Array([Vector3(0.2, 0, 1), Vector3(0, 0.12, 1)]), 8), X(Vector3(px - (0.2 if r else 0.0), hb + 1.52, -hd + 0.8)))
 	# The porch: a strip of roof over the door on two posts (one down when ruined), a step.
 	b.box(TIMBER, Vector3(1.5, 0.12, 0.9), X(Vector3(door_x, 0.06, hd + 0.5)), 0.02)
-	b.box("rusty" if r else "paint:#8a8f90", Vector3(1.9, 0.04, 1.2), X(Vector3(door_x, hf - 0.22, hd + 0.62), Vector3(14.0 if not r else 24.0, 0, 0)), 0.01)
+	b.box(TIN_OLD if r else TIN_ROOF, Vector3(1.9, 0.04, 1.2), X(Vector3(door_x, hf - 0.22, hd + 0.62), Vector3(14.0 if not r else 24.0, 0, 0)), 0.01)
 	b.rod(TIMBER, Vector3(door_x - 0.85, 0, hd + 1.1), Vector3(door_x - 0.85, hf - 0.4, hd + 1.1), 0.05, 6)
 	if r:
 		b.rod(TIMBER, Vector3(door_x + 0.7, 0.06, hd + 1.0), Vector3(door_x + 2.6, 0.1, hd + 1.7), 0.05, 6)
@@ -339,7 +371,7 @@ static func _shack(b: KitMesh.Builder, r: bool, w: float, d: float, big: bool) -
 	if r:
 		_drift(b, Vector3(-hw - 0.2, 0, -0.3), Vector3(2.4, 0.7, d + 1.4), 90, 8)
 		_drift(b, Vector3(0.3, 0, -hd - 0.3), Vector3(w * 0.8, 0.55, 2.2), 0, 9)
-		b.box("rusty", Vector3(0.8, 0.03, 1.9), X(Vector3(hw + 0.9, 0.12, -0.5), Vector3(4, 24, 3)), 0.01)  # a roof sheet in the sand
+		b.box(TIN_OLD, Vector3(0.8, 0.03, 1.9), X(Vector3(hw + 0.9, 0.12, -0.5), Vector3(4, 24, 3)), 0.01)  # a roof sheet in the sand
 	else:
 		KitProps.barrel(b, X(Vector3(-hw - 0.45, 0, hd - 0.3)), "paint:barrel", false)
 
@@ -372,7 +404,7 @@ static func _shed(b: KitMesh.Builder, r: bool) -> void:
 			if r and roll < 0.2:
 				continue
 			var z2: float = -hd - 0.3 + (hd * 2.0 + 0.6) * (i + 0.5) / 8.0
-			var key: String = "rusty" if (r and i % 2 == 0) else ("paint:#9aa0a0" if i % 2 == 0 else "paint:#8a8f90")
+			var key: String = TIN_OLD if (r and roll > 0.6) else TIN_ROOF
 			b.box(key, Vector3(run, 0.04, (hd * 2.0 + 0.6) / 8.0 + 0.05), X(Vector3(sgn * (hw + 0.35) * 0.5, (he + hr) * 0.5 + 0.06 + 0.012 * (i % 2), z2), Vector3(0, 0, -sgn * pitch)), 0.01)
 	b.box("dark_steel", Vector3(0.3, 0.08, hd * 2.0 + 0.7), X(Vector3(0, hr + 0.1, 0)), 0.02)
 	# Back gable end.
@@ -389,7 +421,7 @@ static func _shed(b: KitMesh.Builder, r: bool) -> void:
 	if r:
 		_drift(b, Vector3(0, 0, 0.4), Vector3(hw * 1.5, 0.6, hd * 1.4), 20, 10)
 		_drift(b, Vector3(-hw - 0.3, 0, -1.0), Vector3(2.6, 0.9, 5.0), 90, 8)
-		b.box("rusty", Vector3(1.0, 0.03, 2.3), X(Vector3(1.2, 0.5, hd + 0.8), Vector3(-12, 40, 0)), 0.01)
+		b.box(TIN_OLD, Vector3(1.0, 0.03, 2.3), X(Vector3(1.2, 0.5, hd + 0.8), Vector3(-12, 40, 0)), 0.01)
 
 
 ## A ring profile for a lathe: a circle of radius `tube` at `ring` from the axis (a torus).
@@ -434,9 +466,9 @@ static func _tank(b: KitMesh.Builder, r: bool) -> void:
 static func _outhouse(b: KitMesh.Builder, r: bool) -> void:
 	b.box(TIMBER, Vector3(1.25, 2.1, 1.25), X(Vector3(0, 1.05, 0)), 0.02)
 	for k: int in 4:
-		b.box("paint:#5c4630", Vector3(0.03, 2.0, 0.02), X(Vector3(-0.45 + 0.3 * k, 1.05, 0.63)), 0.0)
+		b.box("wood:#6a523a", Vector3(0.03, 2.0, 0.02), X(Vector3(-0.45 + 0.3 * k, 1.05, 0.63)), 0.0)
 	b.box(DOOR, Vector3(0.8, 1.8, 0.04), X(Vector3(0.05 + (0.3 if r else 0.0), 0.95, 0.65 + (0.25 if r else 0.0)), Vector3(0, -50.0 if r else 0.0, 0)), 0.01)
-	b.box("rusty" if r else "paint:#8a8f90", Vector3(1.6, 0.04, 1.7), X(Vector3(0, 2.2, 0.05), Vector3(-10, 0, 0)), 0.01)
+	b.box(TIN_OLD if r else TIN_ROOF, Vector3(1.6, 0.04, 1.7), X(Vector3(0, 2.2, 0.05), Vector3(-10, 0, 0)), 0.01)
 	b.cyl("dark_steel", 0.05, 1.0, X(Vector3(-0.4, 2.0, -0.4)), 0.01, 6)
 	b.box(TIMBER, Vector3(1.3, 0.8, 1.3), X(Vector3(0, -0.38, 0)), 0.02)
 	if r:
@@ -452,11 +484,11 @@ static func _fence(b: KitMesh.Builder, r: bool) -> void:
 		if (r and roll < 0.3) or (not r and i == 5):
 			continue
 		var h: float = 1.5 + 0.08 * float(i % 3)
-		var key: String = "rusty" if (r and i % 2 == 1) else (TIN_A if i % 2 == 0 else TIN_B)
+		var key: String = TIN_OLD if (r and roll > 0.75) else (TIN_A if roll < 0.6 or not r and i % 3 else TIN_B)
 		b.box(key, Vector3(0.76, h, 0.04), X(Vector3(-2.63 + 0.75 * i, h * 0.5 - 0.05, 0.0), Vector3(0, 0, b.rng.randf_range(-6, 6) if r else 0.0)), 0.01)
 	b.rod(TIMBER, Vector3(-2.95, 1.25, -0.03), Vector3(2.95, 1.25, -0.03), 0.04, 5)
 	if r:
-		b.box("rusty", Vector3(0.76, 0.03, 1.5), X(Vector3(1.0, 0.06, 0.9), Vector3(3, 30, 0)), 0.01)
+		b.box(TIN_OLD, Vector3(0.76, 0.03, 1.5), X(Vector3(1.0, 0.06, 0.9), Vector3(3, 30, 0)), 0.01)
 		_drift(b, Vector3(-1.2, 0, -0.3), Vector3(3.6, 0.45, 1.6), 0, 10)
 
 
@@ -842,6 +874,26 @@ static func _sign(b: KitMesh.Builder, r: bool) -> void:
 	b.box("hazard", Vector3(1.3, 0.22, 0.04), X(Vector3(0, 1.18, 0.04)), 0.01)
 	if r:
 		_drift(b, Vector3(0, 0, -0.2), Vector3(1.8, 0.3, 1.2), 0, 9)
+
+
+## A lamp of Sam's line (OchreLampLine): a rig-yellow post, an arm over the road's edge (+Z) and a
+## caged lamp. The light itself is OchreLampLine's glow at LAMP_AT.
+const LAMP_AT := Vector3(0, 3.05, 0.82)
+
+
+static func _lamp(b: KitMesh.Builder, _r: bool) -> void:
+	b.box("dark_steel", Vector3(0.42, 0.24, 0.42), X(Vector3(0, 0.06, 0)), 0.03)
+	b.rod(RIG, Vector3(0, -0.3, 0), Vector3(0, 3.1, 0), 0.06, 8)
+	b.rod(RIG, Vector3(0, 3.1, 0), Vector3(0, 3.45, 0.42), 0.05, 8)
+	b.rod(RIG, Vector3(0, 3.45, 0.42), Vector3(0, 3.4, 0.82), 0.045, 8)
+	b.cyl("dark_steel", 0.27, 0.07, X(Vector3(0, 3.36, 0.82)), 0.01, 12)
+	b.cyl("dark_steel", 0.13, 0.12, X(Vector3(0, 3.3, 0.82)), 0.01, 10)
+	b.box("paint:#d8d2c4", Vector3(0.26, 0.34, 0.03), X(Vector3(0, 1.75, 0.07)), 0.005)  # the number plate
+	for k: int in 4:
+		var a: float = TAU * k / 4.0 + 0.4
+		var at := Vector3(cos(a) * 0.17, 0, sin(a) * 0.17 + 0.82)
+		b.rod("dark_steel", at + Vector3(0, 3.3, 0), at + Vector3(0, 2.82, 0), 0.012, 4)
+	b.cyl("dark_steel", 0.18, 0.025, X(Vector3(0, 2.81, 0.82)), 0.005, 10)
 
 
 ## A culvert under the road (the road runs along Z): a pipe end and a stone headwall at each

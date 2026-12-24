@@ -7,6 +7,10 @@ docs/reference/world_target.jpg and lumi_concept.png are exact copies of art/con
 
 Harbor Lights and Pocket Orbit are original instrumental game tracks composed for this build. [The score and synthesizer](../tools/compose_bonus.py) generate the notes, drums, room reflections and mixes locally. There are no third-party samples. The masters in [audio/songs](../audio/songs/) are stereo Ogg Vorbis at 44.1 kHz. The other seven tracks have separate licensing constraints recorded in [the song inventory](../audio/songs/README.md). Commercial clearance for those recordings remains outstanding.
 
+## December 23 · treasure pictures
+
+ui/treasure_pictures.png is drawn from the game's own treasure models (story/treasure_props.gd) by tools/treasure_pictures.gd. No outside or AI-generated assets.
+
 ## December 22 · Lumi and Juno face-off
 
 docs/bakeoff/claude/ is original work modelled by script in Blender for Greenfall, with procedural textures. No outside or AI-generated assets are in the models. Lettering uses Barlow Bold (OFL, already in ui/fonts/barlow). The hero and play-camera pictures borrow the repo's Poly Haven props and textures (CC0, listed in docs/CREDITS.md) as a backdrop.
@@ -18,6 +22,10 @@ pod_paint.gdshader and pod_cloth.gdshader are project-made shaders. The pod, rep
 ## December 22 · Ending and litter
 
 ui/pictures/ending_before.png is our own picture of the game, taken with tools/ending_shots.gd (--ending-still). Take it again whenever the landing yard's look changes, or the wipe in the ending film will not match. Store it, ui/pictures/ending_home.png and every other full picture as a PNG with an alpha channel (RGBA): a picture without one is converted every time the game loads it (tests/test_texture_formats.gd). assets/litter/ (27 models, one shared texture set) and everything in assets/junk/ made by the art workspace (car, cart, washer, fridge, dumpster, tangle, crt, tower) are original work made for Greenfall by the art workspace; no outside sources. assets/junk/hatch, assets/junk/vision, assets/critters/beetle and assets/helpers (Scoopie and Haul Bug, one shared texture set) are original models made for Greenfall by Codex in Blender, 22 Dec 2026, no outside files (details in docs/ART_LOG.md). assets/helpers/worker_junk.glb and its middle version are the old-garbage parts of a Mk I robot, made for Greenfall by Claude in Blender on those same models with art/models/robots/build_robot_junk.py, 23 Dec 2026, no outside files.
+
+## December 23 · Sounds of the chapters, screens, weather, TVs and the ending
+
+All CC0 from Freesound, one source list per area in [docs/sounds](sounds/) (core, ui, ending, weather, tv, tw_lost, tw_more, an_train, an_light), written by tools/build_area_sounds.py, which stops at any other licence.
 
 ## December 22 · Recorded sound effects
 
@@ -82,6 +90,10 @@ The files in [audio/sfx](../audio/sfx/) are mixes made for Greenfall by [tools/b
 ## Currency icons
 
 `assets/currency/cube.png` and `assets/currency/parts.png` are original Greenfall artwork, made with AI image generation (ChatGPT) and chosen by Lucas. No outside pack and no extra licence. Details in [assets/currency/README.md](../assets/currency/README.md).
+## December 23 · Painted adverts and dead shrubs
+
+art/signs/ghost_signs.png is drawn by [tools/make_ghost_signs.py](../tools/make_ghost_signs.py) for Greenfall: four made-up shops, lettered in Barlow (OFL, already in ui/fonts/barlow) and Lobster Two (OFL, already in addons/gut/fonts). art/flora/dead_twigs.png is drawn by [tools/make_dead_twigs.py](../tools/make_dead_twigs.py). No outside pictures and no AI-generated art.
+
 ## December 23 · Planet sound beds
 
 The files in [audio/planets](../audio/planets/) are the wind, water, machinery, wildlife and ground sounds of Ochre, Tidewell, Rime and Anvil: mixes made for Greenfall by [tools/build_planet_sounds.py](../tools/build_planet_sounds.py), which names the recordings in each one. Where they play is data/sound.json (planets, ambience). Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free to sell, change and share, also as a raw file, with no credit owed. The licence was read on each page on 23 December 2026. The files are Freesound's high-quality previews (the originals need an account). Measured, not heard: nobody has listened to these in the cloud.
@@ -198,3 +210,34 @@ Tidewell's finish film (the tide comes in clean) plays seven more from the same 
 | burbujas_bubbles.wav | JavierSerrat | https://freesound.org/people/JavierSerrat/sounds/464187/ |
 | S29-19 Bell buoy.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/675693/ |
 | Kalimba (C-note) | foochie_foochie | https://freesound.org/people/foochie_foochie/sounds/331047/ |
+
+## December 23 · Rime's story chapters
+
+Eleven sounds from the same tool for the shared ice: ice_ring, ice_sing, lake_crack, ice_turn, ice_thaw, ice_push, ice_stop, camp_bell, lamp_on and the loops ice_slide and skate_glide. Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), read on each page on 23 December 2026; Freesound's high-quality previews. Measured, not heard.
+
+| Recording | Author | Source |
+|---|---|---|
+| Switch.Lamp.Metallic.Antique.wav | jessepash | https://freesound.org/people/jessepash/sounds/139961/ |
+| ice_skitters.wav | mannhawks | https://freesound.org/people/mannhawks/sounds/147894/ |
+| IndividualIceCube44-24b.wav | ahill86 | https://freesound.org/people/ahill86/sounds/206160/ |
+| Wine Glass Tones | Zott820 | https://freesound.org/people/Zott820/sounds/209581/ |
+| IciclesMeltingInRockHollowFeb2014.wav | kvgarlic | https://freesound.org/people/kvgarlic/sounds/217410/ |
+| two large cobblestone blocks | jobel0092 | https://freesound.org/people/jobel0092/sounds/268055/ |
+| Skating.wav | 13FPanska_Marval_Lukas | https://freesound.org/people/13FPanska_Marval_Lukas/sounds/379329/ |
+| Ratchet drill - Unbranded - Tighten | ldezem | https://freesound.org/people/ldezem/sounds/386208/ |
+| Stone on frozen lake | hellonyou | https://freesound.org/people/hellonyou/sounds/426852/ |
+| Gentle Stream Natural Stream Sound | BurghRecords | https://freesound.org/people/BurghRecords/sounds/446019/ |
+| Pressure Plate | proolsen | https://freesound.org/people/proolsen/sounds/466272/ |
+| Heavy Stone Push | msavioti | https://freesound.org/people/msavioti/sounds/558254/ |
+| Bell, dinner, large, old, clang, various hits, Chris S cottage, summer 03.flac | TRP | https://freesound.org/people/TRP/sounds/574664/ |
+| Heavy stone door opens 2 | PostProdDog | https://freesound.org/people/PostProdDog/sounds/578491/ |
+| rock hitting icy lake | ultraaxvii | https://freesound.org/people/ultraaxvii/sounds/591152/ |
+| Frozen lake freezing again | toban | https://freesound.org/people/toban/sounds/613571/ |
+| Standing lamp switch onoff.wav | greatsoundstube | https://freesound.org/people/greatsoundstube/sounds/631539/ |
+| Breaking icicles 3 | AugustSandberg | https://freesound.org/people/AugustSandberg/sounds/677717/ |
+| Ice - Lake fractures | Vrymaa | https://freesound.org/people/Vrymaa/sounds/737896/ |
+| Stone Sliding | qubodup | https://freesound.org/people/qubodup/sounds/743262/ |
+| Gas Stove Ignition 3 | C-V | https://freesound.org/people/C-V/sounds/751151/ |
+| Ice cube falling in glass 2 | Valerie-Vivegnis | https://freesound.org/people/Valerie-Vivegnis/sounds/837691/ |
+| Stone Slab Door Grinding - Heavy Rock Scrape (Mono) | NahuelMartinez | https://freesound.org/people/NahuelMartinez/sounds/844329/ |
+| Cast Iron Debris Hit | loganzsound | https://freesound.org/people/loganzsound/sounds/848517/ |
