@@ -37,6 +37,7 @@ Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depe
 | 386 | Anvil's extras | draft, English only. Overlaps with the shared systems in the other extras (364, 370, 371, 373 to 375): choose one version of each shared system before any of them is merged |
 | idea | Rime late: with the robot limit full, crews rest at finished bases until 90% clean | the player has to start the crew shuttle or send them by hand, else the last bases hardly move (0.01% a minute against 0.1%). Look at a hint, or let crews ride earlier. Pace only |
 | idea | walk_travel at Garden Row: once in a while the prompt says "Build here: Workbench", but E picks up a cube lying there | seen three times on test computers, passes when repeated. Not traced; the test sets Lumi down and presses at once, and his prompt is kept for a moment, so it may be the test alone. A player presses E again |
+| idea | in the packed app on the 2019 MacBook the first building of the rocket stopped the game once for 11.7 s, and the first start had a stop of 16.5 s | measured once by the second MacBook, 24 Dec. Nothing is lost, the game goes on. Look at what is made for the first time there |
 | 364 | Planet 1's fun extras | planned for the first update |
 | 363 | names of the weather sounds | goes in with 351 |
 | 351 | `team/planet-weather` (each planet its own weather) | ready, planned for the first update. Changes the picture and frame rate on every planet and brings new shaders, so everything would have to be tested again |
