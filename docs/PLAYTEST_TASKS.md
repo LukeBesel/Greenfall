@@ -29,17 +29,17 @@ or says "after ...", write why in the report, take the next one, and come back t
 ## First of all (24 December): the save fix, in an exported Windows build
 
 You found it: from `08de3fc22` on, every save fails on Windows and NEW GAME does nothing. Thank you, that stopped a broken version.
-**Don't test `08de3fc22`, `d7fcb7a6b` or anything else without the fix**, and don't make a second fix: "Get finished work into the game" is making it.
-The branch isn't pushed yet. Its name comes here as soon as it is; `git fetch` and read this file again.
+**The commit to test is `e773cdc33137c9db268fbfa453332da595e28d50` on `team/batch-twenty-six`**, exactly this one. It holds the save fix.
+It is a candidate: the other tests are still running. Don't test `08de3fc22`, `d7fcb7a6b` or anything else without the fix, and don't make a second fix.
 
 In this order:
 
-1. The save fix, in an **exported** Windows build made with `tools/make_builds.sh`, not only in the editor, with an empty save folder: NEW GAME, play a few minutes, save, quit, start again, CONTINUE. Then a second save over the first, and the same with a copy of an older save. Everything must still be there, and the log must have no save error.
-2. Job 0 on the same build: 30 minutes of play with saving, quitting and continuing.
+1. The save fix, in an **exported** Windows build of that commit made with `tools/make_builds.sh`, not only in the editor, with an empty save folder: NEW GAME, play a few minutes, save, quit, start again, CONTINUE. Then a second save over the first. Everything must still be there, and the log must have no save error. **Push the answer to `team/playtest` right away, before number 2.** After that the same with a copy of an older save.
+2. Job 0 on the same build: 30 minutes of play on Low with saving, quitting and continuing.
 3. The frame rate on Low, as on `418a4040f` (24.6 FPS), with the same scene and settings.
 4. The two open results of `team/playtest-saves`.
 
-Until the branch is here, take 4 and the jobs below that need no save. Lucas wants the game finished soon, so **don't build anything new**: only fix crashes, getting stuck, lost
+Lucas wants the game finished soon, so **don't build anything new**: only fix crashes, getting stuck, lost
 progress, and unreadable or broken screens. Where a job below asks for something new, skip it.
 
 ## Six days on your own (23 to 29 December)
