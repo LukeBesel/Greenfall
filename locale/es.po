@@ -2263,31 +2263,31 @@ msgstr "ponerse los patines"
 msgid "sit down and listen"
 msgstr "sentarse a escuchar"
 
-#: planet/planets/rime/tales/lake.gd:448
+#: planet/planets/rime/tales/lake.gd:450
 msgid "The sled leaves no mark on this ice. Get off and skate."
 msgstr "El trineo no deja marca en este hielo. Bájate y patina."
 
-#: planet/planets/rime/tales/lake.gd:578
+#: planet/planets/rime/tales/lake.gd:580
 msgid "Too slow. This ice only lets go at speed."
 msgstr "Demasiado lento. Este hielo solo cede con velocidad."
 
-#: planet/planets/rime/tales/lake.gd:580
+#: planet/planets/rime/tales/lake.gd:582
 msgid "White ice. This line is dead from here on."
 msgstr "Hielo blanco. De aquí en adelante, esta línea está muerta."
 
-#: planet/planets/rime/tales/lake.gd:580
+#: planet/planets/rime/tales/lake.gd:582
 msgid "White ice. The blades find nothing here."
 msgstr "Hielo blanco. Las cuchillas no encuentran nada aquí."
 
-#: planet/planets/rime/tales/lake.gd:636
+#: planet/planets/rime/tales/lake.gd:638
 msgid "White ice. The crack ends here."
 msgstr "Hielo blanco. La grieta acaba aquí."
 
-#: planet/planets/rime/tales/lake.gd:638
+#: planet/planets/rime/tales/lake.gd:640
 msgid "The glide ended. Go on from the last hole."
 msgstr "Te has parado. Sigue desde el último agujero."
 
-#: planet/planets/rime/tales/lake.gd:658
+#: planet/planets/rime/tales/lake.gd:660
 msgid "Start at the last open hole. Its water is blue."
 msgstr "Empieza en el último agujero abierto. Su agua es azul."
 

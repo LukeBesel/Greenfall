@@ -2263,31 +2263,31 @@ msgstr "スケート靴をはく"
 msgid "sit down and listen"
 msgstr "座って耳をすます"
 
-#: planet/planets/rime/tales/lake.gd:448
+#: planet/planets/rime/tales/lake.gd:450
 msgid "The sled leaves no mark on this ice. Get off and skate."
 msgstr "ホバーそりでは、この氷に跡がつかない。降りて滑ろう。"
 
-#: planet/planets/rime/tales/lake.gd:578
+#: planet/planets/rime/tales/lake.gd:580
 msgid "Too slow. This ice only lets go at speed."
 msgstr "遅すぎる。この氷は、勢いがないと割れない。"
 
-#: planet/planets/rime/tales/lake.gd:580
+#: planet/planets/rime/tales/lake.gd:582
 msgid "White ice. This line is dead from here on."
 msgstr "白い氷だ。この線は、ここから先には通じない。"
 
-#: planet/planets/rime/tales/lake.gd:580
+#: planet/planets/rime/tales/lake.gd:582
 msgid "White ice. The blades find nothing here."
 msgstr "白い氷だ。ここでは刃が立たない。"
 
-#: planet/planets/rime/tales/lake.gd:636
+#: planet/planets/rime/tales/lake.gd:638
 msgid "White ice. The crack ends here."
 msgstr "白い氷だ。ひびはここで途切れる。"
 
-#: planet/planets/rime/tales/lake.gd:638
+#: planet/planets/rime/tales/lake.gd:640
 msgid "The glide ended. Go on from the last hole."
 msgstr "滑りが止まった。最後の穴から続けよう。"
 
-#: planet/planets/rime/tales/lake.gd:658
+#: planet/planets/rime/tales/lake.gd:660
 msgid "Start at the last open hole. Its water is blue."
 msgstr "最後に開いた穴から始めよう。水が青く見える穴だ。"
 

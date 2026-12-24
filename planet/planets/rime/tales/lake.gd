@@ -364,6 +364,8 @@ func _mark_line(key: String) -> void:
 
 
 func _drop_line(key: String) -> void:
+	if key == _under:
+		_under = ""  # this very tick still asks for the line under him (_physics_process)
 	_lines.erase(key)
 	(state["cut"] as Dictionary).erase(key)
 	if _marks.has(key):

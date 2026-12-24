@@ -230,6 +230,9 @@ func test_the_right_line_ends_its_round_wherever_its_last_stretch_goes() -> void
 				if int(lake.state["round"]) != r + 1:
 					fail_test("round %d, stretch %d, back %s: the line is whole and the round did not end" % [r + 1, i, back])
 					return
+				if lake._under != "" and not lake._lines.has(lake._under):
+					fail_test("round %d, stretch %d, back %s: the line under him is gone, and it is read in the same tick" % [r + 1, i, back])
+					return
 	pass_test("every last stretch ends its round")
 
 
