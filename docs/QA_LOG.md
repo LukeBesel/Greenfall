@@ -1,5 +1,30 @@
 # QA log (second Claude owns this file)
 
+## The whole game in one save, on the final version, 24 December 2026
+
+One save on `78f636347` (batch twenty-six), from the opening on Verdance through the stories of all five planets to the real ending. The test player, no graphics card, game minutes. No script error in any step, no crash, no progress lost.
+
+| Step | Result |
+|---|---|
+| Verdance, opening to the flight to Ochre | done at minute 129 |
+| Ochre until Tidewell opens | done at minute 204 |
+| Tidewell until Rime opens | done at minute 236, 31% clean |
+| Rime until Anvil opens | done at minute 211, 17% clean; about 27 of these minutes were the test player standing still (below) |
+| Anvil, all 19 bases and the home light | done at minute 225, 26% clean |
+| Anvil's Museum | built |
+| Last cleaning, in the order Anvil, Rime, Tidewell, Ochre, Verdance | each reached 100%, played its finish and stayed at 100% after Continue |
+| Flight home, film, credits, free play, Continue | works, all five planets still at 100% |
+
+**STAGED:** most of the last cleaning was handed over by the script, all but one block per planet, which Lumi cleaned with the scoop. On Ochre nothing was handed over: its crews had finished it while Lumi was away. The run was stopped and continued between all steps, twice by stopping the program in the middle of play.
+
+**The tools from later planets, on `08de3fc22`.** Rime counts no further than 80% without Anvil's Heat Core, Tidewell no further than 75% and 90% without the Cryo Beacon and the Heat Core. With tools really earned, both reached 100%, played their finish and stayed at 100% after Continue. It was tried in both orders: Rime cleaned after the core was found, and Rime's ground clean before it (the count waited at 80%, and the finish began on landing with the core, also after the program was stopped in the middle of the finish). The ground was handed over here too. The game says once why the count stops, and the card says "Fly to Anvil". The bar at the top shows the ground, so it can read 100% while the map says 80% restored.
+
+**Side by side from their landings, on `08de3fc22`:** Tidewell until Rime opens (minute 239) and Anvil through its whole story to minute 340. Ten older saves were loaded, played, quit and continued, and one went back to `78f636347`: nothing lost.
+
+**The test player's own slips, not the game's:** at Rime's Relay Ridge it stood 7.4 m from the receiver, which lets go of Lumi beyond 6 m, and tried again and again. After a restart it walked up and finished the job at once. The visit check presses the pause key on landing; where a planet's finish film starts on landing, that key skips the film.
+
+**UNTESTED:** a real person, the look of the finishes and the ending on a screen, and a planet cleaned to 100% without any help in this save (Verdance and Ochre were, in other runs).
+
 ## Seven testers side by side, 23 December 2026 (branch `team/p1-checks`)
 
 All on `706e8315` (team/lead with PRs 288 and 291). No run got stuck for good. The fixes are in the pull request of this branch, each with a test that fails without it.
