@@ -2546,7 +2546,7 @@ msgstr "[Àļļ ƒîvé îšļéţš àŕé þļàñţéð. Ţĥé ŕôôţš ķ
 msgid "%s   answer the harbour radio"
 msgstr "[%s   àñšŵéŕ ţĥé ĥàŕbôûŕ ŕàðîô ~~~~~~~]"
 
-#: planet/planets/tidewell/island_jobs.gd:520
+#: planet/planets/tidewell/island_jobs.gd:524
 msgid "The pages, in order"
 msgstr "[Ţĥé þàĝéš, îñ ôŕðéŕ ~~~~]"
 

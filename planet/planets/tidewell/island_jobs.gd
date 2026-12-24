@@ -101,6 +101,8 @@ func _state() -> Dictionary:
 func _is_done(k: int) -> bool:
 	if HubPlan.woken(_site):
 		return true
+	if _step.is_empty():
+		return false  # just flown off: what stood there is asked once more before it goes
 	for v: Variant in HubPlan.job_peek(_site, str(_step["id"])).get("done", []):
 		if int(v) == k:  # a loaded save has them as floats
 			return true
@@ -108,6 +110,8 @@ func _is_done(k: int) -> bool:
 
 
 func _is_loaded(k: int) -> bool:
+	if _step.is_empty():
+		return false
 	for v: Variant in HubPlan.job_peek(_site, str(_step["id"])).get("load", []):
 		if int(v) == k:
 			return true

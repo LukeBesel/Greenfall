@@ -2468,7 +2468,7 @@ msgstr ""
 msgid "%s   answer the harbour radio"
 msgstr ""
 
-#: planet/planets/tidewell/island_jobs.gd:520
+#: planet/planets/tidewell/island_jobs.gd:524
 msgid "The pages, in order"
 msgstr ""
 
