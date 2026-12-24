@@ -40,7 +40,7 @@ var _spot: Node3D           # the landmark's interact anchor
 var _beacon: Node3D
 var _way: Waypoint
 var _layer: CanvasLayer
-const CARD_TOP: float = 64.0  # px, under the compass and its distance
+const CARD_TOP: float = 72.0  # px, under the compass and its distance (which ends at 70)
 var _card: PanelContainer
 var _card_title: Label
 var _card_body: Label
