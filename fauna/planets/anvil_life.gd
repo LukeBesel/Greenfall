@@ -14,18 +14,28 @@ extends RefCounted
 
 const OWN: Array[String] = ["works_bat", "lantern_moth", "kestrel", "jackdaw", "anvil_goat"]
 const CHIMNEY_M: float = 75.0  # how far off a chimney may be for bats and kestrels to use it
-const LAMP_M: float = 24.0
+const LAMP_M: float = 70.0  # ... a lamp: the towns stand 30 to 50 m from the open ground
 const LAMPS: int = 5  # lamps with moths at one time (the plan offers more hexes than have a lamp near)
-const TERRACE_M: float = 62.0
+const TERRACE_M: float = 100.0  # ... a herd's clean ground from the middle of a slag tip
+const TIP_SEEN_M: float = 60.0  # and Lumi from the bench (Fauna drops what is further off than 70)
 
 
 ## A new animal finds its place. False: nothing here for it (it is not spawned).
 static func begin(fa: Fauna, a: Fauna.Animal) -> bool:
+	if DevHooks.has("anvil-fauna-shots") and not fa.has_meta("shots"):
+		fa.set_meta("shots", true)
+		DevHooks.tool("anvil_fauna_shots").call("run", fa)
+	if DevHooks.has("fauna-debug") and a.key.get_slice("|", 2) in ["", "0"]:
+		var near: Array = ["anvil_chimneys", "anvil_lamps", "anvil_terraces"].map(func(g: String) -> String:
+			var d: Array = fa.get_tree().get_nodes_in_group(g).map(func(n: Node3D) -> int: return int(fa._l(n.global_position).distance_to(a.pos)))
+			d.sort()
+			return "%s %s" % [g, d.slice(0, 5)])
+		print("[fauna] %s at %.0f s: %s" % [a.key, fa.age, near])
 	match a.sp:
 		"works_bat": return _bats_begin(fa, a)
 		"lantern_moth": return _moths_begin(fa, a)
 		"kestrel": return _kestrel_begin(fa, a)
-		"jackdaw": a.base = fa._rng.randf_range(12.0, 50.0)
+		"jackdaw": a.base = fa._rng.randf_range(15.0, 90.0)
 		"anvil_goat": _goat_begin(fa, a)
 	return true
 
@@ -175,6 +185,7 @@ static func _moths_begin(fa: Fauna, a: Fauna.Animal) -> bool:
 		return false
 	var best: Vector3 = Vector3.INF
 	var bd: float = LAMP_M
+	var see: float = 45.0  # from Lumi
 	for n: Node in fa.get_tree().get_nodes_in_group("anvil_lamps"):
 		var o := n as OmniLight3D
 		if o == null or not o.is_visible_in_tree() or o.light_energy < 0.2:
@@ -182,7 +193,7 @@ static func _moths_begin(fa: Fauna, a: Fauna.Animal) -> bool:
 		var p: Vector3 = fa._l(o.global_position)
 		var d: float = Vector2(p.x - a.pos.x, p.z - a.pos.z).length()
 		var up: float = p.y - fa._ground_y(p)
-		if d >= bd or up < 1.8 or up > 6.5:
+		if d >= bd or up < 1.8 or up > 6.5 or p.distance_to(fa._lumi_pos) > see:
 			continue
 		if fa.animals.any(func(other: Fauna.Animal) -> bool: return other.sp == a.sp and other.home.distance_to(p) < 1.0):
 			continue
@@ -345,7 +356,7 @@ static func _tumble(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 		a.base -= dt
 		if a.base > 0.0 or a.state == Fauna.St.FLY or a.key.get_slice("|", 2) != "0" or fa._night > 0.35 or a.act != "" or a.fed_t > 0.0:
 			return false
-		a.base = fa._rng.randf_range(35.0, 80.0)
+		a.base = fa._rng.randf_range(50.0, 120.0)
 		var c: Vector3 = Vector3(a.pos.x, fa._ground_y(a.pos) + 9.0, a.pos.z)
 		if not open_air(fa, c, 5.5):
 			return false
@@ -359,7 +370,7 @@ static func _tumble(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 				o.vel = Vector3(fa._rng.randf_range(-2, 2), 3.5, fa._rng.randf_range(-2, 2))
 				o.t = -fa._rng.randf_range(0.0, 0.9)  # not all in the same moment
 		return true
-	a.t += dt
+	a.t += dt * 2.0  # (Fauna._update counts it down)
 	if a.t < 0.0:
 		return true
 	a.act_t -= dt
@@ -419,7 +430,7 @@ static func _goat_begin(fa: Fauna, a: Fauna.Animal) -> void:
 		for reach: int in [6, 14, 30, 60]:
 			for tries: int in 12:
 				var c := Vector2i(fa._rng.randi_range(0, int(tip_map(fa, tip)["benches"]) - 1), first.y + fa._rng.randi_range(-reach, reach))
-				if at.has(c) and _tip_free(fa, a, fa._l(tip.global_transform * (at[c] as Vector3))):
+				if at.has(c) and fa._l(tip.global_transform * (at[c] as Vector3)).distance_to(fa._lumi_pos) < TIP_SEEN_M and _tip_free(fa, a, fa._l(tip.global_transform * (at[c] as Vector3))):
 					a.set_meta("tip", {"node": tip, "cell": c, "way": [], "u": 0.0})
 					a.pos = fa._l(tip.global_transform * (at[c] as Vector3))
 					a.home = a.pos

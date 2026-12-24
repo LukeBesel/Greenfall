@@ -1392,7 +1392,7 @@ func _process(delta: float) -> void:
 		if _globe and not dense and not DevHooks.has("fauna-look"):
 			if _rp_phase == 0:
 				_rp_phase = 1  # [v5load] a part a frame
-				FaunaRules.planet_clean = Homeward.clean_share(Homeward.current_planet())
+				FaunaRules.planet_clean = maxf(Homeward.clean_share(Homeward.current_planet()), DevHooks.get_f("fauna-planet", 0.0))  # dev: --fauna-planet=0.5 (min_planet)
 		else:
 			replan()
 	if _rp_phase > 0:
