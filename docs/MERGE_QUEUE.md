@@ -9,11 +9,11 @@ Only the lead pushes `team/lead` and builds the apps. Batches are put together a
 | Up to twenty-three | `team/batch-twenty-three` | everything up to PR 318 | in `team/lead` (dc7e5d5a) and in the app |
 | Twenty-four | `team/batch-twenty-four` | fifteen fixes from the bug hunt, the new opening rule for Tidewell and Rime | unit set and play-throughs passed. The lead tests it together with `team/looks-four` and pushes both |
 | Twenty-five | `team/batch-twenty-five` | twenty-four, `team/looks-four`, PRs 322 (contains 319, 320, 321, 323), 329, 333, 335, 336, 337 | tested, its content is in twenty-six |
-| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | CLOSED on 23 Dec, 23:00 UTC. Now the full test set and all play-throughs. Only fixes for real bugs still go in |
+| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | CLOSED on 23 Dec, 23:00 UTC. Final candidate 08de3fc22: full test set and the save play-throughs passed, all 48 groups passed on 78f636347. Only fixes for real bugs still go in |
 
 ## In the final batch
 
-`team/lead` 4d873be9b, `team/looks-final`, twenty-five, and PRs 296, 298, 322, 326, 327, 330 to 333, 337, 339, 340, 342 to 350, 352 to 357, 359 to 361, 365, 367, plus the single fixes from "Hunt bugs in the newest game". `docs/FINISHED.md` lists what must be true before the game counts as finished.
+`team/lead` 4d873be9b, `team/looks-final`, twenty-five, and PRs 296, 298, 322, 326, 327, 330 to 333, 337, 339, 340, 342 to 350, 352 to 357, 359 to 361, 365, 367, 369, 372, plus the single fixes from "Hunt bugs in the newest game". `docs/FINISHED.md` lists what must be true before the game counts as finished.
 
 ## After the finish
 
@@ -25,11 +25,20 @@ Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depe
 | 366 | `team/rime-tracks` (Rime's fourth chapter, "The last tracks") | ready and translated, came minutes before the close. Planned for the first update. Only its fix to the lake chapter's test player is in |
 | 362 | `team/tidewell-wind` (Tidewell's big wind chapter) | ready, came at the close. Planned for the first update |
 | 368 | `team/planet-finishes` (films for each planet's finish) | came after the close. Planned for the first update. The finish moments of the final version work without it |
+| 376 | a script error when leaving Tern Rocks | harms no player. Planned for the first update |
+| none | `team/bug-hunt-room-in-room` (Lumi is let out of a closed room inside another room) | only seen in a built test room, at no real base. Planned for the first update |
+| 378, then 379, 380, 381, 382 | the animals: 378 is the shared part and goes first, then Verdance, Ochre, Tidewell, Rime | need the newest batch, translations and a frame-rate check |
+| 383 | the animals on Anvil | unfinished |
+| 370, 371 | Tidewell's extras | unfinished |
+| 373 to 375 | Ochre's extras | unfinished |
+| 384 | the rest of the save work | smaller finds, not needed for the final version. Planned for the first update |
+| 386 | Anvil's extras | draft, English only. Overlaps with the shared systems in the other extras (364, 370, 371, 373 to 375): choose one version of each shared system before any of them is merged |
+| none | `team/anvil-chapters-2`, one number (`STRIP_UP_PX` 176 to 154) | at Anvil's machines the key strip lies on the hint line. Goes in with the next build, whichever comes first |
 | 364 | Planet 1's fun extras | planned for the first update |
 | 363 | names of the weather sounds | goes in with 351 |
 | 351 | `team/planet-weather` (each planet its own weather) | ready, planned for the first update. Changes the picture and frame rate on every planet and brings new shaders, so everything would have to be tested again |
 | 325 | `team/access`, `team/access-26` | playable for everyone: planned as the first update after the finish. About 300 files and three shaders, too much to test tonight |
-| none | `team/planet-animals` and its planet branches, `team/ochre-fun`, `team/anvil-fun`, `team/anvil-night`, `team/base-wake`, `team/clean-marks`, `team/rime-long` | not handed in as finished |
+| none | `team/anvil-fun`, `team/anvil-night` (Anvil's third chapter, finished, not translated), `team/base-wake`, `team/clean-marks`, `team/rime-long` | not handed in as finished |
 | 328 | `team/faster-tests` | not tested as a whole set. Clash: `tools/check_exit.sh` |
 | 338 | `team/old-saves-log` | `docs/QA_LOG.md` only |
 
