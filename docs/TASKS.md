@@ -26,16 +26,16 @@
 - Intel MacBooks: the graphics hang (**open launch blocker**; PRs 180, 258 and 269) and long runs.
 - Cloud threads: planets 2 to 5, their texts, looks, bug hunt, the whole-game play, QA.
 
-**State on 24 December, 01:00 UTC: ready to play, not finished.** The account's weekly limit resets on 29 December, 19:00 UTC, so it may stop before that. The Dell uses another account.
-- **Every save fails on Windows from `08de3fc22` on, and NEW GAME does nothing there** (the Dell, 24 Dec). The Mac isn't expected to be affected. "Get finished work into the game" is making the fix. Hand out no Windows version without it.
-- `team/lead` is `d7fcb7a6b` plus these documents: batch twenty-six, the Mac's changed lamp code, and the goals card on a nearly clean planet (PR 388).
-- The newest Windows zip from before the save fault is `fdb13343`. The broken ones are in `Windows test build/broken - saves fail`. Lucas's Mac app is `a246f178`, the same game with the changed lamp code for the 2019 Intel MacBooks (PR 273; a test, not proof). First start on the Mac 65 s, longest stop 1.1 s, no errors.
+**State on 24 December, 10:45 UTC: ready to play on the Mac, not finished.** The account's weekly limit resets on 29 December, 19:00 UTC, so it may stop before that. The Dell uses another account.
+- `team/lead` is `8d898c5f0` (the final candidate) plus documents. Lucas's Mac app in `Play Greenfall` is built from `8d898c5f0`; the one before, `a246f178`, is in `Previous Mac app`.
+- Fixed in it: every save failed on Windows (from `08de3fc22` on), the first start could freeze on the loading picture, and an automatic restart skipped the title.
+- `Windows test build/Greenfall-windows-8d898c5f - UNTESTED on Windows.zip` waits for the Dell. Hand it out only after that. The broken older ones are in `broken - saves fail`.
 - Lucas, 23 Dec: finish soon, no more helpers. From now on only real bugs: crashes, getting stuck, lost progress, unreadable or broken screens. docs/FINISHED.md lists what is still open.
 - **The loading screen stays as it is** (Lucas, 23 Dec: "I liked how it has been"): `ui/loading_screen.gd`.
 - Left out on purpose: `team/wip-first-arrival-two` and PRs 180, 269, 273 and 274.
 - Not confirmed by eye: far shacks on Tidewell (PR 355), and Rime's lake ice on ground a story chapter cleared.
 
-**Exact next step:** merge the commit with the save fix when it has passed, build both platforms from it, let the Dell test exactly that Windows build first (new game, save, quit, continue), then cross off docs/FINISHED.md. Real bugs only.
+**Exact next step:** the Dell tests an exported build of `8d898c5f0` (docs/PLAYTEST_TASKS.md, first part). When it passes, take UNTESTED out of the zip's name and cross off docs/FINISHED.md. Real bugs only.
 
 **A batch, step by step:** merge the ready PRs onto team/lead in a snapshot, import, run the whole unit suite and `tools/check_exit.sh`, look at pictures of what changed, then fast-forward team/lead. Never push main or a claude/ branch: that publishes a release.
 

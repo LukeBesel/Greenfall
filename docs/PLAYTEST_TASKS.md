@@ -49,8 +49,9 @@ In this order. Results go in `docs/PLAYTEST_REPORT.md` on `team/playtest`, **pus
    The way out, once: start with `-- --stuck-loader`, which makes the loading stop on purpose. After about three minutes the game must close,
    open again by itself without the first picture, and reach the title. Look for `the loader stands still` in the log. The new window may not write to the
    same log, so watch the screen as well. Then see in the task manager that only one game is left.
-4. 30 minutes of play on Low on the same build, with saving, quitting and continuing (job 0), and the frame rate as on `418a4040f` (24.6 FPS).
-   If you have already begun this on `e773cdc33`, write down what you have, and do the 30 minutes on this commit.
+4. **On `8d898c5f0` as well, since that is the version that will be handed out** (24 December, 10:45 UTC): first NEW GAME, save, quit and CONTINUE once more, then
+   30 minutes of play on Low on the same build, with saving, quitting and continuing (job 0), and the frame rate as on `418a4040f` (24.6 FPS).
+   If you have already begun this on an older commit, write down what you have, and do the 30 minutes on `8d898c5f0`.
 5. The two open results of `team/playtest-saves`.
 
 Lucas wants the game finished soon, so **don't build anything new**: only fix crashes, getting stuck, lost
