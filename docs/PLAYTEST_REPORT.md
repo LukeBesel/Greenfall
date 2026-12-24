@@ -12,9 +12,14 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final test of e773cdc33, the candidate with your save fix (24 December, 00:25, in progress)
+### Final test of e773cdc33, the candidate with your save fix (24 December, 00:40, in progress)
 
-**NEW, 24 December 00:01: one start of e773cdc33 stood still on the first picture. 1 of 18 starts with a window.** The first picture was drawn after 4.8 s, six picture-id warnings came as always, and then nothing more: no "scripts ready", no title, no error, for 330 seconds, until the test ended the game. The other 17 had their scripts ready after about 40 s. What it was waiting for is not known: the test did not look at its threads. At that moment another program on the laptop was busy with the disk and memory (829 MB free at the lowest). **Next: the game is started up to 24 times in a row, and a start that hangs is looked at before it is ended.** Where the log stops: after the last of the picture-id warnings (`litter.tres`), before the line `[first-picture] scripts ready`.
+**STOP, 24 December 00:36: the exported game of e773cdc33 sometimes never gets past the first picture. 2 of 22 starts with a window so far.** The player sees the loading picture for good. Only ending the game helps; the next start usually works.
+
+- **Seen twice**, at 00:01 (330 s long, then ended) and at 00:32 (3.5 minutes, then ended). Both times on Low at 1280x720, without a hand on the mouse, in a user folder that had been used before. Good starts reach the title in 38 to 68 s.
+- **Where it stops:** both logs end after the last of the six picture-id warnings (`litter.tres`), before `[first-picture] scripts ready`. That is inside `FirstPicture._init`, in one of its three waiting loops: the autoload scripts, the early files of `FileLine`, or the sounds. None of the three has a time limit.
+- **It is not a crash and not slow, it waits for good.** The second time its threads were looked at after 150 s: the window still answers, 2.5 GB in use, 2.5 GB free. The game used 0.5 s of processor time in 5 s. The main thread sleeps and looks. All workers wait. One thread that had worked for 27 s only sleeps and wakes now. A minute later nothing had changed.
+- **What it waits for is not known yet.** Next: the same exported game with a copy of `FirstPicture.gd` that writes down the loop and the file it is stuck in. After that the same count on f4181369, to see whether it is new.
 
 **The answer to step 1: your save fix works in the exported Windows game. NEW GAME, save, quit, CONTINUE, a second save over the first and a copy of an older save all went right.** Built with `tools/make_builds.sh` from exactly e773cdc33 (19 minutes, no failure, the start check passed). Played by a script in the real `Greenfall.exe` with its window, 1280x720 on Low, not by hand; battery at 8 to 10%, charger with a loose contact.
 
@@ -30,8 +35,8 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 | Ended by force 8 s after a save, just after buying an upgrade | The game is as it was at that save: the upgrade is gone and its 60 cubes are back. 4 seconds of play were gone |
 | Ended by force on the sled, 4 s after a save | Everything is there, the sled stands beside Lumi. 2 seconds of play were gone |
 | Ended by force in the middle of play, 42 s after a save (as in Task Manager) | The game is as it was at that save. 30 seconds of play were gone, with an upgrade bought in them; 862 cubes less than before the end |
-| **Alt+F4** | **Open question.** The message Windows makes of Alt+F4 was sent to the window. 40 s later the game was still running and had not saved. Whether the message arrived is not known, and a real Alt+F4 needs a person or the unlocked screen. A test at the title follows |
-| Windows shutdown | The two messages of a shutdown were sent: the game wrote no save, the last one was 42 s old. The save on disk was whole. Whether it opens is not checked yet, the test ran out of memory (336 MB free) |
+| **Alt+F4** | **Open question.** The message Windows makes of Alt+F4 was sent to the window. 40 s later the game was still running and had not saved. Whether the message arrived is not known, and a real Alt+F4 needs a person or the unlocked screen. At the title the same message closes the game after 2.1 s (00:29), so it does arrive there. The test in play is repeated |
+| Windows shutdown | The two messages of a shutdown were sent: the game wrote no save, the last one was 42 s old. At the title it answers them with yes and stays open. So up to a minute of play is lost when Windows shuts down with the game open. The save on disk was whole. Whether it opens is not checked yet, the test ran out of memory (336 MB free) |
 | Closed with the X with a bale in hand | Not judged yet, it was this start that stood still |
 | Closed with the window's X | Saves, and closes without the question about quitting without saving |
 | Save errors in the log | None. No `ERROR` line in any of these starts |
