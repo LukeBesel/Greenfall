@@ -90,6 +90,9 @@ static func entries() -> Array[Dictionary]:
 	var an: Dictionary = c.get("animals", {})
 	for aid: String in an:
 		_add("animals", aid, TranslationServer.translate(str(an[aid].get("name", aid.capitalize()))), an[aid])
+	for d: Dictionary in FaunaRules.defs():  # a planet's own animals bring their page with them
+		if d.has("codex"):
+			_add("animals", str(d["id"]), TranslationServer.translate(str(d["name"])), d["codex"])
 	# [scope] Seen through the Telescope (ui/telescope_view.gd).
 	var si: Dictionary = c.get("sightings", {})
 	for sid: String in si:

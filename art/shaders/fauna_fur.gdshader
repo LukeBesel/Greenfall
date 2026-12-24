@@ -7,6 +7,8 @@ shader_type spatial;
 // (pushed out along the normal; strands discarded by a hash), used as next_pass layers.
 render_mode diffuse_burley, specular_schlick_ggx, cull_back;
 
+uniform vec3 look_tint = vec3(1.0); // as in fauna.gdshader
+uniform float look_amt = 0.0;
 uniform vec3 coat_base : source_color = vec3(0.86, 0.52, 0.24);
 uniform vec3 coat_stripe : source_color = vec3(0.52, 0.25, 0.09);
 uniform vec3 coat_white : source_color = vec3(0.93, 0.89, 0.82);
@@ -59,6 +61,7 @@ void fragment() {
 			}
 			alb0 *= mix(0.8, 1.05, shell);
 		}
+		alb0 = mix(alb0, pow(look_tint, vec3(2.2)) * clamp(dot(alb0, vec3(0.2126, 0.7152, 0.0722)) * 3.0 + 0.12, 0.0, 1.25), look_amt);
 		ALBEDO = alb0;
 		ROUGHNESS = 0.85;
 		SPECULAR = 0.25;

@@ -575,31 +575,31 @@ msgstr "Aún no hay empacadora. Lleva tu cofre al contenedor."
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "El contenedor ya solo acepta pacas. Pulsa [%s] para hacer una y llévala a la báscula."
 
-#: fauna/fauna.gd:2520
+#: fauna/fauna.gd:2572
 msgid "E   pet %s"
 msgstr "E   acariciar a %s"
 
-#: fauna/fauna.gd:2521
+#: fauna/fauna.gd:2573
 msgid "E   pet the cat"
 msgstr "E   acariciar al gato"
 
-#: fauna/fauna.gd:2579
+#: fauna/fauna.gd:2631
 msgid "E   scatter crumbs for the birds"
 msgstr "E   echar migas a los pájaros"
 
-#: fauna/fauna.gd:2627
+#: fauna/fauna.gd:2679
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Los pájaros han decidido que eres de fiar. Bolsa de migas añadida a tu Colección."
 
-#: fauna/fauna.gd:2683
+#: fauna/fauna.gd:2735
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La gata ha decidido que eres suyo. Te presento a %s. Ahora vive en esta base."
 
-#: fauna/fauna.gd:3100 ui/subtitles.gd:890
+#: fauna/fauna.gd:3156 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nuevo avistamiento: %s. Ya está en el Códice."
 
-#: fauna/fauna.gd:3189
+#: fauna/fauna.gd:3245
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto hecha: %s. Está en tu Colección."
 
@@ -5938,7 +5938,7 @@ msgstr "E   Recoger el CD"
 msgid "E   Pick up the %s"
 msgstr "E   Recoger: %s"
 
-#: story/treasures.gd:507 systems/collection.gd:53 tools/walk_treasures.gd:111
+#: story/treasures.gd:507 systems/collection.gd:56 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "Nuevo en tu Colección: %s. Míralo en el Códice ({open_juno})."
 
@@ -6256,72 +6256,72 @@ msgstr "En algún lugar bajo la basura."
 msgid "Found on the planet it belongs to."
 msgstr "Encontrado en el planeta al que pertenece."
 
-#: systems/codex.gd:156
+#: systems/codex.gd:159
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "¡Has encontrado %s! El Códice guarda tus hallazgos. Ábrelo con %s."
 
-#: systems/codex.gd:278 ui/codex_screen.gd:817
+#: systems/codex.gd:281 ui/codex_screen.gd:817
 msgid "Old Town"
 msgstr "Casco Antiguo"
 
-#: systems/codex.gd:282 ui/codex_screen.gd:817
+#: systems/codex.gd:285 ui/codex_screen.gd:817
 msgid "Wilderness bases"
 msgstr "Bases salvajes"
 
-#: systems/codex.gd:282
+#: systems/codex.gd:285
 msgid " · often %s"
 msgstr " · a menudo %s"
 
-#: systems/codex.gd:290 systems/codex.gd:291 systems/codex.gd:292
+#: systems/codex.gd:293 systems/codex.gd:294 systems/codex.gd:295
 #: ui/codex_screen.gd:817 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "Fronteras"
 
-#: systems/codex.gd:292
+#: systems/codex.gd:295
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:294 ui/codex_screen.gd:817
+#: systems/codex.gd:297 ui/codex_screen.gd:817
 msgid "Other worlds"
 msgstr "Otros mundos"
 
-#: systems/codex.gd:295 ui/codex_artists.gd:56 ui/codex_screen.gd:817
+#: systems/codex.gd:298 ui/codex_artists.gd:56 ui/codex_screen.gd:817
 msgid "Anywhere"
 msgstr "En cualquier lugar"
 
-#: systems/collection.gd:78
+#: systems/collection.gd:81
 msgid "Supply Drops"
 msgstr "Envíos de suministros"
 
-#: systems/collection.gd:79
+#: systems/collection.gd:82
 msgid "Rain Showers"
 msgstr "Chaparrones"
 
-#: systems/collection.gd:80
+#: systems/collection.gd:83
 msgid "Robot Hiccups"
 msgstr "Hipos de robot"
 
-#: systems/collection.gd:81
+#: systems/collection.gd:84
 msgid "Wildlife Photos"
 msgstr "Fotos de fauna"
 
-#: systems/collection.gd:82
+#: systems/collection.gd:85
 msgid "Animal Photos"
 msgstr "Fotos de animales"
 
-#: systems/collection.gd:83
+#: systems/collection.gd:86
 msgid "Cleaning Streaks"
 msgstr "Rachas de limpieza"
 
-#: systems/collection.gd:84
+#: systems/collection.gd:87
 msgid "Lumi Levels"
 msgstr "Niveles de Lumi"
 
-#: systems/collection.gd:85 tools/walk_opening_requests.gd:151 ui/upgrades_screen.gd:16
+#: systems/collection.gd:88 tools/walk_opening_requests.gd:151 ui/upgrades_screen.gd:16
 msgid "Requests"
 msgstr "Encargos"
 
-#: systems/collection.gd:86
+#: systems/collection.gd:89
 msgid "Curio Capsules"
 msgstr "Cápsulas de curiosidades"
 

@@ -38,6 +38,9 @@ static func cell_of(x: float, z: float) -> Vector2i:
 
 ## Body radius (metres, before the per-animal size) used for spacing.
 static func radius_of(sp: String, kind: String) -> float:
+	var own: Variant = FaunaRules.def(sp).get("girth")  # an animal of a planet's own says how broad it is
+	if own != null:
+		return float(own)
 	match sp:
 		"deer": return 0.55
 		"seal": return 0.5
