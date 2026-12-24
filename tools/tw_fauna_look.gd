@@ -116,11 +116,22 @@ func _stop(stop: String, k: int) -> void:
 	_patch = patch
 	var sea0: Node = get_tree().get_first_node_in_group("sea_life")
 	var until: int = Time.get_ticks_msec() + int(float(o.get("wait", 8.0)) * 1000.0)
+	var tally: Array[int] = [0, 0, 0, 0]
 	while Time.get_ticks_msec() < until:
 		await DevHooks.wait_wall_for(0.5)
+		if DevHooks.has("tw-fauna-shore") and sea0:
+			for one: RefCounted in sea0.get("ones"):
+				if one.get("id") == "dolphin" and float(one.get("fade")) > 0.3:
+					tally[0] += 1
+					tally[1] += 1 if one.get("what") == "leap" else 0
+					if not sea0.call("_deep", one.get("up"), 0.8):
+						tally[2] += 1
+						tally[3] += 1 if float(one.get("h")) > -1.2 else 0
 		if o.has("watch") and sea0:
 			_watch(sea0, str(o["watch"]))
 	var fa: Fauna = world.get("fauna") as Fauna
+	if DevHooks.has("tw-fauna-shore"):
+		print("[tw-fauna] dolphins: %d looks, %d in a leap, %d by the land, %d of them in sight" % tally)
 	print("[tw-fauna] stop %d %s: %s" % [k, stop, str(fa.census()) if fa else "no base near: no animals"])
 	if DevHooks.has("tw-fauna-why") and fa:  # the ground near Lumi as the rules see it
 		fa._rp_scan = null

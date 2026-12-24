@@ -532,14 +532,12 @@ func _dolphin(o: One, dt: float) -> void:
 			o.goal = (_lumi + _lumi_v * 0.25 + right * s * (5.0 + 1.3 * (o.k >> 1)) + on * (6.0 - 2.6 * (o.k >> 1))).normalized()
 		else:
 			o.goal = (o.up + o.fwd * 12.0 / _field.grid.radius_m).normalized()
-			if not _field.is_water(_field.grid.cell_at((o.up + o.fwd * 14.0 / _field.grid.radius_m).normalized())):
-				var turn: float = 0.9 if int(o.clock * 0.1) % 2 == 0 else -0.9
-				o.goal = (o.up + o.fwd.rotated(o.up, turn) * 12.0 / _field.grid.radius_m).normalized()
-			elif _gone_m(o) > 36.0 and o.clock < stay - 12.0:  # round again, past the other side of him
+			if _gone_m(o) > 36.0 and o.clock < stay - 12.0:  # round again, past the other side of him
 				var in_: Vector3 = (_lumi.normalized() - o.up).slide(o.up).normalized()
 				o.goal = (_lumi + in_.cross(o.up) * 17.0).normalized()
 			if o.clock > stay:
 				o.gone = true
+		_off_the_shore(o)
 	var want: float = 5.2
 	if boat:
 		var gap: float = (o.goal - o.up).slide(o.up).dot(o.fwd) * _field.grid.radius_m
@@ -549,7 +547,9 @@ func _dolphin(o: One, dt: float) -> void:
 	if air:
 		_on(o, dt)
 	else:
-		_steer(o, o.goal, 0.9, dt)
+		if o.side.y > 0.0:
+			want = minf(want, 4.0)  # it turns away from the shore
+		_steer(o, o.goal, 0.9 if o.side.y == 0.0 else 1.9, dt)
 	if air:
 		var u: float = 1.0 - o.t / LEAP_S
 		var tall: float = LEAP_M * (0.75 + 0.5 * fposmod(o.phase * 7.0 + o.k * 0.37, 1.0) if o.k > 0 else 1.0)
@@ -564,12 +564,14 @@ func _dolphin(o: One, dt: float) -> void:
 		# Just under the surface: the back and its fin come up between two leaps, never through floating trash.
 		if o.sea_t == 0.25:
 			o.side.x = 0.0 if _open((o.up + o.fwd * o.speed * 0.3 / _field.grid.radius_m).normalized(), 0.8) else -0.5
+			if not _deep(o.up, 3.0):
+				o.side.x = -3.0  # out of sight before the water gets too thin
 		o.h = lerpf(o.h, -0.34 + 0.2 * sin(o.clock * 1.9 + o.k) + o.side.x, minf(dt * 3.0, 1.0))
 		o.pitch = lerpf(o.pitch, 0.12 * cos(o.clock * 1.9 + o.k), minf(dt * 4.0, 1.0))
 		if o.t <= 0.0:
 			o.t = 0.6
 			var there: Vector3 = (o.up + o.fwd * (o.speed * LEAP_S + 1.0) / _field.grid.radius_m).normalized()
-			if o.clock > 0.5 and not o.gone and _open(there, 0.9) and _open(o.up, 0.6):  # it never comes down on trash or on land
+			if o.clock > 0.5 and not o.gone and _deep(there, 4.0) and _open(there, 0.9) and _open(o.up, 0.6):  # it never comes down on trash or on land
 				o.what = "leap"
 				o.t = LEAP_S
 				_ring(_ahead_of(o, 0.7), 1.8, 1.8)
@@ -577,6 +579,35 @@ func _dolphin(o: One, dt: float) -> void:
 					_say(o, -10.0)
 	o.phase += dt * (4.0 + o.speed * 0.5)
 	o.gait = 0.35
+
+
+## Water here and this many metres round it.
+func _deep(dir: Vector3, m: float) -> bool:
+	if not _field.is_water(_field.grid.cell_at(dir)):
+		return false
+	var f: Basis = SphereGrid.frame(dir)
+	for k: int in 6:
+		var a: float = k * TAU / 6.0
+		if not _field.is_water(_field.grid.cell_at((dir + (f.x * cos(a) + f.z * sin(a)) * m / _field.grid.radius_m).normalized())):
+			return false
+	return true
+
+
+## Land on the way to its goal: the nearest heading that stays in deep water. o.side.y: 1 while it turns away.
+func _off_the_shore(o: One) -> void:
+	o.side.y = 0.0
+	var to: Vector3 = (o.goal - o.up).slide(o.up).normalized()
+	for off: float in [0.0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6, 2.3, -2.3, 3.1]:
+		var way: Vector3 = to.rotated(o.up, off)
+		var free: bool = true
+		for m: float in [5.0, 10.0, 16.0]:
+			free = free and _deep((o.up + way * m / _field.grid.radius_m).normalized(), 5.0)
+		if free:
+			if off != 0.0:
+				o.side.y = 1.0
+				o.goal = (o.up + way * 12.0 / _field.grid.radius_m).normalized()
+			return
+	o.side.y = 1.0
 
 
 # --- Birds over the sea ----------------------------------------------------------------------------
