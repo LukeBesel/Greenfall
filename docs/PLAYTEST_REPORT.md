@@ -12,14 +12,16 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final test of e773cdc33, the candidate with your save fix (24 December, 00:40, in progress)
+### Final test of e773cdc33, the candidate with your save fix (24 December, 01:00, in progress)
 
-**STOP, 24 December 00:36: the exported game of e773cdc33 sometimes never gets past the first picture. 2 of 22 starts with a window so far.** The player sees the loading picture for good. Only ending the game helps; the next start usually works.
+**STOP, 24 December 01:00: the exported game of e773cdc33 sometimes never gets past the first picture. 4 of 30 starts with a window so far. Cause found, a small repair is being made here.** The player sees the loading picture for good. Only ending the game helps; the next start usually works.
 
-- **Seen twice**, at 00:01 (330 s long, then ended) and at 00:32 (3.5 minutes, then ended). Both times on Low at 1280x720, without a hand on the mouse, in a user folder that had been used before. Good starts reach the title in 38 to 68 s.
-- **Where it stops:** both logs end after the last of the six picture-id warnings (`litter.tres`), before `[first-picture] scripts ready`. That is inside `FirstPicture._init`, in one of its three waiting loops: the autoload scripts, the early files of `FileLine`, or the sounds. None of the three has a time limit.
-- **It is not a crash and not slow, it waits for good.** The second time its threads were looked at after 150 s: the window still answers, 2.5 GB in use, 2.5 GB free. The game used 0.5 s of processor time in 5 s. The main thread sleeps and looks. All workers wait. One thread that had worked for 27 s only sleeps and wakes now. A minute later nothing had changed.
-- **What it waits for is not known yet.** Next: the same exported game with a copy of `FirstPicture.gd` that writes down the loop and the file it is stuck in. After that the same count on f4181369, to see whether it is new.
+- **Cause:** `story/treasure_props.gd:17`, `static var THINGS: Array = [...].map(... load("res://story/things/%s.gd"))`. It loads seven scripts while the file itself is still being loaded on the start's loader thread, and each of the seven preloads `treasure_props.gd`. Now and then that never ends.
+- **New:** the line is in f4181369 and in e773cdc33. It is not in 418a4040f, 4d873be9 or `main`. **So f4181369 and `team/lead` have it too.**
+- **How it was found:** the exported game was started again and again with a copy of `FirstPicture.gd` that writes down what it waits for and which files are in. Twice it was stuck in the first of the three waiting loops, on `res://autoload/Settings.gd` (which pulls in all scripts), with all 228 early files read. In the start whose files were recorded, the last one in was `story/things/ochre.gd`, the second of the seven. `tidewell.gd`, the next one, never came. A good start goes through all seven in about 1.2 s.
+- **It is not a crash and not slow:** the window answers, 2.5 GB are free, the loader thread only sleeps and wakes. Minutes later nothing had changed. No error in the log.
+- **Still by reasoning:** why Godot waits for good there. The place is recorded once, more starts are running.
+- **Repair being made:** the seven scripts are loaded when they are first asked for, and the start asks for them itself, one after the other, after the autoload scripts. Small branch with a test, then many starts of an exported game with it.
 
 **The answer to step 1: your save fix works in the exported Windows game. NEW GAME, save, quit, CONTINUE, a second save over the first and a copy of an older save all went right.** Built with `tools/make_builds.sh` from exactly e773cdc33 (19 minutes, no failure, the start check passed). Played by a script in the real `Greenfall.exe` with its window, 1280x720 on Low, not by hand; battery at 8 to 10%, charger with a loose contact.
 
