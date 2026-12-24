@@ -31,14 +31,14 @@ Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depe
 | 383 | the animals on Anvil | unfinished |
 | 370, 371 | Tidewell's extras | unfinished |
 | 373 to 375 | Ochre's extras | unfinished |
-| 377 | Ochre's robots after the story, faster | pace only: 100% at about minute 380 instead of about 475 (estimates). Planned for the first update |
 | 384 | the rest of the save work | smaller finds, not needed for the final version. Planned for the first update |
 | 386 | Anvil's extras | draft, English only. Overlaps with the shared systems in the other extras (364, 370, 371, 373 to 375): choose one version of each shared system before any of them is merged |
+| none | `team/anvil-chapters-2`, one number (`STRIP_UP_PX` 176 to 154) | at Anvil's machines the key strip lies on the hint line. Goes in with the next build, whichever comes first |
 | 364 | Planet 1's fun extras | planned for the first update |
 | 363 | names of the weather sounds | goes in with 351 |
 | 351 | `team/planet-weather` (each planet its own weather) | ready, planned for the first update. Changes the picture and frame rate on every planet and brings new shaders, so everything would have to be tested again |
 | 325 | `team/access`, `team/access-26` | playable for everyone: planned as the first update after the finish. About 300 files and three shaders, too much to test tonight |
-| none | `team/anvil-fun`, `team/anvil-night`, `team/base-wake`, `team/clean-marks`, `team/rime-long` | not handed in as finished |
+| none | `team/anvil-fun`, `team/anvil-night` (Anvil's third chapter, finished, not translated), `team/base-wake`, `team/clean-marks`, `team/rime-long` | not handed in as finished |
 | 328 | `team/faster-tests` | not tested as a whole set. Clash: `tools/check_exit.sh` |
 | 338 | `team/old-saves-log` | `docs/QA_LOG.md` only |
 
