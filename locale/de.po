@@ -575,31 +575,31 @@ msgstr "Noch keine Ballenpresse. Bring dein Brustfach zur Tonne."
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "Die Tonne nimmt jetzt nur noch Ballen. Drück [%s] und press einen für die Waage."
 
-#: fauna/fauna.gd:2673
+#: fauna/fauna.gd:2675
 msgid "E   pet %s"
 msgstr "E   %s streicheln"
 
-#: fauna/fauna.gd:2674
+#: fauna/fauna.gd:2676
 msgid "E   pet the cat"
 msgstr "E   die Katze streicheln"
 
-#: fauna/fauna.gd:2732
+#: fauna/fauna.gd:2734
 msgid "E   scatter crumbs for the birds"
 msgstr "E   Krümel für die Vögel streuen"
 
-#: fauna/fauna.gd:2780
+#: fauna/fauna.gd:2782
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Die Vögel finden dich jetzt ganz in Ordnung. Krümeltüte zu deiner Sammlung hinzugefügt."
 
-#: fauna/fauna.gd:2836
+#: fauna/fauna.gd:2838
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "Die Katze hat beschlossen, dass du zu ihr gehörst. Darf ich vorstellen: %s. Sie wohnt jetzt an dieser Basis."
 
-#: fauna/fauna.gd:3265 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3267 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Neue Sichtung: %s. Steht jetzt im Kodex."
 
-#: fauna/fauna.gd:3354 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3356 planet/planets/tidewell/sea_life.gd:1018
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto gemacht: %s. Es ist in deiner Sammlung."
 
@@ -785,7 +785,7 @@ msgstr "Repariere die Wendbrücke"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "Drück am Westende der Brücke {interact}."
 
-#: planet/bellford/bellford.gd:341 story/objectives.gd:4647
+#: planet/bellford/bellford.gd:341 story/objectives.gd:4658
 msgid "Find Parts in trash on the west bank."
 msgstr "Such am Westufer im Müll nach Teilen."
 
@@ -817,7 +817,7 @@ msgstr "An beiden Ufern liegen Raketenteile. Fang auf dieser Seite des Wend an."
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "Über die Brücke, Lumi. Dein Team kann die Ballen zurückbringen."
 
-#: planet/bellford/bellford.gd:361 story/objectives.gd:2844 systems/glim/glim_guide.gd:564
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2855 systems/glim/glim_guide.gd:564
 msgid "Let your crew lift heavy trash or buy Lift Strength II at the workbench."
 msgstr "Überlass schweren Müll deinem Team oder kauf Hebekraft II an der Werkbank."
 
@@ -2574,8 +2574,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "N"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4741
-#: story/objectives.gd:4813 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4752
+#: story/objectives.gd:4824 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "%d m"
 
@@ -3415,7 +3415,7 @@ msgstr "Werkbank"
 msgid "Locker"
 msgstr "Spind"
 
-#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1831
+#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1842
 #: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "Bot-Bucht"
@@ -3513,7 +3513,7 @@ msgstr "Neu: %s"
 msgid "New Lumi design: %s"
 msgstr "Neues Lumi-Design: %s"
 
-#: planet/sites/hub_purpose.gd:297 story/objectives.gd:1838 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:297 story/objectives.gd:1849 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "Säubere zuerst %d Hexfeld."
@@ -3675,7 +3675,7 @@ msgstr "ZUHAUSE"
 msgid "NEXT STOP"
 msgstr "NÄCHSTER HALT"
 
-#: planet/sites/orbit_sites.gd:426 story/objectives.gd:1736
+#: planet/sites/orbit_sites.gd:426 story/objectives.gd:1747
 msgid "Upgrade the rocket first"
 msgstr "Erst die Rakete aufrüsten"
 
@@ -4220,7 +4220,7 @@ msgstr "Leg eine Mischung fest, um zu starten."
 msgid "Waiting for cubes and Parts."
 msgstr "Wartet auf Würfel und Teile."
 
-#: robots/fabricator/bot_fabricator.gd:1057 story/objectives.gd:762
+#: robots/fabricator/bot_fabricator.gd:1057 story/objectives.gd:773
 msgid "Building."
 msgstr "Baut."
 
@@ -4322,7 +4322,7 @@ msgstr "Signal %d %%"
 msgid "No robots here yet."
 msgstr "Hier gibt es noch keine Roboter."
 
-#: robots/sphere/command_overlay.gd:224 story/objectives.gd:777 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:224 story/objectives.gd:788 data/objectives.json:objectives[bench2].text
 #: data/planets/anvil/route.json:objectives[anvil_bay].text data/planets/ochre/route.json:objectives[ochre_bay].text
 msgid "Build the Bot Bay"
 msgstr "Bau die Bot-Bucht"
@@ -4747,7 +4747,7 @@ msgstr "Ein Teilefinder ist schon bestellt."
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "Fertig in 1 Min. Räum so lange weiter auf."
 
-#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1712
+#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1723
 msgid "%s ready! Return to the Bot Bay to release it."
 msgstr "%s ist fertig! Schick den Roboter in der Bot-Bucht los."
 
@@ -5256,11 +5256,11 @@ msgstr "Oder putz weiter. Deine Teams gehen dorthin, wo noch Müll liegt."
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr "%s gilt vorerst als zu %d %% sauber. Für den Rest brauchst du %s von %s. Müll, den du räumst, zählt später trotzdem."
 
-#: story/goals.gd:116 story/objectives.gd:551
+#: story/goals.gd:116 story/objectives.gd:553
 msgid "Clean Verdance to %d%%"
 msgstr "Säubere Verdance zu %d %%"
 
-#: story/goals.gd:116 story/objectives.gd:1459
+#: story/goals.gd:116 story/objectives.gd:1470
 msgid "Clean %d%% of base areas"
 msgstr "Säubere %d %% der Basisgebiete"
 
@@ -5452,399 +5452,399 @@ msgstr "Bau an der Werkbank das Auftragsbrett. Dann gibt es mehr Aufträge."
 msgid "That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
 msgstr "In dem Müll da sind Teile für einen Funkturm. Ich führe dich [glitch]hei—[/glitch]"
 
-#: story/objectives.gd:429 story/objectives.gd:573 story/objectives.gd:614
-#: story/objectives.gd:655 systems/story_arc.gd:140
+#: story/objectives.gd:431 story/objectives.gd:575 story/objectives.gd:616
+#: story/objectives.gd:657 systems/story_arc.gd:140
 msgid "Fly to %s"
 msgstr "Flieg nach %s"
 
-#: story/objectives.gd:430 story/objectives.gd:761 story/objectives.gd:1674
+#: story/objectives.gd:432 story/objectives.gd:772 story/objectives.gd:1685
 #: story/world_parcels.gd:169 ui/bench_lists.gd:19 ui/globe_view.gd:335
 #: ui/locker_editors.gd:333 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "Rakete"
 
-#: story/objectives.gd:430 story/objectives.gd:587 story/world_parcels.gd:169
+#: story/objectives.gd:432 story/objectives.gd:589 story/world_parcels.gd:169
 #: tools/walk_opening_drive.gd:1218 ui/rocket_picker.gd:276
 msgid "Other planets"
 msgstr "Andere Planeten"
 
-#: story/objectives.gd:573 story/objectives.gd:840 story/objectives.gd:1772
-#: story/objectives.gd:4494 ui/ark_bridge.gd:186 ui/ark_bridge.gd:299
+#: story/objectives.gd:575 story/objectives.gd:851 story/objectives.gd:1783
+#: story/objectives.gd:4505 ui/ark_bridge.gd:186 ui/ark_bridge.gd:299
 msgid "Back to %s"
 msgstr "Zurück nach %s"
 
-#: story/objectives.gd:574 systems/glim/glim_guide.gd:195
+#: story/objectives.gd:576 systems/glim/glim_guide.gd:195
 msgid "We could fly to %s and start a crew there."
 msgstr "Wir könnten nach %s fliegen und dort ein Team aufstellen."
 
-#: story/objectives.gd:618 data/goals.json:goals[home_drive_7].text
+#: story/objectives.gd:620 data/goals.json:goals[home_drive_7].text
 msgid "Build the Homeward rocket"
 msgstr "Bau die Heimkehr-Rakete"
 
-#: story/objectives.gd:621 systems/story_arc.gd:139
+#: story/objectives.gd:623 systems/story_arc.gd:139
 msgid "Return to Landing Yard on Verdance"
 msgstr "Kehr zum Landehof auf Verdance zurück"
 
-#: story/objectives.gd:625 ui/rocket_picker.gd:267 ui/system_map.gd:871
+#: story/objectives.gd:627 ui/rocket_picker.gd:267 ui/system_map.gd:871
 #: ui/system_map.gd:886 data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr "Nach Hause starten"
 
-#: story/objectives.gd:628 data/goals.json:goals[home_last_seed].text
+#: story/objectives.gd:630 data/goals.json:goals[home_last_seed].text
 msgid "Plant the last seed"
 msgstr "Pflanz den letzten Samen"
 
-#: story/objectives.gd:647
+#: story/objectives.gd:649
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr "Säubere %d %% von %s (jetzt %d %%)"
 
-#: story/objectives.gd:648 systems/homeward.gd:261
+#: story/objectives.gd:650 systems/homeward.gd:261
 msgid "Restore %s to %d%% (%d%%)"
 msgstr "%s zu %d %% wiederherstellen (jetzt %d %%)"
 
-#: story/objectives.gd:727 story/objectives.gd:1821
+#: story/objectives.gd:738 story/objectives.gd:1832
 msgid "Wake %s"
 msgstr "Weck die Basis %s"
 
-#: story/objectives.gd:743 story/objectives.gd:754
+#: story/objectives.gd:754 story/objectives.gd:765
 msgid "Build a robot at the Bot Bay. Come back to release it."
 msgstr "Bau in der Bot-Bucht einen Roboter. Komm zurück, um ihn loszuschicken."
 
-#: story/objectives.gd:748
+#: story/objectives.gd:759
 msgid "Build the Bot Bay on the marked spot."
 msgstr "Bau die Bot-Bucht an der markierten Stelle."
 
-#: story/objectives.gd:750
+#: story/objectives.gd:761
 msgid "Find Parts in trash to build the Bot Bay."
 msgstr "Such im Müll nach Teilen für die Bot-Bucht."
 
-#: story/objectives.gd:752 story/objectives.gd:1038 story/objectives.gd:1789
+#: story/objectives.gd:763 story/objectives.gd:1049 story/objectives.gd:1800
 #: systems/glim/glim_guide.gd:263
 msgid "Carry bales to the scale by the bin for %s."
 msgstr "Trag Ballen zur Waage neben der Tonne. Das bringt %s."
 
-#: story/objectives.gd:769
+#: story/objectives.gd:780
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "Flieg nach %s. Öffne „Upgrades“ an der Werkbank."
 
-#: story/objectives.gd:805 systems/glim/glim_guide.gd:474 systems/glim/glim_guide.gd:791
+#: story/objectives.gd:816 systems/glim/glim_guide.gd:474 systems/glim/glim_guide.gd:791
 #: systems/glim/glim_guide.gd:984
 msgid "Add a Haul Bug here to carry the crew’s bales to the bin."
 msgstr "Bau hier einen Haul Bug. Er trägt die Ballen des Teams zur Tonne."
 
-#: story/objectives.gd:812
+#: story/objectives.gd:823
 msgid "Research is running. Help clear the next hex."
 msgstr "Die Forschung läuft. Hilf beim Säubern des nächsten Hexfelds."
 
-#: story/objectives.gd:834 ui/objective_card.gd:674 ui/objective_card.gd:890
+#: story/objectives.gd:845 ui/objective_card.gd:674 ui/objective_card.gd:890
 msgid "Reward: %s"
 msgstr "Belohnung: %s"
 
-#: story/objectives.gd:840 story/objectives.gd:4492
+#: story/objectives.gd:851 story/objectives.gd:4503
 msgid "Go to the rocket on the pad. Home is first on its list."
 msgstr "Geh zur Rakete auf der Startrampe. Zuhause steht ganz oben auf ihrer Liste."
 
-#: story/objectives.gd:885 story/vision_tvs.gd:472 tools/walk_visions.gd:61
+#: story/objectives.gd:896 story/vision_tvs.gd:472 tools/walk_visions.gd:61
 msgid "E   Tune in the old TV"
 msgstr "E   Alten Fernseher einstellen"
 
-#: story/objectives.gd:950
+#: story/objectives.gd:961
 msgid "Keepsake nearby: %s. %s"
 msgstr "Andenken in der Nähe: %s. %s"
 
-#: story/objectives.gd:995
+#: story/objectives.gd:1006
 msgid "Perfect! {interact} to pick up. Burn the rest for +%d cubes."
 msgstr "Perfekt! Mit {interact} aufheben. Verbrenn den Rest für +%d Würfel."
 
-#: story/objectives.gd:996
+#: story/objectives.gd:1007
 msgid "Pick up with {interact}. Carry the bale to the scale."
 msgstr "Mit {interact} aufheben. Trag den Ballen zur Waage."
 
-#: story/objectives.gd:998
+#: story/objectives.gd:1009
 msgid "Press {cube} on the check. One Perfect adds %d cubes after %d bales."
 msgstr "Beim Haken {cube} drücken. Ist ein Ballen perfekt, gibt’s %d Würfel extra nach %d Ballen."
 
-#: story/objectives.gd:1000
+#: story/objectives.gd:1011
 msgid "Perfect! {cube} to bale. Burn one more for +%d cubes."
 msgstr "Perfekt! Mit {cube} pressen. Verbrenn noch einen für +%d Würfel."
 
-#: story/objectives.gd:1002
+#: story/objectives.gd:1013
 msgid "Perfect! {cube} to bale. Burn the rest for +%d cubes."
 msgstr "Perfekt! Mit {cube} pressen. Verbrenn den Rest für +%d Würfel."
 
-#: story/objectives.gd:1019 ui/bench_kit.gd:196 ui/objective_card.gd:679
+#: story/objectives.gd:1030 ui/bench_kit.gd:196 ui/objective_card.gd:679
 #: ui/objective_card.gd:1170 ui/upgrade_card.gd:222
 msgid "need %s"
 msgstr "noch %s"
 
-#: story/objectives.gd:1037 story/objectives.gd:1098 story/objectives.gd:1135
-#: story/objectives.gd:1791 story/objectives.gd:4321 story/survey_route.gd:203
+#: story/objectives.gd:1048 story/objectives.gd:1109 story/objectives.gd:1146
+#: story/objectives.gd:1802 story/objectives.gd:4332 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:264 ui/objective_card.gd:565
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "Trag Ballen zur Waage neben der Tonne. Das bringt Würfel."
 
-#: story/objectives.gd:1050 data/chapters.json:verdance[first_crew].done
+#: story/objectives.gd:1061 data/chapters.json:verdance[first_crew].done
 msgid "Your crew can clean and burn bales without you."
 msgstr "Dein Team kann auch ohne dich aufräumen und Ballen verbrennen."
 
-#: story/objectives.gd:1059 story/objectives.gd:1188 story/objectives.gd:1257
-#: story/objectives.gd:4644 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:1070 story/objectives.gd:1199 story/objectives.gd:1268
+#: story/objectives.gd:4655 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can carry your bales too."
 msgstr "Ein Haul Bug aus der Bot-Bucht kann auch deine Ballen tragen."
 
-#: story/objectives.gd:1071 story/objectives.gd:1084 story/objectives.gd:1088
+#: story/objectives.gd:1082 story/objectives.gd:1095 story/objectives.gd:1099
 msgid "Carry bales to the scale while your crew cleans."
 msgstr "Trag Ballen zur Waage, während dein Team aufräumt."
 
-#: story/objectives.gd:1073 story/objectives.gd:1139 ui/objective_card.gd:466
+#: story/objectives.gd:1084 story/objectives.gd:1150 ui/objective_card.gd:466
 msgid "Clean new hexes for Parts. Burn bales for cubes."
 msgstr "Säubere neue Hexfelder für Teile. Verbrenn Ballen für Würfel."
 
-#: story/objectives.gd:1074 story/objectives.gd:1077 story/objectives.gd:1082
-#: story/objectives.gd:1100 story/objectives.gd:1139 story/objectives.gd:1225
-#: story/objectives.gd:4227 story/survey_route.gd:222 systems/glim/glim_guide.gd:248
+#: story/objectives.gd:1085 story/objectives.gd:1088 story/objectives.gd:1093
+#: story/objectives.gd:1111 story/objectives.gd:1150 story/objectives.gd:1236
+#: story/objectives.gd:4238 story/survey_route.gd:222 systems/glim/glim_guide.gd:248
 #: ui/objective_card.gd:467
 msgid "Clean new hexes for Parts."
 msgstr "Säubere neue Hexfelder für Teile."
 
-#: story/objectives.gd:1075 story/objectives.gd:1078 tools/audit_fabricator.gd:545
+#: story/objectives.gd:1086 story/objectives.gd:1089 tools/audit_fabricator.gd:545
 #: data/robots.json:types[haulbug].name
 msgid "Haul Bug"
 msgstr "Haul Bug"
 
-#: story/objectives.gd:1092
+#: story/objectives.gd:1103
 msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "In der Bot-Bucht kannst du jetzt einen zweiten Scoopie bauen."
 
-#: story/objectives.gd:1101 data/robots.json:types[scoopie].name
+#: story/objectives.gd:1112 data/robots.json:types[scoopie].name
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1137 story/objectives.gd:4225 systems/glim/glim_guide.gd:246
+#: story/objectives.gd:1148 story/objectives.gd:4236 systems/glim/glim_guide.gd:246
 msgid "Scoop up scrap metal for Parts."
 msgstr "Sammle Altmetall für Teile."
 
-#: story/objectives.gd:1137
+#: story/objectives.gd:1148
 msgid "Scoop metal for Parts. Burn bales for cubes."
 msgstr "Sammle Metall für Teile. Verbrenn Ballen für Würfel."
 
-#: story/objectives.gd:1169 story/objectives.gd:4633
+#: story/objectives.gd:1180 story/objectives.gd:4644
 msgid "Keep cleaning."
 msgstr "Mach weiter."
 
-#: story/objectives.gd:1178
+#: story/objectives.gd:1189
 msgid "The drive is covered. Help your crew clean the next hex."
 msgstr "Das Geld für den Antrieb reicht. Hilf deinem Team beim nächsten Hexfeld."
 
-#: story/objectives.gd:1192 story/objectives.gd:4645
+#: story/objectives.gd:1203 story/objectives.gd:4656
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "Bau in der Bot-Bucht von %s einen Scoopie."
 
-#: story/objectives.gd:1200
+#: story/objectives.gd:1211
 msgid "Upgrade every Scoopie to clean faster."
 msgstr "Rüste alle Scoopies auf, damit sie schneller aufräumen."
 
-#: story/objectives.gd:1200
+#: story/objectives.gd:1211
 msgid "Upgrade every Haul Bug for faster deliveries."
 msgstr "Rüste alle Haul Bugs auf, damit sie schneller liefern."
 
-#: story/objectives.gd:1203
+#: story/objectives.gd:1214
 msgid "Press bales at 90–100% full for more cubes."
 msgstr "Press Ballen bei 90–100 % Füllung, dann bringen sie mehr Würfel."
 
-#: story/objectives.gd:1226 story/survey_route.gd:203
+#: story/objectives.gd:1237 story/survey_route.gd:203
 msgid "Burn full bales to pay for the Orbital drive."
 msgstr "Verbrenn volle Ballen, um den Orbitalantrieb zu bezahlen."
 
-#: story/objectives.gd:1263
+#: story/objectives.gd:1274
 msgid "Build the Request Board at the workbench to earn cubes."
 msgstr "Bau an der Werkbank das Auftragsbrett und verdiene Würfel."
 
-#: story/objectives.gd:1268 systems/glim/glim_guide.gd:823
+#: story/objectives.gd:1279 systems/glim/glim_guide.gd:823
 msgid "Upgrade %s at the workbench while your crew cleans."
 msgstr "Verbessere „%s“ an der Werkbank, während dein Team aufräumt."
 
-#: story/objectives.gd:1277
+#: story/objectives.gd:1288
 msgid "Keep the drive fund. Earn a little more for Mk II."
 msgstr "Spar das Geld für den Antrieb. Verdiene noch etwas für Mk II."
 
-#: story/objectives.gd:1590 ui/research_node_card.gd:184 ui/research_panel.gd:202
+#: story/objectives.gd:1601 ui/research_node_card.gd:184 ui/research_panel.gd:202
 msgid "%s left"
 msgstr "noch %s"
 
-#: story/objectives.gd:1709 ui/bench_bots.gd:364
+#: story/objectives.gd:1720 ui/bench_bots.gd:364
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "Räum weiter auf. Komm zurück, wenn dein Roboter fertig ist."
 
-#: story/objectives.gd:1711 systems/camp/bot_bay.gd:344 ui/bench_bots.gd:369
+#: story/objectives.gd:1722 systems/camp/bot_bay.gd:344 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "%s losschicken"
 
-#: story/objectives.gd:1771 story/survey_route.gd:220 story/survey_route.gd:227
+#: story/objectives.gd:1782 story/survey_route.gd:220 story/survey_route.gd:227
 #: systems/glim/glim_guide.gd:766 ui/system_map.gd:945
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "Nächster Halt: %s. Wähl das Ziel an der Rakete."
 
-#: story/objectives.gd:1783 story/objectives.gd:1816
+#: story/objectives.gd:1794 story/objectives.gd:1827
 msgid "Save up for %s."
 msgstr "Spar für: %s."
 
-#: story/objectives.gd:1798
+#: story/objectives.gd:1809
 msgid "Clean the hex with the ruined outpost."
 msgstr "Säubere das Hexfeld mit dem verfallenen Außenposten."
 
-#: story/objectives.gd:1800 data/achievements.json:achievements[outpost_1].desc
+#: story/objectives.gd:1811 data/achievements.json:achievements[outpost_1].desc
 msgid "Repair a ruined outpost."
 msgstr "Repariere einen verfallenen Außenposten."
 
-#: story/objectives.gd:1801
+#: story/objectives.gd:1812
 msgid "Save up to repair the outpost."
 msgstr "Spar für die Reparatur des Außenpostens."
 
-#: story/objectives.gd:1803
+#: story/objectives.gd:1814
 msgid "Repair outpost"
 msgstr "Posten reparieren"
 
-#: story/objectives.gd:1818 ui/objective_card.gd:571 ui/telescope_panel.gd:46
+#: story/objectives.gd:1829 ui/objective_card.gd:571 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "%s bauen"
 
-#: story/objectives.gd:1829
+#: story/objectives.gd:1840
 msgid "Save up for a robot at this base."
 msgstr "Spar für einen Roboter an dieser Basis."
 
-#: story/objectives.gd:1836
+#: story/objectives.gd:1847
 msgid "Clean %d hexes near %s."
 msgstr "Säubere %d Hexfelder bei %s."
 
-#: story/objectives.gd:2104
+#: story/objectives.gd:2115
 msgid "Goal complete  ·  %s"
 msgstr "Ziel erreicht  ·  %s"
 
-#: story/objectives.gd:2240
+#: story/objectives.gd:2251
 msgid "Follow the amber marker."
 msgstr "Folge der gelben Markierung."
 
-#: story/objectives.gd:2247
+#: story/objectives.gd:2258
 msgid "Press %s and choose Show me the way."
 msgstr "Drücke %s und wähle „Zeig mir den Weg“."
 
-#: story/objectives.gd:2845 story/objectives.gd:4411 story/objectives.gd:4458
+#: story/objectives.gd:2856 story/objectives.gd:4422 story/objectives.gd:4469
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "Zu schwer. Kauf Hebekraft an der Werkbank."
 
-#: story/objectives.gd:3643
+#: story/objectives.gd:3654
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr "Die Windpumpe hat eine Ersatz-Hubspule. Dein Team kann hier weiterarbeiten."
 
-#: story/objectives.gd:3738
+#: story/objectives.gd:3749
 msgid "The way on opens at %d%% clean (%d%% now) and chapter %d of the story."
 msgstr "Der Weg weiter öffnet sich bei %d %% sauber (jetzt %d %%) und mit Kapitel %d der Geschichte."
 
-#: story/objectives.gd:3810
+#: story/objectives.gd:3821
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse montiert. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:3847 story/objectives.gd:4372 tools/walk_opening.gd:1399
+#: story/objectives.gd:3858 story/objectives.gd:4383 tools/walk_opening.gd:1399
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
-#: story/objectives.gd:4222
+#: story/objectives.gd:4233
 msgid "Scoop metal for Parts while the crew burns bales."
 msgstr "Sammle Metall für Teile, während dein Team Ballen verbrennt."
 
-#: story/objectives.gd:4327
+#: story/objectives.gd:4338
 msgid "Stack another bale or take this one to the scale."
 msgstr "Stapel noch einen Ballen oder trag diesen zur Waage."
 
-#: story/objectives.gd:4328 ui/settings_panel.gd:1276
+#: story/objectives.gd:4339 ui/settings_panel.gd:1276
 msgid "Carry your bale to the scale by the bin."
 msgstr "Trag deinen Ballen zur Waage neben der Tonne."
 
-#: story/objectives.gd:4343
+#: story/objectives.gd:4354
 msgid "Build the trash bin first. Its scale takes your bales."
 msgstr "Bau zuerst die Mülltonne. Ihre Waage nimmt deine Ballen an."
 
-#: story/objectives.gd:4345
+#: story/objectives.gd:4356
 msgid "Carry your bale onto the outpost scale."
 msgstr "Trag deinen Ballen auf die Waage am Außenposten."
 
-#: story/objectives.gd:4347 tools/walk_travel.gd:492
+#: story/objectives.gd:4358 tools/walk_travel.gd:492
 msgid "Carry your bale to the scale by this base's bin."
 msgstr "Trag deinen Ballen zur Waage neben der Tonne dieser Basis."
 
-#: story/objectives.gd:4350 story/objectives.gd:4426
+#: story/objectives.gd:4361 story/objectives.gd:4437
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "Trag deinen Ballen weiter nach %s. Dort gibt es eine Waage."
 
-#: story/objectives.gd:4351
+#: story/objectives.gd:4362
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "Trag deinen Ballen nach Hause: Die Waage steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:4373
+#: story/objectives.gd:4384
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "Dein Brustfach ist voll. Bau die Mülltonne, um es zu leeren."
 
-#: story/objectives.gd:4374
+#: story/objectives.gd:4385
 msgid "Your chest is full. Bring it to the bin."
 msgstr "Dein Brustfach ist voll. Bring es zur Tonne."
 
-#: story/objectives.gd:4410 story/objectives.gd:4444 story/objectives.gd:4457
+#: story/objectives.gd:4421 story/objectives.gd:4455 story/objectives.gd:4468
 msgid "Build the workbench on its marked spot first."
 msgstr "Bau zuerst die Werkbank an der markierten Stelle."
 
-#: story/objectives.gd:4422
+#: story/objectives.gd:4433
 msgid "Your chest is full. %s has a bin too."
 msgstr "Dein Brustfach ist voll. %s hat auch eine Tonne."
 
-#: story/objectives.gd:4430
+#: story/objectives.gd:4441
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "Brustfach voll. Folge der gelben Markierung zur Tonne dieser Basis."
 
-#: story/objectives.gd:4430
+#: story/objectives.gd:4441
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Dein Brustfach ist voll. Ab nach Hause: Die Tonne steht unter der hohen Rauchsäule."
 
-#: story/objectives.gd:4483 ui/list_detail.gd:1182 ui/objective_card.gd:563
+#: story/objectives.gd:4494 ui/list_detail.gd:1182 ui/objective_card.gd:563
 #: ui/objective_card.gd:967
 msgid "Scoop electronics and metal to find Parts."
 msgstr "Sammle Elektronik und Metall, um Teile zu finden."
 
-#: story/objectives.gd:4495
+#: story/objectives.gd:4506
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "Folge der gelben Markierung nach Hause zur hohen Rauchsäule."
 
-#: story/objectives.gd:4503
+#: story/objectives.gd:4514
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "Hier gibt es nichts aufzuheben. Lauf dorthin, wo mehr Müll liegt."
 
-#: story/objectives.gd:4589
+#: story/objectives.gd:4600
 msgid "Fly to Garden Row"
 msgstr "Zur Gartenzeile fliegen"
 
-#: story/objectives.gd:4590
+#: story/objectives.gd:4601
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "Flieg mit deiner Rakete zur Gartenzeile. In der Windpumpe steckt eine Ersatz-Hubspule."
 
-#: story/objectives.gd:4600
+#: story/objectives.gd:4611
 msgid "Clean here or fly to %s to wake another base."
 msgstr "Räum hier auf oder flieg nach %s und weck eine weitere Basis."
 
-#: story/objectives.gd:4763
+#: story/objectives.gd:4774
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "Folge dem goldenen Licht. Ziel: %s. Die anderen Lichter sind kein Muss."
 
-#: story/objectives.gd:4802
+#: story/objectives.gd:4813
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "Die Hälfte ist geschafft, Lumi. Dein Team hat zu Hause eine Ladung verbrannt."
 
-#: story/objectives.gd:4806
+#: story/objectives.gd:4817
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Die Hälfte ist geschafft, Lumi. Ich kann dich noch hören."
 
-#: story/objectives.gd:4812 ui/rocket_picker.gd:198
+#: story/objectives.gd:4823 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -18132,43 +18132,43 @@ msgstr "Eine Maschine, die weitere Roboter für deine Basen baut. Wähl die Misc
 
 #: data/fauna.json:species[hedgehog].name
 msgid "Hedgehog"
-msgstr ""
+msgstr "Igel"
 
 #: data/fauna.json:species[hedgehog].codex.hint
 msgid "Where: gardens and verges after dark, once a patch is planted."
-msgstr ""
+msgstr "Wo: Gärten und Wegränder nach Einbruch der Dunkelheit, sobald ein Stück bepflanzt ist."
 
 #: data/fauna.json:species[hedgehog].codex.desc
 msgid "Out at dusk and busy until dawn, nose down, turning over every leaf. It rolls up when Lumi comes too close. Give it a moment and the nose comes out first."
-msgstr ""
+msgstr "In der Dämmerung kommt er heraus und ist bis zum Morgen beschäftigt, Nase am Boden, und dreht jedes Blatt um. Kommt Lumi zu nah, rollt er sich ein. Lass ihm einen Moment, dann kommt zuerst die Nase wieder heraus."
 
 #: data/fauna.json:species[hedgehog].photo.name
 msgid "Photo: Hedgehog"
-msgstr ""
+msgstr "Foto: Igel"
 
 #: data/fauna.json:species[hedgehog].photo.desc
 msgid "It had just decided Lumi wasn't a badger."
-msgstr ""
+msgstr "Er hatte gerade beschlossen, dass Lumi kein Dachs ist."
 
 #: data/fauna.json:species[tawny_owl].name
 msgid "Tawny Owl"
-msgstr ""
+msgstr "Waldkauz"
 
 #: data/fauna.json:species[tawny_owl].codex.hint
 msgid "Where: lamp posts, roofs and trees at night, over growing ground."
-msgstr ""
+msgstr "Wo: nachts auf Laternen, Dächern und Bäumen, über wachsendem Boden."
 
 #: data/fauna.json:species[tawny_owl].codex.desc
 msgid "Look up at the lamp posts. It sits as still as part of the post, then drops off and glides to the next one without a sound. By day there's no finding it."
-msgstr ""
+msgstr "Schau hinauf zu den Laternen. Er sitzt so still, als gehörte er zum Pfahl, lässt sich dann fallen und gleitet lautlos zum nächsten. Bei Tag ist er nicht zu finden."
 
 #: data/fauna.json:species[tawny_owl].photo.name
 msgid "Photo: Tawny Owl"
-msgstr ""
+msgstr "Foto: Waldkauz"
 
 #: data/fauna.json:species[tawny_owl].photo.desc
 msgid "It turned its head to look at the lens. Only the head."
-msgstr ""
+msgstr "Er drehte den Kopf zur Linse. Nur den Kopf."
 
 #: data/frontiers.json:kinds[dust_flats].tagline
 msgid "Sand dunes, half-buried wrecks and a dead solar farm."
@@ -31220,103 +31220,103 @@ msgstr "Ochre ist sauber. Die Quelle fließt quer durch die Grube."
 
 #: data/planets/ochre/fauna.json:species[jerboa].name
 msgid "Jerboa"
-msgstr ""
+msgstr "Springmaus"
 
 #: data/planets/ochre/fauna.json:species[jerboa].codex.hint
 msgid "Where: Clean ground on Ochre, at night."
-msgstr ""
+msgstr "Wo: sauberer Boden auf Ochre, nachts."
 
 #: data/planets/ochre/fauna.json:species[jerboa].codex.desc
 msgid "By day it is asleep in a hole with the door shut. After dark it comes out on legs far too long for it and crosses the old haul roads in leaps, steering with its tail."
-msgstr ""
+msgstr "Tagsüber schläft sie in einem Loch und hat die Tür zugemacht. Nach Einbruch der Dunkelheit kommt sie auf viel zu langen Beinen heraus, überquert die alten Transportwege in Sprüngen und steuert mit dem Schwanz."
 
 #: data/planets/ochre/fauna.json:species[jerboa].photo.name
 msgid "Photo: Jerboa"
-msgstr ""
+msgstr "Foto: Springmaus"
 
 #: data/planets/ochre/fauna.json:species[jerboa].photo.desc
 msgid "It sat still for one second. Most of that second is in the picture."
-msgstr ""
+msgstr "Sie saß eine Sekunde lang still. Das meiste dieser Sekunde ist auf dem Bild."
 
 #: data/planets/ochre/fauna.json:species[sandgrouse].name
 msgid "Sandgrouse"
-msgstr ""
+msgstr "Flughuhn"
 
 #: data/planets/ochre/fauna.json:species[sandgrouse].codex.hint
 msgid "Where: Grassy ground on Ochre. Look at the sand, not the sky."
-msgstr ""
+msgstr "Wo: grasbewachsener Boden auf Ochre. Schau auf den Sand, nicht in den Himmel."
 
 #: data/planets/ochre/fauna.json:species[sandgrouse].codex.desc
 msgid "A covey can sit in the open and you will not see it until it runs. Come closer and they all go up at once, land together a short way off, and turn back into sand."
-msgstr ""
+msgstr "Ein ganzer Trupp kann offen dasitzen, und du siehst ihn erst, wenn er losläuft. Geh näher heran, und alle fliegen auf einmal auf, landen ein Stück weiter zusammen und werden wieder zu Sand."
 
 #: data/planets/ochre/fauna.json:species[sandgrouse].photo.name
 msgid "Photo: Sandgrouse"
-msgstr ""
+msgstr "Foto: Flughuhn"
 
 #: data/planets/ochre/fauna.json:species[sandgrouse].photo.desc
 msgid "There are more birds in this picture than you think."
-msgstr ""
+msgstr "Auf diesem Bild sind mehr Vögel, als du denkst."
 
 #: data/planets/ochre/fauna.json:species[tortoise].name
 msgid "Desert Tortoise"
-msgstr ""
+msgstr "Wüstenschildkröte"
 
 #: data/planets/ochre/fauna.json:species[tortoise].codex.hint
 msgid "Where: Grassy ground on Ochre, by day."
-msgstr ""
+msgstr "Wo: grasbewachsener Boden auf Ochre, tagsüber."
 
 #: data/planets/ochre/fauna.json:species[tortoise].codex.desc
 msgid "Older than the mine. It walked round the pit for all the years the diggers ran, and now it is walking back. If Lumi comes too close it pulls in its head and waits. It is good at waiting."
-msgstr ""
+msgstr "Älter als die Mine. All die Jahre, in denen die Bagger liefen, ging sie um die Grube herum, und jetzt geht sie zurück. Kommt Lumi zu nah, zieht sie den Kopf ein und wartet. Warten kann sie gut."
 
 #: data/planets/ochre/fauna.json:species[tortoise].photo.name
 msgid "Photo: Desert Tortoise"
-msgstr ""
+msgstr "Foto: Wüstenschildkröte"
 
 #: data/planets/ochre/fauna.json:species[tortoise].photo.desc
 msgid "It was crossing the road when the picture was taken. It still is."
-msgstr ""
+msgstr "Als das Bild entstand, überquerte sie gerade die Straße. Sie tut es noch."
 
 #: data/planets/ochre/fauna.json:species[gazelle].name
 msgid "Dune Gazelle"
-msgstr ""
+msgstr "Dünengazelle"
 
 #: data/planets/ochre/fauna.json:species[gazelle].codex.hint
 msgid "Where: Blooming ground on Ochre. They lie down when the suns are high."
-msgstr ""
+msgstr "Wo: blühender Boden auf Ochre. Wenn die Sonnen hoch stehen, legen sie sich hin."
 
 #: data/planets/ochre/fauna.json:species[gazelle].codex.desc
 msgid "Small, quick and never alone. The herd rests through the worst of the heat while one stays up to keep watch, then grazes from late afternoon into the night. They get their water from the leaves."
-msgstr ""
+msgstr "Klein, schnell und nie allein. Die Herde ruht während der größten Hitze, während eine auf den Beinen bleibt und Wache hält, und grast dann vom späten Nachmittag bis in die Nacht. Ihr Wasser holen sie sich aus den Blättern."
 
 #: data/planets/ochre/fauna.json:species[gazelle].photo.name
 msgid "Photo: Dune Gazelle"
-msgstr ""
+msgstr "Foto: Dünengazelle"
 
 #: data/planets/ochre/fauna.json:species[gazelle].photo.desc
 msgid "The herd never saw the camera. The one on watch did."
-msgstr ""
+msgstr "Die Herde hat die Kamera nie bemerkt. Die Wache schon."
 
 #: data/planets/ochre/fauna.json:species[kite].name
 msgid "Black Kite"
-msgstr ""
+msgstr "Schwarzmilan"
 
 #: data/planets/ochre/fauna.json:species[kite].codex.hint
 msgid "Where: High over Ochre's green ground by day, once a fifth of the planet is clean."
-msgstr ""
+msgstr "Wo: tagsüber hoch über dem grünen Boden von Ochre, sobald ein Fünftel des Planeten sauber ist."
 
 #: data/planets/ochre/fauna.json:species[kite].codex.desc
 msgid "A pair that rides the hot air rising off the pits, round and round, with hardly a wingbeat. They came back when there was something alive down here worth watching."
-msgstr ""
+msgstr "Ein Paar, das auf der heißen Luft über den Gruben kreist, Runde um Runde, fast ohne Flügelschlag. Sie kamen zurück, als es hier unten wieder etwas Lebendiges zu beobachten gab."
 
 #: data/planets/ochre/fauna.json:species[kite].photo.name
 msgid "Photo: Black Kite"
-msgstr ""
+msgstr "Foto: Schwarzmilan"
 
 #: data/planets/ochre/fauna.json:species[kite].photo.desc
 msgid "The forked tail is the steering. The air does the rest."
-msgstr ""
+msgstr "Der gegabelte Schwanz steuert. Den Rest macht die Luft."
 
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
@@ -32632,83 +32632,83 @@ msgstr "Rime wird wärmer, und der Weg nach Anvil ist frei."
 
 #: data/planets/rime/fauna.json:species[snow_hare].name
 msgid "Snow Hare"
-msgstr ""
+msgstr "Schneehase"
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.hint
 msgid "Where: Clean snow on Rime, soon after the junk is gone. Day and night."
-msgstr ""
+msgstr "Wo: sauberer Schnee auf Rime, bald nachdem der Müll weg ist. Tag und Nacht."
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.desc
 msgid "White all year, with black tips on its ears. The group feeds with its backs to the wind until one sits up to look. If that one runs, they all run."
-msgstr ""
+msgstr "Das ganze Jahr weiß, mit schwarzen Ohrspitzen. Die Gruppe frisst mit dem Rücken zum Wind, bis eine sich aufrichtet und schaut. Läuft die eine, laufen alle."
 
 #: data/planets/rime/fauna.json:species[snow_hare].photo.name
 msgid "Photo: Snow Hare"
-msgstr ""
+msgstr "Foto: Schneehase"
 
 #: data/planets/rime/fauna.json:species[snow_hare].photo.desc
 msgid "It sat up to see what the click was, and three others sat up to see what it saw."
-msgstr ""
+msgstr "Er richtete sich auf, um zu sehen, was da geklickt hatte, und drei andere richteten sich auf, um zu sehen, was er sah."
 
 #: data/planets/rime/fauna.json:species[ptarmigan].name
 msgid "Ptarmigan"
-msgstr ""
+msgstr "Schneehuhn"
 
 #: data/planets/rime/fauna.json:species[ptarmigan].codex.hint
 msgid "Where: Growing ground on Rime. At night, asleep in the snow."
-msgstr ""
+msgstr "Wo: wachsender Boden auf Rime. Nachts schlafend im Schnee."
 
 #: data/planets/rime/fauna.json:species[ptarmigan].codex.desc
 msgid "A snow grouse with feathers down to its toes. It trusts its colour until the last moment, then the whole covey bursts out of the snow at once. At night it fluffs up into a ball and sleeps where it sits."
-msgstr ""
+msgstr "Ein Schneehuhn mit Federn bis zu den Zehen. Es vertraut bis zuletzt auf seine Farbe, dann bricht der ganze Trupp auf einmal aus dem Schnee. Nachts plustert es sich zur Kugel auf und schläft, wo es sitzt."
 
 #: data/planets/rime/fauna.json:species[ptarmigan].photo.name
 msgid "Photo: Ptarmigan"
-msgstr ""
+msgstr "Foto: Schneehuhn"
 
 #: data/planets/rime/fauna.json:species[ptarmigan].photo.desc
 msgid "You counted three birds in the frame. The picture shows five."
-msgstr ""
+msgstr "Du hast drei Vögel im Bild gezählt. Das Foto zeigt fünf."
 
 #: data/planets/rime/fauna.json:species[penguin].name
 msgid "Penguin"
-msgstr ""
+msgstr "Pinguin"
 
 #: data/planets/rime/fauna.json:species[penguin].codex.hint
 msgid "Where: Wide clean land on Rime. After dark, near warm springs and base yards."
-msgstr ""
+msgstr "Wo: weites sauberes Land auf Rime. Nachts in der Nähe warmer Quellen und der Höfe der Basen."
 
 #: data/planets/rime/fauna.json:species[penguin].codex.desc
 msgid "They walk in file, and when walking is too slow they lie down and slide. At night the colony packs together near something warm, the grey chicks in the middle, and everyone takes a turn on the cold side."
-msgstr ""
+msgstr "Sie gehen im Gänsemarsch, und wenn Gehen zu langsam ist, legen sie sich hin und rutschen. Nachts drängt sich die Kolonie an etwas Warmem zusammen, die grauen Küken in der Mitte, und jeder steht mal auf der kalten Seite."
 
 #: data/planets/rime/fauna.json:species[penguin].photo.name
 msgid "Photo: Penguin"
-msgstr ""
+msgstr "Foto: Pinguin"
 
 #: data/planets/rime/fauna.json:species[penguin].photo.desc
 msgid "The one at the front stopped to look at Lumi. The ones behind did not notice in time."
-msgstr ""
+msgstr "Der vorderste blieb stehen, um Lumi anzusehen. Die dahinter merkten es nicht rechtzeitig."
 
 #: data/planets/rime/fauna.json:species[reindeer].name
 msgid "Reindeer"
-msgstr ""
+msgstr "Rentier"
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.hint
 msgid "Where: Wide restored ground on Rime. Lying down together at night."
-msgstr ""
+msgstr "Wo: weites wiederhergestelltes Land auf Rime. Nachts liegen sie beisammen."
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.desc
 msgid "Small, round and thickly furred, with hooves as broad as snowshoes. They scrape the snow away with a forefoot to reach the moss below, and the herd lies down close together when it gets dark."
-msgstr ""
+msgstr "Klein, rund und dick bepelzt, mit Hufen so breit wie Schneeschuhe. Mit dem Vorderhuf scharren sie den Schnee weg, um an das Moos darunter zu kommen, und wenn es dunkel wird, legt sich die Herde dicht zusammen."
 
 #: data/planets/rime/fauna.json:species[reindeer].photo.name
 msgid "Photo: Reindeer"
-msgstr ""
+msgstr "Foto: Rentier"
 
 #: data/planets/rime/fauna.json:species[reindeer].photo.desc
 msgid "It dug a neat hole in the snow, ate, and moved on. Another one is already using the hole."
-msgstr ""
+msgstr "Es scharrte ein ordentliches Loch in den Schnee, fraß und zog weiter. Ein anderes benutzt das Loch schon."
 
 #: data/planets/rime/finds.json:set.title
 msgid "To the hut, and whoever finds it"
@@ -34280,263 +34280,263 @@ msgstr "Die Flut kam sauber herein, und das Riff leuchtete auf."
 
 #: data/planets/tidewell/fauna.json:species[hooded_gull].name
 msgid "Black-headed Gull"
-msgstr ""
+msgstr "Lachmöwe"
 
 #: data/planets/tidewell/fauna.json:species[hooded_gull].codex.hint
 msgid "Where: Any clean ground on Tidewell. It is the first bird back."
-msgstr ""
+msgstr "Wo: jeder saubere Boden auf Tidewell. Sie ist der erste Vogel, der zurückkommt."
 
 #: data/planets/tidewell/fauna.json:species[hooded_gull].codex.desc
 msgid "Smaller and tidier than its cousins, with a dark brown hood in summer. The hood is a habit of the season. By autumn all that is left is a spot behind each eye, as if it were still listening for something. Where the trash goes, it arrives the same day."
-msgstr ""
+msgstr "Kleiner und ordentlicher als ihre Verwandten, im Sommer mit dunkelbrauner Kapuze. Die Kapuze ist eine Laune der Jahreszeit. Im Herbst bleibt nur ein Fleck hinter jedem Auge, als würde sie noch auf etwas horchen. Wo der Müll verschwindet, ist sie noch am selben Tag da."
 
 #: data/planets/tidewell/fauna.json:species[hooded_gull].photo.name
 msgid "Photo: Black-headed Gull"
-msgstr ""
+msgstr "Foto: Lachmöwe"
 
 #: data/planets/tidewell/fauna.json:species[hooded_gull].photo.desc
 msgid "It walked up to the lens, looked in, and walked away again."
-msgstr ""
+msgstr "Sie ging zur Linse, schaute hinein und ging wieder weg."
 
 #: data/planets/tidewell/fauna.json:species[quay_sparrow].name
 msgid "Quay Sparrow"
-msgstr ""
+msgstr "Kaispatz"
 
 #: data/planets/tidewell/fauna.json:species[quay_sparrow].codex.hint
 msgid "Where: Clean ground on Tidewell by day, close to the houses."
-msgstr ""
+msgstr "Wo: tagsüber auf sauberem Boden auf Tidewell, nah bei den Häusern."
 
 #: data/planets/tidewell/fauna.json:species[quay_sparrow].codex.desc
 msgid "Blown over from somewhere with the last ships, and it never asked for a passage back. It bathes in dust, because fresh water is dear on an island. Always in company, always in the middle of a conversation."
-msgstr ""
+msgstr "Mit den letzten Schiffen von irgendwoher herübergeweht, und nach einer Rückfahrt hat er nie gefragt. Er badet im Staub, denn Süßwasser ist auf einer Insel kostbar. Immer in Gesellschaft, immer mitten im Gespräch."
 
 #: data/planets/tidewell/fauna.json:species[quay_sparrow].photo.name
 msgid "Photo: Quay Sparrow"
-msgstr ""
+msgstr "Foto: Kaispatz"
 
 #: data/planets/tidewell/fauna.json:species[quay_sparrow].photo.desc
 msgid "Six of them in one puddle of sand. All six were cross about it."
-msgstr ""
+msgstr "Sechs Stück in einer einzigen Sandpfütze. Alle sechs waren deswegen sauer."
 
 #: data/planets/tidewell/fauna.json:species[oystercatcher].name
 msgid "Oystercatcher"
-msgstr ""
+msgstr "Austernfischer"
 
 #: data/planets/tidewell/fauna.json:species[oystercatcher].codex.hint
 msgid "Where: Clean ground on Tidewell, day or night. They come in pairs."
-msgstr ""
+msgstr "Wo: sauberer Boden auf Tidewell, Tag und Nacht. Sie kommen zu zweit."
 
 #: data/planets/tidewell/fauna.json:species[oystercatcher].codex.desc
 msgid "Black and white, with a bill like a carrot. A pair keeps the same few metres of shore for twenty years and shouts at anybody who crosses them. When these two moved out, there was no shore left to shout about."
-msgstr ""
+msgstr "Schwarz und weiß, mit einem Schnabel wie eine Karotte. Ein Paar behält zwanzig Jahre lang dieselben paar Meter Ufer und schreit jeden an, der sie betritt. Als diese beiden auszogen, gab es kein Ufer mehr, um das man schreien konnte."
 
 #: data/planets/tidewell/fauna.json:species[oystercatcher].photo.name
 msgid "Photo: Oystercatcher"
-msgstr ""
+msgstr "Foto: Austernfischer"
 
 #: data/planets/tidewell/fauna.json:species[oystercatcher].photo.desc
 msgid "The one on the left is standing on one leg. The other leg is fine."
-msgstr ""
+msgstr "Der linke steht auf einem Bein. Dem anderen Bein fehlt nichts."
 
 #: data/planets/tidewell/fauna.json:species[salt_lizard].name
 msgid "Saltpan Lizard"
-msgstr ""
+msgstr "Salinenechse"
 
 #: data/planets/tidewell/fauna.json:species[salt_lizard].codex.hint
 msgid "Where: Warm, clean ground on Tidewell where something grows, by day."
-msgstr ""
+msgstr "Wo: tagsüber auf warmem, sauberem Boden auf Tidewell, wo etwas wächst."
 
 #: data/planets/tidewell/fauna.json:species[salt_lizard].codex.desc
 msgid "It drinks fog. In the morning it stands still with its head down until the drops run along its scales into its mouth. The rest of the day it lies about on warm ground and gets out of the way at the last moment."
-msgstr ""
+msgstr "Sie trinkt Nebel. Morgens steht sie mit gesenktem Kopf still, bis ihr die Tropfen an den Schuppen entlang ins Maul laufen. Den Rest des Tages liegt sie auf warmem Boden herum und weicht im letzten Moment aus."
 
 #: data/planets/tidewell/fauna.json:species[salt_lizard].photo.name
 msgid "Photo: Saltpan Lizard"
-msgstr ""
+msgstr "Foto: Salinenechse"
 
 #: data/planets/tidewell/fauna.json:species[salt_lizard].photo.desc
 msgid "Four tries. In three of them there is only a tail."
-msgstr ""
+msgstr "Vier Versuche. Auf dreien ist nur ein Schwanz zu sehen."
 
 #: data/planets/tidewell/fauna.json:species[cormorant].name
 msgid "Cormorant"
-msgstr ""
+msgstr "Kormoran"
 
 #: data/planets/tidewell/fauna.json:species[cormorant].codex.hint
 msgid "Where: High up on Tidewell's posts and roofs, drying its wings."
-msgstr ""
+msgstr "Wo: hoch oben auf den Pfählen und Dächern von Tidewell, beim Trocknen der Flügel."
 
 #: data/planets/tidewell/fauna.json:species[cormorant].codex.desc
 msgid "Its feathers soak up water, which makes it an excellent diver and a very wet bird. So after each trip it stands on a post with both wings hung out, like washing. It holds the pose as long as it takes and does not care who looks."
-msgstr ""
+msgstr "Seine Federn saugen sich voll Wasser, was ihn zu einem hervorragenden Taucher und einem sehr nassen Vogel macht. Nach jedem Ausflug steht er deshalb auf einem Pfahl und hängt beide Flügel aus wie Wäsche. Er hält die Pose, solange es dauert, und es ist ihm egal, wer zuschaut."
 
 #: data/planets/tidewell/fauna.json:species[cormorant].photo.name
 msgid "Photo: Cormorant"
-msgstr ""
+msgstr "Foto: Kormoran"
 
 #: data/planets/tidewell/fauna.json:species[cormorant].photo.desc
 msgid "It held perfectly still for the picture. It was going to do that anyway."
-msgstr ""
+msgstr "Er hielt für das Bild vollkommen still. Das hatte er sowieso vor."
 
 #: data/planets/tidewell/fauna.json:species[pelican].name
 msgid "Pelican"
-msgstr ""
+msgstr "Pelikan"
 
 #: data/planets/tidewell/fauna.json:species[pelican].codex.hint
 msgid "Where: Green ground on Tidewell. In a row, low over the sea."
-msgstr ""
+msgstr "Wo: grüner Boden auf Tidewell. In einer Reihe, dicht über dem Meer."
 
 #: data/planets/tidewell/fauna.json:species[pelican].codex.desc
 msgid "It looks like a bird that somebody drew from memory, until it flies. Then a whole line of them glides a hand's width above the waves without a single wingbeat, each in the slipstream of the one in front. They take turns at the front."
-msgstr ""
+msgstr "Er sieht aus wie ein Vogel, den jemand aus dem Gedächtnis gezeichnet hat, bis er fliegt. Dann gleitet eine ganze Reihe eine Handbreit über den Wellen dahin, ohne einen Flügelschlag, jeder im Windschatten des vorderen. Vorne wechseln sie sich ab."
 
 #: data/planets/tidewell/fauna.json:species[pelican].photo.name
 msgid "Photo: Pelican"
-msgstr ""
+msgstr "Foto: Pelikan"
 
 #: data/planets/tidewell/fauna.json:species[pelican].photo.desc
 msgid "It yawned. You can see all the way down."
-msgstr ""
+msgstr "Er hat gegähnt. Man kann bis ganz nach unten sehen."
 
 #: data/planets/tidewell/fauna.json:species[flamingo].name
 msgid "Flamingo"
-msgstr ""
+msgstr "Flamingo"
 
 #: data/planets/tidewell/fauna.json:species[flamingo].codex.hint
 msgid "Where: Growing ground on Tidewell, once a fifth of the planet is clean."
-msgstr ""
+msgstr "Wo: wachsender Boden auf Tidewell, sobald ein Fünftel des Planeten sauber ist."
 
 #: data/planets/tidewell/fauna.json:species[flamingo].codex.desc
 msgid "They came for the salt pans. In the brine lives a tiny red shrimp, and the pink of the feathers is nothing else. The young are grey and take three years of dinners to get there. They eat upside down and sleep on one leg, and nobody has told them that this is unusual."
-msgstr ""
+msgstr "Sie kamen wegen der Salzgärten. In der Lauge lebt ein winziger roter Krebs, und das Rosa der Federn ist nichts anderes. Die Jungen sind grau und brauchen drei Jahre voller Mahlzeiten bis dahin. Sie fressen kopfüber und schlafen auf einem Bein, und niemand hat ihnen gesagt, dass das ungewöhnlich ist."
 
 #: data/planets/tidewell/fauna.json:species[flamingo].photo.name
 msgid "Photo: Flamingo"
-msgstr ""
+msgstr "Foto: Flamingo"
 
 #: data/planets/tidewell/fauna.json:species[flamingo].photo.desc
 msgid "The one with its head down did not know about the picture. The others did."
-msgstr ""
+msgstr "Der mit dem Kopf unten wusste nichts von dem Bild. Die anderen schon."
 
 #: data/planets/tidewell/fauna.json:species[shore_crab].name
 msgid "Shore Crab"
-msgstr ""
+msgstr "Strandkrabbe"
 
 #: data/planets/tidewell/fauna.json:species[shore_crab].codex.hint
 msgid "Where: At the edge of the water on Tidewell, day or night."
-msgstr ""
+msgstr "Wo: am Rand des Wassers auf Tidewell, Tag und Nacht."
 
 #: data/planets/tidewell/fauna.json:species[shore_crab].codex.desc
 msgid "It walks sideways because its knees bend that way, and it will not discuss it. When something big comes near it lifts both claws. When that does not help, it leaves, also sideways."
-msgstr ""
+msgstr "Sie geht seitwärts, weil sich ihre Knie so biegen, und sie will nicht darüber reden. Kommt etwas Großes näher, hebt sie beide Scheren. Hilft das nicht, geht sie, ebenfalls seitwärts."
 
 #: data/planets/tidewell/fauna.json:species[shore_crab].photo.name
 msgid "Photo: Shore Crab"
-msgstr ""
+msgstr "Foto: Strandkrabbe"
 
 #: data/planets/tidewell/fauna.json:species[shore_crab].photo.desc
 msgid "It threatened the camera with both claws. The camera is much bigger."
-msgstr ""
+msgstr "Sie drohte der Kamera mit beiden Scheren. Die Kamera ist viel größer."
 
 #: data/planets/tidewell/fauna.json:species[reef_fish].name
 msgid "Reef Fish"
-msgstr ""
+msgstr "Riffisch"
 
 #: data/planets/tidewell/fauna.json:species[reef_fish].codex.hint
 msgid "Where: Off a clean shore on Tidewell, just under the surface."
-msgstr ""
+msgstr "Wo: vor einem sauberen Ufer auf Tidewell, dicht unter der Oberfläche."
 
 #: data/planets/tidewell/fauna.json:species[reef_fish].codex.desc
 msgid "No bigger than a hand, striped, and never alone. The school has no leader. Every fish minds the two or three beside it, and that is enough for forty of them to turn like one. They were the first to believe that the water was clean."
-msgstr ""
+msgstr "Nicht größer als eine Hand, gestreift und nie allein. Der Schwarm hat keinen Anführer. Jeder Fisch achtet auf die zwei oder drei neben sich, und das reicht, damit vierzig sich drehen wie einer. Sie waren die Ersten, die glaubten, dass das Wasser sauber ist."
 
 #: data/planets/tidewell/fauna.json:species[reef_fish].photo.name
 msgid "Photo: Reef Fish"
-msgstr ""
+msgstr "Foto: Riffisch"
 
 #: data/planets/tidewell/fauna.json:species[reef_fish].photo.desc
 msgid "There were nine in the picture. There were nine."
-msgstr ""
+msgstr "Auf dem Bild waren neun. Es waren neun."
 
 #: data/planets/tidewell/fauna.json:species[sea_turtle].name
 msgid "Sea Turtle"
-msgstr ""
+msgstr "Meeresschildkröte"
 
 #: data/planets/tidewell/fauna.json:species[sea_turtle].codex.hint
 msgid "Where: The sea near a clean shore on Tidewell. Watch for a head that comes up to breathe."
-msgstr ""
+msgstr "Wo: im Meer vor einem sauberen Ufer auf Tidewell. Achte auf einen Kopf, der zum Atmen auftaucht."
 
 #: data/planets/tidewell/fauna.json:species[sea_turtle].codex.desc
 msgid "It can stay down for hours and still has to come up for air like everybody else. A turtle goes back to the beach where it hatched, across half an ocean, to lay its eggs. For a long time there was no such beach here. Some of them kept coming to look."
-msgstr ""
+msgstr "Sie kann stundenlang unten bleiben und muss doch zum Luftholen herauf wie alle anderen. Eine Schildkröte kehrt über den halben Ozean an den Strand zurück, an dem sie geschlüpft ist, um ihre Eier zu legen. Lange Zeit gab es hier keinen solchen Strand. Einige kamen trotzdem immer wieder nachsehen."
 
 #: data/planets/tidewell/fauna.json:species[sea_turtle].photo.name
 msgid "Photo: Sea Turtle"
-msgstr ""
+msgstr "Foto: Meeresschildkröte"
 
 #: data/planets/tidewell/fauna.json:species[sea_turtle].photo.desc
 msgid "It took one breath and one look, and went back to what it was doing."
-msgstr ""
+msgstr "Sie nahm einen Atemzug, warf einen Blick und machte weiter wie zuvor."
 
 #: data/planets/tidewell/fauna.json:species[eagle_ray].name
 msgid "Eagle Ray"
-msgstr ""
+msgstr "Adlerrochen"
 
 #: data/planets/tidewell/fauna.json:species[eagle_ray].codex.hint
 msgid "Where: Clear, shallow water off Tidewell's clean shores. It is flat, so look down."
-msgstr ""
+msgstr "Wo: klares, flaches Wasser vor den sauberen Ufern von Tidewell. Er ist flach, also schau nach unten."
 
 #: data/planets/tidewell/fauna.json:species[eagle_ray].codex.desc
 msgid "It does not swim so much as fly, slowly, over the sand. The white spots on its back are different on every ray, so you can tell them apart if you have the patience. It digs for shells with its nose and leaves a neat round hole."
-msgstr ""
+msgstr "Er schwimmt weniger, als dass er langsam über den Sand fliegt. Die weißen Flecken auf dem Rücken sind bei jedem Rochen anders, mit genug Geduld kann man sie also unterscheiden. Mit der Nase gräbt er nach Muscheln und hinterlässt ein sauberes rundes Loch."
 
 #: data/planets/tidewell/fauna.json:species[eagle_ray].photo.name
 msgid "Photo: Eagle Ray"
-msgstr ""
+msgstr "Foto: Adlerrochen"
 
 #: data/planets/tidewell/fauna.json:species[eagle_ray].photo.desc
 msgid "Taken from above. It knows no other side."
-msgstr ""
+msgstr "Von oben aufgenommen. Eine andere Seite kennt er nicht."
 
 #: data/planets/tidewell/fauna.json:species[dolphin].name
 msgid "Dolphin"
-msgstr ""
+msgstr "Delfin"
 
 #: data/planets/tidewell/fauna.json:species[dolphin].codex.hint
 msgid "Where: Tidewell's open sea, once a third of the planet is clean. They like boats."
-msgstr ""
+msgstr "Wo: auf dem offenen Meer von Tidewell, sobald ein Drittel des Planeten sauber ist. Sie mögen Boote."
 
 #: data/planets/tidewell/fauna.json:species[dolphin].codex.desc
 msgid "Each one has a whistle of its own, made up when it is small, and the others use it like a name. They ride in front of a boat because the water there pushes them along. It saves strength. That is the official reason."
-msgstr ""
+msgstr "Jeder hat einen eigenen Pfiff, den er sich als Kleiner ausgedacht hat, und die anderen benutzen ihn wie einen Namen. Sie reiten vor einem Boot her, weil das Wasser sie dort anschiebt. Das spart Kraft. So lautet die offizielle Begründung."
 
 #: data/planets/tidewell/fauna.json:species[dolphin].photo.name
 msgid "Photo: Dolphin"
-msgstr ""
+msgstr "Foto: Delfin"
 
 #: data/planets/tidewell/fauna.json:species[dolphin].photo.desc
 msgid "Nine pictures of a splash, and then this one."
-msgstr ""
+msgstr "Neun Bilder von einem Platschen und dann dieses."
 
 #: data/planets/tidewell/fauna.json:species[tern].name
 msgid "Sea Tern"
-msgstr ""
+msgstr "Seeschwalbe"
 
 #: data/planets/tidewell/fauna.json:species[tern].codex.hint
 msgid "Where: Over the sea of Tidewell by day, after Kelp Shallows is awake."
-msgstr ""
+msgstr "Wo: tagsüber über dem Meer von Tidewell, nachdem Tanguntiefe erwacht ist."
 
 #: data/planets/tidewell/fauna.json:species[tern].codex.desc
 msgid "It flies from one end of a planet to the other every year, because it likes summer. It hangs in the air on fast wings, looks straight down, then folds up and drops into the sea like a dart. Half the time it comes up with nothing and shakes itself in mid-air."
-msgstr ""
+msgstr "Sie fliegt jedes Jahr von einem Ende des Planeten zum anderen, weil sie den Sommer mag. Mit schnellen Flügeln steht sie in der Luft, schaut senkrecht nach unten, faltet sich zusammen und fällt wie ein Pfeil ins Meer. Jedes zweite Mal kommt sie ohne etwas wieder hoch und schüttelt sich im Flug."
 
 #: data/planets/tidewell/fauna.json:species[tern].photo.name
 msgid "Photo: Sea Tern"
-msgstr ""
+msgstr "Foto: Seeschwalbe"
 
 #: data/planets/tidewell/fauna.json:species[tern].photo.desc
 msgid "It hung in the air just long enough. The next picture is only water."
-msgstr ""
+msgstr "Sie stand gerade lange genug in der Luft. Das nächste Bild zeigt nur Wasser."
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"
