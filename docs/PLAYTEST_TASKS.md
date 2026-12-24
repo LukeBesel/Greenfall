@@ -44,7 +44,9 @@ In this order. Results go in `docs/PLAYTEST_REPORT.md` on `team/playtest`, **pus
    `[first-picture] scripts ready`; then close it. Allow **at least 10 minutes** before you call one stuck, and never close a slow one earlier. Do some of them while
    the laptop is busy with something else. Write down how many, how many got stuck or crashed, and the shortest and longest time. If the log says
    `starting again without the picture`, note that too: then the way out below was needed.
-3. The way out, once: start with `-- --stuck-loader`, which makes the loading stop on purpose. After about three minutes the game must close,
+3. **This part on another commit: `8d898c5f07cf483cb5540de972eb2b378f23d1ed` on `team/final-candidate`**, built the same way. On `11dc4597a` the restarted
+   game goes past the title; that is known and fixed there. If you have not begun parts 1 and 2 yet, do everything on `8d898c5f0`.
+   The way out, once: start with `-- --stuck-loader`, which makes the loading stop on purpose. After about three minutes the game must close,
    open again by itself without the first picture, and reach the title. Look for `the loader stands still` in the log. The new window may not write to the
    same log, so watch the screen as well. Then see in the task manager that only one game is left.
 4. 30 minutes of play on Low on the same build, with saving, quitting and continuing (job 0), and the frame rate as on `418a4040f` (24.6 FPS).
