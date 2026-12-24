@@ -702,6 +702,7 @@ static func write_dict(path: String, d: Dictionary) -> bool:
 		back = null
 		DirAccess.remove_absolute(tmp)
 		return false
+	back.close()  # Windows does not rename a file that is still open
 	back = null
 	# Write-then-rename so a crash mid-save never corrupts the previous save, which stays as .bak.
 	if FileAccess.file_exists(path):
