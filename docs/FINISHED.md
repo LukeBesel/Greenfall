@@ -4,7 +4,7 @@ Lucas, 23 Dec 2026: "finish up this game soon". No new content after the last ba
 
 The game counts as finished when every line in part 1 is crossed off, for the version that is handed out. A line is crossed off only when somebody ran it, with the commit and where. A new version starts again at "open" for the lines marked *each version*.
 
-**Now: ready to play, not finished.** The version handed out is `08de3fc22` (24 Dec, 01:00 UTC), as Greenfall.app in Lucas's Play Greenfall folder and as a Windows zip. Since 24 Dec, 03:20 UTC the Mac app is `a246f178`: the same game with the changed lamp code for the 2019 Intel MacBooks (PR 273). That change is a test, not proof that the graphics hang is gone. To undo it, revert the merge `a246f1780` and build again.
+**Now: ready to play, not finished.** The version handed out is `08de3fc22` (24 Dec, 01:00 UTC), as Greenfall.app in Lucas's Play Greenfall folder and as a Windows zip. Since 24 Dec, 03:20 UTC the Mac app is `a246f178`: the same game with the changed lamp code for the 2019 Intel MacBooks (PR 273). That change is a test, not proof that the graphics hang is gone. To undo it, revert the merge `a246f1780` and build again. The app from before it is in `Previous Mac app`, beside this repository on Lucas's Mac. State on the two Intel MacBooks, 24 Dec, 02:20 UTC, as reported: 15.6 hours without a hang with the patched engine on older versions; `08de3fc22` is running with it now, on Low and on High, no hang so far. The finished app `a246f178` has not run on an Intel Mac yet.
 
 ## 1. Must be true
 
