@@ -1,6 +1,8 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 16:56: the 30 minutes by hand on `ce28a6d89` are being played right now, so it has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. The scripted parts of `5729f44c0` come right after it. Its build was broken off for the hand test and starts again then. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
+**Newest, 24 December 17:50: PASS for `ce28a6d89` on Windows.** 33 minutes by hand on Low, a new player's game: new game, saved, quit, closed, started again and continued three times, nothing lost, no crash, no error line, never stuck. The save at Gantry Works loads (10 of 10), saving works by script, the way out reaches the title. Next: the newest `team/update-one` (`5b6278d4a`) is being built, then its saving, then 30 minutes by hand. `8d898c5f0` stays FAIL: it crashed on the Gantry save in 3 of 6 loads.
+
+**A big team started at 17:07 (Lucas's order):** 28 helpers, each with its own branch `team/playtest-<name>` from the newest `team/update-one`. Who does what is in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md). Their pull request texts are in `docs/playtest/pr_<name>.md` on each branch: this laptop has no GitHub sign-in for opening pull requests, so please open them from there. Nothing of them is finished yet.
 
 **Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. A fourth came at 14:55: `team/playtest-small-screen`. A fifth at 15:49: `team/playtest-first-cut` (a new game whose very first save was cut off starts again with CONTINUE; 4 of its 6 tests fail without it. One still fails on this laptop only because of the texture warnings it always shows here: please run it once on your computer). It merges with `5729f44c0` without a conflict. The first four start at f71a4071d. **Leave `two-hints` out:** `5729f44c0` repairs the same fault in a better way (PR 396). The other twelve pushed repairs merge with `5729f44c0` without a conflict (checked on 24 December, 15:51). Only if you want `two-hints` anyway: it and your `team/robot-lamp` each add a test at the same place in `tests/test_guide_clarity.gd`; keep both. All other pairs of our repairs and your seven newest branches merge without a conflict.
 
@@ -16,9 +18,26 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### ce28a6d89, the version with your crash fix, on Windows (24 December, 11:45, in progress)
+### ce28a6d89, the version with your crash fix, on Windows (24 December, 11:45, finished 17:47): PASS
 
-Exactly `ce28a6d89`, built once with `tools/make_builds.sh` (13 minutes, start check passed, checksum right, no error line). No verdict yet. First start of a new player, empty folder, to the title: 35.7 s, window after 1.9 s, charger connected.
+Exactly `ce28a6d89`, built once with `tools/make_builds.sh` (13 minutes, start check passed, checksum right, no error line). **Verdict: PASS.** First start of a new player, empty folder, to the title: 35.7 s, window after 1.9 s, charger connected.
+
+**Part 3, 30 minutes by hand on Low: PASS (24 December, 16:58 to 17:47).** Exported build, 1280x720 in a window, empty user folder, real keys and mouse. Low was chosen by the game itself. On battery until 16:55, then with the charger.
+
+| | |
+|---|---|
+| Very first start | window after 2.8 s, title after 40.1 s (on battery) |
+| First new game | 44.3 s to the film, longest single frame 3.0 s |
+| Quit from the pause menu | title again after about 4 s; the save was written at that moment, a backup beside it, nothing left over |
+| Started again, CONTINUE | same spot, same 44 cubes, 9 Parts, same hex at 15% |
+| Real Alt+F4 in the middle of play | closed within 2 s and saved at that moment. CONTINUE: full chest, 10 Parts, hex 19%, all there. This was UNTESTED until now |
+| Quit with a bale in hand, CONTINUE | the bale is still in Lumi's hands, the Baler still bought |
+| Low, Medium, High and back while standing in Bellford | works, no crash, no black picture |
+| Speed test (F9) on Low | 23 frames a second on average, 6 in the slowest 1%, longest frame 740 ms. **28 helper programs were working on the laptop at the same time.** On 418a4040f it was 24.6, by script on this version 26.8 |
+| CONTINUE takes | 48 s, 50 s and 29 s. The first two were slowed down by the helpers, also the title (54 s and 49 s to "scripts ready") |
+| Most memory | 4.3 GB in the first half hour |
+
+Played: workbench, bin, chest upgrade, one song on a CD, level 2, Baler, first bale. Not reached by hand: a robot, a second base, a flight. Those are covered by the scripted part only. Small things seen: the yellow line over Lumi is hard to read in front of houses (repaired in the update, PR 392); the yard's curb stops Lumi in one place and needs a jump.
 
 **New bug, found here now: close the window during the first picture, and the game runs on without a window.** Exported build, new empty folder, the window's X (`WM_CLOSE`) 10 s and 20 s after the start, while the GREENFALL picture shows. The window is gone after 0.3 s, but `Greenfall.exe` was still there a minute later both times, with 2.9 GB of memory. Its log goes on to the title and starts the title music. The player has a game that is not there, by the log with music, and can only end it in the task manager; until then it slows down the next start. No save is at risk: none is loaded yet. Seen with the build of 8d898c5f0 and with that of ce28a6d89. Watched for seven minutes there: it never ended by itself, still 2.7 GB, and it wrote 2 MB of errors into its log. *Cause, by reading:* the picture drops all window messages (`force_process_and_drop_events`), Windows then takes the window away, and nobody tells the game. 35 s after the start, when the picture is over, the X closes the game properly. **Repaired in `team/playtest-close-first`:** on real Windows the game is gone 0.4 to 0.6 s after the X, also from a minimized window; minimizing, restoring, moving and resizing do not end it.
 
