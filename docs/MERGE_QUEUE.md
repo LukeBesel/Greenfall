@@ -9,7 +9,7 @@ Only the lead pushes `team/lead` and builds the apps. Batches are put together a
 | Up to twenty-three | `team/batch-twenty-three` | everything up to PR 318 | in `team/lead` (dc7e5d5a) and in the app |
 | Twenty-four | `team/batch-twenty-four` | fifteen fixes from the bug hunt, the new opening rule for Tidewell and Rime | unit set and play-throughs passed. The lead tests it together with `team/looks-four` and pushes both |
 | Twenty-five | `team/batch-twenty-five` | twenty-four, `team/looks-four`, PRs 322 (contains 319, 320, 321, 323), 329, 333, 335, 336, 337 | tested, its content is in twenty-six |
-| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | CLOSED on 23 Dec, 23:00 UTC. Final candidate 08de3fc22: full test set and the save play-throughs passed, all 48 groups passed on 78f636347. Only fixes for real bugs still go in |
+| **Twenty-six, the final one** | `team/batch-twenty-six` | everything below | CLOSED on 23 Dec, 23:00 UTC. 08de3fc22 passed the full test set and the save play-throughs, all 48 groups passed on 78f636347. PR 388 and one number for Anvil's key strip came after it and are being tested. Only fixes for real bugs still go in |
 
 ## In the final batch
 
@@ -47,7 +47,7 @@ Lucas, 23 Dec: finish the game soon. So these stay out. Nothing in the game depe
 | PR | Branch | Waits for |
 |---|---|---|
 | 269, 274 | `team/fewer-pipelines`, `team/title-still` | the lead's timing of a first start on the Mac. They go in together, never 269 alone. Clash: `systems/shader_warmup.gd` |
-| 273 | `team/patched-mac-engine` | **a decision by Lucas. Do not merge** |
+| 273 | `team/patched-mac-engine` | not in this batch and not needed by it. In the Mac app since a246f1780 by the coordinator's decision; Lucas informed 24 Dec 03:08Z; undo by reverting PR 273 and building again |
 | 324 | `team/trailer` | only trailer and store tools, no clash. Nothing in the game waits for it |
 | 254, 180 | `team/gpu-stress-tools`, `team/gpu-light-renderer` | stay drafts (graphics hang on the Intel MacBooks) |
 | 195, 187, 265 | `team/simple-keys`, `team/planet-sounds`, `team/cradle-answers` | nothing: their game changes are in `team/lead`, can be closed |
