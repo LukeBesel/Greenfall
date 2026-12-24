@@ -300,10 +300,10 @@ func test_a_half_built_world_is_never_saved() -> void:
 
 func test_a_load_that_lost_something_keeps_the_file_and_says_so() -> void:
 	_play(100.0)
-	var crew := {}
+	var crew := []
 	for i: int in 60:
-		crew["r%d" % i] = {"type": "scoopie", "tier": 1}
-	GameState.orbit = {"planet_id": "verdance", "robots": crew}
+		crew.append({"name": "r%d" % i, "type": "scoopie", "tier": 1})
+	GameState.orbit = {"planet_id": "verdance", "robots": {"robots": crew}}
 	assert_true(SaveManager.save_game(false))
 	assert_true(SaveManager.load_game())
 	assert_true(SaveManager.save_game(false))  # the first run of this build: an update
@@ -312,19 +312,19 @@ func test_a_load_that_lost_something_keeps_the_file_and_says_so() -> void:
 	assert_eq(SaveManager.damage_notice, "", "nothing lost, nothing said")
 	var file := FileAccess.get_file_as_bytes(SaveManager.slot_path())
 	assert_true(SaveManager.load_game())
-	GameState.orbit["robots"] = {}
+	GameState.orbit["robots"] = {"robots": []}
 	assert_false(SaveManager.save_game(false), "the copy before it is tried first")
 	assert_eq(FileAccess.get_file_as_bytes(SaveManager.slot_path()), file)
 	assert_true(SaveManager._half_built, "the next frame loads it")
 	SaveManager.build_begins(false)
 	SaveManager._went_back[SaveManager.slot_path()] = true  # it came out the same: now the game goes on
 	assert_true(SaveManager.load_game())
-	GameState.orbit["robots"] = {}
+	GameState.orbit["robots"] = {"robots": []}
 	assert_true(SaveManager.save_game(false))
 	assert_string_contains(SaveManager.damage_notice, "Part of your save could not be read")
 	var kept := History.copies(SaveManager.slot_path()).filter(func(c: Dictionary) -> bool: return c["tag"] == "kept")
 	assert_eq(kept.size(), 2, "the loaded file and the backup this save replaced")
-	assert_eq((SaveManager.read_dict(kept[0]["file"])["orbit"]["robots"] as Dictionary).size(), 60)
+	assert_eq((SaveManager.read_dict(kept[0]["file"])["orbit"]["robots"]["robots"] as Array).size(), 60)
 
 
 ## Found with a real save: an emptied bag, and an older save's hex levels in this build's shorter form.
@@ -340,6 +340,29 @@ func test_what_play_makes_smaller_is_not_a_loss() -> void:
 	assert_true(SaveManager.save_game(false))
 	assert_false(SaveManager._half_built)
 	assert_eq(SaveManager.damage_notice, "")
+
+
+## Found in a play: the hauler sold nearly every bale on the ground before the first save, and the game said
+## that part of the save could not be read. A second start would have gone back to an older copy.
+func test_sold_bales_are_not_a_loss() -> void:
+	_play(100.0)
+	var bales := []
+	for i: int in 40:
+		bales.append({"cell": i, "dir": [0.7, 0.1, -0.7], "units": 12.0, "value": 5.5})
+	var robot := {"name": "Ratchet-44", "type": "haulbug", "role": "haul", "tier": 0, "hub": 9, "dir": [0.7, 0.1, -0.7],
+		"heading": [0.0, -1.0, 0.0], "log": {"bales": 0, "cells": 0, "hauled": 68, "junk": 0.0, "planted": 0, "watered": 0,
+		"dumps": 0, "idle_s": 0.0, "refills": 0, "stall_s": 8.0, "unstuck": 1}, "efficiency": 0.0, "hopper": 0.0, "unit_rate": 0.0, "carry": bales.duplicate(true)}
+	GameState.orbit = {"planet_id": "verdance", "robots": {"robots": [robot], "bales": bales}}
+	for i: int in 2:  # the first run of this build, then one like any other
+		assert_true(SaveManager.save_game(false))
+		assert_true(SaveManager.load_game())
+	GameState.orbit["robots"]["bales"] = []
+	GameState.orbit["robots"]["robots"][0]["carry"] = []
+	assert_true(SaveManager.save_game(false))
+	assert_false(SaveManager._half_built, "no older copy is loaded")
+	assert_eq(SaveManager.damage_notice, "")
+	var was := History.weights({"orbit": {"robots": {"robots": [robot]}}})
+	assert_eq(History.shrunk(was, History.weights({"orbit": {"robots": {"robots": []}}})).size(), 1, "a lost robot is still seen")
 
 
 func test_a_profile_value_no_script_can_use_loads_the_copy_before_it() -> void:
