@@ -204,6 +204,9 @@ func _instance(id: String, mesh: Mesh, at: Vector3, flying: bool) -> MultiMeshIn
 			var c: Color = Color.html(str(coats[k % coats.size()]))
 			pal.append(Vector3(c.r, c.g, c.b))
 		mat.set_shader_parameter("coats", pal)
+		var gain: Array = FaunaRules.def(sid).get("coat_gain", [])
+		if gain.size() == 3:
+			mat.set_shader_parameter("coat_gain", Vector3(gain[0], gain[1], gain[2]))
 		if sid in ["fish", "frog", "turtle", "seal", "duck", "driftbell", "longback"]:  # as Fauna._batch
 			mat.set_shader_parameter("fur_rim", 0.12)
 			mat.set_shader_parameter("roughness_base", 0.5)

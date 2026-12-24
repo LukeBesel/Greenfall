@@ -14,6 +14,7 @@ uniform float fur_rim = 0.25;
 uniform float roughness_base = 0.82;
 uniform float sss_amt = 0.08;
 uniform float coat_sat = 0.55;
+uniform vec3 coat_gain = vec3(1.0); // times the coat's own colour (linear), for those that daylight bleached; white parts stay
 uniform vec3 look_tint = vec3(1.0); // a planet's own colour for the species (sRGB); light and dark markings stay
 uniform float look_amt = 0.0;
 
@@ -88,6 +89,7 @@ void fragment() {
 	// S 0.16 drew orange-brown at S 0.6 in sunlight). Pull the coat back toward its own grey; eyes,
 	// beaks and noses (gloss) keep their colour.
 	alb = mix(vec3(dot(alb, vec3(0.2126, 0.7152, 0.0722))), alb, mix(coat_sat, 1.0, v_mask.y));
+	alb *= mix(vec3(1.0), coat_gain, (1.0 - v_mask.y) * (1.0 - smoothstep(0.45, 0.62, dot(alb, vec3(0.2126, 0.7152, 0.0722)))));
 	alb = mix(alb, pow(look_tint, vec3(2.2)) * clamp(dot(alb, vec3(0.2126, 0.7152, 0.0722)) * 3.0 + 0.12, 0.0, 1.25), look_amt * (1.0 - v_mask.y));
 	ALBEDO = alb * v_ao;
 	ROUGHNESS = mix(roughness_base, 0.12, v_mask.y);

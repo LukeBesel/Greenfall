@@ -38,12 +38,17 @@ const CAT_COATS: Array[Dictionary] = [
 ]
 
 ## The baked coats are muted, and in full daylight the fox and the deer looked nearly white. Times their
-## fur's own colour (linear): a red fox and a roe deer in its summer coat.
+## fur's own colour (linear): a red fox, a roe deer in its summer coat, and on Ochre a sandy fennec and a
+## tawny gazelle.
 const COAT_GAIN: Dictionary[String, Vector3] = {
 	"fox": Vector3(1.0, 0.62, 0.35),
 	"deer": Vector3(0.85, 0.65, 0.48),
 	"stag": Vector3(0.85, 0.65, 0.48),
+	"fennec": Vector3(0.66, 0.5, 0.42),
+	"gazelle": Vector3(0.88, 0.57, 0.36),
 }
+## The fennec's fur is lighter than the others' white bibs.
+const COAT_TOP: Dictionary[String, Vector2] = {"fennec": Vector2(0.6, 0.75)}
 
 static var _scenes: Dictionary = {}
 static var _mats: Dictionary = {}
@@ -126,6 +131,8 @@ func _wire(root: Node) -> void:
 				_own.append(mat)
 				if nm == "FurBaked" and COAT_GAIN.has(id):
 					(mat as ShaderMaterial).set_shader_parameter("coat_gain", COAT_GAIN[id])
+					if COAT_TOP.has(id):
+						(mat as ShaderMaterial).set_shader_parameter("coat_top", COAT_TOP[id])
 			mi.set_surface_override_material(s, mat)
 		# Fur shells: a second instance of the skinned mesh with only the fur surfaces, seen near.
 		var fur_s: int = -1

@@ -45,7 +45,7 @@
       "codex": {"hint": "Where: lamp posts, roofs and trees at night, over growing ground.", "desc": "Look up at the lamp posts. It sits as still as part of the post, then drops off and glides to the next one without a sound. By day there's no finding it."},
       "photo": {"name": "Photo: Tawny Owl", "desc": "It turned its head to look at the lens. Only the head."}},
     {"id": "lizard", "life": {"play": 0.08, "run": 1.8, "shy": 1.6}, "min_area": 0.3, "name": "Sand Lizard", "kind": "lizard", "regions": ["foundry", "dust_flats", "wild_dust"], "where": "land", "levels": [1, 5], "junk": false, "time": "day", "per_hex": [1, 3], "chance": 0.55, "cap": 10, "scale": 1.0,
-      "coats": ["#c9a46a", "#a8875a", "#8fa06a"]},
+      "coats": ["#c9a46a", "#a8875a", "#8fa06a"], "coat_gain": [0.7, 0.58, 0.42]},
     {"id": "fennec", "life": {"sleep": "day", "lie": 0.13, "drink": 0.06, "play": 0.2, "watch": 0.45, "watch_m": 3.4, "run": 2.6, "shy": 2.8}, "min_area": 0.5, "name": "Fennec Fox", "kind": "quad", "regions": ["dust_flats", "wild_dust"], "where": "land", "levels": [2, 5], "junk": false, "time": "any", "per_hex": [1, 1], "chance": 0.25, "cap": 2, "scale": 1.0,
       "coats": ["#ffffff"]},
     {"id": "seal", "life": {"sleep": "night", "nod": 0.45, "shy": 2.8}, "min_area": 0.3, "name": "Harbour Seal", "kind": "seal", "regions": ["frozen_port", "wild_frost", "coast"], "sea_shore_on_coast": true, "where": "shore", "levels": [1, 5], "ice_ok": true, "junk": false, "time": "any", "per_hex": [1, 2], "chance": 0.6, "cap": 6, "scale": 1.0,

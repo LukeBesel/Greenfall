@@ -2967,6 +2967,9 @@ func _batch(model: String) -> MultiMeshInstance3D:
 			var c: Color = Color.html(str(coats[k % coats.size()]))
 			pal.append(Vector3(c.r, c.g, c.b))
 		mat.set_shader_parameter("coats", pal)
+		var gain: Array = FaunaRules.def(sid).get("coat_gain", [])
+		if gain.size() == 3:
+			mat.set_shader_parameter("coat_gain", Vector3(gain[0], gain[1], gain[2]))
 		var lk: Dictionary = FaunaRules.look(sid, PlanetCfg.current_or() if _globe else "")
 		if not lk.is_empty():
 			mat.set_shader_parameter("look_tint", FaunaRules.look_color(lk))
