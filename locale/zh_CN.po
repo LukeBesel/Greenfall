@@ -651,11 +651,11 @@ msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你归她了。来认识一下%s吧。她现在住在这个基地。"
 
-#: fauna/fauna.gd:3267 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3270 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
-#: fauna/fauna.gd:3356 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3359 planet/planets/tidewell/sea_life.gd:1018
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "拍到了：%s。已放进你的收藏。"
 
@@ -1891,15 +1891,15 @@ msgstr "板子贴满一半了。萨姆很有眼光。"
 msgid "Then and now, side by side. I like now."
 msgstr "过去和现在，并排在一起。我喜欢现在。"
 
-#: planet/planets/rime/rime_finish.gd:53
+#: planet/planets/rime/rime_finish.gd:54
 msgid "You used to ask me what a lake sounds like. Listen."
 msgstr "你以前总问我湖是什么声音。听。"
 
-#: planet/planets/rime/rime_finish.gd:54
+#: planet/planets/rime/rime_finish.gd:55
 msgid "There. That is what a lake sounds like."
 msgstr "听。这就是湖的声音。"
 
-#: planet/planets/rime/rime_finish.gd:55
+#: planet/planets/rime/rime_finish.gd:56
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr "有人托我们让它们保持温暖。它们好得不得了。"
 
@@ -4212,7 +4212,7 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:274 tools/walk_opening_garden.gd:803
+#: planet/sites/orbit_sites.gd:274 tools/walk_opening_garden.gd:807
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
@@ -7348,47 +7348,47 @@ msgstr "在 Verdance 的降落场建造"
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
-#: systems/homeward_director.gd:621
+#: systems/homeward_director.gd:630
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "表面的垃圾已经清完了。剩下的埋得更深，所以现在每台机器人都要花更长时间。不过每多一台新机器人，还是会有帮助。"
 
-#: systems/homeward_director.gd:660
+#: systems/homeward_director.gd:675
 msgid "Codex  [%s]"
 msgstr "图鉴  [%s]"
 
-#: systems/homeward_director.gd:700
+#: systems/homeward_director.gd:715
 msgid "Intercepted: %s"
 msgstr "截获：%s"
 
-#: systems/homeward_director.gd:756 ui/bench_bots.gd:481
+#: systems/homeward_director.gd:771 ui/bench_bots.gd:481
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:839
+#: systems/homeward_director.gd:854
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Lumi，我为你留了一盏灯。你却点亮了整整五颗星球。"
 
-#: systems/homeward_director.gd:840
+#: systems/homeward_director.gd:855
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Lumi，我为你留了一盏灯。你却点亮了整颗星球。"
 
-#: systems/homeward_director.gd:945
+#: systems/homeward_director.gd:960
 msgid "%s is restored. System: %d%%."
 msgstr "%s 已恢复。星系：%d%%。"
 
-#: systems/homeward_director.gd:948
+#: systems/homeward_director.gd:963
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遗物：%s。传家宝选择 +1（方舟舰桥）。"
 
-#: systems/homeward_director.gd:1220
+#: systems/homeward_director.gd:1235
 msgid "E   launch home"
 msgstr "E   发射回家"
 
-#: systems/homeward_director.gd:1220
+#: systems/homeward_director.gd:1235
 msgid "E   plant the last seed"
 msgstr "E   种下最后一颗种子"
 
-#: systems/homeward_director.gd:1242
+#: systems/homeward_director.gd:1257
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最后一颗种子已经入土。一切就绪。在这里再按一次 {interact} 就能发射回家。"
 

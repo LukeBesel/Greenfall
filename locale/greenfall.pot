@@ -650,11 +650,11 @@ msgstr ""
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr ""
 
-#: fauna/fauna.gd:3267 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3270 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr ""
 
-#: fauna/fauna.gd:3356 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3359 planet/planets/tidewell/sea_life.gd:1018
 msgid "Photo taken: %s. It's in your Collection."
 msgstr ""
 
@@ -1857,15 +1857,15 @@ msgstr ""
 msgid "Then and now, side by side. I like now."
 msgstr ""
 
-#: planet/planets/rime/rime_finish.gd:53
+#: planet/planets/rime/rime_finish.gd:54
 msgid "You used to ask me what a lake sounds like. Listen."
 msgstr ""
 
-#: planet/planets/rime/rime_finish.gd:54
+#: planet/planets/rime/rime_finish.gd:55
 msgid "There. That is what a lake sounds like."
 msgstr ""
 
-#: planet/planets/rime/rime_finish.gd:55
+#: planet/planets/rime/rime_finish.gd:56
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr ""
 
@@ -3995,7 +3995,7 @@ msgstr ""
 msgid "The rocket is in flight."
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:274 tools/walk_opening_garden.gd:803
+#: planet/sites/orbit_sites.gd:274 tools/walk_opening_garden.gd:807
 msgid "Bases awake: %d of %d"
 msgstr ""
 
@@ -7125,47 +7125,47 @@ msgstr ""
 msgid "Rocket drive built: %s."
 msgstr ""
 
-#: systems/homeward_director.gd:621
+#: systems/homeward_director.gd:630
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr ""
 
-#: systems/homeward_director.gd:660
+#: systems/homeward_director.gd:675
 msgid "Codex  [%s]"
 msgstr ""
 
-#: systems/homeward_director.gd:700
+#: systems/homeward_director.gd:715
 msgid "Intercepted: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:756 ui/bench_bots.gd:481
+#: systems/homeward_director.gd:771 ui/bench_bots.gd:481
 msgid "%s: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:839
+#: systems/homeward_director.gd:854
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr ""
 
-#: systems/homeward_director.gd:840
+#: systems/homeward_director.gd:855
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr ""
 
-#: systems/homeward_director.gd:945
+#: systems/homeward_director.gd:960
 msgid "%s is restored. System: %d%%."
 msgstr ""
 
-#: systems/homeward_director.gd:948
+#: systems/homeward_director.gd:963
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr ""
 
-#: systems/homeward_director.gd:1220
+#: systems/homeward_director.gd:1235
 msgid "E   launch home"
 msgstr ""
 
-#: systems/homeward_director.gd:1220
+#: systems/homeward_director.gd:1235
 msgid "E   plant the last seed"
 msgstr ""
 
-#: systems/homeward_director.gd:1242
+#: systems/homeward_director.gd:1257
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr ""
 

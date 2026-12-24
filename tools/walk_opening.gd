@@ -1414,6 +1414,8 @@ static func _guide_check(label: String) -> void:
 	var want: Variant = _card_place()
 	if want is String:
 		return
+	if want is Vector3:
+		want = Bellford.bank_leg(_w, want)  # across the river the beam stands at the bridge first
 	var b: Variant = _beam()
 	var ok: bool = (want == null and b == null) or (want is Vector3 and b is Vector3 and (want as Vector3).distance_to(b) < 2.5)
 	var wp: Waypoint = _ob.waypoint

@@ -648,11 +648,11 @@ msgstr "[Ţĥé bîŕðš ĥàvé ðéçîðéð ýôû'ŕé àļļ ŕîĝĥţ. 
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "[Ţĥé çàţ ĥàš ðéçîðéð ýôû'ŕé ĥéŕš. Mééţ %s. Šĥé ļîvéš àţ ţĥîš bàšé ñôŵ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:3267 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3270 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "[Ñéŵ šîĝĥţîñĝ: %s. Îţ'š îñ ţĥé Çôðéx ñôŵ. ~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:3356 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3359 planet/planets/tidewell/sea_life.gd:1018
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "[Þĥôţô ţàķéñ: %s. Îţ'š îñ ýôûŕ Çôļļéçţîôñ. ~~~~~~~~~~~]"
 
@@ -1888,15 +1888,15 @@ msgstr "[Ĥàļƒ ôƒ ţĥé bôàŕð îš ƒûļļ. Šàm ĥàð à ĝôôð 
 msgid "Then and now, side by side. I like now."
 msgstr "[Ţĥéñ àñð ñôŵ, šîðé bý šîðé. Î ļîķé ñôŵ. ~~~~~~~~~~~]"
 
-#: planet/planets/rime/rime_finish.gd:53
+#: planet/planets/rime/rime_finish.gd:54
 msgid "You used to ask me what a lake sounds like. Listen."
 msgstr "[Ýôû ûšéð ţô àšķ mé ŵĥàţ à ļàķé šôûñðš ļîķé. Ļîšţéñ. ~~~~~~~~~~~~~~~]"
 
-#: planet/planets/rime/rime_finish.gd:54
+#: planet/planets/rime/rime_finish.gd:55
 msgid "There. That is what a lake sounds like."
 msgstr "[Ţĥéŕé. Ţĥàţ îš ŵĥàţ à ļàķé šôûñðš ļîķé. ~~~~~~~~~~~]"
 
-#: planet/planets/rime/rime_finish.gd:55
+#: planet/planets/rime/rime_finish.gd:56
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr "[Šôméôñé àšķéð ûš ţô ķééþ ţĥém ŵàŕm. Ţĥéý'ŕé môŕé ţĥàñ ƒîñé. ~~~~~~~~~~~~~~~~~~]"
 
@@ -4211,7 +4211,7 @@ msgstr "[%s  ·  ţĥé %s ~~]"
 msgid "The rocket is in flight."
 msgstr "[Ţĥé ŕôçķéţ îš îñ ƒļîĝĥţ. ~~~~~]"
 
-#: planet/sites/orbit_sites.gd:274 tools/walk_opening_garden.gd:803
+#: planet/sites/orbit_sites.gd:274 tools/walk_opening_garden.gd:807
 msgid "Bases awake: %d of %d"
 msgstr "[Bàšéš àŵàķé: %d ôƒ %d ~~~~]"
 
@@ -7354,47 +7354,47 @@ msgstr "[Bûîļð îţ àţ Véŕðàñçé'š Ļàñðîñĝ Ýàŕð ~~~~~~~~
 msgid "Rocket drive built: %s."
 msgstr "[Ŕôçķéţ ðŕîvé bûîļţ: %s. ~~~~~]"
 
-#: systems/homeward_director.gd:621
+#: systems/homeward_director.gd:630
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "[Ţĥé ļôôšé ţŕàšĥ îš ĝôñé. Ŵĥàţ'š ļéƒţ ļîéš ðééþéŕ, šô évéŕý ŕôbôţ ñééðš ļôñĝéŕ ñôŵ. Éàçĥ ñéŵ ŕôbôţ šţîļļ ĥéļþš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:660
+#: systems/homeward_director.gd:675
 msgid "Codex  [%s]"
 msgstr "[Çôðéx  [%s] ~]"
 
-#: systems/homeward_director.gd:700
+#: systems/homeward_director.gd:715
 msgid "Intercepted: %s"
 msgstr "[Îñţéŕçéþţéð: %s ~~]"
 
-#: systems/homeward_director.gd:756 ui/bench_bots.gd:481
+#: systems/homeward_director.gd:771 ui/bench_bots.gd:481
 msgid "%s: %s"
 msgstr "[%s: %s]"
 
-#: systems/homeward_director.gd:839
+#: systems/homeward_director.gd:854
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "[Î ļéƒţ ôñé ļîĝĥţ ôñ ƒôŕ ýôû, Ļûmî. Ýôû ļîţ ûþ ƒîvé ŵĥôļé ŵôŕļðš. ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:840
+#: systems/homeward_director.gd:855
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "[Î ļéƒţ ôñé ļîĝĥţ ôñ ƒôŕ ýôû, Ļûmî. Ýôû ļîţ ûþ à ŵĥôļé þļàñéţ. ~~~~~~~~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:945
+#: systems/homeward_director.gd:960
 msgid "%s is restored. System: %d%%."
 msgstr "[%s îš ŕéšţôŕéð. Šýšţém: %d%%. ~~~~~~~]"
 
-#: systems/homeward_director.gd:948
+#: systems/homeward_director.gd:963
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "[Ŕéļîç: %s. Ĥéîŕļôôm þîçķ +1 (Àŕķ Bŕîðĝé). ~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:1220
+#: systems/homeward_director.gd:1235
 msgid "E   launch home"
 msgstr "E   [ļàûñçĥ ĥômé ~]"
 
-#: systems/homeward_director.gd:1220
+#: systems/homeward_director.gd:1235
 msgid "E   plant the last seed"
 msgstr "E   [þļàñţ ţĥé ļàšţ šééð ~~~~]"
 
-#: systems/homeward_director.gd:1242
+#: systems/homeward_director.gd:1257
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "[Ţĥé ļàšţ šééð îš îñ ţĥé ĝŕôûñð. Évéŕýţĥîñĝ îš ŕéàðý. Þŕéšš {interact} àĝàîñ ĥéŕé ţô ļàûñçĥ ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
