@@ -131,6 +131,7 @@ func _run() -> void:
 		_open()
 		await film_set.build(_data, func() -> void: await _cine.frame)
 		_data = {}
+		(film_set.get_parent() as SubViewport).render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		film_set.camera.current = true
 		for i: int in 3:  # its first pictures are drawn under the black
 			await _cine.frame
@@ -228,7 +229,7 @@ func _open() -> void:
 	_view = get_viewport()
 	var vp := SubViewport.new()
 	vp.world_3d = World3D.new()
-	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # until the set stands (_run)
 	vp.handle_input_locally = false
 	vp.gui_disable_input = true
 	vp.scaling_3d_scale = _view.scaling_3d_scale

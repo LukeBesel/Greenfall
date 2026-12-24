@@ -43,6 +43,7 @@ var _busy: bool = false
 ## [planet-hooks] The planet whose finish moment is playing (-1: none), and the longest it may take.
 var _finishing: int = -1
 const FINISH_MAX_S: float = 60.0
+const FILM_READY_PCT: float = 0.97
 ## The planet whose look back is up (-1: none).
 var _looking: int = -1
 var finish_max_s: float = FINISH_MAX_S  # tests shorten it
@@ -299,6 +300,14 @@ func _process(delta: float) -> void:
 		return
 	_mark_leave_story(Homeward.current_planet())
 	record_survey(Homeward.measure_current())
+	if _film_near(Homeward.current_planet()) and not ShaderPreheat.film_begun(_pid()):
+		ShaderPreheat.film(_pid())
+
+
+## Nearly clean, and its film has not played: time to get it ready.
+func _film_near(k: int) -> bool:
+	return k >= 0 and not Loader.active and Homeward.stored_pct(k) >= FILM_READY_PCT and not Homeward.ends_here() \
+		and not Homeward.beat_done(_finish_seen(k)) and ShaderPreheat.film_pending(_pid(k))
 
 
 ## The card has come to the step this planet's way onward belongs to (Homeward.leave_story_told).
@@ -629,6 +638,12 @@ func _pump() -> void:
 		_exit_beat(int(b.get_slice(":", 1)))
 	elif b.begins_with("restored:"):
 		var k: int = int(b.get_slice(":", 1))
+		if k == Homeward.current_planet() and _film_near(k):  # what is missing is made with the game in view, not behind the film's black
+			await ShaderPreheat.film(_pid(k))
+			if not is_instance_valid(world) or not _quiet():
+				_queue.push_front(b)
+				_busy = false
+				return
 		if _play_finish(k):
 			return  # the rest of the moment follows it
 		_restored_beat(k)

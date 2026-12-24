@@ -112,7 +112,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vp = SubViewport.new()
 	vp.world_3d = World3D.new()
-	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # until it is built: drawn unseen, every step of the building was a slow frame
 	# No antialiasing of its own kind: in play every pipeline would be made again (story/space_stage.gd).
 	if Settings.quality >= Settings.Quality.HIGH:
 		vp.scaling_3d_scale = 1.4
@@ -143,6 +143,7 @@ func _process(_delta: float) -> void:
 		(_steps.pop_front() as Callable).call()
 		if not _steps.is_empty():
 			return
+		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		built = true
 		print("[ochre-finish] set built: stream %.0f m (crest %.0f, bench %.0f-%.0f, pond %.0f)" % [length,
 			float(marks.get("crest", 0.0)), float(marks.get("bench_top", 0.0)), float(marks.get("bench_foot", 0.0)), float(marks.get("pond", 0.0))])

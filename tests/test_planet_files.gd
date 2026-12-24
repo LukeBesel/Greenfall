@@ -83,6 +83,8 @@ func test_a_planets_preload_list_names_real_files() -> void:
 		var own: Dictionary = PlanetFiles.read(id, "preload.json")
 		for sh: String in own.get("shaders", []):
 			assert_true(ResourceLoader.exists(sh), "%s: %s" % [id, sh])
+		for sh: String in own.get("film_shaders", []):
+			assert_true(ResourceLoader.exists(sh), "%s: %s" % [id, sh])
 		for m: String in own.get("models", []):
 			if m.begins_with("tex:"):
 				assert_true(ResourceLoader.exists(m.substr(4)), "%s: %s" % [id, m])

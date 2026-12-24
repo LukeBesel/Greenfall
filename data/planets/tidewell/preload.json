@@ -10,5 +10,9 @@
   "res://planet/planets/tidewell/finish_beam.gdshader",
   "res://planet/planets/tidewell/finish_glint.gdshader",
   "res://planet/planets/tidewell/outskirts_track.gdshader"
- ]
+ ],
+  "film_shaders": [
+    "res://planet/planets/tidewell/finish_sky.gdshader",
+    "res://story/finish/look_back.gdshader"
+  ]
 }

@@ -84,5 +84,20 @@
    "vertex_color_is_srgb": true,
    "vertex_color_use_as_albedo": true
   }
- ]
+ ],
+  "film_shaders": [
+    "res://planet/planets/anvil/finish_ember.gdshader",
+    "res://planet/planets/anvil/finish_glow.gdshader",
+    "res://planet/planets/anvil/finish_grass.gdshader",
+    "res://planet/planets/anvil/finish_ingot.gdshader",
+    "res://planet/planets/anvil/finish_lid.gdshader",
+    "res://planet/planets/anvil/finish_melt.gdshader",
+    "res://planet/planets/anvil/finish_plain.gdshader",
+    "res://planet/planets/anvil/finish_plume.gdshader",
+    "res://planet/planets/anvil/finish_pour.gdshader",
+    "res://planet/planets/anvil/finish_sand.gdshader",
+    "res://planet/planets/anvil/finish_vine.gdshader",
+    "res://planet/planets/anvil/finish_world.gdshader",
+    "res://story/finish/look_back.gdshader"
+  ]
 }

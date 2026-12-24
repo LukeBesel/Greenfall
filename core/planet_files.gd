@@ -15,7 +15,8 @@ extends RefCounted
 ##   data/planets/<id>/fauna.json     its own animals (fauna/fauna_rules.gd)
 ##   data/planets/<id>/preload.json   {"models": [...], "shaders": [...], "materials": [...]}: what only
 ##                                    this planet's first load needs (planet/orbit_preload.gd,
-##                                    systems/shader_preheat.gd), as in the shared lists
+##                                    systems/shader_preheat.gd), as in the shared lists.
+##                                    "film_shaders": what its film at 100% draws, made shortly before
 ##
 ## The shared file still names every planet, which sets their order, and may keep a planet's whole
 ## block (Verdance's does). A planet's own file goes on top: dictionaries merge key by key, lists and

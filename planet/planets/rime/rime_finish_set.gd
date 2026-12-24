@@ -80,7 +80,7 @@ func _ready() -> void:
 	_nz.fractal_octaves = 3
 	vp = SubViewport.new()
 	vp.world_3d = World3D.new()
-	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # until it is built: drawn unseen, every step of the building was a slow frame
 	vp.handle_input_locally = false
 	vp.gui_disable_input = true
 	vp.scaling_3d_scale = [0.8, 1.0, 1.0, 1.0][clampi(Settings.quality, 0, 3)]
@@ -88,7 +88,7 @@ func _ready() -> void:
 	_mirror_share = _p("mirror_share_low", 0.4) if Settings.quality <= 0 else _p("mirror_share", 0.6)
 	_mirror = SubViewport.new()
 	_mirror.world_3d = vp.world_3d
-	_mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_mirror.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_mirror.handle_input_locally = false
 	_mirror.gui_disable_input = true
 	_mirror.size = Vector2i(480, 270)
@@ -179,6 +179,8 @@ func _build() -> void:
 		if l.size() > 6:
 			_shine(o.position, float(l[5]), float(l[6]), holder)
 	set_after(false)
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	built = true
 	print("[rime-finish] set built")
 

@@ -109,3 +109,20 @@ func test_what_stands_by_the_pod_is_ready_before_play() -> void:
 	for shader: String in ["fauna_fur", "fauna_eye"]:
 		assert_true(first.any(func(k: String) -> bool: return k.ends_with(shader + ".gdshader")), shader)
 	assert_true(first.has(JSON.stringify({"emission_enabled": true, "transparency": 1}, "", true)), "the ferry's things")
+
+
+## A shader the film at 100% makes by itself holds its first picture back behind a black screen (half a
+## minute on the third MacBook, Ochre).
+func test_every_film_at_the_end_has_its_shaders_made_before_it() -> void:
+	var where: Dictionary = {"ochre": ["res://story/finish/", "ochre_finish_"], "tidewell": ["res://planet/planets/tidewell/", "finish_"],
+		"rime": ["res://planet/planets/rime/", "rime_finish_"], "anvil": ["res://planet/planets/anvil/", "finish_"],
+		"verdance": ["res://story/finish/", "verdance_finish_"]}
+	var shared: Array = ShaderPreheat._listed("") + ShaderPreheat._listed("later_")
+	for id: String in where:
+		var ready: Array = shared + PlanetFiles.read(id, "preload.json").get("shaders", []) + ShaderPreheat._of_film(id)
+		var n: int = 0
+		for f: String in DirAccess.get_files_at(where[id][0]):
+			if f.begins_with(where[id][1]) and f.ends_with(".gdshader"):
+				n += 1
+				assert_true(ready.has(where[id][0] + f), "%s: %s" % [id, f])
+		assert_gt(n, 2, id)

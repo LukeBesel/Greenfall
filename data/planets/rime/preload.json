@@ -7,5 +7,14 @@
     "res://planet/planets/rime/fun/rime_sky_trail.gdshader",
     "res://planet/planets/rime/fun/song_ice.gdshader",
     "res://planet/planets/rime/fun/vent_ground.gdshader"
+  ],
+  "film_shaders": [
+    "res://planet/planets/rime/rime_finish_ground.gdshader",
+    "res://planet/planets/rime/rime_finish_ice.gdshader",
+    "res://planet/planets/rime/rime_finish_water.gdshader",
+    "res://planet/planets/rime/rime_aurora.gdshader",
+    "res://planet/planets/rime/rime_lead.gdshader",
+    "res://planet/planets/rime/rime_pan.gdshader",
+    "res://story/finish/look_back.gdshader"
   ]
 }

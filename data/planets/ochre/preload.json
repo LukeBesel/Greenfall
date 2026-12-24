@@ -1,0 +1,16 @@
+{
+  "_doc": "What only Ochre draws (core/planet_files.gd).",
+  "film_shaders": [
+    "res://story/finish/ochre_finish_dust.gdshader",
+    "res://story/finish/ochre_finish_glint.gdshader",
+    "res://story/finish/ochre_finish_ground.gdshader",
+    "res://story/finish/ochre_finish_plant.gdshader",
+    "res://story/finish/ochre_finish_spray.gdshader",
+    "res://story/finish/ochre_finish_stream.gdshader",
+    "res://story/finish/ochre_finish_water.gdshader",
+    "res://story/finish/ochre_finish_wet.gdshader",
+    "res://planet/planets/ochre/ochre_lamp_beam.gdshader",
+    "res://planet/planets/ochre/ochre_lamp_glow.gdshader",
+    "res://story/finish/look_back.gdshader"
+  ]
+}

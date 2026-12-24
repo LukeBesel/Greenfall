@@ -79,6 +79,7 @@ func _run() -> void:
 		_open()
 		while not film.stands and not _cine.skipped:
 			await _cine.frame
+		_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		# The set's first pictures, one of every shot, are drawn under the black.
 		for i: int in AnvilFinish.SHOTS.size() + 1:
 			if _cine.skipped:
@@ -120,7 +121,7 @@ func _open() -> void:
 	_layer.add_child(box)
 	_vp = SubViewport.new()
 	_vp.world_3d = World3D.new()
-	_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # until the set stands (_run)
 	_vp.handle_input_locally = false
 	_vp.gui_disable_input = true
 	_vp.scaling_3d_scale = get_viewport().scaling_3d_scale

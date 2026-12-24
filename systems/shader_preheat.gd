@@ -232,6 +232,43 @@ static func _next_planet() -> void:
 	vp.queue_free()
 
 
+## The film at 100% of planet `id`: its shaders ("film_shaders" of its preload.json; Verdance's are in
+## "later_shaders") are made while the game is in view. Made by the film itself they held its black for
+## half a minute. One at a time, as everything made in play. Can be called again: it then waits for the rest.
+static func film(id: String) -> void:
+	if not film_pending(id):
+		return
+	if _films.has(id):  # begun by an earlier call
+		while not _films[id]:
+			await _tree().process_frame
+		return
+	_films[id] = false
+	var t0: int = Time.get_ticks_msec()
+	var vp: SubViewport = await _hidden_view(_tree().root)
+	for item: Variant in _of_film(id):
+		while BuildBudget.active():  # a load comes first
+			await _tree().process_frame
+		await _compile(vp, [item])
+	vp.queue_free()
+	_films[id] = true
+	print("[preheat] the film of %s: ready in %d ms" % [id, Time.get_ticks_msec() - t0])
+
+
+static var _films: Dictionary = {}  # planet -> all made
+
+
+static func film_begun(id: String) -> bool:
+	return _films.has(id)
+
+
+static func film_pending(id: String) -> bool:
+	return not bool(_films.get(id, false)) and not DevHooks.has("no-preheat") and DisplayServer.get_name() != "headless" and not _of_film(id).is_empty()
+
+
+static func _of_film(id: String) -> Array:
+	return PlanetFiles.read(id, "preload.json").get("film_shaders", [])
+
+
 static func _is_first() -> bool:
 	return _cached() < _listed("").size() + _listed("later_").size()
 

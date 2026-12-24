@@ -28,6 +28,7 @@ signal finished
 
 const SHOTS_PATH := "res://data/planets/ochre/finish_shots.json"
 const Synth := preload("res://audio/ambience_synth.gd")
+const STAGE_LAYER: int = 15  # over the world's own cards, under the menus (story/finish/verdance_finish.gd)
 const TAG := "[ochre-finish]"
 
 ## True while the film owns the screen.
@@ -120,7 +121,7 @@ func _run() -> void:
 	var first_fade: float = float(_cfg.get("lead_in", 0.6))
 	_cine.fade_to(1.0, first_fade)
 	_layer = CanvasLayer.new()
-	_layer.layer = 2
+	_layer.layer = STAGE_LAYER
 	add_child(_layer)
 	_set = OchreFinishSet.new()
 	_set.cfg = _cfg

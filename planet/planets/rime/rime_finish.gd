@@ -36,6 +36,7 @@ extends Node3D
 signal finished
 
 const GROUP: StringName = &"rime_finish"
+const STAGE_LAYER: int = 15  # over the world's own cards, under the menus (story/finish/verdance_finish.gd)
 const SAVE_KEY := "rime_lead"
 const CFG_PATH := "res://data/planets/rime/finish.json"
 const LEAD_SHADER := preload("res://planet/planets/rime/rime_lead.gdshader")
@@ -1205,7 +1206,7 @@ func _open_set() -> void:
 	var fade: float = _f("fade_in_s", 0.7)
 	_cine.fade_to(1.0, fade)
 	_layer = CanvasLayer.new()
-	_layer.layer = 2
+	_layer.layer = STAGE_LAYER
 	add_child(_layer)
 	_set = SET_SCRIPT.new()
 	_set.cfg = _cfg
