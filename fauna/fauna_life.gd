@@ -10,6 +10,17 @@ extends RefCounted
 ##   watch  chance of coming to look at a still Lumi  watch_m how close it then comes
 ##   herd   true: keeps near the first of its group and runs when that group runs
 ##   shy    metres at which a sleeper wakes for Lumi  run     metres a second in a chase
+##   nap    chance of lying down for a while in its waking hours
+##   roost  true: a bird that sleeps up on a perch, and stays away for the night when none is free
+##   perch  "only": a bird that never comes to the ground (it glides from perch to perch)
+##   flap   radians a second its wings beat; it glides when it isn't climbing
+##   walk, tuck_m   for the habits of a mossback: metres a second, and how near Lumi may come
+##   young  {chance, n [min, max], size, model, parent, girth}: young that come with a group and keep to
+##          its first animal, in a line behind it on the water. size: beside a grown one's; model: their
+##          own mesh (else the same, smaller); parent: the mesh the grown one with them wears
+##
+## A skinned model with the actions "Rest" and "Sleep" (deer) or "Sleep" (fox) lies down with them;
+## any other one sinks by "lie".
 ##
 ## One call a frame an animal is updated in (Fauna._update). It either poses the animal itself (true)
 ## or sets a target and lets the kind's own update walk there (false). `act` on the animal says what
@@ -37,6 +48,8 @@ static func step(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 		_voice(fa, a)
 	if l.is_empty() or a.block != Vector2i.MAX or a.kind in NONE:
 		return false
+	if a.young and a.kind == "swim":
+		return _paddle(fa, a, dt)
 	if a.fed_t > 0.0 and a.act != "":
 		end(a)  # crumbs come first
 	settle(a, dt)
@@ -48,6 +61,8 @@ static func step(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 		return false
 	if a.act == "sleep":
 		return _sleep(fa, a, dt)
+	if a.young and _keep_up(fa, a, dt):
+		return true
 	if a.look_t <= 0.0:
 		a.look_t = LOOK_S * fa._rng.randf_range(0.8, 1.2)
 		if bool(l.get("herd", false)) and _herd(fa, a):
@@ -121,7 +136,9 @@ static func _go(a: Fauna.Animal, act: String, to: Vector3, limit_s: float) -> vo
 static func _choose(fa: Fauna, a: Fauna.Animal) -> void:
 	var l: Dictionary = a.life
 	if bedtime(l, fa._night, false):
-		if a.perch or a.kind == "swim":
+		if bool(l.get("roost", false)) and not a.perch:
+			_to_roost(fa, a)
+		elif a.perch or a.kind == "swim":
 			a.act = "sleep"
 		else:
 			_go(a, "to_sleep", fa._wander_target(a, 3.0), 12.0)
@@ -129,6 +146,15 @@ static func _choose(fa: Fauna, a: Fauna.Animal) -> void:
 	if a.perch or a.kind == "swim":
 		return
 	var r: float = fa._rng.randf()
+	if r < float(l.get("nap", 0.0)) and not fa._scared(a, float(l.get("shy", 2.6)) * 1.6):
+		a.nap_until = fa.age + fa._rng.randf_range(25.0, 60.0)
+		_go(a, "to_sleep", fa._wander_target(a, 2.0), 8.0)
+		return
+	if a.young:
+		r = fa._rng.randf() * 0.4  # up for a game more often, and nothing else by itself
+		_maybe_play(fa, a, r)
+		return
+	r = fa._rng.randf()
 	var dl: float = fa._lumi_dist(a)
 	var watch: float = float(l.get("watch", 0.0))
 	if watch > 0.0 and fa._still_t > 2.0 and dl < 14.0 and dl > float(l.get("watch_m", 3.0)) + 0.8 and r < watch:
@@ -143,8 +169,11 @@ static func _choose(fa: Fauna, a: Fauna.Animal) -> void:
 		if spot != Vector3.INF:
 			_go(a, "to_drink", spot, 26.0)
 			return
-	r = fa._rng.randf()
-	if r < float(l.get("play", 0.0)):
+	_maybe_play(fa, a, fa._rng.randf())
+
+
+static func _maybe_play(fa: Fauna, a: Fauna.Animal, r: float) -> void:
+	if r < float(a.life.get("play", 0.0)):
 		var o: Fauna.Animal = _friend(fa, a)
 		if o:
 			a.act = "flee_play"
@@ -160,9 +189,12 @@ static func _choose(fa: Fauna, a: Fauna.Animal) -> void:
 static func _arrive(fa: Fauna, a: Fauna.Animal) -> void:
 	match a.act:
 		"to_sleep":
+			if FaunaShore.beach(fa, a.pos) or FaunaShore.flooded(fa, a.pos):
+				end(a)  # not with its feet in the water
+				return
 			a.act = "sleep"
 		"to_drink":
-			if _wet_way(fa, a.pos) == Vector3.ZERO:
+			if FaunaShore.toward(fa, a.pos) == Vector3.ZERO:
 				end(a)
 				return
 			a.act = "drink"
@@ -183,8 +215,9 @@ static func _sleep(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	var woken: bool = dl < shy * 0.6 or (fa._lumi_speed > 3.0 and dl < shy * 1.6)
 	if a.perch and a.pos.y - fa._ground_y(a.pos) > 2.2:
 		woken = false
-	if woken or not bedtime(l, fa._night, true):
+	if woken or (not bedtime(l, fa._night, true) and fa.age > a.nap_until):
 		end(a)
+		a.nap_until = -1.0
 		a.act_t = 12.0 if woken else fa._rng.randf_range(2.0, 6.0)
 		return false
 	var bird: bool = a.kind in ["bird", "heron", "swim"]
@@ -203,7 +236,178 @@ static func _sleep(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 		a.bob = sin(a.phase) * 0.006
 		a.pos.y = fa._water_y(a.pos) - 0.005
 	else:
-		a.bob = lerpf(a.bob, (-float(l.get("lie", 0.0)) + sin(fa.age * 1.3 + a.phase) * 0.004) * a.size, k)
+		a.bob = lerpf(a.bob, (-float(l.get("lie", 0.0) if lying(fa, a) == "" else 0.0) + sin(fa.age * 1.3 + a.phase) * 0.004) * a.size, k)
+	return true
+
+
+## The action a skinned sleeper lies down with ("" none: it is awake, or its model has none). A grown
+## deer lies with its head up half of the time.
+static func lying(fa: Fauna, a: Fauna.Animal) -> String:
+	if a.act != "sleep" or a.rig == null or a.rig.anim == null or not a.rig.anim.has_animation("Sleep"):
+		return ""
+	if not a.young and a.rig.anim.has_animation("Rest") and fposmod(fa.age * 0.02 + a.phase, 1.0) < 0.5:
+		return "Rest"
+	return "Sleep"
+
+
+# --- Perches ------------------------------------------------------------------------------------
+
+const ROOST_M: float = 26.0  # how far a bird goes for a place to sleep
+
+
+## Must a bird that comes now sit up high?
+static func wants_perch(l: Dictionary, night: float) -> bool:
+	return str(l.get("perch", "")) == "only" or (bool(l.get("roost", false)) and night > 0.5)
+
+
+static func _fly_to(a: Fauna.Animal, perch: Vector3, up: float) -> void:
+	var way: Vector3 = perch - a.pos
+	way.y = 0.0
+	a.perch = true
+	a.state = Fauna.St.FLY
+	a.target = perch
+	a.alt = 0.6
+	a.vel = way.normalized() * 1.5 + Vector3(0, up, 0)
+
+
+## Up to a free perch for the night; without one it flies off until morning.
+static func _to_roost(fa: Fauna, a: Fauna.Animal) -> void:
+	var p: Vector3 = fa._pick_perch(a.pos, ROOST_M)
+	if p == Vector3.INF:
+		fa._cooldown[a.key] = 60.0
+		fa._leave(a)
+		return
+	_fly_to(a, p, 3.0)
+
+
+## A perching hunter moves on: silently, to a perch some way off.
+static func glide(fa: Fauna, a: Fauna.Animal) -> void:
+	var far: Array[Vector3] = []
+	for k: int in 6:
+		var p: Vector3 = fa._pick_perch(a.pos + Vector3(18, 0, 0).rotated(Vector3.UP, fa._rng.randf() * TAU), 11.0)
+		if p != Vector3.INF and absf(p.y - a.pos.y) < 9.0:
+			far.append(p)
+	if far.is_empty():
+		a.t = 10.0
+		return
+	_fly_to(a, far[fa._rng.randi() % far.size()], 1.6)
+
+
+# --- Young --------------------------------------------------------------------------------------
+
+## The key of the animal a young one keeps to: "deer|5|y0" -> "deer|5|0"; on the water a line, "|y1" -> "|y0".
+static func guide_key(key: String, in_line: bool) -> String:
+	var at: int = key.rfind("|") + 1
+	var k: int = int(key.substr(at + 1))
+	return key.left(at) + ("y%d" % (k - 1) if in_line and k > 0 else "0")
+
+
+## Sets up the first animal of a group with young, or one of the young (true).
+static func born(fa: Fauna, a: Fauna.Animal) -> bool:
+	var y: Dictionary = a.life["young"]
+	if a.key.ends_with("|0"):
+		a.wears = str(y.get("parent", ""))
+		a.size = maxf(a.size, float(FaunaRules.def(a.sp).get("scale", 1.0)))
+	a.young = a.key.get_slice("|", 2).begins_with("y")
+	if a.young:
+		a.wears = str(y.get("model", ""))
+		a.size *= float(y.get("size", 0.6))
+		if y.has("girth"):
+			a.girth = float(y["girth"])
+		_find_guide(fa, a)
+	return a.young
+
+
+static func _find_guide(fa: Fauna, a: Fauna.Animal) -> void:
+	var want: String = guide_key(a.key, a.kind == "swim")
+	a.guide = null
+	for o: Fauna.Animal in fa.animals:
+		if o.key == want and o.state != Fauna.St.LEAVE:
+			a.guide = o
+
+
+## Where a young one is put down: beside its mother, wherever she is by now (INF: she isn't there yet).
+static func beside_guide(fa: Fauna, a: Fauna.Animal) -> Vector3:
+	var g: Fauna.Animal = a.guide
+	if g == null:
+		return Vector3.INF
+	if a.kind == "swim":
+		var p: Vector3 = g.pos + Vector3(sin(g.yaw), 0, cos(g.yaw)) * _line_gap(a)
+		return p if fa.open_water(p) and fa.world.field.is_water(fa._hex_at(p)) else g.pos
+	return fa.find_spot(a.sp, g.hex, g.pos, 1.6)
+
+
+## True while its guide is about. A young one left alone for a few seconds goes too.
+static func _guided(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
+	if a.guide != null and a.guide.state != Fauna.St.LEAVE and a.guide in fa.animals:
+		a.alone_t = 0.0
+		return true
+	a.alone_t += dt
+	_find_guide(fa, a)
+	if a.alone_t > 4.0:
+		fa._leave(a)
+	return false
+
+
+## Stays near its mother and runs to her when she has gone on; lies down when she does.
+static func _keep_up(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
+	if not _guided(fa, a, dt):
+		return false
+	var g: Fauna.Animal = a.guide
+	var gap: float = fa._girth(a) + fa._girth(g) + 0.3
+	var way: Vector3 = a.pos - g.pos
+	way.y = 0.0
+	var d: float = way.length()
+	a.home = g.pos
+	if g.act == "sleep" and a.act == "" and d < gap * 2.5:
+		a.act = "sleep"
+		a.nap_until = g.nap_until
+		return true
+	if not (a.act in ["", "follow"]) or d < (gap + 0.55 if a.act == "follow" else maxf(gap * 2.6, gap + 1.0)):
+		if a.act == "follow":
+			end(a)
+			a.state = Fauna.St.IDLE
+			a.bob = 0.0
+		return false
+	if a.look_t <= 0.0 or a.act == "":
+		a.look_t = LOOK_S
+		var to: Vector3 = g.pos + way / d * gap
+		to.y = fa._ground_y(to)
+		if not _path_ok(fa, a, to):
+			return false
+		a.target = to
+		a.act = "follow"
+	a.state = Fauna.St.WALK
+	_run(fa, a, dt, clampf(d * 0.7, 0.75, float(a.life.get("run", 3.0)) * 1.3))
+	return true
+
+
+static func _line_gap(a: Fauna.Animal) -> float:
+	return (0.34 if a.key.ends_with("|y0") else 0.19) * a.size
+
+
+## Ducklings: one behind the other in their mother's wake, bunching a little when she stops.
+static func _paddle(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
+	a.phase += dt * 5.0
+	a.bob = sin(a.phase) * 0.004
+	a.pos.y = fa._water_y(a.pos) - 0.004
+	if not _guided(fa, a, dt):
+		return true
+	var g: Fauna.Animal = a.guide
+	var asleep: bool = g.act == "sleep"
+	a.act = "sleep" if asleep else ""
+	a.state = Fauna.St.SWIM
+	var side: float = sin(fa.age * 0.7 + a.phase * 0.02 + float(hash(a.key) % 7)) * 0.07
+	var to: Vector3 = g.pos + Basis(Vector3.UP, g.yaw) * Vector3(side, 0, _line_gap(a)) - a.pos
+	to.y = 0.0
+	var d: float = to.length()
+	if d > 0.05:
+		var np: Vector3 = a.pos + to / d * minf(minf(d * 1.8, 1.9) * dt, d)
+		if fa.world.field.is_water(fa._hex_at(np)) and fa.open_water(np):
+			a.pos = np
+		fa._face(a, to if d > 0.12 else g.pos - a.pos, dt, 4.0)
+	a.head_yaw = lerpf(a.head_yaw, 1.75 if asleep else 0.35 * sin(fa.age * 0.9 + a.phase * 0.05), minf(dt * 2.0, 1.0))
+	a.head_pitch = lerpf(a.head_pitch, 0.25 if asleep else 0.0, minf(dt * 2.0, 1.0))
 	return true
 
 
@@ -211,60 +415,40 @@ static func _sleep(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 
 ## A free place on dry clean ground at the water's edge within WATER_M, or Vector3.INF.
 static func water_spot(fa: Fauna, a: Fauna.Animal) -> Vector3:
-	var f: HexField = fa.world.field
 	var turn: float = fa._rng.randf() * TAU
 	for k: int in 12:
 		var way := Vector3(cos(turn + TAU * k / 12.0), 0, sin(turn + TAU * k / 12.0))
-		var d: float = 2.0
-		while d <= WATER_M:
-			var h: int = fa._hex_at(a.pos + way * d)
-			if h < 0:
-				break
-			if f.is_water(h):
-				# Back to the last dry metre before it.
-				var p: Vector3 = a.pos + way * d
-				for i: int in 12:
-					p -= way * 0.25
-					if not f.is_water(fa._hex_at(p)):
-						break
-				p -= way * (0.15 + FaunaSpace.radius_of(a.sp, a.kind) * a.size)
-				p.y = fa._ground_y(p)
-				if _path_ok(fa, a, p):
-					return p
-				break
-			d += 1.0
+		var p: Vector3 = FaunaShore.edge(fa, a.pos, way, WATER_M)
+		if p == Vector3.INF:
+			continue
+		p -= way * FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.6
+		p.y = fa._ground_y(p) + FaunaShore.bank(fa, p, FaunaShore.wet(fa, p))
+		if _path_ok(fa, a, p):
+			return p
 	return Vector3.INF
 
 
 static func _path_ok(fa: Fauna, a: Fauna.Animal, to: Vector3) -> bool:
 	var f: HexField = fa.world.field
-	if not FaunaRules.spot_ok(f, fa._w(to), 0.3) or not fa.spot_free(to, a.sp, a.kind, a, a.size):
+	if (not FaunaRules.spot_ok(f, fa._w(to), 0.3) and not FaunaShore.beach(fa, to)) or not fa.spot_free(to, a.sp, a.kind, a, a.size):
 		return false
 	var n: int = maxi(1, int(a.pos.distance_to(to) / 1.2))
 	for i: int in range(1, n + 1):
 		var p: Vector3 = a.pos.lerp(to, float(i) / n)
-		if f.is_water(fa._hex_at(p)) or not FaunaRules.spot_ok(f, fa._w(p), 0.25) or fa.space.blocked(p, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.7):
+		if (not FaunaRules.spot_ok(f, fa._w(p), 0.25) and not FaunaShore.beach(fa, p)) or fa._props_blocked(p, FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.7):
 			return false
 	return true
-
-
-## The direction of the nearest water within a stride, or ZERO.
-static func _wet_way(fa: Fauna, p: Vector3) -> Vector3:
-	for d: float in [0.8, 1.5]:
-		for k: int in 12:
-			var way := Vector3(cos(TAU * k / 12.0), 0, sin(TAU * k / 12.0))
-			if fa.world.field.is_water(fa._hex_at(p + way * d)):
-				return way
-	return Vector3.ZERO
 
 
 static func _drink(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	if fa._scared(a, float(a.life.get("shy", 2.6))) or a.act_t <= 0.0:
 		end(a)
+		a.target = fa._wander_target(a, 4.0)  # back up the bank
+		a.state = Fauna.St.WALK
 		return false
 	a.state = Fauna.St.GRAZE
 	if a.wet == Vector3.ZERO:
-		a.wet = _wet_way(fa, a.pos)
+		a.wet = FaunaShore.toward(fa, a.pos)
 	fa._face(a, a.wet, dt, 3.0)
 	a.gait = lerpf(a.gait, 0.0, minf(dt * 5.0, 1.0))
 	# Head down for most of it, up now and then to look round.

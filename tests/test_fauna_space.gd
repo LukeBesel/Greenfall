@@ -135,6 +135,43 @@ func test_live_fauna_refuses_overlapping_spots() -> void:
 	assert_gt(gap, FaunaSpace.radius_of("fox", "quad") + FaunaSpace.radius_of("deer", "deer") - 0.05, "pushed apart")
 
 
+## Out of town the globe curves away under the hub's frame: height counts from the ground there.
+func test_props_and_trees_far_from_the_hub() -> void:
+	var lamp := AABB(Vector3(99.2, -8.0, 0), Vector3(1.6, 5.4, 0.4))
+	assert_false(FaunaSpace.perch_sized(lamp), "below the frame's own ground")
+	assert_true(FaunaSpace.perch_sized(lamp, -8.0), "a lamp post on the ground there")
+	assert_true(FaunaSpace.prop_sized(lamp, -8.0))
+	var s := FaunaSpace.new()
+	var m: Mesh = FloraKit.mesh("tree_oak_2")
+	s._add_plant("tree_oak_2", AABB(Vector3(97, -8, -3), Vector3(5, 7, 5)), Transform3D(Basis(), Vector3(100, -8, 0)), m)
+	assert_between(s.perches.size(), 1, 3, "a tree has places to sit")
+	assert_true(s.blocked(Vector3(100, -8, 0), 0.2), "its trunk is in the way")
+	assert_false(s.blocked(Vector3(102, -8, 0), 0.2), "under its crown there is room")
+	for age: int in [1, 2]:
+		for sp: int in FloraKit.TREES.size():
+			var tm: Mesh = FloraKit.mesh(FloraKit.tree(sp, age, false))
+			var bs: Array[Vector4] = FaunaSpace.boughs(tm)
+			assert_gt(bs.size(), 0, "%s has a bough to sit on" % FloraKit.tree(sp, age, false))
+			for b: Vector4 in bs:
+				assert_lte(b.w, FaunaSpace.BOUGH_SWAY)
+	s._add_plant("fern", AABB(Vector3(0, 0, 0), Vector3(1, 0.6, 1)), Transform3D(), m)
+	assert_false(s.blocked(Vector3(0, 0, 0), 0.2), "ferns are walked through")
+
+
+func test_no_perch_inside_a_lamp() -> void:
+	var s := FaunaSpace.new()
+	s.perches = PackedVector3Array([Vector3(0, 4.6, 0), Vector3(0, 5.2, 0), Vector3(9, 4.6, 0)])
+	s._tall = [AABB(Vector3(-0.1, 0, -0.1), Vector3(0.2, 4.6, 0.2)), AABB(Vector3(-0.3, 4.4, -0.3), Vector3(0.6, 0.8, 0.6))]
+	s._drop_covered()
+	assert_eq(s.perches, PackedVector3Array([Vector3(0, 5.2, 0), Vector3(9, 4.6, 0)]), "the pole's top is inside the lantern")
+
+
+func test_crowns_over_lamps() -> void:
+	assert_true(FaunaSpace.crown_sized(AABB(Vector3(-3, 0, -3), Vector3(6, 7, 6))), "a street tree")
+	assert_false(FaunaSpace.crown_sized(AABB(Vector3(-10, 0, -10), Vector3(20, 15, 20))), "a building")
+	assert_false(FaunaSpace.crown_sized(AABB(Vector3(-3, 8, -3), Vector3(6, 4, 6))), "a roof top")
+
+
 func test_songbird_perches() -> void:
 	assert_true(FaunaSpace.perch_sized(AABB(Vector3(-0.8, 0.1, -0.2), Vector3(1.6, 5.4, 0.4))), "a lamp post")
 	assert_true(FaunaSpace.perch_sized(AABB(Vector3(0, 9.0, 0), Vector3(3.0, 0.6, 0.5))), "a roof crown")

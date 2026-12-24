@@ -575,31 +575,31 @@ msgstr "ベーラーがまだない。収納のゴミをゴミ箱へ運ぼう。
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "ゴミ箱に入れられるのはベールだけになったよ。[%s]でベールを作って、はかりにのせよう。"
 
-#: fauna/fauna.gd:2572
+#: fauna/fauna.gd:2626
 msgid "E   pet %s"
 msgstr "E   %sをなでる"
 
-#: fauna/fauna.gd:2573
+#: fauna/fauna.gd:2627
 msgid "E   pet the cat"
 msgstr "E   ネコをなでる"
 
-#: fauna/fauna.gd:2631
+#: fauna/fauna.gd:2685
 msgid "E   scatter crumbs for the birds"
 msgstr "E   鳥にパンくずをまく"
 
-#: fauna/fauna.gd:2679
+#: fauna/fauna.gd:2733
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレクションに追加した。"
 
-#: fauna/fauna.gd:2735
+#: fauna/fauna.gd:2789
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%sだよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:3156 ui/subtitles.gd:890
+#: fauna/fauna.gd:3212 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
-#: fauna/fauna.gd:3245
+#: fauna/fauna.gd:3301
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "写真を撮った：%s。コレクションに入ったよ。"
 
@@ -18098,6 +18098,46 @@ msgstr "自動でロボットを作る。「ボットベイ → ファブリケ�
 #: data/fabricator.json:desc
 msgid "A machine that makes more robots for your bases. Set the mix in Bot Bay → Fabricator."
 msgstr "基地のロボットを増やす機械。「ボットベイ → ファブリケーター」で配分を決めよう。"
+
+#: data/fauna.json:species[hedgehog].name
+msgid "Hedgehog"
+msgstr ""
+
+#: data/fauna.json:species[hedgehog].codex.hint
+msgid "Where: gardens and verges after dark, once a patch is planted."
+msgstr ""
+
+#: data/fauna.json:species[hedgehog].codex.desc
+msgid "Out at dusk and busy until dawn, nose down, turning over every leaf. It rolls up when Lumi comes too close. Give it a moment and the nose comes out first."
+msgstr ""
+
+#: data/fauna.json:species[hedgehog].photo.name
+msgid "Photo: Hedgehog"
+msgstr ""
+
+#: data/fauna.json:species[hedgehog].photo.desc
+msgid "It had just decided Lumi wasn't a badger."
+msgstr ""
+
+#: data/fauna.json:species[tawny_owl].name
+msgid "Tawny Owl"
+msgstr ""
+
+#: data/fauna.json:species[tawny_owl].codex.hint
+msgid "Where: lamp posts, roofs and trees at night, over growing ground."
+msgstr ""
+
+#: data/fauna.json:species[tawny_owl].codex.desc
+msgid "Look up at the lamp posts. It sits as still as part of the post, then drops off and glides to the next one without a sound. By day there's no finding it."
+msgstr ""
+
+#: data/fauna.json:species[tawny_owl].photo.name
+msgid "Photo: Tawny Owl"
+msgstr ""
+
+#: data/fauna.json:species[tawny_owl].photo.desc
+msgid "It turned its head to look at the lens. Only the head."
+msgstr ""
 
 #: data/frontiers.json:kinds[dust_flats].tagline
 msgid "Sand dunes, half-buried wrecks and a dead solar farm."

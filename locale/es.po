@@ -575,31 +575,31 @@ msgstr "Aún no hay empacadora. Lleva tu cofre al contenedor."
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "El contenedor ya solo acepta pacas. Pulsa [%s] para hacer una y llévala a la báscula."
 
-#: fauna/fauna.gd:2572
+#: fauna/fauna.gd:2626
 msgid "E   pet %s"
 msgstr "E   acariciar a %s"
 
-#: fauna/fauna.gd:2573
+#: fauna/fauna.gd:2627
 msgid "E   pet the cat"
 msgstr "E   acariciar al gato"
 
-#: fauna/fauna.gd:2631
+#: fauna/fauna.gd:2685
 msgid "E   scatter crumbs for the birds"
 msgstr "E   echar migas a los pájaros"
 
-#: fauna/fauna.gd:2679
+#: fauna/fauna.gd:2733
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Los pájaros han decidido que eres de fiar. Bolsa de migas añadida a tu Colección."
 
-#: fauna/fauna.gd:2735
+#: fauna/fauna.gd:2789
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La gata ha decidido que eres suyo. Te presento a %s. Ahora vive en esta base."
 
-#: fauna/fauna.gd:3156 ui/subtitles.gd:890
+#: fauna/fauna.gd:3212 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nuevo avistamiento: %s. Ya está en el Códice."
 
-#: fauna/fauna.gd:3245
+#: fauna/fauna.gd:3301
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto hecha: %s. Está en tu Colección."
 
@@ -18129,6 +18129,46 @@ msgstr "Fabrica robots él solo. Actívalo y mejóralo en Bahía de robots → F
 #: data/fabricator.json:desc
 msgid "A machine that makes more robots for your bases. Set the mix in Bot Bay → Fabricator."
 msgstr "Una máquina que hace más robots para tus bases. Elige la mezcla en Bahía de robots → Fabricador."
+
+#: data/fauna.json:species[hedgehog].name
+msgid "Hedgehog"
+msgstr ""
+
+#: data/fauna.json:species[hedgehog].codex.hint
+msgid "Where: gardens and verges after dark, once a patch is planted."
+msgstr ""
+
+#: data/fauna.json:species[hedgehog].codex.desc
+msgid "Out at dusk and busy until dawn, nose down, turning over every leaf. It rolls up when Lumi comes too close. Give it a moment and the nose comes out first."
+msgstr ""
+
+#: data/fauna.json:species[hedgehog].photo.name
+msgid "Photo: Hedgehog"
+msgstr ""
+
+#: data/fauna.json:species[hedgehog].photo.desc
+msgid "It had just decided Lumi wasn't a badger."
+msgstr ""
+
+#: data/fauna.json:species[tawny_owl].name
+msgid "Tawny Owl"
+msgstr ""
+
+#: data/fauna.json:species[tawny_owl].codex.hint
+msgid "Where: lamp posts, roofs and trees at night, over growing ground."
+msgstr ""
+
+#: data/fauna.json:species[tawny_owl].codex.desc
+msgid "Look up at the lamp posts. It sits as still as part of the post, then drops off and glides to the next one without a sound. By day there's no finding it."
+msgstr ""
+
+#: data/fauna.json:species[tawny_owl].photo.name
+msgid "Photo: Tawny Owl"
+msgstr ""
+
+#: data/fauna.json:species[tawny_owl].photo.desc
+msgid "It turned its head to look at the lens. Only the head."
+msgstr ""
 
 #: data/frontiers.json:kinds[dust_flats].tagline
 msgid "Sand dunes, half-buried wrecks and a dead solar farm."
