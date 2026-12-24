@@ -146,6 +146,23 @@ static func prop_sized(bb: AABB, ground: float = 0.0) -> bool:
 	return bb.position.y - ground < PROP_MAX_BOTTOM and bb.end.y - ground > 0.25
 
 
+## A town's street furniture is one mesh to a block: its cars, vans and barriers are known by what makes
+## them solid.
+func _add_solid(cs: CollisionShape3D) -> void:
+	var shape := cs.shape as BoxShape3D
+	var body := cs.get_parent() as StaticBody3D
+	if shape == null or body == null or cs.disabled or not body.collision_layer & (1 | PhysLayers.PROP):
+		return
+	var xf: Transform3D = frame * cs.global_transform
+	if reach < INF and Vector2(xf.origin.x, xf.origin.z).distance_to(center) > reach:
+		return
+	var box := AABB(shape.size * -0.5, shape.size)
+	var bb: AABB = xf * box
+	if long_thing(shape.size * xf.basis.get_scale(), bb, _ground_under(bb)):
+		add_long(xf, box)
+		_n += 1
+
+
 ## A mesh of this size (upright, metres) on the ground that is long and narrow: animals walk round it.
 static func long_thing(size: Vector3, bb: AABB, ground: float = 0.0) -> bool:
 	return maxf(size.x, size.z) <= LONG_MAX and minf(size.x, size.z) <= LONG_WIDE and size.y >= 0.4 and size.y <= 4.5 \
@@ -249,6 +266,8 @@ func scan_step(budget_us: int) -> bool:
 				elif long_thing(mi.mesh.get_aabb().size * mxf.basis.get_scale(), bb2, gy2):
 					add_long(mxf, mi.mesh.get_aabb())
 					_n += 1
+		elif node is CollisionShape3D:
+			_add_solid(node as CollisionShape3D)
 		for c: Node in node.get_children():
 			_stack.append(c)
 	_skip = []

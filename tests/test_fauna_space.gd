@@ -349,3 +349,21 @@ func test_a_parked_car_is_in_the_way_as_it_stands() -> void:
 	assert_false(s.blocked(car.position + across * -1.8, 0.2))
 	assert_false(FaunaSpace.long_thing(Vector3(12, 0.2, 2.5), AABB(Vector3(-6, 0, -1), Vector3(12, 0.2, 2.5))), "a flat walkway")
 	assert_false(FaunaSpace.long_thing(Vector3(12, 0.5, 1), AABB(Vector3(-6, 3, -1), Vector3(12, 0.5, 1))), "a beam overhead")
+
+
+## In a town the cars of a block are one mesh; each has its own solid box.
+func test_a_car_of_a_town_block_is_known_by_its_solid_box() -> void:
+	var body := StaticBody3D.new()
+	add_child_autofree(body)
+	var car := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(1.8, 1.4, 4.4)
+	car.shape = box
+	body.add_child(car)
+	car.position = Vector3(30, 0.7, 30)
+	var s := FaunaSpace.new()
+	assert_eq(s.scan(body), 1)
+	assert_true(s.blocked(Vector3(30, 0, 31.9), 0.1))
+	assert_false(s.blocked(Vector3(31.8, 0, 30), 0.2))
+	body.collision_layer = PhysLayers.PROP << 3
+	assert_eq(FaunaSpace.new().scan(body), 0, "not solid for anyone here")
