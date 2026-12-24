@@ -779,6 +779,9 @@ func _save_summary_variants() -> Array[String]:
 
 func _on_continue() -> void:
 	if _save.is_empty():
+		if CradleMode.set_aside_cut_landing(0) and CradleMode.select_world(0):
+			_go(true)  # the first save of a new game was cut off: that game starts again
+			return
 		_open_profiles()
 		return
 	_go(true)
