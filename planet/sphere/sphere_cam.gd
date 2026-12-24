@@ -474,10 +474,10 @@ func _restore_posts(posts: Array, delta: float = 0.0) -> void:
 
 ## [h4] What hangs on a post (the scale's hand and lettering: meta "sight_parts") goes with it.
 static func _post_layers(post: MeshInstance3D, layers: int) -> void:
-	post.layers = layers
+	LiveLayers.put(post, layers)
 	for part: Variant in post.get_meta("sight_parts", []):
 		if is_instance_valid(part):
-			(part as VisualInstance3D).layers = layers
+			LiveLayers.put(part as VisualInstance3D, layers)
 
 
 ## A thin prop shouldn't shorten or pitch the arm. Instead, let only
