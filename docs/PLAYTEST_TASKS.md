@@ -26,18 +26,30 @@ or says "after ...", write why in the report, take the next one, and come back t
    languages in `locale/` (docs/LOCALIZATION.md).
 9. Lumi and Juno keep their looks. Keep docs/ADJUSTING.md right when you move a number.
 
-## First of all (24 December): the save fix, in an exported Windows build
+## First of all (24 December, 07:00 UTC): the joined version, in an exported Windows build
 
-You found it: from `08de3fc22` on, every save fails on Windows and NEW GAME does nothing. Thank you, that stopped a broken version.
-**The commit to test is `e773cdc33137c9db268fbfa453332da595e28d50` on `team/batch-twenty-six`**, exactly this one. It holds the save fix.
-It is a candidate: the other tests are still running. Don't test `08de3fc22`, `d7fcb7a6b` or anything else without the fix, and don't make a second fix.
+Thank you for the save test of `e773cdc33`. This replaces it.
+**The commit to test is `11dc4597a98c6422867f84d3d6133e3f942c563d` on `team/batch-twenty-six`**, exactly this one. It holds the save fix and
+a fix for a freeze at the very first start: the game could stay on its first picture (GREENFALL and a planet) for good.
+It is a candidate: other tests are still running. Test nothing older, and don't make a second fix.
 
-In this order:
+Build it once with `tools/make_builds.sh` and use that **exported** Windows build for everything here. **Never delete or
+empty the laptop's real `%APPDATA%` folder.** For an empty start, set `APPDATA` to a new, empty folder in the
+command window that starts the game, for that window only. Check in the first run that the game really writes there.
 
-1. The save fix, in an **exported** Windows build of that commit made with `tools/make_builds.sh`, not only in the editor, with an empty save folder: NEW GAME, play a few minutes, save, quit, start again, CONTINUE. Then a second save over the first. Everything must still be there, and the log must have no save error. **Push the answer to `team/playtest` right away, before number 2.** After that the same with a copy of an older save.
-2. Job 0 on the same build: 30 minutes of play on Low with saving, quitting and continuing.
-3. The frame rate on Low, as on `418a4040f` (24.6 FPS), with the same scene and settings.
-4. The two open results of `team/playtest-saves`.
+In this order. Results go in `docs/PLAYTEST_REPORT.md` on `team/playtest`, **pushed right after each part**:
+
+1. Saving: NEW GAME, play a few minutes, save, quit, start again, CONTINUE. Everything must still be there, and the log must have no save error.
+2. First starts, as many as you can in about two hours, each with a new empty folder and with `-- --orbit --no-intro`. A start is good when the log says
+   `[first-picture] scripts ready`; then close it. Allow **at least 10 minutes** before you call one stuck, and never close a slow one earlier. Do some of them while
+   the laptop is busy with something else. Write down how many, how many got stuck or crashed, and the shortest and longest time. If the log says
+   `starting again without the picture`, note that too: then the way out below was needed.
+3. The way out, once: start with `-- --stuck-loader`, which makes the loading stop on purpose. After about three minutes the game must close,
+   open again by itself without the first picture, and reach the title. Look for `the loader stands still` in the log. The new window may not write to the
+   same log, so watch the screen as well. Then see in the task manager that only one game is left.
+4. 30 minutes of play on Low on the same build, with saving, quitting and continuing (job 0), and the frame rate as on `418a4040f` (24.6 FPS).
+   If you have already begun this on `e773cdc33`, write down what you have, and do the 30 minutes on this commit.
+5. The two open results of `team/playtest-saves`.
 
 Lucas wants the game finished soon, so **don't build anything new**: only fix crashes, getting stuck, lost
 progress, and unreadable or broken screens. Where a job below asks for something new, skip it.
