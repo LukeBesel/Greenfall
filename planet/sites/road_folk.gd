@@ -63,9 +63,14 @@ static func attach(so: SliceOrbit) -> void:
 	node.name = "RoadFolk"
 	node.orbit = so
 	node.registry = so.w.get("interactables")
-	node.set_process(false)
 	so.add_child(node)
 	node.call_deferred("_plan")
+
+
+## A node with a _process gets it switched on as it enters the tree. Worlds from before the road have none to
+## stand on: nobody comes there (lay_out).
+func _ready() -> void:
+	set_process(false)
 
 
 func _plan() -> void:
