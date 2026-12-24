@@ -39,6 +39,10 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | (here) | the films at 100% make their shaders while the game is in view (`film_shaders` in a planet's preload.json, `ShaderPreheat.film`), build their set undrawn, and no station card lies over them |
 | (here) | desert colours for Ochre's animals, a browner rabbit (`coat_gain` in fauna.json, `COAT_GAIN` in fauna_rig.gd) |
 | (here) | the travel picture stays until the next planet is built, one title after a landing, a moving bar on the first flight, the resting robot's z clear of its job mark |
+| `team/playtest-hunt-*`, `-close-first`, `-esc-under-hint`, `-two-hints` | eleven small repairs from the Dell's bug hunt, each with its own test |
+| (here) | animals walk round parked cars, barriers and pipes (`add_long`, `long_thing` in fauna/fauna_space.gd) |
+| (here) | the Parts Finder, Seedling and Drip work faster at each level like the other robots; a crew robot that crosses a Recharge Pad drives 40% faster for a while; Verdance's old ending no longer plays on other planets after the true one |
+| (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
 
