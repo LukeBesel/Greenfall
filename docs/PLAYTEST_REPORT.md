@@ -12,11 +12,23 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final test of e773cdc33, the candidate with your save fix (23 December, 22:55, in progress)
+### Final test of e773cdc33, the candidate with your save fix (23 December, 23:20, in progress)
+
+**First answer: your save fix works in the exported Windows game.** Built with `tools/make_builds.sh` from exactly e773cdc33 (19 minutes, no failure, the start check passed). Played by a script in the real `Greenfall.exe` with its window, 1280x720 on Low, not by hand; battery at 10%, charger with a loose contact.
+
+| In the exported game of e773cdc33 | Result |
+|---|---|
+| NEW GAME with an empty save folder | **Starts now.** The profile is written under its real name, with a `.bak`. In f4181369 nothing happened here |
+| ... until the new world is open, save, quit, CONTINUE | **Not finished.** The test stopped itself while the world was loading, because only 332 MB of memory were free (its own limit is 400; another program on the laptop took 760 MB at that time). No crash seen. The second try is running |
+| CONTINUE with a copy of an older save (a new game written by the exported 4d873be9) | Opens. Cubes, robots, upgrades and place are the same as when it was saved |
+| Second save over the first | `slot_0.save` is new, the one before it is `slot_0.save.bak`, no `.tmp` is left |
+| Game ended by force as in Task Manager, started again, CONTINUE | Everything is there. 2 seconds of play were gone, the save was 3 seconds old |
+| Closed with the window's X | Saves, and closes without the question about quitting without saving |
+| Save errors in the log | None. No `ERROR` and no `SCRIPT ERROR` line in either start |
 
 | Step | State |
 |---|---|
-| 1. Save fix in an exported Windows build | The build is being made with `tools/make_builds.sh` since 22:50. **UNTESTED until it says otherwise here.** The answer is pushed on its own, before step 2 |
+| 1. Save fix in an exported Windows build | Old save, second save and CONTINUE: done, they work. NEW GAME to CONTINUE: second try running |
 | 2. Job 0, 30 minutes on Low by hand | Waits for the build and for the laptop's screen (the screen saver is on since 21:36, only a person at the laptop can end it) |
 | 3. Frame rate on Low | After step 2 |
 | 4. The two open results of `team/playtest-saves` | **The test files are done, all passed.** The two real windows are still open, they need the screen too |
@@ -27,7 +39,7 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 - **Not run on it:** 18 more test files since the last merge, named in the pull request text.
 - **Known limits:** no screen lists the copies of a game that was not chosen; an older version of the game running beside this one still writes over its save.
 
-The laptop's battery is at 15% and the charger's plug has a loose contact. If this report stops here, that is why.
+The laptop's battery is at 10% and the charger's plug has a loose contact. If this report stops here, that is why.
 
 ### STOP for f4181369, d7fcb7a6b and `team/lead` as it is: on Windows a new player cannot start, and no save is written (23 December, 22:40)
 
