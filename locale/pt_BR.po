@@ -16,7 +16,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr "NOVO NA EQUIPE  ·  %s"
 
-#: art/vfx.gd:578
+#: art/vfx.gd:586
 msgid "Needs Lift %d"
 msgstr "Requer Força de elevação %d"
 

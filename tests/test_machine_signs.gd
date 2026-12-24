@@ -107,6 +107,19 @@ func test_a_sign_on_a_stalk_stands_on_its_foot() -> void:
 	assert_false(hw.is_in_group(&"yard_sight_post"))
 
 
+func test_rings_on_a_lamp_post_go_out_of_view_with_it() -> void:
+	var k: YardArt.Kit = YardLampModel.kit()
+	MachineArt.put_sign(k, "trash_bin", Vector3(0, 2.4, 0.2))
+	var post: MeshInstance3D = k.mi()
+	add_child_autofree(post)
+	var ring := post.get_node("SignHardware") as MeshInstance3D
+	var was: int = ring.layers
+	SphereCam._post_layers(post, 1 << (SphereCam.POST_LAYER - 1))
+	assert_eq(ring.layers, post.layers, "no ring is left hanging in the air")
+	SphereCam._post_layers(post, was)
+	assert_eq(ring.layers, was)
+
+
 func test_low_shows_the_low_meshes() -> void:
 	var post: MeshInstance3D = MachineArt.sign_post("baler", 2.1).mi(0.12)
 	add_child_autofree(post)

@@ -15,7 +15,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr ""
 
-#: art/vfx.gd:578
+#: art/vfx.gd:586
 msgid "Needs Lift %d"
 msgstr ""
 
