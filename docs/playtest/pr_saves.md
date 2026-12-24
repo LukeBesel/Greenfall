@@ -1,7 +1,7 @@
 # Pull request text: team/playtest-saves
 
-**IN PROGRESS, do not merge yet.** The branch was merged with team/lead 4d873be9 on 23 December, and no test has run on that
-merged state. Every result below is from 1a8f5f46 (team/lead 845c0f41), before that merge.
+**IN PROGRESS, do not merge yet.** The save tests pass on the state merged with team/lead 4d873be9. Three of the other test
+files failed in a run during which the laptop slept; they are queued to run on team/lead's code and on this branch.
 
 ---
 
@@ -22,15 +22,19 @@ Requested by Lucas (job 6 of docs/PLAYTEST_TASKS.md).
 - One repair for a world whose own file is gone: team/lead's `restore_missing()` stays, with its message to the player. It now puts back the newest of the `.bak` and the side copies, and it also runs on the title. `erased.save` still decides whether that game was erased on purpose. The branch's own second repair is gone.
 - Four new texts in all six languages, added by hand because python is not on this laptop. Please run `tools/extract_strings.py --check`.
 
-**How it was tested** (Windows, headless GUT, 1a8f5f46, before the merge with 4d873be9)
-- New `tests/test_save_two_games.gd`, 25 tests. 10 of the first 13 failed on the code without the fix. The 11 added after a code review all failed on the code before that review. All 25 passed.
-- Passed: save_two_games 25, save_damage, save_timing, close_request, profiles, pickup_resume, campaign_parts and l10n (135 of 135 together); bughunt_newer_tmp, bughunt_saves_known, save and save_tree (14 of 14 together); steam 16/16, flat_import 6/6, cradle_mode 15/15, profile_rewards 10/10, orbit_save 5/5, garden_save 8/8, homeward 42/42, remote_progress 37/37, events_save 3/3, orbit_migrate 3/3, crew_ride 25/25.
-- Failed: old_saves, 7 of 8. The one failure (`test_version_1_flat`) is an engine message about an imported model (dirty_football, "invalid UID"), counted by GUT as an error; no check of a save failed. On team/lead's own code (845c0f41) in the same working copy, the same test fails with the same message. That run was then cut off by the time limit, so team/lead has no result for the other seven tests.
-- Cut off by the time limit: the new import of that model, and the run of old_saves on this branch after it. Neither gave a result.
+**How it was tested** (Windows, headless GUT)
+- New `tests/test_save_two_games.gd`, 25 tests. 10 of the first 13 failed on the code without the fix. The 11 added after a code review all failed on the code before that review.
+- On ded14347 (merged with team/lead 4d873be9): the save tests, 173 of 173 in 14 files: save_two_games 25, bughunt_saves_launch 8 (team/lead's own test for `restore_missing()` is in it), save_damage 15, save_timing 2, close_request 4, profiles 25, pickup_resume 14, campaign_parts 39, l10n 11, bughunt_newer_tmp 2, bughunt_saves_known 4, save 4, save_tree 4, steam 16.
+- On ded14347, other files that passed whole: beat 16, bloom_closed_release 2, bughunt_beetle_pay 5, bughunt_codex_text 4, bughunt_decor_lumi 1, bughunt_decor_sled 2, bughunt_ending_mouse 5, bughunt_garden_mode 8, bughunt_keys 16.
+- On 1a8f5f46, before that merge: flat_import 6/6, cradle_mode 15/15, profile_rewards 10/10, orbit_save 5/5, garden_save 8/8, homeward 42/42, remote_progress 37/37, events_save 3/3, orbit_migrate 3/3, crew_ride 25/25.
+
+**Failed, not explained for certain yet** (ded14347)
+- bughunt_ending_play 4 of 8 and bughunt_decor_spots 1 of 2. The laptop slept during that run: single frames took 9 and 35 minutes. Both files wait by the clock and play with saving switched off. They have not run on team/lead's code yet, so it is not proven that the sleep is the cause.
+- bughunt_decor_robots 5 of 6: an engine message about an imported model (old_drill_press, "invalid UID"), counted by GUT as an error.
+- old_saves 7 of 8 on 1a8f5f46 (`test_version_1_flat`): the same kind of message about another model (dirty_football). On team/lead's own code (845c0f41) in the same working copy the same test fails with the same message; the time limit then cut that run off.
 
 **UNTESTED**
-- Everything on the state merged with 4d873be9.
-- 36 more test files that use saves: queued, not run.
+- 6 of the other files that use saves were cut off or not reached (bughunt_levels_crew, bughunt_loader_fail, bughunt_telescope_open, cine_keys, climate_upgrades, core_beat_overlay), and 18 more are queued. old_saves has not run on the merged state.
 - The fixed game in two real windows: the laptop's screen was locked, so it was not started.
 - The question with a controller, macOS, Steam Cloud, and a very large save.
 - Known limits: no screen lists the copies, so an unchosen game can only be brought back by hand (docs/ARCHITECTURE.md says how). An older version of the game running beside this one still writes over its save. Two windows that write in the same few milliseconds share one temporary file name; that moment is not closed.
