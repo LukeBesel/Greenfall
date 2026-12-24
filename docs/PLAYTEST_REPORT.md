@@ -40,15 +40,16 @@ The real function in the whole project, started without a window (`team/playtest
 
 It comes as a small branch of its own, `team/playtest-fix-save-windows`, as soon as the save tests have passed with it.
 
-### Also new: three places on the later planets where a player gets stuck for good (23 December, 22:05)
+### Also new: a possible freeze in the Codex, and places on the later planets where a player gets stuck for good (23 December, 22:10)
 
 Helpers read the new code of f4181369 for crashes, dead ends, lost progress and broken screens. **Found by reading, not played.** A test is written for each and runs next.
 
 | | What the player does | Where | Smallest repair |
 |---|---|---|---|
+| **Freeze, the Codex, early in the game.** Found by calculation | Opens the Codex with Juno's button on a 16:9 screen at interface scale 1.0 (1280x720, 1920x1080 …) and picks a found entry with a picture and four lines of text, for example metal, paper or the pigeon. The page's scroll bar comes and goes without end inside one frame. The game stands still for some seconds or longer. About 10 entries in English | `ui/codex_screen.gd:572`, `:400` | One line in `CodexScreen.split()`: the detail pane's `vertical_scroll_mode = ScrollContainer.SCROLL_MODE_RESERVE` |
 | **Rime, skating chapter** (card step 40 of 62). Likely to happen | Joins the right line a little late, skates to the end, follows the marker back and pushes off again. The line is whole, but the round never ends, also after Continue. **The way to the next planet hangs on it** | `planet/planets/rime/tales/lake.gd:526`, `:544`, `:127` | End the round whenever its right line is whole, in `_carve` and in `_catch_up` (this also frees stuck saves) |
 | **Anvil, train job**, second station. Likely to happen | Sets the points to the side track and drives in forwards. The wagon couples to the front, the job only counts wagons behind, and no key lets go. No later story step can start. The 100% finish still can | `planet/planets/anvil/rail_line.gd:775`, `engine_nine.gd:618`, `:989` | Only the wagon that is meant to be pushed may couple in front; on loading, put a wrongly coupled one back |
-| **Rime, heat pipe job (10th base)** and **snow marker job (15th base)**. Rare | Quits within half a second of the last bolt, notch or lamp. After Continue all is in place, but it never counts. The first one stops the campaign | `rime/jobs/pulse.gd:823`, `:1130`; `rime/jobs/roadmen.gd:488` | When the job is laid out again, finish it if everything is in place |
+| **Rime, heat pipe job (10th base)** and **snow marker job (15th base)**. Rare | Quits within half a second of the last bolt, notch or lamp. After Continue all is in place, but it never counts, and that base can never be woken. The story and the way to the next planet go on. After the tenth base the rocket never lists the six bases behind it, and Rime's late works never open | `rime/jobs/pulse.gd:823`, `:1130`; `rime/jobs/roadmen.gd:488` | When the job is laid out again, finish it if everything is in place |
 
 Read the same way and clean: Verdance (the first planet), Ochre, Tidewell, and the shared base of all late jobs. Small ones: on Rime, a block can come back invisible after a bell rung within 0.7 s, and the last film of the lens chapter can start under an open Codex; the crew's closing letter there can get lost if the player quits within 4 s.
 
