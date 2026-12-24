@@ -330,6 +330,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	print("[ending] Verdance: %s" % ("onward" if onward else "the Cradle comes home"))
 	var patch: Node3D = world.get("patch") as Node3D
+	var motor: SphereMotor = patch.get("sphere_motor") as SphereMotor
+	if motor != null:
+		motor.hv = Vector3.ZERO  # every shot looks at this spot: from the boost or the sled he slid 8 to 100 m past it
 	_c = patch.global_position
 	_fb = BloomFinale.frame_at(world, _c)
 	if onward:
