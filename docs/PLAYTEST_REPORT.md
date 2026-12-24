@@ -1,6 +1,6 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 13:59: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
+**Newest, 24 December 14:47: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
 
 **Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. They start at f71a4071d. For merging: `two-hints` and your `team/robot-lamp` each add a test at the same place in `tests/test_guide_clarity.gd`; keep both. All other pairs of our repairs and your seven newest branches merge without a conflict.
 
@@ -43,19 +43,34 @@ The old build does not crash every time, so ten loads were needed: at its rate o
 | By force just after a paid robot rolled out | all three robots |
 | By force 7 s after a save, an upgrade bought in between | the game as at that save: upgrade gone, its 60 cubes back |
 
+**Part 3, the frame rate, by script:** a little better than `418a4040f` on every setting. Exported build, 1280x720, 3D at 75 %, one game, two minutes of walking and then the speed test (F9) on each setting, 14:25 to 14:41. The charger was connected at the start and not at the end (its plug loses contact), so read the numbers with care. No error in the log.
+
+| Quality | Average | Slowest 1% | Longest frame | 418a4040f, by hand |
+|---|---|---|---|---|
+| Low | **26.8 FPS** | 7.5 | 222 ms | 24.6 / 8.3 / 196 ms |
+| Medium | 23.1 FPS | 7.0 | 205 ms | 18.0 / 7.0 / 193 ms |
+| High | 19.7 FPS | 6.3 | 259 ms | 16.5 / 6.5 / 198 ms |
+
+**Open, being looked into: NEW GAME took 169 s to load in that run,** with one picture standing still for 44 s (`[loader] ready in 169300 ms, longest frame 43806 ms (ending in stage warm-up)`, `film rehearsed in 143333 ms`), in an empty user folder. By hand on `8d898c5f0`, also in an empty folder, it was 46 s with 3.5 s. No error, and the game went on well. One run only: it is repeated now with the processor's clock and the charger recorded, to see whether it is the game or the laptop.
+
 **Part 4, the way out: works, and it reaches the title now.** `-- --stuck-loader`, exported build, new empty user folder, 13:00. After 191.3 s the log said `the loader stands still: starting again without the picture`, the first game was gone (exit code 0) and a new one opened by itself with `--no-first-picture`. It reached the title 222 s after the first start. Twelve seconds later exactly one game was open and answering, and the X closed it in 0.5 s. (11dc4597a skipped the title here.) Seen from the outside by a script and in the logs, not by eye.
 
 **Your sign for "good" does not work in an exported game.** Godot prints `BUG, indexing did not unpair geometries from light` only in its debug version (`#ifdef DEBUG_ENABLED`, `renderer_scene_cull.cpp:614` and `:842` in 4.7.2). An exported game never writes that line, not even when it crashes. For an exported game only repeated loads and the crash records of Windows count. From source the line does appear, see above.
 
-**A second search through the code of ce28a6d89, by reading only** (crashes, stuck players, lost progress, broken screens; 11 areas): no fault that should stop a hand-out. Eight small real ones were found. Three are repaired and pushed, each on its own branch with a test that fails without the repair. Tested from source without a window, UNTESTED by hand and in an exported game:
+**A second search through the code of ce28a6d89, by reading only** (crashes, stuck players, lost progress, broken screens; 11 areas): no fault that should stop a hand-out. Eight small real ones were found. All eight are repaired and pushed, each on its own branch with a test that fails without the repair. They merge into `team/lead` one after the other without a conflict, as the other session here tried. Tested from source without a window, UNTESTED by hand and in an exported game:
 
 | Branch | What a player could meet |
 |---|---|
 | `team/playtest-hunt-pause-juno` | Controller: Start on Juno's Robots page opened the pause menu under her tabs; B then let the game run on behind the open menu. Can happen early |
 | `team/playtest-hunt-lake` | Rime, the skating chapter: a wrong line under Lumi was removed at the end of a round and read once more. A script error from source, perhaps a crash in the exported game |
 | `team/playtest-hunt-ark-bridge` | After the ending: travel to a planet whose save and backup can't be read left the screen up for good |
+| `team/playtest-hunt-film-hud` | Controller: its battery dies during a film, the pause menu opens and the film ends behind it. Afterwards the cubes, the goal card and the tools were gone until the map was opened and closed |
+| `team/playtest-hunt-map-in-flight` | Tab during a rocket flight opened the map with nothing useful on it |
+| `team/playtest-hunt-star-map-base` | G or J on the base map opened from the star map: the star map came back under the new page and then stood there without a mouse pointer until Esc |
+| `team/playtest-hunt-crew-letter` | Rime: the letter for the last crew find could open over the map, count as read and never come again |
+| `team/playtest-hunt-ending-still` | The Verdance ending film, started from a boost or the sled: Lumi slid out of the picture |
 
-The other five are being tested: the display that stays away after a film when the controller was lost, the last picture of the Verdance ending without Lumi, a letter on Rime that can close unread, Tab during a rocket flight, and G or J on the base map opened from the star map.
+One test in four of the files stops at the known texture warning of the parked car or the spray can, not at a repair.
 
 **Three questions for you from the same search** (nothing is built):
 
