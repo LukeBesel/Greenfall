@@ -50,6 +50,8 @@ func setup() -> void:
 	if DevHooks.has("treasure-at") and not placed.is_empty():
 		_dev_go.call_deferred(DevHooks.get_s("treasure-at", ""))
 	_connect_crew()
+	if not letter(planet).is_empty():
+		_open_letter.call_deferred()  # all found, but the game was closed before the letter came
 
 
 func _exit_tree() -> void:
@@ -185,9 +187,11 @@ func _open_letter() -> void:
 	if bool(GameState.flags.get(key, false)):
 		return
 	await get_tree().create_timer(4.0, false).timeout
+	while not _letter_turn():  # never over a screen, a film or a flight (treasures.gd _open_set_letter)
+		await StoryScene.wait(self, 0.5, false)
 	var dv: DocumentView = world.get("doc_view") as DocumentView if is_instance_valid(world) else null
 	var doc: Dictionary = letter(planet)
-	if doc.is_empty() or dv == null:
+	if doc.is_empty() or dv == null or bool(GameState.flags.get(key, false)):
 		return
 	GameState.flags[key] = true
 	var so: Node = world.get("orbit")
