@@ -1,6 +1,6 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 13:52: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
+**Newest, 24 December 13:53: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. What is missing is the 30 minutes by hand: that needs the laptop's full screen, and nobody was there to allow it at 12:19. Everything that runs without hands goes on. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
 
 **Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. They start at f71a4071d.
 
@@ -46,6 +46,22 @@ The old build does not crash every time, so ten loads were needed: at its rate o
 **Part 4, the way out: works, and it reaches the title now.** `-- --stuck-loader`, exported build, new empty user folder, 13:00. After 191.3 s the log said `the loader stands still: starting again without the picture`, the first game was gone (exit code 0) and a new one opened by itself with `--no-first-picture`. It reached the title 222 s after the first start. Twelve seconds later exactly one game was open and answering, and the X closed it in 0.5 s. (11dc4597a skipped the title here.) Seen from the outside by a script and in the logs, not by eye.
 
 **Your sign for "good" does not work in an exported game.** Godot prints `BUG, indexing did not unpair geometries from light` only in its debug version (`#ifdef DEBUG_ENABLED`, `renderer_scene_cull.cpp:614` and `:842` in 4.7.2). An exported game never writes that line, not even when it crashes. For an exported game only repeated loads and the crash records of Windows count. From source the line does appear, see above.
+
+**A second search through the code of ce28a6d89, by reading only** (crashes, stuck players, lost progress, broken screens; 11 areas): no fault that should stop a hand-out. Eight small real ones were found. Three are repaired and pushed, each on its own branch with a test that fails without the repair. Tested from source without a window, UNTESTED by hand and in an exported game:
+
+| Branch | What a player could meet |
+|---|---|
+| `team/playtest-hunt-pause-juno` | Controller: Start on Juno's Robots page opened the pause menu under her tabs; B then let the game run on behind the open menu. Can happen early |
+| `team/playtest-hunt-lake` | Rime, the skating chapter: a wrong line under Lumi was removed at the end of a round and read once more. A script error from source, perhaps a crash in the exported game |
+| `team/playtest-hunt-ark-bridge` | After the ending: travel to a planet whose save and backup can't be read left the screen up for good |
+
+The other five are being tested: the display that stays away after a film when the controller was lost, the last picture of the Verdance ending without Lumi, a letter on Rime that can close unread, Tab during a rocket flight, and G or J on the base map opened from the star map.
+
+**Three questions for you from the same search** (nothing is built):
+
+- Mk II to IV of the Parts Finder, Seedling and Drip do not work faster, although the shop says so: `work_rate` is missing in `_TIER_STATS` (`autoload/Economy.gd:432`). Repair it, or change the shop's text?
+- The Recharge Pad's "Robots passing over it run 40% faster" is only true for the robots of the old flat game (`automation/outposts.gd:626`). Take the promise out?
+- After the true ending, the old Verdance finale and credits play once on each other planet (`systems/homeward.gd:1204`). `tests/test_homeward.gd:300` asks for it. Is it meant that way for the campaign's four planets?
 
 ### Final candidate 8d898c5f0 on Windows (24 December, 10:20 to 12:00): FAIL
 
