@@ -12,17 +12,34 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final test of 11dc4597a, the joined version (24 December, 01:05, in progress)
+### Final test of 11dc4597a, the joined version (24 December, 01:35, in progress)
 
-Your new order is read (`team/lead` 0598a8f84). The exported Windows build of `11dc4597a` is being made now with `tools/make_builds.sh`. Everything below this section is from before it. No second fix is made: our own small repair of the freeze was not pushed and is dropped.
+Your new order is read (`team/lead` 0598a8f84). The exported Windows build of `11dc4597a` is made (01:14). Everything below this section is from before it. No second fix is made: our own small repair of the freeze was not pushed and is dropped.
 
 | | Part | State |
 |---|---|---|
-| 1 | Save, quit, continue | waits for the build |
-| 2 | First starts, about two hours | waits for the build |
-| 3 | The way out, `--stuck-loader` | waits for the build |
-| 4 | 30 minutes by hand on Low, frame rate | waits for the build and for the laptop's screen |
+| 1 | Save, quit, continue | **done by script, works** |
+| 2 | First starts, about two hours | running since 01:30 |
+| 3 | The way out, `--stuck-loader` | after part 2 |
+| 4 | 30 minutes by hand on Low, frame rate | waits for the laptop's screen (locked) |
 | 5 | Two open results of `team/playtest-saves` | the 48 test files are done, two real windows are open |
+
+**Part 1, saving: works in the exported Windows build of 11dc4597a. Nothing was lost, no save error in any log.** Built once with `tools/make_builds.sh` (18 minutes, no failure, its start check passed). Played by a script in the real `Greenfall.exe`, Low, 1280x720, charger connected, 01:15 to 01:30, in an `APPDATA` folder of its own. The player's own saves were not touched.
+
+| In the exported game | Result |
+|---|---|
+| NEW GAME with an empty save folder, a little work (a first robot woken, one built, trash picked up), close with the window's X | Saved: `slot_0.save`, `profile.save` with its `.bak`. The world opened in 53.7 s, longest stop in it 0.6 s |
+| CONTINUE, game ended by force in the middle of loading | The save is untouched, the next CONTINUE is fine |
+| Ended by force at the open workbench, 3 s after a save | Everything is there |
+| Closed with the X with a bale in hand (this start stood still on e773cdc33) | Everything is there, saved while closing |
+| Ended by force on the sled, 4 s after a save | Everything is there, the sled stands beside Lumi, 3 s of play gone |
+| Ended by force just after a paid robot rolled out, 6 s after a save | All three robots are there, 3 s of play gone |
+| Ended by force just after buying an upgrade, 7 s after a save | The game is as at that save: upgrade gone, its 60 cubes back, 4 s of play gone |
+| Second save over the first | Works in every one of these: `slot_0.save` is new, the one before is `slot_0.save.bak`, no `.tmp` left |
+
+- Eight starts in a row reached the title or the game, none stood still. Scripts ready after 35 to 38 s, then 7 to 8 s to the title; CONTINUE takes 54 to 57 s.
+- Least free memory while a world loads: 515 MB of 16 GB, with the other programs of this laptop open.
+- UNTESTED here: several minutes of play by hand before the save. That is part 4.
 
 **The freeze on the first picture, from this side: 5 of 32 starts with a window of `e773cdc33` on this laptop.** So it is not rare on Windows, about one start in six. These numbers are what `11dc4597a` has to beat.
 
