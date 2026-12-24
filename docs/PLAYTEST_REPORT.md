@@ -12,15 +12,15 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final test of e773cdc33, the candidate with your save fix (23 December, 23:25, in progress)
+### Final test of e773cdc33, the candidate with your save fix (23 December, 23:30, in progress)
 
-**First answer: your save fix works in the exported Windows game.** Built with `tools/make_builds.sh` from exactly e773cdc33 (19 minutes, no failure, the start check passed). Played by a script in the real `Greenfall.exe` with its window, 1280x720 on Low, not by hand; battery at 8 to 10%, charger with a loose contact.
+**The answer to step 1: your save fix works in the exported Windows game. NEW GAME, save, quit, CONTINUE, a second save over the first and a copy of an older save all went right.** Built with `tools/make_builds.sh` from exactly e773cdc33 (19 minutes, no failure, the start check passed). Played by a script in the real `Greenfall.exe` with its window, 1280x720 on Low, not by hand; battery at 8 to 10%, charger with a loose contact.
 
 | In the exported game of e773cdc33 | Result |
 |---|---|
 | NEW GAME with an empty save folder | **Starts now.** The profile is written under its real name, with a `.bak`. In f4181369 nothing happened here |
 | ... until the new world is open, a little work, close with the window's X | **Works.** Loading 53.8 s, longest frame 1.2 s, two robots built, the first trash picked up. The game is in `slot_0.save`. An earlier try was stopped by the test itself: only 332 MB of memory were free while the world was loading (its own limit is 400, another program on the laptop took 760 MB at that time). No crash seen |
-| ... CONTINUE with that new game | Running now |
+| ... CONTINUE with that new game | **Works.** It was opened three times in a row: once ended by force in the middle of loading (the save was not touched), once ended by force at the open workbench 3 seconds after a save, once closed with the X. Nothing was lost |
 | CONTINUE with a copy of an older save (a new game written by the exported 4d873be9) | Opens. 75 of 78 compared values are the same, among them cubes, Parts, robots, upgrades and the task card. The other three are play time, Lumi's place and the distance to the sled: the script had already put him at the workbench, so his place after this first CONTINUE is not checked |
 | Second save over the first | `slot_0.save` is new, the one before it is `slot_0.save.bak`, no `.tmp` is left |
 | Game ended by force as in Task Manager, started again, CONTINUE | Everything is there, Lumi stands where he was. 2 seconds of play were gone, the save was 3 seconds old |
@@ -29,7 +29,7 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 | Step | State |
 |---|---|
-| 1. Save fix in an exported Windows build | Old save, second save and CONTINUE: done, they work. NEW GAME, play, save, quit: works. CONTINUE with that new game: running |
+| 1. Save fix in an exported Windows build | **Done, all right, by script.** By hand it comes with step 2. More forced ends (sled, robot, buying, Alt+F4, shutdown, films) are running |
 | 2. Job 0, 30 minutes on Low by hand | Waits for the build and for the laptop's screen (the screen saver is on since 21:36, only a person at the laptop can end it) |
 | 3. Frame rate on Low | After step 2 |
 | 4. The two open results of `team/playtest-saves` | **The test files are done, all passed.** The two real windows are still open, they need the screen too |
@@ -40,7 +40,7 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 - **Not run on it:** 18 more test files since the last merge, named in the pull request text.
 - **Known limits:** no screen lists the copies of a game that was not chosen; an older version of the game running beside this one still writes over its save.
 
-The laptop's battery is at 8% and the charger's plug has a loose contact. If this report stops here, that is why.
+The laptop's battery is at 7% and the charger's plug has a loose contact. If this report stops here, that is why.
 
 ### STOP for f4181369, d7fcb7a6b and `team/lead` as it is: on Windows a new player cannot start, and no save is written (23 December, 22:40)
 
