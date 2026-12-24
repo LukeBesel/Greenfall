@@ -358,8 +358,8 @@ func test_square_lantern_keeps_the_line_hook_and_the_shared_canopy_surface() -> 
 	for level: int in [1, 2, 5, 1]:
 		town.set_state(c, VerdanceSite.kit_state(level), level)
 		assert_eq(mi.visible, level >= 2)
-		assert_same(mi.get_active_material(leaf), FloraKit.material())
-		assert_same(trunk.get_active_material(wood), FloraKit.material())
+		assert_same(mi.get_active_material(leaf), FloraKit.material_near_fade(), "the crown opens up between the camera and Lumi")
+		assert_same(trunk.get_active_material(wood), FloraKit.material_near_fade())
 		var panes := trunk.get_active_material(glass) as ShaderMaterial
 		assert_eq(panes.get_shader_parameter("powered"), 1.0 if level >= 2 else 0.0, "basket lamps follow the base")
 	var a := am.surface_get_arrays(leaf)

@@ -863,6 +863,15 @@ void fragment() {
 		float rust = smoothstep(0.55, 0.85, vnoise(fp * 1.7 + 4.0)) * 0.6 * float((flags & 32) != 0);
 		rust = max(rust, (1.0 - smoothstep(0.0, 0.25 + 0.5 * nz, min(h_base, h_top))) * 0.55);
 		rust *= dirty;
+		// Beside the camera the rust above is one flat brown on a pipe or a strap: flakes and pits there.
+		float close = 1.0 - smoothstep(4.0, 11.0, length(vray));
+		if (close > 0.0) {
+			float flake = 0.62 * vnoise(fp * vec2(38.0, 21.0) + 7.0) + 0.38 * vnoise(fp * 95.0);
+			alb *= 1.0 + (flake - 0.5) * 0.45 * close * (0.35 + 0.65 * dirty);
+			float broken = smoothstep(0.34, 0.62, rust + (flake - 0.5) * 0.9) * smoothstep(0.0, 0.15, rust);
+			rust = mix(rust, broken * 0.9, close);
+			nz = mix(nz, flake, close);
+		}
 		alb = mix(alb, vec3(0.3, 0.16, 0.09) * (0.7 + 0.6 * nz), rust);
 		rough = mix(0.5, 0.9, rust);
 		metal = 0.45 * (1.0 - rust);

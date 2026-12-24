@@ -54,6 +54,16 @@ static func material_near_fade() -> ShaderMaterial:
 
 
 static var _mat_fade: ShaderMaterial
+static var sight: float = 0.0
+
+
+## The walk camera says how far off Lumi is (planet/sphere/sphere_cam.gd); 0 in every other view.
+static func set_sight(m: float) -> void:
+	m = snappedf(m, 0.1)
+	if m == sight:
+		return
+	sight = m
+	RenderingServer.global_shader_parameter_set("lumi_sight", m)
 
 
 # --- Wind ---------------------------------------------------------------------------------------

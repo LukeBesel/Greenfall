@@ -18,6 +18,9 @@ uniform float lush = 1.0;
 // [greening] Metres round the camera in which the plant dissolves (a street tree's crown over the
 // sidewalk, the camera behind Lumi); 0 = off (plants/town_green.gd sets it on its own copy).
 uniform float near_fade = 0.0;
+// Metres from the camera to Lumi while it follows him: what stands between them in the middle of the
+// picture dissolves (a whole crown fits in there, farther off than near_fade); 0 = off.
+global uniform float lumi_sight;
 
 varying vec4 vc;
 varying vec3 tint;
@@ -120,7 +123,12 @@ void fragment() {
 	}
 	if (near_fade > 0.0) {
 		float ign = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
-		if (smoothstep(near_fade * 0.45, near_fade, length(VERTEX)) < ign) {
+		float whole = smoothstep(near_fade * 0.45, near_fade, length(VERTEX));
+		if (lumi_sight > 0.0) {
+			float side = length(VERTEX.xy) / max(-VERTEX.z, 0.01);
+			whole = min(whole, max(smoothstep(0.24, 0.42, side), smoothstep(lumi_sight - 1.6, lumi_sight - 0.8, -VERTEX.z)));
+		}
+		if (whole < ign) {
 			discard;
 		}
 	}

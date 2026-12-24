@@ -1815,7 +1815,10 @@ static func _open_bench() -> void:
 		return
 	for i: int in _p.carried.size():
 		await _tap("drop")
-	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), _bench_action, "the bench")
+	var bench: Vector3 = _w.call("bench_pos")
+	if Bellford.active() and Bellford.bridge_fixed() and Bellford.on_east(_p.global_position) != Bellford.on_east(bench):
+		await load("res://tools/walk_opening_garden.gd")._cross("east" if Bellford.on_east(bench) else "west")  # as the guide leads a player
+	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), _bench_action, "the bench", 0.0, 40.0 + _flat(bench - _p.global_position).length() / 2.0)
 	for again: int in 3:  # a fast arrival slides past into the CD player's reach: look at the prompt once he stands still
 		await _secs(0.5)
 		if _bench_action():

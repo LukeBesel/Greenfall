@@ -457,6 +457,9 @@ func update_camera(delta: float) -> void:
 			if body.get_viewport() == get_viewport() and body.is_visible_in_tree():
 				_post_bodies.append(body.get_rid())
 	_update_camera(delta)
+	# Also while a card or a line holds his controls: the picture still shows him.
+	var on_him := camera.current and view == "follow" and not lens_view and _mode_t <= 0.05 and model != null
+	FloraKit.set_sight(camera.global_position.distance_to(target.global_position) if on_him else 0.0)
 	if follow:
 		_clear_sight(model, delta)
 	elif not _masked_posts.is_empty():
@@ -465,6 +468,7 @@ func update_camera(delta: float) -> void:
 
 
 func _exit_tree() -> void:
+	FloraKit.set_sight(0.0)
 	_restore_posts(_masked_posts.keys())
 
 

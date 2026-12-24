@@ -84,6 +84,10 @@ textures/vram_compression/import_etc2_astc=true
 
 [shader_globals]
 
+lumi_sight={
+"type": "float",
+"value": 0.0
+}
 cb_pattern={
 "type": "float",
 "value": 0.0
