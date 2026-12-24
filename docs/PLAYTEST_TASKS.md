@@ -26,14 +26,21 @@ or says "after ...", write why in the report, take the next one, and come back t
    languages in `locale/` (docs/LOCALIZATION.md).
 9. Lumi and Juno keep their looks. Keep docs/ADJUSTING.md right when you move a number.
 
-## First of all (24 December): the version to test is `08de3fc22` or the newest `team/lead`
+## First of all (24 December): the save fix, in an exported Windows build
 
-It holds the last new content. Lucas wants the game finished soon, so **don't build anything new**: only fix crashes, getting stuck, lost
-progress, and unreadable or broken screens. Where a job below asks for something new, skip it. These three results matter most, in this order (docs/FINISHED.md):
+You found it: from `08de3fc22` on, every save fails on Windows and NEW GAME does nothing. Thank you, that stopped a broken version.
+**Don't test `08de3fc22`, `d7fcb7a6b` or anything else without the fix**, and don't make a second fix: "Get finished work into the game" is making it.
+The branch isn't pushed yet. Its name comes here as soon as it is; `git fetch` and read this file again.
 
-1. Job 0 on this version: the first start, then 30 minutes of play with saving, quitting and continuing.
-2. The frame rate on Low, as on `418a4040f` (24.6 FPS), with the same scene and settings.
-3. The two open results of `team/playtest-saves`.
+In this order:
+
+1. The save fix, in an **exported** Windows build made with `tools/make_builds.sh`, not only in the editor, with an empty save folder: NEW GAME, play a few minutes, save, quit, start again, CONTINUE. Then a second save over the first, and the same with a copy of an older save. Everything must still be there, and the log must have no save error.
+2. Job 0 on the same build: 30 minutes of play with saving, quitting and continuing.
+3. The frame rate on Low, as on `418a4040f` (24.6 FPS), with the same scene and settings.
+4. The two open results of `team/playtest-saves`.
+
+Until the branch is here, take 4 and the jobs below that need no save. Lucas wants the game finished soon, so **don't build anything new**: only fix crashes, getting stuck, lost
+progress, and unreadable or broken screens. Where a job below asks for something new, skip it.
 
 ## Six days on your own (23 to 29 December)
 

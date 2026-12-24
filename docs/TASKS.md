@@ -27,14 +27,15 @@
 - Cloud threads: planets 2 to 5, their texts, looks, bug hunt, the whole-game play, QA.
 
 **State on 24 December, 01:00 UTC: ready to play, not finished.** The account's weekly limit resets on 29 December, 19:00 UTC, so it may stop before that. The Dell uses another account.
-- `team/lead` is `08de3fc22` plus these documents: batch twenty-six, the last one with new content, and the fix that a full disk never replaces a good save.
-- The Windows zip is built from `08de3fc22`. Lucas's Mac app is `a246f178`, the same game with the changed lamp code for the 2019 Intel MacBooks (PR 273; a test, not proof). First start on the Mac 65 s, longest stop 1.1 s, no errors. The Windows zip was never started on Windows.
+- **Every save fails on Windows from `08de3fc22` on, and NEW GAME does nothing there** (the Dell, 24 Dec). The Mac isn't expected to be affected. "Get finished work into the game" is making the fix. Hand out no Windows version without it.
+- `team/lead` is `d7fcb7a6b` plus these documents: batch twenty-six, the Mac's changed lamp code, and the goals card on a nearly clean planet (PR 388).
+- The newest Windows zip from before the save fault is `fdb13343`. The broken ones are in `Windows test build/broken - saves fail`. Lucas's Mac app is `a246f178`, the same game with the changed lamp code for the 2019 Intel MacBooks (PR 273; a test, not proof). First start on the Mac 65 s, longest stop 1.1 s, no errors.
 - Lucas, 23 Dec: finish soon, no more helpers. From now on only real bugs: crashes, getting stuck, lost progress, unreadable or broken screens. docs/FINISHED.md lists what is still open.
 - **The loading screen stays as it is** (Lucas, 23 Dec: "I liked how it has been"): `ui/loading_screen.gd`.
 - Left out on purpose: `team/wip-first-arrival-two` and PRs 180, 269, 273 and 274.
 - Not confirmed by eye: far shacks on Tidewell (PR 355), and Rime's lake ice on ground a story chapter cleared.
 
-**Exact next step:** take the results of the long runs to 100% and of the Dell's job 0, fix real bugs only, build again if something changed, and cross off docs/FINISHED.md.
+**Exact next step:** merge the commit with the save fix when it has passed, build both platforms from it, let the Dell test exactly that Windows build first (new game, save, quit, continue), then cross off docs/FINISHED.md. Real bugs only.
 
 **A batch, step by step:** merge the ready PRs onto team/lead in a snapshot, import, run the whole unit suite and `tools/check_exit.sh`, look at pictures of what changed, then fast-forward team/lead. Never push main or a claude/ branch: that publishes a release.
 
