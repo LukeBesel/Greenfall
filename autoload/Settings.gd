@@ -387,6 +387,10 @@ func _deadzone_for(action: String) -> float:
 var no_write: bool = false
 
 
+## The disk refused the last write; SaveManager tries again after its next save.
+var unsaved: bool = false
+
+
 func save_settings() -> void:
 	if no_write and settings_path == SETTINGS_PATH:
 		changed.emit()
@@ -438,26 +442,14 @@ func save_settings() -> void:
 	cfg.set_value("controls", "glyph_style", glyph_style)
 	cfg.set_value("controls", "stick_sensitivity", stick_sensitivity)
 	cfg.set_value("ui", "language", language)  # [l10n]
-	write_cfg(cfg, settings_path)
+	unsaved = not SafeCfg.save_cfg(cfg, settings_path)
 	changed.emit()
 
 
-## Writes a settings file beside the old one, reads it back, then puts it in its place. ConfigFile.save
-## empties the file before it writes: on a full disk, or when the game stopped there, every setting and
-## every key the player chose was gone at the next start. False keeps the file that was there.
-static func write_cfg(cfg: ConfigFile, path: String) -> bool:
-	var tmp := path + ".tmp"
-	if cfg.save(tmp) == OK and FileAccess.get_file_as_string(tmp) == cfg.encode_to_text() \
-			and DirAccess.rename_absolute(tmp, path) == OK:
-		return true
-	DirAccess.remove_absolute(tmp)
-	return false
-
-
 func load_settings() -> void:
-	var cfg := ConfigFile.new()
-	# A file cut off or damaged part way still gives what stands before the damage.
-	if cfg.load(settings_path) != OK and cfg.get_sections().is_empty():
+	var cfg := SafeCfg.load_cfg(settings_path)
+	if cfg == null:
+		cfg = ConfigFile.new()
 		auto_detect_display(cfg)  # [deck] first launch
 		return
 	number_format = clampi(int(_num(cfg, "display", "number_format", number_format)), 0, BigNum.Format.size() - 1)
@@ -1177,26 +1169,27 @@ const _WORKERS_KEY: String = "worker_pool/max_threads"
 
 
 func renderer_override() -> String:
-	var cfg := ConfigFile.new()
-	if cfg.load(RENDERER_OVERRIDE) != OK:
+	var cfg := SafeCfg.load_cfg(RENDERER_OVERRIDE)
+	if cfg == null:
 		return ""
 	return str(cfg.get_value("rendering", "renderer/rendering_method", ""))
 
 
 func set_renderer_override(method: String) -> void:
 	if method == "" or method == "forward_plus":
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(RENDERER_OVERRIDE))
+		SafeCfg.remove(RENDERER_OVERRIDE)
 		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("rendering", "renderer/rendering_method", method)
 	cfg.set_value("threading", _WORKERS_KEY, maxi(LIGHT_WORKERS, OS.get_processor_count() * 2))
-	cfg.save(RENDERER_OVERRIDE)
+	SafeCfg.save_cfg(cfg, RENDERER_OVERRIDE)
 
 
 ## A player who chose Light before LIGHT_WORKERS existed gets it from the next launch on.
 func _renew_renderer_override() -> void:
+	# Or one whose file was cut off: the engine itself reads only the file under its own name.
 	var cfg := ConfigFile.new()
-	if cfg.load(RENDERER_OVERRIDE) == OK and not cfg.has_section_key("threading", _WORKERS_KEY):
+	if renderer_override() != "" and (cfg.load(RENDERER_OVERRIDE) != OK or not cfg.has_section_key("threading", _WORKERS_KEY)):
 		set_renderer_override(renderer_override())
 
 

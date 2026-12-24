@@ -177,9 +177,8 @@ func ratio_to(other: BigNum) -> float:
 func format(fmt: int = Format.SHORT, decimals: int = 2) -> String:
 	if is_zero():
 		return "0"
-	var neg: bool = mantissa < 0.0
 	var s: String = _format_abs(absf(mantissa), exponent, fmt, decimals)
-	return ("-" + s) if neg else s
+	return ("-" + s) if mantissa < 0.0 and s.to_float() != 0.0 else s
 
 
 static func _format_abs(m: float, e: int, fmt: int, decimals: int) -> String:
@@ -198,7 +197,11 @@ static func _format_abs(m: float, e: int, fmt: int, decimals: int) -> String:
 			return "%se%d" % [String.num(m, decimals), e]
 		Format.ENGINEERING:
 			var eng: int = int(floor(e / 3.0)) * 3
-			return "%se%d" % [String.num(m * pow(10.0, e - eng), decimals), eng]
+			var v3: float = m * pow(10.0, e - eng)
+			if String.num(v3, decimals).to_float() >= 1000.0:  # 999.999e3 -> 1e6, not 1000e3
+				eng += 3
+				v3 /= 1000.0
+			return "%se%d" % [String.num(v3, decimals), eng]
 		_:
 			var group: int = int(floor(e / 3.0))
 			var scaled: float = m * pow(10.0, e - group * 3)

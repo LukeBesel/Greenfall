@@ -165,7 +165,18 @@ func _stand_on_floor(body: CharacterBody3D, u: Vector3) -> bool:
 	var lift := ((hit["position"] as Vector3) - foot).dot(u)
 	if lift <= 0.002:
 		return false
-	var target := foot + u * (lift + ride_height)
+	# A saved spot on a slope: the ray meets it under his middle, but his foot's edge rests higher up,
+	# so he found no room there and woke inside the bank or the prop he had stood on.
+	for up_m: float in ([0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3] if _keep_top > 0.0 else [0.0]):
+		if _fits_on(body, space, foot + u * (lift + up_m + ride_height), hit["rid"], lift > ray_top and not keep):
+			body.global_position = foot + u * (lift + up_m + ride_height)
+			ground_normal = hit["normal"]
+			return true
+	return false
+
+
+## Room for his shapes at `target`; `roof`: and not already under the slab `floor_rid`.
+func _fits_on(body: CharacterBody3D, space: PhysicsDirectSpaceState3D, target: Vector3, floor_rid: RID, roof: bool) -> bool:
 	for child: Node in body.get_children():
 		var cs := child as CollisionShape3D
 		if cs == null or cs.disabled or cs.shape == null:
@@ -177,14 +188,12 @@ func _stand_on_floor(body: CharacterBody3D, u: Vector3) -> bool:
 		probe.transform = cs.global_transform.translated(target - body.global_position)
 		if not space.intersect_shape(probe, 1).is_empty():
 			return false  # no room to stand here
-		if lift > ray_top and not keep:
+		if roof:
 			# If he already fits below a high slab it is a roof, not a floor. (Not for a saved spot:
 			# he stood on it, at that height.)
 			probe.transform = cs.global_transform
-			if not space.intersect_shape(probe, 8).any(func(h: Dictionary) -> bool: return h["rid"] == hit["rid"]):
+			if not space.intersect_shape(probe, 8).any(func(h: Dictionary) -> bool: return h["rid"] == floor_rid):
 				return false
-	body.global_position = target
-	ground_normal = hit["normal"]
 	return true
 
 

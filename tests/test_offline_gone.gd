@@ -72,6 +72,7 @@ func test_nothing_of_it_is_built() -> void:
 const CLOCK_READERS: Dictionary = {
 	"res://autoload/GameState.gd": "stamps the save (created / saved): shown on the title, Steam Cloud picks the newer file",
 	"res://autoload/SaveManager.gd": "a date in the import log",
+	"res://systems/save_history.gd": "how old a kept copy of a save is (shown when one is loaded)",
 	"res://systems/profile_slots.gd": "stamps a profile",
 	"res://systems/cradle_mode.gd": "stamps the profile and a world's last visit (shown)",
 	"res://systems/achievements.gd": "the date an achievement was unlocked (shown in the Codex)",

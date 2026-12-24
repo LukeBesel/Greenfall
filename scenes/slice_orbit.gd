@@ -55,6 +55,7 @@ func build(p_world: Node3D) -> void:
 		loaded = true
 	elif not DevHooks.has("fresh"):
 		loaded = SaveManager.load_game()
+	SaveManager.build_begins(loaded)  # [ss-damage]
 	var fresh_landing := not loaded
 	var od: Dictionary = OrbitSave.migrate(GameState.orbit) if loaded else {}
 	AssetLib.tracing = DevHooks.has("load-report") or DevHooks.has("record-preload")  # [v5load] blocking model loads, to the end of the build
@@ -125,7 +126,8 @@ func build(p_world: Node3D) -> void:
 	if migrate:
 		hub_states = report.get("hubs", {})
 		GameState.orbit = {"migrated": "flat_v%d" % GameState.SAVE_VERSION, "hubs": hub_states}
-		print("[orbit] migrated a flat save: %s" % JSON.stringify(report))
+		var crew_n: int = ((report.get("crew", {}) as Dictionary).get("robots", []) as Array).size()
+		print("[orbit] migrated a flat save: %s, %d robots" % [JSON.stringify({"ok": report.get("ok"), "changed6": report.get("changed6"), "cells": report.get("cells"), "cleaned": report.get("cleaned"), "hubs": hub_states}), crew_n])
 	if od.has("field"):
 		globe.field.apply_dict(od["field"])
 	w.set("planet", globe.planet)
@@ -292,6 +294,7 @@ func build(p_world: Node3D) -> void:
 		await _build_far_hub()
 	elif migrate:
 		(w.get("patch") as Patch).restore_cargo(OrbitMigrate.lumi_cargo())
+		crews.restore_crew(self, {"robots": report.get("crew", {})})  # [oldsaves]
 	globe.stats["site_patch_hud_ms"] = Time.get_ticks_msec() - tq
 	tq = Time.get_ticks_msec()
 	if BuildBudget.active():
@@ -373,6 +376,7 @@ func build(p_world: Node3D) -> void:
 		AssetLib.tracing = false
 	if DevHooks.has("load-report"):  # [orbE] where the build time goes
 		print("[orbit-load] %s streamer=%s chunks=%d cells/chunk=%d" % [JSON.stringify(g.stats), JSON.stringify(g.streamer.stats), g.grid.chunk_count(), g.grid.cell_count() / maxi(g.grid.chunk_count(), 1)])
+	SaveManager.build_done()  # [ss-damage]
 	if not bool(w.get("building")):  # [orbE] behind the loader, slice.gd emits once it has re-enabled the world
 		w.emit_signal("built")
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the 2D screens (tools/ui_audit_run.gd)
@@ -1556,7 +1560,18 @@ func persist_save() -> void:
 	var pd: Dictionary = patch.to_dict()
 	pd.erase("pos")
 	pd.erase("yaw")
+	var levels_job: HexSaveJob = null
+	var levels: Dictionary = {}
+	if SaveManager.gathering_for_worker:  # built on the save thread, like the garden above
+		levels_job = HexSaveJob.take_levels(w.get("hex_levels") as HexLevels)
+		SaveManager.defer_to_worker(levels_job)
+	else:
+		levels = (w.get("hex_levels") as HexLevels).persist()
+		levels.make_read_only()
+	var robots: Dictionary = crews.save_crew()  # [orbC]
+	robots.make_read_only()  # made for this save and never changed: GameState.to_dict shares it
 	var keep: Dictionary = kept_keys(GameState.orbit)  # [v5play] the rocket's keys live in the old dict (OrbitSites sets them on a hop)
+	var was: Dictionary = GameState.orbit
 	GameState.orbit = {
 		"schema": SCHEMA,
 		"planet_id": str(g.spec.get("id", "verdance")),
@@ -1575,15 +1590,18 @@ func persist_save() -> void:
 		"hub_worlds": {"0": GameState.world},
 		"migrated": str(GameState.orbit.get("migrated", "")),
 		"hexes_paid": GameState.orbit.get("hexes_paid", {}),
-		"hex_levels": (w.get("hex_levels") as HexLevels).persist(),
+		"hex_levels": levels,
 		"day_t": day.elapsed(),
 		"lumi": {"at": g.to_dirh(_lumi_save_pos(patch)), "fwd": _v_arr(patch.forward()), "cargo": pd},
 		"cubes": cubes,
-		"robots": crews.save_crew(),  # [orbC]
+		"robots": robots,
 		"crew_regions": crews.region_summary(globe.site_manager),  # [away] read from another planet (RemoteProgress.snapshot_from_save)
 		"site_state": sites.save_state() if sites else {},  # [orbD] built hubs, levels, growth (main: renamed from "sites", which orbB uses for site geometry)
 	}
 	GameState.orbit.merge(keep)
+	GameState.orbit.merge(was)  # [oldsaves] and what only a later build knows: it stays in the save
+	if levels_job != null:
+		levels_job.stand_in(GameState.orbit)
 
 
 ## [v14travel] Where a save puts Lumi. In a rocket flight he rides the ship (hidden, 45 m up, and

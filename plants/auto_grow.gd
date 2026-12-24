@@ -83,11 +83,19 @@ static func sow_step(garden: Garden, hexes: Array, dt: float, rng01: Callable = 
 	var max_fill: float = clampf(float(cfg().get("max_fill", 0.9)), 0.0, 1.0)
 	var n: int = 0
 	var research: float = maxf(Economy.stat("plant_growth"), 0.1)
+	# Clean land stays clean: a hex with only clean neighbours keeps its top speed, so a finished
+	# planet's 18,000 hexes do not ask their six neighbours again every two seconds.
+	var top: float = (1.0 + float(cfg().get("neighbour_boost", 2.0))) * float(cfg().get("growth", 1.0))
+	var ringed: Dictionary = garden.ringed if garden.sparse and field is SphereField else {}
 	for v: Variant in hexes:
 		var hid: int = int(v)
 		if hid < 0 or hid >= field.hex_count() or not field.is_clean(hid) or field.is_water(hid) or field.hex_hub[hid] != 0:
 			continue
-		var r: float = rate(field, hid)
+		var r: float = top
+		if not ringed.has(hid):
+			r = rate(field, hid)
+			if r == top:
+				ringed[hid] = true
 		garden.auto_rate[hid] = r
 		var roll: float = float(rng01.call()) if rng01.is_valid() else randf()
 		if roll >= dt * r * research / sow_s:

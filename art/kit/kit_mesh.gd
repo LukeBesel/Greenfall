@@ -20,7 +20,11 @@ const ARR_C: int = 2
 const ARR_UV: int = 3
 const ARR_I: int = 4
 
+## Shapes to build meshes from. Every size is its own entry and twelve bases hold some 60 MB of them, so
+## they are dropped (and made again when asked for) once they hold PRIM_VERTS vertices.
+const PRIM_VERTS: int = 600000
 static var _prims: Dictionary = {}
+static var _prim_verts: int = 0
 static var _meshes: Dictionary = {}
 static var stats: Dictionary = {"prim_hits": 0, "prim_builds": 0, "mesh_hits": 0, "mesh_builds": 0}
 
@@ -38,6 +42,7 @@ static func cached(key: String, build: Callable) -> Resource:
 
 static func clear_cache() -> void:
 	_prims.clear()
+	_prim_verts = 0
 	_meshes.clear()
 
 
@@ -46,7 +51,11 @@ static func _prim(key: String, build: Callable) -> Array:
 		stats["prim_hits"] = int(stats["prim_hits"]) + 1
 		return _prims[key]
 	var a: Array = build.call()
+	if _prim_verts > PRIM_VERTS:
+		_prims.clear()
+		_prim_verts = 0
 	_prims[key] = a
+	_prim_verts += (a[0] as PackedVector3Array).size()
 	stats["prim_builds"] = int(stats["prim_builds"]) + 1
 	return a
 

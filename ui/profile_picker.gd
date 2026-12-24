@@ -273,6 +273,7 @@ func _grab(b: Variant) -> void:
 
 func _use(n: int) -> void:
 	if n == SaveManager.profile_slot:
+		CradleMode.refresh_profile()
 		return  # already loaded (CradleBoot)
 	_changed = true
 	SaveManager.set_profile(n)
@@ -342,8 +343,10 @@ func _ask_name(n: int) -> void:
 	var launch := func() -> void:
 		if _dialog != prompt:
 			return
+		var was := SaveManager.profile_slot
 		_use(n)
 		if not start_new_game(entry.text):
+			_use(was)  # nothing was written: the title goes on showing the game that was there
 			error.show()
 			entry.edit()
 			return

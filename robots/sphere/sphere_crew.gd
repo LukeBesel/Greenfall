@@ -1371,9 +1371,11 @@ func _rest_search(hub: int, role: String, lim: float) -> void:
 	# Stagger fallback checks for bulk terrain changes across far ticks.
 	# A temporarily unreachable target must get its usual retry first.
 	var until := _t + 2.0 + float(maxi(0, hubs.find(hub))) * far_every
-	for c: int in _skip:
+	for c: int in _skip.keys():
 		if float(_skip[c]) >= _t:
 			until = minf(until, float(_skip[c]))
+		else:
+			_skip.erase(c)  # over: it stayed for the rest of the session, one for every hex ever given up on
 	if not _empty_work.has(hub) or float(_empty_work[hub]["radius"]) != lim:
 		_empty_work[hub] = {"radius": lim}
 	if role == "clean":
@@ -4479,15 +4481,19 @@ func print_report() -> void:
 ## Saved as directions on the planet (never flat x/z) plus the job state.
 func to_dict() -> Dictionary:
 	var list: Array = []
+	var rates: Dictionary = {}  # type -> {tier: [work rate, efficiency]}: worked out once, not for each of 3,000 robots
 	for u: Dictionary in units:
+		var by_tier: Dictionary = rates.get_or_add(u["type"], {})
+		if not by_tier.has(u["tier"]):
+			by_tier[u["tier"]] = [work_rate(u["type"], u["tier"]), Economy.robot_stat(u["type"], "efficiency", u["tier"])]
 		var rec: Dictionary = (u["bot"] as SphereBot).to_record() if u["bot"] != null else u["rec"]
 		var d: Vector3 = rec["dir"]
 		var h: Vector3 = rec.get("heading", Vector3.ZERO)
 		# Store each planet's effective rates for the telescope. Live robots
 		# recalculate them after loading the planet's own research.
 		list.append({"name": u["name"], "type": u["type"], "tier": u["tier"], "hub": u["hub"], "dir": [d.x, d.y, d.z],
-			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else work_rate(u["type"], u["tier"]),
-			"efficiency": Economy.robot_stat(u["type"], "efficiency", u["tier"]),
+			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else by_tier[u["tier"]][0],
+			"efficiency": by_tier[u["tier"]][1],
 			"heading": [h.x, h.y, h.z], "hopper": u["hopper"], "carry": (u["carry"] as Array).duplicate(), "log": (u["log"] as Dictionary).duplicate()})
 		if u.has("water"):
 			list[-1]["water"] = u["water"]
@@ -4495,6 +4501,8 @@ func to_dict() -> Dictionary:
 			list[-1]["manual_raw"] = (u["manual_raw"] as Dictionary).duplicate()
 			if u.has("manual_info"):
 				list[-1]["manual_info"] = (u["manual_info"] as Dictionary).duplicate(true)
+		if u.has("later_type"):
+			list[-1]["later_type"] = u["later_type"]
 	var bl: Array = []
 	for b: Dictionary in bales:
 		if bale_view != null and not bale_view.still_owned(int(b["id"])):
@@ -4553,10 +4561,16 @@ func from_dict(d: Dictionary) -> void:
 	for r: Dictionary in d.get("robots", []):
 		var dv: Array = r.get("dir", [0, 1, 0])
 		var dir := Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized()
-		var rtype: String = str(r["type"]) if Economy.robots.has(str(r["type"])) else "scoopie"  # [v13goals] a retired type (Seedling, Drip) cleans
+		# [oldsaves] A type only a later build knows works as a Scoopie here and is itself again there.
+		var stype: String = str(r.get("later_type", r["type"]))
+		var rtype: String = stype if Economy.robots.has(stype) else "scoopie"  # [v13goals] a retired type (Seedling, Drip) cleans
 		var u: Dictionary = spawn(rtype, int(r.get("tier", 0)), grid.cell_at(dir), int(r.get("hub", hub_cell)),
 			str(r.get("name", "")), SphereRobotKinds.saved_role(r))
+		if not bool(r.get("placed", true)):  # [oldsaves] from a flat district (OrbitMigrate.crew)
+			dir = _free_spot(dir)
 		var hv: Array = r.get("heading", [0, 0, 0])
+		if rtype != stype:
+			u["later_type"] = stype
 		var rec: Dictionary = u["rec"]
 		rec["dir"] = dir
 		rec["heading"] = SphereMath.tangent_dir(Vector3(float(hv[0]), float(hv[1]), float(hv[2])), dir)
