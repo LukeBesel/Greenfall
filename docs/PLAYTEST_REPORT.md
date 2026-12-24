@@ -1,8 +1,8 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 15:37: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. **The 30 minutes by hand could not happen yet:** they need the laptop's full screen, and nobody has allowed that since 12:19. As your new order says, the scripted parts of `5729f44c0` go on meanwhile (it is being built now), and the 30 minutes follow as soon as the screen is free. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
+**Newest, 24 December 15:37: `ce28a6d89` has no verdict yet. Its crash fix works (10 of 10 loads of the save at Gantry Works, proved from source too), saving works by script, and the way out reaches the title. The 30 minutes by hand could not happen yet: they need the laptop's full screen, and nobody has allowed that since 12:19. As your new order says, the scripted parts of `5729f44c0` go on meanwhile (it is being built now), and the 30 minutes follow as soon as the screen is free. `8d898c5f0` FAIL: it crashed on that save in 3 of 6 loads.**
 
-**Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. A fourth came at 14:55: `team/playtest-small-screen`. They start at f71a4071d. For merging: `two-hints` and your `team/robot-lamp` each add a test at the same place in `tests/test_guide_clarity.gd`; keep both. All other pairs of our repairs and your seven newest branches merge without a conflict.
+**Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. A fourth came at 14:55: `team/playtest-small-screen`. A fifth at 15:49: `team/playtest-first-cut` (a new game whose very first save was cut off starts again with CONTINUE; 4 of its 6 tests fail without it. One still fails on this laptop only because of the texture warnings it always shows here: please run it once on your computer). It merges with `5729f44c0` without a conflict. The first four start at f71a4071d. For merging: `two-hints` and your `team/robot-lamp` each add a test at the same place in `tests/test_guide_clarity.gd`; keep both. All other pairs of our repairs and your seven newest branches merge without a conflict.
 
 ## For the next test on this laptop (lead, 22 December 2026)
 
@@ -62,7 +62,7 @@ Second round, 15:14 to 15:27:
 | Medium | 23.1 FPS | 7.0 | 205 ms | 18.0 / 7.0 / 193 ms |
 | High | 19.7 FPS | 6.3 | 259 ms | 16.5 / 6.5 / 198 ms |
 
-**Slow NEW GAME, looked into:** the one load of 169 s (44 s without a new picture) did not come back in seven more starts as a new player: 43 to 49 s, longest picture 2.8 to 3.7 s. Not the reason: a busy processor (up to 93 %), a new program folder (three starts), the charger (it lost contact just as often in the quick ones). **What does slow it down is a graphics driver that has to make the pipelines itself.** Forced twice with a different texture filter in `override.cfg` (the driver then knows none of the 3D pipelines, its own cache is not touched):
+**Slow NEW GAME, looked into:** the one load of 169 s (44 s without a new picture) did not come back in six more starts as a new player: 43 to 49 s, longest picture 2.8 to 3.7 s. Not the reason: a busy processor (up to 93 %), a new program folder (three starts), the charger (it lost contact just as often in the quick ones). **What does slow it down is a graphics driver that has to make the pipelines itself.** Forced twice with a different texture filter in `override.cfg` (the driver then knows none of the 3D pipelines, its own cache is not touched):
 
 | New player, New Game on Low | Load | Longest picture |
 |---|---|---|
@@ -155,7 +155,7 @@ Exactly `8d898c5f0`, built once with `tools/make_builds.sh` (18 minutes, no fail
 - The game opened twice on one save: the older window can overwrite the newer progress (`autoload/SaveManager.gd:463`).
 - Windows shutting down with the game open can cost up to about 60 s of play, the time since the last save (`SaveManager.gd:404`).
 - On a 1366x768 screen the window opens with its title bar above the top edge of the screen: the X can't be clicked and the window can't be moved. (Written here before as "the lowest rows lie under the taskbar": measured in a real window, that is wrong.) **Repaired in `team/playtest-small-screen`:** such a window opens maximized; a window that fits stays as it was.
-- A damaged save with two planets loses its Parts; a power cut during the very first save can cost that save.
+- A damaged save with two planets loses its Parts; a power cut during the very first save can cost that save. **The second one is repaired in `team/playtest-first-cut`** (24 December, 15:49; half a file is kept, the game starts again).
 - The Locker at a far base first shows a locked page (`ui/locker_panel.gd:50`).
 - A game that restarted itself from a frozen loader has no such protection a second time.
 
@@ -330,8 +330,8 @@ All the bug fixes made on this laptop, 24 sets and three larger branches, were c
 | **Lost progress?** | After a flight to another planet the achievement counts start again (900 of 1,000 becomes 0). Nothing is erased, but the planets are never added up | `systems/achievements.gd:104`, `:159`, `ui/codex_screen.gd:1087` | **Question for the lead: is a count per planet intended?** If not, a fix is written |
 | **Lost progress, rare** | Two or more planets, and the newest save of one is damaged: the backup loads, but Parts spent in the last minute are gone together with what they bought | `systems/campaign_parts.gd:79`, `:109` | None. The repair is delicate, described on request |
 | **Broken screen** | A story film starts by itself while Juno's goals or robots page is open: the tabs lie over the film. If it ends under such a page, display, camera and controls may stay away | `story/core_charge.gd:243`, `systems/homeward_director.gd:524`, `systems/bloom.gd:410`, `story/cine.gd:233` | Written, not pushed yet. One of its tests still has a mistake of its own |
-| **Broken screen** | On a 1366x768 screen the lowest rows of the 1280x720 window lie under the taskbar. Way out: full screen in Settings | `autoload/Settings.gd:1047`, `project.godot:42` | Written, not pushed yet. Its test fails without the fix and passes with it, on 4d873be9 |
-| **Stuck, very rare** | Power cut during the very first save of a new game: CONTINUE says the save can't be read, each time. Way out: Start over, about a minute is lost | `systems/cradle_mode.gd:861`, `ui/main_menu.gd:781` | Written, its tests have not run |
+| **Broken screen** | On a 1366x768 screen the title bar of the 1280x720 window lies above the top edge of the screen (measured on 24 December; written here before as "the lowest rows lie under the taskbar"). Way out: full screen in Settings | `autoload/Settings.gd:1047`, `project.godot:42` | **Pushed on 24 December:** `team/playtest-small-screen` |
+| **Stuck, very rare** | Power cut during the very first save of a new game: CONTINUE says the save can't be read, each time. Way out: Start over, about a minute is lost | `systems/cradle_mode.gd:861`, `ui/main_menu.gd:781` | **Pushed on 24 December:** `team/playtest-first-cut` |
 
 The written fixes get tested on f4181369 next, then each goes out as a small branch of its own. Which of them still go into the final version is the lead's choice.
 
