@@ -12,14 +12,14 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
-### Final test of 11dc4597a, the joined version (24 December, 01:35, in progress)
+### Final test of 11dc4597a, the joined version (24 December, 01:55, in progress)
 
 Your new order is read (`team/lead` 0598a8f84). The exported Windows build of `11dc4597a` is made (01:14). Everything below this section is from before it. No second fix is made: our own small repair of the freeze was not pushed and is dropped.
 
 | | Part | State |
 |---|---|---|
 | 1 | Save, quit, continue | **done by script, works** |
-| 2 | First starts, about two hours | running since 01:30 |
+| 2 | First starts, about two hours | 24 of 24 good, running since 01:30 |
 | 3 | The way out, `--stuck-loader` | after part 2 |
 | 4 | 30 minutes by hand on Low, frame rate | waits for the laptop's screen (locked) |
 | 5 | Two open results of `team/playtest-saves` | the 48 test files are done, two real windows are open |
@@ -40,6 +40,15 @@ Your new order is read (`team/lead` 0598a8f84). The exported Windows build of `1
 - Eight starts in a row reached the title or the game, none stood still. Scripts ready after 35 to 38 s, then 7 to 8 s to the title; CONTINUE takes 54 to 57 s.
 - Least free memory while a world loads: 515 MB of 16 GB, with the other programs of this laptop open.
 - UNTESTED here: several minutes of play by hand before the save. That is part 4.
+
+**Part 2, first starts: 24 of 24 good so far (01:55, two more rounds are running).** Each with a new, empty `APPDATA` folder and `-- --orbit --no-intro`; the game writes its settings and shader files there, checked in the first run. None stuck, none crashed, no error line, and `starting again without the picture` never came.
+
+| | Starts | Shortest | Longest | Longest stop between two pictures |
+|---|---|---|---|---|
+| Laptop otherwise quiet | 16 | 37.0 s | 52.5 s (the first of all) | 1.5 s |
+| Seven other programs working at full speed beside it | 8 | 53.9 s | 56.6 s | 1.7 s |
+
+Time from the start of the program to the line `scripts ready`. The charger's plug lost its contact in 7 of the 24, that made no difference. Each game closed 1.1 to 1.9 s after the window's X.
 
 **The freeze on the first picture, from this side: 5 of 32 starts with a window of `e773cdc33` on this laptop.** So it is not rare on Windows, about one start in six. These numbers are what `11dc4597a` has to beat.
 
