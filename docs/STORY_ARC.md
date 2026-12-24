@@ -131,8 +131,11 @@ and Mk VI for Rime and Anvil. Anvil contributes at 50%. See `data/homeward.json`
 
 **Homecoming.** The Mk VII requires 10 fuel, 10 power and 100% restoration on each of the five
 worlds. Build it at Landing Yard on Verdance with no additional cubes or Parts. At the yellow
-fence beside the pad, interact once to plant the last seed and again to launch. Lumi returns the
-tray to the Cradle’s seed vault and reunites with WREN. Free play resumes after the credits.
+fence beside the pad, interact once to plant the last seed and again to launch. The rocket
+takes the long way home past all five worlds, each seen as it was found and as it is now, and the
+Settlers' windows light up on the Cradle. Lumi returns the tray to the seed vault, sets what this
+save really found on the sill under the glass, and stands with Juno at the window where the opening
+began. Free play resumes after the credits. Quitting during the film leaves it to play again.
 
 ## Visions on old TVs, planets 2 to 5
 

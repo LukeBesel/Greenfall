@@ -65,7 +65,7 @@ msgstr "基地レベル%dが必要"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:383 autoload/SaveManager.gd:425 ui/pause_menu.gd:282
+#: autoload/SaveManager.gd:383 autoload/SaveManager.gd:425 ui/pause_menu.gd:291
 #: ui/profile_picker.gd:339 ui/profile_picker.gd:444 ui/version_choice.gd:22
 msgid "The game could not be saved. Check for free disk space."
 msgstr "ゲームを保存できませんでした。ディスクの空き容量を確認してください。"
@@ -74,7 +74,7 @@ msgstr "ゲームを保存できませんでした。ディスクの空き容量
 msgid "Keep playing"
 msgstr "プレイを続ける"
 
-#: autoload/SaveManager.gd:426 ui/pause_menu.gd:287
+#: autoload/SaveManager.gd:426 ui/pause_menu.gd:296
 msgid "Quit without saving"
 msgstr "セーブせずに終了"
 
@@ -1021,7 +1021,7 @@ msgstr "~ もうちょっと"
 msgid "~ Hold it tipped until it runs"
 msgstr "~ 流れ出すまでかたむけたままで"
 
-#: planet/planets/anvil/finish_scene.gd:53
+#: planet/planets/anvil/finish_scene.gd:63
 msgid "The last furnace is out. The sky over Anvil clears."
 msgstr "最後の炉が消えた。Anvilの空が晴れていく。"
 
@@ -1835,13 +1835,17 @@ msgstr "ボードが半分埋まった。サムはいい目をしていたね。
 msgid "Then and now, side by side. I like now."
 msgstr "昔と今が並んでいる。ぼくは今が好きだな。"
 
-#: planet/planets/rime/rime_finish.gd:50
-msgid "There. Hear that, Lumi? That is what a lake sounds like."
-msgstr "ほら、聞こえる？Lumi、これが湖の音だよ。"
+#: planet/planets/rime/rime_finish.gd:53
+msgid "You used to ask me what a lake sounds like. Listen."
+msgstr "きみはよく、湖はどんな音がするのと聞いたね。聞いて。"
 
-#: planet/planets/rime/rime_finish.gd:51
-msgid "And look up. The sky came out to listen."
-msgstr "上も見て。空が聞きに来てくれたよ。"
+#: planet/planets/rime/rime_finish.gd:54
+msgid "There. That is what a lake sounds like."
+msgstr "ほら。これが湖の音だよ。"
+
+#: planet/planets/rime/rime_finish.gd:55
+msgid "Someone asked us to keep them warm. They're more than fine."
+msgstr "温めておいてと頼まれていたんだ。元気すぎるくらいだよ。"
 
 #: planet/planets/rime/fun/ice_blocks.gd:230
 msgid "lean on it again"
@@ -4225,7 +4229,7 @@ msgstr "配送待ち。"
 msgid "Robots %d / %d"
 msgstr "ロボット %d / %d"
 
-#: robots/fabricator/bot_fabricator.gd:1100 ui/pause_menu.gd:76 ui/pause_menu.gd:295
+#: robots/fabricator/bot_fabricator.gd:1100 ui/pause_menu.gd:76 ui/pause_menu.gd:304
 msgid "PAUSED"
 msgstr "一時停止中"
 
@@ -4807,7 +4811,7 @@ msgstr "基地は体験版で行けるところまで育った。"
 msgid "In the full game Lumi builds the base up to level 5, turns whole districts green, and flies rockets to the other bases across the planet. Your demo progress carries over."
 msgstr "製品版では、Lumiは基地をレベル5まで育て、地区をまるごと緑に変え、ロケットで星じゅうの基地へ飛んでいきます。体験版の進行状況は引き継がれます。"
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1147
+#: steam/demo_end_screen.gd:60 story/finish/look_back.gd:19 ui/codex_screen.gd:1147
 msgid "Hexes cleaned"
 msgstr "片づけたヘックス"
 
@@ -5251,49 +5255,81 @@ msgstr "Verdanceを%d%%まできれいにする"
 msgid "Clean %d%% of base areas"
 msgstr "基地周辺を%d%%掃除しよう"
 
-#: story/homecoming.gd:17 story/homecoming.gd:26
+#: story/homecoming.gd:22 story/homecoming.gd:41
 msgid "Clear of the air. Look back, {name}. Look at it."
 msgstr "大気を抜けた。振り返って、{name}。見て。"
 
-#: story/homecoming.gd:18
-msgid "Five worlds, green. They were left as trash. You left them as gardens."
-msgstr "五つの星が、緑に。ゴミの山にされた星を、きみは庭にして残した。"
+#: story/homecoming.gd:23
+msgid "No hurry today. Take the long way home, past all five."
+msgstr "今日は急がなくていい。5つの星を全部見ながら、遠回りして帰ろう。"
 
-#: story/homecoming.gd:19
+#: story/homecoming.gd:27
+msgid "The towns have their lamps lit again."
+msgstr "町に、また明かりがともった。"
+
+#: story/homecoming.gd:28
+msgid "Ochre has a river. It runs all year now."
+msgstr "Ochreには川がある。今は一年中流れているよ。"
+
+#: story/homecoming.gd:29
+msgid "Tidewell's harbours left a light on."
+msgstr "Tidewellの港が、明かりをつけておいてくれた。"
+
+#: story/homecoming.gd:30
+msgid "Rime is warm underneath. Look at its sky."
+msgstr "Rimeは、氷の下があたたかい。空を見て。"
+
+#: story/homecoming.gd:31
+msgid "And from Anvil you can see the stars."
+msgstr "そしてAnvilからは、星が見える。"
+
+#: story/homecoming.gd:34
 msgid "CRADLE:  SYSTEM SURVEY: FIVE WORLDS.  FIVE ALIVE."
 msgstr "CRADLE：星系調査：5つの世界。5つとも生存。"
 
-#: story/homecoming.gd:20
-msgid "CRADLE:  HOMEWARD SIGNAL LOCKED.  OPENING BAY ONE."
-msgstr "CRADLE：帰還信号を確認。第1格納庫を開放。"
-
-#: story/homecoming.gd:21 story/homecoming.gd:29
+#: story/homecoming.gd:35 story/homecoming.gd:44
 msgid "I've opened the bay, Lumi. Follow the lights. Steady now."
 msgstr "格納庫を開けたよ、Lumi。灯りに沿って。ゆっくりね。"
 
-#: story/homecoming.gd:27
+#: story/homecoming.gd:36
+msgid "See the windows, {name}? The Settlers are waking up."
+msgstr "窓が見える？{name}、入植者たちが目を覚ますよ。"
+
+#: story/homecoming.gd:42
 msgid "Five worlds awake. Not all green yet, but crews are working on every one."
 msgstr "5つの星が目覚めた。まだ全部が緑ではないけれど、どの星でもクルーが働いてるよ。"
 
-#: story/homecoming.gd:28
+#: story/homecoming.gd:43
 msgid "CRADLE:  FUEL FULL.  POWER FULL.  OPENING BAY ONE."
 msgstr "CRADLE：燃料・電力満タン。第1格納庫を開放。"
 
-#: story/homecoming.gd:32
-msgid "We used to stand here and look for one green patch. Look out the window now."
-msgstr "ここに並んで、小さな緑を探したね。さあ、今の窓の外を見て。"
-
-#: story/homecoming.gd:33
+#: story/homecoming.gd:47
 msgid "You climbed into a pod to save that tray. Wait till the children see their garden."
 msgstr "あの苗を守るためにポッドに乗ったんだね。子どもたちに早く庭を見せたいな。"
 
-#: story/homecoming.gd:34
+#: story/homecoming.gd:48
 msgid "See that light above your bench, {name}? I left it on."
 msgstr "{name}、作業台の上の灯り、見える？ずっとつけておいたよ。"
 
-#: story/homecoming.gd:35
-msgid "Listen. Five crews checking in. I used to wait all night for one little beep. Welcome home."
-msgstr "聞いて。5つのクルーから通信だよ。前は一晩中、たった一音を待ってた。おかえり。"
+#: story/homecoming.gd:51
+msgid "Nell can have her things back in the morning."
+msgstr "朝になったら、ネルに持ち物を返してあげられるね。"
+
+#: story/homecoming.gd:52
+msgid "You kept their things safe. They'll be glad."
+msgstr "みんなの持ち物を守ってくれたね。きっと喜ぶよ。"
+
+#: story/homecoming.gd:53
+msgid "A little of every world you mended."
+msgstr "きみが直した星の、ひとつひとつのかけらだね。"
+
+#: story/homecoming.gd:55
+msgid "We used to stand here and look for one green patch. Look out the window now."
+msgstr "ここに並んで、小さな緑を探したね。さあ、今の窓の外を見て。"
+
+#: story/homecoming.gd:56
+msgid "Listen. Five crews checking in. Welcome home, {name}."
+msgstr "聞いて。5つのクルーから通信だよ。おかえり、{name}。"
 
 #: story/intro.gd:416
 msgid "300 years over Verdance. See a green place to land yet, Lumi?"
@@ -5933,7 +5969,7 @@ msgstr "ゴミ箱を建てる  {interact}"
 msgid "Buy a bigger chest"
 msgstr "もっと大きな収納を買う"
 
-#: story/tutorial.gd:305 ui/pause_menu.gd:131
+#: story/tutorial.gd:305 ui/pause_menu.gd:140
 msgid "Skip tutorial"
 msgstr "チュートリアルをスキップ"
 
@@ -6088,6 +6124,75 @@ msgstr "軌道上までクルーの音が届いたよ、Lumi。今、ヤード�
 #: story/wren.gd:374
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi、最初の草の芽を覚えてる？今のマップを見てみて[%s]。"
+
+#: story/finish/look_back.gd:17
+msgid "The day you landed"
+msgstr "到着した日"
+
+#: story/finish/look_back.gd:18
+msgid "Today"
+msgstr "今日"
+
+#: story/finish/look_back.gd:20
+msgid "Bases awake"
+msgstr "目を覚ました基地"
+
+#: story/finish/look_back.gd:21
+msgid "Robots working here"
+msgstr "ここで働くロボット"
+
+#: story/finish/look_back.gd:22
+msgid "Things found here"
+msgstr "ここで見つけたもの"
+
+#: story/finish/look_back.gd:23 ui/codex_screen.gd:1158 ui/ending_stats.gd:47
+msgid "Plants grown"
+msgstr "育った植物"
+
+#: story/finish/look_back.gd:24
+msgid "Time spent here"
+msgstr "ここで過ごした時間"
+
+#. {kg} is a weight with its unit ("812 kg", "14.2 t").
+#: story/finish/look_back.gd:26
+msgid "You picked up {kg} of trash yourself."
+msgstr "自分で拾ったゴミは{kg}。"
+
+#. {name} is a robot's own name, {kind} what it is ("Scoopie").
+#: story/finish/look_back.gd:28
+msgid "Your busiest robot was {name} ({kind})."
+msgstr "一番よく働いたロボットは{name}（{kind}）。"
+
+#. {n} is a number from 1 to 4, {total} is 5.
+#: story/finish/look_back.gd:30
+msgid "The first of {total} worlds is green again."
+msgstr "{total}つの星のうち、最初の星に緑が戻った。"
+
+#: story/finish/look_back.gd:31
+msgid "{n} of {total} worlds are green again."
+msgstr "{total}つの星のうち、{n}つに緑が戻った。"
+
+#: story/finish/look_back.gd:32
+msgid "All {total} worlds are green again."
+msgstr "{total}つの星すべてに緑が戻った。"
+
+#: story/finish/look_back.gd:33
+msgid "See {planet} restored again"
+msgstr "{planet}の再生をもう一度見る"
+
+#: story/finish/look_back.gd:415 tools/title_walk.gd:93 tools/title_walk.gd:123
+#: tools/walk_pad_title.gd:105 ui/ending_stats.gd:117 ui/main_menu.gd:480
+#: ui/profile_picker.gd:160
+msgid "Continue"
+msgstr "つづきから"
+
+#: story/finish/verdance_finish.gd:30
+msgid "The night you fell, there was one light on this river."
+msgstr "きみが落ちた夜、この川には明かりがひとつしかなかった。"
+
+#: story/finish/verdance_finish.gd:31
+msgid "Tonight I tried to count them, Lumi. I lost count."
+msgstr "今夜は数えてみたんだ、Lumi。途中でわからなくなったよ。"
 
 #: systems/achievements.gd:275
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
@@ -6672,47 +6777,47 @@ msgstr "Verdanceの着陸ヤードで作る"
 msgid "Rocket drive built: %s."
 msgstr "ロケットのドライブが完成：%s。"
 
-#: systems/homeward_director.gd:561
+#: systems/homeward_director.gd:567
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "表面のゴミはなくなった。残りはもっと深いところにあるから、どのロボットも前より時間がかかる。それでも、新しいロボットが増えればちゃんと助けになる。"
 
-#: systems/homeward_director.gd:591
+#: systems/homeward_director.gd:597
 msgid "Codex  [%s]"
 msgstr "図鑑  [%s]"
 
-#: systems/homeward_director.gd:628
+#: systems/homeward_director.gd:634
 msgid "Intercepted: %s"
 msgstr "傍受：%s"
 
-#: systems/homeward_director.gd:684 ui/bench_bots.gd:481
+#: systems/homeward_director.gd:690 ui/bench_bots.gd:481
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:767
+#: systems/homeward_director.gd:773
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみは五つの星をまるごと照らしたんだね。"
 
-#: systems/homeward_director.gd:768
+#: systems/homeward_director.gd:774
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみは星をまるごと照らしたんだね。"
 
-#: systems/homeward_director.gd:852
+#: systems/homeward_director.gd:879
 msgid "%s is restored. System: %d%%."
 msgstr "%sがよみがえった。星系：%d%%。"
 
-#: systems/homeward_director.gd:855
+#: systems/homeward_director.gd:882
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遺物：%s。家宝の選択権 +1（アークブリッジ）。"
 
-#: systems/homeward_director.gd:1127
+#: systems/homeward_director.gd:1154
 msgid "E   launch home"
 msgstr "E   ふるさとへ発射"
 
-#: systems/homeward_director.gd:1127
+#: systems/homeward_director.gd:1154
 msgid "E   plant the last seed"
 msgstr "E   最後の種を植える"
 
-#: systems/homeward_director.gd:1149
+#: systems/homeward_director.gd:1176
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最後の種が土に入った。準備は全部できた。もう一度ここで{interact}を押すと、ふるさとへ発射する。"
 
@@ -6868,7 +6973,7 @@ msgstr "Lumiがここで見つけたものを、あとから来る誰かのた�
 msgid "%d / %d complete"
 msgstr "%d / %d 完成"
 
-#: systems/museum.gd:571 ui/pause_menu.gd:107 data/achievements.json:achievements[home_relics].name
+#: systems/museum.gd:571 ui/pause_menu.gd:116 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "思い出の品"
 
@@ -8007,7 +8112,7 @@ msgstr "基地"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:706 tools/title_walk.gd:218
 #: tools/walk_opening.gd:1205 tools/walk_pad.gd:580 ui/main_menu.gd:501
-#: ui/pause_menu.gd:155 ui/pause_menu.gd:300
+#: ui/pause_menu.gd:164 ui/pause_menu.gd:309
 msgid "Quit"
 msgstr "終了"
 
@@ -8016,7 +8121,7 @@ msgstr "終了"
 msgid "Upgrade"
 msgstr "アップグレード"
 
-#: tools/rewatch_check.gd:216 ui/pause_menu.gd:141
+#: tools/rewatch_check.gd:216 ui/pause_menu.gd:150
 msgid "Watch the opening again"
 msgstr "オープニングをもう一度見る"
 
@@ -8026,11 +8131,6 @@ msgstr "オープニングをもう一度見る"
 #: ui/profile_picker.gd:379
 msgid "Delete"
 msgstr "削除"
-
-#: tools/title_walk.gd:93 tools/title_walk.gd:123 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:117 ui/main_menu.gd:480 ui/profile_picker.gd:160
-msgid "Continue"
-msgstr "つづきから"
 
 #: tools/title_walk.gd:93 tools/title_walk.gd:104 tools/title_walk.gd:109
 #: ui/profile_picker.gd:167
@@ -8052,7 +8152,7 @@ msgid "Erase and start"
 msgstr "消去して始める"
 
 #: tools/title_walk.gd:218 tools/walk_pad_title.gd:75 ui/main_menu.gd:498
-#: ui/pause_menu.gd:151
+#: ui/pause_menu.gd:160
 msgid "Settings"
 msgstr "設定"
 
@@ -9209,10 +9309,6 @@ msgctxt "stats heading"
 msgid "Growing"
 msgstr "栽培"
 
-#: ui/codex_screen.gd:1158 ui/ending_stats.gd:47
-msgid "Plants grown"
-msgstr "育った植物"
-
 #: ui/codex_screen.gd:1158
 msgid "Seeds planted"
 msgstr "植えた種"
@@ -9625,7 +9721,7 @@ msgstr "写真"
 msgid "Photos you take in photo mode show up here."
 msgstr "フォトモードで撮った写真がここに並ぶ。"
 
-#: ui/extras_panel.gd:344 ui/pause_menu.gd:112 ui/photo_panel.gd:56
+#: ui/extras_panel.gd:344 ui/pause_menu.gd:121 ui/photo_panel.gd:56
 #: ui/settings_panel.gd:617
 msgid "Photo mode"
 msgstr "フォトモード"
@@ -9826,7 +9922,7 @@ msgstr "魅力 %.1f。ここの植物は %.1f%% 速く育つ。"
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "持ち上げた：%s。別の場所に置くか、しまっておこう。"
 
-#: ui/glim_panel.gd:74 ui/juno_hub.gd:20 ui/pause_menu.gd:122
+#: ui/glim_panel.gd:74 ui/juno_hub.gd:20 ui/pause_menu.gd:131
 #: ui/tunes_picker.gd:348 data/glim.json:tracks[music].name
 msgid "Music"
 msgstr "ミュージック"
@@ -11045,11 +11141,11 @@ msgstr "Nintendo Switch"
 msgid "Generic"
 msgstr "汎用"
 
-#: ui/pause_menu.gd:157 ui/pause_menu.gd:301
+#: ui/pause_menu.gd:166 ui/pause_menu.gd:310
 msgid "Saves the game and goes back to the title screen."
 msgstr "ゲームをセーブしてタイトル画面に戻ります。"
 
-#: ui/pause_menu.gd:159
+#: ui/pause_menu.gd:168
 msgid "Quit saves your game first."
 msgstr "終了する前にセーブします。"
 
@@ -35720,6 +35816,21 @@ msgstr ""
 
 #~ msgid "Right stick or drag: turn and zoom.  Keep an animal in the circle to log it."
 #~ msgstr "右スティックかドラッグ：回転とズーム。  動物を丸の中にとらえ続けると記録できる。"
+
+#~ msgid "There. Hear that, Lumi? That is what a lake sounds like."
+#~ msgstr "ほら、聞こえる？Lumi、これが湖の音だよ。"
+
+#~ msgid "And look up. The sky came out to listen."
+#~ msgstr "上も見て。空が聞きに来てくれたよ。"
+
+#~ msgid "Five worlds, green. They were left as trash. You left them as gardens."
+#~ msgstr "五つの星が、緑に。ゴミの山にされた星を、きみは庭にして残した。"
+
+#~ msgid "CRADLE:  HOMEWARD SIGNAL LOCKED.  OPENING BAY ONE."
+#~ msgstr "CRADLE：帰還信号を確認。第1格納庫を開放。"
+
+#~ msgid "Listen. Five crews checking in. I used to wait all night for one little beep. Welcome home."
+#~ msgstr "聞いて。5つのクルーから通信だよ。前は一晩中、たった一音を待ってた。おかえり。"
 
 #~ msgid "Clean 8% of Rime"
 #~ msgstr "Rimeの8%をきれいにする"

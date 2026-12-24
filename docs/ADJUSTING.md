@@ -612,6 +612,19 @@ new planet needs only its block (keyed by its id in `data/homeward.json`). After
 `python3 tools/extract_strings.py` and fill the six languages (docs/LOCALIZATION.md). Check with
 `godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_story_arc.gd -gexit`.
 
+## Verdance's film at 100% (the lights on the Wend)
+
+Every number is in `story/finish/verdance_finish.json`; `_doc` in it says what each means.
+
+| To change | Edit |
+|---|---|
+| When a shot starts, its camera | `shots`: `at`, `from`, `to` (`via` bends the move), `look_from`, `look_to`, `fov`. Keep `found` and `now` the same camera |
+| When the river turns, how slowly | `turn`, `dissolve_s` |
+| How fast green, windows and lamps spread from Lumi | `waves`: `[second, metres]` |
+| How many windows are lit | `lit`: `front` (by the river), `back` |
+| How dark it is | `hour` (0.75 = sunset); the dead river's grey: `grey` |
+| Sounds and WREN's two lines | `cues`, `lines` (the words are `LINES` in `verdance_finish.gd`) |
+
 ## The opening film (v9intro, rewritten and re-shot by v11film)
 
 The film a new game opens with is a shot table: `data/intro_shots.json`. `story/intro.gd` plays
@@ -771,3 +784,14 @@ at a curiosity's level), `robots` how many stand there at each quality preset, `
 the music box, `flags` the bunting's colours. Each town in `towns` (by hub id) has its `layout` (`arc`, `queue`, `ring`), its food
 (`table`), own prop (`extra`), what the robots wear (`hats`), the washing (`line`) and its words; the models are in
 `story/town_evening_props.gd`. The spots are chosen once and saved in `flags.town_evenings`. Checks: `tests/test_fun_parties.gd`.
+## The true ending (homecoming)
+`data/homecoming.json` shapes the way home past the five worlds: how long each picture is, and per world the
+camera, the sun, how the globe is turned and the rocket's path (its `_doc` explains every key). The other
+pictures and all lines are in `story/homecoming.gd`; what stands on the sill comes from the save
+(`story/finish/homecoming_shelf.gd`). Look at it without the globe, nothing is saved:
+```
+res://tools/homecoming_preview.tscn -- --fresh --quality=1 --hc-frames=/abs/DIR --hc-every=20 [--hc-part=climb,worlds,dock,vault,shelf,window]
+```
+`--hc-stills=0.4,5` draws only the five worlds at those seconds; `--hc-treasures=none --hc-relics=0`, `--hc-no-juno`
+and `--hc-awake` (launched before all five were clean) show the other saves. Checks: `tests/test_homecoming.gd` and
+`--walk-homecoming --watch-homecoming`.

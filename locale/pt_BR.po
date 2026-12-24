@@ -65,7 +65,7 @@ msgstr "Requer base nível %d"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:383 autoload/SaveManager.gd:425 ui/pause_menu.gd:282
+#: autoload/SaveManager.gd:383 autoload/SaveManager.gd:425 ui/pause_menu.gd:291
 #: ui/profile_picker.gd:339 ui/profile_picker.gd:444 ui/version_choice.gd:22
 msgid "The game could not be saved. Check for free disk space."
 msgstr "Não foi possível salvar o jogo. Verifique se há espaço livre no disco."
@@ -74,7 +74,7 @@ msgstr "Não foi possível salvar o jogo. Verifique se há espaço livre no disc
 msgid "Keep playing"
 msgstr "Continuar jogando"
 
-#: autoload/SaveManager.gd:426 ui/pause_menu.gd:287
+#: autoload/SaveManager.gd:426 ui/pause_menu.gd:296
 msgid "Quit without saving"
 msgstr "Sair sem salvar"
 
@@ -1021,7 +1021,7 @@ msgstr "~ Mais um pouquinho"
 msgid "~ Hold it tipped until it runs"
 msgstr "~ Mantenha inclinada até escorrer"
 
-#: planet/planets/anvil/finish_scene.gd:53
+#: planet/planets/anvil/finish_scene.gd:63
 msgid "The last furnace is out. The sky over Anvil clears."
 msgstr "O último forno se apagou. O céu de Anvil se abre."
 
@@ -1835,13 +1835,17 @@ msgstr "Metade do quadro está cheia. O Sam tinha um bom olho."
 msgid "Then and now, side by side. I like now."
 msgstr "Antes e agora, lado a lado. Eu gosto do agora."
 
-#: planet/planets/rime/rime_finish.gd:50
-msgid "There. Hear that, Lumi? That is what a lake sounds like."
-msgstr "Pronto. Está ouvindo, Lumi? É assim que soa um lago."
+#: planet/planets/rime/rime_finish.gd:53
+msgid "You used to ask me what a lake sounds like. Listen."
+msgstr "Você me perguntava como soa um lago. Ouça."
 
-#: planet/planets/rime/rime_finish.gd:51
-msgid "And look up. The sky came out to listen."
-msgstr "E olhe para cima. O céu saiu para ouvir."
+#: planet/planets/rime/rime_finish.gd:54
+msgid "There. That is what a lake sounds like."
+msgstr "Pronto. É assim que soa um lago."
+
+#: planet/planets/rime/rime_finish.gd:55
+msgid "Someone asked us to keep them warm. They're more than fine."
+msgstr "Alguém pediu que a gente mantivesse as mudas aquecidas. Elas estão mais do que bem."
 
 #: planet/planets/rime/fun/ice_blocks.gd:230
 msgid "lean on it again"
@@ -4228,7 +4232,7 @@ msgstr "Aguardando entrega."
 msgid "Robots %d / %d"
 msgstr "Robôs %d / %d"
 
-#: robots/fabricator/bot_fabricator.gd:1100 ui/pause_menu.gd:76 ui/pause_menu.gd:295
+#: robots/fabricator/bot_fabricator.gd:1100 ui/pause_menu.gd:76 ui/pause_menu.gd:304
 msgid "PAUSED"
 msgstr "PAUSADO"
 
@@ -4816,7 +4820,7 @@ msgstr "Sua base já cresceu tudo o que a demo permite."
 msgid "In the full game Lumi builds the base up to level 5, turns whole districts green, and flies rockets to the other bases across the planet. Your demo progress carries over."
 msgstr "No jogo completo, Lumi leva a base até o nível 5, deixa distritos inteiros verdes e voa de foguete até as outras bases do planeta. Seu progresso da demo é mantido."
 
-#: steam/demo_end_screen.gd:60 ui/codex_screen.gd:1147
+#: steam/demo_end_screen.gd:60 story/finish/look_back.gd:19 ui/codex_screen.gd:1147
 msgid "Hexes cleaned"
 msgstr "Hexágonos limpos"
 
@@ -5260,49 +5264,81 @@ msgstr "Limpe Verdance até %d%%"
 msgid "Clean %d%% of base areas"
 msgstr "Limpe %d%% das áreas das bases"
 
-#: story/homecoming.gd:17 story/homecoming.gd:26
+#: story/homecoming.gd:22 story/homecoming.gd:41
 msgid "Clear of the air. Look back, {name}. Look at it."
 msgstr "Saímos da atmosfera. Olhe para trás, {name}. Olhe só."
 
-#: story/homecoming.gd:18
-msgid "Five worlds, green. They were left as trash. You left them as gardens."
-msgstr "Cinco mundos, verdes. Deixaram lixo neles. Você deixou jardins."
+#: story/homecoming.gd:23
+msgid "No hurry today. Take the long way home, past all five."
+msgstr "Hoje não há pressa. Volte para casa pelo caminho mais longo, passando pelos cinco."
 
-#: story/homecoming.gd:19
+#: story/homecoming.gd:27
+msgid "The towns have their lamps lit again."
+msgstr "As cidades estão com as luzes acesas de novo."
+
+#: story/homecoming.gd:28
+msgid "Ochre has a river. It runs all year now."
+msgstr "Ochre tem um rio. Agora ele corre o ano inteiro."
+
+#: story/homecoming.gd:29
+msgid "Tidewell's harbours left a light on."
+msgstr "Os portos de Tidewell deixaram uma luz acesa."
+
+#: story/homecoming.gd:30
+msgid "Rime is warm underneath. Look at its sky."
+msgstr "Rime está quente por baixo. Olhe o céu dela."
+
+#: story/homecoming.gd:31
+msgid "And from Anvil you can see the stars."
+msgstr "E de Anvil dá para ver as estrelas."
+
+#: story/homecoming.gd:34
 msgid "CRADLE:  SYSTEM SURVEY: FIVE WORLDS.  FIVE ALIVE."
 msgstr "CRADLE:  LEVANTAMENTO DO SISTEMA: CINCO MUNDOS.  CINCO VIVOS."
 
-#: story/homecoming.gd:20
-msgid "CRADLE:  HOMEWARD SIGNAL LOCKED.  OPENING BAY ONE."
-msgstr "CRADLE:  SINAL DO REGRESSO CAPTADO.  ABRINDO HANGAR UM."
-
-#: story/homecoming.gd:21 story/homecoming.gd:29
+#: story/homecoming.gd:35 story/homecoming.gd:44
 msgid "I've opened the bay, Lumi. Follow the lights. Steady now."
 msgstr "Abri o hangar, Lumi. Siga as luzes. Devagarinho."
 
-#: story/homecoming.gd:27
+#: story/homecoming.gd:36
+msgid "See the windows, {name}? The Settlers are waking up."
+msgstr "Está vendo as janelas, {name}? Os Colonos estão acordando."
+
+#: story/homecoming.gd:42
 msgid "Five worlds awake. Not all green yet, but crews are working on every one."
 msgstr "Cinco mundos despertos. Nem todos verdes ainda, mas há equipes trabalhando em cada um."
 
-#: story/homecoming.gd:28
+#: story/homecoming.gd:43
 msgid "CRADLE:  FUEL FULL.  POWER FULL.  OPENING BAY ONE."
 msgstr "CRADLE:  COMBUSTÍVEL COMPLETO.  ENERGIA COMPLETA.  ABRINDO HANGAR UM."
 
-#: story/homecoming.gd:32
-msgid "We used to stand here and look for one green patch. Look out the window now."
-msgstr "A gente ficava aqui procurando um pedacinho verde. Olhe pela janela agora."
-
-#: story/homecoming.gd:33
+#: story/homecoming.gd:47
 msgid "You climbed into a pod to save that tray. Wait till the children see their garden."
 msgstr "Você entrou na cápsula para salvar as mudas. Espere só as crianças verem o jardim delas."
 
-#: story/homecoming.gd:34
+#: story/homecoming.gd:48
 msgid "See that light above your bench, {name}? I left it on."
 msgstr "Está vendo a luz sobre sua bancada, {name}? Eu a deixei acesa."
 
-#: story/homecoming.gd:35
-msgid "Listen. Five crews checking in. I used to wait all night for one little beep. Welcome home."
-msgstr "Ouça. Cinco equipes na linha. Antes eu esperava a noite toda por um bipe. Bem-vindo de volta."
+#: story/homecoming.gd:51
+msgid "Nell can have her things back in the morning."
+msgstr "De manhã, a Nell vai poder pegar as coisas dela de volta."
+
+#: story/homecoming.gd:52
+msgid "You kept their things safe. They'll be glad."
+msgstr "Você guardou bem as coisas deles. Eles vão ficar contentes."
+
+#: story/homecoming.gd:53
+msgid "A little of every world you mended."
+msgstr "Um pouco de cada mundo que você consertou."
+
+#: story/homecoming.gd:55
+msgid "We used to stand here and look for one green patch. Look out the window now."
+msgstr "A gente ficava aqui procurando um pedacinho verde. Olhe pela janela agora."
+
+#: story/homecoming.gd:56
+msgid "Listen. Five crews checking in. Welcome home, {name}."
+msgstr "Ouça. Cinco equipes na linha. Bem-vindo de volta, {name}."
 
 #: story/intro.gd:416
 msgid "300 years over Verdance. See a green place to land yet, Lumi?"
@@ -5942,7 +5978,7 @@ msgstr "Construa a lixeira  {interact}"
 msgid "Buy a bigger chest"
 msgstr "Compre um baú maior"
 
-#: story/tutorial.gd:305 ui/pause_menu.gd:131
+#: story/tutorial.gd:305 ui/pause_menu.gd:140
 msgid "Skip tutorial"
 msgstr "Pular tutorial"
 
@@ -6097,6 +6133,75 @@ msgstr "Ouço sua equipe daqui da órbita, Lumi. A balança do pátio acabou de 
 #: story/wren.gd:374
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lembra daquela primeira folhinha de grama, Lumi? Olha o mapa agora [%s]."
+
+#: story/finish/look_back.gd:17
+msgid "The day you landed"
+msgstr "O dia em que você chegou"
+
+#: story/finish/look_back.gd:18
+msgid "Today"
+msgstr "Hoje"
+
+#: story/finish/look_back.gd:20
+msgid "Bases awake"
+msgstr "Bases acordadas"
+
+#: story/finish/look_back.gd:21
+msgid "Robots working here"
+msgstr "Robôs trabalhando aqui"
+
+#: story/finish/look_back.gd:22
+msgid "Things found here"
+msgstr "Achados aqui"
+
+#: story/finish/look_back.gd:23 ui/codex_screen.gd:1158 ui/ending_stats.gd:47
+msgid "Plants grown"
+msgstr "Plantas crescidas"
+
+#: story/finish/look_back.gd:24
+msgid "Time spent here"
+msgstr "Tempo aqui"
+
+#. {kg} is a weight with its unit ("812 kg", "14.2 t").
+#: story/finish/look_back.gd:26
+msgid "You picked up {kg} of trash yourself."
+msgstr "Você mesmo recolheu {kg} de lixo."
+
+#. {name} is a robot's own name, {kind} what it is ("Scoopie").
+#: story/finish/look_back.gd:28
+msgid "Your busiest robot was {name} ({kind})."
+msgstr "Seu robô mais trabalhador foi {name} ({kind})."
+
+#. {n} is a number from 1 to 4, {total} is 5.
+#: story/finish/look_back.gd:30
+msgid "The first of {total} worlds is green again."
+msgstr "O primeiro de {total} mundos está verde de novo."
+
+#: story/finish/look_back.gd:31
+msgid "{n} of {total} worlds are green again."
+msgstr "{n} de {total} mundos estão verdes de novo."
+
+#: story/finish/look_back.gd:32
+msgid "All {total} worlds are green again."
+msgstr "Todos os {total} mundos estão verdes de novo."
+
+#: story/finish/look_back.gd:33
+msgid "See {planet} restored again"
+msgstr "Ver de novo a restauração de {planet}"
+
+#: story/finish/look_back.gd:415 tools/title_walk.gd:93 tools/title_walk.gd:123
+#: tools/walk_pad_title.gd:105 ui/ending_stats.gd:117 ui/main_menu.gd:480
+#: ui/profile_picker.gd:160
+msgid "Continue"
+msgstr "Continuar"
+
+#: story/finish/verdance_finish.gd:30
+msgid "The night you fell, there was one light on this river."
+msgstr "Na noite em que você caiu, havia uma única luz neste rio."
+
+#: story/finish/verdance_finish.gd:31
+msgid "Tonight I tried to count them, Lumi. I lost count."
+msgstr "Esta noite tentei contar todas, Lumi. Perdi a conta."
 
 #: systems/achievements.gd:275
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
@@ -6681,47 +6786,47 @@ msgstr "Construa no Pátio de pouso de Verdance"
 msgid "Rocket drive built: %s."
 msgstr "Propulsor construído: %s."
 
-#: systems/homeward_director.gd:561
+#: systems/homeward_director.gd:567
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "O lixo solto acabou. O que falta está mais fundo, então todos os robôs demoram mais agora. Cada robô novo ainda ajuda."
 
-#: systems/homeward_director.gd:591
+#: systems/homeward_director.gd:597
 msgid "Codex  [%s]"
 msgstr "Códice  [%s]"
 
-#: systems/homeward_director.gd:628
+#: systems/homeward_director.gd:634
 msgid "Intercepted: %s"
 msgstr "Interceptado: %s"
 
-#: systems/homeward_director.gd:684 ui/bench_bots.gd:481
+#: systems/homeward_director.gd:690 ui/bench_bots.gd:481
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:767
+#: systems/homeward_director.gd:773
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Deixei uma luz acesa para você, Lumi. Você iluminou cinco mundos inteiros."
 
-#: systems/homeward_director.gd:768
+#: systems/homeward_director.gd:774
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Deixei uma luz acesa para você, Lumi. Você iluminou um planeta inteiro."
 
-#: systems/homeward_director.gd:852
+#: systems/homeward_director.gd:879
 msgid "%s is restored. System: %d%%."
 msgstr "%s está restaurado. Sistema: %d%%."
 
-#: systems/homeward_director.gd:855
+#: systems/homeward_director.gd:882
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Artefato: %s. Escolha de relíquia +1 (Ponte da Arca)."
 
-#: systems/homeward_director.gd:1127
+#: systems/homeward_director.gd:1154
 msgid "E   launch home"
 msgstr "E   decolar para casa"
 
-#: systems/homeward_director.gd:1127
+#: systems/homeward_director.gd:1154
 msgid "E   plant the last seed"
 msgstr "E   plantar a última semente"
 
-#: systems/homeward_director.gd:1149
+#: systems/homeward_director.gd:1176
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "A última semente está na terra. Está tudo pronto. Aperte {interact} aqui de novo para decolar para casa."
 
@@ -6891,7 +6996,7 @@ msgstr "o que Lumi encontrou aqui, guardado para quem vier depois"
 msgid "%d / %d complete"
 msgstr "%d / %d completos"
 
-#: systems/museum.gd:571 ui/pause_menu.gd:107 data/achievements.json:achievements[home_relics].name
+#: systems/museum.gd:571 ui/pause_menu.gd:116 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "Lembranças"
 
@@ -8030,7 +8135,7 @@ msgstr "Base"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:706 tools/title_walk.gd:218
 #: tools/walk_opening.gd:1205 tools/walk_pad.gd:580 ui/main_menu.gd:501
-#: ui/pause_menu.gd:155 ui/pause_menu.gd:300
+#: ui/pause_menu.gd:164 ui/pause_menu.gd:309
 msgid "Quit"
 msgstr "Sair"
 
@@ -8039,7 +8144,7 @@ msgstr "Sair"
 msgid "Upgrade"
 msgstr "Melhorar"
 
-#: tools/rewatch_check.gd:216 ui/pause_menu.gd:141
+#: tools/rewatch_check.gd:216 ui/pause_menu.gd:150
 msgid "Watch the opening again"
 msgstr "Ver o começo de novo"
 
@@ -8049,11 +8154,6 @@ msgstr "Ver o começo de novo"
 #: ui/profile_picker.gd:379
 msgid "Delete"
 msgstr "Excluir"
-
-#: tools/title_walk.gd:93 tools/title_walk.gd:123 tools/walk_pad_title.gd:105
-#: ui/ending_stats.gd:117 ui/main_menu.gd:480 ui/profile_picker.gd:160
-msgid "Continue"
-msgstr "Continuar"
 
 #: tools/title_walk.gd:93 tools/title_walk.gd:104 tools/title_walk.gd:109
 #: ui/profile_picker.gd:167
@@ -8075,7 +8175,7 @@ msgid "Erase and start"
 msgstr "Apagar e começar"
 
 #: tools/title_walk.gd:218 tools/walk_pad_title.gd:75 ui/main_menu.gd:498
-#: ui/pause_menu.gd:151
+#: ui/pause_menu.gd:160
 msgid "Settings"
 msgstr "Configurações"
 
@@ -9234,10 +9334,6 @@ msgctxt "stats heading"
 msgid "Growing"
 msgstr "Cultivo"
 
-#: ui/codex_screen.gd:1158 ui/ending_stats.gd:47
-msgid "Plants grown"
-msgstr "Plantas crescidas"
-
 #: ui/codex_screen.gd:1158
 msgid "Seeds planted"
 msgstr "Sementes plantadas"
@@ -9652,7 +9748,7 @@ msgstr "Foto"
 msgid "Photos you take in photo mode show up here."
 msgstr "As fotos que você tira no modo foto aparecem aqui."
 
-#: ui/extras_panel.gd:344 ui/pause_menu.gd:112 ui/photo_panel.gd:56
+#: ui/extras_panel.gd:344 ui/pause_menu.gd:121 ui/photo_panel.gd:56
 #: ui/settings_panel.gd:617
 msgid "Photo mode"
 msgstr "Modo foto"
@@ -9853,7 +9949,7 @@ msgstr "Charme: %.1f. As plantas daqui crescem %.1f%% mais rápido."
 msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "Pegou: %s. Coloque em outro lugar ou deixe guardado."
 
-#: ui/glim_panel.gd:74 ui/juno_hub.gd:20 ui/pause_menu.gd:122
+#: ui/glim_panel.gd:74 ui/juno_hub.gd:20 ui/pause_menu.gd:131
 #: ui/tunes_picker.gd:348 data/glim.json:tracks[music].name
 msgid "Music"
 msgstr "Música"
@@ -11075,11 +11171,11 @@ msgstr "Nintendo Switch"
 msgid "Generic"
 msgstr "Genérico"
 
-#: ui/pause_menu.gd:157 ui/pause_menu.gd:301
+#: ui/pause_menu.gd:166 ui/pause_menu.gd:310
 msgid "Saves the game and goes back to the title screen."
 msgstr "Salva o jogo e volta para a tela de título."
 
-#: ui/pause_menu.gd:159
+#: ui/pause_menu.gd:168
 msgid "Quit saves your game first."
 msgstr "Ao sair, o jogo é salvo antes."
 
@@ -35751,6 +35847,21 @@ msgstr ""
 
 #~ msgid "Right stick or drag: turn and zoom.  Keep an animal in the circle to log it."
 #~ msgstr "Analógico direito ou arrastar: girar e dar zoom.  Mantenha um animal no círculo para registrar."
+
+#~ msgid "There. Hear that, Lumi? That is what a lake sounds like."
+#~ msgstr "Pronto. Está ouvindo, Lumi? É assim que soa um lago."
+
+#~ msgid "And look up. The sky came out to listen."
+#~ msgstr "E olhe para cima. O céu saiu para ouvir."
+
+#~ msgid "Five worlds, green. They were left as trash. You left them as gardens."
+#~ msgstr "Cinco mundos, verdes. Deixaram lixo neles. Você deixou jardins."
+
+#~ msgid "CRADLE:  HOMEWARD SIGNAL LOCKED.  OPENING BAY ONE."
+#~ msgstr "CRADLE:  SINAL DO REGRESSO CAPTADO.  ABRINDO HANGAR UM."
+
+#~ msgid "Listen. Five crews checking in. I used to wait all night for one little beep. Welcome home."
+#~ msgstr "Ouça. Cinco equipes na linha. Antes eu esperava a noite toda por um bipe. Bem-vindo de volta."
 
 #~ msgid "Clean 8% of Rime"
 #~ msgstr "Limpe 8% de Rime"
