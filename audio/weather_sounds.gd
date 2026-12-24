@@ -21,6 +21,11 @@ const PREFIX: String = "weather_"
 ## The shower's loop on each planet. A planet that is not here keeps RainBed's.
 const RAIN: Dictionary = {"ochre": "rain_soft", "tidewell": "rain_sea", "anvil": "rain_iron"}
 const SNOW: String = "snow_soft"
+## Spells that share another one's recording. A spell with neither (first_rain, rain_scent) is silent:
+## the first has the shower's own sound, the second is a smell.
+const SAME_AS: Dictionary = {"ember_night": "warm_embers", "ground_steam": "steam", "clear_wind": "clean_wind",
+	"rain_breath": "ground_mist", "night_mist": "ground_mist", "silver_haze": "gold_dust", "copper_dusk": "gold_dust",
+	"diamond_dusk": "diamond_dust"}
 const FADE_S: float = 5.0  # from silence to full; the weather itself eases over about 24 s
 const LEVEL_DB: float = 0.0  # a loop at full strength: the files are made at their own level
 ## The spells that are wind themselves: the planet's own wind loop gives way to them by up to
@@ -65,7 +70,8 @@ func wanted() -> Dictionary:
 	if sky and _hidden(sky):
 		return out
 	if weather and weather.has_method("level"):
-		_want(out, str(weather.get("spell")), float(weather.call("level")))
+		var spell: String = str(weather.get("spell"))
+		_want(out, str(SAME_AS.get(spell, spell)), float(weather.call("level")))
 	if sky:
 		_want(out, str(RAIN.get(planet, "")), _num(sky, "rain"))
 		_want(out, SNOW, _num(sky, "snow"))
