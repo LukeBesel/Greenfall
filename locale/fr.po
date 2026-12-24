@@ -7955,20 +7955,20 @@ msgstr "il y a moins d'une minute"
 #: systems/save_history.gd:55
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "il y a %d minute"
+msgstr[1] "il y a %d minutes"
 
 #: systems/save_history.gd:58
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "il y a %d heure"
+msgstr[1] "il y a %d heures"
 
 #: systems/save_history.gd:60
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "il y a %d jour"
+msgstr[1] "il y a %d jours"
 
 #: systems/save_watch.gd:50
 msgid "The game has not been able to save for a while. Please quit and start it again."
@@ -12654,7 +12654,7 @@ msgstr "Ordres aux robots"
 #: ui/settings_panel.gd:659
 msgctxt "remove a key"
 msgid "Clear"
-msgstr ""
+msgstr "Retirer"
 
 #: ui/settings_panel.gd:660
 msgid "Leaves it without a key and a button."
