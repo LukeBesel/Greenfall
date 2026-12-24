@@ -12,6 +12,46 @@ Worst problems first. "Played" means real keyboard and mouse on the real screen.
 
 **Tested:** `team/lead` at c57056c3, run from source with Godot 4.7.2 (debug build, not an exported game). An exported build may load differently: UNTESTED.
 
+### STOP: on Windows no save is written in the newest version (23 December, 22:05)
+
+**Please don't release or hand out f4181369, or `team/lead` d7fcb7a6b, for Windows. Every save fails there, each time.** One line repairs it.
+
+- **What happens:** the save is written as `slot_0.save.tmp`, but it never becomes `slot_0.save`. `SaveManager.write_dict` returns "not saved". The same goes for the profile file and every other file written that way.
+- **What the player sees, by the code:** "The game could not be saved. Check for free disk space." at every save, with plenty of space free. Continue probably still finds the newest game, because it also reads the `.tmp` file. Whatever waits for a successful save, a flight to another planet for one, may not go on. **Not seen in the game yet;** that is being tried next.
+- **Since when:** commit c4f8c5804 ("a write cut by a full disk never replaces the good save"), 23 December 17:22. 4d873be9 and 418a4040f are fine.
+- **Why the lead's tests don't show it:** the new code keeps the checked file open until the function ends. Linux renames an open file, Windows refuses.
+
+| `write_dict`, taken word for word from each version, run by itself on Windows | Saves that landed |
+|---|---|
+| 4d873be9 | 80 of 80 |
+| **f4181369** | **0 of 40** |
+| f4181369 with the one line | 80 of 80 |
+
+The real function in the whole project, started without a window (`team/playtest-saves`, which holds the same lines): 0 of 3. A second try right after the function has returned works at once. In the lead's own save tests on Windows, most fail for this reason (`test_profiles` 6 of 25 pass, `test_save_damage` 2 of 15, `test_cloud_versions` 1 of 9; they ran on `team/playtest-saves`).
+
+**The repair, in `autoload/SaveManager.gd`, `write_dict`:** the file has to be closed by hand after it has been compared, before the rename.
+
+```gdscript
+		return false
+	back.close()  # Windows does not rename a file that is still open
+	back = null
+	# Write-then-rename so a crash mid-save never corrupts the previous save, which stays as .bak.
+```
+
+It comes as a small branch of its own, `team/playtest-fix-save-windows`, as soon as the save tests have passed with it.
+
+### Also new: three places on the later planets where a player gets stuck for good (23 December, 22:05)
+
+Helpers read the new code of f4181369 for crashes, dead ends, lost progress and broken screens. **Found by reading, not played.** A test is written for each and runs next.
+
+| | What the player does | Where | Smallest repair |
+|---|---|---|---|
+| **Rime, skating chapter** (card step 40 of 62). Likely to happen | Joins the right line a little late, skates to the end, follows the marker back and pushes off again. The line is whole, but the round never ends, also after Continue. **The way to the next planet hangs on it** | `planet/planets/rime/tales/lake.gd:526`, `:544`, `:127` | End the round whenever its right line is whole, in `_carve` and in `_catch_up` (this also frees stuck saves) |
+| **Anvil, train job**, second station. Likely to happen | Sets the points to the side track and drives in forwards. The wagon couples to the front, the job only counts wagons behind, and no key lets go. No later story step can start. The 100% finish still can | `planet/planets/anvil/rail_line.gd:775`, `engine_nine.gd:618`, `:989` | Only the wagon that is meant to be pushed may couple in front; on loading, put a wrongly coupled one back |
+| **Rime, heat pipe job (10th base)** and **snow marker job (15th base)**. Rare | Quits within half a second of the last bolt, notch or lamp. After Continue all is in place, but it never counts. The first one stops the campaign | `rime/jobs/pulse.gd:823`, `:1130`; `rime/jobs/roadmen.gd:488` | When the job is laid out again, finish it if everything is in place |
+
+Read the same way and clean: Verdance (the first planet), Ochre, Tidewell, and the shared base of all late jobs. Small ones: on Rime, a block can come back invisible after a bell rung within 0.7 s, and the last film of the lens chapter can start under an open Codex; the crew's closing letter there can get lost if the player quits within 4 s.
+
 ### What could still cost progress or lock a player out in f4181369 (23 December, 21:20)
 
 All the bug fixes made on this laptop, 24 sets and three larger branches, were compared with f4181369 by reading. **These are left, worst first. None is a crash. They are found by reading the code, not seen in the game, except where it says so.** Everything else is comfort, looks, wording or speed and waits until after the finish.
