@@ -13,8 +13,18 @@ const TIN := Color(0.6, 0.62, 0.6)
 const WOOD := Color(0.42, 0.29, 0.18)
 const SEED_GREEN := Color(0.36, 0.42, 0.24)  # olive, never lime
 
-## The models, one file to a planet, and the small trinkets. (load: they use this file.)
-static var THINGS: Array = ["verdance", "ochre", "tidewell", "rime", "anvil", "trinkets_a", "trinkets_b"].map(func(p: String) -> GDScript: return load("res://story/things/%s.gd" % p))
+## The models, one file to a planet, and the small trinkets (story/things). Loaded when they are first asked for,
+## never while this file itself is loading: each of them preloads it, and on the start's loader thread that
+## sometimes waited for good, on the first picture. The start asks for them (autoload/FirstPicture.gd).
+const THINGS: Array[String] = ["verdance", "ochre", "tidewell", "rime", "anvil", "trinkets_a", "trinkets_b"]
+static var _things: Array = []
+
+
+static func things() -> Array:
+	if _things.is_empty():
+		_things = THINGS.map(func(p: String) -> GDScript: return load("res://story/things/%s.gd" % p))
+	return _things
+
 
 static var _mats: Dictionary = {}
 
@@ -58,7 +68,7 @@ static func build(kind: String) -> Node3D:
 	var body := Node3D.new()
 	body.name = "Body"
 	root.add_child(body)
-	if THINGS.any(func(t: GDScript) -> bool: return t.call("build", kind, body)):
+	if things().any(func(t: GDScript) -> bool: return t.call("build", kind, body)):
 		root.set_meta("made", true)
 		return root
 	match kind:
@@ -91,7 +101,7 @@ static func height(kind: String) -> float:
 	var props: GDScript = _crew_props(kind)
 	if props != null:
 		return props.call("height", kind)
-	for t: GDScript in THINGS:
+	for t: GDScript in things():
 		var h: float = t.call("height", kind)
 		if h > 0.0:
 			return h

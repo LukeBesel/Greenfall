@@ -30,6 +30,7 @@ const KEEP_FRAMES: int = 3
 const FILES: String = "res://data/first_files.json"
 const FILE_LINE: String = "res://systems/file_line.gd"
 const PIPELINE_FILE: String = "res://systems/pipeline_file.gd"
+const TREASURES: String = "res://story/treasure_props.gd"
 
 var _vp := RID()
 var _canvas := RID()
@@ -69,13 +70,14 @@ func _init() -> void:
 	var paths := _autoloads()
 	paths.append(_language_file(str(cfg.get_value("ui", "language", ""))))
 	for path: String in paths:
-		if path == "" or ResourceLoader.has_cached(path) or ResourceLoader.load_threaded_request(path, "", false) != OK:
-			continue
-		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			_wait()
-		var r: Resource = ResourceLoader.load_threaded_get(path)
-		if r:
-			_held.append(r)
+		_fetch(path)
+	# The treasures' models preload the file that uses them, so it may not load them while it loads itself: that
+	# sometimes waited here for good.
+	var treasures := load(TREASURES) as GDScript
+	if treasures:
+		for kind: String in treasures.get_script_constant_map()["THINGS"]:
+			_fetch("res://story/things/%s.gd" % kind)
+		treasures.call("things")
 	var scripts_ms: int = Time.get_ticks_msec()
 	if _line:
 		_line.call("forget_next")  # the rest loads where it is used
@@ -89,6 +91,17 @@ func _init() -> void:
 			_wait()
 		WorkerThreadPool.wait_for_task_completion(task)
 	print("[first-picture] scripts ready at %d ms, sounds and %d files at %d ms, longest gap between two pictures %d ms" % [scripts_ms, early.size(), Time.get_ticks_msec(), _longest])
+
+
+## One script or language file, compiled on a loader thread while the picture goes on.
+func _fetch(path: String) -> void:
+	if path == "" or ResourceLoader.has_cached(path) or ResourceLoader.load_threaded_request(path, "", false) != OK:
+		return
+	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		_wait()
+	var r: Resource = ResourceLoader.load_threaded_get(path)
+	if r:
+		_held.append(r)
 
 
 ## The files worth reading early, those the title needs first. Every one is asked for by the first world.
