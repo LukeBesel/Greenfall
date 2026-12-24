@@ -394,7 +394,8 @@ func position() -> int:
 	if not _home_route.is_empty():
 		return ENDING_POS + 1 + ["home_return", "home_drive_7", "home_last_seed", "home_launch", "return_yard"].find(_home_route["id"])
 	var g: Goals = goals()
-	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0) + (MuseumGuide.CARD_POS if MuseumGuide.offer else 0)
+	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0) + (MuseumGuide.CARD_POS if MuseumGuide.offer else 0) \
+		+ (WorldParcels.CARD_POS if WorldParcels.offer else 0)
 
 
 ## [end] The last step: the ending is on offer and WREN has called Lumi home (Homeward.ending_open,
@@ -715,6 +716,8 @@ func current() -> Dictionary:
 		return home
 	if _ending_now():  # [end]
 		return ending_step()
+	if WorldParcels.offer:  # a trip Lumi said yes to (story/world_parcels.gd)
+		return WorldParcels.step()
 	if MuseumGuide.offer:  # optional, and only for a while (systems/museum_guide.gd)
 		return MuseumGuide.step()
 	# A pilot can land before the next flight objective. Use the same
@@ -1546,6 +1549,8 @@ func flight_destination(def: Dictionary) -> String:
 	if offers_survey_flight(def):
 		var stop := survey_stop()
 		return HubPlan.hub_name(PlanetSteps.planet(), stop) if stop > 0 else ""
+	if WorldParcels.flight_site(def) >= 0:
+		return HubPlan.hub_name(PlanetSteps.planet(), WorldParcels.flight_site(def))
 	if def.has("trail"):
 		var stop := PlanetSteps.trail_site(world, def)
 		return HubPlan.hub_name(PlanetSteps.planet(), stop) if stop >= 0 else ""
@@ -2884,6 +2889,10 @@ func step_target(def: Dictionary) -> Dictionary:
 	var out: Dictionary = {"to": "", "row": []}
 	if def.is_empty():
 		return out
+	if def.has("_parcel") and is_instance_valid(WorldParcels.here):
+		var spot: Variant = WorldParcels.here.target()
+		if spot is Vector3:
+			return {"to": "place", "pos": spot, "row": []}
 	if def.has("_survey_point"):
 		return {"to": "place", "pos": _survey_route.leg(world, def["_survey_point"]), "row": []}
 	if def.has("_home_route"):

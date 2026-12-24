@@ -179,7 +179,7 @@ func _rocket_destination(here: int) -> int:
 	var ob := world.get("objectives") as Objectives if world else null
 	if ob:
 		var port := int(ob.current().get("_onward", -1))
-		if port == here + 1 and launch_blocker(world, port).is_empty():
+		if (port == here + 1 or port >= 0 and ob.current().has("_parcel")) and launch_blocker(world, port).is_empty():
 			return port
 	# Follow the tool named on Verdance's objective card. The Mk VI
 	# purchase lives on its destination even before we can launch.
