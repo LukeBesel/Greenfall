@@ -1057,6 +1057,7 @@ func apply_display() -> void:
 	var is_full: bool = cur == DisplayServer.WINDOW_MODE_FULLSCREEN or cur == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 	if is_full != fullscreen:
 		DisplayServer.window_set_mode(want)
+		FirstPicture.fit_screen()  # back in a window: on a small screen its title bar is out of reach again
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 
 
