@@ -367,9 +367,35 @@ func _hold_on_screen(l: Label3D, pos: Vector3, size: float) -> bool:
 		var b := n as Control
 		if b.is_visible_in_tree() and absf(b.position.x - at.x) < half + 20.0 and absf(b.position.y - at.y) < view.y * 0.06:
 			at.y = b.position.y + view.y * 0.075
+	at.y = _free_line(l, at, half, view, em)
 	l.set_meta("line_at", at / view)
+	l.set_meta("line_half", half)
 	_place_line(0.0, l)
 	return true
+
+
+## The height for a sentence on the screen, clear of the ones already there. "Your chest is full" and
+## "Nothing here fits" start 10 cm apart in the world: they were printed on each other.
+func _free_line(l: Label3D, want: Vector2, half: float, view: Vector2, em: float) -> float:
+	var y := want.y
+	var tall := view.y
+	for step: int in _texts.size():
+		var hit := false
+		for o: Label3D in _texts:
+			if o == l or not o.visible or not o.fixed_size or not o.has_meta("line_half"):
+				continue
+			var at: Vector2 = o.get_meta("line_at")
+			if absf(at.x * view.x - want.x) >= half + float(o.get_meta("line_half")):
+				continue  # side by side
+			var rows: float = 2.0 if o.autowrap_mode != TextServer.AUTOWRAP_OFF or l.autowrap_mode != TextServer.AUTOWRAP_OFF else 1.0
+			# The older one has risen by up to LINE_RISE since: room for that as well.
+			var room: float = tall * (em * 1.35 * rows + LINE_RISE)
+			if absf(at.y * tall - y) < room - 0.5:
+				y = at.y * tall + room
+				hit = true
+		if not hit:
+			break
+	return y
 
 
 ## Runs only while a sentence shows (its own tween calls it).

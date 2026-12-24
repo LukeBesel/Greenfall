@@ -16,7 +16,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr "NOUVEL ÉQUIPIER  ·  %s"
 
-#: art/vfx.gd:586
+#: art/vfx.gd:612
 msgid "Needs Lift %d"
 msgstr "Levage %d requis"
 
@@ -2654,8 +2654,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "N"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4798
-#: story/objectives.gd:4870 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4800
+#: story/objectives.gd:4872 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "%d m"
 
@@ -5311,8 +5311,8 @@ msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "Prêt dans 1 min. Continue de nettoyer en attendant."
 
 #: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1754
-msgid "%s ready! Return to the Bot Bay to release it."
-msgstr "%s est prêt ! Retourne à la baie à robots pour le faire sortir."
+msgid "%s ready! Release it at the Bot Bay."
+msgstr "%s est prêt ! Fais-le sortir à la baie à robots."
 
 #: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
 msgid "%s built."
@@ -6395,19 +6395,19 @@ msgstr "Prends ta fusée pour l'Allée des Jardins. L'éolienne de pompage a une
 msgid "Clean here or fly to %s to wake another base."
 msgstr "Nettoie ici ou vole vers %s pour réveiller une autre base."
 
-#: story/objectives.gd:4820
+#: story/objectives.gd:4822
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "Suis la lumière dorée jusqu'à %s. Les autres lumières sont facultatives."
 
-#: story/objectives.gd:4859
+#: story/objectives.gd:4861
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "Tu es à mi-chemin, Lumi. Ton équipe a brûlé un chargement à la base."
 
-#: story/objectives.gd:4863
+#: story/objectives.gd:4865
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Tu es à mi-chemin, Lumi. Je t'entends toujours."
 
-#: story/objectives.gd:4869 ui/rocket_picker.gd:198
+#: story/objectives.gd:4871 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -37324,6 +37324,9 @@ msgstr ""
 "Marit est dehors. Elle dit que la navette n'attendra pas, et qu'elle, si. Alors j'y vais.\n"
 "\n"
 "Inger"
+
+#~ msgid "Before you go: build Landing Yard's Depot at the workbench."
+#~ msgstr "Avant de partir : construis le Dépôt de la Cour d'atterrissage à l'établi."
 
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  masquer le panneau"

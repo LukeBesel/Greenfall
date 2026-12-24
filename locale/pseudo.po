@@ -13,7 +13,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr "[ÑÉŴ ÇŔÉŴMÀŢÉ  ·  %s ~~~~]"
 
-#: art/vfx.gd:586
+#: art/vfx.gd:612
 msgid "Needs Lift %d"
 msgstr "[Ñééðš Ļîƒţ %d ~~]"
 
@@ -2651,8 +2651,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "[Ñ ~]"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4798
-#: story/objectives.gd:4870 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4800
+#: story/objectives.gd:4872 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "[%d m ~]"
 
@@ -5308,8 +5308,8 @@ msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "[Ŕéàðý îñ 1 mîñ. Ķééþ çļéàñîñĝ ŵĥîļé ýôû ŵàîţ. ~~~~~~~~~~~~~]"
 
 #: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1754
-msgid "%s ready! Return to the Bot Bay to release it."
-msgstr "[%s ŕéàðý! Ŕéţûŕñ ţô ţĥé Bôţ Bàý ţô ŕéļéàšé îţ. ~~~~~~~~~~~~~]"
+msgid "%s ready! Release it at the Bot Bay."
+msgstr "[%s ŕéàðý! Ŕéļéàšé îţ àţ ţĥé Bôţ Bàý. ~~~~~~~~~~]"
 
 #: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
 msgid "%s built."
@@ -6392,19 +6392,19 @@ msgstr "[Ţàķé ýôûŕ ŕôçķéţ ţô Ĝàŕðéñ Ŕôŵ. Ţĥé Ŵîñ�
 msgid "Clean here or fly to %s to wake another base."
 msgstr "[Çļéàñ ĥéŕé ôŕ ƒļý ţô %s ţô ŵàķé àñôţĥéŕ bàšé. ~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4820
+#: story/objectives.gd:4822
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "[Fôļļôŵ ţĥé ĝôļð ļîĝĥţ ţô %s. Ôţĥéŕ ļîĝĥţš àŕé ôþţîôñàļ. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4859
+#: story/objectives.gd:4861
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "[Ĥàļƒŵàý, Ļûmî. Ýôûŕ çŕéŵ bûŕñéð à ļôàð bàçķ ĥômé. ~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4863
+#: story/objectives.gd:4865
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "[Ĥàļƒŵàý, Ļûmî. Î çàñ šţîļļ ĥéàŕ ýôû. ~~~~~~~~~~]"
 
-#: story/objectives.gd:4869 ui/rocket_picker.gd:198
+#: story/objectives.gd:4871 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "[%.1f ķm ~]"
 

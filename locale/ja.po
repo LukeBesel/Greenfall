@@ -16,7 +16,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新しいクルー  ·  %s"
 
-#: art/vfx.gd:586
+#: art/vfx.gd:612
 msgid "Needs Lift %d"
 msgstr "リフト力%dが必要"
 
@@ -2654,8 +2654,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "北"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4798
-#: story/objectives.gd:4870 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4800
+#: story/objectives.gd:4872 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "%d m"
 
@@ -5302,8 +5302,8 @@ msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "あと1分で完成。待つあいだも片づけを続けよう。"
 
 #: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1754
-msgid "%s ready! Return to the Bot Bay to release it."
-msgstr "%sが完成！ボットベイに戻って出発させよう。"
+msgid "%s ready! Release it at the Bot Bay."
+msgstr "%sが完成！ボットベイで出発させよう。"
 
 #: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
 msgid "%s built."
@@ -6386,19 +6386,19 @@ msgstr "ロケットでガーデン通りへ。風力ポンプに予備の浮上
 msgid "Clean here or fly to %s to wake another base."
 msgstr "ここを掃除するか、%sへ飛んで別の基地を目覚めさせよう。"
 
-#: story/objectives.gd:4820
+#: story/objectives.gd:4822
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "金色の光をたどって%sへ。ほかの光への寄り道は自由だよ。"
 
-#: story/objectives.gd:4859
+#: story/objectives.gd:4861
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "半分まで来たね、Lumi。基地ではクルーがひと荷分燃やしたよ。"
 
-#: story/objectives.gd:4863
+#: story/objectives.gd:4865
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "半分まで来たね、Lumi。まだ声が聞こえるよ。"
 
-#: story/objectives.gd:4869 ui/rocket_picker.gd:198
+#: story/objectives.gd:4871 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -37290,6 +37290,9 @@ msgstr ""
 "マーリットが外に立っている。シャトルは待ってくれないけれど、自分は待つと言う。だから、行くことにする。\n"
 "\n"
 "インゲル"
+
+#~ msgid "Before you go: build Landing Yard's Depot at the workbench."
+#~ msgstr "出発する前に、作業台で着陸ヤードのデポを作ろう。"
 
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  パネルを隠す"

@@ -16,7 +16,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr "新队员  ·  %s"
 
-#: art/vfx.gd:586
+#: art/vfx.gd:612
 msgid "Needs Lift %d"
 msgstr "需要举升力 %d"
 
@@ -2654,8 +2654,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "北"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4798
-#: story/objectives.gd:4870 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4800
+#: story/objectives.gd:4872 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "%d 米"
 
@@ -5302,8 +5302,8 @@ msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "1 分钟后就绪。等待时可以继续清理。"
 
 #: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1754
-msgid "%s ready! Return to the Bot Bay to release it."
-msgstr "%s 已就绪！返回机器人舱放它出来。"
+msgid "%s ready! Release it at the Bot Bay."
+msgstr "%s 已就绪！在机器人舱放它出来。"
 
 #: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
 msgid "%s built."
@@ -6386,19 +6386,19 @@ msgstr "乘火箭前往花园街。风力水泵里有备用升力线圈。"
 msgid "Clean here or fly to %s to wake another base."
 msgstr "继续清理这里，或飞往%s唤醒另一座基地。"
 
-#: story/objectives.gd:4820
+#: story/objectives.gd:4822
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "跟着金色的光去%s。其他的光可以不管。"
 
-#: story/objectives.gd:4859
+#: story/objectives.gd:4861
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "走到一半了，Lumi。家里的队伍刚烧掉一车捆包。"
 
-#: story/objectives.gd:4863
+#: story/objectives.gd:4865
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "走到一半了，Lumi。我还能听见你。"
 
-#: story/objectives.gd:4869 ui/rocket_picker.gd:198
+#: story/objectives.gd:4871 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
@@ -37290,6 +37290,9 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "Before you go: build Landing Yard's Depot at the workbench."
+#~ msgstr "出发前：在工作台建造降落场的仓库。"
 
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  隐藏面板"

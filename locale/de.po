@@ -16,7 +16,7 @@ msgstr ""
 msgid "NEW CREWMATE  ·  %s"
 msgstr "NEUES TEAMMITGLIED  ·  %s"
 
-#: art/vfx.gd:586
+#: art/vfx.gd:612
 msgid "Needs Lift %d"
 msgstr "Braucht Hebekraft %d"
 
@@ -2654,8 +2654,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "N"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4798
-#: story/objectives.gd:4870 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4800
+#: story/objectives.gd:4872 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "%d m"
 
@@ -5311,7 +5311,7 @@ msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "Fertig in 1 Min. Räum so lange weiter auf."
 
 #: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1754
-msgid "%s ready! Return to the Bot Bay to release it."
+msgid "%s ready! Release it at the Bot Bay."
 msgstr "%s ist fertig! Schick den Roboter in der Bot-Bucht los."
 
 #: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
@@ -6395,19 +6395,19 @@ msgstr "Flieg mit deiner Rakete zur Gartenzeile. In der Windpumpe steckt eine Er
 msgid "Clean here or fly to %s to wake another base."
 msgstr "Räum hier auf oder flieg nach %s und weck eine weitere Basis."
 
-#: story/objectives.gd:4820
+#: story/objectives.gd:4822
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "Folge dem goldenen Licht. Ziel: %s. Die anderen Lichter sind kein Muss."
 
-#: story/objectives.gd:4859
+#: story/objectives.gd:4861
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "Die Hälfte ist geschafft, Lumi. Dein Team hat zu Hause eine Ladung verbrannt."
 
-#: story/objectives.gd:4863
+#: story/objectives.gd:4865
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "Die Hälfte ist geschafft, Lumi. Ich kann dich noch hören."
 
-#: story/objectives.gd:4869 ui/rocket_picker.gd:198
+#: story/objectives.gd:4871 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "%.1f km"
 
@@ -37325,6 +37325,9 @@ msgstr ""
 "\n"
 "Inger"
 
+#~ msgid "Before you go: build Landing Yard's Depot at the workbench."
+#~ msgstr "Bevor du losgehst: Bau an der Werkbank das Depot für den Landehof."
+
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  Leiste ausblenden"
 
@@ -47570,3 +47573,6 @@ msgstr ""
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corrans letzte Plattform, da draußen, wo die Karte aufhört. Ich musste sie selbst einzeichnen."
+
+#~ msgid "%s ready! Return to the Bot Bay to release it."
+#~ msgstr "%s ist fertig! Schick den Roboter in der Bot-Bucht los."
