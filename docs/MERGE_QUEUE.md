@@ -34,6 +34,10 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | 392 | the bin's sign goes with its lamp post, a readable yellow line over Lumi |
 | 393 | bales sold before the first save no longer look like a damaged save. Lumi's own bales on a robot's back were a second cause, put right here |
 | 394 | a round lamp over each robot |
+| 395 | trees no longer hide Lumi, drainpipes look like old iron |
+| 396 | two hints no longer overlap, a clearer goal at the Depot |
+| (here) | the films at 100% make their shaders while the game is in view (`film_shaders` in a planet's preload.json, `ShaderPreheat.film`), build their set undrawn, and no station card lies over them |
+| (here) | desert colours for Ochre's animals, a browner rabbit (`coat_gain` in fauna.json, `COAT_GAIN` in fauna_rig.gd) |
 
 Rule from 391: never write `node.layers = x` or `lamp.light_cull_mask = x` on something that already stands in the world. Use `LiveLayers` (`art/live_layers.gd`), or the engine crashes later.
 
