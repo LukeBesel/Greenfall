@@ -495,6 +495,9 @@ func test_old_saves_land_on_the_first_job_they_have_not_done() -> void:
 		_find("cds_found", 1)
 		_find("treasures_found", 3)
 		GameState.stats.merge({"research_done": 8, "bales_recycled": 20, "contracts_done": 3}, true)
+		for d: Dictionary in _built():
+			if d.get("trail") == "tracks":  # and the story chapter that comes in between
+				GameState.stats[d["key"]] = d["target"]
 		var crew: Dictionary = {"frost_plow": 3}
 		var obj: Objectives = _card(_built(), crew)
 		obj._follow_route()
@@ -531,7 +534,7 @@ func test_a_finished_old_step_is_not_reopened_by_its_new_target() -> void:
 func test_chapters_start_on_the_card_in_order_and_cover_it() -> void:
 	var ids: Array = _ids(_built())
 	var chapters: Array = _json("chapters.json").get("chapters", [])
-	assert_between(chapters.size(), 7, 12, "seven to twelve chapters (three are the story chapters on the ice)")
+	assert_between(chapters.size(), 7, 14, "seven to fourteen chapters (four are the story chapters on the ice)")
 	var seen: Dictionary = {}
 	var said: Dictionary = {}
 	var at: int = -1
@@ -622,7 +625,7 @@ func test_planet_lines_keep_their_first_line_and_add_to_it() -> void:
 	assert_true(str(arc["question"]).contains("head office"))
 	for k: String in mine:
 		if not k.begins_with("_"):
-			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps", "hall", "lake_voice", "light"],
+			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps", "hall", "lake_voice", "light", "tracks"],
 				k + " is a key systems/story_arc.gd, story/planet_steps.gd or a chapter of planet/planets/rime/tales/ reads")
 
 

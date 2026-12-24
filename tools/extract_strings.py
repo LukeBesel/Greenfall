@@ -53,7 +53,7 @@ JSON_RULES: dict[str, dict] = {
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
                                 "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42", "letter", "three_quarters", "finish", "finish_toast",
-                                "light", "lake_voice", "hall"}, "maps": {"juno"}},  # maps: {id: line}
+                                "light", "lake_voice", "hall", "tracks"}, "maps": {"juno"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
@@ -71,6 +71,7 @@ JSON_RULES: dict[str, dict] = {
                                 "home_text", "lost_text", "way_text", "read_text", "board_title", "board", "set_text",
                                 "girder_text", "aside_text", "lens_clear", "lens_text", "door_text", "lever_text"}, "skip_fields": {"sites"}},
     "hall.json": {"keys": {"title", "body", "guest_book"}},  # Rime's midwinter hall: its notes (planet/planets/rime/tales/)
+    "tracks.json": {"keys": {"title", "body", "line"}},  # Rime's last tracks: WREN's word on boots and prints, and the note
     "route.json": {"keys": COMMON_KEYS | {"why"}},  # a planet's own steps and goals: "why" is the reason on the card
     "visions.json": {"keys": COMMON_KEYS | {"wren"}},  # the old TVs; wren: what WREN says after one
     "planet_words.json": {"pools": {"all", "ochre", "tidewell", "rime", "anvil"}},  # Verdance's sentence: the planet's
@@ -511,7 +512,8 @@ def build() -> Catalog:
         for f in sorted(os.listdir(folder)):
             if f.endswith(".json") and (folder == data_dir or f not in PLANET_FILES.values()):
                 scan_json(cat, os.path.join(folder, f))
-    scan_json(cat, os.path.join(ROOT, "planet", "planets", "rime", "tales", "hall.json"))
+    for f in ("hall.json", "tracks.json"):
+        scan_json(cat, os.path.join(ROOT, "planet", "planets", "rime", "tales", f))
     return cat
 
 

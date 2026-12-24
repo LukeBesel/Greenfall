@@ -2313,6 +2313,30 @@ msgstr ""
 "\n"
 "Ţômàš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: planet/planets/rime/tales/tracks.gd:180
+msgid "look at the soles"
+msgstr "[ļôôķ àţ ţĥé šôļéš ~~~]"
+
+#: planet/planets/rime/tales/tracks.gd:299
+msgid "look again"
+msgstr "[ļôôķ àĝàîñ ~]"
+
+#: planet/planets/rime/tales/tracks.gd:299
+msgid "she left this way"
+msgstr "[šĥé ļéƒţ ţĥîš ŵàý ~~~]"
+
+#: planet/planets/rime/tales/tracks.gd:544
+msgid "read her note"
+msgstr "[ŕéàð ĥéŕ ñôţé ~~]"
+
+#: planet/planets/rime/tales/tracks.gd:544
+msgid "look inside"
+msgstr "[ļôôķ îñšîðé ~]"
+
+#: planet/planets/rime/tales/tracks.gd:556
+msgid "A NOTE IN THE FIDDLE CASE"
+msgstr "[À ÑÔŢÉ ÎÑ ŢĤÉ FÎÐÐĻÉ ÇÀŠÉ ~~~~~~]"
+
 #: planet/planets/tidewell/crane_play.gd:213
 msgid "pick up the lens"
 msgstr "[þîçķ ûþ ţĥé ļéñš ~~~]"
@@ -25846,6 +25870,18 @@ msgstr "[Î ƒôûñð ţĥé ôŕðéŕ ţô ðŕàîñ ţĥé ĥéàţ. Îţ �
 msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
 msgstr "[Ļîšţéñ, Ļûmî. Ŵàţéŕ, môvîñĝ ûñðéŕ ţĥé îçé. Ñôţ à ļàķé ýéţ, bûţ îţ'š çômîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/story_arc.json:planets.rime.tracks
+msgid "She put it where it is cold and dry, so that the wood would keep. It kept."
+msgstr "[Šĥé þûţ îţ ŵĥéŕé îţ îš çôļð àñð ðŕý, šô ţĥàţ ţĥé ŵôôð ŵôûļð ķééþ. Îţ ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.tracks
+msgid "Look at the snow outside. Two lines go back to the pads. Nailed boots, right beside hers."
+msgstr "[Ļôôķ àţ ţĥé šñôŵ ôûţšîðé. Ţŵô ļîñéš ĝô bàçķ ţô ţĥé þàðš. Ñàîļéð bôôţš, ŕîĝĥţ béšîðé ĥéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.tracks
+msgid "So Marit came to fetch her. Good. I have wondered about that for a very long time."
+msgstr "[Šô Màŕîţ çàmé ţô ƒéţçĥ ĥéŕ. Ĝôôð. Î ĥàvé ŵôñðéŕéð àbôûţ ţĥàţ ƒôŕ à véŕý ļôñĝ ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/story_arc.json:planets.rime.hall
 msgid "Once a year they sat here and nobody talked about work. There is no memo about it."
 msgstr "[Ôñçé à ýéàŕ ţĥéý šàţ ĥéŕé àñð ñôbôðý ţàļķéð àbôûţ ŵôŕķ. Ţĥéŕé îš ñô mémô àbôûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
@@ -31147,6 +31183,18 @@ msgstr "[Ţĥé ŕôçķéţ ŵîļļ ñééð îçé, Ļûmî. À ļôţ ôƒ �
 msgid "Derrick Nine and Lantern Lake are awake."
 msgstr "[Ðéŕŕîçķ Ñîñé àñð Ļàñţéŕñ Ļàķé àŕé àŵàķé. ~~~~~~~~~~~]"
 
+#: data/planets/rime/chapters.json:chapters[rime_tracks].title
+msgid "The last tracks"
+msgstr "[Ţĥé ļàšţ ţŕàçķš ~~]"
+
+#: data/planets/rime/chapters.json:chapters[rime_tracks].line
+msgid "One of them walked the wrong way, Lumi. I want to know why."
+msgstr "[Ôñé ôƒ ţĥém ŵàļķéð ţĥé ŵŕôñĝ ŵàý, Ļûmî. Î ŵàñţ ţô ķñôŵ ŵĥý. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/chapters.json:chapters[rime_tracks].done
+msgid "Inger's fiddle is safe in the cold, and she did not go home alone."
+msgstr "[Îñĝéŕ'š ƒîððļé îš šàƒé îñ ţĥé çôļð, àñð šĥé ðîð ñôţ ĝô ĥômé àļôñé. ~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/rime/chapters.json:chapters[rime_follow].title
 msgid "Follow the pipes"
 msgstr "[Fôļļôŵ ţĥé þîþéš ~~~]"
@@ -31646,6 +31694,166 @@ msgstr "[Àţ ţĥé ŵôŕķbéñçĥ, àðð ţĥé Ŕéšéàŕçĥ Ðéšķ 
 #: data/planets/rime/route.json:objectives[rime_research3].lines
 msgid "The rig crew wrote down everything the cold broke. That's a long list, and a useful one."
 msgstr "[Ţĥé ŕîĝ çŕéŵ ŵŕôţé ðôŵñ évéŕýţĥîñĝ ţĥé çôļð bŕôķé. Ţĥàţ'š à ļôñĝ ļîšţ, àñð à ûšéƒûļ ôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].text
+msgid "Look at the boots by the lake hut"
+msgstr "[Ļôôķ àţ ţĥé bôôţš bý ţĥé ļàķé ĥûţ ~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].short
+msgid "Look at the boots"
+msgstr "[Ļôôķ àţ ţĥé bôôţš ~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].desc
+msgid "Three pairs, soles up, with names in them. Press {interact} at each."
+msgstr "[Ţĥŕéé þàîŕš, šôļéš ûþ, ŵîţĥ ñàméš îñ ţĥém. Þŕéšš {interact} àţ éàçĥ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].hint
+msgid "The boots stand on a rack beside the hut at Lantern Lake. Find Inger's."
+msgstr "[Ţĥé bôôţš šţàñð ôñ à ŕàçķ béšîðé ţĥé ĥûţ àţ Ļàñţéŕñ Ļàķé. Fîñð Îñĝéŕ'š. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_boots].lines
+msgid "On the last day they all walked to the pads. One line of tracks goes the other way."
+msgstr "[Ôñ ţĥé ļàšţ ðàý ţĥéý àļļ ŵàļķéð ţô ţĥé þàðš. Ôñé ļîñé ôƒ ţŕàçķš ĝôéš ţĥé ôţĥéŕ ŵàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].text
+msgid "Find where Inger's tracks go"
+msgstr "[Fîñð ŵĥéŕé Îñĝéŕ'š ţŕàçķš ĝô ~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].short
+msgid "Find Inger's tracks"
+msgstr "[Fîñð Îñĝéŕ'š ţŕàçķš ~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].desc
+msgid "Follow her line and press {interact} at the flag where it leaves."
+msgstr "[Fôļļôŵ ĥéŕ ļîñé àñð þŕéšš {interact} àţ ţĥé ƒļàĝ ŵĥéŕé îţ ļéàvéš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].hint
+msgid "Square bars across the sole, like a ladder. The same as her boots."
+msgstr "[Šqûàŕé bàŕš àçŕôšš ţĥé šôļé, ļîķé à ļàððéŕ. Ţĥé šàmé àš ĥéŕ bôôţš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_1].lines
+msgid "The snow they trod on turned to ice. The wind took the rest, so the tracks stand up."
+msgstr "[Ţĥé šñôŵ ţĥéý ţŕôð ôñ ţûŕñéð ţô îçé. Ţĥé ŵîñð ţôôķ ţĥé ŕéšţ, šô ţĥé ţŕàçķš šţàñð ûþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].text
+msgid "Follow her under the loose snow"
+msgstr "[Fôļļôŵ ĥéŕ ûñðéŕ ţĥé ļôôšé šñôŵ ~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].short
+msgid "Under the loose snow"
+msgstr "[Ûñðéŕ ţĥé ļôôšé šñôŵ ~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].desc
+msgid "Go over the loose snow and it blows aside. Her line runs below."
+msgstr "[Ĝô ôvéŕ ţĥé ļôôšé šñôŵ àñð îţ bļôŵš àšîðé. Ĥéŕ ļîñé ŕûñš béļôŵ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].hint
+msgid "Start where her line comes in. Clear the snow along it, a little at a time."
+msgstr "[Šţàŕţ ŵĥéŕé ĥéŕ ļîñé çôméš îñ. Çļéàŕ ţĥé šñôŵ àļôñĝ îţ, à ļîţţļé àţ à ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_2].lines
+msgid "It has snowed on this one. Go gently, Lumi. She has waited a long while already."
+msgstr "[Îţ ĥàš šñôŵéð ôñ ţĥîš ôñé. Ĝô ĝéñţļý, Ļûmî. Šĥé ĥàš ŵàîţéð à ļôñĝ ŵĥîļé àļŕéàðý. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].text
+msgid "Pick her out of the crowd"
+msgstr "[Þîçķ ĥéŕ ôûţ ôƒ ţĥé çŕôŵð ~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].short
+msgid "Her line in a crowd"
+msgstr "[Ĥéŕ ļîñé îñ à çŕôŵð ~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].desc
+msgid "Three of them wore the same soles. Compare the size and the steps."
+msgstr "[Ţĥŕéé ôƒ ţĥém ŵôŕé ţĥé šàmé šôļéš. Çômþàŕé ţĥé šîžé àñð ţĥé šţéþš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].hint
+msgid "Look at her prints where the marker is, then find the same size and step."
+msgstr "[Ļôôķ àţ ĥéŕ þŕîñţš ŵĥéŕé ţĥé màŕķéŕ îš, ţĥéñ ƒîñð ţĥé šàmé šîžé àñð šţéþ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_3].lines
+msgid "Half the winder house had those boots. They did not all have her legs."
+msgstr "[Ĥàļƒ ţĥé ŵîñðéŕ ĥôûšé ĥàð ţĥôšé bôôţš. Ţĥéý ðîð ñôţ àļļ ĥàvé ĥéŕ ļéĝš. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].text
+msgid "Follow the line with the load"
+msgstr "[Fôļļôŵ ţĥé ļîñé ŵîţĥ ţĥé ļôàð ~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].short
+msgid "The line with the load"
+msgstr "[Ţĥé ļîñé ŵîţĥ ţĥé ļôàð ~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].desc
+msgid "A load presses the snow hard. Those prints stand higher and closer."
+msgstr "[À ļôàð þŕéššéš ţĥé šñôŵ ĥàŕð. Ţĥôšé þŕîñţš šţàñð ĥîĝĥéŕ àñð çļôšéŕ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].hint
+msgid "She picked up a box in the middle. Look at the lines that go out from there."
+msgstr "[Šĥé þîçķéð ûþ à bôx îñ ţĥé mîððļé. Ļôôķ àţ ţĥé ļîñéš ţĥàţ ĝô ôûţ ƒŕôm ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_4].lines
+msgid "There is the mark of a box here. With it in her arms, she began to drag one foot."
+msgstr "[Ţĥéŕé îš ţĥé màŕķ ôƒ à bôx ĥéŕé. Ŵîţĥ îţ îñ ĥéŕ àŕmš, šĥé béĝàñ ţô ðŕàĝ ôñé ƒôôţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].text
+msgid "Find where she left the sledge"
+msgstr "[Fîñð ŵĥéŕé šĥé ļéƒţ ţĥé šļéðĝé ~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].short
+msgid "Off the sledge again"
+msgstr "[Ôƒƒ ţĥé šļéðĝé àĝàîñ ~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].desc
+msgid "Her prints end between two runners. Find where they begin again."
+msgstr "[Ĥéŕ þŕîñţš éñð béţŵééñ ţŵô ŕûññéŕš. Fîñð ŵĥéŕé ţĥéý béĝîñ àĝàîñ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].hint
+msgid "One foot pushed beside the runners. Where that ends, look for her prints."
+msgstr "[Ôñé ƒôôţ þûšĥéð béšîðé ţĥé ŕûññéŕš. Ŵĥéŕé ţĥàţ éñðš, ļôôķ ƒôŕ ĥéŕ þŕîñţš. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_5].lines
+msgid "Now there are runners, and one foot pushing. I hope she enjoyed that part."
+msgstr "[Ñôŵ ţĥéŕé àŕé ŕûññéŕš, àñð ôñé ƒôôţ þûšĥîñĝ. Î ĥôþé šĥé éñĵôýéð ţĥàţ þàŕţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].text
+msgid "Find her way out of the storm"
+msgstr "[Fîñð ĥéŕ ŵàý ôûţ ôƒ ţĥé šţôŕm ~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].short
+msgid "Out of the storm"
+msgstr "[Ôûţ ôƒ ţĥé šţôŕm ~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].desc
+msgid "Where two lines cross, the print on top is the newer one."
+msgstr "[Ŵĥéŕé ţŵô ļîñéš çŕôšš, ţĥé þŕîñţ ôñ ţôþ îš ţĥé ñéŵéŕ ôñé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].hint
+msgid "With the box she drags her left toe. The drag lies behind her foot, not before it."
+msgstr "[Ŵîţĥ ţĥé bôx šĥé ðŕàĝš ĥéŕ ļéƒţ ţôé. Ţĥé ðŕàĝ ļîéš béĥîñð ĥéŕ ƒôôţ, ñôţ béƒôŕé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_6].lines
+msgid "The wind turned her round. She left this snow twice. Only the last time counts."
+msgstr "[Ţĥé ŵîñð ţûŕñéð ĥéŕ ŕôûñð. Šĥé ļéƒţ ţĥîš šñôŵ ţŵîçé. Ôñļý ţĥé ļàšţ ţîmé çôûñţš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].text
+msgid "Look into the snow shelter"
+msgstr "[Ļôôķ îñţô ţĥé šñôŵ šĥéļţéŕ ~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].short
+msgid "The snow shelter"
+msgstr "[Ţĥé šñôŵ šĥéļţéŕ ~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].desc
+msgid "It stands at the end of her line."
+msgstr "[Îţ šţàñðš àţ ţĥé éñð ôƒ ĥéŕ ļîñé. ~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].hint
+msgid "Press {interact} at the door of the shelter."
+msgstr "[Þŕéšš {interact} àţ ţĥé ðôôŕ ôƒ ţĥé šĥéļţéŕ. ~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_tracks_shelter].lines
+msgid "There is something ahead, low and round. Somebody built that with care."
+msgstr "[Ţĥéŕé îš šôméţĥîñĝ àĥéàð, ļôŵ àñð ŕôûñð. Šômébôðý bûîļţ ţĥàţ ŵîţĥ çàŕé. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_recycle].text data/planets/rime/route.json:objectives[rime_recycle].short
 msgid "Recycle 12 bales"
@@ -34066,3 +34274,97 @@ msgstr ""
 "\n"
 "Àñð ŕôôm ƒôŕ ôñé môŕé:\n"
 "______________________ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:boots[0].line
+msgid "MARIT, it says inside. Nails all over the sole. She did not like to slip."
+msgstr "[MÀŔÎŢ, îţ šàýš îñšîðé. Ñàîļš àļļ ôvéŕ ţĥé šôļé. Šĥé ðîð ñôţ ļîķé ţô šļîþ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:boots[1].line
+msgid "INGER, second pair. Square bars across the sole, like a ladder. Look for those."
+msgstr "[ÎÑĜÉŔ, šéçôñð þàîŕ. Šqûàŕé bàŕš àçŕôšš ţĥé šôļé, ļîķé à ļàððéŕ. Ļôôķ ƒôŕ ţĥôšé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:boots[2].line
+msgid "OLE. Worn smooth, with a half moon at the heel. And he walked with a stick."
+msgstr "[ÔĻÉ. Ŵôŕñ šmôôţĥ, ŵîţĥ à ĥàļƒ môôñ àţ ţĥé ĥééļ. Àñð ĥé ŵàļķéð ŵîţĥ à šţîçķ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[0].flags[1].line
+msgid "Nails all over. That is Marit, on her way to the pads like everyone else."
+msgstr "[Ñàîļš àļļ ôvéŕ. Ţĥàţ îš Màŕîţ, ôñ ĥéŕ ŵàý ţô ţĥé þàðš ļîķé évéŕýôñé éļšé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[0].flags[2].line
+msgid "A half moon at the heel, and a stick beside it. That is Ole, not her."
+msgstr "[À ĥàļƒ môôñ àţ ţĥé ĥééļ, àñð à šţîçķ béšîðé îţ. Ţĥàţ îš Ôļé, ñôţ ĥéŕ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[1].flags[1].line
+msgid "Nailed soles. Somebody lost a mitten here and did not turn back for it."
+msgstr "[Ñàîļéð šôļéš. Šômébôðý ļôšţ à mîţţéñ ĥéŕé àñð ðîð ñôţ ţûŕñ bàçķ ƒôŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[1].flags[2].line
+msgid "Smooth soles and the lid of a thermos. Not her sole, so not her tea."
+msgstr "[Šmôôţĥ šôļéš àñð ţĥé ļîð ôƒ à ţĥéŕmôš. Ñôţ ĥéŕ šôļé, šô ñôţ ĥéŕ ţéà. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[1].found.line
+msgid "She stood still here, both feet together. I think she looked back at the lake."
+msgstr "[Šĥé šţôôð šţîļļ ĥéŕé, bôţĥ ƒééţ ţôĝéţĥéŕ. Î ţĥîñķ šĥé ļôôķéð bàçķ àţ ţĥé ļàķé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[2].flags[1].line
+msgid "Her boots, but look at the steps. Somebody with much longer legs wore these."
+msgstr "[Ĥéŕ bôôţš, bûţ ļôôķ àţ ţĥé šţéþš. Šômébôðý ŵîţĥ mûçĥ ļôñĝéŕ ļéĝš ŵôŕé ţĥéšé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[2].flags[2].line
+msgid "Small feet, small steps, and a wall of snow. I think they were winning."
+msgstr "[Šmàļļ ƒééţ, šmàļļ šţéþš, àñð à ŵàļļ ôƒ šñôŵ. Î ţĥîñķ ţĥéý ŵéŕé ŵîññîñĝ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[2].flags[3].line
+msgid "Nails and a stick, side by side. Marit walked Ole to the pads. That is like her."
+msgstr "[Ñàîļš àñð à šţîçķ, šîðé bý šîðé. Màŕîţ ŵàļķéð Ôļé ţô ţĥé þàðš. Ţĥàţ îš ļîķé ĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[3].flags[1].line
+msgid "Low prints, long steps, out and back. She only looked, with empty hands."
+msgstr "[Ļôŵ þŕîñţš, ļôñĝ šţéþš, ôûţ àñð bàçķ. Šĥé ôñļý ļôôķéð, ŵîţĥ émþţý ĥàñðš. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[3].flags[2].line
+msgid "A load, yes. But those are nails. Marit carried something of her own."
+msgstr "[À ļôàð, ýéš. Bûţ ţĥôšé àŕé ñàîļš. Màŕîţ çàŕŕîéð šôméţĥîñĝ ôƒ ĥéŕ ôŵñ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[4].flags[1].line
+msgid "Nailed boots between the runners. Marit pulled the sledge home from here. Later on."
+msgstr "[Ñàîļéð bôôţš béţŵééñ ţĥé ŕûññéŕš. Màŕîţ þûļļéð ţĥé šļéðĝé ĥômé ƒŕôm ĥéŕé. Ļàţéŕ ôñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[4].flags[2].line
+msgid "Paws between the runners. A dog pulled this one, and nobody pushed. Good dog."
+msgstr "[Þàŵš béţŵééñ ţĥé ŕûññéŕš. À ðôĝ þûļļéð ţĥîš ôñé, àñð ñôbôðý þûšĥéð. Ĝôôð ðôĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[5].flags[1].line
+msgid "She went out here first. Where the lines cross, this one lies underneath."
+msgstr "[Šĥé ŵéñţ ôûţ ĥéŕé ƒîŕšţ. Ŵĥéŕé ţĥé ļîñéš çŕôšš, ţĥîš ôñé ļîéš ûñðéŕñéàţĥ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:fields[5].flags[2].line
+msgid "See the drag behind her left foot. It points out, so she was coming in here."
+msgstr "[Šéé ţĥé ðŕàĝ béĥîñð ĥéŕ ļéƒţ ƒôôţ. Îţ þôîñţš ôûţ, šô šĥé ŵàš çômîñĝ îñ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:shelter.note.title
+msgid "To whoever finds this"
+msgstr "[Ţô ŵĥôévéŕ ƒîñðš ţĥîš ~~~~]"
+
+#: planet/planets/rime/tales/tracks.json:shelter.note.body
+msgid ""
+"One bag each, they said. A fiddle is not a bag.\n"
+"\n"
+"It does not like warm ships. Here it is cold and dry, and it will keep. Three strings are enough.\n"
+"\n"
+"If you play, please play it. If you do not, close the lid.\n"
+"\n"
+"Marit is standing outside. She says the shuttle will not wait, and that she will. So I am going.\n"
+"\n"
+"Inger"
+msgstr ""
+"[Ôñé bàĝ éàçĥ, ţĥéý šàîð. À ƒîððļé îš ñôţ à bàĝ.\n"
+"\n"
+"Îţ ðôéš ñôţ ļîķé ŵàŕm šĥîþš. Ĥéŕé îţ îš çôļð àñð ðŕý, àñð îţ ŵîļļ ķééþ. Ţĥŕéé šţŕîñĝš àŕé éñôûĝĥ.\n"
+"\n"
+"Îƒ ýôû þļàý, þļéàšé þļàý îţ. Îƒ ýôû ðô ñôţ, çļôšé ţĥé ļîð.\n"
+"\n"
+"Màŕîţ îš šţàñðîñĝ ôûţšîðé. Šĥé šàýš ţĥé šĥûţţļé ŵîļļ ñôţ ŵàîţ, àñð ţĥàţ šĥé ŵîļļ. Šô Î àm ĝôîñĝ.\n"
+"\n"
+"Îñĝéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
