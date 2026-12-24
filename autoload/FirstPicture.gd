@@ -53,8 +53,7 @@ var _size := Vector2i.ZERO
 var _t0: int = 0
 var _frames: int = 0
 var _longest: int = 0
-var _objects: int = -1
-var _moved_ms: int = 0
+var _through: bool = false  # everything is in: the watch may end
 var _held: Array[Resource] = []
 ## The files read beside the scripts (path -> Resource), until let_go(). Whoever loads one of them finds
 ## it in memory.
@@ -80,6 +79,8 @@ func _init() -> void:
 		_line = load(FILE_LINE)
 		for path: String in _files():
 			_line.call("ask", path)
+	var watch := Thread.new()
+	watch.start(_watch)
 	var paths := _autoloads()
 	paths.append_array(PackedStringArray(SCENE_SCRIPTS))
 	paths.append(_language_file(str(cfg.get_value("ui", "language", ""))))
@@ -100,11 +101,16 @@ func _init() -> void:
 		while not WorkerThreadPool.is_task_completed(task):
 			_wait()
 		WorkerThreadPool.wait_for_task_completion(task)
+	_through = true
+	if watch.is_started():
+		watch.wait_to_finish()
 	print("[first-picture] scripts ready at %d ms, sounds and %d files at %d ms, longest gap between two pictures %d ms" % [scripts_ms, early.size(), Time.get_ticks_msec(), _longest])
 
 
 ## The loader thread's work.
 static func _load_all(paths: PackedStringArray) -> Array[Resource]:
+	if "--stuck-loader" in OS.get_cmdline_user_args():  # testers: the game must start itself again after STUCK_MS
+		OS.delay_msec(3600000)
 	var out: Array[Resource] = []
 	for path: String in paths:
 		if path != "" and not ResourceLoader.has_cached(path):
@@ -112,6 +118,21 @@ static func _load_all(paths: PackedStringArray) -> Array[Resource]:
 			if r:
 				out.append(r)
 	return out
+
+
+## Notices that nothing loads any more. On a thread of its own: the main thread may be what waits.
+func _watch() -> void:
+	var objects: int = -1
+	var moved_ms: int = Time.get_ticks_msec()
+	while not _through:
+		OS.delay_msec(20)
+		var now: int = int(Performance.get_monitor(Performance.OBJECT_COUNT))
+		if now != objects:
+			objects = now
+			moved_ms = Time.get_ticks_msec()
+		elif Time.get_ticks_msec() - moved_ms > STUCK_MS:
+			moved_ms = Time.get_ticks_msec()
+			_start_again()
 
 
 ## The loader is stuck, and nothing can free it from here. Nothing of a game is loaded yet, so nothing is
@@ -124,6 +145,9 @@ static func _start_again() -> void:
 
 ## Never twice: the new process does not come here.
 static func again_args(engine: PackedStringArray, user: PackedStringArray) -> PackedStringArray:
+	# The engine keeps --path to itself. Only a run from the project's folder needs it.
+	if OS.has_feature("editor"):
+		engine = PackedStringArray(["--path", ProjectSettings.globalize_path("res://")]) + engine
 	return engine + PackedStringArray(["--"]) + user + PackedStringArray(["--no-first-picture"])
 
 
@@ -152,15 +176,7 @@ func _wait() -> void:
 			_line.call("move")
 		RenderingServer.force_sync()
 		OS.delay_usec(200)
-	var now: int = Time.get_ticks_msec()
-	_longest = maxi(_longest, now - t)
-	var objects: int = int(Performance.get_monitor(Performance.OBJECT_COUNT))
-	if objects != _objects:
-		_objects = objects
-		_moved_ms = now
-	elif now - _moved_ms > STUCK_MS:
-		_moved_ms = now
-		_start_again()
+	_longest = maxi(_longest, Time.get_ticks_msec() - t)
 
 
 ## A thread that loaded a file with parts that listen to each other leaves that to the main thread's

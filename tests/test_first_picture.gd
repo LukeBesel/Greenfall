@@ -45,7 +45,8 @@ func test_the_scripts_load_on_a_plain_thread() -> void:
 
 func test_a_stuck_loader_starts_the_game_again_once() -> void:
 	var args := FirstPicture.again_args(PackedStringArray(["--fullscreen"]), PackedStringArray(["--orbit"]))
-	assert_eq(args, PackedStringArray(["--fullscreen", "--", "--orbit", "--no-first-picture"]))
+	assert_eq(args.slice(-4), PackedStringArray(["--fullscreen", "--", "--orbit", "--no-first-picture"]))
+	assert_eq(args[0], "--path", "from source it needs its folder")
 	assert_string_contains(FileAccess.get_file_as_string(PATH), "\"--no-first-picture\" in OS.get_cmdline_user_args()", "the second one goes the plain way")
 
 
