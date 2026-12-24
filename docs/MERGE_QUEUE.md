@@ -38,6 +38,9 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | 396 | two hints no longer overlap, a clearer goal at the Depot |
 | (here) | the films at 100% make their shaders while the game is in view (`film_shaders` in a planet's preload.json, `ShaderPreheat.film`), build their set undrawn, and no station card lies over them |
 | (here) | desert colours for Ochre's animals, a browner rabbit (`coat_gain` in fauna.json, `COAT_GAIN` in fauna_rig.gd) |
+| (here) | the travel picture stays until the next planet is built, one title after a landing, a moving bar on the first flight, the resting robot's z clear of its job mark |
+
+Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
 
 Rule from 391: never write `node.layers = x` or `lamp.light_cull_mask = x` on something that already stands in the world. Use `LiveLayers` (`art/live_layers.gd`), or the engine crashes later.
 
