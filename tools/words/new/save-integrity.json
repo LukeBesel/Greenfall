@@ -1,0 +1,10 @@
+{
+ "A save file was damaged, and there was no older copy. It was loaded as it is, so some of it may be wrong. The damaged file is kept.": {
+  "de": "Eine Speicherdatei war beschädigt, und es gab keinen älteren Spielstand. Sie wurde so geladen, wie sie ist, deshalb kann einiges darin falsch sein. Die beschädigte Datei bleibt erhalten.",
+  "es": "Un archivo de guardado estaba dañado y no había ninguna copia anterior. Se ha cargado tal como está, así que puede haber cosas mal. El archivo dañado se conserva.",
+  "fr": "Une sauvegarde était endommagée et il n’y avait pas de copie plus ancienne. Elle a été chargée telle quelle, alors certaines choses peuvent être fausses. Le fichier endommagé est conservé.",
+  "ja": "セーブファイルが壊れていて、古いコピーもありませんでした。そのまま読み込んだので、一部が正しくないかもしれません。壊れたファイルは残してあります。",
+  "pt_BR": "Um arquivo de salvamento estava danificado e não havia uma cópia mais antiga. Ele foi carregado como está, então algumas coisas podem estar erradas. O arquivo danificado foi mantido.",
+  "zh_CN": "一个存档文件已损坏，而且没有更早的存档。已按原样载入，所以有些内容可能不对。损坏的文件仍然保留。"
+ }
+}

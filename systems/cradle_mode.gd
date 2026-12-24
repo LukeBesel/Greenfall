@@ -25,6 +25,7 @@ const LockerItems := preload("res://systems/locker_items.gd")
 const CampaignParts := preload("res://systems/campaign_parts.gd")
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
 const IndexRecovery := preload("res://systems/profile_index_recovery.gd")
+const ProfileEcho := preload("res://systems/profile_echo.gd")
 
 ## The profile in memory (see the class doc). Static so pure helpers and tests can reach it.
 static var profile: Dictionary = {}
@@ -97,6 +98,7 @@ static func profile_path() -> String:
 
 
 static func load_profile() -> void:
+	recovered_notice = ""  # the line belongs to the profile it is about
 	for p: String in [profile_path(), profile_path() + ".tmp"]:  # both can be read here; before they are
 		SaveManager.saw(p, SaveManager.md5_of(p))
 	var d: Dictionary = read_profile_copy(profile_path())
@@ -175,6 +177,10 @@ static func read_continue_save() -> Dictionary:
 	return saved
 
 
+## What recover_index put back, in one line; SaveManager.load_game tells the player.
+static var recovered_notice: String = ""
+
+
 ## [O123] Every copy of the profile is lost or unusable, so nothing links the world saves to
 ## their planets. Rebuild the index from the world saves when exactly one index fits them
 ## (systems/profile_index_recovery.gd). Otherwise start from the default profile with a hold:
@@ -206,6 +212,7 @@ static func recover_index(lost: Dictionary) -> Dictionary:
 					var f: Variant = SaveManager.read_world(SaveManager.slot_path(int(w.get("slot", -1)))).get("flags", {})
 					if f is Dictionary and SaveManager._number(f.get("landing_paid_upto")) and float(f["landing_paid_upto"]) > 0.0:
 						w["away_total_s"] = float(f["landing_paid_upto"])
+			recovered_notice = ProfileEcho.restore(r["profile"])
 		return r["profile"]
 	var hold := {}
 	var could := IndexRecovery.could_hold(r, [0])
@@ -273,6 +280,11 @@ static func read_profile_copy(path: String) -> Dictionary:
 		if not d.is_empty() and profile_well_formed(d):
 			if ext != "":
 				push_warning("[save] %s could not be used: the profile from %s was loaded" % [path.get_file(), (path + ext).get_file()])
+			return d
+	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:  # no whole copy: one that reads though its checksum is wrong
+		var d := SaveManager.read_dict(path + ext, true) if FileAccess.file_exists(path + ext) else {}
+		if not d.is_empty() and profile_well_formed(d):
+			push_warning("[save] %s is damaged and has no whole copy: loaded as it is" % path.get_file())
 			return d
 	return {}
 

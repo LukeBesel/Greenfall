@@ -8,13 +8,22 @@ extends RefCounted
 
 const Plan := preload("res://planet/planets/tidewell/outskirts_plan.gd")
 
-const TIMBER := "paint:#8f6a47"
-const TIMBER_D := "paint:#664a33"
-const TIMBER_GREY := "paint:#8c8478"
-const ROPE := "paint:#a08a60"
-const WALLS: Array[String] = ["paint:white", "paint:#d8c9a3", "paint:sky"]
-const ROOFS: Array[String] = ["paint:red", "paint:navy", "paint:#6f7a80"]
-const HULLS: Array[String] = ["paint:sky", "paint:white", "paint:orange"]
+const Coast := preload("res://planet/planets/tidewell/outskirts_coast.gd")
+const Rocks := preload("res://planet/planets/tidewell/outskirts_rocks.gd")
+
+const TIMBER := Coast.WOOD
+const TIMBER_D := Coast.WOOD_D
+const TIMBER_GREY := Coast.WOOD_GREY
+const ROPE := Coast.ROPE
+## [boards restored, boards as a ruin, roof restored, roof as a ruin] per shack look.
+const SHACKS: Array = [
+	["wood:#d8d2c2", "wood:#b9b1a1", "paint:#8c3d33", "rusty"],
+	["wood:#4a4643", "wood:#5a544d", "paint:#7b8688", "rusty"],
+	["wood:#7fa0ac", "wood:#7f8d8e", "paint:#7b8688", "paint:#6b7274"],
+	["wood:#b98a4e", "wood:#8f7d63", "paint:#4f6470", "rusty"],
+	["wood:#a9574a", "wood:#85645a", "paint:#7b8688", "paint:#75695f"],
+]
+const HULLS: Array[String] = ["paint:#5d8794", "paint:#d6d0c2", "paint:#b4653c"]
 const ANTIFOUL := "paint:#a3301f"
 
 
@@ -23,36 +32,12 @@ const ANTIFOUL := "paint:#a3301f"
 class Lite:
 	extends KitMesh.Builder
 
-	static func _plain_box(size: Vector3) -> Array:
-		var h: Vector3 = size * 0.5
-		var v := PackedVector3Array()
-		var n := PackedVector3Array()
-		var c := PackedColorArray()
-		var uv := PackedVector2Array()
-		var idx := PackedInt32Array()
-		for axis: int in 3:
-			for sgn: float in [-1.0, 1.0]:
-				var nrm := Vector3.ZERO
-				nrm[axis] = sgn
-				var u := Vector3.ZERO
-				u[(axis + 1) % 3] = 1.0
-				var w: Vector3 = nrm.cross(u)
-				var base: int = v.size()
-				for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
-					var p: Vector3 = (nrm + u * q.x + w * q.y) * h
-					v.append(p)
-					n.append(nrm)
-					c.append(Color(0.0, 1.0, 0.0))
-					uv.append(Vector2(q.x * h[(axis + 1) % 3], q.y * h[(axis + 2) % 3]))
-				idx.append_array([base, base + 2, base + 1, base, base + 3, base + 2])
-		return [v, n, c, uv, idx]
-
 	func box(key: String, size: Vector3, t: Transform3D = Transform3D.IDENTITY, _bevel: float = -1.0, _seg: int = 1) -> void:
 		var hi: float = maxf(size.x, maxf(size.y, size.z))
 		var mid: float = size.x + size.y + size.z - hi - minf(size.x, minf(size.y, size.z))
 		if hi < 0.5 or mid < 0.12:
 			return
-		add(key, KitMesh._prim("twsea_box_%s" % size, _plain_box.bind(size)), t)
+		add(key, KitMesh._prim("twsea_box_%s" % size, Coast.plain_box.bind(size)), t)
 
 	func cyl(key: String, radius: float, height: float, t: Transform3D = Transform3D.IDENTITY, _bevel: float = -1.0, _sides: int = 16) -> void:
 		if maxf(radius * 2.0, height) < 0.5:
@@ -78,10 +63,24 @@ static func build(kind: int, variant: int, restored: bool, far: bool = false) ->
 		return _track(restored)
 	if kind == Plan.K_BUOY:
 		return _buoy(restored, far)
+	match kind:
+		Plan.K_STACK: return Rocks.stack(variant, restored, far)
+		Plan.K_SKERRY: return Rocks.skerry(variant, restored, far)
+		Plan.K_ROCKS: return Rocks.boulders(variant, restored, far)
+		Plan.K_MARRAM: return Coast.marram(variant, restored, far)
 	var pal: Dictionary = {"main": "white", "accent": "sky"}
 	var st: String = "restored" if restored else "broken"
 	var b: KitMesh.Builder = Lite.new(7001 + kind * 31 + variant * 7, pal, st) if far else KitMesh.Builder.new(7001 + kind * 31 + variant * 7, pal, st)
+	if far:
+		b.set_meta("lite", true)
 	match kind:
+		Plan.K_SEAMARK: Coast.seamark(b, variant, restored)
+		Plan.K_PONTOON: Coast.pontoon(b, restored)
+		Plan.K_MARK: Coast.mark(b, variant, restored)
+		Plan.K_RIBS: Coast.ribs(b, variant, restored)
+		Plan.K_DRIFT: Coast.drift(b, variant, restored)
+		Plan.K_FENCE: Coast.fence(b, variant, restored)
+		Plan.K_POTS: Coast.pots(b, variant, restored)
 		Plan.K_POST: _post(b, restored)
 		Plan.K_DOLPHIN: _dolphin(b, variant, restored)
 		Plan.K_SHACK: _shack(b, variant, restored)
@@ -105,8 +104,43 @@ static func _bake(b: KitMesh.Builder, restored: bool) -> ArrayMesh:
 	var m: ArrayMesh = b.commit()
 	var state: String = "restored" if restored else "broken"
 	for s: int in m.get_surface_count():
-		m.surface_set_material(s, KitMat.for_key(m.surface_get_name(s), state, restored))
+		m.surface_set_material(s, _turned(KitMat.for_key(m.surface_get_name(s), state, restored), restored))
 	return m
+
+
+## The kit's surface shader works out its light in fragment(), where MODEL_MATRIX leaves out the
+## turn of a MultiMesh's instance: every piece here was lit as if it stood at the pole, unturned.
+## The same shader with that turn carried over from vertex(), and a ruin's paint gone in thin
+## streaks and at the edges, not in blots.
+static var _kit_shader: Shader
+static var _turned_mats: Dictionary = {}
+
+
+static func kit_shader() -> Shader:
+	if _kit_shader == null:
+		var code: String = KitMat.SHADER.code
+		code = code.replace("void vertex() {", "varying mat3 to_world;\nvoid vertex() {\n\tto_world = mat3(MODEL_MATRIX);")
+		code = code.replace("(MODEL_MATRIX * vec4(on, 0.0))", "vec4(to_world * on, 0.0)")
+		_kit_shader = Shader.new()
+		_kit_shader.code = code
+	return _kit_shader
+
+
+static func _turned(m: Material, restored: bool) -> Material:
+	var sm := m as ShaderMaterial
+	if sm == null or sm.shader != KitMat.SHADER:
+		return m
+	if not _turned_mats.has(m):
+		var t: ShaderMaterial = sm.duplicate()
+		t.shader = kit_shader()
+		if not restored:
+			t.set_shader_parameter("patch_wear", 0.2)
+			t.set_shader_parameter("edge_wear", 0.6)
+		if sm.resource_name.begins_with("rusty"):  # old brown rust, not fresh orange
+			t.set_shader_parameter("rust", 0.55)
+			t.set_shader_parameter("base_tint", Color(0.5, 0.43, 0.4))
+		_turned_mats[m] = t
+	return _turned_mats[m]
 
 
 static func X(pos: Vector3, rot: Vector3 = Vector3.ZERO) -> Transform3D:
@@ -177,16 +211,16 @@ static func _post(b: KitMesh.Builder, restored: bool) -> void:
 	var lean: Vector3 = Vector3.ZERO if restored else Vector3(5, 0, -4)
 	var t: Transform3D = X(Vector3.ZERO, lean)
 	b.box(TIMBER_D, Vector3(0.16, 3.2, 0.16), t * X(Vector3(0, 1.0, 0)), 0.02)
-	b.box("paint:white", Vector3(0.06, 0.24, 0.95), t * X(Vector3(0.11, 2.25, 0.3)), 0.015)
+	b.box("wood:#d8d2c2", Vector3(0.06, 0.24, 0.95), t * X(Vector3(0.11, 2.25, 0.3)), 0.015)
 	b.box("paint:sky", Vector3(0.065, 0.24, 0.2), t * X(Vector3(0.11, 2.25, 0.68)), 0.015)
 	if restored:
-		b.box("paint:white", Vector3(0.06, 0.24, 0.95), t * X(Vector3(-0.11, 1.92, -0.3)), 0.015)
+		b.box("wood:#d8d2c2", Vector3(0.06, 0.24, 0.95), t * X(Vector3(-0.11, 1.92, -0.3)), 0.015)
 		b.box("paint:red", Vector3(0.065, 0.24, 0.2), t * X(Vector3(-0.11, 1.92, -0.68)), 0.015)
 		b.cyl("paint:slate", 0.1, 0.06, t * X(Vector3(0, 2.6, 0)), 0.01, 8)
 		b.cyl("trim:warm", 0.07, 0.14, t * X(Vector3(0, 2.66, 0)), 0.02, 8)
 		b.cyl("paint:slate", 0.12, 0.04, t * X(Vector3(0, 2.8, 0)), 0.01, 8)
 	else:
-		b.box("paint:white", Vector3(0.06, 0.24, 0.95), t * X(Vector3(-0.11, 1.7, -0.22), Vector3(38, 0, 0)), 0.015)
+		b.box("wood:#d8d2c2", Vector3(0.06, 0.24, 0.95), t * X(Vector3(-0.11, 1.7, -0.22), Vector3(38, 0, 0)), 0.015)
 	for k: int in 7:  # the cairn (a kit pebble is about a metre across)
 		var a: float = TAU * k / 7.0 + 0.4
 		var r: float = 0.24 + 0.08 * (k % 2)
@@ -225,83 +259,130 @@ static func _stilts(b: KitMesh.Builder, hw: float, hd: float, top: float, key: S
 		b.rod(key, Vector3(hw, -0.1, sz2 * hd), Vector3(0, top - 0.1, sz2 * hd), 0.045, 6)
 
 
-## A fishing shack on stilts: a plank cabin with a porch toward +Z, a pitched sheet roof.
+## A fishing shack on stilts: a cabin of upright boards with a porch toward +Z under waved iron.
+## 0 whitewashed, 1 tarred with a wall half gone, 2 blue, 3 a store with a one-way roof and a stove
+## pipe, 4 red with its porch roofed over.
 static func _shack(b: KitMesh.Builder, variant: int, restored: bool) -> void:
-	var wall: String = WALLS[variant % WALLS.size()]
-	var roof: String = ROOFS[variant % ROOFS.size()]
+	var look: Array = SHACKS[variant % SHACKS.size()]
+	var wall: String = look[0 if restored else 1]
+	var roof: String = look[2 if restored else 3]
+	var trim: String = Coast.LIME if variant != 0 else "wood:#6f8c92"
 	var fy: float = 0.9
-	var t: Transform3D = X(Vector3.ZERO, Vector3.ZERO if restored else Vector3(0, 0, 2.2))
+	var t: Transform3D = X(Vector3.ZERO, Vector3.ZERO if restored else Vector3(0.8, 0, [2.0, 3.0, -1.6, 1.2, -2.6][variant % 5]))
 	_stilts(b, 2.0, 1.7, fy, TIMBER_D)
-	b.box(TIMBER, Vector3(4.4, 0.14, 3.8), t * X(Vector3(0, fy, 0)), 0.02)
-	for k: int in 9:  # deck board seams on the porch
-		b.box(TIMBER_D, Vector3(0.03, 0.02, 1.0), t * X(Vector3(-2.0 + 0.5 * k, fy + 0.075, 1.38)), 0.004)
-	# Cabin: 3.6 wide, 2.6 deep, set back from the porch.
+	for sz: float in [-1.7, 0.0, 1.7]:
+		b.box(TIMBER_D, Vector3(4.4, 0.16, 0.12), t * X(Vector3(0, fy - 0.12, sz)), 0.015)
+	var n_deck: int = 1 if far_build(b) else 20
+	for k: int in n_deck:
+		if not restored and k in [3, 12]:
+			continue
+		Coast.board(b, TIMBER if k % 4 != 1 else TIMBER_GREY, Vector3(4.4 / n_deck - 0.012, 0.05, 3.8 + 0.05 * (k % 3)), t * X(Vector3(4.4 * ((k + 0.5) / n_deck - 0.5), fy, 0)))
 	var cw: float = 3.6
 	var cd: float = 2.6
 	var cz: float = -0.5
-	var wh: float = 2.2
-	var y0: float = fy + 0.07
-	b.box(wall, Vector3(cw, wh, 0.1), t * X(Vector3(0, y0 + wh * 0.5, cz - cd * 0.5)), 0.02)
-	b.box(wall, Vector3(0.1, wh, cd), t * X(Vector3(-cw * 0.5, y0 + wh * 0.5, cz)), 0.02)
-	if restored or variant != 1:
-		b.box(wall, Vector3(0.1, wh, cd), t * X(Vector3(cw * 0.5, y0 + wh * 0.5, cz)), 0.02)
-	else:  # the side wall has gone: studs and the lower boards are left
-		b.box(wall, Vector3(0.1, 0.8, cd), t * X(Vector3(cw * 0.5, y0 + 0.4, cz)), 0.02)
-		for k2: int in 3:
-			b.box(TIMBER_D, Vector3(0.09, wh, 0.09), t * X(Vector3(cw * 0.5, y0 + wh * 0.5, cz - 1.1 + 1.1 * k2)), 0.01)
+	var wh: float = 2.15
+	var y0: float = fy + 0.03
 	var fz: float = cz + cd * 0.5
-	b.box(wall, Vector3(1.1, wh, 0.1), t * X(Vector3(-1.25, y0 + wh * 0.5, fz)), 0.02)
-	b.box(wall, Vector3(1.5, wh, 0.1), t * X(Vector3(1.05, y0 + wh * 0.5, fz)), 0.02)
-	b.box(wall, Vector3(1.0, 0.3, 0.1), t * X(Vector3(-0.2, y0 + wh - 0.15, fz)), 0.02)
-	for k3: int in 9:  # battens over the plank joints
-		var bx: float = -cw * 0.5 + 0.2 + 0.4 * k3
-		b.box(wall, Vector3(0.05, wh, 0.03), t * X(Vector3(bx, y0 + wh * 0.5, cz - cd * 0.5 - 0.06)), 0.008)
-		if absf(bx + 0.2) > 0.55:
-			b.box(wall, Vector3(0.05, wh, 0.03), t * X(Vector3(bx, y0 + wh * 0.5, fz + 0.06)), 0.008)
-	# Door and window.
-	b.box("paint:accent", Vector3(0.9, 1.85, 0.06), t * X(Vector3(-0.2, y0 + 0.93, fz + (0.02 if restored else 0.3)), Vector3(0, 0.0 if restored else -38.0, 0)), 0.015)
-	b.box(TIMBER_D, Vector3(0.9, 0.7, 0.05), t * X(Vector3(1.05, y0 + 1.35, fz + 0.06)), 0.015)
-	b.box("trim:warm" if restored else "paint:#2a2d30", Vector3(0.74, 0.54, 0.03), t * X(Vector3(1.05, y0 + 1.35, fz + 0.085)), 0.005)
-	b.box(TIMBER_D, Vector3(0.04, 0.54, 0.04), t * X(Vector3(1.05, y0 + 1.35, fz + 0.1)), 0.005)
-	# Roof: two slopes with an overhang, a ridge board; the gables closed.
-	var top: float = y0 + wh
-	var run: float = cd * 0.5 + 0.45
-	var rise: float = 0.85
-	var sl: float = sqrt(run * run + rise * rise)
-	var pitch: float = rad_to_deg(atan2(rise, run))
-	for sgn: float in [-1.0, 1.0]:
-		if not restored and sgn > 0.0 and variant != 0:
-			# Half the front slope is gone; a sheet lies against the porch.
-			b.box(roof, Vector3((cw + 0.6) * 0.5, 0.05, sl), t * X(Vector3(-(cw + 0.6) * 0.25, top + rise * 0.5, cz + sgn * run * 0.5), Vector3(sgn * pitch, 0, 0)), 0.01)
-			for k4: int in 3:
-				b.box(TIMBER_D, Vector3(0.07, 0.07, sl), t * X(Vector3(0.4 + 0.6 * k4, top + rise * 0.5 - 0.06, cz + sgn * run * 0.5), Vector3(sgn * pitch, 0, 0)), 0.01)
-			b.box(roof, Vector3(1.6, 0.05, 1.9), X(Vector3(2.5, 0.5, 1.2), Vector3(0, 20, 62)), 0.01)
-			continue
-		b.box(roof, Vector3(cw + 0.6, 0.05, sl), t * X(Vector3(0, top + rise * 0.5, cz + sgn * run * 0.5), Vector3(sgn * pitch, 0, 0)), 0.01)
-		for k5: int in 8:  # sheet laps
-			b.box(roof, Vector3(0.05, 0.03, sl), t * X(Vector3(-cw * 0.5 + 0.1 + 0.5 * k5, top + rise * 0.5 + 0.035, cz + sgn * run * 0.5), Vector3(sgn * pitch, 0, 0)), 0.006)
-	b.box(TIMBER_D, Vector3(cw + 0.7, 0.1, 0.16), t * X(Vector3(0, top + rise + 0.02, cz)), 0.02)
-	for sx: float in [-1.0, 1.0]:  # the gable ends
-		b.add(wall, KitMesh._prim("twsea_gable_%.2f_%.2f" % [cd, rise], _gable_prim.bind(cd, rise, 0.1)), t * X(Vector3(sx * cw * 0.5, top, cz)))
-	# Porch rail, steps down the front.
-	var pz: float = 1.85
-	for px: float in [-2.1, -0.9, 0.9, 2.1]:
-		b.box(TIMBER_D, Vector3(0.08, 0.95, 0.08), t * X(Vector3(px, y0 + 0.47, pz)), 0.01)
-	b.box(TIMBER, Vector3(1.3, 0.07, 0.09), t * X(Vector3(-1.5, y0 + 0.92, pz)), 0.01)
-	if restored:
-		b.box(TIMBER, Vector3(1.3, 0.07, 0.09), t * X(Vector3(1.5, y0 + 0.92, pz)), 0.01)
-		b.box("paint:white", Vector3(0.9, 0.2, 0.22), t * X(Vector3(1.05, y0 + 0.9, fz + 0.18)), 0.02)  # a window box
-		for k7: int in 3:
-			KitProps.bush(b, t * X(Vector3(0.78 + 0.27 * k7, y0 + 1.0, fz + 0.18)), 0.16)
+	var gone: float = 0.0 if restored else 0.07
+	var one_way: bool = variant == 3
+	var rise: float = 0.95 if not one_way else 0.75
+	# The side walls' boards end under the roof: a gable, or one slope with its high side behind.
+	var left_top: Callable = Coast.gable_top(cd, wh, rise)
+	var right_top: Callable = left_top
+	if one_way:
+		left_top = func(x: float) -> float: return wh + rise * (0.5 - x / cd)
+		right_top = func(x: float) -> float: return wh + rise * (0.5 + x / cd)
+	if restored or variant != 1:  # dark behind the gaps
+		b.box("paint:#1b1a19", Vector3(cw - 0.2, wh - 0.1, cd - 0.2), t * X(Vector3(0, y0 + wh * 0.5, cz)), 0.02)
+	Coast.boards(b, wall, cw, wh + (rise if one_way else 0.0), t * X(Vector3(0, y0, cz - cd * 0.5), Vector3(0, 180, 0)), gone, Callable(), variant)
+	Coast.boards(b, wall, cd, wh, t * X(Vector3(-cw * 0.5, y0, cz), Vector3(0, -90, 0)), gone, left_top, variant + 1)
+	if restored or variant != 1:
+		Coast.boards(b, wall, cd, wh, t * X(Vector3(cw * 0.5, y0, cz), Vector3(0, 90, 0)), gone, right_top, variant + 2)
+	else:  # the side wall has gone: studs, a rail and the lower boards are left
+		Coast.boards(b, wall, cd, 0.8, t * X(Vector3(cw * 0.5, y0, cz), Vector3(0, 90, 0)), 0.2, Callable(), 3)
+		for k2: int in 4:
+			b.box(TIMBER_D, Vector3(0.09, wh, 0.09), t * X(Vector3(cw * 0.5, y0 + wh * 0.5, cz - 1.2 + 0.8 * k2)), 0.01)
+		b.box(TIMBER_D, Vector3(0.08, 0.1, cd), t * X(Vector3(cw * 0.5, y0 + 1.35, cz)), 0.01)
+		Coast.board(b, TIMBER_GREY, Vector3(1.3, 0.05, 0.5), t * X(Vector3(0.9, y0 + 0.95, cz - 0.9)))  # a shelf inside
+	# The front, round a door and a window.
+	var flip: float = -1.0 if variant in [2, 4] else 1.0
+	var dx: float = -0.35 * flip
+	Coast.boards(b, wall, cw * 0.5 + dx * flip - 0.45, wh, t * X(Vector3(-flip * (cw * 0.5 - (cw * 0.5 + dx * flip - 0.45) * 0.5), y0, fz)), gone, Callable(), variant + 3)
+	Coast.boards(b, wall, cw * 0.5 - dx * flip - 0.45, wh, t * X(Vector3(flip * (cw * 0.5 - (cw * 0.5 - dx * flip - 0.45) * 0.5), y0, fz)), gone, Callable(), variant + 4)
+	Coast.board(b, wall, Vector3(0.92, 0.3, 0.035), t * X(Vector3(dx, y0 + wh - 0.15, fz)))
+	for sx: float in [-1.0, 1.0]:
+		Coast.board(b, trim, Vector3(0.09, 1.95, 0.07), t * X(Vector3(dx + sx * 0.47, y0 + 0.97, fz + 0.02)))
+		for sz2: float in [-1.0, 1.0]:
+			Coast.board(b, trim, Vector3(0.11, wh, 0.11), t * X(Vector3(sx * cw * 0.5, y0 + wh * 0.5, cz + sz2 * cd * 0.5)))
+	Coast.board(b, trim, Vector3(1.05, 0.1, 0.08), t * X(Vector3(dx, y0 + 1.95, fz + 0.02)))
+	var swing: float = 0.0 if restored else -flip * 48.0
+	var hinge: Transform3D = t * X(Vector3(dx - flip * 0.42, y0 + 0.02, fz + 0.04), Vector3(0, swing, 0))
+	Coast.boards(b, "wood:#5d7f86" if variant != 2 else "wood:#d8d2c2", 0.84, 1.84, hinge * X(Vector3(flip * 0.42, 0, 0)), 0.0, Callable(), 8)
+	for dy: float in [0.35, 1.5]:
+		Coast.board(b, TIMBER_D, Vector3(0.8, 0.1, 0.03), hinge * X(Vector3(flip * 0.42, dy, 0.035)))
+	b.box("dark_steel", Vector3(0.04, 0.14, 0.06), hinge * X(Vector3(flip * 0.76, 0.95, 0.05)), 0.01)
+	Coast.window(b, 0.74, 0.6, t * X(Vector3(1.05 * flip, y0 + 1.32, fz + 0.035)), restored, not restored and variant in [0, 3, 4])
+	Coast.window(b, 0.6, 0.5, t * X(Vector3(-cw * 0.5 - 0.035, y0 + 1.35, cz + 0.2), Vector3(0, -90, 0)), restored)
+	# The roof.
+	var top: Transform3D = t * X(Vector3(0, y0 + wh, cz))
+	if one_way:
+		var run: float = cd + 0.7
+		var pitch: float = rad_to_deg(atan2(rise, cd))
+		var n: int = 4
+		for k: int in n:
+			if not restored and k == 2:
+				continue
+			Coast.sheet(b, roof, (cw + 0.5) / n + 0.05, run / cos(deg_to_rad(pitch)), top * X(Vector3((cw + 0.5) * ((k + 0.5) / n - 0.5), rise * 0.5 + 0.06, 0), Vector3(pitch, 0, 0)))
+		for k: int in 4:
+			b.box(TIMBER_D, Vector3(0.07, 0.1, run - 0.1), top * X(Vector3(cw * (k / 3.0 - 0.5), rise * 0.5 - 0.02, 0), Vector3(pitch, 0, 0)), 0.01)
+		b.cyl("rusty", 0.09, 1.9, top * X(Vector3(1.1, 0.0, -0.6), Vector3(0, 0, 0 if restored else 7)), 0.02, 8)
+		b.cyl("rusty", 0.16, 0.1, top * X(Vector3(1.1 if restored else 0.87, 1.92, -0.6)), 0.03, 8)
 	else:
-		b.box(TIMBER, Vector3(1.3, 0.07, 0.09), t * X(Vector3(1.55, y0 + 0.55, pz + 0.05), Vector3(0, 0, -32)), 0.01)
+		Coast.gable_roof(b, roof, cw, cd, rise, top, [] if restored else [[[1, 3]], [[1, 2], [1, 3], [0, 0]], [[0, 1]], [], [[1, 0]]][variant % 5])
+		if not restored and variant in [0, 1]:
+			Coast.sheet(b, roof, 1.0, 1.75, X(Vector3(2.62, 0.55, 0.9), Vector3(0, 15, 63)))
+	if variant == 4:  # the porch has its own roof
+		for sx: float in [-2.05, 2.05]:
+			b.box(TIMBER_D, Vector3(0.1, 1.85, 0.1), t * X(Vector3(sx, y0 + 0.92, 1.8)), 0.01)
+		b.box(TIMBER_D, Vector3(4.3, 0.12, 0.1), t * X(Vector3(0, y0 + 1.86, 1.8)), 0.01)
+		for k: int in 4:
+			if not restored and k == 2:
+				continue
+			Coast.sheet(b, roof, 1.13, 1.42, t * X(Vector3(-1.62 + 1.08 * k, y0 + 1.96, 1.4), Vector3(9, 0, 0)))
+	# Rail, steps, and what stands about on a porch.
+	var pz: float = 1.85
+	for px: float in [-2.1, -0.85, 0.75, 2.1]:
+		b.box(TIMBER_D, Vector3(0.08, 0.95, 0.08), t * X(Vector3(px, y0 + 0.47, pz)), 0.01)
+	Coast.board(b, TIMBER, Vector3(1.35, 0.06, 0.1), t * X(Vector3(-1.5, y0 + 0.95, pz)))
+	Coast.board(b, TIMBER, Vector3(1.25, 0.05, 0.08), t * X(Vector3(-1.5, y0 + 0.5, pz)))
+	if restored:
+		Coast.board(b, TIMBER, Vector3(1.45, 0.06, 0.1), t * X(Vector3(1.42, y0 + 0.95, pz)))
+		Coast.board(b, TIMBER, Vector3(1.35, 0.05, 0.08), t * X(Vector3(1.42, y0 + 0.5, pz)))
+		Coast.board(b, trim, Vector3(0.9, 0.2, 0.22), t * X(Vector3(1.05 * flip, y0 + 0.86, fz + 0.18)))  # a window box
+		for k7: int in 3:
+			KitProps.bush(b, t * X(Vector3(1.05 * flip - 0.27 + 0.27 * k7, y0 + 0.96, fz + 0.18)), 0.16)
+	else:
+		Coast.board(b, TIMBER, Vector3(1.45, 0.06, 0.1), t * X(Vector3(1.45, y0 + 0.55, pz + 0.05), Vector3(0, 0, -32)))
+	match variant:
+		0:
+			KitProps.crate(b, t * X(Vector3(-1.5, y0 + 0.02, 1.35), Vector3(0, 12, 0)), Vector3(0.6, 0.4, 0.45), "wood:#a98a5c")
+		1, 3:
+			b.cyl("paint:#5d7f86", 0.26, 0.75, t * X(Vector3(-1.55, y0 + 0.02, 1.35)), 0.03, 10)
+			b.add(ROPE, KitMesh.lathe(PackedVector3Array([Vector3(0.14, 0.0, 0), Vector3(0.26, 0.05, 1), Vector3(0.14, 0.1, 0)]), 10), t * X(Vector3(1.6, y0 + 0.03, 1.4)))
+		2:
+			for k9: int in 3:
+				b.cyl("paint:#c9603a" if k9 != 1 else "paint:#d6d0c2", 0.12, 0.3, t * X(Vector3(1.62 - 0.16 * k9, y0 + 1.5 - 0.28 * (k9 % 2), fz + 0.12)), 0.05, 8)
 	for k8: int in 3:
-		b.box(TIMBER, Vector3(1.0, 0.06, 0.28), X(Vector3(0, fy - 0.24 - 0.26 * k8, 2.05 + 0.3 * k8)), 0.01)
+		Coast.board(b, TIMBER, Vector3(1.0, 0.055, 0.28), X(Vector3(0, fy - 0.24 - 0.26 * k8, 2.05 + 0.3 * k8)))
 	for sx2: float in [-0.5, 0.5]:
 		b.rod(TIMBER_D, Vector3(sx2, fy, 1.9), Vector3(sx2, -0.2, 3.1), 0.045, 6)
 
 
-## A boat shed: six posts, a sheet gable roof, half-height side boards, open to +Z with a skiff
+static func far_build(b: KitMesh.Builder) -> bool:
+	return b is Lite
+
+
+## A boat shed: six posts, waved iron on rafters, side boards with gaps, open to +Z with a skiff
 ## on trestles inside.
 static func _shed(b: KitMesh.Builder, restored: bool) -> void:
 	var hw: float = 2.6
@@ -310,29 +391,21 @@ static func _shed(b: KitMesh.Builder, restored: bool) -> void:
 	for sx: float in [-1.0, 1.0]:
 		for kz: int in 3:
 			b.box(TIMBER_D, Vector3(0.18, eave + 2.4, 0.18), X(Vector3(sx * hw, eave * 0.5 - 1.2, -hd + hd * kz)), 0.02)
+			if kz < 2 and not far_build(b):
+				b.rod(TIMBER_D, Vector3(sx * hw, eave - 0.8, -hd + hd * kz), Vector3(sx * hw, eave, -hd + hd * kz + 0.75), 0.05, 5)
 		b.box(TIMBER, Vector3(0.12, 0.16, hd * 2.0 + 0.3), X(Vector3(sx * hw, eave, 0)), 0.02)
-		for kb: int in 5:  # side boards with gaps
-			if not restored and (kb == 3 or (kb == 1 and sx > 0.0)):
-				continue
-			b.box(TIMBER if kb % 2 == 0 else TIMBER_GREY, Vector3(0.05, 0.26, hd * 2.0), X(Vector3(sx * (hw + 0.1), 0.25 + 0.34 * kb, 0)), 0.01)
+		for kb: int in 6:  # side boards, each bay its own lengths
+			for bay: int in 2:
+				var r: float = fposmod(sin(kb * 7.1 + bay * 3.7 + sx) * 4375.85, 1.0)
+				if not restored and r < 0.28:
+					continue
+				Coast.board(b, TIMBER if r < 0.7 else TIMBER_GREY, Vector3(0.04, 0.3, hd + 0.02), X(Vector3(sx * (hw + 0.1), 0.22 + 0.34 * kb, hd * (bay - 0.5)), Vector3((r - 0.5) * (3.0 if not restored else 0.6), 0, 0)))
 	for kb2: int in 7:
 		if not restored and kb2 in [2, 5]:
 			continue
-		b.box(TIMBER if kb2 % 2 == 0 else TIMBER_GREY, Vector3(hw * 2.0, 0.26, 0.05), X(Vector3(0, 0.25 + 0.34 * kb2, -hd - 0.1)), 0.01)
-	var rise: float = 1.1
-	var run: float = hw + 0.4
-	var sl: float = sqrt(run * run + rise * rise)
-	var pitch: float = rad_to_deg(atan2(rise, run))
-	for sgn: float in [-1.0, 1.0]:
-		var n_sheets: int = 6
-		for ks: int in n_sheets:
-			if not restored and ((sgn > 0.0 and ks in [1, 4]) or (sgn < 0.0 and ks == 3)):
-				continue
-			var zc: float = -hd - 0.2 + (hd * 2.0 + 0.4) * (ks + 0.5) / n_sheets
-			b.box("paint:#6f7a80" if ks % 2 == 0 else "paint:#7d8588", Vector3(sl, 0.045, (hd * 2.0 + 0.4) / n_sheets + 0.04), X(Vector3(sgn * run * 0.5, eave + 0.1 + rise * 0.5, zc), Vector3(0, 0, -sgn * pitch)), 0.008)
-		for kr: int in 4:  # rafters
-			b.box(TIMBER_D, Vector3(sl, 0.1, 0.08), X(Vector3(sgn * run * 0.5, eave + 0.03 + rise * 0.5, -hd + hd * 2.0 * kr / 3.0), Vector3(0, 0, -sgn * pitch)), 0.01)
-	b.box(TIMBER_D, Vector3(0.14, 0.14, hd * 2.0 + 0.5), X(Vector3(0, eave + rise + 0.08, 0)), 0.02)
+		Coast.board(b, TIMBER if kb2 % 3 != 0 else TIMBER_GREY, Vector3(hw * 2.0, 0.3, 0.04), X(Vector3(0, 0.22 + 0.34 * kb2, -hd - 0.1)))
+	# The roof turned so its ridge runs along Z.
+	Coast.gable_roof(b, "paint:#7b8688" if restored else "rusty", hd * 2.0, hw * 2.0, 1.1, X(Vector3(0, eave + 0.05, 0), Vector3(0, 90, 0)), [] if restored else [[1, 1], [1, 5], [0, 3]], 0.35)
 	for kt: int in 3:
 		b.box(TIMBER_D, Vector3(hw * 2.0, 0.1, 0.1), X(Vector3(0, eave, -hd + hd * kt)), 0.01)
 	# The skiff on trestles.
@@ -342,14 +415,14 @@ static func _shed(b: KitMesh.Builder, restored: bool) -> void:
 			b.rod(TIMBER, Vector3(sx3 * 1.2, -0.3, tz), Vector3(sx3, 0.62, tz), 0.05, 6)
 	var hull: Mesh = _hull(b, TideProps.hull_mesh(4.6, 1.6, 0.75, 0.3, 1.2, 0.14))
 	var hx: Transform3D = X(Vector3(0, 0.68, 0), Vector3(0, 0, 0.0 if restored else 9.0))
-	TideProps.add_mesh(b, "paint:orange", hull, hx, 0)
+	TideProps.add_mesh(b, HULLS[2], hull, hx, 0)
 	TideProps.add_mesh(b, ANTIFOUL, hull, hx, 1)
 	if restored:
 		b.cyl("trim:warm", 0.08, 0.12, X(Vector3(0, eave - 0.22, hd - 0.1)), 0.02, 8)
 		b.cyl("paint:slate", 0.16, 0.05, X(Vector3(0, eave - 0.1, hd - 0.1)), 0.01, 8)
-		KitProps.crate(b, X(Vector3(-1.9, 0, -2.6)), Vector3(0.9, 0.7, 0.9), "paint:#a98a5c")
+		KitProps.crate(b, X(Vector3(-1.9, 0, -2.6)), Vector3(0.9, 0.7, 0.9), "wood:#a98a5c")
 	else:
-		b.box("paint:#6f7a80", Vector3(1.9, 0.045, 1.25), X(Vector3(3.4, 0.25, 1.4), Vector3(8, 30, 14)), 0.008)
+		Coast.sheet(b, "rusty", 1.05, 2.1, X(Vector3(3.5, 0.2, 1.4), Vector3(6, 30, 9)))
 
 
 ## A drying rack: two A-frames and rails; 0 split fish on lines, 1 a net hung to dry.

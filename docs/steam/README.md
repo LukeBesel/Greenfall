@@ -16,7 +16,7 @@ The seven MP3s identified in [the soundtrack notes](../../audio/songs/README.md)
 | Achievements mirrored to Steam (set + store), 14 lifetime stats | `data/achievements.json`, `data/steam.json` |
 | Steamworks lists to type in | `docs/steam/achievements.csv`, `docs/steam/stats.csv` (regenerate: `python3 tools/steam/export_steam_csv.py`) |
 | Achievement icons, 256x256, unlocked and locked | `/home/user/Greenfall/screenshots/steam/achievement_icons/` (regenerate: `tools/steam/capsules.tscn -- --icons`) |
-| Steam Cloud through Remote Storage, newest save wins (world slots and the Cradle Mode profile) | `steam/steam_cloud.gd`, hooks in `autoload/SaveManager.gd` and `systems/cradle_mode.gd` (save_profile) |
+| Steam Cloud through Remote Storage, newest save wins (world slots and the Cradle Mode profile); played on two computers since they last agreed: the title asks which version to play and keeps the other | `steam/steam_cloud.gd`, `steam/cloud_versions.gd`, `ui/version_choice.gd`, hooks in `autoload/SaveManager.gd` and `systems/cradle_mode.gd` (save_profile) |
 | Demo build (first district, base level 2 cap, no rockets, end screen with Wishlist) | `steam/demo.gd`, `steam/demo_end_screen.gd`, export presets `* Demo` |
 | CI builds of the full game and the demo for Windows, Linux, macOS | `.github/workflows/build.yml` |
 | Store capsules, library art, screenshots | `/home/user/Greenfall/screenshots/steam/` (not in git); recipes in `docs/steam/TRAILER.md` |

@@ -1,9 +1,9 @@
 {
 	"_doc": "Ochre's old TVs (story/vision_tvs.gd; the keys and the shared numbers are explained in data/visions.json). Each stands at one base (site) and shows that very place as it once was. wren: WREN's one line after it. Each scene is story/visions/<scene>.gd.",
 	"slots": [
-		{"site": 2, "minute": 40, "min_m": 30, "max_m": 78, "vision": "ochre_river"},
-		{"site": 3, "minute": 65, "min_m": 30, "max_m": 78, "vision": "ochre_lamps"},
-		{"site": 5, "minute": 120, "min_m": 30, "max_m": 78, "vision": "ochre_convoy"}
+		{"site": 2, "minute": 40, "min_m": 30, "max_m": 78, "vision": "ochre_river", "free": [[-89, -36, -35, 37]]},
+		{"site": 3, "minute": 65, "min_m": 30, "max_m": 78, "vision": "ochre_lamps", "free": [[-25, 9, -1, 33], [-12, 42, 12, 66]]},
+		{"site": 5, "minute": 120, "min_m": 30, "max_m": 78, "vision": "ochre_convoy", "free": [[15, -34, 39, -10], [-20, -24, 8, 4]]}
 	],
 	"visions": [
 		{"id": "ochre_river", "age": 1, "scene": "ochre_river", "name": "The river", "desc": "Before the pits there was a river here, and grass as far as the suns could reach. A herd came down to drink every morning.", "wren": ["There was a whole river. That spring is the last of it, {name}."]},

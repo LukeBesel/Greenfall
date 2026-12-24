@@ -112,3 +112,16 @@ func test_a_letter_missed_by_flying_off_comes_at_the_next_base() -> void:
 	next.hub_index = 99  # a base without finds of its own
 	next.setup()
 	assert_true(await _until_open(8.0), "the next base brings it")
+
+
+func test_a_waiting_letter_ends_quietly_when_its_base_leaves() -> void:
+	_so().layers.open_survey()
+	await wait_physics_frames(2)
+	var t := _treasures()
+	t._open_set_letter()
+	await wait_seconds(3.0)  # past the first pause: it waits for the map now
+	remove_child(t)  # a base is taken out of the world before it is freed
+	await wait_seconds(1.0)
+	_so().layers.survey.close_view()
+	assert_false(await _until_open(1.5), "gone with the base")
+	assert_false(bool(GameState.flags.get(KEY, false)), "still owed")

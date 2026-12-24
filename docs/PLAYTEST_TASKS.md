@@ -26,6 +26,15 @@ or says "after ...", write why in the report, take the next one, and come back t
    languages in `locale/` (docs/LOCALIZATION.md).
 9. Lumi and Juno keep their looks. Keep docs/ADJUSTING.md right when you move a number.
 
+## First of all (24 December): the version to test is `08de3fc22` or the newest `team/lead`
+
+It holds the last new content. Lucas wants the game finished soon, so **don't build anything new**: only fix crashes, getting stuck, lost
+progress, and unreadable or broken screens. Where a job below asks for something new, skip it. These three results matter most, in this order (docs/FINISHED.md):
+
+1. Job 0 on this version: the first start, then 30 minutes of play with saving, quitting and continuing.
+2. The frame rate on Low, as on `418a4040f` (24.6 FPS), with the same scene and settings.
+3. The two open results of `team/playtest-saves`.
+
 ## Six days on your own (23 to 29 December)
 
 The lead's account is out of usage until 29 December, 19:00 UTC. **You go on, and you don't need an answer from anyone.** There is work here for all six days:

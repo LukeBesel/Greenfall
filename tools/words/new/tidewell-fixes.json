@@ -1,0 +1,314 @@
+{
+ "It lies there all alone. Go back to it.": {
+  "de": "Er liegt dort ganz allein. Fahr zu ihm zurück.",
+  "es": "Está ahí sola del todo. Vuelve con ella.",
+  "fr": "Elle est là-bas toute seule. Retourne auprès d'elle.",
+  "ja": "クジラがひとりぼっちで待っている。戻ってあげよう。",
+  "pt_BR": "Ela está lá sozinha. Volte para perto dela.",
+  "zh_CN": "它孤零零地待在那里。回到它身边吧。"
+ },
+ "It breathes. Stay close.": {
+  "de": "Er atmet. Bleib nah bei ihm.",
+  "es": "Respira. Quédate cerca.",
+  "fr": "Elle respire. Reste près d'elle.",
+  "ja": "息をしている。そばにいよう。",
+  "pt_BR": "Ela está respirando. Fique por perto.",
+  "zh_CN": "它在呼吸。待在它身边。"
+ },
+ "Trash is drifting toward the whale. Catch it with the bow.": {
+  "de": "Müll treibt auf den Wal zu. Fang ihn mit dem Bug ab.",
+  "es": "La basura va a la deriva hacia la ballena. Atrápala con la proa.",
+  "fr": "Des déchets dérivent vers la baleine. Attrape-les avec la proue.",
+  "ja": "ゴミがクジラのほうへ流れてくる。船首で受け止めよう。",
+  "pt_BR": "O lixo está indo na direção da baleia. Pegue-o com a proa.",
+  "zh_CN": "垃圾正朝鲸鱼漂去。用船头拦住它。"
+ },
+ "Look at the water.": {
+  "de": "Sieh dir das Wasser an.",
+  "es": "Mira el agua.",
+  "fr": "Regarde l'eau.",
+  "ja": "海を見て。",
+  "pt_BR": "Olhe para a água.",
+  "zh_CN": "看看水面。"
+ },
+ "Fish! Sail to the shoal and go round it.": {
+  "de": "Fische! Fahr zum Schwarm und dann um ihn herum.",
+  "es": "¡Peces! Navega hasta el banco y rodéalo.",
+  "fr": "Des poissons ! Va jusqu'au banc et fais-en le tour.",
+  "ja": "魚だ！群れまで行って、まわりを回ろう。",
+  "pt_BR": "Peixes! Navegue até o cardume e dê a volta nele.",
+  "zh_CN": "有鱼！开到鱼群那里，绕着它转。"
+ },
+ "Sail round and round the fish, so that they bunch up.": {
+  "de": "Fahr immer wieder um die Fische herum, damit sie sich zusammendrängen.",
+  "es": "Da vueltas y más vueltas alrededor de los peces para que se junten.",
+  "fr": "Tourne encore et encore autour des poissons pour qu'ils se resserrent.",
+  "ja": "魚のまわりをぐるぐる回って、ひとかたまりにしよう。",
+  "pt_BR": "Dê voltas e mais voltas em torno dos peixes, para que se juntem.",
+  "zh_CN": "绕着鱼一圈又一圈地开，让它们聚拢起来。"
+ },
+ "That is where it calls from. Sound the horn.": {
+  "de": "Von dort kommt der Ruf. Lass das Horn ertönen.",
+  "es": "De ahí viene la llamada. Haz sonar la bocina.",
+  "fr": "C'est de là que vient l'appel. Fais sonner la corne.",
+  "ja": "呼び声はそこから聞こえる。汽笛を鳴らそう。",
+  "pt_BR": "É de lá que vem o chamado. Toque a buzina.",
+  "zh_CN": "呼唤声就是从那里传来的。鸣响汽笛吧。"
+ },
+ "It has to be over there. Point the bow at the marker.": {
+  "de": "Es muss dort drüben sein. Richte den Bug auf die Markierung.",
+  "es": "Tiene que estar por allí. Apunta la proa a la marca.",
+  "fr": "Ce doit être par là-bas. Pointe la proue vers le repère.",
+  "ja": "きっとあっちだ。船首を目印に向けよう。",
+  "pt_BR": "Deve ser por ali. Aponte a proa para o marcador.",
+  "zh_CN": "一定在那边。把船头对准标记。"
+ },
+ "Something calls back. Turn the bow until the dial is full.": {
+  "de": "Etwas ruft zurück. Dreh den Bug, bis die Anzeige voll ist.",
+  "es": "Algo responde a la llamada. Gira la proa hasta que el indicador esté lleno.",
+  "fr": "Quelque chose répond. Tourne la proue jusqu'à ce que le cadran soit plein.",
+  "ja": "何かが呼び返している。目盛りがいっぱいになるまで船首を回そう。",
+  "pt_BR": "Algo está respondendo. Gire a proa até o mostrador ficar cheio.",
+  "zh_CN": "有什么在回应。转动船头，直到表盘填满。"
+ },
+ "It ducks away from the trash. Catch the next one before it gets there.": {
+  "de": "Er taucht vor dem Müll weg. Fang den nächsten ab, bevor er ankommt.",
+  "es": "Se sumerge para esquivar la basura. Atrapa la próxima antes de que llegue.",
+  "fr": "Elle plonge pour éviter les déchets. Attrape les prochains avant qu'ils n'arrivent.",
+  "ja": "クジラがゴミをよけてもぐってしまった。次は届く前に受け止めよう。",
+  "pt_BR": "Ela mergulha para fugir do lixo. Pegue o próximo antes que chegue lá.",
+  "zh_CN": "它潜下去躲开了垃圾。下一团要在漂到之前拦住。"
+ },
+ "Its breath gets slower. More trash comes in with the current.": {
+  "de": "Sein Atem wird ruhiger. Die Strömung bringt noch mehr Müll.",
+  "es": "Su respiración se calma. La corriente trae más basura.",
+  "fr": "Son souffle ralentit. Le courant apporte encore des déchets.",
+  "ja": "息がゆっくりになってきた。潮がまたゴミを運んでくる。",
+  "pt_BR": "A respiração dela fica mais lenta. A corrente traz mais lixo.",
+  "zh_CN": "它的呼吸慢下来了。水流又带来了更多垃圾。"
+ },
+ "Nearly there. It has opened its eye and looks at the boat.": {
+  "de": "Fast geschafft. Er hat ein Auge geöffnet und sieht das Boot an.",
+  "es": "Ya casi está. Ha abierto un ojo y miral barco.",
+  "fr": "On y est presque. Elle a ouvert un œil et regarde le bateau.",
+  "ja": "もう少し。クジラが目を開けて、ボートを見ている。",
+  "pt_BR": "Quase lá. Ela abriu o olho e está olhando para o barco.",
+  "zh_CN": "快好了。它睁开了眼睛，正看着小船。"
+ },
+ "It takes one long breath and lifts its head. It is ready to go.": {
+  "de": "Er holt einmal tief Luft und hebt den Kopf. Er ist bereit.",
+  "es": "Respira hondo una vez y levanta la cabeza. Está lista para seguir.",
+  "fr": "Elle prend une longue inspiration et lève la tête. Elle est prête à repartir.",
+  "ja": "大きく息を吸って、頭を上げた。もう出発できる。",
+  "pt_BR": "Ela respira fundo uma vez e ergue a cabeça. Está pronta para ir.",
+  "zh_CN": "它深深吸了一口气，抬起了头。它准备好出发了。"
+ },
+ "Not through them. Go round them, a little further out.": {
+  "de": "Nicht mitten hindurch. Fahr außen herum, mit etwas mehr Abstand.",
+  "es": "Por en medio no. Rodéalos, un poco más por fuera.",
+  "fr": "Pas au milieu. Fais le tour, un peu plus au large.",
+  "ja": "突っ切らないで。もう少し外側を回ろう。",
+  "pt_BR": "Não pelo meio deles. Dê a volta, um pouco mais por fora.",
+  "zh_CN": "别从鱼群中间穿过去。绕着它们走，再靠外一点。"
+ },
+ "A whole mouthful. There is another shoal further on.": {
+  "de": "Ein ganzes Maul voll. Weiter vorn ist noch ein Schwarm.",
+  "es": "Un buen bocado. Más adelante hay otro banco.",
+  "fr": "Une pleine bouchée. Il y a un autre banc plus loin.",
+  "ja": "口いっぱいに食べた。この先にもう一つ群れがいる。",
+  "pt_BR": "Uma bocada inteira. Há outro cardume mais adiante.",
+  "zh_CN": "满满一大口。前面还有一群鱼。"
+ },
+ "That was good. It swims like a different whale now.": {
+  "de": "Das tat gut. Er schwimmt wie ein ganz anderer Wal.",
+  "es": "Qué bien le ha sentado. Ahora nada como si fuera otra ballena.",
+  "fr": "Ça lui a fait du bien. On dirait une autre baleine.",
+  "ja": "おいしかったみたい。まるで別のクジラのように泳いでいる。",
+  "pt_BR": "Isso fez bem. Agora ela nada como se fosse outra baleia.",
+  "zh_CN": "吃得真好。它现在游起来像换了一头鲸鱼。"
+ },
+ "%s   sound the horn": {
+  "de": "%s   das Horn ertönen lassen",
+  "es": "%s   hacer sonar la bocina",
+  "fr": "%s   faire sonner la corne",
+  "ja": "%s   汽笛を鳴らす",
+  "pt_BR": "%s   tocar a buzina",
+  "zh_CN": "%s   鸣响汽笛"
+ },
+ "Turn the bow to the song.": {
+  "de": "Dreh den Bug zum Gesang.",
+  "es": "Gira la proa hacia el canto.",
+  "fr": "Tourne la proue vers le chant.",
+  "ja": "船首を歌のほうへ向けよう。",
+  "pt_BR": "Vire a proa para o canto.",
+  "zh_CN": "把船头转向歌声。"
+ },
+ "It heard you. It is still far away.": {
+  "de": "Er hat dich gehört. Er ist noch weit weg.",
+  "es": "Te ha oído. Todavía está lejos.",
+  "fr": "Elle t'a entendu. Elle est encore loin.",
+  "ja": "聞こえたみたい。まだ遠くにいる。",
+  "pt_BR": "Ela ouviu você. Ainda está longe.",
+  "zh_CN": "它听见你了。它还在很远的地方。"
+ },
+ "It has moved. It is much nearer now.": {
+  "de": "Er hat sich bewegt. Er ist jetzt viel näher.",
+  "es": "Se ha movido. Ahora está mucho más cerca.",
+  "fr": "Elle a bougé. Elle est bien plus près maintenant.",
+  "ja": "動いたみたい。ずっと近くなった。",
+  "pt_BR": "Ela se moveu. Agora está bem mais perto.",
+  "zh_CN": "它移动了。现在近多了。"
+ },
+ "It is coming. Our whale can hardly wait.": {
+  "de": "Er kommt. Unser Wal kann es kaum erwarten.",
+  "es": "Ya viene. Nuestra ballena está impaciente.",
+  "fr": "Elle arrive. Notre baleine a du mal à attendre.",
+  "ja": "こっちへ来る。わたしたちのクジラも待ちきれないみたい。",
+  "pt_BR": "Ela está vindo. Nossa baleia mal pode esperar.",
+  "zh_CN": "它来了。我们的鲸鱼都等不及了。"
+ },
+ "The small one turns round. The others are calling it.": {
+  "de": "Der Kleine kehrt um. Die anderen rufen ihn.",
+  "es": "La pequeña da la vuelta. Las otras la llaman.",
+  "fr": "La petite fait demi-tour. Les autres l'appellent.",
+  "ja": "小さいのが向きを変えた。ほかのクジラが呼んでいる。",
+  "pt_BR": "A pequena dá meia-volta. As outras a chamam.",
+  "zh_CN": "小家伙掉头了。其他鲸鱼在叫它。"
+ },
+ "There they are. They know the boat now.": {
+  "de": "Da sind sie. Sie kennen das Boot jetzt.",
+  "es": "Ahí están. Ya conocen el barco.",
+  "fr": "Les voilà. Elles connaissent le bateau maintenant.",
+  "ja": "いたいた。もうボートを覚えてくれている。",
+  "pt_BR": "Lá estão elas. Agora já conhecem o barco.",
+  "zh_CN": "它们在那儿。它们已经认识这艘小船了。"
+ },
+ "Last day of school.\n\nWe are going on the ferry tomorrow. The buoys stay here and keep listening. Somebody has to.\n\nThere is one line left on this page. If you see our whale, please fill it in.\n\nWhales seen:                    \n\nUnder it, in fresh ink: three. One of them is small.": {
+  "de": "Letzter Schultag.\n\nMorgen fahren wir mit der Fähre. Die Bojen bleiben hier und hören weiter zu. Jemand muss es ja tun.\n\nAuf dieser Seite ist noch eine Zeile frei. Wenn du unseren Wal siehst, trag sie bitte ein.\n\nGesehene Wale:                    \n\nDarunter, in frischer Tinte: drei. Einer davon ist klein.",
+  "es": "Último día de clase.\n\nMañana nos vamos en el ferri. Las boyas se quedan aquí y siguen escuchando. Alguien tiene que hacerlo.\n\nQueda una línea en esta página. Si ves a nuestra ballena, rellénala, por favor.\n\nBallenas vistas:                    \n\nDebajo, con tinta fresca: tres. Una de ellas es pequeña.",
+  "fr": "Dernier jour d'école.\n\nDemain, nous prenons le ferry. Les bouées restent ici et continuent d'écouter. Il faut bien que quelqu'un le fasse.\n\nIl reste une ligne sur cette page. Si tu vois notre baleine, remplis-la, s'il te plaît.\n\nBaleines vues :                    \n\nEn dessous, à l'encre fraîche : trois. L'une d'elles est petite.",
+  "ja": "学校、最後の日。\n\nあした、みんなでフェリーに乗ります。ブイはここに残って、耳をすまし続けます。だれかがやらなくちゃ。\n\nこのページには、あと一行だけ残っています。わたしたちのクジラを見かけたら、書いてください。\n\n見たクジラ：                    \n\nその下に、新しいインクで：三頭。一頭は小さい。",
+  "pt_BR": "Último dia de aula.\n\nAmanhã vamos embora na balsa. As boias ficam aqui e continuam ouvindo. Alguém tem que fazer isso.\n\nSobrou uma linha nesta página. Se você vir a nossa baleia, preencha, por favor.\n\nBaleias vistas:                    \n\nEmbaixo, em tinta fresca: três. Uma delas é pequena.",
+  "zh_CN": "上学的最后一天。\n\n明天我们就要坐渡船走了。浮标会留在这里继续听。总得有人听着。\n\n这一页还剩一行。如果你看到我们的鲸鱼，请把它填上。\n\n见到的鲸鱼：                    \n\n下面是新写上的字：三头。其中一头很小。"
+ },
+ "Three whales are out in deep water, and they are not quiet about it.": {
+  "de": "Drei Wale sind draußen im tiefen Wasser, und leise sind sie dabei nicht.",
+  "es": "Hay tres ballenas en aguas profundas, y no son nada discretas.",
+  "fr": "Trois baleines sont au large, en eau profonde, et elles ne sont pas discrètes.",
+  "ja": "深い海に三頭のクジラがいる。それも、とてもにぎやかに。",
+  "pt_BR": "Três baleias estão em águas profundas, e não fazem nenhuma questão de silêncio.",
+  "zh_CN": "三头鲸鱼在深水里，而且一点也不安静。"
+ },
+ "Keep the water clear while the whale breathes": {
+  "de": "Halte das Wasser sauber, während der Wal atmet",
+  "es": "Mantén el agua limpia mientras la ballena respira",
+  "fr": "Garde l'eau propre pendant que la baleine respire",
+  "ja": "クジラが息をするあいだ、海をきれいに保とう",
+  "pt_BR": "Mantenha a água limpa enquanto a baleia respira",
+  "zh_CN": "在鲸鱼呼吸时保持水面干净"
+ },
+ "Let it breathe": {
+  "de": "Lass ihn atmen",
+  "es": "Déjala respirar",
+  "fr": "Laisse-la respirer",
+  "ja": "息をさせてあげよう",
+  "pt_BR": "Deixe-a respirar",
+  "zh_CN": "让它喘口气"
+ },
+ "Push the drifting trash away from the whale with the bow.": {
+  "de": "Schieb den treibenden Müll mit dem Bug vom Wal weg.",
+  "es": "Aparta con la proa la basura que va a la deriva hacia la ballena.",
+  "fr": "Écarte de la baleine les déchets qui dérivent, avec la proue.",
+  "ja": "流れてくるゴミを船首で押して、クジラから遠ざけよう。",
+  "pt_BR": "Afaste da baleia, com a proa, o lixo à deriva.",
+  "zh_CN": "用船头把漂来的垃圾从鲸鱼身边推开。"
+ },
+ "It's worn out, Lumi. It has to lie still at the top and just breathe for a while. And look what the current is bringing, right at it. Can you keep the water clear?": {
+  "de": "Er ist völlig erschöpft, Lumi. Er muss eine Weile still oben liegen und einfach atmen. Und sieh mal, was die Strömung da bringt, genau auf ihn zu. Kannst du das Wasser frei halten?",
+  "es": "Está agotada, Lumi. Tiene que quedarse quieta arriba y solo respirar un rato. Y mira lo que trae la corriente, justo hacia ella. ¿Puedes mantener el agua limpia?",
+  "fr": "Elle est épuisée, Lumi. Elle doit rester immobile à la surface et juste respirer un moment. Et regarde ce que le courant apporte, droit sur elle. Tu peux garder l'eau propre ?",
+  "ja": "Lumi、クジラはもうくたくただよ。しばらく水面でじっとして、息をするだけにしないと。なのに見て、潮が何か運んでくる。まっすぐクジラのほうへ。海をきれいにしておいてくれる？",
+  "pt_BR": "Ela está exausta, Lumi. Precisa ficar parada na superfície e só respirar por um tempo. E olhe o que a corrente está trazendo, bem na direção dela. Você consegue manter a água limpa?",
+  "zh_CN": "它累坏了，Lumi。它得在水面上静静躺一会儿，只管呼吸。可你看水流带来了什么，正冲着它去呢。你能让水面保持干净吗？"
+ },
+ "Herd the fish together for the whale": {
+  "de": "Treib die Fische für den Wal zusammen",
+  "es": "Reúne los peces para la ballena",
+  "fr": "Rassemble les poissons pour la baleine",
+  "ja": "クジラのために魚を集めよう",
+  "pt_BR": "Reúna os peixes para a baleia",
+  "zh_CN": "替鲸鱼把鱼赶到一起"
+ },
+ "A meal": {
+  "de": "Eine Mahlzeit",
+  "es": "Una comida",
+  "fr": "Un repas",
+  "ja": "ごはん",
+  "pt_BR": "Uma refeição",
+  "zh_CN": "一顿饭"
+ },
+ "Sail round and round the shoal, so that the fish bunch up.": {
+  "de": "Fahr immer wieder um den Schwarm herum, damit sich die Fische zusammendrängen.",
+  "es": "Da vueltas y más vueltas alrededor del banco para que los peces se junten.",
+  "fr": "Tourne encore et encore autour du banc pour que les poissons se resserrent.",
+  "ja": "群れのまわりをぐるぐる回って、魚をひとかたまりにしよう。",
+  "pt_BR": "Dê voltas e mais voltas em torno do cardume, para que os peixes se juntem.",
+  "zh_CN": "绕着鱼群一圈又一圈地开，让鱼聚拢起来。"
+ },
+ "Fish, Lumi. A whole shoal! I bet it hasn't had a proper meal since the nets. It's too tired to chase them. But if you sail round them in circles, they'll bunch up.": {
+  "de": "Fische, Lumi. Ein ganzer Schwarm! Ich wette, er hat seit den Netzen nichts Richtiges mehr gefressen. Er ist zu müde, um sie zu jagen. Aber wenn du im Kreis um sie herumfährst, drängen sie sich zusammen.",
+  "es": "Peces, Lumi. ¡Un banco entero! Seguro que no ha comido bien desde lo de las redes. Está demasiado cansada para perseguirlos. Pero si navegas en círculos a su alrededor, se juntarán.",
+  "fr": "Des poissons, Lumi. Tout un banc ! Je parie qu'elle n'a pas fait de vrai repas depuis les filets. Elle est trop fatiguée pour les poursuivre. Mais si tu tournes autour d'eux, ils vont se resserrer.",
+  "ja": "魚だよ、Lumi。群れがまるごと！ 網にかかってから、ちゃんと食べてないんじゃないかな。疲れていて追いかけられないんだ。でも、まわりをぐるぐる回れば、魚はひとかたまりになるよ。",
+  "pt_BR": "Peixes, Lumi. Um cardume inteiro! Aposto que ela não come direito desde as redes. Está cansada demais para persegui-los. Mas, se você navegar em círculos em volta deles, eles vão se juntar.",
+  "zh_CN": "是鱼，Lumi。整整一群！我敢打赌，自从被网缠住，它就没好好吃过一顿。它太累了，追不动。不过你要是绕着它们转圈，它们就会聚拢起来。"
+ },
+ "Answer the song with the boat's horn": {
+  "de": "Beantworte den Gesang mit dem Horn des Bootes",
+  "es": "Responde al canto con la bocina del barco",
+  "fr": "Réponds au chant avec la corne du bateau",
+  "ja": "ボートの汽笛で歌に答えよう",
+  "pt_BR": "Responda ao canto com a buzina do barco",
+  "zh_CN": "用小船的汽笛回应歌声"
+ },
+ "Sing back": {
+  "de": "Sing zurück",
+  "es": "Responde cantando",
+  "fr": "Chante en retour",
+  "ja": "歌を返そう",
+  "pt_BR": "Cante de volta",
+  "zh_CN": "唱回去"
+ },
+ "Turn the bow to where the answer comes from and sound the horn.": {
+  "de": "Dreh den Bug dorthin, woher die Antwort kommt, und lass das Horn ertönen.",
+  "es": "Gira la proa hacia donde viene la respuesta y haz sonar la bocina.",
+  "fr": "Tourne la proue vers l'endroit d'où vient la réponse et fais sonner la corne.",
+  "ja": "返事が聞こえるほうへ船首を向けて、汽笛を鳴らそう。",
+  "pt_BR": "Vire a proa para o lado de onde vem a resposta e toque a buzina.",
+  "zh_CN": "把船头转向回应传来的方向，然后鸣响汽笛。"
+ },
+ "That was the last bell. I can hear waves, Lumi. Only waves. And... did you hear that? Something called back! Point the boat at it and sound the horn, so it knows where we are.": {
+  "de": "Das war die letzte Glocke. Ich höre Wellen, Lumi. Nur Wellen. Und ... hast du das gehört? Da hat etwas zurückgerufen! Richte das Boot darauf und lass das Horn ertönen, damit es weiß, wo wir sind.",
+  "es": "Esa era la última campana. Oigo olas, Lumi. Solo olas. Y... ¿has oído eso? ¡Algo ha respondido! Apuntal barco hacia allí y haz sonar la bocina, para que sepa dónde estamos.",
+  "fr": "C'était la dernière cloche. J'entends des vagues, Lumi. Rien que des vagues. Et... tu as entendu ? Quelque chose a répondu ! Pointe le bateau par là et fais sonner la corne, pour qu'on sache où nous sommes.",
+  "ja": "今のが最後の鐘だよ。波の音が聞こえるね、Lumi。波だけ。それから……今の、聞こえた？ 何かが呼び返したよ！ ボートをそっちに向けて汽笛を鳴らして。わたしたちの居場所を教えてあげよう。",
+  "pt_BR": "Esse foi o último sino. Estou ouvindo ondas, Lumi. Só ondas. E... você ouviu isso? Alguma coisa respondeu! Aponte o barco para lá e toque a buzina, para que saibam onde estamos.",
+  "zh_CN": "那是最后一口钟了。我听见海浪声，Lumi。只有海浪声。还有……你听见了吗？有什么在回应！把船对准那边，鸣响汽笛，让它知道我们在哪儿。"
+ },
+ "It's coming, Lumi. It's really coming. Take our whale out to where it's deep.": {
+  "de": "Er kommt, Lumi. Er kommt wirklich. Bring unseren Wal dorthin, wo es tief ist.",
+  "es": "Ya viene, Lumi. Viene de verdad. Lleva a nuestra ballena a donde el agua es profunda.",
+  "fr": "Elle arrive, Lumi. Elle arrive vraiment. Emmène notre baleine là où c'est profond.",
+  "ja": "来るよ、Lumi。本当に来るよ。わたしたちのクジラを深いところへ連れていこう。",
+  "pt_BR": "Ela está vindo, Lumi. Está vindo mesmo. Leve a nossa baleia até onde é fundo.",
+  "zh_CN": "它来了，Lumi。它真的来了。把我们的鲸鱼带到水深的地方去吧。"
+ },
+ "All that time one was calling, and the other one was calling back. And look, Lumi. The small one wants to race you.": {
+  "de": "Die ganze Zeit hat der eine gerufen, und der andere hat zurückgerufen. Und schau, Lumi. Der Kleine will mit dir um die Wette schwimmen.",
+  "es": "Todo este tiempo una llamaba y la otra le respondía. Y mira, Lumi. La pequeña quiere echarte una carrera.",
+  "fr": "Tout ce temps, l'une appelait et l'autre répondait. Et regarde, Lumi. La petite veut faire la course avec toi.",
+  "ja": "ずっと、一頭が呼んで、もう一頭が呼び返していたんだね。ほら見て、Lumi。小さい子がきみと競争したいって。",
+  "pt_BR": "Esse tempo todo uma chamava e a outra respondia. E olhe, Lumi. A pequena quer apostar corrida com você.",
+  "zh_CN": "一直以来，一头在呼唤，另一头在回应。你看，Lumi，小家伙想和你比赛呢。"
+ }
+}

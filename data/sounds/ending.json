@@ -1,0 +1,17 @@
+{
+ "_doc": "Made by tools/build_area_sounds.py from tools/sounds/ending.py. Sources: docs/sounds/ending.md.",
+ "sounds": {
+  "ending_title": [
+   "ending/ending_title_1.ogg"
+  ],
+  "ending_close": [
+   "ending/ending_close_1.ogg"
+  ],
+  "ending_drift": [
+   "ending/ending_drift_1.ogg"
+  ]
+ },
+ "loops": [
+  "ending_drift"
+ ]
+}

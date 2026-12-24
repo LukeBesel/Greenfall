@@ -26,17 +26,15 @@
 - Intel MacBooks: the graphics hang (**open launch blocker**; PRs 180, 258 and 269) and long runs.
 - Cloud threads: planets 2 to 5, their texts, looks, bug hunt, the whole-game play, QA.
 
-**State on 23 December, 20:00 UTC: this account may stop until 29 December, 19:00 UTC (weekly limit).** The Dell uses another account and goes on.
-- `team/lead` holds everything up to batch twenty-three: flashback TVs, more Tidewell chapters, better texts in all languages, looks rounds one and two, the short ending.
-- Lucas's Mac app and the Windows zip are d2e6d8aca (batch twenty-three). Two true first starts on a busy Mac: 69 and 65 s, longest stop 1.2 s, no errors. The Windows zip was never started.
-- **The loading screen stays as it is** (Lucas, 23 Dec: "I liked how it has been"). `team/screens` changes its bar and words: take `ui/loading_screen.gd` from team/lead when that branch is merged.
-- Ready to test: `team/looks-three` (Verdance: soft shade under street furniture on Low, fuller tubs, no pot on a road that is still being built).
-- Work of this Mac's helpers, saved when the account ran out. What is proven and what is not stands in each commit's text. Nearly finished, best first:
-  `team/wip-trash-piles` (faded, dusty pieces, nothing hangs in the air), `team/wip-robot-ways` (robots no longer stuck on Rime's snow; measure Anvil and Verdance again),
-  `team/wip-first-arrival` (first minutes on planets 2 to 5), `team/wip-late-verdance` (25% film, Locker sign, ending), `team/wip-base-round-three` (Ochre and Tidewell bases).
-  Half done: `team/wip-fireflies`, `team/wip-ground` (`tools/h2_*` are trials to delete), `team/wip-hitches` (delete `h7_old_procmesh.gd`).
+**State on 24 December, 01:00 UTC: ready to play, not finished.** The account's weekly limit resets on 29 December, 19:00 UTC, so it may stop before that. The Dell uses another account.
+- `team/lead` is `08de3fc22` plus these documents: batch twenty-six, the last one with new content, and the fix that a full disk never replaces a good save.
+- The Windows zip is built from `08de3fc22`. Lucas's Mac app is `a246f178`, the same game with the changed lamp code for the 2019 Intel MacBooks (PR 273; a test, not proof). First start on the Mac 65 s, longest stop 1.1 s, no errors. The Windows zip was never started on Windows.
+- Lucas, 23 Dec: finish soon, no more helpers. From now on only real bugs: crashes, getting stuck, lost progress, unreadable or broken screens. docs/FINISHED.md lists what is still open.
+- **The loading screen stays as it is** (Lucas, 23 Dec: "I liked how it has been"): `ui/loading_screen.gd`.
+- Left out on purpose: `team/wip-first-arrival-two` and PRs 180, 269, 273 and 274.
+- Not confirmed by eye: far shacks on Tidewell (PR 355), and Rime's lake ice on ground a story chapter cleared.
 
-**Exact next step:** finish the play-throughs of batch twenty-three that were still running (the other Planet 1 groups, planet_music, walk_museum) and fix what fails. Then looks-three, then the wip branches one at a time: read, finish, test, look at pictures, merge. After that `team/screens` with the point above, PRs 269 and 274 (first start; one old Mac got slower with them, so time a true first start), then the frame rate at 1080p in the busiest place.
+**Exact next step:** take the results of the long runs to 100% and of the Dell's job 0, fix real bugs only, build again if something changed, and cross off docs/FINISHED.md.
 
 **A batch, step by step:** merge the ready PRs onto team/lead in a snapshot, import, run the whole unit suite and `tools/check_exit.sh`, look at pictures of what changed, then fast-forward team/lead. Never push main or a claude/ branch: that publishes a release.
 

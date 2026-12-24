@@ -6,14 +6,18 @@ extends CanvasLayer
 const Row := preload("res://ui/disc_row.gd")
 const Art := preload("res://ui/album_art.gd")
 const Glass := preload("res://ui/deck_glass.gd")
-const ICE := Color("65f4fc")
-const AMBER := Color("ffbf75")
-const TEXT := Color("fff8eb")
-const SOFT := Color("d4d0c9")
-const W := 1240.0
-const H := 682.0
+const ICE := UITheme.ICE
+const AMBER := UITheme.GOLD
+const TEXT := UITheme.CREAM
+const SOFT := UITheme.MUTED
+const W := JunoHub.PAGE.x
+const H := JunoHub.PAGE.y
 const START := 743.0
+const WAVE_TOP := 157.0
 const PAGES := ["shells","hats","glows","designs"]
+## Lucas, 15 Dec: Juno's looks are changed in the Locker only. His four pages stay built, for the
+## previews and their tests, but the player has no way in.
+const OUTFITS_HERE := false
 
 var world: Node
 var is_open := false
@@ -58,6 +62,7 @@ var _last_paused := false
 var _page_left: Button
 var _page_right: Button
 var _clock := 0.0
+var _wave_top := WAVE_TOP
 
 
 func _at(node: Control, x: float, y: float, w: float, h: float) -> void:
@@ -101,6 +106,9 @@ func _style(b: Button, on: bool, tint := ICE) -> void:
 	b.add_theme_stylebox_override("hover", UITheme.box(Color(tint,0.13),Color(tint,0.45),1,4,2))
 	b.add_theme_stylebox_override("pressed",UITheme.box(Color(tint,0.25),tint,1,4,2))
 	b.add_theme_stylebox_override("focus",UITheme.box(Color.TRANSPARENT,Color(tint,0.85),1,4,2))
+	if b.has_meta("icon_room"):  # the drawn sign stands before the words
+		for state in ["normal","hover","pressed","focus"]:
+			(b.get_theme_stylebox(state) as StyleBoxFlat).content_margin_left = 44
 	b.add_theme_color_override("font_color",tint if on else TEXT)
 	b.add_theme_color_override("font_focus_color",Color.WHITE)
 	b.add_theme_color_override("font_hover_color",Color.WHITE)
@@ -130,34 +138,35 @@ func _ready() -> void:
 	_root.resized.connect(_fit)
 	_fit()
 	_at(_hero,24,0,672,460)
-	_title = _line(818,7,249,50,34,TEXT,"regular",false,5)
+	_title = _line(784,7,249,50,22,TEXT)
+	_title.add_theme_font_override("font",Inst.stencil())
 	_count = _line(1059,12,105,38,15,ICE,"semibold",false,1)
 	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint = _button(1175,11,45,40,"",close)
 	Settings.input_device_changed.connect(func(_pad: bool) -> void: _close_tip())
-	_hint.draw.connect(func() -> void:
-		for s in [-1,1]:
-			_hint.draw_line(Vector2(22-7,20-s*7),Vector2(22+7,20+s*7),TEXT,1.9,true))
-	_heading = _line(789,64,426,29,14,TEXT,"semibold",false,2)
+	_hint.draw.connect(JunoHub.cross.bind(_hint))
+	_heading = _line(789,66,426,24,15,TEXT,"semibold",false,1)
 	_at(_sleeve,771,106,168,134)
 	_track = _line(948,96,265,35,23,TEXT,"semibold")
-	_credit = _line(948,130,265,25,14,SOFT)
-	_position = _line(948,201,100,19,13,SOFT)
-	_duration = _line(1125,201,88,19,13,SOFT)
+	_credit = _line(948,130,265,25,15,SOFT)
+	_credit.add_theme_constant_override("line_spacing",-1)
+	_position = _line(948,201,100,19,15,SOFT)
+	_duration = _line(1125,201,88,19,15,SOFT)
 	_duration.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_at(_remote,1016,216,132,48)
 	_remote.activated.connect(_transport)
 	_action = _button(996,221,168,38,"",_act)
 	_action.move_to_front()
-	_style(_action,true)
+	Inst.primary(_action)
+	_action.add_theme_color_override("font_disabled_color",Color(TEXT,0.72))  # no radio near: still to be read
 	_build_styles()
 	_build_volume()
-	_genre = _line(770,306,441,26,14,ICE,"semibold",false,1)
-	_bio = _line(770,333,442,67,16,TEXT,"regular",true)
+	_genre = _line(770,306,441,26,15,ICE,"semibold",false,1)
+	_bio = _line(770,330,442,75,16,TEXT,"regular",true)
 	_bio.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	_where = _line(770,401,442,45,14,ICE,"medium",true)
+	_where = _line(770,406,442,47,15,ICE,"medium",true)
 	_confirm = _button(764,388,454,47,"",_play_armed)
-	_style(_confirm,true,AMBER)
+	Inst.primary(_confirm)
 	_confirm.hide()
 	_collection = _button(24,470,172,42,"",_choose.bind(false))
 	_case = _button(203,470,191,42,"",_choose.bind(true))
@@ -169,12 +178,19 @@ func _ready() -> void:
 	for i in 3:
 		var id: String = ["",Tunes.SHUFFLE,Tunes.OFF][i]
 		var b := _button(1046+58*i,470,52,42,"",_pick.bind(id))
+		if not OUTFITS_HERE:  # the room of the outfit pages: each button says what it does
+			b.position.x = 634+196*i
+			b.size.x = 190
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.set_meta("icon_room",true)
+			_style(b,false)
 		b.set_meta("pick",id)
-		b.draw.connect(Glass.mode_icon.bind(b,i))
+		b.draw.connect(Glass.mode_icon.bind(b,i,Vector2(INF,INF) if OUTFITS_HERE else Vector2(24,21)))
 		_modes[id] = b
 	# One row for a controller, left to right: the engine's own guess stepped over the last tab.
 	var row: Array[Button] = [_collection, _case]
-	row.append_array(_tabs.values())
+	if OUTFITS_HERE:
+		row.append_array(_tabs.values())
 	row.append_array(_modes.values())
 	for i in range(1, row.size()):
 		row[i - 1].focus_neighbor_right = row[i - 1].get_path_to(row[i])
@@ -222,7 +238,7 @@ func _build_volume() -> void:
 	_volume.max_value = 100
 	_volume.step = 1
 	_volume.accessibility_name = tr("Music volume")
-	_volume.add_theme_stylebox_override("slider",UITheme.box(Color("797774"),Color.TRANSPARENT,0,3,2))
+	_volume.add_theme_stylebox_override("slider",UITheme.box(Color(ICE,0.2),Color.TRANSPARENT,0,3,2))
 	for style in ["grabber_area","grabber_area_highlight"]:
 		_volume.add_theme_stylebox_override(style,UITheme.box(ICE,Color.TRANSPARENT,0,3,2))
 	for item in ["grabber","grabber_highlight"]:
@@ -247,21 +263,20 @@ func _build_volume() -> void:
 
 
 func _chassis() -> void:
-	Glass.panel(_card,Rect2(START,1,W-START-1,450),18,Color(0.069,0.072,0.080,0.88),Color(0.89,0.9,0.92,0.58))
-	Glass.panel(_card,Rect2(1,463,W-2,H-464),19,Color(0.063,0.066,0.076,0.89),Color(0.89,0.9,0.92,0.53))
-	for x in [769,783]:
-		_card.draw_colored_polygon(PackedVector2Array([Vector2(x,44),Vector2(x+12,19),Vector2(x+21,19),Vector2(x+9,44)]),ICE if x==769 else Color("2c9ca6"))
+	_card.draw_style_box(Inst.panel(0),Rect2(START,0,W-START,456))
+	_card.draw_style_box(Inst.panel(0),Rect2(0,463,W,H-463))
+	_card.draw_rect(Rect2(770,20,3,24),ICE)  # the mark beside a screen's name (Inst.header)
 	for y in [59,301]:
-		_card.draw_line(Vector2(769,y),Vector2(1213,y),Color(1,1,1,0.42),1,true)
-	_card.draw_line(Vector2(24,514),Vector2(1217,514),Color(1,1,1,0.22),1)
+		_card.draw_line(Vector2(769,y),Vector2(1213,y),Color(ICE,0.22),1,true)
+	_card.draw_line(Vector2(24,514),Vector2(1217,514),Color(ICE,0.18),1)
 	_card.draw_colored_polygon(PackedVector2Array([Vector2(771,73),Vector2(781,79),Vector2(771,85)]),AMBER if _broken else ICE)
 	_card.draw_colored_polygon(PackedVector2Array([Vector2(772,277),Vector2(778,277),Vector2(785,272),Vector2(785,289),Vector2(778,284),Vector2(772,284)]),TEXT)
 	for r in [8,12]:
 		_card.draw_arc(Vector2(784,280),r,-0.72,0.72,16,TEXT,1.7,true)
 	if _sleeve.visible:
 		var tint := AMBER if _broken else ICE
-		Glass.wave(_card,_samples, Rect2(949,157,263,33),_progress,tint)
-		_card.draw_line(Vector2(949,197),Vector2(1212,197),Color("84827f"),3,true)
+		Glass.wave(_card,_samples, Rect2(949,_wave_top,263,190-_wave_top),_progress,tint)
+		_card.draw_line(Vector2(949,197),Vector2(1212,197),Color(ICE,0.25),3,true)
 		var end := Vector2(949 + 263*_progress,197)
 		_card.draw_line(Vector2(949,197),end,tint,3,true)
 		_card.draw_circle(end,6,Color(tint,0.3),true,-1,true)
@@ -269,10 +284,8 @@ func _chassis() -> void:
 
 
 func _fit() -> void:
-	var top := JunoHub.inset
-	var k := maxf(0.1,minf((_root.size.x-28)/W, (_root.size.y-24-top)/H))
-	_card.scale = Vector2.ONE*k
-	_card.position = ((_root.size-_card.size*k+Vector2(0,top))*0.5).round()
+	_card.scale = Vector2.ONE*JunoHub.page_scale(_root.size)
+	_card.position = JunoHub.page_rect(_root.size).position
 
 
 func _wheel(event: InputEvent) -> void:
@@ -289,7 +302,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_open and event.is_action_pressed(JunoHub.ACTION) and not event.is_echo():
 		close()
 		get_viewport().set_input_as_handled()
-	elif is_open and event.is_action_pressed("ui_cancel"):
+	elif is_open and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
 		if not _armed.is_empty():
 			_disarm()
 		else:
@@ -332,7 +345,9 @@ func open() -> void:
 	if so:
 		so.set_input(false)
 	_fit()
-	_title.text = tr("Juno").to_upper() if Tunes.glim_built() else tr("Lumi").to_upper()
+	_title.text = tr("Music").to_upper()
+	_hint.visible = JunoHub.inset <= 0.0  # Juno's bar has the cross for every page
+	_count.position.x = 1059 if _hint.visible else 1108
 	_close_tip()
 	_hint.accessibility_name = tr("Close")
 	_count.text = "CD   %02d / %02d" % [Tunes.found_count(), Tunes.listed().size()]
@@ -341,18 +356,30 @@ func open() -> void:
 	var modes := [tr("Random songs"), tr("Shuffle"), tr("Stop the music")]
 	for i in modes.size():
 		var command: Button = _modes.values()[i]
-		command.tooltip_text = modes[i]
+		if OUTFITS_HERE:
+			command.tooltip_text = modes[i]
+		else:
+			command.text = modes[i]
 		command.accessibility_name = modes[i]
+	if not OUTFITS_HERE:  # side by side from the right, each as wide as its words
+		var x := W-20
+		for i in range(modes.size()-1,-1,-1):
+			var command: Button = _modes.values()[i]
+			command.size.x = minf(200,command.get_theme_font("font").get_string_size(modes[i],HORIZONTAL_ALIGNMENT_LEFT,-1,16).x+62)
+			x -= command.size.x+4
+			command.position.x = x
 	_tabs["shells"].text = tr("Skins")
 	_tabs["designs"].text = tr("Wings")
 	_tabs["hats"].text = tr("Hats")
 	_tabs["glows"].text = tr("Glow")
 	for b: Button in _tabs.values():
-		b.visible = Tunes.glim_built()
+		b.visible = OUTFITS_HERE and Tunes.glim_built()
 	_active = Tunes.now_playing()
 	_last_paused = false
 	_root.visible = true
-	if Tunes.glim_built() and not Tunes.radio_open() and not Tunes.radio_disc_ready():
+	_root.modulate.a = 0.0
+	create_tween().tween_property(_root,"modulate:a",1.0,0.15)
+	if OUTFITS_HERE and Tunes.glim_built() and not Tunes.radio_open() and not Tunes.radio_disc_ready():
 		_styles("shells")
 	else:
 		var deck := Tunes.director()
@@ -522,20 +549,28 @@ func _preview(id: String) -> void:
 	_selected = id
 	_track.text = tr(Tunes.title(id))
 	_track.tooltip_text = _track.text
-	_track.add_theme_font_size_override("font_size",19 if _track.text.length()>21 else 23)
 	_credit.text = Tunes.credit(id)
 	_credit.tooltip_text = _credit.text
 	_credit.mouse_filter = Control.MOUSE_FILTER_PASS
-	_credit.add_theme_font_size_override("font_size",13 if _credit.text.length()>37 else 15)
+	# A long band and planet take a second line: the name above and the wave below make room.
+	var two := not _largest(_credit,[15])
+	_credit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if two else TextServer.AUTOWRAP_OFF
+	_credit.max_lines_visible = 2 if two else -1
+	_largest(_track,[21,19,17] if two else [23,21,19,17])
+	_track.position.y = 90 if two else 96
+	_track.size = Vector2(265,26 if two else 35)
+	_credit.position.y = 122 if two else 130
+	_credit.size = Vector2(265,46 if two else 25)
+	_wave_top = WAVE_TOP+11 if two else WAVE_TOP
 	var a := Tunes.artist(str(Tunes.song(id).get("artist","")))
 	var genre := str(a.get("genre",""))
 	_genre.show()
 	_bio.show()
-	_genre.text = (tr(genre).to_upper()+"    /    " if genre!="" else "")+"%d BPM" % roundi(Tunes.bpm_of(id))
+	_genre.text = (tr(genre).to_upper()+"   ·   " if genre!="" else "")+"%d BPM" % roundi(Tunes.bpm_of(id))
 	_bio.text = tr(str(Tunes.song(id).get("sleeve",a.get("bio",""))))
 	_bio.tooltip_text = _bio.text
 	_bio.mouse_filter = Control.MOUSE_FILTER_PASS
-	_bio.add_theme_font_size_override("font_size",14 if _bio.text.length()>130 else 16)
+	_bio.add_theme_font_size_override("font_size",15 if _bio.text.length()>130 else 16)
 	_samples = Art.envelope(id)
 	var stream := Tunes.stream(id)
 	_duration.text = _stamp(roundi(stream.get_length())) if stream else ""
@@ -565,6 +600,15 @@ func _preview(id: String) -> void:
 	_sync_track()
 
 
+## The largest of these sizes at which the line fits its own width. False: even the smallest is too wide.
+static func _largest(l: Label, sizes: Array) -> bool:
+	for px: int in sizes:
+		l.add_theme_font_size_override("font_size",px)
+		if l.get_theme_font("font").get_string_size(l.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x <= l.size.x:
+			return true
+	return false
+
+
 static func _stamp(seconds: int) -> String:
 	return "%d:%02d" % [seconds / 60,seconds % 60]
 
@@ -578,7 +622,6 @@ func _sync_track() -> void:
 	_action.visible = not audible and _armed.is_empty() and (not _broken or _selected in Tunes.held())
 	_action.text = tr("1 PLAY") if _broken else tr("Play")
 	_action.disabled = not _broken and not Tunes.can_play(_selected)
-	_style(_action,not _action.disabled,AMBER if _broken else ICE)
 	if audible:
 		_remote.sync(d,true)
 		_heading.text = tr("Paused").to_upper() if d.listening_paused else tr("NOW PLAYING")
@@ -887,13 +930,13 @@ func _inspect(kind: String, id: String) -> void:
 		_style(_fits[i],i==int(back))
 	if kind == "glows":
 		_colors("glows",Glim.looks("glows"))
-		_choice.text = tr("Glow")+"   /   "+tr(str(item.name))
+		_choice.text = tr("Glow")+"   ·   "+tr(str(item.name))
 	elif kind == "shells":
 		if item.has("pair"):
-			_choice.text = tr(str(Designs.def(item.pair)["name"]))+"   /   "+tr(str(item.name))
+			_choice.text = tr(str(Designs.def(item.pair)["name"]))+"   ·   "+tr(str(item.name))
 		# A skin can inherit its factory lamps or keep a player's override.
 		_colors("glows",Glim.looks("glows"))
-		_where.text = tr("Glow")+"   /   "+tr(str(Glim.look("glows",Glim.worn("glows")).name))
+		_where.text = tr("Glow")+"   ·   "+tr(str(Glim.look("glows",Glim.worn("glows")).name))
 	elif kind=="hats":
 		var values: Array = []
 		for group: Array in Glim.hat_families().values():

@@ -4,6 +4,7 @@ extends Node
 ## their state into GameState.world.
 
 const Settlement := preload("res://systems/settlement.gd")  # [x007] settlement receipts
+const SaveSum := preload("res://systems/save_sum.gd")  # the checksum at the end of every save
 const SAVE_DIR: String = "user://saves"
 const AUTOSAVE_INTERVAL: float = 60.0
 
@@ -160,6 +161,8 @@ func delete_profile(n: int) -> void:
 			SteamService.on_deleted(dir.path_join(nm))
 	record_erased(dir, gone, newest)
 	remove_tree(dir.path_join("album"))  # [o170] the profile's album pictures (PhotoAlbum.dir) go with it
+	for c: String in SteamCloud.conflicts(dir):  # and the other computer's versions of it
+		remove_tree(dir.path_join(c))
 
 
 ## [o170] Removes a folder and everything under it (no-op when absent).
@@ -683,6 +686,7 @@ func _failed() -> void:
 		return
 	_fail_quiet_until = Time.get_ticks_msec() + FAIL_REPEAT_MS
 	EventBus.toast.emit(tr("The game could not be saved. Check for free disk space."), "warn")
+	Audio.play("buzz", 1.0, -8.0)
 
 
 func _saved(path: String, parts: Dictionary) -> void:
@@ -797,6 +801,7 @@ func save_game(gather: bool = true, background: bool = false) -> bool:
 	var prof: String = CradleMode.profile_path() if CradleMode.persist else ""
 	var side := _side_of(path)  # used only when another game's save is at `path`
 	var parts := CradleMode.CampaignParts.stamp(d)
+	CradleMode.ProfileEcho.stamp(d)
 	if background:
 		# The profile is looked at here: the main thread may write it while the save thread runs.
 		var box: Array = [false, apart or taken(prof)]
@@ -835,6 +840,7 @@ func load_game() -> bool:
 	saw(path + ".tmp", tmp_md5)
 	var d: Dictionary = newer_tmp(path)
 	var damaged := false
+	var loose := {}  # reads, but its checksum is wrong: only when no copy is whole
 	if not d.is_empty():
 		# The save under its temp name is the newest whole one (see newer_tmp): finish its two
 		# renames now, as write_dict would have. A file still held open keeps its name for this run.
@@ -855,12 +861,19 @@ func load_game() -> bool:
 				break
 			d = {}
 			damaged = true
+			if loose.is_empty():
+				loose = _loose(path + ext)
 			# Out of the way, so no later save rotates over the good backup, or deletes an unreadable
 			# backup that may be partly recoverable. A half-written .tmp is left where it is.
 			if ext != ".tmp":
 				var kept := set_aside(path + ext, path)  # [O126] never over an older .broken
 				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path + ext, kept.get_file()])
-	if damaged:
+	if d.is_empty() and not loose.is_empty():
+		d = loose
+		write_dict(path, d)  # the damaged file itself is kept as .broken
+		damage_notice = tr("A save file was damaged, and there was no older copy. It was loaded as it is, so some of it may be wrong. The damaged file is kept.")
+		_notice_wait = NOTICE_DELAY
+	elif damaged:
 		damage_notice = tr("A save file was damaged and could not be opened. It is kept, and a new game has started.") if d.is_empty() \
 			else tr("A save file was damaged, so the save before it was loaded. The damaged file is kept.")
 		_notice_wait = NOTICE_DELAY
@@ -881,6 +894,11 @@ func load_game() -> bool:
 		if damage_notice == "":
 			damage_notice = tr("This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept.")
 			_notice_wait = NOTICE_DELAY
+	if CradleMode.recovered_notice != "":
+		if damage_notice == "":
+			damage_notice = CradleMode.recovered_notice
+			_notice_wait = NOTICE_DELAY
+		CradleMode.recovered_notice = ""
 	GameState.from_dict(migrate(d))
 	# [x007] A world file and its profile can be of different ages (.bak fallback, cloud copy):
 	# apply the other half of every settlement only one of them recorded. Before the shared Parts
@@ -991,7 +1009,7 @@ static func write_dict(path: String, d: Dictionary, guard: bool = false) -> bool
 	if GardenSaveJob.holds_shell(d):  # [x004] a garden left unbuilt: never write that file
 		push_error("Save still holds a garden placeholder, the last save is kept: %s" % path)
 		return false
-	var bytes: PackedByteArray = json_bytes(d)
+	var bytes: PackedByteArray = SaveSum.seal(json_bytes(d))
 	var f := FileAccess.open_compressed(tmp, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
 	if f == null:
 		push_error("Could not open save for writing: %s" % tmp)
@@ -1000,7 +1018,10 @@ static func write_dict(path: String, d: Dictionary, guard: bool = false) -> bool
 	f.close()
 	# The compressed file reaches the disk at close(), which reports nothing: read it back. A write
 	# that did not land whole (disk full) must never replace the save that is there.
-	var back := FileAccess.open_compressed(tmp, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
+	# The file's own length and end first: reading a cut file back can hand out the very bytes just
+	# written, still lying in freed memory (one cut write in four passed the comparison below).
+	var complete: bool = SteamCloud.complete_save(FileAccess.get_file_as_bytes(tmp))
+	var back := FileAccess.open_compressed(tmp, FileAccess.READ, FileAccess.COMPRESSION_ZSTD) if complete else null
 	if back == null or back.get_length() != bytes.size() or back.get_buffer(bytes.size()) != bytes:
 		push_error("Save did not reach the disk whole, the last save is kept: %s" % tmp)
 		back = null
@@ -1080,7 +1101,19 @@ static func _read_copy(path: String, world: bool) -> Dictionary:
 		if world:
 			mend(d)
 		return d
+	for ext: String in ["", ".tmp", BACKUP_EXT]:  # as load_game: no whole copy, but one that reads
+		var d := _loose(path + ext)
+		if not d.is_empty():
+			if world:
+				mend(d)
+			return d
 	return {}
+
+
+## A save that reads and has a save's shape, whatever its checksum says.
+static func _loose(path: String) -> Dictionary:
+	var d := read_dict(path, true) if FileAccess.file_exists(path) else {}
+	return d if well_formed(d) else {}
 
 
 ## A save whose last rename was refused (the slot file held open by a virus scanner or a sync
@@ -1110,14 +1143,22 @@ static func whole_file(path: String) -> bool:
 	return f.get_buffer(4).get_string_from_ascii() == "GCPF"
 
 
-static func read_dict(path: String) -> Dictionary:
+## {} when the file is cut, does not parse or does not fit its checksum (`any`: whatever the checksum says).
+static func read_dict(path: String, any: bool = false) -> Dictionary:
 	if not whole_file(path):
 		return {}
 	var f := FileAccess.open_compressed(path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
 	if f == null:
 		return {}
-	var parsed: Variant = JSON.parse_string(f.get_as_text())
-	return parsed if parsed is Dictionary else {}
+	var n := f.get_length()
+	var raw := f.get_buffer(n)
+	if raw.size() != n or (not any and SaveSum.broken(raw)):
+		return {}
+	var parsed: Variant = JSON.parse_string(raw.get_string_from_utf8())
+	if not parsed is Dictionary:
+		return {}
+	(parsed as Dictionary).erase(SaveSum.KEY)
+	return parsed
 
 
 ## What each top-level key of a save must be (JSON numbers come back as floats). A file that

@@ -1,0 +1,75 @@
+{
+  "_doc": "The boards of The midwinter hall (planet/planets/rime/tales/hall.gd; the signs: hall_board.gd), the far row first. way: the shortest way, [piece, direction] with the pieces in reading order and 0 right, 1 left, 2 near, 3 far; tests/test_rime_hall.gd proves it. A board is a course of the hall. notes: what lies on the crate after that board.",
+  "boards": [
+    {"rows": [
+      ".b...x",
+      "......",
+      "......",
+      "......"],
+     "way": [[0, 0]]},
+    {"rows": [
+      "#......",
+      "....#..",
+      "...x...",
+      "...#...",
+      "b......",
+      "......."],
+     "way": [[0, 3], [0, 0], [0, 2]]},
+    {"rows": [
+      ".#.....",
+      ".xx...b",
+      ".......",
+      ".......",
+      "...b...",
+      "..#...."],
+     "way": [[1, 1], [1, 2], [1, 0], [1, 3], [0, 1]]},
+    {"rows": [
+      ".......",
+      "...~xb.",
+      "....#..",
+      "...~x.b",
+      ".......",
+      "...#..."],
+     "way": [[1, 1], [1, 3], [1, 0], [0, 2], [0, 1], [0, 3]]},
+    {"rows": [
+      ".......",
+      "bo..xb.",
+      ".....x#",
+      "#......",
+      ".......",
+      "#.....b"],
+     "way": [[2, 1], [2, 3], [0, 0], [1, 3], [1, 1], [1, 2], [1, 0]]},
+    {"rows": [
+      "...l....",
+      "...l....",
+      "....~x#.",
+      "......L.",
+      "...#..L.",
+      "........",
+      "...#...b"],
+     "way": [[0, 2], [0, 0], [0, 2], [0, 0], [0, 3], [1, 1], [1, 3], [1, 0]]},
+    {"rows": [
+      ".......",
+      "..k....",
+      "b......",
+      "..~..b.",
+      "...xKx.",
+      "...#..#"],
+     "way": [[0, 2], [2, 1], [2, 2], [0, 0], [0, 2], [0, 1], [1, 0], [1, 2], [1, 1]]},
+    {"rows": [
+      "........#",
+      "....K....",
+      "#....LL..",
+      "....x#~..",
+      "ll..kb...",
+      ".........",
+      "........."],
+     "way": [[1, 3], [0, 0], [0, 3], [2, 1], [2, 3], [2, 0], [0, 2], [1, 2], [0, 0], [0, 3], [0, 1], [0, 2]]}
+  ],
+  "notes": [
+    {"after": 1, "title": "To whoever cuts next", "body": "Same size of block as every year. Do not trust the smooth side. It goes further than you think.\n\nIf one ends up in the wrong place, leave it a while. Somebody may need it there.\n\nMarit"},
+    {"after": 3, "title": "Supper list", "body": "Soup: Tomas\nBread: the winder house\nLamps: everyone brings one\nFiddle: Inger, three strings\nSpeeches: none, please"},
+    {"after": 6, "title": "The shuttle is early", "body": "They moved the shuttle to Thursday. We asked for two more days. They said the seats were paid for.\n\nThe roof was next. I left the keystone where it lay. It is a good one.\n\nTomas"}
+  ],
+  "guest_book": "Tomas Berg, Drill Camp. Made the soup.\nMarit, Derrick Nine. Cut the door.\nInger, the winder house. Three strings are enough.\nOle and Sanna, Thaw Springs. Slept in the hall. Cold. Would do it again.\n\nThis year's page is ruled and empty. If you got the hall up without us, please use it.\n\nLumi, Drill Camp. Finished the hall.\n\nAnd room for one more:\n______________________"
+}

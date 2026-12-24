@@ -159,7 +159,7 @@ func test_every_hall_has_the_old_tv_and_keeps_its_size() -> void:
 		assert_eq(where, 1, "%s: it has a plinth" % pid)
 		var wide: bool = pid in ["verdance", "anvil"]
 		assert_lte(longest, 8 if wide else 4)
-		assert_eq(Museum.size(pid), Vector2(MuseumHall.WIDTH if wide else MuseumHall.SMALL_WIDTH, MuseumHall.depth(4 if all_ else 2)), "%s: the hall is as large as before" % pid)
+		assert_eq(Museum.size(pid), Vector2(MuseumHall.WIDTH if wide else MuseumHall.SMALL_WIDTH, MuseumHall.depth(5 if all_ else 2)), "%s: the last hall has a row for what people left behind, the others are as large as before" % pid)
 
 
 func test_the_finds_of_a_planet_fill_its_own_hall() -> void:

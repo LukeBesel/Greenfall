@@ -143,7 +143,7 @@ asks for them and nothing waits on them. Verdance's five are in docs/STORY_VERDA
 |---|---|---|---|
 | Ochre | Spring Terraces | The river: a herd drinks at sunrise | The desert was a savanna |
 | Ochre | Bench Cut | First shift: lamps wind down the pit before dawn | The miners were proud, not villains |
-| Ochre | Truck Stop OH-7 | The last convoy leaves, OH-7 keeps its lights on | Who stayed behind |
+| Ochre | Truck Stop OH-7 | The last convoy leaves, OH-7 keeps its lights on, a small trail leads under the bumper | Who stayed behind (the lizard himself is never shown) |
 | Tidewell | Coral Reach | The reef awake: it lights itself at night | What lives under the plastic |
 | Tidewell | Old Ferry Dock | The evening ferry comes home | People lived gently with the sea |
 | Tidewell | North Quay | The gardeners plant mangroves, their boat waiting | They left something growing for whoever comes |

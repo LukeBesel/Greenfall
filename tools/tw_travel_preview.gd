@@ -109,6 +109,9 @@ func _stage(part: String, k: int) -> void:
 			_grove._state["done"].append("%d:0" % k)
 			_grove._count(k)
 		_grove._dress_boat()
+		if k > 0:  # the boat lies by the islet that was planted last
+			var by: Vector3 = _grove._moor_at(k - 1)
+			_run_.boat.moor(by, (_grove._moor_at(k) - by).slide(by.normalized()).normalized())
 		_to_step("tw_grove_load" if k < 0 else "tw_grove_%d" % (k + 1) if k < _grove.count() else "tw_grove_quay")
 		return
 	GameState.stats["tw_song_boat"] = 1

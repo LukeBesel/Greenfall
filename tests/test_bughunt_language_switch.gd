@@ -15,6 +15,7 @@ func before_each() -> void:
 func after_each() -> void:
 	DevHooks.args = _args
 	_pick(_was)
+	Settings.save_settings()  # closing the pause menu saved the language of the moment: the next run must not start in it
 
 
 func _pick(code: String) -> void:
@@ -39,7 +40,7 @@ func test_the_title_menu_follows_the_language_picked_in_settings() -> void:
 	while (title.get("_ui") == null or bool(title.get("building"))) and Time.get_ticks_msec() - t0 < 120000:
 		await get_tree().process_frame
 	var had: Array[String] = _texts(title.get("_menu_box"))
-	assert_has(had, "CONTINUE")
+	assert_has(had, "Continue")
 	for code: String in ["de", "fr", "ja", "en"]:
 		title.call("_open_settings")
 		await get_tree().process_frame
@@ -49,13 +50,13 @@ func test_the_title_menu_follows_the_language_picked_in_settings() -> void:
 		await get_tree().process_frame
 		var got: Array[String] = _texts(title.get("_menu_box"))
 		for word: String in ["Continue", "Profiles", "Settings", "Quit"]:
-			assert_has(got, tr(word).to_upper(), "%s in %s" % [word, code])
+			assert_has(got, tr(word), "%s in %s" % [word, code])
 		var line: String = str(((title.get("_continue") as Button).get_meta("sub_variants") as Array)[0])
 		assert_string_contains(line, tr("Nov"), "the Continue line's date in %s" % code)
 		assert_true((title.get("_main") as Control).visible, "the menu is back")
 		assert_eq((title.get("_fade") as ColorRect).color.a, 0.0, "without the fade from black")
 		var focus: Button = get_viewport().gui_get_focus_owner() as Button
-		assert_eq(focus.text if focus else "nothing", tr("Settings").to_upper(), "the focus is on Settings again")
+		assert_eq(focus.text if focus else "nothing", tr("Settings"), "the focus is on Settings again")
 	title.queue_free()
 	await get_tree().process_frame
 

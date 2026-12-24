@@ -15,6 +15,8 @@ extends Node3D
 ##   power lines  pylons march from Mirror Field and Bench Cut to the home depot; one in eight
 ##                has come down and its lines hang.
 ##   open desert  cairns, survey lines of stakes, a tripod, a lone wreck of a machine.
+##   the rest     what stands tall and what lies by the road: rock spires, arches, headframes,
+##                draglines, ore bins, scrub and fallen stone (OchreHinterWide, planned last).
 ## Everything is decided once, at setup, from the planet seed (the same world every load,
 ## nothing saved): a few thousand things filed by hex. Drawing: one MultiMesh per kind and look
 ## over the ring round Lumi (each kind to its own distance, OchreHinterProps.KINDS), refilled when
@@ -35,6 +37,8 @@ const HOME_PAD_M: float = 146.0   # OrbitPlanet.START_SITE_M + a margin: roads a
 const HUB_PAD_M: float = 88.0     # OrbitPlanet.HUB_SITE_M + a margin
 const PROP_CLEAR_M: float = 34.0  # props keep this much further off a pad than the road's end
 const ROAD_W: float = 5.6
+const DRAW_W: float = 7.0         # as drawn: the last bit on each side thins out into the sand
+const VERGE_M: float = 1.0                       # beside a road, bare of trees and planting
 const SEG_M: float = 4.0
 const MIN_GAP_M: float = 2.6
 const WATER: int = 5
@@ -110,6 +114,8 @@ var _cost := FastNoiseLite.new()
 var _field: SphereField            # the junk field, for _wreck_clear
 var _wreck_discs: Array = []       # our discs in its pile_clear just now
 var _lod2 := PackedFloat32Array()  # per kind: its far-mesh distance, squared
+var _see2 := PackedFloat32Array()  # per kind: how far it is drawn, squared
+var _still := PackedByteArray()    # per kind: 1 when it looks the same ruined and tidy (rock)
 
 
 ## The junk keep-out of a planet with no start-yard one: only this land's footprints. Whoever
@@ -163,7 +169,8 @@ func setup(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p
 	_body.name = "Colliders"
 	add_child(_body)
 	_warm = PackedStringArray(["marker", "shack_a", "tank", "pylon", "wire", "stores", "cairn", "stake", "sign", "fence", "shack_b", "shed",
-		"pylon~", "shack_a~", "tank~", "marker~", "stores~", "cairn~", "sign~", "fence~", "shack_b~", "shed~"])  # "~": the kind's far mesh
+		"pylon~", "shack_a~", "tank~", "marker~", "stores~", "cairn~", "sign~", "fence~", "shack_b~", "shed~",
+		"scrub_a", "scrub_b", "stones", "rocks_a", "rocks_b", "spire_a~", "spire_b~", "butte~", "spire_c~", "spire_a", "spire_b", "butte"])  # "~": the kind's far mesh
 	_hidden = DevHooks.has("ochre-land-hide")
 	if DevHooks.has("ochre-land-sync") or DevHooks.has("ochre-land-goto") or DevHooks.has("ochre-land-tour"):
 		_budget = 1 << 30
@@ -186,6 +193,7 @@ func _plan() -> void:
 	_plan_power()
 	_plan_stops()
 	_plan_scatter()
+	OchreHinterWide.plan(self)
 	stats["roads"] = roads.size()
 	stats["road_m"] = int(_seg_a.size() * SEG_M)
 	stats["items"] = _kr.size()
@@ -623,7 +631,7 @@ func _fits(kind: String, xf: Transform3D, road_gap: float = 1.2) -> bool:
 		hi = maxf(hi, h)
 	if hi - lo > 0.35 + maxf(size.x, size.y) * 0.16:
 		return false
-	var reach: int = 2 if maxf(size.x, size.y) > 8.0 else 1
+	var reach: int = 2 if maxf(size.x, size.y) > 5.5 else 1
 	var hx: float = size.x * 0.5 + ROAD_W * 0.5 + road_gap
 	var hz: float = size.y * 0.5 + ROAD_W * 0.5 + road_gap
 	for o: int in grid.cells_around(c, reach):
@@ -828,8 +836,8 @@ func _turn(p: Vector3, side: Vector3, salt: int, k: int, amt: float) -> Vector3:
 
 
 func _machine(at: Vector3, along: Vector3, side: Vector3, salt: int, by_road: bool) -> void:
-	var kinds: Array[String] = ["dozer_blade", "ore_cart", "pipe_stack", "tyre", "dozer_blade", "pipe_stack"]
-	var kind: String = kinds[int(_hash01(salt, 90) * 5.99)]
+	var kinds: Array[String] = ["dozer_blade", "ore_cart", "pipe_stack", "tyre", "bucket", "dump_body", "boiler"]
+	var kind: String = kinds[int(_hash01(salt, 90) * 6.99)]
 	var front: Vector3 = along.rotated(at, (_hash01(salt, 91) - 0.5) * (0.9 if by_road else TAU))
 	if _try(kind, _frame(at, front), salt) < 0:
 		return
@@ -1076,6 +1084,7 @@ func _process(delta: float) -> void:
 	if not _late_done:
 		_late_done = true
 		_emit_late(pos)
+		_bar_plants()
 	if _phase > 0:
 		var h: int = Hitch.t()
 		_fill_step()
@@ -1115,6 +1124,45 @@ func _emit_late(pos: Vector3) -> void:
 		keep_out_late.emit(late)
 
 
+## Trees, grass and planting keep off the roads: CellVerdure asks each of its _own_ground, the garden its
+## keep_off. Cells that chose their plants before the roads were known choose again.
+func _bar_plants() -> void:
+	var host: Node = get_parent()
+	while host != null and not host.has_node("CellVerdure"):
+		host = host.get_parent()
+	if host == null:
+		return
+	var garden: Garden = host.get("garden") as Garden
+	if garden != null:
+		garden.keep_off = func(p: Vector3) -> bool: return on_road(p)
+	var wild := host.get_node("CellVerdure") as CellVerdure
+	if wild._own_ground.has(self):
+		return
+	wild._own_ground.append(self)
+	for c: int in wild._cache.keys():
+		if Array(grid.cells_around(c, 1)).any(func(o: int) -> bool: return _pts_by_cell.has(o)):
+			wild._cache.erase(c)
+			wild._release(c)
+			wild._todo[c] = true
+
+
+func grows_at(p: Vector3) -> bool:
+	return not on_road(p)
+
+
+## Whether p (world) lies on a road or on its verge, where a trunk would still lean into the lane.
+func on_road(p: Vector3) -> bool:
+	var dir: Vector3 = p.normalized()
+	var c: int = grid.cell_at(dir)
+	# The road's points stand SEG_M apart: a disc round each covers the lane between two.
+	var reach: float = Vector2(ROAD_W * 0.5 + VERGE_M, SEG_M * 0.5).length() / terrain.R
+	for o: int in grid.cells_around(c, 1):
+		for q: Vector3 in _pts_by_cell.get(o, PackedVector3Array()):
+			if q.distance_squared_to(dir) < reach * reach:
+				return true
+	return false
+
+
 ## A fill in steps, each a frame: which road strips are new (1: fit them to the ground, a few a
 ## frame), which things are in sight and which meshes they need (2: make one a frame), then the
 ## MultiMeshes (3).
@@ -1151,7 +1199,7 @@ func _fill_step() -> void:
 			if not _mm.has(key):
 				@warning_ignore("integer_division")
 				_mmi((key % FAR_KEY) / 2, key % 2 == 1, key >= FAR_KEY)
-				if _budget == BUDGET_US:
+				if Time.get_ticks_usec() - t0 > _budget:  # cheap ones share a frame
 					return
 		_phase = 3
 		return
@@ -1182,7 +1230,7 @@ func _strip(s: int) -> Transform3D:
 	# The middle of a planar strip can dip under a ridge between its four samples: sit on the
 	# highest of them, plus a hand's width (two neighbours on slightly different levels).
 	var lift: float = 0.07 + 0.012 * (s % 2) + maxf(0.0, ((l + r) * 0.5 - (a + b) * 0.5).dot(mid))
-	return Transform3D(Basis(x * ROAD_W, y, along * (len_m + 0.12)), a + mid * lift - along * 0.06)
+	return Transform3D(Basis(x * DRAW_W, y, along * (len_m + 0.12)), a + mid * lift - along * 0.06)
 
 
 ## The ground as it is drawn near Lumi (SphereChunkJob LOD 0: each hex a fan of 24 triangles
@@ -1223,7 +1271,7 @@ func _mmi(kind: int, tidy: bool, far: bool = false) -> MultiMeshInstance3D:
 	var mi := MultiMeshInstance3D.new()
 	mi.name = name_ + ("_tidy" if tidy else "_ruined") + ("_far" if far else "")
 	mi.multimesh = mm
-	var small: bool = far or name_ in ["marker", "stake", "wire", "wire_down", "boots"]  # a far thing's shadow is past the shadow distance anyway
+	var small: bool = far or name_ in ["marker", "stake", "wire", "wire_down", "boots", "scrub_a", "scrub_b", "stones"]  # a far thing's shadow is past the shadow distance anyway
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if small else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	mi.set_meta("no_collide", true)
 	add_child(mi)
@@ -1252,7 +1300,7 @@ func _road_mmi() -> MultiMeshInstance3D:
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://planet/planets/ochre/ochre_haul_road.gdshader")
 	mat.set_shader_parameter("bed_tex", AssetLib.tex("red_laterite_soil_stones", "diff"))
-	mat.set_shader_parameter("half_width", ROAD_W * 0.5)
+	mat.set_shader_parameter("half_width", DRAW_W * 0.5)
 	m.surface_set_material(0, mat)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -1290,21 +1338,27 @@ func _gather(pos: Vector3) -> void:
 		for k: int in _kinds.size():
 			var lod: float = OchreHinterProps.lod_m(_kinds[k])
 			_lod2.append(lod * lod)
+		for k: int in _kinds.size():
+			var see: float = float(OchreHinterProps.KINDS[_kinds[k]][3]) if k < _kinds.size() - 2 else 760.0
+			_see2.append(see * see)
+			_still.append(1 if _kinds[k] in OchreHinterProps.STILL else 0)
 	var lod2: PackedFloat32Array = _lod2
+	var see2: PackedFloat32Array = _see2
 	for ch: int in _chunks:
 		var ids: Variant = _by_chunk.get(ch)
 		if ids == null:
 			continue
 		for id: int in ids:
-			var tidy: bool = _item_tidy(id)
+			var want: int = _kt[id]
+			var d2: float = _xt[id].origin.distance_squared_to(pos)
+			if d2 > see2[want] and want == _kr[id]:  # out of sight whichever way it looks
+				continue
+			var tidy: bool = _still[want] == 0 and _item_tidy(id)
 			_tidy[id] = 1 if tidy else 0
-			var kind: int = _kt[id] if tidy else _kr[id]
-			if kind < 0:
+			var kind: int = want if tidy else _kr[id]
+			if kind < 0 or d2 > see2[kind]:
 				continue
 			var xf: Transform3D = _xt[id] if tidy else _xr[id]
-			var far: float = float(OchreHinterProps.KINDS[_kinds[kind]][3]) if kind < _kinds.size() - 2 else 760.0
-			if xf.origin.distance_squared_to(pos) > far * far:
-				continue
 			var key: int = kind * 2 + (1 if tidy else 0)
 			if not no_far and kind < lod2.size() and xf.origin.distance_squared_to(eye) > lod2[kind]:
 				key += FAR_KEY
@@ -1356,12 +1410,15 @@ func _apply(pos: Vector3) -> void:
 
 ## Whether anything within 260 m of Lumi has changed its look since the last fill.
 func _tidy_changed(pos: Vector3) -> bool:
+	var see2: PackedFloat32Array = _see2
+	if see2.is_empty():
+		return false
 	for ch: int in grid.chunks_within(pos.normalized(), 260.0):
 		var ids: Variant = _by_chunk.get(ch)
 		if ids == null:
 			continue
 		for id: int in ids:
-			if (_tidy[id] == 1) != _item_tidy(id):
+			if _still[_kt[id]] == 0 and _xt[id].origin.distance_squared_to(pos) < see2[_kt[id]] and (_tidy[id] == 1) != _item_tidy(id):
 				return true
 	return false
 

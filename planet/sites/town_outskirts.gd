@@ -66,6 +66,36 @@ class StreetTile:
 var _repair_tiles: Array[StreetTile] = []
 
 
+## A tall plinth is a basement, not a blank block of concrete: a stone course under the ground floor,
+## buttresses, and barred openings between them where there is height for one.
+static func _plinth_trim(g: BuildingDetail.Geo, r: Rect2, lo: float, top: float) -> void:
+	var c: Vector2 = r.get_center()
+	g.mat(BuildingDetail.K_COPING, BuildingDetail.COPING.darkened(0.2))
+	g.abox(Vector3(r.position.x - 0.1, top - 0.34, r.position.y - 0.1), Vector3(r.size.x + 0.2, 0.26, r.size.y + 0.2))
+	for side: Vector2 in [Vector2(0, 1), Vector2(0, -1), Vector2(1, 0), Vector2(-1, 0)]:
+		var out := Vector3(side.x, 0, side.y)
+		var b := Basis(Vector3.UP.cross(out), Vector3.UP, out)
+		var wide: float = r.size.x if side.x == 0.0 else r.size.y
+		var mid := Vector3(c.x, 0, c.y) + out * (r.size.y if side.x == 0.0 else r.size.x) * 0.5
+		var n: int = maxi(1, int(round(wide / 3.6)))
+		var foot: float = lo - 0.8
+		for k: int in n + 1:
+			var x: float = (float(k) / n - 0.5) * (wide - 0.5)
+			g.mat(BuildingDetail.K_PLAIN, Color(0.47, 0.45, 0.42), BuildingDetail.T_CONCRETE)
+			g.box(Transform3D(b, mid + b.x * x + Vector3(0, (foot + top - 0.34) * 0.5, 0) + out * 0.06), Vector3(0.5, top - 0.34 - foot, 0.18))
+			if k == n or top - lo < 1.9:
+				continue
+			var at: Vector3 = mid + b.x * (x + (wide - 0.5) * 0.5 / n) + Vector3(0, top - 1.0, 0)
+			g.mat(BuildingDetail.K_DARK, Color(0.035, 0.034, 0.033))
+			g.box(Transform3D(b, at), Vector3(1.1, 0.62, 0.03), -1, true)
+			g.mat(BuildingDetail.K_COPING, BuildingDetail.COPING.darkened(0.3))
+			g.box(Transform3D(b, at + Vector3(0, 0.39, 0)), Vector3(1.4, 0.16, 0.12), -1, true)
+			g.box(Transform3D(b, at - Vector3(0, 0.36, 0)), Vector3(1.4, 0.1, 0.16), -1, true)
+			g.mat(BuildingDetail.K_METAL, Color(0.2, 0.19, 0.18), 0, BuildingDetail.F_RUST)
+			for i: int in 5:
+				g.box(Transform3D(b, at + b.x * (i - 2) * 0.2 + out * 0.03), Vector3(0.03, 0.62, 0.03))
+
+
 ## Share at most 16 masks across all towns. An instance uniform on the
 ## city shader reserves global shader storage even for ordinary buildings.
 static func material(mask: int = 0) -> ShaderMaterial:
@@ -538,6 +568,8 @@ func _build_tile(tk: Vector2i, blds: Array, cleared: Dictionary) -> void:
 		var ptop: float = base + 0.05 + BuildingDetail.TRIM_STEP * float(placed % 8)
 		var pout: float = 0.3 + BuildingDetail.TRIM_STEP * float(placed % 8)
 		body.abox(Vector3(lr.position.x - pout, lo - 1.2, lr.position.y - pout), Vector3(lr.size.x + pout * 2.0, ptop - lo + 1.2, lr.size.y + pout * 2.0))
+		if not house and ptop - lo > 1.3:
+			_plinth_trim(body, lr.grow(pout), lo, ptop)
 		var cs := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		box.size = Vector3(lr.size.x + 0.6, top - lo + 1.2, lr.size.y + 0.6)

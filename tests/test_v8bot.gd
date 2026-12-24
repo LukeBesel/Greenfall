@@ -511,7 +511,7 @@ func test_shift_drag_still_paints_and_a_plain_pan_keeps_existing_work() -> void:
 	_mouse_edge(cmd, motion.position, MOUSE_BUTTON_LEFT, false)
 	assert_eq(crew.zone_for("clean", 100).size(), 1)
 	assert_true(crew.zone_for("clean", 100).has(fixture[2]))
-	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Shift-click")
+	assert_string_contains(CommandOverlay.hint_lines(cmd, true)[1], "Right-click")
 	cmd._unhandled_input(mouse)
 	assert_eq(cmd._paint, -1)
 	_mouse_edge(cmd, center, MOUSE_BUTTON_LEFT, false)
@@ -749,7 +749,8 @@ func test_command_hints_follow_pad_family_and_live_dispatch_binding() -> void:
 	cmd.using_pad = false
 	var key := Settings._key(KEY_I)
 	Settings.set_binding("lens_view", key)
-	assert_string_contains(CommandOverlay.hint_lines(cmd)[2], Settings.event_label(key) + " / ")
+	assert_eq(Settings.event_label(SphereCommand.dispatch_binding(false)), Settings.event_label(key))
+	assert_false(" ".join(CommandOverlay.hint_lines(cmd)).contains(Settings.event_label(key) + " "), "only the few shown keys are ever named")
 	Settings.set_binding("lens_view", Settings._key(KEY_MINUS))
 	assert_null(SphereCommand.dispatch_binding(false), "the robot count still owns minus")
 	Settings._set_events("lens_view", original)
