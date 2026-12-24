@@ -10,7 +10,9 @@ extends Node
 ##      profile and starts the game there);
 ##   5. with the active profile empty CONTINUE plays the one played last; the Profiles page switches; New profile on the Profiles page starts in
 ##      that free slot;
-##   6. PLAY on a first launch loads the game.
+##   6. PLAY on a first launch loads the game;
+##   7. the opening film begins with its song (its hits belong to the title, the dome and the impact)
+##      and nobody talks over it.
 ## `godot --headless --path . -- --menu --title-walk --save-dir=NAME`: [title-walk] lines, exit 1 on
 ## a failure. --title-walk-shots=/abs/dir (rendered) saves a frame of each state. In tools/check_exit.sh.
 
@@ -142,6 +144,10 @@ func _run() -> void:
 	CradleMode.reload_for_profile()
 	m = await _title()
 	_check(_names(m)[0] == "Play", "all profiles deleted: PLAY again")
+	if DisplayServer.get_name() == "headless":
+		DevHooks.args["intro"] = "1"  # the film plays without a screen too
+	else:
+		DevHooks.args.clear()  # as a player starts it
 	await _click(m.get("_play") as Button)
 	await _name_and_start(m)
 	_check(bool(m.get("_leaving")), "PLAY starts")
@@ -153,6 +159,27 @@ func _run() -> void:
 			break
 		await _wait(0.1)
 	_check(loaded and SaveManager.profile_slot == 1, "the game loads in profile 1")
+
+	# 7. The film and its song, as a player hears them: --fresh --intro begins without the title before it.
+	var film: Intro = null
+	for k: int in 1200:
+		var game: Node = get_tree().current_scene
+		film = game.get("intro") as Intro if game != null else null
+		if film != null and film.running:
+			break
+		await _wait(0.1)
+	_check(film != null and film.running, "the opening film runs")
+	var at: float = -1.0
+	var said: Dictionary = {}  # everything on the bar until the film's own first line has gone
+	while film != null and film.running and film._t < 12.0:
+		if at < 0.0 and Tunes.has_moment(Tunes.now_playing(), "intro"):
+			at = film._t
+		if is_instance_valid(Subtitles.current) and not Subtitles.current._cur.is_empty():
+			said[str(Subtitles.current._cur["text"])] = true
+		await get_tree().process_frame
+	_check(at >= 0.0 and at < 0.5, "its song starts with it (at %.1f s of the film, -1: not in the first 12)" % at)
+	var own: String = str(Intro.lines()["first"][0])
+	_check(said.size() > 0 and said.keys().all(func(t: String) -> bool: return t in own), "only the film's own line is on the bar (%s)" % [said.keys()])
 	print("[title-walk] %s" % ("PASS" if _fails.is_empty() else "FAIL: " + "; ".join(_fails)))
 	get_tree().quit(0 if _fails.is_empty() else 1)
 

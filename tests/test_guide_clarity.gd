@@ -196,6 +196,54 @@ func test_a_game_closed_during_the_first_brief_hears_it_after_continue() -> void
 	GameState.world = old_world
 
 
+## A world that is still loading, as behind the loading screen.
+class LoadingWorld extends World:
+	var building := true
+	var intro: Intro
+
+
+class NewGameFilm extends Intro:
+	var coming := true
+	func should_play() -> bool:
+		return coming
+	func busy() -> bool:
+		return false
+
+
+class LoadingCard extends Objectives:
+	var briefs: Array[int] = []
+	func _ready() -> void:
+		set_process(false)
+	func _brief_after(_delay: float, heard := 0) -> void:
+		briefs.append(heard)
+
+
+## New Game from the title: WREN briefed the player while the world was loading, talked over the
+## opening film's title and kept the film's song waiting for 45 s.
+func test_wrens_brief_waits_for_a_film_that_is_made_after_the_card() -> void:
+	for coming: bool in [true, false]:
+		var w := LoadingWorld.new()
+		add_child_autofree(w)
+		var card := LoadingCard.new()
+		card.world = w
+		card.brief_lines = Intro.brief_lines()
+		w.add_child(card)
+		card._brief_when_built()
+		await wait_process_frames(4)
+		assert_eq(card.briefs, [] as Array[int], "nothing while the world loads")
+		w.intro = autofree(NewGameFilm.new())
+		(w.intro as NewGameFilm).coming = coming
+		w.building = false
+		await wait_process_frames(3)
+		if coming:
+			assert_eq(card.briefs, [] as Array[int], "nothing while the film plays")
+			w.intro.brief_spoken = 1
+			w.intro.finished.emit()
+			assert_eq(card.briefs, [1] as Array[int], "after the film, only the line it did not say")
+		else:
+			assert_eq(card.briefs, [0] as Array[int], "no film: the whole brief once the world stands")
+
+
 # --- A1: the tower is one ordered sequence -----------------------------------------------------------
 
 func test_tower_moment_is_wake_then_brief_then_the_step_line() -> void:

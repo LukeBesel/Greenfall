@@ -105,11 +105,7 @@ func _ready() -> void:
 		revealed = true
 		_catch_up()
 	else:
-		var intro: Variant = world.get("intro") if world else null
-		if intro is Intro and (intro as Intro).should_play():
-			(intro as Intro).finished.connect(_after_intro.bind(intro))
-		else:
-			_brief_after(2.0)
+		_brief_when_built()
 
 
 ## [planet-guide] A planet with its own route (data/planets/<id>/route.json) saves the route's step
@@ -285,6 +281,22 @@ func _catch_up() -> void:
 	# the return route before an unfinished starter sale takes its place.
 	if step >= chain.size() and Homeward.drive() >= 5 and (Homeward.current_planet() == 0 or Goals.can_revisit(Homeward.current_planet())):
 		_refresh_route()
+
+
+## The brief waits for the end of the opening film. The world makes this card before its Intro
+## (scenes/slice_orbit.gd), so whether a film is coming is only known once the world is built: asked
+## in _ready, WREN briefed the player during loading and talked over the film's title.
+func _brief_when_built() -> void:
+	if not is_inside_tree():
+		return
+	await get_tree().process_frame
+	while is_inside_tree() and world != null and world.get("building") == true:
+		await get_tree().process_frame
+	var intro: Intro = (world.get("intro") if world else null) as Intro
+	if intro != null and (intro.busy() or intro.should_play()):
+		intro.finished.connect(_after_intro.bind(intro))
+	else:
+		_brief_after(2.0)
 
 
 func _after_intro(intro: Intro) -> void:
