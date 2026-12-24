@@ -1513,6 +1513,9 @@ func overlay_open() -> bool:
 
 
 func _pause() -> void:
+	var juno: JunoHub = JunoHub.of(w)
+	if juno != null:
+		juno.close()  # the Robots page stops nothing, so Start gets here: her tabs lay over the menu and still took the triggers
 	(w.get("pause_menu") as PauseMenu).open_menu()
 	set_input(false)
 
