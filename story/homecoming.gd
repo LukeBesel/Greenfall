@@ -669,10 +669,10 @@ func _shelf() -> bool:
 ## smudge. `matt`: nor does any other (the things on the sill are small by then and miss nothing).
 func _calm_glass(matt: bool = false) -> void:
 	var root: Node3D = _c.stage.root_of("vault")
-	(root.get_node("Glass") as VisualInstance3D).layers = GLASS_LAYER
+	LiveLayers.put(root.get_node("Glass") as VisualInstance3D, GLASS_LAYER)
 	for l: OmniLight3D in root.find_children("*", "OmniLight3D", true, false):
 		if l.light_color.b > l.light_color.r * 2.0:
-			l.light_cull_mask &= ~GLASS_LAYER
+			LiveLayers.shine_on(l, l.light_cull_mask & ~GLASS_LAYER)
 		if matt:
 			l.light_specular = 0.0
 
