@@ -352,12 +352,19 @@ func test_sold_bales_are_not_a_loss() -> void:
 	var robot := {"name": "Ratchet-44", "type": "haulbug", "role": "haul", "tier": 0, "hub": 9, "dir": [0.7, 0.1, -0.7],
 		"heading": [0.0, -1.0, 0.0], "log": {"bales": 0, "cells": 0, "hauled": 68, "junk": 0.0, "planted": 0, "watered": 0,
 		"dumps": 0, "idle_s": 0.0, "refills": 0, "stall_s": 8.0, "unstuck": 1}, "efficiency": 0.0, "hopper": 0.0, "unit_rate": 0.0, "carry": bales.duplicate(true)}
+	robot["manual_raw"] = {}  # Lumi's own bales on his back: they go with the load
+	robot["manual_info"] = {}
+	for i: int in 40:
+		robot["manual_raw"][str(i)] = 80.0
+		robot["manual_info"][str(i)] = {"kind": "car", "units": 12.0, "color": "8a4b2c", "parts": ["door", "wheel", "glass"]}
 	GameState.orbit = {"planet_id": "verdance", "robots": {"robots": [robot], "bales": bales}}
 	for i: int in 2:  # the first run of this build, then one like any other
 		assert_true(SaveManager.save_game(false))
 		assert_true(SaveManager.load_game())
 	GameState.orbit["robots"]["bales"] = []
 	GameState.orbit["robots"]["robots"][0]["carry"] = []
+	GameState.orbit["robots"]["robots"][0].erase("manual_raw")
+	GameState.orbit["robots"]["robots"][0].erase("manual_info")
 	assert_true(SaveManager.save_game(false))
 	assert_false(SaveManager._half_built, "no older copy is loaded")
 	assert_eq(SaveManager.damage_notice, "")

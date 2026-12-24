@@ -163,12 +163,13 @@ static func weights(d: Dictionary) -> Dictionary:
 	return out
 
 
-## A robot as saved, without its load.
+## A robot as saved, without its load. "manual_*": what Lumi's own bales among it are worth and hold.
 static func _unloaded(robot: Variant) -> Variant:
 	if not robot is Dictionary:
 		return robot
 	var bare: Dictionary = (robot as Dictionary).duplicate()
-	bare.erase("carry")
+	for load_key: String in ["carry", "manual_raw", "manual_info"]:
+		bare.erase(load_key)
 	return bare
 
 
