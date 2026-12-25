@@ -176,7 +176,7 @@ def _skin(b, c):
 	dist = lambda t: f.tag_d(p, t) if t in tags else np.full(m, 1.0)
 	hc, hr = np.array((0, *b["head"][0])), np.array(b["head"][1])
 	parts = f.part_d(p)
-	head = sstep(-0.3, 0.5, (parts[S.BODY] - parts[S.HEAD]) / (hr[0] * 0.8))
+	head = sstep(-0.3, 0.5, (parts[S.BODY] - parts[S.HEAD]) / (hr[0] * 0.8)) * sstep(0.6, 0.15, parts[S.HEAD] / hr[0])
 	hq = (p - hc) / hr          # in head radii: x out, y up, z back
 	M = {"p": p, "n": n, "ax": ax, "y": y, "z": z, "u": u, "ang": ang, "up": n[:, 1], "head": head, "hq": np.stack([np.abs(hq[:, 0]), hq[:, 1], hq[:, 2]], -1),
 		"ns": lambda s, k=1: fbm(p, s, k), "eye": lambda r0, r1: near(p, b["eye"]["at"], b["eye"]["r"] * r0, b["eye"]["r"] * r1)}

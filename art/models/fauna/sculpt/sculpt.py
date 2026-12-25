@@ -520,6 +520,7 @@ def _weights(field, p, spec):
 	give = np.zeros(len(p))
 	knee = np.zeros(len(p))
 	best = np.zeros(len(p))
+	near = np.full(len(p), 1e9)
 	for q, j in joints.items():
 		if q not in ds:
 			continue
@@ -527,7 +528,8 @@ def _weights(field, p, spec):
 		w = sstep(-0.15, 1.0, (body - ds[q]) / r)
 		if len(j) > 3 and j[3] is not None:  # nothing on the body's side of this plane turns: (point, direction)
 			w = w * sstep(0.0, 1.0, ((p - v3(*j[3][0])) @ norm(v3(*j[3][1]))) / r)
-		on = w > best
+		on = (w > best) | ((w > 0) & (w == best) & (ds[q] < near))   # a wing beside the head is not the head's
+		near = np.where(on, ds[q], near)
 		best = np.where(on, w, best)
 		part[on] = q
 		if j[2] is not None:
