@@ -48,10 +48,14 @@ missing or broken: get it again.
 1. Right-click the zip and choose **Extract All**. Do not start the game from inside the zip.
 2. Keep `Greenfall.pck` beside `Greenfall.exe` and open `Greenfall.exe`.
 3. Windows may show **Windows protected your PC**. Choose **More info**, then **Run anyway**.
+4. Wait for the title. On our test laptop (16 GB of memory, no graphics card of its own) the first start took 35 to 41
+   seconds, later ones 33 to 35. A new game or **Continue** took another 16 to 50. The loading picture can stand still for
+   some seconds in between; on a computer that has never run the game it may be longer.
 
 ## Saves and logs
 
-The game saves every minute and when you quit. Quit before you copy a save.
+The game saves every minute and when you quit. Quit before you copy a save, and before you shut the computer down:
+when Windows shuts down with the game open, the game does not save, and up to the last minute is lost.
 
 | | Folder |
 |---|---|
@@ -78,7 +82,7 @@ Windows:  Greenfall.exe --rendering-driver opengl3 -- --no-intro --quality=0
 
 ## Making the builds
 
-You need Godot 4.7.2 and its export templates, 10 GB of free space, and an output folder that does not
+On the Windows test laptop it takes 13 to 18 minutes. You need Godot 4.7.2 and its export templates, 10 GB of free space, and an output folder that does not
 sync to a cloud. The last commit is built; work that is not committed stays out.
 
 ```

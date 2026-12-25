@@ -36,11 +36,11 @@ These [before](progress/wend_breaker_before.png) and [after](progress/wend_break
 
 ## Verification
 
-December 13. On a 3× input walk WREN could start while the loader still covered the city. The radio now keeps that reading time until the fade finishes. With the same accelerator, the first message followed the loader, the busiest 30 seconds held three messages, the guide recorded zero faults and the walk crossed both ways. The walk waits for the load and checks the actual field prompt before interacting. It stages the Workshop chapter, bank counts and Parts. The [earned route](PACING.md#from-the-second-scoopie-to-the-windpump) is a separate run.
+December 13. On a 3× input walk WREN could start while the loader still covered the city. The radio now keeps that reading time until the fade finishes. With the same accelerator, the first message followed the loader, the busiest 30 seconds held three messages, the guide recorded zero faults and the walk crossed both ways. The walk waits for the load and checks the actual field prompt before interacting. It stages the Workshop chapter, bank counts and Parts. The [earned route](archive/PACING_2026-12-13.md#from-the-second-scoopie-to-the-windpump) is a separate run.
 
 - Run `tests/test_street_shading.gd` for the moving road, fixed approaches, lamps, controls, reduced motion and restored span.
 - Run `tests/test_bellford.gd` for the river geometry and repeatable survey.
 - Run `tests/test_bellford_crew.gd` for bot travel in both directions, midspan reload, the guide at both exits and junk placement before and after a save.
 - Run `--fresh --orbit --no-intro --walk-bellford` for an input check of the broken crossing, early refusal, paid repair, return walk and save flags. This stages the clean counts and tests a failed payment at 24 Parts before a successful payment at exactly 25.
-- For the earned route, follow the two full input runs in [PACING.md](PACING.md). The Garden Row continuation spends actual earnings and logs each bank's progress and longest gap between clears.
+- For the earned route, follow the two full input runs in the [older pacing runs](archive/PACING_2026-12-13.md). The Garden Row continuation spends actual earnings and logs each bank's progress and longest gap between clears.
 - `--bellford-report` prints survey counts. `--bellford-fix` opens the bridge. `--bellford-at=bridge|east|west` sets the starting point. `--bellford-view=side|high|deck|east` selects a fixed camera. `--bellford-clip` records the repair and crossing with `--write-movie`.

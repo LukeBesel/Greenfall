@@ -29,7 +29,7 @@ receipt, carried resources and the free return to the original crew.
 ## Reproduce
 
 Use Godot 4.7.2 from the imported project root. Follow the [earned route
-checks](../PACING.md#earned-route-checks) through the Stack Works wake and
+checks](../archive/PACING_2026-12-13.md#earned-route-checks) through the Stack Works wake and
 keep the same `opening_save` value. Stop before the drive walk. For a shorter
 replay, set `FIRST_ORBIT_PROFILE` to a complete profile directory copied at
 the `[earned-drive] checkpoint funded` or `mk_v` line. It must contain the

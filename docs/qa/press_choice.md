@@ -4,7 +4,7 @@ The first press should feel worth learning. Later the player can spend that time
 
 ## First press
 
-These checks used separate fresh saves on Verdance. The scripted player skipped the intro, took Chest Size first, used the normal controls at 1× and waited 220 ms after noticing a visible cue. These are fast input checks. The [human pace estimate](../PACING.md#estimated-active-minutes-to-leave-verdance) includes learning and exploring.
+These checks used separate fresh saves on Verdance. The scripted player skipped the intro, took Chest Size first, used the normal controls at 1× and waited 220 ms after noticing a visible cue. These are fast input checks. The [human pace estimate](../archive/PACING_2026-12-13.md#estimated-active-minutes-to-leave-verdance) includes learning and exploring.
 
 | Check | Sales to Juno | Juno | First hire | Perfect / presses | Cues answered in band |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -56,7 +56,7 @@ Use `--walk-opening --walk-opening-direct --walk-opening-rhythm --time-scale=1` 
 
 ## At Stack Works
 
-The [older route](../PACING.md#normal-speed-input-walk--december-1112-central) needed 405 presses from the last wake to the launch threshold. To test the alternative, the 1× continuation started on a copy of the independent 218 route at 612 of 8,726 blocks, 1,760,806 cubes and 2,965 Parts. The earlier section of that route ran at 4×. Lumi had Chest Size VI, the Baler, Salvage Logic and Scoop Beam.
+The [older route](../archive/PACING_2026-12-13.md#normal-speed-input-walk--december-1112-central) needed 405 presses from the last wake to the launch threshold. To test the alternative, the 1× continuation started on a copy of the independent 218 route at 612 of 8,726 blocks, 1,760,806 cubes and 2,965 Parts. The earlier section of that route ran at 4×. Lumi had Chest Size VI, the Baler, Salvage Logic and Scoop Beam.
 
 | Workbench selection | Cubes paid | Parts paid | Base research time |
 | --- | ---: | ---: | ---: |

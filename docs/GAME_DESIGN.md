@@ -2,6 +2,10 @@
 
 Use [the December 11 plan](LUCAS_PLAN.md) and its later revisions for the active design. Lumi restores a trashed river city, builds crews, repairs the rocket and earns the trip home across five worlds. Natural recovery replaces planting. The text below preserves the original design for reference.
 
+**What is different in the game today:** the robot is called Lumi, not Patch. The planets are round globes, five of them, and all are open. Clean ground
+turns green by itself: no planting, watering, seeds or Life Points. There are two currencies, Cubes and Parts. The Ledger, Haggle's stall,
+the Allocation Board and digging are gone; robots are sent from Juno's map (J, Robots). Why: [DECISIONS.md](DECISIONS.md) and [OWNER_FEEDBACK.md](OWNER_FEEDBACK.md).
+
 ## 1. The game
 - A small, old, rusty cleanup robot named Patch (serial P-47CH) wakes up on a polluted, Earth-like planet. It cleans trash by hand, builds helper robots to automate the work, then regrows the planet by planting and watering. The world visibly heals as you play.
 - Genre: incremental with real hands-on grind. Feel target: addictive, professional, easy to pick up, fast-moving, with a satisfying grind that stays fresh through new mechanics, visible progress, and layered goals. Not just passive upgrades.

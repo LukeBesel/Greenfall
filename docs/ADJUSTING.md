@@ -41,7 +41,8 @@ command). The whole way to a built hall: `--fresh --orbit --no-intro --open-plan
 
 ## Hubs: what each town is for (v6hubs)
 
-Everything about a planet's hubs is in `data/planets.json`, under the planet's id.
+Verdance's hubs are in `data/planets.json`, under `verdance`. Every later planet has its own file,
+`data/planets/<id>/planet.json`, with the same keys. What a planet leaves out comes from `_default` in `data/planets.json`.
 
 | To change | Edit |
 |---|---|
@@ -111,7 +112,6 @@ What a file with no entry gets is `"defaults"` in the same file.
 | Quiet between songs (seconds, shortest and longest) | `gap_s` |
 | Quiet after loading a save | `first_gap_s` |
 | The first song: the CD under the next trash Lumi scoops at the start base after `after_s` seconds of play (given by itself after twice that) (before it only the landing radio plays, `radio_disc`; found = that song plays and the radio, J, opens) | `first_cd.song`, `first_cd.after_s`, `first_cd.planet` |
-| After the first CD every song may come up at random (true), or only the found ones (false) | `shuffle_all` |
 | How often the main theme is picked (0 to 1). It still never plays twice in a row | `main_share` |
 | Which song is the main theme (first on the title screen) | `main_theme` |
 | Level of all songs against the rest of the game | `song_db` |
@@ -159,7 +159,7 @@ street lights (`lights:`) got gaps too; they only show up later in a run.
 - `godot --headless --path . res://tools/dump_audio.tscn` writes every built-in sound (SFX, loops, score instruments, ambience beds, animal calls, the eggs' sounds) to `screenshots/audio_dump/`, then `python3 tools/check_audio.py` checks each one: clipping, DC, energy under 80 Hz and at 80-200 Hz (laptop speakers rattle on it), raw spikes per second (crackle), loop seams, and a steady 15-80 Hz chop on a bass-heavy sound (reads as a helicopter). Exit 1 on a failure; limits are at the top of the script.
 - `--audio-capture[=dir]` on any run (headless works) records the real mix: `master.wav` plus one WAV per bus in `screenshots/audio_capture/`. Check it with `python3 tools/check_audio.py --wav screenshots/audio_capture/master.wav`. Add `--life-sound` to a headless run, or the life bed (the dirty-ground wind) stays off.
 - `python3 tools/check_audio.py --sound-log screenshots/sound_log_summary.json` after a `--sound-log` run fails any sound played over 90 times a minute or stacked over 4 deep.
-- `master_highpass_hz` in `data/sound.json` is a high-pass under the whole mix (60 Hz; 0 turns it off). The purr's shortest gap is `min_gap_s.purr`.
+- `master_highpass_hz` in `data/sound.json` is a high-pass under the whole mix (60 Hz; 0 turns it off). (The cat's purr is gone, see the 2026-11-15 pass below.)
 - **Repetition (v9s).** `python3 tools/check_audio.py --repeat screenshots/sound_log.txt [--skip 30] [--json out.json]` reads a `--sound-log` run's log (one row per play, with the take and pitch) and prints, per sound: plays a minute, shortest and median gap, how regular the gaps are (cv: 0 is a metronome), how many takes it has and its pitch spread, the longest run of the same take, its level and an annoyance score (frequent x loud x alike x regular), worst first. It fails on: more plays a minute than the sound's category allows (bird 3, animal 4, ambience 2, robot 30, others 90; all birds together 4), the same take twice running for a bird or animal, metronome spacing (cv under 0.25) for birds and animals, a sound over 10 a minute with fewer than 3 takes and under 6% pitch spread, or the same take at the same pitch over 4 times in a row. Rules are at the top of the `--repeat` section of the script. `tools/check_exit.sh` runs it on 2.5 minutes of green ground (`sound_repeat`). Use time-scale 1 for these runs: the bird clock counts real seconds, the rest game seconds.
 
 | To change | Edit (`data/sound.json`) |
@@ -239,7 +239,7 @@ then `check_audio.py --repeat` on the log and `--wav` on each bus's recording.
 What reacts where Lumi cleans: grass on clean ground, town blocks that wake up, butterflies, and
 the sound bed. All of it is in `data/life.json` (look, rules) and `data/sound.json` (sound). In
 `data/life.json`, `_default` has every value; a planet's block (`"verdance": {...}`) repeats only
-what it changes, e.g. `"ochre": {"ground": {"grow_s": 600}}`. Nothing is saved, so a change shows
+what it changes, e.g. `"ochre": {"ground": {"grow_s": 600}}`. All blocks are under `planets`. Nothing is saved, so a change shows
 on the next start.
 
 | To change | Edit |
@@ -256,7 +256,7 @@ on the next start.
 | Butterflies and fireflies per cell by hex level, the most at once, their colours | `flutter.per_level`, `flutter.max`, `flutter.colors` |
 | The sound that follows the ground round Lumi (wind over junk, leaves over grass, rare creaks and bird phrases) | `data/sound.json` `planets.<id>.ambience.life`: `loops` (`id: [dB, dirty/green/always]`) and `events` (`[sound, min s, max s, dB, pitch lo, pitch hi, dirty/green/green_day/always, min s between]`). A loop or sound can be a `res://` file, so a recorded sound can replace a built-in one. A planet without a `life` block has none |
 | When those beds come in and how the one-shots' conditions read the ground | same block: `mix` (`dirty_from`/`dirty_full`, `green_from`/`green_full`: share of junk / mean green, 0 to 1, where a bed starts / is full; `dirty_hushes_green`) and `when` (`dirty`, `green`, `night` thresholds) |
-| The least time between two plays of any one life sound (birds, creaks), whatever the event says | same block: `min_gap_floor_s` (60: about once a minute at most; the beds are loops and do not count) |
+| The least time between two plays of any one life sound (birds, creaks), whatever the event says | same block: `min_gap_floor_s` (180 on Verdance: at most once in three minutes; the beds are loops and do not count) |
 | How far round Lumi the bed listens, how fast it crossfades | same block: `rings` (3 is about 30 m), `fade_s` |
 
 Check with `godot --headless --path . -- --fresh --orbit --no-intro --life-clean=6,2 --life-report --quit-after=60`
@@ -299,13 +299,13 @@ current targets, shorter GUT checks and timing a fresh player run.
 | Verdance's extra cleanup while away | `data/homeward.json` `planets[0].far_hub.keep` | 1.4 cells/min + 0.5 per base level above 1 + 0.6 per robot | A level 2 remote yard with two robots clears 3.1 cells/min in addition to crew work. Check other planets separately. |
 | How many hubs a rocket tier reaches | `data/rockets.json` `tiers[].hubs` | Mk I 3, Mk II 5, Mk III all | Hubs kept restored, the start hub included. |
 | Rocket tier prices | `data/rockets.json` `tiers[].cost` | Mk II 8K, Mk III 100K, Mk IV 2.5M | Mk IV (warp) is not needed to leave. |
-| When Lumi may leave a planet | `data/homeward.json` `planets[k].leave.pct`, `drive[].requires_planet_pct` | Verdance 15%, Ochre through Rime 25% | Check the goals, map and exit dialogue together. Aim for six working yards over 3½–5 active hours on Verdance. |
-| What WREN says then | `data/homeward.json` `planets[k].leave.toast` | "Your robots can look after Verdance now, Lumi. The next world is open." | Said once before the exit lines. |
+| When Lumi may leave a planet | Verdance: `data/homeward.json` `planets[0].leave.pct`; later planets: `leave.pct` in `data/planets/<id>/homeward.json`; the drives: `drive[].requires_planet_pct` in `data/homeward.json` | Verdance 15%, Ochre 25%, Tidewell 25%, Rime 10% | Check the goals, map and exit dialogue together. Aim for six working yards over 3½–5 active hours on Verdance. |
+| What WREN says then | `data/homeward.json` `planets[k].leave.toast` | "Your robots can keep working while we're away, Lumi." | Said once before the exit lines. |
 | The drive that leaves Verdance | `data/homeward.json` `drive[0].cost` | 1,200,000 cubes, 300 Parts | Run `tests/test_launch_affordability.gd` after a change. |
 | Cold and heat protection | `data/upgrades.json` `heater` and `air_conditioner` | `chart_levels` sets the planet and its optional first `wake` requirement for each level. Resistance rises to 65%, then 100%. | `travels` keeps the best level across visits. Change the base cost and growth to tune local prices. Run `tests/test_climate_upgrades.gd`. |
-| Base level prices (start hub) | `data/hub.json` `levels[].cost` | 1,500 / 7,500 / 40,000 / 150,000 (Parts 40 / 70 / 80 / 90) | Upgrading before launch costs drive savings but also increases sale income. |
+| Base level prices (start hub) | `data/hub.json` `levels[].cost` | 1,500 / 6,000 / 40,000 / 150,000 (Parts 40 / 70 / 80 / 90) | Upgrading before launch costs drive savings but also increases sale income. |
 | Order of the card's steps | `data/objectives.json` (story), then `data/goals.json` `goals` in file order | | The card shows the first unfinished one. Move a line to move the step. |
-| A goal's own "why" line | `data/goals.json` goal `desc` | only on "Fly to another planet" | Shown instead of "Reward: ...". The hub, wake and rocket steps carry none: their why is in `data/story_reasons.json` (card and WREN). |
+| A goal's own "why" line | `data/goals.json` goal `desc` | none now | Shown instead of "Reward: ...". The why of every goal and step is in `data/story_reasons.json` (card and WREN). |
 | First choice after baling | `data/upgrades.json` `first_cost` | Carry Stack I 8 cubes, Bale Pressure I 10 | A first-level price leaves later prices on the original curve. Each level rounds up, including bulk purchases. In `data/goals.json` keep `bale_1` ahead of `baler_1` so the first sales matter before their rewards arrive. |
 | Allowance for a final scoop | `data/patch.json` `cube.overfill_grace`, `cube.overfill_grace_max` | 9% of capacity up to 1.53 units | Protects one final bite at Chest Size I. Only a 90–100% fill earns the perfect bonus. Keep the first allowance at least as large as the last bite from `SphereField.bite`. |
 | The first robot's price | `data/robots.json` `scoopie.cost`, `.parts`, `cost_growth`, `parts_growth` | 150 cubes, 30 Parts | Each additional Scoopie costs 1.35× as many cubes and 1.2× as many Parts. Round both prices up after scaling. |
@@ -516,8 +516,10 @@ Scenes: `planet/bellford/street_scene.gd`; choosing, saving (`flags.street_wakes
 
 ## Which planets are open in this release (v7play)
 
-`data/homeward.json`: each planet's `"open"` is the switch (missing = open). Today only Verdance is open: Ochre, Tidewell, Rime and Anvil have `"open": false` because their round worlds are not built yet. A closed planet still shows on the solar-system map, with `closed.map_line` ("Coming in a future update") instead of a Launch button; the goals in `closed.hide_goals` (fly to another planet, restore more planets, the Mk VI/VII and the ending) leave the goal chain, and `closed.hide_achievements` leave the Codex, while the next planet is closed. `closed.hide_builds` (the Telescope) leaves the workbench too. While the next planet is closed the game ends on this one (owner, 8 Dec: one planet; `Homeward.ends_here`): the planet's leave gate (Verdance: six stations awake) opens no system map, sells no drive and plays no exit beat. WREN says `closed.home_line` once, the card shows `closed.home_step` ("Go home") with the beam on the home base's signal tower (the rocket, from a far base), and with Lumi within `HomewardDirector.HOME_R` metres of it the finale plays (`story/bloom_finale.gd`, its `LINES`), then the credits, then the end card once per save (`closed.card`: title, line, hint; `ui/to_be_continued.gd`). After it: free play. Tech from a closed planet caps nothing and the research that needs it is left out of the tree. Play it: `--fresh --orbit --no-intro --walk-travel --walk-travel-ending`.
-To open a planet when it is built, set its `"open": true` (or delete the key). To look at a closed one while working on it, run with `--open-planets`. Tests: `tests/test_v7play.gd`, `tests/test_one_planet_ending.gd`. New text in `closed` needs its six translations (docs/LOCALIZATION.md).
+**All five planets are open.** A planet's `"open"` is the switch, and a missing one means open: `planets[0]` in `data/homeward.json` for Verdance, `data/planets/<id>/homeward.json` for the others. With the next planet open, Verdance ends with its own film (see "The ending of Verdance" below), and the Cradle comes home only after all five worlds.
+
+To close a planet again, give it `"open": false`. `--close-planets` closes everything after Verdance for one run, `--open-planets` opens everything. The rest of this section is about a closed planet. It still shows on the solar-system map, with `closed.map_line` ("Coming in a future update") instead of a Launch button; the goals in `closed.hide_goals` (fly to another planet, restore more planets, the Mk V to VII drives and the ending) leave the goal chain, and `closed.hide_achievements` leave the Codex, while the next planet is closed. `closed.hide_builds` (the Telescope) leaves the workbench too. While the next planet is closed the game ends on this one (owner, 8 Dec: one planet; `Homeward.ends_here`): the planet's leave gate (Verdance: `leave.closed`, six stations awake) opens no system map, sells no drive and plays no exit beat. WREN says `closed.home_line` once, the card shows `closed.home_step` ("Go home") with the beam on the home base's signal tower (the rocket, from a far base), and with Lumi within `HomewardDirector.HOME_R` metres of it the finale plays (`story/bloom_finale.gd`, its `LINES`), then the credits, then the end card once per save (`closed.card`: title, line, hint; `ui/to_be_continued.gd`). After it: free play. Tech from a closed planet caps nothing and the research that needs it is left out of the tree. Play it: `--fresh --orbit --no-intro --close-planets --walk-travel --walk-travel-ending`.
+Tests: `tests/test_v7play.gd`, `tests/test_one_planet_ending.gd`. New text in `closed` needs its six translations (docs/LOCALIZATION.md).
 
 ## Yard machines and landmarks (v6yard)
 
@@ -527,7 +529,7 @@ sign with one pictogram and no words, so a small child can tell what it does.
 | To change | Edit |
 |---|---|
 | Size, face and ink colour of every sign | `signs.defaults` (`size` in metres, colours `#rrggbb`) |
-| One machine's picture, rim colour, accent colour, size | `signs.<machine>`: `icon` (`wrench`, `bin`, `bale`, `belt`, `leaf`, `signal`, `bot`, `parts`), `rim`, `accent`, `size` |
+| One machine's picture, rim colour, accent colour, size | `signs.<machine>`: `icon` (`wrench`, `bin`, `bale`, `belt`, `leaf`, `signal`, `bot`, `parts`, `locker`, `rocket`), `rim`, `accent`, `size` |
 | Remove a machine's sign | `signs.<machine>.show: false` |
 | Height of the bin's and the composter's sign | `signs.trash_bin.post_height`, `signs.composter.post_height` |
 | The baler's paint (body, press head and hopper, crosshead) | `baler.body`, `baler.press`, `baler.trim` |
@@ -536,7 +538,7 @@ sign with one pictogram and no words, so a small child can tell what it does.
 | The repair cart by the crashed pod (shown from the first upgrade until the planter stage) | `pod.service: false` removes it; `pod.cart`, `pod.cart_trim`, `pod.cone` colour it |
 | The pod's cabin seen through the open hatch (inner wall, wall pads, cradle, frame, console, floor, screen, lamps) | `pod.cabin_wall`, `cabin_pad`, `cabin_seat`, `cabin_frame`, `cabin_console`, `cabin_floor`, `cabin_screen`, `cabin_lamp`; how bright the light out of the door is per repair stage: `EscapePod.CABIN_LIGHT` in story/escape_pod.gd. Look: `res://tools/yard_lineup.tscn -- --shots=pods [--night]` |
 
-Machines: `workbench`, `trash_bin`, `baler`, `belt`, `composter`, `signal_tower`, `fabricator`, `recycler`.
+Machines: `workbench`, `trash_bin`, `baler`, `belt`, `composter`, `signal_tower`, `locker`, `bot_bay`, `shuttle`, `fabricator`, `recycler`.
 Code: `systems/camp/machine_art.gd` (signs, baler, belt drive, pod cart), `systems/camp/yard_art.gd`
 (the other machines). A new pictogram is a new case in `MachineArt._icon`.
 The data colours the picture: the face, the ink, the accent and the thin `rim` line round the face.
@@ -697,7 +699,13 @@ of the pod (120 m: the film is shot round the pod); the Codex has the same butto
 it plays the game is stopped (the tree is paused), a stand-in plays Lumi and the film uses a pod of
 its own, so the save and the world cannot change (`tools/check_rewatch.sh`).
 
-The ending of this release (`story/verdance_ending.gd`, class `VerdanceEnding`): the Cradle comes
+**The ending of Verdance** (`story/verdance_ending.gd`, class `VerdanceEnding`). There are two films in that file. With the other
+planets open, as now, the "onward" one plays: Lumi looks up from the work, the yard as it was and as it is now,
+Verdance from the Cradle, Lumi again and the title. Its tables are `ONWARD_LINES`, `ONWARD_TITLE` and `PARTS`.
+`story/ending_watch.gd` starts it at Landing Yard once 15% is clean and WREN has said her exit lines. Then come the
+numbers of this save, the credits and a card that points at Ochre.
+
+The other film is for a game that ends on Verdance (`--close-planets`): the Cradle comes
 home to Verdance. It answers the opening's last line ("I will find you"): five shots in the live
 world (behind Lumi; a long lens on one moving light in the sky; the ark coming down over the town;
 close on Lumi; high and wide with the title), WREN's six lines, then the credits, and the game
@@ -706,8 +714,8 @@ carries on with the ark at rest over the town. Everything is in tables at the to
 from Lumi with -z toward the ark, lens), `PARK` / `FAR` (where the ark rests and comes from),
 `DESCENT` (when it starts down and when it is at rest). The travel code starts it with
 `VerdanceEnding.play(world)`; `VerdanceEnding.playing` is true while it owns the screen. See it:
-`... godot --path . --rendering-driver opengl3 --resolution 960x540 --fixed-fps 10 -- --fresh --orbit --no-intro --verdance-ending=4 --quality=1 --intro-frames=screenshots/g8/end/x --intro-every=5`
-(headless without `--intro-frames`: `[ending]` lines). Rules held by `tests/test_verdance_ending.gd`:
+`... godot --path . --rendering-driver opengl3 --resolution 960x540 --fixed-fps 10 -- --fresh --orbit --no-intro --close-planets --verdance-ending=4 --quality=1 --intro-frames=screenshots/g8/end/x --intro-every=5`
+(without `--close-planets` it is the onward film; headless without `--intro-frames`: `[ending]` lines). Rules held by `tests/test_verdance_ending.gd`:
 lines never overlap, none names another planet or a later update, the ark is at rest before
 "Welcome home, Lumi."
 
@@ -755,7 +763,7 @@ Each treasure has these fields:
 - `max_m` (optional): how far from the pad it may lie.
 - `name`, `note` (written on paper on the shelf) and `hint` (shown while it is missing).
 
-Notes follow the story voice in docs/STORY.md: one real person, plain words. Top-level knobs:
+Notes follow the story voice in docs/STORY_VERDANCE.md: one real person, plain words. Top-level knobs:
 - `glint_m`: how near Lumi must be for the amber glint.
 - `use_m`: the E range.
 - `min_spawn_m`: the distance kept from the pad.
@@ -784,7 +792,9 @@ at a curiosity's level), `robots` how many stand there at each quality preset, `
 the music box, `flags` the bunting's colours. Each town in `towns` (by hub id) has its `layout` (`arc`, `queue`, `ring`), its food
 (`table`), own prop (`extra`), what the robots wear (`hats`), the washing (`line`) and its words; the models are in
 `story/town_evening_props.gd`. The spots are chosen once and saved in `flags.town_evenings`. Checks: `tests/test_fun_parties.gd`.
+
 ## The true ending (homecoming)
+
 `data/homecoming.json` shapes the way home past the five worlds: how long each picture is, and per world the
 camera, the sun, how the globe is turned and the rocket's path (its `_doc` explains every key). The other
 pictures and all lines are in `story/homecoming.gd`; what stands on the sill comes from the save
