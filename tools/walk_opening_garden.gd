@@ -750,6 +750,8 @@ static func _stay_grounded() -> void:
 static func _build_rocket(launch: int) -> void:
 	var sites := WalkOpening._so.sites
 	var yard := FarYard.of(WalkOpening._w)
+	# Right after a slow start the base may not have noticed Lumi yet: the goal's beam still moves then.
+	await WalkOpening._wait(func() -> bool: return sites.purpose.site == launch, 10.0)
 	WalkOpening._check(await WalkOpening._on_step("shuttle") and sites.purpose.site == launch, "the rocket is next at Garden Row")
 	if not WalkOpening._fails.is_empty():
 		return
