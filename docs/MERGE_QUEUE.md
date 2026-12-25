@@ -42,6 +42,36 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/playtest-hunt-*`, `-close-first`, `-esc-under-hint`, `-two-hints` | eleven small repairs from the Dell's bug hunt, each with its own test |
 | (here) | animals walk round parked cars, barriers and pipes (`add_long`, `long_thing` in fauna/fauna_space.gd) |
 | (here) | the Parts Finder, Seedling and Drip work faster at each level like the other robots; a crew robot that crosses a Recharge Pad drives 40% faster for a while; Verdance's old ending no longer plays on other planets after the true one |
+| (here) | Lumi's scoop finds a quarter of the Parts while 5,000 or more lie unspent (docs/PACING.md) |
+| 399, 400, 401, 402 | posts, lamps, bare trees, sun hoods and awnings open up where they hide Lumi; the event card shrinks to one line; morning light in the garden deck film |
+| 403 | no dead lamp string across the first view after landing at Tank Hill |
+| 404 | a new game whose very first save was cut off starts again with CONTINUE; the half file and every older copy stay |
+| 405 | on Windows a window taller than the screen is maximized, so its title bar is within reach (1366x768) |
+| 406 | the camera treats the machines a player builds, the parked rocket and the crashed pod as walls, so they no longer hide Lumi |
+| 407 | Locker: a cabinet paid for at a far base opens, and its tab keys do no harm (the Dell) |
+| 408 | Workbench, Launch pad: the upgrade button follows the wallet (the Dell) |
+| 409 | Bloom: the Cradle's answer waits until the map and the rocket's list are closed (the Dell) |
+| 410 | Bloom Core films: Lumi stands still when they begin (the Dell) |
+| 411 | Old radio: a second E during the look at the sky does not leave the lens view on (the Dell) |
+| 412 | Engine Nine: E climbs down where the chain has to be hooked (the Dell) |
+| 413 | the letters on the town signs have mipmaps (`UITheme.sign_face`), so a small line stays readable from the middle of the yard |
+| none | a save skipped when the window loses the focus, because the last one was younger than 10 seconds, follows 2 seconds after that one. Godot gives no word when Windows shuts down, so this save is what the player keeps |
+| none | the animals' search for standing room (`FaunaSpace.scan_step`) looks at the clock inside a node's instances and while it sorts out covered perches |
+| none | a first save that was only half written: the title says before CONTINUE that the game starts from the beginning (`CradleMode.is_cut_landing`), and so does its card on the Profiles page |
+| none | a damaged or lost save goes on from the newest whole copy, the backup or a dated one (`History.choose`). It was always the backup first |
+| 414 | right up against a machine the camera stays low and near (Ochre's Fallen Wheel) |
+| none | the Dell's read-through of the German, Spanish, French, Japanese and Chinese texts (`team/playtest-words-*`), Portuguese as well. WREN is "he" in every language (`tests/test_wren_is_he.gd`); `ui/telescope_view.gd` takes a share with a space before its sign |
+| none | `team/playtest-collector`: the text collector reads the new data files (`tests/test_extract_strings.py` passes) |
+| none | `team/playtest-menus-again`: headings over found papers and the pets' coats in the player's language |
+| 415 | small discoveries and roadside figures in their true colours, a potato that looks like one |
+| 416 | Juno's window opens again with an older save |
+| (here) | Ochre after its last base: the dry gardens, the wind organ and the sun mirrors between the lamp roads, and a step to the late works' drawings. Goals on Ochre and Tidewell pay what fits the wallet of their hour |
+| (here) | small hitches while walking: where a bird sits on 237 meshes comes with the game (`data/bird_seats.json`, `tools/bird_seats.py`), and the new city's lamps keep their places readable without the graphics card |
+| (here) | Anvil's and Rime's films at 100%: their set is drawn unseen, a little at a time, from 97% clean on (`systems/finish_ahead.gd`) |
+| (here) | the shadow filter is only told to the engine when it changes (`Settings._set_shadow_filters`): Godot throws away every finished pipeline of the whole game on each such call, also with the value it already has. Every film, flight and loading screen made its shaders again |
+| (here) | the loading bar follows the real clock through frames of several seconds; no animal lies down on a street (`FaunaLife.bed_spot`); no "pet the cat" before the cat can be seen; WREN's first line in Chinese keeps his name on the line |
+| (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
+| (here) | animals search for a way less often (young ones without a way to their mother, sleeping birds, dry ground); in a chase the caught one gets a head start |
 | (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
@@ -55,7 +85,7 @@ Lucas, 23 Dec: finish the game soon. So these stayed out. What the first update 
 | PR | Branch | Why it is out |
 |---|---|---|
 | none | `team/playtest-saves` (the game open twice on one profile saves over itself) | large, and only with two windows on one computer. Planned for the first update |
-| none | the other finds in `docs/PLAYTEST_REPORT.md` of `team/playtest`: Parts of the last minute when the newest save of one planet is damaged, the 1280x720 window under the taskbar of a 1366x768 screen, a power cut in the very first save, achievement counts for each planet | rare, or with a way out. Planned for the first update |
+| none | the other finds in `docs/PLAYTEST_REPORT.md` of `team/playtest`: Parts of the last minute when the newest save of one planet is damaged, achievement counts for each planet | rare, or with a way out. Planned for the first update |
 | 383 | the animals on Anvil | unfinished |
 | 370, 371 | Tidewell's extras | unfinished |
 | 373 to 375 | Ochre's extras | unfinished |

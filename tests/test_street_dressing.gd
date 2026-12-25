@@ -120,6 +120,26 @@ func test_restored_far_yard_planters_leave_room_at_the_machine_doors() -> void:
 				assert_gte(gap, SiteReach.LANE_M, "%s at %s" % [id, door])
 
 
+## The standing pole's loose lamp string came in over the pad: it hung across the first view at Tank Hill.
+func test_no_dead_lamp_string_hangs_over_a_far_bases_pad() -> void:
+	for site_seed: int in [4471, 4472, 4473, 4474, 4475]:
+		var d := StreetDressing.new()
+		add_child_autofree(d)
+		d.layout = layout
+		d._cur = d
+		d.kit_yard = true
+		d.start_base = false
+		await d._begin("Ruin")
+		d._rng.seed = site_seed
+		await d._build_ruin()
+		assert_gt(d._bulbs.size(), 0, "the pole still trails its strings")
+		for bulb: Array in d._bulbs:
+			var at: Vector3 = (bulb[0] as Transform3D).origin
+			if absf(at.x) < CityLayout.YARD_HALF - 1.0 and at.z > -CityLayout.YARD_HALF + 1.0:
+				fail_test("seed %d: a bulb over the pad at %s" % [site_seed, at])
+				break
+
+
 func test_kit_landmark_keeps_its_wake_spot_clear_of_posts_and_wrecks() -> void:
 	var d := StreetDressing.new()
 	add_child_autofree(d)

@@ -137,6 +137,7 @@ func play() -> void:
 	_set_bars(90.0)
 	Audio.play_turn("fanfare", 0.7, -8.0)  # [sound] takes its turn with the stingers
 	var patch: Node3D = world.patch
+	StoryScene.stand_still(world)
 	var c: Vector3 = patch.global_position
 	_fb = frame_at(world, c)  # [orbD]
 	var model: PatchModel = patch.get("model") as PatchModel
