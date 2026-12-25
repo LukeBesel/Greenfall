@@ -15,6 +15,10 @@ extends RefCounted
 ##     The planet's moment at 100%, called once when no screen is open (HomewardDirector). ctx:
 ##     planet, index (1 to 4), lumi, site (the nearest base). Return a node with a signal `finished`
 ##     and emit it once. The tree keeps running. The toast, relic and letter follow.
+##   hub(frame: Node3D, ctx: Dictionary) -> Node
+##     Something of the planet's own at a base, called when Lumi comes near it (HubFrame: site-local
+##     metres, +Y up, freed when he is far). ctx: planet, hub (0: the home base), world. Add the node
+##     to frame and return it, or return null.
 
 ## planet id -> its hooks script (null: none). Tests put their own here.
 static var scripts: Dictionary = {}

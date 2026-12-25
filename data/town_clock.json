@@ -1,0 +1,51 @@
+{
+	"_doc": "The old town clock of Bellford (story/town_clock.gd), one small optional thing for after Verdance's ending. clock: how near and how far from the Landing Yard's pad it may stand (m, on a pavement). use_m: how near E works at the clock, pick_m at a figure, glint_m: how near a figure catches the light now and then. cubes: paid once, when the fourth figure is back (what a curiosity pays). say: what is said and the two prompts of the clock. figures, in the order they look for a place and stand on the stage: from (when its part of the day begins: 0 midnight, 0.25 sunrise, 0.5 noon), ring (how near and how far from the clock it lies, m), notes ([half tones over the clock's lowest note, beats]; the four after one another are the whole tune), prompt (at the figure), final_prompt (at the clock, with the figure in the hopper), hint (what the rooster on top shows; %d is metres), text (when it is found), caption (when it comes round). A prompt has no key in it: the game draws the player's own.",
+	"clock": {"from_m": 24.0, "to_m": 62.0},
+	"use_m": 3.4,
+	"pick_m": 2.6,
+	"glint_m": 28.0,
+	"cubes": 500,
+	"beat_s": 0.32,
+	"say": {
+		"hello": {"text": "The crew put the old town clock back on its feet. Four small figures are missing."},
+		"look": {"prompt": "Look at the old clock"},
+		"under": {"text": "It is under the trash there."},
+		"done": {"text": "Listen! Bellford knows what time it is again."},
+		"runs": {"toast": "The town clock is running again. Its four figures take turns through the day."},
+		"listen": {"prompt": "Listen to the clock"}
+	},
+	"figures": [
+		{
+			"id": "milk", "from": 0.22, "ring": [14, 34], "notes": [[0, 1], [4, 1], [7, 1], [4, 2]],
+			"prompt": "Pick up the tin milk bottle",
+			"final_prompt": "Put the milk bottle back",
+			"hint": "The rooster on top points to the milk bottle, about %d m away.",
+			"text": "A tin milk bottle from the old town clock. It came round every morning.",
+			"caption": "The milk bottle is out. Good morning, Bellford."
+		},
+		{
+			"id": "sun", "from": 0.43, "ring": [24, 46], "notes": [[7, 1], [9, 1], [7, 1], [12, 2]],
+			"prompt": "Pick up the brass sun",
+			"final_prompt": "Put the brass sun back",
+			"hint": "The rooster on top points to the brass sun, about %d m away.",
+			"text": "A brass sun from the old town clock. It came round at noon.",
+			"caption": "The brass sun is out. It is the middle of the day."
+		},
+		{
+			"id": "kettle", "from": 0.62, "ring": [34, 60], "notes": [[12, 1], [9, 1], [5, 1], [9, 2]],
+			"prompt": "Pick up the red kettle",
+			"final_prompt": "Put the red kettle back",
+			"hint": "The rooster on top points to the red kettle, about %d m away.",
+			"text": "A red kettle from the old town clock. It came round when work was done.",
+			"caption": "The red kettle is out. Time to sit down for a while."
+		},
+		{
+			"id": "moon", "from": 0.8, "ring": [44, 80], "notes": [[7, 1], [4, 1], [2, 1], [0, 3]],
+			"prompt": "Pick up the silver moon",
+			"final_prompt": "Put the silver moon back",
+			"hint": "The rooster on top points to the silver moon, about %d m away.",
+			"text": "A silver moon from the old town clock. It came round at bedtime.",
+			"caption": "The silver moon is out. Sleep well, Bellford."
+		}
+	]
+}
