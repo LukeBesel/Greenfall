@@ -18,7 +18,7 @@ func stand() -> void:
 	build(_parts)
 	solid(place.translated_local(Vector3(0, 0, -0.35)), Vector3(0.7, 1.0, 1.1))
 	_count = Boots.words(str(sent()), 0.24, 0.42)
-	add(_count, KitMesh.xf(Vector3(-0.62, 1.3, -0.655), Vector3(0, 180, 0)))
+	add(_count, KitMesh.xf(Vector3(-0.62, 1.24, -0.662), Vector3(0, 180, 0)))
 	toy(tr("%s   send a boot off"), _send, Vector3(0, 0, -0.7))
 
 

@@ -32,7 +32,8 @@ func _peg_x(i: int) -> float:
 
 func _hung(i: int, left: bool) -> Node3D:
 	var n: Node3D = pivot(Vector3(_peg_x(i), TIP_Y, FRONT_Z if left else BEHIND_Z), 0.12 * (i % 3 - 1))
-	return hang(Boots.node(left, Boots.COLORS[i]), n, Boots.over_peg()).get_parent() as Node3D
+	hang(Boots.node(left, Boots.COLORS[i]), n, Boots.over_peg())
+	return n
 
 
 func _parts(b: KitMesh.Builder) -> void:
