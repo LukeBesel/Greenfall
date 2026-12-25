@@ -100,36 +100,70 @@ class BuildData:
 	var tris: int = 0
 
 
+static func _key(kind_: String, state_: String, seed__: int, palette_: Dictionary) -> String:
+	return "bld:%s:%s:%d:%d" % [kind_, state_, seed__, palette_.hash()]
+
+
 ## Cached geometry for a kind/state/seed/palette (paint colours are baked per vertex).
 static func mesh_for(kind_: String, state_: String, seed__: int, palette_: Dictionary = {}) -> BuildData:
-	return KitMesh.cached("bld:%s:%s:%d:%d" % [kind_, state_, seed__, palette_.hash()], func() -> Resource:
-		var b := KitMesh.Builder.new(seed__ * 7919 + KINDS.find(kind_), palette_, state_)
-		match kind_:
-			"module_small":
-				_module_small(b, state_)
-			"module_medium":
-				_module_medium(b, state_)
-			"module_large":
-				_module_large(b, state_)
-			"tower":
-				_tower(b, state_)
-			"hangar":
-				_hangar(b, state_)
-			"tank_farm":
-				_tank_farm(b, state_)
-			"machine_housing":
-				_machine_housing(b, state_)
-			"dome":
-				_dome(b, state_)
-			"greenhouse":
-				_greenhouse(b, state_)
-			_:
-				push_warning("[kit] unknown building kind " + kind_)
-		var d := BuildData.new()
-		d.tris = b.tri_count()
-		d.mesh = b.commit(null, true)
-		d.lights = b.lights
-		return d) as BuildData
+	return KitMesh.cached(_key(kind_, state_, seed__, palette_), func() -> Resource:
+		var b: KitMesh.Builder = _parts(kind_, state_, seed__, palette_)
+		return _data(b, b.commit(null, true))) as BuildData
+
+
+## Has the geometry of create(kind_, state_, seed__, palette_) ready before it is asked for: the versions
+## for far away, most of the work, are made on a worker. Without a BuildBudget it does nothing. False
+## when the game is closing.
+static func warm(kind_: String, state_: String, seed__: int, palette_: Dictionary) -> bool:
+	if not BuildBudget.active():
+		return true
+	var pal: Dictionary = DEFAULT_PALETTE.duplicate()
+	pal.merge(palette_, true)
+	var key: String = _key(kind_, state_, seed__, pal)
+	if KitMesh.has_mesh(key):
+		return true
+	var b: KitMesh.Builder = _parts(kind_, state_, seed__, pal)
+	if BuildBudget.due() and not await BuildBudget.breath("kit building"):
+		return false
+	var im: ImporterMesh = b.importer()
+	if not await BuildBudget.done(BuildBudget.add_task(im.generate_lods.bind(25.0, 60.0, []), "kit building"), "kit building"):
+		return false
+	KitMesh.cached(key, func() -> Resource: return _data(b, im.get_mesh()))
+	return true
+
+
+static func _data(b: KitMesh.Builder, mesh: ArrayMesh) -> BuildData:
+	var d := BuildData.new()
+	d.tris = b.tri_count()
+	d.mesh = mesh
+	d.lights = b.lights
+	return d
+
+
+static func _parts(kind_: String, state_: String, seed__: int, palette_: Dictionary) -> KitMesh.Builder:
+	var b := KitMesh.Builder.new(seed__ * 7919 + KINDS.find(kind_), palette_, state_)
+	match kind_:
+		"module_small":
+			_module_small(b, state_)
+		"module_medium":
+			_module_medium(b, state_)
+		"module_large":
+			_module_large(b, state_)
+		"tower":
+			_tower(b, state_)
+		"hangar":
+			_hangar(b, state_)
+		"tank_farm":
+			_tank_farm(b, state_)
+		"machine_housing":
+			_machine_housing(b, state_)
+		"dome":
+			_dome(b, state_)
+		"greenhouse":
+			_greenhouse(b, state_)
+		_:
+			push_warning("[kit] unknown building kind " + kind_)
+	return b
 
 
 static func _x(pos: Vector3, rot: Vector3 = Vector3.ZERO) -> Transform3D:

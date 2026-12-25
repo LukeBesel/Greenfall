@@ -505,7 +505,7 @@ static func _mess(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		var pt: Vector3 = R.G(s, -12.5 - k * 2.6, 13.5 + k * 1.2)
 		var pbs := Basis(Vector3.UP, 0.5 + k * 0.5)
 		_table(a, pt, pbs, Vector3.ZERO, 2.2, "timber")
-		_snow(s, r, pt + Vector3(0, 0.82, 0), Vector3(1.0, 0.12, 0.45), k, 0.5 + k * 0.5)
+		s.settled.table(pt, pbs, Vector3.ZERO, 2.2)
 		TideProps.solid_box(s._groups["always"], pt, pbs, Vector3(0, 0.4, 0), Vector3(2.2, 0.8, 1.7))
 		R.foot(s, pt, 1.6)
 	# West: the fuel store and the woodpile, a hand sledge.
@@ -699,6 +699,7 @@ static func _halt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		TideProps.box(a, tb, tbs, Vector3(0, 1.95 - k * 0.24, 0.05), Vector3(1.7, 0.08, 0.01), M("cream"), Vector3.ZERO, 0.0)
 	TideProps.box(a, tb, tbs, Vector3(0, 2.3, 0.2), Vector3(2.4, 0.06, 0.6), M("timber"), Vector3(12.0, 0, 0), 0.01)
 	_table(a, R.G(s, 14.2, 14.0), Basis(Vector3.UP, 0.3), Vector3.ZERO, 2.2)
+	s.settled.table(R.G(s, 14.2, 14.0), Basis(Vector3.UP, 0.3), Vector3.ZERO, 2.2)
 	TideProps.solid_box(s._groups["always"], R.G(s, 14.2, 14.0), Basis(Vector3.UP, 0.3), Vector3(0, 0.4, 0), Vector3(2.2, 0.8, 1.7))
 	R.foot(s, tb, 1.4)
 	R.foot(s, R.G(s, 14.2, 14.0), 1.6)

@@ -12,6 +12,7 @@ const RING: int = 72
 const NEAR_M: float = 72.0      # nearest and furthest from a base's middle
 const FAR_M: float = 250.0
 const APART_M: float = 12.0
+const CLEAR_M: float = 3.0       # past the crest: no trash and no wild plants
 
 var radius: float = 20.0
 var sheet: MeshInstance3D       # its material: rime_pool.gdshader with lake_ice
@@ -87,6 +88,8 @@ func lay(tale: Node3D, dir: Vector3, r_m: float) -> void:
 	_make_sheet()
 	_make_bank()
 	_sweep(dir)
+	_clear_plants()
+	add_to_group("rime_sheet")  # no marks in the snow on it (rime_trails.gd)
 
 
 ## A place on the ice in the world.
@@ -102,6 +105,24 @@ func on(p: Vector3) -> Vector2:
 
 func holds(p: Vector3, margin: float = 0.0) -> bool:
 	return on(p).length() < radius - margin and absf((global_transform.affine_inverse() * p).y) < 4.0
+
+
+## Wild plants keep off the ice and its bank (CellVerdure.keep_ground asks): the ground under it counts
+## as clean once it is swept, and grass, bushes and pines grew up through the sheet.
+func grows_at(p: Vector3) -> bool:
+	return absf(p.y) > 40.0 or Vector2(p.x, p.z).length() > radius + BANK_M + CLEAR_M
+
+
+## A saved ice can be laid while the world still goes up, before it has its plants: asked again then.
+func _clear_plants(tries: int = 20) -> void:
+	var world: Variant = _tale.get("world") if is_instance_valid(_tale) else null
+	if not is_instance_valid(world):
+		return
+	var cv := (world as Node).get_node_or_null("CellVerdure") as CellVerdure
+	if cv != null:
+		cv.keep_ground(self, global_position, radius + BANK_M + CLEAR_M)
+	elif tries > 0 and is_inside_tree():
+		get_tree().create_timer(1.5).timeout.connect(_clear_plants.bind(tries - 1))
 
 
 func _make_sheet() -> void:
@@ -213,7 +234,7 @@ static func snow() -> StandardMaterial3D:
 
 ## No trash under the ice or on its bank, now and later; the scattered spires there go.
 func _sweep(_dir: Vector3) -> void:
-	sweep_disc(_tale, name, global_transform, radius + BANK_M + 3.0)
+	sweep_disc(_tale, name, global_transform, radius + BANK_M + CLEAR_M)
 
 
 ## The same for any round piece of ground, `r` metres wide from its middle; `key` names it, so that it is

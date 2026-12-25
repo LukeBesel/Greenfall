@@ -6,7 +6,7 @@ extends GutTest
 class Stage extends Node:
 	var left: int = 3
 	var vp := SubViewport.new()
-	var shown: Array[int] = []
+	var shown: Array[float] = []
 	var boxes: Array[MeshInstance3D] = []
 
 	func _ready() -> void:
@@ -26,11 +26,14 @@ class Stage extends Node:
 	func views() -> Array:
 		return [vp]
 
-	func shots() -> int:
-		return 2
+	func moving() -> Array:
+		return [vp]
 
-	func show_shot(i: int) -> void:
-		shown.append(i)
+	func length() -> float:
+		return FinishAhead.EVERY_S * 2.5
+
+	func seek(at: float) -> void:
+		shown.append(at)
 
 
 class Hooks extends RefCounted:
@@ -52,7 +55,8 @@ func test_a_set_is_built_shown_and_put_away() -> void:
 	assert_true(await FinishAhead.run("testball"))
 	var s: Stage = Hooks.stage
 	assert_eq(s.boxes.size(), 3)
-	assert_eq(s.shown, [0, 0, 1] as Array[int], "every shot once")
+	var step: float = FinishAhead.EVERY_S
+	assert_eq(s.shown, [0.0, 0.0, step, step * 2.0, step * 2.5] as Array[float], "the film from start to end")
 	assert_true(s.is_queued_for_deletion(), "nothing of it stays")
 
 
@@ -85,9 +89,9 @@ func test_anvil_and_rime_bring_their_sets(id: String = use_parameters(["anvil", 
 		assert_eq(vp.render_target_update_mode, SubViewport.UPDATE_DISABLED, "%s draws nothing by itself" % vp.name)
 		pieces += vp.find_children("*", "GeometryInstance3D", true, false).size()
 	assert_gt(pieces, 40)
-	for i: int in int(stage.call("shots")):
-		stage.call("show_shot", i)
-	assert_gt(int(stage.call("shots")), 4)
+	assert_gt(float(stage.call("length")), 30.0)
+	for i: int in 8:
+		stage.call("seek", float(stage.call("length")) * i / 7.0)
 	stage.free()
 	await wait_process_frames(2)
 
@@ -109,3 +113,29 @@ func test_the_shadow_filter_is_only_told_when_it_changes() -> void:
 	assert_between(sent, told, told + 1)
 	for f: String in ["res://autoload/Settings.gd"]:
 		assert_eq(FileAccess.get_file_as_string(f).count("shadow_filter_set_quality("), 2, "one place tells it")
+
+
+## One piece of every kind is drawn by itself; a second of the same material and mesh needs nothing new.
+func test_only_a_new_kind_of_piece_is_drawn_alone() -> void:
+	var seen: Dictionary = {}
+	var a := MeshInstance3D.new()
+	a.mesh = BoxMesh.new()
+	a.material_override = StandardMaterial3D.new()
+	var b := MeshInstance3D.new()
+	b.mesh = BoxMesh.new()
+	b.material_override = StandardMaterial3D.new()
+	(b.material_override as StandardMaterial3D).albedo_color = Color.RED
+	assert_true(FinishAhead.is_new(a, seen))
+	assert_false(FinishAhead.is_new(b, seen), "another colour is the same shader")
+	(b.material_override as StandardMaterial3D).transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	assert_true(FinishAhead.is_new(b, seen), "see-through is another")
+	b.material_override = StandardMaterial3D.new()
+	b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	assert_true(FinishAhead.is_new(b, seen), "without a shadow it is drawn in another way")
+	var crowd := MultiMeshInstance3D.new()
+	crowd.multimesh = MultiMesh.new()
+	crowd.multimesh.mesh = a.mesh
+	crowd.material_override = a.material_override
+	assert_true(FinishAhead.is_new(crowd, seen), "many at once is another")
+	for n: Node in [a, b, crowd]:
+		n.free()

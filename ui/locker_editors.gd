@@ -209,7 +209,7 @@ static func bot_rows(fleet: Fleet, type_id: String) -> Array:
 			var cand: Dictionary = cur.duplicate()
 			cand[slot] = id
 			var it: Dictionary = {"id": "part_" + id, "cat": "parts", "icon": "star", "name": "%s: %s" % [RobotBuilder.slot_name(slot), _tr(str(p.get("name", id)))],
-				"desc": _tr(str(p.get("desc", ""))), "price": price, "table": [], "requires": "",
+				"desc": RobotBuilder.part_text(id, type_id), "price": price, "table": [], "requires": "",
 				"custom_id": "%s_%d_part_%s_%d" % [type_id, tier, id, cur.hash()], "wearable": owned, "purchase_sound": not owned,
 				"custom": func(_w: Node) -> Control: return LockerEditors._bot_preview(type_id, cand, tier)}
 			if worn:
