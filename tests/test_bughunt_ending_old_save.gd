@@ -7,9 +7,12 @@ extends GutTest
 var _flags: Dictionary
 var _homeward: Variant
 var _args: Dictionary
+var _profile: Dictionary
 
 
 func before_each() -> void:
+	_profile = CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
 	_flags = GameState.flags.duplicate(true)
 	_homeward = GameState.world.get("homeward")
 	_homeward = (_homeward as Dictionary).duplicate(true) if _homeward is Dictionary else null
@@ -19,6 +22,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	CradleMode.profile = _profile
 	GameState.flags = _flags
 	if _homeward == null:
 		GameState.world.erase("homeward")

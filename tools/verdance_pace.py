@@ -349,7 +349,7 @@ class Run:
                         and self.studied.issuperset(n["requires"])):
                     add("Study " + n["name"], {"cubes": n["cost"]}, lambda uid=uid: self.start_study(uid), 1)
         # The first of each optional robot. They do not add to cleaning or sales here:
-        # Seedling and Drip plant and water, a Finder digs, a Skimmer works the lakes.
+        # Seedling and Drip plant and water, a Finder looks for Parts, a Skimmer works the lakes.
         for uid, opened in (("finder", self.count("haulbug") > 0),
                             ("skimmer", self.base >= 3 or self.time > self.times.get("Scoopie", 0) + 35 and self.count("haulbug")),
                             ("seedling", "seedling_blueprint" in self.studied),

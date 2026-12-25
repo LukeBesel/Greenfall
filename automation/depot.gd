@@ -208,16 +208,48 @@ func _physics_process(delta: float) -> void:
 			if _chest_wait <= 0.0:
 				_chest_wait = CHEST_EVERY_S
 	# Ground deliveries still run while the pilot is away.
-	# [grow] Every bale in the world is looked at each tick, and most lie nowhere near this scale: one
-	# distance rules those out before pad_contains turns the point into the pad's frame.
+	# [grow] Most bales lie nowhere near this scale: one distance rules those out before pad_contains
+	# turns the point into the pad's frame.
 	var at: Vector3 = global_position
 	var reach2: float = _reach_sq()
-	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
-		var c: JunkCube = n
+	for v: Variant in _bales_at_hand(delta):
+		if not is_instance_valid(v) or not (v as Node).is_inside_tree():
+			continue
+		var c: JunkCube = v
 		if c.global_position.distance_squared_to(at) > reach2 or c.carried or c.claimed:
 			continue
 		if pad_contains(c.global_position) and (JunkCube.planet_radius > 0.0 or c.global_position.y < INTAKE_HEIGHT):
 			_swallow(c)
+
+
+## [perf] Every scale of every base looked at every bale in the world in each physics tick, two to
+## five times a frame, and an hour of play leaves a hundred and more lying about. Only those within
+## AT_HAND_M matter until the next look: a bale would need 40 m/s to come from farther away. A bale
+## that is made, sold or taken off the map changes the count, and then all are looked at at once.
+const LOOK_EVERY_S: float = 0.2
+const AT_HAND_M: float = 8.0
+var _at_hand: Array = []
+var _at_hand_n: int = -1
+var _look_t: float = 0.0
+
+
+func _bales_at_hand(delta: float) -> Array:
+	var tree := get_tree()
+	if _reach_sq() == INF:  # a flat district: its own height rule, and few bales
+		return tree.get_nodes_in_group("junk_cube")
+	_look_t -= delta
+	var n: int = tree.get_node_count_in_group("junk_cube")
+	if _look_t > 0.0 and n == _at_hand_n:
+		return _at_hand
+	_look_t = LOOK_EVERY_S
+	_at_hand_n = n
+	_at_hand = []
+	var at: Vector3 = global_position
+	var far2: float = pow(sqrt(_reach_sq()) + AT_HAND_M, 2.0)
+	for c: Node in tree.get_nodes_in_group("junk_cube"):
+		if (c as JunkCube).global_position.distance_squared_to(at) <= far2:
+			_at_hand.append(c)
+	return _at_hand
 
 
 ## Emptying the chest looks for the bin and asks about its rules: not in every one of 120 ticks a second.

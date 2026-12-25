@@ -1,0 +1,98 @@
+{
+ "A   C L I P B O A R D   ·   N O T E S": {
+  "de": "E I N   K L E M M B R E T T   ·   N O T I Z E N",
+  "es": "U N   P O R T A P A P E L E S   ·   N O T A S",
+  "fr": "U N   P O R T E - B L O C   ·   N O T E S",
+  "ja": "ク リ ッ プ ボ ー ド   ·   メ モ",
+  "pt_BR": "U M A   P R A N C H E T A   ·   A N O T A Ç Õ E S",
+  "zh_CN": "写 字 板   ·   笔 记"
+ },
+ "A   P O S T E R   ·   %d  O F  %d": {
+  "de": "E I N   P L A K A T   ·   %d  V O N  %d",
+  "es": "U N   C A R T E L   ·   %d  D E  %d",
+  "fr": "U N E   A F F I C H E   ·   %d  S U R  %d",
+  "ja": "ポ ス タ ー   ·   %d / %d",
+  "pt_BR": "U M   C A R T A Z   ·   %d  D E  %d",
+  "zh_CN": "海 报   ·   %d / %d"
+ },
+ "Brown tabby": {
+  "de": "Braun getigert",
+  "es": "Atigrado marrón",
+  "fr": "Tigré brun",
+  "ja": "キジトラ",
+  "pt_BR": "Rajado marrom",
+  "zh_CN": "棕虎斑"
+ },
+ "Calico": {
+  "de": "Dreifarbig",
+  "es": "Tricolor",
+  "fr": "Tricolore",
+  "ja": "三毛",
+  "pt_BR": "Tricolor",
+  "zh_CN": "三花"
+ },
+ "Chestnut": {
+  "de": "Kastanienbraun",
+  "es": "Castaño",
+  "fr": "Châtain",
+  "ja": "栗色",
+  "pt_BR": "Castanho",
+  "zh_CN": "栗色"
+ },
+ "Corgi pup": {
+  "de": "Corgi-Welpe",
+  "es": "Cachorro de corgi",
+  "fr": "Chiot corgi",
+  "ja": "コーギーの子犬",
+  "pt_BR": "Filhote de corgi",
+  "zh_CN": "柯基幼犬"
+ },
+ "Raccoon": {
+  "de": "Waschbär",
+  "es": "Mapache",
+  "fr": "Raton laveur",
+  "ja": "アライグマ",
+  "pt_BR": "Guaxinim",
+  "zh_CN": "浣熊"
+ },
+ "Red fox": {
+  "de": "Rotfuchs",
+  "es": "Zorro rojo",
+  "fr": "Renard roux",
+  "ja": "アカギツネ",
+  "pt_BR": "Raposa-vermelha",
+  "zh_CN": "赤狐"
+ },
+ "Retriever pup": {
+  "de": "Retriever-Welpe",
+  "es": "Cachorro de retriever",
+  "fr": "Chiot retriever",
+  "ja": "レトリバーの子犬",
+  "pt_BR": "Filhote de retriever",
+  "zh_CN": "寻回犬幼犬"
+ },
+ "Silver tabby": {
+  "de": "Silbern getigert",
+  "es": "Atigrado plateado",
+  "fr": "Tigré argenté",
+  "ja": "サバトラ",
+  "pt_BR": "Rajado prateado",
+  "zh_CN": "银虎斑"
+ },
+ "T I M E   C A P S U L E   ·   L E T T E R": {
+  "de": "Z E I T K A P S E L   ·   B R I E F",
+  "es": "C Á P S U L A   D E L   T I E M P O   ·   C A R T A",
+  "fr": "C A P S U L E   T E M P O R E L L E   ·   L E T T R E",
+  "ja": "タ イ ム カ プ セ ル   ·   手 紙",
+  "pt_BR": "C Á P S U L A   D O   T E M P O   ·   C A R T A",
+  "zh_CN": "时 间 胶 囊   ·   信"
+ },
+ "Tuxedo": {
+  "de": "Schwarz-weiß",
+  "es": "Blanco y negro",
+  "fr": "Noir et blanc",
+  "ja": "白黒",
+  "pt_BR": "Preto e branco",
+  "zh_CN": "黑白"
+ }
+}

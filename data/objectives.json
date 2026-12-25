@@ -51,7 +51,7 @@
     {
       "id": "power",
       "text": "Burn 3 bales",
-      "desc": "Press {cube} to bale. On the check, it makes 50% more.",
+      "desc": "Press {cube} to bale. On the check, it makes the most.",
       "type": "stat",
       "key": "cubes_cashed",
       "target": 3,

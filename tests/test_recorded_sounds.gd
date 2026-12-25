@@ -51,6 +51,48 @@ func test_rimes_finish_moment_has_its_sounds() -> void:
 	assert_eq(lap.loop_mode, AudioStreamWAV.LOOP_FORWARD, "the lapping loops on")
 
 
+## A film, the soup's pump and Engine Nine's tank play the lapping water once: it is a loop, and ran on until the game closed.
+## (At a pitch of 4 its 12 seconds last 3.)
+func test_a_loop_played_as_a_single_sound_comes_to_an_end() -> void:
+	var lap: AudioStream = Audio.streams_of("lake_lap")[0]
+	Audio.film_cue("lake_lap", 4.0, -10.0)
+	for i: int in 2:
+		await wait_seconds(0.2)  # the same sound twice in one moment is dropped
+		Audio.play("lake_lap", 4.0, -10.0)
+	assert_eq(_sounding(lap), 3, "all three are heard")
+	await wait_seconds(4.5)
+	assert_eq(_sounding(lap), 0, "and are over once they have played through")
+
+
+## The player may have a new sound by then: that one is not cut off.
+func test_the_end_of_a_loop_leaves_the_next_sound_alone() -> void:
+	var lap: AudioStream = Audio.streams_of("lake_lap")[0]
+	Audio.play("lake_lap", 4.0, -10.0)
+	var p: AudioStreamPlayer = null
+	for q: AudioStreamPlayer in Audio._players:
+		if q.playing and q.stream == lap:
+			p = q
+	assert_not_null(p)
+	if p == null:
+		return
+	p.stop()
+	Audio._next_player = Audio._players.find(p)
+	Audio.play("ice_crack", 1.0, -12.0, 0.0)
+	assert_ne(p.stream, lap, "the player has the next sound")
+	await wait_seconds(4.0)
+	assert_true(p.playing, "which plays to its own end")
+	assert_gt(p.volume_db, -40.0, "at its own level")
+	p.stop()
+
+
+func _sounding(stream: AudioStream) -> int:
+	var n: int = 0
+	for p: AudioStreamPlayer in Audio._players:
+		if p.playing and p.stream == stream:
+			n += 1
+	return n
+
+
 ## [finish-sounds] Ochre's finish film (water comes back to the pit): one recorded sound per shot.
 func test_ochres_finish_film_has_its_sounds() -> void:
 	for sound: String in ["ochre_seep", "ochre_well", "ochre_fall", "ochre_stream", "ochre_pond", "ochre_pump", "ochre_glint", "ochre_swell"]:

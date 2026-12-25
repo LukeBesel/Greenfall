@@ -157,6 +157,8 @@ func _apply_repairs() -> void:
 		node.visible = roof != null
 		if roof and node.mesh != roof:
 			node.mesh = roof
+		for panel: CollisionShape3D in cap.later:
+			panel.visible = repaired
 	if _roofs and roofs_changed:
 		_join_caps()
 	for batch: FacadeBatch in touched:
@@ -486,6 +488,19 @@ func _flush_block(key: Vector2i, roofline: bool) -> void:
 			mi.visibility_range_end = DETAIL_RANGE
 			mi.visibility_range_end_margin = 20.0
 		add_child(mi)
+	# A broken front and its repair mostly have the same hoods: one panel for both. A hood that
+	# only the repair brings has its panel from then on.
+	var seen: Array[Vector3] = []
+	var later: Array[CollisionShape3D] = []
+	for ledge: Array in _detail.ledges:
+		var at: Transform3D = ledge[0]
+		if not seen.has(at.origin):
+			seen.append(at.origin)
+			var panel := StreetDressing.view_panel(self, at, ledge[1])
+			if ledge.size() > 2:
+				panel.visible = _done.has(key)
+				later.append(panel)
+	_detail.ledges.clear()
 	# Only a damaged block gets a removable cap. No overlapping copies of
 	# the walls, no new collision bodies, and no rubble hidden under repairs.
 	if not _detail.roof_damage.empty():
@@ -498,7 +513,7 @@ func _flush_block(key: Vector2i, roofline: bool) -> void:
 			cap.visibility_range_end = DETAIL_RANGE
 			cap.visibility_range_end_margin = 20.0
 		add_child(cap)
-		_caps[key] = {"node": cap, "broken": cap.mesh, "clean": null if _mended.empty() else _mended.mesh(c)}
+		_caps[key] = {"node": cap, "broken": cap.mesh, "clean": null if _mended.empty() else _mended.mesh(c), "later": later}
 		if LowMerge.wanted():
 			_caps[key].merge({"broken_g": _detail.roof_damage, "clean_g": _mended})
 	_detail.roof_damage = null
@@ -758,7 +773,10 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 	_detail.way_in = Vector2(ShopBay.DOOR_BAY, ShopBay.DOOR_BAY + 1) * BAY if shop else Vector2.ZERO
 	if ruin_from < floors and _detail.roof_damage != null:
 		_detail.kit_roof(_detail.roof_damage, _detail.roof_damage, r, face, mass_h, floors, kit == FAC, int(bd["seed"]), true)
+		var broken: int = _detail.ledges.size()
 		_detail.kit_roof(_mended, _mended, r, face, height, floors, kit == FAC, int(bd["seed"]), false, true)
+		for i: int in range(broken, _detail.ledges.size()):
+			(_detail.ledges[i] as Array).append(true)  # comes with the repair
 	else:
 		_detail.kit_roof(_body, _det, r, face, mass_h, floors, kit == FAC, int(bd["seed"]), ruin_from < floors)
 	# [art3] Ivy over most kit fronts (two cut-out cards; the growth is in the shader). Drawn from the

@@ -262,6 +262,15 @@ static func guide(unit: Dictionary, bot: SphereBot, dt: float) -> void:
 		bot.heading = SphereMath.tangent_dir(bot.heading, bot.dir)
 
 
+## Its new speed after an upgrade. On the way out it still takes the bends carefully and has the new
+## speed afterwards: leave() used to put the old one back.
+static func cruise(unit: Dictionary, bot: SphereBot, speed: float) -> void:
+	if unit.has("way_speed"):
+		unit["way_speed"] = speed
+		speed = minf(speed, CAREFUL_M_S)
+	bot.speed = speed
+
+
 static func leave(unit: Dictionary, bot: SphereBot) -> void:
 	if unit.has("way_speed"):
 		bot.speed = float(unit["way_speed"])

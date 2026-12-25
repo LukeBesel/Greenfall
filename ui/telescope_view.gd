@@ -714,7 +714,8 @@ static func _crew_info(en: Dictionary, snap: Dictionary, share: float, detailed:
 	var line: String = TranslationServer.translate("%s\nPlanet %d%% clean · %d robots\nLast visit %s")
 	if not snap.get("globe", false):
 		line = TranslationServer.translate("%s\nDistrict %d%% clean · %d robots\nLast visit %s")
-	return line.replace("%d%%", "%s%%") % [title, _percent_number(share, detailed, projected), robots, ago]
+	var at := line.find("%d")  # the share comes as text; some languages have a space before the sign
+	return (line.left(at) + "%s" + line.substr(at + 2)) % [title, _percent_number(share, detailed, projected), robots, ago]
 
 
 func _refresh_remote() -> void:

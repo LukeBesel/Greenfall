@@ -22,7 +22,7 @@
   "stow_why": "The robots keep a box of straw free for it.",
   "clear_why": "Clear glass: there is a bright patch on the ground.",
   "cloudy": "This piece is cloudy",
-  "cloudy_why": "Hardly any light comes through. Put it down with E, or bring it: it makes a softer light.",
+  "cloudy_why": "Hardly any light comes through. Put it down with {interact}, or bring it: it makes a softer light.",
   "down_prompt": "put the glass down",
   "stow_prompt": "lay the glass in the straw",
   "packed_line": "All three are lying soft. The robots will polish them on the way, and they put in an old mirror as well.",
@@ -41,7 +41,7 @@
   "crank_why": "It turns the lens.",
   "crank_prompt": "hold to turn the light",
   "turn": {"buoy": "Shine the light on the buoy", "rock": "Shine the light on the rock", "boat": "Shine the light on the old boat"},
-  "turn_why": "Walk round the crank, or hold E. Let the light rest there. %d of 3 have answered.",
+  "turn_why": "Walk round the crank, or hold {interact}. Let the light rest there. %d of 3 have answered.",
   "last": ["Look at that, Lumi. They were all still there, waiting for a light.", "It will go round by itself, every night.", "Glass from Ochre. Whoever is out there can find the way home now."],
   "done": "The Pan Light shines over the water."
 }

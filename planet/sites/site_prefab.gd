@@ -73,6 +73,11 @@ func build() -> void:
 			if cs and cs.shape is ConcavePolygonShape3D:
 				var shape := cs.shape as ConcavePolygonShape3D
 				previous[shape.get_faces()] = shape
+	# Ochre's yard stands round Lumi when it goes up a level: old out and new in within one frame.
+	var budget: BuildBudget = BuildBudget.current
+	var at_once: bool = planet_id == "ochre" and content != null
+	if at_once:
+		BuildBudget.current = null
 	if content:
 		content.free()
 		content = null
@@ -81,24 +86,49 @@ func build() -> void:
 		body = null
 	var holder := Node3D.new()
 	holder.name = "Content"
+	holder.visible = not BuildBudget.active() or BuildBudget.current.play_slice_us == 0  # in play it shows once it is whole
 	add_child(holder)
 	if builder.is_valid():
 		var made: Variant = await builder.call(holder, stage, restoration)
 		if made is Node and is_instance_valid(made) and (made as Node).has_signal("made") and not bool((made as Node).get("_made")):
 			await (made as Node).made  # [v6qa] the site's own signal: dropped cleanly if the town is freed mid-build
+	if BuildBudget.closing:
+		return
 	content = holder
-	_busy = false
-	if _again:
-		_again = false
-		if not (restyler.is_valid() and bool(restyler.call(content, stage, restoration))):
-			build()
-			return
+	if not _dress_again():
+		return
 	if not _has_own_bodies(holder):
-		body = collision_for(holder, self, previous, true)
+		if BuildBudget.active():
+			body = await _collision_in_steps(holder)
+			if BuildBudget.closing:
+				return
+			if _again:  # a new level came while the walls went up
+				if not _dress_again():
+					return
+				body.free()
+				body = collision_for(holder, self, {}, true)
+		else:
+			body = collision_for(holder, self, previous, true)
+	_busy = false
+	holder.visible = true
+	if at_once:
+		BuildBudget.current = budget
 	_default_anchors()
 	build_ms = Time.get_ticks_msec() - t0
 	is_built = true
 	rebuilt.emit()
+
+
+## What was asked for while it went up. False: it is being built anew.
+func _dress_again() -> bool:
+	if not _again:
+		return true
+	_again = false
+	if restyler.is_valid() and bool(restyler.call(content, stage, restoration)):
+		return true
+	_busy = false
+	build()
+	return false
 
 
 func set_stage(l: int) -> void:
@@ -124,6 +154,9 @@ func set_state(l: int, r: float) -> void:
 
 
 func _restyle() -> void:
+	if _busy and content:  # its walls are still going up
+		_again = true
+		return
 	if content and restyler.is_valid() and bool(restyler.call(content, stage, restoration)):
 		# A re-dress shows and hides stage groups. A generated body must follow what is shown.
 		if body and not _has_own_bodies(content):
@@ -236,24 +269,126 @@ static func collision_for(root: Node3D, owner_node: Node3D, previous: Dictionary
 	owner_node.add_child(sb)
 	var inv: Transform3D = owner_node.global_transform.affine_inverse() if owner_node.is_inside_tree() else Transform3D.IDENTITY
 	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
-		var mi: MeshInstance3D = n
-		if mi.mesh == null or not mi.visible or shown_only and not _shown(mi, root):
-			continue  # hidden itself or by a stage group (TideSite Ruin / Green / Future)
-		var ab: AABB = mi.mesh.get_aabb()
-		if ab.size.y < MIN_COLLIDE_H or mi.has_meta("no_collide"):
-			continue
-		# Match the complete local triangle list, including winding. Names,
-		# bounds and even stage labels can coincide across different layouts.
-		var shape: Shape3D = previous.get(mi.mesh.get_faces()) if not previous.is_empty() else null
-		if shape == null:
-			shape = mi.mesh.create_trimesh_shape()
-		if shape == null:
-			continue
-		var cs := CollisionShape3D.new()
-		cs.shape = shape
-		cs.transform = _rel_xf(mi, owner_node, inv)
-		sb.add_child(cs)
+		var cs: CollisionShape3D = _solid(n as MeshInstance3D, root, owner_node, inv, previous, shown_only)
+		if cs != null:
+			sb.add_child(cs)
 	return sb
+
+
+## collision_for() for a base that goes up in play or behind the loading screen, a few ms a frame.
+func _collision_in_steps(root: Node3D) -> StaticBody3D:
+	var sb := StaticBody3D.new()
+	sb.name = "SiteBody"
+	sb.collision_layer = 1
+	sb.collision_mask = 0
+	add_child(sb)
+	var inv: Transform3D = global_transform.affine_inverse() if is_inside_tree() else Transform3D.IDENTITY
+	# The physics engine builds a shape only at its next step, where no clock here sees it (about 1.5 ms
+	# for 1000 triangles): so many triangles a frame, and no more.
+	var most: int = SHAPE_TRIS if BuildBudget.active() and BuildBudget.current.play_slice_us > 0 else SHAPE_TRIS * 6
+	var laid: int = 0
+	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
+		if not is_instance_valid(n) or (n as MeshInstance3D).mesh == null:
+			continue
+		var mi: MeshInstance3D = n
+		var tris: int = _triangles(mi.mesh)
+		if tris <= SHAPE_TRIS:
+			if laid > 0 and laid + tris > most:
+				if not await BuildBudget.breath("site collision"):
+					return sb
+				laid = 0
+				if not is_instance_valid(mi):
+					continue
+			var cs: CollisionShape3D = _solid(mi, root, self, inv, {}, true)
+			if cs != null:
+				sb.add_child(cs)
+				laid += tris
+		elif _collides(mi, root, true):
+			# A whole building in one shape is up to a tenth of a second of work: in pieces.
+			var xf: Transform3D = _rel_xf(mi, self, inv)
+			var pieces: Array[PackedVector3Array] = []
+			for k: int in mi.mesh.get_surface_count():
+				var arrays: Array = mi.mesh.surface_get_arrays(k)
+				if not await BuildBudget.done(BuildBudget.add_task(_cut_faces.bind(arrays, pieces), "site collision"), "site collision"):
+					return sb
+			for piece: PackedVector3Array in pieces:
+				@warning_ignore("integer_division")
+				var n_tris: int = piece.size() / 3
+				if laid > 0 and laid + n_tris > most:
+					if not await BuildBudget.breath("site collision"):
+						return sb
+					laid = 0
+				var shape := ConcavePolygonShape3D.new()
+				shape.set_faces(piece)
+				var part := CollisionShape3D.new()
+				part.shape = shape
+				part.transform = xf
+				sb.add_child(part)
+				laid += n_tris
+		if BuildBudget.due() and not await BuildBudget.breath("site collision"):
+			return sb
+	return sb
+
+
+const SHAPE_TRIS: int = 5000
+
+
+static func _triangles(mesh: Mesh) -> int:
+	var am := mesh as ArrayMesh
+	if am == null:
+		return 0
+	var n: int = 0
+	for k: int in am.get_surface_count():
+		var c: int = am.surface_get_array_index_len(k)
+		n += c if c > 0 else am.surface_get_array_len(k)
+	@warning_ignore("integer_division")
+	return n / 3
+
+
+## On a worker: a surface's triangles in pieces of about SHAPE_TRIS. Cut where one part of the model ends
+## (the next triangle shares no corner with the last), so no flat face gets a seam in the middle.
+static func _cut_faces(arrays: Array, out: Array[PackedVector3Array]) -> void:
+	var v: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+	if idx.is_empty():
+		idx.resize(v.size())
+		for i: int in v.size():
+			idx[i] = i
+	var piece := PackedVector3Array()
+	var top: int = -1  # the highest corner used so far: parts are added one after the other
+	for i: int in range(0, idx.size() - 2, 3):
+		var low: int = mini(idx[i], mini(idx[i + 1], idx[i + 2]))
+		if piece.size() >= SHAPE_TRIS * 3 and low > top:
+			out.append(piece)
+			piece = PackedVector3Array()
+		top = maxi(top, maxi(idx[i], maxi(idx[i + 1], idx[i + 2])))
+		piece.append(v[idx[i]])
+		piece.append(v[idx[i + 1]])
+		piece.append(v[idx[i + 2]])
+	if not piece.is_empty():
+		out.append(piece)
+
+
+static func _collides(mi: MeshInstance3D, root: Node3D, shown_only: bool) -> bool:
+	if mi.mesh == null or not mi.visible or shown_only and not _shown(mi, root):
+		return false  # hidden itself or by a stage group (TideSite Ruin / Green / Future)
+	return mi.mesh.get_aabb().size.y >= MIN_COLLIDE_H and not mi.has_meta("no_collide")
+
+
+static func _solid(mi: MeshInstance3D, root: Node3D, owner_node: Node3D, inv: Transform3D, previous: Dictionary, shown_only: bool) -> CollisionShape3D:
+	if not _collides(mi, root, shown_only):
+		return null
+	# Match the complete local triangle list, including winding. Names,
+	# bounds and even stage labels can coincide across different layouts.
+	var shape: Shape3D = previous.get(mi.mesh.get_faces()) if not previous.is_empty() else null
+	if shape == null:
+		shape = mi.mesh.create_trimesh_shape()
+	if shape == null:
+		return null
+	var cs := CollisionShape3D.new()
+	cs.shape = shape
+	cs.transform = _rel_xf(mi, owner_node, inv)
+	return cs
 
 
 static func _shown(n: Node, root: Node) -> bool:

@@ -1,5 +1,28 @@
 # Pacing sheet · 13 December 2026
 
+## Ochre after its last base, 25 December 2026
+
+Eight lamp roads followed each other from about minute 97 to 170. Three of the hand-made jobs now stand between them, each at the base where the road before it ends, and a step leads to the drawings of the late works. Test player from the earned landing save, one run each:
+
+| | Before | With |
+|---|---|---|
+| The next planet opens (25%) | minute 192 and 201 | minute 190, 12,612 Parts |
+| The three jobs | after the story, at 20% to 30% | minutes 99, 128 and 150, one to two and a half minutes each |
+
+The test player knows the answers of these jobs. The three pay 30 to 50 million Glass, about three to five minutes of income then. The cleaning goals pay 20 to 150 million Glass on Ochre, 1.5 to 12 billion Salt on Tidewell, 5 and 10 million on Rime and 5 to 40 trillion Ingots on Anvil (before: 30,000 to 1 million). That is half a minute to a few minutes of income at that hour. On Rime and Anvil such a goal never pays more than a tenth of all that was earned there (`pay_least` in route.json), because Anvil's income grows ten thousandfold with its last bases. Money stays on its planet. The run was played before the cleaning goals on Ochre were raised; only the one at 20% comes earlier than the opening.
+
+## Parts pile up late: Lumi's scoop finds fewer from 5,000 on, 25 December 2026
+
+Late on a planet Lumi's wide, fast scoop found about 700 Parts a minute with nothing left to buy, and they went along to the next planet, where a drive costs 500. Counted by source: nearly all of it was the scoop (scrap and robot parts), not bases, goals or robots. Since then the scoop finds a quarter as many while the wallet holds 5,000 or more, or the price of the next rocket if that is higher (Mk IV: 10,000). `full_store` in data/parts.json, `RobotParts.scoop_share()`. Nothing is taken from a save; everything else pays in full.
+
+| Test player, same start | Without | With |
+|---|---|---|
+| Ochre until the next planet opens | minute 203, 20,787 Parts | minute 194, 13,619 Parts |
+| Tidewell, minute 250 | 42,550 Parts (landed with 23,240) | 11,621 Parts (landed with 492) |
+| Rime, minute 168 (both landed with 1,572) | 6,137 Parts, 12,452 at most | 5,092 Parts, 10,410 at most |
+
+The Tidewell runs did not start with the same wallet: the first carries Ochre's old pile. Neither reached the next planet: the test player did not know how to work the light in the storm night. It does now.
+
 ## When the next planet opens on planets 2 to 5, 23 December 2026 (final values)
 
 The way onward opens at a clean share plus the last step of the planet's story. Test player from the earned landing saves, game minutes.
@@ -433,7 +456,7 @@ These are checkpoints in intended order. Record actual elapsed play time, availa
 | Weigh Station | Clear at least 90% of one outpost hex and repair its scale | 450 | 26 |
 | Gantry Works wake | Recover hull plates and receive 150 Parts | 2,400 | 42 |
 
-- A pure bale doubles material value. A 90–100% fill multiplies value by 1.5. Together they pay 3× before other modifiers. The meter includes incoming pieces and highlights their share of the bar. A held manual scoop pauses for at least 0.42 seconds on entering the perfect band. Pressing locks in the displayed amount. A single overshoot up to 9% of capacity or 1.53 units, whichever is smaller, still earns the base price. More earns ×0.8. Every overfill counts toward the lumpy bale achievement. The auto-growth Clean level lists 25 cubes. Growth after cleanup runs on the planet.
+- A pure bale doubles material value. A 90–100% fill multiplies value by 1.5. Together they pay 3× before other modifiers. The meter includes incoming pieces and highlights their share of the bar. A held manual scoop pauses for at least 0.42 seconds on entering the perfect band. Pressing locks in the displayed amount. A single overshoot up to 9% of capacity or 1.53 units, whichever is smaller, still earns the base price. More earns ×0.8. A bale Lumi presses never makes less than the same load thrown in loose (×1.3, `dump.mult` in `data/patch.json`), so ordinary and overstuffed bales make ×1.3. Crews and machines are not graded and keep ×1. Every overfill counts toward the lumpy bale achievement. The auto-growth Clean level lists 25 cubes. Growth after cleanup runs on the planet.
 - On Verdance the early Haul Bug plan needs Salvage Logic and four clean hexes. It arrives after **420 seconds of play since the first robot** or sooner if Landing Yard has two working cleaners and six reachable, unclaimed bales. The Bot Bay sells the driver for the usual price. Lumi can keep cleaning the marked block and decide when to hire. Reaching the Haul Bug objective, base level 3 or an existing Haul Bug bypasses the last two conditions. Fast players should see the plans by the next research tick after the objective starts. Test a reload at this step.
 - Check that the Bot Bay pays 150 cubes and 55 Parts once, including after a save and reload. This covers the entire first Scoopie even when building the Bay used the last cube. Same-type builds scale by 1.35 per robot for cubes and 1.2 for Parts. Round each price up after scaling. Bench upgrades also round each level up, including bulk buys.
 

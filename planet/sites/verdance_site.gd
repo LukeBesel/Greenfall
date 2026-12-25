@@ -919,11 +919,10 @@ func _build_lots(sliced: bool = false) -> void:
 			# Codex audit #11: a restored yard is clean ground, so its crates and barrel are gone too
 			# (the rng draw stays, so the rest of the yard lays out as before).
 			var yard_clutter: bool = site_id != "start_yard" and st != "restored"
-			for p: Vector3 in [Vector3(-10.2, 0, -8.2), Vector3(10.2, 0, -3.6)]:
-				var cyaw: float = rng.randf() * 90.0
-				if yard_clutter:
-					KitProps.crate_stack(b, t * KitMesh.xf(p, Vector3(0, cyaw, 0)), 3, st)
-			if yard_clutter:
+			var cyaw: float = rng.randf() * 90.0
+			rng.randf()  # a second stack stood at (10.2, 0, -3.6), now the Sled Post's spot. The draw stays, as above
+			if yard_clutter:  # no colliders: keep these off FarYard.SPOTS (tests/test_far_yard.gd looks at the faces)
+				KitProps.crate_stack(b, t * KitMesh.xf(Vector3(-10.2, 0, -8.2), Vector3(0, cyaw, 0)), 3, st)
 				KitProps.barrel(b, t * KitMesh.xf(Vector3(-10.4, 0, 5.7)), "paint:barrel", st == "broken")
 				lot_junk.append([Vector2(c.x - 10.4, c.y + 5.7), "barrel"])
 			if st == "restored":

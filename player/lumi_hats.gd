@@ -1,0 +1,113 @@
+extends RefCounted
+## The hats Lumi wins in the races (data/races.json, data/style_parts.json "head"), worn in the Locker's
+## Head slot. Each sits on "head_top", looking along -Z like he does; y 0 is the top of his head.
+
+const SIZE: float = 1.2
+const NAVY := "pad:#24405e"
+const CREAM := "pad:#f1e8d2"
+const STRAW := "wood:#d8b56a"
+const RED := "pad:#c8452f"
+const LEATHER := "pad:#6b4128"
+const KNIT := "pad:#2f8f9d"
+const YELLOW := "paint:#eab13a"
+const BRASS := "paint:#c4933a"
+
+
+static func has(kind: String) -> bool:
+	return kind.begins_with("hat_")
+
+
+static func build(kind: String) -> Node3D:
+	var root := Node3D.new()
+	root.name = "lumi_" + kind
+	var b := KitMesh.Builder.new(6300 + absi(kind.hash() % 90), {}, "restored")
+	match kind:
+		"hat_captain": _captain(b)
+		"hat_goggles": _goggles(b)
+		"hat_straw": _straw(b)
+		"hat_bobble": _bobble(b)
+		"hat_hard": _hard(b)
+	var m: MeshInstance3D = KitMesh.instance(b, "restored", true)
+	m.layers = 1 | PatchModel.HERO_LAYER
+	m.scale = Vector3.ONE * SIZE
+	if kind == "hat_hard":
+		m.position.y = 0.035
+	root.add_child(m)
+	return root
+
+
+static func _turned(b: KitMesh.Builder, key: String, profile: Array, t: Transform3D = Transform3D.IDENTITY, sides: int = 28) -> void:
+	var p := PackedVector3Array()
+	for v: Vector2 in profile:
+		p.append(Vector3(v.x, v.y, 0.3))
+	b.add(key, KitMesh.lathe(p, sides), t)
+
+
+## A flat piece bent round the head: a cap's peak. From `r0` to `r1`, over the angles a0 to a1.
+static func _peak(b: KitMesh.Builder, key: String, r0: float, r1: float, y: float, dip: float, wide: float) -> void:
+	for i: int in 11:
+		var a: float = lerpf(-wide, wide, i / 10.0)
+		var k: float = cos(a / wide * PI * 0.5)
+		var out: float = lerpf(r0, r1, sqrt(maxf(k, 0.0)))
+		var mid: float = (r0 + out) * 0.5
+		var t := Transform3D(Basis(Vector3.UP, -a), Vector3.ZERO) * KitMesh.xf(Vector3(0, y - dip * 0.5, -mid), Vector3(rad_to_deg(-atan2(dip, r1 - r0)), 0, 0))
+		b.box(key, Vector3(wide * out * 0.24, 0.012, maxf(out - r0, 0.01) + 0.02), t, 0.004)
+
+
+static func _captain(b: KitMesh.Builder) -> void:
+	var tilt := KitMesh.xf(Vector3(0, -0.02, 0.0), Vector3(4, 0, -4))
+	_turned(b, NAVY, [Vector2(0.158, -0.035), Vector2(0.162, 0.0), Vector2(0.162, 0.045), Vector2(0.155, 0.05)], tilt)
+	_turned(b, CREAM, [Vector2(0.158, 0.045), Vector2(0.2, 0.075), Vector2(0.215, 0.1), Vector2(0.205, 0.122), Vector2(0.15, 0.138), Vector2(0.0, 0.142)], tilt)
+	_turned(b, BRASS, [Vector2(0.163, -0.002), Vector2(0.168, 0.002), Vector2(0.168, 0.012), Vector2(0.163, 0.016)], tilt)
+	_peak(b, "pad:#1b2733", 0.14, 0.255, -0.02, 0.045, 1.05)
+	# The badge: a small anchor.
+	b.rod(BRASS, Vector3(0, 0.03, -0.172), Vector3(0, 0.092, -0.196), 0.007, 6)
+	b.rod(BRASS, Vector3(-0.022, 0.078, -0.192), Vector3(0.022, 0.078, -0.192), 0.006, 6)
+	for s: float in [-1.0, 1.0]:
+		b.rod(BRASS, Vector3(0, 0.03, -0.174), Vector3(s * 0.03, 0.048, -0.176), 0.006, 6)
+
+
+static func _goggles(b: KitMesh.Builder) -> void:
+	_turned(b, LEATHER, [Vector2(0.0, 0.05), Vector2(0.07, 0.043), Vector2(0.13, 0.016), Vector2(0.172, -0.035), Vector2(0.186, -0.075), Vector2(0.18, -0.08)])
+	b.box("pad:#3a2a20", Vector3(0.016, 0.012, 0.3), KitMesh.xf(Vector3(0, 0.043, 0.0)), 0.004)
+	for s: float in [-1.0, 1.0]:  # two lenses pushed up on the brow
+		var t := KitMesh.xf(Vector3(s * 0.062, 0.022, -0.158), Vector3(-62, s * -14.0, 0))
+		b.cyl(BRASS, 0.055, 0.034, t, 0.01, 20)
+		b.cyl("glass", 0.043, 0.012, t * KitMesh.xf(Vector3(0, 0.026, 0)), 0.004, 18)
+		b.rod("pad:#3a2a20", Vector3(s * 0.112, 0.012, -0.14), Vector3(s * 0.182, -0.028, 0.0), 0.011, 6)
+	b.rod(BRASS, Vector3(-0.02, 0.028, -0.168), Vector3(0.02, 0.028, -0.168), 0.009, 6)
+
+
+static func _straw(b: KitMesh.Builder) -> void:
+	var tilt := KitMesh.xf(Vector3(0, -0.02, 0.01), Vector3(-5, 0, 3))
+	_turned(b, STRAW, [Vector2(0.14, -0.02), Vector2(0.3, -0.035), Vector2(0.335, -0.022), Vector2(0.33, -0.012), Vector2(0.17, 0.006), Vector2(0.158, 0.03), Vector2(0.145, 0.1), Vector2(0.1, 0.122), Vector2(0.0, 0.12)], tilt, 32)
+	_turned(b, RED, [Vector2(0.166, 0.008), Vector2(0.17, 0.012), Vector2(0.158, 0.044), Vector2(0.152, 0.046)], tilt)
+	for i: int in 5:  # loose straws at the edge
+		var a: float = i * 1.31 + 0.4
+		b.rod(STRAW, Vector3(cos(a) * 0.31, -0.035, sin(a) * 0.31), Vector3(cos(a + 0.09) * 0.37, -0.05 + 0.012 * (i % 3), sin(a + 0.09) * 0.37), 0.003, 4)
+
+
+static func _bobble(b: KitMesh.Builder) -> void:
+	_turned(b, KNIT, [Vector2(0.182, -0.03), Vector2(0.18, 0.02), Vector2(0.16, 0.07), Vector2(0.115, 0.115), Vector2(0.05, 0.14), Vector2(0.0, 0.143)])
+	_turned(b, CREAM, [Vector2(0.181, 0.012), Vector2(0.185, 0.02), Vector2(0.177, 0.042), Vector2(0.17, 0.045)])
+	for i: int in 26:  # the ribbed edge, turned up
+		var a: float = TAU * i / 26.0
+		b.rod(CREAM if i % 2 else "pad:#d9cdb2", Vector3(cos(a) * 0.192, -0.072, sin(a) * 0.192), Vector3(cos(a) * 0.19, -0.012, sin(a) * 0.19), 0.0235, 7)
+	for i: int in 34:  # the bobble, a ball of wool
+		var y: float = 1.0 - 2.0 * (i + 0.5) / 34.0
+		var a: float = i * 2.39996
+		var d := Vector3(cos(a) * sqrt(1.0 - y * y), y, sin(a) * sqrt(1.0 - y * y))
+		b.rod(RED, Vector3(0, 0.178, 0), Vector3(0, 0.178, 0) + d * 0.052, 0.013, 5)
+
+
+static func _hard(b: KitMesh.Builder) -> void:
+	_turned(b, YELLOW, [Vector2(0.178, -0.05), Vector2(0.204, -0.052), Vector2(0.206, -0.044), Vector2(0.182, -0.036), Vector2(0.176, 0.01), Vector2(0.15, 0.065), Vector2(0.09, 0.1), Vector2(0.0, 0.11)])
+	_peak(b, YELLOW, 0.17, 0.268, -0.045, 0.018, 0.95)
+	for x: float in [-0.055, 0.0, 0.055]:  # ribs over the top
+		var rib := PackedVector3Array()
+		for i: int in 9:
+			var a: float = lerpf(0.35, PI - 0.35, i / 8.0)
+			rib.append(Vector3(x, -0.045 + sin(a) * (0.158 - absf(x) * 0.35), cos(a) * 0.17))
+		b.tube(YELLOW, rib, 0.011, 6)
+	b.cyl("steel", 0.032, 0.03, KitMesh.xf(Vector3(0, 0.02, -0.178), Vector3(-80, 0, 0)), 0.008, 14)  # its lamp
+	b.cyl("glass", 0.024, 0.012, KitMesh.xf(Vector3(0, 0.022, -0.2), Vector3(-80, 0, 0)), 0.003, 14)

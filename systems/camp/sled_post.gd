@@ -6,6 +6,8 @@ extends Node3D
 ## are left you call them at a vehicle upgrade center / call space".
 ## It stands by the rocket pad of a planet's first base, where the sled is parked when it is
 ## bought, as a child of that base's prefab (so it moves with it). OrbitSites makes it.
+## Every far base can have one of its own: FarYard marks its spot, sells it and keeps whether it
+## stands (planet/sites/far_yard.gd, HubPlan.state(site)["yard"]["sled_post"]).
 
 const ID: String = "sled_post"
 const FLAG: String = "sled_owned"
@@ -15,21 +17,26 @@ const PARK := Vector3(7.0, 0.0, 2.0)
 const POST := Vector3(9.3, 0.0, 2.9)
 
 var sites: OrbitSites
+var base: int = 0  # the far base it stands at; 0 = the planet's first base
 var _registered: bool = false
 var _flag_t: float = 0.0
 
 
-static func is_built() -> bool:
+static func is_built() -> bool:  # the first base's; a far one: FarYard.is_built(site, ID)
 	return YardBuilds.built(ID)
 
 
-func setup(p_sites: OrbitSites) -> void:
+func setup(p_sites: OrbitSites, p_base: int = 0) -> void:
 	sites = p_sites
-	name = "SledPost"
+	base = p_base
+	name = "SledPost" if base == 0 else "SledPost_%d" % base
 	var m: MeshInstance3D = _kit().mi(0.1, "SledPostBody")
 	add_child(m)
 	YardArt.set_powered(m, true)
 	YardArt.solid(self, Vector3(0.5, 1.5, 0.5), Vector3(0, 0.75, 0), "SledPostSolid")
+	if base > 0:  # its FarYard shows it: the event below is the first base's post, for every one that listens
+		_register()
+		return
 	_show(is_built())
 	YardBuilds.events.built.connect(_on_built)
 
@@ -54,7 +61,11 @@ func _process(delta: float) -> void:
 		# The build is offered once there is a sled to call (YardBuilds requires_flag).
 		if HoverSled.owned_tier() > 0 and not bool(GameState.flags.get(FLAG, false)):
 			GameState.flags[FLAG] = true
-	if _registered or sites == null or sites.so == null:
+	_register()
+
+
+func _register() -> void:
+	if _registered or sites == null or sites.so == null or sites.so.w == null:
 		return
 	var ia: Interactables = sites.so.w.get("interactables") as Interactables
 	if ia == null:

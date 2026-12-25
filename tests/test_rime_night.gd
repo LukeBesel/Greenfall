@@ -19,6 +19,18 @@ class World extends Node3D:
 	var patch: Node3D
 	var objectives: Objectives
 	var interactables: Interactables
+	var launching := false
+	var orbit: SliceOrbit
+
+
+class MapOrbit extends SliceOrbit:
+	var over := true
+
+	func overlay_open() -> bool:
+		return over
+
+	func set_input(_on: bool) -> void:
+		pass
 
 
 class Land extends Node3D:
@@ -368,6 +380,69 @@ func test_the_first_lantern_is_lit_by_hand_and_a_page_is_read_once() -> void:
 	assert_eq(tale._lamp_wants(1), "page")
 	tale._use_lamp(1)
 	assert_eq(tale._lamp_wants(1), "")
+
+
+## All boards done, the last ice laid with its glasshouse, Lumi beside it.
+func _at_the_last_lamp() -> Night:
+	GameState.stats[Night.LAMP] = 1
+	for k: int in _boards().size():
+		GameState.stats[Night.key_of(k)] = _boards()[k]["beds"].size()
+	var tale: Night = _chapter(Night.DAWN)
+	var it := Night.Ice.new()
+	it.radius = 22.0
+	tale.add_child(it)
+	tale._ices[tale.boards[-1]["ice"]] = it
+	tale._lay_house(it)
+	return tale
+
+
+func _films() -> Array[Node]:
+	return get_tree().get_nodes_in_group(StoryScene.FILMS)
+
+
+## The film is up: skip it, and wait until it has given everything back.
+func _skip_the_scene(tale: Night) -> void:
+	await wait_until(func() -> bool: return not _films().is_empty(), 4.0)
+	assert_eq(_films().size(), 1, "the last scene plays")
+	for film: Node in _films():
+		film.set("skipped", true)
+	await wait_until(func() -> bool: return not tale._busy, 6.0)
+	assert_eq(int(GameState.stats.get(Night.DAWN, 0)), 1, "and the step is done")
+	Subtitles.film_hold(false)
+
+
+## M or the rocket's list in the two seconds between the last lamp and the scene: it began over the map, took
+## the map's camera for Lumi's, and gave that back at the end.
+func test_the_last_scene_waits_until_the_map_is_closed() -> void:
+	var tale: Night = _at_the_last_lamp()
+	var world: World = tale.world
+	world.orbit = autofree(MapOrbit.new())
+	var story := HomewardDirector.new()
+	story.name = "HomewardDirector"
+	story.world = world
+	story.set_process(false)
+	world.add_child(story)
+	tale._last_lamp()
+	await wait_seconds(2.4)
+	assert_eq(_films().size(), 0, "no film over the open map")
+	assert_true(tale._busy, "it is still to come")
+	(world.orbit as MapOrbit).over = false
+	await _skip_the_scene(tale)
+
+
+func test_the_last_scene_comes_later_when_lumi_has_flown_off() -> void:
+	var tale: Night = _at_the_last_lamp()
+	var world: World = tale.world
+	tale._last_lamp()
+	world.patch.position = Vector3(0, 0, 500)
+	await wait_seconds(2.4)
+	assert_eq(_films().size(), 0, "no film of a place he has left")
+	assert_eq(int(GameState.stats.get(Night.DAWN, 0)), 0, "and the step waits for it")
+	tale._tend()
+	assert_false(tale._busy, "not from afar")
+	world.patch.position = Vector3.ZERO
+	tale._tend()
+	await _skip_the_scene(tale)
 
 
 func test_after_a_while_the_next_lens_glows_until_it_is_right() -> void:

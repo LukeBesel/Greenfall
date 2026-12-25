@@ -10,6 +10,7 @@ const Plan := preload("res://planet/planets/tidewell/outskirts_plan.gd")
 
 const Coast := preload("res://planet/planets/tidewell/outskirts_coast.gd")
 const Rocks := preload("res://planet/planets/tidewell/outskirts_rocks.gd")
+const KIT_CODE: ShaderInclude = preload("res://art/kit/kit_surface.gdshaderinc")
 
 const TIMBER := Coast.WOOD
 const TIMBER_D := Coast.WOOD_D
@@ -118,7 +119,7 @@ static var _turned_mats: Dictionary = {}
 
 static func kit_shader() -> Shader:
 	if _kit_shader == null:
-		var code: String = KitMat.SHADER.code
+		var code: String = "shader_type spatial;\n" + KIT_CODE.code
 		code = code.replace("void vertex() {", "varying mat3 to_world;\nvoid vertex() {\n\tto_world = mat3(MODEL_MATRIX);")
 		code = code.replace("(MODEL_MATRIX * vec4(on, 0.0))", "vec4(to_world * on, 0.0)")
 		_kit_shader = Shader.new()

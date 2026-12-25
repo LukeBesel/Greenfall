@@ -15,13 +15,20 @@ const CHECK_S := 0.22
 const LONG_COUNT := 8
 const LONG_SHOW_S := 9.0
 const LONG_REPEAT_S := 10.5
+const QUADS := LONG_COUNT + 2  # the lamp, the cone and a long trail
+const LOOK := 20  # bytes a corner's colour and its two UVs take in the mesh
 
 var _director: GlimDirector
 var _bot: GlimBot
 var _world: Node
 var _objectives: Objectives
 var _route := Route.new()
-var _draw := ImmediateMesh.new()
+# One mesh for good, written over while the light is on. A new one each frame cost 64 to 259 ms now and
+# then on an Intel Mac.
+var _draw := ArrayMesh.new()
+var _spots := PackedVector3Array()
+var _looks := PackedByteArray()
+var _corner := 0
 var _goal: Variant
 var _hit: Variant
 var _marks: Array[Transform3D] = []
@@ -41,6 +48,19 @@ func setup(director: GlimDirector) -> void:
 	top_level = true
 	process_mode = Node.PROCESS_MODE_ALWAYS  # extinguish immediately in a paused menu
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_spots.resize(QUADS * 6)
+	_looks.resize(QUADS * 6 * LOOK)
+	var blank := []
+	blank.resize(Mesh.ARRAY_MAX)
+	blank[Mesh.ARRAY_VERTEX] = _spots
+	var white := PackedColorArray()
+	white.resize(_spots.size())
+	blank[Mesh.ARRAY_COLOR] = white
+	var flat := PackedVector2Array()
+	flat.resize(_spots.size())
+	blank[Mesh.ARRAY_TEX_UV] = flat
+	blank[Mesh.ARRAY_TEX_UV2] = flat
+	_draw.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, blank, [], {}, Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE)
 	mesh = _draw
 	var mat := ShaderMaterial.new()
 	mat.shader = Light
@@ -106,7 +126,6 @@ func _release() -> void:
 		visible = false
 		if _bot:
 			_bot.aim_lens(null)
-		_draw.clear_surfaces()
 
 
 func _reset() -> void:
@@ -267,8 +286,7 @@ func _project(camera: Camera3D, at: Vector3) -> void:
 	global_position = _lamp()
 	var alpha := smoothstep(0.0, 0.28, _age) * (1.0 - smoothstep(_show_s() - 0.44, _show_s(), _age))
 	var still := Settings.reduced_motion
-	_draw.clear_surfaces()
-	_draw.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	_corner = 0
 	var side := (first - global_position).cross(camera.global_position - global_position).normalized()
 	if side.is_zero_approx():
 		side = camera.global_basis.x
@@ -297,17 +315,35 @@ func _project(camera: Camera3D, at: Vector3) -> void:
 				pulse *= smoothstep(start, start + 0.14, _age)
 			var strength := alpha * pulse * smoothstep(0.45, 1.75, step.origin.distance_to(at))
 			_quad(step.origin - half, step.origin + half, edge, edge, 2, strength)
-	_draw.surface_end()
+	_write()
 
 
 func _quad(a: Vector3, b: Vector3, left: Vector3, right: Vector3, kind: int, alpha: float, phase: float = 0.0) -> void:
+	if _corner >= _spots.size():
+		return
 	# A cone is a trapezoid. Its lateral distance and width each interpolate
 	# linearly. Their ratio does not, so divide them per pixel in the shader.
 	var start_width := left.length() / right.length()
 	for uv: Vector2 in [Vector2(-1, 0), Vector2(1, 0), Vector2(1, 1), Vector2(-1, 0), Vector2(1, 1), Vector2(-1, 1)]:
 		var width := start_width if uv.y == 0.0 else 1.0
-		_draw.surface_set_color(Color(uv.y, 0.0 if _long else 1.0, 1.0, alpha))  # green: amber 1, Juno's cyan 0
-		_draw.surface_set_uv(Vector2(uv.x * width, width))
-		_draw.surface_set_uv2(Vector2(kind, phase))
+		var at := _corner * LOOK
+		_looks.encode_u32(at, Color(uv.y, 0.0 if _long else 1.0, 1.0, alpha).to_abgr32())  # green: amber 1, Juno's cyan 0
+		_looks.encode_float(at + 4, uv.x * width)
+		_looks.encode_float(at + 8, width)
+		_looks.encode_float(at + 12, kind)
+		_looks.encode_float(at + 16, phase)
 		var corner := a + left * uv.x if uv.y == 0.0 else b + right * uv.x
-		_draw.surface_add_vertex(corner - global_position)
+		_spots[_corner] = corner - global_position
+		_corner += 1
+
+
+## The corners not in use all lie on the last one, where they cover nothing.
+func _write() -> void:
+	var box := AABB(_spots[0], Vector3.ZERO)
+	for i: int in _corner:
+		box = box.expand(_spots[i])
+	for i: int in range(_corner, _spots.size()):
+		_spots[i] = _spots[_corner - 1]
+	custom_aabb = box
+	_draw.surface_update_vertex_region(0, 0, _spots.to_byte_array())
+	_draw.surface_update_attribute_region(0, 0, _looks)

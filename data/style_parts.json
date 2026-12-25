@@ -224,6 +224,71 @@
         }
       },
       {
+        "id": "captain",
+        "name": "Captain's cap",
+        "build": "hat_captain",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "race_tw_arches",
+            "target": 1
+          },
+          "text": "Win the Stone Arch Run on Tidewell"
+        }
+      },
+      {
+        "id": "goggles",
+        "name": "Racing goggles",
+        "build": "hat_goggles",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "race_oc_slalom",
+            "target": 1
+          },
+          "text": "Win a race on Ochre"
+        }
+      },
+      {
+        "id": "straw",
+        "name": "Straw hat",
+        "build": "hat_straw",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "race_vd_town",
+            "target": 1
+          },
+          "text": "Win a race on Verdance"
+        }
+      },
+      {
+        "id": "bobble",
+        "name": "Bobble hat",
+        "build": "hat_bobble",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "race_rm_ice",
+            "target": 1
+          },
+          "text": "Win a race on Rime"
+        }
+      },
+      {
+        "id": "hard",
+        "name": "Hard hat",
+        "build": "hat_hard",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "race_an_hunt",
+            "target": 1
+          },
+          "text": "Win a race on Anvil"
+        }
+      },
+      {
         "id": "halo",
         "name": "Halo",
         "parts": [

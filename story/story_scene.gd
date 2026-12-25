@@ -33,6 +33,15 @@ static func busy(w: Node) -> bool:
 	return is_instance_valid(eggs) and (is_instance_valid(eggs.get("_tv")) or is_instance_valid(eggs.get("_peek")))
 
 
+## Lumi stands still from now on. Without his controls he only brakes, and from the boost or the sled he slides 8 to
+## 100 m out of a shot that looks at the spot where he was.
+static func stand_still(w: Node) -> void:
+	var patch: Variant = w.get("patch") if is_instance_valid(w) else null
+	var motor: Variant = patch.get("sphere_motor") if is_instance_valid(patch) else null
+	if motor is SphereMotor:
+		(motor as SphereMotor).hv = Vector3.ZERO
+
+
 ## Lumi's controls and the camera, together. On the round world the camera is the orbit's: scenes
 ## that only looked for `world.cam` (the flat game's, null here) left it turning behind the picture.
 static func set_input(w: Node, on: bool) -> void:

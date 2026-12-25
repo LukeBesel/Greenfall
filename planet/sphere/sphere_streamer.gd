@@ -22,6 +22,7 @@ enum { VIEW = 1, BODY = 2 }
 
 const LANDING_CENTRE := &"landing_pad"
 const LANDING_CLEAR_M := 24.0
+const ROUND_SLACK_M := 40.0
 
 var grid: SphereGrid
 var terrain: SphereTerrain
@@ -66,6 +67,8 @@ var _near_set: Dictionary = {}
 var _near_keys: int = -1
 var _view_cell: int = 0
 var _want: Dictionary = {}
+## Chunks within collide_m of a low centre, as desired() found them in the last look.
+var _solid: Dictionary = {}
 
 
 ## defer_shell [v5load]: the caller builds the far shell itself with `await build_shell_async()`.
@@ -320,17 +323,22 @@ func _exit_tree() -> void:
 ## Desired LOD per chunk: 0, 1, or absent (shell only). Collision chunks are forced to LOD 0.
 func desired() -> Dictionary:
 	var want: Dictionary = {}
+	_solid.clear()
 	var view_pos := Vector3.ZERO
+	var view_alt: float = 0.0
 	var have_view: bool = false
+	# [perf] The height under each centre, asked once per look (_update_near_rings reads it too).
 	for key: Variant in _centres:
 		var c: Dictionary = _centres[key]
+		c["alt"] = terrain.altitude(c["pos"])
 		if int(c["kind"]) == VIEW:
 			view_pos = c["pos"]
+			view_alt = c["alt"]
 			have_view = true
 	var R: float = terrain.R
 	if have_view:
 		var vd: Vector3 = view_pos.normalized()
-		var alt: float = maxf(2.0, terrain.altitude(view_pos))
+		var alt: float = maxf(2.0, view_alt)
 		stats["view_alt"] = alt
 		if alt < shell_only_alt:
 			var hmax: float = terrain.macro_amp + terrain.detail_amp
@@ -353,14 +361,33 @@ func desired() -> Dictionary:
 	for key: Variant in _centres:
 		var cc: Dictionary = _centres[key]
 		var pd: Vector3 = (cc["pos"] as Vector3).normalized()
-		if terrain.altitude(cc["pos"]) > collide_m * 2.0:
+		if float(cc["alt"]) > collide_m * 2.0:
 			continue
 		var lim: float = collide_m + (hysteresis_m * 0.5)
-		for c: int in grid.chunks_within(pd, lim):
+		for c: int in _chunks_round(cc, pd, lim):
 			want[c] = 0
+			_solid[c] = true
 	return want
 
 
+## [perf] grid.chunks_within(dir, meters) for one centre, without a walk over every chunk of the
+## planet for every robot in every look: only the chunks near the place it was last looked up at
+## are measured, until it is ROUND_SLACK_M away from there. The same chunks in the same order.
+func _chunks_round(cc: Dictionary, dir: Vector3, meters: float) -> PackedInt32Array:
+	var d: Vector3 = dir.normalized()
+	if not cc.has("round") or float(cc["round_m"]) != meters or (cc["round_dir"] as Vector3).angle_to(d) * grid.radius_m > ROUND_SLACK_M:
+		cc["round_dir"] = d
+		cc["round_m"] = meters
+		cc["round"] = grid.chunks_within(d, meters + ROUND_SLACK_M + 1.0)  # 1 m: rounding
+	var a: float = meters / grid.radius_m
+	var out := PackedInt32Array()
+	for c: int in (cc["round"] as PackedInt32Array):
+		if grid.chunk_center[c].angle_to(d) - grid.chunk_radius[c] < a:
+			out.append(c)
+	return out
+
+
+## For a job that starts between two looks. A look itself reads _solid.
 func _wants_collision(c: int) -> bool:
 	for key: Variant in _centres:
 		var cc: Dictionary = _centres[key]
@@ -385,7 +412,7 @@ func _update_wants() -> void:
 			_pending.erase(c)
 	for c: int in want:
 		var l: int = want[c]
-		var coll: bool = _wants_collision(c)
+		var coll: bool = _solid.has(c)
 		# On slow frames every poll can run before the previous job is
 		# applied. Re-queuing that same upgrade would discard it forever.
 		if _jobs.has(c):
@@ -494,6 +521,7 @@ func _apply(job: SphereChunkJob) -> void:
 	if not job.faces.is_empty():
 		var body := StaticBody3D.new()
 		body.name = "Collision"
+		body.add_to_group("ground")  # how a look for obstacles tells it from a wall (TargetReach, HoverSled)
 		var cs := CollisionShape3D.new()
 		var shp := ConcavePolygonShape3D.new()
 		shp.backface_collision = true
@@ -576,7 +604,7 @@ func _update_near_rings() -> void:
 		cc["cell"] = cell
 		if int(cc["kind"]) == VIEW:
 			_view_cell = cell
-		var low: bool = rm > 0.0 and terrain.altitude(pos) < rm * 2.0
+		var low: bool = rm > 0.0 and float(cc["alt"]) < rm * 2.0
 		var k: int = cell if low else -2
 		if cc.has("ring") and int(cc.get("ring_key", -3)) == k:
 			continue

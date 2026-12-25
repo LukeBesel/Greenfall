@@ -369,7 +369,7 @@ func build(p_world: Node3D) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	w.add_to_group("persist")
 	var g: OrbitPlanet = globe
-	print("[orbit] %s f=%d near ring: pieces=%d parts=%d landmarks=%d mounds=%d" % [pid, g.grid.freq, g.field.piece_pos.size(), g.field.part_pos.size(), g.field.landmarks.size(), g.junk_view.mound_count()])
+	print("[orbit] %s f=%d near ring: pieces=%d landmarks=%d mounds=%d" % [pid, g.grid.freq, g.field.piece_pos.size(), g.field.landmarks.size(), g.junk_view.mound_count()])
 	print("[orbit] slice on the globe: R=%.0fm hexes=%d around=%.1fkm hubs=%d (nearest hub mean %.0fm, min %.0fm) loaded=%s built=%dms planet=%dms grid=%dms settle=%dms junk_fill=%dms" % [
 		g.grid.radius_m, g.grid.cell_count(), TAU * g.grid.radius_m / 1000.0, g.sites.size(), g.hub_spacing(false), g.hub_spacing(true),
 		str(loaded), Time.get_ticks_msec() - t0, g.stats["planet_ms"], g.stats["grid_ms"], g.stats["settle_ms"], g.stats["junk_fill_ms"]])
@@ -527,6 +527,7 @@ func piece_bitten(pid: int) -> void:
 ## part again and doesn't count twice), milestones, the first hex's fanfare, the event.
 ## quiet: [orbC] a robot cleaned it out of Lumi's sight: same bonus, stats and milestones, no
 ## chime or sparkles.
+## Research.unpaid_hex: no bonus (the mail boat clearing its way in a race).
 ## Visibility is independent of ownership. Nearby robots also play the clear effect.
 func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lumi: bool = false) -> void:
 	var field: SphereField = globe.field
@@ -536,7 +537,7 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 	var first: bool = not paid.has(str(hid))
 	paid[str(hid)] = true
 	GameState.orbit["hexes_paid"] = paid
-	var bonus: BigNum = Economy.hex_bonus(field.hex_total[hid] if first else 0.0)
+	var bonus: BigNum = Economy.hex_bonus(field.hex_total[hid] if first else 0.0) if not Research.unpaid_hex else BigNum.zero()
 	GameState.add_currency("cubes", bonus)
 	if first:
 		GameState.inc_stat("hexes_cleaned")
@@ -1151,6 +1152,8 @@ static func pod_body(pod: Node3D) -> StaticBody3D:
 		cs.shape = PropColliders.box_shape(Vector3(0.3, 0.8, 0.5))  # [v11film] a landing leg (was a fin slab)
 		cs.transform = fin.transform * Transform3D(Basis(), Vector3(0, 0.4, 1.15))
 		b.add_child(cs)
+	if not pod.has_node("ViewWall"):
+		YardArt.view_wall(pod, Vector3(1.8, 2.1, 1.8), Vector3(0, 1.05, 0))
 	return b
 
 

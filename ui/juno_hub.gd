@@ -218,7 +218,7 @@ func _first_page() -> String:
 	_asked = ""
 	if id == "":
 		id = str(GameState.flags.get("juno_page", ""))
-		if id not in pages():
+		if id not in pages() or id in MODES:  # an older save can remember one: J would start it every time, and Juno never open
 			id = pages()[0]
 	return id
 
@@ -416,12 +416,12 @@ func _input(event: InputEvent) -> void:
 		if _over_map(event):
 			get_viewport().set_input_as_handled()
 		return
-	if Settings.just_pressed(event, ACTION) and not event.is_echo():
+	if _opener(event, ACTION) and not event.is_echo():
 		close()
-	elif Settings.just_pressed(event, "open_globe") and not event.is_echo() and not Settings.is_pad_event(event) \
+	elif _opener(event, "open_globe") and not event.is_echo() and not Settings.is_pad_event(event) \
 			and page not in ["map", "robots"]:  # the robots' page has Tab for the job
 		go("map")
-	elif Settings.just_pressed(event, GOALS) and not event.is_echo():
+	elif _opener(event, GOALS) and not event.is_echo():
 		if page == "goals":
 			close()
 		else:
@@ -446,10 +446,15 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+## The robots' page is the yard from above: there are no rows there for the button to walk instead.
+func _opener(event: InputEvent, action: StringName) -> bool:
+	return Settings.just_pressed(event, action) if page == "robots" else MenuNav.opener(event, action)
+
+
 ## The map is up on its own key: Juno's button and the goals' go straight on from it.
 func _over_map(event: InputEvent) -> bool:
-	var juno := Settings.just_pressed(event, ACTION)
-	if event.is_echo() or not (juno or Settings.just_pressed(event, GOALS)):
+	var juno := MenuNav.opener(event, ACTION)
+	if event.is_echo() or not (juno or MenuNav.opener(event, GOALS)):
 		return false
 	var so := _so()
 	if so == null or so.layers == null or so.layers.survey == null or not so.layers.survey.can_leave() \
@@ -529,6 +534,9 @@ func _refresh() -> void:
 	_title.text = "  %s  " % (tr("Juno") if Glim.is_found() else tr("Lumi")).to_upper()
 	_keys[0].visible = pad
 	_keys[1].visible = pad
+	var shut := _keys[2].get_child(0) as PromptGlyph
+	shut.action = ACTION if page == "robots" else MenuNav.close_key(ACTION)
+	shut.refresh()
 	_confirm.visible = _pick != ""
 	_confirm.set_template(tr("{ui_accept}  confirm"))
 	_close.tooltip_text = tr("Close")

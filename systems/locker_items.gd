@@ -7,7 +7,7 @@ extends RefCounted
 const OWNED := ["pet_friends", "skins_unlocked", "style_bought", "style_earned", "ship_fittings", "treasures",
 	"trinkets", "shards_found", "museum_eggs", "codex", "visions_found"]
 const CHOICES := ["patch_skin", "lumi_style", "lumi_looks", "designs_looks_only"]
-const SECRETS := ["jukebox_encore", "egg_lost_cat"]
+const SECRETS := ["jukebox_encore", "egg_lost_cat", "race_oc_chase", "race_tw_grand"]
 
 
 static func _dict(src: Dictionary, key: String) -> Dictionary:
@@ -81,7 +81,8 @@ static func _merge(shared: Dictionary, local: Dictionary, world: String) -> Dict
 	var rev := int(shared.get("locker_revision", 0))
 	var recent := int(local.get("locker_revision", 0)) >= rev
 	var out := {"locker_revision": maxi(rev, int(local.get("locker_revision", 0)))}
-	for flag: String in ["locker_owned", "glim_repaired", "cat_friend", "cat_styled", "legacy_cats"]:
+	# photo_taught: whoever can take photos gets wildlife visits on every planet (systems/events.gd).
+	for flag: String in ["locker_owned", "glim_repaired", "cat_friend", "cat_styled", "legacy_cats", "photo_taught"]:
 		if local.get(flag, false) or shared.get(flag, false):
 			out[flag] = true
 	# Builds made once for the whole game (the camera robot) are not paid for again on the next planet.

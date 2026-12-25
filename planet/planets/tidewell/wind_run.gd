@@ -341,3 +341,19 @@ func trail_hex() -> int:
 func trail_way() -> Variant:
 	var to: Variant = trail_target()
 	return focus().get("way", to) if ready_ and trail_site() < 0 else to
+
+
+## The night at the lamp: the test player turns the light with the walking keys, as a player does.
+var _turning: bool = false
+
+func trail_play() -> bool:
+	var on: bool = ready_ and bool(watch.get("running"))
+	if on or _turning:
+		var w: float = float(watch.call("want")) if on else 0.0
+		for pair: Array in [["move_right", w], ["move_left", -w]]:
+			if float(pair[1]) > 0.05:
+				Input.action_press(pair[0], minf(float(pair[1]), 1.0))
+			else:
+				Input.action_release(pair[0])
+	_turning = on
+	return on

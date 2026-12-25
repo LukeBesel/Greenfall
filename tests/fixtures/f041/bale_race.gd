@@ -198,6 +198,7 @@ func apply(op: String) -> void:
 			if c and not far:
 				c.global_position = yard.depot.global_position + yard.depot.global_basis.y * 0.3
 				yard.depot._feed_timer = 1.0  # this tick is about the plate, not Lumi's stack
+				yard.depot._look_t = 0.0  # put there by hand from 9 m off; in play it rolls or falls there
 				yard.depot._physics_process(1.0 / 60.0)
 		"T":
 			for tw: Tween in host.get_tree().get_processed_tweens():

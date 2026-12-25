@@ -168,6 +168,11 @@ func _step() -> Dictionary:
 			"text": TranslationServer.translate(str(def["away" if out else "back"])),
 			"desc": "%s\n%s  ›  %s  ›  %s" % [TranslationServer.translate(str(def["go" if out else "back_why"])), TranslationServer.translate("Rocket"), TranslationServer.translate("Other planets"), Homeward.planet_name(port)]}
 	var card: Dictionary = {"id": "parcel", "_parcel": true, "type": "ending", "_ending": true}
+	if out and _site != 0:  # the pieces and the boxes are at the home base, where Lumi landed
+		card["text"] = TranslationServer.translate("Back to %s") % HubPlan.hub_name(goal, 0)
+		card["desc"] = TranslationServer.translate(str(def["go"]))
+		card["_base"] = 0
+		return card
 	if not out and _site != int(def["base"]):
 		card["text"] = TranslationServer.translate(str(def["hop"]))
 		card["desc"] = TranslationServer.translate(str(def["hop_why"]))
@@ -234,7 +239,8 @@ func tick(dt: float) -> void:
 		return
 	_shown += dt
 	var doing: ParcelWork = work(def)
-	offer = _shown < CARD_S and not (doing != null and doing.busy)
+	# No text: the base still builds up, and the parcel's things come after it.
+	offer = _shown < CARD_S and not (doing != null and doing.busy) and _step().has("text")
 
 
 ## Tidewell's big wind (steps tw_wind_*) is one piece from the warning to the morning: the card is its own.

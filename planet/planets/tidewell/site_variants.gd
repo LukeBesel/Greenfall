@@ -990,6 +990,12 @@ static func _rocks(site: TideSite) -> void:
 		var h: float = sk[3]
 		site._decks.append(Vector3(c.x, c.z, r * 1.25))
 		TideProps.solid_cyl(site._groups["always"], c, Basis(), Vector3(0, -1.0, 0), Vector3(0, h * 0.8, 0), r * 0.86)
+		# The stone is wider and higher than that body: the camera keeps clear of all of it.
+		var mass := Node3D.new()
+		mass.name = "SkerryView%d" % si
+		mass.position = c
+		site._groups["always"].add_child(mass)
+		YardArt.view_wall(mass, Vector3(r * 1.7, h * 1.2, r * 1.55), Vector3(0, h * 0.6, 0))
 		# A wet skirt at the waterline, the main stack, two shoulders, a pale cap.
 		nat.add(site._lumpy(si % 5, 0.3, 1.8), TidewellEnv._lxf(c + Vector3(0, -0.25, 0), Vector3(0, si * 70.0, 0), Vector3(r * 1.12, 0.75, r * 0.98)), wet)
 		nat.add(site._lumpy((si + 1) % 5, 0.42, 1.7), TidewellEnv._lxf(c + Vector3(0, h * 0.34, 0), Vector3(4, si * 40.0, -3), Vector3(r * 0.82, h * 0.72, r * 0.74)), rock)

@@ -160,6 +160,65 @@ func test_save_and_backup_damaged_loads_the_dated_copy_and_says_so() -> void:
 	_engine_errors_expected()
 
 
+## A damaged save with a whole backup and a whole dated copy, saved at these times (seconds ago).
+func _damaged_with(backup_age: float, dated_age: float) -> void:
+	var path := SaveManager.slot_path()
+	SaveManager.remove_tree(SaveManager.save_dir())
+	SaveManager.damage_notice = ""
+	DirAccess.make_dir_recursive_absolute(History.folder(path))
+	var now := Time.get_unix_time_from_system()
+	for c: Array in [[path + SaveManager.BACKUP_EXT, 100.0, now - backup_age],
+			[History._name(path, now - dated_age, "play"), 200.0, now - dated_age]]:
+		_play(c[1])
+		var d := GameState.to_dict()
+		d["saved_unix"] = c[2]
+		assert_true(SaveManager.write_dict(c[0], d))
+	_zero(path)
+	GameState.new_game()
+
+
+func test_a_damaged_save_goes_on_from_the_newest_copy() -> void:
+	var path := SaveManager.slot_path()
+	# [age of the backup, age of the dated copy, cubes in the one to load]; below 0: a clock that was ahead
+	for c: Array in [[2400.0, 60.0, 200.0], [60.0, 2400.0, 100.0], [60.0, -86400.0, 100.0]]:
+		_damaged_with(c[0], c[1])
+		var title := SaveManager.read_world(path)
+		assert_string_contains(SaveManager.title_damage(), "Continue loads a copy from")
+		assert_true(SaveManager.load_game())
+		assert_almost_eq(_cubes(), c[2], 0.01, "backup %d s old, dated copy %d s" % [c[0], c[1]])
+		assert_almost_eq(GameState.saved_unix, float(title["saved_unix"]), 0.01, "Continue loads what the title showed")
+		assert_false(SaveManager.read_dict(path).is_empty(), "back under the save's name")
+		assert_true(FileAccess.file_exists(path + SaveManager.BROKEN_EXT), "the damaged file is kept")
+		if c[2] == 200.0:
+			assert_false(SaveManager.read_dict(path + SaveManager.BACKUP_EXT).is_empty(), "the older backup stays")
+	_engine_errors_expected()
+
+
+func test_a_lost_save_comes_back_from_the_newest_copy() -> void:
+	for c: Array in [[2400.0, 60.0, 200.0], [60.0, 2400.0, 100.0]]:
+		_damaged_with(c[0], c[1])
+		DirAccess.remove_absolute(SaveManager.slot_path())
+		assert_gt(History.bring_back(SaveManager.slot_path()), 0.0)
+		assert_true(SaveManager.load_game())
+		assert_almost_eq(_cubes(), c[2], 0.01)
+
+
+func test_a_damaged_profile_goes_on_from_the_newest_copy() -> void:
+	var path := CradleMode.profile_path()
+	for c: Array in [[2400.0, 60.0, 9.0], [60.0, 2400.0, 5.0]]:
+		SaveManager.remove_tree(SaveManager.save_dir())
+		DirAccess.make_dir_recursive_absolute(History.folder(path))
+		var now := Time.get_unix_time_from_system()
+		for f: Array in [[path + SaveManager.BACKUP_EXT, 5.0, now - float(c[0])], [History._name(path, now - float(c[1]), "play"), 9.0, now - float(c[1])]]:
+			var d := CradleMode.default_profile()
+			d["starseeds"] = f[1]
+			d["saved_unix"] = f[2]
+			assert_true(SaveManager.write_dict(f[0], d))
+		_zero(path)
+		CradleMode.load_profile()
+		assert_eq(float(CradleMode.profile["starseeds"]), c[2])
+
+
 func test_copies_thin_out_with_age() -> void:
 	var have: Array[Dictionary] = []
 	var t := 1000000000.0

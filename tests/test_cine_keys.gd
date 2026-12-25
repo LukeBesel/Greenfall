@@ -102,6 +102,22 @@ func test_a_second_esc_while_a_beat_fades_out_leaves_the_hud() -> void:
 	assert_false(get_tree().paused, "the game runs")
 
 
+## The film looks at the spot where he was when it began. In the boost he slid 8 m past the camera.
+func test_lumi_stands_still_when_a_beat_begins() -> void:
+	await _settle()
+	var cc: CoreCharge = _world.get("core_charge")
+	var lumi: Patch = _world.get("patch") as Patch
+	var at: Vector3 = lumi.global_position
+	lumi.sphere_motor.hv = lumi.forward() * -18.4
+	cc.call("_play", 25)
+	await _wait(1.5)
+	assert_lt(lumi.global_position.distance_to(at), 0.5, "Lumi is where the film looks")
+	await _tap("pause")  # skip
+	await _wait(2.5)
+	await _settle()
+	assert_true((lumi.input as PlayerInput).enabled, "Lumi's controls are back")
+
+
 func test_the_codex_key_does_nothing_during_a_beat() -> void:
 	await _settle()
 	var cc: CoreCharge = _world.get("core_charge")

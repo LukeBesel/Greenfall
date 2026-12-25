@@ -453,6 +453,7 @@ func _finish_job(job: Dictionary) -> void:
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if bool(FutureLayer.CHANNELS[ch][2]) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			node.add_child(mmi)
 		mmi.multimesh.instance_count = n
+		mmi.multimesh.get_instance_transform(0)  # asked while empty, Godot keeps its own copy: later questions (the animals') don't read the graphics card back
 		mmi.multimesh.buffer = bufs[ch]
 	node.set_meta("pieces", total)
 	var pieces: int = 0

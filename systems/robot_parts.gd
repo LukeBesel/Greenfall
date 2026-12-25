@@ -1,6 +1,6 @@
 class_name RobotParts
 extends RefCounted
-## [ui2] Salvaged robot parts are Parts now. The detector, robot salvage, events, Lumi Level
+## [ui2] Salvaged robot parts are Parts now. Lumi's scoop, robot salvage, events, Lumi Level
 ## rewards and the Requests track still roll a part type and a rarity (for the toast and the
 ## "parts_found" stat), but what the player gets is Parts at the rarity's value
 ## (data/parts.json rarities[].parts: Rusty 10, Worn 25, Restored 60, Vintage 150, Legendary 450).
@@ -25,6 +25,16 @@ static func salvage(type_idx: int, rarity: int, announce: bool = true) -> float:
 	if announce:
 		EventBus.part_found.emit(type_idx, rarity)
 	return v
+
+
+## How much of its Parts Lumi's scoop finds now: all of them, or data/parts.json full_store.share
+## while the wallet already holds more than the dearest things on sale.
+static func scoop_share() -> float:
+	var c: Dictionary = Economy.parts.get("full_store", {})
+	if c.is_empty():
+		return 1.0
+	var enough := maxf(float(c["from"]), float((RocketTiers.next_def().get("cost", {}) as Dictionary).get("parts", 0.0)))
+	return float(c["share"]) if GameState.get_currency("parts").to_float() >= enough else 1.0
 
 
 ## "+25 parts" line for a find's toast.

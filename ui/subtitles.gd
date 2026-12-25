@@ -146,38 +146,50 @@ static var film_holds_toasts: bool = false
 ## Lumi and Juno are chatting (story/banter.gd): small notices and the guide wait the few seconds it
 ## takes. Speech, story lines and warnings do not, and end it (needs_bar).
 static var chat_up: bool = false
+## A race is on (planet/races/races.gd): story lines, hints and rewards wait for its end the same way.
+## Warnings still come. The music and the counters go on, unlike in a film.
+static var race_holds: bool = false
 var _held_toasts: Array[Dictionary] = []
+
+
+## A race begins (true) or is over (false).
+static func race_hold(on: bool) -> void:
+	race_holds = on
+	if on and is_instance_valid(current):
+		current._lift_toasts()
 
 
 ## A film takes the bar (true) or gives it back (false). Taking it also lifts off the toasts that are
 ## already waiting or showing: they came up in the film's subtitle place as soon as the bar was free.
 static func film_hold(on: bool) -> void:
 	film_holds_toasts = on
-	var bar: Subtitles = current
-	if not on or bar == null or not is_instance_valid(bar):
-		return
+	if on and is_instance_valid(current):
+		current._lift_toasts()
+
+
+func _lift_toasts() -> void:
 	var keep: Array[Dictionary] = []
-	for q: Dictionary in bar._queue:
+	for q: Dictionary in _queue:
 		if str(q.get("speaker", "")).begins_with("toast:"):
-			bar._held_toasts.append(q)
+			_held_toasts.append(q)
 		else:
 			keep.append(q)
-	if str(bar._cur.get("speaker", "")).begins_with("toast:") and bar._phase in [1, 2, 3]:
+	if str(_cur.get("speaker", "")).begins_with("toast:") and _phase in [1, 2, 3]:
 		# A fading page has already had its full reading time. Resume an
 		# interrupted page as part of the same turn, even at the pace cap.
-		if bar._phase != 3:
-			var resume := bar._cur.duplicate()
+		if _phase != 3:
+			var resume := _cur.duplicate()
 			if is_start(resume):
 				resume["key"] = str(resume.get("key", "")) + "#0"
-			bar._held_toasts.push_front(resume)
-		bar.show_now("")
+			_held_toasts.push_front(resume)
+		show_now("")
 	# show_now also clears pending speech. Put dialogue back afterwards.
-	bar._queue = keep
+	_queue = keep
 
 
 ## Shows the toasts a film held back (called every frame; nothing to do while one plays).
 func _flush_held_toasts() -> void:
-	if film_holds_toasts or _held_toasts.is_empty():
+	if film_holds_toasts or race_holds or _held_toasts.is_empty():
 		return
 	var held := _held_toasts.duplicate()
 	_held_toasts.clear()
@@ -748,13 +760,13 @@ func guide_ready() -> bool:
 	# takes the next pace slot.
 	if _clock - _guide_free_t < GUIDE_WAIT_S or is_busy("*"):
 		return false
-	return not (Loader.active or not visible or _under_screen or film_holds_toasts or hushed() or _is_low())
+	return not (Loader.active or not visible or _under_screen or film_holds_toasts or race_holds or hushed() or _is_low())
 
 
 ## Story notices and Juno share the same pacing. Turning off spoken
 ## subtitles leaves workbench notices on.
 func story_toast_ready() -> bool:
-	if Loader.active or not visible or _under_screen or film_holds_toasts:
+	if Loader.active or not visible or _under_screen or film_holds_toasts or race_holds:
 		return false
 	if _phase != 0 or not _queue.is_empty() or not _held_toasts.is_empty() or hushed() or _is_low():
 		return false
@@ -839,7 +851,7 @@ func dismiss_guide(id: String) -> void:
 
 ## [onboard2] A toast on the message line (see TOAST_KINDS).
 func queue_toast(text: String, kind: String = "info") -> void:
-	if film_holds_toasts:  # [g8film] the ending film has the bar: the toast waits for its end
+	if film_holds_toasts or (race_holds and kind != "warn"):  # [g8film] the ending film has the bar: the toast waits for its end
 		_held_toasts.append({"text": text, "speaker": "toast:" + kind})
 		return
 	text = tr(text) if text != "" else text
