@@ -242,8 +242,9 @@ func _lay_out() -> void:
 	line.add_gate("gate1", "main", _m("gate1"))
 	line.add_gate("gate2", "main", _m("gate2"))
 	line.add_gate("fence", "main", _m("yard_end"))
-	if not line.from_state(state.get("line", {})) or line.wagons(1).any(func(id: String) -> bool: return not _nose().has(id)):
-		_stand_by_stats()  # (or a save from before 24 Dec with a wagon in front that nothing lets go of)
+	if not line.from_state(state.get("line", {})) or line.wagons(1).any(func(id: String) -> bool: return not _nose().has(id)) \
+			or (past("deliver") and not line.wagons().is_empty()):
+		_stand_by_stats()  # (or a save from before 24 or 25 Dec with a wagon in front, or at the end, that nothing lets go of)
 	_settle_gates()
 	_build_train()
 	_build_guides()
@@ -777,7 +778,9 @@ func _drive(delta: float) -> void:
 		if absf(line.speed) < 0.12:
 			line.halt()
 			throttle = 0.0
-	for ev: Dictionary in line.step(throttle, {"max": _top(), "nose": _nose()}, delta):
+	# Once all are delivered no key lets go of a wagon, so none couples: its garden stood bare after a load.
+	var soft: float = Line.COUPLE_V if not past("deliver") else -1.0
+	for ev: Dictionary in line.step(throttle, {"max": _top(), "nose": _nose(), "couple": soft}, delta):
 		_on_event(ev)
 	if line.speed != 0.0:
 		_stood = false

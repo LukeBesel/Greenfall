@@ -505,6 +505,29 @@ func test_the_evening_waits_for_a_free_picture() -> void:
 	assert_false(_nine._busy)
 
 
+## He backs gently into a garden after the last delivery: the wagon coupled again, no key let go of it, and after a
+## load its garden stood bare.
+func test_a_delivered_wagon_stays_in_its_garden() -> void:
+	_open("nothing left")
+	_nine._climb()
+	var line: Nine.Line = _nine.line
+	line.vehicle("engine")["rev"] = false  # its back to the gardens, as when he came
+	line._span.clear()
+	_seat.bot_axis = Vector2(0.0, -0.3)
+	for i: int in 2000:
+		_nine._drive(DT)
+		if line._clanked or not line.wagons().is_empty():
+			break
+	assert_true(line._clanked, "it came up to the wagon")
+	assert_true(line.wagons().is_empty(), "and leaves it there")
+	assert_true(_nine._is_home("saplings"))
+	assert_true(line.couple("engine", "saplings"), "a save from before that has it on the train")
+	_through_a_save()
+	assert_true(_nine.line.wagons().is_empty())
+	assert_true(_nine._is_home("saplings"))
+	assert_true((_nine.land.thing("garden_2").get_node("After") as Node3D).visible, "the garden is green")
+
+
 ## The rocket can be sent off from the map while he drives: he is out of the seat before the engine hears of it. With
 ## no mark on the rails, as here, it kept its speed, and its sound went on at every other base.
 func test_the_rocket_takes_him_off_a_running_engine() -> void:
