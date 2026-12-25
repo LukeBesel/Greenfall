@@ -45,6 +45,7 @@ const SITES: Dictionary = {
 const ICE_SHADER := preload("res://planet/planets/rime/rime_ice.gdshader")
 const PROP_ICE_SHADER := preload("res://planet/planets/rime/rime_prop_ice.gdshader")
 const POOL_SHADER := preload("res://planet/planets/rime/rime_pool.gdshader")
+const Settled := preload("res://planet/planets/rime/rime_settled.gd")
 
 var site_id: String = ""
 var radius: float = 44.0
@@ -58,6 +59,9 @@ var _decks: Array[Vector3] = []
 var _ice_bounds: Array[AABB] = []
 var ice_spots: Array[Vector3] = []  # x, z, half width of each lasting block of ice: animals walk round them
 var _ice_b: Dictionary = {}  # group -> PropBatch.Batch of glassy ice (custom material, not kit)
+## Where snow and icicles have settled on things that always stand here: the builders say so, _make bakes it.
+var settled := Settled.Spots.new()
+var cold: Settled  # the snow and ice itself (rime_settled.gd), null before it is made
 ## Per-hub re-dress (opts.hub.variant): 1 mirrors and turns the feature layout, swaps paints/props.
 var variant: int = 0
 var _landmark: Dictionary = {}  # landmark_info()
@@ -177,6 +181,11 @@ func _make(p_site: String, seed_v: int, r: float, yielding: bool = false) -> voi
 	_ice_bounds.clear()
 	for g: String in _ice_b:
 		(_ice_b[g] as PropBatch.Batch).flush(_groups[g])
+	if yielding:
+		await BuildBudget.check("rime:ice2")
+	cold = Settled.new()
+	cold.bake(settled, seed_v)
+	cold.stand_in(_groups["always"])
 
 
 func set_state(p_stage: int, p_restoration: float) -> void:
@@ -194,6 +203,8 @@ func set_state(p_stage: int, p_restoration: float) -> void:
 		mi.set_instance_shader_parameter("thaw", warm)
 	for st: CPUParticles3D in _steam:
 		st.emitting = stage >= 1
+	if cold != null:
+		cold.dress(stage, restore)
 	TideProps.set_rust(self, stage, restore)
 
 
@@ -713,6 +724,12 @@ func _cabin(a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitMesh.Builder, c: V
 	TideProps.decal(a, o, bs, Vector3(-hx * 0.45, 0.7 + size.y * 0.55, hz + 0.02), Vector3(0, 0, 1), 0.9, 0.9, "logo")
 	TideProps.box(fut, o, bs, Vector3(0, 0.7 + size.y * 0.5, 0), size + Vector3(0.1, 0.1, 0.1), TideProps.m(self, "white"), Vector3.ZERO, 0.36)
 	TideProps.box(fut, o, bs, Vector3(0, 0.7 + size.y * 0.25, 0), Vector3(size.x + 0.16, 0.04, size.z + 0.16), TideProps.m(self, "lamp_cool"), Vector3.ZERO, 0.01)
+	# Icicles along both long eaves, none over the door; snow on the porch lamp; the chimney smokes when woken.
+	var edge: float = 0.7 + size.y - 0.24
+	settled.eave(o, bs, Vector3(-hx + 0.4, edge, hz + 0.005), Vector3(hx - 0.4, edge, hz + 0.005), Vector3(0, 0, 1), Vector2(dx + hx - 1.2, dx + hx + 0.4))
+	settled.eave(o, bs, Vector3(-hx + 0.4, edge, -hz - 0.005), Vector3(hx - 0.4, edge, -hz - 0.005), Vector3(0, 0, -1))
+	settled.lamp(o, bs, Vector3(dx, 0.7 + 2.45, hz + 0.05), Vector3(0, 0, 1))
+	settled.chimneys.append(o + bs * Vector3(-hx * 0.5, 0.7 + size.y + 1.45, -hz * 0.4))
 	TideProps.solid_box(_groups["always"], o, bs, Vector3(0, 0.7 + size.y * 0.5, 0), size + Vector3(0.8, 1.4, 0.3))
 	_decks.append(Vector3(o.x, o.z, maxf(hx, hz)))
 
@@ -1275,6 +1292,7 @@ func _site_camp() -> void:
 	var sl := Vector3(-3.4, 0, 17.6)
 	sl.y = ground_y(sl.x, sl.z)
 	TideProps.box(a, sl, Basis(Vector3.UP, 0.6), Vector3(0, 0.45, 0), Vector3(1.2, 0.12, 2.6), TideProps.m(self, "timber"))
+	settled.top(sl, Basis(Vector3.UP, 0.6), Vector3(0, 0.51, 0), Vector2(1.2, 2.6), 0.16)
 	for sd: float in [-1.0, 1.0]:
 		TideProps.pipe(a, sl, Basis(Vector3.UP, 0.6), Vector3(sd * 0.55, 0.06, -1.3), Vector3(sd * 0.55, 0.06, 1.5), 0.05, TideProps.m(self, "steel"), 6)
 		TideProps.pipe(a, sl, Basis(Vector3.UP, 0.6), Vector3(sd * 0.55, 0.06, 1.5), Vector3(sd * 0.55, 0.4, 1.75), 0.05, TideProps.m(self, "steel"), 6)
@@ -1286,6 +1304,8 @@ func _site_camp() -> void:
 			p.y = ground_y(p.x, p.z)
 			TideProps.pipe(a, p, Basis(), Vector3.ZERO, Vector3(0, 3.6, 0), 0.08, TideProps.m(self, "steel"), 8)
 			TideProps.lamp(a, grn, p, Basis(), Vector3(0, 3.5, 0), Vector3(-signf(p.x), 0, 0), TideProps.m(self, "steel"), TideProps.m(self, "lamp_warm"))
+			settled.lamp(p, Basis(), Vector3(0, 3.5, 0), Vector3(-signf(p.x), 0, 0))
+			settled.disc(p + Vector3(0, 3.6, 0), 0.1, 0.09)
 			TideProps.solid_cyl(_groups["always"], p, Basis(), Vector3.ZERO, Vector3(0, 3.6, 0), 0.15)
 			var top: Vector3 = p + Vector3(0, 3.5, 0)
 			if last.is_finite():

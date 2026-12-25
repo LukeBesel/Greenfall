@@ -89,6 +89,7 @@ func lay(tale: Node3D, dir: Vector3, r_m: float) -> void:
 	_make_bank()
 	_sweep(dir)
 	_clear_plants()
+	add_to_group("rime_sheet")  # no marks in the snow on it (rime_trails.gd)
 
 
 ## A place on the ice in the world.
