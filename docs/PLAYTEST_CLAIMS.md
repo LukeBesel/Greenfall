@@ -1,13 +1,18 @@
 # Who does which job (Windows laptop, team/playtest)
 
 Written before a job starts, so nothing is done twice. Only the foreman of the laptop writes here. Branch of each job: `team/playtest-<name>`, from the newest `team/update-one`, pushed when it is ready.
-States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tested" = its own tests passed here in a shared run with ten other branches. "No." is the number in docs/PLAYTEST_TASKS.md on `team/lead`. Last changed 25 December, 09:50 (Central).
+States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tested" = its own tests passed here in a shared run with ten other branches. "No." is the number in docs/PLAYTEST_TASKS.md on `team/lead`. Last changed 25 December, 10:10 (Central).
 
 | No. | Name | Job | State |
 |---|---|---|---|
 | 0 | hand-ce28 | 30 minutes by hand on `ce28a6d89` | done: PASS |
 | Second | hand-update | Windows build of the newest `team/update-one` (`b1e8dd474`), saving, Gantry, frame rate, flight, 30 minutes by hand | `b1e8dd474`: PASS by hand (25 December). `2c7914e1d`: the build is next in the queue, then all scripted tests, then by hand with Town Dash |
-| A1 | clean-marks | Something new at each "Clean N%" step, the shared part | tested (129), in review |
+| A1 | clean-marks | Something new at each "Clean N%" step, the shared part | reviewed and repaired (`6b540f225`), its last test run is asked for |
+| A2 | marks-ochre | Ochre: 21 clean marks | running |
+| A3 | roads-ochre | Ochre: surprises along the lamp roads, machine reactions | running |
+| B1 | marks-tidewell | Tidewell: something new at each "Clean N%" step | running |
+| B2 | marks-rime | Rime: something new at each "Clean N%" step | running |
+| B3 | marks-anvil | Anvil: something new at each "Clean N%" step | running |
 | A4 | ochre-finds | Ochre: 24 odd finds in the trash | in review, waits for its tests |
 | A5 | base-wake | Waking a base, the shared part | in review, waits for its tests |
 | A10 | tidewell-chess | Tidewell: chess by bottle post, the switch for surprises | in review, waits for its tests |
@@ -62,4 +67,4 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | G7, G8 | next-step | The small base card: easier to read, and one clear next step (pictures come with the drawn queue) | running |
 
 The laptop's other session finished six repairs, each with a test that failed before and passes after: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`. They start from `f7eff10b7`. All of them, and more of its hunts, are merged by the lead.
-Next: A2, A3 and B1 to B3 (after A1), A6 to A9 (after A5), A12, A13 (after A10), A17, A22, B11 to B13 (after B10), G9, G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
+Next: A6 to A9 (after A5), A12, A13 (after A10), A17, A22, B11 to B13 (after B10), G9, G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
