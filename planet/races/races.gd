@@ -445,7 +445,7 @@ func start(id: String) -> void:
 	run["light"] = light
 	var guide := Guide.new()
 	root.add_child(guide)
-	guide.setup(guide_cfg(ride), _frame.bind(ride))
+	guide.setup(guide_cfg(ride), _frame.bind(ride), def["laid"]["pads"])
 	run["guide"] = guide
 	_to_line()
 	_light_next()
@@ -489,7 +489,7 @@ func _physics_process(delta: float) -> void:
 
 
 ## Arrows on the ground from Lumi on to the gate, the flag or the line that comes next.
-func _arrows() -> void:
+func _arrows(delta: float) -> void:
 	var way: Way = _ways[run["id"]]
 	var gates: Array = run["gates"]
 	var m: float = run["m"]
@@ -503,11 +503,11 @@ func _arrows() -> void:
 	if run["rival"] == null and way.at(m).angle_to(lumi.global_position.normalized()) * way.radius > OFF_WAY_M:
 		guide.clear_trail()  # on a way of his own: the light in the sky is enough
 	else:
-		guide.trail(way, m, to_m)
+		guide.trail(way, m, to_m, run["rival"] == null, delta)
 
 
 func _count(delta: float) -> void:
-	_arrows()
+	_arrows(delta)
 	run["count"] = float(run["count"]) - delta
 	lumi.sphere_motor.hv = Vector3.ZERO
 	var n: int = ceili(run["count"])
@@ -552,7 +552,7 @@ func _race(delta: float) -> void:
 		_light_next()
 		if next == maxi(1, gates.size() / 2):
 			_turn_line(run["id"], true)
-	_arrows()
+	_arrows(delta)
 	hud.show_run(t, next + 1, gates.size(), rival.clock_at(run["m"]) + behind - t, rival.name_)
 	if not _still_on(way, p, delta, t) and t > rival.total_s + behind + LATE_S:
 		_lose(t)
@@ -597,7 +597,7 @@ func _hunt(t: float, delta: float, p: Vector3, way: Way) -> void:
 	elif (p - way.at(0.0) * p.length()).length() < (8.4 if run["ride"] == "boat" else 4.4):  # home, from any side
 		_finish(t)
 		return
-	_arrows()
+	_arrows(delta)
 	hud.show_flags(got.size(), gates.size(), float(run["limit"]) - t)
 	if not _still_on(way, p, delta, t) and t > float(run["limit"]):
 		_lose(t)

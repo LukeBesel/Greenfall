@@ -49,7 +49,7 @@ Lucas, 25 Dec 2026: the next checkpoint was hard to see; "beacons in sky or arro
 - A green light column stands over the next gate with an arrow under it. It shows through houses, arches, fog and
   sand, never gets thinner than 3% of its distance, and fades when Lumi is within 30 m.
 - Green arrows lie on the ground (or the water) along the course from Lumi to the gate, paler past it, so the
-  next bend shows too. A slow brighter wave runs forward; reduced motion stops it.
+  next bend shows too. They lie flat like road paint: over kerbs and litter, under everything taller than 35 cm, and none on a boost mat. They keep one brightness and come and go softly, so nothing blinks at a gate.
 - In a flag hunt every flag left has a slim column; the full one and the arrows go to the nearest, and stay with it
   until another flag is clearly nearer. More than 16 m off the course the arrows rest.
 - When the gate is out of the picture, the arrow at the screen's edge points to it.
