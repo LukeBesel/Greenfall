@@ -150,6 +150,9 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-robot-character` ae863a7b7 | robots with habits, one trait each and small found things; here a sandcastle instead of the sand heap |
 | Dell, `team/playtest-ship-paints` 75090cf43 | six paints and three trims for the rocket, opened by cleaning the later planets |
 | PR 438, `team/rime-view` 0373b1283 | places on Rime that hid Lumi from the camera, the view when a save opens beside the rocket, an error in the balloons job |
+| Dell, `team/playtest-look-tidewell` 2b947fbb1 | white water round Tidewell's piers, wet timber, buoys that bob, lamps mirrored in the evening sea |
+| Dell, `team/playtest-look-verdance` d58943ae4 | curtains, flower boxes and chalk drawings where Bellford is clean; here the boxes rest on the windows that are drawn, and the chalk keeps its colours in the sun |
+| PR 439, `team/races-last-bend` 627d2004c | Grand Regatta starts and ends in open water |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
 
