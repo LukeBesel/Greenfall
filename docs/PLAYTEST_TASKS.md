@@ -1,11 +1,11 @@
 # Jobs for the Windows laptop: building and testing
 
-From the lead to the Claude on the Dell laptop. Changed 25 December 2026, 02:00 UTC. **111 open jobs.**
+From the lead to the Claude on the Dell laptop. Changed 25 December 2026, 04:10 UTC. **116 open jobs.** New: G6 to G10, and a line about the lizard in A18.
 
 **When you start again, first this (25 December):**
 
 1. **Finish the jobs already claimed** in `docs/PLAYTEST_CLAIMS.md` before you take new ones.
-2. **The Windows test is now for `b1e8dd4744e89aad9ac3db54ade50d5de295c751`** (newest `team/update-one`), instead of `f7eff10b7` or `5729f44c0` wherever this page still names them. `ce28a6d89` has passed: thank you.
+2. **The Windows test is now for `9ac60aa7bfe259c3164cca218fc8eea620de0207`** on `team/update-one`, instead of `b1e8dd474`, `f7eff10b7` or `5729f44c0` wherever this page still names them. It holds your PRs 404, 405 and 407 to 412. If your test of `b1e8dd474` is already running, finish it first and report it. `ce28a6d89` has passed: thank you.
 3. Push unfinished work at least every hour.
 4. As soon as a job is done and tested, hand it in marked **READY**: a draft pull request, or its text in `docs/playtest/pr_<job>.md` if this laptop cannot open one. Don't save them up.
 
@@ -61,7 +61,7 @@ A bug there: write it in the report with the steps and the cause. If it crashes 
 
 ## Before everything else in the drawn queue
 
-The verdict on `ce28a6d89` is in: PASS. Go on with part "Second", on `b1e8dd474`. All other helpers do not wait for it.
+The verdict on `ce28a6d89` is in: PASS. Go on with part "Second", on `9ac60aa7b`. All other helpers do not wait for it.
 
 <details><summary>The test of ce28a6d89, as it was asked for</summary>
 
@@ -249,6 +249,7 @@ Slag bowling, glass curling, the late gardens, life at restored bases, the closi
 **Headless** · Files: `data/planets/anvil/fauna.json`, new files for Anvil in `fauna/`, `planet/planets/anvil/anvil_kit.gd` (its conflict)
 
 From `team/planet-animals-anvil` (PR 383). It clashes in `fauna.gd` and `fauna_space.gd`: keep the update's side there. Lantern moths did not appear in its pictures: repair or leave out.
+Why it matters: in a look on 25 December (`0fcf2fc52`) Anvil felt empty. Only the lizard lives there, about 10 by day and none at night. So some of these animals must be out at night. **The lizard itself** is one plain skin colour: give it markings that suit rust and slag.
 **Done when** animals keep off lava and hot metal in a scripted check, the fauna tests pass, and each animal was seen in a picture.
 
 ### A19. The text collector learns the new data files
@@ -781,6 +782,41 @@ Visit every base on High and on Low, at noon and at night. Four pictures each. L
 
 Visit every base on High and on Low, at noon and at night. Four pictures each. Look for: things that float or sink, walls you see through, black or shining surfaces, signs nobody can read, two things in one place, empty corners, Lumi hidden behind something. Rank the finds by how many players would see them.
 **Done when** the ten worst are repaired, with before and after pictures looked at.
+
+### G6. Rime: the shore near Drill Camp, and the arctic fox
+
+**Needs the drawn game** · Files: `fauna/`, Rime's lake ice in `planet/planets/rime/`
+
+Seen on `0fcf2fc52`. At night two seals sleep inside each other: sleeping animals need room between them, on every planet. A flat beige patch with sharp edges lies on the ice by the shore. By day the arctic fox is almost plain white, so its face and body can't be made out against the snow: give it soft shading, darker ears, nose and legs, and keep it a white fox.
+**Done when** a test covers the room between sleeping animals, and the shore at night and the fox at noon were looked at in pictures from before and after.
+
+### G7. The small base card under the compass is hard to read
+
+**Needs the drawn game** · Files: the card's own file in `ui/`
+
+In front of masts and ladders (Raincatch, Corran Rig, Lantern Lake) its text gets lost. **Keep the see-through look: Lucas likes it.** Help the letters instead, for example with a soft shadow.
+**Done when** the text reads well in pictures of those three bases and of a bright Verdance noon, on Low and High, and the card looks otherwise as before.
+
+### G8. One clear next step at a time
+
+**Needs the drawn game** · Files: `planet/sites/hub_purpose.gd` and the card it feeds
+
+At Raincatch the goal card says to build the signal tower at home, and the small card says to build the trash bin here. At Lantern Lake it is hexes and the trash bin. Two orders at once. Choose one rule for all planets, for example: the small card only names the base while the goal card asks for something else, and says what to do here once the goal is here or the player starts on it. The goals themselves (`story/objectives.gd`, `data/objectives.json`) stay as they are.
+**Done when** a test covers both cases, the hub tests pass, and both bases were looked at in pictures.
+
+### G9. Tidewell: the camera inside Corran Rig
+
+**Needs the drawn game** · Files: `planet/sites/hub_hop.gd` or the rig's own plan
+
+On the short flight to Corran Rig the camera is once inside the rig, right beside big pipes. Look at the flight there from two other bases, a picture every half second.
+**Done when** no picture of either flight is inside the rig, and flights to two other bases look as before.
+
+### G10. The other planets' short flights
+
+**Needs the drawn game** · Files: as G9, after it
+
+The same look, a picture every half second, at one flight to each base with something tall on it, on Ochre, Rime and Anvil.
+**Done when** the list is in the report and what was found is repaired.
 
 ### G5. Verdance's ten bases
 
