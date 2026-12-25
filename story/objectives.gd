@@ -3021,9 +3021,11 @@ func step_target(def: Dictionary) -> Dictionary:
 			if def.get("id") == "home_drive_5":
 				out["to"] = "bench"  # an earned reward can cover the remaining bill
 		return _resolve(out)
+	if def.has("_depot_row"):  # "Before you go: build the Depot": the beam goes where the words send him
+		return _resolve({"to": "bench", "row": ["patch", "hub_level"]})
 	var arc: Variant = _arc_beam(def, key)  # [v7play] station and drive steps: the rocket or the landmark
 	if arc is Vector3:
-		return _resolve({"to": "place", "pos": arc, "row": ["patch", "hub_level"] if def.has("_depot_row") else []})
+		return _resolve({"to": "place", "pos": arc, "row": []})
 	if arc is String:  # saving up for it: out to the junk
 		return _resolve({"to": str(arc), "row": []})
 	if not def.has("_goal") and not def.has("_planet"):  # Verdance has individual step targets
@@ -4750,7 +4752,8 @@ func _bank_crew(task: Dictionary) -> Dictionary:
 ## [late] From the bridge to Garden Row nothing was bought for 8 to 15 minutes in every logged full
 ## game, with the Depot's price in the purse for much of it: its own step only comes three bases later. Once
 ## the bridge is open the card offers it while it can be paid, on the east bank and before the long
-## walk (the yard is on the way). The beam stays on the work, and the step ticks itself off later.
+## walk (the yard is on the way): before the walk the beam goes to the workbench, on the east bank it
+## stays on the cleaning. The step ticks itself off later.
 ## Under "Clean the east bank" it is an extra, so it says what he can do and not where to click.
 const DEPOT_LINE := "At the workbench you can now build Landing Yard's Depot."  # l10n
 ## Under the title "Walk to Garden Row" the line above read like another step's.
