@@ -1,5 +1,7 @@
 Requested by Lucas
 
+Reviewed by a second helper. Not READY yet: the tests of the newest commit are asked for, no result so far.
+
 # Anvil: lamps that reach the ground, molten slag that lights its yard, and slag that cools, cracks and greens
 
 **What was too dark** (found by reading the code)
@@ -24,14 +26,14 @@ Requested by Lucas
 - No new shader files, no new words, no change to saves: everything follows from a base's stage and restoration.
 
 **How it was tested**
-- Reviewed by a second helper, by reading only. Repaired after it: lamps that burned at noon, one light where the text said two, a test that measured on the slag and not on the bank, no room left for the player's own lamps, grass through The Pour's paving, streaks on the tap hole.
+- Reviewed twice by other helpers, by reading only. Repaired after the first time: lamps that burned at noon, one light where the text said two, a test that measured on the slag and not on the bank, no room left for the player's own lamps, grass through The Pour's paving, streaks on the tap hole.
+- Changed by the second review: the newest `team/update-one` is merged in (both had changed the shader list in `preload.json`, so the branch no longer merged), and the graphics card skips the cracks of ridges more than 60 m away, where they had faded to nothing but were still worked out. Nothing else was found that had to be repaired.
 - Tests on commit d52bd4e6c, merged onto `team/update-one` b1e8dd474 together with eleven other branches: import without a fault, then 129 tests, 0 failed. test_anvil_heat 9, test_anvil_outskirts 22, test_anvil_look 6, test_anvil_hubs 10, test_anvil_finish 27, test_planet_anvil 14, test_hub_sites 19 (one shows only this laptop's known texture warnings), test_shader_preheat 12, test_live_layers 2, test_planet_files 8.
 
 **UNTESTED**
 - How any of it looks. Nobody has seen it drawn: no lamp, no slag, no smoke, no crack. The shaders have not been compiled by a graphics card yet.
-- One line of `anvil_lava.gdshader` (how the cracks lie on the upright tap hole) was changed after those tests.
+- Everything after d52bd4e6c: one line of `anvil_lava.gdshader` (how the cracks lie on the upright tap hole), one line of `anvil_land.gdshader` (no cracks from 60 m on), and the merge of the newest `team/update-one`. Tests asked for: test_anvil_heat, test_anvil_outskirts, test_anvil_finish, test_finish_ahead, test_shader_preheat, test_planet_files, test_planet_anvil, test_anvil_look.
 - That the new lamp tests in test_anvil_outskirts fail without the repair: that run is still waiting.
-- The repairs after the review have not been read by a second helper yet.
 - Speed on a laptop with built-in graphics.
 
 **Where to look**

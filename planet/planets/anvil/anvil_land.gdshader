@@ -130,8 +130,9 @@ void fragment() {
 	float damp = max(smoothstep(0.2, 0.9, n.y), side * (1.0 - smoothstep(0.0, 1.1, mp.y)) * 0.7);
 	float spots = smoothstep(0.42, 0.8, vnoise(mp.xz * 1.3 + mp.y * 0.6) * 0.6 + vnoise(mp.xz * 6.0 + mp.y * 5.0) * 0.4);
 	c = mix(c, moss.rgb * (0.7 + 0.5 * vnoise(mp.xz * 13.0 + mp.y * 11.0)), damp * spots * moss_amt);
-	if (crack > 0.0) {
-		// Plan view on what lies, the wall's own measure on what stands. Thinner than a pixel far off, so they fade.
+	if (crack > 0.0 && VERTEX.z > -60.0) {
+		// Plan view on what lies, the wall's own measure on what stands. Thinner than a pixel far off, so they
+		// fade, and from 60 m on the graphics card skips them.
 		vec2 at = abs(n.y) > 0.6 ? mp.xz : vec2(along, mp.y);
 		at += vec2(vnoise(at * 2.3), vnoise(at * 2.3 + 9.0)) * 0.45;
 		float line = (1.0 - smoothstep(0.02, 0.09, seams(at * 1.5))) * crack * (1.0 - smoothstep(22.0, 60.0, -VERTEX.z));
