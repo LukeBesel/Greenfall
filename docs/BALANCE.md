@@ -16,6 +16,7 @@ If a planet plays too fast or too slow, change **one number**: `far_hub.pace` in
 
 **Cubes** come from selling bales, **Parts** from scooped trash, found robot parts and the recycler (`data/currencies.json`).
 Each planet has its own balance of the first, under its own name (Ochre Glass, Tidewell Salt, Rime Ice, Anvil Ingots). Parts go with Lumi.
+From 5,000 Parts on (or the price of the next rocket, if that is higher) Lumi's scoop finds only a quarter as many (`full_store` in `data/parts.json`).
 
 ## Formulas
 

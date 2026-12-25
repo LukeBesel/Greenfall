@@ -1,6 +1,6 @@
 Requested by Lucas
 
-**Not ready yet: tests and the second look are still open.**
+**Not ready yet: the tests are waiting in the queue.** Reviewed by a second helper.
 
 # Documents that match the game
 
@@ -30,6 +30,18 @@ Only documents. No code, no data, nothing a player sees. Job F3 of the lead's li
 - AGENTS.md gives docs/PACING.md to QA. It was named in this job, so it was changed here.
 - docs/FINISHED.md is left alone: the newest one is on `team/lead`.
 
-**How tested:** see below when done.
+**How tested**
+
+- Links: a script followed every link and heading link in docs/. Before, 8 led nowhere; now none.
+- Second look: a helper used only the new section of ADJUSTING.md to change two prices, a robot and two goals on paper, then checked it and BALANCE.md against data
+  and code. The prices went well. For the Parts Finder and for goals on other planets it found gaps, and in BALANCE.md and PACING.md seven wrong facts, for example that robots' bales are
+  priced like Lumi's, and that the Mk VI opens at 15% of Tidewell (it is 25% and a story step). Each was looked up in the code again and repaired.
+- Tests: waiting in the queue (test_tunes and test_area_sounds read documents; the others are the ones the guide names).
+
+**UNTESTED**
+
+- The three changes were tried on paper only, not in a running game or with their tests: the queue tests several branches together, and a changed price would have spoiled the others' results.
+- Measured times in PACING.md were not measured again. The commands in TOOLS.md were compared with the code, not run.
+- Documents not named above were only checked for links.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
