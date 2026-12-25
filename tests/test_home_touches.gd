@@ -127,8 +127,11 @@ func test_every_piece_hangs_on_a_window_of_both_kinds_of_house() -> void:
 				(meshes.get_or_add(xf, []) as Array).append((node as MultiMeshInstance3D).multimesh.mesh)
 	for key: Vector2i in [EAST, WEST]:
 		assert_gt((found.get(key, []) as Array).size(), 12, "most upstairs bays have a window")
+		var once := {}
 		for w: Dictionary in found[key]:
 			var glass: AABB = w["glass"]
+			assert_false(once.has(w["xf"]), "one window a bay")
+			once[w["xf"]] = true
 			assert_between(w["floor"], 1, 4)
 			assert_lt(glass.end.z, 0.0, "the glass is set back in the wall")
 			assert_between(glass.position.z - 0.055, -0.27, -0.12, "a curtain hangs between the glass and the room behind it (0.31 m)")
