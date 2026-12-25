@@ -4236,7 +4236,7 @@ msgstr ""
 msgid "Building it needs %s."
 msgstr ""
 
-#: planet/sites/hub_hop.gd:1139
+#: planet/sites/hub_hop.gd:1144
 msgid "Losing height. Set down at Gantry Works."
 msgstr ""
 

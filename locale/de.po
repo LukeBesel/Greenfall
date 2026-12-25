@@ -4475,7 +4475,7 @@ msgstr "Gebaut: %s. Gehört zu dieser Basis."
 msgid "Building it needs %s."
 msgstr "Zum Bauen brauchst du %s."
 
-#: planet/sites/hub_hop.gd:1139
+#: planet/sites/hub_hop.gd:1144
 msgid "Losing height. Set down at Gantry Works."
 msgstr "Du verlierst an Höhe. Lande beim Kranwerk."
 

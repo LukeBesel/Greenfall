@@ -4475,7 +4475,7 @@ msgstr "Construído: %s. É desta base."
 msgid "Building it needs %s."
 msgstr "Para construir, faltam %s."
 
-#: planet/sites/hub_hop.gd:1139
+#: planet/sites/hub_hop.gd:1144
 msgid "Losing height. Set down at Gantry Works."
 msgstr "Você está perdendo altitude. Pouse no Estaleiro do Pórtico."
 
