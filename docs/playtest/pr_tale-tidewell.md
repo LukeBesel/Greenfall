@@ -1,8 +1,8 @@
 # Tidewell's story: WREN counts the lights, and seven lines are put right
 
-State: tests are still to run. Needs a review.
-
 Requested by Lucas (job C8: Tidewell's story in English, read from beginning to end).
+
+State: reviewed by a second helper (see "Review"). The tests on the newest commit have no result yet (see "Tests").
 
 ## What was wrong
 
@@ -32,15 +32,34 @@ The number is WREN's own count; nothing in the world is counted. Streets do ligh
 
 - `data/planets/tidewell/chapters.json`, `data/planets/tidewell/story.json`
 - `tools/words/new/playtest-tale-tidewell.json`: 18 texts in six languages. A script checked that none is empty
-  and that every Japanese and Chinese character is one the game's texts use already. `tools/words/check.py` was
-  not run (no Python here).
+  and that every Japanese and Chinese character is one the game's texts use already (before the review's
+  corrections). `tools/words/check.py` was not run (no Python here).
 - `tests/test_tale_tidewell.gd` (new)
 
 The `*_words.gd` files were read too; nothing in them needed a change.
 
+## Review
+
+Reviewed by a second helper, by reading. Every changed line was checked against the route, the bases, the finds
+and the code that speaks it. The English and the test stayed as they were.
+
+Changed by the review: six translations that used another name than the rest of the game.
+
+- Chinese (3 texts): Pim is 皮姆 in every other text, so also here.
+- French: the Ferry Crane is "Grue du ferry", as on the map. Portuguese: the old ferry dock has its usual name.
+- Japanese: the title of the evening count says "every evening" with the same word as Ruth's log.
+
+Also checked: the chapter lines need no `"radio": true`; chapters that were already there keep their number, so an
+old save stays in its chapter and a load says nothing late; no line gives the ending away; WREN is "he".
+
 ## Tests
 
-Not run yet.
+- First run, before the review, together with ten other helpers' branches: 104 tests, 4 failed. Passed:
+  `test_tale_tidewell` (6, new), `test_tidewell_story` (13), `test_chapters` (25), `test_planet_guidance` (18),
+  `test_tidewell_mail` (14), `test_tidewell_old_saves` (9), `test_l10n` (11).
+- The 4 failures are all in one test of `test_planet_files`. It met `anvil/robots_character.json`, a file of the branch
+  `team/playtest-robot-character`, which was in the same run. This branch does not have that file.
+- Not run yet: the same tests after the review and the merge with the newest `team/update-one`.
 
 ## UNTESTED
 
@@ -56,5 +75,6 @@ Not run yet.
 - `story.json` "leave" repeats what WREN says at 25% ("I found something in the logs"). It must stay equal to
   `data/story_arc.json`, so both have to change together.
 - `planet.json`, hint of the ferry dock: the same promise of a raft that carries bales.
+- `route.json`, the writers' note in line 2, still calls WREN "she". Players never see it.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

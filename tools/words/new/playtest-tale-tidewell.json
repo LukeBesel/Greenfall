@@ -3,7 +3,7 @@
   "de": "Die abendliche Zählung",
   "es": "El recuento de la tarde",
   "fr": "Le compte du soir",
-  "ja": "夕方の灯り数え",
+  "ja": "毎晩の灯り数え",
   "pt_BR": "A contagem da noite",
   "zh_CN": "每晚数灯"
  },
@@ -61,7 +61,7 @@
   "fr": "Je commence maintenant par la Colline de Pim, Lumi. Comme ça, je n'en oublie aucune.",
   "ja": "今はPimの丘から数えはじめるんだ、Lumi。そうすれば、ひとつも見落とさない。",
   "pt_BR": "Agora começo a contar pela Colina de Pim, Lumi. Assim não esqueço nenhuma.",
-  "zh_CN": "现在我从 Pim 的小山开始数，Lumi。这样一盏也不会漏。"
+  "zh_CN": "现在我从皮姆的小山开始数，Lumi。这样一盏也不会漏。"
  },
  "Forty lights. The sea is green again, as Pim's grandad told it.": {
   "de": "Vierzig Lichter. Das Meer ist wieder grün, wie Pims Opa es erzählt hat.",
@@ -69,7 +69,7 @@
   "fr": "Quarante lumières. La mer est de nouveau verte, comme le racontait le papi de Pim.",
   "ja": "灯りは40。海はまた緑色になった。Pimのおじいちゃんの話のとおりだ。",
   "pt_BR": "Quarenta luzes. O mar está verde de novo, como contava o avô do Pim.",
-  "zh_CN": "四十盏灯。海又变绿了，就像 Pim 的爷爷说的那样。"
+  "zh_CN": "四十盏灯。海又变绿了，就像皮姆的爷爷说的那样。"
  },
  "Ruth had forty-one lights. Let's find her the last one, Lumi.": {
   "de": "Ruth hatte einundvierzig Lichter. Finden wir ihr das letzte, Lumi.",
@@ -109,7 +109,7 @@
   "fr": "La Colline de Pim, l'embarcadère et les forêts d'algues sont réveillés.",
   "ja": "Pimの丘も、渡し場も、海藻の森も目を覚ました。",
   "pt_BR": "A Colina de Pim, o cais da balsa e as florestas de algas estão despertos.",
-  "zh_CN": "Pim 的小山、渡口和海带林都醒了。"
+  "zh_CN": "皮姆的小山、渡口和海带林都醒了。"
  },
  "The terns keep circling over Tern Rocks. Their chicks are lost, Lumi.": {
   "de": "Die Seeschwalben kreisen über ihren Felsen. Ihre Küken sind weg, Lumi.",
@@ -138,9 +138,9 @@
  "Wake the Ferry Crane to get the old ferry dock working again.": {
   "de": "Weck den Fährkran, damit am alten Fähranleger wieder gearbeitet wird.",
   "es": "Despierta la Grúa del ferri para que el Viejo Embarcadero vuelva a funcionar.",
-  "fr": "Réveille la Grue du bac pour remettre en marche l'Ancien Embarcadère.",
+  "fr": "Réveille la Grue du ferry pour remettre en marche l'Ancien Embarcadère.",
   "ja": "渡し場のクレーンを起こして、古い渡し場をまた動かそう。",
-  "pt_BR": "Desperte o Guindaste da balsa para o velho cais voltar a funcionar.",
+  "pt_BR": "Desperte o Guindaste da balsa para o antigo cais voltar a funcionar.",
   "zh_CN": "唤醒渡口起重机，让旧渡口重新运转起来。"
  }
 }
