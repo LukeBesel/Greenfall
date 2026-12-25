@@ -2619,7 +2619,7 @@ msgstr "ハドウさんの帽子は岸壁に掛かった。もうカモメが1�
 msgid "%s   set the deck chair up"
 msgstr "%s   デッキチェアを立てる"
 
-#: planet/planets/tidewell/grove_words.gd:14
+#: planet/planets/tidewell/grove_words.gd:14 planet/planets/tidewell/tide_band_words.gd:103
 msgid "Pinned to the deck chair"
 msgstr "デッキチェアに留めてあった紙"
 
@@ -3621,6 +3621,190 @@ msgstr ""
 "\n"
 "その下に、新しいインクで：三頭。一頭は小さい。"
 
+#: planet/planets/tidewell/tide_band_words.gd:15
+msgid "%s   pick up the bait drum"
+msgstr "%s   たるの太鼓を拾う"
+
+#: planet/planets/tidewell/tide_band_words.gd:16
+msgid "%s   pick up the half tuba"
+msgstr "%s   半分のチューバを拾う"
+
+#: planet/planets/tidewell/tide_band_words.gd:17
+msgid "%s   pick up the plank piano"
+msgstr "%s   板のピアノを拾う"
+
+#: planet/planets/tidewell/tide_band_words.gd:18
+msgid "%s   pick up the bottle rack"
+msgstr "%s   びんの楽器を拾う"
+
+#: planet/planets/tidewell/tide_band_words.gd:19
+msgid "%s   pick up the steel pan"
+msgstr "%s   スチールパンを拾う"
+
+#: planet/planets/tidewell/tide_band_words.gd:24
+msgid "%s   hang up the bait drum"
+msgstr "%s   たるの太鼓を掛ける"
+
+#: planet/planets/tidewell/tide_band_words.gd:25
+msgid "%s   hang up the half tuba"
+msgstr "%s   半分のチューバを掛ける"
+
+#: planet/planets/tidewell/tide_band_words.gd:26
+msgid "%s   hang up the plank piano"
+msgstr "%s   板のピアノを掛ける"
+
+#: planet/planets/tidewell/tide_band_words.gd:27
+msgid "%s   hang up the bottle rack"
+msgstr "%s   びんの楽器を掛ける"
+
+#: planet/planets/tidewell/tide_band_words.gd:28
+msgid "%s   hang up the steel pan"
+msgstr "%s   スチールパンを掛ける"
+
+#: planet/planets/tidewell/tide_band_words.gd:32
+msgid "%s   read the band's notice"
+msgstr "%s   楽団のお知らせを読む"
+
+#: planet/planets/tidewell/tide_band_words.gd:36
+msgid "%s   read the note on the chair"
+msgstr "%s   椅子の紙を読む"
+
+#: planet/planets/tidewell/tide_band_words.gd:40
+msgid "%s   turn the chair round"
+msgstr "%s   椅子の向きを変える"
+
+#: planet/planets/tidewell/tide_band_words.gd:45
+msgid "%s   ask for Tuesday Practice"
+msgstr "%s   「火曜の練習」をたのむ"
+
+#: planet/planets/tidewell/tide_band_words.gd:45
+msgid "%s   ask for the Low Water Waltz"
+msgstr "%s   「引き潮のワルツ」をたのむ"
+
+#: planet/planets/tidewell/tide_band_words.gd:49
+msgid "%s   let the band rest"
+msgstr "%s   楽団を休ませる"
+
+#: planet/planets/tidewell/tide_band_words.gd:56
+msgid "Five empty hooks stick out of the trash, and a notice. Clear this hex to read it."
+msgstr "ごみの中から、空っぽのフックが5つとお知らせがのぞいている。このヘックスを片づければ読めるよ。"
+
+#: planet/planets/tidewell/tide_band_words.gd:57
+msgid "Five empty hooks and a notice. Somebody used to make music here."
+msgstr "空っぽのフックが5つと、お知らせが1枚。ここで誰かが音楽をやっていたんだね。"
+
+#: planet/planets/tidewell/tide_band_words.gd:63
+msgid "A drum made from a bait barrel. It still smells of herring."
+msgstr "えさ用のたるで作った太鼓だ。まだニシンのにおいがする。"
+
+#: planet/planets/tidewell/tide_band_words.gd:64
+msgid "So this is where the other half of the tuba went."
+msgstr "チューバのもう半分は、ここにあったんだ。"
+
+#: planet/planets/tidewell/tide_band_words.gd:65
+msgid "A piano made of six deck planks. One has a bite in it."
+msgstr "甲板の板6枚で作ったピアノだ。1枚はかじられている。"
+
+#: planet/planets/tidewell/tide_band_words.gd:66
+msgid "Six bottles, each a little fuller than the last. Somebody tuned them by drinking."
+msgstr "びんが6本、となりへ行くほど少しずつ中身が多い。誰かが飲んで音を合わせたんだ。"
+
+#: planet/planets/tidewell/tide_band_words.gd:67
+msgid "The lid of an oil drum, hammered until it learned to sing."
+msgstr "ドラム缶のふただ。歌えるようになるまで、たたいて作ってある。"
+
+#: planet/planets/tidewell/tide_band_words.gd:71
+msgid "Instruments found: %d / %d"
+msgstr "見つけた楽器：%d / %d"
+
+#: planet/planets/tidewell/tide_band_words.gd:76
+msgid "There must be a hook for it somewhere on the shore."
+msgstr "岸のどこかに、これを掛けるフックがあるはずだ。"
+
+#: planet/planets/tidewell/tide_band_words.gd:80
+msgid "Back in the band: %d / %d"
+msgstr "楽団にもどった楽器：%d / %d"
+
+#: planet/planets/tidewell/tide_band_words.gd:84
+msgid "The harbour band is together again. Practice is on Tuesday. And on every other day."
+msgstr "港の楽団がまたそろった。練習は火曜日。そして、ほかの日も毎日。"
+
+#: planet/planets/tidewell/tide_band_words.gd:88
+msgid "Something rattled in the tuba: %s"
+msgstr "チューバの中で何かがカラカラ鳴っていた：%s"
+
+#: planet/planets/tidewell/tide_band_words.gd:92
+msgid "The chair faces the music now. A gull has taken the seat."
+msgstr "椅子は音楽のほうを向いた。もうカモメが1羽すわっているよ。"
+
+#: planet/planets/tidewell/tide_band_words.gd:98
+msgid "A   N O T I C E"
+msgstr "お 知 ら せ"
+
+#: planet/planets/tidewell/tide_band_words.gd:98
+msgid "The Harbour Band"
+msgstr "港の楽団"
+
+#: planet/planets/tidewell/tide_band_words.gd:99
+msgid ""
+"Practice is on Tuesday, here on the beach.\n"
+"\n"
+"Five players, five hooks. We tied the pipes to the tide, so the band plays by itself for whoever has gone home for supper.\n"
+"\n"
+"Before the ferry left, the wind took the instruments. We had no time to look. If you see a little flag in the trash, please look under it.\n"
+"\n"
+"Under it, in pencil: Must you? A. Haddow\n"
+"Under that, in ink: Yes."
+msgstr ""
+"練習は火曜日、この浜で。\n"
+"\n"
+"5人の奏者に、フックが5つ。管は潮につないであります。だから誰かが夕食に帰っても、楽団はひとりでに演奏を続けます。\n"
+"\n"
+"フェリーが出る前に、風が楽器を持っていってしまいました。さがす時間はありませんでした。ごみの中に小さな旗が見えたら、どうかその下を見てください。\n"
+"\n"
+"その下に、鉛筆で：どうしてもやるのですか。A・ハドウ\n"
+"さらにその下に、インクで：はい。"
+
+#: planet/planets/tidewell/tide_band_words.gd:103 planet/planets/tidewell/tide_band_words.gd:108 planet/planets/tidewell/wind_words.gd:28
+msgid "A   L E T T E R"
+msgstr "手 紙"
+
+#: planet/planets/tidewell/tide_band_words.gd:104
+msgid ""
+"This chair looks the other way on purpose.\n"
+"\n"
+"A. Haddow, North Quay"
+msgstr ""
+"この椅子は、わざと反対を向いています。\n"
+"\n"
+"A・ハドウ、北の岸壁"
+
+#: planet/planets/tidewell/tide_band_words.gd:108
+msgid "Pinned to the other side"
+msgstr "反対側に留めてあった紙"
+
+#: planet/planets/tidewell/tide_band_words.gd:109
+msgid ""
+"To the band,\n"
+"\n"
+"I have complained about you thirty-one times. I counted.\n"
+"\n"
+"On Tuesdays I left my window open. That was for the fresh air.\n"
+"\n"
+"You were always a little late in the third bar. Please do not change it.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"楽団のみなさま\n"
+"\n"
+"みなさまへの苦情は、31回出しました。数えていたのです。\n"
+"\n"
+"火曜日には窓を開けておきました。新しい空気を入れるためです。\n"
+"\n"
+"3小節目は、いつも少し遅れていました。どうか、そのままにしておいてください。\n"
+"\n"
+"A・ハドウ"
+
 #: planet/planets/tidewell/valve_play.gd:65
 msgid "read the foreman's board"
 msgstr "現場監督の掲示板を読む"
@@ -4023,10 +4207,6 @@ msgstr ""
 "私のティーポット、まだそちらにありますね。それなら、中に入れるものも持っていてください。\n"
 "\n"
 "ぬらさないように。"
-
-#: planet/planets/tidewell/wind_words.gd:28
-msgid "A   L E T T E R"
-msgstr "手 紙"
 
 #: planet/planets/tidewell/wind_words.gd:28
 msgid "Rolled up in the bow"

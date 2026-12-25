@@ -2619,7 +2619,7 @@ msgstr "Herrn Haddows Hut hängt am Kai. Eine Möwe schaut ihn sich schon an."
 msgid "%s   set the deck chair up"
 msgstr "%s   den Liegestuhl aufstellen"
 
-#: planet/planets/tidewell/grove_words.gd:14
+#: planet/planets/tidewell/grove_words.gd:14 planet/planets/tidewell/tide_band_words.gd:103
 msgid "Pinned to the deck chair"
 msgstr "An den Liegestuhl geheftet"
 
@@ -3621,6 +3621,190 @@ msgstr ""
 "\n"
 "Darunter, in frischer Tinte: drei. Einer davon ist klein."
 
+#: planet/planets/tidewell/tide_band_words.gd:15
+msgid "%s   pick up the bait drum"
+msgstr "%s   die Köderfass-Trommel aufheben"
+
+#: planet/planets/tidewell/tide_band_words.gd:16
+msgid "%s   pick up the half tuba"
+msgstr "%s   die halbe Tuba aufheben"
+
+#: planet/planets/tidewell/tide_band_words.gd:17
+msgid "%s   pick up the plank piano"
+msgstr "%s   das Plankenklavier aufheben"
+
+#: planet/planets/tidewell/tide_band_words.gd:18
+msgid "%s   pick up the bottle rack"
+msgstr "%s   das Flaschengestell aufheben"
+
+#: planet/planets/tidewell/tide_band_words.gd:19
+msgid "%s   pick up the steel pan"
+msgstr "%s   die Stahltrommel aufheben"
+
+#: planet/planets/tidewell/tide_band_words.gd:24
+msgid "%s   hang up the bait drum"
+msgstr "%s   die Köderfass-Trommel aufhängen"
+
+#: planet/planets/tidewell/tide_band_words.gd:25
+msgid "%s   hang up the half tuba"
+msgstr "%s   die halbe Tuba aufhängen"
+
+#: planet/planets/tidewell/tide_band_words.gd:26
+msgid "%s   hang up the plank piano"
+msgstr "%s   das Plankenklavier aufhängen"
+
+#: planet/planets/tidewell/tide_band_words.gd:27
+msgid "%s   hang up the bottle rack"
+msgstr "%s   das Flaschengestell aufhängen"
+
+#: planet/planets/tidewell/tide_band_words.gd:28
+msgid "%s   hang up the steel pan"
+msgstr "%s   die Stahltrommel aufhängen"
+
+#: planet/planets/tidewell/tide_band_words.gd:32
+msgid "%s   read the band's notice"
+msgstr "%s   den Aushang der Kapelle lesen"
+
+#: planet/planets/tidewell/tide_band_words.gd:36
+msgid "%s   read the note on the chair"
+msgstr "%s   den Zettel am Stuhl lesen"
+
+#: planet/planets/tidewell/tide_band_words.gd:40
+msgid "%s   turn the chair round"
+msgstr "%s   den Stuhl umdrehen"
+
+#: planet/planets/tidewell/tide_band_words.gd:45
+msgid "%s   ask for Tuesday Practice"
+msgstr "%s   „Dienstagsprobe“ wünschen"
+
+#: planet/planets/tidewell/tide_band_words.gd:45
+msgid "%s   ask for the Low Water Waltz"
+msgstr "%s   den „Niedrigwasserwalzer“ wünschen"
+
+#: planet/planets/tidewell/tide_band_words.gd:49
+msgid "%s   let the band rest"
+msgstr "%s   die Kapelle ausruhen lassen"
+
+#: planet/planets/tidewell/tide_band_words.gd:56
+msgid "Five empty hooks stick out of the trash, and a notice. Clear this hex to read it."
+msgstr "Fünf leere Haken ragen aus dem Müll, dazu ein Aushang. Mach dieses Hexfeld sauber, um ihn zu lesen."
+
+#: planet/planets/tidewell/tide_band_words.gd:57
+msgid "Five empty hooks and a notice. Somebody used to make music here."
+msgstr "Fünf leere Haken und ein Aushang. Hier hat einmal jemand Musik gemacht."
+
+#: planet/planets/tidewell/tide_band_words.gd:63
+msgid "A drum made from a bait barrel. It still smells of herring."
+msgstr "Eine Trommel aus einem Köderfass. Sie riecht noch nach Hering."
+
+#: planet/planets/tidewell/tide_band_words.gd:64
+msgid "So this is where the other half of the tuba went."
+msgstr "Hier ist also die andere Hälfte der Tuba geblieben."
+
+#: planet/planets/tidewell/tide_band_words.gd:65
+msgid "A piano made of six deck planks. One has a bite in it."
+msgstr "Ein Klavier aus sechs Decksplanken. In einer fehlt ein Bissen."
+
+#: planet/planets/tidewell/tide_band_words.gd:66
+msgid "Six bottles, each a little fuller than the last. Somebody tuned them by drinking."
+msgstr "Sechs Flaschen, jede ein wenig voller als die davor. Jemand hat sie durch Trinken gestimmt."
+
+#: planet/planets/tidewell/tide_band_words.gd:67
+msgid "The lid of an oil drum, hammered until it learned to sing."
+msgstr "Der Deckel eines Ölfasses, so lange gehämmert, bis er singen konnte."
+
+#: planet/planets/tidewell/tide_band_words.gd:71
+msgid "Instruments found: %d / %d"
+msgstr "Instrumente gefunden: %d / %d"
+
+#: planet/planets/tidewell/tide_band_words.gd:76
+msgid "There must be a hook for it somewhere on the shore."
+msgstr "Irgendwo am Ufer muss es einen Haken dafür geben."
+
+#: planet/planets/tidewell/tide_band_words.gd:80
+msgid "Back in the band: %d / %d"
+msgstr "Zurück in der Kapelle: %d / %d"
+
+#: planet/planets/tidewell/tide_band_words.gd:84
+msgid "The harbour band is together again. Practice is on Tuesday. And on every other day."
+msgstr "Die Hafenkapelle ist wieder vollzählig. Probe ist am Dienstag. Und an allen anderen Tagen."
+
+#: planet/planets/tidewell/tide_band_words.gd:88
+msgid "Something rattled in the tuba: %s"
+msgstr "In der Tuba hat etwas geklappert: %s"
+
+#: planet/planets/tidewell/tide_band_words.gd:92
+msgid "The chair faces the music now. A gull has taken the seat."
+msgstr "Der Stuhl schaut jetzt zur Musik. Eine Möwe hat Platz genommen."
+
+#: planet/planets/tidewell/tide_band_words.gd:98
+msgid "A   N O T I C E"
+msgstr "A U S H A N G"
+
+#: planet/planets/tidewell/tide_band_words.gd:98
+msgid "The Harbour Band"
+msgstr "Die Hafenkapelle"
+
+#: planet/planets/tidewell/tide_band_words.gd:99
+msgid ""
+"Practice is on Tuesday, here on the beach.\n"
+"\n"
+"Five players, five hooks. We tied the pipes to the tide, so the band plays by itself for whoever has gone home for supper.\n"
+"\n"
+"Before the ferry left, the wind took the instruments. We had no time to look. If you see a little flag in the trash, please look under it.\n"
+"\n"
+"Under it, in pencil: Must you? A. Haddow\n"
+"Under that, in ink: Yes."
+msgstr ""
+"Probe ist am Dienstag, hier am Strand.\n"
+"\n"
+"Fünf Leute, fünf Haken. Wir haben die Rohre an die Gezeiten angeschlossen. So spielt die Kapelle von selbst weiter, wenn jemand zum Abendessen nach Hause gegangen ist.\n"
+"\n"
+"Bevor die Fähre fuhr, hat der Wind die Instrumente mitgenommen. Zum Suchen blieb keine Zeit. Wer im Müll eine kleine Fahne sieht, schaut bitte darunter nach.\n"
+"\n"
+"Darunter, mit Bleistift: Muss das sein? A. Haddow\n"
+"Und darunter, mit Tinte: Ja."
+
+#: planet/planets/tidewell/tide_band_words.gd:103 planet/planets/tidewell/tide_band_words.gd:108 planet/planets/tidewell/wind_words.gd:28
+msgid "A   L E T T E R"
+msgstr "E I N   B R I E F"
+
+#: planet/planets/tidewell/tide_band_words.gd:104
+msgid ""
+"This chair looks the other way on purpose.\n"
+"\n"
+"A. Haddow, North Quay"
+msgstr ""
+"Dieser Stuhl schaut mit Absicht in die andere Richtung.\n"
+"\n"
+"A. Haddow, Nordkai"
+
+#: planet/planets/tidewell/tide_band_words.gd:108
+msgid "Pinned to the other side"
+msgstr "An die andere Seite geheftet"
+
+#: planet/planets/tidewell/tide_band_words.gd:109
+msgid ""
+"To the band,\n"
+"\n"
+"I have complained about you thirty-one times. I counted.\n"
+"\n"
+"On Tuesdays I left my window open. That was for the fresh air.\n"
+"\n"
+"You were always a little late in the third bar. Please do not change it.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"An die Kapelle,\n"
+"\n"
+"ich habe mich einunddreißig Mal über Sie beschwert. Ich habe mitgezählt.\n"
+"\n"
+"Dienstags habe ich mein Fenster offen gelassen. Das war wegen der frischen Luft.\n"
+"\n"
+"Im dritten Takt waren Sie immer ein wenig zu spät. Bitte ändern Sie das nicht.\n"
+"\n"
+"A. Haddow"
+
 #: planet/planets/tidewell/valve_play.gd:65
 msgid "read the foreman's board"
 msgstr "die Tafel des Vorarbeiters lesen"
@@ -4023,10 +4207,6 @@ msgstr ""
 "Ihr habt immer noch meine Teekanne. Dann sollt ihr auch etwas haben, das hineinkommt.\n"
 "\n"
 "Bleibt trocken."
-
-#: planet/planets/tidewell/wind_words.gd:28
-msgid "A   L E T T E R"
-msgstr "E I N   B R I E F"
 
 #: planet/planets/tidewell/wind_words.gd:28
 msgid "Rolled up in the bow"
