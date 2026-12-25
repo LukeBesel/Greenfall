@@ -1,0 +1,21 @@
+{
+"english": [
+
+],
+"words": {
+"fr": [
+{"id": "Wake the Ferry Crane to get the old ferry dock working again.", "was": "Réveille la Grue du bac pour remettre en marche l'Ancien Embarcadère.", "now": "Réveille la Grue du ferry pour remettre en marche l'Ancien Embarcadère."}
+],
+"ja": [
+{"id": "The evening count", "was": "夕方の灯り数え", "now": "毎晩の灯り数え"}
+],
+"pt_BR": [
+{"id": "Wake the Ferry Crane to get the old ferry dock working again.", "was": "Desperte o Guindaste da balsa para o velho cais voltar a funcionar.", "now": "Desperte o Guindaste da balsa para o antigo cais voltar a funcionar."}
+],
+"zh_CN": [
+{"id": "Pim's Hill, the ferry dock and the kelp beds are awake.", "was": "Pim 的小山、渡口和海带林都醒了。", "now": "皮姆的小山、渡口和海带林都醒了。"},
+{"id": "I start my count at Pim's Hill now, Lumi. That way I miss none.", "was": "现在我从 Pim 的小山开始数，Lumi。这样一盏也不会漏。", "now": "现在我从皮姆的小山开始数，Lumi。这样一盏也不会漏。"},
+{"id": "Forty lights. The sea is green again, as Pim's grandad told it.", "was": "四十盏灯。海又变绿了，就像 Pim 的爷爷说的那样。", "now": "四十盏灯。海又变绿了，就像皮姆的爷爷说的那样。"}
+]
+}
+}

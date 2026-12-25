@@ -2,7 +2,7 @@
 
 Requested by Lucas (job C8: Tidewell's story in English, read from beginning to end).
 
-State: reviewed by a second helper (see "Review"). The tests on the newest commit have no result yet (see "Tests").
+State: the lead has merged this story into `team/update-one` (commit bbb0d5f90). Reviewed by a second helper; what is left here are six corrected translations on top (see "Review"). The tests on the newest commit have no result yet (see "Tests").
 
 ## What was wrong
 
@@ -49,8 +49,12 @@ Changed by the review: six translations that used another name than the rest of 
 - French: the Ferry Crane is "Grue du ferry", as on the map. Portuguese: the old ferry dock has its usual name.
 - Japanese: the title of the evening count says "every evening" with the same word as Ruth's log.
 
-Also checked: the chapter lines need no `"radio": true`; chapters that were already there keep their number, so an
-old save stays in its chapter and a load says nothing late; no line gives the ending away; WREN is "he".
+The old versions are in `locale/` already, so the corrections stand twice: in the words file of this branch and in
+`tools/words/polish/tale-tidewell.json` (new), which puts them in with the next run of the word script.
+
+Also checked: the chapter lines need no `"radio": true`; the new chapters stand at the end, so an old save stays in
+its chapter and a load says nothing late; no line gives the ending away; WREN is "he". Read again after the merge
+with the new order of the bases and the mail: every line of this branch is still true where it is said now.
 
 ## Tests
 
@@ -65,7 +69,7 @@ old save stays in its chapter and a load says nothing late; no line gives the en
 
 - Not seen in the running game. The timing of the lines beside other messages at 50% and 75% was not watched.
 - The translations were written by Claude and not read by a native speaker.
-- The new lines show in the other languages only after the translations are joined into `locale/`.
+- The six corrected translations show only after the word script has run again.
 - Marks that a player's crews pass while Lumi is on another planet are told quietly: those lines are not heard.
 
 ## Found, not changed (other files)
