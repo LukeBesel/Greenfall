@@ -30,6 +30,14 @@ uniform bool skinned = false;
 uniform sampler2D skin_col : source_color, filter_linear_mipmap_anisotropic, repeat_disable, hint_default_white;
 uniform sampler2D skin_nrm : filter_linear_mipmap, repeat_disable, hint_normal;
 uniform float skin_relief = 1.0;
+// A coat of many colours (cats): where the skin's alpha is 1 its red is the light on the hair, green the
+// stripes and blue how soon a spot turns white; COLOR.r the patches. The eyes' red is the light in the iris.
+uniform bool coated = false;
+uniform sampler2D skin_mask : filter_linear_mipmap_anisotropic, repeat_disable; // the same picture without the sRGB curve
+uniform vec3 iris : source_color = vec3(0.7, 0.65, 0.2);
+// Closed eyes: the ball takes the lid's colour, with the line of the lashes (COLOR.r = height on the eye).
+uniform vec3 lid : source_color = vec3(0.45, 0.3, 0.2);
+uniform float eye_closed = 0.0;
 
 varying vec4 vc;
 varying vec3 lp;
@@ -78,14 +86,28 @@ void fragment() {
 		m.xy *= skin_relief;
 		m.z = sqrt(max(1.0 - dot(m.xy, m.xy), 0.02));
 		NORMAL = relief(normalize(NORMAL), VERTEX, UV, m);
-		vec3 a = texture(skin_col, UV).rgb;
+		vec4 k = texture(skin_col, UV);
+		vec3 a = k.rgb;
+		if (coated) {
+			vec2 grows = texture(skin_mask, UV).gb;
+			float white = smoothstep(0.9 - white_amt, 1.1 - white_amt, grows.y);
+			vec3 c = mix(coat_base, coat_stripe, grows.x * stripe_amt);
+			c = mix(c, coat_patch, smoothstep(0.46, 0.54, vc.r) * patch_amt);
+			a = mix(a, mix(c, coat_white, white) * k.r * 1.7, smoothstep(0.04, 0.35, k.a));
+			a = mix(a, iris * k.r * 1.7, vc.g);
+		}
+		float wet = vc.g;
+		if (vc.g > 0.5 && eye_closed > 0.5) {
+			a = mix(lid, vec3(0.02, 0.015, 0.012), 1.0 - smoothstep(0.03, 0.08, abs(vc.r - 0.42)));
+			wet = 0.0;
+		}
 		a = mix(a, pow(look_tint, vec3(2.2)) * clamp(dot(a, vec3(0.2126, 0.7152, 0.0722)) * 3.0 + 0.12, 0.0, 1.25), look_amt);
 		ALBEDO = a;
-		ROUGHNESS = mix(0.82, 0.08, vc.g);
-		SPECULAR = mix(0.25, 0.6, vc.g);
-		RIM = sheen * (1.0 - vc.g);
+		ROUGHNESS = mix(0.82, 0.08, wet);
+		SPECULAR = mix(0.25, 0.6, wet);
+		RIM = sheen * (1.0 - wet);
 		RIM_TINT = 0.7;
-		BACKLIGHT = a * 0.1 * (1.0 - vc.g);
+		BACKLIGHT = a * 0.1 * (1.0 - wet);
 	} else if (baked) {
 		vec3 bc = vc.rgb;
 		float fur = dot(bc, vec3(0.2126, 0.7152, 0.0722));

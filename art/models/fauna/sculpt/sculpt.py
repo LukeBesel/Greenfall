@@ -525,7 +525,7 @@ def build(spec):
 		b0 += len(src)
 	V, N, P, G, K, kind, U, uv, F = (np.concatenate(x) for x in (nv, nn, np_, ng, nk, nkind, nu, nuv, nf))
 	col, nrm, fill = _paint(spec, field, hv, hf, V, N, U, kind, uv, F, size)
-	tint = np.ones(len(V))
+	tint = np.where(kind == 1, U[:, 1] * 0.5 + 0.5, spec["patch"](V)) if "patch" in spec else np.where(kind == 1, U[:, 1] * 0.5 + 0.5, 1.0) if "rig" in spec else np.ones(len(V))   # FaunaRig: how high on the eye (its lid), or the coat's patches
 	gloss = np.where(kind == 1, 1.0, np.where(kind == 2, 0.0, spec.get("gloss", 0.0)))   # wet skin shines
 	occ = np.where(kind == 1, 1.0, 1.0)
 	C = np.stack([tint, gloss, occ, np.ones(len(V))], -1)
@@ -592,7 +592,10 @@ def _paint(spec, field, hv, hf, V, N, U, kind, uv, F, size):
 	occ = occlusion(field, q, n, spec.get("reach", 0.05))
 	ctx = {"p": q, "n": n, "field": field, "occ": occ, "hv": hv, "hf": hf}
 	c3, t1, h = spec["skin"](ctx)
-	rgb[s] = np.clip(c3 * (0.45 + 0.55 * occ)[:, None], 0, 1)
+	dark = np.repeat((0.45 + 0.55 * occ)[:, None], 3, 1)
+	if spec.get("masks"):    # red is the light on the hair, green and blue say what grows there: only red darkens
+		dark[:, 1:] += (1 - dark[:, 1:]) * t1[:, None]
+	rgb[s] = np.clip(c3 * dark, 0, 1)
 	tint[s] = t1
 	if isb.any():
 		w = lerp(U)[isb]
