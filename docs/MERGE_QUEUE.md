@@ -140,6 +140,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |
 | Dell, `team/playtest-next-step` 583d1d360 | the small card of a base shows only its name while the goal card asks for something elsewhere; letters on it have stronger edges |
 | Dell, `team/playtest-tidewell-chess` 4b7ebdf4f | chess by bottle post on Tidewell: twelve bottles, the board at Corran Rig |
+| PR 436, `team/races-arrows` de6ad258b | race arrows lie on the ground and on the waves, using the depth picture |
 | (here) | Tidewell from base 6 on: a trip at sea stands between every two bases (the mail in four parts, the whale, the mangroves, the lost ferry), each leg of the mail has its own things in the water (`finds` in mail_run.json), bases 9 to 12 cost about a third of the wallet (`far_hub` in homeward.json) |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
