@@ -242,6 +242,45 @@ func test_on_the_repaired_wend_bridge_it_lands_on_the_deck() -> void:
 	yard.free_all()
 
 
+## The bed rises to both banks, so the level deck over it did not count as level there: near the banks the
+## sled went down under the bridge. The same with something standing on the deck.
+func test_from_bank_to_bank_it_never_lands_under_the_wend_bridge() -> void:
+	var previous := Bellford.inst
+	var yard := WendYard.new()
+	yard.build(self)
+	Bellford.inst = yard.town
+	yard.set_bridge(true)
+	_world.field = SphereField.new(yard.globe.grid, yard.globe.terrain, yard.globe.cells, 4471)
+	await wait_physics_frames(2)
+	var b: BellfordBridge = yard.town.bridge
+	var wrong: PackedStringArray = []
+	var x: float = 3.0
+	while x <= b.length - 3.0:
+		for z: float in [-1.8, 0.0, 1.8]:
+			_call._send(b.to_global(Vector3(x, b.deck_h(x), z)), b.global_basis.x)
+			var at: Vector3 = b.to_local(_call.landing().origin)
+			if absf(at.y - b.deck_h(at.x)) > 0.15 or Vector2(at.x - x, at.z - z).length() > 1.8:
+				wrong.append("asked for %.1f, %.1f: %.1f m from there, %.2f m over the deck" % [x, z, Vector2(at.x - x, at.z - z).length(), at.y - b.deck_h(at.x)])
+		x += 1.5
+	assert_eq("\n".join(wrong), "", "on the deck, where it was asked for (%.0f m long)" % b.length)
+	var crate := StaticBody3D.new()
+	crate.collision_layer = PhysLayers.PROP
+	var cs := CollisionShape3D.new()
+	cs.shape = BoxShape3D.new()
+	(cs.shape as BoxShape3D).size = Vector3(1.2, 0.6, 1.2)
+	crate.add_child(cs)
+	_world.add_child(crate)
+	var mid := Vector3((b.water_a + b.water_b) * 0.5, b.deck_y, 0.0)
+	crate.global_transform = b.global_transform * Transform3D(Basis(), mid + Vector3.UP * 0.3)
+	await wait_physics_frames(2)
+	_call._send(b.to_global(mid), b.global_basis.x)
+	var beside: Vector3 = b.to_local(_call.landing().origin)
+	assert_almost_eq(beside.y, b.deck_y, 0.1, "beside the crate on the deck, neither on it nor under the bridge")
+	assert_between(Vector2(beside.x - mid.x, beside.z - mid.z).length(), 1.0, 5.0)
+	Bellford.inst = previous
+	yard.free_all()
+
+
 ## A base's meshes are all shapes of one body (SitePrefab.collision_for), and one of them may stand right
 ## beside the spot.
 func test_a_house_in_one_body_with_a_post_beside_the_spot_still_counts() -> void:

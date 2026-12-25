@@ -72,7 +72,10 @@ func why(d: Vector3) -> String:
 		return _why_own(d)
 	if space:
 		var low: bool = _solid(d)
-		var h: float = _deck_h(d) if low or Bellford.deck_at(terrain.ground(d)) else 0.0
+		var bridge: bool = Bellford.deck_at(terrain.ground(d))
+		var h: float = _deck_h(d) if low or bridge else 0.0
+		if bridge and h <= 0.0 and _surface_h(d, null) > 0.0:  # something stands on the bridge: the river bed under it is no place
+			low = true
 		if low and h <= 0.0 or h > 0.0 and _solid(d, null, h):
 			return "solid"
 	return ""
@@ -89,9 +92,14 @@ func _deck_h(d: Vector3) -> float:
 	if h <= 0.0 or _firm and _on_heap:
 		return 0.0
 	var f: Basis = SphereGrid.frame(d)
+	var bridge: bool = Bellford.deck_at(terrain.ground(d))  # level (its ramps nearly), but the banks and the bed under it are not
 	var level: int = 0
 	for o: Vector3 in [f.x, f.z, -f.x, -f.z]:
-		if absf(_surface_h((d * terrain.R + o * DECK_M).normalized(), null) - h) < 0.15:
+		var q: Vector3 = (d * terrain.R + o * DECK_M).normalized()
+		var rise: float = _surface_h(q, null) - h
+		if bridge:
+			rise += terrain.height(q) - terrain.height(d)
+		if absf(rise) < (0.25 if bridge else 0.15):
 			level += 1
 	return h if level >= 3 else 0.0
 
@@ -355,6 +363,7 @@ const BRIDGE_M: float = 12.0  # the Wend Bridge's deck is higher over the river 
 
 
 func _surface_h(d: Vector3, soft: Node) -> float:
+	_on_heap = false
 	var g: Vector3 = terrain.ground(d)
 	var top: float = BRIDGE_M if Bellford.deck_at(g) else SURFACE_M
 	var ray := PhysicsRayQueryParameters3D.create(g + d * top, g, PhysLayers.SOLID)
