@@ -454,7 +454,7 @@ static func cards(w: Node) -> PackedStringArray:
 		out.append("goal card")
 	var os_: OrbitSites = OrbitSites.of(w) if w else null
 	var hc: Variant = os_.purpose.get("_card") if os_ and os_.purpose else null
-	if hc is Control and (hc as Control).is_visible_in_tree():
+	if hc is Control and (hc as Control).is_visible_in_tree() and (os_.purpose.get("_card_body") as Control).visible:  # its name alone asks for nothing
 		out.append("base card (%s)" % os_.purpose.card_text)
 	return out
 
