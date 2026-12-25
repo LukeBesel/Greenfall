@@ -339,7 +339,7 @@ func _write_board(def: Dictionary) -> void:
 	var board: Node3D = (_stands[def["id"]] as Node3D).get_node("Board")
 	var mine: Dictionary = saved(def["id"])
 	Props.set_line(board, 0, tr("Flags in any order") if is_hunt(def) else tr("Against %s") % rival_name(def))
-	Props.set_line(board, 1, tr("Time to beat: %s") % Hud.clock_text(float(def["rival_s"])))
+	Props.set_line(board, 1, tr("Time to beat: %s") % Hud.clock_text(float(def["rival_s"]) + float(def.get("behind_s", 0.0))))
 	Props.set_line(board, 2, tr("Your best: %s") % Hud.clock_text(float(mine["best"])) if mine.has("best") else tr("To win: %s") % prize_name(def))
 
 
