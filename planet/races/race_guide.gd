@@ -101,6 +101,7 @@ func trail(way: RefCounted, m: float, to_m: float) -> void:
 			var on: Vector3 = way.call("ahead", at_m)
 			var t: Transform3D = _frame.call(way.call("at", at_m), on * s)
 			t.origin += t.basis.y * float(_cfg["lift_m"])
+			t.basis = t.basis * Basis(Vector3.RIGHT, float(_cfg.get("tilt", 0.0)))  # its tip up: from low over the water a flat one is a line
 			mm.set_instance_transform(k, _trail.global_transform.affine_inverse() * t)
 		mm.set_instance_custom_data(k, Color(show, at_m * s, 0.0))
 	_trail.visible = true
