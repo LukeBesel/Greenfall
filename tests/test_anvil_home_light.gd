@@ -20,6 +20,14 @@ class OnStep extends Trail:
 		return def
 
 
+class World extends Node3D:
+	var patch: Patch
+	var orbit: SliceOrbit
+	var launching := false
+
+
+const R: float = 1000.0
+
 var _old: Array
 var cfg: Dictionary
 
@@ -55,6 +63,35 @@ func _light() -> HomeLight:
 
 func _on(home: HomeLight, part: String) -> void:
 	(home.trail as OnStep).def = _steps().filter(func(d: Dictionary) -> bool: return str(d["part"]) == part)[0]
+
+
+## The yard on top of a bare ball, with the places where E is pressed, and Lumi `away` metres from its middle.
+func _yard(home: HomeLight, away: float) -> World:
+	var world := World.new()
+	add_child_autofree(world)
+	world.orbit = autofree(SliceOrbit.new())
+	var ball := SphereSurface.new(R)
+	var cam := SphereCam.new()
+	cam.surface = ball
+	world.add_child(cam)
+	cam.process_mode = Node.PROCESS_MODE_DISABLED
+	world.orbit.cam = cam
+	world.patch = Patch.new()
+	world.patch.input = PlayerInput.new()
+	world.patch.enable_sphere(ball, cam)
+	world.add_child(world.patch)
+	world.patch.process_mode = Node.PROCESS_MODE_DISABLED
+	world.patch.global_position = Vector3(away, sqrt(R * R - away * away), 0.0)
+	home.trail.world = world
+	home.yard = Node3D.new()
+	world.add_child(home.yard)
+	home.yard.position = Vector3(0.0, R, 0.0)
+	for key: String in cfg["stand"]:
+		var at := Node3D.new()
+		home.yard.add_child(at)
+		at.position = Vector3(float(cfg["stand"][key][0]), 0.0, float(cfg["stand"][key][1]))
+		home._anchors[key] = at
+	return world
 
 
 # --- The ground ----------------------------------------------------------------------------------
@@ -149,6 +186,25 @@ func test_covers_of_a_save_that_is_past_them() -> void:
 	assert_eq(_light()._state["covers"], "000")
 	GameState.stats["anvil_light_open"] = 3.0
 	assert_eq(_light()._state["covers"], "111")
+
+
+# --- On and off the machines -----------------------------------------------------------------------------
+
+## The crane sets down the last metre by itself, the ladle runs out: he may have stepped off and walked away. He was
+## pulled back to the machine from there.
+func test_a_machine_that_ends_by_itself_leaves_him_where_he_is() -> void:
+	var home: HomeLight = _light()
+	var world: World = _yard(home, 90.0)
+	_on(home, "copper")
+	home.cfg["after_s"] = 0.05
+	home._begun = "copper:pour"
+	var at: Vector3 = world.patch.global_position
+	home._on_finished()
+	assert_true(home.busy)
+	await wait_seconds(0.3)
+	assert_false(home.busy)
+	assert_eq(int(GameState.stats["anvil_light_r1"]), 3, "it counts all the same")
+	assert_lt(world.patch.global_position.distance_to(at), 0.01, "he stands where he went")
 
 
 # --- Numbers and words ----------------------------------------------------------------------------------

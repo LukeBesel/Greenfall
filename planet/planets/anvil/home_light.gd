@@ -622,7 +622,8 @@ func _on_finished() -> void:
 		GameState.stats["anvil_light_r%d" % (ring + 1)] = then
 	Audio.play("chime", 0.8 + 0.06 * maxi(then, 1), -8.0)
 	await get_tree().create_timer(float(cfg["after_s"])).timeout
-	_step_off(kind)
+	if trail.seat.taken():  # the last metre goes by itself: he may have stepped off already and walked away
+		_step_off(kind)
 	busy = false
 
 
