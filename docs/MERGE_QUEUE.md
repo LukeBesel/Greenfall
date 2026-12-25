@@ -60,7 +60,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | none | a first save that was only half written: the title says before CONTINUE that the game starts from the beginning (`CradleMode.is_cut_landing`), and so does its card on the Profiles page |
 | none | a damaged or lost save goes on from the newest whole copy, the backup or a dated one (`History.choose`). It was always the backup first |
 | 414 | right up against a machine the camera stays low and near (Ochre's Fallen Wheel) |
-| none | the Dell's read-through of the German, Spanish, French, Japanese and Chinese texts (`team/playtest-words-*`). WREN is "she" in every language; `ui/telescope_view.gd` takes a share with a space before its sign |
+| none | the Dell's read-through of the German, Spanish, French, Japanese and Chinese texts (`team/playtest-words-*`), Portuguese as well. WREN is "she" in every language; `ui/telescope_view.gd` takes a share with a space before its sign |
 | (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
 | (here) | animals search for a way less often (young ones without a way to their mother, sleeping birds, dry ground); in a chase the caught one gets a head start |
 | (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |
