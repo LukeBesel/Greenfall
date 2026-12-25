@@ -1,6 +1,6 @@
 Requested by Lucas (jobs G7 and G8: the small base card under the compass)
 
-Needs a review. The drawn game was not looked at (see UNTESTED).
+Reviewed by a second helper (what the review changed stands below). Not READY yet: the tests have no result and nobody has looked at the drawn game (see UNTESTED).
 
 ## One clear next step at a time (G8)
 
@@ -27,6 +27,13 @@ Its text got lost in front of masts and ladders. The see-through plate, its colo
 
 Files: `planet/sites/hub_purpose.gd` (`keep_readable()`, four numbers above it to tune after the pictures), `tests/test_base_card.gd`. The other see-through cards are not changed.
 
+## What the review changed
+
+- With the HUD set to Hidden the goal card is off the screen, so the bare name was all a player saw at a base. The small card now says the base's job there, as it did before this branch (`goal_elsewhere()`).
+- A long job in large letters ran under the goal card (Text size 130 %, for example the French line at Rime's heat pipe; by calculation, not seen). It takes a second line now (`_fit_body()`); every line that fits stays as it was.
+- `tools/ui_audit_run.gd`: the layout audit measured the card without its second line while it only names the base. One line.
+- Two new tests for the first two.
+
 ## How it was tested
 
 Tests asked for, no result yet: `test_base_card test_hub_plan test_far_yard test_planet_guidance test_hub_sites test_unattended_base test_contrast`.
@@ -38,9 +45,9 @@ Tests asked for, no result yet: `test_base_card test_hub_plan test_far_yard test
 - The drawn game: nobody has seen the card yet. The numbers for the edge and the shadow are reckoned, not looked at.
 - Pictures needed: Raincatch (Anvil, base 11), Corran Rig (Tidewell, base 2), Lantern Lake (Rime, base 3) and Garden Row (Verdance, base 9), at noon and at night, on Low and High. Start the drawn game with
   `-- --fresh --orbit --no-intro --open-planets --planet-start=anvil --orbit-planet=anvil --save-dir=card --hop-skip --quality=0 --base-tour=PREFIX --base-tour-arrive --base-tour-hubs=11 --base-tour-time=0.5`
-  and look at `PREFIX_b11_arrive_clean.png`. For the others: `tidewell` with 2, `rime` with 3, Verdance without the three planet options with 9. Night: `--base-tour-time=0.0`. High: `--quality=2`.
-  As it stands the card must show only the base's name (G8). Once more with `--faryard-built` it must show the base's job as a second line (G7 for both lines). One of them also with `--locale=ja` and `--locale=de`, and one with Text size at 130 %.
-  These options were read in the code, not run.
+  with a PREFIX inside the project, like `screenshots/card/anvil` (a path with a drive letter is not saved on Windows, `DevHooks.save_viewport`), and look at `PREFIX_b11_arrive_clean.png`. The run waits two minutes for the loading, flies once and ends by itself. For the others: `tidewell` with 2, `rime` with 3, Verdance without the three planet options with 9. Night: `--base-tour-time=0.0`. High: `--quality=2`.
+  As it stands the card must show only the base's name (G8). Once more with `--faryard-built` it must show the base's job as a second line (G7 for both lines). One of them also with `--locale=ja` and `--locale=de`, and one with `--text-size=1.3 --locale=fr`.
+  The review found every one of these options in the code; none was run.
 - The long walks (`--walk-bases`, `--walk-travel`) were read, not run.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
