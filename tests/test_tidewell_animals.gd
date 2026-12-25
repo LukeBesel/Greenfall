@@ -139,4 +139,16 @@ func test_the_bank_is_the_drawn_shore() -> void:
 			assert_eq(bank._job._wetness(d, c), 0.0)
 	assert_gt(dry, 20)
 	assert_false(bank.inland(500), "a lake")
+	# The quick answer for dry ground is the same as the long one, in whatever order the spots are asked.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var wrong: int = 0
+	var fresh := FaunaBank.new()
+	fresh.setup(field)
+	for i: int in 6000:
+		var at: Vector3 = (grid.centers[500] + Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * fresh._job._cell_ang * 16.0).normalized()
+		var quick: float = fresh.dip(at)
+		bank._dry.clear()
+		wrong += 0 if quick == bank.dip(at) else 1
+	assert_eq(wrong, 0)
 	assert_false(bank.inland(-1))
