@@ -1450,7 +1450,7 @@ func _sync_hint() -> void:
 	if travel_in_map:
 		return
 	# Among Juno's tabs his button closes it (on a controller the map has no button of its own).
-	var by := "{open_juno}" if JunoHub.inset > 0.0 else "{open_globe}"
+	var by := "{%s}" % MenuNav.close_key("open_juno" if JunoHub.inset > 0.0 else "open_globe")
 	var close_key := tr("%s  close") % by
 	if _first_hint.visible:
 		_hint.set_template(close_key)
@@ -1488,7 +1488,7 @@ func view_state() -> Dictionary:
 
 ## The map key shuts the map here, ahead of the buttons: Tab also moves the focus between them.
 func _input(event: InputEvent) -> void:
-	if is_open and Settings.just_pressed(event, "open_globe"):
+	if is_open and MenuNav.opener(event, "open_globe"):
 		close_view()  # (a flight stays)
 		get_viewport().set_input_as_handled()
 

@@ -313,11 +313,14 @@ func _pocket_watch(delta: float, trying: bool, wish: Vector3 = Vector3.ZERO) -> 
 			_shut_try = 0.0
 
 
-## Standing on the ground (not on a crate, a bale, the sled or in a film) with no walking way out.
+## Standing on the ground (not on a crate, a bale, the sled or in a film) with no walking way out. A
+## base's own deck or plateau is ground too: a pocket up there held him for good.
 ## `close`: with his own round body and quarter steps, asked only when the quick look says shut.
 func _is_shut(close: bool = false) -> bool:
 	var m: SphereMotor = sphere_motor
-	if not m.grounded or cine_hold or m._perch > 0.0 or sphere.altitude(global_position) - m.ride_height > 0.45 or not can_hop():
+	# (There shut_in() starts from the floor under him and knows a step down as a way out.)
+	var high: float = 0.45 if PlanetCfg.uses_towns(PlanetCfg.current_or("verdance")) else TargetReach.SURFACE_M
+	if not m.grounded or cine_hold or m._perch > 0.0 or sphere.altitude(global_position) - m.ride_height > high or not can_hop():
 		return false
 	var t: TargetReach = TargetReach.for_world(world, true, self)
 	if t == null:
@@ -359,8 +362,9 @@ func _rescue() -> void:
 	var from: Vector3 = global_position
 	# A closed room is walked over once: its other spots are then known without looking.
 	var rooms: Array[Dictionary] = [t.last_room if t.indoors(from, soft, hover) else {}]
+	var feet: float = sphere.altitude(from) - sphere_motor.ride_height
 	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool:
-		if rooms.any(func(r: Dictionary) -> bool: return t.in_room(r, p)) or t.shut_in(p, soft, hover):
+		if rooms.any(func(r: Dictionary) -> bool: return t.in_room(r, p)) or t.buried(p, feet) or t.shut_in(p, soft, hover):
 			return true
 		if not rooms[0].is_empty() and t.shut_in(p, soft, hover, TargetReach.ROOM_M, TargetReach.ROOM_STEP_M, TargetReach.ROOM_STEPS):
 			rooms.append(t.last_room)
@@ -998,9 +1002,9 @@ func _handle_tools(delta: float) -> void:
 	if _water_cap < 0.0:
 		_water_cap = float(Economy.read_json("res://data/plants.json").get("water_tank", 30))
 	# Refill at the hub's water barrel (anywhere in the yard).
-	if at_water_refill():
-		if water < _water_cap:
-			water = minf(_water_cap, water + delta * 8.0)
+	# [perf] A full can does not ask where he is: the hex and the workbench were looked up in every tick.
+	if water < _water_cap and at_water_refill():
+		water = minf(_water_cap, water + delta * 8.0)
 	elif water < _water_cap and world and not cine_hold and input.get("enabled") != false:
 		var local_sky := world.get("sky_director") as SkyDirector
 		if local_sky and local_sky.rain > 0.0:
@@ -1346,6 +1350,11 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_ENABLED and not _held_bites.is_empty():
 		# HubHop re-enables Lumi just before placing him on the ramp.
 		_deliver_held_bites.call_deferred()
+	elif what in [NOTIFICATION_PAUSED, NOTIFICATION_DISABLED, NOTIFICATION_EXIT_TREE]:
+		# His ticks fade the boost's rush, and there are none in a machine's seat, on a late ride or once the world is left.
+		if what != NOTIFICATION_PAUSED:
+			_boost_k = 0.0
+		Audio.loop("boost_loop", 0.0)
 
 
 func _deliver_held_bites() -> void:
@@ -1489,12 +1498,12 @@ func start_cube() -> void:
 func press_grade(info: Dictionary) -> String:
 	var streak := float(info.get("streak_bonus", 0.0))
 	var factor := float(info.get("press_mult", 1.0)) * (1.0 + streak)
-	var number := "×" + String.num(factor, 3)
+	var number := "×" + String.num(factor, 3) if factor != 1.0 else ""
 	var grade := number
 	if info.get("perfect", false):
 		grade = tr("PERFECT BALE  %s") % number
 	elif info.get("penalized", false):
-		grade = tr("OVERSTUFFED  %s") % number
+		grade = (tr("OVERSTUFFED  %s") % number).strip_edges()  # it makes what a loose load does: no number
 	if info.get("pure", false):
 		return tr("PURE  %s") % grade
 	if grade != number:
@@ -1700,7 +1709,7 @@ static func scoop_part_chance(type_id: String) -> float:
 	chance *= Designs.mult("junk_part_chance")
 	if Codex.is_unlocked("relics:echo"):
 		chance *= 1.2
-	return clampf(chance, 0.0, 1.0)
+	return clampf(chance * RobotParts.scoop_share(), 0.0, 1.0)
 
 
 func _maybe_salvage_part(type_id: String) -> void:
@@ -1859,9 +1868,41 @@ func place_top_cube() -> void:
 		c.squish(0.18))
 
 
+const DROP_M: float = 1.25
+const DROP_LEAST_M: float = 0.7  # nearer than this the bale would stand in him
+const DROP_LOOK_M: float = 1.4   # over a belt, a bale, a bench or a fence: those he sets it down on or over
+const DROP_LOOK_R: float = 0.25
+
+
+## Where a bale goes down, from where he stands: DROP_M ahead, or nearer if a wall is there, or beside or
+## behind him when he stands right at it. It went through the wall and lay in the house, where he could
+## leave it and no robot could fetch it.
+func _drop_way(size: float) -> Vector3:
+	var q := PhysicsShapeQueryParameters3D.new()
+	var ball := SphereShape3D.new()
+	ball.radius = DROP_LOOK_R
+	q.shape = ball
+	q.collision_mask = PhysLayers.SOLID
+	q.exclude = [get_rid()]
+	q.transform = Transform3D(Basis.IDENTITY, global_position + up() * DROP_LOOK_M)
+	var most: float = DROP_M + size * 0.5 - DROP_LOOK_R
+	var best := forward() * DROP_LEAST_M
+	var room: float = 0.0
+	for way: Vector3 in [forward(), global_basis.x, -global_basis.x, -forward()]:
+		q.motion = way * most
+		var r: PackedFloat32Array = get_world_3d().direct_space_state.cast_motion(q)
+		var free: float = DROP_M if r.is_empty() or r[0] >= 1.0 else most * r[0] + DROP_LOOK_R - size * 0.5
+		if free >= DROP_LEAST_M:
+			return way * free
+		if free > room:
+			room = free
+			best = way * free
+	return best
+
+
 ## [orbit] place_top_cube on a round planet: everything along the local up.
 func _place_cube_sphere(c: JunkCube) -> void:
-	var front: Vector3 = global_position + forward() * 1.25
+	var front: Vector3 = global_position + _drop_way(c.size)
 	var u: Vector3 = sphere.up_at(front)
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var q := PhysicsRayQueryParameters3D.create(front + u * 2.5, front - u * 1.0, 1 | 4 | PhysLayers.MOUND)
@@ -2078,6 +2119,12 @@ func _update_hints(delta: float, keep: bool = false) -> void:
 			_look_pid = world.field.find_scoop_target(scoop_origin(), forward(), stat("scoop_reach") + 2.0, stat("scoop_width") + 1.5)
 		if _look_pid >= 0:
 			look = world.field.piece_pos[_look_pid]
+	# The parked sled reads E before he does (HoverSled._unhandled_input), also over a bale or with one
+	# in his hands. The screen said "pick up" then, and E rode the sled.
+	var sites := OrbitSites.of(world)
+	var ride: String = sites.interact_prompt() if sites else ""
+	if ride != "":
+		prompt = ride
 	if world and world.has_method("interact_prompt") and prompt == "":
 		if keep:
 			prompt_bill.merge(_answer_bill)

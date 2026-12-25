@@ -284,6 +284,20 @@ func test_the_first_run_past_the_pipe_and_the_signal() -> void:
 	assert_eq(int(_nine.line.points["loop_in"]), 0)
 
 
+## The story asks him to climb down here. Q gives way when the player uses it for something else, E always has a key.
+func test_e_climbs_down_where_the_chain_has_to_be_hooked() -> void:
+	_open("run1")
+	await _play(func() -> bool: return _nine.stage() == "chain" and _nine._at_aim())
+	assert_eq(_nine._act(), "leave")
+	_seat.bot_axis = Vector2.ZERO
+	_seat.press = "interact"
+	_nine._drive(DT)
+	_seat.press = ""
+	assert_false(_seat.taken(), "he stands beside the cab")
+	assert_false(_nine.done("hooked"), "the chain is still his to hook")
+	await _play(func() -> bool: return _nine.done("pipe"))
+
+
 func test_the_chain_keeps_its_length_and_the_pipe_ends_beside_the_rails() -> void:
 	_open("run1")
 	_nine.state["hook_m"] = _nine._m("pipe") - float(_nine.cfg["chain_before_pipe_m"])

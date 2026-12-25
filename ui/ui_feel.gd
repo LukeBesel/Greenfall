@@ -80,7 +80,7 @@ func _process(delta: float) -> void:
 		_scroll_for = f
 		_scroll = scroll_near(f)
 		_scroll_rest = 0.0
-	if _scroll == null:
+	if _scroll == null or _scroll.has_meta("pad_scroll"):  # (PadScroll moves that one: it went twice as fast)
 		return
 	_scroll_rest += push * absf(push) * SCROLL_SPEED * delta
 	var whole: int = int(_scroll_rest)

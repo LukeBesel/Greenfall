@@ -2113,7 +2113,6 @@ class FirstFleet extends SphereFleet:
 func _place_first_crew_bale(real_player := false) -> JunkCube:
 	Glim.set_found()
 	GameState.flags["glim_guide"] = {"hello": true, "scan": true}
-	GameState.flags["signal_explained"] = true
 	var p: Patch = Patch.new() if real_player else RadioListener.new()
 	p.world = world
 	p.process_mode = Node.PROCESS_MODE_DISABLED
@@ -2566,6 +2565,28 @@ func test_new_builder_gets_one_invitation_after_the_workbench_closes() -> void:
 	GameState.flags.glim_guide = {}
 	fab.controls_seen()
 	assert_ne(director.guide.next_cue(card).get("id"), "builder_start")
+
+
+class FullLine extends BotFabricator:
+	func shuttle_tip() -> bool:
+		return true
+
+
+## Said once on a planet, then never again.
+func test_juno_tells_of_the_crew_shuttle_once() -> void:
+	Glim.set_found()
+	var fab := FullLine.new()
+	fab.name = "BotFabricator"
+	fab.planet_id = "verdance"
+	fab.world = world
+	world.add_child(fab)
+	fab.set_process(false)
+	_settle()
+	assert_eq(_spoken.size(), 1)
+	assert_string_contains(_spoken[0], "Crew shuttle")
+	bar.clear()
+	_settle()
+	assert_eq(_spoken.filter(func(l: String) -> bool: return l.contains("Crew shuttle")).size(), 1)
 
 
 func test_first_crew_steering_lesson_uses_the_current_device_and_retires() -> void:

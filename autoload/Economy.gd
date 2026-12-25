@@ -8,6 +8,7 @@ var upgrade_defs: Dictionary = {}  # id -> Dictionary
 var upgrade_order: Array[String] = []
 var patch_base: Dictionary = {}
 var cube_rules: Dictionary = {}
+var loose_mult: float = 1.0  # what a loose load makes of its material (data/patch.json, dump)
 var planet: Dictionary = {}
 var landmarks: Array = []
 var landmark_scenery: PackedStringArray = PackedStringArray()  # data/junk.json: landmarks that stay on clean ground
@@ -54,6 +55,7 @@ func load_data() -> void:
 	var pd: Dictionary = read_json("res://data/patch.json")
 	patch_base = pd.get("stats", {})
 	cube_rules = pd.get("cube", {})
+	loose_mult = float((pd.get("dump", {}) as Dictionary).get("mult", 1.0))
 	planet = read_json("res://data/planet.json")
 	parts = read_json("res://data/parts.json")
 	robot_cfg = read_json("res://data/robots.json")
@@ -401,6 +403,11 @@ func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1
 	var penalized := lumpy and vol > overfill_limit(capacity, float(band[1]))
 	if penalized:
 		mult *= float(cube_rules.get("lumpy_mult", 0.8))
+	# The Baler is the first thing a player saves up for. A load he presses never makes less than the
+	# same load thrown in loose, as before he had it. Machines and crews never threw loose loads.
+	var plain := graded and mult < base_mult * loose_mult
+	if plain:
+		mult = base_mult * loose_mult
 	var colors: Array[Color] = []
 	var sorted_types: Array = contents.keys()
 	sorted_types.sort_custom(func(a: String, b: String) -> bool: return float(contents[a]) > float(contents[b]))
@@ -409,7 +416,7 @@ func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1
 			colors.append(Color.html(str(junk_types.get(t, {}).get("cube_color", "#888888"))))
 	return {
 		"value": BigNum.from_float(base_value * mult),
-		"press_mult": mult / base_mult if base_mult > 0.0 else 1.0, "penalized": penalized,
+		"press_mult": 1.0 if plain or base_mult <= 0.0 else mult / base_mult, "penalized": penalized,
 		"pure": pure, "perfect": perfect, "lumpy": lumpy,
 		"dominant": dominant, "colors": colors, "volume": vol, "fill": fill,
 	}
