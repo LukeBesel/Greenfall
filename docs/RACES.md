@@ -27,7 +27,7 @@ without upgrades (25 Dec 2026):
 | Sandstorm Run (chased) | 40.1 s | 43 s |
 | Stone Arch Run (boat) | 59.8 s | 65 s |
 | Lost Buoys (boat) | 68.2 s | 80 s |
-| Grand Regatta (boat, stronger boost) | 111 to 123 s, 103.0 s with 1 Boost Cell, 99.9 s with 6 | 110 s |
+| Grand Regatta (boat, stronger boost) | 111 to 135 s, 102.0 s with 1 Boost Cell, 98.2 s with 6 | 110 s |
 | Ice Ring (sled) | 67.3 s, 63.0 s with sled 2 | 68 s |
 | Frost Flags | 82.3 s | 90 s |
 | Night Express (sled, chased) | 51.5 s | 53 s |
@@ -64,6 +64,7 @@ Green belongs to the way alone: boost mats stay cyan. All sizes: `guide` in data
   never saved. Sandstorm Run brings `race_storm`, which has weight 0 and so never comes by itself.
 - The finish cloth hangs above the camera (7.6 m on land, 10.2 m at sea). The test driver prints the highest view
   ("view up to"); it was 5.4 m on land.
+- The mint light that runs round a hex when it comes clean (art/hex_finish.gd) rests: its lines lay over the green arrows.
 - Base cards wait until the finishing time is gone (`Races.on_screen`).
 - The start line turns to face Lumi's arrival halfway through (`Races.finish_xf`): Stone Arch Run comes home at
   about 100 degrees to the way it sets off.
