@@ -17713,7 +17713,7 @@ msgstr "中にロボットが入った雪だるま。それとも、雪だるま
 
 #: data/eggs.json:eggs[snow_bot].lore
 msgid "Every winter the lake crew built a snowman round a dead loader robot, for luck. This one has stood for three hundred winters. The scarf is new-ish."
-msgstr "湖の作業班は毎年冬、動かなくなった荷役ロボットに雪をかぶせて雪だるまにした。縁起かつぎだ。これは三百回の冬を越えてきた。マフラーは、わりと新しい。"
+msgstr "湖の作業班は毎年冬、動かなくなった積み込みロボットに雪をかぶせて雪だるまにした。縁起かつぎだ。これは三百回の冬を越えてきた。マフラーは、わりと新しい。"
 
 #: data/eggs.json:eggs[snow_bot].toast
 msgid "Lumi straightens the snowbot's scarf. Its old lamp eyes flicker once, as if to say thanks."
@@ -33119,7 +33119,7 @@ msgstr "一人だけ、逆の方向へ歩いた人がいるんだ、Lumi。わ�
 
 #: data/planets/rime/chapters.json:chapters[rime_tracks].done
 msgid "Inger's fiddle is safe in the cold, and she did not go home alone."
-msgstr "インゲルのフィドルは寒さの中で無事だった。そして彼女は一人で帰ったのではなかった。"
+msgstr "インゲルのフィドルは寒さの中で無事だった。それに、彼女は一人で帰ったわけじゃなかった。"
 
 #: data/planets/rime/chapters.json:chapters[rime_follow].title
 msgid "Follow the pipes"
