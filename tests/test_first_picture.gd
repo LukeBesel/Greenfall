@@ -68,6 +68,15 @@ func test_only_a_players_window_stops_at_once() -> void:
 	assert_true(FirstPicture.quick_exit("macOS", none, PackedStringArray(["--quit-after=9"]), true), "an exported game")
 
 
+func test_a_window_too_tall_for_a_small_laptop_is_maximized() -> void:
+	# 1280x720 with the frame Windows 11 draws at 100 %, and the room its taskbar leaves.
+	assert_true(FirstPicture.too_big(Vector2i(1296, 759), Vector2i(1366, 720)), "a 1366x768 screen")
+	assert_false(FirstPicture.too_big(Vector2i(1296, 759), Vector2i(1920, 1032)), "a 1920x1080 screen keeps the window")
+	assert_false(FirstPicture.too_big(Vector2i(1296, 759), Vector2i.ZERO), "an unknown screen changes nothing")
+	var code := FileAccess.get_file_as_string(PATH).replace("\r", "")
+	assert_true(code.contains("\tfit_screen()\n\t_open()"), "before the first picture is drawn")
+
+
 func test_the_close_button_is_heard_after_the_save() -> void:
 	var game: Node = get_node("/root/FirstPicture")
 	assert_true(get_tree().root.close_requested.is_connected(Callable(game, "_closed")))
