@@ -77,6 +77,8 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | 420 | the tipped skip at ruined outposts is solid where it lies, and the camera no longer stops inside it |
 | 421 | Esc closes only the speed test, not the test and the pause menu under it |
 | 422 | an ordinary bale makes at least what the same load makes loose; crews and machines keep their numbers |
+| 423 | before the walk to Garden Row the beam leads to the workbench while the card asks for the Depot |
+| (here) | a heavy piece's buzz no longer holds back the line at the trash bin |
 | (here) | storm story on Tidewell: no other find is settled while Lumi lifts one (the log book was found twice, Ruth's lantern never); such saves are set right |
 | (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
 | (here) | animals search for a way less often (young ones without a way to their mother, sleeping birds, dry ground); in a chase the caught one gets a head start |

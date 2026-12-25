@@ -25,6 +25,7 @@ const BIN_RADIUS: float = 2.2
 
 static var _model_vol: Dictionary = {}
 static var _hint_t: int = 0
+static var _buzz_t: int = -4000  # the heavy piece's buzz: it waits for a line, but it has none itself and holds none back
 ## [v3clear] When a scoop last met a piece too heavy to lift (ms; the objective card says so).
 static var heavy_at: int = 0
 
@@ -212,9 +213,9 @@ static func heavy_hint(patch: Node3D, field: HexField, origin: Vector3, forward:
 	heavy_hex = stuck
 	heavy_at = Time.get_ticks_msec()  # [v3clear]
 	var now: int = Time.get_ticks_msec()
-	if now - _hint_t < 4000:
+	if now - maxi(_buzz_t, _hint_t) < 4000:
 		return
-	_hint_t = now
+	_buzz_t = now
 	heavy_at = now  # [v3clear]
 	# [v9d] No floating sentence: the piece's own label ("Needs Lift 2") and the card's hint say it once.
 	Audio.play("buzz", 0.8, -12.0)
