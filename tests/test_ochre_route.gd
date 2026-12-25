@@ -192,16 +192,16 @@ func test_the_order_other_parts_of_the_game_lean_on() -> void:
 	assert_string_contains(Objectives.step_why(_chain()[ids.find("ochre_power")]), "Fly")
 
 
-## The roads were the same job eight times over. Three of the planet's hand-made jobs and a look at the
-## drawings stand between them, each at the base where the road before it ended.
+## The roads were the same job eight times over. The planet's six hand-made jobs and a look at the
+## drawings stand between them, most at the base where the road before it ended.
 func test_the_roads_are_broken_up() -> void:
 	var ids: Array = _ids(_chain())
-	for pair: Array in [["ochre_road_spring", "ochre_gates"], ["ochre_road_bench", "ochre_organ"], ["ochre_base5", "ochre_drawings"], ["ochre_road_far", "ochre_mirrors"]]:
+	for pair: Array in [["ochre_road_glass", "ochre_camps_two"], ["ochre_road_spring", "ochre_gates"], ["ochre_road_slag", "ochre_bells"], ["ochre_road_wheel", "ochre_camps"], ["ochre_road_truck", "ochre_photos"], ["ochre_road_bench", "ochre_organ"], ["ochre_base5", "ochre_drawings"], ["ochre_road_far", "ochre_mirrors"]]:
 		assert_eq(ids.find(pair[1]), ids.find(pair[0]) + 1, "%s comes right after %s" % [pair[1], pair[0]])
 	var row: int = 0
 	for d: Dictionary in _chain():
 		row = row + 1 if str(d.get("trail", "")) == "road" else 0
-		assert_lte(row, 4, "%s: never more than four stretches of road in a row" % str(d["id"]))
+		assert_lte(row, 2, "%s: never more than two stretches of road in a row" % str(d["id"]))
 	for d: Dictionary in _chain():
 		if d.has("goal"):
 			var g: Dictionary = _goals().filter(func(x: Dictionary) -> bool: return x["id"] == d["goal"])[0]
@@ -215,7 +215,7 @@ func test_an_older_save_goes_on_from_its_road() -> void:
 	var flags: Dictionary = GameState.flags
 	var stats: Dictionary = GameState.stats
 	var chain: Array = _chain()
-	var old: Array = _ids(chain).filter(func(id: String) -> bool: return id not in ["ochre_gates", "ochre_organ", "ochre_drawings", "ochre_mirrors"])
+	var old: Array = _ids(chain).filter(func(id: String) -> bool: return id not in ["ochre_camps_two", "ochre_gates", "ochre_bells", "ochre_camps", "ochre_organ", "ochre_drawings", "ochre_photos", "ochre_mirrors"])
 	var sites: String = ",".join(HubPlan.entries("ochre").map(func(e: Dictionary) -> String: return str(int(e["site"]))))
 	for pair: Array in [["ochre_road_slag", "ochre_road_slag"], ["ochre_sifters8", "ochre_gates"], ["ochre_base5", "ochre_organ"], ["ochre_road_far", "ochre_road_far"], ["ochre_haul_mirror", "ochre_haul_mirror"], ["ochre_exit", "ochre_exit"]]:
 		GameState.flags = {"route_ids": old.duplicate(), "route_sites": sites, "objective_step": old.find(pair[0]), "objectives_v2": true}
@@ -374,7 +374,7 @@ func test_the_two_far_bases_have_a_reason() -> void:
 
 func test_chapters_start_at_real_steps_in_order() -> void:
 	var chapters: Array = Economy.read_json(OWN + "chapters.json").get("chapters", [])
-	assert_true(chapters.size() >= 5 and chapters.size() <= 11, "five to eleven chapters")
+	assert_true(chapters.size() >= 5 and chapters.size() <= 14, "five to fourteen chapters (four are on the goals after the story)")
 	var steps: Array = _ids(_chain())
 	var goals: Array = _ids(_goals())
 	assert_eq(str(chapters[0]["starts_at"]), steps[0], "the first chapter starts with the first step")

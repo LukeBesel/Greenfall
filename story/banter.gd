@@ -320,11 +320,12 @@ func _bar_free(secs: float) -> bool:
 	return bar._queue.is_empty() or Subtitles.pace_wait(bar._queue[0], bar._starts, bar._last_hint, bar._clock) >= secs
 ## One thought of Lumi's about something odd in his hands (story/odd_finds.gd, story/odd_bales.gd). It is no
 ## small talk: nothing is ticked off, the next chat only waits a little. False: not now.
-func say(line: String) -> bool:
+## `then`: the beats after it, {"lumi": text} or {"juno": text}.
+func say(line: String, then: Array = []) -> bool:
 	var bar := Subtitles.current
 	if not playing.is_empty() or not play_free() or not is_instance_valid(bar) or bar.needs_bar():
 		return false
-	play({"id": "odd", "guest": true, "beats": [{"lumi": line}]})
+	play({"id": "odd", "guest": true, "beats": [{"lumi": line}] + then})
 	return true
 
 

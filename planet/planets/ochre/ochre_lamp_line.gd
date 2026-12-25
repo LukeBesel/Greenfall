@@ -3,7 +3,7 @@ extends Node3D
 ## Sam's lamp line, the second act of Ochre's story (docs/planets/OCHRE.md "The lamp line").
 ## A lamp stands every 40 m along the haul roads between the eight bases (OchreHinter.roads). They
 ## have been dark since the mine closed. Once all eight bases are awake, Lumi walks the roads and
-## each lamp wakes as he passes; every eighth one is under the trash until its hex is clean. The
+## each lamp wakes as he passes; every sixteenth one is under the trash until its hex is clean. The
 ## rocket meets him at the far end. With every road lit he throws the switch at the depot's signal
 ## tower (_switch): the whole line comes up, road by road, and every base gets a light of its own.
 ##
@@ -22,7 +22,7 @@ const EVERY: int = 10          # road points (OchreHinter.SEG_M apart) from lamp
 const FIRST: int = 4
 const SIDE_M: float = OchreHinter.ROAD_W * 0.5 + 1.1
 const WAKE_M: float = 13.0
-const BURIED_EVERY: int = 8
+const BURIED_EVERY: int = 16
 const SEE_M: float = 420.0
 const REFILL_M: float = 50.0
 const GLOW_M: float = 2.6
@@ -254,7 +254,7 @@ func open() -> bool:
 
 ## Under the trash until its hex is clean.
 func buried(k: int) -> bool:
-	return (k - int(roads[_road[k]]["from"])) % BURIED_EVERY == BURIED_EVERY - 4 and land.cells.is_dirty(_hex[k])
+	return (k - int(roads[_road[k]]["from"])) % BURIED_EVERY == 4 and land.cells.is_dirty(_hex[k])
 
 
 func _wake_near(pos: Vector3) -> void:

@@ -93,7 +93,7 @@ func tick(delta: float, world: Node) -> String:
 
 
 ## The task once more, also when it was said before: where the card sends Lumi first (the bin, the
-## scale), else Juno's own words for the step, else the card's.
+## scale), else Juno's own words for the step, else the card's. On a planet's route: the card's.
 func task_again(ob: Objectives) -> Dictionary:
 	if not ob.situation_target().is_empty():
 		return {"text": ob.situation}
@@ -104,9 +104,14 @@ func task_again(ob: Objectives) -> Dictionary:
 	if target.get("fly_home", false):
 		return {"text": tr("Let's fly back to the workbench at home.")}
 	var cue := task_cue(d, target, ob)
+	var card := Objectives.texts(d)
+	# On a planet's route his own line may tell a story (what the depot needs next, on Ochre). Who has
+	# lost the way needs the job. Without an id the story still comes by itself, once.
+	var own := _planet_line(d)
+	if own != "" and str(cue.get("text", "")) == own and not PlanetSteps.is_hub_step(d) and not card[1].strip_edges().is_empty():
+		return {"text": card[1]}
 	if not str(cue.get("text", "")).strip_edges().is_empty():
 		return cue
-	var card := Objectives.texts(d)
 	return {"text": card[1] if not card[1].strip_edges().is_empty() else card[0]}
 
 
