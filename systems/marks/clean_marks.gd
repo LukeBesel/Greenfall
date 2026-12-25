@@ -29,6 +29,7 @@ const SETTLE_S: float = 25.0
 const GAP_S: float = 90.0
 const CALL_GAP_S: float = 240.0
 const LINE_S: float = 1.2      # the eye first, then the line
+const LINE_WAIT_S: float = 20.0  # the step's own notice comes at the same time: the line waits for it, so long at most
 const MAX_PLAY_S: float = 60.0  # a longer play() goes on, but no longer holds up the others
 
 var world: Node
@@ -165,8 +166,13 @@ static func st() -> Dictionary:
 
 
 static func state_of(id: String) -> Dictionary:
-	var own: Dictionary = st().get_or_add("own", {})
-	return own.get_or_add(id, {})
+	var s: Dictionary = st()
+	if not s.get("own") is Dictionary:
+		s["own"] = {}
+	var own: Dictionary = s["own"]
+	if not own.get(id) is Dictionary:
+		own[id] = {}
+	return own[id]
 
 
 static func _ids(key: String) -> Array:
@@ -238,7 +244,9 @@ func _process(delta: float) -> void:
 	_t = 0.0
 	if not world_up():
 		return
-	if tick(dt):
+	# Behind the loading picture only what the save has is put up: it stands before the picture goes.
+	var more: bool = _stand_near(lumi_at()) if Loader.active else tick(dt)
+	if more:
 		_t = TICK_S  # more to put up: one a frame
 
 
@@ -254,7 +262,7 @@ func tick(dt: float) -> bool:
 
 
 func world_up() -> bool:
-	return not Loader.active and world.get("building") != true and is_instance_valid(_lumi()) and _lumi().is_inside_tree()
+	return world.get("building") != true and is_instance_valid(_lumi()) and _lumi().is_inside_tree()
 
 
 func lumi_at() -> Vector3:
@@ -326,12 +334,12 @@ func _moments(pos: Vector3, dt: float) -> void:
 		return
 	for id: String in marks:
 		var m: CleanMark = marks[id]
-		if clock >= _next and id in wait and _sees(m, pos) and can_stand(m) and _can_say(m):
+		if clock >= _next and id in wait and reached(id) and _sees(m, pos) and can_stand(m) and _can_say(m):
 			_start(m)
 			return
 	for id: String in marks:
 		var m: CleanMark = marks[id]
-		if clock >= _next_call and id in wait and str(m.def.get("call", "")) != "" and not id in _ids("called") and not _sees(m, pos):
+		if clock >= _next_call and id in wait and reached(id) and str(m.def.get("call", "")) != "" and not id in _ids("called") and not _sees(m, pos):
 			_ids("called").append(id)
 			_next_call = clock + CALL_GAP_S
 			m.tell(tr(str(m.def["call"])))
@@ -364,13 +372,19 @@ func _run(m: CleanMark, run: int) -> void:
 func _play_on(dt: float) -> void:
 	_play_t += dt
 	var gone: bool = not is_instance_valid(_play) or _play.is_queued_for_deletion()
-	if not gone and not _line_said and _play_t >= LINE_S:
+	if not gone and not _line_said and _play_t >= LINE_S and (_line_free() or _play_t >= LINE_S + LINE_WAIT_S):
 		_line_said = true
 		_say(_play)
 	if gone or (_line_said and (_play_over and not _chatting(playing_id) or _play_t > MAX_PLAY_S)):
 		playing_id = ""
 		_play = null
 		_next = clock + GAP_S
+
+
+## Nothing is on the message bar or due there, and the mark's script has no line of its own up.
+func _line_free() -> bool:
+	var bar := Subtitles.current
+	return (not is_instance_valid(bar) or not bar.needs_bar()) and not _chatting(playing_id)
 
 
 ## Its own line is still up in the thought bubble (CleanMark.chat).
@@ -412,7 +426,7 @@ func quiet() -> bool:
 	if not play_free() or Subtitles.scene_up():
 		return false
 	var lumi: Patch = _lumi()
-	if lumi == null or lumi.cine_hold or (lumi.sphere_motor != null and not lumi.sphere_motor.grounded):
+	if lumi == null or lumi.cine_hold or lumi.thermal.needs_gauge() or (lumi.sphere_motor != null and not lumi.sphere_motor.grounded):
 		return false
 	var sled := lumi.get_node_or_null("HoverSled") as HoverSled
 	if sled != null and sled.mounted:

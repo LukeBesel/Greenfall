@@ -348,7 +348,8 @@ func aside(m: Dictionary) -> bool:
 ## A line of a surprise's own while it is on (systems/marks/surprises.gd): {id, beats}. No small talk either:
 ## nothing is ticked off, the next chat only waits a little. False: not now, or nobody there to say it.
 func line_of(by: Node, m: Dictionary) -> bool:
-	if not playing.is_empty():
+	var bar := Subtitles.current
+	if not playing.is_empty() or not is_instance_valid(bar) or bar.needs_bar():
 		return false
 	_by = by
 	if not play_free():

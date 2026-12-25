@@ -135,6 +135,12 @@ func test_every_older_kind_is_seen_while_it_is_on() -> void:
 	assert_eq(Surprises.on(t), "parcel")
 	WorldParcels.here = null
 
+	var races := _named(Races.new(), "Races", t) as Races
+	assert_eq(Surprises.on(t), "", "a board at a start line is no race")
+	races.run = {"id": "x"}
+	assert_eq(Surprises.on(t), "race")
+	races.run = {}
+
 	var frame := _named(HubFrame.new(), "HubFrame", t) as HubFrame
 	var party := _named(TownEvenings.new(), "TownEvenings", frame) as TownEvenings
 	assert_eq(Surprises.on(t), "")
@@ -211,6 +217,9 @@ func test_small_talk_waits_and_its_own_line_goes_through() -> void:
 	assert_false(b.play_free(), "small talk waits")
 	var before: Dictionary = Banter.st().duplicate(true)
 	assert_false(b.line_of(_own(t), {"id": "x", "beats": [{"lumi": "Hm."}]}), "nor does another one get a word in")
+	Subtitles.current._cur = {"text": "Goal complete", "prio": 1}
+	assert_false(b.line_of(own, {"id": "mark_x", "beats": [{"lumi": "Hm."}]}), "the message bar goes first")
+	Subtitles.current._cur = {}
 	assert_true(b.line_of(own, {"id": "mark_x", "beats": [{"lumi": "Hm."}]}))
 	b._play(0.1)
 	assert_eq(str(b.playing.get("id", "")), "mark_x", "it does not end itself")
@@ -258,6 +267,9 @@ func test_a_mark_waits_its_turn_and_holds_the_others() -> void:
 	for i: int in 90:
 		m.tick(0.33)
 	assert_true(m.quiet(), "a quiet time")
+	t.patch.thermal.load_fraction = 0.5
+	assert_false(m.quiet(), "he is hot or cold: nobody could say its line")
+	t.patch.thermal.load_fraction = 0.0
 	own.going = true
 	assert_false(m.quiet())
 	m.part = 0.3
@@ -279,3 +291,32 @@ func test_a_mark_waits_its_turn_and_holds_the_others() -> void:
 	assert_eq(m.playing_id, "")
 	assert_eq(Surprises.on(t), "")
 	assert_true(b.scene_free())
+
+
+## The card says "Goal complete" just when a mark begins: its line was cut off by that and never came again.
+func test_a_marks_line_waits_for_the_message_bar() -> void:
+	var t := _town()
+	var b := _banter(t)
+	var m := Marks.new()
+	m.world = t
+	t.add_child(m)
+	m.setup("ochre", {"marks": [{"id": "words", "pct": 0.3, "lumi": "Hm."}]}, "res://tests/fixtures/marks/")
+	m.set_process(false)
+	for i: int in 90:
+		m.tick(0.33)
+	m.part = 0.3
+	m.tick(0.33)
+	assert_eq(m.playing_id, "words")
+	Subtitles.current._cur = {"text": "Goal complete", "prio": 1}
+	for i: int in 15:
+		m.tick(0.33)
+	assert_eq(b.playing, {})
+	assert_eq(m.playing_id, "words", "its moment is not over without its line")
+	Subtitles.current._cur = {}
+	m.tick(0.33)
+	assert_eq(str(b.playing.get("id", "")), "mark_words")
+	b._play(0.1)
+	assert_eq(str(b.playing.get("id", "")), "mark_words", "and it stays up")
+	b._play(60.0)
+	m.tick(0.33)
+	assert_eq(m.playing_id, "")

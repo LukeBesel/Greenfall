@@ -59,15 +59,16 @@ godot --headless --path . -- --fresh --save-dir=mark_x --planet-start=ochre --or
 
 It takes the share as reached, sets Lumi down beside it, waits for the moment, runs the mark's own `func demo(p: Node) -> void` if it has one (`p.go`, `p.press`, `p.prompt`, `p.wait`, `p.check`, `p.picture`), then leaves and comes back. For pictures run it with a screen (no `--headless`; on Linux `xvfb-run -a -s "-screen 0 960x540x24" godot --rendering-driver opengl3 --resolution 960x540 ...`) and add `--mark-shots=DIR`, a whole path to a folder that exists (`/abs/dir`, `C:/dir`). `--mark-dusk`: evening light. `--mark-stay`: it does not quit. For Verdance leave out both planet flags.
 
-**4. The words.** Lines in marks.json are player text: plain English, translated like all the rest. `tools/extract_strings.py` takes `wren`, `juno`, `lumi` and `call` from every `data/planets/<id>/marks.json` (the rule comes with the text collector's own branch, `team/playtest-collector`). **One marks.json for each planet:** neither the game nor the collector reads a split file such as `marks_early.json`, so its marks would be missing and its texts would stay English. Ochre's parked marks come as two such files: join them.
+**4. The words.** Lines in marks.json are player text: plain English, translated like all the rest. `tools/extract_strings.py` takes `wren`, `juno`, `lumi` and `call` from every `data/planets/<id>/marks.json`. **One marks.json for each planet:** neither the game nor the collector reads a split file such as `marks_early.json`, so its marks would be missing and its texts would stay English. Ochre's parked marks come as two such files: join them.
 
 **5. The tests**: `tests/test_clean_marks.gd` also checks every planet's own list. `tests/test_clean_marks_saves.gd` plays the example mark on Ochre and Rime through a save, a quit and a Continue.
 
 ## What the director does
 
 - Share: the card's own number, the highest ever seen. It never goes back.
-- Stands a mark within 250 m of Lumi once its base is built, frees it past 380 m, puts up one a frame.
-- Moments only in a quiet time: on the ground, not on the sled, no screen, film, flight, talk or message, and no other small surprise (below). 90 s apart, none in the first 25 s after a load.
+- Stands a mark within 250 m of Lumi once its base is built, frees it past 380 m, puts up one a frame. After Continue it stands before the loading picture goes.
+- Moments only in a quiet time: on the ground, not on the sled, no screen, film, flight, talk or message, no heat or cold gauge on screen, no race and no other small surprise (below). 90 s apart, none in the first 25 s after a load.
+- The mark's line waits until the message bar is free (the card says "Goal complete" at the same time), 20 s at most.
 - Share reached far away: the mark waits there, new. Calls are 4 minutes apart.
 - Several passed at once (robots while the player was away): the highest gets its moment, the others just stand. An old save, or a mark added to the game later: it just stands.
 
@@ -78,6 +79,7 @@ It takes the share as reached, sets Lumi down beside it, waits for the moment, r
 | It says | What is on |
 |---|---|
 | `surprise` | anything that joined the group (marks themselves too) |
+| `race` | a race (`planet/races/races.gd`) |
 | `event` | a world event: a visitor for a photo, a robot with the hiccups, rain (`systems/events.gd`) |
 | `odd find` | an odd find in Lumi's hands (`story/odd_finds.gd`) |
 | `street` | a scene of Bellford's waking street (`planet/bellford/street_wakes.gd`) |

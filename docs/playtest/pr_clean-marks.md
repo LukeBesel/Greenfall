@@ -1,6 +1,6 @@
 Requested by Lucas
 
-READY. Needs a review.
+Reviewed by a second helper. READY as soon as the last test run passes: tests asked for, no result yet.
 
 **Something new at each "Clean N%" step: the shared part.**
 
@@ -15,6 +15,16 @@ The card says "Clean N%" many times on every planet. This is the shared part tha
 - A mark's own line no longer counts as one of Lumi and Juno's jokes (it was added to the list of heard ones), and its moment lasts until the line has been read.
 - The guide showed prompts in the wrong form (the key twice, and always E). It now gives the form in which the player's own key or button is shown.
 
+## What the review changed
+
+Found by reading the code, not seen in the game:
+
+- The newest update (b394755c1) is merged in.
+- A mark's line could get lost: the card says "Goal complete" just when a mark begins, and that cut Lumi's or Juno's line off for good. The line now waits until the message bar is free, 20 s at most.
+- No mark begins during a race (the races are new in the update), nor while the heat or cold gauge is up, when nobody could say its line.
+- After Continue a mark near Lumi stands before the loading picture goes. It used to pop up in front of him just after.
+- A mark whose share is raised by a later version waits for the new share. A damaged list of a mark's own notes in a save no longer stops the marks.
+
 ## Files
 
 `systems/marks/`, `tools/mark_preview.gd`, `tests/test_clean_marks.gd`, `tests/test_clean_marks_saves.gd`, `tests/test_surprises.gd`, `tests/fixtures/marks/`, `docs/CLEAN_MARKS.md`, one line each in `docs/README.md`, `docs/TOOLS.md` and `scenes/slice_orbit.gd`.
@@ -25,11 +35,13 @@ Small changes in files of others:
 - `systems/events.gd`, `story/world_parcels.gd`, `story/town_evenings.gd`, `planet/planets/rime/fun/fun.gd`: one condition each, wait for a mark
 - `planet/orbit/sphere_field.gd`: floating trash keeps off ground that is kept free
 
-Left out of the parked branch: its line in `tools/extract_strings.py`, because `team/playtest-collector` owns that file now and has the same rule. The guide says that each planet has one `marks.json`, since split files are read by nobody.
+Left out of the parked branch: its line in `tools/extract_strings.py`, because the update has the same rule already. The guide says that each planet has one `marks.json`, since split files are read by nobody.
 
 ## Tested
 
-Commit 2360e172e, on Windows without a picture, merged onto the update 0fcf2fc52 together with ten other branches of the same evening. After it only this text and `docs/CLEAN_MARKS.md` changed.
+**After the review: no result yet.** Asked for: `test_clean_marks` (now 23 tests), `test_surprises` (now 8), `test_clean_marks_saves`, `test_banter`, `test_races`, `test_events`, `test_rime_fun`, `test_fun_street`, `test_fun_finds`, `test_sphere_field`, `test_sphere_field_parity`.
+
+**Before the review:** commit 2360e172e, on Windows without a picture, merged onto the update 0fcf2fc52 together with ten other branches of the same evening.
 
 129 tests in 11 files, none failed:
 
@@ -55,6 +67,7 @@ Five of the 129 are marked by the test tool only because of this laptop's known 
 
 - The drawn game: looks, sound, how it feels.
 - The preview tool `--mark=example` on this version.
+- `plan()` and `keep_free()` while a real planet is being built: no planet has a mark yet, and the save test adds its mark afterwards. The preview tool does it the real way: run it with the first real mark.
 - A mark reached by really cleaning up to its share: the tests set the share by hand.
 - That parcels and town evenings wait for a mark: one condition each, no test of its own.
 - This branch by itself, without the ten others.

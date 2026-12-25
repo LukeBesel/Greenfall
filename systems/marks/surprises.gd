@@ -11,7 +11,8 @@ extends RefCounted
 ## through Banter.hands_free(), WorldEvents, WorldParcels, TownEvenings and Rime's fun.gd.
 ## A line of its own, said while it is on: Banter.line_of(me, {"id", "beats"}).
 ##
-## Not asked here: films, screens, flights, lessons and talk (CleanMarks.quiet(), Banter.hands_free()).
+## A race (planet/races/) is no surprise, but none may begin during one. Not asked here: films, screens,
+## flights, lessons and talk (CleanMarks.quiet(), Banter.hands_free()).
 
 const GROUP: StringName = &"surprise"
 ## An animal of a kind Lumi has never met walks in within this of him: he should see it.
@@ -34,6 +35,8 @@ static func on(world: Node) -> String:
 		return ""
 	if holds(world):
 		return "surprise"
+	if Races.running(world):
+		return "race"
 	var events := world.get("events") as WorldEvents
 	if events != null and not events.active.is_empty():  # a visitor for a photo, a robot with the hiccups, rain
 		return "event"

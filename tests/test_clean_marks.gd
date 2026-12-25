@@ -29,6 +29,8 @@ class Marks extends CleanMarks:
 	var calm: bool = true
 	var built: bool = true
 	var said: Array = []
+	func world_up() -> bool:
+		return true
 	func share() -> float:
 		return part
 	func lumi_at() -> Vector3:
@@ -240,6 +242,39 @@ func test_a_save_keeps_what_was_seen_and_what_waits() -> void:
 	assert_eq(m.said, ["far"])
 
 
+func test_after_continue_it_stands_before_the_loading_picture_goes() -> void:
+	var rows: Array = [_row("quick", 0.3), _row("mid", 0.4)]
+	var m := _new(rows)
+	_look(m, 30.0)
+	m.part = 0.3
+	_look(m, 5.0)
+	m.calm = false
+	m.part = 0.4
+	_look(m, 5.0)
+	m = _reload(rows, 0.4)
+	var was: bool = Loader.active
+	Loader.active = true
+	for i: int in 5:
+		m._process(1.0)
+	Loader.active = was
+	assert_eq([_n("quick", "stands"), _n("mid", "stands")], [2, 0], "the one whose moment is still to come waits for it")
+	assert_eq([m.clock, m.said, m.playing_id], [0.0, [], ""], "and nothing else begins")
+
+
+func test_a_share_raised_by_an_update_is_waited_for() -> void:
+	var m := _new([_row("quick", 0.3)])
+	_look(m, 30.0)
+	m.calm = false
+	m.part = 0.35
+	_look(m, 5.0)
+	m = _reload([_row("quick", 0.6)], 0.35)
+	_look(m, 100.0)
+	assert_eq([m.said, _n("quick", "stands")], [[], 0])
+	m.part = 0.6
+	_look(m, 5.0)
+	assert_eq([m.said, _n("quick", "plays")], [["quick"], 1])
+
+
 func test_another_planet_starts_its_own_count() -> void:
 	var m := _new([_row("quick", 0.3)], 0.9)
 	_look(m, 30.0)
@@ -363,7 +398,7 @@ func test_bad_data_only_warns() -> void:
 	m.part = 0.3
 	_look(m, 3.0)
 	assert_eq(m.said, ["wrong"], "a script that is no CleanMark: only the line")
-	GameState.flags[CleanMarks.STATE] = {"top": 0.1, "seen": "no", "wait": 4}
+	GameState.flags[CleanMarks.STATE] = {"top": 0.1, "seen": "no", "wait": 4, "own": 7}
 	m = _new([_row("quick", 0.3)], 0.5)
 	_look(m, 30.0)
 	assert_eq(_n("quick", "stands"), 1)
