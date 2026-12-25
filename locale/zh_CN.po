@@ -37066,8 +37066,8 @@ msgid "Push the ice to the stone basin"
 msgstr "把冰推到石盆"
 
 #: data/parcels/anvil_ice.json:push_why
-msgid "Walk against it and it slides. Press E beside it to bring it back to the middle of the path."
-msgstr "走过去顶着它，它就会滑动。在旁边按 E 可以把它移回路中间。"
+msgid "Walk against it and it slides. Press {interact} beside it to bring it back to the middle of the path."
+msgstr "走过去顶着它，它就会滑动。在旁边按 {interact} 可以把它移回路中间。"
 
 #: data/parcels/anvil_ice.json:middle_prompt
 msgid "slide the ice back to the middle"
@@ -37302,8 +37302,8 @@ msgid "Let the plants go into the pool"
 msgstr "把植物放进池子"
 
 #: data/parcels/rime_moss.json:free_why
-msgid "Stand at the pool's edge and press E."
-msgstr "站到池边，按 E。"
+msgid "Stand at the pool's edge and press {interact}."
+msgstr "站到池边，按 {interact}。"
 
 #: data/parcels/rime_moss.json:free_prompt
 msgid "let the plants go"
@@ -37382,8 +37382,8 @@ msgid "This piece is cloudy"
 msgstr "这块是浑浊的"
 
 #: data/parcels/tidewell_lens.json:cloudy_why
-msgid "Hardly any light comes through. Put it down with E, or bring it: it makes a softer light."
-msgstr "几乎不透光。按 E 放下，或者带上它：它的光更柔和。"
+msgid "Hardly any light comes through. Put it down with {interact}, or bring it: it makes a softer light."
+msgstr "几乎不透光。按 {interact} 放下，或者带上它：它的光更柔和。"
 
 #: data/parcels/tidewell_lens.json:down_prompt
 msgid "put the glass down"
@@ -37470,8 +37470,8 @@ msgid "Shine the light on the old boat"
 msgstr "照亮旧船"
 
 #: data/parcels/tidewell_lens.json:turn_why
-msgid "Walk round the crank, or hold E. Let the light rest there. %d of 3 have answered."
-msgstr "绕着曲柄走，或按住 E。让光停在那里。已有 %d / 3 回应。"
+msgid "Walk round the crank, or hold {interact}. Let the light rest there. %d of 3 have answered."
+msgstr "绕着曲柄走，或按住 {interact}。让光停在那里。已有 %d / 3 回应。"
 
 #: data/parcels/tidewell_lens.json:last
 msgid "Look at that, Lumi. They were all still there, waiting for a light."
@@ -37662,6 +37662,18 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "Walk against it and it slides. Press E beside it to bring it back to the middle of the path."
+#~ msgstr "走过去顶着它，它就会滑动。在旁边按 E 可以把它移回路中间。"
+
+#~ msgid "Stand at the pool's edge and press E."
+#~ msgstr "站到池边，按 E。"
+
+#~ msgid "Hardly any light comes through. Put it down with E, or bring it: it makes a softer light."
+#~ msgstr "几乎不透光。按 E 放下，或者带上它：它的光更柔和。"
+
+#~ msgid "Walk round the crank, or hold E. Let the light rest there. %d of 3 have answered."
+#~ msgstr "绕着曲柄走，或按住 E。让光停在那里。已有 %d / 3 回应。"
 
 #~ msgid "Build 5 different kinds of robot."
 #~ msgstr "建造 5 种不同的机器人。"

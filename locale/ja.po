@@ -37066,8 +37066,8 @@ msgid "Push the ice to the stone basin"
 msgstr "氷を石の水盤まで押そう"
 
 #: data/parcels/anvil_ice.json:push_why
-msgid "Walk against it and it slides. Press E beside it to bring it back to the middle of the path."
-msgstr "歩いて押すと滑る。そばでEを押すと、道の真ん中に戻る。"
+msgid "Walk against it and it slides. Press {interact} beside it to bring it back to the middle of the path."
+msgstr "歩いて押すと滑る。そばで{interact}を押すと、道の真ん中に戻る。"
 
 #: data/parcels/anvil_ice.json:middle_prompt
 msgid "slide the ice back to the middle"
@@ -37302,8 +37302,8 @@ msgid "Let the plants go into the pool"
 msgstr "植物を池に放そう"
 
 #: data/parcels/rime_moss.json:free_why
-msgid "Stand at the pool's edge and press E."
-msgstr "池のふちに立ってEを押そう。"
+msgid "Stand at the pool's edge and press {interact}."
+msgstr "池のふちに立って{interact}を押そう。"
 
 #: data/parcels/rime_moss.json:free_prompt
 msgid "let the plants go"
@@ -37382,8 +37382,8 @@ msgid "This piece is cloudy"
 msgstr "このガラスはくもっている"
 
 #: data/parcels/tidewell_lens.json:cloudy_why
-msgid "Hardly any light comes through. Put it down with E, or bring it: it makes a softer light."
-msgstr "光がほとんど通らない。Eで置くか、そのまま運ぼう。やわらかい光になる。"
+msgid "Hardly any light comes through. Put it down with {interact}, or bring it: it makes a softer light."
+msgstr "光がほとんど通らない。{interact}で置くか、そのまま運ぼう。やわらかい光になる。"
 
 #: data/parcels/tidewell_lens.json:down_prompt
 msgid "put the glass down"
@@ -37470,8 +37470,8 @@ msgid "Shine the light on the old boat"
 msgstr "古いボートを照らそう"
 
 #: data/parcels/tidewell_lens.json:turn_why
-msgid "Walk round the crank, or hold E. Let the light rest there. %d of 3 have answered."
-msgstr "クランクのまわりを歩くか、Eを長押し。光をそこで止めよう。応えたのは%d / 3。"
+msgid "Walk round the crank, or hold {interact}. Let the light rest there. %d of 3 have answered."
+msgstr "クランクのまわりを歩くか、{interact}を長押し。光をそこで止めよう。応えたのは%d / 3。"
 
 #: data/parcels/tidewell_lens.json:last
 msgid "Look at that, Lumi. They were all still there, waiting for a light."
@@ -37662,6 +37662,18 @@ msgstr ""
 "マーリットが外に立っている。シャトルは待ってくれないけれど、自分は待つと言う。だから、行くことにする。\n"
 "\n"
 "インゲル"
+
+#~ msgid "Walk against it and it slides. Press E beside it to bring it back to the middle of the path."
+#~ msgstr "歩いて押すと滑る。そばでEを押すと、道の真ん中に戻る。"
+
+#~ msgid "Stand at the pool's edge and press E."
+#~ msgstr "池のふちに立ってEを押そう。"
+
+#~ msgid "Hardly any light comes through. Put it down with E, or bring it: it makes a softer light."
+#~ msgstr "光がほとんど通らない。Eで置くか、そのまま運ぼう。やわらかい光になる。"
+
+#~ msgid "Walk round the crank, or hold E. Let the light rest there. %d of 3 have answered."
+#~ msgstr "クランクのまわりを歩くか、Eを長押し。光をそこで止めよう。応えたのは%d / 3。"
 
 #~ msgid "Build 5 different kinds of robot."
 #~ msgstr "5種類のロボットを作る。"

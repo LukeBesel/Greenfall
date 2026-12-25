@@ -37097,8 +37097,8 @@ msgid "Push the ice to the stone basin"
 msgstr "[Þûšĥ ţĥé îçé ţô ţĥé šţôñé bàšîñ ~~~~~~~~]"
 
 #: data/parcels/anvil_ice.json:push_why
-msgid "Walk against it and it slides. Press E beside it to bring it back to the middle of the path."
-msgstr "[Ŵàļķ àĝàîñšţ îţ àñð îţ šļîðéš. Þŕéšš É béšîðé îţ ţô bŕîñĝ îţ bàçķ ţô ţĥé mîððļé ôƒ ţĥé þàţĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Walk against it and it slides. Press {interact} beside it to bring it back to the middle of the path."
+msgstr "[Ŵàļķ àĝàîñšţ îţ àñð îţ šļîðéš. Þŕéšš {interact} béšîðé îţ ţô bŕîñĝ îţ bàçķ ţô ţĥé mîððļé ôƒ ţĥé þàţĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/parcels/anvil_ice.json:middle_prompt
 msgid "slide the ice back to the middle"
@@ -37333,8 +37333,8 @@ msgid "Let the plants go into the pool"
 msgstr "[Ļéţ ţĥé þļàñţš ĝô îñţô ţĥé þôôļ ~~~~~~~~]"
 
 #: data/parcels/rime_moss.json:free_why
-msgid "Stand at the pool's edge and press E."
-msgstr "[Šţàñð àţ ţĥé þôôļ'š éðĝé àñð þŕéšš É. ~~~~~~~~~~]"
+msgid "Stand at the pool's edge and press {interact}."
+msgstr "[Šţàñð àţ ţĥé þôôļ'š éðĝé àñð þŕéšš {interact}. ~~~~~~~~~~~~~]"
 
 #: data/parcels/rime_moss.json:free_prompt
 msgid "let the plants go"
@@ -37413,8 +37413,8 @@ msgid "This piece is cloudy"
 msgstr "[Ţĥîš þîéçé îš çļôûðý ~~~~]"
 
 #: data/parcels/tidewell_lens.json:cloudy_why
-msgid "Hardly any light comes through. Put it down with E, or bring it: it makes a softer light."
-msgstr "[Ĥàŕðļý àñý ļîĝĥţ çôméš ţĥŕôûĝĥ. Þûţ îţ ðôŵñ ŵîţĥ É, ôŕ bŕîñĝ îţ: îţ màķéš à šôƒţéŕ ļîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Hardly any light comes through. Put it down with {interact}, or bring it: it makes a softer light."
+msgstr "[Ĥàŕðļý àñý ļîĝĥţ çôméš ţĥŕôûĝĥ. Þûţ îţ ðôŵñ ŵîţĥ {interact}, ôŕ bŕîñĝ îţ: îţ màķéš à šôƒţéŕ ļîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/parcels/tidewell_lens.json:down_prompt
 msgid "put the glass down"
@@ -37501,8 +37501,8 @@ msgid "Shine the light on the old boat"
 msgstr "[Šĥîñé ţĥé ļîĝĥţ ôñ ţĥé ôļð bôàţ ~~~~~~~~]"
 
 #: data/parcels/tidewell_lens.json:turn_why
-msgid "Walk round the crank, or hold E. Let the light rest there. %d of 3 have answered."
-msgstr "[Ŵàļķ ŕôûñð ţĥé çŕàñķ, ôŕ ĥôļð É. Ļéţ ţĥé ļîĝĥţ ŕéšţ ţĥéŕé. %d ôƒ 3 ĥàvé àñšŵéŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Walk round the crank, or hold {interact}. Let the light rest there. %d of 3 have answered."
+msgstr "[Ŵàļķ ŕôûñð ţĥé çŕàñķ, ôŕ ĥôļð {interact}. Ļéţ ţĥé ļîĝĥţ ŕéšţ ţĥéŕé. %d ôƒ 3 ĥàvé àñšŵéŕéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/parcels/tidewell_lens.json:last
 msgid "Look at that, Lumi. They were all still there, waiting for a light."

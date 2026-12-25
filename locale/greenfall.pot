@@ -36476,7 +36476,7 @@ msgid "Push the ice to the stone basin"
 msgstr ""
 
 #: data/parcels/anvil_ice.json:push_why
-msgid "Walk against it and it slides. Press E beside it to bring it back to the middle of the path."
+msgid "Walk against it and it slides. Press {interact} beside it to bring it back to the middle of the path."
 msgstr ""
 
 #: data/parcels/anvil_ice.json:middle_prompt
@@ -36712,7 +36712,7 @@ msgid "Let the plants go into the pool"
 msgstr ""
 
 #: data/parcels/rime_moss.json:free_why
-msgid "Stand at the pool's edge and press E."
+msgid "Stand at the pool's edge and press {interact}."
 msgstr ""
 
 #: data/parcels/rime_moss.json:free_prompt
@@ -36792,7 +36792,7 @@ msgid "This piece is cloudy"
 msgstr ""
 
 #: data/parcels/tidewell_lens.json:cloudy_why
-msgid "Hardly any light comes through. Put it down with E, or bring it: it makes a softer light."
+msgid "Hardly any light comes through. Put it down with {interact}, or bring it: it makes a softer light."
 msgstr ""
 
 #: data/parcels/tidewell_lens.json:down_prompt
@@ -36880,7 +36880,7 @@ msgid "Shine the light on the old boat"
 msgstr ""
 
 #: data/parcels/tidewell_lens.json:turn_why
-msgid "Walk round the crank, or hold E. Let the light rest there. %d of 3 have answered."
+msgid "Walk round the crank, or hold {interact}. Let the light rest there. %d of 3 have answered."
 msgstr ""
 
 #: data/parcels/tidewell_lens.json:last

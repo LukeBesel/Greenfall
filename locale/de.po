@@ -37100,8 +37100,8 @@ msgid "Push the ice to the stone basin"
 msgstr "Schieb das Eis zum Steinbecken"
 
 #: data/parcels/anvil_ice.json:push_why
-msgid "Walk against it and it slides. Press E beside it to bring it back to the middle of the path."
-msgstr "Lauf dagegen, dann rutscht es. Drück daneben E, um es zurück in die Mitte des Weges zu holen."
+msgid "Walk against it and it slides. Press {interact} beside it to bring it back to the middle of the path."
+msgstr "Lauf dagegen, dann rutscht es. Drück daneben {interact}, um es zurück in die Mitte des Weges zu holen."
 
 #: data/parcels/anvil_ice.json:middle_prompt
 msgid "slide the ice back to the middle"
@@ -37336,8 +37336,8 @@ msgid "Let the plants go into the pool"
 msgstr "Lass die Pflanzen ins Becken"
 
 #: data/parcels/rime_moss.json:free_why
-msgid "Stand at the pool's edge and press E."
-msgstr "Stell dich an den Beckenrand und drück E."
+msgid "Stand at the pool's edge and press {interact}."
+msgstr "Stell dich an den Beckenrand und drück {interact}."
 
 #: data/parcels/rime_moss.json:free_prompt
 msgid "let the plants go"
@@ -37416,8 +37416,8 @@ msgid "This piece is cloudy"
 msgstr "Dieses Stück ist trüb"
 
 #: data/parcels/tidewell_lens.json:cloudy_why
-msgid "Hardly any light comes through. Put it down with E, or bring it: it makes a softer light."
-msgstr "Es kommt kaum Licht durch. Leg es mit E ab oder nimm es mit: Es macht ein weicheres Licht."
+msgid "Hardly any light comes through. Put it down with {interact}, or bring it: it makes a softer light."
+msgstr "Es kommt kaum Licht durch. Leg es mit {interact} ab oder nimm es mit: Es macht ein weicheres Licht."
 
 #: data/parcels/tidewell_lens.json:down_prompt
 msgid "put the glass down"
@@ -37504,8 +37504,8 @@ msgid "Shine the light on the old boat"
 msgstr "Leuchte das alte Boot an"
 
 #: data/parcels/tidewell_lens.json:turn_why
-msgid "Walk round the crank, or hold E. Let the light rest there. %d of 3 have answered."
-msgstr "Geh um die Kurbel herum oder halt E. Lass das Licht dort ruhen. %d von 3 haben geantwortet."
+msgid "Walk round the crank, or hold {interact}. Let the light rest there. %d of 3 have answered."
+msgstr "Geh um die Kurbel herum oder halt {interact}. Lass das Licht dort ruhen. %d von 3 haben geantwortet."
 
 #: data/parcels/tidewell_lens.json:last
 msgid "Look at that, Lumi. They were all still there, waiting for a light."
@@ -37696,6 +37696,18 @@ msgstr ""
 "Marit steht draußen. Sie sagt, das Shuttle wartet nicht, aber sie wartet. Also gehe ich.\n"
 "\n"
 "Inger"
+
+#~ msgid "Walk against it and it slides. Press E beside it to bring it back to the middle of the path."
+#~ msgstr "Lauf dagegen, dann rutscht es. Drück daneben E, um es zurück in die Mitte des Weges zu holen."
+
+#~ msgid "Stand at the pool's edge and press E."
+#~ msgstr "Stell dich an den Beckenrand und drück E."
+
+#~ msgid "Hardly any light comes through. Put it down with E, or bring it: it makes a softer light."
+#~ msgstr "Es kommt kaum Licht durch. Leg es mit E ab oder nimm es mit: Es macht ein weicheres Licht."
+
+#~ msgid "Walk round the crank, or hold E. Let the light rest there. %d of 3 have answered."
+#~ msgstr "Geh um die Kurbel herum oder halt E. Lass das Licht dort ruhen. %d von 3 haben geantwortet."
 
 #~ msgid "Build 5 different kinds of robot."
 #~ msgstr "Bau 5 verschiedene Roboterarten."
