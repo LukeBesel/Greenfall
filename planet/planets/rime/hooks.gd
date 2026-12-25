@@ -9,6 +9,7 @@ extends RefCounted
 const OUTSKIRTS_PATH := "res://planet/planets/rime/rime_outskirts.gd"
 const TALES_PATH := "res://planet/planets/rime/tales/tales.gd"
 const FUN_PATH := "res://planet/planets/rime/fun/fun.gd"
+const SUNS_PATH := "res://planet/planets/rime/ice_suns.gd"
 const FINISH_PATH := "res://planet/planets/rime/rime_finish.gd"
 
 
@@ -30,6 +31,10 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 		var fun: Node3D = (load(FUN_PATH) as GDScript).new()  # what is only for fun (fun/fun.gd)
 		fun.call("setup", ctx, land)
 		host.add_child(fun)
+		var suns: Node3D = (load(SUNS_PATH) as GDScript).new()  # five suns of ice outside the home camp (ice_suns.gd)
+		suns.call("setup", "ice_suns", ctx, land)
+		suns.set("world", host)
+		host.add_child(suns)
 	return land
 
 
