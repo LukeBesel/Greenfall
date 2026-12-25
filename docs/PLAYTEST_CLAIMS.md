@@ -11,7 +11,7 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | A4 | ochre-finds | Ochre: 24 odd finds in the trash | pushed, waits for its tests |
 | A5 | base-wake | Waking a base, the shared part | pushed, waits for its tests |
 | A10 | tidewell-chess | Tidewell: chess by bottle post, the switch for surprises | pushed, waits for its tests |
-| A14 | robot-character | Robots with a character | 125 of 126 pass, a time limit is too tight for this laptop: being repaired |
+| A14 | robot-character | Robots with a character | 125 of 126 pass, the last one (a time limit) is repaired and waits for its test |
 | A16 | anvil-small | Anvil: ten small systems, first half | pushed, waits for its tests |
 | A18 | anvil-animals | Anvil: goats, jackdaws, kestrels, hares, bats, toads, moths | pushed, waits for its tests |
 | A19 | collector | The text collector learns the new data files | merged by the lead |
@@ -19,9 +19,9 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | A21 | open-branches | The laptop's other open branches | done: all three merged by the lead |
 | B23 | fun-verdance | A new thing to do on Verdance | pushed, waits for its tests |
 | own | fun-ochre, fun-tidewell, fun-rime, fun-anvil | One new small thing to do on each planet, none of those in part A or B | Ochre and Anvil: tested, in review. Rime: does not load at 83516a8c9, repaired in 78e5297f6, waits for its test. Tidewell: waits for its tests |
-| own | look-verdance, look-ochre, look-tidewell, look-rime, look-anvil | Richer looks, new files, nothing in the lead's Planet 1 files | Ochre, Rime and Anvil: tested, in review. Verdance: being repaired after its tests. Tidewell: waits for its tests |
+| own | look-verdance, look-ochre, look-tidewell, look-rime, look-anvil | Richer looks, new files, nothing in the lead's Planet 1 files | Ochre, Rime and Anvil: tested, in review. Verdance: its test is repaired and waits for its run. Tidewell: waits for its tests |
 | C1 to C6 | words-de, words-es, words-fr, words-ja, words-pt, words-zh | Each language read from beginning to end (the German, French and Japanese branches are called words-de-es, words-fr-pt, words-ja-zh) | in the hands of "Put together the first update"; nothing more from here |
-| C7 to C10 | tale-ochre, tale-tidewell, tale-rime, tale-anvil | Each planet's story in English | Rime: tested (297), in review. Ochre, Tidewell, Anvil: being repaired after their tests |
+| C7 to C10 | tale-ochre, tale-tidewell, tale-rime, tale-anvil | Each planet's story in English | Rime: tested (297), in review. Ochre, Tidewell, Anvil: repaired after their tests, wait for the second run |
 | C11, own | tale-verdance | Verdance's story, small sentences that are wrong | pushed, waits for its tests |
 | D8 | bugs-travel | Flying, map, sled, walking on the globe | tested (139 and 57), one repair more waits for its test, in review |
 | D9 | bugs-robots | Robots, machines, outposts | pushed, waits for its tests |
@@ -34,11 +34,27 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | E5 | tests-anvil | Tests for Anvil's rail yard and casting hall | running |
 | E6, E7 | tests-late | Tests for the late works on planets 2 to 5 | running |
 | E8, E9 | tests-visions | Tests for visions, trinkets, Lumi's bodies, ship pieces | running |
-| own | tests-gaps | Tests where a fault would hurt a player most | being repaired: 3 checks fail |
+| own | tests-gaps | Tests where a fault would hurt a player most | 28 of 29 pass, the last test is left out until the fault it shows is repaired |
 | F1, F2 | old-code | Old studies among the live code, digging | running |
 | F3 | docs-tidy | Papers that tell the truth | pushed, waits for its tests |
 | 24 (old) | wip-rest | What is still missing from the `team/wip-*` branches | tested (50), the last repairs are in review and wait for their test |
 | W4 | frame-costs | What costs time in every frame, read and repaired | pushed, waits for its tests |
+| B4 | ochre-treasures | Ochre: eight more treasures | running |
+| B5 | tidewell-treasures | Tidewell: eight more treasures | running |
+| B6 to B9 | visions-ochre, visions-tidewell, visions-rime, visions-anvil | Two more visions on old TVs for each planet | running |
+| B10 | evenings-ochre | Ochre: an evening at the robots' own party, with the shared code for B11 to B13 | running |
+| B14 | goals-rime | Rime: goals worth following | running |
+| B15 | goals-tidewell | Tidewell: goals worth following | running |
+| B16 to B18 | base-lines | What Juno says at each base on Ochre, Tidewell and Anvil | running |
+| B19 | road-folk | Friends on the road, on the other planets | running |
+| B20 | achievements | Achievements for planets 2 to 5 | running |
+| B21 | yard-decor | More to build in the yard | running |
+| B22 | ship-paints | More paints and trims for the ship | running |
+| D1 | bugs-ochre | Ochre's chapters and jobs, read | running |
+| D2, D3 | bugs-tidewell-one, bugs-tidewell-two | Tidewell's chapters, a to l and m to z, read | running |
+| D4, D5 | bugs-rime-jobs, bugs-rime-rest | Rime's jobs; Rime's tales and the rest, read | running |
+| D6 | bugs-anvil | Anvil's chapters and machines, read | running |
+| D7 | bugs-late | The big late works on planets 2 to 5, read | running |
 
 The laptop's other session finished six repairs, each with a test that failed before and passes after: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`. They start from `f7eff10b7` and are untested by hand and in an exported game.
-Next: A2, A3, A6 to A9, A11 to A13, A15, A17, A22, B1 to B22, D1 to D7, D13, D16, F4, F5, then G and W through the one drawn queue.
+Next: A2, A3 and B1 to B3 (after A1), A6 to A9 (after A5), A12, A13 (after A10), A15, A17, A22, B11 to B13 (after B10), D13, D16, F4, F5, G6 to G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
