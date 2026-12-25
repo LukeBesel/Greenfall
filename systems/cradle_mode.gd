@@ -963,8 +963,11 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
 ## good. Move it aside as .broken so the landing is prepared again, exactly
 ## like a landing that never wrote anything. Every other unreadable slot keeps
 ## refusing (tests/test_profiles.gd test_unreadable_destination_...).
+## The same for a profile's only world: that is the very first save of a new game, and Continue
+## refused the profile for good. The player is told. Not beside other worlds (their file was
+## whole when Lumi left), and not in a profile whose index was lost (index_hold).
 static func set_aside_cut_landing(i: int) -> bool:
-	if i <= 0 or i >= worlds().size():
+	if i < 0 or i >= worlds().size() or (i == 0 and (worlds().size() > 1 or _p().has("index_hold"))):
 		return false
 	var w: Dictionary = worlds()[i]
 	var slot := int(w.get("slot", -1))
@@ -975,6 +978,8 @@ static func set_aside_cut_landing(i: int) -> bool:
 	# (SaveManager.SPARE_S). The Parts receipt can name the slot by then: the same slot is used again, so
 	# the arrival kit's Parts are not paid twice.
 	var cut: bool = FileAccess.file_exists(path) and not SaveManager.whole_file(path)
+	if cut and i == 0:  # a whole game can have stood under that name: never started over
+		return false
 	if not cut and (FileAccess.file_exists(path) or slot in CampaignParts.receipt(_p()).get("slots", [])):
 		return false
 	if FileAccess.file_exists(path + SaveManager.BACKUP_EXT) or not (cut or FileAccess.file_exists(path + ".tmp")) \
@@ -986,6 +991,8 @@ static func set_aside_cut_landing(i: int) -> bool:
 			return true
 	var kept := SaveManager.set_aside(path + ".tmp", path)  # [O126] keeps an older .broken
 	push_warning("[save] %s: a first landing cut off mid-write, kept as %s; the landing starts again" % [path.get_file(), kept.get_file()])
+	if i == 0:
+		SaveManager.tell_later(SaveManager.tr("A save file was damaged and could not be opened. It is kept, and a new game has started."))
 	return true
 
 
@@ -1049,6 +1056,8 @@ static func select_world(i: int) -> bool:
 		if planet > 0:
 			Homeward.queue_rocket_arrival(planet)
 		GameState.reload_in_memory = true  # the slice starts from this prepared state
+	elif not SaveManager.has_save() and worlds().size() == 1:
+		GameState.new_game()  # the first game starts again: nothing of a profile played before it
 	return true
 
 
