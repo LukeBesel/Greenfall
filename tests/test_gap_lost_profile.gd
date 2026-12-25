@@ -41,7 +41,8 @@ func test_a_planet_missing_in_between_stops_the_guess_but_costs_no_save() -> voi
 	assert_eq(planets(), [0], "home, and nothing made up")
 	assert_eq(have("cubes"), 137.0, "Verdance is played on")
 	assert_ne(SaveManager.damage_notice, "", "the player is told")
-	assert_ne(Homeward.flight_blocker(2), "", "the map says why Tidewell is shut")
+	assert_eq(Homeward.flight_blocker(2), tr("A save of %s is still on this computer but is not linked to this profile") % Homeward.planet_name(2),
+		"the map says why Tidewell is shut, and not that a drive is missing")
 	assert_false(Homeward.travel_to_planet(2, null), "no second Tidewell over the first")
 	save()
 	start_game()

@@ -136,6 +136,10 @@ func test_he_steps_off_on_the_side_that_is_water() -> void:
 			tried += 1
 			_boat.moor((p + look.slide(at).normalized() * Boat.STERN_M).normalized(), look)
 			_boat.board()
+			_lumi.sphere_motor.step(_lumi, Vector3.ZERO, DT)  # he turns to where the bow looks
+			assert_gt(_lumi.global_basis.x.dot(side), 0.99, "the land is on his right")
+			var wheel: Vector3 = _lumi.global_position
 			_boat.leave(_world)
-			assert_true(_afloat(_lumi.global_position), "land to his right: he gets off to the left")
+			assert_lt((_lumi.global_position - wheel).dot(side), -2.0, "he gets off to the left")
+			assert_true(_afloat(_lumi.global_position), "onto the water")
 	assert_gt(tried, 0, "a berth with land on one side was found")

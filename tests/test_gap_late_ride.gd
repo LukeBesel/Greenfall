@@ -105,3 +105,6 @@ func test_the_pause_menu_keeps_the_keys_until_it_closes() -> void:
 	assert_true(await wait_until(func() -> bool: return not _busy(), 3.0))
 	assert_false(keys.enabled, "that screen gives them back itself")
 	assert_true(_stage.lumi.can_process())
+	assert_eq(_stage.cam.target, _stage.lumi, "the camera follows him again")
+	assert_true(_stage.cam.is_processing())
+	assert_true(_stage.w.hud.visible, "and the panels are back")
