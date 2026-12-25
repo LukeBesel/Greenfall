@@ -186,6 +186,7 @@ static func _turtle(b: KitMesh.Builder, root: Node3D, freed: bool) -> void:
 	var turtle := MeshInstance3D.new()
 	turtle.name = "Turtle"
 	turtle.mesh = FaunaModels.mesh("turtle")
+	turtle.material_override = FaunaModels.still(turtle.mesh)
 	turtle.scale = Vector3.ONE * 3.4
 	root.add_child(turtle)
 	# Loops of rope over her shell, tied to the post.
