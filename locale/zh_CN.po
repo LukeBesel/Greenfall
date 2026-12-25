@@ -20442,7 +20442,7 @@ msgstr "滑道"
 
 #: data/late_works.json:planets.rime.works[ice_run].stages[0].desc
 msgid "A start house on a derrick tower, a lift, and 485 metres of banked blue ice, through a block of ice and down to the yard."
-msgstr "钻塔上的出发小屋，一部升降机，还有485 米带斜弯的蓝冰，穿过一大块冰，一直到院子。"
+msgstr "钻塔上的出发小屋，一部升降机，还有 485 米带斜弯的蓝冰，穿过一大块冰，一直到院子。"
 
 #: data/late_works.json:planets.rime.works[ice_run].stages[0].caption
 msgid "They drilled down for years. You can go down in forty seconds."
@@ -27560,7 +27560,7 @@ msgstr "我说过这一夜很长，Lumi。可我从没说过它不好。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_2.why
 msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
-msgstr "泵房里堆满了备用零件。在这里留一支队伍，就能让温泉保持干净。"
+msgstr "水泵房里堆满了备用零件。在这里留一支队伍，就能让温泉保持干净。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_3.why
 msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
@@ -29419,7 +29419,7 @@ msgstr "Lumi，在垃圾里找找零件。我们能用它们造一台机器人�
 
 #: data/wren_lines.json:first_robot_hint
 msgid "Old electronics can still help us. Pick them up and look for Parts."
-msgstr "旧电子设备还能帮上忙。捡起来，找找零件吧。"
+msgstr "旧的电子垃圾也能帮上忙。捡起来，找找零件吧。"
 
 #: data/wren_lines.json:night
 msgid "Night on your side. I'm still here."
@@ -30835,7 +30835,7 @@ msgstr "矿渣堆上摆着花盆，每个都有编号。是谁在数它们？"
 
 #: data/planets/anvil/route.json:objectives[anvil_cutters3].text
 msgid "Run 3 Scrap Cutters"
-msgstr "运行 3 台 Scrap Cutter"
+msgstr "拥有 3 台 Scrap Cutter"
 
 #: data/planets/anvil/route.json:objectives[anvil_cutters3].short
 msgid "3 Scrap Cutters"
@@ -31007,7 +31007,7 @@ msgstr "他一定记了本子。别的东西他样样都数。"
 
 #: data/planets/anvil/route.json:objectives[anvil_cutters6].text
 msgid "Run 6 Scrap Cutters"
-msgstr "运行 6 台 Scrap Cutter"
+msgstr "拥有 6 台 Scrap Cutter"
 
 #: data/planets/anvil/route.json:objectives[anvil_cutters6].short
 msgid "6 Scrap Cutters"
@@ -32051,7 +32051,7 @@ msgstr "以前风把灰尘吹遍整座矿坑。今天它带来了一颗种子。
 
 #: data/planets/ochre/route.json:objectives[ochre_sifters3].text
 msgid "Run 3 Sand Sifters"
-msgstr "运行 3 台 Sand Sifter"
+msgstr "拥有 3 台 Sand Sifter"
 
 #: data/planets/ochre/route.json:objectives[ochre_sifters3].short
 msgid "3 Sand Sifters"
@@ -32115,7 +32115,7 @@ msgstr "OH-7 的燃料已经装好，电池也在充电。现在该对付灰尘�
 
 #: data/planets/ochre/route.json:objectives[ochre_sifters5].text
 msgid "Run 5 Sand Sifters"
-msgstr "运行 5 台 Sand Sifter"
+msgstr "拥有 5 台 Sand Sifter"
 
 #: data/planets/ochre/route.json:objectives[ochre_sifters5].short
 msgid "5 Sand Sifters"
@@ -32175,7 +32175,7 @@ msgstr "萨姆在最后一盏灯的盖子里写着：到了平原要戴好护目
 
 #: data/planets/ochre/route.json:objectives[ochre_sifters8].text
 msgid "Run 8 Sand Sifters"
-msgstr "运行 8 台 Sand Sifter"
+msgstr "拥有 8 台 Sand Sifter"
 
 #: data/planets/ochre/route.json:objectives[ochre_sifters8].short
 msgid "8 Sand Sifters"
@@ -33883,7 +33883,7 @@ msgstr "矿工们从冰层下取热。看管道这么粗，取走的可不少。
 
 #: data/planets/rime/route.json:objectives[rime_plow2].text
 msgid "Run three Frost Plows"
-msgstr "运行 3 台 Frost Plow"
+msgstr "拥有 3 台 Frost Plow"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].short
 msgid "Three Frost Plows"
@@ -33899,11 +33899,11 @@ msgstr "融冰厂每天能用这些冰装满一艘运输船。我们只需要够
 
 #: data/planets/rime/route.json:objectives[rime_requests].text
 msgid "Fill three requests"
-msgstr "完成 3 份委托"
+msgstr "完成 3 个委托"
 
 #: data/planets/rime/route.json:objectives[rime_requests].short
 msgid "Fill 3 requests"
-msgstr "完成 3 份委托"
+msgstr "完成 3 个委托"
 
 #: data/planets/rime/route.json:objectives[rime_requests].desc
 msgid "Workbench, Requests tab. Do the job, then claim the pay there."
@@ -34339,7 +34339,7 @@ msgstr "过来坐下，Lumi。我说过会做这件事，已经拖得够久了�
 
 #: data/planets/rime/route.json:objectives[rime_plow5].text
 msgid "Run five Frost Plows"
-msgstr "运行 5 台 Frost Plow"
+msgstr "拥有 5 台 Frost Plow"
 
 #: data/planets/rime/route.json:objectives[rime_plow5].short
 msgid "Five Frost Plows"
@@ -34583,7 +34583,7 @@ msgstr "穹顶又起雾了，Lumi。再看看供暖账单。Anvil 买的热量�
 
 #: data/planets/rime/route.json:goals[rime_plow_3].text
 msgid "Run eight Frost Plows"
-msgstr "运行 8 台 Frost Plow"
+msgstr "拥有 8 台 Frost Plow"
 
 #: data/planets/rime/route.json:goals[rime_plow_3].short
 msgid "Eight Frost Plows"
@@ -35495,7 +35495,7 @@ msgstr "在平台上值一班，时间可不短。他们总得听点什么。"
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger2].text
 msgid "Run two Dredgers"
-msgstr "运行 2 台 Dredger"
+msgstr "拥有 2 台 Dredger"
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger2].short
 msgid "Two Dredgers"
@@ -35555,7 +35555,7 @@ msgstr "最先的几座岛正在变干净。从驳船上能看到浅滩正在变
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_3].text
 msgid "Run three Dredgers"
-msgstr "运行 3 台 Dredger"
+msgstr "拥有 3 台 Dredger"
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_3].short
 msgid "Three Dredgers"
@@ -35583,7 +35583,7 @@ msgstr "盐场以前一天三班倒。把它扩建起来，就够我们的队伍
 
 #: data/planets/tidewell/route.json:objectives[tw_crew15].text
 msgid "Grow the crew to fifteen robots"
-msgstr "把队伍扩充到15 台机器人"
+msgstr "把队伍扩充到 15 台机器人"
 
 #: data/planets/tidewell/route.json:objectives[tw_crew15].short
 msgid "Fifteen robots"
@@ -35639,7 +35639,7 @@ msgstr "钟浮标响了一整夜。我一直开着频道。有它作伴，挺好
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].text
 msgid "Run four Dredgers"
-msgstr "运行 4 台 Dredger"
+msgstr "拥有 4 台 Dredger"
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].short
 msgid "Four Dredgers"
