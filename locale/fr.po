@@ -2067,7 +2067,7 @@ msgstr "Toutes ces années en orbite, et il tire encore à gauche."
 msgid "It'll be right one day. We're working on it."
 msgstr "Un jour, il aura raison. On y travaille."
 
-#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:487
+#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:488
 msgid "FIZZ"
 msgstr "FIZZ"
 
@@ -5629,43 +5629,43 @@ msgstr "E   presser un canard"
 msgid "E   greet the ducks"
 msgstr "E   saluer les canards"
 
-#: story/egg_props.gd:200
+#: story/egg_props.gd:201
 msgid "SELECT  A1  ·  B4  ·  C7"
 msgstr "CHOIX  A1  ·  B4  ·  C7"
 
-#: story/egg_props.gd:230
+#: story/egg_props.gd:231
 msgid "WE'LL BE BACK AFTER LUNCH"
 msgstr "DE RETOUR APRÈS LE DÉJEUNER"
 
-#: story/egg_props.gd:345
+#: story/egg_props.gd:346
 msgid "OPEN IN 100 YEARS"
 msgstr "OUVERTURE DANS 100 ANS"
 
-#: story/egg_props.gd:362
+#: story/egg_props.gd:363
 msgid "HI-SCORE"
 msgstr "RECORD"
 
-#: story/egg_props.gd:363
+#: story/egg_props.gd:364
 msgid "WREN  999990"
 msgstr "WREN  999990"
 
-#: story/egg_props.gd:364
+#: story/egg_props.gd:365
 msgid "INSERT COIN"
 msgstr "INSÉREZ UNE PIÈCE"
 
-#: story/egg_props.gd:367
+#: story/egg_props.gd:368
 msgid "SWEEP-O-TRON"
 msgstr "BALAI-O-TRON"
 
-#: story/egg_props.gd:459
+#: story/egg_props.gd:460
 msgid "BISCUIT"
 msgstr "BISCUIT"
 
-#: story/egg_props.gd:633
+#: story/egg_props.gd:634
 msgid "(it is not wet)"
 msgstr "(en fait, il est sec)"
 
-#: story/egg_props.gd:650
+#: story/egg_props.gd:651
 msgid ""
 "SMILE!\n"
 "YOU ARE ON CAMERA"
@@ -5673,7 +5673,7 @@ msgstr ""
 "SOURIEZ !\n"
 "VOUS ÊTES FILMÉ"
 
-#: story/egg_props.gd:728
+#: story/egg_props.gd:729
 msgid ""
 "EMPLOYEE OF\n"
 "THE MONTH\n"
@@ -5683,7 +5683,7 @@ msgstr ""
 "DU MOIS\n"
 "— CUBE —"
 
-#: story/egg_props.gd:758
+#: story/egg_props.gd:759
 msgid ""
 "FORECAST\n"
 "ALWAYS RIGHT*"
@@ -5691,19 +5691,19 @@ msgstr ""
 "MÉTÉO\n"
 "TOUJOURS JUSTE*"
 
-#: story/egg_props.gd:862
+#: story/egg_props.gd:866
 msgid "SHOW ENTRY"
 msgstr "BÊTE DE CONCOURS"
 
-#: story/egg_props.gd:906
+#: story/egg_props.gd:910
 msgid "THE BUILDERS · DO NOT TIDY"
 msgstr "LES BÂTISSEURS · NE PAS RANGER"
 
-#: story/egg_props.gd:994
+#: story/egg_props.gd:998
 msgid "FINE"
 msgstr "AMENDE"
 
-#: story/egg_props.gd:1071
+#: story/egg_props.gd:1075
 msgid ""
 "BACK IN\n"
 "5 MINUTES"

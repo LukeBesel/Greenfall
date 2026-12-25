@@ -2067,7 +2067,7 @@ msgstr "在轨道上转了这么多年，推起来还是往左偏。"
 msgid "It'll be right one day. We're working on it."
 msgstr "总有一天它会说对的。我们正在努力。"
 
-#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:487
+#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:488
 msgid "FIZZ"
 msgstr "FIZZ"
 
@@ -5620,43 +5620,43 @@ msgstr "E   捏一只鸭子"
 msgid "E   greet the ducks"
 msgstr "E   跟鸭子们打招呼"
 
-#: story/egg_props.gd:200
+#: story/egg_props.gd:201
 msgid "SELECT  A1  ·  B4  ·  C7"
 msgstr "选择  A1  ·  B4  ·  C7"
 
-#: story/egg_props.gd:230
+#: story/egg_props.gd:231
 msgid "WE'LL BE BACK AFTER LUNCH"
 msgstr "午饭后回来"
 
-#: story/egg_props.gd:345
+#: story/egg_props.gd:346
 msgid "OPEN IN 100 YEARS"
 msgstr "100 年后开启"
 
-#: story/egg_props.gd:362
+#: story/egg_props.gd:363
 msgid "HI-SCORE"
 msgstr "最高分"
 
-#: story/egg_props.gd:363
+#: story/egg_props.gd:364
 msgid "WREN  999990"
 msgstr "WREN  999990"
 
-#: story/egg_props.gd:364
+#: story/egg_props.gd:365
 msgid "INSERT COIN"
 msgstr "请投币"
 
-#: story/egg_props.gd:367
+#: story/egg_props.gd:368
 msgid "SWEEP-O-TRON"
 msgstr "扫地大王"
 
-#: story/egg_props.gd:459
+#: story/egg_props.gd:460
 msgid "BISCUIT"
 msgstr "饼干"
 
-#: story/egg_props.gd:633
+#: story/egg_props.gd:634
 msgid "(it is not wet)"
 msgstr "（其实不湿）"
 
-#: story/egg_props.gd:650
+#: story/egg_props.gd:651
 msgid ""
 "SMILE!\n"
 "YOU ARE ON CAMERA"
@@ -5664,7 +5664,7 @@ msgstr ""
 "笑一笑！\n"
 "你上镜了"
 
-#: story/egg_props.gd:728
+#: story/egg_props.gd:729
 msgid ""
 "EMPLOYEE OF\n"
 "THE MONTH\n"
@@ -5674,7 +5674,7 @@ msgstr ""
 "最佳员工\n"
 "— 方块 —"
 
-#: story/egg_props.gd:758
+#: story/egg_props.gd:759
 msgid ""
 "FORECAST\n"
 "ALWAYS RIGHT*"
@@ -5682,19 +5682,19 @@ msgstr ""
 "天气预报\n"
 "永远准确*"
 
-#: story/egg_props.gd:862
+#: story/egg_props.gd:866
 msgid "SHOW ENTRY"
 msgstr "参展作品"
 
-#: story/egg_props.gd:906
+#: story/egg_props.gd:910
 msgid "THE BUILDERS · DO NOT TIDY"
 msgstr "建造者 · 请勿整理"
 
-#: story/egg_props.gd:994
+#: story/egg_props.gd:998
 msgid "FINE"
 msgstr "罚单"
 
-#: story/egg_props.gd:1071
+#: story/egg_props.gd:1075
 msgid ""
 "BACK IN\n"
 "5 MINUTES"
