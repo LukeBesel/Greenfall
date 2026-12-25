@@ -1,0 +1,98 @@
+{
+ "_doc": "What Juno says on the first visit to each base of Anvil, by site number: bin = nothing is built yet, clear = the hexes round the landmark, wake = the landmark can be woken (after the base's own job, if it has one). A missing one keeps the general line (systems/glim/base_lines.gd). English; tr() at display.",
+ "1": {
+  "bin": "They rolled their steel up like cinnamon buns. Trash bin first.",
+  "clear": "Clear the hexes round the Gantry Crane. It runs on rails, and they're full of trash.",
+  "wake": "The Gantry Crane is ready. Let it do the heavy lifting for once."
+ },
+ "2": {
+  "bin": "Somebody swept the steps and left no bin. Let's build one.",
+  "clear": "Clear the hexes round the Canteen Sign. Nobody should have to climb to lunch.",
+  "wake": "The chairs are back, so let's light the Canteen Sign. I'll pretend I smell soup."
+ },
+ "3": {
+  "bin": "Look left, look right, no train. Good, then we can build the trash bin.",
+  "clear": "Clear the hexes round the Signal Gantry. Look how its arms droop, poor thing.",
+  "wake": "Every clock says the same: it's time to wake the Signal Gantry."
+ },
+ "4": {
+  "bin": "Somebody put flower pots up there. Let's put a trash bin down here.",
+  "clear": "Clear the hexes round the Winch House. Not the flower pots, they're doing so well.",
+  "wake": "There's grass on the slag now! Let's wake the Winch House and show it."
+ },
+ "5": {
+  "bin": "These towers look like teacups for giants. Trash bin first.",
+  "clear": "Clear the hexes round the Pump House. If you lose me, follow a pipe.",
+  "wake": "The valves are open, so let's wake the Pump House. Mind your feet, it may splash."
+ },
+ "6": {
+  "bin": "A harbour with no water in it. At least the trash bin won't float away.",
+  "clear": "Clear the hexes round the Ship Loader. The barges will wait, they have no choice.",
+  "wake": "The barges are tied up with new rope. Let's wake the Ship Loader!"
+ },
+ "7": {
+  "bin": "This furnace never had a day off. We start with the trash bin.",
+  "clear": "Clear the hexes round the Lava Forge. If your feet get warm, keep moving.",
+  "wake": "The gates are shut, so let's wake the Lava Forge. Then it can slow down at last."
+ },
+ "8": {
+  "bin": "The roof is gone, but the vines like it better this way. Trash bin first.",
+  "clear": "Clear the hexes round the Smelter Frame. The roof came down by itself, so that's done.",
+  "wake": "The Smelter Frame is ready. A hall with no roof gets all the sun."
+ },
+ "9": {
+  "bin": "I can't see the top of it from here. I can see a spot for the trash bin.",
+  "clear": "Clear the hexes round the Foundry Tower. We only do the bottom, it's very tall.",
+  "wake": "The logbooks have gone up, so let's wake the Foundry Tower. After you, Lumi."
+ },
+ "10": {
+  "bin": "There are wagons parked on that hill. Let's build the trash bin to one side.",
+  "clear": "Clear the hexes round the Signal Box. It needs a good view of that hill.",
+  "wake": "The points are set, so let's wake the Signal Box. Then we get off the track."
+ },
+ "11": {
+  "bin": "The funnels look up, and we look down. Trash bin first.",
+  "clear": "Clear the hexes round the Great Funnel. It should catch rain, not old cans.",
+  "wake": "The Great Funnel is ready. Did you bring an umbrella? Me neither."
+ },
+ "12": {
+  "bin": "Ovens shaped like bottles! I like this street. Trash bin first.",
+  "clear": "Clear the hexes round the Bottle Kilns. Watch out for cups without handles.",
+  "wake": "The Bottle Kilns are ready, and the bricks are stacked. Let's warm them up."
+ },
+ "13": {
+  "bin": "The barges are queueing, and nobody is at the front. Trash bin first.",
+  "clear": "Clear the hexes round the Bucket Wheel. That's a very long arm for one wheel.",
+  "wake": "All its buckets are back, so let's wake the Bucket Wheel. It looks hungry."
+ },
+ "14": {
+  "bin": "Two chimneys, and a gap where they held hands. Trash bin first.",
+  "clear": "Clear the hexes round the Flue Bridge. One chimney can't reach the other on its own.",
+  "wake": "We have every beam, so let's wake the Flue Bridge. They've missed each other."
+ },
+ "15": {
+  "bin": "Steel ribbon everywhere, like after a birthday. Trash bin first.",
+  "clear": "Clear the hexes round the Looping Tower. Don't pull the ribbon, please.",
+  "wake": "The Looping Tower is ready. One last ribbon, and then it can rest."
+ },
+ "16": {
+  "bin": "Black glass, and it shines. There are two of you now! Trash bin first.",
+  "clear": "Clear the hexes round the Glass Face. It's sharp, so let the scoop do the work.",
+  "wake": "The pots have their water, so let's wake the Glass Face. Smile, it'll smile back."
+ },
+ "17": {
+  "bin": "Eight beds for eight engines, and nobody tidied up. Trash bin first.",
+  "clear": "Clear the hexes round the Roundhouse. These wheel tracks look new, don't they?",
+  "wake": "The wheels are oiled. Let's wake the Roundhouse and give everyone a turn."
+ },
+ "18": {
+  "bin": "An orchard made of pipes. I don't think that fruit is ripe. Trash bin first.",
+  "clear": "Clear the hexes round the Manifold Tree. It's the biggest tree here, and it's iron.",
+  "wake": "The young trees are in. Let's wake the Manifold Tree, so somebody waters them."
+ },
+ "19": {
+  "bin": "Good place for a party. First the trash bin, then the lanterns.",
+  "clear": "Clear the hexes round the Great Lantern. My own lamp feels very small here.",
+  "wake": "Let's light the Great Lantern. The small ones are looking up at it already."
+ }
+}

@@ -2,7 +2,7 @@ extends GutTest
 ## Juno's own lines at each base (systems/glim/base_lines.gd): every base of the later planets has its three,
 ## he really says them, each once, never over a film, a race or another line, and all are translated.
 
-const PLANETS: Array[String] = ["ochre", "tidewell", "rime"]
+const PLANETS: Array[String] = ["ochre", "tidewell", "rime", "anvil"]
 const MOMENTS: Array[String] = ["bin", "clear", "wake"]
 const LANGS: Array[String] = ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]
 const NEW_WORDS: String = "res://tools/words/new/"
