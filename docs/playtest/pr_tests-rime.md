@@ -1,6 +1,6 @@
 Requested by Lucas
 
-NOT READY: more test files follow, and no result of a run is in yet. It also needs a review.
+NOT READY: no result of a run is in yet. It also needs a review.
 
 ## What is new
 
@@ -15,6 +15,7 @@ Only new files:
 - `tests/support/rime_pieces.gd`: the questions the tests below share, on top of `tests/support/pieces.gd`.
 - `tests/test_rime_tale_props.gd`: `tales/hall_props.gd`, `lake_props.gd`, `night_props.gd`, `tracks_props.gd`.
 - `tests/test_rime_more_bases_build.gd`: the seven bases of `rime_more_bases.gd`, built as sites without a planet. All that is solid in them stands on the snow or on something that does; each state shows its own things.
+- `tests/test_rime_job_props.gd`: `jobs/balloons_props.gd`, `baths_props.gd`, `fishing_props.gd`, `memos_props.gd`, `scales_props.gd`, `sledges_props.gd`, `snowcat_props.gd`, `soup_props.gd`. Also that jars, bowls and chalk marks have their places on their furniture.
 
 ## How it was tested
 
