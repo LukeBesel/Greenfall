@@ -239,11 +239,18 @@ static var _shades: Dictionary = {}
 
 
 static func _side_of(code: String) -> int:
-	for part: RegExMatch in RegEx.create_from_string("#include\\s+\"([^\"]+)\"").search_all(code):
-		var inc := load(part.get_string(1)) as ShaderInclude
-		if inc == null:
-			return OWN
-		code = code.replace(part.get_string(), inc.code)
+	var include := RegEx.create_from_string("#include\\s+\"([^\"]+)\"")
+	for deep: int in 4:  # an include may bring its own
+		for part: RegExMatch in include.search_all(code):
+			var inc := load(part.get_string(1)) as ShaderInclude
+			if inc == null:
+				return OWN
+			code = code.replace(part.get_string(), inc.code)
+	for part: RegExMatch in RegEx.create_from_string("(?s)#ifdef\\s+(\\w+)((?:(?!#if|#el).)*?)#endif").search_all(code):
+		if not RegEx.create_from_string("#define\\s+%s\\b" % part.get_string(1)).search(code):
+			code = code.replace(part.get_string(), "")  # not in this shader
+	# What is cut out of the picture only, as the posts that open for Lumi, still casts its whole shadow.
+	code = RegEx.create_from_string("if \\(!IN_SHADOW_PASS\\b[^{}]*\\{\\s*discard;\\s*\\}").sub(code, "", true)
 	var odd := RegEx.create_from_string("\\bALPHA|\\bdiscard\\b|\\bPOSITION\\b|\\bVERTEX(\\.\\w+)?\\s*[-+*/]?=[^=]|shadows_disabled|#include")
 	if odd.search(code):
 		return OWN
