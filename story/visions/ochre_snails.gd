@@ -58,7 +58,7 @@ class Set extends VisionScenes.Stage:
 	## The roads they take, x and z, from behind us out over the plain.
 	const ROADS: Array = [
 		[Vector2(2.2, 6.0), Vector2(3.0, 1.5), Vector2(4.4, -3.0), Vector2(3.9, -7.2), Vector2(0.6, -9.8), Vector2(-4.0, -11.0), Vector2(-9.0, -11.8), Vector2(-14.0, -12.5)],
-		[Vector2(-3.2, 7.0), Vector2(-3.9, 0.5), Vector2(-6.2, -7.0), Vector2(-10.5, -14.0), Vector2(-16.5, -20.5), Vector2(-24.0, -26.0), Vector2(-33.0, -30.0)],
+		[Vector2(-3.2, 7.0), Vector2(-3.9, 0.5), Vector2(-5.2, -7.0), Vector2(-8.8, -14.0), Vector2(-14.0, -20.5), Vector2(-21.0, -26.0), Vector2(-30.0, -30.0)],
 		[Vector2(34.0, -2.0), Vector2(29.0, -10.0), Vector2(24.5, -18.0), Vector2(19.0, -25.5), Vector2(11.5, -31.0), Vector2(3.0, -34.0), Vector2(-6.0, -36.0)],
 		[Vector2(38.0, -44.0), Vector2(26.0, -52.0), Vector2(13.0, -58.0), Vector2(0.0, -62.0), Vector2(-14.0, -65.0)],
 	]
@@ -355,6 +355,12 @@ class Set extends VisionScenes.Stage:
 			s._face(crown, crown + 1 + k, crown + 1 + (k + 1) % 5, Vector3.UP)
 		return s.mesh()
 
+	## The second a flower m metres along the road of a snail opens. It needs 2.6 s to come up before that.
+	func _opens(who: int, m: float, dice: float) -> float:
+		var d: Array = SNAILS[who]
+		var passed: float = (m + TAIL * float(d[4]) - float(d[1])) / float(d[2])
+		return maxf(2.8 + 6.5 * m / float(d[1]) + dice * 2.6, passed + 3.2 + dice * 1.6)
+
 	## They open from our end of a road towards the snail, and none before it has passed. The middle is
 	## left free: the small one still has to come through.
 	func _flowers() -> void:
@@ -362,15 +368,13 @@ class Set extends VisionScenes.Stage:
 		var when := PackedColorArray()
 		for g: Array in [[0, 560], [1, 420], [2, 170], [3, 90]]:
 			var who: int = _layer(g[0])
-			var d: Array = SNAILS[who]
 			var way: Curve3D = _ways[g[0]]
-			var size: float = d[4]
+			var size: float = SNAILS[who][4]
 			var end: float = _gone(who, 20.0) - TAIL * size
 			for i: int in int(g[1]):
 				var m: float = r(0.4, end)
-				var passed: float = (m + TAIL * size - float(d[1])) / float(d[2])
 				var dice: float = _rng.randf()
-				var opens: float = maxf(2.8 + 6.5 * m / float(d[1]) + dice * 2.6, passed + 3.2 + dice * 1.6)
+				var opens: float = _opens(who, m, dice)
 				if opens > 19.5:
 					continue
 				var side: Vector3 = _heading(way, m).cross(Vector3.UP).normalized() * (1.0 if i % 2 == 0 else -1.0)
