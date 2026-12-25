@@ -712,7 +712,6 @@ static func ending_step() -> Dictionary:
 	return {"id": "ending_home", "type": "ending", "_ending": true, "text": str(hs.get("text", "")), "desc": str(hs.get("desc", ""))}
 
 
-## Quietly completes every goal that already holds; "" or "  +N cubes" for the notice.
 ## A story step that is also one of the planet's goals ("goal" in route.json) pays that goal as it ends.
 ## The text of the reward, "" without one.
 func _pay_goal(id: String) -> String:
@@ -729,6 +728,7 @@ func _pay_goal(id: String) -> String:
 	return ""
 
 
+## Quietly completes every goal that already holds; "" or "  +N cubes" for the notice.
 func _fold_goals() -> String:
 	var g: Goals = goals()
 	if g == null:
