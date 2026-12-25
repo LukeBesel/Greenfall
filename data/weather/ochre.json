@@ -1,5 +1,5 @@
 {
- "_doc": "Ochre's own weather (planet/weather/planet_weather.gd, docs/WEATHER.md). Dirty: sand streams low over the ground. Healed: gold motes with a low sun, still noons, fine pale dust under clear stars. It never rains here, except once: first_rain and rain_scent are never picked (weight 0), planet/weather/ochre_first_rain.gd starts them.",
+ "_doc": "Ochre's own weather (planet/weather/planet_weather.gd, docs/WEATHER.md). Dirty: sand streams low over the ground. Healed: gold motes with a low sun, still noons, fine pale dust under clear stars. It never rains here, except once: first_rain and rain_scent are never picked (weight 0), planet/weather/ochre_first_rain.gd starts them. race_storm comes only with the race Sandstorm Run (PlanetWeather.lend).",
  "extra": "res://planet/weather/ochre_first_rain.gd",
  "first_rain": {
   "clarity": 0.85,
@@ -39,7 +39,33 @@
    "alpha": 0.85,
    "alpha_clean": 0.45,
    "color": [1.42, 0.84, 0.56],
-   "glint": 0.6
+   "glint": 0.6,
+   "low_sun": [0.5, 0.6]
+  },
+  "gale": {
+   "kind": "drift",
+   "count": 800,
+   "box": [15, 4.5, 15],
+   "size": 0.028,
+   "stretch": 0.045,
+   "sway": 0.4,
+   "drift": [13.0, -0.2, 3.0],
+   "alpha": 0.85,
+   "color": [0.95, 0.6, 0.34],
+   "color_b": [1.6, 1.15, 0.8],
+   "glint": 1.0
+  },
+  "dust": {
+   "kind": "veil",
+   "count": 70,
+   "box": [40, 1.8, 40],
+   "card": [20, 4.5],
+   "ribbon": 0.55,
+   "clear_m": 8,
+   "drift": [9.0, 0, 2.0],
+   "alpha": 0.8,
+   "color": [1.38, 0.84, 0.52],
+   "glint": 0.5
   },
   "gold": {
    "kind": "drift",
@@ -102,7 +128,8 @@
    "weight_clean": 0.5,
    "amount": 1.0,
    "amount_clean": 0.65,
-   "lasts": [120, 240],
+   "lasts": [80, 140],
+   "storm": {"push": 0.26, "dust": 0.5, "calm": [240, 420]},
    "layers": {
     "sand": 1.0,
     "ribbons": 1.0
@@ -116,6 +143,27 @@
    },
    "wind": 1.4,
    "lamps": 1.3
+  },
+  {
+   "id": "race_storm", "leaves": "sand",
+   "when": "any",
+   "weight": 0,
+   "amount": 1.0,
+   "lasts": [60, 60],
+   "layers": {
+    "sand": 1.0,
+    "ribbons": 1.0,
+    "gale": 1.0,
+    "dust": 1.0
+   },
+   "air": {
+    "fog": [0.9, 0.6, 0.37],
+    "fog_mix": 0.7,
+    "fog_mult": 2.2,
+    "sun": 0.8
+   },
+   "wind": 1.5,
+   "lamps": 1.5
   },
   {
    "id": "gold_dust", "lovely": true,

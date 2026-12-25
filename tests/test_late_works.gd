@@ -167,3 +167,21 @@ func test_no_story_picture_starts_in_the_middle_of_a_ride() -> void:
 	assert_true(await wait_until(func() -> bool: return not stage.ride.call("busy"), 5.0))
 	assert_false(StoryScene.busy(stage.w), "and the picture may start")
 	JunkCube.planet_radius = radius
+
+
+## The card leads to every drawing on the pad, one after the other, and is done when he stood before each.
+func test_the_card_leads_to_each_drawing() -> void:
+	_wake_all()
+	var late := _late()
+	assert_eq(LateWorks._unseen(), "night_sun")
+	late._saw("night_sun")
+	assert_false(GameState.flags.get(LateWorks.SEEN, false), "there is another one")
+	assert_eq(LateWorks._unseen(), "palm_house")
+	late._saw("palm_house")
+	assert_true(GameState.flags[LateWorks.SEEN])
+	assert_eq(LateWorks._unseen(), "")
+
+
+func test_the_prompt_says_the_price() -> void:
+	_wake_all()
+	assert_string_contains(_late()._prompt("night_sun"), "(%s)" % Currencies.cost_text(LateWorks.cost("night_sun")))
