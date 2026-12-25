@@ -5,6 +5,11 @@ extends RefCounted
 ## at Furnace Row in ball_run.gd, the moment at 100% in finish_scene.gd.
 
 
+## The looks of the land's pieces, one a frame.
+static func ahead() -> Array[Callable]:
+	return AnvilOutskirtsField.prewarm_pieces()
+
+
 static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	host.add_child((load("res://planet/planets/anvil/foundry_jobs.gd") as GDScript).new())
 	if DevHooks.has("tw-jobs"):  # dev: walks the bases' own jobs (tools/tw_jobs_preview.gd)

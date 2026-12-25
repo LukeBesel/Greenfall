@@ -247,11 +247,13 @@ func takes_e() -> bool:
 	return not _bale_first() and not _rocket_first() and not _bench_first()  # [O081] Patch's "pick up" prompt has E
 
 
-## The rocket's entry when it is what E would use here (OrbitSites marks it "over_sled"), else {}.
+## The rocket's entry when it is what E would use here (OrbitSites marks it "over_sled"), else {}. A job's own
+## spot counts like the rocket (Interactables.mark_build, `free`): ridden up to the crane on Tidewell, E put
+## him back on the sled instead of working the lever.
 func _rocket() -> Dictionary:
 	var ia := lumi.world.get("interactables") as Interactables if lumi.world else null
 	var e := ia.nearest(lumi.global_position) if ia else {}
-	return e if e.get("over_sled", false) else {}
+	return e if e.get("over_sled", false) or e.get("free", false) else {}
 
 
 ## The rocket in reach. The nearer of the two has E, except right after getting off: whoever rides up

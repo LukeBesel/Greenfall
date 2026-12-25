@@ -1,0 +1,45 @@
+{
+ "_doc": "The harbour band at North Quay (tide_band.gd). site: its base. stage_m: from the pad to the stage, nearest and farthest. find_m: from the stage to the instruments. gap_m: between two of them. see_m: so near Lumi must be to notice the stage. hear_m / leave_m: the band starts by itself / stops. rest_s: quiet between two times it starts by itself. passes: how often it then plays its tune. reward: once, when all five are back. tunes: beats count from 0; melody [beat, midi]; bars: one chord a bar; chords: per part [beat in the bar, midi]; drum: [beat in the bar, 0 low skin, 1 high skin, 2 rim]. voices: [sample, volume in dB] in the order of the instruments.",
+ "site": 1,
+ "stage_m": [22.0, 75.0],
+ "find_m": [18.0, 70.0],
+ "gap_m": 15.0,
+ "even_m": 0.9,
+ "see_m": 16.0,
+ "hear_m": 16.0,
+ "leave_m": 45.0,
+ "rest_s": 90.0,
+ "passes": 2,
+ "reward": {"cubes": 4500, "parts": 50},
+ "drums": ["conga_lo", "conga_hi", "rim"],
+ "voices": [["conga_lo", -7.0], ["bass_short", -4.0], ["marimba", -9.0], ["harp", -13.0], ["steelpan", -5.0]],
+ "tunes": [
+  {
+   "name": "Tuesday Practice",
+   "bpm": 112,
+   "bar": 4,
+   "bars": ["D", "G", "A", "D", "D", "G", "A", "D"],
+   "melody": [[0, 78], [1, 81], [1.5, 78], [2.5, 74], [3, 76], [4, 79], [5, 83], [5.5, 79], [6.5, 74], [7, 76], [8, 76], [8.5, 78], [9, 79], [10, 81], [10.5, 79], [11, 76], [12, 78], [13.5, 76], [14, 74], [16, 78], [17, 81], [17.5, 78], [18.5, 74], [19, 78], [20, 79], [21, 83], [21.5, 86], [22.5, 83], [23, 79], [24, 81], [24.5, 79], [25, 78], [25.5, 76], [26, 73], [27, 76], [28, 74], [29, 69], [29.5, 71], [30, 74]],
+   "drum": [[0, 0], [1, 1], [1.5, 1], [2, 0], [3, 1], [3.5, 1]],
+   "chords": {
+    "D": {"bass": [[0, 38], [2, 45]], "chord": [[0.5, 66], [0.5, 69], [1, 66], [1, 69], [2.5, 66], [2.5, 69], [3, 66], [3, 69]], "run": [[0, 74], [0.5, 69], [1, 66], [1.5, 69], [2, 74], [2.5, 78], [3, 74], [3.5, 69]]},
+    "G": {"bass": [[0, 43], [2, 38]], "chord": [[0.5, 67], [0.5, 71], [1, 67], [1, 71], [2.5, 67], [2.5, 71], [3, 67], [3, 71]], "run": [[0, 74], [0.5, 71], [1, 67], [1.5, 71], [2, 74], [2.5, 79], [3, 74], [3.5, 71]]},
+    "A": {"bass": [[0, 45], [2, 40]], "chord": [[0.5, 64], [0.5, 69], [1, 64], [1, 69], [2.5, 64], [2.5, 73], [3, 64], [3, 73]], "run": [[0, 73], [0.5, 69], [1, 64], [1.5, 69], [2, 73], [2.5, 76], [3, 73], [3.5, 69]]}
+   }
+  },
+  {
+   "name": "Low Water Waltz",
+   "bpm": 108,
+   "bar": 3,
+   "bars": ["G", "Em", "C", "D", "G", "C", "D", "G"],
+   "melody": [[0, 74], [2, 79], [3, 78], [4, 76], [5, 71], [6, 72], [8, 76], [9, 74], [11, 69], [12, 71], [13, 74], [14, 79], [15, 76], [16, 79], [17, 84], [18, 81], [19, 78], [20, 74], [21, 79]],
+   "drum": [[0, 0], [1, 2], [2, 2]],
+   "chords": {
+    "G": {"bass": [[0, 43]], "chord": [[1, 59], [1, 62], [2, 59], [2, 62]], "run": [[0, 79], [1, 83], [2, 86]]},
+    "Em": {"bass": [[0, 40]], "chord": [[1, 59], [1, 64], [2, 59], [2, 64]], "run": [[0, 76], [1, 79], [2, 83]]},
+    "C": {"bass": [[0, 36]], "chord": [[1, 60], [1, 64], [2, 60], [2, 64]], "run": [[0, 72], [1, 76], [2, 79]]},
+    "D": {"bass": [[0, 38]], "chord": [[1, 62], [1, 66], [2, 62], [2, 66]], "run": [[0, 74], [1, 78], [2, 81]]}
+   }
+  }
+ ]
+}

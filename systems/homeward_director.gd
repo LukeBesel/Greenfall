@@ -335,6 +335,9 @@ func record_survey(share: float) -> void:
 	var limit := FreePlay.limit_line(Homeward.current_planet())  # [last-tenth] the count has stopped: say why
 	if limit != "":
 		EventBus.toast.emit(limit, "story")
+	var looks := ShipStyle.opened_line(Homeward.current_planet(), before, now)
+	if looks != "":
+		EventBus.toast.emit(looks, "story")
 	if Audio.has_method("set_restoration"):
 		Audio.call("set_restoration", now)
 	var chart: float = float(Homeward.cfg().get("chart_at", 0.5))

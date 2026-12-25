@@ -215,13 +215,21 @@ func setup(ctx: Dictionary) -> void:
 ## frame.
 func prewarm() -> void:
 	var t0: int = Time.get_ticks_msec()
+	for piece: Callable in prewarm_pieces():
+		piece.call()
+	stats["prewarm_ms"] = Time.get_ticks_msec() - t0
+
+
+## One call for each look: hooks.gd ahead() does them a few a frame, and prewarm() finds them made.
+static func prewarm_pieces() -> Array[Callable]:
+	var out: Array[Callable] = []
 	for piece: String in AnvilOutskirts.PIECES:
 		var big: bool = piece in AnvilLandmarks.PIECES
 		for v: int in AnvilLandmarks.VARIANTS if big else AnvilOutskirts.VARIANTS:
-			AnvilOutskirts.built(piece, v, 0.0, true)
+			out.append(func() -> void: AnvilOutskirts.built(piece, v, 0.0, true))
 			if v < 2 or not piece in TWO_VARIANTS:
-				AnvilOutskirts.built(piece, v, 0.0, false)
-	stats["prewarm_ms"] = Time.get_ticks_msec() - t0
+				out.append(func() -> void: AnvilOutskirts.built(piece, v, 0.0, false))
+	return out
 
 
 ## The far copy of most pieces is the same whatever the variant (fewer draws); these differ too

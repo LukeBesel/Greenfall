@@ -1099,6 +1099,8 @@ static func _stage_solid(stage: int) -> Array:
 				out.append(_box(Vector3(0, 5.9, s * 6.15), Vector3(4.6, 3.4, 0.7)))
 				for t: float in [-1.0, 1.0]:
 					out.append(_box(Vector3(t * 2.8, 3.6, s * 6.15), Vector3(1.6, 2.2, 0.7)))
+			# The back wall has no door: without this the camera of someone who stood behind it hung in the gap.
+			out.append(_box(Vector3(0, 3.4, -6.15), Vector3(4.0, 1.7, 0.7)))
 	return out
 
 
