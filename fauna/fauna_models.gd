@@ -99,6 +99,8 @@ static func build(id: String) -> Mesh:
 	if pid != "":
 		m = load(OWN % pid).build(id)
 	if m == null:
+		m = skinned(id)
+	if m == null:
 		m = sculpted(id)
 	if m == null and id in FaunaNativeModels.IDS:
 		m = FaunaNativeModels.mesh(id)
@@ -127,6 +129,84 @@ static func build(id: String) -> Mesh:
 	if m == null:
 		m = cat_stand()
 	return m
+
+
+## [skins] An animal sculpted as one body with a painted skin (art/models/fauna/sculpt/build.py writes
+## <id>_skin.glb and its two textures). One vertex array for the MultiMesh path, bending joints; the
+## textures travel with the mesh (metas "col", "nrm"), so a load reads them on its loader thread too.
+const SKIN: String = "res://art/models/fauna/%s_skin.glb"
+
+
+static func skinned(id: String) -> Mesh:
+	if not ResourceLoader.exists(SKIN % id):
+		return null
+	var root: Node = (load(SKIN % id) as PackedScene).instantiate()
+	var at: Dictionary = {}
+	var src: Array = []
+	for n: Node in root.find_children("*", "Node3D", true, false):
+		at[str(n.name)] = (n as Node3D).position
+		if n is MeshInstance3D:
+			src = (n as MeshInstance3D).mesh.surface_get_arrays(0)
+	var boned: bool = not root.find_children("*", "Skeleton3D", true, false).is_empty()
+	root.free()
+	if boned:  # a fox: FaunaRig shows that one
+		return null
+	var rig: PackedVector2Array = src[Mesh.ARRAY_TEX_UV2]
+	var c0 := PackedFloat32Array()
+	var c1 := PackedFloat32Array()
+	for v: Vector2 in rig:
+		var part: int = roundi(v.x)
+		var p: Vector3 = at.get("P%d" % part, Vector3.ZERO)
+		var k: Vector3 = at.get("K%d" % part, Vector3.ZERO)
+		c0.append_array([p.x, p.y, p.z, float(part)])
+		c1.append_array([k.x, k.y, k.z, v.y])
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	for i: int in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_COLOR, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_INDEX]:
+		arrays[i] = src[i]
+	arrays[Mesh.ARRAY_CUSTOM0] = c0
+	arrays[Mesh.ARRAY_CUSTOM1] = c1
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT))
+	m.set_meta("col", load("res://art/models/fauna/%s_skin_col.png" % id))
+	m.set_meta("nrm", load("res://art/models/fauna/%s_skin_nrm.png" % id))
+	return m
+
+
+## Gives a fauna.gdshader material what this mesh needs. Call it wherever one is made.
+static func dress(mat: ShaderMaterial, m: Mesh, id: String = "") -> void:
+	if m == null or not m.has_meta("col"):
+		return
+	mat.set_shader_parameter("skinned", true)
+	mat.set_shader_parameter("skin_col", m.get_meta("col"))
+	mat.set_shader_parameter("skin_nrm", m.get_meta("nrm"))
+	if "lizard" in id:
+		mat.set_shader_parameter("wave", 0.022)
+
+
+## The mesh with its skin's colours put into the vertices, for a place that draws it with a plain
+## vertex-colour material (the museum's photos). Any other mesh comes back as it is.
+static func painted(m: Mesh) -> Mesh:
+	if m == null or not m.has_meta("col"):
+		return m
+	var img: Image = (m.get_meta("col") as Texture2D).get_image()
+	if img == null:
+		return m
+	if img.is_compressed():
+		img.decompress()
+	var arr: Array = m.surface_get_arrays(0)
+	var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+	var col := PackedColorArray()
+	for t: Vector2 in uv:
+		var c: Color = img.get_pixel(clampi(int(t.x * img.get_width()), 0, img.get_width() - 1), clampi(int(t.y * img.get_height()), 0, img.get_height() - 1))
+		col.append(Color(c.r, c.g, c.b))
+	arr[Mesh.ARRAY_COLOR] = col
+	arr[Mesh.ARRAY_CUSTOM0] = null
+	arr[Mesh.ARRAY_CUSTOM1] = null
+	arr[Mesh.ARRAY_TEX_UV] = null
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return out
 
 
 ## [fauna2] Sculpted animals: art/models/fauna/<species>_parts.glb (built in Blender by

@@ -92,6 +92,9 @@ class Animal:
 	var drawn: int = 0  # ... and how many
 	var rig_dt: float = 0.0  # seconds its skeleton is behind
 	var close_until: float = -1.0  # the age its _close list is good for
+	var step: float = 0.0  # [skins] how far what it stands on (a yard's slabs, a kerb) rises over the land, as drawn
+	var step_to: float = 0.0
+	var step_at := Vector3.INF  # ... looked up here
 	var still_at := Vector3.INF  # where it stood free of the others when _separate last looked
 	var still_n: int = 0  # updates left before it looks again there
 	var girth: float = -1.0  # FaunaSpace.radius_of, at size 1
@@ -1278,6 +1281,35 @@ func _attach_rig(a: Animal, model: String) -> void:
 		r.set_coat(FaunaRig.CAT_COATS[a.coat % FaunaRig.CAT_COATS.size()])
 	r.set_look(FaunaRules.look(a.sp, PlanetCfg.current_or() if _globe else ""))
 	a.rig = r
+
+
+## [skins] The land's height knows nothing of what was laid on it, so animals waded through a yard's slabs
+## up to the belly. One ray under each that is near enough to see, when it has moved on a little.
+const STEP_MAX: float = 0.42
+const STEP_SEEN_M: float = 30.0
+
+
+func _step_up(a: Animal, cam_at: Vector3) -> void:
+	if not _grounded(a) or a.kind == "swim":
+		a.step = 0.0
+		a.step_to = 0.0
+		a.step_at = Vector3.INF
+		return
+	if not is_inside_tree() or cam_at == Vector3.INF or _w(a.pos).distance_squared_to(cam_at) > STEP_SEEN_M * STEP_SEEN_M:
+		return
+	if a.step_at.distance_squared_to(a.pos) > 0.01:
+		var new: bool = a.step_at == Vector3.INF
+		a.step_at = a.pos
+		var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+		var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(_w(a.pos + Vector3(0, STEP_MAX, 0)), _w(a.pos), PhysLayers.WORLD | PhysLayers.PROP)) if space else {}
+		a.step_to = 0.0
+		if not hit.is_empty() and (hit["normal"] as Vector3).dot((_w(a.pos + Vector3.UP) - _w(a.pos)).normalized()) > 0.8:
+			a.step_to = clampf(_l(hit["position"]).y - a.pos.y, 0.0, STEP_MAX)
+		if new:
+			a.step = a.step_to
+	if a.step != a.step_to:
+		a.step = lerpf(a.step, a.step_to, 0.3) if absf(a.step - a.step_to) > 0.004 else a.step_to
+		a.fresh = true
 
 
 ## [fauna2] Poses a rigged animal from its state: the action, its speed, eyes and head look.
@@ -3110,6 +3142,7 @@ func _batch(model: String) -> MultiMeshInstance3D:
 		if bool(FaunaRules.def(sid).get("wet", false)) or sid in ["fish", "frog", "turtle", "seal", "duck", "driftbell", "longback", "skipper"]:  # [wildlife] wet ones
 			mat.set_shader_parameter("fur_rim", 0.12)
 			mat.set_shader_parameter("roughness_base", 0.72 if sid == "frog" else 0.5)  # [a6] damp skin, not plastic
+		FaunaModels.dress(mat, mm.mesh, model)
 		mi.material_override = mat
 	if model in ["bee", "frog", "lizard", "sparrow", "songbird", "skipper", "driftbell"]:  # [fauna2] fish shadow on the lakebed; [wildlife] skipper, driftbell
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -3249,9 +3282,11 @@ func _draw_pass() -> void:
 					continue  # [wildlife] the longback is down below
 				var tb: Basis = _tilt(a.pos, centre)  # [orbB] the ground's own up (identity on the flat game)
 				var b2 := tb * Basis(Vector3.UP, a.yaw)
+				_step_up(a, cam_at)
 				if a.rig:
 					a.rig.visible = true
 					_drive_rig(a, Transform3D(b2.scaled(Vector3.ONE * s), a.pos + tb * Vector3(0, a.bob, 0)), a.rig_dt)
+					a.rig.position += tb.y * a.step
 					a.rig_dt = 0.0
 					continue
 				if a.roll != 0.0:
@@ -3263,7 +3298,7 @@ func _draw_pass() -> void:
 				var breathe: float = 1.0
 				if a.kind == "cat" and a.state == St.SLEEP:
 					breathe = 1.0 + sin(now * 1.6 + a.phase) * 0.025
-				var xf := Transform3D((b2 * Basis.from_scale(Vector3(s, s * breathe, s))) if _globe else b2.scaled(Vector3(s, s * breathe, s)), a.pos + tb * Vector3(0, a.bob, 0))
+				var xf := Transform3D((b2 * Basis.from_scale(Vector3(s, s * breathe, s))) if _globe else b2.scaled(Vector3(s, s * breathe, s)), a.pos + tb * Vector3(0, a.bob + a.step, 0))
 				if a.block != Vector2i.MAX and is_instance_valid(_town):
 					if a.pos != a.floor_at or age > a.floor_until:
 						a.floor_at = a.pos

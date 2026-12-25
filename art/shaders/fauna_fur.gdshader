@@ -25,6 +25,12 @@ uniform float fur_len = 0.0045;
 uniform float density = 1700.0;
 uniform float sheen = 0.06;
 
+// [skins] A painted coat with its hair as a normal map (as in fauna.gdshader); COLOR.g: wet (eyes, nose).
+uniform bool skinned = false;
+uniform sampler2D skin_col : source_color, filter_linear_mipmap_anisotropic, repeat_disable, hint_default_white;
+uniform sampler2D skin_nrm : filter_linear_mipmap, repeat_disable, hint_normal;
+uniform float skin_relief = 1.0;
+
 varying vec4 vc;
 varying vec3 lp;
 
@@ -51,8 +57,36 @@ void vertex() {
 	}
 }
 
+// The skin's normal map in the frame its own texture directions give, so a bent leg needs no tangents.
+vec3 relief(vec3 n, vec3 at, vec2 uv, vec3 m) {
+	vec3 e1 = dFdx(at);
+	vec3 e2 = dFdy(at);
+	vec2 d1 = dFdx(uv);
+	vec2 d2 = dFdy(uv);
+	vec3 p2 = cross(e2, n);
+	vec3 p1 = cross(n, e1);
+	vec3 t = p2 * d1.x + p1 * d2.x;
+	vec3 b = p2 * d1.y + p1 * d2.y;
+	float s = max(max(dot(t, t), dot(b, b)), 1e-20);
+	float hand = sign(dot(cross(e1, e2), n)); // a frame drawn upside down (render targets) turns both
+	return normalize((t * m.x + b * m.y) * hand * inversesqrt(s) + n * m.z);
+}
+
 void fragment() {
-	if (baked) {
+	if (skinned) {
+		vec3 m = texture(skin_nrm, UV).xyz * 2.0 - 1.0;
+		m.xy *= skin_relief;
+		m.z = sqrt(max(1.0 - dot(m.xy, m.xy), 0.02));
+		NORMAL = relief(normalize(NORMAL), VERTEX, UV, m);
+		vec3 a = texture(skin_col, UV).rgb;
+		a = mix(a, pow(look_tint, vec3(2.2)) * clamp(dot(a, vec3(0.2126, 0.7152, 0.0722)) * 3.0 + 0.12, 0.0, 1.25), look_amt);
+		ALBEDO = a;
+		ROUGHNESS = mix(0.82, 0.08, vc.g);
+		SPECULAR = mix(0.25, 0.6, vc.g);
+		RIM = sheen * (1.0 - vc.g);
+		RIM_TINT = 0.7;
+		BACKLIGHT = a * 0.1 * (1.0 - vc.g);
+	} else if (baked) {
 		vec3 bc = vc.rgb;
 		float fur = dot(bc, vec3(0.2126, 0.7152, 0.0722));
 		bc *= mix(vec3(1.0), coat_gain, smoothstep(0.07, 0.13, fur) * (1.0 - smoothstep(coat_top.x, coat_top.y, fur)));
