@@ -478,7 +478,7 @@ func _dev(lumi: Patch) -> void:
 		var back := (_base_dir(int(folk[id]["from"])) * terrain.R - at).slide(up).normalized()
 		_stand_lumi(lumi, terrain.ground((at + back * 9.0).normalized()) + up * 0.3, -back)
 	if _dev_done:
-		print("[road-folk] Lumi stands by the %s; %s" % [id, str(kept(id))])
+		print("[road-folk] Lumi stands by the %s; %s; on a road's hex: %s; %.0f m from the pad" % [id, str(kept(id)), _is_road(terrain.grid.cell_at(_kept_dir(id))), _kept_dir(id).angle_to(_base_dir(int(folk[id]["from"]))) * terrain.R])
 
 
 func _stand_lumi(lumi: Patch, at: Vector3, look: Vector3) -> void:

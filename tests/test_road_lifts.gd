@@ -148,7 +148,7 @@ func test_two_on_each_planet_and_whole() -> void:
 			assert_gt(int(d["to"]), 0, "%s: home is a far base, its yard is a far yard" % id)
 			assert_gt(int(HubPlan.entry(pid, int(d["to"]))["order"]), int(HubPlan.entry(pid, int(d["from"]))["order"]), "%s longs for a base further on" % id)
 			homes.append(int(d["to"]))
-			assert_between(float(d["out_m"]), Lifts.MIN_M + 10.0, 110.0)
+			assert_between(float(d["out_m"]), Lifts.MIN_M + 10.0, Lifts.SEEK_M - 25.0)
 			assert_true(str(d["prompt"]).begins_with("E   Take the "), str(d["prompt"]))
 			for k: String in ["say", "take", "home"]:
 				assert_between((d[k] as Array).size(), 1, 3, "%s %s" % [id, k])
