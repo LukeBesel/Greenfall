@@ -33454,6 +33454,18 @@ msgstr "Le toit est tombé un dimanche. Mon casque était au travail. Moi, j'ét
 msgid "Under the trash at Old Smelt."
 msgstr "Sous les déchets à la Vieille Fonderie."
 
+#: data/planets/anvil/visions.json:visions[anvil_bridge].name
+msgid "The first bridge"
+msgstr "Le premier pont"
+
+#: data/planets/anvil/visions.json:visions[anvil_bridge].desc
+msgid "Long before the furnaces, something small lived here and built with iron, one grain at a time. The smallest of them found the last grain."
+msgstr "Bien avant les fourneaux, de petits êtres vivaient ici et bâtissaient avec du fer, grain par grain. Le plus petit d'entre eux a trouvé le dernier grain."
+
+#: data/planets/anvil/visions.json:visions[anvil_bridge].wren
+msgid "Two towers and a bridge. We were not the first to think of it, {name}."
+msgstr "Deux tours et un pont. Nous n'étions pas les premiers à y penser, {name}."
+
 #: data/planets/anvil/visions.json:visions[anvil_meadow].name
 msgid "The red meadows"
 msgstr "Les prairies rouges"
@@ -33477,6 +33489,18 @@ msgstr "Une fois par an, on baissait les fourneaux pour que les gens voient les 
 #: data/planets/anvil/visions.json:visions[anvil_lanterns].wren
 msgid "One night a year they let the sky in. You are giving it back, {name}."
 msgstr "Une nuit par an, ils laissaient entrer le ciel. Toi, tu le leur rends, {name}."
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].name
+msgid "Hands in the sand"
+msgstr "Des mains dans le sable"
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].desc
+msgid "Anvil cast the plates for every ship that left. Before the last pour, everyone in town pressed a hand into the sand. The hands stayed warm the longest."
+msgstr "Anvil a coulé les plaques de tous les vaisseaux qui sont partis. Avant la dernière coulée, chacun en ville a posé une main dans le sable. Ce sont les mains qui sont restées chaudes le plus longtemps."
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].wren
+msgid "There are hands in my hull, {name}. I never knew whose they were."
+msgstr "Il y a des mains dans ma coque, {name}. Je n'ai jamais su à qui elles étaient."
 
 #: data/planets/anvil/visions.json:visions[anvil_office].name
 msgid "The last light on"

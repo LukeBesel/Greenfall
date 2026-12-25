@@ -33420,6 +33420,18 @@ msgstr "屋根が落ちたのは日曜だった。ヘルメットは職場に、
 msgid "Under the trash at Old Smelt."
 msgstr "旧製錬所、ゴミの下。"
 
+#: data/planets/anvil/visions.json:visions[anvil_bridge].name
+msgid "The first bridge"
+msgstr "最初の橋"
+
+#: data/planets/anvil/visions.json:visions[anvil_bridge].desc
+msgid "Long before the furnaces, something small lived here and built with iron, one grain at a time. The smallest of them found the last grain."
+msgstr "炉ができるずっと前、ここには小さな生きものがいて、鉄のつぶをひとつずつ積んでいた。最後のひとつぶを見つけたのは、いちばん小さな子だった。"
+
+#: data/planets/anvil/visions.json:visions[anvil_bridge].wren
+msgid "Two towers and a bridge. We were not the first to think of it, {name}."
+msgstr "ふたつの塔に、橋がひとつ。思いついたのは、人間が最初じゃなかったんだね、{name}。"
+
 #: data/planets/anvil/visions.json:visions[anvil_meadow].name
 msgid "The red meadows"
 msgstr "赤い草原"
@@ -33443,6 +33455,18 @@ msgstr "年に一度、星が見えるように炉の火を落とした。みん
 #: data/planets/anvil/visions.json:visions[anvil_lanterns].wren
 msgid "One night a year they let the sky in. You are giving it back, {name}."
 msgstr "年に一夜だけ、空を迎え入れていたんだ。きみはその空を取り戻しているんだよ、{name}。"
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].name
+msgid "Hands in the sand"
+msgstr "砂の手形"
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].desc
+msgid "Anvil cast the plates for every ship that left. Before the last pour, everyone in town pressed a hand into the sand. The hands stayed warm the longest."
+msgstr "旅立った船の鉄板は、どれもAnvilで作られた。最後に鉄を流す前に、町のみんなが砂に手を押しあてた。いちばん長くあたたかかったのは、その手の形だった。"
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].wren
+msgid "There are hands in my hull, {name}. I never knew whose they were."
+msgstr "船体に、手の形があるんだ、{name}。だれの手なのか、ずっと知らなかったよ。"
 
 #: data/planets/anvil/visions.json:visions[anvil_office].name
 msgid "The last light on"

@@ -33420,6 +33420,18 @@ msgstr "屋顶是星期天塌的。我的帽子在上班。我在床上。"
 msgid "Under the trash at Old Smelt."
 msgstr "在旧冶炼厂的垃圾下面。"
 
+#: data/planets/anvil/visions.json:visions[anvil_bridge].name
+msgid "The first bridge"
+msgstr "第一座桥"
+
+#: data/planets/anvil/visions.json:visions[anvil_bridge].desc
+msgid "Long before the furnaces, something small lived here and built with iron, one grain at a time. The smallest of them found the last grain."
+msgstr "早在熔炉出现之前，这里住着一些小小的生灵，用铁一粒一粒地搭建。最后一粒，是它们中最小的那个找到的。"
+
+#: data/planets/anvil/visions.json:visions[anvil_bridge].wren
+msgid "Two towers and a bridge. We were not the first to think of it, {name}."
+msgstr "两座塔，一座桥。最先想到这个的并不是我们，{name}。"
+
 #: data/planets/anvil/visions.json:visions[anvil_meadow].name
 msgid "The red meadows"
 msgstr "红色的草地"
@@ -33443,6 +33455,18 @@ msgstr "每年有一天，熔炉会压低炉火，好让人们看见星星。每
 #: data/planets/anvil/visions.json:visions[anvil_lanterns].wren
 msgid "One night a year they let the sky in. You are giving it back, {name}."
 msgstr "一年里只有一夜，他们让天空进来。你正在把天空还回来，{name}。"
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].name
+msgid "Hands in the sand"
+msgstr "沙中的手印"
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].desc
+msgid "Anvil cast the plates for every ship that left. Before the last pour, everyone in town pressed a hand into the sand. The hands stayed warm the longest."
+msgstr "每一艘离开的飞船，船板都是 Anvil 铸造的。最后一次浇铸之前，镇上的每个人都在沙里按下一只手印。最久才冷下来的，就是那些手印。"
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].wren
+msgid "There are hands in my hull, {name}. I never knew whose they were."
+msgstr "我的船身上有手印，{name}。我一直不知道那是谁的。"
 
 #: data/planets/anvil/visions.json:visions[anvil_office].name
 msgid "The last light on"

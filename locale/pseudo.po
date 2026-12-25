@@ -33451,6 +33451,18 @@ msgstr "[Ţĥé ŕôôƒ çàmé ðôŵñ ôñ à Šûñðàý. Mý ĥàţ ŵà�
 msgid "Under the trash at Old Smelt."
 msgstr "[Ûñðéŕ ţĥé ţŕàšĥ àţ Ôļð Šméļţ. ~~~~~~~]"
 
+#: data/planets/anvil/visions.json:visions[anvil_bridge].name
+msgid "The first bridge"
+msgstr "[Ţĥé ƒîŕšţ bŕîðĝé ~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_bridge].desc
+msgid "Long before the furnaces, something small lived here and built with iron, one grain at a time. The smallest of them found the last grain."
+msgstr "[Ļôñĝ béƒôŕé ţĥé ƒûŕñàçéš, šôméţĥîñĝ šmàļļ ļîvéð ĥéŕé àñð bûîļţ ŵîţĥ îŕôñ, ôñé ĝŕàîñ àţ à ţîmé. Ţĥé šmàļļéšţ ôƒ ţĥém ƒôûñð ţĥé ļàšţ ĝŕàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_bridge].wren
+msgid "Two towers and a bridge. We were not the first to think of it, {name}."
+msgstr "[Ţŵô ţôŵéŕš àñð à bŕîðĝé. Ŵé ŵéŕé ñôţ ţĥé ƒîŕšţ ţô ţĥîñķ ôƒ îţ, {name}. ~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/anvil/visions.json:visions[anvil_meadow].name
 msgid "The red meadows"
 msgstr "[Ţĥé ŕéð méàðôŵš ~~]"
@@ -33474,6 +33486,18 @@ msgstr "[Ôñçé à ýéàŕ ţĥé ƒûŕñàçéš ŵéŕé bàñķéð, šô
 #: data/planets/anvil/visions.json:visions[anvil_lanterns].wren
 msgid "One night a year they let the sky in. You are giving it back, {name}."
 msgstr "[Ôñé ñîĝĥţ à ýéàŕ ţĥéý ļéţ ţĥé šķý îñ. Ýôû àŕé ĝîvîñĝ îţ bàçķ, {name}. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].name
+msgid "Hands in the sand"
+msgstr "[Ĥàñðš îñ ţĥé šàñð ~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].desc
+msgid "Anvil cast the plates for every ship that left. Before the last pour, everyone in town pressed a hand into the sand. The hands stayed warm the longest."
+msgstr "[Àñvîļ çàšţ ţĥé þļàţéš ƒôŕ évéŕý šĥîþ ţĥàţ ļéƒţ. Béƒôŕé ţĥé ļàšţ þôûŕ, évéŕýôñé îñ ţôŵñ þŕéššéð à ĥàñð îñţô ţĥé šàñð. Ţĥé ĥàñðš šţàýéð ŵàŕm ţĥé ļôñĝéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].wren
+msgid "There are hands in my hull, {name}. I never knew whose they were."
+msgstr "[Ţĥéŕé àŕé ĥàñðš îñ mý ĥûļļ, {name}. Î ñévéŕ ķñéŵ ŵĥôšé ţĥéý ŵéŕé. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/visions.json:visions[anvil_office].name
 msgid "The last light on"

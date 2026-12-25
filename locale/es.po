@@ -33454,6 +33454,18 @@ msgstr "El techo se vino abajo un domingo. Mi casco estaba en el trabajo. Yo, en
 msgid "Under the trash at Old Smelt."
 msgstr "Bajo la basura de la Vieja Fundición."
 
+#: data/planets/anvil/visions.json:visions[anvil_bridge].name
+msgid "The first bridge"
+msgstr "El primer puente"
+
+#: data/planets/anvil/visions.json:visions[anvil_bridge].desc
+msgid "Long before the furnaces, something small lived here and built with iron, one grain at a time. The smallest of them found the last grain."
+msgstr "Mucho antes de los hornos, aquí vivían unos seres pequeños que construían con hierro, grano a grano. El más pequeño encontró el último grano."
+
+#: data/planets/anvil/visions.json:visions[anvil_bridge].wren
+msgid "Two towers and a bridge. We were not the first to think of it, {name}."
+msgstr "Dos torres y un puente. No fuimos los primeros en pensarlo, {name}."
+
 #: data/planets/anvil/visions.json:visions[anvil_meadow].name
 msgid "The red meadows"
 msgstr "Las praderas rojas"
@@ -33477,6 +33489,18 @@ msgstr "Una vez al año bajaban los hornos para que se vieran las estrellas. Tod
 #: data/planets/anvil/visions.json:visions[anvil_lanterns].wren
 msgid "One night a year they let the sky in. You are giving it back, {name}."
 msgstr "Una noche al año dejaban entrar el cielo. Tú lo estás devolviendo, {name}."
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].name
+msgid "Hands in the sand"
+msgstr "Manos en la arena"
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].desc
+msgid "Anvil cast the plates for every ship that left. Before the last pour, everyone in town pressed a hand into the sand. The hands stayed warm the longest."
+msgstr "Anvil fundió las planchas de todas las naves que partieron. Antes de la última colada, cada vecino del pueblo apretó una mano en la arena. Las manos fueron lo último en enfriarse."
+
+#: data/planets/anvil/visions.json:visions[anvil_hands].wren
+msgid "There are hands in my hull, {name}. I never knew whose they were."
+msgstr "Hay manos en mi casco, {name}. Nunca supe de quién eran."
 
 #: data/planets/anvil/visions.json:visions[anvil_office].name
 msgid "The last light on"
