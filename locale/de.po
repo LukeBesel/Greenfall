@@ -733,7 +733,7 @@ msgstr "DANKE, PATCH"
 
 #: planet/future_layer.gd:52
 msgid "EVERY SEED COUNTS"
-msgstr "JEDER SAME ZÄHLT"
+msgstr "JEDER SAMEN ZÄHLT"
 
 #: planet/future_layer.gd:52
 msgid "TOMORROW IS GROWING"
@@ -785,7 +785,7 @@ msgstr "PFLANZ HEUTE ETWAS"
 
 #: planet/future_layer.gd:60
 msgid "SKYWAY OPEN  ALL ABOARD"
-msgstr "SKYWAY OFFEN  ALLE EINSTEIGEN"
+msgstr "HOCHBAHN OFFEN  ALLE EINSTEIGEN"
 
 #: planet/future_layer.gd:60
 msgid "TOGETHER WE BLOOM"
@@ -4749,7 +4749,7 @@ msgstr "Zu nah an einem anderen Tank"
 
 #: robots/water_net.gd:159
 msgid "Water Tank placed. Waterers nearby will refill here."
-msgstr "Wassertank gesetzt. Gießbots in der Nähe tanken hier."
+msgstr "Wassertank gesetzt. Gießer in der Nähe tanken hier."
 
 #: robots/fabricator/bot_fabricator.gd:147 systems/camp/yard_builds.gd:104 data/banter.json:moments[evenings].beats[2].lumi
 msgid "Not yet."
@@ -5115,11 +5115,11 @@ msgstr "Ich finde keinen Weg dorthin. Ich versuche eine andere Stelle."
 
 #: robots/sphere/crew_talk.gd:36
 msgid "Nothing to plant yet. I am helping clean up."
-msgstr "Noch nichts zu pflanzen. Ich helfe beim Putzen."
+msgstr "Noch nichts zu pflanzen. Ich helfe beim Aufräumen."
 
 #: robots/sphere/crew_talk.gd:36
 msgid "Nothing to water yet. I am helping clean up."
-msgstr "Noch nichts zu gießen. Ich helfe beim Putzen."
+msgstr "Noch nichts zu gießen. Ich helfe beim Aufräumen."
 
 #: robots/sphere/crew_talk.gd:62
 msgid "%d bale waiting"
@@ -5459,7 +5459,7 @@ msgstr "Blütenkern 25 %: WRENs Signal ist jetzt klar."
 
 #: story/core_charge.gd:279
 msgid "Bloom Core 100%. Lumi's core is full of green light."
-msgstr "Blütenkern 100 %. Lumis Kern ist voller grünem Licht."
+msgstr "Blütenkern 100 %. Lumis Kern ist randvoll mit grünem Licht."
 
 #: story/core_charge.gd:306
 msgid "Bloom Core  25%"
@@ -5559,7 +5559,7 @@ msgstr "Die Cradle bleibt im Orbit. Alle fünf Welten müssen grün sein. Bau de
 
 #: story/crew_finds.gd:144
 msgid "The crew turned something up."
-msgstr "Die Crew hat etwas gefunden."
+msgstr "Das Team hat etwas gefunden."
 
 #: story/crew_finds.gd:145
 msgid "Look for the orange flag, %s of you."
@@ -5801,7 +5801,7 @@ msgstr "Oder stell zuerst ein Team in %s auf. Die Rakete fliegt dorthin."
 
 #: story/free_play.gd:33
 msgid "Or keep cleaning. It counts once you have %s from %s."
-msgstr "Oder putz weiter. Es zählt, sobald du %s von %s hast."
+msgstr "Oder räum weiter auf. Es zählt, sobald du %s von %s hast."
 
 #: story/free_play.gd:34
 msgid "All clean here. Next, get %s on %s."
@@ -5809,11 +5809,11 @@ msgstr "Hier ist alles sauber. Hol dir als Nächstes %s auf %s."
 
 #: story/free_play.gd:36
 msgid "Or keep cleaning. The map marks what is still dirty."
-msgstr "Oder putz weiter. Die Karte zeigt, was noch schmutzig ist."
+msgstr "Oder räum weiter auf. Die Karte zeigt, was noch schmutzig ist."
 
 #: story/free_play.gd:37
 msgid "Or keep cleaning. Your crews go where trash is left."
-msgstr "Oder putz weiter. Deine Teams gehen dorthin, wo noch Müll liegt."
+msgstr "Oder räum weiter auf. Deine Teams gehen dorthin, wo noch Müll liegt."
 
 #: story/free_play.gd:62 tools/ui_audit_run.gd:542
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
@@ -6772,7 +6772,7 @@ msgstr "In der Nacht, als du abgestürzt bist, brannte ein einziges Licht an die
 
 #: story/finish/verdance_finish.gd:31
 msgid "Tonight I tried to count them, Lumi. I lost count."
-msgstr "Heute Nacht wollte ich sie zählen, Lumi. Ich habe mich verzählt."
+msgstr "Heute Nacht wollte ich sie zählen, Lumi. Irgendwann kam ich nicht mehr mit."
 
 #: systems/achievements.gd:275
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
@@ -7641,7 +7641,7 @@ msgstr "F9: Geschwindigkeitstest"
 
 #: systems/profile_echo.gd:57
 msgid "%s %d%% clean"
-msgstr "%s %d %% sauber"
+msgstr "%s %d %% sauber"
 
 #: systems/profile_echo.gd:62
 msgid "Your profile file was lost. Restored from your planets: %s."
@@ -8024,7 +8024,7 @@ msgstr "Deine Teams können hier bis zu %d %% wiederherstellen."
 
 #: systems/thermal_control.gd:51
 msgid "BOOST %ds"
-msgstr "SCHUB %ds"
+msgstr "SCHUB %d s"
 
 #: systems/thermal_control.gd:53
 msgid "COLD %d%%"
@@ -8387,7 +8387,7 @@ msgstr "Brustfach voll? Leeren wir es an der Tonne."
 
 #: systems/glim/glim_guide.gd:189
 msgid "Your builder is ready. Start it at the Bot Bay."
-msgstr "Dein Bauroboter ist bereit. Starte ihn in der Bot-Bucht."
+msgstr "Dein Bot-Fabrikator ist bereit. Starte ihn in der Bot-Bucht."
 
 #: systems/glim/glim_guide.gd:205
 msgid "Press %s and choose Scan. I'll light up what's left. My upgrades are there too."
@@ -8479,7 +8479,7 @@ msgstr "Wähl an der Rakete %s. Diesmal fliege ich drinnen mit!"
 
 #: systems/glim/glim_guide.gd:612
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
-msgstr "Putz hier weiter oder flieg nach {base}. Weck die Basis und hol dir {reward}."
+msgstr "Räum hier weiter auf oder flieg nach {base}. Weck die Basis und hol dir {reward}."
 
 #: systems/glim/glim_guide.gd:626
 msgid "I flew down every street, Lumi. They're clear in all ten towns!"
@@ -13279,7 +13279,7 @@ msgid ""
 "Last visit %s"
 msgstr ""
 "%s\n"
-"Planet %d%% sauber · %d Roboter\n"
+"Planet %d %% sauber · %d Roboter\n"
 "Letzter Besuch %s"
 
 #: ui/telescope_view.gd:716
@@ -13289,7 +13289,7 @@ msgid ""
 "Last visit %s"
 msgstr ""
 "%s\n"
-"Bezirk %d%% sauber · %d Roboter\n"
+"Bezirk %d %% sauber · %d Roboter\n"
 "Letzter Besuch %s"
 
 #: ui/telescope_view.gd:734
@@ -13359,7 +13359,7 @@ msgstr "Von anderen zurückgelassen"
 
 #: ui/treasure_shelf.gd:122
 msgid "Turned up by the crew"
-msgstr "Von der Crew gefunden"
+msgstr "Vom Team gefunden"
 
 #: ui/treasure_shelf.gd:139
 msgid "Nothing to show yet."
@@ -15681,7 +15681,7 @@ msgstr "Ein leuchtend orangefarbenes Wüstengänseblümchen. Nach dem ersten Reg
 
 #: data/codex.json:plants.periwinkle.name
 msgid "Periwinkle"
-msgstr "Vinca"
+msgstr "Kleines Immergrün"
 
 #: data/codex.json:plants.periwinkle.hint data/codex.json:plants.frost_moss.hint
 msgid "Comes up by itself on clean ground on the ice planet, far from Verdance."
@@ -15689,7 +15689,7 @@ msgstr "Wächst von selbst auf sauberem Boden auf dem Eisplaneten, fern von Verd
 
 #: data/codex.json:plants.periwinkle.desc
 msgid "It keeps its leaves on under the snow and waits. When the snow goes, the violet flowers are already open, as if somebody told them."
-msgstr "Sie behält unter dem Schnee ihre Blätter und wartet. Wenn der Schnee geht, sind die violetten Blüten schon offen, als hätte ihnen jemand Bescheid gesagt."
+msgstr "Es behält unter dem Schnee seine Blätter und wartet. Wenn der Schnee geht, sind die violetten Blüten schon offen, als hätte ihnen jemand Bescheid gesagt."
 
 #: data/codex.json:plants.frost_moss.name
 msgid "Frost Moss"
@@ -15777,7 +15777,7 @@ msgstr "Bau einen in der Bot-Bucht auf Rime."
 
 #: data/codex.json:robots.frost_plow.desc
 msgid "A low, wide plow on two rubber tracks. Its warm blade thaws trash out of the ice. The ground behind it stays warm for a while, so in the evenings it tends to have company."
-msgstr "Ein flacher, breiter Pflug auf zwei Gummiketten. Seine warme Klinge taut Müll aus dem Eis. Der Boden hinter ihm bleibt eine Weile warm, darum hat er abends meistens Gesellschaft."
+msgstr "Ein flacher, breiter Pflug auf zwei Gummiketten. Sein warmes Räumschild taut Müll aus dem Eis. Der Boden hinter ihm bleibt eine Weile warm, darum hat er abends meistens Gesellschaft."
 
 #: data/codex.json:robots.sand_sifter.hint
 msgid "Build one at the Bot Bay on Ochre."
@@ -17497,7 +17497,7 @@ msgstr "E   nach der Vorhersage fragen"
 
 #: data/eggs.json:eggs[weatherman].hint
 msgid "At Tank Hill: a little robot on a pole, sure about tomorrow."
-msgstr "Auf dem Tankhügel: ein kleiner Roboter am Mast, der das Morgen kennt."
+msgstr "Auf dem Tankhügel: ein kleiner Roboter am Mast, der genau weiß, wie es morgen wird."
 
 #: data/eggs.json:eggs[weatherman].lore
 msgid "A weather-station robot on a pole. It has given a forecast every morning for three hundred years, and it has been wrong every time, with total confidence."
@@ -17707,7 +17707,7 @@ msgstr "Eine Werkstattbohrmaschine ohne Werkstatt, mit Schild. Such in der Garte
 
 #: data/eggs.json:eggs[back_in_five].lore
 msgid "A drill press alone in a field with a hand-written sign: BACK IN 5 MINUTES. The workshop around it blew away long ago. The sign stayed."
-msgstr "Eine Standbohrmaschine allein auf einem Feld, mit einem handgeschriebenen Schild: BIN IN 5 MINUTEN ZURÜCK. Die Werkstatt drumherum ist längst weggeweht. Das Schild ist geblieben."
+msgstr "Eine Ständerbohrmaschine allein auf einem Feld, mit einem handgeschriebenen Schild: BIN IN 5 MINUTEN ZURÜCK. Die Werkstatt drumherum ist längst weggeweht. Das Schild ist geblieben."
 
 #: data/eggs.json:eggs[back_in_five].toast
 msgid "BACK IN 5 MINUTES. Lumi waits five minutes. Nobody comes. Lumi leaves a shiny bolt on the table, for luck."
@@ -17805,7 +17805,7 @@ msgstr "Im Schlotwerk: ein gemaltes Banner an zwei Stangen. Die Rechtschreibung 
 
 #: data/eggs.json:eggs[welcome_home].lore
 msgid "A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better."
-msgstr "Ein handgemaltes Banner am alten Landefeld. Die Roboter der Bodencrew malten es jeden Frühling nach, damit es frisch aussieht, wenn die Arche landet. Ihre Rechtschreibung wurde besser."
+msgstr "Ein handgemaltes Banner am alten Landefeld. Die Roboter des Bodenteams malten es jeden Frühling nach, damit es frisch aussieht, wenn die Arche landet. Ihre Rechtschreibung wurde besser."
 
 #: data/eggs.json:eggs[welcome_home].toast
 msgid "WELCOME HOME, CRADLE. Someone has crossed out the earlier spellings very neatly."
@@ -19620,7 +19620,7 @@ msgstr "Verdance ist wieder ein Zuhause"
 
 #: data/homeward.json:closed.card.line
 msgid "Stay as long as you like. Your robots keep cleaning, and there is always more to clean."
-msgstr "Bleib, solange du magst. Deine Roboter putzen weiter, und es gibt immer noch mehr zu putzen."
+msgstr "Bleib, solange du magst. Deine Roboter räumen weiter auf, und es gibt immer noch mehr zu tun."
 
 #: data/homeward.json:closed.card.hint
 msgid "{interact}  continue"
@@ -19930,7 +19930,7 @@ msgstr ""
 "\n"
 "Warm gehalten. Es geht ihnen gut. Mehr als gut.\n"
 "\n"
-"— LM-1 (und WREN, die betonen möchte, dass sie geholfen hat)"
+"— LM-1 (und WREN, der betonen möchte, dass er geholfen hat)"
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "M I N E   H E A D   O F F I C E"
@@ -20288,7 +20288,7 @@ msgstr "Eine Halle wie ein umgedrehtes Boot, mit einem lebenden Riff hinter Glas
 
 #: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].name
 msgid "The Upturned Hull"
-msgstr "Der Kieloben-Rumpf"
+msgstr "Der umgedrehte Rumpf"
 
 #: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].desc
 msgid "A long hall of bent timber and sea-green glass on a pier, with one great reef tank inside."
@@ -20464,7 +20464,7 @@ msgstr "Jahrelang haben die Bergleute nach Wärme gebohrt. Sie hat nur darauf ge
 
 #: data/late_works.json:planets.rime.works[ice_run].name
 msgid "The Ice Run"
-msgstr "Die Eisbahn"
+msgstr "Die Bobbahn"
 
 #: data/late_works.json:planets.rime.works[ice_run].desc
 msgid "A bobsled run of blue ice, from a derrick tower down to the yard. Lumi can ride it as often as he likes."
@@ -20484,7 +20484,7 @@ msgstr "Jahrelang haben sie sich nach unten gebohrt. Du schaffst es in vierzig S
 
 #: data/late_works.json:planets.rime.works[ice_run].stages[1].name data/late_works.json:planets.anvil.works[long_wire].stages[1].name
 msgid "The Night Dress"
-msgstr "Das Nachtkleid"
+msgstr "Der Nachtschmuck"
 
 #: data/late_works.json:planets.rime.works[ice_run].stages[1].desc
 msgid "Lamps frozen into the ice walls, lanterns on the trestles, flags, and a small grandstand with guests made of snow."
@@ -21058,7 +21058,7 @@ msgstr "Stimmt sogar. Immer noch."
 
 #: data/odd_finds.json:finds[frame].line
 msgid "The founder looks very comfortable."
-msgstr "Der Gründer sieht sehr bequem aus."
+msgstr "Der Gründer hat es offenbar sehr bequem."
 
 #: data/odd_finds.json:finds[door].line
 msgid "I knocked. You never know."
@@ -21610,7 +21610,7 @@ msgstr "Entzünde das Leuchtfeuer, das den Nachtfähren den Weg wies."
 
 #: data/planets.json:rime.tagline
 msgid "A moon drilled for heat until it froze."
-msgstr "Ein Mond, nach Wärme durchbohrt, bis er gefror."
+msgstr "Ein Mond, aus dem man die Wärme bohrte, bis er gefror."
 
 #: data/planets.json:rime.hubs[drill_camp].name
 msgid "Drill Camp"
@@ -22596,15 +22596,15 @@ msgstr "Raupendepot. Weck die Letzte Schneeraupe. In den Schuppen liegen jede Me
 
 #: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].text
 msgid "Drive the snowcat between the flags: %d / %d"
-msgstr "Fahr die Pistenraupe zwischen den Fahnen durch: %d / %d"
+msgstr "Fahr die Schneeraupe zwischen den Fahnen durch: %d / %d"
 
 #: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].done
 msgid "One smooth ring round the whole depot. The snowcat is yours to drive."
-msgstr "Ein glatter Ring rund ums ganze Depot. Die Pistenraupe gehört jetzt dir."
+msgstr "Ein glatter Ring rund ums ganze Depot. Die Schneeraupe gehört jetzt dir."
 
 #: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].hint
 msgid "Sweep the snow off the snowcat's engine"
-msgstr "Feg den Schnee vom Motor der Pistenraupe"
+msgstr "Feg den Schnee vom Motor der Schneeraupe"
 
 #: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].hint
 msgid "Its battery is frozen: take the warm cable from the shed"
@@ -22612,15 +22612,15 @@ msgstr "Die Batterie ist gefroren: Hol das warme Kabel aus dem Schuppen"
 
 #: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].hint
 msgid "Plug the warm cable into the snowcat's battery"
-msgstr "Steck das warme Kabel in die Batterie der Pistenraupe"
+msgstr "Steck das warme Kabel in die Batterie der Schneeraupe"
 
 #: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].hint
 msgid "Pull the snowcat's starter until it runs"
-msgstr "Zieh am Anlasser der Pistenraupe, bis sie läuft"
+msgstr "Zieh am Anlasser der Schneeraupe, bis sie läuft"
 
 #: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].hint
 msgid "Climb aboard the snowcat"
-msgstr "Steig auf die Pistenraupe"
+msgstr "Steig auf die Schneeraupe"
 
 #: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].prompt
 msgid "sweep off the snow"
@@ -22672,11 +22672,11 @@ msgstr "Funkmast"
 
 #: data/planets.json:rime.hubs[relay_ridge].desc
 msgid "A radio mast on the high ridge. Every mine memo passed through it."
-msgstr "Ein Funkmast auf dem hohen Kamm. Jedes Memo der Mine lief über ihn."
+msgstr "Ein Funkmast auf dem hohen Kamm. Jede Mitteilung der Mine lief über ihn."
 
 #: data/planets.json:rime.hubs[relay_ridge].reason
 msgid "Relay Ridge passed on every memo the mine sent. It may have kept copies."
-msgstr "Der Funkkamm gab jedes Memo der Mine weiter. Vielleicht hat er Kopien behalten."
+msgstr "Der Funkkamm gab jede Mitteilung der Mine weiter. Vielleicht hat er Kopien behalten."
 
 #: data/planets.json:rime.hubs[relay_ridge].hint
 msgid "Relay Ridge. Wake the Relay Mast and we can read who signed the orders."
@@ -23624,7 +23624,7 @@ msgstr "die Bank herausholen"
 
 #: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[2].lines
 msgid "The crew's bench. They sent it up as men aboard. I think they were joking. Half."
-msgstr "Die Bank des Teams. Sie haben sie als „Leute an Bord“ hochgeschickt."
+msgstr "Die Bank des Teams. Sie haben sie als „Leute an Bord“ hochgeschickt. Ich glaube, das war ein Scherz. Ein halber."
 
 #: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[2].lines
 msgid "Set it where one can see the shaft. That was always its place."
@@ -23640,7 +23640,7 @@ msgstr "Die Striche bleiben jetzt auf der Tafel. Läute sie von links nach recht
 
 #: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[3].title
 msgid "That is the shaft bell itself. Hang it in the headframe."
-msgstr "Das ist die Schachtglocke selbst. Häng sie in den Förderturm."
+msgstr "Das ist die Schachtglocke selbst. Häng sie ins Fördergerüst."
 
 #: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[3].prompt
 msgid "hang the shaft bell"
@@ -24026,7 +24026,7 @@ msgstr "Es klemmt. Dreh andersherum, dann wieder zurück."
 
 #: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[gate].lines
 msgid "That way is a dead end. Shut the gate, the one as big as a door."
-msgstr "Dort geht es nicht weiter. Schließ den Schieber, den so groß wie eine Tür."
+msgstr "Dort geht es nicht weiter. Schließ den Schieber, der so groß wie eine Tür ist."
 
 #: data/planets.json:rime.hubs[pipe_bend].chain[pulse].faults[gate].label
 msgid "let go of the wheel"
@@ -24618,7 +24618,7 @@ msgstr "Zuletzt, was uns nach Hause ruft."
 
 #: data/planets.json:tidewell.hubs[sunk_pier].chain[valves].done
 msgid "The last valve is shut. Nothing more washes out of the cannery."
-msgstr "Das letzte Ventil ist zu. Aus der Konservenfabrik wird nichts mehr angespült."
+msgstr "Das letzte Ventil ist zu. Aus der Konservenfabrik wird nichts mehr herausgespült."
 
 #: data/planets.json:tidewell.hubs[sunk_pier].name
 msgid "Sunk Pier"
@@ -26286,7 +26286,7 @@ msgstr "Seedling"
 
 #: data/robots.json:types[seedling].desc
 msgid "A planter. It sets sprouts in clean ground, so it turns green much sooner."
-msgstr "Ein Pflanzer. Er setzt Sprossen in sauberen Boden, der dann viel früher grün wird."
+msgstr "Ein Pflanzer. Er setzt junge Pflanzen in sauberen Boden, der dann viel früher grün wird."
 
 #: data/robots.json:types[drip].name
 msgid "Drip"
@@ -26294,7 +26294,7 @@ msgstr "Drip"
 
 #: data/robots.json:types[drip].desc
 msgid "A waterer. It sprays new sprouts until they flower. It refills at the base or a clean lake."
-msgstr "Ein Gießer. Er besprüht neue Sprossen, bis sie blühen. Er tankt an der Basis oder an einem sauberen See."
+msgstr "Ein Gießer. Er besprüht junge Pflanzen, bis sie blühen. Er tankt an der Basis oder an einem sauberen See."
 
 #: data/robots.json:types[drip].upgrades[2].name
 msgid "Water tank"
@@ -26334,7 +26334,7 @@ msgstr "Frost Plow"
 
 #: data/robots.json:types[frost_plow].desc
 msgid "Tracks and a warm blade. Thaws trash out of the ice and leaves bales behind."
-msgstr "Ketten und eine warme Klinge. Taut Müll aus dem Eis und lässt Ballen zurück."
+msgstr "Ketten und ein beheiztes Räumschild. Taut Müll aus dem Eis und lässt Ballen zurück."
 
 #: data/robots.json:types[frost_plow].upgrades[0].name data/robots.json:types[scrap_cutter].upgrades[0].name
 msgid "Track Motors"
@@ -26342,7 +26342,7 @@ msgstr "Kettenmotoren"
 
 #: data/robots.json:types[frost_plow].upgrades[1].name
 msgid "Warmer Blade"
-msgstr "Wärmere Klinge"
+msgstr "Wärmeres Räumschild"
 
 #: data/robots.json:types[sand_sifter].name
 msgid "Sand Sifter"
@@ -27558,7 +27558,7 @@ msgstr "Marit hat sie also abgeholt. Gut. Das habe ich mich sehr lange gefragt."
 
 #: data/story_arc.json:planets.rime.hall
 msgid "Once a year they sat here and nobody talked about work. There is no memo about it."
-msgstr "Einmal im Jahr saßen sie hier, und niemand sprach von der Arbeit. Darüber gibt es kein Memo."
+msgstr "Einmal im Jahr saßen sie hier, und niemand sprach von der Arbeit. Darüber gibt es keine Mitteilung."
 
 #: data/story_arc.json:planets.rime.hall
 msgid "This is the sky they came out to look at. It never sent anyone a bill."
@@ -27638,7 +27638,7 @@ msgstr "Die ganze Wärme floss an diesem Ventil vorbei zu den Schiffen. Ich will
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_11.why
 msgid "Every memo the mine sent went up this mast. Somebody had to sign them."
-msgstr "Jedes Memo der Mine ging über diesen Mast. Irgendwer musste sie unterschreiben."
+msgstr "Jede Mitteilung der Mine ging über diesen Mast. Irgendwer musste sie unterschreiben."
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its last furnace has the power we still need."
@@ -27866,7 +27866,7 @@ msgstr "Die Tafel an der Weiche zeigt die Reihenfolge. Lass dir Zeit."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Hold forward and let the plough do the work."
-msgstr "Halte vorwärts und lass den Pflug die Arbeit machen."
+msgstr "Halt vorwärts gedrückt und lass den Pflug die Arbeit machen."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Slowly, Lumi. One bay at a time under the loader."
@@ -29589,7 +29589,7 @@ msgstr "Ein Telefon, es klingelt noch. Du bist der Erste, der abnimmt."
 
 #: data/wren_lines.json:egg_payphone
 msgid "It has been on hold since before the Settlers left. The music outlasted the phone company."
-msgstr "Es hängt in der Warteschleife, seit die Siedler noch hier waren. Die Musik hat die Telefongesellschaft überdauert."
+msgstr "Es hing schon in der Warteschleife, als die Siedler noch hier waren. Die Musik hat die Telefongesellschaft überdauert."
 
 #: data/wren_lines.json:egg_payphone
 msgid "If anyone ever answers, I would like to hear what they say."
@@ -30965,7 +30965,7 @@ msgstr "Zur Ziegelgasse"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run1].desc
 msgid "Hold forward to drive. The plough pushes the trash aside."
-msgstr "Halte vorwärts, um zu fahren. Der Pflug schiebt den Müll beiseite."
+msgstr "Halt vorwärts gedrückt, um zu fahren. Der Pflug schiebt den Müll beiseite."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_run1].lines
 msgid "His timetable says Kiln Street, just after midnight. Every night."
@@ -31153,7 +31153,7 @@ msgstr "Drei Kisten Kupfer und eine Kiste Zinn ergeben Bronze."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_bronze].lines
 msgid "This one is from Tidewell. It was a bell once. It can be heard again, in a way."
-msgstr "Der hier ist aus Tidewell. Er war mal eine Glocke. Jetzt kann man sie wieder hören, gewissermaßen."
+msgstr "Der hier ist von Tidewell. Er war mal eine Glocke. Jetzt kann man sie wieder hören, gewissermaßen."
 
 #: data/planets/anvil/route.json:objectives[anvil_light_cold].text
 msgid "Cast the ring from Rime"
@@ -31197,7 +31197,7 @@ msgstr "Heb 50 Stück Müll auf"
 
 #: data/planets/anvil/route.json:goals[anvil_g_scoop].why
 msgid "Every piece you pick up is one less on Anvil."
-msgstr "Jedes Teil, das du aufhebst, ist eins weniger auf Anvil."
+msgstr "Mit jedem Teil, das du aufhebst, liegt eins weniger auf Anvil."
 
 #: data/planets/anvil/route.json:goals[anvil_g_bale1].text
 msgid "Press a bale on Anvil"
@@ -31837,7 +31837,7 @@ msgstr "Wo: sauberer Boden auf Ochre, nachts."
 
 #: data/planets/ochre/fauna.json:species[jerboa].codex.desc
 msgid "By day it is asleep in a hole with the door shut. After dark it comes out on legs far too long for it and crosses the old haul roads in leaps, steering with its tail."
-msgstr "Tagsüber schläft sie in einem Loch und hat die Tür zugemacht. Nach Einbruch der Dunkelheit kommt sie auf viel zu langen Beinen heraus, überquert die alten Transportwege in Sprüngen und steuert mit dem Schwanz."
+msgstr "Tagsüber schläft sie in einem Loch und hat die Tür zugemacht. Nach Einbruch der Dunkelheit kommt sie auf viel zu langen Beinen heraus, überquert die alten Frachtstraßen in Sprüngen und steuert mit dem Schwanz."
 
 #: data/planets/ochre/fauna.json:species[jerboa].photo.name
 msgid "Photo: Jerboa"
@@ -32613,7 +32613,7 @@ msgstr "Lager der B-Schicht"
 
 #: data/planets/ochre/route.json:goals[ochre_side_camps].why
 msgid "Along the haul roads. Each camp has one thing you can bring back."
-msgstr "An den Transportstraßen. In jedem Lager kannst du eine Sache wieder in Gang bringen."
+msgstr "An den Frachtstraßen. In jedem Lager kannst du eine Sache wieder in Gang bringen."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_40].text
 msgid "Clean 40% of Ochre"
@@ -33001,7 +33001,7 @@ msgstr "Die Letzte Schneeraupe hat lange genug gewartet. Weck sie!"
 
 #: data/planets/rime/base_lines.json:8.bin
 msgid "I can hear every other base from up here. Bin first, then we listen."
-msgstr "Von hier oben höre ich alle anderen Stützpunkte. Erst die Tonne, dann lauschen wir."
+msgstr "Von hier oben höre ich alle anderen Basen. Erst die Tonne, dann lauschen wir."
 
 #: data/planets/rime/base_lines.json:8.clear
 msgid "Clear the hexes round the Relay Mast. I want to hear more."
@@ -33245,7 +33245,7 @@ msgstr "Gezeichnet: die Zentrale"
 
 #: data/planets/rime/chapters.json:chapters[rime_office].line
 msgid "Every memo on this moon has the same stamp. Whose is it?"
-msgstr "Jedes Memo auf diesem Mond trägt denselben Stempel. Wem gehört er?"
+msgstr "Jede Mitteilung auf diesem Mond trägt denselben Stempel. Wem gehört er?"
 
 #: data/planets/rime/chapters.json:chapters[rime_office].done
 msgid "Rime is warming, and the way to Anvil is open."
@@ -33377,7 +33377,7 @@ msgstr "Zwei Schichten teilten eine Hütte und trafen sich nie. Die Nachtschicht
 
 #: data/planets/rime/finds.json:finds[ri_iced_spoon].hint
 msgid "Something shiny in a lump of ice. The crew wants a second opinion."
-msgstr "Etwas Glänzendes in einem Klumpen Eis. Die Crew hätte gern eine zweite Meinung."
+msgstr "Etwas Glänzendes in einem Klumpen Eis. Das Team hätte gern eine zweite Meinung."
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].name
 msgid "Left Boot"
@@ -33389,7 +33389,7 @@ msgstr "Die Antwort der Tagschicht. Das Schild zeigt nach links, falls die Nacht
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].hint
 msgid "One boot. It isn't going anywhere, the crew says."
-msgstr "Ein Stiefel. Er geht nirgendwohin, sagt die Crew."
+msgstr "Ein Stiefel. Er geht nirgendwohin, sagt das Team."
 
 #: data/planets/rime/finds.json:finds[ri_complaint_form].name
 msgid "Complaint Form"
@@ -33425,7 +33425,7 @@ msgstr "Er wackelte, also sägte jede Schicht ein Stück von einem Bein ab. Frü
 
 #: data/planets/rime/finds.json:finds[ri_short_chair].hint
 msgid "It's furniture. The crew can't agree on how much of it."
-msgstr "Ein Möbelstück. Die Crew ist sich nicht einig, wie viel davon."
+msgstr "Ein Möbelstück. Das Team ist sich nicht einig, wie viel davon."
 
 #: data/planets/rime/finds.json:finds[ri_muffled_bell].name
 msgid "Quiet Bell"
@@ -33437,7 +33437,7 @@ msgstr "Die Weckglocke mit einer Socke drin. Die Tagschicht schlief bis mittags 
 
 #: data/planets/rime/finds.json:finds[ri_muffled_bell].hint
 msgid "The crew rang it. Nothing happened. They're still puzzled."
-msgstr "Die Crew hat sie geläutet. Nichts ist passiert. Sie rätselt noch."
+msgstr "Das Team hat sie geläutet. Nichts ist passiert. Es rätselt noch."
 
 #: data/planets/rime/finds.json:finds[ri_line_tape].name
 msgid "Roll of Tape"
@@ -33461,7 +33461,7 @@ msgstr "Tomas hielt das Thermometer. Die Nachtschicht gewann mit einem halben Gr
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].hint
 msgid "A prize of some kind. The crew is standing up straight beside it."
-msgstr "Irgendein Preis. Die Crew steht kerzengerade daneben."
+msgstr "Irgendein Preis. Das Team steht kerzengerade daneben."
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].name
 msgid "Soup Tin"
@@ -33473,7 +33473,7 @@ msgstr "Die Tagschicht fand heraus, warum die Hände der Nachtschicht so warm wa
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].hint
 msgid "A tin with a tag on it. The crew thinks it's evidence."
-msgstr "Eine Dose mit einem Zettel dran. Die Crew hält sie für ein Beweisstück."
+msgstr "Eine Dose mit einem Zettel dran. Das Team hält sie für ein Beweisstück."
 
 #: data/planets/rime/finds.json:finds[ri_slate_game].name
 msgid "Noughts and Crosses"
@@ -33505,7 +33505,7 @@ msgstr "Jede Schicht zahlte die Hälfte. Sie kam den ganzen Weg per Schiff, um i
 
 #: data/planets/rime/finds.json:finds[ri_snow_globe].hint
 msgid "Glass, and not broken. The crew carried it with four hands."
-msgstr "Glas, und nicht zerbrochen. Die Crew hat es mit vier Händen getragen."
+msgstr "Glas, und nicht zerbrochen. Das Team hat es mit vier Händen getragen."
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].name
 msgid "Mug for Two"
@@ -33517,7 +33517,7 @@ msgstr "Es gab nur einen guten Becher. Die Nachtschicht gab ihm einen zweiten He
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].hint
 msgid "A mug. The crew counted the handles twice."
-msgstr "Ein Becher. Die Crew hat die Henkel zweimal gezählt."
+msgstr "Ein Becher. Das Team hat die Henkel zweimal gezählt."
 
 #: data/planets/rime/finds.json:finds[ri_hot_bottle].name
 msgid "Hot-Water Bottle"
@@ -33541,7 +33541,7 @@ msgstr "Die Tagschicht schrieb die erste Strophe, die Nachtschicht die zweite. B
 
 #: data/planets/rime/finds.json:finds[ri_ukulele].hint
 msgid "It has three strings and a nice voice. The crew was careful."
-msgstr "Sie hat drei Saiten und eine schöne Stimme. Die Crew war vorsichtig."
+msgstr "Sie hat drei Saiten und eine schöne Stimme. Das Team war vorsichtig."
 
 #: data/planets/rime/finds.json:finds[ri_ringed_calendar].name
 msgid "Calendar"
@@ -33565,7 +33565,7 @@ msgstr "Sieben pro Schicht. Zum ersten Mal hatte jemand gefragt, wie viele die a
 
 #: data/planets/rime/finds.json:finds[ri_party_hats].hint
 msgid "Paper hats, still in their stacks. The crew tried one on."
-msgstr "Papierhüte, noch gestapelt. Die Crew hat einen anprobiert."
+msgstr "Papierhüte, noch gestapelt. Das Team hat einen anprobiert."
 
 #: data/planets/rime/finds.json:finds[ri_sawn_cake].name
 msgid "Birthday Cake"
@@ -33601,7 +33601,7 @@ msgstr "An die Tagschicht, von der Nachtschicht: eine Lampe voll winziger Löche
 
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
-msgstr "Ein Päckchen, noch verschnürt. Die Crew hat es nicht mal geschüttelt."
+msgstr "Ein Päckchen, noch verschnürt. Das Team hat es nicht mal geschüttelt."
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
@@ -33693,7 +33693,7 @@ msgstr "Bau in der Bot-Bucht einen Frost Plow, der den Müll aus dem Eis taut."
 
 #: data/planets/rime/route.json:objectives[rime_plow].lines
 msgid "A Frost Plow has a warm blade. It thaws the trash loose and leaves bales behind."
-msgstr "Ein Frost Plow hat eine warme Klinge. Er taut den Müll los und lässt Ballen zurück."
+msgstr "Ein Frost Plow hat ein warmes Räumschild. Er taut den Müll los und lässt Ballen zurück."
 
 #: data/planets/rime/route.json:objectives[rime_keepsake].text
 msgid "Find a keepsake on Rime"
@@ -36365,7 +36365,7 @@ msgstr "Säubere 25 % von Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct25].short
 msgid "Tidewell to 25%"
-msgstr "Tidewell auf 25%"
+msgstr "Tidewell zu 25 %"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct25].desc
 msgid "Clear the marked hexes. The harbour is answered, so then we can fly to Rime."
