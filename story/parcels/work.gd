@@ -160,7 +160,7 @@ func finish(a: Vector3, z: Vector3, look: Vector3) -> void:
 ## Lumi is still at the base all this belongs to, and not on his way to another one.
 func is_here() -> bool:
 	var sites: OrbitSites = OrbitSites.of(world)
-	return sites == null or sites.purpose == null or sites.purpose.site == site and not bool(world.get("launching"))
+	return sites == null or sites.purpose == null or sites.purpose.site == site and world.get("launching") != true
 
 
 ## Nothing else has the screen. A film that began under an open menu or map played on behind it, and
