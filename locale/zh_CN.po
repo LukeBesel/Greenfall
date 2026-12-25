@@ -27860,16 +27860,16 @@ msgid "The water is clear down to the sand. The old boat lanes still show on the
 msgstr "海水清得能看见沙底。以前的航道还印在海底。"
 
 #: data/story_arc.json:planets.tidewell.finish
-msgid "Here comes the tide, Lumi. Nothing in it but water."
-msgstr "涨潮了，Lumi。里面除了水，什么都没有。"
+msgid "That was the tide, Lumi. Nothing in it but water."
+msgstr "刚才那就是潮水，Lumi。里面除了水，什么都没有。"
 
 #: data/story_arc.json:planets.tidewell.finish
 msgid "Look at the reef. Every light down there is something alive."
 msgstr "看那片珊瑚礁。下面的每一点光，都是一个生命。"
 
 #: data/story_arc.json:planets.tidewell.finish
-msgid "The harbour radio has stopped calling, Lumi. Someone came."
-msgstr "港口电台不再呼叫了，Lumi。有人来了。"
+msgid "Forty-one lights, Lumi. As many as in Ruth's book. I counted twice."
+msgstr "四十一盏灯，Lumi。和露丝日志里的一样多。我数了两遍。"
 
 #: data/story_arc.json:planets.tidewell.finish_toast
 msgid "Tidewell is clean. The tide comes in clear and the reef is lit."
@@ -27900,8 +27900,8 @@ msgid "Wake the Hill Pump. From the top you can see the whole harbour."
 msgstr "唤醒山顶水泵。从山顶能看到整个港口。"
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_8.why
-msgid "Wake the Ferry Crane so the raft can carry bales between islands."
-msgstr "唤醒渡口起重机，让木筏在岛屿之间运送捆包。"
+msgid "Wake the Ferry Crane to get the old ferry dock working again."
+msgstr "唤醒渡口起重机，让旧渡口重新运转起来。"
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_9.why
 msgid "Wake the Kelp Mast so the crews can find the old kelp beds."
@@ -35639,8 +35639,8 @@ msgid "Most of the trash here is under the water, Lumi."
 msgstr "这里的垃圾大多在水下，Lumi。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_under].done
-msgid "A Dredger is lifting the seabed clean."
-msgstr "一台 Dredger 正在把海底清理干净。"
+msgid "A Dredger is lifting the trash off the seabed."
+msgstr "一台 Dredger 正在把海底的垃圾捞上来。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_quay].title
 msgid "The north quay"
@@ -35699,8 +35699,8 @@ msgid "Three more islands, Lumi. A child wrote to us from the first one."
 msgstr "还有三座岛，Lumi。第一座岛上有个孩子给我们写过信。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].done
-msgid "The outer islands are awake."
-msgstr "外围的岛屿都已唤醒。"
+msgid "Pim's Hill, the ferry dock and the kelp beds are awake."
+msgstr "Pim 的小山、渡口和海带林都醒了。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].title
 msgid "The last mail"
@@ -35719,8 +35719,8 @@ msgid "The terns' light"
 msgstr "燕鸥的灯"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].line
-msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
-msgstr "燕鸥礁上空有鸟，Lumi。它们一直盘旋，从不落下来。"
+msgid "The terns keep circling over Tern Rocks. Their chicks are lost, Lumi."
+msgstr "燕鸥一直在燕鸥礁上空盘旋。它们的雏鸟走失了，Lumi。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].done
 msgid "The terns have landed. Every nest under the light is full."
@@ -35731,12 +35731,12 @@ msgid "The foreman's rhyme"
 msgstr "工头的歌谣"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
-msgid "The old cannery is still running. Somebody has to turn it off."
-msgstr "旧罐头厂还在运转。得有人去把它关掉。"
+msgid "The old cannery is still leaking. Somebody has to close the valves."
+msgstr "旧罐头厂还在漏水。得有人去把阀门关上。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
-msgid "The cannery is quiet, and the bay is clearing."
-msgstr "罐头厂安静了，海湾也渐渐变清。"
+msgid "The valves are shut, and the bay is clearing."
+msgstr "阀门都关上了，海湾也渐渐变清。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_song].title
 msgid "The song under the water"
@@ -35799,14 +35799,50 @@ msgid "The big wind has passed, and Ruth's lantern hangs at the Pan Light."
 msgstr "大风过去了，露丝的提灯挂在盐田灯下。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
+msgid "The evening count"
+msgstr "每晚数灯"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_tide].line
+msgid "Ruth counted the lights every evening. I do it now. Twelve so far."
+msgstr "露丝每晚都数灯。现在由我来数。目前十二盏。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_tide].done
+msgid "Nineteen lights. That is as many as on the day they packed."
+msgstr "十九盏灯。和他们收拾行李那天一样多。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].title
+msgid "Lamps on the water"
+msgstr "水上的灯"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].line
+msgid "Ruth's book went from forty-one to nineteen to one. Ours goes up."
+msgstr "露丝的日志里，四十一变成十九，再变成一。我们的数字在往上走。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].done
+msgid "Thirty lights, and half the sea is clean."
+msgstr "三十盏灯，半片海都干净了。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].title
+msgid "A green sea"
+msgstr "绿色的大海"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].line
+msgid "I start my count at Pim's Hill now, Lumi. That way I miss none."
+msgstr "现在我从 Pim 的小山开始数，Lumi。这样一盏也不会漏。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].done
+msgid "Forty lights. The sea is green again, as Pim's grandad told it."
+msgstr "四十盏灯。海又变绿了，就像 Pim 的爷爷说的那样。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].title
 msgid "The tide comes in"
 msgstr "潮水涨起来"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_tide].line
-msgid "The crews have the harbour. There is still a lot of sea, Lumi."
-msgstr "港口有队伍在。可这片海还大着呢，Lumi。"
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].line
+msgid "Ruth had forty-one lights. Let's find her the last one, Lumi."
+msgstr "露丝有四十一盏灯。我们替她找到最后一盏吧，Lumi。"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_tide].done
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].done
 msgid "The tide came in clean, and the reef lit up."
 msgstr "干净的潮水涨了上来，珊瑚礁亮了起来。"
 
@@ -38075,6 +38111,33 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "Here comes the tide, Lumi. Nothing in it but water."
+#~ msgstr "涨潮了，Lumi。里面除了水，什么都没有。"
+
+#~ msgid "The harbour radio has stopped calling, Lumi. Someone came."
+#~ msgstr "港口电台不再呼叫了，Lumi。有人来了。"
+
+#~ msgid "Wake the Ferry Crane so the raft can carry bales between islands."
+#~ msgstr "唤醒渡口起重机，让木筏在岛屿之间运送捆包。"
+
+#~ msgid "A Dredger is lifting the seabed clean."
+#~ msgstr "一台 Dredger 正在把海底清理干净。"
+
+#~ msgid "The outer islands are awake."
+#~ msgstr "外围的岛屿都已唤醒。"
+
+#~ msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
+#~ msgstr "燕鸥礁上空有鸟，Lumi。它们一直盘旋，从不落下来。"
+
+#~ msgid "The old cannery is still running. Somebody has to turn it off."
+#~ msgstr "旧罐头厂还在运转。得有人去把它关掉。"
+
+#~ msgid "The cannery is quiet, and the bay is clearing."
+#~ msgstr "罐头厂安静了，海湾也渐渐变清。"
+
+#~ msgid "The crews have the harbour. There is still a lot of sea, Lumi."
+#~ msgstr "港口有队伍在。可这片海还大着呢，Lumi。"
 
 #~ msgid "My light caught a lunch tin under the trash. I think there's a name on the lid."
 #~ msgstr "我的灯照到了垃圾下面的一个饭盒。盖子上好像有名字。"

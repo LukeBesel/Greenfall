@@ -27894,16 +27894,16 @@ msgid "The water is clear down to the sand. The old boat lanes still show on the
 msgstr "Das Wasser ist klar bis auf den Sand. Am Grund sieht man noch die alten Fahrrinnen."
 
 #: data/story_arc.json:planets.tidewell.finish
-msgid "Here comes the tide, Lumi. Nothing in it but water."
-msgstr "Da kommt die Flut, Lumi. Nichts drin als Wasser."
+msgid "That was the tide, Lumi. Nothing in it but water."
+msgstr "Das war die Flut, Lumi. Nichts drin als Wasser."
 
 #: data/story_arc.json:planets.tidewell.finish
 msgid "Look at the reef. Every light down there is something alive."
 msgstr "Sieh dir das Riff an. Jedes Licht da unten ist etwas Lebendiges."
 
 #: data/story_arc.json:planets.tidewell.finish
-msgid "The harbour radio has stopped calling, Lumi. Someone came."
-msgstr "Der Hafenfunk ruft nicht mehr, Lumi. Es ist jemand gekommen."
+msgid "Forty-one lights, Lumi. As many as in Ruth's book. I counted twice."
+msgstr "Einundvierzig Lichter, Lumi. So viele wie in Ruths Logbuch. Ich habe zweimal gezählt."
 
 #: data/story_arc.json:planets.tidewell.finish_toast
 msgid "Tidewell is clean. The tide comes in clear and the reef is lit."
@@ -27934,8 +27934,8 @@ msgid "Wake the Hill Pump. From the top you can see the whole harbour."
 msgstr "Weck die Hügelpumpe. Von oben siehst du den ganzen Hafen."
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_8.why
-msgid "Wake the Ferry Crane so the raft can carry bales between islands."
-msgstr "Weck den Fährkran, damit das Floß Ballen zwischen den Inseln tragen kann."
+msgid "Wake the Ferry Crane to get the old ferry dock working again."
+msgstr "Weck den Fährkran, damit am alten Fähranleger wieder gearbeitet wird."
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_9.why
 msgid "Wake the Kelp Mast so the crews can find the old kelp beds."
@@ -35673,7 +35673,7 @@ msgid "Most of the trash here is under the water, Lumi."
 msgstr "Der meiste Müll liegt hier unter Wasser, Lumi."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_under].done
-msgid "A Dredger is lifting the seabed clean."
+msgid "A Dredger is lifting the trash off the seabed."
 msgstr "Ein Dredger hebt den Müll vom Meeresboden."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_quay].title
@@ -35733,8 +35733,8 @@ msgid "Three more islands, Lumi. A child wrote to us from the first one."
 msgstr "Noch drei Inseln, Lumi. Von der ersten hat uns ein Kind geschrieben."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].done
-msgid "The outer islands are awake."
-msgstr "Die äußeren Inseln sind wach."
+msgid "Pim's Hill, the ferry dock and the kelp beds are awake."
+msgstr "Pims Hügel, der Fähranleger und die Tangwälder sind wach."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].title
 msgid "The last mail"
@@ -35753,8 +35753,8 @@ msgid "The terns' light"
 msgstr "Das Licht der Seeschwalben"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].line
-msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
-msgstr "Über den Seeschwalbenfelsen sind Vögel, Lumi. Sie kreisen und landen nie."
+msgid "The terns keep circling over Tern Rocks. Their chicks are lost, Lumi."
+msgstr "Die Seeschwalben kreisen über ihren Felsen. Ihre Küken sind weg, Lumi."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].done
 msgid "The terns have landed. Every nest under the light is full."
@@ -35765,12 +35765,12 @@ msgid "The foreman's rhyme"
 msgstr "Der Reim des Vorarbeiters"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
-msgid "The old cannery is still running. Somebody has to turn it off."
-msgstr "Die alte Konservenfabrik läuft immer noch. Jemand muss sie abschalten."
+msgid "The old cannery is still leaking. Somebody has to close the valves."
+msgstr "Die alte Konservenfabrik leckt immer noch. Jemand muss die Ventile schließen."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
-msgid "The cannery is quiet, and the bay is clearing."
-msgstr "In der Konservenfabrik ist es still, und die Bucht wird klar."
+msgid "The valves are shut, and the bay is clearing."
+msgstr "Die Ventile sind zu, und die Bucht wird klar."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_song].title
 msgid "The song under the water"
@@ -35833,14 +35833,50 @@ msgid "The big wind has passed, and Ruth's lantern hangs at the Pan Light."
 msgstr "Der große Wind ist vorbei, und Ruths Laterne hängt am Salinenlicht."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
+msgid "The evening count"
+msgstr "Die abendliche Zählung"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_tide].line
+msgid "Ruth counted the lights every evening. I do it now. Twelve so far."
+msgstr "Ruth hat jeden Abend die Lichter gezählt. Jetzt mache ich das. Zwölf bisher."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_tide].done
+msgid "Nineteen lights. That is as many as on the day they packed."
+msgstr "Neunzehn Lichter. So viele wie an dem Tag, als sie gepackt haben."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].title
+msgid "Lamps on the water"
+msgstr "Lampen auf dem Wasser"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].line
+msgid "Ruth's book went from forty-one to nineteen to one. Ours goes up."
+msgstr "In Ruths Logbuch ging es von einundvierzig auf neunzehn, dann auf eins. Bei uns geht es aufwärts."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].done
+msgid "Thirty lights, and half the sea is clean."
+msgstr "Dreißig Lichter, und das halbe Meer ist sauber."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].title
+msgid "A green sea"
+msgstr "Ein grünes Meer"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].line
+msgid "I start my count at Pim's Hill now, Lumi. That way I miss none."
+msgstr "Ich fange jetzt bei Pims Hügel an zu zählen, Lumi. So übersehe ich keins."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].done
+msgid "Forty lights. The sea is green again, as Pim's grandad told it."
+msgstr "Vierzig Lichter. Das Meer ist wieder grün, wie Pims Opa es erzählt hat."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].title
 msgid "The tide comes in"
 msgstr "Die Flut kommt"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_tide].line
-msgid "The crews have the harbour. There is still a lot of sea, Lumi."
-msgstr "Die Teams kümmern sich um den Hafen. Es ist noch viel Meer übrig, Lumi."
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].line
+msgid "Ruth had forty-one lights. Let's find her the last one, Lumi."
+msgstr "Ruth hatte einundvierzig Lichter. Finden wir ihr das letzte, Lumi."
 
-#: data/planets/tidewell/chapters.json:chapters[tw_tide].done
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].done
 msgid "The tide came in clean, and the reef lit up."
 msgstr "Die Flut kam sauber herein, und das Riff leuchtete auf."
 
@@ -38109,6 +38145,33 @@ msgstr ""
 "Marit steht draußen. Sie sagt, das Shuttle wartet nicht, aber sie wartet. Also gehe ich.\n"
 "\n"
 "Inger"
+
+#~ msgid "Here comes the tide, Lumi. Nothing in it but water."
+#~ msgstr "Da kommt die Flut, Lumi. Nichts drin als Wasser."
+
+#~ msgid "The harbour radio has stopped calling, Lumi. Someone came."
+#~ msgstr "Der Hafenfunk ruft nicht mehr, Lumi. Es ist jemand gekommen."
+
+#~ msgid "Wake the Ferry Crane so the raft can carry bales between islands."
+#~ msgstr "Weck den Fährkran, damit das Floß Ballen zwischen den Inseln tragen kann."
+
+#~ msgid "A Dredger is lifting the seabed clean."
+#~ msgstr "Ein Dredger hebt den Müll vom Meeresboden."
+
+#~ msgid "The outer islands are awake."
+#~ msgstr "Die äußeren Inseln sind wach."
+
+#~ msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
+#~ msgstr "Über den Seeschwalbenfelsen sind Vögel, Lumi. Sie kreisen und landen nie."
+
+#~ msgid "The old cannery is still running. Somebody has to turn it off."
+#~ msgstr "Die alte Konservenfabrik läuft immer noch. Jemand muss sie abschalten."
+
+#~ msgid "The cannery is quiet, and the bay is clearing."
+#~ msgstr "In der Konservenfabrik ist es still, und die Bucht wird klar."
+
+#~ msgid "The crews have the harbour. There is still a lot of sea, Lumi."
+#~ msgstr "Die Teams kümmern sich um den Hafen. Es ist noch viel Meer übrig, Lumi."
 
 #~ msgid "My light caught a lunch tin under the trash. I think there's a name on the lid."
 #~ msgstr "Mein Licht hat eine Brotdose unter dem Müll erwischt. Ich glaube, auf dem Deckel steht ein Name."

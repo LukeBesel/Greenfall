@@ -27313,7 +27313,7 @@ msgid "The water is clear down to the sand. The old boat lanes still show on the
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.finish
-msgid "Here comes the tide, Lumi. Nothing in it but water."
+msgid "That was the tide, Lumi. Nothing in it but water."
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.finish
@@ -27321,7 +27321,7 @@ msgid "Look at the reef. Every light down there is something alive."
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.finish
-msgid "The harbour radio has stopped calling, Lumi. Someone came."
+msgid "Forty-one lights, Lumi. As many as in Ruth's book. I counted twice."
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.finish_toast
@@ -27353,7 +27353,7 @@ msgid "Wake the Hill Pump. From the top you can see the whole harbour."
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_8.why
-msgid "Wake the Ferry Crane so the raft can carry bales between islands."
+msgid "Wake the Ferry Crane to get the old ferry dock working again."
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_9.why
@@ -35049,7 +35049,7 @@ msgid "Most of the trash here is under the water, Lumi."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_under].done
-msgid "A Dredger is lifting the seabed clean."
+msgid "A Dredger is lifting the trash off the seabed."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_quay].title
@@ -35109,7 +35109,7 @@ msgid "Three more islands, Lumi. A child wrote to us from the first one."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].done
-msgid "The outer islands are awake."
+msgid "Pim's Hill, the ferry dock and the kelp beds are awake."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].title
@@ -35129,7 +35129,7 @@ msgid "The terns' light"
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].line
-msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
+msgid "The terns keep circling over Tern Rocks. Their chicks are lost, Lumi."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].done
@@ -35141,11 +35141,11 @@ msgid "The foreman's rhyme"
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
-msgid "The old cannery is still running. Somebody has to turn it off."
+msgid "The old cannery is still leaking. Somebody has to close the valves."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
-msgid "The cannery is quiet, and the bay is clearing."
+msgid "The valves are shut, and the bay is clearing."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_song].title
@@ -35209,14 +35209,50 @@ msgid "The big wind has passed, and Ruth's lantern hangs at the Pan Light."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
-msgid "The tide comes in"
+msgid "The evening count"
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].line
-msgid "The crews have the harbour. There is still a lot of sea, Lumi."
+msgid "Ruth counted the lights every evening. I do it now. Twelve so far."
 msgstr ""
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].done
+msgid "Nineteen lights. That is as many as on the day they packed."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].title
+msgid "Lamps on the water"
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].line
+msgid "Ruth's book went from forty-one to nineteen to one. Ours goes up."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].done
+msgid "Thirty lights, and half the sea is clean."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].title
+msgid "A green sea"
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].line
+msgid "I start my count at Pim's Hill now, Lumi. That way I miss none."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].done
+msgid "Forty lights. The sea is green again, as Pim's grandad told it."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].title
+msgid "The tide comes in"
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].line
+msgid "Ruth had forty-one lights. Let's find her the last one, Lumi."
+msgstr ""
+
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].done
 msgid "The tide came in clean, and the reef lit up."
 msgstr ""
 
