@@ -131,6 +131,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | 434, 26aaa1a1a | a light column over a race's next gate, arrows on the ground, a calm sandstorm in Sandstorm Run; put together with the storms: no storm of the planet's own during that race or right after it |
 | (here) | late works: the drawings stand free of the haul truck (one was inside it since 432), say the price, are bigger and solid; the card leads to each |
 | Dell, `team/playtest-bugs-late` d9a4bb742, `-bugs-tidewell-one` b55cde19f, `-bugs-rime-rest` fa8f816c0, `-bugs-rime-jobs` ccef5b512, `-bugs-travel` f259270b9 | repairs: Lumi is put before the desk when a late work grows round him, no invisible block at the Winter Wheel on Low, E at a job's spot beside the sled, a block in Rime's hall, the black screen at the Borehole after the map, laps with the snowcat, the way out of the rocket. Their new tests fail without them |
+| 433, 15fc85106 | Ochre's odd finds keep their colours, white ones no longer glow |
 | NOT taken: Dell, `team/playtest-small-screen-again` 6ee1c0c4e and `team/playtest-first-cut-again` 4b1e6ba47 | both repairs are in already (`FirstPicture.fit_screen`, which asks before the first picture; `CradleMode.is_cut_landing`, which the title and the Profiles page ask too). Nothing left to do on them |
 | (here) | a heavy piece's buzz no longer holds back the line at the trash bin |
 | (here) | storm story on Tidewell: no other find is settled while Lumi lifts one (the log book was found twice, Ruth's lantern never); such saves are set right |
