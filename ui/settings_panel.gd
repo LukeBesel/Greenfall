@@ -176,6 +176,7 @@ func _ready() -> void:
 	visible = false
 	_fit()
 	get_viewport().size_changed.connect(_fit)
+	Settings.input_device_changed.connect(_on_device)
 	_panel.minimum_size_changed.connect(_fit)  # wrapped text finds its height after the first layout
 
 
@@ -228,6 +229,10 @@ func _show_language() -> void:
 		_show_row(b.get_parent().get_parent() as Control)
 
 
+func _on_device(_pad: bool) -> void:
+	_sync_speeds()
+
+
 ## Keeps the panel inside the visible area at large UI scales.
 func _fit() -> void:
 	var vs: Vector2 = get_viewport_rect().size
@@ -254,9 +259,7 @@ func open_panel() -> void:
 	visible = true
 	if _tab == 0:
 		_set_more(false)  # [ui2] start simple; the full tabs stay open if you were in one
-	if _look_slider and not is_equal_approx(_look_slider.value, snappedf(_look_speed(), 0.1)):
-		_look_slider.set_value_no_signal(_look_speed())  # [g4pad] the stick's speed on a pad, the mouse's otherwise
-		(_look_slider.get_parent().get_child(1) as Label).text = "x%.1f" % _look_slider.value  # (no signal: opening Settings writes nothing)
+	_sync_speeds()  # [g4pad] the stick's speed on a pad, the mouse's otherwise
 	modulate.a = 0.0
 	_panel.scale = Vector2.ONE if Settings.reduced_motion else Vector2(0.97, 0.97)  # [a11y] a fade alone
 	_panel.pivot_offset = _panel.size * 0.5
@@ -384,13 +387,42 @@ static func picker_languages() -> Array:
 
 
 var _look_slider: HSlider
+## The same two speeds on the Controls page, which is not built again each time it is shown.
+var _mouse_slider: HSlider
+var _stick_slider: HSlider
 ## The renderer chosen when the game started (-1: not read yet): another choice waits for a restart.
 static var _renderer_at_start: int = -1
 
 
-## [g4pad] The look speed of the device in use, as the Basics row shows it (x0.5 .. x2.0).
+## [g4pad] The look speed of the device in use, as the Basics row shows it.
 static func _look_speed() -> float:
-	return clampf(Settings.stick_sensitivity if Settings.last_input_pad else Settings.mouse_sensitivity / 0.0035, 0.3, 2.3)
+	var span := _look_span()
+	return clampf(Settings.stick_sensitivity if Settings.last_input_pad else Settings.mouse_sensitivity / 0.0035, span.x, span.y)
+
+
+## The slowest and the fastest of that device, as on the Controls page.
+static func _look_span() -> Vector2:
+	return Vector2(0.5, 2.0) if Settings.last_input_pad else Vector2(0.3, 2.3)
+
+
+## The rows for the look speed show what is set now, for the device in use now. Nothing is saved.
+func _sync_speeds() -> void:
+	if is_instance_valid(_look_slider):
+		var span := _look_span()
+		_look_slider.set_block_signals(true)  # a new end of the range moves the value along
+		_look_slider.min_value = span.x
+		_look_slider.max_value = span.y
+		_look_slider.set_block_signals(false)
+		_show_value(_look_slider, _look_speed())
+	if is_instance_valid(_mouse_slider):
+		_show_value(_mouse_slider, Settings.mouse_sensitivity)
+	if is_instance_valid(_stick_slider):
+		_show_value(_stick_slider, Settings.stick_sensitivity)
+
+
+func _show_value(s: HSlider, v: float) -> void:
+	s.set_value_no_signal(v)
+	(s.get_parent().get_child(1) as Label).text = (s.get_meta("text") as Callable).call(s.value)
 
 
 ## [ui2] The few settings most players want, then a way to everything else.
@@ -409,15 +441,15 @@ func _build_basics(p: VBoxContainer) -> void:
 		Settings.apply_display())
 	# [g4pad] One "Look speed" row for the device in the player's hands: the right stick on a
 	# controller, the mouse otherwise (a pad player saw "Mouse sensitivity" here). Both stay on the
-	# Controls tab. The row follows the device each time Settings opens.
-	_slider(p, tr("Look speed"), _look_speed(), 0.3, 2.3, 0.1,
+	# Controls tab. The row follows the device (_sync_speeds).
+	var span := _look_span()
+	_look_slider = _slider(p, tr("Look speed"), _look_speed(), span.x, span.y, 0.1,
 		func(v: float) -> String: return "x%.1f" % v,
 		func(v: float) -> void:
 			if Settings.last_input_pad:
 				Settings.stick_sensitivity = clampf(v, 0.5, 2.0)
 			else:
 				Settings.mouse_sensitivity = v * 0.0035)
-	_look_slider = p.get_child(p.get_child_count() - 1).find_children("*", "HSlider", true, false)[0] as HSlider
 	_language_row(p)
 	var more := Button.new()
 	more.text = tr("More settings")
@@ -450,6 +482,7 @@ func _show_tab(i: int) -> void:
 			c.queue_free()
 		[_build_basics, _build_audio, _build_graphics, _build_controls, _build_gameplay, _build_access][i].call(_pages[i])
 	_tab = i
+	_sync_speeds()
 	_reset_prompt(false)
 	for p: int in _pages.size():
 		_pages[p].visible = p == i
@@ -606,10 +639,10 @@ func _build_controls(p: VBoxContainer) -> void:
 		Settings.glyph_style = i
 		_refresh_bindings(), tr("Button icons. Automatic matches your controller."))
 	_section(p, tr("Camera"))
-	_slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
+	_mouse_slider = _slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
 		func(v: float) -> String: return "x%.1f" % (v / 0.0035),
 		func(v: float) -> void: Settings.mouse_sensitivity = v)
-	_slider(p, tr("Stick look speed"), Settings.stick_sensitivity, 0.5, 2.0, 0.1,  # [deck]
+	_stick_slider = _slider(p, tr("Stick look speed"), Settings.stick_sensitivity, 0.5, 2.0, 0.1,  # [deck]
 		func(v: float) -> String: return "x%.1f" % v,
 		func(v: float) -> void: Settings.stick_sensitivity = v)
 	_toggle(p, tr("Invert look Y"), Settings.invert_y, func(v: bool) -> void: Settings.invert_y = v)
@@ -1193,7 +1226,7 @@ func _toggle(p: VBoxContainer, text: String, value: bool, cb: Callable, hint: St
 	_row(p, text, b, hint)
 
 
-func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable, hint: String = "") -> void:
+func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable, hint: String = "") -> HSlider:
 	var hb := HBoxContainer.new()
 	hb.custom_minimum_size = Vector2(ROW_W, 36)
 	hb.add_theme_constant_override("separation", 10)
@@ -1217,7 +1250,9 @@ func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float,
 		val.text = fmt.call(v)
 		cb.call(v)
 		Settings.save_settings())
+	s.set_meta("text", fmt)
 	_row(p, text, hb, hint, s)
+	return s
 
 
 # --- [v1menu] Quality preset changes, applied once the player stops cycling ----------------
