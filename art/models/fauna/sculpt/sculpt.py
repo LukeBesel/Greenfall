@@ -795,7 +795,8 @@ def _save_rig(spec, field, V, N, uv, F, P, kind, C, col, nrm):
 	joints = g["skins"][0]["joints"]
 	name = [g["nodes"][j]["name"] for j in joints]
 	pos, wei = [], []
-	for m in g["meshes"][:1]:
+	body = next((k for k, m in enumerate(g["meshes"]) if m["name"] == "Body"), 0)    # antlers may come first
+	for m in g["meshes"][body:body + 1]:
 		for pr in m["primitives"]:
 			a = pr["attributes"]
 			j, w = _read(g, blob, a["JOINTS_0"]).astype(int), _read(g, blob, a["WEIGHTS_0"]).astype(np.float64)
@@ -841,7 +842,8 @@ def _save_rig(spec, field, V, N, uv, F, P, kind, C, col, nrm):
 			a = g["accessors"][k]
 			seen[k] = put(_read(g, blob, k).copy(), a["type"], a["componentType"], "min" in a)
 		return seen[k]
-	mi = next(k for k, n in enumerate(g["nodes"]) if n.get("mesh") == 0)
+	mi = next(k for k, n in enumerate(g["nodes"]) if n.get("mesh") == body)
+	g["nodes"][mi]["mesh"] = 0
 	gone = [k for k, n in enumerate(g["nodes"]) if "mesh" in n and k != mi]
 	for n in g["nodes"]:
 		if "children" in n:
