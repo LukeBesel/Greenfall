@@ -105,10 +105,10 @@
  },
  "It says MINE. Hard to tell whether that is the owner or the location.": {
   "de": "Darauf steht MINE: „meins“ oder „Mine“. Schwer zu sagen, ob das der Besitzer ist oder der Ort.",
-  "es": "Dice MINE: «mía» o «mina». No queda claro si es la dueña o el lugar.",
+  "es": "Dice MINE: «mía» o «mina». No queda claro si dice de quién es o de dónde.",
   "fr": "Il est écrit MINE : « à moi » ou « la mine ». Difficile de dire si c'est le propriétaire ou le lieu.",
   "ja": "「MINE」と書いてある。「わたしの」なのか「鉱山」なのか、わからない。",
-  "pt_BR": "Está escrito MINE: “minha” ou “mina”. Difícil saber se é de quem ou de onde.",
+  "pt_BR": "Está escrito MINE: “minha” ou “mina”. Difícil saber se diz de quem é ou de onde é.",
   "zh_CN": "上面写着 MINE。是“我的”，还是“矿场”？很难说。"
  },
  "This is what all the notes were about. It's a good mug.": {
@@ -317,6 +317,6 @@
   "fr": "Une bougie dans un écrou de roue. La carte est signée par toute l'équipe B. Elle promet un vrai gâteau à la maison.",
   "ja": "ホイールナットに立てたろうそく。カードにはB班全員の署名。帰ったら本物のケーキがあるって。",
   "pt_BR": "Uma vela numa porca de roda. O cartão tem a assinatura de todo o turno B. Diz que em casa vai ter um bolo de verdade.",
-  "zh_CN": "一支蜡烛插在轮毂螺母里。卡片上有 B 班全体的签名，说回家后会有真正的蛋糕。"
+  "zh_CN": "一支蜡烛插在车轮螺母里。卡片上有 B 班全体的签名，说回家后会有真正的蛋糕。"
  }
 }
