@@ -292,3 +292,11 @@ func test_the_words_fit_on_the_board_in_long_and_short_texts() -> void:
 		assert_lte(size.x, room.x + 0.01, text)
 		assert_lte(size.y, room.y + 0.01, text)
 		assert_gt(px * 96.0, 0.13, "%s can be read from the road" % text)
+
+
+func test_the_sand_at_a_fallen_sign_is_the_deserts_own() -> void:
+	var heap: MeshInstance3D = OchreSigns.Props.sand_heap()
+	autofree(heap)
+	assert_gt(heap.mesh.get_surface_count(), 0)
+	for s: int in heap.mesh.get_surface_count():
+		assert_eq(heap.get_surface_override_material(s), OchreHinterKit.material("sand", true))

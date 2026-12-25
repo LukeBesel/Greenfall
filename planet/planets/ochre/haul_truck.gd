@@ -68,5 +68,8 @@ static func _solid(ruined: bool, upright: bool = true) -> MeshInstance3D:
 	holder.remove_child(mi)
 	holder.free()
 	mi.name = "TruckSolid"
+	if upright:  # its solid is a shell: from inside it nothing is touched (SliceOrbit.in_machine). With its wheels and a step beside them, so that he is seen
+		mi.set_meta("fills", AABB(Vector3(-5.9, 0.0, -3.4), Vector3(11.8, 3.0, 6.8)))
+		mi.add_to_group(&"fills_space")
 	mi.layers = 0
 	return mi
