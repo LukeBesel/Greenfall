@@ -10,7 +10,7 @@ Five painted signs lie in a row along a haul road, by the old depot where there 
 - Any order. No timer, nothing can go wrong, no step of the card needs it.
 - When all five stand, WREN understands that the joke is directions: "Look behind the fourth sign."
 - There is a tap there. Lumi opens it, the basin fills, and grass, reeds, flowers and a palm come up round it. That stays, and the lantern beside it burns at dusk.
-- It pays once: 500 cubes times the trade multiplier, as much as five scrap beetles. After that the tap only splashes.
+- It pays once: 500 glass (Ochre's money) times the trade multiplier, as much as five scrap beetles. After that the tap only splashes.
 
 It is none of the parked Ochre jobs (clean marks, road surprises, machine reactions, odd finds, base wakes, treasures, visions, evening parties), and there is no digging.
 
