@@ -382,6 +382,7 @@ func _build_basics(p: VBoxContainer) -> void:
 		Audio.apply_volumes())
 	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.music_volume = v
+		Settings.songs_volume = v  # here Music is all of it, the title's song too; the Sound page has a slider for each
 		Audio.apply_volumes())
 	_mix_sliders(p, false)  # [v10snd] owner: reward sounds too loud, too much wind and birds: "add setting"
 	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality)
@@ -486,7 +487,7 @@ func _build_audio(p: VBoxContainer) -> void:
 		Audio.apply_volumes(), tr("Everything you hear."))
 	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.music_volume = v
-		Audio.apply_volumes(), tr("The songs while you play and in films."))
+		Audio.apply_volumes())
 	_mix_sliders(p, true)
 	_slider(p, tr("Interface"), Settings.ui_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # [v6sound]
 		Settings.ui_volume = v

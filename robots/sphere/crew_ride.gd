@@ -108,6 +108,18 @@ static func options(sites: Node, from_i: int, to_i: int, automatic: bool = false
 ## Compare the remaining work per worker after the move. Only the winning
 ## worker moves, so the next dispatch sees the new crew and any new claims.
 static func redeploy(sites: Node) -> Dictionary:
+	var ride := next_ride(sites)
+	if ride.is_empty():
+		return {}
+	var worker: Dictionary = ride.unit
+	var sm := sites.get("sm") as SiteManager
+	_fleet(sites).crew.transfer(worker, int(sm.sites[int(ride.to)].cell))
+	return {"from": ride.from, "site": ride.to, "type": worker.type, "name": worker.name,
+		"slot": worker.slot, "hub": worker.hub}
+
+
+## Who would ride next, and where to: {unit, from, to}, or {} when nobody is spare. Moves nobody.
+static func next_ride(sites: Node) -> Dictionary:
 	var sm := sites.get("sm") as SiteManager if sites else null
 	# [planet-features] "crew_shuttle": on every planet unless its data switches it off.
 	if not sm or not BotFabricator.feature(sm.planet_id, "crew_shuttle"):
@@ -156,9 +168,7 @@ static func redeploy(sites: Node) -> Dictionary:
 					destination = to_i
 	if worker.is_empty():
 		return {}
-	crew.transfer(worker, int(sm.sites[destination].cell))
-	return {"from": origin, "site": destination, "type": worker.type, "name": worker.name,
-		"slot": worker.slot, "hub": worker.hub}
+	return {"unit": worker, "from": origin, "to": destination}
 
 
 ## [last-tenth] Near the end of a planet (data/robots.json "move_on") nobody has to sort out crews by
