@@ -122,6 +122,7 @@ Longest goals on the card for the goal follower: Clean the west bank 25.3, Clean
 Clean to 13% 8.2, Fly to the next base 7.9, Clean the east bank 5.7, Walk to Garden Row 5.3.
 Nothing was bought or opened from 42.6 to 56.6. With the cheaper, earlier Depot (`127b7a467`, one
 run from minute 15) that gap is 43.2 to 51.3.
+
 ## No quiet stretch over six minutes · 22 December 2026
 
 Run `python3 tools/verdance_pace.py --gaps` (Python 3.10 or newer). It lists every wait over 6 minutes between two new things, from the first robot to the drive, for seven play styles. Add `--trace` for each full ledger, and `--data FOLDER` to read another data folder and compare prices.
@@ -161,6 +162,7 @@ Still long: a player who never browses waits 14.5 minutes between Mk II cleaners
 What changed: 15 more Parts from the Bot Bay and 35 from three early goals, the Haul Bug guided after 5 clean hexes, 50 blocks on the west bank in steps of 5, and dearer crew upgrades (see BALANCE.md). The after column has two legs before 10% and one from that save. Luck matters: with few Parts finds the Haul Bug came at 20.5 in a trial with a goal of 6 hexes.
 
 Still long: 41 to 54 has no purchase. It holds the bridge repair, the east bank and the walk to Garden Row. The pace model now uses the live block count. It used 1% of the bank (16 blocks) before, so the older tables (now in the archive) have the bridge too early.
+
 ## Five-world campaign
 
 Verdance opens its next route at 15% clean. Each later world's own share is `leave.pct` in `data/planets/<id>/homeward.json` (table at the top). Each exit beat grants its contribution once. Fully restored worlds also count on older profiles. Arrival supplies below are the configured starting allocations for a new world, in local money and Parts.

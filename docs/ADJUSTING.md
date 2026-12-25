@@ -1,6 +1,52 @@
 # Adjusting the game
 
-Where to change things without reading the code. One section per area.
+Where to change things without reading the code. One section per area. New here? Begin with the three small changes.
+
+## Three small changes to start with
+
+Every number is in a text file under `data/`. Open it in any text editor, change the value, save, and start the game again. `_doc` keys
+explain the file; the game ignores them. Keep the commas and quotes as they are. New prices and speeds also hold in old saves.
+
+### A price
+
+1. Find the thing: a **robot** in `data/robots.json` (`cost` in Cubes, `parts`), a **workbench upgrade** in `data/upgrades.json` (`base_cost`,
+   `growth` per level, sometimes `first_cost` for level 1 alone), a **yard machine** in `data/camp.json` (`builds.<id>.cost`), the **Bot Bay, Research
+   Desk and Request Board** in `data/workbench.json` (`tiers[].cost`), a **base level** in `data/hub.json` (`levels[].cost`), a **rocket** in
+   `data/rockets.json`, the **Bot Fabricator** in `data/fabricator.json`. Later planets may replace a value in `data/planets/<id>/`.
+2. Change the number. Example: the Haul Bug from 400 to 420 Cubes is `"cost": 420` in the entry with `"id": "haulbug"`.
+3. Run `test_v6pace`, `test_opening_pace` and `test_crew_v6` (command below).
+
+The price on screen can be higher: each further robot of a kind costs 1.35 times as many Cubes and 1.2 times as many Parts (`cost_growth`, `parts_growth`).
+
+### A robot
+
+1. In `data/robots.json`, find its entry in `types` by `id`. `stats` are the values of a new Mk I: `speed` in metres a second, `scoop_rate` how
+   fast it picks up, `capacity` how much trash it holds, `carry` how many bales a Haul Bug takes.
+2. Change one. Example: Scoopie from 1.6 to 1.7 m/s is `"speed": 1.7`. `upgrades` below it are what the player can buy for it, `tiers` at the
+   end of the file is what Mk II, III and IV multiply (1.5, 2.4, 4).
+3. Run `test_crew_v6`, `test_robot_levels` and `test_bot_fabricator`.
+
+On screen no robot rolls faster than 3.4 m/s and no Haul Bug faster than 6 (`CALM_TOP_OTHER` in `robots/kinds/sphere_robot_kinds.gd`); a faster hauler
+carries more instead. A whole **new kind** of robot needs a body and code as well: [ROBOTS_LATER_PLANETS.md](ROBOTS_LATER_PLANETS.md), "Rules in code".
+
+### A goal
+
+1. Verdance: `goals` in `data/goals.json`. Another planet: `goals` in `data/planets/<id>/route.json`. The card asks for them in this order.
+2. Add a line where it belongs. Example, after `pet_cat`:
+   `{"id": "pet_cats_5", "text": "Pet 5 stray cats", "type": "stat", "key": "cats_petted", "target": 5, "reward": {"cubes": 400}},`
+   - `id`: new, and never used before. Saves remember finished goals by it, so never rename one either.
+   - `type` and `key`: what is counted. `_doc` at the top of `data/goals.json` lists the types. The easiest is a `key` another goal already uses.
+     A new `stat` also needs a line in `SOURCES` in `tools/goal_audit.gd` that says what raises it.
+   - `target`: must be reachable. A robot goal at most 11, the room for one crew at base level 5.
+   - `reward`: `cubes`, `parts` or both.
+3. Give it a reason, the small line under it: `goal_reasons` in `data/story_reasons.json`, by the goal's id (`by_id`) or by what it counts
+   (`by_type`, for example `stat:cats_petted`). If the same kind of goal has one already, you are done.
+4. Run `test_goal_audit`, `test_story_reasons`, `test_missions` and `test_l10n`. New text also has to be translated: [LOCALIZATION.md](LOCALIZATION.md).
+
+### Check it
+
+One test file: `godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_goal_audit.gd -gexit`. If a test fails because it holds the
+old number on purpose, change it there in the same commit. A price or goal that moves the first hours: see [PACING.md](PACING.md), "After changing a price or a step".
 
 ## The Museum
 
