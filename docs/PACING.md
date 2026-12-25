@@ -1,5 +1,18 @@
 # Pacing sheet · 13 December 2026
 
+## Rime from its landing, 25 December 2026
+
+A test player from an earned landing with 12,700 Ice. Bases and trips already take turns: the walk after the old tracks after base 4, the light between 7 and 8, the skating lake after 9, the hall after 10. Prices were 6 to 90% of the wallet up to base 10. Only base 11 is small change: 400,000 of 49 million Ice, 1%, because the crew earns through the 25 minutes of the hall. Left as it is: `tests/test_rime_pace.gd` holds all prices to one curve, and a dearer base 11 would need a run of its own first.
+
+| Base | Reached at minute | In the wallet | Price |
+|---|---:|---:|---:|
+| 3 | 22 | 10,600 | 3,600 |
+| 5 | 44 | 20,600 | 12,000 |
+| 7 | 75 | 620,000 | 38,000 |
+| 9 | 101 | 143,000 | 120,000 |
+| 10 | 115 | 26,000, enough by minute 117 | 220,000 |
+| 11 | 142 | 49 million | 400,000 |
+
 ## Tidewell from base 6 to base 12, 25 December 2026
 
 Bases 6 to 9 followed each other without a trip between them, and from base 10 on the prices were small change. Now the mail goes out in four parts between bases 6 and 10, and the whale's song, the mangroves and the lost ferry each stand between two bases. The left column is the third Mac's old play from its own landing, the right one a test player here from minute 41. They are two runs with two wallets.

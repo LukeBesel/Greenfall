@@ -306,7 +306,7 @@ func _sweep() -> void:
 			if line[i].distance_to(base().global_position) > 25.0:
 				make_room(line[i], 5.0 if i > line.size() - 10 else 3.4)
 				await get_tree().process_frame
-				if not is_inside_tree():
+				if not is_inside_tree() or base() == null:  # Lumi flew on meanwhile
 					return
 
 
