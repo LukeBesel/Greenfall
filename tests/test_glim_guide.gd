@@ -2113,7 +2113,6 @@ class FirstFleet extends SphereFleet:
 func _place_first_crew_bale(real_player := false) -> JunkCube:
 	Glim.set_found()
 	GameState.flags["glim_guide"] = {"hello": true, "scan": true}
-	GameState.flags["signal_explained"] = true
 	var p: Patch = Patch.new() if real_player else RadioListener.new()
 	p.world = world
 	p.process_mode = Node.PROCESS_MODE_DISABLED

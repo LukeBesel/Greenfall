@@ -5510,7 +5510,7 @@ msgstr "マイルストーン：きれいなヘックス%d個！"
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:690 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:690 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
@@ -8469,7 +8469,7 @@ msgstr "%sは苗に鼻歌を聞かせている。引退生活が似合う。"
 msgid "%s points proudly at a new bud."
 msgstr "%sは新しいつぼみを得意げに指さす。"
 
-#: systems/extras/radio.gd:238 tools/orbit_roundtrip.gd:591
+#: systems/extras/radio.gd:238 tools/orbit_roundtrip.gd:590
 msgid "E   Play the CD in the radio"
 msgstr "E   ラジオに入っているCDをかける"
 

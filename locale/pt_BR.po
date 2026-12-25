@@ -5519,7 +5519,7 @@ msgstr "Marco: %d hexágonos limpos!"
 msgid "E   Open the workbench"
 msgstr "E   Abrir a bancada"
 
-#: scenes/slice_orbit.gd:690 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:567
+#: scenes/slice_orbit.gd:690 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
 msgid "E   Fix the workbench"
 msgstr "E   Consertar a bancada"
 
@@ -8495,7 +8495,7 @@ msgstr "%s cantarola para as mudas. A aposentadoria combina com ele."
 msgid "%s points proudly at a new bud."
 msgstr "%s aponta orgulhoso para um botão novo."
 
-#: systems/extras/radio.gd:238 tools/orbit_roundtrip.gd:591
+#: systems/extras/radio.gd:238 tools/orbit_roundtrip.gd:590
 msgid "E   Play the CD in the radio"
 msgstr "E   Tocar o CD do rádio"
 

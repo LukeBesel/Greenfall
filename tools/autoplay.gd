@@ -869,8 +869,6 @@ func _pace_bought(id: String, lv: int) -> void:
 			_mark("lift_%d_s" % lv)
 			_skip_hex.clear()  # heavy pieces are fair game now
 			_ignore_piece.clear()
-		"signal_finder":
-			_mark("signal_finder_s")
 		"hover_jets":  # [v4bots]
 			_mark("hover_jets_s")
 		"auto_compactor":
@@ -2694,7 +2692,7 @@ func _goal_research() -> String:
 
 
 const CLEANING_UPGRADES: Array[String] = ["compartment_size", "scoop_width", "carry_stack", "compactor_pressure", "scoop_speed",
-	"auto_compactor", "magnet_arm", "detector_range", "belt_speed", "baler_speed", "recycler_yield", "laser_reach", "multi_lock"]
+	"auto_compactor", "magnet_arm", "belt_speed", "baler_speed", "recycler_yield", "laser_reach", "multi_lock"]
 
 
 func _useful_upgrade(id: String) -> bool:
