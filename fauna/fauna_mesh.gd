@@ -154,6 +154,39 @@ func cone(a: Vector3, b: Vector3, r: float, col: Color, tint: float = 1.0, sides
 	add(cyl, Transform3D(Basis(x, y, z * flat), (a + b) * 0.5), col, tint, gloss)
 
 
+## A long body out of rings that stand across Z, front to back: [centre, half width, half height] each.
+## paint(ring, up, side) -> Color: up and side run -1..1 round the ring; its alpha is the coat mask. Markings
+## need no pieces of their own this way: they lie in the skin.
+func loft(rings: Array, segs: int, paint: Callable) -> void:
+	var base: int = _v.size()
+	for i: int in rings.size():
+		var c: Vector3 = rings[i][0]
+		var w: float = rings[i][1]
+		var h: float = rings[i][2]
+		var fore: Array = rings[maxi(i - 1, 0)]
+		var aft: Array = rings[mini(i + 1, rings.size() - 1)]
+		var len_z: float = maxf((aft[0] as Vector3).z - (fore[0] as Vector3).z, 0.0001)
+		var slim: float = (float(fore[1]) + float(fore[2]) - float(aft[1]) - float(aft[2])) * 0.5 / len_z  # it tapers toward the back
+		for j: int in segs:
+			var side: float = cos(TAU * j / segs)
+			var up: float = sin(TAU * j / segs)
+			var p: Vector3 = c + Vector3(side * w, up * h, 0.0)
+			var n: Vector2 = Vector2(side / maxf(w, 0.0005), up / maxf(h, 0.0005)).normalized()
+			var col: Color = paint.call(i, up, side)
+			var m: float = 1.0 + vary * _mottle(p)
+			_v.append(p)
+			_n.append(Vector3(n.x, n.y, slim).normalized())
+			_c.append(Color(col.r * m, col.g * m, col.b * m, 1.0))
+			_uv.append(Vector2(col.a, 0.0))
+			_cu.append_array([pivot.x, pivot.y, pivot.z, float(part)])
+			_cu2.append_array([pivot2.x, pivot2.y, pivot2.z, 0.0])
+			if i > 0:
+				var next: int = (j + 1) % segs
+				var a: int = base + (i - 1) * segs
+				var b: int = base + i * segs
+				_i.append_array([a + j, b + j, a + next, b + j, b + next, a + next])
+
+
 func commit() -> ArrayMesh:
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)

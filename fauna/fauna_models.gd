@@ -40,11 +40,17 @@ static func own_ids(planet: String) -> Array:
 	return (load(OWN % planet) as GDScript).get_script_constant_map()["IDS"] if ResourceLoader.exists(OWN % planet) else []
 
 
+## Models of a planet's own that are light enough to build while it loads (LATE in fauna/models/<planet>.gd):
+## not in its made-ahead file.
+static func late_ids(planet: String) -> Array:
+	return (load(OWN % planet) as GDScript).get_script_constant_map().get("LATE", []) if ResourceLoader.exists(OWN % planet) else []
+
+
 static func _owner_of(id: String) -> String:
 	if _own.is_empty():
 		_own["-"] = ""
 		for pid: String in PlanetCfg.ids(true):
-			for one: String in own_ids(pid):
+			for one: String in own_ids(pid) + late_ids(pid):
 				_own[one] = pid
 	return str(_own.get(id, ""))
 
@@ -74,7 +80,7 @@ static func prewarm() -> void:
 	if ResourceLoader.exists(OWN_BAKED % pid):
 		var own: Resource = await BuildBudget.fetch(OWN_BAKED % pid)
 		_take(own if own else load(OWN_BAKED % pid))
-	for id: String in IDS + own_ids(pid):
+	for id: String in IDS + own_ids(pid) + late_ids(pid):
 		mesh(id)
 		await BuildBudget.check("fauna model")
 

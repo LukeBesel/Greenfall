@@ -1104,6 +1104,7 @@ func _spawn(key: String, e: Dictionary) -> bool:
 	a.like = str(d.get("like", sid))
 	a.life = d.get("life", {})
 	a.voice = str(d.get("voice", ""))
+	a.wears = FaunaRules.look_model(sid, PlanetCfg.current_or() if _globe else "")
 	a.act_t = _rng.randf_range(2.0, 9.0)
 	a.key = key
 	a.hex = int(e["hex"])
@@ -3102,7 +3103,7 @@ func _batch(model: String) -> MultiMeshInstance3D:
 	if is_rigged(mm.mesh):
 		var mat := ShaderMaterial.new()
 		mat.shader = preload("res://art/shaders/fauna.gdshader")
-		var sid: String = model.trim_suffix("_fly").trim_suffix("_sit").trim_suffix("_curl").trim_suffix("_stag").trim_suffix("_tuck")  # [wildlife] _tuck
+		var sid: String = model.trim_suffix("_fly").trim_suffix("_sit").trim_suffix("_curl").trim_suffix("_stag").trim_suffix("_tuck").trim_suffix("_marked")  # [wildlife] _tuck
 		var coats: Array = FaunaRules.def(sid).get("coats", ["#ffffff"])
 		var pal := PackedVector3Array()
 		for k: int in 8:
@@ -3120,7 +3121,7 @@ func _batch(model: String) -> MultiMeshInstance3D:
 			mat.set_shader_parameter("fur_rim", 0.12)
 			mat.set_shader_parameter("roughness_base", 0.72 if sid == "frog" else 0.5)  # [a6] damp skin, not plastic
 		mi.material_override = mat
-	if model in ["bee", "frog", "lizard", "sparrow", "songbird", "skipper", "driftbell"]:  # [fauna2] fish shadow on the lakebed; [wildlife] skipper, driftbell
+	if model in ["bee", "frog", "lizard", "lizard_marked", "sparrow", "songbird", "skipper", "driftbell"]:  # [fauna2] fish shadow on the lakebed; [wildlife] skipper, driftbell
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 	_batches[model] = mi

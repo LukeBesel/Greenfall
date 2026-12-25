@@ -898,6 +898,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		pool.position = c + Vector3(0, 0.08, -1.0)
 		pool.material_override = AnvilSites.lava_material(heat)
 		pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		pool.set_meta("round", true)
 		pool.add_to_group("anvil_hot")  # animals keep off it
 		root.add_child(pool))
 	# The tipping rail: a trestle from the east up onto the top terrace, pot cars at its end, one

@@ -28,8 +28,8 @@ func test_they_come_back_in_steps() -> void:
 	var was: float = FaunaRules.planet_clean
 	FaunaRules.planet_clean = 0.05
 	assert_eq(_came(1, 0.3, false), ["jackdaw"], "just clean, by day")
-	assert_eq(_came(1, 0.3, true), [], "just clean, by night")
-	assert_eq(_came(3, 0.45, true), ["lantern_moth", "works_bat"], "grass, by night")
+	assert_eq(_came(1, 0.3, true), ["jackdaw", "lantern_moth"], "just clean, by night")
+	assert_eq(_came(3, 0.45, true), ["jackdaw", "lantern_moth", "works_bat"], "grass, by night")
 	assert_eq(_came(3, 0.65, false), ["jackdaw", "anvil_hare", "kestrel"], "grass, by day")
 	assert_does_not_have(_came(5, 1.0, false), "anvil_goat", "the goats wait for the planet")
 	FaunaRules.planet_clean = 0.3
@@ -42,6 +42,59 @@ func test_nowhere_else() -> void:
 	for pid: String in ["verdance", "tidewell", "rime", "ochre"]:
 		for id: String in NEW:
 			assert_false(FaunaRules.in_region(FaunaRules.def(id), FaunaRules.planet_regions(pid, 0)), "%s on %s" % [id, pid])
+
+
+# --- The lizard's markings ---------------------------------------------------------------------------
+
+func test_the_lizard_wears_rust_and_slag() -> void:
+	var id: String = FaunaRules.look_model("lizard", "anvil")
+	assert_eq(id, "lizard_marked")
+	assert_eq(FaunaRules.look_model("lizard", "ochre"), "", "on Ochre it keeps its sand colours")
+	assert_true(FaunaModels.has(id))
+	var m: Mesh = FaunaModels.mesh(id)
+	assert_true(Fauna.is_rigged(m), "it moves like the plain one")
+	var plain: AABB = FaunaModels.mesh("lizard").get_aabb()
+	assert_lt((m.get_aabb().size - plain.size).length(), 0.03, "and is as big")
+	var arr: Array = m.surface_get_arrays(0)
+	var dark: int = 0
+	var rust: int = 0
+	var pale: int = 0
+	for c: Color in arr[Mesh.ARRAY_COLOR]:
+		if c.v < 0.25:
+			dark += 1
+		elif c.r > 0.6 and c.g < 0.5 * c.r:
+			rust += 1
+		elif c.v > 0.8:
+			pale += 1
+	var all: float = (arr[Mesh.ARRAY_COLOR] as PackedColorArray).size()
+	assert_gt(dark / all, 0.15, "slag")
+	assert_gt(rust / all, 0.1, "rust")
+	assert_gt(pale / all, 0.05, "a pale belly")
+	assert_eq(_inside_out(m), 0, "no triangle shows its back")
+
+
+## Triangles whose front looks into the body (the renderer leaves those out).
+func _inside_out(m: Mesh) -> int:
+	var arr: Array = m.surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var n: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var out: int = 0
+	for i: int in range(0, ix.size(), 3):
+		var front: Vector3 = (v[ix[i + 2]] - v[ix[i]]).cross(v[ix[i + 1]] - v[ix[i]])  # clockwise is the front
+		if front.length() > 1e-9 and front.normalized().dot((n[ix[i]] + n[ix[i + 1]] + n[ix[i + 2]]).normalized()) < -0.05:
+			out += 1
+	return out
+
+
+func test_a_marked_lizard_is_drawn() -> void:
+	var fa := _fauna()
+	var a: Fauna.Animal = _animal(fa, "lizard", Vector3(12, 0, 12))
+	a.wears = FaunaRules.look_model("lizard", "anvil")
+	a.fresh = true
+	fa._draw_all()
+	assert_eq(int(fa._counts.get("lizard_marked", 0)), 1)
+	assert_eq(int(fa._counts.get("lizard", 0)), 0)
 
 
 # --- A small flat field of clean ground with one of Anvil's bases on it -----------------------------
@@ -223,6 +276,24 @@ func test_nothing_on_legs_stands_on_the_lava() -> void:
 		assert_eq(r["on"], {}, "%s: nobody on the lava" % one[0])
 
 
+## The hot ground is worked out from what the builders leave on their nodes (reading a mesh back from the
+## graphics card stops the picture): it has to cover the slag as it is drawn.
+func test_all_of_the_slag_is_kept_free() -> void:
+	for one: Array in [["lava_forge", 1], ["slag_quarry", 1], ["blackglass_cut", 3]]:
+		var fa := _fauna()
+		var root: Node3D = _site(fa, one[0], one[1])
+		for n: Node in get_tree().get_nodes_in_group("anvil_hot"):
+			assert_true(n.has_meta("line") or n.has_meta("round"), "%s: %s says where it is" % [one[0], n.name])
+		var space := FaunaSpace.new()
+		AnvilFauna.add_hot(fa, space)
+		var open: int = 0
+		for c: Vector2i in _hot_ground():
+			if not space.blocked(Vector3(c.x + 0.5, 0, c.y + 0.5) * HOT_C, 0.02):
+				open += 1
+		assert_eq(open, 0, "%s: pieces of %.2f m of open slag" % [one[0], HOT_C])
+		root.free()
+
+
 func test_without_the_rule_they_would() -> void:
 	var r: Dictionary = _beside_the_lava("lava_forge", 1, false)
 	assert_gt((r["on"] as Dictionary).size(), 0, "the check above does see an animal on lava: %s" % r)
@@ -377,6 +448,82 @@ func test_the_jackdaws_tumble_and_come_down_again() -> void:
 		assert_ne(a.act, "tumble")
 		assert_false(a.state in [Fauna.St.FLY, Fauna.St.SOAR], "down again: %s" % Fauna.St.keys()[a.state])
 		assert_eq(a.pitch, 0.0, "and the right way up")
+
+
+func test_a_kestrel_whose_post_is_gone_stays_in_the_air() -> void:
+	var fa := _fauna()
+	fa._lumi_pos = Vector3(0, 0, 10)
+	var a: Fauna.Animal = _come(fa, "kestrel", 2)
+	assert_not_null(a)
+	if a == null:
+		return
+	fa._ensure_space()
+	var post := Vector3(a.home.x, 6.0, a.home.z)
+	a.act = "perch"
+	a.act_t = 99.0
+	a.perch = true
+	a.state = Fauna.St.PERCH
+	a.pos = post
+	a.target = post
+	var old := FaunaSpace.new()
+	old.perches.append(post)
+	fa._leave_lost_perches(old)  # the street was repaired
+	_run(fa, 25.0, func() -> void:
+		if a.pos.y < 2.5 and not a.perch:
+			fail_test("%s at %.1f m up" % [a.act, a.pos.y]))
+	assert_true(a.act in ["glide", "hover", "perch"], "it hunts on: %s" % a.act)
+
+
+func test_jackdaws_sleep_up_high() -> void:
+	var fa := _fauna()
+	_site(fa, "foundry_yard", 3)
+	fa._ensure_space()
+	for h: int in fa.world.field.hex_count():  # a girder over every bit of ground
+		for k: int in 3:
+			fa.space.perches.append(fa._hex_c(h) + Vector3(k - 1, 5.0, 0))
+	fa._night = 1.0
+	var a: Fauna.Animal = _come(fa, "jackdaw", 4)
+	assert_not_null(a, "they are there at night too")
+	if a == null:
+		return
+	assert_true(a.perch, "up on a perch")
+	assert_gt(a.pos.y, 2.0)
+	assert_eq(a.act, "sleep")
+	_run(fa, 5.0)
+	assert_eq(a.act, "sleep", "and stay there")
+	fa._night = 0.0
+	_run(fa, 40.0)
+	assert_ne(a.act, "sleep", "up in the morning")
+
+
+# --- Room to sleep ----------------------------------------------------------------------------------
+
+## How near two lying animals come, less what their bodies take up (metres; below 0: one lies in the other).
+func _between(a: Fauna.Animal, b: Fauna.Animal, half: float, wide: float) -> float:
+	var ends: Array = []
+	for o: Fauna.Animal in [a, b]:
+		var nose := Vector2(-sin(o.yaw), -cos(o.yaw)) * (half - wide) * o.size
+		ends.append(Vector2(o.pos.x, o.pos.z) + nose)
+		ends.append(Vector2(o.pos.x, o.pos.z) - nose)
+	var near: PackedVector2Array = Geometry2D.get_closest_points_between_segments(ends[0], ends[1], ends[2], ends[3])
+	return near[0].distance_to(near[1]) - wide * (a.size + b.size)
+
+
+func test_sleeping_animals_have_room_between_them() -> void:
+	# [species, how many, night, half its length, half its width] as built (art/models/fauna)
+	for one: Array in [["anvil_goat", 5, 1.0, 0.53, 0.16], ["anvil_hare", 6, 0.0, 0.25, 0.1]]:
+		var fa := _fauna()
+		fa._night = one[2]
+		var h: int = fa.world.field.hex_at(Vector3(14, 0, 14))
+		for k: int in int(one[1]):
+			assert_true(fa._spawn("%s|%d|%d" % [one[0], h, k], {"sp": one[0], "hex": h, "n": one[1]}), "%s %d" % [one[0], k])
+		_run(fa, 90.0)
+		for a: Fauna.Animal in fa.animals:
+			assert_eq(a.act, "sleep", a.key)
+			for b: Fauna.Animal in fa.animals:
+				if a.key < b.key:
+					assert_gt(_between(a, b, one[3], one[4]), 0.02, "room between %s and %s" % [a.key, b.key])
+		fa.world.free()
 
 
 # --- Goats ------------------------------------------------------------------------------------------
