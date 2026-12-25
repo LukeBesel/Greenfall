@@ -8,13 +8,13 @@ extends RefCounted
 
 const Acts: GDScript = preload("res://planet/planets/ochre/fun/ochre_fun_finds_acts.gd")
 const WOOD: String = "paint:#7a5b3c"
-const PAPER: String = "paint:#ece3cc"
+const PAPER: String = "paint:#cfc6b0"  # paler than this glows in the light of two suns
 const INK: String = "paint:#2a2622"
 const RED: String = "paint:#b3362a"
 const TEAL: String = "paint:#2f7f7c"
 const YELLOW: String = "paint:#e0a526"
 const STEEL: String = "paint:#8b8d8a"
-const WHITE: String = "paint:#eeeae0"
+const WHITE: String = "paint:#cfcbc1"
 const ROCK: String = "paint:#a56a48"
 
 ## Letters as strokes in a box one wide and one high (only what the models need).
@@ -98,7 +98,19 @@ static func _mesh(seed_v: int, make: Callable) -> MeshInstance3D:
 		for i: int in cols.size():
 			cols[i].r *= 0.5
 		b.surf[key][KitMesh.ARR_C] = cols
+		b.surf[key][KitMesh.ARR_C + 3] = _as_seen(b.surf[key][KitMesh.ARR_C + 3])
 	return KitMesh.instance(b, "repaired", false)
+
+
+## The kit takes a paint's colour for light, not for what is seen on screen: a red glove came out pink and
+## a white mug glowed in the sun. The buildings are matched to that by eye; these are written as seen.
+static func _as_seen(paint: PackedFloat32Array) -> PackedFloat32Array:
+	for i: int in range(0, paint.size(), 4):
+		var c := Color(paint[i], paint[i + 1], paint[i + 2]).srgb_to_linear()
+		paint[i] = c.r
+		paint[i + 1] = c.g
+		paint[i + 2] = c.b
+	return paint
 
 
 static func X(pos: Vector3, rot: Vector3 = Vector3.ZERO) -> Transform3D:
