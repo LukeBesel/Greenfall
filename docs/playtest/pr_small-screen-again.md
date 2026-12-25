@@ -15,7 +15,7 @@ The old branch asked in `autoload/FirstPicture.gd`, before the first picture was
 
 ## How it was tested
 
-RESULTS
+**Not run yet**: the tests wait in the queue of this laptop.
 
 The old branch was measured on 24 December in the drawn game, with a window of 1900x1120 standing in for the small screen: maximized at the start and after the full screen. That was with the call in `FirstPicture.gd`, not with this one.
 
