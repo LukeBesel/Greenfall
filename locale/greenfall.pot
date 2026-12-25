@@ -6193,7 +6193,7 @@ msgstr ""
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr ""
 
-#: story/objectives.gd:1782 systems/camp/bot_bay.gd:345 ui/bench_bots.gd:369
+#: story/objectives.gd:1782 systems/camp/bot_bay.gd:349 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr ""
 
@@ -8127,7 +8127,7 @@ msgstr ""
 msgid "Your map pin stays put."
 msgstr ""
 
-#: systems/camp/bot_bay.gd:133 ui/hud.gd:978
+#: systems/camp/bot_bay.gd:137 ui/hud.gd:978
 msgid "E   open the Bot Bay"
 msgstr ""
 

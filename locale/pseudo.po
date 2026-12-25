@@ -6422,7 +6422,7 @@ msgstr "[%s ļéƒţ ~]"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "[Ķééþ çļéàñîñĝ. Çômé bàçķ ŵĥéñ ýôûŕ ŕôbôţ îš ŕéàðý. ~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1782 systems/camp/bot_bay.gd:345 ui/bench_bots.gd:369
+#: story/objectives.gd:1782 systems/camp/bot_bay.gd:349 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "[Ŕéļéàšé %s ~]"
 
@@ -8356,7 +8356,7 @@ msgstr "[Fôļļôŵ Ĵûñô’š þîñ àñð çļéàñ ţĥé ĥéx. ~~~~~~
 msgid "Your map pin stays put."
 msgstr "[Ýôûŕ màþ þîñ šţàýš þûţ. ~~~~~]"
 
-#: systems/camp/bot_bay.gd:133 ui/hud.gd:978
+#: systems/camp/bot_bay.gd:137 ui/hud.gd:978
 msgid "E   open the Bot Bay"
 msgstr "E   [ôþéñ ţĥé Bôţ Bàý ~~~]"
 

@@ -6416,7 +6416,7 @@ msgstr "剩余 %s"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "继续清理吧。机器人造好后再回来。"
 
-#: story/objectives.gd:1782 systems/camp/bot_bay.gd:345 ui/bench_bots.gd:369
+#: story/objectives.gd:1782 systems/camp/bot_bay.gd:349 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "放出 %s"
 
@@ -8333,7 +8333,7 @@ msgstr "跟着 Juno 的标记走，把那个六角格清理干净。"
 msgid "Your map pin stays put."
 msgstr "你的地图路标不会移动。"
 
-#: systems/camp/bot_bay.gd:133 ui/hud.gd:978
+#: systems/camp/bot_bay.gd:137 ui/hud.gd:978
 msgid "E   open the Bot Bay"
 msgstr "E   打开机器人舱"
 

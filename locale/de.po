@@ -6425,7 +6425,7 @@ msgstr "noch %s"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "Räum weiter auf. Komm zurück, wenn dein Roboter fertig ist."
 
-#: story/objectives.gd:1782 systems/camp/bot_bay.gd:345 ui/bench_bots.gd:369
+#: story/objectives.gd:1782 systems/camp/bot_bay.gd:349 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "%s losschicken"
 
@@ -8359,7 +8359,7 @@ msgstr "Folge Junos Markierung und räum das Hexfeld."
 msgid "Your map pin stays put."
 msgstr "Deine Kartenmarkierung bleibt erhalten."
 
-#: systems/camp/bot_bay.gd:133 ui/hud.gd:978
+#: systems/camp/bot_bay.gd:137 ui/hud.gd:978
 msgid "E   open the Bot Bay"
 msgstr "E   Bot-Bucht öffnen"
 
