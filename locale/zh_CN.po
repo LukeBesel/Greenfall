@@ -4120,123 +4120,123 @@ msgstr "底座上刻着：露丝，盐田灯。请让它亮着。"
 msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
 msgstr "露丝的提灯回家了，也点亮了。在海上就能看见。"
 
-#: planet/races/race_hud.gd:114
+#: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
 msgstr "门 %d / %d"
 
-#: planet/races/race_hud.gd:114
+#: planet/races/race_hud.gd:127
 msgid "To the finish"
 msgstr "冲向终点"
 
-#: planet/races/race_hud.gd:115
+#: planet/races/race_hud.gd:128
 msgid "%.1f s ahead of %s"
 msgstr "领先 %.1f 秒（%s）"
 
-#: planet/races/race_hud.gd:115
+#: planet/races/race_hud.gd:128
 msgid "%.1f s behind %s"
 msgstr "落后 %.1f 秒（%s）"
 
-#: planet/races/race_hud.gd:121
+#: planet/races/race_hud.gd:134
 msgid "Flags %d / %d"
 msgstr "旗子 %d / %d"
 
-#: planet/races/races.gd:252
+#: planet/races/races.gd:261
 msgid "The course is still under trash. Hexes to clean: %d"
 msgstr "赛道还埋在垃圾下。待清理的格子：%d"
 
-#: planet/races/races.gd:254
+#: planet/races/races.gd:263
 msgid "Come with the mail boat to race here"
 msgstr "开邮船来这里参加比赛"
 
-#: planet/races/races.gd:256
+#: planet/races/races.gd:265
 msgid "%s   race against the clock"
 msgstr "%s   计时赛"
 
-#: planet/races/races.gd:257
+#: planet/races/races.gd:266
 msgid "%s   race %s"
 msgstr "%s   与 %s 比赛"
 
-#: planet/races/races.gd:273
+#: planet/races/races.gd:289
 msgid "CD: %s"
 msgstr "CD：%s"
 
-#: planet/races/races.gd:275 planet/races/races.gd:765 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:291 planet/races/races.gd:824 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d 零件"
 
-#: planet/races/races.gd:364
+#: planet/races/races.gd:380
 msgid "Flags in any order"
 msgstr "旗子顺序不限"
 
-#: planet/races/races.gd:364
+#: planet/races/races.gd:380
 msgid "Against %s"
 msgstr "对手：%s"
 
-#: planet/races/races.gd:365
+#: planet/races/races.gd:381
 msgid "Time to beat: %s"
 msgstr "目标时间：%s"
 
-#: planet/races/races.gd:366
+#: planet/races/races.gd:382
 msgid "Your best: %s"
 msgstr "你的最佳：%s"
 
-#: planet/races/races.gd:366
+#: planet/races/races.gd:382
 msgid "To win: %s"
 msgstr "奖品：%s"
 
-#: planet/races/races.gd:437
+#: planet/races/races.gd:460
 msgid "%s sets off %d seconds after you. Stay ahead!"
 msgstr "%s 会在你出发 %d 秒后起步。别被追上！"
 
-#: planet/races/races.gd:439
+#: planet/races/races.gd:462
 msgid "Fetch all flags in any order, then back to the line"
 msgstr "以任意顺序取得所有旗子，然后回到起点线"
 
-#: planet/races/races.gd:476
+#: planet/races/races.gd:518
 msgid "Go!"
 msgstr "出发！"
 
-#: planet/races/races.gd:523
+#: planet/races/races.gd:566
 msgid "Back to the course"
 msgstr "回到赛道"
 
-#: planet/races/races.gd:528
+#: planet/races/races.gd:571
 msgid "Race left"
 msgstr "已退出比赛"
 
-#: planet/races/races.gd:529
+#: planet/races/races.gd:572
 msgid "Come back to the board to try again"
 msgstr "回到告示牌可以再试一次"
 
-#: planet/races/races.gd:605
+#: planet/races/races.gd:654
 msgid "Missed the gate"
 msgstr "错过了门"
 
-#: planet/races/races.gd:654
+#: planet/races/races.gd:705
 msgid "All flags with %.1f s to spare!"
 msgstr "集齐所有旗子，还剩 %.1f 秒！"
 
-#: planet/races/races.gd:656
+#: planet/races/races.gd:707
 msgid "You won! %.1f s ahead of %s"
 msgstr "你赢了！领先 %.1f 秒（%s）"
 
-#: planet/races/races.gd:656
+#: planet/races/races.gd:707
 msgid "%s was %.1f s faster"
 msgstr "%s 快了 %.1f 秒"
 
-#: planet/races/races.gd:657
+#: planet/races/races.gd:708
 msgid "Your best time"
 msgstr "你的最佳成绩"
 
-#: planet/races/races.gd:689
+#: planet/races/races.gd:740
 msgid "The time is up. One more try?"
 msgstr "时间到了。再试一次？"
 
-#: planet/races/races.gd:689
+#: planet/races/races.gd:740
 msgid "%s is home. One more try?"
 msgstr "%s 已到终点。再试一次？"
 
-#: planet/races/races.gd:765
+#: planet/races/races.gd:824
 msgid "You won: %s"
 msgstr "你赢得了：%s"
 
@@ -5581,15 +5581,15 @@ msgstr "没有空闲的机器人能到那里。试试近一点的六角格。"
 msgid "Robots heading there or working: %d"
 msgstr "正在前往或已在工作的机器人：%d 台"
 
-#: robots/sphere/sphere_crew.gd:2527
+#: robots/sphere/sphere_crew.gd:2533
 msgid "%s is free! Back to work."
 msgstr "%s 脱困了！继续工作吧。"
 
-#: robots/sphere/sphere_crew.gd:2549
+#: robots/sphere/sphere_crew.gd:2555
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s陷进沙里了！按 {open_juno}，选择“机器人”，走到“救援”标记处。"
 
-#: robots/sphere/sphere_crew.gd:2549
+#: robots/sphere/sphere_crew.gd:2555
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s陷进泥里了！按 {open_juno}，选择“机器人”，走到“救援”标记处。"
 

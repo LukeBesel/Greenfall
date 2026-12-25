@@ -42,8 +42,29 @@ without upgrades (25 Dec 2026):
 3. Drive it: the same with `--race=ID` (`tools/race_play.gd` lists the switches).
 4. `tests/test_races.gd`, and new texts into `tools/words/new/`.
 
+## How the next gate shows (planet/races/race_guide.gd)
+
+Lucas, 25 Dec 2026: the next checkpoint was hard to see; "beacons in sky or arrows on the ground". Both:
+
+- A green light column stands over the next gate with an arrow under it. It shows through houses, arches, fog and
+  sand, never gets thinner than 3% of its distance, and fades when Lumi is within 30 m.
+- Green arrows lie on the ground (or the water) along the course from Lumi to the gate, paler past it, so the
+  next bend shows too. A slow brighter wave runs forward; reduced motion stops it.
+- In a flag hunt every flag left has a slim column; the full one and the arrows go to the nearest, and stay with it
+  until another flag is clearly nearer. More than 16 m off the course the arrows rest.
+- When the gate is out of the picture, the arrow at the screen's edge points to it.
+- The clock stands at the left under the counters during a race, so nothing covers the light; the result comes back to the middle.
+
+Green belongs to the way alone: boost mats stay cyan. All sizes: `guide` in data/races.json, for each ride.
+
 ## What a race changes around it
 
+- `"weather": "<spell>"` in data/races.json brings a spell of that planet's weather for the race
+  (`PlanetWeather.lend`): in within 7 s, out over 10 s after the finish, then the earlier weather goes on. It is
+  never saved. Sandstorm Run brings `race_storm`, which has weight 0 and so never comes by itself.
+- The finish cloth hangs above the camera (7.6 m on land, 10.2 m at sea). The test driver prints the highest view
+  ("view up to"); it was 5.4 m on land.
+- Base cards wait until the finishing time is gone (`Races.on_screen`).
 - The start line turns to face Lumi's arrival halfway through (`Races.finish_xf`): Stone Arch Run comes home at
   about 100 degrees to the way it sets off.
 - Story lines, hints and rewards wait until it is over (`Subtitles.race_hold`); warnings still come.

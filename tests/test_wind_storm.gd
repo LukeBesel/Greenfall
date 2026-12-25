@@ -114,3 +114,21 @@ func test_juno_says_another_line_each_time_once_he_works() -> void:
 		storm._on_coming("sand_drift")
 		ks.append(GameState.flags["wind_line"])
 	assert_eq(ks, [0, 1, 2, 3, 4, 0])
+
+
+func test_the_race_storm_never_meets_the_planets_own() -> void:
+	for blowing: bool in [false, true]:
+		w.spell = "sand_drift" if blowing else ""
+		w.strength = 1.0 if blowing else 0.0
+		w.coming = "" if blowing else "sand_drift"
+		w.left = 60.0 if blowing else 5.0
+		w.calm = 0.0
+		w.lend("race_storm")
+		assert_eq([w.spell, w.coming], ["race_storm", ""], "its warning goes too")
+		for i: int in 120:
+			w.turn(0.5)
+			assert_false(w.is_storm(), "so nothing pushes")
+		w.lend("")
+		for i: int in 400:
+			w.turn(0.5)
+			assert_false(w.is_storm() or w.coming != "", "calm air after the race")

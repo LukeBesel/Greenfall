@@ -1,4 +1,6 @@
 extends GutTest
+
+const GuideT := preload("res://planet/races/race_guide.gd")
 ## Races beside the story (planet/races/, data/races.json, data/race_courses/).
 
 const Way = preload("res://planet/races/race_way.gd")
@@ -130,3 +132,58 @@ func test_the_boat_earns_nothing_in_a_race() -> void:
 	EventBus.hex_cleaned.emit(0, Vector3.ZERO, BigNum.zero())
 	Research.unpaid_hex = false
 	assert_eq(GameState.get_currency("cubes").to_float(), before)
+
+
+func test_a_race_may_bring_its_own_weather() -> void:
+	for def: Dictionary in Races.all():
+		if def.has("weather"):
+			var ids: Array = PlanetWeather.load_cfg(def["planet"])["spells"].map(func(s: Dictionary) -> String: return s["id"])
+			assert_has(ids, def["weather"], def["id"])
+	var w := PlanetWeather.new()
+	w._spells = {"a": {"id": "a"}, "storm": {"id": "storm"}}
+	w.spell = "a"
+	w.strength = 1.0
+	w.lend("storm")
+	assert_eq(w.spell, "storm")
+	w._turn_lent(PlanetWeather.LENT_IN_S)
+	assert_eq(w.strength, 1.0, "up within seconds")
+	w.lend("")
+	w._turn_lent(PlanetWeather.LENT_OUT_S * 0.5)
+	assert_eq(w.spell, "storm", "it settles, it doesn't vanish")
+	w._turn_lent(PlanetWeather.LENT_OUT_S)
+	assert_eq(w.spell, "a", "and what was in the air goes on")
+	w.free()
+
+
+func test_the_result_counts_as_on_screen() -> void:
+	var world: Node = autofree(Node.new())  # not in the tree: Races must not set itself up
+	assert_false(Races.on_screen(world))
+	var r := Races.new()
+	r.name = "Races"
+	world.add_child(r)
+	r._result_t = 3.0
+	assert_false(Races.running(world))
+	assert_true(Races.on_screen(world), "base cards wait for the finishing time")
+	r._result_t = 0.0
+	assert_false(Races.on_screen(world))
+
+
+## The arrows on the ground: ahead of Lumi, toward the goal, back when a flag lies behind him.
+func test_the_arrows_lead_to_the_goal() -> void:
+	var pts := PackedVector3Array()
+	for i: int in 61:
+		pts.append(Vector3(sin(i * 0.005), cos(i * 0.005), 0.0))
+	var way := Way.new(pts, 1000.0)
+	var g := GuideT.new()
+	add_child_autofree(g)
+	var frame := func(d: Vector3, on: Vector3) -> Transform3D: return Transform3D(SphereMath.basis_from_up_fwd(d, on), d * 1000.0)
+	for ride: String in ["foot", "sled", "boat"]:
+		assert_true(Races.guide_cfg(ride).has_all(["beam_m", "tall_m", "low_m", "tip_m", "arrow_m", "every_m", "clear_m", "ahead_m", "lift_m"]), ride)
+	g.setup(Races.guide_cfg("foot"), frame)
+	g.trail(way, 100.0, 200.0)
+	assert_gt(g._slots.count(-1), 0, "none under his feet")
+	assert_gt(g._slots.filter(func(i: int) -> bool: return i > 0).size(), 8, "a row of arrows on to the gate")
+	g.trail(way, 100.0, 60.0)
+	assert_between(g._slots.filter(func(i: int) -> bool: return i < -1).size(), 3, 7, "and only as far back as the flag he has passed")
+	g.clear_trail()
+	assert_false(g._trail.visible)
