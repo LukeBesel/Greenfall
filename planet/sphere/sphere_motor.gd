@@ -216,11 +216,18 @@ var on_junk: bool = false
 var _junk_t: float = 0.0
 
 
+## [perf] How high the body stood over the planet's own ground when sample_ground last looked. The
+## rest of the same step asks for it up to three times more, from the same spot.
+var _own_alt: float = 0.0
+
+
 ## Ground under the body: [altitude above it, normal].
 func sample_ground(body: CharacterBody3D, u: Vector3) -> Array:
 	var p: Vector3 = body.global_position
 	var alt: float = surface.altitude(p)
-	var n: Vector3 = surface.ground_normal(u)
+	_own_alt = alt
+	var n := Vector3.ZERO
+	var from_ray: bool = false  # [perf] the planet's own normal (three heights) only where the ray's is not used
 	var was_on: bool = on_junk
 	on_junk = false
 	if use_ray and body.is_inside_tree():
@@ -233,10 +240,11 @@ func sample_ground(body: CharacterBody3D, u: Vector3) -> Array:
 				if a2 < alt:
 					alt = a2
 					n = hit["normal"]
+					from_ray = true
 					var co: CollisionObject3D = hit["collider"] as CollisionObject3D
 					# By a hop or a fall only: a low edge that passes under him on foot is no way up.
 					on_junk = co != null and co.collision_layer & PhysLayers.MOUND != 0 and (was_on or _junk_t > 0.0 or vv < -2.0)
-	return [alt, n]
+	return [alt, n if from_ray else surface.ground_normal(u)]
 
 
 func step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool = false, jump: bool = false) -> void:
@@ -312,7 +320,7 @@ func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump
 		_climb_t = maxf(0.0, _climb_t - delta)
 		if _climb_t <= 0.0:
 			_climb = move_toward(_climb, 0.0, delta * 2.0)
-		_under = maxf(0.0, surface.altitude(p0) - altitude)  # what he is over already (a kerb's top)
+		_under = maxf(0.0, _own_alt - altitude)  # what he is over already (a kerb's top)
 		ride = maxf(ride, _climb - _under)
 	# [v11jump] Resting on something the ground ray does not see (a bale, a robot's back): hold that
 	# height while it is still under him, else let go (he drops like off any ledge).
@@ -343,7 +351,7 @@ func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump
 		hopping = true
 		hop_peak = 0.0
 		hop_time = 0.0
-		_hop_from = surface.altitude(p0)
+		_hop_from = _own_alt
 		_perch = 0.0
 		_buffer = 0.0
 		_coyote = 0.0
@@ -361,7 +369,7 @@ func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump
 	if not grounded:
 		if hopping:
 			hop_time += delta
-			hop_peak = maxf(hop_peak, surface.altitude(p0) - _hop_from)
+			hop_peak = maxf(hop_peak, _own_alt - _hop_from)
 			if jump_cut_speed > 0.0 and not jump_hold and vv > jump_cut_speed:
 				vv = jump_cut_speed  # the button was let go: a small hop
 		var g_air: float = gravity
@@ -559,7 +567,7 @@ func _onto_junk(body: CharacterBody3D, col: KinematicCollision3D, u: Vector3, n_
 func _air_walls(body: CharacterBody3D, u: Vector3, motion: Vector3) -> Vector3:
 	if motion.length_squared() < 1e-10:
 		return motion
-	var lift: float = surface.altitude(body.global_position) - ride_height
+	var lift: float = _own_alt - ride_height  # he has not moved yet in this step
 	var over: float = altitude - ride_height - hop_height() if wall_from_above else 0.0
 	if lift < 0.08 and over < 0.03:
 		return motion

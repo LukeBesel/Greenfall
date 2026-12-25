@@ -998,9 +998,9 @@ func _handle_tools(delta: float) -> void:
 	if _water_cap < 0.0:
 		_water_cap = float(Economy.read_json("res://data/plants.json").get("water_tank", 30))
 	# Refill at the hub's water barrel (anywhere in the yard).
-	if at_water_refill():
-		if water < _water_cap:
-			water = minf(_water_cap, water + delta * 8.0)
+	# [perf] A full can does not ask where he is: the hex and the workbench were looked up in every tick.
+	if water < _water_cap and at_water_refill():
+		water = minf(_water_cap, water + delta * 8.0)
 	elif water < _water_cap and world and not cine_hold and input.get("enabled") != false:
 		var local_sky := world.get("sky_director") as SkyDirector
 		if local_sky and local_sky.rain > 0.0:
