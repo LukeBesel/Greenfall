@@ -4032,103 +4032,103 @@ msgstr "%.1f s derrière %s"
 msgid "Flags %d / %d"
 msgstr "Drapeaux %d / %d"
 
-#: planet/races/races.gd:230
+#: planet/races/races.gd:231
 msgid "The course is still under trash. Hexes to clean: %d"
 msgstr "Le parcours est encore sous les déchets. Cases à nettoyer : %d"
 
-#: planet/races/races.gd:232
+#: planet/races/races.gd:233
 msgid "Come with the mail boat to race here"
 msgstr "Viens avec le bateau postal pour faire la course ici"
 
-#: planet/races/races.gd:234
+#: planet/races/races.gd:235
 msgid "%s   race against the clock"
 msgstr "%s   course contre la montre"
 
-#: planet/races/races.gd:235
+#: planet/races/races.gd:236
 msgid "%s   race %s"
 msgstr "%s   course contre %s"
 
-#: planet/races/races.gd:251
+#: planet/races/races.gd:252
 msgid "CD: %s"
 msgstr "CD : %s"
 
-#: planet/races/races.gd:253 planet/races/races.gd:730 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:254 planet/races/races.gd:738 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d pièces"
 
-#: planet/races/races.gd:341
+#: planet/races/races.gd:342
 msgid "Flags in any order"
 msgstr "Drapeaux dans n’importe quel ordre"
 
-#: planet/races/races.gd:341
+#: planet/races/races.gd:342
 msgid "Against %s"
 msgstr "Contre %s"
 
-#: planet/races/races.gd:342
+#: planet/races/races.gd:343
 msgid "Time to beat: %s"
 msgstr "Temps à battre : %s"
 
-#: planet/races/races.gd:343
+#: planet/races/races.gd:344
 msgid "Your best: %s"
 msgstr "Ton record : %s"
 
-#: planet/races/races.gd:343
+#: planet/races/races.gd:344
 msgid "To win: %s"
 msgstr "À gagner : %s"
 
-#: planet/races/races.gd:411
+#: planet/races/races.gd:414
 msgid "%s sets off %d seconds after you. Stay ahead!"
 msgstr "%s part %d secondes après toi. Reste devant !"
 
-#: planet/races/races.gd:413
+#: planet/races/races.gd:416
 msgid "Fetch all flags in any order, then back to the line"
 msgstr "Prends tous les drapeaux dans n’importe quel ordre, puis reviens à la ligne"
 
-#: planet/races/races.gd:450
+#: planet/races/races.gd:453
 msgid "Go!"
 msgstr "Partez !"
 
-#: planet/races/races.gd:495
+#: planet/races/races.gd:498
 msgid "Back to the course"
 msgstr "Reviens sur le parcours"
 
-#: planet/races/races.gd:500
+#: planet/races/races.gd:503
 msgid "Race left"
 msgstr "Course abandonnée"
 
-#: planet/races/races.gd:501
+#: planet/races/races.gd:504
 msgid "Come back to the board to try again"
 msgstr "Reviens au panneau pour réessayer"
 
-#: planet/races/races.gd:577
+#: planet/races/races.gd:580
 msgid "Missed the gate"
 msgstr "Porte manquée"
 
-#: planet/races/races.gd:626
+#: planet/races/races.gd:629
 msgid "All flags with %.1f s to spare!"
 msgstr "Tous les drapeaux, avec %.1f s d’avance !"
 
-#: planet/races/races.gd:628
+#: planet/races/races.gd:631
 msgid "You won! %.1f s ahead of %s"
 msgstr "Gagné ! %.1f s devant %s"
 
-#: planet/races/races.gd:628
+#: planet/races/races.gd:631
 msgid "%s was %.1f s faster"
 msgstr "%s a été plus rapide de %.1f s"
 
-#: planet/races/races.gd:629
+#: planet/races/races.gd:632
 msgid "Your best time"
 msgstr "Ton meilleur temps"
 
-#: planet/races/races.gd:659
+#: planet/races/races.gd:664
 msgid "The time is up. One more try?"
 msgstr "Le temps est écoulé. Encore un essai ?"
 
-#: planet/races/races.gd:659
+#: planet/races/races.gd:664
 msgid "%s is home. One more try?"
 msgstr "%s est arrivé. Encore un essai ?"
 
-#: planet/races/races.gd:730
+#: planet/races/races.gd:738
 msgid "You won: %s"
 msgstr "Tu as gagné : %s"
 
@@ -8290,7 +8290,7 @@ msgstr "Appuie sur %s près du lecteur CD. Avec l'amélioration Musique de Juno,
 msgid "Press %s to play it anywhere."
 msgstr "Appuie sur %s pour écouter ce morceau où tu veux."
 
-#: systems/tunes.gd:471 systems/tunes.gd:775
+#: systems/tunes.gd:471 systems/tunes.gd:776
 msgid "New CD: %s by %s"
 msgstr "Nouveau CD : %s par %s"
 
@@ -8306,23 +8306,23 @@ msgstr "par %s"
 msgid "by %s, from %s"
 msgstr "par %s, de %s"
 
-#: systems/tunes.gd:777
+#: systems/tunes.gd:778
 msgid "New CD found, playing now!"
 msgstr "Nouveau CD trouvé, lecture en cours !"
 
-#: systems/tunes.gd:777
+#: systems/tunes.gd:778
 msgid "%s by %s"
 msgstr "%s par %s"
 
-#: systems/tunes.gd:779
+#: systems/tunes.gd:780
 msgid "A song from three hundred years ago! Juno can play your CDs."
 msgstr "Une chanson d'il y a trois cents ans ! Juno peut lire tes CD."
 
-#: systems/tunes.gd:780
+#: systems/tunes.gd:781
 msgid "A song from three hundred years ago!"
 msgstr "Une chanson d'il y a trois cents ans !"
 
-#: systems/tunes.gd:781
+#: systems/tunes.gd:782
 msgid "Replay or switch songs"
 msgstr "Réécouter ou changer de titre"
 
@@ -14666,6 +14666,14 @@ msgstr "Quatre pattes en tournée"
 #: data/achievements.json:achievements[trail_cat_walk].desc
 msgid "Walk 1 km together with a pet."
 msgstr "Parcours 1 km avec un animal."
+
+#: data/achievements.json:achievements[races_planet].name
+msgid "Local Champion"
+msgstr "Champion local"
+
+#: data/achievements.json:achievements[races_planet].desc
+msgid "Win every race on one planet."
+msgstr "Gagne toutes les courses d’une planète."
 
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."

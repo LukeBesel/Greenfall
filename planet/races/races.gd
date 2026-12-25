@@ -9,7 +9,7 @@ extends Node3D
 ## data/race_courses/<planet>.json, laid out by tools/race_bake.gd. The robot: race_rival.gd. Looks:
 ## race_props.gd. The clock and the words on screen: race_hud.gd.
 ## Saved: GameState.flags["races"][id] = {"best": s, "won": bool, "tries": n}, stats "races_won" (each
-## race once) and "race_<id>" (1 once won).
+## race once), "race_<id>" (1 once won) and "races_all_here" (1 once every race of this planet is won).
 ## Dev: --race=ID plays one with a test driver (tools/race_play.gd), --race-open opens all of them.
 
 signal ended(id: String, won: bool, seconds: float)
@@ -44,6 +44,7 @@ var _wait: float = 0.0
 var _result_t: float = 0.0
 var _cells: Dictionary = {}      # race id -> course_cells
 var _grip: Dictionary = {}       # the sled's own handling, kept during a race on ice
+var _boost: float = 0.0          # the boat's own boost, kept during a race that has a stronger one
 var _plough: float = 0.0         # the boat's own speed in trash, kept during a race
 
 static var _all: Array = []
@@ -368,6 +369,8 @@ func start(id: String) -> void:
 		var boat_cfg: Dictionary = _mail().get("boat").get("cfg")
 		_plough = float(boat_cfg["plough_ms"])
 		boat_cfg["plough_ms"] = boat_cfg["clean_ms"]
+		_boost = lumi.sphere_motor.boost_mult
+		lumi.sphere_motor.boost_mult = float(def.get("boost", _boost))
 	var rival: Rival = null
 	if not is_hunt(def):
 		rival = Rival.new()
@@ -637,6 +640,8 @@ func _finish(t: float) -> void:
 		mine["won"] = true
 		GameState.stats["race_%s" % def["id"]] = 1
 		GameState.stats["races_won"] = int(GameState.stats.get("races_won", 0)) + 1
+		if defs.all(func(d: Dictionary) -> bool: return won(d["id"])):
+			GameState.stats["races_all_here"] = 1  # the achievement "Local Champion"
 		_prize(def)
 	elif ahead < 0.0 and def.has("tip"):
 		EventBus.toast.emit(tr(str(def["tip"])), "hint")
@@ -700,6 +705,9 @@ func _close(keep: bool) -> void:
 	if _plough > 0.0 and _mail() != null and _mail().get("boat") != null:
 		_mail().get("boat").get("cfg")["plough_ms"] = _plough
 	_plough = 0.0
+	if _boost > 0.0 and _aboard():  # off the boat he has his own again already
+		lumi.sphere_motor.boost_mult = _boost
+	_boost = 0.0
 	_slip(1.0)
 	if run["rival"] != null:
 		(run["rival"] as Node).queue_free()

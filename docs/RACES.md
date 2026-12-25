@@ -10,6 +10,7 @@ and a race can be tried again at once.
   needs the mail boat; the Grand Regatta also needs the Stone Arch Run won.
 - **Prizes:** five hats in the Locker (`player/lumi_hats.gd`), two CDs (`"secret"` in `data/songs.json`) or
   Parts. Who has the CD already gets `owned_parts` instead.
+- **Achievement:** "Local Champion", for every race on one planet. The game now shows 100, Steam's limit.
 - **Saved:** `GameState.flags["races"][id]` (best time, won, tries), stats `races_won` and `race_<id>`.
 
 ## How hard they are
@@ -26,11 +27,11 @@ without upgrades (25 Dec 2026):
 | Sandstorm Run (chased) | 40.1 s | 43 s |
 | Stone Arch Run (boat) | 69.4 s | 72 s |
 | Lost Buoys (boat) | 68.2 s | 80 s |
-| Grand Regatta (boat) | 123.1 s, 118.8 s with 3 Boost Cells | 120 s |
+| Grand Regatta (boat, stronger boost) | 111 to 123 s, 103.0 s with 1 Boost Cell, 99.9 s with 6 | 110 s |
 | Ice Ring (sled) | 67.3 s, 63.0 s with sled 2 | 68 s |
 | Frost Flags | 82.3 s | 90 s |
 | Night Express (sled, chased) | 51.5 s | 53 s |
-| Double Shift | about 113 s, 69.8 s with Hover Speed 3 and 1 Boost Cell | 72 s |
+| Double Shift | about 113 s, 69.8 s with Hover Speed 3 and 1 Boost Cell, 57.2 s with 10 and 6 | 72 s |
 
 ## Changing or adding one
 

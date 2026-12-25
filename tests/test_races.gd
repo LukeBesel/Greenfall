@@ -90,3 +90,8 @@ func test_every_prize_is_there_to_be_won() -> void:
 func test_an_old_save_knows_of_no_race() -> void:
 	for def: Dictionary in Races.all():
 		assert_false(Races.won(def["id"]), def["id"])
+
+
+func test_the_achievement_fits_under_steams_limit() -> void:
+	assert_lte(Achievements.defs().size() - (Homeward.later_cfg()["achievements"] as Array).size(), 100)
+	assert_eq(str(Achievements.def("races_planet")["cond"]["key"]), "races_all_here")

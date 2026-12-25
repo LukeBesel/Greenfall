@@ -4032,103 +4032,103 @@ msgstr "落后 %.1f 秒（%s）"
 msgid "Flags %d / %d"
 msgstr "旗子 %d / %d"
 
-#: planet/races/races.gd:230
+#: planet/races/races.gd:231
 msgid "The course is still under trash. Hexes to clean: %d"
 msgstr "赛道还埋在垃圾下。待清理的格子：%d"
 
-#: planet/races/races.gd:232
+#: planet/races/races.gd:233
 msgid "Come with the mail boat to race here"
 msgstr "开邮船来这里参加比赛"
 
-#: planet/races/races.gd:234
+#: planet/races/races.gd:235
 msgid "%s   race against the clock"
 msgstr "%s   计时赛"
 
-#: planet/races/races.gd:235
+#: planet/races/races.gd:236
 msgid "%s   race %s"
 msgstr "%s   与 %s 比赛"
 
-#: planet/races/races.gd:251
+#: planet/races/races.gd:252
 msgid "CD: %s"
 msgstr "CD：%s"
 
-#: planet/races/races.gd:253 planet/races/races.gd:730 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:254 planet/races/races.gd:738 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d 零件"
 
-#: planet/races/races.gd:341
+#: planet/races/races.gd:342
 msgid "Flags in any order"
 msgstr "旗子顺序不限"
 
-#: planet/races/races.gd:341
+#: planet/races/races.gd:342
 msgid "Against %s"
 msgstr "对手：%s"
 
-#: planet/races/races.gd:342
+#: planet/races/races.gd:343
 msgid "Time to beat: %s"
 msgstr "目标时间：%s"
 
-#: planet/races/races.gd:343
+#: planet/races/races.gd:344
 msgid "Your best: %s"
 msgstr "你的最佳：%s"
 
-#: planet/races/races.gd:343
+#: planet/races/races.gd:344
 msgid "To win: %s"
 msgstr "奖品：%s"
 
-#: planet/races/races.gd:411
+#: planet/races/races.gd:414
 msgid "%s sets off %d seconds after you. Stay ahead!"
 msgstr "%s 会在你出发 %d 秒后起步。别被追上！"
 
-#: planet/races/races.gd:413
+#: planet/races/races.gd:416
 msgid "Fetch all flags in any order, then back to the line"
 msgstr "以任意顺序取得所有旗子，然后回到起点线"
 
-#: planet/races/races.gd:450
+#: planet/races/races.gd:453
 msgid "Go!"
 msgstr "出发！"
 
-#: planet/races/races.gd:495
+#: planet/races/races.gd:498
 msgid "Back to the course"
 msgstr "回到赛道"
 
-#: planet/races/races.gd:500
+#: planet/races/races.gd:503
 msgid "Race left"
 msgstr "已退出比赛"
 
-#: planet/races/races.gd:501
+#: planet/races/races.gd:504
 msgid "Come back to the board to try again"
 msgstr "回到告示牌可以再试一次"
 
-#: planet/races/races.gd:577
+#: planet/races/races.gd:580
 msgid "Missed the gate"
 msgstr "错过了门"
 
-#: planet/races/races.gd:626
+#: planet/races/races.gd:629
 msgid "All flags with %.1f s to spare!"
 msgstr "集齐所有旗子，还剩 %.1f 秒！"
 
-#: planet/races/races.gd:628
+#: planet/races/races.gd:631
 msgid "You won! %.1f s ahead of %s"
 msgstr "你赢了！领先 %.1f 秒（%s）"
 
-#: planet/races/races.gd:628
+#: planet/races/races.gd:631
 msgid "%s was %.1f s faster"
 msgstr "%s 快了 %.1f 秒"
 
-#: planet/races/races.gd:629
+#: planet/races/races.gd:632
 msgid "Your best time"
 msgstr "你的最佳成绩"
 
-#: planet/races/races.gd:659
+#: planet/races/races.gd:664
 msgid "The time is up. One more try?"
 msgstr "时间到了。再试一次？"
 
-#: planet/races/races.gd:659
+#: planet/races/races.gd:664
 msgid "%s is home. One more try?"
 msgstr "%s 已到终点。再试一次？"
 
-#: planet/races/races.gd:730
+#: planet/races/races.gd:738
 msgid "You won: %s"
 msgstr "你赢得了：%s"
 
@@ -8264,7 +8264,7 @@ msgstr "在 CD 播放器旁按 %s。给 Juno 升级“音乐”后，在哪儿�
 msgid "Press %s to play it anywhere."
 msgstr "按 %s，随时随地听这首歌。"
 
-#: systems/tunes.gd:471 systems/tunes.gd:775
+#: systems/tunes.gd:471 systems/tunes.gd:776
 msgid "New CD: %s by %s"
 msgstr "新 CD：%s，演奏：%s"
 
@@ -8280,23 +8280,23 @@ msgstr "演奏：%s"
 msgid "by %s, from %s"
 msgstr "演奏：%s，来自 %s"
 
-#: systems/tunes.gd:777
+#: systems/tunes.gd:778
 msgid "New CD found, playing now!"
 msgstr "发现新 CD，正在播放！"
 
-#: systems/tunes.gd:777
+#: systems/tunes.gd:778
 msgid "%s by %s"
 msgstr "%s（%s）"
 
-#: systems/tunes.gd:779
+#: systems/tunes.gd:780
 msgid "A song from three hundred years ago! Juno can play your CDs."
 msgstr "三百年前的歌！Juno 能播放你的 CD。"
 
-#: systems/tunes.gd:780
+#: systems/tunes.gd:781
 msgid "A song from three hundred years ago!"
 msgstr "三百年前的歌！"
 
-#: systems/tunes.gd:781
+#: systems/tunes.gd:782
 msgid "Replay or switch songs"
 msgstr "重播或切歌"
 
@@ -14632,6 +14632,14 @@ msgstr "四爪远行"
 #: data/achievements.json:achievements[trail_cat_walk].desc
 msgid "Walk 1 km together with a pet."
 msgstr "和宠物一起走 1 公里。"
+
+#: data/achievements.json:achievements[races_planet].name
+msgid "Local Champion"
+msgstr "本地冠军"
+
+#: data/achievements.json:achievements[races_planet].desc
+msgid "Win every race on one planet."
+msgstr "在一颗星球上赢得所有比赛。"
 
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."
