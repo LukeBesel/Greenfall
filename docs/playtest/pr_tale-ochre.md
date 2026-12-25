@@ -24,6 +24,7 @@ Needs a review. Not READY: nobody has looked at it in the drawn game.
 - `tools/words/new/playtest-tale-ochre.json`: 19 lines in six languages. `locale/` is not touched.
 - `tests/test_ochre_tale.gd`: new.
 - `tests/test_ochre_route.gd`: outside the job's files, one line. It allowed 11 chapters at most, now 14.
+- `systems/glim/glim_guide.gd` (`task_again`): outside the job's files, found in the first review. A player who asks Juno for the way must hear the job, not a note from Sam. On a step with a line of Juno's own he now reads the instruction on the card, and the story line still comes by itself, once. This also holds on Tidewell and Anvil, where Juno has lines of his own too. Steps of a base (fly there, wake it) are as before.
 
 **Good to know for the merge**
 - `route.json` is not touched. Whoever sets `"radio": true` on a step there must take its line out of `juno`, or the player hears it twice. The new test says so.
@@ -32,7 +33,9 @@ Needs a review. Not READY: nobody has looked at it in the drawn game.
 - The tables in `docs/planets/OCHRE.md` were out of date before and still are.
 
 **How it was tested**
-- Not run yet: the tests wait in the queue.
+- First run, together with ten other branches: `test_ochre_route` 20, `test_chapters` 25, `test_story_arc` 53, `test_planet_guidance` 18, `test_glim_guide` 71, `test_route_goals` 21 and `test_l10n` 11 tests, all passed.
+- In that run two tests of the new `test_ochre_tale` failed. The mistake was in the test: its save did not hold the ids of the route, as every real save does, so the card started at the first step. Repaired. The new run is waiting.
+- `test_planet_files` failed there on `robots_character.json`, a file of another branch in the same run.
 - Checked with a small script: every line has all six languages, and every Japanese and Chinese character is already used in the game's own translations. `tools/words/check.py` was not run (no Python here).
 
 **UNTESTED**

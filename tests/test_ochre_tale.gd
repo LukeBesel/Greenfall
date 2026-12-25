@@ -197,22 +197,32 @@ func test_who_asks_for_the_way_hears_the_job_and_the_note_still_comes() -> void:
 
 # --- OH-7's new log -------------------------------------------------------------------------------
 
-## Lumi has flown on to Tidewell and is back: Ochre's own goals are on the card again.
-func test_the_new_log_is_told_on_the_way_to_a_clean_ochre(turn: Array = use_parameters([["ochre_pct_55", "new_log"], ["ochre_pct_75", "deep_ground"], ["ochre_pct_85", "last_dust"]])) -> void:
+## Lumi has flown on to Tidewell and is back: the story is done and Ochre's own goals are on the card
+## again, at `goal`. The save knows the route's ids and the order of the bases, as every save of a later
+## planet does. Without them the card starts at the first step (Objectives._follow_route).
+func _back_on_ochre(goal: String) -> World:
 	Homeward.make_planet_world(2)
 	CradleMode.profile["current"] = Homeward.world_of(1)
 	assert_true(Goals.can_revisit(1), "a return visit")
-	var ids: Array = Chapters.goal_ids("ochre")
-	GameState.flags["goals_done"] = ids.slice(0, ids.find(turn[0]))
-	GameState.flags["objective_step"] = _steps().size()
-	var now: int = Chapters.index_of(str(turn[1]), "ochre")
-	assert_gt(now, 0, "%s is a chapter" % turn[1])
-	if now < 1:
-		return
+	var steps: Array = _steps().map(func(d: Dictionary) -> String: return str(d["id"]))
+	GameState.flags["route_ids"] = steps
+	GameState.flags["route_sites"] = ",".join(HubPlan.entries("ochre").map(func(e: Dictionary) -> String: return str(int(e["site"]))))
+	GameState.flags["objective_step"] = steps.size()
+	var goals: Array = Chapters.goal_ids("ochre")
+	GameState.flags["goals_done"] = goals.slice(0, goals.find(goal))
 	var w := _world()
 	w.goals = autofree(Goals.new())
 	w.goals.world = w
 	w.goals.load_chain()
+	return w
+
+
+func test_the_new_log_is_told_on_the_way_to_a_clean_ochre(turn: Array = use_parameters([["ochre_pct_55", "new_log"], ["ochre_pct_75", "deep_ground"], ["ochre_pct_85", "last_dust"]])) -> void:
+	var now: int = Chapters.index_of(str(turn[1]), "ochre")
+	assert_gt(now, 0, "%s is a chapter" % turn[1])
+	if now < 1:
+		return
+	var w := _back_on_ochre(str(turn[0]))
 	var o := _card(w)
 	assert_eq(str(o.current().get("id", "")), str(turn[0]))
 	assert_eq(o.chapter(), now - 1)
@@ -222,8 +232,8 @@ func test_the_new_log_is_told_on_the_way_to_a_clean_ochre(turn: Array = use_para
 	assert_eq(str(o.current().get("id", "")), str(Chapters.entry(now, "ochre").get("starts_at", "")))
 	assert_eq(o.chapter_label(), Chapters.label(now, "ochre"))
 	var notes: Array = (w.hud as Notes).notes
-	assert_eq(notes.size(), 1)
-	assert_true(str(notes.back()).ends_with(Chapters.done_text(now - 1, "ochre")), "the page before: %s" % str(notes.back()))
+	assert_eq(notes.size(), 1, "one notice")
+	assert_true("".join(notes).ends_with(Chapters.done_text(now - 1, "ochre")), "the page before: %s" % "".join(notes))
 	o._hold = 0.0
 	o._narrate()
 	o._narrate()
@@ -239,17 +249,9 @@ func test_the_new_log_is_told_on_the_way_to_a_clean_ochre(turn: Array = use_para
 
 
 func test_a_save_from_before_the_new_log_keeps_its_place_quietly() -> void:
-	Homeward.make_planet_world(2)
-	CradleMode.profile["current"] = Homeward.world_of(1)
-	var ids: Array = Chapters.goal_ids("ochre")
-	GameState.flags["goals_done"] = ids.slice(0, ids.find("ochre_pct_85"))
-	GameState.flags["objective_step"] = _steps().size()
 	GameState.flags["chapters_seen"] = ["two_suns", "fallen_wheel", "own_depot", "water_under_glass", "wind_and_mirrors",
 		"load_42", "slag_and_glass", "lamp_line", "last_road", "last_order", "whole_pit"]
-	var w := _world()
-	w.goals = autofree(Goals.new())
-	w.goals.world = w
-	w.goals.load_chain()
+	var w := _back_on_ochre("ochre_pct_85")
 	var o := _card(w)
 	assert_eq(str(o.current().get("id", "")), "ochre_pct_85")
 	assert_eq(o.chapter(), Chapters.index_of("deep_ground", "ochre"))
