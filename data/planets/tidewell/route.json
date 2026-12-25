@@ -1015,7 +1015,7 @@
       "type": "planet_pct",
       "target": 0.2,
       "reward": {
-        "cubes": 30000,
+        "cubes": 1500000000,
         "parts": 150
       },
       "lines": [
@@ -1029,7 +1029,7 @@
       "type": "planet_pct",
       "target": 0.3,
       "reward": {
-        "cubes": 50000,
+        "cubes": 3000000000,
         "parts": 300
       },
       "desc": "Clear marked hexes near any base. Robots at every base help too.",
@@ -1045,7 +1045,7 @@
       "type": "planet_pct",
       "target": 0.5,
       "reward": {
-        "cubes": 80000,
+        "cubes": 5000000000,
         "parts": 300
       },
       "lines": [
@@ -1060,7 +1060,7 @@
       "type": "planet_pct",
       "target": 0.75,
       "reward": {
-        "cubes": 120000,
+        "cubes": 8000000000,
         "parts": 400
       },
       "lines": [
@@ -1075,7 +1075,7 @@
       "type": "planet_pct",
       "target": 1.0,
       "reward": {
-        "cubes": 200000,
+        "cubes": 12000000000,
         "parts": 600
       },
       "lines": [

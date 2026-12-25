@@ -45,7 +45,8 @@ func _world(w: Dictionary) -> void:
 	vp.own_world_3d = true
 	vp.transparent_bg = true
 	vp.size = Vector2i.ONE * (PICTURE_PX / 2 if film.low else PICTURE_PX)
-	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var rehearsal: bool = bool(film.opts.get("rehearsal", false))
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED if rehearsal else SubViewport.UPDATE_ALWAYS
 	film.add_child(vp)
 	var env := WorldEnvironment.new()
 	env.environment = Environment.new()
@@ -76,7 +77,7 @@ func _world(w: Dictionary) -> void:
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	film.site().add_child(mi)
-	worlds.append({"id": w["id"], "node": mi, "mat": m, "dir": film.toward(float(w["dir"][0]), float(w["dir"][1])), "view": vp, "left": SHOOT_FRAMES})
+	worlds.append({"id": w["id"], "node": mi, "mat": m, "dir": film.toward(float(w["dir"][0]), float(w["dir"][1])), "view": vp, "left": 0 if rehearsal else SHOOT_FRAMES})
 
 
 ## Called every drawn frame: the pictures are taken once, then their little worlds are put away.

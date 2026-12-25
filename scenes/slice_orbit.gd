@@ -1147,6 +1147,8 @@ static func pod_body(pod: Node3D) -> StaticBody3D:
 		cs.shape = PropColliders.box_shape(Vector3(0.3, 0.8, 0.5))  # [v11film] a landing leg (was a fin slab)
 		cs.transform = fin.transform * Transform3D(Basis(), Vector3(0, 0.4, 1.15))
 		b.add_child(cs)
+	if not pod.has_node("ViewWall"):
+		YardArt.view_wall(pod, Vector3(1.8, 2.1, 1.8), Vector3(0, 1.05, 0))
 	return b
 
 

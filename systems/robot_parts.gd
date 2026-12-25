@@ -27,6 +27,16 @@ static func salvage(type_idx: int, rarity: int, announce: bool = true) -> float:
 	return v
 
 
+## How much of its Parts Lumi's scoop finds now: all of them, or data/parts.json full_store.share
+## while the wallet already holds more than the dearest things on sale.
+static func scoop_share() -> float:
+	var c: Dictionary = Economy.parts.get("full_store", {})
+	if c.is_empty():
+		return 1.0
+	var enough := maxf(float(c["from"]), float((RocketTiers.next_def().get("cost", {}) as Dictionary).get("parts", 0.0)))
+	return float(c["share"]) if GameState.get_currency("parts").to_float() >= enough else 1.0
+
+
 ## "+25 parts" line for a find's toast.
 static func gain_text(rarity: int) -> String:
 	return L10nFmt.amount("parts", value(rarity), true)

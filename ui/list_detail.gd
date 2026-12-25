@@ -966,6 +966,8 @@ func _show_detail(it: Dictionary) -> void:
 		# Refresh the open controls with their badge and next order.
 		# Preserve the focused button when a sale changes the line.
 		(_d_custom as FabricatorPanel).refresh(_rows.get(_sel))
+	elif _d_custom is RocketsPanel:
+		(_d_custom as RocketsPanel).refresh_if_changed()
 	var rows_in: Array = it.get("table", [])
 	var squeezed: Array = squeeze_table(rows_in)  # [v9d] level to the eyebrow, cost to the chips, now/next to one line
 	var level: String = str(squeezed[0])
