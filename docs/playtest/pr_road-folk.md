@@ -29,13 +29,15 @@ Verdance has a garden gnome who wants a lift. Each later planet has two now. The
 - `docs/ADJUSTING.md`, `docs/TOOLS.md`.
 
 **How it was tested**
+- The newest `team/update-one` (bbb6f229f) is merged in, without a conflict.
 - Asked for, no result yet: `test_road_lifts` (new), `test_fun_walk` (Verdance's gnome), `test_planet_files`, `test_l10n`.
 - `test_road_lifts` takes each of the eight along and home by script on a small test globe, with a save and a load on the way and at the end, and checks the lake case, the pay and the texts.
 
 **UNTESTED**
 - Nothing of this has run yet, neither the tests nor the game.
 - Only Ochre's test uses that planet's real roads. Where the others stand on the real Tidewell, Rime and Anvil has to be looked at.
-- How the eight look, and whether the longest base names fit the sign.
+- That none stands under a base's own drift or dune: the check needs the real bases, so no test covers it.
+- How the eight look, and whether the longest base names can still be read on the sign (the letters shrink to fit).
 - The translations were not read by a native speaker, and `tools/words/check.py` was not run (no Python on this laptop).
 - Until the words are merged, the texts show in English in the other languages.
 
