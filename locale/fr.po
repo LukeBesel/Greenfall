@@ -2473,47 +2473,47 @@ msgstr "mettre %s dans la marmite"
 msgid "Stir first, says the board. The bench by the stove has room."
 msgstr "D'abord remuer, dit le tableau. Il y a de la place sur le banc près du poêle."
 
-#: planet/planets/rime/tales/hall.gd:131
+#: planet/planets/rime/tales/hall.gd:132
 msgid "start this board again"
 msgstr "recommencer ce plateau"
 
-#: planet/planets/rime/tales/hall.gd:133
+#: planet/planets/rime/tales/hall.gd:134
 msgid "read the note"
 msgstr "lire le mot"
 
-#: planet/planets/rime/tales/hall.gd:137
+#: planet/planets/rime/tales/hall.gd:138
 msgid "push the block"
 msgstr "pousser le bloc"
 
-#: planet/planets/rime/tales/hall.gd:541
+#: planet/planets/rime/tales/hall.gd:548
 msgid "ring the camp bell"
 msgstr "sonner la cloche du camp"
 
-#: planet/planets/rime/tales/hall.gd:541
+#: planet/planets/rime/tales/hall.gd:548
 msgid "take back the last push"
 msgstr "annuler la dernière poussée"
 
-#: planet/planets/rime/tales/hall.gd:699
+#: planet/planets/rime/tales/hall.gd:706
 msgid "light the lamp"
 msgstr "allumer la lampe"
 
-#: planet/planets/rime/tales/hall.gd:729
+#: planet/planets/rime/tales/hall.gd:736
 msgid "read the guest book"
 msgstr "lire le livre d'or"
 
-#: planet/planets/rime/tales/hall.gd:729
+#: planet/planets/rime/tales/hall.gd:736
 msgid "sit down at the table"
 msgstr "s'asseoir à la table"
 
-#: planet/planets/rime/tales/hall.gd:740
+#: planet/planets/rime/tales/hall.gd:747
 msgid "THE GUEST BOOK"
 msgstr "LE LIVRE D'OR"
 
-#: planet/planets/rime/tales/hall.gd:740
+#: planet/planets/rime/tales/hall.gd:747
 msgid "Midwinter at Lantern Lake"
 msgstr "Solstice d'hiver au Lac des Lanternes"
 
-#: planet/planets/rime/tales/hall.gd:841
+#: planet/planets/rime/tales/hall.gd:848
 msgid "A NOTE ON THE CRATE"
 msgstr "UN MOT SUR LA CAISSE"
 
