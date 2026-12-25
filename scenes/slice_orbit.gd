@@ -184,6 +184,7 @@ func build(p_world: Node3D) -> void:
 	BuildBudget.lap("orbit depot")
 	await BuildBudget.check("orbit lumi")  # [orbE]
 	sites = OrbitSites.attach(self)  # [orbD] sled, rocket hops, planet %, site state
+	CleanMarks.attach(w)  # what each "Clean N%" step puts in the world; here, before any trash is laid on their ground
 	BuildBudget.sub(0.5)
 	BuildBudget.lap("orbit sites attach")
 	await BuildBudget.check("orbit sites")  # [v5load]
