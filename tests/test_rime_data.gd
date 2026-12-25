@@ -625,8 +625,8 @@ func test_planet_lines_keep_their_first_line_and_add_to_it() -> void:
 	assert_true(str(arc["question"]).contains("head office"))
 	for k: String in mine:
 		if not k.begins_with("_"):
-			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps", "hall", "lake_voice", "light", "tracks"],
-				k + " is a key systems/story_arc.gd, story/planet_steps.gd or a chapter of planet/planets/rime/tales/ reads")
+			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps", "hall", "lake_voice", "light", "tracks", "juno"],
+				k + " is a key systems/story_arc.gd, story/planet_steps.gd, systems/glim/glim_guide.gd or a chapter of planet/planets/rime/tales/ reads")
 
 
 ## "steps": {"hub_wake_3": {"why": "..."}}: Rime's own line for a generated base step
@@ -674,11 +674,12 @@ func test_nothing_is_said_twice_across_the_files() -> void:
 		all.append(str(h["reason"]))
 		all.append(str(h["hint"]))
 	var st: Dictionary = _json("story.json")
-	for k: String in ["arrive", "leave", "light"]:
+	for k: String in ["arrive", "half", "leave", "light", "lake_voice", "hall", "tracks"]:
 		for l: Variant in st.get(k, []):
 			all.append(str(l))
 	for id: String in st.get("steps", {}):
 		all.append(str(st["steps"][id]["why"]))
+	all.append_array((st.get("juno", {}) as Dictionary).values())
 	for l: String in all:
 		assert_false(said.has(l), "said once: " + l)
 		said[l] = true

@@ -58,6 +58,7 @@
   "res://planet/planets/anvil/anvil_land.gdshader",
   "res://planet/planets/anvil/anvil_lava.gdshader",
   "res://planet/planets/anvil/anvil_terrain.gdshader",
+  "res://planet/planets/anvil/finish_ember.gdshader",
   "res://planet/sites/sphere_water.gdshader",
   "res://robots/worker_tool.gdshader"
  ],
@@ -95,7 +96,6 @@
     "res://art/shaders/planet_shard.gdshader",
     "res://art/shaders/planet_tidewell.gdshader",
     "res://art/shaders/planet_verdance.gdshader",
-    "res://planet/planets/anvil/finish_ember.gdshader",
     "res://planet/planets/anvil/finish_glow.gdshader",
     "res://planet/planets/anvil/finish_grass.gdshader",
     "res://planet/planets/anvil/finish_ingot.gdshader",

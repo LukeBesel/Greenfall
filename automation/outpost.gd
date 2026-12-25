@@ -439,7 +439,17 @@ func _build_ruin() -> void:
 	# tipped skip beside it stands straight, so nothing leans over the gap between them.
 	PropColliders.add_box(props, footing.global_transform * Transform3D(Basis(), HUT_AT), HUT)
 	PropColliders.add_box(props, footing.global_transform * Transform3D(Basis(), EAVE_AT), EAVE)
-	PropColliders.add_box(props, _ruin.global_transform * Transform3D(Basis(Vector3.UP, deg_to_rad(14.0)), skip.position), Vector3(sk.x, sk.z, sk.y) * 0.92)
+	# Its origin is the middle of its floor, which stands upright now: the middle of the skip is half
+	# its height further back. (The box stood over the origin: he walked half into the skip.)
+	var skip_mid := Transform3D(skip.transform.basis.orthonormalized(), skip.transform * Vector3(0, sk.y * 0.5, 0))
+	# Upright all the same: a tall box that leans is an edge he can hang on.
+	PropColliders.add_box(props, _ruin.global_transform * Transform3D(Basis(Vector3.UP, deg_to_rad(14.0)), skip_mid.origin), Vector3(sk.x, sk.z, sk.y) * 0.92)
+	# The camera takes the hut and the skip, 2 m wide, for posts and looks past them with Lumi behind:
+	# it comes in front of them instead.
+	var here := _ruin.global_transform.affine_inverse()
+	StreetDressing.view_panel(_ruin, here * footing.global_transform * Transform3D(Basis(), HUT_AT), HUT)
+	StreetDressing.view_panel(_ruin, here * footing.global_transform * Transform3D(Basis(), EAVE_AT), EAVE)
+	StreetDressing.view_panel(_ruin, skip_mid, sk + Vector3(0, 0, 0.2))
 	# [perf] The wreck never moves until it is repaired: its 30 loose meshes (23 casting shadows)
 	# draw as one mesh per material (after the colliders are made from the pieces). Three outposts
 	# stand round every base from a new game on: 90 meshes, about 250 draws a frame with shadows. _clear_ruin takes the batch apart again first.

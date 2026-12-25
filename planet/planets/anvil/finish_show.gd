@@ -81,10 +81,12 @@ func _run() -> void:
 			await _cine.frame
 		_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		# The set's first pictures, one of every shot, are drawn under the black.
-		for i: int in AnvilFinish.SHOTS.size() + 1:
+		# The last evening's lamps too: they come on late in its shot.
+		var at: Array = AnvilFinish.SHOTS.map(func(s: Array) -> float: return float(s[1]) + 2.0)
+		for t: float in at + [AnvilFinish.DURATION, float(at[0])]:
 			if _cine.skipped:
 				break
-			film.seek(AnvilFinish.shot_start(i % AnvilFinish.SHOTS.size()) + 2.0)
+			film.seek(t)
 			await _cine.frame
 	if not _cine.skipped:
 		film.line.connect(_on_line)

@@ -340,7 +340,8 @@ func loose_at_yard(hub: int, enough: int = 0) -> int:
 ## [v4bots] Lumi's resting loose bales become crew bales (records + cubes under this node) while
 ## a Haul Bug is on the crew. dt: seconds since the last call (time lying still).
 func adopt_loose(dt: float) -> int:
-	if crew == null or crew.focus == null or not is_instance_valid(crew.focus) or not _has_hauler():
+	var haulers: Array[int] = _hauler_hubs() if crew != null and is_instance_valid(crew.focus) else []
+	if haulers.is_empty():
 		_rest.clear()
 		return 0
 	var root: Node = crew.world.get("_cubes_root") as Node if crew.world != null else null
@@ -365,9 +366,11 @@ func adopt_loose(dt: float) -> int:
 		var d: Vector3 = crew.surface.up_at(c.global_position)
 		# The first block at Garden Row can be farther from the Bay than
 		# the visible bales. Its crew still works there. Recheck distant
-		# leftovers once per rest interval, including after a later hire.
+		# leftovers once per rest interval, including after a later hire. After the first look
+		# each has its own moment: 240 bales looked at together were a small stop every 3 s.
 		var distant := fd.angle_to(d) * crew.surface.radius > NEAR_M
-		if distant and floori(before / ADOPT_REST_S) == floori(rest / ADOPT_REST_S):
+		var turn := float(key % 10) * 0.1 * ADOPT_REST_S
+		if distant and before >= ADOPT_REST_S and floori((before + turn) / ADOPT_REST_S) == floori((rest + turn) / ADOPT_REST_S):
 			continue
 		var hub := crew.nearest_hub(d)
 		if distant:
@@ -378,7 +381,7 @@ func adopt_loose(dt: float) -> int:
 		var scale: Node3D = depot if hub == crew.hub_cell else crew._yard_scale(hub)
 		if not keep_for_haulers(c, scale, rest):
 			continue
-		if not _a_hauler_can_fetch(d):
+		if not _a_hauler_can_fetch(d, haulers):
 			continue  # [g11] no Haul Bug of this base will ever come for it: it stays Lumi's
 		adopt(c)
 		seen.erase(key)
@@ -445,9 +448,10 @@ func adopt(c: JunkCube) -> int:
 
 ## A cleaning Multibot offers to carry Lumi's bales only between sweeps.
 ## Until it runs out of cleaning jobs, loose cubes still belong to Lumi.
+## "islands": what is left lies across water, so it has as little to do as on clean ground.
 static func available_to_haul(u: Dictionary) -> bool:
 	return u["role"] == "haul" or (u["type"] == "multibot" and u["role"] == "clean"
-		and u["mode"] == "idle" and u["idle"] == "zone clean")
+		and u["mode"] == "idle" and u["idle"] in ["zone clean", "islands"])
 
 
 ## [g11] True when some hauler would fetch a bale lying at `d`: one of a base in whose reach it
@@ -455,21 +459,15 @@ static func available_to_haul(u: Dictionary) -> bool:
 ## used to be enough: with two at home, every bale Lumi put down at a far base became the crew's
 ## and lay there for good (108 at two far bases by bot minute 38 of a soak, 240 by minute 100),
 ## and so did a bale pressed on a far shore of a lake.
-func _a_hauler_can_fetch(d: Vector3) -> bool:
+func _a_hauler_can_fetch(d: Vector3, haulers: Array[int] = _hauler_hubs()) -> bool:
 	var cell: int = crew.grid.cell_at(d)
-	var tried: Dictionary = {}
-	for u: Dictionary in crew.units:
-		if not available_to_haul(u) or tried.has(int(u["hub"])):
-			continue
-		var hub: int = int(u["hub"])
-		tried[hub] = true
-		if crew.can_haul(hub, cell):
-			return true
-	return false
+	return haulers.any(func(hub: int) -> bool: return crew.can_haul(hub, cell))
 
 
-func _has_hauler() -> bool:
+## The bases that have a hauler: asked once for all the bales of a look, not for each of them.
+func _hauler_hubs() -> Array[int]:
+	var out: Array[int] = []
 	for u: Dictionary in crew.units:
-		if available_to_haul(u):
-			return true
-	return false
+		if available_to_haul(u) and not int(u["hub"]) in out:
+			out.append(int(u["hub"]))
+	return out

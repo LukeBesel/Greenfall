@@ -34,3 +34,19 @@ static func _clean(v: Variant, at: String, out: PackedStringArray) -> void:
 						out.append("%s/%d" % [at, i])
 				TYPE_DICTIONARY, TYPE_ARRAY:
 					_clean(x, "%s/%d" % [at, i], out)
+
+
+## The same for a save that was written before `clean` was there, or was damaged: every null in `v`
+## becomes 0, in place. Only for parts of a save that never hold a null on purpose. Returns how many.
+static func fill(v: Variant) -> int:
+	var n: int = 0
+	if v is Dictionary or v is Array:
+		if v.is_read_only():
+			return 0
+		for k: Variant in (v if v is Dictionary else (v as Array).size()):
+			if v[k] == null:
+				v[k] = 0.0
+				n += 1
+			elif v[k] is Dictionary or v[k] is Array:
+				n += fill(v[k])
+	return n

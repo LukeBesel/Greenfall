@@ -811,7 +811,6 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 		# SignalTower.migrate took the finished checklist for an old save and gave the tower away.
 		GameState.flags["signal_tower"] = 0
 		GameState.flags["wren_briefed"] = true  # WREN's "who I am, make Verdance green" lines
-		GameState.flags["signal_explained"] = true  # the detector's first-part line
 		YardBuilds.state()["bin"] = false
 		YardBuilds.state()["bench"] = false
 	mirror_stats()
@@ -1067,7 +1066,7 @@ static func select_world(i: int) -> bool:
 
 
 ## [O122] Recovery candidates for the title's "Recover a planet" list (read-only scan).
-const RecoveryCandidates := preload("res://systems/opus/o122/recovery_candidates.gd")
+const RecoveryCandidates := preload("res://systems/recovery_candidates.gd")
 
 
 ## [O122] Lists one orphaned world again, only after the player confirmed that exact slot on

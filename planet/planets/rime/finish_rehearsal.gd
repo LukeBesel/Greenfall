@@ -45,15 +45,19 @@ func views() -> Array:
 	return [_set.get("_mirror"), _set.get("vp")]
 
 
-func shots() -> int:
-	return _shots().size()
+func moving() -> Array:
+	return views()
 
 
 func _shots() -> Array:
 	return (_film.get("_cfg") as Dictionary).get("shots", [])
 
 
-func show_shot(i: int) -> void:
-	var sh: Dictionary = _shots()[i]
-	_film.set("_t", float(_film.call("_start_of", sh)) + float(sh["dur"]) * 0.8)
+func length() -> float:
+	var last: Dictionary = _shots()[-1]
+	return float(_film.call("_start_of", last)) + float(last["dur"])
+
+
+func seek(at: float) -> void:
+	_film.set("_t", at)
 	_film.call("_frame", 0.0)
