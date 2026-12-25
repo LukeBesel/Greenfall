@@ -1,17 +1,26 @@
 {
-  "_doc": "[ui7] Ship looks, changed at the Locker (Rocket section, systems/ship_style.gd): hull paint, trim (the accent plates) and engine / line-light glow. The ship's tiers (shape, parts, finish) stay as they are; these only recolour. unlock: {} free, {tier: N} once the ship reaches Mk N (RocketTiers), {parts: N} bought once for N parts. Locked looks are hidden in the Locker.",
+  "_doc": "[ui7] Ship looks, changed at the Locker (Rocket section, systems/ship_style.gd): hull paint, trim (the accent plates) and engine / line-light glow. The ship's tiers (shape, parts, finish) stay as they are; these only recolour. unlock: {} free, {tier: N} once the ship reaches Mk N (RocketTiers), {parts: N} bought once for N parts, {planet: id, clean: share} once that planet was ever this clean (the HUD's planet %, kept in the profile, so it stays open on every world). Locked looks are hidden in the Locker; the line under the list says how to get to the next one. New looks go at the end: the first of each list is what a new ship wears.",
   "paints": [
     {"id": "pearl", "name": "Pearl", "color": "#d9d2c4", "unlock": {}},
     {"id": "sunset", "name": "Sunset", "color": "#f2a46b", "unlock": {}},
     {"id": "moss", "name": "Moss", "color": "#8fb87a", "unlock": {"tier": 2}},
     {"id": "midnight", "name": "Midnight", "color": "#2e3a55", "unlock": {"tier": 3}},
     {"id": "coral", "name": "Coral", "color": "#ff7f6e", "unlock": {"parts": 150}},
-    {"id": "lunar", "name": "Lunar Silver", "color": "#b9c2cc", "unlock": {"tier": 5}}
+    {"id": "lunar", "name": "Lunar Silver", "color": "#b9c2cc", "unlock": {"tier": 5}},
+    {"id": "ochre_sand", "name": "Sand in Everything", "color": "#d0a050", "unlock": {"planet": "ochre", "clean": 0.05}},
+    {"id": "tidewell_wet", "name": "Wet Paint", "color": "#2b7d94", "unlock": {"planet": "tidewell", "clean": 0.05}},
+    {"id": "tidewell_kelp", "name": "Kelp Wanted", "color": "#45602f", "unlock": {"planet": "tidewell", "clean": 0.15}},
+    {"id": "rime_freeze", "name": "Brain Freeze", "color": "#a9d4ea", "unlock": {"planet": "rime", "clean": 0.03}},
+    {"id": "anvil_rust", "name": "Rust, on Purpose", "color": "#8e3b1e", "unlock": {"planet": "anvil", "clean": 0.04}},
+    {"id": "anvil_soot", "name": "Very Clean Soot", "color": "#26221f", "unlock": {"planet": "anvil", "clean": 0.3}}
   ],
   "trims": [
     {"id": "tangerine", "name": "Tangerine", "color": "#d9772b", "unlock": {}},
     {"id": "chrome", "name": "Chrome", "color": "#c9d1d8", "unlock": {"tier": 2}},
-    {"id": "graphite", "name": "Graphite", "color": "#2c2f36", "unlock": {"parts": 120}}
+    {"id": "graphite", "name": "Graphite", "color": "#2c2f36", "unlock": {"parts": 120}},
+    {"id": "ochre_oasis", "name": "Overdue Oasis", "color": "#1c9a92", "unlock": {"planet": "ochre", "clean": 0.15}},
+    {"id": "rime_aurora", "name": "Borrowed Aurora", "color": "#5fd6a4", "unlock": {"planet": "rime", "clean": 0.08}},
+    {"id": "anvil_ember", "name": "Still Hot", "color": "#f0451a", "unlock": {"planet": "anvil", "clean": 0.12}}
   ],
   "glows": [
     {"id": "amber", "name": "Amber", "color": "#ffb342", "unlock": {}},
