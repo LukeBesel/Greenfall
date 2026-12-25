@@ -921,7 +921,7 @@ msgstr "川の両岸にロケットの部品があるよ。まずはWend川の�
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "橋を渡って、Lumi。ベールはクルーが運んでくれるよ。"
 
-#: planet/bellford/bellford.gd:361 story/objectives.gd:2924 systems/glim/glim_guide.gd:569
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2924 systems/glim/glim_guide.gd:574
 msgid "Let your crew lift heavy trash or buy Lift Strength II at the workbench."
 msgstr "重いゴミはクルーに任せるか、作業台でリフト力IIを買おう。"
 
@@ -5942,99 +5942,99 @@ msgstr "クロスワード"
 msgid "Something metal lay under the trash."
 msgstr "ゴミの下に、何か金属のものがあった。"
 
-#: story/eggs.gd:812 story/eggs.gd:874
+#: story/eggs.gd:814 story/eggs.gd:876
 msgid "Gnome %d / %d"
 msgstr "ノーム %d / %d"
 
-#: story/eggs.gd:820
+#: story/eggs.gd:822
 msgid "The last poster points somewhere close. Something orange is curled up nearby."
 msgstr "最後のポスターがすぐ近くを指している。近くでオレンジ色の何かが丸まっている。"
 
-#: story/eggs.gd:875
+#: story/eggs.gd:877
 msgid "%s   ·   added to Lumi's collection"
 msgstr "%s   ·   Lumiのコレクションに追加"
 
-#: story/eggs.gd:891
+#: story/eggs.gd:893
 msgid "The radio only hisses. Nobody up there is awake yet. Come back after dark."
 msgstr "ラジオはザーッと鳴るだけ。上ではまだ誰も起きていない。暗くなってからまた来よう。"
 
-#: story/eggs.gd:892
+#: story/eggs.gd:894
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "望遠鏡をのぞく。明るくほこりっぽい空が見えるだけ。暗くなってからまた来よう。"
 
-#: story/eggs.gd:902
+#: story/eggs.gd:904
 msgid "A   P O S T E R   ·   %d  O F  %d"
 msgstr "ポ ス タ ー   ·   %d / %d"
 
-#: story/eggs.gd:909
+#: story/eggs.gd:911
 msgid "T I M E   C A P S U L E   ·   L E T T E R"
 msgstr "タ イ ム カ プ セ ル   ·   手 紙"
 
-#: story/eggs.gd:909
+#: story/eggs.gd:911
 msgid "A   C L I P B O A R D   ·   N O T E S"
 msgstr "ク リ ッ プ ボ ー ド   ·   メ モ"
 
-#: story/eggs.gd:921
+#: story/eggs.gd:923
 msgid "SOLD OUT"
 msgstr "売り切れ"
 
-#: story/eggs.gd:963
+#: story/eggs.gd:965
 msgid "QUACK!"
 msgstr "グワッ！"
 
-#: story/eggs.gd:986
+#: story/eggs.gd:988
 msgid "NEW CHALLENGER!"
 msgstr "新たな挑戦者！"
 
-#: story/eggs.gd:989
+#: story/eggs.gd:991
 msgid "GAME OVER  ·  SCORE 12"
 msgstr "ゲームオーバー  ·  スコア 12"
 
-#: story/eggs.gd:1017
+#: story/eggs.gd:1019
 msgid "hi, Gus"
 msgstr "やあ、ガス"
 
-#: story/eggs.gd:1062
+#: story/eggs.gd:1064
 msgid "CONFETTI"
 msgstr "紙吹雪"
 
-#: story/eggs.gd:1062
+#: story/eggs.gd:1064
 msgid "LIGHT JAZZ"
 msgstr "ライトジャズ"
 
-#: story/eggs.gd:1062
+#: story/eggs.gd:1064
 msgid "99% DUCKS"
 msgstr "アヒル率 99%"
 
-#: story/eggs.gd:1062
+#: story/eggs.gd:1064
 msgid "SUNNY (INDOORS)"
 msgstr "晴れ（屋内）"
 
-#: story/eggs.gd:1062
+#: story/eggs.gd:1064
 msgid "FOG OF NOODLES"
 msgstr "ヌードルの霧"
 
-#: story/eggs.gd:1063
+#: story/eggs.gd:1065
 msgid "FORECAST: %s"
 msgstr "予報：%s"
 
-#: story/eggs.gd:1068
+#: story/eggs.gd:1070
 msgid "1ST PLACE"
 msgstr "1位"
 
-#: story/eggs.gd:1126
+#: story/eggs.gd:1128
 msgid "The duck squeaks a secret: \"%s\" unlocks the %s design."
 msgstr "アヒルがキュッと秘密をささやく：「%s」で%sデザインが解放される。"
 
-#: story/eggs.gd:1127
+#: story/eggs.gd:1129
 msgid "The duck has taught you everything it knows."
 msgstr "アヒルは知っていることをぜんぶ教えてくれた。"
 
-#: story/eggs.gd:1390
+#: story/eggs.gd:1392
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "珍品発見：%s（%d / %d）   %s"
 
-#: story/eggs.gd:1402
+#: story/eggs.gd:1404
 msgid "Every curiosity on the list is found."
 msgstr "リストの珍品をぜんぶ見つけた。"
 
@@ -6272,11 +6272,11 @@ msgstr " m/s"
 msgid "Bales carried"
 msgstr "ベール積載数"
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1000 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1005 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "拾う速度"
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1017
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1022
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "ボットベイで「%s」を試そう。Scoopieがみんな速くなるよ。"
 
@@ -6304,24 +6304,24 @@ msgid "Fly to %s"
 msgstr "%sへ飛ぶ"
 
 #: story/objectives.gd:473 story/objectives.gd:830 story/objectives.gd:1745
-#: story/world_parcels.gd:169 ui/bench_lists.gd:19 ui/globe_view.gd:335
+#: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:335
 #: ui/locker_editors.gd:333 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "ロケット"
 
-#: story/objectives.gd:473 story/objectives.gd:630 story/world_parcels.gd:169
+#: story/objectives.gd:473 story/objectives.gd:630 story/world_parcels.gd:171
 #: tools/walk_opening_drive.gd:1218 ui/rocket_picker.gd:276
 msgid "Other planets"
 msgstr "ほかの惑星"
 
 #: story/objectives.gd:616 story/objectives.gd:911 story/objectives.gd:1843
-#: story/objectives.gd:4593 story/world_parcels.gd:172 ui/ark_bridge.gd:186
+#: story/objectives.gd:4593 story/world_parcels.gd:174 ui/ark_bridge.gd:186
 #: ui/ark_bridge.gd:299
 msgid "Back to %s"
 msgstr "%sに戻る"
 
-#: story/objectives.gd:617 systems/glim/glim_guide.gd:200
+#: story/objectives.gd:617 systems/glim/glim_guide.gd:205
 msgid "We could fly to %s and start a crew there."
 msgstr "%sまで飛んで、そこでもクルーを作るのはどう？"
 
@@ -6367,7 +6367,7 @@ msgid "Find Parts in trash to build the Bot Bay."
 msgstr "ゴミの中からパーツを見つけて、ボットベイを建てよう。"
 
 #: story/objectives.gd:821 story/objectives.gd:1109 story/objectives.gd:1860
-#: systems/glim/glim_guide.gd:268
+#: systems/glim/glim_guide.gd:273
 msgid "Carry bales to the scale by the bin for %s."
 msgstr "ゴミ箱のそばのはかりへベールを運んで、%sを稼ごう。"
 
@@ -6375,8 +6375,8 @@ msgstr "ゴミ箱のそばのはかりへベールを運んで、%sを稼ごう�
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "%sに飛んで、作業台で「アップグレード」を開こう。"
 
-#: story/objectives.gd:874 systems/glim/glim_guide.gd:479 systems/glim/glim_guide.gd:796
-#: systems/glim/glim_guide.gd:989
+#: story/objectives.gd:874 systems/glim/glim_guide.gd:484 systems/glim/glim_guide.gd:801
+#: systems/glim/glim_guide.gd:994
 msgid "Add a Haul Bug here to carry the crew’s bales to the bin."
 msgstr "ここでHaul Bugを作って、クルーのベールをゴミ箱へ運んでもらおう。"
 
@@ -6427,7 +6427,7 @@ msgstr "あと%s"
 
 #: story/objectives.gd:1108 story/objectives.gd:1169 story/objectives.gd:1206
 #: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:203
-#: systems/glim/glim_guide.gd:269 ui/objective_card.gd:565
+#: systems/glim/glim_guide.gd:274 ui/objective_card.gd:565
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "ゴミ箱のそばのはかりへベールを運んで、キューブを稼ごう。"
 
@@ -6450,7 +6450,7 @@ msgstr "新しいヘックスを片づけてパーツを、ベールを燃やし
 
 #: story/objectives.gd:1145 story/objectives.gd:1148 story/objectives.gd:1153
 #: story/objectives.gd:1171 story/objectives.gd:1210 story/objectives.gd:1296
-#: story/objectives.gd:4327 story/survey_route.gd:222 systems/glim/glim_guide.gd:253
+#: story/objectives.gd:4327 story/survey_route.gd:222 systems/glim/glim_guide.gd:258
 #: ui/objective_card.gd:467
 msgid "Clean new hexes for Parts."
 msgstr "新しいヘックスを片づけてパーツを手に入れよう。"
@@ -6468,7 +6468,7 @@ msgstr "ボットベイでもう1台Scoopieを作れるよ。"
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1208 story/objectives.gd:4325 systems/glim/glim_guide.gd:251
+#: story/objectives.gd:1208 story/objectives.gd:4325 systems/glim/glim_guide.gd:256
 msgid "Scoop up scrap metal for Parts."
 msgstr "金属くずを集めてパーツを手に入れよう。"
 
@@ -6508,7 +6508,7 @@ msgstr "満杯のベールを燃やして、オービタルドライブの資金
 msgid "Build the Request Board at the workbench to earn cubes."
 msgstr "作業台で依頼ボードを作って、キューブを稼ごう。"
 
-#: story/objectives.gd:1339 systems/glim/glim_guide.gd:828
+#: story/objectives.gd:1339 systems/glim/glim_guide.gd:833
 msgid "Upgrade %s at the workbench while your crew cleans."
 msgstr "クルーが掃除している間に、作業台で「%s」を強化しよう。"
 
@@ -6529,7 +6529,7 @@ msgid "Release %s"
 msgstr "%sを出発させる"
 
 #: story/objectives.gd:1842 story/survey_route.gd:220 story/survey_route.gd:227
-#: systems/glim/glim_guide.gd:771 ui/system_map.gd:945
+#: systems/glim/glim_guide.gd:776 ui/system_map.gd:945
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "次は%sだよ。ロケットで行き先を選んでね。"
 
@@ -6736,7 +6736,7 @@ msgid "Signal %d%%. WREN is clearer now."
 msgstr "信号%d%%。WRENの声がはっきりしてきた。"
 
 #: story/star_peek.gd:84 story/tv_broadcast.gd:142 tools/ui_audit_run.gd:496
-#: ui/close_button.gd:40 ui/document_view.gd:54 ui/document_view.gd:95
+#: ui/close_button.gd:40 ui/document_view.gd:58 ui/document_view.gd:135
 #: ui/globe_view.gd:378 ui/juno_hub.gd:542 ui/juno_hub.gd:543
 #: ui/mouse_bar.gd:14 ui/photo_panel.gd:101 ui/profile_picker.gd:430
 #: ui/rocket_picker.gd:104 ui/telescope_view.gd:393 ui/tunes_picker.gd:352
@@ -8656,259 +8656,259 @@ msgstr "大きいものしか残っていない。"
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "Junoはまだスキャン中。少し待ってからもう一度。"
 
-#: systems/glim/glim_guide.gd:105 systems/glim/glim_guide.gd:183
+#: systems/glim/glim_guide.gd:105 systems/glim/glim_guide.gd:188
 msgid "Let's fly back to the workbench at home."
 msgstr "ロケットで最初の基地の作業台に戻ろう。"
 
-#: systems/glim/glim_guide.gd:156
+#: systems/glim/glim_guide.gd:161
 msgid "Lumi! Follow my light. For music, open %s."
 msgstr "Lumi！ぼくの光についてきて。音楽は%sから聴けるよ。"
 
-#: systems/glim/glim_guide.gd:177
+#: systems/glim/glim_guide.gd:182
 msgid "I'll lead you to the scale. Bring that bale!"
 msgstr "はかりまで案内するよ。ベールを持ってきて！"
 
-#: systems/glim/glim_guide.gd:179
+#: systems/glim/glim_guide.gd:184
 msgid "Full chest? Let's empty it at the bin."
 msgstr "収納がいっぱい？ゴミ箱で空にしよう。"
 
-#: systems/glim/glim_guide.gd:189
+#: systems/glim/glim_guide.gd:194
 msgid "Your builder is ready. Start it at the Bot Bay."
 msgstr "ファブリケーターの準備ができたよ。ボットベイで起動しよう。"
 
-#: systems/glim/glim_guide.gd:194
+#: systems/glim/glim_guide.gd:199
 msgid "Some robots have nothing left to do. Switch on the free Crew shuttle at the Bot Bay. It takes them where there is work."
 msgstr "やることがなくなったロボットがいるよ。ボットベイで無料のクルーシャトルをオンにしよう。仕事のある基地へ運んでくれるよ。"
 
-#: systems/glim/glim_guide.gd:210
+#: systems/glim/glim_guide.gd:215
 msgid "Press %s and choose Scan. I'll light up what's left. My upgrades are there too."
 msgstr "%sを押してスキャンを選ぶと、残りを照らすよ。ぼくの強化もそこだよ。"
 
-#: systems/glim/glim_guide.gd:216
+#: systems/glim/glim_guide.gd:221
 msgid "Press %s and choose Robots. Pick a dirty hex to send Scoopie there first."
 msgstr "%sで「ロボット」を選んでね。汚れたヘックスを選ぶとScoopieがそこから始めるよ。"
 
-#: systems/glim/glim_guide.gd:235
+#: systems/glim/glim_guide.gd:240
 msgid "Press %s and choose Scan. Diamonds mark metal for Parts."
 msgstr "%sを押してスキャンを選ぼう。ひし形の印が付いた金属くずからパーツを集めよう。"
 
-#: systems/glim/glim_guide.gd:248
+#: systems/glim/glim_guide.gd:253
 msgid "Save Parts for the Workshop. Your bales will be worth more."
 msgstr "作業場のためにパーツを集めよう。ベールの価値が上がるよ。"
 
-#: systems/glim/glim_guide.gd:265
+#: systems/glim/glim_guide.gd:270
 msgid "Press bales. Your Haul Bug burns them for %s."
 msgstr "ベールを作ろう。Haul Bugが燃やして%sにしてくれるよ。"
 
-#: systems/glim/glim_guide.gd:266
+#: systems/glim/glim_guide.gd:271
 msgid "Press bales. Your Haul Bug burns them for cubes."
 msgstr "ベールを作ろう。Haul Bugが燃やしてキューブにしてくれるよ。"
 
-#: systems/glim/glim_guide.gd:272
+#: systems/glim/glim_guide.gd:277
 msgid "We can afford the Depot at the home workbench. Bales are worth more with it."
 msgstr "最初の基地の作業台でデポを買えるよ。ベールの価値が上がるんだ。"
 
-#: systems/glim/glim_guide.gd:280
+#: systems/glim/glim_guide.gd:285
 msgid "Want a robot that builds robots? Look under Base."
 msgstr "ロボットを作るロボットが欲しい？「基地」を見てね。"
 
-#: systems/glim/glim_guide.gd:523
+#: systems/glim/glim_guide.gd:528
 msgid "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr "Haul Bugが来るまでは、ベールのそばで[%s]を押して、はかりまで運ぼう。"
 
-#: systems/glim/glim_guide.gd:536
+#: systems/glim/glim_guide.gd:541
 msgid "Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d burned!"
 msgstr "[%s]でScoopieのベールを拾おう。はかりに運べば、燃やしたベールが%d個になるよ！"
 
-#: systems/glim/glim_guide.gd:538
+#: systems/glim/glim_guide.gd:543
 msgid "Scoopie made a bale! Press [%s] beside it and take it to the scale."
 msgstr "Scoopieがベールを作ったよ！そばで[%s]を押して、はかりまで運ぼう。"
 
-#: systems/glim/glim_guide.gd:544
+#: systems/glim/glim_guide.gd:549
 msgid "This way to %s. I'll stay close."
 msgstr "%sはこっちだよ。そばにいるからね。"
 
-#: systems/glim/glim_guide.gd:553
+#: systems/glim/glim_guide.gd:558
 msgid "This way to %s. Double-tap [%s] to boost."
 msgstr "%sはこっちだよ。[%s]をすばやく2回押すと加速！"
 
-#: systems/glim/glim_guide.gd:556
+#: systems/glim/glim_guide.gd:561
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr "%sはこっちだよ。[%s]を押し込んだままで加速！"
 
-#: systems/glim/glim_guide.gd:557
+#: systems/glim/glim_guide.gd:562
 msgid "This way to %s. Hold [%s] to boost."
 msgstr "%sはこっちだよ。[%s]を長押しで加速！"
 
-#: systems/glim/glim_guide.gd:566
+#: systems/glim/glim_guide.gd:571
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "ほかの街にも物資が必要だね。作業台でロケットを強化しよう。"
 
-#: systems/glim/glim_guide.gd:571 ui/list_detail.gd:1045
+#: systems/glim/glim_guide.gd:576 ui/list_detail.gd:1045
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "スコップサイズIIなら一度に最大3個拾えるよ。"
 
-#: systems/glim/glim_guide.gd:578
+#: systems/glim/glim_guide.gd:583
 msgid "Follow my light to the east bank."
 msgstr "ぼくの光について東岸へ行こう。"
 
-#: systems/glim/glim_guide.gd:580
+#: systems/glim/glim_guide.gd:585
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr "クルーと一緒に東岸を片づけて、ロケットの部品を探そう。"
 
-#: systems/glim/glim_guide.gd:582
+#: systems/glim/glim_guide.gd:587
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr "%sでこの前哨基地を修理すると、運搬距離が短くなるよ。"
 
-#: systems/glim/glim_guide.gd:584
+#: systems/glim/glim_guide.gd:589
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr "この岸を片づけてロケットの部品を探そう。ぼくが道を照らすよ。"
 
-#: systems/glim/glim_guide.gd:597
+#: systems/glim/glim_guide.gd:602
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr "ロケットで%sを選んでね。今度はぼくも中に乗るよ！"
 
-#: systems/glim/glim_guide.gd:617
+#: systems/glim/glim_guide.gd:622
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
 msgstr "ここで掃除を続ける？{base}へ飛んで基地を起こすと{reward}がもらえるよ。"
 
-#: systems/glim/glim_guide.gd:631
+#: systems/glim/glim_guide.gd:636
 msgid "I flew down every street, Lumi. They're clear in all ten towns!"
 msgstr "通りをぜんぶ飛んで見てきたよ、Lumi。10の町、どこもきれいだ！"
 
-#: systems/glim/glim_guide.gd:633
+#: systems/glim/glim_guide.gd:638
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr "10の町が全部きれいになったよ、Lumi！Ochreのドリルがあれば68%を超えられるよ。"
 
-#: systems/glim/glim_guide.gd:673
+#: systems/glim/glim_guide.gd:678
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr "作業台でボットベイを作ろう。ぼくも仲間がほしいな。"
 
-#: systems/glim/glim_guide.gd:675
+#: systems/glim/glim_guide.gd:680
 msgid "The Bot Bay is ready. Let's make our first robot!"
 msgstr "ボットベイができたね。最初のロボットを作ろう！"
 
-#: systems/glim/glim_guide.gd:677
+#: systems/glim/glim_guide.gd:682
 msgid "Look at it go! Let's clear three hexes together."
 msgstr "見て、もう働いてる！一緒にヘックスを3個片づけよう。"
 
-#: systems/glim/glim_guide.gd:677
+#: systems/glim/glim_guide.gd:682
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr "ヘックスを3個片づけよう。Scoopieが片づけた分も数に入るよ。"
 
-#: systems/glim/glim_guide.gd:682
+#: systems/glim/glim_guide.gd:687
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr "クルーが次のヘックスを片づける間に、ベールを運ぼう。"
 
-#: systems/glim/glim_guide.gd:684 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:689 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear five hexes. I'll count the crew's, too."
 msgstr "ヘックスを5個片づけよう。クルーの分もぼくが数えるよ。"
 
-#: systems/glim/glim_guide.gd:694
+#: systems/glim/glim_guide.gd:699
 msgid "Your tools came along. Burn bales at the scale for %d%% more %s."
 msgstr "道具も持ってきたよ。はかりでベールを燃やすと%d%%多く%sがもらえるよ。"
 
-#: systems/glim/glim_guide.gd:696
+#: systems/glim/glim_guide.gd:701
 msgid "Your tools came along, Lumi. Burn bales at the scale for %s."
 msgstr "Lumi、道具も持ってきたよ。はかりでベールを燃やして%sを手に入れよう。"
 
-#: systems/glim/glim_guide.gd:698
+#: systems/glim/glim_guide.gd:703
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr "ヘックスは3個だよ、Lumi。あの跡をたどろう。"
 
-#: systems/glim/glim_guide.gd:701
+#: systems/glim/glim_guide.gd:706
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr "コイルが見つかったよ！ガーデン通りの発射台でロケットを作ろう。"
 
-#: systems/glim/glim_guide.gd:703
+#: systems/glim/glim_guide.gd:708
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr "ガーデン通りの印のある発射台でぼくらのロケットを作ろう。"
 
-#: systems/glim/glim_guide.gd:753
+#: systems/glim/glim_guide.gd:758
 msgid "Press bales. What our Haul Bug burns will help fund %s."
 msgstr "ベールを作ろう。Haul Bugが燃やした分が%sの資金になるよ。"
 
-#: systems/glim/glim_guide.gd:757 systems/glim/glim_guide.gd:823
+#: systems/glim/glim_guide.gd:762 systems/glim/glim_guide.gd:828
 msgid "For %s, a Bot Bay and Haul Bug can burn our bales here."
 msgstr "%sでボットベイとHaul Bugを作れば、ここでベールを燃やしてくれるよ。"
 
-#: systems/glim/glim_guide.gd:758
+#: systems/glim/glim_guide.gd:763
 msgid "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s."
 msgstr "ベールの価値が上がったよ！印の付いたヘックスを片づけて、はかりでベールを燃やそう。%sの資金になるよ。"
 
-#: systems/glim/glim_guide.gd:766
+#: systems/glim/glim_guide.gd:771
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr "ロケットで%sを選んで。あの星図が必要だよ。"
 
-#: systems/glim/glim_guide.gd:768
+#: systems/glim/glim_guide.gd:773
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr "%sに飛ぼう。観覧車に燃料電池があるよ。"
 
-#: systems/glim/glim_guide.gd:770
+#: systems/glim/glim_guide.gd:775
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "%sにスラスターを取りに行こう。重力に勝つぞ！"
 
-#: systems/glim/glim_guide.gd:808
+#: systems/glim/glim_guide.gd:813
 msgid "Help the crew clear the yard for the crane."
 msgstr "クルーと一緒に、クレーンのためにヤードを片づけよう。"
 
-#: systems/glim/glim_guide.gd:810
+#: systems/glim/glim_guide.gd:815
 msgid "Help the crew clear the streets below the mast."
 msgstr "クルーと一緒にマストの下の通りを片づけよう。"
 
-#: systems/glim/glim_guide.gd:812
+#: systems/glim/glim_guide.gd:817
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "クルーを手伝おう。あの観覧車が回るところを見たいな！"
 
-#: systems/glim/glim_guide.gd:814
+#: systems/glim/glim_guide.gd:819
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "これで6クルー！残りのヘックスを片づけてスラスターを手に入れよう。"
 
-#: systems/glim/glim_guide.gd:824
+#: systems/glim/glim_guide.gd:829
 msgid "Clear the hexes around the %s."
 msgstr "%sの周りのヘックスを片づけよう。"
 
-#: systems/glim/glim_guide.gd:826
+#: systems/glim/glim_guide.gd:831
 msgid "The crew can help us clear the rest of this patch."
 msgstr "残りはクルーと一緒に片づけよう。"
 
-#: systems/glim/glim_guide.gd:830
+#: systems/glim/glim_guide.gd:835
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "ガーデン通りの風力ポンプが見えた！クルーのためにヘックスを1個片づけよう。"
 
-#: systems/glim/glim_guide.gd:832
+#: systems/glim/glim_guide.gd:837
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "ぼくはここにいるよ、Lumi。修理クルーのためにヘックスを1個片づけよう。"
 
-#: systems/glim/glim_guide.gd:834
+#: systems/glim/glim_guide.gd:839
 msgid "Let's clear a spot for our crew at %s."
 msgstr "%sにクルーのための場所を作ろう。"
 
-#: systems/glim/glim_guide.gd:840
+#: systems/glim/glim_guide.gd:845
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "印の付いたヘックスを片づければ、前哨基地を修理できるよ。"
 
-#: systems/glim/glim_guide.gd:842
+#: systems/glim/glim_guide.gd:847
 msgid "This outpost needs repairs. Follow me!"
 msgstr "この前哨基地は修理が必要だよ。ついてきて！"
 
-#: systems/glim/glim_guide.gd:844
+#: systems/glim/glim_guide.gd:849
 msgid "Nothing is set up here. Let's build the trash bin first."
 msgstr "ここにはまだ何もないね。まずゴミ箱を建てよう。"
 
-#: systems/glim/glim_guide.gd:845
+#: systems/glim/glim_guide.gd:850
 msgid "I've marked a spot for the %s."
 msgstr "%sを建てる場所に印をつけたよ。"
 
-#: systems/glim/glim_guide.gd:849
+#: systems/glim/glim_guide.gd:854
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "クレーンを起こそう。あの船体プレートをロケットに取り付けるよ。"
 
-#: systems/glim/glim_guide.gd:854
+#: systems/glim/glim_guide.gd:859
 msgid "Wake the Windpump and every bale makes %s× as much!"
 msgstr "風力ポンプを起こすと、どのベールも今の%s倍の価値になるよ！"
 
-#: systems/glim/glim_guide.gd:856
+#: systems/glim/glim_guide.gd:861
 msgid "Time to wake the %s. Right this way!"
 msgstr "%sを起こそう。こっちだよ！"
 
@@ -10471,7 +10471,7 @@ msgstr "ロッカーで着替えよう"
 msgid "1 PLAY"
 msgstr "残り1回"
 
-#: ui/document_view.gd:86
+#: ui/document_view.gd:126
 msgid "MEMORY SHARD  ·  %s"
 msgstr "メモリーの破片  ·  %s"
 
@@ -27716,16 +27716,16 @@ msgid "Its mirrors can turn two suns into power for the trip home."
 msgstr "あそこの鏡でふたつの太陽の光を集めれば、帰るための電力になるよ。"
 
 #: data/story_arc.json:planets.ochre.half
-msgid "Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."
-msgstr "Lumi、トラックの記録を聞いて。何年も仕事を待っていたら、トカゲが住みついたんだって。"
+msgid "I found OH-7's old log. Years without one order. Then he noticed the lizard under his bumper."
+msgstr "OH-7の古い記録を見つけたよ。何年も指示がひとつもなかった。そしてある日、バンパーの下のトカゲに気づいたんだ。"
 
 #: data/story_arc.json:planets.ochre.arrive
 msgid "Two suns over Ochre. Enough light for a garden. You can fly back to Verdance from this pad."
 msgstr "Ochreには太陽がふたつ。庭には十分な光だね。この着陸パッドからVerdanceに戻れるよ。"
 
 #: data/story_arc.json:planets.ochre.leave
-msgid "That call for help is from Tidewell. You heard it before I did."
-msgstr "救難信号はTidewellから。きみのほうが先に聞きつけたね。"
+msgid "The voice is on Tidewell, Lumi. It calls every hour, on the hour. Nobody has answered yet."
+msgstr "声はTidewellからだよ、Lumi。毎時ちょうどに呼びかけてくる。まだ誰も答えていないんだ。"
 
 #: data/story_arc.json:planets.ochre.lamps
 msgid "Here it comes."
@@ -27751,6 +27751,142 @@ msgstr "受け取りのサインは、トカゲ1匹。"
 msgid "No more orders, OH-7. You can rest now. We'll leave the lights on."
 msgstr "もう次の指示はないよ、OH-7。ゆっくり休んで。灯りはつけておくからね。"
 
+#: data/story_arc.json:planets.ochre.juno data/story_arc.json:planets.anvil.juno
+msgid "WREN can't hear us yet. The tower is in the workbench, under Base."
+msgstr "WRENにはまだ、ぼくらの声が届かないんだ。信号塔は作業台の「基地」にあるよ。"
+
+#: data/story_arc.json:planets.ochre.juno
+msgid "My light caught a lunch tin under the trash. I think there's a name on the lid."
+msgstr "ぼくの光が、ゴミの下の弁当箱を照らしたよ。ふたに名前が書いてあるみたい。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sam_2].lines
+msgid "Sam Okafor, B shift. He hung his tally on the board every morning."
+msgstr "サム・オカフォー、B班。毎朝、札掛けに自分の札を掛けていたんだ。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_bay].lines
+msgid "The miners left their robot workshop in its crate. Let's unpack it."
+msgstr "採掘者たちはロボット工房を箱に入れたまま置いていった。開けてみよう。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base2].lines
+msgid "Put a roof on the old depot, Lumi. The crew will need the shade."
+msgstr "古い運搬基地に屋根をつけよう、Lumi。クルーには日陰がいるからね。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifter].lines
+msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
+msgstr "Ochreだけのロボットだよ。タイヤがやわらかいから、砂丘に沈まない。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_hex20].lines
+msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
+msgstr "車輪が鉱さいを細かくひいてくれた。砂はSifterに任せて、残りをお願い。"
+
+#: data/story_arc.json:planets.ochre.juno
+msgid "Sam took his breaks up here, in the shade. I think he left his goggles."
+msgstr "サムはここの日陰で休憩していた。ゴーグルを忘れていったみたいだね。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base3].lines
+msgid "There is water on Ochre now. The depot can grow with it."
+msgstr "Ochreに水が戻った。運搬基地も一緒に大きくできるよ。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters3].lines
+msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
+msgstr "鏡がひざまで砂に埋まっている。Sifterなら傷ひとつつけずに片づけられるよ。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
+msgid "The mirrors have light to spare. Give the depot a roof that makes power."
+msgstr "鏡の光はまだ余っている。運搬基地に、電気を作る屋根をつけよう。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
+msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
+msgstr "煙突に火が入ったけど、まわりの砂丘は崩れやすい。Sifterが5台いれば追いつけそうだ。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_lamp_1].lines
+msgid "I found Sam's map, Lumi. A lamp every forty paces, so nobody got lost in the dust."
+msgstr "サムの地図を見つけたよ、Lumi。砂ぼこりで誰も迷わないように、四十歩ごとにランプがあったんだ。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_glass].lines
+msgid "It still works. Walk the road and the rest will wake. The rocket will meet you at the far end."
+msgstr "まだ動くよ。道を歩けば、残りも目を覚ます。ロケットは向こうの端で待っているよ。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_spring].lines
+msgid "Sam wrote inside the last lid: goggles on at the Flats, even at night."
+msgstr "最後のふたの裏に、サムが書いていた。「平原ではゴーグルをつけること。夜でも」。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters8].lines
+msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
+msgstr "泉のランプには「水筒を全部満たせ」とある。次は砂丘の道だ。Sifterをもっと先に行かせよう。"
+
+#: data/story_arc.json:planets.ochre.juno
+msgid "For the dune road he wrote: if the dust comes, stay by a lamp. One of us will come."
+msgstr "砂丘の道のランプには「砂ぼこりが来たら、ランプのそばにいろ。誰かが迎えに行く」とある。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_wheel].lines
+msgid "At the smelter: warm your hands, then keep walking. He knew every lamp by heart."
+msgstr "製錬所のランプには「手を温めたら、また歩け」とある。サムはどのランプも覚えていたんだね。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_bench].lines
+msgid "Sam brought all of B shift down this road in the big storm. He counted them twice."
+msgstr "大嵐の日、サムはB班の全員を連れてこの道を下りた。人数を二回数えたんだって。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base5].lines
+msgid "That is the high side lit. The long roads need more power than the depot has now."
+msgstr "高い側はこれで全部ついた。長い道には、今の運搬基地より多くの電力がいるよ。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_truck_half].lines
+msgid "The longest road of all, Lumi. Sam says to bring a song for this one."
+msgstr "いちばん長い道だよ、Lumi。サムによると、ここには歌を一曲持っていくこと、だって。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_truck].lines
+msgid "Halfway. Sam slept here once, against the wheel of a truck. Best night of the job, he wrote."
+msgstr "ちょうど半分。サムは一度ここで、トラックの車輪にもたれて眠った。「この仕事で最高の夜」と書いてある。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_far_half].lines
+msgid "At the truck stop: say good night to the lizard. So it was here all along."
+msgstr "トラック休憩所には「トカゲにおやすみを言うこと」とある。あのトカゲ、ずっとここにいたんだね。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_far].lines
+msgid "He wrote about rain in this one. It rained here once. He drew a star next to it."
+msgstr "ここには雨のことが書いてある。一度だけ、ここに雨が降ったんだ。横に星の絵が描いてあるよ。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_last].lines
+msgid "No note in the next one. The mine closed before Sam got this far. It is ours to finish."
+msgstr "次のランプには何も書かれていない。サムがここまで来る前に、鉱山が閉じたんだ。続きはわたしたちが仕上げよう。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_switch].lines
+msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
+msgstr "今ので最後のランプだ。スイッチは運搬基地の塔にあるよ。さあ、帰ろう。"
+
+#: data/story_arc.json:planets.ochre.juno
+msgid "It's OH-7, the old truck. He says one thing, over and over: depot, come in."
+msgstr "古いトラックのOH-7だよ。同じことを何度も繰り返してる。「運搬基地、応答せよ」って。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_load_glass].lines
+msgid "One order was never sent: load 42. OH-7 can't roll now, but his little brother OH-3 can."
+msgstr "送り出されなかった注文がひとつある。積み荷42。OH-7はもう走れないけど、弟のOH-3なら走れるよ。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_haul_spring].lines
+msgid "Glass bricks, for a wall. The rest is at the spring. Walk ahead, Lumi, and he won't have to stop."
+msgstr "ガラスのレンガ。壁に使うんだね。残りは泉にあるよ。先を歩いて、Lumi。そうすればOH-3は止まらずにすむから。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_load_green].lines
+msgid "So that is load 42, a garden. The truck stop's cook ordered it, for the shade."
+msgstr "積み荷42は、庭だったんだ。休憩所の料理人が、日陰がほしくて注文したんだね。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_haul_flats].lines
+msgid "Gently now, OH-3. The palms have never been on a truck before."
+msgstr "そっとね、OH-3。ヤシの木はトラックに乗るのが初めてなんだ。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_haul_mirror].lines
+msgid "OH-7 keeps asking where his load is. I told him: under the lights, and on its way."
+msgstr "OH-7が、積み荷はどこだって何度も聞いてくるんだ。灯りの下を、そっちへ向かってるよって伝えておいた。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_haul_home].lines
+msgid "Last stretch, Lumi. OH-7 has switched on his headlights. One of them still works."
+msgstr "あと少しだよ、Lumi。OH-7がヘッドライトをつけてくれた。片方はまだ光るんだ。"
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_garden].lines
+msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
+msgstr "ここだよ、バンパーのそば。真ん中はあけておいてね。誰かが住んでるから。"
+
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
 msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
 msgstr "バケットホイールを片づけて起こそう。鉱さいを砂にひいて、Sifterが掃除できるようにしてくれる。"
@@ -27764,12 +27900,12 @@ msgid "Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim.
 msgstr "作業台でMk II Glideを取り付けて、採掘場のふちにあるベンチカットへ行こう。"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_4.why
-msgid "Wake the Wind Pump on the top bench. It is the first of our power for home."
-msgstr "一番上の段の風力ポンプを起こそう。帰るための最初の電力だ。"
+msgid "Wake the Wind Pump on the top bench. B shift boiled their tea on its power."
+msgstr "一番上の段の風力ポンプを起こそう。B班はその電力でお茶をわかしていたんだ。"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_5.why
-msgid "Turn the Sun Mirrors back to the suns. They make the rest of our power."
-msgstr "集光鏡をもう一度太陽に向けよう。残りの電力を作ってくれる。"
+msgid "Turn the Sun Mirrors back to the suns. They have looked at the ground for years."
+msgstr "集光鏡をもう一度太陽に向けよう。何年も地面ばかり見ていたんだ。"
 
 #: data/story_arc.json:planets.ochre.steps.rocket_tier_3.why
 msgid "Fit Mk III Halo at the workbench. Truck Stop OH-7 is a long way out."
@@ -27792,8 +27928,8 @@ msgid "At the rocket, pick Sun-Glass Flats. The suns melted its sand to glass."
 msgstr "ロケットで太陽ガラスの平原を選ぼう。太陽が砂を溶かしてガラスにした場所だ。"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_8.why
-msgid "Raise the Survey Mast. From the flats it can see all eight bases."
-msgstr "測量マストを立て直そう。平原からは八つの基地がすべて見える。"
+msgid "Raise the Survey Mast. The surveyor drew the whole mine from up there."
+msgstr "測量マストを立て直そう。測量士はあの上から鉱山全体を描いたんだ。"
 
 #: data/story_arc.json:planets.tidewell.reason
 msgid "Its sea water can be made into fuel. And someone is calling."
@@ -28166,10 +28302,6 @@ msgstr "ヘックス3個だよ、Lumi。ぼくの光についてきて。"
 #: data/story_arc.json:planets.anvil.juno
 msgid "Press what you carry into bales. The scale pays in Ingots here."
 msgstr "持っているものをベールにしよう。ここのはかりはインゴットで払ってくれるよ。"
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "WREN can't hear us yet. The tower is in the workbench, under Base."
-msgstr "WRENにはまだ、ぼくらの声が届かないんだ。信号塔は作業台の「基地」にあるよ。"
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "A Bot Bay next. Workbench, under Base."
@@ -32203,8 +32335,8 @@ msgid "A depot of our own"
 msgstr "自分たちの運搬基地"
 
 #: data/planets/ochre/chapters.json:chapters[own_depot].line
-msgid "They left this depot as it fell. Let's make it ours."
-msgstr "この運搬基地は崩れたまま残されていた。わたしたちのものにしよう。"
+msgid "They walked out and left the door open. Let's make this depot ours."
+msgstr "みんな、扉を開けたまま出ていった。この運搬基地をわたしたちのものにしよう。"
 
 #: data/planets/ochre/chapters.json:chapters[own_depot].done
 msgid "The depot has a Bot Bay, a roof and a Sand Sifter."
@@ -32299,6 +32431,42 @@ msgid "The crews can hold Ochre now. I would still like to see it green."
 msgstr "もうOchreはクルーに任せられる。それでも、緑になったところを見てみたいな。"
 
 #: data/planets/ochre/chapters.json:chapters[whole_pit].done
+msgid "More than half the pit is clean. B shift would know it again."
+msgstr "採掘場の半分以上がきれいになった。B班が見ても、ここだとわかるはず。"
+
+#: data/planets/ochre/chapters.json:chapters[new_log].title
+msgid "A new log"
+msgstr "新しい記録"
+
+#: data/planets/ochre/chapters.json:chapters[new_log].line
+msgid "OH-7 is writing again, Lumi. Nobody gave him an order to."
+msgstr "OH-7がまた書きはじめたよ、Lumi。誰にも言われていないのにね。"
+
+#: data/planets/ochre/chapters.json:chapters[new_log].done
+msgid "New page in the log: the lizard has picked a favourite plant."
+msgstr "記録の新しいページ。「トカゲにお気に入りの植物ができた」。"
+
+#: data/planets/ochre/chapters.json:chapters[deep_ground].title
+msgid "Deep ground"
+msgstr "深い地面"
+
+#: data/planets/ochre/chapters.json:chapters[deep_ground].line
+msgid "The rest lies deep, Lumi. OH-7 says he can wait. He is good at it."
+msgstr "残りは深いところだよ、Lumi。OH-7は待てると言ってる。待つのは得意だからね。"
+
+#: data/planets/ochre/chapters.json:chapters[deep_ground].done
+msgid "OH-7 heard water and checked his radiator. It was the spring."
+msgstr "OH-7は水の音を聞いてラジエーターを調べた。泉の音だったよ。"
+
+#: data/planets/ochre/chapters.json:chapters[last_dust].title
+msgid "The last of the dust"
+msgstr "最後の砂ぼこり"
+
+#: data/planets/ochre/chapters.json:chapters[last_dust].line
+msgid "OH-7's log is about rain today, Lumi. He has been dusty for years."
+msgstr "今日のOH-7の記録は雨のことだよ、Lumi。何年もほこりだらけだったからね。"
+
+#: data/planets/ochre/chapters.json:chapters[last_dust].done
 msgid "Ochre is clean. The spring runs across the pit."
 msgstr "Ochreはきれいになった。泉が採掘場を流れていく。"
 
@@ -32442,17 +32610,9 @@ msgstr "サムの入坑札を見つける"
 msgid "His shift tally is under the trash at the Fallen Wheel."
 msgstr "入坑札は、倒れた大車輪のゴミの下にある。"
 
-#: data/planets/ochre/route.json:objectives[ochre_sam_2].lines
-msgid "Sam Okafor, B shift. He hung his tally on the board every morning."
-msgstr "サム・オカフォー、B班。毎朝、札掛けに自分の札を掛けていたんだ。"
-
 #: data/planets/ochre/route.json:objectives[ochre_bay].desc
 msgid "Workbench, under Base. The depot needs its own workshop."
 msgstr "作業台の「基地」。運搬基地にも専用の作業場がいる。"
-
-#: data/planets/ochre/route.json:objectives[ochre_bay].lines
-msgid "The miners left their robot workshop in its crate. Let's unpack it."
-msgstr "採掘者たちはロボット工房を箱に入れたまま置いていった。開けてみよう。"
 
 #: data/planets/ochre/route.json:objectives[ochre_base2].text
 msgid "Rebuild the depot to level 2"
@@ -32466,10 +32626,6 @@ msgstr "運搬基地をレベル2に"
 msgid "Workbench, Upgrades tab. Room for one more robot."
 msgstr "作業台の「アップグレード」タブ。ロボットをもう1台置ける。"
 
-#: data/planets/ochre/route.json:objectives[ochre_base2].lines
-msgid "Put a roof on the old depot, Lumi. The crew will need the shade."
-msgstr "古い運搬基地に屋根をつけよう、Lumi。クルーには日陰がいるからね。"
-
 #: data/planets/ochre/route.json:objectives[ochre_sifter].text
 msgid "Build a Sand Sifter"
 msgstr "Sand Sifterを作る"
@@ -32478,10 +32634,6 @@ msgstr "Sand Sifterを作る"
 msgid "At the Bot Bay. Its drum sifts trash out of the sand."
 msgstr "ボットベイで作る。ドラムで砂からゴミをふるい出す。"
 
-#: data/planets/ochre/route.json:objectives[ochre_sifter].lines
-msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
-msgstr "Ochreだけのロボットだよ。タイヤがやわらかいから、砂丘に沈まない。"
-
 #: data/planets/ochre/route.json:objectives[ochre_hex20].text
 msgid "Clean 20 hexes on Ochre"
 msgstr "Ochreでヘックスを20個片づける"
@@ -32489,10 +32641,6 @@ msgstr "Ochreでヘックスを20個片づける"
 #: data/planets/ochre/route.json:objectives[ochre_hex20].desc
 msgid "Follow the marker. Your Sand Sifter's hexes count too."
 msgstr "マーカーをたどろう。Sand Sifterが片づけたヘックスも数える。"
-
-#: data/planets/ochre/route.json:objectives[ochre_hex20].lines
-msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
-msgstr "車輪が鉱さいを細かくひいてくれた。砂はSifterに任せて、残りをお願い。"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].text
 msgid "Find all three of Sam's things"
@@ -32538,10 +32686,6 @@ msgstr "運搬基地をレベル3に"
 msgid "Workbench, Upgrades tab. The spring gives the depot water."
 msgstr "作業台の「アップグレード」タブ。泉が運搬基地に水をくれる。"
 
-#: data/planets/ochre/route.json:objectives[ochre_base3].lines
-msgid "There is water on Ochre now. The depot can grow with it."
-msgstr "Ochreに水が戻った。運搬基地も一緒に大きくできるよ。"
-
 #: data/planets/ochre/route.json:objectives[ochre_seed].text
 msgid "Clean 2% of Ochre"
 msgstr "Ochreの2%をきれいにする"
@@ -32569,10 +32713,6 @@ msgstr "Sand Sifter 3台"
 #: data/planets/ochre/route.json:objectives[ochre_sifters3].desc
 msgid "At the Bot Bay. Sifters clear the sand round the mirrors."
 msgstr "ボットベイで作る。Sifterが鏡のまわりの砂を片づける。"
-
-#: data/planets/ochre/route.json:objectives[ochre_sifters3].lines
-msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
-msgstr "鏡がひざまで砂に埋まっている。Sifterなら傷ひとつつけずに片づけられるよ。"
 
 #: data/planets/ochre/route.json:objectives[ochre_power].text
 msgid "Clean 3% of Ochre"
@@ -32602,10 +32742,6 @@ msgstr "運搬基地をレベル4に"
 msgid "Workbench, Upgrades tab. Sun panels for the depot's roof."
 msgstr "作業台の「アップグレード」タブ。運搬基地の屋根に太陽光パネルを付ける。"
 
-#: data/planets/ochre/route.json:objectives[ochre_base4].lines
-msgid "The mirrors have light to spare. Give the depot a roof that makes power."
-msgstr "鏡の光はまだ余っている。運搬基地に、電気を作る屋根をつけよう。"
-
 #: data/planets/ochre/route.json:objectives[ochre_charge].text
 msgid "Clean 4% of Ochre"
 msgstr "Ochreの4%をきれいにする"
@@ -32634,10 +32770,6 @@ msgstr "Sand Sifter 5台"
 msgid "At the Bot Bay. The dunes between the bases are theirs."
 msgstr "ボットベイで作る。基地と基地の間の砂丘は、彼らの持ち場だ。"
 
-#: data/planets/ochre/route.json:objectives[ochre_sifters5].lines
-msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
-msgstr "煙突に火が入ったけど、まわりの砂丘は崩れやすい。Sifterが5台いれば追いつけそうだ。"
-
 #: data/planets/ochre/route.json:objectives[ochre_lamp_1].text
 msgid "Light the first lamp"
 msgstr "最初のランプをともす"
@@ -32645,10 +32777,6 @@ msgstr "最初のランプをともす"
 #: data/planets/ochre/route.json:objectives[ochre_lamp_1].desc
 msgid "It stands where the haul road leaves the depot."
 msgstr "運搬基地の出口、運搬路の始まるところに立っている。"
-
-#: data/planets/ochre/route.json:objectives[ochre_lamp_1].lines
-msgid "I found Sam's map, Lumi. A lamp every forty paces, so nobody got lost in the dust."
-msgstr "サムの地図を見つけたよ、Lumi。砂ぼこりで誰も迷わないように、四十歩ごとにランプがあったんだ。"
 
 #: data/planets/ochre/route.json:objectives[ochre_road_glass].text
 msgid "Light the road to Sun-Glass Flats"
@@ -32662,10 +32790,6 @@ msgstr "平原への道"
 msgid "Lamps wake as you pass. A buried one needs its hex clean."
 msgstr "そばを通るとランプがともる。埋もれているランプは、そのヘックスをきれいにしよう。"
 
-#: data/planets/ochre/route.json:objectives[ochre_road_glass].lines
-msgid "It still works. Walk the road and the rest will wake. The rocket will meet you at the far end."
-msgstr "まだ動くよ。道を歩けば、残りも目を覚ます。ロケットは向こうの端で待っているよ。"
-
 #: data/planets/ochre/route.json:objectives[ochre_road_spring].text
 msgid "Light the road to Spring Terraces"
 msgstr "泉の段々畑への道を照らす"
@@ -32677,10 +32801,6 @@ msgstr "泉への道"
 #: data/planets/ochre/route.json:objectives[ochre_road_spring].desc
 msgid "It starts at Sun-Glass Flats. Follow the marker."
 msgstr "太陽ガラスの平原から始まる。マーカーをたどろう。"
-
-#: data/planets/ochre/route.json:objectives[ochre_road_spring].lines
-msgid "Sam wrote inside the last lid: goggles on at the Flats, even at night."
-msgstr "最後のふたの裏に、サムが書いていた。「平原ではゴーグルをつけること。夜でも」。"
 
 #: data/planets/ochre/route.json:objectives[ochre_gates].text data/planets/ochre/route.json:goals[ochre_side_gates].text
 msgid "Water the six dry gardens"
@@ -32710,10 +32830,6 @@ msgstr "Sand Sifter 8台"
 msgid "At the Bot Bay. The next road runs through the dunes."
 msgstr "ボットベイで作ろう。次の道は砂丘を通る。"
 
-#: data/planets/ochre/route.json:objectives[ochre_sifters8].lines
-msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
-msgstr "泉のランプには「水筒を全部満たせ」とある。次は砂丘の道だ。Sifterをもっと先に行かせよう。"
-
 #: data/planets/ochre/route.json:objectives[ochre_road_slag].text
 msgid "Light the road to Slag Dunes"
 msgstr "鉱さいの砂丘への道を照らす"
@@ -32742,10 +32858,6 @@ msgstr "大車輪への道"
 msgid "It starts at Slag Dunes. The rocket meets you there."
 msgstr "鉱さいの砂丘から始まる。ロケットはそこで待っている。"
 
-#: data/planets/ochre/route.json:objectives[ochre_road_wheel].lines
-msgid "At the smelter: warm your hands, then keep walking. He knew every lamp by heart."
-msgstr "製錬所のランプには「手を温めたら、また歩け」とある。サムはどのランプも覚えていたんだね。"
-
 #: data/planets/ochre/route.json:objectives[ochre_road_bench].text
 msgid "Light the road to Bench Cut"
 msgstr "ベンチカットへの道を照らす"
@@ -32757,10 +32869,6 @@ msgstr "ベンチカットへの道"
 #: data/planets/ochre/route.json:objectives[ochre_road_bench].desc
 msgid "It starts at Slag Dunes and climbs to the pit's rim."
 msgstr "鉱さいの砂丘から始まり、採掘場のふちまで登っていく。"
-
-#: data/planets/ochre/route.json:objectives[ochre_road_bench].lines
-msgid "Sam brought all of B shift down this road in the big storm. He counted them twice."
-msgstr "大嵐の日、サムはB班の全員を連れてこの道を下りた。人数を二回数えたんだって。"
 
 #: data/planets/ochre/route.json:objectives[ochre_organ].text data/planets/ochre/route.json:goals[ochre_side_organ].text
 msgid "Bring back the wind organ"
@@ -32790,10 +32898,6 @@ msgstr "運搬基地をレベル5に"
 msgid "Workbench, Upgrades tab. The long roads need its power."
 msgstr "作業台の「アップグレード」タブ。長い道には運搬基地の電力がいる。"
 
-#: data/planets/ochre/route.json:objectives[ochre_base5].lines
-msgid "That is the high side lit. The long roads need more power than the depot has now."
-msgstr "高い側はこれで全部ついた。長い道には、今の運搬基地より多くの電力がいるよ。"
-
 #: data/planets/ochre/route.json:objectives[ochre_drawings].text
 msgid "Look at the miners' drawings"
 msgstr "鉱員たちの図面を見る"
@@ -32822,10 +32926,6 @@ msgstr "OH-7への道の半分"
 msgid "It starts at the depot. Follow the marker."
 msgstr "運搬基地から始まる。マーカーをたどろう。"
 
-#: data/planets/ochre/route.json:objectives[ochre_road_truck_half].lines
-msgid "The longest road of all, Lumi. Sam says to bring a song for this one."
-msgstr "いちばん長い道だよ、Lumi。サムによると、ここには歌を一曲持っていくこと、だって。"
-
 #: data/planets/ochre/route.json:objectives[ochre_road_truck].text
 msgid "Light the road to Truck Stop OH-7"
 msgstr "トラック休憩所OH-7への道を照らす"
@@ -32837,10 +32937,6 @@ msgstr "OH-7への道"
 #: data/planets/ochre/route.json:objectives[ochre_road_truck].desc
 msgid "On from the halfway lamp. Follow the marker."
 msgstr "中間のランプから先へ。マーカーをたどろう。"
-
-#: data/planets/ochre/route.json:objectives[ochre_road_truck].lines
-msgid "Halfway. Sam slept here once, against the wheel of a truck. Best night of the job, he wrote."
-msgstr "ちょうど半分。サムは一度ここで、トラックの車輪にもたれて眠った。「この仕事で最高の夜」と書いてある。"
 
 #: data/planets/ochre/route.json:objectives[ochre_road_far_half].text
 msgid "Light half the road to Mirror Field"
@@ -32854,10 +32950,6 @@ msgstr "鏡への道の半分"
 msgid "It starts at Sun-Glass Flats. Take the rocket there."
 msgstr "太陽ガラスの平原から始まる。ロケットで行こう。"
 
-#: data/planets/ochre/route.json:objectives[ochre_road_far_half].lines
-msgid "At the truck stop: say good night to the lizard. So it was here all along."
-msgstr "トラック休憩所には「トカゲにおやすみを言うこと」とある。あのトカゲ、ずっとここにいたんだね。"
-
 #: data/planets/ochre/route.json:objectives[ochre_road_far].text
 msgid "Light the road to Mirror Field"
 msgstr "鏡の原への道を照らす"
@@ -32869,10 +32961,6 @@ msgstr "鏡への道"
 #: data/planets/ochre/route.json:objectives[ochre_road_far].desc
 msgid "The second half runs down to the mirrors. Follow the marker."
 msgstr "後半は鏡のところまで下っていく。マーカーをたどろう。"
-
-#: data/planets/ochre/route.json:objectives[ochre_road_far].lines
-msgid "He wrote about rain in this one. It rained here once. He drew a star next to it."
-msgstr "ここには雨のことが書いてある。一度だけ、ここに雨が降ったんだ。横に星の絵が描いてあるよ。"
 
 #: data/planets/ochre/route.json:objectives[ochre_mirrors].text data/planets/ochre/route.json:goals[ochre_side_mirrors].text
 msgid "Light Sam's old sun line"
@@ -32902,10 +32990,6 @@ msgstr "最後の道"
 msgid "From Mirror Field to the lit road by OH-7."
 msgstr "鏡の原から、OH-7のそばの明るい道まで。"
 
-#: data/planets/ochre/route.json:objectives[ochre_road_last].lines
-msgid "No note in the next one. The mine closed before Sam got this far. It is ours to finish."
-msgstr "次のランプには何も書かれていない。サムがここまで来る前に、鉱山が閉じたんだ。続きはわたしたちが仕上げよう。"
-
 #: data/planets/ochre/route.json:objectives[ochre_switch].text
 msgid "Switch on Sam's lamp line"
 msgstr "サムのランプの道に明かりを入れる"
@@ -32917,10 +33001,6 @@ msgstr "明かりを入れる"
 #: data/planets/ochre/route.json:objectives[ochre_switch].desc
 msgid "At the depot's signal tower, press {interact}."
 msgstr "運搬基地の信号塔で{interact}を押そう。"
-
-#: data/planets/ochre/route.json:objectives[ochre_switch].lines
-msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
-msgstr "今ので最後のランプだ。スイッチは運搬基地の塔にあるよ。さあ、帰ろう。"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].text
 msgid "Answer the call from OH-7"
@@ -32950,10 +33030,6 @@ msgstr "ガラスを積む"
 msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
 msgstr "鉱さいの砂丘で、小さなトラックの横にある箱の前に立って、ひとつずつ{interact}を押そう。"
 
-#: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
-msgid "One order was never sent: load 42. OH-7 can't roll now, but his little brother OH-3 can."
-msgstr "送り出されなかった注文がひとつある。積み荷42。OH-7はもう走れないけど、弟のOH-3なら走れるよ。"
-
 #: data/planets/ochre/route.json:objectives[ochre_haul_spring].text
 msgid "Bring OH-3 to Spring Terraces"
 msgstr "OH-3を泉の段々畑まで連れていく"
@@ -32965,10 +33041,6 @@ msgstr "泉の段々畑へ"
 #: data/planets/ochre/route.json:objectives[ochre_haul_spring].desc
 msgid "Go ahead and clear his road. He waits if you fall far behind."
 msgstr "先に行って道をあけてあげよう。大きく遅れても、待っていてくれるよ。"
-
-#: data/planets/ochre/route.json:objectives[ochre_haul_spring].lines
-msgid "Glass bricks, for a wall. The rest is at the spring. Walk ahead, Lumi, and he won't have to stop."
-msgstr "ガラスのレンガ。壁に使うんだね。残りは泉にあるよ。先を歩いて、Lumi。そうすればOH-3は止まらずにすむから。"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].text
 msgid "Load six young plants"
@@ -32982,10 +33054,6 @@ msgstr "苗を積む"
 msgid "At Spring Terraces, press {interact} at each pot beside the truck."
 msgstr "泉の段々畑で、トラックの横にある鉢の前に立って、ひとつずつ{interact}を押そう。"
 
-#: data/planets/ochre/route.json:objectives[ochre_load_green].lines
-msgid "So that is load 42, a garden. The truck stop's cook ordered it, for the shade."
-msgstr "積み荷42は、庭だったんだ。休憩所の料理人が、日陰がほしくて注文したんだね。"
-
 #: data/planets/ochre/route.json:objectives[ochre_haul_flats].text
 msgid "Bring OH-3 to Sun-Glass Flats"
 msgstr "OH-3を太陽ガラスの平原まで連れていく"
@@ -32997,10 +33065,6 @@ msgstr "太陽ガラスの平原へ"
 #: data/planets/ochre/route.json:objectives[ochre_haul_flats].desc
 msgid "Roll the stones aside and open the gates."
 msgstr "石を転がしてどかし、門を開けよう。"
-
-#: data/planets/ochre/route.json:objectives[ochre_haul_flats].lines
-msgid "Gently now, OH-3. The palms have never been on a truck before."
-msgstr "そっとね、OH-3。ヤシの木はトラックに乗るのが初めてなんだ。"
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_mirror].text
 msgid "Bring OH-3 to Mirror Field"
@@ -33014,10 +33078,6 @@ msgstr "鏡の原へ"
 msgid "The long way round. Go ahead and clear his road."
 msgstr "ぐるりと遠回りの道。先に行って道をあけてあげよう。"
 
-#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].lines
-msgid "OH-7 keeps asking where his load is. I told him: under the lights, and on its way."
-msgstr "OH-7が、積み荷はどこだって何度も聞いてくるんだ。灯りの下を、そっちへ向かってるよって伝えておいた。"
-
 #: data/planets/ochre/route.json:objectives[ochre_haul_home].text
 msgid "Bring OH-3 to OH-7"
 msgstr "OH-3をOH-7のところへ連れていく"
@@ -33030,10 +33090,6 @@ msgstr "トラック休憩所OH-7へ"
 msgid "Clear his road. The truck stop is at the end of the lights."
 msgstr "道をあけてあげよう。灯りの終わりに、トラック休憩所があるよ。"
 
-#: data/planets/ochre/route.json:objectives[ochre_haul_home].lines
-msgid "Last stretch, Lumi. OH-7 has switched on his headlights. One of them still works."
-msgstr "あと少しだよ、Lumi。OH-7がヘッドライトをつけてくれた。片方はまだ光るんだ。"
-
 #: data/planets/ochre/route.json:objectives[ochre_garden].text
 msgid "Plant the garden at OH-7"
 msgstr "OH-7のそばに庭を作る"
@@ -33045,10 +33101,6 @@ msgstr "庭を作る"
 #: data/planets/ochre/route.json:objectives[ochre_garden].desc
 msgid "Press {interact} at each round bed in front of the old truck."
 msgstr "古いトラックの前にある丸い花壇で、ひとつずつ{interact}を押そう。"
-
-#: data/planets/ochre/route.json:objectives[ochre_garden].lines
-msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
-msgstr "ここだよ、バンパーのそば。真ん中はあけておいてね。誰かが住んでるから。"
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].text data/planets/ochre/route.json:goals[ochre_pct_25].text
 msgid "Clean 25% of Ochre"
@@ -37847,6 +37899,24 @@ msgstr ""
 "マーリットが外に立っている。シャトルは待ってくれないけれど、自分は待つと言う。だから、行くことにする。\n"
 "\n"
 "インゲル"
+
+#~ msgid "Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."
+#~ msgstr "Lumi、トラックの記録を聞いて。何年も仕事を待っていたら、トカゲが住みついたんだって。"
+
+#~ msgid "That call for help is from Tidewell. You heard it before I did."
+#~ msgstr "救難信号はTidewellから。きみのほうが先に聞きつけたね。"
+
+#~ msgid "Wake the Wind Pump on the top bench. It is the first of our power for home."
+#~ msgstr "一番上の段の風力ポンプを起こそう。帰るための最初の電力だ。"
+
+#~ msgid "Turn the Sun Mirrors back to the suns. They make the rest of our power."
+#~ msgstr "集光鏡をもう一度太陽に向けよう。残りの電力を作ってくれる。"
+
+#~ msgid "Raise the Survey Mast. From the flats it can see all eight bases."
+#~ msgstr "測量マストを立て直そう。平原からは八つの基地がすべて見える。"
+
+#~ msgid "They left this depot as it fell. Let's make it ours."
+#~ msgstr "この運搬基地は崩れたまま残されていた。わたしたちのものにしよう。"
 
 #~ msgid "One home. The bed was already dug. It was only waiting for the soil."
 #~ msgstr "ひとつ到着。花壇はもう掘ってあった。土を待つだけだったんだ。"
