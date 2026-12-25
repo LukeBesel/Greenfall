@@ -3995,27 +3995,27 @@ msgstr "E   ここでロケットを作る（%s）"
 msgid "The rocket needs %s."
 msgstr "ロケットには%sが必要です。"
 
-#: planet/sites/far_yard.gd:739 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:341
+#: planet/sites/far_yard.gd:741 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:341
 msgid "E   open locker"
 msgstr "E   ロッカーを開く"
 
-#: planet/sites/far_yard.gd:741
+#: planet/sites/far_yard.gd:743
 msgid "%s: wake this base first."
 msgstr "%s：先にこの基地を目覚めさせよう。"
 
-#: planet/sites/far_yard.gd:743
+#: planet/sites/far_yard.gd:745
 msgid "E   Build here: %s  (%s)"
 msgstr "E   ここに建てる：%s  (%s)"
 
-#: planet/sites/far_yard.gd:760
+#: planet/sites/far_yard.gd:762
 msgid "Built: %s. It belongs to this base."
 msgstr "完成：%s。この基地のものです。"
 
-#: planet/sites/far_yard.gd:792
+#: planet/sites/far_yard.gd:794
 msgid "Building it needs %s."
 msgstr "建てるには%sが必要です。"
 
-#: planet/sites/hub_hop.gd:1091
+#: planet/sites/hub_hop.gd:1104
 msgid "Losing height. Set down at Gantry Works."
 msgstr "高度が落ちてる。ガントリー工場に降りて。"
 
@@ -6231,7 +6231,7 @@ msgstr "残り %s"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "掃除を続けよう。ロボットが完成したら戻ってきてね。"
 
-#: story/objectives.gd:1753 systems/camp/bot_bay.gd:344 ui/bench_bots.gd:369
+#: story/objectives.gd:1753 systems/camp/bot_bay.gd:345 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "%sを出発させる"
 
@@ -8128,7 +8128,7 @@ msgstr "Junoのピンをたどって、ヘックスを片づけよう。"
 msgid "Your map pin stays put."
 msgstr "マップのピンはそのままだよ。"
 
-#: systems/camp/bot_bay.gd:132 ui/hud.gd:978
+#: systems/camp/bot_bay.gd:133 ui/hud.gd:978
 msgid "E   open the Bot Bay"
 msgstr "E   ボットベイを開く"
 

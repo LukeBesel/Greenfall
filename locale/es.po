@@ -3995,27 +3995,27 @@ msgstr "E   Construir el cohete aquí  (%s)"
 msgid "The rocket needs %s."
 msgstr "El cohete necesita %s."
 
-#: planet/sites/far_yard.gd:739 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:341
+#: planet/sites/far_yard.gd:741 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:341
 msgid "E   open locker"
 msgstr "E   abrir taquilla"
 
-#: planet/sites/far_yard.gd:741
+#: planet/sites/far_yard.gd:743
 msgid "%s: wake this base first."
 msgstr "%s: despierta primero esta base."
 
-#: planet/sites/far_yard.gd:743
+#: planet/sites/far_yard.gd:745
 msgid "E   Build here: %s  (%s)"
 msgstr "E   Construir aquí: %s  (%s)"
 
-#: planet/sites/far_yard.gd:760
+#: planet/sites/far_yard.gd:762
 msgid "Built: %s. It belongs to this base."
 msgstr "Construido: %s. Es de esta base."
 
-#: planet/sites/far_yard.gd:792
+#: planet/sites/far_yard.gd:794
 msgid "Building it needs %s."
 msgstr "Para construirlo hacen falta %s."
 
-#: planet/sites/hub_hop.gd:1091
+#: planet/sites/hub_hop.gd:1104
 msgid "Losing height. Set down at Gantry Works."
 msgstr "Pierdes altura. Aterriza en el Astillero del Pórtico."
 
@@ -6240,7 +6240,7 @@ msgstr "Quedan %s"
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr "Sigue limpiando. Vuelve cuando tu robot esté listo."
 
-#: story/objectives.gd:1753 systems/camp/bot_bay.gd:344 ui/bench_bots.gd:369
+#: story/objectives.gd:1753 systems/camp/bot_bay.gd:345 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "Activar %s"
 
@@ -8154,7 +8154,7 @@ msgstr "Sigue el marcador de Juno y limpia el hexágono."
 msgid "Your map pin stays put."
 msgstr "Tu marcador del mapa sigue en su sitio."
 
-#: systems/camp/bot_bay.gd:132 ui/hud.gd:978
+#: systems/camp/bot_bay.gd:133 ui/hud.gd:978
 msgid "E   open the Bot Bay"
 msgstr "E   abrir la Bahía de robots"
 

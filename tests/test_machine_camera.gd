@@ -1,0 +1,109 @@
+extends GutTest
+## The machines a player builds never stand between the camera and Lumi (YardArt.view_wall): the
+## camera comes in front of one, or climbs over it when he is right up against it.
+
+const R := 1840.0
+
+
+class Lumi:
+	extends Node3D
+	var model := Node3D.new()
+
+	func _init() -> void:
+		add_child(model)
+
+
+func _machine(id: String) -> Node3D:
+	var holder := Node3D.new()
+	add_child_autofree(holder)
+	holder.position = Vector3(0, R, 0)
+	match id:
+		"bot_bay":
+			var bay := BotBay.new()
+			holder.add_child(bay)
+			bay.setup(holder, "77")
+			bay.transform = Transform3D.IDENTITY
+			bay._show(true)
+		"fabricator":
+			holder.add_child(FabricatorModel.new())
+		"locker":
+			YardModels.locker(holder)
+			YardArt.view_wall(holder, Vector3(1.4, 2.4, 0.85), Vector3(0, 1.2, 0))
+	return holder
+
+
+func _camera(lumi: Node3D) -> SphereCam:
+	var cam := SphereCam.new()
+	cam.surface = SphereSurface.new(R)
+	cam.target = lumi
+	cam.input_enabled = false
+	add_child_autofree(cam)
+	cam.set_process(false)
+	cam.set_physics_process(false)
+	return cam
+
+
+func _look(cam: SphereCam, lumi: Node3D, at: Vector2, yaw: float) -> Vector3:
+	lumi.global_position = Vector3(at.x, R, at.y)
+	cam.reset_frame(Vector3(sin(yaw), 0, -cos(yaw)))
+	for i: int in 130:
+		cam.update_camera(1.0 / 60.0)
+	return cam.camera.global_position
+
+
+## How many of nine lines from the eye to Lumi meet the machine's own mesh.
+func _hidden(machine: Node3D, cam: SphereCam, lumi: Node3D) -> int:
+	var hits := 0
+	for sx: float in [-0.35, 0.0, 0.35]:
+		for y: float in [0.25, 0.6, 0.95]:
+			var to := lumi.global_position + Vector3.UP * y + cam.camera.global_basis.x * sx
+			for n: Node in machine.find_children("*", "MeshInstance3D", true, false):
+				var mi := n as MeshInstance3D
+				if mi.mesh == null or mi.visibility_range_begin > 0.0 or not mi.is_visible_in_tree():
+					continue
+				var inv := mi.global_transform.affine_inverse()
+				var mesh := mi.mesh.generate_triangle_mesh()
+				if mesh and not mesh.intersect_segment(inv * cam.camera.global_position, inv * to).is_empty():
+					hits += 1
+					break
+	return hits
+
+
+func test_no_machine_hides_lumi() -> void:
+	var lumi := Lumi.new()
+	add_child_autofree(lumi)
+	var cam := _camera(lumi)
+	for id: String in ["bot_bay", "fabricator", "locker"]:
+		var machine := _machine(id)
+		await wait_physics_frames(3)
+		for at: Vector2 in [Vector2(-3, 0), Vector2(3, 0), Vector2(0, -3), Vector2(0, 4), Vector2(-3, -3), Vector2(3, 3)]:
+			var toward := atan2(at.x, -at.y)  # his back to the machine: it is behind him, where the camera goes
+			for off: float in [-0.4, 0.0, 0.4]:
+				_look(cam, lumi, at, toward + off)
+				assert_lt(_hidden(machine, cam, lumi), 5, "%s at %s, %.1f off: he is in view" % [id, at, off])
+		machine.free()
+
+
+func test_a_close_view_stays_behind_him() -> void:
+	var lumi := Lumi.new()
+	add_child_autofree(lumi)
+	var cam := _camera(lumi)
+	_machine("bot_bay")
+	await wait_physics_frames(3)
+	var eye := _look(cam, lumi, Vector2(0, 3), PI)  # as at Stack Works, (5, 7.5): the bay's mouth behind him
+	assert_lt(eye.y - R, 2.4, "not from overhead")
+	assert_gt(eye.z, 1.2, "and not from inside the bay")
+
+
+func test_a_machine_not_built_is_no_wall() -> void:
+	var lumi := Lumi.new()
+	add_child_autofree(lumi)
+	var cam := _camera(lumi)
+	var free_eye := _look(cam, lumi, Vector2(0, 3), PI)
+	var bay := _machine("bot_bay").get_child(0) as BotBay
+	bay._show(false)
+	await wait_physics_frames(3)
+	assert_almost_eq(_look(cam, lumi, Vector2(0, 3), PI), free_eye, Vector3.ONE * 0.05, "the view is as with nothing there")
+	bay._show(true)
+	await wait_physics_frames(3)
+	assert_gt(_look(cam, lumi, Vector2(0, 3), PI).distance_to(free_eye), 1.0, "built, it counts")
