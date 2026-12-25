@@ -76,7 +76,8 @@ static func everything(host: Node) -> Dictionary:
 			out["Juno %s %s" % [slot, l["id"]]] = _juno.bind(slot, str(l["id"]), host)
 	out["rocket, new"] = _rocket.bind(1, ShipModel.COND_SOUND, [], host)
 	out["rocket, crashed"] = _rocket.bind(1, ShipModel.COND_WRECK, [], host)
-	out["rocket, patched"] = _rocket.bind(1, ShipModel.COND_PATCHED, ShipModel.PIECES, host)
+	out["rocket, patched"] = _rocket.bind(1, ShipModel.COND_PATCHED, [], host)  # held by straps
+	out["rocket, mended"] = _rocket.bind(1, ShipModel.COND_PATCHED, ShipModel.PIECES, host)
 	for look: int in range(1, ShipTiers.MAX_LOOK + 1):
 		out["rocket Mk %d" % look] = _rocket.bind(look, ShipModel.COND_SOUND, ShipModel.PIECES, host)
 	out["rocket smoke and dust"] = _flight.bind(host)

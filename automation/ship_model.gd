@@ -115,7 +115,9 @@ var _wreck_smoke: CPUParticles3D
 static func _load() -> void:
 	if not _parts.is_empty():
 		return
-	var scene: PackedScene = load(MODEL_PATH)
+	# Not load(): while fetch() has it on a thread, that would wait without serving the renderer, which the
+	# thread may be waiting for (BuildBudget.files_in).
+	var scene: PackedScene = FileLine.take(MODEL_PATH)
 	if scene != null:
 		var inst: Node = scene.instantiate()
 		for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
@@ -127,15 +129,13 @@ static func _load() -> void:
 
 
 ## In play, before the first ship is built (RobotsAhead): its file is read on a thread of its own, not in
-## the ship's frame.
+## the ship's frame. A ship that is built meanwhile takes the file over (_load).
 static func fetch() -> void:
 	if not _parts.is_empty() or not FileLine.ask(MODEL_PATH):
 		return
 	while FileLine.busy(MODEL_PATH):
 		await (Engine.get_main_loop() as SceneTree).process_frame
-	var file: Resource = FileLine.take(MODEL_PATH)  # held until _load() has the meshes
 	_load()
-	file = null
 
 
 static func points() -> Dictionary:

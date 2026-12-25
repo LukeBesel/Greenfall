@@ -55,6 +55,14 @@ func test_all_that_the_first_rocket_draws_is_drawn_ahead() -> void:
 	assert_eq(missing.values(), [])
 
 
+func test_drawing_ahead_leaves_nothing_in_the_save() -> void:
+	GameState.flags.erase("ship_style")
+	var before: Dictionary = GameState.flags.duplicate(true)
+	for make: Callable in RobotsAhead.machines():
+		autofree(make.call())
+	assert_eq(GameState.flags, before)
+
+
 func test_a_rocket_that_stands_is_not_drawn_ahead() -> void:
 	var without: int = RobotsAhead.machines().size()
 	GameState.orbit["rocket_owned"] = true

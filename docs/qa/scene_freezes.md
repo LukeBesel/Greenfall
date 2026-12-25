@@ -40,7 +40,7 @@ The garden before gives the MacBook's own count (18 draw, 18 special). Pictures 
 
 All of it is in the parts that are made in play, 8 s after loading, one at a time (`later_shaders`, `later_materials` and the new `later_layouts`). The loading lists got nothing new, so the loading screen has nothing more to wait for.
 
-**The rocket** (24 Dec 2026). The first one stopped the game for 11.7 s on the 2019 MacBook. Nothing of it is in the world until it is built, and nothing had prepared it. The audit builds it too now: new, crashed, patched, Mk I to VII, and the dust and smoke of its first flight. `RobotsAhead` also draws the new one ahead, and reads its model on a thread. The time has not been measured again on that Mac.
+**The rocket** (24 Dec 2026). The first one stopped the game for 11.7 s on the 2019 MacBook. Nothing of it is in the world until it is built, and nothing had prepared it. The audit builds it too now: new, crashed, patched, mended, Mk I to VII, and the dust and smoke of its first flight. `RobotsAhead` also draws the new one ahead, and reads its model on a thread. The time has not been measured again on that Mac.
 
 ## The first start
 

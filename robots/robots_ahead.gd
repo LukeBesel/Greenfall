@@ -289,9 +289,12 @@ static func bridge() -> Node3D:
 
 ## The rocket as it first stands on the launch pad (HubHop.park). Nothing of it is in the world before.
 static func rocket() -> Node3D:
+	var styled: bool = GameState.flags.has("ship_style")
 	var s := ShipModel.new()
 	s.ground_lights = false
 	s.refit(ShipTiers.look())
+	if not styled:  # asking ShipStyle for the colours makes the record: not in the save of a game without a rocket
+		GameState.flags.erase("ship_style")
 	return _idle(s)
 
 
