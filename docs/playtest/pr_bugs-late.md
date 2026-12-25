@@ -17,6 +17,7 @@ Each repair is one commit.
 
 **How it was tested**
 - Not run yet. Asked for: the three above, also without the repairs (`--base`), and `test_late_works test_late_ochre test_late_rime test_late_anvil`.
+- Repairs 1 and 3 are already in `team/update-one` (merged up to d9a4bb742, before any test ran). So the `--base` run can only show the tests of 2 and 4 failing; `test_late_step_clear` and the drill bit's test will pass there. That these two fail without their repairs is worked out from the code, not shown by a run.
 
 **UNTESTED**
 - Everything until the run is done. The game was not played for this and nothing was looked at: the finds come from reading the code and working out the places by hand.
