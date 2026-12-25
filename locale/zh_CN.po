@@ -2707,55 +2707,55 @@ msgstr "北"
 msgid "%d m"
 msgstr "%d 米"
 
-#: planet/planets/tidewell/lost_dive.gd:443
+#: planet/planets/tidewell/lost_dive.gd:461
 msgid "It has caught. Haul away."
 msgstr "钩住了。拉吧。"
 
-#: planet/planets/tidewell/lost_dive.gd:443 planet/planets/tidewell/lost_dive.gd:445 planet/planets/tidewell/lost_dive.gd:452
+#: planet/planets/tidewell/lost_dive.gd:461 planet/planets/tidewell/lost_dive.gd:463 planet/planets/tidewell/lost_dive.gd:470
 msgid "{interact}  hold to haul     {ui_cancel}  leave"
 msgstr "{interact}  按住往上拉     {ui_cancel}  离开"
 
-#: planet/planets/tidewell/lost_dive.gd:445
+#: planet/planets/tidewell/lost_dive.gd:463
 msgid "It has caught. Haul while the swell lifts the boat, rest while it drops."
 msgstr "钩住了。浪把船托起来时就拉，船落下去时就歇一歇。"
 
-#: planet/planets/tidewell/lost_dive.gd:452
+#: planet/planets/tidewell/lost_dive.gd:470
 msgid "The sea has gone calm. Just haul."
 msgstr "海面平静下来了。只管拉吧。"
 
-#: planet/planets/tidewell/lost_dive.gd:497
+#: planet/planets/tidewell/lost_dive.gd:515
 msgid "Everything is up. She can rest now."
 msgstr "东西都捞上来了。它现在可以休息了。"
 
-#: planet/planets/tidewell/lost_dive.gd:505
+#: planet/planets/tidewell/lost_dive.gd:523
 msgid "{@move}  move the hook     {interact}  hold to lower     {ui_cancel}  leave"
 msgstr "{@move}  移动吊钩     {interact}  按住放下     {ui_cancel}  离开"
 
-#: planet/planets/tidewell/lost_dive.gd:507
+#: planet/planets/tidewell/lost_dive.gd:525
 msgid "Hook the old net and pull it clear."
 msgstr "钩住旧渔网，把它拉开。"
 
-#: planet/planets/tidewell/lost_dive.gd:508
+#: planet/planets/tidewell/lost_dive.gd:526
 msgid "There is her bell. Hook it and bring it up."
 msgstr "那是它的钟。钩住它，拉上来。"
 
-#: planet/planets/tidewell/lost_dive.gd:509
+#: planet/planets/tidewell/lost_dive.gd:527
 msgid "The bell's rope pulled the hatch open. Down there: the purser's tin box."
 msgstr "钟绳把舱口拉开了。下面是事务长的铁皮盒。"
 
-#: planet/planets/tidewell/lost_dive.gd:510
+#: planet/planets/tidewell/lost_dive.gd:528
 msgid "Nothing left to fetch. She can rest now."
 msgstr "没有要捞的东西了。它现在可以休息了。"
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Calm: haul"
 msgstr "平静：拉"
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Lifting: haul"
 msgstr "上升：拉"
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Dropping: rest"
 msgstr "下降：歇"
 

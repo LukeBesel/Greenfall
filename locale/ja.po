@@ -2707,55 +2707,55 @@ msgstr "北"
 msgid "%d m"
 msgstr "%d m"
 
-#: planet/planets/tidewell/lost_dive.gd:443
+#: planet/planets/tidewell/lost_dive.gd:461
 msgid "It has caught. Haul away."
 msgstr "かかった。引き上げよう。"
 
-#: planet/planets/tidewell/lost_dive.gd:443 planet/planets/tidewell/lost_dive.gd:445 planet/planets/tidewell/lost_dive.gd:452
+#: planet/planets/tidewell/lost_dive.gd:461 planet/planets/tidewell/lost_dive.gd:463 planet/planets/tidewell/lost_dive.gd:470
 msgid "{interact}  hold to haul     {ui_cancel}  leave"
 msgstr "{interact}  長押しで引く     {ui_cancel}  離れる"
 
-#: planet/planets/tidewell/lost_dive.gd:445
+#: planet/planets/tidewell/lost_dive.gd:463
 msgid "It has caught. Haul while the swell lifts the boat, rest while it drops."
 msgstr "かかった。うねりが船を持ち上げたら引いて、下がるあいだは休もう。"
 
-#: planet/planets/tidewell/lost_dive.gd:452
+#: planet/planets/tidewell/lost_dive.gd:470
 msgid "The sea has gone calm. Just haul."
 msgstr "海が静かになった。そのまま引こう。"
 
-#: planet/planets/tidewell/lost_dive.gd:497
+#: planet/planets/tidewell/lost_dive.gd:515
 msgid "Everything is up. She can rest now."
 msgstr "ぜんぶ引き上げた。もう、ゆっくり休めるね。"
 
-#: planet/planets/tidewell/lost_dive.gd:505
+#: planet/planets/tidewell/lost_dive.gd:523
 msgid "{@move}  move the hook     {interact}  hold to lower     {ui_cancel}  leave"
 msgstr "{@move}  フックを動かす     {interact}  長押しで下ろす     {ui_cancel}  離れる"
 
-#: planet/planets/tidewell/lost_dive.gd:507
+#: planet/planets/tidewell/lost_dive.gd:525
 msgid "Hook the old net and pull it clear."
 msgstr "古い網にフックをかけて、引きはがそう。"
 
-#: planet/planets/tidewell/lost_dive.gd:508
+#: planet/planets/tidewell/lost_dive.gd:526
 msgid "There is her bell. Hook it and bring it up."
 msgstr "あの船の鐘だ。フックをかけて引き上げよう。"
 
-#: planet/planets/tidewell/lost_dive.gd:509
+#: planet/planets/tidewell/lost_dive.gd:527
 msgid "The bell's rope pulled the hatch open. Down there: the purser's tin box."
 msgstr "鐘のロープがハッチを引き開けた。その下に、パーサーのブリキの箱がある。"
 
-#: planet/planets/tidewell/lost_dive.gd:510
+#: planet/planets/tidewell/lost_dive.gd:528
 msgid "Nothing left to fetch. She can rest now."
 msgstr "もう引き上げるものはない。ゆっくり休めるね。"
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Calm: haul"
 msgstr "静か：引く"
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Lifting: haul"
 msgstr "上がる：引く"
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Dropping: rest"
 msgstr "下がる：休む"
 

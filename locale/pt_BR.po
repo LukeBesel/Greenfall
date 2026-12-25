@@ -2707,55 +2707,55 @@ msgstr "N"
 msgid "%d m"
 msgstr "%d m"
 
-#: planet/planets/tidewell/lost_dive.gd:443
+#: planet/planets/tidewell/lost_dive.gd:461
 msgid "It has caught. Haul away."
 msgstr "Enganchou. Pode puxar."
 
-#: planet/planets/tidewell/lost_dive.gd:443 planet/planets/tidewell/lost_dive.gd:445 planet/planets/tidewell/lost_dive.gd:452
+#: planet/planets/tidewell/lost_dive.gd:461 planet/planets/tidewell/lost_dive.gd:463 planet/planets/tidewell/lost_dive.gd:470
 msgid "{interact}  hold to haul     {ui_cancel}  leave"
 msgstr "{interact}  segurar para puxar     {ui_cancel}  sair"
 
-#: planet/planets/tidewell/lost_dive.gd:445
+#: planet/planets/tidewell/lost_dive.gd:463
 msgid "It has caught. Haul while the swell lifts the boat, rest while it drops."
 msgstr "Enganchou. Puxe quando a onda erguer o barco e descanse quando ele descer."
 
-#: planet/planets/tidewell/lost_dive.gd:452
+#: planet/planets/tidewell/lost_dive.gd:470
 msgid "The sea has gone calm. Just haul."
 msgstr "O mar se acalmou. É só puxar."
 
-#: planet/planets/tidewell/lost_dive.gd:497
+#: planet/planets/tidewell/lost_dive.gd:515
 msgid "Everything is up. She can rest now."
 msgstr "Está tudo aqui em cima. Agora ela pode descansar."
 
-#: planet/planets/tidewell/lost_dive.gd:505
+#: planet/planets/tidewell/lost_dive.gd:523
 msgid "{@move}  move the hook     {interact}  hold to lower     {ui_cancel}  leave"
 msgstr "{@move}  mover o gancho     {interact}  segurar para descer     {ui_cancel}  sair"
 
-#: planet/planets/tidewell/lost_dive.gd:507
+#: planet/planets/tidewell/lost_dive.gd:525
 msgid "Hook the old net and pull it clear."
 msgstr "Enganche a rede velha e puxe-a para longe."
 
-#: planet/planets/tidewell/lost_dive.gd:508
+#: planet/planets/tidewell/lost_dive.gd:526
 msgid "There is her bell. Hook it and bring it up."
 msgstr "Ali está o sino dela. Enganche e traga para cima."
 
-#: planet/planets/tidewell/lost_dive.gd:509
+#: planet/planets/tidewell/lost_dive.gd:527
 msgid "The bell's rope pulled the hatch open. Down there: the purser's tin box."
 msgstr "A corda do sino abriu a escotilha. Lá embaixo: a caixa de lata do comissário de bordo."
 
-#: planet/planets/tidewell/lost_dive.gd:510
+#: planet/planets/tidewell/lost_dive.gd:528
 msgid "Nothing left to fetch. She can rest now."
 msgstr "Não falta mais nada para buscar. Agora ela pode descansar."
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Calm: haul"
 msgstr "Calmo: puxe"
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Lifting: haul"
 msgstr "Subindo: puxe"
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Dropping: rest"
 msgstr "Descendo: descanse"
 

@@ -2704,55 +2704,55 @@ msgstr "[Ñ ~]"
 msgid "%d m"
 msgstr "[%d m ~]"
 
-#: planet/planets/tidewell/lost_dive.gd:443
+#: planet/planets/tidewell/lost_dive.gd:461
 msgid "It has caught. Haul away."
 msgstr "[Îţ ĥàš çàûĝĥţ. Ĥàûļ àŵàý. ~~~~~~]"
 
-#: planet/planets/tidewell/lost_dive.gd:443 planet/planets/tidewell/lost_dive.gd:445 planet/planets/tidewell/lost_dive.gd:452
+#: planet/planets/tidewell/lost_dive.gd:461 planet/planets/tidewell/lost_dive.gd:463 planet/planets/tidewell/lost_dive.gd:470
 msgid "{interact}  hold to haul     {ui_cancel}  leave"
 msgstr "[{interact}  ĥôļð ţô ĥàûļ     {ui_cancel}  ļéàvé ~~~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/lost_dive.gd:445
+#: planet/planets/tidewell/lost_dive.gd:463
 msgid "It has caught. Haul while the swell lifts the boat, rest while it drops."
 msgstr "[Îţ ĥàš çàûĝĥţ. Ĥàûļ ŵĥîļé ţĥé šŵéļļ ļîƒţš ţĥé bôàţ, ŕéšţ ŵĥîļé îţ ðŕôþš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/lost_dive.gd:452
+#: planet/planets/tidewell/lost_dive.gd:470
 msgid "The sea has gone calm. Just haul."
 msgstr "[Ţĥé šéà ĥàš ĝôñé çàļm. Ĵûšţ ĥàûļ. ~~~~~~~~~]"
 
-#: planet/planets/tidewell/lost_dive.gd:497
+#: planet/planets/tidewell/lost_dive.gd:515
 msgid "Everything is up. She can rest now."
 msgstr "[Évéŕýţĥîñĝ îš ûþ. Šĥé çàñ ŕéšţ ñôŵ. ~~~~~~~~~]"
 
-#: planet/planets/tidewell/lost_dive.gd:505
+#: planet/planets/tidewell/lost_dive.gd:523
 msgid "{@move}  move the hook     {interact}  hold to lower     {ui_cancel}  leave"
 msgstr "[{@move}  môvé ţĥé ĥôôķ     {interact}  ĥôļð ţô ļôŵéŕ     {ui_cancel}  ļéàvé ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/lost_dive.gd:507
+#: planet/planets/tidewell/lost_dive.gd:525
 msgid "Hook the old net and pull it clear."
 msgstr "[Ĥôôķ ţĥé ôļð ñéţ àñð þûļļ îţ çļéàŕ. ~~~~~~~~~]"
 
-#: planet/planets/tidewell/lost_dive.gd:508
+#: planet/planets/tidewell/lost_dive.gd:526
 msgid "There is her bell. Hook it and bring it up."
 msgstr "[Ţĥéŕé îš ĥéŕ béļļ. Ĥôôķ îţ àñð bŕîñĝ îţ ûþ. ~~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/lost_dive.gd:509
+#: planet/planets/tidewell/lost_dive.gd:527
 msgid "The bell's rope pulled the hatch open. Down there: the purser's tin box."
 msgstr "[Ţĥé béļļ'š ŕôþé þûļļéð ţĥé ĥàţçĥ ôþéñ. Ðôŵñ ţĥéŕé: ţĥé þûŕšéŕ'š ţîñ bôx. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/lost_dive.gd:510
+#: planet/planets/tidewell/lost_dive.gd:528
 msgid "Nothing left to fetch. She can rest now."
 msgstr "[Ñôţĥîñĝ ļéƒţ ţô ƒéţçĥ. Šĥé çàñ ŕéšţ ñôŵ. ~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Calm: haul"
 msgstr "[Çàļm: ĥàûļ ~]"
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Lifting: haul"
 msgstr "[Ļîƒţîñĝ: ĥàûļ ~~]"
 
-#: planet/planets/tidewell/lost_dive.gd:575
+#: planet/planets/tidewell/lost_dive.gd:593
 msgid "Dropping: rest"
 msgstr "[Ðŕôþþîñĝ: ŕéšţ ~~]"
 
