@@ -3,7 +3,7 @@
   "guide": {
     "foot": {"beam_m": 2.6, "tall_m": 90, "low_m": 3.8, "tip_m": 2.8, "arrow_m": 2.6, "every_m": 6.5, "clear_m": 4, "ahead_m": 90, "lift_m": 0.12},
     "sled": {"beam_m": 3.0, "tall_m": 90, "low_m": 4.0, "tip_m": 3.2, "arrow_m": 3.2, "every_m": 8.5, "clear_m": 5, "ahead_m": 125, "lift_m": 0.12},
-    "boat": {"beam_m": 4.5, "tall_m": 120, "low_m": 6.0, "tip_m": 5.0, "arrow_m": 5.0, "every_m": 14, "clear_m": 10, "ahead_m": 190, "lift_m": 0.45}
+    "boat": {"beam_m": 4.5, "tall_m": 120, "low_m": 6.0, "tip_m": 5.0, "arrow_m": 5.0, "every_m": 14, "clear_m": 10, "ahead_m": 190, "lift_m": 0.7}
   },
   "races": [
     {"id": "vd_town", "planet": "verdance", "ride": "foot", "name": "Town Dash", "rival": "Scoopie", "rival_s": 60, "robot": ["scoopie", "modern"], "prize": {"head": "straw", "name": "Straw hat"}, "tip": "The boost mats fill your boost at once. Steer over them.", "course": {"site": 0, "points": [[-6, -90], [15, -90], [15, -126], [54, -126], [54, -57], [126, -57], [126, -90], [-57, -90], [-57, -126], [-21, -126], [-21, -90]], "gates_m": 34, "half_m": 3.0, "pads_m": 110}},

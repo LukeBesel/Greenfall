@@ -34,6 +34,7 @@ func setup(cfg: Dictionary, frame: Callable) -> void:
 	mat.shader = ARROWS
 	mat.set_shader_parameter("tint", TINT)
 	mat.set_shader_parameter("flow", 0.0 if Settings.reduced_motion else 1.0)
+	mat.render_priority = 18  # after the sea, which is see-through too and would lie over them
 	_trail.material_override = mat
 	_trail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_trail.custom_aabb = AABB(-Vector3.ONE * 5000.0, Vector3.ONE * 10000.0)  # it follows Lumi round the globe
