@@ -630,31 +630,31 @@ msgstr ""
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr ""
 
-#: fauna/fauna.gd:2675
+#: fauna/fauna.gd:2681
 msgid "E   pet %s"
 msgstr ""
 
-#: fauna/fauna.gd:2676
+#: fauna/fauna.gd:2682
 msgid "E   pet the cat"
 msgstr ""
 
-#: fauna/fauna.gd:2734
+#: fauna/fauna.gd:2740
 msgid "E   scatter crumbs for the birds"
 msgstr ""
 
-#: fauna/fauna.gd:2782
+#: fauna/fauna.gd:2788
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr ""
 
-#: fauna/fauna.gd:2838
+#: fauna/fauna.gd:2844
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr ""
 
-#: fauna/fauna.gd:3270 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3276 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr ""
 
-#: fauna/fauna.gd:3359 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3365 planet/planets/tidewell/sea_life.gd:1018
 msgid "Photo taken: %s. It's in your Collection."
 msgstr ""
 
