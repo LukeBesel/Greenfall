@@ -453,6 +453,8 @@ func _sweep() -> void:
 	_swept = true
 	var r: float = HALF.length()
 	land.call("clear_disc", place.origin.normalized(), r + 2.5)
+	for p: Vector3 in spots:  # no boulder on a bright thing
+		land.call("clear_disc", p.normalized(), 3.0)
 	var globe: OrbitPlanet = _globe()
 	if globe == null or keep_out == null or globe.field == null:
 		return

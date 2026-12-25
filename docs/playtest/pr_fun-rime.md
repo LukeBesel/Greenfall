@@ -17,13 +17,14 @@ Nothing is timed or lost, the card never asks for it, and everything is done wit
 **What changed**
 - New: `planet/planets/rime/ice_suns.gd` (the play), `ice_suns_props.gd` (the models, built in code; no picture, sound or model file).
 - `planet/planets/rime/hooks.gd`: five lines that put it into the world.
-- New test `tests/test_rime_ice_suns.gd`. Words in six languages: `tools/words/new/playtest-fun-rime.json`.
+- New tests: `tests/test_rime_ice_suns.gd` (reached, finished, saved, not twice) and `tests/test_rime_ice_suns_ground.gd` (the same place on Rime's real ground, bases and junk). Words in six languages: `tools/words/new/playtest-fun-rime.json`.
 - Saves: one new flag, `rime_fun_ice_suns`, written only after he has met the frame. Older saves need no change. Once met, its place is saved and never moves.
 - Its place is looked for near the home camp, away from yards, the trail, the late works' ground, the frozen moments and the ice from the sky. If there is no room it does not appear, and the log says so.
 - To look at it: `--rime-suns` puts all of it before Lumi, `--rime-suns=5` with five suns hanging.
 
 **How it was tested**
-Not run yet: `test_rime_ice_suns`, `test_rime_fun`, `test_rime_finish`, `test_planet_hooks` and `test_keys_in_text` wait in the test queue. So far nothing of this has run in Godot, not even the import.
+- First run (83516a8c9, together with eleven other branches): `test_rime_ice_suns` did not load and `test_rime_ice_suns_ground` failed 3 of 3. One cause: `ice_suns_props.gd` had a lambda that ended inside a `match`, which GDScript cannot read, so nothing of the ice suns loaded. `test_rime_fun` (3), `test_rime_finish` (16), `test_planet_hooks` (7) and `test_keys_in_text` (3) passed.
+- Repaired since: the two lambdas now call functions of their own. Boulders are also kept off the bright things. **Not run again yet.**
 
 **UNTESTED**
 - How it looks, by day, by night, on Low, and whether the snow it stands on meets the ground well. No picture was made.

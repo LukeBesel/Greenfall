@@ -106,73 +106,80 @@ static func ribbon(c: int) -> Mesh:
 
 ## As they lie in the snow.
 static func thing(c: int) -> Mesh:
-	return _made("thing%d" % c, func(b: Moment.Bits) -> void:
-		var key: String = COLOURS[c]
-		match c:
-			0:  # a cup of red berries
-				b.turned("gloss#ece8dc", [Vector2(0.0, 0.0), Vector2(0.12, 0.0), Vector2(0.155, 0.06), Vector2(0.17, 0.15), Vector2(0.155, 0.15), Vector2(0.135, 0.06), Vector2(0.0, 0.04)])
-				for k: int in 14:
-					var a: float = k * 2.4
-					var r: float = 0.128 * sqrt((k + 0.5) / 14.0)
-					b.ball("gloss" + key, 0.041, Vector3(cos(a) * r, 0.15 + 0.045 * (1.0 - r / 0.13), sin(a) * r), Vector3.ONE, 12)
-			1:  # six blue buttons on their card
-				b.box(PAPER, Vector3(0.34, 0.012, 0.26), Vector3(0, 0.05, 0), Vector3(16, 0, 4), 0.004)
-				for k: int in 6:
-					var at := Vector3(-0.105 + 0.105 * (k % 3), 0.0, -0.06 + 0.12 * floorf(k / 3.0))
-					_button(b, "gloss" + key, KitMesh.xf(Vector3(0, 0.058, 0), Vector3(16, 0, 4)) * at, 0.043, Vector3(16, 0, 4))
-			2:  # a long curl of orange peel
-				var pts := PackedVector3Array()
-				for k: int in 34:
-					var u: float = k / 33.0
-					pts.append(Vector3(cos(u * 15.0) * (0.17 - 0.1 * u), 0.035 + 0.27 * u, sin(u * 15.0) * (0.17 - 0.1 * u)))
-				b.tube("soft" + key, pts, 0.03, 8)
-			3:  # a fir twig
-				_twig(b, "soft" + key, Vector3(-0.27, 0.05, 0.02), Vector3(0.3, 0.12, -0.03), 13, 0.13)
-				_twig(b, "soft" + key, Vector3(-0.1, 0.07, 0.01), Vector3(0.12, 0.11, 0.2), 8, 0.1)
-			_:  # a ball of yellow wool
-				b.ball("soft" + key, 0.135, Vector3(0, 0.12, 0))
-				for k: int in 5:
-					var ring := PackedVector3Array()
-					var turn := Basis.from_euler(Vector3(k * 0.7, k * 1.9, 0.4))
-					for i: int in 25:
-						ring.append(turn * Vector3(cos(i * TAU / 24.0) * 0.136, 0.02 * (k - 2), sin(i * TAU / 24.0) * 0.136) + Vector3(0, 0.12, 0))
-					b.tube("soft" + key, ring, 0.011, 6)
-				b.tube("soft" + key, PackedVector3Array([Vector3(0.12, 0.05, 0.05), Vector3(0.2, 0.012, 0.09), Vector3(0.27, 0.012, 0.03), Vector3(0.36, 0.012, 0.08)]), 0.011, 6))
+	return _made("thing%d" % c, func(b: Moment.Bits) -> void: _put_thing(b, c))
+
+
+## (Not in the lambda itself: a lambda cannot end inside a match.)
+static func _put_thing(b: Moment.Bits, c: int) -> void:
+	var key: String = COLOURS[c]
+	match c:
+		0:  # a cup of red berries
+			b.turned("gloss#ece8dc", [Vector2(0.0, 0.0), Vector2(0.12, 0.0), Vector2(0.155, 0.06), Vector2(0.17, 0.15), Vector2(0.155, 0.15), Vector2(0.135, 0.06), Vector2(0.0, 0.04)])
+			for k: int in 14:
+				var a: float = k * 2.4
+				var r: float = 0.128 * sqrt((k + 0.5) / 14.0)
+				b.ball("gloss" + key, 0.041, Vector3(cos(a) * r, 0.15 + 0.045 * (1.0 - r / 0.13), sin(a) * r), Vector3.ONE, 12)
+		1:  # six blue buttons on their card
+			b.box(PAPER, Vector3(0.34, 0.012, 0.26), Vector3(0, 0.05, 0), Vector3(16, 0, 4), 0.004)
+			for k: int in 6:
+				var at := Vector3(-0.105 + 0.105 * (k % 3), 0.0, -0.06 + 0.12 * floorf(k / 3.0))
+				_button(b, "gloss" + key, KitMesh.xf(Vector3(0, 0.058, 0), Vector3(16, 0, 4)) * at, 0.043, Vector3(16, 0, 4))
+		2:  # a long curl of orange peel
+			var pts := PackedVector3Array()
+			for k: int in 34:
+				var u: float = k / 33.0
+				pts.append(Vector3(cos(u * 15.0) * (0.17 - 0.1 * u), 0.035 + 0.27 * u, sin(u * 15.0) * (0.17 - 0.1 * u)))
+			b.tube("soft" + key, pts, 0.03, 8)
+		3:  # a fir twig
+			_twig(b, "soft" + key, Vector3(-0.27, 0.05, 0.02), Vector3(0.3, 0.12, -0.03), 13, 0.13)
+			_twig(b, "soft" + key, Vector3(-0.1, 0.07, 0.01), Vector3(0.12, 0.11, 0.2), 8, 0.1)
+		_:  # a ball of yellow wool
+			b.ball("soft" + key, 0.135, Vector3(0, 0.12, 0))
+			for k: int in 5:
+				var ring := PackedVector3Array()
+				var turn := Basis.from_euler(Vector3(k * 0.7, k * 1.9, 0.4))
+				for i: int in 25:
+					ring.append(turn * Vector3(cos(i * TAU / 24.0) * 0.136, 0.02 * (k - 2), sin(i * TAU / 24.0) * 0.136) + Vector3(0, 0.12, 0))
+				b.tube("soft" + key, ring, 0.011, 6)
+			b.tube("soft" + key, PackedVector3Array([Vector3(0.12, 0.05, 0.05), Vector3(0.2, 0.012, 0.09), Vector3(0.27, 0.012, 0.03), Vector3(0.36, 0.012, 0.08)]), 0.011, 6)
 
 
 ## The same, laid in a sun: a pattern no wider than the star's waist.
 static func inside(c: int) -> Mesh:
-	return _made("inside%d" % c, func(b: Moment.Bits) -> void:
-		var key: String = COLOURS[c]
-		match c:
-			0:
-				b.ball("gloss" + key, 0.036, Vector3.ZERO, Vector3.ONE, 12)
-				for k: int in 9:
-					var a: float = k * TAU / 9.0
-					b.ball("gloss" + key, 0.03, Vector3(cos(a), 0, sin(a)) * 0.135, Vector3.ONE, 12)
-			1:
-				_button(b, "gloss" + key, Vector3.ZERO, 0.05, Vector3.ZERO)
-				for k: int in 5:
-					var a: float = k * TAU / 5.0 - PI * 0.5
-					_button(b, "gloss" + key, Vector3(cos(a), 0, sin(a)) * 0.125, 0.042, Vector3.ZERO)
-			2:
-				var pts := PackedVector3Array()
-				for k: int in 40:
-					var u: float = k / 39.0
-					pts.append(Vector3(cos(u * 14.5), 0, sin(u * 14.5)) * (0.02 + 0.145 * u))
-				b.tube("soft" + key, pts, 0.017, 6)
-			3:
-				for k: int in 5:
-					var a: float = k * TAU / 5.0 - PI * 0.5
-					_twig(b, "soft" + key, Vector3(cos(a), 0, sin(a)) * 0.02, Vector3(cos(a), 0, sin(a)) * 0.165, 5, 0.05)
-			_:
-				for k: int in 4:
-					var ring := PackedVector3Array()
-					for i: int in 25:
-						var a: float = i * TAU / 24.0
-						var r: float = 0.055 + 0.028 * k + 0.012 * sin(a * 3.0 + k * 2.0)
-						ring.append(Vector3(cos(a) * r, 0.008 * sin(a * 2.0 + k), sin(a) * r))
-					b.tube("soft" + key, ring, 0.011, 6))
+	return _made("inside%d" % c, func(b: Moment.Bits) -> void: _put_inside(b, c))
+
+
+static func _put_inside(b: Moment.Bits, c: int) -> void:
+	var key: String = COLOURS[c]
+	match c:
+		0:
+			b.ball("gloss" + key, 0.036, Vector3.ZERO, Vector3.ONE, 12)
+			for k: int in 9:
+				var a: float = k * TAU / 9.0
+				b.ball("gloss" + key, 0.03, Vector3(cos(a), 0, sin(a)) * 0.135, Vector3.ONE, 12)
+		1:
+			_button(b, "gloss" + key, Vector3.ZERO, 0.05, Vector3.ZERO)
+			for k: int in 5:
+				var a: float = k * TAU / 5.0 - PI * 0.5
+				_button(b, "gloss" + key, Vector3(cos(a), 0, sin(a)) * 0.125, 0.042, Vector3.ZERO)
+		2:
+			var pts := PackedVector3Array()
+			for k: int in 40:
+				var u: float = k / 39.0
+				pts.append(Vector3(cos(u * 14.5), 0, sin(u * 14.5)) * (0.02 + 0.145 * u))
+			b.tube("soft" + key, pts, 0.017, 6)
+		3:
+			for k: int in 5:
+				var a: float = k * TAU / 5.0 - PI * 0.5
+				_twig(b, "soft" + key, Vector3(cos(a), 0, sin(a)) * 0.02, Vector3(cos(a), 0, sin(a)) * 0.165, 5, 0.05)
+		_:
+			for k: int in 4:
+				var ring := PackedVector3Array()
+				for i: int in 25:
+					var a: float = i * TAU / 24.0
+					var r: float = 0.055 + 0.028 * k + 0.012 * sin(a * 3.0 + k * 2.0)
+					ring.append(Vector3(cos(a) * r, 0.008 * sin(a * 2.0 + k), sin(a) * r))
+				b.tube("soft" + key, ring, 0.011, 6)
 
 
 static func _button(b: Moment.Bits, key: String, at: Vector3, r: float, deg: Vector3) -> void:
@@ -233,8 +240,13 @@ static func _poured(shape: int, r: float, rings: Array) -> ArrayMesh:
 static func ice(shape: int) -> Mesh:
 	return KitMesh.cached("rime_ice_suns:ice%d" % shape, func() -> Mesh:
 		var h: float = 0.05
-		return _poured(shape, SUN_R, [[0.0, h, Color(1, 1, 1, 0.3)], [0.5, h * 1.05, Color(1, 1, 1, 0.36)], [0.84, h * 0.95, Color(1, 1, 1, 0.55)], [0.96, h * 0.6, Color(1, 1, 1, 0.8)], [1.0, 0.0, Color(1, 1, 1, 0.92)],
-			[0.96, -h * 0.6, Color(1, 1, 1, 0.8)], [0.84, -h * 0.95, Color(1, 1, 1, 0.55)], [0.5, -h * 1.05, Color(1, 1, 1, 0.36)], [0.0, -h, Color(1, 1, 1, 0.3)]])) as Mesh
+		var rings: Array = []
+		for half: Array in [[0.0, 1.0, 0.3], [0.5, 1.05, 0.36], [0.84, 0.95, 0.55], [0.96, 0.6, 0.8]]:
+			rings.append([half[0], h * float(half[1]), Color(1, 1, 1, half[2])])
+		var under: Array = rings.map(func(top: Array) -> Array: return [top[0], -float(top[1]), top[2]])
+		under.reverse()
+		rings.append([1.0, 0.0, Color(1, 1, 1, 0.92)])
+		return _poured(shape, SUN_R, rings + under)) as Mesh
 
 
 ## A sun's own look: its light (emission) is set as the night comes.
