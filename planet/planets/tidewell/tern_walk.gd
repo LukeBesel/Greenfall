@@ -282,11 +282,11 @@ func _fly() -> void:
 	var up: Vector3 = _nest.global_basis.y
 	for k: int in _terns.size():
 		var tern: Node3D = _terns[k]
-		var wings: Array[Node] = tern.get_child(0).find_children("Wing*", "", true, false)
+		var fly: MultiMeshInstance3D = tern.get_node("Fly")
+		fly.visible = not done(k)
+		(tern.get_node("Sit") as Node3D).visible = done(k)
 		if done(k):
 			tern.global_transform = _nest.global_transform * Props.box_top(k, count())
-			for w: Node in wings:
-				(w as Node3D).visible = false
 			continue
 		var a: float = _t * (0.42 + 0.05 * k) + TAU * k / maxf(1.0, _terns.size())
 		var out: float = 9.0 + 2.5 * k
@@ -294,8 +294,7 @@ func _fly() -> void:
 		var ahead: Vector3 = _nest.global_basis.z * cos(a) - _nest.global_basis.x * sin(a)
 		tern.global_position = _nest.global_position + flat * out + up * (FLY_M + 1.5 * k + sin(_t * 0.7 + k))
 		tern.global_basis = Basis(up.cross(ahead).normalized(), up, ahead) * Basis(Vector3.BACK, 0.3)
-		for w: Node in wings:
-			(w as Node3D).rotation.z = sin(_t * 9.0 + k) * 0.5 * (1.0 if (w as Node3D).name.ends_with("L") else -1.0)
+		Props.Watch.pose(fly, 0, Props.tern_at(false), _t * 9.0 + k, 0.55)
 
 
 # --- The card ------------------------------------------------------------------------------------

@@ -94,7 +94,7 @@ func test_a_lamp_wakes_as_lumi_passes_and_stays_awake_in_the_save() -> void:
 
 
 func test_a_buried_lamp_waits_for_its_hex() -> void:
-	var k: int = OchreLampLine.BURIED_EVERY - 4
+	var k: int = 4
 	var def := {"trail": "road", "key": line.roads[0]["key"], "from": 0}
 	for i: int in k:
 		line._wake_near(_by(i))
