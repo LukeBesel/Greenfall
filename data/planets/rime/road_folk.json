@@ -1,0 +1,13 @@
+{
+  "_doc": "Two old things by Rime's trails that want a lift (planet/sites/road_folk_lifts.gd, docs/ADJUSTING.md 'What wants a lift on the later planets'). from / to: the bases (site) it waits by and longs for; out_m: about how far from the pad of `from` it stands, on a trail's verge where there is a trail. say: when Lumi first comes near; take: as it comes along; home: as it gets off. Bubbles as in data/banter.json, once a game and only while play is free. Things, not people: they never speak.",
+  "folk": {
+    "ball": {"from": 0, "to": 1, "out_m": 95.0, "prompt": "E   Take the beach ball along",
+      "say": [{"juno": "A beach ball. On Rime."}, {"lumi": "Somebody packed for another planet."}],
+      "take": [{"juno": "The cold let its air down. It needs to warm up."}],
+      "home": [{"lumi": "Look, it's round again!"}, {"juno": "That's the steam. I'd puff up here, too."}]},
+    "shovel": {"from": 3, "to": 6, "out_m": 95.0, "prompt": "E   Take the snow shovel along",
+      "say": [{"juno": "A snow shovel. It looks worn out."}, {"lumi": "It must have been snowing the whole time."}],
+      "take": [{"lumi": "It would like to see something green."}],
+      "home": [{"juno": "Things that grow, and nothing to shovel."}, {"lumi": "I think it wants to be planted, too."}]}
+  }
+}

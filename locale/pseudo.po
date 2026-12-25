@@ -6518,11 +6518,11 @@ msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 msgid "E   Fix the workbench"
 msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1329
+#: scenes/slice_orbit.gd:1331
 msgid "The radio is by the workbench now, out of the way."
 msgstr "[Ţĥé ŕàðîô îš bý ţĥé ŵôŕķbéñçĥ ñôŵ, ôûţ ôƒ ţĥé ŵàý. ~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1478 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1480 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -32475,6 +32475,54 @@ msgstr "[Þĥôţô: Šļàĝ Ĝôàţ ~~~]"
 msgid "It was already up there. It looked at Lumi as if he were the one who was lost."
 msgstr "[Îţ ŵàš àļŕéàðý ûþ ţĥéŕé. Îţ ļôôķéð àţ Ļûmî àš îƒ ĥé ŵéŕé ţĥé ôñé ŵĥô ŵàš ļôšţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/anvil/road_folk.json:folk.bolts.prompt
+msgid "E   Take the bolt figure along"
+msgstr "E   [Ţàķé ţĥé bôļţ ƒîĝûŕé àļôñĝ ~~~~~~]"
+
+#: data/planets/anvil/road_folk.json:folk.bolts.say[0].juno
+msgid "Somebody built that from nuts and bolts."
+msgstr "[Šômébôðý bûîļţ ţĥàţ ƒŕôm ñûţš àñð bôļţš. ~~~~~~~~~~~]"
+
+#: data/planets/anvil/road_folk.json:folk.bolts.say[1].lumi
+msgid "And gave it a flag to hold."
+msgstr "[Àñð ĝàvé îţ à ƒļàĝ ţô ĥôļð. ~~~~~~]"
+
+#: data/planets/anvil/road_folk.json:folk.bolts.take[0].juno
+msgid "A flag, and not one train to wave at."
+msgstr "[À ƒļàĝ, àñð ñôţ ôñé ţŕàîñ ţô ŵàvé àţ. ~~~~~~~~~~]"
+
+#: data/planets/anvil/road_folk.json:folk.bolts.home[0].juno
+msgid "Tracks, wagons, signals. All for you."
+msgstr "[Ţŕàçķš, ŵàĝôñš, šîĝñàļš. Àļļ ƒôŕ ýôû. ~~~~~~~~~~]"
+
+#: data/planets/anvil/road_folk.json:folk.bolts.home[1].lumi
+msgid "It just waved one through. I saw it."
+msgstr "[Îţ ĵûšţ ŵàvéð ôñé ţĥŕôûĝĥ. Î šàŵ îţ. ~~~~~~~~~~]"
+
+#: data/planets/anvil/road_folk.json:folk.rod.prompt
+msgid "E   Take the fishing rod along"
+msgstr "E   [Ţàķé ţĥé ƒîšĥîñĝ ŕôð àļôñĝ ~~~~~~]"
+
+#: data/planets/anvil/road_folk.json:folk.rod.say[0].juno
+msgid "A fishing rod? What do you catch on Anvil?"
+msgstr "[À ƒîšĥîñĝ ŕôð? Ŵĥàţ ðô ýôû çàţçĥ ôñ Àñvîļ? ~~~~~~~~~~~~]"
+
+#: data/planets/anvil/road_folk.json:folk.rod.say[1].lumi
+msgid "Patience, mostly."
+msgstr "[Þàţîéñçé, môšţļý. ~~~]"
+
+#: data/planets/anvil/road_folk.json:folk.rod.take[0].juno
+msgid "I know a place with still water."
+msgstr "[Î ķñôŵ à þļàçé ŵîţĥ šţîļļ ŵàţéŕ. ~~~~~~~~]"
+
+#: data/planets/anvil/road_folk.json:folk.rod.home[0].lumi
+msgid "No bites yet."
+msgstr "[Ñô bîţéš ýéţ. ~~]"
+
+#: data/planets/anvil/road_folk.json:folk.rod.home[1].juno
+msgid "Give it a few hundred years."
+msgstr "[Ĝîvé îţ à ƒéŵ ĥûñðŕéð ýéàŕš. ~~~~~~~]"
+
 #: data/planets/anvil/robots_character.json:traits.hammers.text
 msgid "Still listens for the shift bell."
 msgstr "[Šţîļļ ļîšţéñš ƒôŕ ţĥé šĥîƒţ béļļ. ~~~~~~~~~]"
@@ -33930,6 +33978,54 @@ msgstr "[Îţ ðôéš ļôôķ à bîţ béţţéŕ. ~~~~~~]"
 #: data/planets/ochre/odd_finds.json:finds[birthday_nut].line
 msgid "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home."
 msgstr "[À çàñðļé îñ à ŵĥééļ ñûţ. Ţĥé çàŕð îš šîĝñéð bý àļļ ôƒ B šĥîƒţ. Îţ šàýš ţĥéŕé ŵîļļ bé à ŕéàļ çàķé àţ ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.boat.prompt
+msgid "E   Take the toy boat along"
+msgstr "E   [Ţàķé ţĥé ţôý bôàţ àļôñĝ ~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.boat.say[0].juno
+msgid "That is a boat. In a desert."
+msgstr "[Ţĥàţ îš à bôàţ. Îñ à ðéšéŕţ. ~~~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.boat.say[1].lumi
+msgid "It must have missed the tide."
+msgstr "[Îţ mûšţ ĥàvé mîššéð ţĥé ţîðé. ~~~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.boat.take[0].juno
+msgid "It only wants to see some water."
+msgstr "[Îţ ôñļý ŵàñţš ţô šéé šômé ŵàţéŕ. ~~~~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.boat.home[0].juno
+msgid "There's your water, little boat."
+msgstr "[Ţĥéŕé'š ýôûŕ ŵàţéŕ, ļîţţļé bôàţ. ~~~~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.boat.home[1].lumi
+msgid "It wants to look at it first."
+msgstr "[Îţ ŵàñţš ţô ļôôķ àţ îţ ƒîŕšţ. ~~~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.vane.prompt
+msgid "E   Take the weathervane along"
+msgstr "E   [Ţàķé ţĥé ŵéàţĥéŕvàñé àļôñĝ ~~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.vane.say[0].juno
+msgid "A weathervane, down here, out of the wind."
+msgstr "[À ŵéàţĥéŕvàñé, ðôŵñ ĥéŕé, ôûţ ôƒ ţĥé ŵîñð. ~~~~~~~~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.vane.say[1].lumi
+msgid "It has pointed the same way for years."
+msgstr "[Îţ ĥàš þôîñţéð ţĥé šàmé ŵàý ƒôŕ ýéàŕš. ~~~~~~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.vane.take[0].juno
+msgid "I know a place where the wind never stops."
+msgstr "[Î ķñôŵ à þļàçé ŵĥéŕé ţĥé ŵîñð ñévéŕ šţôþš. ~~~~~~~~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.vane.home[0].lumi
+msgid "North. No, east. No, north."
+msgstr "[Ñôŕţĥ. Ñô, éàšţ. Ñô, ñôŕţĥ. ~~~~~~]"
+
+#: data/planets/ochre/road_folk.json:folk.vane.home[1].juno
+msgid "I think it's happy."
+msgstr "[Î ţĥîñķ îţ'š ĥàþþý. ~~~~]"
 
 #: data/planets/ochre/robots_character.json:traits.two_suns.text
 msgid "Can't decide which sun to look at."
@@ -35819,6 +35915,54 @@ msgstr "[Ţô ţĥé ðàý šĥîƒţ, ƒŕôm ţĥé ñîĝĥţ šĥîƒţ: à
 msgid "One parcel, still tied. The crew didn't even shake it."
 msgstr "[Ôñé þàŕçéļ, šţîļļ ţîéð. Ţĥé çŕéŵ ðîðñ'ţ évéñ šĥàķé îţ. ~~~~~~~~~~~~~~~~]"
 
+#: data/planets/rime/road_folk.json:folk.ball.prompt
+msgid "E   Take the beach ball along"
+msgstr "E   [Ţàķé ţĥé béàçĥ bàļļ àļôñĝ ~~~~~~]"
+
+#: data/planets/rime/road_folk.json:folk.ball.say[0].juno
+msgid "A beach ball. On Rime."
+msgstr "[À béàçĥ bàļļ. Ôñ Ŕîmé. ~~~~~]"
+
+#: data/planets/rime/road_folk.json:folk.ball.say[1].lumi
+msgid "Somebody packed for another planet."
+msgstr "[Šômébôðý þàçķéð ƒôŕ àñôţĥéŕ þļàñéţ. ~~~~~~~~~]"
+
+#: data/planets/rime/road_folk.json:folk.ball.take[0].juno
+msgid "The cold let its air down. It needs to warm up."
+msgstr "[Ţĥé çôļð ļéţ îţš àîŕ ðôŵñ. Îţ ñééðš ţô ŵàŕm ûþ. ~~~~~~~~~~~~~]"
+
+#: data/planets/rime/road_folk.json:folk.ball.home[0].lumi
+msgid "Look, it's round again!"
+msgstr "[Ļôôķ, îţ'š ŕôûñð àĝàîñ! ~~~~~]"
+
+#: data/planets/rime/road_folk.json:folk.ball.home[1].juno
+msgid "That's the steam. I'd puff up here, too."
+msgstr "[Ţĥàţ'š ţĥé šţéàm. Î'ð þûƒƒ ûþ ĥéŕé, ţôô. ~~~~~~~~~~~]"
+
+#: data/planets/rime/road_folk.json:folk.shovel.prompt
+msgid "E   Take the snow shovel along"
+msgstr "E   [Ţàķé ţĥé šñôŵ šĥôvéļ àļôñĝ ~~~~~~]"
+
+#: data/planets/rime/road_folk.json:folk.shovel.say[0].juno
+msgid "A snow shovel. It looks worn out."
+msgstr "[À šñôŵ šĥôvéļ. Îţ ļôôķš ŵôŕñ ôûţ. ~~~~~~~~~]"
+
+#: data/planets/rime/road_folk.json:folk.shovel.say[1].lumi
+msgid "It must have been snowing the whole time."
+msgstr "[Îţ mûšţ ĥàvé bééñ šñôŵîñĝ ţĥé ŵĥôļé ţîmé. ~~~~~~~~~~~]"
+
+#: data/planets/rime/road_folk.json:folk.shovel.take[0].lumi
+msgid "It would like to see something green."
+msgstr "[Îţ ŵôûļð ļîķé ţô šéé šôméţĥîñĝ ĝŕééñ. ~~~~~~~~~~]"
+
+#: data/planets/rime/road_folk.json:folk.shovel.home[0].juno
+msgid "Things that grow, and nothing to shovel."
+msgstr "[Ţĥîñĝš ţĥàţ ĝŕôŵ, àñð ñôţĥîñĝ ţô šĥôvéļ. ~~~~~~~~~~~]"
+
+#: data/planets/rime/road_folk.json:folk.shovel.home[1].lumi
+msgid "I think it wants to be planted, too."
+msgstr "[Î ţĥîñķ îţ ŵàñţš ţô bé þļàñţéð, ţôô. ~~~~~~~~~~]"
+
 #: data/planets/rime/robots_character.json:traits.cold.text
 msgid "Never quite warm."
 msgstr "[Ñévéŕ qûîţé ŵàŕm. ~~~]"
@@ -37642,6 +37786,54 @@ msgstr "[Þĥôţô: Šéà Ţéŕñ ~~]"
 #: data/planets/tidewell/fauna.json:species[tern].photo.desc
 msgid "It hung in the air just long enough. The next picture is only water."
 msgstr "[Îţ ĥûñĝ îñ ţĥé àîŕ ĵûšţ ļôñĝ éñôûĝĥ. Ţĥé ñéxţ þîçţûŕé îš ôñļý ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.prompt
+msgid "E   Take the anchor along"
+msgstr "E   [Ţàķé ţĥé àñçĥôŕ àļôñĝ ~~~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.say[0].juno
+msgid "An anchor, all on its own."
+msgstr "[Àñ àñçĥôŕ, àļļ ôñ îţš ôŵñ. ~~~~~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.say[1].lumi
+msgid "Its ship must have left in a hurry."
+msgstr "[Îţš šĥîþ mûšţ ĥàvé ļéƒţ îñ à ĥûŕŕý. ~~~~~~~~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.take[0].juno
+msgid "What it needs is a ship that stays put."
+msgstr "[Ŵĥàţ îţ ñééðš îš à šĥîþ ţĥàţ šţàýš þûţ. ~~~~~~~~~~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.home[0].juno
+msgid "This one hasn't moved in three hundred years."
+msgstr "[Ţĥîš ôñé ĥàšñ'ţ môvéð îñ ţĥŕéé ĥûñðŕéð ýéàŕš. ~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.home[1].lumi
+msgid "Then the anchor is doing very well."
+msgstr "[Ţĥéñ ţĥé àñçĥôŕ îš ðôîñĝ véŕý ŵéļļ. ~~~~~~~~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.prompt
+msgid "E   Take the diving helmet along"
+msgstr "E   [Ţàķé ţĥé ðîvîñĝ ĥéļméţ àļôñĝ ~~~~~~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.say[0].juno
+msgid "An old diving helmet. Nobody in it."
+msgstr "[Àñ ôļð ðîvîñĝ ĥéļméţ. Ñôbôðý îñ îţ. ~~~~~~~~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.say[1].lumi
+msgid "I looked twice."
+msgstr "[Î ļôôķéð ţŵîçé. ~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.take[0].juno
+msgid "It has seen enough of the bottom."
+msgstr "[Îţ ĥàš šééñ éñôûĝĥ ôƒ ţĥé bôţţôm. ~~~~~~~~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.home[0].juno
+msgid "There. The whole sea, and from above."
+msgstr "[Ţĥéŕé. Ţĥé ŵĥôļé šéà, àñð ƒŕôm àbôvé. ~~~~~~~~~~]"
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.home[1].lumi
+msgid "It can't stop looking."
+msgstr "[Îţ çàñ'ţ šţôþ ļôôķîñĝ. ~~~~~]"
 
 #: data/planets/tidewell/robots_character.json:traits.listener.text
 msgid "Stops to listen to the sea."

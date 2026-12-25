@@ -6521,11 +6521,11 @@ msgstr "E   Abrir el banco de trabajo"
 msgid "E   Fix the workbench"
 msgstr "E   Arreglar el banco de trabajo"
 
-#: scenes/slice_orbit.gd:1329
+#: scenes/slice_orbit.gd:1331
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio está ahora junto al banco de trabajo, donde no estorba."
 
-#: scenes/slice_orbit.gd:1478 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1480 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
 
@@ -32478,6 +32478,54 @@ msgstr "Foto: Cabra de escoria"
 msgid "It was already up there. It looked at Lumi as if he were the one who was lost."
 msgstr "Ya estaba ahí arriba. Miró a Lumi como si el perdido fuera él."
 
+#: data/planets/anvil/road_folk.json:folk.bolts.prompt
+msgid "E   Take the bolt figure along"
+msgstr "E   Llevar la figura de tornillos"
+
+#: data/planets/anvil/road_folk.json:folk.bolts.say[0].juno
+msgid "Somebody built that from nuts and bolts."
+msgstr "Alguien la hizo con tuercas y tornillos."
+
+#: data/planets/anvil/road_folk.json:folk.bolts.say[1].lumi
+msgid "And gave it a flag to hold."
+msgstr "Y le dio una bandera."
+
+#: data/planets/anvil/road_folk.json:folk.bolts.take[0].juno
+msgid "A flag, and not one train to wave at."
+msgstr "Una bandera, y ni un tren al que hacer señas."
+
+#: data/planets/anvil/road_folk.json:folk.bolts.home[0].juno
+msgid "Tracks, wagons, signals. All for you."
+msgstr "Vías, vagones, señales. Todo para ti."
+
+#: data/planets/anvil/road_folk.json:folk.bolts.home[1].lumi
+msgid "It just waved one through. I saw it."
+msgstr "Acaba de dar paso a uno. Lo he visto."
+
+#: data/planets/anvil/road_folk.json:folk.rod.prompt
+msgid "E   Take the fishing rod along"
+msgstr "E   Llevar la caña de pescar"
+
+#: data/planets/anvil/road_folk.json:folk.rod.say[0].juno
+msgid "A fishing rod? What do you catch on Anvil?"
+msgstr "¿Una caña de pescar? ¿Qué se pesca en Anvil?"
+
+#: data/planets/anvil/road_folk.json:folk.rod.say[1].lumi
+msgid "Patience, mostly."
+msgstr "Paciencia, sobre todo."
+
+#: data/planets/anvil/road_folk.json:folk.rod.take[0].juno
+msgid "I know a place with still water."
+msgstr "Conozco un sitio con agua mansa."
+
+#: data/planets/anvil/road_folk.json:folk.rod.home[0].lumi
+msgid "No bites yet."
+msgstr "Todavía no pica nada."
+
+#: data/planets/anvil/road_folk.json:folk.rod.home[1].juno
+msgid "Give it a few hundred years."
+msgstr "Dale unos cientos de años."
+
 #: data/planets/anvil/robots_character.json:traits.hammers.text
 msgid "Still listens for the shift bell."
 msgstr "Todavía espera oír la campana del turno."
@@ -33933,6 +33981,54 @@ msgstr "Sí que parece un poco mejor."
 #: data/planets/ochre/odd_finds.json:finds[birthday_nut].line
 msgid "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home."
 msgstr "Una vela en una tuerca de rueda. La tarjeta la firma todo el turno B. Dice que en casa habrá una tarta de verdad."
+
+#: data/planets/ochre/road_folk.json:folk.boat.prompt
+msgid "E   Take the toy boat along"
+msgstr "E   Llevar el barquito"
+
+#: data/planets/ochre/road_folk.json:folk.boat.say[0].juno
+msgid "That is a boat. In a desert."
+msgstr "Es un barco. En un desierto."
+
+#: data/planets/ochre/road_folk.json:folk.boat.say[1].lumi
+msgid "It must have missed the tide."
+msgstr "Se le habrá escapado la marea."
+
+#: data/planets/ochre/road_folk.json:folk.boat.take[0].juno
+msgid "It only wants to see some water."
+msgstr "Solo quiere ver un poco de agua."
+
+#: data/planets/ochre/road_folk.json:folk.boat.home[0].juno
+msgid "There's your water, little boat."
+msgstr "Ahí tienes tu agua, barquito."
+
+#: data/planets/ochre/road_folk.json:folk.boat.home[1].lumi
+msgid "It wants to look at it first."
+msgstr "Primero quiere mirarla."
+
+#: data/planets/ochre/road_folk.json:folk.vane.prompt
+msgid "E   Take the weathervane along"
+msgstr "E   Llevar la veleta"
+
+#: data/planets/ochre/road_folk.json:folk.vane.say[0].juno
+msgid "A weathervane, down here, out of the wind."
+msgstr "Una veleta, aquí abajo, donde no da el viento."
+
+#: data/planets/ochre/road_folk.json:folk.vane.say[1].lumi
+msgid "It has pointed the same way for years."
+msgstr "Lleva años señalando hacia el mismo lado."
+
+#: data/planets/ochre/road_folk.json:folk.vane.take[0].juno
+msgid "I know a place where the wind never stops."
+msgstr "Conozco un sitio donde el viento no para nunca."
+
+#: data/planets/ochre/road_folk.json:folk.vane.home[0].lumi
+msgid "North. No, east. No, north."
+msgstr "Norte. No, este. No, norte."
+
+#: data/planets/ochre/road_folk.json:folk.vane.home[1].juno
+msgid "I think it's happy."
+msgstr "Creo que está contenta."
 
 #: data/planets/ochre/robots_character.json:traits.two_suns.text
 msgid "Can't decide which sun to look at."
@@ -35822,6 +35918,54 @@ msgstr "Para el turno de día, del de noche: una lámpara llena de agujeritos. E
 msgid "One parcel, still tied. The crew didn't even shake it."
 msgstr "Un paquete, aún atado. El equipo ni siquiera lo ha agitado."
 
+#: data/planets/rime/road_folk.json:folk.ball.prompt
+msgid "E   Take the beach ball along"
+msgstr "E   Llevar la pelota de playa"
+
+#: data/planets/rime/road_folk.json:folk.ball.say[0].juno
+msgid "A beach ball. On Rime."
+msgstr "Una pelota de playa. En Rime."
+
+#: data/planets/rime/road_folk.json:folk.ball.say[1].lumi
+msgid "Somebody packed for another planet."
+msgstr "Alguien hizo la maleta para otro planeta."
+
+#: data/planets/rime/road_folk.json:folk.ball.take[0].juno
+msgid "The cold let its air down. It needs to warm up."
+msgstr "El frío la ha desinflado. Necesita calor."
+
+#: data/planets/rime/road_folk.json:folk.ball.home[0].lumi
+msgid "Look, it's round again!"
+msgstr "¡Mira, vuelve a estar redonda!"
+
+#: data/planets/rime/road_folk.json:folk.ball.home[1].juno
+msgid "That's the steam. I'd puff up here, too."
+msgstr "Es el vapor. Yo también me hincharía aquí."
+
+#: data/planets/rime/road_folk.json:folk.shovel.prompt
+msgid "E   Take the snow shovel along"
+msgstr "E   Llevar la pala de nieve"
+
+#: data/planets/rime/road_folk.json:folk.shovel.say[0].juno
+msgid "A snow shovel. It looks worn out."
+msgstr "Una pala de nieve. Parece agotada."
+
+#: data/planets/rime/road_folk.json:folk.shovel.say[1].lumi
+msgid "It must have been snowing the whole time."
+msgstr "Habrá nevado todo el tiempo."
+
+#: data/planets/rime/road_folk.json:folk.shovel.take[0].lumi
+msgid "It would like to see something green."
+msgstr "Le gustaría ver algo verde."
+
+#: data/planets/rime/road_folk.json:folk.shovel.home[0].juno
+msgid "Things that grow, and nothing to shovel."
+msgstr "Cosas que crecen, y nada que palear."
+
+#: data/planets/rime/road_folk.json:folk.shovel.home[1].lumi
+msgid "I think it wants to be planted, too."
+msgstr "Creo que ella también quiere que la planten."
+
 #: data/planets/rime/robots_character.json:traits.cold.text
 msgid "Never quite warm."
 msgstr "Nunca entra del todo en calor."
@@ -37645,6 +37789,54 @@ msgstr "Foto: Charrán"
 #: data/planets/tidewell/fauna.json:species[tern].photo.desc
 msgid "It hung in the air just long enough. The next picture is only water."
 msgstr "Se quedó suspendido el tiempo justo. La siguiente foto es solo agua."
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.prompt
+msgid "E   Take the anchor along"
+msgstr "E   Llevar el ancla"
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.say[0].juno
+msgid "An anchor, all on its own."
+msgstr "Un ancla, completamente sola."
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.say[1].lumi
+msgid "Its ship must have left in a hurry."
+msgstr "Su barco se iría con prisas."
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.take[0].juno
+msgid "What it needs is a ship that stays put."
+msgstr "Lo que necesita es un barco que no se mueva."
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.home[0].juno
+msgid "This one hasn't moved in three hundred years."
+msgstr "Este lleva trescientos años sin moverse."
+
+#: data/planets/tidewell/road_folk.json:folk.anchor.home[1].lumi
+msgid "Then the anchor is doing very well."
+msgstr "Entonces el ancla lo hace muy bien."
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.prompt
+msgid "E   Take the diving helmet along"
+msgstr "E   Llevar la escafandra"
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.say[0].juno
+msgid "An old diving helmet. Nobody in it."
+msgstr "Una escafandra vieja. No hay nadie dentro."
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.say[1].lumi
+msgid "I looked twice."
+msgstr "Lo he mirado dos veces."
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.take[0].juno
+msgid "It has seen enough of the bottom."
+msgstr "Del fondo ya ha visto bastante."
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.home[0].juno
+msgid "There. The whole sea, and from above."
+msgstr "Ahí está. Todo el mar, y desde arriba."
+
+#: data/planets/tidewell/road_folk.json:folk.helmet.home[1].lumi
+msgid "It can't stop looking."
+msgstr "No puede dejar de mirar."
 
 #: data/planets/tidewell/robots_character.json:traits.listener.text
 msgid "Stops to listen to the sea."
