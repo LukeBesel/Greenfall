@@ -843,7 +843,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:508 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:513 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:257 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -2976,35 +2976,35 @@ msgstr ""
 "\n"
 "全部下船。数了两遍。他们把我们直接送上了大船。让这艘老船好好休息吧。"
 
-#: planet/planets/tidewell/mail_run.gd:358
+#: planet/planets/tidewell/mail_run.gd:360
 msgid "%s   step off"
 msgstr "%s   下船"
 
-#: planet/planets/tidewell/mail_run.gd:359
+#: planet/planets/tidewell/mail_run.gd:361
 msgid "%s   get the mail boat going"
 msgstr "%s   启动邮船"
 
-#: planet/planets/tidewell/mail_run.gd:359
+#: planet/planets/tidewell/mail_run.gd:361
 msgid "%s   take the wheel"
 msgstr "%s   掌舵"
 
-#: planet/planets/tidewell/mail_run.gd:444
+#: planet/planets/tidewell/mail_run.gd:449
 msgid "%s   haul the sack aboard"
 msgstr "%s   把邮袋拉上船"
 
-#: planet/planets/tidewell/mail_run.gd:449
+#: planet/planets/tidewell/mail_run.gd:454
 msgid "%s   raise the bell buoy"
 msgstr "%s   立起钟浮标"
 
-#: planet/planets/tidewell/mail_run.gd:460
+#: planet/planets/tidewell/mail_run.gd:465
 msgid "%s   open the letter box"
 msgstr "%s   打开信箱"
 
-#: planet/planets/tidewell/mail_run.gd:460
+#: planet/planets/tidewell/mail_run.gd:465
 msgid "%s   post the letter"
 msgstr "%s   投进信件"
 
-#: planet/planets/tidewell/mail_run.gd:535
+#: planet/planets/tidewell/mail_run.gd:540
 msgid "A postcard: %s"
 msgstr "一张明信片：%s"
 
@@ -4012,6 +4012,126 @@ msgstr "底座上刻着：露丝，盐田灯。请让它亮着。"
 msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
 msgstr "露丝的提灯回家了，也点亮了。在海上就能看见。"
 
+#: planet/races/race_hud.gd:104
+msgid "Gate %d / %d"
+msgstr "门 %d / %d"
+
+#: planet/races/race_hud.gd:104
+msgid "To the finish"
+msgstr "冲向终点"
+
+#: planet/races/race_hud.gd:105
+msgid "%.1f s ahead of %s"
+msgstr "领先 %.1f 秒（%s）"
+
+#: planet/races/race_hud.gd:105
+msgid "%.1f s behind %s"
+msgstr "落后 %.1f 秒（%s）"
+
+#: planet/races/race_hud.gd:111
+msgid "Flags %d / %d"
+msgstr "旗子 %d / %d"
+
+#: planet/races/races.gd:225
+msgid "The course is still under trash. Hexes to clean: %d"
+msgstr "赛道还埋在垃圾下。待清理的格子：%d"
+
+#: planet/races/races.gd:227
+msgid "Come with the mail boat to race here"
+msgstr "开邮船来这里参加比赛"
+
+#: planet/races/races.gd:229
+msgid "%s   race against the clock"
+msgstr "%s   计时赛"
+
+#: planet/races/races.gd:230
+msgid "%s   race %s"
+msgstr "%s   与 %s 比赛"
+
+#: planet/races/races.gd:246
+msgid "CD: %s"
+msgstr "CD：%s"
+
+#: planet/races/races.gd:248 planet/races/races.gd:725 planet/sites/hub_plan.gd:493
+msgid "+%d Parts"
+msgstr "+%d 零件"
+
+#: planet/races/races.gd:336
+msgid "Flags in any order"
+msgstr "旗子顺序不限"
+
+#: planet/races/races.gd:336
+msgid "Against %s"
+msgstr "对手：%s"
+
+#: planet/races/races.gd:337
+msgid "Time to beat: %s"
+msgstr "目标时间：%s"
+
+#: planet/races/races.gd:338
+msgid "Your best: %s"
+msgstr "你的最佳：%s"
+
+#: planet/races/races.gd:338
+msgid "To win: %s"
+msgstr "奖品：%s"
+
+#: planet/races/races.gd:406
+msgid "%s sets off %d seconds after you. Stay ahead!"
+msgstr "%s 会在你出发 %d 秒后起步。别被追上！"
+
+#: planet/races/races.gd:408
+msgid "Fetch all flags in any order, then back to the line"
+msgstr "以任意顺序取得所有旗子，然后回到起点线"
+
+#: planet/races/races.gd:445
+msgid "Go!"
+msgstr "出发！"
+
+#: planet/races/races.gd:490
+msgid "Back to the course"
+msgstr "回到赛道"
+
+#: planet/races/races.gd:495
+msgid "Race left"
+msgstr "已退出比赛"
+
+#: planet/races/races.gd:496
+msgid "Come back to the board to try again"
+msgstr "回到告示牌可以再试一次"
+
+#: planet/races/races.gd:572
+msgid "Missed the gate"
+msgstr "错过了门"
+
+#: planet/races/races.gd:621
+msgid "All flags with %.1f s to spare!"
+msgstr "集齐所有旗子，还剩 %.1f 秒！"
+
+#: planet/races/races.gd:623
+msgid "You won! %.1f s ahead of %s"
+msgstr "你赢了！领先 %.1f 秒（%s）"
+
+#: planet/races/races.gd:623
+msgid "%s was %.1f s faster"
+msgstr "%s 快了 %.1f 秒"
+
+#: planet/races/races.gd:624
+msgid "Your best time"
+msgstr "你的最佳成绩"
+
+#: planet/races/races.gd:654
+msgid "The time is up. One more try?"
+msgstr "时间到了。再试一次？"
+
+#: planet/races/races.gd:654
+msgid "%s is home. One more try?"
+msgstr "%s 已到终点。再试一次？"
+
+#: planet/races/races.gd:725
+msgid "You won: %s"
+msgstr "你赢得了：%s"
+
 #: planet/sites/far_yard.gd:159
 msgid "Trash bin"
 msgstr "垃圾桶"
@@ -4107,10 +4227,6 @@ msgstr "信号：%d / %d 座基地"
 #: planet/sites/hub_plan.gd:484
 msgid "+{amount} {money}"
 msgstr "+{amount} {money}"
-
-#: planet/sites/hub_plan.gd:493
-msgid "+%d Parts"
-msgstr "+%d 零件"
 
 #: planet/sites/hub_plan.gd:495
 msgid "+%d Seeds"
@@ -4256,39 +4372,39 @@ msgstr "%s · 基地周边 · 已清理 %s%%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:247
+#: planet/sites/orbit_sites.gd:252
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:279 tools/walk_opening_garden.gd:830
+#: planet/sites/orbit_sites.gd:284 tools/walk_opening_garden.gd:830
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:282
+#: planet/sites/orbit_sites.gd:287
 msgid "You can fly even if you can't pay the full price."
 msgstr "付不起全价也可以起飞。"
 
-#: planet/sites/orbit_sites.gd:338
+#: planet/sites/orbit_sites.gd:343
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "火箭：已损毁。唤醒%s来修好它。"
 
-#: planet/sites/orbit_sites.gd:343
+#: planet/sites/orbit_sites.gd:348
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:431
+#: planet/sites/orbit_sites.gd:436
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:431 planet/sites/orbit_sites.gd:487 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:436 planet/sites/orbit_sites.gd:492 story/survey_route.gd:226
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:433 story/objectives.gd:1807
+#: planet/sites/orbit_sites.gd:438 story/objectives.gd:1807
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:507 ui/globe_view.gd:613 ui/rockets_panel.gd:136
+#: planet/sites/orbit_sites.gd:512 ui/globe_view.gd:613 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "%s地点"
 
@@ -6223,7 +6339,7 @@ msgid "Clean new hexes for Parts."
 msgstr "清理新的六角格获取零件。"
 
 #: story/objectives.gd:1146 story/objectives.gd:1149 tools/audit_fabricator.gd:545
-#: data/robots.json:types[haulbug].name
+#: data/races.json:races[vd_ring].rival data/robots.json:types[haulbug].name
 msgid "Haul Bug"
 msgstr "Haul Bug"
 
@@ -6231,7 +6347,7 @@ msgstr "Haul Bug"
 msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr "现在可以到机器人舱再造一台 Scoopie 了。"
 
-#: story/objectives.gd:1172 data/robots.json:types[scoopie].name
+#: story/objectives.gd:1172 data/races.json:races[vd_town].rival data/robots.json:types[scoopie].name
 msgid "Scoopie"
 msgstr "Scoopie"
 
@@ -8104,67 +8220,83 @@ msgstr "最后的点唱机"
 msgid "Lost: Biscuit"
 msgstr "寻猫：饼干"
 
-#: systems/tunes.gd:389
+#: systems/tunes.gd:382 data/races.json:races[oc_chase].name
+msgid "Sandstorm Run"
+msgstr "沙暴冲刺"
+
+#: systems/tunes.gd:384 data/races.json:races[tw_grand].name
+msgid "Grand Regatta"
+msgstr "大帆船赛"
+
+#: systems/tunes.gd:393
 msgid "To get this CD, first find Sunbaked by the landing pad."
 msgstr "想拿到这张 CD，先去停机坪旁找到《烈日炙烤》。"
 
-#: systems/tunes.gd:393
+#: systems/tunes.gd:397
 msgid "Thump the jukebox again."
 msgstr "再拍一下点唱机。"
 
-#: systems/tunes.gd:394
+#: systems/tunes.gd:398
 msgid "Wake the jukebox in Old Town."
 msgstr "唤醒老城区的点唱机。"
 
-#: systems/tunes.gd:398
+#: systems/tunes.gd:402
 msgid "Find Biscuit and pet him."
 msgstr "找到饼干，摸摸它。"
 
-#: systems/tunes.gd:399
+#: systems/tunes.gd:403
 msgid "Read the lost cat posters in Old Town (%d/3)."
 msgstr "阅读老城区的寻猫启事（%d/3）。"
 
-#: systems/tunes.gd:455
+#: systems/tunes.gd:405
+msgid "Win the race Sandstorm Run on Ochre."
+msgstr "在 Ochre 赢得“沙暴冲刺”。"
+
+#: systems/tunes.gd:407
+msgid "Win the race Grand Regatta on Tidewell."
+msgstr "在 Tidewell 赢得“大帆船赛”。"
+
+#: systems/tunes.gd:463
 msgid "Press %s at the CD player. Juno’s Music upgrade lets you play anywhere."
 msgstr "在 CD 播放器旁按 %s。给 Juno 升级“音乐”后，在哪儿都能听歌。"
 
-#: systems/tunes.gd:457
+#: systems/tunes.gd:465
 msgid "Press %s to play it anywhere."
 msgstr "按 %s，随时随地听这首歌。"
 
-#: systems/tunes.gd:463 systems/tunes.gd:767
+#: systems/tunes.gd:471 systems/tunes.gd:775
 msgid "New CD: %s by %s"
 msgstr "新 CD：%s，演奏：%s"
 
-#: systems/tunes.gd:464
+#: systems/tunes.gd:472
 msgid "New CD: %s by %s, from %s"
 msgstr "新 CD：%s，演奏：%s，来自 %s"
 
-#: systems/tunes.gd:475 ui/extras_cd_list.gd:102 ui/extras_cd_list.gd:124
+#: systems/tunes.gd:483 ui/extras_cd_list.gd:102 ui/extras_cd_list.gd:124
 msgid "by %s"
 msgstr "演奏：%s"
 
-#: systems/tunes.gd:476
+#: systems/tunes.gd:484
 msgid "by %s, from %s"
 msgstr "演奏：%s，来自 %s"
 
-#: systems/tunes.gd:769
+#: systems/tunes.gd:777
 msgid "New CD found, playing now!"
 msgstr "发现新 CD，正在播放！"
 
-#: systems/tunes.gd:769
+#: systems/tunes.gd:777
 msgid "%s by %s"
 msgstr "%s（%s）"
 
-#: systems/tunes.gd:771
+#: systems/tunes.gd:779
 msgid "A song from three hundred years ago! Juno can play your CDs."
 msgstr "三百年前的歌！Juno 能播放你的 CD。"
 
-#: systems/tunes.gd:772
+#: systems/tunes.gd:780
 msgid "A song from three hundred years ago!"
 msgstr "三百年前的歌！"
 
-#: systems/tunes.gd:773
+#: systems/tunes.gd:781
 msgid "Replay or switch songs"
 msgstr "重播或切歌"
 
@@ -25394,6 +25526,118 @@ msgstr "清理倒塌的车间，然后唤醒冶炼厂框架。"
 msgid "The roof fell in years ago. Its frame would hold up a garden."
 msgstr "屋顶多年前就塌了。它的框架撑得起一座花园。"
 
+#: data/races.json:races[vd_town].name
+msgid "Town Dash"
+msgstr "城镇冲刺"
+
+#: data/races.json:races[vd_town].prize.name data/style_parts.json:options.head[straw].name
+msgid "Straw hat"
+msgstr "草帽"
+
+#: data/races.json:races[vd_town].tip data/races.json:races[tw_arches].tip
+msgid "The boost mats fill your boost at once. Steer over them."
+msgstr "加速垫能立刻充满你的加速。从上面开过去。"
+
+#: data/races.json:races[vd_flags].name
+msgid "Flag Hunt"
+msgstr "夺旗赛"
+
+#: data/races.json:races[vd_flags].tip data/races.json:races[tw_flags].tip
+msgid "Any order will do. Look for the shortest way round first."
+msgstr "顺序不限。先找出最短的路线。"
+
+#: data/races.json:races[vd_ring].name
+msgid "Ring Road"
+msgstr "环城路"
+
+#: data/races.json:races[vd_ring].tip data/races.json:races[an_hunt].tip
+msgid "A better sled is faster. The Hover Sled has three levels."
+msgstr "更好的雪橇更快。悬浮雪橇有三个等级。"
+
+#: data/races.json:races[oc_slalom].name
+msgid "Dune Slalom"
+msgstr "沙丘障碍赛"
+
+#: data/races.json:races[oc_slalom].rival data/races.json:races[oc_chase].rival data/robots.json:types[sand_sifter].name
+msgid "Sand Sifter"
+msgstr "Sand Sifter"
+
+#: data/races.json:races[oc_slalom].prize.name data/style_parts.json:options.head[goggles].name
+msgid "Racing goggles"
+msgstr "赛车护目镜"
+
+#: data/races.json:races[oc_slalom].tip
+msgid "Let the boost go before the tight gates and press it after them."
+msgstr "在急弯门前松开加速，过门后再按下。"
+
+#: data/races.json:races[oc_chase].tip data/races.json:races[rm_flags].tip
+msgid "Hover Speed at the workbench makes Lumi faster for good."
+msgstr "在工作台升级悬浮速度，Lumi 会永久变快。"
+
+#: data/races.json:races[tw_arches].name
+msgid "Stone Arch Run"
+msgstr "石拱门冲刺"
+
+#: data/races.json:races[tw_arches].rival
+msgid "the Bathtub"
+msgstr "浴缸号"
+
+#: data/races.json:races[tw_arches].prize.name data/style_parts.json:options.head[captain].name
+msgid "Captain's cap"
+msgstr "船长帽"
+
+#: data/races.json:races[tw_flags].name
+msgid "Lost Buoys"
+msgstr "丢失的浮标"
+
+#: data/races.json:races[tw_grand].rival
+msgid "the Piano"
+msgstr "钢琴号"
+
+#: data/races.json:races[tw_grand].tip
+msgid "Boost Cells make the boost last longer, on every ride."
+msgstr "加速电池让加速更持久，任何载具都有效。"
+
+#: data/races.json:races[rm_ice].name
+msgid "Ice Ring"
+msgstr "冰环赛"
+
+#: data/races.json:races[rm_ice].rival data/robots.json:types[frost_plow].name
+msgid "Frost Plow"
+msgstr "Frost Plow"
+
+#: data/races.json:races[rm_ice].prize.name data/style_parts.json:options.head[bobble].name
+msgid "Bobble hat"
+msgstr "绒球帽"
+
+#: data/races.json:races[rm_ice].tip
+msgid "Ice has little grip. Steer early and let the sled slide."
+msgstr "冰面很滑。提早转向，让雪橇滑过去。"
+
+#: data/races.json:races[rm_flags].name
+msgid "Frost Flags"
+msgstr "霜旗"
+
+#: data/races.json:races[an_hunt].name
+msgid "Night Express"
+msgstr "夜间快车"
+
+#: data/races.json:races[an_hunt].rival data/races.json:races[an_shift].rival data/robots.json:types[scrap_cutter].name
+msgid "Scrap Cutter"
+msgstr "Scrap Cutter"
+
+#: data/races.json:races[an_hunt].prize.name data/style_parts.json:options.head[hard].name
+msgid "Hard hat"
+msgstr "安全帽"
+
+#: data/races.json:races[an_shift].name
+msgid "Double Shift"
+msgstr "双班制"
+
+#: data/races.json:races[an_shift].tip
+msgid "Two laps, and he never stops. Hover Speed and Boost Cells decide this one."
+msgstr "共两圈，它从不停下。悬浮速度和加速电池决定胜负。"
+
 #: data/radio.json:songs[verdance_sprout].name data/songs.json:songs[sprout_step].title
 msgid "Sprout Step"
 msgstr "新芽步伐"
@@ -26350,10 +26594,6 @@ msgstr "Multibot"
 msgid "A robot for any job: clean, haul, plant or water. Change its job in Robot Command. Slower than a specialist."
 msgstr "什么都能做的机器人：清理、搬运、种植或浇水。在机器人指挥界面更换工作。比专用机器人慢。"
 
-#: data/robots.json:types[frost_plow].name
-msgid "Frost Plow"
-msgstr "Frost Plow"
-
 #: data/robots.json:types[frost_plow].desc
 msgid "Tracks and a warm blade. Thaws trash out of the ice and leaves bales behind."
 msgstr "履带加一把暖暖的铲刀。把垃圾从冰里融出来，留下捆包。"
@@ -26365,10 +26605,6 @@ msgstr "履带电机"
 #: data/robots.json:types[frost_plow].upgrades[1].name
 msgid "Warmer Blade"
 msgstr "更暖的铲刀"
-
-#: data/robots.json:types[sand_sifter].name
-msgid "Sand Sifter"
-msgstr "Sand Sifter"
 
 #: data/robots.json:types[sand_sifter].desc
 msgid "Soft tyres and a turning drum. Sifts buried trash out of the sand."
@@ -26401,10 +26637,6 @@ msgstr "吊车绞盘"
 #: data/robots.json:types[dredger].upgrades[2].name
 msgid "Deeper Hold"
 msgstr "更深的货舱"
-
-#: data/robots.json:types[scrap_cutter].name
-msgid "Scrap Cutter"
-msgstr "Scrap Cutter"
 
 #: data/robots.json:types[scrap_cutter].desc
 msgid "Heavy tracks and a cutting arm. Cuts big scrap down to bale size."
@@ -28455,6 +28687,26 @@ msgstr "猫耳"
 #: data/style_parts.json:options.head[wings].name
 msgid "Wing fins"
 msgstr "翼鳍"
+
+#: data/style_parts.json:options.head[captain].unlock.text
+msgid "Win the Stone Arch Run on Tidewell"
+msgstr "在 Tidewell 赢得“石拱门冲刺”"
+
+#: data/style_parts.json:options.head[goggles].unlock.text
+msgid "Win a race on Ochre"
+msgstr "在 Ochre 赢得一场比赛"
+
+#: data/style_parts.json:options.head[straw].unlock.text
+msgid "Win a race on Verdance"
+msgstr "在 Verdance 赢得一场比赛"
+
+#: data/style_parts.json:options.head[bobble].unlock.text
+msgid "Win a race on Rime"
+msgstr "在 Rime 赢得一场比赛"
+
+#: data/style_parts.json:options.head[hard].unlock.text
+msgid "Win a race on Anvil"
+msgstr "在 Anvil 赢得一场比赛"
 
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
@@ -37390,6 +37642,9 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "Lamp Hunt"
+#~ msgstr "寻灯赛"
 
 #~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
 #~ msgstr "WREN 通过信号塔联系你。每升一级，他的声音就更清楚。"

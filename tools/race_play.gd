@@ -6,6 +6,7 @@ extends Node
 ## `--race-tread=N`, `--race-cells=N`, `--orbit-sled=T`: with these upgrades. `--race-runs=N`: so many
 ## races. `--race-dull`: a driver who never boosts. `--race-film=DIR`: numbered pictures (absolute path) from
 ## `--race-from=S` to `--race-to=S` of the clock, every `--race-every=N` frames. `--race-stop=S`: ends then.
+## `--race-save` saves after it; a second start without --fresh, with `--race-look`, prints what is kept.
 ## `[race] ok / FAIL` lines are its checks; it quits when done, 1 after a FAIL.
 
 var world: Node
@@ -40,6 +41,10 @@ func _go() -> void:
 	var def: Dictionary = races.def_of(id)
 	if def.is_empty():
 		_say("a race called '%s' on %s" % [id, races.planet], false)
+		return _end()
+	if DevHooks.has("race-look"):  # after a restart: what the save knows of it
+		var worn: Dictionary = LumiStyle.option("head", str(def["prize"].get("head", "none")))
+		print("[race] SAVED %s: %s, earned %s, races won %d, the hat '%s'" % [id, Races.saved(id), GameState.flags.get("style_earned", []), int(GameState.stats.get("races_won", 0)), worn.get("name", "no hat")])
 		return _end()
 	GameState.upgrades["tread_speed"] = int(DevHooks.get_f("race-tread", 0.0))
 	GameState.upgrades["boost_cell"] = int(DevHooks.get_f("race-cells", 0.0))
@@ -90,6 +95,8 @@ func _go() -> void:
 			GameState.upgrades["tread_speed"], GameState.upgrades["boost_cell"], HoverSled.owned_tier(), _worst])
 		await _seconds(4.0)
 		_say("the course is cleared away", races.run.is_empty())
+		if DevHooks.has("race-save"):
+			_say("saved", SaveManager.save_game())
 	_end()
 
 

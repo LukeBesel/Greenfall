@@ -106,6 +106,11 @@ func _ready() -> void:
 	_wait = 1.0
 
 
+func _exit_tree() -> void:
+	if _plough > 0.0 and is_instance_valid(_mail()) and _mail().get("boat") != null:  # left in the middle of a race
+		_mail().get("boat").get("cfg")["plough_ms"] = _plough
+
+
 ## A car at the foot of a trash heap stays until the whole heap is gone, also when the course beside
 ## it is clean: none lies on a course.
 func _on_a_course(at: Vector3, room: float) -> bool:
@@ -240,6 +245,15 @@ static func is_hunt(def: Dictionary) -> bool:
 	return bool(def["course"].get("flags", false))
 
 
+static func prize_name(def: Dictionary) -> String:
+	var prize: Dictionary = def["prize"]
+	if prize.has("song"):
+		return TranslationServer.translate("CD: %s") % Tunes.title(prize["song"])
+	if prize.has("parts"):
+		return TranslationServer.translate("+%d Parts") % int(prize["parts"])
+	return TranslationServer.translate(str(prize["name"]))
+
+
 static func rival_name(def: Dictionary) -> String:
 	return TranslationServer.translate(str(def["rival"])) if str(def["rival"]) != "" else ""
 
@@ -326,7 +340,7 @@ func _write_board(def: Dictionary) -> void:
 	var mine: Dictionary = saved(def["id"])
 	Props.set_line(board, 0, tr("Flags in any order") if is_hunt(def) else tr("Against %s") % rival_name(def))
 	Props.set_line(board, 1, tr("Time to beat: %s") % Hud.clock_text(float(def["rival_s"])))
-	Props.set_line(board, 2, tr("Your best: %s") % Hud.clock_text(float(mine["best"])) if mine.has("best") else tr("To win: %s") % tr(str(def["prize"]["name"])))
+	Props.set_line(board, 2, tr("Your best: %s") % Hud.clock_text(float(mine["best"])) if mine.has("best") else tr("To win: %s") % prize_name(def))
 
 
 func _busy() -> bool:
@@ -713,4 +727,4 @@ func _prize(def: Dictionary) -> void:
 		Tunes.collect_secret_cds()
 	if parts > 0.0:
 		GameState.add_currency(Currencies.PARTS, BigNum.from_float(parts))
-	EventBus.toast.emit(tr("You won: %s") % tr(str(prize["name"])), "reward")
+	EventBus.toast.emit(tr("You won: %s") % (prize_name(def) if parts <= 0.0 or prize.has("parts") else tr("+%d Parts") % int(parts)), "reward")

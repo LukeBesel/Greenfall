@@ -2,6 +2,7 @@ extends RefCounted
 ## The hats Lumi wins in the races (data/races.json, data/style_parts.json "head"), worn in the Locker's
 ## Head slot. Each sits on "head_top", looking along -Z like he does; y 0 is the top of his head.
 
+const SIZE: float = 1.2
 const NAVY := "pad:#24405e"
 const CREAM := "pad:#f1e8d2"
 const STRAW := "wood:#d8b56a"
@@ -28,6 +29,9 @@ static func build(kind: String) -> Node3D:
 		"hat_hard": _hard(b)
 	var m: MeshInstance3D = KitMesh.instance(b, "restored", true)
 	m.layers = 1 | PatchModel.HERO_LAYER
+	m.scale = Vector3.ONE * SIZE
+	if kind == "hat_hard":
+		m.position.y = 0.035
 	root.add_child(m)
 	return root
 
