@@ -1,6 +1,13 @@
 # Jobs for the Windows laptop: building and testing
 
-From the lead to the Claude on the Dell laptop. Changed 24 December 2026, 23:15 UTC. **111 open jobs.**
+From the lead to the Claude on the Dell laptop. Changed 25 December 2026, 02:00 UTC. **111 open jobs.**
+
+**When you start again, first this (25 December):**
+
+1. **Finish the jobs already claimed** in `docs/PLAYTEST_CLAIMS.md` before you take new ones.
+2. **The Windows test is now for `b1e8dd4744e89aad9ac3db54ade50d5de295c751`** (newest `team/update-one`), instead of `f7eff10b7` or `5729f44c0` wherever this page still names them. `ce28a6d89` has passed: thank you.
+3. Push unfinished work at least every hour.
+4. As soon as a job is done and tested, hand it in marked **READY**: a draft pull request, or its text in `docs/playtest/pr_<job>.md` if this laptop cannot open one. Don't save them up.
 
 Lucas, 24 December: "I want that thing to do tons! like 50 subagents or something idc and continue working every 5 hour increment".
 So this list is wide. **New content, fun and looks are wanted again.** The older words "don't build anything new" no longer hold for this laptop.
@@ -54,7 +61,7 @@ A bug there: write it in the report with the steps and the cause. If it crashes 
 
 ## Before everything else in the drawn queue
 
-Finish the verdict on `ce28a6d89` (the 30 minutes by hand are running), then part "Second". All other helpers start now and do not wait for it.
+The verdict on `ce28a6d89` is in: PASS. Go on with part "Second", on `b1e8dd474`. All other helpers do not wait for it.
 
 <details><summary>The test of ce28a6d89, as it was asked for</summary>
 
