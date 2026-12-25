@@ -37,7 +37,7 @@ extends Node
 ##   [eggs2] Museum: --museum (unlocked), --museum-here (build site in this district), --museum-built, --museum-sample
 ##                      (a partly filled collection), --spawn-museum (--museum-dist/--museum-side/--museum-yaw)
 ##   --event=ID         [events] force a world event (supply_drop, rain_shower, robot_hiccup,
-##                      wildlife_visit, rare_part_signal) --event-at=S wall-clock seconds after start (default 3);
+##                      wildlife_visit) --event-at=S wall-clock seconds after start (default 3);
 ##                      --event-land drops the supply crate from just above the junk, slowly (screenshots)
 ##   --event-look[=M]   with --event: put Patch M m from the event, facing it (screenshots)
 ##   --event-every=S    next random event in S seconds (ignores the min-hexes gate)
@@ -48,7 +48,7 @@ extends Node
 ##   --pad-audit        [deck] open every screen pad-only and check focus reachability + B to close
 ##   --scene-stats[=S]  [deck] print a geometry census (tools/scene_stats.gd) after S s (headless ok)
 ##   --tex-census[=S]   [mem] print a texture and memory census (tools/tex_census.gd) after S s (rendered for VRAM)
-##   --objective=N --objective-clean=F --near-part --hints-full --requests-unlocked --detector-on --signal-tower=N  [onboard] story objectives (shots)
+##   --objective=N --objective-clean=F --hints-full --requests-unlocked --signal-tower=N  [onboard] story objectives (shots)
 ##   --tab=contracts    with --open=upgrades: the Requests board and its reward track [money] (--contracts-sample fills it)
 ##   [hud] --lumi-level=N start at Lumi Level N; --lumi-xp=N grant N XP; --lumi-levelup=S level up S s after start
 ##         (holds the level-up moment for screenshots); --tool=plant|water; --hud-pad (pad glyphs);

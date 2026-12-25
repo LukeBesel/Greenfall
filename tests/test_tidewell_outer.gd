@@ -10,6 +10,18 @@ const Crane := preload("res://planet/planets/tidewell/crane_play.gd")
 const Props := preload("res://planet/planets/tidewell/outer_props.gd")
 
 
+var _orbit: Dictionary
+
+
+func before_each() -> void:
+	_orbit = GameState.orbit
+	GameState.orbit = {"schema": 1}  # no base awake: a woken one shows its work as done
+
+
+func after_each() -> void:
+	GameState.orbit = _orbit
+
+
 func _job(site: int) -> Dictionary:
 	for s: Dictionary in HubPlan.chain("tidewell", site):
 		if s["do"] == "job":

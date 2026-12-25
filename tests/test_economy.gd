@@ -172,7 +172,7 @@ func test_cube_values() -> void:
 	var mixed: Dictionary = Economy.evaluate_cube({"metal": 5.0, "plastic": 3.0}, 10.0, 1.0)
 	assert_false(mixed["pure"])
 	assert_false(mixed["perfect"])
-	assert_almost_eq((mixed["value"] as BigNum).to_float(), 5.0 * 1.0 + 3.0 * 0.6, 0.001)
+	assert_almost_eq((mixed["value"] as BigNum).to_float(), (5.0 * 1.0 + 3.0 * 0.6) * Economy.loose_mult, 0.001)
 	var pure_perfect: Dictionary = Economy.evaluate_cube({"metal": 9.5}, 10.0, 1.0)
 	assert_true(pure_perfect["pure"])
 	assert_true(pure_perfect["perfect"])
@@ -180,7 +180,17 @@ func test_cube_values() -> void:
 	var lumpy: Dictionary = Economy.evaluate_cube({"glass": 6.0, "metal": 5.0}, 10.0, 1.0)
 	assert_true(lumpy["lumpy"])
 	assert_false(lumpy["perfect"])
-	assert_almost_eq((lumpy["value"] as BigNum).to_float(), (6.0 * 0.85 + 5.0) * 0.8, 0.001)
+	assert_almost_eq((lumpy["value"] as BigNum).to_float(), (6.0 * 0.85 + 5.0) * Economy.loose_mult, 0.001)
+
+
+## The Dell's 30 minutes by hand, 25 Dec 2026: the Baler cost 80 cubes and each load made less after it.
+func test_a_pressed_load_never_makes_less_than_the_same_load_loose() -> void:
+	for load_items: Dictionary in [{"metal": 1.0, "plastic": 1.0}, {"metal": 7.0, "plastic": 6.0}, {"metal": 8.0, "plastic": 8.0}, {"metal": 10.0, "plastic": 10.0}, {"glass": 24.0, "metal": 1.0}, {"plastic": 5.0}]:
+		var loose: float = Pace.dump_value(load_items)
+		var pressed: float = (Economy.evaluate_cube(load_items, 17.0)["value"] as BigNum).to_float() * Hub.trade_mult()
+		assert_gte(pressed, loose - 0.0001, str(load_items))
+	var crew: Dictionary = Economy.evaluate_cube({"metal": 5.0, "plastic": 3.0}, 10.0, 1.0, false)
+	assert_almost_eq((crew["value"] as BigNum).to_float(), 6.8, 0.001, "crews and machines keep theirs")
 
 
 func test_skill_beats_idle() -> void:

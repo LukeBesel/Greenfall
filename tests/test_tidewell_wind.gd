@@ -345,3 +345,131 @@ func test_the_storm_board_shows_how_far_it_is() -> void:
 		up += 1 if (board.get_node("Cone%d" % k) as Node3D).position.y > 3.2 else 0
 	assert_eq(up, 2, "a cone for each island made ready")
 	assert_almost_eq((board.get_node("Needle") as Node3D).rotation.z, Props.NEEDLE_LOW, 0.001)
+
+
+## What the beach (wind_shore.gd) asks of the game round it, in the scene tree and without a planet.
+class Beach extends Node3D:
+	class Ground extends RefCounted:
+		func terrain() -> Ground:
+			return self
+
+		func ground(dir: Vector3) -> Vector3:
+			return dir * 2387.0
+
+	class Arm extends Node3D:
+		func scoop_take(_a: float, _b: float) -> void:
+			pass
+
+	class Hero extends Node3D:
+		var model := Arm.new()
+
+		func _init() -> void:
+			add_child(model)
+
+	var state: Dictionary = {"finds": [], "beach": [], "kinds": {}}
+	var mail := Mail.new()
+	var hero := Hero.new()
+	var place := World.new()
+	var work := Ground.new()
+	var saves: int = 0
+
+	func _init() -> void:
+		place.orbit = place
+		for n: Node in [mail, hero, place]:
+			add_child(n)
+
+	func lumi() -> Node3D:
+		return hero
+
+	func world() -> Node:
+		return place
+
+	func phase() -> String:
+		return "shore"
+
+	func use_spot(_n: Node3D, _m: float, _w: Variant, _do: Callable, _ok: Callable = Callable()) -> void:
+		pass
+
+	func free_spot(_n: Node3D) -> void:
+		pass
+
+	func save() -> void:
+		saves += 1
+
+
+## A beach whose six places all lie within reach of Lumi, the sand already laid.
+func _beach(run: Beach) -> Node3D:
+	add_child_autofree(run)
+	for k: int in 6:
+		var dir: Vector3 = Vector3(0.001 * k, 1, 0).normalized()
+		run.state["beach"].append([dir.x, dir.y, dir.z, k])
+	run.hero.position = Vector3(0, run.mail.lane["radius"], 0)
+	var shore: Node3D = Shore.new()
+	shore.run = run
+	shore.set_process(false)
+	add_child_autofree(shore)
+	shore.set_process(false)
+	shore._home = TideSite.new()
+	add_child_autofree(shore._home)
+	return shore
+
+
+func _stand(shore: Node3D, k: int) -> void:
+	var p: Object = shore._places[k]
+	p.root = Node3D.new()
+	shore.add_child(p.root)
+	p.pieces = Shore.Props.PIECES + 1
+
+
+func test_a_near_place_waits_while_he_lifts_a_find() -> void:
+	var run := Beach.new()
+	var shore: Node3D = _beach(run)
+	_stand(shore, 0)
+	shore._tend(0, "shore")
+	for k: int in 6:
+		if k < 5:
+			_stand(shore, k + 1)
+		var kind: String = str(shore._places[k].kind)
+		assert_ne(kind, "", "place %d has its thing" % k)
+		shore._take(k)  # goes on by itself
+		if k < 5:
+			shore._tend(k + 1, "shore")
+			assert_eq(str(shore._places[k + 1].kind), "", "place %d waits" % (k + 1))
+		await wait_until(func() -> bool: return shore._busy < 0, 8.0)
+		assert_eq(run.state["finds"].size(), k + 1)
+		assert_eq(str(run.state["kinds"][str(k)]), kind, "what was lifted stays what it was")
+		assert_not_null(shore._places[k].root, "nobody took the place away")
+		if k < 5:
+			shore._tend(k + 1, "shore")
+	var all: Array = range(6).map(func(k: int) -> String: return str(run.state["kinds"][str(k)]))
+	assert_eq(all.slice(4), ["log", "lantern"])
+	all.sort()
+	var want: Array = Shore.KINDS.duplicate()
+	want.sort()
+	assert_eq(all, want, "each of the six once")
+
+
+func test_a_save_without_the_lantern_is_set_right() -> void:
+	# finds and kinds as they come out of a save: numbers with a point, places as texts
+	for c: Array in [
+		[[3.0, 0.0, 5.0, 1.0, 4.0, 2.0], {"3": "crate", "0": "boat", "5": "boots", "1": "cup", "2": "log"}],
+		[[3.0, 0.0, 5.0, 1.0, 4.0], {"3": "crate", "0": "boat", "5": "boots", "1": "cup", "2": "log"}],
+		[[3.0, 0.0, 5.0, 1.0], {"3": "crate", "0": "boat", "5": "boots", "2": "cup"}],
+		[[0.0, 1.0, 2.0, 3.0, 4.0, 5.0], {"0": "crate", "1": "boat", "2": "boots", "3": "cup", "4": "log", "5": "lantern"}],
+		[[], {"2": "crate"}]]:
+		var run := Beach.new()
+		var shore: Node3D = _beach(run)
+		run.state["finds"] = c[0]
+		run.state["kinds"] = (c[1] as Dictionary).duplicate()
+		shore._set_right()
+		var got: Array = (c[0] as Array).map(func(k: float) -> String: return str(run.state["kinds"].get(str(int(k)), "")))
+		assert_false("" in got, "every found place has its thing: %s" % [got])
+		assert_eq(got.slice(4), Shore.KINDS.slice(4, maxi(4, got.size())))
+		var once: Dictionary = {}
+		for kind: String in run.state["kinds"].values():
+			once[kind] = true
+		assert_eq(once.size(), run.state["kinds"].size(), "nothing lies there twice")
+		assert_eq(run.saves, 0 if run.state["kinds"] == c[1] else 1)
+		if run.saves == 0:
+			continue
+		assert_true(str(got[0]) == "crate" and str(got[1]) == "boat" and str(got[2]) == "boots", "what was right stays")

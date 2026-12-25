@@ -16,7 +16,7 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
   `--only=name`. New files need `--import`, with `compress/mode=0` in the `.import` of a WAV so the
   tests can read it. Sources and licences: [ASSET_SOURCES.md](ASSET_SOURCES.md).
 - `loops` names the ones that run on (WAV or OGG). `Audio.loop(name, level)` plays them: level 1 is the
-  level in the file, 0 stops it. Never `Audio.play()` one: it would not end.
+  level in the file, 0 stops it. `Audio.play()` plays one once through and fades it out.
 - Each replacement was levelled to the loudness of the sound it replaced (loudest 100 ms, A-weighted),
   so the trims in `data/sound.json` still hold. The film's hits are a few dB louder.
 - Only the film and the ships use `meteor_pass`, `air_out`, `ship_alarm`, `pod_door`, `reentry`, `pod_fall`,

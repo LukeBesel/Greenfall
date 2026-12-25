@@ -48,6 +48,7 @@ extends Node3D
 ##   "hour"           the set's time of day before the last shot's evening (0.5 = noon, 0.75 = sunset)
 ##   "worlds"  {}     {planet id: 0..1} instead of this save's own (preview)
 ##   "in_pieces" false   see raise()
+##   "rehearsal" false   finish_rehearsal.gd: the other worlds' pictures wait for its views to be drawn
 ## Skipping, pausing, letterbox, fade and music belong to the frame (finish_show.gd). On Low the
 ## set has about half the plants and smoke; nothing in it needs screen glow. With Settings.reduced_motion
 ## the camera stands still in each shot. Preview and stills: finish_preview.tscn (finish_preview.gd).
