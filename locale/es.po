@@ -1699,6 +1699,62 @@ msgstr "%s   plantarla aquí"
 msgid "Load 42: delivered."
 msgstr "Carga 42: entregada."
 
+#: planet/planets/ochre/ochre_signs.gd:71
+msgid "A driver asked the desert:"
+msgstr "Un conductor preguntó al desierto:"
+
+#: planet/planets/ochre/ochre_signs.gd:72
+msgid "How far is it to water?"
+msgstr "¿Cuánto falta para el agua?"
+
+#: planet/planets/ochre/ochre_signs.gd:73
+msgid "The desert thought about it."
+msgstr "El desierto se lo pensó."
+
+#: planet/planets/ochre/ochre_signs.gd:74
+msgid "Deserts think slowly."
+msgstr "Los desiertos piensan despacio."
+
+#: planet/planets/ochre/ochre_signs.gd:75
+msgid "Then it said: you just passed it."
+msgstr "Luego dijo: acabas de pasarla."
+
+#: planet/planets/ochre/ochre_signs.gd:237
+msgid "Sign %d: %s"
+msgstr "Letrero %d: %s"
+
+#: planet/planets/ochre/ochre_signs.gd:240
+msgid "Painted signs, one line on each. The miners put them up for the drivers. There should be five."
+msgstr "Letreros pintados, con una línea en cada uno. Los mineros los pusieron para los conductores. Deberían ser cinco."
+
+#: planet/planets/ochre/ochre_signs.gd:242
+msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
+msgstr "Espera. No es un chiste, Lumi. Son indicaciones. Mira detrás del cuarto letrero."
+
+#: planet/planets/ochre/ochre_signs.gd:266
+msgid "The joke was true: water, right by the road."
+msgstr "El chiste era verdad: agua, junto al camino."
+
+#: planet/planets/ochre/ochre_signs.gd:267
+msgid "Cold and clean. They told everyone, and everyone laughed and drove on."
+msgstr "Fría y limpia. Se lo dijeron a todos, y todos se rieron y siguieron su camino."
+
+#: planet/planets/ochre/ochre_signs.gd:304
+msgid "A painted sign, stuck in the trash. Clean this hex and it comes free."
+msgstr "Un letrero pintado, atascado en la basura. Limpia este hexágono y quedará libre."
+
+#: planet/planets/ochre/ochre_signs.gd:394 planet/planets/tidewell/grove_words.gd:17
+msgid "%s   stand the sign up"
+msgstr "%s   levantar el cartel"
+
+#: planet/planets/ochre/ochre_signs.gd:453
+msgid "%s   rinse off the dust"
+msgstr "%s   enjuagar el polvo"
+
+#: planet/planets/ochre/ochre_signs.gd:453
+msgid "%s   open the tap"
+msgstr "%s   abrir el grifo"
+
 #: planet/planets/ochre/moments/ochre_moment_bells.gd:200
 msgid "B shift had a glass oven here. Four sands, and any colour you like."
 msgstr "El turno B tenía aquí un horno de vidrio. Cuatro arenas, y el color que quieras."
@@ -2528,10 +2584,6 @@ msgstr ""
 "Me quedaré para siempre.\n"
 "\n"
 "A. Haddow"
-
-#: planet/planets/tidewell/grove_words.gd:17
-msgid "%s   stand the sign up"
-msgstr "%s   levantar el cartel"
 
 #: planet/planets/tidewell/grove_words.gd:17
 msgid "On the back of the sign"

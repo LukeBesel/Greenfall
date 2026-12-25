@@ -1696,6 +1696,62 @@ msgstr "[%s   þļàñţ îţ ĥéŕé ~~~]"
 msgid "Load 42: delivered."
 msgstr "[Ļôàð 42: ðéļîvéŕéð. ~~~~]"
 
+#: planet/planets/ochre/ochre_signs.gd:71
+msgid "A driver asked the desert:"
+msgstr "[À ðŕîvéŕ àšķéð ţĥé ðéšéŕţ: ~~~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:72
+msgid "How far is it to water?"
+msgstr "[Ĥôŵ ƒàŕ îš îţ ţô ŵàţéŕ? ~~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:73
+msgid "The desert thought about it."
+msgstr "[Ţĥé ðéšéŕţ ţĥôûĝĥţ àbôûţ îţ. ~~~~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:74
+msgid "Deserts think slowly."
+msgstr "[Ðéšéŕţš ţĥîñķ šļôŵļý. ~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:75
+msgid "Then it said: you just passed it."
+msgstr "[Ţĥéñ îţ šàîð: ýôû ĵûšţ þàššéð îţ. ~~~~~~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:237
+msgid "Sign %d: %s"
+msgstr "[Šîĝñ %d: %s ~]"
+
+#: planet/planets/ochre/ochre_signs.gd:240
+msgid "Painted signs, one line on each. The miners put them up for the drivers. There should be five."
+msgstr "[Þàîñţéð šîĝñš, ôñé ļîñé ôñ éàçĥ. Ţĥé mîñéŕš þûţ ţĥém ûþ ƒôŕ ţĥé ðŕîvéŕš. Ţĥéŕé šĥôûļð bé ƒîvé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:242
+msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
+msgstr "[Ŵàîţ. Ţĥàţ îš ñô ĵôķé, Ļûmî. Ţĥàţ îš ðîŕéçţîôñš. Ļôôķ béĥîñð ţĥé ƒôûŕţĥ šîĝñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:266
+msgid "The joke was true: water, right by the road."
+msgstr "[Ţĥé ĵôķé ŵàš ţŕûé: ŵàţéŕ, ŕîĝĥţ bý ţĥé ŕôàð. ~~~~~~~~~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:267
+msgid "Cold and clean. They told everyone, and everyone laughed and drove on."
+msgstr "[Çôļð àñð çļéàñ. Ţĥéý ţôļð évéŕýôñé, àñð évéŕýôñé ļàûĝĥéð àñð ðŕôvé ôñ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:304
+msgid "A painted sign, stuck in the trash. Clean this hex and it comes free."
+msgstr "[À þàîñţéð šîĝñ, šţûçķ îñ ţĥé ţŕàšĥ. Çļéàñ ţĥîš ĥéx àñð îţ çôméš ƒŕéé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:394 planet/planets/tidewell/grove_words.gd:17
+msgid "%s   stand the sign up"
+msgstr "[%s   šţàñð ţĥé šîĝñ ûþ ~~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:453
+msgid "%s   rinse off the dust"
+msgstr "[%s   ŕîñšé ôƒƒ ţĥé ðûšţ ~~~~~]"
+
+#: planet/planets/ochre/ochre_signs.gd:453
+msgid "%s   open the tap"
+msgstr "[%s   ôþéñ ţĥé ţàþ ~~~]"
+
 #: planet/planets/ochre/moments/ochre_moment_bells.gd:200
 msgid "B shift had a glass oven here. Four sands, and any colour you like."
 msgstr "[B šĥîƒţ ĥàð à ĝļàšš ôvéñ ĥéŕé. Fôûŕ šàñðš, àñð àñý çôļôûŕ ýôû ļîķé. ~~~~~~~~~~~~~~~~~~~~]"
@@ -2525,10 +2581,6 @@ msgstr ""
 "Î šĥàļļ šţàý ƒôŕ ĝôôð.\n"
 "\n"
 "À. Ĥàððôŵ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: planet/planets/tidewell/grove_words.gd:17
-msgid "%s   stand the sign up"
-msgstr "[%s   šţàñð ţĥé šîĝñ ûþ ~~~~~]"
 
 #: planet/planets/tidewell/grove_words.gd:17
 msgid "On the back of the sign"

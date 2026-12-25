@@ -1699,6 +1699,62 @@ msgstr "%s   种在这里"
 msgid "Load 42: delivered."
 msgstr "第 42 车：已送达。"
 
+#: planet/planets/ochre/ochre_signs.gd:71
+msgid "A driver asked the desert:"
+msgstr "司机问沙漠："
+
+#: planet/planets/ochre/ochre_signs.gd:72
+msgid "How far is it to water?"
+msgstr "离水还有多远？"
+
+#: planet/planets/ochre/ochre_signs.gd:73
+msgid "The desert thought about it."
+msgstr "沙漠想了想。"
+
+#: planet/planets/ochre/ochre_signs.gd:74
+msgid "Deserts think slowly."
+msgstr "沙漠想得很慢。"
+
+#: planet/planets/ochre/ochre_signs.gd:75
+msgid "Then it said: you just passed it."
+msgstr "然后它说：你刚刚开过去了。"
+
+#: planet/planets/ochre/ochre_signs.gd:237
+msgid "Sign %d: %s"
+msgstr "牌子%d：%s"
+
+#: planet/planets/ochre/ochre_signs.gd:240
+msgid "Painted signs, one line on each. The miners put them up for the drivers. There should be five."
+msgstr "手绘的牌子，每块一行字。是矿工们给司机立的。应该有五块。"
+
+#: planet/planets/ochre/ochre_signs.gd:242
+msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
+msgstr "等等。这不是笑话，Lumi。这是在指路。看看第四块牌子后面。"
+
+#: planet/planets/ochre/ochre_signs.gd:266
+msgid "The joke was true: water, right by the road."
+msgstr "笑话是真的：水就在路边。"
+
+#: planet/planets/ochre/ochre_signs.gd:267
+msgid "Cold and clean. They told everyone, and everyone laughed and drove on."
+msgstr "又凉又干净。他们告诉了每一个人，大家都笑一笑就开走了。"
+
+#: planet/planets/ochre/ochre_signs.gd:304
+msgid "A painted sign, stuck in the trash. Clean this hex and it comes free."
+msgstr "一块手绘的牌子，卡在垃圾里了。清理这个六角格，它就松开了。"
+
+#: planet/planets/ochre/ochre_signs.gd:394 planet/planets/tidewell/grove_words.gd:17
+msgid "%s   stand the sign up"
+msgstr "%s   立起牌子"
+
+#: planet/planets/ochre/ochre_signs.gd:453
+msgid "%s   rinse off the dust"
+msgstr "%s   冲掉灰尘"
+
+#: planet/planets/ochre/ochre_signs.gd:453
+msgid "%s   open the tap"
+msgstr "%s   打开水龙头"
+
 #: planet/planets/ochre/moments/ochre_moment_bells.gd:200
 msgid "B shift had a glass oven here. Four sands, and any colour you like."
 msgstr "B 班在这里有一座玻璃窑。四种沙子，想要什么颜色都行。"
@@ -2528,10 +2584,6 @@ msgstr ""
 "本人将长住于此。\n"
 "\n"
 "A. 哈多"
-
-#: planet/planets/tidewell/grove_words.gd:17
-msgid "%s   stand the sign up"
-msgstr "%s   立起牌子"
 
 #: planet/planets/tidewell/grove_words.gd:17
 msgid "On the back of the sign"
