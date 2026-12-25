@@ -6530,7 +6530,7 @@ msgstr "前往工作台"
 
 #: story/tutorial.gd:137
 msgid "Tap to start or stop scooping  {scoop}"
-msgstr "轻按开始或停止收集垃圾  {scoop}"
+msgstr "轻按开始或停止捡垃圾  {scoop}"
 
 #: story/tutorial.gd:139
 msgid "Build the trash bin  {interact}"
@@ -9879,7 +9879,7 @@ msgstr "恢复的六角格"
 
 #: ui/codex_screen.gd:1164
 msgid "Bales pressed"
-msgstr "压制的捆包"
+msgstr "压出的捆包"
 
 #: ui/codex_screen.gd:1165
 msgid "Pure bales"
@@ -12199,15 +12199,15 @@ msgstr "再造一台"
 
 #: ui/robot_card.gd:259
 msgid "top tier"
-msgstr "最高阶"
+msgstr "最高等阶"
 
 #: ui/robot_card.gd:262
 msgid "Already at the top tier."
-msgstr "已经是最高阶。"
+msgstr "已经是最高等阶。"
 
 #: ui/robot_card.gd:266
 msgid "next: x%s work speed"
-msgstr "下一阶：工作速度 x%s"
+msgstr "下一等阶：工作速度 x%s"
 
 #: ui/robot_card.gd:272
 msgid "Every robot of this kind works faster."
@@ -13595,7 +13595,7 @@ msgstr "捆包大亨"
 
 #: data/achievements.json:achievements[cube_100].desc
 msgid "Press 100 bales."
-msgstr "压制 100 个捆包。"
+msgstr "压出 100 个捆包。"
 
 #: data/achievements.json:achievements[cube_1000].name
 msgid "Mountain of Bales"
@@ -13603,7 +13603,7 @@ msgstr "捆包山"
 
 #: data/achievements.json:achievements[cube_1000].desc
 msgid "Press 1,000 bales."
-msgstr "压制 1,000 个捆包。"
+msgstr "压出 1,000 个捆包。"
 
 #: data/achievements.json:achievements[pure_10].name
 msgid "Pure Intentions"
@@ -13611,7 +13611,7 @@ msgstr "纯粹的心意"
 
 #: data/achievements.json:achievements[pure_10].desc
 msgid "Press 10 pure bales (one kind of trash only)."
-msgstr "压制 10 个纯净捆包（只含一种垃圾）。"
+msgstr "压出 10 个纯净捆包（只含一种垃圾）。"
 
 #: data/achievements.json:achievements[perfect_1].name
 msgid "Just Right"
@@ -13627,7 +13627,7 @@ msgstr "完美主义者"
 
 #: data/achievements.json:achievements[perfect_50].desc
 msgid "Press 50 perfect bales."
-msgstr "压制 50 个完美捆包。"
+msgstr "压出 50 个完美捆包。"
 
 #: data/achievements.json:achievements[lumpy_10].name
 msgid "Lumpy but Loved"
@@ -13635,7 +13635,7 @@ msgstr "不平整也可爱"
 
 #: data/achievements.json:achievements[lumpy_10].desc
 msgid "Press 10 lumpy bales. They still count."
-msgstr "压制 10 个不平整的捆包。它们也算数。"
+msgstr "压出 10 个不平整的捆包。它们也算数。"
 
 #: data/achievements.json:achievements[earn_1k].name
 msgid "Pocket Change"
@@ -16879,7 +16879,7 @@ msgstr "捆包价值 +5%"
 
 #: data/designs.json:designs[bolt].unlock.text
 msgid "Press 600 bales or build 15 robots"
-msgstr "压制 600 个捆包或建造 15 台机器人"
+msgstr "压出 600 个捆包或建造 15 台机器人"
 
 #: data/designs.json:designs[bolt].unlock.any[0].unit
 msgid "bales"
@@ -18091,15 +18091,15 @@ msgstr "野兔"
 
 #: data/events.json:contracts.templates[metal_bales].text
 msgid "Press %d metal-heavy bales"
-msgstr "压制 %d 个富含金属的捆包"
+msgstr "压出 %d 个富含金属的捆包"
 
 #: data/events.json:contracts.templates[perfect_bales].text
 msgid "Press %d Perfect bales"
-msgstr "压制 %d 个完美捆包"
+msgstr "压出 %d 个完美捆包"
 
 #: data/events.json:contracts.templates[pure_bales].text
 msgid "Press %d Pure bales (one kind of trash)"
-msgstr "压制 %d 个纯净捆包（只含一种垃圾）"
+msgstr "压出 %d 个纯净捆包（只含一种垃圾）"
 
 #: data/events.json:contracts.templates[scoop].text
 msgid "Pick up %d pieces of trash"
@@ -18107,7 +18107,7 @@ msgstr "捡起 %d 件垃圾"
 
 #: data/events.json:contracts.templates[team_press].text
 msgid "Press %d bales with your crew"
-msgstr "和队伍一起压制 %d 个捆包"
+msgstr "和队伍一起压出 %d 个捆包"
 
 #: data/events.json:contracts.templates[dig_parts].text
 msgid "Find %d Parts in the trash"
@@ -19003,7 +19003,7 @@ msgstr "把胸舱里的垃圾倒进垃圾桶"
 
 #: data/goals.json:goals[dump_1].short
 msgid "Empty chest in bin"
-msgstr "把胸舱倒进垃圾桶"
+msgstr "去垃圾桶倒空胸舱"
 
 #: data/goals.json:goals[upgrade_1].short
 msgid "Buy an upgrade"
@@ -19085,7 +19085,7 @@ msgstr "完成一项研究"
 
 #: data/goals.json:goals[bales_20].text data/planets/anvil/route.json:goals[anvil_g_bots20].text
 msgid "Robots press 20 bales"
-msgstr "机器人压制 20 个捆包"
+msgstr "机器人压出 20 个捆包"
 
 #: data/goals.json:goals[hex_12].text
 msgid "Clean 12 hexes"
@@ -19257,7 +19257,7 @@ msgstr "完成 8 项研究"
 
 #: data/goals.json:goals[bales_100].text data/planets/anvil/route.json:goals[anvil_g_bots100].text
 msgid "Robots press 100 bales"
-msgstr "机器人压制 100 个捆包"
+msgstr "机器人压出 100 个捆包"
 
 #: data/goals.json:goals[recycle_5].text
 msgid "Recycle 5 bales"
@@ -29114,7 +29114,7 @@ msgstr "打包机"
 
 #: data/upgrades.json:upgrades[baler].desc
 msgid "Make bales anywhere. Press when the check appears for a 50% bonus at the scale."
-msgstr "随时随地打包。出现对勾时按下打包键，这个捆包在磅秤上能多得 50%。"
+msgstr "随时随地压捆包。出现对勾时按下，这个捆包在磅秤上能多得 50%。"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -30127,11 +30127,11 @@ msgstr "没有杂音了，Lumi。我连你的喷气声都能听见。"
 
 #: data/wren_lines.json:core_25
 msgid "A quarter full. The signal has stopped crackling."
-msgstr "满了四分之一。信号不再有杂音了。"
+msgstr "充到四分之一了。信号不再有杂音了。"
 
 #: data/wren_lines.json:core_25
 msgid "A quarter full. I can hear you humming again."
-msgstr "满了四分之一。我又能听见你哼歌了。"
+msgstr "充到四分之一了。我又能听见你哼歌了。"
 
 #: data/wren_lines.json:core_50
 msgid "...brighter... you're brighter..."
@@ -30143,7 +30143,7 @@ msgstr "充了一半。我把窗户调暗了，好看清你。"
 
 #: data/wren_lines.json:core_50
 msgid "Half full. The ark's sensors flagged you as a new star. I didn't correct them."
-msgstr "满了一半。方舟的传感器把你标记成了一颗新星。我没有纠正它们。"
+msgstr "充到一半了。方舟的传感器把你标记成了一颗新星。我没有纠正它们。"
 
 #: data/wren_lines.json:core_75
 msgid "...look up... tonight... look up..."
@@ -30195,7 +30195,7 @@ msgstr "每年冬天都有一条新围巾。这里有人真的很会织。"
 
 #: data/wren_lines.json:egg_bottle_message
 msgid "A letter, and the ink is dry."
-msgstr "一封信，墨迹是干的。"
+msgstr "一封信，墨早就干了。"
 
 #: data/wren_lines.json:egg_bottle_message
 msgid "Somebody stayed to remember where the streets were. We should plant where the bakery was."
@@ -30439,7 +30439,7 @@ msgstr "旧勘测档案，残缺：“剩余产量可忽略。建议就地废弃
 
 #: data/wren_lines.json:world_desert_world_halfway
 msgid "Halfway green, on a planet they filed as 'negligible'. I'm keeping a list of their mistakes. It's getting long."
-msgstr "一半变绿了，在一颗被他们归档为“可忽略”的星球上。我在列一张他们犯错的清单。越来越长了。"
+msgstr "一颗被他们归档为“可忽略”的星球，已经绿了一半。我在列一张他们犯错的清单。越来越长了。"
 
 #: data/wren_lines.json:world_desert_world_memory_2
 msgid "That solar tower powered the pumps. When the water ran out they stopped paying for the mirrors, and they fell over one by one. You're standing them back up."
@@ -30463,7 +30463,7 @@ msgstr "我找到了倾倒时间表。每次涨潮都倒，倒了四十年。他
 
 #: data/wren_lines.json:world_ocean_world_halfway
 msgid "Halfway. The water's clearing. The fish are cautiously reconsidering."
-msgstr "过半了。海水在变清。鱼儿们正在谨慎地重新考虑。"
+msgstr "过半了。海水在变清。鱼儿们正小心地考虑要不要回来。"
 
 #: data/wren_lines.json:world_ocean_world_memory_2
 msgid "Those surge gates kept the dredging yards dry. When they left, nobody closed them, and the sea took the yards back. Fair."
@@ -31287,7 +31287,7 @@ msgstr "达到 25% 时，Anvil 的熔炉热能可以帮 Verdance 继续恢复生
 
 #: data/planets/anvil/route.json:goals[anvil_g_bots500].text
 msgid "Robots press 500 bales"
-msgstr "机器人压制 500 个捆包"
+msgstr "机器人压出 500 个捆包"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex200].text
 msgid "Clean 200 hexes"
