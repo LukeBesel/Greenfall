@@ -418,6 +418,24 @@ func test_an_engine_left_in_the_middle_of_nowhere_comes_round() -> void:
 	assert_almost_eq(float(_nine.line.vehicle("engine")["m"]), 900.0, 0.01, "not past the pipe that still lies there")
 
 
+## The rocket can be sent off from the map while he drives: he is out of the seat before the engine hears of it. With
+## no mark on the rails, as here, it kept its speed, and its sound went on at every other base.
+func test_the_rocket_takes_him_off_a_running_engine() -> void:
+	_open("nothing left")
+	_nine._climb()
+	_seat.bot_axis = Vector2(0.0, 1.0)
+	for i: int in 60:
+		_nine._drive(DT)
+	assert_gt(_nine.line.speed, 0.5, "it runs")
+	assert_false(_nine._mark.visible or _nine._pin.visible, "and nothing is marked")
+	_nine._keep()
+	assert_true(bool(GameState.flags[Nine.STATE]["seated"]))
+	_seat.stand(Vector3.ZERO, Vector3.FORWARD)  # as the seat does when he is aboard the rocket
+	_nine._tend()
+	assert_eq(_nine.line.speed, 0.0, "it stands")
+	assert_false(bool(GameState.flags[Nine.STATE]["seated"]), "and a load leaves him where he is")
+
+
 func test_after_the_chapter_all_of_it_stays() -> void:
 	_open("nothing left")
 	assert_eq(_nine.part(), "")

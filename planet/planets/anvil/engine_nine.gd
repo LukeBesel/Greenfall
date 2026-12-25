@@ -120,6 +120,7 @@ var _dirty: bool = true
 var _planned_for: String = ""
 var _stood: bool = true
 var _busy: bool = false           # a machine is at work, or the last scene
+var _on_duty: bool = false        # from the moment he sits down until _off_duty()
 var _side_down: bool = false      # A or D is still held from the last choice
 var _cut: int = -1                # the coupling chosen by hand in the sidings (-1: the one asked for)
 var _marked: Dictionary = {}       # the move the white mark was laid for
@@ -563,6 +564,7 @@ func _climb() -> void:
 	_view = "drive"
 	var v: Array = cfg["camera"]["drive"]
 	seat.sit(engine, {"at": engine.get_node("Seat"), "look": _eye, "distance": float(v[0]), "pitch": float(v[1]), "fwd": _fwd})
+	_on_duty = true
 	_dirty = true
 	_cut = -1
 	_side_down = true
@@ -578,6 +580,7 @@ func _leave() -> void:
 
 
 func _off_duty() -> void:
+	_on_duty = false
 	_run_sound(0.0, false)
 	line.halt()
 	_mark.visible = false
@@ -1788,7 +1791,7 @@ func _tend() -> void:
 		if line.speed != 0.0:
 			_keep()
 		return
-	if _mark.visible or _pin.visible:  # the rocket took him out of the seat
+	if _on_duty:  # the rocket took him out of the seat
 		_off_duty()
 	_come_round()
 
