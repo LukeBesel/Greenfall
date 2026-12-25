@@ -2,7 +2,7 @@ Requested by Lucas
 
 # Rime's story: ten lines put right, and Juno hears something under the ice (C9)
 
-State: not ready yet. The tests wait in the queue. Needs a review.
+State: not ready yet, only because two test results are missing (see "How it was tested"). Reviewed by a second helper.
 
 **What was wrong**
 Read in the order a player meets it, some lines on Rime did not fit the rest:
@@ -30,7 +30,15 @@ Read in the order a player meets it, some lines on Rime did not fit the rest:
 
 **How it was tested**
 - A small script compared both files with the version before: 20 new sentences, each with six translations, none left over. Every Japanese and Chinese character is already used in the game.
-- Not run yet: `test_rime_tale_words`, `test_rime_data`, `test_rime_lake`, `test_rime_night`, `test_rime_tracks`, `test_rime_hall`, `test_rime_finish`, `test_story_arc`, `test_chapters`, `test_planet_guidance`, `test_away_objectives`, `test_glim_guide`, and the new test on the version without the change.
+- 297 tests in 12 files, 0 failed, on commit b386b376c, which is the state BEFORE the review: `test_rime_tale_words` 7, `test_rime_data` 22, `test_rime_lake` 22, `test_rime_night` 14, `test_rime_tracks` 16, `test_rime_hall` 20, `test_rime_finish` 16, `test_story_arc` 53, `test_chapters` 25, `test_planet_guidance` 18, `test_away_objectives` 13, `test_glim_guide` 71. They ran together with eleven other branches on b1e8dd474.
+- Asked for, no result yet: `test_rime_tale_words` and `test_rime_data` once more, with the words the review changed.
+- Asked for, no result yet: `test_rime_tale_words` on the version without the change. It must fail there. Read in the code it does (that version has no lines for Juno), but nobody has seen it fail.
+- The branch merges with `team/update-one` at b54dbc967 without a conflict. No test ran on that merge. The new commits there change only the pay of two late goals on Rime and the preparation of the last film, not the steps or lines used here.
+
+**What the review changed**
+- Juno's line for eight projects said "one is out of time", which can be read as "hurry up". It says "one is off the beat" now, as the six translations already did.
+- One French plural (Frost Plows), written as on the card.
+- This text: where the lines are heard, and what is really tested.
 
 **UNTESTED**
 - Nobody has heard these lines in the drawn game.
