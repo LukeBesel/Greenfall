@@ -57,6 +57,7 @@ var _cue: int = 0
 var _v := PackedFloat32Array()
 var _seen_t: float = 0.0
 var _whole: bool = true            # the whole body may move, not only the head
+var _put := Vector3.ZERO           # where the last step left the drawn body
 var _mate: BotCharacter
 var _aim := Vector3.ZERO
 var _lean := Quaternion.IDENTITY   # RobotVisual's own lean on the slope, without ours
@@ -104,6 +105,14 @@ static func line(p_unit: Dictionary, p_planet: String = "") -> String:
 	return TranslationServer.translate(str(def["text"])) if def.has("text") else ""
 
 
+## What the bubble over a robot says when Lumi stands by it: what it is doing, and under that what it is
+## like. One that needs him says only that.
+static func card(p_crew: SphereCrew, p_unit: Dictionary) -> String:
+	var does: String = CrewTalk.look_text(p_crew, p_unit)
+	var own: String = line(p_unit, p_crew.planet_id) if CrewTalk.state(p_crew, p_unit) != CrewTalk.HELP else ""
+	return does if own == "" else does + "\n" + own
+
+
 func playing() -> String:
 	return str(_act.get("id", ""))
 
@@ -138,6 +147,8 @@ func _look_round(dt: float) -> float:
 	_lumi = lumi
 	if keepsake != "" and _lumi_m < 45.0 and not is_instance_valid(_worn):  # also after a new level or paint
 		_worn = BotKeepsakes.wear(rv, keepsake, planet)
+	if rv._is_far and is_instance_valid(_worn):  # the far mesh looks straight ahead: so does what it wears
+		rv._head.rotation = Vector3(0, 0, rv._head.rotation.z)
 	for i: int in _due.size():
 		_due[i] -= dt
 	var log_: Dictionary = unit["log"]
@@ -152,7 +163,9 @@ func _look_round(dt: float) -> float:
 	if on_stage >= int(BotCharacterBook.by_quality(planet, "at_once")) or Time.get_ticks_msec() < _next_ms:
 		return LOOK_EVERY_S
 	var now: int = stage(bot)
-	if now == OFF or rv.mood == RobotVisual.MOOD_REST or not _in_view(bot):
+	# Nor while its body does a small thing of its own (RobotVisual's idle quirk), or is only its light
+	# far mesh because others stand nearer (robots/near_crew.gd): that has no head to turn.
+	if now == OFF or rv.mood == RobotVisual.MOOD_REST or rv._qk_u >= 0.0 or not rv.full_body or not _in_view(bot):
 		return LOOK_EVERY_S
 	for i: int in habits.size():
 		if _due[i] > 0.0:
@@ -186,8 +199,10 @@ func _look_round(dt: float) -> float:
 
 ## What the robot is at, by the crew's own words for it.
 func stage(bot: SphereBot) -> int:
-	if not is_instance_valid(crew) or Loader.active or is_same(unit, crew.rescue) or not (unit["carry"] as Array).is_empty() \
+	if not is_instance_valid(crew) or Loader.active or crew.waits(unit) or not (unit["carry"] as Array).is_empty() \
 			or (is_instance_valid(crew.world) and crew.world.get("launching") == true):
+		return OFF
+	if str(unit["idle"]) == "lights":  # it stands and looks at Rime's northern lights (rime/fun/lights.gd)
 		return OFF
 	match str(unit["mode"]):
 		"idle":
@@ -245,9 +260,9 @@ func play(id: String, still: bool = false) -> bool:
 	var act: Dictionary = BotCharacterBook.act(id, planet)
 	if rv == null or rv._head == null or act.is_empty() or not _act.is_empty():
 		return false
-	# On the Bay's deck the Bay places the drawn body; a planter or a waterer has its spray to aim.
+	# On the Bay's deck the Bay lifts the drawn body off the floor; a planter or a waterer has its spray to aim.
 	_whole = not still and not Settings.reduced_motion and Vector2(rv.position.x, rv.position.z).length_squared() < 0.0001 \
-		and not (str(unit["mode"]) == "work" and str(unit["role"]) in CrewTending.ROLES)
+		and rv.position.y < rv._floor_up + 0.005 and not (str(unit["mode"]) == "work" and str(unit["role"]) in CrewTending.ROLES)
 	if act["follow"]:
 		if not _whole or stage(bot) != PARKED or is_instance_valid(_walking) or crew == null or str(unit["type"]) in SphereRobotKinds.AFLOAT:
 			return false
@@ -262,6 +277,7 @@ func play(id: String, still: bool = false) -> bool:
 	_yaw = 0.0
 	_check_t = 0.0
 	_lean = rv.quaternion
+	_put = rv.position
 	_seen_t = rv._t
 	_tilt_rest = rv._head.rotation.z
 	_tilt_set = INF
@@ -292,8 +308,14 @@ func _play() -> void:
 	if dt <= 0.0:
 		return  # out of view it moves only every few frames
 	_seen_t = rv._t
+	rv._qk_still = 0.0  # its body's own idle quirk waits for another time
+	if _whole and _moved_by_another(rv):  # it rolled onto the Bay's deck: only the head goes on
+		_whole = false
+		_home = true
+		_off = Vector3.ZERO
+		_carry_along(bot, _off)
 	var now: int = stage(bot)
-	var free: bool = now != OFF and (now == PARKED or not bool(_act["follow"]))
+	var free: bool = now != OFF and not rv._is_far and (now == PARKED or not bool(_act["follow"]))
 	if not free:
 		_home = true
 	_fade = move_toward(_fade, 1.0 if free else 0.0, dt * 5.0)
@@ -314,8 +336,17 @@ func _play() -> void:
 		return
 	if _whole:
 		_move_body(bot, rv, was, dt)
+		_put = rv.position
+	if rv._is_far:  # its light far mesh shows: nothing sets the head anew then, so nothing may add to it
+		return
 	_turn_head(bot, rv)
 	_use_tool(rv, dt)
+
+
+## Whether the drawn body is not where the last step left it. RobotVisual itself only lifts it to its floor.
+func _moved_by_another(rv: RobotVisual) -> bool:
+	return Vector2(rv.position.x - _put.x, rv.position.z - _put.z).length_squared() > 0.000001 \
+		or not (is_equal_approx(rv.position.y, _put.y) or is_equal_approx(rv.position.y, rv._floor_up))
 
 
 func _finish(bot: SphereBot, rv: RobotVisual) -> void:

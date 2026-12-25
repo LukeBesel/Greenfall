@@ -224,7 +224,7 @@ func speak(pilot: Patch) -> void:
 		_speech = BotSpeech.new()
 		_speech.name = "BotSpeech"
 		add_child(_speech)
-	_speech.tell(CrewTalk.look_text(crew, u), u["bot"] as SphereBot, pilot)
+	_speech.tell(BotCharacter.card(crew, u), u["bot"] as SphereBot, pilot)  # and what it is like
 
 
 var _speech: BotSpeech

@@ -110,7 +110,7 @@ func _process(delta: float) -> void:
 			print("[character] now: %s" % now)
 	_shot_t -= delta
 	var dir: String = DevHooks.get_s("rc-shots", "")
-	if now != "" and _shot_t <= 0.0 and dir.begins_with("/") and DisplayServer.get_name() != "headless":
+	if now != "" and _shot_t <= 0.0 and dir.is_absolute_path() and DisplayServer.get_name() != "headless":
 		_shot_t = DevHooks.get_f("rc-every", 0.4)
 		get_viewport().get_texture().get_image().save_jpg("%s/live_%03d.jpg" % [dir, _shots], 0.9)
 		_shots += 1

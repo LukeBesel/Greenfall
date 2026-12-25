@@ -1,0 +1,162 @@
+{
+ "Always looks up.": {
+  "de": "Schaut immer nach oben.",
+  "es": "Siempre mira hacia arriba.",
+  "fr": "Regarde toujours en l'air.",
+  "ja": "いつも空を見ている。",
+  "pt_BR": "Está sempre olhando para cima.",
+  "zh_CN": "总是抬头看天。"
+ },
+ "Doesn't trust puddles.": {
+  "de": "Traut keiner Pfütze.",
+  "es": "No se fía de los charcos.",
+  "fr": "Se méfie des flaques.",
+  "ja": "水たまりを信用していない。",
+  "pt_BR": "Não confia em poças.",
+  "zh_CN": "信不过水坑。"
+ },
+ "Likes to walk behind you.": {
+  "de": "Läuft gern hinter dir her.",
+  "es": "Le gusta caminar detrás de ti.",
+  "fr": "Aime marcher derrière toi.",
+  "ja": "きみの後ろを歩くのが好き。",
+  "pt_BR": "Gosta de andar atrás de você.",
+  "zh_CN": "喜欢跟在你身后走。"
+ },
+ "Can't leave a thing crooked.": {
+  "de": "Kann nichts schief stehen lassen.",
+  "es": "No puede dejar nada torcido.",
+  "fr": "Ne peut rien laisser de travers.",
+  "ja": "曲がったものを放っておけない。",
+  "pt_BR": "Não consegue deixar nada torto.",
+  "zh_CN": "看不得东西歪着。"
+ },
+ "Waves twice, to be sure.": {
+  "de": "Winkt zweimal, sicher ist sicher.",
+  "es": "Saluda dos veces, por si acaso.",
+  "fr": "Salue deux fois, au cas où.",
+  "ja": "念のため、2回手をふる。",
+  "pt_BR": "Acena duas vezes, por via das dúvidas.",
+  "zh_CN": "挥两次手，以防万一。"
+ },
+ "Naps standing up.": {
+  "de": "Macht Nickerchen im Stehen.",
+  "es": "Se echa la siesta de pie.",
+  "fr": "Fait la sieste debout.",
+  "ja": "立ったまま居眠りする。",
+  "pt_BR": "Cochila em pé.",
+  "zh_CN": "站着就能睡着。"
+ },
+ "Never nods back.": {
+  "de": "Nickt nie zurück.",
+  "es": "Nunca devuelve el saludo.",
+  "fr": "Ne rend jamais un salut.",
+  "ja": "うなずき返すことがない。",
+  "pt_BR": "Nunca acena de volta.",
+  "zh_CN": "从不点头回应。"
+ },
+ "Counts everything. Loses count.": {
+  "de": "Zählt alles. Verzählt sich.",
+  "es": "Lo cuenta todo. Pierde la cuenta.",
+  "fr": "Compte tout. Perd le compte.",
+  "ja": "なんでも数える。途中でわからなくなる。",
+  "pt_BR": "Conta tudo. Perde a conta.",
+  "zh_CN": "什么都数。数着数着就乱了。"
+ },
+ "Sways to a tune nobody else hears.": {
+  "de": "Wiegt sich zu einer Melodie, die sonst keiner hört.",
+  "es": "Se mece con una melodía que nadie más oye.",
+  "fr": "Se balance sur un air que personne d'autre n'entend.",
+  "ja": "ほかのだれにも聞こえない曲に合わせてゆれる。",
+  "pt_BR": "Balança ao som de uma música que ninguém mais ouve.",
+  "zh_CN": "随着一首别人听不见的曲子摇摆。"
+ },
+ "Jumps when you come close. Hopes you didn't see.": {
+  "de": "Zuckt zusammen, wenn du näher kommst. Hofft, dass du es nicht gesehen hast.",
+  "es": "Da un salto cuando te acercas. Espera que no lo hayas visto.",
+  "fr": "Sursaute quand tu approches. Espère que tu n'as rien vu.",
+  "ja": "近づくと飛び上がる。見られていないと思いたい。",
+  "pt_BR": "Dá um pulo quando você chega perto. Torce para você não ter visto.",
+  "zh_CN": "你一靠近就吓一跳。希望你没看见。"
+ },
+ "Admires its own work.": {
+  "de": "Bewundert die eigene Arbeit.",
+  "es": "Admira su propio trabajo.",
+  "fr": "Admire son propre travail.",
+  "ja": "自分の仕事ぶりにうっとりする。",
+  "pt_BR": "Admira o próprio trabalho.",
+  "zh_CN": "欣赏自己的劳动成果。"
+ },
+ "Always looks back once more.": {
+  "de": "Schaut immer noch einmal zurück.",
+  "es": "Siempre mira atrás una vez más.",
+  "fr": "Se retourne toujours une dernière fois.",
+  "ja": "いつももう一度ふり返る。",
+  "pt_BR": "Sempre olha para trás mais uma vez.",
+  "zh_CN": "总要再回头看一眼。"
+ },
+ "Turns right round when a hex is done.": {
+  "de": "Dreht sich einmal im Kreis, wenn ein Hexfeld fertig ist.",
+  "es": "Da una vuelta entera cuando termina un hexágono.",
+  "fr": "Fait un tour complet quand un hexagone est fini.",
+  "ja": "ヘックスが片づくと、くるりと一回転する。",
+  "pt_BR": "Dá uma volta completa quando um hexágono fica pronto.",
+  "zh_CN": "清完一个六角格就转一圈。"
+ },
+ "Can't decide which sun to look at.": {
+  "de": "Kann sich nicht für eine der beiden Sonnen entscheiden.",
+  "es": "No sabe a cuál de los dos soles mirar.",
+  "fr": "N'arrive pas à choisir quel soleil regarder.",
+  "ja": "どちらの太陽を見るか決められない。",
+  "pt_BR": "Não sabe para qual dos sóis olhar.",
+  "zh_CN": "拿不定主意该看哪个太阳。"
+ },
+ "Makes the neatest heaps on Ochre.": {
+  "de": "Macht die ordentlichsten Haufen auf Ochre.",
+  "es": "Hace los montones más ordenados de Ochre.",
+  "fr": "Fait les tas les plus soignés d'Ochre.",
+  "ja": "Ochreでいちばんきれいな砂山を作る。",
+  "pt_BR": "Faz os montes mais caprichados de Ochre.",
+  "zh_CN": "堆得出 Ochre 上最整齐的沙堆。"
+ },
+ "Hates sand. Works in sand.": {
+  "de": "Hasst Sand. Arbeitet im Sand.",
+  "es": "Odia la arena. Trabaja en la arena.",
+  "fr": "Déteste le sable. Travaille dans le sable.",
+  "ja": "砂がきらい。仕事場は砂の上。",
+  "pt_BR": "Odeia areia. Trabalha na areia.",
+  "zh_CN": "讨厌沙子。在沙子里干活。"
+ },
+ "Never quite warm.": {
+  "de": "Wird nie richtig warm.",
+  "es": "Nunca entra del todo en calor.",
+  "fr": "N'a jamais tout à fait chaud.",
+  "ja": "いつも少し寒い。",
+  "pt_BR": "Nunca se aquece por completo.",
+  "zh_CN": "总是暖和不起来。"
+ },
+ "Doesn't trust the ice.": {
+  "de": "Traut dem Eis nicht.",
+  "es": "No se fía del hielo.",
+  "fr": "Se méfie de la glace.",
+  "ja": "氷を信用していない。",
+  "pt_BR": "Não confia no gelo.",
+  "zh_CN": "信不过冰面。"
+ },
+ "Stops to listen to the sea.": {
+  "de": "Bleibt stehen, um dem Meer zuzuhören.",
+  "es": "Se detiene a escuchar el mar.",
+  "fr": "S'arrête pour écouter la mer.",
+  "ja": "立ち止まって海の音を聞く。",
+  "pt_BR": "Faz uma pausa para escutar o mar.",
+  "zh_CN": "会停下来听海的声音。"
+ },
+ "Still listens for the shift bell.": {
+  "de": "Horcht immer noch auf die Schichtglocke.",
+  "es": "Todavía espera oír la campana del turno.",
+  "fr": "Guette encore la cloche du changement d'équipe.",
+  "ja": "今も交代の鐘に耳をすましている。",
+  "pt_BR": "Ainda espera ouvir o sino da troca de turno.",
+  "zh_CN": "还在留意换班的钟声。"
+ }
+}

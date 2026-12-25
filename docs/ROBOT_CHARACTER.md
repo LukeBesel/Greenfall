@@ -1,6 +1,6 @@
 # Robot character
 
-Robots don't talk. What makes one a someone is what it does in the pauses of its work: it looks up at
+Robots don't chat. What makes one a someone is what it does in the pauses of its work: it looks up at
 the suns, straightens a crooked piece, leaves a neat heap and admires it. This page is how to add to that.
 
 Three things, all data, no code:
@@ -16,7 +16,10 @@ The same robot is the same one after a load, a trip or an upgrade. A trait added
 moves the robots that take the new one; a changed `weight` moves a few. A renamed id is a new trait.
 
 The crew never notices any of it: only the drawn body moves, so pace, jobs and sales stay as they were
-(`tests/test_bot_character.gd` compares a crew with and without).
+(`tests/test_bot_character.gd` compares a crew with and without). Of a crew of hundreds only the robots that have
+a body at all carry a character, 48 at most (`SphereCrew.max_near`); a waiting one looks round twice a second.
+
+The player reads the trait's text in the bubble of a robot Lumi stands beside, under what it is doing.
 
 ## Where to write
 
@@ -49,7 +52,7 @@ How the planet's file is laid over the shared one:
 | Field | |
 |---|---|
 | `weight` | how often, against the others (the shared ones are 1 to 3) |
-| `text` | one short dry line for a card. No robot speech, no hype. It goes to the translators by itself |
+| `text` | one short dry line for its bubble. No robot speech, no hype. It goes to the translators by itself |
 | `habits` | see below |
 | `models`, `not_models`, `planets`, `not_planets` | who may have it |
 | `without` | acts of the model or of everybody that this robot does not do (`aloof` skips `meet`) |
@@ -74,10 +77,11 @@ seconds between two times. The trait's habits are tried first, then the model's,
 `"still": true` moves only the head and the tool. Leave a habit at least 15 s; models' own habits are
 at 40 to 200 s, so that they stay a small surprise.
 
-Nothing plays while a robot carries bales, delivers, refills, waits for rescue or says hello at the
-Bay, while the game is paused, while Lumi is more than 20 m away, or out of the picture. At most 1 / 2 / 3 / 3
+Nothing plays while a robot carries bales, delivers, refills, waits for rescue, has the hiccups, looks at the
+northern lights or says hello at the Bay, while it is drawn as its light far mesh in a crowd (`robots/near_crew.gd`),
+while the game is paused, while Lumi is more than 20 m away, or out of the picture. At most 1 / 2 / 3 / 3
 robots play at once (Low to Ultra) and two starts are 2.5 s apart (`"tune"`). With reduced motion
-only heads, eyes and tools move. Planters and waterers at work also keep their bodies still.
+only heads, eyes and tools move. Planters and waterers at work and robots on the Bay's deck also keep their bodies still.
 
 ## An act
 
@@ -135,6 +139,7 @@ without one it still has a trait.
   fit every model at every level. If one sits badly on a model, give that model its own:
   `"models": {"haulbug": {"mounts": {"crown": {"at": [0, 0.42, 0], "rot": [0, 0, 0]}}}}` (`at` in head widths, -z forward).
 - `models`, `not_models`, `planets`, `not_planets`, `weight` as for traits.
+- A robot in a design from the Locker wears none: the design's own fin, sprout or ears are in those places.
 - It must be something people threw away and a robot would like.
 
 ## Something left on the ground
@@ -172,5 +177,6 @@ times out of order and poses that don't come back to rest.
 
 - `BotCharacter.line(unit) -> String`: the trait's text, translated, for a card or a label. `unit` is a crew entry
   (`SphereCrew.units`), or any dictionary with `name` and `type`. A second argument names the planet (default: this one).
+- `BotCharacter.card(crew, unit) -> String`: what its bubble says (`planet/orbit/orbit_crews.gd` `speak()`).
 - `BotCharacterBook.trait_of(name, type, planet)`, `keepsake_of(...)`: the ids.
 - On a near robot: `bot.get_node("Character")` is its BotCharacter: `play("look_up") -> bool`, `playing()`.

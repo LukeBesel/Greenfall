@@ -174,6 +174,137 @@ func test_nothing_plays_with_a_load_at_the_bay_or_when_it_waits_for_rescue() -> 
 	crew.rescue = u
 	assert_eq(c.stage(bot), BotCharacter.OFF)
 	crew.rescue = {}
+	crew.start_hiccup(u)  # the hiccups lift the body themselves (systems/events.gd)
+	assert_eq(c.stage(bot), BotCharacter.OFF)
+	crew.end_hiccup()
+	assert_eq(c.stage(bot), BotCharacter.PARKED)
+	u["idle"] = "lights"  # held to look at the northern lights (planet/planets/rime/fun/lights.gd)
+	assert_eq(c.stage(bot), BotCharacter.OFF)
+
+
+## The Bay draws a robot on its deck about 10 cm higher than the ground (systems/camp/bot_bay.gd).
+func test_on_the_bays_deck_the_body_is_the_bays() -> void:
+	var crew := _crew()
+	var u := _hire(crew, "sand_sifter", "Tack-1")
+	var c := _of(u)
+	var bot: SphereBot = u["bot"]
+	var deck := Transform3D(Basis.IDENTITY, Vector3(0, 0.097, 0))
+	_step(u, 0.5)
+	bot.visual.transform = deck
+	assert_true(c.play("heap"), "the head may still look about")
+	assert_true(_on_deck(u, deck), "standing there")
+	assert_null(crew.get_node_or_null("CharacterProps"), "and no heap on the deck")
+	# It rolls up there in the middle of one.
+	bot.visual.transform = Transform3D(Basis.IDENTITY, Vector3(0, (bot.visual as RobotVisual)._floor_up, 0))
+	assert_true(c.play("heap"))
+	_step(u, 1.6)
+	assert_gt(absf(bot.visual.rotation.y), 0.5, "it had turned to its heap")
+	assert_true(_on_deck(u, deck), "rolling up there")
+	var badge := bot.get_node("Badge") as Node3D
+	assert_almost_eq(Vector2(badge.position.x, badge.position.z).length(), 0.0, 0.001, "its lamp is over it")
+	assert_eq(BotCharacter.on_stage, 0)
+
+
+## Plays on with the Bay setting the body each frame; false when the character moved it.
+func _on_deck(u: Dictionary, deck: Transform3D) -> bool:
+	var held: bool = true
+	for i: int in 240:
+		(u["bot"] as SphereBot).step(0.05)
+		(u["bot"] as SphereBot).visual.transform = deck
+		_of(u)._process(0.05)
+		held = held and (u["bot"] as SphereBot).visual.transform.is_equal_approx(deck)
+		if _of(u).playing() == "":
+			return held
+	return false
+
+
+## In a crowd a robot is drawn as its one far mesh (robots/near_crew.gd): it starts nothing, and an act
+## it was in ends without winding its head round.
+func test_a_robot_drawn_as_its_far_mesh_plays_nothing() -> void:
+	var crew := _crew()
+	var u := _hire(crew, "scoopie", "Pip-1")
+	var c := _of(u)
+	var rv := (u["bot"] as SphereBot).visual as RobotVisual
+	c.keepsake = "cap"
+	_step(u, 0.5)
+	rv.show_full_body(false)
+	c._due.fill(0.0)
+	c._look_round(0.5)
+	assert_eq(c.playing(), "")
+	rv.show_full_body(true)
+	_step(u, 0.1)
+	c._due.fill(0.0)
+	c._look_round(0.5)
+	assert_ne(c.playing(), "", "with its body back it does")
+	c._leave_stage()
+	assert_true(c.play("count"))
+	_step(u, 0.8)
+	rv.show_full_body(false)
+	_step(u, 0.05)
+	var most: float = absf(rv._head.rotation.y) + 0.001
+	for i: int in 30:
+		_step(u, 0.05)
+		assert_lte(absf(rv._head.rotation.y), most)
+	assert_eq(c.playing(), "", "and it is over")
+	assert_true(is_instance_valid(c._worn))
+	assert_almost_eq(rv._head.rotation.y, 0.0, 0.001, "its cap sits straight on the far mesh")
+
+
+func test_a_design_from_the_locker_leaves_no_place_for_a_found_thing() -> void:
+	var v := RobotVisual.new()
+	add_child_autofree(v)
+	v.build("scoopie", "restored")
+	v.theme_id = "sprout"
+	assert_null(BotKeepsakes.wear(v, "duck", "verdance"))
+	v.theme_id = ""
+	assert_not_null(BotKeepsakes.wear(v, "duck", "verdance"))
+
+
+## A crew as older versions saved it: nothing about characters in it, one robot without a name, one of a
+## kind this version does not know.
+func test_a_save_from_before_loads_and_everybody_in_it_is_somebody() -> void:
+	var up: Vector3 = _g.centers[100]
+	var at: Array = [up.x, up.y, up.z]
+	var crew := _crew()
+	crew.from_dict({"v": 1, "robots": [
+		{"name": "Nib-01", "type": "scoopie", "tier": 1, "hub": 100, "dir": at},
+		{"type": "haulbug", "tier": 0, "hub": 100, "dir": at, "carry": []},
+		{"name": "Odd-01", "type": "from_a_later_game", "tier": 0, "hub": 100, "dir": at}], "bales": []})
+	assert_eq(crew.units.size(), 3)
+	for u: Dictionary in crew.units:
+		(u["bot"] as SphereBot).set_process(false)
+		assert_ne(_of(u).trait_id, "", str(u["name"]))
+		assert_ne(BotCharacter.line(u, crew.planet_id), "", str(u["name"]))
+		_step(u, 3.0)
+	var again: Dictionary = crew.to_dict()
+	assert_eq(str(again["robots"][2]["later_type"]), "from_a_later_game", "the save keeps what it had")
+
+
+class StillPilot extends Patch:
+	func _ready() -> void:
+		pass
+
+
+func test_its_bubble_says_what_it_is_like_unless_it_needs_help() -> void:
+	var crew := _crew()
+	var u := _hire(crew, "scoopie", "Nib-1")
+	var own: String = BotCharacter.line(u, crew.planet_id)
+	assert_ne(own, "")
+	assert_eq(BotCharacter.card(crew, u), CrewTalk.look_text(crew, u) + "\n" + own)
+	var orbit := OrbitCrews.new()
+	add_child_autofree(orbit)
+	orbit.crew = crew
+	var pilot := StillPilot.new()
+	pilot.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child_autofree(pilot)
+	pilot.global_position = (u["bot"] as SphereBot).global_position
+	pilot._idle_time = 1.0
+	orbit.speak(pilot)
+	assert_string_contains(orbit._speech.text(), own)
+	crew.rescue = u
+	assert_eq(BotCharacter.card(crew, u), CrewTalk.look_text(crew, u), "one that is stuck says only that")
+	crew.rescue = {}
+	orbit.crew = null
 
 
 func test_a_delivery_ends_the_act_and_the_body_comes_home() -> void:
@@ -325,6 +456,21 @@ func test_the_crew_works_exactly_as_without_it() -> void:
 		ends.append(var_to_str(crew.to_dict()))
 	assert_gt(ends[0].length(), 500)
 	assert_eq(ends[0], ends[1])
+
+
+## A crew of hundreds: only the few dozen that have a body at all carry a character, the rest are records.
+func test_of_hundreds_only_the_near_ones_carry_anything() -> void:
+	var crew := _crew()
+	for i: int in 300:
+		crew.spawn("scoopie", 1, 100, 100, "Tin-%d" % i)
+	var bodies: int = 0
+	for u: Dictionary in crew.units:
+		if u["bot"] != null:
+			bodies += 1
+			assert_not_null(_of(u))
+	gut.p("%d of %d robots carry a character" % [bodies, crew.units.size()])
+	assert_eq(crew.units.size(), 300)
+	assert_between(bodies, 10, crew.max_near)
 
 
 func test_fifty_near_robots_cost_under_a_fifth_of_a_millisecond_a_frame() -> void:

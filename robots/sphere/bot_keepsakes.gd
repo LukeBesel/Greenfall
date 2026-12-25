@@ -47,9 +47,10 @@ static func paint() -> StandardMaterial3D:
 	return _paint
 
 
-## Puts `id` on a robot's head. Null when it has no family head to wear it on.
+## Puts `id` on a robot's head. Null when it has no family head to wear it on, or wears a design from the
+## Locker: that has its own sprout, fin or ears in the same places (robots/worker_theme.gd).
 static func wear(v: RobotVisual, id: String, planet: String) -> MeshInstance3D:
-	if v == null or v._eye == null or not v.has_meta("face_w"):
+	if v == null or v._eye == null or not v.has_meta("face_w") or v.theme_id != "":
 		return null
 	var book: Dictionary = BotCharacterBook.of(planet)
 	var def: Dictionary = (book["keepsakes"] as Dictionary).get(id, {})
