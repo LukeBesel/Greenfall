@@ -5205,7 +5205,11 @@ msgstr "%s  ·  目印を置く"
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr "%s  ·  目印を移動。同じ場所でもう一度押すと消える"
 
-#: robots/sphere/crew_ride.gd:260 tools/walk_opening_drive.gd:552
+#: robots/sphere/crew_ride.gd:271
+msgid "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search."
+msgstr "パーツ探査機は%sのゴミをすべて調べたので、%sへ向かう。これからは、まだ調べていないゴミのある場所へ行く。"
+
+#: robots/sphere/crew_ride.gd:303 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
 msgstr "ここでロボットを乗せられる"
 

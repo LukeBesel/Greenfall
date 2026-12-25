@@ -5205,7 +5205,11 @@ msgstr "%s  ·  设置路标"
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr "%s  ·  移动路标，在原地再按一次即可清除"
 
-#: robots/sphere/crew_ride.gd:260 tools/walk_opening_drive.gd:552
+#: robots/sphere/crew_ride.gd:271
+msgid "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search."
+msgstr "零件搜寻机器人已经搜完了%s的垃圾，正前往%s。从现在起，它会去还有垃圾可搜的地方。"
+
+#: robots/sphere/crew_ride.gd:303 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
 msgstr "可在此接上机器人"
 

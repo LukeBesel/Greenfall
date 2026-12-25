@@ -4986,7 +4986,11 @@ msgstr ""
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr ""
 
-#: robots/sphere/crew_ride.gd:260 tools/walk_opening_drive.gd:552
+#: robots/sphere/crew_ride.gd:271
+msgid "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search."
+msgstr ""
+
+#: robots/sphere/crew_ride.gd:303 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
 msgstr ""
 

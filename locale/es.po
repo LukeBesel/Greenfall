@@ -5209,7 +5209,11 @@ msgstr "%s  ·  Marcar destino"
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr "%s  ·  Mueve el destino o vuelve a marcarlo para quitarlo"
 
-#: robots/sphere/crew_ride.gd:260 tools/walk_opening_drive.gd:552
+#: robots/sphere/crew_ride.gd:271
+msgid "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search."
+msgstr "El Buscapiezas ya ha registrado toda la basura de %s y se va a %s. Desde ahora irá adonde quede algo por registrar."
+
+#: robots/sphere/crew_ride.gd:303 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
 msgstr "Recoge un robot aquí"
 

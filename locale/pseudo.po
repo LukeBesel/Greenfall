@@ -5206,7 +5206,11 @@ msgstr "[%s  ·  Šéţ ŵàýþôîñţ ~~~~]"
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr "[%s  ·  Môvé ŵàýþôîñţ ôŕ màŕķ îţ àĝàîñ ţô çļéàŕ ~~~~~~~~~~~~~]"
 
-#: robots/sphere/crew_ride.gd:260 tools/walk_opening_drive.gd:552
+#: robots/sphere/crew_ride.gd:271
+msgid "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search."
+msgstr "[Ţĥé Þàŕţš Fîñðéŕ ĥàš šéàŕçĥéð àļļ ţĥé ţŕàšĥ àţ %s, šô îţ ŕîðéš ţô %s. Fŕôm ñôŵ ôñ îţ ĝôéš ŵĥéŕé ţĥéŕé îš môŕé ţô šéàŕçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: robots/sphere/crew_ride.gd:303 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
 msgstr "[Þîçķ ûþ à ŕôbôţ ĥéŕé ~~~~]"
 
