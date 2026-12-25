@@ -9823,11 +9823,11 @@ msgstr "%sを起こそう。こっちだよ！"
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "Juno用の「%s」を見つけたよ。ロッカーで試着してみよう。"
 
-#: systems/late/late_ride.gd:186
+#: systems/late/late_ride.gd:191
 msgid "E   Take a ride"
 msgstr "E   乗ってみる"
 
-#: systems/late/late_ride.gd:815
+#: systems/late/late_ride.gd:820
 msgid "{interact}  to the end"
 msgstr "{interact}  終わりまで進む"
 
@@ -34997,6 +34997,18 @@ msgid "Every memo on this moon has the same stamp. Whose is it?"
 msgstr "この月の通達には、どれも同じ印が押してある。誰のものだろう？"
 
 #: data/planets/rime/chapters.json:chapters[rime_office].done
+msgid "Four memos, one stamp. Rime was sold a page at a time."
+msgstr "通達は4つ、印はひとつ。Rimeは1ページずつ売られていった。"
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].title
+msgid "Things they wished for"
+msgstr "みんなが願ったもの"
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].line
+msgid "The memos were about heat. The crew left something else, Lumi."
+msgstr "通達は熱の話ばかり。でもクルーは別のものを残していったよ、Lumi。"
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].done
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr "Rimeは暖まりはじめ、Anvilへの道が開いた。"
 
@@ -36359,6 +36371,50 @@ msgstr "作業台の「アップグレード」タブ。中継所の尾根の信
 #: data/planets/rime/route.json:objectives[rime_tower4].lines
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
 msgstr "中継所の尾根はまだ送信しているよ、Lumi。三百年間、誰も返事をしていない。"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].text
+msgid "Look at the old crew's drawings"
+msgstr "昔のクルーの絵を見る"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].short
+msgid "The crew's drawings"
+msgstr "クルーの絵"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].desc
+msgid "Three boards on the pad at Drill Camp. Stand in front of each one."
+msgstr "ドリルキャンプの広場に板が3枚。ひとつずつ前に立ってみよう。"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].lines
+msgid "Four memos about heat, and not one about the people. The people left drawings. Go and see."
+msgstr "熱の通達が4つ、人のことはひとつもない。その人たちは絵を残していった。見ておいで。"
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].text data/planets/rime/route.json:objectives[rime_wish_run].short
+msgid "Build the Ice Run"
+msgstr "氷のコースを作る"
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].desc
+msgid "At its board on the pad, press {interact}. The robots' Ice pays for it."
+msgstr "広場にあるコースの板で{interact}を押す。お代はロボットたちの氷で。"
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].lines
+msgid "Head Office would never have paid for this one. We can. We have more ice than plans, Lumi."
+msgstr "本社なら絶対にお金を出さなかった。でも私たちは出せる。計画より氷のほうが多いからね、Lumi。"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].text
+msgid "Ride the Ice Run to the bottom"
+msgstr "氷のコースを下まで滑る"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].short
+msgid "Ride the Ice Run"
+msgstr "氷のコースを滑る"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].desc
+msgid "The lift stands at the foot of the tower. Press {interact} there."
+msgstr "塔の下にリフトがある。そこで{interact}を押す。"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].lines
+msgid "Somebody has to go first. I held a vote, Lumi. It is you."
+msgstr "誰かが最初に滑らないと。投票をしたよ、Lumi。きみに決まった。"
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
 msgid "Clean 10% of Rime"

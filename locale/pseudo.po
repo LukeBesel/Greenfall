@@ -9846,11 +9846,11 @@ msgstr "[Ţîmé ţô ŵàķé ţĥé %s. Ŕîĝĥţ ţĥîš ŵàý! ~~~~~~~~~~
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "[Fôûñð %s ƒôŕ Ĵûñô. Ţŕý îţ ôñ àţ ţĥé Ļôçķéŕ. ~~~~~~~~~~~~]"
 
-#: systems/late/late_ride.gd:186
+#: systems/late/late_ride.gd:191
 msgid "E   Take a ride"
 msgstr "E   [Ţàķé à ŕîðé ~]"
 
-#: systems/late/late_ride.gd:815
+#: systems/late/late_ride.gd:820
 msgid "{interact}  to the end"
 msgstr "[{interact}  ţô ţĥé éñð ~~~~~]"
 
@@ -35028,6 +35028,18 @@ msgid "Every memo on this moon has the same stamp. Whose is it?"
 msgstr "[Évéŕý mémô ôñ ţĥîš môôñ ĥàš ţĥé šàmé šţàmþ. Ŵĥôšé îš îţ? ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/chapters.json:chapters[rime_office].done
+msgid "Four memos, one stamp. Rime was sold a page at a time."
+msgstr "[Fôûŕ mémôš, ôñé šţàmþ. Ŕîmé ŵàš šôļð à þàĝé àţ à ţîmé. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].title
+msgid "Things they wished for"
+msgstr "[Ţĥîñĝš ţĥéý ŵîšĥéð ƒôŕ ~~~~~]"
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].line
+msgid "The memos were about heat. The crew left something else, Lumi."
+msgstr "[Ţĥé mémôš ŵéŕé àbôûţ ĥéàţ. Ţĥé çŕéŵ ļéƒţ šôméţĥîñĝ éļšé, Ļûmî. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].done
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr "[Ŕîmé îš ŵàŕmîñĝ, àñð ţĥé ŵàý ţô Àñvîļ îš ôþéñ. ~~~~~~~~~~~~~]"
 
@@ -36390,6 +36402,50 @@ msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. Ŕéļàý Ŕîðĝé îš �
 #: data/planets/rime/route.json:objectives[rime_tower4].lines
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
 msgstr "[Ŕéļàý Ŕîðĝé îš šţîļļ šéñðîñĝ, Ļûmî. Ñôbôðý ĥàš àñšŵéŕéð îţ ƒôŕ ţĥŕéé ĥûñðŕéð ýéàŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].text
+msgid "Look at the old crew's drawings"
+msgstr "[Ļôôķ àţ ţĥé ôļð çŕéŵ'š ðŕàŵîñĝš ~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].short
+msgid "The crew's drawings"
+msgstr "[Ţĥé çŕéŵ'š ðŕàŵîñĝš ~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].desc
+msgid "Three boards on the pad at Drill Camp. Stand in front of each one."
+msgstr "[Ţĥŕéé bôàŕðš ôñ ţĥé þàð àţ Ðŕîļļ Çàmþ. Šţàñð îñ ƒŕôñţ ôƒ éàçĥ ôñé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].lines
+msgid "Four memos about heat, and not one about the people. The people left drawings. Go and see."
+msgstr "[Fôûŕ mémôš àbôûţ ĥéàţ, àñð ñôţ ôñé àbôûţ ţĥé þéôþļé. Ţĥé þéôþļé ļéƒţ ðŕàŵîñĝš. Ĝô àñð šéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].text data/planets/rime/route.json:objectives[rime_wish_run].short
+msgid "Build the Ice Run"
+msgstr "[Bûîļð ţĥé Îçé Ŕûñ ~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].desc
+msgid "At its board on the pad, press {interact}. The robots' Ice pays for it."
+msgstr "[Àţ îţš bôàŕð ôñ ţĥé þàð, þŕéšš {interact}. Ţĥé ŕôbôţš' Îçé þàýš ƒôŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].lines
+msgid "Head Office would never have paid for this one. We can. We have more ice than plans, Lumi."
+msgstr "[Ĥéàð Ôƒƒîçé ŵôûļð ñévéŕ ĥàvé þàîð ƒôŕ ţĥîš ôñé. Ŵé çàñ. Ŵé ĥàvé môŕé îçé ţĥàñ þļàñš, Ļûmî. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].text
+msgid "Ride the Ice Run to the bottom"
+msgstr "[Ŕîðé ţĥé Îçé Ŕûñ ţô ţĥé bôţţôm ~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].short
+msgid "Ride the Ice Run"
+msgstr "[Ŕîðé ţĥé Îçé Ŕûñ ~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].desc
+msgid "The lift stands at the foot of the tower. Press {interact} there."
+msgstr "[Ţĥé ļîƒţ šţàñðš àţ ţĥé ƒôôţ ôƒ ţĥé ţôŵéŕ. Þŕéšš {interact} ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].lines
+msgid "Somebody has to go first. I held a vote, Lumi. It is you."
+msgstr "[Šômébôðý ĥàš ţô ĝô ƒîŕšţ. Î ĥéļð à vôţé, Ļûmî. Îţ îš ýôû. ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
 msgid "Clean 10% of Rime"

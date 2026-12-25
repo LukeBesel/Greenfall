@@ -9849,11 +9849,11 @@ msgstr "C'est l'heure du réveil : %s. Par ici !"
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "Tu as trouvé « %s » pour Juno. Fais-le-lui essayer au Casier."
 
-#: systems/late/late_ride.gd:186
+#: systems/late/late_ride.gd:191
 msgid "E   Take a ride"
 msgstr "E   Faire un tour"
 
-#: systems/late/late_ride.gd:815
+#: systems/late/late_ride.gd:820
 msgid "{interact}  to the end"
 msgstr "{interact}  aller à la fin"
 
@@ -35031,6 +35031,18 @@ msgid "Every memo on this moon has the same stamp. Whose is it?"
 msgstr "Chaque note sur cette lune porte le même tampon. À qui est-il ?"
 
 #: data/planets/rime/chapters.json:chapters[rime_office].done
+msgid "Four memos, one stamp. Rime was sold a page at a time."
+msgstr "Quatre notes, un seul tampon. Rime a été vendue page après page."
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].title
+msgid "Things they wished for"
+msgstr "Ce dont ils rêvaient"
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].line
+msgid "The memos were about heat. The crew left something else, Lumi."
+msgstr "Les notes parlaient de chaleur. L'équipe a laissé autre chose, Lumi."
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].done
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr "Rime se réchauffe, et la route d'Anvil est ouverte."
 
@@ -36393,6 +36405,50 @@ msgstr "Établi, onglet Améliorations. On capte mal la Crête du Relais. Une to
 #: data/planets/rime/route.json:objectives[rime_tower4].lines
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
 msgstr "La Crête du Relais émet encore, Lumi. Personne ne lui a répondu depuis trois cents ans."
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].text
+msgid "Look at the old crew's drawings"
+msgstr "Regarde les dessins de l'ancienne équipe"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].short
+msgid "The crew's drawings"
+msgstr "Les dessins de l'équipe"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].desc
+msgid "Three boards on the pad at Drill Camp. Stand in front of each one."
+msgstr "Trois panneaux sur la plateforme du Camp de forage. Arrête-toi devant chacun."
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].lines
+msgid "Four memos about heat, and not one about the people. The people left drawings. Go and see."
+msgstr "Quatre notes sur la chaleur, et pas une sur les gens. Les gens, eux, ont laissé des dessins. Va voir."
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].text data/planets/rime/route.json:objectives[rime_wish_run].short
+msgid "Build the Ice Run"
+msgstr "Construis la Piste de glace"
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].desc
+msgid "At its board on the pad, press {interact}. The robots' Ice pays for it."
+msgstr "Appuie sur {interact} devant son panneau, sur la plateforme. La Glace des robots paie le tout."
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].lines
+msgid "Head Office would never have paid for this one. We can. We have more ice than plans, Lumi."
+msgstr "Le Siège n'aurait jamais payé pour ça. Nous, on peut. On a plus de glace que de projets, Lumi."
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].text
+msgid "Ride the Ice Run to the bottom"
+msgstr "Descends la Piste de glace jusqu'en bas"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].short
+msgid "Ride the Ice Run"
+msgstr "Descends la Piste de glace"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].desc
+msgid "The lift stands at the foot of the tower. Press {interact} there."
+msgstr "L'ascenseur est au pied de la tour. Appuie sur {interact} là-bas."
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].lines
+msgid "Somebody has to go first. I held a vote, Lumi. It is you."
+msgstr "Il faut bien que quelqu'un passe en premier. J'ai organisé un vote, Lumi. C'est toi."
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
 msgid "Clean 10% of Rime"
