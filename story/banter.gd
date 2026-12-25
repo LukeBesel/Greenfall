@@ -230,7 +230,7 @@ func hands_free() -> bool:
 	var juno := GlimDirector.of(world)
 	if juno and (juno._moment or (juno.panel and juno.panel.is_open)):
 		return false
-	return not Subtitles.scene_up() and not Surprises.holds(world, _by)
+	return not Subtitles.scene_up() and not Surprises.holds(world, _by if is_instance_valid(_by) else null)
 
 
 func _process(delta: float) -> void:
