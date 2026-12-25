@@ -1,6 +1,6 @@
 Requested by Lucas
 
-Six real bugs in the animals, each proven by a test that fails on the version before and repaired at its cause.
+Six bugs in the animals, found by reading, repaired at their cause, each with a test. The tests pass with the repairs. That they fail without them has not been run yet.
 
 **What was wrong, and what a player gets now**
 
@@ -17,10 +17,16 @@ Six real bugs in the animals, each proven by a test that fails on the version be
 
 **How tested**
 
-(tests are waiting in the queue; results follow)
+Commit `c894465c8`, merged together with ten other branches of the team onto `0fcf2fc52`; import ended with 0. 119 tests, 0 failed:
+
+- `test_bughunt_animals` 13 (new), `test_fauna` 17, `test_fauna_life` 28, `test_fauna_native` 13, `test_fauna_space` 18, `test_fauna_arrival` 8, `test_fauna_rime` 6, `test_ochre_animals` 6, `test_tidewell_animals` 6, `test_v6qa` 3, `test_every_test_loads` 1.
+
+Reviewed by a second helper, by reading only. It found five weak places (birds flickering with no room to land, sandgrouse and young animals running against a wall, a crane that vanished too early, an owl landing in the air). They are repaired in `c894465c8`; the repaired version has not been reviewed again.
 
 **UNTESTED**
 
+- The new tests on the version before the repairs (they should fail there). That run was asked for but has not taken place: `test.sh bugs-fauna --base test_bughunt_animals`.
+- This branch alone: the tests ran only together with the other branches.
 - The drawn game: nobody has looked at the animals on the screen yet (flight, landing, walking round walls).
 - Time per frame. A walking animal now asks the physics for one ray every half a metre; one that starts to flee asks for a few, and up to about 30 when there are walls all round it (then once a second at most). Not measured.
 - No test of its own: the sandgrouse, the young ones that follow their mother, and the pause of an animal that is cornered.
