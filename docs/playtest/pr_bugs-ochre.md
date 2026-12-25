@@ -17,7 +17,7 @@ Requested by Lucas
 - No new words. Saves need no migration.
 
 **How it was tested**
-- Tests asked for, no result yet: `test_ochre_last_haul`, `test_ochre_moment_mirrors`, `test_ochre_moment_bells`, `test_ochre_moment_camps`, on this branch and on the version without the repairs (the five new tests must fail there).
+- Tests asked for, no result yet: `test_ochre_last_haul`, `test_ochre_moment_mirrors`, `test_ochre_moment_bells`, `test_ochre_moment_camps`, on this branch (merged with `team/update-one` bbb6f229f) and on the version without the repairs (the five new tests must fail there). On this branch also the neighbours `test_ochre_lamps` and `test_ochre_haul`.
 
 **UNTESTED**
 - Nothing of this was played: no drawn game, no hands on the keys, no exported game.
