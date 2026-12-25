@@ -775,6 +775,8 @@ func trail_site(def: Dictionary) -> int:
 
 ## Where to go, and whether E is wanted there.
 func _mark(def: Dictionary) -> Array:
+	if _path.is_empty() and str(def.get("part")) in ["load", "drive"]:
+		return [null, false]  # no such roads (_skip_roads): the card still shows each of these steps for a moment
 	match str(def.get("part")):
 		"call":
 			return [_cab.global_position, true] if is_instance_valid(_cab) else [_pad(5), false]

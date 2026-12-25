@@ -124,6 +124,13 @@ func test_an_old_save_without_these_roads_has_the_load_brought() -> void:
 	assert_false(GameState.stats.has("ochre_garden"), "the garden is still planted by hand")
 
 
+## The card shows a full step for about two seconds before it goes on, and asks where it is.
+func test_an_old_save_without_these_roads_has_no_marker_for_them() -> void:
+	for key: String in ["ochre_load_glass", "ochre_haul_1", "ochre_load_green", "ochre_haul_4"]:
+		_ask(key)
+		assert_eq(haul._mark(world.objectives.chain[0]), [null, false], key)
+
+
 func test_he_stops_before_a_stone_until_it_is_rolled_aside() -> void:
 	_road()
 	_drive(20.0)
