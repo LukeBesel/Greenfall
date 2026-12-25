@@ -30,7 +30,8 @@ class Yard:
 		add_child(radio)
 
 	func any_screen_open() -> bool:
-		return upgrades.is_open or radio.is_open
+		var bar := MouseBar.of(self)
+		return upgrades.is_open or radio.is_open or (bar != null and bar.is_open)
 
 	func near_bench() -> bool:
 		return bench != Vector3.INF and _lumi().global_position.distance_to(bench) < 3.2
@@ -316,3 +317,30 @@ func test_after_a_look_at_the_rockets_list_e_is_still_the_rockets() -> void:
 	_sled._process(0.1)
 	_lumi.global_position = _sled.global_position + Vector3(1, 0, 0)
 	assert_true(_sled.takes_e(), "walked off and back to the sled: he rides")
+
+
+## Whoever plays with the mouse alone presses Use on a bar, and the bar counts as a screen: opened again
+## for the workbench, it gave E back to the sled, and Use rode the sled every time.
+func test_the_mouse_bar_is_no_screen_he_has_looked_at() -> void:
+	var bar := MouseBar.new()
+	_world.add_child(bar)
+	bar.set_process(false)
+	_world.bench = _lumi.global_position + Vector3(0, 0, -2)
+	_sled.mount()
+	_run(0.5)
+	assert_true(_sled.use(), "the bar's Use gets him off")
+	bar.is_open = true
+	assert_true(_world.any_screen_open(), "(set-up) the bar counts as a screen")
+	_sled._process(0.1)
+	bar.is_open = false
+	assert_false(_sled.use(), "the next Use is the workbench's")
+	assert_false(_sled.mounted)
+	bar.is_open = true
+	_world.upgrades.is_open = true
+	_sled._process(0.1)
+	assert_false(_sled.takes_e(), "(set-up) the bar is still up")
+	bar.is_open = false
+	_sled._process(0.1)
+	_world.upgrades.is_open = false
+	assert_true(_sled.use(), "the workbench has been open: Use rides on")
+	assert_true(_sled.mounted)

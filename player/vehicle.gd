@@ -267,8 +267,12 @@ func _at_bench() -> bool:
 	return lumi.world != null and lumi.world.has_method("near_bench") and bool(lumi.world.call("near_bench"))
 
 
+## The mouse player's bar is no such screen: its Use is his E, and he opens it for every press.
 func _screen_open() -> bool:
-	return _rocket().is_empty() and lumi.world != null and lumi.world.has_method("any_screen_open") and bool(lumi.world.call("any_screen_open"))
+	if lumi.world == null or not lumi.world.has_method("any_screen_open") or not _rocket().is_empty():
+		return false
+	var bar := MouseBar.of(lumi.world)
+	return (bar == null or not bar.is_open) and bool(lumi.world.call("any_screen_open"))
 
 
 ## [O081] A bale Lumi pressed while riding keeps E once he is off: getting off to collect it
