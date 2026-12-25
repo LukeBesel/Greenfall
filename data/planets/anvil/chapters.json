@@ -5,6 +5,7 @@
     {"id": "office_light", "title": "A light in the office", "starts_at": "anvil_bay", "line": "Give Cinder Gate a crew. Then we find out who kept that light on.", "done": "Cinder Gate has a crew of its own."},
     {"id": "live_wire", "title": "The live wire", "starts_at": "hub_fly_2", "line": "Follow the live wire, Lumi. It runs from base to base.", "done": "Edwin's letter is read. Someone has to tell the counting robot."},
     {"id": "rails_meet", "title": "Where the rails meet", "starts_at": "anvil_cutter", "line": "Big scrap blocks the rails. A Scrap Cutter can clear them.", "done": "Four bases are awake, and the rails are clear."},
+    {"id": "night_shift", "title": "Night shift", "starts_at": "anvil_night_fuses", "line": "One window on Anvil has light. It is time the streets had some too.", "done": "Furnace Row has light at night again."},
     {"id": "borrowed_heat", "title": "Borrowed heat", "starts_at": "hub_fly_5", "line": "Anvil took Rime's heat. These pipes are where it went.", "done": "The cooling towers have clean water again."},
     {"id": "canal", "title": "Down the canal", "starts_at": "hub_fly_7", "line": "Water first, then barges. Follow the canal, Lumi.", "done": "The canal is full, and the barges can move."},
     {"id": "brick_and_rail", "title": "Brick and rail", "starts_at": "hub_fly_10", "line": "Anvil's people lived along this line. The bricks came from here too.", "done": "The ore line is open from end to end."},
