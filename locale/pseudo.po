@@ -7808,7 +7808,7 @@ msgstr "[Ŕôôm ƒôŕ évéŕýţĥîñĝ Ļûmî ƒôûñð ôñ àļļ ƒîv
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "[%s çàñ ĥàvé à mûšéûm ôƒ îţš ôŵñ ñôŵ, àţ îţš ĥômé bàšé. ~~~~~~~~~~~~~~~~]"
 
-#: systems/perf_bench.gd:699
+#: systems/perf_bench.gd:704
 msgid "F9: speed test"
 msgstr "[F9: šþééð ţéšţ ~~]"
 

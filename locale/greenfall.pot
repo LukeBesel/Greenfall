@@ -7579,7 +7579,7 @@ msgstr ""
 msgid "%s can have a museum of its own now, at its home base."
 msgstr ""
 
-#: systems/perf_bench.gd:699
+#: systems/perf_bench.gd:704
 msgid "F9: speed test"
 msgstr ""
 

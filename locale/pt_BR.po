@@ -7811,7 +7811,7 @@ msgstr "Espaço para tudo o que Lumi encontrou nos cinco planetas."
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "%s já pode ter seu próprio museu, na base principal."
 
-#: systems/perf_bench.gd:699
+#: systems/perf_bench.gd:704
 msgid "F9: speed test"
 msgstr "F9: teste de velocidade"
 

@@ -7788,7 +7788,7 @@ msgstr "放得下 Lumi 在五颗星球上找到的一切。"
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "%s 现在可以在主基地建一座自己的博物馆了。"
 
-#: systems/perf_bench.gd:699
+#: systems/perf_bench.gd:704
 msgid "F9: speed test"
 msgstr "F9：速度测试"
 
