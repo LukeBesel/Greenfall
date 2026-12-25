@@ -69,6 +69,11 @@ func _setup() -> void:
 	_build_water()
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
 	VisionTvs.attach(so)  # [visions] the rare old TVs that show the planet's past
+	Races.attach(so)  # races for fun, on foot, by sled and by boat (planet/races/)
+	if DevHooks.has("race"):  # dev: drives one race (tools/race_play.gd)
+		so.w.add_child((load("res://tools/race_play.gd") as GDScript).new())
+	if DevHooks.has("race-bake"):  # dev: lays the races' courses out (tools/race_bake.gd)
+		so.w.add_child((load("res://tools/race_bake.gd") as GDScript).new())
 	if DevHooks.has("base-tour"):  # dev: every base side by side (tools/base_tour.gd)
 		DevHooks.tool("base_tour").run.call_deferred(self)
 	if DevHooks.has("fh-tour"):  # [first-hour] dev: the first hour's looks from one load (tools/first_hour_tour.gd)

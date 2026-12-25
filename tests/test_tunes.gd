@@ -212,6 +212,8 @@ func test_intact_cds_only_on_their_home_planet() -> void:
 	assert_false(Tunes.is_found("pocket_orbit"))
 	GameState.flags["jukebox_encore"] = true
 	GameState.flags["egg_lost_cat"] = true
+	GameState.flags["race_oc_chase"] = true  # the two CDs won in races (data/races.json)
+	GameState.flags["race_tw_grand"] = true
 	Tunes.collect_secret_cds(true)
 	assert_eq(Tunes.found().size(), Tunes.songs().size(), "every song unlocked for good")
 

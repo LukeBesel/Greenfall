@@ -9,7 +9,7 @@
   "res://planet/planets/tidewell/finish_shaft.gdshader",
   "res://planet/planets/tidewell/finish_beam.gdshader",
   "res://planet/planets/tidewell/finish_glint.gdshader",
-  "res://planet/planets/tidewell/outskirts_track.gdshader"
+  "res://planet/planets/tidewell/outskirts_track.gdshader", "res://planet/planets/tidewell/fun_regatta_wake.gdshader"
  ],
   "film_shaders": [
     "res://planet/planets/tidewell/finish_sky.gdshader",
