@@ -45,6 +45,8 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | (here) | Lumi's scoop finds a quarter of the Parts while 5,000 or more lie unspent (docs/PACING.md) |
 | 399, 400, 401, 402 | posts, lamps, bare trees, sun hoods and awnings open up where they hide Lumi; the event card shrinks to one line; morning light in the garden deck film |
 | 403 | no dead lamp string across the first view after landing at Tank Hill |
+| 404 | a new game whose very first save was cut off starts again with CONTINUE; the half file and every older copy stay |
+| 405 | on Windows a window taller than the screen is maximized, so its title bar is within reach (1366x768) |
 | (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
 | (here) | animals search for a way less often (young ones without a way to their mother, sleeping birds, dry ground); in a chase the caught one gets a head start |
 | (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |
@@ -60,7 +62,7 @@ Lucas, 23 Dec: finish the game soon. So these stayed out. What the first update 
 | PR | Branch | Why it is out |
 |---|---|---|
 | none | `team/playtest-saves` (the game open twice on one profile saves over itself) | large, and only with two windows on one computer. Planned for the first update |
-| none | the other finds in `docs/PLAYTEST_REPORT.md` of `team/playtest`: Parts of the last minute when the newest save of one planet is damaged, the 1280x720 window under the taskbar of a 1366x768 screen, a power cut in the very first save, achievement counts for each planet | rare, or with a way out. Planned for the first update |
+| none | the other finds in `docs/PLAYTEST_REPORT.md` of `team/playtest`: Parts of the last minute when the newest save of one planet is damaged, achievement counts for each planet | rare, or with a way out. Planned for the first update |
 | 383 | the animals on Anvil | unfinished |
 | 370, 371 | Tidewell's extras | unfinished |
 | 373 to 375 | Ochre's extras | unfinished |

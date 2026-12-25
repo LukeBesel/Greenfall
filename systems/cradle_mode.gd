@@ -978,6 +978,8 @@ static func set_aside_cut_landing(i: int) -> bool:
 	# (SaveManager.SPARE_S). The Parts receipt can name the slot by then: the same slot is used again, so
 	# the arrival kit's Parts are not paid twice.
 	var cut: bool = FileAccess.file_exists(path) and not SaveManager.whole_file(path)
+	if cut and i == 0:
+		return false  # it was written once: that may be a long game, and is no first save for sure
 	if not cut and (FileAccess.file_exists(path) or slot in CampaignParts.receipt(_p()).get("slots", [])):
 		return false
 	if FileAccess.file_exists(path + SaveManager.BACKUP_EXT) or not (cut or FileAccess.file_exists(path + ".tmp")) \

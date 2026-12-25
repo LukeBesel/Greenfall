@@ -71,6 +71,10 @@ func _cubes() -> float:
 	return GameState.get_currency("cubes").to_float()
 
 
+func _forget_copies() -> void:
+	SaveManager.remove_tree(SaveManager.save_dir().path_join(SaveManager.History.DIR))
+
+
 ## The first `share` of a real save, as a write that was cut off leaves it.
 func _half(share: float = 0.5) -> PackedByteArray:
 	var path := SaveManager.slot_path()
@@ -78,6 +82,7 @@ func _half(share: float = 0.5) -> PackedByteArray:
 	assert_true(SaveManager.save_game(false))
 	var whole := _bytes(path)
 	DirAccess.remove_absolute(path)
+	_forget_copies()  # a first save has none yet
 	return whole.slice(0, int(whole.size() * share))
 
 
@@ -188,6 +193,11 @@ func test_other_unreadable_saves_stay_untouched() -> void:
 	assert_true(_bytes(path + ".tmp") == half and _bytes(path + SaveManager.BACKUP_EXT) == half)
 	DirAccess.remove_absolute(path + SaveManager.BACKUP_EXT)
 
+	DirAccess.rename_absolute(path + ".tmp", path)
+	assert_false(CradleMode.select_world(0), "a cut file under its own name may be a long game")
+	assert_true(_bytes(path) == half)
+	DirAccess.rename_absolute(path, path + ".tmp")
+
 	Homeward.make_planet_world(1)
 	assert_false(CradleMode.select_world(0), "another planet in the profile")
 	assert_true(_bytes(path + ".tmp") == half)
@@ -195,10 +205,28 @@ func test_other_unreadable_saves_stay_untouched() -> void:
 	for nm: String in DirAccess.get_files_at(SaveManager.save_dir()):
 		if nm.begins_with(CradleMode.PROFILE_FILE):
 			DirAccess.remove_absolute(SaveManager.save_dir().path_join(nm))
+	_forget_copies()
 	CradleMode.reload_for_profile()
 	assert_eq(CradleMode.worlds().size(), 1)
 	assert_false(CradleMode.select_world(0), "the profile's own file lost")
 	assert_true(_bytes(path + ".tmp") == half)
 	assert_false(FileAccess.file_exists(path + SaveManager.BROKEN_EXT))
 	assert_false(FileAccess.file_exists(CradleMode.profile_path()))
-	assert_eq(SaveManager.damage_notice, "")
+	assert_ne(SaveManager.damage_notice, tr(HELD), "no new game has started")
+
+
+## The dated copies come before a new start: with one of them there, that game goes on.
+func test_a_dated_copy_is_continued() -> void:
+	assert_true(ProfilePicker.start_new_game("Mika"))
+	var half := _half()
+	var path := SaveManager.slot_path()
+	_play(41.0)
+	assert_true(SaveManager.save_game(false))
+	assert_false(SaveManager.History.copies(path).is_empty(), "the session's first save keeps a copy")
+	DirAccess.remove_absolute(path)
+	_raw(path + ".tmp", half)
+	GameState.new_game()
+	CradleMode.reload_for_profile()
+	assert_true(CradleMode.select_world(0))
+	assert_true(SaveManager.load_game())
+	assert_almost_eq(_cubes(), 41.0, 0.01)
