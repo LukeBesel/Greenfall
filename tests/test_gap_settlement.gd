@@ -69,6 +69,8 @@ func test_hundreds_of_cleaned_hexes_do_not_push_a_goal_out_of_the_book() -> void
 	Settlement.note_parts("goal:first")
 	for i: int in 250:
 		Settlement.note_parts("hex:%d" % i)
+		if i % 50 == 49:
+			save()  # the game saves every minute: the oldest go first
 	assert_false(Settlement.parts_due("goal:first"), "the goal is still written down")
 	assert_false(Settlement.parts_due("hex:249"), "and the last hex")
 	assert_lt(Settlement.book(GameState.flags).size(), 250, "the book does not grow for ever")
