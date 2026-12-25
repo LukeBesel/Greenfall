@@ -1,7 +1,7 @@
 extends RefCounted
 ## Anvil's own scenes, plugged into the shared game (core/planet_hooks.gd).
 ## Each hook lives with its scene: the land between the bases in anvil_outskirts.gd, the late
-## bases' own jobs in foundry_jobs.gd, the two late chapters in foundry_trail.gd, the marble run
+## bases' own jobs in foundry_jobs.gd, the three played chapters in foundry_trail.gd, the marble run
 ## at Furnace Row in ball_run.gd, the moment at 100% in finish_scene.gd.
 
 
@@ -9,6 +9,8 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	host.add_child((load("res://planet/planets/anvil/foundry_jobs.gd") as GDScript).new())
 	if DevHooks.has("tw-jobs"):  # dev: walks the bases' own jobs (tools/tw_jobs_preview.gd)
 		host.add_child((load("res://tools/tw_jobs_preview.gd") as GDScript).new())
+	# Night shift's ground first: the land, the ball run and the outposts then keep off it.
+	(load("res://planet/planets/anvil/night_shift.gd") as GDScript).call("hold_ground", ctx)
 	var land: Node3D = AnvilOutskirts.hook(host, ctx)
 	var trail: Node3D = (load("res://planet/planets/anvil/foundry_trail.gd") as GDScript).new()
 	trail.set("ctx", ctx)

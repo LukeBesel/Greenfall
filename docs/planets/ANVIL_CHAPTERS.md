@@ -104,4 +104,12 @@ head office kept its light. Lumi brings the current back. Two new kinds of play:
 | `anvil_night_on` | `anvil_night_on` 1 | The main switch at dusk. Lamps come on street by street; far away, the one lit window blinks twice. |
 
 Files: `night_shift.gd` (the chapter), `night_cable.gd` (the cable: pure), `night_board.gd` (the current:
-pure), `night_props.gd` (every model), `night_words.gd`, `night.json`.
+pure), `night_props.gd` and `night_lamp_props.gd` (every model), `night_words.gd`, `night.json`.
+
+Its ground is held from the start, long before it is laid out: `hooks.gd` calls `night_shift.gd`'s
+`hold_ground(ctx)` before the land round the bases is planned. `night.json` `"free"` are the areas where that
+land (`anvil_outskirts_field.gd`) puts nothing but its rails, main and road; the hut, drums, fuses and pylons
+also go into the junk keep-out, so the ball run and the outposts find other ground.
+
+A save from before this chapter was in the route: the steps are `"joined"`, so who already had
+`anvil_hex60` keeps his place on the card. The substation still stands there and can be played at any time.

@@ -196,7 +196,7 @@ func test_chapters_cover_the_chain() -> void:
 func test_every_step_and_goal_is_in_a_chapter() -> void:
 	var ids: Array = _ids()
 	var n: int = Chapters.list("anvil").size()
-	assert_eq(n, 12)
+	assert_eq(n, 13)
 	assert_eq(Chapters.of_step(0, ids, "anvil"), 0)
 	assert_eq(Chapters.of_step(ids.size() - 1, ids, "anvil"), n - 1)
 	var prev: int = 0

@@ -149,7 +149,7 @@ static func closing() -> PackedStringArray:
 	return PackedStringArray([
 		_t("Go on, Lumi. All the way up."),
 		_t("The canteen street. Somebody will want soup."),
-		_t("The brick houses. Forty kitchens, forty lamps."),
+		_t("The brick houses. Every kitchen had a lamp of its own."),
 		_t("And the dance hall. It's Saturday somewhere."),
 		_t("That window, far out. It has been lit all this time. Did it just blink at us?"),
 	])

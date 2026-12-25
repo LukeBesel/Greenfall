@@ -1,0 +1,914 @@
+{
+ "Night shift": {
+  "de": "Nachtschicht",
+  "es": "Turno de noche",
+  "fr": "Équipe de nuit",
+  "ja": "夜勤",
+  "pt_BR": "Turno da noite",
+  "zh_CN": "夜班"
+ },
+ "One window on Anvil has light. It is time the streets had some too.": {
+  "de": "Ein Fenster auf Anvil hat Licht. Zeit, dass die Straßen auch welches bekommen.",
+  "es": "Una ventana de Anvil tiene luz. Ya es hora de que las calles también.",
+  "fr": "Une fenêtre d'Anvil est éclairée. Il est temps que les rues le soient aussi.",
+  "ja": "Anvilには明かりのついた窓が一つある。そろそろ通りにも明かりがほしいね。",
+  "pt_BR": "Uma janela em Anvil tem luz. Já é hora de as ruas terem também.",
+  "zh_CN": "Anvil 上有一扇窗亮着灯。街道也该亮起来了。"
+ },
+ "Furnace Row has light at night again.": {
+  "de": "Die Ofengasse hat nachts wieder Licht.",
+  "es": "La Calle de los Hornos vuelve a tener luz de noche.",
+  "fr": "La Rue des Fourneaux est de nouveau éclairée la nuit.",
+  "ja": "炉の通りに、夜の明かりが戻った。",
+  "pt_BR": "A Rua dos Fornos tem luz à noite outra vez.",
+  "zh_CN": "熔炉街的夜晚又有灯光了。"
+ },
+ "Wake the old substation": {
+  "de": "Das alte Umspannwerk wecken",
+  "es": "Despierta la vieja subestación",
+  "fr": "Réveiller le vieux poste électrique",
+  "ja": "古い変電所を起こす",
+  "pt_BR": "Acorde a velha subestação",
+  "zh_CN": "唤醒旧变电站"
+ },
+ "Wake the substation": {
+  "de": "Umspannwerk wecken",
+  "es": "Despierta la subestación",
+  "fr": "Réveiller le poste",
+  "ja": "変電所を起こす",
+  "pt_BR": "Acorde a subestação",
+  "zh_CN": "唤醒变电站"
+ },
+ "It stands outside Furnace Row. Three fuses are out.": {
+  "de": "Es steht vor der Ofengasse. Drei Sicherungen fehlen.",
+  "es": "Está a las afueras de la Calle de los Hornos. Faltan tres fusibles.",
+  "fr": "Il est à la sortie de la Rue des Fourneaux. Il manque trois fusibles.",
+  "ja": "炉の通りの外にある。ヒューズが三つ外れている。",
+  "pt_BR": "Fica fora da Rua dos Fornos. Faltam três fusíveis.",
+  "zh_CN": "就在熔炉街外面。少了三个保险丝。"
+ },
+ "Furnace Row is awake, but the streets behind it are dark at night. The company switched those off first.": {
+  "de": "Die Ofengasse ist wach, aber die Straßen dahinter sind nachts dunkel. Die hat die Firma zuerst abgeschaltet.",
+  "es": "La Calle de los Hornos está despierta, pero las calles de detrás siguen a oscuras de noche. La empresa las apagó primero.",
+  "fr": "La Rue des Fourneaux est réveillée, mais derrière, les rues sont noires la nuit. La compagnie les a éteintes en premier.",
+  "ja": "炉の通りは目を覚ましたけど、その裏の通りは夜になると真っ暗だ。会社が最初に明かりを切ったのは、あそこなんだ。",
+  "pt_BR": "A Rua dos Fornos acordou, mas as ruas atrás dela ficam escuras à noite. A empresa desligou essas primeiro.",
+  "zh_CN": "熔炉街醒了，可后面那些街道夜里还是黑的。公司最先关掉的就是那里。"
+ },
+ "Hang the first cable": {
+  "de": "Das erste Kabel aufhängen",
+  "es": "Cuelga el primer cable",
+  "fr": "Accrocher le premier câble",
+  "ja": "最初のケーブルを掛ける",
+  "pt_BR": "Pendure o primeiro cabo",
+  "zh_CN": "挂起第一根电缆"
+ },
+ "Take the cable from the drum and hang it on each pylon.": {
+  "de": "Nimm das Kabel von der Trommel und häng es an jeden Mast.",
+  "es": "Toma el cable del tambor y cuélgalo en cada poste.",
+  "fr": "Prends le câble sur le tambour et accroche-le à chaque pylône.",
+  "ja": "ドラムからケーブルを取り、電柱に一本ずつ掛けよう。",
+  "pt_BR": "Pegue o cabo no carretel e pendure em cada poste.",
+  "zh_CN": "从电缆盘上取下电缆，挂到每根电线杆上。"
+ },
+ "The lines came down years ago. There is good cable left on the drums.": {
+  "de": "Die Leitungen sind vor Jahren heruntergekommen. Auf den Trommeln ist noch gutes Kabel.",
+  "es": "Las líneas se cayeron hace años. En los tambores queda cable bueno.",
+  "fr": "Les lignes sont tombées il y a des années. Il reste du bon câble sur les tambours.",
+  "ja": "電線は何年も前に落ちてしまった。でもドラムには、まだ使えるケーブルが残っているよ。",
+  "pt_BR": "As linhas caíram há anos. Ainda tem cabo bom nos carretéis.",
+  "zh_CN": "线路好多年前就掉下来了。电缆盘上还有好电缆。"
+ },
+ "Light the canteen street": {
+  "de": "Licht für die Kantinenstraße",
+  "es": "Ilumina la calle del comedor",
+  "fr": "Éclairer la rue de la cantine",
+  "ja": "食堂の通りに明かりをつける",
+  "pt_BR": "Ilumine a rua da cantina",
+  "zh_CN": "点亮食堂街"
+ },
+ "Share the current at the board. It can't carry everything at once.": {
+  "de": "Verteile den Strom am Schaltpult. Es schafft nicht alles auf einmal.",
+  "es": "Reparte la corriente en el cuadro. No puede con todo a la vez.",
+  "fr": "Répartis le courant au tableau. Il ne peut pas tout porter d'un coup.",
+  "ja": "配電盤で電気を分けよう。一度に全部は無理だ。",
+  "pt_BR": "Divida a corrente no quadro. Ele não aguenta tudo de uma vez.",
+  "zh_CN": "在配电盘上分配电力。它没法一次全带动。"
+ },
+ "The board is older than you and me, Lumi. It needs to be asked nicely.": {
+  "de": "Das Schaltpult ist älter als du und ich, Lumi. Man muss es nett bitten.",
+  "es": "El cuadro es más viejo que tú y yo, Lumi. Hay que pedírselo con cariño.",
+  "fr": "Le tableau est plus vieux que toi et moi, Lumi. Il faut lui demander gentiment.",
+  "ja": "あの配電盤は、きみやわたしより年上なんだ、Lumi。やさしく頼まないとね。",
+  "pt_BR": "O quadro é mais velho que você e eu, Lumi. Tem que pedir com jeito.",
+  "zh_CN": "那个配电盘比你我都老，Lumi。得客客气气地求它。"
+ },
+ "Reach the brick houses": {
+  "de": "Bis zu den Backsteinhäusern",
+  "es": "Llega a las casas de ladrillo",
+  "fr": "Atteindre les maisons en brique",
+  "ja": "レンガの家まで届かせる",
+  "pt_BR": "Chegue às casas de tijolos",
+  "zh_CN": "把电缆拉到砖房"
+ },
+ "The cable is only just long enough. Choose the pylons well.": {
+  "de": "Das Kabel reicht gerade so. Such die Masten gut aus.",
+  "es": "El cable llega muy justo. Elige bien los postes.",
+  "fr": "Le câble est tout juste assez long. Choisis bien les pylônes.",
+  "ja": "ケーブルの長さはぎりぎりだ。電柱をよく選ぼう。",
+  "pt_BR": "O cabo dá na conta certa. Escolha bem os postes.",
+  "zh_CN": "电缆只是勉强够长。好好挑电线杆。"
+ },
+ "Whole families lived in those houses. One drum has to be enough.": {
+  "de": "In den Häusern haben ganze Familien gewohnt. Eine Trommel muss reichen.",
+  "es": "En esas casas vivían familias enteras. Un tambor tiene que bastar.",
+  "fr": "Des familles entières vivaient dans ces maisons. Un tambour doit suffire.",
+  "ja": "あの家々には、家族がみんなで暮らしていた。ドラム一つで足りるはずだよ。",
+  "pt_BR": "Famílias inteiras moravam naquelas casas. Um carretel tem que bastar.",
+  "zh_CN": "那些房子里住过一家一家的人。一盘电缆得够用才行。"
+ },
+ "Share the current": {
+  "de": "Den Strom verteilen",
+  "es": "Reparte la corriente",
+  "fr": "Répartir le courant",
+  "ja": "電気を分ける",
+  "pt_BR": "Divida a corrente",
+  "zh_CN": "分配电力"
+ },
+ "Pumps pull hard when they start. Start them first.": {
+  "de": "Pumpen ziehen beim Anlaufen viel Strom. Schalte sie zuerst ein.",
+  "es": "Las bombas tiran mucho al arrancar. Enciéndelas primero.",
+  "fr": "Les pompes tirent fort au démarrage. Lance-les d'abord.",
+  "ja": "ポンプは動き始めに電気をたくさん使う。先に動かそう。",
+  "pt_BR": "As bombas puxam muito ao ligar. Ligue as bombas primeiro.",
+  "zh_CN": "水泵启动时很耗电。先开水泵。"
+ },
+ "Everyone wants current at the same time. It was like that every evening at six.": {
+  "de": "Alle wollen gleichzeitig Strom. So war das jeden Abend um sechs.",
+  "es": "Todos quieren corriente a la vez. Era así todas las tardes a las seis.",
+  "fr": "Tout le monde veut du courant en même temps. C'était comme ça tous les soirs à six heures.",
+  "ja": "みんなが同時に電気をほしがる。毎晩六時は、いつもこうだったんだ。",
+  "pt_BR": "Todo mundo quer corrente ao mesmo tempo. Era assim todo dia, às seis da tarde.",
+  "zh_CN": "大家都同时要用电。以前每天傍晚六点都是这样。"
+ },
+ "Bring a line to the dance hall": {
+  "de": "Eine Leitung zum Tanzsaal legen",
+  "es": "Lleva una línea al salón de baile",
+  "fr": "Tirer une ligne jusqu'au dancing",
+  "ja": "ダンスホールまで線を引く",
+  "pt_BR": "Leve uma linha até o salão de dança",
+  "zh_CN": "把线路拉到舞厅"
+ },
+ "A line to the dance hall": {
+  "de": "Leitung zum Tanzsaal",
+  "es": "Una línea al salón de baile",
+  "fr": "Une ligne vers le dancing",
+  "ja": "ダンスホールへの線",
+  "pt_BR": "Uma linha até o salão",
+  "zh_CN": "通往舞厅的线路"
+ },
+ "Join two drums at the pylon with the box.": {
+  "de": "Verbinde zwei Trommeln am Mast mit dem Kasten.",
+  "es": "Une dos tambores en el poste con la caja.",
+  "fr": "Raccorde deux tambours au pylône qui porte le boîtier.",
+  "ja": "箱のついた電柱で、二つのドラムのケーブルをつなごう。",
+  "pt_BR": "Junte dois carretéis no poste com a caixa.",
+  "zh_CN": "在带接线盒的电线杆上，把两盘电缆接起来。"
+ },
+ "One building is left, the Row's own dance hall. They danced on Saturdays, until the lights went out.": {
+  "de": "Ein Gebäude fehlt noch, der Tanzsaal der Ofengasse. Samstags wurde dort getanzt, bis das Licht ausging.",
+  "es": "Queda un edificio, el salón de baile de la calle. Los sábados se bailaba, hasta que se apagaron las luces.",
+  "fr": "Il reste un bâtiment, le dancing de la rue. On y dansait le samedi, jusqu'à ce que les lumières s'éteignent.",
+  "ja": "残りは一つ、この通りのダンスホールだ。土曜日にはみんなで踊っていた。明かりが消えるまではね。",
+  "pt_BR": "Falta um prédio, o salão de dança da própria rua. Dançavam aos sábados, até as luzes se apagarem.",
+  "zh_CN": "只剩一栋楼了，是这条街自己的舞厅。以前每到星期六大家都来跳舞，直到灯灭了。"
+ },
+ "Throw the main switch": {
+  "de": "Den Hauptschalter umlegen",
+  "es": "Acciona el interruptor principal",
+  "fr": "Actionner l'interrupteur principal",
+  "ja": "メインスイッチを入れる",
+  "pt_BR": "Ligue a chave geral",
+  "zh_CN": "合上总开关"
+ },
+ "It is on the front of the substation.": {
+  "de": "Er ist vorne am Umspannwerk.",
+  "es": "Está en la parte delantera de la subestación.",
+  "fr": "Il est sur la façade du poste électrique.",
+  "ja": "変電所の正面にある。",
+  "pt_BR": "Fica na frente da subestação.",
+  "zh_CN": "就在变电站正面。"
+ },
+ "Every street has its cable. Let's do this at dusk, so we can see it.": {
+  "de": "Jede Straße hat ihr Kabel. Machen wir das in der Dämmerung, damit wir es auch sehen.",
+  "es": "Cada calle tiene su cable. Hagámoslo al anochecer, para poder verlo.",
+  "fr": "Chaque rue a son câble. Faisons ça au crépuscule, pour bien le voir.",
+  "ja": "どの通りにもケーブルが届いた。夕暮れにやろう。そのほうがよく見えるから。",
+  "pt_BR": "Cada rua tem seu cabo. Vamos fazer isso ao anoitecer, para dar para ver.",
+  "zh_CN": "每条街都有电缆了。等天快黑的时候再开吧，这样才看得见。"
+ },
+ "Three fuses, all close to the substation.": {
+  "de": "Drei Sicherungen, alle nah am Umspannwerk.",
+  "es": "Tres fusibles, todos cerca de la subestación.",
+  "fr": "Trois fusibles, tous près du poste électrique.",
+  "ja": "ヒューズは三つ、どれも変電所の近くだよ。",
+  "pt_BR": "Três fusíveis, todos perto da subestação.",
+  "zh_CN": "三个保险丝，都在变电站附近。"
+ },
+ "Take the end from the drum. I'll tell you how much is left.": {
+  "de": "Nimm das Ende von der Trommel. Ich sag dir, wie viel noch da ist.",
+  "es": "Toma la punta del tambor. Yo te digo cuánto queda.",
+  "fr": "Prends le bout sur le tambour. Je te dirai ce qu'il reste.",
+  "ja": "ドラムからケーブルの端を取って。残りの長さはこっちで知らせるよ。",
+  "pt_BR": "Pegue a ponta no carretel. Eu digo quanto sobra.",
+  "zh_CN": "从电缆盘上拿起线头。还剩多少，我来告诉你。"
+ },
+ "Close one switch at a time and watch the needle.": {
+  "de": "Leg einen Schalter nach dem anderen um und achte auf den Zeiger.",
+  "es": "Cierra los interruptores de uno en uno y mira la aguja.",
+  "fr": "Ferme un interrupteur à la fois et regarde l'aiguille.",
+  "ja": "スイッチは一つずつ入れて、針を見ていて。",
+  "pt_BR": "Ligue uma chave de cada vez e olhe o ponteiro.",
+  "zh_CN": "一次合一个开关，看着指针。"
+ },
+ "The straight way isn't always the short one.": {
+  "de": "Der gerade Weg ist nicht immer der kurze.",
+  "es": "El camino recto no siempre es el corto.",
+  "fr": "Tout droit, ce n'est pas toujours le plus court.",
+  "ja": "まっすぐな道が、いつも近道とはかぎらないよ。",
+  "pt_BR": "O caminho reto nem sempre é o mais curto.",
+  "zh_CN": "直走的路，不一定就是最短的。"
+ },
+ "Pumps first, then the small things.": {
+  "de": "Erst die Pumpen, dann der Kleinkram.",
+  "es": "Primero las bombas, luego lo pequeño.",
+  "fr": "Les pompes d'abord, puis les petites choses.",
+  "ja": "先にポンプ、それから小さいもの。",
+  "pt_BR": "Primeiro as bombas, depois as coisas pequenas.",
+  "zh_CN": "先开水泵，再开小东西。"
+ },
+ "Two drums this time. The joint box is on the tall pylon.": {
+  "de": "Diesmal zwei Trommeln. Der Verbindungskasten hängt am hohen Mast.",
+  "es": "Esta vez, dos tambores. La caja de empalme está en el poste alto.",
+  "fr": "Deux tambours, cette fois. Le boîtier de raccord est sur le grand pylône.",
+  "ja": "今度はドラムが二つ。つなぐ箱は、背の高い電柱についているよ。",
+  "pt_BR": "Desta vez são dois carretéis. A caixa de emenda fica no poste alto.",
+  "zh_CN": "这次有两盘电缆。接线盒在那根高电线杆上。"
+ },
+ "The big lever, Lumi. Then turn round.": {
+  "de": "Der große Hebel, Lumi. Und dann dreh dich um.",
+  "es": "La palanca grande, Lumi. Y luego date la vuelta.",
+  "fr": "Le grand levier, Lumi. Puis retourne-toi.",
+  "ja": "大きいレバーだよ、Lumi。引いたら、ふり返ってごらん。",
+  "pt_BR": "A alavanca grande, Lumi. Depois se vire.",
+  "zh_CN": "那根大拉杆，Lumi。然后转过身来看。"
+ },
+ "take the end of the cable": {
+  "de": "das Kabelende nehmen",
+  "es": "tomar la punta del cable",
+  "fr": "prendre le bout du câble",
+  "ja": "ケーブルの端を取る",
+  "pt_BR": "pegar a ponta do cabo",
+  "zh_CN": "拿起电缆头"
+ },
+ "pick the cable up again": {
+  "de": "das Kabel wieder aufheben",
+  "es": "volver a recoger el cable",
+  "fr": "reprendre le câble",
+  "ja": "ケーブルをもう一度拾う",
+  "pt_BR": "pegar o cabo de novo",
+  "zh_CN": "重新捡起电缆"
+ },
+ "hang the cable on the pylon": {
+  "de": "das Kabel an den Mast hängen",
+  "es": "colgar el cable en el poste",
+  "fr": "accrocher le câble au pylône",
+  "ja": "ケーブルを電柱に掛ける",
+  "pt_BR": "pendurar o cabo no poste",
+  "zh_CN": "把电缆挂到电线杆上"
+ },
+ "connect the cable here": {
+  "de": "das Kabel hier anschließen",
+  "es": "conectar el cable aquí",
+  "fr": "brancher le câble ici",
+  "ja": "ここにケーブルをつなぐ",
+  "pt_BR": "ligar o cabo aqui",
+  "zh_CN": "把电缆接在这里"
+ },
+ "join the cable in the box": {
+  "de": "das Kabel im Kasten verbinden",
+  "es": "unir el cable en la caja",
+  "fr": "raccorder le câble dans le boîtier",
+  "ja": "箱の中でケーブルをつなぐ",
+  "pt_BR": "emendar o cabo na caixa",
+  "zh_CN": "在接线盒里接上电缆"
+ },
+ "take the cable down again": {
+  "de": "das Kabel wieder abnehmen",
+  "es": "descolgar el cable",
+  "fr": "décrocher le câble",
+  "ja": "ケーブルを外す",
+  "pt_BR": "tirar o cabo do poste",
+  "zh_CN": "把电缆取下来"
+ },
+ "wind the cable back onto the drum": {
+  "de": "das Kabel wieder auf die Trommel wickeln",
+  "es": "enrollar el cable en el tambor",
+  "fr": "rembobiner le câble sur le tambour",
+  "ja": "ケーブルをドラムに巻き戻す",
+  "pt_BR": "enrolar o cabo de volta no carretel",
+  "zh_CN": "把电缆卷回电缆盘"
+ },
+ "sit down at the board": {
+  "de": "ans Schaltpult setzen",
+  "es": "sentarse ante el cuadro",
+  "fr": "s'asseoir au tableau",
+  "ja": "配電盤の前にすわる",
+  "pt_BR": "sentar diante do quadro",
+  "zh_CN": "坐到配电盘前"
+ },
+ "throw the main switch": {
+  "de": "den Hauptschalter umlegen",
+  "es": "accionar el interruptor principal",
+  "fr": "actionner l'interrupteur principal",
+  "ja": "メインスイッチを入れる",
+  "pt_BR": "ligar a chave geral",
+  "zh_CN": "合上总开关"
+ },
+ "read the notice": {
+  "de": "den Aushang lesen",
+  "es": "leer el aviso",
+  "fr": "lire l'avis",
+  "ja": "お知らせを読む",
+  "pt_BR": "ler o aviso",
+  "zh_CN": "看通知"
+ },
+ "read the poster": {
+  "de": "das Plakat lesen",
+  "es": "leer el cartel",
+  "fr": "lire l'affiche",
+  "ja": "ポスターを読む",
+  "pt_BR": "ler o cartaz",
+  "zh_CN": "看海报"
+ },
+ "switch on": {
+  "de": "einschalten",
+  "es": "encender",
+  "fr": "allumer",
+  "ja": "入れる",
+  "pt_BR": "ligar",
+  "zh_CN": "打开"
+ },
+ "switch off": {
+  "de": "ausschalten",
+  "es": "apagar",
+  "fr": "éteindre",
+  "ja": "切る",
+  "pt_BR": "desligar",
+  "zh_CN": "关掉"
+ },
+ "close the main breaker": {
+  "de": "den Schutzschalter einlegen",
+  "es": "rearmar el disyuntor",
+  "fr": "réenclencher le disjoncteur",
+  "ja": "ブレーカーを入れる",
+  "pt_BR": "religar o disjuntor",
+  "zh_CN": "合上断路器"
+ },
+ "pick up the fuse marked %d": {
+  "de": "die Sicherung mit der %d aufheben",
+  "es": "recoger el fusible marcado con %d",
+  "fr": "ramasser le fusible marqué %d",
+  "ja": "%dと書かれたヒューズを拾う",
+  "pt_BR": "pegar o fusível marcado com %d",
+  "zh_CN": "捡起标着 %d 的保险丝"
+ },
+ "put the %d fuse in": {
+  "de": "die %d-Sicherung einsetzen",
+  "es": "poner el fusible de %d",
+  "fr": "mettre le fusible de %d",
+  "ja": "%dのヒューズを入れる",
+  "pt_BR": "colocar o fusível de %d",
+  "zh_CN": "装上 %d 的保险丝"
+ },
+ "look at the box marked %d": {
+  "de": "den Kasten mit der %d ansehen",
+  "es": "mirar la caja marcada con %d",
+  "fr": "regarder le boîtier marqué %d",
+  "ja": "%dと書かれた箱を見る",
+  "pt_BR": "olhar a caixa marcada com %d",
+  "zh_CN": "看看标着 %d 的盒子"
+ },
+ "Walk to a pylon. The cable follows.": {
+  "de": "Geh zu einem Mast. Das Kabel kommt mit.",
+  "es": "Camina hasta un poste. El cable te sigue.",
+  "fr": "Marche jusqu'à un pylône. Le câble suit.",
+  "ja": "電柱まで歩こう。ケーブルはついてくる。",
+  "pt_BR": "Ande até um poste. O cabo vem junto.",
+  "zh_CN": "走到一根电线杆旁。电缆会跟着你。"
+ },
+ "Close enough. Hang it up here.": {
+  "de": "Nah genug. Häng es hier auf.",
+  "es": "Ya estás cerca. Cuélgalo aquí.",
+  "fr": "Assez près. Accroche-le ici.",
+  "ja": "ここなら届く。掛けよう。",
+  "pt_BR": "Já está perto. Pendure aqui.",
+  "zh_CN": "够近了。挂在这里吧。"
+ },
+ "No more cable will slide over the ground. Hang it on a pylon.": {
+  "de": "Mehr Kabel rutscht nicht über den Boden. Häng es an einen Mast.",
+  "es": "No se puede arrastrar más cable por el suelo. Cuélgalo en un poste.",
+  "fr": "On ne peut pas traîner plus de câble au sol. Accroche-le à un pylône.",
+  "ja": "これ以上は地面を引きずれない。電柱に掛けよう。",
+  "pt_BR": "Não dá para arrastar mais cabo pelo chão. Pendure em um poste.",
+  "zh_CN": "地上拖不动更多电缆了。挂到电线杆上吧。"
+ },
+ "The drum is empty. Go back to the last pylon, take the cable down and try another way.": {
+  "de": "Die Trommel ist leer. Geh zurück zum letzten Mast, nimm das Kabel ab und versuch einen anderen Weg.",
+  "es": "El tambor está vacío. Vuelve al último poste, descuelga el cable y prueba otro camino.",
+  "fr": "Le tambour est vide. Retourne au dernier pylône, décroche le câble et essaie un autre chemin.",
+  "ja": "ドラムは空だ。最後の電柱に戻ってケーブルを外し、別の道を試そう。",
+  "pt_BR": "O carretel acabou. Volte ao último poste, tire o cabo e tente outro caminho.",
+  "zh_CN": "电缆盘空了。回到上一根电线杆，取下电缆，换条路试试。"
+ },
+ "The drum is empty. It would be enough on a straighter way.": {
+  "de": "Die Trommel ist leer. Auf einem geraderen Weg würde es reichen.",
+  "es": "El tambor está vacío. Por un camino más recto alcanzaría.",
+  "fr": "Le tambour est vide. Par un chemin plus droit, ça suffirait.",
+  "ja": "ドラムは空だ。もっとまっすぐ行けば足りる。",
+  "pt_BR": "O carretel acabou. Por um caminho mais reto, daria.",
+  "zh_CN": "电缆盘空了。走得直一点就够了。"
+ },
+ "Next: the pylon by the canteen street.": {
+  "de": "Als Nächstes: der Mast an der Kantinenstraße.",
+  "es": "Siguiente: el poste junto a la calle del comedor.",
+  "fr": "Ensuite : le pylône près de la rue de la cantine.",
+  "ja": "次：食堂の通りの電柱。",
+  "pt_BR": "Agora: o poste perto da rua da cantina.",
+  "zh_CN": "下一步：食堂街旁的电线杆。"
+ },
+ "Next: the brick houses. Any pylons will do, if the cable lasts.": {
+  "de": "Als Nächstes: die Backsteinhäuser. Jeder Mast geht, solange das Kabel reicht.",
+  "es": "Siguiente: las casas de ladrillo. Vale cualquier poste, si el cable alcanza.",
+  "fr": "Ensuite : les maisons en brique. N'importe quels pylônes, si le câble suffit.",
+  "ja": "次：レンガの家。ケーブルが足りるなら、どの電柱を使ってもいい。",
+  "pt_BR": "Agora: as casas de tijolos. Serve qualquer poste, se o cabo der.",
+  "zh_CN": "下一步：砖房。只要电缆够长，走哪些电线杆都行。"
+ },
+ "Next: the tall pylon with the box, behind the slag heap.": {
+  "de": "Als Nächstes: der hohe Mast mit dem Kasten, hinter der Schlackenhalde.",
+  "es": "Siguiente: el poste alto con la caja, detrás de la escombrera.",
+  "fr": "Ensuite : le grand pylône avec le boîtier, derrière le terril.",
+  "ja": "次：鉱さいの山の向こうにある、箱のついた高い電柱。",
+  "pt_BR": "Agora: o poste alto com a caixa, atrás do monte de escória.",
+  "zh_CN": "下一步：矿渣堆后面那根带接线盒的高电线杆。"
+ },
+ "Next: back to the pylon with the box, from this side.": {
+  "de": "Als Nächstes: zurück zum Mast mit dem Kasten, von dieser Seite.",
+  "es": "Siguiente: de vuelta al poste con la caja, desde este lado.",
+  "fr": "Ensuite : retour au pylône avec le boîtier, de ce côté-ci.",
+  "ja": "次：こちら側から、箱のついた電柱へ。",
+  "pt_BR": "Agora: de volta ao poste com a caixa, por este lado.",
+  "zh_CN": "下一步：从这一边回到带接线盒的电线杆。"
+ },
+ "Pick a switch.": {
+  "de": "Such dir einen Schalter aus.",
+  "es": "Elige un interruptor.",
+  "fr": "Choisis un interrupteur.",
+  "ja": "スイッチを選ぼう。",
+  "pt_BR": "Escolha uma chave.",
+  "zh_CN": "选一个开关。"
+ },
+ "A motor is starting. It pulls hard, then it eases off.": {
+  "de": "Ein Motor läuft an. Erst zieht er viel, dann lässt es nach.",
+  "es": "Un motor está arrancando. Primero tira mucho, luego afloja.",
+  "fr": "Un moteur démarre. Il tire fort, puis ça se calme.",
+  "ja": "モーターが動き始めた。最初は電気をたくさん使うが、すぐに落ち着く。",
+  "pt_BR": "Um motor está ligando. Puxa muito no começo, depois alivia.",
+  "zh_CN": "电机正在启动。一开始很耗电，过会儿就缓下来。"
+ },
+ "Too much at once. Switch something off, then close the breaker on the right.": {
+  "de": "Zu viel auf einmal. Schalte etwas aus und leg dann rechts den Schutzschalter ein.",
+  "es": "Demasiado a la vez. Apaga algo y luego rearma el disyuntor de la derecha.",
+  "fr": "Trop d'un coup. Éteins quelque chose, puis réenclenche le disjoncteur à droite.",
+  "ja": "一度に使いすぎた。どれかを切ってから、右のブレーカーを入れよう。",
+  "pt_BR": "Coisa demais de uma vez. Desligue algo e depois religue o disjuntor à direita.",
+  "zh_CN": "一次开得太多了。先关掉一样，再合上右边的断路器。"
+ },
+ "That is little enough. Close the breaker on the right.": {
+  "de": "Das ist wenig genug. Leg rechts den Schutzschalter ein.",
+  "es": "Así ya es poco. Rearma el disyuntor de la derecha.",
+  "fr": "C'est assez peu. Réenclenche le disjoncteur à droite.",
+  "ja": "これなら大丈夫。右のブレーカーを入れよう。",
+  "pt_BR": "Assim já dá. Religue o disjuntor à direita.",
+  "zh_CN": "现在够少了。合上右边的断路器吧。"
+ },
+ "Everything runs.": {
+  "de": "Alles läuft.",
+  "es": "Todo funciona.",
+  "fr": "Tout marche.",
+  "ja": "全部動いている。",
+  "pt_BR": "Está tudo funcionando.",
+  "zh_CN": "全都运转起来了。"
+ },
+ "%d m left on the drum": {
+  "de": "Noch %d m auf der Trommel",
+  "es": "Quedan %d m en el tambor",
+  "fr": "Encore %d m sur le tambour",
+  "ja": "ドラムの残り %d m",
+  "pt_BR": "Restam %d m no carretel",
+  "zh_CN": "电缆盘上还剩 %d 米"
+ },
+ "lay the cable down": {
+  "de": "Kabel ablegen",
+  "es": "dejar el cable",
+  "fr": "poser le câble",
+  "ja": "ケーブルを置く",
+  "pt_BR": "largar o cabo",
+  "zh_CN": "放下电缆"
+ },
+ "choose a switch": {
+  "de": "Schalter wählen",
+  "es": "elegir interruptor",
+  "fr": "choisir un interrupteur",
+  "ja": "スイッチを選ぶ",
+  "pt_BR": "escolher uma chave",
+  "zh_CN": "选择开关"
+ },
+ "stand up": {
+  "de": "aufstehen",
+  "es": "levantarse",
+  "fr": "se lever",
+  "ja": "立つ",
+  "pt_BR": "levantar",
+  "zh_CN": "站起来"
+ },
+ "Load %d of %d.": {
+  "de": "Last: %d von %d.",
+  "es": "Carga: %d de %d.",
+  "fr": "Charge : %d sur %d.",
+  "ja": "負荷 %d / %d。",
+  "pt_BR": "Carga: %d de %d.",
+  "zh_CN": "负载 %d / %d。"
+ },
+ "Street lamps": {
+  "de": "Straßenlampen",
+  "es": "Farolas",
+  "fr": "Réverbères",
+  "ja": "街灯",
+  "pt_BR": "Postes de luz",
+  "zh_CN": "路灯"
+ },
+ "Pump": {
+  "de": "Pumpe",
+  "es": "Bomba",
+  "fr": "Pompe",
+  "ja": "ポンプ",
+  "pt_BR": "Bomba",
+  "zh_CN": "水泵"
+ },
+ "Canteen": {
+  "de": "Kantine",
+  "es": "Comedor",
+  "fr": "Cantine",
+  "ja": "食堂",
+  "pt_BR": "Cantina",
+  "zh_CN": "食堂"
+ },
+ "Canteen street, all of it": {
+  "de": "Die ganze Kantinenstraße",
+  "es": "Toda la calle del comedor",
+  "fr": "Toute la rue de la cantine",
+  "ja": "食堂の通り全部",
+  "pt_BR": "A rua da cantina inteira",
+  "zh_CN": "整条食堂街"
+ },
+ "Well pump": {
+  "de": "Brunnenpumpe",
+  "es": "Bomba del pozo",
+  "fr": "Pompe du puits",
+  "ja": "井戸のポンプ",
+  "pt_BR": "Bomba do poço",
+  "zh_CN": "井泵"
+ },
+ "Wash house": {
+  "de": "Waschhaus",
+  "es": "Lavadero",
+  "fr": "Lavoir",
+  "ja": "洗濯場",
+  "pt_BR": "Lavanderia",
+  "zh_CN": "洗衣房"
+ },
+ "House lamps": {
+  "de": "Lampen in den Häusern",
+  "es": "Luces de las casas",
+  "fr": "Lampes des maisons",
+  "ja": "家の明かり",
+  "pt_BR": "Luzes das casas",
+  "zh_CN": "屋里的灯"
+ },
+ "Bakery": {
+  "de": "Bäckerei",
+  "es": "Panadería",
+  "fr": "Boulangerie",
+  "ja": "パン屋",
+  "pt_BR": "Padaria",
+  "zh_CN": "面包店"
+ },
+ "Main breaker": {
+  "de": "Schutzschalter",
+  "es": "Disyuntor",
+  "fr": "Disjoncteur",
+  "ja": "ブレーカー",
+  "pt_BR": "Disjuntor",
+  "zh_CN": "断路器"
+ },
+ "%s. A motor: starts at %d, runs at %d.": {
+  "de": "%s. Ein Motor: läuft mit %d an und dann mit %d weiter.",
+  "es": "%s. Un motor: arranca con %d y sigue con %d.",
+  "fr": "%s. Un moteur : %d au démarrage, puis %d.",
+  "ja": "%s。モーターつき：始動時は %d、そのあとは %d。",
+  "pt_BR": "%s. Um motor: liga com %d e segue com %d.",
+  "zh_CN": "%s。带电机：启动时 %d，之后 %d。"
+ },
+ "%s. A motor: nobody wrote down how hard it starts.": {
+  "de": "%s. Ein Motor: Wie viel er beim Anlaufen zieht, hat niemand aufgeschrieben.",
+  "es": "%s. Un motor: nadie apuntó cuánto tira al arrancar.",
+  "fr": "%s. Un moteur : personne n'a noté combien il tire au démarrage.",
+  "ja": "%s。モーターつき：始動時にどれだけ使うか、誰も書き残していない。",
+  "pt_BR": "%s. Um motor: ninguém anotou quanto ele puxa ao ligar.",
+  "zh_CN": "%s。带电机：启动时要多少，没人记下来。"
+ },
+ "%s. Takes %d.": {
+  "de": "%s. Braucht %d.",
+  "es": "%s. Usa %d.",
+  "fr": "%s. Consomme %d.",
+  "ja": "%s。使う電気は %d。",
+  "pt_BR": "%s. Usa %d.",
+  "zh_CN": "%s。需要 %d。"
+ },
+ "The substation hums again.": {
+  "de": "Das Umspannwerk summt wieder.",
+  "es": "La subestación vuelve a zumbar.",
+  "fr": "Le poste électrique bourdonne de nouveau.",
+  "ja": "変電所がまたうなり始めた。",
+  "pt_BR": "A subestação voltou a zumbir.",
+  "zh_CN": "变电站又嗡嗡响起来了。"
+ },
+ "It hangs.": {
+  "de": "Es hängt.",
+  "es": "Ya cuelga.",
+  "fr": "Il tient.",
+  "ja": "掛かった。",
+  "pt_BR": "Está pendurado.",
+  "zh_CN": "挂好了。"
+ },
+ "The canteen street has its cable.": {
+  "de": "Die Kantinenstraße hat ihr Kabel.",
+  "es": "La calle del comedor ya tiene su cable.",
+  "fr": "La rue de la cantine a son câble.",
+  "ja": "食堂の通りにケーブルが届いた。",
+  "pt_BR": "A rua da cantina já tem seu cabo.",
+  "zh_CN": "食堂街接上电缆了。"
+ },
+ "The brick houses have their cable.": {
+  "de": "Die Backsteinhäuser haben ihr Kabel.",
+  "es": "Las casas de ladrillo ya tienen su cable.",
+  "fr": "Les maisons en brique ont leur câble.",
+  "ja": "レンガの家にケーブルが届いた。",
+  "pt_BR": "As casas de tijolos já têm seu cabo.",
+  "zh_CN": "砖房接上电缆了。"
+ },
+ "The cable reaches the box. The other half comes from the dance hall.": {
+  "de": "Das Kabel reicht bis zum Kasten. Die andere Hälfte kommt vom Tanzsaal.",
+  "es": "El cable llega a la caja. La otra mitad viene del salón de baile.",
+  "fr": "Le câble atteint le boîtier. L'autre moitié vient du dancing.",
+  "ja": "ケーブルが箱まで届いた。残りの半分はダンスホールから引く。",
+  "pt_BR": "O cabo chega à caixa. A outra metade vem do salão de dança.",
+  "zh_CN": "电缆拉到接线盒了。另一半从舞厅那边拉过来。"
+ },
+ "Joined. The dance hall has its cable.": {
+  "de": "Verbunden. Der Tanzsaal hat sein Kabel.",
+  "es": "Unidos. El salón de baile ya tiene su cable.",
+  "fr": "Raccordé. Le dancing a son câble.",
+  "ja": "つながった。ダンスホールにケーブルが届いた。",
+  "pt_BR": "Emendado. O salão de dança já tem seu cabo.",
+  "zh_CN": "接好了。舞厅接上电缆了。"
+ },
+ "The canteen street runs.": {
+  "de": "Die Kantinenstraße läuft.",
+  "es": "La calle del comedor funciona.",
+  "fr": "La rue de la cantine fonctionne.",
+  "ja": "食堂の通りが動き出した。",
+  "pt_BR": "A rua da cantina está funcionando.",
+  "zh_CN": "食堂街通电了。"
+ },
+ "The whole Row runs.": {
+  "de": "Die ganze Ofengasse läuft.",
+  "es": "Toda la calle funciona.",
+  "fr": "Toute la rue fonctionne.",
+  "ja": "通り全体が動き出した。",
+  "pt_BR": "A rua inteira está funcionando.",
+  "zh_CN": "整条街都通电了。"
+ },
+ "The main breaker is open. The switches stay as they are.": {
+  "de": "Der Schutzschalter ist rausgesprungen. Die Schalter bleiben, wie sie sind.",
+  "es": "Ha saltado el disyuntor. Los interruptores se quedan como están.",
+  "fr": "Le disjoncteur a sauté. Les interrupteurs restent comme ils sont.",
+  "ja": "ブレーカーが落ちた。スイッチはそのままだ。",
+  "pt_BR": "O disjuntor desarmou. As chaves ficam como estão.",
+  "zh_CN": "断路器跳开了。各个开关保持原样。"
+ },
+ "Furnace Row has light at night.": {
+  "de": "Die Ofengasse hat nachts Licht.",
+  "es": "La Calle de los Hornos tiene luz de noche.",
+  "fr": "La Rue des Fourneaux est éclairée la nuit.",
+  "ja": "炉の通りに夜の明かりがついた。",
+  "pt_BR": "A Rua dos Fornos tem luz à noite.",
+  "zh_CN": "熔炉街夜里有灯了。"
+ },
+ "This box takes a %d. The fuse in your hand is a %d.": {
+  "de": "In diesen Kasten gehört eine %d. Du hast eine %d in der Hand.",
+  "es": "Esta caja lleva un fusible de %d. El que tienes en la mano es de %d.",
+  "fr": "Ce boîtier prend un fusible de %d. Celui que tu tiens est de %d.",
+  "ja": "この箱に入るのは %d。手に持っているのは %d だ。",
+  "pt_BR": "Esta caixa usa um de %d. O fusível na sua mão é de %d.",
+  "zh_CN": "这个盒子要装 %d 的。你手里的保险丝是 %d 的。"
+ },
+ "That's the one. Three fuses, three boxes. Each box has its number on the door.": {
+  "de": "Das ist es. Drei Sicherungen, drei Kästen. Jeder Kasten hat seine Zahl auf der Tür.",
+  "es": "Es esa. Tres fusibles, tres cajas. Cada caja lleva su número en la puerta.",
+  "fr": "C'est bien lui. Trois fusibles, trois boîtiers. Chaque boîtier a son numéro sur la porte.",
+  "ja": "それだよ。ヒューズが三つ、箱も三つ。どの箱も、扉に番号が書いてある。",
+  "pt_BR": "É essa mesma. Três fusíveis, três caixas. Cada caixa tem seu número na porta.",
+  "zh_CN": "就是那里。三个保险丝，三个盒子。每个盒子的门上都写着数字。"
+ },
+ "Listen to that. It hums a little flat, but so do I.": {
+  "de": "Hör dir das an. Es summt ein bisschen schief, aber das tu ich auch.",
+  "es": "Escucha eso. Desafina un poco al zumbar, pero yo también.",
+  "fr": "Écoute ça. Il bourdonne un peu faux, mais moi aussi.",
+  "ja": "聞こえるかな。うなる音が少し低いけど、わたしも似たようなものだよ。",
+  "pt_BR": "Escute só. Ela zumbe um pouco desafinada, mas eu também.",
+  "zh_CN": "你听。它哼得有点走调，不过我也一样。"
+ },
+ "One street down. The pylons do the heavy part, you only have to walk.": {
+  "de": "Eine Straße ist geschafft. Die Masten machen die schwere Arbeit, du musst nur laufen.",
+  "es": "Una calle menos. Los postes hacen lo pesado, tú solo tienes que caminar.",
+  "fr": "Une rue de faite. Les pylônes portent le plus lourd, toi, tu n'as qu'à marcher.",
+  "ja": "通りが一つ終わったね。重いところは電柱がやってくれる。きみは歩くだけでいい。",
+  "pt_BR": "Uma rua pronta. Os postes fazem a parte pesada, você só precisa andar.",
+  "zh_CN": "一条街搞定了。重活归电线杆，你只管走就行。"
+ },
+ "Lamps are easy. Motors are greedy when they start and polite afterwards.": {
+  "de": "Lampen sind einfach. Motoren sind beim Anlaufen gierig und danach höflich.",
+  "es": "Las lámparas son fáciles. Los motores son glotones al arrancar y educados después.",
+  "fr": "Les lampes, c'est facile. Les moteurs sont gourmands au démarrage et polis ensuite.",
+  "ja": "明かりは簡単だよ。モーターは、動き始めだけ食いしんぼうで、あとは行儀がいい。",
+  "pt_BR": "Lâmpadas são fáceis. Motores são gulosos ao ligar e educados depois.",
+  "zh_CN": "灯好办。电机刚启动时贪心，之后就很有礼貌了。"
+ },
+ "It holds. I'll leave the main switch off until every street has its cable. Then we do it properly.": {
+  "de": "Es hält. Den Hauptschalter lasse ich aus, bis jede Straße ihr Kabel hat. Dann machen wir es richtig.",
+  "es": "Aguanta. Dejaré apagado el interruptor principal hasta que cada calle tenga su cable. Entonces lo haremos como es debido.",
+  "fr": "Ça tient. Je laisse l'interrupteur principal coupé jusqu'à ce que chaque rue ait son câble. Après, on fera ça bien.",
+  "ja": "もってるね。どの通りにもケーブルが届くまで、メインスイッチは切っておくよ。そのときに、ちゃんとやろう。",
+  "pt_BR": "Aguentou. Vou deixar a chave geral desligada até cada rua ter seu cabo. Aí a gente faz direito.",
+  "zh_CN": "撑住了。等每条街都接上电缆，我再让总开关合上。到时候我们好好来一次。"
+ },
+ "Too long, that way. No harm done. Take it down as far as you like.": {
+  "de": "Da lang ist es zu weit. Nicht schlimm. Nimm es ab, so weit du magst.",
+  "es": "Por ahí es demasiado largo. No pasa nada. Descuélgalo hasta donde quieras.",
+  "fr": "Trop long, par là. Rien de grave. Décroche-le aussi loin que tu veux.",
+  "ja": "そっちだと長すぎるね。大丈夫だよ。好きなところまで外していい。",
+  "pt_BR": "Por aí é longe demais. Não tem problema. Tire até onde quiser.",
+  "zh_CN": "那边太远了。没关系。想拆回到哪根都行。"
+ },
+ "You found the short one. I had my money on the other side.": {
+  "de": "Du hast den kurzen Weg gefunden. Ich hätte auf die andere Seite gewettet.",
+  "es": "Encontraste el camino corto. Yo habría apostado por el otro lado.",
+  "fr": "Tu as trouvé le chemin court. Moi, j'avais parié sur l'autre côté.",
+  "ja": "短いほうを見つけたね。わたしは反対側に賭けてたよ。",
+  "pt_BR": "Você achou o caminho curto. Eu tinha apostado no outro lado.",
+  "zh_CN": "你找到近路了。我本来赌的是另一边。"
+ },
+ "The whole canteen street is on one switch now. You may have to turn it off to make room for something bigger.": {
+  "de": "Die ganze Kantinenstraße hängt jetzt an einem Schalter. Vielleicht musst du sie ausschalten, um Platz für etwas Größeres zu machen.",
+  "es": "Ahora toda la calle del comedor va en un solo interruptor. Quizá tengas que apagarla para hacer sitio a algo más grande.",
+  "fr": "Toute la rue de la cantine est sur un seul interrupteur, maintenant. Tu devras peut-être l'éteindre pour faire de la place à plus gros.",
+  "ja": "食堂の通りは、全部まとめて一つのスイッチになったよ。大きいものを動かすには、一度切らないといけないかもしれない。",
+  "pt_BR": "Agora a rua da cantina inteira está em uma chave só. Talvez você precise desligar para abrir espaço para algo maior.",
+  "zh_CN": "现在整条食堂街都归一个开关管。要给更大的东西腾地方，你可能得先把它关掉。"
+ },
+ "Everyone at once, and nothing went dark. They never managed that when I was new.": {
+  "de": "Alle auf einmal, und nichts ist ausgegangen. Das haben sie nie geschafft, als ich neu war.",
+  "es": "Todos a la vez, y no se apagó nada. Cuando yo era nuevo, eso nunca lo consiguieron.",
+  "fr": "Tout le monde à la fois, et rien ne s'est éteint. Quand j'étais neuf, ils n'y sont jamais arrivés.",
+  "ja": "全部同時で、どこも消えなかった。わたしが新しかったころは、誰もできなかったんだ。",
+  "pt_BR": "Todos ao mesmo tempo, e nada se apagou. Quando eu era novo, nunca conseguiram isso.",
+  "zh_CN": "全都同时开着，也没有一处变黑。我还新的时候，他们从来没做到过。"
+ },
+ "That's half of it. There is a second drum at the dance hall. Start from there and walk back.": {
+  "de": "Das ist die Hälfte. Am Tanzsaal steht eine zweite Trommel. Fang dort an und lauf zurück.",
+  "es": "Ya está la mitad. Hay otro tambor en el salón de baile. Empieza allí y vuelve caminando.",
+  "fr": "Voilà la moitié. Il y a un deuxième tambour au dancing. Pars de là et reviens à pied.",
+  "ja": "これで半分だよ。ダンスホールにドラムがもう一つある。そこから始めて、歩いて戻ってきて。",
+  "pt_BR": "Já foi metade. Tem um segundo carretel no salão de dança. Comece de lá e volte andando.",
+  "zh_CN": "这是一半。舞厅那边还有一盘电缆。从那里开始，往回走。"
+ },
+ "Two halves, one line. That was the last street.": {
+  "de": "Zwei Hälften, eine Leitung. Das war die letzte Straße.",
+  "es": "Dos mitades, una línea. Esa era la última calle.",
+  "fr": "Deux moitiés, une ligne. C'était la dernière rue.",
+  "ja": "半分と半分で、一本の線。最後の通りが終わったね。",
+  "pt_BR": "Duas metades, uma linha. Essa era a última rua.",
+  "zh_CN": "两半接成一条线。这是最后一条街了。"
+ },
+ "Go on, Lumi. All the way up.": {
+  "de": "Los, Lumi. Ganz nach oben.",
+  "es": "Vamos, Lumi. Hasta arriba del todo.",
+  "fr": "Vas-y, Lumi. Jusqu'en haut.",
+  "ja": "さあ、Lumi。いちばん上まで。",
+  "pt_BR": "Vai, Lumi. Até o fim, lá em cima.",
+  "zh_CN": "来吧，Lumi。推到最上面。"
+ },
+ "The canteen street. Somebody will want soup.": {
+  "de": "Die Kantinenstraße. Da will bestimmt jemand Suppe.",
+  "es": "La calle del comedor. Alguien querrá sopa.",
+  "fr": "La rue de la cantine. Quelqu'un voudra de la soupe.",
+  "ja": "食堂の通り。スープがほしい人がいるだろうね。",
+  "pt_BR": "A rua da cantina. Alguém vai querer sopa.",
+  "zh_CN": "食堂街。总会有人想喝汤的。"
+ },
+ "The brick houses. Every kitchen had a lamp of its own.": {
+  "de": "Die Backsteinhäuser. Jede Küche hatte ihre eigene Lampe.",
+  "es": "Las casas de ladrillo. Cada cocina tenía su propia lámpara.",
+  "fr": "Les maisons en brique. Chaque cuisine avait sa lampe.",
+  "ja": "レンガの家。どの台所にも、自分の明かりがあったんだ。",
+  "pt_BR": "As casas de tijolos. Cada cozinha tinha sua própria lâmpada.",
+  "zh_CN": "砖房。每间厨房都有自己的一盏灯。"
+ },
+ "And the dance hall. It's Saturday somewhere.": {
+  "de": "Und der Tanzsaal. Irgendwo ist immer Samstag.",
+  "es": "Y el salón de baile. En algún sitio es sábado.",
+  "fr": "Et le dancing. C'est samedi quelque part.",
+  "ja": "そしてダンスホール。どこかでは、今日が土曜日だよ。",
+  "pt_BR": "E o salão de dança. Em algum lugar é sábado.",
+  "zh_CN": "还有舞厅。总有个地方正是星期六。"
+ },
+ "That window, far out. It has been lit all this time. Did it just blink at us?": {
+  "de": "Das Fenster da, weit draußen. Es hat die ganze Zeit geleuchtet. Hat es uns gerade zugeblinzelt?",
+  "es": "Esa ventana, a lo lejos. Ha estado encendida todo este tiempo. ¿Acaba de parpadearnos?",
+  "fr": "Cette fenêtre, tout là-bas. Elle est restée allumée tout ce temps. Elle vient de nous faire un clin d'œil ?",
+  "ja": "ずっと遠くの、あの窓。今までずっと明かりがついていた。いま、こっちに向かってまばたきしたかな？",
+  "pt_BR": "Aquela janela, lá longe. Ficou acesa esse tempo todo. Ela acabou de piscar para a gente?",
+  "zh_CN": "远处的那扇窗。它一直都亮着。刚才它是不是朝我们眨了眨眼？"
+ },
+ "N O T I C E": {
+  "de": "A U S H A N G",
+  "es": "A V I S O",
+  "fr": "A V I S",
+  "ja": "お 知 ら せ",
+  "pt_BR": "A V I S O",
+  "zh_CN": "通 知"
+ },
+ "Current for Furnace Row": {
+  "de": "Strom für die Ofengasse",
+  "es": "Corriente para la Calle de los Hornos",
+  "fr": "Le courant de la Rue des Fourneaux",
+  "ja": "炉の通りの電気について",
+  "pt_BR": "Corrente para a Rua dos Fornos",
+  "zh_CN": "熔炉街供电"
+ },
+ "To save current, the following are switched off from tonight, in this order:\n\n1. The street lamps\n2. The wash house\n3. The dance hall\n4. The houses\n\nThe head office is not on this list.\n\nThe night shift will please bring its own light.\n\n(Below, in pencil: We did. It was very pretty. You should have come down to look.)": {
+  "de": "Um Strom zu sparen, wird ab heute Nacht in dieser Reihenfolge abgeschaltet:\n\n1. Die Straßenlampen\n2. Das Waschhaus\n3. Der Tanzsaal\n4. Die Häuser\n\nDie Zentrale steht nicht auf dieser Liste.\n\nDie Nachtschicht bringt bitte ihr eigenes Licht mit.\n\n(Darunter, mit Bleistift: Haben wir. Es war sehr hübsch. Ihr hättet runterkommen und es euch ansehen sollen.)",
+  "es": "Para ahorrar corriente, desde esta noche se apagará lo siguiente, en este orden:\n\n1. Las farolas\n2. El lavadero\n3. El salón de baile\n4. Las casas\n\nLa oficina central no está en esta lista.\n\nSe ruega al turno de noche que traiga su propia luz.\n\n(Debajo, a lápiz: La trajimos. Era muy bonito. Tendríais que haber bajado a verlo.)",
+  "fr": "Pour économiser le courant, seront éteints dès ce soir, dans cet ordre :\n\n1. Les réverbères\n2. Le lavoir\n3. Le dancing\n4. Les maisons\n\nLe siège ne figure pas sur cette liste.\n\nL'équipe de nuit est priée d'apporter sa propre lumière.\n\n(Dessous, au crayon : On l'a fait. C'était très joli. Vous auriez dû descendre voir.)",
+  "ja": "節電のため、今夜から次の順に電気を止めます。\n\n1. 街灯\n2. 洗濯場\n3. ダンスホール\n4. 住宅\n\n本社はこの表に含まれません。\n\n夜勤の者は、各自で明かりを持参すること。\n\n（下に鉛筆で：持ってきたよ。とてもきれいだった。見に下りてくればよかったのに。）",
+  "pt_BR": "Para economizar corrente, a partir de hoje à noite serão desligados, nesta ordem:\n\n1. Os postes de luz\n2. A lavanderia\n3. O salão de dança\n4. As casas\n\nA sede não está nesta lista.\n\nPede-se ao turno da noite que traga sua própria luz.\n\n(Embaixo, a lápis: Trouxemos. Ficou muito bonito. Vocês deviam ter descido para ver.)",
+  "zh_CN": "为节约用电，从今晚起按以下顺序停电：\n\n1. 路灯\n2. 洗衣房\n3. 舞厅\n4. 住房\n\n总部不在此列。\n\n请夜班人员自带照明。\n\n（下面用铅笔写着：我们带了。非常漂亮。你们真该下来看看。）"
+ },
+ "S A T U R D A Y": {
+  "de": "S A M S T A G",
+  "es": "S Á B A D O",
+  "fr": "S A M E D I",
+  "ja": "土 曜 日",
+  "pt_BR": "S Á B A D O",
+  "zh_CN": "星 期 六"
+ },
+ "Dancing at the Furnace Row hall": {
+  "de": "Tanz im Saal der Ofengasse",
+  "es": "Baile en el salón de la Calle de los Hornos",
+  "fr": "Bal au dancing de la Rue des Fourneaux",
+  "ja": "炉の通りホールのダンスの夕べ",
+  "pt_BR": "Baile no salão da Rua dos Fornos",
+  "zh_CN": "熔炉街舞厅舞会"
+ },
+ "Doors at seven. The band is the day shift. The night shift may come in its boots.\n\nLadies, gentlemen and anyone else: one coin. Children: one song.\n\nIf the lights go out, keep hold of whoever you are dancing with and wait. The band knows the tune in the dark.": {
+  "de": "Einlass um sieben. Es spielt die Tagschicht. Die Nachtschicht darf in Stiefeln kommen.\n\nDamen, Herren und alle anderen: eine Münze. Kinder: ein Lied.\n\nWenn das Licht ausgeht, haltet fest, mit wem ihr gerade tanzt, und wartet. Die Kapelle kann das Stück auch im Dunkeln.",
+  "es": "Puertas a las siete. Toca el turno de día. El turno de noche puede venir con las botas puestas.\n\nDamas, caballeros y quien sea: una moneda. Niños: una canción.\n\nSi se va la luz, no sueltes a tu pareja de baile y espera. La banda se sabe la pieza a oscuras.",
+  "fr": "Ouverture à sept heures. L'orchestre, c'est l'équipe de jour. L'équipe de nuit peut venir en bottes.\n\nDames, messieurs et tous les autres : une pièce. Enfants : une chanson.\n\nSi la lumière s'éteint, ne lâchez pas la personne avec qui vous dansez, et attendez. L'orchestre connaît l'air dans le noir.",
+  "ja": "開場は七時。演奏は日勤のみんな。夜勤の人は作業靴のままでどうぞ。\n\n紳士も淑女も、そのほかの方も：硬貨一枚。子ども：歌を一曲。\n\n明かりが消えたら、踊っている相手の手をはなさずに待つこと。楽団は暗やみでも演奏できます。",
+  "pt_BR": "Portas às sete. A banda é o turno do dia. O turno da noite pode vir de botas.\n\nDamas, cavalheiros e quem mais vier: uma moeda. Crianças: uma canção.\n\nSe as luzes se apagarem, segure firme quem estiver dançando com você e espere. A banda sabe a música no escuro.",
+  "zh_CN": "七点开门。乐队是白班的人。夜班的人可以穿着靴子来。\n\n女士、先生和其他各位：一枚硬币。孩子：一首歌。\n\n要是灯灭了，就拉住你的舞伴等一等。乐队摸黑也会奏这支曲子。"
+ }
+}

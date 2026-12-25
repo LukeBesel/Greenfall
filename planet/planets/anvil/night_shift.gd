@@ -27,7 +27,6 @@ const RailLand := preload("res://planet/planets/anvil/rail_land.gd")
 const PATH: String = "res://planet/planets/anvil/night.json"
 const STATE: String = "anvil_night"
 const FIRST: String = "anvil_night_fuses"
-const LAST: String = "anvil_night_on"
 const PARTS: Array = [["fuses", "anvil_night_ready", 3], ["line1", "anvil_night_hung1", 3], ["street", "anvil_night_lit1", 3],
 	["line2", "anvil_night_hung2", 5], ["share", "anvil_night_lit2", 5], ["line3", "anvil_night_hung3", 5], ["on", "anvil_night_on", 1]]
 const LINES: Array[String] = ["line1", "line2", "line3", "line4"]
@@ -160,9 +159,9 @@ func _n(key: String) -> int:
 	return int(GameState.stats.get(key, 0))
 
 
+## By what is done, not by the card: a save that was past this chapter before it joined the route
+## ("joined" in route.json) finds it dark, and may play it whenever he likes.
 func part() -> String:
-	if int(trail.call("steps_until", LAST)) < 0:
-		return ""
 	for p: Array in PARTS:
 		if _n(str(p[1])) < int(p[2]):
 			return str(p[0])
@@ -1356,7 +1355,7 @@ static func _pointer() -> Node3D:
 
 # --- WREN ----------------------------------------------------------------------------------------------------
 
-## A line of hers, once in a game.
+## A line of his, once in a game.
 func _say(id: String) -> void:
 	if done("say:" + id):
 		return
@@ -1524,6 +1523,56 @@ func _far_window() -> Node3D:
 
 
 # --- The ground stays free ------------------------------------------------------------------------------------------
+
+## Asked by hooks.gd before anything is put round the bases, long before this chapter is laid out. ctx["free"]:
+## where the land between the bases (AnvilOutskirtsField) puts nothing. The junk keep-out gets the hut, the
+## drums, the fuses, the pylons and the way to each from the hut, so the ball run (ball_run.gd, 74 to 90 m
+## out) and the outposts look for other ground.
+static func hold_ground(ctx: Dictionary) -> void:
+	var c: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	var hubs: Array = ctx.get("hubs", [])
+	var terrain: SphereTerrain = ctx.get("terrain")
+	if terrain == null or hubs.size() <= int(c["site"]):
+		return
+	var f: Transform3D = _base_frame(terrain, hubs[int(c["site"])])
+	var free: Array = ctx.get("free", [])
+	for r: Dictionary in c["free"]:
+		free.append([_level(terrain, f, _v(r["at"]), float(r["yaw"])), _v(r["size"]) * 0.5])
+	ctx["free"] = free
+	var keep: YardKeepOut = ctx.get("keep_out")
+	if keep != null:
+		keep.add_world("night:first", _things_of(c, terrain, f), true)
+
+
+## [frame, rectangle] of what stands near the base.
+static func _things_of(c: Dictionary, terrain: SphereTerrain, f: Transform3D) -> Array:
+	var hut_at: Vector2 = _v(c["hut"]["at"])
+	var out: Array = [[_level(terrain, f, hut_at, float(c["hut"]["yaw"])), Rect2(-3.2, -2.7, 6.4, 5.4)]]
+	var ways: Array = [[hut_at * 0.62, hut_at]]
+	var spots: Array = [_v(c["notice"])]
+	for it: Dictionary in c["fuses"]:
+		spots.append(_v(it["at"]))
+		ways.append([hut_at, _v(it["at"])])
+	for id: String in c["lines"]:
+		var line: Dictionary = c["lines"][id]
+		spots.append(_v(line["drum"]))
+		if id != "line4":  # that one stands at the dance hall
+			ways.append([hut_at, _v(line["drum"])])
+		for p: String in line["pylons"]:
+			spots.append(_v(line["pylons"][p]))
+	for at: Vector2 in spots:
+		out.append([_level(terrain, f, at, 0.0), Rect2(-1.2, -1.2, 2.4, 2.4)])
+	for w: Array in ways:
+		var d: Vector2 = w[1] - w[0]
+		out.append([_level(terrain, f, (w[0] + w[1]) * 0.5, _yaw_to(d)), Rect2(-1.5, -d.length() * 0.5, 3.0, d.length())])
+	return out
+
+
+## Upright on the ground at p of the base's frame f, its -Z towards yaw.
+static func _level(terrain: SphereTerrain, f: Transform3D, p: Vector2, yaw: float) -> Transform3D:
+	var d: Vector3 = (f * Vector3(p.x, 0.0, p.y)).normalized()
+	return Transform3D((Basis(Quaternion(f.basis.y, d)) * f.basis * Basis(Vector3.UP, deg_to_rad(yaw))).orthonormalized(), terrain.ground(d))
+
 
 ## Every way the cable can take, the streets, and the way here from the base.
 func _bar_ground() -> void:
