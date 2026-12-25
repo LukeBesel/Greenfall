@@ -65,6 +65,9 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | none | `team/playtest-menus-again`: headings over found papers and the pets' coats in the player's language |
 | 415 | small discoveries and roadside figures in their true colours, a potato that looks like one |
 | 416 | Juno's window opens again with an older save |
+| (here) | Ochre after its last base: the dry gardens, the wind organ and the sun mirrors between the lamp roads, and a step to the late works' drawings. Goals on Ochre and Tidewell pay what fits the wallet of their hour |
+| (here) | small hitches while walking: where a bird sits on 237 meshes comes with the game (`data/bird_seats.json`, `tools/bird_seats.py`), and the new city's lamps keep their places readable without the graphics card |
+| (here) | Anvil's and Rime's films at 100%: their set is drawn unseen, a little at a time, from 97% clean on (`systems/finish_ahead.gd`) |
 | (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
 | (here) | animals search for a way less often (young ones without a way to their mother, sleeping birds, dry ground); in a chase the caught one gets a head start |
 | (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |

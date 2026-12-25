@@ -32,12 +32,14 @@ func _process(_delta: float) -> void:
 func _ready() -> void:
 	var id: String = DevHooks.get_s("film", "anvil")
 	PlanetCfg.use_planet(id)
+	add_child(Camera3D.new())  # the game's own view goes on beside the rehearsal
 	for i: int in 30:
 		await get_tree().process_frame
 	if DevHooks.has("no-rehearsal"):
 		PlanetHooks.scripts[id] = null
 	await _part("before the film", func() -> void: await ShaderPreheat._make_film(id))
 	PlanetHooks.scripts.erase(id)
+	get_viewport().disable_3d = true  # as the film does
 	var show: Node = PlanetHooks.run(id, "rehearsal", self, {"planet": id})
 	await _part("the set built", func() -> void:
 		while show.call("raise_piece"):

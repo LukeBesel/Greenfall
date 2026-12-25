@@ -8,6 +8,7 @@ const FILM := preload("res://planet/planets/rime/rime_finish.gd")
 var _film: Node3D  # never in the tree: no pool is laid, no key is taken
 var _set: SubViewportContainer
 var _layer: CanvasLayer
+var _veil: ColorRect
 
 
 func _ready() -> void:
@@ -19,35 +20,40 @@ func _ready() -> void:
 	frame.size = SIZE
 	_layer.add_child(frame)
 	_film = FILM.new()
-	_film._cfg = FILM.config()
+	_film.set("_cfg", FILM.config())
 	_set = FILM.SET_SCRIPT.new()
-	_set.cfg = _film._cfg
-	_set.rehearsal = true
+	_set.set("cfg", _film.get("_cfg"))
+	_set.set("rehearsal", true)
 	frame.add_child(_set)
-	_film._set = _set
-	_film._veil = ColorRect.new()
+	_film.set("_set", _set)
+	_veil = ColorRect.new()
+	_film.set("_veil", _veil)
 
 
 func _exit_tree() -> void:
 	if is_instance_valid(_film):
-		_film._veil.free()
+		_veil.free()
 		_film.free()
 
 
 ## The set builds itself, a piece a frame.
 func raise_piece() -> bool:
-	return not _set.built
+	return not bool(_set.get("built"))
 
 
 func views() -> Array:
-	return [_set._mirror, _set.vp]
+	return [_set.get("_mirror"), _set.get("vp")]
 
 
 func shots() -> int:
-	return (_film._cfg.get("shots", []) as Array).size()
+	return _shots().size()
+
+
+func _shots() -> Array:
+	return (_film.get("_cfg") as Dictionary).get("shots", [])
 
 
 func show_shot(i: int) -> void:
-	var sh: Dictionary = _film._cfg["shots"][i]
-	_film._t = _film._start_of(sh) + float(sh["dur"]) * 0.8
-	_film._frame(0.0)
+	var sh: Dictionary = _shots()[i]
+	_film.set("_t", float(_film.call("_start_of", sh)) + float(sh["dur"]) * 0.8)
+	_film.call("_frame", 0.0)
