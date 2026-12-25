@@ -7,14 +7,14 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 |---|---|---|---|
 | 0 | hand-ce28 | 30 minutes by hand on `ce28a6d89` | done: PASS |
 | Second | hand-update | Windows build of the newest `team/update-one` (`b1e8dd474`), saving, Gantry, frame rate, flight, 30 minutes by hand | `b1e8dd474`: PASS by hand. `2c7914e1d`: built, starts in 63 s, about three minutes played without a fault, then replaced. `40a4e7d58`: built and unpacked, its first start is running; scripted tests next, by hand as soon as the screen is unlocked |
-| A1 | clean-marks | Something new at each "Clean N%" step, the shared part | reviewed and repaired (`6b540f225`), its last test run is asked for |
+| A1 | clean-marks | Something new at each "Clean N%" step, the shared part | reviewed and repaired, up to date (`62c07dfcb`), waits for its tests |
 | A2 | marks-ochre | Ochre: 21 clean marks | running |
 | A3 | roads-ochre | Ochre: surprises along the lamp roads, machine reactions | running |
 | B1 | marks-tidewell | Tidewell: something new at each "Clean N%" step | running |
 | B2 | marks-rime | Rime: something new at each "Clean N%" step | running |
 | B3 | marks-anvil | Anvil: something new at each "Clean N%" step | running |
 | A4 | ochre-finds | Ochre: 24 odd finds in the trash | merged by the lead |
-| A5 | base-wake | Waking a base, the shared part | in review, waits for its tests |
+| A5 | base-wake | Waking a base, the shared part | first tests failed at six bases; being repaired |
 | A10 | tidewell-chess | Tidewell: chess by bottle post, the switch for surprises | merged by the lead |
 | A12 | favours-tidewell | Tidewell: eight favours after the story | running |
 | A13 | drift-tidewell | Tidewell: things that drift past, and odd catches | running |

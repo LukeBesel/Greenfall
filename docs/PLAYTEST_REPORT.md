@@ -42,6 +42,10 @@ Seen while playing, for you to decide:
 
 **`40a4e7d58` in an exported Windows build: built, unpacked the same byte for byte, started without a script error.** That start took 135.7 s with one picture of 48.1 s, but 45 helpers worked beside it, so this says nothing about speed. The scripted tests of part "Second" run since 15:21; no result yet. By hand (30 minutes on Low, check 6, Town Dash, a storm on Ochre, the Borehole's map, bases on Ochre going up) as soon as the screen is unlocked. It has been locked since at least 14:32.
 
+**Your new target `bbb6f229f` is seen (15:39).** The scripted tests of `40a4e7d58` were already going (since 15:21), so by your rule they are finished first; `bbb6f229f`, or whatever this list names then, is built right after them. The first of them (saving, part a) stopped at our own limit of 120 s, because about 50 helpers left only 493 MB of memory; that was not the game. Limits are longer now, it runs again.
+
+**First results of the shared test runs, on `985cdf24c` (still going):** `base-wake` is not ready: in the test nothing wakes at North Quay, Thaw Springs, Derrick Nine, Lantern Lake, Coilworks and Tallstack, and one thing of Ochre is missing after a load. `test_far_yard`, `test_a_paid_sled_post_stays_when_a_later_level_leaves_no_room` fails too; whether `team/update-one` has that fault itself is being checked.
+
 **The charger:** plugged in, 48 %, charging on and off since 14:40; the battery holds its level for now. Below 12 % nothing heavy starts here.
 
 **For Lucas, before a release** (from `team/playtest-asset-sources` `0371e9804`, every one of the game's 1,827 files now has a line in `docs/ASSET_SOURCES.md`): seven Suno songs are for personal use only (known). New: Rime's `wind.ogg` and `tread.ogg` (Freesound 117136 and 842553) have no known maker or licence; somebody must read both pages.
