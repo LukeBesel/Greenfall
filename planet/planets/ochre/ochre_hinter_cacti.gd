@@ -267,12 +267,12 @@ static func blooms(kind: String) -> Array:
 	var out: Array = []
 	match kind:
 		TALL:
-			_crown(out, Vector3(0.06, 3.14, 0.02), 0.1, 5, 1.0, CREAM)
+			_crown(out, Vector3(0.06, 3.14, 0.02), 0.12, 5, 2.1, CREAM)
 			for right: bool in [true, false]:
 				var a: PackedVector3Array = _arm(right)[0]
-				_crown(out, a[5], 0.07, 3, 0.9, CREAM)
+				_crown(out, a[5], 0.085, 3, 1.8, CREAM)
 			for o: Vector3 in BARRELS:
-				_crown(out, Vector3(o.x, o.y * 1.68, o.z), o.y * 0.42, 5, 0.62, CORAL)
+				_crown(out, Vector3(o.x, o.y * 1.68, o.z), o.y * 0.42, 5, 1.25, CORAL)
 		PEAR:
 			var i: int = 0
 			for p: Array in pads():
@@ -280,7 +280,7 @@ static func blooms(kind: String) -> Array:
 					for a: float in ([0.0] if i % 2 == 0 else [-0.32, 0.36]):
 						var at: Vector3 = _rim(p, a)
 						var out_: Vector3 = (at - (p[0] as Transform3D) * Vector3(0, float(p[2]) * 0.5, 0)).normalized()
-						out.append([_scaled(KitMesh.look_y(at - out_ * 0.006, out_), 0.95 - 0.06 * (i % 4)), YELLOW if i % 3 > 0 else APRICOT])
+						out.append([_scaled(KitMesh.look_y(at - out_ * 0.006, out_), 1.8 - 0.1 * (i % 4)), YELLOW if i % 3 > 0 else APRICOT])
 				i += 1
 	_blooms[kind] = out
 	return out
