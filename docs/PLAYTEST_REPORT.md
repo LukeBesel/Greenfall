@@ -1,8 +1,21 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 17:50: PASS for `ce28a6d89` on Windows.** 33 minutes by hand on Low, a new player's game: new game, saved, quit, closed, started again and continued three times, nothing lost, no crash, no error line, never stuck. The save at Gantry Works loads (10 of 10), saving works by script, the way out reaches the title. Next: the newest `team/update-one` (`f7eff10b7`) is being built, then its saving, then 30 minutes by hand. `8d898c5f0` stays FAIL: it crashed on the Gantry save in 3 of 6 loads.
+**Newest, 24 December 17:50: PASS for `ce28a6d89` on Windows.** 33 minutes by hand on Low, a new player's game: new game, saved, quit, closed, started again and continued three times, nothing lost, no crash, no error line, never stuck. The save at Gantry Works loads (10 of 10), saving works by script, the way out reaches the title. `8d898c5f0` stays FAIL: it crashed on the Gantry save in 3 of 6 loads.
 
-**A big team started at 17:07 (Lucas's order):** 28 helpers, each with its own branch `team/playtest-<name>` from the newest `team/update-one`. Who does what is in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md). Their pull request texts are in `docs/playtest/pr_<name>.md` on each branch: this laptop has no GitHub sign-in for opening pull requests, so please open them from there. Nothing of them is finished yet.
+**The newest `team/update-one`, `f7eff10b7`, on Windows: NO VERDICT YET (24 December, 20:05).** It is built, starts and loads. By script, exported build, Low, charger in:
+
+| What | Result |
+|---|---|
+| A save made by `ce28a6d89` opened in the update | everything there: 2 robots, 3 upgrades, 3,235 Parts, 61,273 cubes; the game keeps a copy of the old save first. Opened a second time: fine |
+| Closing and forced ending at 12 moments (loading, workbench, bale in hand, sled, robot being built, just after buying, Alt+F4, ended like in Task Manager, rocket flight twice, opening film) | 12 of 12 load again. A normal close loses nothing. A forced end loses 3 to 7 seconds of play, 42 seconds in one case, and what was bought in that time |
+| Windows shuts down with the game open | loads again, but **closing wrote no save**: the last one was 42 seconds old, the last upgrade was gone |
+| Ended in the middle of saving, 20 times | 20 of 20 start with one of the two whole saves |
+| Damaged saves (files cut, emptied, missing) | **not tested**: the update refused my test's own first save. Is that the test or the game? Being looked at |
+| Ten quits in a row, two windows, a bale before the first save, cut saves by the new table | **not tested**: my test stopped the game because the laptop had only 344 MB of memory left. They run again |
+
+Still to come: Gantry Works three times, the flight to Tidewell, frame rate, 30 minutes by hand. The start check needed 127 s to load, with 41 helpers at work beside it: not a fair number, it is measured again.
+
+**A big team started at 17:07 (Lucas's order):** 41 helpers now, each with its own branch `team/playtest-<name>` from the newest `team/update-one`. Who does what is in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md). Their pull request texts are in `docs/playtest/pr_<name>.md` on each branch: this laptop has no GitHub sign-in for opening pull requests, so please open them from there. Nothing of them is finished yet.
 
 **Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. A fourth came at 14:55: `team/playtest-small-screen`. A fifth at 15:49: `team/playtest-first-cut` (a new game whose very first save was cut off starts again with CONTINUE; 4 of its 6 tests fail without it. One still fails on this laptop only because of the texture warnings it always shows here: please run it once on your computer). It merges with `5729f44c0` without a conflict. The first four start at f71a4071d. **Leave `two-hints` out:** `5729f44c0` repairs the same fault in a better way (PR 396). The other twelve pushed repairs merge with `5729f44c0` without a conflict (checked on 24 December, 15:51). Only if you want `two-hints` anyway: it and your `team/robot-lamp` each add a test at the same place in `tests/test_guide_clarity.gd`; keep both. All other pairs of our repairs and your seven newest branches merge without a conflict.
 
