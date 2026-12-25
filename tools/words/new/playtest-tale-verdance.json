@@ -127,14 +127,6 @@
   "pt_BR": "Uma faixa pintada à mão, perto do antigo campo de pouso. Os robôs da equipe de solo a repintavam toda primavera, até a bateria acabar. A ortografia foi melhorando.",
   "zh_CN": "旧着陆场旁的手绘横幅。地勤的机器人每年春天都重画一遍，直到电池耗尽。错别字也越来越少了。"
  },
- "[Under the note from Day 30, a new line in bright ink:]\n\nKept them warm. They're fine. They're more than fine.\n\n— LM-1 (and WREN, who wants it known he helped)": {
-  "de": "[Unter dem Zettel von Tag 30 eine neue Zeile in leuchtender Tinte:]\n\nWarm gehalten. Es geht ihnen gut. Mehr als gut.\n\n— LM-1 (und WREN, der betonen möchte, dass er geholfen hat)",
-  "es": "[Bajo la nota del día 30, una línea nueva con tinta brillante:]\n\nLos mantuvimos calientes. Están bien. Más que bien.\n\n— LM-1 (y WREN, que quiere que conste que ayudó)",
-  "fr": "[Sous le mot du jour 30, une nouvelle ligne à l'encre vive :]\n\nGardés au chaud. Ils vont bien. Plus que bien.\n\n— LM-1 (et WREN, qui tient à préciser qu'il a aidé)",
-  "ja": "［30日目のメモの下に、明るいインクで新しい1行：］\n\n温めておいたよ。元気だよ。元気すぎるくらい。\n\n— LM-1（と、手伝ったことを知っておいてほしい WREN）",
-  "pt_BR": "[Embaixo do bilhete do dia 30, uma linha nova em tinta brilhante:]\n\nMantivemos aquecidas. Estão bem. Mais do que bem.\n\n— LM-1 (e WREN, que faz questão de dizer que ajudou)",
-  "zh_CN": "［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n\n一直让它们暖着。它们很好。好得不得了。\n\n— LM-1（还有 WREN，他希望大家知道他帮了忙）"
- },
  "White cranes circle high over the old landing field on slow wingbeats. Nobody knows where they waited all this time. This is the first place they came back to.": {
   "de": "Weiße Kraniche kreisen mit langsamen Flügelschlägen hoch über dem alten Landefeld. Niemand weiß, wo sie die ganze Zeit gewartet haben. Hierher sind sie zuerst zurückgekommen.",
   "es": "Grullas blancas giran muy alto sobre el antiguo campo de aterrizaje con aleteos lentos. Nadie sabe dónde esperaron todo este tiempo. Este es el primer lugar al que volvieron.",
@@ -170,18 +162,18 @@
  "There's your first garden, Lumi. One Settler only asked to see grass again. I have ticked it off.": {
   "de": "Da ist dein erster Garten, Lumi. Ein Siedler wollte nur wieder Gras sehen. Das habe ich abgehakt.",
   "es": "Ahí está tu primer jardín, Lumi. Un Colono solo pidió volver a ver hierba. Ya lo he tachado de la lista.",
-  "fr": "Voilà ton premier jardin, Lumi. Un Colon voulait seulement revoir de l'herbe. Je l'ai coché.",
+  "fr": "Voilà ton premier jardin, Lumi. Un Colon voulait seulement revoir de l'herbe. C'est coché.",
   "ja": "Lumi、きみが初めて作った庭だ。「また草が見たい」とだけ書いた入植者がいてね。印をつけておいたよ。",
   "pt_BR": "Ali está seu primeiro jardim, Lumi. Um Colono só pediu para ver grama de novo. Já risquei da lista.",
   "zh_CN": "Lumi，那是你的第一座花园。有位定居者只想再看看青草。我已经打上勾了。"
  },
  "Four bases are awake, and the rocket has a star chart.": {
   "de": "Vier Basen sind wach, und die Rakete hat eine Sternenkarte.",
-  "es": "Cuatro bases han despertado, y el cohete tiene una carta estelar.",
+  "es": "Hay cuatro bases despiertas, y el cohete tiene una carta estelar.",
   "fr": "Quatre bases sont réveillées, et la fusée a une carte des étoiles.",
   "ja": "4つの基地が目を覚まし、ロケットには星図がある。",
-  "pt_BR": "Quatro bases acordaram, e o foguete tem um mapa estelar.",
-  "zh_CN": "四座基地醒了，火箭也有了星图。"
+  "pt_BR": "Quatro bases estão acordadas, e o foguete tem um mapa estelar.",
+  "zh_CN": "四座基地都醒了，火箭也有了星图。"
  },
  "The Settlers told me what to show them first. The Big Wheel won.": {
   "de": "Die Siedler haben mir gesagt, was sie zuerst sehen wollen. Das Riesenrad hat gewonnen.",
@@ -235,32 +227,32 @@
   "de": "Eine Karte. „Zuerst sehen: den See, mit Fischen drin.“",
   "es": "Una tarjeta. «Ver primero: el lago, con peces».",
   "fr": "Une carte. « À voir en premier : le lac, avec des poissons. »",
-  "ja": "カードだ。「最初に見たい：魚のいる湖」",
+  "ja": "カードだ。「最初に見たいもの：魚のいる湖」",
   "pt_BR": "Um cartão. \"Ver primeiro: o lago, com peixes.\"",
   "zh_CN": "一张卡片。“先看：有鱼的湖。”"
  },
- "There's a sofa in the lake.": {
-  "de": "Im See liegt ein Sofa.",
-  "es": "En el lago hay un sofá.",
-  "fr": "Il y a un canapé dans le lac.",
-  "ja": "湖にはソファがあるよ。",
-  "pt_BR": "Tem um sofá no lago.",
-  "zh_CN": "湖里有张沙发。"
+ "There's a tyre in the lake.": {
+  "de": "Im See liegt ein Reifen.",
+  "es": "En el lago hay un neumático.",
+  "fr": "Il y a un pneu dans le lac.",
+  "ja": "湖にはタイヤがあるよ。",
+  "pt_BR": "Tem um pneu no lago.",
+  "zh_CN": "湖里有个轮胎。"
  },
- "Then the sofa goes first.": {
-  "de": "Dann kommt zuerst das Sofa raus.",
-  "es": "Pues primero sacamos el sofá.",
-  "fr": "Alors on sort d'abord le canapé.",
-  "ja": "じゃあ、まずソファだ。",
-  "pt_BR": "Então o sofá sai primeiro.",
-  "zh_CN": "那先把沙发弄走。"
+ "Then the tyre goes first.": {
+  "de": "Dann kommt zuerst der Reifen raus.",
+  "es": "Pues primero sacamos el neumático.",
+  "fr": "Alors on sort d'abord le pneu.",
+  "ja": "じゃあ、まずタイヤだ。",
+  "pt_BR": "Então o pneu sai primeiro.",
+  "zh_CN": "那先把轮胎弄走。"
  },
  "A card in crayon. 'See first: my robot, Helper.'": {
-  "de": "Eine Karte in Wachsmalstift. „Zuerst sehen: meinen Roboter Helfer.“",
-  "es": "Una tarjeta a cera. «Ver primero: mi robot, Ayudante».",
+  "de": "Eine Karte, mit Wachsmalstift geschrieben. „Zuerst sehen: meinen Roboter Helfer.“",
+  "es": "Una tarjeta escrita con ceras. «Ver primero: mi robot, Ayudante».",
   "fr": "Une carte au crayon de cire. « À voir en premier : mon robot, Aidant. »",
-  "ja": "クレヨンのカード。「最初に見たい：わたしのロボット、ヘルパー」",
-  "pt_BR": "Um cartão em giz de cera. \"Ver primeiro: meu robô, Ajudante.\"",
+  "ja": "クレヨンのカード。「最初に見たいもの：わたしのロボット、ヘルパー」",
+  "pt_BR": "Um cartão escrito com giz de cera. \"Ver primeiro: meu robô, Ajudante.\"",
   "zh_CN": "一张蜡笔写的卡片。“先看：我的机器人小帮手。”"
  },
  "Do we know a Helper?": {
@@ -283,7 +275,7 @@
   "de": "Eine Karte: „Zuerst sehen: das Riesenrad, mit Licht.“",
   "es": "Una tarjeta: «Ver primero: la Noria, con las luces encendidas».",
   "fr": "Une carte : « À voir en premier : la Grande roue, tout allumée. »",
-  "ja": "カードだよ。「最初に見たい：明かりのついた観覧車」だって。",
+  "ja": "カードだよ。「最初に見たいもの：明かりのついた観覧車」だって。",
   "pt_BR": "Um cartão: \"Ver primeiro: a Roda-gigante, com as luzes acesas.\"",
   "zh_CN": "一张卡片：“先看：亮着灯的摩天轮。”"
  },
@@ -307,7 +299,7 @@
   "de": "Eine Karte: „Zuerst sehen: nichts vor zehn Uhr.“",
   "es": "Una tarjeta: «Ver primero: nada antes de las diez».",
   "fr": "Une carte : « À voir en premier : rien avant dix heures. »",
-  "ja": "カードだよ。「最初に見たい：10時までは何も見たくない」だって。",
+  "ja": "カードだよ。「最初に見たいもの：10時までは、なし」だって。",
   "pt_BR": "Um cartão: \"Ver primeiro: nada antes das dez.\"",
   "zh_CN": "一张卡片：“先看：十点以前什么都别让我看。”"
  },
@@ -319,14 +311,6 @@
   "pt_BR": "Gostei deste.",
   "zh_CN": "我喜欢这张。"
  },
- "Walk against it and it slides. Press {interact} beside it to bring it back to the middle of the path.": {
-  "de": "Lauf dagegen, dann rutscht es. Drück daneben {interact}, um es zurück in die Mitte des Weges zu holen.",
-  "es": "Camina contra él y se desliza. Pulsa {interact} a su lado para devolverlo al centro del camino.",
-  "fr": "Avance contre elle et elle glisse. Appuie sur {interact} à côté pour la ramener au milieu du chemin.",
-  "ja": "歩いて押すと滑る。そばで{interact}を押すと、道の真ん中に戻る。",
-  "pt_BR": "Ande contra ele e ele desliza. Aperte {interact} ao lado para trazê-lo de volta ao meio do caminho.",
-  "zh_CN": "走过去顶着它，它就会滑动。在旁边按 {interact} 可以把它移回路中间。"
- },
  "The pipe pieces point the wrong way. Each press of {interact} turns one a quarter. The marker shows where the water goes wrong.": {
   "de": "Die Rohrstücke zeigen in die falsche Richtung. Jeder Druck auf {interact} dreht eines um ein Viertel. Die Markierung zeigt, wo das Wasser falsch läuft.",
   "es": "Los tramos de tubería apuntan mal. Cada pulsación de {interact} gira uno un cuarto de vuelta. El marcador muestra dónde se desvía el agua.",
@@ -334,29 +318,5 @@
   "ja": "パイプの向きがばらばらだ。{interact}を押すたびに4分の1回転する。水がそれる場所は目印でわかる。",
   "pt_BR": "Os pedaços de cano apontam para o lado errado. Cada toque em {interact} gira um deles um quarto de volta. O marcador mostra onde a água se desvia.",
   "zh_CN": "管子的方向不对。每按一次 {interact} 就转四分之一圈。标记会显示水在哪里流错了。"
- },
- "Stand at the pool's edge and press {interact}.": {
-  "de": "Stell dich an den Beckenrand und drück {interact}.",
-  "es": "Ponte en el borde del estanque y pulsa {interact}.",
-  "fr": "Mets-toi au bord du bassin et appuie sur {interact}.",
-  "ja": "池のふちに立って{interact}を押そう。",
-  "pt_BR": "Fique na beira do tanque e aperte {interact}.",
-  "zh_CN": "站到池边，按 {interact}。"
- },
- "Hardly any light comes through. Put it down with {interact}, or bring it: it makes a softer light.": {
-  "de": "Es kommt kaum Licht durch. Leg es mit {interact} ab oder nimm es mit: Es macht ein weicheres Licht.",
-  "es": "Apenas pasa luz. Déjalo con {interact} o llévalo: da una luz más suave.",
-  "fr": "La lumière passe à peine. Pose-le avec {interact}, ou emporte-le : il donne une lumière plus douce.",
-  "ja": "光がほとんど通らない。{interact}で置くか、そのまま運ぼう。やわらかい光になる。",
-  "pt_BR": "Quase não passa luz. Solte com {interact} ou leve assim mesmo: ele dá uma luz mais suave.",
-  "zh_CN": "几乎不透光。按 {interact} 放下，或者带上它：它的光更柔和。"
- },
- "Walk round the crank, or hold {interact}. Let the light rest there. %d of 3 have answered.": {
-  "de": "Geh um die Kurbel herum oder halt {interact}. Lass das Licht dort ruhen. %d von 3 haben geantwortet.",
-  "es": "Camina alrededor de la manivela o mantén {interact}. Deja la luz quieta allí. Han respondido %d de 3.",
-  "fr": "Tourne autour de la manivelle, ou maintiens {interact}. Laisse la lumière s'y poser. %d sur 3 ont répondu.",
-  "ja": "クランクのまわりを歩くか、{interact}を長押し。光をそこで止めよう。応えたのは%d / 3。",
-  "pt_BR": "Ande em volta da manivela ou segure {interact}. Deixe a luz parada ali. %d de 3 responderam.",
-  "zh_CN": "绕着曲柄走，或按住 {interact}。让光停在那里。已有 %d / 3 回应。"
  }
 }

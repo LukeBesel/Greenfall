@@ -1,8 +1,16 @@
 Requested by Lucas
 
-# Verdance: the story read through, 23 lines put right, and one small new thread
+# Verdance: the story read through, 22 lines put right, and one small new thread
 
-Not READY yet: the tests are asked for but have no result yet, and it needs a review.
+Not READY yet: the tests are asked for but have no result yet.
+
+Reviewed by a second helper on 25 December: every changed line read, nothing found that changes the route, a goal, a price or a save. The review merged the newest `team/update-one` and changed:
+
+- The card about the lake said "There's a sofa in the lake." There is no sofa in the game. It says "There's a tyre in the lake." now: old tyres do float there.
+- Smoother German, Spanish, French, Japanese, Portuguese and Chinese in a few of the new lines.
+- Four of the five key sentences and the note with "he" had come into `team/update-one` meanwhile, by other branches. Their words are out of this branch's words file. What this branch still adds there is the fifth sentence (`rime_moss.json`, `turn_why`) and a test that also finds "press of E".
+
+One thing seen and left alone (`story/objectives.gd` is the lead's): a player who bought the base's level 4 before waking base 4 gets the notice "Four bases are awake, and the rocket has a star chart." straight after the notice of the waking itself. They come one after the other, not on top of each other. `complete()` could leave it out while `quiet_until_ms` runs, as `_complete_goal()` does.
 
 ## New: what the Settlers want to see first
 
@@ -34,7 +42,6 @@ Verdance has nine chapters now instead of seven. No goal, price, reward or step 
 | `wren_lines.json` | Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate? | Another world alive. I wrote it in the log: 'Planet restored by {name}.' I read that page twice. | Laughed at Lumi at the end of a whole planet, and called him "itself". |
 | `eggs.json` | Mum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow. | Mum says the cleaning robots are only asleep, and they will come back when there is enough power. I don't know how much enough is but it sounds like a lot. | Left over from the office with its papers that the story no longer has. The memo on the same planet says the power ran low. |
 | `eggs.json` | A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better. | A hand-painted banner by the old landing field. The ground crew's robots painted it fresh every spring until their batteries ran out. The spelling got better. | Said the robots kept painting for all the years. Their batteries ran out, as everywhere else. |
-| `homeward.json` | (and WREN, who wants it known she helped) | (and WREN, who wants it known he helped) | WREN is "he". |
 | `codex.json` | White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly. | White cranes circle high over the old landing field on slow wingbeats. Nobody knows where they waited all this time. This is the first place they came back to. | The ark never came down, so no eggs did either. The birds came back by themselves. |
 | `story_reasons.json` | The more ground is clean, the more the crews can keep clean without you. | Six bases are awake. Now their crews can show what they can do. | Went round in a circle and gave no reason. It comes right after base 6 wakes. |
 | `story_reasons.json (base2_4)` | A strong second base keeps its side of Verdance clean. | With more power, the second base can run a bigger crew. | Word for word the reason of the goal before it. |
@@ -45,22 +52,22 @@ Verdance has nine chapters now instead of seven. No goal, price, reward or step 
 ## Small wrong sentences (job C11)
 
 - **Five sentences named the key "E"** on the card of the parcels between planets: `data/parcels/anvil_ice.json` (`push_why`), `rime_moss.json` (`turn_why`, `free_why`), `tidewell_lens.json` (`cloudy_why`, `turn_why`). That is wrong with a controller or a changed key. They say `{interact}` now, and the card puts the player's own key there: "[E]" on the keyboard, "[A]" on an Xbox controller. No parcel text did this before; other card texts do.
-- **WREN is "he"** in `banter.json` ("He sees everything.") and `codex.json` ("He has read it every morning"). Both are right and stay: WREN is "he" in every language. The note in `homeward.json` and a comment in `tests/test_chapters.gd` said "she" and "her", and are put right here. No text of this branch calls WREN "she" any more.
+- **WREN is "he"**: no text of this branch calls him "she".
 - "Roll 1 km." and "Roll 10 km." were already gone from the game. So were the Ochre lines that say "Dig".
 
 All new words are in `tools/words/new/playtest-tale-verdance.json` in six languages. Until they are merged, the new lines show in English.
 
-The branch `team/playtest-key-names` held a first version of the key repair. It is part of this branch now and needs no pull request.
+The branch `team/playtest-key-names` held a first version of the key repair. It is in `team/update-one` already.
 
 ## Files
 
-`data/parcels/anvil_ice.json`, `data/parcels/rime_moss.json`, `data/parcels/tidewell_lens.json`, new `tests/test_texts_name_no_key.gd`, `data/banter.json`, `data/chapters.json`, `data/codex.json`, `data/eggs.json`, `data/homeward.json`, `data/planets.json` (one description, no numbers), `data/story_arc.json`, `data/story_reasons.json`, `data/wren_lines.json`, `tests/test_chapters.gd` (nine chapters), new `tests/test_tale_verdance.gd`, the words file, this text.
+`data/parcels/rime_moss.json`, `tests/test_texts_name_no_key.gd`, `data/banter.json`, `data/chapters.json`, `data/codex.json`, `data/eggs.json`, `data/planets.json` (one description, no numbers), `data/story_arc.json`, `data/story_reasons.json`, `data/wren_lines.json`, `tests/test_chapters.gd` (nine chapters), new `tests/test_tale_verdance.gd`, the words file, this text.
 
 ## Tested
 
-No game test has run yet. These are asked for and wait in the queue: `test_tale_verdance`, `test_texts_name_no_key`, `test_chapters`, `test_banter`, `test_story_reasons`, `test_story_arc`, `test_late_eggs`, `test_curiosities`, `test_wren`, `test_visions`, `test_find_everything`, `test_ledger_gone`, `test_planet_words`, `test_l10n`, `test_hub_plan`, `test_bughunt_codex_text`, `test_parcel_anvil_ice`, `test_parcel_rime_moss`, `test_parcel_tidewell_lens`, `test_world_parcels`, `test_homeward`.
+No game test has run yet. These are asked for and wait in the queue: `test_tale_verdance`, `test_texts_name_no_key`, `test_chapters`, `test_banter`, `test_story_reasons`, `test_story_arc`, `test_late_eggs`, `test_curiosities`, `test_wren`, `test_visions`, `test_find_everything`, `test_ledger_gone`, `test_planet_words`, `test_l10n`, `test_hub_plan`, `test_bughunt_codex_text`, `test_parcel_anvil_ice`, `test_parcel_rime_moss`, `test_parcel_tidewell_lens`, `test_world_parcels`, `test_homeward`. The review asked for `test_wren_is_he`, `test_route_goals` and `test_story_lines_are_heard` as well.
 
-A script (not the game) checked the words file: all 45 texts have six languages, and every `{name}`, `{interact}` and `%d` is there in each.
+Scripts (not the game) read the data after the merge: none of the 16,228 texts in `data/` names a key by its letter, and every text in the words file is in the game, has six languages and keeps its `{name}`, `{interact}` and `%d`. The Japanese and Chinese lines use no character that the game's own translations do not have yet.
 
 ## UNTESTED
 
@@ -70,7 +77,7 @@ A script (not the game) checked the words file: all 45 texts have six languages,
 
 ## Seen on the way, not changed (other people's files)
 
-- Three notes for writers still call WREN "she": the first lines of `data/signal_tower.json` and `data/research.json` (line 7), and `docs/STORY_ARC.md:29`. No player sees them.
+- Notes for writers that still call WREN "she": the first lines of `data/signal_tower.json` and `data/research.json` (line 7). No player sees them.
 - `story/eggs.gd`: a curiosity found by walking up to it never gets WREN's line, so the lines for the mural, the cairn, the bonsai, the hopscotch, the welcome banner and the tin are never heard.
 - A search found no code that says these pools in `data/wren_lines.json`: `night`, `low_core`, `core_25`, `core_50`, `core_75`, `frontier_*`, `cradle_pad`, `cradle_complete`.
 

@@ -33,7 +33,7 @@
     {"id": "this_way_up", "when": ["juno", "paper"], "beats": [{"juno": "The box says 'this way up'."}, {"lumi": "It's upside down."}, {"juno": "Or we are. The box sounds very sure."}]},
     {"id": "gloves", "when": ["paper"], "beats": [{"lumi": "Gardening gloves! Now I only need a garden. And hands."}]},
     {"id": "card_bed", "when": ["juno", "verdance", "paper"], "react": true, "beats": [{"lumi": "A card. 'What I want to see first: my own bed.'"}, {"juno": "After three hundred years in bed?"}, {"lumi": "They hadn't slept yet when they wrote it."}]},
-    {"id": "card_lake", "when": ["juno", "verdance", "paper"], "react": true, "beats": [{"lumi": "A card. 'See first: the lake, with fish in it.'"}, {"juno": "There's a sofa in the lake."}, {"lumi": "Then the sofa goes first."}]},
+    {"id": "card_lake", "when": ["juno", "verdance", "paper"], "react": true, "beats": [{"lumi": "A card. 'See first: the lake, with fish in it.'"}, {"juno": "There's a tyre in the lake."}, {"lumi": "Then the tyre goes first."}]},
     {"id": "card_helper", "when": ["juno", "verdance", "paper"], "react": true, "beats": [{"lumi": "A card in crayon. 'See first: my robot, Helper.'"}, {"juno": "Do we know a Helper?"}, {"lumi": "Not yet. I'll keep the card."}]},
     {"id": "card_wheel", "when": ["juno", "verdance", "paper"], "react": true, "beats": [{"juno": "A card: 'See first: the Big Wheel, with the lamps on.'"}, {"lumi": "How many cards say that?"}, {"juno": "This is the eleventh."}]},
     {"id": "card_late", "when": ["juno", "verdance", "paper"], "react": true, "beats": [{"juno": "A card: 'See first: nothing before ten o'clock.'"}, {"lumi": "I like this one."}]},
