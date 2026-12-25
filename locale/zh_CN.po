@@ -1751,7 +1751,7 @@ msgstr "%s   把箱子放回车上"
 msgid "%s   plant it here"
 msgstr "%s   种在这里"
 
-#: planet/planets/ochre/ochre_last_haul.gd:629
+#: planet/planets/ochre/ochre_last_haul.gd:632
 msgid "Load 42: delivered."
 msgstr "第 42 车：已送达。"
 
@@ -1815,55 +1815,55 @@ msgstr "%s   打开水龙头"
 msgid "B shift had a glass oven here. Four sands, and any colour you like."
 msgstr "B 班在这里有一座玻璃窑。四种沙子，想要什么颜色都行。"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:620
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:621
 msgid "%s   scoop red iron sand"
 msgstr "%s   铲红色的铁沙"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:621
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:622
 msgid "%s   scoop green copper sand"
 msgstr "%s   铲绿色的铜沙"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:622
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:623
 msgid "%s   scoop blue cobalt sand"
 msgstr "%s   铲蓝色的沙子"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:623
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:624
 msgid "%s   scoop white salt"
 msgstr "%s   铲白色的盐"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:641
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:642
 msgid "%s   melt this bell"
 msgstr "%s   熔掉这个铃铛"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:643
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:644
 msgid "%s   tip the sand in"
 msgstr "%s   把沙子倒进去"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:644
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:645
 msgid "%s   blow a bell"
 msgstr "%s   吹一个铃铛"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:714
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:715
 msgid "%s   hang the bell here"
 msgstr "%s   把铃铛挂在这里"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:714
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:715
 msgid "%s   swap the bells"
 msgstr "%s   换一个铃铛"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:715
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:716
 msgid "%s   ring the bell"
 msgstr "%s   摇响铃铛"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:736
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:737
 msgid "Six glass bells hang in the wind."
 msgstr "六个玻璃铃铛挂在风中。"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:738
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:739
 msgid "What a clear note. Touch it again if you like. I will listen."
 msgstr "多清亮的声音。喜欢的话就再碰一下。我会听着。"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:741
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:742
 msgid "Six bells, all your own colours. You can always blow another and swap it in."
 msgstr "六个铃铛，都是你自己的颜色。你随时可以再吹一个换上去。"
 

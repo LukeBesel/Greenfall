@@ -1751,7 +1751,7 @@ msgstr "%s   箱を積み直す"
 msgid "%s   plant it here"
 msgstr "%s   ここに植える"
 
-#: planet/planets/ochre/ochre_last_haul.gd:629
+#: planet/planets/ochre/ochre_last_haul.gd:632
 msgid "Load 42: delivered."
 msgstr "積み荷42、配達完了。"
 
@@ -1815,55 +1815,55 @@ msgstr "%s   蛇口を開ける"
 msgid "B shift had a glass oven here. Four sands, and any colour you like."
 msgstr "ここにはB班のガラス窯があったんだ。砂は四種類。好きな色が作れるよ。"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:620
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:621
 msgid "%s   scoop red iron sand"
 msgstr "%s   赤い鉄の砂をすくう"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:621
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:622
 msgid "%s   scoop green copper sand"
 msgstr "%s   緑の銅の砂をすくう"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:622
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:623
 msgid "%s   scoop blue cobalt sand"
 msgstr "%s   青いコバルトの砂をすくう"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:623
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:624
 msgid "%s   scoop white salt"
 msgstr "%s   白い塩をすくう"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:641
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:642
 msgid "%s   melt this bell"
 msgstr "%s   この鐘を溶かす"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:643
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:644
 msgid "%s   tip the sand in"
 msgstr "%s   砂を入れる"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:644
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:645
 msgid "%s   blow a bell"
 msgstr "%s   鐘を吹いて作る"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:714
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:715
 msgid "%s   hang the bell here"
 msgstr "%s   ここに鐘をつるす"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:714
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:715
 msgid "%s   swap the bells"
 msgstr "%s   鐘を取りかえる"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:715
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:716
 msgid "%s   ring the bell"
 msgstr "%s   鐘を鳴らす"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:736
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:737
 msgid "Six glass bells hang in the wind."
 msgstr "六つのガラスの鐘が、風にゆれている。"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:738
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:739
 msgid "What a clear note. Touch it again if you like. I will listen."
 msgstr "すんだ音だね。よかったら、もう一度さわってみて。聞いているよ。"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:741
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:742
 msgid "Six bells, all your own colours. You can always blow another and swap it in."
 msgstr "六つの鐘、ぜんぶきみの色だね。いつでも新しく作って、取りかえられるよ。"
 

@@ -211,6 +211,16 @@ func test_a_grown_bell_reaches_his_hands_by_itself() -> void:
 	assert_not_null(m._hand)
 
 
+func test_the_tray_is_hidden_with_him_aboard_the_rocket() -> void:
+	m._scoop(1)
+	lumi.visible = false
+	m._physics_process(0.0)
+	assert_false(m._hand.visible, "it does not hang over the empty pad")
+	lumi.visible = true
+	m._physics_process(0.0)
+	assert_true(m._hand.visible)
+
+
 func test_the_notes_are_one_pentatonic_scale() -> void:
 	for n: int in B.NOTES:
 		assert_has([0, 2, 4, 7, 9], n % 12)

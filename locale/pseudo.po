@@ -1748,7 +1748,7 @@ msgstr "[%s   þûţ ţĥé çŕàţé bàçķ ~~~~~]"
 msgid "%s   plant it here"
 msgstr "[%s   þļàñţ îţ ĥéŕé ~~~]"
 
-#: planet/planets/ochre/ochre_last_haul.gd:629
+#: planet/planets/ochre/ochre_last_haul.gd:632
 msgid "Load 42: delivered."
 msgstr "[Ļôàð 42: ðéļîvéŕéð. ~~~~]"
 
@@ -1812,55 +1812,55 @@ msgstr "[%s   ôþéñ ţĥé ţàþ ~~~]"
 msgid "B shift had a glass oven here. Four sands, and any colour you like."
 msgstr "[B šĥîƒţ ĥàð à ĝļàšš ôvéñ ĥéŕé. Fôûŕ šàñðš, àñð àñý çôļôûŕ ýôû ļîķé. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:620
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:621
 msgid "%s   scoop red iron sand"
 msgstr "[%s   šçôôþ ŕéð îŕôñ šàñð ~~~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:621
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:622
 msgid "%s   scoop green copper sand"
 msgstr "[%s   šçôôþ ĝŕééñ çôþþéŕ šàñð ~~~~~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:622
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:623
 msgid "%s   scoop blue cobalt sand"
 msgstr "[%s   šçôôþ bļûé çôbàļţ šàñð ~~~~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:623
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:624
 msgid "%s   scoop white salt"
 msgstr "[%s   šçôôþ ŵĥîţé šàļţ ~~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:641
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:642
 msgid "%s   melt this bell"
 msgstr "[%s   méļţ ţĥîš béļļ ~~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:643
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:644
 msgid "%s   tip the sand in"
 msgstr "[%s   ţîþ ţĥé šàñð îñ ~~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:644
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:645
 msgid "%s   blow a bell"
 msgstr "[%s   bļôŵ à béļļ ~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:714
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:715
 msgid "%s   hang the bell here"
 msgstr "[%s   ĥàñĝ ţĥé béļļ ĥéŕé ~~~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:714
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:715
 msgid "%s   swap the bells"
 msgstr "[%s   šŵàþ ţĥé béļļš ~~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:715
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:716
 msgid "%s   ring the bell"
 msgstr "[%s   ŕîñĝ ţĥé béļļ ~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:736
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:737
 msgid "Six glass bells hang in the wind."
 msgstr "[Šîx ĝļàšš béļļš ĥàñĝ îñ ţĥé ŵîñð. ~~~~~~~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:738
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:739
 msgid "What a clear note. Touch it again if you like. I will listen."
 msgstr "[Ŵĥàţ à çļéàŕ ñôţé. Ţôûçĥ îţ àĝàîñ îƒ ýôû ļîķé. Î ŵîļļ ļîšţéñ. ~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/ochre/moments/ochre_moment_bells.gd:741
+#: planet/planets/ochre/moments/ochre_moment_bells.gd:742
 msgid "Six bells, all your own colours. You can always blow another and swap it in."
 msgstr "[Šîx béļļš, àļļ ýôûŕ ôŵñ çôļôûŕš. Ýôû çàñ àļŵàýš bļôŵ àñôţĥéŕ àñð šŵàþ îţ îñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
