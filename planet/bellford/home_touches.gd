@@ -24,6 +24,7 @@ const BOXES_LOW: int = 4
 const BOX_FLOORS: int = 3         # higher up nobody sees them
 const BOX_EVERY_S: float = 0.35
 const BOX_GROW_S: float = 0.6
+const DEEP_M: float = 0.1          # a window model with a deep sill has a hood that stands 15 cm out, the others end at 4 cm
 const SETTLED_S: float = 1000.0   # a block that has had its flowers for a while
 const CHALK_Y: float = 0.035      # over the pavement, under the kerb stones
 const CHALK_IN: float = 11.85     # from the block's middle: between the house walls and the trees at the kerb
@@ -178,7 +179,7 @@ func _process(delta: float) -> void:
 # --- Windows -------------------------------------------------------------------------------------
 
 ## The upstairs windows that have their glass now: block -> [{xf (the bay's start, +z out of the
-## wall), glass (AABB in the bay), floor, bay, factory}]. `known`: the panes of the models read so far.
+## wall), glass (AABB in the bay), deep (its sill), floor, bay, factory}]. `known`: the panes of the models read so far.
 static func windows(vs: VerdanceSite, known: Dictionary = {}) -> Dictionary:
 	var out := {}
 	if vs.city == null:
@@ -203,7 +204,7 @@ static func windows(vs: VerdanceSite, known: Dictionary = {}) -> Dictionary:
 			var bay := _bay_of(vs, key, xf)
 			if bay.is_empty():
 				continue
-			bay.merge({"xf": xf, "glass": glass, "floor": roundi(xf.origin.y / CityView.FLOOR_H)})
+			bay.merge({"xf": xf, "glass": glass, "deep": batch.multimesh.mesh.get_aabb().end.z > DEEP_M, "floor": roundi(xf.origin.y / CityView.FLOOR_H)})
 			(out.get_or_add(key, []) as Array).append(bay)
 	return out
 
@@ -254,17 +255,17 @@ static func home_of(vs: VerdanceSite, found: Array, boards: Array[Vector3]) -> D
 		var timber := TIMBER[rng.randi() % TIMBER.size()]
 		var petals := Kit.paint(PETALS[rng.randi() % PETALS.size()])
 		if rank < BOX_SHARE and box_fits(vs, w, boards):
-			for at: Vector3 in box_places(glass):
+			for at: Vector3 in box_places(glass, w["deep"]):
 				ranked.append([rank, [xf * Transform3D(Basis.IDENTITY, at), timber, petals]])
 	ranked.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	return {"curtains": curtains, "boxes": ranked.slice(0, BOXES).map(func(r: Array) -> Array: return r[1])}
 
 
 ## One box under a narrow window, two under a wide one, before the sill that belongs to its glass:
-## the apartments' deep sills stand 8 cm out of the wall, all others 4 cm at most.
-static func box_places(glass: AABB) -> Array[Vector3]:
+## a deep sill stands 8 cm out of the wall, all others 3 or 4 cm.
+static func box_places(glass: AABB, deep: bool) -> Array[Vector3]:
 	var mid := glass.get_center()
-	var out := 0.09 if glass.end.z > -0.1 else 0.05
+	var out := 0.09 if deep else 0.05
 	var at := Vector3(mid.x, glass.position.y - 0.06, out)
 	if glass.size.x < 1.5:
 		return [at]

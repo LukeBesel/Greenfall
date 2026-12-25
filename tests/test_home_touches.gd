@@ -6,6 +6,7 @@ const Homes := preload("res://planet/bellford/home_touches.gd")
 const Kit := preload("res://art/kit/home_kit.gd")
 const EAST := Vector2i.RIGHT
 const WEST := Vector2i.LEFT
+const BOX_GAP: float = 0.03  # between a box and what is behind it: more would look like floating
 
 var _quality: Settings.Quality
 var _motion: bool
@@ -128,7 +129,6 @@ func test_every_piece_hangs_on_a_window_of_both_kinds_of_house() -> void:
 			for xf: Transform3D in node.get_meta(LowMerge.META):
 				(meshes.get_or_add(xf, []) as Array).append((node as MultiMeshInstance3D).multimesh.mesh)
 	var fronts := {}
-	var deepest := 0.0
 	for key: Vector2i in [EAST, WEST]:
 		assert_gt((found.get(key, []) as Array).size(), 12, "most upstairs bays have a window")
 		var once := {}
@@ -140,17 +140,16 @@ func test_every_piece_hangs_on_a_window_of_both_kinds_of_house() -> void:
 			assert_lt(glass.end.z, 0.0, "the glass is set back in the wall")
 			assert_between(glass.position.z - 0.055, -0.27, -0.12, "a curtain hangs between the glass and the room behind it (0.31 m)")
 			# How far the frame and its sill stand out where a box would hang.
-			for at: Vector3 in Homes.box_places(glass):
+			for at: Vector3 in Homes.box_places(glass, w["deep"]):
 				var front := 0.0
 				for mesh: Mesh in meshes[w["xf"]]:
 					if not fronts.has([mesh, at]):
 						fronts[[mesh, at]] = _front(mesh, at)
 					front = maxf(front, fronts[[mesh, at]])
-				assert_between(at.z - front, -0.005, 0.07, "a box rests against the wall or the sill, floor %d bay %d of %s" % [w["floor"], w["bay"], key])
-				deepest = maxf(deepest, front)
+				assert_between(at.z - front, -0.005, BOX_GAP, "a box rests against the wall or the sill, floor %d bay %d of %s" % [w["floor"], w["bay"], key])
 				assert_lt(at.y, glass.position.y, "and does not cover the glass")
 				assert_between(at.x, glass.position.x, glass.end.x)
-	assert_gt(deepest, 0.05, "the apartments' deep sills are measured too")
+	_boxes_rest_on_every_model(site.city)
 	# Signs, fire escapes and the iron balcony keep their place.
 	var low: Array = found[EAST].filter(func(w: Dictionary) -> bool: return w["floor"] == 1 and w["bay"] == 3)
 	assert_eq(low.size(), 1)
@@ -162,6 +161,26 @@ func test_every_piece_hangs_on_a_window_of_both_kinds_of_house() -> void:
 	var at_wall: Vector3 = (low[0]["xf"] as Transform3D).origin
 	site.city.escapes.append(Vector2(at_wall.x, at_wall.z))
 	assert_false(Homes.box_fits(site, low[0], none))
+
+
+## The town draws its window models by chance, so all of them are measured, not only those of two houses.
+func _boxes_rest_on_every_model(city: CityView) -> void:
+	var sills := {}
+	for kit: String in [CityView.APT, CityView.FAC]:
+		for piece: String in city._kit[kit]:
+			if not (piece.begins_with("window_centered") or piece.begins_with("window_offset")):
+				continue
+			var mesh: Mesh = city._kit[kit][piece]
+			var glass: AABB = Homes._glass_of(mesh)
+			if glass.size.x < 0.5 or glass.size.y < 0.7:
+				continue  # no box there (Homes.windows)
+			for at: Vector3 in Homes.box_places(glass, mesh.get_aabb().end.z > Homes.DEEP_M):
+				var front := _front(mesh, at)
+				assert_between(at.z - front, -0.005, BOX_GAP, "a box rests against the sill of %s" % piece)
+				sills[piece] = front
+	assert_gt(sills.size(), 20, "the windows of both kits")
+	assert_almost_eq(float(sills.get("window_centered_large_01", 0.0)), 0.08, 0.005, "a deep sill")
+	assert_almost_eq(float(sills.get("window_centered_large_03", 0.0)), 0.04, 0.005, "a shallow one with the same panes")
 
 
 ## How far a facade piece stands out of the wall behind a box that hangs at `at`. Looked at from the
