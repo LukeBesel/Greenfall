@@ -124,3 +124,64 @@ func test_a_machine_not_built_is_no_wall() -> void:
 	bay._show(true)
 	await wait_physics_frames(3)
 	assert_gt(_look(cam, lumi, Vector2(0, 3), PI).distance_to(free_eye), 1.0, "built, it counts")
+
+
+## Placed there (a landing, Continue) he is in the picture from its first frame: the camera used to start
+## level, end in his head and hide him until it had climbed.
+func test_he_is_in_the_picture_as_soon_as_he_is_placed_beside_a_machine() -> void:
+	_machine("bot_bay")
+	var lumi := Lumi.new()
+	add_child_autofree(lumi)
+	var cam := _camera(lumi)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var close := 0
+	for at: Vector2 in [Vector2(2.0, 0.4), Vector2(2.0, -1.6), Vector2(0, 2.4), Vector2(0, -2.4)]:
+		for k: int in 8:
+			lumi.global_position = Vector3(at.x, R, at.y)
+			cam.reset_frame(Vector3(sin(k * TAU / 8.0), 0, -cos(k * TAU / 8.0)))
+			assert_false(cam.hides_target(), "Lumi at %s, turn %d" % [at, k])
+			if cam._tilt > 0.5:
+				close += 1
+	assert_gt(close, 0, "some of these places have the machine right behind him")
+
+
+## After Continue a base's machines come some frames after him: the view climbs at once then too. Once he
+## has moved it eases, as ever.
+func test_a_machine_that_comes_after_him_does_not_hide_him() -> void:
+	var lumi := Lumi.new()
+	add_child_autofree(lumi)
+	var cam := _camera(lumi)
+	var at := Vector2.ZERO
+	var yaw := 0.0
+	var bay := _machine("bot_bay")
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	for spot: Vector2 in [Vector2(2.0, 0.4), Vector2(2.0, -1.6), Vector2(0, 2.4), Vector2(0, -2.4)]:
+		for k: int in 8:
+			lumi.global_position = Vector3(spot.x, R, spot.y)
+			cam.reset_frame(Vector3(sin(k * TAU / 8.0), 0, -cos(k * TAU / 8.0)))
+			if cam._tilt > 1.0:
+				at = spot
+				yaw = k * TAU / 8.0
+	assert_ne(at, Vector2.ZERO, "one of them has the machine right behind him")
+	for moved: bool in [false, true]:
+		bay.position.y = R - 50.0
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		lumi.global_position = Vector3(at.x, R, at.y)
+		cam.reset_frame(Vector3(sin(yaw), 0, -cos(yaw)))
+		assert_almost_eq(cam._tilt, 0.0, 0.01, "nothing behind him yet")
+		if moved:
+			lumi.global_position += Vector3(sin(yaw), 0, -cos(yaw)) * 0.4
+			cam.update_camera(1.0 / 60.0)
+			lumi.global_position = Vector3(at.x, R, at.y)
+		bay.position.y = R
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		cam.update_camera(1.0 / 60.0)
+		if moved:
+			assert_lt(cam._tilt, 0.3, "he has moved: the view climbs gently")
+		else:
+			assert_gt(cam._tilt, 1.0, "at once")
+			assert_false(cam.hides_target())
