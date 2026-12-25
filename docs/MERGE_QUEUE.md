@@ -142,6 +142,10 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-tidewell-chess` 4b7ebdf4f | chess by bottle post on Tidewell: twelve bottles, the board at Corran Rig |
 | PR 436, `team/races-arrows` de6ad258b | race arrows lie on the ground and on the waves, using the depth picture |
 | (here) | Tidewell from base 6 on: a trip at sea stands between every two bases (the mail in four parts, the whale, the mangroves, the lost ferry), each leg of the mail has its own things in the water (`finds` in mail_run.json), bases 9 to 12 cost about a third of the wallet (`far_hub` in homeward.json) |
+| PR 435, `team/ochre-dry` 894ee3e16 | Ochre has its own wetness (0.05): dry red ground until its first rain |
+| Dell, `team/playtest-fun-rime` 78e5297f6 | five suns of ice outside Rime's home camp; here also seen in the drawn game |
+| Dell, `team/playtest-tale-ochre` 4d02c5d59 | the rest of the review: who asks Juno for the way hears the job |
+| (here) | travel and arrival: a planet's scripts and land are read in small steps (`PlanetHooks.make_ready`, "scripts" in data/planets/<id>/preload.json), Tidewell's first base too; on a flight one mesh at a time gets its graphics |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
 

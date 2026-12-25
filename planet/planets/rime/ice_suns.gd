@@ -816,9 +816,9 @@ func _glow() -> void:
 		return
 	var north: float = _northern()
 	for c: int in _ices:
-		var g: float = 0.3 * _night
+		var g: float = 0.7 * _night
 		if north > 0.0:  # one after the other, as the light goes through the sky
-			g += north * (0.65 + 0.45 * sin(_t * 0.9 - c * 1.1) * (0.4 if Settings.reduced_motion else 1.0))
+			g += north * (1.0 + 0.7 * sin(_t * 0.9 - c * 1.1) * (0.4 if Settings.reduced_motion else 1.0))
 		(_ices[c] as StandardMaterial3D).emission_energy_multiplier = g
 		(_spills[c][1] as StandardMaterial3D).emission_energy_multiplier = g * 0.6
 
