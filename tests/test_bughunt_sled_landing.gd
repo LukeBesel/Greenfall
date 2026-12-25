@@ -162,6 +162,24 @@ func test_a_crate_on_the_deck_is_not_landed_on() -> void:
 		assert_between(Vector2(at.x, at.z).length(), 1.0, 5.0)
 
 
+## Metres over the globe's own ground. A few metres off the spot that is up to half a metre higher or lower
+## than the spot itself (_level).
+func _over_ground(p: Vector3) -> float:
+	return (p - _terrain.ground(p.normalized())).dot(p.normalized())
+
+
+## A wide, flat heap passed for a deck, and the sled was set down on top of trash.
+func test_a_flat_heap_of_trash_is_not_landed_on() -> void:
+	_block(Vector3(0, 0.4, 0), Vector3(4, 1.0, 4), PhysLayers.MOUND | PhysLayers.PROP)  # 0.9 m high
+	await wait_physics_frames(2)
+	for planet: String in ["verdance", "tidewell"]:
+		PlanetCfg.use_planet(planet)
+		assert_true(_call._send(_fr.origin, _fr.basis.z))
+		var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
+		assert_between(maxf(absf(at.x), absf(at.z)), 2.0, 6.0, planet + ": beside the heap")
+		assert_almost_eq(_over_ground(_call.landing().origin), 0.0, 0.05, planet + ": on the ground")
+
+
 func test_it_flies_round_a_house_and_not_through_it() -> void:
 	_block(Vector3(11, 6, 0), Vector3(12, 12, 12))  # between the place it was left and Lumi
 	await wait_physics_frames(2)
@@ -448,7 +466,7 @@ func test_on_a_low_roof_over_his_head_is_no_place() -> void:
 	await wait_physics_frames(2)
 	assert_true(_call._send(_fr.origin, _fr.basis.z))
 	var at: Vector3 = _fr.affine_inverse() * _call.landing().origin
-	assert_almost_eq(at.y, 0.0, 0.1, "on the ground beside it")
+	assert_almost_eq(_over_ground(_call.landing().origin), 0.0, 0.05, "on the ground beside it")
 	assert_between(Vector2(at.x, at.z).length(), 1.5, 5.0)
 
 

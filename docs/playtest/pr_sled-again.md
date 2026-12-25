@@ -2,11 +2,11 @@
 
 Requested by Lucas (job A20: the hover-sled repairs, brought into the update).
 
-**State:** NOT READY. The merge is done, its tests are waiting for their turn and none has run yet. Needs a review.
+**State:** NOT READY. The merge is done and its tests have run once. Two of them failed, both are repaired, and the second run is still to come. Needs a review.
 
 **Merge order:** this one first, then `team/playtest-sled-post-again` (Sled Posts at the far bases). The two change no file in common, and git merges them without a conflict. Their tests have not run on both together.
 
-This is the finished work of `team/playtest-sled-bugs` on top of the update. Another helper (`team/playtest-bugs-travel`) looks for bugs in `player/` and `planet/` at the same time, so this branch keeps to the repairs that existed, plus one that the merge itself made necessary (18).
+This is the finished work of `team/playtest-sled-bugs` on top of the update. Another helper (`team/playtest-bugs-travel`) looks for bugs in `player/` and `planet/` at the same time, so this branch keeps to the repairs that existed, plus two: one that the merge itself made necessary (18) and one that a test of this branch showed (19).
 
 ## What was wrong
 
@@ -32,6 +32,7 @@ This is the finished work of `team/playtest-sled-bugs` on top of the update. Ano
 | 16 | At Rime's bases (and a little at Ochre's) a called sled landed inside the snow drift, and one parked on a slope of it counted as buried | reading | 00e9fe37, 5e58be0e, f742e4b8 |
 | 17 | On those planets the rescue from a pocket could put Lumi under the high deck Lumi stood on, or under a drift | reading | 6e9f51d2 |
 | 18 | NEW, by the merge: the update has a bar for players who use the mouse only. The open bar counted as "a screen has been open", so after a ride its Use at the workbench rode the sled again and again (bug 5 for these players) | reading | 3c749c687 |
+| 19 | NEW, found when the tests of bug 12 ran for the first time: a wide, flat heap of trash passed for a deck, so the sled was set down on top of it | test: 0.4 m from the middle of a heap 4 m wide | the last repair of this branch |
 
 11, 12 and 15 were side effects of this branch's own earlier repairs.
 
@@ -55,7 +56,7 @@ No new player words.
 
 - `player/vehicle.gd`, `player/sled_call.gd`, `player/patch.gd` (only `_rescue`)
 - `planet/sites/target_reach.gd`, `planet/sites/orbit_sites.gd`, `planet/sphere/sphere_streamer.gd`
-- `tests/test_bughunt_sled_off.gd`, `tests/test_bughunt_sled_landing.gd` (new, 37 tests)
+- `tests/test_bughunt_sled_off.gd`, `tests/test_bughunt_sled_landing.gd` (new, 38 tests)
 - `tools/bughunt/sled_land_probe.gd` (new, the probe for the running game)
 
 **The two clashes in the merge**
@@ -65,9 +66,15 @@ No new player words.
 
 ## How it was tested
 
-On this version: nothing has run yet. Waiting for their turn: the two new test files with the repairs and on the update without them, and 20 test files of the touched code.
+Godot 4.7.2 on the Windows laptop, headless, on 24 December, on the update at b1e8dd474 merged with this branch at bf98ec978 and with eleven other branches:
 
-On the version of 23 December (Godot 4.7.2 on the Windows laptop, headless), before the repairs 11 to 18, so these say little about today's code:
+- `test_bughunt_sled_off`: 15 of 15 tests pass.
+- `test_bughunt_sled_landing`: 20 of 22 pass. The two others: the low heap showed bug 19, which is repaired since. The low roof had a mistake in the test: it measured the height from the spot and not from the ground five metres away, which is 0.1 m lower there. Corrected since.
+- 20 test files of the touched code (sled calls, decorations, boost, keys, bales, workbench beside the rocket, jumps, open ground, last trash of a hex, bases, beetles, Tidewell's mail, Rime's lake, one hand, grid): 249 tests, no failure of the game's. Three of them end red on this laptop only because of its known texture warnings.
+
+The repair of bug 19 and its new test, and all new tests on the update without the repairs, have not run yet.
+
+On the version of 23 December (Godot 4.7.2 on the Windows laptop, headless), before the repairs 11 to 19, so these say little about today's code:
 
 - Start town, running game, six boosted rides at level 3, off at 15 to 48 m/s: the sled was on the ground each time.
 - Workbench, running game with real key presses: the first gets off, the second opens the workbench, and once it is closed the third rides again.

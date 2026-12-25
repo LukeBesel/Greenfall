@@ -34,6 +34,8 @@ var space: PhysicsDirectSpaceState3D
 var ignore: Node
 var _q: PhysicsShapeQueryParameters3D
 var _own_top: float = 0.0  # set_down on a planet with ground of its own: how high over the globe's to look from
+var _firm: bool = false  # set_down: a wide, flat heap of trash is no deck, it goes as he cleans
+var _on_heap: bool = false  # what the last _surface_h() met
 
 
 ## The test for a globe field (null on the flat game). p_space: also probe colliders (only
@@ -84,7 +86,7 @@ const DECK_M: float = 1.5
 
 func _deck_h(d: Vector3) -> float:
 	var h: float = _surface_h(d, null)
-	if h <= 0.0:
+	if h <= 0.0 or _firm and _on_heap:
 		return 0.0
 	var f: Basis = SphereGrid.frame(d)
 	var level: int = 0
@@ -116,11 +118,12 @@ func set_down(p: Vector3) -> Vector3:
 		at += at.normalized() * _own_h(at.normalized(), _own_top)
 		_own_top = 0.0
 		return at
-	if over_lake:
-		var deck: Vector3 = on_deck(g)
-		if deck != g:
-			return deck
-	return on_deck(open_spot(p))
+	_firm = true
+	var to: Vector3 = on_deck(g) if over_lake else g
+	if to == g:
+		to = on_deck(open_spot(p))
+	_firm = false
+	return to
 
 
 ## A prefab planet's base has ground of its own over the globe's (Rime's drifts, Ochre's dunes), up to
@@ -362,6 +365,7 @@ func _surface_h(d: Vector3, soft: Node) -> float:
 		return 0.0
 	if soft != null and soft.is_ancestor_of(hit["collider"] as Node):
 		return 0.0
+	_on_heap = hit["collider"] is CollisionObject3D and (hit["collider"] as CollisionObject3D).collision_layer & PhysLayers.MOUND != 0
 	return ((hit["position"] as Vector3) - g).dot(d)
 
 
