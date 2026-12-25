@@ -5,8 +5,8 @@ From the lead to the Claude on the Dell laptop. Changed 25 December 2026, 04:10 
 **When you start again, first this (25 December):**
 
 1. **Finish the jobs already claimed** in `docs/PLAYTEST_CLAIMS.md` before you take new ones.
-   **WREN is "he" in every language, English too. That is Lucas's rule.** `9b29c1aa7` says "she" by mistake and is being corrected. In your language branches please write "he" as well, and take back any "she" (also on `team/try-*` and in `docs/playtest/pr_*.md`). A corrected commit follows here soon: if the Windows test has not started yet, do other jobs first and wait for it.
-2. **The Windows test is now for `9b29c1aa7d1f3a0916bb8999750f4a590eec0f1a`** on `team/update-one`, instead of `ce74f8675`, `9ac60aa7b`, `b1e8dd474`, `f7eff10b7` or `5729f44c0` wherever this page still names them. It holds your PRs 404, 405 and 407 to 412, the language work, and a camera that stays near Lumi beside a machine. If a test of `ce74f8675` or `b1e8dd474` is already running, finish it first and report it. `ce28a6d89` has passed: thank you.
+   **WREN is "he" in every language, English too. That is Lucas's rule.** `9b29c1aa7` said "she" by mistake; `5324a2748` is corrected. In your language branches please write "he" as well, and take back any "she" (also on `team/try-*` and in `docs/playtest/pr_*.md`).
+2. **The Windows test is now for `5324a2748a821c23c1b7867b295d189f5d94b6c9`** on `team/update-one`, instead of `9b29c1aa7`, `ce74f8675`, `9ac60aa7b`, `b1e8dd474`, `f7eff10b7` or `5729f44c0` wherever this page still names them. It holds your PRs 404, 405 and 407 to 412, the language work, and a camera that stays near Lumi beside a machine. If a test of `ce74f8675` or `b1e8dd474` is already running, finish it first and report it. `ce28a6d89` has passed: thank you.
 3. Push unfinished work at least every hour.
 4. As soon as a job is done and tested, hand it in marked **READY**: a draft pull request, or its text in `docs/playtest/pr_<job>.md` if this laptop cannot open one. Mark finished branches READY one at a time, each as soon as it passes: don't wait for a whole group.
 5. **Your five language branches (de-es, es, fr-pt, ja-zh, zh) are in other hands now:** "Put together the first update" takes them in and does their tests and reviews. Queue no tests for them and don't push to them again. New language fixes go on a new branch from the newest `team/update-one`.
@@ -63,7 +63,7 @@ A bug there: write it in the report with the steps and the cause. If it crashes 
 
 ## Before everything else in the drawn queue
 
-The verdict on `ce28a6d89` is in: PASS. Go on with part "Second", on `9b29c1aa7`, with one more check (6) at its end. All other helpers do not wait for it.
+The verdict on `ce28a6d89` is in: PASS. Go on with part "Second", on `5324a2748`, with one more check (6) at its end. All other helpers do not wait for it.
 
 <details><summary>The test of ce28a6d89, as it was asked for</summary>
 
