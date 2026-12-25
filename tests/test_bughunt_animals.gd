@@ -238,3 +238,67 @@ func test_the_adopted_cat_does_not_wake_up_inside_a_machine() -> void:
 		var cat: Fauna.Animal = fa.animals[0]
 		assert_false(fa.space.blocked(cat.pos, 0.1), "beside it (%.2f, %.2f)" % [cat.pos.x, cat.pos.z])
 		fa._remove(cat)
+
+
+## A long wall across the way (x = `x`, 0.3 m thick), solid as the houses' walls are.
+func _wall(fa: Fauna, x: float) -> void:
+	var body := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.3, 3.0, 60.0)
+	cs.shape = box
+	body.add_child(cs)
+	body.position = Vector3(x, 1.5, 0)
+	fa.world.add_child(body)
+
+
+## Only the end of the way was looked at, so a scared deer ran straight through a house.
+func test_a_scared_animal_does_not_run_through_a_wall() -> void:
+	for sp: String in ["deer", "fox", "rabbit"]:
+		var fa := _fauna()
+		_wall(fa, 5.0)
+		await wait_physics_frames(2)
+		var a := _animal(fa, sp, Vector3(2, 0, 0))
+		fa._rng.seed = 7
+		fa._lumi_pos = Vector3(0, 0, 0)
+		var far: float = 0.0
+		for i: int in 160:
+			fa.age += 0.05
+			fa._update(a, 0.05)
+			far = maxf(far, a.pos.x)
+		assert_lt(far, 4.85, sp + " stays on its side")
+		assert_gt(a.pos.distance_to(fa._lumi_pos), 3.0, sp + " still gets away from Lumi")
+
+
+## The whole herd took the first one's way, whatever stood in front of each of them.
+func test_a_herd_does_not_follow_through_a_wall() -> void:
+	var fa := _fauna()
+	_wall(fa, 5.0)
+	await wait_physics_frames(2)
+	var a := _animal(fa, "deer", Vector3(3, 0, 0), 0)
+	var b := _animal(fa, "deer", Vector3(4, 0, 2), 1)
+	fa._lumi_pos = Vector3(-6, 0, 0)
+	a.state = Fauna.St.FLEE
+	a.t = 4.0
+	a.target = Vector3(4.4, 0, 0)  # the first one stops short of the wall ...
+	assert_true(FaunaLife._herd(fa, b))
+	assert_lt(b.target.x, 4.85, "... the second one, a metre nearer to it, does not go through")
+
+
+## A cat that comes along to Lumi walked through the house between them. She now sits down in front of it.
+func test_a_cat_does_not_follow_through_a_wall() -> void:
+	var fa := _fauna()
+	_wall(fa, 5.0)
+	await wait_physics_frames(2)
+	var cat := _animal(fa, "cat", Vector3(3, 0, 0))
+	cat.state = Fauna.St.SIT
+	fa._lumi_pos = Vector3(8, 0, 0)
+	fa._still_t = 5.0
+	var walking: int = 0
+	for i: int in 400:
+		fa.age += 0.05
+		cat.t = 10.0
+		fa._update(cat, 0.05)
+		assert_lt(cat.pos.x, 4.85)
+		walking += 1 if i > 200 and cat.state == Fauna.St.FOLLOW else 0
+	assert_lt(walking, 20, "and does not keep walking on the spot")

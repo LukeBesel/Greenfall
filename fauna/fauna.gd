@@ -112,6 +112,8 @@ class Animal:
 	var guide: Animal
 	var alone_t: float = 0.0  # seconds without one
 	var nap_until: float = -1.0  # the age until which it sleeps outside its hours
+	var wall_m: float = 0.0  # metres to walk before it looks for a wall again (_wall_ahead)
+	var wall_dir := Vector3.ZERO  # ... in this direction
 
 var world: Node
 var animals: Array[Animal] = []
@@ -1565,7 +1567,7 @@ func _step(a: Animal, speed: float, dt: float, stop: float = 0.15) -> bool:
 		# something (it must be able to walk out).
 		if space != null and a.alt <= 0.01:
 			var r: float = FaunaSpace.radius_of(a.sp, a.kind) * a.size * 0.6
-			if space.blocked(np, r) and not space.blocked(a.pos, r):
+			if (space.blocked(np, r) and not space.blocked(a.pos, r)) or _wall_ahead(a, to / d, d, mv):
 				a.target = a.pos
 				return true
 		var w: float = FaunaShore.wet(self, np) if _globe else 0.0
@@ -1580,6 +1582,39 @@ func _step(a: Animal, speed: float, dt: float, stop: float = 0.15) -> bool:
 	a.pos = np
 	_face(a, to, dt)
 	return false
+
+
+## A house, a fence or a big machine right in front of a walking animal. The prop grid knows none of
+## them, only the end of a walk was looked at, so animals ran through walls. One ray for every
+## WALL_EVERY_M walked, and at each turn; it reaches past the next one.
+const WALL_EVERY_M: float = 0.5
+const KNEE := Vector3(0, 0.45, 0)  # over kerbs and steps
+
+
+func _wall_ahead(a: Animal, dir: Vector3, left: float, mv: float) -> bool:
+	a.wall_m -= mv
+	if a.wall_m > 0.0 and a.wall_dir.dot(dir) > 0.9:
+		return false
+	var r: float = FaunaSpace.radius_of(a.sp, a.kind) * a.size
+	if not _line_clear(a.pos, a.pos + dir * (minf(WALL_EVERY_M + 0.1, left) + r)):
+		a.wall_m = 0.0  # it looks again before the next step
+		return true
+	a.wall_m = WALL_EVERY_M
+	a.wall_dir = dir
+	return false
+
+
+## Nothing solid between two places on the ground, at an animal's height. (A place inside a solid body
+## counts as open: whoever got in there can walk out.)
+func _line_clear(from: Vector3, to: Vector3) -> bool:
+	if not is_inside_tree():
+		return true
+	var w3: World3D = get_world_3d()
+	if w3 == null or w3.direct_space_state == null:
+		return true
+	to.y = _ground_y(to)
+	var ray := PhysicsRayQueryParameters3D.create(_w(from + KNEE), _w(to + KNEE), 1 | (PhysLayers.PROP if _globe else 0))
+	return w3.direct_space_state.intersect_ray(ray).is_empty()
 
 
 func _look_at_lumi(a: Animal, dt: float, amount: float = 1.0) -> void:
@@ -1617,13 +1652,14 @@ func _flee_target(a: Animal, dist: float) -> Vector3:
 	away.y = 0.0
 	away = away.normalized() if away.length() > 0.05 else Vector3.FORWARD
 	var junk_ok: bool = a.kind == "rat"
-	for k: int in 7:
-		var ang: float = (k + 1) / 2 * 0.5 * (1.0 if k % 2 == 0 else -1.0)
-		var p: Vector3 = a.pos + away.rotated(Vector3.UP, ang) * dist
-		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and (a.kind != "rat" or _hex_at(p) >= 0) and _dry(a, p, a.pos) and spot_free(p, a.sp, a.kind, a, a.size):
+	for k: int in 7 + 13:  # away from him; with walls on that side a shorter way, past him if need be
+		var i: int = k if k < 7 else k - 7
+		var ang: float = (i + 1) / 2 * 0.5 * (1.0 if i % 2 == 0 else -1.0)
+		var p: Vector3 = a.pos + away.rotated(Vector3.UP, ang) * dist * (1.0 if k < 7 else 0.4)
+		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and (a.kind != "rat" or _hex_at(p) >= 0) and _dry(a, p, a.pos) and _line_clear(a.pos, p) and spot_free(p, a.sp, a.kind, a, a.size):
 			p.y = _ground_y(p)
 			return p
-	return a.pos + away * 1.5
+	return a.pos + away * 1.5  # (_step stops it at a wall)
 
 
 func _wander_target(a: Animal, r: float) -> Vector3:
@@ -1632,7 +1668,7 @@ func _wander_target(a: Animal, r: float) -> Vector3:
 		var p: Vector3 = a.home + Vector3(_rng.randf_range(-r, r), 0, _rng.randf_range(-r, r))
 		var mid: Vector3 = (p + a.pos) * 0.5
 		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and FaunaRules.spot_ok(world.field, _w(mid), 0.25, junk_ok) and _dry(a, p, a.pos) and _dry(a, mid, a.pos) and not near_outpost(p) \
-				and spot_free(p, a.sp, a.kind, a, a.size) and not _props_blocked(mid, FaunaSpace.radius_of(a.sp, a.kind) * 0.7 * a.size):
+				and spot_free(p, a.sp, a.kind, a, a.size) and not _props_blocked(mid, FaunaSpace.radius_of(a.sp, a.kind) * 0.7 * a.size) and _line_clear(a.pos, p):
 			p.y = _ground_y(p)
 			return p
 	return a.pos
@@ -2605,7 +2641,11 @@ func _update_cat(a: Animal, dt: float) -> void:
 			if to.length() > 1.05:
 				a.target = _lumi_pos - to.normalized() * 1.0
 				var running: bool = to.length() > 4.0
-				_step(a, 1.3 if running else 0.5, dt, 0.05)  # [a6] a trot / an easy walk (the gaits' own speeds)
+				if _step(a, 1.3 if running else 0.5, dt, 0.05):  # [a6] a trot / an easy walk (the gaits' own speeds)
+					a.state = St.SIT  # a wall or a post between them: she sits down in front of it
+					a.t = _rng.randf_range(4.0, 9.0)
+					a.follow_cool = 6.0
+					return
 				a.phase += dt * (16.0 if running else 9.0)
 				a.gait = 0.5
 				a.tail = 0.15

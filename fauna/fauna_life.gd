@@ -502,6 +502,8 @@ static func _play(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 		a.target = fa._wander_target(a, 5.0)
 	var was: Vector3 = a.pos
 	_run(fa, a, dt, run * (1.12 if a.act == "chase" else 1.0))
+	if a.act == "chase" and a.target == a.pos:  # a wall or a post between them: the game is over
+		a.act_t = 0.0
 	if not fa._dry(a, a.pos, was):  # not through the lake
 		a.pos = was
 		a.target = was
@@ -536,7 +538,7 @@ static func _herd(fa: Fauna, a: Fauna.Animal) -> bool:
 			a.t = o.t
 			var to: Vector3 = o.target + (a.pos - o.pos)
 			to.y = fa._ground_y(to)
-			a.target = to if FaunaRules.spot_ok(fa.world.field, fa._w(to), 0.35) else o.target
+			a.target = to if FaunaRules.spot_ok(fa.world.field, fa._w(to), 0.35) and fa._line_clear(a.pos, to) else fa._flee_target(a, maxf(o.pos.distance_to(o.target), 2.0))
 			return true
 	for o2: Fauna.Animal in fa.animals:
 		if o2.sp == a.sp and o2.hex == a.hex and o2.key < first.key:
