@@ -93,6 +93,11 @@ func _build(c: int) -> void:
 		pts.append(inv * (d * (terrain.R + terrain.height(d) - BELOW_LAND)))
 		cols.append(_shore_col(d))
 	var c_col: Color = _shore_col(dir)
+	# [soft-edges] a = which rim value the vertex takes (sphere_water.gdshader: 0 the centre, then
+	# (k + 1) / 16), kept in the spare channel so the vertex layout stays the preheated one.
+	c_col.a = 0.0
+	for k: int in cols.size():
+		cols[k].a = float(k + 1) / 16.0
 	for k: int in pts.size():
 		var a: Vector3 = pts[k]
 		var b: Vector3 = pts[(k + 1) % pts.size()]
@@ -329,6 +334,7 @@ func _tint(c: int, snap: bool = false) -> void:
 		_clar[c] = clear
 		_clar_fly.erase(c)
 		mi.set_instance_shader_parameter("clarity", clear)
+		_rim_stale(c)
 		return
 	var fly: Variant = _clar_fly.get(c)
 	if fly == null and absf(clear - float(_clar[c])) < 0.002:
@@ -350,6 +356,7 @@ func _ease_clarity(dt: float) -> void:
 	var w: float = CLEAR_EASE_W
 	var e: float = exp(-w * dt)
 	for c: int in _clar_fly.keys():
+		_rim_stale(c)
 		var mi: MeshInstance3D = _cell.get(c)
 		if mi == null or not is_instance_valid(mi):
 			_clar_fly.erase(c)
@@ -368,6 +375,57 @@ func _ease_clarity(dt: float) -> void:
 			_clar_fly[c] = [to, v]
 		_clar[c] = to + y
 		mi.set_instance_shader_parameter("clarity", to + y)
+
+
+## [soft-edges] The surface shows a hex's own clarity in its middle and, toward the rim, the mean of
+## the water hexes that meet there, so clean and dirty water run into each other without a straight
+## edge. Both sides of an edge work out the same mean, so they always meet.
+var _rims: Dictionary = {}  # cells whose rim is out of date (a set)
+
+
+func _rim_stale(c: int) -> void:
+	_rims[c] = true
+	for k: int in grid.nbr_count[c]:
+		_rims[grid.nbr[c * SphereGrid.MAX_N + k]] = true
+
+
+func _flush_rims() -> void:
+	if _rims.is_empty():
+		return
+	for c: int in _rims:
+		var mi: MeshInstance3D = _cell.get(c)
+		if mi == null or not is_instance_valid(mi):
+			continue
+		var r: PackedFloat32Array = _rim_of(c)
+		mi.set_instance_shader_parameter("rim_a", Vector4(r[0], r[1], r[2], r[3]))
+		mi.set_instance_shader_parameter("rim_b", Vector4(r[4], r[5], r[6], r[7]))
+		mi.set_instance_shader_parameter("rim_c", Vector4(r[8], r[9], r[10], r[11]))
+	_rims.clear()
+
+
+## The clarity at the vertices round a cell, in _build's order: corner k (between neighbours k and
+## k + 1), then the middle of the edge after it (shared with neighbour k + 1 alone).
+func _rim_of(c: int) -> PackedFloat32Array:
+	var n: int = grid.nbr_count[c]
+	var own: float = _shown(c)
+	var near := PackedFloat32Array()
+	for k: int in n:
+		near.append(_shown(grid.nbr[c * SphereGrid.MAX_N + k]))
+	var out := PackedFloat32Array()
+	out.resize(12)
+	for k: int in n:
+		var a: float = near[k]
+		var b: float = near[(k + 1) % n]
+		out[2 * k] = (own + maxf(a, 0.0) + maxf(b, 0.0)) / (1.0 + float(a >= 0.0) + float(b >= 0.0))
+		out[2 * k + 1] = own if b < 0.0 else (own + b) * 0.5
+	return out
+
+
+## The clarity a water cell shows now (past the near ring: what its junk makes of it); -1 on land.
+func _shown(c: int) -> float:
+	if cells.state[c] != 5:
+		return -1.0
+	return float(_clar[c]) if _clar.has(c) else clearness(cells.junk[c])
 
 
 ## [water] Ocean or lake: how big the connected body of water a cell lies in is, by a flood fill
@@ -471,6 +529,7 @@ func _new_jump(fish: Dictionary) -> void:
 func _process(_delta: float) -> void:
 	_sky_tick(_delta)  # [v4world]
 	_ease_clarity(_delta)  # [water]
+	_flush_rims()  # [soft-edges]
 	if _fish.is_empty():
 		return
 	var t: float = Time.get_ticks_msec() * 0.001
