@@ -3620,15 +3620,15 @@ msgstr "%s   fazer o barco do correio funcionar"
 msgid "%s   take the wheel"
 msgstr "%s   assumir o leme"
 
-#: planet/planets/tidewell/mail_run.gd:526
+#: planet/planets/tidewell/mail_run.gd:527
 msgid "%s   open the letter box"
 msgstr "%s   abrir a caixa de correio"
 
-#: planet/planets/tidewell/mail_run.gd:526
+#: planet/planets/tidewell/mail_run.gd:527
 msgid "%s   post the letter"
 msgstr "%s   postar a carta"
 
-#: planet/planets/tidewell/mail_run.gd:602
+#: planet/planets/tidewell/mail_run.gd:603
 msgid "A postcard: %s"
 msgstr "Um cartão-postal: %s"
 

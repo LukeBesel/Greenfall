@@ -3620,15 +3620,15 @@ msgstr "%s   启动邮船"
 msgid "%s   take the wheel"
 msgstr "%s   掌舵"
 
-#: planet/planets/tidewell/mail_run.gd:526
+#: planet/planets/tidewell/mail_run.gd:527
 msgid "%s   open the letter box"
 msgstr "%s   打开信箱"
 
-#: planet/planets/tidewell/mail_run.gd:526
+#: planet/planets/tidewell/mail_run.gd:527
 msgid "%s   post the letter"
 msgstr "%s   投进信件"
 
-#: planet/planets/tidewell/mail_run.gd:602
+#: planet/planets/tidewell/mail_run.gd:603
 msgid "A postcard: %s"
 msgstr "一张明信片：%s"
 
@@ -3872,7 +3872,7 @@ msgstr "%s   立起钟浮标"
 
 #: planet/planets/tidewell/mail_words.gd:62
 msgid "A lunch box with Mr. Haddow's name on it. Something with a beak has opened it."
-msgstr "一个写着哈多先生名字的饭盒。有什么长着喙的东西打开过它。"
+msgstr "一个写着哈多先生名字的饭盒。有什么长着尖嘴的东西打开过它。"
 
 #: planet/planets/tidewell/mail_words.gd:63
 msgid "Another lunch box. The note inside says: \"For the gulls. Don't tell the harbour office.\""

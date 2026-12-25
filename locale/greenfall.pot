@@ -3390,15 +3390,15 @@ msgstr ""
 msgid "%s   take the wheel"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:526
+#: planet/planets/tidewell/mail_run.gd:527
 msgid "%s   open the letter box"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:526
+#: planet/planets/tidewell/mail_run.gd:527
 msgid "%s   post the letter"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:602
+#: planet/planets/tidewell/mail_run.gd:603
 msgid "A postcard: %s"
 msgstr ""
 
